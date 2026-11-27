@@ -1804,6 +1804,35 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   CRT/library) for phase 1 and phase 2 `28 matched, 3 left (all WIP)`.
 
 
+- stage 83 — the panel-edit static-text window geometry is now a C++ WIP body on
+  C_pnl_edit, and boot stays green. Run evidence under lldb
+  (`Process ... exited with status = 0`): `menu idle ticks from matched
+  0x5BB2D0: 8 (body hits 8)`,
+  `menu populated: 47C4=10 subobjects 15e8..1610=1; 7B0=2 5C0=2`,
+  `native WinMain body returned 0`, and `guest returned 0`.
+  Source addition: `Source/ui/C_pnl_edit.cpp` gains the WIP
+  `C_pnl_edit::M_4B3580` (0x4B3580, 267 bytes): forward the four args to the
+  matched screen-options `M_4A0630`, then when +0xF8 holds the child text window
+  move it inside the panel using the +0x160 border and +0x0C/+0x10 origin and
+  +0x14/+0x18 extent (repaint only when +0x108 is clear and +0x70/+0x6C are
+  set), then rewrite the +0x138/+0x13C/+0x140/+0x144 text rectangle from
+  +0x90/+0x94 (lead) and +0x98/+0x9C (tail) with the border: +0x12C style 7
+  adds one pixel and the 0x15 metric plus a one-pixel tail, otherwise the lead
+  is 8 pixels and the tail is the raw border. Returns the border on the non-7
+  path, the +0x9C-derived height on the style-7 path. `C_pnl_edit.hpp` declares
+  the +0x0C/+0x10/+0x14/+0x18 origin/size words and the
+  +0x90/+0x94/+0x98/+0x9C/+0x138/+0x13C/+0x140/+0x144 rectangle words at their
+  exact offsets with pads up to each offset (the +0x12C style word already
+  existed). The class feedback names the panel/window layout shared with the
+  matched +0x4A0630 origin setter. WIP: VC6 keeps the +0x160 border in eax
+  across the text-rect and leaves it in eax for the non-7 return while it keeps
+  the +0x90 origin in ecx; this translation keeps the border in edi and the
+  origin in eax, so ours is 272 vs 267 bytes although every window move, store
+  and branch return is present.
+  Gate/build evidence: TU gate `Source/ui/C_pnl_edit.cpp [9/9] MATCH_FUNCs OK,
+  1 WIP`; full gate `[1982/1982] MATCH_FUNCs OK, 0 FAIL`; boot build links 178
+  matched boot objects.
+
 Gaps now:
 1. (Done) The standalone matched-only boot reaches the populated menu with
    `EXIT=0`: WinMain 0x47AE20 returns 0, `DC10=1 status=0 DC80=1 BC80=1

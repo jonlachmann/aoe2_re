@@ -1,19 +1,17 @@
 # 2_menu_idle
 
-31 functions called (0 first seen in this phase): 28 matched, 3 left to match (3 of them WIP), 0 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+31 functions called (0 first seen in this phase): 31 matched, 0 left to match (0 of them WIP), 0 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (3)
-
-| # | function | count | status | first seen in | name |
-|---|---|---|---|---|---|
-| 0 | `sub_5BB2D0` | 966102 | WIP | 1_boot_to_menu | C_vt62C1E0::M_5BB2D0 |
-| 24 | `sub_41FAC0` | 120 | WIP | 1_boot_to_menu | sub_41FAC0 |
-| 26 | `sub_4A0CD0` | 12480 | WIP | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A0CD0 |
-
-## Matched (28)
+## Left to match (0)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
+
+## Matched (31)
+
+| # | function | count | status | first seen in | name |
+|---|---|---|---|---|---|
+| 0 | `sub_5BB2D0` | 966102 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BB2D0 |
 | 1 | `sub_420450` | 966102 | MATCH | 1_boot_to_menu | C_vt61DF78::M_420450 |
 | 2 | `sub_5C6880` | 966222 | MATCH | 1_boot_to_menu | C_pnl_btn::M_5C6880 |
 | 3 | `sub_41C800` | 1932204 | MATCH | 1_boot_to_menu | S41C800Table::Add_41C800 |
@@ -37,7 +35,9 @@
 | 21 | `sub_415750` | 120 | MATCH | 1_boot_to_menu | C_vt61D890::M_415750 |
 | 22 | `sub_41D670` | 120 | MATCH | 1_boot_to_menu | sub_41D670 |
 | 23 | `sub_5BB240` | 120 | MATCH | 1_boot_to_menu | sub_5BB240 |
+| 24 | `sub_41FAC0` | 120 | MATCH | 1_boot_to_menu |  |
 | 25 | `sub_4998B0` | 120 | MATCH | 1_boot_to_menu | C_cluster_498F00::M_4998B0 |
+| 26 | `sub_4A0CD0` | 12480 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A0CD0 |
 | 27 | `sub_4B0AE0` | 5040 | MATCH | 1_boot_to_menu | C_pnl_btn::M_4B0AE0 |
 | 28 | `sub_4364F0` | 2640 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4364F0 |
 | 29 | `sub_4B3860` | 120 | MATCH | 1_boot_to_menu | C_pnl_edit::M_4B3860 |

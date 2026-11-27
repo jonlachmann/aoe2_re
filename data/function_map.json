@@ -53056,14 +53056,14 @@
   "name": "sub_4B3580",
   "names": [],
   "class": "C_pnl_edit",
-  "class_evidence": "vtable slot",
+  "class_evidence": "panel-edit static-text window geometry: forward (a2,a3,a4,a5) to the matched screen-options M_4A0630 origin setter, then when +0xF8 holds the child text window move it inside the panel using the +0x160 border and the +0x0C/+0x10 origin and +0x14/+0x18 extent words, repainting only when +0x108 is clear and +0x70/+0x6C are set. Then rewrite the +0x138/+0x13C/+0x140/+0x144 text rectangle from +0x90/+0x94 (lead edge) and +0x98/+0x9C (trailing edge) with the +0x160 border: +0x12C style 7 adds one pixel lead, the 0x15 GetSystemMetrics metric and a one-pixel tail; otherwise the lead is 8 pixels and the tail is the raw border. Returns the +0x160 border on the non-7 path and the +0x9C-derived height on the style-7 path. The +0x0C/+0x10/+0x14/+0x18 origin/size words and the +0x90/+0x94/+0x98/+0x9C/+0x138/+0x13C/+0x140/+0x144 rectangle words are declared at their exact offsets; the +0x12C style word already exists. WIP: VC6 keeps the +0x160 border in eax (copied to edi only around GetSystemMetrics and left in eax for the non-7 return) and the +0x90 origin in ecx; ours keeps the border in edi and the origin in eax (272 vs 267)",
   "slot_classes": [
    "C_pnl_edit"
   ],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/ui/C_pnl_edit.cpp"
  },
  {
   "address": "0x4B3690",
