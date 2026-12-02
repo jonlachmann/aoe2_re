@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 860 matched, 1413 left to match (50 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 864 matched, 1409 left to match (50 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (1413)
+## Left to match (1409)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -35,7 +35,6 @@
 | 319 | `sub_5BC3A0` | 3 |  | 5_start_game_to_match |  |
 | 324 | `sub_42D5B0` | 5 |  | 4_click_random_map |  |
 | 325 | `sub_42F130` | 5 |  | 4_click_random_map |  |
-| 327 | `sub_428470` | 10 |  | 4_click_random_map |  |
 | 330 | `sub_5B7BC0` | 1 |  | 5_start_game_to_match |  |
 | 331 | `sub_520F10` | 1 |  | 5_start_game_to_match |  |
 | 332 | `sub_521870` | 1 |  | 5_start_game_to_match |  |
@@ -853,7 +852,6 @@
 | 1611 | `sub_4B1230` | 1 |  | 4_click_random_map |  |
 | 1612 | `sub_4B1390` | 1 |  | 4_click_random_map |  |
 | 1613 | `sub_4B1A20` | 6 |  | 4_click_random_map |  |
-| 1614 | `sub_4B2C00` | 1 |  | 4_click_random_map |  |
 | 1630 | `sub_4B1E60` | 5 |  | 4_click_random_map |  |
 | 1634 | `sub_4B1B80` | 1 |  | 4_click_random_map |  |
 | 1649 | `sub_5DC3F0` | 2 |  | 5_start_game_to_match |  |
@@ -897,8 +895,6 @@
 | 1710 | `sub_4AF270` | 61 |  | 4_click_random_map |  |
 | 1721 | `sub_4A2C00` | 2 |  | 4_click_random_map |  |
 | 1722 | `sub_4A2C70` | 2 |  | 4_click_random_map |  |
-| 1725 | `sub_4235C0` | 2 |  | 4_click_random_map |  |
-| 1726 | `sub_49F9C0` | 2 |  | 4_click_random_map |  |
 | 1727 | `sub_5B9DF0` | 1 |  | 5_start_game_to_match |  |
 | 1731 | `sub_499020` | 1 |  | 5_start_game_to_match |  |
 | 1732 | `sub_514410` | 1 |  | 5_start_game_to_match |  |
@@ -1420,7 +1416,7 @@
 | 2547 | `sub_48E300` | 70 |  | 5_start_game_to_match |  |
 | 2548 | `sub_531B50` | 3 |  | 5_start_game_to_match |  |
 
-## Matched (860)
+## Matched (864)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1623,7 +1619,8 @@
 | 320 | `sub_41C920` | 144 | MATCH | 1_boot_to_menu | C_vt61DF78::slot09_41C920 |
 | 321 | `sub_5FD067` | 10409 | MATCH | 1_boot_to_menu | sub_5FD067 |
 | 323 | `sub_5BB040` | 3 | MATCH | 1_boot_to_menu | C_vt62C1E0::SetByte2_5BB040 |
-| 326 | `sub_428460` | 10 | MATCH | 4_click_random_map | sub_428460 |
+| 326 | `sub_428460` | 10 | MATCH | 4_click_random_map | T669558::M_428460 |
+| 327 | `sub_428470` | 10 | MATCH | 4_click_random_map | T669558::M_428470 |
 | 328 | `sub_49F960` | 25 | MATCH | 1_boot_to_menu | C_cluster_49F630::M_49F960 |
 | 329 | `sub_49FA50` | 38 | MATCH | 1_boot_to_menu | C_cluster_49F630::M_49FA50 |
 | 334 | `sub_49F770` | 6 | MATCH | 1_boot_to_menu | S49F770::M_49F770 |
@@ -2018,6 +2015,7 @@
 | 1607 | `sub_4A1E50` | 30 | MATCH | 1_boot_to_menu | S4A1E50::M_4A1E50 |
 | 1608 | `sub_4A1EA0` | 30 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::SetChildOrder_4A1EA0 |
 | 1609 | `sub_4A05D0` | 349 | MATCH | 1_boot_to_menu | S4A05D0::M_4A05D0 |
+| 1614 | `sub_4B2C00` | 1 | MATCH | 4_click_random_map | C_pnl_btn_4B2C00::C_pnl_btn_4B2C00 |
 | 1615 | `sub_4B5950` | 1 | MATCH | 1_boot_to_menu | C_cluster_443970::M_4B5950 |
 | 1616 | `sub_4BA390` | 1 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4BA390 |
 | 1617 | `sub_4BA250` | 1 | MATCH | 1_boot_to_menu | C_pnl_lst::Hook_4BA250 |
@@ -2085,6 +2083,8 @@
 | 1720 | `sub_4B9B50` | 2 | MATCH | 4_click_random_map | S4B9B50::M_4B9B50 |
 | 1723 | `sub_49FE00` | 2 | MATCH | 1_boot_to_menu | C_vt621F64::M_49FE00 |
 | 1724 | `sub_423360` | 2 | MATCH | 4_click_random_map | Sd423360::D_423360 |
+| 1725 | `sub_4235C0` | 2 | MATCH | 4_click_random_map | Td4235c0::Other_4235c0 |
+| 1726 | `sub_49F9C0` | 2 | MATCH | 4_click_random_map | C_cluster_49F630::M_49F9C0 |
 | 1728 | `sub_421F20` | 1 | MATCH | 5_start_game_to_match | S421F20::M_421F20 |
 | 1729 | `sub_5BCA10` | 1 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BCA10 |
 | 1730 | `sub_421FC0` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::slot22_421FC0 |

@@ -80,4 +80,18 @@ int C_cluster_49F630::M_49FA50(int name)
         return (int)n;
     return 0;
 }
+
+// 0x49F9C0 — 1 when the key's +0x1C name is present in the +0x14 list, 0 for
+// a null key or a missed lookup.
+MATCH_FUNC(0x49F9C0)
+int C_cluster_49F630::M_49F9C0(T49F650Key* key)
+{
+    if (key != 0)
+    {
+        int name = key->Get_4A2060();
+        if (M_49FA50(name) != 0)
+            return 1;
+    }
+    return 0;
+}
 #pragma function(strcmp)

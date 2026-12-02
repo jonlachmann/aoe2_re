@@ -28,5 +28,6 @@ public:
 
     int M_49FA50(int name);
     void Hook_49FB00(int a1, int a2); // unresolved switch at 0x49FB00
+    int M_49F9C0(T49F650Key* key);    // 0x49F9C0 named-node presence check
     int M_49F650(T49F650Key* key, int a2, int a3);
 };

@@ -125,6 +125,23 @@ C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
     field_2a4 = 2;
 }
 
+// C_pnl_btn_4B2C00 — the 0x622838-vtable button constructor at 0x4B2C00. It
+// runs the 0x4AF0E0 pnl_btn ctor, installs the derived vtable and stores its
+// argument at the extra +0x2D4 slot. The class carries the ctor address so
+// the VC6 constructor symbol is byte-comparable.
+class C_pnl_btn_4B2C00 : public C_pnl_btn_4AF0E0 {
+public:
+    int field_2d4;                // +0x2D4
+    C_pnl_btn_4B2C00(int a1);
+};
+MATCH_FUNC(0x4B2C00)
+C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
+{
+    int v = a1;
+    field_00 = 0x622838;
+    field_2d4 = v;
+}
+
 MATCH_FUNC(0x4AF9D0)
 void C_pnl_btn::slot03_4AF9D0(int a, int b, int c, int d)
 {

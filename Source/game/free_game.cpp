@@ -2828,12 +2828,51 @@ void __cdecl sub_43EB30()
     sub_43EB50();
 }
 
-// 0x428460 — one-argument wrapper with a leading zero argument.
-extern void __stdcall sub_428470(int a1, int a2);
+// Global game/app object at 0x669558: the +0x130C window handle is reported
+// through PostMessageA and the 0x4378C0 logger by the two wrappers below.
+extern int (__stdcall *g_61C32C)(int a1, int a2, int a3, int a4);
+class T669558 {
+public:
+    char pad_00[0x130c];
+    int field_130c;               // +0x130C window handle
+    void M_428460(int a1);
+    void M_428470(int a1, int a2);
+};
 MATCH_FUNC(0x428460)
-void __stdcall sub_428460(int a1)
+void T669558::M_428460(int a1)
 {
-    sub_428470(a1, 0);
+    M_428470(a1, 0);
+}
+
+// 0x428470 — post a 0x400 (WM_USER) message to the +0x130C window with the
+// two arguments, then log the same pair through 0x4378C0.
+MATCH_FUNC(0x428470)
+void T669558::M_428470(int a1, int a2)
+{
+    int hwnd = field_130c;
+    g_61C32C(hwnd, 0x400, a1, a2);
+    sub_4378C0(g_669558, 0x64db80, a1, a2);
+}
+
+// 0x434530 — when the +0x178 marker is set, log (+0xC, 8, 0x650DC8) and
+// copy the 0x56 dwords at +0x20 into the caller buffer; return 1, else 0.
+class S434530 {
+public:
+    char pad_00[0xc];
+    int field_0c;                 // +0x0C
+    char pad_10[0x20 - 0x10];
+    int array_20[0x56];           // +0x20..+0x178
+    int field_178;                // +0x178 marker
+    int M_434530(int* out);
+};
+MATCH_FUNC(0x434530)
+int S434530::M_434530(int* out)
+{
+    if (field_178 == 0)
+        return 0;
+    sub_4378C0(field_0c, 8, 0x650dc8);
+    memcpy(out, array_20, 0x158);
+    return 1;
 }
 
 // 0x431680 — two chained helper calls.
@@ -2926,12 +2965,28 @@ extern int __cdecl sub_5F90B0(int a1);
 
 class Td4235c0 {
 public:
+    int field_00;                 // +0x00 vtable word
+    char pad_04[4];
+    void* field_08;               // +0x08 palette map
     void Other_4235c0();
 };
 class Sd423360 {
 public:
     Sd423360* D_423360(int flags);
 };
+// 0x4235C0 — reset the palette-map object: reinstall the 0x61E15C vtable and
+// release the +0x08 table when present.
+MATCH_FUNC(0x4235C0)
+void Td4235c0::Other_4235c0()
+{
+    void* p = field_08;
+    field_00 = 0x61e15c;
+    if (p)
+    {
+        sub_5F90B0((int)p);
+        field_08 = 0;
+    }
+}
 MATCH_FUNC(0x423360)
 Sd423360* Sd423360::D_423360(int flags)
 {

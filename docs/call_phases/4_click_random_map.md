@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 414 matched, 61 left to match (10 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 419 matched, 56 left to match (10 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (61)
+## Left to match (56)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -30,7 +30,6 @@
 | 423 | `sub_4B1390` | 35 |  | 4_click_random_map |  |
 | 424 | `sub_4B1A20` | 94 |  | 4_click_random_map |  |
 | 425 | `sub_4BA310` | 35 |  | 4_click_random_map |  |
-| 426 | `sub_4B2C00` | 35 |  | 4_click_random_map |  |
 | 442 | `sub_4B1E60` | 59 |  | 4_click_random_map |  |
 | 447 | `sub_4B1B80` | 35 |  | 4_click_random_map |  |
 | 468 | `sub_4BD260` | 169 | WIP | 4_click_random_map | C_cluster_4BAE20::M_4BD260 |
@@ -48,11 +47,9 @@
 | 520 | `sub_4FD4A0` | 1 |  | 4_click_random_map |  |
 | 530 | `sub_4FE3B0` | 1 |  | 4_click_random_map |  |
 | 534 | `sub_4FF020` | 1 |  | 4_click_random_map |  |
-| 535 | `sub_434530` | 1 |  | 4_click_random_map |  |
 | 536 | `sub_4FC490` | 1 |  | 4_click_random_map |  |
 | 537 | `sub_42D5B0` | 9 |  | 4_click_random_map |  |
 | 538 | `sub_42F130` | 8 |  | 4_click_random_map |  |
-| 540 | `sub_428470` | 15 |  | 4_click_random_map |  |
 | 556 | `sub_460880` | 272 |  | 4_click_random_map |  |
 | 558 | `sub_4A0A50` | 66 |  | 4_click_random_map |  |
 | 562 | `sub_461640` | 42 |  | 4_click_random_map |  |
@@ -64,11 +61,9 @@
 | 588 | `sub_4B2E30` | 1 |  | 4_click_random_map |  |
 | 594 | `sub_4A2C00` | 1 |  | 4_click_random_map |  |
 | 595 | `sub_4A2C70` | 1 |  | 4_click_random_map |  |
-| 598 | `sub_4235C0` | 1 |  | 4_click_random_map |  |
-| 599 | `sub_49F9C0` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (414)
+## Matched (419)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -353,6 +348,7 @@
 | 418 | `sub_4AF360` | 1 | MATCH | 4_click_random_map | C_cluster_4AF360::M_4AF360 |
 | 419 | `sub_4AF4D0` | 44 | MATCH | 1_boot_to_menu | C_cluster_4AF360::M_4AF4D0 |
 | 420 | `sub_4A6520` | 60 | MATCH | 1_boot_to_menu | Sc4A6520::M_4A6520 |
+| 426 | `sub_4B2C00` | 35 | MATCH | 4_click_random_map | C_pnl_btn_4B2C00::C_pnl_btn_4B2C00 |
 | 427 | `sub_4B5950` | 35 | MATCH | 1_boot_to_menu | C_cluster_443970::M_4B5950 |
 | 428 | `sub_4BA390` | 35 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4BA390 |
 | 429 | `sub_4BA250` | 35 | MATCH | 1_boot_to_menu | C_pnl_lst::Hook_4BA250 |
@@ -442,7 +438,9 @@
 | 531 | `sub_4B2A90` | 2 | MATCH | 4_click_random_map | C_vt622744::M_4B2A90 |
 | 532 | `sub_4BD5A0` | 2 | MATCH | 4_click_random_map | S4BD5A0::M_4BD5A0 |
 | 533 | `sub_4BD5B0` | 2 | MATCH | 4_click_random_map | C_cluster_4BD5A0::M_4BD5B0 |
-| 539 | `sub_428460` | 15 | MATCH | 4_click_random_map | sub_428460 |
+| 535 | `sub_434530` | 1 | MATCH | 4_click_random_map | S434530::M_434530 |
+| 539 | `sub_428460` | 15 | MATCH | 4_click_random_map | T669558::M_428460 |
+| 540 | `sub_428470` | 15 | MATCH | 4_click_random_map | T669558::M_428470 |
 | 541 | `sub_430A70` | 1 | MATCH | 1_boot_to_menu | sub_430A70 |
 | 542 | `sub_4BE010` | 1 | MATCH | 1_boot_to_menu | S4BE010::M_4BE010 |
 | 543 | `sub_4329B0` | 1 | MATCH | 1_boot_to_menu | S432Accessors::Set1C68_4329B0 |
@@ -482,6 +480,8 @@
 | 593 | `sub_4B9B50` | 1 | MATCH | 4_click_random_map | S4B9B50::M_4B9B50 |
 | 596 | `sub_49FE00` | 1 | MATCH | 1_boot_to_menu | C_vt621F64::M_49FE00 |
 | 597 | `sub_423360` | 1 | MATCH | 4_click_random_map | Sd423360::D_423360 |
+| 598 | `sub_4235C0` | 1 | MATCH | 4_click_random_map | Td4235c0::Other_4235c0 |
+| 599 | `sub_49F9C0` | 1 | MATCH | 4_click_random_map | C_cluster_49F630::M_49F9C0 |
 | 601 | `sub_4FA920` | 284 | MATCH | 4_click_random_map | C_vt6256F8::M_4FA920 |
 | 602 | `sub_4F6850` | 1039118 | MATCH | 4_click_random_map | C_vt6256F8::M_4F6850 |
 | 603 | `sub_421EC0` | 1 | MATCH | 1_boot_to_menu | C_vt62C1E0::Hook_421EC0 |
