@@ -17,6 +17,14 @@ class S4B8C30 {
 public:
     void Set_4B8C30(int a, int b, int c, int d, int e);
 };
+class S4BD5A0 {
+public:
+    int M_4BD5A0();
+};
+class S4BD490 {
+public:
+    int M_4BD490();
+};
 
 class C_vt622744 {
 public:
@@ -55,6 +63,8 @@ public:
     void M_4B1B40(int v);
     void M_4B1E60(int v);
     int M_4B2910(int a1, int a2);
+    int M_4B2A90();
+    int M_4B2A50();
 };
 
 MATCH_FUNC(0x4B1AE0)
@@ -121,6 +131,18 @@ int C_vt622744::M_4B2910(int a1, int a2)
         ((C_cluster_4BAE20*)field_100)->M_4BCF90(a1, a2, 0);
     else
         return 0;
+}
+
+MATCH_FUNC(0x4B2A90)
+int C_vt622744::M_4B2A90()
+{
+    return field_100 ? ((S4BD5A0*)field_100)->M_4BD5A0() : 0;
+}
+
+MATCH_FUNC(0x4B2A50)
+int C_vt622744::M_4B2A50()
+{
+    return field_100 ? ((S4BD490*)field_100)->M_4BD490() : 0;
 }
 
 MATCH_FUNC(0x4B6840)

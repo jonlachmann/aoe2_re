@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 821 matched, 1452 left to match (39 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 822 matched, 1451 left to match (39 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (1452)
+## Left to match (1451)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -21,7 +21,6 @@
 | 208 | `sub_4F6C50` | 4 |  | 5_start_game_to_match |  |
 | 216 | `sub_4F6610` | 1 |  | 5_start_game_to_match |  |
 | 217 | `sub_421E60` | 3 |  | 4_click_random_map |  |
-| 221 | `sub_4B2A90` | 12 |  | 4_click_random_map |  |
 | 233 | `sub_522920` | 1 | WIP | 1_boot_to_menu | C_cluster_520CE0::M_522920 |
 | 241 | `sub_4645A0` | 1 |  | 5_start_game_to_match |  |
 | 242 | `sub_5BAC30` | 2 |  | 5_start_game_to_match |  |
@@ -1459,7 +1458,7 @@
 | 2547 | `sub_48E300` | 70 |  | 5_start_game_to_match |  |
 | 2548 | `sub_531B50` | 3 |  | 5_start_game_to_match |  |
 
-## Matched (821)
+## Matched (822)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1581,6 +1580,7 @@
 | 218 | `sub_41FA40` | 4 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_41FA40 |
 | 219 | `sub_49FFC0` | 3 | MATCH | 4_click_random_map | T66EA48_421EC0::Set_49FFC0 |
 | 220 | `sub_42D470` | 2 | MATCH | 5_start_game_to_match | C_cluster_42A9F0::Get_42D470 |
+| 221 | `sub_4B2A90` | 12 | MATCH | 4_click_random_map | C_vt622744::M_4B2A90 |
 | 222 | `sub_4BD5A0` | 12 | MATCH | 4_click_random_map | S4BD5A0::M_4BD5A0 |
 | 223 | `sub_4BD5B0` | 12 | MATCH | 4_click_random_map | C_cluster_4BD5A0::M_4BD5B0 |
 | 224 | `sub_521090` | 1 | MATCH | 1_boot_to_menu | T4EE210Obj::M_521090 |
@@ -1621,7 +1621,7 @@
 | 270 | `sub_422D50` | 12 | MATCH | 1_boot_to_menu | S422D50::M_422D50 |
 | 271 | `sub_4217B0` | 251 | MATCH | 4_click_random_map | C_vt62C1E0::Get9A9_4217B0 |
 | 273 | `sub_421770` | 16 | MATCH | 4_click_random_map | S421Accessors::IsZero928_421770 |
-| 274 | `sub_4B2A50` | 1 | MATCH | 4_click_random_map | Sc4B2A50::M_4B2A50 |
+| 274 | `sub_4B2A50` | 1 | MATCH | 4_click_random_map | C_vt622744::M_4B2A50 |
 | 275 | `sub_4BD490` | 1 | MATCH | 4_click_random_map | S4BD490::M_4BD490 |
 | 276 | `sub_5BAEE0` | 2 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BAEE0 |
 | 277 | `sub_5BAEC0` | 2 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BAEC0 |

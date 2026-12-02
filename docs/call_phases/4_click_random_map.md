@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 408 matched, 67 left to match (9 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 409 matched, 66 left to match (9 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (67)
+## Left to match (66)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -52,7 +52,6 @@
 | 520 | `sub_4FD4A0` | 1 |  | 4_click_random_map |  |
 | 523 | `sub_4B28B0` | 3 |  | 4_click_random_map |  |
 | 530 | `sub_4FE3B0` | 1 |  | 4_click_random_map |  |
-| 531 | `sub_4B2A90` | 2 |  | 4_click_random_map |  |
 | 534 | `sub_4FF020` | 1 |  | 4_click_random_map |  |
 | 535 | `sub_434530` | 1 |  | 4_click_random_map |  |
 | 536 | `sub_4FC490` | 1 |  | 4_click_random_map |  |
@@ -74,7 +73,7 @@
 | 599 | `sub_49F9C0` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (408)
+## Matched (409)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -427,7 +426,7 @@
 | 511 | `sub_5BAF90` | 6 | MATCH | 4_click_random_map | S5BAFA0::GetId_5BAF90 |
 | 512 | `sub_4B2A10` | 20 | MATCH | 4_click_random_map | Sc4B2A10::M_4B2A10 |
 | 513 | `sub_4BD400` | 20 | MATCH | 4_click_random_map | S4BD400::M_4BD400 |
-| 514 | `sub_4B2A50` | 16 | MATCH | 4_click_random_map | Sc4B2A50::M_4B2A50 |
+| 514 | `sub_4B2A50` | 16 | MATCH | 4_click_random_map | C_vt622744::M_4B2A50 |
 | 515 | `sub_4BD490` | 16 | MATCH | 4_click_random_map | S4BD490::M_4BD490 |
 | 516 | `sub_5BAFC0` | 6 | MATCH | 4_click_random_map | S5BAFA0::Get_5BAFC0 |
 | 517 | `sub_4B26F0` | 6 | MATCH | 4_click_random_map | Sc4B26F0::M_4B26F0 |
@@ -440,6 +439,7 @@
 | 527 | `sub_421D60` | 1 | MATCH | 4_click_random_map | S421CF0::GetCA_421D60 |
 | 528 | `sub_421D30` | 1 | MATCH | 1_boot_to_menu | C_vt62C1E0::ClearC9_421D30 |
 | 529 | `sub_421820` | 1 | MATCH | 4_click_random_map | C_cluster_421820::Get9D0_421820 |
+| 531 | `sub_4B2A90` | 2 | MATCH | 4_click_random_map | C_vt622744::M_4B2A90 |
 | 532 | `sub_4BD5A0` | 2 | MATCH | 4_click_random_map | S4BD5A0::M_4BD5A0 |
 | 533 | `sub_4BD5B0` | 2 | MATCH | 4_click_random_map | C_cluster_4BD5A0::M_4BD5B0 |
 | 539 | `sub_428460` | 15 | MATCH | 4_click_random_map | sub_428460 |
