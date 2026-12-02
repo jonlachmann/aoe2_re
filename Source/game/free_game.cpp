@@ -3587,9 +3587,11 @@ S43E740* S43E740::M_43E740()
 extern int (__stdcall *g_61c324)();
 extern int (__stdcall *g_61c320)();
 extern int (__stdcall *g_61c308)(int a1, int a2);
+extern int (__stdcall *g_61c31c)(int a1);
 class T66EA48_421EC0 {
 public:
     void Other_49FFB0();
+    void Set_49FFC0();
 };
 extern char g_66ea48;
 class T41FA40_421EC0 {
@@ -3603,8 +3605,28 @@ public:
     char pad_1f8[0x200 - 0x1f8];  // +0x1F8..+0x200
     int field_200;                // +0x200 active flag
     int field_204;                // +0x204 early-exit flag
+    void Hook_421E60();
     void Hook_421EC0();
 };
+
+// 0x421E60 — restore the +0x1F4 cursor through 0x41FA40 with the 0x7F02
+// cursor id, clear the +0x200 active flag and the 0x66EA48 manager through
+// 0x49FFC0, then run the 0x61C3xx callbacks and 0x61C31C when +0x204 is set.
+MATCH_FUNC(0x421E60)
+void C_vt62C1E0::Hook_421E60()
+{
+    if (field_1f4)
+        ((T41FA40_421EC0*)this)->Other_41FA40(g_61c308(0, 0x7f02));
+    ((T66EA48_421EC0*)&g_66ea48)->Set_49FFC0();
+    int v = field_204;
+    field_200 = 0;
+    if (v != 0)
+    {
+        if (g_61c324())
+            g_61c320();
+        g_61c31c(field_204);
+    }
+}
 
 MATCH_FUNC(0x421EC0)
 void C_vt62C1E0::Hook_421EC0()
