@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 422 matched, 53 left to match (11 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 424 matched, 51 left to match (12 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (53)
+## Left to match (51)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -17,10 +17,9 @@
 | 229 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
 | 234 | `sub_4F0480` | 1 |  | 4_click_random_map |  |
 | 236 | `sub_4EE2D0` | 2 |  | 4_click_random_map |  |
-| 237 | `sub_521470` | 4 |  | 4_click_random_map |  |
+| 237 | `sub_521470` | 4 | WIP | 4_click_random_map | C_cluster_520CE0::M_521470 |
 | 250 | `sub_4F4920` | 1 |  | 4_click_random_map |  |
 | 259 | `sub_4F5AB0` | 1 |  | 4_click_random_map |  |
-| 264 | `sub_464610` | 1 |  | 4_click_random_map |  |
 | 267 | `sub_5BAB10` | 1 |  | 4_click_random_map |  |
 | 278 | `sub_5BB000` | 17 | WIP | 1_boot_to_menu | C_vt62C1E0::Set_5BB000 |
 | 364 | `sub_4A2D50` | 1 |  | 4_click_random_map | panel_ez::setup_shadow_area |
@@ -35,7 +34,6 @@
 | 474 | `sub_5AC0F0` | 8 |  | 4_click_random_map |  |
 | 475 | `sub_4FC3B0` | 1 |  | 4_click_random_map |  |
 | 478 | `sub_4FC7D0` | 1 |  | 4_click_random_map |  |
-| 481 | `sub_4316A0` | 1 |  | 4_click_random_map |  |
 | 482 | `sub_4FB500` | 1 |  | 4_click_random_map |  |
 | 496 | `sub_4FAB10` | 2 |  | 4_click_random_map |  |
 | 501 | `sub_4FA930` | 6 |  | 4_click_random_map |  |
@@ -60,7 +58,7 @@
 | 595 | `sub_4A2C70` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (422)
+## Matched (424)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -220,6 +218,7 @@
 | 261 | `sub_421B60` | 1 | MATCH | 1_boot_to_menu | S421Accessors::Set9D0_421B60 |
 | 262 | `sub_5FCA3B` | 1 | MATCH | 1_boot_to_menu | Set_5FCA3B |
 | 263 | `sub_465110` | 1 | MATCH | 4_click_random_map | S465110::M_465110 |
+| 264 | `sub_464610` | 1 | MATCH | 4_click_random_map | C_global_6645C4::Other_464610 |
 | 265 | `sub_5BB140` | 4 | MATCH | 4_click_random_map | S5BGetBulk::Get_5BB140 |
 | 266 | `sub_5BB150` | 4 | MATCH | 4_click_random_map | S5BGetBulk::Get_5BB150 |
 | 268 | `sub_5BAD80` | 2 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BAD80 |
@@ -393,6 +392,7 @@
 | 477 | `sub_4A2040` | 3 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::M_4A2040 |
 | 479 | `sub_4A4010` | 4 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A4010 |
 | 480 | `sub_432C50` | 1 | MATCH | 4_click_random_map | S432Accessors::M_432C50 |
+| 481 | `sub_4316A0` | 1 | MATCH | 4_click_random_map | C_global_66451C::Hook_4316A0 |
 | 483 | `sub_431750` | 1 | MATCH | 4_click_random_map | S431750::Check_431750 |
 | 484 | `sub_431740` | 1 | MATCH | 4_click_random_map | S431740::Check_431740 |
 | 485 | `sub_5BAD70` | 2 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BAD70 |

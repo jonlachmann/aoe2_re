@@ -825,3 +825,52 @@ void C_global_6645C4::M_53BD10(int a, int b)
         break;
     }
 }
+
+class S5BGetBulk {
+public:
+    unsigned char Get_5BB140();
+    unsigned char Get_5BB150();
+};
+class C_vt62C1E0 {
+public:
+    void SetByte_5BB1E0(unsigned char v);
+    void SetByte_5BB1F0(unsigned char v);
+    void M_5BAB10(int a1);
+};
+class S421Accessors {
+public:
+    void Set9B3_421B90(int v);
+    void Set9BE_421C20(int v);
+};
+class S421C00 {
+public:
+    void Set_421C30(int index, int v);
+};
+class S421CF0 {
+public:
+    void ConditionCA_421D90(unsigned char v);
+};
+
+// 0x464610 — sync the global object's read/write bytes and nine-cell table:
+// read +0x123D/+0x123E (0x5BB140/0x5BB150), run 0x5BAB10 on this->+0x134, write
+// the two bytes back (0x5BB1E0/0x5BB1F0), set +0x9B3/+0x9BE from this->+0x11C/
+// +0x120 (0x421B90/0x421C20), copy this->+0x128[0..8] into the +0x9C0 table
+// (0x421C30), and condition CA from this->+0x13C (0x421D90). All dispatches run
+// on the global object at 0x6645C4.
+MATCH_FUNC(0x464610)
+void C_global_6645C4::Other_464610()
+{
+    unsigned char a = ((S5BGetBulk*)g_p6645c4)->Get_5BB140();
+    unsigned char b = ((S5BGetBulk*)g_p6645c4)->Get_5BB150();
+    ((C_vt62C1E0*)g_p6645c4)->M_5BAB10(field_134);
+    ((C_vt62C1E0*)g_p6645c4)->SetByte_5BB1E0(a);
+    ((C_vt62C1E0*)g_p6645c4)->SetByte_5BB1F0(b);
+    ((S421Accessors*)g_p6645c4)->Set9B3_421B90(field_11c);
+    ((S421Accessors*)g_p6645c4)->Set9BE_421C20(field_120);
+    for (int i = 0; i < 9; i++)
+    {
+        S421C00* tbl = (S421C00*)g_p6645c4;
+        tbl->Set_421C30(i, array_128[i]);
+    }
+    ((S421CF0*)g_p6645c4)->ConditionCA_421D90(field_13c);
+}

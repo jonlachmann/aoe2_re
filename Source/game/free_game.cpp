@@ -1721,6 +1721,13 @@ MATCH_FUNC(0x432CB0)
 int S432Accessors::Get352C_432CB0() { return field_352c; }
 
 extern void __cdecl sub_4316A0();
+class C_global_66451C {
+public:
+    void Init_42FD60();
+    void Init_42FD20();
+    void Hook_4308C0();
+    void Hook_4316A0();
+};
 #pragma intrinsic(strcpy)
 
 // 0x432C50 — when the first argument is zero, run 0x4316A0 and clear the
@@ -1731,7 +1738,7 @@ void S432Accessors::M_432C50(int a1, char* a2)
 {
     if (a1 == 0)
     {
-        sub_4316A0();
+        ((C_global_66451C*)this)->Hook_4316A0();
         field_352c = 0;
         return;
     }
@@ -2908,11 +2915,10 @@ class S431680 {
 public:
     void M_431680();
 };
-extern void __cdecl sub_4316A0();
 MATCH_FUNC(0x431680)
 void S431680::M_431680()
 {
-    sub_4316A0();
+    ((C_global_66451C*)this)->Hook_4316A0();
     ((T431710*)this)->Other_431710();
 }
 
@@ -3780,12 +3786,6 @@ public:
 class C_cluster_42AEE0 {
 public:
     void M_42AE50();
-};
-class C_global_66451C {
-public:
-    void Init_42FD60();
-    void Init_42FD20();
-    void Hook_4308C0();
 };
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it

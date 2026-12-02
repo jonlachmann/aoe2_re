@@ -9,7 +9,9 @@
 
 class C_global_66451C {
 public:
-    char pad_00[0x17e4];
+    char pad_00[0x10e0];
+    int field_10e0;               // +0x10E0
+    char pad_10e4[0x17e4 - 0x10e4];
     int field_17e4;               // +0x17E4
     char pad_17e8[0x17f8 - 0x17e8];
     int field_17f8;               // +0x17F8
@@ -28,7 +30,9 @@ public:
     char pad_1bb0[0x1bb4 - 0x1bb0];
     int field_1bb4;               // +0x1BB4
     int field_1bb8;               // +0x1BB8
-    char pad_1bbc[0x2008 - 0x1bbc];
+    char pad_1bbc[0x1e44 - 0x1bbc];
+    int array_1e44[10];           // +0x1E44
+    char pad_1e6c[0x2008 - 0x1e6c];
     int field_2008;               // +0x2008
     char pad_200C[0x267C - 0x200C];
     int array_267C[0x40];         // +0x267C
@@ -39,4 +43,6 @@ public:
     void Set_432B30(int index, int v);
     void Init_42FD20();
     void Init_42FD60();
+    void Hook_4316A0();           // 0x4316A0
+    void M_427550(int a1, char* a2, int a3, int a4, int a5, int a6);
 };

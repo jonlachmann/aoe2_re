@@ -79,7 +79,9 @@ public:
     int M_5215F0(int a1);
     int M_521DC0(int a1);
     void M_521BE0(int a1);
-    void M_521470(int a1);
+    int M_521470(int a1);
+    int M_521AC0(int a1);
+    int M_521A10(int a1);
     void M_5214E0();
     void M_522C30();
     void M_522C50();

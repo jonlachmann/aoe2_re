@@ -13,7 +13,16 @@ public:
     int* field_10;                // +0x10 row capacity table
     char pad_14[0x18 - 0x14];
     int* arr_18;                  // +0x18 table base
-    char pad_1c[0x154 - 0x1c];
+    char pad_1c[0x11c - 0x1c];
+    int field_11c;                // +0x11C
+    int field_120;                // +0x120
+    char pad_124[0x128 - 0x124];
+    unsigned char array_128[9];   // +0x128
+    char pad_131[0x134 - 0x131];
+    int field_134;                // +0x134
+    char pad_138[0x13c - 0x138];
+    unsigned char field_13c;      // +0x13C
+    char pad_13d[0x154 - 0x13d];
     int field_154;                // +0x154
     char pad_158[0x2cc - 0x158];
     int field_2cc;                // +0x2CC
@@ -32,4 +41,5 @@ public:
     void M_539C80();
     void M_53A1C0(int unused);
     void M_53BD10(int a, int b);
+    void Other_464610();          // 0x464610
 };

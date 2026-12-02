@@ -168,6 +168,37 @@ void C_cluster_520CE0::M_5214E0()
     }
 }
 
+// 0x521470 — release one key. Gate on +0x00; remember the Find_5219B0 hit in a
+// register across Find_5219E0. A +0x7C hit releases through 0x521AC0 and
+// decrements +0x5A4; on that miss the remembered +0x80 hit releases through
+// 0x521A10 and decrements +0x5A0. Only those two tails reach the shared
+// +0x5A8 increment; every miss returns 0.
+// WIP: same 112-byte instruction set as the original but VC6 merges the two
+// identical success tails at the later site; the original keeps the first.
+WIP_FUNC(0x521470)
+int C_cluster_520CE0::M_521470(int a1)
+{
+    if (field_0 == 0)
+    {
+        int t = Find_5219B0(a1);
+        if (Find_5219E0(a1) != 0)
+        {
+            if (M_521AC0(a1) == 0)
+                return 0;
+            field_5a4--;
+            field_5a8++;
+            return 1;
+        }
+        if (t != 0 && M_521A10(a1) != 0)
+        {
+            field_5a0--;
+            field_5a8++;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x5219B0)
 int C_cluster_520CE0::Find_5219B0(int a2)
 {
