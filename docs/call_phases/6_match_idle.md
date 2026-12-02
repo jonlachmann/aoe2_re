@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 256 matched, 559 left to match (25 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 257 matched, 558 left to match (25 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (559)
+## Left to match (558)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -27,7 +27,6 @@
 | 46 | `sub_51FEB0` | 6007 |  | 5_start_game_to_match |  |
 | 47 | `sub_5E5CB0` | 6007 |  | 5_start_game_to_match |  |
 | 48 | `sub_526810` | 5454 |  | 5_start_game_to_match |  |
-| 52 | `sub_5D3FE0` | 6007 |  | 5_start_game_to_match |  |
 | 68 | `sub_48B300` | 6007 |  | 5_start_game_to_match |  |
 | 71 | `sub_4DA4B0` | 6079 |  | 5_start_game_to_match |  |
 | 72 | `sub_5C6BD0` | 6007 |  | 5_start_game_to_match |  |
@@ -566,7 +565,7 @@
 | 878 | `sub_4845F0` | 3 |  | 5_start_game_to_match |  |
 | 879 | `sub_48BD90` | 1 |  | 5_start_game_to_match |  |
 
-## Matched (256)
+## Matched (257)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -600,6 +599,7 @@
 | 49 | `sub_41C840` | 6007 | MATCH | 5_start_game_to_match | S41C840::Inc_41C840 |
 | 50 | `sub_41F840` | 18021 | MATCH | 3_click_single_player | S41F840Lookup::Entry_41F840 |
 | 51 | `sub_4E85F0` | 6007 | MATCH | 5_start_game_to_match | C_scr_game::M_4E85F0 |
+| 52 | `sub_5D3FE0` | 6007 | MATCH | 5_start_game_to_match | C_view::slot08_5D3FE0 |
 | 53 | `sub_4A08C0` | 288498 | MATCH | 1_boot_to_menu | C_pnl_edit::Hook_4A08C0 |
 | 54 | `sub_41F8A0` | 6007 | MATCH | 5_start_game_to_match | S41F8A0::M_41F8A0 |
 | 55 | `sub_41D670` | 6127 | MATCH | 1_boot_to_menu | sub_41D670 |

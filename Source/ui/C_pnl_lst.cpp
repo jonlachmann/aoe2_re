@@ -10,6 +10,7 @@ extern int (__stdcall *g_61C3C8)();
 class S4BBA00 {
 public:
     void M_4BBA40(int v);
+    void M_4BBA80(int a1, int a2);
 };
 
 class C_vt622744 {
@@ -36,10 +37,14 @@ public:
     int field_140;                // +0x140
     int field_144;                // +0x144
     void* field_148;              // +0x148
-    char pad_14c[0x168 - 0x14c];
+    char pad_14c[0x158 - 0x14c];
+    int field_158;                // +0x158
+    int field_15c;                // +0x15C
+    char pad_160[0x168 - 0x160];
     int field_168;                // +0x168
 
     void M_4B1AE0(int v);
+    void M_4B1AB0(int a1, int a2);
     void M_4B1B10(int v);
     void M_4B1B40(int v);
     void M_4B1E60(int v);
@@ -55,6 +60,15 @@ void C_vt622744::M_4B1AE0(int v)
         if (field_148 == 0)
             ((S4BBA00*)field_f8)->M_4BBA40(v);
     }
+}
+
+MATCH_FUNC(0x4B1AB0)
+void C_vt622744::M_4B1AB0(int a1, int a2)
+{
+    field_158 = a1;
+    field_15c = a2;
+    if (field_f8 != 0)
+        ((S4BBA00*)field_f8)->M_4BBA80(a1, a2);
 }
 
 MATCH_FUNC(0x4B1B10)

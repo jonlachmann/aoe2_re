@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 818 matched, 1455 left to match (39 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 820 matched, 1453 left to match (39 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (1455)
+## Left to match (1453)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -823,7 +823,6 @@
 | 1514 | `sub_5DEF00` | 1 |  | 5_start_game_to_match |  |
 | 1515 | `sub_5D1F50` | 1 |  | 5_start_game_to_match |  |
 | 1516 | `sub_5D40F0` | 1 |  | 5_start_game_to_match |  |
-| 1517 | `sub_5D3FE0` | 12064 |  | 5_start_game_to_match |  |
 | 1519 | `sub_5D2410` | 1 |  | 5_start_game_to_match |  |
 | 1520 | `sub_5D3B30` | 4 |  | 5_start_game_to_match |  |
 | 1521 | `sub_5D3F00` | 5 |  | 5_start_game_to_match |  |
@@ -881,7 +880,6 @@
 | 1630 | `sub_4B1E60` | 5 |  | 4_click_random_map |  |
 | 1632 | `sub_4B1E00` | 1 |  | 4_click_random_map |  |
 | 1634 | `sub_4B1B80` | 1 |  | 4_click_random_map |  |
-| 1638 | `sub_4B1AB0` | 1 |  | 4_click_random_map |  |
 | 1639 | `sub_4B2AD0` | 1 |  | 4_click_random_map |  |
 | 1641 | `sub_4B2810` | 1 |  | 4_click_random_map |  |
 | 1649 | `sub_5DC3F0` | 2 |  | 5_start_game_to_match |  |
@@ -1462,7 +1460,7 @@
 | 2547 | `sub_48E300` | 70 |  | 5_start_game_to_match |  |
 | 2548 | `sub_531B50` | 3 |  | 5_start_game_to_match |  |
 
-## Matched (818)
+## Matched (820)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1994,6 +1992,7 @@
 | 1505 | `sub_4CE690` | 1 | MATCH | 5_start_game_to_match | S4CGetBulk::Get_4CE690 |
 | 1508 | `sub_41F610` | 1 | MATCH | 5_start_game_to_match | C_vt61DF78::Set_41F610 |
 | 1512 | `sub_4DA4A0` | 58 | MATCH | 5_start_game_to_match | S4DA4A0::M_4DA4A0 |
+| 1517 | `sub_5D3FE0` | 12064 | MATCH | 5_start_game_to_match | C_view::slot08_5D3FE0 |
 | 1518 | `sub_5C53B0` | 1 | MATCH | 5_start_game_to_match | C_cluster_443970::M_5C53B0 |
 | 1523 | `sub_522EB0` | 147 | MATCH | 1_boot_to_menu | C_cluster_522EB0::C_cluster_522EB0 |
 | 1524 | `sub_522C70` | 147 | MATCH | 1_boot_to_menu | S522C70::M_522C70 |
@@ -2056,6 +2055,7 @@
 | 1635 | `sub_4BBC20` | 3 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BBC20 |
 | 1636 | `sub_4B5A10` | 1 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4B5A10 |
 | 1637 | `sub_4B8C70` | 1 | MATCH | 1_boot_to_menu | S4B8C70::Set_4B8C70 |
+| 1638 | `sub_4B1AB0` | 1 | MATCH | 4_click_random_map | C_vt622744::M_4B1AB0 |
 | 1640 | `sub_4BD5E0` | 1 | MATCH | 1_boot_to_menu | S4BD5E0::M_4BD5E0 |
 | 1642 | `sub_4E45C0` | 2 | MATCH | 5_start_game_to_match | C_scr_game::Layout_4E45C0 |
 | 1643 | `sub_522F90` | 100 | MATCH | 1_boot_to_menu | C_cluster_522CD0::M_522F90 |

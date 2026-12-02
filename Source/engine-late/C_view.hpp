@@ -406,8 +406,7 @@ public:
     unsigned char mode;          // +0x144
     unsigned char mode2;          // +0x145
     unsigned char f146;           // +0x146 scroll-blit cache valid
-    char pad_147[0x18c - 0x147];
-    int f18c;                     // +0x18C
+    char pad_147[0x18c - 0x147];    int f18c;                     // +0x18C
     int f190;                     // +0x190
     int f194;                     // +0x194
     ViewSpanSet** spans;          // +0x198 [shape][+0x1B4] tile row spans
@@ -435,6 +434,7 @@ public:
     void Sub_5D4DC0();
     void Sub_5D5050(int a, ViewDrawArea* area);
     void Sub_5D5AB0();
+    void slot08_5D3FE0(int a);   // 0x5D3FE0 shared slot +0x20 body
 
     int Rect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);
     int Pick_5D6140(unsigned char mode, unsigned char mode2, ViewPoint* pt, int a4,

@@ -1,4 +1,13 @@
 #include "C_view.hpp"
+#include "ui/C_pnl_edit.hpp"
+
+MATCH_FUNC(0x5D3FE0)
+void C_view::slot08_5D3FE0(int a)
+{
+    ((C_pnl_edit*)this)->Hook_4A08C0(a);
+    if (a == 2)
+        f146 = 0;
+}
 
 extern int g_74079c;
 
