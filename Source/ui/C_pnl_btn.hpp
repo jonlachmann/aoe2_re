@@ -83,7 +83,8 @@ public:
     short field_200;              // +0x200 state count
     short field_202;              // +0x202
     int field_204;                // +0x204
-    char pad_208[0x210 - 0x208];
+    void* field_208;              // +0x208 owned block released by 0x4AF270
+    char pad_20c[0x210 - 0x20c];
     int field_210;                // +0x210 press time
     int field_214[9];             // +0x214 text colour
     int field_238[9];             // +0x238 shadow colour
@@ -111,6 +112,7 @@ public:
     void M_4B0E30();
 
     void M_4AF8D0(short v);
+    void M_4AF270();              // 0x4AF270 release per-state text lines and +0x208
     int M_4AF8F0(int v);
     void GetColors_4AFA60(short index, int* color, int* shadow);
     int GetText_4AFA20(short index, char** line1, char** line2);

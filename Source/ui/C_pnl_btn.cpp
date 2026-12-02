@@ -3,6 +3,40 @@
 
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 extern short (__stdcall *g_61C2C0)(int a1);
+extern int __cdecl sub_5F90B0(int a1);
+
+class T4A03B0 {
+public:
+    void Other_4A03B0();
+};
+
+// 0x4AF270 — release the 9 per-state text-line 1 and 2 pointers at +0x1A4/
+// +0x1C8, then the +0x208 owned block, reinstalling the 0x6224E4 vtable and
+// forwarding to the 0x4A03B0 base destructor.
+MATCH_FUNC(0x4AF270)
+void C_pnl_btn::M_4AF270()
+{
+    *(int*)this = 0x6224E4;
+    for (int i = 0; i < 9; i++)
+    {
+        if (field_1a4[i] != 0)
+        {
+            sub_5F90B0((int)field_1a4[i]);
+            field_1a4[i] = 0;
+        }
+        if (field_1c8[i] != 0)
+        {
+            sub_5F90B0((int)field_1c8[i]);
+            field_1c8[i] = 0;
+        }
+    }
+    if (field_208 != 0)
+    {
+        sub_5F90B0((int)field_208);
+        field_208 = 0;
+    }
+    ((T4A03B0*)this)->Other_4A03B0();
+}
 
 MATCH_FUNC(0x4A0750)
 void C_pnl_btn::slot02_4A0750(int a1, int a2, int a3, int a4)

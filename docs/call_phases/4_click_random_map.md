@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 419 matched, 56 left to match (11 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 420 matched, 55 left to match (11 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (56)
+## Left to match (55)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -57,13 +57,12 @@
 | 571 | `sub_4BA100` | 53 |  | 4_click_random_map |  |
 | 572 | `sub_4A03B0` | 104 |  | 4_click_random_map |  |
 | 575 | `sub_4B7FF0` | 1 |  | 4_click_random_map |  |
-| 580 | `sub_4AF270` | 42 |  | 4_click_random_map |  |
 | 588 | `sub_4B2E30` | 1 |  | 4_click_random_map |  |
 | 594 | `sub_4A2C00` | 1 | WIP | 4_click_random_map | C_vt622060_4A2C00::~C_vt622060_4A2C00 |
 | 595 | `sub_4A2C70` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (419)
+## Matched (420)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -466,6 +465,7 @@
 | 577 | `sub_51EAE0` | 4 | MATCH | 1_boot_to_menu | T4B83D0Obj214::M_51EAE0 |
 | 578 | `sub_4BE6D0` | 4 | MATCH | 1_boot_to_menu | sub_4BE6D0 |
 | 579 | `sub_4AF250` | 33 | MATCH | 4_click_random_map | Sd4AF250::D_4AF250 |
+| 580 | `sub_4AF270` | 42 | MATCH | 4_click_random_map | C_pnl_btn::M_4AF270 |
 | 581 | `sub_4B2C20` | 9 | MATCH | 4_click_random_map | Sd4B2C20::D_4B2C20 |
 | 582 | `sub_4B2C40` | 9 | MATCH | 4_click_random_map | sub_4B2C40 |
 | 583 | `sub_4B59D0` | 3 | MATCH | 4_click_random_map | Sd4B59D0::D_4B59D0 |
