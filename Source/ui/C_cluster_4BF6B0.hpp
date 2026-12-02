@@ -1,11 +1,55 @@
-// C_cluster_4BF6B0 — cluster anchored at 0x4BF6B0 (ui region).
-// This TU carries the single byte-verified out-struct clear. The original is a
-// plain member entry point taking an explicit pointer; it stays non-static.
+// C_cluster_4BF6B0 — grid of 0x18-byte list nodes (ui region, 0x4BF5F0..0x4BF840).
+// One object: +0x08 child list (each child is the same class), +0x0C map,
+// +0x14/+0x18 width/height, +0x34 row pointers. Nodes form a doubly linked
+// priority list (sorted by key, +0x0C) hanging off a head node.
+// The class map also names 0x4BF790..0x4BF810 C_cluster_4BF790; same object.
 #pragma once
 
 #include "Function.hpp"
 
+struct GridNode4BF6B0 {
+    int a;                       // +0x00
+    int b;                       // +0x04
+    int c;                       // +0x08
+    float key;                   // +0x0C
+    GridNode4BF6B0* next;        // +0x10
+    GridNode4BF6B0* prev;        // +0x14
+};
+
+// One 0x1C-byte map tile of the map's +0x8E8C row table (terrain at +5).
+struct MapTile4BF6B0 {
+    char pad_00[5];
+    unsigned char terrain;       // +0x05
+    char pad_06[0x1c - 6];
+};
+
+class C_cluster_4BF6B0;
+
+struct GridLink4BF6B0 {
+    C_cluster_4BF6B0* obj;       // +0x00
+    GridLink4BF6B0* next;        // +0x04
+};
+
 class C_cluster_4BF6B0 {
 public:
+    int field_00;                // +0x00
+    int field_04;                // +0x04
+    GridLink4BF6B0* children;    // +0x08
+    void* map;                   // +0x0C
+    MapTile4BF6B0** tiles;       // +0x10 map tile rows (map->Get_47D9E0())
+    int width;                   // +0x14
+    int height;                  // +0x18
+    int width_m1;                // +0x1C
+    int height_m1;               // +0x20
+    int pad_24[4];               // +0x24
+    GridNode4BF6B0** rows;       // +0x34
+
+    void Propagate_4BF5F0();
+    void SetMap_4BF610(void* m);
     void Set_4BF6B0(int* out);
+    void Push_4BF700(GridNode4BF6B0* head, int x, int y, int c, float key);
+    GridNode4BF6B0* Pop_4BF790(GridNode4BF6B0* head, int* a, int* b, int* c);
+    void Insert_4BF7D0(GridNode4BF6B0* after, GridNode4BF6B0* n);
+    void Unlink_4BF810(GridNode4BF6B0* n);
+    void ClearLinks_4BF840();
 };

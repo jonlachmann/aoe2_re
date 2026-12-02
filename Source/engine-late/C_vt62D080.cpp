@@ -43,6 +43,24 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void SetRedraw(int a);
+    virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12();
+    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
+    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
+    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68();
+    virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72();
+    virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76();
+    virtual void Slot77();                                       // +0x134
 };
 class E5DF_View : public E5DF_Panel {
 public:
@@ -57,6 +75,8 @@ public:
     char pad_8bc[0x8c8 - 0x8bc];
     int f8c8;                     // +0x8C8
     int EdgeScroll_5DF040();
+    int Base_4A1160();
+    int Update_5DF020();
 };
 
 // The dead `(elapsed = 0, 1)` in the scrolling-flag test keeps `elapsed = now -
@@ -134,5 +154,16 @@ int E5DF_View::EdgeScroll_5DF040()
 #else
     return 0;
 #endif
+}
+
+// 0x5DF020 — main game view slot 19 (update): edge scroll, slot 77, then the
+// panel-base update 0x4A1160. Placed after 0x5DF040 on purpose: 0x5DF040 only
+// matches as the first function in this TU.
+MATCH_FUNC(0x5DF020)
+int E5DF_View::Update_5DF020()
+{
+    EdgeScroll_5DF040();
+    Slot77();
+    return Base_4A1160();
 }
 

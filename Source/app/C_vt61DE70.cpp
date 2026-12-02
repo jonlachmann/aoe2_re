@@ -1,4 +1,5 @@
 #include "C_vt61DE70.hpp"
+#include "C_vt61DEB8.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -36,10 +37,30 @@ void C_vt61DE70::M_41ADB0(int a, int b)
     f[0x10 / 4] = b;
 }
 
+MATCH_FUNC(0x41AE50)
+void C_vt61DE70::Draw_41AE50(short facing, int x, int y, int a4, int a5,
+                             int a6, int a7, C_vt61DEB8_View* view)
+{
+    if (field_16) {
+        if (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94 && field_04)
+            ((C_vt61DEB8_Drawer*)field_04)->Draw_525D20(facing, (short)field_14,
+                field_0C + x, field_10 + y, a4, a5, a6, a7, 0);
+    } else if (field_04)
+        ((C_vt61DEB8_Drawer*)field_04)->Draw_525D20(facing, (short)field_14,
+            field_0C + x, field_10 + y, a4, a5, a6, a7, 0);
+}
+
 MATCH_FUNC(0x41AF50)
 void C_vt61DE70::Set_41AF50(unsigned short v)
 {
     *(unsigned short*)((char*)this + 0x14) = v;
+}
+
+MATCH_FUNC(0x41AF60)
+void C_vt61DE70::Shadow_41AF60(short facing, C_vt61DEB8_View* view)
+{
+    if (field_04)
+        ((C_vt61DEB8_Drawer*)field_04)->Shadow_525880(0, 1, facing, view, 0, 0);
 }
 
 MATCH_FUNC(0x41AF90)

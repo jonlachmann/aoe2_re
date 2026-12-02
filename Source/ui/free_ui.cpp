@@ -2741,11 +2741,19 @@ void S51CE40::M_51CE40()
 // ids go to the frame handler vtable slots by +0x2885C. Owner class unknown
 // (not C_vt6239A8 as far as known); guest-only body (imports guest globals).
 #ifndef MATCHED_NATIVE
+// 0x78-byte command/label node (0x4C7540/0x4C7660), kept in a name-sorted
+// binary tree at parser +0x28854 (left +0x70 when the node name is greater).
 struct RmsCmd_4C7900 {
-    char name_00[0x68];
+    char name_00[0x64];
+    unsigned char kind_64;        // 0 = label, 1/2 = defined constants
+    char pad_65[3];
     int id_68;
     unsigned char arg_type_6c[4];
+    RmsCmd_4C7900* left_70;
+    RmsCmd_4C7900* right_74;
 };
+extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocator
+extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_73fe44;
@@ -2767,7 +2775,16 @@ public:
     virtual void Cmd24(RmsCmd_4C7900* c);
     virtual void Cmd28(RmsCmd_4C7900* c);
 
-    char pad_04[0x2885c - 4];
+    char pad_04[0x2884c - 4];
+    unsigned char flag_2884c;     // set by 0x4C81C0 frame 0x4F
+    unsigned char flag_2884d;     // frame 0x3E
+    unsigned char flag_2884e;     // frame 0x2A
+    unsigned char flag_2884f;     // frame 0x2F
+    unsigned char flag_28850;     // frame 0x22
+    unsigned char flag_28851;     // frame 0x11
+    char pad_28852[2];
+    RmsCmd_4C7900* cmds_28854;    // name tree root
+    RmsCmd_4C7900* label_28858;   // last label hit by 0x4C7420/0x4C74C0
     int frame_2885c;
     int remark_depth_28860;
     int in_brace_28864;
@@ -2777,21 +2794,220 @@ public:
     unsigned char random_depth_2ef90;
     char pad_2ef91[3];
     int random_pct_2ef94[(0x2f124 - 0x2ef94) / 4];
-    int random_state_2f124[(0x2f7dc - 0x2f124) / 4];
+    int random_state_2f124[(0x2f2b4 - 0x2f124) / 4];
+    int f2f2b4;
+    int f2f2b8;
+    char pad_2f2bc[0x2f44c - 0x2f2bc];
+    int f2f44c;
+    char pad_2f450[0x2f4b4 - 0x2f450];
+    int f2f4b4;
+    int f2f4b8;
+    char pad_2f4bc[0x2f64c - 0x2f4bc];
+    int f2f64c;
+    char pad_2f650[0x2f7dc - 0x2f650];
     int arg_int_2f7dc[4];
     char arg_str_2f7ec[4][100];
     RmsCmd_4C7900* arg_cmd_2f97c[4];
 
     void sub_4C6DE0(int a, char* s);
     void sub_4C6E50(char* s, int a);
+    char sub_4C70C0(int tok, char* out);
     char sub_4C7190(int tok, int* out);
     char sub_4C7220(int tok, char* out);
     char sub_4C7420(int tok, char* out);
     char sub_4C74C0(int tok, RmsCmd_4C7900** out);
     void sub_4C7540(char* s, int a, int b, int c, int d, int e, int f);
+    void sub_4C7620(int a, int b, int c, int d, int e, int f);
+    void sub_4C7660(char* s, int a, int b, int c, int d, int e, int f);
+    RmsCmd_4C7900* sub_4C7730(RmsCmd_4C7900* p, int n, char dir);
+    int sub_4C77F0(char* a, char* b);
+    RmsCmd_4C7900* sub_4C7870(char* s);
+    void sub_4C78B0(RmsCmd_4C7900** pp);
     void sub_4C81C0(int id);
     char Parse_4C7900(int tok, RmsCmd_4C7900* cmd);
 };
+
+// 0x4C7420..0x4C78B0 — RMS token -> word/command lookups and the name tree
+// (insert 0x4C7540 tree / 0x4C7660 sorted list, 0x4C7730 list->tree
+// balance, 0x4C77F0 strcmp-like compare, 0x4C7870 find, 0x4C78B0 free).
+MATCH_FUNC(0x4C7420)
+char RmsParser_4C7900::sub_4C7420(int tok, char* out)
+{
+    char buf[100] = "";
+    if (!sub_4C70C0(tok, buf))
+        return 0;
+    RmsCmd_4C7900* c = sub_4C7870(buf);
+    if (c && !c->kind_64) {
+        label_28858 = c;
+        return 0;
+    }
+    strcpy(out, buf);
+    return 1;
+}
+
+MATCH_FUNC(0x4C74C0)
+char RmsParser_4C7900::sub_4C74C0(int tok, RmsCmd_4C7900** out)
+{
+    char buf[100] = "";
+    if (!sub_4C70C0(tok, buf))
+        return 0;
+    RmsCmd_4C7900* c = sub_4C7870(buf);
+    *out = c;
+    if (c && !c->kind_64) {
+        label_28858 = c;
+        return 0;
+    }
+    return 1;
+}
+
+MATCH_FUNC(0x4C7540)
+void RmsParser_4C7900::sub_4C7540(char* s, int a, int b, int c, int d, int e, int f)
+{
+    if (!s)
+        return;
+    RmsCmd_4C7900* node = (RmsCmd_4C7900*)sub_5F8FF0(1, 0x78);
+    strcpy(node->name_00, s);
+    node->kind_64 = (unsigned char)a;
+    node->id_68 = b;
+    node->arg_type_6c[0] = (unsigned char)c;
+    node->arg_type_6c[1] = (unsigned char)d;
+    node->arg_type_6c[2] = (unsigned char)e;
+    node->arg_type_6c[3] = (unsigned char)f;
+    RmsCmd_4C7900* p = cmds_28854;
+    if (!p) {
+        cmds_28854 = node;
+        return;
+    }
+    while (p) {
+        int r = sub_4C77F0(p->name_00, s);
+        if (r == 0) {
+            sub_4378C0(g_73fe44, "ERROR: label (%s) allready defined.", s);
+            return;
+        }
+        if (r > 0) {
+            if (!p->left_70) {
+                p->left_70 = node;
+                return;
+            }
+            p = p->left_70;
+        } else {
+            if (!p->right_74) {
+                p->right_74 = node;
+                return;
+            }
+            p = p->right_74;
+        }
+    }
+}
+
+MATCH_FUNC(0x4C7620)
+void RmsParser_4C7900::sub_4C7620(int a, int b, int c, int d, int e, int f)
+{
+    sub_4C7660(g_6645c4->slot08_41C900(a), 0, b, c, d, e, f);
+}
+
+MATCH_FUNC(0x4C7660)
+void RmsParser_4C7900::sub_4C7660(char* s, int a, int b, int c, int d, int e, int f)
+{
+    if (!s)
+        return;
+    RmsCmd_4C7900* node = (RmsCmd_4C7900*)sub_5F8FF0(1, 0x78);
+    strcpy(node->name_00, s);
+    node->kind_64 = (unsigned char)a;
+    node->id_68 = b;
+    node->arg_type_6c[0] = (unsigned char)c;
+    node->arg_type_6c[1] = (unsigned char)d;
+    node->arg_type_6c[2] = (unsigned char)e;
+    node->arg_type_6c[3] = (unsigned char)f;
+    if (!cmds_28854) {
+        cmds_28854 = node;
+        return;
+    }
+    RmsCmd_4C7900** pp = &cmds_28854;
+    while (*pp) {
+        if (sub_4C77F0((*pp)->name_00, s) > 0) {
+            node->right_74 = *pp;
+            *pp = node;
+            return;
+        }
+        if (!(*pp)->right_74) {
+            (*pp)->right_74 = node;
+            return;
+        }
+        pp = &(*pp)->right_74;
+    }
+}
+
+MATCH_FUNC(0x4C7730)
+RmsCmd_4C7900* RmsParser_4C7900::sub_4C7730(RmsCmd_4C7900* p, int n, char dir)
+{
+    if (n <= 2)
+        return p;
+    int half = n / 2;
+    for (int i = 0; i < half; i++) {
+        if (dir) {
+            RmsCmd_4C7900* t = p->right_74;
+            t->left_70 = p;
+            p->right_74 = 0;
+            p = t;
+        } else {
+            RmsCmd_4C7900* t = p->left_70;
+            t->right_74 = p;
+            p->left_70 = 0;
+            p = t;
+        }
+    }
+    if (dir) {
+        p->right_74 = sub_4C7730(p->right_74, n - half - 1, 1);
+        p->left_70 = sub_4C7730(p->left_70, half, 0);
+    } else {
+        p->right_74 = sub_4C7730(p->right_74, half, 1);
+        p->left_70 = sub_4C7730(p->left_70, n - half - 1, 0);
+    }
+    return p;
+}
+
+MATCH_FUNC(0x4C77F0)
+int RmsParser_4C7900::sub_4C77F0(char* a, char* b)
+{
+    int i = 0;
+    if (!a || !b)
+        return 0;
+    for (; a[i] && b[i]; i++) {
+        if (a[i] != b[i])
+            return a[i] > b[i] ? 1 : -1;
+    }
+    if (a[i] == 0 && b[i] == 0)
+        return 0;
+    return a[i] ? 1 : -1;
+}
+
+MATCH_FUNC(0x4C7870)
+RmsCmd_4C7900* RmsParser_4C7900::sub_4C7870(char* s)
+{
+    RmsCmd_4C7900* p = cmds_28854;
+    while (p) {
+        int r = sub_4C77F0(p->name_00, s);
+        if (r == 0)
+            return p;
+        if (r > 0)
+            p = p->left_70;
+        else
+            p = p->right_74;
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x4C78B0)
+void RmsParser_4C7900::sub_4C78B0(RmsCmd_4C7900** pp)
+{
+    if ((*pp)->left_70)
+        sub_4C78B0(&(*pp)->left_70);
+    if ((*pp)->right_74)
+        sub_4C78B0(&(*pp)->right_74);
+    sub_5F90B0(*pp);
+    *pp = 0;
+}
 
 // Remaining diff: register allocation. From the 3..6 (if/elseif/else/endif)
 // switch on, VC6 keeps cmd in ebp; the original keeps the constant 2 in ebp
@@ -3019,6 +3235,40 @@ char RmsParser_4C7900::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
         break;
     }
     return 1;
+}
+
+// 0x4C81C0 — enter a frame of reference: remember the id at +0x2885C and
+// flag/reset that section's state.
+MATCH_FUNC(0x4C81C0)
+void RmsParser_4C7900::sub_4C81C0(int id)
+{
+    frame_2885c = id;
+    switch (id) {
+    case 0x11:
+        flag_28851 = 1;
+        f2f2b4 = -1;
+        f2f2b8 = -1;
+        break;
+    case 0x22:
+        flag_28850 = 1;
+        break;
+    case 0x2a:
+        f2f44c = -1;
+        flag_2884e = 1;
+        break;
+    case 0x2f:
+        flag_2884f = 1;
+        break;
+    case 0x3e:
+        f2f64c = -1;
+        flag_2884d = 1;
+        break;
+    case 0x4f:
+        flag_2884c = 1;
+        f2f4b4 = -1;
+        f2f4b8 = -1;
+        break;
+    }
 }
 #endif // MATCHED_NATIVE
 

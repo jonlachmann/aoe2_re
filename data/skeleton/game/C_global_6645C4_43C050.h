@@ -7,7 +7,7 @@
 class C_global_6645C4 {
 public:
     void method_000();  // sub_43C050 [lifted]
-    void method_001();  // sub_4645A0 [lifted]
+    void method_001();  // sub_4645A0 [matched] — Source/game/C_global_6645C4.cpp
     void method_002();  // sub_464610 [matched] — Source/game/C_global_6645C4.cpp
     void method_003();  // sub_4646D0 [lifted]
     void method_004();  // sub_464720 [lifted]
@@ -18,11 +18,11 @@ public:
     void method_009();  // sub_4732B0 [matched] — Source/game/C_global_6645C4.cpp
     void method_010();  // sub_4B0EA0 [matched] — Source/game/C_global_6645C4.cpp
     void method_011();  // sub_4B0F00 [lifted]
-    void method_012();  // sub_4C7620 [lifted]
+    void method_012();  // sub_4C7620 [matched] — Source/ui/free_ui.cpp
     void method_013();  // sub_4CE5F0 [lifted]
     void method_014();  // sub_4D3F00 [lifted]
     void method_015();  // sub_4D58B0 [lifted]
-    void method_016();  // sub_4DF830 [lifted]
+    void method_016();  // sub_4DF830 [matched] — Source/ui/C_scr_game.cpp
     void method_017();  // sub_4E2A30 [lifted]
     void method_018();  // sub_4E3020 [lifted]
     void method_019();  // sub_4E3440 [lifted]
@@ -44,5 +44,5 @@ public:
     void method_035();  // sub_53BD10 [matched] — Source/game/C_global_6645C4.cpp
     void method_036();  // sub_54F0D0 [lifted]
     void method_037();  // sub_5B4AE0 [lifted]
-    void method_038();  // sub_5EA3A0 [lifted]
+    void method_038();  // sub_5EA3A0 [matched] — Source/engine-late/C_view.cpp
 };

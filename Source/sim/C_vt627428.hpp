@@ -30,9 +30,53 @@ public:
     class Owner531120* owner_0C;  // +0x0C, owning player
     char pad_10[0x24 - 0x10];
     void* field_24;               // +0x24, generic subobject pointer
-    char pad_28[0x1A0 - 0x28];
+    char pad_28[0x30 - 0x28];
+    float hp_30;                  // +0x30
+    char pad_34[4];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[4];
+    float field_44;               // +0x44
+    char field_48;                // +0x48
+    unsigned char field_49;       // +0x49
+    unsigned char field_4A;       // +0x4A
+    char field_4B;                // +0x4B
+    short field_4C;               // +0x4C
+    char field_4E;                // +0x4E
+    char pad_4F[0x58 - 0x4F];
+    int field_58;                 // +0x58
+    char pad_5C[0x6C - 0x5C];
+    int field_6C;                 // +0x6C
+    char pad_70[0x130 - 0x70];
+    class Acts531120* acts_130;   // +0x130
+    char pad_134[0x16C - 0x134];
+    char field_16C;               // +0x16C
+    char pad_16D[3];
+    float field_170;              // +0x170
+    float field_174;              // +0x174
+    float field_178;              // +0x178
+    short field_17C;              // +0x17C
+    char pad_17E[2];
+    int field_180;                // +0x180
+    char field_184;               // +0x184
+    char pad_185[3];
+    int field_188;                // +0x188
+    float field_18C;              // +0x18C
+    float field_190;              // +0x190
+    char pad_194;
+    char field_195;               // +0x195
+    char pad_196[2];
+    int field_198;                // +0x198
+    char field_19C;               // +0x19C
+    char field_19D;               // +0x19D
+    char pad_19E[2];
     int field_1A0;                // +0x1A0
-    char pad_1A4[0x1C8 - 0x1A4];
+    char field_1A4;               // +0x1A4
+    char pad_1A5[3];
+    int field_1A8;                // +0x1A8
+    char pad_1AC[0x1BC - 0x1AC];
+    class T406170* field_1BC;     // +0x1BC
+    char pad_1C0[0x1C8 - 0x1C0];
     int* table[4];                // +0x1C8
     char pad_1D8[0x1DC - 0x1D8];
     short* id_1DC;                // +0x1DC
@@ -47,8 +91,14 @@ public:
     short field_1EE;              // +0x1EE
     char pad_1F0[0x1F8 - 0x1F0];
     int field_1F8;                // +0x1F8
-    char pad_1FC[0x23C - 0x1FC];
+    char pad_1FC[0x218 - 0x1FC];
+    float field_218;              // +0x218
+    char pad_21C;
+    char field_21D;               // +0x21D
+    char pad_21E[0x23C - 0x21E];
     int field_23C;                // +0x23C
+    char pad_240[0x248 - 0x240];
+    char field_248;               // +0x248
 
     int Get_52CB50();
     int Get_52CB60();
@@ -64,6 +114,21 @@ public:
     void M_530FA0();
     void M_531050();
     void M_531120();
+    void M_52C190(unsigned char v);
+    char M_52F5D0(float amt);
+    void M_52F510();
+    int Vt_52F700(short* a, short* b, short* c, char* d, int e);
+    int M_531380(short* b, short* c);
+    int M_537B60(short* a, short* b, short* c, int d, int e);
+    void M_531550(char terrain);
+    void M_531720();
+    void Vt_5317D0(int a1, int a2, int a3, int a4);
+    void Base_5276E0(int a1, int a2, int a3, int a4);
+    bool Vt_531B20();
+    void M_531960();
+    int Vt_532FB0(int a1, int a2, int a3, int a4, int a5);
+    int Base_434970(int a1, int a2, int a3, int a4, int a5);
+    class T545050* Vt_533510();
 
     float Sub_48E2D0();
 };

@@ -25,32 +25,6 @@ void C_cluster_522D20::M_522D20(int a1)
     }
 }
 
-// 0x5DC590 — grow the +0x00/+0x04 arrays to the requested capacity: when the
-// capacity is not already large, allocate two new int arrays through
-// 0x5F8FF0(cap, 4), copy the +0x08 live entries, free the old arrays and
-// install the new ones with the +0x0C capacity.
-MATCH_FUNC(0x5DC590)
-void C_cluster_522D20::Hook_5DC590(int a1)
-{
-    if (a1 < field_c)
-        return;
-    int* a = (int*)sub_5F8FF0((unsigned int)a1, 4);
-    int* b = (int*)sub_5F8FF0((unsigned int)a1, 4);
-    if (field_0 != 0)
-    {
-        for (int i = 0; i < field_8; i++)
-        {
-            a[i] = field_0[i];
-            b[i] = field_4[i];
-        }
-        Free_5F90B0(field_0);
-        Free_5F90B0(field_4);
-    }
-    field_4 = b;
-    field_0 = a;
-    field_c = a1;
-}
-
 extern char g_772214;
 extern char g_772215;
 extern int g_772218;
@@ -94,11 +68,12 @@ public:
     int clip_r;                   // +0x40
     int clip_t;                   // +0x44
     int clip_b;                   // +0x48
-    int pad_4c;
+    int nlayers;                  // +0x4c layer count (<= 0x28)
     int lay_min;                  // +0x50
     int lay_max;                  // +0x54
     TDrawNode5DC** buckets;       // +0x58
-    int pad_5c[2];
+    int* arr_5c;                  // +0x5c per-layer array (nlayers + 1)
+    int* arr_60;                  // +0x60 per-layer array (nlayers + 1)
     int base;                     // +0x64
     int nbuckets;                 // +0x68
     TDrawNode5DC** list;          // +0x6c
@@ -106,10 +81,141 @@ public:
     int count;                    // +0x74
     short* rect;                  // +0x78
 
+    TDrawList5DC* Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Prep_5DC550(int a, int b);
     TDrawNode5DC* Alloc_5DC620();
+    void SetClip_5DC6A0(int l, int t, int r, int b);
+    void Clear_5DCBB0();
     void Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y, int flags, int color,
                     int a8, int a9, int a10, void* shape, int frame);
 };
+
+// 0x5DC3F0 — initialise the draw list: the base block (stride a3, grow
+// increment a2), bucket range [a4,a5] (+0x64 bias, +0x68 count), up to 0x28
+// layers, the bucket/per-layer arrays and the 100-entry +0x6C list, then the
+// first a1-record pool.
+MATCH_FUNC(0x5DC3F0)
+TDrawList5DC* TDrawList5DC::Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    field_14 = -1;
+    field_18 = -1;
+    field_0 = 0;
+    field_4 = 0;
+    field_c = 8;
+    field_8 = 0;
+    field_10 = 0;
+    field_1c = 0;
+    field_20 = 0;
+    field_24 = a2;
+    field_28 = a3;
+    base = -a4;
+    nbuckets = a5 - a4 + 1;
+    if (a6 > 0x28)
+        a6 = 0x28;
+    nlayers = a6;
+    Prep_5DC550(0, a6);
+    buckets = (TDrawNode5DC**)sub_5F8FF0(nbuckets, 4);
+    arr_5c = (int*)sub_5F8FF0(nlayers + 1, 4);
+    arr_60 = (int*)sub_5F8FF0(nlayers + 1, 4);
+    cap = 100;
+    count = 0;
+    list = (TDrawNode5DC**)sub_5F8FF0(100, 4);
+    M_5DCC30();
+    Hook_5DC590(8);
+    M_522D20(a1);
+    rect = 0;
+    return this;
+}
+
+// 0x5DC550 — set the visible layer range: order the pair, clamp to
+// [0, nlayers].
+MATCH_FUNC(0x5DC550)
+void TDrawList5DC::Prep_5DC550(int a, int b)
+{
+    if (a > b)
+    {
+        int t = a;
+        a = b;
+        b = t;
+    }
+    if (a < 0)
+        a = 0;
+    int m = nlayers;
+    lay_min = a;
+    if (b > m)
+        lay_max = m;
+    else
+        lay_max = b;
+}
+
+// 0x5DC590 — grow the +0x00/+0x04 arrays to the requested capacity: when the
+// capacity is not already large, allocate two new int arrays through
+// 0x5F8FF0(cap, 4), copy the +0x08 live entries, free the old arrays and
+// install the new ones with the +0x0C capacity.
+MATCH_FUNC(0x5DC590)
+void C_cluster_522D20::Hook_5DC590(int a1)
+{
+    if (a1 < field_c)
+        return;
+    int* a = (int*)sub_5F8FF0((unsigned int)a1, 4);
+    int* b = (int*)sub_5F8FF0((unsigned int)a1, 4);
+    if (field_0 != 0)
+    {
+        for (int i = 0; i < field_8; i++)
+        {
+            a[i] = field_0[i];
+            b[i] = field_4[i];
+        }
+        Free_5F90B0(field_0);
+        Free_5F90B0(field_4);
+    }
+    field_4 = b;
+    field_0 = a;
+    field_c = a1;
+}
+
+// 0x5DC620 — take one 0x50-byte node: like 0x522D90 (free list first, then
+// the bucket cursor) without the overrun assert.
+MATCH_FUNC(0x5DC620)
+TDrawNode5DC* TDrawList5DC::Alloc_5DC620()
+{
+    if (field_20 == 0)
+        M_522D20(field_24);
+
+    if (field_10 != 0)
+    {
+        TDrawNode5DC* node = (TDrawNode5DC*)field_10;
+        field_10 = *(int*)node;
+        --field_20;
+        return node;
+    }
+
+    int idx = field_14;
+    int n = field_18;
+    TDrawNode5DC* entry = (TDrawNode5DC*)(field_0[idx] + n * 0x50);
+    --field_20;
+    ++field_18;
+    if (field_18 == field_4[idx])
+    {
+        field_14 = idx + 1;
+        field_18 = 0;
+        if (field_14 == field_8)
+            field_14 = -1;
+    }
+    return entry;
+}
+
+// 0x5DC6A0 — set the clip box when both pairs are ordered.
+MATCH_FUNC(0x5DC6A0)
+void TDrawList5DC::SetClip_5DC6A0(int l, int t, int r, int b)
+{
+    if (l > r || t > b)
+        return;
+    clip_l = l;
+    clip_r = r;
+    clip_t = t;
+    clip_b = b;
+}
 
 // 0x5DC6D0 — queue one shape frame on the 0x7407B0 draw list (the hardware
 // path of 0x51EFF0). Reject frames outside the +0x50..+0x54 layer range or the
@@ -199,6 +305,24 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y
         count++;
     }
 }
+
+// 0x5DCBB0 — clear the buckets and per-layer arrays, rewind the record
+// pool (like 0x522E90) and empty the +0x6C list.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x5DCBB0)
+void TDrawList5DC::Clear_5DCBB0()
+{
+    memset(buckets, 0, nbuckets * 4);
+    memset(arr_5c, 0, (nlayers + 1) * 4);
+    memset(arr_60, 0, (nlayers + 1) * 4);
+    field_10 = 0;
+    field_14 = 0;
+    field_18 = 0;
+    field_20 = field_1c;
+    count = 0;
+    field_38++;
+}
+#pragma function(memset)
 
 // 0x522D90 — pop the next record pointer. Empty queue first appends one via
 // 0x522D20(field_24); a +0x10 head node is unlinked and returned; otherwise

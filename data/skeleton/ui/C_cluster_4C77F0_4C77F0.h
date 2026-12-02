@@ -6,6 +6,6 @@
 
 class C_cluster_4C77F0 {
 public:
-    void method_000();  // sub_4C77F0 [lifted]
-    void method_001();  // sub_4C7870 [lifted]
+    void method_000();  // sub_4C77F0 [matched] — Source/ui/free_ui.cpp
+    void method_001();  // sub_4C7870 [matched] — Source/ui/free_ui.cpp
 };

@@ -6,7 +6,7 @@
 
 class C_cluster_52C740 {
 public:
-    void method_000();  // sub_52C740 [lifted]
+    void method_000();  // sub_52C740 [wip] — Source/sim/C_cluster_52C740.cpp
     void method_001();  // sub_52C7B0 [matched] — Source/sim/C_cluster_52C740.cpp
-    void method_002();  // sub_52C8C0 [lifted]
+    void method_002();  // sub_52C8C0 [matched] — Source/sim/C_cluster_52C740.cpp
 };

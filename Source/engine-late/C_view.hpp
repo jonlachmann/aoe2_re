@@ -44,11 +44,20 @@ struct ViewMap {
     ViewTile** rows;              // +0x8E8C
     char pad_8e90[0x8ea8 - 0x8e90];
     short num_terrains;           // +0x8EA8
-    char pad_8eaa[0x8ecd - 0x8eaa];
+    char pad_8eaa[0x8eae - 0x8eaa];
+    short f8eae;                  // +0x8EAE tile width
+    short f8eb0;                  // +0x8EB0 tile height
+    short f8eb2;                  // +0x8EB2 half tile height
+    short f8eb4;                  // +0x8EB4 half tile width
+    short f8eb6;                  // +0x8EB6 elevation height
+    char pad_8eb8[0x8ecd - 0x8eb8];
     char f8ecd;                   // +0x8ECD
     char f8ece;                   // +0x8ECE
 
     void Sub_481410(short dx, short dy, ViewTile* tile, float* fx, float* fy);
+    void M_47C740(int x0, int y0, int x1, int y1, int flags);
+    void M_47C850();
+    void M_482D90(class C_view* view);
 };
 
 struct ViewVisMap {
@@ -96,7 +105,9 @@ struct ViewObject {
 };
 
 struct ViewObjTable {
-    char pad_00[0xac];
+    char pad_00[0x34];
+    ViewMap* map;                 // +0x34
+    char pad_38[0xac - 0x38];
     ViewObject** objs;            // +0xAC
 };
 
@@ -160,6 +171,11 @@ struct ViewHitObj;
 struct ViewOverlay {              // the 0x7407B0 draw list
     char pad_00[0x5c];
     ViewHitObj** layers;          // +0x5C per-layer queued shapes (0x5D9B00)
+    char pad_60[0x7c - 0x60];     // sizeof == 0x7C (operator new in 0x5D3CF0)
+
+    ViewOverlay(int a1, int a2, int a3, int a4, int a5, int a6);  // 0x5DC3F0
+    ~ViewOverlay();                                               // 0x5DC4C0
+    void SetClip_5DC6A0(int x0, int y0, int x1, int y1);
 
     void Scroll_5DCA40(int dx, int dy);
 };
@@ -209,13 +225,16 @@ struct ViewSpanSet {
 
 struct ViewMousePtr {
     void Sub_48B5B0();
+    void M_48A840(int a);
+    void M_48A850(int a);
+    void M_48A890(int x0, int y0, int x1, int y1);
 };
 
 // Virtual slots of the view (vtable 0x62CC3C) reached through a cast.
 struct ViewVt {
     virtual void slot_00(); virtual void slot_04(); virtual void slot_08(); virtual void slot_0c();
     virtual void slot_10(); virtual void slot_14(); virtual void slot_18(); virtual void slot_1c();
-    virtual void slot_20(); virtual void slot_24();
+    virtual void SetRedraw_20(int a); virtual void slot_24();
     virtual void BeginDraw_28(int a);
     virtual void EndDraw_2c();
     virtual void slot_30();
@@ -257,7 +276,7 @@ struct ViewVt {
     virtual void slot_c0();
     virtual void slot_c4();
     virtual void slot_c8();
-    virtual void slot_cc();
+    virtual int Contains_cc(int x, int y);
     virtual void slot_d0();
     virtual void slot_d4();
     virtual void slot_d8();
@@ -354,7 +373,14 @@ public:
     char pad_1c[4];
     ViewDrawArea* render_area;    // +0x20
     ViewRect render_rect;         // +0x24
-    char pad_34[0x8c - 0x34];
+    char pad_34[0x70 - 0x34];
+    int f70;                      // +0x70 visible
+    char pad_74[4];
+    int f78;                      // +0x78
+    char pad_7c[0x80 - 0x7c];
+    int next_id;                  // +0x80 next free id >= 0 (0x5EA470)
+    int next_neg_id;              // +0x84 next negative id, counts down (0x5EA4D0)
+    int fixed_id;                 // +0x88 id handed out while +0x8C is set
     unsigned char f8c;            // +0x8C (cleared by 0x5EA510 on replace)
     char pad_8d[3];
     int clip_left;                // +0x90
@@ -402,7 +428,18 @@ public:
     unsigned char mode;          // +0x144
     unsigned char mode2;          // +0x145
     unsigned char f146;           // +0x146 scroll-blit cache valid
-    char pad_147[0x18c - 0x147];    int f18c;                     // +0x18C
+    char pad_147;
+    int f148;                     // +0x148 map rect (0x5D40F0)
+    int f14c;                     // +0x14C
+    int f150;                     // +0x150
+    int f154;                     // +0x154
+    char pad_158[4];
+    void* f15c;                   // +0x15C GetStockObject(6)
+    void* f160;                   // +0x160 CreatePen(0, 1, 0xFF)
+    void* f164;                   // +0x164 GetStockObject(5)
+    class T51E7F0Entry* f168;     // +0x168 "g_wtr.slp" shape
+    char pad_16c[0x18c - 0x16c];
+    int f18c;                     // +0x18C TClipSpan* (0x5D3B30)
     int f190;                     // +0x190
     int f194;                     // +0x194
     ViewSpanSet** spans;          // +0x198 [shape][+0x1B4] tile row spans
@@ -423,7 +460,24 @@ public:
     ViewDrawArea* back;           // +0x338 cached back buffer
     char pad_33c[0x348 - 0x33c];
     ViewOverlay* f348;            // +0x348
+    ViewOverlay* f34c;            // +0x34C
+    char pad_350[4];
+    int f354;                     // +0x354
+    char pad_358[0x360 - 0x358];
+    int f360;                     // +0x360
 
+    int Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+                     char* name);
+    void Sub_5D25C0();
+    void Sub_5D28D0();
+    void Focus_5D2590(int on);    // slot +0xD0
+    void SetPos_5D3B30(int x, int y, int w, int h);   // slot +0x0C
+    int Sub_5D3CF0();
+    void Sub_5D3F00();
+    void SetTable_5D4000(ViewObjTable* t);
+    void SetWorld_5D40C0(ViewWorld* w);
+    void SetRect_5D40F0(int x0, int y0, int x1, int y1);
+    int Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8);  // slot +0xF0
     void Draw_5D46C0();
     void Sub_5D42B0(ViewRect* dst, ViewRect* src, int dx, int dy);
     void Sub_5D45E0(int a);
@@ -449,6 +503,10 @@ public:
                      ViewObject* sel, int any);
     char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
                      ViewObject* sel);
+    int Get194_5EA3A0();          // 0x5EA3A0 lazily cached g_6645c4 Get9BE
     int M_5EA410(int unused);
+    struct ViewSlotObj* Get_5EA420(int id);
+    int NextId_5EA470();
+    int NextNegId_5EA4D0();
     int Add_5EA510(struct ViewSlotObj* o);
 };

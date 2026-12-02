@@ -75,9 +75,14 @@ public:
     char pad_40[0x44 - 0x40];
     T51FF10* field_44;            // +0x44
     T51FF10* field_48;            // +0x48
-    char pad_4c[0x88 - 0x4c];
+    char pad_4c[0x72 - 0x4c];
+    short field_72[3];            // +0x72 attribute ids (-1 none)
+    float field_78[3];            // +0x78 attribute amounts
+    char pad_84[0x88 - 0x84];
     float field_88;               // +0x88
-    char pad_8c[0x9b - 0x8c];
+    char pad_8c[0x90 - 0x8c];
+    unsigned char field_90[3];    // +0x90 attribute flags
+    char pad_93[0x9b - 0x93];
     unsigned char field_9b;       // +0x9b damage-graphic count
     struct T627094DamageGfx* field_9c; // +0x9c
     unsigned char field_a0;       // +0xa0 flags
@@ -124,7 +129,9 @@ public:
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
-    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
+    virtual void s1c(); virtual void s1d();
+    virtual void V78(short id, float amount, int flag);        // +0x78
+    virtual void s1f();
     virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
     virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
     virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b();

@@ -26,6 +26,7 @@ public:
     friend Vector3 operator*(float s, const Vector3& v);  // 0x5CFB60 (cdecl)
     float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
     void Normalize() { float m = Magnitude(); x /= m; y /= m; z /= m; }
+    Vector3& operator+=(const Vector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 
 // 3x4 float matrix (rotation about an axis).
@@ -334,7 +335,7 @@ public:
     virtual void M_407FD0(void* a1);                             // +0x030 0x407FD0
     virtual void slot_013();                                     // +0x034 0x529DB0
     virtual float SetLocation_48CF00(float x, float y, float z); // +0x038 0x48CF00
-    virtual void slot_015();                                     // +0x03C 0x48D400
+    virtual float SetZ_48D400(float z);                          // +0x03C 0x48D400
     virtual void Vat_40(void* p);                                // +0x040 0x48CAE0
     virtual void slot_017();                                     // +0x044 0x52A410
     virtual void M_52A440(int v);                                // +0x048 0x52A440
@@ -373,7 +374,7 @@ public:
     virtual void slot_051();                                     // +0x0CC 0x41A3F0
     virtual char Dec_41A410(int unused);                         // +0x0D0 0x41A410
     virtual unsigned char M_48CB90();                            // +0x0D4 0x48CB90
-    virtual void slot_054();                                     // +0x0D8 0x408A90
+    virtual int M_408A90();                                      // +0x0D8 0x408A90
     virtual bool Less_52AE20();                                  // +0x0DC 0x52AE20
     virtual void slot_056();                                     // +0x0E0 0x52AE50
     virtual void M_52AF30();                                     // +0x0E4 0x52AF30
@@ -470,7 +471,7 @@ public:
     virtual void slot_148();                                     // +0x250 0x48EEB0
     virtual void slot_149();                                     // +0x254 0x48EFC0
     virtual void slot_150();                                     // +0x258 0x48F170
-    virtual void Vat_25C(Vector3* dir, Vector3* up);             // +0x25C 0x48F190
+    virtual void Face_48F190(Vector3* dir, Vector3* up);         // +0x25C 0x48F190
     virtual void slot_152();                                     // +0x260 0x48F230
     virtual void slot_153();                                     // +0x264 0x48F2A0
     virtual void slot_154();                                     // +0x268 0x48F350
@@ -479,10 +480,10 @@ public:
     virtual void Vat_274(int a);                                 // +0x274 0x48F490
     virtual float M_48F520();                                    // +0x278 0x48F520
     virtual void Vat_27C(float speed);                           // +0x27C 0x48F540
-    virtual void slot_160();                                     // +0x280 0x48F5D0
+    virtual void Advance_48F5D0(float t);                        // +0x280 0x48F5D0
     virtual void slot_161();                                     // +0x284 0x48F660
     virtual void Rotate_48F6A0(float angle);                     // +0x288 0x48F6A0
-    virtual void slot_163();                                     // +0x28C 0x48F7F0
+    virtual int Moving_48F7F0();                                 // +0x28C 0x48F7F0
     virtual void slot_164();                                     // +0x290 0x48F830
     virtual float Range_48F860(float a1, float a2, float a3, int a4); // +0x294 0x48F860
     virtual int Get_407CF0();                                    // +0x298 0x407CF0
@@ -493,7 +494,7 @@ public:
     virtual int Dir_4919E0(Vector3* a, Vector3* b, Vector3* out); // +0x2AC 0x4919E0
     virtual float TurnAngle_491AA0(Vector3* a, Vector3* b, float scale, int* clamped); // +0x2B0 0x491AA0
     virtual int Classify_491B50(Vector3* a, Vector3* b, Vector3* c); // +0x2B4 0x491B50
-    virtual float Vat_2B8();                                     // +0x2B8 0x491CA0
+    virtual float Speed_491CA0();                                // +0x2B8 0x491CA0
     virtual int UpdateSpeed_491CF0(Vector3* target, float t, int mode); // +0x2BC 0x491CF0
     virtual Vector3 Project_492040(Vector3* dir, float t);       // +0x2C0 0x492040
     virtual void slot_177();                                     // +0x2C4 0x492180
@@ -508,16 +509,16 @@ public:
     virtual void slot_186();                                     // +0x2E8 0x41A210
     virtual void Set_48CBB0();                                   // +0x2EC 0x48CBB0
     virtual void slot_188();                                     // +0x2F0 0x48CC70
-    virtual void Vat_2F4();                                      // +0x2F4 0x48CE80
+    virtual void SyncFacing_48CE80();                            // +0x2F4 0x48CE80
     virtual void slot_190();                                     // +0x2F8 0x48DFC0
     virtual void slot_191();                                     // +0x2FC 0x48DE30
     virtual void slot_192();                                     // +0x300 0x48C330
     virtual void slot_193();                                     // +0x304 0x48EAE0
     virtual void Vat_308(void* a1, int a2, int a3, int a4, int a5, int a6); // +0x308 0x408370
-    virtual void Vat_30C(short id);                              // +0x30C 0x408770
+    virtual void Attach_408770(short id);                        // +0x30C 0x408770
     virtual void slot_196();                                     // +0x310 0x4087D0
     virtual void M_408830(int a1);                               // +0x314 0x408830
-    virtual void slot_198();                                     // +0x318 0x408850
+    virtual void M_408850(void* a1);                             // +0x318 0x408850
     virtual void M_408880(int a1);                               // +0x31C 0x408880
     virtual void slot_200();                                     // +0x320 0x408AB0
     virtual void slot_201();                                     // +0x324 0x408C40
@@ -586,6 +587,9 @@ public:
     unsigned char Base_48D490();  // base update (0x48D490)
     void Post_48D550();           // 0x48D550
     float SetLocation_529E50(float x, float y, float z);  // base-class method (C_vt627094)
+    float SetZ_52A340(float z);   // base-class method 0x52A340 (C_vt627094)
+    void SetFacing_52C200(int facing);  // 0x52C200 (C_vt61DA40)
+    void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (C_vt61DA40)
     int M_4079B0();
     int IsMode_52C620(int mode);  // 0x52C620, not yet reconstructed
 

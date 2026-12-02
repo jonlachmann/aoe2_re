@@ -2,6 +2,41 @@
 
 #pragma intrinsic(memset)
 
+// 0x522E30 — return the span chain first..last (to the end when last is 0)
+// to the +0x10 free list; counts the nodes into +0x20 and returns the count.
+MATCH_FUNC(0x522E30)
+int C_cluster_522EB0::M_522E30(T5230F0Span* first, T5230F0Span* last)
+{
+    int n = 0;
+    T5230F0Span* p = first;
+    if (first == 0)
+        return 0;
+    if (last == 0)
+    {
+        do
+        {
+            last = p;
+            field_20++;
+            n++;
+            p = p->next_0;
+        } while (p);
+    }
+    else
+    {
+        while (p)
+        {
+            field_20++;
+            n++;
+            if (p == last)
+                break;
+            p = p->next_0;
+        }
+    }
+    last->next_0 = (T5230F0Span*)field_10;
+    field_10 = (int)first;
+    return n;
+}
+
 MATCH_FUNC(0x522E90)
 void C_cluster_522D20::M_522E90()
 {

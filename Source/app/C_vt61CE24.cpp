@@ -150,6 +150,35 @@ C_vt61CE24* C_vt61CE24::D_407D30(int flags)
         sub_5F90B0(this);
     return this;
 }
+// 0x408770 — vtable +0x30C: look up object type id in the unit's owner list
+// (field_08 +0x474400); if the +0x130 list doesn't hold its class yet, add it
+// and hand the new entry to slot +0x318.
+class T408770Type {
+public:
+    char pad_00[6];
+    short field_06;               // +0x06
+};
+class T408770Types {
+public:
+    T408770Type* Find_474400(short id);
+};
+class T408770List {
+public:
+    virtual void s00(); virtual void s04();
+    virtual void* Add_08(T408770Type* t, int a, float b, float c, float d); // +0x08
+    int Find_4060B0(int a1);
+};
+MATCH_FUNC(0x408770)
+void C_vt61CE24::Attach_408770(short id)
+{
+    T408770Type* t = ((T408770Types*)field_08)->Find_474400(id);
+    if (t && !((T408770List*)field_130)->Find_4060B0(t->field_06)) {
+        void* e = ((T408770List*)field_130)->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
+        if (e)
+            M_408850(e);
+    }
+}
+
 MATCH_FUNC(0x408830)
 void C_vt61CE24::M_408830(int a1)
 {
@@ -167,6 +196,30 @@ bool C_vt61CE24::M_4089C0()
 {
     return ((T4060A0*)this->field_130)->Other_4060A0() ? true : false;
 }
+// 0x408A90 — vtable +0xD8: forward to slot +0x4C of the +0x130 list's current
+// entry, zero when there is none.
+class T408A90Entry {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12();
+    virtual int V4C();            // +0x4C
+};
+class T408A90List {
+public:
+    T408A90Entry* Get_406170();
+};
+MATCH_FUNC(0x408A90)
+int C_vt61CE24::M_408A90()
+{
+    T408A90Entry* e = ((T408A90List*)field_130)->Get_406170();
+    if (e)
+        return e->V4C();
+    return 0;
+}
+
 MATCH_FUNC(0x408C20)
 int C_vt61CE24::M_408C20(int a1)
 {
@@ -490,7 +543,7 @@ unsigned char C_vt61CE24::Update_4088C0()
         if (state_48 == 2) {
             short id = *(short*)((char*)field_08 + 0xfc);
             if (id != -1)
-                Vat_30C(id);
+                Attach_408770(id);
         }
     } else if (field_20) {
         field_130->Vt_0C();
@@ -553,6 +606,36 @@ MATCH_FUNC(0x48CBB0)
 void C_vt61CE24::Set_48CBB0()
 {
     field_A4 = 0.0f;
+}
+
+// 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
+// field_B8 for the graphic's facing count (min 8); 0 without a graphic.
+struct T48CE80Gfx {
+    char pad_00[0x60];
+    short field_60;               // +0x60 facing count
+};
+extern float g_620b10;
+extern float g_621d48;
+extern float g_61c588;
+MATCH_FUNC(0x48CE80)
+void C_vt61CE24::SyncFacing_48CE80()
+{
+    T48CE80Gfx* g = (T48CE80Gfx*)field_10;
+    int n;
+    if (g != 0 && (n = g->field_60) >= 8)
+        ;
+    else
+        n = 8;
+    if (g != 0 && g->field_60 > 0) {
+        float fn = (float)n;
+        float v = (field_B8 - g_620b10) * fn;
+        v = v * g_621d48 + g_61c588;
+        if (v < g_61C584)
+            v += fn;
+        SetFacing_52C200((int)v);
+    } else {
+        SetFacing_52C200(0);
+    }
 }
 
 #define UNIT ((T48CF00Unit*)field_08)
@@ -682,6 +765,20 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
 #undef UNIT
 #undef OWNER
 
+// 0x48D400 — vtable +0x3C: set the height through the base, enable terrain
+// sounds only when it took the requested value and there is a tile.
+MATCH_FUNC(0x48D400)
+float C_vt61CE24::SetZ_48D400(float z)
+{
+    if (SetZ_52A340(z) == z)
+        field_C0 = 1;
+    else
+        field_C0 = 0;
+    if (field_1C == 0)
+        field_C0 = 0;
+    return field_40;
+}
+
 MATCH_FUNC(0x48E2D0)
 double C_vt61CE24::Get_48E2D0()
 {
@@ -707,6 +804,17 @@ int C_vt61CE24::Get_48E340(int index)
         return (int)this->records + 12 * index;
 }
 
+// 0x48F190 — vtable +0x25C: face along dir (base 0x52C470), keep it as the
+// forward vector and make the side vector up x dir, normalized.
+MATCH_FUNC(0x48F190)
+void C_vt61CE24::Face_48F190(Vector3* dir, Vector3* up)
+{
+    Face_52C470(*dir, (int)up);
+    vec_F0 = *dir;
+    vec_FC = up->Cross(*dir);
+    vec_FC.Normalize();
+}
+
 MATCH_FUNC(0x48F470)
 float C_vt61CE24::M_48F470()
 {
@@ -723,6 +831,18 @@ float C_vt61CE24::M_48F520()
     return g_61C584;
 }
 
+// 0x48F5D0 — vtable +0x280: move t along the forward vector from the last
+// position (vec_E4 is x, z, y).
+MATCH_FUNC(0x48F5D0)
+void C_vt61CE24::Advance_48F5D0(float t)
+{
+    if (fabsf(t) >= g_61d998) {
+        Vector3 p = vec_E4;
+        p += t * vec_F0;
+        SetLocation_48CF00(p.x, p.z, p.y);
+    }
+}
+
 // Rotate both direction vectors about the up axis, renormalize, and set the
 // facing step (2*pi / frame count) for the current facing index.
 MATCH_FUNC(0x48F6A0)
@@ -734,7 +854,7 @@ void C_vt61CE24::Rotate_48F6A0(float angle)
     vec_FC = rot * vec_FC;
     vec_F0.Normalize();
     vec_FC.Normalize();
-    Vat_25C(&vec_F0, (Vector3*)&g_66e3e8);
+    Face_48F190(&vec_F0, (Vector3*)&g_66e3e8);
     int n;
     T48F6A0Sub* sub = (T48F6A0Sub*)field_10;
     if (sub != 0 && sub->f60 > 8)
@@ -746,6 +866,15 @@ void C_vt61CE24::Rotate_48F6A0(float angle)
         return;
     }
     field_B8 = (byte_35 + 1) * (6.2831855f / n);
+}
+
+// 0x48F7F0 — vtable +0x28C: the movement record's velocity is non-zero.
+MATCH_FUNC(0x48F7F0)
+int C_vt61CE24::Moving_48F7F0()
+{
+    if (field_110 != 0 && ((Vector3*)field_110)->Magnitude() > g_61c584)
+        return 1;
+    return 0;
 }
 
 // 0x48F860 — vtable +0x294: projected distance a1 + a2*a3 (kept in a2), clamped to
@@ -889,6 +1018,26 @@ int C_vt61CE24::Classify_491B50(Vector3* a, Vector3* b, Vector3* c)
     return 0;
 }
 
+// 0x491CA0 — vtable +0x2B8: movement record speed (+0x08) scaled by the unit
+// type's slot +0x48 over slot +0x4C; 0 without a record.
+class T491CA0Unit {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11();
+    virtual float V48();          // +0x48
+    virtual float V4C();          // +0x4C
+};
+MATCH_FUNC(0x491CA0)
+float C_vt61CE24::Speed_491CA0()
+{
+    if (field_110 == 0)
+        return g_61c584;
+    return ((T491CA0Unit*)field_08)->V48() * ((float*)field_110)[2] / ((T491CA0Unit*)field_08)->V4C();
+}
+
 // Unit type at [this+0x08]: slots +0x40/+0x44 give the min/max speed on a
 // terrain id.
 class T491CF0Unit {
@@ -921,7 +1070,7 @@ int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
     Vector3 dir = d;
     dir.Normalize();
     float ang = vec_F0.Angle(dir);
-    float speed = Vat_2B8();
+    float speed = Speed_491CA0();
     if (mode == 1) {
         Vat_27C(hi);
         Vat_274(0);
@@ -1409,5 +1558,5 @@ MATCH_FUNC(0x48D470)
 void C_vt61CE24::M_48D470(void* p)
 {
     *(void**)((char*)this + 0xb8) = p;
-    Vat_2F4();
+    SyncFacing_48CE80();
 }

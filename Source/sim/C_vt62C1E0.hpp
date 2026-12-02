@@ -130,6 +130,7 @@ public:
     int M_5BC3A0(int civ);
     int M_5B9240();
     void M_5BAB10(int a1);
+    void M_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
     // Accessors matched in sim/free_sim.cpp.
     void Clear_5BC460();          // zeroes 0x5A dwords from +0x1AE5
     void M_5B1CD0();              // replace the +0x10A4 object

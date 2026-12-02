@@ -24,7 +24,32 @@ public:
 
     int Hash_52C740(const char* key);
     T52C740Value* Find_52C7B0(const char* key, T52C740Value* v);
+    T52C740Value* Get_52C8C0(const char* key, char kind);
 };
+
+// 0x52C740 — bucket of `key`: sum of its whole dwords plus the zero-padded
+// tail dword, mod the bucket count. WIP: original keeps the dword count in
+// edx and copies it to esi as the loop counter (edx = loaded dword); ours
+// counts down edx directly (2 bytes short). Tried up/down counters, int*
+// walker, indexed q[i], union tail, shared i for the tail copy.
+WIP_FUNC(0x52C740)
+int C_cluster_52C740::Hash_52C740(const char* key)
+{
+    int n = strlen(key) >> 2;
+    unsigned sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += *(const int*)key;
+        key += 4;
+    }
+    int tail = 0;
+    char* p = (char*)&tail;
+    while (*key)
+        *p++ = *key++;
+    int r = (sum + tail) % field_00;
+    if (r < 0)
+        r = -r;
+    return r;
+}
 
 // 0x52C7B0 — find the node whose key equals `key` and whose value kind equals
 // v->field_00; append a new node (key copied, value *v) when there is none.
@@ -50,4 +75,15 @@ T52C740Value* C_cluster_52C740::Find_52C7B0(const char* key, T52C740Value* v)
     else
         prev->next = n;
     return &n->value;
+}
+
+// 0x52C8C0 — the value stored under (`key`, `kind`), or 0.
+MATCH_FUNC(0x52C8C0)
+T52C740Value* C_cluster_52C740::Get_52C8C0(const char* key, char kind)
+{
+    int h = Hash_52C740(key);
+    for (T52C740Node* n = field_04[h]; n; n = n->next)
+        if (strcmp(key, n->key) == 0 && n->value.field_00 == kind)
+            return &n->value;
+    return 0;
 }

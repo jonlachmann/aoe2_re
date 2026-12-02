@@ -8,5 +8,5 @@ class C_cluster_480C20 {
 public:
     void method_000();  // sub_480C20 [wip] — Source/ui/C_cluster_480C20.cpp
     void method_001();  // sub_480F50 [lifted]
-    void method_002();  // sub_481740 [lifted]
+    void method_002();  // sub_481740 [matched] — Source/ui/C_cluster_480C20.cpp
 };

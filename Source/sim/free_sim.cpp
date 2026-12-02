@@ -4781,6 +4781,52 @@ Sd5C5380* Sd5C5380::D_5C5380(int flags)
     return this;
 }
 
+// 0x5C6BD0 — C_vt62C7CC (main view) draw: the main-game-view draw 0x5E0FC0,
+// then the C_view overlay pass 0x5D5AB0 in game screen 0x7C.
+class C_vt62C7CC_6BD0 {
+public:
+    void Draw_5E0FC0();
+    void Sub_5D5AB0();
+    void Draw_5C6BD0();
+};
+MATCH_FUNC(0x5C6BD0)
+void C_vt62C7CC_6BD0::Draw_5C6BD0()
+{
+    Draw_5E0FC0();
+    if (g_6645c4->field_1DC == 0x7c)
+        Sub_5D5AB0();
+}
+
+// 0x5C7A00 — C_vt62C7CC (main view) hit list: the C_view hits (0x5D9B00) plus,
+// when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
+struct G7A00Obj { int f0; int id_4; };
+struct G7A00Hit { int id; short level; short prio; short s8; short sa; };
+extern G7A00Hit g_771f08[64];
+class C_vt62C7CC_7A00 {
+public:
+    int Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
+    G7A00Obj* FindNear_5C7AB0(int x, int y);
+    int Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
+};
+MATCH_FUNC(0x5C7A00)
+int C_vt62C7CC_7A00::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level,
+                                  int need_id)
+{
+    int n = Hits_5D9B00(x, y, lo, hi, slop, max_level, need_id);
+    if (n < 64) {
+        G7A00Obj* o = FindNear_5C7AB0(x, y);
+        if (o) {
+            g_771f08[n].id = o->id_4;
+            g_771f08[n].level = 4;
+            g_771f08[n].prio = 10;
+            g_771f08[n].s8 = 0;
+            g_771f08[n].sa = 0;
+            n++;
+        }
+    }
+    return n;
+}
+
 // 0x5C7AB0 — C_vt62C7CC (main view, a C_view): object near screen (x, y).
 // Picks the tile under the cursor (Pick mode 0x28); if its terrain is one of
 // 7/8/0x1D/0x1E/0x1F, scans the 5x5 tiles around it for an object of type
@@ -5036,6 +5082,29 @@ fail:
     scrolling_8c8 = 0;
     return 0;
 #endif
+}
+
+// 0x5C84A0 — C_vt62C7CC (main view): is hotkey (group, idx) held? Looks the
+// key up in the hotkey grid (game +0x10A4, 0x472E50); edge scroll counts as
+// held. `if (..) return 1; return 0;` gives the seta (a bare `>` gives sbb/neg).
+class C_vt62C7CC_84A0 {
+public:
+    bool Key_5C84A0(int group, int idx, unsigned char* keys);
+};
+class G84A0Grid {
+public:
+    int Get_472E50(int row, int col, unsigned char* f8, unsigned char* f9, unsigned char* fa);
+};
+MATCH_FUNC(0x5C84A0)
+bool C_vt62C7CC_84A0::Key_5C84A0(int group, int idx, unsigned char* keys)
+{
+    unsigned char f8, f9, fa;
+    int key = ((G84A0Grid*)g_6645c4->field_10A4)->Get_472E50(group, idx, &f8, &f9, &fa);
+    if (g_G7E60_7715D8)
+        return 1;
+    if (keys[key] > 1)
+        return 1;
+    return 0;
 }
 
 

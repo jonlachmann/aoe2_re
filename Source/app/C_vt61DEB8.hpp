@@ -40,7 +40,8 @@ class C_vt61DEB8 {
 public:
     char pad_00[4];
     int field_04;                 // +0x04, base pointer stored as int
-    char pad_08[4];
+    unsigned char field_08;       // +0x08 sprite kind (1 base, 2 animated)
+    char pad_09[3];
     int x_0c;                     // +0x0c draw offset x (Draw_41B4D0)
     int y_10;                     // +0x10 draw offset y
     short field_14;               // +0x14 current frame
@@ -55,6 +56,7 @@ public:
     char pad_25[3];
     float speed_28;               // +0x28
 
+    C_vt61DEB8* Ctor_41B020(int gfx, int a2, int a3);
     void Init_41B240();
     void Update_41B2C0(float dt, float speed);
     void Draw_41B4D0(short facing, int x, int y, int a4, int a5, int a6,

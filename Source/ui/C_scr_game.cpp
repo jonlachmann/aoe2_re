@@ -161,6 +161,28 @@ int C_scr_game::Draw_4DB5A0()
 #endif
 }
 
+// 0x4DB730 - game-screen slot 19 (+0x4C) idle update: run the app's 0x421EC0
+// hook when app+0x200 is clear, terrain music + tooltip in game modes 4/6,
+// 0x4E6430 when +0x17B8 is set, the button flash, then the panel-base tick.
+MATCH_FUNC(0x4DB730)
+int C_scr_game::Update_4DB730()
+{
+#ifndef MATCHED_NATIVE
+    if (g_6645c4->field_200 == 0)
+        g_6645c4->Hook_421EC0();
+    if (g_6645c4->field_1D8 == 4 || g_6645c4->field_1D8 == 6) {
+        TerrainMusic_4E1E10();
+        UpdateTip_4E1FD0();
+    }
+    if (f17b8)
+        M_4E6430();
+    Flash_4E6480();
+    return ((C_vt621F6C*)this)->M_4A1160();
+#else
+    return 0;
+#endif
+}
+
 // 0x4DB890 - per-frame game-screen tick (called from the app idle tick
 // 0x5BB2D0 via app+0x149C). Rate-limited by +0x1204/+0x1208; runs the world
 // update once (twice when g_6542C4 is set, the 0x42D470-indexed value is in
@@ -403,6 +425,31 @@ int C_scr_game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp)
 #endif
 }
 
+// 0x4DF830 — cache the current player's attribute +0x18 (the age, as int) in
+// +0x1708 and set the +0x11A4 label to string 0x1069 + age (0..3).
+MATCH_FUNC(0x4DF830)
+void C_scr_game::M_4DF830()
+{
+#ifndef MATCHED_NATIVE
+    f1708 = (int)((SGPlayer*)g_6645c4->M_41F840())->attr_a8->f18;
+    switch (f1708) {
+    case 0:
+        pnl_11a4->V_F8(0x1069);
+        break;
+    case 1:
+        pnl_11a4->V_F8(0x106a);
+        break;
+    case 2:
+        pnl_11a4->V_F8(0x106b);
+        break;
+    case 3:
+        pnl_11a4->V_F8(0x106c);
+        break;
+    }
+    pnl_11a4->V_20(1);
+#endif
+}
+
 // 0x4E85F0 — true when the help panel pointer exists and its +0x6C active
 // flag is set.
 MATCH_FUNC(0x4E85F0)
@@ -421,6 +468,83 @@ extern int g_740678;          // force-tooltip flag (one shot)
 typedef int (__cdecl* Sprintf3_4E1FD0)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf3_4E1E10)(char*, const char*, char*);
 extern int g_75FF18;
+
+// 0x4E1AC0 - game-screen draw (slot 12, +0x30). With g_6645D8 set: pre-draw,
+// fill the +0x106C panel's +0x90 rect (colour 0x74) and grow the clip top to
+// its bottom, draw the +0x1008 shape, post-draw, restore the clip. Otherwise:
+// draw the +0x1008 shape (+ the +0x1050 overlay, x 0x56, y 10 at 1280 wide
+// else 4) when it is loaded, else fill the interface frame (0x89 bars around
+// the view, 0x84 boxes behind two panels, five black slots on the top bar).
+// WIP: 844/844 bytes, one diff at +0x149: the draw3 shape_1008->Draw call
+// loads the area into eax and the shape into ecx before the pushes (original)
+// where we load the area into ecx and the shape after them. Tried: TDrawArea
+// overload via win_20, shape/area locals, ternary for the +0x1050 y (worse).
+extern unsigned char g_6645D8;
+class C_cluster_47DA00 { public: int Get_47DA00(); };
+class S5C05A0 { public: int Get_5C05A0(); };
+#include "ui/S5C07A0.hpp"
+#define PX_(p) ((C_cluster_47DA00*)(p))->Get_47DA00()
+#define PY_(p) ((C_cluster_49F630*)(p))->Get_49F620()
+#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
+#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
+WIP_FUNC(0x4E1AC0)
+void C_scr_game::Draw_4E1AC0()
+{
+#ifndef MATCHED_NATIVE
+    C_vt621F6C* self = (C_vt621F6C*)this;
+    if (g_6645D8) {
+        TPanelRect saved = *(TPanelRect*)self->field_24;
+        self->slot_10(0);
+        if (pnl_106c && self->field_20->Lock_45FD90("scr_game::draw", 1)) {
+            TPanelRect r = *(TPanelRect*)((char*)pnl_106c + 0x90);
+            self->field_20->FillRect_461490(r.left, r.top, r.right, r.bottom, 0x74);
+            self->field_20->Unlock_45FE10("scr_game::draw");
+            if (self->field_24[1] < r.bottom)
+                self->field_24[1] = r.bottom;
+            self->field_20->Hook_460660((int)self->field_24);
+        }
+        if (shape_1008 && self->field_20->Lock_45FD90("scr_game::draw2", 1)) {
+            shape_1008->Draw_51EFF0(self->field_20, 0, 0, 0, 0);
+            self->field_20->Unlock_45FE10("scr_game::draw2");
+        }
+        self->slot_11();
+        *(TPanelRect*)self->field_24 = saved;
+        self->field_20->Hook_460660((int)self->field_24);
+        return;
+    }
+    self->slot_10(self->field_38 == 2);
+    if (shape_1008 && shape_1008->valid_14) {
+        if (self->field_20->Lock_45FD90("scr_game::draw3", 1)) {
+            shape_1008->Draw_51EFF0(self->field_20, 0, 0, 0, 0);
+            if (shape_1050) {
+                if (w_14 == 0x500)
+                    shape_1050->Draw_51EFF0(self->field_20, 0x56, 10, 0, 0);
+                else
+                    shape_1050->Draw_51EFF0(self->field_20, 0x56, 4, 0, 0);
+            }
+            self->field_20->Unlock_45FE10("scr_game::draw3");
+        }
+    } else if (self->field_20->Lock_45FD90("scr_game::draw4", 1)) {
+        self->field_20->FillRect_461490(0, 0, w_14 - 1, PY_(view_1064) - 1, 0x89);
+        self->field_20->FillRect_461490(0, PH_(view_1064) + PY_(view_1064), w_14 - 1, h_18 - 1, 0x89);
+        self->field_20->FillRect_461490(PX_(pnl_1070) - 3, PY_(pnl_1070) - 3,
+            PW_(pnl_1070) + PX_(pnl_1070) + 2, PH_(pnl_1070) + PY_(pnl_1070) + 2, 0x84);
+        self->field_20->FillRect_461490(PX_(btn_1074[0]) - 3, PY_(btn_1074[0]) - 3,
+            PX_(btn_1074[14]) + 0x2a, PY_(btn_1074[14]) + 0x2a, 0x84);
+#undef PX_
+#undef PY_
+#undef PW_
+#undef PH_
+        self->field_20->FillRect_461490(7, 8, 0x4c, 0x14, 0);
+        self->field_20->FillRect_461490(0x55, 8, 0x9a, 0x14, 0);
+        self->field_20->FillRect_461490(0xa4, 8, 0xe9, 0x14, 0);
+        self->field_20->FillRect_461490(0xf3, 8, 0x138, 0x14, 0);
+        self->field_20->FillRect_461490(0x142, 8, 0x187, 0x14, 0);
+        self->field_20->Unlock_45FE10("scr_game::draw4");
+    }
+    self->slot_11();
+#endif
+}
 
 // 0x4E1E10 - terrain music: every +0x12C8 ms pick the active player record
 // with the highest terrain byte (+0xD9) and start "terrain\<civ name>" on the
@@ -875,5 +999,48 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
         ((SGPnl*)pnl_1104)->M_4AF870();
     else
         ((SGPnl*)pnl_10fc)->M_4AF870();
+#endif
+}
+
+// 0x4E6480 — per-frame flash of the +0x10E0 button (btn_1074[27]): while the
+// world's +0x298 flag is set, toggle its state 8 <-> 10 once a second;
+// otherwise force it back to 8.
+#include "ui/C_cluster_4AF360.hpp"
+#include "engine-late/C_vt62D238.hpp"
+MATCH_FUNC(0x4E6480)
+void C_scr_game::Flash_4E6480()
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_4AF360* b;
+    if (g_6645c4->field_41c->obj_298->flag_4) {
+        unsigned now = timeGetTime();
+        if (now - flash_17c0 >= 1000) {
+            flash_17c0 = now;
+            b = (C_cluster_4AF360*)btn_1074[27];
+            if (b->array_17c[0] != 8)
+                b->M_4AF360(f1044, 8, 0, 0, 1, 0);
+            else
+                b->M_4AF360(f1044, 10, 0, 0, 1, 0);
+        }
+    } else {
+        b = (C_cluster_4AF360*)btn_1074[27];
+        if (b->array_17c[0] != 8)
+            b->M_4AF4D0(0, f1044, 8);
+    }
+#endif
+}
+
+// 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez
+// body 0x4B9BB0, then app 0x41F980(+0x78 ? 0 : 1).
+class S4B9BB0 { public: void M_4B9BB0(int a1); };
+MATCH_FUNC(0x514410)
+void C_scr_game::SetActive_514410(int a)
+{
+#ifndef MATCHED_NATIVE
+    ((S4B9BB0*)this)->M_4B9BB0(a);
+    if (f78)
+        g_6645c4->M_41F980(0);
+    else
+        g_6645c4->M_41F980(1);
 #endif
 }

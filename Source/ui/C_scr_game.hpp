@@ -6,6 +6,7 @@
 
 #include "Function.hpp"
 #include "ui/T4A22A0.hpp"
+#include "ui/T51E7F0Entry.hpp"
 
 // Views of the objects 0x4DB890 (per-frame game-screen tick) touches.
 #define VS4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
@@ -191,6 +192,11 @@ public:
     char* GetString_4A2180(int id);
     void TypeName_4DFCC0(int id, int type, char* out);
     void M_4E45B0();
+    void Flash_4E6480();
+    void M_4E6430();
+    int Update_4DB730();
+    void Draw_4E1AC0();
+    void SetActive_514410(int a);
     void M_4E3020();
     void M_4E4140();
     void Layout_4E45C0(int show, int width, int height);
@@ -213,7 +219,13 @@ public:
     int f78;                      // +0x78
     char pad_7c[0x84 - 0x7c];
     int drawing_84;               // +0x84
-    char pad_88[0x1064 - 0x88];
+    char pad_88[0x1008 - 0x88];
+    T51E7F0Entry* shape_1008;     // +0x1008 background shape (0x4E1AC0)
+    char pad_100c[0x1044 - 0x100c];
+    int f1044;                    // +0x1044 (0x4E6480 button value)
+    char pad_1048[0x1050 - 0x1048];
+    T51E7F0Entry* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
+    char pad_1054[0x1064 - 0x1054];
     SGPnl* view_1064;         // +0x1064
     SGPnl* map_1068;          // +0x1068
     SGPnl* pnl_106c;          // +0x106C
@@ -243,7 +255,8 @@ public:
     SGPnl* pnl_1170;
     SGPnl* pnl_1174;
     SGPnl* pnl_1178;
-    char pad_117c[0x11a8 - 0x117c];
+    char pad_117c[0x11a4 - 0x117c];
+    SGPnl* pnl_11a4;          // +0x11A4 (0x4DF830 age/attr label)
     SGPnl* pnl_11a8;          // +0x11A8
     char pad_11ac[0x11e8 - 0x11ac];
     int f11e8;                    // +0x11E8
@@ -291,7 +304,11 @@ public:
     int over_17a4;                // +0x17A4
     int won_17a8;                 // +0x17A8
     SGSound* sound_17ac;      // +0x17AC
-    char pad_17b0[0x1804 - 0x17b0];
+    char pad_17b0[0x17b8 - 0x17b0];
+    char f17b8;                   // +0x17B8 (0x4DB730: run 0x4E6430)
+    char pad_17b9[0x17c0 - 0x17b9];
+    unsigned flash_17c0;          // +0x17C0 last button flash (0x4E6480)
+    char pad_17c4[0x1804 - 0x17c4];
     int track_1804;               // +0x1804 terrain music track id
     char pad_1808[0x1818 - 0x1808];
     int f1818;                    // +0x1818

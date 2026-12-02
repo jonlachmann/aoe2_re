@@ -894,6 +894,22 @@ void C_global_6645C4::M_53BD10(int a, int b)
 }
 
 
+// 0x4645A0 — read-back counterpart of 0x464610: run 0x5BAC30 on this->+0x134,
+// then copy the global object's +0x9B3/+0x9BE ints, the nine +0x9C0 bytes and
+// condition CA into this->+0x11C/+0x120/+0x128[]/+0x13C.
+MATCH_FUNC(0x4645A0)
+void C_global_6645C4::Other_4645A0()
+{
+    g_6645c4->M_5BAC30(field_134);
+    field_11c = g_6645c4->Get9B3_4219F0();
+    field_120 = g_6645c4->Get9BE_4219E0();
+    for (int i = 0; i < 9; i++)
+    {
+        array_128[i] = g_6645c4->GetIndexed9C0_421A00(i);
+    }
+    field_13c = g_6645c4->GetCA_421D60();
+}
+
 // 0x464610 — sync the global object's read/write bytes and nine-cell table:
 // read +0x123D/+0x123E (0x5BB140/0x5BB150), run 0x5BAB10 on this->+0x134, write
 // the two bytes back (0x5BB1E0/0x5BB1F0), set +0x9B3/+0x9BE from this->+0x11C/

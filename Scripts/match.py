@@ -203,7 +203,15 @@ def check(cpp, catalog, diff):
 
 
 def load_catalog():
-    return {f["address"]: f for f in json.load(open(CATALOG))["functions"]}
+    cat = {f["address"]: f for f in json.load(open(CATALOG))["functions"]}
+    # data/size_overrides.json: {"0xADDR": real_size} for catalog entries that
+    # stop short of the real body (measured from the asm, e.g. next real start)
+    ov = os.path.join(ROOT, "data", "size_overrides.json")
+    if os.path.exists(ov):
+        for a, n in json.load(open(ov)).items():
+            if int(a, 16) in cat:
+                cat[int(a, 16)] = dict(cat[int(a, 16)], size=n)
+    return cat
 
 
 def target(va, catalog):

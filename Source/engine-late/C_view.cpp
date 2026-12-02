@@ -1,5 +1,135 @@
 #include "C_view.hpp"
 #include "ui/C_pnl_edit.hpp"
+#include "ui/T51E7F0Entry.hpp"
+#include "gfx/TDrawArea.hpp"
+#include "sim/C_cluster_522EB0.hpp"   // TClipSpan
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+
+extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
+extern "C" __declspec(dllimport) void* __stdcall CreatePen(int style, int width, unsigned long color);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
+extern void* __cdecl calloc_5F8FF0(int n, int size);
+extern struct ViewMousePtr* g_66db7c;
+
+// 0x5D2410 — view setup: base panel setup (0x4A0460), clear the cursor/origin,
+// GDI objects, the water shape, tile spans (0x5D25C0), the per-level hit pools
+// and the rest (0x5D28D0). The "%s.shp" name is formatted but unused.
+MATCH_FUNC(0x5D2410)
+int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+                         char* name)
+{
+    char path[260];
+    int i;
+
+    ((C_vt621F6C*)this)->M_4A0460(a1, a2, a3, a4, a5, a6, a7);
+    this->cursor = 0;
+    this->f104 = a8;
+    this->start_x = 0;
+    this->start_y = 0;
+    this->start_tx = 0;
+    this->start_ty = 0;
+    this->last_x = -9999.0f;
+    this->last_y = -9999.0f;
+    this->mode = 0;
+    this->f15c = GetStockObject(6);
+    this->f160 = CreatePen(0, 1, 0xff);
+    this->f164 = GetStockObject(5);
+    sprintf_5FCE14(path, "%s.shp", name);
+    this->f168 = new T51E7F0Entry("g_wtr.slp", 0x3a9a);
+    this->Sub_5D25C0();
+    for (i = 0; i < 5; i++) {
+        this->hit_pool[i] = (ViewHit*)calloc_5F8FF0(0x40, 0x14);
+        this->hit_used[i] = 0;
+    }
+    this->Sub_5D28D0();
+    return 1;
+}
+
+// 0x5D2590 — slot +0xD0 (focus): base body, then tell the mouse pointer.
+MATCH_FUNC(0x5D2590)
+void C_view::Focus_5D2590(int on)
+{
+    ((C_vt621F6C*)this)->Focus_4A1E20(on);
+    if (g_66db7c)
+        g_66db7c->M_48A850(this->f78);
+}
+
+// 0x5D3B30 — slot +0x0C (set position/size): base body, recompute the tile
+// grid and the back buffer, rebuild the three clip spans, clip the pointer.
+MATCH_FUNC(0x5D3B30)
+void C_view::SetPos_5D3B30(int x, int y, int w, int h)
+{
+    ((C_vt621F6C*)this)->M_4A0630(x, y, w, h);
+    this->Sub_5D3F00();
+    this->Sub_5D3CF0();
+    this->last_x = -9999.0f;
+    this->last_y = -9999.0f;
+    delete (TClipSpan*)this->f18c;
+    delete (TClipSpan*)this->f190;
+    delete (TClipSpan*)this->f194;
+    this->f18c = (int)new TClipSpan(w, h);
+    this->f190 = (int)new TClipSpan(w, h);
+    this->f194 = (int)new TClipSpan(w, h);
+    if (g_66db7c && w > 0 && h > 0) {
+        g_66db7c->M_48A890(x, y, x + w, y + h);
+        g_66db7c->M_48A840(1);
+    }
+    ((ViewVt*)this)->SetRedraw_20(2);
+}
+
+// 0x5D3CF0 — (re)create the "Terrain Buffer" back buffer at the panel size
+// and the two 0x7C draw lists. Returns whether the buffer exists.
+MATCH_FUNC(0x5D3CF0)
+int C_view::Sub_5D3CF0()
+{
+    if (this->pnl_wid == 0 && this->pnl_hgt == 0)
+        return 1;
+    if (this->back == 0) {
+        this->back = (ViewDrawArea*)new TDrawArea("Terrain Buffer", 0);
+        if (this->back)
+            ((TDrawArea*)this->back)->M_45FB60((int)this->render_area->sys, this->pnl_wid,
+                                               this->pnl_hgt, 1, 0);
+    }
+    if (this->back && this->pnl_hgt > 0) {
+        ((TDrawArea*)this->back)->SetSize_45FED0(this->pnl_wid, this->pnl_hgt, 1);
+        this->buf_x = 0;
+        this->buf_y = 0;
+        this->back->SetOrigin_460570(0, 0);
+        delete this->f348;
+        delete this->f34c;
+        int h = this->pnl_hgt + 0x1c2;
+        this->f348 = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
+        this->f34c = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
+        this->f348->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
+        this->f34c->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
+    }
+    return this->back != 0;
+}
+
+// 0x5D3F00 — tile grid: columns/rows that fit the panel and the screen origin
+// of the centre tile; all zero while hidden or without tile sizes. The
+// centre clears follow the divisions so the zero lands in ebx.
+MATCH_FUNC(0x5D3F00)
+void C_view::Sub_5D3F00()
+{
+    if (this->f70 == 0 || this->tile_w == 0 || this->tile_h == 0) {
+        this->rows = 0;
+        this->cols = 0;
+        this->org_x = 0;
+        this->org_y = 0;
+        this->centre_tx = 0;
+        this->centre_ty = 0;
+        this->centre_sx = 0;
+        this->centre_sy = 0;
+        return;
+    }
+    this->cols = this->pnl_wid / this->tile_w;
+    this->rows = this->pnl_hgt / this->tile_h;
+    this->centre_sx = 0;
+    this->centre_sy = 0;
+    this->org_x = this->pnl_wid / 2 - this->half_w + this->clip_left;
+    this->org_y = this->pnl_hgt / 2 - this->half_h + this->clip_top;
+}
 
 MATCH_FUNC(0x5D3FE0)
 void C_view::slot08_5D3FE0(int a)
@@ -7,6 +137,59 @@ void C_view::slot08_5D3FE0(int a)
     ((C_pnl_edit*)this)->Hook_4A08C0(a);
     if (a == 2)
         f146 = 0;
+}
+
+// 0x5D4000 — attach the object table: take its map, register with it and copy
+// the tile metrics, then recompute the grid.
+MATCH_FUNC(0x5D4000)
+void C_view::SetTable_5D4000(ViewObjTable* t)
+{
+    this->f108 = t;
+    if (t) {
+        this->map = t->map;
+        this->map->M_47C850();
+        this->map->M_482D90(this);
+        this->tile_w = this->map->f8eae;
+        this->tile_h = this->map->f8eb0;
+        this->half_w = this->map->f8eb4;
+        this->half_h = this->map->f8eb2;
+        this->elev_h = this->map->f8eb6;
+        this->Sub_5D3F00();
+    } else {
+        this->map = 0;
+        this->tile_w = 0;
+        this->tile_h = 0;
+        this->half_w = 0;
+        this->half_h = 0;
+        this->elev_h = 0;
+        this->Sub_5D3F00();
+    }
+}
+
+// 0x5D40C0 — set the world, force a re-centre and a full redraw.
+MATCH_FUNC(0x5D40C0)
+void C_view::SetWorld_5D40C0(ViewWorld* w)
+{
+    this->world = w;
+    this->last_x = -9999.0f;
+    this->last_y = -9999.0f;
+    ((ViewVt*)this)->SetRedraw_20(2);
+}
+
+// 0x5D40F0 — move the highlighted map rect: clear the old one, mark the new
+// one (flag 0x10) unless in game state 0x15, redraw.
+MATCH_FUNC(0x5D40F0)
+void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
+{
+    if (this->map && g_6645c4->field_1DC != 0x15)
+        this->map->M_47C740(this->f148, this->f14c, this->f150, this->f154, 0);
+    this->f148 = x0;
+    this->f14c = y0;
+    this->f150 = x1;
+    this->f154 = y1;
+    if (this->map && g_6645c4->field_1DC != 0x15)
+        this->map->M_47C740(x0, y0, x1, y1, 0x10);
+    ((ViewVt*)this)->SetRedraw_20(1);
 }
 
 extern int g_74079c;
@@ -326,6 +509,32 @@ void C_view::Sub_5D4DC0()
     this->start_x = this->org_x - this->half_w * a * 2;
     this->start_y = this->org_y - this->half_h * b * 2;
 }
+
+// 0x5D5BD0 — tile/object pick at screen (x, y) through the diamond walk
+// 0x5D6140: zero the result (inline memset), run the walk with the result's
+// fields as outs, then store the found object (0x34) or tile data (0x33).
+#pragma intrinsic(memset)
+MATCH_FUNC(0x5D5BD0)
+char C_view::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
+                         ViewObject* sel)
+{
+    int pa[2];
+    int pb[2];
+    ViewObject* obj = (mode != 0x28) ? sel : 0;
+    pb[0] = x;
+    pb[1] = y;
+    pa[0] = x;
+    pa[1] = y;
+    memset(out, 0, sizeof(ViewPick));
+    char r = (char)this->Pick_5D6140(mode, level, (ViewPoint*)pb, (int)pa, (void**)&obj,
+                                     &out->x, &out->y, &out->sx, &out->sy);
+    if (r == 0x34)
+        out->obj = obj;
+    else if (r == 0x33)
+        out->f10 = (int)obj;
+    return r;
+}
+#pragma function(memset)
 
 // 0x5D6140 — walk the visible diamond (rows x cols of tiles from the view
 // origin at +0x132..+0x138) for pick/paint mode `mode` (+0x144): clears or
@@ -1004,6 +1213,27 @@ int C_view::Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out)
 #endif
 }
 
+// 0x5DB170 — slot +0xF0 hit query: nothing outside the panel (slot +0xCC);
+// otherwise report the hovered id pair (+0x354/+0x360) or none (0, 0, -1).
+MATCH_FUNC(0x5DB170)
+int C_view::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8)
+{
+    if (!((ViewVt*)this)->Contains_cc(x, y))
+        return 0;
+    if (this->f360) {
+        *a3 = this->f354;
+        *a4 = this->f360;
+        *a6 = this->f360;
+    } else {
+        *a3 = 0;
+        *a4 = 0;
+        *a6 = -1;
+    }
+    if (a7)
+        *a7 = 0;
+    return 1;
+}
+
 // 0x5E1A50 — object pick at screen (x, y) for modes 0x29/0x2A. 0x29: collect
 // candidates through view slot 0x114 into the 0x771F08 hit list (0x5D9B00), map buildings to
 // their owner id, move class-15 entries to the front, then pick: with no `sel`
@@ -1143,11 +1373,62 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
     return this->Pick_5D5BD0(0x28, level, x, y, out, sel);
 }
 
+// 0x5EA3A0 — +0x194 cached on first use (-1 = unset) from the game object's
+// +0x9BE (0x4219E0). Called through player->+0x8C.
+MATCH_FUNC(0x5EA3A0)
+int C_view::Get194_5EA3A0()
+{
+    if (f194 == -1)
+        f194 = g_6645c4->Get9BE_4219E0();
+    return f194;
+}
+
 MATCH_FUNC(0x5EA410)
 int C_view::M_5EA410(int unused)
 {
     (void)unused;
     return 0;
+}
+
+// 0x5EA420 — object registered under `id` (negs[-id] for negative ids,
+// objs[id] otherwise), or 0 when out of range.
+MATCH_FUNC(0x5EA420)
+ViewSlotObj* C_view::Get_5EA420(int id)
+{
+    if (id < 0) {
+        int n = -id;
+        if (n < max_negs)
+            return negs[n];
+    }
+    if (id > -1 && id < max_objs && objs)
+        return objs[id];
+    return 0;
+}
+
+// 0x5EA470 — hand out the next free non-negative id (skipping used slots),
+// or the fixed id while +0x8C is set.
+MATCH_FUNC(0x5EA470)
+int C_view::NextId_5EA470()
+{
+    if (!f8c) {
+        while (max_objs - 1 >= next_id && objs[next_id])
+            next_id++;
+        return next_id++;
+    }
+    return fixed_id;
+}
+
+// 0x5EA4D0 — hand out the next negative id (counting down), or the fixed id
+// while +0x8C is set (keeping the counter below it).
+MATCH_FUNC(0x5EA4D0)
+int C_view::NextNegId_5EA4D0()
+{
+    if (f8c) {
+        if (fixed_id >= next_neg_id)
+            return fixed_id;
+        return next_neg_id = fixed_id - 1, fixed_id;
+    }
+    return next_neg_id--;
 }
 
 // 0x5EA510 — vtable slot +0x114: register object `o` under its id (+0x04).

@@ -37,10 +37,11 @@ class T41F840Player { public: char pad_00[0xa2]; unsigned char field_a2; };
 struct TAppStat41C800 {
     unsigned total_00;            // +0x00 accumulated
     unsigned field_04;            // +0x04
-    char pad_08[0x14 - 0x08];
+    unsigned field_08;            // +0x08
+    char pad_0c[0x14 - 0x0C];
     unsigned last_14;             // +0x14 last sample
     unsigned high_18;             // +0x18 high-water
-    char pad_1c[0x20 - 0x1C];
+    unsigned field_1c;            // +0x1C
 };
 
 // Mouse point unpacked from a WM_* lParam by 0x41F780.
@@ -123,7 +124,7 @@ public:
     virtual void slot_068();
     virtual void slot_069(int x, int y, int left, int right, int ctrl, int shift);
     virtual void slot_070();
-    virtual void slot_071();
+    virtual int slot_071(int id, int arg);  // +0x11C (0x4207F0 tests the result)
     virtual int slot_072(int a, int b);
     virtual int Vat_124();
     virtual void slot_074();
@@ -195,12 +196,15 @@ public:
     short field_424;              // +0x424
     char pad_426[0x430 - 0x426];
     char text_430[0x100];         // +0x430
-    char pad_530[0x534 - 0x530];
+    int field_530;                // +0x530 (0x41C7A0 clears +0x530..+0x550)
     int field_534;                // +0x534 counter (0x41C840)
     int field_538;                // +0x538 counter (0x41C850)
-    char pad_53C[0x540 - 0x53C];
+    int field_53C;                // +0x53C
     unsigned field_540;           // +0x540 stats sample count (0x41C8E0)
-    char pad_544[0x554 - 0x544];
+    int field_544;                // +0x544
+    int field_548;                // +0x548
+    int field_54C;                // +0x54C
+    int field_550;                // +0x550
     TAppStat41C800 stats_554[30]; // +0x554 per-slot timing stats (0x41C800..0x41C8C0)
     char pad_914[0x924 - 0x914];
     // +0x924..+0x9D4: the 0xB0-byte options block (memset by 0x41B760, handed
@@ -236,7 +240,10 @@ public:
     int field_9E0;                // +0x9E0 profile ready
     int array_9E4[(0xA10 - 0x9E4) / 4]; // +0x9E4 (0x422210/0x422220)
     int array_A10[0x40];          // +0xA10 (0x422240 clears, 0x422290 reads index < 9)
-    char pad_B10[0xB44 - 0xB10];
+    char pad_B10[0xB38 - 0xB10];
+    int field_B38;                // +0xB38 paused-by-focus flag (0x420BE0)
+    int field_B3C;                // +0xB3C last 0x41F660 result (0x41F730)
+    int field_B40;                // +0xB40 (0x41F730)
     int field_B44;                // +0xB44
     int field_B48;                // +0xB48 help mode
     int field_B4C;                // +0xB4C
@@ -273,6 +280,7 @@ public:
     void ConditionCA_421D90(unsigned char v);
     void Hook_421E60();
     void Hook_421EC0();
+    void M_41F980(int a);         // 0x41F980 (+0x74/+0x1F8 mouse-state toggle)
     int Get_422320();
     // Accessors over +0x924..+0x1094 matched in game/free_game.cpp.
     void Set9BF_421710(unsigned char v);
@@ -348,6 +356,8 @@ public:
     int M_41FAA0(int a1);
     // Base methods the matched bodies call that are still lifted only.
     void M_41F7F0(TMousePt41F780* pt);
+    bool M_4207F0(int a1, int a2, int a3, int a4);  // slot +0xE0
+    void Clear_41C7A0();
     void M_41F710();
     T41CB00Saved* M_41CB00(char* name, int a2);
     T41F840Player* M_41F840();

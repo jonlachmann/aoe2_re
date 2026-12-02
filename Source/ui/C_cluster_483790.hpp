@@ -1,5 +1,6 @@
 // C_cluster_483790 — this-edge cluster (ui); a quadtree of "fully covered"
-// cells over a w x h grid. Partial layout from sub_4837C0.
+// cells over a w x h grid (4 levels, 8x8-tile cells at the top) plus a sorted
+// list of 0x2C-byte search nodes (pathing). Layout from 0x4837C0, 0x4845F0-0x4861C0.
 #pragma once
 
 #include "Function.hpp"
@@ -9,12 +10,74 @@ struct C_cluster_483790_Cell {
     unsigned char mask;  // +0x01 low nibble: covered quadrants
 };
 
+struct C_cluster_483790_Node {               // 0x2C bytes (search node)
+    C_cluster_483790_Cell* cell;             // +0x00
+    int x;                                   // +0x04
+    int y;                                   // +0x08
+    int level;                               // +0x0C
+    int cx;                                  // +0x10 cell centre (tiles)
+    int cy;                                  // +0x14
+    float dist;                              // +0x18 sort key (travelled + remain)
+    float travelled;                         // +0x1C
+    C_cluster_483790_Node* next;             // +0x20
+    C_cluster_483790_Node* parent;           // +0x24
+    unsigned char dir;                       // +0x28
+    unsigned char flag;                      // +0x29
+};
+
+struct C_cluster_483790_Tile {               // 0x1C bytes (map tile)
+    unsigned char pad_00[5];
+    unsigned char terrain;                   // +0x05
+    unsigned char pad_06[0xd - 6];
+    unsigned char objCount;                  // +0x0D
+    unsigned char pad_0E[0x14 - 0xe];
+    struct C_cluster_483790_Obj** objs;      // +0x14
+    unsigned char pad_18[4];
+};
+
+struct C_cluster_483790_Master {
+    char pad_00[0x16];
+    short type;                              // +0x16
+};
+
+struct C_cluster_483790_Obj {
+    char pad_00[8];
+    C_cluster_483790_Master* master;         // +0x08
+};
+
 class C_cluster_483790 {
 public:
-    C_cluster_483790_Cell*** levels;  // +0x00 levels[level][x][y]
-    char pad_04[0xE4 - 0x04];
+    C_cluster_483790_Cell*** levels;  // +0x00 levels[level][x][y], 4 levels
+    int pad_04;                       // +0x04
+    C_cluster_483790_Node open;       // +0x08 sorted list sentinel (open.next = head)
+    char pad_34[0x80 - 0x34];
+    C_cluster_483790_Node* freeNodes; // +0x80
+    char pad_84[0x98 - 0x84];
+    C_cluster_483790_Tile** rows;     // +0x98 map rows[y][x]
+    float* terrainCost;               // +0x9C
+    char pad_a0[0xE4 - 0xA0];
     int width;                        // +0xE4
     int height;                       // +0xE8
+    int maxX;                         // +0xEC
+    int maxY;                         // +0xF0
+    int minXb;                        // +0xF4 search box
+    int minYb;                        // +0xF8
+    int maxXb;                        // +0xFC
+    int maxYb;                        // +0x100
+    int goalX;                        // +0x104
+    int goalY;                        // +0x108
 
     unsigned char Build_4837C0(unsigned char level, int x, int y);
+    C_cluster_483790_Node* Expand_4845F0(int level, int x, int y, float r,
+                                         C_cluster_483790_Node* src, unsigned char dir);
+    void Mark_484880(float x, float y, float r1, float r2, char set);
+    int MarkCell_484A30(int level, int x, int y, float px, float py, float r,
+                        float maxd, char set);
+    char InRange_484BE0(int level, int x, int y, float px, float py, float r, float maxd);
+    void Insert_484D80(C_cluster_483790_Node* list, C_cluster_483790_Node* n, char front);
+    C_cluster_483790_Node* NewNode_484DE0(int x, int y, int level, float travelled,
+                                          float remain, C_cluster_483790_Node* parent,
+                                          unsigned char dir, int cx, int cy);
+    char HasWallOrGate_485ED0(int x, int y);
+    char Passable_4861C0(int x, int y);
 };

@@ -4085,3 +4085,115 @@ int __stdcall sub_41FAC0(C_vt62C1E0* a1, int a2, int a3, int a4, int a5)
     }
 }
 #endif
+
+#include "engine-late/C_vt62D238.hpp"
+MATCH_FUNC(0x41C7A0)
+void C_vt61DF78::Clear_41C7A0()
+{
+    field_530 = 0;
+    field_534 = 0;
+    field_538 = 0;
+    field_53C = 0;
+    field_540 = 0;
+    field_544 = 0;
+    field_548 = 0;
+    field_54C = 0;
+    field_550 = 0;
+    for (int i = 0; i < 30; i++) {
+        stats_554[i].total_00 = 0;
+        stats_554[i].field_04 = 0;
+        stats_554[i].field_08 = 0;
+        stats_554[i].last_14 = 0;
+        stats_554[i].high_18 = 0;
+        stats_554[i].field_1c = 0;
+    }
+}
+
+MATCH_FUNC(0x41F660)
+int C_vt61DF78::Hook_41F660(int a1)
+{
+    if (field_1D8 == 7)
+        return 0;
+    if (!(char)a1 && !Get9AA_4217C0())
+        return 0;
+    return ((T41B0*)field_1B0)->M_42D210();
+}
+
+MATCH_FUNC(0x41F730)
+void C_vt61DF78::Hook_41F730(int a1, int a2)
+{
+    field_B3C = Hook_41F660(1);
+    if (a1 != field_B3C) {
+        if (a1) {
+            field_B40 = a2;
+            M_41F710();
+        } else {
+            field_B40 = 0;
+            M_41F710();
+        }
+    }
+}
+
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(TMousePt41F780* pt);
+extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, TMousePt41F780* pt);
+#endif
+MATCH_FUNC(0x41F7F0)
+void C_vt61DF78::M_41F7F0(TMousePt41F780* pt)
+{
+#ifndef MATCHED_NATIVE
+    GetCursorPos(pt);
+    if (!*(int*)(field_24 + 0x894)) {
+        ScreenToClient(field_28, pt);
+        if (pt->x > 60000)
+            pt->x -= 0x10000;
+        if (pt->y > 60000)
+            pt->y -= 0x10000;
+    }
+#else
+    (void)pt;
+#endif
+}
+
+class T4207F0Player {
+public:
+    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
+    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
+    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_0A(); virtual void Vt_0B();
+    virtual void Vt_0C(); virtual void Vt_0D(); virtual void Vt_0E(); virtual void Vt_0F();
+    virtual void Vt_10(); virtual void Vt_11(); virtual void Vt_12(); virtual void Vt_13();
+    virtual void Vt_14(); virtual void Vt_15(); virtual void Vt_16(); virtual void Vt_17();
+    virtual void Vt_18(); virtual void Vt_19(); virtual void Vt_1A(); virtual void Vt_1B();
+    virtual void Vt_1C(); virtual void Vt_1D(); virtual void Vt_1E(); virtual void Vt_1F();
+    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
+    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
+    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_2A(); virtual void Vt_2B();
+    virtual void Vt_2C(); virtual void Vt_2D(); virtual void Vt_2E(); virtual void Vt_2F();
+    virtual void Vt_30(); virtual void Vt_31(); virtual void Vt_32(); virtual void Vt_33();
+    virtual void Vt_34(); virtual void Vt_35();
+    virtual void SetFlag_D8(int a, int on);   // +0xD8
+};
+class T4207F0Comm { public: int M_42C290(); };
+extern int g_6645b0;
+MATCH_FUNC(0x4207F0)
+bool C_vt61DF78::M_4207F0(int a1, int a2, int a3, int a4)
+{
+    (void)a1; (void)a2;
+    if (((T4207F0Comm*)field_1B0)->M_42C290() >= 13 && !g_6645b0) {
+        if (a3 == 0x17bc)
+            ((T4207F0Player*)field_41c->players_4c[Get_422210(a4)])->SetFlag_D8(a4, 1);
+        else if (a3 == 0x17bd)
+            ((T4207F0Player*)field_41c->players_4c[Get_422210(a4)])->SetFlag_D8(a4, 0);
+    }
+    switch (a3) {
+    case 0x17a3:
+        if (field_41c)
+            field_41c->slot_108(0);
+        break;
+    case 0x17a2:
+        if (field_41c)
+            field_41c->slot_108(1);
+        break;
+    }
+    return slot_071(a3, a4) != 0;
+}

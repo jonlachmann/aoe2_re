@@ -95,6 +95,35 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
     return 1;
 }
 
+// 0x527560 — take the last unflagged attribute slot of the unit type as the
+// carried attribute (id +0x4C, amount +0x44).
+MATCH_FUNC(0x527560)
+void C_vt627094::M_527560()
+{
+    field_4c = -1;
+    field_44 = 0;
+    for (int i = 0; i < 3; i++) {
+        if (field_08->field_90[i] == 0 && field_08->field_72[i] != -1) {
+            field_4c = field_08->field_72[i];
+            field_44 = field_08->field_78[i];
+        }
+    }
+}
+
+// 0x5275B0 — hand the unit type's flagged (1/2) attribute slots to the owner
+// (slot +0x78).
+MATCH_FUNC(0x5275B0)
+void C_vt627094::M_5275B0()
+{
+    for (int i = 0; i < 3; i++) {
+        unsigned char f = field_08->field_90[i];
+        if (f >= 1 && f <= 2) {
+            if (field_08->field_72[i] >= 0)
+                field_0c->V78(field_08->field_72[i], field_08->field_78[i], 0);
+        }
+    }
+}
+
 // 0x5276E0 — draw: set the selection/player-colour globals, draw the sprite
 // (field_18) or the static graphic (field_10) at the screen offsets.
 MATCH_FUNC(0x5276E0)

@@ -8,14 +8,21 @@
 
 class C_vt61DE70 {
 public:
-    char pad_00[0x0C];
-    int field_0C;                 // +0x0C
-    int field_10;                 // +0x10
-    unsigned short field_14;      // +0x14
+    char pad_00[4];
+    int field_04;                 // +0x04 graphic / sprite drawer (C_vt61DEB8_Gfx)
+    char pad_08[4];
+    int field_0C;                 // +0x0C draw offset x
+    int field_10;                 // +0x10 draw offset y
+    unsigned short field_14;      // +0x14 current frame
+    unsigned char field_16;       // +0x16 owner-only draw flag
 
+    C_vt61DE70* Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow);
     void Init_41ADA0();
     void M_41ADB0(int a, int b);
+    void Draw_41AE50(short facing, int x, int y, int a4, int a5, int a6,
+                     int a7, struct C_vt61DEB8_View* view);
     void Set_41AF50(unsigned short v);
+    void Shadow_41AF60(short facing, struct C_vt61DEB8_View* view);
     bool M_41AF90(int unused);
     unsigned short Get_41B5F0();
 };

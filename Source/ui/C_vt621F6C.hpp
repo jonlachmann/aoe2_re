@@ -232,6 +232,7 @@ public:
     int Forward_4A1BE0(C_vt621F6C* who, int code, int id1, int id2);
     int CaptureMouse_4A1C70();
     void Hook_4A1CD0();           // release capture, body in ui/free_ui.cpp
+    void Focus_4A1E20(int on);    // slot +0xD0 base body (focus)
     int Contains_4A1D10(int x, int y);
     int M_4A1D50(int x, int y, void* rect); // unresolved callee at 0x4A1D50
     void SetCurrChild_4A1DD0(C_vt621F6C* child);

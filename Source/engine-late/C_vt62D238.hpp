@@ -64,6 +64,17 @@ public:
     virtual void Timeout_0d4();
     virtual void slot_0d8();
     virtual void PostUpdate_0dc();
+    virtual void slot_0e0();
+    virtual void slot_0e4();
+    virtual void slot_0e8();
+    virtual void slot_0ec();
+    virtual void slot_0f0();
+    virtual void slot_0f4();
+    virtual void slot_0f8();
+    virtual void slot_0fc();
+    virtual void slot_100();
+    virtual void slot_104();
+    virtual void slot_108(int on);            // +0x108 0x5E30D0 (0x4207F0)
 
     static bool M_5E51F0();
     void SyncA_5E5C70(unsigned now);   // 0x5E5C70
@@ -114,4 +125,6 @@ public:
     unsigned wait_start_1e8;                  // +0x1E8
     unsigned wait_ms_1ec;                     // +0x1EC
     unsigned stop_time_1f0;                   // +0x1F0
+    char pad_1f4[0x298 - 0x1f4];
+    struct TWorld298 { char pad_00[4]; char flag_4; }* obj_298; // +0x298 (0x4E6480 reads +4)
 };

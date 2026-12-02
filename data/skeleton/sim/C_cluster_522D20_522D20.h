@@ -8,5 +8,5 @@ class C_cluster_522D20 {
 public:
     void method_000();  // sub_522D20 [matched] — Source/sim/C_cluster_522D20.cpp
     void method_001();  // sub_522D90 [matched] — Source/sim/C_cluster_522D20.cpp
-    void method_002();  // sub_5DC620 [lifted]
+    void method_002();  // sub_5DC620 [matched] — Source/sim/C_cluster_522D20.cpp
 };

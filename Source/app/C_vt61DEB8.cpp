@@ -4,6 +4,44 @@
 extern int g_74079c;
 
 
+// 0x41B020 — constructor: base 0x41AC60 without the shadow, then pick the
+// frame rate and (for random-start graphics) a random first frame.
+extern int __cdecl rand_5FCA45();
+#define G41B020 ((C_vt61DEB8_Gfx*)field_04)
+MATCH_FUNC(0x41B020)
+C_vt61DEB8* C_vt61DEB8::Ctor_41B020(int gfx, int a2, int a3)
+{
+    ((C_vt61DE70*)this)->Ctor_41AC60(gfx, a2, a3, 0);
+    speed_28 = 0;
+    *(int*)this = 0x61deb8;
+    field_08 = 2;
+    field_20 = 0;
+    rate_18 = G41B020->frame_time;
+    if (rate_18 < 0.001)
+        rate_18 = 0.001f;
+    if (G41B020->flags & 4) {
+        if (G41B020->frame_time <= 0.0f) {
+            field_14 = rand_5FCA45() * G41B020->frames / 0x7fff;
+        } else {
+            float total = G41B020->frames * G41B020->frame_time + G41B020->f6c;
+            float t = rand_5FCA45() * total * 3.0518509e-05f;
+            field_14 = (short)(t / G41B020->frame_time);
+            if (field_14 >= G41B020->frames) {
+                field_14 = G41B020->frames - 1;
+                rate_18 = t - field_14 * G41B020->frame_time;
+            }
+        }
+        field_20 = field_14;
+    } else
+        field_14 = 0;
+    accum_1c = 0;
+    field_22 = 0;
+    field_23 = 0;
+    field_24 = 1;
+    return this;
+}
+#undef G41B020
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
