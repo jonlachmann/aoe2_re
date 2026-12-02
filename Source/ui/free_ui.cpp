@@ -10183,9 +10183,34 @@ class C_cluster_520CE0 {
 public:
     int M_5217F0(int a1);
     void M_5215F0(int a1);
+    int M_521720(int a1);
     int M_521780(int a1, int a2);
-    void M_521470(int a1);
+    int M_521470(int a1);
 };
+
+// 0x4EE2D0 — clear the +0x08/+0x0C keys of the global object when its +0x90
+// child exists: for each key, if 0x5217F0 accepts it release through 0x521720,
+// then always release through 0x521470. After releasing the first key set +0x08
+// to -1; after the second set +0x0C to -1 (both reuse one -1 register).
+MATCH_FUNC(0x4EE2D0)
+void sub_4EE2D0()
+{
+    T6645Ef* g = (T6645Ef*)g_6645c4;
+    C_cluster_520CE0* child = (C_cluster_520CE0*)g->field_90;
+    int a = g->field_08;
+    int b = g->field_0c;
+    if (child != 0)
+    {
+        if (child->M_5217F0(a) != 0)
+            child->M_521720(a);
+        if (child->M_5217F0(b) != 0)
+            child->M_521720(b);
+        child->M_521470(a);
+        ((T6645Ef*)g_6645c4)->field_08 = -1;
+        child->M_521470(b);
+        ((T6645Ef*)g_6645c4)->field_0c = -1;
+    }
+}
 class C_vt62C1E0 {
 public:
     void Hook_421EC0();

@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 424 matched, 51 left to match (12 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 426 matched, 49 left to match (12 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (51)
+## Left to match (49)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -16,7 +16,6 @@
 | 187 | `sub_4BC750` | 102 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BC750 |
 | 229 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
 | 234 | `sub_4F0480` | 1 |  | 4_click_random_map |  |
-| 236 | `sub_4EE2D0` | 2 |  | 4_click_random_map |  |
 | 237 | `sub_521470` | 4 | WIP | 4_click_random_map | C_cluster_520CE0::M_521470 |
 | 250 | `sub_4F4920` | 1 |  | 4_click_random_map |  |
 | 259 | `sub_4F5AB0` | 1 |  | 4_click_random_map |  |
@@ -44,7 +43,6 @@
 | 530 | `sub_4FE3B0` | 1 |  | 4_click_random_map |  |
 | 534 | `sub_4FF020` | 1 |  | 4_click_random_map |  |
 | 536 | `sub_4FC490` | 1 |  | 4_click_random_map |  |
-| 537 | `sub_42D5B0` | 9 |  | 4_click_random_map |  |
 | 538 | `sub_42F130` | 8 |  | 4_click_random_map |  |
 | 556 | `sub_460880` | 272 |  | 4_click_random_map |  |
 | 558 | `sub_4A0A50` | 66 |  | 4_click_random_map |  |
@@ -58,7 +56,7 @@
 | 595 | `sub_4A2C70` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (424)
+## Matched (426)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -197,6 +195,7 @@
 | 232 | `sub_4A1CD0` | 309 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::Hook_4A1CD0 |
 | 233 | `sub_4B0C30` | 1 | MATCH | 3_click_single_player | C_pnl_btn::Hook_4B0C30 |
 | 235 | `sub_4378C0` | 50 | MATCH | 1_boot_to_menu | C_pnl_edit::M_4378C0 |
+| 236 | `sub_4EE2D0` | 2 | MATCH | 4_click_random_map | sub_4EE2D0 |
 | 238 | `sub_421AF0` | 1 | MATCH | 1_boot_to_menu | S421AD0::M_421AF0 |
 | 239 | `sub_421AB0` | 2 | MATCH | 1_boot_to_menu | C_vt62C1E0::Set9D4_421AB0 |
 | 240 | `sub_421AC0` | 2 | MATCH | 1_boot_to_menu | C_vt62C1E0::Set9D8_421AC0 |
@@ -438,6 +437,7 @@
 | 532 | `sub_4BD5A0` | 2 | MATCH | 4_click_random_map | S4BD5A0::M_4BD5A0 |
 | 533 | `sub_4BD5B0` | 2 | MATCH | 4_click_random_map | C_cluster_4BD5A0::M_4BD5B0 |
 | 535 | `sub_434530` | 1 | MATCH | 4_click_random_map | S434530::M_434530 |
+| 537 | `sub_42D5B0` | 9 | MATCH | 4_click_random_map | S_42DEC0::M_42D5B0 |
 | 539 | `sub_428460` | 15 | MATCH | 4_click_random_map | T669558::M_428460 |
 | 540 | `sub_428470` | 15 | MATCH | 4_click_random_map | T669558::M_428470 |
 | 541 | `sub_430A70` | 1 | MATCH | 1_boot_to_menu | sub_430A70 |

@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 867 matched, 1406 left to match (51 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 868 matched, 1405 left to match (51 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (1406)
+## Left to match (1405)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -32,7 +32,6 @@
 | 313 | `sub_42D580` | 132 |  | 5_start_game_to_match |  |
 | 315 | `sub_4F8710` | 1 |  | 5_start_game_to_match |  |
 | 319 | `sub_5BC3A0` | 3 |  | 5_start_game_to_match |  |
-| 324 | `sub_42D5B0` | 5 |  | 4_click_random_map |  |
 | 325 | `sub_42F130` | 5 |  | 4_click_random_map |  |
 | 330 | `sub_5B7BC0` | 1 |  | 5_start_game_to_match |  |
 | 331 | `sub_520F10` | 1 |  | 5_start_game_to_match |  |
@@ -1413,7 +1412,7 @@
 | 2547 | `sub_48E300` | 70 |  | 5_start_game_to_match |  |
 | 2548 | `sub_531B50` | 3 |  | 5_start_game_to_match |  |
 
-## Matched (867)
+## Matched (868)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1617,6 +1616,7 @@
 | 320 | `sub_41C920` | 144 | MATCH | 1_boot_to_menu | C_vt61DF78::slot09_41C920 |
 | 321 | `sub_5FD067` | 10409 | MATCH | 1_boot_to_menu | sub_5FD067 |
 | 323 | `sub_5BB040` | 3 | MATCH | 1_boot_to_menu | C_vt62C1E0::SetByte2_5BB040 |
+| 324 | `sub_42D5B0` | 5 | MATCH | 4_click_random_map | S_42DEC0::M_42D5B0 |
 | 326 | `sub_428460` | 10 | MATCH | 4_click_random_map | T669558::M_428460 |
 | 327 | `sub_428470` | 10 | MATCH | 4_click_random_map | T669558::M_428470 |
 | 328 | `sub_49F960` | 25 | MATCH | 1_boot_to_menu | C_cluster_49F630::M_49F960 |

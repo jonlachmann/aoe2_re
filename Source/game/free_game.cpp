@@ -4350,9 +4350,17 @@ void sub_430A70()
 // variadic helper with the 0x64F860 format.
 class S_42DEC0 {
 public:
-    char pad_00[0x12d8];
+    char pad_00[0x1c];
+    int field_1c;                 // +0x1C
+    char pad_20[0x12d8 - 0x20];
     unsigned short count_12d8;    // +0x12D8
+    char pad_12da[0x1e30 - 0x12da];
+    unsigned char field_1e30;     // +0x1E30
+    char pad_1e31[0x1e38 - 0x1e31];
+    int field_1e38;               // +0x1E38
     void M_42DEC0(unsigned int a1, int a2, int a3, int a4);
+    void M_42D5B0(unsigned int a1, int a2);
+    void M_42F130(int a1, int a2);
 };
 MATCH_FUNC(0x42DEC0)
 void S_42DEC0::M_42DEC0(unsigned int a1, int a2, int a3, int a4)
@@ -4384,4 +4392,30 @@ void S_42DEC0::M_42DEC0(unsigned int a1, int a2, int a3, int a4)
     *(int*)((char*)this + 0x15e4) = 0;
     ((C_cluster_437740*)*(int*)((char*)this + 0x15e8))->M_437490((int)a1);
     sub_4378C0(g_669558, 0x64f860, (int)a1, a2, a3, a4);
+}
+
+class C_cluster_428C20 {
+public:
+    void M_428C20(int a1, int a2);
+};
+
+// 0x42D5B0 — set entry a1 of the +0x1FB4 table to a2 when a1 is 1..+0x12D8,
+// then reconfigure through 0x42F130(a1, 1), post 0x17AE through 0x428460, and,
+// when +0x1C is non-zero and +0x1E38 is 3, mark +0x1E30 and run 0x428C20(0, 1).
+MATCH_FUNC(0x42D5B0)
+void S_42DEC0::M_42D5B0(unsigned int a1, int a2)
+{
+    if (a1 < 1)
+        return;
+    if (a1 > count_12d8)
+        return;
+    *(int*)((char*)this + a1 * 4 + 0x1fb4) = a2;
+    M_42F130(a1, 1);
+    ((T669558*)this)->M_428460(0x17ae);
+    if (field_1c == 0)
+        return;
+    if (field_1e38 != 3)
+        return;
+    field_1e30 = 1;
+    ((C_cluster_428C20*)this)->M_428C20(0, 1);
 }
