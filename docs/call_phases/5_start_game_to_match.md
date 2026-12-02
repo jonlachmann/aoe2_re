@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 817 matched, 1456 left to match (38 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 818 matched, 1455 left to match (39 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (1456)
+## Left to match (1455)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -489,7 +489,7 @@
 | 1035 | `sub_48CAE0` | 720 |  | 5_start_game_to_match |  |
 | 1036 | `sub_48CE80` | 852 |  | 5_start_game_to_match |  |
 | 1037 | `sub_52C200` | 6398 |  | 5_start_game_to_match |  |
-| 1038 | `sub_48CF00` | 5822 |  | 5_start_game_to_match |  |
+| 1038 | `sub_48CF00` | 5822 | WIP | 5_start_game_to_match | C_vt61CE24::SetLocation_48CF00 |
 | 1040 | `sub_48D400` | 5822 |  | 5_start_game_to_match |  |
 | 1041 | `sub_52C190` | 292 |  | 5_start_game_to_match |  |
 | 1042 | `sub_527500` | 242 |  | 5_start_game_to_match |  |
@@ -724,7 +724,6 @@
 | 1357 | `sub_4875B0` | 5546 |  | 5_start_game_to_match |  |
 | 1358 | `sub_487670` | 11092 |  | 5_start_game_to_match |  |
 | 1359 | `sub_48F190` | 5546 |  | 5_start_game_to_match |  |
-| 1370 | `sub_491CF0` | 5563 |  | 5_start_game_to_match |  |
 | 1373 | `sub_48F540` | 235 |  | 5_start_game_to_match |  |
 | 1375 | `sub_52B510` | 5065 |  | 5_start_game_to_match |  |
 | 1377 | `sub_4A68C0` | 7296 |  | 5_start_game_to_match |  |
@@ -1463,7 +1462,7 @@
 | 2547 | `sub_48E300` | 70 |  | 5_start_game_to_match |  |
 | 2548 | `sub_531B50` | 3 |  | 5_start_game_to_match |  |
 
-## Matched (817)
+## Matched (818)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1953,6 +1952,7 @@
 | 1355 | `sub_473C90` | 5563 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_473C90 |
 | 1356 | `sub_48F6A0` | 5546 | MATCH | 5_start_game_to_match | C_vt61CE24::Rotate_48F6A0 |
 | 1360 | `sub_52C470` | 5546 | MATCH | 5_start_game_to_match | C_vt61DA40::Face_52C470 |
+| 1370 | `sub_491CF0` | 5563 | MATCH | 5_start_game_to_match | C_vt61CE24::UpdateSpeed_491CF0 |
 | 1371 | `sub_4779A0` | 5563 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_4779A0 |
 | 1372 | `sub_4779B0` | 5563 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_4779B0 |
 | 1374 | `sub_4A68A0` | 41 | MATCH | 5_start_game_to_match | S4A68A0::Init_4A68A0 |

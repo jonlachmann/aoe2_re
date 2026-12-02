@@ -300,6 +300,132 @@ void C_vt61CE24::Set_48CBB0()
     *(int*)((char*)this + 0xa4) = 0x0;
 }
 
+#define UNIT ((T48CF00Unit*)field_08)
+#define OWNER ((T48CF00Owner*)field_0C)
+
+// Move override: lay a trail of effects (mode 1: one at the old spot, mode 2:
+// one every field_dc along the path, carrying the remainder in field_A8),
+// keep the unit inside the map border, call the base move, then play the
+// terrain footstep sounds when the tile's terrain changes or the unit crosses
+// a sound-grid cell, and remember the last position in vec_E4 (x, z, y).
+// Remaining diff: the int temp of (float)n lands in fn's slot ([1c]) instead
+// of pz's ([28]), and from the same-terrain block on the scratch registers are
+// rotated (eax/ecx/edx), costing one byte; statement-order and CSE variants
+// fix one or the other, not both.
+WIP_FUNC(0x48CF00)
+float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
+{
+    if (UNIT->field_d8 != 0 && field_1C != 0 && UNIT->field_d6 != -1) {
+        T48CF00Graphic* g = OWNER->field_74[UNIT->field_d6];
+        if (g != 0) {
+                switch (UNIT->field_d8) {
+                case 1:
+                    OWNER->field_8c->field_70->Add_524420(g->field_18, field_38, field_3C, field_40, byte_35, 0, -1);
+                    break;
+                case 2: {
+                    float dx = x - field_38;
+                    float dy = y - field_3C;
+                    float dz = z - field_40;
+                    float dist = (float)sqrt(dx * dx + dy * dy + dz * dz) + field_A8;
+                    short n = (short)(dist / UNIT->field_dc);
+                    if (n > 0) {
+                        float px = field_38;
+                        float py = field_3C;
+                        float pz = field_40;
+                        int i = n;
+                        float fn = (float)n;
+                        dx = dx / fn;
+                        dy = dy / fn;
+                        dz = dz / fn;
+                        do {
+                            OWNER->field_8c->field_70->Add_524420(g->field_18, px, py, pz, byte_35, 0, -1);
+                            px += dx;
+                            py += dy;
+                            pz += dz;
+                        } while (--i);
+                        field_A8 = dist - fn * UNIT->field_dc;
+                    } else {
+                        field_A8 = dist + field_A8;
+                    }
+                    break;
+                }
+                }
+            }
+    }
+
+    float ox = field_38;
+    float oy = field_3C;
+    float oz = field_40;
+    T48CF00Tile* oldTile = field_1C;
+    char oldC0 = field_C0;
+    if (Vat_118() > 0.0000001f) {
+        float w;
+        float lox = UNIT->field_34 + 0.01f;
+        if (x < lox) {
+            x = lox;
+        } else {
+            w = (float)OWNER->field_8c->field_34->field_08;
+            if (x > w - lox)
+                x = w - UNIT->field_34 - 0.01f;
+        }
+        float loy = UNIT->field_38 + 0.01f;
+        if (y < loy) {
+            y = loy;
+        } else {
+            w = (float)OWNER->field_8c->field_34->field_08;
+            if (y > w - loy)
+                y = w - UNIT->field_38 - 0.01f;
+        }
+    }
+    float result = SetLocation_529E50(x, y, z);
+
+    short st = UNIT->field_6e;
+    if (st >= 0 && field_1C != 0) {
+        unsigned char newT = field_1C->field_05;
+        T48CF00Sound* snd = OWNER->field_8c->field_64[st];
+        unsigned char oldT = oldTile ? oldTile->field_05 : 0xFF;
+        if (oldC0 && oldTile) {
+            if (field_C0) {
+                if (oldT != newT) {
+                    int s = snd[newT].field_04;
+                    if (s > 0)
+                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], field_38, field_3C, field_40, byte_35, 8, -1);
+                    snd += oldT;
+                    if (snd->field_00 > 0)
+                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[snd->field_04], ox, oy, oz, byte_35, 8, -1);
+                } else {
+                    T48CF00Sound* e = &snd[newT];
+                    int s = e->field_08;
+                    if (s > 0) {
+                        float scale = (float)e->field_0c;
+                        if ((int)(field_38 * scale) != (int)(ox * scale) || (int)(field_3C * scale) != (int)(oy * scale))
+                            OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], field_38, field_3C, field_40, byte_35, 0, -1);
+                    }
+                }
+            } else {
+                int s = snd[oldT].field_00;
+                if (s > 0)
+                    OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], ox, oy, oz, byte_35, 8, -1);
+            }
+        } else if (field_C0 && oldTile) {
+            int s = snd[newT].field_04;
+            if (s > 0)
+                OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], field_38, field_3C, field_40, byte_35, 8, -1);
+        }
+    }
+
+    if (fabs(field_38 - vec_E4.x) > 0.0000001f || fabs(field_3C - vec_E4.z) > 0.0000001f || fabs(field_40 - vec_E4.y) > 0.0000001f) {
+        field_114 = OWNER->field_8c->field_10;
+        vec_E4.x = field_38;
+        vec_E4.y = field_40;
+        vec_E4.z = field_3C;
+    }
+    return result;
+}
+
+#undef UNIT
+#undef OWNER
+
 MATCH_FUNC(0x48E2D0)
 double C_vt61CE24::Get_48E2D0()
 {
@@ -416,6 +542,69 @@ int C_vt61CE24::Classify_491B50(Vector3* a, Vector3* b, Vector3* c)
         return 1;
     }
     return 0;
+}
+
+// Unit type at [this+0x08]: slots +0x40/+0x44 give the min/max speed on a
+// terrain id.
+class T491CF0Unit {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual float MinSpeed(int terrain);   // +0x40
+    virtual float MaxSpeed(int terrain);   // +0x44
+};
+
+// Pick the move speed toward target: the terrain's minimum with no movement
+// record; the maximum in mode 1 (and reset +0x274); otherwise the maximum
+// when one turning step along vec_FC (side chosen by the cross product with
+// the facing) already lands within speed of the target, else the minimum
+// when the record's height is below the terrain height. t is unused.
+MATCH_FUNC(0x491CF0)
+int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
+{
+    float lo = ((T491CF0Unit*)field_08)->MinSpeed(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    float hi = ((T491CF0Unit*)field_08)->MaxSpeed(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    if (field_110 == 0) {
+        Vat_27C(lo);
+        return 1;
+    }
+    float h = Vat_2A8(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    Vector3 d;
+    d = *target - vec_E4;
+    Vector3 dir = d;
+    dir.Normalize();
+    float ang = vec_F0.Angle(dir);
+    float speed = Vat_2B8();
+    if (mode == 1) {
+        Vat_27C(hi);
+        Vat_274(0);
+        return 1;
+    }
+    if (((TPath492040*)field_110)->pos.z > g_61C584 && fabs(ang) > 0.0000001f) {
+        Vector3 c;
+        c = dir.Cross(vec_F0);
+        Vector3 u = vec_FC;
+        if (c.y > g_61C584)
+            u = -u;
+        u.x *= speed;
+        u.y *= speed;
+        u.z *= speed;
+        const Vector3& e = vec_E4;
+        u.x += e.x;
+        u.y += e.y;
+        u.z += e.z;
+        Vector3 r;
+        r = *target - u;
+        if (r.Magnitude() < speed) {
+            Vat_27C(hi);
+            return 1;
+        }
+    }
+    if (((TPath492040*)field_110)->pos.z < h)
+        Vat_27C(lo);
+    return 1;
 }
 
 // Position after t along the movement record, clamped to the terrain height

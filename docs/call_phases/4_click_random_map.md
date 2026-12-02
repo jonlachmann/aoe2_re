@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 402 matched, 73 left to match (9 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 406 matched, 69 left to match (9 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (73)
+## Left to match (69)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -37,10 +37,6 @@
 | 451 | `sub_4B1AB0` | 59 |  | 4_click_random_map |  |
 | 452 | `sub_4B2AD0` | 62 |  | 4_click_random_map |  |
 | 454 | `sub_4B2810` | 90 |  | 4_click_random_map |  |
-| 458 | `sub_4B1AE0` | 24 |  | 4_click_random_map |  |
-| 459 | `sub_4B1B10` | 24 |  | 4_click_random_map |  |
-| 460 | `sub_4B1B40` | 24 |  | 4_click_random_map |  |
-| 465 | `sub_4B2910` | 27 |  | 4_click_random_map |  |
 | 466 | `sub_4B2940` | 169 |  | 4_click_random_map |  |
 | 467 | `sub_4BCFE0` | 169 |  | 4_click_random_map |  |
 | 468 | `sub_4BD260` | 169 |  | 4_click_random_map |  |
@@ -80,7 +76,7 @@
 | 599 | `sub_49F9C0` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (402)
+## Matched (406)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -390,10 +386,14 @@
 | 455 | `sub_4A1E50` | 43 | MATCH | 1_boot_to_menu | S4A1E50::M_4A1E50 |
 | 456 | `sub_4A1EA0` | 43 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::SetChildOrder_4A1EA0 |
 | 457 | `sub_4A05D0` | 146 | MATCH | 1_boot_to_menu | S4A05D0::M_4A05D0 |
+| 458 | `sub_4B1AE0` | 24 | MATCH | 4_click_random_map | C_vt622744::M_4B1AE0 |
+| 459 | `sub_4B1B10` | 24 | MATCH | 4_click_random_map | C_vt622744::M_4B1B10 |
+| 460 | `sub_4B1B40` | 24 | MATCH | 4_click_random_map | C_vt622744::M_4B1B40 |
 | 461 | `sub_4BBBD0` | 25 | MATCH | 4_click_random_map | C_pnl_lst::M_4BBBD0 |
 | 462 | `sub_41CE60` | 3 | MATCH | 1_boot_to_menu | S41CE50::M_41CE60 |
 | 463 | `sub_464FD0` | 3 | MATCH | 1_boot_to_menu | T464FD0::Other_464FD0 |
 | 464 | `sub_43FAB0` | 3 | MATCH | 1_boot_to_menu | S43FAB0::Self_43FAB0 |
+| 465 | `sub_4B2910` | 27 | MATCH | 4_click_random_map | C_vt622744::M_4B2910 |
 | 470 | `sub_4B27F0` | 16 | MATCH | 4_click_random_map | S4B27F0::Set_4B27F0 |
 | 471 | `sub_4AF490` | 28 | MATCH | 1_boot_to_menu | S4AF490::M_4AF490 |
 | 472 | `sub_5BB060` | 7 | MATCH | 4_click_random_map | S5BB060::M_5BB060 |

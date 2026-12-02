@@ -1,7 +1,93 @@
 #include "C_pnl_lst.hpp"
+#include "C_cluster_4BAE20.hpp"
 
 extern "C" int __stdcall sub_4BCF50(int v);
 extern int (__stdcall *g_61C3C8)();
+
+// C_vt622744 — the 0x622744 panel object whose rows are rewritten by the
+// 0x4F4Dxx loader. It shares the row geometry offsets with C_pnl_lst but keeps
+// a different +0x100/+0x168 layout (pointer and dword).
+class S4BBA00 {
+public:
+    void M_4BBA40(int v);
+};
+
+class C_vt622744 {
+public:
+    virtual void slot_000();
+    virtual void slot_001();
+    virtual void slot_002();
+    virtual void slot_003();
+    virtual void slot_004();
+    virtual void slot_005();
+    virtual void slot_006();
+    virtual void slot_007();
+    virtual void slot_008(int a1);
+
+    char pad_04[0xf8 - 4];
+    void* field_f8;               // +0xF8 child list
+    char pad_fc[0x100 - 0xfc];
+    void* field_100;              // +0x100 row-owner pointer
+    char pad_104[0x108 - 0x104];
+    int field_108;                // +0x108
+    char pad_10c[0x13c - 0x10c];
+    unsigned char field_13c;      // +0x13C
+    char pad_13d[0x140 - 0x13d];
+    int field_140;                // +0x140
+    int field_144;                // +0x144
+    void* field_148;              // +0x148
+    char pad_14c[0x168 - 0x14c];
+    int field_168;                // +0x168
+
+    void M_4B1AE0(int v);
+    void M_4B1B10(int v);
+    void M_4B1B40(int v);
+    void M_4B1E60(int v);
+    int M_4B2910(int a1, int a2);
+};
+
+MATCH_FUNC(0x4B1AE0)
+void C_vt622744::M_4B1AE0(int v)
+{
+    field_168 = v;
+    if (field_f8 != 0)
+    {
+        if (field_148 == 0)
+            ((S4BBA00*)field_f8)->M_4BBA40(v);
+    }
+}
+
+MATCH_FUNC(0x4B1B10)
+void C_vt622744::M_4B1B10(int v)
+{
+    field_140 = v;
+    if (field_f8 != 0)
+    {
+        int saved = field_108;
+        field_108 = 0;
+        M_4B1E60(saved);
+    }
+}
+
+MATCH_FUNC(0x4B1B40)
+void C_vt622744::M_4B1B40(int v)
+{
+    field_144 = v;
+    if (field_f8 != 0)
+    {
+        ((C_pnl_lst*)field_f8)->M_4BBBD0(v, field_13c);
+        slot_008(1);
+    }
+}
+
+MATCH_FUNC(0x4B2910)
+int C_vt622744::M_4B2910(int a1, int a2)
+{
+    if (field_100 != 0)
+        ((C_cluster_4BAE20*)field_100)->M_4BCF90(a1, a2, 0);
+    else
+        return 0;
+}
 
 MATCH_FUNC(0x4B6840)
 int __stdcall C_pnl_lst::M_4B6840(int v)

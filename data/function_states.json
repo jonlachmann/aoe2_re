@@ -7436,9 +7436,11 @@
   "names": [],
   "size": 397,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_cluster_40F0C0.cpp"
+  ],
   "ncalls_out": 8,
   "imports": []
  },
@@ -7713,9 +7715,11 @@
   "names": [],
   "size": 1022,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_cluster_40F0C0.cpp"
+  ],
   "ncalls_out": 6,
   "imports": []
  },
@@ -7889,9 +7893,11 @@
   "names": [],
   "size": 433,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_cluster_40F0C0.cpp"
+  ],
   "ncalls_out": 3,
   "imports": []
  },
@@ -8707,9 +8713,11 @@
   "names": [],
   "size": 28,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/free_app.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -16502,9 +16510,11 @@
   "names": [],
   "size": 54,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/free_game.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -33280,9 +33290,11 @@
   "names": [],
   "size": 331,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/draw_area.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -45405,9 +45417,11 @@
   "names": [],
   "size": 1275,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "promoted",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 10,
   "imports": []
  },
@@ -45971,9 +45985,11 @@
   "names": [],
   "size": 324,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -46364,9 +46380,11 @@
   "names": [],
   "size": 333,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -46386,9 +46404,11 @@
   "names": [],
   "size": 843,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -46397,9 +46417,11 @@
   "names": [],
   "size": 314,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -91992,9 +92014,11 @@
   "names": [],
   "size": 401,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61DA40.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },

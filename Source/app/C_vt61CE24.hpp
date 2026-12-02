@@ -16,6 +16,9 @@ public:
     float x, y, z;
     Vector3 operator+(const Vector3& o) const;   // 0x5CFC00
     Vector3 operator-(const Vector3& o) const;   // 0x5CFC50
+    Vector3 operator-() const;                    // 0x5CFCA0
+    Vector3 Cross(const Vector3& o) const;        // 0x5CFCF0
+    float Angle(const Vector3& o) const;          // 0x5CFF30 acos of the dot product
     friend Vector3 operator*(float s, const Vector3& v);  // 0x5CFB60 (cdecl)
     float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
     void Normalize() { float m = Magnitude(); x /= m; y /= m; z /= m; }
@@ -204,6 +207,67 @@ public:
     virtual void Vat_EC(C_vt61CE24* owner);
 };
 
+// Types used by SetLocation_48CF00 (0x48CF00).
+struct T48CF00Tile {
+    char pad_00[5];
+    unsigned char field_05;       // +0x05 terrain id
+};
+
+struct T48CF00Unit {
+    char pad_00[0x34];
+    float field_34;               // +0x34 radius x
+    float field_38;               // +0x38 radius y
+    char pad_3c[0x6e - 0x3c];
+    short field_6e;               // +0x6e terrain sound table index
+    char pad_70[0xd6 - 0x70];
+    short field_d6;               // +0xd6 trail graphic id
+    unsigned char field_d8;       // +0xd8 trail mode
+    char pad_d9[0xdc - 0xd9];
+    float field_dc;               // +0xdc trail spacing
+};
+
+struct T48CF00Graphic {
+    char pad_00[0x18];
+    int field_18;                 // +0x18
+};
+
+struct T48CF00Sound {
+    int field_00;
+    int field_04;
+    int field_08;
+    int field_0c;
+};
+
+struct T48CF00Map {
+    char pad_00[8];
+    int field_08;                 // +0x08 width
+};
+
+class T48CF00Effects {
+public:
+    void Add_524420(int id, float x, float y, float z, int player, int flags, int extra);
+};
+
+struct T48CF00Proto {
+    char pad_00[0x10];
+    int field_10;                 // +0x10
+    char pad_14[0x34 - 0x14];
+    T48CF00Map* field_34;         // +0x34
+    char pad_38[0x44 - 0x38];
+    int* field_44;                // +0x44
+    char pad_48[0x64 - 0x48];
+    T48CF00Sound** field_64;      // +0x64
+    char pad_68[0x70 - 0x68];
+    T48CF00Effects* field_70;     // +0x70
+};
+
+struct T48CF00Owner {
+    char pad_00[0x74];
+    T48CF00Graphic** field_74;    // +0x74
+    char pad_78[0x8c - 0x78];
+    T48CF00Proto* field_8c;       // +0x8c
+};
+
 class C_vt61CE24 {
 public:
     // Only the virtual slots up to +0x40 are needed here: 0x4921B0/0x4921D0
@@ -278,7 +342,7 @@ public:
     virtual void slot_067();
     virtual void slot_068();
     virtual void slot_069();
-    virtual void slot_070();
+    virtual float Vat_118();           // slot +0x118
     virtual void slot_071();
     virtual void slot_072();
     virtual void slot_073();
@@ -365,9 +429,9 @@ public:
     virtual void slot_154();
     virtual void slot_155();
     virtual void slot_156();
-    virtual void slot_157();
+    virtual void Vat_274(int a);       // slot +0x274
     virtual void slot_158();
-    virtual void slot_159();
+    virtual void Vat_27C(float speed); // slot +0x27C
     virtual void slot_160();
     virtual void slot_161();
     virtual void slot_162();
@@ -382,7 +446,7 @@ public:
     virtual void slot_171();
     virtual void slot_172();
     virtual void slot_173();
-    virtual void slot_174();
+    virtual float Vat_2B8();           // slot +0x2B8
     virtual void slot_175();
     virtual void slot_176();
     virtual void slot_177();
@@ -419,7 +483,7 @@ public:
     void* field_10;               // +0x10, generic subobject pointer
     char pad_14[0x18 - 0x14];
     void* field_18;               // +0x18, generic subobject pointer
-    char pad_1C[0x20 - 0x1C];
+    T48CF00Tile* field_1C;        // +0x1C, current map tile
     T52AF30Sub* field_20;         // +0x20, subobject dispatched by 0x52AF30
     void* field_24;               // +0x24, generic subobject pointer
     int field_28;                 // +0x28
@@ -438,9 +502,12 @@ public:
     char field_76;                // +0x76
     char pad_77[0xA4 - 0x77];
     float field_A4;               // +0xA4
-    char pad_A8[0xB8 - 0xA8];
+    float field_A8;               // +0xA8, trail distance carry
+    char pad_AC[0xB8 - 0xAC];
     float field_B8;               // +0xB8
-    char pad_BC[0xD8 - 0xBC];
+    char pad_BC[0xC0 - 0xBC];
+    char field_C0;                // +0xC0, terrain sounds enabled
+    char pad_C1[0xD8 - 0xC1];
     int* records;                 // +0xD8, 12-byte stride
     int count;                    // +0xDC
     char pad_E0[0xE4 - 0xE0];
@@ -464,6 +531,9 @@ public:
     void Hook_48C330(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C330
 
     void M_408060(void* a1, int a2, int a3, int a4);
+    float SetLocation_529E50(float x, float y, float z);  // base-class method (C_vt627094)
+    float SetLocation_48CF00(float x, float y, float z);
+    int UpdateSpeed_491CF0(Vector3* target, float t, int mode);
     int M_4079B0();
     void M_52AF30();
     void M_48D470(void* p);
