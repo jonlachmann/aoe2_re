@@ -1380,7 +1380,7 @@ void S41A3E0::M_41A3E0(int a1)
 }
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td4057d0 {
 public:
@@ -1395,7 +1395,7 @@ Sd4057B0* Sd4057B0::D_4057B0(int flags)
 {
     ((Td4057d0*)this)->Other_4057d0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -1412,7 +1412,7 @@ Sd411F60* Sd411F60::D_411F60(int flags)
 {
     ((Td411f80*)this)->Other_411f80();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -1429,7 +1429,7 @@ Sd41BC60* Sd41BC60::D_41BC60(int flags)
 {
     ((Td41c330*)this)->Other_41c330();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

@@ -1,4 +1,5 @@
 #include "C_vt6251E4.hpp"
+#include "globals.hpp"
 #include "matched_mem.h"
 
 extern void* g_6645c4;
@@ -1049,7 +1050,6 @@ public:
     T4EE340Svc* M_422A70();
 };
 extern int g_664524;
-extern char g_662be0[];
 
 struct T6251Guid {
     int a, b, c, d;

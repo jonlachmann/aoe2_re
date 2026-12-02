@@ -47,7 +47,7 @@ extern void (__stdcall *cv_61C074)(int a1, int a2);
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td4ba100 {
 public:
@@ -62,7 +62,7 @@ Sd4BA0E0* Sd4BA0E0::D_4BA0E0(int flags)
 {
     ((Td4ba100*)this)->Other_4ba100();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

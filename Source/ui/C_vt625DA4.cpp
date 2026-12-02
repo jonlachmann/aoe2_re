@@ -2,7 +2,7 @@
 #include "ui/S50GetBulk.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td501790 {
 public:
@@ -17,7 +17,7 @@ Sd501100* Sd501100::D_501100(int flags)
 {
     ((Td501790*)this)->Other_501790();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

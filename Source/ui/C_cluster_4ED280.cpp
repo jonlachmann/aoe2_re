@@ -2,7 +2,7 @@
 #include "matched_mem.h"
 
 extern int g_664524;
-extern void __cdecl sub_5F90B0(void* a1);
+extern void __cdecl sub_5F90B0(void* p);
 extern int __cdecl sub_5FF460(char* a1, char* a2);
 
 class S4AF400 {

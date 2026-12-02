@@ -5,7 +5,7 @@ extern int g_74079c;
 
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td41b240 {
 public:
@@ -20,7 +20,7 @@ Sd41B170* Sd41B170::D_41B170(int flags)
 {
     ((Td41b240*)this)->Other_41b240();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

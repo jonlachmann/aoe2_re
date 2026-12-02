@@ -136,6 +136,7 @@ extern int g_772220;
 #include "engine-late/V5D_View.hpp"
 
 extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void* __cdecl sub_5F8F80(int size);
 
 // 0x5D5050 — run one view function (10: terrain via 0x5D6B70, else 0x5D6140)
@@ -862,7 +863,7 @@ Sd5D2210* Sd5D2210::D_5D2210(int flags)
 {
     ((Td5d2230*)this)->Other_5d2230();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -879,7 +880,7 @@ Sd5DE830* Sd5DE830::D_5DE830(int flags)
 {
     ((Td5c3200*)this)->Other_5c3200();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -896,7 +897,7 @@ Sd5DEFB0* Sd5DEFB0::D_5DEFB0(int flags)
 {
     ((Td5defd0*)this)->Other_5defd0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

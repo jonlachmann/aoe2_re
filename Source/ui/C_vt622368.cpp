@@ -20,7 +20,7 @@ public:
 };
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4AB240 — increment the dword at +0x10.
 class S4AB240 {
@@ -57,7 +57,7 @@ Sd4AA5E0* Sd4AA5E0::D_4AA5E0(int flags)
 {
     ((Td4aab20*)this)->Other_4aab20();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4AB240)

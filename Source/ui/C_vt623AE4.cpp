@@ -5,7 +5,7 @@
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4C9FF0 — tail-call forwarder to 0x4C1160.
 extern void sub_4C1160();
@@ -44,7 +44,7 @@ Sd4C9FD0* Sd4C9FD0::D_4C9FD0(int flags)
 {
     ((Td4c9ff0*)this)->Other_4c9ff0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4C9FF0)

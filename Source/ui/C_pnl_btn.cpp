@@ -3,7 +3,7 @@
 
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 extern short (__stdcall *g_61C2C0)(int a1);
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T4A03B0.hpp"
 
 
@@ -54,7 +54,7 @@ Sd4AF250* Sd4AF250::D_4AF250(int flags)
 {
     ((Td4af270*)this)->Other_4af270();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4AF930)
@@ -93,7 +93,7 @@ Sd4B2C20* Sd4B2C20::D_4B2C20(int flags)
 {
     ((Td4b2c40*)this)->Other_4b2c40();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -108,18 +108,18 @@ void C_pnl_btn::M_4AF270()
     {
         if (field_1a4[i] != 0)
         {
-            sub_5F90B0((int)field_1a4[i]);
+            sub_5F90B0(field_1a4[i]);
             field_1a4[i] = 0;
         }
         if (field_1c8[i] != 0)
         {
-            sub_5F90B0((int)field_1c8[i]);
+            sub_5F90B0(field_1c8[i]);
             field_1c8[i] = 0;
         }
     }
     if (field_208 != 0)
     {
-        sub_5F90B0((int)field_208);
+        sub_5F90B0(field_208);
         field_208 = 0;
     }
     ((T4A03B0*)this)->Other_4A03B0();

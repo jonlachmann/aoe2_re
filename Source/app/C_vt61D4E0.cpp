@@ -5,7 +5,7 @@
 
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td40dd20 {
 public:
@@ -20,6 +20,6 @@ Sd40D9E0* Sd40D9E0::D_40D9E0(int flags)
 {
     ((Td40dd20*)this)->Other_40dd20();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }

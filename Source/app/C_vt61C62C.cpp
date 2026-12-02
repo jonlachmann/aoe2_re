@@ -65,7 +65,7 @@ char C_vt61C62C::Update_402AF0()
 
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td540780 {
 public:
@@ -80,7 +80,7 @@ Sd403DC0* Sd403DC0::D_403DC0(int flags)
 {
     ((Td540780*)this)->Other_540780();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

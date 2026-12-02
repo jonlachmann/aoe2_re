@@ -19,7 +19,7 @@ public:
 extern S4654A0 g_66d7e8[0x28];
 
 void sub_4654A0();
-void sub_4654D0();
+void Init_4654D0();
 
 // 0x465490 — tail-call forwarder to the array clear.
 MATCH_FUNC(0x465490)
@@ -45,7 +45,7 @@ void sub_4654A0()
 MATCH_FUNC(0x4654C0)
 void sub_4654C0()
 {
-    sub_4654D0();
+    Init_4654D0();
 }
 
 MATCH_FUNC(0x4654D0)
@@ -130,7 +130,7 @@ extern int __cdecl sub_5FDFA4(int fh);
 extern void* __cdecl sub_5F8F80(int size);
 extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
 extern int __cdecl sub_5FDA2B(int fh);
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern char* __cdecl sub_5FE735(char* s, char* delim);
 extern int __cdecl sub_5FCFDC(char* s);
@@ -231,11 +231,11 @@ void* sub_4461F0(char* name, int id, int remap)
                         sub_446D50(hpal);
                 }
             }
-            sub_5F90B0((int)pal);
+            sub_5F90B0(pal);
         }
     }
     if (buf != 0 && owned == 1)
-        sub_5F90B0((int)buf);
+        sub_5F90B0(buf);
     return hpal;
 }
 
@@ -1309,7 +1309,6 @@ void __cdecl sub_4436B0()
 }
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
 
 class Td443a70 {
 public:
@@ -1324,7 +1323,7 @@ Sd443A50* Sd443A50::D_443A50(int flags)
 {
     ((Td443a70*)this)->Other_443a70();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -1341,7 +1340,7 @@ Sd45A5C0* Sd45A5C0::D_45A5C0(int flags)
 {
     ((Td45a5e0*)this)->Other_45a5e0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -1358,7 +1357,7 @@ Sd45D0F0* Sd45D0F0::D_45D0F0(int flags)
 {
     ((Td41a150*)this)->Other_41a150();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -1454,7 +1453,6 @@ S440B40* S440B40::M_440A90()
 // Native scaffolding for the two still-lifted 0x440A90 tail calls: the empty
 // logger 0x440D40(0,1) and the 0x440C40 finaliser.
 extern void* __cdecl sub_5FCE01(char* a1, char* a2);
-extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern void __cdecl sub_4378C0(int a1, ...);
 extern unsigned int (__stdcall *cv_61c3c8)();
 #pragma intrinsic(strcpy)
@@ -1567,7 +1565,6 @@ void S440B40::M_440C40()
                   (double)elapsed);
 }
 
-extern void __cdecl Hook_4378C0(void* a1, int a2, void* a3);
 void __cdecl Hook_4378C0_2Arg(void* a1, int a2)
 {
     Hook_4378C0(a1, a2, 0);
@@ -1580,7 +1577,6 @@ void __cdecl Hook_4378C0_2Arg(void* a1, int a2)
 // the new node's +4 to the previous tail), return 0 when the container's
 // +0x3C byte is 1 or the node allocation fails, otherwise run the matched
 // M_45FED0(a2,a3,a4) and return 1.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 class T45FB60Node {
 public:
     int field_0;                  // +0x00 owner/back pointer

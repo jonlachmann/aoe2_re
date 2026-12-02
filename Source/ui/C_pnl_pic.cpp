@@ -207,7 +207,7 @@ class T4B83D0Obj214 {
 public:
     void M_51EAE0();
 };
-extern void __cdecl sub_5F90B0(void* a1);
+extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern int __cdecl sub_5FCB40(void* dst, void* src, int n);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);

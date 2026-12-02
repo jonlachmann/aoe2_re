@@ -2,6 +2,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "globals.hpp"
 #include "matched_mem.h"
 extern "C" void* cv_s47_15e8;
 extern "C" void* cv_s47_15f8;
@@ -2269,7 +2270,7 @@ void S421CB0::M_421CB0()
 }
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4233E0 — ctor of the vtable-0x61E15C colour-remap object (dtor 0x423360):
 // take the palette from `src` (or the draw area via 0x461C70), blend it toward
@@ -2291,10 +2292,10 @@ Sd4347D0* Sd4347D0::D_4347D0(int flags)
 {
     ((Td434860*)this)->Other_434860();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x433550 — constructor of the object 0x433750 tears down: +0 = a1, +0xC = a2,
 // +0x1C = new 0x424BC0 node(a1), +0x17C = 1, the rest zeroed; the +0x20 block
@@ -2398,7 +2399,7 @@ void Sr433750::M_433750()
     Tr4378C0* p = this->field_1c;
     if (p) {
         p->Other_4378C0();
-        sub_5F90B0((int)p);
+        sub_5F90B0(p);
     }
 }
 
@@ -2712,7 +2713,6 @@ public:
     int field_2580;                 // +0x2580
     S4378D0* M_4378D0();
 };
-extern char g_662be0[];
 extern void __stdcall sub_5ECE50(void* a1, void* a2);
 
 #pragma intrinsic(strcpy)

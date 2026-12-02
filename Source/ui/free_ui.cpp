@@ -2,9 +2,9 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "globals.hpp"
 #include "matched_mem.h"
 
-extern int g_66e3e8;
 extern int g_66e3ec;
 extern int g_66e3f0;
 void sub_48BAD0();
@@ -3133,6 +3133,7 @@ int __stdcall sub_492340(int a2)
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void __cdecl sub_5F90B0v(int a1);
 class S49ADC0 {
 public:
@@ -3793,7 +3794,7 @@ Sd474820* Sd474820::D_474820(int flags)
 {
     ((Td474ab0*)this)->Other_474ab0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3810,7 +3811,7 @@ Sd476750* Sd476750::D_476750(int flags)
 {
     ((Td4769a0*)this)->Other_4769a0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3827,7 +3828,7 @@ Sd477DD0* Sd477DD0::D_477DD0(int flags)
 {
     ((Td4791d0*)this)->Other_4791d0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4301,7 +4302,7 @@ Sd487950* Sd487950::D_487950(int flags)
 {
     ((Td4879e0*)this)->Other_4879e0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4318,7 +4319,7 @@ Sd4A0250* Sd4A0250::D_4A0250(int flags)
 {
     ((Td4a03b0*)this)->Other_4a03b0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4335,7 +4336,7 @@ Sd4A23C0* Sd4A23C0::D_4A23C0(int flags)
 {
     ((Td4a2c00*)this)->Other_4a2c00();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4352,7 +4353,7 @@ Sd4B0F80* Sd4B0F80::D_4B0F80(int flags)
 {
     ((Td4b11a0*)this)->Other_4b11a0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4369,7 +4370,7 @@ Sd4B12F0* Sd4B12F0::D_4B12F0(int flags)
 {
     ((Td4b1310*)this)->Other_4b1310();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4386,7 +4387,7 @@ Sd4B59D0* Sd4B59D0::D_4B59D0(int flags)
 {
     ((Td4b59f0*)this)->Other_4b59f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4403,7 +4404,7 @@ Sd4B69A0* Sd4B69A0::D_4B69A0(int flags)
 {
     ((Td4b69c0*)this)->Other_4b69c0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4420,7 +4421,7 @@ Sd4B7FD0* Sd4B7FD0::D_4B7FD0(int flags)
 {
     ((Td4b7ff0*)this)->Other_4b7ff0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4437,7 +4438,7 @@ Sd4B9B10* Sd4B9B10::D_4B9B10(int flags)
 {
     ((Td4b9b50*)this)->Other_4b9b50();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4454,7 +4455,7 @@ Sd4B9E40* Sd4B9E40::D_4B9E40(int flags)
 {
     ((Td4b9e60*)this)->Other_4b9e60();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4471,7 +4472,7 @@ Sd4BD990* Sd4BD990::D_4BD990(int flags)
 {
     ((Td4bdb20*)this)->Other_4bdb20();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4488,7 +4489,7 @@ Sd4CCAD0* Sd4CCAD0::D_4CCAD0(int flags)
 {
     ((Td4ccaf0*)this)->Other_4ccaf0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4505,7 +4506,7 @@ Sd4CD5A0* Sd4CD5A0::D_4CD5A0(int flags)
 {
     ((Td4ce010*)this)->Other_4ce010();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4522,7 +4523,7 @@ Sd4D3E50* Sd4D3E50::D_4D3E50(int flags)
 {
     ((Td4d3e70*)this)->Other_4d3e70();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4539,7 +4540,7 @@ Sd4D4460* Sd4D4460::D_4D4460(int flags)
 {
     ((Td4d4480*)this)->Other_4d4480();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4556,7 +4557,7 @@ Sd4D5890* Sd4D5890::D_4D5890(int flags)
 {
     ((Td4d5920*)this)->Other_4d5920();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4573,7 +4574,7 @@ Sd4D63D0* Sd4D63D0::D_4D63D0(int flags)
 {
     ((Td4d63f0*)this)->Other_4d63f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4590,7 +4591,7 @@ Sd4D6A20* Sd4D6A20::D_4D6A20(int flags)
 {
     ((Td4d6a40*)this)->Other_4d6a40();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4607,7 +4608,7 @@ Sd4E8860* Sd4E8860::D_4E8860(int flags)
 {
     ((Td4e8940*)this)->Other_4e8940();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4624,7 +4625,7 @@ Sd4E95B0* Sd4E95B0::D_4E95B0(int flags)
 {
     ((Td4e95d0*)this)->Other_4e95d0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4641,7 +4642,7 @@ Sd4EA710* Sd4EA710::D_4EA710(int flags)
 {
     ((Td4ea780*)this)->Other_4ea780();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4658,7 +4659,7 @@ Sd4EAE50* Sd4EAE50::D_4EAE50(int flags)
 {
     ((Td4eae70*)this)->Other_4eae70();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4675,7 +4676,7 @@ Sd4ECE70* Sd4ECE70::D_4ECE70(int flags)
 {
     ((Td4ed7c0*)this)->Other_4ed7c0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4692,7 +4693,7 @@ Sd4F24F0* Sd4F24F0::D_4F24F0(int flags)
 {
     ((Td4f2510*)this)->Other_4f2510();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4709,7 +4710,7 @@ Sd4F2980* Sd4F2980::D_4F2980(int flags)
 {
     ((Td4f29a0*)this)->Other_4f29a0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4726,7 +4727,7 @@ Sd4F5A90* Sd4F5A90::D_4F5A90(int flags)
 {
     ((Td4f6080*)this)->Other_4f6080();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4743,7 +4744,7 @@ Sd4FFD50* Sd4FFD50::D_4FFD50(int flags)
 {
     ((Td4ffd70*)this)->Other_4ffd70();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4760,7 +4761,7 @@ Sd5001F0* Sd5001F0::D_5001F0(int flags)
 {
     ((Td500210*)this)->Other_500210();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4777,7 +4778,7 @@ Sd503880* Sd503880::D_503880(int flags)
 {
     ((Td503e00*)this)->Other_503e00();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4794,7 +4795,7 @@ Sd5052A0* Sd5052A0::D_5052A0(int flags)
 {
     ((Td5052c0*)this)->Other_5052c0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4811,7 +4812,7 @@ Sd5061F0* Sd5061F0::D_5061F0(int flags)
 {
     ((Td507160*)this)->Other_507160();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4828,7 +4829,7 @@ Sd51BE20* Sd51BE20::D_51BE20(int flags)
 {
     ((Td51be40*)this)->Other_51be40();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4845,7 +4846,7 @@ Sd51C770* Sd51C770::D_51C770(int flags)
 {
     ((Td51c810*)this)->Other_51c810();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4862,7 +4863,7 @@ Sd51E500* Sd51E500::D_51E500(int flags)
 {
     ((Td51e520*)this)->Other_51e520();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -7045,7 +7046,6 @@ extern "C" double __cdecl sqrt(double);
 
 extern float g_621e08;
 extern float g_621dd0;
-extern float g_61d998;
 
 struct Pt2_496480 { float x; float y; };
 struct Pt3_496480 { float x; float y; float z; };

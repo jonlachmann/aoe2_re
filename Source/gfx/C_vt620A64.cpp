@@ -150,10 +150,10 @@ void C_vt620A64::SetInt_46AB60(int v)
     *(int*)((char*)this + 0xac) = v;
 }
 
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td46ab90 {
 public:
@@ -168,7 +168,7 @@ Sd46AB70* Sd46AB70::D_46AB70(int flags)
 {
     ((Td46ab90*)this)->Other_46ab90();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -193,7 +193,7 @@ Sd488330* Sd488330::D_488330(int flags)
 {
     ((Td488350*)this)->Other_488350();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

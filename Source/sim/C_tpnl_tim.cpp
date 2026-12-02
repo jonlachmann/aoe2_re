@@ -66,7 +66,7 @@ public:
 #include "sim/S5AGetBulk.hpp"
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td5ac410 {
 public:
@@ -81,7 +81,7 @@ Sd5AC3F0* Sd5AC3F0::D_5AC3F0(int flags)
 {
     ((Td5ac410*)this)->Other_5ac410();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

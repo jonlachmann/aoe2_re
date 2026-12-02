@@ -15,7 +15,7 @@ extern int g_6642E8;
 extern int g_6642EC;
 
 void* __cdecl sub_5F8F60(int);
-void __cdecl sub_5F90B0(void*);
+extern void __cdecl sub_5F90B0(void* p);
 
 struct S412C30E24 { char pad[0x24]; };
 struct S412C30E18 { char pad[0x18]; };

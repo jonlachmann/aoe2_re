@@ -3,10 +3,10 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td462850 {
 public:
@@ -21,6 +21,6 @@ Sd462650* Sd462650::D_462650(int flags)
 {
     ((Td462850*)this)->Other_462850();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }

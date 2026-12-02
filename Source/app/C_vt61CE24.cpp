@@ -1,4 +1,5 @@
 #include "C_vt61CE24.hpp"
+#include "globals.hpp"
 
 extern float g_61c598;
 extern float g_61c5a8;
@@ -7,8 +8,6 @@ extern float g_61C584;
 extern void __stdcall sub_48CB50(int a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
-extern int g_66e3e8;     // world up axis (Vector3) used by 0x48F6A0
-extern float g_61d998;   // 1e-7 epsilon
 
 MATCH_FUNC(0x4079B0)
 int C_vt61CE24::M_4079B0()
@@ -60,7 +59,7 @@ public:
 };
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 
 class Td40bce0 {
@@ -148,7 +147,7 @@ C_vt61CE24* C_vt61CE24::D_407D30(int flags)
 {
     Dtor_407DC0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x408830)
@@ -180,7 +179,7 @@ Sd40B7B0* Sd40B7B0::D_40B7B0(int flags)
 {
     ((Td40bce0*)this)->Other_40bce0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -194,7 +193,7 @@ Sd40CAD0* Sd40CAD0::D_40CAD0(int flags)
 {
     ((Td40cba0*)this)->Other_40cba0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -208,7 +207,7 @@ Sd40D4B0* Sd40D4B0::D_40D4B0(int flags)
 {
     ((Td40d640*)this)->Other_40d640();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x410820)
@@ -216,7 +215,7 @@ Sd410820* Sd410820::D_410820(int flags)
 {
     ((Td410840*)this)->Other_410840();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x410840)
@@ -230,7 +229,7 @@ Sd411430* Sd411430::D_411430(int flags)
 {
     ((Td4114f0*)this)->Other_4114f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4119B0)
@@ -238,7 +237,7 @@ Sd4119B0* Sd4119B0::D_4119B0(int flags)
 {
     ((Td4119d0*)this)->Other_4119d0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4119D0)
@@ -252,7 +251,7 @@ Sd411A10* Sd411A10::D_411A10(int flags)
 {
     ((Td411a30*)this)->Other_411a30();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x411A30)
@@ -1253,7 +1252,7 @@ Sd532DC0* Sd532DC0::D_532DC0(int flags)
 {
     ((Td532eb0*)this)->Other_532eb0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -1333,7 +1332,7 @@ Sd55B500* Sd55B500::D_55B500(int flags)
 {
     ((Td55cd10*)this)->Other_55cd10();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x56E010)
@@ -1341,7 +1340,7 @@ Sd56E010* Sd56E010::D_56E010(int flags)
 {
     ((Td56e4f0*)this)->Other_56e4f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x571B50)
@@ -1349,7 +1348,7 @@ Sd571B50* Sd571B50::D_571B50(int flags)
 {
     ((Td573360*)this)->Other_573360();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

@@ -10,7 +10,7 @@ extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class S44SetBulk {
 public:
@@ -18,7 +18,7 @@ public:
 };
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td447530 {
 public:
@@ -132,7 +132,7 @@ Sd447510* Sd447510::D_447510(int flags)
 {
     ((Td447530*)this)->Other_447530();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x448940)
@@ -140,7 +140,7 @@ Sd448940* Sd448940::D_448940(int flags)
 {
     ((Td448960*)this)->Other_448960();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x44A240)
@@ -148,7 +148,7 @@ Sd44A240* Sd44A240::D_44A240(int flags)
 {
     ((Td44a260*)this)->Other_44a260();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x44B3E0)
@@ -156,7 +156,7 @@ Sd44B3E0* Sd44B3E0::D_44B3E0(int flags)
 {
     ((Td44b470*)this)->Other_44b470();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x44C150)
@@ -164,7 +164,7 @@ Sd44C150* Sd44C150::D_44C150(int flags)
 {
     ((Td44c170*)this)->Other_44c170();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x44C7D0)
@@ -172,7 +172,7 @@ Sd44C7D0* Sd44C7D0::D_44C7D0(int flags)
 {
     ((Td44c7f0*)this)->Other_44c7f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x44CEE0)
@@ -180,7 +180,7 @@ Sd44CEE0* Sd44CEE0::D_44CEE0(int flags)
 {
     ((Td44cf00*)this)->Other_44cf00();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -194,7 +194,7 @@ Sd44D3A0* Sd44D3A0::D_44D3A0(int flags)
 {
     ((Td44d3c0*)this)->Other_44d3c0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x44E2D0)
@@ -202,7 +202,7 @@ Sd44E2D0* Sd44E2D0::D_44E2D0(int flags)
 {
     ((Td44e2f0*)this)->Other_44e2f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x44EF00)
@@ -210,7 +210,7 @@ Sd44EF00* Sd44EF00::D_44EF00(int flags)
 {
     ((Td44ef20*)this)->Other_44ef20();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x451180)
@@ -218,7 +218,7 @@ Sd451180* Sd451180::D_451180(int flags)
 {
     ((Td4511a0*)this)->Other_4511a0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x45BDA0)
@@ -226,7 +226,7 @@ Sd45BDA0* Sd45BDA0::D_45BDA0(int flags)
 {
     ((Td45c8b0*)this)->Other_45c8b0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

@@ -6,7 +6,7 @@ extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td4b2e30 {
 public:
@@ -34,7 +34,7 @@ Sd4B2E10* Sd4B2E10::D_4B2E10(int flags)
 {
     ((Td4b2e30*)this)->Other_4b2e30();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4B3740)

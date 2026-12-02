@@ -2,7 +2,7 @@
 #pragma intrinsic(strcmp)
 
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x49F620)
 int C_cluster_49F630::Get_49F620()
@@ -69,7 +69,7 @@ int C_cluster_49F630::M_49F960(const char* name)
     node->field_8->field_4 = node->field_4;
     if (node->field_0)
         node->field_0->Vt_00(1);
-    sub_5F90B0((int)node);
+    sub_5F90B0(node);
     return 1;
 }
 

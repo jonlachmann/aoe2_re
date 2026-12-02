@@ -30,7 +30,7 @@ extern char g_664544;
 
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td526980 {
 public:
@@ -45,7 +45,7 @@ Sd526900* Sd526900::D_526900(int flags)
 {
     ((Td526980*)this)->Other_526980();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

@@ -1,4 +1,5 @@
 #include "C_vt6256F8.hpp"
+#include "globals.hpp"
 #include "C_pnl_btn.hpp"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
@@ -64,11 +65,10 @@ public:
 class T4F6850Btn { public: void M_4AF980(int v); };
 extern T4F6850App* g_6645c4;
 extern T4F6850Game* g_664520;
-extern char g_662be0[];
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td4f37c0 {
 public:
@@ -83,7 +83,7 @@ Sd4F3440* Sd4F3440::D_4F3440(int flags)
 {
     ((Td4f37c0*)this)->Other_4f37c0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

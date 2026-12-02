@@ -45,7 +45,7 @@ public:
 };
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
 extern void sub_474AB0();
@@ -135,7 +135,7 @@ Sd473CB0* Sd473CB0::D_473CB0(int flags)
 {
     ((Td474250*)this)->Other_474250();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -158,7 +158,7 @@ Sd474D70* Sd474D70::D_474D70(int flags)
 {
     ((Td475980*)this)->Other_475980();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x476B90)
@@ -166,7 +166,7 @@ Sd476B90* Sd476B90::D_476B90(int flags)
 {
     ((Td476f60*)this)->Other_476f60();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x476F60)
@@ -186,7 +186,7 @@ Sd4772D0* Sd4772D0::D_4772D0(int flags)
 {
     ((Td4778b0*)this)->Other_4778b0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4778B0)

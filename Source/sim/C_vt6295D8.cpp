@@ -2,7 +2,7 @@
 #include "sim/S54SetBulk.hpp"
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td54fe50 {
 public:
@@ -17,7 +17,7 @@ Sd54FD90* Sd54FD90::D_54FD90(int flags)
 {
     ((Td54fe50*)this)->Other_54fe50();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

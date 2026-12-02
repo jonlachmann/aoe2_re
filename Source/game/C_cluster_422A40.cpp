@@ -6,7 +6,7 @@
 #include "game/T4ED280Global.hpp"
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x422D00 — release the 51 pointer slots at +0x54, then clear +0x124.
 class Sr422D00 {
@@ -33,7 +33,7 @@ public:
     Tr58A7E0* field_128;          // +0x128
     void M_422A40();
 };
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x422A40)
 void Sr422A40::M_422A40()
 {
@@ -41,7 +41,7 @@ void Sr422A40::M_422A40()
     Tr58A7E0* p = this->field_128;
     if (p) {
         p->Other_58A7E0();
-        sub_5F90B0((int)p);
+        sub_5F90B0(p);
     }
 }
 
@@ -64,7 +64,7 @@ void Sr422D00::M_422D00()
     for (int i = 0; i < 0x33; ++i) {
         void* p = array_54[i];
         if (p)
-            sub_5F90B0((int)p);
+            sub_5F90B0(p);
         array_54[i] = 0;
     }
     field_124 = 0;

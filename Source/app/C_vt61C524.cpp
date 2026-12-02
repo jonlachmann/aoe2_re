@@ -25,7 +25,7 @@ public:
 };
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td4013e0 {
 public:
@@ -82,7 +82,7 @@ Sd401150* Sd401150::D_401150(int flags)
 {
     ((Td4013e0*)this)->Other_4013e0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4013E0)
@@ -96,7 +96,7 @@ Sd402DF0* Sd402DF0::D_402DF0(int flags)
 {
     ((Td402eb0*)this)->Other_402eb0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x402EB0)
@@ -125,7 +125,7 @@ Sd4095E0* Sd4095E0::D_4095E0(int flags)
 {
     ((Td409630*)this)->Other_409630();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

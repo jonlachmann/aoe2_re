@@ -188,6 +188,7 @@ S41A0D0Triple C_vt61DA40::Copy_52C430()
 MATCH_FUNC(0x52C470)
 void C_vt61DA40::Face_52C470(const V3_52C470& dir, int unused)
 {
+#ifndef MATCHED_NATIVE   // calls out (acos, Cross, SetFacing); keeps the TU probe-linkable
     V3_52C470 v = dir;
     v.y = 0.0f;
     v.Normalize();
@@ -217,6 +218,7 @@ void C_vt61DA40::Face_52C470(const V3_52C470& dir, int unused)
     if (!pos)
         k = n - k;
     SetFacing_52C200(k);
+#endif
 }
 
 MATCH_FUNC(0x52C610)

@@ -6,7 +6,7 @@
 #include "Function.hpp"
 
 void* __cdecl sub_5F8F60(int);
-void __cdecl sub_5F90B0(void*);
+extern void __cdecl sub_5F90B0(void* p);
 
 struct List55FA40 {
     int* data;   // +0

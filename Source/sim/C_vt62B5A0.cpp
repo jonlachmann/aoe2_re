@@ -72,7 +72,7 @@ public:
 };
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td59cbe0 {
 public:
@@ -87,7 +87,7 @@ Sd59C5E0* Sd59C5E0::D_59C5E0(int flags)
 {
     ((Td59cbe0*)this)->Other_59cbe0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x59D7F0)

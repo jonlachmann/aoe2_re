@@ -276,7 +276,7 @@ extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
 extern int __cdecl sub_5FF460(char* a1, char* a2);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-extern void __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4A2370 — one-argument constructor of the 0x622060-vtable object. Forward
 // a1 to the base constructor at 0x4A00E0 (which installs the 0x621F6C base
@@ -563,7 +563,7 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         ((S4A39F0*)this)->M_4A39F0(str2Name, str2Id);
     }
     if (mustFree == 1)
-        sub_5F90B0((int)buf);
+        sub_5F90B0(buf);
     return 1;
 }
 
@@ -648,7 +648,7 @@ int C_vt622060::M_4A3430(char* Str, int FileHandle)
     if (old != 0)
     {
         old->~T51E7F0Entry();
-        sub_5F90B0((int)old);
+        sub_5F90B0(old);
         *(void**)((char*)this + 0x208) = 0;
     }
     if (Str != 0 && *Str != 0 && sub_5FF460(Str, (char*)ADDR(0x653520)) != 0)
@@ -684,7 +684,7 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
     if (old != 0)
     {
         old->~T51E7F0Entry();
-        sub_5F90B0((int)old);
+        sub_5F90B0(old);
         *(void**)((char*)this + 0x20c) = 0;
     }
     if (Str != 0 && *Str != 0 && sub_5FF460(Str, (char*)ADDR(0x653520)) != 0)

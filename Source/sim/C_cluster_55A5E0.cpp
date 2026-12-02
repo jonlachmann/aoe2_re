@@ -1,6 +1,7 @@
 // C_cluster_55A5E0 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "globals.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -11,7 +12,6 @@ extern void sub_55A5F0();
 extern void sub_55A610();
 
 // 0x55A620 — forward through the global object at 0x7519C8.
-extern char g_7519C8;
 #include "sim/T473410.hpp"
 MATCH_FUNC(0x55A5E0)
 void __cdecl sub_55A5E0()

@@ -8,7 +8,7 @@ extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int 
                                  int percent, int a5, int a6);
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td4235c0 {
 public:
@@ -45,7 +45,7 @@ Sd423360* Sd423360::D_423360(int flags)
 {
     ((Td4235c0*)this)->Other_4235c0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4233E0)
@@ -136,7 +136,7 @@ void Td4235c0::Other_4235c0()
     field_00 = 0x61e15c;
     if (p)
     {
-        sub_5F90B0((int)p);
+        sub_5F90B0(p);
         field_08 = 0;
     }
 }

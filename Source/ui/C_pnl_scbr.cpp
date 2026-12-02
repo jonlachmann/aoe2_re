@@ -60,7 +60,7 @@ C_pnl_scbr* C_pnl_scbr::Init_4B8730()
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T4A03B0.hpp"
 class S4B88A0 {
 public:
@@ -80,7 +80,7 @@ Sd4B8880* Sd4B8880::D_4B8880(int flags)
 {
     ((Td4b88a0*)this)->Other_4b88a0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4B88A0)

@@ -39,7 +39,7 @@ public:
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4DA4A0 — thiscall forwarder to 0x4A08C0.
 class T4A08C0 {
@@ -74,7 +74,7 @@ Sd4D9AF0* Sd4D9AF0::D_4D9AF0(int flags)
 {
     ((Td4d9b10*)this)->Other_4d9b10();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4DA4A0)

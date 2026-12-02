@@ -2,6 +2,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "globals.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -15,13 +16,13 @@ extern "C" int cv_ui_520ed0;
 extern int g_7715f0;
 extern int g_7715f4;
 extern int g_7715f8;
-void sub_5CFAF0();
+void Init_5CFAF0();
 
 // 0x5CFAE0 — tail-call forwarder to the three-global init.
 MATCH_FUNC(0x5CFAE0)
 void sub_5CFAE0()
 {
-    sub_5CFAF0();
+    Init_5CFAF0();
 }
 
 MATCH_FUNC(0x5CFAF0)
@@ -1682,7 +1683,6 @@ int S574CA0::Update_574CA0()
 // eax, spills it to [esp+0x10] and reloads ecx from there after result++; ours
 // keeps it in ecx (4 bytes shorter, so everything after shifts).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 void* __cdecl S576120_new_5F8F60(int);
 void __cdecl S576120_delete_5F90B0(void*);
@@ -3464,7 +3464,6 @@ void __cdecl sub_5C53A0()
 }
 
 // 0x55A5D0 — forward through the global object at 0x7519F0.
-extern char g_7519F0;
 class T4734D0 {
 public:
     void Other_4734D0();
@@ -3476,7 +3475,6 @@ void __cdecl sub_55A5D0()
 }
 
 // 0x55A620 — forward through the global object at 0x7519C8.
-extern char g_7519C8;
 MATCH_FUNC(0x55A620)
 void __cdecl sub_55A620()
 {
@@ -3484,7 +3482,6 @@ void __cdecl sub_55A620()
 }
 
 // 0x55A670 — forward through the global object at 0x7519A0.
-extern char g_7519A0;
 MATCH_FUNC(0x55A670)
 void __cdecl sub_55A670()
 {
@@ -3687,7 +3684,7 @@ int S5872E0::M_5872E0(int a1)
 }
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td523ac0 {
 public:
@@ -3702,7 +3699,7 @@ Sd523AA0* Sd523AA0::D_523AA0(int flags)
 {
     ((Td523ac0*)this)->Other_523ac0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3719,7 +3716,7 @@ Sd53D8E0* Sd53D8E0::D_53D8E0(int flags)
 {
     ((Td53d9f0*)this)->Other_53d9f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3736,7 +3733,7 @@ Sd53F450* Sd53F450::D_53F450(int flags)
 {
     ((Td53f590*)this)->Other_53f590();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3753,7 +3750,7 @@ Sd5412C0* Sd5412C0::D_5412C0(int flags)
 {
     ((Td5413b0*)this)->Other_5413b0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3770,7 +3767,7 @@ Sd546830* Sd546830::D_546830(int flags)
 {
     ((Td546900*)this)->Other_546900();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3787,7 +3784,7 @@ Sd547220* Sd547220::D_547220(int flags)
 {
     ((Td5472f0*)this)->Other_5472f0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3804,7 +3801,7 @@ Sd548200* Sd548200::D_548200(int flags)
 {
     ((Td5482b0*)this)->Other_5482b0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3821,7 +3818,7 @@ Sd549330* Sd549330::D_549330(int flags)
 {
     ((Td549400*)this)->Other_549400();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3838,7 +3835,7 @@ Sd54ABC0* Sd54ABC0::D_54ABC0(int flags)
 {
     ((Td54ac20*)this)->Other_54ac20();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3855,7 +3852,7 @@ Sd54C720* Sd54C720::D_54C720(int flags)
 {
     ((Td54c7d0*)this)->Other_54c7d0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3872,7 +3869,7 @@ Sd56AC10* Sd56AC10::D_56AC10(int flags)
 {
     ((Td56afa0*)this)->Other_56afa0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3889,7 +3886,7 @@ Sd587A00* Sd587A00::D_587A00(int flags)
 {
     ((Td585ff0*)this)->Other_585ff0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -3906,7 +3903,7 @@ Sd58EE40* Sd58EE40::D_58EE40(int flags)
 {
     ((Td58ee60*)this)->Other_58ee60();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4087,7 +4084,7 @@ Sd5A7780* Sd5A7780::D_5A7780(int flags)
 {
     ((Td5a77a0*)this)->Other_5a77a0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4561,7 +4558,6 @@ public:
 };
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern O5AADG* g_O5AAD_6645C4;   // 0x6645C4
 extern int g_O5AAD_772210;       // 0x772210
 #endif
@@ -4779,7 +4775,7 @@ Sd5AD410* Sd5AD410::D_5AD410(int flags)
 {
     ((Td5ad430*)this)->Other_5ad430();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4796,7 +4792,7 @@ Sd5B1170* Sd5B1170::D_5B1170(int flags)
 {
     ((Td5b1190*)this)->Other_5b1190();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4813,7 +4809,7 @@ Sd5C5380* Sd5C5380::D_5C5380(int flags)
 {
     ((Td5c53a0*)this)->Other_5c53a0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -4917,7 +4913,6 @@ G7AB0Obj* C_vt62C7CC_7AB0::FindNear_5C7AB0(int x, int y)
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 struct G7E60World {
     char pad0[0x8d4];
@@ -5084,7 +5079,7 @@ Sd5C8770* Sd5C8770::D_5C8770(int flags)
 {
     ((Td5c8790*)this)->Other_5c8790();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -5798,7 +5793,7 @@ void T4B83D0Obj214::M_51EAE0()
     if (field_0c)
     {
         if (field_00 == 1)
-            sub_5F90B0((int)field_0c);
+            sub_5F90B0(field_0c);
         if (field_00 == 0)
             sub_4BE6D0((int)field_0c, field_04);
     }
@@ -5806,7 +5801,7 @@ void T4B83D0Obj214::M_51EAE0()
     {
         for (int i = 0; i < field_18; i++)
             M_51FA10(i);
-        sub_5F90B0((int)field_08);
+        sub_5F90B0(field_08);
     }
 }
 

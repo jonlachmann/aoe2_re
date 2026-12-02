@@ -4,7 +4,7 @@ extern float g_6289F8;
 
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td544db0 {
 public:
@@ -31,7 +31,7 @@ Sd544D60* Sd544D60::D_544D60(int flags)
 {
     ((Td544db0*)this)->Other_544db0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x544D80)

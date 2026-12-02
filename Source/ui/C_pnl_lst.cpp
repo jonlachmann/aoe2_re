@@ -483,7 +483,7 @@ public:
     void M_51EAE0();
 };
 
-extern void __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class C_cluster_4B8B20 {
 public:
@@ -522,7 +522,7 @@ void C_pnl_lst::M_4BBAE0(int a1, int a2)
     if (old != 0)
     {
         old->M_51EAE0();
-        sub_5F90B0((int)old);
+        sub_5F90B0(old);
         *(void**)((char*)this + 0x15c) = 0;
         *(short*)((char*)this + 0x160) = 0;
         *(short*)((char*)this + 0x162) = 0;

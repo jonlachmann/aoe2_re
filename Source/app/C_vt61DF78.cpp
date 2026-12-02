@@ -1,4 +1,5 @@
 #include "C_vt61DF78.hpp"
+#include "globals.hpp"
 #include "matched_mem.h"
 #include "ui/C_cluster_49F630.hpp"
 #ifdef MATCHED_NATIVE
@@ -190,10 +191,6 @@ public:
 
 extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 extern int (__stdcall *g_61C2D8)(char* a1);
-extern char g_61c2dc[0x1000];   // DispatchMessageA
-extern char g_61c2e0[0x1000];   // TranslateMessage
-extern char g_61c2e4[0x1000];   // GetMessageA
-extern char g_61c2e8[0x1000];   // PeekMessageA
 extern unsigned char g_664544;
 extern int g_6645c8;
 extern char* __cdecl sub_5FD7C3(char* a1, char* a2);

@@ -2,7 +2,7 @@
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td51d380 {
 public:
@@ -17,7 +17,7 @@ Sd51D120* Sd51D120::D_51D120(int flags)
 {
     ((Td51d380*)this)->Other_51d380();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

@@ -1,10 +1,10 @@
 #include "C_vt62D238.hpp"
 
 
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 // Scalar deleting destructor wrappers.
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 
 class Td5e2cf0 {
 public:
@@ -19,7 +19,7 @@ Sd5E2CD0* Sd5E2CD0::D_5E2CD0(int flags)
 {
     ((Td5e2cf0*)this)->Other_5e2cf0();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 

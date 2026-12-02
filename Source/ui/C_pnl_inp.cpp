@@ -1,7 +1,7 @@
 #include "C_pnl_inp.hpp"
 
 extern void __cdecl Free_5F90B0(void* p);
-extern int __cdecl sub_5F90B0(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 extern unsigned char g_73e355;
@@ -116,7 +116,7 @@ Sd4B4610* Sd4B4610::D_4B4610(int flags)
 {
     ((Td4b4630*)this)->Other_4b4630();
     if (flags & 1)
-        sub_5F90B0((int)this);
+        sub_5F90B0(this);
     return this;
 }
 
@@ -1675,7 +1675,7 @@ int C_pnl_inp::M_4B36D0(int a2)
 {
     if (a2 <= 0)
         return 0;
-    sub_5F90B0((int)field_100);
+    sub_5F90B0(field_100);
     field_100 = 0;
     char* result = (char*)sub_5F8FF0(a2 + 2, 1);
     field_100 = result;
