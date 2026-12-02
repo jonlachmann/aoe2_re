@@ -231,17 +231,17 @@ Sd45BDA0* Sd45BDA0::D_45BDA0(int flags)
 }
 
 MATCH_FUNC(0x4A0890)
-void C_TRIBE_Screen_Options::M_4A0890(int a1, int a2, int a3, int a4)
+void C_vt621F6C::M_4A0890(int a1, int a2, int a3, int a4)
 {
     slot_06(0, a1, a2, 0, 0, a3, a3, a4, a4, 0, 0, 0, 0);
 }
 
 MATCH_FUNC(0x4A07A0)
-void C_TRIBE_Screen_Options::M_4A07A0(int v)
+void C_vt621F6C::M_4A07A0(int v)
 {
-    if (field_6C == v)
+    if (field_6c == v)
         return;
-    field_6C = v;
+    field_6c = v;
     if (v != 0) {
         slot_08(1);
         return;
@@ -252,14 +252,14 @@ void C_TRIBE_Screen_Options::M_4A07A0(int v)
 }
 
 MATCH_FUNC(0x4A0C60)
-void C_TRIBE_Screen_Options::M_4A0C60()
+void C_vt621F6C::M_4A0C60()
 {
     TField20Obj* sub = field_20;
     field_38 = 0;
     if (sub->field_38)
         g_61C06C(sub->field_38, 0);
     field_20->Hook_460660(0);
-    field_F7 = 0;
+    field_f7 = 0;
 }
 
 MATCH_FUNC(0x407C00)
@@ -301,15 +301,15 @@ int C_TRIBE_Screen_Options::Get_447500()
 }
 
 MATCH_FUNC(0x4A0BB0)
-void C_TRIBE_Screen_Options::M_4A0BB0(int v)
+void C_vt621F6C::M_4A0BB0(int* rect)
 {
-    field_F6 = 1;
-    Vat_34(v);
-    field_F6 = 0;
+    field_f6 = 1;
+    DrawBackground_34(rect);
+    field_f6 = 0;
 }
 
 MATCH_FUNC(0x4A2040)
-void C_TRIBE_Screen_Options::M_4A2040(int a, int b)
+void C_vt621F6C::M_4A2040(int a, int b)
 {
     field_60 = a;
     field_64 = b;
@@ -317,12 +317,12 @@ void C_TRIBE_Screen_Options::M_4A2040(int a, int b)
 }
 
 MATCH_FUNC(0x4A22F0)
-void C_TRIBE_Screen_Options::Get_4A22F0(int* out)
+void C_vt621F6C::Get_4A22F0(int* out)
 {
     out[0] = field_90;
     out[1] = field_94;
     out[2] = field_98;
-    out[3] = field_9C;
+    out[3] = field_9c;
 }
 
 // 0x4A2F90 — panel_ez::draw_background(alt). Open the draw cycle (slot +0x28),
@@ -334,9 +334,9 @@ void C_TRIBE_Screen_Options::Get_4A22F0(int* out)
 // six-colour bevel at +0x328. Closes with slot +0x2C. w/h/x/y are shared
 // function-scope locals: per-branch locals give a different frame layout.
 MATCH_FUNC(0x4A2F90)
-void C_TRIBE_Screen_Options::DrawBackground_4A2F90(int alt)
+void C_vt622060::DrawBackground_4A2F90(int alt)
 {
-    T4A2F90Pic* pic;
+    T51E7F0Entry* pic;
     int w;
     int h;
     int x;
@@ -345,23 +345,23 @@ void C_TRIBE_Screen_Options::DrawBackground_4A2F90(int alt)
     slot_10(0);
     if (alt && field_480)
     {
-        if (field_38 == (void*)2 && field_320)
+        if (field_38 == 2 && field_320)
             field_20->Fill_460180(field_24, field_469);
         w = field_480->field_18;
         h = field_480->field_1c;
         switch (field_31C)
         {
         case 0:
-            field_480->M_460880(field_20, field_c, field_10, 0, 0);
+            field_480->M_460880(field_20, field_0c, field_10, 0, 0);
             break;
         case 1:
-            field_480->M_460880(field_20, (short)(field_c + (field_14 / 2 - w / 2)),
+            field_480->M_460880(field_20, (short)(field_0c + (field_14 / 2 - w / 2)),
                                 (short)(field_10 + (field_18 / 2 - h / 2)), 0, 0);
             break;
         case 2:
             for (y = 0; y <= field_18; y += h)
                 for (x = 0; x <= field_14; x += w)
-                    field_480->M_460880(field_20, field_c + x, field_10 + y, 0, 0);
+                    field_480->M_460880(field_20, field_0c + x, field_10 + y, 0, 0);
             break;
         }
     }
@@ -371,7 +371,7 @@ void C_TRIBE_Screen_Options::DrawBackground_4A2F90(int alt)
             pic = field_20C;
         else
             pic = field_208;
-        if (field_38 == (void*)2 || !pic)
+        if (field_38 == 2 || !pic)
         {
             if (field_320)
             {
@@ -390,9 +390,9 @@ void C_TRIBE_Screen_Options::DrawBackground_4A2F90(int alt)
             switch (field_31C)
             {
             case 1:
-                x = (short)(field_c + (field_14 / 2 - w / 2));
+                x = (short)(field_0c + (field_14 / 2 - w / 2));
                 y = (short)(field_10 + (field_18 / 2 - h / 2));
-                pic->M_51EFF0(field_20, x, y, 0, 0);
+                pic->Draw_51EFF0(field_20, x, y, 0, 0);
                 if (alt && field_460)
                 {
                     field_20->Set_461B40(field_460);
@@ -402,22 +402,22 @@ void C_TRIBE_Screen_Options::DrawBackground_4A2F90(int alt)
             case 2:
                 for (y = 0; y <= field_18; y += h)
                     for (x = 0; x <= field_14; x += w)
-                        pic->M_51EFF0(field_20, field_c + x, field_10 + y, 0, 0);
+                        pic->Draw_51EFF0(field_20, field_0c + x, field_10 + y, 0, 0);
                 if (alt && field_460)
                 {
                     field_20->Set_461B40(field_460);
-                    field_20->RemapRect_461B50(field_c, field_10,
-                                               field_c + field_14 - 1,
+                    field_20->RemapRect_461B50(field_0c, field_10,
+                                               field_0c + field_14 - 1,
                                                field_10 + field_18 - 1);
                 }
                 break;
             default:
-                pic->M_51EFF0(field_20, field_c, field_10, 0, 0);
+                pic->Draw_51EFF0(field_20, field_0c, field_10, 0, 0);
                 if (alt && field_460)
                 {
                     field_20->Set_461B40(field_460);
-                    field_20->RemapRect_461B50(field_c, field_10,
-                                               field_c + w - 1, field_10 + h - 1);
+                    field_20->RemapRect_461B50(field_0c, field_10,
+                                               field_0c + w - 1, field_10 + h - 1);
                 }
                 break;
             }
@@ -427,7 +427,7 @@ void C_TRIBE_Screen_Options::DrawBackground_4A2F90(int alt)
     if (field_320 && field_324
         && field_20->Lock_45FD90("panel_ez::draw_background2", 1))
     {
-        field_20->Bevel6_461760(field_c, field_10, field_c + field_14 - 1,
+        field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1,
                                 field_10 + field_18 - 1, field_328[0],
                                 field_328[1], field_328[2], field_328[3],
                                 field_328[4], field_328[5]);
@@ -437,7 +437,7 @@ void C_TRIBE_Screen_Options::DrawBackground_4A2F90(int alt)
 }
 
 MATCH_FUNC(0x4A3410)
-void C_TRIBE_Screen_Options::SetF8_4A3410(int a, int b)
+void C_vt622060::SetF8_4A3410(int a, int b)
 {
     field_F8 = a;
     field_FC = b;
@@ -451,10 +451,10 @@ int C_TRIBE_Screen_Options::M_5C6890(int a, int b, int c, int d, int e)
 }
 
 MATCH_FUNC(0x4A0780)
-void C_TRIBE_Screen_Options::M_4A0780(unsigned char v)
+void C_vt621F6C::M_4A0780(unsigned char v)
 {
-    field_F3 = v;
-    if (field_6C)
+    field_f3 = v;
+    if (field_6c)
         slot_08(2);
 }
 
@@ -462,11 +462,11 @@ void C_TRIBE_Screen_Options::M_4A0780(unsigned char v)
 // every node object (other than item/skip) with a higher +0xE0 priority whose
 // rect overlaps item's rect, testing q-in-r first, then r-in-q.
 MATCH_FUNC(0x4A0920)
-void C_TRIBE_Screen_Options::M_4A0920(C_TRIBE_Screen_Options* item, C_TRIBE_Screen_Options* skip, int arg)
+void C_vt621F6C::M_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg)
 {
     TPanelRect r = *(TPanelRect*)&item->field_24;
     for (T4A2280Node* n = field_58; n; n = n->field_8) {
-        C_TRIBE_Screen_Options* o = n->field_0;
+        C_vt621F6C* o = n->field_0;
         if (o == item || o == skip || o->field_e0 <= item->field_e0)
             continue;
         TPanelRect q = *(TPanelRect*)&o->field_24;
@@ -490,7 +490,7 @@ void C_TRIBE_Screen_Options::M_4A0920(C_TRIBE_Screen_Options* item, C_TRIBE_Scre
 }
 
 MATCH_FUNC(0x4A2280)
-void C_TRIBE_Screen_Options::M_4A2280()
+void C_vt621F6C::M_4A2280()
 {
     T4A2280Node* n = field_58;
     while (n)
@@ -501,7 +501,7 @@ void C_TRIBE_Screen_Options::M_4A2280()
 }
 
 MATCH_FUNC(0x4A22D0)
-void C_TRIBE_Screen_Options::M_4A22D0()
+void C_vt621F6C::M_4A22D0()
 {
     T4A2280Node* n = field_58;
     while (n)
@@ -514,7 +514,7 @@ void C_TRIBE_Screen_Options::M_4A22D0()
 // 0x4A0AB0 — swap the four +0x24 dwords with an incoming four-dword object,
 // notify slot +0x30, then restore the original quad.
 MATCH_FUNC(0x4A0AB0)
-void C_TRIBE_Screen_Options::M_4A0AB0(int* a1)
+void C_vt621F6C::M_4A0AB0(int* a1)
 {
     struct Quad { int a, b, c, d; };
     Quad* q = (Quad*)field_24;
@@ -528,7 +528,7 @@ void C_TRIBE_Screen_Options::M_4A0AB0(int* a1)
 // sink below the pushes) and dispatch it with a1..a7, a9..a11 and the trailing
 // -1/0 to the +0x11C slot.
 MATCH_FUNC(0x4A4830)
-void C_TRIBE_Screen_Options::M_4A4830(int a1, int a2, int a3, int a4, int a5,
+void C_vt622060::M_4A4830(int a1, int a2, int a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -543,19 +543,19 @@ void C_TRIBE_Screen_Options::M_4A4830(int a1, int a2, int a3, int a4, int a5,
 // dispatch slot +0x50 with the +0x20 subobject's +0x18/+0x1C pair (or two
 // zeros), and notify slot +0x20 with 2 when +0x6C is set.
 MATCH_FUNC(0x4A07E0)
-void C_TRIBE_Screen_Options::M_4A07E0(int a1, int a2, int a3, int a4, int a5,
+void C_vt621F6C::M_4A07E0(int a1, int a2, int a3, int a4, int a5,
                                      int a6, int a7, int a8, int a9, int a10,
                                      int a11, int a12, int a13)
 {
     field_34 = a1;
-    field_A0 = a2;
-    field_A4 = a3;
-    field_A8 = a4;
-    field_AC = a5;
-    field_B0 = a6;
-    field_B4 = a7;
-    field_B8 = a8;
-    field_BC = a9;
+    field_a0 = a2;
+    field_a4 = a3;
+    field_a8 = a4;
+    field_ac = a5;
+    field_b0 = a6;
+    field_b4 = a7;
+    field_b8 = a8;
+    field_bc = a9;
     field_44 = a10;
     field_48 = a11;
     field_4c = a12;
@@ -564,7 +564,7 @@ void C_TRIBE_Screen_Options::M_4A07E0(int a1, int a2, int a3, int a4, int a5,
         slot_20(field_20->field_18, field_20->field_1c);
     else
         slot_20(0, 0);
-    if (field_6C != 0)
+    if (field_6c != 0)
         slot_08(2);
 }
 
@@ -574,9 +574,9 @@ void C_TRIBE_Screen_Options::M_4A07E0(int a1, int a2, int a3, int a4, int a5,
 // subobject's +0x18/+0x1C bounds and to zero, release the +0x8C handle, then
 // allocate it through 0x61C088 while setting +0x70, and notify slot +0x20.
 MATCH_FUNC(0x4A0630)
-void C_TRIBE_Screen_Options::M_4A0630(int a1, int a2, int a3, int a4)
+void C_vt621F6C::M_4A0630(int a1, int a2, int a3, int a4)
 {
-    field_c = a1;
+    field_0c = a1;
     field_10 = a2;
     field_14 = a3;
     field_18 = a4;
@@ -585,13 +585,13 @@ void C_TRIBE_Screen_Options::M_4A0630(int a1, int a2, int a3, int a4)
     field_90 = a1;
     field_94 = a2;
     field_98 = right;
-    field_9C = bottom;
+    field_9c = bottom;
     field_24[0] = a1;
     field_24[1] = a2;
     field_24[2] = right;
     field_24[3] = bottom;
-    C_TRIBE_Screen_Options* t = field_40;
-    if (t != 0 && field_F5 != 0)
+    C_vt621F6C* t = field_40;
+    if (t != 0 && field_f5 != 0)
     {
         if (a1 < t->field_24[0])
             field_24[0] = t->field_24[0];
@@ -625,7 +625,7 @@ void C_TRIBE_Screen_Options::M_4A0630(int a1, int a2, int a3, int a4)
     {
         field_70 = 0;
     }
-    if (field_6C != 0)
+    if (field_6c != 0)
         slot_08(2);
 }
 
@@ -633,7 +633,7 @@ void C_TRIBE_Screen_Options::M_4A0630(int a1, int a2, int a3, int a4)
 // and clears the pointer; otherwise reuse the buffer when it already fits,
 // or free and allocate strlen(input) bytes, then inline-strcpy the text in.
 MATCH_FUNC(0x4A2070)
-void C_TRIBE_Screen_Options::M_4A2070(char* a1)
+void C_vt621F6C::M_4A2070(char* a1)
 {
     if (a1 != 0 && strlen(a1) != 0)
     {
@@ -658,7 +658,7 @@ void C_TRIBE_Screen_Options::M_4A2070(char* a1)
 // 0x4A2140 (which returns 1 on success), then dispatch slot +0x128 with the
 // eleven arguments, substituting the buffer for the fourth position.
 MATCH_FUNC(0x4A4570)
-void C_TRIBE_Screen_Options::M_4A4570(int a1, int a2, int a3, int a4, int a5,
+void C_vt622060::M_4A4570(int a1, int a2, int a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -671,7 +671,7 @@ void C_TRIBE_Screen_Options::M_4A4570(int a1, int a2, int a3, int a4, int a5,
 // buffers through 0x4A2140, then dispatch slot +0x108 (slot 66) with both
 // buffers following the first two arguments.
 MATCH_FUNC(0x4A3D40)
-void C_TRIBE_Screen_Options::M_4A3D40(int a1, int a2, int a3, int a4, int a5,
+void C_vt622060::M_4A3D40(int a1, int a2, int a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -689,12 +689,7 @@ struct T4A3DE0Color {
     int c1;
     int c2;
 };
-class T4A3DE0App {
-public:
-    int Font_41F6E0(int index);
-    T4A3DE0Color* Color_41F6A0(int index);
-};
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x4A3DE0 — panel_ez::create_button. Scale the design-space rectangle by the
 // panel size over the +0xF8/+0xFC design size, allocate a 0x2D4-byte button
@@ -705,7 +700,7 @@ extern void* g_6645c4;
 // +0x330..+0x344 colour pairs. On failure set +0xDC and return 0. The two
 // Color_41F6A0 call sites are cross-jumped (push a9 / push 10).
 MATCH_FUNC(0x4A3DE0)
-int C_TRIBE_Screen_Options::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
+int C_vt622060::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
                                                 int text, int text2, int x,
                                                 int y, int w, int h, int style,
                                                 int font, int id)
@@ -722,7 +717,7 @@ int C_TRIBE_Screen_Options::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
         return 0;
     }
     if (font >= 0)
-        fontObj = ((T4A3DE0App*)g_6645c4)->Font_41F6E0(font);
+        fontObj = g_6645c4->Hook_41F6E0(font);
     if (!(*out)->M_4AF2E0(field_20, parent, sx, sy, sw, sh, 3, fontObj, 1, id))
     {
         field_dc = 1;
@@ -731,9 +726,9 @@ int C_TRIBE_Screen_Options::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
     (*out)->M_4B0EA0(font);
     T4A3DE0Color* c;
     if (style >= 0)
-        c = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(style);
+        c = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(style);
     else
-        c = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(10);
+        c = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(10);
     (*out)->M_4AF3A0(text, c->c0, c->c1, c->c2, -1, -1);
     if (text2)
         (*out)->M_4AF510(1, text2);
@@ -759,21 +754,21 @@ int C_TRIBE_Screen_Options::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
 // the node allocation fails.
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 MATCH_FUNC(0x4A0460)
-int C_TRIBE_Screen_Options::M_4A0460(int a1, int a2, int a3, int a4, int a5,
+int C_vt621F6C::M_4A0460(int a1, int a2, int a3, int a4, int a5,
                                      int a6, int a7)
 {
-    field_40 = (C_TRIBE_Screen_Options*)a2;
+    field_40 = (C_vt621F6C*)a2;
     field_20 = (TField20Obj*)a1;
     if (field_34 == 0)
     {
-        field_A0 = a3;
-        field_A4 = a4;
-        field_B0 = a5;
-        field_B4 = a5;
-        field_A8 = 0;
-        field_AC = 0;
-        field_B8 = a6;
-        field_BC = a6;
+        field_a0 = a3;
+        field_a4 = a4;
+        field_b0 = a5;
+        field_b4 = a5;
+        field_a8 = 0;
+        field_ac = 0;
+        field_b8 = a6;
+        field_bc = a6;
     }
     TField20Obj* p20 = (TField20Obj*)a1;
     if (p20 != 0)
@@ -797,11 +792,8 @@ int C_TRIBE_Screen_Options::M_4A0460(int a1, int a2, int a3, int a4, int a5,
     }
     return 1;
 }
-#include "ui/S49GetBulk.hpp"
-class S47D9F0 { public: int Get_47D9F0(); };
-class C_cluster_47DA00 { public: int Get_47DA00(); };
+#include "ui/C_cluster_49F630.hpp"
 // 0x48F970 (return +0x04) is COMDAT-folded; not a C_vt61CE24 view here.
-class S48F970Get { public: int Get_48F970(); };
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 // 0x4A1C10 is called as a thiscall member here (ecx = this, unused by it).
 struct TSplit { int Split_4A1C10(int flags, int packed, int* pt, int* ctrl, int* shift); };
@@ -838,14 +830,14 @@ int __stdcall sub_4A1C10(int a1, unsigned int a2, int* a3, int* a4, int* a5)
 // message (0x20D) falls through into the keyboard case; failed guards break
 // to the shared trailing `return 0`.
 MATCH_FUNC(0x4A0CD0)
-int C_TRIBE_Screen_Options::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
+int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
 {
-    if (field_6C == 0)
+    if (field_6c == 0)
         return 0;
     unsigned msg = a3;
     int ctrl;
     int shift;
-    C_TRIBE_Screen_Options* t;
+    C_vt621F6C* t;
     switch (msg)
     {
     case 0x200: case 0x201: case 0x202: case 0x203: case 0x204:
@@ -853,16 +845,16 @@ int C_TRIBE_Screen_Options::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x20a: case 0x20b: case 0x20c: case 0x20d:
     {
         if (a2 != *(int*)((char*)field_20 + 4)
-            || ((S49GetBulk*)ADDR(0x66ea48))->Get_49FFA0() == 0)
+            || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         int pt[2];
         ((TSplit*)this)->Split_4A1C10(a4, a5, pt, &ctrl, &shift);
-        if (((S48F970Get*)ADDR(0x66ea48))->Get_48F970() != 0)
-            t = (C_TRIBE_Screen_Options*)((S48F970Get*)ADDR(0x66ea48))->Get_48F970();
-        else if (((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (C_TRIBE_Screen_Options*)((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0();
-        else if (((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00() != 0)
-            t = (C_TRIBE_Screen_Options*)((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00();
+        if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_48F970() != 0)
+            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_48F970();
+        else if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
+            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
+        else if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47DA00() != 0)
+            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47DA00();
         else
             t = this;
         switch (msg)
@@ -885,12 +877,12 @@ int C_TRIBE_Screen_Options::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x100: case 0x102: case 0x104:
     {
         if (a2 != *(int*)((char*)field_20 + 4)
-            || ((S49GetBulk*)ADDR(0x66ea48))->Get_49FFA0() == 0)
+            || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
-        if (((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (C_TRIBE_Screen_Options*)((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0();
-        else if (((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00() != 0)
-            t = (C_TRIBE_Screen_Options*)((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00();
+        if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
+            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
+        else if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47DA00() != 0)
+            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47DA00();
         else
             t = this;
         if (msg != 0x100 && msg != 0x104)
@@ -902,7 +894,7 @@ int C_TRIBE_Screen_Options::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     }
     default:
     {
-        for (T4A2280Node* n = field_5C; n; n = n->field_4)
+        for (T4A2280Node* n = field_5c; n; n = n->field_4)
         {
             int r = n->field_0->M_4A0CD0(a2, msg, a4, a5);
             if (r)
@@ -1031,7 +1023,7 @@ public:
 // 0x4AF2E0, then font slot, state 2, the 0x41F6A0(0) colour triple, the
 // shape/colour setup and the +0x330..+0x33C pairs for both states.
 MATCH_FUNC(0x4A4010)
-int C_TRIBE_Screen_Options::M_4A4010(int a1, T4A3DE0Button** out, int x, int y,
+int C_vt622060::M_4A4010(int a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
     int fnt = 0;
@@ -1046,12 +1038,12 @@ int C_TRIBE_Screen_Options::M_4A4010(int a1, T4A3DE0Button** out, int x, int y,
         return 0;
     }
     if (font >= 0)
-        fnt = ((T4A3DE0App*)g_6645c4)->Font_41F6E0(font);
+        fnt = g_6645c4->Hook_41F6E0(font);
     if ((*out)->M_4AF2E0(field_20, a1, sx, sy, sw, sh, 6, fnt, 1, a8))
     {
         (*out)->M_4B0EA0(font);
         (*out)->M_4AF490(2);
-        T4A3DE0Color* f = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(0);
+        T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(0);
         (*out)->M_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
         (*out)->M_4AF510(1, (int)g_653680);
         (*out)->M_5AED50(3);
@@ -1078,7 +1070,7 @@ int C_TRIBE_Screen_Options::M_4A4010(int a1, T4A3DE0Button** out, int x, int y,
 // 0x4A4270 — style-2 sibling of 0x4A4010: with a +0x45C shape it uses
 // shape frames 4/6, otherwise the 0x41F6A0(0) colour triple and 0x653680.
 MATCH_FUNC(0x4A4270)
-int C_TRIBE_Screen_Options::M_4A4270(int a1, T4A3DE0Button** out, int x, int y,
+int C_vt622060::M_4A4270(int a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
     int fnt = 0;
@@ -1093,7 +1085,7 @@ int C_TRIBE_Screen_Options::M_4A4270(int a1, T4A3DE0Button** out, int x, int y,
         return 0;
     }
     if (font >= 0)
-        fnt = ((T4A3DE0App*)g_6645c4)->Font_41F6E0(font);
+        fnt = g_6645c4->Hook_41F6E0(font);
     if ((*out)->M_4AF2E0(field_20, a1, sx, sy, sw, sh, 2, fnt, 1, a8))
     {
         (*out)->M_4B0EA0(font);
@@ -1106,7 +1098,7 @@ int C_TRIBE_Screen_Options::M_4A4270(int a1, T4A3DE0Button** out, int x, int y,
         else
         {
             (*out)->M_5AED50(3);
-            T4A3DE0Color* f = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(0);
+            T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(0);
             (*out)->M_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
             (*out)->M_4AF510(1, (int)g_653680);
         }
@@ -1130,7 +1122,7 @@ int C_TRIBE_Screen_Options::M_4A4270(int a1, T4A3DE0Button** out, int x, int y,
 // a9/a10, set a11, then the text (slot +0xFC with id a3, or +0x108 with
 // a12/a13), and the +0x348/+0x350/+0x338 colours.
 MATCH_FUNC(0x4A4600)
-int C_TRIBE_Screen_Options::M_4A4600(int a1, T4A4600Txt** out, int a3, int x,
+int C_vt622060::M_4A4600(int a1, T4A4600Txt** out, int a3, int x,
                                      int y, int w, int h, int* a8, int a9,
                                      int a10, int a11, int a12, int a13)
 {
@@ -1148,9 +1140,9 @@ int C_TRIBE_Screen_Options::M_4A4600(int a1, T4A4600Txt** out, int a3, int x,
         {
             T4A3DE0Color* f;
             if (a8[i] >= 0)
-                f = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(a8[i]);
+                f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(a8[i]);
             else
-                f = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(10);
+                f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(10);
             if (f)
             {
                 fonts[i] = f->c0;
@@ -1198,7 +1190,7 @@ int C_TRIBE_Screen_Options::M_4A4600(int a1, T4A4600Txt** out, int a3, int x,
 // table is freed either way; colours from +0x320/+0x328 and +0x330..+0x33C.
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A5230)
-int C_TRIBE_Screen_Options::M_4A5230(int a1, T4A5230Lst** out, int x, int y,
+int C_vt622060::M_4A5230(int a1, T4A5230Lst** out, int x, int y,
                                      int w, int h, int font)
 {
     int sx = field_14 * x / field_F8;
@@ -1206,9 +1198,9 @@ int C_TRIBE_Screen_Options::M_4A5230(int a1, T4A5230Lst** out, int x, int y,
     int sw = field_14 * w / field_F8;
     int sh = field_18 * h / field_FC;
     if (font >= 0)
-        ((T4A3DE0App*)g_6645c4)->Color_41F6A0(font);
+        (T4A3DE0Color*)g_6645c4->Entry_41F6A0(font);
     else
-        ((T4A3DE0App*)g_6645c4)->Color_41F6A0(10);
+        (T4A3DE0Color*)g_6645c4->Entry_41F6A0(10);
     char** list = (char**)sub_5F8FF0(1, 4);
     if (list == 0)
     {
@@ -1224,7 +1216,7 @@ int C_TRIBE_Screen_Options::M_4A5230(int a1, T4A5230Lst** out, int x, int y,
         *out = new T4A5230Lst;
         if (*out != 0 && (*out)->field_dc == 0)
         {
-            T4A3DE0Color* f = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(font);
+            T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(font);
             if ((*out)->Setup_4BA390(field_20, a1, sx, sy, sw, sh, f->c0,
                                      f->c1, f->c2, 0, 0, 0, 1, 0xff, 0, list, 1))
                 (*out)->Hook_4B60B0(1, 0, 1);
@@ -1258,17 +1250,17 @@ int C_TRIBE_Screen_Options::M_4A5230(int a1, T4A5230Lst** out, int x, int y,
 // Then set the rect (slot +0x08) and tell every child (two passes) through
 // its +0x50 slot; a non-zero answer is returned at once.
 MATCH_FUNC(0x4A11F0)
-int C_TRIBE_Screen_Options::Resize_4A11F0(int w, int h)
+int C_vt621F6C::Resize_4A11F0(int w, int h)
 {
     int pl, pt, pr, pb;
     int x0, y0, x1, y1;
-    C_TRIBE_Screen_Options* p = (C_TRIBE_Screen_Options*)field_40;
+    C_vt621F6C* p = (C_vt621F6C*)field_40;
     if (p)
     {
         pr = p->field_98;
         pl = p->field_90;
         pt = p->field_94;
-        pb = p->field_9C;
+        pb = p->field_9c;
         w = pr - pl + 1;
         h = pb - pt + 1;
     }
@@ -1281,53 +1273,53 @@ int C_TRIBE_Screen_Options::Resize_4A11F0(int w, int h)
     }
     if (field_34 == 0)
     {
-        x0 = field_A0 + pl;
-        y0 = field_A4 + pt;
-        x1 = field_B0 + x0 - 1;
-        y1 = field_B8 + y0 - 1;
+        x0 = field_a0 + pl;
+        y0 = field_a4 + pt;
+        x1 = field_b0 + x0 - 1;
+        y1 = field_b8 + y0 - 1;
     }
     else
     {
-        C_TRIBE_Screen_Options* q;
-        q = (C_TRIBE_Screen_Options*)field_44;
-        if (q && q->field_6C)
-            x0 = q->field_98 + field_A0 + 1;
+        C_vt621F6C* q;
+        q = (C_vt621F6C*)field_44;
+        if (q && q->field_6c)
+            x0 = q->field_98 + field_a0 + 1;
         else
-            x0 = field_A0 + pl;
-        q = (C_TRIBE_Screen_Options*)field_48;
-        if (q && q->field_6C)
-            y0 = q->field_9C + field_A4 + 1;
+            x0 = field_a0 + pl;
+        q = (C_vt621F6C*)field_48;
+        if (q && q->field_6c)
+            y0 = q->field_9c + field_a4 + 1;
         else
-            y0 = field_A4 + pt;
-        q = (C_TRIBE_Screen_Options*)field_4c;
-        if (q && q->field_6C)
-            x1 = q->field_90 - field_A8 - 1;
+            y0 = field_a4 + pt;
+        q = (C_vt621F6C*)field_4c;
+        if (q && q->field_6c)
+            x1 = q->field_90 - field_a8 - 1;
         else
-            x1 = pr - field_A8;
-        q = (C_TRIBE_Screen_Options*)field_50;
-        if (q && q->field_6C)
-            y1 = q->field_94 - field_AC - 1;
+            x1 = pr - field_a8;
+        q = (C_vt621F6C*)field_50;
+        if (q && q->field_6c)
+            y1 = q->field_94 - field_ac - 1;
         else
-            y1 = pb - field_AC;
+            y1 = pb - field_ac;
         int cw = x1 - x0 + 1;
         int ch = y1 - y0 + 1;
-        if (field_B0 && cw < field_B0)
-            x1 = x0 + field_B0 - 1;
-        else if (field_B4 && cw > field_B4)
+        if (field_b0 && cw < field_b0)
+            x1 = x0 + field_b0 - 1;
+        else if (field_b4 && cw > field_b4)
         {
             if (field_34 == 3 || field_34 == 7 || field_34 == 8)
-                x1 = x0 + field_B4 - 1;
+                x1 = x0 + field_b4 - 1;
             else
-                x0 = x1 - field_B4 + 1;
+                x0 = x1 - field_b4 + 1;
         }
-        if (field_B8 && ch < field_B8)
-            y1 = y0 + field_B8 - 1;
-        else if (field_BC && ch > field_BC)
+        if (field_b8 && ch < field_b8)
+            y1 = y0 + field_b8 - 1;
+        else if (field_bc && ch > field_bc)
         {
             if (field_34 == 4 || field_34 == 7 || field_34 == 9)
-                y1 = y0 + field_BC - 1;
+                y1 = y0 + field_bc - 1;
             else
-                y0 = y1 - field_BC + 1;
+                y0 = y1 - field_bc + 1;
         }
         if (field_34 == 2)
         {
@@ -1350,7 +1342,7 @@ int C_TRIBE_Screen_Options::Resize_4A11F0(int w, int h)
     r.top = y0;
     r.right = x1;
     r.bottom = y1;
-    slot_02(r);
+    slot02_4A0750(r);
     for (int i = 0; i < 2; i++)
     {
         for (T4A2280Node* n = field_58; n; n = n->field_8)
@@ -1369,7 +1361,7 @@ int C_TRIBE_Screen_Options::Resize_4A11F0(int w, int h)
 // the first node with a higher priority (or after the +0x5C tail), with
 // +0x3C held at 0 meanwhile.
 MATCH_FUNC(0x4A1EA0)
-void C_TRIBE_Screen_Options::SetChildOrder_4A1EA0(C_TRIBE_Screen_Options* child,
+void C_vt621F6C::SetChildOrder_4A1EA0(C_vt621F6C* child,
                                                   unsigned char mode, short pos)
 {
     T4A2280Node* n;
@@ -1402,8 +1394,8 @@ void C_TRIBE_Screen_Options::SetChildOrder_4A1EA0(C_TRIBE_Screen_Options* child,
         child->field_e0 = pos;
         break;
     }
-    int saved = field_3C;
-    field_3C = 0;
+    int saved = field_3c;
+    field_3c = 0;
     for (n = field_58; n; n = n->field_8)
         if (n->field_0 == child)
         {
@@ -1415,14 +1407,14 @@ void C_TRIBE_Screen_Options::SetChildOrder_4A1EA0(C_TRIBE_Screen_Options* child,
                     if (m->field_0->field_e0 > child->field_e0)
                     {
                         Insert_4A0530(n, m, 0);
-                        field_3C = saved;
+                        field_3c = saved;
                         return;
                     }
-                Insert_4A0530(n, field_5C, 1);
+                Insert_4A0530(n, field_5c, 1);
             }
             break;
         }
-    field_3C = saved;
+    field_3c = saved;
 }
 
 // 0x1C-byte shape entry (ctor 0x51E7F0, dtor 0x51EAE0); +0x14 = loaded.
@@ -1443,7 +1435,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // non-empty name other than 0x653520 ("none"), else use the default name when
 // id != -1; drop the shape again when it did not load.
 MATCH_FUNC(0x4A3A50)
-void C_TRIBE_Screen_Options::LoadButtonShape_4A3A50(char* name, int id)
+void C_vt622060::LoadButtonShape_4A3A50(char* name, int id)
 {
     char buf[260];
     T4A3A50Shape* old = (T4A3A50Shape*)field_45C;
@@ -1493,7 +1485,7 @@ public:
 // negative), the +0x328 bevel / +0x330/+0x338 colours, +0x478/+0x47C/+0x468,
 // then 0x4B3830(a11, a12, a13) when string 100 starts with '1', else zeros.
 MATCH_FUNC(0x4A4CE0)
-int C_TRIBE_Screen_Options::M_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
+int C_vt622060::M_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
                                      int a4, int a5, int x, int y, int w,
                                      int h, int font, int a11, int a12,
                                      int a13)
@@ -1506,9 +1498,9 @@ int C_TRIBE_Screen_Options::M_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
     {
         T4A3DE0Color* f;
         if (font >= 0)
-            f = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(font);
+            f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(font);
         else
-            f = ((T4A3DE0App*)g_6645c4)->Color_41F6A0(10);
+            f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(10);
         if ((*out)->Setup_4B2F60(field_20, a1, sx, sy, sw, h, f->c0, a4, a3,
                                  a5, a5 != 7))
         {
@@ -1563,7 +1555,7 @@ public:
 // owner panel a3, attach it to the owner, then apply the +0x45C shape and the
 // +0x328 bevel colours. No +0xDC on failure.
 MATCH_FUNC(0x4A5480)
-int C_TRIBE_Screen_Options::M_4A5480(int a1, T4A5480Scroll** out,
+int C_vt622060::M_4A5480(int a1, T4A5480Scroll** out,
                                      T4A5480Owner* owner, int a4, int x,
                                      int y, int w, int h)
 {
@@ -1590,7 +1582,7 @@ int C_TRIBE_Screen_Options::M_4A5480(int a1, T4A5480Scroll** out,
 // set it up through 0x4B9D80(a3, a4, a5, 1, 0), then the +0x45C shape and
 // +0x328 bevel colours.
 MATCH_FUNC(0x4A5640)
-int C_TRIBE_Screen_Options::M_4A5640(int a1, T4A5640Scroll** out, int a3,
+int C_vt622060::M_4A5640(int a1, T4A5640Scroll** out, int a3,
                                      int a4, int a5, int x, int y, int w,
                                      int h)
 {
@@ -1612,7 +1604,6 @@ int C_TRIBE_Screen_Options::M_4A5640(int a1, T4A5640Scroll** out, int a3,
     return 1;
 }
 
-class C_cluster_66EA48 { public: void Set_5BE8D0(void* panel); };
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" int __cdecl abs(int v);
@@ -1625,11 +1616,11 @@ extern "C" int __cdecl abs(int v);
 // and the parent focuses this panel on a left press when +0x74 is set.
 // Finally the left/right handlers (+0x94/+0xA8) run.
 MATCH_FUNC(0x4A16C0)
-int C_TRIBE_Screen_Options::MouseDown_4A16C0(int button, int x, int y,
+int C_vt621F6C::MouseDown_4A16C0(int button, int x, int y,
                                              int ctrl, int shift)
 {
     int res = 0;
-    if (!field_6C)
+    if (!field_6c)
         return 0;
     if (!field_88)
         return 0;
@@ -1637,7 +1628,7 @@ int C_TRIBE_Screen_Options::MouseDown_4A16C0(int button, int x, int y,
     {
         if (!slot_51(x, y))
             return 0;
-        for (T4A2280Node* n = field_5C; n; n = n->field_4)
+        for (T4A2280Node* n = field_5c; n; n = n->field_4)
         {
             res = n->field_0->slot_28(button, x, y, ctrl, shift);
             if (res)
@@ -1645,21 +1636,21 @@ int C_TRIBE_Screen_Options::MouseDown_4A16C0(int button, int x, int y,
         }
         if (!field_80)
             return 0;
-        field_F1 = button;
-        field_C8 = x;
-        field_CC = y;
-        field_D0 = ctrl;
-        field_D4 = shift;
-        field_D8 = timeGetTime();
-        field_F0 = 1;
-        if (field_74 && field_40 && field_F1 == 1)
-            field_40->SetCurrChild_4A1DD0((C_TRIBE_Screen_Options*)this);
+        field_f1 = button;
+        field_c8 = x;
+        field_cc = y;
+        field_d0 = ctrl;
+        field_d4 = shift;
+        field_d8 = timeGetTime();
+        field_f0 = 1;
+        if (field_74 && field_40 && field_f1 == 1)
+            field_40->SetCurrChild_4A1DD0((C_vt621F6C*)this);
     }
     if (!field_80)
         return 0;
-    if (field_F1 == 1)
+    if (field_f1 == 1)
         res = slot_37(x, y, ctrl, shift);
-    else if (field_F1 == 2)
+    else if (field_f1 == 2)
         res = slot_42(x, y, ctrl, shift);
     return res;
 }
@@ -1669,9 +1660,9 @@ int C_TRIBE_Screen_Options::MouseDown_4A16C0(int button, int x, int y,
 // (+0xF0 1/2) that stays within +0xC4 (left) or 40 px (other) is ignored;
 // otherwise state 3 (drag) and the left/right/other drag slot +0x9C/+0xB0/+0x90.
 MATCH_FUNC(0x4A1830)
-int C_TRIBE_Screen_Options::MouseMove_4A1830(int x, int y, int ctrl, int shift)
+int C_vt621F6C::MouseMove_4A1830(int x, int y, int ctrl, int shift)
 {
-    if (!field_6C)
+    if (!field_6c)
         return 0;
     if (!field_88)
         return 0;
@@ -1679,7 +1670,7 @@ int C_TRIBE_Screen_Options::MouseMove_4A1830(int x, int y, int ctrl, int shift)
     {
         if (!slot_51(x, y))
             return 0;
-        for (T4A2280Node* n = field_5C; n; n = n->field_4)
+        for (T4A2280Node* n = field_5c; n; n = n->field_4)
         {
             int res = n->field_0->slot_29(x, y, ctrl, shift);
             if (res)
@@ -1691,20 +1682,20 @@ int C_TRIBE_Screen_Options::MouseMove_4A1830(int x, int y, int ctrl, int shift)
     }
     if (!field_80)
         return 0;
-    if (field_F0 == 1 || field_F0 == 2)
+    if (field_f0 == 1 || field_f0 == 2)
     {
-        if (field_F1 == 1)
+        if (field_f1 == 1)
         {
-            if (abs(x - field_C8) <= field_C4 && abs(y - field_CC) <= field_C4)
+            if (abs(x - field_c8) <= field_c4 && abs(y - field_cc) <= field_c4)
                 return 1;
         }
-        else if (abs(x - field_C8) <= 0x28 && abs(y - field_CC) <= 0x28)
+        else if (abs(x - field_c8) <= 0x28 && abs(y - field_cc) <= 0x28)
             return 1;
     }
-    field_F0 = 3;
-    if (field_F1 == 1)
+    field_f0 = 3;
+    if (field_f1 == 1)
         slot_39(x, y, ctrl, shift);
-    else if (field_F1 == 2)
+    else if (field_f1 == 2)
         slot_44(x, y, ctrl, shift);
     else
         slot_36(x, y, ctrl, shift);
@@ -1715,10 +1706,10 @@ int C_TRIBE_Screen_Options::MouseMove_4A1830(int x, int y, int ctrl, int shift)
 // and the child chain slot +0x78. With capture: the left/other release slot
 // (+0xA0/+0xB4); a zero result clears the latch when the same button rose.
 MATCH_FUNC(0x4A19E0)
-int C_TRIBE_Screen_Options::MouseUp_4A19E0(int button, int x, int y,
+int C_vt621F6C::MouseUp_4A19E0(int button, int x, int y,
                                            int ctrl, int shift)
 {
-    if (!field_6C)
+    if (!field_6c)
         return 0;
     if (!field_88)
         return 0;
@@ -1726,7 +1717,7 @@ int C_TRIBE_Screen_Options::MouseUp_4A19E0(int button, int x, int y,
     {
         if (!slot_51(x, y))
             return 0;
-        for (T4A2280Node* n = field_5C; n; n = n->field_4)
+        for (T4A2280Node* n = field_5c; n; n = n->field_4)
         {
             int res = n->field_0->slot_30(button, x, y, ctrl, shift);
             if (res)
@@ -1737,26 +1728,26 @@ int C_TRIBE_Screen_Options::MouseUp_4A19E0(int button, int x, int y,
     if (!field_80)
         return 0;
     int res;
-    if (field_F1 == 1)
+    if (field_f1 == 1)
         res = slot_40(x, y, ctrl, shift);
     else
         res = slot_45(x, y, ctrl, shift);
     if (res)
         return 0;
-    if ((unsigned char)button == field_F1)
+    if ((unsigned char)button == field_f1)
     {
-        field_F1 = 0;
-        field_F0 = 0;
+        field_f1 = 0;
+        field_f0 = 0;
     }
     return 1;
 }
 
 // 0x4A1BE0 — forward four arguments to the +0x40 parent's slot +0xC4.
 MATCH_FUNC(0x4A1BE0)
-int C_TRIBE_Screen_Options::Forward_4A1BE0(int a1, int a2, int a3, int a4)
+int C_vt621F6C::Forward_4A1BE0(C_vt621F6C* who, int code, int id1, int id2)
 {
     if (field_40)
-        return field_40->slot_49(a1, a2, a3, a4);
+        return field_40->slot_49(who, code, id1, id2);
     return 0;
 }
 
@@ -1764,24 +1755,24 @@ int C_TRIBE_Screen_Options::Forward_4A1BE0(int a1, int a2, int a3, int a4)
 // capture, succeed at once when this one does; else SetCapture on the draw
 // area's window, register with 0x66EA48 and set +0x68.
 MATCH_FUNC(0x4A1C70)
-int C_TRIBE_Screen_Options::CaptureMouse_4A1C70()
+int C_vt621F6C::CaptureMouse_4A1C70()
 {
-    if (((S48F970Get*)ADDR(0x66ea48))->Get_48F970()
-        && ((S48F970Get*)ADDR(0x66ea48))->Get_48F970() != (int)this)
+    if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_48F970()
+        && ((C_cluster_49F630*)ADDR(0x66ea48))->Get_48F970() != (int)this)
         return 0;
-    if (((S48F970Get*)ADDR(0x66ea48))->Get_48F970() == (int)this)
+    if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_48F970() == (int)this)
         return 1;
     SetCapture(*(void**)((char*)field_20 + 4));
-    ((C_cluster_66EA48*)ADDR(0x66ea48))->Set_5BE8D0(this);
+    ((C_cluster_49F630*)ADDR(0x66ea48))->Set_5BE8D0((int)this);
     field_68 = 1;
     return 1;
 }
 
 // 0x4A1D10 — active (+0x6C) and the point lies inside the +0x24 rect.
 MATCH_FUNC(0x4A1D10)
-int C_TRIBE_Screen_Options::Contains_4A1D10(int x, int y)
+int C_vt621F6C::Contains_4A1D10(int x, int y)
 {
-    if (field_6C && x >= field_24[0] && x <= field_24[2]
+    if (field_6c && x >= field_24[0] && x <= field_24[2]
         && y >= field_24[1] && y <= field_24[3])
         return 1;
     return 0;
@@ -1790,13 +1781,13 @@ int C_TRIBE_Screen_Options::Contains_4A1D10(int x, int y)
 // 0x4A1DD0 — set the focused child (+0x3C): the old one loses focus and the
 // new one gains it through slot +0xD0 while +0x78 is set.
 MATCH_FUNC(0x4A1DD0)
-void C_TRIBE_Screen_Options::SetCurrChild_4A1DD0(C_TRIBE_Screen_Options* child)
+void C_vt621F6C::SetCurrChild_4A1DD0(C_vt621F6C* child)
 {
-    if (child == (C_TRIBE_Screen_Options*)field_3C)
+    if (child == (C_vt621F6C*)field_3c)
         return;
-    if (field_3C && field_78)
-        ((C_TRIBE_Screen_Options*)field_3C)->slot_52(0);
-    field_3C = (int)child;
+    if (field_3c && field_78)
+        ((C_vt621F6C*)field_3c)->slot_52(0);
+    field_3c = (int)child;
     if (child && field_78)
         child->slot_52(1);
 }
@@ -1804,12 +1795,12 @@ void C_TRIBE_Screen_Options::SetCurrChild_4A1DD0(C_TRIBE_Screen_Options* child)
 // 0x4A1FF0 — link a ring of n panels: each gets (previous, next) through
 // slot +0xD4, wrapping at both ends. `this` is unused (`ret 8`).
 MATCH_FUNC(0x4A1FF0)
-void __stdcall sub_4A1FF0(C_TRIBE_Screen_Options** list, short n)
+void __stdcall sub_4A1FF0(C_vt621F6C** list, short n)
 {
     for (int i = 0; i < n; i++)
     {
-        C_TRIBE_Screen_Options* prev = i == 0 ? list[n - 1] : list[i - 1];
-        C_TRIBE_Screen_Options* next = i == n - 1 ? list[0] : list[i + 1];
+        C_vt621F6C* prev = i == 0 ? list[n - 1] : list[i - 1];
+        C_vt621F6C* next = i == n - 1 ? list[0] : list[i + 1];
         list[i]->slot_53(prev, next);
     }
 }

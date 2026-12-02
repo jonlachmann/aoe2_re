@@ -9,26 +9,13 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
+#include "sim/C_cluster_522EB0.hpp"
 // 0x522CD0 — free the +0x00 index array, its entries and the +0x04 block.
-class C_cluster_522CD0 {
-public:
-    void** field_0;               // +0x00
-    void* field_4;                // +0x04
-    int field_8;                  // +0x08
-    char pad_0c[0x3c - 0x0c];
-    void* field_3c;               // +0x3C
-    void* field_40;               // +0x40
-    void* field_44;               // +0x44
-    void* field_48;               // +0x48
-    void* field_4c;               // +0x4C
-    void M_522CD0();
-    void M_522F90();
-};
 MATCH_FUNC(0x522CD0)
-void C_cluster_522CD0::M_522CD0()
+void C_cluster_522D20::M_522CD0()
 {
     for (int i = 0; i < field_8; i++) {
-        void* p = field_0[i];
+        void* p = (void*)field_0[i];
         if (p)
             sub_5F90B0(p);
     }
@@ -40,7 +27,7 @@ void C_cluster_522CD0::M_522CD0()
 
 // 0x522F90 — free the five +0x3C..+0x4C pointer arrays then run the base clear.
 MATCH_FUNC(0x522F90)
-void C_cluster_522CD0::M_522F90()
+void C_cluster_522EB0::M_522F90()
 {
     if (field_3c)
         sub_5F90B0(field_3c);

@@ -48,7 +48,7 @@ void S4B3740::M_4B3740(int a1, int a2)
 MATCH_FUNC(0x4B32F0)
 void C_pnl_edit::M_4B32F0(int a1)
 {
-    this->Hook_4A07A0(a1);
+    this->M_4A07A0(a1);
     if (field_f8 != 0 && field_6c == 0) {
         g_61C2FC(field_f8, 0);
         field_108 = 1;
@@ -138,10 +138,6 @@ C_pnl_edit* C_pnl_edit::M_4B2D50()
 // stays because the if/else assigns in both arms). Returns 1, 0 on failure.
 // Guest-only: the USER32/GDI32 imports are not in the native link.
 #ifndef MATCHED_NATIVE
-struct T4B2F60Area {
-    int field_0;                  // +0x00
-    void* hwnd_4;                 // +0x04 parent HWND
-};
 extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(unsigned long ex, const char* cls,
     const char* name, unsigned long style, int x, int y, int w, int h, void* parent, void* menu,
     void* inst, void* param);
@@ -156,12 +152,11 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long 
 extern "C" __declspec(dllimport) int __stdcall MoveWindow(void* hwnd, int x, int y, int w,
     int h, int repaint);
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
-#include "ui/C_TRIBE_Screen_Options.hpp"
 
 MATCH_FUNC(0x4B4520)
 void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)
 {
-    ((C_TRIBE_Screen_Options*)this)->MouseDown_4A16C0(a1, a2, a3, a4, a5);
+    MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
 
 // 0x4B3580 — geometry for the static-text edit: forward the four origin/size
@@ -180,7 +175,7 @@ void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)
 WIP_FUNC(0x4B3580)
 int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
 {
-    ((C_TRIBE_Screen_Options*)this)->M_4A0630(a2, a3, a4, a5);
+    M_4A0630(a2, a3, a4, a5);
     if (field_f8 != 0)
     {
         int repaint;
@@ -227,11 +222,11 @@ int C_pnl_edit::M_4B2F60(void* area, void* parent, int x, int y, int w, int h, i
     field_fc = maxlen;
     field_130 = font;
     field_14c = a11;
-    if (!Hook_4A0460(area, parent, x, y, w, h, 0xff))
+    if (!M_4A0460((int)area, (int)parent, x, y, w, h, 0xff))
         return 0;
     unsigned long ws = (field_12c == 7) ? 0x40200044 : 0x40000080;
     field_f8 = CreateWindowExA(0, s_edit_6536F8, 0, ws, x + 1, y + 1, w - 2, h - 2,
-        ((T4B2F60Area*)area)->hwnd_4, (void*)1, **(void***)field_20, 0);
+        ((TField20Obj*)area)->hwnd_4, (void*)1, **(void***)field_20, 0);
     if (field_f8 == 0)
         return 0;
     SetWindowLongA(field_f8, -21, (long)this);
@@ -279,7 +274,7 @@ int C_pnl_edit::M_4B3860(int a1, int a2, unsigned int a3, int a4)
         switch (a2)
         {
         case 7:
-            return Hook_4A0CD0(a1, 7, a3, a4);
+            return C_vt621F6C::M_4A0CD0(a1, 7, a3, a4);
         case 0x111:
             if (a4 == (int)field_f8 && (unsigned short)(a3 >> 16) == 0x400)
                 g_61C278(field_f8, 0, 1);
@@ -295,7 +290,7 @@ int C_pnl_edit::M_4B3860(int a1, int a2, unsigned int a3, int a4)
             break;
         }
     }
-    return Hook_4A0CD0(a1, a2, a3, a4);
+    return C_vt621F6C::M_4A0CD0(a1, a2, a3, a4);
 }
 
 
@@ -323,99 +318,10 @@ int C_pnl_edit::M_4B3860(int a1, int a2, unsigned int a3, int a4)
 // Guest-only: the callees (0x4A1C10 as thiscall, 0x4B3220, 0x4B3DB0) and the
 // USER32 slots are not in the native link, and nothing native calls it.
 #ifndef MATCHED_NATIVE
-struct T4B3950Owner {
-    int field_0;                  // +0x00
-    void* hwnd_4;                 // +0x04
-};
-class T4B3950Parent {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual int Vat_48(void* hwnd, int msg, int wparam, unsigned int lparam);   // +0x48
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vat_74(int x, int y, int a3, int a4);                          // +0x74
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual int Vat_C4(C_pnl_edit* who, int a2, int a3, int a4);                // +0xC4
-};
-class T4B3950App {
-public:
-    char pad_00[0x1f8];
-    int field_1f8;                // +0x1F8
-    void M_41F920();
-};
-class T4B3950Target {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual int Vat_48(void* hwnd, int msg, int wparam, unsigned int lparam);   // +0x48
-};
-class T4B3950Screens {
-public:
-    T4B3950Target* Get_49F620();
-};
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
 struct T4B3950Rect { int l, t, r, b; };
 
-extern T4B3950App* g_6645c4;
-extern char g_66EA48;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_664508;
 extern int g_73E348;
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
@@ -442,7 +348,7 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
         case 0x100:
             if (field_40 != 0)
             {
-                if (field_40->Vat_48(hwnd, msg, wparam, lparam))
+                if (field_40->M_4A0CD0((int)hwnd, msg, wparam, lparam))
                     return 0;
                 if (wparam == 9)
                 {
@@ -450,18 +356,18 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
                     int ctrl = GetKeyState(0x11) < 0;
                     int shift = GetKeyState(0x10) < 0;
                     g_73E348 = 1;
-                    Vat_58(9, lparam, alt, ctrl, shift);
+                    slot_22(9, lparam, alt, ctrl, shift);
                     g_73E348 = 0;
                     return 0;
                 }
                 if (wparam == 0xd)
                 {
-                    field_40->Vat_C4(this, 0, 0, 0);
+                    field_40->slot_49(this, 0, 0, 0);
                     return 0;
                 }
                 if (wparam == 0x1b)
                 {
-                    if (field_40->Vat_C4(this, 1, 0, 0) == 0)
+                    if (field_40->slot_49(this, 1, 0, 0) == 0)
                         g_61C2F4(field_f8, 0xc7, 0, 0);
                     return 0;
                 }
@@ -509,7 +415,7 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
             {
                 int a5;
                 M_4A1C10(wparam, lparam, pt, &a4, &a5);
-                field_40->Vat_74(field_0c + pt[0], field_10 + pt[1], a4, a5);
+                field_40->slot_29(field_0c + pt[0], field_10 + pt[1], a4, a5);
             }
             break;
         }
@@ -544,8 +450,8 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
     {
         int x = (unsigned short)lparam + field_0c;
         int y = (unsigned short)(lparam >> 16) + field_10;
-        T4B3950Target* t = ((T4B3950Screens*)&g_66EA48)->Get_49F620();
-        r = t->Vat_48(field_20->hwnd_4, msg, wparam,
+        C_vt621F6C* t = (C_vt621F6C*)g_66EA48.Get_49F620();
+        r = t->M_4A0CD0((int)field_20->hwnd_4, msg, wparam,
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }
     return r;

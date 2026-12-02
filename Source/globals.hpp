@@ -9,6 +9,7 @@ extern char g_61c2e4[0x1000];
 extern char g_61c2e8[0x1000];
 extern char g_662be0[];
 extern int g_66e3e8;
+extern int g_669558;                   // 0x669558 logger handle (app +0x1C8; 0x4378C0 arg)
 extern float g_61d998;
 extern char g_7519A0;
 extern char g_7519F0;

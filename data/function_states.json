@@ -13985,8 +13985,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/C_cluster_41F470.cpp",
-   "Source/app/C_cluster_41F470.hpp"
+   "Source/app/C_cluster_41F470.cpp"
   ],
   "ncalls_out": 3,
   "imports": []
@@ -14023,7 +14022,6 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/S41F5F0.hpp",
    "Source/app/free_app.cpp"
   ],
   "ncalls_out": 0,
@@ -14935,11 +14933,9 @@
   "names": [],
   "size": 375,
   "is_thunk": false,
-  "module": "game",
-  "state": "promoted",
-  "files": [
-   "Source/game/C_cluster_421430.hpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 4,
   "imports": []
  },
@@ -15172,8 +15168,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_cluster_421820.cpp",
-   "Source/game/C_cluster_421820.hpp"
+   "Source/game/C_cluster_421820.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15239,8 +15234,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_cluster_421880.cpp",
-   "Source/game/C_cluster_421880.hpp"
+   "Source/game/C_cluster_421880.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15813,7 +15807,6 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/S421BD0.hpp",
    "Source/game/free_game.cpp"
   ],
   "ncalls_out": 0,
@@ -18834,11 +18827,9 @@
   "names": [],
   "size": 83,
   "is_thunk": false,
-  "module": "game",
-  "state": "promoted",
-  "files": [
-   "Source/game/C_cluster_42AEE0.hpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -23205,6 +23196,7 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/S438120.hpp",
    "Source/game/free_game.cpp"
   ],
   "ncalls_out": 0,
@@ -23947,7 +23939,6 @@
   "state": "matched",
   "files": [
    "Source/game/C_cluster_43A0A0.cpp",
-   "Source/game/C_cluster_43A0A0.hpp",
    "data/autopilot/auto_43a0a0.c"
   ],
   "ncalls_out": 0,
@@ -24043,6 +24034,7 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/T43A410.hpp",
    "Source/game/free_game.cpp",
    "data/autopilot/auto_43a410.c"
   ],
@@ -34461,6 +34453,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
+   "Source/gfx/T464FD0.hpp",
    "Source/gfx/free_gfx.cpp"
   ],
   "ncalls_out": 0,
@@ -44932,11 +44925,9 @@
   "names": [],
   "size": 192,
   "is_thunk": false,
-  "module": "app",
-  "state": "promoted",
-  "files": [
-   "Source/app/C_cluster_48B300_member_1E8.hpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },

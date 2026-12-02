@@ -14,6 +14,7 @@ public:
 class C_cluster_522D20 {
 public:
     void M_522D20(int);
+    void M_5DCC30();
 };
 
 class S4AF3E0 {
@@ -135,39 +136,16 @@ public:
     int Get_567BD0(int);
 };
 
-class S4ASetBulk {
-public:
-    void SetInt_4AF860(int);
-};
+#include "ui/C_pnl_btn.hpp"
 
 class S567BC0 {
 public:
     int Get_567BC0(int);
 };
 
-class S49F770 {
-public:
-    void M_49FB00(int,int);
-};
-
-class T43A410 {
-public:
-    void SetInt_43A090(int);
-};
-
-class C_cluster_43A0A0 {
-public:
-    void SetInt_43A0A0(int);
-};
-
 class S4A2060 {
 public:
     int Get_4A2060();
-};
-
-class C_pnl_edit {
-public:
-    void Hook_4A08C0(int);
 };
 
 class S410840 {
@@ -202,12 +180,6 @@ void Init_4654D0();
 class T5BFBF0 {
 public:
     int Other_5BFBF0();
-};
-
-class S522C70 {
-public:
-    void M_522D20(int);
-    void M_5DCC30();
 };
 
 class S4AF3A0 {
@@ -288,11 +260,6 @@ public:
     int Other_463260();
 };
 
-class C_global_66EA48 {
-public:
-    int Hook_48F970();
-};
-
 class T4A0C10 {
 public:
     void Other_4A0C10(int);
@@ -356,12 +323,6 @@ public:
     int Get_49F620();
 };
 
-class T425650Sub {
-public:
-    void Hook_43A090(int);
-    void Hook_43A0A0(int);
-};
-
 
 class T4A08C0 {
 public:
@@ -406,9 +367,6 @@ public:
 int T5BFBF0::Other_5BFBF0()
 { return ((S5BFBF0*)this)->Get_5BFBF0(); }
 
-void S522C70::M_522D20(int a1)
-{ ((C_cluster_522D20*)this)->M_522D20(a1); }
-
 void S4AF3A0::M_4AF3E0(int a1, int a2)
 { ((S4AF3E0*)this)->M_4AF3E0(a1, a2); }
 
@@ -418,7 +376,7 @@ void T4B88A0::Other_4B88A0()
 void T474CB0::Other_474CB0(int a1)
 { ((Sb474CB0*)this)->M_474CB0(a1); }
 
-void S522C70::M_5DCC30()
+void C_cluster_522D20::M_5DCC30()   // base 0x522C70 calls it on the container
 { ((S5DCC30*)this)->Init_5DCC30(); }
 
 void T4A1CD0_49F770::Other_4A1CD0()
@@ -460,8 +418,24 @@ int C4BD3E0::M_4BD3E0()
 int T463260::Other_463260()
 { return ((S46GetBulk*)this)->Get_463260(); }
 
-int C_global_66EA48::Hook_48F970()
+// Panel system 0x66EA48 (ui/C_cluster_49F630.hpp): folded accessors whose
+// matched bodies live under other class names, and 0x4A5C10's int-returning
+// local view of 0x49FE60.
+class S47D9F0 { public: int Get_47D9F0(); };
+class C_cluster_47DA00 { public: int Get_47DA00(); };
+class T4A5C10Panels { public: int M_49FE60(); };
+
+int C_cluster_49F630::Get_48F970()
 { return ((C_vt61CE24*)this)->Get_48F970(); }
+
+int C_cluster_49F630::Get_47D9F0()
+{ return ((S47D9F0*)this)->Get_47D9F0(); }
+
+int C_cluster_49F630::Get_47DA00()
+{ return ((C_cluster_47DA00*)this)->Get_47DA00(); }
+
+int T4A5C10Panels::M_49FE60()
+{ ((C_cluster_49F630*)this)->M_49FE60(); return 0; }
 
 int S48F970Get::Get_48F970()
 { return ((C_vt61CE24*)this)->Get_48F970(); }
@@ -503,19 +477,10 @@ int T567BD0::Get_567BD0(int a1)
 { return ((S567BD0*)this)->Get_567BD0(a1); }
 
 void S4AF2E0::M_4AF860(int a1)
-{ ((S4ASetBulk*)this)->SetInt_4AF860(a1); }
+{ ((C_pnl_btn*)this)->SetInt_4AF860(a1); }
 
 int T567BC0::Get_567BC0(int a1)
 { return ((S567BC0*)this)->Get_567BC0(a1); }
-
-void C_cluster_49F630::Hook_49FB00(int a1, int a2)
-{ ((S49F770*)this)->M_49FB00(a1, a2); }
-
-void T425650Sub::Hook_43A090(int a1)
-{ ((T43A410*)this)->SetInt_43A090(a1); }
-
-void T425650Sub::Hook_43A0A0(int a1)
-{ ((C_cluster_43A0A0*)this)->SetInt_43A0A0(a1); }
 
 int T49F650Key::Get_4A2060()
 { return ((S4A2060*)this)->Get_4A2060(); }
@@ -524,7 +489,7 @@ int TPnlInpParent49F620::Get_49F620()
 { return ((C_cluster_49F630*)this)->Get_49F620(); }
 
 void T4A08C0::Other_4A08C0(int a1)
-{ ((C_pnl_edit*)this)->Hook_4A08C0(a1); }
+{ ((C_vt621F6C*)this)->Hook_4A08C0(a1); }
 
 void Td410840::Other_410840()
 { ((S410840*)this)->M_410840(); }

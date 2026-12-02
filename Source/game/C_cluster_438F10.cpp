@@ -50,11 +50,7 @@ extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);           // _open
 extern int __cdecl sub_5FDADE(int fh, void* buf, int n);           // _read
 extern int __cdecl sub_5FDA2B(int a1);                             // _close
 
-class S421Accessors {
-public:
-    int GetB44_421730();
-};
-extern int* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 
 // sub_438FA0 (VA 0x438FA0) - stdcall: copies a 16-byte (four dword) struct.
@@ -99,7 +95,7 @@ void C_cluster_438F10::Scan_439030()
     int count = 0;
 
     M_438F10();
-    if (((S421Accessors*)ADDR(g_6645c4))->GetB44_421730())
+    if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", "*.mgs");
     else
         sub_5FCE14(path, "%s%s", Dir_439610(), "*.mgs");
@@ -131,7 +127,7 @@ void C_cluster_438F10::Scan_439030()
             r->field_0[strlen(path)] = 0;
             ((unsigned long*)&r->time_8)[1] = fd.ftLastWriteTimeHi;
             ((unsigned long*)&r->time_8)[0] = fd.ftLastWriteTimeLo;
-            if (((S421Accessors*)ADDR(g_6645c4))->GetB44_421730())
+            if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
                 sub_5FCE14(path, "%s%s", "c:\\", fd.cFileName);
             else
                 sub_5FCE14(path, "%s%s", Dir_439610(), fd.cFileName);

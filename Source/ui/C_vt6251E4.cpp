@@ -2,7 +2,7 @@
 #include "globals.hpp"
 #include "matched_mem.h"
 
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern void __cdecl Free_5F90B0(void* p);
 
 // The 0x6645C4 app's +0x1C game-settings object.
@@ -41,15 +41,10 @@ public:
     void SetByte_5B4550(int a1);
 };
 
-// The 0x66EA48 screen manager.
-class T4EFD70Screens {
-public:
-    int M_49F770(char* name, int a2);
-    int M_49F960(char* name);
-};
+#include "ui/C_cluster_49F630.hpp"   // the 0x66EA48 screen manager
 
 #define APP ((T4EFD70App*)g_6645c4)
-#define SCREENS ((T4EFD70Screens*)ADDR(0x66ea48))
+#define SCREENS ((C_cluster_49F630*)ADDR(0x66ea48))
 
 // 0x4EB4B0 — the menu's constructor ("Main Menu"). It is written as the ctor of a
 // separate address-suffixed class over the real base screen (ctor 0x4B9B30,
@@ -236,27 +231,16 @@ public:
     int field_6c;                 // +0x6C
 };
 
-class T6251Sub1610 {
-public:
-    void M_423AC0();
-};
-
-class T6251Game {
-public:
-    void Set1C68_4329B0(int v);
-    char pad_00[0x1610];
-    T6251Sub1610* field_1610;     // +0x1610
-};
+#include "game/C_global_66451C.hpp"   // g_664520
+#include "game/C_cluster_423AC0.hpp"
 
 class T6251Reg {
 public:
     char* M_4BE010(int a1, char* name);
 };
 
-extern void* g_664520;
 extern void* g_66451c;
 #define APP6251 ((T6251App*)g_6645c4)
-#define GAME6251 ((T6251Game*)g_664520)
 #define REG6251 ((T6251Reg*)g_66451c)
 
 // Base screen (ctor 0x4B9B30, dtor 0x4B9B50).
@@ -517,7 +501,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     char line[0x600];
     int i;
 
-    GAME6251->field_1610->M_423AC0();
+    g_664520->field_1610->M_423AC0();
     for (i = 0; i < 9; i++)
     {
         field_80c[i] = 0;
@@ -807,7 +791,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     GetString_4A2140(0x241f, line, 0x600);
     M_4A4830(this, &field_8c8, line, 0x1b8, 0x120, 0x14a, 0xdc, 0xa, 0, 0, 1);
     M_4ED630(0);
-    GAME6251->Set1C68_4329B0(0);
+    g_664520->Set1C68_4329B0(0);
     M_4A4570(this, &field_8d0, 0x2544, 0x1cc, 0x78, 0x122, 0xc8, 0xb, 0, 0, 1);
     field_8d0->Vt_67(3, field_328, field_329, field_32a, field_32b, field_32c, field_32d);
     field_8d0->Vt_05(0);
@@ -941,14 +925,7 @@ void C_vt6251E4_4EB4B0::M_4ED360(int a1)
 #ifndef MATCHED_NATIVE
 #include <string.h>
 
-class T4EE340Sub {
-public:
-    void M_5214E0();
-    int M_5217F0(int id);
-    void M_521780(int id, int vol);
-    void M_521720(int id);
-    void M_521470(int id);
-};
+#include "sim/C_cluster_520CE0.hpp"
 class T4EE340Music {
 public:
     int M_4A2060();
@@ -1016,7 +993,7 @@ public:
     T4EE340Music* field_80;       // +0x80
     T4EE340Snd* field_84;         // +0x84
     char pad_88[0x90 - 0x88];
-    T4EE340Sub* field_90;         // +0x90
+    C_cluster_520CE0* field_90;         // +0x90
     char pad_94[0x1c90 - 0x94];
     int field_1c90;               // +0x1C90
 };
@@ -1098,7 +1075,7 @@ public:
 MATCH_FUNC(0x4EE340)
 int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
 {
-    T4EE340Sub* sub = APP340->field_90;
+    C_cluster_520CE0* sub = APP340->field_90;
     int musicVol = 0;
     int i;
 

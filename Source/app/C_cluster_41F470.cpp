@@ -1,4 +1,6 @@
-#include "C_cluster_41F470.hpp"
+// Basegame (C_vt61DF78, app/C_vt61DF78.hpp) window/session handlers
+// 0x41F470/0x41F540, all __stdcall thunks.
+#include "app/C_vt61DF78.hpp"
 
 extern void* (__stdcall *g_61C2B0)(void* a1);
 extern void (__stdcall *g_61C2C4)(void* a1, void* a2);
@@ -7,7 +9,7 @@ extern void (__stdcall *g_61C294)(void* a1, void* a2, int a3);
 extern void (__stdcall *g_61C2B4)(void* a1, void* a2);
 
 MATCH_FUNC(0x41F540)
-void C_cluster_41F470::M_41F540()
+void C_vt61DF78::M_41F540()
 {
     if (field_28) {
         void* got = g_61C2B0(field_28);
@@ -35,15 +37,11 @@ public:
     void Clear_45EA60();
     void M_45EF10(int* a1);
 };
-class S422420 {
-public:
-    void Mark_422420();
-};
 
 MATCH_FUNC(0x41F470)
-int C_cluster_41F470::M_41F470()
+int C_vt61DF78::M_41F470()
 {
-    if (field_2c == 0)
+    if (field_2C == 0)
     {
         M_41F540();
         g_61C298(field_28, 0);
@@ -68,7 +66,7 @@ int C_cluster_41F470::M_41F470()
         return 0;
     case 2:
         ((S45EA60*)field_68)->Clear_45EA60();
-        ((S422420*)this)->Mark_422420();
+        Mark_422420();
         break;
     case 3:
         g_61C298(field_28, 0);

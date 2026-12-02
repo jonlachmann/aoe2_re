@@ -1,0 +1,161 @@
+// C_vt622060 — panel_ez, the RGE "easy panel" screen base: vtable 0x622060,
+// 87 slots (ctor 0x4A2370 calls the panel-base ctor 0x4A00E0;
+// see C_vt622060_4A2370 in ui/C_vt621F6C.hpp). Derives from the panel base
+// C_vt621F6C (slots 0..60, fields to +0xF8, base methods 0x4A0xxx..0x4A22xx);
+// this class adds the panel_ez slots from 61, the fields from +0xF8 and the
+// 0x4A23E0..0x4A6570 methods. The game screens (C_TRIBE_Screen_Options and
+// the other 87/89/93-slot panel_ez vtables) derive from it.
+#pragma once
+
+#include "Function.hpp"
+#include "ui/C_vt621F6C.hpp"
+#include "ui/T51E7F0Entry.hpp"
+
+class T4A2F90Shape {
+public:
+    char pad_00[0x18];
+    int field_18;                 // +0x18 width
+    int field_1c;                 // +0x1C height
+    void M_460880(TField20Obj* area, int x, int y, int a4, int a5);
+};
+
+// Button object created by 0x4A3DE0: 0x2D4 bytes, ctor 0x4AF0E0.
+class T4A3DE0Button {
+public:
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x2d4 - 0xe0];
+    T4A3DE0Button();              // 0x4AF0E0
+    int M_4AF2E0(TField20Obj* area, int parent, int x, int y, int w, int h,
+                 int a7, int font, int a9, int id);
+    void M_4B0EA0(int sound);
+    void M_4AF3A0(int text, int c0, int c1, int c2, int a5, int a6);
+    void M_4AF510(int a1, int text2);
+    void M_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
+    void M_4AF800(int index, int a, int b);
+    void M_4AF830(int index, int a, int b);
+    void M_4AF490(int a1);        // used by 0x4A4010
+    void M_5AED50(int a1);        // used by 0x4A4010/0x4A4270
+    void M_4AF4D0(int index, int shape, int frame); // used by 0x4A4010/0x4A4270
+};
+
+// Text panel created by 0x4A4600 (0x1A8 bytes, ctor 0x4B9F70) and list panel
+// created by 0x4A5230 (0x1CC bytes, ctor 0x4B5950).
+class T4A4600Txt;
+class T4A5230Lst;
+
+
+class C_vt622060 : public C_vt621F6C {
+public:
+    virtual void slot_61();
+    virtual void slot_62();
+    virtual void slot_63();
+    virtual void slot_64(int w, int h);                       // +0x100 resize to (w, h)
+    virtual void slot_65();
+    virtual void slot_66(int a1, int a2, int a3, int a4, int a5, int a6,
+                         int a7, int a8, int a9, int a10, int a11);
+    virtual void slot_67();
+    virtual void slot_68();
+    virtual void slot_69();
+    virtual void slot_70();
+    virtual void slot_71(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                         int* a8, int a9, int a10, int a11, int c1, int c2);
+    virtual void slot_72();
+    virtual void slot_73();
+    virtual void slot_74(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                         int a8, int a9, int a10, int a11);
+
+    int field_F8;                 // +0xF8
+    int field_FC;                 // +0xFC
+    char name_100[0x103];         // +0x100 background picture name (0x4A33C0)
+    unsigned char field_203;      // +0x203 terminator
+    int field_204;                // +0x204 background picture id
+    T51E7F0Entry* field_208;      // +0x208 background picture (normal)
+    T51E7F0Entry* field_20C;      // +0x20C background picture (alternate)
+    char pad_210[0x214 - 0x210];
+    char name_214[0x104];         // +0x214 alternate picture name (0x4A38A0)
+    int field_318;                // +0x318 alternate picture id
+    int field_31C;                // +0x31C background mode: 0 at pos, 1 centred, 2 tiled
+    int field_320;                // +0x320 fill/bevel enable
+    int field_324;                // +0x324 bevel enable
+    unsigned char field_328[6];   // +0x328 bevel colours
+    char pad_32E[0x330 - 0x32E];
+    int field_330;                // +0x330 button colour pair 0
+    int field_334;                // +0x334
+    int field_338;                // +0x338 button colour pair 1
+    int field_33C;                // +0x33C
+    int field_340;                // +0x340 button colour pair 2
+    int field_344;                // +0x344
+    int field_348;                // +0x348 text colour pair
+    int field_34C;                // +0x34C
+    int field_350;                // +0x350 text style
+    char name_354[0x104];         // +0x354 button shape name (0x4A39F0)
+    int field_458;                // +0x458 button shape id
+    int field_45C;                // +0x45C button shape (0x4A4010/0x4A4270)
+    int field_460;                // +0x460 remap table for the background
+    char pad_464[0x468 - 0x464];
+    unsigned char field_468;      // +0x468 fill colour (normal)
+    unsigned char field_469;      // +0x469 fill colour (alternate)
+    char pad_46A[0x474 - 0x46A];
+    int field_474;                // +0x474 (0x4A3710)
+    int field_478;                // +0x478 edit colour pair (0x4A4CE0)
+    int field_47C;                // +0x47C
+    T4A2F90Shape* field_480;      // +0x480 background shape
+    // fields beyond +0x484 (to at least +0x7E0, 0x4A2AC0) are not named yet
+
+    // Setup/teardown and loaders (bodies in ui/C_vt621F6C.cpp and ui/free_ui.cpp).
+    int M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
+                 int a6, int a7, int a8, int a9, int a10);
+    void M_4A2AC0();
+    void M_4A2C70();
+    int M_4A3370(int a1, int a2, int a3, int a4, int a5);
+    void M_4A33C0(char* a1, int a2);
+    int M_4A3430(char* Str, int FileHandle);
+    int M_4A35A0(char* Str, int FileHandle);
+    void M_4A3710(int a1, int a2);
+    int M_4A3760(char* String1, int Delimiter);
+    int M_4A38A0(char* a1, int a2);
+    void SetInt_4A38F0(int v);
+    void SetInt_4A3900(int v);
+    void SetInt_4A3910(int v);
+    void Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
+                    unsigned char d, unsigned char e, unsigned char f);
+    void Set_4A3960(int a, int b);
+    void Set_4A3980(int a, int b);
+    void Set_4A39A0(int a, int b);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    void M_4A39F0(char* a1, int a2);
+    void Get_4A3CF0(int* a, int* b);
+    void M_4A6160(int a1, char* a2, int a3, int a4, int a5);
+    int M_4A6290(char a1, int a2, int a3);
+    int M_4A6360(class T4A6360Panel* a1, int a2, int a3, int a4);
+    int M_4A6570(int a1, int a2, int a3, int a4);
+    void M_4A4570(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                  int a8, int a9, int a10, int a11);
+    void M_4A3D40(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                  int a8, int a9, int a10, int a11);
+    void M_4A4830(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
+    void SetF8_4A3410(int a, int b);
+    void DrawBackground_4A2F90(int alt);
+    int CreateButton_4A3DE0(int parent, T4A3DE0Button** out, int text, int text2,
+                            int x, int y, int w, int h, int style, int font,
+                            int id);
+    int M_4A4010(int parent, T4A3DE0Button** out, int x, int y, int w, int h,
+                 int font, int id);
+    int M_4A4270(int parent, T4A3DE0Button** out, int x, int y, int w, int h,
+                 int font, int id);
+    int M_4A4600(int parent, T4A4600Txt** out, int text, int x, int y, int w,
+                 int h, int* fonts, int a9, int a10, int a11, int a12, int a13);
+    int M_4A5230(int parent, T4A5230Lst** out, int x, int y, int w, int h,
+                 int font);
+    void LoadButtonShape_4A3A50(char* name, int id);
+    int M_4A4CE0(int parent, class T4A4CE0Edit** out, int a3, int a4, int a5,
+                 int x, int y, int w, int h, int font, int a11, int a12,
+                 int a13);
+    int M_4A5480(int parent, class T4A5480Scroll** out,
+                 class T4A5480Owner* owner, int a4, int x, int y, int w,
+                 int h);
+    int M_4A5640(int parent, class T4A5640Scroll** out, int a3, int a4,
+                 int a5, int x, int y, int w, int h);
+};

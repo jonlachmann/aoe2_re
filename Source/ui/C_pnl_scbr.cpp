@@ -103,7 +103,7 @@ void S4B88A0::M_4B88A0()
 MATCH_FUNC(0x4B8CC0)
 int C_pnl_scbr::M_4B8CC0()
 {
-    int state = *(unsigned char*)((char*)this + 0x158);
+    int state = field_158;
     switch (state)
     {
     case 2:
@@ -115,7 +115,7 @@ int C_pnl_scbr::M_4B8CC0()
             if ((unsigned int)(t - field_15c) < (unsigned int)field_160)
                 break;
             field_15c = t;
-            switch (*(unsigned char*)((char*)this + 0x148) - 1)
+            switch (field_148 - 1)
             {
             case 0:
                 M_4B93B0(z, z);
@@ -124,21 +124,21 @@ int C_pnl_scbr::M_4B8CC0()
                 M_4B93B0(1, z);
                 return 0;
             case 3:
-                if (M_4A1D50(field_150, field_154, (char*)this + 0x198) == 0)
+                if (M_4A1D50(field_150, field_154, obj_198) == 0)
                 {
                     field_14c = z;
-                    *(unsigned char*)((char*)this + 0x158) = (unsigned char)z;
-                    slot_008(1);
+                    field_158 = (unsigned char)z;
+                    slot_08(1);
                 }
                 else
                     M_4B93B0(2, z);
                 return 0;
             case 4:
-                if (M_4A1D50(field_150, field_154, (char*)this + 0x1a8) == 0)
+                if (M_4A1D50(field_150, field_154, obj_1a8) == 0)
                 {
                     field_14c = z;
-                    *(unsigned char*)((char*)this + 0x158) = (unsigned char)z;
-                    slot_008(1);
+                    field_158 = (unsigned char)z;
+                    slot_08(1);
                 }
                 else
                     M_4B93B0(3, z);
@@ -152,7 +152,7 @@ int C_pnl_scbr::M_4B8CC0()
             if ((unsigned int)(t - field_15c) < (unsigned int)field_164)
                 break;
             int span = field_160;
-            *(unsigned char*)((char*)this + 0x158) = 2;
+            field_158 = 2;
             field_15c = t - span;
         }
         break;

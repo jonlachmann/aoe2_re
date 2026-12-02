@@ -8,23 +8,20 @@ extern unsigned char g_73e355;
 extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
-class T4B83D0Obj214 {
-public:
-    char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
-};
+#include "ui/T51E7F0Entry.hpp"
 
 MATCH_FUNC(0x4B0BA0)
 int C_pnl_inp::M_4B0BA0(int x, int y)
 {
-    if (!slot_051(x, y))
+    if (!slot_51(x, y))
         return 0;
     if (field_19c == 0)
     {
         short idx = field_202;
-        T4B83D0Obj214* p = *(T4B83D0Obj214**)((char*)this + idx * 4 + 0x158);
+        T51E7F0Entry* p = *(T51E7F0Entry**)((char*)this + idx * 4 + 0x158);
         if (p)
         {
-            return p->Hit_51EC30(x - field_194 - field_c, y - field_198 - field_10,
+            return p->Hit_51EC30(x - field_194 - field_0c, y - field_198 - field_10,
                                  *(short*)((char*)this + idx * 2 + 0x17c),
                                  0, 0, 1) != 0;
         }
@@ -173,7 +170,7 @@ int S4BD6A0::M_4BD6A0(int a1)
 MATCH_FUNC(0x4BBCE0)
 void C_pnl_inp::M_4BBCE0(int a1)
 {
-    this->Hook_4A07A0(a1);
+    this->M_4A07A0(a1);
     if (field_14c != 0 && field_148 != 0) {
         T4BBCE0Sub* sub = field_148;
         if (field_6c != 0)
@@ -220,9 +217,9 @@ MATCH_FUNC(0x4BCE20)
 int C_pnl_inp::M_4BCE20(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
-    T4BCE20Sub* s = field_40;
+    C_vt621F6C* s = field_40;
     if (s)
-        s->Vat_C4(this, 1, 0, 0);
+        s->slot_49(this, 1, 0, 0);
     return 0;
 }
 
@@ -320,12 +317,7 @@ struct T4BAFB0Player {
     char pad_78[0x102c - 0x78];
     T4BAFB0Techs* techs_102c;
 };
-struct T4BAFB0App {
-    char pad_00[0x41c];
-    T4BAFB0Master* world_41c;
-    T4BAFB0Player* M_41F840();
-};
-extern T4BAFB0App* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern "C" int __cdecl Mbscmp_5FF828(const char* a, const char* b);
 extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
 extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
@@ -365,15 +357,15 @@ int C_pnl_inp::M_4BAFB0(char* src, char* dst, int id, int mode)
     stone = 0;
     gold = 0;
     T4BAFB0Obj* o = 0;
-    T4BAFB0Player* player = g_6645c4->M_41F840();
+    T4BAFB0Player* player = (T4BAFB0Player*)g_6645c4->M_41F840();
     if (player == 0)
     {
         if (mode == 1)
         {
-            if (g_6645c4->world_41c != 0 && g_6645c4->world_41c->techs_1f4 != 0 &&
-                id >= 0 && id < g_6645c4->world_41c->techs_1f4->count_04)
+            if (g_6645c4->field_41c != 0 && ((T4BAFB0Master*)g_6645c4->field_41c)->techs_1f4 != 0 &&
+                id >= 0 && id < ((T4BAFB0Master*)g_6645c4->field_41c)->techs_1f4->count_04)
             {
-                g_6645c4->world_41c->techs_1f4->M_58FFB4(id, &type[0], &amount[0],
+                ((T4BAFB0Master*)g_6645c4->field_41c)->techs_1f4->M_58FFB4(id, &type[0], &amount[0],
                     &type[1], &amount[1], &type[2], &amount[2]);
                 for (i = 0; i < 3; i++)
                 {
@@ -388,9 +380,9 @@ int C_pnl_inp::M_4BAFB0(char* src, char* dst, int id, int mode)
             }
             goto parse;
         }
-        if (g_6645c4->world_41c != 0)
+        if (g_6645c4->field_41c != 0)
         {
-            T4BAFB0ObjList* l = *g_6645c4->world_41c->lists_54;
+            T4BAFB0ObjList* l = *((T4BAFB0Master*)g_6645c4->field_41c)->lists_54;
             if (id >= 0 && id < l->count_18)
                 o = l->objs_1c[id];
             else
@@ -709,7 +701,7 @@ void C_pnl_inp::M_4BD5F0()
     }
     field_fc = 0;
     Hook_4BBD30(1);
-    slot_008(1);
+    slot_08(1);
 }
 
 // 0x4BBC20 — store the first argument at +0x188, the six byte arguments at
@@ -775,20 +767,19 @@ void C_pnl_inp::M_4B3160(char* a2)
         g_61C318((int)field_f8, field_100);
         field_150 = 0;
     }
-    slot_008(1);
+    slot_08(1);
 }
 
 #pragma function(memset)
 
 // Callee owners reached from the +0x40 subobject (duplicated as minimal class
 // declarations so the mangled symbols resolve to the matched bodies).
-class C_cluster_47DA00 { public: int Get_47DA00(); };
+#include "ui/C_cluster_47DA00.hpp"
 // 0x49F620 is a linker-folded "return [this+0x10]" body: here it reads the
 // parent panel's +0x10 (y) word, not the 0x66EA48 panel system that owns the
 // name (C_cluster_49F630::Get_49F620). Local view; host/matched_pe_aliases.cpp
 // forwards it to the matched body.
 class TPnlInpParent49F620 { public: int Get_49F620(); };
-#include "ui/C_TRIBE_Screen_Options.hpp"
 
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern int (__stdcall *g_61C098)(void* a1);
@@ -810,7 +801,7 @@ struct R4BA410 { int l, t, r, b; };
 MATCH_FUNC(0x4BA410)
 void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
 {
-    ((C_TRIBE_Screen_Options*)this)->M_4A0630(a1, a2, a3, a4);
+    M_4A0630(a1, a2, a3, a4);
     *(int*)((char*)this + 0x17c) = *(int*)((char*)this + 0x14);
     if (field_14c != 0 && field_148 != 0)
     {
@@ -853,19 +844,6 @@ void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
     }
 }
 
-// Minimal +0x40 view whose slot +0x20 takes one argument (the release mode).
-class TField40Slot8 {
-public:
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void slot_008(int a1);
-};
 
 class C_cluster_4BAE20 {
 public:
@@ -889,7 +867,7 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
     char buf[0x100];
     *(int*)((char*)this + 0xe4) = *(int*)((char*)this + 0xe4) + 1;
     if (field_40 != 0)
-        ((TField40Slot8*)field_40)->slot_008(1);
+        field_40->slot_08(1);
     Vat_120();
     if (a1 == 0)
     {
@@ -1010,11 +988,6 @@ out:
 // in ebx; ours: s=ebp p=esi i=edi prev=ebx) and a different slot order for the
 // spilled locals. Declaration order, scoping, for/while, text copies, nested
 // early-out and brk/i splitting do not move it.
-class TDrawAreaHooks {
-public:
-    int GetDC_45FE50(int unused);
-    void ReleaseDC_45FEA0(int unused);
-};
 struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
     int l[11];
     unsigned char ch[4];
@@ -1068,7 +1041,7 @@ int C_pnl_inp::Hook_4BA810(void* a1, void* a2, int a3)
     }
     int width = (I32(0x14c) ? I32(0x17c) - I32(0x180) : I32(0x14)) - 10;
     char ownDC = 0;
-    int hdc = ((TDrawAreaHooks*)I32(0x20))->GetDC_45FE50(0x6537e0);
+    int hdc = ((TField20Obj*)I32(0x20))->GetDC_45FE50(0x6537e0);
     if (hdc == 0)
     {
         hdc = (int)g_61C2B0(0);
@@ -1267,7 +1240,7 @@ copy:
     if (ownDC)
         g_61C2B4(0, (void*)hdc);
     else
-        ((TDrawAreaHooks*)I32(0x20))->ReleaseDC_45FEA0(0x6537e0);
+        ((TField20Obj*)I32(0x20))->ReleaseDC_45FEA0(0x6537e0);
     g_73F35C = g_61C3C8() - t0;
     return 1;
 }
@@ -1655,7 +1628,7 @@ int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
     }
     field_fc++;
     Hook_4BBD30(1);
-    slot_008(1);
+    slot_08(1);
     return 1;
 }
 

@@ -1,7 +1,7 @@
 #include "C_TribePopUpHelp.hpp"
 #include "matched_mem.h"
 
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int (__stdcall *g_61C2A0)(int a1);
 
 MATCH_FUNC(0x407C20)

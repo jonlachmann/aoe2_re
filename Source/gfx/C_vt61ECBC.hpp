@@ -5,11 +5,6 @@
 
 #include "Function.hpp"
 
-class G447C {
-public:
-    void Method_49F960(void* p);
-};
-
 class C_vt61ECBC {
 public:
     static void __cdecl M_447C00();

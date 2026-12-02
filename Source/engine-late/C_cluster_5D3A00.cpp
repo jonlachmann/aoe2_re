@@ -58,12 +58,11 @@ public:
     int Enabled_48A860();
     void Set_48B420(int a);
 };
-#include "engine-late/V5D_App.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "engine-late/V5D_Pick.hpp"
 #include "engine-late/V5D_Hit.hpp"
 
 extern V5D_Timer* g_66db7c;
-extern V5D_App* g_6645c4;
 extern int* g_77227c[];
 extern int g_77220c;
 extern int g_772210;
@@ -318,10 +317,10 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     if (this->b16c == 2)
         this->f34c->Add_5DC8F0(4, 0x14, this->fc8 - dx, this->fcc - dy, this->f170 - dx,
                                this->f174 - dy, 0, 0, 0, 0, 0x28, 0xff, 0);
-    int st = g_6645c4->f1dc;
+    int st = g_6645c4->field_1DC;
     if (st == 1 || (st > 6 && st <= 8))
         Hook_110();
-    if (g_6645c4->f1dc == 0x15)
+    if (g_6645c4->field_1DC == 0x15)
         Hook_10C();
 
     int redraw = 0;
@@ -415,7 +414,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     int hit_id = 0;
     int pick_a = 0;
     int pick_b = 0;
-    if (g_6645c4->f1d8 == 4 && this->f78 && g_66db7c->Enabled_48A860()) {
+    if (g_6645c4->field_1D8 == 4 && this->f78 && g_66db7c->Enabled_48A860()) {
         unsigned long t0 = timeGetTime();
         if (Mouse_5D95E0(pt, -dx, -dy)) {
             int tile_id = Tile_5D9680(pt[0], pt[1], &tx, &ty);
@@ -445,7 +444,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 }
             }
         picked:
-            g_6645c4->Stat_41C800(0x11, timeGetTime() - t1);
+            g_6645c4->Add_41C800(0x11, timeGetTime() - t1);
             if (!found)
                 found = Find_5DA140(this->f34c, pt[0], pt[1], 10, 0x28, &hit_id);
             this->f10c->Pick_B0(found, hit_id, tile_id, tx, ty, &pick_a, &pick_b);

@@ -3,17 +3,8 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "ui/S498DC0.hpp"
-#include "ui/T4ECF80G.hpp"
-extern T4ECF80G* g_6645c4;
-#include "ui/T6645Ef.hpp"
-class C_cluster_520CE0 {
-public:
-    int M_5217F0(int a1);
-    void M_5215F0(int a1);
-    int M_521720(int a1);
-    int M_521780(int a1, int a2);
-    int M_521470(int a1);
-};
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_cluster_520CE0.hpp"
 
 // 0x498E00 — state-byte dispatcher on the 0x4988E0/0x498AD0 object. Clamp a1
 // to [-10000, 0]; publish it at +0x254 when a2 is nonzero; return when +0x114
@@ -35,7 +26,7 @@ void S498DC0::M_498E00(int a1, int a2)
         field_254 = a1;
     if (field_114 == 0)
         return;
-    C_cluster_520CE0* obj = (C_cluster_520CE0*)((T6645Ef*)g_6645c4)->field_90;
+    C_cluster_520CE0* obj = g_6645c4->field_90;
     switch ((unsigned char)field_104)
     {
     case 1:

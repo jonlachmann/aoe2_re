@@ -89,7 +89,7 @@ struct TDrawNode5DC {
 
 class TDrawList5DC : public C_cluster_522D20 {
 public:
-    char pad_38[4];
+    // +0x38 is the base's field_38
     int clip_l;                   // +0x3c
     int clip_r;                   // +0x40
     int clip_t;                   // +0x44

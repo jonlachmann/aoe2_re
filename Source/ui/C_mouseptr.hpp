@@ -28,34 +28,7 @@ struct TMPSurfVtbl {
 };
 struct TMPSurf { TMPSurfVtbl* lpVtbl; };
 
-// One 0x20-byte shape frame row of the 0x51E7F0 entry's +0x10 table.
-struct TShapeRow {
-    int field_00;
-    int field_04;
-    int field_08;
-    int field_0c;
-    int width_10;                 // +0x10
-    int height_14;                // +0x14
-    int hotspot_x_18;             // +0x18
-    int hotspot_y_1c;             // +0x1C
-};
-
-// The 0x1C-byte SLP shape entry built by 0x51E7F0 (dtor 0x51EAE0).
-class T51E7F0Entry {
-public:
-    int field_0;
-    int field_4;
-    void* field_8;
-    void* field_c;
-    TShapeRow* rows_10;           // +0x10
-    unsigned char valid_14;       // +0x14
-    char pad_15[0x18 - 0x15];
-    int count_18;                 // +0x18 frame count
-    T51E7F0Entry(char* a1, int a2);
-    ~T51E7F0Entry();
-    int Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
-    int Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);  // mirrored variant
-};
+#include "ui/T51E7F0Entry.hpp"  // the .shp/.slp shape object (TShapeRow, T51E7F0Entry)
 
 // The +0x04 owner passed to Setup 0x48A6F0: first word is the draw system
 // (its +0x3C byte gates the cursor, +0x1C/+0x10 are copied), +0x3C a word.

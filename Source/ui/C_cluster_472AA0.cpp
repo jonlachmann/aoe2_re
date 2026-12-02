@@ -19,7 +19,7 @@ C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
 // and release the file through 4BE860. Returns 0 on any failure, 1 on success.
 // The success block sits inside `if (handle > -1)` so it is laid out before
 // the shared failure epilogue.
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern char __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern void __cdecl sub_499C40(void** a1, char* a2);
 extern int __cdecl sub_4BE760(int a1, int a2);
@@ -28,13 +28,7 @@ class C_vt61C62C {
 public:
     int M_409A10();
 };
-class T464FD0 {
-public:
-    int index_0;              // +0x00
-    char pad_04[0x08 - 0x04];
-    char** items_8;           // +0x08
-    int M_464FF0();
-};
+#include "gfx/T464FD0.hpp"
 class T472C10 {
 public:
     char Other_472C10(int a1);

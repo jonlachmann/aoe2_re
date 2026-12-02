@@ -11,7 +11,7 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern "C" void __cdecl sub_5F90B0(void* p);
 extern float g_6611fc;
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 class TMasterActList {
 public:

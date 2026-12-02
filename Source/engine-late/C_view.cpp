@@ -14,7 +14,7 @@ extern int g_74079c;
 extern int g_77222c;
 extern int g_772228;
 extern ViewMousePtr* g_66db7c;
-extern ViewGame* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x5D46C0 — view::draw: redraw the map view. With nothing cached (+0x108 == 0)
 // just clears the panel. Otherwise re-centres (0x5D4DC0) and, when the cached
@@ -248,7 +248,7 @@ void C_view::Draw_5D46C0()
         g_66db7c->Sub_48B5B0();
     if (this->f2ec != 0)
         this->Sub_5D45E0(0);
-    switch (g_6645c4->f1dc) {
+    switch (g_6645c4->field_1DC) {
     case 9:
     case 10:
     case 19:

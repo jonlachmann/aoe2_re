@@ -156,8 +156,8 @@ void C_vt622744::M_4B2810(int v)
     {
         ((C_pnl_lst*)field_100)->M_4BCEB0((short)v);
         if (field_f8 != 0)
-            ((C_pnl_lst*)field_f8)->slot_063(
-                (int)((C_pnl_lst*)field_100)->slot_071(v), 0);
+            ((C_pnl_lst*)field_f8)->slot_63(
+                (int)((C_pnl_lst*)field_100)->slot_71(v), 0);
     }
 }
 
@@ -209,7 +209,7 @@ void C_pnl_lst::M_4BCEB0(short v)
 MATCH_FUNC(0x4BAE20)
 void C_pnl_lst::M_4BAE20(int* a1, short a2)
 {
-    slot_072();
+    slot_72();
     if (a2 == 0)
     {
         if (field_150 != 0)
@@ -293,8 +293,8 @@ void C_pnl_lst::M_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned ch
         field_160 = 0;
         break;
     }
-    slot_003(field_c, field_10, field_14, field_18);
-    slot_008(1);
+    slot_03(field_0c, field_10, field_14, field_18);
+    slot_08(1);
 }
 
 // 0x4B5AB0 — tick gate: run the 0x4A1160 update, return 0 when both +0x1B4/
@@ -305,7 +305,7 @@ void C_pnl_lst::M_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned ch
 MATCH_FUNC(0x4B5AB0)
 int C_pnl_lst::M_4B5AB0()
 {
-    Hook_4A1160();
+    M_4A1160();
     if (field_1b4 == 0 && field_1b8 == 0)
         return 0;
     unsigned int now = (unsigned int)g_61C3C8();
@@ -346,7 +346,7 @@ void C_pnl_lst::M_4B5690()
     if (old100 >= lim)
         field_100 = lim - 1;
     M_4BBF20(1, old100, 1);
-    slot_008(1);
+    slot_08(1);
 }
 
 // 0x4BA390 — fill a four-int temporary with the seventh argument (a loop:
@@ -401,7 +401,7 @@ void C_pnl_lst::M_4BBF20(int a1, short a2, int a3)
         break;
     }
     Other_4BBD30(a3);
-    slot_008(1);
+    slot_08(1);
 }
 
 // 0x4BBBD0 — store the +0x16C value, derive the +0x188 bevel flag, store the
@@ -415,7 +415,7 @@ void C_pnl_lst::M_4BBBD0(int a1, unsigned char a2)
     else
         field_188 = 0;
     field_170 = a2;
-    slot_008(1);
+    slot_08(1);
 }
 
 // 0x4BA190 — the sixteen-argument sibling of 0x4BA250: same 0x4A0460 seed and
@@ -434,7 +434,7 @@ int C_pnl_lst::M_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
     field_150 = (short)a15;
     if (a13 != 0)
         field_188 = 1;
-    slot_063(a16, 0);
+    slot_63(a16, 0);
     M_4BB990(a7, a8, a9);
     M_4BB9E0(0, 0);
     M_4BBAE0(a10, -1);
@@ -457,7 +457,7 @@ int C_pnl_lst::Hook_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
     field_150 = (short)a15;
     if (a13 != 0)
         field_188 = 1;
-    slot_061(a16, a17);
+    slot_61(a16, a17);
     M_4BB990(a7, a8, a9);
     M_4BB9E0(3, 1);
     M_4BBAE0(a10, -1);
@@ -468,20 +468,7 @@ int C_pnl_lst::Hook_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
 // accessor (matched 0x51EB90) fills four outputs from the +0x10 entry array at
 // index 0, and the destructor (matched 0x51EAE0) releases the +0x0C/+0x08
 // buffers.
-class T51E7F0Entry {
-public:
-    int field_0;                  // +0x00 release mode
-    int field_4;                  // +0x04 transfer argument
-    void* field_8;                // +0x08 owned buffer
-    void* field_c;                // +0x0C conditional buffer
-    void* field_10;               // +0x10 entry array
-    unsigned char field_14;       // +0x14 valid flag
-    char pad_15[0x18 - 0x15];
-    int field_18;                 // +0x18 count
-    T51E7F0Entry(char* a1, int a2);
-    bool M_51EB90(int* a1, int* a2, int* a3, int* a4, int index);
-    void M_51EAE0();
-};
+#include "ui/T51E7F0Entry.hpp"
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -489,7 +476,6 @@ class C_cluster_4B8B20 {
 public:
     void M_4B8C10(int a1, int a2);
 };
-#include "ui/C_TRIBE_Screen_Options.hpp"
 class T4BBDSlot {
 public:
     virtual void Vt_00();
@@ -601,7 +587,7 @@ int C_pnl_lst::Other_4BBD30(int v)
             {
                 if (!I32(0x184))
                 {
-                    ((C_TRIBE_Screen_Options*)this)->M_4A0630(I32(0xc), I32(0x10), I32(0x17c) - I32(0x180), I32(0x18));
+                    M_4A0630(I32(0xc), I32(0x10), I32(0x17c) - I32(0x180), I32(0x18));
                     I32(0x184) = 1;
                     if (I32(0x6c))
                         ((T4BBDSlot*)I32(0x148))->Vt_05(1);
@@ -609,7 +595,7 @@ int C_pnl_lst::Other_4BBD30(int v)
             }
             else if (I32(0x184))
             {
-                ((C_TRIBE_Screen_Options*)this)->M_4A0630(I32(0xc), I32(0x10), I32(0x17c), I32(0x18));
+                M_4A0630(I32(0xc), I32(0x10), I32(0x17c), I32(0x18));
                 I32(0x184) = 0;
                 if (I32(0x6c))
                     ((T4BBDSlot*)I32(0x148))->Vt_05(0);
@@ -634,7 +620,7 @@ int C_pnl_lst::M_4B5BA0(int a2, int a3, int a4, int a5)
 {
     if (field_1a8 == 0)
         return 0;
-    int result = slot_051(a2, a3);
+    int result = slot_51(a2, a3);
     if (result == 0)
         return result;
     __int16 v7 = M_4B5DD0(a2, a3);
@@ -650,7 +636,7 @@ int C_pnl_lst::M_4B5BA0(int a2, int a3, int a4, int a5)
 MATCH_FUNC(0x4B5C10)
 int C_pnl_lst::M_4B5C10(int a2, int a3, int a4, int a5)
 {
-    M_4A1C70();
+    CaptureMouse_4A1C70();
     M_4B5E30(a2, a3);
     return 1;
 }
@@ -694,7 +680,7 @@ __int16 C_pnl_lst::M_4B5DD0(int a2, int a3)
         v4 = *(int*)((char*)this + 0x158) + 2 * v3 - 1;
     int v5 = *(short*)((char*)this + 0x100)
         + (a3 - *(int*)((char*)this + 0x198) - *(int*)((char*)this + 0x10) - v3) / v4;
-    if (*(unsigned char*)slot_071(v5) == 0)
+    if (*(unsigned char*)slot_71(v5) == 0)
         return -1;
     return (__int16)v5;
 }
@@ -802,7 +788,7 @@ __int16 C_pnl_lst::Hook_4B60B0(int a1, short a2, int a3)
         field_104 = field_102;
         break;
     }
-    slot_008(1);
+    slot_08(1);
     short cur = field_104;
     if (cur != old && Owner40() && cur > -1 && cur < field_fc)
         return Owner40()->Vt_49(this, 1, cur, 0);

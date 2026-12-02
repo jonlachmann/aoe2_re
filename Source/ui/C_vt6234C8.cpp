@@ -2,7 +2,7 @@
 #include "matched_mem.h"
 
 struct T6234C8G { char pad[0x424]; short field_424; };
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x4BDE70 — switch on the +0x81C mode: case 1 reads the short at +0x424 of
 // the object stored in the 0x6645C4 global, otherwise return -1. (A switch,

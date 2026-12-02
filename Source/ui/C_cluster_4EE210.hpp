@@ -5,13 +5,8 @@
 
 #include "Function.hpp"
 
-// The +0x90 subobject, with the three thiscall methods 0x4EE210 uses.
-class T4EE210Obj {
-public:
-    int M_521090(int a1, int a2, int a3, int a4);
-    void M_521780(int a1, int a2);
-    void M_5215F0(int a1);
-};
+// The +0x90 subobject is the sound manager.
+#include "sim/C_cluster_520CE0.hpp"
 
 // Global 0x6645C4 layout used here: id fields at +0x08/+0x0C, the +0x84
 // gate object and the +0x90 subobject.

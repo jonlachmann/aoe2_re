@@ -1,6 +1,6 @@
 #include "C_vt621F6C.hpp"
 #include "matched_mem.h"
-#include "C_vt621F64.hpp"
+#include "C_cluster_49F630.hpp"
 #include "C_cluster_4A3BB0.hpp"
 
 // 0x4A0270 — default constructor of the 0x621F6C base object. Zero every
@@ -140,7 +140,7 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 // Minimal owners of the callees reached at the end of the ctor. Both bodies are
 // already matched elsewhere (0x4A2070, 0x49F650); only the mangled symbols are
 // needed here so the relocatable calls resolve.
-#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "ui/C_vt622060.hpp"
 #include "C_cluster_49F630.hpp"
 
 // 0x4A00E0 — one-argument constructor of the 0x621F6C base object. Same
@@ -212,7 +212,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     field_94 = 0;
     field_98 = 0;
     field_9c = 0;
-    ((C_TRIBE_Screen_Options*)this)->M_4A2070(a1);
+    ((C_vt621F6C*)this)->M_4A2070(a1);
     field_e8 = -1;
     field_ec = -1;
     field_f7 = 0;
@@ -220,57 +220,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
         ((C_cluster_49F630*)0x66ea48)->M_49F650((T49F650Key*)this, 0, 0);
 }
 
-// Minimal owner of the 0x4A2AC0 setup method (the full 0x622060 class is still
-// lifted); only the mangled symbol is needed so the relocatable call matches.
-class T4A6360Panel;
-class C_vt622060 {
-public:
-    void M_4A2AC0();
-    void M_4A2C70();
-    int M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
-                 int a6, int a7, int a8, int a9, int a10);
-    int M_4A3430(char* Str, int FileHandle);
-    int M_4A35A0(char* Str, int FileHandle);
-    int M_4A3760(char* String1, int Delimiter);
-    int M_4A3370(int a1, int a2, int a3, int a4, int a5);
-    int M_4A6290(char a1, int a2, int a3);
-    int M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4);
-    int M_4A6570(int a1, int a2, int a3, int a4);
-    int M_4A16C0(int a1, int a2, int a3, int a4, int a5);
-    void M_4A6160(int a1, char* a2, int a3, int a4, int a5);
-    int M_4A1BE0(T4A6360Panel* a1, int a2, int a3, int a4);
-    int M_4A1830(int a1, int a2, int a3, int a4);
-};
-
-// The 0x51E7F0 0x1C-byte entry object reached by the allocation path. Only the
-// layout and the ctor/dtor symbols are needed here; the original ctor and the
-// matched destructor 0x51EAE0 live in their own TUs.
-class T4B83D0Obj214 {
-public:
-    int field_00;
-    int field_04;
-    void* field_08;
-    void* field_0c;
-    char pad_10[0x18 - 0x10];
-    int field_18;
-    void M_51EAE0();
-};
-
-class T51E7F0Entry {
-public:
-    int field_0;
-    int field_4;
-    void* field_8;
-    void* field_c;
-    void* field_10;
-    unsigned char field_14;
-    char pad_15[0x18 - 0x15];
-    int field_18;
-    T51E7F0Entry(char* a1, int a2);
-    ~T51E7F0Entry();
-};
 #include "ui/T45F5C0Entry.hpp"
-#include "ui/T49FB60.hpp"
 
 extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
 extern int __cdecl sub_5FF460(char* a1, char* a2);
@@ -316,77 +266,6 @@ C_vt622060_4A2C00::~C_vt622060_4A2C00()
     }
 }
 
-// Owners of the callees reached by 0x4A23E0. The bodies live in other TUs
-// (free_ui.cpp, C_TRIBE_Screen_Options.cpp); only the symbols are needed.
-class S4A33C0 {
-public:
-    void M_4A33C0(char* a1, int a2);
-};
-class S4ASetBulk {
-public:
-    void SetInt_4A38F0(int v);
-    void SetInt_4A3900(int v);
-    void SetInt_4A3910(int v);
-    void SetInt_4A39E0(int v);
-    int M_4A38A0(char* a1, int a2);
-};
-class S4A3710 {
-public:
-    void M_4A3710(int a1, int a2);
-};
-class S4A3920 {
-public:
-    void Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
-                    unsigned char d, unsigned char e, unsigned char f);
-};
-class S4A3960 {
-public:
-    void Set_4A3960(int a, int b);
-    void Set_4A3980(int a, int b);
-    void Set_4A39A0(int a, int b);
-    void Set_4A39C0(int a, int b);
-};
-class S4A39F0 {
-public:
-    void M_4A39F0(char* a1, int a2);
-};
-class S4A3A50 {
-public:
-    int M_4A3A50(char* a1, int a2);
-};
-// The virtual slots 0x4A23E0 calls on itself: +0x18 (13 args) and +0x100.
-class T4A23E0Vt {
-public:
-    virtual void slot_000();
-    virtual void slot_004();
-    virtual void slot_008();
-    virtual void slot_00c();
-    virtual void slot_010();
-    virtual void slot_014();
-    virtual void slot_018(int a1, int a2, int a3, int a4, int a5, int a6,
-                          int a7, int a8, int a9, int a10, int a11, int a12,
-                          int a13);
-    virtual void slot_01c(); virtual void slot_020(); virtual void slot_024();
-    virtual void slot_028(); virtual void slot_02c(); virtual void slot_030();
-    virtual void slot_034(); virtual void slot_038(); virtual void slot_03c();
-    virtual void slot_040(); virtual void slot_044(); virtual void slot_048();
-    virtual void slot_04c(); virtual void slot_050(); virtual void slot_054();
-    virtual void slot_058(); virtual void slot_05c(); virtual void slot_060();
-    virtual void slot_064(); virtual void slot_068(); virtual void slot_06c();
-    virtual void slot_070(); virtual void slot_074(); virtual void slot_078();
-    virtual void slot_07c(); virtual void slot_080(); virtual void slot_084();
-    virtual void slot_088(); virtual void slot_08c(); virtual void slot_090();
-    virtual void slot_094(); virtual void slot_098(); virtual void slot_09c();
-    virtual void slot_0a0(); virtual void slot_0a4(); virtual void slot_0a8();
-    virtual void slot_0ac(); virtual void slot_0b0(); virtual void slot_0b4();
-    virtual void slot_0b8(); virtual void slot_0bc(); virtual void slot_0c0();
-    virtual void slot_0c4(); virtual void slot_0c8(); virtual void slot_0cc();
-    virtual void slot_0d0(); virtual void slot_0d4(); virtual void slot_0d8();
-    virtual void slot_0dc(); virtual void slot_0e0(); virtual void slot_0e4();
-    virtual void slot_0e8(); virtual void slot_0ec(); virtual void slot_0f0();
-    virtual void slot_0f4(); virtual void slot_0f8(); virtual void slot_0fc();
-    virtual void slot_100(int w, int h);
-};
 // The parent panel: only its +0x18/+0x1C extent is read.
 struct T4A23E0Parent {
     char pad_00[0x18];
@@ -434,7 +313,7 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
 
     *(int*)((char*)this + 0x484) = a10;
     mustFree = -1;
-    ((S4A33C0*)this)->M_4A33C0(a3, a4);
+    M_4A33C0(a3, a4);
     if (a5 != 0)
     {
         a6 = 0;
@@ -457,12 +336,12 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         if (a7 == -1)
             a7 = parent->height / 2 - a9 / 2;
     }
-    if (((C_TRIBE_Screen_Options*)this)->M_4A0460(a1, a2, a6, a7, a8, a9,
+    if (M_4A0460(a1, a2, a6, a7, a8, a9,
                                                   0) == 0)
         return 0;
-    ((T4A23E0Vt*)this)->slot_100(a8, a9);
+    slot_64(a8, a9);
     if (a5 != 0)
-        ((T4A23E0Vt*)this)->slot_018(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        slot_06(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
     buf = 0;
     if (*(int*)((char*)this + 0x204) == -1)
@@ -523,8 +402,8 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
             label, &c5r, &c5g, &c5b,
             label, &c6r, &c6g, &c6b) != -1)
     {
-        ((S4ASetBulk*)this)->SetInt_4A38F0(1);
-        ((S4ASetBulk*)this)->SetInt_4A3900(0);
+        SetInt_4A38F0(1);
+        SetInt_4A3900(0);
         if (*(int*)(*(int*)((char*)this + 0x20) + 0x18) >= 0x400 &&
             sub_5FF460(bg2Pic, "none") != 0)
         {
@@ -546,21 +425,21 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         }
         ((C_cluster_4A3BB0*)this)->M_4A3BB0(shadeId);
         M_4A3760(palName, palId);
-        ((S4ASetBulk*)this)->M_4A38A0(cursorName, cursorId);
-        ((S4ASetBulk*)this)->SetInt_4A3910(scalar1);
-        ((S4A3710*)this)->M_4A3710(scalar2, scalar2);
-        ((S4A3920*)this)->Set_4A3920(b1, b2, b3, b4, b5, b6);
-        ((S4A3960*)this)->Set_4A3960(RGB_4A23E0(c1r, c1g, c1b),
+        M_4A38A0(cursorName, cursorId);
+        SetInt_4A3910(scalar1);
+        M_4A3710(scalar2, scalar2);
+        Set_4A3920(b1, b2, b3, b4, b5, b6);
+        Set_4A3960(RGB_4A23E0(c1r, c1g, c1b),
                                      RGB_4A23E0(c2r, c2g, c2b));
-        ((S4A3960*)this)->Set_4A3980(RGB_4A23E0(c3r, c3g, c3b),
+        Set_4A3980(RGB_4A23E0(c3r, c3g, c3b),
                                      RGB_4A23E0(c4r, c4g, c4b));
-        ((S4A3960*)this)->Set_4A39A0(RGB_4A23E0(c5r, c5g, c5b),
+        Set_4A39A0(RGB_4A23E0(c5r, c5g, c5b),
                                      RGB_4A23E0(c6r, c6g, c6b));
-        ((S4A3960*)this)->Set_4A39C0(RGB_4A23E0(c1r, c1g, c1b),
+        Set_4A39C0(RGB_4A23E0(c1r, c1g, c1b),
                                      RGB_4A23E0(c2r, c2g, c2b));
-        ((S4ASetBulk*)this)->SetInt_4A39E0(2);
-        ((S4A3A50*)this)->M_4A3A50(strName, strId);
-        ((S4A39F0*)this)->M_4A39F0(str2Name, str2Id);
+        SetInt_4A39E0(2);
+        LoadButtonShape_4A3A50(strName, strId);
+        M_4A39F0(str2Name, str2Id);
     }
     if (mustFree == 1)
         sub_5F90B0(buf);
@@ -630,7 +509,7 @@ int C_vt622060::M_4A3370(int a1, int a2, int a3, int a4, int a5)
 {
     if (M_4A6290((char)a1, a2, a3))
         return 1;
-    return M_4A16C0(a1, a2, a3, a4, a5);
+    return MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
 
 // 0x4A3430 — load the object's +0x208 entry. Release any old entry (0x51EAE0
@@ -666,7 +545,7 @@ int C_vt622060::M_4A3430(char* Str, int FileHandle)
             new T51E7F0Entry((char*)ADDR(0x662be0), FileHandle);
     }
     if (*(T51E7F0Entry**)((char*)this + 0x208) != 0 &&
-        (*(T51E7F0Entry**)((char*)this + 0x208))->field_14 == 0)
+        (*(T51E7F0Entry**)((char*)this + 0x208))->valid_14 == 0)
     {
         delete *(T51E7F0Entry**)((char*)this + 0x208);
         *(void**)((char*)this + 0x208) = 0;
@@ -702,7 +581,7 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
             new T51E7F0Entry((char*)ADDR(0x662be0), FileHandle);
     }
     if (*(T51E7F0Entry**)((char*)this + 0x20c) != 0 &&
-        (*(T51E7F0Entry**)((char*)this + 0x20c))->field_14 == 0)
+        (*(T51E7F0Entry**)((char*)this + 0x20c))->valid_14 == 0)
     {
         delete *(T51E7F0Entry**)((char*)this + 0x20c);
         *(void**)((char*)this + 0x20c) = 0;
@@ -723,7 +602,7 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
     T45F5C0Entry pPalEntries[0x100];
     if (*(int*)((char*)this + 0x210) != 0)
     {
-        ((C_vt621F64*)0x66ea48)->M_49FE00(*(int*)((char*)this + 0x210));
+        ((C_cluster_49F630*)0x66ea48)->M_49FE00(*(int*)((char*)this + 0x210));
         *(int*)((char*)this + 0x210) = 0;
     }
     T460Obj* old = (T460Obj*)*(void**)((char*)this + 0x460);
@@ -736,7 +615,7 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
         (String1 == 0 || *String1 == 0 ||
          sub_5FF460(String1, (char*)ADDR(0x653520)) == 0))
         return 1;
-    int v = ((T49FB60*)0x66ea48)->Hook_49FB60(String1, Delimiter, 1);
+    int v = ((C_cluster_49F630*)0x66ea48)->GetPalette_49FB60(String1, Delimiter, 1);
     *(int*)((char*)this + 0x210) = v;
     if (v != 0 && *(int*)((char*)this + 0x464) > 0)
     {
@@ -755,11 +634,7 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
 
 // Callees of 0x4A6290: the 0x6645C4 app (cursor set 0x41FA40, 0x41FAA0) and
 // its +0x1E8 object (0x48A850 stores the +0x488 cursor id).
-class T4A6290App {
-public:
-    void M_41FA40(void* cursor);
-    int M_41FAA0(int a1);
-};
+#include "app/C_vt61DF78.hpp"   // basegame object (0x6645C4)
 class T4A62901E8 {
 public:
     void SetInt_48A850(int v);
@@ -799,8 +674,8 @@ int C_vt622060::M_4A6290(char a1, int a2, int a3)
     p = buf;
     if (*((unsigned char*)this + 0x470) == 1) {
         *((unsigned char*)this + 0x470) = 0;
-        (*(T4A6290App**)ADDR(0x6645c4))->M_41FA40(LoadCursorA(0, (const char*)0x7f00));
-        (*(T4A6290App**)ADDR(0x6645c4))->M_41FAA0(0);
+        (*(C_vt61DF78**)ADDR(0x6645c4))->M_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+        (*(C_vt61DF78**)ADDR(0x6645c4))->M_41FAA0(0);
         (*(T4A62901E8**)((char*)*(void**)ADDR(0x6645c4) + 0x1e8))
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
         if (a1 == 1) {
@@ -818,10 +693,6 @@ class T4A6360Panel {
 public:
     char* Get_4A2060();
 };
-class T4A6360Screens {
-public:
-    int M_49F960(char* name);
-};
 
 // 0x4A6360 — child-action handler (slot +0xC4). A child named "OKDialog" or
 // "YesNoDialog" closes that dialog for action 0/1, "YesNoCancelDialog" for
@@ -832,21 +703,21 @@ int C_vt622060::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
     if (a1) {
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "OKDialog")) {
             if (a2 == 0 || a2 == 1)
-                ((T4A6360Screens*)ADDR(0x66ea48))->M_49F960("OKDialog");
+                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960("OKDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoDialog")) {
             if (a2 == 0 || a2 == 1)
-                ((T4A6360Screens*)ADDR(0x66ea48))->M_49F960("YesNoDialog");
+                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960("YesNoDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoCancelDialog")) {
             if (a2 == 0 || a2 == 1 || a2 == 2)
-                ((T4A6360Screens*)ADDR(0x66ea48))->M_49F960("YesNoCancelDialog");
+                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960("YesNoCancelDialog");
             return 1;
         }
     }
-    return M_4A1BE0(a1, a2, a3, a4);
+    return Forward_4A1BE0((C_vt621F6C*)a1, a2, a3, a4);
 }
 
 // Layout/vtables used by 0x4A6570: the +0x498 hot-spot panels (slot +0xCC hit
@@ -945,5 +816,5 @@ int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
             }
         }
     }
-    return M_4A1830(a1, a2, a3, a4);
+    return MouseMove_4A1830(a1, a2, a3, a4);
 }

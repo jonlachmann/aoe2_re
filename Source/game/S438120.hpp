@@ -1,0 +1,52 @@
+// S438120 — the 0x1168-byte object the comm handler (C_global_66451C, 0x425750)
+// news into +0x15F8. Constructor 0x438120; dword setter 0x438620 (+0x118).
+#pragma once
+
+#include "Function.hpp"
+
+class S4BEF50;
+
+class S438120 {
+public:
+    char pad_00[0x100];
+    S4BEF50* field_100;           // +0x100
+    S4BEF50* field_104;           // +0x104
+    int field_108;                // +0x108
+    char pad_10c[0x118 - 0x10c];
+    int field_118;                // +0x118 set by 0x438620
+    int field_11c;                // +0x11C
+    int field_120;                // +0x120
+    int field_124;                // +0x124
+    int field_128;                // +0x128
+    int field_12c;                // +0x12C
+    int field_130;                // +0x130
+    int field_134;                // +0x134
+    int field_138;                // +0x138
+    int pad_13c;
+    int field_140;                // +0x140
+    int arr_144[10];              // +0x144
+    int arr_16c[10];              // +0x16C
+    short arr_194[10];            // +0x194 ?
+    short arr_1a8[10];            // +0x1A8
+    int arr_1bc[10];              // +0x1BC
+    int arr_1e4[10];              // +0x1E4
+    int field_20c;                // +0x20C
+    int pad_210;
+    int field_214;                // +0x214
+    int field_218;                // +0x218
+    int pad_21c[2];
+    int field_224;                // +0x224
+    int field_228;
+    int field_22c;
+    int field_230;
+    int field_234;
+    int field_238;
+    int field_23c;
+    int field_240;                // +0x240
+    int arr_244[10][20];          // +0x244
+    // +0x564..+0x1168 not reconstructed (operator new size 0x1168)
+
+    S438120* Init_438120(int a1);
+    void SetInt_438620(int v);
+    int Latency_438910(int player); // 0x438910 [mD]
+};

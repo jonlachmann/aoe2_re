@@ -22,7 +22,8 @@ public:
 class C_vt62C1E0 : public C_vt61DF78 {
 public:
     // +0x000..+0x10A4: C_vt61DF78 (basegame) subobject.
-    char pad_10A4[0x11C0 - 0x10A4];  // +0x10A4..+0x11C0
+    void* field_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
+    char pad_10A8[0x11C0 - 0x10A8];  // +0x10A8..+0x11C0
     int field_11C0;               // +0x11C0
     int field_11C4;               // +0x11C4
     int field_11C8;               // +0x11C8
@@ -110,6 +111,7 @@ public:
     int M_5B84F0(char* name, int a2);
     void M_5B5740();
     void M_5B9DF0();
+    void M_5B8800();
     int Get_5B4540();
     unsigned char Get_5B4560();
     unsigned char Get_5B4580();
@@ -127,6 +129,8 @@ public:
     int M_5B9240();
     void M_5BAB10(int a1);
     // Accessors matched in sim/free_sim.cpp.
+    void Clear_5BC460();          // zeroes 0x5A dwords from +0x1AE5
+    void M_5B1CD0();              // replace the +0x10A4 object
     char* Get_5B42E0();
     int Get_5BAF10();
     int Get_5BAF30();
@@ -139,3 +143,6 @@ public:
     unsigned char Get_5BB160();
     int Get_5BC9B0();
 };
+
+// The game/application object (0x6645C4).
+extern C_vt62C1E0* g_6645c4;

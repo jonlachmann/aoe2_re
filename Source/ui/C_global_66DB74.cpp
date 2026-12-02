@@ -21,9 +21,8 @@ struct S48BOwn { char pad[0x8c]; S48BTab* f8c; };
 struct S48BObj { int pad0; int f4; S48BType* type; S48BOwn* owner; };
 struct S48BMap { char pad[8]; int w; int h; };
 struct S48BWorld { char pad[0x34]; S48BMap* map; };
-struct S48BApp { char pad[0x41c]; S48BWorld* world; };
 extern C_global_66DB74* g_66db74;
-extern S48BApp* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_66e1e4;
 extern int g_66e1f0[];
 extern S48BHit* g_66e380[];
@@ -52,7 +51,7 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         g_66db74->Set_49C270(1, &g_66e1e4, 1);
     }
     g_66db74->Set_49C2F0(1, scale * obj->type->f34);
-    S48BMap* map = g_6645c4->world->map;
+    S48BMap* map = ((S48BWorld*)g_6645c4->field_41c)->map;
     float x0, y0, x1, y1;
     if (p0[0] < 0.0f)
         x0 = 0.0f;

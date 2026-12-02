@@ -1,7 +1,6 @@
 #include "C_cluster_437740.hpp"
 #include <string.h>
-
-extern int g_669558;
+#include "globals.hpp"
 extern void __cdecl Hook_4378C0_V(int a1, ...);
 
 

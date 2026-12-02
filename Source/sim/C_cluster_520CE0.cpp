@@ -1,4 +1,5 @@
 #include "C_cluster_520CE0.hpp"
+#include "sim/C_cluster_5207B0.hpp"
 #pragma intrinsic(memset)
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
@@ -16,50 +17,11 @@ typedef int (__cdecl *Sprintf3)(char*, char*, char*);
 typedef int (__cdecl *Sprintf4)(char*, char*, char*, char*);
 typedef int (__cdecl *Sprintf5)(char*, char*, char*, char*, char*);
 
-class S520F60 {
-public:
-    int M_520F60();               // matched in free_sim.cpp (post-increment +0x59C)
-};
-
 extern "C" int cv_ui_520f50;
 extern "C" int cv_ui_521090;
 
-// The instance dereferenced from the caller's +0x90 field: setter at +0x70 and
-// five 0x104-stride name buffers at +0x84..+0x494.
-class S52SetBulk {
-public:
-    void SetInt_520F50(int v);
-    void SetByte_52BC90(unsigned char v);
-    void CopyName_520DD0(char* a1);
-    void CopyName_520E10(char* a1);
-    void CopyName_520E50(char* a1);
-    void CopyName_520E90(char* a1);
-    void CopyName_520ED0(char* a1);
-
-    char pad_00[0x70];           // 0x00..0x70
-    int field_70;                // 0x70
-    char pad_74[0x10];           // 0x74..0x84
-    char name_84[0x104];         // 0x84..0x188
-    char name_188[0x104];        // 0x188..0x28c
-    char name_28c[0x104];        // 0x28c..0x390
-    char name_390[0x104];        // 0x390..0x494
-    char name_494[0x104];        // 0x494..0x598
-};
-
-// 0x521090 — store a4 at +0x78, run the 0x5210D0 dispatcher with a1/a2/a3 and
-// bump the +0x5B0 counter only when it returns a valid slot and a2 has bit 1.
-class T4EE210Obj {
-public:
-    char pad_00[0x78];
-    int field_78;                 // +0x78 stored selector
-    char pad_7c[0x5b0 - 0x7c];
-    int field_5b0;                // +0x5B0 validity counter
-    int M_5210D0(int a1, int a2, int a3);
-    void M_521090(int a1, int a2, int a3, int a4);
-};
-
 MATCH_FUNC(0x520F50)
-void S52SetBulk::SetInt_520F50(int v)
+void C_cluster_520CE0::SetInt_520F50(int v)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520f50;
@@ -68,22 +30,22 @@ void S52SetBulk::SetInt_520F50(int v)
 }
 
 MATCH_FUNC(0x520F60)
-int S520F60::M_520F60()
+int C_cluster_520CE0::M_520F60()
 {
-    int* f = (int*)this;
-    return f[0x59c / 4]++;
+    return field_59c++;
 }
 
 MATCH_FUNC(0x521090)
-void T4EE210Obj::M_521090(int a1, int a2, int a3, int a4)
+int C_cluster_520CE0::M_521090(int a1, int a2, int a3, int a4)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_521090;
 #endif
     field_78 = a4;
-    int r = M_5210D0(a1, a2, a3);
+    int r = M_5210D0((char*)a1, a2, a3);
     if (r != -1 && (a2 & 1))
         field_5b0++;
+    return r;
 }
 
 // 0x5210D0 — load a sound: unless a3, probe "<+0x84><name>" and remember
@@ -103,7 +65,7 @@ int C_cluster_520CE0::M_5210D0(char* name, int a2, int a3)
     char buf[0x104];
     if (a3 == 0)
     {
-        ((Sprintf4)sub_5FCE14)(buf, "%s%s", (char*)field_84, name);
+        ((Sprintf4)sub_5FCE14)(buf, "%s%s", name_84, name);
         int fh = sub_5FDCD4(buf, 0, 0x100);
         if (fh == -1)
         {
@@ -124,9 +86,9 @@ have:
         ((Sprintf3)sub_5FCE14)(field_7c->rec_8->name_8, "%s", name);
         if (missing)
             ((Sprintf5)sub_5FCE14)(field_7c->rec_8->path_10c, "%sgame\\%s%s",
-                       (char*)field_494, (char*)field_84, name);
+                       name_494, name_84, name);
         else if (a3 == 0)
-            ((Sprintf4)sub_5FCE14)(field_7c->rec_8->path_10c, "%s%s", (char*)field_84, name);
+            ((Sprintf4)sub_5FCE14)(field_7c->rec_8->path_10c, "%s%s", name_84, name);
         else
             ((Sprintf3)sub_5FCE14)(field_7c->rec_8->path_10c, "%s", name);
         field_7c->rec_8->field_4 = a2;
@@ -135,7 +97,7 @@ have:
             field_7c->rec_8->mp3_298 = 1;
             if (M_522920(field_7c->rec_8) != 0)
             {
-                field_7c->rec_8->id_0 = ((S520F60*)this)->M_520F60();
+                field_7c->rec_8->id_0 = M_520F60();
                 field_5a4++;
                 field_598++;
                 return field_7c->rec_8->id_0;
@@ -153,7 +115,7 @@ have:
             field_7c->rec_8->mp3_298 = 0;
             if (M_5223E0(field_7c->rec_8) != 0)
             {
-                field_7c->rec_8->id_0 = ((S520F60*)this)->M_520F60();
+                field_7c->rec_8->id_0 = M_520F60();
                 field_5a4++;
                 field_598++;
                 return field_7c->rec_8->id_0;
@@ -176,12 +138,12 @@ have:
     n->next_4->next_4 = 0;
     n->next_4->rec_8 = (T5210D0Rec*)sub_5F8F60(0x2e4);
     memset(n->next_4->rec_8, 0, 0x2e4);
-    ((Sprintf4)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s", (char*)field_84, name);
+    ((Sprintf4)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s", name_84, name);
     if (missing)
         ((Sprintf5)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s%s",
-                   (char*)field_494, (char*)field_84, name);
+                   name_494, name_84, name);
     else if (a3 == 0)
-        ((Sprintf4)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s", (char*)field_84, name);
+        ((Sprintf4)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s", name_84, name);
     else
         ((Sprintf3)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s", name);
     n->next_4->rec_8->field_4 = a2;
@@ -190,7 +152,7 @@ have:
         n->next_4->rec_8->mp3_298 = 1;
         if (M_522920(n->next_4->rec_8) != 0)
         {
-            n->next_4->rec_8->id_0 = ((S520F60*)this)->M_520F60();
+            n->next_4->rec_8->id_0 = M_520F60();
             field_5a4++;
             field_598++;
             return n->next_4->rec_8->id_0;
@@ -208,7 +170,7 @@ have:
         n->next_4->rec_8->mp3_298 = 0;
         if (M_5223E0(n->next_4->rec_8) != 0)
         {
-            n->next_4->rec_8->id_0 = ((S520F60*)this)->M_520F60();
+            n->next_4->rec_8->id_0 = M_520F60();
             field_5a4++;
             field_598++;
             return n->next_4->rec_8->id_0;
@@ -267,7 +229,7 @@ int C_cluster_520CE0::M_521470(int a1)
 MATCH_FUNC(0x5219B0)
 int C_cluster_520CE0::Find_5219B0(int a2)
 {
-    int* v2 = *(int**)((char*)this + 0x80);
+    int* v2 = field_80;
     while (v2) {
         if (*(int*)(*(int*)((char*)v2 + 8)) == a2)
             return *(int*)((char*)v2 + 8);
@@ -279,7 +241,7 @@ int C_cluster_520CE0::Find_5219B0(int a2)
 MATCH_FUNC(0x5219E0)
 int C_cluster_520CE0::Find_5219E0(int a2)
 {
-    int* v2 = *(int**)((char*)this + 0x7c);
+    int* v2 = (int*)field_7c;
     while (v2) {
         if (*(int*)(*(int*)((char*)v2 + 8)) == a2)
             return *(int*)((char*)v2 + 8);
@@ -399,7 +361,7 @@ extern void (__stdcall *g_pfn_61c2ec)(void* p);
 MATCH_FUNC(0x522C30)
 void C_cluster_520CE0::M_522C30()
 {
-    void* p = *(void**)((char*)this + 0x5bc);
+    void* p = field_5bc;
     if (p)
         g_pfn_61c2f4(p, 0x184, 0, 0);
 }
@@ -407,14 +369,20 @@ void C_cluster_520CE0::M_522C30()
 MATCH_FUNC(0x522C50)
 void C_cluster_520CE0::M_522C50()
 {
-    g_pfn_61c2ec(*(void**)((char*)this + 0x5bc));
-    *(void**)((char*)this + 0x5bc) = 0;
+    g_pfn_61c2ec(field_5bc);
+    field_5bc = 0;
 }
 
 // 0x5204C0 — walk the +0x79C count, +0x29C pointer table and +0x69C byte
 // table on the object pointed to by g_6645c4+0x80, dispatching each entry.
+// Not a sound-manager method (offsets run past its 0x5C0 bytes): a local view
+// of the 0x7B0 g_6645c4+0x80 screen.
+class C_cluster_5200F0_View5204C0 {
+public:
+    void M_5204C0();
+};
 MATCH_FUNC(0x5204C0)
-void C_cluster_520CE0::M_5204C0()
+void C_cluster_5200F0_View5204C0::M_5204C0()
 {
     for (int i = 0; i < *(int*)((char*)this + 0x79c); i++)
         ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Hook_520A80(
@@ -564,12 +532,12 @@ void C_cluster_520CE0::M_520D20()
     field_74 = 0;
     field_8 = 0;
     field_78 = 6;
-    memset((char*)this + 0x84, 0, 0x104);
-    memset((char*)this + 0x188, 0, 0x104);
-    memset((char*)this + 0x28c, 0, 0x104);
-    memset((char*)this + 0x390, 0, 0x104);
-    memset((char*)this + 0x494, 0, 0x104);
-    memset((char*)this + 0x10, 0, 0x60);
+    memset(name_84, 0, 0x104);
+    memset(name_188, 0, 0x104);
+    memset(name_28c, 0, 0x104);
+    memset(name_390, 0, 0x104);
+    memset(name_494, 0, 0x104);
+    memset(field_10, 0, 0x60);
     field_59c = 0;
     field_598 = 0;
     field_5a0 = 0;

@@ -2,40 +2,11 @@
 
 extern int (__cdecl *g_61C3C8)();
 
-class T4A1160NodeObj {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual int Vt_19();
-};
-class T4A1160Node {
-public:
-    T4A1160NodeObj* field_0;
-    T4A1160Node* field_4;
-};
-
 // 0x4A1160 — advance the +0xF0 state machine when the +0x6C subobject and
 // one-shot state are present, dispatching by the +0xF1 mode, then scan the
 // +0x5C chain for the first object whose slot +0x4C reports success.
 MATCH_FUNC(0x4A1160)
-int C_pnl_pic::M_4A1160()
+int C_vt621F6C::M_4A1160()
 {
     if (field_6c != 0 && field_f0 == 1)
     {
@@ -44,14 +15,14 @@ int C_pnl_pic::M_4A1160()
         {
             field_f0 = 2;
             if (field_f1 == 1)
-                slot_038(field_c8, field_cc, field_d0, field_d4);
+                slot_38(field_c8, field_cc, field_d0, field_d4);
             else
-                slot_043(field_c8, field_cc, field_d0, field_d4);
+                slot_43(field_c8, field_cc, field_d0, field_d4);
         }
     }
-    for (T4A1160Node* n = (T4A1160Node*)field_5c; n; n = n->field_4)
+    for (T4A2280Node* n = field_5c; n; n = n->field_4)
     {
-        int r = n->field_0->Vt_19();
+        int r = n->field_0->slot_19();
         if (r != 0)
             return r;
     }
@@ -76,7 +47,7 @@ void C_pnl_pic::M_4B8510()
                 field_218 = 0;
             else
                 field_218 = phase + 1;
-            slot_008(1);
+            slot_08(1);
             field_22c = t;
         }
     }
@@ -129,18 +100,6 @@ void C_pnl_pic::M_4B8A80()
 // A valid shape (+0x14) sets +0x208/+0x20C. Otherwise the shape is deleted and
 // "%s.bmp" is loaded as a 0x24 bitmap (4A9AE0) into +0x210: valid (+0x00)
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
-class T4B81C0Shape {
-public:
-    int field_00;
-    int field_04;
-    void* field_08;
-    void* field_0c;
-    void* field_10;
-    unsigned char field_14;
-    char pad_15[0x1c - 0x15];
-    T4B81C0Shape(char* name, int id);
-    ~T4B81C0Shape();
-};
 class T4B81C0Bitmap {
 public:
     int field_00;
@@ -161,25 +120,25 @@ int C_pnl_pic::M_4B81C0()
         if (sub_5FCC80((char*)&field_f8, ".slp") != 0)
         {
             sub_5FCE14(buf, "%s", (char*)&field_f8);
-            field_214 = new T4B81C0Shape(buf, field_1fc);
+            field_214 = new T51E7F0Entry(buf, field_1fc);
         }
         else
         {
             sub_5FCE14(buf, "%s.shp", (char*)&field_f8);
-            field_214 = new T4B81C0Shape(buf, field_1fc);
+            field_214 = new T51E7F0Entry(buf, field_1fc);
         }
     }
     if (field_214 == 0 && field_1fc != -1)
-        field_214 = new T4B81C0Shape("", field_1fc);
+        field_214 = new T51E7F0Entry("", field_1fc);
     if (field_214 == 0)
         return 0;
-    if (((T4B81C0Shape*)field_214)->field_14 != 0)
+    if (field_214->valid_14 != 0)
     {
         field_20c = 1;
         field_208 = 1;
         return 1;
     }
-    delete (T4B81C0Shape*)field_214;
+    delete field_214;
     field_214 = 0;
     sub_5FCE14(buf, "%s.bmp", (char*)&field_f8);
     T4B81C0Bitmap* bmp = new T4B81C0Bitmap(buf, -1, 0, 0, 0);
@@ -202,10 +161,6 @@ int C_pnl_pic::M_4B81C0()
 class T4B83D0Obj210 {
 public:
     void M_4A9CA0();
-};
-class T4B83D0Obj214 {
-public:
-    void M_51EAE0();
 };
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
@@ -230,7 +185,7 @@ void C_pnl_pic::M_4B83D0()
     {
         if (field_208 != 0 && field_214 != 0)
         {
-            ((T4B83D0Obj214*)field_214)->M_51EAE0();
+            field_214->M_51EAE0();
             sub_5F90B0(p);
         }
         field_214 = 0;
@@ -338,7 +293,7 @@ int C_pnl_pic::M_4AF510(__int16 a2, char* Source)
             }
         }
     }
-    return slot_008(1);
+    return slot_08(1);
 }
 #pragma function(strcpy)
 #pragma function(strlen)

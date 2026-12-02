@@ -21,16 +21,7 @@ struct T435AD0Type { char pad[4]; unsigned char kind_4; char pad5[0x16 - 5]; sho
 class T435AD0Obj6c { public: void M_412C30(int v); };
 class T435AD0Vis { public: void M_5DCEF0(int a, int b, int x, int y, int c, int d, unsigned int o, unsigned int n, void* p); };
 class T435AD0Snd { public: void M_5D3AA0(int a, int b, int c, int d); };
-class T435AD0App {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10();
-    virtual T435AD0Snd* Snd_2c();
-    T435AD0Player* Cur_41F840();
-    void M_4222C0(int a, int b, int c);
-};
-extern T435AD0App* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern T435AD0Vis* g_772278;
 extern unsigned int* g_77227c[];
 
@@ -128,10 +119,10 @@ unsigned char C_vt61E328::M_435AD0()
                 if (found >= 0 && !w->players_4c[found]->Get_48F970()) {
                     T435AD0Player* pl = owner_0c->world_8c->players_4c[found];
                     SetOwner_4c(pl);
-                    if (pl == g_6645c4->Cur_41F840()) {
+                    if (pl == (T435AD0Player*)g_6645c4->M_41F840()) {
                         if (((T435AD0Type*)field_08)->kind_4 != 0x50 || field_1c4 == 0) {
                             g_6645c4->M_4222C0(0x26, 0, 0);
-                            T435AD0Snd* s = g_6645c4->Snd_2c();
+                            T435AD0Snd* s = (T435AD0Snd*)g_6645c4->slot_011();
                             if (s)
                                 s->M_5D3AA0(field_04, 0x5dc, 2, 4);
                         }

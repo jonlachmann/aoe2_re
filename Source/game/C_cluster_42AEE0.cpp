@@ -1,23 +1,17 @@
-#include "C_cluster_42AEE0.hpp"
+// Comm-object (C_global_66451C) row-table bodies; the class-map cluster
+// "C_cluster_42AEE0" is the same object (0x425750 calls 0x42AE50 on itself).
+#include "C_global_66451C.hpp"
 
 extern void __cdecl Free_5F90B0(void* p);
 
 
 
-// 0x42AF40 — count occupied 56-byte records under a base pointer.
-class S42AF40 {
-public:
-    char pad_00[0x1dd8];
-    int table;                   // 0x1dd8
-
-    int Count_42AF40();
-};
-
+// 0x42AF40 — count occupied 56-byte records under the +0x1DD8 base pointer.
 MATCH_FUNC(0x42AF40)
-int S42AF40::Count_42AF40()
+int C_global_66451C::Count_42AF40()
 {
     int result = 0;
-    int* v2 = (int*)(*(int*)((char*)this + 0x1dd8) + 4);
+    int* v2 = &rows_1DD8->field_4;
     int v3 = 502;
     do {
         if (*v2)
@@ -29,7 +23,7 @@ int S42AF40::Count_42AF40()
 }
 
 MATCH_FUNC(0x42AF60)
-void C_cluster_42AEE0::M_42AF60(int arg)
+void C_global_66451C::M_42AF60(int arg)
 {
     for (int k = 0; k < 0x1f6; k++)
         rows_1DD8[k].slot_10[arg] = 0;
@@ -41,7 +35,7 @@ void C_cluster_42AEE0::M_42AF60(int arg)
 // One shared unsigned counter for both loops: separate per-loop counters make
 // VC6 compute the second row pointer as `mov esi,ebx; add esi,edx`.
 MATCH_FUNC(0x42AE50)
-void C_cluster_42AEE0::M_42AE50()
+void C_global_66451C::M_42AE50()
 {
     unsigned int i;
     for (i = 0; i < 0x1F5; i++)

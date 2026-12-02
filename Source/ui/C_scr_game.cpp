@@ -16,8 +16,8 @@ int SGPnl::M_4B28B0(int a)
     if (((C_pnl_lst*)field_100)->M_4B6840(a))
     {
         if (field_f8 != 0)
-            ((C_pnl_lst*)field_f8)->slot_063(
-                (int)((C_pnl_lst*)field_100)->slot_071(
+            ((C_pnl_lst*)field_f8)->slot_63(
+                (int)((C_pnl_lst*)field_100)->slot_71(
                     ((C_pnl_lst*)field_100)->M_4BCE60()), 0);
         return 1;
     }
@@ -91,7 +91,7 @@ void S4DC7B0::M_4DC7B0(int a1, int a2)
 MATCH_FUNC(0x4DA4B0)
 void C_scr_game::Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg)
 {
-    SGOvPanel_4DA4B0* cur = (SGOvPanel_4DA4B0*)g_66EA48.M_47DA00();
+    SGOvPanel_4DA4B0* cur = (SGOvPanel_4DA4B0*)g_66EA48.Get_47DA00();
     (void)unused;
     if (cur != 0) {
         SGOvRect_4DA4B0 a = p->rect_24;
@@ -121,7 +121,7 @@ MATCH_FUNC(0x4DB5A0)
 int C_scr_game::Draw_4DB5A0()
 {
 #ifndef MATCHED_NATIVE
-    if (win_20 == 0 || visible_70 == 0 || active_6c == 0 || g_6645C4->f30 == 0
+    if (win_20 == 0 || visible_70 == 0 || active_6c == 0 || g_6645c4->field_30 == 0
         || IsIconic(win_20->hwnd_4))
         return 0;
     unsigned start = timeGetTime();
@@ -153,7 +153,7 @@ int C_scr_game::Draw_4DB5A0()
         if (p != (SGDrawPnl*)view_1064 && p != (SGDrawPnl*)map_1068)
             total += dt;
     }
-    g_6645C4->M_41C800(0x15, total);
+    g_6645c4->Add_41C800(0x15, total);
     drawing_84 = 0;
     return 0;
 #else
@@ -180,22 +180,22 @@ void C_scr_game::Tick_4DB890()
     unsigned total = 0;
     if (timeGetTime() - last_1208 < interval_1204)
         return;
-    int mode = g_6645C4->mode_1d8;
+    int mode = g_6645c4->field_1D8;
     if ((char)mode != 6) {
         int count;
-        if (g_6645C4->M_4217C0()) {
-            unsigned a = g_6645C4->M_41C8A0(3);
-            a += g_6645C4->M_41C8A0(2);
+        if (g_6645c4->Get9AA_4217C0()) {
+            unsigned a = g_6645c4->M_41C8A0(3);
+            a += g_6645c4->M_41C8A0(2);
             unsigned b;
-            if (!g_6645C4->M_41C8E0() || (b = g_6645C4->M_41C880(1) / g_6645C4->M_41C8E0()) == 0)
+            if (!g_6645c4->Get_41C8E0() || (b = g_6645c4->M_41C880(1) / g_6645c4->Get_41C8E0()) == 0)
                 b = 1;
-            unsigned v = g_664520->tbl_15f8->v[g_664520->M_42D470()];
+            unsigned v = g_664520->field_15f8->arr_1bc[g_664520->M_42D470()];
             if (g_6542C4 != 0 && v >= 0x43 && v <= 0x7d && (float)b / (float)a <= 2.0f)
                 count = 2;
             else
                 count = 1;
-            g_6645C4->M_41C860(2, 0);
-            g_6645C4->M_41C860(3, 0);
+            g_6645c4->M_41C860(2, 0);
+            g_6645c4->M_41C860(3, 0);
         } else {
             count = 1;
         }
@@ -204,10 +204,10 @@ void C_scr_game::Tick_4DB890()
             char st;
             if (g_740684) {
                 st = 0;
-                g_6645C4->V_0C(6);
+                g_6645c4->slot03_41BC00(6);
             } else if (over_17a4 == 0) {
                 st = game_1200->V_D0();
-                if ((won_17a8 || st == 4) && g_664520->ply_1610->f52c)
+                if ((won_17a8 || st == 4) && g_664520->field_1610->field_52c)
                     g_664520->M_428460(0x17cb);
                 if (won_17a8)
                     st = 4;
@@ -219,15 +219,15 @@ void C_scr_game::Tick_4DB890()
                         won_17a8 = 1;
                     view_1064->V_104();
                     view_1064->M_5D40F0(-1, -1, -1, -1);
-                    g_6645C4->V_10(0, 0);
+                    g_6645c4->slot_004(0, 0);
                     M_4E4080();
-                    if (g_6645C4->M_4217C0())
+                    if (g_6645c4->Get9AA_4217C0())
                         game_1200->M_5CD6B0();
                 }
             } else {
                 st = won_17a8 ? 4 : 1;
-                if (g_6645C4->rpt_90)
-                    g_6645C4->rpt_90->M_520F10();
+                if (g_6645c4->field_90)
+                    ((SGRpt*)g_6645c4->field_90)->M_520F10();
             }
             if (g_6645B4)
                 return;
@@ -235,8 +235,8 @@ void C_scr_game::Tick_4DB890()
             unsigned now = timeGetTime();
             last_1208 = now;
             if (game_1200->f18 > 0) {
-                g_6645C4->M_41C800(1, now - t0);
-                g_6645C4->M_41C840();
+                g_6645c4->Add_41C800(1, now - t0);
+                g_6645c4->Inc_41C840();
             }
             }
             if (f1794) {
@@ -245,17 +245,17 @@ void C_scr_game::Tick_4DB890()
             }
             if (f17a0)
                 M_4E40D0();
-            if (player_1214 != g_6645C4->M_41F840()->id_1a4
-                || val_1218 != g_6645C4->M_41F840()->val_24c) {
-                pnl_1070->M_5A78A0(g_6645C4->M_41F840()->id_1a4);
+            if (player_1214 != ((SGPlayer*)g_6645c4->M_41F840())->id_1a4
+                || val_1218 != ((SGPlayer*)g_6645c4->M_41F840())->val_24c) {
+                pnl_1070->M_5A78A0(((SGPlayer*)g_6645c4->M_41F840())->id_1a4);
                 M_4DF6B0();
             }
             if (g_740684 == 0) {
                 if (st == 1 || st == 4
                     || (!M_4E85F0() && game_1200->objs_4c[game_1200->cur_94]->state_a2 == 2)
                     || f1730 == 1) {
-                    if (g_6645C4->rpt_90)
-                        g_6645C4->rpt_90->M_520F10();
+                    if (g_6645c4->field_90)
+                        ((SGRpt*)g_6645c4->field_90)->M_520F10();
                     if ((char)mode != 5) {
                         M_4E2C00();
                         M_4E4080();
@@ -268,33 +268,33 @@ void C_scr_game::Tick_4DB890()
                         pnl_1170->M_4B70F0();
                         pnl_1174->M_4B70F0();
                         pnl_1178->M_4B70F0();
-                        g_6645C4->V_0C(5);
-                        if (g_66EA48.M_48F970())
-                            g_66EA48.M_48F970()->M_4A1CD0();
+                        g_6645c4->slot03_41BC00(5);
+                        if (g_66EA48.Get_48F970())
+                            ((SGPnl*)g_66EA48.Get_48F970())->M_4A1CD0();
                         g_66EA48.M_49F770("Game Screen", 0);
                         M_4A1DD0(view_1064);
-                        g_6645C4->M_5B1560(0);
+                        g_6645c4->M_5B1560(0);
                         pnl_11a8->V_14(1);
                         if (st == 4) {
                             pnl_11a8->V_F8(0x2338);
                             view_1064->V_20(1);
                         } else {
-                            if (g_6645C4->M_4217C0() && f1818 == 0)
+                            if (g_6645c4->Get9AA_4217C0() && f1818 == 0)
                                 pnl_11a8->V_F8(0x2339);
-                            else if (g_6645C4->M_41F840()->type_a2 == 1)
+                            else if (((SGPlayer*)g_6645c4->M_41F840())->type_a2 == 1)
                                 pnl_11a8->V_F8(0x232c);
                             else
                                 pnl_11a8->V_F8(0x232d);
                             view_1064->V_20(1);
-                            if (g_6645C4->opts_24->f8a8 && g_6645C4->f80) {
+                            if (((SGOpts*)g_6645c4->field_24)->f8a8 && g_6645c4->field_80) {
                                 if (sound_17ac)
                                     delete sound_17ac;
-                                if (g_6645C4->M_4217C0() && f1818 == 0)
-                                    sound_17ac = new SGSound(g_6645C4->f80, "lost.wav", 0xc491);
-                                else if (g_6645C4->M_41F840()->type_a2 == 1)
-                                    sound_17ac = new SGSound(g_6645C4->f80, "won.wav", 0xc490);
+                                if (g_6645c4->Get9AA_4217C0() && f1818 == 0)
+                                    sound_17ac = new SGSound((int)g_6645c4->field_80, "lost.wav", 0xc491);
+                                else if (((SGPlayer*)g_6645c4->M_41F840())->type_a2 == 1)
+                                    sound_17ac = new SGSound((int)g_6645c4->field_80, "won.wav", 0xc490);
                                 else
-                                    sound_17ac = new SGSound(g_6645C4->f80, g_6543C4, 0xc491);
+                                    sound_17ac = new SGSound((int)g_6645c4->field_80, g_6543C4, 0xc491);
                                 if (sound_17ac) {
                                     sound_17ac->Play_5207B0(0, -1, 0);
                                     sound_17ac->Set_520A80(1);
@@ -306,26 +306,26 @@ void C_scr_game::Tick_4DB890()
                     } else {
                         if (pending_1718 && timeGetTime() - time_1714 > 5000) {
                             pending_1718 = 0;
-                            if (!f1818 || (!g_6645C4->M_4217C0() && !won_17a8)) {
+                            if (!f1818 || (!g_6645c4->Get9AA_4217C0() && !won_17a8)) {
                                 view_1064->V_104();
                                 view_1064->M_5D40F0(-1, -1, -1, -1);
-                                g_6645C4->V_10(0, 0);
+                                g_6645c4->slot_004(0, 0);
                                 M_4E4080();
-                                g_6645C4->M_5B8800();
+                                g_6645c4->M_5B8800();
                                 return;
                             }
-                            if (!g_6645C4->M_41F660(0))
+                            if (!g_6645c4->Hook_41F660(0))
                                 pnl_11a8->V_14(0);
                             if (st == 1 || st == 4) {
-                                g_6645C4->M_421C70(1);
-                                g_6645C4->M_421C90(0);
+                                g_6645c4->M_421C70(1);
+                                g_6645c4->M_421C90(0);
                                 view_1064->V_20(2);
                                 map_1068->V_20(2);
                             }
                             pnl_1134->V_F8(0x232e);
                             pnl_1134->V_14(1);
                             if (won_17a8 && pnl_10ec) {
-                                g_664520->ply_1610->f528 = 0;
+                                g_664520->field_1610->field_528 = 0;
                                 pnl_10ec->V_F4(0);
                                 pnl_10ec->M_4AF980(1);
                             }
@@ -337,11 +337,11 @@ void C_scr_game::Tick_4DB890()
             total += game_1200->f18;
         }
     }
-    if (g_66EA48.M_49F620() != this)
+    if (g_66EA48.Get_49F620() != (int)this)
         return;
     unsigned now = timeGetTime();
     if (total > 0) {
-        if ((int)g_6645C4->M_41F840()->attr_a8->f18 != f1708)
+        if ((int)((SGPlayer*)g_6645c4->M_41F840())->attr_a8->f18 != f1708)
             M_4DF830();
         if (f11e8 && now - last_179c >= interval_1798) {
             M_4E1800();
@@ -357,12 +357,12 @@ void C_scr_game::Tick_4DB890()
         view_1064->V_20(1);
         last_1724 = now;
     }
-    if ((total > 0 || g_6645C4->M_41F660(1)) && now - last_1210 >= interval_120c) {
+    if ((total > 0 || g_6645c4->Hook_41F660(1)) && now - last_1210 >= interval_120c) {
         map_1068->V_20(1);
         last_1210 = now;
     }
     if (view_1064->f38)
-        g_6645C4->M_41F8A0();
+        g_6645c4->M_41F8A0();
 #endif
 }
 
@@ -389,7 +389,7 @@ int C_scr_game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp)
         }
     } else if (msg == 0x10 && !g_74067C) {
         g_74067C = 1;
-        int mode = g_6645C4->mode_1d8;
+        int mode = g_6645c4->field_1D8;
         if ((mode == 5 || mode == 4 || mode == 6 || mode == 7) && !IsIconic(win_20->hwnd_4)) {
             M_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 100);
             return 1;
@@ -427,7 +427,7 @@ MATCH_FUNC(0x4E1E10)
 void C_scr_game::TerrainMusic_4E1E10()
 {
 #ifndef MATCHED_NATIVE
-    if (g_6645C4->opts_24->f8a8 == 0 || g_6645C4->f80 == 0 || g_75FF18 != 0)
+    if (((SGOpts*)g_6645c4->field_24)->f8a8 == 0 || g_6645c4->field_80 == 0 || g_75FF18 != 0)
         return;
     unsigned now = timeGetTime();
     if (playing_12d0) {
@@ -436,7 +436,7 @@ void C_scr_game::TerrainMusic_4E1E10()
         last_12cc = now;
         if (now - start_12d4 < 6000)
             return;
-        SGRpt* m = g_6645C4->rpt_90;
+        SGRpt* m = (SGRpt*)g_6645c4->field_90;
         if (m) {
             m->M_521720(track_1804);
             m->M_521470(track_1804);
@@ -464,7 +464,7 @@ void C_scr_game::TerrainMusic_4E1E10()
     if (!name || !*name)
         return;
     timeGetTime();
-    SGRpt* m = g_6645C4->rpt_90;
+    SGRpt* m = (SGRpt*)g_6645c4->field_90;
     if (m) {
         char buf[32];
         ((Sprintf3_4E1E10)sub_5FCE14)(buf, "terrain\\%s", name);
@@ -489,15 +489,15 @@ void C_scr_game::UpdateTip_4E1FD0()
 #ifndef MATCHED_NATIVE
     int force = g_740678;
     g_740678 = 0;
-    void* hwnd = g_6645C4->hwnd_28;
+    void* hwnd = g_6645c4->field_28;
     if (GetForegroundWindow() != hwnd)
         return;
     if (!view_1064->M_40B630())
         return;
-    if (g_66EA48.M_47DA00())
+    if (g_66EA48.Get_47DA00())
         return;
     SGPoint pt;
-    g_6645C4->M_41F7F0(&pt);
+    g_6645c4->M_41F7F0((TMousePt41F780*)&pt);
     void* old_obj = help_obj_12e8;
     int old_ec = help_12ec;
     int old_f0 = help_12f0;
@@ -613,7 +613,7 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
 
     if (((SGHelpMap*)map_1068)->Hit_445560(x, y, &col, &row, &tile)) {
         help_obj_12e8 = map_1068;
-        if (((SGHelpApp*)g_6645C4)->help_mode_b48) {
+        if (g_6645c4->field_B48) {
             help_page_1300 = 0xa7f8;
             help_mode_12f4 = 1;
         } else {
@@ -636,7 +636,7 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
     }
     if (pnl_1124 && pnl_1124->active_6c && pnl_1124->HitTest_CC(x, y)) {
         help_obj_12e8 = pnl_1124;
-        if (((SGHelpApp*)g_6645C4)->help_mode_b48) {
+        if (g_6645c4->field_B48) {
             help_page_1300 = 0x15ffc;
             help_mode_12f4 = 1;
         } else {
@@ -657,7 +657,7 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
 
     if (found != -1) {
         help_obj_12e8 = btn_1074[found];
-        help_mode_12f4 = ((SGHelpApp*)g_6645C4)->help_mode_b48;
+        help_mode_12f4 = g_6645c4->field_B48;
         if (help_mode_12f4 == 0) {
             strcpy(help_text_1308, btn_1074[found]->text_2f4);
             return;
@@ -709,7 +709,7 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
         ((Sprintf4_4E2370)sub_5FCE14)(help_text_1308, g_64e428, s, tmp);
         return;
     }
-    help_mode_12f4 = ((SGHelpApp*)g_6645C4)->help_mode_b48;
+    help_mode_12f4 = g_6645c4->field_B48;
     if (pnl_10e8->HitTest_F8(x, y) && pnl_10e8->active_6c) help_obj_12e8 = pnl_10e8;
     else if (((SGHelpPnl*)pnl_10ec)->HitTest_F8(x, y) && ((SGHelpPnl*)pnl_10ec)->active_6c) help_obj_12e8 = pnl_10ec;
     else if (pnl_10f0->HitTest_F8(x, y) && pnl_10f0->active_6c) help_obj_12e8 = pnl_10f0;
@@ -820,7 +820,7 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
         ((SGPnl*)pnl_1104)->V_1C(0x89, 0x22c, 0x1e, 0x1e);
         ((SGPnl*)pnl_10fc)->V_1C(0xa8, 0x22c, 0x1e, 0x1e);
     }
-    ((SGPnl*)pnl_10f0)->V_F4(g_664520->ply_1610->f530);
+    ((SGPnl*)pnl_10f0)->V_F4(g_664520->field_1610->field_530);
     int a = 0;
     int b = 0;
     if (((SGPnl*)pnl_10f0)->M_4AF9F0() == 0) {
@@ -829,10 +829,10 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
             b = 1;
         }
     } else if (game_1200 && game_1200->data_34) {
-        if (g_664520->ply_1610->f540 == 0) { a = 1; b = 0; }
-        if (g_664520->ply_1610->f540 == 1) { a = 0; b = 0; }
-        if (g_664520->ply_1610->f540 == 2) { a = 1; b = 1; }
-        if (g_664520->ply_1610->f540 == 3) { a = 0; b = 1; }
+        if (g_664520->field_1610->field_540 == 0) { a = 1; b = 0; }
+        if (g_664520->field_1610->field_540 == 1) { a = 0; b = 0; }
+        if (g_664520->field_1610->field_540 == 2) { a = 1; b = 1; }
+        if (g_664520->field_1610->field_540 == 3) { a = 0; b = 1; }
     }
     int x = game_1200->data_34->b8ece;
     int y = game_1200->data_34->b8ecd;
@@ -849,13 +849,13 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
     if ((f1 && x == game_1200->data_34->b8ece) || (f2 && y == game_1200->data_34->b8ecd)) {
         ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->M_4AF9F0() == 0);
     } else {
-        SGPly2* p = g_664520->ply_1610;
+        C_cluster_423AC0* p = g_664520->field_1610;
         int v = ((SGPnl*)pnl_10f0)->M_4AF9F0();
         if (v) {
-            if (p->f540 != 3)
-                p->f530 = v;
+            if (p->field_540 != 3)
+                p->field_530 = v;
         } else
-            p->f530 = 0;
+            p->field_530 = 0;
     }
     ((SGPnl*)pnl_1124)->M_4B2AD0();
     for (int i = 1; i < game_1200->count_48; i++) {
@@ -863,10 +863,10 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
         if (o)
             ((SGPnl*)pnl_1124)->M_4B2910(o->f98, i);
     }
-    ((SGPnl*)pnl_1124)->M_4B28B0(g_664520->ply_1610->f534);
-    ((SGPnl*)pnl_10f4)->V_F4(g_664520->ply_1610->f52c);
-    pnl_10ec->V_F4(g_664520->ply_1610->f528);
-    int s = g_664520->ply_1610->f53c;
+    ((SGPnl*)pnl_1124)->M_4B28B0(g_664520->field_1610->field_534);
+    ((SGPnl*)pnl_10f4)->V_F4(g_664520->field_1610->field_52c);
+    pnl_10ec->V_F4(g_664520->field_1610->field_528);
+    int s = g_664520->field_1610->field_53c;
     if (s == 0)
         ((SGPnl*)pnl_1100)->M_4AF870();
     else if (s == 1)

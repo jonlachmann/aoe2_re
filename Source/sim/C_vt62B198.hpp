@@ -75,16 +75,6 @@ public:
     int M_537330(void* player, int idx, int z);
 };
 class SObjList98 { public: SObjB98* Find_5EA420(int id); };
-class SApp98 {
-public:
-    char pad0[0x1d8];
-    int f1d8;               // +0x1d8
-    char pad1dc[0x41c - 0x1dc];
-    SObjList98* objs_41c;   // +0x41c
-    char pad420[4];
-    short f424;             // +0x424
-    void* Player_41F840();
-};
 
 class T47A080 {
 public:

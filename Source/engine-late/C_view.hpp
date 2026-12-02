@@ -345,10 +345,6 @@ struct ViewObjVt {
     virtual char Kind_fc(ViewWorld* w);
 };
 
-struct ViewGame {
-    char pad_00[0x1dc];
-    int f1dc;                     // +0x1DC game screen/state
-};
 
 class C_view {
 public:

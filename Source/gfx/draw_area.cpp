@@ -48,22 +48,8 @@ struct DDObj {
     void Error_45F3F0(int hr);
 };
 
-// Clip-span builder allocated by TDrawArea::SetClipBounds_460740 (0x68 bytes,
-// ctor 0x522EB0, dtor 0x522F90, helpers 0x522FF0/0x523060/0x5230F0). The
-// methods are out of line in the binary; only the shape is needed here.
-class TClipSpan {
-public:
-    char pad_00[0x50];
-    int field_50;               // +0x50 height the span was built for
-    char pad_54[0x68 - 0x54];
-
-    TClipSpan(int w, int h);
-    ~TClipSpan();
-    void Begin_523060();
-    void SetRect_522FF0(int l, int t, int r, int b);
-    void ClipSpan_5230F0(int l, int r, int y);
-};
-
+// Clip-span builder allocated by TDrawArea::SetClipBounds_460740.
+#include "sim/C_cluster_522EB0.hpp"
 #include "gfx/TDrawArea.hpp"
 
 

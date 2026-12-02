@@ -127,10 +127,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "engine-late/V5D_Game.hpp"
 #include "engine-late/V5D_Obj.hpp"
 #include "engine-late/V5D_ObjNode.hpp"
-#include "engine-late/V5D_App.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "engine-late/V5D_Pick.hpp"
 #include "engine-late/V5D_Hit.hpp"
-extern V5D_App* g_6645c4;
 extern int g_77221c;
 extern int g_772220;
 #include "engine-late/V5D_View.hpp"
@@ -480,7 +479,7 @@ int V5D_View::DrawTerrain_5D8B30(V5D_Tile* tile, unsigned char terrain, int x, i
     } else if (shp)
         tile->pic = shp;
 
-    if (g_772208 > 0 && !(flags & 0xdf) && g_6645c4->f1d8 == 7) {
+    if (g_772208 > 0 && !(flags & 0xdf) && g_6645c4->field_1D8 == 7) {
         if (c % g_772208 == 0)
             flags |= 0x20;
         if (r % g_772208 == 0)
@@ -814,10 +813,7 @@ void sub_5EC460()
 }
 
 // 0x5E4610 — store the argument then call the pointer field at +0x68.
-class T43A410 {
-public:
-    void Other_43A410(int a1);
-};
+#include "game/T43A410.hpp"
 class S5E4610 {
 public:
     char pad_00[0xc];
@@ -924,20 +920,7 @@ struct E5DF_Cfg {
     float max_step;               // +0x8D0
     unsigned step_div;            // +0x8D4
 };
-class E5DF_App {
-public:
-    char pad_00[0x24];
-    E5DF_Cfg* cfg;                // +0x24
-    char pad_28[0x1d8 - 0x28];
-    int f1d8;                     // +0x1D8
-    int Hook_41F660(int a);
-};
-#define E5DF_APP ((E5DF_App*)g_6645c4)   // g_6645c4 is declared above as V5D_App*
-class E5DF_Ui {
-public:
-    int M_47DA00();
-    void* M_48F970();
-};
+#include "ui/C_cluster_49F630.hpp"   // the panel system 0x66EA48
 struct E5DF_Area { char pad_00[4]; void* hwnd; };
 class E5DF_World {
 public:
@@ -975,13 +958,13 @@ WIP_FUNC(0x5DF040)
 int E5DF_View::EdgeScroll_5DF040()
 {
 #ifndef MATCHED_NATIVE
-    int mode = E5DF_APP->f1d8;
+    int mode = g_6645c4->field_1D8;
     if ((mode == 4 || mode == 6 || mode == 7 || mode == 5)
-        && !E5DF_APP->Hook_41F660(0)
-        && E5DF_APP->cfg->scroll_on
+        && !g_6645c4->Hook_41F660(0)
+        && ((E5DF_Cfg*)g_6645c4->field_24)->scroll_on
         && GetForegroundWindow() == this->area->hwnd
-        && !((E5DF_Ui*)0x66ea48)->M_47DA00()
-        && (!((E5DF_Ui*)0x66ea48)->M_48F970() || ((E5DF_Ui*)0x66ea48)->M_48F970() == this)
+        && !((C_cluster_49F630*)0x66ea48)->Get_47DA00()
+        && (!((C_cluster_49F630*)0x66ea48)->Get_48F970() || ((C_cluster_49F630*)0x66ea48)->Get_48F970() == (int)this)
         && !this->f8c8) {
         tagRECT_ r;
         tagPOINT_ pt;
@@ -989,7 +972,7 @@ int E5DF_View::EdgeScroll_5DF040()
         GetCursorPos(&pt);
         short dx = 0;
         short dy = 0;
-        E5DF_Cfg* cfg = E5DF_APP->cfg;
+        E5DF_Cfg* cfg = (E5DF_Cfg*)g_6645c4->field_24;
         if (GetAsyncKeyState(1) >= 0 && GetAsyncKeyState(2) >= 0) {
             if (pt.x < r.left + cfg->border)
                 dx = -1;
@@ -1069,7 +1052,7 @@ void E5E0_View::Draw_5E0FC0()
 {
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
-    int s0 = g_6645c4->Stat_41C8C0(11);
+    int s0 = g_6645c4->M_41C8C0(11);
     if (this->game && this->world)
         Draw_5D46C0();
     else {
@@ -1077,10 +1060,10 @@ void E5E0_View::Draw_5E0FC0()
         this->area->Fill_460180(&this->rect, this->bg_color);
         EndDraw_2c();
     }
-    int d = g_6645c4->Stat_41C8C0(11) - s0;
-    g_6645c4->Stat_41C800(6, timeGetTime() - d - t0);
-    g_6645c4->Stat_41C850();
-    g_6645c4->Stat_41C800(12, d);
+    int d = g_6645c4->M_41C8C0(11) - s0;
+    g_6645c4->Add_41C800(6, timeGetTime() - d - t0);
+    g_6645c4->Inc_41C850();
+    g_6645c4->Add_41C800(12, d);
 #endif
 }
 

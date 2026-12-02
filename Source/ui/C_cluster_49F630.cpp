@@ -33,7 +33,7 @@ int C_cluster_49F630::M_49F650(T49F650Key* key, int a2, int a3)
         count_18 = 1 + count_18;
     }
     if (a2 != 0)
-        Hook_49FB00((int)key, a3);
+        M_49FB00((int)key, a3);
     return 1;
 }
 
@@ -88,10 +88,6 @@ class T49FB00Obj {
 public:
     void SetIndex_5BE8D0(int index);
 };
-class C_global_66EA48 {
-public:
-    void Hook_5BE8D0(int index);
-};
 
 void T49F650Key::SetIndex_5BE8D0(int index)
 {
@@ -101,7 +97,7 @@ void T49FB00Obj::SetIndex_5BE8D0(int index)
 {
     ((S5BE940*)this)->SetIndex_5BE8D0(index);
 }
-void C_global_66EA48::Hook_5BE8D0(int index)
+void C_cluster_49F630::Set_5BE8D0(int index)
 {
     ((S5BE940*)this)->SetIndex_5BE8D0(index);
 }

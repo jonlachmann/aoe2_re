@@ -9,15 +9,7 @@ public:
     void Add_482860(T627094Tile* t, C_vt627094* o);
 };
 struct T627094World { char pad_00[0x34]; T627094Grid* field_34; };
-struct T627094App {
-    char pad_00[0x70];
-    char field_70;                // +0x70
-    char pad_71[0x1d8 - 0x71];
-    int field_1d8;                // +0x1d8
-    char pad_1dc[0x41c - 0x1dc];
-    T627094World* field_41c;      // +0x41c
-};
-extern T627094App* g_app_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class T49B660 { public: void M_49B660(C_vt627094* o); };
 extern T49B660* g_66db74;
 
@@ -128,8 +120,8 @@ void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
             g_7407a8 = -1;
     }
     if (field_1c && field_48 < 7) {
-        if (field_36 || g_app_6645C4->field_70 == 3 ||
-            ((field_08->field_b4 & 1) == 1 && g_app_6645C4->field_1d8 == 7))
+        if (field_36 || g_6645c4->field_70 == 3 ||
+            ((field_08->field_b4 & 1) == 1 && g_6645c4->field_1D8 == 7))
             M_527AE0(area, x, y);
         g_7407a0 = field_2e + y;
         if (field_18)
@@ -310,8 +302,8 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
     T627094Tile* tile = &map->field_8e8c[iy][ix];
     if (tile != field_1c) {
         if (field_1c)
-            g_app_6645C4->field_41c->field_34->Remove_482760(field_1c, this);
-        g_app_6645C4->field_41c->field_34->Add_482860(tile, this);
+            ((T627094World*)g_6645c4->field_41c)->field_34->Remove_482760(field_1c, this);
+        ((T627094World*)g_6645c4->field_41c)->field_34->Add_482860(tile, this);
         if (field_1c)
             VF4(field_0c, 0, -1, 0);
         field_38 = x;

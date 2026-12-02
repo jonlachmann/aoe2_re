@@ -1,92 +1,28 @@
-// C_pnl_lst — recovered panel-list class. Vtable 0x622B50 has 73 slots; the
-// declarations preserve every slot offset so vtable calls in the bodies stay
-// byte-exact. Data fields begin after the implicit vtable pointer.
+// C_pnl_lst — pnl_lst, 73-slot vtable 0x622B50. Its ctor 0x4B5950 calls the
+// pnl_txt ctor 0x4B9F70, so the real base is C_pnl_txt; this header still
+// mixes pnl_txt/pnl_edit-region methods with field views that disagree with
+// C_pnl_txt at +0x158/+0x160, so it derives straight from the panel base
+// C_vt621F6C (slots 0..60, fields to +0xF8) and declares slots 61..72 itself.
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt621F6C.hpp"
 
-class C_pnl_lst {
+class C_pnl_lst : public C_vt621F6C {
 public:
-    virtual void slot_000();  // slot +0x000
-    virtual void slot_001();  // slot +0x004
-    virtual void slot_002();  // slot +0x008
-    virtual void slot_003(int a1, int a2, int a3, int a4);  // slot +0x00C
-    virtual void slot_004();  // slot +0x010
-    virtual void slot_005();  // slot +0x014
-    virtual void slot_006();  // slot +0x018
-    virtual void slot_007();  // slot +0x01C
-    virtual void slot_008(int a1);  // slot +0x020
-    virtual void slot_009();  // slot +0x024
-    virtual void slot_010();  // slot +0x028
-    virtual void slot_011();  // slot +0x02C
-    virtual void slot_012();  // slot +0x030
-    virtual void slot_013();  // slot +0x034
-    virtual void slot_014();  // slot +0x038
-    virtual void slot_015();  // slot +0x03C
-    virtual void slot_016();  // slot +0x040
-    virtual void slot_017();  // slot +0x044
-    virtual void slot_018();  // slot +0x048
-    virtual void slot_019();  // slot +0x04C
-    virtual void slot_020();  // slot +0x050
-    virtual void slot_021();  // slot +0x054
-    virtual void slot_022();  // slot +0x058
-    virtual void slot_023();  // slot +0x05C
-    virtual void slot_024();  // slot +0x060
-    virtual void slot_025();  // slot +0x064
-    virtual void slot_026();  // slot +0x068
-    virtual void slot_027();  // slot +0x06C
-    virtual void slot_028();  // slot +0x070
-    virtual void slot_029();  // slot +0x074
-    virtual void slot_030();  // slot +0x078
-    virtual void slot_031();  // slot +0x07C
-    virtual void slot_032();  // slot +0x080
-    virtual int slot_033(int a1, int a2, int a3);  // slot +0x084
-    virtual void slot_034();  // slot +0x088
-    virtual void slot_035();  // slot +0x08C
-    virtual void slot_036();  // slot +0x090
-    virtual int slot_037(int a1, int a2, int a3, int a4);  // slot +0x094
-    virtual void slot_038();  // slot +0x098
-    virtual void slot_039();  // slot +0x09C
-    virtual void slot_040();  // slot +0x0A0
-    virtual void slot_041();  // slot +0x0A4
-    virtual void slot_042();  // slot +0x0A8
-    virtual void slot_043();  // slot +0x0AC
-    virtual void slot_044();  // slot +0x0B0
-    virtual void slot_045();  // slot +0x0B4
-    virtual void slot_046();  // slot +0x0B8
-    virtual void slot_047();  // slot +0x0BC
-    virtual void slot_048();  // slot +0x0C0
-    virtual void slot_049();  // slot +0x0C4
-    virtual void slot_050();  // slot +0x0C8
-    virtual int slot_051(int a1, int a2);   // slot +0x0CC
-    virtual void slot_052();  // slot +0x0D0
-    virtual void slot_053();  // slot +0x0D4
-    virtual void slot_054();  // slot +0x0D8
-    virtual void slot_055();  // slot +0x0DC
-    virtual void slot_056();  // slot +0x0E0
-    virtual void slot_057();  // slot +0x0E4
-    virtual void slot_058();  // slot +0x0E8
-    virtual void slot_059();  // slot +0x0EC
-    virtual void slot_060();  // slot +0x0F0
-    virtual void slot_061(int a1, int a2);  // slot +0x0F4
-    virtual void slot_062();  // slot +0x0F8
-    virtual void slot_063(int a1, int a2);  // slot +0x0FC
-    virtual void slot_064();  // slot +0x100
-    virtual void slot_065();  // slot +0x104
-    virtual void slot_066();  // slot +0x108
-    virtual void slot_067();  // slot +0x10C
-    virtual void slot_068();  // slot +0x110
-    virtual void slot_069();  // slot +0x114
-    virtual void slot_070();  // slot +0x118
-    virtual unsigned char* slot_071(int a1);  // slot +0x11C
-    virtual void slot_072();  // slot +0x120
+    virtual void slot_61(int a1, int a2);  // slot +0x0F4
+    virtual void slot_62();  // slot +0x0F8
+    virtual void slot_63(int a1, int a2);  // slot +0x0FC
+    virtual void slot_64();  // slot +0x100
+    virtual void slot_65();  // slot +0x104
+    virtual void slot_66();  // slot +0x108
+    virtual void slot_67();  // slot +0x10C
+    virtual void slot_68();  // slot +0x110
+    virtual void slot_69();  // slot +0x114
+    virtual void slot_70();  // slot +0x118
+    virtual unsigned char* slot_71(int a1);  // slot +0x11C
+    virtual void slot_72();  // slot +0x120
 
-    char pad_04[0x0c - 0x04];     // +0x04..+0x0C
-    int field_c;                  // +0x0C
-    int field_10;                 // +0x10
-    int field_14;                 // +0x14
-    int field_18;                 // +0x18
-    char pad_1c[0xf8 - 0x1c];     // +0x1C..+0xF8
     int field_f8;                 // +0xF8 node chain head
     short field_fc;               // +0xFC clamp bound
     short field_fe;               // +0xFE
@@ -139,13 +75,11 @@ public:
     void M_4BCEB0(short v);
     int M_4BCE60();
     void M_4BAE20(int* a1, short a2);
-    void Hook_4A1160();           // unresolved callee at 0x4A1160
     __int16 Hook_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0
     int Hook_4BA5C0(int a1, int a2); // unresolved callee at 0x4BA5C0
 
     void M_4B5690();
     void M_4BBF20(int a1, short a2, int a3);
-    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void M_4BB990(int* a1, int a2, int a3);
     void M_4BB9E0(int a1, int a2);
     void M_4BBAE0(int a1, int a2);
@@ -165,7 +99,6 @@ public:
     int M_4B5BA0(int a2, int a3, int a4, int a5);
     int M_4B5B60(int a1, int a2, int a3);
     int M_4B5C10(int a2, int a3, int a4, int a5);
-    int M_4A1C70();
     __int16 M_4B5DD0(int a2, int a3);
     __int16 M_4B5E30(int a2, int a3);
     int M_4D6A50(int a1);

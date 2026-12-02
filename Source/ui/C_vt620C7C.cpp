@@ -273,10 +273,6 @@ struct S47A080Player {
     S47A080Visible* visible_88;   // +0x88
     S47A080World* world_8C;       // +0x8C
 };
-struct S47A080App {
-    char pad_00[0x1D8];
-    int mode_1D8;                 // +0x1D8
-};
 struct S47A080Obj {
     char pad_00[4];
     int id_04;                    // +0x04
@@ -288,7 +284,7 @@ struct S47A080Obj {
     unsigned char state_48;       // +0x48
 };
 
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // WIP: structure matches; register allocation differs (orig keeps this in ebx /
 // tx0 in edi / xa,xb in ebp,ebx at entry, we pick ebp/ebx/stack), and the master
@@ -405,7 +401,7 @@ char C_vt620C7C::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
             if (tbl[map->rows_8E8C[cy][cx].terrain_05] <= 0.05f)
                 return 2;
             if (check_visible) {
-                if (((S47A080App*)g_6645c4)->mode_1D8 == 7 ||
+                if (g_6645c4->field_1D8 == 7 ||
                     player->visible_88->Check_5DDB50(cx, cy))
                     visible = 1;
             }

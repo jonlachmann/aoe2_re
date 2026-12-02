@@ -1,45 +1,6 @@
 #include "C_pnl_txt.hpp"
 
-// Draw-surface hooks (the TDrawArea methods 0x45FE50/0x45FEA0 are matched in
-// Source/gfx/draw_area.cpp but that class has no shared header yet).
-class TDrawAreaHooks {
-public:
-    char pad_00[0x28];
-    int clip_28;                  // +0x28..+0x34 clip rect
-    int clip_2c;
-    int clip_30;
-    int clip_34;
-    int Lock_45FD90(int unused, int flags);
-    void Unlock_45FE10(int unused);
-    int GetDC_45FE50(int unused);
-    void ReleaseDC_45FEA0(int unused);
-    void SetClipBounds_460740(int left, int top, int right, int bottom);
-    void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
-    void FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color);
-    void Bevel2_461590(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1);
-    void Bevel3_461640(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
-                       unsigned char c2, unsigned char c3);
-    void Bevel6_461760(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
-                       unsigned char c2, unsigned char c3, unsigned char c4, unsigned char c5);
-};
 
-class TShapeTxt {
-public:
-    int Draw_51EFF0(TDrawAreaHooks* area, int x, int y, int frame, int color);
-};
-
-class C_pnl_txt_parent {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12();
-    virtual void DrawBackground_34(void* rect);     // +0x34
-    virtual void s14();
-    virtual void DrawBackground_3C(void* rect);     // +0x3C
-    char pad_04[0x84 - 4];
-    int field_84;                 // +0x84
-};
 
 extern void (__stdcall *cv_61c06c)(int a1, int a2);
 extern int (__stdcall *cv_61C038)(void* a1, int a2);
@@ -84,9 +45,9 @@ void C_pnl_txt::draw_4BC260()
         return;
     if (field_6c == 0)
         return;
-    slot_010(i);
+    slot_10(i);
     M_4BC360();
-    int dc = ((TDrawAreaHooks*)field_20)->GetDC_45FE50(0x653874);
+    int dc = field_20->GetDC_45FE50(0x653874);
     if (dc != 0)
     {
         cv_61c06c(dc, field_8c);
@@ -96,18 +57,18 @@ void C_pnl_txt::draw_4BC260()
         while (bx <= field_102)
         {
             if ((field_74 != 0 && field_78 != 0) || field_68 != 0)
-                slot_069(dc, i, bx, 1);
+                slot_69(dc, i, bx, 1);
             else
-                slot_069(dc, i, bx, 0);
+                slot_69(dc, i, bx, 0);
             bx++;
             i++;
         }
         cv_61C038((void*)dc, saved);
         cv_61c06c(dc, 0);
-        ((TDrawAreaHooks*)field_20)->ReleaseDC_45FEA0(0x653874);
+        field_20->ReleaseDC_45FEA0(0x653874);
     }
     M_4BC560();
-    slot_011();
+    slot_11();
 }
 
 // 0x4BC360 — draw the panel background. With a +0x15C shape: save the draw
@@ -165,7 +126,7 @@ void C_pnl_txt::M_4BC360()
     }
     else if (field_164 != 2 && field_164 != 3)
     {
-        C_pnl_txt_parent* p = field_40;
+        C_vt621F6C* p = field_40;
         if (p != 0)
         {
             if (field_188 >= 2 && field_188 <= 7)

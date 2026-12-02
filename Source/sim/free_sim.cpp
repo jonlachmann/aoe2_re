@@ -4,6 +4,7 @@
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "C_cluster_520720.hpp"
 #include <math.h>
 extern "C" int cv_ui_520cc0;
@@ -1151,30 +1152,10 @@ S5B08F0* S5B08F0::Fill_5B08F0()
     return this;
 }
 
-// The instance dereferenced from the caller's +0x90 field: setter at +0x70 and
-// five 0x104-stride name buffers at +0x84..+0x494.
-class S52SetBulk {
-public:
-    void SetInt_520F50(int v);
-    void SetByte_52BC90(unsigned char v);
-    void CopyName_520DD0(char* a1);
-    void CopyName_520E10(char* a1);
-    void CopyName_520E50(char* a1);
-    void CopyName_520E90(char* a1);
-    void CopyName_520ED0(char* a1);
-
-    char pad_00[0x70];           // 0x00..0x70
-    int field_70;                // 0x70
-    char pad_74[0x10];           // 0x74..0x84
-    char name_84[0x104];         // 0x84..0x188
-    char name_188[0x104];        // 0x188..0x28c
-    char name_28c[0x104];        // 0x28c..0x390
-    char name_390[0x104];        // 0x390..0x494
-    char name_494[0x104];        // 0x494..0x598
-};
+#include "sim/C_cluster_520CE0.hpp"
 
 MATCH_FUNC(0x520DD0)
-void S52SetBulk::CopyName_520DD0(char* a1)
+void C_cluster_520CE0::CopyName_520DD0(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520dd0;
@@ -1184,7 +1165,7 @@ void S52SetBulk::CopyName_520DD0(char* a1)
 }
 
 MATCH_FUNC(0x520E10)
-void S52SetBulk::CopyName_520E10(char* a1)
+void C_cluster_520CE0::CopyName_520E10(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520e10;
@@ -1194,7 +1175,7 @@ void S52SetBulk::CopyName_520E10(char* a1)
 }
 
 MATCH_FUNC(0x520E50)
-void S52SetBulk::CopyName_520E50(char* a1)
+void C_cluster_520CE0::CopyName_520E50(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520e50;
@@ -1204,7 +1185,7 @@ void S52SetBulk::CopyName_520E50(char* a1)
 }
 
 MATCH_FUNC(0x520E90)
-void S52SetBulk::CopyName_520E90(char* a1)
+void C_cluster_520CE0::CopyName_520E90(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520e90;
@@ -1214,7 +1195,7 @@ void S52SetBulk::CopyName_520E90(char* a1)
 }
 
 MATCH_FUNC(0x520ED0)
-void S52SetBulk::CopyName_520ED0(char* a1)
+void C_cluster_520CE0::CopyName_520ED0(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520ed0;
@@ -1338,7 +1319,6 @@ struct S574CA0Clock {
     char pad_00[0x10];
     unsigned int ticks_10;
 };
-extern char* g_6645c4;
 
 struct S574CA0World {
     char pad_00[0x10];
@@ -1504,7 +1484,7 @@ int S574CA0::Update_574CA0()
                 M_575F30();
             break;
         case 2:
-            if ((*(S574CA0Clock**)(g_6645c4 + 0x41c))->ticks_10 > 5000) {
+            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 > 5000) {
                 M_576120(start, slice);
                 if (fea0 != -1)
                     advance = 0;
@@ -1556,7 +1536,7 @@ int S574CA0::Update_574CA0()
             M_5767F0();
             break;
         case 11:
-            if ((*(S574CA0Clock**)(g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
                 int n;
                 int have = M_583510(&n);
                 int count = player_f4->ids_1990.count;
@@ -1585,7 +1565,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 12:
-            if ((*(S574CA0Clock**)(g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     S574CA0Obj* obj;
                     if (fd34 != 1 || (obj = player_f4->Find_4111E0(3, 0x114, 1)) == 0) {
@@ -1608,7 +1588,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 13:
-            if ((*(S574CA0Clock**)(g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     if (!fd30) {
                         int r = player_f4->sub_104.M_54FED0(0);
@@ -3353,10 +3333,9 @@ char* S5BB060::M_5BB060(int index)
 {
     return (char*)this + 0x10a8 + index * 31;
 }
-#include "sim/S5BC460.hpp"
 
 MATCH_FUNC(0x5BC460)
-void S5BC460::Clear_5BC460()
+void C_vt62C1E0::Clear_5BC460()
 {
     int* p = (int*)((char*)this + 0x1ae5);
     for (int i = 0; i < 0x5a; ++i)
@@ -3566,36 +3545,25 @@ void __cdecl sub_55A660()
 }
 
 // 0x5B4520 — call the global object method with argument 1.
-extern char g_66EA48;
-class T49F7C0 {
-public:
-    void Other_49F7C0(int a1);
-};
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
 MATCH_FUNC(0x5B4520)
 void __cdecl sub_5B4520()
 {
-    ((T49F7C0*)&g_66EA48)->Other_49F7C0(1);
+    g_66EA48.M_49F7C0(1);
 }
 
-// 0x520CC0 — two-field constructor of the 0x520D20 cluster, returns this.
-class S520CC0 {
-public:
-    int field_0;                  // +0x00
-    int field_4;                  // +0x04
-    char pad_08[0x0c - 0x08];
-    int field_c;                  // +0x0C
-    void Hook_520D20();           // unresolved callee at 0x520D20
-    S520CC0* Init_520CC0(int a1, int a2);
-};
+// 0x520CC0 — sound manager constructor: store a1/a2, then full reset. Written
+// as a this-returning method so the address suffix names it (header also
+// declares the real ctor for `new` in 0x41E070).
 MATCH_FUNC(0x520CC0)
-S520CC0* S520CC0::Init_520CC0(int a1, int a2)
+C_cluster_520CE0* C_cluster_520CE0::Init_520CC0(int a1, int a2)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520cc0;
 #endif
     field_c = a1;
     field_4 = a2;
-    this->Hook_520D20();
+    M_520D20();
     return this;
 }
 
@@ -5675,7 +5643,6 @@ void S5A6830::M_5A6830(int a1)
 // 0x58A780 — copy the 0x6645C4-derived name at +0x1776 into +0x113, then run
 // the two +0x58Axxx helpers and return this.
 #pragma intrinsic(strcpy)
-extern char* g_6645c4;
 class S58A780 {
 public:
     char pad_00[0x113];
@@ -5688,7 +5655,7 @@ public:
 MATCH_FUNC(0x58A780)
 S58A780* S58A780::M_58A780(int a1)
 {
-    int base = *(int*)(g_6645c4 + 0x24);
+    int base = *(int*)((char*)g_6645c4 + 0x24);
     strcpy(name_113, (char*)(base + 0x1776));
     M_58A9D0(a1);
     M_58A7F0(0);
@@ -5706,22 +5673,7 @@ struct TShpRow51E { int f00, f04, f08, f0c, w10, h14, hx18, hy1c; };
 // clip descriptors).
 struct TSurfInfo51E { char pad_00[0x3c]; int f3c; int f40; char pad_44[0x50 - 0x44]; int f50; char pad_54[0x5c - 0x54]; int f5c; };
 struct TArea51E { char pad_00[0xc0]; int fc0; char pad_c4[0xcc - 0xc4]; TSurfInfo51E* fcc; TSurfInfo51E* fd0; };
-class T4B83D0Obj214 {
-public:
-    int field_00;                 // +0x00 release mode
-    int field_04;                 // +0x04 transfer argument
-    void* field_08;               // +0x08 buffer
-    void* field_0c;               // +0x0C conditional buffer (SLP data)
-    char* field_10;               // +0x10 frame rows (+0x0C + 0x20)
-    unsigned char field_14;       // +0x14 loaded
-    char pad_15[0x18 - 0x15];
-    int field_18;                 // +0x18 count
-    void M_51FA10(int a1);
-    T4B83D0Obj214* M_51E7F0(char* name, int id);
-    void M_51EAE0();
-    char Draw_51EFF0(TArea51E* area, int x, int y, int frame, int color);
-    char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
-};
+#include "ui/T51E7F0Entry.hpp"
 
 // 0x51E7F0 — shape constructor: clear the slots, then for a negative id load
 // the named file (first through the 0x655AC8 prefix when the +0x68 config
@@ -5741,17 +5693,17 @@ extern int __cdecl sub_5FDA2B(int fd);                    // _close
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 #pragma intrinsic(strcpy, strlen)
 MATCH_FUNC(0x51E7F0)
-T4B83D0Obj214* T4B83D0Obj214::M_51E7F0(char* name, int id)
+T51E7F0Entry* T51E7F0Entry::M_51E7F0(char* name, int id)
 {
     char path[260];
     field_0c = 0;
-    field_10 = 0;
-    field_14 = 0;
-    field_18 = 0;
+    rows_10 = 0;
+    valid_14 = 0;
+    count_18 = 0;
     field_08 = 0;
     if (id < 0)
     {
-        if (*(char*)(*(int*)(g_6645c4 + 0x68) + 0x3d) == 1)
+        if (*(char*)(*(int*)((char*)g_6645c4 + 0x68) + 0x3d) == 1)
         {
             strcpy(path, s_655AC8);
             strcpy(path + strlen(path), name);
@@ -5779,16 +5731,16 @@ T4B83D0Obj214* T4B83D0Obj214::M_51E7F0(char* name, int id)
         field_0c = (void*)sub_4BE490(0x736c7020, id, &field_00, &field_04);
     if (field_0c)
     {
-        field_10 = (char*)field_0c + 0x20;
-        field_18 = *(int*)((char*)field_0c + 4);
-        field_14 = 1;
+        rows_10 = (TShapeRow*)((char*)field_0c + 0x20);
+        count_18 = *(int*)((char*)field_0c + 4);
+        valid_14 = 1;
     }
     return this;
 }
 #pragma function(strcpy, strlen)
 
 MATCH_FUNC(0x51EAE0)
-void T4B83D0Obj214::M_51EAE0()
+void T51E7F0Entry::M_51EAE0()
 {
     if (field_0c)
     {
@@ -5799,7 +5751,7 @@ void T4B83D0Obj214::M_51EAE0()
     }
     if (field_08)
     {
-        for (int i = 0; i < field_18; i++)
+        for (int i = 0; i < count_18; i++)
             M_51FA10(i);
         sub_5F90B0(field_08);
     }
@@ -5812,18 +5764,18 @@ void T4B83D0Obj214::M_51EAE0()
 struct TShpOutline51E { unsigned short l, r; };
 int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px, int y, char flip, char a6);
 MATCH_FUNC(0x51EC30)
-char T4B83D0Obj214::Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel)
+char T51E7F0Entry::Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel)
 {
     int dx, dy;
-    if (!field_14 || frame < 0 || frame >= field_18)
+    if (!valid_14 || frame < 0 || frame >= count_18)
         return 0;
     if (rel)
     {
         if (!flip)
-            dx = ((TShpRow51E*)(field_10 + frame * 0x20))->hx18 + x;
+            dx = ((TShpRow51E*)((char*)rows_10 + frame * 0x20))->hx18 + x;
         else
-            dx = ((TShpRow51E*)(field_10 + frame * 0x20))->hx18 - x;
-        dy = ((TShpRow51E*)(field_10 + frame * 0x20))->hy1c + y;
+            dx = ((TShpRow51E*)((char*)rows_10 + frame * 0x20))->hx18 - x;
+        dy = ((TShpRow51E*)((char*)rows_10 + frame * 0x20))->hy1c + y;
     }
     else
     {
@@ -5833,7 +5785,7 @@ char T4B83D0Obj214::Hit_51EC30(int x, int y, int frame, char flip, char a5, char
             dx = x;
         dy = y;
     }
-    return ShapeHit_51ECE0((unsigned char*)field_0c, ((TShpRow51E*)(field_10 + frame * 0x20)), dx, dy, flip, a5) == 3;
+    return ShapeHit_51ECE0((unsigned char*)field_0c, ((TShpRow51E*)((char*)rows_10 + frame * 0x20)), dx, dy, flip, a5) == 3;
 }
 
 // 0x51ECE0 — classify pixel (px, y) of an SLP frame: 0 outside / run past,
@@ -5994,10 +5946,11 @@ extern void __cdecl sub_619820(int a1, int a2, int a3, int a4, int a5, int a6, i
 extern void __cdecl sub_6199C0(int a1);
 extern void __cdecl sub_619BC0(void* data, int x, int y, int w, int h, int a6, int a7, int a8);
 MATCH_FUNC(0x51EFF0)
-char T4B83D0Obj214::Draw_51EFF0(TArea51E* area, int x, int y, int frame, int color)
+char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int color)
 {
+    TArea51E* area = (TArea51E*)draw_area;
     char restore = 0;
-    if (frame < 0 || frame >= field_18 || !field_14)
+    if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
     TShpRow51E* row = (TShpRow51E*)((char*)field_0c + (frame + 1) * 0x20);
     if (g_7407AC)
@@ -6079,7 +6032,7 @@ MATCH_FUNC(0x539A60)
 C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 {
     *(int*)((char*)this) = 0x627d48;
-    int v = *(int*)(g_6645c4 + 0x41c);
+    int v = *(int*)((char*)g_6645c4 + 0x41c);
     M_539B00(v);
     ((C_cluster_472AA0*)this)->Hook_472B20(0, 0);
 }
@@ -6092,18 +6045,12 @@ class T5B1CD0Field {
 public:
     virtual void Vt_00(int a1);
 };
-class S_5B1CD0 {
-public:
-    char pad_00[0x10a4];
-    void* field_10a4;             // +0x10A4 replaceable 0x539A60 object
-    void M_5B1CD0();
-};
 MATCH_FUNC(0x5B1CD0)
-void S_5B1CD0::M_5B1CD0()
+void C_vt62C1E0::M_5B1CD0()
 {
-    if (field_10a4 != 0)
-        ((T5B1CD0Field*)field_10a4)->Vt_00(1);
-    field_10a4 = new C_539A60(0, 0);
+    if (field_10A4 != 0)
+        ((T5B1CD0Field*)field_10A4)->Vt_00(1);
+    field_10A4 = new C_539A60(0, 0);
 }
 
 // 0x5CC990 — C_vt62C9CC slot +0xDC (world update): score-timer victory for
@@ -6131,16 +6078,6 @@ struct Fg5CCPlayer {
     char M_4AD440(int index);
 };
 
-class Fg5CCApp {
-public:
-    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
-    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
-    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_0a(); virtual void Vt_0b();
-    virtual void Vt_0c(); virtual void Vt_0d(); virtual void Vt_0e(); virtual void Vt_0f();
-    virtual void Notify_40(int msg, int player, int a, int b, int c);
-    int Get_5BAD70();
-};
-extern Fg5CCApp* g_fg_6645c4;
 
 struct Fg5CCWorldBase {
     char M_5E68E0();
@@ -6190,11 +6127,11 @@ char Fg5CCWorld::Update_5CC990()
     if (!field_29) {
         if (field_200 == 2 && field_20c) {
             if (field_210 < 1000.0f && !field_295) {
-                g_fg_6645c4->Notify_40(0x8f, -1, 1000, 0, 0);
+                g_6645c4->Notify_40(0x8f, -1, 1000, 0, 0);
                 field_295 = 1;
             }
             if (field_210 < 500.0f && !field_294) {
-                g_fg_6645c4->Notify_40(0x90, -1, 500, 0, 0);
+                g_6645c4->Notify_40(0x90, -1, 500, 0, 0);
                 field_294 = 1;
             }
             if (!(field_210 < 1.0f)) {
@@ -6276,7 +6213,7 @@ char Fg5CCWorld::Update_5CC990()
                                 field_289 = 0;
                                 field_28a = 1;
                                 float t;
-                                switch (g_fg_6645c4->Get_5BAD70()) {
+                                switch (g_6645c4->Get_5BAD70()) {
                                 case 0:
                                 case 1:
                                 case 2:
@@ -6294,7 +6231,7 @@ char Fg5CCWorld::Update_5CC990()
                                 }
                                 for (k = 0; k < count; k++)
                                     teams[i][k]->field_1670 = t;
-                                g_fg_6645c4->Notify_40(0x72, lead->field_9c, (int)t, 0, 0);
+                                g_6645c4->Notify_40(0x72, lead->field_9c, (int)t, 0, 0);
                             }
                         } else if (!(v < 1.0f) && field_200 == 0) {
                             field_28a = 1;
@@ -6302,11 +6239,11 @@ char Fg5CCWorld::Update_5CC990()
                             for (k = 0; k < count; k++)
                                 teams[i][k]->field_1670 = v;
                             if (v < 1000.0f && !field_289) {
-                                g_fg_6645c4->Notify_40(0x8d, lead->field_9c, 1000, 0, 0);
+                                g_6645c4->Notify_40(0x8d, lead->field_9c, 1000, 0, 0);
                                 field_289 = 1;
                             }
                             if (v < 500.0f && !field_288) {
-                                g_fg_6645c4->Notify_40(0x8e, lead->field_9c, 500, 0, 0);
+                                g_6645c4->Notify_40(0x8e, lead->field_9c, 500, 0, 0);
                                 field_288 = 1;
                             }
                             if (v < 1.0f) {
@@ -6323,7 +6260,7 @@ char Fg5CCWorld::Update_5CC990()
                                 for (k = 0; k < count; k++)
                                     teams[i][k]->field_1670 = -1.0f;
                                 field_28a = 0;
-                                g_fg_6645c4->Notify_40(0x73, lead->field_9c, 0, 0, 0);
+                                g_6645c4->Notify_40(0x73, lead->field_9c, 0, 0, 0);
                             }
                         }
                     }
@@ -6345,7 +6282,7 @@ char Fg5CCWorld::Update_5CC990()
                             if (field_200 == 0) {
                                 for (k = 0; k < count; k++)
                                     teams[i][k]->field_166c = 2000.0f;
-                                g_fg_6645c4->Notify_40(0x74, lead->field_9c, 0, 0, 0);
+                                g_6645c4->Notify_40(0x74, lead->field_9c, 0, 0, 0);
                             }
                         } else if (!(v < 1.0f) && field_200 == 0) {
                             v -= field_a8 + field_a8;
@@ -6364,7 +6301,7 @@ char Fg5CCWorld::Update_5CC990()
                             if (field_200 == 0) {
                                 for (k = 0; k < count; k++)
                                     teams[i][k]->field_166c = -1.0f;
-                                g_fg_6645c4->Notify_40(0x75, lead->field_9c, 0, 0, 0);
+                                g_6645c4->Notify_40(0x75, lead->field_9c, 0, 0, 0);
                             }
                         }
                     }

@@ -1,78 +1,13 @@
-// C_pnl_scbr — recovered vtable class (vtable 0x622E60, 61 slots).
-// 0x4B8CC0 is slot +0x4C; field offsets are provisional.
+// C_pnl_scbr — pnl_scbr, vtable 0x622E60 (61 slots: no slots of its own).
+// The ctor 0x4B8730 calls the panel-base ctor 0x4A0270: derives from
+// C_vt621F6C. 0x4B8CC0 overrides slot 19 (+0x4C).
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt621F6C.hpp"
 
-class C_pnl_scbr {
+class C_pnl_scbr : public C_vt621F6C {
 public:
-    virtual void slot_000();
-    virtual void slot_001();
-    virtual void slot_002();
-    virtual void slot_003();
-    virtual void slot_004();
-    virtual void slot_005();
-    virtual void slot_006();
-    virtual void slot_007();
-    virtual void slot_008(int a1);
-    virtual void slot_009();
-    virtual void slot_010();
-    virtual void slot_011();
-    virtual void slot_012();
-    virtual void slot_013();
-    virtual void slot_014();
-    virtual void slot_015();
-    virtual void slot_016();
-    virtual void slot_017();
-    virtual void slot_018();
-    virtual int M_4B8CC0();
-    virtual void slot_020();
-    virtual void slot_021();
-    virtual void slot_022();
-    virtual void slot_023();
-    virtual void slot_024();
-    virtual void slot_025();
-    virtual void slot_026();
-    virtual void slot_027();
-    virtual void slot_028();
-    virtual void slot_029();
-    virtual void slot_030();
-    virtual void slot_031();
-    virtual void slot_032();
-    virtual void slot_033();
-    virtual void slot_034();
-    virtual void slot_035();
-    virtual void slot_036();
-    virtual void slot_037();
-    virtual void slot_038();
-    virtual void slot_039();
-    virtual void slot_040();
-    virtual void slot_041();
-    virtual void slot_042();
-    virtual void slot_043();
-    virtual void slot_044();
-    virtual void slot_045();
-    virtual void slot_046();
-    virtual void slot_047();
-    virtual void slot_048();
-    virtual void slot_049();
-    virtual void slot_050();
-    virtual void slot_051();
-    virtual void slot_052();
-    virtual void slot_053();
-    virtual void slot_054();
-    virtual void slot_055();
-    virtual void slot_056();
-    virtual void slot_057();
-    virtual void slot_058();
-    virtual void slot_059();
-    virtual void slot_060();
-
-    char pad_04[0xc4 - 0x04];
-    int field_c4;                // +0xC4
-    char pad_c8[0xf2 - 0xc8];
-    unsigned char field_f2;      // +0xF2 panel kind (5)
-    char pad_f3[0xf8 - 0xf3];
     int field_f8;      // +0xF8
     int field_fc;      // +0xFC
     int field_100;     // +0x100
@@ -112,8 +47,7 @@ public:
     int field_1bc;               // +0x1BC
     unsigned char field_1c0, field_1c1, field_1c2, field_1c3, field_1c4, field_1c5;  // +0x1C0..+0x1C5
 
-    void Hook_4A0270();                  // shared base init at 0x4A0270
     C_pnl_scbr* Init_4B8730();
     void M_4B93B0(int a1, int a2);       // unresolved callee at 0x4B93B0
-    int M_4A1D50(int a1, int a2, void* a3); // unresolved callee at 0x4A1D50
+    int M_4B8CC0();                      // slot 19 override
 };

@@ -43,52 +43,10 @@ public:
 
 struct SGPoint { int x; int y; };
 
-class SGApp {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02();
-    virtual void V_0C(int a);
-    virtual void V_10(int a, int b);
-    int M_4217C0();
-    unsigned M_41C8A0(int a);
-    unsigned M_41C8E0();
-    unsigned M_41C880(int a);
-    void M_41C860(int a, int b);
-    void M_41C800(int a, int b);
-    void M_41C840();
-    SGPlayer* M_41F840();
-    int M_41F660(int a);
-    void M_421C70(int a);
-    void M_421C90(int a);
-    void M_5B1560(int a);
-    void M_5B8800();
-    void M_41F8A0();
-    void M_41F7F0(struct SGPoint* pt);
 
-    char pad_04[0x24 - 4];
-    SGOpts* opts_24;          // +0x24
-    void* hwnd_28;                // +0x28
-    char pad_2c[0x30 - 0x2c];
-    int f30;                      // +0x30
-    char pad_34[0x80 - 0x34];
-    int f80;                      // +0x80
-    char pad_84[0x90 - 0x84];
-    SGRpt* rpt_90;            // +0x90
-    char pad_94[0x1d8 - 0x94];
-    int mode_1d8;                 // +0x1D8
-};
-
-struct SGTbl { char pad[0x1bc]; int v[1]; };
-struct SGPly2 { char pad[0x528]; int f528; int f52c; int f530; int f534; int f538; int f53c; int f540; };
-
-class SGWorld {
-public:
-    int M_42D470();
-    void M_428460(int id);
-    char pad[0x15f8];
-    SGTbl* tbl_15f8;          // +0x15F8
-    char pad_15fc[0x1610 - 0x15fc];
-    SGPly2* ply_1610;         // +0x1610
-};
+#include "game/C_global_66451C.hpp"   // g_664520 (SGWorld view merged)
+#include "game/C_cluster_423AC0.hpp"   // its +0x1610 object (SGPly2 view merged)
+#include "game/S438120.hpp"            // its +0x15F8 object (SGTbl view merged)
 
 class SGObj { public: char pad[0x98]; int f98; char pad_9c[0xa2 - 0x9c]; char state_a2; };
 struct SGGameData { char pad[0x8ea8]; short count_8ea8; char pad_8eaa[0x8ecd - 0x8eaa]; unsigned char b8ecd; unsigned char b8ece; };
@@ -150,18 +108,9 @@ public:
     void* field_100;              // +0x100 row owner
 };
 
-class SGPanelSys {
-public:
-    SGPnl* M_48F970();
-    void M_49F770(const char* name, int a);
-    void* M_49F620();
-    int M_49F630(const char* name);
-    int M_47DA00();
-};
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
 
-extern SGApp* g_6645C4;
-extern SGWorld* g_664520;
-extern SGPanelSys g_66EA48;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_6542C4;
 extern int g_740684;
 extern int g_6645B4;
@@ -195,7 +144,6 @@ public:
     int Hit_445560(int x, int y, short* col, short* row, int* tile);
 };
 
-struct SGHelpApp { char pad[0xb48]; int help_mode_b48; };   // g_6645C4 +0xB48
 
 // Views used by the screen draw 0x4DB5A0 / key handler 0x4DC1E0.
 struct SGWin { void* pad_00; void* hwnd_4; };

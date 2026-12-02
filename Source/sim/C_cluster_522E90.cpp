@@ -1,33 +1,21 @@
-#include "C_cluster_522E90.hpp"
-#include "C_cluster_522D20.hpp"
+#include "sim/C_cluster_522EB0.hpp"
 
 #pragma intrinsic(memset)
 
 MATCH_FUNC(0x522E90)
-void C_cluster_522E90::M_522E90()
+void C_cluster_522D20::M_522E90()
 {
     field_10 = 0;
     field_14 = 0;
     field_18 = 0;
-    field_20 = field_1C;
+    field_20 = field_1c;
     field_38++;
 }
 
 
 // 0x522FF0 — sort the two coordinate pairs, clamp to +0x50/+0x54 and store.
-class TClipSpan {
-public:
-    char pad_00[0x50];
-    int field_50;                 // +0x50
-    int field_54;                 // +0x54
-    int field_58;                 // +0x58
-    int field_5c;                 // +0x5C
-    int field_60;                 // +0x60
-    int field_64;                 // +0x64
-    void SetRect_522FF0(int a1, int a2, int a3, int a4);
-};
 MATCH_FUNC(0x522FF0)
-void TClipSpan::SetRect_522FF0(int a1, int a2, int a3, int a4)
+void C_cluster_522EB0::SetRect_522FF0(int a1, int a2, int a3, int a4)
 {
     if (a1 > a3) {
         int t = a1;
@@ -63,14 +51,14 @@ void TClipSpan::SetRect_522FF0(int a1, int a2, int a3, int a4)
 
 // 0x523060 — clear the five +0x3C..+0x4C pools through the base reset first.
 MATCH_FUNC(0x523060)
-void C_cluster_522E90::M_523060()
+void C_cluster_522EB0::Begin_523060()
 {
     this->M_522E90();
-    memset(field_3C, 0, field_50 * 4);
+    memset(field_3c, 0, field_50 * 4);
     memset(field_40, 0, field_50 * 4);
     memset(field_44, 0, field_50 * 4);
     memset(field_48, 0, field_50 * 4);
-    memset(field_4C, 0, field_50 * 4);
+    memset(field_4c, 0, field_50 * 4);
 }
 #include "sim/S522E10Node.hpp"
 #include "sim/S522E10.hpp"
@@ -87,7 +75,7 @@ void C_cluster_522E90::M_523060()
 // The middle case walks with its own cursor (cur/s/tail reuse sets the
 // register assignment); store orders follow the original.
 MATCH_FUNC(0x5230F0)
-void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
+void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
 {
     if (y < field_60 || y > field_64)
         return;
@@ -104,41 +92,41 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
     if (x1 > field_5c)
         x1 = field_5c;
 
-    if (field_3C[y] == 0)
+    if (field_3c[y] == 0)
     {
-        T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+        T5230F0Span* n = (T5230F0Span*)M_522D90();
         n->prev_4 = 0;
         n->next_0 = 0;
         n->x0_8 = x0;
         n->x1_c = x1;
-        field_3C[y] = n;
+        field_3c[y] = n;
         field_40[y] = n;
         field_44[y] = x0;
         field_48[y] = x1;
-        field_4C[y]++;
+        field_4c[y]++;
         return;
     }
-    T5230F0Span* head = field_3C[y];
+    T5230F0Span* head = field_3c[y];
     T5230F0Span* tail = field_40[y];
     T5230F0Span* s;
     if (x0 <= field_44[y])
     {
         if (x1 < field_44[y] - 1)
         {
-            T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+            T5230F0Span* n = (T5230F0Span*)M_522D90();
             n->prev_4 = 0;
             n->next_0 = head;
             head->prev_4 = n;
             n->x0_8 = x0;
             n->x1_c = x1;
             field_44[y] = x0;
-            field_3C[y] = n;
-            field_4C[y]++;
+            field_3c[y] = n;
+            field_4c[y]++;
             return;
         }
         if (x1 >= field_48[y])
         {
-            field_4C[y] -= M_522E30(head->next_0, 0);
+            field_4c[y] -= M_522E30(head->next_0, 0);
             head->prev_4 = 0;
             head->next_0 = 0;
             head->x0_8 = x0;
@@ -164,10 +152,10 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
                 s->x1_c = x1;
                 return;
             }
-            field_3C[y] = head;
+            field_3c[y] = head;
             head->prev_4 = 0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-            field_4C[y]--;
+            field_4c[y]--;
             s = head;
         }
         return;
@@ -176,7 +164,7 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
     {
         if (x0 > field_48[y] + 1)
         {
-            T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+            T5230F0Span* n = (T5230F0Span*)M_522D90();
             n->prev_4 = tail;
             n->next_0 = 0;
             tail->next_0 = n;
@@ -184,7 +172,7 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
             n->x1_c = x1;
             field_48[y] = x1;
             field_40[y] = n;
-            field_4C[y]++;
+            field_4c[y]++;
             return;
         }
         s = tail;
@@ -206,7 +194,7 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
             field_40[y] = tail;
             tail->next_0 = 0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-            field_4C[y]--;
+            field_4c[y]--;
             s = tail;
         }
         return;
@@ -216,14 +204,14 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
         cur = cur->next_0;
     if (cur->x0_8 > x1 + 1)
     {
-        s = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+        s = (T5230F0Span*)M_522D90();
         s->prev_4 = cur->prev_4;
         s->next_0 = cur;
         cur->prev_4 = s;
         s->prev_4->next_0 = s;
         s->x0_8 = x0;
         s->x1_c = x1;
-        field_4C[y]++;
+        field_4c[y]++;
         return;
     }
     if (x0 < cur->x0_8)
@@ -243,7 +231,7 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
             cur->x1_c = tail->x1_c;
             cur->next_0 = tail->next_0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)tail);
-            field_4C[y]--;
+            field_4c[y]--;
             if (cur->next_0)
                 cur->next_0->prev_4 = cur;
             else
@@ -257,7 +245,7 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
         s = tail;
         tail = tail->next_0;
         ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-        field_4C[y]--;
+        field_4c[y]--;
     }
 }
 
@@ -267,7 +255,7 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
 // covered ones (0x522E10) and trim the next. The loop needs the explicit
 // `if (!s) break;` at its end for the original latch layout.
 MATCH_FUNC(0x5237A0)
-void C_cluster_522E90::M_5237A0(int x0, int x1, int y)
+void C_cluster_522EB0::M_5237A0(int x0, int x1, int y)
 {
     if (y < field_60 || y > field_64)
         return;
@@ -284,28 +272,28 @@ void C_cluster_522E90::M_5237A0(int x0, int x1, int y)
     if (x1 > field_5c)
         x1 = field_5c;
 
-    if (field_3C[y] == 0)
+    if (field_3c[y] == 0)
         return;
     if (x1 < field_44[y] || x0 > field_48[y])
         return;
     if (x0 <= field_44[y] && x1 >= field_48[y])
     {
-        M_522E30(field_3C[y], field_40[y]);
-        field_3C[y] = 0;
+        M_522E30(field_3c[y], field_40[y]);
+        field_3c[y] = 0;
         field_40[y] = 0;
-        field_4C[y] = 0;
+        field_4c[y] = 0;
         field_44[y] = 0;
         field_48[y] = 0;
         return;
     }
-    T5230F0Span* first = field_3C[y];
+    T5230F0Span* first = field_3c[y];
     T5230F0Span* tail = field_40[y];
     T5230F0Span* s = first;
     while (s->x1_c < x0)
         s = s->next_0;
     if (x0 > s->x0_8 && x1 < s->x1_c)
     {
-        T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+        T5230F0Span* n = (T5230F0Span*)M_522D90();
         n->prev_4 = s;
         n->next_0 = s->next_0;
         s->next_0 = n;
@@ -316,7 +304,7 @@ void C_cluster_522E90::M_5237A0(int x0, int x1, int y)
         n->x0_8 = x1 + 1;
         n->x1_c = s->x1_c;
         s->x1_c = x0 - 1;
-        field_4C[y]++;
+        field_4c[y]++;
         return;
     }
     if (x0 > s->x0_8)
@@ -338,14 +326,14 @@ void C_cluster_522E90::M_5237A0(int x0, int x1, int y)
                 s->next_0->prev_4 = s->prev_4;
             T5230F0Span* nx = s->next_0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-            field_4C[y]--;
+            field_4c[y]--;
             s = nx;
         if (!s)
             break;
     }
     if (s && x1 >= s->x0_8)
         s->x0_8 = x1 + 1;
-    field_3C[y] = first;
+    field_3c[y] = first;
     field_40[y] = tail;
     field_44[y] = first->x0_8;
     field_48[y] = tail->x1_c;
@@ -354,27 +342,27 @@ void C_cluster_522E90::M_5237A0(int x0, int x1, int y)
 // 0x5239A0 — rebuild from the union of two same-sized span sets: reset, then
 // re-add every span of a and b row by row, widened to 4-column alignment.
 MATCH_FUNC(0x5239A0)
-void C_cluster_522E90::M_5239A0(C_cluster_522E90* a, C_cluster_522E90* b)
+void C_cluster_522EB0::M_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b)
 {
-    M_523060();
+    Begin_523060();
     if (field_50 != a->field_50 || field_50 != b->field_50)
         return;
     if (field_54 != a->field_54 || field_54 != b->field_54)
         return;
     for (int i = 0; i < field_50; i++)
     {
-        T5230F0Span* s1 = a->field_3C[i];
-        T5230F0Span* s2 = b->field_3C[i];
+        T5230F0Span* s1 = a->field_3c[i];
+        T5230F0Span* s2 = b->field_3c[i];
         while (s1 || s2)
         {
             if (s1)
             {
-                M_5230F0(s1->x0_8 & ~3, s1->x1_c | 3, i);
+                ClipSpan_5230F0(s1->x0_8 & ~3, s1->x1_c | 3, i);
                 s1 = s1->next_0;
             }
             if (s2)
             {
-                M_5230F0(s2->x0_8 & ~3, s2->x1_c | 3, i);
+                ClipSpan_5230F0(s2->x0_8 & ~3, s2->x1_c | 3, i);
                 s2 = s2->next_0;
             }
         }

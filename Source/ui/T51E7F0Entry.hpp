@@ -1,0 +1,48 @@
+// T51E7F0Entry — the 0x1C-byte SLP shape object (RGE "TShape"): built by
+// 0x51E7F0 (here both as the ctor and as the matched M_51E7F0 body in
+// sim/free_sim.cpp), released by 0x51EAE0; 0x51EB90 frame rect (ui/free_ui.cpp),
+// 0x51EC30 hit test and 0x51EFF0 draw (sim/free_sim.cpp). One shared
+// declaration for the panel picture/background/button-state/list shapes, the
+// mouse pointer and the sim-side users.
+#pragma once
+
+#include "Function.hpp"
+
+class TDrawArea;
+class TField20Obj;
+
+// One 0x20-byte shape frame row of the +0x10 table (row 0 is the file header).
+struct TShapeRow {
+    int field_00;
+    int field_04;
+    int field_08;
+    int field_0c;
+    int width_10;                 // +0x10
+    int height_14;                // +0x14
+    int hotspot_x_18;             // +0x18
+    int hotspot_y_1c;             // +0x1C
+};
+
+class T51E7F0Entry {
+public:
+    int field_00;                 // +0x00 release mode (1 = malloc'd, 0 = resource)
+    int field_04;                 // +0x04 transfer argument (resource size)
+    void* field_08;               // +0x08 owned per-frame buffer
+    void* field_0c;               // +0x0C SLP data
+    TShapeRow* rows_10;           // +0x10 frame rows (+0x0C + 0x20)
+    unsigned char valid_14;       // +0x14 loaded
+    char pad_15[0x18 - 0x15];
+    int count_18;                 // +0x18 frame count
+    // sizeof == 0x1C
+
+    T51E7F0Entry(char* name, int id);   // 0x51E7F0
+    ~T51E7F0Entry();                    // 0x51EAE0
+    T51E7F0Entry* M_51E7F0(char* name, int id);
+    void M_51EAE0();
+    bool M_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
+    char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
+    char Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
+    char Draw_51EFF0(TField20Obj* area, int x, int y, int frame, int color); // panel view of the same area
+    int Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);   // mirrored variant
+    void M_51FA10(int index);
+};

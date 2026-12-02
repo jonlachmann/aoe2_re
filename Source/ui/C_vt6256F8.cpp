@@ -38,33 +38,11 @@ public:
     int M_4B2810(int a1);
     int M_4B2A50();
 };
-class T4F6850Q { public: int Latency_438910(int player); };
-class T4F6850Game {
-public:
-    char pad_00[0x15f8];
-    T4F6850Q* field_15f8;
-    void M_433350();
-    int M_42D470();
-    int M_42D490();
-    void M_428C20(int a, int b);
-    int M_42F680();
-};
-class T4F6850Chk { public: int M_5217F0(int v); };
-class T4F6850App {
-public:
-    char pad_00[0x90];
-    T4F6850Chk* field_90;
-    char pad_94[0x200 - 0x94];
-    int field_200;
-    void M_421EC0();
-    int M_4217C0();
-    int Get_5BAFF0(int index);
-    int Get_5BAF90(int index);
-    int Get_421A00(int index);
-};
+#include "game/C_global_66451C.hpp"   // g_664520
+#include "game/S438120.hpp"
+#include "sim/C_cluster_520CE0.hpp"
 class T4F6850Btn { public: void M_4AF980(int v); };
-extern T4F6850App* g_6645c4;
-extern T4F6850Game* g_664520;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -99,8 +77,8 @@ int C_vt6256F8::M_4F6850()
         }
     } else {
         if (!g_6645c4->field_200)
-            g_6645c4->M_421EC0();
-        if (g_6645c4->M_4217C0()) {
+            g_6645c4->Hook_421EC0();
+        if (g_6645c4->Get9AA_4217C0()) {
             g_664520->M_433350();
             if (field_d64 == 0) {
                 field_d64 = now;
@@ -108,7 +86,7 @@ int C_vt6256F8::M_4F6850()
                 field_d64 = now;
                 for (int i = 0; i < 8; i++) {
                     char buf[20];
-                    T4F6850Game* g = g_664520;
+                    C_global_66451C* g = g_664520;
                     int lat = g->field_15f8->Latency_438910(i + 1);
                     if (lat >= 0 && i != g_664520->M_42D470() - 1) {
                         if (latency_time_d68[i] == 0)
@@ -182,7 +160,7 @@ void C_vt6256F8::M_4FA930(int index, int flag)
 {
     int value = (flag == 1 && field_bb4 != 0)
         ? field_bb4
-        : ((T4F6850App*)g_6645c4)->Get_5BAFF0(index);
+        : g_6645c4->Get_5BAFF0(index);
     array_960[index]->M_4AF8F0(value);
     int id = array_960[index]->Get_4AF9F0();
     char* line1;
@@ -201,7 +179,7 @@ void C_vt6256F8::M_4FA9E0(int index, int flag)
     if (flag == 1 && field_bb8 != 0) {
         array_980[index]->SetState_F4(field_bb8 - 1);
     } else {
-        int v = ((T4F6850App*)g_6645c4)->Get_421A00(index);
+        int v = g_6645c4->GetIndexed9C0_421A00(index);
         if (v >= 0x32)
             v -= 0x32;
         array_980[index]->SetState_F4(v - 1);
@@ -221,7 +199,7 @@ void C_vt6256F8::M_4FAA80(int index, int flag)
         if (flag == 1 && field_bac != 0)
             v = field_bac;
         else {
-            v = ((T4F6850App*)g_6645c4)->Get_5BAF90(index);
+            v = g_6645c4->GetId_5BAF90(index);
             if (v >= 0x32)
                 v -= 0x32;
         }

@@ -2,16 +2,8 @@
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
-class T4B7650Obj {
-public:
-    int M_521470(int v);
-    int M_5217F0(int v);
-};
-struct T4B7650App {
-    char pad_00[0x90];
-    T4B7650Obj* field_90;
-};
-extern T4B7650App* g_6645c4;
+#include "sim/C_cluster_520CE0.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
 // active (+0x6C, +0x2FC) with no pending id and in state 1/3/4, fire 0x4B70F0
@@ -36,7 +28,7 @@ int C_cluster_4B7720::M_4B7650()
         if (t - field_388 >= 1000)
         {
             field_388 = t;
-            T4B7650Obj* o = g_6645c4->field_90;
+            C_cluster_520CE0* o = g_6645c4->field_90;
             if (o != 0)
             {
                 if (o->M_5217F0(field_384) != 0)

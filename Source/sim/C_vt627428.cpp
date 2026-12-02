@@ -14,15 +14,7 @@ int C_vt627428::Get_52CB60()
     return *(int*)((char*)this + 0x23c);
 }
 
-class App531120 {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void Notify_40(int msg, int player, int a, int b, int c);
-};
-extern App531120* g_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 struct Res531120 {
     float f[0x148 / 4];
@@ -149,13 +141,13 @@ void C_vt627428::M_531120()
             if (field_1EE == mode)
                 return;
             if (field_1EE != -1)
-                g_6645C4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
+                g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = mode;
-            g_6645C4->Notify_40(0x7c, owner_0C->id_9c, mode, 0, 0);
+            g_6645c4->Notify_40(0x7c, owner_0C->id_9c, mode, 0, 0);
             return;
         }
         if (field_1EE != -1) {
-            g_6645C4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
+            g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = -1;
         }
         Act531120* n = new Act531120(this, *id_1DC, -1, 0);

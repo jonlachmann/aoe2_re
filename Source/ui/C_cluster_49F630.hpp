@@ -1,11 +1,26 @@
-// C_cluster_49F630 — the panel-system object (single global instance at
-// 0x66EA48), methods 0x49F620..0x49FB00. Former per-TU views S49F620 /
-// S49F620Global / S49F620Sink (the 0x49F620 accessor owner) are this object:
-// every caller passes 0x66EA48 and 0x49F620 just returns its +0x10 word.
-// 0x49F650 inserts a 0x0C-byte node into the circular list headed at +0x14
-// after a name lookup misses; 0x49FA50 walks that same list by name bytes;
-// 0x49F960 unlinks and destroys one; 0x49F730 clears the +0x04..+0x1C panel
-// slots that still name a removed panel.
+// C_cluster_49F630 — the panel system (single global instance at 0x66EA48,
+// vtable 0x621F64), methods 0x49F4E0..0x4A00B0. Constructor 0x49F4E0 (run by
+// the static initialiser 0x49F4A0/0x49F4B0), destructor 0x49F570 (registered
+// with atexit through 0x49F4C0/0x49F4D0). Size 0xAE4.
+//
+// Former per-TU views, all the same object (every caller passes 0x66EA48):
+// S49F620 / S49F620Global / S49F620Sink, C_vt621F64, S49F770, S49FF20,
+// C_cluster_49FE60, T49FB60, C_global_66EA48, S422420Global, T426740Msg,
+// T5E5CF0ChatOwner, SGPanelSys, T4B3950Screens, T49F4E0, T49F570, E5DF_Ui,
+// T66EA48_421EC0, S49GetBulk.
+//
+// +0x04..+0x1C are panel slots (0x49F730 clears the ones naming a removed
+// panel); +0x14 heads the circular list of registered panels (0x49F650 inserts
+// a 0x0C-byte node after a name lookup misses, 0x49FA50 walks it by name,
+// 0x49F960 unlinks and destroys one). +0x20..+0xAC0 is a ten-slot palette
+// cache (0x49FB60 load/lookup, 0x49FE00 release).
+//
+// Virtual slots (vtable 0x621F64, two entries; never called through the
+// vtable by matched code): +0x00 0x49FFD0 (broadcast panel slot +0xE0),
+// +0x04 0x4A0000 (AND of panel slot +0xE4 over the list). They are declared
+// as plain methods: a C++ vptr would shift every field by 4 bytes in the
+// 64-bit native build, which addresses the guest object at 0x66EA48 with the
+// 32-bit layout. field_00 holds the vtable pointer (0x49F4E0 stores it).
 #pragma once
 
 #include "Function.hpp"
@@ -28,21 +43,70 @@ struct S49FA50Node {
 
 class C_cluster_49F630 {
 public:
-    int field_00;                 // +0x00 (unknown)
-    int field_04;                 // +0x04 panel slot (cleared by 0x49F730)
-    int field_08;                 // +0x08 panel slot (cleared by 0x49F730)
-    int field_0c;                 // +0x0C panel slot (cleared by 0x49F730)
+    int field_00;                 // +0x00 vtable 0x621F64 (see above)
+    int field_04;                 // +0x04 mouse-capture panel (0x48F970 get, 0x5BE8D0 set)
+    int field_08;                 // +0x08 panel slot (0x47D9F0 get)
+    int field_0c;                 // +0x0C panel slot (0x47DA00 get; 0x49F8E0 mirror of +0x10)
     int current_10;               // +0x10 current panel (0x49F620 accessor)
-    S49FA50Node* head_14;         // +0x14 circular list sentinel head
+    S49FA50Node* head_14;         // +0x14 circular list sentinel head (0x49F9F0)
     int count_18;                 // +0x18 node count
     int field_1c;                 // +0x1C panel slot (cleared by 0x49F730)
+    int array_20[10];             // +0x20 palette cache: HPALETTE per slot
+    char array_48[10 * 0x104];    // +0x48 palette cache: path per slot (0x104 each)
+    int array_a70[10];            // +0xA70 palette cache: reference count
+    int array_a98[10];            // +0xA98 palette cache: resource id
+    int field_ac0;                // +0xAC0 0x5ED9D6 result saved by 0x49FE60
+    int field_ac4;                // +0xAC4 1 while +0xAC0 is not held (ctor sets 1)
+    int field_ac8;                // +0xAC8
+    int field_acc;                // +0xACC set by 0x49FED0, cleared by 0x49FF20
+    int field_ad0;                // +0xAD0 value published through 0x61C2F8
+    int field_ad4;                // +0xAD4 flag (0x49FFA0 get, 0x49FFB0/0x49FFC0 set/clear)
+    int field_ad8;                // +0xAD8 1 once 0x49F9F0 captured +0xADC/+0xAE0
+    int field_adc;                // +0xADC 0x61C378(5) at init
+    int field_ae0;                // +0xAE0 0x61C378(8) at init
+                                  // sizeof == 0xAE4
 
+    // vtable 0x621F64 slots (non-virtual here, see above).
+    void Slot00_49FFD0();             // 0x49FFD0 (lifted only)
+    int Slot01_4A0000();              // 0x4A0000 (lifted only)
+
+    C_cluster_49F630* Init_49F4E0();  // 0x49F4E0 constructor
+    void Destroy_49F570();            // 0x49F570 destructor (lifted only)
     int Get_49F620();                 // 0x49F620 returns current_10
     int M_49F630(const char* name);   // 0x49F630 find registered panel by name
     int M_49F650(T49F650Key* key, int a2, int a3);
+    int M_49F6E0(const char* name);   // 0x49F6E0 unlink named node, keep panel (lifted only)
     void M_49F730(int panel);         // 0x49F730 forget a panel in the slots
+    int M_49F770(const char* name, int a2); // 0x49F770 activate panel by name
+    int M_49F7C0(int a1);             // 0x49F7C0 return to the capture panel (lifted only)
+    void M_49F850(int panel);         // 0x49F850 set the +0x0C panel (lifted only)
+    void M_49F8E0();                  // 0x49F8E0 refresh the +0x0C mirror
+    int M_49F910();                   // 0x49F910 (lifted only; +0x0C panel's +0x08)
     int M_49F960(const char* name);   // 0x49F960 unlink + destroy named node
     int M_49F9C0(T49F650Key* key);    // 0x49F9C0 named-node presence check
+    int M_49F9F0();                   // 0x49F9F0 allocate the list head
     S49FA50Node* M_49FA50(const char* name); // 0x49FA50 node lookup by name
-    void Hook_49FB00(int a1, int a2); // unresolved switch at 0x49FB00
+    void M_49FB00(int panel, int a2); // 0x49FB00 switch the current panel
+    int GetPalette_49FB60(char* name, int id, int flag); // 0x49FB60 HPALETTE
+    void M_49FE00(int palette);       // 0x49FE00 release a cached palette
+    void M_49FE60();                  // 0x49FE60
+    void M_49FE90();                  // 0x49FE90 (lifted only)
+    void M_49FED0();                  // 0x49FED0
+    void M_49FF20();                  // 0x49FF20
+    int Get_49FFA0();                 // 0x49FFA0 returns field_ad4
+    void Set_49FFB0();                // 0x49FFB0 field_ad4 = 1
+    void Clear_49FFC0();              // 0x49FFC0 field_ad4 = 0
+    void M_4A0040();                  // 0x4A0040 (lifted only)
+    void Mark_4A00B0();               // 0x4A00B0 flag every registered panel
+
+    // Linker-folded accessors (one body shared with other classes; native
+    // forwarding aliases in host/matched_pe_aliases.cpp and
+    // ui/C_cluster_49F630.cpp).
+    int Get_48F970();                 // 0x48F970 returns field_04
+    void Set_5BE8D0(int panel);       // 0x5BE8D0 field_04 = panel
+    int Get_47D9F0();                 // 0x47D9F0 returns field_08
+    int Get_47DA00();                 // 0x47DA00 returns field_0c
 };
+
+// The one instance (0x66EA48).
+extern C_cluster_49F630 g_66EA48;

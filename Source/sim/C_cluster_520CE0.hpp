@@ -1,10 +1,8 @@
-// C_cluster_520CE0 — cluster anchored at 0x520CE0 (sim region).
-// This TU carries the 2 byte-verified WIP searches. Their head fields sit at
-// different offsets (+0x80 and +0x7C), so no shared member field is declared.
+// C_cluster_520CE0 — the sound manager (sim region 0x520CC0..0x522C50).
+// Authoritative declaration; every TU that touches g_6645c4+0x90 uses it.
 #pragma once
 
 #include "Function.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 
 // Sound record built by 0x5210D0 (0x2E4 bytes, zero-filled): id, flags, name,
 // path, then the DirectSound buffer description/handle and the mp3 decoder
@@ -39,52 +37,71 @@ struct T5210D0Node {
     T5210D0Rec* rec_8;            // +0x08
 };
 
+// The sound manager: one 0x5C0 object, created by 0x41E070 (`new`, 0x520CC0)
+// into g_6645c4+0x90. Former per-TU views merged here: S52SetBulk (name/
+// setter block), T4EE210Obj (+0x78/+0x5B0), S520F60 (id counter), S520CC0 /
+// T520CC0 (ctor), plus the method-only views in ui/ and app/.
+// Lists at +0x7C (loaded sounds, T5210D0Node/T5210D0Rec) and +0x80 (a second
+// {prev,next,rec} chain whose records carry a DS buffer object at +0x4C).
 class C_cluster_520CE0 {
 public:
-    int field_0;                  // +0x00 key
-    char pad_04[0x08 - 0x04];     // +0x04..+0x08
+    int field_0;                  // +0x00 key / disable gate (nonzero = off)
+    int field_4;                  // +0x04 hwnd (ctor a2)
     int field_8;                  // +0x08
-    char pad_0c[0x10 - 0x0c];     // +0x0C..+0x10
+    int field_c;                  // +0x0C ctor a1 (config +0x410)
     int field_10[0x18];           // +0x10..+0x70 (0x60 bytes)
-    int field_70;                 // +0x70
+    int field_70;                 // +0x70 IDirectSound* (SetInt_520F50)
     int field_74;                 // +0x74
-    int field_78;                 // +0x78
+    int field_78;                 // +0x78 selector stored by 0x521090
     T5210D0Node* field_7c;        // +0x7C sound list head (search gate)
-    void* field_80;               // +0x80 node chain head
-    int field_84[0x41];           // +0x84..+0x188 (0x104 bytes)
-    int field_188[0x41];          // +0x188..+0x28C (0x104 bytes)
-    int field_28c[0x41];          // +0x28C..+0x390 (0x104 bytes)
-    int field_390[0x41];          // +0x390..+0x494 (0x104 bytes)
-    int field_494[0x41];          // +0x494..+0x598 (0x104 bytes)
+    int* field_80;                // +0x80 second node chain head
+    char name_84[0x104];          // +0x84..+0x188 sound directory
+    char name_188[0x104];         // +0x188..+0x28C
+    char name_28c[0x104];         // +0x28C..+0x390
+    char name_390[0x104];         // +0x390..+0x494
+    char name_494[0x104];         // +0x494..+0x598 base path ("<+0x494>game\\...")
     int field_598;                // +0x598 entry count
-    int field_59c;                // +0x59C
+    int field_59c;                // +0x59C next id (0x520F60)
     int field_5a0;                // +0x5A0
     int field_5a4;                // +0x5A4
     int field_5a8;                // +0x5A8
-    int field_5ac;                // +0x5AC
-    int field_5b0;                // +0x5B0 entry cursor
+    int field_5ac;                // +0x5AC volume passed to buffer +0x3C
+    int field_5b0;                // +0x5B0 entry cursor / validity counter
     int field_5b4;                // +0x5B4
     int field_5b8;                // +0x5B8
-    int field_5bc;                // +0x5BC
-    void Hook_521580();           // unresolved callee at 0x521580
-    void Hook_521500();
-    int Find_5219B0(int a2);
-    int Find_5219E0(int a2);
-    int M_5217F0(int a1);
-    int M_521780(int a1, int a2);
-    int M_5215F0(int a1);
-    int M_521DC0(int a1);
-    void M_521BE0(int a1);
-    int M_521470(int a1);
-    int M_521AC0(int a1);
+    void* field_5bc;              // +0x5BC handle for g_pfn_61c2f4/61c2ec
+                                  // sizeof == 0x5C0 (`new` size in 0x41E070)
+
+    C_cluster_520CE0(int a1, int a2);         // 0x520CC0 (for `new`; VC6 only)
+    C_cluster_520CE0* Init_520CC0(int a1, int a2); // 0x520CC0 same body, named
+    void M_520D20();                          // 0x520D20 full reset
+    void CopyName_520DD0(char* a1);           // 0x520DD0 -> name_84
+    void CopyName_520E10(char* a1);           // 0x520E10 -> name_188
+    void CopyName_520E50(char* a1);           // 0x520E50 -> name_28c
+    void CopyName_520E90(char* a1);           // 0x520E90 -> name_390
+    void CopyName_520ED0(char* a1);           // 0x520ED0 -> name_494
+    void SetInt_520F50(int v);                // 0x520F50 -> field_70
+    int M_520F60();                           // 0x520F60 field_59c++
+    void M_520F70(int id, int v);             // 0x520F70
+    int M_521090(int a1, int a2, int a3, int a4); // 0x521090
+    int M_5210D0(char* name, int a2, int a3); // 0x5210D0
+    int M_521470(int a1);                     // 0x521470
+    void M_5214E0();                          // 0x5214E0
+    void Hook_521500();                       // 0x521500
+    void Hook_521580();                       // 0x521580
+    int M_5215F0(int a1);                     // 0x5215F0
+    int M_521720(int a1);                     // 0x521720
+    int M_521780(int a1, int a2);             // 0x521780
+    int M_5217F0(int a1);                     // 0x5217F0
+    int Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
+    int Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
     int M_521A10(int a1);
-    void M_5214E0();
-    void M_522C30();
-    void M_522C50();
-    void M_5204C0();
-    void M_520D20();
-    int M_5210D0(char* name, int a2, int a3);
+    int M_521AC0(int a1);
+    void M_521BE0(int a1);
+    int M_521DC0(int a1);
     int M_5223E0(T5210D0Rec* rec);
     int M_522640(T5210D0Rec* rec);
     int M_522920(T5210D0Rec* rec);
+    void M_522C30();
+    void M_522C50();
 };

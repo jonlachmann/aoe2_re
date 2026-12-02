@@ -1,11 +1,20 @@
-#include "C_cluster_49FE60.hpp"
+// Panel system 0x66EA48 method 0x49FE60 (class: ui/C_cluster_49F630.hpp).
+// This TU also carries the 6-byte global function-pointer thunk at 0x5ED9D6
+// (no relation to the panel system). The target pointer lives in runtime data
+// at 0x61C0A8.
+#include "C_cluster_49F630.hpp"
+
+class T5ED9D6Thunk {
+public:
+    void M_5ED9D6();
+};
 
 extern void (*g_pfn_61c0a8)();
 extern int g_664528;
 extern int __stdcall sub_5ED9D6(int a1, int a2);   // unresolved callee at 0x5ED9D6
 
 MATCH_FUNC(0x49FE60)
-void C_cluster_49FE60::M_49FE60()
+void C_cluster_49F630::M_49FE60()
 {
     if (field_ac4 != 0) {
         field_ac0 = sub_5ED9D6(g_664528, 0);
@@ -14,7 +23,7 @@ void C_cluster_49FE60::M_49FE60()
 }
 
 MATCH_FUNC(0x5ED9D6)
-void C_cluster_49FE60::M_5ED9D6()
+void T5ED9D6Thunk::M_5ED9D6()
 {
     g_pfn_61c0a8();
 }

@@ -253,35 +253,12 @@ public:
 class T5E5CF0Path1C { public: char* M_464FD0(); };
 class T5E5CF0Cfg { public: char pad_00[0x2c]; int tile_div_2c; };
 
-class T5E5CF0App {
-public:
-    virtual void slot_000();
-    virtual void slot_004();
-    virtual void slot_008();
-    virtual void slot_00c();
-    virtual void slot_010();
-    virtual void slot_014();
-    virtual void slot_018();
-    virtual void slot_01c();
-    virtual char* GetString_020(int id);
-
-    void Add_41C800(int index, unsigned value);
-    void M_41F710();
-    int M_4217B0();
-
-    char pad_004[0x18];
-    T5E5CF0Path1C* path_1c;      // +0x1C
-    char pad_020[0x48];
-    T5E5CF0Cfg* cfg_68;          // +0x68
-    char pad_06c[0xae0];
-    int field_b4c;               // +0xB4C
-};
 
 class T5E5CF0Chat { public: void M_4A5CE0(int id, int a2, int a3, int a4, int a5);
                       void M_4A5D40(char* text, int a2, int a3, int a4, int a5); };
-class T5E5CF0ChatOwner { public: T5E5CF0Chat* Get_49F620(); };
+#include "ui/C_cluster_49F630.hpp"
 
-extern T5E5CF0App* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_664530;
 extern int g_64d4b8;
 extern int g_664570;
@@ -290,7 +267,6 @@ extern int g_7726b8;
 extern void* g_7726bc;
 extern unsigned g_7726c0;
 extern T5E5CF0Obj7DB* g_66db7c;
-extern T5E5CF0ChatOwner g_66ea48;
 
 // 0x5E5CF0 — world update (vtable slot +0xD0). Scales +0x114 by the game
 // speed, polls the +0x68->+0x25C0 turn source (0x426740, stats slot 0x0E),
@@ -379,7 +355,7 @@ char C_vt62D238::Update_5E5CF0()
         }
         if (res != 1)
         {
-            T5E5CF0Chat* chat = g_66ea48.Get_49F620();
+            T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.Get_49F620();
             if (chat)
                 chat->M_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
             game_0c->comm_1610->M_4241B0();
@@ -388,7 +364,7 @@ char C_vt62D238::Update_5E5CF0()
         i = curr_player_94;
         if (comm->M_424A60(players_4c[i]->view_x_168, players_4c[i]->view_y_16c, i) != 1)
         {
-            T5E5CF0Chat* chat = g_66ea48.Get_49F620();
+            T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.Get_49F620();
             if (chat)
                 chat->M_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
             game_0c->comm_1610->M_4241B0();
@@ -432,11 +408,11 @@ char C_vt62D238::Update_5E5CF0()
             if (res == 3)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = g_66ea48.Get_49F620();
+                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.Get_49F620();
                 if (chat)
                 {
                     char text[500];
-                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetString_020(0x2335), world_time_10);
+                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->slot08_41C900(0x2335), world_time_10);
                     chat->M_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
                 game_0c->comm_1610->M_4242F0();
@@ -445,11 +421,11 @@ char C_vt62D238::Update_5E5CF0()
             if (res == 2)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = g_66ea48.Get_49F620();
+                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.Get_49F620();
                 if (chat)
                 {
                     char text[500];
-                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetString_020(0x2336), world_time_10);
+                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->slot08_41C900(0x2336), world_time_10);
                     chat->M_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
                 game_0c->comm_1610->M_4242F0();
@@ -463,7 +439,7 @@ char C_vt62D238::Update_5E5CF0()
             if (res != 4)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = g_66ea48.Get_49F620();
+                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.Get_49F620();
                 if (chat)
                     chat->M_4A5CE0(0x2334, 0, 0x1c2, 0x64, 1);
                 game_0c->comm_1610->M_4242F0();
@@ -479,11 +455,11 @@ char C_vt62D238::Update_5E5CF0()
             if (res == 2)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = g_66ea48.Get_49F620();
+                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.Get_49F620();
                 if (chat)
                 {
                     char text[500];
-                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetString_020(0x2336), world_time_10);
+                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->slot08_41C900(0x2336), world_time_10);
                     chat->M_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
                 game_0c->comm_1610->M_4242F0();
@@ -511,7 +487,7 @@ char C_vt62D238::Update_5E5CF0()
         T5E5CF0Player** cur = &players_4c[curr_player_94];
         view_x_98 = (*cur)->view_x_168;
         view_y_9c = (*cur)->view_y_16c;
-        tile_scale_a0 = (float)map_34->tile_size_8eb4 * 2000.0f / g_6645c4->cfg_68->tile_div_2c;
+        tile_scale_a0 = (float)map_34->tile_size_8eb4 * 2000.0f / ((T5E5CF0Cfg*)g_6645c4->field_68)->tile_div_2c;
         delta_sec_a8 = world_time_delta_18 * 0.001f;
         sim_68->M_43A720();
         obj_6c->M_4CEDE0();
@@ -606,7 +582,7 @@ char C_vt62D238::Update_5E5CF0()
             if (f == 0)
             {
                 char path[500];
-                sprintf_5FCE14(path, "AILog\\%s.log", g_6645c4->path_1c->M_464FD0());
+                sprintf_5FCE14(path, "AILog\\%s.log", ((T5E5CF0Path1C*)g_6645c4->field_1C)->M_464FD0());
                 f = fopen_5FCE01(path, "a");
                 g_7726bc = f;
                 if (f == 0)
@@ -658,7 +634,7 @@ char C_vt62D238::Update_5E5CF0()
         fclose_5FCD00(g_7726bc);
         g_7726bc = 0;
     }
-    if (g_6645c4->M_4217B0() && g_6645c4->field_b4c)
+    if (g_6645c4->Get9A9_4217B0() && g_6645c4->field_B4C)
     {
         timeout_188 -= real_elapsed;
         if (timeout_188 <= 0)

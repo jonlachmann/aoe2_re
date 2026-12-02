@@ -12,17 +12,8 @@ public:
     int M_499660();
 };
 extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
-#include "ui/T4ECF80G.hpp"
-extern T4ECF80G* g_6645c4;
-#include "ui/T6645Ef.hpp"
-class C_cluster_520CE0 {
-public:
-    int M_5217F0(int a1);
-    void M_5215F0(int a1);
-    int M_521720(int a1);
-    int M_521780(int a1, int a2);
-    int M_521470(int a1);
-};
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_cluster_520CE0.hpp"
 
 // 0x498AD0 — mixer teardown dispatcher on the +0x114 gate. Reset the mixer
 // state through 499660, then switch on the +0x104 mode byte:
@@ -40,8 +31,8 @@ void S498DC0::M_498AD0()
     if (field_114 == 0)
         return;
     ((C_cluster_498AD0*)this)->M_499660();
-    T6645Ef* gt = (T6645Ef*)g_6645c4;
-    C_cluster_520CE0* child = (C_cluster_520CE0*)gt->field_90;
+    C_vt62C1E0* gt = g_6645c4;
+    C_cluster_520CE0* child = gt->field_90;
     switch ((unsigned char)field_104)
     {
     case 1:

@@ -1,7 +1,7 @@
 #include "C_cluster_4EE210.hpp"
 #include "matched_mem.h"
 
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_740690;
 
 // 0x4EE210 — do nothing when the +0x90 subobject is null; otherwise fill the
@@ -12,7 +12,7 @@ extern int g_740690;
 MATCH_FUNC(0x4EE210)
 void Free_4EE210()
 {
-    T4EE210Obj* sub = (T4EE210Obj*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90;
+    C_cluster_520CE0* sub = (C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90;
     if (sub == 0)
         return;
     if ((((T4EE210Global*)ADDR(g_6645c4)))->field_8 == -1)
@@ -26,9 +26,9 @@ void Free_4EE210()
         int v = ((T4EE210Gate*)(((T4EE210Global*)ADDR(g_6645c4)))->field_84)->field_254;
         if (v > -0x2328)
         {
-            ((T4EE210Obj*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->M_521780(
+            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->M_521780(
                 (((T4EE210Global*)ADDR(g_6645c4)))->field_8, v);
-            ((T4EE210Obj*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->M_5215F0(
+            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->M_5215F0(
                 (((T4EE210Global*)ADDR(g_6645c4)))->field_8);
         }
     }

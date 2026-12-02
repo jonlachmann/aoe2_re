@@ -1,6 +1,6 @@
 #include "C_global_6645C4.hpp"
 
-extern C_global_6645C4* g_p6645c4;             // global object pointer at 0x6645C4
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // array allocator
 extern void __cdecl Free_5F90B0(void* p);
 
@@ -16,8 +16,6 @@ public:
 
     int Get_4731E0(int a2);
 };
-#include "ui/T4ECF80G.hpp"
-extern T4ECF80G* g_6645c4;
 
 // 0x472EF0 — seven-argument grid setter. Call sites pass the +0x83C grid
 // object as `this` (not the 0x6645C4 global): reject a1/a2 outside +8 count and
@@ -25,19 +23,6 @@ extern T4ECF80G* g_6645c4;
 // 0x6645C4 object's vtable slot +0x24, parse it with 0x5FCFDC, and write the
 // 12-byte row selected by a1/a2 (value, then the three byte fields).
 extern int __cdecl sub_5FCFDC(char* a1);
-class TVt6645C4 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual int Vt_09(int a1, void* a2, int a3);   // slot +0x24
-};
 class S472EF0 {
 public:
     char pad_00[0x08];
@@ -58,7 +43,7 @@ void S472EF0::M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
     if (a7 > -1)
     {
         char buf[0x20];
-        ((TVt6645C4*)g_6645c4)->Vt_09(a7, buf, 0x20);
+        g_6645c4->slot09_41C920(a7, buf, 0x20);
         if (buf[0] != 0)
         {
             int r = sub_5FCFDC(buf);
@@ -115,7 +100,7 @@ void C_global_6645C4::M_4B0EA0(int a1)
     if (a1 == -1) {
         field_154 = 0;
     } else {
-        field_154 = g_p6645c4->Hook_41F6E0(a1);
+        field_154 = g_6645c4->Hook_41F6E0(a1);
     }
 }
 
@@ -908,16 +893,6 @@ void C_global_6645C4::M_53BD10(int a, int b)
     }
 }
 
-#include "sim/C_vt62C1E0.hpp"
-class S421Accessors {
-public:
-    void Set9B3_421B90(int v);
-    void Set9BE_421C20(int v);
-};
-class S421C00 {
-public:
-    void Set_421C30(int index, int v);
-};
 
 // 0x464610 — sync the global object's read/write bytes and nine-cell table:
 // read +0x123D/+0x123E (0x5BB140/0x5BB150), run 0x5BAB10 on this->+0x134, write
@@ -928,17 +903,16 @@ public:
 MATCH_FUNC(0x464610)
 void C_global_6645C4::Other_464610()
 {
-    unsigned char a = ((C_vt62C1E0*)g_p6645c4)->Get_5BB140();
-    unsigned char b = ((C_vt62C1E0*)g_p6645c4)->Get_5BB150();
-    ((C_vt62C1E0*)g_p6645c4)->M_5BAB10(field_134);
-    ((C_vt62C1E0*)g_p6645c4)->SetByte_5BB1E0(a);
-    ((C_vt62C1E0*)g_p6645c4)->SetByte_5BB1F0(b);
-    ((S421Accessors*)g_p6645c4)->Set9B3_421B90(field_11c);
-    ((S421Accessors*)g_p6645c4)->Set9BE_421C20(field_120);
+    unsigned char a = g_6645c4->Get_5BB140();
+    unsigned char b = g_6645c4->Get_5BB150();
+    g_6645c4->M_5BAB10(field_134);
+    g_6645c4->SetByte_5BB1E0(a);
+    g_6645c4->SetByte_5BB1F0(b);
+    g_6645c4->Set9B3_421B90(field_11c);
+    g_6645c4->Set9BE_421C20(field_120);
     for (int i = 0; i < 9; i++)
     {
-        S421C00* tbl = (S421C00*)g_p6645c4;
-        tbl->Set_421C30(i, array_128[i]);
+        g_6645c4->Set_421C30(i, array_128[i]);
     }
-    ((C_vt62C1E0*)g_p6645c4)->ConditionCA_421D90(field_13c);
+    g_6645c4->ConditionCA_421D90(field_13c);
 }

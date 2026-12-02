@@ -100,8 +100,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)
 void __cdecl sub_5F90B0(char* p);                        // free
 void __cdecl sub_619860(int color);
-class S525App { public: void M_41C800(int slot, int ms); };
-extern S525App* g_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_7407a4;
 struct S7407B0 { char pad_00[0x78]; short* field_78; };
 extern S7407B0* g_7407b0;
@@ -124,7 +123,7 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
         sub_499BC0(&name, name_00, ".shp");
         unsigned long t0 = timeGetTime();
         entry_1c = new T51E7F0Entry(name, field_10);
-        g_6645C4->M_41C800(0xb, timeGetTime() - t0);
+        g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
         sub_5F90B0(name);
     }
     field_24 = 0;

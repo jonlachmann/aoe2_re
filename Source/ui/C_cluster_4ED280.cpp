@@ -13,10 +13,7 @@ class C_cluster_4AF870 {
 public:
     int M_4AF870();
 };
-class S421FB0 {
-public:
-    int Get_421FB0();
-};
+#include "app/C_vt61DF78.hpp"   // basegame object (0x6645C4)
 
 // 0x4ED280 — dispatch the object's +0x10C slot (this, &field_97c, 0x24E,
 // 0x181, 0x1C, 0x1C, 0, 0); when nonzero dispatch +0x120 (this, &field_978,
@@ -112,7 +109,7 @@ void T4ED280Self::M_4ED180()
     }
     for (k = 0; k < 3; k++)
         ((S4AF400*)field_964[k])->M_4AF400((int*)field_964, 3);
-    switch (((S421FB0*)*(int*)ADDR(0x6645c4))->Get_421FB0())
+    switch (((C_vt61DF78*)*(int*)ADDR(0x6645c4))->Get_421FB0())
     {
     case 1:
         ((C_cluster_4AF870*)field_964[2])->M_4AF870();

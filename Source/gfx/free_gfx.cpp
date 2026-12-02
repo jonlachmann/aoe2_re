@@ -122,7 +122,7 @@ struct TPalFix44 {
     unsigned char r, g, b, pad;
 };
 extern TPalFix44 g_6521d8[];
-extern void* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern "C" __declspec(dllimport) void* __stdcall CreatePalette(const TLogPal44* pal);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
@@ -511,15 +511,7 @@ public:
     int Other_464290();
 };
 
-class T464FD0 {
-public:
-    int index_0;              // +0x00
-    char pad_04[0x08 - 0x04];
-    char** items_8;           // +0x08
-
-    char* Other_464FD0();
-    int M_464FF0();
-};
+#include "gfx/T464FD0.hpp"
 
 MATCH_FUNC(0x464FD0)
 char* T464FD0::Other_464FD0()

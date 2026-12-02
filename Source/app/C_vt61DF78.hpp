@@ -11,6 +11,10 @@
 #include "Function.hpp"
 
 // Subobject at [this+0x1b0] used by 0x4213D0.
+class C_cluster_520CE0;           // sound manager (sim/C_cluster_520CE0.hpp)
+class C_vt62D238;                 // game world (engine-late/C_vt62D238.hpp)
+class C_mouseptr;                 // mouse pointer (ui/C_mouseptr.hpp)
+
 class T42FAE0 {
 public:
     void M_42FAE0(char* buf, int size);
@@ -28,6 +32,17 @@ class T41CB00Saved;
 // Object returned by 0x41F840 (current player); +0xA2 is its type byte.
 class T41F840Player { public: char pad_00[0xa2]; unsigned char field_a2; };
 
+// 32-byte per-slot timing record at +0x554 + 32*slot (0x41C800 accumulates,
+// 0x41C860 writes +0x14, 0x41C880/0x41C8A0/0x41C8C0 read).
+struct TAppStat41C800 {
+    unsigned total_00;            // +0x00 accumulated
+    unsigned field_04;            // +0x04
+    char pad_08[0x14 - 0x08];
+    unsigned last_14;             // +0x14 last sample
+    unsigned high_18;             // +0x18 high-water
+    char pad_1c[0x20 - 0x1C];
+};
+
 // Mouse point unpacked from a WM_* lParam by 0x41F780.
 struct TMousePt41F780 { int x; int y; };
 
@@ -37,19 +52,19 @@ public:
     virtual int slot01_41CF70();
     virtual void slot_002();
     virtual void slot03_41BC00(int v);      // +0x0C (alias SetInt_41BC00)
-    virtual void slot_004();
+    virtual void slot_004(int a, int b);    // +0x10
     virtual void slot_005();
     virtual void slot_006();
     virtual void slot_007();
     virtual char* slot08_41C900(int id);    // +0x20 string by id (alias M_41C900)
     virtual char* slot09_41C920(int id, char* buf, int len);  // +0x24
     virtual void slot_010(int a, int b, int e, int c, int d);
-    virtual void slot_011();
+    virtual void* slot_011();               // +0x2C sound player object
     virtual void slot_012();
     virtual void slot_013();
     virtual void slot_014();
     virtual void slot_015();
-    virtual void slot_016();
+    virtual void Notify_40(int msg, int player, int a, int b, int c);  // +0x40
     virtual void slot_017();
     virtual void slot_018();
     virtual void slot_019();
@@ -126,40 +141,68 @@ public:
     virtual void slot86_4378C0();           // +0x158 (derived: 0x5BC500)
 
     // +0x00 vtable pointer
-    char pad_04[0x24 - 4];
+    unsigned char field_04;       // +0x04 current menu mode
+    char pad_05[0x08 - 0x05];
+    int field_08;                 // +0x08 sound id (0x4EDC70/0x4EE210)
+    int field_0C;                 // +0x0C sound id
+    char pad_10[0x1C - 0x10];
+    void* field_1C;               // +0x1C player-profile object (0x41CE50 family)
+    char pad_20[0x24 - 0x20];
     int field_24;                 // +0x24 parent/config object (a char*; kept int so the
                                   //       host build's field offsets stay put)
     void* field_28;               // +0x28 window handle (HWND)
-    char pad_2C[0x30 - 0x2C];
+    int field_2C;                 // +0x2C window active
     int field_30;                 // +0x30
     int field_34;                 // +0x34, result of the 0x49FB60 build
-    char pad_38[0x60 - 0x38];
+    char pad_38[0x5C - 0x38];
+    int field_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
     int field_60;                 // +0x60 bring-up error code
-    char pad_64[0x6C - 0x64];
+    char pad_64[0x68 - 0x64];
+    void* field_68;               // +0x68 map/view config (+0x2C tile divisor)
     int field_6c;                 // +0x6C DirectDraw object
-    char pad_70[0x74 - 0x70];
+    char field_70;                // +0x70 (0x627094 compares with 3)
+    char pad_71[0x74 - 0x71];
     int field_74;                 // +0x74
-    char pad_78[0x88 - 0x78];
+    char pad_78[0x7C - 0x78];
+    int* field_7C;                // +0x7C int table (0x41F6C0)
+    void* field_80;               // +0x80 music/screen object
+    void* field_84;               // +0x84 sound gate object
     short field_88;               // +0x88 sound-table count
     char pad_8a[0x8C - 0x8A];
     int field_8c;                 // +0x8C sound table (int* of entries)
-    char pad_90[0x1B0 - 0x90];
+    C_cluster_520CE0* field_90;   // +0x90 sound manager
+    char pad_94[0x1B0 - 0x94];
     void* field_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
-    char pad_1B4[0x1D8 - 0x1B4];
+    char pad_1B4[0x1D4 - 0x1B4];
+    void* field_1D4;              // +0x1D4 registry context (0x4BE010/0x4BE080)
     int field_1D8;                // +0x1D8 game mode
-    int field_1DC;                // +0x1DC
+    int field_1DC;                // +0x1DC game screen/state
     int field_1E0;                // +0x1E0
-    char pad_1E4[0x1F4 - 0x1E4];
+    char pad_1E4[0x1E8 - 0x1E4];
+    C_mouseptr* field_1E8;        // +0x1E8 mouse pointer (cursor set)
+    char pad_1EC[0x1F4 - 0x1EC];
     int field_1f4;                // +0x1F4 cursor enable
     int field_1f8;                // +0x1F8
     int field_1fc;                // +0x1FC current cursor
     int field_200;                // +0x200 active flag
     int field_204;                // +0x204 early-exit flag
-    char pad_208[0x41C - 0x208];
-    int field_41c;                // +0x41C world/scene object
-    char pad_420[0x430 - 0x420];
+    char pad_208[0x20C - 0x208];
+    int field_20C;                // +0x20C 12-byte record table (0x41F6A0)
+    char text_210[4];             // +0x210 install directory (length unknown)
+    char pad_214[0x41C - 0x214];
+    C_vt62D238* field_41c;        // +0x41C game world
+    int field_420;                // +0x420 redraw-pending flag (0x422420)
+    short field_424;              // +0x424
+    char pad_426[0x430 - 0x426];
     char text_430[0x100];         // +0x430
-    char pad_530[0x924 - 0x530];
+    char pad_530[0x534 - 0x530];
+    int field_534;                // +0x534 counter (0x41C840)
+    int field_538;                // +0x538 counter (0x41C850)
+    char pad_53C[0x540 - 0x53C];
+    unsigned field_540;           // +0x540 stats sample count (0x41C8E0)
+    char pad_544[0x554 - 0x544];
+    TAppStat41C800 stats_554[30]; // +0x554 per-slot timing stats (0x41C800..0x41C8C0)
+    char pad_914[0x924 - 0x914];
     // +0x924..+0x9D4: the 0xB0-byte options block (memset by 0x41B760, handed
     // to the +0x1B0 subobject by 0x4213D0).
     float field_924;              // +0x924
@@ -171,19 +214,37 @@ public:
     unsigned char field_9AC;      // +0x9AC
     unsigned char field_9AD;      // +0x9AD
     unsigned char field_9AE;      // +0x9AE
-    char pad_9AF[0x9B1 - 0x9AF];
+    unsigned char field_9AF;      // +0x9AF
+    unsigned char field_9B0;      // +0x9B0
     unsigned char field_9B1;      // +0x9B1
-    char pad_9B2[0x9BE - 0x9B2];
+    unsigned char field_9B2;      // +0x9B2
+    unsigned char field_9B3;      // +0x9B3
+    unsigned char field_9B4;      // +0x9B4
+    unsigned char array_9B5[9];   // +0x9B5 per-player flag bytes (bit 0: 0x421BB0, bit 1: 0x421BD0)
     unsigned char field_9BE;      // +0x9BE
-    char pad_9BF[0x9C9 - 0x9BF];
+    unsigned char field_9BF;      // +0x9BF
+    unsigned char array_9C0[9];   // +0x9C0 per-player bytes (0x421A00 bounds index < 9)
     unsigned char field_9C9;      // +0x9C9
     unsigned char field_9CA;      // +0x9CA
-    char pad_9CB[0x9D4 - 0x9CB];
+    char pad_9CB[0x9CC - 0x9CB];
+    int field_9CC;                // +0x9CC (read back as float by 0x421D20)
+    unsigned char field_9D0;      // +0x9D0
+    char pad_9D1[0x9D4 - 0x9D1];
     int field_9D4;                // +0x9D4
     int field_9D8;                // +0x9D8
-    char pad_9DC[0x1090 - 0x9DC];
+    int field_9DC;                // +0x9DC
+    int field_9E0;                // +0x9E0 profile ready
+    int array_9E4[(0xA10 - 0x9E4) / 4]; // +0x9E4 (0x422210/0x422220)
+    int array_A10[0x40];          // +0xA10 (0x422240 clears, 0x422290 reads index < 9)
+    char pad_B10[0xB44 - 0xB10];
+    int field_B44;                // +0xB44
+    int field_B48;                // +0xB48 help mode
+    int field_B4C;                // +0xB4C
+    char pad_B50[0x108C - 0xB50];
+    int field_108C;               // +0x108C (read back as float by 0x421D10)
     int field_1090;               // +0x1090
-    char pad_1094[0x10A4 - 0x1094];
+    unsigned char field_1094;     // +0x1094
+    unsigned char array_1095[0x10A4 - 0x1095]; // +0x1095 per-player bytes
     // sizeof == 0x10A4 (guest)
 
     // Base methods matched in sim/C_vt62C1E0.cpp / game/free_game.cpp.
@@ -203,7 +264,7 @@ public:
     void M_421B10(unsigned char a, unsigned char b, unsigned char c);
     void Set9AE_421B40(unsigned char v);
     void Set9B1_421B70(unsigned char v);
-    void Set9BE_421C20(unsigned char v);
+    void Set9BE_421C20(int v);    // callers pass a full dword (0x464610)
     void SetC9_421CF0();
     void SetCA_421D00();
     void ClearC9_421D30();
@@ -213,13 +274,87 @@ public:
     void Hook_421E60();
     void Hook_421EC0();
     int Get_422320();
+    // Accessors over +0x924..+0x1094 matched in game/free_game.cpp.
+    void Set9BF_421710(unsigned char v);
+    void SetB44_421720(int v);
+    int GetB44_421730();
+    unsigned char Get9BF_421740();
+    int Get9D8_421790();
+    int Get9AD_4217F0();
+    int Get9AE_421800();
+    int Get9B0_421810();
+    int Get9B2_421840();
+    int Get9B4_421850();
+    unsigned char GetIndexed9B5_4219D0(int index);
+    int Get9BE_4219E0();
+    void M_421AF0(int v);
+    void Set9B0_421B50(unsigned char v);
+    void Set9D0_421B60(unsigned char v);
+    void Set9B2_421B80(unsigned char v);
+    void Set9B3_421B90(int v);    // callers pass a full dword (0x464610)
+    void Clear9B4_421BA0(unsigned char unused);
+    void SetBit_421BB0(int index, unsigned char v);
+    void Set_421C00(int index, unsigned char v);
+    void Set_421C30(int index, int v);  // 0x464610 zero-extends the byte
+    void Set1094_421C50(unsigned char v);
+    void Set_421C60(unsigned char v);
+    void Set9CC_421CD0(int v);
+    float Get108C_421D10();
+    float Get9CC_421D20();
+    unsigned char GetC9_421D50();
+    unsigned char GetCA_421D60();
+    void GetBounds_422290(int index, int* out);
+    void Set_422330(int v);
+    int M_421860(int index);      // bit 0 of array_9B5[index]
+    int Get9D0_421820();          // game/C_cluster_421820.cpp
+    int Get_421880(int index);    // game/C_cluster_421880.cpp: array_9B5[index] >> 1
+    int M_4218A0(int a1);
+    void Set924Raw_421A70(int v); // game/C_cluster_421430.cpp
+    int M_421A50();
+    void M_421CB0();
+    void M_421CC0();
+    void M_421F20();
+    void M_421F60(int w, int h);
+    void M_421F90(int v);
+    int Get_421FB0();
+    int M_422440();
+    void M_421BD0(int index, unsigned char v);  // bit 1 of array_9B5[index]
+    void M_41F5F0();              // 0x41F5F0 (app/free_app.cpp)
+    bool M_422180(int a1);        // 0x422180 compare the +0x24 object's +0x518 name
+    // Methods matched in app/free_app.cpp.
+    void* Add_41C800(int index, unsigned value);  // returns this + 32*index
+    void Inc_41C840();
+    void Inc_41C850();
+    void M_41C860(int index, int value);
+    unsigned M_41C880(int index);
+    unsigned M_41C8A0(int index);
+    unsigned M_41C8C0(int index);
+    unsigned Get_41C8E0();
+    int M_41CE50();
+    int M_41CE60();
+    void M_41CE70(int v);
+    void M_41CF60();
+    int M_41EEE0(int a1, int a2, int a3);
+    int M_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6);
+    void* Entry_41F6A0(int index);  // 12-byte record at field_20C + 12*index
+    int M_41F6C0(int index);
+    int Hook_41F6E0(int i);
+    int Find_41F880(int value);
+    int M_41F8A0();
+    void M_41F8B0();
+    int M_41F470();               // app/C_cluster_41F470.cpp
+    void M_41F540();
+    void M_41F920();              // app/C_cluster_48B300_member_1E8.cpp
+    int M_41FAA0(int a1);
     // Base methods the matched bodies call that are still lifted only.
+    void M_41F7F0(TMousePt41F780* pt);
+    void M_41F710();
     T41CB00Saved* M_41CB00(char* name, int a2);
     T41F840Player* M_41F840();
     int Get9B1_421830();
     int Get9AB_4217D0();
     int Get9AC_4217E0();
-    int IsZero928_421770();
+    bool IsZero928_421770();
     int Get9B3_4219F0();
     int GetIndexed9C0_421A00(int index);
     unsigned char Get1094_421A20();
@@ -231,7 +366,7 @@ public:
     int Get_422210(int index);
     void Set_422220(int index, int v);
     void Clear_422240(int index);
-    void M_422420();
+    void Mark_422420();           // 0x422420 (game/free_game.cpp)
 
     bool M_4208B0(int a, int b, int c, int d);
     char* M_41C900(int id);

@@ -891,8 +891,7 @@ public:
 };
 class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
 class S418930List { public: S418930Grp* Get_5EB0F0(int id); };
-class S418930App { public: char pad_00[0x41c]; S418930List* list_41c; };
-extern S418930App* g_app_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class S418930Map { public: float F_4A71D0(S418930Pt p); };
 
 class S418930AI {
@@ -1096,7 +1095,7 @@ int C_vt61D890::Order_418930()
     }
 
     if (self->unit_04->field_78 != -1) {
-        S418930Grp* g = g_app_6645c4->list_41c->Get_5EB0F0(self->unit_04->field_78);
+        S418930Grp* g = ((S418930List*)g_6645c4->field_41c)->Get_5EB0F0(self->unit_04->field_78);
         if (g != 0 && g->field_f4 == 1 && g->F_46E810(0) == 1
             && g->F_46C770(self->unit_04->id_04, -1) == 0 && self->field_30 != 0x25B) {
             self->V_54(1);

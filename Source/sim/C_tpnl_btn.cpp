@@ -47,20 +47,14 @@ public:
     int M_4B0BA0(int x, int y);
 };
 
-// Global app object: +0x149C focus panel; 0x41F840 returns the current
+// Game object g_6645c4: +0x149C focus panel; 0x41F840 returns the current
 // player record (+0x158 its color shape).
-class S41F840Lookup {
-public:
-    char pad_00[0x149c];
-    C_tpnl_btn_parent* field_149c;
-    int Entry_41F840();
-};
+#include "sim/C_vt62C1E0.hpp"
 struct S5A6030Player {
     char pad_00[0x158];
     C_tpnl_btn_shape* field_158;
 };
 
-extern S41F840Lookup* g_6645c4;
 extern int g_74079c;
 // GDI calls are real dllimports: VC6 caches the IAT slots of SelectObject and
 // TextOutA in ebx/ebp (function-pointer variables are reloaded per call).
@@ -252,7 +246,7 @@ void C_tpnl_btn::draw_5A6030()
     slot_010(0);
     if (field_2e8 != 0 && field_2f0 != -1 && field_20->Lock_45FD90((int)"tpnl_btn::draw", 1))
     {
-        if (field_40 == g_6645c4->field_149c)
+        if (field_40 == (C_tpnl_btn_parent*)g_6645c4->field_149c)
         {
             field_2e8->Draw_51EFF0(field_20, field_c - 14, field_10 - 14, field_2f0 + (field_204 != 0), 0);
             field_20->SetClipBounds_460740(field_c, field_10, field_c + 0x25, field_10 + 0x25);
@@ -297,9 +291,9 @@ void C_tpnl_btn::draw_5A6030()
                 g_74079c = 1;
                 sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             }
-            if (((S5A6030Player*)g_6645c4->Entry_41F840())->field_158 != 0)
+            if (((S5A6030Player*)g_6645c4->M_41F840())->field_158 != 0)
             {
-                sub_619860(((S5A6030Player*)g_6645c4->Entry_41F840())->field_158->field_c);
+                sub_619860(((S5A6030Player*)g_6645c4->M_41F840())->field_158->field_c);
                 field_158->Draw_51EFF0(field_20, x, y, frame, field_2ec);
             }
             else

@@ -28,7 +28,7 @@ void C_vt62B198::Init_598350()
     ((T475980*)this)->Init_475980();
 }
 
-extern SApp98* g_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x598B10 — creatable-type placement check at (x, y): run the base check
 // 0x47A080, then (when a10) scan the map tiles within 8 of the point for an
@@ -104,11 +104,11 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
                             if (dx < orx + w && ory + h > dy) {
                                 if (out)
                                     *out = obj->id_4;
-                                if (g_6645c4->f1d8 == 7) {
-                                    SObjB98* o = g_6645c4->objs_41c->Find_5EA420(obj->id_4);
-                                    int idx = g_6645c4->f424;
+                                if (g_6645c4->field_1D8 == 7) {
+                                    SObjB98* o = ((SObjList98*)g_6645c4->field_41c)->Find_5EA420(obj->id_4);
+                                    int idx = g_6645c4->field_424;
                                     if (idx != -1 && o->type_8->kind_4 >= 0x46
-                                        && o->M_537330(g_6645c4->Player_41F840(), idx, 0) == 1)
+                                        && o->M_537330(g_6645c4->M_41F840(), idx, 0) == 1)
                                         return 9;
                                 }
                                 return 6;
