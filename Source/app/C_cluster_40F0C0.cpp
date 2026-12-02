@@ -8,6 +8,61 @@ extern "C" int isdigit(int);
 extern "C" int isalpha(int);
 #endif
 
+// Recursive rule-condition evaluator: node kind 3 calls the operator, id 0
+// is NOT of the next subtree, ids 1..6 are AND/XOR/OR/NOR/XNOR/NAND of two.
+MATCH_FUNC(0x40E710)
+int C_cluster_40F0C0::Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx)
+{
+    C_cluster_40F0C0_Node* n = &r->nodes[(*idx)++];
+    if (n->kind == 3)
+        return ops[n->id].Call_410710(n->arg[0], n->arg[1], n->arg[2], n->arg[3]);
+    if (n->id == 0)
+        return Eval_40E710(r, idx) == 0;
+    int a = Eval_40E710(r, idx);
+    int b = Eval_40E710(r, idx);
+    switch (n->id) {
+    case 1: return a && b;
+    case 2: return (a && !b) || (!a && b);
+    case 3: return a || b;
+    case 4: return !a && !b;
+    case 5: return (a && b) || (!a && !b);
+    case 6: return !a || !b;
+    }
+    return 0;
+}
+
+// 0x410710 — operator call. kind 1 dispatches through argc_0c (0..4 leading
+// arguments), kind 2 memoizes a nullary call, otherwise the last value is
+// returned. The stored fn_10 is called with the selected number of arguments.
+// WIP: our switch dispatches the default through the shared tail (208 bytes);
+// the original keeps an early dec/return block before the case bodies (179).
+WIP_FUNC(0x410710)
+int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
+{
+    switch (kind_00)
+    {
+    case 1:
+        switch (argc_0c)
+        {
+        case 0: value_08 = ((int (*)())fn_10)(); break;
+        case 1: value_08 = ((int (*)(int))fn_10)(a); break;
+        case 2: value_08 = ((int (*)(int, int))fn_10)(a, b); break;
+        case 3: value_08 = ((int (*)(int, int, int))fn_10)(a, b, c); break;
+        case 4: value_08 = ((int (*)(int, int, int, int))fn_10)(a, b, c, d); break;
+        }
+        return value_08;
+    case 2:
+        if (!valid_04)
+        {
+            value_08 = ((int (*)())fn_10)();
+            valid_04 = 1;
+        }
+        return value_08;
+    default:
+        return value_08;
+    }
+}
+
 // Tokenizer: skips blanks, reads a new line on NUL or ';' (comment), returns
 // 2 with the token in `token` and its kind in `state`, 1 at EOF, 0 on error.
 // The `done` flags are what let VC6 thread the loop exits (no rotated header)

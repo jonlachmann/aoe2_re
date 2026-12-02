@@ -4,8 +4,46 @@
 #pragma once
 
 #include "Function.hpp"
+#include "C_vt62B198.hpp"
 
-class C_vt62B0A8 {
+// Type-0x50 object-type record (built as T5961B0 by 0x59B8A0, 0x214 bytes).
+// The type-0x46 base part (+0x000..+0x1B7) is loaded by S7CE0::Load_597CE0
+// (body in Source/sim/free_sim.cpp).
+class S7CE0 {
 public:
+    int Load_597CE0(int fd, void** tbl2, void** tbl3);
+};
+
+class C_vt62B0A8 : public C_vt62B198 {
+public:
+    void* f1b8;             // +0x1b8
+    void* f1bc;             // +0x1bc
+    char f1c0;              // +0x1c0
+    char pad1c1;
+    short f1c2;             // +0x1c2
+    char f1c4;              // +0x1c4
+    char pad1c5;
+    short f1c6;             // +0x1c6
+    short f1c8;             // +0x1c8
+    short f1ca;             // +0x1ca
+    short f1cc;             // +0x1cc
+    char f1ce;              // +0x1ce
+    char pad1cf;
+    short f1d0[4];          // +0x1d0
+    int f1d8[4];            // +0x1d8
+    int f1e8[4];            // +0x1e8
+    short f1f8;             // +0x1f8
+    short f1fa;             // +0x1fa
+    void* f1fc;             // +0x1fc
+    char f200;              // +0x200
+    char pad201[3];
+    int f204;               // +0x204
+    int f208;               // +0x208
+    short f20c;             // +0x20c
+    char f20e[6];           // +0x20e
+
+    int Load_596480(int fd, void** tbl2, void** tbl3);
     void Init_596A60();
+    char Check_597230(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
+                      char a8, char a9, char a10, SObj98* skip, char mode);
 };

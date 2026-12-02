@@ -1,0 +1,98 @@
+// C_vt61CD2C — vtable class 0x61CD2C (skeleton: Source/skeleton/app/
+// C_vt61CD2C_61CD2C.h holds all slots). Move-to action: ctor 0x4073F0
+// (Source/app/free_app.cpp, Sc4073F0), 0x44 bytes.
+#pragma once
+
+#include "Function.hpp"
+
+class T407650AI {
+public:
+    char pad_00[0x184];
+    int field_184;               // +0x184
+    int Get_412BD0();
+    int F_419810();
+    int F_419960();
+    void F_419980();
+};
+class T407650Obj;
+class T407650World { public: T407650Obj* Get_5EA420(int id); };
+class T407650Player { public: char pad_00[0x8c]; T407650World* world_8c; };
+class T407650Obj {
+public:
+    virtual void V_00();
+    int id_04;                   // +0x04
+    char pad_08[4];
+    T407650Player* owner_0c;     // +0x0c
+    char pad_10[0x28];
+    float x_38, y_3c, z_40;      // +0x38
+    char pad_44[4];
+    unsigned char state_48;      // +0x48
+};
+class T407650Unit {
+public:
+    virtual void U_000(); virtual void U_004(); virtual void U_008(); virtual void U_00C(); virtual void U_010(); virtual void U_014();
+    virtual void U_018(); virtual void U_01C(); virtual void U_020(); virtual void U_024(); virtual void U_028(); virtual void U_02C();
+    virtual void U_030(); virtual void U_034(); virtual void U_038(); virtual void U_03C(); virtual void U_040(); virtual void U_044();
+    virtual void U_048(); virtual void U_04C(); virtual void U_050(); virtual void U_054(); virtual void U_058(); virtual void U_05C();
+    virtual void U_060(); virtual void U_064(); virtual void U_068(); virtual void U_06C(); virtual void U_070(); virtual void U_074();
+    virtual void U_078(); virtual void U_07C(); virtual void U_080(); virtual void U_084(); virtual void U_088(); virtual void U_08C();
+    virtual void U_090(); virtual void U_094(); virtual void U_098(); virtual void U_09C(); virtual void U_0A0(); virtual void U_0A4();
+    virtual void U_0A8(); virtual void U_0AC(); virtual void U_0B0(); virtual void U_0B4(); virtual void U_0B8(); virtual void U_0BC();
+    virtual void U_0C0(); virtual void U_0C4(); virtual void U_0C8(); virtual void U_0CC(); virtual void U_0D0(); virtual void U_0D4();
+    virtual void U_0D8(); virtual void U_0DC(); virtual void U_0E0(); virtual void U_0E4(); virtual void U_0E8(); virtual void U_0EC();
+    virtual void U_0F0(); virtual void U_0F4(); virtual void U_0F8(); virtual void U_0FC(); virtual void U_100(); virtual void U_104();
+    virtual void U_108(); virtual void U_10C(); virtual void U_110(); virtual void U_114(); virtual void U_118(); virtual void U_11C();
+    virtual void U_120(); virtual void U_124(); virtual void U_128(); virtual void U_12C(); virtual void U_130(); virtual void U_134();
+    virtual void U_138(); virtual void U_13C(); virtual void U_140(); virtual void U_144(); virtual void U_148(); virtual void U_14C();
+    virtual void U_150(); virtual void U_154(); virtual void U_158(); virtual void U_15C(); virtual void U_160(); virtual void U_164();
+    virtual void U_168(); virtual void U_16C(); virtual void Notify_170(int a, int b, int c, int d, int e, int f); virtual void U_174(); virtual void U_178(); virtual void U_17C();
+    virtual void U_180(); virtual void U_184(); virtual void U_188(); virtual void U_18C(); virtual void U_190(); virtual void U_194();
+    virtual void U_198(); virtual void U_19C(); virtual void U_1A0(); virtual void U_1A4(); virtual void U_1A8(); virtual void U_1AC();
+    virtual void U_1B0(); virtual void U_1B4(); virtual void U_1B8(); virtual void U_1BC(); virtual void U_1C0(); virtual void U_1C4();
+    virtual void U_1C8(); virtual void U_1CC(); virtual void U_1D0(); virtual void U_1D4(); virtual void U_1D8(); virtual void U_1DC();
+    virtual void U_1E0(); virtual void U_1E4(); virtual void U_1E8(); virtual void U_1EC(); virtual void U_1F0(); virtual void U_1F4();
+    virtual void U_1F8(); virtual void U_1FC(); virtual void U_200(); virtual void U_204(); virtual void U_208(); virtual void U_20C();
+    virtual void U_210(); virtual void U_214(); virtual void U_218(); virtual void U_21C(); virtual void U_220(); virtual void U_224();
+    virtual void U_228(); virtual void U_22C(); virtual void U_230(); virtual void U_234(); virtual void U_238(); virtual void U_23C();
+    virtual void U_240(); virtual void U_244(); virtual void U_248(); virtual void U_24C(); virtual void U_250(); virtual void U_254();
+    virtual void U_258(); virtual void U_25C(); virtual void U_260(); virtual void U_264(); virtual void U_268(); virtual void U_26C();
+    virtual void U_270(); virtual void U_274(); virtual void U_278(); virtual void U_27C(); virtual void U_280(); virtual void U_284();
+    virtual void U_288(); virtual void U_28C(); virtual void U_290(); virtual void U_294(); virtual void U_298(); virtual void U_29C();
+    virtual void U_2A0(); virtual int Check_2A4(); virtual void U_2A8(); virtual void U_2AC(); virtual void U_2B0(); virtual void U_2B4();
+    virtual void U_2B8(); virtual void U_2BC(); virtual void U_2C0(); virtual void U_2C4(); virtual void U_2C8(); virtual void U_2CC();
+    virtual void U_2D0(); virtual void U_2D4(); virtual void U_2D8(); virtual void U_2DC(); virtual void U_2E0(); virtual void U_2E4();
+    virtual void U_2E8(); virtual void U_2EC(); virtual void U_2F0(); virtual void U_2F4(); virtual void U_2F8(); virtual void U_2FC();
+    virtual void U_300(); virtual int Move_304(int id, float x, float y, float z, float r, int a, int c, int b);
+    int id_04;                   // +0x04
+    char pad_08[4];
+    T407650Player* owner_0c;     // +0x0c
+    char pad_10[0x28];
+    float x_38, y_3c, z_40;      // +0x38
+    T407650AI* Act_52BDA0();
+    void Notify(int a, int b, int c, int d) { Notify_170(id_04, id_04, a, b, c, d); }
+};
+
+class C_vt61CD2C {
+public:
+    virtual void V_000(); virtual void V_004(); virtual void V_008(); virtual void V_00C(); virtual void V_010(); virtual void V_014();
+    virtual void V_018(); virtual void V_01C(); virtual void V_020(); virtual void V_024(); virtual void V_028(); virtual void V_02C();
+    virtual void V_030(); virtual void V_034(); virtual void V_038(); virtual void V_03C(); virtual void V_040(); virtual void V_044();
+    virtual void V_048(); virtual void V_04C(); virtual void V_050(); virtual void V_54(int a); virtual void V_58(int a); virtual void SetState_5C(int s);
+    char Update_407650();
+    int M_4079B0();               // body: C_vt61CE24::M_4079B0 (same object)
+
+    char pad_04[4];
+    T407650Unit* unit_08;        // +0x08
+    unsigned char state_0c;      // +0x0c
+    char pad_0d[3];
+    T407650Obj* target_10;       // +0x10
+    char pad_14[4];
+    int target_18;               // +0x18
+    int target_1c;               // +0x1c
+    float x_20, y_24, z_28;      // +0x20
+    char pad_2c[0x10];
+    char flag_3c;                // +0x3c
+    char flag_3d;                // +0x3d
+    char pad_3e[2];
+    float range_40;              // +0x40
+};

@@ -225,3 +225,93 @@ void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
         field_4C[y]--;
     }
 }
+
+// 0x5237A0 — erase the column run [x0,x1] from row y's span list: clip like
+// 0x5230F0; a run covering the row frees it all (0x522E30); a run inside one
+// span splits it (0x522D90); otherwise trim the first span, unlink/free the
+// covered ones (0x522E10) and trim the next. The loop needs the explicit
+// `if (!s) break;` at its end for the original latch layout.
+MATCH_FUNC(0x5237A0)
+void C_cluster_522E90::M_5237A0(int x0, int x1, int y)
+{
+    if (y < field_60 || y > field_64)
+        return;
+    if (x0 > x1)
+    {
+        int t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (x1 < field_58 || x0 > field_5c)
+        return;
+    if (x0 < field_58)
+        x0 = field_58;
+    if (x1 > field_5c)
+        x1 = field_5c;
+
+    if (field_3C[y] == 0)
+        return;
+    if (x1 < field_44[y] || x0 > field_48[y])
+        return;
+    if (x0 <= field_44[y] && x1 >= field_48[y])
+    {
+        M_522E30(field_3C[y], field_40[y]);
+        field_3C[y] = 0;
+        field_40[y] = 0;
+        field_4C[y] = 0;
+        field_44[y] = 0;
+        field_48[y] = 0;
+        return;
+    }
+    T5230F0Span* first = field_3C[y];
+    T5230F0Span* tail = field_40[y];
+    T5230F0Span* s = first;
+    while (s->x1_c < x0)
+        s = s->next_0;
+    if (x0 > s->x0_8 && x1 < s->x1_c)
+    {
+        T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+        n->prev_4 = s;
+        n->next_0 = s->next_0;
+        s->next_0 = n;
+        if (n->next_0)
+            n->next_0->prev_4 = n;
+        if (s == tail)
+            field_40[y] = n;
+        n->x0_8 = x1 + 1;
+        n->x1_c = s->x1_c;
+        s->x1_c = x0 - 1;
+        field_4C[y]++;
+        return;
+    }
+    if (x0 > s->x0_8)
+    {
+        s->x1_c = x0 - 1;
+        s = s->next_0;
+    }
+    while (s)
+    {
+        if (x0 > s->x0_8 || x1 < s->x1_c)
+            break;
+            if (s == first)
+                first = s->next_0;
+            if (s == tail)
+                tail = s->prev_4;
+            if (s->prev_4)
+                s->prev_4->next_0 = s->next_0;
+            if (s->next_0)
+                s->next_0->prev_4 = s->prev_4;
+            T5230F0Span* nx = s->next_0;
+            ((S522E10*)this)->Add_522E10((S522E10Node*)s);
+            field_4C[y]--;
+            s = nx;
+        if (!s)
+            break;
+    }
+    if (s && x1 >= s->x0_8)
+        s->x0_8 = x1 + 1;
+    field_3C[y] = first;
+    field_40[y] = tail;
+    field_44[y] = first->x0_8;
+    field_48[y] = tail->x1_c;
+}

@@ -381,6 +381,58 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
     return z;
 }
 
+// 0x52AFE0 — reveal the map around this object for owner o: a circle of
+// radius r (default: the unit's line of sight) or, in area mode, the
+// footprint rectangle.
+MATCH_FUNC(0x52AFE0)
+int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
+{
+    if (o) {
+        T627094Unit* u = field_08;
+        if (u->field_10 == 0x70)
+            area = 0;
+        if (r == -1)
+            r = (int)u->field_2c;
+        if (r > 0) {
+            T627094Vis* vis = o->field_88;
+            int me = o->field_9c == o->field_8c->field_94;
+            if (!area)
+                return vis->Explore_5DDD40((int)field_38, (int)field_3c, r, d, me, field_04, field_80);
+            if (u->field_34 > 0.0f && u->field_38 > 0.0f) {
+                int x0 = (int)(field_38 - u->field_34);
+                int y0 = (int)(field_3c - u->field_38);
+                int x1 = (int)(u->field_34 + field_38 - 0.01f);
+                int y1 = (int)(u->field_38 + field_3c - 0.01f);
+                return vis->ExploreRect_5DE120(x0, y0, x1, y1, me, field_04, field_80);
+            }
+        }
+    }
+    return 0;
+}
+
+// 0x52B110 — the inverse of 0x52AFE0: drop this object's visibility.
+// WIP: only o/vis swap registers (original o=ebx, vis=ebp); 20 variants tried.
+WIP_FUNC(0x52B110)
+void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
+{
+    if (o) {
+        T627094Unit* u = field_08;
+        if (u->field_10 == 0x70)
+            area = 0;
+        if (r == -1)
+            r = (int)u->field_2c;
+        if (r > 0) {
+            T627094Vis* vis = o->field_88;
+            int me = o->field_9c == o->field_8c->field_94;
+            if (!area)
+                vis->Unexplore_5DE000((int)field_38, (int)field_3c, r, d, me, field_04, field_80);
+            else if (u->field_34 > 0.0f && u->field_38 > 0.0f)
+                vis->UnexploreRect_5DE320((int)(field_38 - u->field_34), (int)(field_3c - u->field_38),
+                    (int)(u->field_34 + field_38 - 0.01f), (int)(u->field_38 + field_3c - 0.01f), me, field_04, field_80);
+        }
+    }
+}
+
 MATCH_FUNC(0x52B400)
 void C_vt627094::M_52B400(int a, int b, int c)
 {

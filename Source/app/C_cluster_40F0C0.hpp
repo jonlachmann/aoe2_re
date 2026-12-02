@@ -27,11 +27,16 @@ public:
 // 24-byte operator descriptor (array at this+0x10); arg count at +0xc.
 class C_cluster_40F0C0_Op {
 public:
-    char pad_00[0xc];
-    unsigned char argc;           // +0xc
-    char pad_0d[0x18 - 0xd];
+    int kind_00;                  // +0: 1 = arity dispatch, 2 = memoized nullary
+    int valid_04;                 // +4: memoized result present
+    int value_08;                 // +8: last result
+    unsigned char argc_0c;        // +0xc
+    char pad_0d[0x10 - 0xd];
+    int (*fn_10)(int a, int b, int c, int d); // +0x10 (cdecl: caller cleans args)
+    char pad_14[0x18 - 0x14];
 
     int Argc_4107E0();
+    int Call_410710(int a, int b, int c, int d);
 };
 
 // 24-byte parse node (array at this+0x54, index this+0x40).
@@ -39,6 +44,13 @@ struct C_cluster_40F0C0_Node {
     int kind;                     // +0
     short id;                     // +4
     int arg[4];                   // +8
+};
+
+// A rule as Eval_40E710 walks it: the 0x10-byte header followed by its
+// parse nodes (the layout of this+0x44 / this+0x54).
+struct C_cluster_40F0C0_RuleNodes {
+    char hdr[0x10];
+    C_cluster_40F0C0_Node nodes[16]; // +0x10
 };
 
 // 12-byte descriptor (array at this+0x18).
@@ -94,6 +106,7 @@ public:
     int Close_40F170();
     int String_40DFE0(const char* s);
     int AddRule_40E100(int a, int b, C_cluster_40F0C0_Rule* r);
+    int Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx);
     int AddConst_40EC20(int a, const char* name, short value);
     int Load_40EF50(const char* name);
     int Next_40F1F0();

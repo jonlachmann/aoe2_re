@@ -1,0 +1,101 @@
+// C_cluster_45DAB0 — per-object player-mask watcher (0x45D9B0..0x45DCB0 region).
+// +0x08 count, +0x0C tracked objects, +0x10 pointers to each object's live
+// player bitmask, +0x14 last-seen mask, +0x18 object ids. 0x45DAB0 removes an
+// entry (swap-with-last); 0x45DB50 diffs masks and notifies newly-set players.
+#include "Function.hpp"
+
+class TrkObj45DB {
+public:
+    int pad_00;
+    int id_04;
+    char pad_08[0x38 - 0x08];
+    float x_38;
+    float y_3c;
+    float z_40;
+};
+class TrkView45DB {
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
+    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
+    virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
+    virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
+    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
+    virtual void V18();
+    virtual void Notify_64(void* player, float x, float y, float z, TrkObj45DB* obj);
+};
+class TrkPlayerInfo45DB {
+public:
+    char pad_00[0x3cc];
+    TrkView45DB* view_3cc;
+};
+class TrkPlayer45DB {
+public:
+    virtual void P00(); virtual void P01(); virtual void P02(); virtual void P03(); virtual void P04(); virtual void P05(); virtual void P06(); virtual void P07(); virtual void P08(); virtual void P09(); virtual void P0a(); virtual void P0b(); virtual void P0c(); virtual void P0d(); virtual void P0e(); virtual void P0f(); virtual void P10(); virtual void P11(); virtual void P12(); virtual void P13(); virtual void P14(); virtual void P15(); virtual void P16(); virtual void P17(); virtual void P18(); virtual void P19(); virtual void P1a(); virtual void P1b(); virtual void P1c(); virtual void P1d(); virtual void P1e(); virtual void P1f(); virtual void P20(); virtual void P21(); virtual void P22(); virtual void P23(); virtual void P24(); virtual void P25(); virtual void P26(); virtual void P27(); virtual void P28(); virtual void P29(); virtual void P2a(); virtual void P2b(); virtual void P2c(); virtual void P2d(); virtual void P2e(); virtual void P2f(); virtual void P30(); virtual void P31(); virtual void P32(); virtual void P33(); virtual void P34(); virtual void P35(); virtual void P36(); virtual void P37(); virtual void P38(); virtual void P39(); virtual void P3a(); virtual void P3b(); virtual void P3c(); virtual void P3d(); virtual void P3e(); virtual void P3f(); virtual void P40(); virtual void P41(); virtual void P42(); virtual void P43(); virtual void P44(); virtual void P45(); virtual void P46();
+    virtual void Send_11c(int a, int b, int c, int d, int e, int f);
+    char pad_04[0x74 - 0x04];
+    TrkPlayerInfo45DB* info_74;
+    int Get_48F970();
+};
+class TrkWorld45DB {
+public:
+    char pad_00[0x4c];
+    TrkPlayer45DB** players_4c;
+    TrkObj45DB* Get_5EA420(int id);
+};
+class TrkGame45DB {
+public:
+    char pad_00[0x8c];
+    TrkWorld45DB* world_8c;
+    char pad_90[0x9c - 0x90];
+    int player_9c;
+};
+
+class C_cluster_45DAB0 {
+public:
+    TrkGame45DB* game_00;
+    int pad_04;
+    int count_08;
+    TrkObj45DB** objs_0c;
+    unsigned int** masks_10;
+    unsigned int* prev_14;
+    int* ids_18;
+    void Remove_45DAB0(TrkObj45DB* o);
+    void Update_45DB50();
+};
+
+// 0x45DB50 — for each entry whose mask changed: if the object still resolves by
+// id, notify every player bit (from bit 1, skipping the local player at
+// game+0x9C) via view slot +0x64 and, when 0x48F970 is set, player slot
+// +0x11C (msg 0x20D); otherwise remember it and drop it after the loop.
+MATCH_FUNC(0x45DB50)
+void C_cluster_45DAB0::Update_45DB50()
+{
+    TrkObj45DB* bad = 0;
+    if (count_08 <= 0)
+        return;
+    for (int i = 0; i < count_08; i++) {
+        unsigned int cur = *masks_10[i];
+        if (cur == prev_14[i])
+            continue;
+        if (objs_0c[i] != 0 && game_00->world_8c->Get_5EA420(ids_18[i]) == objs_0c[i]) {
+            int p = 1;
+            unsigned int bits = ((prev_14[i] ^ cur) >> 1) & (prev_14[i] >> 1) & 0x7fff;
+            while (bits) {
+                if ((bits & 1) == 1 && p != game_00->player_9c) {
+                    TrkPlayer45DB* pl = game_00->world_8c->players_4c[p];
+                    pl->info_74->view_3cc->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
+                    if (game_00->world_8c->players_4c[p]->Get_48F970())
+                        game_00->world_8c->players_4c[p]->Send_11c(-1, p, 0x20d, objs_0c[i]->id_04, 0, 0);
+                }
+                p++;
+                bits >>= 1;
+            }
+        } else {
+            bad = objs_0c[i];
+        }
+        prev_14[i] = cur;
+    }
+    if (bad)
+        Remove_45DAB0(bad);
+}

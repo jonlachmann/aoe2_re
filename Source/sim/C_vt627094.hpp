@@ -57,7 +57,9 @@ class T627094Unit {
 public:
     char pad_00[4];
     unsigned char field_04;       // +0x04 object type
-    char pad_05[0x18 - 5];
+    char pad_05[0x10 - 5];
+    short field_10;               // +0x10 class
+    char pad_12[0x18 - 0x12];
     int field_18;                 // +0x18
     char pad_1c[0x20 - 0x1c];
     int field_20;                 // +0x20
@@ -65,7 +67,8 @@ public:
     char field_28;                // +0x28
     char pad_29;
     short field_2a;               // +0x2a hit points
-    char pad_2c[0x34 - 0x2c];
+    float field_2c;               // +0x2c line of sight
+    char pad_30[0x34 - 0x30];
     float field_34;               // +0x34
     float field_38;               // +0x38
     float field_3c;               // +0x3c
@@ -103,6 +106,14 @@ public:
 struct T627094Hit { char pad_00[4]; int field_04; };
 struct T627094Color { char pad_00[0x10]; int field_10; };
 
+class T627094Vis {
+public:
+    int Explore_5DDD40(int x, int y, int r, int d, int me, int id, void* p);
+    int ExploreRect_5DE120(int x0, int y0, int x1, int y1, int me, int id, void* p);
+    void Unexplore_5DE000(int x, int y, int r, int d, int me, int id, void* p);
+    void UnexploreRect_5DE320(int x0, int y0, int x1, int y1, int me, int id, void* p);
+};
+
 class C_vt627094;
 class T627094Owner {
 public:
@@ -125,7 +136,8 @@ public:
     virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
     virtual int V110(C_vt627094* a, int b, int c);             // +0x110
     virtual void V114(C_vt627094* a, int b, int c, int d);     // +0x114
-    char pad_04[0x8c - 4];
+    char pad_04[0x88 - 4];
+    T627094Vis* field_88;         // +0x88
     T627094Proto* field_8c;       // +0x8c
     char pad_90[0x9c - 0x90];
     int field_9c;                 // +0x9c
@@ -192,7 +204,8 @@ public:
     int field_58;                 // +0x58
     char pad_5c[0x68 - 0x5c];
     unsigned char field_68;       // +0x68
-    char pad_69[0xa8 - 0x69];
+    char pad_69[0x80 - 0x69];
+    char field_80[0xa8 - 0x80];   // +0x80
     T627094Hit* field_a8;         // +0xa8
     char pad_ac[0xc0 - 0xac];
     unsigned int field_c0;        // +0xc0
@@ -208,5 +221,7 @@ public:
     void UpdateDamage_529870();
     void Set_52C120();
     float SetLocation_529E50(float x, float y, float z);
+    int Explore_52AFE0(T627094Owner* o, char area, int r, int d);
+    void Unexplore_52B110(T627094Owner* o, char area, int r, int d);
     void M_52B400(int a, int b, int c);
 };

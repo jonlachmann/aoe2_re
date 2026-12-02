@@ -954,6 +954,38 @@ void sub_4927C0()
     sub_4927D0();
 }
 
+// 0x492890 — cdecl segment/segment intersection: a and b are {x0,y0,x1,y1}
+// segments; on a crossing (both parameters within [-1e-7, 1+1e-7]) writes the
+// point on a to *out and returns 1. The degenerate test compares the raw
+// |den| bit pattern (as an unsigned) against 1e-7f, so only den == 0 fails it.
+struct S492890Seg { float x0, y0, x1, y1; };
+struct S492890Pt { float x, y; };
+// WIP: same arithmetic and order; the original keeps adx/ady/oy/ox in memory
+// (frame 0x14) and only bdy/bdx/na on the x87 stack, ours enregisters
+// oy/ox/ady (frame 0xc) and evaluates na after the den test.
+WIP_FUNC(0x492890)
+char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
+{
+    float bdy = b->y1 - b->y0;
+    float adx = a->x1 - a->x0;
+    float ady = a->y1 - a->y0;
+    float bdx = b->x1 - b->x0;
+    float den = adx * bdy - bdx * ady;
+    float oy = a->y0 - b->y0;
+    float ox = a->x0 - b->x0;
+    float na = oy * bdx - ox * bdy;
+    if ((*(unsigned long*)&den & 0x7fffffff) < 1e-7f)
+        return 0;
+    float inv = 1.0f / den;
+    float ta = inv * na;
+    float tb = (oy * adx - ox * ady) * inv;
+    if (ta < -1e-7f || ta > 1.0000001f || tb < -1e-7f || tb > 1.0000001f)
+        return 0;
+    out->x = adx * ta + a->x0;
+    out->y = (a->y1 - a->y0) * ta + a->y0;
+    return 1;
+}
+
 // 0x4937A0 — bounded pointer-table lookup by count field at +0.
 class S4937A0 {
 public:
@@ -1882,17 +1914,39 @@ extern float g_66E820;
 extern float g_66E824;
 extern float g_66E828;
 extern float g_66E82C;
+extern float g_66E830;
+extern float g_66E834;
+extern float g_66E838;
+extern float g_66E83C;
+
+struct S49D460Level {             // 20 bytes, array at S49D460+0x114
+    int pad_0;
+    int rowShift_4;               // +0x04
+    int shift_8;                  // +0x08
+    int pad_C;
+    int base_10;                  // +0x10 first cell index of this level
+};
 
 class S49D460 {
 public:
-    char pad_00[0x90];
+    char pad_00[0x8];
+    int width_8;                  // +0x08
+    int height_C;                 // +0x0C
+    char pad_10[0x8C - 0x10];
+    int levelCount_8C;            // +0x8C
     S49D460Cell* cells_90;        // +0x90
-    char pad_94[0x1D0 - 0x94];
+    char pad_94[0x98 - 0x94];
+    int levelOf_98[0x1F];         // +0x98 level for (a ^ b) >> 3
+    S49D460Level levels_114[7];   // +0x114
+    char pad_1A0[0x1D0 - 0x1A0];
     unsigned char useSkip_1D0;    // +0x1D0
     char pad_1D1[3];
     int skipCount_1D4;            // +0x1D4
     int* skip_1D8;                // +0x1D8
-    char pad_1DC[0x1E9 - 0x1DC];
+    int field_1DC;                // +0x1DC
+    int* field_1E0;               // +0x1E0
+    int field_1E4;                // +0x1E4
+    unsigned char flag_1E8;       // +0x1E8
     unsigned char useIds_1E9;     // +0x1E9
     unsigned char useMargin_1EA;  // +0x1EA
     char pad_1EB;
@@ -1901,7 +1955,15 @@ public:
     int filter_1FC;               // +0x1FC
     char M_49DB10(S49D460Item* it);
     char M_49E290(S49D460Item* it);
+    char M_49DEC0(S49D460Item* it);
+    char M_49E5A0(S49D460Item* it);
+    void Edge_49CB40(float x0, float y0, float x1, float y1, int* n, S49D460Item** out, int max);
+    char Any_49C760(int row, int a2, int* ids, int nids);
+    char Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, S49D460Item** out, int max, int filter, int* ids, int nids);
+    char Collect_49E8D0(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids);
     char Collect_49D460(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids);
+    char AddHit_49D770(S49D460Item* it, struct S49D460Pt* p);
+    char Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it);
 };
 
 class S49D460Vt {
@@ -1940,6 +2002,183 @@ public:
     virtual void V2D0(); virtual void V2D4(); virtual void V2D8(); virtual void V2DC();
     virtual int Vt_2E0(int a);
 };
+
+// 0x49C760 — any-hit sibling of Collect_49D460: returns 1 at the first
+// selectable item of grid row `row` that overlaps the global pick rect.
+MATCH_FUNC(0x49C760)
+char S49D460::Any_49C760(int row, int a2, int* ids, int nids)
+{
+#ifndef MATCHED_NATIVE
+    S49D460Cell* cell = &this->cells_90[row];
+    for (int i = 0; i < cell->count_4; i++) {
+        S49D460Item* it = cell->items_0[i];
+        if (!(it->flags_06 & 1))
+            continue;
+        if (this->useIds_1E9 && (it->flags_06 & 0x10)) {
+            int k;
+            for (k = 0; k < nids; k++)
+                if (ids[k] == it->id_18)
+                    break;
+            if (k >= nids)
+                continue;
+        }
+        g_66E810 = it->v_20[it->ix_1E];
+        g_66E814 = it->v_20[it->ix_1C];
+        g_66E818 = it->v_20[it->ix_1F];
+        g_66E81C = it->v_20[it->ix_1D];
+        if (this->useMargin_1EA) {
+            g_66E810 += this->margin_1EC;
+            g_66E814 -= this->margin_1EC;
+            g_66E818 += this->margin_1EC;
+            g_66E81C -= this->margin_1EC;
+        }
+        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+            continue;
+        if (this->useSkip_1D0) {
+            int id = it->id_18;
+            int k;
+            for (k = 0; k < this->skipCount_1D4; k++)
+                if (this->skip_1D8[k] == id)
+                    break;
+            if (k < this->skipCount_1D4)
+                continue;
+        }
+        if (this->filter_1FC != -2 && it->owner_08 != 0 &&
+            ((S49D460Vt*)it->owner_08)->Vt_2E0(this->filter_1FC))
+            continue;
+        char ok;
+        unsigned char kind = it->kind_04;
+        if (kind == 2 || kind == 3)
+            ok = this->M_49DEC0(it);
+        else if (kind == 5)
+            ok = this->M_49E5A0(it);
+        else
+            continue;
+        if (ok)
+            return 1;
+    }
+    return 0;
+#else
+    (void)row; (void)a2; (void)ids; (void)nids;
+    return 0;
+#endif
+}
+
+// 0x49CF60 — grid pick: sets the global pick rect (0x66E820..0x66E83C) from
+// (x0,y0)-(x1,y1) (flags 0x20 = point query), walks the containing cell up
+// the levels, then every overlapping cell of the finer levels, collecting
+// hits into out[*n] via Collect_49D460 / Collect_49E8D0.
+// WIP: logic complete; register/stack-slot allocation differs (original has a
+// 0x10 frame with n/max/nids in edi/ebp/ebx, ours 0xc with iy0 enregistered).
+WIP_FUNC(0x49CF60)
+char S49D460::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, S49D460Item** out, int max, int filter, int* ids, int nids)
+{
+#ifndef MATCHED_NATIVE
+    this->filter_1FC = filter;
+    this->flag_1E8 = ((flags & 0x10) && this->field_1DC != 0 && this->field_1E4 > 0) ? 1 : 0;
+    this->useIds_1E9 = (flags >> 6) & 1;
+    *n = 0;
+    unsigned char point = (flags >> 5) & 1;
+    if (this->flag_1E8)
+        *this->field_1E0 = 0;
+    g_66E830 = x0;
+    g_66E834 = y0;
+    if (point) {
+        g_66E838 = x0;
+        g_66E83C = y0;
+        g_66E824 = x0;
+        g_66E820 = x0;
+        g_66E82C = y0;
+        g_66E828 = y0;
+    } else {
+        g_66E838 = x1;
+        g_66E83C = y1;
+        g_66E824 = (x0 < x1) ? x0 : x1;
+        g_66E820 = (x0 > x1) ? x0 : x1;
+        g_66E82C = (y0 < y1) ? y0 : y1;
+        g_66E828 = (y0 > y1) ? y0 : y1;
+    }
+    float lx, ly, hx, hy;
+    if (this->useMargin_1EA) {
+        lx = g_66E824 - this->margin_1EC;
+        ly = g_66E82C - this->margin_1EC;
+        hx = g_66E820 + this->margin_1EC;
+        hy = g_66E828 + this->margin_1EC;
+    } else {
+        lx = g_66E824;
+        ly = g_66E82C;
+        hx = g_66E820;
+        hy = g_66E828;
+    }
+    int ix0 = (int)lx;
+    int iy0 = (int)ly;
+    int ix1 = (int)hx;
+    int iy1 = (int)hy;
+    if (lx < 0.0f || ly < 0.0f || (float)this->width_8 < hx || (float)this->height_C < hy) {
+        this->Edge_49CB40(lx, ly, hx, hy, n, out, max);
+        if (*n >= max)
+            return 1;
+    }
+    if (ix0 < 0)
+        ix0 = 0;
+    if (iy0 < 0)
+        iy0 = 0;
+    if (ix1 > this->width_8)
+        ix1 = this->width_8;
+    if (iy1 > this->height_C)
+        iy1 = this->height_C;
+    int* ly_ = &this->levelOf_98[(iy1 ^ iy0) >> 3];
+    int* lx_ = &this->levelOf_98[(ix1 ^ ix0) >> 3];
+    int lv;
+    if (*lx_ < *ly_)
+        lv = *lx_;
+    else
+        lv = *ly_;
+    int sx = ix0 >> this->levels_114[lv].shift_8;
+    int sy = iy0 >> this->levels_114[lv].shift_8;
+    for (; lv >= 0; lv--) {
+        int cell = (sy << this->levels_114[lv].rowShift_4) + sx + this->levels_114[lv].base_10;
+        if (this->cells_90[cell].count_4 != 0) {
+            if (!point)
+                this->Collect_49D460(cell, iy0, n, out, max, ids, nids);
+            else
+                this->Collect_49E8D0(cell, iy0, n, out, max, ids, nids);
+            if (*n >= max)
+                return 1;
+        }
+        sx >>= 1;
+        sy >>= 1;
+    }
+    if (*lx_ < *ly_)
+        lv = *lx_;
+    else
+        lv = *ly_;
+    for (lv++; lv < this->levelCount_8C; lv++) {
+        S49D460Level* l = &this->levels_114[lv];
+        int x0s = ix0 >> l->shift_8;
+        int x1s = ix1 >> l->shift_8;
+        int y1s = iy1 >> l->shift_8;
+        for (int y = iy0 >> l->shift_8; y <= y1s; y++) {
+            for (int x = x0s; x <= x1s; x++) {
+                int cell = (y << l->rowShift_4) + l->base_10 + x;
+                if (this->cells_90[cell].count_4 != 0) {
+                    if (!point)
+                        this->Collect_49D460(cell, iy0, n, out, max, ids, nids);
+                    else
+                        this->Collect_49E8D0(cell, iy0, n, out, max, ids, nids);
+                    if (*n >= max)
+                        return 1;
+                }
+            }
+        }
+    }
+    return 0;
+#else
+    (void)x0; (void)y0; (void)x1; (void)y1; (void)flags; (void)n; (void)out;
+    (void)max; (void)filter; (void)ids; (void)nids;
+    return 0;
+#endif
+}
 
 // Collects the selectable items of grid row `row` whose rect overlaps the
 // global pick rect at 0x66E810..0x66E82C into out[*n] (up to max).
@@ -2004,6 +2243,85 @@ char S49D460::Collect_49D460(int row, int a2, int* n, S49D460Item** out, int max
     return 1;
 #else
     (void)row; (void)a2; (void)n; (void)out; (void)max; (void)ids; (void)nids;
+    return 0;
+#endif
+}
+
+// 2-D point passed by value to the segment helpers below.
+struct S49D460Pt {
+    float x, y;
+    S49D460Pt() {}
+    S49D460Pt(float ax, float ay) { x = ax; y = ay; }
+};
+
+// Sedgewick ccw: +1 counter-clockwise, -1 clockwise, collinear cases by
+// projection. The same body exists as an inline copy (CcwInline) that VC6
+// expanded at the first two sites of Hit_49D7E0.
+#define S49D460_CCW_BODY \
+{ \
+    float dx1 = p1.x - p0.x; \
+    float dy1 = p1.y - p0.y; \
+    float dx2 = p2.x - p0.x; \
+    float dy2 = p2.y - p0.y; \
+    if (dx1 * dy2 > dy1 * dx2) \
+        return 1; \
+    if (dx1 * dy2 < dy1 * dx2) \
+        return -1; \
+    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f) \
+        return -1; \
+    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2) \
+        return 1; \
+    return 0; \
+}
+
+MATCH_FUNC(0x49D690)
+int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
+S49D460_CCW_BODY
+
+inline int CcwInline_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
+S49D460_CCW_BODY
+
+#undef S49D460_CCW_BODY
+
+// Segment a1-a2 crosses segment b1-b2 (Sedgewick intersect).
+inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt b1)
+{
+    return CcwInline_49D690(a1, a2, b1) * CcwInline_49D690(a1, a2, b2) <= 0.0f &&
+           Ccw_49D690(b1, b2, a2) * Ccw_49D690(b1, b2, a1) <= 0.0f;
+}
+
+// Does segment (x1,y1)-(x2,y2) cross the pick line 0x66E830..0x66E83C? When
+// flag_1E8 is set, also records the crossing point of the item's line
+// (v_20[0..3]) with the pick line via AddHit_49D770.
+// WIP: everything but the crossing-point block matches; there the original
+// keeps ix/iy/dx/gdx/gdy in memory (dead arg slots) and only dy/t on the x87
+// stack, VC6 enregisters more of them here.
+WIP_FUNC(0x49D7E0)
+char S49D460::Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    S49D460Pt p;
+    p.x = 0.0f;
+    p.y = 0.0f;
+    char hit = SegsCross_49D7E0(S49D460Pt(g_66E838, g_66E83C), S49D460Pt(g_66E830, g_66E834),
+                                S49D460Pt(x2, y2), S49D460Pt(x1, y1));
+    if (hit) {
+        if (this->flag_1E8) {
+            float iy = it->v_20[1];
+            float ix = it->v_20[0];
+            float dx = it->v_20[2] - ix;
+            float dy = it->v_20[3] - iy;
+            float gdx = g_66E838 - g_66E830;
+            float gdy = g_66E83C - g_66E834;
+            float t = ((g_66E834 - iy) * dx - (g_66E830 - ix) * dy) / (gdx * dy - gdy * dx);
+            p.x = gdx * t + g_66E830;
+            p.y = gdy * t + g_66E834;
+            this->AddHit_49D770(it, &p);
+        }
+    }
+    return hit;
+#else
+    (void)x1; (void)y1; (void)x2; (void)y2; (void)it;
     return 0;
 #endif
 }
@@ -5499,8 +5817,106 @@ public:
     int fbc;                // +0xbc
     int fc0;                // +0xc0
 
+    int Copy_477EA0(S4781E0* src);
     int Load_4781E0(int fd, void** tbl2, void** tbl3);
 };
+
+// 0x477EA0 — copy the base object-type record (type byte 10) from src.
+void __cdecl sub_499C40(void** a1, char* a2);
+MATCH_FUNC(0x477EA0)
+int S4781E0::Copy_477EA0(S4781E0* src)
+{
+#ifndef MATCHED_NATIVE
+    short i;
+    type = 10;
+    fb0 = src->fb0;
+    fc = src->fc;
+    fe = src->fe;
+    f12 = f10 = src->f10;
+    f14 = f10;
+    f16 = src->f16;
+    f18 = src->f18;
+    f1c = src->f1c;
+    f20 = src->f20;
+    f24 = src->f24;
+    f28 = src->f28;
+    f2a = src->f2a;
+    f2c = src->f2c;
+    f30 = src->f30;
+    f34 = src->f34;
+    f38 = src->f38;
+    f3c = src->f3c;
+    f44 = src->f44;
+    f4c = src->f4c;
+    f50 = src->f50;
+    f52 = src->f52;
+    f53 = src->f53;
+    f54 = src->f54;
+    f56 = src->f56;
+    f58 = src->f58;
+    f5a = src->f5a;
+    f5b = src->f5b;
+    f5c = src->f5c;
+    f5e = src->f5e;
+    f60 = src->f60;
+    f62 = src->f62;
+    f64 = src->f64;
+    f68 = src->f68;
+    f6c = src->f6c;
+    f6d = src->f6d;
+    f6e = src->f6e;
+    f70 = src->f70;
+    f84 = src->f84;
+    f88 = src->f88;
+    f93 = src->f93;
+    f94 = src->f94;
+    f95 = src->f95;
+    f96 = src->f96;
+    f97 = src->f97;
+    f8c = src->f8c;
+    f40 = src->f40;
+    f48 = src->f48;
+    f99 = src->f99;
+    f9a = src->f9a;
+    f98 = src->f98;
+    fa4 = src->fa4;
+    fa8 = src->fa8;
+    fac = src->fac;
+    fb1 = src->fb1;
+    fb2 = src->fb2;
+    fb3 = src->fb3;
+    fb4 = src->fb4;
+    fb5 = src->fb5;
+    fb8 = src->fb8;
+    fbc = src->fbc;
+    fc0 = src->fc0;
+    fa0 = src->fa0;
+    fa1 = src->fa1;
+    fa2 = src->fa2;
+    for (i = 0; i < 3; i++)
+    {
+        f72[i] = src->f72[i];
+        f78[i] = src->f78[i];
+        f90[i] = src->f90[i];
+    }
+    f9b = src->f9b;
+    if (f9b > 0)
+    {
+        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
+        for (i = 0; i < f9b; i++)
+        {
+            f9c[i].ptr = src->f9c[i].ptr;
+            f9c[i].b4 = src->f9c[i].b4;
+            f9c[i].b5 = src->f9c[i].b5;
+        }
+    }
+    else
+        f9c = 0;
+    buf8 = 0;
+    sub_499C40(&buf8, (char*)src->buf8);
+#endif
+    return 1;
+}
 
 MATCH_FUNC(0x4781E0)
 int S4781E0::Load_4781E0(int fd, void** tbl2, void** tbl3)
@@ -10176,6 +10592,8 @@ public:
     void Truncate_4A7060(int n);
 };
 
+struct Box_4954F0 { float x0; float y0; float x1; float y1; int id; };  // blocker rect + id
+
 class Obs_496480 {
 public:
     int count;          // +0x00
@@ -10184,18 +10602,21 @@ public:
     void Reset_493780();
     int Find_4937A0(int v);
     void Insert_493710(Pt2_496480* p, int at, int v);
+    void AddBox_492EC0(Box_4954F0* b, char f);
 };
 
 class Node_496480 {
 public:
     float x;            // +0x00
     float y;            // +0x04
-    Node_496480* next;  // +0x08
-    char pad0c[0x14 - 0x0c];
-    float f14;          // +0x14
-    float f18;          // +0x18
-    int f1c;            // +0x1c
-    int f20;            // +0x20
+    Node_496480* next;  // +0x08 (parent link, see Add_495AD0)
+    Node_496480* lnext; // +0x0c open-list next
+    Node_496480* lprev; // +0x10 open-list prev
+    float f14;          // +0x14 heuristic to goal
+    float f18;          // +0x18 cost from start
+    int f1c;            // +0x1c obstacle
+    int f20;            // +0x20 vertex
+    int f24;            // +0x24
 };
 
 class Obj_496480 {
@@ -10222,13 +10643,112 @@ public:
     char pad0[8];
     int w;              // +0x08
     int h;              // +0x0c
+    char pad10[0x1c - 0x10];
+    int** rows;         // +0x1c per-tile flag rows
     void Set_49C2F0(unsigned char on, float v);
     void Reset_49BCC0();
-    void Set_49C270(char a, int b, int c);
+    void Set_49C270(char a, int* b, int c);
     void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n, Hit_496480** hits, int max, int p10, int p11, int p12);
     void Line_49BF00(float x0, float y0, float x1, float y1, int p7);
     bool Clear_49C310(float x0, float y0, float x1, float y1, int flags, int p10, int p11, int p12);
 };
+
+// Growable node-pointer array {data, count, cap} (inlined grow-by-doubling).
+class NodeVec_4954F0 {
+public:
+    Node_496480** data;
+    int count;
+    int cap;
+    void SetCount(int n)
+    {
+        if (n > cap) {
+            if (cap <= 0)
+                cap = 1;
+            while (n > cap)
+                cap *= 2;
+            Node_496480** nb = (Node_496480**)operator new(cap * 4);
+            if (nb == 0)
+                return;
+            int m = count;
+            if (n < m)
+                m = n;
+            if (data != 0) {
+                for (int i = 0; i < m; i++)
+                    nb[i] = data[i];
+                operator delete(data);
+            }
+            data = nb;
+        }
+        count = n;
+    }
+};
+
+class UnitInfo_4954F0 {
+public:
+    char pad0[0x34];
+    float rx;           // +0x34
+    float ry;           // +0x38
+    float f3c;          // +0x3c
+};
+
+class Unit_4954F0 {
+public:
+#define V_4954F0(n) virtual void v##n();
+    V_4954F0(00) V_4954F0(01) V_4954F0(02) V_4954F0(03) V_4954F0(04) V_4954F0(05) V_4954F0(06) V_4954F0(07)
+    V_4954F0(08) V_4954F0(09) V_4954F0(0a) V_4954F0(0b) V_4954F0(0c) V_4954F0(0d) V_4954F0(0e) V_4954F0(0f)
+    V_4954F0(10) V_4954F0(11) V_4954F0(12) V_4954F0(13) V_4954F0(14) V_4954F0(15) V_4954F0(16) V_4954F0(17)
+    V_4954F0(18) V_4954F0(19) V_4954F0(1a) V_4954F0(1b) V_4954F0(1c) V_4954F0(1d) V_4954F0(1e) V_4954F0(1f)
+    V_4954F0(20) V_4954F0(21) V_4954F0(22) V_4954F0(23) V_4954F0(24) V_4954F0(25) V_4954F0(26) V_4954F0(27)
+    V_4954F0(28) V_4954F0(29) V_4954F0(2a) V_4954F0(2b) V_4954F0(2c) V_4954F0(2d) V_4954F0(2e) V_4954F0(2f)
+    V_4954F0(30) V_4954F0(31) V_4954F0(32) V_4954F0(33) V_4954F0(34) V_4954F0(35) V_4954F0(36) V_4954F0(37)
+    V_4954F0(38) V_4954F0(39) V_4954F0(3a) V_4954F0(3b) V_4954F0(3c) V_4954F0(3d) V_4954F0(3e) V_4954F0(3f)
+    V_4954F0(40) V_4954F0(41) V_4954F0(42) V_4954F0(43) V_4954F0(44) V_4954F0(45) V_4954F0(46) V_4954F0(47)
+    V_4954F0(48) V_4954F0(49) V_4954F0(4a) V_4954F0(4b) V_4954F0(4c) V_4954F0(4d) V_4954F0(4e) V_4954F0(4f)
+    V_4954F0(50) V_4954F0(51) V_4954F0(52) V_4954F0(53) V_4954F0(54) V_4954F0(55) V_4954F0(56) V_4954F0(57)
+    V_4954F0(58) V_4954F0(59) V_4954F0(5a) V_4954F0(5b) V_4954F0(5c) V_4954F0(5d) V_4954F0(5e) V_4954F0(5f)
+    V_4954F0(60) V_4954F0(61) V_4954F0(62) V_4954F0(63) V_4954F0(64) V_4954F0(65) V_4954F0(66) V_4954F0(67)
+    V_4954F0(68) V_4954F0(69) V_4954F0(6a) V_4954F0(6b) V_4954F0(6c) V_4954F0(6d) V_4954F0(6e) V_4954F0(6f)
+    V_4954F0(70) V_4954F0(71) V_4954F0(72) V_4954F0(73) V_4954F0(74) V_4954F0(75) V_4954F0(76) V_4954F0(77)
+    V_4954F0(78) V_4954F0(79) V_4954F0(7a) V_4954F0(7b) V_4954F0(7c) V_4954F0(7d) V_4954F0(7e) V_4954F0(7f)
+    V_4954F0(80) V_4954F0(81) V_4954F0(82) V_4954F0(83) V_4954F0(84) V_4954F0(85) V_4954F0(86) V_4954F0(87)
+    V_4954F0(88) V_4954F0(89) V_4954F0(8a) V_4954F0(8b) V_4954F0(8c) V_4954F0(8d) V_4954F0(8e) V_4954F0(8f)
+    V_4954F0(90) V_4954F0(91) V_4954F0(92) V_4954F0(93) V_4954F0(94) V_4954F0(95) V_4954F0(96) V_4954F0(97)
+    V_4954F0(98) V_4954F0(99) V_4954F0(9a) V_4954F0(9b) V_4954F0(9c) V_4954F0(9d) V_4954F0(9e) V_4954F0(9f)
+    V_4954F0(a0) V_4954F0(a1) V_4954F0(a2)
+    virtual int Vf28C();                // +0x28c
+    V_4954F0(a4) V_4954F0(a5) V_4954F0(a6) V_4954F0(a7)
+    V_4954F0(a8) V_4954F0(a9) V_4954F0(aa) V_4954F0(ab) V_4954F0(ac) V_4954F0(ad) V_4954F0(ae) V_4954F0(af)
+    V_4954F0(b0) V_4954F0(b1) V_4954F0(b2) V_4954F0(b3) V_4954F0(b4) V_4954F0(b5) V_4954F0(b6) V_4954F0(b7)
+    virtual int Vf2E0(int a);           // +0x2e0
+#undef V_4954F0
+    int id;                 // +0x04
+    UnitInfo_4954F0* info;  // +0x08
+    char pad0c[0x38 - 0x0c];
+    float x;                // +0x38
+    float y;                // +0x3c
+};
+
+class Tile_4954F0 {  // 0x1C-byte map tile
+public:
+    char pad0[0xb];
+    unsigned char fb;       // +0x0b
+    char pad0c;
+    unsigned char count;    // +0x0d unit count
+    char pad0e[0x14 - 0x0e];
+    Unit_4954F0** units;    // +0x14
+    char pad18[4];
+};
+
+class TileMap_4954F0 {
+public:
+    char pad0[0x8e8c];
+    Tile_4954F0** rows;     // +0x8e8c
+    bool Link_47CC40(int x, int y, int* ox, int* oy);
+};
+class World_4954F0 { public: char pad0[0x34]; TileMap_4954F0* map; };
+class App_4954F0 { public: char pad0[0x41c]; World_4954F0* world; };
+extern App_4954F0* g_app_4954F0;  // 0x6645C4
+extern float g_61c588;
 
 class Path_496480_Sys {  // owner unknown (pathing object: map at +0, obstacles at +0xc)
 public:
@@ -10237,14 +10757,20 @@ public:
     int pad08;
     Obs_496480** obs;       // +0x0c
     int maxIter;            // +0x10
-    char pad14[0x20 - 0x14];
-    Node_496480* head;      // +0x20
-    char pad24[0x88 - 0x24];
+    union {
+        struct {
+            char pad14[0x20 - 0x14];
+            Node_496480* head;  // +0x20 (== open[0].lnext)
+        };
+        Node_496480 open[2];    // +0x14 open-list sentinels (stride 0x28)
+    };
+    NodeVec_4954F0 closed[2];   // +0x64
+    NodeVec_4954F0 pool;        // +0x7c free nodes
     char f88;               // +0x88
     char pad89[3];
     int f8c;                // +0x8c
     int pad90;
-    int f94;                // +0x94
+    int* f94;               // +0x94 ids already blocked
     char pad98[0xa4 - 0x98];
     int nHits;              // +0xa4
     int maxHits;            // +0xa8
@@ -10263,7 +10789,10 @@ public:
     void Prep_494750(int a);
     void Step_494970(int a);
     void Prep_494E40(int p7, float r, int p10, int p11, int p12);
-    Node_496480* Add_495AD0(int a, int b, Node_496480* parent, Pt2_496480* p, Pt2_496480* g, int obs, int vert, int c, int d);
+    void Block_4954F0(int x, int y, int x0, int y0, int x1, int y1, float r, int mask, int* idx, int a9, int* list, int cnt);
+    void BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9, int* list, int cnt);
+    int FindObs_495880(float* lo, float* hi);
+    Node_496480* Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* g, int obs, int vert, int c, char d);
     int Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, int p11, int p12, char* ok);
     void Reset_497D40();
     void Reset_497D60();
@@ -10288,6 +10817,203 @@ public:
     int Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                     Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode);
 };
+
+// 0x4954F0 — block tile (x,y) for a unit of half-size r: if the tile's flag
+// row matches `mask` and its key isn't already in the +0x94 list, add the
+// tile rect (grown by r) to obstacle `*idx` (or the one 0x495880 picks), then
+// block the tile's units, plus those of its linked tile when that lies
+// outside [x0..x1]x[y0..y1].
+MATCH_FUNC(0x4954F0)
+void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1, float r, int mask, int* idx, int a9, int* list, int cnt)
+{
+    if (map->rows[y][x] & mask) {
+        int key = ((x | 0xfffc0000) << 8) | y;
+        int i;
+        for (i = 0; i < f8c; i++)
+            if (f94[i] == key)
+                break;
+        if (i == f8c) {
+            Box_4954F0 b;
+            b.x0 = x - r;
+            b.y0 = y - r;
+            b.x1 = (x + 1) + r;
+            b.y1 = (y + 1) + r;
+            b.id = key;
+            int k;
+            if (idx == 0)
+                k = FindObs_495880(&b.x0, &b.x1);
+            else
+                k = *idx;
+            obs[k]->AddBox_492EC0(&b, 1);
+        }
+    }
+    Tile_4954F0* t = &g_app_4954F0->world->map->rows[y][x];
+    BlockTile_495700(t, r, idx, a9, list, cnt);
+    if (t->fb & 0x60) {
+        int ox, oy;
+        World_4954F0* w = g_app_4954F0->world;
+        if (w->map->Link_47CC40(x, y, &ox, &oy)) {
+            if (ox < x0 || ox > x1 || oy < y0 || oy > y1)
+                BlockTile_495700(&g_app_4954F0->world->map->rows[oy][ox], r, idx, a9, list, cnt);
+        }
+    }
+}
+
+// 0x495700 — add every solid unit on tile `t` (footprint grown by r) as an
+// obstacle box, unless vcall +0x2E0 rejects it or its id is already blocked
+// (+0x94 list) and not forced via `list`.
+MATCH_FUNC(0x495700)
+void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9, int* list, int cnt)
+{
+    if (t->count == 0)
+        return;
+    for (int n = 0; n < t->count; n++) {
+        Unit_4954F0* u = t->units[n];
+        if (u->info->f3c > g_61c584) {
+            if (u->Vf2E0(a9) == 0) {
+                int i;
+                for (i = 0; i < f8c; i++)
+                    if (u->id == f94[i])
+                        break;
+                int j;
+                for (j = 0; j < cnt; j++)
+                    if (u->id == list[j])
+                        break;
+                if ((i >= f8c && u->Vf28C() == 0) || j < cnt) {
+                    Box_4954F0 b;
+                    b.id = u->id;
+                    float rx = u->info->rx;
+                    float ry = u->info->ry;
+                    b.x0 = u->x - rx - r;
+                    b.y0 = u->y - ry - r;
+                    b.x1 = rx + u->x + r;
+                    b.y1 = ry + u->y + r;
+                    int k;
+                    if (idx != 0 && u->info->rx <= g_61c588 && u->info->ry <= g_61c588)
+                        k = *idx;
+                    else
+                        k = FindObs_495880(&b.x0, &b.x1);
+                    obs[k]->AddBox_492EC0(&b, 1);
+                }
+            }
+        }
+    }
+}
+
+static inline float Abs_495AD0(float v)
+{
+    *(int*)&v &= 0x7fffffff;
+    return v;
+}
+
+// 0x495AD0 — add a search node at p (parent, goal give g/h costs). With b set
+// it goes into open list `a` (sorted by g+h), else onto closed list `a`.
+// A node at the same point (d) or same obstacle vertex (!d) that is already
+// at least as cheap rejects it (returns 0); a dearer open one is replaced.
+// WIP: one diff left: in the !d closed-list scan the original loads `vert`
+// (ebp) before `obs` (ebx); ours loads obs first.
+WIP_FUNC(0x495AD0)
+Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
+{
+    float g;
+    float h;
+    if (parent != 0) {
+        float dx = parent->x - p->x;
+        float dy = parent->y - p->y;
+        g = (float)sqrt(dx * dx + dy * dy) + parent->f18;
+    } else
+        g = 0.0f;
+    if (goal != 0) {
+        float dx = p->x - goal->x;
+        float dy = p->y - goal->y;
+        h = (float)sqrt(dx * dx + dy * dy);
+    } else
+        h = 0.0f;
+
+    Node_496480* after = 0;
+    Node_496480* n;
+    if (d) {
+        if (b) {
+            float f = h + g;
+            for (n = open[a].lnext; n != 0; n = n->lnext) {
+                if (Abs_495AD0(p->x - n->x) < g_61d998 && Abs_495AD0(p->y - n->y) < g_61d998) {
+                    if (n->f18 <= g)
+                        return 0;
+                    Remove_495F80(a, n);
+                    break;
+                }
+                if (after == 0 && n->f18 + n->f14 > f)
+                    after = n->lprev;
+            }
+            if (n == 0) {
+                int last = closed[a].count - 1;
+                if (last >= 0) {
+                    Node_496480** e = &closed[a].data[last];
+                    for (Node_496480** it = closed[a].data; it != e; it++) {
+                        Node_496480* m = *it;
+                        if (Abs_495AD0(p->x - m->x) < g_61d998 && Abs_495AD0(p->y - m->y) < g_61d998 && m->f18 <= g)
+                            return 0;
+                    }
+                }
+            }
+        }
+    } else if (b && obsI >= 0 && vert >= 0) {
+        float f = h + g;
+        for (n = open[a].lnext; n != 0; n = n->lnext) {
+            if (n->f1c == obsI && n->f20 == vert) {
+                if (n->f18 <= g)
+                    return 0;
+                Remove_495F80(a, n);
+                break;
+            }
+            if (after == 0 && n->f18 + n->f14 > f)
+                after = n->lprev;
+        }
+        if (n == 0) {
+            for (int i = 0; i < closed[a].count; i++) {
+                Node_496480* m = closed[a].data[i];
+                if (m->f1c == obsI && m->f20 == vert && m->f18 <= g)
+                    return 0;
+            }
+        }
+    }
+
+    Node_496480* node;
+    if (pool.count > 0) {
+        node = pool.data[pool.count - 1];
+        pool.SetCount(pool.count - 1);
+    } else
+        node = (Node_496480*)operator new(0x28);
+    if (node == 0)
+        return 0;
+    node->f14 = h;
+    node->f18 = g;
+    node->next = parent;
+    *(Pt2_496480*)node = *p;
+    node->f1c = obsI;
+    node->f20 = vert;
+    node->f24 = c;
+    node->lnext = 0;
+    node->lprev = 0;
+    if (b) {
+        if (after == 0) {
+            float f = node->f18 + node->f14;
+            after = &open[a];
+            while (after->lnext != 0 && after->lnext->f18 + after->lnext->f14 < f)
+                after = after->lnext;
+        }
+        node->lnext = after->lnext;
+        after->lnext = node;
+        node->lprev = after;
+        if (node->lnext != 0)
+            node->lnext->lprev = node;
+        return node;
+    }
+    int k = closed[a].count;
+    closed[a].SetCount(closed[a].count + 1);
+    closed[a].data[k] = node;
+    return node;
+}
 
 // 0x497D40 — clear the four path slots' +0x0C count word (stride 0x34).
 MATCH_FUNC(0x497D40)
@@ -10703,6 +11429,66 @@ cleanup:
 }
 #endif // MATCHED_NATIVE
 
+// 0x4C2790 — RMS tile test at (x,y): with radius > 0 every tile within the
+// clamped square must have terrain `need` (never 0xFF) and elevation >=
+// minElev, else 0; then return the count of tiles in the clamped 5x5 whose
+// elevation byte equals `terr`.
+// WIP: register allocation — original keeps j in ecx and spills x1 to the
+// radius slot / y1 to [esp+0x14]; ours spills j and keeps x1 in a register.
+struct RmTile_4C2790 {
+    char pad0[4];
+    unsigned char b4;   // +4
+    unsigned char b5;   // +5 terrain
+    unsigned char b6;   // +6 elevation
+    char pad7[0x1c - 7];
+};
+class RmMap_4C2790 {
+public:
+    char pad0[0x10];
+    RmTile_4C2790** rows; // +0x10
+    int w;                // +0x14
+    int h;                // +0x18
+    unsigned char Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev);
+};
+WIP_FUNC(0x4C2790)
+unsigned char RmMap_4C2790::Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev)
+{
+    int count = 0;
+    if (radius > 0) {
+        int x0 = x - radius;
+        int y0 = y - radius;
+        int x1 = x + radius;
+        int y1 = y + radius;
+        if (x0 < 0) x0 = 0;
+        if (y0 < 0) y0 = 0;
+        if (x1 >= w) x1 = w - 1;
+        if (y1 >= h) y1 = h - 1;
+        for (int j = y0; j <= y1; j++) {
+            RmTile_4C2790* p = &rows[j][x0];
+            for (int i = x0; i <= x1; i++, p++) {
+                if (need == 0xff || p->b5 != need || p->b6 < minElev)
+                    return 0;
+            }
+        }
+    }
+    int x0 = x - 2;
+    int y0 = y - 2;
+    int x1 = x + 2;
+    int y1 = y + 2;
+    if (x0 < 0) x0 = 0;
+    if (y0 < 0) y0 = 0;
+    if (x1 >= w) x1 = w - 1;
+    if (y1 >= h) y1 = h - 1;
+    for (int j = y0; j <= y1; j++) {
+        RmTile_4C2790* p = &rows[j][x0];
+        for (int i = x0; i <= x1; i++, p++) {
+            if (p->b6 == terr)
+                count++;
+        }
+    }
+    return count;
+}
+
 // 0x4C2A00 — scale helper: float(250 - a1*15) over three __stdcall args.
 MATCH_FUNC(0x4C2A00)
 float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
@@ -10711,6 +11497,154 @@ float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
     v *= 5;
     int r = 0xfa - v;
     return (float)r;
+}
+
+// 0x4C3110 — RMS land placement score for zone `idx` at (x,y): 0 unless the
+// cell is still unassigned (0xFE) and no other zone's cell (< 0xFE) lies
+// within the zone radius; otherwise counts own cells in the 5x5 around (x,y)
+// (+1, +3 per off-map row) while scanning a diamond of half-width 2/3 radius.
+// WIP: one instruction short — the j<0 branch computes `ya + 1` as
+// `inc ecx` where the original does `lea eax, [ecx + 1]` (cmp ebp,eax).
+struct RmZone_4C3110 {
+    int radius;                 // +0x00 (+0x4C in the owner)
+    unsigned char id;           // +0x04
+    char pad05[0x34 - 5];
+};
+class RmLand_4C3110 {
+public:
+    char pad0[0x14];
+    int w;                      // +0x14
+    int h;                      // +0x18
+    char pad1c[0x2c - 0x1c];
+    unsigned char** grid;       // +0x2C, grid[y][x] zone ids
+    char pad30[0x4c - 0x30];
+    RmZone_4C3110 zones[1];     // +0x4C, stride 0x34
+    unsigned char Check_4C3110(int a0, unsigned char idx, int x, int y);
+};
+
+WIP_FUNC(0x4C3110)
+unsigned char RmLand_4C3110::Check_4C3110(int a0, unsigned char idx, int x, int y)
+{
+    int count = 0;
+    int r = zones[idx].radius;
+    int xlo = x - r;
+    int ylo = y - r;
+    int xhi = x + r;
+    int yhi = y + r;
+    int d = (int)(r * 0.666666);
+    int ya = y - 2;
+    int xa = x - 2;
+    int xb = x + 2;
+    int yb = y + 2;
+    int j0 = (ylo < ya) ? ylo : ya;
+    int j1 = (yhi > yb) ? yhi : yb;
+    unsigned char id = zones[idx].id;
+    if (grid[y][x] != 0xfe)
+        return 0;
+    if (d < 2)
+        d = 2;
+    int jlo = y - d;
+    int jhi = y + d;
+    int i0 = x - d;
+    int i1 = x + d;
+    for (int j = j0; j <= j1; j++) {
+        if (j < 0) {
+            if (j > ya + 1)
+                count += 3;
+        } else if (j >= h) {
+            if (j < yb - 1)
+                count += 3;
+        } else {
+            for (int i = i0; i <= i1; i++) {
+                if (i < 0) {
+                    if (i > xa + 1)
+                        count++;
+                } else if (i >= w) {
+                    if (i < xb - 1)
+                        count++;
+                } else {
+                    unsigned char c = grid[j][i];
+                    if (c == id) {
+                        if (j >= ya && j <= yb && i >= xa && i <= xb)
+                            count++;
+                    } else if (c < 0xfe) {
+                        if (i >= xlo && i <= xhi && j >= ylo && j <= yhi)
+                            return 0;
+                    }
+                }
+            }
+        }
+        if (j < jlo) { i0--; i1++; }
+        if (j > jhi) { i0--; i1++; }
+    }
+    return count;
+}
+
+// 0x4CB0E0 — RMS placement score at (x,y): 0 unless the elevation byte is in
+// [lo,hi] and (radius > 0) every tile of the clamped square is terrain terr or
+// terr2 (and object-free when noObj); else 1 + count of terr tiles in the 5x5.
+// WIP: register allocation — loop shape matches, but the original keeps j in
+// ecx with a 0x18 frame (x1/y1/row-pointer in fresh locals); ours spills j and
+// reuses the lo/hi/radius arg slots (0xc frame).
+struct RmTile_4CB0E0 {
+    char pad0[4];
+    unsigned char b4;   // +4
+    unsigned char b5;   // +5 terrain
+    unsigned char b6;   // +6 elevation
+    char pad7[0x1c - 7];
+};
+class RmMap_4CB0E0 {
+public:
+    char pad0[0x10];
+    RmTile_4CB0E0** rows; // +0x10
+    int w;                // +0x14
+    int h;                // +0x18
+    unsigned char Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
+        int terr2, int a8, int a9, int lo, int hi, int noObj);
+};
+WIP_FUNC(0x4CB0E0)
+unsigned char RmMap_4CB0E0::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
+    int terr2, int a8, int a9, int lo, int hi, int noObj)
+{
+    int count = 1;
+    int e = rows[y][x].b6;
+    if (e < lo || e > hi)
+        return 0;
+    if (radius > 0) {
+        int x0 = x - radius;
+        int y0 = y - radius;
+        int x1 = x + radius;
+        int y1 = y + radius;
+        if (x0 < 0) x0 = 0;
+        if (y0 < 0) y0 = 0;
+        if (x1 >= w) x1 = w - 1;
+        if (y1 >= h) y1 = h - 1;
+        for (int j = y0; j <= y1; j++) {
+            RmTile_4CB0E0* p = &rows[j][x0];
+            for (int i = x0; i <= x1; i++, p++) {
+                if (p->b5 != terr2 && p->b5 != terr)
+                    return 0;
+                if (noObj && p->b4)
+                    return 0;
+            }
+        }
+    }
+    int x0 = x - 2;
+    int y0 = y - 2;
+    int x1 = x + 2;
+    int y1 = y + 2;
+    if (x0 < 0) x0 = 0;
+    if (y0 < 0) y0 = 0;
+    if (x1 >= w) x1 = w - 1;
+    if (y1 >= h) y1 = h - 1;
+    for (int j = y0; j <= y1; j++) {
+        RmTile_4CB0E0* p = &rows[j][x0];
+        for (int i = x0; i <= x1; i++, p++) {
+            if (p->b5 == terr)
+                count++;
+        }
+    }
+    return count;
 }
 
 // 0x4CB3A0 — scale helper: float(250 - a1*a4) over four __stdcall args.

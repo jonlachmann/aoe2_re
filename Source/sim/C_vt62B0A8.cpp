@@ -1,9 +1,167 @@
 #include "C_vt62B0A8.hpp"
 #include "C_vt62B198.hpp"
 
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern float g_6611fc;
+
+// 0x596480 — load the type-0x50 object-type record from fd: the type-0x46
+// base part via 0x597CE0, then the +0x1B8..+0x213 fields. Fields gated on the
+// data version float g_6611fc; the 9.06..9.26 format carries five unused
+// short pairs. Called by the load ctor 0x5961B0.
+MATCH_FUNC(0x596480)
+int C_vt62B0A8::Load_596480(int fd, void** tbl2, void** tbl3)
+{
+    short a, b, c;
+    int i;
+#ifdef MATCHED_NATIVE
+    return 1;
+#else
+    ((S7CE0*)this)->Load_597CE0(fd, tbl2, tbl3);
+    type_4 = 0x50;
+    sub_4BE980(fd, (char*)&b, 2);
+    sub_4BE980(fd, (char*)&f1c0, 1);
+    sub_4BE980(fd, (char*)&f1c2, 2);
+    sub_4BE980(fd, (char*)&f1c4, 1);
+    sub_4BE980(fd, (char*)&f1c6, 2);
+    sub_4BE980(fd, (char*)&f1c8, 2);
+    sub_4BE980(fd, (char*)&f1ca, 2);
+    sub_4BE980(fd, (char*)&f1cc, 2);
+    sub_4BE980(fd, (char*)&f1ce, 1);
+    for (i = 0; i < 4; i++) {
+        sub_4BE980(fd, (char*)&f1d0[i], 2);
+        sub_4BE980(fd, (char*)&f1d8[i], 4);
+        sub_4BE980(fd, (char*)&f1e8[i], 4);
+    }
+    if (g_6611fc >= 9.89f)
+        sub_4BE980(fd, (char*)&f1f8, 2);
+    else
+        f1f8 = -1;
+    sub_4BE980(fd, (char*)&f1fa, 2);
+    sub_4BE980(fd, (char*)&a, 2);
+    sub_4BE980(fd, (char*)&c, 2);
+    sub_4BE980(fd, (char*)&f200, 1);
+    sub_4BE980(fd, (char*)&f204, 4);
+    sub_4BE980(fd, (char*)&f208, 4);
+    if (g_6611fc >= 9.26f) {
+        sub_4BE980(fd, (char*)&f20c, 2);
+        for (i = 0; i < 6; i++)
+            sub_4BE980(fd, &f20e[i], 1);
+    } else if (g_6611fc >= 9.06f) {
+        short t0;
+        sub_4BE980(fd, (char*)&f20c, 2);
+        for (i = 0; i < 5; i++) {
+            sub_4BE980(fd, (char*)&t0, 2);
+            sub_4BE980(fd, (char*)&t0, 2);
+        }
+        for (i = 0; i < 6; i++)
+            f20e[i] = 0;
+    } else {
+        f20c = -1;
+        for (i = 0; i < 6; i++)
+            f20e[i] = 0;
+    }
+    f1fc = a > -1 ? tbl3[a] : 0;
+    f1bc = b > -1 ? tbl2[b] : 0;
+    f1b8 = c > -1 ? tbl3[c] : 0;
+    return 1;
+#endif
+}
+
 MATCH_FUNC(0x596A60)
 void C_vt62B0A8::Init_596A60()
 {
     *(int*)((char*)this) = 0x62b0a8;
     ((C_vt62B198*)this)->Init_598350();
+}
+
+// 0x597230 — building-type (0x50) placement check override. Classes 0x33 /
+// 0x36 defer entirely to the creatable check 0x598B10; otherwise run it with
+// a reduced argument set, then scan tiles within 8 of (x, y) for an
+// overlapping object, skipping allied buildings and (class 0x27) own class
+// 0x1B objects. Returns 6 (*out = blocking id), the base result, or 0.
+MATCH_FUNC(0x597230)
+char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
+                            char a8, char a9, char a10, SObj98* skip, char mode)
+{
+    SMap98* map = player->world_8c->map_34;
+    if (class_16 == 0x36 || class_16 == 0x33)
+        return Check_598B10(player, x, y, out, a5, a6, a7, a8, a9, a10, skip, mode);
+    char res = Check_598B10(player, x, y, out, a5, a6, a7, a8, 0, mode, skip, 0);
+    if (res || !a10)
+        return res;
+    float w, h;
+    if (a8) {
+        w = cx_64;
+        h = cy_68;
+    } else {
+        w = rx_34;
+        h = ry_38;
+    }
+    short x0 = (short)(x - 8.0f);
+    short y0 = (short)(y - 8.0f);
+    short x1 = (short)(x + 8.0f);
+    short y1 = (short)(y + 8.0f);
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= map->w_8)
+        x1 = map->w_8 - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= map->h_c)
+        y1 = map->h_c - 1;
+    for (short ty = y0; ty <= y1; ty++) {
+        STile98* tile = &map->rows_8e8c[ty][x0];
+        for (short tx = x0; tx <= x1; tile++, tx++) {
+            for (int i = 0; i < tile->count_d; i++) {
+                SObj98* obj = tile->objs_14[i];
+                if (obj == skip)
+                    continue;
+                if (obj->state_48 >= 7)
+                    continue;
+                if (id_10 == 0x32 && obj->type_8->kind_4 >= 0x1e && obj->type_8->fc4 > 0.0f)
+                    continue;
+                if (class_16 == 0x27 && obj->type_8->class_16 == 0x1b && obj->owner_c == player)
+                    continue;
+                if (obj->type_8->kind_4 == 0x50 && obj->type_8->class_16 != 0x33
+                    && obj->type_8->class_16 != 0x36 && obj->f21d) {
+                    if (!player->V1C(obj->owner_c->id_9c))
+                        continue;
+                    if (!obj->owner_c->V1C(player->id_9c))
+                        continue;
+                }
+                if (obj->type_8->kind_4 >= 0x1e && obj->state_48 == 2 && obj->type_8->fc4 > 0.0f) {
+                    if (player->V1C(obj->owner_c->id_9c) && obj->owner_c->V1C(player->id_9c))
+                        continue;
+                    if (obj->owner_c->id_9c == 0)
+                        continue;
+                }
+                SObjType98* t = obj->type_8;
+                if (t->f53 == 1)
+                    continue;
+                if (t->class_16 == 0xf && obj->f30 <= 1.0f)
+                    continue;
+                float orz = t->rz_3c;
+                float orx = t->rx_34;
+                float ory = t->ry_38;
+                if (orz == 0.0f && t->kind_4 == 0x50 && t->id_10 != 0x32)
+                    orz = 1.0f;
+                if (orx > 0.0f && ory > 0.0f) {
+                    if (orz > 0.0f || t->id_10 == 0x32 || t->id_10 == 0x3b) {
+                        float dx = obj->x_38 - x;
+                        float dy = obj->y_3c - y;
+                        if (dy < 0.0f)
+                            dy = -dy;
+                        if (dx < 0.0f)
+                            dx = -dx;
+                        if (dx < orx + w && ory + h > dy) {
+                            if (out)
+                                *out = obj->id_4;
+                            return 6;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

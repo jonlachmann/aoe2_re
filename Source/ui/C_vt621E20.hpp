@@ -1,0 +1,23 @@
+// C_vt621E20 — vtable class 0x621E20 (skeleton: Source/skeleton/ui/
+// C_vt621E20_621E20.h). Base of C_vt62B450; slot +0x08 (0x498060) is the
+// object factory that C_vt62B450::Make_59B8A0 falls back to.
+#pragma once
+
+#include "Function.hpp"
+
+// Objects built by Make_498060 (ctor args a1, a3, a4, 1).
+class TObj498060 { public: char pad_[4]; };
+class T477DF0 : public TObj498060 { public: T477DF0(int, int, int, int); char p_[0xc4 - 4]; };
+class T474840 : public TObj498060 { public: T474840(int, int, int, int); char p_[0xc8 - 4]; };
+class T4772F0 : public TObj498060 { public: T4772F0(int, int, int, int); char p_[0xf8 - 4]; };
+class T476BB0 : public TObj498060 { public: T476BB0(int, int, int, int); char p_[0x178 - 4]; };
+class T473CD0 : public TObj498060 { public: T473CD0(int, int, int, int); char p_[0x11c - 4]; };
+class T474D90 : public TObj498060 { public: T474D90(int, int, int, int); char p_[0x16c - 4]; };
+class T476770 : public TObj498060 { public: T476770(int, int, int, int); char p_[0xc8 - 4]; };
+
+class C_vt621E20 {
+public:
+    char pad_00[0x1c];
+    TObj498060** objs_1c;         // +0x1C
+    void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
+};

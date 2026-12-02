@@ -1,0 +1,53 @@
+// C_cluster_52C740 — string-keyed chained hash table (no vtable): +0x00 bucket
+// count, +0x04 bucket array. A node is {next, malloc'd key copy, 4-byte value}.
+#include "Function.hpp"
+#include <string.h>
+
+extern void* __cdecl sub_5F8F80(int size);                // malloc
+
+struct T52C740Value {
+    char field_00;                // +0x00 kind (part of the identity)
+    char pad_01;
+    short field_02;               // +0x02
+};
+
+struct T52C740Node {
+    T52C740Node* next;            // +0x00
+    char* key;                    // +0x04
+    T52C740Value value;           // +0x08
+};
+
+class C_cluster_52C740 {
+public:
+    unsigned int field_00;        // +0x00 bucket count
+    T52C740Node** field_04;       // +0x04 buckets
+
+    int Hash_52C740(const char* key);
+    T52C740Value* Find_52C7B0(const char* key, T52C740Value* v);
+};
+
+// 0x52C7B0 — find the node whose key equals `key` and whose value kind equals
+// v->field_00; append a new node (key copied, value *v) when there is none.
+// Returns the node's value.
+MATCH_FUNC(0x52C7B0)
+T52C740Value* C_cluster_52C740::Find_52C7B0(const char* key, T52C740Value* v)
+{
+    int h = Hash_52C740(key);
+    T52C740Node* prev = 0;
+    T52C740Node* n;
+    for (n = field_04[h]; n; n = n->next) {
+        if (strcmp(key, n->key) == 0 && n->value.field_00 == v->field_00)
+            return &n->value;
+        prev = n;
+    }
+    n = new T52C740Node;
+    n->next = 0;
+    n->key = (char*)sub_5F8F80(strlen(key) + 1);
+    n->value = *v;
+    strcpy(n->key, key);
+    if (!prev)
+        field_04[h] = n;
+    else
+        prev->next = n;
+    return &n->value;
+}

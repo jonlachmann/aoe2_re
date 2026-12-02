@@ -6,6 +6,296 @@ int C_vt61D890::Get_412BC0()
     return *(int*)((char*)field_04 + 0xc);
 }
 
+// ---- 0x412C30: unit-AI update(time) (slot of C_vt61D890; S412C30AI is a view of
+// this). The catalog cuts it at 0x412D99 (361 bytes); the real body runs to
+// 0x4132B7 plus two switch tables (0x4132B8/0x4132D8).
+extern int g_6642E0;
+extern int g_6642E4;
+extern int g_6642E8;
+extern int g_6642EC;
+
+void* __cdecl sub_5F8F60(int);
+void __cdecl sub_5F90B0(void*);
+
+struct S412C30E24 { char pad[0x24]; };
+struct S412C30E18 { char pad[0x18]; };
+struct S412C30List {
+    int* data;    // +0
+    int count;    // +4
+    int limit;    // +8
+    int cap;      // +C
+    int& At(int i)
+    {
+        int n = i + 1;
+        if (i > cap - 1) {
+            int nc;
+            if (n < cap) nc = n;
+            else nc = (cap + 32 > n) ? cap + 32 : n;
+            int* p = (int*)sub_5F8F60(nc * 4);
+            if (p) {
+                for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
+                sub_5F90B0(data);
+                data = p;
+                cap = nc;
+            }
+        }
+        return data[i];
+    }
+    void Remove(int v)
+    {
+        int i;
+        for (i = 0; i < cap; i++)
+            if (data[i] == v) break;
+        if (i < cap) {
+            for (; i < cap - 1; i++)
+                data[i] = data[i + 1];
+            count--;
+            if (count < 0) count = 0;
+        }
+    }
+};
+class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
+class S412C30Obj;
+class S412C30World { public: char pad_00[0xa8]; float dt_a8; S412C30Obj* Get_5EA420(int id); S412C30Grp* Get_5EB0F0(int id); };
+class S412C30Player { public: int F_48F970(); char pad_00[0x8c]; S412C30World* world_8c; char pad_90[0xc]; int id_9c; };
+class S412C30Master { public: char pad_00[0x16]; short type_16; };
+class S412C30AIx { public: int F_412C00(); };
+class S412C30Obj {
+public:
+    virtual void u_000(); virtual void u_004(); virtual void u_008(); virtual void u_00C(); virtual void u_010(); virtual void u_014();
+    virtual void u_018(); virtual void u_01C(); virtual void u_020(); virtual void u_024(); virtual void u_028(); virtual void u_02C();
+    virtual void u_030(); virtual void u_034(); virtual void u_038(); virtual void u_03C(); virtual void u_040(); virtual void u_044();
+    virtual void u_048(); virtual void u_04C(); virtual void u_050(); virtual void u_054(); virtual void u_058(); virtual void u_05C();
+    virtual void u_060(); virtual void u_064(); virtual void u_068(); virtual void u_06C(); virtual void u_070(); virtual void u_074();
+    virtual void u_078(); virtual void u_07C(); virtual void u_080(); virtual void u_084(); virtual void u_088(); virtual void u_08C();
+    virtual void u_090(); virtual void u_094(); virtual void u_098(); virtual void u_09C(); virtual void u_0A0(); virtual void u_0A4();
+    virtual void u_0A8(); virtual void u_0AC(); virtual void u_0B0(); virtual void u_0B4(); virtual void u_0B8(); virtual void u_0BC();
+    virtual void u_0C0(); virtual void u_0C4(); virtual void u_0C8(); virtual void u_0CC(); virtual void u_0D0(); virtual void u_0D4();
+    virtual void u_0D8(); virtual void u_0DC(); virtual void u_0E0(); virtual void u_0E4(); virtual void u_0E8(); virtual void u_0EC();
+    virtual void u_0F0(); virtual void u_0F4(); virtual void u_0F8(); virtual void u_0FC(); virtual void u_100(); virtual char V_104();
+    virtual void V_108(int f); virtual void u_10C(); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
+    virtual void u_120(); virtual void u_124(); virtual float V_128(); virtual void u_12C(); virtual void u_130(); virtual void u_134();
+    virtual void u_138(); virtual void u_13C(); virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C();
+    virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C(); virtual void u_160(); virtual void u_164();
+    virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual void u_178(); virtual void u_17C();
+    virtual void u_180(); virtual void u_184(); virtual void u_188(); virtual void u_18C(); virtual void u_190(); virtual void u_194();
+    virtual void u_198(); virtual void u_19C(); virtual void u_1A0(); virtual void u_1A4(); virtual void u_1A8(); virtual void u_1AC();
+    virtual void u_1B0(); virtual void u_1B4(); virtual void u_1B8(); virtual void u_1BC(); virtual void u_1C0(); virtual void u_1C4();
+    virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
+    virtual unsigned char V_1E0();
+    S412C30AIx* Act_52BDA0();
+    float Dist_52B460(S412C30Obj* o);
+    int id_04;                       // +0x04
+    S412C30Master* master_08;        // +0x08
+    S412C30Player* owner_0c;         // +0x0c
+    char pad_10[0x28];
+    float x_38, y_3c, z_40;          // +0x38
+    char pad_44[4];
+    unsigned char state_48;          // +0x48
+    char pad_49[5];
+    unsigned char class_4e;          // +0x4e
+    char pad_4f[0x29];
+    int group_78;                    // +0x78
+};
+
+class S412C30AI {
+public:
+    virtual void a_000(); virtual void a_004(); virtual void a_008(); virtual void a_00C(); virtual void a_010(); virtual void a_014();
+    virtual void a_018(); virtual void a_01C(); virtual void a_020(); virtual void a_024(); virtual void a_028(); virtual int V_2C(int o);
+    virtual void a_030(); virtual void a_034(); virtual void a_038(); virtual void a_03C(); virtual void a_040(); virtual void a_044();
+    virtual void a_048(); virtual void a_04C(); virtual void a_050(); virtual void V_54(int a); virtual void a_058(); virtual void a_05C();
+    virtual void a_060(); virtual void a_064(); virtual void a_068(); virtual void a_06C(); virtual void a_070(); virtual void a_074();
+    virtual void a_078(); virtual void a_07C(); virtual void a_080(); virtual void a_084(); virtual void a_088(); virtual int V_8C(float x, float y, float z, float r, int a, int b);
+    virtual void a_090(); virtual void a_094(); virtual void a_098(); virtual void a_09C(); virtual void a_0A0(); virtual void a_0A4();
+    virtual void a_0A8(); virtual void a_0AC(); virtual void a_0B0(); virtual void a_0B4(); virtual void a_0B8(); virtual void a_0BC();
+    virtual void a_0C0(); virtual void a_0C4(); virtual void a_0C8(); virtual void a_0CC(); virtual int V_D0(struct S412C30E24* e, int i); virtual int V_D4(struct S412C30E18* e, unsigned long t);
+    virtual int V_D8(int a); virtual void V_DC();
+    int Update_412C30(unsigned long time);
+    void F_416D20();
+    void F_416EE0();
+    void F_419190();
+    void F_419700(unsigned long t);
+    S412C30Obj* Lookup_419790(int id);
+
+    S412C30Obj* unit_04;             // +0x04
+    char pad_08[8];
+    int num_10;                      // +0x10
+    char pad_14[4];
+    S412C30E24* list_18;             // +0x18
+    int num_1c;                      // +0x1c
+    char pad_20[4];
+    S412C30E18* list_24;             // +0x24
+    int order_28;                    // +0x28
+    int field_2c;                    // +0x2c
+    int field_30;                    // +0x30
+    int target_34;                   // +0x34
+    char pad_38[4];
+    float tx_3c, ty_40, tz_44;       // +0x3c
+    char pad_48[8];
+    int field_50;                    // +0x50
+    char pad_54[0x48];
+    S412C30List ids_9c;              // +0x9c
+    char pad_ac[0x88];
+    unsigned long t_134;             // +0x134
+    unsigned long t_138;             // +0x138
+    unsigned long t_13c;             // +0x13c
+    unsigned long t_140;             // +0x140
+    unsigned long t_144;             // +0x144
+    unsigned long t_148;             // +0x148
+    float px_14c, py_150, pz_154;    // +0x14c
+    char pad_158[0x10];
+    char mode_168;                   // +0x168
+    char pad_169[3];
+    float hx_16c, hy_170;            // +0x16c
+    float timer_174;                 // +0x174
+    char pad_178[0x14];
+    int field_18c;                   // +0x18c
+};
+
+// WIP: whole body (to 0x4132B7) matches except one scheduling slot in the removal
+// path's inlined At(i): original emits `lea eax,[ebp+1]` (n=i+1) after the
+// `cmp ebp,cap-1; jle`, ours before it. Sinking n into the if makes VC6 reload i
+// from [esp+0x10] instead (tried ~20 shapes).
+WIP_FUNC(0x412C30)
+int S412C30AI::Update_412C30(unsigned long time)
+{
+    g_6642E0 = 0;
+    g_6642E4 = 0;
+    g_6642E8 = 0;
+    g_6642EC = 0;
+    timer_174 += unit_04->owner_0c->world_8c->dt_a8;
+    field_18c = -1;
+    if (unit_04->state_48 > 2)
+        return 0;
+    F_419190();
+    int st = unit_04->V_1E0();
+    if (target_34 != -1) {
+        S412C30Obj* obj = Lookup_419790(target_34);
+        if (obj == 0) {
+            int o = field_30;
+            target_34 = -1;
+            if (o == 0x258) {
+                F_416D20();
+                V_54(1);
+                t_134 = t_13c;
+            }
+        } else {
+            if (unit_04->state_48 == 2 && obj->state_48 > 2 && obj->class_4e != 0x50 &&
+                V_2C(field_30) == 1) {
+                mode_168 = 0;
+                if (field_30 == 0x258) {
+                    if (V_D8(0) == 5) {
+                        if (V_8C(tx_3c, ty_40, tz_44, unit_04->V_128(), 1, 0) == 0) {
+                            F_416D20();
+                            V_54(1);
+                        } else {
+                            field_50 = order_28;
+                            order_28 = -1;
+                            field_2c = -1;
+                        }
+                    } else {
+                        field_50 = order_28;
+                        order_28 = -1;
+                        field_2c = -1;
+                    }
+                } else {
+                    F_416D20();
+                    V_54(1);
+                }
+            }
+            if (unit_04->owner_0c->F_48F970() == 1 && field_2c != -1 && field_2c < 100 &&
+                order_28 == 0x262) {
+                int v = (int)(100.0f / unit_04->Dist_52B460(obj));
+                if (v > 99)
+                    v = 99;
+                field_2c = v;
+            }
+        }
+    }
+
+    if (ids_9c.count == 0 && unit_04->V_104()) {
+        unit_04->V_108(0);
+    } else {
+        for (int i = 0; i < ids_9c.count; i++) {
+            S412C30Obj* o = Lookup_419790(ids_9c.At(i));
+            if (o == 0 || o->Act_52BDA0() == 0 || o->state_48 > 2 ||
+                o->Act_52BDA0()->F_412C00() != unit_04->id_04) {
+                ids_9c.Remove(ids_9c.At(i));
+                break;
+            }
+        }
+    }
+
+    px_14c = unit_04->x_38;
+    py_150 = unit_04->y_3c;
+    pz_154 = unit_04->z_40;
+    S412C30Grp* grp = 0;
+    if (unit_04->group_78 != -1)
+        grp = unit_04->owner_0c->world_8c->Get_5EB0F0(unit_04->group_78);
+    if (order_28 != -1 || (grp != 0 && (grp->field_33c != -1 || grp->field_f4 == 1))) {
+        hx_16c = unit_04->x_38;
+        hy_170 = unit_04->y_3c;
+    }
+
+    t_134 += time;
+    t_140 += time;
+    t_144 += time;
+    int r = 2;
+    for (int j = 0; j < num_1c; j++) {
+        r = V_D4(&list_24[j], time);
+        if (r == 4) {
+            F_419700(time);
+            return 0;
+        }
+        if (r == 3 || r == 13)
+            break;
+    }
+    F_419700(time);
+
+    if (st == 0) {
+        switch (field_30) {
+        case 0x258: case 0x261: case 0x262: case 0x265: case 0x269: case 0x26b: case 0x26c:
+            field_30 = -1;
+            break;
+        }
+    }
+    if (order_28 != -1 && st == 0) {
+        switch (order_28) {
+        case 0x269: case 0x2bc: case 0x2c5: case 0x2c6: case 0x2c9: case 0x2cf: case 0x2d0:
+            F_416D20();
+            order_28 = -1;
+            break;
+        }
+    }
+    if (unit_04->state_48 > 2)
+        return 0;
+    if (field_30 == -1 && r != 13 && st == 0) {
+        for (int k = 0; k < num_10; k++) {
+            if (V_D0(&list_18[k], k) == 1)
+                break;
+        }
+    }
+    V_DC();
+
+    if ((st != 1 || unit_04->master_08->type_16 != 0x14) && t_134 > t_138 && field_30 == -1 &&
+        (target_34 == -1 || unit_04->owner_0c->id_9c == 0) &&
+        (grp == 0 || grp->F_46E810(0) == 1)) {
+        t_134 = 0;
+        V_D8(1);
+    } else if (field_30 == 0x263 || order_28 == 0x2c7 || (grp != 0 && grp->F_46E890() == 1)) {
+        if (t_140 > 2000) {
+            t_140 = 0;
+            V_D8(1);
+        }
+    } else if ((field_30 != -1 || target_34 != -1) && unit_04->owner_0c->id_9c > 0) {
+        t_134 = 0;
+    }
+
+    if (unit_04->owner_0c->F_48F970() == 1 && t_144 > t_148)
+        F_416EE0();
+    return 1;
+}
+
 MATCH_FUNC(0x415750)
 int C_vt61D890::M_415750(int unused)
 {

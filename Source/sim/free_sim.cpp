@@ -2719,6 +2719,305 @@ timeout:
 #endif
 }
 
+
+// Same object as S576120 / S574CA0 (Update_576120 calls Step_57BAC0 and
+// Try_57C0D0 on its this). Kept as its own struct so the shared S576120 layout is
+// not disturbed. ents[] at +0x564 is a table of (unit id, slot 0..3, ...);
+// counts/want at +0xCE8/+0xCF8 are per-slot current and target totals.
+struct S57BAC0Ord {
+    int Kind_5BF820();
+    int Val_412C00();
+    int Get_412BD0();
+    int Get_5BFA50();
+};
+struct S57BAC0Type { char pad_00[0x10]; short id_10; };
+#define S57BAC0_V4(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
+struct S57BAC0Obj {
+    S57BAC0_V4(0) S57BAC0_V4(1) S57BAC0_V4(2) S57BAC0_V4(3) S57BAC0_V4(4) S57BAC0_V4(5) S57BAC0_V4(6)
+    S57BAC0_V4(7) S57BAC0_V4(8) S57BAC0_V4(9) S57BAC0_V4(10) S57BAC0_V4(11) S57BAC0_V4(12)
+    virtual void V13a(); virtual void V13b();
+    virtual S57BAC0Obj* Target_d8();
+    int f4;                 // +4
+    S57BAC0Type* type_8;    // +8
+    char pad_0c[0x44 - 0xc];
+    float f44;              // +44
+    S57BAC0Ord* Order_52BDA0();
+    unsigned char Side_52BEA0();
+};
+#undef S57BAC0_V4
+struct S57BAC0World { S57BAC0Obj* Get_5EA420(int id); };
+struct S57BAC0Game { char pad_00[0x8c]; S57BAC0World* world_8c; };
+struct S57BAC0Player { char pad_00[0xf0]; S57BAC0Game* game_f0; S57BAC0Obj* Get_410F20(int id); };
+struct S57BAC0Pt { int x; int y; };
+struct S57BAC0Node {
+    char pad_00[0x38];
+    S57BAC0Node* next;      // +38
+    char pad_3c[4];
+    int f40;                // +40
+    char pad_44[4];
+    int type_48;            // +48
+    char pad_4c[0xf8 - 0x4c];
+    int owner_f8;           // +F8
+    char pad_fc[0x114 - 0xfc];
+    float x_114;            // +114
+    float y_118;            // +118
+    char pad_11c[0x128 - 0x11c];
+    int f128;               // +128
+    int Id_570AA0(int a);
+};
+struct S57BAC0Ent { int id; int slot; int f8; int fc; int val; int f14; };
+struct S57BAC0Arr {
+    int* data; int count; int limit; int cap;
+    int Contains(int v) {
+        for (int k = 0; k < count && k < cap; k++)
+            if (data[k] == v) return 1;
+        return 0;
+    }
+    int ContainsRef(const int& v) {
+        for (int k = 0; k < count && k < cap; k++)
+            if (data[k] == v) return 1;
+        return 0;
+    }
+};
+struct S57BAC0Quad {
+    int v[4];
+    void Clear() { for (int k = 0; k < 4; k++) v[k] = 0; }
+    int Sum() { int s = 0; for (int i = 0; i < 4; i++) s += v[i]; return s; }
+};
+
+class S57BAC0 {
+public:
+    char pad_00[0xf4];
+    S57BAC0Player* player_f4;     // +F4
+    char pad_f8[0x37c - 0xf8];
+    int b37c, b380, b384, b388;   // +37C
+    char pad_38c[0x418 - 0x38c];
+    int a418, a41c, a420, a424;   // +418
+    char pad_428[0x564 - 0x428];
+    S57BAC0Ent ents[(0xa14 - 0x564) / 0x18]; // +564
+    int a14;                      // +A14
+    int a18;                      // +A18
+    S57BAC0Node head;             // +A1C
+    char pad_b48[0xcc8 - 0xb48];
+    S57BAC0Arr known;             // +CC8
+    int order[4];                 // +CD8
+    S57BAC0Quad counts;                // +CE8
+    S57BAC0Quad want;             // +CF8
+    char pad_d08[0xec8 - 0xd08];
+    int ec8;                      // +EC8
+    void Step_57BAC0();
+    int Try_57C0D0(int id, unsigned long t0);
+    int Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* tried);
+    S57BAC0Node* Near_57FE10(int type, int owner, int maxd, S57BAC0Pt* pt, int side);
+    bool Keep_582CE0(S57BAC0Ent* e, int* tried, unsigned long t0);
+};
+
+MATCH_FUNC(0x57BAC0)
+void S57BAC0::Step_57BAC0()
+{
+    int i;
+    int total = 0;
+    counts.Clear();
+    for (i = 0; i < a14; i++) {
+        S57BAC0Obj* o = player_f4->Get_410F20(ents[i].id);
+        if (o && o->Order_52BDA0()) {
+            int kind = o->Order_52BDA0()->Kind_5BF820();
+            int slot = ents[i].slot;
+            ents[i].val = o->Order_52BDA0()->Val_412C00();
+            if (kind == 0x261 && (o->type_8->id_10 == 0x103 || o->type_8->id_10 == 0xd6) && slot != 0) {
+                int id = o->f4;
+                if (!known.Contains(id))
+                    ents[i].slot = 0;
+            }
+            if (o->type_8->id_10 == 0x76 || o->type_8->id_10 == 0xd4) {
+                S57BAC0Obj* t = o->Target_d8();
+                if (t && t->type_8->id_10 == 0x32 && slot != 0)
+                    ents[i].slot = 0;
+            }
+            if (slot >= 0 && slot <= 3) {
+                total++;
+                if (kind == 0x261 || kind == 0x265 || known.ContainsRef(ents[i].id))
+                    counts.v[slot]++;
+            }
+        }
+    }
+    int* w = want.v;
+    want.Clear();
+    ec8 = 0;
+    float ft = (float)total;
+    int p2 = (a420 + b384);
+    want.v[2] = (int)((float)p2 * ft * 0.01f + 0.5f);
+    int p3 = (a424 + b380);
+    want.v[3] = (int)((float)p3 * ft * 0.01f + 0.5f);
+    int p1 = (a41c + b388);
+    want.v[1] = (int)((float)p1 * ft * 0.01f + 0.5f);
+    int p0 = (a418 + b37c);
+    *w = (int)((float)p0 * ft * 0.01f + 0.5f);
+    want.Sum();
+    int rem = a18 - want.Sum();
+    if (rem > 0) {
+        float fr = (float)rem;
+        want.v[2] += (int)((float)p2 * fr * 0.01f + 0.5f);
+        want.v[3] += (int)((float)p3 * fr * 0.01f + 0.5f);
+        want.v[1] += (int)((float)p1 * fr * 0.01f + 0.5f);
+        *w += (int)((float)p0 * fr * 0.01f + 0.5f);
+    }
+    for (i = 0; i < 4; i++)
+        order[i] = i;
+    for (i = 0; i < 4; i++) {
+        for (int j = i; j < 4; j++) {
+            if (want.v[order[i]] < want.v[order[j]]) {
+                int t = order[i];
+                order[i] = order[j];
+                order[j] = t;
+            }
+        }
+    }
+}
+
+MATCH_FUNC(0x57C0D0)
+int S57BAC0::Try_57C0D0(int id, unsigned long t0)
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    int tried[4];
+    int score[4];
+    int idx[4];
+    int i;
+    int k;
+    int r;
+    int n;
+    int j;
+    tried[0] = 0;
+    tried[1] = 0;
+    tried[2] = 0;
+    tried[3] = 0;
+    for (i = 0; i < a14; i++)
+        if (ents[i].id == id)
+            break;
+    if (i >= a14)
+        return 0;
+    S57BAC0Obj* o = player_f4->game_f0->world_8c->Get_5EA420(id);
+    ents[i].f14 = timeGetTime();
+    if (!o || !o->Order_52BDA0())
+        return 0;
+    if (o->Order_52BDA0()->Kind_5BF820() == 0x258)
+        return 1;
+    if (o->Order_52BDA0()->Kind_5BF820() == 0x25a || o->Order_52BDA0()->Kind_5BF820() == 0x26a)
+        goto done;
+    if (o->f44 > 0.0f) {
+        if (o->Order_52BDA0()->Kind_5BF820() != -1)
+            goto done;
+        if (Keep_582CE0(&ents[i], tried, t0))
+            return 1;
+        goto done;
+    }
+    if ((o->Order_52BDA0()->Get_412BD0() == 0x2c6 && o->Order_52BDA0()->Get_5BFA50() == 100)
+        || o->Order_52BDA0()->Get_412BD0() == 0x2be)
+        return 1;
+    if (ents[i].slot != -1 && counts.v[ents[i].slot] <= want.v[ents[i].slot]) {
+        if (o->Order_52BDA0()->Kind_5BF820() != -1)
+            goto done;
+        if (Keep_582CE0(&ents[i], tried, t0))
+            return 1;
+    }
+    if (ents[i].f8 > ents[i].fc) {
+        if (o->Order_52BDA0()->Kind_5BF820() != -1)
+            return 1;
+        tried[ents[i].slot] = 1;
+        r = Assign_57CCA0(ents[i].id, ents[i].slot, 0, t0, 0);
+        if (r == 1)
+            return r;
+        ents[i].slot = -1;
+        ents[i].f8 = -1;
+        ents[i].fc = -1;
+    }
+    r = 0;
+    for (k = 0; k < 4; k++) {
+        idx[k] = k;
+        if (want.v[k] <= 0)
+            score[k] = -100;
+        else
+            score[k] = (want.v[k] - counts.v[k]) * 100 / want.v[k];
+    }
+    for (n = 0; n < 3; n++) {
+        for (j = 0; j < 3; j++) {
+            if (score[j] < score[j + 1]) {
+                int t = score[j];
+                score[j] = score[j + 1];
+                score[j + 1] = t;
+                t = idx[j];
+                idx[j] = idx[j + 1];
+                idx[j + 1] = t;
+            }
+        }
+    }
+    for (k = 0; k < 4; k++) {
+        int s = idx[k];
+        if (tried[s] == 1)
+            continue;
+        if (counts.v[s] >= want.v[s])
+            continue;
+        if (ents[i].slot == s) {
+            if (o->Order_52BDA0()->Kind_5BF820() == 0x265 || o->Order_52BDA0()->Kind_5BF820() == 0x261)
+                goto done;
+        }
+        tried[s] = 1;
+        r = Assign_57CCA0(ents[i].id, s, 0, t0, 0);
+        if (r == 1)
+            goto done;
+    }
+    if (r != 0)
+        goto done;
+    if (ents[i].slot != -1) {
+        if (o->Order_52BDA0()->Kind_5BF820() == 0x265 || o->Order_52BDA0()->Kind_5BF820() == 0x261)
+            return 1;
+    }
+    Assign_57CCA0(ents[i].id, -1, 1, t0, tried);
+done:
+    return 1;
+#endif
+}
+
+MATCH_FUNC(0x57FE10)
+S57BAC0Node* S57BAC0::Near_57FE10(int type, int owner, int maxd, S57BAC0Pt* pt, int side)
+{
+    S57BAC0Node* best = 0;
+    int bestd = -1;
+    for (S57BAC0Node* n = head.next; n != &head; n = n->next) {
+        if (!n)
+            break;
+        if (type != -1 && n->type_48 != type)
+            continue;
+        if (owner != -1 && n->owner_f8 != owner)
+            continue;
+        if (type == 0x68) {
+            int ok = 1;
+            for (S57BAC0Node* m = head.next; m != &head && m && ok; m = m->next)
+                if (m->f128 == n->f40)
+                    ok = 0;
+            if (!ok)
+                continue;
+        }
+        if (side != -1) {
+            S57BAC0Obj* o = player_f4->Get_410F20(n->Id_570AA0(0));
+            if (!o)
+                continue;
+            if (o->Side_52BEA0() != side)
+                continue;
+        }
+        int dy = pt->y - (int)n->y_118;
+        int dx = pt->x - (int)n->x_114;
+        int d = (int)sqrt((double)(dx * dx + dy * dy));
+        if ((d < maxd && bestd == -1) || maxd == -1 || d < bestd) {
+            best = n;
+            bestd = d;
+        }
+    }
+    return best;
+}
+
 class T4ED280Bulk {
 public:
     int Get_580B20(int unused);
@@ -5657,9 +5956,42 @@ public:
     short pad1b2;
     void* f1b4;             // +0x1b4
 
+    int CopyBase_474F00(S7CE0* src);
+    int Copy_597BB0(S7CE0* src);
     int LoadBase_4750D0(int fd, void** tbl2, void** tbl3);
     int Load_597CE0(int fd, void** tbl2, void** tbl3);
 };
+
+// 0x597BB0 — copy the type-70 (creatable) record from src after the base copy
+// 0x474F00.
+MATCH_FUNC(0x597BB0)
+int S7CE0::Copy_597BB0(S7CE0* src)
+{
+#ifndef MATCHED_NATIVE
+    CopyBase_474F00(src);
+    type_4 = 0x46;
+    for (int i = 0; i < 3; i++)
+        costs_16c[i] = src->costs_16c[i];
+    f17e = src->f17e;
+    f180 = src->f180;
+    f182 = src->f182;
+    f184 = src->f184;
+    f188 = src->f188;
+    f18c = src->f18c;
+    f190 = src->f190;
+    f194 = src->f194;
+    f198 = src->f198;
+    f19c = src->f19c;
+    f1a0 = src->f1a0;
+    f1a4 = src->f1a4;
+    f1a8 = src->f1a8;
+    f1ac = src->f1ac;
+    f1b0 = src->f1b0;
+    f1b1 = src->f1b1;
+    f1b4 = src->f1b4;
+#endif
+    return 1;
+}
 
 MATCH_FUNC(0x597CE0)
 int S7CE0::Load_597CE0(int fd, void** tbl2, void** tbl3)

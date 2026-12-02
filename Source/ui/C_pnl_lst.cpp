@@ -25,6 +25,10 @@ class S4BD490 {
 public:
     int M_4BD490();
 };
+class S4BD5E0 {
+public:
+    void M_4BD5E0();
+};
 
 class C_vt622744 {
 public:
@@ -63,6 +67,8 @@ public:
     void M_4B1B40(int v);
     void M_4B1E60(int v);
     int M_4B2910(int a1, int a2);
+    void M_4B2810(int v);
+    void M_4B2AD0();
     int M_4B2A90();
     int M_4B2A50();
 };
@@ -131,6 +137,33 @@ int C_vt622744::M_4B2910(int a1, int a2)
         ((C_cluster_4BAE20*)field_100)->M_4BCF90(a1, a2, 0);
     else
         return 0;
+}
+
+// 0x4B2810 — store the row base word at +0x10C, then when the +0x100 owner is
+// present reset its +0x104 word via 0x4BCEB0 and, if the +0xF8 node chain
+// exists, dispatch owner slot +0x11C with the row: its returned pointer goes to
+// the chain object's +0xFC slot together with 0.
+MATCH_FUNC(0x4B2810)
+void C_vt622744::M_4B2810(int v)
+{
+    *(short*)((char*)this + 0x10c) = (short)v;
+    if (field_100 != 0)
+    {
+        ((C_pnl_lst*)field_100)->M_4BCEB0((short)v);
+        if (field_f8 != 0)
+            ((C_pnl_lst*)field_f8)->slot_063(
+                (int)((C_pnl_lst*)field_100)->slot_071(v), 0);
+    }
+}
+
+// 0x4B2AD0 — clear through the +0x100 owner's slot +0x120, then re-seat the row
+// base with 0x4B2810(0).
+MATCH_FUNC(0x4B2AD0)
+void C_vt622744::M_4B2AD0()
+{
+    if (field_100 != 0)
+        ((S4BD5E0*)field_100)->M_4BD5E0();
+    M_4B2810(0);
 }
 
 MATCH_FUNC(0x4B2A90)

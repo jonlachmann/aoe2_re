@@ -34,6 +34,92 @@ void C_vt622368::M_4AE900(int a, int b, int c, int d, int e, int f)
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
 }
 
+// 0x4AEA70 — add delta to the +0x2D0 counters for type id: resolve the base
+// type (+0x12 unless +0x97 is 2/10), follow a type-0x50 redirect (+0x1C6),
+// bump the per-type and (when 0<=class<100 and counted) per-class word, then
+// the +0x1018/+0x101A totals for type >= 0x46 outside classes 27/39.
+// Indexing the member table directly (no cached local) is what matches.
+MATCH_FUNC(0x4AEA70)
+void C_vt622368::Count_4AEA70(int id, int delta)
+{
+    if (id < 0 || id >= 750)
+        return;
+    if (!objs[id])
+        return;
+    char k = objs[id]->b97;
+    if (k != 2 && k != 10)
+        id = objs[id]->s12;
+    S622368Obj* o = objs[id];
+    if (!o)
+        return;
+    int counts = 1;
+    if (o->type == 0x50) {
+        short u = o->s1c6;
+        if (u != -1) {
+            id = u;
+            if (!objs[id])
+                return;
+        }
+        if (o->s1f8 != -1 && o->s1d0 == -1)
+            counts = 0;
+    }
+    field_2d0[id] += delta;
+    int cls = objs[id]->s16;
+    if (cls < 0 || cls >= 100 || !counts)
+        return;
+    field_8ac[cls] += delta;
+    S622368Obj* o2 = objs[id];
+    if (o2->type < 0x46 || cls == 27 || cls == 39)
+        return;
+    if (o2->s180 == 0x76)
+        field_101a += delta;
+    else if (o2->s180 != -1)
+        field_1018 += delta;
+}
+
+// 0x4AEB80 — add delta to the +0x974 counters for type id: resolve the base
+// type (+0x12 unless +0x97 is 2/10), follow a type-0x50 redirect (+0x1C6),
+// bump the per-type and (when 0<=class<100 and counted) per-class word, then
+// the +0x101C/+0x101E totals for type >= 0x46 outside classes 27/39.
+// Indexing the member table directly (no cached local) is what matches.
+MATCH_FUNC(0x4AEB80)
+void C_vt622368::Count_4AEB80(int id, int delta)
+{
+    if (id < 0 || id >= 750)
+        return;
+    if (!objs[id])
+        return;
+    char k = objs[id]->b97;
+    if (k != 2 && k != 10)
+        id = objs[id]->s12;
+    S622368Obj* o = objs[id];
+    if (!o)
+        return;
+    int counts = 1;
+    if (o->type == 0x50) {
+        short u = o->s1c6;
+        if (u != -1) {
+            id = u;
+            if (!objs[id])
+                return;
+        }
+        if (o->s1f8 != -1 && o->s1d0 == -1)
+            counts = 0;
+    }
+    field_974[id] += delta;
+    int cls = objs[id]->s16;
+    if (cls < 0 || cls >= 100 || !counts)
+        return;
+    field_f50[cls] += delta;
+    S622368Obj* o2 = objs[id];
+    if (o2->type < 0x46 || cls == 27 || cls == 39)
+        return;
+    if (o2->s180 == 0x76)
+        field_101e += delta;
+    else if (o2->s180 != -1)
+        field_101c += delta;
+}
+
 // 0x4AD530 — set the seven +0x194 shorts to -1, zero +0x24C and +0x1A4, and
 // clear the +0x1A8 int[40] and +0x250 char[0x7F] arrays. Matched with plain
 // loops (VC6 turns them into rep stosd / stosw / stosb); memset on the char
