@@ -1694,6 +1694,7 @@ public:
     int field_2c44;
     char pad_2c48[0x352c - 0x2c48];
     int field_352c;
+    char text_3530[0x100];        // +0x3530 copied name buffer
 
     void Set1C68_4329B0(int v);
     int Get1E31_432100();
@@ -1701,6 +1702,7 @@ public:
     void Set26A4_432B60(int v);
     int Get2C44_432060();
     int Get352C_432CB0();
+    void M_432C50(int a1, char* a2);
 };
 
 MATCH_FUNC(0x432060)
@@ -1717,6 +1719,28 @@ int S432Accessors::Get26A4_432B50() { return field_26a4; }
 
 MATCH_FUNC(0x432CB0)
 int S432Accessors::Get352C_432CB0() { return field_352c; }
+
+extern void __cdecl sub_4316A0();
+#pragma intrinsic(strcpy)
+
+// 0x432C50 — when the first argument is zero, run 0x4316A0 and clear the
+// +0x352C marker; otherwise, when a name is supplied, set the marker and copy
+// the name into the +0x3530 buffer.
+MATCH_FUNC(0x432C50)
+void S432Accessors::M_432C50(int a1, char* a2)
+{
+    if (a1 == 0)
+    {
+        sub_4316A0();
+        field_352c = 0;
+        return;
+    }
+    if (a2 != 0)
+    {
+        field_352c = 1;
+        strcpy(text_3530, a2);
+    }
+}
 
 // Family 0x437A40/0x437AA0: a table of 96-byte entries from +0x50 with two dword
 // fields (entry+0 -> +0x50, entry+0xC -> +0x5C). Bounded by field_2580.
