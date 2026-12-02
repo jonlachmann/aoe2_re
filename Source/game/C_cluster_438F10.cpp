@@ -83,7 +83,8 @@ extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
 // Tried without effect: pointer walk vs index (both sides), inline compare
 // helper, x temporary, signed/unsigned field/t mixes, FILETIME struct with
 // unsigned __int64 casts, split hi/lo compare (fixes the frame, wrong shape),
-// for vs do-while (do-while needed), cached count, i[field_E54].
+// for vs do-while (do-while needed), cached count, i[field_E54],
+// t < x / !(x <= t) / signed __int64 compare forms.
 WIP_FUNC(0x439030)
 void C_cluster_438F10::Scan_439030()
 {

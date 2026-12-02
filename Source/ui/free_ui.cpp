@@ -302,6 +302,9 @@ void sub_4927C0()
 // |den| bit pattern (as an unsigned) against 1e-7f, so only den == 0 fails it.
 struct S492890Seg { float x0, y0, x1, y1; };
 struct S492890Pt { float x, y; };
+// b12: VC6 sinks `na` below the den test here (original computes it before,
+// leaving only na on x87); bits-local, if/else nesting, nb precompute don't
+// stop it. `na = inv * na` after tb gets closest (63 lines).
 // WIP: same arithmetic and order; the original keeps adx/ady/oy/ox in memory
 // (frame 0x14) and only bdy/bdx/na on the x87 stack, ours enregisters
 // oy/ox/ady (frame 0xc) and evaluates na after the den test.
@@ -1342,7 +1345,10 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
 // (v_20[0..3]) with the pick line via AddHit_49D770.
 // WIP: everything but the crossing-point block matches; there the original
 // keeps ix/iy/dx/gdx/gdy in memory (dead arg slots) and only dy/t on the x87
-// stack, VC6 enregisters more of them here.
+// stack, VC6 enregisters more of them here. b12: ix/iy are int-mov copies
+// (iy first) into the x1/y1 arg slots; a Pt struct copy reproduces the
+// memory copy but at new slots (51 lines); num/den temps, decl order, an
+// inline float/Pt helper didn't help.
 WIP_FUNC(0x49D7E0)
 char S49D460::Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it)
 {
@@ -3655,7 +3661,9 @@ void S4F2370::M_4F2370()
 // start but the tail of 0x4B27C0 (jump target after `test ecx,ecx; je` on
 // [esi+0xf8]); the original loads the vtable into edx because eax still holds
 // sub_4A2040's return value there. Standalone VC6 always picks eax. Only
-// diff: mov edx/eax,[ecx] + call [edx/eax+0xd4].
+// diff: mov edx/eax,[ecx] + call [edx/eax+0xd4]. Its bytes are now covered
+// by the matched 0x4B27C0 (C_vt622744::M_4B27C0 in C_pnl_lst.cpp, whose tail
+// past the catalog size is this entry); this stub stays WIP as a placeholder.
 class S4B27DF {
 public:
     virtual void V00();
@@ -7221,7 +7229,9 @@ static inline float Abs_495AD0(float v)
 // A node at the same point (d) or same obstacle vertex (!d) that is already
 // at least as cheap rejects it (returns 0); a dearer open one is replaced.
 // WIP: one diff left: in the !d closed-list scan the original loads `vert`
-// (ebp) before `obs` (ebx); ours loads obs first.
+// (ebp) before `obs` (ebx); ours loads obs first. b12 tried: while/reverse/
+// pointer loops, cached count, nested ifs, operand order, `int v = vert` /
+// `int o = obsI` copies -- swapping the compares swaps the registers too.
 WIP_FUNC(0x495AD0)
 Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
 {
@@ -7745,6 +7755,8 @@ cleanup:
 // elevation byte equals `terr`.
 // WIP: register allocation — original keeps j in ecx and spills x1 to the
 // radius slot / y1 to [esp+0x14]; ours spills j and keeps x1 in a register.
+// b12: an inline Area() helper for the radius block, rows[j][i] indexing
+// and a hoisted count all stay >100 lines off. Same family as 0x4CB0E0.
 struct RmTile_4C2790 {
     char pad0[4];
     unsigned char b4;   // +4
@@ -7815,6 +7827,9 @@ float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
 // (+1, +3 per off-map row) while scanning a diamond of half-width 2/3 radius.
 // WIP: one instruction short — the j<0 branch computes `ya + 1` as
 // `inc ecx` where the original does `lea eax, [ecx + 1]` (cmp ebp,eax).
+// b12: `j - 1 > ya` / `ya < j - 1` / `j >= ya + 2` fix the knock-on
+// `[ecx+eax]` row index and alignment (4 lines left) but emit `lea ecx,[ebp-1]`
+// or `add ecx,2`; operand order, temps, const, block forms all keep `inc ecx`.
 struct RmZone_4C3110 {
     int radius;                 // +0x00 (+0x4C in the owner)
     unsigned char id;           // +0x04
@@ -7892,7 +7907,7 @@ unsigned char RmLand_4C3110::Check_4C3110(int a0, unsigned char idx, int x, int 
 
 // 0x4C32F0 — RMS land distance penalty of (x,y) against zone idx's box
 // (+0x0C..+0x18), scaled by the zone's weight byte (+0x1C), capped at 101.
-// WIP: register allocation only — x1 (+0x14) and dx swap ebx/ebp.
+// The weight is re-read for the multiply (a cached k swaps ebx/ebp).
 struct RmZone_4C32F0 {
     int radius;                 // +0x00
     unsigned char id;           // +0x04
@@ -7914,7 +7929,7 @@ public:
     unsigned char Score_4C32F0(int x, int y, int idx);
 };
 
-WIP_FUNC(0x4C32F0)
+MATCH_FUNC(0x4C32F0)
 unsigned char RmLand_4C32F0::Score_4C32F0(int x, int y, int idx)
 {
     unsigned char k = zones[idx].weight;
@@ -7941,7 +7956,7 @@ unsigned char RmLand_4C32F0::Score_4C32F0(int x, int y, int idx)
             dx = 0;
         if (dy < 0)
             dy = 0;
-        int s = (dy + dx) * k;
+        int s = (dy + dx) * zones[idx].weight;
         if (s >= 100)
             return 101;
         return s;

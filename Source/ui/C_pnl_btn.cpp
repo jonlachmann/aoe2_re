@@ -363,7 +363,8 @@ extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
 // reloaded from [esp+0x1C]. (2) For line 2 the original keeps x/y in edi/ebp and
 // text in [esp+0x10]; ours puts text2 in ebp, which also changes how the colour
 // arms tail-merge. (3) The not-sunken case-1 VLine/HLine load f14/f18 before
-// f0c/f10 (operand order).
+// f0c/f10 (operand order). Batch 12: `cx = f1ec; if (cx == -1) cx = f14/2`
+// instead of the ternaries is worse (292 vs 282 diff lines).
 WIP_FUNC(0x4AFAC0)
 void C_pnl_btn::draw_4AFAC0()
 {

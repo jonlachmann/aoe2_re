@@ -566,7 +566,8 @@ void C_vt61CE24::Set_48CBB0()
 // Remaining diff: the int temp of (float)n lands in fn's slot ([1c]) instead
 // of pz's ([28]), and from the same-terrain block on the scratch registers are
 // rotated (eax/ecx/edx), costing one byte; statement-order and CSE variants
-// fix one or the other, not both.
+// fix one or the other, not both. Also tried: (float)i, `float fn = n`, fn
+// declared before/between px/py/pz/i.
 WIP_FUNC(0x48CF00)
 float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
 {
@@ -810,6 +811,8 @@ double C_vt61CE24::Get_4919A0(int unused)
 // vec_F0 when a == b. Always 1.
 // WIP: the b - a temp is copied to *out through ecx/edx/esi (+ a late
 // push edi) in the original; ours copies one dword at a time through esi.
+// Tried: named temp, const& temp, member-wise copy, reference to *out,
+// memcpy, explicit inline operator= on Vector3 (breaks 5 neighbours).
 WIP_FUNC(0x4919E0)
 int C_vt61CE24::Dir_4919E0(Vector3* a, Vector3* b, Vector3* out)
 {

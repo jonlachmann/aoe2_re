@@ -202,6 +202,10 @@ void C_cluster_520CE0::M_5214E0()
 // +0x5A8 increment; every miss returns 0.
 // WIP: same 112-byte instruction set as the original but VC6 merges the two
 // identical success tails at the later site; the original keeps the first.
+// Original layout: 5A4 path, tail, then the 5A0 path with `jmp tail`. Tried
+// (batch 12): one shared tail after if/else, goto into the first branch's
+// tail, an ok flag, early returns, inverted Find_5219E0 test: VC6 always puts
+// the 5A0 path inline before the tail.
 WIP_FUNC(0x521470)
 int C_cluster_520CE0::M_521470(int a1)
 {

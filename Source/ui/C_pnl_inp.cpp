@@ -917,7 +917,9 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
 // guards after the scan are merged by VC6 (orig keeps both, else-block inline
 // before the copy), and the append loop writes through the new node in eax
 // instead of the tail in edi. Tried while/for/do scans, goto/if forms,
-// nn/tail->next variants.
+// nn/tail->next variants; batch 12: swapped if/else arms, a `start` local
+// (ternary or if/else), explicit `goto copy`, else-inline free+return, and
+// `if (nn == 0)` / pos-before-tail store orders -- all 23+ diff lines.
 WIP_FUNC(0x4BA6E0)
 int C_pnl_inp::M_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
@@ -988,6 +990,10 @@ out:
 // in ebx; ours: s=ebp p=esi i=edi prev=ebx) and a different slot order for the
 // spilled locals. Declaration order, scoping, for/while, text copies, nested
 // early-out and brk/i splitting do not move it.
+// timeGetTime now goes through the dllimport prototype: the original caches
+// the IAT slot in ebx (mov ebx,[__imp_timeGetTime]; call ebx), ours caches it
+// in edi under the same rotation. `?: - 10` gives add -10 vs orig sub 10, but
+// the if/else form worsens the allocation (batch 12).
 struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
     int l[11];
     unsigned char ch[4];
@@ -996,6 +1002,7 @@ struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
 };
 
 extern int (__stdcall *g_61C3C8)();                                 // timeGetTime
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern int (__stdcall *cv_61C038)(void* a1, int a2);                // SelectObject
 extern void* (__stdcall *g_61C2B0)(void* a1);                       // GetDC
 extern void (__stdcall *g_61C2B4)(void* a1, void* a2);              // ReleaseDC
@@ -1025,18 +1032,18 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 WIP_FUNC(0x4BA810)
 int C_pnl_inp::Hook_4BA810(void* a1, void* a2, int a3)
 {
-    int t0 = g_61C3C8();
+    int t0 = (int)timeGetTime();
     int offset = 0;
     int cnt = 0;
     g_73F360 = 0;
     if (a1 == 0)
     {
-        g_73F35C = g_61C3C8() - t0;
+        g_73F35C = (int)timeGetTime() - t0;
         return 1;
     }
     if (*(char*)a1 == 0)
     {
-        g_73F35C = g_61C3C8() - t0;
+        g_73F35C = (int)timeGetTime() - t0;
         return 1;
     }
     int width = (I32(0x14c) ? I32(0x17c) - I32(0x180) : I32(0x14)) - 10;
@@ -1205,9 +1212,9 @@ copy:
                 } while (*q != 0);
             }
         }
-        int t = g_61C3C8();
+        int t = (int)timeGetTime();
         int r = M_4BA6E0((char*)a1, s, k, (int)a2, offset);
-        g_73F360 += g_61C3C8() - t;
+        g_73F360 += (int)timeGetTime() - t;
         if (a3)
         {
             ((C_cluster_4BAE20*)this)->M_4BD000(cnt, (int)buf, 0, r);
@@ -1229,9 +1236,9 @@ copy:
         }
         }
     }
-    int t = g_61C3C8();
+    int t = (int)timeGetTime();
     int r = M_4BA6E0((char*)a1, s, n, (int)a2, offset);
-    g_73F360 += g_61C3C8() - t;
+    g_73F360 += (int)timeGetTime() - t;
     if (a3)
         ((C_cluster_4BAE20*)this)->M_4BD000(cnt, (int)s, 0, r);
     else
@@ -1241,7 +1248,7 @@ copy:
         g_61C2B4(0, (void*)hdc);
     else
         ((TField20Obj*)I32(0x20))->ReleaseDC_45FEA0(0x6537e0);
-    g_73F35C = g_61C3C8() - t0;
+    g_73F35C = (int)timeGetTime() - t0;
     return 1;
 }
 #pragma function(memset)

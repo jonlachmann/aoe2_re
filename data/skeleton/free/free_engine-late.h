@@ -119,7 +119,7 @@ void sub_5DE690();  // size 158, calls 3, lifted, module engine-late
 void sub_5DE760();  // size 71, calls 1, lifted, module engine-late
 void sub_5DE800();  // size 12, calls 0, matched, module engine-late
 void sub_5DEFD0();  // size 79, calls 2, lifted, module engine-late
-void sub_5DF040();  // size 808, calls 5, wip, module engine-late
+void sub_5DF040();  // size 808, calls 5, matched, module engine-late
 void sub_5E0785();  // size 56, calls 0, lifted, module engine-late
 void sub_5E0A13();  // size 36, calls 0, lifted, module engine-late
 void sub_5E1A2D();  // size 29, calls 1, lifted, module engine-late

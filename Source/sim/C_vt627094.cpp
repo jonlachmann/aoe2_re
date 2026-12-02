@@ -425,6 +425,9 @@ int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 
 // 0x52B110 — the inverse of 0x52AFE0: drop this object's visibility.
 // WIP: only o/vis swap registers (original o=ebx, vis=ebp); 20 variants tried.
+// Batch 12 also tried (no change): the exact 0x52AFE0 shape (x0..y1 temps,
+// early return), int return with `return vis->...` (callees int), locals
+// declared at top, an o copy, me via if. Note 0x52AFE0 itself uses o=ebp.
 WIP_FUNC(0x52B110)
 void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
 {

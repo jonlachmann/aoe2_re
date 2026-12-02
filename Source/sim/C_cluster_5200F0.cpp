@@ -50,7 +50,7 @@ int C_cluster_5200F0::Reset_520130()
 // Under MATCHED_NATIVE there is no DirectSound: keep the minimal native path
 // the 0x41E070 gate needs (fallback name at +0x20, hwnd, ready flag).
 // WIP: 2-byte diff only — the stereo reload for nChannels after the
-// `bits16 || stereo` test uses edx in the original, eax in ours
+// `bits16 || stereo` test uses eax in the original, edx in ours
 // (mov/test edx vs eax at +0x129/+0x12F). Tried: ?: / != / !! / ==0 forms of
 // the channel count, bits before channels (worse), unsigned / short temps,
 // reusing stereo/bits16 as the temps (worse), an inline WAVEFORMATEX filler
@@ -60,7 +60,8 @@ int C_cluster_5200F0::Reset_520130()
 // declaration order of stereo/wfx/desc/caps/ch/bits/bits16, ch*bits order,
 // 1+(x!=0) / (x==0)?1:2 / unsigned forms, nested `!a && !b` else-form,
 // assignment-in-condition for CreateSoundBuffer; reading wfx.nChannels back or
-// repeating the ch/bits expressions instead of temps is worse.
+// repeating the ch/bits expressions instead of temps is worse. Batch 12:
+// stereo?2:1, bits-first, (b16!=0)*8+8, (b16!=0)?16:8: no change or worse.
 extern "C" long __stdcall sub_5ECE56(void* guid, TDSound** out, void* outer);
 struct TDSCaps { unsigned long dwSize; unsigned long dwFlags; char rest[0x60 - 8]; };
 struct TDSBufDesc {

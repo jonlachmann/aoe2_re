@@ -4823,6 +4823,11 @@ public:
     G7AB0Obj* FindNear_5C7AB0(int x, int y);
 };
 
+// WIP: one spot (+0x10C): the original computes tile = *rowp + off into eax and
+// then reads count_d at [eax+0xd]; ours copies off to eax, loads the row into
+// ebp, reads [eax+ebp+0xd] and adds afterwards. Tried (batch 12): rows[yy]+xx,
+// row temp, unsigned char n, split decl/assign, map->rows_8e8c direct, no tile
+// temp, i < tile->count_d: no change.
 WIP_FUNC(0x5C7AB0)
 G7AB0Obj* C_vt62C7CC_7AB0::FindNear_5C7AB0(int x, int y)
 {
@@ -5466,28 +5471,23 @@ public:
     float field_54;               // +0x54
     Sc5433C0* Init_5433C0(int a1, int a2, int a3, int a4, int a5);
 };
-WIP_FUNC(0x5433C0)
+MATCH_FUNC(0x5433C0)
 Sc5433C0* Sc5433C0::Init_5433C0(int a1, int a2, int a3, int a4, int a5)
 {
-    // Original never hoists an arg store: a2/a3 -> ecx/edx right after the
-    // call, a4 -> ecx after the +0x30 store, a5 -> edx after the +0x20 store,
-    // +0x24/+0x28 stored last (after vtable/type). VC6 here always loads one
-    // of a4/a5 into eax before the xor and stores it first. Searched all 120
-    // orders of {+20, vt+type, +24, +28, defaults} after +30 (best 6 '!' lines,
-    // this order: 30,20,vt,type,28,24), 30 random orders with the defaults
-    // split, float a4/a5, and dead intermediate vtable/type stores: no change.
+    // Store order found by hill-climbing over all 12 stores (VC6's scheduler
+    // reorders `this` stores freely; source order only steers it).
     sub_409600(a1, 1);
+    this->field_44 = 0;
     this->field_30 = a2;
-    this->field_20 = a3;
     *(void**)this = &g_vt_6288B8f;
     this->type_04 = 0x6e;
-    this->field_28 = a5;
-    this->field_24 = a4;
-    this->field_44 = 0;
     this->word_4c = 0;
     this->field_50 = -1.0f;
     this->field_54 = -1.0f;
     this->field_48 = -1;
+    this->field_20 = a3;
+    this->field_24 = a4;
+    this->field_28 = a5;
     this->field_40 = -1;
     return this;
 }
@@ -5518,28 +5518,25 @@ public:
     int field_5c;                 // +0x5c
     Sc53F520* Init_53F520(int a1, int a2, int a3, int a4, int a5);
 };
-WIP_FUNC(0x53F520)
+MATCH_FUNC(0x53F520)
 Sc53F520* Sc53F520::Init_53F520(int a1, int a2, int a3, int a4, int a5)
 {
     sub_409600(a1, 1);
-    // Original loads a4 into ecx at 0x1c and a5 into edx at 0x23, then defers
-    // the +0x24/+0x28 stores past vtable/type. All tried source orders keep the
-    // late-argument loads after the zero block. Same scheduling problem as
-    // 0x5433C0 (see there); not re-searched separately.
-    this->field_30 = a2;
-    this->field_20 = a3;
+    // Store order found by hill-climbing (see 0x5433C0).
     this->byte_4c = 0;
+    this->field_30 = a2;
     this->byte_4d = 0;
+    this->field_20 = a3;
     this->field_50 = 0;
     this->field_54 = 0;
-    this->field_58 = 0;
-    this->byte_40 = 0;
     this->field_44 = 1.0f;
+    this->field_58 = 0;
     this->field_48 = -1.0f;
     this->field_5c = -1;
     *(void**)this = &g_vt_628368f;
     this->type_04 = 0x68;
     this->field_24 = a4;
+    this->byte_40 = 0;
     this->field_28 = a5;
     return this;
 }

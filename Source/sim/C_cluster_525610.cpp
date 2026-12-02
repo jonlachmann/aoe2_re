@@ -165,6 +165,9 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
 // Types > 10 use the (x1,y1) origin, others (x0,y0). Loop path returns garbage.
 // WIP: ours hoists a zero register (xor ecx/esi at entry, cmp vs reg); original
 // keeps n in si and tests against 0 (test si,si / mov eax,[+38]; test eax,eax).
+// Batch 12 tried (no change): no n temp, inverted early-return form, i outside
+// + return i, short frame_0c temp, pointer/char-offset forms of d, short i,
+// void* p temp for data_38, nested ifs, do-while loop.
 WIP_FUNC(0x525D20)
 int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9)
 {

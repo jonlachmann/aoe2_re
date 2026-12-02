@@ -62,6 +62,7 @@ public:
     void M_4B1E60(int v);
     int M_4B2910(int a1, int a2);
     int M_4B2940(int a1, int a2);
+    void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);
     void M_4B2810(int v);
     void M_4B2AD0();
     int M_4B2A90();
@@ -142,6 +143,17 @@ int C_vt622744::M_4B2940(int a1, int a2)
     if (field_100 != 0)
         return ((C_cluster_4BAE20*)field_100)->M_4BCFE0(a1, a2);
     return 0;
+}
+
+// 0x4B27C0 — slot +0xD4 (tab links) override: run the base 0x4A2040 link
+// update, then clear the +0xF8 child's links. The catalog's 0x4B27DF entry is
+// this function's tail (the child call after the null test).
+MATCH_FUNC(0x4B27C0)
+void C_vt622744::M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next)
+{
+    ((C_vt621F6C*)this)->M_4A2040((int)prev, (int)next);
+    if (field_f8 != 0)
+        ((C_vt621F6C*)field_f8)->slot_53(0, 0);
 }
 
 // 0x4B2810 — store the row base word at +0x10C, then when the +0x100 owner is

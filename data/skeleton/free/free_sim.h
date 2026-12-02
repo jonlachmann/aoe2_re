@@ -200,7 +200,7 @@ void sub_53F060();  // size 13, calls 0, matched, module sim
 void sub_53F200();  // size 259, calls 3, lifted, module sim
 void sub_53F310();  // size 318, calls 2, lifted, module sim
 void sub_53F470();  // size 169, calls 2, lifted, module sim
-void sub_53F520();  // size 102, calls 1, wip, module sim
+void sub_53F520();  // size 102, calls 1, matched, module sim
 void sub_53F590();  // size 79, calls 2, lifted, module sim
 void sub_540000();  // size 19, calls 0, lifted, module sim
 void sub_540580();  // size 382, calls 5, lifted, module sim
@@ -224,7 +224,7 @@ void sub_542A80();  // size 120, calls 2, lifted, module sim
 void sub_542B00();  // size 61, calls 1, matched, module sim
 void sub_5431C0();  // size 328, calls 2, lifted, module sim
 void sub_543310();  // size 171, calls 2, lifted, module sim
-void sub_5433C0();  // size 90, calls 1, wip, module sim
+void sub_5433C0();  // size 90, calls 1, matched, module sim
 void sub_54369E();  // size 46, calls 1, lifted, module sim
 void sub_543E73();  // size 27, calls 0, lifted, module sim
 void sub_544450();  // size 293, calls 0, lifted, module sim

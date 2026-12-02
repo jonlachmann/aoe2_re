@@ -171,7 +171,10 @@ void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)
 // eax for the non-7 return) while it keeps the +0x90 origin in ecx; this
 // translation puts the border in edi for the whole function and the origin in
 // eax, so ours is 272 vs 267 bytes although every window move, store and
-// branch return is present.
+// branch return is present. Batch 12: reading +0x12C/+0x90/+0x160 into
+// locals in that order fixes the load order, but VC6 still coalesces the
+// border with the call-surviving copy (also tried v12 = field_160 re-read,
+// direct-field bodies, early return in style 7).
 WIP_FUNC(0x4B3580)
 int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
 {

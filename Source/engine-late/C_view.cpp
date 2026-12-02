@@ -279,6 +279,11 @@ extern int g_772220;
 // bx/bp) and applies the start_ty -= a, -= b updates as separate memory RMWs.
 // VC6 here folds a and b together. The FP part matches once the two products
 // are separate locals (a1/a2); the `neg eax` and row-load scheduling differ by one slot.
+// Original tail order: start_ty = centre_ty stored before centre_sy, then
+// start_ty -= a (memory RMW), start_tx = centre_tx - a (in cx), start_tx += b /
+// start_ty -= b (memory RMWs). Tried, all still fold a+b: that statement order,
+// start_x before b, int a/b, half_w/half_h locals. Writing start_tx/ty through
+// a short* stops the fold but VC6 then uses imul-from-memory (worse).
 WIP_FUNC(0x5D4DC0)
 void C_view::Sub_5D4DC0()
 {
@@ -750,6 +755,8 @@ extern ViewHitOut g_771f08[64];
 // `test esi,esi`); the original clears with two zero registers (ecx for
 // head/spare, edx for tail/hit_used) and no zero across the loop. Moving
 // `x -= clip_left` above the clears fixes the loop but not the split.
+// Also tried (no change): chained `spare[k] = tail[k] = 0`, a `ViewHit* nil`
+// local for the pointer clears; a k-loop clear stays a loop (worse).
 WIP_FUNC(0x5D9B00)
 int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {

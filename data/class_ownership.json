@@ -1991,14 +1991,14 @@
    "vtable": "0x622744",
    "anchor": "0x4B12F0",
    "methods": 63,
-   "owned_methods": 45,
-   "unowned_methods": 18,
+   "owned_methods": 46,
+   "unowned_methods": 17,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/ui/C_TRIBE_Screen_Options.cpp": 33,
     "Source/ui/C_TribePopUpHelp.cpp": 6,
     "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_lst.cpp": 1,
+    "Source/ui/C_pnl_lst.cpp": 2,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/free_ui.cpp": 3
    },

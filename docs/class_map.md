@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 2183 |
-| wip | 64 |
+| matched | 2194 |
+| wip | 54 |
 | verified | 16 |
-| lifted | 5487 |
+| lifted | 5486 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -109,12 +109,12 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x621ECC` | `C_vt621ECC` | 1 | 0 | — | 0 | 1 |
 | `0x621F64` | `C_vt621F64` | 2 | 0 | — | 0 | 2 |
 | `0x621F6C` | `C_vt621F6C` | 61 | 0 | — | 49 | 12 |
-| `0x622060` | `C_vt622060` | 87 | 2 | panel_ez | 66 | 23 |
+| `0x622060` | `C_vt622060` | 87 | 2 | panel_ez | 67 | 22 |
 | `0x6222D4` | `C_vt6222D4` | 1 | 1 | — | 2 | 0 |
 | `0x622368` | `C_vt622368` | 83 | 2 | — | 29 | 56 |
 | `0x6224E4` | `C_pnl_btn` | 63 | 0 | pnl_btn | 45 | 18 |
 | `0x6225E0` | `C_vt6225E0` | 89 | 0 | panel_ez | 66 | 23 |
-| `0x622744` | `C_vt622744` | 61 | 2 | — | 45 | 18 |
+| `0x622744` | `C_vt622744` | 61 | 2 | — | 46 | 17 |
 | `0x622838` | `C_pnl_btn` | 63 | 0 | pnl_btn | 44 | 19 |
 | `0x622934` | `C_pnl_edit` | 61 | 5 | pnl_edit | 49 | 17 |
 | `0x622A28` | `C_pnl_inp` | 74 | 0 | pnl_inp | 53 | 21 |
@@ -239,7 +239,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62BD70` | `C_tpnl_per` | 61 | 1 | tpnl_per | 50 | 12 |
 | `0x62BEF0` | `C_tpnl_tim` | 61 | 1 | tpnl_tim | 47 | 15 |
 | `0x62C064` | `C_vt62C064` | 62 | 1 | — | 49 | 14 |
-| `0x62C1E0` | `C_vt62C1E0` | 87 | 73 | basegame | 113 | 47 |
+| `0x62C1E0` | `C_vt62C1E0` | 87 | 73 | basegame | 114 | 46 |
 | `0x62C470` | `C_vt62C470` | 3 | 1 | — | 3 | 1 |
 | `0x62C47C` | `C_vt62C47C` | 4 | 1 | — | 3 | 2 |
 | `0x62C5A4` | `C_vt62C5A4` | 4 | 0 | — | 0 | 4 |
@@ -429,7 +429,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_4BA190` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_4BA250` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_4BAE20` | this-edge component with no rooted object identity | 3 | 3 | 0 |
-| `C_cluster_4BCFE0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
+| `C_cluster_4BCFE0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_4BD5A0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_4BE550` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_4BE650` | this-edge component with no rooted object identity | 4 | 0 | 4 |
@@ -597,14 +597,14 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Functions with no class evidence
 | Region | Functions | Matched | WIP | Left |
 |---|---|---|---|---|
-| app | 323 | 143 | 2 | 178 |
+| app | 323 | 144 | 1 | 178 |
 | crt | 647 | 61 | 0 | 586 |
-| engine-late | 319 | 47 | 3 | 269 |
+| engine-late | 319 | 48 | 2 | 269 |
 | game | 436 | 172 | 1 | 263 |
 | gfx | 410 | 97 | 1 | 312 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1283 | 286 | 9 | 988 |
-| ui | 1229 | 369 | 17 | 843 |
+| sim | 1283 | 288 | 7 | 988 |
+| ui | 1229 | 372 | 14 | 843 |
 
 ## Skeleton tree
 `data/skeleton/` holds declarations only, generated from this map and

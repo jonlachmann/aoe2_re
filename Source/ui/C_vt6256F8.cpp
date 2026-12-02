@@ -155,13 +155,13 @@ int C_vt6256F8::M_4FA920(int a, int b)
     return 1;
 }
 
-WIP_FUNC(0x4FA930)
+MATCH_FUNC(0x4FA930)
 void C_vt6256F8::M_4FA930(int index, int flag)
 {
-    int value = (flag == 1 && field_bb4 != 0)
-        ? field_bb4
-        : g_6645c4->Get_5BAFF0(index);
-    array_960[index]->M_4AF8F0(value);
+    if (flag == 1 && field_bb4 != 0)
+        array_960[index]->M_4AF8F0(field_bb4);
+    else
+        array_960[index]->M_4AF8F0(g_6645c4->Get_5BAFF0(index));
     int id = array_960[index]->Get_4AF9F0();
     char* line1;
     char* line2;
@@ -191,21 +191,20 @@ void C_vt6256F8::M_4FA9E0(int index, int flag)
     ((T4F6850Text*)array_920[index])->SetText_fc(line1, 0);
 }
 
-WIP_FUNC(0x4FAA80)
+MATCH_FUNC(0x4FAA80)
 void C_vt6256F8::M_4FAA80(int index, int flag)
 {
     if (array_9c0[index]->field_108 != 2) {
-        int v;
+        int r;
         if (flag == 1 && field_bac != 0)
-            v = field_bac;
+            r = array_9c0[index]->M_4B2A10(field_bac);
         else {
-            v = g_6645c4->GetId_5BAF90(index);
+            int v = g_6645c4->GetId_5BAF90(index);
             if (v >= 0x32)
                 v -= 0x32;
+            r = array_9c0[index]->M_4B2A10(v);
         }
-        int r = array_9c0[index]->M_4B2A10(v);
         array_9c0[index]->M_4B2810(r);
     }
-    int text = array_9c0[index]->M_4B2A50();
-    ((T4F6850Text*)array_880[index])->SetText_fc((char*)text, 0);
+    array_880[index]->SetText_fc((char*)array_9c0[index]->M_4B2A50(), 0);
 }

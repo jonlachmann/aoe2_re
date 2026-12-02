@@ -105,6 +105,12 @@ public:
                            int remove, int keepMin, int keepMax);
 };
 
+// WIP (807 vs 752): (1) the original keeps the two RemoveObj_482670 branches
+// separate (tile reloaded from [esp+1c] via eax / edx) where ours cross-jumps
+// them; (2) the original does not CSE (int)x/(int)y from the rows[y][x]
+// index: case 0/1 reconvert x from its arg slot each pass, ours spills both
+// ints up front. Tried tile->objs[i], objs scoped in the if, inline Tile()
+// getters (short/int), rows[y] + x.
 WIP_FUNC(0x480C20)
 void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)

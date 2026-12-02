@@ -47,6 +47,25 @@ WIP_FUNC(0x4613F8)                   // written, not matching yet; diffed, never
 - A type declared identically in several TUs lives in a shared header
   `Source/<mod>/<Type>.hpp`, #included where the copy stood. Copies that differ
   are still per-TU views; reconcile them into one layout before sharing.
+- **Use the authoritative class headers; don't add a new local view.** These
+  are complete: `app/C_vt61DF78.hpp` (basegame, 0x10A4) → `sim/C_vt62C1E0.hpp`
+  (the game object; `extern C_vt62C1E0* g_6645c4`), `app/C_vt61CE24.hpp` (unit,
+  204 slots), `gfx/TDrawArea.hpp`, `ui/C_vt621F6C.hpp` (panel base, 61 slots) →
+  `ui/C_vt622060.hpp` (panel_ez) → `ui/C_TRIBE_Screen_Options.hpp`, the
+  `ui/C_pnl_*.hpp` classes (derived from the panel base), `ui/C_cluster_49F630.hpp`
+  (panel system, `g_66EA48`), `game/C_global_66451C.hpp` (the 0x47C4 comm object
+  at app+0x1B0, also `g_664520`), `sim/C_cluster_520CE0.hpp` (sound manager),
+  `sim/C_cluster_522EB0.hpp` (clip spans). Missing field or method: add it to the
+  header at its offset (offset comment) and re-run match.py on the TUs that
+  include it.
+- COMDAT-folded tiny bodies (`return [this+4]`, empty `ret 4`, …) are called on
+  unrelated objects: such a call site is not evidence for the class. Give it a
+  neutral local name and add a native forwarding alias in
+  `host/matched_pe_aliases.cpp`.
+- Objects the native host addresses with the guest 32-bit layout keep raw
+  offsets (CV_I32/ADDR) in code that builds natively, and never get a real vptr
+  (it would shift every field natively). Guest pointer fields in shared headers
+  use `GPTR(T)` from `Source/guest_ptr.hpp` (plain `T*` under VC6, 4 bytes natively).
 - TUs that the native probes include (`Scripts/matched_probe*.cpp`, plus
   `ui/C_vt6234C8.cpp` for the VA probe) must stay self-contained: a new body
   there that calls out needs an `#ifndef MATCHED_NATIVE` guard.
@@ -235,3 +254,26 @@ ctor/Init/explicit ctor/return &t), `433E50` (dword load then `shr al`), `4238D0
   as a symbol instead of the literal. Treat both as workarounds to revisit.
 - **Late `push ebp`**: a callee-saved register used only inside one block whose only
   exit is its end gets saved late, giving each early return its own epilogue (`5AAD10`).
+
+### Lessons from the WIP sweep after the typing cleanup (batch 12)
+- **Constructors and initialisers whose only diff is store order:** VC6 reorders
+  stores through `this`, so the source order only steers its scheduler. Search the
+  order instead of guessing with `Scripts/hc_order.py SPEC.py`. It compiles hundreds
+  of orders per VC6 run and hill-climbs, so a 12-store ctor takes under a minute
+  even from a reversed start (5433C0, 53F520). The spec format is in its docstring.
+- A ternary feeding one call becomes an if/else with the call in both arms;
+  VC6 then tail-merges the shared call the way the original did (4FA930, 4FAA80).
+- Re-read a field in the expression instead of caching it in a local: that
+  alone fixed an ebx/ebp swap (4C32F0).
+- A separate `case N: return x;` ahead of `default:` gives the original's early
+  `dec eax`/return block (410710).
+- Assigning back to an int parameter (`a3 = a2;`) gives the full-register
+  `mov edx,eax` instead of a byte move (5BB000).
+- A destructor whose vtable store must come before the EH state=0 store needs a
+  compiler-generated vptr store. Under VC6, use a local base class with a vptr;
+  keep the raw-store form under MATCHED_NATIVE so the native layout doesn't change (4A2C00).
+- A dead condition can pin evaluation order: `if (!x && (t = 0, 1))` keeps
+  `t = now - last` ahead of the branch (5DF040). Such a body may only match as
+  the first function in its TU.
+- Not yet cracked: VC6 hoisting a zero register, `this` in ebx vs ebp, and the
+  load order of two loop-invariant values. Each one's WIP comment lists what failed.

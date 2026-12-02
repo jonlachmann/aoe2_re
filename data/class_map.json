@@ -23598,7 +23598,7 @@
    {
     "address": "0x4A2C00",
     "name": "sub_4A2C00",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_vt621F6C.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
@@ -25437,8 +25437,8 @@
    {
     "address": "0x4B27C0",
     "name": "sub_4B27C0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/ui/C_pnl_lst.cpp"
    },
    {
     "address": "0x4A1FF0",
@@ -66800,7 +66800,7 @@
    {
     "address": "0x5BB000",
     "name": "sub_5BB000",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/C_vt62C1E0.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
@@ -77093,7 +77093,7 @@
    {
     "address": "0x4BD260",
     "name": "sub_4BD260",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_cluster_4BAE20.cpp"
    }
   ],

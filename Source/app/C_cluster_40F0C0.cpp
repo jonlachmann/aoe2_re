@@ -55,9 +55,8 @@ int C_cluster_40F0C0::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
 // 0x410710 — operator call. kind 1 dispatches through argc_0c (0..4 leading
 // arguments), kind 2 memoizes a nullary call, otherwise the last value is
 // returned. The stored fn_10 is called with the selected number of arguments.
-// WIP: our switch dispatches the default through the shared tail (208 bytes);
-// the original keeps an early dec/return block before the case bodies (179).
-WIP_FUNC(0x410710)
+// The separate (empty) `case 3:` gives the original's early dec/return block.
+MATCH_FUNC(0x410710)
 int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
 {
     switch (kind_00)
@@ -78,6 +77,8 @@ int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
             value_08 = ((int (*)())fn_10)();
             valid_04 = 1;
         }
+        return value_08;
+    case 3:
         return value_08;
     default:
         return value_08;

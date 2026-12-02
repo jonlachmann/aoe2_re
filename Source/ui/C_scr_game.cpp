@@ -173,6 +173,8 @@ int C_scr_game::Draw_4DB5A0()
 // of every later virtual call / time compare alternate the other way round.
 // The third `new` uses g_6543C4 (the same "lost.wav") so VC6 does not
 // cross-jump it into the first one; the original keeps the three apart.
+// Also tried (identical output): nested `if (won||st==4) { if (52c) }`,
+// unsigned char st, dropping the `now` block, an SGRpt* local for field_90.
 WIP_FUNC(0x4DB890)
 void C_scr_game::Tick_4DB890()
 {

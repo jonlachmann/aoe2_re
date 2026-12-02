@@ -10,6 +10,8 @@
 // WIP: register allocation — loop shape matches, but the original keeps j in
 // ecx with a 0x18 frame (x1/y1/row-pointer in fresh locals); ours spills j and
 // reuses the lo/hi/radius arg slots (0xc frame).
+// b12: a cached rows local, rows[j][i] indexing, unsigned char e and
+// function-scope x0..y1/i/j all stay ~150 lines off. Same family as 0x4C2790.
 struct RmTile_4CB0E0 {
     char pad0[4];
     unsigned char b4;   // +4

@@ -244,18 +244,38 @@ C_vt622060_4A2370::C_vt622060_4A2370(char* a1)
 // run the 0x4A2C70 teardown (which frees the +0x480/+0x478/+0x208.. owned
 // blocks) and let the base destructor at 0x4A03B0 finish. Carries the dtor
 // address in the class name so the VC6 destructor symbol is byte-comparable.
+// The vtable store must be compiler-emitted (before the EH state = 0 store),
+// so under VC6 the dtor uses a local vptr-carrying base (B4A2C00, dtor =
+// 0x4A03B0) with the guest layout; natively the raw-store form is kept.
+#ifndef MATCHED_NATIVE
+class B4A2C00 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4A2C00();                    // 0x4A03B0
+    char pad_04[0x58 - 4];
+    void* field_58;
+};
+class C_vt622060_4A2C00 : public B4A2C00 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt622060_4A2C00();
+};
+#else
 class C_vt622060_4A2C00 : public C_vt621F6C_4A00E0 {
 public:
     ~C_vt622060_4A2C00();
 };
+#endif
 class T4A2C00Node {
 public:
     virtual void vslot_00(int a1);
 };
-WIP_FUNC(0x4A2C00)
+MATCH_FUNC(0x4A2C00)
 C_vt622060_4A2C00::~C_vt622060_4A2C00()
 {
+#ifdef MATCHED_NATIVE
     *(int*)((char*)this + 0) = 0x622060;
+#endif
     ((C_vt622060*)this)->M_4A2C70();
     int* head;
     while ((head = (int*)field_58) != 0)

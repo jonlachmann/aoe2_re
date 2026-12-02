@@ -67,6 +67,8 @@ Sc4073F0* Sc4073F0::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
 // 0x407650 — slot +0x28 update of the move action.
 // WIP: only diff is cases 1/13 (notify 0x1FA/0x1F9): original loads unit_08 into
 // esi and copies it to ecx; ours loads straight into ecx (2 bytes short).
+// Tried: direct Notify_170, local u (inside/outside the if), !flag_3c, inline
+// Fin(msg, ret) helper, Notify bodies with id temp / self pointer / nested inline.
 WIP_FUNC(0x407650)
 char C_vt61CD2C::Update_407650()
 {

@@ -43,6 +43,12 @@ void C_cluster_520720::Init_520750()
 // the original keeps this in esi / the resource pointer in ebx (spilled to
 // the a2 slot later), ours puts this in ebx and never registers the pointer,
 // so the create/lock failure tails are not cross-jumped (688 vs 644 bytes).
+// Batch 12: block layout says the original is `if (Lock(...) == 0) {copy;
+// return 1;} field_5 = 1; Release; <jump into create-fail after its
+// field_5 = 1>`. Writing that (success-inline + `goto fail` / duplicated
+// tail) gets the layout to 640-656 bytes, but VC6 then puts the label code
+// at the end or cross-jumps into the wfx-fail block; the this=ebx vs esi
+// choice is unchanged by wav type/decl-order variants.
 // Tried: data as a2 / separate local / copy, owned local, &field_1C pointer
 // or reference, goto-shared failure tail, memcpy vs struct header copy.
 // Round 4 (no change unless noted): a copy-propagated `self` local, early-
