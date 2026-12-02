@@ -54,6 +54,84 @@ int C_vt621F64::M_49F9F0()
     return 1;
 }
 
+struct TPalEntry49 {
+    unsigned char r, g, b, flags;
+};
+extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int count, TPalEntry49* entries);
+extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* pal, unsigned int start, unsigned int count, const TPalEntry49* entries);
+extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
+extern char* __cdecl sub_5FEE50(char* a1, int a2);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+extern char* __cdecl sub_608887(char* s);
+extern void* __cdecl sub_4461F0(char* name, int id, int flag);
+
+// 0x49FB60 — palette cache lookup/load. Normalise `name` ("%s.pal" when it
+// has no extension, then lower-cased), return the cached HPALETTE of a slot
+// whose id (when id != -1) or name matches and bump its +0xA70 count. Else
+// load it through 0x4461F0 into the first free slot of ten; when the app
+// record's +0x3D option == 2, copy entries 1..9 and 246..254 from an unpatched
+// load of the same palette. part[] is 10 entries: the original frame has the
+// extra 4 bytes. Matches only after other functions in this TU (VC6 file state).
+MATCH_FUNC(0x49FB60)
+void* C_vt621F64::GetPalette_49FB60(char* name, int id, int flag)
+{
+    TPalEntry49 part[10];
+    char path[260];
+    TPalEntry49 entries[256];
+    if (name != 0) {
+        if (sub_5FEE50(name, '.') == 0)
+            sub_5FCE14(path, (char*)ADDR(0x653518), name);
+        else
+            strcpy(path, name);
+        sub_608887(path);
+    } else {
+        path[0] = 0;
+    }
+    int slot = -1;
+    int i;
+    for (i = 0; i < 10; i++) {
+        if (array_20[i] != 0) {
+            if ((id != -1 && array_a98[i] == id) || strcmp(&array_48[i * 0x104], path) == 0) {
+                array_a70[i]++;
+                return (void*)array_20[i];
+            }
+        } else if (slot == -1) {
+            slot = i;
+        }
+    }
+    if (slot == -1)
+        return 0;
+    array_20[slot] = (int)sub_4461F0(path, id, flag);
+    if (array_20[slot] == 0)
+        return 0;
+    int rec = *(int*)((char*)ADDR(g_6645c4) + 0x68);
+    if (rec != 0 && ((char*)ADDR(rec))[0x3d] == 2) {
+        void* tmp = sub_4461F0(path, id, 0);
+        if (tmp != 0) {
+            GetPaletteEntries(tmp, 0, 0x100, entries);
+            for (i = 0; i < 9; i++) {
+                part[i].r = entries[i + 1].r;
+                part[i].g = entries[i + 1].g;
+                part[i].b = entries[i + 1].b;
+                part[i].flags = 0;
+            }
+            SetPaletteEntries((void*)array_20[slot], 1, 9, part);
+            for (i = 0; i < 9; i++) {
+                part[i].r = entries[i + 0xf6].r;
+                part[i].g = entries[i + 0xf6].g;
+                part[i].b = entries[i + 0xf6].b;
+                part[i].flags = 0;
+            }
+            SetPaletteEntries((void*)array_20[slot], 0xf6, 9, part);
+            DeleteObject(tmp);
+        }
+    }
+    array_a70[slot]++;
+    strcpy(&array_48[slot * 0x104], path);
+    array_a98[slot] = id;
+    return (void*)array_20[slot];
+}
+
 // 0x49FED0 — lazy load of the 0x64 record from the global 0x6645C4 object.
 MATCH_FUNC(0x49FED0)
 void C_vt621F64::M_49FED0()

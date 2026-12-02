@@ -1341,6 +1341,50 @@ public:
     int M_422CE0(int i);
 };
 
+// 0x422980 — initialize the S422D50-derived grid object: zero the two 10-entry
+// arrays, `new` a 0x198 name object through the matched 0x58A780 initializer
+// (argument is g_6645C4+0x80), store it at +0x128, set +0 to the caller's
+// context pointer, zero +0x120, clear the 51-entry +0x54 array, zero +0x124 and
+// run the matched 0x422D50(0..9, 0) seed loop. Returns this.
+class TG6645L {
+public:
+    char pad_00[0x80];
+    int field_80;
+    int Get_80() const { return field_80; }   // inline getter: needed for the arg register
+};
+class S422980Name {
+public:
+    char pad_00[0x198];
+    S422980Name(int a1);
+};
+class S422980 : public S422D50 {
+public:
+    int field_120;                // +0x120
+    int field_124;                // +0x124
+    void* field_128;              // +0x128
+    S422980* Init_422980(int a1);
+};
+// The 0x58A780 ctor argument must come through an inline const getter: a plain
+// ->field_80 read makes VC6 load it into edx instead of the original's ecx.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x422980)
+S422980* S422980::Init_422980(int a1)
+{
+    memset(arr_04, 0, sizeof(arr_04));
+    memset(arr_2c, 0, sizeof(arr_2c));
+    S422980Name* p = new S422980Name(((TG6645L*)g_6645c4)->Get_80());
+    *(int*)((char*)this) = a1;
+    field_128 = (void*)p;
+    field_120 = 0;
+    for (int i3 = 0; i3 < 51; i3++)
+        arr_54[i3] = 0;
+    field_124 = 0;
+    for (int i4 = 0; i4 <= 9; i4++)
+        M_422D50(i4, 0);
+    return this;
+}
+#pragma function(memset)
+
 MATCH_FUNC(0x422D50)
 void S422D50::M_422D50(int i, int v)
 {
@@ -1445,6 +1489,139 @@ MATCH_FUNC(0x422E10)
 int T4ED280Global::Get_422E10()
 {
     return *(int*)((char*)this + 0x120);
+}
+
+// 0x422FF0 — timed palette fade (cdecl; callers in 0x4B9Cxx). Start from
+// `src` (or the draw area's current palette via 0x461C70), then loop on
+// timeGetTime: percent = elapsed^2 / duration^2 * 100, ramping up when
+// fade_in == 1 and down from `duration` otherwise; 0x422E20 blends the
+// 256-entry palette toward `target` and 0x461CA0 applies it. Stops after
+// the frame that clamps to 100 / 0 (or a non-positive / overrun duration).
+struct PalEntry422FF0 {
+    unsigned char r, g, b, f;
+};
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+class TDrawArea {
+public:
+    void CopyPalette_461C70(int* dest);
+};
+class S461CA0 {
+public:
+    void M_461CA0(char* a1);
+};
+extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
+                                 int percent, int a5, int a6);
+
+// 0x422E20 — blend each palette entry toward the `target` colour (passed as a
+// packed r,g,b,f dword) by `percent`: sort r/g/b descending, lightness =
+// (mid+min)*(255-max)/512 + max, new channel = from + (target*light/255 -
+// from) * percent / 100. Entries a5/a6 are copied unchanged.
+MATCH_FUNC(0x422E20)
+void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
+                          int percent, int a5, int a6)
+{
+    int c[3];
+    int i, j, k, t, lum;
+    for (i = 0; i < 256; i++)
+    {
+        if (i == a5 || i == a6)
+        {
+            out[i].r = from[i].r;
+            out[i].g = from[i].g;
+            out[i].b = from[i].b;
+            out[i].f = from[i].f;
+        }
+        else
+        {
+            c[0] = from[i].r;
+            c[1] = from[i].g;
+            c[2] = from[i].b;
+            for (k = 0; k < 2; k++)
+                for (j = 0; j < 2; j++)
+                    if (c[j] < c[j + 1])
+                    {
+                        t = c[j];
+                        c[j] = c[j + 1];
+                        c[j + 1] = t;
+                    }
+            lum = (c[1] + c[2]) * (255 - c[0]) / 512 + c[0];
+            out[i].r = from[i].r + ((((unsigned char*)&target)[0] * lum / 255 - from[i].r) * percent / 100);
+            out[i].g = from[i].g + ((((unsigned char*)&target)[1] * lum / 255 - from[i].g) * percent / 100);
+            out[i].b = from[i].b + ((((unsigned char*)&target)[2] * lum / 255 - from[i].b) * percent / 100);
+            out[i].f = from[i].f;
+        }
+    }
+}
+
+MATCH_FUNC(0x422FF0)
+void __cdecl FadePalette_422FF0(S461CA0* area, int target, float duration, char fade_in,
+                                PalEntry422FF0* src, int a5, int a6)
+{
+    char done = 0;
+    PalEntry422FF0 from[256];
+    PalEntry422FF0 out[256];
+    int i;
+
+    for (i = 0; i < 256; i++)
+    {
+        from[i].r = 0;
+        out[i].r = 0;
+        from[i].b = 0;
+        out[i].b = 0;
+        from[i].g = 0;
+        out[i].g = 0;
+        from[i].f = 0;
+        out[i].f = 0;
+    }
+    if (src == 0)
+    {
+        ((TDrawArea*)area)->CopyPalette_461C70((int*)from);
+    }
+    else
+    {
+        for (i = 0; i < 256; i++)
+        {
+            from[i].r = src[i].r;
+            from[i].b = src[i].b;
+            from[i].g = src[i].g;
+            from[i].f = src[i].f;
+        }
+    }
+
+    int start = timeGetTime();
+    float dur2 = duration * duration;
+    int percent;
+    float t;
+    if (fade_in == 1)
+    {
+        do
+        {
+            t = (float)(int)(timeGetTime() - start) * 0.001f;
+            if (duration <= 0.0 || t > duration || t < 0.0f ||
+                (percent = (int)(t * t / dur2 * 100.0f)) >= 100)
+            {
+                percent = 100;
+                done = 1;
+            }
+            Blend_422E20(from, out, target, percent, a5, a6);
+            area->M_461CA0((char*)out);
+        } while (!done);
+    }
+    else
+    {
+        do
+        {
+            t = duration - (float)(int)(timeGetTime() - start) * 0.001f;
+            if (duration <= 0.0 || t > duration || t < 0.0f ||
+                (percent = (int)(t * t / dur2 * 100.0f)) <= 0)
+            {
+                percent = 0;
+                done = 1;
+            }
+            Blend_422E20(from, out, target, percent, a5, a6);
+            area->M_461CA0((char*)out);
+        } while (!done);
+    }
 }
 
 class S42SetImmBulk {
@@ -2193,6 +2370,301 @@ void S4266B0::M_4266B0(int a1)
     field_15fc->SetInt_43A0B0(a1);
 }
 
+extern int g_669558;
+extern void __cdecl sub_4378C0(int a1, ...);
+typedef void (__cdecl *Log2Fn_426740)(int, int);
+typedef void (__cdecl *Log4Fn_426740)(int, int, int, int);
+typedef void (__cdecl *Log6Fn_426740)(int, int, int, int, int, int);
+
+class T426740Panel;
+class T426740Com {
+public:
+    T426740Com(T426740Panel* w, int a, int b, int c);
+    char pad_00[0xa50];
+    void M_45C100();
+    int M_45BEE0(unsigned int i);
+    int M_45C790();
+    int M_45C4E0();
+    void M_45C880();
+    int M_45C6E0(char* buf, int* n);
+};
+class T426740Q {
+public:
+    unsigned char M_438880();
+    unsigned char M_438C00();
+    void M_438550(unsigned int id, unsigned char a, unsigned char b);
+    int M_438680();
+    int M_438730(unsigned int t);
+    void M_438690();
+    void M_438820();
+    void M_438700();
+    void M_438C50(int* a, int* b, int c);
+    int M_438640();
+};
+class T426740Q2 { public: void M_439F40(unsigned int t); };
+class T426740Panel { public: void M_4DB790(int a, int b); };
+struct T426740Opt { char pad[0x29]; char byte_29; };
+struct T426740Pl { char pad[0xa2]; char byte_a2; };
+class T426740App {
+public:
+    char pad_00[0x41c];
+    T426740Opt* field_41c;
+    char pad_420[0x1095 - 0x420];
+    char flags_1095[0x149c - 0x1095];
+    T426740Panel* field_149c;
+    void M_5B1560(int a);
+    char M_422180(int s);
+    T426740Pl* M_41F840();
+};
+class T426740Msg { public: void M_49F770(int s, int a); };
+#define APP_426740 ((T426740App*)g_6645c4)
+extern unsigned long g_665354;
+extern unsigned long g_772a80;
+extern int g_75ff38;
+extern char g_66ea48;
+
+struct T426740Pkt { char type; int v; unsigned char a; unsigned char b; short pad; };
+
+class S426740 {
+public:
+    char pad_00[0x1c];
+    int field_1c;
+    char pad_20[0x10c8 - 0x20];
+    unsigned int field_10c8;      // turn
+    char pad_10cc[0x10e0 - 0x10cc];
+    unsigned int field_10e0;
+    int field_10e4;
+    int field_10e8;
+    unsigned int field_10ec;
+    char pad_10f0[0x12d0 - 0x10f0];
+    unsigned long field_12d0;
+    char pad_12d4[0x12d8 - 0x12d4];
+    unsigned short field_12d8;
+    char pad_12da[0x1344 - 0x12da];
+    unsigned long field_1344[1];
+    char pad_1348[0x15f8 - 0x1348];
+    T426740Q* field_15f8;
+    T426740Q2* field_15fc;
+    char pad_1600[0x160c - 0x1600];
+    int field_160c;
+    char pad_1610[0x1e38 - 0x1610];
+    int field_1e38;
+    char pad_1e3c[0x1e70 - 0x1e3c];
+    unsigned char field_1e70;
+    char pad_1e71[0x203c - 0x1e71];
+    unsigned int field_203c[1];
+    char pad_2040[0x206c - 0x2040];
+    T426740Com* field_206c;
+    unsigned long field_2070;
+    char pad_2074[0x20bc - 0x2074];
+    int field_20bc;
+    char pad_20c0[0x20f0 - 0x20c0];
+    unsigned long field_20f0;
+    unsigned int field_20f4;
+    int field_20f8;
+    char pad_20fc[0x26c8 - 0x20fc];
+    int field_26c8;
+    char field_26cc[0x46b8 - 0x26cc];
+    int field_46b8;
+    char pad_46bc[0x4700 - 0x46bc];
+    T426740Panel* field_4700;
+    char pad_4704[0x4760 - 0x4704];
+    int field_4760;
+    int field_4764;
+    unsigned int field_4768[20];
+    unsigned int field_47b8;
+    unsigned long field_47bc;
+    unsigned int field_47c0;
+
+    int M_42D6C0(int k);
+    void M_427120();
+    void M_433350();
+    void M_431CE0();
+    void M_42BAF0(int a, int b, void* p, int n, int c);
+    int M_42AAF0();
+    int M_42D610(unsigned int i);
+    void M_42F940(unsigned int i);
+    void M_427410(int a);
+    int M_42D470();
+    void M_4262E0();
+    void M_431F50(char* buf, int n);
+    void M_426F50(char* buf, int a, int b);
+    void M_432A60(char* buf, int a);
+    void M_4256A0(int a);
+    void M_428AF0(unsigned int t);
+    int M_426740(unsigned int arg);
+};
+
+// 0x426740 — per-turn multiplayer sync tick (catalog size 704 is wrong: the body
+// runs to 0x426F08, 1992 bytes; 0x426A00/0x426A22 are interior labels).
+// Remaining diff: temp-register rotation from the first statement on
+// (orig reuses eax for the 0x149C load and does not sink the 0x4700 store),
+// a [ecx+eax] vs [eax+ecx] operand order, and the new() temp slot.
+WIP_FUNC(0x426740)
+int S426740::M_426740(unsigned int arg)
+{
+#ifndef MATCHED_NATIVE
+    unsigned long now;
+    int flag = 0;
+    if (field_206c)
+        field_206c->M_45C100();
+    field_4700 = APP_426740->field_149c;
+    if (field_10e4 == 0)
+        return field_1e38 == 4 ? 0 : -1;
+    if (field_10e0 > field_12d8)
+        return 0;
+    now = timeGetTime();
+    if (now - g_665354 >= 5000) {
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(6));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(5));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(4));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(3));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(2));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(1));
+        g_665354 = now;
+    }
+    M_427120();
+    field_1344[field_10e0] = now;
+    if (field_10c8 < 6) {
+        field_2070 = 0;
+        field_46b8 = 0;
+        field_4760 = 0;
+    }
+    if (field_10c8 == 7 && field_4760 == 0) {
+        field_4760 = 1;
+        ((Log4Fn_426740)sub_4378C0)(field_160c, 6, 0x64e368, ++field_20f8);
+    }
+    M_433350();
+    M_431CE0();
+    int v = field_1e70 + field_10c8;
+    if (field_10e4 != 0 && field_1e38 != 3 && field_203c[field_10e0] != field_10c8) {
+        field_203c[field_10e0] = field_10c8;
+        T426740Pkt pkt;
+        if (field_10c8 > 6) {
+            pkt.a = field_15f8->M_438880();
+            pkt.b = field_15f8->M_438C00();
+            field_47c0 = 0;
+            for (int i = 0; i < 20; i++)
+                field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
+            field_47c0 = field_47c0 > 0 ? field_47c0 : 0;
+            field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
+            field_47c0 = (field_47c0 + 5) / 10;
+            pkt.a += (unsigned char)field_47c0;
+            if (field_20f4 == 0)
+                field_15f8->M_438550(field_10e0, pkt.b, pkt.a);
+        }
+        g_772a80 = timeGetTime();
+        pkt.type = 0x44;
+        pkt.v = v;
+        M_42BAF0(0, 0x44, &pkt, 12, 0);
+    }
+    field_15fc->M_439F40(field_10c8);
+    if (field_10e8 == 1 && arg >= field_10ec)
+        return 0;
+    if (field_15f8->M_438680() && field_10c8 > 6)
+        return field_15f8->M_438730(field_10c8);
+    if (field_47bc == 0)
+        field_47bc = timeGetTime();
+    unsigned long last = 0;
+    if (!M_42AAF0()) {
+        if (field_1e38 < 5)
+            return 0;
+        field_15f8->M_438690();
+        unsigned long now2 = timeGetTime();
+        for (unsigned int i = 1; i <= field_12d8; i++) {
+            if (M_42D610(i) && i != field_10e0) {
+                if (last <= field_1344[i])
+                    last = field_1344[i];
+                unsigned long d = now2 - field_1344[i];
+                if (d > 40000 && field_10c8 > 7)
+                    flag = 1;
+                if (field_10c8 <= 7 && d > 120000) {
+                    ((Log4Fn_426740)sub_4378C0)(g_669558, 0x64e3c8, field_10c8, d);
+                    if (field_1c)
+                        M_42F940(i);
+                }
+                if (field_206c && field_206c->M_45BEE0(i) && field_206c->M_45C790())
+                    M_42F940(i);
+            }
+        }
+        unsigned long t = field_12d0;
+        if (last > t)
+            t = last;
+        if (now2 - t > 40000) {
+            M_427410(1);
+            field_12d0 = timeGetTime();
+        }
+        field_15f8->M_438820();
+        if (field_2070 && !field_206c && field_10c8 > 7
+            && (now2 - field_2070 > 60000 || flag) && !g_75ff38) {
+            if (!APP_426740->flags_1095[M_42D470()] && APP_426740->field_41c && !APP_426740->field_41c->byte_29) {
+                T426740Panel* w = APP_426740->field_149c;
+                if (w && !field_4764) {
+                    field_4764 = 1;
+                    APP_426740->M_5B1560(0);
+                    ((T426740Msg*)&g_66ea48)->M_49F770(0x64e3bc, 0);
+                    field_206c = new T426740Com(w, 1, 0, 0);
+                    field_4764 = 0;
+                }
+            }
+        }
+        return 0;
+    }
+    field_2070 = now;
+    if (field_206c) {
+        if (field_206c->M_45C4E0()) {
+            field_206c->M_45C880();
+            M_4262E0();
+        } else {
+            char buf[260];
+            if (!field_206c->M_45C6E0(buf, &flag))
+                return 0;
+            if (flag == 0)
+                flag = field_20f8 + field_10c8;
+            M_431F50(buf, flag);
+        }
+    }
+    if (field_1e38 != 5)
+        return 0;
+    field_15f8->M_438700();
+    int a = 0, b = 0;
+    if (field_1c)
+        field_15f8->M_438C50(&a, &b, 1);
+    field_20bc = 0;
+    field_10c8++;
+    field_4768[field_47b8] = timeGetTime() - field_47bc;
+    if (++field_47b8 > 19)
+        field_47b8 = 0;
+    field_47bc = 0;
+    if ((field_20f0 == 0 || now >= field_20f0) && field_10c8 > 7) {
+        if (field_20f0 && field_1c && !field_10e8 && APP_426740->M_422180(0x64e3b0)
+            && !APP_426740->M_41F840()->byte_a2) {
+            if (field_26c8) {
+                M_432A60(field_26cc, 0);
+            } else {
+                char name[260];
+                M_426F50(name, 0, 1);
+                M_432A60(name, 0);
+            }
+        }
+        field_20f0 = now + 300000;
+    }
+    if (field_10c8 >= field_20f4 + 2 && field_20f4 > 0) {
+        if (field_4700)
+            field_4700->M_4DB790(0, 0);
+        field_20f4 = 0;
+        if (field_1c)
+            M_4256A0(1);
+    }
+    ((Log6Fn_426740)sub_4378C0)(g_669558, 0x64e384, field_10c8, arg, a, b);
+    M_428AF0(field_10c8);
+    return field_15f8->M_438640();
+#else
+    (void)arg;
+    return 0;
+#endif
+}
+
 // 0x438EB0 takes its arg through a member-call ABI at the field-owned object.
 class T438EB0 {
 public:
@@ -2469,6 +2941,102 @@ Sd423360* Sd423360::D_423360(int flags)
     return this;
 }
 
+// 0x4233E0 — ctor of the vtable-0x61E15C colour-remap object (dtor 0x423360):
+// take the palette from `src` (or the draw area via 0x461C70), blend it toward
+// `tint` by `percent` through 0x422E20, then for every blended entry store the
+// index of the nearest original colour (squared RGB distance) in the 256-byte
+// table at +0x08.
+extern void* __cdecl sub_5F8F60(int a1);
+class TPalMap4233E0 {
+public:
+    virtual void slot_000();
+    int field_04;               // +0x04
+    unsigned char* map_08;      // +0x08, 256-entry nearest-colour table
+    int f_0C, f_10, f_14, f_18, f_1C, f_20, f_24, f_28, f_2C, f_30;
+    unsigned char b34, b35, b36, b37;
+    TPalMap4233E0* Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
+                               PalEntry422FF0* src);
+};
+MATCH_FUNC(0x4233E0)
+TPalMap4233E0* TPalMap4233E0::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
+                                          PalEntry422FF0* src)
+{
+    PalEntry422FF0 target;
+    PalEntry422FF0 pal[256];
+    PalEntry422FF0 blended[256];
+    int i, k, best, bestd, d, r, g, b, dr, dg, db;
+
+    *(int*)this = 0x61e15c;
+    if (src == 0)
+    {
+        area->CopyPalette_461C70((int*)pal);
+    }
+    else
+    {
+        for (i = 0; i < 256; i++)
+        {
+            pal[i].r = src[i].r;
+            pal[i].g = src[i].g;
+            pal[i].b = src[i].b;
+            pal[i].f = src[i].f;
+        }
+    }
+    if (tint == 0)
+    {
+        target.r = 0;
+        target.b = 0;
+        target.g = 0;
+        target.f = 0;
+    }
+    else
+    {
+        target.r = tint->r;
+        target.b = tint->b;
+        target.g = tint->g;
+        target.f = tint->f;
+    }
+    field_04 = -1;
+    f_0C = -1;
+    f_10 = -1;
+    f_14 = -1;
+    f_18 = -1;
+    f_1C = -1;
+    f_20 = -1;
+    f_24 = -1;
+    f_28 = -1;
+    f_2C = -1;
+    f_30 = -1;
+    b34 = 0xff;
+    b35 = 0xff;
+    b36 = 0xff;
+    b37 = 0xff;
+    map_08 = (unsigned char*)sub_5F8F60(0x100);
+    Blend_422E20(pal, blended, *(int*)&target, percent, -1, -1);
+    for (i = 0; i <= 255; i++)
+    {
+        best = 0;
+        bestd = 20000;
+        k = 0;
+        r = blended[i].r;
+        g = blended[i].g;
+        b = blended[i].b;
+        for (; k <= 255; k++)
+        {
+            dr = r - pal[k].r;
+            dg = g - pal[k].g;
+            db = b - pal[k].b;
+            d = db * db + dg * dg + dr * dr;
+            if (d < bestd)
+            {
+                bestd = d;
+                best = k;
+            }
+        }
+        map_08[i] = (unsigned char)best;
+    }
+    return this;
+}
+
 class Td434860 {
 public:
     void Other_434860();
@@ -2520,6 +3088,27 @@ Sd43E790* Sd43E790::D_43E790(int flags)
     return this;
 }
 
+// 0x422D00 — release the 51 pointer slots at +0x54, then clear +0x124.
+class Sr422D00 {
+public:
+    char pad_00[0x54];
+    void* array_54[0x33];         // +0x54..+0x11F
+    char pad_120[0x124 - 0x120];
+    int field_124;                // +0x124
+    void M_422D00();
+};
+MATCH_FUNC(0x422D00)
+void Sr422D00::M_422D00()
+{
+    for (int i = 0; i < 0x33; ++i) {
+        void* p = array_54[i];
+        if (p)
+            sub_5F90B0((int)p);
+        array_54[i] = 0;
+    }
+    field_124 = 0;
+}
+
 // 0x422A40 — helper call then release the pointer field at +0x128.
 class Tr422D00 {
 public:
@@ -2545,6 +3134,86 @@ void Sr422A40::M_422A40()
         p->Other_58A7E0();
         sub_5F90B0((int)p);
     }
+}
+
+// 0x433550 — constructor of the object 0x433750 tears down: +0 = a1, +0xC = a2,
+// +0x1C = new 0x424BC0 node(a1), +0x17C = 1, the rest zeroed; the +0x20 block
+// (0x158 bytes) is an inline-constructed options record (two 0x01-filled byte
+// runs, an empty 260-byte name, defaults 2/2/3/100/0xE/1). Written as byte
+// loops: VC6 folds them into the same dword stores as the original, while
+// memset() would compute a lea'd destination for the second run.
+class T433550Node {
+public:
+    int field_0;
+    int field_4;
+    T433550Node(int v);           // 0x424BC0 (matched as S424BC0::Init_424BC0)
+};
+struct T433550Opts {
+    unsigned char f0[15];         // +0x00 all 1
+    unsigned char f_f, f_10, f_11;
+    char name[260];               // +0x12
+    unsigned char f116[16];       // +0x116 all 1
+    unsigned char f126, f127, f128, f129, f12a, f12b, f12c;
+    char pad_12d[3];
+    int f130;                     // +0x130 = 100
+    unsigned char f134, f135, f136, f137, f138, f139, f13a;
+    char pad_13b;
+    int f13c;
+    unsigned char f140, f141, f142, f143, f144, f145, f146, f147;
+    unsigned char f148, f149, f14a, f14b, f14c, f14d, f14e, f14f;
+    unsigned char f150, f151, f152, f153, f154, f155, f156, f157;
+    T433550Opts()
+    {
+        int i;
+        for (i = 0; i < 15; i++)
+            f0[i] = 1;
+        f_f = 0; f_10 = 0; f_11 = 0;
+        strcpy(name, (char*)ADDR(0x662be0));
+        for (i = 0; i < 16; i++)
+            f116[i] = 1;
+        f126 = 0; f127 = 2; f128 = 0; f157 = 3; f155 = 1; f156 = 0; f129 = 2;
+        f12a = 0; f12b = 0; f12c = 0; f130 = 100; f134 = 0; f135 = 1;
+        f136 = 0; f137 = 0; f138 = 0; f139 = 0; f13a = 0; f13c = 0;
+        f140 = 0; f141 = 0; f142 = 0; f143 = 0; f144 = 0; f147 = 0; f148 = 0; f145 = 0; f146 = 0;
+        f149 = 0; f14a = 0; f14b = 0; f14c = 0; f14d = 0; f14e = 0; f14f = 0xe;
+        f150 = 0; f151 = 1; f152 = 0; f153 = 1; f154 = 0;
+    }
+};
+class T433550_433550 {
+public:
+    int field_0;
+    int field_4;
+    int field_8;
+    int field_c;
+    int field_10;
+    int field_14;
+    unsigned char field_18;
+    char pad_19[3];
+    T433550Node* field_1c;        // +0x1C (released by 0x433750)
+    T433550Opts opts;             // +0x20
+    int field_178;
+    int field_17c;
+    int field_180;
+    int field_184;
+    int field_188;
+    T433550_433550(int a1, int a2);
+};
+MATCH_FUNC(0x433550)
+T433550_433550::T433550_433550(int a1, int a2)
+{
+    field_0 = a1;
+    field_1c = new T433550Node(a1);
+    field_10 = 0;
+    field_14 = 0;
+    field_4 = 0;
+    field_8 = 0;
+    field_18 = 0;
+    field_178 = 0;
+    field_c = a2;
+    field_188 = 0;
+    field_184 = 0;
+    field_180 = 0;
+    field_17c = 1;
 }
 
 // 0x433750 — helper call then release the pointer field at +0x1c.
@@ -2996,6 +3665,7 @@ extern int __cdecl sub_437410();
 class S4BEF50 {
 public:
     char pad_00[0x2bc];
+    S4BEF50();                    // 0x4BEF50 (out-of-line ctor; EH state per new)
     S4BEF50* M_4BEF50();
 };
 class C_cluster_437740 {
@@ -3016,87 +3686,145 @@ public:
     void Init_42FD20();
     void Hook_4308C0();
 };
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
+extern int __cdecl sub_5FCFDC(char* s);
+extern unsigned long (__stdcall *g_61c3c8)();
+extern void (__stdcall *g_61c404)(void* cs);
+struct R16 { int a, b, c, d; void Set(int x, int y, int w, int h) { a = x; b = y; c = w; d = h; } };
+class C43E740 { public: char pad[0x10fc]; C43E740(); };
+class C437100 { public: char pad[0x990]; C437100(int n); void M_437410(); };
+class C426070 { public: char pad[0x38]; C426070(); ~C426070(); };
+class C4260C0 { public: char pad[0x18]; C4260C0(); ~C4260C0(); };
+class C424BC0 { public: char pad[8]; C424BC0(int hwnd); };
+class C433550 { public: char pad[0x190]; C433550(int hwnd, C43E740* p); };
+class C438120 { public: char pad[0x1168]; C438120(void* owner); };
+class C439CB0 { public: char pad[0x7f4]; C439CB0(void* owner); };
+class C423A70 { public: char pad[0x54c]; C423A70(); };
+class C440C40 { public: void M_440C40(); };
+extern C440C40* g_669558o;
+struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
+#endif
 class S47C4Screen {
 public:
+#ifdef MATCHED_NATIVE
     int M_425750(int hwnd, int cfg, int obj664524,
                  int b0, int b1, int b2, int b3);
+#else
+    S47C4Screen* M_425750(int hwnd, unsigned char nplayers, int obj664524, R16 rect);
+    void M_430A70();
+    void M_42DEC0(unsigned int a1, int a2, char* a3, char* a4);
+    void M_42AE00();
+    void M_42AE50();
+    void Init_42FD60();
+    void Init_42FD20();
+    void M_42D1D0();
+    void Hook_4308C0();
+#endif
 };
 class S438120 {
 public:
+    char pad_00[0x100];
+    S4BEF50* field_100;           // +0x100
+    S4BEF50* field_104;           // +0x104
+    int field_108;                // +0x108
+    char pad_10c[0x118 - 0x10c];
+    int field_118;                // +0x118
+    int field_11c;                // +0x11C
+    int field_120;                // +0x120
+    int field_124;                // +0x124
+    int field_128;                // +0x128
+    int field_12c;                // +0x12C
+    int field_130;                // +0x130
+    int field_134;                // +0x134
+    int field_138;                // +0x138
+    int pad_13c;
+    int field_140;                // +0x140
+    int arr_144[10];              // +0x144
+    int arr_16c[10];              // +0x16C
+    short arr_194[10];            // +0x194 ?
+    short arr_1a8[10];            // +0x1A8
+    int arr_1bc[10];              // +0x1BC
+    int arr_1e4[10];              // +0x1E4
+    int field_20c;                // +0x20C
+    int pad_210;
+    int field_214;                // +0x214
+    int field_218;                // +0x218
+    int pad_21c[2];
+    int field_224;                // +0x224
+    int field_228;
+    int field_22c;
+    int field_230;
+    int field_234;
+    int field_238;
+    int field_23c;
+    int field_240;                // +0x240
+    int arr_244[10][20];          // +0x244
     S438120* Init_438120(int a1);
 };
 
 // 0x438120 — constructor of the 0x1168 object stored at screen +0x15F8.
-// The original seeds the 0x108 parent pointer, the 0x118/0x11C/0x12C/0x128
-// counters, the 0x244 0x5A-stride records and allocates two 0x2BC 0x4BEF50
-// panels at +0x100/+0x104. WIP: the two panel allocations run through the
-// matched 0x4BEF50 constructor; the remaining 0x244 records are zero-filled.
-WIP_FUNC(0x438120)
+// Seeds the 0x108 parent pointer and the +0x118..+0x240 counters, fills the
+// five 10-entry per-slot arrays and the 10x20 +0x244 table (0x1E), then `new`s
+// two 0x2BC 0x4BEF50 panels into +0x104/+0x100 (EH states 0/1 -> the 0x4BEF50
+// call is an out-of-line constructor).
+MATCH_FUNC(0x438120)
 S438120* S438120::Init_438120(int a1)
 {
-    memset((char*)this, 0, 0x1168);
-    *(int*)((char*)this + 0x108) = a1;
-    *(int*)((char*)this + 0x118) = 1;
-    *(int*)((char*)this + 0x11c) = 10;
-    *(int*)((char*)this + 0x12c) = 0x5a;
-    *(int*)((char*)this + 0x128) = 0x1f4;
-    *(int*)((char*)this + 0x214) = 10;
-    *(int*)((char*)this + 0x218) = 0x5a;
-    *(int*)((char*)this + 0x20c) = 0x1f4;
-    *(int*)((char*)this + 0x134) = 0;
-    *(int*)((char*)this + 0x124) = 0;
-    *(int*)((char*)this + 0x240) = 0;
-    *(int*)((char*)this + 0x224) = 0;
-    *(int*)((char*)this + 0x238) = 0;
-    *(int*)((char*)this + 0x23c) = 0;
-    *(int*)((char*)this + 0x228) = 0;
-    *(int*)((char*)this + 0x22c) = 0;
-    *(int*)((char*)this + 0x230) = 0;
-    *(int*)((char*)this + 0x234) = 0;
-    *(int*)((char*)this + 0x140) = 0;
-    *(int*)((char*)this + 0x120) = 0;
-    *(int*)((char*)this + 0x130) = 0;
-    *(int*)((char*)this + 0x138) = 0;
-    *(int*)((char*)this + 0x1dcc) = 0;
-    *(int*)((char*)this + 0x1d9c) = 0;
-    *(int*)((char*)this + 0x10e8) = 0;
-    *(int*)((char*)this + 0x10ec) = 0;
-    *(int*)((char*)this + 0x14ac) = 0;
-    *(int*)((char*)this + 0x2006) = 0;
-    *(unsigned short*)((char*)this + 0x2004) = 0;
-    *(int*)((char*)this + 0x200c) = 0;
-    *(int*)((char*)this + 0x1e38) = 3;
-    *(unsigned char*)((char*)this + 0x1e31) = 0;
-    *(unsigned char*)((char*)this + 0x1e70) = 2;
-    *(int*)((char*)this + 0x10c8) = 4;
-    *(int*)((char*)this + 0x1e3c) = 4;
-    *(unsigned char*)((char*)this + 0x1e30) = 0;
-    *(int*)((char*)this + 0x20bc) = 0;
-    *(int*)((char*)this + 0x20f4) = 0;
-    *(int*)((char*)this + 0x10dc) = 0x32;
-    *(int*)((char*)this + 0x10e0) = 0;
-    *(int*)((char*)this + 0x10e4) = 0;
-    *(int*)((char*)this + 0x128c) = 0;
-    *(int*)((char*)this + 0x1294) = 0;
-    void* p1 = sub_5F8F60(0x2bc);
-    if (p1 != 0)
-        ((S4BEF50*)p1)->M_4BEF50();
-    *(int*)((char*)this + 0x104) = (int)(size_t)p1;
-    void* p2 = sub_5F8F60(0x2bc);
-    if (p2 != 0)
-        ((S4BEF50*)p2)->M_4BEF50();
-    *(int*)((char*)this + 0x100) = (int)(size_t)p2;
+    field_108 = a1;
+    field_11c = 10;
+    field_214 = 10;
+    field_118 = 1;
+    field_134 = 0;
+    field_224 = 0;
+    field_238 = 0;
+    field_23c = 0;
+    field_124 = 0;
+    field_12c = 0x5a;
+    field_218 = 0x5a;
+    field_138 = 0;
+    field_128 = 0x1f4;
+    field_228 = 0;
+    field_22c = 0;
+    field_230 = 0;
+    field_234 = 0;
+    field_140 = 0;
+    field_120 = 0;
+    field_130 = 0;
+    for (int i = 0; i < 10; i++)
+    {
+        arr_144[i] = 0x1e;
+        arr_16c[i] = 0;
+        arr_1a8[i] = 0;
+        arr_1bc[i] = 0;
+        arr_1e4[i] = 0;
+        for (int j = 0; j < 20; j++)
+            arr_244[i][j] = 0x1e;
+    }
+    field_240 = 0;
+    field_20c = 0x1f4;
+    field_104 = new S4BEF50;
+    field_100 = new S4BEF50;
     return this;
 }
 
-// 0x425750 — main-menu screen constructor (2322 bytes original). Reconstructed
-// core: clears the record arrays, copies the config block into +0x12EC and the
-// +0x1318 zero blocks, stores the window handle at +0x130C and the 0x664524
-// object at +0x18, allocates the 0x7D0/+0x15E8, 0x8/+0x1604, 0x1168/+0x15F8,
-// 0x7F4/+0x15FC and 0x54C/+0x1610 subobjects, runs the matched
-// 0x437100/424BC0/439CB0/423A70/42AE00/42AE50/42FD60/42FD20/42D1D0/
-// 4308C0 init chain, then seeds the population counters/limits.
-WIP_FUNC(0x425750)
+// 0x425750 — main-menu screen constructor (2322 bytes). Faithful body (non-
+// MATCHED_NATIVE): clears the record arrays, copies the rect arg to +0x12EC and
+// the zeroed +0x1318 rect to +0x12FC/+0x12DC, builds the version number from
+// the 0x64E258 string (':' -> '0', atoi 0x5FCFDC -> +0x12A4), per-player seeds
+// (note the original indexes +0x1C40 with the stale string index), then `new`s
+// 0x43E740/+0x160C, two Name80[n+1] tables (+0x12C8/+0x12CC), 0x437100(0x7D0)/
+// +0x15E8, two 0x1F6-element vectors (+0x1DD8 elt 0x38 ctor 0x426070 dtor
+// 0x426090; +0x1DDC elt 0x18 ctor 0x4260C0 dtor 0x4260E0), 0x424BC0/+0x1604,
+// 0x433550/+0x15F0, 0x438120/+0x15F8, 0x439CB0/+0x15FC, 0x423A70/+0x1610
+// (EH states 0..8 => all callees are out-of-line constructors).
+// Matching needed: the two 0x4378C0 log calls through fixed-arity function
+// pointer typedefs (merged `add esp,0x1c`), and the +0x14AC=0 store written
+// after the +0x2004 copy (VC6 then hoists the +0x12D8 load above it).
+// The +0x1318 zeroing must be an intrinsic memset (xor ecx + 4 stores).
+// MATCHED_NATIVE keeps the previous boot-proof body (7-int signature, cv_s47_*
+// bookkeeping) because the faithful one needs ctor symbols the boot lacks.
+#ifdef MATCHED_NATIVE
 int S47C4Screen::M_425750(int hwnd, int cfg, int obj664524,
                           int b0, int b1, int b2, int b3)
 {
@@ -3273,6 +4001,208 @@ int S47C4Screen::M_425750(int hwnd, int cfg, int obj664524,
     *(int*)(self + 0x4728) = 0;
     return 1;
 }
+#else
+#pragma intrinsic(strcpy, memset)
+#define I32(o) (*(int*)((char*)this + (o)))
+#define U16(o) (*(unsigned short*)((char*)this + (o)))
+#define U8(o) (*(unsigned char*)((char*)this + (o)))
+#define A32(o) ((int*)((char*)this + (o)))
+MATCH_FUNC(0x425750)
+S47C4Screen* S47C4Screen::M_425750(int hwnd, unsigned char nplayers, int obj664524, R16 rect)
+{
+    char buf[0x20];
+    int i;
+    I32(0x1528) = 0;
+    for (i = 0; i < 0x83; i++)
+        A32(0x1e30)[i] = 0;
+    I32(0x4764) = 0;
+    for (i = 0; i < 8; i++)
+        A32(0x473c)[i] = 1;
+    I32(0x15e8) = 0;
+    I32(0x15ec) = 0;
+    for (i = 0; i < 0x14; i++)
+        A32(0x4768)[i] = 0;
+    I32(0x47b8) = 0;
+    I32(0x47bc) = 0;
+    I32(0x47c0) = 0;
+    I32(0x470c) = 0;
+    I32(0x1608) = 0;
+    I32(0x26c4) = 0;
+    I32(0x1bec) = 0;
+    I32(0x20ec) = 0;
+    I32(0x1be8) = 0;
+    I32(0x1d9c) = 0;
+    R16* z = (R16*)((char*)this + 0x1318);
+    memset((char*)this + 0x1318, 0, 0x10);
+    I32(0x12d4) = 1;
+    *(R16*)((char*)this + 0x12ec) = rect;
+    *(R16*)((char*)this + 0x12fc) = *z;
+    *(R16*)((char*)this + 0x12dc) = *z;
+    I32(0x130c) = hwnd;
+    I32(0x18) = obj664524;
+    U16(0x12d8) = nplayers;
+    I32(0x2068) = 0;
+    I32(0x14ac) = 0;
+    I32(0x475c) = 0;
+    I32(0x46ec) = 0;
+    // fixed-arity typedefs: the variadic prototype flushes the first call's pop
+    typedef void (__cdecl *L3)(int, int, int);
+    typedef void (__cdecl *L4)(int, int, int, int);
+    ((L3)sub_4378C0)(g_669558, 0x64e29c, 0x64e2d0);
+    ((L4)sub_4378C0)(g_669558, 0x64e264, 0x64e2d0, 0x64e280);
+    strcpy(buf, (char*)ADDR(0x64e258));
+    for (i = 0; buf[i] != 0; i++)
+        if (buf[i] == ':')
+            buf[i] = '0';
+    for (unsigned int j = 1; j <= U16(0x12d8); j++)
+    {
+        A32(0x157c)[j] = 0x44;
+        A32(0x1c18)[j] = 0;
+        A32(0x1c40)[i] = 0;
+        A32(0x1d70)[j] = 0;
+        A32(0x152c)[j] = 0;
+        A32(0x1554)[j] = 0;
+        A32(0x15a4)[j] = 0;
+    }
+    I32(0x12a4) = sub_5FCFDC(buf);
+    *(C43E740**)((char*)this + 0x160c) = new C43E740;
+    *(Name80**)((char*)this + 0x12c8) = new Name80[nplayers + 1];
+    *(Name80**)((char*)this + 0x12cc) = new Name80[nplayers + 1];
+    *(C437100**)((char*)this + 0x15e8) = new C437100(0x7d0);
+    *(C426070**)((char*)this + 0x1dd8) = new C426070[0x1f6];
+    *(C4260C0**)((char*)this + 0x1ddc) = new C4260C0[0x1f6];
+    M_430A70();
+    *(C424BC0**)((char*)this + 0x1604) = new C424BC0(hwnd);
+    *(C433550**)((char*)this + 0x15f0) = new C433550(hwnd, *(C43E740**)((char*)this + 0x160c));
+    *(C438120**)((char*)this + 0x15f8) = new C438120(this);
+    *(C439CB0**)((char*)this + 0x15fc) = new C439CB0(this);
+    unsigned long t = g_61c3c8();
+    I32(0x34fc) = 0;
+    I32(0x4704) = 0;
+    I32(0x4708) = 0;
+    I32(0x1614) = 0;
+    I32(0x3528) = 0;
+    I32(0x352c) = 0;
+    I32(0x20f0) = 0;
+    U16(0x46fc) = 0;
+    I32(0x26c4) = 0;
+    I32(0x2070) = 0;
+    I32(0x206c) = 0;
+    I32(0x12b8) = 0;
+    I32(0x12bc) = 0;
+    I32(0x12c0) = 0;
+    I32(0x12c4) = 0;
+    I32(0x10f0) = 0;
+    I32(0x10f4) = 0;
+    I32(0x2064) = 0;
+    I32(0x15cc) = 0;
+    U8(0x1618) = 0;
+    I32(0x2100) = 0;
+    I32(0x10e0) = 0;
+    I32(0x1340) = 0;
+    I32(0x1338) = 0;
+    I32(0x1334) = 0;
+    U8(0x1dcc) = 0;
+    I32(0x1328) = 0;
+    I32(0x132c) = 0;
+    I32(0x1330) = 0;
+    I32(0x1310) = 0;
+    I32(0x1d9c) = 0;
+    I32(0x10ec) = 0;
+    I32(0x10e8) = 0;
+    g_669558o->M_440C40();
+    I32(0x1e34) = t;
+    I32(0x1298) = 0;
+    I32(0x12a0) = 0;
+    I32(0x1288) = 0;
+    I32(0x1dd0) = 0;
+    strcpy((char*)this + 0x11fa, (char*)ADDR(0x64db20));
+    strcpy((char*)this + 0x10f8, (char*)ADDR(0x64db20));
+    strcpy((char*)this + 0x1179, (char*)ADDR(0x64db20));
+    I32(0x0c) = 0;
+    I32(0x10) = 0;
+    I32(0x12d0) = 0;
+    U16(0x2006) = 1;
+    U16(0x2004) = U16(0x12d8);
+    I32(0x14ac) = 0;   // after 2004: lets VC6 hoist the +0x12D8 load above it
+    I32(0x200c) = 0;
+    I32(0x1e38) = 3;
+    U8(0x1e31) = 0;
+    I32(0x1c) = 0;
+    I32(0x20) = 0;
+    U8(0x1e70) = 2;
+    I32(0x10c8) = 4;
+    I32(0x1e3c) = 4;
+    U8(0x1e30) = 0;
+    I32(0x20bc) = 0;
+    I32(0x20f4) = 0;
+    I32(0x10dc) = 0x32;
+    I32(0x10e0) = 0;
+    I32(0x10e4) = 0;
+    I32(0x128c) = 0;
+    I32(0x1294) = 0;
+    sub_4378C0(g_669558, 0x64e240);
+    for (int k = 1; k <= U16(0x12d8); k++)
+        M_42DEC0(k, 0, (char*)ADDR(0x64db20), (char*)ADDR(0x64db20));
+    U8(0x1e30) = 0;
+    I32(0x1e34) = 0;
+    for (i = 0; i < 8; i++)
+        A32(0x46c0)[i] = 5;
+    M_42AE00();
+    M_42AE50();
+    for (i = 0; i < 9; i++)
+        A32(0x13c0)[i] = 0;
+    I32(0x34f8) = 0;
+    Init_42FD60();
+    Init_42FD20();
+    I32(0x8) = 1;
+    M_42D1D0();
+    I32(0x1dd4) = 0;
+    I32(0x12a8) = 0;
+    for (i = 0; i < 10; i++)
+    {
+        A32(0x136c)[i] = 0;
+        A32(0x2014)[i] = 0xe;
+        *(int*)((char*)this + 0x2184 + i * 0x8c) = -1;
+        A32(0x34fc)[i] = 0;
+        A32(0x1bf0)[i] = -1;
+        A32(0x1c40)[i] = 0;
+        A32(0x1ab4)[i] = 4;
+        A32(0x267c)[i] = 0;
+        A32(0x1adc)[i] = 0xc800;
+        A32(0x1870)[i] = 0xc800;
+    }
+    I32(0x1ba8) = 0;
+    I32(0x1bac) = 0;
+    I32(0x26a4) = 0;
+    I32(0x1c68) = 0;
+    if (*(C437100**)((char*)this + 0x15e8) != 0)
+        (*(C437100**)((char*)this + 0x15e8))->M_437410();
+    if (*(C437100**)((char*)this + 0x15ec) != 0)
+        (*(C437100**)((char*)this + 0x15ec))->M_437410();
+    I32(0x3524) = 1;
+    g_61c404((char*)this + 0x1ff0);
+    Hook_4308C0();
+    I32(0x12b0) = I32(0x12b8);
+    I32(0x12bc) = (unsigned)I32(0x12b8) > (unsigned)I32(0x12bc) ? I32(0x12b8) : I32(0x12bc);
+    I32(0x12b8) = 0;
+    I32(0x12b4) = I32(0x12c0);
+    I32(0x12c4) = (unsigned)I32(0x12c0) > (unsigned)I32(0x12c4) ? I32(0x12c0) : I32(0x12c4);
+    I32(0x12c0) = 0;
+    I32(0x2010) = 0;
+    I32(0x4) = 0;
+    I32(0x1650) = 0;
+    *(C423A70**)((char*)this + 0x1610) = new C423A70;
+    I32(0x472c) = 0;
+    I32(0x4728) = 0;
+    return this;
+}
+#undef I32
+#undef U16
+#undef U8
+#undef A32
+#pragma function(strcpy, memset)
+#endif
 
 // 0x430A70 — guarded registry setup through the 0x66451C request object: the
 // first 0x4BE010(0, 0x64FD8C) request must succeed, the second is returned to
@@ -3311,49 +4241,6 @@ void sub_430A70()
     }
 }
 
-// 0x422980 — initialize the S422D50-derived grid object: zero the two 10-entry
-// arrays, `new` a 0x198 name object through the matched 0x58A780 initializer
-// (argument is g_6645C4+0x80), store it at +0x128, set +0 to the caller's
-// context pointer, zero +0x120, clear the 51-entry +0x54 array, zero +0x124 and
-// run the matched 0x422D50(0..9, 0) seed loop. Returns this.
-class TG6645L {
-public:
-    char pad_00[0x80];
-    int field_80;
-};
-class S422980Name {
-public:
-    char pad_00[0x198];
-    S422980Name(int a1);
-};
-class S422980 : public S422D50 {
-public:
-    int field_120;                // +0x120
-    int field_124;                // +0x124
-    void* field_128;              // +0x128
-    S422980* Init_422980(int a1);
-};
-// WIP: ours 192 vs 188. Semantics are complete, but VC6 schedules the two
-// rep-stosd fills (xor/lea order) and keeps the g_6645C4 field in edx rather
-// than the original's ecx reload, plus the +0x14 EH-state store sits late.
-WIP_FUNC(0x422980)
-S422980* S422980::Init_422980(int a1)
-{
-    for (int i1 = 0; i1 < 10; i1++)
-        arr_04[i1] = 0;
-    for (int i2 = 0; i2 < 10; i2++)
-        arr_2c[i2] = 0;
-    S422980Name* p = new S422980Name(((TG6645L*)g_6645c4)->field_80);
-    field_128 = (void*)p;
-    *(int*)((char*)this) = a1;
-    field_120 = 0;
-    for (int i3 = 0; i3 < 51; i3++)
-        arr_54[i3] = 0;
-    field_124 = 0;
-    for (int i4 = 0; i4 <= 9; i4++)
-        M_422D50(i4, 0);
-    return this;
-}
 
 // 0x42DEC0 — four-argument player-slot reset: reject a1 outside [1, +0x12D8],
 // zero the per-player array slots at the 0x1DD0..0x203C block, seed +0x2014

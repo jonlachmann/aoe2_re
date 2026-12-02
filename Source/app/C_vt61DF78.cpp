@@ -1354,8 +1354,11 @@ extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned in
 extern "C" __declspec(dllimport) unsigned int __stdcall SetTimer(void* h, unsigned int id, unsigned int ms, void* proc);
 extern int __cdecl sub_5FCA14_rand();                              // 0x5FCA14
 extern void __cdecl sub_4BD830();                                  // 0x4BD830
-extern int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
-extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // 0x5FCE01
+// CRT entry points are extern "C": under /GX VC6 assumes they cannot throw,
+// so 0x41BC80 keeps the EH state at 2 across fopen and stores the -1 resets
+// as immediates (a C++ declaration caches -1 in esi instead).
+extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
+extern "C" void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // 0x5FCE01
 extern void __cdecl sub_4378C0(int a, int b, const char* c);       // 0x4378C0
 class AppView {
 public:
@@ -1716,6 +1719,93 @@ int C_vt61DF78::slot40_41E070()
 #endif
 }
 
+// 0x41E2D0 (slot +0x60) — music/sound object setup. Gated on config +0x8A4:
+// read the registry volume (0x64D85C); at or below -9900 disable +0x8A4 and
+// destroy the +0x84 object. Otherwise, if +0x84 is unset, pick the mode from
+// config +0x8AC/+0x8B0/+0x8B4/+0x8B8 (1/2/3/4, default 1), format the path from
+// +0x210 and config +0xF4E, `new` the 0x3FC 0x498700 object, try 0x498DC0(2)
+// then (3) in mode 1, and apply the volume through 0x498E00.
+#ifndef MATCHED_NATIVE
+struct CfgE2D0 {
+    char pad0[0x410]; int f410;
+    char pad1[0x8a4 - 0x414]; int f8a4; int f8a8; int f8ac; int f8b0; int f8b4; int f8b8;
+    char pad2[0xf4e - 0x8bc]; char name_f4e[0x105];
+};
+class T498700 {
+public:
+    char pad0[0x114]; int f114; char pad1[0x248 - 0x118]; int f248; char pad2[0x3fc - 0x24c];
+    T498700(char mode, int a, void* hwnd, void* p80, char* path);   // 0x498700
+    ~T498700();                                                      // 0x4988D0
+    int M_498DC0(int a);
+    void M_498E00(int vol, int a);
+};
+typedef int (__cdecl *Sprintf4E2D0)(char* buf, const char* fmt, char* a, char* b);
+struct AppE2D0 {
+    void* vt;
+    char pad04[0x24 - 4];
+    CfgE2D0* cfg_24;                // +0x24
+    void* hwnd_28;                  // +0x28
+    char pad2c[0x80 - 0x2c];
+    void* f80;                      // +0x80
+    T498700* f84;                   // +0x84
+    char pad88[0x1d4 - 0x88];
+    TRegApp* reg_1d4;               // +0x1D4
+    char pad1d8[0x210 - 0x1d8];
+    char dir_210[0x100];            // +0x210
+};
+#endif
+MATCH_FUNC(0x41E2D0)
+int C_vt61DF78::slot24_41E2D0()
+{
+#ifndef MATCHED_NATIVE
+    AppE2D0* app = (AppE2D0*)this;
+    if (app->cfg_24->f8a4)
+    {
+        int vol = -5000;
+        int r = app->reg_1d4->M_4BE080(1, (const char*)ADDR(0x64d85c));
+        if (r != -1)
+        {
+            vol = -r;
+            if (vol <= -9900)
+            {
+                app->cfg_24->f8a4 = 0;
+                if (app->f84)
+                {
+                    delete app->f84;
+                    app->f84 = 0;
+                }
+                return 1;
+            }
+        }
+        if (app->f84 == 0)
+        {
+            char mode;
+            char path[260];
+            if (app->cfg_24->f8ac)
+                mode = 1;
+            else if (app->cfg_24->f8b0)
+                mode = 2;
+            else if (app->cfg_24->f8b4)
+                mode = 3;
+            else
+                mode = app->cfg_24->f8b8 ? 4 : 1;
+            ((Sprintf4E2D0)sub_5FCE14_sprintf)(path, (const char*)ADDR(0x64d854), app->dir_210,
+                                               app->cfg_24->name_f4e);
+            app->f84 = new T498700(mode, app->cfg_24->f410, app->hwnd_28, app->f80, path);
+            if (app->f84 && mode == 1 && app->cfg_24->f8ac == 0 &&
+                (app->f84->f114 == 0 || app->f84->f248 < 2))
+            {
+                if (!app->f84->M_498DC0(2))
+                    app->f84->M_498DC0(3);
+            }
+            if (app->f84)
+                app->f84->M_498E00(vol, 1);
+        }
+    }
+#endif
+    return 1;
+}
+
 // 0x41E4A0 — dialogue/panel bootstrap. WIP success contract.
 // 0x51E7F0's 0x1C entry object: three of them are installed into the array at
 // +0x7C. The real constructor is lifted, so the shape below uses a non-trivial
@@ -1976,14 +2066,9 @@ int C_vt61DF78::slot44_41EA60()
 // tmAveCharWidth / tmHeight + (tmExternalLeading ? : 1), restore the old
 // object; release the DC (0x45FEA0) and return 1 (0 when calloc or the DC
 // fail). The native build keeps the old success contract.
-// WIP: 619/619 bytes, every instruction identical except the three table
-// stores, where the original encodes the SIB as [offset + base]
-// (`mov [eax+ecx], edi`, `[eax+edx+4]`, `[eax+edx+8]`) and VC6 here emits
-// [base + offset]. Tried: typed pointer field via a view struct, int field
-// cast per store, i[p], (char*)(i*12) + base, i*12 + base and base + i*12 in
-// int/unsigned arithmetic, an `int k = i` / unsigned / unsigned short / long
-// index, cached and per-store reloaded table pointers, `lead` temp for the
-// height. None changes the operand order.
+// Byte-exact. The SIB operand order of the three table stores ([off+base])
+// depends on the calloc call reading the +0x208 count field rather than a
+// literal 0x24, even though the pushed constants are identical.
 #ifndef MATCHED_NATIVE
 class TDrawArea {
 public:
@@ -2003,7 +2088,7 @@ struct TFontEntry41E { int font; int aveWidth; int height; };
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetric41E* tm);
 #endif
-WIP_FUNC(0x41E760)
+MATCH_FUNC(0x41E760)
 int C_vt61DF78::slot41_41E760()
 {
 #ifdef MATCHED_NATIVE
@@ -2012,7 +2097,9 @@ int C_vt61DF78::slot41_41E760()
     short i;
     TTextMetric41E tm;
     *(short*)((char*)this + 0x208) = 0x24;
-    *(int*)((char*)this + 0x20c) = (int)(size_t)sub_5F8FF0(0x24, 0xc);
+    // calloc(count, sizeof entry): VC6 still pushes 0x24/0xC, but reading the
+    // count field here is what makes the table stores below encode [off+base].
+    *(int*)((char*)this + 0x20c) = (int)(size_t)sub_5F8FF0(*(short*)((char*)this + 0x208), sizeof(TFontEntry41E));
     if (*(int*)((char*)this + 0x20c) == 0)
         return 0;
     int dc = (*(TDrawArea**)((char*)this + 0x6c))->GetDC_45FE50((int)(size_t)ADDR(0x64d8c0));
@@ -2159,6 +2246,132 @@ int T422340Screen::M_45FB60(int a1, int a2, int a3, int a4, int a5)
 }
 void T422340Screen::M_45FA20()
 {
+}
+
+// 0x421FC0 (slot +0x58) — resize the game surface to w x h. No-op when the
+// +0x6C dimensions already match. Full-screen draw mode (+0x68 bytes 0x3C/0x3D
+// == 2): hide the cursor, rebuild the draw area via 0x45E7E0(w,h,8) and set
+// 0x6645AC. Windowed: refuse sizes above the display (CreateICA "DISPLAY"),
+// pick the popup or overlapped style at +0x3C, SetWindowPos, and grow the
+// window by the non-client border until the client rect is w x h. Both paths
+// end in the 0x66EA48 0x49F960 notification.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* c);
+extern "C" __declspec(dllimport) int __stdcall SetClassLongA(void* hwnd, int index, int value);
+extern "C" __declspec(dllimport) void* __stdcall CreateICA(const char* d, const char* dev, const char* o, const void* dm);
+extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
+extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* h, int i, long v);
+typedef TRect41D6A0 RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared above
+class TDrawFC0 {
+public:
+    char pad0[0x3c]; char b3c; char b3d;
+    void M_45E7E0(int w, int h, int bpp);
+    void M_45E930();
+    void M_45EA60();
+};
+struct TDimFC0 { char pad0[0x18]; int w; int h; };
+class T48A610 { public: void M_48A610(); };
+class T49F960 { public: void M_49F960(const char* s); };
+class AppFC0 {
+public:
+    void* vt;
+    char pad04[0x28 - 4];
+    void* hwnd_28;                  // +0x28
+    char pad2c[0x3c - 0x2c];
+    long style_3c;                  // +0x3C
+    char pad40[0x68 - 0x40];
+    TDrawFC0* draw_68;              // +0x68
+    TDimFC0* dim_6c;                // +0x6C
+    char pad70[0x1e8 - 0x70];
+    T48A610* f1e8;                  // +0x1E8
+    void M_422420();
+};
+#endif
+MATCH_FUNC(0x421FC0)
+void C_vt61DF78::slot22_421FC0(int w, int h)
+{
+#ifndef MATCHED_NATIVE
+    AppFC0* app = (AppFC0*)this;
+    if (app->dim_6c->w == w && app->dim_6c->h == h)
+        return;
+    if (app->draw_68->b3c == 2 && app->draw_68->b3d == 2)
+    {
+        SetCursor(0);
+        SetClassLongA(app->hwnd_28, -12, 0);
+        app->f1e8->M_48A610();
+        app->draw_68->M_45E7E0(w, h, 8);
+        app->draw_68->M_45E930();
+        app->draw_68->M_45EA60();
+        app->M_422420();
+        *(int*)ADDR(0x6645ac) = 1;
+    }
+    else
+    {
+        RectFC0 wr;
+        RectFC0 cr;
+        int sw = 0;
+        int sh = 0;
+        void* dc = CreateICA((const char*)ADDR(0x64daa0), 0, 0, 0);
+        if (dc)
+        {
+            sw = GetDeviceCaps(dc, 8);
+            sh = GetDeviceCaps(dc, 10);
+            DeleteDC(dc);
+        }
+        if (w > sw || h > sh)
+            return;
+        if (sw == w && sh == h)
+        {
+            app->style_3c = 0x92080000;
+            SetWindowLongA(app->hwnd_28, -16, app->style_3c);
+            SetWindowLongA(app->hwnd_28, -20, app->style_3c);
+        }
+        else
+        {
+            app->style_3c = 0x12ca0000;
+            SetWindowLongA(app->hwnd_28, -20, app->style_3c);
+            SetWindowLongA(app->hwnd_28, -16, app->style_3c);
+        }
+        SetWindowPos(app->hwnd_28, 0, 0, 0, w, h, 0);
+        GetWindowRect(app->hwnd_28, &wr);
+        GetClientRect(app->hwnd_28, &cr);
+        if (cr.right != w || cr.bottom != h)
+            SetWindowPos(app->hwnd_28, 0, wr.left, wr.top, wr.right - wr.left - cr.right + w,
+                         wr.bottom - wr.top - cr.bottom + h, 0);
+    }
+    ((T49F960*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
+#else
+    (void)w; (void)h;
+#endif
+}
+
+// 0x4222C0 — play sound `id` from the +0x8C sound table: 0 without a table
+// or entry, else set its two parameters (0x520C10, 0x520BE0) and return the
+// 0x520A80(1) play result.
+#ifndef MATCHED_NATIVE
+class TSound4222C0 {
+public:
+    void M_520C10(int a1);
+    void M_520BE0(int a1);
+    int M_520A80(int a1);
+};
+#endif
+MATCH_FUNC(0x4222C0)
+int C_vt61DF78::M_4222C0(int id, int a2, int a3)
+{
+#ifndef MATCHED_NATIVE
+    TSound4222C0** tab = *(TSound4222C0***)((char*)this + 0x8c);
+    if (!tab)
+        return 0;
+    if (!tab[id])
+        return 0;
+    tab[id]->M_520C10(a2);
+    (*(TSound4222C0***)((char*)this + 0x8c))[id]->M_520BE0(a3);
+    return (*(TSound4222C0***)((char*)this + 0x8c))[id]->M_520A80(1);
+#else
+    (void)id; (void)a2; (void)a3;
+    return 0;
+#endif
 }
 
 // 0x422340 (slot +0x154) — allocate the 0x208 screen/state object with the
@@ -2525,18 +2738,14 @@ int sub_465270()
 // AvailPhys+AvailPageFile < 64MB sets 0x664538; SPI(0x53)/(0x55) for +0x58;
 // the tail sprintf/strcpy's the 0x409A10 name, calls 0x4378C0, news
 // 0x4647C0 (+0x1C) and 0x4CFAC0 (+0x20) and fopen()s the 0x66457C log.
-// Status (ours 1706 vs 1700 bytes): identical through 0x4E4 and the shared
-// epilogue. Remaining diff is the EH-state resets after the 0x462B50 and
-// 0x4647C0 news: VC6 caches -1 in esi (`or esi,-1; mov [esp+0x13c],esi`,
-// 0x664514 stored before the test) where the original stores the immediate,
-// plus the knock-on edx-vs-eax pick for 0x664520->+0x160C and the sprintf
-// argument registers. Tried for that: local for the new result, assignment
-// inside the if, typed extern global, separate/merged int locals.
+// Byte-exact in this TU. The EH-state resets became immediates once
+// sprintf/fopen were declared extern "C" (nothrow under /GX), and the
+// 0x664520->+0x160C load needs its own local to land in eax.
 // NOTE: in a one-function scratch TU VC6 instead clones the EH epilogue into
 // every `return 0` (2096 bytes); in this full TU it shares one epilogue as
 // the original does, so always measure this function in the real file.
 // The `avail` local (PageFile + Phys) is what gives `add eax,edx`.
-WIP_FUNC(0x41BC80)
+MATCH_FUNC(0x41BC80)
 int C_vt61DF78::slot29_41BC80()
 {
 #ifndef MATCHED_NATIVE
@@ -2685,7 +2894,8 @@ int C_vt61DF78::slot29_41BC80()
         sub_5FCE14_sprintf(buf, (const char*)ADDR(0x64d5e4), v);
     else
         strcpy(buf, (const char*)ADDR(0x64d5d8));
-    sub_4378C0((*(S664520App**)ADDR(0x664520))->f160c, 5, (const char*)ADDR(0x64d5bc));
+    int k160c = (*(S664520App**)ADDR(0x664520))->f160c;   // a local: eax, not edx
+    sub_4378C0(k160c, 5, (const char*)ADDR(0x64d5bc));
     APPV->f1c = new T4647C0(buf);
     sub_5FCE14_sprintf(buf, (const char*)ADDR(0x64d5ac), APPV->cfg_24->path_d44);
     APPV->f20 = new T4CFAC0(buf);
@@ -3009,6 +3219,349 @@ int C_vt61DF78::M_420450()
 }
 
 
+// 0x41F780 — unpack a mouse message: lParam low/high words into pt (values
+// above 60000 wrap to negative), wParam MK_LBUTTON/MK_RBUTTON/MK_CONTROL/
+// MK_SHIFT bits into the four flags.
+MATCH_FUNC(0x41F780)
+void C_vt61DF78::M_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,
+                          int* ctrl, int* shift)
+{
+    pt->x = lParam & 0xffff;
+    pt->y = (unsigned int)lParam >> 16;
+    if (pt->x > 60000)
+        pt->x -= 0x10000;
+    if (pt->y > 60000)
+        pt->y -= 0x10000;
+    *left = keys & 1;
+    *right = keys & 2;
+    *ctrl = keys & 8;
+    *shift = keys & 4;
+}
+
+// 0x4205E0 (slot +0xD4) — mouse-move handler: with +0x2C set, poke the +0x1E8
+// cursor object (0x48B5B0 when 0x48A870 reports it active, else 0x48B000(0))
+// if +0x74 is set and +0x1F8 clear; unpack the message (0x41F780), forward
+// it to slot +0x114 and run slot +0xD0. Always returns 1.
+#ifndef MATCHED_NATIVE
+class TCursor4205E0 {
+public:
+    int M_48A870();
+    void M_48B5B0();
+    void M_48B000(int a1);
+};
+#endif
+MATCH_FUNC(0x4205E0)
+int C_vt61DF78::slot53_4205E0(int hwnd, int msg, int wParam, int lParam)
+{
+#ifndef MATCHED_NATIVE
+    if (*(int*)((char*)this + 0x2c))
+    {
+        if (*(int*)((char*)this + 0x74) && !*(int*)((char*)this + 0x1f8))
+        {
+            if ((*(TCursor4205E0**)((char*)this + 0x1e8))->M_48A870())
+                (*(TCursor4205E0**)((char*)this + 0x1e8))->M_48B5B0();
+            else
+                (*(TCursor4205E0**)((char*)this + 0x1e8))->M_48B000(0);
+        }
+        TMousePt41F780 pt;
+        int left, right, ctrl, shift;
+        M_41F780(wParam, lParam, &pt, &left, &right, &ctrl, &shift);
+        slot_069(pt.x, pt.y, left, right, ctrl, shift);
+        slot_052();
+    }
+#else
+    (void)hwnd; (void)msg; (void)wParam; (void)lParam;
+#endif
+    return 1;
+}
+
+// 0x4208F0 — WM_PAINT/frame body (returns BOOL, four ignored-ish args; a1 is
+// the hwnd for the final InvalidateRect). State 1 only validates. Otherwise
+// runs 0x41F470 (stats slot 5), waits up to 100 ms on the +0x68 draw
+// surface's GetBltStatus(DDGBS_CANBLT) in game states 4/6/7 (clearing +0x1F0
+// on timeout), refreshes the 0x6645C4 +0x80 screen (slot 10), redraws the
+// +0x1E8 mouse pointer, presents through the 0x66EA48 object or 0x41F540
+// (slot 2), runs the once-a-second slot 80/82 hooks, flips (slot 3), and on
+// the 0x6645AC cursor-change flag re-applies the pointer/class cursor.
+// ---- 0x4208F0 paint/frame handler ----------------------------------------
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, void* rect);
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
+class C_cluster_41F470 { public: void M_41F540(); int M_41F470(); };
+class T4208F0Upd { public: void M_5204C0(); void Set_520500(); };   // +0x80 child of 0x6645C4
+class T4208F0Ptr { public: void M_48B300(); void M_48B000(int a1); void M_48A670(int a1); void M_48B4F0(); };   // +0x1E8 mouse pointer
+class TDDSurf4208F0 {
+public:
+    virtual void __stdcall Vt_00(); virtual void __stdcall Vt_01(); virtual void __stdcall Vt_02();
+    virtual void __stdcall Vt_03(); virtual void __stdcall Vt_04(); virtual void __stdcall Vt_05();
+    virtual void __stdcall Vt_06(); virtual void __stdcall Vt_07(); virtual void __stdcall Vt_08();
+    virtual void __stdcall Vt_09(); virtual void __stdcall Vt_0A(); virtual void __stdcall Vt_0B();
+    virtual void __stdcall Vt_0C();
+    virtual long __stdcall GetBltStatus(unsigned long flags);
+};
+struct TDraw4208F0 { char pad[0x1c]; TDDSurf4208F0* surf; char pad20[0x3c - 0x20]; char flag_3c; };
+class TSink4208F0 {
+public:
+    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
+    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
+    virtual void Vt_08(int a1);
+    virtual void Vt_09(); virtual void Vt_0A(); virtual void Vt_0B(); virtual void Vt_0C();
+    virtual void Vt_0D(); virtual void Vt_0E(); virtual void Vt_0F(); virtual void Vt_10();
+    virtual void Vt_11(); virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14();
+    virtual void Vt_15();
+};
+class S49F620Sink { public: TSink4208F0* Get_49F620(); };
+
+#endif
+MATCH_FUNC(0x4208F0)
+int C_vt61DF78::M_4208F0(int a1, int a2, int a3, int a4)
+{
+#ifndef MATCHED_NATIVE
+    (void)a2; (void)a3; (void)a4;
+    unsigned long t = timeGetTime();
+    if (field_1D8 == 1)
+    {
+        ValidateRect(field_28, 0);
+        return field_30 != 0;
+    }
+    int ok = ((C_cluster_41F470*)this)->M_41F470();
+    ((S41C800Table*)this)->Add_41C800(5, timeGetTime() - t);
+    if (!ok)
+        return 0;
+    int st = field_1D8;
+    if ((st == 4 || st == 6 || st == 7)
+        && (*(TDraw4208F0**)((char*)this + 0x68))->flag_3c != 1
+        && *(int*)((char*)this + 0x74) != 0
+        && *(int*)((char*)this + 0x1f0) != 0)
+    {
+        long hr = (*(TDraw4208F0**)((char*)this + 0x68))->surf->GetBltStatus(1);
+        unsigned long deadline = timeGetTime() + 100;
+        while (hr == (long)0x8876021c)
+        {
+            hr = (*(TDraw4208F0**)((char*)this + 0x68))->surf->GetBltStatus(1);
+            if (timeGetTime() > deadline)
+            {
+                *(int*)((char*)this + 0x1f0) = 0;
+                break;
+            }
+        }
+    }
+    t = timeGetTime();
+    void* obj = *(void**)((char*)g_6645c4 + 0x80);
+    if (obj)
+    {
+        ((T4208F0Upd*)obj)->M_5204C0();
+        ((T4208F0Upd*)obj)->Set_520500();
+    }
+    ((S41C800Table*)this)->Add_41C800(10, timeGetTime() - t);
+    unsigned long t3 = timeGetTime();
+    if (*(int*)((char*)this + 0x1ec))
+    {
+        if (*(int*)((char*)this + 0x420) == 0 && *(int*)((char*)this + 0x74) != 0)
+            (*(T4208F0Ptr**)((char*)this + 0x1e8))->M_48B300();
+        *(int*)((char*)this + 0x1ec) = 0;
+    }
+    unsigned long d = timeGetTime() - t3;
+    unsigned long t2 = timeGetTime();
+    TSink4208F0* res = ((S49F620Sink*)ADDR(0x66ea48))->Get_49F620();
+    if (res)
+    {
+        if (*(int*)((char*)this + 0x420))
+            res->Vt_08(2);
+        res->Vt_15();
+    }
+    else
+        ((C_cluster_41F470*)this)->M_41F540();
+    if (*(int*)ADDR(0x6645d0))
+    {
+        *(int*)ADDR(0x6645d0) = 0;
+        st = field_1D8;
+        if ((st == 4 || st == 5) && *(int*)((char*)this + 0x914))
+            slot_082();
+    }
+    ((S41C800Table*)this)->Add_41C800(2, timeGetTime() - t2);
+    t = timeGetTime();
+    if (*(int*)((char*)this + 0x74) && *(int*)((char*)this + 0x1f8) == 0)
+    {
+        (*(T4208F0Ptr**)((char*)this + 0x1e8))->M_48B000(1);
+        *(int*)((char*)this + 0x1ec) = 1;
+    }
+    unsigned long e = timeGetTime() - t;   // a temp, not one expression: keeps d in ebx
+    ((S41C800Table*)this)->Add_41C800(8, e + d);
+    t = timeGetTime();
+    ((S45EA60*)*(void**)((char*)this + 0x68))->M_45EF10(0);
+    ValidateRect(field_28, 0);
+    *(int*)((char*)this + 0x420) = 0;
+    ((S41C800Table*)this)->Add_41C800(3, timeGetTime() - t);
+    (*(int*)((char*)this + 0x530))++;
+    unsigned long now = timeGetTime();
+    if (now - *(unsigned long*)ADDR(0x6645cc) >= 1000)
+    {
+        slot_080();
+        *(unsigned long*)ADDR(0x6645cc) = now;
+        *(int*)ADDR(0x6645d0) = 1;
+    }
+    if (*(int*)ADDR(0x6645ac))
+    {
+        if (*(void**)((char*)this + 0x1e8))
+        {
+            (*(T4208F0Ptr**)((char*)this + 0x1e8))->M_48A670(*(int*)((char*)this + 0x6c));
+            if (*(int*)((char*)this + 0x1f4))
+            {
+                if (*(int*)((char*)this + 0x74) && *(int*)((char*)this + 0x1f8) == 0)
+                {
+                    (*(T4208F0Ptr**)((char*)this + 0x1e8))->M_48B4F0();
+                    (*(T4208F0Ptr**)((char*)this + 0x1e8))->M_48B000(1);
+                }
+                else
+                {
+                    SetCursor(*(void**)((char*)this + 0x1fc));
+                    SetClassLongA(field_28, -12, *(int*)((char*)this + 0x1fc));
+                }
+            }
+            InvalidateRect((void*)a1, 0, 0);
+        }
+        *(int*)ADDR(0x6645ac) = 0;
+    }
+    return 1;
+#else
+    (void)a1; (void)a2; (void)a3; (void)a4;
+    return 0;
+#endif
+}
+
+// ---- 0x420FA0 per-second timing roll-over --------------------------------
+// Thirty 0x20-byte timing slots live at +0x554 (slot 0 = whole frame, the
+// 0x41C800 accumulator adds into .cur). Every unfrozen slot moves cur->last,
+// cur2->last2 and restamps; the frame slot's last becomes the wall time since
+// its stamp (or the summed slots). Slot 4 = frame minus summed, slot 9 =
+// slot 2 minus slots 6+7; +0x548/+0x550/+0x54C become per-second rates of the
+// +0x530/+0x538/+0x534 counters, slot 81 is dispatched, and with the 0x66457C
+// timing log open on game state 4 one line of per-frame averages is written.
+// Then the counters move to +0x53C..+0x544 and reset.
+#ifndef MATCHED_NATIVE
+struct TStat420FA0 {
+    unsigned long cur;            // +0x00
+    unsigned long last;           // +0x04
+    unsigned long stamp;          // +0x08
+    int sum;                      // +0x0C, counts toward the summed total
+    int frozen;                   // +0x10
+    int pad14;                    // +0x14
+    unsigned long cur2;           // +0x18
+    unsigned long last2;          // +0x1C
+};
+struct TVal420FA0 { char pad[8]; int v; };
+struct TPlayer420FA0 { char pad[0x78]; TVal420FA0* a; TVal420FA0* b; };
+struct TWorld420FA0 { char pad[0x10]; int f10; char pad14[0x48 - 0x14]; short count; char pad4a[2]; TPlayer420FA0** list; };
+struct TApp420FA0 {
+    char pad_00[0x41c];
+    TWorld420FA0* world;          // +0x41C
+    char pad_420[0x530 - 0x420];
+    unsigned long n530;           // +0x530 frame counter
+    unsigned long n534;           // +0x534
+    unsigned long n538;           // +0x538
+    unsigned long prev53c;        // +0x53C
+    unsigned long prev540;        // +0x540
+    unsigned long prev544;        // +0x544
+    unsigned long rate548;        // +0x548
+    unsigned long rate54c;        // +0x54C
+    unsigned long rate550;        // +0x550
+    TStat420FA0 st[30];           // +0x554
+};
+extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // 0x5FD58E
+extern int __cdecl sub_5FD481_fflush(void* f);                       // 0x5FD481
+
+#endif
+MATCH_FUNC(0x420FA0)
+void C_vt61DF78::M_420FA0()
+{
+#ifndef MATCHED_NATIVE
+    TApp420FA0* app = (TApp420FA0*)this;
+    unsigned long total = 0;
+    int i;
+    for (i = 0; i < 30; i++)
+    {
+        if (app->st[i].frozen == 0)
+        {
+            app->st[i].last = app->st[i].cur;
+            app->st[i].last2 = app->st[i].cur2;
+            app->st[i].cur = 0;
+            app->st[i].cur2 = 0;
+            app->st[i].stamp = timeGetTime();
+            if (app->st[i].sum)
+                total += app->st[i].last;
+        }
+    }
+    if (app->st[0].stamp > 0)
+        app->st[0].last = timeGetTime() - app->st[0].stamp;
+    else
+        app->st[0].last = total;
+    app->st[0].stamp = timeGetTime();
+    unsigned long frame = app->st[0].last;
+    if (frame > total)
+        app->st[4].last = frame - total;
+    else
+        app->st[4].last = 0;
+    if (app->st[2].last > app->st[6].last + app->st[7].last)
+        app->st[9].last = app->st[2].last - app->st[6].last - app->st[7].last;
+    else
+        app->st[9].last = 0;
+    unsigned long q;
+    unsigned long n;
+    if (frame != 0 && (n = app->n530) != 0 && (q = frame / n) != 0)
+        app->rate548 = 1000 / q;
+    else
+        app->rate548 = 1000;
+    if (frame != 0 && (n = app->n538) != 0 && (q = frame / n) != 0)
+        app->rate550 = 1000 / q;
+    else
+        app->rate550 = 0;
+    if (frame != 0 && (n = app->n534) != 0 && (q = frame / n) != 0)
+        app->rate54c = 1000 / q;
+    else
+        app->rate54c = 0;
+    slot_081();
+    if (*(int*)ADDR(0x66457c) && field_1D8 == 4)
+    {
+        TWorld420FA0* w = app->world;
+        int sumA = 0;
+        int sumB = 0;
+        for (i = 1; i < w->count; i++)
+        {
+            sumA += w->list[i]->a->v;
+            sumB += w->list[i]->b->v;
+        }
+        // The averages divide by the re-read +0x534 field: a cached local
+        // lets VC6 merge the seven zero tests into one.
+        unsigned long a, b, cc, dd, ee, ff, gg;
+        if (app->n534 == 0) a = 0; else a = app->st[4].last / app->n534;
+        if (app->n534 == 0) b = 0; else b = app->st[13].last / app->n534;
+        if (app->n534 == 0) cc = 0; else cc = (app->st[12].last + app->st[10].last) / app->n534;
+        if (app->n534 == 0) dd = 0; else dd = app->st[1].last / app->n534;
+        if (app->n534 == 0) ee = 0; else ee = app->st[3].last / app->n534;
+        if (app->n534 == 0) ff = 0; else ff = app->st[7].last / app->n534;
+        if (app->n534 == 0) gg = 0; else gg = app->st[6].last / app->n534;
+        sub_5FD58E_fprintf(*(void**)ADDR(0x664580), (const char*)ADDR(0x64d91c),
+            app->world->f10,
+            *(int*)ADDR(0x664588), *(int*)ADDR(0x66458c), *(int*)ADDR(0x664590), *(int*)ADDR(0x664594),
+            app->world->list[0]->a->v, app->world->list[0]->b->v,
+            sumA, sumB, app->n534, app->n538, app->rate54c, app->rate550,
+            gg, app->st[6].last2, ff, app->st[7].last2, ee, app->st[3].last2,
+            dd, app->st[1].last2, cc, app->st[12].last2 + app->st[10].last2,
+            b, app->st[13].last2, a, app->st[4].last2,
+            0, -1, -1);
+        sub_5FD481_fflush(*(void**)ADDR(0x664580));
+    }
+    app->prev53c = app->n530;
+    app->prev540 = app->n534;
+    app->prev544 = app->n538;
+    app->n530 = 0;
+    app->n534 = 0;
+    app->n538 = 0;
+#else
+#endif
+}
+
 // ---- 0x41FAC0 window/message handler -------------------------------------
 // The original receives the owning C_vt62C1E0 object as its first stack
 // argument (0x5BB240 pushes the object together with hwnd/msg/wp/lp), so it is
@@ -3023,16 +3576,31 @@ class S49F620 { public: int Get_49F620(); };       // 0x66EA48 accessor owner
 class C_cluster_498F00 { public: int M_4998B0(int a1, int a2, int a3, int a4); };
 class S41F8B0 { public: void M_41F8B0(); };
 
+#ifdef MATCHED_NATIVE
 extern "C" int __stdcall DefWindowProcA(void* hwnd, unsigned msg, int wp, int lp);
 extern "C" int __stdcall IsIconic(void* hwnd);
 extern "C" int __stdcall IsWindow(void* hwnd);
 extern "C" void* __stdcall GetFocus();
 extern "C" void* __stdcall GetParent(void* hwnd);
 extern "C" int __stdcall GetKeyState(int vk);
-extern "C" void* __stdcall SetCursor(void* cursor);
-extern "C" int __stdcall SetClassLongA(void* hwnd, int index, int value);
-extern "C" int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
+#else
+// The VC6 body calls these through the IAT (and caches the
+// GetWindowThreadProcessId slot in ebp), so they need dllimport.
+extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hwnd, unsigned msg, int wp, int lp);
+extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
+extern "C" __declspec(dllimport) int __stdcall IsWindow(void* hwnd);
+extern "C" __declspec(dllimport) void* __stdcall GetFocus();
+extern "C" __declspec(dllimport) void* __stdcall GetParent(void* hwnd);
+extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
+#endif
+extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
+extern "C" __declspec(dllimport) int __stdcall SetClassLongA(void* hwnd, int index, int value);
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
+#ifdef MATCHED_NATIVE
 extern "C" int __stdcall GetWindowThreadProcessId(void* hwnd, int* pid);
+#else
+extern "C" __declspec(dllimport) int __stdcall GetWindowThreadProcessId(void* hwnd, int* pid);
+#endif
 extern "C" void __stdcall sub_45E930(void* obj);
 extern "C" void __stdcall sub_45E8F0(void);
 extern "C" void __stdcall sub_45F6F0(int a1, int a2, int a3);
@@ -3191,11 +3759,243 @@ static int WinTime() { return cv_61c3c8 != 0 ? (int)cv_61c3c8() : 0; }
 // activate (+0xF0 with the +0xB8/+0xBC helpers and 0x6645A8 cursor latch),
 // focus (+0xEC), close (+0x108), destroy (+0x10C), size (+0xFC), set/window
 // position (+0xE0..+0x104), and the 0x664508/0x6645C0/0x6645A8/0x66454C/
-// 0x664550/0x6645AC globals. Unhandled routes return DefWindowProcA. WIP: the
-// original keeps a 4-byte SEH frame and partitions the switch into nested
-// ranges; this reconstruction preserves the branch outcomes but does not
-// reproduce the 0x748-byte stack/EH layout.
-WIP_FUNC(0x41FAC0)
+// 0x664550/0x6645AC globals. Unhandled routes return DefWindowProcA.
+// VC6 path: byte-exact. The EH frame comes from the WM_KEYUP (PrintScreen /
+// Ctrl+F12) `new` of the 0x20-byte 0x520720 object. Order-sensitive details:
+// the GetWindowThreadProcessId pair must be one comparison with the lParam
+// call on the left (that is what caches the IAT slot in ebp and spills hwnd),
+// and the shared single epilogue only appears when compiled in this full TU
+// (a one-function scratch TU clones the EH epilogue into every return).
+// MATCHED_NATIVE keeps the earlier host body below.
+#ifndef MATCHED_NATIVE
+class T461CE0 { public: void M_461CE0(int a1, int a2); };
+class TDraw41FA {
+public:
+    void M_45E930();
+    void M_45EA60();
+    void M_45E8F0();
+    void M_45F6F0(int a1, int a2, char* a3);
+};
+class TKeyDlg41FA {
+public:
+    TKeyDlg41FA(void* owner, char* text, int id);   // 0x520720
+    ~TKeyDlg41FA();                                 // 0x520740
+    int M_5207B0(int a1, int a2, int a3);
+    void M_520A80(int a1);
+    int pad[8];
+};
+class T48A610w { public: void M_48A610(); };
+
+#endif
+MATCH_FUNC(0x41FAC0)
+#ifndef MATCHED_NATIVE
+int __stdcall sub_41FAC0(C_vt62C1E0* a1, int hwnd, int msg, int wp, int lp)
+{
+    char* o = (char*)a1;
+    int v17;
+    if (*(void**)(o + 0x80) != 0)
+        ((C_pnl_btn*)*(void**)(o + 0x80))->M_5C6880(hwnd, msg, wp, lp);
+    if (*(void**)(o + 0x84) != 0)
+        ((C_cluster_498F00*)*(void**)(o + 0x84))->M_4998B0(hwnd, msg, wp, lp);
+    v17 = 0;
+    if (((S49F620*)ADDR(0x66ea48))->Get_49F620() != 0)
+    {
+        v17 = ((TMsgSink41*)((S49F620*)ADDR(0x66ea48))->Get_49F620())->Vt_18(hwnd, msg, wp, lp);
+        if (v17 != 0 && msg != 0x200 && msg != 0x113)
+            return v17;
+    }
+    switch ((unsigned)msg)
+    {
+    case 0xf:
+        {
+            void* focus = GetFocus();
+            if (focus == (void*)hwnd || (focus != 0 && GetParent(focus) == (void*)hwnd))
+            {
+                if (!((TWinProcObj*)o)->Vt_59(hwnd, msg, wp, lp))
+                    return v17;
+            }
+        }
+        break;
+    case 6:
+        if (*(int*)(o + 0x2c) != 0)
+        {
+            int lo = wp & 0xffff;
+            int hi = (unsigned)wp >> 16;
+            if (lo == 0 && IsWindow((void*)lp))
+            {
+                if (GetWindowThreadProcessId((void*)lp, 0) == GetWindowThreadProcessId(*(void**)(o + 0x28), 0))
+                    *(int*)ADDR(0x6645c0) = lp;
+            }
+            if (hwnd == *(int*)(o + 0x28) && lo != 0 && hi != 0 && *(int*)ADDR(0x6645c0) != 0)
+                *(int*)ADDR(0x6645c0) = 0;
+        }
+        break;
+    case 5:
+        {
+            char* d = *(char**)(o + 0x68);
+            if (d != 0 && *(int*)(d + 0x50) != 0)
+                break;
+            if (!((TWinProcObj*)o)->Vt_63(hwnd, msg, wp, lp))
+                return v17;
+        }
+        break;
+    case 0x10:
+        if (!((TWinProcObj*)o)->Vt_66(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 2:
+        if (!((TWinProcObj*)o)->Vt_67(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x13:
+        if (*(int*)(o + 0x2c) != 0)
+            ((C_vt621F64*)ADDR(0x66ea48))->M_49FED0();
+        break;
+    case 0x100:
+    case 0x104:
+        if (!((TWinProcObj*)o)->Vt_55(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x101:
+        if (wp == 0x2c || (wp == 0x7b && GetKeyState(0x11) < 0))
+        {
+            if (*(int*)(o + 0x2c) != 0 && *(int*)(o + 0x30) != 0
+                && *(char**)(o + 0x68) != 0 && *(int*)(*(char**)(o + 0x68) + 0xc) != 0)
+            {
+                TKeyDlg41FA* dlg = 0;
+                if (*(void**)(o + 0x80) != 0)
+                {
+                    dlg = new TKeyDlg41FA(*(void**)(o + 0x80), (char*)ADDR(0x64d900), 0xc4b7);
+                    if (dlg != 0)
+                    {
+                        dlg->M_5207B0(0, -1, 0);
+                        dlg->M_520A80(1);
+                    }
+                }
+                (*(T461CE0**)(*(char**)(o + 0x68) + 0xc))->M_461CE0(
+                    (int)ADDR(0x64d8f0), (int)ADDR(0x64d4ec));
+                if (dlg != 0)
+                    delete dlg;
+            }
+        }
+        break;
+    case 0x105:
+        if (wp == 0x12 && ((S49F620*)ADDR(0x66ea48))->Get_49F620() != 0)
+            ((TMsgSink41*)((S49F620*)ADDR(0x66ea48))->Get_49F620())->Vt_59();
+        break;
+    case 0x1c:
+        if (*(int*)(o + 0x2c) != 0)
+        {
+            if (wp == 1)
+            {
+                if (*(int*)ADDR(0x6645a8) != 0)
+                {
+                    SetCursor(0);
+                    SetClassLongA(*(void**)(o + 0x28), -12, 0);
+                    if (*(int*)(o + 0x1d8) != 1)
+                        ((TWinProcObj*)o)->Vt_47();
+                    *(int*)ADDR(0x6645a8) = 0;
+                    if (*(TDraw41FA**)(o + 0x68) != 0)
+                    {
+                        (*(TDraw41FA**)(o + 0x68))->M_45E930();
+                        (*(TDraw41FA**)(o + 0x68))->M_45EA60();
+                        ((S422420*)o)->Mark_422420();
+                    }
+                    ((S49FF20*)ADDR(0x66ea48))->M_49FF20();
+                    if (*(int*)(o + 0x1d8) != 1)
+                    {
+                        if (*(TDraw41FA**)(o + 0x68) != 0)
+                        {
+                            (*(TDraw41FA**)(o + 0x68))->M_45E8F0();
+                            (*(TDraw41FA**)(o + 0x68))->M_45F6F0(0, 0x100, *(char**)(o + 0x68) + 0xb8);
+                        }
+                        ((S422420*)o)->Mark_422420();
+                        InvalidateRect(*(void**)(o + 0x28), 0, 1);
+                        *(int*)ADDR(0x66454c) = 10;
+                        *(int*)ADDR(0x664550) = timeGetTime();
+                        *(int*)ADDR(0x6645ac) = 1;
+                    }
+                }
+            }
+            else if (*(int*)ADDR(0x6645a8) == 0)
+            {
+                SetClassLongA(*(void**)(o + 0x28), -12, 0);
+                if (*(int*)(o + 0x1d8) != 1)
+                    ((TWinProcObj*)o)->Vt_46();
+                *(int*)ADDR(0x6645a8) = 1;
+                if (*(int*)(o + 0x1d8) != 1 && *(void**)(o + 0x1e8) != 0)
+                    (*(T48A610w**)(o + 0x1e8))->M_48A610();
+            }
+        }
+        if (!((TWinProcObj*)o)->Vt_60(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x111:
+        if (!((TWinProcObj*)o)->Vt_57(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x113:
+        ((TWinProcObj*)o)->Vt_52();
+        break;
+    case 0x200:
+        if (!((TWinProcObj*)o)->Vt_53(hwnd, msg, wp, lp))
+            return v17;
+        if (*(int*)ADDR(0x664508) != 0)
+        {
+            if (*(void**)(o + 0x1f8) == 0)
+            {
+                SetCursor(0);
+                SetClassLongA(*(void**)(o + 0x28), -12, 0);
+                ((S41F8B0*)o)->M_41F8B0();
+            }
+            else
+                SetCursor(*(void**)(o + 0x1fc));
+            *(int*)ADDR(0x664508) = 0;
+        }
+        break;
+    case 0x20a:
+        if (!((TWinProcObj*)o)->Vt_54(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x112:
+        if (wp == 0xf100 && *(int*)(*(char**)(o + 0x24) + 0x894) != 0)
+        {
+            if (!IsIconic(*(void**)(o + 0x28)))
+                return 0;
+        }
+        break;
+    case 0x116:
+        if (!((TWinProcObj*)o)->Vt_61(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x212:
+        if (!((TWinProcObj*)o)->Vt_62(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x30f:
+        if (!((TWinProcObj*)o)->Vt_65(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x218:
+        if (wp == 0)
+            return 0x424d5144;
+        break;
+    case 0x311:
+        if (!((TWinProcObj*)o)->Vt_64(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x400:
+        if (!((TWinProcObj*)o)->Vt_56(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    case 0x3b9:
+        if (!((TWinProcObj*)o)->Vt_58(hwnd, msg, wp, lp))
+            return v17;
+        break;
+    }
+    return DefWindowProcA((void*)hwnd, msg, wp, lp);
+}
+#else
 int __stdcall sub_41FAC0(C_vt62C1E0* a1, int a2, int a3, int a4, int a5)
 {
     char* o = (char*)a1;
@@ -3416,3 +4216,4 @@ int __stdcall sub_41FAC0(C_vt62C1E0* a1, int a2, int a3, int a4, int a5)
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
     }
 }
+#endif

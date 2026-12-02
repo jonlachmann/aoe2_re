@@ -157,6 +157,9 @@ public:
                  int a14, int a15);
     int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void M_4B8A80();
+    int M_4B81C0();
     void M_4B83D0();
     int M_4AF510(__int16 a2, char* Source);
+    int M_4AF720(__int16 a1, int stringId);
+    int Hook_4A2140(int id, char* buf, int len);   // string-table lookup
 };

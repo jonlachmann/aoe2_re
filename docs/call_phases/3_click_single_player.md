@@ -1,34 +1,23 @@
 # 3_click_single_player
 
-285 functions called (60 first seen in this phase): 164 matched, 21 left to match (8 of them WIP), 100 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+285 functions called (60 first seen in this phase): 175 matched, 10 left to match (9 of them WIP), 100 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (21)
+## Left to match (10)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
-| 16 | `sub_51EC30` | 5 |  | 3_click_single_player |  |
-| 17 | `sub_51ECE0` | 5 |  | 3_click_single_player |  |
-| 20 | `sub_4222C0` | 1 |  | 3_click_single_player |  |
 | 24 | `sub_5207B0` | 2 | WIP | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
-| 33 | `sub_4BAF10` | 1 |  | 3_click_single_player |  |
-| 37 | `sub_4BAE80` | 1 |  | 3_click_single_player |  |
-| 38 | `sub_4BAFB0` | 1 |  | 3_click_single_player |  |
+| 38 | `sub_4BAFB0` | 1 | WIP | 3_click_single_player | C_pnl_inp::M_4BAFB0 |
 | 46 | `sub_4BD5F0` | 3 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BD5F0 |
 | 48 | `sub_4BA810` | 1 | WIP | 1_boot_to_menu | C_pnl_inp::Hook_4BA810 |
-| 56 | `sub_4BA6E0` | 2 |  | 1_boot_to_menu |  |
-| 68 | `sub_4205E0` | 1 |  | 3_click_single_player |  |
-| 69 | `sub_41F780` | 1 |  | 3_click_single_player |  |
+| 56 | `sub_4BA6E0` | 2 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BA6E0 |
 | 109 | `sub_460740` | 160 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
-| 114 | `sub_522D90` | 54894 | WIP | 1_boot_to_menu | C_cluster_522D20::M_522D90 |
 | 172 | `sub_4AFAC0` | 9 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
 | 183 | `sub_5A6030` | 19 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 | 198 | `sub_4BC750` | 24 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BC750 |
-| 222 | `sub_4B4520` | 1 |  | 3_click_single_player |  |
-| 228 | `sub_4EE340` | 3 |  | 3_click_single_player |  |
 | 232 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
-| 260 | `sub_4EF220` | 1 |  | 3_click_single_player |  |
 
-## Matched (164)
+## Matched (175)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -48,16 +37,21 @@
 | 13 | `sub_4A6570` | 1 | MATCH | 3_click_single_player | C_vt622060::M_4A6570 |
 | 14 | `sub_5A5EF0` | 20 | MATCH | 3_click_single_player | C_tpnl_btn::M_5A5EF0 |
 | 15 | `sub_4A1D10` | 50 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::Contains_4A1D10 |
+| 16 | `sub_51EC30` | 5 | MATCH | 3_click_single_player | T4B83D0Obj214::Hit_51EC30 |
+| 17 | `sub_51ECE0` | 5 | MATCH | 3_click_single_player | ShapeHit_51ECE0 |
 | 18 | `sub_5A6870` | 20 | MATCH | 3_click_single_player | C_tpnl_btn::SetFrame_5A6870 |
 | 19 | `sub_4A08C0` | 307 | MATCH | 1_boot_to_menu | C_pnl_edit::Hook_4A08C0 |
+| 20 | `sub_4222C0` | 1 | MATCH | 3_click_single_player | C_vt61DF78::M_4222C0 |
 | 21 | `sub_520C10` | 1 | MATCH | 3_click_single_player | C_cluster_520720::SetPan_520C10 |
 | 22 | `sub_520BE0` | 1 | MATCH | 3_click_single_player | C_cluster_520720::SetVolume_520BE0 |
 | 23 | `sub_520A80` | 2 | MATCH | 3_click_single_player | C_cluster_520720::Play_520A80 |
 | 25 | `sub_4BE490` | 2 | MATCH | 1_boot_to_menu | sub_4BE490 |
 | 26 | `sub_4BE3B0` | 2 | MATCH | 1_boot_to_menu | sub_4BE3B0 |
 | 30 | `sub_5F90B0` | 9 | MATCH | 1_boot_to_menu | sub_5F90B0 |
+| 33 | `sub_4BAF10` | 1 | MATCH | 3_click_single_player | C_pnl_inp::M_4BAF10 |
 | 35 | `sub_4A2140` | 9 | MATCH | 1_boot_to_menu | sub_4A2140 |
 | 36 | `sub_473AE0` | 9 | MATCH | 1_boot_to_menu | sub_473AE0 |
+| 37 | `sub_4BAE80` | 1 | MATCH | 3_click_single_player | C_pnl_inp::M_4BAE80 |
 | 39 | `sub_41F840` | 1 | MATCH | 3_click_single_player | S41F840Lookup::Entry_41F840 |
 | 40 | `sub_5F8F60` | 1 | MATCH | 1_boot_to_menu | sub_5F8F60 |
 | 44 | `sub_5FF5E6` | 479 | MATCH | 1_boot_to_menu | Skip_5FF5E6 |
@@ -73,6 +67,8 @@
 | 65 | `sub_4A07A0` | 2170841 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A07A0 |
 | 66 | `sub_4A1830` | 104 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::MouseMove_4A1830 |
 | 67 | `sub_407C10` | 2 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::M_407C10 |
+| 68 | `sub_4205E0` | 1 | MATCH | 3_click_single_player | C_vt61DF78::slot53_4205E0 |
+| 69 | `sub_41F780` | 1 | MATCH | 3_click_single_player | C_vt61DF78::M_41F780 |
 | 70 | `sub_41BC30` | 1 | MATCH | 3_click_single_player | C_vt61DF78::M_41BC30 |
 | 71 | `sub_5BB2D0` | 2170745 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BB2D0 |
 | 72 | `sub_420450` | 2170745 | MATCH | 1_boot_to_menu | C_vt61DF78::M_420450 |
@@ -116,6 +112,7 @@
 | 111 | `sub_522E90` | 160 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_522E90 |
 | 112 | `sub_522FF0` | 160 | MATCH | 1_boot_to_menu | TClipSpan::SetRect_522FF0 |
 | 113 | `sub_5230F0` | 54894 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_5230F0 |
+| 114 | `sub_522D90` | 54894 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522D90 |
 | 115 | `sub_45FD90` | 58 | MATCH | 1_boot_to_menu | TDrawArea::Lock_45FD90 |
 | 116 | `sub_460620` | 58 | MATCH | 1_boot_to_menu | TDrawArea::UpdatePitch_460620 |
 | 117 | `sub_51EB90` | 30 | MATCH | 1_boot_to_menu | S51EB90::M_51EB90 |
@@ -149,11 +146,13 @@
 | 219 | `sub_4A6290` | 1 | MATCH | 3_click_single_player | C_vt622060::M_4A6290 |
 | 220 | `sub_4A16C0` | 49 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::MouseDown_4A16C0 |
 | 221 | `sub_4B0390` | 32 | MATCH | 3_click_single_player | C_pnl_btn::M_4B0390 |
+| 222 | `sub_4B4520` | 1 | MATCH | 3_click_single_player | C_pnl_edit::slot28_4B4520 |
 | 223 | `sub_5A5E50` | 9 | MATCH | 3_click_single_player | C_tpnl_btn::M_5A5E50 |
 | 224 | `sub_4B0430` | 1 | MATCH | 3_click_single_player | C_pnl_btn::M_4B0430 |
 | 225 | `sub_520C40` | 1 | MATCH | 3_click_single_player | C_cluster_520720::IsPlaying_520C40 |
 | 226 | `sub_4A1C70` | 1 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::CaptureMouse_4A1C70 |
 | 227 | `sub_5BE8D0` | 2 | MATCH | 1_boot_to_menu | S5BE940::SetIndex_5BE8D0 |
+| 228 | `sub_4EE340` | 3 | MATCH | 3_click_single_player | C_vt6251E4_4EE340::Action_4EE340 |
 | 229 | `sub_4A6360` | 2 | MATCH | 3_click_single_player | C_vt622060::M_4A6360 |
 | 230 | `sub_4A2060` | 6 | MATCH | 1_boot_to_menu | S4A2060::Get_4A2060 |
 | 231 | `sub_4A1BE0` | 2 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::Forward_4A1BE0 |
@@ -182,6 +181,7 @@
 | 257 | `sub_5A67D0` | 10 | MATCH | 3_click_single_player | S5A67D0::Switch_5A67D0 |
 | 258 | `sub_4A64F0` | 1 | MATCH | 1_boot_to_menu | S4ASetImmBulk::Set_4A64F0 |
 | 259 | `sub_4A6520` | 16 | MATCH | 1_boot_to_menu | Sc4A6520::M_4A6520 |
+| 260 | `sub_4EF220` | 1 | MATCH | 3_click_single_player | C_vt6251E4_4EF220::Setup_4EF220 |
 | 261 | `sub_421AF0` | 1 | MATCH | 1_boot_to_menu | S421AD0::M_421AF0 |
 | 262 | `sub_5B4530` | 1 | MATCH | 3_click_single_player | C_cluster_5B4530::SetInt_5B4530 |
 | 263 | `sub_4BADD0` | 1 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BADD0 |

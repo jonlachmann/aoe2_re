@@ -4,9 +4,11 @@
 
 #include "Function.hpp"
 
+struct TDSoundBuf;
+
 class C_cluster_520720 {
 public:
-    int field_0;                  // +0x00
+    C_cluster_520720* field_0;    // +0x00 shared sound to forward to
     unsigned char field_4;        // +0x04
     unsigned char field_5;        // +0x05
     char pad_06[0x08 - 0x06];
@@ -17,8 +19,14 @@ public:
     int field_14;                 // +0x14
     unsigned char field_18;       // +0x18
     char pad_19[0x1C - 0x19];
-    int field_1C;                 // +0x1C
+    TDSoundBuf* field_1C;         // +0x1C IDirectSoundBuffer
 
     void Init_520750();
+    int Load_5207B0(int a1, int a2, int a3);
+    void Release_520A40();
+    int Play_520A80(char a1);
+    void SetVolume_520BE0(int vol);
+    void SetPan_520C10(int pan);
+    int IsPlaying_520C40();
     C_cluster_520720* M_520720(int a1, int a2, int a3);
 };

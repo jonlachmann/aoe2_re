@@ -1,4 +1,5 @@
 #include "C_cluster_522E90.hpp"
+#include "C_cluster_522D20.hpp"
 
 #pragma intrinsic(memset)
 
@@ -22,4 +23,205 @@ void C_cluster_522E90::M_523060()
     memset(field_44, 0, field_50 * 4);
     memset(field_48, 0, field_50 * 4);
     memset(field_4C, 0, field_50 * 4);
+}
+
+// Pool free-list push (matched in free_sim.cpp as S522E10::Add_522E10).
+class S522E10Node {
+public:
+    S522E10Node* next_0;
+    S522E10Node* prev_4;
+};
+class S522E10 {
+public:
+    char pad_00[0x10];
+    S522E10Node* head_10;
+    char pad_14[0xc];
+    int count_20;
+    void Add_522E10(S522E10Node* node);
+};
+
+// 0x5230F0 — add the column run [x0,x1] to row y's sorted span list. Rows
+// outside +0x60..+0x64 and runs outside +0x58..+0x5C are dropped; the run is
+// ordered and clamped. An empty row gets one span from the 0x522D90 pool.
+// Otherwise: a run at/before the row min either becomes a new head (gap
+// before it), swallows the whole row (frees the rest through 0x522E30), or
+// extends the head forward, merging and freeing spans it reaches; a run at/
+// after the row max mirrors that at the tail; an interior run is inserted
+// before the first span it cannot touch or extends that span, merging the
+// following spans. +0x44/+0x48 track the row min/max, +0x4C the span count.
+// The middle case walks with its own cursor (cur/s/tail reuse sets the
+// register assignment); store orders follow the original.
+MATCH_FUNC(0x5230F0)
+void C_cluster_522E90::M_5230F0(int x0, int x1, int y)
+{
+    if (y < field_60 || y > field_64)
+        return;
+    if (x0 > x1)
+    {
+        int t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (x1 < field_58 || x0 > field_5c)
+        return;
+    if (x0 < field_58)
+        x0 = field_58;
+    if (x1 > field_5c)
+        x1 = field_5c;
+
+    if (field_3C[y] == 0)
+    {
+        T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+        n->prev_4 = 0;
+        n->next_0 = 0;
+        n->x0_8 = x0;
+        n->x1_c = x1;
+        field_3C[y] = n;
+        field_40[y] = n;
+        field_44[y] = x0;
+        field_48[y] = x1;
+        field_4C[y]++;
+        return;
+    }
+    T5230F0Span* head = field_3C[y];
+    T5230F0Span* tail = field_40[y];
+    T5230F0Span* s;
+    if (x0 <= field_44[y])
+    {
+        if (x1 < field_44[y] - 1)
+        {
+            T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+            n->prev_4 = 0;
+            n->next_0 = head;
+            head->prev_4 = n;
+            n->x0_8 = x0;
+            n->x1_c = x1;
+            field_44[y] = x0;
+            field_3C[y] = n;
+            field_4C[y]++;
+            return;
+        }
+        if (x1 >= field_48[y])
+        {
+            field_4C[y] -= M_522E30(head->next_0, 0);
+            head->prev_4 = 0;
+            head->next_0 = 0;
+            head->x0_8 = x0;
+            head->x1_c = x1;
+            field_40[y] = head;
+            field_48[y] = x1;
+            field_44[y] = x0;
+            return;
+        }
+        s = head;
+        field_44[y] = x0;
+        while (x1 + 1 >= head->x0_8)
+        {
+            if (x1 <= head->x1_c)
+            {
+                s->x0_8 = x0;
+                return;
+            }
+            head = head->next_0;
+            if (x1 + 1 < head->x0_8)
+            {
+                s->x0_8 = x0;
+                s->x1_c = x1;
+                return;
+            }
+            field_3C[y] = head;
+            head->prev_4 = 0;
+            ((S522E10*)this)->Add_522E10((S522E10Node*)s);
+            field_4C[y]--;
+            s = head;
+        }
+        return;
+    }
+    if (x1 >= field_48[y])
+    {
+        if (x0 > field_48[y] + 1)
+        {
+            T5230F0Span* n = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+            n->prev_4 = tail;
+            n->next_0 = 0;
+            tail->next_0 = n;
+            n->x0_8 = x0;
+            n->x1_c = x1;
+            field_48[y] = x1;
+            field_40[y] = n;
+            field_4C[y]++;
+            return;
+        }
+        s = tail;
+        field_48[y] = x1;
+        while (x0 - 1 <= tail->x1_c)
+        {
+            if (x0 >= tail->x0_8)
+            {
+                s->x1_c = x1;
+                return;
+            }
+            tail = tail->prev_4;
+            if (x0 - 1 > tail->x1_c)
+            {
+                s->x0_8 = x0;
+                s->x1_c = x1;
+                return;
+            }
+            field_40[y] = tail;
+            tail->next_0 = 0;
+            ((S522E10*)this)->Add_522E10((S522E10Node*)s);
+            field_4C[y]--;
+            s = tail;
+        }
+        return;
+    }
+    T5230F0Span* cur = head;
+    while (cur->x1_c < x0 - 1)
+        cur = cur->next_0;
+    if (cur->x0_8 > x1 + 1)
+    {
+        s = (T5230F0Span*)((C_cluster_522D20*)this)->M_522D90();
+        s->prev_4 = cur->prev_4;
+        s->next_0 = cur;
+        cur->prev_4 = s;
+        s->prev_4->next_0 = s;
+        s->x0_8 = x0;
+        s->x1_c = x1;
+        field_4C[y]++;
+        return;
+    }
+    if (x0 < cur->x0_8)
+        cur->x0_8 = x0;
+    if (cur->x1_c >= x1)
+        return;
+    tail = cur->next_0;
+    while (tail)
+    {
+        if (x1 + 1 < tail->x0_8)
+        {
+            cur->x1_c = x1;
+            return;
+        }
+        if (x1 <= tail->x1_c)
+        {
+            cur->x1_c = tail->x1_c;
+            cur->next_0 = tail->next_0;
+            ((S522E10*)this)->Add_522E10((S522E10Node*)tail);
+            field_4C[y]--;
+            if (cur->next_0)
+                cur->next_0->prev_4 = cur;
+            else
+                field_40[y] = cur;
+            return;
+        }
+        if (tail->prev_4)
+            tail->prev_4->next_0 = tail->next_0;
+        if (tail->next_0)
+            tail->next_0->prev_4 = tail->prev_4;
+        s = tail;
+        tail = tail->next_0;
+        ((S522E10*)this)->Add_522E10((S522E10Node*)s);
+        field_4C[y]--;
+    }
 }

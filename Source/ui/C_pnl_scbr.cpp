@@ -2,6 +2,62 @@
 
 extern int (__cdecl *g_61C3C8)();
 
+// 0x4B8730 — scrollbar constructor: run the base 0x4A0270 init, clear the
+// +0xF8..+0x15C state (intervals +0x160 = 100, +0x164 = 250 ms), set mode
+// +0x1BC = 1, install vtable 0x622E60 with panel kind 5 at +0xF2, and empty the
+// five rectangles at +0x168..+0x1A8 through SetRect.
+extern "C" __declspec(dllimport) int __stdcall SetRect(void* rc, int l, int t, int r, int b);
+MATCH_FUNC(0x4B8730)
+C_pnl_scbr* C_pnl_scbr::Init_4B8730()
+{
+    this->Hook_4A0270();
+    field_f8 = 0;
+    field_fc = 0;
+    field_100 = 0;
+    field_104 = 0;
+    field_108 = 0;
+    field_10c = 0;
+    field_110 = 0;
+    field_114 = 0;
+    field_118 = 0;
+    field_11c = 0;
+    field_120 = 0;
+    field_124 = 0;
+    field_128 = 0;
+    field_12c = 0;
+    field_130 = 0;
+    field_134 = 0;
+    field_138 = 0;
+    field_13c = 0;
+    field_140 = 0;
+    field_144 = 0;
+    field_148 = 0;
+    field_14c = 0;
+    field_150 = 0;
+    field_154 = 0;
+    field_158 = 0;
+    field_15c = 0;
+    field_160 = 100;
+    field_164 = 250;
+    field_1b8 = 0;
+    field_1bc = 1;
+    field_1c0 = 0;
+    field_1c1 = 0;
+    field_1c2 = 0;
+    field_1c3 = 0;
+    field_1c4 = 0;
+    field_1c5 = 0;
+    *(int*)this = 0x622E60;
+    field_f2 = 5;
+    field_c4 = 0;
+    SetRect(obj_168, 0, 0, 0, 0);
+    SetRect(obj_178, 0, 0, 0, 0);
+    SetRect(obj_188, 0, 0, 0, 0);
+    SetRect(obj_198, 0, 0, 0, 0);
+    SetRect(obj_1a8, 0, 0, 0, 0);
+    return this;
+}
+
 // 0x4B8CC0 — slot +0x4C scrollbar tick dispatcher. Read the +0x158 mode:
 // mode 1 jumps to the one-shot handler at the end; any other mode but 2
 // returns 0. In mode 2, bail when +0x14C is clear, then compare the tick delta

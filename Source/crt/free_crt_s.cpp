@@ -189,7 +189,7 @@ void __cdecl sub_5FE2FA(void** a1, void** a2)
 // 0x6026DB — one-byte cursor: decrement +4, consume *+0 when available, else
 // refresh through 0x602730.
 extern int __cdecl sub_602730(int a1);
-WIP_FUNC(0x6026DB)
+LIBRARY_FUNC(0x6026DB)
 int __cdecl sub_6026DB(int a1)
 {
     int* p = (int*)a1;
@@ -294,7 +294,7 @@ public:
     void* M_5F9750();
 };
 
-WIP_FUNC(0x5F9750)
+LIBRARY_FUNC(0x5F9750)
 void* S5F9750::M_5F9750()
 {
     if (field_14 == 0)

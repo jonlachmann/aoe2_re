@@ -68,7 +68,31 @@ public:
     virtual void slot_059();
     virtual void slot_060();
 
-    char pad_04[0x148 - 0x04];
+    char pad_04[0xc4 - 0x04];
+    int field_c4;                // +0xC4
+    char pad_c8[0xf2 - 0xc8];
+    unsigned char field_f2;      // +0xF2 panel kind (5)
+    char pad_f3[0xf8 - 0xf3];
+    int field_f8;      // +0xF8
+    int field_fc;      // +0xFC
+    int field_100;     // +0x100
+    int field_104;     // +0x104
+    int field_108;     // +0x108
+    int field_10c;     // +0x10C
+    int field_110;     // +0x110
+    int field_114;     // +0x114
+    int field_118;     // +0x118
+    int field_11c;     // +0x11C
+    int field_120;     // +0x120
+    int field_124;     // +0x124
+    int field_128;     // +0x128
+    int field_12c;     // +0x12C
+    int field_130;     // +0x130
+    int field_134;     // +0x134
+    int field_138;     // +0x138
+    int field_13c;     // +0x13C
+    int field_140;     // +0x140
+    int field_144;     // +0x144
     unsigned char field_148;      // +0x148 switch state
     char pad_149[0x14c - 0x149];
     int field_14c;               // +0x14C active flag
@@ -79,10 +103,17 @@ public:
     int field_15c;               // +0x15C last tick
     int field_160;               // +0x160 first interval
     int field_164;               // +0x164 second interval
-    char pad_168[0x198 - 0x168];
+    char obj_168[0x10];          // +0x168 rectangle block
+    char obj_178[0x10];          // +0x178 rectangle block
+    char obj_188[0x10];          // +0x188 rectangle block
     char obj_198[0x10];          // +0x198 rectangle block
     char obj_1a8[0x10];          // +0x1A8 rectangle block
+    int field_1b8;               // +0x1B8 orientation mode
+    int field_1bc;               // +0x1BC
+    unsigned char field_1c0, field_1c1, field_1c2, field_1c3, field_1c4, field_1c5;  // +0x1C0..+0x1C5
 
+    void Hook_4A0270();                  // shared base init at 0x4A0270
+    C_pnl_scbr* Init_4B8730();
     void M_4B93B0(int a1, int a2);       // unresolved callee at 0x4B93B0
     int M_4A1D50(int a1, int a2, void* a3); // unresolved callee at 0x4A1D50
 };

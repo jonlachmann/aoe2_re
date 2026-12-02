@@ -217,6 +217,20 @@ void C_pnl_lst::M_4BBF20(int a1, short a2, int a3)
     slot_008(1);
 }
 
+// 0x4BBBD0 — store the +0x16C value, derive the +0x188 bevel flag, store the
+// +0x170 byte and ask the +0x20 slot to redraw.
+MATCH_FUNC(0x4BBBD0)
+void C_pnl_lst::M_4BBBD0(int a1, unsigned char a2)
+{
+    field_16c = a1;
+    if (a1)
+        field_188 = 1;
+    else
+        field_188 = 0;
+    field_170 = a2;
+    slot_008(1);
+}
+
 // 0x4BA190 — the sixteen-argument sibling of 0x4BA250: same 0x4A0460 seed and
 // field stores, then the +0xFC slot with (a16,0) instead of the +0xF4 slot,
 // zero arguments for 0x4BB9E0, and 0x4BBAE0(a10,-1).
@@ -305,13 +319,19 @@ extern void* __cdecl sub_5F8F60(unsigned int a1);
 
 // 0x4BBAE0 — rebuild the +0x15C entry object. Release the current pointer
 // (0x51EAE0 then 0x5F90B0) and zero +0x15C/+0x160/+0x162 when present. Then,
-// unless a2 is -1 with a non-empty string a1, allocate a 0x1C entry via
+// when a2 is not -1 or a1 is a non-empty string, allocate a 0x1C entry via
 // 0x5F8F60, construct it (0x51E7F0(a1,a2)), store it at +0x15C, and fill the
-// entry's index-0 rectangle through the matched 0x51EB90 accessor into four
-// locals; +0x160 becomes (c - a + 1) and +0x162 (d - b + 1).
+// entry's index-0 rectangle through the matched 0x51EB90 accessor into a
+// rect local; +0x160 becomes (l - t + 1) and +0x162 (r - b + 1), the
+// accessor writing (t, b, l, r). The four outputs are one 16-byte local
+// (struct/array): four separate ints shrink the frame to 0xC and park one of
+// them in the dead a2 arg slot, where the original keeps the new'd temp.
+// (A batched run once "matched" with separate ints in order c,d,b,a: VC6's cl
+// carries state across TUs in one invocation, so re-check single TUs.)
+struct R4BBAE0 { int l, t, r, b; };
 // NOTE: +0x15C is written here as a pointer while 0x4B3760 writes a byte at the
 // same offset; the two proofs conflict and +0x15C is accessed by raw offset.
-WIP_FUNC(0x4BBAE0)
+MATCH_FUNC(0x4BBAE0)
 void C_pnl_lst::M_4BBAE0(int a1, int a2)
 {
     T51E7F0Entry* old = *(T51E7F0Entry**)((char*)this + 0x15c);
@@ -323,14 +343,14 @@ void C_pnl_lst::M_4BBAE0(int a1, int a2)
         *(short*)((char*)this + 0x160) = 0;
         *(short*)((char*)this + 0x162) = 0;
     }
-    if (a2 != -1 || a1 == 0 || *(char*)a1 == 0)
+    if (a2 != -1 || (a1 != 0 && *(char*)a1 != 0))
     {
+        R4BBAE0 rc;
         T51E7F0Entry* entry = new T51E7F0Entry((char*)a1, a2);
-        int a, b, c, d;
         *(void**)((char*)this + 0x15c) = entry;
-        entry->M_51EB90(&a, &b, &c, &d, 0);
-        *(short*)((char*)this + 0x160) = (short)(c - a + 1);
-        *(short*)((char*)this + 0x162) = (short)(d - b + 1);
+        entry->M_51EB90(&rc.t, &rc.b, &rc.l, &rc.r, 0);
+        *(short*)((char*)this + 0x160) = (short)(rc.l - rc.t + 1);
+        *(short*)((char*)this + 0x162) = (short)(rc.r - rc.b + 1);
     }
 }
 
@@ -346,88 +366,77 @@ void C_pnl_lst::M_4BBAE0(int a1, int a2)
 // +0x184, then when +0x6C is set dispatch child slot +0x14 with 0. If +0xFC >
 // +0xFE and +0x184 is clear, run 0x4A0630(this,+0xC,+0x10,+0x17C-+0x180,+0x18),
 // set +0x184, and when +0x6C is set dispatch child slot +0x14 with 1. Every exit
-// stores +0x14 into +0x154 and returns it.
-WIP_FUNC(0x4BBD30)
+// stores +0x14 into +0x154 and returns it. Matching needs: the +0x19C split as
+// two full divisions (if/else, not a pre-adjusted divisor), the +0xFC > +0xFE
+// branch first, and +0x148 re-read at every use (no cached child local).
+MATCH_FUNC(0x4BBD30)
 int C_pnl_lst::Other_4BBD30(int v)
 {
-    int v3 = *(int*)((char*)this + 0x11c);
+#define S16(o) (*(short*)((char*)this + o))
+#define I32(o) (*(int*)((char*)this + o))
+    int v3 = I32(0x11c);
     int v4 = v3 + 2;
-    *(int*)((char*)this + 0x158) = v3 + 2;
+    I32(0x158) = v4;
     if (v3 == 0)
-        *(short*)((char*)this + 0xfe) = 1;
+        S16(0xfe) = 1;
     else
     {
-        int v5 = *(int*)((char*)this + 0x19c);
-        if (v5)
-            v4 = v4 + 2 * v5 - 1;
-        *(short*)((char*)this + 0xfe) =
-            (short)((*(int*)((char*)this + 0x18) -
-                     2 * *(int*)((char*)this + 0x198)) / v4);
+        int v5 = I32(0x19c);
+        if (v5 == 0)
+            S16(0xfe) = (short)((I32(0x18) - 2 * I32(0x198)) / v4);
+        else
+            S16(0xfe) = (short)((I32(0x18) - 2 * I32(0x198)) / (v4 + 2 * v5 - 1));
     }
-    if (*(short*)((char*)this + 0xfe) < 1)
-        *(short*)((char*)this + 0xfe) = 1;
-    short v6 = *(short*)((char*)this + 0xfc);
-    if (*(short*)((char*)this + 0x100) >= v6)
-        *(short*)((char*)this + 0x100) = v6 - 1;
-    short v7 = *(short*)((char*)this + 0xfe);
-    if (v6 - *(short*)((char*)this + 0x100) < v7)
-        *(short*)((char*)this + 0x100) = v6 - v7;
-    if (*(short*)((char*)this + 0x100) < 0)
-        *(short*)((char*)this + 0x100) = 0;
-    short v10 = *(short*)((char*)this + 0x100);
-    short v11 = v10 + v7 - 1;
-    *(short*)((char*)this + 0x102) = v11;
-    if (v11 < 0)
-        *(short*)((char*)this + 0x102) = 0;
-    if (*(short*)((char*)this + 0x102) >= v6)
-        *(short*)((char*)this + 0x102) = v6 - 1;
-    if (*(short*)((char*)this + 0x104) < 0)
-        *(short*)((char*)this + 0x104) = 0;
-    if (*(short*)((char*)this + 0x104) >= v6)
-        *(short*)((char*)this + 0x104) = v6 - 1;
-    int* v12 = *(int**)((char*)this + 0x148);
-    if (v12)
+    if (S16(0xfe) < 1)
+        S16(0xfe) = 1;
+    short v6 = S16(0xfc);
+    if (S16(0x100) >= v6)
+        S16(0x100) = v6 - 1;
+    short v7 = S16(0xfe);
+    if (v6 - S16(0x100) < v7)
+        S16(0x100) = v6 - v7;
+    if (S16(0x100) < 0)
+        S16(0x100) = 0;
+    short v10 = S16(0x100);
+    S16(0x102) = v10 + v7 - 1;
+    if (S16(0x102) < 0)
+        S16(0x102) = 0;
+    if (S16(0x102) >= v6)
+        S16(0x102) = v6 - 1;
+    if (S16(0x104) < 0)
+        S16(0x104) = 0;
+    if (S16(0x104) >= v6)
+        S16(0x104) = v6 - 1;
+    if (I32(0x148))
     {
         if (v != 0)
-            ((C_cluster_4B8B20*)v12)->M_4B8C10(v6 - v7 + 1, v10);
-        if (*(int*)((char*)this + 0x14c))
+            ((C_cluster_4B8B20*)I32(0x148))->M_4B8C10(v6 - v7 + 1, v10);
+        if (I32(0x14c))
         {
-            int v13 = *(int*)((char*)this + 0x184);
-            if (*(short*)((char*)this + 0xfc) <= *(short*)((char*)this + 0xfe))
+            if (S16(0xfc) > S16(0xfe))
             {
-                if (v13)
+                if (!I32(0x184))
                 {
-                    ((C_TRIBE_Screen_Options*)this)->M_4A0630(
-                        *(int*)((char*)this + 0xc), *(int*)((char*)this + 0x10),
-                        *(int*)((char*)this + 0x17c), *(int*)((char*)this + 0x18));
-                    int v16 = *(int*)((char*)this + 0x6c);
-                    *(int*)((char*)this + 0x184) = 0;
-                    if (v16)
-                        ((T4BBDSlot*)v12)->Vt_05(0);
+                    ((C_TRIBE_Screen_Options*)this)->M_4A0630(I32(0xc), I32(0x10), I32(0x17c) - I32(0x180), I32(0x18));
+                    I32(0x184) = 1;
+                    if (I32(0x6c))
+                        ((T4BBDSlot*)I32(0x148))->Vt_05(1);
                 }
             }
-            else if (!v13)
+            else if (I32(0x184))
             {
-                ((C_TRIBE_Screen_Options*)this)->M_4A0630(
-                    *(int*)((char*)this + 0xc), *(int*)((char*)this + 0x10),
-                    *(int*)((char*)this + 0x17c) - *(int*)((char*)this + 0x180),
-                    *(int*)((char*)this + 0x18));
-                int v14 = *(int*)((char*)this + 0x6c);
-                *(int*)((char*)this + 0x184) = 1;
-                if (v14)
-                {
-                    ((T4BBDSlot*)v12)->Vt_05(1);
-                    int result = *(int*)((char*)this + 0x14);
-                    *(int*)((char*)this + 0x154) = result;
-                    return result;
-                }
+                ((C_TRIBE_Screen_Options*)this)->M_4A0630(I32(0xc), I32(0x10), I32(0x17c), I32(0x18));
+                I32(0x184) = 0;
+                if (I32(0x6c))
+                    ((T4BBDSlot*)I32(0x148))->Vt_05(0);
             }
         }
     }
-    int result = *(int*)((char*)this + 0x14);
-    *(int*)((char*)this + 0x154) = result;
-    return result;
+    I32(0x154) = I32(0x14);
+    return I32(0x154);
 }
+#undef S16
+#undef I32
 
 // 0x4B5BA0 — key/grid hit forwarding. When the +0x1A8 gate is zero return 0.
 // Otherwise dispatch slot +0xCC (slot_051) with the first two stack arguments
@@ -518,6 +527,105 @@ __int16 C_pnl_lst::M_4B5E30(int a2, int a3)
     return result;
 }
 
+// The +0x40 owner/notify target of a list: slot +0xC4 takes (list, 1, row, 0).
+class T4B60B0Owner {
+public:
+    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
+    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
+    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
+    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
+    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
+    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
+    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
+    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31();
+    virtual void Vt_32(); virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35();
+    virtual void Vt_36(); virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39();
+    virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
+    virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
+    virtual void Vt_48();
+    virtual __int16 Vt_49(C_pnl_lst* from, int a2, int row, int a4);  // +0xC4
+};
+
+// 0x4B60B0 — move the selected row (+0x104) by the low byte of a1: 1 = set to
+// a2 (clamped to 0..+0xFC-1, scrolling the +0x100/+0x102 window into view),
+// 2/3 = next/previous row, 4/5 = page down/up, 6/7 = home/end. The scroll
+// itself goes through 0x4BBF20 with the same codes; then slot +0x20(1) and,
+// when the row changed and is valid, the +0x40 owner's slot +0xC4, whose eax is
+// returned on that path; otherwise the new row (`ret 0xc`). Matched with the
+// 4/5 store duplicated in both arms and +0x40 read in the condition, not hoisted.
+#define Owner40() (*(T4B60B0Owner**)((char*)this + 0x40))
+MATCH_FUNC(0x4B60B0)
+__int16 C_pnl_lst::Hook_4B60B0(int a1, short a2, int a3)
+{
+    short old = field_104;
+    switch (a1 & 0xff)
+    {
+    case 1:
+        field_104 = a2;
+        if (a2 < 0)
+            field_104 = 0;
+        else if (a2 > field_fc - 1)
+            field_104 = field_fc - 1;
+        if (field_104 < field_100)
+            M_4BBF20(1, field_104, a3);
+        else if (field_104 > field_102)
+            M_4BBF20(0, field_104 - field_102, a3);
+        break;
+    case 2:
+        if (field_104 < field_100 || field_104 > field_102)
+            field_104 = field_102;
+        if (field_104 < field_102)
+            field_104++;
+        else if (field_104 < field_fc - 1) {
+            field_104++;
+            M_4BBF20(2, 0, a3);
+        }
+        break;
+    case 3:
+        if (field_104 < field_100 || field_104 > field_102)
+            field_104 = field_100;
+        if (field_104 > field_100)
+            field_104--;
+        else if (field_104 > 0) {
+            field_104--;
+            M_4BBF20(3, 0, a3);
+        }
+        break;
+    case 4:
+        if (field_104 < field_100 || field_104 > field_102)
+            field_104 = field_102;
+        if (field_104 == field_102) {
+            M_4BBF20(4, 0, a3);
+            field_104 = field_102;
+        } else
+            field_104 = field_102;
+        break;
+    case 5:
+        if (field_104 < field_100 || field_104 > field_102)
+            field_104 = field_100;
+        if (field_104 == field_100) {
+            M_4BBF20(5, 0, a3);
+            field_104 = field_100;
+        } else
+            field_104 = field_100;
+        break;
+    case 6:
+        M_4BBF20(6, 0, a3);
+        field_104 = field_100;
+        break;
+    case 7:
+        M_4BBF20(7, 0, a3);
+        field_104 = field_102;
+        break;
+    }
+    slot_008(1);
+    short cur = field_104;
+    if (cur != old && Owner40() && cur > -1 && cur < field_fc)
+        return Owner40()->Vt_49(this, 1, cur, 0);
+    return cur;
+}
+#undef Owner40
+
 // 0x4A1D50 — inclusive rectangle containment test. The third stack argument is
 // the rect/box pointer holding left/right at +0/+8 and top/bottom at +4/+0xC.
 // Returns 1 when x is between the first pair and y between the second; each
@@ -545,22 +653,20 @@ int C_pnl_lst::M_4D6A50(int a1)
 // 0x4BCF50 — find the +0xF8 node whose dword key at +8 equals a2. Each miss
 // advances through the +0x24 next link and increments the running index; a null
 // link returns -1. A hit stores the index into the +0x104 word via 0x4BCEB0 and
-// returns the index. One stack argument (`ret 4`). WIP: the original folds the
-// loop-end null test into `jne` back to the key compare and falls through to the
-// shared -1 epilogue; VC6 from this guard shape hoists a2 into edi (extra
-// `push edi`/`pop edi`) and duplicates the null test, so bytes differ.
-WIP_FUNC(0x4BCF50)
+// returns the index. One stack argument (`ret 4`). The natural node walk
+// (`for (n = head; n; n = n->next, i++) if (hit) ...`) matches; the earlier
+// guard-loop + post-test shape hoisted a2 into edi.
+MATCH_FUNC(0x4BCF50)
 int C_pnl_lst::M_4BCF50(int a2)
 {
-    int v2 = field_f8;
-    int v3 = 0;
-    while (v2 != 0 && *(int*)(v2 + 8) != a2)
+    int i = 0;
+    for (int n = field_f8; n; n = *(int*)(n + 0x24), i++)
     {
-        v2 = *(int*)(v2 + 0x24);
-        ++v3;
+        if (*(int*)(n + 8) == a2)
+        {
+            M_4BCEB0((short)i);
+            return i;
+        }
     }
-    if (v2 == 0)
-        return -1;
-    M_4BCEB0((short)v3);
-    return v3;
+    return -1;
 }

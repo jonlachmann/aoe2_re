@@ -8,6 +8,30 @@ extern unsigned char g_73e355;
 extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
+class T4B83D0Obj214 {
+public:
+    char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
+};
+
+MATCH_FUNC(0x4B0BA0)
+int C_pnl_inp::M_4B0BA0(int x, int y)
+{
+    if (!slot_051(x, y))
+        return 0;
+    if (field_19c == 0)
+    {
+        short idx = field_202;
+        T4B83D0Obj214* p = *(T4B83D0Obj214**)((char*)this + idx * 4 + 0x158);
+        if (p)
+        {
+            return p->Hit_51EC30(x - field_194 - field_c, y - field_198 - field_10,
+                                 *(short*)((char*)this + idx * 2 + 0x17c),
+                                 0, 0, 1) != 0;
+        }
+    }
+    return 1;
+}
+
 MATCH_FUNC(0x4BBCE0)
 void C_pnl_inp::M_4BBCE0(int a1)
 {
@@ -72,6 +96,410 @@ void C_pnl_inp::M_4BADD0(int a1)
     char buffer[0x1000];
     Other_4A2140(a1, buffer, 0x1000);
     Vat_fc(buffer, 0);
+}
+
+// 0x4BAE80 — slot +0x108: expand the <tag> markup of `text` (0x4BAFB0) into
+// the shared 0x73E358 buffer, or a heap buffer of twice the length when that
+// would not fit, and hand the result plus its style-run list to slot +0xFC.
+extern char g_73E358[];
+extern void* __cdecl New_5F8F60_inp(unsigned int n);
+MATCH_FUNC(0x4BAE80)
+void C_pnl_inp::M_4BAE80(char* text, int id, int mode)
+{
+    int len = strlen(text) * 2;
+    if (len < 0x1000)
+    {
+        int runs = M_4BAFB0(text, g_73E358, id, mode);
+        Vat_fc(g_73E358, runs);
+        return;
+    }
+    char* buf = (char*)New_5F8F60_inp(len);
+    if (buf != 0)
+    {
+        int runs = M_4BAFB0(text, buf, id, mode);
+        Vat_fc(buf, runs);
+        Free_5F90B0(buf);
+    }
+}
+
+// 0x4BAF10 — string-table id variant of slot +0x108.
+MATCH_FUNC(0x4BAF10)
+void C_pnl_inp::M_4BAF10(int a1, int a2, int a3)
+{
+    char buffer[0x1000];
+    Other_4A2140(a1, buffer, 0x1000);
+    Vat_108(buffer, a2, a3);
+}
+
+// 0x4BAFB0 — tooltip markup expander. Copies `src` into `dst`, replacing
+// <cost>, <hp>, <attack>, <range>, <armor>, <piercearmor>, <garrison> with the
+// unit/tech values (mode 1: tech costs by id; else the player's object id) and
+// turning <b>/<i> into a 12-byte style-run list {pos, style, next}. Returns the
+// list head, or 0 when no style run was added.
+struct T4BAFB0Run {
+    int pos;
+    int style;
+    T4BAFB0Run* next;
+};
+struct T4BAFB0Obj {
+    char pad_00[4];
+    char type_04;
+    char pad_05[0x2a - 5];
+    short hp_2a;
+    char pad_2c[0x30 - 0x2c];
+    unsigned char garrison_30;
+    char pad_31[0x15c - 0x31];
+    short armor_15c;
+    short attack_15e;
+    float range_160;
+    char pad_164[0x16c - 0x164];
+    struct { short type; short amount; short flag; } cost_16c[3];
+    char pad_17e[0x184 - 0x17e];
+    short piercearmor_184;
+};
+struct T4BAFB0Techs {
+    char pad_00[4];
+    short count_04;
+    void M_58FFB4(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
+    void M_59088F(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
+};
+struct T4BAFB0ObjList {
+    char pad_00[0x18];
+    short count_18;
+    char pad_1a[0x1c - 0x1a];
+    T4BAFB0Obj** objs_1c;
+};
+struct T4BAFB0Master {
+    char pad_00[0x54];
+    T4BAFB0ObjList** lists_54;
+    char pad_58[0x1f4 - 0x58];
+    T4BAFB0Techs* techs_1f4;
+};
+struct T4BAFB0Player {
+    char pad_00[0x70];
+    int count_70;
+    T4BAFB0Obj** objs_74;
+    char pad_78[0x102c - 0x78];
+    T4BAFB0Techs* techs_102c;
+};
+struct T4BAFB0App {
+    char pad_00[0x41c];
+    T4BAFB0Master* world_41c;
+    T4BAFB0Player* M_41F840();
+};
+extern T4BAFB0App* g_6645c4;
+extern "C" int __cdecl Mbscmp_5FF828(const char* a, const char* b);
+extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
+extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
+extern "C" char* __cdecl Mbsncat_5FD66E(char* dst, const char* src, unsigned int n);
+extern "C" long __cdecl Ftol_5FCA14_inp(float v);
+extern void __cdecl Append_4BAF80(char** out, char* s);
+typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
+extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
+
+// WIP: full body, same block structure; remaining diff is register allocation
+// (original keeps src in ebp, style in ebx, cur/head/this in memory; frame 0x1234 vs ours 0x1230).
+WIP_FUNC(0x4BAFB0)
+int C_pnl_inp::M_4BAFB0(char* src, char* dst, int id, int mode)
+{
+    char* out;
+    short amount[3];
+    T4BAFB0Obj* obj;
+    short wood;
+    short food;
+    T4BAFB0Run* head;
+    short type[3];
+    short stone;
+    short gold;
+    T4BAFB0Run* cur;
+    char tag[0x200];
+    char num[0x1000];
+    int inTag;
+    int style;
+    int i;
+    int v;
+
+    if (src == 0 || dst == 0)
+        return 0;
+    obj = 0;
+    food = 0;
+    wood = 0;
+    stone = 0;
+    gold = 0;
+    T4BAFB0Obj* o = 0;
+    T4BAFB0Player* player = g_6645c4->M_41F840();
+    if (player == 0)
+    {
+        if (mode == 1)
+        {
+            if (g_6645c4->world_41c != 0 && g_6645c4->world_41c->techs_1f4 != 0 &&
+                id >= 0 && id < g_6645c4->world_41c->techs_1f4->count_04)
+            {
+                g_6645c4->world_41c->techs_1f4->M_58FFB4(id, &type[0], &amount[0],
+                    &type[1], &amount[1], &type[2], &amount[2]);
+                for (i = 0; i < 3; i++)
+                {
+                    switch (type[i])
+                    {
+                    case 0: food += amount[i]; break;
+                    case 1: wood += amount[i]; break;
+                    case 2: stone += amount[i]; break;
+                    case 3: gold += amount[i]; break;
+                    }
+                }
+            }
+            goto parse;
+        }
+        if (g_6645c4->world_41c != 0)
+        {
+            T4BAFB0ObjList* l = *g_6645c4->world_41c->lists_54;
+            if (id >= 0 && id < l->count_18)
+                o = l->objs_1c[id];
+            else
+                o = 0;
+        }
+    }
+    else
+    {
+        if (mode == 1)
+        {
+            if (player->techs_102c != 0 && id >= 0 && id < player->techs_102c->count_04)
+            {
+                player->techs_102c->M_59088F(id, &type[0], &amount[0], &type[1], &amount[1],
+                            &type[2], &amount[2]);
+                for (i = 0; i < 3; i++)
+                {
+                    switch (type[i])
+                    {
+                    case 0: food += amount[i]; break;
+                    case 1: wood += amount[i]; break;
+                    case 2: stone += amount[i]; break;
+                    case 3: gold += amount[i]; break;
+                    }
+                }
+            }
+            goto parse;
+        }
+        if (id >= 0 && id < player->count_70)
+            o = player->objs_74[id];
+        else
+            o = 0;
+    }
+    if (o != 0 && (o->type_04 == 0x46 || o->type_04 == 0x50))
+    {
+        obj = o;
+        for (i = 0; i < 3; i++)
+        {
+            switch (o->cost_16c[i].type)
+            {
+            case 0: food += o->cost_16c[i].amount; break;
+            case 1: wood += o->cost_16c[i].amount; break;
+            case 2: stone += o->cost_16c[i].amount; break;
+            case 3: gold += o->cost_16c[i].amount; break;
+            }
+        }
+    }
+
+parse:
+    for (i = 0; i < 0x80; i++)
+        ((int*)tag)[i] = 0;
+    out = dst;
+    inTag = 0;
+    *out = 0;
+    head = (T4BAFB0Run*)New_5F8F60_inp(12);
+    if (head == 0)
+        return 0;
+    style = 0;
+    cur = head;
+    head->pos = 0;
+    head->style = 0;
+    head->next = 0;
+    while (*src != 0)
+    {
+        if (*src == '<')
+        {
+            for (i = 0; i < 0x80; i++)
+                ((int*)tag)[i] = 0;
+            inTag = 1;
+        }
+        else if (*src == '>')
+        {
+            if (Mbscmp_5FF828(tag, "cost") == 0)
+            {
+                bool any;
+                Append_4BAF80(&out, GetString_4A2180(0x4ee8));
+                any = false;
+                if (food > 0)
+                {
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", food);
+                    Append_4BAF80(&out, num);
+                    char* s = GetString_4A2180(0x10cd);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    any = true;
+                }
+                if (wood > 0)
+                {
+                    if (any)
+                        Append_4BAF80(&out, ", ");
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", wood);
+                    Append_4BAF80(&out, num);
+                    char* s = GetString_4A2180(0x10ce);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    any = true;
+                }
+                if (stone > 0)
+                {
+                    if (any)
+                        Append_4BAF80(&out, ", ");
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", stone);
+                    Append_4BAF80(&out, num);
+                    char* s = GetString_4A2180(0x10cf);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    any = true;
+                }
+                if (gold > 0)
+                {
+                    if (any)
+                        Append_4BAF80(&out, ", ");
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", gold);
+                    Append_4BAF80(&out, num);
+                    char* s = GetString_4A2180(0x10d0);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                }
+            }
+            else if (Mbscmp_5FF828(tag, "hp") == 0)
+            {
+                if (mode == 0 && obj != 0)
+                {
+                    char* s = GetString_4A2180(0x4ee9);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->hp_2a);
+                    Append_4BAF80(&out, num);
+                }
+                else
+                    Append_4BAF80(&out, "<invalid tag>");
+            }
+            else if (Mbscmp_5FF828(tag, "attack") == 0)
+            {
+                if (mode == 0 && obj != 0)
+                {
+                    char* s = GetString_4A2180(0x4eea);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->attack_15e);
+                    Append_4BAF80(&out, num);
+                }
+                else
+                    Append_4BAF80(&out, "<invalid tag>");
+            }
+            else if (Mbscmp_5FF828(tag, "range") == 0)
+            {
+                if (mode == 0 && obj != 0)
+                {
+                    char* s = GetString_4A2180(0x4eeb);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", (int)obj->range_160);
+                    Append_4BAF80(&out, num);
+                }
+                else
+                    Append_4BAF80(&out, "<invalid tag>");
+            }
+            else if (Mbscmp_5FF828(tag, "armor") == 0)
+            {
+                if (mode == 0 && obj != 0)
+                {
+                    char* s = GetString_4A2180(0x4eec);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->armor_15c);
+                    Append_4BAF80(&out, num);
+                }
+                else
+                    Append_4BAF80(&out, "<invalid tag>");
+            }
+            else if (Mbscmp_5FF828(tag, "piercearmor") == 0)
+            {
+                if (mode == 0 && obj != 0)
+                {
+                    char* s = GetString_4A2180(0x4eed);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->piercearmor_184);
+                    Append_4BAF80(&out, num);
+                }
+                else
+                    Append_4BAF80(&out, "<invalid tag>");
+            }
+            else if (Mbscmp_5FF828(tag, "garrison") == 0)
+            {
+                if (mode == 0 && obj != 0)
+                {
+                    char* s = GetString_4A2180(0x4eee);
+                    if (s != 0)
+                        Append_4BAF80(&out, s);
+                    ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->garrison_30);
+                    Append_4BAF80(&out, num);
+                }
+                else
+                    Append_4BAF80(&out, "<invalid tag>");
+            }
+            else if (Mbscmp_5FF828(tag, "b") == 0)
+            {
+                switch (style)
+                {
+                case 0: style = 1; break;
+                case 1: style = 0; break;
+                case 2: style = 3; break;
+                case 3: style = 2; break;
+                }
+            addRun:
+                cur->next = (T4BAFB0Run*)New_5F8F60_inp(12);
+                if (cur->next == 0)
+                    return 0;
+                cur->next->pos = Mbslen_5FF6C5(dst) - 1;
+                cur->next->style = style;
+                cur->next->next = 0;
+                cur = cur->next;
+            }
+            else if (Mbscmp_5FF828(tag, "i") == 0)
+            {
+                switch (style)
+                {
+                case 0: style = 2; break;
+                case 1: style = 3; break;
+                case 2: style = 0; break;
+                case 3: style = 1; break;
+                }
+                goto addRun;
+            }
+            else
+                Append_4BAF80(&out, "<unknown tag>");
+            inTag = 0;
+        }
+        else if (inTag == 0)
+        {
+            Mbsncat_5FD66E(out, src, 1);
+            out = Mbsinc_5FF5E6(out);
+        }
+        else if (inTag == 1)
+        {
+            if (Mbslen_5FF6C5(tag) < 0xfe)
+                Mbsncat_5FD66E(tag, src, inTag);
+        }
+        src = Mbsinc_5FF5E6(src);
+    }
+    if (head->next == 0)
+    {
+        Free_5F90B0(head);
+        head = 0;
+    }
+    return (int)head;
 }
 
 // 0x4BD4E0 — walk the +0xF8 indexed node chain to the matching index and copy
@@ -229,47 +657,43 @@ extern int (__stdcall *g_61C098)(void* a1);
 extern void __cdecl Free_5F90B0(void* p);
 
 // 0x4BA410 — panel-input update. Seed +0x0C/+0x10/+0x14/+0x18 through
-// M_4A0630. When +0x14C is set, copy +0x14 into +0x17C and, with a +0x148
-// subobject, notify its slot +0x14 with 0 and clear +0x184; compute the +0xC
-// and +0x10 deltas through the +0x40 subobject when present (else use the raw
-// values), then dispatch the +0x148 slot +0x1C with (span, delta10, +0x180,
-// +0x18). Afterwards call 0x4BBD30(1). When +0x178 is set, release +0x194
-// through 0x61C098 and clear it; with +0x70 set, build ( +0x24, +0x28,
-// clamp(+0x90 + +0x178 - 0xA, +0x2C), +0x30) and allocate through 0x61C088
-// into +0x194.
-WIP_FUNC(0x4BA410)
+// M_4A0630, copy +0x14 into +0x17C (unconditionally: the store sits before
+// the +0x14C test). When +0x14C and the +0x148 subobject are set, notify its
+// slot +0x14 with 0 and clear +0x184; compute the +0xC and +0x10 deltas
+// through the +0x40 subobject when present (else use the raw values), then
+// dispatch the +0x148 slot +0x1C with (span, delta10, +0x180, +0x18).
+// Afterwards call 0x4BBD30(1). When +0x178 is set, release +0x194 through
+// 0x61C098 and clear it; with +0x70 set, copy the +0x24 rect into a local
+// (the copy keeps the dead stack store of .r), set .r = +0x90 + +0x178 - 0xA
+// clamped to the original .r, and allocate it through 0x61C088 into +0x194.
+struct R4BA410 { int l, t, r, b; };
+
+MATCH_FUNC(0x4BA410)
 void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
 {
     ((C_TRIBE_Screen_Options*)this)->M_4A0630(a1, a2, a3, a4);
-    if (field_14c != 0)
+    *(int*)((char*)this + 0x17c) = *(int*)((char*)this + 0x14);
+    if (field_14c != 0 && field_148 != 0)
     {
-        *(int*)((char*)this + 0x17c) = *(int*)((char*)this + 0x14);
-        if (field_148 != 0)
+        field_148->Vat_14(0);
+        *(int*)((char*)this + 0x184) = 0;
+        int d0c;
+        int d10;
+        if (field_40 != 0)
         {
-            field_148->Vat_14(0);
-            *(int*)((char*)this + 0x184) = 0;
-            int d0c;
-            int d10;
-            if (field_40 != 0)
-            {
-                d0c = *(int*)((char*)this + 0xc) -
-                      ((C_cluster_47DA00*)field_40)->Get_47DA00();
-                d10 = *(int*)((char*)this + 0x10) -
-                      ((S49F620*)field_40)->Get_49F620();
-            }
-            else
-            {
-                d0c = *(int*)((char*)this + 0xc);
-                d10 = *(int*)((char*)this + 0x10);
-            }
-            int base = *(int*)((char*)this + 0x180);
-            int h = *(int*)((char*)this + 0x90) + *(int*)((char*)this + 0x178) - 0xa;
-            int lim = *(int*)((char*)this + 0x2c);
-            if (h > lim)
-                h = lim;
-            int span = *(int*)((char*)this + 0x17c) - base + d0c;
-            field_148->Vat_1c(span, d10, base, *(int*)((char*)this + 0x18));
+            d0c = *(int*)((char*)this + 0xc) -
+                  ((C_cluster_47DA00*)field_40)->Get_47DA00();
+            d10 = *(int*)((char*)this + 0x10) -
+                  ((S49F620*)field_40)->Get_49F620();
         }
+        else
+        {
+            d0c = *(int*)((char*)this + 0xc);
+            d10 = *(int*)((char*)this + 0x10);
+        }
+        int base = *(int*)((char*)this + 0x180);
+        field_148->Vat_1c(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
+                          *(int*)((char*)this + 0x18));
     }
     Hook_4BBD30(1);
     if (*(int*)((char*)this + 0x178) != 0)
@@ -281,14 +705,11 @@ void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
         }
         if (*(int*)((char*)this + 0x70) != 0)
         {
-            int x0 = *(int*)((char*)this + 0x24);
-            int x1 = *(int*)((char*)this + 0x28);
-            int x3 = *(int*)((char*)this + 0x30);
-            int h = *(int*)((char*)this + 0x90) + *(int*)((char*)this + 0x178) - 0xa;
-            int lim = *(int*)((char*)this + 0x2c);
-            if (h > lim)
-                h = lim;
-            *(int*)((char*)this + 0x194) = g_61C088(x0, x1, h, x3);
+            R4BA410 r = *(R4BA410*)((char*)this + 0x24);
+            r.r = *(int*)((char*)this + 0x90) + *(int*)((char*)this + 0x178) - 0xa;
+            if (r.r > *(int*)((char*)this + 0x2c))
+                r.r = *(int*)((char*)this + 0x2c);
+            *(int*)((char*)this + 0x194) = g_61C088(r.l, r.t, r.r, r.b);
         }
     }
 }
@@ -310,6 +731,7 @@ public:
 class C_cluster_4BAE20 {
 public:
     void M_4BCF90(int a1, int a2, int a3);
+    void M_4BD000(int a, int b, int c, int d);
 };
 
 extern char* __cdecl sub_5FF4EC(char* a1, int a2);   // CRT strchr-like (exempt band)
@@ -322,7 +744,7 @@ extern char* __cdecl sub_5FF4EC(char* a1, int a2);   // CRT strchr-like (exempt 
 // buffer (Hook_5FCB40), terminated, and fed to 0x4BCF90(buffer, 0, 0); after the
 // last segment it feeds (remainder, 0, a2). When +0x12C is set or +0x124 is 6,
 // it word-wraps a1 through Hook_4BA810(a1, a2, 0) and frees a2's +0x08 chain.
-WIP_FUNC(0x4BA5C0)
+MATCH_FUNC(0x4BA5C0)
 void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
 {
     char buf[0x100];
@@ -333,7 +755,7 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
     if (a1 == 0)
     {
         if (*(short*)((char*)this + 0x150) == 0)
-            goto done;
+            return;
         ((C_cluster_4BAE20*)this)->M_4BCF90(0x662be0, 0, 0);
         return;
     }
@@ -342,35 +764,765 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
         ((C_cluster_4BAE20*)this)->M_4BCF90(0x662be0, 0, 0);
         return;
     }
-    short n;
     if (*(int*)((char*)this + 0x12c) == 0 &&
         *(int*)((char*)this + 0x124) != 6)
     {
-        char* nl;
-split_cond:
-        nl = sub_5FF4EC(a1, 0xa);
-        if (nl == 0)
-            goto split_done;
-        n = (short)(nl - a1);
-        Hook_5FCB40(buf, a1, n);
-        buf[n] = 0;
-        ((C_cluster_4BAE20*)this)->M_4BCF90((int)buf, 0, 0);
-        a1 = nl + 1;
-        goto split_cond;
-split_done:
+        // while (1) + if (!nl) break keeps the top-tested loop with the
+        // jmp back; for (;;)/while ((nl = ...)) rotate it into a guarded
+        // do-while, and an int n flips the register assignment.
+        while (1)
+        {
+            char* nl = sub_5FF4EC(a1, 0xa);
+            if (!nl)
+                break;
+            short n = (short)(nl - a1);
+            Hook_5FCB40(buf, a1, n);
+            buf[n] = 0;
+            ((C_cluster_4BAE20*)this)->M_4BCF90((int)buf, 0, 0);
+            a1 = nl + 1;
+        }
         ((C_cluster_4BAE20*)this)->M_4BCF90((int)a1, 0, (int)a2);
         return;
     }
     Hook_4BA810(a1, a2, 0);
     while (a2 != 0)
     {
-        void* next = *(void**)((char*)a2 + 8);
+        char* next = *(char**)(a2 + 8);
         Free_5F90B0(a2);
-        a2 = (char*)next;
+        a2 = next;
     }
-done:
-    ;
 }
+
+// 0x4BA6E0 — slice the a2 style-run list (T4BAFB0Run) to the n-character line
+// at offset: copy the last run at or before offset and every later run that
+// starts before offset + n - 1, rebased to the line. Returns the new list.
+// WIP (20 diff lines): the two identical "p->pos > offset / else" prev==0
+// guards after the scan are merged by VC6 (orig keeps both, else-block inline
+// before the copy), and the append loop writes through the new node in eax
+// instead of the tail in edi. Tried while/for/do scans, goto/if forms,
+// nn/tail->next variants.
+WIP_FUNC(0x4BA6E0)
+int C_pnl_inp::M_4BA6E0(char* text, char* s, int n, int a2, int offset)
+{
+    T4BAFB0Run* src = (T4BAFB0Run*)a2;
+    if (src != 0)
+    {
+        int end = n + offset - 1;
+        T4BAFB0Run* head = (T4BAFB0Run*)New_5F8F60_inp(0xc);
+        if (head != 0)
+        {
+            T4BAFB0Run* prev = 0;
+            T4BAFB0Run* p = src;
+            while (p != 0 && p->pos <= offset)
+            {
+                prev = p;
+                p = p->next;
+            }
+            if (p == 0 && prev == 0)
+            {
+                Free_5F90B0(head);
+                head = 0;
+            }
+            else
+            {
+                if (p != 0)
+                {
+                    if (p->pos > offset) { if (prev == 0) goto fail; }
+                    else { if (prev == 0) goto fail; }
+                }
+                T4BAFB0Run* tail = head;
+                head->pos = prev->pos - offset;
+                head->style = prev->style;
+                head->next = 0;
+                for (T4BAFB0Run* q = prev->next; q != 0 && q->pos < end; q = q->next)
+                {
+                    T4BAFB0Run* nn = (T4BAFB0Run*)New_5F8F60_inp(0xc);
+                    tail->next = nn;
+                    if (tail->next == 0)
+                        goto out;
+                    tail = nn;
+                    tail->pos = q->pos - offset;
+                    tail->style = q->style;
+                    tail->next = 0;
+                }
+            }
+            return (int)head;
+fail:
+            Free_5F90B0(head);
+        }
+    }
+out:
+    return 0;
+}
+
+// 0x4BA810 — pnl_txt::word_wrap_append (Hook_ name kept for the existing
+// callers). Time the whole call into 0x73F35C (0x73F360 accumulates the 0x4BA6E0
+// share). Take the +0x20 surface DC (else a screen DC), select the +0x108 font,
+// read the metrics (charset 0x80 = DBCS) and, with a2, select the +0x10C/+0x108
+// font. Then split a1 into lines no wider than (+0x14C ? +0x17C - +0x180 : +0x14)
+// - 10: grow the line char by char until it would not fit or a '\n' ends it
+// ('\r' marks the line for the space fix-up); a line that does not fit scans back
+// (_mbsdec) to a break point: a space, or with DBCS a 0x4BA580 class boundary.
+// Each line is copied into a 0x100 buffer and fed to 0x4BA6E0, then appended
+// through 0x4BD000 (a3: indexed by the running counter) or 0x4BCF90. The last
+// line goes out unbuffered; restore the font and release the DC.
+// WIP: control flow, frame size, stack contents and every call match; VC6 picks
+// a rotated register set (orig: s=esi p=edi i=ebx prev=ebp, timeGetTime cached
+// in ebx; ours: s=ebp p=esi i=edi prev=ebx) and a different slot order for the
+// spilled locals. Declaration order, scoping, for/while, text copies, nested
+// early-out and brk/i splitting do not move it.
+class TDrawAreaHooks {
+public:
+    int GetDC_45FE50(int unused);
+    void ReleaseDC_45FEA0(int unused);
+};
+struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
+    int l[11];
+    unsigned char ch[4];
+    unsigned char italic, underlined, struck, pitch, charset;   // charset +0x34
+    unsigned char pad[3];
+};
+
+extern int (__stdcall *g_61C3C8)();                                 // timeGetTime
+extern int (__stdcall *cv_61C038)(void* a1, int a2);                // SelectObject
+extern void* (__stdcall *g_61C2B0)(void* a1);                       // GetDC
+extern void (__stdcall *g_61C2B4)(void* a1, void* a2);              // ReleaseDC
+extern int (__stdcall *g_61C0A0)(int hdc, T4BA810Metrics* tm);      // GetTextMetricsA
+extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);  // GetTextExtentPoint32A
+extern void (__stdcall *cv_61c06c)(int a1, int a2);                 // SelectClipRgn
+extern void (__stdcall *cv_61C07C)(int a1, int a2);                 // SetTextColor
+extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);  // TextOutA
+extern int g_73F360;
+extern int g_73F35C;
+extern char g_64DB20;                                               // " "
+extern int __cdecl sub_5FF6C5(char* s);                             // _mbslen
+char* Skip_5FF5E6(char* p);                                         // _mbsinc
+extern char* __cdecl sub_5FF5FD(char* s, char* p);                  // _mbsdec
+extern char* __cdecl sub_5FF645(char* d, char* s, int n);           // _mbsnbcpy-like
+extern char* __cdecl sub_5FF710(char* d, char* s);                  // _mbscat-like
+extern char* __cdecl sub_5FD7A5(char* a1, int a2);                  // _mbsninc
+extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspace
+
+#define I32(o) (*(int*)((char*)this + o))
+
+// Guest-only for now: the bodies need lifted-only callees (0x4BA6E0, 0x4BCBC0)
+// and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
+// stub it was, and nothing native calls M_4BC750.
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(memset)
+WIP_FUNC(0x4BA810)
+int C_pnl_inp::Hook_4BA810(void* a1, void* a2, int a3)
+{
+    int t0 = g_61C3C8();
+    int offset = 0;
+    int cnt = 0;
+    g_73F360 = 0;
+    if (a1 == 0)
+    {
+        g_73F35C = g_61C3C8() - t0;
+        return 1;
+    }
+    if (*(char*)a1 == 0)
+    {
+        g_73F35C = g_61C3C8() - t0;
+        return 1;
+    }
+    int width = (I32(0x14c) ? I32(0x17c) - I32(0x180) : I32(0x14)) - 10;
+    char ownDC = 0;
+    int hdc = ((TDrawAreaHooks*)I32(0x20))->GetDC_45FE50(0x6537e0);
+    if (hdc == 0)
+    {
+        hdc = (int)g_61C2B0(0);
+        if (hdc == 0)
+            return 0;
+        ownDC = 1;
+    }
+    int oldFont = cv_61C038((void*)hdc, I32(0x108));
+    T4BA810Metrics tm;
+    g_61C0A0(hdc, &tm);
+    int dbcs = tm.charset == 0x80;
+    if (a2)
+    {
+        if (I32(0x1a4))
+            cv_61C038((void*)hdc, I32(0x10c));
+        else
+            cv_61C038((void*)hdc, I32(0x108));
+    }
+    char* s = (char*)a1;
+    int size[2];
+    char buf[0x100];
+    short n;
+    short i;
+    int nl;
+    int cr;
+    int hasCR;
+    short len;
+    short j;
+    char* prev;
+    while (1)
+    {
+        i = 0;
+        n = sub_5FF6C5(s);
+        nl = 0;
+        cr = 0;
+        hasCR = 0;
+        char* p = s;
+        if (*s == '\n')
+        {
+            n = 0;
+            nl = 1;
+            goto copy;
+        }
+        {
+        i = 1;
+        len = Skip_5FF5E6(s) - s;
+        if (len > 0x100)
+            size[0] = width + 1;
+        else
+            cv_61C080(hdc, s, len, size);
+        prev = 0;
+        while (i <= n && size[0] >= 0 && size[0] < width)
+        {
+            if (*p == '\n')
+                goto found_nl;
+            if (*p == '\r')
+                hasCR = 1;
+            prev = p;
+            p = Skip_5FF5E6(p);
+            i++;
+            if (*p == '\n')
+                goto found_nl;
+            if (*p == '\r')
+                hasCR = 1;
+            len = Skip_5FF5E6(p) - s;
+            if (len > 0x100)
+                size[0] = width + 1;
+            else
+                cv_61C080(hdc, s, len, size);
+        }
+        len = strlen(s);
+        if (len > 0x100)
+            size[0] = width + 1;
+        else
+            cv_61C080(hdc, s, len, size);
+        if (size[0] >= 0 && size[0] <= width)
+            break;
+        i = 1;
+        p = s;
+        j = 1;
+        while (j < n)
+        {
+            len = Skip_5FF5E6(p) - s;
+            if (len > 0x100)
+                size[0] = width + 1;
+            else
+                cv_61C080(hdc, s, len, size);
+            if (size[0] < 0 || size[0] > width)
+                break;
+            i = j - 1;
+            p = Skip_5FF5E6(p);
+            j++;
+        }
+        if (j > 1)
+        {
+            n = j;
+            do
+            {
+                char* next = p;
+                p = sub_5FF5FD(s, p);
+                n--;
+                if (dbcs)
+                {
+                    int k1 = M_4BA580(p);
+                    int k2 = M_4BA580(next);
+                    if (k1 == 0)
+                    {
+                        if (k2 == 0)
+                        {
+                            if (sub_5FD716((unsigned char)*p))
+                                goto copy;
+                        }
+                        else if (k2 == 2 || k2 == 1)
+                            goto copy;
+                    }
+                    else if (k1 == 2)
+                    {
+                        if (k2 == k1 || k2 == 0)
+                            goto copy;
+                    }
+                    else if (k1 == 1)
+                    {
+                        if (k2 == k1 || k2 == 0)
+                            goto copy;
+                    }
+                }
+                else if (sub_5FD716((unsigned char)*p))
+                    goto copy;
+            } while (n > 1);
+        }
+        n = i;
+        goto copy;
+found_nl:
+        nl = 1;
+        n = --i;
+        if (prev != 0 && *prev == '\r')
+        {
+            cr = 1;
+            n = --i;
+        }
+        }
+copy:
+        {
+        int k = n;
+        memset(buf, 0, sizeof(buf));
+        sub_5FF645(buf, s, k);
+        if (hasCR)
+            sub_5FF710(buf, &g_64DB20);
+        if (nl)
+            sub_5FF710(buf, &g_64DB20);
+        if (hasCR)
+        {
+            char* q = buf;
+            if (*q != 0)
+            {
+                do
+                {
+                    if (*q == '\r')
+                        *q = ' ';
+                    q = Skip_5FF5E6(q);
+                } while (*q != 0);
+            }
+        }
+        int t = g_61C3C8();
+        int r = M_4BA6E0((char*)a1, s, k, (int)a2, offset);
+        g_73F360 += g_61C3C8() - t;
+        if (a3)
+        {
+            ((C_cluster_4BAE20*)this)->M_4BD000(cnt, (int)buf, 0, r);
+            cnt++;
+        }
+        else
+            ((C_cluster_4BAE20*)this)->M_4BCF90((int)buf, 0, r);
+        s = sub_5FD7A5(s, k);
+        offset += k;
+        if (cr)
+        {
+            s = Skip_5FF5E6(s);
+            offset++;
+        }
+        if (nl)
+        {
+            s = Skip_5FF5E6(s);
+            offset++;
+        }
+        }
+    }
+    int t = g_61C3C8();
+    int r = M_4BA6E0((char*)a1, s, n, (int)a2, offset);
+    g_73F360 += g_61C3C8() - t;
+    if (a3)
+        ((C_cluster_4BAE20*)this)->M_4BD000(cnt, (int)s, 0, r);
+    else
+        ((C_cluster_4BAE20*)this)->M_4BCF90((int)s, 0, r);
+    cv_61C038((void*)hdc, oldFont);
+    if (ownDC)
+        g_61C2B4(0, (void*)hdc);
+    else
+        ((TDrawAreaHooks*)I32(0x20))->ReleaseDC_45FEA0(0x6537e0);
+    g_73F35C = g_61C3C8() - t0;
+    return 1;
+}
+#pragma function(memset)
+
+// 0x4BC750 — slot +0x114: draw one row (a3) on DC a1. Fetch the row's text and
+// font-run list through 0x4BD4E0 (colours seeded from +0x140/+0x144/+0x134 when
+// a4 is set, else +0x138/+0x13C/+0x130) and the second-column text through
+// 0x4BD560; return when both are empty. Place the row through 0x4BCBC0 into a
+// rect (+5 when +0x124 is neither 0 nor 6), clip to +0x194 when present, then
+// draw the first column run by run: each run selects its +0x108 font, is drawn in
+// style 0..3 (plain / shadow c1 under c2 / shadow c2 under c1 / two-sided c2
+// outline) and advances x by its extent; the tail without a run is drawn whole.
+// The second column sits at +0x178 + x, or at its own 0x4BCBC0 rect (a6 = 1) when
+// +0x128 is not 7, and is drawn the same way after restoring the +0x8C clip.
+// WIP: frame, slot layout, calls and flow match; x and y swap roles (orig: y in
+// ebx, x spilled to the a1 slot; ours the reverse) and the prologue keeps this
+// in ebx (orig ebp). A single x (no inner copy) fixes the prologue but breaks the
+// slot order.
+struct T4BC750Run {
+    int end_0;                    // +0x00 last character index of the run
+    int font_4;                   // +0x04 font table index (+0x108)
+    T4BC750Run* next_8;           // +0x08
+};
+struct R4BC750 { int l, t, r, b; };
+
+WIP_FUNC(0x4BC750)
+void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
+{
+    int c1;
+    int c2;
+    int style;
+    short len2 = 0;
+    int size[2];
+    if (flag)
+    {
+        c1 = I32(0x140);
+        c2 = I32(0x144);
+        style = I32(0x134);
+    }
+    else
+    {
+        c1 = I32(0x138);
+        c2 = I32(0x13c);
+        style = I32(0x130);
+    }
+    char* str1;
+    T4BC750Run* runs;
+    M_4BD4E0(row, &str1, &runs, &c1, &c2, flag);
+    char* str2 = M_4BD560(row);
+    if (str1 == 0 && str2 == 0)
+        return;
+    if (str2 != 0)
+        len2 = strlen(str2);
+    R4BC750 pt;
+    M_4BCBC0(dc, a2, row, &pt, 0, 0);
+    int x0 = pt.l;
+    if (I32(0x124) != 0 && I32(0x124) != 6)
+        x0 += 5;
+    int x2 = I32(0x178) + x0;
+    int y = pt.t;
+    if (I32(0x194) != 0)
+        cv_61c06c(dc, I32(0x194));
+    if (str1 != 0)
+    {
+        char* p = str1;
+        int x = x0;
+        int off = 0;
+        T4BC750Run* run = 0;
+        if (runs != 0)
+        {
+            cv_61C038((void*)dc, I32(0x108 + runs->font_4 * 4));
+            run = runs->next_8;
+        }
+        char simple = 0;
+        while (1)
+        {
+            int n;
+            int cnt;
+            if (run == 0)
+            {
+                n = sub_5FF6C5(p);
+                simple = 1;
+                cnt = strlen(p);
+            }
+            else
+            {
+                n = run->end_0 - off + 1;
+                char* q = p;
+                for (int k = n; k != 0; k--)
+                    q = Skip_5FF5E6(q);
+                cnt = q - p + 1;
+            }
+            switch (style)
+            {
+            case 0:
+                cv_61C07C(dc, c1);
+                cv_61C078(dc, x, y, p, cnt);
+                break;
+            case 1:
+                cv_61C07C(dc, c1);
+                cv_61C078(dc, x - 1, y + 1, p, cnt);
+                cv_61C07C(dc, c2);
+                cv_61C078(dc, x, y, p, cnt);
+                break;
+            case 2:
+                cv_61C07C(dc, c2);
+                cv_61C078(dc, x - 1, y + 1, p, cnt);
+                cv_61C07C(dc, c1);
+                cv_61C078(dc, x, y, p, cnt);
+                break;
+            case 3:
+                cv_61C07C(dc, c2);
+                cv_61C078(dc, x - 1, y + 1, p, cnt);
+                cv_61C078(dc, x + 1, y - 1, p, cnt);
+                cv_61C07C(dc, c1);
+                cv_61C078(dc, x, y, p, cnt);
+                break;
+            }
+            if (simple)
+                break;
+            off += n;
+            char* start = p;
+            while (n != 0)
+            {
+                p = Skip_5FF5E6(p);
+                n--;
+            }
+            cv_61C080(dc, start, p - start, size);
+            x += size[0];
+            if (run != 0)
+            {
+                cv_61C038((void*)dc, I32(0x108 + run->font_4 * 4));
+                run = run->next_8;
+            }
+        }
+    }
+    if (I32(0x128) != 7)
+    {
+        M_4BCBC0(dc, a2, row, &pt, 0, 1);
+        x2 = pt.l;
+        if (I32(0x128) != 0 && I32(0x128) != 6)
+            x2 += 5;
+    }
+    if (str2 == 0)
+        return;
+    if (I32(0x194) != 0)
+        cv_61c06c(dc, I32(0x8c));
+    switch (style)
+    {
+    case 0:
+        cv_61C07C(dc, c1);
+        cv_61C078(dc, x2, y, str2, len2);
+        break;
+    case 1:
+        cv_61C07C(dc, c1);
+        cv_61C078(dc, x2 - 1, y + 1, str2, len2);
+        cv_61C07C(dc, c2);
+        cv_61C078(dc, x2, y, str2, len2);
+        break;
+    case 2:
+        cv_61C07C(dc, c2);
+        cv_61C078(dc, x2 - 1, y + 1, str2, len2);
+        cv_61C07C(dc, c1);
+        cv_61C078(dc, x2, y, str2, len2);
+        break;
+    case 3:
+        cv_61C07C(dc, c2);
+        cv_61C078(dc, x2 - 1, y + 1, str2, len2);
+        cv_61C078(dc, x2 + 1, y - 1, str2, len2);
+        cv_61C07C(dc, c1);
+        cv_61C078(dc, x2, y, str2, len2);
+        break;
+    }
+}
+
+// 0x4BCBC0 — place row `row` (a2 = visible slot index) into the 16-byte rect
+// a4. Column 2 (a6) takes the +0x128 alignment and the 0x4BD560 text, column 1
+// the +0x124 alignment and the slot +0x11C text (both picked by ternaries:
+// an if/else pair schedules the mode load differently). When +0x106 limits the
+// width, measure the clipped prefix (copied through 0x5FF645) into *a5 (+5 for
+// alignments other than 0/6); the rect width is the whole string's extent.
+// x follows the alignment (1 left, 2 right, 5 left with overflow pull-back,
+// else centred), y the +0x120 vertical mode (3 top, 4 bottom, else centred on
+// the +0xFC row count) with a row pitch of +0x158 (+2*+0x19C-1 when set).
+// The unused second _mbslen result is kept as a local (the original calls it).
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4BCBC0)
+void C_pnl_inp::M_4BCBC0(int dc, int a2, short row, void* rect, int a5, int a6)
+{
+    int mode;
+    char* str;
+    int w1;
+    int w2;
+    int x;
+    int y;
+    int h;
+    int size[2];
+    char buf[256];
+    mode = (char)a6 ? I32(0x128) : I32(0x124);
+    str = (char)a6 ? M_4BD560(row) : Vat_11c(row);
+    if (str != 0)
+    {
+        if (*(short*)((char*)this + 0x106) != 0)
+        {
+            short n = sub_5FF6C5(str);
+            if (*(short*)((char*)this + 0x106) > n)
+                cv_61C080(dc, str, (short)strlen(str), size);
+            else
+            {
+                memset(buf, 0, sizeof(buf));
+                sub_5FF645(buf, str, *(short*)((char*)this + 0x106));
+                cv_61C080(dc, str, (short)strlen(buf), size);
+            }
+            w1 = size[0];
+        }
+        else
+            w1 = 0;
+        short n2 = sub_5FF6C5(str);
+        cv_61C080(dc, str, (short)strlen(str), size);
+        w2 = size[0];
+    }
+    else
+    {
+        w1 = 0;
+        w2 = 0;
+    }
+    if (mode != 0 && mode != 6)
+        w1 += 5;
+    switch (mode)
+    {
+    case 1:
+        x = I32(0x198) + I32(0xc);
+        break;
+    case 2:
+        x = I32(0x14) - I32(0x198) + I32(0xc) - w2 - 7;
+        break;
+    case 5:
+        x = I32(0x198) + I32(0xc);
+        if (w1 + 1 >= I32(0x14))
+            x += I32(0x14) - w1 - 2;
+        break;
+    default:
+        x = I32(0x14) / 2 - w2 / 2 + I32(0xc);
+        break;
+    }
+    if (I32(0x19c) == 0)
+        h = I32(0x158);
+    else
+        h = I32(0x158) + I32(0x19c) * 2 - 1;
+    switch (I32(0x120))
+    {
+    case 3:
+        y = (short)a2 * h + I32(0x198) + I32(0x10) + I32(0x19c);
+        break;
+    case 4:
+        y = I32(0x18) - (field_fc - (short)a2) * h - I32(0x198) + I32(0x10) - I32(0x19c) - 1;
+        break;
+    default:
+        y = (short)a2 * h - field_fc * h / 2 + I32(0x18) / 2 + I32(0x10);
+        break;
+    }
+    R4BC750* r = (R4BC750*)rect;
+    r->l = x;
+    r->t = y;
+    r->r = x + w2 - 1;
+    r->b = I32(0x158) + y;
+    if (a5)
+        *(int*)a5 = w1;
+}
+#pragma function(memset)
+
+// 0x4BD030 — slot +0x118: insert a row. Allocate a 0x28-byte node, copy the
+// row text (clipped to the +0x150 width when set, else whole; an empty string
+// when null) and the optional second-column text, store a4/a5 at +0x08/+0x0C
+// and link it into the +0xF8 chain: as head when empty, by CompareStringA
+// order when +0x174 (sorted) is set, else at `index` (0 = head, >= +0xFC =
+// tail). Bump the +0xFC row count, refresh through 0x4BBD30 and slot +0x20.
+// Returns 0 when an allocation fails (freeing what was taken), else 1.
+// The sorted walk restarts from field_f8 (a reload VC6 CSEs) so the loop keeps
+// its own null test; the tail/index walks are top-tested `while (1)` loops.
+struct T4BD030Node {
+    char* text_0;                 // +0x00
+    char* text_4;                 // +0x04
+    int value_8;                  // +0x08
+    int value_c;                  // +0x0C
+    unsigned char flag_10;        // +0x10
+    char pad_11[0x24 - 0x11];
+    T4BD030Node* next_24;         // +0x24
+};
+extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid, unsigned long flags,
+                                                              const char* s1, int n1, const char* s2, int n2);
+
+MATCH_FUNC(0x4BD030)
+int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
+{
+    T4BD030Node* node = (T4BD030Node*)sub_5F8FF0(1, 0x28);
+    if (node == 0)
+        return 0;
+    if (*(short*)&field_150 != 0)
+        node->text_0 = (char*)sub_5F8FF0(*(short*)&field_150 + 1, 1);
+    else if (text == 0)
+        node->text_0 = (char*)sub_5F8FF0(1, 1);
+    else
+        node->text_0 = (char*)sub_5F8FF0(strlen(text) + 1, 1);
+    if (node->text_0 == 0)
+    {
+        Free_5F90B0(node);
+        return 0;
+    }
+    if (text2 != 0)
+    {
+        node->text_4 = (char*)sub_5F8FF0(strlen(text2) + 1, 1);
+        if (node->text_4 == 0)
+        {
+            Free_5F90B0(node->text_0);
+            Free_5F90B0(node);
+            return 0;
+        }
+    }
+    if (text == 0)
+        *node->text_0 = 0;
+    else if (*(short*)&field_150 != 0)
+    {
+        Hook_5FCB40(node->text_0, text, *(short*)&field_150);
+        node->text_0[*(short*)&field_150] = 0;
+    }
+    else
+        strcpy(node->text_0, text);
+    if (text2 != 0)
+        strcpy(node->text_4, text2);
+    node->value_8 = a4;
+    node->next_24 = 0;
+    node->value_c = a5;
+    node->flag_10 = 0;
+    T4BD030Node* p = (T4BD030Node*)field_f8;
+    if (p == 0)
+        field_f8 = (T4BD4B0Node*)node;
+    else if (I32(0x174) != 0)
+    {
+        T4BD030Node* prev = 0;
+        for (p = (T4BD030Node*)field_f8; p; prev = p, p = p->next_24)
+        {
+            if (CompareStringA(0x400, 1, node->text_0, -1, p->text_0, -1) == 1)
+            {
+                node->next_24 = p;
+                if (prev)
+                    prev->next_24 = node;
+                else
+                    field_f8 = (T4BD4B0Node*)node;
+                break;
+            }
+        }
+        if (p == 0)
+            prev->next_24 = node;
+    }
+    else if (index == 0)
+    {
+        node->next_24 = p;
+        field_f8 = (T4BD4B0Node*)node;
+    }
+    else if (index >= field_fc)
+    {
+        while (1)
+        {
+            T4BD030Node* n = p->next_24;
+            if (n == 0)
+                break;
+            p = n;
+        }
+        p->next_24 = node;
+    }
+    else
+    {
+        int i = 0;
+        while (1)
+        {
+            if (i == index - 1)
+                break;
+            p = p->next_24;
+            i++;
+        }
+        node->next_24 = p->next_24;
+        p->next_24 = node;
+    }
+    field_fc++;
+    Hook_4BBD30(1);
+    slot_008(1);
+    return 1;
+}
+
+#endif  // MATCHED_NATIVE
+
+#undef I32
 
 
 // 0x4B36D0 — replace the +0x100 text buffer for a requested capacity a2.

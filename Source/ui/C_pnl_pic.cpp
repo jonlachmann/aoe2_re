@@ -123,6 +123,80 @@ void C_pnl_pic::M_4B8A80()
     field_1b4 = field_17c - 1;
 }
 
+// 0x4B81C0 — (re)load the picture named at +0xF8 with resource id +0x1FC.
+// Release the old objects (4B83D0); a ".slp" name loads "%s", any other
+// "%s.shp", as a 0x1C shape (51E7F0); with no name the id alone is tried.
+// A valid shape (+0x14) sets +0x208/+0x20C. Otherwise the shape is deleted and
+// "%s.bmp" is loaded as a 0x24 bitmap (4A9AE0) into +0x210: valid (+0x00)
+// sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
+class T4B81C0Shape {
+public:
+    int field_00;
+    int field_04;
+    void* field_08;
+    void* field_0c;
+    void* field_10;
+    unsigned char field_14;
+    char pad_15[0x1c - 0x15];
+    T4B81C0Shape(char* name, int id);
+    ~T4B81C0Shape();
+};
+class T4B81C0Bitmap {
+public:
+    int field_00;
+    char pad_04[0x24 - 0x04];
+    T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
+    ~T4B81C0Bitmap();
+};
+extern char* __cdecl sub_5FCC80(char* s, char* sub);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+
+MATCH_FUNC(0x4B81C0)
+int C_pnl_pic::M_4B81C0()
+{
+    char buf[80];
+    M_4B83D0();
+    if (field_1fc != -1 && *(char*)&field_f8 != 0)
+    {
+        if (sub_5FCC80((char*)&field_f8, ".slp") != 0)
+        {
+            sub_5FCE14(buf, "%s", (char*)&field_f8);
+            field_214 = new T4B81C0Shape(buf, field_1fc);
+        }
+        else
+        {
+            sub_5FCE14(buf, "%s.shp", (char*)&field_f8);
+            field_214 = new T4B81C0Shape(buf, field_1fc);
+        }
+    }
+    if (field_214 == 0 && field_1fc != -1)
+        field_214 = new T4B81C0Shape("", field_1fc);
+    if (field_214 == 0)
+        return 0;
+    if (((T4B81C0Shape*)field_214)->field_14 != 0)
+    {
+        field_20c = 1;
+        field_208 = 1;
+        return 1;
+    }
+    delete (T4B81C0Shape*)field_214;
+    field_214 = 0;
+    sub_5FCE14(buf, "%s.bmp", (char*)&field_f8);
+    T4B81C0Bitmap* bmp = new T4B81C0Bitmap(buf, -1, 0, 0, 0);
+    field_210 = bmp;
+    if (bmp == 0)
+        return 0;
+    if (bmp->field_00 != 0)
+    {
+        field_20c = 0;
+        field_208 = 1;
+        return 1;
+    }
+    delete bmp;
+    field_210 = 0;
+    return 0;
+}
+
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
 class T4B83D0Obj210 {
@@ -269,3 +343,13 @@ int C_pnl_pic::M_4AF510(__int16 a2, char* Source)
 #pragma function(strcpy)
 #pragma function(strlen)
 #pragma function(strlen)
+
+// 0x4AF720 — set state a1's text from string-table id stringId: look it up
+// into a 256-byte buffer through 0x4A2140, then hand it to 0x4AF510.
+MATCH_FUNC(0x4AF720)
+int C_pnl_pic::M_4AF720(__int16 a1, int stringId)
+{
+    char buf[256];
+    Hook_4A2140(stringId, buf, 256);
+    return M_4AF510(a1, buf);
+}

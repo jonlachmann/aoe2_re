@@ -57,6 +57,6 @@ public:
     int field_1cc;                // +0x1CC
 
     void Hook_4B8730();           // unresolved callee at 0x4B8730
-    int Hook_4B8910(int a1, int a2, int a3, int a4);   // 0x4B8910 rectangle layout
+    void Hook_4B8910(int a1, int a2, int a3, int a4);  // 0x4B8910 rectangle layout
     C_vt6230B0* Init_4B9D20();
 };

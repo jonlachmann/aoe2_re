@@ -17,6 +17,57 @@ void C_vt61CAB4::Clear_4058C0()
         this->Hook_405FD0();
 }
 
+#define G ((TGame405B70*)this->field_04)
+// Base object factory; 0x545850 Make_545850 falls back here.
+MATCH_FUNC(0x405B70)
+TObj405B70* C_vt61CAB4::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5)
+{
+#ifndef MATCHED_NATIVE
+    TObj405B70* r;
+    switch (a1->type_6) {
+    case 10:
+        r = new T4029C0(G, a1, a3, a4, a5);
+        break;
+    case 7:
+        if (G->Get_52BDA0()) {
+            G->Get_52BDA0()->M_412BF0(0x258);
+            if (a2)
+                G->Get_52BDA0()->M_416D50(a2->field_04, a2->field_38, a2->field_3C, a2->field_40);
+            else
+                G->Get_52BDA0()->M_416D50(-1, a3, a4, a5);
+        }
+        if (a2)
+            r = new T401170(G, a2, a1->field_34, a1->field_38, 0, a1->field_24,
+                            G->field_08->field_158, G->field_08->field_144, G->field_08->field_14A);
+        else
+            r = new T4012F0(G, a3, a4, a5, a1->field_34, a1->field_38, 0, a1->field_24,
+                            G->field_08->field_158, G->field_08->field_144, G->field_08->field_14A);
+        break;
+    case 4:
+        r = new T4039E0(G, a1, a3, a4, a5);
+        break;
+    case 5:
+        if (a2)
+            r = new T403DE0(G, a1, a2);
+        else
+            r = new T403EF0(G, a1, a3, a4, a5);
+        break;
+    case 21:
+        r = new T4062D0(G, a1);
+        break;
+    case 13:
+        r = new T4056B0(G, a2);
+        break;
+    default:
+        r = 0;
+    }
+    return r;
+#else
+    return 0;
+#endif
+}
+#undef G
+
 MATCH_FUNC(0x4060F0)
 int C_vt61CAB4::Get_4060F0()
 {

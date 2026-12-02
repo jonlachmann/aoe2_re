@@ -33,6 +33,12 @@ public:
     virtual void slot_020();
     virtual void slot_021();
     virtual void Vat_58(int key, int lparam, int alt, int ctrl, int shift);   // slot +0x58
+    virtual void slot_023();
+    virtual void slot_024();
+    virtual void slot_025();
+    virtual void slot_026();
+    virtual void slot_027();
+    virtual void slot28_4B4520(int a1, int a2, int a3, int a4, int a5);   // slot +0x70
 
     char pad_04[0xc - 4];
     int field_0c;                 // +0x0C panel x

@@ -1,7 +1,470 @@
 #include "C_cluster_40F0C0.hpp"
 
+#ifndef MATCHED_NATIVE
+#include <stdio.h>
+#include <stdlib.h>
+// The original calls the CRT function (0x5FD0A0), not the <ctype.h> macro.
+extern "C" int isdigit(int);
+extern "C" int isalpha(int);
+#endif
+
+// Tokenizer: skips blanks, reads a new line on NUL or ';' (comment), returns
+// 2 with the token in `token` and its kind in `state`, 1 at EOF, 0 on error.
+// The `done` flags are what let VC6 thread the loop exits (no rotated header)
+// and share the `*tokp = 0; return 2;` tail between the word and string loops.
+MATCH_FUNC(0x40F1F0)
+int C_cluster_40F0C0::Next_40F1F0()
+{
+#ifndef MATCHED_NATIVE
+    tokp = token;
+    *tokp = 0;
+    state = 0;
+    int done = 0;
+    while (!done) {
+        switch (*cur) {
+        case '\t':
+        case '\n':
+        case ' ':
+            cur++;
+            break;
+        case 0:
+        case ';':
+            line_no++;
+            if (!fgets(line, 0x100, (FILE*)file)) {
+                done = 2;
+                break;
+            }
+            cur = line;
+            break;
+        case '"':
+            state = 4;
+            cur++;
+            done = 1;
+            break;
+        case '(':
+            *tokp = *cur;
+            tokp++;
+            cur++;
+            *tokp = 0;
+            state = 2;
+            return 2;
+        case ')':
+            *tokp = *cur;
+            tokp++;
+            cur++;
+            *tokp = 0;
+            state = 3;
+            return 2;
+        default:
+            *tokp = *cur;
+            tokp++;
+            cur++;
+            state = 1;
+            done = 1;
+            break;
+        }
+    }
+    if (done == 2) {
+        if (file->flag & 0x20) {
+            Error_410570(2, 0);
+            return 0;
+        }
+        return 1;
+    }
+    done = 0;
+    if (state == 1) {
+        while (!done) {
+            switch (*cur) {
+            case 0:
+            case '(':
+            case ')':
+            case ';':
+                done = 1;
+                break;
+            case '\t':
+            case '\n':
+            case ' ':
+                cur++;
+                done = 1;
+                break;
+            default:
+                *tokp = *cur;
+                tokp++;
+                cur++;
+                break;
+            }
+        }
+    } else {
+        while (!done) {
+            char c = *cur;
+            if (c == 0 || c == '\n') {
+                Error_410570(9, 0);
+                return 0;
+            }
+            if (c == '"') {
+                cur++;
+                done = 1;
+            } else {
+                *tokp = c;
+                tokp++;
+                cur++;
+            }
+        }
+    }
+    *tokp = 0;
+    return 2;
+#else
+    return 0;
+#endif
+}
+
 MATCH_FUNC(0x40F4B0)
 bool C_cluster_40F0C0::Check_40F4B0()
 {
     return field_EA4 == 0x32;
+}
+
+MATCH_FUNC(0x40F4F0)
+int C_cluster_40F0C0::Leaf_40F4F0()
+{
+#ifndef MATCHED_NATIVE
+    int r = Next_40F1F0();
+    if (r != 2) {
+        if (r == 1)
+            Error_410570(0x1a, 0);
+        return 0;
+    }
+    if (state != 1) {
+        Error_410570(0xc, 0);
+        return 0;
+    }
+    C_cluster_40F0C0_Sym* s = syms.Find_52C8C0(token, 0);
+    if (!s) {
+        Error_410570(3, token);
+        return 0;
+    }
+    int n = ops2[s->id].Argc_409F40();
+    nodes[depth].kind = 1;
+    nodes[depth].id = s->id;
+    for (int i = 0; i < n; i++) {
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        if (state != 1 && state != 4) {
+            Error_410570(0xc, 0);
+            return 0;
+        }
+        int v;
+        if (state == 4) {
+            if (field_1E0) {
+                v = String_40DFE0(token);
+                if (v == -1) {
+                    Error_410570(0x15, 0);
+                    return 0;
+                }
+            } else {
+                v = 0;
+            }
+        } else if (isdigit(token[0]) || token[0] == '+' || token[0] == '-') {
+            v = atoi(token);
+        } else {
+            C_cluster_40F0C0_Sym* t = Lookup_40F130(token, 2);
+            if (!t) {
+                Error_410570(3, token);
+                return 0;
+            }
+            v = t->id;
+        }
+        switch (i) {
+        case 0:
+            nodes[depth].arg[0] = v;
+            break;
+        case 1:
+            nodes[depth].arg[1] = v;
+            break;
+        case 2:
+            nodes[depth].arg[2] = v;
+            break;
+        case 3:
+            nodes[depth].arg[3] = v;
+            break;
+        }
+    }
+    return Close_40F170();
+#else
+    return 0;
+#endif
+}
+
+// Expression: '(' name args... ')'. A name in table kind 1 is an operator
+// node with one or two sub-expressions; kind 3 is a leaf with up to four
+// numeric/symbolic arguments.
+MATCH_FUNC(0x40F690)
+int C_cluster_40F0C0::Expr_40F690(int open_done)
+{
+#ifndef MATCHED_NATIVE
+    int r;
+    if (!open_done) {
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        if (state != 2) {
+            Error_410570(0xf, 0);
+            return 0;
+        }
+    }
+    r = Next_40F1F0();
+    if (r != 2) {
+        if (r == 1)
+            Error_410570(0x1a, 0);
+        return 0;
+    }
+    if (state != 1) {
+        Error_410570(0xc, 0);
+        return 0;
+    }
+    C_cluster_40F0C0_Sym* s = syms.Find_52C8C0(token, 1);
+    if (s) {
+        nodes[depth].kind = 2;
+        nodes[depth].id = s->id;
+        if (!Push_40F4D0())
+            return 0;
+        if (!Expr_40F690(0))
+            return 0;
+        if (s->id != 0) {
+            if (!Push_40F4D0())
+                return 0;
+            if (!Expr_40F690(0))
+                return 0;
+        }
+    } else {
+        s = syms.Find_52C8C0(token, 3);
+        if (!s) {
+            Error_410570(3, token);
+            return 0;
+        }
+        int n = ops[s->id].Argc_4107E0();
+        nodes[depth].kind = 3;
+        nodes[depth].id = s->id;
+        for (int i = 0; i < n; i++) {
+            r = Next_40F1F0();
+            if (r != 2) {
+                if (r == 1)
+                    Error_410570(0x1a, 0);
+                return 0;
+            }
+            if (state != 1) {
+                Error_410570(0xc, 0);
+                return 0;
+            }
+            int v;
+            if (isdigit(token[0]) || token[0] == '+' || token[0] == '-') {
+                v = atoi(token);
+            } else {
+                C_cluster_40F0C0_Sym* t = Lookup_40F130(token, 2);
+                if (!t) {
+                    Error_410570(3, token);
+                    return 0;
+                }
+                v = t->id;
+            }
+            switch (i) {
+            case 0:
+                nodes[depth].arg[0] = v;
+                break;
+            case 1:
+                nodes[depth].arg[1] = v;
+                break;
+            case 2:
+                nodes[depth].arg[2] = v;
+                break;
+            case 3:
+                nodes[depth].arg[3] = v;
+                break;
+            }
+        }
+    }
+    return Close_40F170();
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x40F8D0)
+int C_cluster_40F0C0::Form_40F8D0()
+{
+#ifndef MATCHED_NATIVE
+    char buf[260];
+    int r = Next_40F1F0();
+    if (r != 2) {
+        if (r == 1)
+            Error_410570(0x1a, 0);
+        return 0;
+    }
+    if (state != 1) {
+        Error_410570(0xd, 0);
+        return 0;
+    }
+    if (strcmp(token, "load") == 0) {
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        if (state != 4) {
+            Error_410570(0xb, 0);
+            return 0;
+        }
+        strcpy(buf, token);
+        if (!Close_40F170())
+            return 0;
+        Push_410430();
+        int res = Load_40EF50(buf);
+        Pop_410390();
+        return res;
+    }
+    if (strcmp(token, "load-random") == 0)
+        return LoadRandom_40FF00();
+    if (strcmp(token, "defrule") == 0) {
+        depth = 0;
+        field_1D4 = -1;
+        rule.Reset_411940();
+        if (!Rule_4101D0())
+            return 0;
+        field_1DC = 1;
+        if (!field_1E0)
+            return 1;
+        rule.field_4 = 1;
+        if (AddRule_40E100(field_1D8, field_1D4, &rule) == -1) {
+            Error_410570(6, 0);
+            return 0;
+        }
+        return 1;
+    }
+    if (strcmp(token, "defconst") == 0) {
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        if (state != 1) {
+            Error_410570(0xc, 0);
+            return 0;
+        }
+        strcpy(buf, token);
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        if (state != 1) {
+            Error_410570(0xc, 0);
+            return 0;
+        }
+        short v;
+        if (isdigit(token[0]) || token[0] == '+' || token[0] == '-') {
+            v = atoi(token);
+        } else {
+            C_cluster_40F0C0_Sym* t = Lookup_40F130(token, 2);
+            if (!t) {
+                Error_410570(3, token);
+                return 0;
+            }
+            v = t->id;
+        }
+        if (!Close_40F170())
+            return 0;
+        if (!field_1E0)
+            return 1;
+        r = AddConst_40EC20(field_1D8, buf, v);
+        if (!r) {
+            Error_410570(r, buf);
+            return 0;
+        }
+        return 1;
+    }
+    Error_410570(4, token);
+    return 0;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x4101D0)
+int C_cluster_40F0C0::Rule_4101D0()
+{
+#ifndef MATCHED_NATIVE
+    int any = 0;
+    int r;
+    for (;;) {
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        if (state != 2) {
+            if (!any) {
+                if (!isalpha(token[0])) {
+                    Error_410570(0xe, 0);
+                    return 0;
+                }
+                if (field_1E0)
+                    field_1D4 = Intern_40F0C0(token);
+            } else {
+                break;
+            }
+        } else {
+            if (any) {
+                if (!Push_40F4D0())
+                    return 0;
+            }
+        }
+        if (!Expr_40F690(1))
+            return 0;
+        any = 1;
+    }
+    if (state != 1 || strcmp(token, "=>") != 0) {
+        Error_410570(7, 0);
+        return 0;
+    }
+    rule.lhs_end = depth + 1;
+    any = 0;
+    for (;;) {
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        if (state != 2)
+            break;
+        if (!Push_40F4D0())
+            return 0;
+        if (!Leaf_40F4F0())
+            return 0;
+        any = 1;
+    }
+    rule.rhs_end = depth + 1;
+    if (!any) {
+        Error_410570(0x11, 0);
+        return 0;
+    }
+    if (state != 3) {
+        Error_410570(8, 0);
+        return 0;
+    }
+    return 1;
+#else
+    return 0;
+#endif
 }

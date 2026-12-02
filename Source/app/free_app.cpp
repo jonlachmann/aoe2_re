@@ -3121,7 +3121,7 @@ public:
 };
 
 #pragma intrinsic(memset, strcpy)
-WIP_FUNC(0x41EFE0)
+MATCH_FUNC(0x41EFE0)
 int S_41EFE0::M_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6)
 {
     T41EFE0Font font;
@@ -3133,16 +3133,16 @@ int S_41EFE0::M_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6)
     font.lfWidth = 0;
     font.lfEscapement = 0;
     font.lfOrientation = 0;
+    font.lfWeight = a4;
+    font.lfItalic = (unsigned char)a6;
     font.lfUnderline = 0;
+    font.lfStrikeOut = (unsigned char)a5;
+    font.lfCharSet = charset;
     font.lfOutPrecision = 0;
     font.lfClipPrecision = 0;
-    font.lfStrikeOut = (unsigned char)a5;
     font.lfQuality = 2;
     font.lfPitchAndFamily = 2;
-    font.lfWeight = a4;
-    font.lfCharSet = charset;
-    font.lfItalic = (unsigned char)a6;
-    strcpy(font.lfFaceName, (char*)a2);
+    strcpy(font.lfFaceName, a2);
     return g_61c03c(&font);
 }
 
@@ -3153,7 +3153,7 @@ int S_41EFE0::M_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6)
 // contains "I"/"i", then run the 0x41EFE0 font setup with
 // (a1, firstfield, converted, size, a3, italic).
 extern char* __cdecl sub_5FCC80(char* a1, char* a2);
-WIP_FUNC(0x41EEE0)
+MATCH_FUNC(0x41EEE0)
 int S_41EFE0::M_41EEE0(int a1, int a2, int a3)
 {
     char field3[0xc];
@@ -3165,16 +3165,8 @@ int S_41EFE0::M_41EEE0(int a1, int a2, int a3)
     Vt_09(a2 + 1, field2, 0xa);
     int converted = (int)sub_5FD067(field2);
     Vt_09(a2 + 2, field3, 0xa);
-    int size;
-    if (sub_5FCC80(field3, (char*)ADDR(0x64d8e4)) != 0)
-        size = 0x2bc;
-    else
-    {
-        int small = (int)sub_5FCC80(field3, (char*)ADDR(0x64d8e0));
-        size = 0x190;
-        if (small != 0)
-            size = 0x2bc;
-    }
+    int size = (sub_5FCC80(field3, (char*)ADDR(0x64d8e4)) != 0 ||
+                sub_5FCC80(field3, (char*)ADDR(0x64d8e0)) != 0) ? 0x2bc : 0x190;
     int italic = (sub_5FCC80(field3, (char*)ADDR(0x64d8dc)) != 0 ||
                   sub_5FCC80(field3, (char*)ADDR(0x64d8d8)) != 0) ? 1 : 0;
     return M_41EFE0(a1, field1, converted, size, a3, italic);
@@ -3189,5 +3181,22 @@ int S_41EFE0::M_41EEE0(int a1, int a2, int a3)
 
 
 
+
+// 0x411A40 — initialise an 0x50-word slot table: the argument goes into the
+// first word and the remaining 80 slots are filled with -1.
+class S411A40 {
+public:
+    int field_0;                  // +0x00
+    int array_4[0x50];            // +0x04..+0x143
+    S411A40* Init_411A40(int v);
+};
+MATCH_FUNC(0x411A40)
+S411A40* S411A40::Init_411A40(int v)
+{
+    field_0 = v;
+    for (int i = 0; i < 0x50; i++)
+        array_4[i] = -1;
+    return this;
+}
 
 #pragma function(memset, strcpy)

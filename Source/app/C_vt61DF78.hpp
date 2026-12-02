@@ -20,6 +20,9 @@ public:
     int M_42D210();
 };
 
+// Mouse point unpacked from a WM_* lParam by 0x41F780.
+struct TMousePt41F780 { int x; int y; };
+
 class C_vt61DF78 {
 public:
     virtual void slot_000();
@@ -44,9 +47,9 @@ public:
     virtual void slot_019();
     virtual void slot_020();
     virtual void slot_021();
-    virtual void slot_022();
+    virtual void slot22_421FC0(int w, int h);
     virtual void slot_023();
-    virtual void slot_024();
+    virtual int slot24_41E2D0();
     virtual void slot_025();
     virtual void slot_026();
     virtual void slot_027();
@@ -79,7 +82,7 @@ public:
     virtual void slot_050();
     virtual int slot_051(void* msg);
     virtual int slot_052();
-    virtual void slot_053();
+    virtual int slot53_4205E0(int hwnd, int msg, int wParam, int lParam);
     virtual void slot_054();
     virtual void slot_055();
     virtual void slot_056();
@@ -95,7 +98,7 @@ public:
     virtual void slot_066();
     virtual void slot_067();
     virtual void slot_068();
-    virtual void slot_069();
+    virtual void slot_069(int x, int y, int left, int right, int ctrl, int shift);
     virtual void slot_070();
     virtual void slot_071();
     virtual int slot_072(int a, int b);
@@ -149,10 +152,15 @@ public:
     void Init_41EB30();
     void Set_41F610(int a, int b);
     bool M_4208D0(int a, int b, int c, int d);
+    int M_4208F0(int a1, int a2, int a3, int a4);
+    void M_420FA0();
     bool M_420CD0(int a, int b, int c, int d);
     bool M_420CF0(int a, int b, int c, int d);
     void SetText_4213B0();
     void Wrap_4213D0();
     char* ClearGlobal_421A40();
     void M_5E2CC0(int a, int b);
+    void M_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,
+                  int* ctrl, int* shift);
+    int M_4222C0(int id, int a2, int a3);
 };

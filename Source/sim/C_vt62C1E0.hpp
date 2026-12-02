@@ -127,6 +127,8 @@ public:
     C_vt62C1E0* NewApp(void* parent, int flag);
     C_vt62C1E0* M_5B0EC0(void* parent, int flag) { return NewApp(parent, flag); }
     int M_5B17D0();              // game-session bring-up 0x5B17D0
+    int M_5B1D40();              // 0x5B1D40 slot30 override (command-line extras)
+    void M_5B5AB0();             // 0x5B5AB0 timing-stats strings into +0x19B8/+0x430
     int M_5BB2D0();              // 0x5BB2D0 idle tick (vtable slot +0xD0)
     void Hook_5BAD80(int a1);     // unresolved callee at 0x5BAD80
     void M_5BAEE0(char* src);     // inline strcpy into +0x1240
@@ -163,4 +165,8 @@ public:
     void M_5BB080(int a1, char* a2);
     void M_5BC500();
     int LoadSounds_5B1EB0();     // 0x5B1EB0 vtable slot +0xA8 (overrides 0x41E5D0)
+    void M_5B1560(int a1);       // 0x5B1560 unregister the dialog/screen panels
+    int M_5B4590(int id, char* name); // 0x5B4590 start a multimedia screen / AVI
+    int M_5B50D0(int a1);        // 0x5B50D0 open the scenario-editor screen
+    int M_5B88C0(int a1);        // 0x5B88C0 game start (launch record)
 };

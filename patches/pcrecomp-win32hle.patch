@@ -1,7 +1,16 @@
 diff --git a/runtime/win32hle/ddraw.c b/runtime/win32hle/ddraw.c
-index a5ed04c..6212f8c 100644
+index a5ed04c..0e2ed80 100644
 --- a/runtime/win32hle/ddraw.c
 +++ b/runtime/win32hle/ddraw.c
+@@ -32,7 +32,7 @@
+ #define DDERR_UNSUPPORTED       0x80004001u
+ #define DDERR_NOTFOUND          0x887600FFu
+ #define DDERR_NOPALETTEATTACHED 0x8876023Cu
+-#define DDERR_NOCLIPPERATTACHED 0x88760082u
++#define DDERR_NOCLIPPERATTACHED 0x88760238u   /* MAKE_DDHRESULT(568) */
+ #define DDERR_NOCOLORKEY        0x887600D7u
+ #define DDERR_NOTLOCKED         0x887602ACu
+ #define DDERR_GENERIC           0x80004005u
 @@ -566,6 +566,9 @@ static void sf_Blt(void) {                               /* (this, dstRect, src,
      if ((fl & DDBLT_KEYSRCOVERRIDE) && fx) keyed = 1, lo = MEM32(fx + 92), hi = MEM32(fx + 96);
      else if ((fl & DDBLT_KEYSRC) && s->ck_src) keyed = 1, lo = s->ck_lo, hi = s->ck_hi;

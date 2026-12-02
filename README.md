@@ -35,6 +35,14 @@ export AOE2_GAME_DIR=/absolute/path/to/your/local/game-install
 ./Scripts/run_mac.sh
 ```
 
+To just play:
+
+```bash
+./Scripts/sync_game_data.sh /absolute/path/to/your/local/game-install  # once: copies into git-ignored game/
+RELEASE=1 ./Scripts/build_boot.sh   # optimized, no trace instrumentation -> build/release/aoe_boot
+./Scripts/play_mac.sh               # runs until you quit; log in build/play.log
+```
+
 The build uses native host architecture (`arm64` on Apple Silicon), Homebrew
 `sdl2-compat`/`sdl2_ttf`, and runtime sources fetched into git-ignored `refs/`.
 No proprietary game files are tracked by this repository. The game's

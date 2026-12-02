@@ -13,6 +13,865 @@ int C_vt61D890::M_415750(int unused)
     return 1;
 }
 
+// ---- 0x417A40: unit-AI notify handler (processNotify(event, time)) ----
+// View types for this body (offsets from the asm); S417A40AI is a view of
+// C_vt61D890 itself. The catalog cuts this function at 0x4181C7 (1927 bytes);
+// the real body runs to 0x418781 plus the switch tables (0x418784/0x4187B0).
+struct S417A40Pt { int x, y, z; };
+struct S417A40Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
+class S417A40Obj;
+class S417A40Grp { public: int F_46E810(int a); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
+class S417A40World { public: S417A40Obj* Get_5EA420(int id); S417A40Grp* Get_5EB0F0(int id); };
+class S417A40Player {
+public:
+    virtual void q_0(); virtual void q_4(); virtual void q_8(); virtual void q_C(); virtual void q_10(); virtual void q_14(); virtual void q_18();
+    virtual int IsEnemy_1C(int id);   // +0x1C
+    virtual void q_20(); virtual void q_24(); virtual void q_28(); virtual void q_2C(); virtual void q_30(); virtual void q_34(); virtual void q_38(); virtual void q_3C();
+    virtual void q_40(); virtual void q_44(); virtual void q_48(); virtual void q_4C(); virtual void q_50(); virtual void q_54(); virtual void q_58(); virtual void q_5C();
+    virtual void q_60(); virtual void q_64(); virtual void q_68(); virtual void q_6C(); virtual void q_70(); virtual void q_74(); virtual void q_78(); virtual void q_7C();
+    virtual void q_80(); virtual void q_84(); virtual void q_88(); virtual void q_8C(); virtual void q_90(); virtual void q_94(); virtual void q_98(); virtual void q_9C();
+    virtual void q_A0(); virtual void q_A4(); virtual void q_A8(); virtual void q_AC(); virtual void q_B0(); virtual void q_B4(); virtual void q_B8(); virtual void q_BC();
+    virtual void q_C0(); virtual void q_C4(); virtual void q_C8(); virtual void q_CC(); virtual void q_D0(); virtual void q_D4(); virtual void q_D8(); virtual void q_DC();
+    virtual void q_E0(); virtual void q_E4(); virtual void q_E8(); virtual void q_EC(); virtual void q_F0(); virtual void q_F4(); virtual void q_F8(); virtual void q_FC();
+    virtual void q_100(); virtual void q_104(); virtual void q_108(); virtual void q_10C(); virtual void q_110(); virtual void q_114(); virtual void q_118();
+    virtual void Notify_11C(int a, int b, int type, int p1, int p2, int p3);   // +0x11C
+    int F_48F970();
+    char pad_04[0x88];
+    S417A40World* world_8c;          // +0x8c
+    char pad_90[0xc];
+    int id_9c;                       // +0x9c
+};
+class S417A40Master { public: char pad_00[4]; char class_4; char pad_05[0xb]; short id_10; char pad_12[4]; short type_16; };
+class S417A40Act {
+public:
+    virtual void a_0(); virtual void a_4(); virtual void a_8(); virtual void a_C(); virtual void a_10(); virtual void a_14(); virtual void a_18(); virtual void a_1C();
+    virtual void a_20(); virtual void a_24(); virtual void a_28(); virtual void a_2C(); virtual void a_30(); virtual void a_34(); virtual void a_38(); virtual void a_3C();
+    virtual void a_40(); virtual void a_44(); virtual void a_48(); virtual void a_4C(); virtual void a_50(); virtual void a_54(); virtual void a_58(); virtual void a_5C();
+    virtual void a_60(); virtual void a_64(); virtual void a_68(); virtual void a_6C(); virtual void a_70(); virtual void a_74(); virtual void a_78(); virtual void a_7C();
+    virtual void a_80(); virtual void a_84(); virtual void a_88(); virtual void a_8C(); virtual void a_90(); virtual void a_94(); virtual void a_98(); virtual void a_9C();
+    virtual void a_A0(); virtual void a_A4(); virtual void a_A8(); virtual void a_AC(); virtual void a_B0(); virtual void a_B4(); virtual void a_B8(); virtual void a_BC();
+    virtual int V_C0(int id, int f);   // +0xC0
+};
+class S417A40Obj {
+public:
+    virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_C(); virtual void u_10(); virtual void u_14(); virtual void u_18(); virtual void u_1C();
+    virtual void u_20(); virtual void u_24(); virtual void u_28(); virtual void u_2C(); virtual void u_30(); virtual void u_34(); virtual void u_38(); virtual void u_3C();
+    virtual void u_40(); virtual void u_44(); virtual void u_48(); virtual void u_4C(); virtual void u_50(); virtual void u_54(); virtual void u_58(); virtual void u_5C();
+    virtual void u_60(); virtual void u_64(); virtual void u_68(); virtual void u_6C(); virtual void u_70(); virtual void u_74(); virtual void u_78(); virtual void u_7C();
+    virtual void u_80(); virtual void u_84(); virtual void u_88(); virtual void u_8C(); virtual void u_90(); virtual void u_94(); virtual void u_98(); virtual void u_9C();
+    virtual void u_A0(); virtual void u_A4(); virtual void u_A8(); virtual void u_AC(); virtual void u_B0(); virtual void u_B4(); virtual void u_B8(); virtual void u_BC();
+    virtual void u_C0(); virtual void u_C4(); virtual void u_C8(); virtual void u_CC(); virtual void u_D0(); virtual void u_D4(); virtual void u_D8(); virtual void u_DC();
+    virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
+    virtual void u_100(); virtual void u_104();
+    virtual void V_108(int f);   // +0x108
+    virtual void u_10C(); virtual void u_110(); virtual void u_114();
+    virtual float V_118();   // +0x118
+    virtual void u_11C();
+    virtual float V_120(S417A40Obj* o);   // +0x120
+    virtual float V_124();   // +0x124
+    virtual float V_128();   // +0x128
+    virtual void u_12C(); virtual void u_130(); virtual void u_134(); virtual void u_138(); virtual void u_13C(); virtual void u_140(); virtual void u_144(); virtual void u_148();
+    virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C(); virtual void u_160(); virtual void u_164(); virtual void u_168();
+    virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual void u_178(); virtual void u_17C(); virtual void u_180(); virtual void u_184(); virtual void u_188();
+    virtual void u_18C(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19C(); virtual void u_1A0(); virtual void u_1A4(); virtual void u_1A8();
+    virtual void u_1AC(); virtual void u_1B0();
+    virtual void V_1B4();   // +0x1B4
+    virtual void u_1B8();
+    virtual int V_1BC(int id, float range, int a, int b, int c, int d);   // +0x1BC
+    virtual void u_1C0(); virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
+    virtual void u_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void u_1EC(); virtual void u_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual void u_1FC();
+    virtual void u_200(); virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
+    virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238();
+    virtual S417A40Pt Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
+    S417A40Act* Act_52BDA0();
+    int id_04;                       // +0x04
+    S417A40Master* master_08;        // +0x08
+    S417A40Player* owner_0c;         // +0x0c
+    char pad_10[0x20];
+    float f_30;                      // +0x30
+    char pad_34[4];
+    float x_38, y_3c;                // +0x38
+    char pad_40[0x38];
+    int field_78;                    // +0x78
+};
+class S417A40AI {
+public:
+    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18();
+    virtual void V_1C(S417A40Notify* n);   // +0x1C
+    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
+    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
+    virtual int V_40(int id, int a, int b, int c);   // +0x40
+    virtual int V_44(int* a, int* b, int f);   // +0x44
+    virtual void m_48(); virtual void m_4C(); virtual void m_50();
+    virtual void V_54(int f);   // +0x54
+    virtual int V_58(int id, int f);   // +0x58
+    virtual void m_5C(); virtual void m_60();
+    virtual int V_64(int id, int f);   // +0x64
+    virtual void m_68(); virtual void m_6C(); virtual void m_70(); virtual void m_74(); virtual void m_78();
+    virtual int V_7C(int a, int b, int f);   // +0x7C
+    virtual void m_80(); virtual void m_84(); virtual void m_88();
+    virtual int V_8C(float x, float y, float z, float range, int a, int b);   // +0x8C
+    virtual void m_90(); virtual void m_94(); virtual void m_98(); virtual void m_9C();
+    virtual int V_A0(int a, int b);   // +0xA0
+    virtual void m_A4(); virtual void m_A8(); virtual void m_AC(); virtual void m_B0(); virtual void m_B4(); virtual void m_B8();
+    virtual int V_BC(int id);   // +0xBC
+    virtual void m_C0(); virtual void m_C4(); virtual void m_C8(); virtual void m_CC(); virtual void m_D0(); virtual void m_D4();
+    virtual int V_D8(int a);   // +0xD8
+    void F_412BF0(int v);
+    void F_413580(S417A40Notify* n);
+    int F_413810(S417A40Pt p);
+    void F_4156B0(int a, int b);
+    void F_416D20();
+    void F_417250(int id);
+    void F_419700(unsigned long t);
+    S417A40Obj* Lookup_419790(int id);
+    void F_419820();
+
+    S417A40Obj* unit_04;             // +0x04
+    char pad_08[8];
+    int field_10;                    // +0x10
+    char pad_14[0x14];
+    int order_28;                    // +0x28
+    int field_2c;                    // +0x2c
+    int field_30;                    // +0x30
+    int target_34;                   // +0x34
+    int field_38;                    // +0x38
+    float tx_3c, ty_40, tz_44;       // +0x3c
+    float range_48;                  // +0x48
+    char pad_4c[4];
+    int field_50;                    // +0x50
+    char pad_54[8];
+    int field_5c;                    // +0x5c
+    char pad_60[0x3c];
+    int* arr_9c;                     // +0x9c
+    int num_a0;                      // +0xa0
+    char pad_a4[4];
+    int max_a8;                      // +0xa8
+    char pad_ac[0xc0];
+    float hx_16c, hy_170;            // +0x16c
+    char pad_174[0x18];
+    int field_18c;                   // +0x18c
+
+    int Contains(int v) {
+        for (int i = 0; i < num_a0; i++) {
+            if (i >= max_a8) return 0;
+            if (arr_9c[i] == v) return 1;
+        }
+        return 0;
+    }
+    void Add(int v) {
+        if (num_a0 > max_a8 - 1) {
+            int need = num_a0 + 1;
+            int size;
+            if (need < max_a8) size = need;
+            else size = max_a8 + 32 > need ? max_a8 + 32 : need;
+            int* p = new int[size];
+            if (p != 0) {
+                for (int i = 0; i < max_a8 && i < size; i++)
+                    p[i] = arr_9c[i];
+                delete[] arr_9c;
+                arr_9c = p;
+                max_a8 = size;
+            }
+        }
+        arr_9c[num_a0] = v;
+        num_a0++;
+    }
+    void AddUnique(int v) { if (!Contains(v)) Add(v); }
+    void Remove(int v) {
+        int i;
+        for (i = 0; i < max_a8; i++)
+            if (arr_9c[i] == v) break;
+        if (i < max_a8) {
+            for (; i < max_a8 - 1; i++)
+                arr_9c[i] = arr_9c[i + 1];
+            num_a0--;
+            if (num_a0 < 0) num_a0 = 0;
+        }
+    }
+};
+
+// WIP: same blocks/statements as the original; remaining diff: frame 0x2c vs 0x30
+// (original has one extra unused slot at +0x24), notify ptr in ebx vs edi / -1 cached
+// in edi vs ebx, and VC6 tail-merge placement in cases 0x1F9/0x1FA/0x1FB (original
+// keeps the shared F_416D20+V_54(1)+V_1C block inside 0x1F9; ours lands at the end).
+WIP_FUNC(0x417A40)
+int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
+{
+    S417A40AI* self = (S417A40AI*)this;
+    int caller;
+    int busy = 0;
+    S417A40Grp* grp = 0;
+    if (self->unit_04->field_78 != -1) {
+        grp = self->unit_04->owner_0c->world_8c->Get_5EB0F0(self->unit_04->field_78);
+        if (grp != 0 && (grp->F_46E810(0) == 0 || grp->field_f4 == 1))
+            busy = 1;
+    }
+    S417A40Obj* tgt = 0;
+    if (self->target_34 > -1)
+        tgt = self->unit_04->owner_0c->world_8c->Get_5EA420(self->target_34);
+
+    switch (n->type_8) {
+    case 500:
+    case 527: {
+        int already = self->Contains(n->caller_0);
+        self->V_1C(n);
+        self->F_413580(n);
+        self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x201, n->caller_0, 0, 0);
+        self->AddUnique(n->caller_0);
+        self->unit_04->V_108(1);
+        if (n->p2_10 <= 0) {
+            self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x209, n->caller_0, 0, 0);
+            self->F_419700(time);
+            return 4;
+        }
+        S417A40Obj* obj = self->Lookup_419790(n->caller_0);
+        if (obj == 0)
+            break;
+        if (self->unit_04->owner_0c->IsEnemy_1C(obj->owner_0c->id_9c) == 1)
+            break;
+        if (!already && self->unit_04->owner_0c->F_48F970() == 0 && self->target_34 != n->caller_0 && !busy)
+            self->F_417250(n->caller_0);
+        if (self->field_30 == 600 && self->target_34 == n->caller_0)
+            break;
+        if (self->order_28 != -1 && self->order_28 != 0x2C7 && self->unit_04->owner_0c->F_48F970() == 0)
+            break;
+        if (grp != 0 && self->unit_04->owner_0c->F_48F970() == 0 && grp->F_46E810(1) == 0)
+            break;
+        if (self->unit_04->owner_0c->F_48F970() == 1 && self->order_28 == 0x2C1 && obj->owner_0c->id_9c != 0)
+            break;
+        caller = n->caller_0;
+        if (self->field_18c == -1)
+            self->field_18c = self->F_413810(tgt != 0 ? tgt->Pos_23C(0, 0, 0, &caller, 1, 1, 0)
+                                                      : self->unit_04->Pos_23C(0, 0, 0, &caller, 1, 1, 0));
+        if (self->field_18c == -1 && self->target_34 == -1 && self->order_28 == -1 && self->field_30 == -1) {
+            if (self->unit_04->V_118() < 0.0000001f)
+                break;
+            return self->V_A0(1, -1) == 1 ? 3 : 2;
+        }
+        if (self->field_18c != n->caller_0)
+            break;
+        int r = self->unit_04->V_1BC(n->caller_0, self->unit_04->V_128(), 0, -1, -1, 0);
+        if (tgt == 0) {
+            if (r == 1) {
+                if (self->order_28 == 0x2C7)
+                    self->F_419820();
+                if (self->V_58(n->caller_0, 1) == 1)
+                    self->order_28 = -1;
+                return 3;
+            }
+            if (self->field_30 != 0x262)
+                self->V_A0(1, -1);
+            return 3;
+        }
+        if (r == 0)
+            break;
+        short t = tgt->master_08->type_16;
+        if ((t == 3 || t == 0x1B || t == 0x34) && self->unit_04->owner_0c->F_48F970() == 0) {
+            if (self->order_28 == 0x2C7)
+                self->F_419820();
+            if (self->V_58(n->caller_0, 1) == 1)
+                self->order_28 = -1;
+            return 3;
+        }
+        if (self->unit_04->owner_0c->F_48F970() != 1)
+            break;
+        if (tgt->master_08->id_10 == 0x114)
+            break;
+        if (tgt->master_08->type_16 == 0x34 && obj->master_08->type_16 == 0x34)
+            break;
+        if (obj->master_08->class_4 == 0x3C)
+            break;
+        if (obj->master_08->type_16 == 0x34) {
+            short ut = self->unit_04->master_08->type_16;
+            if (ut != 0xD && ut != 0x36 && ut != 0x16)
+                break;
+        }
+        char tgtAct = tgt->Act_52BDA0() != 0 && tgt->Act_52BDA0()->V_C0(self->unit_04->id_04, 1) != 0;
+        if ((tgt->V_124() == 0.0f || self->unit_04->V_120(tgt) == 0.0f) && !tgtAct && r == 1) {
+            if (self->order_28 == 0x2C7)
+                self->F_419820();
+            if (self->V_58(n->caller_0, 1) == 1)
+                self->order_28 = -1;
+        }
+        float d1 = tgt->V_120(self->unit_04);
+        float q1;
+        if (d1 > 0.0f)
+            q1 = tgt->f_30 / d1;
+        else
+            q1 = 25000.0f;
+        char objAct = obj->Act_52BDA0() != 0 && obj->Act_52BDA0()->V_C0(self->unit_04->id_04, 1) != 0;
+        float d2 = obj->V_120(self->unit_04);
+        float q2;
+        if (d2 > 0.0f)
+            q2 = obj->f_30 / d2;
+        else
+            q2 = 25000.0f;
+        if (tgtAct)
+            break;
+        if (!(q2 < q1) && !objAct)
+            break;
+        if (r != 1)
+            break;
+        if (self->order_28 == 0x2C7)
+            self->F_419820();
+        if (self->V_58(n->caller_0, 1) == 1) {
+            self->order_28 = -1;
+            return 2;
+        }
+        break;
+    }
+    case 0x1FA:
+        if (self->order_28 != -1 || (grp != 0 && grp->field_33c != -1)) {
+            self->hx_16c = self->unit_04->x_38;
+            self->hy_170 = self->unit_04->y_3c;
+        }
+        if (self->order_28 == 0x2BC && n->p1_c == 600) {
+            int k = self->V_D8(0);
+            if (k == 6)
+                return 0xD;
+            if (k == 5) {
+                self->F_416D20();
+                self->V_54(0);
+                return 2;
+            }
+        } else if ((self->order_28 != -1 && self->field_30 == n->p1_c && self->field_30 + 100 == self->order_28)
+                   || (self->order_28 == -1 && self->field_30 == n->p1_c)) {
+            self->F_416D20();
+            self->V_54(1);
+            return 2;
+        } else if (self->order_28 == 0x2D4 && n->p1_c == 0x262) {
+            self->F_416D20();
+            self->V_54(0);
+            return 2;
+        } else if (self->order_28 == 0x2BD && n->p1_c == 0x262) {
+            self->F_412BF0(-1);
+            return 2;
+        } else if (n->p1_c == 600) {
+            self->F_416D20();
+            self->V_54(1);
+            return 2;
+        }
+        break;
+    case 0x1F9:
+        if (self->order_28 == 0x2DA)
+            self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
+        if (self->order_28 != -1 || (grp != 0 && grp->field_33c != -1)) {
+            self->hx_16c = self->unit_04->x_38;
+            self->hy_170 = self->unit_04->y_3c;
+        }
+        if ((self->order_28 == 0x2BC || self->field_30 == 600) && n->p1_c == 600) {
+            int k = self->V_D8(0);
+            if (k == 5) {
+                if (self->unit_04->owner_0c->F_48F970() != 0
+                    && self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) != 0) {
+                    self->field_50 = self->order_28;
+                    self->order_28 = -1;
+                    self->field_2c = -1;
+                    return 2;
+                }
+                self->F_416D20();
+                self->V_54(1);
+                return 2;
+            }
+            if (k == 6)
+                return 0xD;
+        } else if ((self->order_28 != -1 && self->field_30 + 100 == self->order_28)
+                   || (self->order_28 == -1 && self->field_30 == n->p1_c)) {
+            self->F_416D20();
+            self->V_54(1);
+            self->V_1C(n);
+            return 2;
+        } else if (self->order_28 == 0x2D4 && n->p1_c == 0x262) {
+            self->F_416D20();
+            self->V_54(0);
+            self->V_1C(n);
+            return 2;
+        } else if (self->order_28 == 0x2BD && n->p1_c == 0x262) {
+            self->F_412BF0(-1);
+            return 2;
+        } else if (n->p1_c == 600) {
+            self->F_416D20();
+            self->V_54(1);
+            return 2;
+        }
+        break;
+    default:
+        self->F_416D20();
+        self->V_54(1);
+        self->V_1C(n);
+        return 2;
+    case 0x1FB:
+        if (self->order_28 == 0x2BC && n->p1_c == 600) {
+            if (self->V_D8(0) == 5) {
+                if (self->unit_04->owner_0c->F_48F970() != 0
+                    && self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) != 0) {
+                    self->field_50 = self->order_28;
+                    self->order_28 = -1;
+                    self->field_2c = -1;
+                    return 2;
+                }
+                self->F_416D20();
+                self->V_54(1);
+                return 2;
+            }
+        } else if ((self->order_28 != -1 && self->field_30 + 100 == self->order_28)
+                   || (self->order_28 == -1 && self->field_30 == n->p1_c)) {
+            self->F_416D20();
+            self->V_54(1);
+            self->V_1C(n);
+            return 2;
+        } else if (self->order_28 == 0x2D4 && n->p1_c == 0x262) {
+            self->F_416D20();
+            self->V_54(0);
+            self->V_1C(n);
+            return 2;
+        } else if (self->order_28 == 0x2BD && n->p1_c == 0x262) {
+            self->F_412BF0(-1);
+            return 2;
+        } else if (n->p1_c == 600) {
+            self->F_416D20();
+            self->V_54(1);
+            return 2;
+        }
+        break;
+    case 0x202: {
+        int act = self->field_30;
+        if (act == 0x25D || act == 0x26F || act == 0x276) {
+            int a, b;
+            if (self->V_44(&a, &b, 1) == 1) {
+                self->F_4156B0(a, b);
+                float sy = self->ty_40;
+                float sx = self->tx_3c;
+                if (self->V_7C(a, b, 1) == 0) {
+                    self->F_416D20();
+                    self->V_54(1);
+                    self->V_1C(n);
+                }
+                self->field_30 = act;
+                if (act == 0x276) {
+                    self->tx_3c = sx;
+                    self->ty_40 = sy;
+                }
+                return 3;
+            }
+            if (self->order_28 == 0x2DA) {
+                self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
+                self->hx_16c = self->unit_04->x_38;
+                self->hy_170 = self->unit_04->y_3c;
+            }
+        } else {
+            if (act != 0x261)
+                break;
+            int id = self->field_38;
+            if (id == -1)
+                id = self->field_5c;
+            int r = self->V_BC(id);
+            if (r != -1)
+                r = self->V_40(r, n->p3_14, -1, 0);
+            else
+                r = self->V_3C(id, -1, -1, -1, -1, 0);
+            if (r != -1 && self->V_64(r, 1) == 1)
+                return 3;
+        }
+        self->F_416D20();
+        self->V_54(1);
+        self->V_1C(n);
+        return 2;
+    }
+    case 0x20B:
+        self->unit_04->V_1B4();
+        self->F_416D20();
+        self->V_54(1);
+        self->F_419700(time);
+        self->field_10 = 0;
+        return 2;
+    case 0x1FE:
+        self->unit_04->V_1B4();
+        self->F_416D20();
+        self->V_54(1);
+        return 2;
+    case 600:
+        self->AddUnique(n->caller_0);
+        self->unit_04->V_108(1);
+        return 2;
+    case 0x2BB:
+        if (self->Contains(n->caller_0))
+            self->Remove(n->caller_0);
+        break;
+    case 0x1F6: case 0x1F7: case 0x1F8: case 0x1FC: case 0x1FD: case 0x1FF: case 0x200: case 0x203:
+    case 0x259: case 0x25A: case 0x25B: case 0x25C: case 0x25D: case 0x25E: case 0x25F: case 0x260:
+    case 0x261: case 0x262: case 0x265: case 0x266: case 0x267: case 0x268: case 0x269:
+        break;
+    }
+    return 2;
+}
+
+// ---- 0x418930 (vtable slot +0xDC): unit-AI order/target update ----
+// View types for this one body; offsets come from the asm. S418930AI is a
+// view of C_vt61D890 itself (vptr, +0x04 unit, order state at +0x28..+0x4C,
+// leash/home data at +0x169..+0x188); fold it into the class once the other
+// slots of 0x61D890 are reconstructed. The two Pos_23C views exist because the
+// original calls slot +0x23C on the unit with 1 arg and with 7 args (two
+// different derived interfaces at the same slot).
+struct S418930Pt { int x, y, z; };
+
+class S418930Clock { public: char pad_00[0x10]; unsigned int time_10; };
+class S418930Player {
+public:
+    virtual void P_0(); virtual void P_4(); virtual void P_8(); virtual void P_C(); virtual void P_10(); virtual void P_14(); virtual void P_18();
+    virtual int IsEnemy_1C(int id);   // +0x1C
+    int F_48F970();
+    char pad_04[0x84];
+    int field_88;                    // +0x88
+    S418930Clock* clock_8c;          // +0x8c
+    char pad_90[0xc];
+    int id_9c;                       // +0x9c
+};
+class S418930Master { public: char pad_00[0x16]; short type_16; };
+class S418930Act { public: virtual void A0(); virtual void A4(); virtual void A8(); virtual void AC();
+  virtual void A10(); virtual void A14(); virtual void A18(); virtual void A1C(); virtual void A20();
+  virtual void A24(); virtual void A28(); virtual void A2C(); virtual void A30(); virtual void A34();
+  virtual int Find_38(int a); };
+class S418930Obj;
+class S418930ObjB {
+public:
+    virtual void B_0(); virtual void B_4(); virtual void B_8(); virtual void B_C(); virtual void B_10(); virtual void B_14(); virtual void B_18(); virtual void B_1C();
+    virtual void B_20(); virtual void B_24(); virtual void B_28(); virtual void B_2C(); virtual void B_30(); virtual void B_34(); virtual void B_38(); virtual void B_3C();
+    virtual void B_40(); virtual void B_44(); virtual void B_48(); virtual void B_4C(); virtual void B_50(); virtual void B_54(); virtual void B_58(); virtual void B_5C();
+    virtual void B_60(); virtual void B_64(); virtual void B_68(); virtual void B_6C(); virtual void B_70(); virtual void B_74(); virtual void B_78(); virtual void B_7C();
+    virtual void B_80(); virtual void B_84(); virtual void B_88(); virtual void B_8C(); virtual void B_90(); virtual void B_94(); virtual void B_98(); virtual void B_9C();
+    virtual void B_A0(); virtual void B_A4(); virtual void B_A8(); virtual void B_AC(); virtual void B_B0(); virtual void B_B4(); virtual void B_B8(); virtual void B_BC();
+    virtual void B_C0(); virtual void B_C4(); virtual void B_C8(); virtual void B_CC(); virtual void B_D0(); virtual void B_D4(); virtual void B_D8(); virtual void B_DC();
+    virtual void B_E0(); virtual void B_E4(); virtual void B_E8(); virtual void B_EC(); virtual void B_F0(); virtual void B_F4(); virtual void B_F8(); virtual void B_FC();
+    virtual void B_100(); virtual void B_104(); virtual void B_108(); virtual void B_10C(); virtual void B_110(); virtual void B_114(); virtual void B_118(); virtual void B_11C();
+    virtual void B_120(); virtual void B_124(); virtual void B_128(); virtual void B_12C(); virtual void B_130(); virtual void B_134(); virtual void B_138(); virtual void B_13C();
+    virtual void B_140(); virtual void B_144(); virtual void B_148(); virtual void B_14C(); virtual void B_150(); virtual void B_154(); virtual void B_158(); virtual void B_15C();
+    virtual void B_160(); virtual void B_164(); virtual void B_168(); virtual void B_16C(); virtual void B_170(); virtual void B_174(); virtual void B_178(); virtual void B_17C();
+    virtual void B_180(); virtual void B_184(); virtual void B_188(); virtual void B_18C(); virtual void B_190(); virtual void B_194(); virtual void B_198(); virtual void B_19C();
+    virtual void B_1A0(); virtual void B_1A4(); virtual void B_1A8(); virtual void B_1AC(); virtual void B_1B0(); virtual void B_1B4(); virtual void B_1B8(); virtual void B_1BC();
+    virtual void B_1C0(); virtual void B_1C4(); virtual void B_1C8(); virtual void B_1CC(); virtual void B_1D0(); virtual void B_1D4(); virtual void B_1D8(); virtual void B_1DC();
+    virtual void B_1E0(); virtual void B_1E4(); virtual void B_1E8(); virtual void B_1EC(); virtual void B_1F0(); virtual void B_1F4(); virtual void B_1F8(); virtual void B_1FC();
+    virtual void B_200(); virtual void B_204(); virtual void B_208(); virtual void B_20C(); virtual void B_210(); virtual void B_214(); virtual void B_218(); virtual void B_21C();
+    virtual void B_220(); virtual void B_224(); virtual void B_228(); virtual void B_22C(); virtual void B_230(); virtual void B_234(); virtual void B_238();
+    virtual S418930Pt Pos_23C();   // +0x23C
+};
+class S418930Obj {
+public:
+    virtual void O_0(); virtual void O_4(); virtual void O_8(); virtual void O_C(); virtual void O_10(); virtual void O_14(); virtual void O_18(); virtual void O_1C();
+    virtual void O_20(); virtual void O_24(); virtual void O_28(); virtual void O_2C(); virtual void O_30(); virtual void O_34(); virtual void O_38(); virtual void O_3C();
+    virtual void O_40(); virtual void O_44(); virtual void O_48(); virtual void O_4C(); virtual void O_50(); virtual void O_54(); virtual void O_58(); virtual void O_5C();
+    virtual void O_60(); virtual void O_64(); virtual void O_68(); virtual void O_6C(); virtual void O_70(); virtual void O_74(); virtual void O_78(); virtual void O_7C();
+    virtual void O_80(); virtual void O_84(); virtual void O_88(); virtual void O_8C(); virtual void O_90(); virtual void O_94(); virtual void O_98(); virtual void O_9C();
+    virtual void O_A0(); virtual void O_A4(); virtual void O_A8(); virtual void O_AC(); virtual void O_B0(); virtual void O_B4(); virtual void O_B8(); virtual void O_BC();
+    virtual void O_C0(); virtual void O_C4(); virtual void O_C8(); virtual void O_CC(); virtual void O_D0(); virtual void O_D4(); virtual void O_D8(); virtual void O_DC();
+    virtual void O_E0(); virtual void O_E4(); virtual void O_E8(); virtual void O_EC(); virtual void O_F0(); virtual void O_F4(); virtual void O_F8(); virtual void O_FC();
+    virtual void O_100(); virtual void O_104(); virtual void O_108(); virtual void O_10C(); virtual void O_110(); virtual void O_114(); virtual void O_118(); virtual void O_11C();
+    virtual void O_120(); virtual void O_124();
+    virtual float V_128();   // +0x128
+    virtual void O_12C(); virtual void O_130(); virtual void O_134();
+    virtual int V_138();   // +0x138
+    virtual void O_13C(); virtual void O_140(); virtual void O_144(); virtual void O_148(); virtual void O_14C();
+    virtual unsigned char V_150();   // +0x150
+    virtual void O_154(); virtual void O_158(); virtual void O_15C(); virtual void O_160(); virtual void O_164(); virtual void O_168(); virtual void O_16C(); virtual void O_170();
+    virtual void O_174(); virtual void O_178(); virtual void O_17C(); virtual void O_180(); virtual void O_184(); virtual void O_188(); virtual void O_18C(); virtual void O_190();
+    virtual void O_194(); virtual void O_198(); virtual void O_19C(); virtual void O_1A0(); virtual void O_1A4(); virtual void O_1A8(); virtual void O_1AC(); virtual void O_1B0();
+    virtual void O_1B4(); virtual void O_1B8();
+    virtual int V_1BC(int id, float range, int a, int b, int c, int d);   // +0x1BC
+    virtual int V_1C0(S418930Pt pt, float range, int a, int b, int c, int d, int e);   // +0x1C0
+    virtual void O_1C4(); virtual void O_1C8(); virtual void O_1CC(); virtual void O_1D0(); virtual void O_1D4(); virtual void O_1D8(); virtual void O_1DC(); virtual void O_1E0();
+    virtual void O_1E4(); virtual void O_1E8(); virtual void O_1EC(); virtual void O_1F0(); virtual void O_1F4(); virtual void O_1F8(); virtual void O_1FC(); virtual void O_200();
+    virtual void O_204(); virtual void O_208(); virtual void O_20C(); virtual void O_210(); virtual void O_214(); virtual void O_218(); virtual void O_21C(); virtual void O_220();
+    virtual void O_224(); virtual void O_228(); virtual void O_22C(); virtual void O_230(); virtual void O_234(); virtual void O_238();
+    virtual S418930Pt Pos_23C(float r, int a, int b, int c, int d, char f1, char f2);   // +0x23C
+    virtual void O_240(); virtual void O_244();
+    virtual int V_248(int k);   // +0x248
+    float Dist_52B460(S418930Obj* o);
+    float Dist_52B510(float x, float y, float z);
+    S418930Act* Act_52BDA0();
+    int id_04;                       // +0x04
+    S418930Master* master_08;        // +0x08
+    S418930Player* owner_0c;         // +0x0c
+    char pad_10[0x28];
+    float x_38, y_38, z_40;          // +0x38
+    char pad_44[4];
+    unsigned char state_48;          // +0x48
+    char pad_49[0x2f];
+    int field_78;                    // +0x78
+};
+class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
+class S418930List { public: S418930Grp* Get_5EB0F0(int id); };
+class S418930App { public: char pad_00[0x41c]; S418930List* list_41c; };
+extern S418930App* g_app_6645c4;
+class S418930Map { public: float F_4A71D0(S418930Pt p); };
+
+class S418930AI {
+public:
+    virtual void M_0(); virtual void M_4(); virtual void M_8(); virtual void M_C(); virtual void M_10(); virtual void M_14(); virtual void M_18(); virtual void M_1C();
+    virtual void V_20(float x, float y, int f);   // +0x20
+    virtual void M_24(); virtual void M_28(); virtual void M_2C(); virtual void M_30(); virtual void M_34(); virtual void M_38(); virtual void M_3C(); virtual void M_40();
+    virtual void M_44(); virtual void M_48(); virtual void M_4C(); virtual void M_50();
+    virtual void V_54(int f);   // +0x54
+    virtual int V_58(int id, int f);   // +0x58
+    virtual void M_5C(); virtual void M_60(); virtual void M_64(); virtual void M_68(); virtual void M_6C(); virtual void M_70(); virtual void M_74(); virtual void M_78();
+    virtual void M_7C(); virtual void M_80(); virtual void M_84(); virtual void M_88();
+    virtual void V_8C(float x, float y, float z, float range, int a, int b);   // +0x8C
+    virtual void V_90(int id, float range, int a);   // +0x90
+    virtual void M_94(); virtual void M_98(); virtual void M_9C(); virtual void M_A0(); virtual void M_A4(); virtual void M_A8(); virtual void M_AC(); virtual void M_B0();
+    virtual void M_B4(); virtual void M_B8(); virtual void M_BC(); virtual void M_C0(); virtual void M_C4(); virtual void M_C8(); virtual void M_CC(); virtual void M_D0();
+    virtual void M_D4();
+    virtual int V_D8(int a);   // +0xD8
+    void F_416D20();
+    char F_416E20(int a, int x, int y);
+    void F_416E90(int ms);
+    void F_4174F0();
+    int F_413810(S418930Pt p);
+    S418930Obj* Lookup_419790(int id);
+    int F_419810();
+    void F_419850();
+    void F_419850_alias();           // also 0x419850 (identical body, linker-folded)
+
+    S418930Obj* unit_04;             // +0x04
+    char pad_08[0x20];
+    int order_28;                    // +0x28
+    char pad_2c[4];
+    int field_30;                    // +0x30
+    int target_34;                   // +0x34
+    char pad_38[4];
+    float tx_3c, ty_40, tz_44;       // +0x3c
+    float range_48;                  // +0x48
+    int field_4c;                    // +0x4c
+    char pad_50[0x48];
+    unsigned int last_98;            // +0x98
+    char pad_9c[0xcd];
+    char mode_169;                   // +0x169
+    char pad_16a[2];
+    float hx_16c, hy_170;            // +0x16c
+    char pad_174[0xc];
+    S418930Map* map_180;             // +0x180
+    char pad_184[4];
+    unsigned int interval_188;       // +0x188
+
+    int CurOrder() { if (order_28 != -1) return order_28; if (field_30 != -1) return field_30 + 100; return -1; }
+};
+
+MATCH_FUNC(0x418930)
+int C_vt61D890::Order_418930()
+{
+    S418930AI* self = (S418930AI*)this;
+    S418930Obj* obj;
+    float dist;
+    float range;
+
+    switch (self->CurOrder()) {
+    case 0x2C8: {
+        obj = self->Lookup_419790(self->target_34);
+        if (obj == 0 || obj->state_48 > 2) {
+            self->field_4c = -1;
+            self->F_416D20();
+            self->V_54(1);
+            self->order_28 = -1;
+            return 9;
+        }
+        if (self->F_416E20(self->unit_04->owner_0c->field_88, (int)obj->x_38, (int)obj->y_38) != 0xF) {
+            self->field_4c = -1;
+            self->F_416D20();
+            self->V_54(1);
+            self->order_28 = -1;
+            return 9;
+        }
+        float tx = self->tx_3c;
+        float ty = self->ty_40;
+        float dx = obj->x_38 - tx;
+        float dy = obj->y_38 - ty;
+        if (dx < -1.0 || dx > 1.0 || dy < -1.0 || dy > 1.0) {
+            if (self->target_34 != -1) {
+                self->tx_3c = obj->x_38;
+                self->ty_40 = obj->y_38;
+                self->tz_44 = obj->z_40;
+                dist = self->unit_04->Dist_52B460(obj);
+            } else {
+                dist = self->unit_04->Dist_52B510(tx, ty, self->unit_04->z_40);
+            }
+            range = self->range_48;
+            if (dist > range) {
+                if (self->target_34 != -1) {
+                    self->V_90(self->target_34, range, 1);
+                    return 10;
+                }
+                self->V_8C(self->tx_3c, self->ty_40, self->tz_44, range, 1, 0);
+                return 10;
+            }
+        }
+        break;
+    }
+    case 0x2BD:
+        obj = 0;
+        if (self->field_4c != -1) {
+            obj = self->Lookup_419790(self->field_4c);
+            if (obj == 0 || !self->unit_04->owner_0c->IsEnemy_1C(obj->owner_0c->id_9c)) {
+                self->field_4c = -1;
+                self->F_416D20();
+                self->V_54(1);
+                self->order_28 = -1;
+                return 9;
+            }
+            if (self->tx_3c == -1.0f) {
+                self->tx_3c = obj->x_38;
+                self->ty_40 = obj->y_38;
+            }
+            if (obj->state_48 > 2 && obj->owner_0c->id_9c != 0) {
+                self->field_4c = -1;
+                self->F_416D20();
+                self->V_54(1);
+                self->order_28 = -1;
+                return 9;
+            }
+        }
+        if (self->field_30 == 600)
+            break;
+        if (self->field_30 == 0x262 && self->unit_04->V_138() == self->field_4c)
+            break;
+        if (self->field_4c != -1) {
+            self->tx_3c = obj->x_38;
+            self->ty_40 = obj->y_38;
+            self->tz_44 = obj->z_40;
+            dist = self->unit_04->Dist_52B460(obj);
+        } else {
+            dist = self->unit_04->Dist_52B510(self->tx_3c, self->ty_40, self->unit_04->z_40);
+        }
+        range = self->range_48;
+        if (dist > range + 1.0f) {
+            if (self->field_4c != -1) {
+                if (self->unit_04->V_1BC(self->field_4c, range, 0, -1, -1, 0) == 1) {
+                    self->V_90(self->field_4c, self->range_48, 1);
+                    return 10;
+                }
+            } else {
+                S418930Pt pt;
+                pt.x = (int)self->tx_3c;
+                pt.y = (int)self->ty_40;
+                pt.z = -1;
+                if (self->unit_04->V_1C0(pt, range, -1, 0, -1, -1, 0) == 1)
+                    self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48, 1, 0);
+            }
+            return 10;
+        }
+        if (obj == 0)
+            break;
+        if (obj->Act_52BDA0() == 0)
+            break;
+        {
+            int id = obj->Act_52BDA0()->Find_38(0);
+            if (id != -1) {
+                self->V_58(id, 1);
+                return 10;
+            }
+        }
+        if (self->V_D8(0) == 6)
+            return 10;
+        break;
+    }
+
+    if (self->mode_169 == 1 && self->order_28 != 0x2C7 && self->field_30 != 0x263) {
+        if (self->F_419810() == 1) {
+            if (self->map_180->F_4A71D0(((S418930ObjB*)self->unit_04)->Pos_23C()) > 5.0f) {
+                self->V_54(1);
+                self->F_416D20();
+                self->F_419850();
+                return 10;
+            }
+            return 9;
+        }
+        if (self->unit_04->Dist_52B510(self->hx_16c, self->hy_170, self->unit_04->z_40) > 5.0f) {
+            self->V_54(1);
+            self->F_416D20();
+            self->F_4174F0();
+        }
+    }
+    if (self->mode_169 == 2 && self->order_28 != 0x2C7 && self->field_30 != 0x263) {
+        if (self->F_419810() == 1) {
+            if (self->map_180->F_4A71D0(((S418930ObjB*)self->unit_04)->Pos_23C()) > 0.5f) {
+                self->V_54(1);
+                self->F_416D20();
+                self->F_419850_alias();
+                return 10;
+            }
+        } else if (self->unit_04->Dist_52B510(self->hx_16c, self->hy_170, self->unit_04->z_40) > 0.5f) {
+            self->V_54(1);
+            self->F_416D20();
+            self->F_4174F0();
+            return 10;
+        }
+    }
+
+    if (self->unit_04->field_78 != -1) {
+        S418930Grp* g = g_app_6645c4->list_41c->Get_5EB0F0(self->unit_04->field_78);
+        if (g != 0 && g->field_f4 == 1 && g->F_46E810(0) == 1
+            && g->F_46C770(self->unit_04->id_04, -1) == 0 && self->field_30 != 0x25B) {
+            self->V_54(1);
+            self->F_416D20();
+            return 10;
+        }
+    }
+
+    unsigned int now = self->unit_04->owner_0c->clock_8c->time_10;
+    if (now - self->last_98 < self->interval_188)
+        return 9;
+    self->last_98 = now;
+    self->F_416E90(1000);
+    if (self->unit_04->V_128() > 3.0f && self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
+        return 9;
+
+    char flag = 0;
+    if (self->target_34 != -1) {
+        obj = self->Lookup_419790(self->target_34);
+        if (obj != 0) {
+            if (obj->owner_0c->id_9c == 0)
+                return 9;
+            short t = obj->master_08->type_16;
+            if (t == 3 || t == 0x1B || t == 0x34 || t == 0x27 || t == 0x31) {
+                if (self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
+                    return 9;
+                flag = 1;
+            }
+            t = obj->master_08->type_16;
+            if (t == 0x33 || t == 0x36) {
+                if (self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
+                    return 9;
+                flag = 1;
+            }
+        }
+    }
+    if (self->order_28 != 0x2BC && !flag)
+        return 9;
+    if (self->unit_04->V_248(9) != 1)
+        return 9;
+    if (self->target_34 == -1)
+        obj = 0;
+    else
+        obj = self->Lookup_419790(self->target_34);
+    int k = self->unit_04->V_150();
+    char flag2 = 0;
+    if (k == 6 || k == 7) {
+        flag2 = 1;
+        if (flag != 1)
+            return 9;
+    }
+    if (obj != 0)
+        self->V_20(obj->x_38, obj->y_38, 1);
+    else
+        self->V_20(self->unit_04->x_38, self->unit_04->y_38, 1);
+    int id;
+    if (obj != 0)
+        id = self->F_413810(obj->Pos_23C(8.0f, 0, 1, 0, 0, flag, flag2));
+    else
+        id = self->F_413810(self->unit_04->Pos_23C(0, 0, 1, 0, 0, 1, 0));
+    if (id == -1 || id == self->target_34 || self->V_58(id, 1) != 1)
+        return 9;
+    return 10;
+}
+
 MATCH_FUNC(0x5A4790)
 int C_vt61D890::M_5A4790(int unused)
 {

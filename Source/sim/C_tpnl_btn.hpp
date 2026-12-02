@@ -5,6 +5,18 @@
 
 #include "Function.hpp"
 
+class TDrawArea;
+class C_tpnl_btn_parent;
+class C_tpnl_btn_shape;
+
+// Guest objects keep their 32-bit layout in the native matched build, so the
+// pointer fields stay 4 bytes there (draw_5A6030 is VC6-only for now).
+#if defined(MATCHED_NATIVE)
+#define TPNL_BTN_PTR(T) unsigned int
+#else
+#define TPNL_BTN_PTR(T) T*
+#endif
+
 class C_tpnl_btn {
 public:
     virtual void slot_000();
@@ -17,7 +29,7 @@ public:
     virtual void slot_007();
     virtual void slot_008(int a1);
     virtual void slot_009();
-    virtual void slot_010();
+    virtual void slot_010(int a1);
     virtual void slot_011();
     virtual void slot_012();
     virtual void slot_013();
@@ -58,7 +70,7 @@ public:
     virtual void slot_048();
     virtual void slot_049();
     virtual void slot_050();
-    virtual void slot_051();
+    virtual int slot_051(int x, int y);           // +0xCC hit test
     virtual void slot_052();
     virtual void slot_053();
     virtual void slot_054();
@@ -71,11 +83,59 @@ public:
     virtual void slot_061();
     virtual void slot_062();
 
-    char pad_04[0x2f0 - 0x04];     // +0x04..+0x2F0
+    char pad_04[0x0c - 0x04];      // +0x04..+0x0C
+    int field_c;                   // +0x0C screen x
+    int field_10;                  // +0x10 screen y
+    char pad_14[0x20 - 0x14];      // +0x14..+0x20
+    TPNL_BTN_PTR(TDrawArea) field_20;           // +0x20 render area
+    int field_24;                  // +0x24 rect left
+    int field_28;                  // +0x28 rect top
+    int field_2c;                  // +0x2C rect right
+    int field_30;                  // +0x30 rect bottom
+    char pad_34[0x38 - 0x34];      // +0x34
+    int field_38;                  // +0x38 draw result
+    char pad_3c[0x40 - 0x3c];      // +0x3C
+    TPNL_BTN_PTR(C_tpnl_btn_parent) field_40;   // +0x40 parent panel
+    char pad_44[0x6c - 0x44];      // +0x44..+0x6C
+    int field_6c;                  // +0x6C
+    int field_70;                  // +0x70
+    char pad_74[0x8c - 0x74];      // +0x74..+0x8C
+    int field_8c;                  // +0x8C font
+    char pad_90[0x14c - 0x90];     // +0x90..+0x14C
+    int field_14c;                 // +0x14C
+    char pad_150[0x158 - 0x150];   // +0x150..+0x158
+    TPNL_BTN_PTR(C_tpnl_btn_shape) field_158;   // +0x158 picture shape
+    char pad_15c[0x17c - 0x15c];   // +0x15C..+0x17C
+    short field_17c[9];            // +0x17C per-state picture frame
+    short pad_18e;
+    int field_190;                 // +0x190
+    int field_194;                 // +0x194
+    int field_198;                 // +0x198
+    int field_19c;                 // +0x19C
+    int field_1a0;                 // +0x1A0
+    TPNL_BTN_PTR(char) field_1a4[9];          // +0x1A4 text line 1
+    TPNL_BTN_PTR(char) field_1c8[9];          // +0x1C8 text line 2
+    char pad_1ec[0x202 - 0x1ec];   // +0x1EC..+0x202
+    short field_202;               // +0x202 current state
+    int field_204;                 // +0x204 pressed
+    char pad_208[0x2c8 - 0x208];   // +0x208..+0x2C8
+    int field_2c8;                 // +0x2C8
+    char pad_2cc[0x2d4 - 0x2cc];   // +0x2CC..+0x2D4
+    unsigned char field_2d4;       // +0x2D4
+    char pad_2d5[0x2d8 - 0x2d5];   // +0x2D5
+    int field_2d8;                 // +0x2D8 count mode
+    int field_2dc;                 // +0x2DC count
+    char pad_2e0[0x2e4 - 0x2e0];   // +0x2E0
+    unsigned char field_2e4;       // +0x2E4 (100 = plain pnl_btn draw)
+    char pad_2e5[0x2e8 - 0x2e5];   // +0x2E5
+    TPNL_BTN_PTR(C_tpnl_btn_shape) field_2e8;   // +0x2E8 background shape
+    int field_2ec;                 // +0x2EC player color
     int field_2f0;                 // +0x2F0 running total
-    char pad_2f4[0x5fc - 0x2f4];   // +0x2F4..+0x5FC
+    char pad_2f4[0x3f8 - 0x2f4];   // +0x2F4..+0x3F8
+    int field_3f8;                 // +0x3F8
+    char pad_3fc[0x5fc - 0x3fc];   // +0x3FC..+0x5FC
     unsigned char field_5fc;       // +0x5FC enabled flag
-    char pad_5fd[0x5fe - 0x5fd];   // +0x5FD
+    unsigned char field_5fd;       // +0x5FD
     unsigned char field_5fe;       // +0x5FE reset flag
     char pad_5ff[0x600 - 0x5ff];   // +0x5FF..+0x600
     int field_600;                 // +0x600 base value
@@ -83,6 +143,15 @@ public:
     int field_608;                 // +0x608 tick counter
     unsigned int field_60c;        // +0x60C elapsed threshold
     unsigned int field_610;        // +0x610 last timestamp
+    int field_614;                 // +0x614
+    int field_618;                 // +0x618
+    int field_61c;                 // +0x61C
+    int field_620;                 // +0x620
 
+    int M_4A1D10(int x, int y);
+    int M_5A5E50(int x, int y);
+    int M_5A5EF0(int x, int y);
+    void draw_5A6030();
     int M_5A6680();
+    void SetFrame_5A6870(int frame);
 };

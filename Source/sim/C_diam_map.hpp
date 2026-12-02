@@ -11,7 +11,292 @@ public:
     void Init_443A70();
 };
 
+class DmPlayer;
+
+// Shapes seen by draw_objects 0x5C3730 (layout from that body only).
+struct DmMaster {
+    char pad_00[4];
+    unsigned char kind_04;        // +0x04
+    char pad_05[0x10 - 5];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short type_16;                // +0x16
+    char pad_18[0x6d - 0x18];
+    unsigned char show_fogged_6d; // +0x6D draw when only explored
+    char pad_6e[0x96 - 0x6e];
+    unsigned char kind_96;        // +0x96 (4 = wall-like: tints the minimap tile)
+    unsigned char class_97;       // +0x97
+    unsigned char color_98;       // +0x98
+    char pad_99[0x200 - 0x99];
+    unsigned char flags_200;      // +0x200
+};
+
+class DmSub24 {
+public:
+    int pad_00;
+    int count_04;
+    int M_49AEB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+};
+
+class DmObj {
+public:
+    virtual void v000();
+    virtual void v004();
+    virtual void v008();
+    virtual void v00c();
+    virtual void v010();
+    virtual void v014();
+    virtual void v018();
+    virtual void v01c();
+    virtual void v020();
+    virtual void v024();
+    virtual void v028();
+    virtual void v02c();
+    virtual void v030();
+    virtual void v034();
+    virtual void v038();
+    virtual void v03c();
+    virtual void v040();
+    virtual void v044();
+    virtual void v048();
+    virtual void v04c();
+    virtual void v050();
+    virtual void v054();
+    virtual void v058();
+    virtual void v05c();
+    virtual void v060();
+    virtual void v064();
+    virtual void v068();
+    virtual void v06c();
+    virtual void v070();
+    virtual void v074();
+    virtual void v078();
+    virtual void v07c();
+    virtual void v080();
+    virtual void v084();
+    virtual void v088();
+    virtual void v08c();
+    virtual void v090();
+    virtual void v094();
+    virtual void v098();
+    virtual void v09c();
+    virtual void v0a0();
+    virtual void v0a4();
+    virtual void v0a8();
+    virtual void v0ac();
+    virtual void v0b0();
+    virtual void v0b4();
+    virtual void v0b8();
+    virtual void v0bc();
+    virtual void v0c0();
+    virtual void v0c4();
+    virtual void v0c8();
+    virtual void v0cc();
+    virtual void v0d0();
+    virtual void v0d4();
+    virtual void v0d8();
+    virtual void v0dc();
+    virtual void v0e0();
+    virtual void v0e4();
+    virtual void v0e8();
+    virtual void v0ec();
+    virtual void v0f0();
+    virtual void v0f4();
+    virtual void v0f8();
+    virtual void v0fc();
+    virtual void v100();
+    virtual char V104();
+    virtual void v108();
+    virtual void v10c();
+    virtual void v110();
+    virtual void v114();
+    virtual void v118();
+    virtual void v11c();
+    virtual void v120();
+    virtual void v124();
+    virtual void v128();
+    virtual void v12c();
+    virtual void v130();
+    virtual void v134();
+    virtual void v138();
+    virtual void v13c();
+    virtual void v140();
+    virtual void v144();
+    virtual void v148();
+    virtual void v14c();
+    virtual char V150();
+    virtual void v154();
+    virtual void v158();
+    virtual void v15c();
+    virtual void v160();
+    virtual char V164();
+    char pad_04[8 - 4];
+    DmMaster* master_08;          // +0x08
+    DmPlayer* owner_0c;    // +0x0C
+    char pad_10[0x1c - 0x10];
+    void* sprite_1c;              // +0x1C
+    char pad_20[0x24 - 0x20];
+    DmSub24* sub_24;              // +0x24
+    char pad_28[0x36 - 0x28];
+    unsigned char flags_36;       // +0x36
+    char pad_37[0x38 - 0x37];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x4e - 0x40];
+    unsigned char kind_4e;        // +0x4E (0x19 = player-tinted marker)
+    char pad_4f[0xc0 - 0x4f];
+    int vis_mask_c0;              // +0xC0
+    unsigned char kind_c4;        // +0xC4
+    unsigned char color_c5;       // +0xC5
+    char pad_c6[0x1fc - 0xc6];
+    int target_1fc;               // +0x1FC
+    float tx_200;                 // +0x200
+    float ty_204;                 // +0x204
+};
+
+struct DmList {
+    int pad_00;
+    DmObj** items_04;             // +0x04
+    int count_08;                 // +0x08
+};
+
+struct DmColorInfo {
+    char pad_00[0x1c];
+    union {
+        unsigned char color_1c;   // +0x1C
+        int color_1c_i;           // +0x1C (read as a dword by 0x5C4880)
+    };
+};
+
+class DmPlayer {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual int V18(int idx);
+    virtual int V1C(int idx);
+    virtual int V20(int idx);
+    char pad_04[0x78 - 4];
+    DmList* objects_78;           // +0x78
+    DmList* list_7c;              // +0x7C
+    DmList* list_80;              // +0x80
+    char pad_84[0x88 - 0x84];
+    int fog_88;                   // +0x88 (0 = everything visible)
+    char pad_8c[0x9c - 0x8c];
+    int team_9c;                  // +0x9C
+    char pad_a0[0xfc - 0xa0];
+    int diplomacy_fc[9];          // +0xFC per player id
+    int vis_mask_120;             // +0x120 bit tested against g_77227C[y][x]
+    int explored_mask_124;        // +0x124
+    char pad_128[0x158 - 0x128];
+    DmColorInfo* color_158;       // +0x158
+    char pad_15c[0x1a8 - 0x15c];
+    DmObj* sel_1a8[40];           // +0x1A8
+    int pad_248;
+    int sel_count_24c;            // +0x24C
+};
+
+struct DmWorld {
+    char pad_00[0x48];
+    short num_players_48;         // +0x48
+    char pad_4a[0x4c - 0x4a];
+    DmPlayer** players_4c;        // +0x4C
+    char pad_50[0x94 - 0x50];
+    short cur_player_94;          // +0x94
+};
+
+class DmArea {
+public:
+    int Lock_45FD90(const char* who, int flags);
+    void Unlock_45FE10(const char* who);
+    void SetPixel_460F20(int x, int y, unsigned char color);
+};
+
+// Shapes seen by draw_tile 0x5C42D0.
+struct DmTile {                   // 28 bytes
+    char pad_00[4];
+    unsigned char shape_04;       // +0x04 elevation shape (0 flat)
+    unsigned char terrain_05;     // +0x05
+    char pad_06[0x0d - 6];
+    unsigned char obj_count_0d;   // +0x0D
+    char pad_0e[0x14 - 0x0e];
+    DmObj** objs_14;              // +0x14
+    char pad_18[0x1c - 0x18];
+};
+
+struct DmTerrain {                // 0x1A0 bytes, array at map +0x8C
+    char pad_00[0x30];
+    unsigned char color_hi_30;    // map +0xBC
+    unsigned char color_mid_31;   // map +0xBD
+    unsigned char color_lo_32;    // map +0xBE
+    char pad_33[0x1a0 - 0x33];
+};
+
+struct DmMap {
+    char pad_00[0x8c];
+    DmTerrain terrain_8c[32];     // +0x8C
+    char pad_348c[0x8e8c - 0x348c];
+    DmTile** rows_8e8c;           // +0x8E8C
+    char pad_8e90[0x8ecd - 0x8e90];
+    unsigned char all_visible_8ecd; // +0x8ECD
+    unsigned char explored_8ece;  // +0x8ECE
+};
+
+struct DmRow {                    // 36 bytes, one per minimap diagonal
+    short line_00;                // +0x00
+    unsigned char used_02;        // +0x02
+    char pad_03[0x14 - 3];
+    short count_14;               // +0x14 pixels per tile
+    char pad_16[0x18 - 0x16];
+    float scale_18;               // +0x18
+    char pad_1c[0x20 - 0x1c];
+    float step_20;                // +0x20
+};
+
+struct DmCol {                    // 6 bytes
+    short f0;
+    short x_02;                   // +0x02
+    short f4;
+};
+
 class C_diam_map {
 public:
+    char pad_000[0x0c];
+    int org_x_0c;                 // +0x0C
+    int org_y_10;                 // +0x10
+    char pad_014[0x20 - 0x14];
+    DmArea* area_20;              // +0x20
+    char pad_024[0xf8 - 0x24];
+    DmWorld* world_f8;            // +0xF8
+    DmPlayer* player_fc;          // +0xFC (viewing player)
+    DmMap* map_100;               // +0x100
+    char pad_104[0x12c - 0x104];
+    DmCol* cols_12c;              // +0x12C
+    DmRow* rows_130;              // +0x130
+    short width_134;              // +0x134
+    short height_136;             // +0x136
+    short top_138;                // +0x138
+    char pad_13a[0x14c - 0x13a];
+    short lines_14c;              // +0x14C
+    char pad_14e[0x15c - 0x14e];
+    unsigned char color_15c;      // +0x15C
+    char pad_15d[0x160 - 0x15d];
+    int pass_160;                 // +0x160 draw pass (1,2,3,4,100)
+    int mask_164;                 // +0x164
+    char pad_168[0x16c - 0x168];
+    DmArea* area_16c;             // +0x16C
+    int mode_170;                 // +0x170 map mode (0,1,2,3)
+    char pad_174[0x178 - 0x174];
+    unsigned long blink_time_178; // +0x178
+    int blink_17c;                // +0x17C toggles every 333 ms
     void M_5C3200();
+    void M_5C3420();
+    void M_5C41F0(int x, int y, int color, int size);
+    void DrawTile_5C42D0(short x, short y, int direct, unsigned char color);
+    void M_5C47E0(DmObj* obj, unsigned char color, int c2, int c3);
+    void DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag);
+    void DrawObjects_5C3730();    // "diam_map::draw_objects"
 };

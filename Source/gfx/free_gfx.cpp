@@ -175,6 +175,136 @@ int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
     return result;
 }
 
+struct TPalEntry44 {
+    unsigned char r, g, b, flags;
+};
+struct TLogPal44 {
+    unsigned short version;
+    unsigned short count;
+    TPalEntry44 entries[1];
+};
+struct TPalFix44 {
+    int index;
+    unsigned char r, g, b, pad;
+};
+extern TPalFix44 g_6521d8[];
+extern void* g_6645c4;
+extern "C" __declspec(dllimport) void* __stdcall CreatePalette(const TLogPal44* pal);
+extern int __cdecl sub_5FDCD4(char* path, int flags);
+extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
+extern int __cdecl sub_5FDFA4(int fh);
+extern void* __cdecl sub_5F8F80(int size);
+extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
+extern int __cdecl sub_5FDA2B(int fh);
+extern int __cdecl sub_5F90B0(int a1);
+extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
+extern char* __cdecl sub_5FE735(char* s, char* delim);
+extern int __cdecl sub_5FCFDC(char* s);
+extern int __cdecl sub_5FD067(char* a1);
+extern void __cdecl sub_446D50(void* pal);
+extern void* __cdecl sub_5FE400(void* dst, const void* src, int n);
+
+// 0x4461F0 — load a JASC-PAL text palette ("JASC-PAL" / "0100" / count, then
+// "r g b" lines) from the file `name`, or from the 'bina' resource `id` when
+// id != -1, and build a GDI palette. A 256-entry palette is patched: with
+// `remap`, from the 0x6521D8 {index, r, g, b} table (terminated by index < 0),
+// else entry 0 black and entry 255 white. With `remap` and the app option
+// bytes +0x3C/+0x3D of the 0x6645C4 object's +0x68 record == 1, the result is
+// also handed to 0x446D50. Returns the HPALETTE or 0.
+MATCH_FUNC(0x4461F0)
+void* sub_4461F0(char* name, int id, int remap)
+{
+    int owned = -1;
+    void* hpal = 0;
+    int size;
+    char* buf = 0;
+    if (name != 0 && *name != 0 && id == -1) {
+        int fh = sub_5FDCD4(name, 0x8000);
+        if (fh != -1) {
+            sub_5FDFB5(fh, 0, 2);
+            int len = sub_5FDFA4(fh);
+            buf = (char*)sub_5F8F80(len);
+            if (buf != 0) {
+                sub_5FDFB5(fh, 0, 0);
+                sub_5FDADE(fh, buf, len);
+                owned = 1;
+            }
+            sub_5FDA2B(fh);
+            if (buf == 0)
+                return 0;
+        }
+    } else if (id != -1) {
+        char* res = (char*)sub_4BE490(0x62696e61, id, &owned, &size);
+        if (owned == 0) {
+            buf = (char*)sub_5F8F80(size);
+            sub_5FE400(buf, res, size);
+            owned = 1;
+        } else {
+            buf = res;
+        }
+    }
+    if (buf == 0)
+        return 0;
+    char seps[] = " \n";
+    char* tok;
+    if ((tok = sub_5FE735(buf, seps)) != 0 &&
+        (tok = sub_5FE735(0, seps)) != 0 &&
+        (tok = sub_5FE735(0, seps)) != 0) {
+        int count = sub_5FCFDC(tok);
+        TLogPal44* pal = (TLogPal44*)sub_5F8F80(count * 4 + 8);
+        int complete = 0;
+        if (pal != 0) {
+            pal->count = (unsigned short)count;
+            pal->version = 0x300;
+            for (int i = 0; i < count; i++) {
+                if ((tok = sub_5FE735(0, seps)) == 0) break;
+                pal->entries[i].r = (unsigned char)sub_5FD067(tok);
+                if ((tok = sub_5FE735(0, seps)) == 0) break;
+                pal->entries[i].g = (unsigned char)sub_5FD067(tok);
+                if ((tok = sub_5FE735(0, seps)) == 0) break;
+                pal->entries[i].b = (unsigned char)sub_5FD067(tok);
+                pal->entries[i].flags = 0;
+                if (i == count - 1)
+                    complete = 1;
+            }
+            if (complete) {
+                if (count == 0x100) {
+                    if (remap) {
+                        TPalFix44* f = g_6521d8;
+                        int idx = f->index;
+                        while (idx >= 0) {
+                            pal->entries[idx].r = f->r;
+                            pal->entries[idx].g = f->g;
+                            pal->entries[idx].b = f->b;
+                            pal->entries[idx].flags = 0;
+                            f++;
+                            idx = f->index;
+                        }
+                    } else {
+                        pal->entries[0].r = 0;
+                        pal->entries[0].g = 0;
+                        pal->entries[0].b = 0;
+                        pal->entries[0xff].r = 0xff;
+                        pal->entries[0xff].g = 0xff;
+                        pal->entries[0xff].b = 0xff;
+                        pal->entries[0].flags = 0;
+                    }
+                }
+                hpal = CreatePalette(pal);
+                if (remap != 0) {
+                    char* app = (char*)ADDR(*(int*)((char*)ADDR(g_6645c4) + 0x68));
+                    if (app[0x3c] == 1 || app[0x3d] == 1)
+                        sub_446D50(hpal);
+                }
+            }
+            sub_5F90B0((int)pal);
+        }
+    }
+    if (buf != 0 && owned == 1)
+        sub_5F90B0((int)buf);
+    return hpal;
+}
+
 // 0x4567F0 — scan a positive-dword array, append at the first non-positive.
 class S4567F0 {
 public:
@@ -582,6 +712,214 @@ MATCH_FUNC(0x463260)
 int S46GetBulk::Get_463260()
 {
     return *(int*)((char*)this + 0x100);
+}
+
+// 0x463320 — record read from file handle fd: 0xff-byte name, three dwords,
+// count_108 sub-records (0x462C10, 0x11c bytes each), then two 0x84-byte
+// slot blocks. version is compared (as a dword) against the "1.02"/"1.03"/
+// "1.04" tags at 0x652A64/0x652A5C/0x652A54; older data gets defaults.
+// sub_4BE980 = read(fd, buf, size), cdecl.
+extern int __cdecl sub_4BE980(int fd, void* buf, int size);
+extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern int g_652a54;   // "1.04"
+extern int g_652a5c;   // "1.03"
+extern int g_652a64;   // "1.02"
+
+class T462C10 {
+public:
+    char pad_00[0x11c];
+    T462C10(int fd, int a2, int a3);
+};
+
+struct T463320Slot {
+    int field_00;          // +0x00
+    int field_04;          // +0x04
+    int field_08;          // +0x08
+    int field_0c;          // +0x0c
+    int field_10;          // +0x10
+    int field_14;          // +0x14
+    int field_18;          // +0x18
+    char b_1c[9];          // +0x1c
+    int f_28[9];           // +0x28
+    char b_4c[9];          // +0x4c
+    char b_55[9];          // +0x55
+    char b_5e;             // +0x5e
+    char b_5f;             // +0x5f
+    char b_60;             // +0x60
+    char b_61;             // +0x61
+    int field_64;          // +0x64
+    int field_68;          // +0x68
+    char b_6c;             // +0x6c
+    char b_6d;             // +0x6d
+    char b_6e;             // +0x6e
+    char b_6f;             // +0x6f
+    char name_70[0x14];    // +0x70
+};
+
+class T463320 {
+public:
+    char name_00[0x100];        // +0x000
+    int field_100;              // +0x100
+    int field_104;              // +0x104
+    int count_108;              // +0x108
+    T462C10** items_10c;        // +0x10c
+    int field_110;              // +0x110
+    int field_114;              // +0x114
+    int field_118;              // +0x118
+    int field_11c;              // +0x11c
+    int field_120;              // +0x120
+    int field_124;              // +0x124
+    char flags_128[9];          // +0x128
+    T463320Slot* slot_134;      // +0x134
+    T463320Slot* slot_138;      // +0x138
+    char b_13c;                 // +0x13c
+    char b_13d;                 // +0x13d
+    char b_13e;                 // +0x13e
+
+    T463320* Init_463320(int fd, int a2, int a3, int version);
+};
+
+MATCH_FUNC(0x463320)
+T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
+{
+    field_110 = a3;
+    field_114 = a2;
+    field_104 = -1;
+    sub_4BE980(fd, name_00, 0xff);
+    sub_4BE980(fd, &field_118, 4);
+    sub_4BE980(fd, &field_100, 4);
+    sub_4BE980(fd, &count_108, 4);
+    if (count_108 > 0) {
+        items_10c = (T462C10**)sub_5F8FF0(count_108, 4);
+        for (int i = 0; i < count_108; i++)
+            items_10c[i] = new T462C10(fd, field_114, field_110);
+    } else {
+        items_10c = 0;
+    }
+    slot_134 = new T463320Slot;
+    slot_138 = new T463320Slot;
+    if (version == g_652a64 || version == g_652a5c || version == g_652a54) {
+        sub_4BE980(fd, &slot_134->field_00, 4);
+        sub_4BE980(fd, &slot_134->field_04, 4);
+        sub_4BE980(fd, &slot_134->field_08, 4);
+        sub_4BE980(fd, &slot_134->field_0c, 4);
+        sub_4BE980(fd, &slot_134->field_10, 4);
+        sub_4BE980(fd, &slot_134->field_14, 4);
+        sub_4BE980(fd, &slot_134->field_18, 4);
+        sub_4BE980(fd, &slot_134->b_5e, 1);
+        sub_4BE980(fd, &slot_134->b_5f, 1);
+        sub_4BE980(fd, &slot_134->b_60, 1);
+        sub_4BE980(fd, &slot_134->b_61, 1);
+        sub_4BE980(fd, &slot_134->field_64, 4);
+        sub_4BE980(fd, &slot_134->field_68, 4);
+        sub_4BE980(fd, &slot_134->b_6c, 1);
+        sub_4BE980(fd, &slot_134->b_6d, 1);
+        sub_4BE980(fd, &slot_134->b_6e, 1);
+        sub_4BE980(fd, &slot_134->b_6f, 1);
+        sub_4BE980(fd, slot_134->name_70, 0x14);
+        for (int i = 0; i < 9; i++) {
+            sub_4BE980(fd, &slot_134->b_1c[i], 1);
+            sub_4BE980(fd, &slot_134->f_28[i], 4);
+            sub_4BE980(fd, &slot_134->b_4c[i], 1);
+            sub_4BE980(fd, &slot_134->b_55[i], 1);
+            sub_4BE980(fd, &flags_128[i], 1);
+        }
+        sub_4BE980(fd, &field_11c, 4);
+        sub_4BE980(fd, &field_120, 4);
+        if (version == g_652a54)
+            sub_4BE980(fd, &b_13c, 1);
+        else
+            b_13d = 0;
+        sub_4BE980(fd, &slot_138->field_00, 4);
+        sub_4BE980(fd, &slot_138->field_04, 4);
+        sub_4BE980(fd, &slot_138->field_08, 4);
+        sub_4BE980(fd, &slot_138->field_0c, 4);
+        sub_4BE980(fd, &slot_138->field_10, 4);
+        sub_4BE980(fd, &slot_138->field_14, 4);
+        sub_4BE980(fd, &slot_138->field_18, 4);
+        sub_4BE980(fd, &slot_138->b_5e, 1);
+        sub_4BE980(fd, &slot_138->b_5f, 1);
+        sub_4BE980(fd, &slot_138->b_60, 1);
+        sub_4BE980(fd, &slot_138->b_61, 1);
+        sub_4BE980(fd, &slot_138->field_64, 4);
+        sub_4BE980(fd, &slot_138->field_68, 4);
+        sub_4BE980(fd, &slot_138->b_6c, 1);
+        sub_4BE980(fd, &slot_138->b_6d, 1);
+        sub_4BE980(fd, &slot_138->b_6e, 1);
+        sub_4BE980(fd, &slot_138->b_6f, 1);
+        sub_4BE980(fd, slot_138->name_70, 0x14);
+        for (int j = 0; j < 9; j++) {
+            sub_4BE980(fd, &slot_138->b_1c[j], 1);
+            sub_4BE980(fd, &slot_138->f_28[j], 4);
+            sub_4BE980(fd, &slot_138->b_4c[j], 1);
+            sub_4BE980(fd, &slot_138->b_55[j], 1);
+        }
+        if (version == g_652a5c || version == g_652a54)
+            sub_4BE980(fd, &field_124, 4);
+        else
+            field_124 = 3;
+        if (version == g_652a54) {
+            sub_4BE980(fd, &b_13d, 1);
+            sub_4BE980(fd, &b_13e, 1);
+        } else {
+            b_13d = 0;
+            b_13e = 0;
+        }
+    } else {
+        slot_134->field_00 = 1;
+        slot_134->field_04 = 0xd;
+        slot_134->field_08 = 0;
+        slot_134->field_0c = 1;
+        slot_134->field_10 = 1;
+        slot_134->field_14 = 0;
+        slot_134->field_18 = 0;
+        slot_134->b_5e = 1;
+        slot_134->b_5f = 0;
+        slot_134->b_60 = 0;
+        slot_134->b_61 = 0;
+        slot_134->field_64 = 0;
+        slot_134->field_68 = 0;
+        slot_134->b_6c = 0;
+        slot_134->b_6d = 0;
+        slot_134->b_6e = 0;
+        slot_134->b_6f = 0x4b;
+        slot_134->name_70[0] = 0;
+        for (int i = 0; i < 9; i++) {
+            slot_134->b_1c[i] = 0x1e;
+            slot_134->f_28[i] = 0x1e;
+            slot_134->b_4c[i] = i + 1;
+            slot_134->b_55[i] = 0;
+            flags_128[i] = 1;
+        }
+        field_11c = 3;
+        field_120 = 3;
+        slot_138->field_00 = 1;
+        slot_138->field_04 = 0xd;
+        slot_138->field_08 = 0;
+        slot_138->field_0c = 1;
+        slot_138->field_10 = 1;
+        slot_138->field_14 = 0;
+        slot_138->field_18 = 0;
+        slot_138->b_5e = 1;
+        slot_138->b_5f = 0;
+        slot_138->b_60 = 0;
+        slot_138->b_61 = 0;
+        slot_138->field_64 = 0;
+        slot_138->field_68 = 0;
+        slot_138->b_6c = 0;
+        slot_138->b_6d = 0;
+        slot_138->b_6e = 0;
+        slot_138->b_6f = 0x4b;
+        slot_138->name_70[0] = 0;
+        for (int j = 0; j < 9; j++) {
+            slot_138->b_1c[j] = 0x1e;
+            slot_138->f_28[j] = 0x1e;
+            slot_138->b_4c[j] = j + 1;
+            slot_138->b_55[j] = 0;
+        }
+        field_124 = 3;
+    }
+    return this;
 }
 
 MATCH_FUNC(0x464290)
@@ -1091,6 +1429,79 @@ int S464490::M_464490()
         return -1;
     return arr_10c[i]->Other_463260();
 }
+
+// 0x4647C0 — constructor body (returns this) of the record-table file: clear the header, copy the
+// file name to +0x14, open it (0x4BE760, 0x8000), read the version tag and
+// accept "1.0x" tags 0x652ACC/0x652A64/0x652A5C/0x652A54. Then read +0x118,
+// +0x00 and the record count +0x04, allocate +0x08 (0x5F8FF0) and construct
+// count 0x140-byte records (0x463320), logging through the empty 0x4378C0,
+// and close the file (0x4BE860). A bad open/tag leaves {-1, 0, 0}.
+extern int __cdecl sub_4BE760(char* name, int mode);
+extern int __cdecl sub_4BE860(int fd, ...);
+extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
+typedef void (__cdecl *Fn4378C0_3)(int a1, int a2, int a3);
+extern int g_652acc;
+struct S4647C0App {
+    char pad_0000[0x160c];
+    int f160c;                  // +0x160C log target
+};
+class T4647C0Rec {
+public:
+    char pad_000[0x140];
+    T4647C0Rec(int fd, int a2, int a3, int version);
+};
+class T4647C0 {
+public:
+    int field_00;               // +0x000
+    int count_04;               // +0x004
+    T4647C0Rec** items_08;      // +0x008
+    int field_0c;               // +0x00C
+    int field_10;               // +0x010
+    char name_14[0x104];        // +0x014
+    int field_118;              // +0x118
+    T4647C0* Init_4647C0(char* name);
+};
+
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4647C0)
+T4647C0* T4647C0::Init_4647C0(char* name)
+{
+    int version;
+    count_04 = 0;
+    items_08 = 0;
+    field_0c = 0;
+    field_10 = 0;
+    field_118 = 0;
+    strcpy(name_14, name);
+    int fd = sub_4BE760(name, 0x8000);
+    if (fd > -1) {
+        sub_4BE980(fd, &version, 4);
+        if (version == g_652acc || version == g_652a64 || version == g_652a5c
+            || version == g_652a54) {
+            ((Fn4378C0_3)sub_4378C0)((*(S4647C0App**)ADDR(0x664520))->f160c, 5, 0x652aa4);
+            sub_4BE980(fd, &field_118, 4);
+            sub_4BE980(fd, &field_00, 4);
+            sub_4BE980(fd, &count_04, 4);
+            int i = 0;
+            if (count_04 > 0) {
+                items_08 = (T4647C0Rec**)sub_5F8FF0(count_04, 4);
+                for (; i < count_04; i++)
+                    items_08[i] = new T4647C0Rec(fd, field_10, field_0c, version);
+                sub_4378C0((*(S4647C0App**)ADDR(0x664520))->f160c, 5, 0x652a84, i);
+                sub_4BE860(fd);
+            } else {
+                items_08 = 0;
+                sub_4BE860(fd);
+            }
+            return this;
+        }
+    }
+    field_00 = -1;
+    count_04 = 0;
+    items_08 = 0;
+    return this;
+}
+#pragma function(strcpy)
 
 // sub_465900 (VA 0x465900, 16 bytes) - member: zero four dwords at +0..+0xC
 // (a small object's clear/ctor). No calls.
@@ -1680,13 +2091,14 @@ S462B50* S462B50::M_462B50()
 // 260-byte local path, splits the source through 0x5FF0E6 into drive/dir/
 // filename/ext (dir is this+264), and sprintf's "%s%s%s" of dir/filename/ext
 // back into this+264 through 0x5FCE14. Declared by the matched 0x462B50 caller
-// as T462BA0::Other_462BA0. WIP: the original defers one `add esp, 0x30` for
-// all three pushes at function end; VC6 from these locals pops in two steps
-// (add 0x1c then 0x14), so ours is 112 vs 101 bytes.
+// as T462BA0::Other_462BA0. The original defers one `add esp, 0x30` for all
+// three calls; a variadic sprintf prototype would flush pops in two steps.
 extern void __cdecl sub_5FF22D(int a1, int a2);
 extern void __cdecl sub_5FF0E6(char* full, char* drive, char* dir, char* file, char* ext);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-WIP_FUNC(0x462BA0)
+// MATCHED: calling sprintf through a fixed-arity typedef keeps the pops deferred.
+typedef int(__cdecl* Sprintf5_462BA0)(char*, char*, char*, char*, char*);
+MATCH_FUNC(0x462BA0)
 int T462BA0::Other_462BA0()
 {
     char Drive[4];
@@ -1696,7 +2108,7 @@ int T462BA0::Other_462BA0()
     sub_5FF22D((int)(size_t)FullPath, 260);
     char* dir = (char*)this + 264;
     sub_5FF0E6(FullPath, Drive, dir, Filename, Ext);
-    return sub_5FCE14(dir, (char*)ADDR(0x652a28), dir, Filename, Ext);
+    return ((Sprintf5_462BA0)sub_5FCE14)(dir, (char*)ADDR(0x652a28), dir, Filename, Ext);
 }
 
 // 0x461CA0 — reset the 0x100-byte buffer head/tail bytes, then forward it to
@@ -1817,7 +2229,7 @@ extern unsigned int (__stdcall *cv_61c3c8)();
 // through M_440C40. A second c:\ fallback loop tries the same 25 slots, then
 // sets +0x20/+0x1C on exhaustion and returns. Exhaustion in either loop ends the
 // member; hit paths set +0x1C before the log and elapsed-time report.
-WIP_FUNC(0x440D40)
+MATCH_FUNC(0x440D40)
 void S440B40::M_440D40(char* a1, int a2)
 {
     char* v4 = probe_name;
@@ -1864,8 +2276,7 @@ void S440B40::M_440D40(char* a1, int a2)
                 return;
             }
         }
-        int j = 1;
-        while (1)
+        for (int j = 1; j <= 25; j++)
         {
             if (j == 1)
                 sub_5FCE14(probe_path, "c:\\%s.txt", v4);
@@ -1874,18 +2285,16 @@ void S440B40::M_440D40(char* a1, int a2)
             void* p = sub_5FCE01(probe_path, (char*)ADDR(0x651488));
             field_ce8 = p;
             if (p != 0)
-                break;
-            if (++j > 25)
             {
-                field_20 = 1;
-                field_1c = 0;
+                field_1c = 1;
+                sub_4378C0((int)this, (int)ADDR(0x651454),
+                           (int)ADDR((char*)this + 0xbe8));
+                M_440C40();
                 return;
             }
         }
-        field_1c = 1;
-        sub_4378C0((int)this, (int)ADDR(0x651454),
-                   (int)ADDR((char*)this + 0xbe8));
-        M_440C40();
+        field_20 = 1;
+        field_1c = 0;
     }
 }
 // 0x440C40 — report elapsed milliseconds through the +0x2C logger slot. Read

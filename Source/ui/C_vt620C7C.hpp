@@ -5,9 +5,34 @@
 
 #include "Function.hpp"
 
+struct S47A080Obj;
+struct S47A080Player;
+
 class C_vt620C7C {
 public:
-    char pad_00[0xC4];
+    char pad_00[4];
+    unsigned char type_04;        // +0x04 (0x50 = building class)
+    char pad_05[0x10 - 0x05];
+    short id_10;                  // +0x10 master id
+    char pad_12[0x16 - 0x12];
+    short cls_16;                 // +0x16
+    char pad_18[0x34 - 0x18];
+    float radius_x_34;            // +0x34
+    float radius_y_38;            // +0x38
+    float height_3C;              // +0x3C
+    char pad_40[0x53 - 0x40];
+    unsigned char flag_53;        // +0x53
+    char pad_54[0x5C - 0x54];
+    short border_terrain_a_5C;    // +0x5C
+    short border_terrain_b_5E;    // +0x5E
+    short foundation_a_60;        // +0x60
+    short foundation_b_62;        // +0x62
+    float alt_radius_x_64;        // +0x64
+    float alt_radius_y_68;        // +0x68
+    unsigned char terrain_mode_6C; // +0x6C
+    char pad_6D;
+    short terrain_table_6E;       // +0x6E
+    char pad_70[0xC4 - 0x70];
     float field_C4;               // +0xC4
     char pad_C8[0xE4 - 0xC8];
     float field_E4;               // +0xE4
@@ -23,4 +48,8 @@ public:
     float Get_477990(int unused);
     float Get_4779A0(int unused);
     float Get_4779B0(int unused);
+    char CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
+                               char check_visible, char check_terrain, int unused6,
+                               char use_alt_radius, char ignore_height, char check_objects,
+                               S47A080Obj* skip, int unused11);
 };

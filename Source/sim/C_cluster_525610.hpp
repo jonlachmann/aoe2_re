@@ -3,13 +3,67 @@
 #pragma once
 
 #include "Function.hpp"
+#include "../ui/C_mouseptr.hpp"  // T51E7F0Entry (.shp shape), TDrawArea
 
+// Palette/colour entry referenced through the tables (+0x0C goes to 0x619860).
+struct T525Pal { char pad_00[0xc]; int color_c; };
+
+// One 0x14-byte entry of the +0x44 table (three shorts + three palette refs).
+struct T525Ent {
+    T525Pal* pal[3];              // +0x00
+    short val[3];                 // +0x0C
+};
+
+class C_cluster_525610;
+// One 16-byte record of the +0x38 delta list (child sprite + offset).
+struct T525Delta {
+    int field_00;                 // +0x00
+    C_cluster_525610* sprite_04;  // +0x04
+    short x_08;                   // +0x08
+    short y_0a;                   // +0x0A
+    short frame_0c;               // +0x0C (<0: every frame)
+    short field_0e;               // +0x0E
+};
+
+// The 0x78-byte sprite record: loaded from the data file by 0x525080 (called
+// after new(0x78) from 0x5E418F), drawn by 0x525B00 (lazily loads <name>.shp).
 class C_cluster_525610 {
 public:
-    char pad_00[0x14];
-    unsigned char field_14;       // +0x14
-    char pad_15[0x1C - 0x15];
-    int field_1C;                 // +0x1C
+    char name_00[0x10];           // +0x00 13-byte name
+    int field_10;                 // +0x10 resource id
+    unsigned char field_14;       // +0x14 loadable
+    char pad_15[3];
+    T525Pal** table_18;           // +0x18
+    T51E7F0Entry* entry_1c;       // +0x1C shape (lazy)
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    unsigned char field_28;       // +0x28
+    unsigned char field_29;       // +0x29
+    short field_2a;               // +0x2A table index (<0: caller palette)
+    unsigned char field_2c;       // +0x2C
+    char pad_2d;
+    short field_2e;               // +0x2E
+    short field_30, field_32, field_34;  // +0x30..+0x34
+    short count_36;               // +0x36 16-byte records at +0x38
+    void* data_38;                // +0x38
+    T525Pal* pal_3c;              // +0x3C
+    unsigned char field_40;       // +0x40 has +0x44 table
+    char pad_41[3];
+    T525Ent* ents_44;             // +0x44 count_60 entries
+    char name_48[0x16];           // +0x48 21-byte name
+    short count_5e;               // +0x5E
+    short count_60;               // +0x60
+    char pad_62[2];
+    int field_64, field_68, field_6c;  // +0x64..+0x6C
+    unsigned char field_70;       // +0x70
+    char pad_71;
+    short field_72;               // +0x72
+    unsigned char field_74;       // +0x74
+    unsigned char field_75;       // +0x75 (data version >= 10.72)
 
+    C_cluster_525610* Init_525080(int fd, T525Pal** pals, T525Pal** table);
     void Set_525870(int unused);
+    bool Frame_525A40(int a1, int a2, int* frame);
+    void Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char a7);
+    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9);
 };

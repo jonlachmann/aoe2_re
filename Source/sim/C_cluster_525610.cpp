@@ -1,8 +1,169 @@
 #include "C_cluster_525610.hpp"
 
+void __cdecl sub_4BE980(int fd, char* buf, int n);   // read n bytes from fd
+void* __cdecl sub_5F8FF0(int n, int size);            // calloc
+extern float g_6611fc;                                // data file version
+
+// 0x525080 — load the record from the data file (constructor body; the caller
+// does new(0x78)). The +0x75 byte exists from data version 10.72 on.
+MATCH_FUNC(0x525080)
+C_cluster_525610* C_cluster_525610::Init_525080(int fd, T525Pal** pals, T525Pal** table)
+{
+    short idx;
+    table_18 = table;
+    field_20 = 0;
+    field_24 = 0;
+    sub_4BE980(fd, name_48, 0x15);
+    sub_4BE980(fd, name_00, 0xd);
+    sub_4BE980(fd, (char*)&field_10, 4);
+    sub_4BE980(fd, (char*)&field_14, 1);
+    sub_4BE980(fd, (char*)&field_28, 1);
+    sub_4BE980(fd, (char*)&field_29, 1);
+    sub_4BE980(fd, (char*)&field_2a, 2);
+    sub_4BE980(fd, (char*)&field_2c, 1);
+    sub_4BE980(fd, (char*)&field_2e, 2);
+    sub_4BE980(fd, (char*)&field_30, 2);
+    sub_4BE980(fd, (char*)&field_32, 2);
+    sub_4BE980(fd, (char*)&field_34, 2);
+    sub_4BE980(fd, (char*)&count_36, 2);
+    sub_4BE980(fd, (char*)&idx, 2);
+    sub_4BE980(fd, (char*)&field_40, 1);
+    sub_4BE980(fd, (char*)&count_5e, 2);
+    sub_4BE980(fd, (char*)&count_60, 2);
+    sub_4BE980(fd, (char*)&field_64, 4);
+    sub_4BE980(fd, (char*)&field_68, 4);
+    sub_4BE980(fd, (char*)&field_6c, 4);
+    sub_4BE980(fd, (char*)&field_70, 1);
+    sub_4BE980(fd, (char*)&field_72, 2);
+    sub_4BE980(fd, (char*)&field_74, 1);
+    if (g_6611fc >= 10.72f)
+        sub_4BE980(fd, (char*)&field_75, 1);
+    else
+        field_75 = 0;
+    pal_3c = (idx >= 0) ? pals[idx] : 0;
+    if (count_36 > 0) {
+        data_38 = sub_5F8FF0(count_36, 0x10);
+        sub_4BE980(fd, (char*)data_38, count_36 * 16);
+    } else {
+        data_38 = 0;
+    }
+    if (field_40) {
+        ents_44 = (T525Ent*)sub_5F8FF0(count_60, 0x14);
+        for (int i = 0; i < count_60; i++) {
+            for (int j = 0; j < 3; j++) {
+                short k;
+                sub_4BE980(fd, (char*)&ents_44[i].val[j], 2);
+                sub_4BE980(fd, (char*)&k, 2);
+                ents_44[i].pal[j] = (k >= 0) ? pals[k] : 0;
+            }
+        }
+    } else {
+        ents_44 = 0;
+    }
+    return this;
+}
+
 MATCH_FUNC(0x525870)
 void C_cluster_525610::Set_525870(int unused)
 {
     *(int*)((char*)this + 0x1c) = 0;
     *(unsigned char*)((char*)this + 0x14) = 1;
+}
+
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)
+void __cdecl sub_5F90B0(char* p);                        // free
+void __cdecl sub_619860(int color);
+class S525App { public: void M_41C800(int slot, int ms); };
+extern S525App* g_6645C4;
+extern int g_7407a4;
+struct S7407B0 { char pad_00[0x78]; short* field_78; };
+extern S7407B0* g_7407b0;
+#endif
+
+// 0x525B00 — draw the record: lazily load <name>.shp (timed into app stat
+// slot 0xB), set the shared draw globals, pick the colour from table_18 or the
+// caller's palette, then draw via the plain or mirrored shape blitter.
+MATCH_FUNC(0x525B00)
+void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char a7)
+{
+#ifndef MATCHED_NATIVE
+    char* name = 0;
+    int frame;
+    if (a2 >= count_5e)
+        a2 = 0;
+    if (entry_1c == 0) {
+        if (!field_14)
+            return;
+        sub_499BC0(&name, name_00, ".shp");
+        unsigned long t0 = timeGetTime();
+        entry_1c = new T51E7F0Entry(name, field_10);
+        g_6645C4->M_41C800(0xb, timeGetTime() - t0);
+        sub_5F90B0(name);
+    }
+    field_24 = 0;
+    int m = field_29;
+    g_7407a4 = m;
+    if (m < a7)
+        g_7407a4 = a7;
+    if (g_7407b0) {
+        g_7407b0->field_78 = 0;
+        if (field_2e)
+            g_7407b0->field_78 = &field_2e;
+    }
+    if (Frame_525A40(a1, a2, &frame)) {
+        if (field_2a < 0) {
+            if (pal)
+                sub_619860(pal->color_c);
+            entry_1c->Draw_51F1A0(area, x, y, frame, 0);
+        } else {
+            if (table_18[field_2a])
+                sub_619860(table_18[field_2a]->color_c);
+            entry_1c->Draw_51F1A0(area, x, y, frame, 0);
+        }
+    } else {
+        if (field_2a < 0) {
+            if (pal)
+                sub_619860(pal->color_c);
+            entry_1c->Draw_51EFF0(area, x, y, frame, 0);
+        } else {
+            if (table_18[field_2a])
+                sub_619860(table_18[field_2a]->color_c);
+            entry_1c->Draw_51EFF0(area, x, y, frame, 0);
+        }
+    }
+#endif
+}
+
+// 0x525D20 — draw a sprite: with a delta list, draw every child whose frame
+// filter matches (frame rescaled to the child's count); else draw itself.
+// Types > 10 use the (x1,y1) origin, others (x0,y0). Loop path returns garbage.
+// WIP: ours hoists a zero register (xor ecx/esi at entry, cmp vs reg); original
+// keeps n in si and tests against 0 (test si,si / mov eax,[+38]; test eax,eax).
+WIP_FUNC(0x525D20)
+int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9)
+{
+    if (frame >= count_60)
+        frame = 0;
+    short n = count_36;
+    if (n > 0 && data_38 != 0) {
+        for (int i = 0; i < count_36; i++) {
+            T525Delta* d = &((T525Delta*)data_38)[i];
+            if (d->frame_0c < 0 || d->frame_0c == frame) {
+                C_cluster_525610* c = d->sprite_04;
+                int sf = c->count_60 * frame / count_60;
+                if (c->field_29 <= 10)
+                    c->Draw_525B00(sf, a2, d->x_08 + x0, d->y_0a + y0, pal, area, a9);
+                else
+                    c->Draw_525B00(sf, a2, d->x_08 + x1, d->y_0a + y1, pal, area, a9);
+            }
+        }
+    } else {
+        if (field_29 <= 10)
+            Draw_525B00(frame, a2, x0, y0, pal, area, a9);
+        else
+            Draw_525B00(frame, a2, x1, y1, pal, area, a9);
+        return 1;
+    }
 }

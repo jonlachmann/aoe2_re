@@ -8,6 +8,66 @@ void C_vt61DEB8::Init_41B240()
     ((C_vt61DE70*)this)->Init_41ADA0();
 }
 
+// Advance the animation by dt at the given speed; sets field_22 when the frame
+// changed and field_23 when it ran past the last frame.
+MATCH_FUNC(0x41B2C0)
+void C_vt61DEB8::Update_41B2C0(float dt, float spd)
+{
+    C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)field_04;
+    field_22 = 0;
+    field_23 = 0;
+    if (g && field_24) {
+        if (field_14 >= g->frames)
+            field_14 = g->frames - 1;
+        if (g->flags & 1) {
+            float acc = accum_1c += dt;
+            if (speed_28 != spd) {
+                if (g->f64 != 0.0 && spd != 0.0)
+                    rate_18 = g->frame_time * g->f64 / spd;
+                else
+                    rate_18 = g->frame_time;
+                if (rate_18 < 0.001)
+                    rate_18 = 0.001f;
+                speed_28 = spd;
+            }
+            if (acc >= rate_18) {
+                field_22 = 1;
+                field_20 = field_14;
+                short n = (short)(acc / rate_18);
+                accum_1c = acc - n * rate_18;
+                if (spd > 0.0 || g->f64 == 0.0) {
+                    field_14 += (unsigned char)n;
+                    if (field_14 >= g->frames)
+                        field_23 = 1;
+                }
+                if (g->f64 != 0.0 && spd != 0.0)
+                    rate_18 = g->f64 * g->frame_time / spd;
+                else
+                    rate_18 = g->frame_time;
+                if (rate_18 < 0.001)
+                    rate_18 = 0.001f;
+                speed_28 = spd;
+                if (!field_23)
+                    return;
+                if (g->f6c > 0.0 && field_24 != 2) {
+                    rate_18 = g->f6c - (field_14 - g->frames) * g->frame_time;
+                    field_14 = g->frames - 1;
+                    field_24 = 2;
+                    field_23 = 0;
+                } else {
+                    field_24 = 1;
+                    while (field_14 >= g->frames)
+                        field_14 -= g->frames;
+                }
+            }
+        }
+    }
+    if (field_23 && (g->flags & 8)) {
+        field_24 = 0;
+        field_14 = g->frames - 1;
+    }
+}
+
 MATCH_FUNC(0x41B600)
 void C_vt61DEB8::M_41B600(short v)
 {

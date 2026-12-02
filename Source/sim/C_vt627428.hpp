@@ -27,13 +27,25 @@ class C_vt627428 {
 public:
     char pad_00[8];
     void* field_08;               // +0x08, generic subobject pointer
-    char pad_0C[0x24 - 0x0C];
+    class Owner531120* owner_0C;  // +0x0C, owning player
+    char pad_10[0x24 - 0x10];
     void* field_24;               // +0x24, generic subobject pointer
     char pad_28[0x1A0 - 0x28];
     int field_1A0;                // +0x1A0
     char pad_1A4[0x1C8 - 0x1A4];
     int* table[4];                // +0x1C8
-    char pad_1D8[0x1F8 - 0x1D8];
+    char pad_1D8[0x1DC - 0x1D8];
+    short* id_1DC;                // +0x1DC
+    char pad_1E0[2];
+    short field_1E2;              // +0x1E2
+    char pad_1E4[2];
+    char field_1E6;               // +0x1E6
+    char pad_1E7;
+    class Acts531120* acts_1E8;   // +0x1E8
+    char pad_1EC;
+    char field_1ED;               // +0x1ED
+    short field_1EE;              // +0x1EE
+    char pad_1F0[0x1F8 - 0x1F0];
     int field_1F8;                // +0x1F8
     char pad_1FC[0x23C - 0x1FC];
     int field_23C;                // +0x23C
@@ -49,6 +61,9 @@ public:
     int Pop_537D70();
     float M_537D90();
     void M_530AC0();
+    void M_530FA0();
+    void M_531050();
+    void M_531120();
 
     float Sub_48E2D0();
 };

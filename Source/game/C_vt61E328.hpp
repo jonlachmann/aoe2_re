@@ -33,7 +33,7 @@ public:
     virtual void Vat_40(int v);
     virtual void slot_017();
     virtual void slot_018();
-    virtual void slot_019();
+    virtual void SetOwner_4c(class T435AD0Player* p); // +0x4C
     virtual void slot_020();
     virtual void slot_021();
     virtual void slot_022();
@@ -112,16 +112,34 @@ public:
     virtual void slot_095();
     virtual void Vat_180(int a, float f, int b);
 
-    char pad_04[0x08 - 4];
-    void* field_08;               // +0x08, generic pointer to a subobject
-    char pad_0C[0x168 - 0x0C];
+    int field_04;                 // +0x04, object id
+    void* field_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
+    struct T435AD0Owner* owner_0c; // +0x0C
+    char pad_10[0x1c - 0x10];
+    int field_1c;                 // +0x1C
+    char pad_20[0x38 - 0x20];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x6c - 0x40];
+    class T435AD0Obj6c* field_6c; // +0x6C
+    char pad_70[0x138 - 0x70];
+    char field_138[0x15c - 0x138]; // +0x138
+    unsigned int vis_15c;         // +0x15C, visibility bit mask
+    unsigned char radius_160;     // +0x160
+    unsigned char field_161;      // +0x161
+    char pad_162[0x168 - 0x162];
     float field_168;              // +0x168
+    unsigned char field_16c;      // +0x16C
+    char pad_16d[0x1c4 - 0x16d];
+    C_vt61E328* field_1c4;        // +0x1C4
 
     void M_436220(int a, int b);
     float Get_434BE0(int unused);
     unsigned char M_435810();
     void M_4359B0(int* a, int* b);
     void M_4359E0(int* a, int* b);
+    unsigned char M_4088C0();
+    unsigned char M_435AD0();
     int M_436B20();
     float Get_436B40();
     float Get_436C50();

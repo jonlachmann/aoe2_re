@@ -8,4 +8,5 @@
 class C_vt62B5A0 {
 public:
     void M_5A12C0(int a, int b, int c, int d);
+    int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);
 };

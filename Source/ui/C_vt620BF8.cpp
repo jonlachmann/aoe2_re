@@ -15,7 +15,11 @@ extern int Hook_5F8F60(int size);
 // operand orders (&base[off], off+base), int casts, base/sum/row locals,
 // while/do/for shapes, i*width (gives imul), inline helper and the
 // int-pointer-arithmetic form -- the latter only worsened allocation (ebx
-// temp, swapped loop counters); none emit the copy+add form.
+// temp, swapped loop counters); none emit the copy+add form. Round 4 also
+// tried: function-scope i/off, reusing a1/a2/a3/size as the counters, a
+// cached rows local, unsigned casts, store-then-+=, a buffer local before the
+// memset and (unsigned char)/plain a3 memset args -- all give the same
+// 14-line miss or worse. Looks like a register-choice phase, not source shape.
 WIP_FUNC(0x473410)
 C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
 {
@@ -33,9 +37,9 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
     {
         for (int i = 0, off = 0; i < field_8; i++, off += field_4)
         {
-            char* p = field_14;
-            p += off;
-            field_18[i] = p;
+            int addr = off;
+            addr = addr + (int)field_14;
+            field_18[i] = (char*)addr;
         }
     }
     return this;

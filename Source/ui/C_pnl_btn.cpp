@@ -1,4 +1,5 @@
 #include "C_pnl_btn.hpp"
+#include "C_vt621F6C.hpp"
 
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 extern short (__stdcall *g_61C2C0)(int a1);
@@ -7,6 +8,121 @@ MATCH_FUNC(0x4A0750)
 void C_pnl_btn::slot02_4A0750(int a1, int a2, int a3, int a4)
 {
     this->slot03_4AF9D0(a1, a2, a3 - a1 + 1, a4 - a2 + 1);
+}
+
+// C_pnl_btn_4AF0E0 — the pnl_btn constructor at 0x4AF0E0. Derives from the
+// 0x621F6C base object (base ctor 0x4A0270), extends the layout from +0xF8 to
+// +0x2D4, installs the pnl_btn vtable 0x6224E4 at +0 and sets +0xF2 = 3. The
+// class carries the ctor address in its name so the ctor symbol is comparable.
+class C_pnl_btn_4AF0E0 : public C_vt621F6C_4A0270 {
+public:
+    int field_f8[9];              // +0xF8
+    int field_11c[9];             // +0x11C
+    int field_140;                // +0x140
+    int field_144;                // +0x144
+    int field_148;                // +0x148 state
+    int field_14c;                // +0x14C display mode
+    int field_150;                // +0x150
+    int field_154;                // +0x154
+    void* field_158[9];           // +0x158 per-state shapes
+    short field_17c[9];           // +0x17C per-state shape frame
+    short pad_18e;
+    int field_190;                // +0x190
+    int field_194;                // +0x194
+    int field_198;                // +0x198
+    int field_19c;                // +0x19C
+    int field_1a0;                // +0x1A0
+    char* field_1a4[9];           // +0x1A4 per-state text line 1
+    char* field_1c8[9];           // +0x1C8 per-state text line 2
+    int field_1ec;                // +0x1EC
+    int field_1f0;                // +0x1F0
+    int field_1f4;                // +0x1F4
+    int field_1f8;                // +0x1F8
+    int field_1fc;                // +0x1FC
+    short field_200;              // +0x200
+    short field_202;              // +0x202
+    int field_204;                // +0x204
+    int field_208;                // +0x208
+    short field_20c;              // +0x20C
+    short pad_20e;
+    int field_210;                // +0x210
+    int field_214[9];             // +0x214 text colour
+    int field_238[9];             // +0x238 shadow colour
+    int field_25c[9];             // +0x25C highlight text colour
+    int field_280[9];             // +0x280 highlight shadow colour
+    int field_2a4;                // +0x2A4
+    int field_2a8;                // +0x2A8
+    int field_2ac;                // +0x2AC
+    int field_2b0;                // +0x2B0
+    int field_2b4;                // +0x2B4
+    int field_2b8;                // +0x2B8 bevel style
+    unsigned char field_2bc[6];   // +0x2BC bevel colours
+    short pad_2c2;
+    int field_2c4;                // +0x2C4
+    int field_2c8;                // +0x2C8
+    int field_2cc;                // +0x2CC
+    unsigned char field_2d0;      // +0x2D0
+
+    C_pnl_btn_4AF0E0();
+};
+
+// Scalars in declaration order (VC6's scheduler sinks the zero stores below
+// the non-zero ones), the vtable word, +0xF2, then the nine per-state slots.
+MATCH_FUNC(0x4AF0E0)
+C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
+{
+    field_140 = 0;
+    field_144 = 0;
+    field_148 = 1;
+    field_14c = 1;
+    field_150 = 1;
+    field_154 = 0;
+    field_190 = 1;
+    field_194 = 0;
+    field_198 = 0;
+    field_19c = 1;
+    field_1a0 = 0;
+    field_1ec = -1;
+    field_1f0 = -1;
+    field_1f4 = 0;
+    field_1f8 = 0;
+    field_1fc = 0;
+    field_200 = 1;
+    field_202 = 0;
+    field_204 = 0;
+    field_208 = 0;
+    field_20c = 0;
+    field_210 = 0;
+    field_2a8 = 0;
+    field_2ac = 0;
+    field_2b0 = 0;
+    field_2b4 = 0;
+    field_2b8 = 1;
+    field_2bc[0] = 0;
+    field_2bc[1] = 0;
+    field_2bc[2] = 0;
+    field_2bc[3] = 0;
+    field_2bc[4] = 0;
+    field_2bc[5] = 0;
+    field_2c4 = 0;
+    field_2c8 = 0;
+    field_2cc = -1;
+    field_2d0 = 0;
+    field_00 = 0x6224e4;
+    field_f2 = 3;
+    for (int i = 0; i < 9; i++) {
+        field_f8[i] = 0;
+        field_11c[i] = 0;
+        field_158[i] = 0;
+        field_17c[i] = -1;
+        field_1a4[i] = 0;
+        field_1c8[i] = 0;
+        field_214[i] = 0xffffff;
+        field_238[i] = 0;
+        field_25c[i] = 0xffff;
+        field_280[i] = 0;
+    }
+    field_2a4 = 2;
 }
 
 MATCH_FUNC(0x4AF9D0)
@@ -20,6 +136,446 @@ void C_pnl_btn::M_4AF8D0(short v)
 {
     field_202 = v;
     Vat_20(1);
+}
+
+// 0x4AF8F0 — find the per-state notification id in the +0xF8 table (up to
+// the +0x200 state count), select its index into +0x202 and redraw; 0 when
+// no entry matches.
+MATCH_FUNC(0x4AF8F0)
+int C_pnl_btn::M_4AF8F0(int v)
+{
+    int i;
+    int count = field_200;
+    for (i = 0; i < count; i++)
+    {
+        if (field_f8[i] == v)
+        {
+            field_202 = i;
+            return Vat_20(1);
+        }
+    }
+    return i;
+}
+
+// 0x4AFA60 — read the per-state text colour (+0x214) and shadow colour
+// (+0x238); index -1 means the selected +0x202 state.
+MATCH_FUNC(0x4AFA60)
+void C_pnl_btn::GetColors_4AFA60(short index, int* color, int* shadow)
+{
+    if (index == -1)
+        index = field_202;
+    *color = field_214[index];
+    *shadow = field_238[index];
+}
+
+// 0x4AFA20 — report the two per-state text lines and return whether line 1
+// is present; index -1 means the selected +0x202 state.
+MATCH_FUNC(0x4AFA20)
+int C_pnl_btn::GetText_4AFA20(short index, char** line1, char** line2)
+{
+    if (index == -1)
+        index = field_202;
+    *line1 = field_1a4[index];
+    *line2 = field_1c8[index];
+    return *line1 != 0;
+}
+
+// 0x4AF980 — set the +0x2C8 disabled flag. On a change redraw (slot +0x20);
+// disabling cancels any press (0x4B0E30) and clears +0x80 (accepts input),
+// enabling sets +0x80 back to 1.
+MATCH_FUNC(0x4AF980)
+void C_pnl_btn::M_4AF980(int disabled)
+{
+    if (field_2c8 == disabled)
+        return;
+    field_2c8 = disabled;
+    Vat_20(1);
+    if (field_2c8) {
+        M_4B0E30();
+        *(int*)((char*)this + 0x80) = 0;
+    } else {
+        *(int*)((char*)this + 0x80) = 1;
+    }
+}
+
+// Callees of pnl_btn::draw. The draw-area methods are matched in
+// Source/gfx/draw_area.cpp (Lock/Unlock/FrameRect/HLine/VLine) and
+// Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
+// bytes, so the colour parameters here are unsigned char.
+class TDrawAreaBtn {
+public:
+    int Lock_45FD90(int unused, int flags);
+    void Unlock_45FE10(int unused);
+    int GetDC_45FE50(int unused);
+    void ReleaseDC_45FEA0(int unused);
+    void M_460180(void* rect, int color);
+    void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
+    void HLine_461370(int x, int y, int len, int color);
+    void VLine_461400(int x, int y, int len, int color);
+    void Bevel2_461590(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1);
+    void Bevel3_461640(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                       unsigned char c2, unsigned char c3);
+    void Bevel6_461760(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                       unsigned char c2, unsigned char c3, unsigned char c4, unsigned char c5);
+    void Bevel3_461900(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                       unsigned char c2, unsigned char c3);
+    void Bevel6_4619E0(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                       unsigned char c2, unsigned char c3, unsigned char c4, unsigned char c5);
+};
+
+struct S51EB90 {
+    bool M_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
+    void M_51EFF0(void* area, int x, int y, int frame, int flags);
+};
+
+struct C_pnl_btn_parent {
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12();
+    virtual void DrawBackground_34(void* rect);     // +0x34
+    virtual void s14();
+    virtual void DrawBackground_3C(void* rect);     // +0x3C
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
+    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
+    virtual void s48();
+    virtual void Notify_C4(void* who, int code, int id1, int id2);   // +0xC4
+    char pad_04[0x84 - 4];
+    int field_84;
+};
+
+extern void (__stdcall *cv_61c06c)(int a1, int a2);
+extern int (__stdcall *cv_61C038)(void* a1, int a2);
+extern void (__stdcall *cv_61C074)(int a1, int a2);
+extern void (__stdcall *cv_61C07C)(int a1, int a2);
+extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);
+extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
+
+// 0x4AFAC0 — pnl_btn::draw (slot 12). Clear +0x38 and return when the +0x20
+// draw area, +0x70/+0x6C gates are clear or mode +0x14C is 1. Otherwise draw
+// the background (mode 5: fill +0x24 with +0xF3; else ask the parent), run
+// slot 10, blit the per-state shape (modes 2,4,6,7,8,9,10), draw the one/two
+// text lines with optional shadow (modes 3,4,5,10), then the bevel (modes
+// 3,4,5,6,9,10; sunken when exactly one of +0x1A0/+0x204 is set) and slot 11.
+// WIP (2208/2209 bytes, ~280 diff lines, all register allocation): the split
+// early-out (two `field_38 = 0` exits) is what makes VC6 keep 0 in ebp.
+// Remaining: (1) the original keeps that zero in ebp through the line-1 text
+// null checks; ours hands ebp to cx, so cx is held in a register instead of being
+// reloaded from [esp+0x1C]. (2) For line 2 the original keeps x/y in edi/ebp and
+// text in [esp+0x10]; ours puts text2 in ebp, which also changes how the colour
+// arms tail-merge. (3) The not-sunken case-1 VLine/HLine load f14/f18 before
+// f0c/f10 (operand order).
+WIP_FUNC(0x4AFAC0)
+void C_pnl_btn::draw_4AFAC0()
+{
+    int len;
+    char* text;
+    int cy;
+    int cx;
+    int x1;
+    int x0;
+    int y1;
+    int y0;
+    int oldFont;
+    char* text2;
+    int len2;
+    int size[2];
+
+    if (field_20 == 0 || field_70 == 0)
+    {
+        field_38 = 0;
+        return;
+    }
+    if (field_6c == 0 || field_14c == 1)
+    {
+        field_38 = 0;
+        return;
+    }
+    if (field_14c == 5)
+        ((TDrawAreaBtn*)field_20)->M_460180(field_24, field_f3);
+    else if (field_14c != 7 && field_40 != 0)
+    {
+        if (field_2b8 >= 2 && field_2b8 <= 4)
+            field_40->DrawBackground_3C(field_24);
+        else if (field_40->field_84 == 0)
+            field_40->DrawBackground_34(field_24);
+    }
+    slot10_4AFAC0_pre(0);
+
+    if (field_14c == 2 || field_14c == 7 || field_14c == 4 || field_14c == 6 ||
+        field_14c == 9 || field_14c == 8 || field_14c == 10)
+    {
+        if (((TDrawAreaBtn*)field_20)->Lock_45FD90(0x6536e8, 1))
+        {
+            if (field_158[field_202] != 0)
+            {
+                if (field_190 != 0)
+                {
+                    field_158[field_202]->M_51EB90(&x0, &y0, &x1, &y1, field_17c[field_202]);
+                    field_194 = (short)(field_14 / 2 - (x1 - x0 + 1) / 2 - x0);
+                    field_198 = (short)(field_18 / 2 - (y1 - y0 + 1) / 2 - y0);
+                }
+                int x = field_194 + field_0c;
+                int y = field_198 + field_10;
+                if (field_14c != 7 &&
+                    ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0)))
+                {
+                    x++;
+                    y--;
+                }
+                if (((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0)) &&
+                    field_14c != 8 && field_14c != 9 && field_14c != 10)
+                    field_158[field_202]->M_51EFF0((void*)field_20, x, y, field_17c[field_202] + 1, 0);
+                else
+                    field_158[field_202]->M_51EFF0((void*)field_20, x, y, field_17c[field_202], 0);
+            }
+            ((TDrawAreaBtn*)field_20)->Unlock_45FE10(0x6536e8);
+        }
+    }
+
+    if (field_14c == 3 || field_14c == 4 || field_14c == 5 || field_14c == 10)
+    {
+        int dc = ((TDrawAreaBtn*)field_20)->GetDC_45FE50(0x6536e8);
+        if (dc != 0)
+        {
+            cv_61c06c(dc, field_8c);
+            oldFont = cv_61C038((void*)dc, field_1f4);
+            cv_61C074(dc, 1);
+            cx = field_1ec == -1 ? field_14 / 2 : field_1ec;
+            cy = field_1f0 == -1 ? field_18 / 2 : field_1f0;
+            text = field_1a4[field_202];
+            if (text == 0)
+                text = field_1a4[0];
+            if (text != 0)
+            {
+                len = (short)strlen(text);
+                cv_61C080(dc, text, len, size);
+                int x = field_0c - size[0] / 2 + cx;
+                int y;
+                if (field_1c8[field_202] != 0)
+                    y = field_10 - field_1fc + cy;
+                else
+                    y = field_10 - field_1fc / 2 + cy;
+                if ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0))
+                {
+                    x++;
+                    y--;
+                }
+                if (field_2c8 != 0)
+                {
+                    cv_61C07C(dc, field_214[field_202]);
+                    cv_61C078(dc, x, y, text, len);
+                }
+                else if (field_78 != 0)
+                {
+                    cv_61C07C(dc, field_280[field_202]);
+                    cv_61C078(dc, x - 1, y + 1, text, len);
+                    cv_61C07C(dc, field_25c[field_202]);
+                    cv_61C078(dc, x, y, text, len);
+                }
+                else
+                {
+                    if (field_2a4 == 2)
+                    {
+                        cv_61C07C(dc, field_238[field_202]);
+                        cv_61C078(dc, x - 1, y + 1, text, len);
+                    }
+                    cv_61C07C(dc, field_214[field_202]);
+                    cv_61C078(dc, x, y, text, len);
+                }
+
+                text2 = field_1c8[field_202];
+                if (text2 == 0)
+                    text2 = field_1c8[0];
+                if (text2 != 0)
+                {
+                    len2 = (short)strlen(text2);
+                    cv_61C080(dc, text2, len2, size);
+                    x = field_0c - size[0] / 2 + cx;
+                    y = field_10 + cy;
+                    if ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0))
+                    {
+                        x++;
+                        y--;
+                    }
+                    if (field_2c8 != 0)
+                    {
+                        cv_61C07C(dc, field_214[field_202]);
+                        cv_61C078(dc, x, y, text2, len2);
+                    }
+                    else if (field_78 != 0)
+                    {
+                        cv_61C07C(dc, field_280[field_202]);
+                        cv_61C078(dc, x - 1, y + 1, text2, len2);
+                        cv_61C07C(dc, field_25c[field_202]);
+                        cv_61C078(dc, x, y, text2, len2);
+                    }
+                    else
+                    {
+                        if (field_2a4 == 2)
+                        {
+                            cv_61C07C(dc, field_238[field_202]);
+                            cv_61C078(dc, x - 1, y + 1, text2, len2);
+                        }
+                        cv_61C07C(dc, field_214[field_202]);
+                        cv_61C078(dc, x, y, text2, len2);
+                    }
+                }
+            }
+            cv_61C038((void*)dc, oldFont);
+            cv_61c06c(dc, 0);
+            ((TDrawAreaBtn*)field_20)->ReleaseDC_45FEA0(0x6536e8);
+        }
+    }
+
+    if (field_14c == 3 || field_14c == 4 || field_14c == 5 || field_14c == 6 ||
+        field_14c == 9 || field_14c == 10)
+    {
+        if (((TDrawAreaBtn*)field_20)->Lock_45FD90(0x6536d8, 1))
+        {
+            if (field_2c8 != 0)
+            {
+                ((TDrawAreaBtn*)field_20)->FrameRect_461130(field_0c, field_10,
+                    field_14 + field_0c - 1, field_18 + field_10 - 1, field_2bc[5]);
+                ((TDrawAreaBtn*)field_20)->FrameRect_461130(field_0c + 1, field_10 + 1,
+                    field_14 + field_0c - 2, field_18 + field_10 - 2, field_2bc[0]);
+            }
+            else if ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0))
+            {
+                switch (field_2b8)
+                {
+                case 1:
+                    ((TDrawAreaBtn*)field_20)->FrameRect_461130(field_0c + 1, field_10 + 1,
+                        field_14 + field_0c - 2, field_18 + field_10 - 2, 0xff);
+                    break;
+                case 2:
+                    ((TDrawAreaBtn*)field_20)->Bevel2_461590(field_0c, field_10,
+                        field_14 + field_0c - 1, field_18 + field_10 - 1,
+                        field_2bc[5], field_2bc[0]);
+                    break;
+                case 3:
+                    ((TDrawAreaBtn*)field_20)->Bevel3_461900(field_0c, field_10,
+                        field_14 + field_0c - 1, field_18 + field_10 - 1,
+                        field_2bc[5], field_2bc[4], field_2bc[1], field_2bc[0]);
+                    break;
+                case 4:
+                    ((TDrawAreaBtn*)field_20)->Bevel6_4619E0(field_0c, field_10,
+                        field_14 + field_0c - 1, field_18 + field_10 - 1,
+                        field_2bc[5], field_2bc[4], field_2bc[3], field_2bc[2],
+                        field_2bc[1], field_2bc[0]);
+                    break;
+                }
+            }
+            else
+            {
+                switch (field_2b8)
+                {
+                case 1:
+                    ((TDrawAreaBtn*)field_20)->VLine_461400(field_0c + field_14 - 1, field_10 + 1,
+                        field_18 - 1, 0);
+                    ((TDrawAreaBtn*)field_20)->HLine_461370(field_0c + 1, field_10 + field_18 - 1,
+                        field_14 - 1, 0);
+                    ((TDrawAreaBtn*)field_20)->FrameRect_461130(field_0c, field_10,
+                        field_14 + field_0c - 2, field_18 + field_10 - 2, 0xff);
+                    break;
+                case 2:
+                    ((TDrawAreaBtn*)field_20)->Bevel2_461590(field_0c, field_10,
+                        field_14 + field_0c - 1, field_18 + field_10 - 1,
+                        field_2bc[0], field_2bc[5]);
+                    break;
+                case 3:
+                    ((TDrawAreaBtn*)field_20)->Bevel3_461640(field_0c, field_10,
+                        field_14 + field_0c - 1, field_18 + field_10 - 1,
+                        field_2bc[0], field_2bc[1], field_2bc[4], field_2bc[5]);
+                    break;
+                case 4:
+                    ((TDrawAreaBtn*)field_20)->Bevel6_461760(field_0c, field_10,
+                        field_14 + field_0c - 1, field_18 + field_10 - 1,
+                        field_2bc[0], field_2bc[1], field_2bc[2], field_2bc[3],
+                        field_2bc[4], field_2bc[5]);
+                    break;
+                }
+            }
+            ((TDrawAreaBtn*)field_20)->Unlock_45FE10(0x6536d8);
+        }
+    }
+    slot11_4AFAC0_post();
+}
+
+// 0x4B0390 — mouse-down style handler: ignored when hidden (+0x6C clear) or
+// disabled (+0x68 set) or when the hit test (slot +0xF8) misses; otherwise the
+// base-panel handler 0x4A16C0.
+MATCH_FUNC(0x4B0390)
+int C_pnl_btn::M_4B0390(int a1, int a2, int a3, int a4, int a5)
+{
+    if (field_6c == 0)
+        return 0;
+    if (field_68 != 0)
+        return 0;
+    if (!HitTest_F8(a2, a3))
+        return 0;
+    return Hook_4A16C0(a1, a2, a3, a4, a5);
+}
+
+struct S520A80 {
+    int M_520C40();
+    void M_520BA0();
+    void M_520A80(int a1);
+};
+
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+
+// 0x4B0430 — press: unless +0x2C8, restart the +0x154 sound, capture (0x4A1C70),
+// mark pressed with the time, redraw, notify the parent with code 2.
+MATCH_FUNC(0x4B0430)
+int C_pnl_btn::M_4B0430(int a1, int a2, int a3, int a4)
+{
+    if (field_2c8 != 0)
+        return 0;
+    if (field_154 != 0)
+    {
+        if (((S520A80*)field_154)->M_520C40())
+            ((S520A80*)field_154)->M_520BA0();
+        ((S520A80*)field_154)->M_520A80(1);
+    }
+    Hook_4A1C70();
+    field_204 = 1;
+    field_210 = timeGetTime();
+    Vat_20(1);
+    if (field_40 != 0)
+        field_40->Notify_C4(this, 2, field_f8[field_202], field_11c[field_202]);
+    return 1;
+}
+
+// 0x4B0590 — release: drop capture; when pressed, unpress (unless sticky
+// state 2), redraw, poke the window and fire 0x4B0C30; a sticky button in
+// sub-state 1 re-presses.
+MATCH_FUNC(0x4B0590)
+int C_pnl_btn::M_4B0590(int a1, int a2, int a3, int a4)
+{
+    Hook_4A1CD0();
+    if (field_204 != 0)
+    {
+        if (field_148 != 2)
+            field_204 = 0;
+        Vat_20(1);
+        int* sub = (int*)field_20;
+        g_61C2F4(sub[1], 0xF, 0, 0);
+        Hook_4B0C30(a4);
+        return 1;
+    }
+    if (field_148 == 2 && field_202 == 1)
+    {
+        field_204 = 1;
+        Vat_20(1);
+    }
+    return 1;
 }
 
 MATCH_FUNC(0x4B0EE0)
@@ -67,4 +623,66 @@ int C_pnl_btn::M_4B0AE0(int a1, int a2, int a3, int a4)
         }
     }
     return Hook_4A0CD0(a1, a2, a3, a4);
+}
+
+// 0x4B0C30 — fire: advance a multi-state (3) button or toggle (2), pick the
+// notify ids (override pair, state-0 pair for toggles, else per-state), tell
+// the parent (code 3, plus code 1 when +0x150 is 1) or post WM_COMMAND.
+MATCH_FUNC(0x4B0C30)
+void C_pnl_btn::Hook_4B0C30(int a1)
+{
+    int id1;
+    int id2;
+    if (field_148 == 3)
+    {
+        short s = field_202;
+        if (s == field_200 - 1)
+            SetState_F4(0);
+        else
+            SetState_F4(s + 1);
+    }
+    else if (field_148 == 2)
+        M_4AF870();
+    if (a1 != 0 && (field_140 != 0 || field_144 != 0))
+    {
+        id1 = field_140;
+        id2 = field_144;
+    }
+    else if (field_148 == 2)
+    {
+        id1 = field_f8[0];
+        id2 = field_11c[0];
+    }
+    else
+    {
+        id1 = field_f8[field_202];
+        id2 = field_11c[field_202];
+    }
+    if (field_40 != 0)
+        field_40->Notify_C4(this, 3, id1, id2);
+    if (field_150 == 1)
+    {
+        if (field_40 != 0)
+            field_40->Notify_C4(this, 1, id1, id2);
+        return;
+    }
+    if (id1 != 0 || id2 != 0)
+    {
+        int* sub = (int*)field_20;
+        g_61C2F4(sub[1], 0x111, id1, id2);
+    }
+}
+
+// 0x4B0E30 — cancel: drop capture, clear +0x2C4, unpress and redraw.
+MATCH_FUNC(0x4B0E30)
+void C_pnl_btn::M_4B0E30()
+{
+    Hook_4A1CD0();
+    field_2c4 = 0;
+    if (field_204 != 0)
+    {
+        if (field_148 != 2)
+            field_204 = 0;
+        Vat_20(1);
+    }
 }

@@ -12,5 +12,7 @@ public:
 
     int Get_412BC0();
     int M_415750(int unused);
+    int Notify_417A40(struct S417A40Notify* n, unsigned long time);   // processNotify; body uses S417A40AI (view of this)
+    int Order_418930();          // slot +0xDC; body uses S418930AI (view of this)
     int M_5A4790(int unused);
 };

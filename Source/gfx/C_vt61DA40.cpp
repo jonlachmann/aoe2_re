@@ -97,6 +97,43 @@ S41A0D0Triple C_vt61DA40::Copy_52C430()
     return t;
 }
 
+// 0x52C470 — face along a direction: flatten it to the ground plane, take the
+// angle to the (1,0,1) diagonal, quantise it to the sprite's facing count
+// (at least 8; mirrored when the cross product points down) and set it.
+MATCH_FUNC(0x52C470)
+void C_vt61DA40::Face_52C470(const V3_52C470& dir, int unused)
+{
+    V3_52C470 v = dir;
+    v.y = 0.0f;
+    v.Normalize();
+    V3_52C470 w(1.0f, 0.0f, 1.0f);
+    w.Normalize();
+    float ang = v.Dot(w);
+    if (ang == 1.0f)
+        ang = 0.0f;
+    else if (ang == -1.0f)
+        ang = 3.1415927f;
+    else
+        ang = (float)acos(ang);
+    V3_52C470 c;
+    c = v.Cross(w);
+    int pos = 1;
+    if (c.y < 0.0f)
+        pos = 0;
+    int n;
+    if (field_10 && field_10->count_60 > 8)
+        n = field_10->count_60;
+    else
+        n = 8;
+    ang = ang / (6.2831855f / n);
+    int k = (int)floor(ang);
+    if ((float)k + 0.5f <= ang)
+        k++;
+    if (!pos)
+        k = n - k;
+    SetFacing_52C200(k);
+}
+
 MATCH_FUNC(0x52C610)
 float C_vt61DA40::Get_52C610()
 {

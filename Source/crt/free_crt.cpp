@@ -543,7 +543,7 @@ char* __cdecl sub_5FD7A5(char* a1, int a2)
         return 0;
     return a1 + 1;
 }
-int __cdecl sub_5FD716(unsigned char a1)
+int __cdecl sub_5FD716(unsigned int a1)
 {
     (void)a1;
     return 0;

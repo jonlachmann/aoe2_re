@@ -1,4 +1,6 @@
 #include "C_cluster_5200F0.hpp"
+#include "C_cluster_520170.hpp"
+#include <string.h>
 
 extern C_cluster_5200F0* g_7407E0;    // global current object at 0x7407E0
 extern "C" int cv_ui_5200f0;
@@ -37,14 +39,42 @@ int C_cluster_5200F0::Reset_520130()
 }
 
 
-// 0x520170 — open/probe the 0x7B0 screen's game-data files. The full original
-// (499 bytes) drives 0x5203C0 name copy, the 0x5ECE56 open probe and the
-// +0x04/+0x08/+0x14/+0x124/+0x128 state; reconstructed here as the minimal
-// native path the 0x41E070 gate needs: stage the fallback name at +0x20, keep
-// the window handle in +0x08 and mark the +0x04 ready flag so the byte-exact
-// 0x520400 gate and the panel setters run. WIP.
+// 0x520170 — DirectSound start-up for the 0x7B0 object. Copies the a2 name
+// into +0x20 (0x5203C0), keeps the window handle in +0x08, creates the
+// IDirectSound at +0x0C through the 0x5ECE56 DirectSoundCreate thunk, reads
+// DSCAPS and sets the cooperative level (DSSCL_PRIORITY when the device reports
+// stereo or 16-bit primaries, falling back to DSSCL_NORMAL), creates the
+// primary buffer at +0x10, sets a 22050 Hz PCM format matching the caps and
+// starts it looping. Success sets the +0x04 ready flag, runs 0x520510 and
+// returns it; any failure releases +0x0C and returns 0 (+0x14 keeps the HRESULT).
+// Under MATCHED_NATIVE there is no DirectSound: keep the minimal native path
+// the 0x41E070 gate needs (fallback name at +0x20, hwnd, ready flag).
+// WIP: 2-byte diff only — the stereo reload for nChannels after the
+// `bits16 || stereo` test uses edx in the original, eax in ours
+// (mov/test edx vs eax at +0x129/+0x12F). Tried: ?: / != / !! / ==0 forms of
+// the channel count, bits before channels (worse), unsigned / short temps,
+// reusing stereo/bits16 as the temps (worse), an inline WAVEFORMATEX filler
+// (worse), wfx declared in the block, stereo declared at its init, register
+// bits16, negated / != 0 conditions, store-order permutations (wBitsPerSample
+// last is the best; earlier is worse). Round 4 also tried (no change): every
+// declaration order of stereo/wfx/desc/caps/ch/bits/bits16, ch*bits order,
+// 1+(x!=0) / (x==0)?1:2 / unsigned forms, nested `!a && !b` else-form,
+// assignment-in-condition for CreateSoundBuffer; reading wfx.nChannels back or
+// repeating the ch/bits expressions instead of temps is worse.
+extern "C" long __stdcall sub_5ECE56(void* guid, TDSound** out, void* outer);
+struct TDSCaps { unsigned long dwSize; unsigned long dwFlags; char rest[0x60 - 8]; };
+struct TDSBufDesc {
+    unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved;
+    void* lpwfxFormat;
+};
+struct TWaveFmt {
+    unsigned short wFormatTag, nChannels;
+    unsigned long nSamplesPerSec, nAvgBytesPerSec;
+    unsigned short nBlockAlign, wBitsPerSample, cbSize;
+};
+#pragma intrinsic(memset)
 WIP_FUNC(0x520170)
-void C_cluster_5200F0::Hook_520170(int a1, int a2)
+int C_cluster_5200F0::Hook_520170(int a1, int a2)
 {
 #ifdef MATCHED_NATIVE
     if (cv_config_ptr != 0)
@@ -54,13 +84,139 @@ void C_cluster_5200F0::Hook_520170(int a1, int a2)
     this->field_08 = a1;
     this->field_14 = 0;
     this->flag_04 = 1;
+    return this->flag_04;
 #else
-    if (a2 != 0)
-        strcpy((char*)this + 0x20, (char*)(size_t)a2);
+    int stereo;
+    TWaveFmt wfx;
+    TDSBufDesc desc;
+    TDSCaps caps;
+    ((C_cluster_520170*)this)->M_5203C0((char*)(size_t)a2);
+    field_08 = a1;
+    flag_04 = 0;
+    field_14 = sub_5ECE56(0, &field_0C, 0);
+    if (field_14 != 0)
+        return 0;
+    caps.dwSize = 0x60;
+    field_0C->lpVtbl->GetCaps(field_0C, &caps);
+    int bits16 = 0;
+    stereo = 0;
+    if ((caps.dwFlags & 0xa) == 0)
+        field_14 = field_0C->lpVtbl->SetCooperativeLevel(field_0C, field_08, 1);
     else
-        ((char*)this)[0x20] = 0;
-    this->field_08 = a1;
-    this->field_14 = 0;
-    this->flag_04 = 1;
+    {
+        field_14 = field_0C->lpVtbl->SetCooperativeLevel(field_0C, field_08, 2);
+        if (field_14 != 0)
+            field_14 = field_0C->lpVtbl->SetCooperativeLevel(field_0C, field_08, 1);
+        else
+        {
+            if (caps.dwFlags & 8)
+                bits16 = 1;
+            if (caps.dwFlags & 2)
+                stereo = 1;
+        }
+    }
+    if (field_14 != 0)
+    {
+        field_0C->lpVtbl->Release(field_0C);
+        field_0C = 0;
+        return 0;
+    }
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = 0x14;
+    desc.dwFlags = 1;
+    field_14 = field_0C->lpVtbl->CreateSoundBuffer(field_0C, &desc, &field_10, 0);
+    if (field_14 != 0)
+    {
+        field_0C->lpVtbl->Release(field_0C);
+        field_0C = 0;
+        return 0;
+    }
+    if (bits16 || stereo)
+    {
+        int ch = (stereo != 0) + 1;
+        int bits = bits16 ? 16 : 8;
+        wfx.wFormatTag = 1;
+        wfx.nChannels = ch;
+        wfx.nSamplesPerSec = 22050;
+        wfx.cbSize = 0;
+        wfx.nBlockAlign = bits * ch / 8;
+        wfx.nAvgBytesPerSec = wfx.nBlockAlign * 22050;
+        wfx.wBitsPerSample = bits;
+        field_14 = field_10->lpVtbl->SetFormat(field_10, &wfx);
+    }
+    field_14 = field_10->lpVtbl->Play(field_10, 0, 0, 1);
+    if (field_14 != 0)
+    {
+        field_0C->lpVtbl->Release(field_0C);
+        field_0C = 0;
+        return 0;
+    }
+    flag_04 = 1;
+    M_520510();
+    return flag_04;
+#endif
+}
+
+// 0x520510 — find a mixer whose wave-out source line has a volume control:
+// open each mixer device in turn, query the SRC_WAVEOUT line, its VOLUME
+// control and the current value. On success keep the HMIXER in +0x128, set
+// the +0x124 gate and store the value as a -10000..0 attenuation in +0x18 and
+// +0x1C, returning 1; otherwise close the device and try the next one.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetNumDevs();
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerOpen(int* ph, unsigned int id, unsigned long cb, unsigned long inst, unsigned long fl);
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetLineInfoA(int h, TMixLine* ml, unsigned long fl);
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetLineControlsA(int h, TMixLineCtrls* mlc, unsigned long fl);
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetControlDetailsA(int h, TMixCtrlDetails* d, unsigned long fl);
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(int h);
+#endif
+MATCH_FUNC(0x520510)
+int C_cluster_5200F0::M_520510()
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    unsigned int n = mixerGetNumDevs();
+    if (n <= 0)
+        return 0;
+    for (unsigned int i = 0; i < n; i++)
+    {
+        if (mixerOpen(&field_128, i, 0, 0, 0) != 0)
+            continue;
+        memset(&line_12C, 0, sizeof(line_12C));
+        line_12C.cbStruct = sizeof(line_12C);
+        line_12C.dwComponentType = 0x1008;      // MIXERLINE_COMPONENTTYPE_SRC_WAVEOUT
+        if (mixerGetLineInfoA(field_128, &line_12C, 3) == 0)
+        {
+            memset(&lctl_1D4, 0, sizeof(lctl_1D4));
+            memset(&ctrl_1EC, 0, sizeof(ctrl_1EC));
+            lctl_1D4.cbStruct = sizeof(lctl_1D4);
+            lctl_1D4.dwLineID = line_12C.dwLineID;
+            lctl_1D4.dwControlType = 0x50030001; // MIXERCONTROL_CONTROLTYPE_VOLUME
+            lctl_1D4.cControls = 1;
+            lctl_1D4.cbmxctrl = sizeof(ctrl_1EC);
+            lctl_1D4.pamxctrl = &ctrl_1EC;
+            if (mixerGetLineControlsA(field_128, &lctl_1D4, 2) == 0)
+            {
+                memset(&det_280, 0, sizeof(det_280));
+                unsigned long* pv = &value_298;
+                *pv = 0;
+                det_280.cbStruct = sizeof(det_280);
+                det_280.dwControlID = ctrl_1EC.dwControlID;
+                det_280.cChannels = 1;
+                det_280.cbDetails = 4;
+                det_280.paDetails = pv;
+                if (mixerGetControlDetailsA(field_128, &det_280, 0) == 0)
+                {
+                    field_124 = 1;
+                    field_1C = field_18 = value_298 * 10000 / (ctrl_1EC.lMaximum - ctrl_1EC.lMinimum) - 10000;
+                    return 1;
+                }
+            }
+        }
+        mixerClose(field_128);
+        field_128 = 0;
+    }
+    return 0;
 #endif
 }

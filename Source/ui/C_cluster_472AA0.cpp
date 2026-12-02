@@ -17,9 +17,8 @@ C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
 // build "%s%s.hki" in FileName from the prefix (default 0x662BE0) and that name,
 // open through the matched 4BE760(FileName,0x8000), feed the handle to 472C10
 // and release the file through 4BE860. Returns 0 on any failure, 1 on success.
-// WIP: every failure path shares one epilogue, and the original lays that block
-// first then the success block; this translation puts them in the opposite
-// order, so ours is 240 vs 227 bytes although the branches and calls match.
+// The success block sits inside `if (handle > -1)` so it is laid out before
+// the shared failure epilogue.
 extern void* g_6645c4;
 extern char __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern void __cdecl sub_499C40(void** a1, char* a2);
@@ -41,7 +40,7 @@ public:
     char Other_472C10(int a1);
 };
 
-WIP_FUNC(0x472B20)
+MATCH_FUNC(0x472B20)
 char C_cluster_472AA0::Hook_472B20(int a1, int a2)
 {
     char Buffer[256];
@@ -72,11 +71,12 @@ char C_cluster_472AA0::Hook_472B20(int a1, int a2)
         v8 = (char*)ADDR(0x662be0);
     sub_5FCE14(FileName, (char*)ADDR(0x652d60), v8, v7);
     v9 = sub_4BE760((int)FileName, 0x8000);
-    if (v9 <= -1)
-        goto fail;
-    ((T472C10*)this)->Other_472C10(v9);
-    sub_4BE860(v9);
-    return 1;
+    if (v9 > -1)
+    {
+        ((T472C10*)this)->Other_472C10(v9);
+        sub_4BE860(v9);
+        return 1;
+    }
 fail:
     return 0;
 }

@@ -11,7 +11,195 @@ public:
     void Init_4057D0();
 };
 
+// 0x545850 factory: object kinds (short at key+6) and their constructors.
+struct TKey545850 {
+    char pad_0[6];
+    short type_6;
+};
+
+class TObj545850 {
+public:
+    int vt_0;
+};
+
+class T53D900 : public TObj545850 {
+public:
+    T53D900(int, TKey545850 *, int);
+    char pad_[0x44 - 4];
+};
+
+class T53D9A0 : public TObj545850 {
+public:
+    T53D9A0(int, TKey545850 *, int, int, int);
+    char pad_[0x44 - 4];
+};
+
+class T53F470 : public TObj545850 {
+public:
+    T53F470(int, TKey545850 *, int);
+    char pad_[0x60 - 4];
+};
+
+class T53F520 : public TObj545850 {
+public:
+    T53F520(int, TKey545850 *, int, int, int);
+    char pad_[0x60 - 4];
+};
+
+class T542A80 : public TObj545850 {
+public:
+    T542A80(int, TKey545850 *, int);
+    char pad_[0x40 - 4];
+};
+
+class T542B00 : public TObj545850 {
+public:
+    T542B00(int, TKey545850 *, int, int, int);
+    char pad_[0x40 - 4];
+};
+
+class T544D80 : public TObj545850 {
+public:
+    T544D80(int, int);
+    char pad_[0x44 - 4];
+};
+
+class T53CC90 : public TObj545850 {
+public:
+    T53CC90(int, TKey545850 *, int);
+    char pad_[0x40 - 4];
+};
+
+class T53CD00 : public TObj545850 {
+public:
+    T53CD00(int, TKey545850 *, int, int, int);
+    char pad_[0x40 - 4];
+};
+
+class T54CD30 : public TObj545850 {
+public:
+    T54CD30(int);
+    char pad_[0x48 - 4];
+};
+
+class T540CA0 : public TObj545850 {
+public:
+    T540CA0(int, TKey545850 *, int);
+    char pad_[0x44 - 4];
+};
+
+class T540D30 : public TObj545850 {
+public:
+    T540D30(int, TKey545850 *, int, int, int);
+    char pad_[0x44 - 4];
+};
+
+class T541050 : public TObj545850 {
+public:
+    T541050(int, TKey545850 *);
+    char pad_[0x40 - 4];
+};
+
+class T5412E0 : public TObj545850 {
+public:
+    T5412E0(int, TKey545850 *, int);
+    char pad_[0x44 - 4];
+};
+
+class T549350 : public TObj545850 {
+public:
+    T549350(int, TKey545850 *, int);
+    char pad_[0x40 - 4];
+};
+
+class T543310 : public TObj545850 {
+public:
+    T543310(int, TKey545850 *, int);
+    char pad_[0x58 - 4];
+};
+
+class T5433C0 : public TObj545850 {
+public:
+    T5433C0(int, TKey545850 *, int, int, int);
+    char pad_[0x58 - 4];
+};
+
+class T548640 : public TObj545850 {
+public:
+    T548640(int, TKey545850 *, int);
+    char pad_[0x48 - 4];
+};
+
+class T5486D0 : public TObj545850 {
+public:
+    T5486D0(int, TKey545850 *, int, int, int);
+    char pad_[0x48 - 4];
+};
+
+class T54B0F0 : public TObj545850 {
+public:
+    T54B0F0(int, TKey545850 *, int);
+    char pad_[0x54 - 4];
+};
+
+class T54B1A0 : public TObj545850 {
+public:
+    T54B1A0(int, TKey545850 *, int, int, int);
+    char pad_[0x54 - 4];
+};
+
+class T402E10 : public TObj545850 {
+public:
+    T402E10(int, TKey545850 *, int);
+    char pad_[0x44 - 4];
+};
+
+class T408F00 : public TObj545850 {
+public:
+    T408F00(int, TKey545850 *, int, int, int);
+    char pad_[0x40 - 4];
+};
+
+class T5478B0 : public TObj545850 {
+public:
+    T5478B0(int, TKey545850 *, int, int, int);
+    char pad_[0x48 - 4];
+};
+
+class T547240 : public TObj545850 {
+public:
+    T547240(int, TKey545850 *, int);
+    char pad_[0x40 - 4];
+};
+
+class T54C060 : public TObj545850 {
+public:
+    T54C060(int, int, int, int, int);
+    char pad_[0x4C - 4];
+};
+
+class T53E870 : public TObj545850 {
+public:
+    T53E870(int, int);
+    char pad_[0x40 - 4];
+};
+
+class T5462A0 : public TObj545850 {
+public:
+    T5462A0(int, TKey545850 *, int);
+    char pad_[0x40 - 4];
+};
+
+
+class T405B70 {
+public:
+    TObj545850 *Make_405B70(TKey545850 *a1, int a2, int a3, int a4, int a5);
+};
+
 class C_vt6289FC {
 public:
+    int vt_0;     // +0x00
+    int field_4;  // +0x04
     void M_545090();
+    TObj545850 *Make_545850(TKey545850 *a1, int a2, int a3, int a4, int a5);
 };

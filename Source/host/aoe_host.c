@@ -40,6 +40,7 @@ static void fault_handler(int sig, siginfo_t* si, void* uctx) {
             for (int k = 0; k < n && k < 24; k++) fprintf(stderr, "    [%d] %s\n", k, sy[k]);
             free(sy);
         }
+#ifdef RECOMP_TRACE
         {   /* esp ring tail: where did the guest stack go? */
             extern uint32_t g_esp_ring[4096];
             extern unsigned g_esp_idx;
@@ -50,6 +51,7 @@ static void fault_handler(int sig, siginfo_t* si, void* uctx) {
                 fprintf(stderr, "    esp[%u]=%08X\n", k, e);
             }
         }
+#endif
         fprintf(stderr, "\n[GUEST FAULT] sig=%d host=%p guest=0x%08llx cur_func=0x%08X\n",
             sig, si->si_addr, (unsigned long long)guest, g_cur_func);
         uint64_t *x = uc->uc_mcontext->__ss.__x;
@@ -151,6 +153,32 @@ static void drv_frame_shot(const uint8_t *px, int w, int h, int pitch, int bpp) 
     drv_shot_auto();
 }
 
+/* ---- [aoe2_re] --phases FILE: per-phase call counts. Every lifted entry
+ * bumps a counter; the driver command "mark LABEL" writes one line per
+ * function called since the previous mark ("LABEL first_order va count") and
+ * resets. Order is first entry within the phase.
+ * ponytail: flat array over the .text window, 4 bytes per byte of code. ---- */
+#define PH_LO 0x00400000u
+#define PH_HI 0x00640000u
+static FILE     *ph_fp;
+static uint32_t *ph_count, *ph_order;
+static uint32_t  ph_n;
+static void ph_enter(uint32_t va) {
+    if (va < PH_LO || va >= PH_HI) return;
+    if (!ph_count[va - PH_LO]++) ph_order[ph_n++] = va;
+}
+static void ph_mark(const char *label) {
+    if (!ph_fp) return;
+    for (uint32_t i = 0; i < ph_n; i++) {
+        uint32_t va = ph_order[i];
+        fprintf(ph_fp, "%s\t%u\t%08X\t%u\n", label, i, va, ph_count[va - PH_LO]);
+        ph_count[va - PH_LO] = 0;
+    }
+    fflush(ph_fp);
+    fprintf(stderr, "[phase] %s: %u functions\n", label, ph_n);
+    ph_n = 0;
+}
+
 static void drv_command(char *line) {
     while (*line == ' ') line++;
     size_t n = strlen(line);
@@ -175,6 +203,7 @@ static void drv_command(char *line) {
     } else if (sscanf(line, "kdown %u %u", &vk, &scan) >= 1) hle_input_key(1, vk, scan);
     else if (sscanf(line, "kup %u %u", &vk, &scan) >= 1) hle_input_key(0, vk, scan);
     else if (sscanf(line, "shot %400s", arg) == 1) drv_dump_frame(arg);
+    else if (sscanf(line, "mark %400s", arg) == 1) ph_mark(arg);
     else if (sscanf(line, "at %u %u", &x, &y) == 2) {
         extern uint32_t hle_window_at(int, int, int *, int *);
         extern int hle_window_screen_rect(uint32_t, int *, int *, int *, int *);
@@ -211,6 +240,12 @@ static void drv_poll(void) {
     }
     drv_shot_auto();
     if (drv_exit) exit(0);
+}
+
+static int aoe_windows_cursor(void) {
+    extern uint32_t hle_current_cursor(void);
+    extern int hle_cursor_shown(void);
+    return hle_current_cursor() != 0 && hle_cursor_shown();
 }
 
 int main(int argc, char** argv) {
@@ -267,10 +302,17 @@ int main(int argc, char** argv) {
             if (!strcmp(argv[i], "--headless")) headless = 1;
             else if (!strcmp(argv[i], "--bg")) grab = 0;
             else if (!strcmp(argv[i], "--input") && i + 1 < argc) input_fifo = argv[++i];
+            else if (!strcmp(argv[i], "--phases") && i + 1 < argc) {
+                extern void (*recomp_trace_extra)(uint32_t va);
+                ph_fp = fopen(argv[++i], "w");
+                ph_count = calloc(PH_HI - PH_LO, 4);
+                ph_order = calloc(PH_HI - PH_LO, 4);
+                recomp_trace_extra = ph_enter;
+            }
             else if (!strcmp(argv[i], "--shots") && i + 2 < argc) { shots_dir = argv[++i]; drv_shot_every = atoi(argv[++i]); }
         }
         if (!grab) { extern void hle_screen_confine(int on); hle_screen_confine(0); }
-        if (headless) {
+        if (headless || input_fifo) {   /* the FIFO also drives a windowed run */
             hle_screen_poll_hook = drv_poll;
             hle_screen_frame_hook = drv_frame_shot;
             if (input_fifo) {
@@ -289,6 +331,9 @@ int main(int argc, char** argv) {
         }
         if (hle_screen_open("Age of Empires II", 0, headless) != 0)
             fprintf(stderr, "[aoe2_re] screen open failed\n");
+        /* mouseptr uses the Windows cursor in the menus (SetCursor) and
+         * SetCursor(NULL) + its own drawn one in a match */
+        hle_screen_cursor_hook = aoe_windows_cursor;
     }
     const char* exe = getenv("AOE_BIN");
     if (!exe || !*exe) exe = "reference/AOE2.EXE";

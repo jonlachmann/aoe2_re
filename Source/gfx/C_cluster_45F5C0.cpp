@@ -1,40 +1,84 @@
 #include "C_cluster_45F5C0.hpp"
 
-#pragma intrinsic(memset)
+extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int count, T45F5C0Entry* entries);
 
-extern void (__stdcall *g_61C05C)(int a1, int a2, int a3, char* a4);
-
-// 0x45F5C0 — store the argument at +0x08; with a nonzero argument fill the
-// first 0x100 bytes of a 0x400-byte stack buffer through 61C05C, otherwise zero
-// the whole buffer; then clear its first four bytes, set the last three bytes
-// to 0xFF and the final byte to 0, and run 45F6F0(0, 0x100, buffer).
-WIP_FUNC(0x45F5C0)
-void C_cluster_45F5C0::M_45F5C0(int a1)
+// 0x45F5C0 — store the palette handle at +0x08; with a nonzero handle read its
+// 256 entries via GetPaletteEntries (IAT 0x61C05C), otherwise zero all 256
+// 4-byte entries; then force entry 0 to black/flags 0 and entry 255 to white
+// with flags 0, and run 45F6F0(0, 0x100, entries).
+MATCH_FUNC(0x45F5C0)
+void C_cluster_45F5C0::M_45F5C0(void* a1)
 {
+    T45F5C0Entry pal[0x100];
     field_8 = a1;
-    char buf[0x400];
     if (a1 != 0)
-        g_61C05C(a1, 0, 0x100, buf);
+        GetPaletteEntries(a1, 0, 0x100, pal);
     else
     {
-        char* p = buf;
-        for (int i = 0x100; i != 0; i--)
+        for (int i = 0; i < 0x100; i++)
         {
-            *p++ = 0;
-            *p++ = 0;
-            *p++ = 0;
-            *p++ = 0;
+            pal[i].r = 0;
+            pal[i].g = 0;
+            pal[i].b = 0;
+            pal[i].flags = 0;
         }
     }
-    buf[0] = 0;
-    buf[1] = 0;
-    buf[2] = 0;
-    buf[3] = 0;
-    buf[0x3fc] = 0xff;
-    buf[0x3fd] = 0xff;
-    buf[0x3fe] = 0xff;
-    buf[0x3ff] = 0;
-    Hook_45F6F0(0, 0x100, buf);
+    pal[0].r = 0;
+    pal[0].g = 0;
+    pal[0].b = 0;
+    pal[0].flags = 0;
+    pal[0xff].r = 0xff;
+    pal[0xff].g = 0xff;
+    pal[0xff].b = 0xff;
+    pal[0xff].flags = 0;
+    Hook_45F6F0(0, 0x100, pal);
 }
 
-#pragma function(memset)
+// Palette-derived lookup tables refreshed by 0x45F6F0.
+struct T45F6F0Rgb { int rg; int b; };
+extern int g_75ff1c;
+extern int g_75ff20;
+extern int g_75ff24;
+extern T45F6F0Rgb g_66c1b0[0x100];   // (r << 16 | g, b) per entry
+extern int g_66bdb0[0x100];          // RGB555 per entry
+extern int g_772238;                 // nonzero: rebuild the remap tables
+extern unsigned char** g_771600;     // 9 remap tables indexed by RGB555
+extern unsigned char g_771604[9][0x100];
+
+typedef void (__stdcall *T45F6F0Slot18)(void* self, int flags, int start,
+                                        int count, T45F5C0Entry* entries);
+
+// 0x45F6F0 — copy entries [start, start+count) into +0xB8, refresh the
+// per-entry RGB/RGB555 tables (and the 9 remap tables when enabled), then
+// push the entries to the DirectDraw palette (slot +0x18 = SetEntries)
+// unless the draw system is in GDI mode.
+MATCH_FUNC(0x45F6F0)
+void C_cluster_45F5C0::Hook_45F6F0(int start, int count, T45F5C0Entry* pal)
+{
+    g_75ff1c = -99;
+    if (count == 0x100)
+        g_75ff24++;
+    int end = start + count;
+    int i;
+    for (i = start; i < end; i++)
+        field_b8[i] = ((int*)pal)[i - start];
+    for (i = start; i < start + count; i++)
+    {
+        g_66c1b0[i].rg = (pal[i - start].r << 16) | pal[i - start].g;
+        g_66c1b0[i].b = pal[i - start].b;
+        int c = ((pal[i - start].r >> 3) << 10) | ((pal[i - start].g >> 3) << 5) | (pal[i - start].b >> 3);
+        g_66bdb0[i] = c;
+        if (g_772238)
+        {
+            for (int j = 0; j < 9; j++)
+                for (int k = 0; k < 0x100; k++)
+                    g_771604[j][i] = g_771600[j][g_66bdb0[i]];
+        }
+    }
+    if (field_3c != 1 && field_24 != 0)
+    {
+        if (count == 7)
+            g_75ff20++;
+        (*(T45F6F0Slot18**)field_24)[6](field_24, 0, start, count, pal);
+    }
+}

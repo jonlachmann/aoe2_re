@@ -178,9 +178,6 @@ public:
 // 0x4B8040 setter writes live at +0xF8/+0x1FC/+0x200/+0x204/+0x20C/+0x210/
 // +0x214 are addressed as raw offsets so this declaration keeps the original
 // 0x244-byte tail layout (naming them in the class changed the 4EB4B0 EH frame).
-// WIP: the original holds `this` in EBX and the name argument in EBP; this
-// translation spills `this` and assigns the source register differently, so
-// ours is 272 vs 279 bytes although every store and callee is present.
 class T6251Pic : public T6251Panel {
 public:
     T6251Pic();
@@ -939,6 +936,636 @@ void C_vt6251E4_4EB4B0::M_4ED360(int a1)
     field_990->M_4BBA80(0xfafafa, 0);
 }
 
+// 0x4EE340 — the main menu's action handler (from, code, p1, p2): the
+// multiplayer-name edit (+0x9B8) and service list (+0x9E8) store their values
+// in the registry, +0x8E8 joins a selected game, and in mode 7 (options) the
+// player list, profile buttons, volume sliders, speed/hint/resolution/scroll
+// checkboxes act on the app; a click on one of the nine mode buttons switches
+// the menu mode (0x4EFD70), on one of the sub-panel buttons runs 0x4F0480;
+// +0x8A0 stops the menu sounds. Everything else goes to the base 0x4A6360.
+#ifndef MATCHED_NATIVE
+#include <string.h>
+
+class T4EE340Sub {
+public:
+    void M_5214E0();
+    int M_5217F0(int id);
+    void M_521780(int id, int vol);
+    void M_521720(int id);
+    void M_521470(int id);
+};
+class T4EE340Music {
+public:
+    int M_4A2060();
+    void M_520410(int vol, int a2);
+};
+class T4EE340Snd {
+public:
+    void M_498E00(int vol, int a2);
+};
+struct T4EE340Cfg {
+    char pad_00[0x8a4];
+    int field_8a4;                // +0x8A4 music off
+    char pad_8a8[0x8cc - 0x8a8];
+    int field_8cc;                // +0x8CC game speed
+    int field_8d0;
+    int field_8d4;                // +0x8D4
+    char pad_8d8[0x8e0 - 0x8d8];
+    short field_8e0;              // +0x8E0
+};
+class T4EE340App {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Vt_08();
+    virtual void Vt_09();
+    virtual void Vt_10();
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15();
+    virtual void Vt_16();
+    virtual void Vt_17();
+    virtual void Vt_18();
+    virtual void Vt_19();
+    virtual void Vt_20();
+    virtual void Vt_21();
+    virtual void Vt_22();
+    virtual void Vt_23();
+    virtual void Vt_24();         // +0x60 music on
+    virtual void Vt_25();         // +0x64 music off
+
+    void M_41CE70(int a1);
+    void M_5B1CD0();
+    char* M_41CE60();
+    void M_4222C0(int a1, int a2, int a3);
+    void M_421F60(int w, int h);
+    void M_421F90(int a1);
+    void M_41F5F0();
+
+    char pad_04[0x08 - 0x04];
+    int field_8;                  // +0x08 sound id
+    int field_c;                  // +0x0C sound id
+    char pad_10[0x1c - 0x10];
+    T4EFD70Game* field_1c;        // +0x1C
+    char pad_20[0x24 - 0x20];
+    T4EE340Cfg* field_24;         // +0x24
+    char pad_28[0x80 - 0x28];
+    T4EE340Music* field_80;       // +0x80
+    T4EE340Snd* field_84;         // +0x84
+    char pad_88[0x90 - 0x88];
+    T4EE340Sub* field_90;         // +0x90
+    char pad_94[0x1c90 - 0x94];
+    int field_1c90;               // +0x1C90
+};
+#define APP340 ((T4EE340App*)g_6645c4)
+
+class T4EE340Ctl : public T6251Ctl {
+public:
+    char* M_4B32E0();
+    void M_4B3160(char* text);
+    int M_4BD5A0();
+    char* M_4BD490();
+    int M_4BD3E0();
+    int M_4BD5B0(int i);
+    int M_4AF9F0();
+};
+#define CTL340(p) ((T4EE340Ctl*)(p))
+
+class T4EE340Reg {
+public:
+    void M_4BDFB0(int a1, char* name, char* value, int len);
+    void M_4BDF50(int a1, char* name, int value);
+};
+#define REG340 ((T4EE340Reg*)g_66451c)
+
+class T4EE340Svc {
+public:
+    void M_58A7F0(int a1);
+};
+class T4EE340Net {
+public:
+    T4EE340Svc* M_422A70();
+};
+extern int g_664524;
+extern char g_662be0[];
+
+struct T6251Guid {
+    int a, b, c, d;
+};
+inline int operator==(const T6251Guid& x, const T6251Guid& y)
+{
+    return !memcmp(&x, &y, sizeof(T6251Guid));
+}
+extern T6251Guid g_62e3a8;
+class T4EE340Svcs {
+public:
+    T6251Guid M_4379E0(int i);
+};
+class T4EE340Join {
+public:
+    int M_437C40();
+};
+
+class T44CBD0_4EE340 {
+public:
+    virtual void slot_000();
+    char pad_04[0x828 - 0x04];
+    T44CBD0_4EE340(void* parent, char* text, int a3, int mode);
+    void M_44CFC0(int a1);
+};
+class T503350_4EE340 {
+public:
+    virtual void slot_000();
+    char pad_04[0x84c - 0x04];
+    T503350_4EE340();
+};
+
+class C_vt6251E4_4EE340 : public C_vt6251E4_4EB4B0 {
+public:
+    int Action_4EE340(T6251Panel* from, int code, int p1, int p2);
+    int M_4A6360(T6251Panel* from, int code, int p1, int p2);
+    void M_4A1DD0(T6251Panel* p);
+    void M_4ECE90();
+    void M_4EE2D0();
+    void M_4F0F70(int a1);
+    void M_4F1010();
+    void M_4F1440();
+    void M_4F0480(int a1);
+};
+
+MATCH_FUNC(0x4EE340)
+int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
+{
+    T4EE340Sub* sub = APP340->field_90;
+    int musicVol = 0;
+    int i;
+
+    if (from == 0)
+        goto base;
+    if (code == 4 && from == field_9b8)
+    {
+        if (strcmp(CTL340(field_9b8)->M_4B32E0(), g_662be0) == 0)
+            CTL340(field_9b8)->M_4B3160("My Game");
+        REG340->M_4BDFB0(1, "Default Age Of Empires MP Gamename",
+            CTL340(field_9b8)->M_4B32E0(), strlen(CTL340(field_9b8)->M_4B32E0()) + 1);
+        return 1;
+    }
+    if (from == field_8e8 && code == 3)
+    {
+        if (field_9f4 && ((T4EE340Join*)field_9f4)->M_437C40() >= 1)
+        {
+            M_4EE2D0();
+            M_4F1440();
+            return 1;
+        }
+        return 0;
+    }
+    if (from == field_9e8 && code == 2)
+    {
+        if (field_9fc != CTL340(field_9e8)->M_4BD5A0())
+        {
+            if (APP340->field_90)
+                APP340->field_90->M_5214E0();
+            REG340->M_4BDFB0(1, "Default Age Of Empires Multiplayer Service",
+                CTL340(field_9e8)->M_4BD490(), strlen(CTL340(field_9e8)->M_4BD490()) + 1);
+            M_4F0F70(1);
+            field_9fc = CTL340(field_9e8)->M_4BD5A0();
+            CTL340(field_9e8)->Vt_05(0);
+            CTL340(field_9e8)->Vt_05(1);
+            M_4ECE90();
+            if (CTL340(field_9e8)->M_4BD5A0() == -2
+                || (CTL340(field_9e8)->M_4BD5A0() != -1
+                    && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_62e3a8))
+            {
+                M_4F0F70(0);
+                M_4F1010();
+                return 1;
+            }
+        }
+        goto ret1;
+    }
+    if (field_c24 == 7)
+    {
+        if (from == field_988 && (code == 3 || code == 2))
+        {
+            int sel = CTL340(field_988)->M_4BD5A0();
+            if (sel != -1)
+            {
+                APP340->M_41CE70(sel);
+                APP340->M_5B1CD0();
+            }
+            ((T6251Ctl*)field_8f4)->Vt_63((int)APP340->M_41CE60(), 0);
+            if (code == 3)
+                new T44CBD0_4EE340(this, GetString_4A2180(0x2404), 2, -1);
+            return 1;
+        }
+        if (from == field_994 && code == 1)
+        {
+            M_4A1DD0(field_988);
+            new T44CBD0_4EE340(this, GetString_4A2180(0x240f), 1, -1);
+            goto ret1;
+        }
+        if (from == field_998 && code == 1)
+        {
+            M_4A1DD0(field_988);
+            new T44CBD0_4EE340(this, GetString_4A2180(0x2404), 2, -1);
+        ret1:
+            return 1;
+        }
+        if (from == field_99c && code == 1)
+        {
+            M_4A1DD0(field_988);
+            if (APP340->field_1c->Get_5BFBF0() != -1)
+            {
+                T44CBD0_4EE340* dlg = new T44CBD0_4EE340(this, GetString_4A2180(0x2410), 0, -1);
+                if (dlg)
+                {
+                    int sel = CTL340(field_988)->M_4BD3E0();
+                    if (sel != -1)
+                        dlg->M_44CFC0(CTL340(field_988)->M_4BD5B0(sel));
+                }
+            }
+            return 1;
+        }
+        if (from == field_980 && code == 1)
+        {
+            new T503350_4EE340();
+            SCREENS->M_49F770("Options", 0);
+            return 1;
+        }
+        if (from == field_900 && (code == 5 || code == 0 || code == 1 || code == 3 || code == 2))
+        {
+            if (APP340->field_80)
+            {
+                APP340->field_80->M_520410(p1 * -100, 1);
+                APP340->M_4222C0(4, 0, 0);
+            }
+            return 1;
+        }
+        if (from == field_904 && code == 4)
+        {
+            T4EE340Music* music = APP340->field_80;
+            if (music)
+                musicVol = music->M_4A2060();
+            if (APP340->field_84)
+            {
+                int vol = p1 * -100;
+                APP340->field_84->M_498E00(vol, 1);
+                if (music)
+                    music->M_520410(musicVol, 1);
+                if (sub->M_5217F0(APP340->field_8))
+                {
+                    if (vol < -9000)
+                        sub->M_521780(APP340->field_8, -10000);
+                    else
+                        sub->M_521780(APP340->field_8, p1 * -20);
+                }
+                else if (sub->M_5217F0(APP340->field_c))
+                {
+                    if (vol < -9000)
+                        sub->M_521780(APP340->field_c, -10000);
+                    else
+                        sub->M_521780(APP340->field_c, p1 * -20);
+                }
+            }
+            T4EE340Cfg* cfg = APP340->field_24;
+            if (p1 >= 99)
+            {
+                if (cfg->field_8a4)
+                {
+                    cfg->field_8a4 = 0;
+                    APP340->Vt_25();
+                    return 1;
+                }
+            }
+            else if (cfg->field_8a4 == 0)
+            {
+                cfg->field_8a4 = 1;
+                REG340->M_4BDF50(1, "Music Volume", p1 * 100);
+                APP340->Vt_24();
+            }
+            return 1;
+        }
+        if (from == field_908 && code == 4)
+        {
+            T4EE340Cfg* cfg = APP340->field_24;
+            cfg->field_8cc = p1 + 10;
+            cfg->field_8d4 = p1 + 10;
+            return 1;
+        }
+        if (from == field_934 && code == 1)
+        {
+            if (CTL340(field_934)->M_4AF9F0())
+                APP340->field_24->field_8e0 = 2;
+            else
+                APP340->field_24->field_8e0 = 1;
+            return 1;
+        }
+        if (from == field_974 && code == 1)
+        {
+            if (CTL340(field_974)->M_4AF9F0())
+                APP340->field_1c90 = 1;
+            else
+                APP340->field_1c90 = 0;
+            return 1;
+        }
+        if (from == field_97c && code == 1)
+        {
+            if (g_664524)
+            {
+                T4EE340Svc* svc = ((T4EE340Net*)g_664524)->M_422A70();
+                if (svc)
+                {
+                    if (CTL340(field_97c)->M_4AF9F0())
+                    {
+                        svc->M_58A7F0(0);
+                        return 1;
+                    }
+                    svc->M_58A7F0(1);
+                }
+            }
+            return 1;
+        }
+        if (code == 1 && (from == field_958[0] || from == field_958[1] || from == field_958[2]))
+        {
+            int w = 0;
+            int h = 0;
+            if (CTL340(field_958[0])->M_4AF9F0())
+            {
+                w = 800;
+                h = 600;
+            }
+            else if (CTL340(field_958[1])->M_4AF9F0())
+            {
+                w = 1024;
+                h = 768;
+            }
+            else if (CTL340(field_958[2])->M_4AF9F0())
+            {
+                w = 1280;
+                h = 1024;
+            }
+            APP340->M_421F60(w, h);
+            return 1;
+        }
+        if (code == 1 && (from == field_964[0] || from == field_964[1] || from == field_964[2]))
+        {
+            if (CTL340(field_964[0])->M_4AF9F0())
+                APP340->M_421F90(3);
+            else if (CTL340(field_964[1])->M_4AF9F0())
+                APP340->M_421F90(2);
+            else if (CTL340(field_964[2])->M_4AF9F0())
+                APP340->M_421F90(1);
+            return 1;
+        }
+    }
+    if (code == 1)
+    {
+        for (i = 0; i < 9; i++)
+            if ((T6251Panel*)field_80c[i] == from)
+            {
+                M_4EFD70(p1);
+                return 1;
+            }
+        for (i = 0; i < 19; i++)
+            if (field_854[i] == from)
+            {
+                M_4F0480(p1);
+                return 1;
+            }
+    }
+    if (from == field_8a0 && code == 1)
+    {
+        if (sub)
+        {
+            if (sub->M_5217F0(APP340->field_8))
+            {
+                APP340->field_90->M_521720(APP340->field_8);
+                APP340->field_90->M_521470(APP340->field_8);
+            }
+            sub = APP340->field_90;
+            if (sub->M_5217F0(APP340->field_c))
+            {
+                APP340->field_90->M_521720(APP340->field_c);
+                APP340->field_90->M_521470(APP340->field_c);
+            }
+        }
+        APP340->M_41F5F0();
+        return 1;
+    }
+base:
+    return M_4A6360(from, code, p1, p2);
+}
+#endif
+
+// 0x4EF220 — build the single-player sub-panel: hide the app's +0x24 game
+// (0x421AF0/0x5B4530), title +0x8FC with string 0x251C, lay out the seven
+// buttons +0x854..+0x86C in a column at x=0x1DC with their labels, ids and
+// help strings, and disable (0x4F22F0) the campaign button when
+// campaign\*.cpn holds only the stock camN.cpn files, the scenario button when
+// the scenario dir has only aoecomb.scn/default*, and the load button when
+// there is no saved game (*.gam) or recorded game (*.mgl). The enabled ones
+// become the tab order (slot +0xD8), +0x854 gets the focus, then redraw.
+#ifndef MATCHED_NATIVE
+struct T4EF220Find {
+    unsigned attrib;
+    long time_create;
+    long time_access;
+    long time_write;
+    unsigned long size;
+    char name[260];               // +0x14
+};
+extern "C" long __cdecl _findfirst(const char* spec, T4EF220Find* fd);
+extern "C" int __cdecl _findnext(long h, T4EF220Find* fd);
+typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
+extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
+
+struct T4EF220Cfg {
+    char pad_00[0xb3a];
+    char dir_b3a[0xd44 - 0xb3a];  // +0xB3A saved-game dir
+    char dir_d44[0xe49 - 0xd44];  // +0xD44 scenario dir
+    char dir_e49[0x100];          // +0xE49 campaign dir
+};
+class T4EF220App {
+public:
+    void M_421AF0(int a1);
+    void M_5B4530(int a1);
+    char pad_00[0x24];
+    T4EF220Cfg* field_24;         // +0x24
+};
+struct T4EF220CtlState {
+    char pad_00[0x6c];
+    int field_6c;                 // +0x6C visible
+    char pad_70[0x2c8 - 0x70];
+    int field_2c8;                // +0x2C8 disabled
+};
+
+class C_vt6251E4_4EF220 : public C_vt6251E4 {
+public:
+    virtual void Vt_09();
+    virtual void Vt_10();
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15();
+    virtual void Vt_16();
+    virtual void Vt_17();
+    virtual void Vt_18();
+    virtual void Vt_19();
+    virtual void Vt_20();
+    virtual void Vt_21();
+    virtual void Vt_22();
+    virtual void Vt_23();
+    virtual void Vt_24();
+    virtual void Vt_25();
+    virtual void Vt_26();
+    virtual void Vt_27();
+    virtual void Vt_28();
+    virtual void Vt_29();
+    virtual void Vt_30();
+    virtual void Vt_31();
+    virtual void Vt_32();
+    virtual void Vt_33();
+    virtual void Vt_34();
+    virtual void Vt_35();
+    virtual void Vt_36();
+    virtual void Vt_37();
+    virtual void Vt_38();
+    virtual void Vt_39();
+    virtual void Vt_40();
+    virtual void Vt_41();
+    virtual void Vt_42();
+    virtual void Vt_43();
+    virtual void Vt_44();
+    virtual void Vt_45();
+    virtual void Vt_46();
+    virtual void Vt_47();
+    virtual void Vt_48();
+    virtual void Vt_49();
+    virtual void Vt_50();
+    virtual void Vt_51();
+    virtual void Vt_52();
+    virtual void Vt_53();
+    virtual void Vt_54(T6251Ctl** list, int n);   // +0xD8 set tab order
+
+    int Setup_4EF220();
+    void M_4A1DD0(T6251Ctl* p);
+};
+
+static inline int Usable_4EF220(T6251Ctl* c)
+{
+    return ((T4EF220CtlState*)c)->field_6c && !((T4EF220CtlState*)c)->field_2c8;
+}
+
+MATCH_FUNC(0x4EF220)
+int C_vt6251E4_4EF220::Setup_4EF220()
+{
+    T6251Ctl* list[10];
+    char path[100];
+    T4EF220Find fd;
+    long h;
+    long r;
+    int n;
+
+    ((T4EF220App*)g_6645c4)->M_421AF0(0);
+    ((T4EF220App*)g_6645c4)->M_5B4530(0);
+    field_8fc->Vt_62(0x251c);
+    field_8fc->Vt_05(1);
+    field_854[0]->Vt_07(0x1dc, 0x58, 0x104, 0x28);
+    field_854[1]->Vt_07(0x1dc, 0x99, 0x104, 0x28);
+    field_854[2]->Vt_07(0x1dc, 0xcb, 0x104, 0x28);
+    field_854[3]->Vt_07(0x1dc, 0xfd, 0x104, 0x28);
+    field_854[4]->Vt_07(0x1dc, 0x13e, 0x104, 0x28);
+    field_854[5]->Vt_07(0x1dc, 0x170, 0x104, 0x28);
+    field_854[6]->Vt_07(0x1dc, 0x1b1, 0x104, 0x28);
+    field_854[0]->M_4AF720(0, 0x2408);
+    field_854[1]->M_4AF720(0, 0x240a);
+    field_854[2]->M_4AF720(0, 0x240c);
+    field_854[3]->M_4AF720(0, 0x240b);
+    field_854[4]->M_4AF720(0, 0x240d);
+    field_854[5]->M_4AF720(0, 0x240e);
+    field_854[6]->M_4AF720(0, 0x2407);
+    field_854[0]->M_4AF4B0(0, 4, 0);
+    field_854[1]->M_4AF4B0(0, 0, 0);
+    field_854[2]->M_4AF4B0(0, 2, 0);
+    field_854[3]->M_4AF4B0(0, 1, 0);
+    field_854[4]->M_4AF4B0(0, 5, 0);
+    field_854[5]->M_4AF4B0(0, 3, 0);
+    field_854[6]->M_4AF4B0(0, 6, 0);
+    field_854[0]->Vt_05(1);
+    field_854[1]->Vt_05(1);
+    field_854[2]->Vt_05(1);
+    field_854[3]->Vt_05(1);
+    field_854[4]->Vt_05(1);
+    field_854[5]->Vt_05(1);
+    field_854[6]->Vt_05(1);
+
+    T4EF220Cfg* cfg = ((T4EF220App*)g_6645c4)->field_24;
+    ((Sprintf4EF220)sub_5FCE14_sprintf)(path, "%s*.cpn", cfg->dir_e49);
+    h = _findfirst("campaign\\*.cpn", &fd);
+    r = h;
+    while (r != -1)
+    {
+        if (strncmp(fd.name, "cam", 3) != 0 || strlen(fd.name) != 8)
+            goto have_cpn;
+        r = _findnext(h, &fd);
+    }
+    M_4F22F0(field_854[4], 1);
+have_cpn:
+    ((Sprintf4EF220)sub_5FCE14_sprintf)(path, "%s*.scn", cfg->dir_d44);
+    h = _findfirst(path, &fd);
+    if (h != -1)
+    {
+        for (;;) {
+            if (strcmp(fd.name, "aoecomb.scn") != 0 && strncmp(fd.name, "default", 7) != 0)
+                goto have_scn;
+            if (_findnext(h, &fd) == -1)
+                break;
+        }
+    }
+    M_4F22F0(field_854[5], 1);
+have_scn:
+    ((Sprintf4EF220)sub_5FCE14_sprintf)(path, "%s*.gam", cfg->dir_b3a);
+    int noGam = _findfirst(path, &fd) == -1;
+    ((Sprintf4EF220)sub_5FCE14_sprintf)(path, "%s*.mgl", cfg->dir_b3a);
+    if (noGam && _findfirst(path, &fd) == -1)
+        M_4F22F0(field_854[6], 1);
+
+    M_4A6520((T6251Btn*)field_854[0], 0x7936, -1);
+    M_4A6520((T6251Btn*)field_854[1], 0x7937, -1);
+    M_4A6520((T6251Btn*)field_854[2], 0x7938, -1);
+    M_4A6520((T6251Btn*)field_854[3], 0x7939, -1);
+    M_4A6520((T6251Btn*)field_854[4], 0x793a, -1);
+    M_4A6520((T6251Btn*)field_854[5], 0x793b, -1);
+    M_4A6520((T6251Btn*)field_854[6], 0x793c, -1);
+
+    list[0] = field_854[0];
+    list[1] = field_854[1];
+    list[2] = field_854[2];
+    list[3] = field_854[3];
+    n = 4;
+    if (Usable_4EF220(field_854[4]))
+        list[n++] = field_854[4];
+    if (Usable_4EF220(field_854[5]))
+        list[n++] = field_854[5];
+    if (Usable_4EF220(field_854[6]))
+        list[n++] = field_854[6];
+    Vt_54(list, n);
+    M_4A1DD0(field_854[0]);
+    Vt_08(1);
+    return 0;
+}
+#endif
+
 // 0x4EFCA0 — show the mode-4 sub-panel: the +0x9A4 text gets string 0x2524
 // (slot +0xF8), is shown and moved to (0x1B5, 0x27, 0x162, 0x1A4); hide +0x8FC,
 // +0x9A0 and +0x8F4; the +0x854 list control is placed at (0x212, 0x22A, 0xF0,
@@ -1143,66 +1770,197 @@ void C_vt6251E4::M_4EFD70(int mode)
 done:;
 }
 
+// 0x4F0D70 — fill the +0x9E8 service list from the +0x9F8 service table:
+// every valid named entry is added; the TCP/IP provider (GUID 0x62E3B8) gets
+// string 0x2594 and its index in +0xC18. The entry named like the registry
+// "Default Age Of Empires Multiplayer Service" value (else "") is selected.
+struct G4F0D70 { unsigned long d[4]; };
+class T4F0D70Svc {
+public:
+    int Count_437950();
+    char* Name_437970(int i);
+    G4F0D70 Guid_4379E0(int i);
+    int Valid_437A70(int i);
+};
+class T4F0D70List {
+public:
+    void Clear_4BD5E0();
+    void Add_4BCF90(char* s, int a2, int a3);
+    void SetText_4BCFE0(int id, int a2);
+    short M_4BD400(int v);
+    void M_4BCEB0(short v);
+    short M_4BD3E0();
+    void M_4B60B0(int a1, short a2, int a3);
+};
+class T4F0D70Reg { public: char* Get_4BE010(int a1, char* key); };
+#include <string.h>
+inline int operator==(const G4F0D70& a, const G4F0D70& b) { return !memcmp(&a, &b, sizeof(G4F0D70)); }
+MATCH_FUNC(0x4F0D70)
+void C_vt6251E4::M_4F0D70()
+{
+    int sel;
+    int count;
+    char name[0x400];
+    ((T4F0D70List*)field_9e8)->Clear_4BD5E0();
+    count = ((T4F0D70Svc*)field_9f8)->Count_437950();
+    sel = -1;
+    if ((*(T4F0D70Reg**)ADDR(0x66451c))->Get_4BE010(1, (char*)ADDR(0x654668)))
+        strcpy(name, (*(T4F0D70Reg**)ADDR(0x66451c))->Get_4BE010(1, (char*)ADDR(0x654668)));
+    else
+        strcpy(name, (char*)ADDR(0x662be0));
+    for (int i = 0; i < count; i++)
+    {
+        if (((T4F0D70Svc*)field_9f8)->Valid_437A70(i) && ((T4F0D70Svc*)field_9f8)->Name_437970(i))
+        {
+            ((T4F0D70List*)field_9e8)->Add_4BCF90(((T4F0D70Svc*)field_9f8)->Name_437970(i), i, 0);
+            if (((T4F0D70Svc*)field_9f8)->Guid_4379E0(i) == *(G4F0D70*)ADDR(0x62e3b8))
+            {
+                ((T4F0D70List*)field_9e8)->SetText_4BCFE0(0x2594, -2);
+                field_c18 = i;
+                if (strcmp(GetString_4A2180(0x2594), name) == 0)
+                    sel = -2;
+            }
+            if (strcmp(((T4F0D70Svc*)field_9f8)->Name_437970(i), name) == 0)
+                sel = i;
+        }
+    }
+    if (sel != -1)
+    {
+        ((T4F0D70List*)field_9e8)->M_4BCEB0(((T4F0D70List*)field_9e8)->M_4BD400(sel));
+        ((T4F0D70List*)field_9e8)->M_4B60B0(1, ((T4F0D70List*)field_9e8)->M_4BD3E0(), 1);
+    }
+    field_9fc = -10;
+}
+
 // 0x4B8040 sits after 0x4EB4B0 on purpose: defined earlier in the TU, VC6
 // drops the constructor's EH-state stores around its call (0x4EB4B0 breaks).
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-WIP_FUNC(0x4B8040)
+// Field view of the picture's setter state (T6251Pic keeps raw padding, see above).
+// Notes: the a5/a6 defaults are overwritten in place, and the two out values of
+// 51EB40 are function-scope locals (inner-scope or &a7 forms change the slots).
+struct T6251PicF {
+    char pad_00[0xf8];
+    char name_f8[0x104];          // +0xF8
+    int field_1fc;                // +0x1FC
+    int field_200;                // +0x200
+    int field_204;                // +0x204
+    int field_208;                // +0x208
+    int field_20c;                // +0x20C
+    char* field_210;              // +0x210
+    T51EB40* field_214;           // +0x214
+};
+MATCH_FUNC(0x4B8040)
 int T6251Pic::M_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
                        char* a7, int a8, int a9, int a10)
 {
-    char* self = (char*)this;
-    char* name = self + 0xf8;
+    T6251PicF* f = (T6251PicF*)this;
+    int w;
+    int h;
     if (a7 != 0)
     {
-        strcpy(name, a7);
-        name[strlen(a7)] = 0;
+        strcpy(f->name_f8, a7);
+        f->name_f8[strlen(a7)] = 0;
     }
     else
-        name[0] = 0;
-
-    *(int*)(self + 0x1fc) = a8;
-    *(int*)(self + 0x200) = a9;
-    *(int*)(self + 0x204) = a10;
-
-    int v16;
-    int v17;
+        f->name_f8[0] = 0;
+    f->field_1fc = a8;
+    f->field_200 = a9;
+    f->field_204 = a10;
     if ((a9 != 0 || a10 != 0) && ((T4B81C0*)this)->M_4B81C0() != 0)
     {
-        if (a9 != 0)
+        if (f->field_200 != 0)
         {
-            if (*(int*)(self + 0x20c) != 0)
+            if (f->field_20c == 0)
             {
-                int v19 = 0;
-                ((T51EB40*)(size_t)*(int*)(self + 0x214))->M_51EB40(
-                    0, (int*)&a7, &v19);
-                v16 = (int)(size_t)a7;
-                v17 = v19;
+                a5 = *(int*)(f->field_210 + 0x14);
+                a6 = *(int*)(f->field_210 + 0x18);
             }
             else
             {
-                int v15 = *(int*)(self + 0x210);
-                v16 = *(int*)((char*)(size_t)v15 + 20);
-                v17 = *(int*)((char*)(size_t)v15 + 24);
+                f->field_214->M_51EB40(0, &w, &h);
+                a5 = w;
+                a6 = h;
             }
         }
-        else
-        {
-            v17 = a6;
-            v16 = a5;
-        }
-        if (*(int*)(self + 0x204) == 0)
+        if (f->field_204 == 0)
             ((C_pnl_pic*)this)->M_4B83D0();
     }
-    else
-    {
-        v17 = a6;
-        v16 = a5;
-    }
-
-    ((C_TRIBE_Screen_Options*)this)->M_4A0460(
-        (int)(size_t)a2, a3, a4, a5, v16, v17, 0);
+    ((C_TRIBE_Screen_Options*)this)->M_4A0460(a1, (int)a2, a3, a4, a5, a6, 0);
     return 1;
 }
 #pragma function(strlen)
 #pragma function(strcpy)
+
+// 0x4BD7E0 — read the time-stamp counter into *out (cdecl). Inline-asm
+// rdtsc into two locals, then rebuild the 64-bit value as (hi << 32) | lo.
+MATCH_FUNC(0x4BD7E0)
+void __cdecl ReadTsc_4BD7E0(__int64* out)
+{
+#ifdef MATCHED_NATIVE
+    *out = (__int64)__builtin_readcyclecounter();
+#else
+    unsigned long lo;
+    unsigned long hi;
+    __asm {
+        rdtsc
+        mov lo, eax
+        mov hi, edx
+    }
+    *out = hi;
+    *out = *out << 32;
+    *out |= lo;
+#endif
+}
+
+// 0x4BD830 — CPU speed estimate (cdecl, returns double). Cached in 0x73FAC0
+// once 0x73FAC8 is set and the value is positive. Otherwise show the wait
+// cursor, raise the process/thread to realtime/time-critical, sample the TSC
+// (0x4BD7E0) around a 5 s semaphore wait, restore priorities, and store
+// ticks * 2e-7.
+extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
+extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
+extern "C" __declspec(dllimport) void* __stdcall GetCurrentThread();
+extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();
+extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* sa, long init, long max,
+                                                                   const char* name);
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
+extern "C" __declspec(dllimport) int __stdcall GetThreadPriority(void* thread);
+extern "C" __declspec(dllimport) unsigned long __stdcall GetPriorityClass(void* process);
+extern "C" __declspec(dllimport) int __stdcall SetPriorityClass(void* process, unsigned long cls);
+extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* thread, int prio);
+extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* h, long n, long* prev);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
+
+extern void __cdecl ReadTsc_4BD7E0(__int64* out);
+extern double g_73fac0;
+extern char g_73fac8;
+
+MATCH_FUNC(0x4BD830)
+double __cdecl CpuSpeed_4BD830()
+{
+    if (g_73fac8 && g_73fac0 > 0.0)
+        return g_73fac0;
+    void* old = SetCursor(LoadCursorA(0, (const char*)0x7f02));
+    void* thread = GetCurrentThread();
+    void* process = GetCurrentProcess();
+    void* sem = CreateSemaphoreA(0, 1, 1, 0);
+    WaitForSingleObject(sem, 1000);
+    int prio = GetThreadPriority(thread);
+    unsigned long cls = GetPriorityClass(process);
+    SetPriorityClass(process, 0x100);
+    SetThreadPriority(thread, 15);
+    __int64 t0;
+    __int64 t1;
+    ReadTsc_4BD7E0(&t0);
+    WaitForSingleObject(sem, 5000);
+    ReadTsc_4BD7E0(&t1);
+    SetPriorityClass(process, cls);
+    SetThreadPriority(thread, prio);
+    ReleaseSemaphore(sem, 0, 0);
+    CloseHandle(sem);
+    g_73fac8 = 1;
+    g_73fac0 = (double)(t1 - t0) * 0.0000002;
+    SetCursor(old);
+    return g_73fac0;
+}

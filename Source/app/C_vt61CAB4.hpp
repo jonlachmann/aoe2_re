@@ -33,6 +33,62 @@ public:
     virtual void Vat_44(int a1, int a2, int a3);  // slot +0x44
 };
 
+struct TKey405B70 {
+    char pad_0[6];
+    short type_6;                 // +0x06
+    char pad_8[0x24 - 8];
+    int field_24;                 // +0x24
+    char pad_28[0x34 - 0x28];
+    int field_34;                 // +0x34
+    int field_38;                 // +0x38
+};
+
+struct TSrc405B70 {
+    int pad_0;
+    int field_04;                 // +0x04
+    char pad_8[0x38 - 8];
+    int field_38;                 // +0x38
+    int field_3C;                 // +0x3C
+    int field_40;                 // +0x40
+};
+
+struct TCfg405B70 {
+    char pad_0[0x144];
+    short field_144;              // +0x144
+    char pad_146[0x14A - 0x146];
+    short field_14A;              // +0x14A
+    char pad_14C[0x158 - 0x14C];
+    int field_158;                // +0x158
+};
+
+class TView405B70 {
+public:
+    void M_412BF0(int a1);
+    void M_416D50(int a1, int a2, int a3, int a4);
+};
+
+class TGame405B70 {
+public:
+    int pad_0;
+    int pad_4;
+    TCfg405B70* field_08;         // +0x08
+    TView405B70* Get_52BDA0();
+};
+
+class TObj405B70 {
+public:
+    int vt_0;
+};
+
+class T4029C0 : public TObj405B70 { public: T4029C0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x40 - 4]; };
+class T401170 : public TObj405B70 { public: T401170(TGame405B70*, TSrc405B70*, int, int, int, int, int, short, short); char pad_[0x68 - 4]; };
+class T4012F0 : public TObj405B70 { public: T4012F0(TGame405B70*, int, int, int, int, int, int, int, int, short, short); char pad_[0x68 - 4]; };
+class T4039E0 : public TObj405B70 { public: T4039E0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x40 - 4]; };
+class T403DE0 : public TObj405B70 { public: T403DE0(TGame405B70*, TKey405B70*, TSrc405B70*); char pad_[0x54 - 4]; };
+class T403EF0 : public TObj405B70 { public: T403EF0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x54 - 4]; };
+class T4062D0 : public TObj405B70 { public: T4062D0(TGame405B70*, TKey405B70*); char pad_[0x44 - 4]; };
+class T4056B0 : public TObj405B70 { public: T4056B0(TGame405B70*, TSrc405B70*); char pad_[0x40 - 4]; };
+
 class C_vt61CAB4 {
 public:
     char pad_00[4];
@@ -55,4 +111,5 @@ public:
     char M_405E60();
     char M_405EB0();
     void M_4061F0(int a1, int a2, int a3);
+    TObj405B70* Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5);
 };

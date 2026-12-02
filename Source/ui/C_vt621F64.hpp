@@ -49,4 +49,5 @@ public:
     int M_49F9F0();
     void M_49FED0();
     void M_49FE00(int a1);
+    void* GetPalette_49FB60(char* name, int id, int flag);
 };

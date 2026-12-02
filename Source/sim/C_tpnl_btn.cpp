@@ -1,6 +1,364 @@
 #include "C_tpnl_btn.hpp"
+#include <string.h>
 
 extern int (__stdcall *g_61C3C8)();
+
+#if !defined(MATCHED_NATIVE)
+// draw_5A6030 dereferences 32-bit guest pointers and calls GDI directly; it is
+// compiled only for VC6 matching. The native matched build keeps its previous
+// behaviour (no definition; the slot stays with the guest image).
+// Draw-surface methods (bodies in Source/gfx/draw_area.cpp; same signatures so
+// the symbols resolve to those definitions). +0x38 is the cached GDI DC.
+class TDrawArea {
+public:
+    char pad_00[0x38];
+    int field_38;             // +0x38 cached DC
+
+    void SetClipRect_460660(const int* rect);
+    void SetClipBounds_460740(int left, int top, int right, int bottom);
+    int Lock_45FD90(int unused, int flags);
+    int GetDC_45FE50(int unused);
+    void Unlock_45FE10(int unused);
+    void ReleaseDC_45FEA0(int unused);
+};
+
+// Parent panel: slot 13 (+0x34) redraws a rect.
+class C_tpnl_btn_parent {
+public:
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual void slot_07();
+    virtual void slot_08();
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13(int* rect);
+    char pad_04[0x1068 - 0x04];
+    C_tpnl_btn* field_1068;   // +0x1068 sub-panel hit-tested first
+};
+
+// Shape (SLP) drawer: 0x51EFF0 draws frame `frame` at (x, y) with a color.
+class C_tpnl_btn_shape {
+public:
+    char pad_00[0x0c];
+    int field_c;              // +0x0C color table
+    int Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
+    char HitTest_51EC30(int x, int y, int frame, int a4, int a5, int a6);
+};
+
+// Base-class draw (pnl_btn::draw), called non-virtually.
+class C_pnl_btn {
+public:
+    void draw_4AFAC0();
+    int M_4B0BA0(int x, int y);
+};
+
+// Global app object: +0x149C focus panel; 0x41F840 returns the current
+// player record (+0x158 its color shape).
+class S41F840Lookup {
+public:
+    char pad_00[0x149c];
+    C_tpnl_btn_parent* field_149c;
+    int Entry_41F840();
+};
+struct S5A6030Player {
+    char pad_00[0x158];
+    C_tpnl_btn_shape* field_158;
+};
+
+extern S41F840Lookup* g_6645c4;
+extern int g_74079c;
+// GDI calls are real dllimports: VC6 caches the IAT slots of SelectObject and
+// TextOutA in ebx/ebp (function-pointer variables are reloaded per call).
+extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(int dc, int x, int y, char* s, int n);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(int dc, unsigned long color);
+#define SelectObject_61C06C SelectObject
+#define SetBkMode_61C074 SetBkMode
+#define TextOutA_61C078 TextOutA
+#define SetTextColor_61C07C SetTextColor
+void __cdecl sub_619780(int a1, int a2, int a3, int a4);
+void __cdecl sub_619860(int a1);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+
+
+class C_pnl_btn_5A5C50base {
+public:
+    int field_00;                  // +0x00 vtable
+    char pad_04[0xdc - 0x04];
+    int field_dc;                  // +0xDC
+    char pad_e0[0x19c - 0xe0];
+    int field_19c;                 // +0x19C
+    char pad_1a0[0x2d4 - 0x1a0];
+    C_pnl_btn_5A5C50base();        // 0x4AF0E0
+    ~C_pnl_btn_5A5C50base();
+    int M_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
+    void M_4AF7D0(int a, int b, int c);
+};
+
+class C_tpnl_btn_5A5C50 : public C_pnl_btn_5A5C50base {
+public:
+    unsigned char field_2d4;       // +0x2D4
+    char pad_2d5[3];
+    int field_2d8;                 // +0x2D8
+    int field_2dc;                 // +0x2DC
+    char pad_2e0[4];
+    unsigned char field_2e4;       // +0x2E4
+    char pad_2e5[3];
+    int field_2e8;                 // +0x2E8
+    int field_2ec;                 // +0x2EC
+    int field_2f0;                 // +0x2F0
+    unsigned char field_2f4;       // +0x2F4
+    char pad_2f5[0x3f4 - 0x2f5];
+    int field_3f4;                 // +0x3F4
+    int field_3f8;                 // +0x3F8
+    unsigned char field_3fc;       // +0x3FC
+    char pad_3fd[0x5fc - 0x3fd];
+    unsigned char field_5fc;       // +0x5FC
+    unsigned char field_5fd;       // +0x5FD
+    unsigned char field_5fe;       // +0x5FE
+    char pad_5ff;
+    int field_600;                 // +0x600
+    int field_604;                 // +0x604
+    int field_608;                 // +0x608
+    int field_60c;                 // +0x60C
+    int field_610;                 // +0x610
+    int field_614;                 // +0x614
+    int field_618;                 // +0x618
+    int field_61c;                 // +0x61C
+    int field_620;                 // +0x620
+    C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+};
+
+// 0x5A5C50 — tpnl_btn constructor: pnl_btn base ctor 0x4AF0E0, zero the
+// tpnl fields, a7 -> background shape +0x2E8, vtable 0x62B970, then the
+// 0x4AF2E0 init (failure sets +0xDC) and the 0x4AF7D0 triple a4..a6. The
+// layout here is ctor-local (unique class names keep the base ctor/dtor
+// symbols apart from C_tpnl_btn's guest-slot view).
+MATCH_FUNC(0x5A5C50)
+C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+    field_2e4 = 0;
+    field_2ec = 0;
+    field_2f0 = 0;
+    field_2f4 = 0;
+    field_3fc = 0;
+    field_3f4 = 0;
+    field_19c = 0;
+    field_2d4 = 0;
+    field_2d8 = 0;
+    field_2dc = 0;
+    field_3f8 = 0;
+    field_614 = 0;
+    field_5fc = 0;
+    field_604 = 0;
+    field_5fe = 0;
+    field_5fd = 0;
+    field_608 = 0;
+    field_600 = 0;
+    field_610 = 0;
+    field_618 = 0;
+    field_61c = 0;
+    field_2e8 = a7;
+    field_00 = 0x62b970;
+    field_60c = 100;
+    field_620 = -1;
+    if (!M_4AF2E0(a1, a2, 0, 0, 0, 0, 1, a3, 1, -1))
+    {
+        field_dc = 1;
+        return;
+    }
+    M_4AF7D0(a4, a5, a6);
+}
+
+// 0x5A5E50 — mouse-down hit test. Mode 100 defers to pnl_btn 0x4B0BA0; else
+// the +0xCC test, then (unless +0x19C) the background-shape pixel test, which
+// arms the +0x5FE animation on a hit.
+MATCH_FUNC(0x5A5E50)
+int C_tpnl_btn::M_5A5E50(int x, int y)
+{
+    if (field_2e4 == 100)
+        return ((C_pnl_btn*)this)->M_4B0BA0(x, y);
+    if (!slot_051(x, y))
+        return 0;
+    if (field_19c == 0 && field_2e8 != 0 && field_2f0 != -1)
+    {
+        if (field_2e8->HitTest_51EC30(x - field_c, y - field_10, field_2f0, 0, 0, 1))
+            field_5fe = 1;
+        else
+            return 0;
+    }
+    return 1;
+}
+
+// 0x5A5EF0 — hover test: on a hit (rect and background-shape pixel) step the
+// frame to base+1 (unless the +0x1068 sub-panel of the parent claims it);
+// otherwise restore the base frame.
+MATCH_FUNC(0x5A5EF0)
+int C_tpnl_btn::M_5A5EF0(int x, int y)
+{
+    if (M_4A1D10(x, y))
+    {
+        if (field_2e8 == 0 || field_2f0 == -1 || !M_4A1D10(x, y)
+            || field_2e8->HitTest_51EC30(x - field_c, y - field_10, field_2f0, 0, 0, 1))
+        {
+            if (field_2d4 && field_40->field_1068 && field_40->field_1068->slot_051(x, y))
+                return 0;
+            if (field_5fc && !field_5fe)
+                SetFrame_5A6870(field_600 + 1);
+            if (field_61c)
+                SetFrame_5A6870(field_620 + 1);
+            return 1;
+        }
+    }
+    if (field_5fc && !field_5fe)
+        SetFrame_5A6870(field_600);
+    if (field_61c)
+    {
+        if (field_618)
+        {
+            SetFrame_5A6870(field_620);
+            return 0;
+        }
+        SetFrame_5A6870(field_600);
+    }
+    return 0;
+}
+
+// 0x5A6030 — slot 12 (tpnl_btn::draw). Mode 100 defers to pnl_btn::draw.
+// Otherwise (surface/+0x70/+0x6C gates) draw the background shape +0x2E8
+// (with a drop-shadow pass when this is the focus panel), the state picture
+// +0x158 (player-colored when +0x2C8/+0x3F8), else the text lines
+// +0x1A4/+0x1C8, then the outlined +0x2DC count.
+// WIP: all but one call match (remaining '!' lines are masked relocs). The 2nd
+// Draw_51EFF0 in the focus branch (+0xF3..+0x10F) schedules differently: the
+// original loads [204]->edx, [2F0]->ecx, pushes the 0 early and reuses edx for
+// field_c; ours picks edi for [204] and preloads field_10. Tried: operand
+// order / ?: / !! / inline-helper forms of the frame, else-first branch,
+// reversed focus compare, idx declaration placement, Draw param types.
+// Found: x/y must be assigned inside the field_204 branches (not += on a
+// preloaded copy), and the GDI calls must be dllimports (IAT caching in
+// ebx/ebp also fixes the text block's out-of-line layout).
+WIP_FUNC(0x5A6030)
+void C_tpnl_btn::draw_5A6030()
+{
+    if (field_2e4 == 100)
+    {
+        ((C_pnl_btn*)this)->draw_4AFAC0();
+        return;
+    }
+    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+    {
+        field_38 = 0;
+        return;
+    }
+    if (field_14c != 7 && field_40 != 0)
+        field_40->slot_13(&field_24);
+    slot_010(0);
+    if (field_2e8 != 0 && field_2f0 != -1 && field_20->Lock_45FD90((int)"tpnl_btn::draw", 1))
+    {
+        if (field_40 == g_6645c4->field_149c)
+        {
+            field_2e8->Draw_51EFF0(field_20, field_c - 14, field_10 - 14, field_2f0 + (field_204 != 0), 0);
+            field_20->SetClipBounds_460740(field_c, field_10, field_c + 0x25, field_10 + 0x25);
+            field_2e8->Draw_51EFF0(field_20, field_c, field_10, field_2f0 + (field_204 != 0), 0);
+            field_20->SetClipRect_460660(&field_24);
+            field_20->Unlock_45FE10((int)"tpnl_btn::draw");
+        }
+        else
+        {
+            field_2e8->Draw_51EFF0(field_20, field_c, field_10, field_2f0 + (field_204 != 0), 0);
+            field_20->Unlock_45FE10((int)"tpnl_btn::draw");
+        }
+    }
+    else
+    {
+        field_40->slot_13(&field_24);
+    }
+    int idx = 0;
+    if (field_202 > 0 && field_17c[field_202] >= 0)
+        idx = field_202;
+    if (field_158 != 0 && field_17c[idx] >= 0)
+    {
+        if (field_20->Lock_45FD90((int)"tpnl_btn::draw3", 1))
+        {
+            short frame = field_17c[idx];
+            int x;
+            int y;
+            if (field_204 == 0)
+            {
+                x = field_c + 2;
+                y = field_10 + 2;
+                field_20->SetClipBounds_460740(field_24 + 2, field_28 + 2, field_2c - 2, field_30 - 2);
+            }
+            else
+            {
+                x = field_c + 3;
+                y = field_10 + 3;
+                field_20->SetClipBounds_460740(field_24 + 3, field_28 + 3, field_2c - 2, field_30 - 3);
+            }
+            if (field_2c8 != 0 || field_3f8 != 0)
+            {
+                g_74079c = 1;
+                sub_619780(0xff00ff, 0, 0xff00ff00, 0);
+            }
+            if (((S5A6030Player*)g_6645c4->Entry_41F840())->field_158 != 0)
+            {
+                sub_619860(((S5A6030Player*)g_6645c4->Entry_41F840())->field_158->field_c);
+                field_158->Draw_51EFF0(field_20, x, y, frame, field_2ec);
+            }
+            else
+            {
+                field_158->Draw_51EFF0(field_20, x, y, frame, 0);
+            }
+            if (field_2c8 != 0 || field_3f8 != 0)
+                g_74079c = 0;
+            field_20->Unlock_45FE10((int)"tpnl_btn::draw3");
+        }
+    }
+    else if (field_1a4[0] != 0 && *field_1a4[0] != 0 && field_20->GetDC_45FE50((int)"tpnl_btn::draw"))
+    {
+        SelectObject_61C06C(field_20->field_38, field_8c);
+        SetBkMode_61C074(field_20->field_38, 1);
+        SetTextColor_61C07C(field_20->field_38, 0xffffff);
+        if (field_1c8[0] != 0 && *field_1c8[0] != 0)
+        {
+            TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 3, field_1a4[0], strlen(field_1a4[0]));
+            TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 0x13, field_1c8[0], strlen(field_1c8[0]));
+        }
+        else
+        {
+            TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 0xc, field_1a4[0], strlen(field_1a4[0]));
+        }
+        SelectObject_61C06C(field_20->field_38, 0);
+        field_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw");
+    }
+    if (field_2d8 != 0 && (field_2dc > 0 || field_2d8 != 2) && field_20->GetDC_45FE50((int)"tpnl_btn::draw2"))
+    {
+        char buf[12];
+        SelectObject_61C06C(field_20->field_38, field_8c);
+        SetBkMode_61C074(field_20->field_38, 1);
+        sub_5FCE14(buf, "%d", field_2dc);
+        SetTextColor_61C07C(field_20->field_38, 0);
+        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 2, field_10 + (field_204 != 0) + 1, buf, strlen(buf));
+        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 2, field_10 + (field_204 != 0) + 3, buf, strlen(buf));
+        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 1, buf, strlen(buf));
+        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 3, buf, strlen(buf));
+        SetTextColor_61C07C(field_20->field_38, 0xffffff);
+        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 3, field_10 + (field_204 != 0) + 2, buf, strlen(buf));
+        SelectObject_61C06C(field_20->field_38, 0);
+        field_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw2");
+    }
+    slot_011();
+}
+#endif // !MATCHED_NATIVE
 
 // 0x5A6680 — periodic button update: bail unless both +0x5FC and +0x5FE are
 // set, compare the elapsed timestamp against +0x60C, roll the +0x608 counter
@@ -27,4 +385,17 @@ int C_tpnl_btn::M_5A6680()
     slot_008(2);
     field_610 = now();
     return 0;
+}
+
+// 0x5A6870 — set the background frame +0x2F0; on change clear +0x38 and
+// redraw through slot +0x20.
+MATCH_FUNC(0x5A6870)
+void C_tpnl_btn::SetFrame_5A6870(int frame)
+{
+    if (field_2f0 != frame)
+    {
+        field_2f0 = frame;
+        field_38 = 0;
+        slot_008(1);
+    }
 }

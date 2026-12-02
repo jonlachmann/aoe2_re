@@ -47,3 +47,263 @@ float C_vt620C7C::Get_4779B0(int unused)
     (void)unused;
     return g_621178;
 }
+
+// sub_47A080 (vtable slot +0x24): placement check for this master at (x, y).
+// Returns 0 = ok, 1 = foundation/border terrain missing, 2 = impassable terrain,
+// 3 = terrain mode (shore/flat/elevation) rejects, 5 = not explored, 6 = blocked by
+// an object (id written to *out_id), 7 = footprint outside the map.
+struct S47A080Tile {              // 0x1C bytes
+    unsigned char pad_00[4];
+    unsigned char kind_04;        // +0x04
+    unsigned char terrain_05;     // +0x05
+    unsigned char elevation_06;   // +0x06
+    unsigned char pad_07[0x0D - 0x07];
+    unsigned char obj_count_0D;   // +0x0D
+    unsigned char pad_0E[0x14 - 0x0E];
+    S47A080Obj** objs_14;         // +0x14
+    unsigned char pad_18[4];
+};
+struct S47A080Map {
+    char pad_00[8];
+    int width_08;                 // +0x08
+    int height_0C;                // +0x0C
+    char pad_10[0x8E8C - 0x10];
+    S47A080Tile** rows_8E8C;      // +0x8E8C
+};
+struct S47A080World {
+    char pad_00[0x34];
+    S47A080Map* map_34;           // +0x34
+    char pad_38[0x60 - 0x38];
+    float** terrain_tables_60;    // +0x60
+};
+class S47A080Visible {
+public:
+    char Check_5DDB50(int x, int y);
+};
+struct S47A080Player {
+    char pad_00[0x88];
+    S47A080Visible* visible_88;   // +0x88
+    S47A080World* world_8C;       // +0x8C
+};
+struct S47A080App {
+    char pad_00[0x1D8];
+    int mode_1D8;                 // +0x1D8
+};
+struct S47A080Obj {
+    char pad_00[4];
+    int id_04;                    // +0x04
+    C_vt620C7C* master_08;        // +0x08
+    char pad_0C[0x38 - 0x0C];
+    float x_38;                   // +0x38
+    float y_3C;                   // +0x3C
+    char pad_40[0x48 - 0x40];
+    unsigned char state_48;       // +0x48
+};
+
+extern void* g_6645c4;
+
+// WIP: structure matches; register allocation differs (orig keeps this in ebx /
+// tx0 in edi / xa,xb in ebp,ebx at entry, we pick ebp/ebx/stack), and the master
+// height in section 4 is x87-resident in orig but spilled in ours.
+WIP_FUNC(0x47A080)
+char C_vt620C7C::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
+                                       char check_visible, char check_terrain, int unused6,
+                                       char use_alt_radius, char ignore_height, char check_objects,
+                                       S47A080Obj* skip, int unused11)
+{
+    float* tbl = player->world_8C->terrain_tables_60[terrain_table_6E];
+    S47A080Map* map = player->world_8C->map_34;
+    float sx, sy;
+    if (use_alt_radius) {
+        sx = alt_radius_x_64;
+        sy = alt_radius_y_68;
+    } else {
+        sx = radius_x_34;
+        sy = radius_y_38;
+    }
+    float x0 = x - sx;
+    float y0 = y - sy;
+    float x1 = sx + x - 0.001f;
+    float y1 = sy + y - 0.001f;
+    int w, h;
+    if (x0 < 0.0f || (w = map->width_08) <= x1 || y0 < 0.0f || (h = map->height_0C) <= y1)
+        return 7;
+
+    short tx0 = (short)x0;
+    short tx1 = (short)x1;
+    short ty0 = (short)y0;
+    short ty1 = (short)y1;
+
+    short xa, xb, ya, yb;
+    short ta = foundation_a_60;
+    if (ta < 0 && foundation_b_62 < 0) {
+        xa = tx0;
+        xb = tx1;
+        ya = ty0;
+        yb = ty1;
+    } else {
+        ya = (short)y;
+        xa = (short)x;
+        short t = map->rows_8E8C[ya][xa].terrain_05;
+        if (t != ta && t != foundation_b_62)
+            return 1;
+        yb = ya;
+        xb = xa;
+    }
+
+    char found_a = 0;
+    char found_b = 0;
+    short ba = border_terrain_a_5C;
+    if (ba >= 0 || border_terrain_b_5E >= 0) {
+        short left = xa - 1;
+        short top = ya - 1;
+        short i;
+        if (top >= 0 && xa <= xb) {
+            for (i = xa; i <= xb; i++) {
+                short t = map->rows_8E8C[top][i].terrain_05;
+                if (t == ba)
+                    found_a = 1;
+                if (t == border_terrain_b_5E)
+                    found_b = 1;
+            }
+        }
+        short right = xb + 1;
+        if (right < w && ya <= yb) {
+            for (i = ya; i <= yb; i++) {
+                short t = map->rows_8E8C[i][right].terrain_05;
+                if (t == ba)
+                    found_a = 1;
+                if (t == border_terrain_b_5E)
+                    found_b = 1;
+            }
+        }
+        short bottom = yb + 1;
+        if (bottom < h && xb >= xa) {
+            for (i = xb; i >= xa; i--) {
+                short t = map->rows_8E8C[bottom][i].terrain_05;
+                if (t == ba)
+                    found_a = 1;
+                if (t == border_terrain_b_5E)
+                    found_b = 1;
+            }
+        }
+        if (left >= 0 && yb >= ya) {
+            for (i = yb; i >= ya; i--) {
+                short t = map->rows_8E8C[i][left].terrain_05;
+                if (t == ba)
+                    found_a = 1;
+                if (t == border_terrain_b_5E)
+                    found_b = 1;
+            }
+        }
+        if (!found_a && !found_b)
+            return 1;
+    }
+
+    char visible = 0;
+    short elev = map->rows_8E8C[ty1][tx0].elevation_06;
+    short elev_lo = elev - 1;
+    short elev_hi = elev + 1;
+    short cx, cy;
+    for (cx = tx0; cx <= tx1; cx++) {
+        for (cy = ty0; cy <= ty1; cy++) {
+            if (id_10 == 0x299 || id_10 == 0x29a) {
+                if (cx - tx0 != cy - ty0)
+                    continue;
+            } else if (id_10 == 0x2a1 || id_10 == 0x2a2) {
+                if (tx1 - cx != cy - ty0)
+                    continue;
+            }
+            if (tbl[map->rows_8E8C[cy][cx].terrain_05] <= 0.05f)
+                return 2;
+            if (check_visible) {
+                if (((S47A080App*)g_6645c4)->mode_1D8 == 7 ||
+                    player->visible_88->Check_5DDB50(cx, cy))
+                    visible = 1;
+            }
+            if (check_terrain) {
+                short kind = map->rows_8E8C[cy][cx].kind_04;
+                short el = map->rows_8E8C[cy][cx].elevation_06;
+                switch (terrain_mode_6C) {
+                case 3:
+                    if (cx == tx0 || cy == ty1) {
+                        if (el < elev_lo || el > elev_hi)
+                            return 3;
+                    }
+                    break;
+                case 2:
+                    if (kind != 0)
+                        return 3;
+                    break;
+                case 1:
+                    if (kind != 0 && kind != 5 && kind != 7 && kind != 6 && kind != 8)
+                        return 3;
+                    break;
+                }
+            }
+        }
+    }
+    if (check_visible == 1 && !visible)
+        return 5;
+
+    if (sx <= 0.0f && sy <= 0.0f)
+        return 0;
+
+    tx0 = (short)(x - 8.0f);
+    ty0 = (short)(y - 8.0f);
+    tx1 = (short)(x + 8.0f);
+    ty1 = (short)(y + 8.0f);
+    if (tx0 < 0)
+        tx0 = 0;
+    if (tx1 >= map->width_08)
+        tx1 = map->width_08 - 1;
+    if (ty0 < 0)
+        ty0 = 0;
+    if (ty1 >= map->height_0C)
+        ty1 = map->height_0C - 1;
+    if (id_10 == 0x3b)
+        height_3C = 1.0f;
+    if (check_objects && (ignore_height || height_3C > 0.0f)) {
+        for (cy = ty0; cy <= ty1; cy++) {
+            S47A080Tile* t = &map->rows_8E8C[cy][tx0];
+            for (cx = tx0; cx <= tx1; cx++, t++) {
+                if (t->obj_count_0D) {
+                    for (int i = 0; i < t->obj_count_0D; i++) {
+                        S47A080Obj* o = t->objs_14[i];
+                        if (o == skip)
+                            continue;
+                        if (o->state_48 >= 7)
+                            continue;
+                        C_vt620C7C* m = o->master_08;
+                        if (m->flag_53 == 1)
+                            continue;
+                        float mrx = m->radius_x_34;
+                        float mry = m->radius_y_38;
+                        float mh = m->height_3C;
+                        if (m->id_10 == 0x3b || (cls_16 == 0xf && m->cls_16 == 0x31) ||
+                            (mh == 0.0f && m->type_04 == 0x50 && m->id_10 != 0x32))
+                            mh = 1.0f;
+                        if (mrx <= 0.0f || mry <= 0.0f)
+                            continue;
+                        if (mh <= 0.0f)
+                            continue;
+                        if (height_3C <= 0.0f)
+                            continue;
+                        float dx = o->x_38 - x;
+                        float dy = o->y_3C - y;
+                        if (dy < 0.0f)
+                            dy = -dy;
+                        if (dx < 0.0f)
+                            dx = -dx;
+                        if (dx < mrx + sx && dy < mry + sy) {
+                            if (out_id)
+                                *out_id = o->id_04;
+                            return 6;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}

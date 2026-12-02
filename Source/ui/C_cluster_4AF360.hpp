@@ -19,7 +19,12 @@ public:
 
     char pad_04[0x158 - 4];
     int array_158[9];             // +0x158, int values
-    short array_17c[32];          // +0x17C, short flags
+    short array_17c[10];          // +0x17C, short flags
+    int field_190;                // +0x190
+    int field_194;                // +0x194
+    int field_198;                // +0x198
+    int field_19c;                // +0x19C
 
+    void M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6);
     void M_4AF4D0(short index, int value, short flag);
 };

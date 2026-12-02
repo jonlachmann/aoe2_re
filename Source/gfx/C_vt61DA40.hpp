@@ -6,6 +6,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include <math.h>
 
 struct S41A0D0Triple {
     float field_00;
@@ -20,11 +21,32 @@ struct S41A0D0Triple {
     }
 };
 
+// Engine float 3-vector as used by 0x52C470 (Cross is the out-of-line
+// helper 0x5CFCF0 that builds its result in a static temp and copies it out).
+class V3_52C470 {
+public:
+    float x, y, z;
+    V3_52C470() {}
+    V3_52C470(float a, float b, float c) { x = a; y = b; z = c; }
+    V3_52C470 Cross(const V3_52C470& o) const;   // 0x5CFCF0
+    float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
+    void Normalize() { float m = Magnitude(); x /= m; y /= m; z /= m; }
+    float Dot(const V3_52C470& o) const { return x * o.x + y * o.y + z * o.z; }
+};
+
+// Sprite referenced at +0x10 of 0x52C470's object (+0x60: facing count).
+struct S52C470Spr {
+    char pad_00[0x60];
+    short count_60;               // +0x60
+};
+
 class C_vt61DA40 {
 public:
     char pad_00[8];
     void* field_08;               // +0x08, generic pointer in 0x52C610/0x41A060
-    char pad_0C[0x38 - 0x0C];
+    char pad_0C[4];
+    S52C470Spr* field_10;         // +0x10 sprite (facing count at +0x60)
+    char pad_14[0x38 - 0x14];
     float field_38;               // +0x38
     float field_3C;               // +0x3C
     float field_40;               // +0x40
@@ -43,6 +65,8 @@ public:
     S41A0D0Triple M_41A110();
     float Get_474810();
     S41A0D0Triple Copy_52C430();
+    void SetFacing_52C200(int facing);
+    void Face_52C470(const V3_52C470& dir, int unused);
     float Get_52C610();
     bool M_547EE0();
 };

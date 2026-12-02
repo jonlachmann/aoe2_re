@@ -151,7 +151,12 @@ public:
     T6251Ctl* field_9b8;          // +0x9B8
     char pad_9bc[0x9e8 - 0x9bc];
     T6251Ctl* field_9e8;          // +0x9E8
-    char pad_9ec[0xc24 - 0x9ec];
+    char pad_9ec[0x9f8 - 0x9ec];
+    void* field_9f8;              // +0x9F8 multiplayer service list (0x437950..)
+    int field_9fc;                // +0x9FC
+    char pad_a00[0xc18 - 0xa00];
+    int field_c18;                // +0xC18 TCP/IP service index
+    char pad_c1c[0xc24 - 0xc1c];
     unsigned char field_c24;      // +0xC24 menu mode
     unsigned char field_c25;      // +0xC25
 
@@ -175,4 +180,5 @@ public:
     void M_4EFCA0();
     void M_4EFD70(int mode);
     void M_4F22F0(T6251Ctl* ctl, int a2);
+    void M_4F0D70();
 };

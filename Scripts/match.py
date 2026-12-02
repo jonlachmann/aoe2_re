@@ -51,7 +51,7 @@ VC6 = os.environ.get("VC6_ROOT", os.path.join(ROOT, "refs", "gta2_re_compile_too
 # bookkeeping. The plain-C leaves in obj_misc.cpp are unaffected.
 CFLAGS = ["/nologo", "/c", "/O2", "/Gy", "/GX", "/W3", "/I", "Source"]
 # CRT/runtime band (docs/matching_plan.md): library code, not picked by --next (docs/matching.md).
-CRT_LO, CRT_HI = 0x5F0000, 0x610000
+CRT_LO, CRT_HI = 0x5F0000, 0x61C000  # libc + THIS_COD (hand-written Inflate32 asm)
 MARKER = re.compile(r"\b(MATCH|WIP)_FUNC\(\s*0x([0-9A-Fa-f]+)\s*\)")
 
 md = Cs(CS_ARCH_X86, CS_MODE_32)
@@ -184,12 +184,13 @@ def check(cpp, catalog, diff):
         size = catalog.get(va, {}).get("size", len(ours))
         # A /Gy COMDAT section can carry local jump tables after the function
         # body, which the catalog's size does not count. Accept that tail only
-        # when every extra byte is a masked relocation or nop/cc padding, so
-        # appended real instructions still fail.
+        # when every extra byte is a masked relocation, nop/cc padding, or equal
+        # to the original byte there (byte switch-index tables, e.g. 0x5BAD80),
+        # so appended real instructions still fail.
         extra = ours[size:] if len(ours) > size else b""
-        tail_ok = all((size + i) in masked or b in (0x90, 0xcc)
+        orig = original(va, max(size, len(ours)))
+        tail_ok = all((size + i) in masked or b in (0x90, 0xcc) or orig[size + i] == b
                       for i, b in enumerate(extra))
-        orig = original(va, size)
         same = len(ours) >= size and tail_ok and all(
             o in masked or orig[o] == ours[o] for o in range(size))
         status = "OK" if same else "FAIL!" if kind == "MATCH" else "differs"

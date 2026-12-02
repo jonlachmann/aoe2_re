@@ -47,7 +47,8 @@ WIP_FUNC(0x4613F8)                   // written, not matching yet; diffed, never
 
 ## CRT / library code (the gta2_re policy)
 
-The runtime band `0x5F0000–0x610000` (539 functions, MSVC 6 libc) is library
+The runtime band `0x5F0000–0x610000` (539 functions, MSVC 6 libc) plus the
+`THIS_COD` section `0x610000–0x61C000` (hand-written Inflate32 asm) is library
 code: don't spend matching effort on it. gta2_re does the same: its
 `reccmp/library.csv` lists the CRT and the build links VC6's real `LIBC.LIB`
 (`/ML`) instead of reconstructing it. Parts of this CRT come from a different
@@ -185,3 +186,41 @@ Still WIP after the sweep: `43A420` (base-pointer stores, not reproduced by inli
 ctor/Init/explicit ctor/return &t), `433E50` (dword load then `shr al`), `4238D0`
 (explicit `test` after `add`), `4A6A90` (field loaded before the `v == 1` branch),
 `460EC0`, `460740`, `461490` (see above).
+
+### Lessons from the hard batches / WIP round 4
+
+- **Variadic prototypes flush pending stack pops.** VC6 never merges an
+  `add esp` across a call to a `...` function, so call sprintf/fopen/log
+  helpers through fixed-arity typedefs when the original pops several calls at
+  once (`462BA0`, `425750`, `4647C0`).
+- **Only a register pair differs? Copy the rect as a struct** (`r = *p;`) instead
+  of reading fields into scalars (`45EF10`, `460180` Blt tail merge).
+- **`extern "C"` callees are non-throwing under `/GX`**: EH-state resets around
+  them become immediates and the state isn't bumped (`41BC80`).
+- **Cached member pointers cost a register**: re-read `this->field` at each use
+  when the original has no callee-saved register for it (`4A5C10`, `460180`).
+- **Failed guards `break` to one shared tail** rather than early-`return`
+  (`4A0CD0`); success-block-first ordering fixed `472B20`.
+- **Big functions must be measured in the real TU.** EH epilogue duplication
+  and register choice in `41FAC0`/`41E760` differed in one-function scratch TUs.
+
+### Lessons from batch 6 (phase-5 functions, 1.6–6 KB)
+
+- **Stack slots follow variable lifetimes.** VC6 shares slots between locals whose
+  lifetimes don't overlap and orders them by use count, so one shared loop counter vs
+  separate counters moves every `[esp+X]` (`5D6B70`). Block-scoped `char buf[500]` per
+  branch keeps cross-jumping as short as the original; one function-scope buffer
+  merges far more (`5E5CF0`).
+- **Switch: `default:` inside the switch, cases in body-address order.** A base call
+  after the switch moves the shared null-return block (`545850`). For two switches
+  sharing tail-merged case bodies, the outer *and* inner case orders matter (`5C3730`).
+- **An empty `case N: break;` is dropped**; give it a statement (`continue;`).
+- **Search loops: a `found` flag + `break`**, not `goto` (`5D6B70`).
+- **`a % 60` gives `idiv`; `a -= (a/60)*60` gives the multiply-back.** If/else with
+  constants beats a ternary when the original branches instead of using `setcc`.
+- **Two identical call sites the original keeps separate**: VC6 merges them unless
+  something differs. `418930` needed two declared names for one callee (probably two
+  identical functions folded by the linker); `4DB890` (WIP) passes a string's address
+  as a symbol instead of the literal. Treat both as workarounds to revisit.
+- **Late `push ebp`**: a callee-saved register used only inside one block whose only
+  exit is its end gets saved late, giving each early return its own epilogue (`5AAD10`).

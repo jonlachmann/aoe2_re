@@ -7,6 +7,8 @@ extern float g_61C584;
 extern void __stdcall sub_48CB50(int a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
+extern int g_66e3e8;     // world up axis (Vector3) used by 0x48F6A0
+extern float g_61d998;   // 1e-7 epsilon
 
 MATCH_FUNC(0x4079B0)
 int C_vt61CE24::M_4079B0()
@@ -339,6 +341,31 @@ float C_vt61CE24::M_48F520()
     return g_61C584;
 }
 
+// Rotate both direction vectors about the up axis, renormalize, and set the
+// facing step (2*pi / frame count) for the current facing index.
+MATCH_FUNC(0x48F6A0)
+void C_vt61CE24::Rotate_48F6A0(float angle)
+{
+    Matrix3 rot;
+    rot.Rotation_4875B0(angle, (Vector3*)&g_66e3e8);
+    vec_F0 = rot * vec_F0;
+    vec_FC = rot * vec_FC;
+    vec_F0.Normalize();
+    vec_FC.Normalize();
+    Vat_25C(&vec_F0, (Vector3*)&g_66e3e8);
+    int n;
+    T48F6A0Sub* sub = (T48F6A0Sub*)field_10;
+    if (sub != 0 && sub->f60 > 8)
+        n = sub->f60;
+    else
+        n = 8;
+    if (byte_35 >= n) {
+        field_B8 = 0.0f;
+        return;
+    }
+    field_B8 = (byte_35 + 1) * (6.2831855f / n);
+}
+
 MATCH_FUNC(0x48F950)
 void C_vt61CE24::M_48F950(int v)
 {
@@ -362,6 +389,50 @@ double C_vt61CE24::Get_4919A0(int unused)
         return *(float*)((char*)this->field_08 + 196) * *(float*)((char*)v2 + 100);
     else
         return *(float*)((char*)this->field_08 + 196);
+}
+
+// Where does c lie relative to segment a-b: 1 = at a (or a==c), 2 = past b
+// from a's side within reach, 0 = farther from b than a is. Modes 3/4 compare
+// in the ground plane (y dropped).
+MATCH_FUNC(0x491B50)
+int C_vt61CE24::Classify_491B50(Vector3* a, Vector3* b, Vector3* c)
+{
+    Vector3 ab, ac, cb;
+    ab = *a - *b;
+    ac = *a - *c;
+    cb = *c - *b;
+    if (IsMode_52C620(3) || IsMode_52C620(4)) {
+        ab.y = 0.0f;
+        ac.y = 0.0f;
+    }
+    float lab = ab.Magnitude();
+    float lac = ac.Magnitude();
+    if (lac < g_61d998)
+        return 1;
+    float lcb = cb.Magnitude();
+    if (lcb > lab) {
+        if (lab < lac)
+            return 2;
+        return 1;
+    }
+    return 0;
+}
+
+// Position after t along the movement record, clamped to the terrain height
+// at the current tile, then advanced along dir.
+MATCH_FUNC(0x492040)
+Vector3 C_vt61CE24::Project_492040(Vector3* dir, float t)
+{
+    if (field_110 == 0)
+        return vec_E4;
+    Vector3 p;
+    p = ((TPath492040*)field_110)->pos + t * ((TPath492040*)field_110)->vel;
+    float h = Vat_2A8(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    if (p.z > h || p.z <= 0.0f)
+        p.z = h;
+    Vector3 r;
+    r = vec_E4 + (p.z * t) * *dir;
+    return r;
 }
 
 MATCH_FUNC(0x4921B0)

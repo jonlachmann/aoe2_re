@@ -912,50 +912,39 @@ public:
     double Get_4919A0(int a2);
 };
 
-// 0x4927D0 — negate the three 0x621DDC view-scale floats into the 0x65329C
-// screen-scale stores (each negated value is written several times), and copy
-// the three raw scale dwords into the 0x653290 integer mirrors the same way.
-// Called once by the matched 0x4927C0 forwarder. WIP: the original reads each
-// raw integer scale dword while the float block is still running and stores
-// them interleaved with the fstp sequence; this translation groups the three
-// reads after the last fstp and stores them in blocks, so ours is 192 vs 190
-// bytes although every negated float and every integer mirror is present.
-WIP_FUNC(0x4927D0)
+// 0x4927D0 — fill the 24-float 0x653290 view/screen scale table from the
+// three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
+// the matched 0x4927C0 forwarder. Each entry reads the source directly (no
+// locals) so VC6 interleaves the integer copies with the fchs/fst chain.
+extern float g_621ddc[3];   // view scale x, y, z
+extern float g_653290[24];  // derived scale table
+MATCH_FUNC(0x4927D0)
 void sub_4927D0()
 {
-    float nx;
-    float ny;
-    float nz;
-    nx = -*(float*)ADDR(0x621ddc);
-    *(float*)ADDR(0x65329c) = nx;
-    *(float*)ADDR(0x6532a0) = nx;
-    *(float*)ADDR(0x6532a4) = nx;
-    *(float*)ADDR(0x6532a8) = nx;
-    ny = -*(float*)ADDR(0x621de0);
-    *(float*)ADDR(0x6532c4) = ny;
-    *(float*)ADDR(0x6532cc) = ny;
-    *(float*)ADDR(0x6532d0) = ny;
-    nz = -*(float*)ADDR(0x621de4);
-    *(float*)ADDR(0x6532d4) = nz;
-    *(float*)ADDR(0x6532d8) = nz;
-    *(float*)ADDR(0x6532dc) = ny;
-    *(float*)ADDR(0x6532e0) = nz;
-    *(float*)ADDR(0x6532e8) = ny;
-    int xi = *(int*)ADDR(0x621ddc);
-    int yi = *(int*)ADDR(0x621de0);
-    int zi = *(int*)ADDR(0x621de4);
-    *(int*)ADDR(0x653290) = xi;
-    *(int*)ADDR(0x653294) = xi;
-    *(int*)ADDR(0x653298) = xi;
-    *(int*)ADDR(0x6532ac) = xi;
-    *(int*)ADDR(0x6532b0) = yi;
-    *(int*)ADDR(0x6532bc) = yi;
-    *(int*)ADDR(0x6532e4) = yi;
-    *(int*)ADDR(0x6532b4) = zi;
-    *(int*)ADDR(0x6532b8) = zi;
-    *(int*)ADDR(0x6532c0) = zi;
-    *(int*)ADDR(0x6532c8) = zi;
-    *(int*)ADDR(0x6532ec) = zi;
+    g_653290[0] = g_621ddc[0];
+    g_653290[1] = g_621ddc[0];
+    g_653290[2] = g_621ddc[0];
+    g_653290[3] = -g_621ddc[0];
+    g_653290[4] = -g_621ddc[0];
+    g_653290[5] = -g_621ddc[0];
+    g_653290[6] = -g_621ddc[0];
+    g_653290[7] = g_621ddc[0];
+    g_653290[8] = g_621ddc[1];
+    g_653290[9] = g_621ddc[2];
+    g_653290[10] = g_621ddc[2];
+    g_653290[11] = g_621ddc[1];
+    g_653290[12] = g_621ddc[2];
+    g_653290[13] = -g_621ddc[1];
+    g_653290[14] = g_621ddc[2];
+    g_653290[15] = -g_621ddc[1];
+    g_653290[16] = -g_621ddc[1];
+    g_653290[17] = -g_621ddc[2];
+    g_653290[18] = -g_621ddc[2];
+    g_653290[19] = -g_621ddc[1];
+    g_653290[20] = -g_621ddc[2];
+    g_653290[21] = g_621ddc[1];
+    g_653290[22] = -g_621ddc[1];
+    g_653290[23] = g_621ddc[2];
 }
 
 // 0x4927C0 — tail-call forwarder to the global-table init.
@@ -1616,6 +1605,123 @@ void S47SetBulk::SetByte_47C200(unsigned char v)
     *(unsigned char*)((char*)this + 0x8ece) = v;
 }
 
+// 0x485F50 neighbourhood: a grid path-search object (open list +0x08,
+// 0x2C-byte nodes from 0x484DE0, per-tile flag map +0x00, terrain rows +0x98,
+// blocker rows +0x120, search box +0xF4..+0x100, map edge +0xEC/+0xF0).
+// No owning class identified yet.
+struct T485Cell {
+    unsigned char flags;          // bit 0x10: queued
+    unsigned char b1;
+};
+struct T485Map {
+    T485Cell** rows;              // [x][y]
+};
+struct T485Tile {
+    char pad_0[5];
+    unsigned char kind_5;         // 4 = cheap terrain
+    char pad_6[0x1c - 6];
+};
+struct T485Node {
+    char pad_00[0x1c];
+    float cost_1c;                // +0x1C accumulated cost
+    T485Node* next_20;            // +0x20
+};
+class S485F50 {
+public:
+    T485Map* map_0;               // +0x00
+    int field_4;
+    void* open_8;                 // +0x08 open list head
+    char pad_0c[0x98 - 0x0c];
+    T485Tile** tiles_98;          // +0x98 [y][x]
+    char pad_9c[0xec - 0x9c];
+    int max_x_ec;                 // +0xEC
+    int max_y_f0;                 // +0xF0
+    int x0_f4;                    // +0xF4
+    int y0_f8;                    // +0xF8
+    int x1_fc;                    // +0xFC
+    int y1_100;                   // +0x100
+    char pad_104[0x120 - 0x104];
+    char** block_120;             // +0x120 [x][y]
+
+    void Insert_484D80(void* list, T485Node* node, char at_head);
+    T485Node* NewNode_484DE0(int x, int y, int a3, float cost, float dist,
+                             T485Node* parent, int a7, int a8, int a9);
+    char Blocked_485ED0(int x, int y);
+    void Expand_485F50(int x, int y, T485Node* parent, unsigned char dir, char diag);
+};
+
+// 0x485F50 — queue tile (x,y) from `parent` (direction 1/2/4/8): skip tiles
+// outside the search box or already queued; step cost 0 on the start edge /
+// -100 on the goal edge, else 10 on the map border, 300 next to a blocked
+// tile (0x485ED0), the per-direction edge distance + 10 on free tiles,
+// 100/300 by terrain kind (+10 diagonal) on marked tiles, 2000 on blockers;
+// plus the parent's cost, with the distance to the goal edge as heuristic.
+// Marks the tile queued. The bool temp for the 0x485ED0 chain is
+// load-bearing (a direct `if (a || b ...)` moves the 300 block last).
+MATCH_FUNC(0x485F50)
+void S485F50::Expand_485F50(int x, int y, T485Node* parent, unsigned char dir, char diag)
+{
+    if (x < x0_f4 || x > x1_fc || y < y0_f8 || y > y1_100)
+        return;
+    T485Cell* cell = &map_0->rows[x][y];
+    if (cell->flags & 0x10)
+        return;
+    int cost = -1;
+    if (dir != 2 && dir != 4) {
+        if (x == x0_f4)
+            cost = 0;
+        if (x == x1_fc)
+            cost = -100;
+    } else {
+        if (y == y0_f8)
+            cost = 0;
+        if (y == y1_100)
+            cost = -100;
+    }
+    if (cost == -1) {
+        if (x == 0 || y == 0 || x == max_x_ec || y == max_y_f0) {
+            cost = 10;
+        } else if (cell->flags == 0) {
+            char b = Blocked_485ED0(x, y) || Blocked_485ED0(x + 1, y) || Blocked_485ED0(x, y + 1)
+                || Blocked_485ED0(x - 1, y) || Blocked_485ED0(x, y - 1);
+            if (b) {
+                cost = 300;
+            } else {
+                cost = 10;
+                switch (dir) {
+                case 2:
+                    cost = x - x0_f4 + 10;
+                    break;
+                case 4:
+                    cost = x1_fc - x + 10;
+                    break;
+                case 1:
+                    cost = y - y0_f8 + 10;
+                    break;
+                case 8:
+                    cost = y1_100 - y + 10;
+                    break;
+                }
+            }
+        } else {
+            cost = (tiles_98[y][x].kind_5 != 4 ? -200 : 0) + 300;
+            if (diag)
+                cost += 10;
+        }
+        if (block_120[x][y] != 0)
+            cost = 2000;
+    }
+    cost += (int)parent->cost_1c;
+    int dist;
+    if (dir != 2 && dir != 4)
+        dist = x1_fc - x;
+    else
+        dist = y1_100 - y;
+    T485Node* node = NewNode_484DE0(x, y, 0, (float)cost, (float)dist, parent, 0, 0, 0);
+    Insert_484D80(&open_8, node, 0);
+    cell->flags += 0x10;
+}
+
 class S4872D0 {
 public:
     int field_0;
@@ -1739,6 +1845,167 @@ void S49C100::Set_49C2F0(unsigned char a, int b)
 {
     field_1ea = a;
     field_1ec = b;
+}
+
+class S49D460Owner {
+public:
+    int vt_0;
+};
+
+struct S49D460Item {
+    char pad_00[4];
+    unsigned char kind_04;        // +0x04
+    char pad_05;
+    unsigned char flags_06;       // +0x06
+    char pad_07;
+    S49D460Owner* owner_08;       // +0x08
+    char pad_0C[0x18 - 0xC];
+    int id_18;                    // +0x18
+    unsigned char ix_1C;          // +0x1C
+    unsigned char ix_1D;          // +0x1D
+    unsigned char ix_1E;          // +0x1E
+    unsigned char ix_1F;          // +0x1F
+    float v_20[4];                // +0x20
+};
+
+struct S49D460Cell {              // 12 bytes
+    S49D460Item** items_0;
+    int count_4;
+    int pad_8;
+};
+
+extern float g_66E810;
+extern float g_66E814;
+extern float g_66E818;
+extern float g_66E81C;
+extern float g_66E820;
+extern float g_66E824;
+extern float g_66E828;
+extern float g_66E82C;
+
+class S49D460 {
+public:
+    char pad_00[0x90];
+    S49D460Cell* cells_90;        // +0x90
+    char pad_94[0x1D0 - 0x94];
+    unsigned char useSkip_1D0;    // +0x1D0
+    char pad_1D1[3];
+    int skipCount_1D4;            // +0x1D4
+    int* skip_1D8;                // +0x1D8
+    char pad_1DC[0x1E9 - 0x1DC];
+    unsigned char useIds_1E9;     // +0x1E9
+    unsigned char useMargin_1EA;  // +0x1EA
+    char pad_1EB;
+    float margin_1EC;             // +0x1EC
+    char pad_1F0[0x1FC - 0x1F0];
+    int filter_1FC;               // +0x1FC
+    char M_49DB10(S49D460Item* it);
+    char M_49E290(S49D460Item* it);
+    char Collect_49D460(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids);
+};
+
+class S49D460Vt {
+public:
+    // slots +0x000..+0x2DC
+    virtual void V000(); virtual void V004(); virtual void V008(); virtual void V00C(); virtual void V010(); virtual void V014();
+    virtual void V018(); virtual void V01C(); virtual void V020(); virtual void V024(); virtual void V028(); virtual void V02C();
+    virtual void V030(); virtual void V034(); virtual void V038(); virtual void V03C(); virtual void V040(); virtual void V044();
+    virtual void V048(); virtual void V04C(); virtual void V050(); virtual void V054(); virtual void V058(); virtual void V05C();
+    virtual void V060(); virtual void V064(); virtual void V068(); virtual void V06C(); virtual void V070(); virtual void V074();
+    virtual void V078(); virtual void V07C(); virtual void V080(); virtual void V084(); virtual void V088(); virtual void V08C();
+    virtual void V090(); virtual void V094(); virtual void V098(); virtual void V09C(); virtual void V0A0(); virtual void V0A4();
+    virtual void V0A8(); virtual void V0AC(); virtual void V0B0(); virtual void V0B4(); virtual void V0B8(); virtual void V0BC();
+    virtual void V0C0(); virtual void V0C4(); virtual void V0C8(); virtual void V0CC(); virtual void V0D0(); virtual void V0D4();
+    virtual void V0D8(); virtual void V0DC(); virtual void V0E0(); virtual void V0E4(); virtual void V0E8(); virtual void V0EC();
+    virtual void V0F0(); virtual void V0F4(); virtual void V0F8(); virtual void V0FC(); virtual void V100(); virtual void V104();
+    virtual void V108(); virtual void V10C(); virtual void V110(); virtual void V114(); virtual void V118(); virtual void V11C();
+    virtual void V120(); virtual void V124(); virtual void V128(); virtual void V12C(); virtual void V130(); virtual void V134();
+    virtual void V138(); virtual void V13C(); virtual void V140(); virtual void V144(); virtual void V148(); virtual void V14C();
+    virtual void V150(); virtual void V154(); virtual void V158(); virtual void V15C(); virtual void V160(); virtual void V164();
+    virtual void V168(); virtual void V16C(); virtual void V170(); virtual void V174(); virtual void V178(); virtual void V17C();
+    virtual void V180(); virtual void V184(); virtual void V188(); virtual void V18C(); virtual void V190(); virtual void V194();
+    virtual void V198(); virtual void V19C(); virtual void V1A0(); virtual void V1A4(); virtual void V1A8(); virtual void V1AC();
+    virtual void V1B0(); virtual void V1B4(); virtual void V1B8(); virtual void V1BC(); virtual void V1C0(); virtual void V1C4();
+    virtual void V1C8(); virtual void V1CC(); virtual void V1D0(); virtual void V1D4(); virtual void V1D8(); virtual void V1DC();
+    virtual void V1E0(); virtual void V1E4(); virtual void V1E8(); virtual void V1EC(); virtual void V1F0(); virtual void V1F4();
+    virtual void V1F8(); virtual void V1FC(); virtual void V200(); virtual void V204(); virtual void V208(); virtual void V20C();
+    virtual void V210(); virtual void V214(); virtual void V218(); virtual void V21C(); virtual void V220(); virtual void V224();
+    virtual void V228(); virtual void V22C(); virtual void V230(); virtual void V234(); virtual void V238(); virtual void V23C();
+    virtual void V240(); virtual void V244(); virtual void V248(); virtual void V24C(); virtual void V250(); virtual void V254();
+    virtual void V258(); virtual void V25C(); virtual void V260(); virtual void V264(); virtual void V268(); virtual void V26C();
+    virtual void V270(); virtual void V274(); virtual void V278(); virtual void V27C(); virtual void V280(); virtual void V284();
+    virtual void V288(); virtual void V28C(); virtual void V290(); virtual void V294(); virtual void V298(); virtual void V29C();
+    virtual void V2A0(); virtual void V2A4(); virtual void V2A8(); virtual void V2AC(); virtual void V2B0(); virtual void V2B4();
+    virtual void V2B8(); virtual void V2BC(); virtual void V2C0(); virtual void V2C4(); virtual void V2C8(); virtual void V2CC();
+    virtual void V2D0(); virtual void V2D4(); virtual void V2D8(); virtual void V2DC();
+    virtual int Vt_2E0(int a);
+};
+
+// Collects the selectable items of grid row `row` whose rect overlaps the
+// global pick rect at 0x66E810..0x66E82C into out[*n] (up to max).
+MATCH_FUNC(0x49D460)
+char S49D460::Collect_49D460(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids)
+{
+#ifndef MATCHED_NATIVE
+    if (*n >= max)
+        return 0;
+    S49D460Cell* cell = &this->cells_90[row];
+    for (int i = 0; i < cell->count_4; i++) {
+        S49D460Item* it = cell->items_0[i];
+        if (!(it->flags_06 & 1))
+            continue;
+        if (this->useIds_1E9 && (it->flags_06 & 0x10)) {
+            int k;
+            for (k = 0; k < nids; k++)
+                if (ids[k] == it->id_18)
+                    break;
+            if (k >= nids)
+                continue;
+        }
+        g_66E810 = it->v_20[it->ix_1E];
+        g_66E814 = it->v_20[it->ix_1C];
+        g_66E818 = it->v_20[it->ix_1F];
+        g_66E81C = it->v_20[it->ix_1D];
+        if (this->useMargin_1EA) {
+            g_66E810 += this->margin_1EC;
+            g_66E814 -= this->margin_1EC;
+            g_66E818 += this->margin_1EC;
+            g_66E81C -= this->margin_1EC;
+        }
+        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+            continue;
+        if (this->useSkip_1D0) {
+            int id = it->id_18;
+            int k;
+            for (k = 0; k < this->skipCount_1D4; k++)
+                if (this->skip_1D8[k] == id)
+                    break;
+            if (k < this->skipCount_1D4)
+                continue;
+        }
+        if (this->filter_1FC != -2 && it->owner_08 != 0 &&
+            ((S49D460Vt*)it->owner_08)->Vt_2E0(this->filter_1FC))
+            continue;
+        char ok;
+        unsigned char kind = it->kind_04;
+        if (kind == 2 || kind == 3)
+            ok = this->M_49DB10(it);
+        else if (kind == 5)
+            ok = this->M_49E290(it);
+        else
+            continue;
+        if (ok) {
+            out[*n] = it;
+            (*n)++;
+            if (*n >= max)
+                return 1;
+        }
+    }
+    return 1;
+#else
+    (void)row; (void)a2; (void)n; (void)out; (void)max; (void)ids; (void)nids;
+    return 0;
+#endif
 }
 
 class S49F480Node {
@@ -3268,15 +3535,15 @@ public:
     virtual void Vt_68();
     virtual void Vt_69();
     virtual void Vt_70();
-    virtual void Vat_11c(int v);
+    virtual int Vat_11c(int v);
 
-    void M_4BD490();
+    int M_4BD490();
 };
 
 MATCH_FUNC(0x4BD490)
-void S4BD490::M_4BD490()
+int S4BD490::M_4BD490()
 {
-    Vat_11c(*(short*)((char*)this + 0x104));
+    return Vat_11c(*(short*)((char*)this + 0x104));
 }
 
 // sub_4BD680 (VA 0x4BD680, 20 bytes) - member: store the arg at +0x178, then
@@ -3571,6 +3838,299 @@ void S51CE40::M_51CE40()
 {
     field_844 = field_800->M_4BD3E0();
 }
+
+// 0x4C7900 — RMS (random-map script) command handler: parse up to four
+// arguments by type (5/1 = word, 2 = int, 3/4 = command ref) into +0x2F7EC /
+// +0x2F7DC / +0x2F97C, then track remark (+0x28860), if/elseif/else/endif
+// (+0x28868[+0x289F8]) and start_random/percent_chance/end_random
+// (+0x2EF90/+0x2EF94/+0x2F124) nesting and dispatch the command id; unknown
+// ids go to the frame handler vtable slots by +0x2885C. Owner class unknown
+// (not C_vt6239A8 as far as known); guest-only body (imports guest globals).
+#ifndef MATCHED_NATIVE
+struct RmsCmd_4C7900 {
+    char name_00[0x68];
+    int id_68;
+    unsigned char arg_type_6c[4];
+};
+
+class App_4C7900 {
+public:
+    void M_5BAEC0(int id);
+};
+extern App_4C7900* g_6645C4;
+extern int g_73fe44;
+extern int __cdecl rand_5FCA45();
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+extern void __cdecl sub_4378C0(int a1, ...);
+
+class RmsParser_4C7900 {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void Cmd10(RmsCmd_4C7900* c);
+    virtual void Cmd14(RmsCmd_4C7900* c);
+    virtual void Cmd18(RmsCmd_4C7900* c);
+    virtual void Cmd1c(RmsCmd_4C7900* c);
+    virtual void Cmd20(RmsCmd_4C7900* c);
+    virtual void Cmd24(RmsCmd_4C7900* c);
+    virtual void Cmd28(RmsCmd_4C7900* c);
+
+    char pad_04[0x2885c - 4];
+    int frame_2885c;
+    int remark_depth_28860;
+    int in_brace_28864;
+    int if_state_28868[(0x289f8 - 0x28868) / 4];
+    int if_depth_289f8;
+    char pad_289fc[0x2ef90 - 0x289fc];
+    unsigned char random_depth_2ef90;
+    char pad_2ef91[3];
+    int random_pct_2ef94[(0x2f124 - 0x2ef94) / 4];
+    int random_state_2f124[(0x2f7dc - 0x2f124) / 4];
+    int arg_int_2f7dc[4];
+    char arg_str_2f7ec[4][100];
+    RmsCmd_4C7900* arg_cmd_2f97c[4];
+
+    void sub_4C6DE0(int a, char* s);
+    void sub_4C6E50(char* s, int a);
+    char sub_4C7190(int tok, int* out);
+    char sub_4C7220(int tok, char* out);
+    char sub_4C7420(int tok, char* out);
+    char sub_4C74C0(int tok, RmsCmd_4C7900** out);
+    void sub_4C7540(char* s, int a, int b, int c, int d, int e, int f);
+    void sub_4C81C0(int id);
+    char Parse_4C7900(int tok, RmsCmd_4C7900* cmd);
+};
+
+// Remaining diff: register allocation. From the 3..6 (if/elseif/else/endif)
+// switch on, VC6 keeps cmd in ebp; the original keeps the constant 2 in ebp
+// over that switch and reloads cmd (eax) per use. With <=6 of the 7 frame
+// vtable calls taking cmd, ours flips to ebp=2 and that region matches.
+WIP_FUNC(0x4C7900)
+char RmsParser_4C7900::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
+{
+    char line[500] = "";
+    char text[500] = "";
+    char path[260];
+    char ok = 1;
+    int i;
+
+    for (i = 0; i < 4 && cmd->arg_type_6c[i] > 0 && ok; i++) {
+        if (cmd->arg_type_6c[i] == 5) {
+            if (!sub_4C7220(tok, arg_str_2f7ec[i]))
+                ok = 0;
+            else
+                sub_5FCE14(line, (char*)"%s %s", line, arg_str_2f7ec[i]);
+        }
+        if (cmd->arg_type_6c[i] == 1) {
+            if (!sub_4C7420(tok, arg_str_2f7ec[i]))
+                ok = 0;
+            else
+                sub_5FCE14(line, (char*)"%s %s", line, arg_str_2f7ec[i]);
+        } else if (cmd->arg_type_6c[i] == 2) {
+            if (!sub_4C7190(tok, &arg_int_2f7dc[i]))
+                ok = 0;
+            else
+                sub_5FCE14(line, (char*)"%s %d", line, arg_int_2f7dc[i]);
+        } else if (cmd->arg_type_6c[i] == 3) {
+            if (!sub_4C74C0(tok, &arg_cmd_2f97c[i]) || arg_cmd_2f97c[i] == 0)
+                ok = 0;
+            else
+                sub_5FCE14(line, (char*)"%s %s", line, arg_cmd_2f97c[i]);
+        } else if (cmd->arg_type_6c[i] == 4) {
+            if (!sub_4C74C0(tok, &arg_cmd_2f97c[i]))
+                ok = 0;
+            else
+                sub_5FCE14(line, (char*)"%s %s", line, arg_cmd_2f97c[i]);
+        }
+    }
+    if (!ok)
+        return 0;
+
+    if (remark_depth_28860) {
+        switch (cmd->id_68) {
+        case 0x45:
+            remark_depth_28860++;
+            return 1;
+        case 0x46:
+            remark_depth_28860--;
+            return 1;
+        }
+        return 1;
+    }
+
+    if (if_state_28868[if_depth_289f8] == 2) {
+        switch (cmd->id_68) {
+        case 9:
+            if (random_depth_2ef90 <= 0) {
+                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching start_random command");
+            } else {
+                sub_4378C0(g_73fe44, "%s", text);
+                random_depth_2ef90--;
+            }
+            break;
+        case 8:
+            if (random_depth_2ef90 <= 0) {
+                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching start_random command");
+            } else if (random_state_2f124[random_depth_2ef90] == 1) {
+                if (random_pct_2ef94[random_depth_2ef90] <= arg_int_2f7dc[0]) {
+                    sub_4378C0(g_73fe44, "%s", text);
+                    random_state_2f124[random_depth_2ef90] = 2;
+                } else {
+                    random_pct_2ef94[random_depth_2ef90] -= arg_int_2f7dc[0];
+                }
+            } else {
+                random_state_2f124[random_depth_2ef90] = 3;
+            }
+            break;
+        case 7:
+            random_depth_2ef90++;
+            random_pct_2ef94[random_depth_2ef90] = rand_5FCA45() * 100 / 32767;
+            random_state_2f124[random_depth_2ef90] = 1;
+            break;
+        }
+    }
+
+    int state = if_state_28868[if_depth_289f8];
+    char skipping = state != 2;
+    if (random_depth_2ef90 <= 0 || random_state_2f124[random_depth_2ef90] == 2) {
+        switch (cmd->id_68) {
+        case 3:
+            if_depth_289f8++;
+            if (skipping)
+                if_state_28868[if_depth_289f8] = 3;
+            else if (arg_cmd_2f97c[0] != 0)
+                if_state_28868[if_depth_289f8] = 2;
+            else
+                if_state_28868[if_depth_289f8] = 1;
+            break;
+        case 4:
+            if (if_depth_289f8 <= 0) {
+                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching if command");
+            } else if (state == 1) {
+                if (arg_cmd_2f97c[0] != 0) {
+                    sub_4378C0(g_73fe44, "%s", text);
+                    if_state_28868[if_depth_289f8] = 2;
+                }
+            } else {
+                if_state_28868[if_depth_289f8] = 3;
+            }
+            break;
+        case 5:
+            if (if_depth_289f8 <= 0) {
+                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching if command");
+            } else if (state == 1) {
+                sub_4378C0(g_73fe44, "%s", text);
+                if_state_28868[if_depth_289f8] = 2;
+            } else {
+                if_state_28868[if_depth_289f8] = 3;
+            }
+            break;
+        case 6:
+            if (if_depth_289f8 <= 0) {
+                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching if command");
+            } else {
+                if_depth_289f8--;
+                if (if_state_28868[if_depth_289f8] == 2)
+                    sub_4378C0(g_73fe44, "%s", text);
+            }
+            break;
+        }
+    }
+
+    if (if_state_28868[if_depth_289f8] != 2)
+        return 1;
+    if (random_depth_2ef90 > 0 && random_state_2f124[random_depth_2ef90] != 2)
+        return 1;
+
+    switch (cmd->id_68) {
+    case 0:
+        sub_4C7540(arg_str_2f7ec[0], 1, 0, 0, 0, 0, 0);
+        return 1;
+    case 2:
+        sub_4C7540(arg_str_2f7ec[0], 2, arg_int_2f7dc[1], 0, 0, 0, 0);
+        return 1;
+    case 0x45:
+        remark_depth_28860++;
+        return 1;
+    case 0x46:
+        sub_4378C0(g_73fe44, "ERROR: end remark without begining remark");
+        return 1;
+    case 10:
+        sub_4C6E50(arg_str_2f7ec[0], 0);
+        return 1;
+    case 0x5c:
+        sub_5FCE14(path, (char*)"%s%s", *(int*)((char*)g_6645C4 + 0x24) + 0x187b, arg_str_2f7ec[0]);
+        sub_4C6DE0(arg_int_2f7dc[1], arg_str_2f7ec[0]);
+        return 1;
+    case 0x0b:
+    case 0x11:
+    case 0x22:
+    case 0x2a:
+    case 0x2f:
+    case 0x3e:
+    case 0x4f:
+        sub_4C81C0(cmd->id_68);
+        return 1;
+    case 0x43:
+        if (in_brace_28864 == 0) {
+            in_brace_28864 = 1;
+            return 1;
+        }
+        sub_4378C0(g_73fe44, "ERROR: Braces can not be nested.");
+        return 1;
+    case 0x44:
+        if (in_brace_28864 != 0) {
+            in_brace_28864 = 0;
+            return 1;
+        }
+        sub_4378C0(g_73fe44, "ERROR: Close Brace with no matching open brace.");
+        return 1;
+    case 0x5a:
+        g_6645C4->M_5BAEC0(arg_cmd_2f97c[0]->id_68);
+        return 1;
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        break;
+    default:
+        switch (frame_2885c) {
+        case 0x0b:
+            Cmd10(cmd);
+            return 1;
+        case 0x11:
+            Cmd14(cmd);
+            return 1;
+        case 0x22:
+            Cmd1c(cmd);
+            return 1;
+        case 0x2a:
+            Cmd18(cmd);
+            return 1;
+        case 0x2f:
+            Cmd20(cmd);
+            return 1;
+        case 0x3e:
+            Cmd24(cmd);
+            return 1;
+        case 0x4f:
+            Cmd28(cmd);
+            return 1;
+        default:
+            sub_4378C0(g_73fe44, "ERROR: Command is not valid in this frame of referance.");
+            break;
+        }
+        break;
+    }
+    return 1;
+}
+#endif // MATCHED_NATIVE
 
 // --- interior alias fragments ---------------------------------------------
 // 0x4C8204 / 0x4C8222 are catalog `alias` fragments of sub_4C81C0 (size 143).
@@ -4840,6 +5400,735 @@ Sd477DD0* Sd477DD0::D_477DD0(int flags)
     return this;
 }
 
+// 0x4781E0 — load the base object-type record (type byte 10) from fd.
+// Called by the vtable-0x621200 load ctor 0x477DF0 and the type-20 loader
+// 0x4749E0. Fields gated on the data version float g_6611fc; the two short
+// index arrays resolve through tbl2/tbl3 (negative index -> NULL).
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern float g_6611fc;
+
+struct S4781E0Entry {
+    void* ptr;      // +0
+    char b4;        // +4 (read as 2 bytes)
+    char b5;        // +5
+    short pad6;
+};
+
+class S4781E0 {
+public:
+    void* vtbl;             // +0x00
+    char type;              // +0x04
+    char pad5[3];
+    void* buf8;             // +0x08
+    short fc;               // +0x0c
+    short fe;               // +0x0e
+    short f10;              // +0x10
+    short f12;              // +0x12
+    short f14;              // +0x14
+    short f16;              // +0x16
+    void* f18;              // +0x18
+    void* f1c;              // +0x1c
+    void* f20;              // +0x20
+    void* f24;              // +0x24
+    char f28;               // +0x28
+    char pad29;
+    short f2a;              // +0x2a
+    int f2c;                // +0x2c
+    char f30;               // +0x30
+    char pad31[3];
+    int f34;                // +0x34
+    int f38;                // +0x38
+    int f3c;                // +0x3c
+    void* f40;              // +0x40
+    void* f44;              // +0x44
+    void* f48;              // +0x48
+    void* f4c;              // +0x4c
+    short f50;              // +0x50
+    char f52;               // +0x52
+    char f53;               // +0x53
+    short f54;              // +0x54
+    char f56;               // +0x56
+    char pad57;
+    short f58;              // +0x58
+    char f5a;               // +0x5a
+    char f5b;               // +0x5b
+    short f5c;              // +0x5c
+    short f5e;              // +0x5e
+    short f60;              // +0x60
+    short f62;              // +0x62
+    int f64;                // +0x64
+    int f68;                // +0x68
+    char f6c;               // +0x6c
+    char f6d;               // +0x6d
+    short f6e;              // +0x6e
+    char f70;               // +0x70
+    char pad71;
+    short f72[3];           // +0x72
+    int f78[3];             // +0x78
+    short f84;              // +0x84
+    short pad86;
+    int f88;                // +0x88
+    int f8c;                // +0x8c
+    char f90[3];            // +0x90
+    char f93;               // +0x93
+    char f94;               // +0x94
+    char f95;               // +0x95
+    char f96;               // +0x96
+    char f97;               // +0x97
+    char f98;               // +0x98
+    char f99;               // +0x99
+    char f9a;               // +0x9a
+    unsigned char f9b;      // +0x9b
+    S4781E0Entry* f9c;      // +0x9c
+    char fa0;               // +0xa0
+    char fa1;               // +0xa1
+    char fa2;               // +0xa2
+    char pada3;
+    int fa4;                // +0xa4
+    int fa8;                // +0xa8
+    int fac;                // +0xac
+    char fb0;               // +0xb0
+    char fb1;               // +0xb1
+    char fb2;               // +0xb2
+    char fb3;               // +0xb3
+    char fb4;               // +0xb4
+    char fb5;               // +0xb5
+    short padb6;
+    int fb8;                // +0xb8
+    int fbc;                // +0xbc
+    int fc0;                // +0xc0
+
+    int Load_4781E0(int fd, void** tbl2, void** tbl3);
+};
+
+MATCH_FUNC(0x4781E0)
+int S4781E0::Load_4781E0(int fd, void** tbl2, void** tbl3)
+{
+#ifndef MATCHED_NATIVE
+    short len8;
+    short s3_0, s3_1, s3_2, s3_3;
+    short s2_0, s2_1, s2_2, s2_3;
+    short e;
+    short i;
+
+    type = 10;
+    sub_4BE980(fd, (char*)&len8, 2);
+    sub_4BE980(fd, (char*)&f10, 2);
+    sub_4BE980(fd, (char*)&fc, 2);
+    if (g_6611fc >= 10.34f)
+        sub_4BE980(fd, (char*)&fe, 2);
+    else
+        fe = -1;
+    sub_4BE980(fd, (char*)&f16, 2);
+    sub_4BE980(fd, (char*)&s2_0, 2);
+    sub_4BE980(fd, (char*)&s2_1, 2);
+    sub_4BE980(fd, (char*)&s2_2, 2);
+    sub_4BE980(fd, (char*)&s2_3, 2);
+    sub_4BE980(fd, (char*)&f28, 1);
+    sub_4BE980(fd, (char*)&f2a, 2);
+    sub_4BE980(fd, (char*)&f2c, 4);
+    sub_4BE980(fd, (char*)&f30, 1);
+    sub_4BE980(fd, (char*)&f34, 4);
+    sub_4BE980(fd, (char*)&f38, 4);
+    sub_4BE980(fd, (char*)&f3c, 4);
+    sub_4BE980(fd, (char*)&s3_2, 2);
+    sub_4BE980(fd, (char*)&s3_3, 2);
+    sub_4BE980(fd, (char*)&f50, 2);
+    sub_4BE980(fd, (char*)&f52, 1);
+    sub_4BE980(fd, (char*)&f53, 1);
+    sub_4BE980(fd, (char*)&f54, 2);
+    sub_4BE980(fd, (char*)&f56, 1);
+    sub_4BE980(fd, (char*)&f58, 2);
+    sub_4BE980(fd, (char*)&f5a, 1);
+    if (g_6611fc >= 11.48f)
+        sub_4BE980(fd, (char*)&f5b, 1);
+    else
+        f5b = 0;
+    sub_4BE980(fd, (char*)&f5c, 2);
+    sub_4BE980(fd, (char*)&f5e, 2);
+    sub_4BE980(fd, (char*)&f60, 2);
+    sub_4BE980(fd, (char*)&f62, 2);
+    sub_4BE980(fd, (char*)&f64, 4);
+    sub_4BE980(fd, (char*)&f68, 4);
+    sub_4BE980(fd, (char*)&f6c, 1);
+    sub_4BE980(fd, (char*)&f6d, 1);
+    sub_4BE980(fd, (char*)&f6e, 2);
+    sub_4BE980(fd, (char*)&f70, 1);
+    sub_4BE980(fd, (char*)&f84, 2);
+    sub_4BE980(fd, (char*)&f88, 4);
+    sub_4BE980(fd, (char*)&f93, 1);
+    sub_4BE980(fd, (char*)&f94, 1);
+    sub_4BE980(fd, (char*)&f95, 1);
+    sub_4BE980(fd, (char*)&f96, 1);
+    sub_4BE980(fd, (char*)&f97, 1);
+    sub_4BE980(fd, (char*)&f8c, 4);
+    sub_4BE980(fd, (char*)&f98, 1);
+    sub_4BE980(fd, (char*)&fa4, 4);
+    sub_4BE980(fd, (char*)&fa8, 4);
+    sub_4BE980(fd, (char*)&fac, 4);
+    sub_4BE980(fd, (char*)&fb0, 1);
+    sub_4BE980(fd, (char*)&fb1, 1);
+    sub_4BE980(fd, (char*)&fb2, 1);
+    sub_4BE980(fd, (char*)&fb3, 1);
+    if (g_6611fc >= 9.15f)
+        sub_4BE980(fd, (char*)&fa0, 1);
+    else
+        fa0 = 0;
+    if (g_6611fc >= 9.53f)
+        sub_4BE980(fd, (char*)&fa1, 1);
+    else
+        fa1 = 0;
+    if (g_6611fc >= 9.56f)
+        sub_4BE980(fd, (char*)&fa2, 1);
+    else
+        fa2 = 0;
+    if (g_6611fc >= 7.04f) {
+        sub_4BE980(fd, (char*)&fb4, 1);
+        sub_4BE980(fd, (char*)&fb5, 1);
+        sub_4BE980(fd, (char*)&fb8, 4);
+        sub_4BE980(fd, (char*)&fbc, 4);
+        sub_4BE980(fd, (char*)&fc0, 4);
+    } else {
+        fb4 = 0;
+        fb5 = 0;
+        fb8 = f34;
+        fbc = f38;
+        fc0 = f3c;
+    }
+    for (i = 0; i < 3; i++) {
+        sub_4BE980(fd, (char*)&f72[i], 2);
+        sub_4BE980(fd, (char*)&f78[i], 4);
+        sub_4BE980(fd, (char*)&f90[i], 1);
+    }
+    sub_4BE980(fd, (char*)&f9b, 1);
+    if (f9b > 0) {
+        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
+        for (i = 0; i < f9b; i++) {
+            sub_4BE980(fd, (char*)&e, 2);
+            sub_4BE980(fd, (char*)&f9c[i].b4, 2);
+            sub_4BE980(fd, (char*)&f9c[i].b5, 1);
+            f9c[i].ptr = e >= 0 ? tbl2[e] : 0;
+        }
+    } else {
+        f9c = 0;
+    }
+    sub_4BE980(fd, (char*)&s3_0, 2);
+    sub_4BE980(fd, (char*)&s3_1, 2);
+    sub_4BE980(fd, (char*)&f99, 1);
+    sub_4BE980(fd, (char*)&f9a, 1);
+    if (len8 > 0) {
+        buf8 = sub_5F8FF0(len8, 1);
+        sub_4BE980(fd, (char*)buf8, len8);
+    } else {
+        buf8 = 0;
+    }
+    if (g_6611fc >= 7.12f)
+        sub_4BE980(fd, (char*)&f12, 2);
+    else
+        f12 = f10;
+    if (g_6611fc >= 9.49f)
+        sub_4BE980(fd, (char*)&f14, 2);
+    else
+        f14 = f10;
+    f40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
+    f48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
+    f44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
+    f4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
+    f18 = s2_0 >= 0 ? tbl2[s2_0] : 0;
+    f1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
+    f20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
+    f24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+// 0x480C20 — map: clear a tile's own units (optionally only the unit types of
+// terrain `only`, keeping master ids in [keepMin, keepMax]) and then spawn the
+// tile terrain's units (density /1000 per placement, centralize 0 = random
+// offset, 1 = tile centre). Terrain array (0x1A0 each) at map +0x8C.
+// WIP: register allocation. Original keeps y in ebp through the spawn loop and
+// re-converts (int)x/(int)y per use; ours CSEs the tile-index conversions into
+// stack temps, which also merges the two RemoveObj call sites into one tail
+// and moves every later stack slot.
+extern int __cdecl rand_5FCA45();
+class S480C20Obj;
+class S480C20Player;
+
+class S480C20Master {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void Create_1c(S480C20Player* pl, float x, float y, int z);
+    virtual void v20();
+    virtual char CheckPlacement_24(S480C20Player* pl, float x, float y, int* out_id,
+                                   char a4, char a5, int a6, char a7, char a8, char a9,
+                                   S480C20Obj* skip, int a11);
+    char pad_04[0x10 - 4];
+    short id;                   // +0x10
+};
+
+class S480C20Obj {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2c();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3c();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4c();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5c();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void v6c();
+    virtual void Remove_70();
+    int f4;
+    S480C20Master* master;      // +0x08
+    S480C20Player* owner;       // +0x0C
+};
+
+class S480C20Player {
+public:
+    char pad_00[0x74];
+    S480C20Master** masters;    // +0x74
+};
+
+struct S480C20Tile {            // 0x1C bytes
+    unsigned char pad_00[0xd];
+    unsigned char objCount;     // +0x0D
+    unsigned char pad_0E[0x14 - 0xe];
+    S480C20Obj** objs;          // +0x14
+    unsigned char pad_18[4];
+};
+
+struct S480C20Terrain {         // 0x1A0 bytes, array at map +0x8C
+    char pad_00[0x106];
+    short unitId[30];           // +0x106 (map +0x192)
+    short density[30];          // +0x142
+    unsigned char central[30];  // +0x17E
+    short unitCount;            // +0x19C
+    char pad_19e[2];
+};
+
+class S480C20Map {
+public:
+    char pad_00[0x8c];
+    S480C20Terrain terrains[1];
+    char pad[0x8e8c - 0x8c - 0x1a0];
+    S480C20Tile** rows;         // +0x8E8C
+    unsigned char TerrainAt_481740(short x, short y);
+    void RemoveObj_482670(S480C20Tile* tile, int i);
+    void PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
+                           int remove, int keepMin, int keepMax);
+};
+
+WIP_FUNC(0x480C20)
+void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
+                                   int remove, int keepMin, int keepMax)
+{
+    (void)unused;
+    float fx = 0.0f;
+    float fy = 0.0f;
+    short t = TerrainAt_481740(x, y);
+    short cnt = terrains[t].unitCount;
+    if (cnt <= 0)
+        return;
+    S480C20Tile* tile = &rows[y][x];
+    int n = tile->objCount;
+    S480C20Obj** objs = tile->objs;
+    if (n > 0) {
+        for (int i = 0; i < n; i++) {
+            S480C20Obj* obj = objs[i];
+            short id = obj->master->id;
+            if (obj->owner == pl && (id < keepMin || id > keepMax)) {
+                if (only < 0) {
+                    if (remove) {
+                        RemoveObj_482670(tile, i);
+                        i--;
+                        n--;
+                    } else {
+                        obj->Remove_70();
+                    }
+                } else {
+                    short k;
+                    for (k = terrains[only].unitCount; k >= 0; k--) {
+                        if (terrains[only].unitId[k] == id)
+                            break;
+                    }
+                    if (k >= 0) {
+                        if (remove) {
+                            RemoveObj_482670(tile, i);
+                            i--;
+                            n--;
+                        } else {
+                            objs[i]->Remove_70();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for (short j = 0; j < cnt; j++) {
+        short type = terrains[t].unitId[j];
+        if (type == -1)
+            continue;
+        short d = terrains[t].density[j];
+        S480C20Master* m = pl->masters[type];
+        unsigned char c = terrains[t].central[j];
+        if (m == 0)
+            continue;
+        for (; d > 0; d -= 1000) {
+            switch (c) {
+            case 0:
+                fx = rand_5FCA45() * 3.0518509e-05f + x;
+                fy = rand_5FCA45() * 3.0518509e-05f + y;
+                break;
+            case 1:
+                fx = x + 0.5f;
+                fy = y + 0.5f;
+                break;
+            }
+            int ok;
+            if (d >= 1000)
+                ok = 1;
+            else
+                ok = rand_5FCA45() * 1000 / 32767 < d;
+            if (ok) {
+                if (!m->CheckPlacement_24(pl, fx, fy, 0, 0, 1, 0, 1, 0, 1, 0, 0))
+                    m->Create_1c(pl, fx, fy, 0);
+            }
+        }
+    }
+}
+
+// 0x481410 — pixel offset (px, py) inside a tile -> fractional tile coords
+// (*outX, *outY), corrected for the tile's slope shape (+4, see 0x481DA0).
+// Tile pixel size at +0x8EAE/+0x8EB0. The slope tests compare against the raw
+// py, not the normalized y (original behaviour).
+struct S481410Tile {
+    unsigned char pad_00[4];
+    unsigned char shape;        // +0x04
+};
+
+class S481410Map {
+public:
+    char pad_00[0x8eae];
+    short tileW;                // +0x8EAE
+    short tileH;                // +0x8EB0
+    void Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY);
+};
+
+MATCH_FUNC(0x481410)
+void S481410Map::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
+{
+    double x = (double)px / (double)tileW;
+    double yp = py;
+    double y = yp / (double)tileH;
+    double h = 0.0;
+    switch (tile->shape) {
+    case 0:
+    case 9:
+        h = 0.0;
+        break;
+    case 1:
+        if (x > 0.5)
+            h = y * 2.0 - (x - 0.5) * 2.0;
+        else
+            h = y * 2.0 - (0.5 - x) * 2.0;
+        break;
+    case 2:
+        if (x > 0.5)
+            h = x * -0.5 - (y - 0.5);
+        else
+            h = (1.0 - x) * -0.5 - (y - 0.5);
+        break;
+    case 3:
+        if (x * 0.5 < yp)
+            h = (1.0 - x) * 0.5 - (y - 0.5);
+        else
+            h = (1.0 - x) * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 4:
+        if ((1.0 - x) * 0.5 < yp)
+            h = x * 0.5 - (y - 0.5);
+        else
+            h = x * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 5:
+        h = 1.0 - x * 2.0 + y * 2.0;
+        break;
+    case 6:
+        h = x * -0.5 - (y - 0.5);
+        break;
+    case 7:
+        h = x * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 8:
+        h = (1.0 - x) * -0.5 - (y - 0.5);
+        break;
+    case 10:
+        if (y < 1.0)
+            h = -y;
+        else
+            h = -1.0;
+        break;
+    case 11:
+        if (x > 0.5)
+            h = 0.0;
+        else
+            h = (0.5 - x) * 2.0;
+        break;
+    case 12:
+        if (x > 0.5)
+            h = (x - 0.5) * 2.0;
+        else
+            h = 0.0;
+        break;
+    case 13:
+        if (x > 0.5)
+            h = (x - 0.5 + y) * 2.0;
+        else
+            h = (0.5 - x + y) * 2.0;
+        break;
+    case 14:
+        if (x > 0.5)
+            h = (1.0 - x) * -0.5 - (y - 0.5);
+        else
+            h = x * -0.5 - (y - 0.5);
+        break;
+    case 15:
+        if (1.0 - x * 0.5 < yp)
+            h = (1.0 - x) * -0.5 - (y - 0.5);
+        else
+            h = x * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 16:
+        if (1.0 - (1.0 - x) * 0.5 < yp)
+            h = x * -0.5 - (y - 0.5);
+        else
+            h = 1.0 - x * 2.0 + y * 2.0;
+        break;
+    }
+    double x2 = x * 2.0;
+    float r = (float)((y * 2.0 - 1.0 + x2 + h) * 0.5);
+    *outY = r;
+    *outX = (float)(x2 - r);
+}
+
+// 0x481DA0 — map tile slope shape from the 8 neighbours' elevation: 0 = flat,
+// 5..8 / 0xd..0x10 = one or two raised edges, 1..4 / 9..12 = raised corner.
+// Map object: width +8, height +0xc, tile rows +0x8E8C (0x1C-byte tiles).
+struct S481DA0Tile {            // 0x1C bytes
+    unsigned char pad_00[6];
+    unsigned char elev;         // +0x06
+    unsigned char pad_07[0x1c - 7];
+};
+
+class S481DA0Map {
+public:
+    char pad_00[8];
+    int width;                  // +0x08
+    int height;                 // +0x0C
+    char pad_10[0x8E8C - 0x10];
+    S481DA0Tile** rows;         // +0x8E8C
+    char Slope_481DA0(short x, short y);
+};
+
+MATCH_FUNC(0x481DA0)
+char S481DA0Map::Slope_481DA0(short x, short y)
+{
+    if (x < 0 || x >= width || y < 0 || y >= height)
+        return 0;
+    short e = rows[y][x].elev;
+    short up = e + 1;
+    short down = e - 1;
+    short ur, u, r, dl, l, d, ul, dr;
+    if (y > 0 && x < width - 1) ur = rows[y - 1][x + 1].elev; else ur = e;
+    if (y > 0) u = rows[y - 1][x].elev; else u = e;
+    if (x < width - 1) r = rows[y][x + 1].elev; else r = e;
+    if (x > 0 && y < height - 1) dl = rows[y + 1][x - 1].elev; else dl = e;
+    if (x > 0) l = rows[y][x - 1].elev; else l = e;
+    if (y < height - 1) d = rows[y + 1][x].elev; else d = e;
+    if (y > 0 && x > 0) ul = rows[y - 1][x - 1].elev; else ul = e;
+    if (y < height - 1 && x < width - 1) dr = rows[y + 1][x + 1].elev; else dr = e;
+
+    if (u == up && r == up) return 0xe;
+    if (l == up && d == up) return 0xd;
+    if (u == up && l == up) return 0x10;
+    if (r == up && d == up) return 0xf;
+    if (u == up) return 6;
+    if (r == up) return 8;
+    if (l == up) return 5;
+    if (d == up) return 7;
+    if (ur == up) {
+        if (l == down && d == down) return 2;
+        return 10;
+    }
+    if (dl == up) {
+        if (u == down && r == down) return 1;
+        return 9;
+    }
+    if (ul == up) {
+        if (r == down && d == down) return 3;
+        return 11;
+    }
+    if (dr == up) {
+        if (u == down && l == down) return 4;
+        return 12;
+    }
+    return 0;
+}
+
+// 0x483970 — recursive quadtree cell update: level-0 cells refresh through
+// 0x483D70 when inside the bounds; higher levels combine their four children's
+// edge bits (a) and flags (b), marking a cell mixed (0x40) when the children
+// disagree. Owner unknown (cluster near 0x4834F0/0x4838A0, no vtable).
+struct S483970Cell {
+    unsigned char a;    // +0 edge bits
+    unsigned char b;    // +1 low nibble = blocked children, 0x40 mixed, 0x20
+};
+
+class S483970 {
+public:
+    S483970Cell*** map; // +0x00 [level][x][y]
+    char pad4[0x94];
+    struct S483970Tile { char pad0[5]; unsigned char terrain; char pad6[0x16]; }** tiles; // +0x98 [y][x]
+    float* passable;    // +0x9c per-terrain cost, > 0 = passable
+    char padA0[0x4c];
+    int lastX;          // +0xec
+    int lastY;          // +0xf0
+    int minX;           // +0xf4
+    int minY;           // +0xf8
+    int maxX;           // +0xfc
+    int maxY;           // +0x100
+    void Leaf_483D70(int x, int y, S483970Cell* cell);
+    void Update_483970(unsigned char level, int x, int y, unsigned char* outA, unsigned char* outB);
+};
+
+MATCH_FUNC(0x483970)
+void S483970::Update_483970(unsigned char level, int x, int y, unsigned char* outA, unsigned char* outB)
+{
+    S483970Cell* cell = &map[level][x][y];
+    if (level == 0) {
+        cell->b &= 0xf;
+        if (minX <= x && minY <= y && maxX >= x && maxY >= y)
+            Leaf_483D70(x, y, cell);
+    } else {
+        unsigned char a[4];
+        unsigned char b[4];
+        unsigned char c[4];
+        int x2 = x << 1;
+        int y2 = y << 1;
+        int x2p = x2 + 1;
+        int y2p = y2 + 1;
+        unsigned char sub = level - 1;
+        if (cell->b & 0xf) {
+            if (!(cell->b & 1)) Update_483970(sub, x2, y2, &a[0], &b[0]);
+            else { a[0] = 0; b[0] = 0; }
+            if (!(cell->b & 2)) Update_483970(sub, x2p, y2, &a[2], &b[2]);
+            else { a[2] = 0; b[2] = 0; }
+            if (!(cell->b & 4)) Update_483970(sub, x2, y2p, &a[1], &b[1]);
+            else { a[1] = 0; b[1] = 0; }
+            if (!(cell->b & 8)) Update_483970(sub, x2p, y2p, &a[3], &b[3]);
+            else { a[3] = 0; b[3] = 0; }
+        } else {
+            Update_483970(sub, x2, y2, &a[0], &b[0]);
+            Update_483970(sub, x2p, y2, &a[2], &b[2]);
+            Update_483970(sub, x2, y2p, &a[1], &b[1]);
+            Update_483970(sub, x2p, y2p, &a[3], &b[3]);
+        }
+        unsigned char na = ((a[3] | a[1]) & 8) + ((a[3] | a[2]) & 4) + ((a[1] | a[0]) & 2) + ((a[2] | a[0]) & 1);
+        unsigned char nb = cell->b & 0xf;
+        if (level > 0 && ((b[0] & 0x40) || (b[2] & 0x40) || (b[1] & 0x40) || (b[3] & 0x40))) {
+            nb += 0x40;
+        } else {
+            c[0] = a[0] ? 1 : 0;
+            c[1] = a[2] ? 2 : 0;
+            c[2] = a[1] ? 3 : 0;
+            c[3] = a[3] ? 4 : 0;
+            int n = 0;
+            if (a[0] & 4) { n = 1; c[1] = c[0]; }
+            if (a[2] & 8) { c[3] = c[1]; n++; }
+            if (a[3] & 2) { c[2] = c[3]; n++; }
+            if (a[1] & 1) { c[0] = c[2]; n++; }
+            if (a[0] & 4) c[1] = c[0];
+            if (a[2] & 8) c[3] = c[1];
+            int cnt = 0;
+            unsigned char mixed = 0;
+            if (n == 3) {
+                mixed = 1;
+            } else {
+                for (int i = 0; i < 4; i++) {
+                    if (c[i] > 0) {
+                        if (cnt > 0 && cnt != c[i]) mixed = 1;
+                        else cnt = c[i];
+                    }
+                }
+            }
+            if (mixed) nb += 0x40;
+            else if (level == 3) nb += 0x20;
+        }
+        if (nb & 0x40) {
+            if (!(b[0] & 0x60)) map[sub][x2][y2].b += 0x20;
+            if (!(b[2] & 0x60)) map[sub][x2p][y2].b += 0x20;
+            if (!(b[1] & 0x60)) map[sub][x2][y2p].b += 0x20;
+            if (!(b[3] & 0x60)) map[sub][x2p][y2p].b += 0x20;
+        }
+        cell->b = nb;
+        cell->a = na;
+    }
+    *outA = cell->a;
+    *outB = cell->b;
+}
+
+// 0x483D70 — level-0 cell edge bits: 0 unless the tile is passable and not
+// blocked (0x4000 in g_66db74+0x1C rows); then +2 left, +1 up, +4 right,
+// +8 down for each passable, unblocked neighbour.
+struct S483D70Vis { char pad0[0x1c]; int** rows; };
+extern S483D70Vis* g_66db74;
+
+MATCH_FUNC(0x483D70)
+void S483970::Leaf_483D70(int x, int y, S483970Cell* cell)
+{
+    if (passable[tiles[y][x].terrain] > g_61c584 && !(g_66db74->rows[y][x] & 0x4000)) {
+        cell->a = 0;
+        if (x > 0 && passable[tiles[y][x - 1].terrain] > g_61c584 && !(g_66db74->rows[y][x - 1] & 0x4000))
+            cell->a = 2;
+        if (y > 0 && passable[tiles[y - 1][x].terrain] > g_61c584 && !(g_66db74->rows[y - 1][x] & 0x4000))
+            cell->a++;
+        if (x < lastX && passable[tiles[y][x + 1].terrain] > g_61c584 && !(g_66db74->rows[y][x + 1] & 0x4000))
+            cell->a += 4;
+        if (y < lastY && passable[tiles[y + 1][x].terrain] > g_61c584 && !(g_66db74->rows[y + 1][x] & 0x4000))
+            cell->a += 8;
+    } else {
+        cell->a = 0;
+    }
+}
+
 class Td47bc70 {
 public:
     void Other_47bc70();
@@ -5860,6 +7149,50 @@ Sd51E500* Sd51E500::D_51E500(int flags)
     return this;
 }
 
+// 0x4B26F0 / 0x4B29F0 / 0x4B2A50 — zero-argument forwarders through the
+// +0x100 child pointer, zero when the child is absent.
+class Sc4B26F0 {
+public:
+    char pad_00[0x100];
+    S4BCE40* field_100;           // +0x100
+    int M_4B26F0();
+};
+MATCH_FUNC(0x4B26F0)
+int Sc4B26F0::M_4B26F0()
+{
+    if (this->field_100)
+        return this->field_100->Get_4BCE40();
+    return 0;
+}
+
+class Sc4B29F0 {
+public:
+    char pad_00[0x100];
+    S4BD3E0* field_100;           // +0x100
+    int M_4B29F0();
+};
+MATCH_FUNC(0x4B29F0)
+int Sc4B29F0::M_4B29F0()
+{
+    if (this->field_100)
+        return this->field_100->M_4BD3E0();
+    return 0;
+}
+
+class Sc4B2A50 {
+public:
+    char pad_00[0x100];
+    S4BD490* field_100;           // +0x100
+    int M_4B2A50();
+};
+MATCH_FUNC(0x4B2A50)
+int Sc4B2A50::M_4B2A50()
+{
+    if (this->field_100)
+        return this->field_100->M_4BD490();
+    return 0;
+}
+
 // 0x4B29D0 — one-argument call on the field at +0x100, zero when null.
 class Tc4BD310 {
 public:
@@ -6485,13 +7818,31 @@ public:
     char pad_274[4];
     int field_278;                // +0x278
     int field_27c;                // +0x27C case-1/2 gate
-    int field_280;                // +0x280 callback first argument
-    char pad_284[0x3a8 - 0x284];
+    int field_280;                // +0x280 HMIXER (callback first argument)
+    int field_284;                // +0x284 MIXERLINE.cbStruct (0xA8 bytes)
+    char pad_288[0x290 - 0x288];
+    int field_290;                // +0x290 MIXERLINE.dwLineID
+    char pad_294[0x29c - 0x294];
+    int field_29c;                // +0x29C MIXERLINE.dwComponentType
+    char pad_2a0[0x32c - 0x2a0];
+    int field_32c;                // +0x32C MIXERLINECONTROLS.cbStruct (0x18 bytes)
+    int field_330;                // +0x330 dwLineID
+    int field_334;                // +0x334 dwControlType
+    int field_338;                // +0x338 cControls
+    int field_33c;                // +0x33C cbmxctrl
+    int* field_340;               // +0x340 pamxctrl
+    int field_344;                // +0x344 MIXERCONTROL.cbStruct (0x94 bytes)
+    int field_348;                // +0x348 dwControlID
+    char pad_34c[0x3a8 - 0x34c];
     int field_3a8;                // +0x3A8 span start
     int field_3ac;                // +0x3AC span end
     char pad_3b0[0x3d8 - 0x3b0];
-    int field_3d8;                // +0x3D8 callback output buffer base
-    char pad_3dc[0x3f0 - 0x3dc];
+    int field_3d8;                // +0x3D8 MIXERCONTROLDETAILS.cbStruct (0x18 bytes)
+    int field_3dc;                // +0x3DC dwControlID
+    int field_3e0;                // +0x3E0 cChannels
+    int field_3e4;                // +0x3E4 cMultipleItems
+    int field_3e8;                // +0x3E8 cbDetails
+    int* field_3ec;               // +0x3EC paDetails
     int field_3f0;                // +0x3F0 scaled result
     int field_3f4;                // +0x3F4
     S498DC0* Init_498700(char mode, int a2, int a3, int a4, int a5);
@@ -7453,6 +8804,23 @@ void __cdecl sub_499C40(void** a1, char* a2)
 #pragma function(memcpy)
 #pragma function(strlen)
 
+// 0x4A2120 — destroy the object a slot pointer holds: call its vtable slot 0
+// with the delete flag, then clear the slot. Used on every +0x800-series
+// child pointer in the view/screen objects.
+class T4A2120Obj {
+public:
+    virtual void Vt_00(int a1);
+};
+MATCH_FUNC(0x4A2120)
+void __stdcall Destroy_4A2120_4A2120(void** slot)
+{
+    if (*slot != 0)
+    {
+        ((T4A2120Obj*)*slot)->Vt_00(1);
+        *slot = 0;
+    }
+}
+
 // 0x49F960 — remove a registered entry: locate its node through 0x49FA50,
 // decrement the +0x18 count, unlink the +0x04/+0x08 neighbours, dispatch the
 // node object's slot 0, free the node and report success.
@@ -7473,7 +8841,25 @@ public:
     int count_18;                 // +0x18 entry count
     T49F960Node* M_49FA50(int a1);
     int M_49F960(int a1);
+    void M_49F730(int a1);
 };
+
+// 0x49F730 — clear every matching registration-id word in the panel-system
+// object: +0x10 first, then +0x04/+0x08/+0x0C/+0x1C.
+MATCH_FUNC(0x49F730)
+void C_cluster_49F630::M_49F730(int a1)
+{
+    if (*(int*)((char*)this + 0x10) == a1)
+        *(int*)((char*)this + 0x10) = 0;
+    if (*(int*)((char*)this + 0x04) == a1)
+        *(int*)((char*)this + 0x04) = 0;
+    if (*(int*)((char*)this + 0x08) == a1)
+        *(int*)((char*)this + 0x08) = 0;
+    if (*(int*)((char*)this + 0x0c) == a1)
+        *(int*)((char*)this + 0x0c) = 0;
+    if (*(int*)((char*)this + 0x1c) == a1)
+        *(int*)((char*)this + 0x1c) = 0;
+}
 
 MATCH_FUNC(0x49F960)
 int C_cluster_49F630::M_49F960(int a1)
@@ -7894,11 +9280,9 @@ public:
 // object's current +0x08 palette, run 460180(rect), 45EF10(release), 45F5C0
 // (set palette) and vtable slot +0x20 with 2. Finally return the +0x46C result:
 // when set and +0x78 is set the 49FE90 manager call, otherwise 49FE60; zero
-// leaves 0. WIP: the original keeps the +0x20 draw pointer in EBX for the
-// whole block (push ebx/mov ebx,[esi+0x20]/mov ecx,ebx); this translation
-// reloads it through the self pointer instead, so ours is 208 vs 206 bytes
-// although every call and branch is present.
-WIP_FUNC(0x4A5C10)
+// leaves 0. The +0x20 draw pointer is re-read through self at every use (a
+// cached local makes VC6 pin it in EBX).
+MATCH_FUNC(0x4A5C10)
 void* T4A5C10::Other_4A5C10(int a2)
 {
     char* self = (char*)this;
@@ -7913,17 +9297,16 @@ void* T4A5C10::Other_4A5C10(int a2)
                 ((T48A8C0Call*)(size_t)v3)->M_48A8C0(
                     (char*)(self + 0x214), *(int*)(self + 0x318), 0);
         }
-        T460180Call* v4 = *(T460180Call**)(self + 0x20);
-        if (v4 != 0 && *(int*)v4 != 0)
+        if (*(int**)(self + 0x20) != 0 && **(int**)(self + 0x20) != 0)
         {
             void* v5 = *(void**)(self + 0x210);
             if (v5 == 0)
                 v5 = *(void**)((char*)g_6645c4 + 0x34);
-            if (v5 != 0 && *(void**)(*(int*)v4 + 8) != v5)
+            if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
             {
-                v4->M_460180(0, 0);
-                ((T45EF10Call*)*(int*)v4)->M_45EF10(0);
-                ((C_cluster_45F5C0*)*(int*)v4)->M_45F5C0(v5);
+                (*(T460180Call**)(self + 0x20))->M_460180(0, 0);
+                ((T45EF10Call*)**(int**)(self + 0x20))->M_45EF10(0);
+                ((C_cluster_45F5C0*)**(int**)(self + 0x20))->M_45F5C0(v5);
                 ((T4A5C10*)this)->Vt_08(2);
             }
         }
@@ -8651,6 +10034,62 @@ void S498DC0::M_498AD0()
     }
 }
 
+// 0x498BF0 — find a mixer whose line (+0x104 mode 1: MIDI synth 0x1005,
+// else wave out 0x1004) has a volume control; leave it open at +0x280 with
+// the control details window at +0x3D8 and set +0x27C. Returns 1 on success.
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetNumDevs();
+extern "C" __declspec(dllimport) int __stdcall mixerOpen(int* a1, unsigned int a2, int a3, int a4, int a5);
+extern "C" __declspec(dllimport) int __stdcall mixerGetLineInfoA(int a1, int* a2, int a3);
+extern "C" __declspec(dllimport) int __stdcall mixerGetLineControlsA(int a1, int* a2, int a3);
+extern "C" __declspec(dllimport) int __stdcall mixerGetControlDetailsA(int a1, int* a2, int a3);
+extern "C" __declspec(dllimport) int __stdcall mixerClose(int a1);
+#pragma intrinsic(memset)
+MATCH_FUNC(0x498BF0)
+int S498DC0::M_498BF0()
+{
+    unsigned int n = mixerGetNumDevs();
+    if (n <= 0)
+        return 0;
+    for (unsigned int i = 0; i < n; i++) {
+        if (mixerOpen(&field_280, i, 0, 0, 0) != 0)
+            continue;
+        memset(&field_284, 0, 0xa8);
+        field_284 = 0xa8;
+        if (field_104 == 1)
+            field_29c = 0x1005;
+        else
+            field_29c = 0x1004;
+        if (mixerGetLineInfoA(field_280, &field_284, 3) == 0) {
+            memset(&field_32c, 0, 0x18);
+            memset(&field_344, 0, 0x94);
+            field_32c = 0x18;
+            field_330 = field_290;
+            field_334 = 0x50030001;
+            field_338 = 1;
+            field_33c = 0x94;
+            field_340 = &field_344;
+            if (mixerGetLineControlsA(field_280, &field_32c, 2) == 0) {
+                memset(&field_3d8, 0, 0x18);
+                int* details = &field_3f0;
+                *details = 0;
+                field_3d8 = 0x18;
+                field_3dc = field_348;
+                field_3e0 = 1;
+                field_3e8 = 4;
+                field_3ec = details;
+                if (mixerGetControlDetailsA(field_280, &field_3d8, 0) == 0) {
+                    field_27c = 1;
+                    return 1;
+                }
+            }
+        }
+        mixerClose(field_280);
+        field_280 = 0;
+    }
+    return 0;
+}
+#pragma function(memset)
+
 // 0x498E00 — state-byte dispatcher on the 0x4988E0/0x498AD0 object. Clamp a1
 // to [-10000, 0]; publish it at +0x254 when a2 is nonzero; return when +0x114
 // is clear. Then load g_6645C4's +0x90 C_cluster_520CE0 and switch on the
@@ -8704,4 +10143,580 @@ void S498DC0::M_498E00(int a1, int a2)
     }
     }
     return;
+}
+
+// 0x496480 — path search from (sx,sy) to (gx,gy) for a unit of the given
+// radius: seed the open list, expand around start/goal obstacles, then pop
+// nodes until one reaches the goal (or the target object within range),
+// growing the search bounds (+0xB0..+0xBC) at most twice, and build the path.
+// Owner class unknown (callers: 0x48D9B4); guest-only body.
+// WIP: control flow and every call/argument match; remaining diff is register
+// allocation (original keeps `radius` in ebp across the outer loop, ours keeps
+// p12 there), which in turn shifts the stack-slot layout, plus the x87
+// operand order of the two squared-distance compares in the finish block.
+#ifndef MATCHED_NATIVE
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+
+extern float g_621e08;
+extern float g_621dd0;
+extern float g_61d998;
+
+struct Pt2_496480 { float x; float y; };
+struct Pt3_496480 { float x; float y; float z; };
+
+class Path_496480 {
+public:
+    char pad0[0xc];
+    int count;          // +0x0c
+    int pad10;          // +0x10
+    Pt3_496480* pts;    // +0x14
+    char pad18[0x34 - 0x18];
+    void Append_4A6FF0(Pt3_496480* p);
+    void Truncate_4A7060(int n);
+};
+
+class Obs_496480 {
+public:
+    int count;          // +0x00
+    Pt2_496480* pts;    // +0x04
+    bool Contains_4934B0(float x, float y);
+    void Reset_493780();
+    int Find_4937A0(int v);
+    void Insert_493710(Pt2_496480* p, int at, int v);
+};
+
+class Node_496480 {
+public:
+    float x;            // +0x00
+    float y;            // +0x04
+    Node_496480* next;  // +0x08
+    char pad0c[0x14 - 0x0c];
+    float f14;          // +0x14
+    float f18;          // +0x18
+    int f1c;            // +0x1c
+    int f20;            // +0x20
+};
+
+class Obj_496480 {
+public:
+    float Dist_52B510(float x, float y, int z);
+};
+
+class ObjTab_496480 {
+public:
+    Obj_496480* Get_5EA420(int id);
+};
+
+
+class Hit_496480 {
+public:
+    char pad0[8];
+    Obj_496480* obj;    // +0x08
+    char pad0c[0x18 - 0x0c];
+    int id;             // +0x18
+};
+
+class Map_496480 {
+public:
+    char pad0[8];
+    int w;              // +0x08
+    int h;              // +0x0c
+    void Set_49C2F0(unsigned char on, float v);
+    void Reset_49BCC0();
+    void Set_49C270(char a, int b, int c);
+    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n, Hit_496480** hits, int max, int p10, int p11, int p12);
+    void Line_49BF00(float x0, float y0, float x1, float y1, int p7);
+    bool Clear_49C310(float x0, float y0, float x1, float y1, int flags, int p10, int p11, int p12);
+};
+
+class Path_496480_Sys {  // owner unknown (pathing object: map at +0, obstacles at +0xc)
+public:
+    Map_496480* map;        // +0x00
+    int nObs;               // +0x04
+    int pad08;
+    Obs_496480** obs;       // +0x0c
+    int maxIter;            // +0x10
+    char pad14[0x20 - 0x14];
+    Node_496480* head;      // +0x20
+    char pad24[0x88 - 0x24];
+    char f88;               // +0x88
+    char pad89[3];
+    int f8c;                // +0x8c
+    int pad90;
+    int f94;                // +0x94
+    char pad98[0xa4 - 0x98];
+    int nHits;              // +0xa4
+    int maxHits;            // +0xa8
+    Hit_496480** hits;      // +0xac
+    int b0;                 // +0xb0
+    int b4;                 // +0xb4
+    int b8;                 // +0xb8
+    int bc;                 // +0xbc
+    Path_496480* c0;        // +0xc0
+    Path_496480* c4;        // +0xc4
+
+    int Radius_494DA0(float r);
+    bool Check_494DE0(float x, float y);
+    void Clear_494D00(int n);
+    bool Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, int p11, int p12);
+    void Prep_494750(int a);
+    void Step_494970(int a);
+    void Prep_494E40(int p7, float r, int p10, int p11, int p12);
+    Node_496480* Add_495AD0(int a, int b, Node_496480* parent, Pt2_496480* p, Pt2_496480* g, int obs, int vert, int c, int d);
+    int Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, int p11, int p12, char* ok);
+    void Reset_497D40();
+    void Reset_497D60();
+    void Remove_495F80(int a, Node_496480* n);
+    bool Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* pt, int* obs, int* vert);
+    bool Expand_495260(int a, int p7, float r, int p10, int p11, int p12);
+    void Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, int p11, int p12);
+
+    bool Near_(Node_496480* n, Pt2_496480* g, float r)
+    {
+        float dx = n->x - g->x;
+        float dy = n->y - g->y;
+        return dx * dx + dy * dy <= r * r + g_621dd0;
+    }
+    int FindObs(Pt2_496480* p)
+    {
+        for (int i = 0; i < nObs; i++)
+            if (obs[i]->Contains_4934B0(p->x, p->y))
+                return i;
+        return -1;
+    }
+    int Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
+                    Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode);
+};
+
+// 0x497D40 — clear the four path slots' +0x0C count word (stride 0x34).
+MATCH_FUNC(0x497D40)
+void Path_496480_Sys::Reset_497D40()
+{
+    int off;
+    for (off = 0; off < 0xd0; off += 0x34)
+        *(int*)((char*)c0 + off + 0xc) = 0;
+}
+
+// 0x497D60 — the same clear over the c4 path slots.
+MATCH_FUNC(0x497D60)
+void Path_496480_Sys::Reset_497D60()
+{
+    int off;
+    for (off = 0; off < 0xd0; off += 0x34)
+        *(int*)((char*)c4 + off + 0xc) = 0;
+}
+
+inline float D2P_496480(Pt3_496480* p, Pt2_496480* g)
+{
+    float dx = p->x - g->x;
+    float dy = p->z - g->y;
+    return dx * dx + dy * dy;
+}
+inline float D2N_496480(Node_496480* p, Pt2_496480* g)
+{
+    float dx = p->x - g->x;
+    float dy = p->y - g->y;
+    return dx * dx + dy * dy;
+}
+WIP_FUNC(0x496480)
+int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
+                                 Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
+{
+    if (!keepBounds) {
+        b0 = -1;
+        b4 = -1;
+        b8 = -1;
+        bc = -1;
+    }
+    if (!path)
+        return 4;
+    Radius_494DA0(radius);
+    if (!Check_494DE0(sx, sy))
+        return 4;
+    if (!Check_494DE0(gx, gy))
+        return 4;
+
+    Pt2_496480 start;
+    Pt2_496480 goal;
+    start.x = sx;
+    start.y = sy;
+    goal.x = gx;
+    goal.y = gy;
+
+    Obj_496480* target;
+    float distSq;
+    if (targetId >= 0)
+        target = (*(ObjTab_496480**)((char*)g_6645C4 + 0x41c))->Get_5EA420(targetId);
+    else
+        target = 0;
+    if (target) {
+        float d = target->Dist_52B510(start.x, start.y, 0);
+        distSq = d * d;
+    } else {
+        float dx = start.x - goal.x;
+        float dy = start.y - goal.y;
+        distSq = dx * dx + dy * dy;
+    }
+    float r = radius + range;
+    if (distSq <= r * r)
+        return 0;
+
+    Clear_494D00(0x100);
+    if (radius > g_61c584)
+        map->Set_49C2F0(1, g_621e08 * radius);
+    else
+        map->Set_49C2F0(0, 0.0f);
+    map->Reset_49BCC0();
+    map->Set_49C270(f88, f94, f8c);
+
+    if (mode == 0 || mode == 1) {
+        if (Direct_496100(&start, &goal, p7, targetId, radius, path, p10, p11, p12)) {
+            map->Reset_49BCC0();
+            map->Set_49C2F0(0, 0.0f);
+            return 1;
+        }
+        if (mode == 1)
+            return 3;
+    }
+
+    int expansions = 0;
+    int iter = 0;
+    if (!keepBounds || b0 == -1) {
+        if (start.x < goal.x) {
+            b0 = (int)start.x;
+            b8 = (int)goal.x;
+        } else {
+            b0 = (int)goal.x;
+            b8 = (int)start.x;
+        }
+        if (start.y < goal.y) {
+            b4 = (int)start.y;
+            bc = (int)goal.y;
+        } else {
+            b4 = (int)goal.y;
+            bc = (int)start.y;
+        }
+        b0 -= 2;
+        b8 += 2;
+        b4 -= 2;
+        bc += 2;
+        if (b0 < 0)
+            b0 = 0;
+        if (b8 >= map->w)
+            b8 = map->w - 1;
+        if (b4 < 0)
+            b4 = 0;
+        if (bc >= map->h)
+            bc = map->h - 1;
+        keepBounds = 0;
+    }
+
+    if (!target) {
+        map->Scan_49CF60(goal.x, goal.y, 0.0f, 0.0f, 0x20, &nHits, hits, maxHits, p10, p11, p12);
+        int n = nHits;
+        for (int i = 0; i < n; i++) {
+            if (hits[i]->obj) {
+                target = hits[i]->obj;
+                break;
+            }
+        }
+    }
+
+    Prep_494750(0);
+    float bdx = start.x - goal.x;
+    float bdy = start.y - goal.y;
+    Node_496480* best = 0;
+    char found = 0;
+    int goalIdx = -1;
+    char flag19 = 0;
+    char flag1a = 0;
+    float bestDist = (float)sqrt(bdx * bdx + bdy * bdy);
+
+    Node_496480* node;
+
+    while (1) { if (iter >= maxIter) break; if (expansions > 1) break;
+
+
+        Step_494970(0);
+        if (!keepBounds && expansions == 0)
+            Prep_494E40(p7, radius, p10, p11, p12);
+        Node_496480* startNode = Add_495AD0(0, 1, 0, &start, &goal, -1, -1, -1, 0);
+        if (!startNode) {
+            map->Reset_49BCC0();
+            map->Set_49C2F0(0, 0.0f);
+            return 4;
+        }
+        int startObs = FindObs(&start);
+        int goalObs = FindObs(&goal);
+        int i;
+        flag19 = 0;
+        char ok = 1;
+        if (startObs >= 0) {
+            if (startObs == goalObs) {
+                int unused;
+                path->count = 0;
+                int res = Trace_497620(obs[startObs], &start, &goal, target, radius, range, p7, 0x40, 0, p10,
+                                       path, 0, 1, &unused, p11, p12, &ok);
+                if (res == 0) {
+                    map->Reset_49BCC0();
+                    map->Set_49C2F0(0, 0.0f);
+                    if (!target || targetId > 0)
+                        return 1;
+                    return 2;
+                }
+                if (res == 3 || !ok) {
+                    map->Reset_49BCC0();
+                    map->Set_49C2F0(0, 0.0f);
+                    return 3;
+                }
+                if (res == 1)
+                    flag19 = 1;
+            }
+            int cnt = 0;
+            char ok2;
+            Reset_497D40();
+            Trace_497620(obs[startObs], &start, 0, 0, radius, range, p7, 0x40, 1, p10, c0, 0, 4, &cnt, p11, p12, &ok2);
+            if (cnt < 1) {
+                map->Reset_49BCC0();
+                map->Set_49C2F0(0, 0.0f);
+                return 3;
+            }
+            Remove_495F80(0, startNode);
+            for (int k = 0; k < cnt; k++) {
+                int n = c0[k].count;
+                if (n >= 2) {
+                    Node_496480* nd = startNode;
+                    Pt2_496480 tmp;
+                    int j;
+                    for (j = 1; j < n - 1; j++) {
+                        tmp.x = c0[k].pts[j].x;
+                        tmp.y = c0[k].pts[j].z;
+                        nd = Add_495AD0(0, 0, nd, &tmp, &goal, startObs, -1, -1, 0);
+                        if (!nd)
+                            break;
+                    }
+                    if (nd) {
+                        tmp.x = c0[k].pts[j].x;
+                        tmp.y = c0[k].pts[j].z;
+                        Add_495AD0(0, 1, nd, &tmp, &goal, startObs, -1, -1, 0);
+                    }
+                }
+            }
+        }
+
+        flag1a = 0;
+        if (goalObs >= 0) {
+            Reset_497D60();
+            obs[goalObs]->Reset_493780();
+            int arr[4];
+            float dist[4];
+            int order[4];
+            int cnt2 = 0;
+            char ok3;
+            if (Trace_497620(obs[goalObs], &goal, 0, 0, radius, range, p7, 0x40, 0, p10, c4, arr, 4, &cnt2, p11, p12, &ok3) == 5)
+                flag1a = 1;
+            for (i = 0; i < cnt2; i++)
+                order[i] = i;
+            for (i = 0; i < cnt2; i++) {
+                int v = arr[i];
+                if (v == 0)
+                    v = obs[goalObs]->count;
+                v--;
+                float ex = c4[i].pts[c4[i].count - 1].x - obs[goalObs]->pts[v].x;
+                float ey = c4[i].pts[c4[i].count - 1].z - obs[goalObs]->pts[v].y;
+                dist[i] = ex * ex + ey * ey;
+            }
+            for (i = 0; i < cnt2; i++) {
+                for (int j = i + 1; j < cnt2; j++) {
+                    if (arr[i] > arr[j] || (arr[i] == arr[j] && dist[i] > dist[j])) {
+                        int t = arr[i];
+                        arr[i] = arr[j];
+                        arr[j] = t;
+                        float f = dist[i];
+                        dist[i] = dist[j];
+                        dist[j] = f;
+                        int o = order[i];
+                        order[i] = order[j];
+                        order[j] = o;
+                    }
+                }
+            }
+            int off = 0;
+            for (i = 0; i < cnt2; i++) {
+                int o = order[i];
+                Pt2_496480 gp;
+                gp.x = c4[o].pts[c4[o].count - 1].x;
+                gp.y = c4[o].pts[c4[o].count - 1].z;
+                obs[goalObs]->Insert_493710(&gp, off + arr[i], o);
+                if (arr[i] != 0)
+                    off++;
+            }
+        }
+
+        while (1) { if (iter >= maxIter) break;
+
+
+            iter++;
+            node = head;
+            if (!node)
+                goto done;
+            Node_496480* n;
+            for (n = node; n; n = n->next) {
+                if (n->x < radius || map->w - radius < n->x || n->y < radius || map->h - radius < n->y) {
+                    Remove_495F80(0, node);
+                    break;
+                }
+            }
+            if (n)
+                continue;
+            if (b0 + radius > node->x || (b8 + 1) - radius < node->x || b4 + radius > node->y || (bc + 1) - radius < node->y) {
+                if (!Expand_495260(2, p7, radius, p10, p11, p12))
+                    goto done;
+                expansions++;
+                break;
+            }
+            Remove_495F80(0, node);
+            if (target) {
+                if (target->Dist_52B510(node->x, node->y, 0) - radius <= g_621dd0 + range) {
+                    if (target && targetId >= 0)
+                        found = 1;
+                    goto finish;
+                }
+            } else {
+                float ex = node->x - goal.x;
+                float ey = node->y - goal.y;
+                if (ex * ex + ey * ey <= (radius + range) * (radius + range) + g_621dd0) {
+                    found = 1;
+                    goto finish;
+                }
+            }
+            if (node->f14 < bestDist) {
+                best = node;
+                bestDist = node->f14;
+            }
+            int hitObs = -1;
+            Pt2_496480 pt;
+            int hitVert;
+            char hasSub = node->f20 >= 0;
+            if (!Walk_496040(!hasSub, node, &goal, &pt, &hitObs, &hitVert)) {
+                map->Line_49BF00(node->x, node->y, goal.x, goal.y, p7);
+                if (!map->Clear_49C310(node->x, node->y, goal.x, goal.y, 0x40, p10, p11, p12)) {
+                    node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
+                    found = 1;
+                    goto finish;
+                }
+                if (goalObs >= 0 && goalObs == node->f1c && hasSub && obs[goalObs]->Find_4937A0(node->f20) >= 0) {
+                    goalIdx = obs[goalObs]->Find_4937A0(node->f20);
+                    if (goalIdx < 0)
+                        node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
+                    found = 1;
+                    goto finish;
+                }
+            }
+            if (hitObs < 0)
+                continue;
+            if (hitObs == node->f1c && node->f20 >= 0)
+                continue;
+            {
+                Node_496480* nd = Add_495AD0(0, 0, node, &pt, &goal, hitObs, -1, -1, 0);
+                if (nd->f14 < bestDist) {
+                    best = nd;
+                    bestDist = nd->f14;
+                }
+                int cnt = obs[hitObs]->count;
+                int half = cnt / 2;
+                int a = hitVert - 1;
+                if (a < 0)
+                    a = cnt - 1;
+                int b = hitVert;
+                Node_496480* na = nd;
+                Node_496480* nb = nd;
+                for (int k = half; k > 0; k--) {
+                    if (na)
+                        na = Add_495AD0(0, 1, na, &obs[hitObs]->pts[a], &goal, hitObs, a, -1, 0);
+                    if (nb)
+                        nb = Add_495AD0(0, 1, nb, &obs[hitObs]->pts[b], &goal, hitObs, b, -1, 0);
+                    if (--a < 0)
+                        a = cnt - 1;
+                    if (++b >= cnt)
+                        b = 0;
+                }
+                if (cnt % 2 == 1) {
+                    if (na && (!nb || na->f18 < nb->f18))
+                        Add_495AD0(0, 1, na, &obs[hitObs]->pts[a], &goal, hitObs, a, -1, 0);
+                    else if (nb)
+                        Add_495AD0(0, 1, nb, &obs[hitObs]->pts[b], &goal, hitObs, b, -1, 0);
+                }
+            }
+        }
+    }
+done:
+    node = best;
+finish:
+    int result = 3;
+    if (node || flag19) {
+        if (found || !flag19 || (node && D2P_496480(&path->pts[path->count - 1], &goal) > D2N_496480(node, &goal))) {
+            path->count = 0;
+            Build_497C80(path, node, p7, p10, p11, p12);
+            if (found) {
+                result = 1;
+                if (goalIdx < 0)
+                    goto cleanup;
+                Path_496480* gpath = &c4[goalIdx];
+                for (int i = gpath->count - 2; i >= 0; i--)
+                    path->Append_4A6FF0(&gpath->pts[i]);
+                if (!flag1a)
+                    goto cleanup;
+                int j = path->count - 1;
+                map->Line_49BF00(path->pts[j].x, path->pts[j].z, path->pts[j - 1].x, path->pts[j - 1].z, p7);
+                map->Scan_49CF60(path->pts[j].x, path->pts[j].z, path->pts[j - 1].x, path->pts[j - 1].z, 0x40,
+                                 &nHits, hits, maxHits, p10, p11, p12);
+                if (!(nHits > 1 || (nHits == 1 && hits[0]->id != targetId)))
+                    goto cleanup;
+                path->Truncate_4A7060(j);
+            }
+        }
+        result = 2;
+        {
+            Pt3_496480* last = &path->pts[path->count - 1];
+            float t = last->x - start.x;
+            *(int*)&t &= 0x7fffffff;
+            if (t < g_61d998) {
+                t = last->z - start.y;
+                *(int*)&t &= 0x7fffffff;
+                if (t < g_61d998) {
+                    path->count = 0;
+                    result = 3;
+                }
+            }
+            if (D2P_496480(last, &goal) >= (sx - gx) * (sx - gx) + (sy - gy) * (sy - gy)) {
+                path->count = 0;
+                result = 3;
+            }
+        }
+    }
+cleanup:
+    map->Reset_49BCC0();
+    map->Set_49C2F0(0, 0.0f);
+    return result;
+}
+#endif // MATCHED_NATIVE
+
+// 0x4C2A00 — scale helper: float(250 - a1*15) over three __stdcall args.
+MATCH_FUNC(0x4C2A00)
+float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
+{
+    int v = a1 * 3;
+    v *= 5;
+    int r = 0xfa - v;
+    return (float)r;
+}
+
+// 0x4CB3A0 — scale helper: float(250 - a1*a4) over four __stdcall args.
+MATCH_FUNC(0x4CB3A0)
+float __stdcall Scale4_4CB3A0(int a1, int a2, int a3, int a4)
+{
+    int r = 0xfa - a1 * a4;
+    return (float)r;
 }

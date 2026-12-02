@@ -118,7 +118,14 @@ extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 class C_TRIBE_Screen_Options {
 public:
     void M_4A0630(int a1, int a2, int a3, int a4);
+    int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
 };
+
+MATCH_FUNC(0x4B4520)
+void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)
+{
+    ((C_TRIBE_Screen_Options*)this)->MouseDown_4A16C0(a1, a2, a3, a4, a5);
+}
 
 // 0x4B3580 — geometry for the static-text edit: forward the four origin/size
 // words to the matched 4A0630, then if the +0xF8 window exists move it into

@@ -1,13 +1,110 @@
-// C_cluster_40F0C0 — cluster anchored at 0x40F0C0 (app region).
-// This TU carries the single byte-verified field comparison.
+// C_cluster_40F0C0 — cluster anchored at 0x40F0C0 (app region): a small
+// script parser (tokenizer Next_40F1F0, expression parser Expr_40F690).
 #pragma once
 
 #include "Function.hpp"
 
+// MSVC 6 CRT FILE (_iobuf); only _flag (+0xc) is read.
+struct C_cluster_40F0C0_File {
+    char* ptr;
+    int cnt;
+    char* base;
+    int flag;                     // +0xc (_IOERR = 0x20)
+};
+
+// Symbol entry returned by the name tables (0x52C8C0 / 0x40F130).
+struct C_cluster_40F0C0_Sym {
+    short pad_0;
+    short id;                     // +2
+};
+
+// Name table at this+0x34; Find_52C8C0 is a thiscall on it.
+class C_cluster_40F0C0_SymTab {
+public:
+    C_cluster_40F0C0_Sym* Find_52C8C0(const char* name, int kind);
+};
+
+// 24-byte operator descriptor (array at this+0x10); arg count at +0xc.
+class C_cluster_40F0C0_Op {
+public:
+    char pad_00[0xc];
+    unsigned char argc;           // +0xc
+    char pad_0d[0x18 - 0xd];
+
+    int Argc_4107E0();
+};
+
+// 24-byte parse node (array at this+0x54, index this+0x40).
+struct C_cluster_40F0C0_Node {
+    int kind;                     // +0
+    short id;                     // +4
+    int arg[4];                   // +8
+};
+
+// 12-byte descriptor (array at this+0x18).
+class C_cluster_40F0C0_Op2 {
+public:
+    char pad_00[0xc];
+
+    int Argc_409F40();
+};
+
+// Rule header at this+0x44 (0x10 bytes).
+class C_cluster_40F0C0_Rule {
+public:
+    int field_0;
+    int field_4;                  // +4
+    int pad_8;
+    unsigned char lhs_end;        // +0xc
+    unsigned char rhs_end;        // +0xd
+    short pad_e;
+
+    void Reset_411940();
+};
+
 class C_cluster_40F0C0 {
 public:
-    char pad_00[0xEA4];
+    char pad_00[0x10];
+    C_cluster_40F0C0_Op* ops;     // +0x10
+    int pad_14;
+    C_cluster_40F0C0_Op2* ops2;   // +0x18
+    char pad_1c[0x34 - 0x1c];
+    C_cluster_40F0C0_SymTab syms; // +0x34
+    char pad_35[0x40 - 0x35];
+    int depth;                    // +0x40
+    C_cluster_40F0C0_Rule rule;   // +0x44
+    C_cluster_40F0C0_Node nodes[16]; // +0x54
+    int field_1D4;                // +0x1d4
+    int field_1D8;                // +0x1d8
+    int field_1DC;                // +0x1dc
+    int field_1E0;                // +0x1e0 strings allowed
+    int state;                    // +0x1e4 token kind (1 word, 2 '(', 3 ')', 4 string)
+    char token[0x100];            // +0x1e8
+    char* tokp;                   // +0x2e8
+    C_cluster_40F0C0_File* file;  // +0x2ec
+    char line[0x100];             // +0x2f0
+    char* cur;                    // +0x3f0
+    int pad_3f4;
+    int line_no;                  // +0x3f8
+    char pad_3fc[0xEA4 - 0x3fc];
     int field_EA4;                // +0xEA4
 
+    short Intern_40F0C0(const char* name);
+    C_cluster_40F0C0_Sym* Lookup_40F130(const char* name, int kind);
+    int Close_40F170();
+    int String_40DFE0(const char* s);
+    int AddRule_40E100(int a, int b, C_cluster_40F0C0_Rule* r);
+    int AddConst_40EC20(int a, const char* name, short value);
+    int Load_40EF50(const char* name);
+    int Next_40F1F0();
     bool Check_40F4B0();
+    int Push_40F4D0();
+    int Leaf_40F4F0();
+    int Expr_40F690(int open_done);
+    int Form_40F8D0();
+    int LoadRandom_40FF00();
+    int Rule_4101D0();
+    void Pop_410390();
+    void Push_410430();
+    void Error_410570(int code, const char* msg);
 };

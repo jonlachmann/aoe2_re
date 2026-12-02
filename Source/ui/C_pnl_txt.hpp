@@ -4,6 +4,10 @@
 
 #include "Function.hpp"
 
+class TDrawAreaHooks;
+class TShapeTxt;
+class C_pnl_txt_parent;
+
 class C_pnl_txt {
 public:
     virtual void slot_000();
@@ -80,11 +84,19 @@ public:
     virtual void slot_071();
     virtual void slot_072();
 
-    char pad_04[0x20 - 0x04];
-    void* field_20;               // +0x20 draw surface (TDrawArea)
-    char pad_24[0x38 - 0x24];
+    char pad_04[0x0c - 0x04];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    char pad_1c[0x20 - 0x1c];
+    TDrawAreaHooks* field_20;     // +0x20 draw surface (TDrawArea)
+    int field_24[4];              // +0x24 panel rect
+    char pad_34[0x38 - 0x34];
     int field_38;                 // +0x38 result
-    char pad_3c[0x68 - 0x3c];
+    char pad_3c[0x40 - 0x3c];
+    C_pnl_txt_parent* field_40;   // +0x40 parent panel
+    char pad_44[0x68 - 0x44];
     int field_68;                 // +0x68
     int field_6c;                 // +0x6C
     int field_70;                 // +0x70
@@ -97,7 +109,23 @@ public:
     short field_102;              // +0x102 end index
     char pad_104[0x108 - 0x104];
     int field_108;                // +0x108
+    char pad_10c[0x15c - 0x10c];
+    TShapeTxt* field_15c;         // +0x15C background shape
+    short field_160;              // +0x160 shape tile width
+    short field_162;              // +0x162 shape tile height
+    int field_164;                // +0x164 background mode (1 = fill)
+    unsigned char field_168;      // +0x168 fill colour
+    char pad_169[0x170 - 0x169];
+    unsigned char field_170;      // +0x170 frame colour
+    char pad_171[0x188 - 0x171];
+    int field_188;                // +0x188 bevel type (0 none, 1..7)
+    unsigned char field_18c;      // +0x18C bevel colours 0x18C..0x191
+    unsigned char field_18d;
+    unsigned char field_18e;
+    unsigned char field_18f;
+    unsigned char field_190;
+    unsigned char field_191;
 
-    void M_4BC360();              // unresolved callee at 0x4BC360
-    void M_4BC560();              // unresolved callee at 0x4BC560
+    void M_4BC360();              // 0x4BC360 draw background
+    void M_4BC560();              // 0x4BC560 draw bevel/border
 };

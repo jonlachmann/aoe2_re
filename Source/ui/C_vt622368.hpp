@@ -18,6 +18,13 @@ class C_vt622368 {
 public:
     char pad_00[0x84];
     void* field_84;               // +0x84, subobject pointer
+    char pad_88[0x194 - 0x88];
+    short field_194[7];           // +0x194, seven -1 sentinels
+    int field_1a4;                // +0x1A4
+    int field_1a8[40];            // +0x1A8
+    int field_248;                // +0x248
+    int field_24c;                // +0x24C
+    char field_250[0x7f];         // +0x250
 
     void M_4AA5D0(int a, int b, int c);
     void M_4AAFC0(int a, int b, int c, int d, int e);

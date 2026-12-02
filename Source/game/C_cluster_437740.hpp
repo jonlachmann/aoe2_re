@@ -27,7 +27,7 @@ public:
     int field_10c;                // +0x10C
     unsigned char field_110;      // +0x110
     char pad_111[0x114 - 0x111];
-    int* records;                 // +0x114, stride 36 bytes
+    R437490Row* records;          // +0x114, stride 36 bytes
     int table_118[0x1f4];         // +0x118..+0x8E8 filled with -1
     int field_8e8;                // +0x8E8
     int field_8ec;                // +0x8EC
@@ -40,7 +40,7 @@ public:
     int field_988;                // +0x988
     int field_98c;                // +0x98C
 
-    void Hook_437210(int a1);     // unresolved callee at 0x437210
+    int Resize_437210(unsigned n);
     int MarkRecord_437740(unsigned index);
     void M_437490(int key);
     C_cluster_437740* Init_437100(int a1);

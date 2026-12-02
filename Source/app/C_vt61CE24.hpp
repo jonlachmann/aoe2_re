@@ -7,10 +7,59 @@
 #pragma once
 
 #include "Function.hpp"
+#include <math.h>
 
-// 3-int struct returned by value from the pair of vec getters.
-struct S407CB0Vec3 {
-    int x, y, z;
+// Engine float 3-vector. The arithmetic operators are out-of-line engine
+// helpers that build their result in a static temp (0x7715F0) and copy it out.
+class Vector3 {
+public:
+    float x, y, z;
+    Vector3 operator+(const Vector3& o) const;   // 0x5CFC00
+    Vector3 operator-(const Vector3& o) const;   // 0x5CFC50
+    friend Vector3 operator*(float s, const Vector3& v);  // 0x5CFB60 (cdecl)
+    float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
+    void Normalize() { float m = Magnitude(); x /= m; y /= m; z /= m; }
+};
+
+// 3x4 float matrix (rotation about an axis).
+class Matrix3 {
+public:
+    float m[12];
+    void Rotation_4875B0(float angle, Vector3* axis);  // 0x4875B0
+    Vector3 operator*(const Vector3& v) const;        // 0x487670
+};
+
+// The pair of vec getters return the position/direction vectors by value.
+typedef Vector3 S407CB0Vec3;
+
+// Map tile (28 bytes) and the owner chain [this+0x0C]->+0x8C->+0x34 to the map
+// row table used by 0x492040.
+struct TTile492040 {
+    char pad_00[5];
+    unsigned char f5;             // +0x05
+    char pad_06[28 - 6];
+};
+struct TMap492040 {
+    char pad_00[0x8e8c];
+    TTile492040** rows;           // +0x8E8C
+};
+struct TWorld492040 {
+    char pad_00[0x34];
+    TMap492040* map;              // +0x34
+};
+struct TOwner492040 {
+    char pad_00[0x8c];
+    TWorld492040* world;          // +0x8C
+};
+// Movement record at [this+0x110]: position + per-time velocity.
+struct TPath492040 {
+    Vector3 pos;                  // +0x00
+    Vector3 vel;                  // +0x0C
+};
+// Subobject at [this+0x10] read by 0x48F6A0.
+struct T48F6A0Sub {
+    char pad_00[0x60];
+    short f60;                    // +0x60
 };
 
 // Subobject at [this+0x08] used by the 0x408660/0x408670 forwarders.
@@ -310,7 +359,7 @@ public:
     virtual void slot_148();
     virtual void slot_149();
     virtual void slot_150();
-    virtual void slot_151();
+    virtual void Vat_25C(Vector3* dir, Vector3* up);  // slot +0x25C
     virtual void slot_152();
     virtual void slot_153();
     virtual void slot_154();
@@ -329,7 +378,7 @@ public:
     virtual void slot_167();
     virtual void slot_168();
     virtual void slot_169();
-    virtual void slot_170();
+    virtual float Vat_2A8(int terrain);  // slot +0x2A8
     virtual void slot_171();
     virtual void slot_172();
     virtual void slot_173();
@@ -374,8 +423,10 @@ public:
     T52AF30Sub* field_20;         // +0x20, subobject dispatched by 0x52AF30
     void* field_24;               // +0x24, generic subobject pointer
     int field_28;                 // +0x28
-    char pad_2c[0x38 - 0x2c];
-    float field_38;               // +0x38
+    char pad_2c[0x35 - 0x2c];
+    unsigned char byte_35;        // +0x35
+    char pad_36[0x38 - 0x36];
+    float field_38;              // +0x38
     float field_3C;               // +0x3C
     float field_40;               // +0x40
     int field_44;                 // +0x44
@@ -395,7 +446,7 @@ public:
     char pad_E0[0xE4 - 0xE0];
     S407CB0Vec3 vec_E4;           // +0xE4
     S407CB0Vec3 vec_F0;           // +0xF0
-    char pad_FC[0x108 - 0xFC];
+    Vector3 vec_FC;               // +0xFC
     void* field_108;              // +0x108, generic subobject pointer
     char pad_10C[0x110 - 0x10C];
     void* field_110;              // +0x110, generic subobject pointer
@@ -452,9 +503,13 @@ public:
     int Get_48E340(int index);
     float M_48F470();
     float M_48F520();
+    void Rotate_48F6A0(float angle);
     void M_48F950(int v);
     int Get_48F970();
     double Get_4919A0(int unused);
+    int Classify_491B50(Vector3* a, Vector3* b, Vector3* c);
+    Vector3 Project_492040(Vector3* dir, float t);
+    int IsMode_52C620(int mode);  // 0x52C620, not yet reconstructed
     int UseCC_4921B0();
     int UseC8_4921D0();
     int M_4921F0();

@@ -8,20 +8,44 @@
 // Display-surface driver object (field_3C / field_0 of TDrawArea): a vtable
 // pointer at +0 and a type tag byte at +0x3C.
 struct DDVtbl {
-    char pad_00[0x44];
+    char pad_00[0x08];
+    int (__stdcall *fn_08)(void* self);                 // +0x08 Release
+    char pad_0C[0x14 - 0x0C];
+    int (__stdcall *fn_14)(void* self, void* dst, void* src, void* srcr, int flags, void* fx);  // +0x14 Blt
+    int (__stdcall *fn_18)(void* self, void* desc, void* out, void* outer);  // +0x18 CreateSurface (IDirectDraw)
+    char pad_1C[0x30 - 0x1C];
+    int (__stdcall *fn_30)(void* self, void* desc);     // +0x30 GetDisplayMode (IDirectDraw)
+    char pad_34[0x44 - 0x34];
     int (__stdcall *fn_44)(void* self, int* out);       // +0x44 GetDC
-    char pad_48[0x64 - 0x48];
+    char pad_48[0x58 - 0x48];
+    int (__stdcall *fn_58)(void* self, void* desc);     // +0x58 GetSurfaceDesc
+    char pad_5C[0x60 - 0x5C];
+    int (__stdcall *fn_60)(void* self);                 // +0x60 IsLost
     int (__stdcall *fn_64)(void* self, int arg1, void* desc, int flags, int event);  // +0x64 Lock
     int (__stdcall *fn_68)(void* self, int dc);         // +0x68 ReleaseDC
-    char pad_6C[0x74 - 0x6C];
+    int (__stdcall *fn_6C)(void* self);                 // +0x6C Restore
+    char pad_70[0x74 - 0x70];
     int (__stdcall *fn_74)(void* self, int entry, void* entries);  // +0x74 SetColorKey
     char pad_78[0x80 - 0x78];
     int (__stdcall *fn_80)(void* self, void* bits);     // +0x80 Unlock
 };
 struct DDObj {
     DDVtbl* lpVtbl;           // +0x00
-    char pad_04[0x3C - 0x04];
+    char pad_04[0x18 - 0x04];
+    DDObj* field_18;          // +0x18 IDirectDraw (on the draw-system object)
+    DDObj* field_1C;          // +0x1C primary surface (on the draw-system object)
+    char pad_20[0x28 - 0x20];
+    unsigned char field_28;   // +0x28 flags (bit 0: system-memory surfaces)
+    char pad_29[0x2C - 0x29];
+    int field_2C;             // +0x2C display width
+    int field_30;             // +0x30 display height
+    char pad_34[0x3C - 0x34];
     unsigned char type_3C;    // +0x3C
+
+    void Lost_45F0A0(int hr);
+    void Fail_45F0F0(int hr);
+    void Error_45F1A0(int hr);
+    void Error_45F3F0(int hr);
 };
 
 // Clip-span builder allocated by TDrawArea::SetClipBounds_460740 (0x68 bytes,
@@ -43,10 +67,11 @@ public:
 class TDrawArea {
 public:
     DDObj* field_0;           // 0x00  display surface object (type tag at [obj+0x3c])
-    char pad_04[0x08 - 0x04];
+    int field_4;              // 0x04  copy of the draw system's +0x04
     unsigned char* Bits;      // 0x08
     int* field_C;             // 0x0C  descriptor block ([blk+4] gets the pitch)
-    char pad_10[0x18 - 0x10];
+    int field_10;             // 0x10
+    int field_14;             // 0x14
     int Width;                // 0x18
     int Height;               // 0x1C
     int Pitch;                // 0x20
@@ -63,7 +88,8 @@ public:
     unsigned char* field_64;  // 0x64  desc lpSurface (the locked pixel pointer)
     char pad_68[0xA8 - 0x68];
     unsigned long field_A8;   // 0xA8  status flags (bit 0x800 tested)
-    char pad_AC[0xB4 - 0xAC];
+    void* field_AC;           // 0xAC  draw-system list node
+    char* Name;               // 0xB0  strdup'd name
     unsigned char* field_B4;  // 0xB4  row-pointer base mirrored from Bits
     char pad_B8[0xBC - 0xB8];
     int* field_BC;            // 0xBC  cached row-pointer array (Height entries)
@@ -76,18 +102,28 @@ public:
     int field_D8;             // 0xD8  last dy
     int field_DC;             // 0xDC  byte size of field_BC
     int field_E0;             // 0xE0  byte size of field_C4
-    char pad_E4[0xE8 - 0xE4];
+    int field_E4;             // 0xE4  ctor flag (forces system-memory surface)
     int field_E8;             // 0xE8  0/1 flag set from field_A8 bit 0x800
     int field_EC;             // 0xEC  display mode / palette id
-    char pad_F0[0xF8 - 0xF0];
+    int field_F0;             // 0xF0  1 = use the draw system's primary surface
+    int field_F4;             // 0xF4  set after a surface restore
     int field_F8;             // 0xF8  row-rotation enable
     unsigned char field_FC;   // 0xFC  palette-bpp or flag byte
+    int field_100;            // 0x100
+    unsigned char field_104;  // 0x104
+
+    TDrawArea* Init_45F8E0(char* name, int a2);
+    char Restore_45FC30();
+    void SetSize_45FED0(int w, int h, int extra);
+    void M_460180(int a1, int a2);
+    void M_460360(int a1, int a2);
 
     void BuildRowPtrs_460490();
     void SetMode_460EC0(int mode, unsigned char flag);
     void SetClipRect_460660(const int* rect);
     void SetClipBounds_460740(int left, int top, int right, int bottom);
     int Lock_45FD90(int unused, int flags);
+    void CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, struct TSpan** spans);
     int GetDC_45FE50(int unused);
     void Unlock_45FE10(int unused);
     void ReleaseDC_45FEA0(int unused);
@@ -146,8 +182,125 @@ void TDrawArea::SetMode_460EC0(int mode, unsigned char flag)
                 }
             }
         }
+        return;
+    }
+    field_FC = 0xff;
+    return;
+}
+
+// DirectDraw surface description / blit-effects blocks used by the surface
+// (re)builders below (DDSURFACEDESC 0x6C, DDBLTFX 0x64).
+struct DDSDesc {
+    int dwSize;               // +0x00
+    int dwFlags;              // +0x04
+    int dwHeight;             // +0x08
+    int dwWidth;              // +0x0C
+    char pad_10[0x54 - 0x10];
+    int dwRGBBitCount;        // +0x54 ddpfPixelFormat.dwRGBBitCount
+    char pad_58[0x68 - 0x58];
+    int dwCaps;               // +0x68 ddsCaps
+};
+struct DDBltFx {
+    int dwSize;               // +0x00
+    char pad_04[0x50 - 0x04];
+    int dwFillColor;          // +0x50
+    char pad_54[0x64 - 0x54];
+};
+
+
+// Constructor body: clears every field, keeps a2 at +0xE4, allocates the
+// 0x428-byte BITMAPINFO block at +0x0C and strdups the name into +0xB0.
+MATCH_FUNC(0x45F8E0)
+TDrawArea* TDrawArea::Init_45F8E0(char* name, int a2)
+{
+    field_0 = 0;
+    field_4 = 0;
+    field_3C = 0;
+    field_E8 = 0;
+    field_38 = 0;
+    field_C = 0;
+    field_10 = 0;
+    field_14 = 0;
+    Bits = 0;
+    Width = 0;
+    Height = 0;
+    Pitch = 0;
+    field_EC = 0;
+    field_FC = 0xff;
+    field_AC = 0;
+    field_F4 = 0;
+    field_F0 = 0;
+    field_E4 = a2;
+    ClipLeft = 0;
+    ClipTop = 0;
+    ClipRight = 0;
+    ClipBottom = 0;
+    field_B4 = 0;
+    field_BC = 0;
+    field_C0 = 0;
+    field_DC = 0;
+    field_F8 = 0;
+    field_C4 = 0;
+    field_D4 = 0;
+    field_D8 = 0;
+    field_E0 = 0;
+    field_100 = 0;
+    field_104 = 0;
+    memset(field_40, 0, 0x6c);
+    field_C = (int*)calloc(1, 0x428);
+    Orientation = 1;
+    field_CC = 0;
+    field_D0 = 0;
+    field_C8 = 0;
+    int len = strlen(name);
+    if (len > 0) {
+        Name = (char*)malloc(len + 1);
+        strcpy(Name, name);
     } else
-        field_FC = 0xff;
+        Name = 0;
+    return this;
+}
+
+// Restores a lost surface. Returns 0 when nothing is lost, 1 when the display
+// mode no longer matches, 2 after a restore/rebuild, 3 on failure.
+MATCH_FUNC(0x45FC30)
+char TDrawArea::Restore_45FC30()
+{
+    DDSDesc sd;
+    DDBltFx fx;
+    if (field_0 == 0 || field_0->type_3C != 2)
+        return 0;
+    if (field_3C == 0)
+        return 3;
+    int r = field_3C->lpVtbl->fn_60(field_3C);
+    if (r == 0)
+        return 0;
+    field_0->Lost_45F0A0(r);
+    memset(&sd, 0, 0x6c);
+    sd.dwSize = 0x6c;
+    if (field_0->field_18->lpVtbl->fn_30(field_0->field_18, &sd) == 0) {
+        if (sd.dwWidth != field_0->field_2C || sd.dwHeight != field_0->field_30
+            || sd.dwRGBBitCount != 8)
+            return 1;
+    }
+    r = field_3C->lpVtbl->fn_6C(field_3C);
+    if (r != 0) {
+        if (r == 0x8876024b || r == 0x8007000e) {
+            field_3C->lpVtbl->fn_08(field_3C);
+            field_3C = 0;
+            SetSize_45FED0(Width, Height, 0);
+            if (field_3C != 0)
+                return 2;
+            SetSize_45FED0(Width, Height, 0);
+        }
+        field_0->Fail_45F0F0(r);
+        return 3;
+    }
+    fx.dwSize = 0x64;
+    fx.dwFillColor = 0;
+    field_3C->lpVtbl->fn_14(field_3C, 0, 0, 0, 0x1000400, &fx);
+    field_F4 = 1;
+    return 2;
 }
 
 // Locks the draw area's pixels for drawing. A type-1 GDI driver or an already
@@ -232,6 +385,161 @@ int TDrawArea::GetDC_45FE50(int unused)
         return field_38;
     }
     return field_38;
+}
+
+// Resizes the draw area: rebuilds the offscreen DirectDraw surface (or adopts
+// the draw system's primary), refreshes pitch/row pointers and clip rect, then
+// rebuilds the clip-span object for the new size.
+MATCH_FUNC(0x45FED0)
+void TDrawArea::SetSize_45FED0(int w, int h, int extra)
+{
+    // Not a GDI (type-1) area, and the draw system has an IDirectDraw. The
+    // null test is repeated in the original.
+    if (!(field_0 != 0 && field_0->type_3C == 1) && field_0 != 0 && field_0->field_18 != 0) {
+        if (w == 0 || h == 0)
+            goto clip;
+        if (w == Width && h == Height && field_3C != 0)
+            goto clip;
+        if (w < 1)
+            w = 1;
+        if (h < 1)
+            h = 1;
+        int hh = h + 10;
+        if (extra == 0)
+            hh = h;
+        field_F8 = extra;
+        field_C[1] = w;
+        if (Orientation == 1)
+            field_C[2] = -hh;
+        else
+            field_C[2] = hh;
+        Width = w;
+        Height = h;
+        if (field_F0 == 0) {
+            if (field_3C != 0) {
+                field_3C->lpVtbl->fn_08(field_3C);
+                field_3C = 0;
+                memset(field_40, 0, 0x6c);
+                Pitch = 0;
+                field_E8 = 0;
+            }
+            DDSDesc sd;
+            memset(&sd, 0, 0x6c);
+            sd.dwSize = 0x6c;
+            sd.dwFlags = 7;
+            if ((field_0->field_28 & 1) || extra != 0 || field_E4 != 0)
+                sd.dwCaps = 0x840;
+            else
+                sd.dwCaps = 0x40;
+            sd.dwHeight = hh;
+            sd.dwWidth = Width;
+            if (field_0->field_18->lpVtbl->fn_18(field_0->field_18, &sd, &field_3C, 0) == 0) {
+                *(int*)field_40 = 0x6c;
+                int r = field_3C->lpVtbl->fn_58(field_3C, field_40);
+                if (r == 0) {
+                    UpdatePitch_460620();
+                    BuildRowPtrs_460490();
+                    DDBltFx fx;
+                    fx.dwSize = 0x64;
+                    fx.dwFillColor = 0;
+                    field_3C->lpVtbl->fn_14(field_3C, 0, 0, 0, 0x1000400, &fx);
+                } else
+                    field_0->Error_45F3F0(r);
+            }
+        } else
+            field_3C = field_0->field_1C;
+        SetClipRect_460660(0);
+        M_460180(0, 0);
+    }
+clip:
+    if (field_CC != 0)
+        delete field_CC;
+    field_CC = new TClipSpan(w, h);
+    for (int y = 0; y < h; y++)
+        field_CC->ClipSpan_5230F0(0, w - 1, y);
+    field_D0 = field_CC;
+}
+
+// MFILL switch (0x65299C): nonzero = fill here, 0 = defer to 0x460360.
+extern int g_65299c;
+
+// Fills rect a1 (inclusive {l,t,r,b}, whole area when 0) with colour a2: a
+// GDI (type-1) area memsets its DIB rows clipped to the area, a DirectDraw
+// area colour-fills its +0x3C surface (errors go to 0x45F1A0).
+// MATCHED: the DD rect is a struct copy (*a1, then right/bottom ++), which
+// puts the surface in ecx so VC6 tail-merges the two Blt calls; the GDI row
+// pointer reads the Bits member directly (a cached local reorders the adds).
+struct DARect460180 { int l, t, r, b; };
+MATCH_FUNC(0x460180)
+void TDrawArea::M_460180(int a1, int a2)
+{
+    DDBltFx fx;
+    if (g_65299c == 0) {
+        M_460360(a1, a2);
+        return;
+    }
+    if (field_0 != 0 && field_0->type_3C == 1) {
+        if (Bits == 0)
+            return;
+        int* r = (int*)a1;
+        if (r == 0) {
+            memset(Bits, a2, Pitch * Height);
+            return;
+        }
+        int l = r[0];
+        int t = r[1];
+        int rr = r[2];
+        int b = r[3];
+        if (l < 0)
+            l = 0;
+        else if (l >= Width)
+            l = Width - 1;
+        if (t < 0)
+            t = 0;
+        else if (t >= Height)
+            t = Height - 1;
+        if (rr < 0)
+            rr = 0;
+        else if (rr >= Width)
+            rr = Width - 1;
+        if (b < 0)
+            b = 0;
+        else if (b >= Height)
+            b = Height - 1;
+        if (rr <= l || b <= t)
+            return;
+        int w = rr - l + 1;
+        unsigned char* p;
+        int pitch;
+        if (Orientation == 1) {
+            pitch = Pitch;
+            p = Bits + pitch * t + l;
+        } else {
+            pitch = Pitch;
+            p = Bits + (Height - t - 1) * pitch + l;
+            pitch = -pitch;
+        }
+        for (int y = t; y <= b; y++) {
+            memset(p, a2, w);
+            p += pitch;
+        }
+        return;
+    }
+    if (field_3C == 0)
+        return;
+    fx.dwSize = 0x64;
+    fx.dwFillColor = a2;
+    int hr;
+    if (a1 == 0)
+        hr = field_3C->lpVtbl->fn_14(field_3C, 0, 0, 0, 0x1000400, &fx);
+    else {
+        DARect460180 dr = *(DARect460180*)a1;
+        dr.r++;
+        dr.b++;
+        hr = field_3C->lpVtbl->fn_14(field_3C, &dr, 0, 0, 0x1000400, &fx);
+    }
+    if (hr != 0)
+        field_0->Error_45F1A0(hr);
 }
 
 // Stores one dword at +0xC8 (a mode/index setter). No calls.
@@ -428,6 +736,100 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 }
 
 
+// One opaque run of a row's span list: inclusive [start, end] columns.
+struct TSpan {
+    TSpan* next;              // +0x00
+    int field_4;              // +0x04
+    int start;                // +0x08
+    int end;                  // +0x0C
+};
+
+// 0x460BF0 — copy the source rect to dst at (dx, dy), only the columns listed
+// in each source row's span list (spans[y]); rows clipped to dst's height. A
+// type-2 surface is locked first. Hand-written asm row/span loop.
+MATCH_FUNC(0x460BF0)
+void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpan** spans)
+{
+    if (rect[0] < 0 || rect[0] > rect[2] || rect[2] >= Width)
+        return;
+    if (rect[1] < 0 || rect[1] > rect[3] || rect[3] >= Height)
+        return;
+    int h = rect[3] - rect[1] + 1;
+    if (dx < 0 || dx >= dst->Width)
+        return;
+    if (dy < 0 || dy >= dst->Height)
+        return;
+    if (dy + h > dst->Height)
+        h = dst->Height - dy;
+    if (field_0 && field_0->type_3C == 2) {
+        if (!dst->Lock_45FD90(0x6529c8, 1))
+            return;
+    }
+    int srcX = rect[0];
+    int dstX = dx;
+    int srcY = rect[1];
+    int dstY = dy;
+    int* srcRows = field_C0;
+    int* dstRows = dst->field_C0;
+#ifndef MATCHED_NATIVE
+    __asm {
+        push esi
+        push edi
+        push ebx
+        cld
+    row_loop:
+        mov eax, srcY
+        mov ebx, dstY
+        mov esi, srcRows
+        mov edi, dstRows
+        mov esi, [esi+eax*4]
+        mov edi, [edi+ebx*4]
+        add esi, srcX
+        add edi, dstX
+        mov ebx, spans
+        mov ebx, [ebx+eax*4]
+        or ebx, ebx
+        je next_row
+    span_loop:
+        push esi
+        push edi
+        mov eax, [ebx+8]
+        add esi, eax
+        add edi, eax
+        mov ecx, [ebx+0xc]
+        sub ecx, eax
+        inc ecx
+        mov eax, ecx
+        sub ecx, edi
+        sub ecx, eax
+        and ecx, 3
+        sub eax, ecx
+        jle tail
+        rep movsb
+        mov ecx, eax
+        and eax, 3
+        shr ecx, 2
+        rep movsd
+    tail:
+        add ecx, eax
+        rep movsb
+        pop edi
+        pop esi
+        mov ebx, [ebx]
+        or ebx, ebx
+        jne span_loop
+    next_row:
+        inc srcY
+        inc dstY
+        dec h
+        jne row_loop
+        pop ebx
+        pop edi
+        pop esi
+    }
+#endif
+}
+
 // Writes one clipped pixel. Returns void.
 MATCH_FUNC(0x460F20)
 void TDrawArea::SetPixel_460F20(int x, int y, int color)
@@ -567,53 +969,33 @@ void TDrawArea::VLine_461400(int x, int y, int len, int color)
 // measured; either span below 1 leaves the area untouched. Twelve HLine/VLine
 // calls draw the paired edge rows: the c0/c1/c2 bands on the far sides and the
 // c5/c4/c3 bands on the near sides, each one pixel in from the previous.
-// WIP: the original reads each colour straight from its stack dword and keeps
-// the normalised corners in only four registers; this translation keeps the
-// same calls and clipping but lays the locals out differently (ours 416 vs
-// 204 bytes). The colour arguments are 32-bit here because the callers push
-// the selected palette bytes as full stack dwords.
-WIP_FUNC(0x461760)
+// The colour arguments are 32-bit because the callers push the selected
+// palette bytes as full stack dwords. MATCHED once written as plain swaps,
+// early returns and the twelve calls with inline x0+k / y0+k arguments: VC6
+// CSEs those itself (x0+1/x0+2 into the two locals, y0+1/y0+2 into the dead
+// y0/c0 arg slots).
+MATCH_FUNC(0x461760)
 void TDrawArea::Bevel6_461760(int x0, int y0, int x1, int y1, int c0, int c1,
                               int c2, int c3, int c4, int c5)
 {
-    int v11 = x0;
-    int v12 = x1;
-    if (x0 > x1)
-    {
-        x0 = x1;
-        x1 = v11;
-        v12 = v11;
-        v11 = x0;
-    }
-    int v14 = y0;
-    int v15 = y1;
-    if (y0 > y1)
-    {
-        v14 = y1;
-        y1 = y0;
-        v15 = y0;
-    }
-    int v16 = v12 - v11 + 1;
-    if (v16 >= 1)
-    {
-        int v17 = v15 - v14 + 1;
-        if (v17 >= 1)
-        {
-            int v18 = v11 + 1;
-            HLine_461370(v11 + 1, v14, v16 - 1, c0);
-            VLine_461400(x1, v14 + 1, v17 - 2, c0);
-            HLine_461370(x0 + 2, v14 + 1, v16 - 3, c1);
-            VLine_461400(x1 - 1, v14 + 2, v17 - 4, c1);
-            HLine_461370(x0 + 3, v14 + 2, v16 - 5, c2);
-            VLine_461400(x1 - 2, v14 + 3, v17 - 6, c2);
-            HLine_461370(x0, y1, v16, c5);
-            VLine_461400(x0, v14, v17 - 1, c5);
-            HLine_461370(v18, y1 - 1, v16 - 2, c4);
-            VLine_461400(v18, v14 + 1, v17 - 3, c4);
-            HLine_461370(x0 + 2, y1 - 2, v16 - 4, c3);
-            VLine_461400(x0 + 2, v14 + 2, v17 - 5, c3);
-        }
-    }
+    if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
+    if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
+    int w = x1 - x0 + 1;
+    if (w < 1) return;
+    int h = y1 - y0 + 1;
+    if (h < 1) return;
+    HLine_461370(x0 + 1, y0, w - 1, c0);
+    VLine_461400(x1, y0 + 1, h - 2, c0);
+    HLine_461370(x0 + 2, y0 + 1, w - 3, c1);
+    VLine_461400(x1 - 1, y0 + 2, h - 4, c1);
+    HLine_461370(x0 + 3, y0 + 2, w - 5, c2);
+    VLine_461400(x1 - 2, y0 + 3, h - 6, c2);
+    HLine_461370(x0, y1, w, c5);
+    VLine_461400(x0, y0, h - 1, c5);
+    HLine_461370(x0 + 1, y1 - 1, w - 2, c4);
+    VLine_461400(x0 + 1, y0 + 1, h - 3, c4);
+    HLine_461370(x0 + 2, y1 - 2, w - 4, c3);
+    VLine_461400(x0 + 2, y0 + 2, h - 5, c3);
 }
 
 MATCH_FUNC(0x461490)
@@ -665,8 +1047,10 @@ void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, int color)
 // 0x461B50 — palette remap over a clipped rectangle: when +0xC8 and Bits are
 // set, clamp (left,top,right,bottom) to the clip rect, the surface extents and
 // zero, then walk the rectangle rows (stride = Pitch * Orientation) replacing
-// each byte via the 256-byte table at *(field_C8 + 8).
-WIP_FUNC(0x461B50)
+// each byte via the 256-byte table at *(field_C8 + 8). The catalog cuts the
+// function at the row-loop head (0x461C40, "sub_461C40"), so only the first
+// 240 bytes are checked; the loop tail through 0x461C62 compiles identically.
+MATCH_FUNC(0x461B50)
 void TDrawArea::RemapRect_461B50(int left, int top, int right, int bottom)
 {
     if (field_C8 == 0)
@@ -702,18 +1086,24 @@ void TDrawArea::RemapRect_461B50(int left, int top, int right, int bottom)
         row = Bits + stride * top + left;
     unsigned char* rowEnd = row - left + right;
     unsigned char* table = *(unsigned char**)((char*)(unsigned int)field_C8 + 8);
-    int rows = bottom - top + 1;
-    do
+    for (int y = top; y <= bottom; y++)
     {
-        unsigned char* p = row;
-        while (p <= rowEnd)
-        {
-            unsigned char c = *p;
-            c = table[c];
-            *p = c;
-            p++;
-        }
+        for (unsigned char* p = row; p <= rowEnd; p++)
+            *p = table[*p];
         row += stride;
         rowEnd += stride;
-    } while (--rows != 0);
+    }
 }
+
+#ifdef MATCHED_NATIVE
+// Native link: callers (C_cluster_45DF20, `new S_45FB60(name, 0)`) bind to the
+// PE constructor name; its body is TDrawArea::Init_45F8E0.
+class S_45FB60 {
+public:
+    S_45FB60(char* name, int a2);
+};
+S_45FB60::S_45FB60(char* name, int a2)
+{
+    ((TDrawArea*)this)->Init_45F8E0(name, a2);
+}
+#endif

@@ -1,29 +1,28 @@
 # 1_boot_to_menu
 
-815 functions called (815 first seen in this phase): 599 matched, 16 left to match (15 of them WIP), 200 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+815 functions called (815 first seen in this phase): 600 matched, 15 left to match (15 of them WIP), 200 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (16)
+## Left to match (15)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
 | 89 | `sub_473410` | 3 | WIP | 1_boot_to_menu | C_vt620BF8::Init_473410 |
 | 196 | `sub_5BB000` | 9 | WIP | 1_boot_to_menu | C_vt62C1E0::Set_5BB000 |
 | 257 | `sub_460740` | 151 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
-| 267 | `sub_522D90` | 52052 | WIP | 1_boot_to_menu | C_cluster_522D20::M_522D90 |
 | 310 | `sub_460EC0` | 19 | WIP | 1_boot_to_menu | TDrawArea::SetMode_460EC0 |
 | 391 | `sub_520170` | 1 | WIP | 1_boot_to_menu | C_cluster_5200F0::Hook_520170 |
 | 455 | `sub_439030` | 1 | WIP | 1_boot_to_menu | C_cluster_438F10::Scan_439030 |
 | 473 | `sub_5207B0` | 3 | WIP | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
 | 601 | `sub_4BD5F0` | 112 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BD5F0 |
 | 606 | `sub_4BA810` | 18 | WIP | 1_boot_to_menu | C_pnl_inp::Hook_4BA810 |
-| 611 | `sub_4BA6E0` | 46 |  | 1_boot_to_menu |  |
+| 611 | `sub_4BA6E0` | 46 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BA6E0 |
 | 699 | `sub_4B3580` | 2 | WIP | 1_boot_to_menu | C_pnl_edit::M_4B3580 |
 | 741 | `sub_522920` | 2 | WIP | 1_boot_to_menu | C_cluster_520CE0::M_522920 |
 | 752 | `sub_4BC750` | 26 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BC750 |
 | 756 | `sub_4AFAC0` | 2 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
 | 766 | `sub_5A6030` | 18 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 
-## Matched (599)
+## Matched (600)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -210,6 +209,7 @@
 | 264 | `sub_523060` | 151 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_523060 |
 | 265 | `sub_522E90` | 151 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_522E90 |
 | 266 | `sub_5230F0` | 52052 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_5230F0 |
+| 267 | `sub_522D90` | 52052 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522D90 |
 | 268 | `sub_460180` | 49 | MATCH | 1_boot_to_menu | TDrawArea::M_460180 |
 | 269 | `sub_522F90` | 25 | MATCH | 1_boot_to_menu | C_cluster_522CD0::M_522F90 |
 | 271 | `sub_522CD0` | 25 | MATCH | 1_boot_to_menu | C_cluster_522CD0::M_522CD0 |
