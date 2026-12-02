@@ -1,6 +1,6 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 419 matched, 56 left to match (10 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 419 matched, 56 left to match (11 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
 ## Left to match (56)
 
@@ -59,7 +59,7 @@
 | 575 | `sub_4B7FF0` | 1 |  | 4_click_random_map |  |
 | 580 | `sub_4AF270` | 42 |  | 4_click_random_map |  |
 | 588 | `sub_4B2E30` | 1 |  | 4_click_random_map |  |
-| 594 | `sub_4A2C00` | 1 |  | 4_click_random_map |  |
+| 594 | `sub_4A2C00` | 1 | WIP | 4_click_random_map | C_vt622060_4A2C00::~C_vt622060_4A2C00 |
 | 595 | `sub_4A2C70` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 

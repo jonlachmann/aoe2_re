@@ -1,6 +1,6 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 864 matched, 1409 left to match (50 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 864 matched, 1409 left to match (51 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
 ## Left to match (1409)
 
@@ -893,7 +893,7 @@
 | 1704 | `sub_4A03B0` | 321 |  | 4_click_random_map |  |
 | 1707 | `sub_4B1310` | 35 |  | 5_start_game_to_match |  |
 | 1710 | `sub_4AF270` | 61 |  | 4_click_random_map |  |
-| 1721 | `sub_4A2C00` | 2 |  | 4_click_random_map |  |
+| 1721 | `sub_4A2C00` | 2 | WIP | 4_click_random_map | C_vt622060_4A2C00::~C_vt622060_4A2C00 |
 | 1722 | `sub_4A2C70` | 2 |  | 4_click_random_map |  |
 | 1727 | `sub_5B9DF0` | 1 |  | 5_start_game_to_match |  |
 | 1731 | `sub_499020` | 1 |  | 5_start_game_to_match |  |

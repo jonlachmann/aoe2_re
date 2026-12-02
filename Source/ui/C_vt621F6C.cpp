@@ -233,6 +233,7 @@ class T4A6360Panel;
 class C_vt622060 {
 public:
     void M_4A2AC0();
+    void M_4A2C70();
     int M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
                  int a6, int a7, int a8, int a9, int a10);
     int M_4A3430(char* Str, int FileHandle);
@@ -301,6 +302,32 @@ C_vt622060_4A2370::C_vt622060_4A2370(char* a1)
 {
     *(int*)((char*)this + 0) = 0x622060;
     ((C_vt622060*)this)->M_4A2AC0();
+}
+
+// 0x4A2C00 — release the 0x622060 object: reinstall the derived vtable word,
+// run the 0x4A2C70 teardown (which frees the +0x480/+0x478/+0x208.. owned
+// blocks) and let the base destructor at 0x4A03B0 finish. Carries the dtor
+// address in the class name so the VC6 destructor symbol is byte-comparable.
+class C_vt622060_4A2C00 : public C_vt621F6C_4A00E0 {
+public:
+    ~C_vt622060_4A2C00();
+};
+class T4A2C00Node {
+public:
+    virtual void vslot_00(int a1);
+};
+WIP_FUNC(0x4A2C00)
+C_vt622060_4A2C00::~C_vt622060_4A2C00()
+{
+    *(int*)((char*)this + 0) = 0x622060;
+    ((C_vt622060*)this)->M_4A2C70();
+    int* head;
+    while ((head = (int*)field_58) != 0)
+    {
+        T4A2C00Node* n = *(T4A2C00Node**)head;
+        if (n)
+            n->vslot_00(1);
+    }
 }
 
 // Owners of the callees reached by 0x4A23E0. The bodies live in other TUs
