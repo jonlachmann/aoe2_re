@@ -67,6 +67,7 @@ public:
     void M_4B1B40(int v);
     void M_4B1E60(int v);
     int M_4B2910(int a1, int a2);
+    int M_4B2940(int a1, int a2);
     void M_4B2810(int v);
     void M_4B2AD0();
     int M_4B2A90();
@@ -139,6 +140,16 @@ int C_vt622744::M_4B2910(int a1, int a2)
         return 0;
 }
 
+// 0x4B2940 — forward the pair to the +0x100 owner's 0x4BCFE0 row-capture path,
+// or 0 when no owner is attached.
+MATCH_FUNC(0x4B2940)
+int C_vt622744::M_4B2940(int a1, int a2)
+{
+    if (field_100 != 0)
+        return ((C_cluster_4BAE20*)field_100)->M_4BCFE0(a1, a2);
+    return 0;
+}
+
 // 0x4B2810 — store the row base word at +0x10C, then when the +0x100 owner is
 // present reset its +0x104 word via 0x4BCEB0 and, if the +0xF8 node chain
 // exists, dispatch owner slot +0x11C with the row: its returned pointer goes to
@@ -179,9 +190,16 @@ int C_vt622744::M_4B2A50()
 }
 
 MATCH_FUNC(0x4B6840)
-int __stdcall C_pnl_lst::M_4B6840(int v)
+int C_pnl_lst::M_4B6840(int v)
 {
     return sub_4BCF50(v) >= 0;
+}
+
+// 0x4BCE60 — sign-extended read of the +0x104 row word.
+MATCH_FUNC(0x4BCE60)
+int C_pnl_lst::M_4BCE60()
+{
+    return field_104;
 }
 
 MATCH_FUNC(0x4BCEB0)

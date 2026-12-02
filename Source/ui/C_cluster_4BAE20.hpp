@@ -84,4 +84,7 @@ public:
 
     void M_4BD000(int a, int b, int c, int d);
     void M_4BCF90(int a1, int a2, int a3);
+    void Other_4A2140(int a1, char* a2, int a3);
+    int M_4BCFE0(int a1, int a2);
+    int M_4BD260(int a1, int a2, int a3, int a4);
 };

@@ -135,8 +135,9 @@ public:
     void M_4BBC20(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void Other_4BCF90(int a1, int a2, int a3);
 
-    static int __stdcall M_4B6840(int v);
+    int M_4B6840(int v);
     void M_4BCEB0(short v);
+    int M_4BCE60();
     void M_4BAE20(int* a1, short a2);
     void Hook_4A1160();           // unresolved callee at 0x4A1160
     __int16 Hook_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0

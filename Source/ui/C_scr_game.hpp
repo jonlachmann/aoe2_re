@@ -145,9 +145,13 @@ public:
     void M_4AF870();
     void M_4B2AD0();
     void M_4B2910(int a, int b);
-    void M_4B28B0(int a);
+    int M_4B28B0(int a);
     char pad_04[0x38 - 4];
     int f38;                      // +0x38
+    char pad_3c[0xf8 - 0x3c];
+    void* field_f8;               // +0xF8 child panel
+    void* field_fc;               // +0xFC
+    void* field_100;              // +0x100 row owner
 };
 
 class SGPanelSys {

@@ -1,10 +1,28 @@
 #include "C_scr_game.hpp"
+#include "C_pnl_lst.hpp"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
+
+// 0x4B28B0 — validate the requested row against the +0x100 owner's chain, then
+// (when the +0xF8 child exists) dispatch owner slot +0x11C with the +0x104 row
+// word and hand the pointer plus 0 to the child's +0xFC slot.
+MATCH_FUNC(0x4B28B0)
+int SGPnl::M_4B28B0(int a)
+{
+    if (((C_pnl_lst*)field_100)->M_4B6840(a))
+    {
+        if (field_f8 != 0)
+            ((C_pnl_lst*)field_f8)->slot_063(
+                (int)((C_pnl_lst*)field_100)->slot_071(
+                    ((C_pnl_lst*)field_100)->M_4BCE60()), 0);
+        return 1;
+    }
+    return 0;
+}
 
 // 0x4DB5A0 - game-screen draw: on a pending redraw (+0x38) re-flag the
 // children (all of them only when a full redraw is due: +0x38 == 2, the view
