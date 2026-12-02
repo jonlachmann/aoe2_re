@@ -1,5 +1,26 @@
 #include "C_vt61DE70.hpp"
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td41ada0 {
+public:
+    void Other_41ada0();
+};
+class Sd41AD00 {
+public:
+    Sd41AD00* D_41AD00(int flags);
+};
+MATCH_FUNC(0x41AD00)
+Sd41AD00* Sd41AD00::D_41AD00(int flags)
+{
+    ((Td41ada0*)this)->Other_41ada0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 MATCH_FUNC(0x41ADA0)
 void C_vt61DE70::Init_41ADA0()
 {

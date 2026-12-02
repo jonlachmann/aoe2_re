@@ -24,6 +24,94 @@ int SGPnl::M_4B28B0(int a)
     return 0;
 }
 
+// 0x4DA4B0 — a panel's rect changed: when the focused panel of the 0x66EA48
+// panel system overlaps it (either rect has an edge inside or spanning the
+// other on both axes), forward to the focused panel's slot +0x20.
+struct SGOvRect_4DA4B0 { int left, top, right, bottom; };
+class SGOvPanel_4DA4B0 {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual void Redraw_20(int a);
+    char pad_04[0x24 - 4];
+    SGOvRect_4DA4B0 rect_24;      // +0x24
+};
+
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+// 0x4DA4A0 — thiscall forwarder to 0x4A08C0.
+class T4A08C0 {
+public:
+    void Other_4A08C0(int a1);
+};
+class S4DA4A0 {
+public:
+    void M_4DA4A0(int a1);
+};
+
+// 0x4DC7B0 — thiscall forwarder to 0x4364F0 with two stacked arguments.
+class T4364F0 {
+public:
+    void Other_4364F0(int a1, int a2);
+};
+class S4DC7B0 {
+public:
+    void M_4DC7B0(int a1, int a2);
+};
+
+class Td4d9b10 {
+public:
+    void Other_4d9b10();
+};
+class Sd4D9AF0 {
+public:
+    Sd4D9AF0* D_4D9AF0(int flags);
+};
+MATCH_FUNC(0x4D9AF0)
+Sd4D9AF0* Sd4D9AF0::D_4D9AF0(int flags)
+{
+    ((Td4d9b10*)this)->Other_4d9b10();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4DA4A0)
+void S4DA4A0::M_4DA4A0(int a1)
+{
+    ((T4A08C0*)this)->Other_4A08C0(a1);
+}
+MATCH_FUNC(0x4DC7B0)
+void S4DC7B0::M_4DC7B0(int a1, int a2)
+{
+    ((T4364F0*)this)->Other_4364F0(a1, a2);
+}
+
+MATCH_FUNC(0x4DA4B0)
+void C_scr_game::Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg)
+{
+    SGOvPanel_4DA4B0* cur = (SGOvPanel_4DA4B0*)g_66EA48.M_47DA00();
+    (void)unused;
+    if (cur != 0) {
+        SGOvRect_4DA4B0 a = p->rect_24;
+        SGOvRect_4DA4B0 b = cur->rect_24;
+        if ((((b.left >= a.left && b.left <= a.right)
+              || (b.right >= a.left && b.right <= a.right)
+              || (b.left < a.left && b.right > a.right))
+             && ((b.top >= a.top && b.top <= a.bottom)
+                 || (b.bottom >= a.top && b.bottom <= a.bottom)
+                 || (b.top < a.top && b.bottom > a.bottom)))
+            || (((a.left >= b.left && a.left <= b.right)
+                 || (a.right >= b.left && a.right <= b.right)
+                 || (a.left < b.left && a.right > b.right))
+                && ((a.top >= b.top && a.top <= b.bottom)
+                    || (a.bottom >= b.top && a.bottom <= b.bottom)
+                    || (a.top < b.top && a.bottom > b.bottom))))
+            cur->Redraw_20(arg);
+    }
+}
+
 // 0x4DB5A0 - game-screen draw: on a pending redraw (+0x38) re-flag the
 // children (all of them only when a full redraw is due: +0x38 == 2, the view
 // has 0x40B630 set, or the quick-message / help dialog has focus), then draw

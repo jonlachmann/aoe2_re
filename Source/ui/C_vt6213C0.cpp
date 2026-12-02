@@ -1,5 +1,47 @@
 #include "C_vt6213C0.hpp"
 
+
+// 0x47F770 — report two fields of a member object when present.
+class S47F770 {
+public:
+    char pad_00[9150*4];
+    int* field_9150;              // self[9150]
+
+    char Get_47F770(int* a2, int* a3);
+};
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td47bc70 {
+public:
+    void Other_47bc70();
+};
+class Sd47B820 {
+public:
+    Sd47B820* D_47B820(int flags);
+};
+MATCH_FUNC(0x47B820)
+Sd47B820* Sd47B820::D_47B820(int flags)
+{
+    ((Td47bc70*)this)->Other_47bc70();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
+MATCH_FUNC(0x47F770)
+char S47F770::Get_47F770(int* a2, int* a3)
+{
+    int* v3 = this->field_9150;
+    if (v3) {
+        *a2 = *(int*)((char*)v3 + 4);
+        *a3 = *(int*)(this->field_9150 + 2);
+        return 1;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x47EED0)
 bool C_vt6213C0::M_47EED0(int a, int b, int c, int d)
 {

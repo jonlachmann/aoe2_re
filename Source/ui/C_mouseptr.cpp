@@ -435,6 +435,31 @@ void C_mouseptr::Draw_48B000(int force)
     field_138 = 1;
 }
 
+// 0x48B300 — erase the cursor: blit the saved background (+0x08 surface,
+// rect +0xC8) back to the surface it came from (+0x128, rect +0x108). In
+// hot-rect mode the saved copy now belongs to the primary; otherwise
+// invalidate the rect and drop the saved state.
+MATCH_FUNC(0x48B300)
+void C_mouseptr::Erase_48B300()
+{
+    long hr;
+    if (field_134 == 0 || field_0 == 0 || field_138 == 0 || field_c4 == 0
+        || field_128 == field_130)
+        return;
+    hr = field_128->lpVtbl->Blt(field_128, &rect_108, surf_8->dds_3c, &rect_c8, 0x1000000, 0);
+    if (hr != 0) {
+        field_154 = hr;
+        return;
+    }
+    if (field_144 != 0 && field_148 != 0) {
+        field_c4 = 1;
+        field_128 = field_130;
+        return;
+    }
+    InvalidateRect(sys_4->hwnd_4, &rect_108, 0);
+    field_c4 = 0;
+}
+
 // 0x48B5B0 — draw the cursor straight onto the primary surface (+0x130) in
 // hot-rect mode: every 50 ms poke the game clock (0x433320 on 0x664520);
 // every 34 ms with movement, detach the primary clipper, restore the saved

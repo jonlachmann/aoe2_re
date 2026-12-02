@@ -4,10 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-struct T45F5C0Entry {             // PALETTEENTRY
-    unsigned char r, g, b, flags;
-};
+#include "ui/T45F5C0Entry.hpp"
 
 class C_cluster_45F5C0 {
 public:

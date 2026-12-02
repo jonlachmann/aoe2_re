@@ -24,7 +24,7 @@ lifted  ->  autoported  ->  verified  ->  promoted  ->  active
 ```
 
 - **lifted** — every cataloged function (19,140). Machine C only.
-- **autoported** — mechanically ported leaf function (`Source/autopilot/`),
+- **autoported** — mechanically ported leaf function (`data/autopilot/`),
   compiled and fuzzed by the autoport pipeline.
 - **verified** — passed the differential test against the original x86 bytes
   (unicorn: same inputs -> same eax, same memory writes; 40+ fuzzed cases).
@@ -53,7 +53,7 @@ libraries its code touches, else `unclassified`. The classifier lives in
    stdcall/thiscall, real argument types) in `Source/<module>/<name>.cpp`.
    Name it after what it does, document the address, and record every
    semantic the original exhibits (flag widths, undefined behavior, float
-   quirks — see `Source/engine/geom_compare.cpp` for the standard).
+   quirks — see `Source/verified/geom_compare.cpp` for the standard).
 4. **Match** — byte-exact under VC6 is the bar now: `MATCH_FUNC(0xADDR)` +
    `Scripts/match.py` (docs/matching.md). Use the differential test below only for
    code VC6 can't match yet. It can pass wrong code, because random fields rarely

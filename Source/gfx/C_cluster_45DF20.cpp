@@ -6,6 +6,74 @@ extern "C" __declspec(dllimport) int __stdcall GetDeviceCaps(void* dc, int index
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
 extern int __stdcall Hook_5ECE5C(int a1, int a2, int a3);
 
+
+class S45EA60Inner {
+public:
+    char pad_00[0xf4];
+    int field_f4;
+};
+
+class S45EA60Node {
+public:
+    S45EA60Inner* field_0;
+    char pad_04[0x8 - 0x4];
+    S45EA60Node* field_8;
+};
+
+class S45EA60 {
+public:
+    char pad_00[0x14];
+    S45EA60Node* field_14;
+    char pad_18[0x4c - 0x18];
+    int field_4c;
+    void Clear_45EA60();
+};
+#include "gfx/T45EDE0Sub.hpp"
+class S45EDE0 {
+public:
+    char pad_00[4];
+    void* field_04;                 // +0x04 pair source
+    char pad_08[0x0c - 0x08];
+    T45EDE0Sub* field_0c;           // +0x0C receiver
+    T45EDE0Sub* field_10;           // +0x10 optional receiver
+    char pad_14[0x2c - 0x14];
+    int field_2c;                   // +0x2C pair A
+    int field_30;                   // +0x30 pair B
+    char pad_34[0x3c - 0x34];       // +0x34..+0x3C
+    unsigned char field_3c;         // +0x3C mode
+    unsigned char field_3d;         // +0x3D mode
+    void M_45EDE0(int a1, int a2, int a3, int a4);
+};
+extern void (__stdcall *g_61C2C4)(void* a1, int* a2);
+
+MATCH_FUNC(0x45EA60)
+void S45EA60::Clear_45EA60()
+{
+    S45EA60Node* n = field_14;
+    field_4c = 0;
+    while (n != 0) {
+        n->field_0->field_f4 = 0;
+        n = n->field_8;
+    }
+}
+
+MATCH_FUNC(0x45EDE0)
+void S45EDE0::M_45EDE0(int a1, int a2, int a3, int a4)
+{
+    if (field_0c == 0)
+        return;
+    if (field_3c == 1 || field_3d == 1)
+    {
+        int data[4];
+        g_61C2C4(field_04, data);
+        field_2c = data[2];
+        field_30 = data[3];
+    }
+    if (field_10 != 0)
+        field_10->M_45FED0(field_2c, field_30, 0);
+    field_0c->M_45FED0(field_2c, field_30, 0);
+}
+
 MATCH_FUNC(0x5ECE5C)
 void C_cluster_45DF20::M_5ECE5C()
 {

@@ -4,6 +4,39 @@
 extern int g_669558;
 extern void __cdecl Hook_4378C0_V(int a1, ...);
 
+
+class S437710 {
+public:
+    char pad_00[0x980];
+    void Get_437710(int* a, int* b, int* c);
+};
+
+class S4373F0 {
+public:
+    S4373F0* Init_4373F0();
+};
+MATCH_FUNC(0x4373F0)
+S4373F0* S4373F0::Init_4373F0()
+{
+    int zero = 0;
+    *(int*)((char*)this) = zero;
+    *(int*)((char*)this + 4) = zero;
+    *(unsigned char*)((char*)this + 8) = zero;
+    *(int*)((char*)this + 0x10) = zero;
+    *(int*)((char*)this + 0x14) = zero;
+    *(int*)((char*)this + 0x18) = zero;
+    *(int*)((char*)this + 0x1c) = -1;
+    *(int*)((char*)this + 0xc) = zero;
+    return this;
+}
+MATCH_FUNC(0x437710)
+void S437710::Get_437710(int* a, int* b, int* c)
+{
+    *a = *(int*)((char*)this + 0x980);
+    *b = *(int*)((char*)this + 0x984);
+    *c = *(int*)((char*)this + 0x988);
+}
+
 // 0x437740 — when the index is below count, mark dword +28 in the 36-byte
 // record and return the byte index times nine; invalid indices pass through.
 MATCH_FUNC(0x437740)

@@ -415,6 +415,20 @@ public:
     virtual void v100();
     virtual void Plot_104(short x, short y, int color, int size, DmObj* obj);
 };
+#include "sim/S5CGetBulk.hpp"
+#include "sim/S5CSetBulk.hpp"
+
+MATCH_FUNC(0x5C47C0)
+void S5CSetBulk::SetInt_5C47C0(int v)
+{
+    *(int*)((char*)this + 0x170) = v;
+}
+
+MATCH_FUNC(0x5C47D0)
+int S5CGetBulk::Get_5C47D0()
+{
+    return *(int*)((char*)this + 0x170);
+}
 
 // 0x5C4880 — draw one object on the minimap: fog test against the viewing
 // player's masks (+0x120 visible, +0x124 explored), colour by marker/owner, then

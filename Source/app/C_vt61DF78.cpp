@@ -208,12 +208,7 @@ extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void* hwnd, char* 
 extern unsigned char g_6642f0;
 extern int g_664510;
 extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
-
-// Global object at 0x66EA48 is constructed by 0x49FB60 (664 bytes).
-class T49FB60 {
-public:
-    int Hook_49FB60(void* a1, int a2, int a3);   // unresolved callee at 0x49FB60
-};
+#include "ui/T49FB60.hpp"
 
 MATCH_FUNC(0x41C920)
 char* C_vt61DF78::slot09_41C920(char* a1, char* buf, int len)

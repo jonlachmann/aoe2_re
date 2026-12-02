@@ -65,6 +65,57 @@ public:
     virtual int Vt_36c(short* a, short* b, short* c, int d, int e);
 };
 
+
+// 0x52F020 — thiscall forwarder to 0x533A60.
+class T533A60 {
+public:
+    void Other_533A60(int a1);
+};
+class S52F020 {
+public:
+    void M_52F020(int a1);
+};
+
+// 0x532CC0 — thiscall forwarder to 0x537710.
+class T537710 {
+public:
+    void Other_537710(int a1);
+};
+class S532CC0 {
+public:
+    void M_532CC0(int a1);
+};
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td52cf70 {
+public:
+    void Other_52cf70();
+};
+class Sd52CB70 {
+public:
+    Sd52CB70* D_52CB70(int flags);
+};
+MATCH_FUNC(0x52CB70)
+Sd52CB70* Sd52CB70::D_52CB70(int flags)
+{
+    ((Td52cf70*)this)->Other_52cf70();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x52F020)
+void S52F020::M_52F020(int a1)
+{
+    ((T533A60*)this)->Other_533A60(a1);
+}
+MATCH_FUNC(0x532CC0)
+void S532CC0::M_532CC0(int a1)
+{
+    ((T537710*)this)->Other_537710(a1);
+}
+
 // Per-tick resource/garrison status check: raise or clear the 0x7c/0x7d
 // notifications, or queue a 0x546850 action on the action list at +0x1E8.
 MATCH_FUNC(0x531120)

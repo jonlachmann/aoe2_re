@@ -70,6 +70,31 @@ void C_cluster_525610::Set_525870(int unused)
     *(unsigned char*)((char*)this + 0x14) = 1;
 }
 
+// 0x525A40 — map a facing (a1) to a frame index (base a2). Mirrored records
+// (+0x74) fold facings outside [count_60/4, field_74] and return 1 (draw flipped).
+MATCH_FUNC(0x525A40)
+bool C_cluster_525610::Frame_525A40(int a1, int a2, int* frame)
+{
+    if (field_74 && count_60 == 2) {
+        *frame = a2;
+        return *(bool*)&a1;
+    }
+    if (field_74 && (a1 > field_74 || a1 < count_60 >> 2)) {
+        if (a1 > count_60 >> 1)
+            *frame = (count_60 >> 1) - a1 + count_60;
+        else
+            *frame = (count_60 >> 1) - a1;
+        *frame = (*frame - (count_60 >> 2)) * count_5e + a2;
+        return 1;
+    }
+    if (field_74) {
+        *frame = (a1 - (count_60 >> 2)) * count_5e + a2;
+        return 0;
+    }
+    *frame = count_5e * a1 + a2;
+    return 0;
+}
+
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)

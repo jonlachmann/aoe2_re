@@ -2,6 +2,32 @@
 
 extern void __cdecl Free_5F90B0(void* p);
 
+
+
+// 0x42AF40 — count occupied 56-byte records under a base pointer.
+class S42AF40 {
+public:
+    char pad_00[0x1dd8];
+    int table;                   // 0x1dd8
+
+    int Count_42AF40();
+};
+
+MATCH_FUNC(0x42AF40)
+int S42AF40::Count_42AF40()
+{
+    int result = 0;
+    int* v2 = (int*)(*(int*)((char*)this + 0x1dd8) + 4);
+    int v3 = 502;
+    do {
+        if (*v2)
+            ++result;
+        v2 += 14;
+        --v3;
+    } while (v3);
+    return result;
+}
+
 MATCH_FUNC(0x42AF60)
 void C_cluster_42AEE0::M_42AF60(int arg)
 {

@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 426 matched, 49 left to match (12 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 427 matched, 48 left to match (14 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (49)
+## Left to match (48)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -35,9 +35,8 @@
 | 478 | `sub_4FC7D0` | 1 |  | 4_click_random_map |  |
 | 482 | `sub_4FB500` | 1 |  | 4_click_random_map |  |
 | 496 | `sub_4FAB10` | 2 |  | 4_click_random_map |  |
-| 501 | `sub_4FA930` | 6 |  | 4_click_random_map |  |
-| 507 | `sub_4FA9E0` | 6 |  | 4_click_random_map |  |
-| 510 | `sub_4FAA80` | 6 |  | 4_click_random_map |  |
+| 501 | `sub_4FA930` | 6 | WIP | 4_click_random_map | C_vt6256F8::M_4FA930 |
+| 510 | `sub_4FAA80` | 6 | WIP | 4_click_random_map | C_vt6256F8::M_4FAA80 |
 | 519 | `sub_4FC680` | 2 |  | 4_click_random_map |  |
 | 520 | `sub_4FD4A0` | 1 |  | 4_click_random_map |  |
 | 530 | `sub_4FE3B0` | 1 |  | 4_click_random_map |  |
@@ -56,7 +55,7 @@
 | 595 | `sub_4A2C70` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (426)
+## Matched (427)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -414,6 +413,7 @@
 | 504 | `sub_4AFA20` | 12 | MATCH | 4_click_random_map | C_pnl_btn::GetText_4AFA20 |
 | 505 | `sub_4AFA60` | 6 | MATCH | 4_click_random_map | C_pnl_btn::GetColors_4AFA60 |
 | 506 | `sub_4AF980` | 8 | MATCH | 3_click_single_player | C_pnl_btn::M_4AF980 |
+| 507 | `sub_4FA9E0` | 6 | MATCH | 4_click_random_map | C_vt6256F8::M_4FA9E0 |
 | 508 | `sub_421A00` | 6 | MATCH | 4_click_random_map | S421Accessors::GetIndexed9C0_421A00 |
 | 509 | `sub_4AF8D0` | 10 | MATCH | 1_boot_to_menu | C_pnl_btn::M_4AF8D0 |
 | 511 | `sub_5BAF90` | 6 | MATCH | 4_click_random_map | S5BAFA0::GetId_5BAF90 |

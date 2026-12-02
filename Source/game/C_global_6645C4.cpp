@@ -4,6 +4,88 @@ extern C_global_6645C4* g_p6645c4;             // global object pointer at 0x664
 extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // array allocator
 extern void __cdecl Free_5F90B0(void* p);
 
+
+
+// 0x4731E0 — bounded pointer-table lookup, 0 for invalid/missing.
+class S4731E0 {
+public:
+    char pad_00[8];
+    int count;                    // self[2]
+    int field_0c;
+    int* table;                   // self[4]
+
+    int Get_4731E0(int a2);
+};
+#include "ui/T4ECF80G.hpp"
+extern T4ECF80G* g_6645c4;
+
+// 0x472EF0 — seven-argument grid setter. Call sites pass the +0x83C grid
+// object as `this` (not the 0x6645C4 global): reject a1/a2 outside +8 count and
+// the +0x10 per-row counts, then fill a 0x20-byte buffer through the global
+// 0x6645C4 object's vtable slot +0x24, parse it with 0x5FCFDC, and write the
+// 12-byte row selected by a1/a2 (value, then the three byte fields).
+extern int __cdecl sub_5FCFDC(char* a1);
+class TVt6645C4 {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Vt_08();
+    virtual int Vt_09(int a1, void* a2, int a3);   // slot +0x24
+};
+class S472EF0 {
+public:
+    char pad_00[0x08];
+    int field_08;                  // +0x08 row count
+    int field_0c;                  // +0x0C row pointer array
+    int field_10;                  // +0x10 per-row count array
+    void M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+};
+MATCH_FUNC(0x472EF0)
+void S472EF0::M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
+                       int a7)
+{
+    if (a1 < 0 || a1 >= field_08)
+        return;
+    if (a2 < 0 || a2 >= *(int*)(field_10 + a1 * 4))
+        return;
+    int value;
+    if (a7 > -1)
+    {
+        char buf[0x20];
+        ((TVt6645C4*)g_6645c4)->Vt_09(a7, buf, 0x20);
+        if (buf[0] != 0)
+        {
+            int r = sub_5FCFDC(buf);
+            value = r != 0 ? r : (int)(signed char)buf[0];
+        }
+        else
+            value = a3;
+    }
+    else
+        value = a3;
+    int off = a2 * 12;
+    *(int*)(*(int*)(field_0c + a1 * 4) + off) = value;
+    *(unsigned char*)(*(int*)(field_0c + a1 * 4) + off + 8) = (unsigned char)a4;
+    *(unsigned char*)(*(int*)(field_0c + a1 * 4) + off + 9) = (unsigned char)a5;
+    *(unsigned char*)(*(int*)(field_0c + a1 * 4) + off + 0xa) = (unsigned char)a6;
+}
+
+MATCH_FUNC(0x4731E0)
+int S4731E0::Get_4731E0(int a2)
+{
+    int v2;
+    if (a2 >= 0 && a2 < this->count && (v2 = (int)this->table) != 0)
+        return *(int*)(v2 + 4 * a2);
+    else
+        return 0;
+}
+
 MATCH_FUNC(0x4732B0)
 void C_global_6645C4::M_4732B0(int a1)
 {

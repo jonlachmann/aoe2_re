@@ -1,6 +1,69 @@
 #include "C_vt61CD2C.hpp"
 #include <math.h>
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td407510 {
+public:
+    void Other_407510();
+};
+class Sd4073D0 {
+public:
+    Sd4073D0* D_4073D0(int flags);
+};
+extern void __stdcall sub_409600(int a1, int a2);
+
+// 0x4073F0 — six-argument constructor wrapper with a field-default branch.
+extern char g_vt_61CD2Cf;
+class Sc4073F0 {
+public:
+    int vtable_00;                // +0
+    short type_04;                // +4
+    char pad_06[2];
+    void* field_08;               // +8
+    char pad_0c[0x14];
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    int field_28;                 // +0x28
+    char pad_2c[0xc];
+    int field_38;                 // +0x38
+    char pad_3c[4];
+    int field_40;                 // +0x40
+    Sc4073F0* Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6);
+};
+MATCH_FUNC(0x4073D0)
+Sd4073D0* Sd4073D0::D_4073D0(int flags)
+{
+    ((Td407510*)this)->Other_407510();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4073F0)
+Sc4073F0* Sc4073F0::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    sub_409600(a1, 1);
+    this->field_20 = a2;
+    *(void**)this = &g_vt_61CD2Cf;
+    this->type_04 = 1;
+    this->field_24 = a3;
+    this->field_28 = a4;
+    this->field_40 = a5;
+    this->field_38 = a6;
+    if (a6 == 0)
+    {
+        int p = *(int*)((char*)this->field_08 + 8);
+        int c = *(int*)((char*)p + 0xc8);
+        if (c == 0)
+            this->field_38 = *(int*)((char*)p + 0x18);
+        else
+            this->field_38 = c;
+    }
+    return this;
+}
+
 // 0x407650 — slot +0x28 update of the move action.
 // WIP: only diff is cases 1/13 (notify 0x1FA/0x1F9): original loads unit_08 into
 // esi and copies it to ecx; ours loads straight into ecx (2 bytes short).

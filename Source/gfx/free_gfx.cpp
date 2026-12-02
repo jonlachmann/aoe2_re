@@ -56,24 +56,6 @@ void Init_4654D0()
     *(volatile float*)&g_66d4b8 = 0.0f;
 }
 
-class S410530 {
-public:
-    char pad_00[0x3fc];
-    int* field_3fc;
-    void Init_410530();
-};
-
-class S416DA0 {
-public:
-    char pad_00[0x34];
-    int field_34;
-    int field_38;
-    char pad_3c[0x1c];
-    int field_58;
-    int field_5c;
-    void Set_416DA0(int a, int b, int c, int d, int e);
-};
-
 class S45AE80 {
 public:
     char pad_00[0x150];
@@ -109,54 +91,6 @@ MATCH_FUNC(0x446D10)
 void M_446D10()
 {
 }
-// Batch 19: verified leaf helpers written manually as class methods.
-// Each body is a direct translation of Source/autopilot/auto_*.c, keeping the
-// decompiler's arithmetic, operand order and control flow, with `self[N]`
-// replaced by declared fields at the same byte offsets.
-
-// 0x406170 — dereference a member pointer if present.
-class S406170 {
-public:
-    char pad_00[8];
-    int* field_08;                // 0x08
-
-    int Get_406170();
-};
-
-
-// 0x410700 — when the first field is 2, clear the second.
-class S410700 {
-public:
-    int field_00;                 // 0x00
-    int field_04;                 // 0x04
-
-    void Clear_410700();
-};
-
-
-// 0x41A410 — decrementing byte counter at +79. A member of the vtable class
-// C_vt61CE24 (slot); the class itself remains address-labelled.
-class S41A410 {
-public:
-    char pad_00[79];
-    char field_4f;                // +79
-
-    char Dec_41A410(int a2);
-};
-
-// 0x433E70 — report an object's two fields through out params when live.
-class S433E70 {
-public:
-    char pad_00[0x14];
-    int* field_14;                // 0x14
-    unsigned char field_18;       // 0x18
-
-    char Get_433E70(int* a2, int* a3);
-};
-
-
-// 0x446050 — free helper: round a size, report a signed value and direction.
-int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
 
 MATCH_FUNC(0x446050)
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
@@ -365,29 +299,6 @@ int S465920::Get_465920(int a2)
         return -1;
 }
 
-// 0x4659A0 — bounded pointer-table store.
-class S4659A0 {
-public:
-    int count;                    // self[0]
-    int field_04;
-    int* table;                   // self[2]
-
-    int Set_4659A0(int a2, int a3);
-};
-
-MATCH_FUNC(0x4659A0)
-int S4659A0::Set_4659A0(int a2, int a3)
-{
-    if (a2 >= 0 && this->count > a2) {
-        int v3 = (int)this->table;
-        if (v3) {
-            *(int*)(v3 + 4 * a2) = a3;
-            return 1;
-        }
-    }
-    return 0;
-}
-
 // 0x46A500 — search a circular sentinel list for the node at key offset 8.
 class S46A500 {
 public:
@@ -467,16 +378,6 @@ bool S464D90::Set_464D90(int value)
     return false;
 }
 
-class S410680 {
-public:
-    S410680* Init_410680();
-};
-
-class S4373F0 {
-public:
-    S4373F0* Init_4373F0();
-};
-
 class S465B10 {
 public:
     S465B10* Init_465B10();
@@ -534,58 +435,6 @@ S469570* S469570::Init_469570()
     return this;
 }
 
-class S407BD0 {
-public:
-    bool M_407BD0(int unused);
-};
-
-
-
-class S411C20 {
-public:
-    int M_411C20(int unused);
-};
-
-class S415750 {
-public:
-    int M_415750(int unused);
-};
-
-class S41AF90 {
-public:
-    bool M_41AF90(int unused);
-};
-
-class S41BC30 {
-public:
-    int M_41BC30(int a, int b, int c, int d, int e, int f);
-};
-
-class S41BC40 {
-public:
-    int M_41BC40(int a, int b, int c, int d, int e);
-};
-
-class S41BC50 {
-public:
-    int M_41BC50(int a, int b);
-};
-
-class S4FA920 {
-public:
-    int M_4FA920(int a, int b);
-};
-
-class S589AE0 {
-public:
-    int M_589AE0(int unused);
-};
-
-class S5A4A60 {
-public:
-    int M_5A4A60(int a, int b, int c, int d, int e);
-};
-
 MATCH_FUNC(0x443960)
 int M_443960()
 {
@@ -604,17 +453,6 @@ MATCH_FUNC(0x440730)
 int S44GetBulk::Get_440730()
 {
     return *(int*)((char*)this + 0xf0);
-}
-
-class S44SetBulk {
-public:
-    void SetInt_44CFC0(int v);
-};
-
-MATCH_FUNC(0x44CFC0)
-void S44SetBulk::SetInt_44CFC0(int v)
-{
-    *(int*)((char*)this + 0x804) = v;
 }
 
 // Family 0x456790/0x4567C0: two arrays of 96 dwords at +0x908 and +0xb60. Each
@@ -953,179 +791,10 @@ void S46SetBulk::SetInt_46AE40(int v)
 {
     *(int*)((char*)this + 0xc4) = v;
 }
-class S41B660 {
-public:
-    char pad_00[0x23];
-    char Get_41B660();
-};
-class S4CF6F0 {
-public:
-    char pad_00[0xc];
-    char Get_4CF6F0();
-};
-class S52BC80 {
-public:
-    char pad_00[0x76];
-    char Get_52BC80();
-};
-class S5BFBC0 {
-public:
-    char pad_00[0x5];
-    char Get_5BFBC0();
-};
-class S5BFC00 {
-public:
-    char pad_00[0x4];
-    char Get_5BFC00();
-};
-class S5E68D0 {
-public:
-    char pad_00[0x29];
-    char Get_5E68D0();
-};
-class S40A140 {
-public:
-    char pad_00[0x68];
-    int Get_40A140();
-};
-class S40A310 {
-public:
-    char pad_00[0x74];
-    int Get_40A310();
-};
-class S40B630 {
-public:
-    char pad_00[0x78];
-    int Get_40B630();
-};
-class S40B640 {
-public:
-    char pad_00[0x7c];
-    int Get_40B640();
-};
-class S412BD0 {
-public:
-    char pad_00[0x28];
-    int Get_412BD0();
-};
-class S412C00 {
-public:
-    char pad_00[0x34];
-    int Get_412C00();
-};
-class S412C10 {
-public:
-    char pad_00[0x38];
-    int Get_412C10();
-};
-class S412C20 {
-public:
-    char pad_00[0x5c];
-    int Get_412C20();
-};
-class S41C8F0 {
-public:
-    char pad_00[0x60];
-    int Get_41C8F0();
-};
 class S440720 {
 public:
     char pad_00[0x1c];
     int Get_440720();
-};
-class S47D9F0 {
-public:
-    char pad_00[0x8];
-    int Get_47D9F0();
-};
-class S47DA00 {
-public:
-    char pad_00[0xc];
-    int Get_47DA00();
-};
-class S48F970 {
-public:
-    char pad_00[0x4];
-    int Get_48F970();
-};
-class S49F620 {
-public:
-    char pad_00[0x10];
-    int Get_49F620();
-};
-class S4A2060 {
-public:
-    char pad_00[0x1c];
-    int Get_4A2060();
-};
-class S52BDA0 {
-public:
-    char pad_00[0x6c];
-    int Get_52BDA0();
-};
-class S5BF820 {
-public:
-    char pad_00[0x30];
-    int Get_5BF820();
-};
-class S5BFA50 {
-public:
-    char pad_00[0x2c];
-    int Get_5BFA50();
-};
-class S5BFBF0 {
-public:
-    int Get_5BFBF0();
-};
-class S5C05A0 {
-public:
-    char pad_00[0x18];
-    int Get_5C05A0();
-};
-class S5C07A0 {
-public:
-    char pad_00[0x14];
-    int Get_5C07A0();
-};
-class S409F40 {
-public:
-    char pad_00[0x0];
-    int Get_409F40();
-};
-class S4107E0 {
-public:
-    char pad_00[0xc];
-    int Get_4107E0();
-};
-class S520400 {
-public:
-    char pad_00[0x4];
-    int Get_520400();
-};
-class S5BB0D0 {
-public:
-    char pad_00[0x122e];
-    int Get_5BB0D0();
-};
-class S5BB0E0 {
-public:
-    char pad_00[0x122f];
-    int Get_5BB0E0();
-};
-class S5BB0F0 {
-public:
-    char pad_00[0x1230];
-    int Get_5BB0F0();
-};
-class S5BB100 {
-public:
-    char pad_00[0x1231];
-    int Get_5BB100();
-};
-class S5BB130 {
-public:
-    char pad_00[0x123c];
-    int Get_5BB130();
 };
 MATCH_FUNC(0x440720)
 int S440720::Get_440720()
@@ -1369,39 +1038,6 @@ void S45AEF0::M_45AEF0(int a, int b, int c)
         field_188->Vat_108(a, b, c);
 }
 
-class S45EA60Inner {
-public:
-    char pad_00[0xf4];
-    int field_f4;
-};
-
-class S45EA60Node {
-public:
-    S45EA60Inner* field_0;
-    char pad_04[0x8 - 0x4];
-    S45EA60Node* field_8;
-};
-
-class S45EA60 {
-public:
-    char pad_00[0x14];
-    S45EA60Node* field_14;
-    char pad_18[0x4c - 0x18];
-    int field_4c;
-    void Clear_45EA60();
-};
-
-MATCH_FUNC(0x45EA60)
-void S45EA60::Clear_45EA60()
-{
-    S45EA60Node* n = field_14;
-    field_4c = 0;
-    while (n != 0) {
-        n->field_0->field_f4 = 0;
-        n = n->field_8;
-    }
-}
-
 // sub_464490 (VA 0x464490) - member: tail-calls the entry at field_100 in the
 // two tables 0x10c/0x114, -1 when the index is invalid or the flag slot is 0.
 class T463260 {
@@ -1575,19 +1211,6 @@ void sub_4695B0()
     sub_469AB0();
 }
 
-// 0x440B30 — install the vtable at 0x61E948 and forward to 0x440F00.
-extern void sub_440F00();
-class T440B30 {
-public:
-    void Other_440B30();
-};
-MATCH_FUNC(0x440B30)
-void T440B30::Other_440B30()
-{
-    *(void**)this = (void*)0x61E948;
-    sub_440F00();
-}
-
 // 0x465910 — tail-call forwarder to 0x465AE0.
 extern void sub_465AE0();
 MATCH_FUNC(0x465910)
@@ -1688,23 +1311,6 @@ void __cdecl sub_4436B0()
 // Scalar deleting destructor wrappers.
 extern int __cdecl sub_5F90B0(int a1);
 
-class Td440b30 {
-public:
-    void Other_440b30();
-};
-class Sd440B10 {
-public:
-    Sd440B10* D_440B10(int flags);
-};
-MATCH_FUNC(0x440B10)
-Sd440B10* Sd440B10::D_440B10(int flags)
-{
-    ((Td440b30*)this)->Other_440b30();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
 class Td443a70 {
 public:
     void Other_443a70();
@@ -1717,227 +1323,6 @@ MATCH_FUNC(0x443A50)
 Sd443A50* Sd443A50::D_443A50(int flags)
 {
     ((Td443a70*)this)->Other_443a70();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td447530 {
-public:
-    void Other_447530();
-};
-class Sd447510 {
-public:
-    Sd447510* D_447510(int flags);
-};
-MATCH_FUNC(0x447510)
-Sd447510* Sd447510::D_447510(int flags)
-{
-    ((Td447530*)this)->Other_447530();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td447c10 {
-public:
-    void Other_447c10();
-};
-class Sd447BE0 {
-public:
-    Sd447BE0* D_447BE0(int flags);
-};
-MATCH_FUNC(0x447BE0)
-Sd447BE0* Sd447BE0::D_447BE0(int flags)
-{
-    ((Td447c10*)this)->Other_447c10();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td448960 {
-public:
-    void Other_448960();
-};
-class Sd448940 {
-public:
-    Sd448940* D_448940(int flags);
-};
-MATCH_FUNC(0x448940)
-Sd448940* Sd448940::D_448940(int flags)
-{
-    ((Td448960*)this)->Other_448960();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44a260 {
-public:
-    void Other_44a260();
-};
-class Sd44A240 {
-public:
-    Sd44A240* D_44A240(int flags);
-};
-MATCH_FUNC(0x44A240)
-Sd44A240* Sd44A240::D_44A240(int flags)
-{
-    ((Td44a260*)this)->Other_44a260();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44b470 {
-public:
-    void Other_44b470();
-};
-class Sd44B3E0 {
-public:
-    Sd44B3E0* D_44B3E0(int flags);
-};
-MATCH_FUNC(0x44B3E0)
-Sd44B3E0* Sd44B3E0::D_44B3E0(int flags)
-{
-    ((Td44b470*)this)->Other_44b470();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44ba10 {
-public:
-    void Other_44ba10();
-};
-class Sd44B9F0 {
-public:
-    Sd44B9F0* D_44B9F0(int flags);
-};
-MATCH_FUNC(0x44B9F0)
-Sd44B9F0* Sd44B9F0::D_44B9F0(int flags)
-{
-    ((Td44ba10*)this)->Other_44ba10();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44c170 {
-public:
-    void Other_44c170();
-};
-class Sd44C150 {
-public:
-    Sd44C150* D_44C150(int flags);
-};
-MATCH_FUNC(0x44C150)
-Sd44C150* Sd44C150::D_44C150(int flags)
-{
-    ((Td44c170*)this)->Other_44c170();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44c7f0 {
-public:
-    void Other_44c7f0();
-};
-class Sd44C7D0 {
-public:
-    Sd44C7D0* D_44C7D0(int flags);
-};
-MATCH_FUNC(0x44C7D0)
-Sd44C7D0* Sd44C7D0::D_44C7D0(int flags)
-{
-    ((Td44c7f0*)this)->Other_44c7f0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44cf00 {
-public:
-    void Other_44cf00();
-};
-class Sd44CEE0 {
-public:
-    Sd44CEE0* D_44CEE0(int flags);
-};
-MATCH_FUNC(0x44CEE0)
-Sd44CEE0* Sd44CEE0::D_44CEE0(int flags)
-{
-    ((Td44cf00*)this)->Other_44cf00();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44d3c0 {
-public:
-    void Other_44d3c0();
-};
-class Sd44D3A0 {
-public:
-    Sd44D3A0* D_44D3A0(int flags);
-};
-MATCH_FUNC(0x44D3A0)
-Sd44D3A0* Sd44D3A0::D_44D3A0(int flags)
-{
-    ((Td44d3c0*)this)->Other_44d3c0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44e2f0 {
-public:
-    void Other_44e2f0();
-};
-class Sd44E2D0 {
-public:
-    Sd44E2D0* D_44E2D0(int flags);
-};
-MATCH_FUNC(0x44E2D0)
-Sd44E2D0* Sd44E2D0::D_44E2D0(int flags)
-{
-    ((Td44e2f0*)this)->Other_44e2f0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td44ef20 {
-public:
-    void Other_44ef20();
-};
-class Sd44EF00 {
-public:
-    Sd44EF00* D_44EF00(int flags);
-};
-MATCH_FUNC(0x44EF00)
-Sd44EF00* Sd44EF00::D_44EF00(int flags)
-{
-    ((Td44ef20*)this)->Other_44ef20();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td4511a0 {
-public:
-    void Other_4511a0();
-};
-class Sd451180 {
-public:
-    Sd451180* D_451180(int flags);
-};
-MATCH_FUNC(0x451180)
-Sd451180* Sd451180::D_451180(int flags)
-{
-    ((Td4511a0*)this)->Other_4511a0();
     if (flags & 1)
         sub_5F90B0((int)this);
     return this;
@@ -1960,23 +1345,6 @@ Sd45A5C0* Sd45A5C0::D_45A5C0(int flags)
     return this;
 }
 
-class Td45c8b0 {
-public:
-    void Other_45c8b0();
-};
-class Sd45BDA0 {
-public:
-    Sd45BDA0* D_45BDA0(int flags);
-};
-MATCH_FUNC(0x45BDA0)
-Sd45BDA0* Sd45BDA0::D_45BDA0(int flags)
-{
-    ((Td45c8b0*)this)->Other_45c8b0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
 class Td41a150 {
 public:
     void Other_41a150();
@@ -1989,40 +1357,6 @@ MATCH_FUNC(0x45D0F0)
 Sd45D0F0* Sd45D0F0::D_45D0F0(int flags)
 {
     ((Td41a150*)this)->Other_41a150();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td462850 {
-public:
-    void Other_462850();
-};
-class Sd462650 {
-public:
-    Sd462650* D_462650(int flags);
-};
-MATCH_FUNC(0x462650)
-Sd462650* Sd462650::D_462650(int flags)
-{
-    ((Td462850*)this)->Other_462850();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td46ab90 {
-public:
-    void Other_46ab90();
-};
-class Sd46AB70 {
-public:
-    Sd46AB70* D_46AB70(int flags);
-};
-MATCH_FUNC(0x46AB70)
-Sd46AB70* Sd46AB70::D_46AB70(int flags)
-{
-    ((Td46ab90*)this)->Other_46ab90();
     if (flags & 1)
         sub_5F90B0((int)this);
     return this;
@@ -2056,60 +1390,7 @@ void Sc45B520::M_45B520(int a1)
     if (this->field_188)
         this->field_188->Other_4BD7A0(a1);
 }
-
-// 0x462B50 — initialize the two +0x00/+0x104 name pointers from the shared
-// allocator, then copy the embedded name at +0x108 into the +0x04 buffer.
-// strcpy becomes VC6's scan/copy intrinsic under the scoped pragma.
-extern char* __cdecl Hook_5FF0A3();
-class T462BA0 {
-public:
-    int Other_462BA0();
-};
-class S462B50 {
-public:
-    char* field_00;               // +0x00 name pointer
-    char name_04[0x104 - 0x04];   // +0x04 inlined name buffer
-    char* field_104;              // +0x104 same pointer
-    char src_108[1];              // +0x108 embedded source name
-    S462B50* M_462B50();
-};
-
-#pragma intrinsic(strcpy)
-MATCH_FUNC(0x462B50)
-S462B50* S462B50::M_462B50()
-{
-    char* p = Hook_5FF0A3();
-    field_00 = p;
-    field_104 = p;
-    ((T462BA0*)this)->Other_462BA0();
-    strcpy(name_04, src_108);
-    return this;
-}
-#pragma function(strcpy)
-
-// 0x462BA0 — rebuild the +0x108 embedded name into a full path. It clears the
-// 260-byte local path, splits the source through 0x5FF0E6 into drive/dir/
-// filename/ext (dir is this+264), and sprintf's "%s%s%s" of dir/filename/ext
-// back into this+264 through 0x5FCE14. Declared by the matched 0x462B50 caller
-// as T462BA0::Other_462BA0. The original defers one `add esp, 0x30` for all
-// three calls; a variadic sprintf prototype would flush pops in two steps.
-extern void __cdecl sub_5FF22D(int a1, int a2);
-extern void __cdecl sub_5FF0E6(char* full, char* drive, char* dir, char* file, char* ext);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-// MATCHED: calling sprintf through a fixed-arity typedef keeps the pops deferred.
-typedef int(__cdecl* Sprintf5_462BA0)(char*, char*, char*, char*, char*);
-MATCH_FUNC(0x462BA0)
-int T462BA0::Other_462BA0()
-{
-    char Drive[4];
-    char Ext[256];
-    char Filename[256];
-    char FullPath[260];
-    sub_5FF22D((int)(size_t)FullPath, 260);
-    char* dir = (char*)this + 264;
-    sub_5FF0E6(FullPath, Drive, dir, Filename, Ext);
-    return ((Sprintf5_462BA0)sub_5FCE14)(dir, (char*)ADDR(0x652a28), dir, Filename, Ext);
-}
 
 // 0x461CA0 — reset the 0x100-byte buffer head/tail bytes, then forward it to
 // the 0x45F6F0 screen helper through the object stored at this->+0x00.
@@ -2136,49 +1417,7 @@ void S461CA0::M_461CA0(char* a1)
     a1[0x3ff] = 0;
     ((T45F6F0_461CA0*)field_00)->Other_45F6F0(0, 0x100, a1);
 }
-
-
-// 0x45EDE0 — read the +0x04 pair into +0x2C/+0x30 when the +0x3C/+0x3D mode is
-// one, then send that pair to the +0x10 object (when present) and the +0x0C
-// object.
-class T45EDE0Sub {
-public:
-    char pad_00[0x04];
-    void M_45FED0(int a1, int a2, int a3);
-};
-class S45EDE0 {
-public:
-    char pad_00[4];
-    void* field_04;                 // +0x04 pair source
-    char pad_08[0x0c - 0x08];
-    T45EDE0Sub* field_0c;           // +0x0C receiver
-    T45EDE0Sub* field_10;           // +0x10 optional receiver
-    char pad_14[0x2c - 0x14];
-    int field_2c;                   // +0x2C pair A
-    int field_30;                   // +0x30 pair B
-    char pad_34[0x3c - 0x34];       // +0x34..+0x3C
-    unsigned char field_3c;         // +0x3C mode
-    unsigned char field_3d;         // +0x3D mode
-    void M_45EDE0(int a1, int a2, int a3, int a4);
-};
-extern void (__stdcall *g_61C2C4)(void* a1, int* a2);
-
-MATCH_FUNC(0x45EDE0)
-void S45EDE0::M_45EDE0(int a1, int a2, int a3, int a4)
-{
-    if (field_0c == 0)
-        return;
-    if (field_3c == 1 || field_3d == 1)
-    {
-        int data[4];
-        g_61C2C4(field_04, data);
-        field_2c = data[2];
-        field_30 = data[3];
-    }
-    if (field_10 != 0)
-        field_10->M_45FED0(field_2c, field_30, 0);
-    field_0c->M_45FED0(field_2c, field_30, 0);
-}
+#include "gfx/T45EDE0Sub.hpp"
 
 // 0x440A90 — constructor body of the 0xCEC logging/device object (vtable
 // 0x61E948). It clears the +0x04/+0x10/+0x1C/+0x20/+0x24/+0x28/+0x2C scalars and

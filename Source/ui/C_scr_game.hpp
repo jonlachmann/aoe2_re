@@ -5,11 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-class T4A22A0 {
-public:
-    void Init_4A22A0();
-};
+#include "ui/T4A22A0.hpp"
 
 // Views of the objects 0x4DB890 (per-frame game-screen tick) touches.
 #define VS4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
@@ -220,9 +216,11 @@ public:
 struct SGDrawNode { SGDrawPnl* obj; void* prev; SGDrawNode* next; };
 
 // Game screen (vtable 0x624914, ptr at app+0x149C). The vptr lives in pad_00.
+class SGOvPanel_4DA4B0;
 class C_scr_game {
 public:
     void M_4A1DD0(SGPnl* p);
+    void Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg);
     void M_4E4080();
     void M_4E0110();
     void M_4E40D0();

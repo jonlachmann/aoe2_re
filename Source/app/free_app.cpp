@@ -6,23 +6,6 @@
 #include "matched_mem.h"
 
 
-extern int g_66d4b0;
-extern int g_66d4b4;
-extern int g_66d4b8;
-
-class S5BC4D0 {
-public:
-    char pad_00[0x11c0];
-    void Set_5BC4D0(int a, int b, int c, int d);
-};
-
-class S5D6120 {
-public:
-    char pad_00[0x122];
-    void Get_5D6120(unsigned short* a, unsigned short* b);
-};
-
-
 class S409E90 {
 public:
     void Set_409E90(unsigned char a, int b, unsigned char c,
@@ -93,71 +76,6 @@ S40A0D0* S40A0D0::Ref_40A0D0()
     return (S40A0D0*)((char*)this + 0x10);
 }
 
-class S407BF0 {
-public:
-    void M_407BF0(int, int, int, int, int, int);
-};
-
-class S407C50 {
-public:
-    void M_407C50(int);
-};
-
-class S408050 {
-public:
-    void M_408050(int, int);
-};
-
-class S408650 {
-public:
-    void M_408650(int);
-};
-
-class S409CB0 {
-public:
-    void M_409CB0(int, int, int);
-};
-
-class S41A030 {
-public:
-    void M_41A030(int, int, int, int);
-};
-
-class S41BC10 {
-public:
-    void M_41BC10(int, int, int, int, int);
-};
-
-class S43A080 {
-public:
-    void M_43A080(int, int, int, int, int, int, int, int, int);
-};
-
-class S4AA5D0 {
-public:
-    void M_4AA5D0(int, int, int);
-};
-
-class S4AAFC0 {
-public:
-    void M_4AAFC0(int, int, int, int, int);
-};
-
-class S4AE900 {
-public:
-    void M_4AE900(int, int, int, int, int, int);
-};
-
-class S5A12C0 {
-public:
-    void M_5A12C0(int, int, int, int);
-};
-
-class S5E2CC0 {
-public:
-    void M_5E2CC0(int, int);
-};
-
 class S409DE0 {
 public:
     char pad_00[0x20];
@@ -168,28 +86,6 @@ MATCH_FUNC(0x409DE0)
 float S409DE0::Get_409DE0()
 {
     return *(float*)((char*)this + 0x20);
-}
-class S409DF0 {
-public:
-    char pad_00[0x24];
-    float Get_409DF0();
-};
-
-MATCH_FUNC(0x409DF0)
-float S409DF0::Get_409DF0()
-{
-    return *(float*)((char*)this + 0x24);
-}
-class S409E00 {
-public:
-    char pad_00[0x28];
-    float Get_409E00();
-};
-
-MATCH_FUNC(0x409E00)
-float S409E00::Get_409E00()
-{
-    return *(float*)((char*)this + 0x28);
 }
 class S40A0E0 {
 public:
@@ -304,13 +200,6 @@ bool S40F4A0::Check_40F4A0()
     return field_ea4 == 0;
 }
 
-class S40F4B0 {
-public:
-    char pad_00[0xea4];
-    int field_ea4;
-    bool Check_40F4B0();
-};
-
 class S419810 {
 public:
     char pad_00[0x180];
@@ -416,17 +305,6 @@ int S4175B0::Check_4175B0()
     return 1;
 }
 
-// 0x41A0D0 / 0x41A110 — stack-built zero triples, returned through an out
-// parameter. WIP: the original keeps an explicit 12-byte stack temporary
-// (zero stores interleaved with the copy); VC6 /O2 folds every equivalent.
-// 41F880 likewise differs: the original is a 31-byte loop with the next
-// compare repeated at the top; VC6 emits a duplicated bottom compare.
-struct S41A0D0Triple {
-    int field_00;
-    int field_04;
-    int field_08;
-};
-
 // 0x41AC00 — find a node by key in a singly linked list and set its byte flag.
 struct S41AC00Node {
     char pad_00[4];
@@ -456,17 +334,6 @@ S41AC00Node* S41AC00List::Set_41AC00(int key, unsigned char value)
     }
     return result;
 }
-
-// 0x41B610 — list head present, local flag set, and head->field70 bit 0.
-class S41B610 {
-public:
-    char pad_00[4];
-    int field_04;                // 0x04
-    char pad_08[0x24 - 0x08];
-    unsigned char field_24;      // 0x24
-
-    bool Check_41B610();
-};
 
 // 0x41C800 — per-slot 32-byte stats block, accumulate and update high-water.
 struct S41C800Stats {
@@ -593,12 +460,6 @@ void S410700::Clear_410700()
         this->field_04 = 0;
 }
 
-class S48B530 {
-public:
-    char pad_00[0xc4];
-    void Init_48B530();
-};
-
 class S410410 {
 public:
     char pad_00[0xea4];
@@ -634,22 +495,6 @@ S410680* S410680::Init_410680()
     *(unsigned char*)((char*)this + 0x17) = zero;
     return this;
 }
-
-// Inlined-constructor shape: returns this (the original keeps this in eax).
-class S5D0370 {
-public:
-    int vtbl_0;
-    int field_4;
-    int field_8;
-    S5D0370* owner_c;
-    unsigned char field_10;
-    int field_14;
-    int field_18;
-    int field_1c;
-    int field_20;
-    int field_24;
-    S5D0370* Init_5D0370(S5D0370* owner);
-};
 
 struct S411900Entry {
     int field_0;
@@ -714,25 +559,7 @@ S409E60* S409E60::Init_409E60()
     field_b = 0;
     return this;
 }
-
-class S40GetBulk {
-public:
-    float Get_407C70();
-    float Get_407C80();
-    int Get_407CA0();
-    int Get_407CE0();
-    int Get_407CF0();
-    int Get_40A320();
-    int Get_40A330();
-    int Get_40A340();
-    int Get_40A350();
-    int Get_40A360();
-    int Get_40A390();
-    int Get_40A400();
-    int Get_40A430();
-    unsigned char Get_40A460();
-    char* Get_40C520();
-};
+#include "app/S40GetBulk.hpp"
 
 MATCH_FUNC(0x40A320)
 int S40GetBulk::Get_40A320()
@@ -782,12 +609,6 @@ unsigned char S40GetBulk::Get_40A460()
     return *(unsigned char*)((char*)this + 0xac);
 }
 
-MATCH_FUNC(0x40C520)
-char* S40GetBulk::Get_40C520()
-{
-    return (char*)this + 0x1f8;
-}
-
 class S40SetImmBulk {
 public:
     void Set_407C90();
@@ -800,26 +621,7 @@ void S40SetImmBulk::Set_409E80()
 {
     *(int*)((char*)this + 0x4) = 0x0;
 }
-
-class S40SetBulk {
-public:
-    void SetByte_409E10(unsigned char v);
-    void SetInt_40A150(int v);
-    void SetInt_40A160(int v);
-    void SetInt_40A170(int v);
-    void SetInt_40A180(int v);
-    void SetInt_40A3A0(int v);
-    void SetInt_40A3B0(int v);
-    void SetInt_40A3C0(int v);
-    void SetInt_40A420(int v);
-    void SetInt_40A440(int v);
-    void SetInt_40A450(int v);
-    void SetByte_40A470(unsigned char v);
-    void SetInt_40B650(int v);
-    void SetInt_40B660(int v);
-    void SetInt_40B6A0(int v);
-    void SetInt_40CBC0(int v);
-};
+#include "app/S40SetBulk.hpp"
 
 MATCH_FUNC(0x409E10)
 void S40SetBulk::SetByte_409E10(unsigned char v)
@@ -909,12 +711,6 @@ MATCH_FUNC(0x40B6A0)
 void S40SetBulk::SetInt_40B6A0(int v)
 {
     *(int*)((char*)this + 0x7c) = v;
-}
-
-MATCH_FUNC(0x40CBC0)
-void S40SetBulk::SetInt_40CBC0(int v)
-{
-    *(int*)((char*)this + 0xf0) = v;
 }
 
 class S4118C0 {
@@ -1101,36 +897,6 @@ void S41SetImmBulk::Set_4106A0()
 {
     *(int*)((char*)this + 0x10) = 0x0;
 }
-class S41B660 {
-public:
-    char pad_00[0x23];
-    char Get_41B660();
-};
-class S4CF6F0 {
-public:
-    char pad_00[0xc];
-    char Get_4CF6F0();
-};
-class S52BC80 {
-public:
-    char pad_00[0x76];
-    char Get_52BC80();
-};
-class S5BFBC0 {
-public:
-    char pad_00[0x5];
-    char Get_5BFBC0();
-};
-class S5BFC00 {
-public:
-    char pad_00[0x4];
-    char Get_5BFC00();
-};
-class S5E68D0 {
-public:
-    char pad_00[0x29];
-    char Get_5E68D0();
-};
 class S40A140 {
 public:
     char pad_00[0x68];
@@ -1171,70 +937,6 @@ public:
     char pad_00[0x5c];
     int Get_412C20();
 };
-class S41C8F0 {
-public:
-    char pad_00[0x60];
-    int Get_41C8F0();
-};
-class S440720 {
-public:
-    char pad_00[0x1c];
-    int Get_440720();
-};
-class S47D9F0 {
-public:
-    char pad_00[0x8];
-    int Get_47D9F0();
-};
-class S47DA00 {
-public:
-    char pad_00[0xc];
-    int Get_47DA00();
-};
-class S48F970 {
-public:
-    char pad_00[0x4];
-    int Get_48F970();
-};
-class S49F620 {
-public:
-    char pad_00[0x10];
-    int Get_49F620();
-};
-class S4A2060 {
-public:
-    char pad_00[0x1c];
-    int Get_4A2060();
-};
-class S52BDA0 {
-public:
-    char pad_00[0x6c];
-    int Get_52BDA0();
-};
-class S5BF820 {
-public:
-    char pad_00[0x30];
-    int Get_5BF820();
-};
-class S5BFA50 {
-public:
-    char pad_00[0x2c];
-    int Get_5BFA50();
-};
-class S5BFBF0 {
-public:
-    int Get_5BFBF0();
-};
-class S5C05A0 {
-public:
-    char pad_00[0x18];
-    int Get_5C05A0();
-};
-class S5C07A0 {
-public:
-    char pad_00[0x14];
-    int Get_5C07A0();
-};
 class S409F40 {
 public:
     char pad_00[0x0];
@@ -1244,36 +946,6 @@ class S4107E0 {
 public:
     char pad_00[0xc];
     int Get_4107E0();
-};
-class S520400 {
-public:
-    char pad_00[0x4];
-    int Get_520400();
-};
-class S5BB0D0 {
-public:
-    char pad_00[0x122e];
-    int Get_5BB0D0();
-};
-class S5BB0E0 {
-public:
-    char pad_00[0x122f];
-    int Get_5BB0E0();
-};
-class S5BB0F0 {
-public:
-    char pad_00[0x1230];
-    int Get_5BB0F0();
-};
-class S5BB100 {
-public:
-    char pad_00[0x1231];
-    int Get_5BB100();
-};
-class S5BB130 {
-public:
-    char pad_00[0x123c];
-    int Get_5BB130();
 };
 MATCH_FUNC(0x40A140)
 int S40A140::Get_40A140()
@@ -1424,23 +1096,6 @@ int S40E2A0::M_40E2A0()
     return (int)*(short*)(p + 8);
 }
 
-// sub_40E600 (VA 0x40E600, 0x15 bytes) - member: when the +0x28 object
-// exists, clears its +4 dword and returns 1 (0 otherwise).
-class T40E600 {
-public:
-    int Other_40E600();
-};
-
-MATCH_FUNC(0x40E600)
-int T40E600::Other_40E600()
-{
-    char* p = *(char**)((char*)this + 0x28);
-    if (p == 0)
-        return 0;
-    *(int*)(p + 4) = 0;
-    return 1;
-}
-
 // sub_410500 (VA 0x410500) - member: appends field_1e0 to the array at +0xea8
 // using the count at +0xea4, then bumps the count.
 class S410500 {
@@ -1498,10 +1153,7 @@ void S411AF0::M_411AF0(int a, int b)
 // sub_41F5F0 (VA 0x41F5F0, 0x11 bytes) - member: calls the global function
 // pointer 0x61C2F4 with (field_28, 0x10, 0, 0).
 extern void (__stdcall *g_61C2F4)(int, int, int, int);
-class S41F5F0 {
-public:
-    void M_41F5F0();
-};
+#include "app/S41F5F0.hpp"
 
 MATCH_FUNC(0x41F5F0)
 void S41F5F0::M_41F5F0()
@@ -1712,81 +1364,6 @@ int S41B010::M_41B010()
     return 0;
 }
 
-// 0x4013E0 — install the vtable at 0x61C524 and forward to 0x409630.
-extern void sub_409630();
-class S4013E0 {
-public:
-    void M_4013E0();
-};
-MATCH_FUNC(0x4013E0)
-void S4013E0::M_4013E0()
-{
-    *(void**)this = (void*)0x61C524;
-    sub_409630();
-}
-
-// 0x402EB0 — install the vtable at 0x61C71C and forward to 0x409630.
-class S402EB0 {
-public:
-    void M_402EB0();
-};
-MATCH_FUNC(0x402EB0)
-void S402EB0::M_402EB0()
-{
-    *(void**)this = (void*)0x61C71C;
-    sub_409630();
-}
-
-// 0x410840 — install the vtable at 0x61D4E8 and forward to 0x4114F0.
-extern void sub_4114F0();
-class S410840 {
-public:
-    void M_410840();
-};
-MATCH_FUNC(0x410840)
-void S410840::M_410840()
-{
-    *(void**)this = (void*)0x61D4E8;
-    sub_4114F0();
-}
-
-// 0x410890 — install the vtable at 0x61D524 and forward to 0x440B30.
-extern void sub_440B30();
-class S410890 {
-public:
-    void M_410890();
-};
-MATCH_FUNC(0x410890)
-void S410890::M_410890()
-{
-    *(void**)this = (void*)0x61D524;
-    sub_440B30();
-}
-
-// 0x4119D0 — install the vtable at 0x61D6C8 and forward to 0x4114F0.
-class S4119D0 {
-public:
-    void M_4119D0();
-};
-MATCH_FUNC(0x4119D0)
-void S4119D0::M_4119D0()
-{
-    *(void**)this = (void*)0x61D6C8;
-    sub_4114F0();
-}
-
-// 0x411A30 — install the vtable at 0x61D704 and forward to 0x4114F0.
-class S411A30 {
-public:
-    void M_411A30();
-};
-MATCH_FUNC(0x411A30)
-void S411A30::M_411A30()
-{
-    *(void**)this = (void*)0x61D704;
-    sub_4114F0();
-}
-
 // 0x41A3E0 — thiscall forwarder to 0x52A7A0 with one stacked argument.
 class T52A7A0 {
 public:
@@ -1802,102 +1379,8 @@ void S41A3E0::M_41A3E0(int a1)
     ((T52A7A0*)this)->Other_52A7A0(a1);
 }
 
-// 0x416ED0 — stdcall call with a constant zero argument.
-extern void __stdcall sub_419700(int a1);
-MATCH_FUNC(0x416ED0)
-void __cdecl sub_416ED0()
-{
-    sub_419700(0);
-}
-
-// 0x41A740 — call the thiscall helper then store the argument at +4.
-class T41A690 {
-public:
-    void Other_41A690();
-};
-class S41A740 {
-public:
-    char pad_00[4];
-    int field_04;                 // +4
-    void M_41A740(int a1);
-};
-MATCH_FUNC(0x41A740)
-void S41A740::M_41A740(int a1)
-{
-    ((T41A690*)this)->Other_41A690();
-    this->field_04 = a1;
-}
-
-// 0x4089C0 — boolean test on the helper result through the pointer at +0x130.
-class T4060A0 {
-public:
-    unsigned char Other_4060A0();
-};
-class S4089C0 {
-public:
-    char pad_00[0x130];
-    T4060A0* field_130;           // +0x130
-    bool M_4089C0();
-};
-MATCH_FUNC(0x4089C0)
-bool S4089C0::M_4089C0()
-{
-    return this->field_130->Other_4060A0() ? true : false;
-}
-
 // Scalar deleting destructor wrappers.
 extern int __cdecl sub_5F90B0(int a1);
-
-class Td4013e0 {
-public:
-    void Other_4013e0();
-};
-class Sd401150 {
-public:
-    Sd401150* D_401150(int flags);
-};
-MATCH_FUNC(0x401150)
-Sd401150* Sd401150::D_401150(int flags)
-{
-    ((Td4013e0*)this)->Other_4013e0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td402eb0 {
-public:
-    void Other_402eb0();
-};
-class Sd402DF0 {
-public:
-    Sd402DF0* D_402DF0(int flags);
-};
-MATCH_FUNC(0x402DF0)
-Sd402DF0* Sd402DF0::D_402DF0(int flags)
-{
-    ((Td402eb0*)this)->Other_402eb0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td540780 {
-public:
-    void Other_540780();
-};
-class Sd403DC0 {
-public:
-    Sd403DC0* D_403DC0(int flags);
-};
-MATCH_FUNC(0x403DC0)
-Sd403DC0* Sd403DC0::D_403DC0(int flags)
-{
-    ((Td540780*)this)->Other_540780();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
 
 class Td4057d0 {
 public:
@@ -1911,380 +1394,6 @@ MATCH_FUNC(0x4057B0)
 Sd4057B0* Sd4057B0::D_4057B0(int flags)
 {
     ((Td4057d0*)this)->Other_4057d0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td406600 {
-public:
-    void Other_406600();
-};
-class Sd406530 {
-public:
-    Sd406530* D_406530(int flags);
-};
-MATCH_FUNC(0x406530)
-Sd406530* Sd406530::D_406530(int flags)
-{
-    ((Td406600*)this)->Other_406600();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td407510 {
-public:
-    void Other_407510();
-};
-class Sd4073D0 {
-public:
-    Sd4073D0* D_4073D0(int flags);
-};
-MATCH_FUNC(0x4073D0)
-Sd4073D0* Sd4073D0::D_4073D0(int flags)
-{
-    ((Td407510*)this)->Other_407510();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td407dc0 {
-public:
-    void Other_407dc0();
-};
-class Sd407D30 {
-public:
-    Sd407D30* D_407D30(int flags);
-};
-MATCH_FUNC(0x407D30)
-Sd407D30* Sd407D30::D_407D30(int flags)
-{
-    ((Td407dc0*)this)->Other_407dc0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td409630 {
-public:
-    void Other_409630();
-};
-class Sd4095E0 {
-public:
-    Sd4095E0* D_4095E0(int flags);
-};
-MATCH_FUNC(0x4095E0)
-Sd4095E0* Sd4095E0::D_4095E0(int flags)
-{
-    ((Td409630*)this)->Other_409630();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40a0c0 {
-public:
-    void Other_40a0c0();
-};
-class Sd409FB0 {
-public:
-    Sd409FB0* D_409FB0(int flags);
-};
-MATCH_FUNC(0x409FB0)
-Sd409FB0* Sd409FB0::D_409FB0(int flags)
-{
-    ((Td40a0c0*)this)->Other_40a0c0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40a2f0 {
-public:
-    void Other_40a2f0();
-};
-class Sd40A200 {
-public:
-    Sd40A200* D_40A200(int flags);
-};
-MATCH_FUNC(0x40A200)
-Sd40A200* Sd40A200::D_40A200(int flags)
-{
-    ((Td40a2f0*)this)->Other_40a2f0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40aaa0 {
-public:
-    void Other_40aaa0();
-};
-class Sd40A5C0 {
-public:
-    Sd40A5C0* D_40A5C0(int flags);
-};
-MATCH_FUNC(0x40A5C0)
-Sd40A5C0* Sd40A5C0::D_40A5C0(int flags)
-{
-    ((Td40aaa0*)this)->Other_40aaa0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40b5e0 {
-public:
-    void Other_40b5e0();
-};
-class Sd40B520 {
-public:
-    Sd40B520* D_40B520(int flags);
-};
-MATCH_FUNC(0x40B520)
-Sd40B520* Sd40B520::D_40B520(int flags)
-{
-    ((Td40b5e0*)this)->Other_40b5e0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40bce0 {
-public:
-    void Other_40bce0();
-};
-class Sd40B7B0 {
-public:
-    Sd40B7B0* D_40B7B0(int flags);
-};
-MATCH_FUNC(0x40B7B0)
-Sd40B7B0* Sd40B7B0::D_40B7B0(int flags)
-{
-    ((Td40bce0*)this)->Other_40bce0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40cba0 {
-public:
-    void Other_40cba0();
-};
-class Sd40CAD0 {
-public:
-    Sd40CAD0* D_40CAD0(int flags);
-};
-MATCH_FUNC(0x40CAD0)
-Sd40CAD0* Sd40CAD0::D_40CAD0(int flags)
-{
-    ((Td40cba0*)this)->Other_40cba0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40d640 {
-public:
-    void Other_40d640();
-};
-class Sd40D4B0 {
-public:
-    Sd40D4B0* D_40D4B0(int flags);
-};
-MATCH_FUNC(0x40D4B0)
-Sd40D4B0* Sd40D4B0::D_40D4B0(int flags)
-{
-    ((Td40d640*)this)->Other_40d640();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40dd20 {
-public:
-    void Other_40dd20();
-};
-class Sd40D9E0 {
-public:
-    Sd40D9E0* D_40D9E0(int flags);
-};
-MATCH_FUNC(0x40D9E0)
-Sd40D9E0* Sd40D9E0::D_40D9E0(int flags)
-{
-    ((Td40dd20*)this)->Other_40dd20();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td40eac0 {
-public:
-    void Other_40eac0();
-};
-class Sd40EA00 {
-public:
-    Sd40EA00* D_40EA00(int flags);
-};
-MATCH_FUNC(0x40EA00)
-Sd40EA00* Sd40EA00::D_40EA00(int flags)
-{
-    ((Td40eac0*)this)->Other_40eac0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td410840 {
-public:
-    void Other_410840();
-};
-class Sd410820 {
-public:
-    Sd410820* D_410820(int flags);
-};
-MATCH_FUNC(0x410820)
-Sd410820* Sd410820::D_410820(int flags)
-{
-    ((Td410840*)this)->Other_410840();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td410890 {
-public:
-    void Other_410890();
-};
-class Sd410870 {
-public:
-    Sd410870* D_410870(int flags);
-};
-MATCH_FUNC(0x410870)
-Sd410870* Sd410870::D_410870(int flags)
-{
-    ((Td410890*)this)->Other_410890();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td410b20 {
-public:
-    void Other_410b20();
-};
-class Sd410950 {
-public:
-    Sd410950* D_410950(int flags);
-};
-MATCH_FUNC(0x410950)
-Sd410950* Sd410950::D_410950(int flags)
-{
-    ((Td410b20*)this)->Other_410b20();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td411420 {
-public:
-    void Other_411420();
-};
-class Sd411400 {
-public:
-    Sd411400* D_411400(int flags);
-};
-MATCH_FUNC(0x411400)
-Sd411400* Sd411400::D_411400(int flags)
-{
-    ((Td411420*)this)->Other_411420();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td4114f0 {
-public:
-    void Other_4114f0();
-};
-class Sd411430 {
-public:
-    Sd411430* D_411430(int flags);
-};
-MATCH_FUNC(0x411430)
-Sd411430* Sd411430::D_411430(int flags)
-{
-    ((Td4114f0*)this)->Other_4114f0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td4118b0 {
-public:
-    void Other_4118b0();
-};
-class Sd411820 {
-public:
-    Sd411820* D_411820(int flags);
-};
-MATCH_FUNC(0x411820)
-Sd411820* Sd411820::D_411820(int flags)
-{
-    ((Td4118b0*)this)->Other_4118b0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td4119d0 {
-public:
-    void Other_4119d0();
-};
-class Sd4119B0 {
-public:
-    Sd4119B0* D_4119B0(int flags);
-};
-MATCH_FUNC(0x4119B0)
-Sd4119B0* Sd4119B0::D_4119B0(int flags)
-{
-    ((Td4119d0*)this)->Other_4119d0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td411a30 {
-public:
-    void Other_411a30();
-};
-class Sd411A10 {
-public:
-    Sd411A10* D_411A10(int flags);
-};
-MATCH_FUNC(0x411A10)
-Sd411A10* Sd411A10::D_411A10(int flags)
-{
-    ((Td411a30*)this)->Other_411a30();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td411c00 {
-public:
-    void Other_411c00();
-};
-class Sd411BB0 {
-public:
-    Sd411BB0* D_411BB0(int flags);
-};
-MATCH_FUNC(0x411BB0)
-Sd411BB0* Sd411BB0::D_411BB0(int flags)
-{
-    ((Td411c00*)this)->Other_411c00();
     if (flags & 1)
         sub_5F90B0((int)this);
     return this;
@@ -2307,57 +1416,6 @@ Sd411F60* Sd411F60::D_411F60(int flags)
     return this;
 }
 
-class Td41a460 {
-public:
-    void Other_41a460();
-};
-class Sd41A440 {
-public:
-    Sd41A440* D_41A440(int flags);
-};
-MATCH_FUNC(0x41A440)
-Sd41A440* Sd41A440::D_41A440(int flags)
-{
-    ((Td41a460*)this)->Other_41a460();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td41ada0 {
-public:
-    void Other_41ada0();
-};
-class Sd41AD00 {
-public:
-    Sd41AD00* D_41AD00(int flags);
-};
-MATCH_FUNC(0x41AD00)
-Sd41AD00* Sd41AD00::D_41AD00(int flags)
-{
-    ((Td41ada0*)this)->Other_41ada0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td41b240 {
-public:
-    void Other_41b240();
-};
-class Sd41B170 {
-public:
-    Sd41B170* D_41B170(int flags);
-};
-MATCH_FUNC(0x41B170)
-Sd41B170* Sd41B170::D_41B170(int flags)
-{
-    ((Td41b240*)this)->Other_41b240();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
 class Td41c330 {
 public:
     void Other_41c330();
@@ -2373,25 +1431,6 @@ Sd41BC60* Sd41BC60::D_41BC60(int flags)
     if (flags & 1)
         sub_5F90B0((int)this);
     return this;
-}
-
-// 0x408C20 — one-argument call on the field at +0x130, zero when null.
-class Tc4060B0 {
-public:
-    int Other_4060B0(int a1);
-};
-class Sc408C20 {
-public:
-    char pad_00[0x130];
-    Tc4060B0* field_130;          // +0x130
-    int M_408C20(int a1);
-};
-MATCH_FUNC(0x408C20)
-int Sc408C20::M_408C20(int a1)
-{
-    if (this->field_130)
-        return this->field_130->Other_4060B0(a1);
-    return 0;
 }
 
 // 0x41A3B0 — helper call then three-argument call on the subobject at +0xa4.
@@ -2413,10 +1452,7 @@ void Sb41A3B0::M_41A3B0(int a1)
 
 // 0x402990 — three-argument constructor wrapper with type word 0xa.
 extern char g_vt_61C62C;
-class Tc4095A0 {
-public:
-    void Other_4095A0(int a1, int a2, int a3);
-};
+#include "app/Tc4095A0.hpp"
 class Sc402990 {
 public:
     int vtable_00;                // +0
@@ -2509,84 +1545,7 @@ S409600* S409600::Init_409600(int a1, int a2)
     return this;
 }
 
-// 0x406670 — gate on a bool and two -1.0f bit patterns, dispatch slot +0x5C.
-class Sc406670 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vt_8();
-    virtual void Vt_9();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vat_5C(int v);
-
-    char pad_04[0xc];             // +0x04..+0x10
-    int field_10;                 // +0x10
-    char pad_14[0xc];             // +0x14..+0x20
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    void M_406670(bool a1);
-};
-MATCH_FUNC(0x406670)
-void Sc406670::M_406670(bool a1)
-{
-    if (a1)
-    {
-        if (this->field_10 == 0)
-        {
-            if (this->field_20 == (int)0xbf800000 || this->field_24 == (int)0xbf800000)
-            {
-                Vat_5C(1);
-                return;
-            }
-        }
-        Vat_5C(3);
-    }
-    else
-        Vat_5C(4);
-}
-
 extern void __stdcall sub_4098D0(void* a1);
-// 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
-class Sc407300 {
-public:
-    char pad_00[0x40];
-    int field_40;                 // +0x40
-    int field_44;                 // +0x44
-    int field_48;                 // +0x48
-    int field_4c;                 // +0x4C
-    int field_50;                 // +0x50
-    int field_54;                 // +0x54
-    void M_407300(void* a1);
-};
-MATCH_FUNC(0x407300)
-void Sc407300::M_407300(void* a1)
-{
-    sub_4098D0(a1);
-    sub_4BEBD0((int)a1, &this->field_40, 4);
-    sub_4BEBD0((int)a1, &this->field_44, 4);
-    sub_4BEBD0((int)a1, &this->field_48, 4);
-    sub_4BEBD0((int)a1, &this->field_4c, 4);
-    sub_4BEBD0((int)a1, &this->field_50, 4);
-    sub_4BEBD0((int)a1, &this->field_54, 4);
-}
 
 // 0x403F50 — clear six sub-fields then the +0x51 byte.
 class Sc403F50 {
@@ -2613,52 +1572,6 @@ void Sc403F50::M_403F50(void* a1)
     sub_4BEBD0((int)a1, &this->field_4c, 4);
     sub_4BEBD0((int)a1, &this->field_50, 1);
     sub_4BEBD0((int)a1, &this->field_51, 1);
-}
-
-// --- 0x406330: mode write + node/data derived value pair.
-class T406330Node {
-public:
-    char pad_00[0x14];
-    unsigned short field_14;      // +0x14
-};
-class T406330Data {
-public:
-    char pad_00[0xc];
-    void* field_0c;               // +0x0C
-};
-class T406330Value {
-public:
-    char pad_00[0x90];
-    int field_90;                 // +0x90
-    char pad_94[0x160 - 0x94];
-    int field_160;                // +0x160
-};
-class Sc406330 {
-public:
-    char pad_00[8];
-    T406330Data* field_08;        // +0x08
-    char field_0c;                // +0x0C
-    char pad_0d[0x2c - 0x0d];
-    int field_2c;                 // +0x2C
-    T406330Node* field_30;        // +0x30
-    char pad_34[0x40 - 0x34];
-    int field_40;                 // +0x40
-    void M_406330(char a1);
-};
-MATCH_FUNC(0x406330)
-void Sc406330::M_406330(char a1)
-{
-    this->field_0c = a1;
-    if (a1 == 6)
-    {
-        // Both branches store field_2c directly; field_40 then copies it
-        // (VC6 forwards the store through edx).
-        if (this->field_30->field_14 == 0x10)
-            this->field_2c = *(int*)(*(char**)((char*)this->field_08->field_0c + 0xa8) + 0x90);
-        else
-            this->field_2c = *(int*)(*(char**)((char*)this->field_08->field_0c + 0xa8) + 0x160);
-        this->field_40 = this->field_2c;
-    }
 }
 
 extern float g_61c584;
@@ -2764,42 +1677,6 @@ int Sc40A370::Get_40A370(int a1)
     return this->field_90[a1];
 }
 
-// 0x408830 — conditional call on the object referenced at +0x130.
-class T405F00 {
-public:
-    void Hook_405F00(int a1);     // unresolved callee at 0x405F00
-};
-class Sc408830 {
-public:
-    char pad_00[0x130];
-    void* field_130;              // +0x130
-    void M_408830(int a1);
-};
-MATCH_FUNC(0x408830)
-void Sc408830::M_408830(int a1)
-{
-    if (a1 != 0)
-        ((T405F00*)this->field_130)->Hook_405F00(a1);
-}
-
-// 0x408880 — conditional call on the object referenced at +0x130.
-class T405F50 {
-public:
-    void Hook_405F50(int a1);     // unresolved callee at 0x405F50
-};
-class Sc408880 {
-public:
-    char pad_00[0x130];
-    void* field_130;              // +0x130
-    void M_408880(int a1);
-};
-MATCH_FUNC(0x408880)
-void Sc408880::M_408880(int a1)
-{
-    if (a1 != 0)
-        ((T405F50*)this->field_130)->Hook_405F50(a1);
-}
-
 // 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C62Cf;
 extern void __stdcall sub_409600(int a1, int a2);
@@ -2825,47 +1702,6 @@ Sc4029C0* Sc4029C0::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
     this->field_20 = a3;
     this->field_24 = a4;
     this->field_28 = a5;
-    return this;
-}
-
-// 0x4073F0 — six-argument constructor wrapper with a field-default branch.
-extern char g_vt_61CD2Cf;
-class Sc4073F0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[2];
-    void* field_08;               // +8
-    char pad_0c[0x14];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[0xc];
-    int field_38;                 // +0x38
-    char pad_3c[4];
-    int field_40;                 // +0x40
-    Sc4073F0* Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6);
-};
-MATCH_FUNC(0x4073F0)
-Sc4073F0* Sc4073F0::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
-{
-    sub_409600(a1, 1);
-    this->field_20 = a2;
-    *(void**)this = &g_vt_61CD2Cf;
-    this->type_04 = 1;
-    this->field_24 = a3;
-    this->field_28 = a4;
-    this->field_40 = a5;
-    this->field_38 = a6;
-    if (a6 == 0)
-    {
-        int p = *(int*)((char*)this->field_08 + 8);
-        int c = *(int*)((char*)p + 0xc8);
-        if (c == 0)
-            this->field_38 = *(int*)((char*)p + 0x18);
-        else
-            this->field_38 = c;
-    }
     return this;
 }
 

@@ -4,6 +4,47 @@ extern void (*g_pfn_61c0b8)();
 extern void (*g_pfn_61c0bc)();
 extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td4b2e30 {
+public:
+    void Other_4b2e30();
+};
+class Sd4B2E10 {
+public:
+    Sd4B2E10* D_4B2E10(int flags);
+};
+
+// 0x4B3740 — store two arguments then vtable call with constant one.
+struct VT4B3740 {
+    char pad_00[0x20];
+    void (__stdcall *slot_20)(int a1);
+};
+class S4B3740 {
+public:
+    char pad_00[0x118];
+    int field_118;                // +0x118
+    int field_11c;                // +0x11c
+    void M_4B3740(int a1, int a2);
+};
+MATCH_FUNC(0x4B2E10)
+Sd4B2E10* Sd4B2E10::D_4B2E10(int flags)
+{
+    ((Td4b2e30*)this)->Other_4b2e30();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4B3740)
+void S4B3740::M_4B3740(int a1, int a2)
+{
+    this->field_118 = a1;
+    this->field_11c = a2;
+    ((VT4B3740*)*(void**)this)->slot_20(1);
+}
+
 MATCH_FUNC(0x4B32F0)
 void C_pnl_edit::M_4B32F0(int a1)
 {

@@ -10,7 +10,7 @@ The project runs **two tracks** over the same binary:
 | Track | What it is | State |
 |---|---|---|
 | **Executable track** (`Source/lifted/` + win32hle host) | pcrecomp mechanical lift of all 19,140 functions → 1.39M lines of state-machine C that compiles and *runs* under the portable Win32 host | Boots through CRT → ctors → EBUEula.dll → LANGUAGE.DLL → config strings → DirectX check → 800x600x8 DirectDraw + dsound; next stop mciSendCommandA (docs/bringup_log.md) |
-| **Readable track** (`Source/autopilot/`, `Source/verified/`, `Source/engine/`) | Hand/mechanically-portable decompilation from the Hex-Rays corpus, one function per file, differentially verified against the original bytes | 479 functions verified; ~150 named |
+| **Readable track** (`data/autopilot/`, `Source/verified/`, `Source/verified/`) | Hand/mechanically-portable decompilation from the Hex-Rays corpus, one function per file, differentially verified against the original bytes | 479 functions verified; ~150 named |
 
 **The lift is not meant to be cleaned up.** It is machine-generated
 ground truth — a semantic oracle, not source. Hand-cleaning 1.39M lines
@@ -166,7 +166,7 @@ cases per function; crash-on-both = model skip, any divergence = reject).
 | Second sweep | +51 |
 | **Total distinct verified** | **479** |
 
-Survivors live in `Source/autopilot/`; the 66 diverged functions are the
+Survivors live in `data/autopilot/`; the 66 diverged functions are the
 highest-value manual targets. The pipeline generalizes beyond leaf
 functions as argument models are added — the same harness the readable
 track uses for every promotion.

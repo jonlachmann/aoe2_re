@@ -4,11 +4,98 @@
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 extern short (__stdcall *g_61C2C0)(int a1);
 extern int __cdecl sub_5F90B0(int a1);
+#include "ui/T4A03B0.hpp"
 
-class T4A03B0 {
+
+class S4AF930 {
 public:
-    void Other_4A03B0();
+    char pad_00[0x2b8];
+    void Set_4AF930(int a, unsigned char b, unsigned char c,
+                    unsigned char d, unsigned char e, unsigned char f,
+                    unsigned char g);
 };
+class S4AF9F0 {
+public:
+    char pad_00[0x202];
+    int Get_4AF9F0();
+};
+
+class S4AFA00 {
+public:
+    char pad_00[0x202];
+    int Get_4AFA00();
+};
+
+class S4AFA10 {
+public:
+    char pad_00[0x202];
+    int Get_4AFA10();
+};
+
+class Td4af270 {
+public:
+    void Other_4af270();
+};
+class Sd4AF250 {
+public:
+    Sd4AF250* D_4AF250(int flags);
+};
+
+class Td4b2c40 {
+public:
+    void Other_4b2c40();
+};
+class Sd4B2C20 {
+public:
+    Sd4B2C20* D_4B2C20(int flags);
+};
+MATCH_FUNC(0x4AF250)
+Sd4AF250* Sd4AF250::D_4AF250(int flags)
+{
+    ((Td4af270*)this)->Other_4af270();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4AF930)
+void S4AF930::Set_4AF930(int a, unsigned char b, unsigned char c,
+                          unsigned char d, unsigned char e, unsigned char f,
+                          unsigned char g)
+{
+    *(int*)((char*)this + 0x2b8) = a;
+    *(unsigned char*)((char*)this + 0x2bc) = b;
+    *(unsigned char*)((char*)this + 0x2bd) = c;
+    *(unsigned char*)((char*)this + 0x2be) = d;
+    *(unsigned char*)((char*)this + 0x2bf) = e;
+    *(unsigned char*)((char*)this + 0x2c0) = f;
+    *(unsigned char*)((char*)this + 0x2c1) = g;
+}
+
+MATCH_FUNC(0x4AF9F0)
+int S4AF9F0::Get_4AF9F0()
+{
+    return *(short*)((char*)this + 0x202);
+}
+MATCH_FUNC(0x4AFA00)
+int S4AFA00::Get_4AFA00()
+{
+    int index = *(short*)((char*)this + 0x202);
+    return *(int*)((char*)this + 0xf8 + index * 4);
+}
+MATCH_FUNC(0x4AFA10)
+int S4AFA10::Get_4AFA10()
+{
+    int index = *(short*)((char*)this + 0x202);
+    return *(int*)((char*)this + 0x11c + index * 4);
+}
+MATCH_FUNC(0x4B2C20)
+Sd4B2C20* Sd4B2C20::D_4B2C20(int flags)
+{
+    ((Td4b2c40*)this)->Other_4b2c40();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
 
 // 0x4AF270 — release the 9 per-state text-line 1 and 2 pointers at +0x1A4/
 // +0x1C8, then the +0x208 owned block, reinstalling the 0x6224E4 vtable and

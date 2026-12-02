@@ -13,7 +13,7 @@ rea dx-ball showcase reconstruction.
 
 ## Verified functions
 
-### 1. `sub_40B600` — object position equality (`Source/engine/geom_compare.cpp`)
+### 1. `sub_40B600` — object position equality (`Source/verified/geom_compare.cpp`)
 
 `BOOL __cdecl f(const void* a, const void* b)` — compares world positions
 (floats at `obj+0x50`, `obj+0x54`).
@@ -25,7 +25,7 @@ rea dx-ball showcase reconstruction.
   `f(NaN, x) == 1`. Reproduced explicitly in the reconstruction.
 - `-0.0 == 0.0` → 1 (same as IEEE).
 
-### 2. `sub_40A3E0` — countdown field decrement (`Source/engine/countdown_field.cpp`)
+### 2. `sub_40A3E0` — countdown field decrement (`Source/verified/countdown_field.cpp`)
 
 `int __thiscall f(Obj* this)` — decrements the counter at `this+0x88`.
 

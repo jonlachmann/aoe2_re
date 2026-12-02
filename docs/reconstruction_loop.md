@@ -16,9 +16,9 @@ commit message.
 |---|---|---|
 | Staging | `Source/simple/*.cpp` | Old bodies. Mostly class-evidenced copies removed; non-class bodies still live here. |
 | Class-first code | `Source/<module>/<class>.hpp/.cpp` | Real, compiled bodies and markers. One class/subsystem per TU. |
-| Map | `Source/skeleton/**/*.h` | Generated declaration-only index for all recovered classes; never compiled, never marked. |
+| Map | `data/skeleton/**/*.h` | Generated declaration-only index for all recovered classes; never compiled, never marked. |
 
-`Source/skeleton` is refreshed by `Scripts/class_map.py`; it is not a staging
+`data/skeleton` is refreshed by `Scripts/class_map.py`; it is not a staging
 copy and must not be deleted as "old code".
 
 **`Source/simple` is not a required intermediate step.** It is historical
@@ -133,7 +133,7 @@ semantically provisional. Refine them in this order, verifying after each change
 
 Class-first migration bars:
 
-- Declarations for the work map stay generated in `Source/skeleton/`.
+- Declarations for the work map stay generated in `data/skeleton/`.
 - Class-first TUs carry their own layout declarations for compiled bodies.
 - A partial layout is acceptable during iteration; comments must distinguish
   proven fields from evidence-skeleton contents.

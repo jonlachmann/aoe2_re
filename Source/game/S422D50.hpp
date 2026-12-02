@@ -1,0 +1,22 @@
+// S422D50 — shared declaration (identical copies were in game/C_cluster_422A40.cpp, game/free_game.cpp)
+#pragma once
+
+// Family 0x422D*: three int arrays in one object:
+//   +0x04 : 10 entries (indices 1..9 used by the setters/getters)
+//   +0x2C : 10 entries (indices 1..9)
+//   +0x54 : 51 entries (indices 0..0x32)
+// Setters check i in [1,9]; getters check [0,9] / [0,0x32] and return 0 out of
+// range.
+class S422D50 {
+public:
+    char pad_00[4];
+    int arr_04[10];           // +0x04
+    int arr_2c[10];           // +0x2C
+    int arr_54[51];           // +0x54
+
+    void M_422D50(int i, int v);
+    void M_422D90(int i, int v);
+    int M_422D70(int i);
+    int M_422DB0(int i);
+    int M_422CE0(int i);
+};

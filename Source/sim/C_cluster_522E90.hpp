@@ -40,4 +40,5 @@ public:
     int M_522E30(T5230F0Span* first, T5230F0Span* last);  // unresolved: free a chain to the pool
     void M_5230F0(int x0, int x1, int y);
     void M_5237A0(int x0, int x1, int y);
+    void M_5239A0(C_cluster_522E90* a, C_cluster_522E90* b);
 };

@@ -1,0 +1,34 @@
+// Matrix3 — the engine 3x4 float matrix (declared in C_vt61CE24.hpp, used by
+// C_vt61CE24::Rotate_48F6A0). Its 0x4875xx-0x4876xx helpers live here;
+// 0x487580 (identity reset) is still in Source/ui/free_ui.cpp as S487580.
+#include "app/C_vt61CE24.hpp"
+
+extern float g_61c598;  // 1.0f
+
+// 0x4875B0 — axis-angle rotation (c = cos, s = sin, t = 1 - c) into the 3x3
+// part, translation column zeroed. The x*z and y*z products are named locals:
+// that keeps the original's dead `fst` of z*x and the in-place y*z multiply.
+MATCH_FUNC(0x4875B0)
+void Matrix3::Rotation_4875B0(float angle, Vector3* axis)
+{
+    float c = (float)cos(angle);
+    float t = g_61c598 - c;
+    float s = (float)sin(angle);
+    float x = axis->x;
+    float y = axis->y;
+    float z = axis->z;
+    m[3] = 0.0f;
+    m[7] = 0.0f;
+    m[11] = 0.0f;
+    m[0] = x * x * t + c;
+    m[1] = y * x * t - z * s;
+    float zx = z * x;
+    m[2] = zx * t + y * s;
+    m[4] = y * x * t + z * s;
+    m[5] = y * y * t + c;
+    float yz = y * z;
+    m[6] = yz * t - x * s;
+    m[8] = zx * t - y * s;
+    m[9] = yz * t + x * s;
+    m[10] = z * z * t + c;
+}

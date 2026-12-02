@@ -4,6 +4,51 @@
 extern void* g_6645c4;
 extern int (__stdcall *g_61C2A0)(int a1);
 
+MATCH_FUNC(0x407C20)
+int C_TribePopUpHelp::M_407C20(int a, int b, int c)
+{
+    (void)a; (void)b; (void)c;
+    return 0;
+}
+
+MATCH_FUNC(0x407C40)
+int C_TribePopUpHelp::M_407C40(int a, int b, int c, int d, int e)
+{
+    (void)a; (void)b; (void)c; (void)d; (void)e;
+    return 0;
+}
+
+// 0x4A0C10 — release the +0x20 subtree's +0x38 buffer through its +0x8C size,
+// append the +0x24 node, then optionally replay it with the +0xF3 byte.
+extern void (__stdcall *g_61c06c)(int a1, int a2);
+class T4A0C20 {
+public:
+    void M_460660(void* a1);
+    void M_460180(void* a1, int a2);
+};
+class S4A0C10 {
+public:
+    char pad_00[0x20];
+    void* field_20;               // +0x20 subtree
+    char node_24[0x8c - 0x24];    // +0x24..+0x8C
+    int field_8c;                 // +0x8C size
+    char pad_90[0xf3 - 0x90];
+    unsigned char field_f3;       // +0xF3
+    void M_4A0C10(int a1);
+};
+
+MATCH_FUNC(0x4A0C10)
+void S4A0C10::M_4A0C10(int a1)
+{
+    int* p = (int*)field_20;
+    int v = *(int*)((char*)p + 0x38);
+    if (v)
+        g_61c06c(v, field_8c);
+    ((T4A0C20*)field_20)->M_460660(node_24);
+    if (a1)
+        ((T4A0C20*)field_20)->M_460180(node_24, field_f3);
+}
+
 MATCH_FUNC(0x4A1E20)
 void C_TribePopUpHelp::M_4A1E20(int v)
 {

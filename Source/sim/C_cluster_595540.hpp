@@ -3,12 +3,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-struct S595540Node {
-    char pad_00[0x0C];
-    int field_C;                  // +0x0C
-    int field_10;                 // +0x10
-};
+#include "sim/S595540Node.hpp"
 
 class C_cluster_595540 {
 public:

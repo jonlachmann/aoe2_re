@@ -49,7 +49,10 @@ struct C_cluster_40F0C0_Node {
 // A rule as Eval_40E710 walks it: the 0x10-byte header followed by its
 // parse nodes (the layout of this+0x44 / this+0x54).
 struct C_cluster_40F0C0_RuleNodes {
-    char hdr[0x10];
+    char hdr[0xc];
+    unsigned char lhs_end;        // +0xc condition nodes [0, lhs_end)
+    unsigned char rhs_end;        // +0xd action nodes [lhs_end, rhs_end)
+    short pad_e;
     C_cluster_40F0C0_Node nodes[16]; // +0x10
 };
 
@@ -58,6 +61,7 @@ class C_cluster_40F0C0_Op2 {
 public:
     char pad_00[0xc];
 
+    void Call_409EC0(int a, int b, int c, int d);
     int Argc_409F40();
 };
 
@@ -107,6 +111,7 @@ public:
     int String_40DFE0(const char* s);
     int AddRule_40E100(int a, int b, C_cluster_40F0C0_Rule* r);
     int Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx);
+    int Fire_40E830(C_cluster_40F0C0_RuleNodes* r);
     int AddConst_40EC20(int a, const char* name, short value);
     int Load_40EF50(const char* name);
     int Next_40F1F0();

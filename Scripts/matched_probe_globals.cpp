@@ -7,7 +7,7 @@
 #include <cmath>
 
 #include "game/C_vt61E328.hpp"
-#include "gfx/C_vt61DA40.hpp"
+#include "app/C_vt61DA40.hpp"
 
 int main()
 {

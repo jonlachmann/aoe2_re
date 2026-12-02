@@ -24,6 +24,12 @@ for f in files:
     print(f)
 PY
 
+# drop objects of TUs that moved or were deleted (later stages glob *.o)
+sed 's|/|_|g;s|\.cpp$|.o|' "$LIST" > "$B/tus_obj.txt"
+for o in "$B"/Source_*.o; do
+  [ -e "$o" ] && ! grep -qxF "$(basename "$o")" "$B/tus_obj.txt" && rm -f "$o" "${o%.o}.err"
+done
+
 ok=0; bad=0
 for f in $(cat "$LIST"); do
   out=$B/$(echo "$f" | sed 's|/|_|g;s|\.cpp$|.o|')
@@ -270,8 +276,8 @@ else
 fi
 
 # Stage 3: portable guest-VA access layer (ADDR) under -DMATCHED_NATIVE.
-if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -I"$R/Source" \
-    -c "$R/Source/ui/C_vt6234C8.cpp" -o "$B/va_C_vt6234C8.o" \
+if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+    -I"$R/Source" -c "$R/Source/ui/C_vt6234C8.cpp" -o "$B/va_C_vt6234C8.o" \
     2>"$B/va_compile.err" &&
    "$CC" -std=c++98 -w -O2 -Wl,-no_pie -DMATCHED_NATIVE -I"$R/Source" \
     "$B/va_C_vt6234C8.o" "$B/matched_guest_image.o" "$R/Scripts/matched_probe_va.cpp" -o "$B/probe_va" \

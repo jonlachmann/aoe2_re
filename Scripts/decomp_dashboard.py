@@ -12,7 +12,7 @@ Sources (all measured, none hand-maintained):
   data/engine_strings.json     625 engine-debug strings, 148 with owners
   data/string_named_functions.json  11 string-named functions
   docs/symbol_map.md           scoped-assert names (Class::method)
-  Source/autopilot|verified|engine/*.c(pp)   reconstruction files on disk
+  data/autopilot|verified|engine/*.c(pp)   reconstruction files on disk
   Source/host/overrides.c      active overrides (weak-symbol pilot)
 
 Modules follow docs/matching_plan.md's map; a function is classified by, in
@@ -115,13 +115,14 @@ def recon_files():
     comment `sub_XXXXXXXX`."""
     found = {}
     subs = [(m, "promoted") for m in ("app", "win", "gfx", "data", "game", "net", "sound", "crt")]
-    subs += [("engine", "promoted"), ("verified", "promoted"), ("autopilot", "autoported")]
+    subs += [("verified", "promoted"), ("autopilot", "autoported")]
     for sub, state in subs:
-        d = os.path.join(ROOT, "Source", sub)
+        top = "data" if sub == "autopilot" else "Source"   # autopilot ports are generated
+        d = os.path.join(ROOT, top, sub)
         if not os.path.isdir(d):
             continue
         for fn in sorted(os.listdir(d)):
-            path = os.path.join("Source", sub, fn)
+            path = os.path.join(top, sub, fn)
             vas = set()
             text = open(os.path.join(d, fn), errors="replace").read()
             marked = {int(a, 16) for k, a in MARKER.findall(text)}
@@ -159,7 +160,7 @@ def classify(va, name, ida, scoped, strings, recon):
         m = re.match(r"Source/(\w+)/", sub)
         if m and m.group(1) in ("app", "win", "gfx", "data", "game", "net", "sound", "crt"):
             return m.group(1)                   # the module dir is the claim
-        if "/engine/" in sub or "/verified/" in sub:
+        if "/verified/" in sub:
             return "game"                       # refined by hand below
     if va < THISCOD_HI:
         return "thiscod"
@@ -249,7 +250,7 @@ def render_md(funcs, out_path):
                  f"**{sum(1 for f in funcs.values() if f['names'])}** | "
                  + " | ".join(f"**{gtot[s]}**" for s in states) + " |")
     lines.append("\n(`verified` = differentially tested vs original bytes; `promoted` = a "
-                 "hand-written readable file exists in `Source/engine|verified`; `matched` = "
+                 "hand-written readable file exists in `Source/verified`; `matched` = "
                  "byte-exact under VC6, `MATCH_FUNC` checked by `Scripts/match.py`; `active` = "
                  "wired in as an override in `Source/host/overrides.c`.)\n")
 

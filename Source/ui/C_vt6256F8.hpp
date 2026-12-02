@@ -6,6 +6,9 @@
 
 #include "Function.hpp"
 
+class C_pnl_btn;
+class T6256Label;
+
 class C_vt6256F8 {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
@@ -36,12 +39,24 @@ public:
     int field_7f0;
     int field_7f4;
     char pad_7f8[0x860 - 0x7f8];
-    class T4F6850Text* latency_860[8];
-    char pad_880[0xac8 - 0x880];
+    class T4F6850Text* latency_860[8];  // +0x860
+    class T4F6850Text* array_880[32];   // +0x880
+    class T4F6850Text* array_900[8];    // +0x900
+    class T4F6850Text* array_920[16];   // +0x920
+    class C_pnl_btn* array_960[8];      // +0x960
+    class C_pnl_btn* array_980[8];      // +0x980
+    char pad_9a0[0x9c0 - 0x9a0];
+    class T6256Label* array_9c0[8];     // +0x9c0
+    char pad_9e0[0xac8 - 0x9e0];
     class T4F6850Btn* field_ac8;
     char pad_acc[0xb9c - 0xacc];
     int field_b9c;
-    char pad_ba0[0xd60 - 0xba0];
+    char pad_ba0[0xbac - 0xba0];
+    int field_bac;                      // +0xBAC
+    char pad_bb0[0xbb4 - 0xbb0];
+    int field_bb4;                      // +0xBB4
+    int field_bb8;                      // +0xBB8
+    char pad_bba[0xd60 - 0xbbc];
     unsigned long field_d60;
     unsigned long field_d64;
     unsigned long latency_time_d68[8];
@@ -55,4 +70,7 @@ public:
     void M_4F9520(int a);
     int M_4F6850();
     int M_4FA920(int a, int b);
+    void M_4FA930(int index, int flag);
+    void M_4FA9E0(int index, int flag);
+    void M_4FAA80(int index, int flag);
 };

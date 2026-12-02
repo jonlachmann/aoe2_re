@@ -6,6 +6,82 @@ void C_vt622368::M_4AA5D0(int a, int b, int c)
     (void)a; (void)b; (void)c;
 }
 
+
+// 0x4ADF40 — reset four trailing short slots to -1.
+class S4ADF40 {
+public:
+    char pad_00[202*2];
+    __int16 field_194;            // self[202], word stride
+    __int16 field_196;            // self[203]
+    __int16 field_198;            // self[204]
+    __int16 field_19a;            // self[205]
+
+    int Reset_4ADF40();
+};
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+// 0x4AB240 — increment the dword at +0x10.
+class S4AB240 {
+public:
+    char pad_00[0x10];
+    int count_10;
+
+    void Inc_4AB240();
+};
+
+// 0x4AE910 — forward 1 through the object at +0x88.
+class T5DDB90 {
+public:
+    int Other_5DDB90(int a1);
+};
+class S4AE910 {
+public:
+    char pad_00[0x88];
+    T5DDB90* field_88;
+
+    int M_4AE910();
+};
+
+class Td4aab20 {
+public:
+    void Other_4aab20();
+};
+class Sd4AA5E0 {
+public:
+    Sd4AA5E0* D_4AA5E0(int flags);
+};
+MATCH_FUNC(0x4AA5E0)
+Sd4AA5E0* Sd4AA5E0::D_4AA5E0(int flags)
+{
+    ((Td4aab20*)this)->Other_4aab20();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4AB240)
+void S4AB240::Inc_4AB240()
+{
+    ++count_10;
+}
+
+MATCH_FUNC(0x4ADF40)
+int S4ADF40::Reset_4ADF40()
+{
+    int result = -1;
+    this->field_194 = -1;
+    this->field_196 = -1;
+    this->field_198 = -1;
+    this->field_19a = -1;
+    return result;
+}
+MATCH_FUNC(0x4AE910)
+int S4AE910::M_4AE910()
+{
+    return field_88->Other_5DDB90(1);
+}
+
 MATCH_FUNC(0x4AAFC0)
 void C_vt622368::M_4AAFC0(int a, int b, int c, int d, int e)
 {

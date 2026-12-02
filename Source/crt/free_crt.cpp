@@ -138,12 +138,7 @@ void Set_5F3200(S5F3200* obj)
     obj->field_10 = v;
     obj->field_14 = v;
 }
-
-struct Three46 {
-    int a;
-    int b;
-    int c;
-};
+#include "crt/Three46.hpp"
 
 class S46A980 {
 public:

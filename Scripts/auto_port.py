@@ -29,7 +29,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
 import capstone
 
 CORPUS = "corpus/pseudocode"
-OUTDIR = "Source/autopilot"
+OUTDIR = "data/autopilot"
 MINGW = "i686-w64-mingw32-g++"
 
 GLOBAL_TOKEN = re.compile(r"\b(off_|unk_|dword_|byte_|word_|flt_|dbl_|qword_|a[A-Z])")

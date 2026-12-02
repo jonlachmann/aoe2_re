@@ -28,6 +28,27 @@ extern char g_772215;
 extern int g_772218;
 extern char g_664544;
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td526980 {
+public:
+    void Other_526980();
+};
+class Sd526900 {
+public:
+    Sd526900* D_526900(int flags);
+};
+MATCH_FUNC(0x526900)
+Sd526900* Sd526900::D_526900(int flags)
+{
+    ((Td526980*)this)->Other_526980();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 // 0x526E10 — init: bind unit/owner, reset draw state, take a fresh object id,
 // pick a random starting frame and place at (x, y, z).
 MATCH_FUNC(0x526E10)

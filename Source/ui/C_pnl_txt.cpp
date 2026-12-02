@@ -45,6 +45,27 @@ extern void (__stdcall *cv_61c06c)(int a1, int a2);
 extern int (__stdcall *cv_61C038)(void* a1, int a2);
 extern void (__stdcall *cv_61C074)(int a1, int a2);
 
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td4ba100 {
+public:
+    void Other_4ba100();
+};
+class Sd4BA0E0 {
+public:
+    Sd4BA0E0* D_4BA0E0(int flags);
+};
+MATCH_FUNC(0x4BA0E0)
+Sd4BA0E0* Sd4BA0E0::D_4BA0E0(int flags)
+{
+    ((Td4ba100*)this)->Other_4ba100();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 // 0x4BC260 — slot 12 (pnl_txt::draw). Zero the +0x38 result; return when the
 // +0x20 surface, +0x70 or +0x6C gates are clear. Otherwise run slot 10 and the
 // +0x4BC360 background, take the surface DC (0x653874 marker), and when the DC

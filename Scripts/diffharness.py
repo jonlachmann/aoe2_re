@@ -182,7 +182,7 @@ def test_countdown_tick(recon_code, recon_entry, cases):
 def build_recon():
     """Compile the reconstruction .cpp to raw x86 bytes; return (bytes, entry_off)."""
     import capstone
-    src_path = "Source/engine/geom_compare.cpp"
+    src_path = "Source/verified/geom_compare.cpp"
     with tempfile.TemporaryDirectory() as td:
         obj = os.path.join(td, "geom.o")
         subprocess.run(["i686-w64-mingw32-g++", "-O2", "-fno-exceptions",
@@ -254,7 +254,7 @@ def main():
 
     print("\n[3] countdown_tick (thiscall) fuzzing")
     import subprocess
-    src2 = "Source/engine/countdown_field.cpp"
+    src2 = "Source/verified/countdown_field.cpp"
     with tempfile.TemporaryDirectory() as td:
         obj = os.path.join(td, "countdown.o")
         subprocess.run(["i686-w64-mingw32-g++", "-O2", "-fno-exceptions",

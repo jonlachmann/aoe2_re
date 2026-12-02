@@ -63,6 +63,33 @@ public:
     void Base_4A1160();
     int HandleIdle_5ACC70();
 };
+#include "sim/S5AGetBulk.hpp"
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td5ac410 {
+public:
+    void Other_5ac410();
+};
+class Sd5AC3F0 {
+public:
+    Sd5AC3F0* D_5AC3F0(int flags);
+};
+MATCH_FUNC(0x5AC3F0)
+Sd5AC3F0* Sd5AC3F0::D_5AC3F0(int flags)
+{
+    ((Td5ac410*)this)->Other_5ac410();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
+MATCH_FUNC(0x5AC760)
+int S5AGetBulk::Get_5AC760()
+{
+    return *(int*)((char*)this + 0x104);
+}
 
 // 0x5ACC70 — tpnl_tim idle tick: base idle, compute the value for the mode
 // (+0x104) into +0x124, and redraw self and +0x40 when it changed.

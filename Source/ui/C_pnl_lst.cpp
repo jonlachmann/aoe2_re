@@ -17,18 +17,12 @@ class S4B8C30 {
 public:
     void Set_4B8C30(int a, int b, int c, int d, int e);
 };
-class S4BD5A0 {
-public:
-    int M_4BD5A0();
-};
+#include "ui/S4BD5A0.hpp"
 class S4BD490 {
 public:
     int M_4BD490();
 };
-class S4BD5E0 {
-public:
-    void M_4BD5E0();
-};
+#include "ui/S4BD5E0.hpp"
 
 class C_vt622744 {
 public:

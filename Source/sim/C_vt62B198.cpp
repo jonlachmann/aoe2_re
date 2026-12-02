@@ -1,5 +1,26 @@
 #include "C_vt62B198.hpp"
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td598350 {
+public:
+    void Other_598350();
+};
+class Sd597A20 {
+public:
+    Sd597A20* D_597A20(int flags);
+};
+MATCH_FUNC(0x597A20)
+Sd597A20* Sd597A20::D_597A20(int flags)
+{
+    ((Td598350*)this)->Other_598350();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 MATCH_FUNC(0x598350)
 void C_vt62B198::Init_598350()
 {

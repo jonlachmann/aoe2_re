@@ -10,6 +10,226 @@ extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
+extern int __cdecl sub_5F90B0(int a1);
+
+class S44SetBulk {
+public:
+    void SetInt_44CFC0(int v);
+};
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td447530 {
+public:
+    void Other_447530();
+};
+class Sd447510 {
+public:
+    Sd447510* D_447510(int flags);
+};
+
+class Td448960 {
+public:
+    void Other_448960();
+};
+class Sd448940 {
+public:
+    Sd448940* D_448940(int flags);
+};
+
+class Td44a260 {
+public:
+    void Other_44a260();
+};
+class Sd44A240 {
+public:
+    Sd44A240* D_44A240(int flags);
+};
+
+class Td44b470 {
+public:
+    void Other_44b470();
+};
+class Sd44B3E0 {
+public:
+    Sd44B3E0* D_44B3E0(int flags);
+};
+
+class Td44c170 {
+public:
+    void Other_44c170();
+};
+class Sd44C150 {
+public:
+    Sd44C150* D_44C150(int flags);
+};
+
+class Td44c7f0 {
+public:
+    void Other_44c7f0();
+};
+class Sd44C7D0 {
+public:
+    Sd44C7D0* D_44C7D0(int flags);
+};
+
+class Td44cf00 {
+public:
+    void Other_44cf00();
+};
+class Sd44CEE0 {
+public:
+    Sd44CEE0* D_44CEE0(int flags);
+};
+
+class Td44d3c0 {
+public:
+    void Other_44d3c0();
+};
+class Sd44D3A0 {
+public:
+    Sd44D3A0* D_44D3A0(int flags);
+};
+
+class Td44e2f0 {
+public:
+    void Other_44e2f0();
+};
+class Sd44E2D0 {
+public:
+    Sd44E2D0* D_44E2D0(int flags);
+};
+
+class Td44ef20 {
+public:
+    void Other_44ef20();
+};
+class Sd44EF00 {
+public:
+    Sd44EF00* D_44EF00(int flags);
+};
+
+class Td4511a0 {
+public:
+    void Other_4511a0();
+};
+class Sd451180 {
+public:
+    Sd451180* D_451180(int flags);
+};
+
+class Td45c8b0 {
+public:
+    void Other_45c8b0();
+};
+class Sd45BDA0 {
+public:
+    Sd45BDA0* D_45BDA0(int flags);
+};
+MATCH_FUNC(0x447510)
+Sd447510* Sd447510::D_447510(int flags)
+{
+    ((Td447530*)this)->Other_447530();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x448940)
+Sd448940* Sd448940::D_448940(int flags)
+{
+    ((Td448960*)this)->Other_448960();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x44A240)
+Sd44A240* Sd44A240::D_44A240(int flags)
+{
+    ((Td44a260*)this)->Other_44a260();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x44B3E0)
+Sd44B3E0* Sd44B3E0::D_44B3E0(int flags)
+{
+    ((Td44b470*)this)->Other_44b470();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x44C150)
+Sd44C150* Sd44C150::D_44C150(int flags)
+{
+    ((Td44c170*)this)->Other_44c170();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x44C7D0)
+Sd44C7D0* Sd44C7D0::D_44C7D0(int flags)
+{
+    ((Td44c7f0*)this)->Other_44c7f0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x44CEE0)
+Sd44CEE0* Sd44CEE0::D_44CEE0(int flags)
+{
+    ((Td44cf00*)this)->Other_44cf00();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
+MATCH_FUNC(0x44CFC0)
+void S44SetBulk::SetInt_44CFC0(int v)
+{
+    *(int*)((char*)this + 0x804) = v;
+}
+MATCH_FUNC(0x44D3A0)
+Sd44D3A0* Sd44D3A0::D_44D3A0(int flags)
+{
+    ((Td44d3c0*)this)->Other_44d3c0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x44E2D0)
+Sd44E2D0* Sd44E2D0::D_44E2D0(int flags)
+{
+    ((Td44e2f0*)this)->Other_44e2f0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x44EF00)
+Sd44EF00* Sd44EF00::D_44EF00(int flags)
+{
+    ((Td44ef20*)this)->Other_44ef20();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x451180)
+Sd451180* Sd451180::D_451180(int flags)
+{
+    ((Td4511a0*)this)->Other_4511a0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x45BDA0)
+Sd45BDA0* Sd45BDA0::D_45BDA0(int flags)
+{
+    ((Td45c8b0*)this)->Other_45c8b0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 MATCH_FUNC(0x4A0890)
 void C_TRIBE_Screen_Options::M_4A0890(int a1, int a2, int a3, int a4)
 {
@@ -578,9 +798,7 @@ int C_TRIBE_Screen_Options::M_4A0460(int a1, int a2, int a3, int a4, int a5,
     }
     return 1;
 }
-
-// Helpers for the shared slot +0x48 input dispatcher (0x4A0CD0).
-class S49GetBulk { public: int Get_49FFA0(); };
+#include "ui/S49GetBulk.hpp"
 class S47D9F0 { public: int Get_47D9F0(); };
 class C_cluster_47DA00 { public: int Get_47DA00(); };
 class C_vt61CE24 { public: int Get_48F970(); };

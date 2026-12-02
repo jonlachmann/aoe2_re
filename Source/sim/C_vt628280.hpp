@@ -5,11 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-class T409630 {
-public:
-    void Init_409630();
-};
+#include "sim/T409630.hpp"
 
 class C_vt628280 {
 public:

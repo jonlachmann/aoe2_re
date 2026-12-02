@@ -140,6 +140,7 @@ public:
     int M_48AB80();
     int Track_48ACF0();
     void Draw_48B000(int force);
+    void Erase_48B300();
     void DrawPrimary_48B5B0();
     int MapError_48B8D0(long hr);
 };

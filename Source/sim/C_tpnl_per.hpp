@@ -5,11 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-class T4A03B0 {
-public:
-    void Init_4A03B0();
-};
+#include "ui/T4A03B0.hpp"
 
 class C_tpnl_per {
 public:

@@ -31,6 +31,27 @@ int C_cluster_40F0C0::Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx)
     return 0;
 }
 
+// Evaluate every condition node of the rule (stop on the first false), then
+// run its action nodes through the 12-byte action table at +0x18.
+MATCH_FUNC(0x40E830)
+int C_cluster_40F0C0::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
+{
+#ifndef MATCHED_NATIVE
+    int i = 0;
+    while (i < r->lhs_end) {
+        if (!Eval_40E710(r, &i))
+            return 0;
+    }
+    for (i = r->lhs_end; i < r->rhs_end; i++) {
+        C_cluster_40F0C0_Node* n = &r->nodes[i];
+        ops2[n->id].Call_409EC0(n->arg[0], n->arg[1], n->arg[2], n->arg[3]);
+    }
+    return 1;
+#else
+    return 0;
+#endif
+}
+
 // 0x410710 — operator call. kind 1 dispatches through argc_0c (0..4 leading
 // arguments), kind 2 memoizes a nullary call, otherwise the last value is
 // returned. The stored fn_10 is called with the selected number of arguments.

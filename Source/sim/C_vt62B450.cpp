@@ -1,5 +1,26 @@
 #include "C_vt62B450.hpp"
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td59b890 {
+public:
+    void Other_59b890();
+};
+class Sd59B850 {
+public:
+    Sd59B850* D_59B850(int flags);
+};
+MATCH_FUNC(0x59B850)
+Sd59B850* Sd59B850::D_59B850(int flags)
+{
+    ((Td59b890*)this)->Other_59b890();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 MATCH_FUNC(0x59B890)
 void C_vt62B450::Init_59B890()
 {

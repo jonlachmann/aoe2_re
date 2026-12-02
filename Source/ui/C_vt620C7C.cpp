@@ -26,6 +26,194 @@ float C_vt620C7C::Get_473CA0()
 {
     return *(float*)((char*)this + 0xf4);
 }
+#include "ui/S47GetBulk.hpp"
+
+// sub_474400 (VA 0x474400) - member getter: dword id of the object at +0xf8,
+// bounded by its signed word count at +8; 0 for id -1 or out of range.
+class S474400 {
+public:
+    char pad_00[0xf8];
+    char* field_f8;
+    int M_474400(short id);
+};
+
+// sub_47A910 (VA 0x47A910, 0x11 bytes) - member: stores the arg byte at +0x5a
+// only when the +0x5b flag byte is 0.
+class S47A910 {
+public:
+    void M_47A910(unsigned char v);
+};
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+// 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
+extern void sub_474AB0();
+
+// 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
+class S4778B0 {
+public:
+    void M_4778B0();
+};
+
+// 0x476F60 — install the vtable at 0x621028 then forward.
+extern char g_vt_621028;
+#include "ui/T475980.hpp"
+class S476F60 {
+public:
+    void M_476F60();
+};
+
+class Td474250 {
+public:
+    void Other_474250();
+};
+class Sd473CB0 {
+public:
+    Sd473CB0* D_473CB0(int flags);
+};
+
+class Td475980 {
+public:
+    void Other_475980();
+};
+class Sd474D70 {
+public:
+    Sd474D70* D_474D70(int flags);
+};
+
+class Td476f60 {
+public:
+    void Other_476f60();
+};
+class Sd476B90 {
+public:
+    Sd476B90* D_476B90(int flags);
+};
+
+class Td4778b0 {
+public:
+    void Other_4778b0();
+};
+class Sd4772D0 {
+public:
+    Sd4772D0* D_4772D0(int flags);
+};
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+
+// 0x4771A0 — helper call then three-argument call on the subobject at +0x16d.
+class Ta476350 {
+public:
+    void Other_476350(int a1);
+};
+class Sb4771A0 {
+public:
+    void M_4771A0(int a1);
+};
+
+// 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
+class Ta474CB0 {
+public:
+    void Other_474CB0(int a1);
+};
+class Sb477C60 {
+public:
+    void M_477C60(int a1);
+};
+
+// 0x4745D0 — helper then two subobject appends at +0x100 and +0x104.
+class Ta477C60 {
+public:
+    void Other_477C60(int a1);
+};
+class Sc4745D0 {
+public:
+    void M_4745D0(int a1);
+};
+MATCH_FUNC(0x473CB0)
+Sd473CB0* Sd473CB0::D_473CB0(int flags)
+{
+    ((Td474250*)this)->Other_474250();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
+MATCH_FUNC(0x474400)
+int S474400::M_474400(short id)
+{
+    if (id != -1 && id < *(short*)(field_f8 + 8))
+        return (*(int**)(field_f8 + 4))[id];
+    return 0;
+}
+MATCH_FUNC(0x4745D0)
+void Sc4745D0::M_4745D0(int a1)
+{
+    ((Ta477C60*)this)->Other_477C60(a1);
+    sub_4BEBD0(a1, (char*)this + 0x100, 4);
+    sub_4BEBD0(a1, (char*)this + 0x104, 4);
+}
+MATCH_FUNC(0x474D70)
+Sd474D70* Sd474D70::D_474D70(int flags)
+{
+    ((Td475980*)this)->Other_475980();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x476B90)
+Sd476B90* Sd476B90::D_476B90(int flags)
+{
+    ((Td476f60*)this)->Other_476f60();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x476F60)
+void S476F60::M_476F60()
+{
+    *(void**)this = &g_vt_621028;
+    ((T475980*)this)->Other_475980();
+}
+MATCH_FUNC(0x4771A0)
+void Sb4771A0::M_4771A0(int a1)
+{
+    ((Ta476350*)this)->Other_476350(a1);
+    sub_4BEBD0(a1, (char*)this + 0x16d, 1);
+}
+MATCH_FUNC(0x4772D0)
+Sd4772D0* Sd4772D0::D_4772D0(int flags)
+{
+    ((Td4778b0*)this)->Other_4778b0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4778B0)
+void S4778B0::M_4778B0()
+{
+    *(void**)this = (void*)0x621110;
+    sub_474AB0();
+}
+MATCH_FUNC(0x477C60)
+void Sb477C60::M_477C60(int a1)
+{
+    ((Ta474CB0*)this)->Other_474CB0(a1);
+    sub_4BEBD0(a1, (char*)this + 0xd0, 4);
+}
+
+MATCH_FUNC(0x47A910)
+void S47A910::M_47A910(unsigned char v)
+{
+    if (*(unsigned char*)((char*)this + 0x5b) == 0)
+        *(unsigned char*)((char*)this + 0x5a) = v;
+}
+
+MATCH_FUNC(0x47ADA0)
+int S47GetBulk::Get_47ADA0()
+{
+    return *(int*)((char*)this + 0xa8);
+}
 
 MATCH_FUNC(0x477990)
 float C_vt620C7C::Get_477990(int unused)

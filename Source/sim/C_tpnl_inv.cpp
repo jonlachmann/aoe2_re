@@ -59,6 +59,47 @@ public:
     int HandleIdle_5A6F90();
 };
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td5a6ac0 {
+public:
+    void Other_5a6ac0();
+};
+class Sd5A6A80 {
+public:
+    Sd5A6A80* D_5A6A80(int flags);
+};
+
+// 0x5A6AA0 — store two arguments then vtable call with constant one.
+struct VT5A6AA0 {
+    char pad_00[0x20];
+    void (__stdcall *slot_20)(int a1);
+};
+class S5A6AA0 {
+public:
+    char pad_00[0x128];
+    int field_128;                // +0x128
+    int field_12c;                // +0x12c
+    void M_5A6AA0(int a1, int a2);
+};
+MATCH_FUNC(0x5A6A80)
+Sd5A6A80* Sd5A6A80::D_5A6A80(int flags)
+{
+    ((Td5a6ac0*)this)->Other_5a6ac0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x5A6AA0)
+void S5A6AA0::M_5A6AA0(int a1, int a2)
+{
+    this->field_128 = a1;
+    this->field_12c = a2;
+    ((VT5A6AA0*)*(void**)this)->slot_20(1);
+}
+
 // 0x5A6F90 — tpnl_inv idle tick: base idle; while the game runs (state
 // 4..7) with a player, toggle the blink phase every 750 ms and, every +0x120
 // ms, re-read the player's resources and redraw when any changed.

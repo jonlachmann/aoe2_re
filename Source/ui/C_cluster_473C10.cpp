@@ -333,3 +333,102 @@ int TMasterMovingObj::Load_477570(int fd, void** tbl2, void** tbl3)
     return 1;
 #endif
 }
+#include "ui/S4781E0Entry.hpp"
+#include "ui/S4781E0.hpp"
+
+// 0x477EA0 — copy the base object-type record (type byte 10) from src.
+void __cdecl sub_499C40(void** a1, char* a2);
+MATCH_FUNC(0x477EA0)
+int S4781E0::Copy_477EA0(S4781E0* src)
+{
+#ifndef MATCHED_NATIVE
+    short i;
+    type = 10;
+    fb0 = src->fb0;
+    fc = src->fc;
+    fe = src->fe;
+    f12 = f10 = src->f10;
+    f14 = f10;
+    f16 = src->f16;
+    f18 = src->f18;
+    f1c = src->f1c;
+    f20 = src->f20;
+    f24 = src->f24;
+    f28 = src->f28;
+    f2a = src->f2a;
+    f2c = src->f2c;
+    f30 = src->f30;
+    f34 = src->f34;
+    f38 = src->f38;
+    f3c = src->f3c;
+    f44 = src->f44;
+    f4c = src->f4c;
+    f50 = src->f50;
+    f52 = src->f52;
+    f53 = src->f53;
+    f54 = src->f54;
+    f56 = src->f56;
+    f58 = src->f58;
+    f5a = src->f5a;
+    f5b = src->f5b;
+    f5c = src->f5c;
+    f5e = src->f5e;
+    f60 = src->f60;
+    f62 = src->f62;
+    f64 = src->f64;
+    f68 = src->f68;
+    f6c = src->f6c;
+    f6d = src->f6d;
+    f6e = src->f6e;
+    f70 = src->f70;
+    f84 = src->f84;
+    f88 = src->f88;
+    f93 = src->f93;
+    f94 = src->f94;
+    f95 = src->f95;
+    f96 = src->f96;
+    f97 = src->f97;
+    f8c = src->f8c;
+    f40 = src->f40;
+    f48 = src->f48;
+    f99 = src->f99;
+    f9a = src->f9a;
+    f98 = src->f98;
+    fa4 = src->fa4;
+    fa8 = src->fa8;
+    fac = src->fac;
+    fb1 = src->fb1;
+    fb2 = src->fb2;
+    fb3 = src->fb3;
+    fb4 = src->fb4;
+    fb5 = src->fb5;
+    fb8 = src->fb8;
+    fbc = src->fbc;
+    fc0 = src->fc0;
+    fa0 = src->fa0;
+    fa1 = src->fa1;
+    fa2 = src->fa2;
+    for (i = 0; i < 3; i++)
+    {
+        f72[i] = src->f72[i];
+        f78[i] = src->f78[i];
+        f90[i] = src->f90[i];
+    }
+    f9b = src->f9b;
+    if (f9b > 0)
+    {
+        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
+        for (i = 0; i < f9b; i++)
+        {
+            f9c[i].ptr = src->f9c[i].ptr;
+            f9c[i].b4 = src->f9c[i].b4;
+            f9c[i].b5 = src->f9c[i].b5;
+        }
+    }
+    else
+        f9c = 0;
+    buf8 = 0;
+    sub_499C40(&buf8, (char*)src->buf8);
+#endif
+    return 1;
+}

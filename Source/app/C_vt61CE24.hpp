@@ -123,7 +123,16 @@ class C_vt61CE24;
 // Forward target used by the 0x407E30/407FB0/408010/408030 wrappers.
 class T4058C0Target {
 public:
+    virtual void Vt_00();
+    virtual void Vt_04();
+    virtual void Vt_08();
+    virtual void Vt_0C();         // slot +0x0C (0x4088C0)
+    virtual unsigned char State_10();  // slot +0x10 (0x4088C0)
+    char pad_04[4];
+    void* field_08;               // +0x08 (0x4088C0)
+
     void Clear_4058C0();          // unresolved callee at 0x4058C0
+    void Hook_405FD0();           // unresolved callee at 0x405FD0
     void Clear_405860();          // unresolved callee at 0x405860
     void Method_405880(void* a1); // unresolved callee at 0x405880
 };
@@ -266,6 +275,40 @@ struct T48CF00Owner {
     T48CF00Graphic** field_74;    // +0x74
     char pad_78[0x8c - 0x78];
     T48CF00Proto* field_8c;       // +0x8c
+};
+
+// Types used by Range_48F860 (0x48F860).
+class T48F860Target {
+public:
+    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
+    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
+    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
+    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
+    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
+    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
+    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
+    virtual void Vt_28(); virtual void Vt_29();
+    virtual int Kind_78();        // slot +0x78
+    char pad_04[0xb0 - 4];
+    float field_b0;               // +0xB0
+    int M_46C0E0(int player);
+    int M_46C690(int player);
+};
+class T48F860World {
+public:
+    T48F860Target* Find_5EB0F0(int id);
+};
+struct T48F860Owner {
+    char pad_00[0x8c];
+    T48F860World* world_8c;       // +0x8C
+};
+struct T48F860Proto {             // [this+0x08]
+    char pad_00[0xc4];
+    float range_c4;               // +0xC4
+};
+struct T48F860Sub {               // [this+0x10]
+    char pad_00[0x64];
+    float scale_64;               // +0x64
 };
 
 class C_vt61CE24 {
@@ -467,7 +510,7 @@ public:
     virtual void slot_192();
     virtual void slot_193();
     virtual void Vat_308(void* a1, int a2, int a3, int a4, int a5, int a6);
-    virtual void slot_195();
+    virtual void Vat_30C(short id);  // slot +0x30C (0x4088C0)
     virtual void slot_196();
     virtual void slot_197();
     virtual void slot_198();
@@ -477,7 +520,7 @@ public:
     virtual int M_407E80(int a1, int a2, int a3, int a4, int a5);  // slot +0x328
     virtual void* Vat_32C();
 
-    char pad_04[8 - 4];
+    int field_04;                 // +0x04 owning player id
     void* field_08;               // +0x08, generic subobject pointer
     int field_0C;                 // +0x0C
     void* field_10;               // +0x10, generic subobject pointer
@@ -494,13 +537,16 @@ public:
     float field_3C;               // +0x3C
     float field_40;               // +0x40
     int field_44;                 // +0x44
-    char pad_48[0x4C - 0x48];
+    unsigned char state_48;       // +0x48
+    char pad_49[0x4C - 0x49];
     unsigned short field_4C;      // +0x4C
     char byte_4e;                 // +0x4E
     char field_4F;                // +0x4F
     char pad_50[0x76 - 0x50];
     char field_76;                // +0x76
-    char pad_77[0xA4 - 0x77];
+    char pad_77[0x78 - 0x77];
+    int field_78;                 // +0x78 target object id
+    char pad_7c[0xA4 - 0x7C];
     float field_A4;               // +0xA4
     float field_A8;               // +0xA8, trail distance carry
     char pad_AC[0xB8 - 0xAC];
@@ -531,6 +577,9 @@ public:
     void Hook_48C330(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C330
 
     void M_408060(void* a1, int a2, int a3, int a4);
+    unsigned char Base_48D490();  // base update (0x48D490)
+    void Post_48D550();           // 0x48D550
+    unsigned char Update_4088C0();
     float SetLocation_529E50(float x, float y, float z);  // base-class method (C_vt627094)
     float SetLocation_48CF00(float x, float y, float z);
     int UpdateSpeed_491CF0(Vector3* target, float t, int mode);
@@ -574,9 +623,12 @@ public:
     float M_48F470();
     float M_48F520();
     void Rotate_48F6A0(float angle);
+    float Range_48F860(float a1, float a2, float a3, int a4);
     void M_48F950(int v);
     int Get_48F970();
     double Get_4919A0(int unused);
+    int Dir_4919E0(Vector3* a, Vector3* b, Vector3* out);
+    float TurnAngle_491AA0(Vector3* a, Vector3* b, float scale, int* clamped);
     int Classify_491B50(Vector3* a, Vector3* b, Vector3* c);
     Vector3 Project_492040(Vector3* dir, float t);
     int IsMode_52C620(int mode);  // 0x52C620, not yet reconstructed

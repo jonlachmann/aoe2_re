@@ -1,5 +1,141 @@
 #include "C_vt62B5A0.hpp"
 
+// Types used by 0x5A0F60.
+struct T5A0F60Proto {
+    char pad_00[4];
+    unsigned char kind_04;        // +0x04
+    char pad_05[0x16 - 5];
+    short id_16;                  // +0x16
+    char pad_18[0x1fa - 0x18];
+    short field_1fa;              // +0x1FA
+};
+struct T5A0F60Obj {
+    char pad_00[4];
+    int id_04;                    // +0x04
+    T5A0F60Proto* proto_08;       // +0x08
+};
+class T5A0F60List {
+public:
+    void M_5502B0(T5A0F60Obj* obj, int flag);
+};
+class T5A0F60View {
+public:
+    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
+    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
+    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
+    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
+    virtual void Add_40(T5A0F60Obj* obj);   // slot +0x40
+    char pad_04[0x104 - 4];
+    T5A0F60List list_104;         // +0x104
+};
+class T5A0F60Set {
+public:
+    void Add_499D90(T5A0F60Obj* obj);
+};
+struct T5A0F60Game {
+    char pad_00[0x29];
+    unsigned char mode_29;        // +0x29
+};
+struct T5A0F60Self {
+    char pad_00[0x8c];
+    T5A0F60Game* game_8c;         // +0x8C
+    char pad_90[0x1068 - 0x90];
+    T5A0F60View* view_1068;       // +0x1068
+    char pad_106c[0x1bd8 - 0x106c];
+    T5A0F60Set* set_1bd8;         // +0x1BD8 ids 0x2A/0x2B
+    char pad_1bdc[0x1c00 - 0x1bdc];
+    T5A0F60Set* set_1c00;         // +0x1C00 kind 0x50 with +0x1FA >= 0
+};
+
+
+class S5A02C0Row {
+public:
+    char pad_00[0x5a];
+    unsigned char field_5a;
+};
+
+class S5A02C0 {
+public:
+    char pad_00[0x74];
+    S5A02C0Row** array_74;
+    int Check_5A02C0(int index);
+};
+
+// 0x59D7F0 — tail-call forwarder to 0x4AC4B0.
+extern void sub_4AC4B0();
+
+// 0x5A10E0 — thiscall wrapper around the cdecl helper at 0x55A0D0.
+extern void __cdecl sub_55A0D0(int a1);
+class S5A10E0 {
+public:
+    void M_5A10E0(int a1);
+};
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td59cbe0 {
+public:
+    void Other_59cbe0();
+};
+class Sd59C5E0 {
+public:
+    Sd59C5E0* D_59C5E0(int flags);
+};
+MATCH_FUNC(0x59C5E0)
+Sd59C5E0* Sd59C5E0::D_59C5E0(int flags)
+{
+    ((Td59cbe0*)this)->Other_59cbe0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x59D7F0)
+void __cdecl sub_59D7F0()
+{
+    sub_4AC4B0();
+}
+
+MATCH_FUNC(0x5A02C0)
+int S5A02C0::Check_5A02C0(int index)
+{
+    S5A02C0Row* row = array_74[index];
+    if ((row != 0 && row->field_5a != 0) || index == 0x6d)
+        return 1;
+    return 0;
+}
+MATCH_FUNC(0x5A10E0)
+void S5A10E0::M_5A10E0(int a1)
+{
+    sub_55A0D0(a1);
+}
+
+// 0x5A0F60 — vtable +0x110: base add (0x4AE810), then (unless proto id 11)
+// register the object with the +0x1068 view and its +0x104 list (flag 0 in
+// game modes 2/3), and with the +0x1BD8 / +0x1C00 sets by proto id/kind.
+MATCH_FUNC(0x5A0F60)
+int C_vt62B5A0::M_5A0F60(void* obj, int a2, int a3)
+{
+    T5A0F60Obj* o = (T5A0F60Obj*)obj;
+    T5A0F60Self* self = (T5A0F60Self*)this;
+    int r = Base_4AE810(o, a2, a3);
+    if (o->proto_08->id_16 == 11)
+        return r;
+    if (self->view_1068 && o->id_04 >= 0)
+    {
+        self->view_1068->Add_40(o);
+        int flag = 1;
+        if (self->game_8c->mode_29 == 2 || self->game_8c->mode_29 == 3)
+            flag = 0;
+        self->view_1068->list_104.M_5502B0(o, flag);
+    }
+    if (o->proto_08->id_16 == 0x2a || o->proto_08->id_16 == 0x2b)
+        self->set_1bd8->Add_499D90(o);
+    if (o->proto_08->kind_04 == 0x50 && o->proto_08->field_1fa >= 0)
+        self->set_1c00->Add_499D90(o);
+    return r;
+}
+
 MATCH_FUNC(0x5A12C0)
 void C_vt62B5A0::M_5A12C0(int a, int b, int c, int d)
 {

@@ -114,6 +114,7 @@ public:
     void M_4AF8D0(short v);
     void M_4AF270();              // 0x4AF270 release per-state text lines and +0x208
     int M_4AF8F0(int v);
+    int Get_4AF9F0();
     void GetColors_4AFA60(short index, int* color, int* shadow);
     int GetText_4AFA20(short index, char** line1, char** line2);
     void M_4AF980(int disabled);

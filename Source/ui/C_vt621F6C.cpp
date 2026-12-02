@@ -276,15 +276,8 @@ public:
     T51E7F0Entry(char* a1, int a2);
     ~T51E7F0Entry();
 };
-
-struct T45F5C0Entry {
-    unsigned char r, g, b, flags;
-};
-
-class T49FB60 {
-public:
-    int Hook_49FB60(void* a1, int a2, int a3);
-};
+#include "ui/T45F5C0Entry.hpp"
+#include "ui/T49FB60.hpp"
 
 extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
 extern int __cdecl sub_5FF460(char* a1, char* a2);

@@ -6,12 +6,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-struct Three46 {
-    int a;
-    int b;
-    int c;
-};
+#include "crt/Three46.hpp"
 
 class C_vt620A64 {
 public:

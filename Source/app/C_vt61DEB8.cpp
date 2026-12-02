@@ -1,6 +1,29 @@
 #include "C_vt61DEB8.hpp"
 #include "C_vt61DE70.hpp"
 
+extern int g_74079c;
+
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td41b240 {
+public:
+    void Other_41b240();
+};
+class Sd41B170 {
+public:
+    Sd41B170* D_41B170(int flags);
+};
+MATCH_FUNC(0x41B170)
+Sd41B170* Sd41B170::D_41B170(int flags)
+{
+    ((Td41b240*)this)->Other_41b240();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 MATCH_FUNC(0x41B240)
 void C_vt61DEB8::Init_41B240()
 {
@@ -65,6 +88,27 @@ void C_vt61DEB8::Update_41B2C0(float dt, float spd)
     if (field_23 && (g->flags & 8)) {
         field_24 = 0;
         field_14 = g->frames - 1;
+    }
+}
+
+// Draw the current frame at the given offset (owner-only when field_16), then
+// redraw the shadow/trail once after a frame change (unless g_74079c).
+MATCH_FUNC(0x41B4D0)
+void C_vt61DEB8::Draw_41B4D0(short facing, int x, int y, int a4, int a5,
+                             int a6, int a7, C_vt61DEB8_View* view)
+{
+    C_vt61DEB8_Drawer* d = (C_vt61DEB8_Drawer*)field_04;
+    if (!d)
+        return;
+    if (!field_16 ||
+        (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94))
+        d->Draw_525D20(facing, field_14, x_0c + x, y_10 + y, a4, a5, a6,
+                       a7, 0);
+    if (field_22) {
+        if (!g_74079c)
+            ((C_vt61DEB8_Drawer*)field_04)->Shadow_525880(field_20, field_14,
+                                                         facing, view, 0, 0);
+        field_22 = 0;
     }
 }
 

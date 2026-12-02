@@ -187,12 +187,7 @@ public:
     void M_4ED630(int a1);
     void M_4F22F0(int* ctl, int a2);
 };
-
-// Global 0x664524 with its 0x422A70 entry.
-class T4ED280Global {
-public:
-    int M_422A70();
-};
+#include "game/T4ED280Global.hpp"
 
 // Result of 0x422A70, with the 0x58A800 entry.
 class T4ED280Bulk {

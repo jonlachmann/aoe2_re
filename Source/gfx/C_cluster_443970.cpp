@@ -1,5 +1,23 @@
 #include "C_cluster_443970.hpp"
 
+
+// 0x4B9E20 — run the base initializer, install the vtable, and return this.
+class T4B9D20 {
+public:
+    void Other_4B9D20();
+};
+class S4B9E20 {
+public:
+    int M_4B9E20();
+};
+MATCH_FUNC(0x4B9E20)
+int S4B9E20::M_4B9E20()
+{
+    ((T4B9D20*)this)->Other_4B9D20();
+    *(void**)this = (void*)0x6231A4;
+    return (int)this;
+}
+
 MATCH_FUNC(0x5C53B0)
 void C_cluster_443970::M_5C53B0()
 {

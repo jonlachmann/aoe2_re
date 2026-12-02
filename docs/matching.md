@@ -39,9 +39,20 @@ WIP_FUNC(0x4613F8)                   // written, not matching yet; diffed, never
 - One TU per class/subsystem (`Source/gfx/draw_area.cpp` holds `TDrawArea`),
   functions in address order. Put a struct's fields where the asm says they are, with
   the offset in a comment, and use real names once a class is identified.
-- Write new bodies **directly in the owning module TU**. `Source/simple/` is
-  legacy staging only and must not grow; an unknown owner is parked as WIP in
-  the best class/subsystem TU, not in simple.
+- Write new bodies **directly in the owning module TU**. `Source/<mod>/free_<mod>.cpp`
+  holds only bodies with no owner evidence yet; once the class map or same-class
+  address neighbours give an owner, move the body into that class TU (module =
+  address region of its functions, so inherited-slot overrides stay with the
+  derived class, not the base).
+- A type declared identically in several TUs lives in a shared header
+  `Source/<mod>/<Type>.hpp`, #included where the copy stood. Copies that differ
+  are still per-TU views; reconcile them into one layout before sharing.
+- TUs that the native probes include (`Scripts/matched_probe*.cpp`, plus
+  `ui/C_vt6234C8.cpp` for the VA probe) must stay self-contained: a new body
+  there that calls out needs an `#ifndef MATCHED_NATIVE` guard.
+- Generated trees live under `data/`: `data/skeleton/` (class_map.py) and
+  `data/autopilot/` (auto_port.py). `Source/verified/` holds the
+  differential-verified (not byte-matched) reconstructions.
 - Promote `WIP_FUNC` to `MATCH_FUNC` only when match.py says OK. match.py lists the WIPs
   that started matching.
 

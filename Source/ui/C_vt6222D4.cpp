@@ -40,6 +40,27 @@ C_vt6222D4* C_vt6222D4::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
     return this;
 }
 
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td4a8310 {
+public:
+    void Other_4a8310();
+};
+class Sd4A82F0 {
+public:
+    Sd4A82F0* D_4A82F0(int flags);
+};
+MATCH_FUNC(0x4A82F0)
+Sd4A82F0* Sd4A82F0::D_4A82F0(int flags)
+{
+    ((Td4a8310*)this)->Other_4a8310();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 MATCH_FUNC(0x4A8310)
 void C_vt6222D4::SetVt_4A8310()
 {

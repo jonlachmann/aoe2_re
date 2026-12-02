@@ -8,6 +8,20 @@ int C_cluster_4CED80::Get_4CED80(int index)
     return *(int*)((char*)this + 0x1930 + index * 4);
 }
 
+
+class S4CEDA0 {
+public:
+    char pad_00[0x1970];
+    int Get_4CEDA0(int index);
+};
+MATCH_FUNC(0x4CEDA0)
+int S4CEDA0::Get_4CEDA0(int index)
+{
+    if (index < 0 || index >= 0x10)
+        return 0;
+    return *(int*)((char*)this + 0x1970 + index * 4);
+}
+
 MATCH_FUNC(0x4CEDC0)
 int C_cluster_4CED80::Get_4CEDC0(int index)
 {

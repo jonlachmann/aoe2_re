@@ -13,39 +13,6 @@ extern "C" int cv_ui_425650;
 extern "C" int cv_ui_425680;
 extern "C" int cv_ui_4256a0;
 
-
-extern int g_66d4b0;
-extern int g_66d4b4;
-extern int g_66d4b8;
-
-extern int g_66e3e8;
-extern int g_66e3ec;
-extern int g_66e3f0;
-
-class S41EB30 {
-public:
-    char pad_00[0x564];
-    void Init_41EB30();
-};
-
-class S437710 {
-public:
-    char pad_00[0x980];
-    void Get_437710(int* a, int* b, int* c);
-};
-MATCH_FUNC(0x437710)
-void S437710::Get_437710(int* a, int* b, int* c)
-{
-    *a = *(int*)((char*)this + 0x980);
-    *b = *(int*)((char*)this + 0x984);
-    *c = *(int*)((char*)this + 0x988);
-}
-
-class S40A0D0 {
-public:
-    S40A0D0* Ref_40A0D0();
-};
-
 // 0x426070 — ten-dword clear constructor, returns this.
 class S426070 {
 public:
@@ -78,77 +45,12 @@ S4228E0* S4228E0::Ref_4228E0()
     return (S4228E0*)((char*)this + 4);
 }
 
-class S46A900 {
-public:
-    S46A900* Ref_46A900();
-};
-
-class S46A940 {
-public:
-    S46A940* Ref_46A940();
-};
-
-class S46A950 {
-public:
-    S46A950* Ref_46A950();
-};
-
-class S46A960 {
-public:
-    S46A960* Ref_46A960();
-};
-
-class S46A970 {
-public:
-    S46A970* Ref_46A970();
-};
-
-class S46AA10 {
-public:
-    S46AA10* Ref_46AA10();
-};
-
 extern int* g_6645c4;
 MATCH_FUNC(0x439610)
 int* Ref_439610()
 {
     return (int*)((char*)*(int**)(((char*)ADDR(g_6645c4)) + 0x24) + 0xc3f);
 }
-
-class S407BF0 {
-public:
-    void M_407BF0(int, int, int, int, int, int);
-};
-
-class S407C50 {
-public:
-    void M_407C50(int);
-};
-
-class S408050 {
-public:
-    void M_408050(int, int);
-};
-
-class S408650 {
-public:
-    void M_408650(int);
-};
-
-class S409CB0 {
-public:
-    void M_409CB0(int, int, int);
-};
-
-class S41A030 {
-public:
-    void M_41A030(int, int, int, int);
-};
-
-class S41BC10 {
-public:
-    void M_41BC10(int, int, int, int, int);
-};
 
 class S43A080 {
 public:
@@ -159,42 +61,6 @@ MATCH_FUNC(0x43A080)
 void S43A080::M_43A080(int, int, int, int, int, int, int, int, int)
 {
 }
-
-
-
-
-
-
-
-
-
-class S4060A0 {
-public:
-    char pad_00[8];
-    int field_8;
-    bool Check_4060A0();
-};
-
-class S40F4A0 {
-public:
-    char pad_00[0xea4];
-    int field_ea4;
-    bool Check_40F4A0();
-};
-
-class S40F4B0 {
-public:
-    char pad_00[0xea4];
-    int field_ea4;
-    bool Check_40F4B0();
-};
-
-class S419810 {
-public:
-    char pad_00[0x180];
-    int field_180;
-    bool Check_419810();
-};
 
 class S42D210 {
 public:
@@ -231,168 +97,6 @@ bool S431750::Check_431750()
 {
     return field_1a50 != -1;
 }
-// Batch 18: verified leaf helpers promoted into readable classes.
-// Each body starts from Source/autopilot/auto_*.c and is checked byte-for-byte
-// against the reference executable with Scripts/match.py.
-
-// 0x40CFB0 — indexed byte field guarded by a related table's entry count.
-class S40CFB0Indexed {
-public:
-    char pad_00[0xf0];
-    int field_f0;                // 0xf0 pointer to the owning table
-    char pad_f4[0x144 - 0xf4];
-    unsigned char entries[0x100]; // 0x144 indexed byte table
-
-    int Set_40CFB0(int index, unsigned char value);
-};
-
-
-// 0x411940 — clears a 16-entry, 24-byte record table and returns its end.
-struct S411940Entry {
-    short tag;                   // +0
-    int field_04;                // +4
-    int field_08;                // +8
-    int field_0c;                // +0c
-    int field_10;                // +10
-};
-
-class S411940Table {
-public:
-    int field_00;                // 0x00
-    int field_04;                // 0x04
-    short field_08;              // 0x08
-    short field_0a;              // 0x0a
-    unsigned char field_0c;      // 0x0c
-    unsigned char field_0d;      // 0x0d
-    char pad_0e[0x10 - 0x0e];
-    int lead_zero;              // 0x10, also the prior record's last field
-    S411940Entry entries[16];   // 0x14, stride 0x18
-
-    char* Init_411940();
-};
-
-
-// 0x4175B0 — single-state predicate over three fields.
-class S4175B0 {
-public:
-    char pad_00[0x30];
-    int field_30;                // 0x30
-    char pad_34[0xa0 - 0x34];
-    int field_a0;                // 0xa0
-    char pad_a4[0x178 - 0xa4];
-    unsigned char field_178;     // 0x178
-
-    int Check_4175B0();
-};
-
-
-// 0x41A0D0 / 0x41A110 — stack-built zero triples, returned through an out
-// parameter. WIP: the original keeps an explicit 12-byte stack temporary
-// (zero stores interleaved with the copy); VC6 /O2 folds every equivalent.
-// 41F880 likewise differs: the original is a 31-byte loop with the next
-// compare repeated at the top; VC6 emits a duplicated bottom compare.
-struct S41A0D0Triple {
-    int field_00;
-    int field_04;
-    int field_08;
-};
-
-// 0x41AC00 — find a node by key in a singly linked list and set its byte flag.
-struct S41AC00Node {
-    char pad_00[4];
-    int key;                     // +4
-    S41AC00Node* next;           // +8
-    unsigned char flag;          // +5? overlaps pad in the original layout
-};
-
-class S41AC00List {
-public:
-    char pad_00[4];
-    S41AC00Node* head;           // +4, actually [this+4]
-
-    S41AC00Node* Set_41AC00(int key, unsigned char value);
-};
-
-
-// 0x41B610 — list head present, local flag set, and head->field70 bit 0.
-class S41B610 {
-public:
-    char pad_00[4];
-    int field_04;                // 0x04
-    char pad_08[0x24 - 0x08];
-    unsigned char field_24;      // 0x24
-
-    bool Check_41B610();
-};
-
-// 0x41C800 — per-slot 32-byte stats block, accumulate and update high-water.
-struct S41C800Stats {
-    char pad_00[0x554];
-    unsigned accumulated;        // 0x554
-    char pad_558[0x568 - 0x558];
-    unsigned last;               // 0x568
-    unsigned high_water;         // 0x56c
-};
-
-class S41C800Table {
-public:
-    S41C800Stats* Add_41C800(int index, unsigned value);
-};
-
-
-// 0x41F6A0 — 12-byte record table lookup.
-class S41F6A0Table {
-public:
-    char pad_00[0x20c];
-    int records;                 // 0x20c
-
-    void* Entry_41F6A0(int index);
-};
-
-
-// 0x41F840 — validated short index into a record's pointer array.
-class S41F840Lookup {
-public:
-    char pad_00[0x41c];
-    int records;                 // 0x41c
-
-    int Entry_41F840();
-};
-
-
-// 0x41F880 — search a fixed nine-entry integer slot set.
-class S41F880Slots {
-public:
-    char pad_00[0x9e4];
-    int slots[9];                // 0x9e4
-
-    int Find_41F880(int value);
-};
-
-
-// 0x42AF40 — count occupied 56-byte records under a base pointer.
-class S42AF40 {
-public:
-    char pad_00[0x1dd8];
-    int table;                   // 0x1dd8
-
-    int Count_42AF40();
-};
-
-MATCH_FUNC(0x42AF40)
-int S42AF40::Count_42AF40()
-{
-    int result = 0;
-    int* v2 = (int*)(*(int*)((char*)this + 0x1dd8) + 4);
-    int v3 = 502;
-    do {
-        if (*v2)
-            ++result;
-        v2 += 14;
-        --v3;
-    } while (v3);
-    return result;
-}
 
 // 0x42DB70 — select an indexed record, with a special zero-length case.
 class S42DB70Table {
@@ -418,40 +122,6 @@ int S42DB70Table::Record_42DB70(unsigned index)
         return (int)((char*)this + 0x10f8);
     return (int)(*(int*)((char*)this + 0x12c8) + (index << 7));
 }
-// Batch 19: verified leaf helpers written manually as class methods.
-// Each body is a direct translation of Source/autopilot/auto_*.c, keeping the
-// decompiler's arithmetic, operand order and control flow, with `self[N]`
-// replaced by declared fields at the same byte offsets.
-
-// 0x406170 — dereference a member pointer if present.
-class S406170 {
-public:
-    char pad_00[8];
-    int* field_08;                // 0x08
-
-    int Get_406170();
-};
-
-
-// 0x410700 — when the first field is 2, clear the second.
-class S410700 {
-public:
-    int field_00;                 // 0x00
-    int field_04;                 // 0x04
-
-    void Clear_410700();
-};
-
-
-// 0x41A410 — decrementing byte counter at +79. A member of the vtable class
-// C_vt61CE24 (slot); the class itself remains address-labelled.
-class S41A410 {
-public:
-    char pad_00[79];
-    char field_4f;                // +79
-
-    char Dec_41A410(int a2);
-};
 
 // 0x433E70 — report an object's two fields through out params when live.
 class S433E70 {
@@ -671,32 +341,6 @@ int S43EC20::Get_43EC20(int a2)
         return (int)&this->records[40 * a2];
 }
 
-class S406220 {
-public:
-    void Clear_406220(char* p);
-};
-
-class S41AF50 {
-public:
-    char pad_00[0x14];
-    void Set_41AF50(unsigned short v);
-};
-
-class S4BCE90 {
-public:
-    char pad_00[0x102];
-    void Set_4BCE90(unsigned short v);
-};
-
-class S525870 {
-public:
-    char pad_14[0x14];
-    unsigned char field_14;
-    char pad_15[7];
-    int field_1c;
-    void Set_525870(int unused);
-};
-
 class S437960 {
 public:
     char pad_00[0x2580];
@@ -727,16 +371,6 @@ int S438690::Inc_438690()
     return value;
 }
 
-class S4118B0 {
-public:
-    void Init_4118B0();
-};
-
-class S41ADA0 {
-public:
-    void Init_41ADA0();
-};
-
 class S43F8B0 {
 public:
     S43F8B0* Reset_43F8B0();
@@ -747,30 +381,6 @@ S43F8B0* S43F8B0::Reset_43F8B0()
     *(int*)((char*)this) = 0;
     *(int*)((char*)this + 4) = 0;
     *(int*)((char*)this + 8) = 0;
-    return this;
-}
-
-class S410680 {
-public:
-    S410680* Init_410680();
-};
-
-class S4373F0 {
-public:
-    S4373F0* Init_4373F0();
-};
-MATCH_FUNC(0x4373F0)
-S4373F0* S4373F0::Init_4373F0()
-{
-    int zero = 0;
-    *(int*)((char*)this) = zero;
-    *(int*)((char*)this + 4) = zero;
-    *(unsigned char*)((char*)this + 8) = zero;
-    *(int*)((char*)this + 0x10) = zero;
-    *(int*)((char*)this + 0x14) = zero;
-    *(int*)((char*)this + 0x18) = zero;
-    *(int*)((char*)this + 0x1c) = -1;
-    *(int*)((char*)this + 0xc) = zero;
     return this;
 }
 
@@ -816,58 +426,6 @@ S423A70* S423A70::Init_423A70()
     return this;
 }
 
-class S407BD0 {
-public:
-    bool M_407BD0(int unused);
-};
-
-
-
-class S411C20 {
-public:
-    int M_411C20(int unused);
-};
-
-class S415750 {
-public:
-    int M_415750(int unused);
-};
-
-class S41AF90 {
-public:
-    bool M_41AF90(int unused);
-};
-
-class S41BC30 {
-public:
-    int M_41BC30(int a, int b, int c, int d, int e, int f);
-};
-
-class S41BC40 {
-public:
-    int M_41BC40(int a, int b, int c, int d, int e);
-};
-
-class S41BC50 {
-public:
-    int M_41BC50(int a, int b);
-};
-
-class S4FA920 {
-public:
-    int M_4FA920(int a, int b);
-};
-
-class S589AE0 {
-public:
-    int M_589AE0(int unused);
-};
-
-class S5A4A60 {
-public:
-    int M_5A4A60(int a, int b, int c, int d, int e);
-};
-
 MATCH_FUNC(0x422E00)
 int M_422E00()
 {
@@ -887,13 +445,6 @@ S43FAB0* S43FAB0::Self_43FAB0()
     return this;
 }
 
-class S412BC0 {
-public:
-    char pad_00[4];
-    int* field_4;
-    int Get_412BC0();
-};
-
 class S421FB0 {
 public:
     char pad_00[0x24];
@@ -905,41 +456,6 @@ int S421FB0::Get_421FB0()
 {
     return *(short*)((char*)field_24 + 0x8f8);
 }
-
-class S408BC0 {
-public:
-    char pad_00[8];
-    float* field_8;
-    float Get_408BC0();
-};
-
-class S436B40 {
-public:
-    char pad_00[8];
-    float* field_8;
-    float Get_436B40();
-};
-
-class S436C50 {
-public:
-    char pad_00[8];
-    float* field_8;
-    float Get_436C50();
-};
-
-class S436C60 {
-public:
-    char pad_00[8];
-    float* field_8;
-    float Get_436C60();
-};
-
-class S52C610 {
-public:
-    char pad_00[8];
-    float* field_8;
-    float Get_52C610();
-};
 
 extern int g_665340;
 MATCH_FUNC(0x42F0A0)
@@ -1106,8 +622,6 @@ unsigned char S421Accessors::Get1094_421A20() { return field_1094; }
 
 MATCH_FUNC(0x421A30)
 unsigned char S421Accessors::Get9AF_421A30() { return field_9af; }
-
-extern unsigned char g_6642f0;
 
 MATCH_FUNC(0x421B50)
 void S421Accessors::Set9B0_421B50(unsigned char v) { field_9b0 = v; }
@@ -1320,26 +834,7 @@ public:
 
 MATCH_FUNC(0x422330)
 void S422320::Set_422330(int v) { field_1090 = v; }
-
-// Family 0x422D*: three int arrays in one object:
-//   +0x04 : 10 entries (indices 1..9 used by the setters/getters)
-//   +0x2C : 10 entries (indices 1..9)
-//   +0x54 : 51 entries (indices 0..0x32)
-// Setters check i in [1,9]; getters check [0,9] / [0,0x32] and return 0 out of
-// range.
-class S422D50 {
-public:
-    char pad_00[4];
-    int arr_04[10];           // +0x04
-    int arr_2c[10];           // +0x2C
-    int arr_54[51];           // +0x54
-
-    void M_422D50(int i, int v);
-    void M_422D90(int i, int v);
-    int M_422D70(int i);
-    int M_422DB0(int i);
-    int M_422CE0(int i);
-};
+#include "game/S422D50.hpp"
 
 // 0x422980 — initialize the S422D50-derived grid object: zero the two 10-entry
 // arrays, `new` a 0x198 name object through the matched 0x58A780 initializer
@@ -1415,14 +910,6 @@ int S422D50::M_422DB0(int i)
     return 0;
 }
 
-MATCH_FUNC(0x422CE0)
-int S422D50::M_422CE0(int i)
-{
-    if (i >= 0 && i <= 0x32)
-        return arr_54[i];
-    return 0;
-}
-
 class S424BC0 {
 public:
     int field_0;
@@ -1471,35 +958,14 @@ void S42C270::Clear_42C270()
     for (int i = 0; i < 9; ++i)
         ((int*)this)[(0x13c0 / 4) + i] = 0;
 }
-
-class T4ED280Global {
-public:
-    int M_422A70();
-    int Get_422E10();
-    int Get_42FBC0();
-};
-
-MATCH_FUNC(0x422A70)
-int T4ED280Global::M_422A70()
-{
-    return *(int*)((char*)this + 0x128);
-}
+#include "game/T4ED280Global.hpp"
 
 MATCH_FUNC(0x422E10)
 int T4ED280Global::Get_422E10()
 {
     return *(int*)((char*)this + 0x120);
 }
-
-// 0x422FF0 — timed palette fade (cdecl; callers in 0x4B9Cxx). Start from
-// `src` (or the draw area's current palette via 0x461C70), then loop on
-// timeGetTime: percent = elapsed^2 / duration^2 * 100, ramping up when
-// fade_in == 1 and down from `duration` otherwise; 0x422E20 blends the
-// 256-entry palette toward `target` and 0x461CA0 applies it. Stops after
-// the frame that clamps to 100 / 0 (or a non-positive / overrun duration).
-struct PalEntry422FF0 {
-    unsigned char r, g, b, f;
-};
+#include "game/PalEntry422FF0.hpp"
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 class TDrawArea {
 public:
@@ -1719,8 +1185,6 @@ int S432Accessors::Get26A4_432B50() { return field_26a4; }
 
 MATCH_FUNC(0x432CB0)
 int S432Accessors::Get352C_432CB0() { return field_352c; }
-
-extern void __cdecl sub_4316A0();
 class C_global_66451C {
 public:
     void Init_42FD60();
@@ -1942,51 +1406,6 @@ public:
     char pad_00[0x46bc];
     int Get_4334F0(int index);
 };
-class S4CED70 {
-public:
-    char pad_00[0x1010];
-    int Get_4CED70(int index);
-};
-class S5508F0 {
-public:
-    char pad_00[0x5c4];
-    int Get_5508F0(int index);
-};
-class S567BC0 {
-public:
-    char pad_00[0x1ff4];
-    int Get_567BC0(int index);
-};
-class S567BD0 {
-public:
-    char pad_00[0x2014];
-    int Get_567BD0(int index);
-};
-class S567BE0 {
-public:
-    char pad_00[0x2034];
-    int Get_567BE0(int index);
-};
-class S5C1A20 {
-public:
-    char pad_00[0x4c8c];
-    int Get_5C1A20(int index);
-};
-class S5C1A30 {
-public:
-    char pad_00[0x51d8];
-    int Get_5C1A30(int index);
-};
-class S5C1A40 {
-public:
-    char pad_00[0x51e4];
-    int Get_5C1A40(int index);
-};
-class S5E68C0 {
-public:
-    char pad_00[0xd4];
-    int Get_5E68C0(int index);
-};
 MATCH_FUNC(0x428AE0)
 int S428AE0::Get_428AE0(int index)
 {
@@ -2015,13 +1434,7 @@ int S421860::M_421860(int index)
 {
     return ((unsigned char*)this)[0x9b5 + index] & 1;
 }
-
-// sub_421BD0 (VA 0x421BD0) - member: sets bit 1 of the byte field at
-// 0x9b5 + index to arg<<1, preserving bit 0.
-class S421BD0 {
-public:
-    void M_421BD0(int index, unsigned char v);
-};
+#include "game/S421BD0.hpp"
 
 MATCH_FUNC(0x421BD0)
 void S421BD0::M_421BD0(int index, unsigned char v)
@@ -2148,29 +1561,6 @@ char* S423810::M_423810()
     return p;
 }
 
-// sub_4238D0 (VA 0x4238D0) - member: pointer to entry index (160-byte stride)
-// of the table based at +0x220; out of range/null returns global 0x64DB20.
-extern char g_64DB20;
-class S4238D0 {
-public:
-    char pad_00[0x218];
-    unsigned int count_218;
-    char pad_21c[0x220 - 0x21c];
-    char* base_220;               // 160-byte entries
-    char* Entry(unsigned i) { return base_220 + 160 * i; }
-    char* M_4238D0(unsigned a2);
-};
-
-// The original recomputes the entry address for the return (inline getter
-// called twice); a single local folds the null test into the add's flags.
-MATCH_FUNC(0x4238D0)
-char* S4238D0::M_4238D0(unsigned a2)
-{
-    if (Entry(a2) == 0 || a2 > count_218)
-        return &g_64DB20;
-    return Entry(a2);
-}
-
 // sub_4254D0 (VA 0x4254D0, 0x15 bytes) - member: field_1528 defaults to 1.
 class S4254D0 {
 public:
@@ -2200,13 +1590,7 @@ void S42C290::M_42C290()
 {
     field_12d4 = Method_42D0D0();
 }
-
-// sub_42D490 (VA 0x42D490, 0x14 bytes) - member: field_1c when field_10e4 is
-// set, otherwise 1.
-class S42D490 {
-public:
-    int M_42D490();
-};
+#include "game/S42D490.hpp"
 
 MATCH_FUNC(0x42D490)
 int S42D490::M_42D490()
@@ -2265,13 +1649,7 @@ int S432040::M_432040()
         return 0;
     return *(int*)((char*)this + 0x10e4);
 }
-
-// sub_4320E0 (VA 0x4320E0, 0x15 bytes) - member: stores the arg byte at +0x1e31
-// when field_1c is set.
-class S4320E0 {
-public:
-    void M_4320E0(unsigned char v);
-};
+#include "game/S4320E0.hpp"
 
 MATCH_FUNC(0x4320E0)
 void S4320E0::M_4320E0(unsigned char v)
@@ -2313,19 +1691,6 @@ void S435830::M_435830()
     float* src = *(float**)((char*)this + 8);
     float t = *(float*)((char*)src + 0x140);
     *(float*)((char*)this + 0x168) = t;
-}
-
-// sub_438FA0 (VA 0x438FA0) - stdcall: copies a 16-byte (four dword) struct.
-struct P438FA0 {
-    int field_0;
-    int field_4;
-    int field_8;
-    int field_c;
-};
-MATCH_FUNC(0x438FA0)
-extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
-{
-    *dst = *src;
 }
 
 // sub_43EBD0 (VA 0x43EBD0) - member: appends the arg to the array at +8 while
@@ -2748,71 +2113,6 @@ void S437BF0::M_437BF0()
     sub_4378C0(g_669558, 0x650EE0);
 }
 
-// 0x436E60 — free __cdecl call with a zero argument.
-extern int __stdcall sub_436E70(int a1);
-MATCH_FUNC(0x436E60)
-int __cdecl sub_436E60()
-{
-    return sub_436E70(0);
-}
-
-// 0x437410 — free __cdecl call with two zero arguments.
-extern int __stdcall sub_437420(int a1, int a2);
-MATCH_FUNC(0x437410)
-int __cdecl sub_437410()
-{
-    return sub_437420(0, 0);
-}
-
-// 0x438C00 — forward 50 through the object at +0x104.
-class T4BEFD0 {
-public:
-    int Other_4BEFD0(int a1);
-};
-class S438C00 {
-public:
-    char pad_00[0x104];
-    T4BEFD0* field_104;
-
-    int M_438C00();
-};
-MATCH_FUNC(0x438C00)
-int S438C00::M_438C00()
-{
-    return field_104->Other_4BEFD0(50);
-}
-
-// 0x439C90 — free __cdecl forwarding call with two arguments.
-class T439840 {
-public:
-    int Other_439840(void* dst, char* str);
-};
-class S439C90 {
-public:
-    int M_439C90(void* dst, char* str);
-};
-MATCH_FUNC(0x439C90)
-int S439C90::M_439C90(void* dst, char* str)
-{
-    return ((T439840*)this)->Other_439840(dst, str);
-}
-
-// 0x43E7B0 — install the vtable pointer and forward through the same object.
-class T440B30 {
-public:
-    void Other_440B30();
-};
-class S43E7B0 {
-public:
-    void M_43E7B0();
-};
-MATCH_FUNC(0x43E7B0)
-void S43E7B0::M_43E7B0()
-{
-    *(void**)this = (void*)0x61E8C0;
-    ((T440B30*)this)->Other_440B30();
-}
-
 // 0x43EB40 — forward through the global object at 0x665660.
 extern char g_665660;
 class T43EB70 {
@@ -2858,10 +2158,6 @@ void __cdecl sub_43EB30()
     sub_43EB40();
     sub_43EB50();
 }
-
-// Global game/app object at 0x669558: the +0x130C window handle is reported
-// through PostMessageA and the 0x4378C0 logger by the two wrappers below.
-extern int (__stdcall *g_61C32C)(int a1, int a2, int a3, int a4);
 class T669558 {
 public:
     char pad_00[0x130c];
@@ -2869,21 +2165,6 @@ public:
     void M_428460(int a1);
     void M_428470(int a1, int a2);
 };
-MATCH_FUNC(0x428460)
-void T669558::M_428460(int a1)
-{
-    M_428470(a1, 0);
-}
-
-// 0x428470 — post a 0x400 (WM_USER) message to the +0x130C window with the
-// two arguments, then log the same pair through 0x4378C0.
-MATCH_FUNC(0x428470)
-void T669558::M_428470(int a1, int a2)
-{
-    int hwnd = field_130c;
-    g_61C32C(hwnd, 0x400, a1, a2);
-    sub_4378C0(g_669558, 0x64db80, a1, a2);
-}
 
 // 0x434530 — when the +0x178 marker is set, log (+0xC, 8, 0x650DC8) and
 // copy the 0x56 dwords at +0x20 into the caller buffer; return 1, else 0.
@@ -2993,134 +2274,12 @@ void S421CB0::M_421CB0()
 // Scalar deleting destructor wrappers.
 extern int __cdecl sub_5F90B0(int a1);
 
-class Td4235c0 {
-public:
-    int field_00;                 // +0x00 vtable word
-    char pad_04[4];
-    void* field_08;               // +0x08 palette map
-    void Other_4235c0();
-};
-class Sd423360 {
-public:
-    Sd423360* D_423360(int flags);
-};
-// 0x4235C0 — reset the palette-map object: reinstall the 0x61E15C vtable and
-// release the +0x08 table when present.
-MATCH_FUNC(0x4235C0)
-void Td4235c0::Other_4235c0()
-{
-    void* p = field_08;
-    field_00 = 0x61e15c;
-    if (p)
-    {
-        sub_5F90B0((int)p);
-        field_08 = 0;
-    }
-}
-MATCH_FUNC(0x423360)
-Sd423360* Sd423360::D_423360(int flags)
-{
-    ((Td4235c0*)this)->Other_4235c0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
 // 0x4233E0 — ctor of the vtable-0x61E15C colour-remap object (dtor 0x423360):
 // take the palette from `src` (or the draw area via 0x461C70), blend it toward
 // `tint` by `percent` through 0x422E20, then for every blended entry store the
 // index of the nearest original colour (squared RGB distance) in the 256-byte
 // table at +0x08.
 extern void* __cdecl sub_5F8F60(int a1);
-class TPalMap4233E0 {
-public:
-    virtual void slot_000();
-    int field_04;               // +0x04
-    unsigned char* map_08;      // +0x08, 256-entry nearest-colour table
-    int f_0C, f_10, f_14, f_18, f_1C, f_20, f_24, f_28, f_2C, f_30;
-    unsigned char b34, b35, b36, b37;
-    TPalMap4233E0* Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
-                               PalEntry422FF0* src);
-};
-MATCH_FUNC(0x4233E0)
-TPalMap4233E0* TPalMap4233E0::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
-                                          PalEntry422FF0* src)
-{
-    PalEntry422FF0 target;
-    PalEntry422FF0 pal[256];
-    PalEntry422FF0 blended[256];
-    int i, k, best, bestd, d, r, g, b, dr, dg, db;
-
-    *(int*)this = 0x61e15c;
-    if (src == 0)
-    {
-        area->CopyPalette_461C70((int*)pal);
-    }
-    else
-    {
-        for (i = 0; i < 256; i++)
-        {
-            pal[i].r = src[i].r;
-            pal[i].g = src[i].g;
-            pal[i].b = src[i].b;
-            pal[i].f = src[i].f;
-        }
-    }
-    if (tint == 0)
-    {
-        target.r = 0;
-        target.b = 0;
-        target.g = 0;
-        target.f = 0;
-    }
-    else
-    {
-        target.r = tint->r;
-        target.b = tint->b;
-        target.g = tint->g;
-        target.f = tint->f;
-    }
-    field_04 = -1;
-    f_0C = -1;
-    f_10 = -1;
-    f_14 = -1;
-    f_18 = -1;
-    f_1C = -1;
-    f_20 = -1;
-    f_24 = -1;
-    f_28 = -1;
-    f_2C = -1;
-    f_30 = -1;
-    b34 = 0xff;
-    b35 = 0xff;
-    b36 = 0xff;
-    b37 = 0xff;
-    map_08 = (unsigned char*)sub_5F8F60(0x100);
-    Blend_422E20(pal, blended, *(int*)&target, percent, -1, -1);
-    for (i = 0; i <= 255; i++)
-    {
-        best = 0;
-        bestd = 20000;
-        k = 0;
-        r = blended[i].r;
-        g = blended[i].g;
-        b = blended[i].b;
-        for (; k <= 255; k++)
-        {
-            dr = r - pal[k].r;
-            dg = g - pal[k].g;
-            db = b - pal[k].b;
-            d = db * db + dg * dg + dr * dr;
-            if (d < bestd)
-            {
-                bestd = d;
-                best = k;
-            }
-        }
-        map_08[i] = (unsigned char)best;
-    }
-    return this;
-}
 
 class Td434860 {
 public:
@@ -3138,88 +2297,7 @@ Sd4347D0* Sd4347D0::D_4347D0(int flags)
         sub_5F90B0((int)this);
     return this;
 }
-
-class Td43a3f0 {
-public:
-    void Other_43a3f0();
-};
-class Sd43A3D0 {
-public:
-    Sd43A3D0* D_43A3D0(int flags);
-};
-MATCH_FUNC(0x43A3D0)
-Sd43A3D0* Sd43A3D0::D_43A3D0(int flags)
-{
-    ((Td43a3f0*)this)->Other_43a3f0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-class Td43e7b0 {
-public:
-    void Other_43e7b0();
-};
-class Sd43E790 {
-public:
-    Sd43E790* D_43E790(int flags);
-};
-MATCH_FUNC(0x43E790)
-Sd43E790* Sd43E790::D_43E790(int flags)
-{
-    ((Td43e7b0*)this)->Other_43e7b0();
-    if (flags & 1)
-        sub_5F90B0((int)this);
-    return this;
-}
-
-// 0x422D00 — release the 51 pointer slots at +0x54, then clear +0x124.
-class Sr422D00 {
-public:
-    char pad_00[0x54];
-    void* array_54[0x33];         // +0x54..+0x11F
-    char pad_120[0x124 - 0x120];
-    int field_124;                // +0x124
-    void M_422D00();
-};
-MATCH_FUNC(0x422D00)
-void Sr422D00::M_422D00()
-{
-    for (int i = 0; i < 0x33; ++i) {
-        void* p = array_54[i];
-        if (p)
-            sub_5F90B0((int)p);
-        array_54[i] = 0;
-    }
-    field_124 = 0;
-}
-
-// 0x422A40 — helper call then release the pointer field at +0x128.
-class Tr422D00 {
-public:
-    void Other_422D00();
-};
-class Tr58A7E0 {
-public:
-    void Other_58A7E0();
-};
-class Sr422A40 {
-public:
-    char pad_00[0x128];
-    Tr58A7E0* field_128;          // +0x128
-    void M_422A40();
-};
 extern int __cdecl sub_5F90B0(int a1);
-MATCH_FUNC(0x422A40)
-void Sr422A40::M_422A40()
-{
-    ((Tr422D00*)this)->Other_422D00();
-    Tr58A7E0* p = this->field_128;
-    if (p) {
-        p->Other_58A7E0();
-        sub_5F90B0((int)p);
-    }
-}
 
 // 0x433550 — constructor of the object 0x433750 tears down: +0 = a1, +0xC = a2,
 // +0x1C = new 0x424BC0 node(a1), +0x17C = 1, the rest zeroed; the +0x20 block
@@ -3466,9 +2544,6 @@ void __stdcall sub_439410(T439410* a1)
     memset(a1, 0, 16);
 }
 #pragma function(memset)
-
-// 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
-extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
 class Sc439CB0 {
 public:
     int field_0;                  // +0x00
@@ -3487,39 +2562,6 @@ public:
     int field_34;                 // +0x34
     Sc439CB0* Init_439CB0(int a1);
 };
-MATCH_FUNC(0x439CB0)
-Sc439CB0* Sc439CB0::Init_439CB0(int a1)
-{
-    field_0 = a1;
-    field_4 = 0x3e8;
-    field_8 = 0xa;
-    Hook_439CB0_log(g_669558, 0x651134, 0xa);
-    int v = 1;
-    field_c = v;
-    field_24 = v;
-    field_1c = v;
-    field_18 = 0;
-    field_20 = 0;
-    field_28 = 0;
-    field_2c = 0;
-    field_14 = 0;
-    field_10 = 0;
-    int* rec = (int*)((char*)this + 0x40);
-    for (int i = 0; i < 0x37; i++) {
-        rec[-1] = 0;
-        rec[0] = 0;
-        rec[1] = 0;
-        rec[2] = 0;
-        rec[3] = 0;
-        rec[4] = 0;
-        rec[5] = 0;
-        rec[6] = 0;
-        rec[-2] = 0;
-        rec += 0x24 / 4;
-    }
-    field_34 = 0x28;
-    return this;
-}
 
 // 0x42D1D0 — broadcast one clock value into two 0x50-byte parallel arrays at
 // +0x1348/+0x1398 for indices 1..the word count at +0x12D8.
@@ -3618,11 +2660,7 @@ extern int (__stdcall *g_61c324)();
 extern int (__stdcall *g_61c320)();
 extern int (__stdcall *g_61c308)(int a1, int a2);
 extern int (__stdcall *g_61c31c)(int a1);
-class T66EA48_421EC0 {
-public:
-    void Other_49FFB0();
-    void Set_49FFC0();
-};
+#include "ui/T66EA48_421EC0.hpp"
 extern char g_66ea48;
 class T41FA40_421EC0 {
 public:
@@ -3670,44 +2708,6 @@ void C_vt62C1E0::Hook_421EC0()
     field_200 = 1;
     if (field_1f4)
         ((T41FA40_421EC0*)this)->Other_41FA40(g_61c308(0, 0x7f00));
-}
-
-
-// 0x437420 — filtered stride-0x24 scan over the +0x114 table: count entries
-// whose +0x04 value lies in [a1,a2] (or a1/a2 are both zero) and, for entries
-// whose +0x14 is positive, dispatch the +0x740 callback with the index.
-class T437420Entry {
-public:
-    char pad_00[4];
-    unsigned int field_04;          // +0x04 value
-    char pad_08[0x14 - 0x08];
-    unsigned int field_14;          // +0x14
-};
-class S437420 {
-public:
-    char pad_00[4];
-    unsigned int field_04;          // +0x04 entry count
-    char pad_08[0x114 - 0x08];
-    T437420Entry* field_114;        // +0x114 table base
-    void M_437740(unsigned int a1);
-    int M_437420(unsigned int a1, unsigned int a2);
-};
-
-MATCH_FUNC(0x437420)
-int S437420::M_437420(unsigned int a1, unsigned int a2)
-{
-    int n = 0;
-    for (unsigned int i = 0; i <= field_04; i++)
-    {
-        unsigned int v = ((T437420Entry*)((char*)field_114 + i * 0x24))->field_04;
-        if ((v >= a1 && v <= a2) || (a1 == 0 && a2 == 0))
-        {
-            n++;
-            if (((T437420Entry*)((char*)field_114 + i * 0x24))->field_14 > 0)
-                M_437740(i);
-        }
-    }
-    return n;
 }
 
 // 0x4378D0 — clear the +0x2580 field and initialise the 100-record table in

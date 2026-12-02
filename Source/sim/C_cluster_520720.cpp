@@ -10,6 +10,16 @@ C_cluster_520720* C_cluster_520720::M_520720(int a1, int a2, int a3)
     return this;
 }
 
+
+// Tail-jump forwarders (address order), unclassed sim-region starts.
+void sub_520770();
+
+MATCH_FUNC(0x520740)
+void sub_520740()
+{
+    sub_520770();
+}
+
 MATCH_FUNC(0x520750)
 void C_cluster_520720::Init_520750()
 {

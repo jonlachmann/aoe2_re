@@ -13,6 +13,54 @@ void C_cluster_522E90::M_522E90()
     field_38++;
 }
 
+
+// 0x522FF0 — sort the two coordinate pairs, clamp to +0x50/+0x54 and store.
+class TClipSpan {
+public:
+    char pad_00[0x50];
+    int field_50;                 // +0x50
+    int field_54;                 // +0x54
+    int field_58;                 // +0x58
+    int field_5c;                 // +0x5C
+    int field_60;                 // +0x60
+    int field_64;                 // +0x64
+    void SetRect_522FF0(int a1, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x522FF0)
+void TClipSpan::SetRect_522FF0(int a1, int a2, int a3, int a4)
+{
+    if (a1 > a3) {
+        int t = a1;
+        a1 = a3;
+        a3 = t;
+    }
+    if (a2 > a4) {
+        int t = a2;
+        a2 = a4;
+        a4 = t;
+    }
+    if (a2 < 0)
+        a2 = 0;
+    if (a4 < 0)
+        return;
+    if (a2 >= field_50)
+        return;
+    if (a4 >= field_50)
+        a4 = field_50 - 1;
+    if (a1 < 0)
+        a1 = 0;
+    if (a3 < 0)
+        return;
+    if (a1 >= field_54)
+        return;
+    if (a3 >= field_54)
+        a3 = field_54 - 1;
+    field_60 = a2;
+    field_64 = a4;
+    field_58 = a1;
+    field_5c = a3;
+}
+
 // 0x523060 — clear the five +0x3C..+0x4C pools through the base reset first.
 MATCH_FUNC(0x523060)
 void C_cluster_522E90::M_523060()
@@ -24,21 +72,8 @@ void C_cluster_522E90::M_523060()
     memset(field_48, 0, field_50 * 4);
     memset(field_4C, 0, field_50 * 4);
 }
-
-// Pool free-list push (matched in free_sim.cpp as S522E10::Add_522E10).
-class S522E10Node {
-public:
-    S522E10Node* next_0;
-    S522E10Node* prev_4;
-};
-class S522E10 {
-public:
-    char pad_00[0x10];
-    S522E10Node* head_10;
-    char pad_14[0xc];
-    int count_20;
-    void Add_522E10(S522E10Node* node);
-};
+#include "sim/S522E10Node.hpp"
+#include "sim/S522E10.hpp"
 
 // 0x5230F0 — add the column run [x0,x1] to row y's sorted span list. Rows
 // outside +0x60..+0x64 and runs outside +0x58..+0x5C are dropped; the run is
@@ -314,4 +349,34 @@ void C_cluster_522E90::M_5237A0(int x0, int x1, int y)
     field_40[y] = tail;
     field_44[y] = first->x0_8;
     field_48[y] = tail->x1_c;
+}
+
+// 0x5239A0 — rebuild from the union of two same-sized span sets: reset, then
+// re-add every span of a and b row by row, widened to 4-column alignment.
+MATCH_FUNC(0x5239A0)
+void C_cluster_522E90::M_5239A0(C_cluster_522E90* a, C_cluster_522E90* b)
+{
+    M_523060();
+    if (field_50 != a->field_50 || field_50 != b->field_50)
+        return;
+    if (field_54 != a->field_54 || field_54 != b->field_54)
+        return;
+    for (int i = 0; i < field_50; i++)
+    {
+        T5230F0Span* s1 = a->field_3C[i];
+        T5230F0Span* s2 = b->field_3C[i];
+        while (s1 || s2)
+        {
+            if (s1)
+            {
+                M_5230F0(s1->x0_8 & ~3, s1->x1_c | 3, i);
+                s1 = s1->next_0;
+            }
+            if (s2)
+            {
+                M_5230F0(s2->x0_8 & ~3, s2->x1_c | 3, i);
+                s2 = s2->next_0;
+            }
+        }
+    }
 }

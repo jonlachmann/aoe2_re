@@ -1,5 +1,26 @@
 #include "C_vt6289FC.hpp"
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td545090 {
+public:
+    void Other_545090();
+};
+class Sd545070 {
+public:
+    Sd545070* D_545070(int flags);
+};
+MATCH_FUNC(0x545070)
+Sd545070* Sd545070::D_545070(int flags)
+{
+    ((Td545090*)this)->Other_545090();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 MATCH_FUNC(0x545090)
 void C_vt6289FC::M_545090()
 {

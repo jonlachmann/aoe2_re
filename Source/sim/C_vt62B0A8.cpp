@@ -4,6 +4,61 @@
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 
+
+// 0x596C30 — thiscall forwarder to 0x598700 with two stacked arguments.
+class T598700 {
+public:
+    void Other_598700(int a1, int a2);
+};
+class S596C30 {
+public:
+    void M_596C30(int a1, int a2);
+};
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td596a60 {
+public:
+    void Other_596a60();
+};
+class Sd596190 {
+public:
+    Sd596190* D_596190(int flags);
+};
+
+// 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+
+// 0x596C50 — helper call then three-argument call on the subobject at +0x1c2.
+class Ta598850 {
+public:
+    void Other_598850(int a1);
+};
+class Sb596C50 {
+public:
+    void M_596C50(int a1);
+};
+MATCH_FUNC(0x596190)
+Sd596190* Sd596190::D_596190(int flags)
+{
+    ((Td596a60*)this)->Other_596a60();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x596C30)
+void S596C30::M_596C30(int a1, int a2)
+{
+    ((T598700*)this)->Other_598700(a1, a2);
+}
+MATCH_FUNC(0x596C50)
+void Sb596C50::M_596C50(int a1)
+{
+    ((Ta598850*)this)->Other_598850(a1);
+    sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
+}
+
 // 0x596480 — load the type-0x50 object-type record from fd: the type-0x46
 // base part via 0x597CE0, then the +0x1B8..+0x213 fields. Fields gated on the
 // data version float g_6611fc; the 9.06..9.26 format carries five unused

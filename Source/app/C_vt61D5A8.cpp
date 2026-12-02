@@ -1,5 +1,26 @@
 #include "C_vt61D5A8.hpp"
 
+
+// Scalar deleting destructor wrappers.
+extern int __cdecl sub_5F90B0(int a1);
+
+class Td410b20 {
+public:
+    void Other_410b20();
+};
+class Sd410950 {
+public:
+    Sd410950* D_410950(int flags);
+};
+MATCH_FUNC(0x410950)
+Sd410950* Sd410950::D_410950(int flags)
+{
+    ((Td410b20*)this)->Other_410b20();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+
 // Counts the listed objects owned by `player`.
 MATCH_FUNC(0x410E10)
 int C_vt61D5A8::Count_410E10(int player)

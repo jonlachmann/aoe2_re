@@ -18,7 +18,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -53,7 +53,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -747,7 +747,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -771,7 +771,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -1232,7 +1232,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C62C.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2423,7 +2423,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_4060a0.c"
+   "data/autopilot/auto_4060a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2489,7 +2489,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_406170.c"
+   "data/autopilot/auto_406170.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2516,7 +2516,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_4061b0.c"
+   "data/autopilot/auto_4061b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2556,7 +2556,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CAB4.cpp",
-   "Source/autopilot/auto_406220.c"
+   "data/autopilot/auto_406220.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2604,7 +2604,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2639,7 +2639,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CC40.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -2674,7 +2674,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CC40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2973,7 +2973,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CC40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -2997,7 +2997,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CD2C.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -3010,7 +3010,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CD2C.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -3398,11 +3398,9 @@
   "names": [],
   "size": 5,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/C_TribePopUpHelp.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -3424,11 +3422,9 @@
   "names": [],
   "size": 5,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/C_TribePopUpHelp.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -3493,7 +3489,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_407c90.c"
+   "data/autopilot/auto_407c90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -3571,7 +3567,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -3870,7 +3866,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -3894,7 +3890,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -3915,9 +3911,11 @@
   "names": [],
   "size": 158,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -3951,7 +3949,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -4020,7 +4018,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_408bc0.c"
+   "data/autopilot/auto_408bc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -4055,7 +4053,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -4446,7 +4444,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -4891,7 +4889,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -4904,7 +4902,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61C524.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -4953,7 +4951,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_409e60.c"
+   "data/autopilot/auto_409e60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -4967,7 +4965,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_409e80.c"
+   "data/autopilot/auto_409e80.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5083,7 +5081,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D320.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -5247,7 +5245,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a150.c"
+   "data/autopilot/auto_40a150.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5261,7 +5259,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a160.c"
+   "data/autopilot/auto_40a160.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5275,7 +5273,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a170.c"
+   "data/autopilot/auto_40a170.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5289,7 +5287,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a180.c"
+   "data/autopilot/auto_40a180.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5313,7 +5311,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D324.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -5430,7 +5428,7 @@
   "files": [
    "Source/app/free_app.cpp",
    "Source/verified/sub_40A370.cpp",
-   "Source/autopilot/auto_40a370.c"
+   "data/autopilot/auto_40a370.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5457,7 +5455,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a3a0.c"
+   "data/autopilot/auto_40a3a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5471,7 +5469,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a3b0.c"
+   "data/autopilot/auto_40a3b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5485,7 +5483,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a3c0.c"
+   "data/autopilot/auto_40a3c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5508,12 +5506,12 @@
   "names": [],
   "size": 26,
   "is_thunk": false,
-  "module": "game",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/game/obj_misc.cpp",
-   "Source/engine/countdown_field.cpp",
-   "Source/autopilot/auto_40a3e0.c"
+   "Source/app/obj_misc.cpp",
+   "Source/verified/countdown_field.cpp",
+   "data/autopilot/auto_40a3e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5553,7 +5551,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a420.c"
+   "data/autopilot/auto_40a420.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5580,7 +5578,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a440.c"
+   "data/autopilot/auto_40a440.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5594,7 +5592,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40a450.c"
+   "data/autopilot/auto_40a450.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5644,7 +5642,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D328.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -5800,7 +5798,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D380.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -5845,11 +5843,11 @@
   "names": [],
   "size": 43,
   "is_thunk": false,
-  "module": "game",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/game/obj_misc.cpp",
-   "Source/engine/geom_compare.cpp"
+   "Source/app/obj_misc.cpp",
+   "Source/verified/geom_compare.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5889,7 +5887,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40b650.c"
+   "data/autopilot/auto_40b650.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5903,7 +5901,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40b660.c"
+   "data/autopilot/auto_40b660.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5930,7 +5928,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40b680.c"
+   "data/autopilot/auto_40b680.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5944,7 +5942,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40b6a0.c"
+   "data/autopilot/auto_40b6a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -5968,7 +5966,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -6091,7 +6089,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -6225,7 +6223,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -6260,8 +6258,8 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40cbc0.c"
+   "Source/app/C_vt61CE24.cpp",
+   "data/autopilot/auto_40cbc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -6341,7 +6339,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40cfb0.c"
+   "data/autopilot/auto_40cfb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -6442,7 +6440,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -6576,7 +6574,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D4E0.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -6749,7 +6747,7 @@
   "files": [
    "Source/app/free_app.cpp",
    "Source/verified/sub_40E2A0.cpp",
-   "Source/autopilot/auto_40e2a0.c"
+   "data/autopilot/auto_40e2a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -6806,7 +6804,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_cluster_40E1C0.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -6985,9 +6983,11 @@
   "names": [],
   "size": 152,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_cluster_40F0C0.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -7010,7 +7010,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D4E4.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -7421,7 +7421,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_40f4c0.c"
+   "data/autopilot/auto_40f4c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -7927,7 +7927,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_410410.c"
+   "data/autopilot/auto_410410.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -7952,7 +7952,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_410500.c"
+   "data/autopilot/auto_410500.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -7966,7 +7966,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_410530.c"
+   "data/autopilot/auto_410530.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -8059,7 +8059,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_4106a0.c"
+   "data/autopilot/auto_4106a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -8097,7 +8097,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_410700.c"
+   "data/autopilot/auto_410700.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -8108,7 +8108,7 @@
   "size": 179,
   "is_thunk": false,
   "module": "app",
-  "state": "matched",
+  "state": "promoted",
   "files": [
    "Source/app/C_cluster_40F0C0.cpp"
   ],
@@ -8202,7 +8202,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8215,7 +8215,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -8239,7 +8239,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D524.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8252,7 +8252,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D524.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -8287,7 +8287,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D5A8.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8427,7 +8427,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D604.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8453,7 +8453,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8567,7 +8567,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D6C4.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -8605,7 +8605,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_4118c0.c"
+   "data/autopilot/auto_4118c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -8643,7 +8643,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_411940.c"
+   "data/autopilot/auto_411940.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -8667,7 +8667,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8680,7 +8680,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -8704,7 +8704,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8717,7 +8717,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -8766,7 +8766,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_411af0.c"
+   "data/autopilot/auto_411af0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -8812,7 +8812,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61D7C0.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -8848,7 +8848,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61D7C0.cpp",
-   "Source/autopilot/auto_411c20.c"
+   "data/autopilot/auto_411c20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -9264,7 +9264,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_412be0.c"
+   "data/autopilot/auto_412be0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -9278,7 +9278,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_412bf0.c"
+   "data/autopilot/auto_412bf0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -9929,7 +9929,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61D890.cpp",
-   "Source/autopilot/auto_415750.c"
+   "data/autopilot/auto_415750.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -10357,10 +10357,11 @@
   "names": [],
   "size": 40,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "verified",
+  "module": "app",
+  "state": "matched",
   "files": [
-   "Source/autopilot/auto_416d20.c"
+   "Source/app/C_vt62A628.cpp",
+   "data/autopilot/auto_416d20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -10385,7 +10386,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_416da0.c"
+   "data/autopilot/auto_416da0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -10442,7 +10443,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_cluster_416ED0.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -10577,7 +10578,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_4175b0.c"
+   "data/autopilot/auto_4175b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11528,10 +11529,10 @@
   "names": [],
   "size": 3,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11541,11 +11542,11 @@
   "names": [],
   "size": 16,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp",
-   "Source/autopilot/auto_41a040.c"
+   "Source/app/C_vt61DA40.cpp",
+   "data/autopilot/auto_41a040.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11555,10 +11556,10 @@
   "names": [],
   "size": 5,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11568,10 +11569,10 @@
   "names": [],
   "size": 6,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11581,10 +11582,10 @@
   "names": [],
   "size": 5,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11594,10 +11595,10 @@
   "names": [],
   "size": 5,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11607,11 +11608,11 @@
   "names": [],
   "size": 9,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp",
-   "Source/autopilot/auto_41a090.c"
+   "Source/app/C_vt61DA40.cpp",
+   "data/autopilot/auto_41a090.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11634,10 +11635,10 @@
   "names": [],
   "size": 6,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11647,10 +11648,10 @@
   "names": [],
   "size": 6,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11660,11 +11661,11 @@
   "names": [],
   "size": 59,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp",
-   "Source/autopilot/auto_41a0d0.c"
+   "Source/app/C_vt61DA40.cpp",
+   "data/autopilot/auto_41a0d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11674,11 +11675,11 @@
   "names": [],
   "size": 59,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp",
-   "Source/autopilot/auto_41a110.c"
+   "Source/app/C_vt61DA40.cpp",
+   "data/autopilot/auto_41a110.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11746,9 +11747,11 @@
   "names": [],
   "size": 231,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61DA40.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -11798,7 +11801,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_41a410.c"
+   "data/autopilot/auto_41a410.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -11824,7 +11827,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61DDB0.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -11903,7 +11906,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61DDB0.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12084,7 +12087,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41ac00.c"
+   "data/autopilot/auto_41ac00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12119,7 +12122,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61DE70.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -12157,7 +12160,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DE70.cpp",
-   "Source/autopilot/auto_41adb0.c"
+   "data/autopilot/auto_41adb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12310,7 +12313,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61DEB8.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -12390,9 +12393,11 @@
   "names": [],
   "size": 167,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61DEB8.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -12442,7 +12447,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DEB8.cpp",
-   "Source/autopilot/auto_41b610.c"
+   "data/autopilot/auto_41b610.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12502,7 +12507,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DEB8.cpp",
-   "Source/autopilot/auto_41b6e0.c"
+   "data/autopilot/auto_41b6e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12540,7 +12545,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DF78.cpp",
-   "Source/autopilot/auto_41bc00.c"
+   "data/autopilot/auto_41bc00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12580,7 +12585,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DF78.cpp",
-   "Source/autopilot/auto_41bc30.c"
+   "data/autopilot/auto_41bc30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12594,7 +12599,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DF78.cpp",
-   "Source/autopilot/auto_41bc40.c"
+   "data/autopilot/auto_41bc40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12608,7 +12613,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DF78.cpp",
-   "Source/autopilot/auto_41bc50.c"
+   "data/autopilot/auto_41bc50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12683,7 +12688,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41c800.c"
+   "data/autopilot/auto_41c800.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12723,7 +12728,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41c860.c"
+   "data/autopilot/auto_41c860.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12737,7 +12742,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41c880.c"
+   "data/autopilot/auto_41c880.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12751,7 +12756,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41c8a0.c"
+   "data/autopilot/auto_41c8a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -12765,7 +12770,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41c8c0.c"
+   "data/autopilot/auto_41c8c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -13847,7 +13852,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DF78.cpp",
-   "Source/autopilot/auto_41eb30.c"
+   "data/autopilot/auto_41eb30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -14018,6 +14023,7 @@
   "module": "app",
   "state": "matched",
   "files": [
+   "Source/app/S41F5F0.hpp",
    "Source/app/free_app.cpp"
   ],
   "ncalls_out": 0,
@@ -14032,7 +14038,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61DF78.cpp",
-   "Source/autopilot/auto_41f610.c"
+   "data/autopilot/auto_41f610.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -14068,7 +14074,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41f6a0.c"
+   "data/autopilot/auto_41f6a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -14082,7 +14088,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41f6c0.c"
+   "data/autopilot/auto_41f6c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -14096,7 +14102,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41f6e0.c"
+   "data/autopilot/auto_41f6e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -14156,7 +14162,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41f840.c"
+   "data/autopilot/auto_41f840.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -14170,7 +14176,7 @@
   "state": "matched",
   "files": [
    "Source/app/free_app.cpp",
-   "Source/autopilot/auto_41f880.c"
+   "data/autopilot/auto_41f880.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -14970,7 +14976,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_421720.c"
+   "data/autopilot/auto_421720.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15220,7 +15226,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_421860.c"
+   "data/autopilot/auto_421860.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15618,7 +15624,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_cluster_421430.cpp",
-   "Source/autopilot/auto_421a70.c"
+   "data/autopilot/auto_421a70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15642,7 +15648,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_421ab0.c"
+   "data/autopilot/auto_421ab0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15655,7 +15661,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_421ac0.c"
+   "data/autopilot/auto_421ac0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15668,7 +15674,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_421ad0.c"
+   "data/autopilot/auto_421ad0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15682,7 +15688,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_421af0.c"
+   "data/autopilot/auto_421af0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15781,7 +15787,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_421ba0.c"
+   "data/autopilot/auto_421ba0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15807,6 +15813,7 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/S421BD0.hpp",
    "Source/game/free_game.cpp"
   ],
   "ncalls_out": 0,
@@ -15936,7 +15943,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_421cd0.c"
+   "data/autopilot/auto_421cd0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15950,7 +15957,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_421ce0.c"
+   "data/autopilot/auto_421ce0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15963,7 +15970,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_421cf0.c"
+   "data/autopilot/auto_421cf0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -15976,7 +15983,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_421d00.c"
+   "data/autopilot/auto_421d00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16015,7 +16022,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_421d30.c"
+   "data/autopilot/auto_421d30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16028,7 +16035,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_421d40.c"
+   "data/autopilot/auto_421d40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16097,9 +16104,11 @@
   "names": [],
   "size": 95,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/free_game.cpp"
+  ],
   "ncalls_out": 3,
   "imports": []
  },
@@ -16177,7 +16186,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_421fb0.c"
+   "data/autopilot/auto_421fb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16239,7 +16248,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422210.c"
+   "data/autopilot/auto_422210.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16253,7 +16262,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422220.c"
+   "data/autopilot/auto_422220.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16267,7 +16276,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422240.c"
+   "data/autopilot/auto_422240.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16292,7 +16301,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422290.c"
+   "data/autopilot/auto_422290.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16330,7 +16339,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422330.c"
+   "data/autopilot/auto_422330.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16370,7 +16379,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422440.c"
+   "data/autopilot/auto_422440.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16452,7 +16461,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422960.c"
+   "data/autopilot/auto_422960.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16478,7 +16487,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_422A40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16491,7 +16500,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_422A40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16515,8 +16524,8 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422ce0.c"
+   "Source/game/C_cluster_422A40.cpp",
+   "data/autopilot/auto_422ce0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16529,7 +16538,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_422A40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16543,7 +16552,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422d40.c"
+   "data/autopilot/auto_422d40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16556,8 +16565,9 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/S422D50.hpp",
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422d50.c"
+   "data/autopilot/auto_422d50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16571,7 +16581,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422d70.c"
+   "data/autopilot/auto_422d70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16585,7 +16595,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422d90.c"
+   "data/autopilot/auto_422d90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16599,7 +16609,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_422db0.c"
+   "data/autopilot/auto_422db0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -16675,6 +16685,7 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/PalEntry422FF0.hpp",
    "Source/game/free_game.cpp"
   ],
   "ncalls_out": 1,
@@ -16699,7 +16710,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_vt61E15C.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -16723,7 +16734,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_vt61E15C.cpp"
   ],
   "ncalls_out": 3,
   "imports": []
@@ -16733,9 +16744,11 @@
   "names": [],
   "size": 34,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_vt61E15C.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -16826,7 +16839,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_423670.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -17104,7 +17117,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_424bc0.c"
+   "data/autopilot/auto_424bc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -17503,7 +17516,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_4254d0.c"
+   "data/autopilot/auto_4254d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -18038,7 +18051,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_global_669558.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -18048,9 +18061,11 @@
   "names": [],
   "size": 57,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_669558.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -18316,7 +18331,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_428ae0.c"
+   "data/autopilot/auto_428ae0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -18341,7 +18356,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_428c10.c"
+   "data/autopilot/auto_428c10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -18835,8 +18850,8 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp",
-   "Source/autopilot/auto_42af40.c"
+   "Source/game/C_cluster_42AEE0.cpp",
+   "data/autopilot/auto_42af40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -19478,7 +19493,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_cluster_42A9F0.cpp",
-   "Source/autopilot/auto_42d470.c"
+   "data/autopilot/auto_42d470.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -19491,8 +19506,9 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/S42D490.hpp",
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_42d490.c"
+   "data/autopilot/auto_42d490.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -19612,9 +19628,11 @@
   "names": [],
   "size": 96,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/free_game.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -19675,7 +19693,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_42db70.c"
+   "data/autopilot/auto_42db70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -19803,7 +19821,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_42e3d0.c"
+   "data/autopilot/auto_42e3d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -19824,11 +19842,9 @@
   "names": [],
   "size": 217,
   "is_thunk": false,
-  "module": "game",
-  "state": "promoted",
-  "files": [
-   "Source/game/C_cluster_42E650.hpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -19953,7 +19969,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_42f0b0.c"
+   "data/autopilot/auto_42f0b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -20222,7 +20238,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_42fb70.c"
+   "data/autopilot/auto_42fb70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -20774,9 +20790,11 @@
   "names": [],
   "size": 106,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -20892,7 +20910,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_431cd0.c"
+   "data/autopilot/auto_431cd0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -20928,7 +20946,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_431d90.c"
+   "data/autopilot/auto_431d90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -20964,7 +20982,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_432040.c"
+   "data/autopilot/auto_432040.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21001,6 +21019,7 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/S4320E0.hpp",
    "Source/game/free_game.cpp"
   ],
   "ncalls_out": 0,
@@ -21195,7 +21214,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_4329b0.c"
+   "data/autopilot/auto_4329b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21242,7 +21261,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_global_66451C.cpp",
-   "Source/autopilot/auto_432b30.c"
+   "data/autopilot/auto_432b30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21269,7 +21288,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_cluster_4328E0.cpp",
-   "Source/autopilot/auto_432b60.c"
+   "data/autopilot/auto_432b60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21301,9 +21320,11 @@
   "names": [],
   "size": 90,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/free_game.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -21560,7 +21581,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_4334f0.c"
+   "data/autopilot/auto_4334f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21574,7 +21595,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_cluster_42A9F0.cpp",
-   "Source/autopilot/auto_433500.c"
+   "data/autopilot/auto_433500.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21669,7 +21690,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_433e50.c"
+   "data/autopilot/auto_433e50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21683,7 +21704,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_433e70.c"
+   "data/autopilot/auto_433e70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -21814,9 +21835,11 @@
   "names": [],
   "size": 63,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/free_game.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -22154,7 +22177,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_435830.c"
+   "data/autopilot/auto_435830.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22190,7 +22213,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_vt61E328.cpp",
-   "Source/autopilot/auto_4359b0.c"
+   "data/autopilot/auto_4359b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22204,7 +22227,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_vt61E328.cpp",
-   "Source/autopilot/auto_4359e0.c"
+   "data/autopilot/auto_4359e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22488,7 +22511,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_vt61E328.cpp",
-   "Source/autopilot/auto_436b40.c"
+   "data/autopilot/auto_436b40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22535,7 +22558,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_vt61E328.cpp",
-   "Source/autopilot/auto_436c50.c"
+   "data/autopilot/auto_436c50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22549,7 +22572,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_vt61E328.cpp",
-   "Source/autopilot/auto_436c60.c"
+   "data/autopilot/auto_436c60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22639,7 +22662,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_436E30.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22755,7 +22778,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_437740.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22768,7 +22791,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_437410.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22781,7 +22804,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_437410.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -22829,8 +22852,8 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437710.c"
+   "Source/game/C_cluster_437740.cpp",
+   "data/autopilot/auto_437710.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22845,7 +22868,7 @@
   "files": [
    "Source/game/C_cluster_437740.cpp",
    "Source/game/C_cluster_437740.hpp",
-   "Source/autopilot/auto_437740.c"
+   "data/autopilot/auto_437740.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22929,7 +22952,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437960.c"
+   "data/autopilot/auto_437960.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22943,7 +22966,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437970.c"
+   "data/autopilot/auto_437970.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -22979,7 +23002,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437a40.c"
+   "data/autopilot/auto_437a40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23004,7 +23027,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437aa0.c"
+   "data/autopilot/auto_437aa0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23086,7 +23109,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437ca0.c"
+   "data/autopilot/auto_437ca0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23100,7 +23123,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437cc0.c"
+   "data/autopilot/auto_437cc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23114,7 +23137,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_437ce0.c"
+   "data/autopilot/auto_437ce0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23240,7 +23263,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_4385f0.c"
+   "data/autopilot/auto_4385f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23254,7 +23277,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_438620.c"
+   "data/autopilot/auto_438620.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23305,7 +23328,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_438690.c"
+   "data/autopilot/auto_438690.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23363,7 +23386,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_438840.c"
+   "data/autopilot/auto_438840.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23388,7 +23411,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_4388f0.c"
+   "data/autopilot/auto_4388f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23469,7 +23492,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_438A00.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23556,8 +23579,8 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp",
-   "Source/autopilot/auto_438fa0.c"
+   "Source/game/C_cluster_438F10.cpp",
+   "data/autopilot/auto_438fa0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23809,7 +23832,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_cluster_439840.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23822,7 +23845,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_global_669558.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23836,7 +23859,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_439d40.c"
+   "data/autopilot/auto_439d40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23883,7 +23906,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43a070.c"
+   "data/autopilot/auto_43a070.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23910,7 +23933,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43a090.c"
+   "data/autopilot/auto_43a090.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23925,7 +23948,7 @@
   "files": [
    "Source/game/C_cluster_43A0A0.cpp",
    "Source/game/C_cluster_43A0A0.hpp",
-   "Source/autopilot/auto_43a0a0.c"
+   "data/autopilot/auto_43a0a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23939,7 +23962,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43a0b0.c"
+   "data/autopilot/auto_43a0b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23996,7 +24019,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_vt61E8A0.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -24021,7 +24044,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43a410.c"
+   "data/autopilot/auto_43a410.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -24035,7 +24058,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43a420.c"
+   "data/autopilot/auto_43a420.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -24049,7 +24072,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43a440.c"
+   "data/autopilot/auto_43a440.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -25351,7 +25374,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_vt61E8C0.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -25364,7 +25387,7 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/free_game.cpp"
+   "Source/game/C_vt61E8C0.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -25505,7 +25528,7 @@
   "state": "matched",
   "files": [
    "Source/game/C_cluster_43EB70.cpp",
-   "Source/autopilot/auto_43eb90.c"
+   "data/autopilot/auto_43eb90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -25519,7 +25542,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43ebb0.c"
+   "data/autopilot/auto_43ebb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -25533,7 +25556,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43ebd0.c"
+   "data/autopilot/auto_43ebd0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -25547,7 +25570,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43ec00.c"
+   "data/autopilot/auto_43ec00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -25561,7 +25584,7 @@
   "state": "matched",
   "files": [
    "Source/game/free_game.cpp",
-   "Source/autopilot/auto_43ec20.c"
+   "data/autopilot/auto_43ec20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -25920,7 +25943,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_vt61E948.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -25933,7 +25956,8 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_vt61E948.cpp",
+   "Source/game/T440B30.hpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -27523,7 +27547,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_446050.c"
+   "data/autopilot/auto_446050.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -27713,11 +27737,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -27784,7 +27806,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_vt61ECBC.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -28016,11 +28038,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -28139,11 +28159,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -28339,11 +28357,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -28455,7 +28471,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt61F3CC.cpp",
-   "Source/autopilot/auto_44b9d0.c"
+   "data/autopilot/auto_44b9d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -28481,7 +28497,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_vt61F3CC.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -28535,11 +28551,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -28603,11 +28617,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -28814,11 +28826,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -28838,11 +28848,10 @@
   "names": [],
   "size": 13,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
+  "module": "unclassified",
+  "state": "verified",
   "files": [
-   "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_44cfc0.c"
+   "data/autopilot/auto_44cfc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -28885,11 +28894,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -28964,11 +28971,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -29076,11 +29081,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -29518,11 +29521,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -30400,11 +30401,9 @@
   "names": [],
   "size": 83,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "promoted",
-  "files": [
-   "Source/gfx/C_cluster_456360.hpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -30494,7 +30493,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_456790.c"
+   "data/autopilot/auto_456790.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -30508,7 +30507,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_4567c0.c"
+   "data/autopilot/auto_4567c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -30522,7 +30521,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_4567f0.c"
+   "data/autopilot/auto_4567f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -31614,7 +31613,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_45ab10.c"
+   "data/autopilot/auto_45ab10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -32099,11 +32098,9 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/free_gfx.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 2,
   "imports": []
  },
@@ -32726,8 +32723,8 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_45ea60.c"
+   "Source/gfx/C_cluster_45DF20.cpp",
+   "data/autopilot/auto_45ea60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -32786,7 +32783,8 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_cluster_45DF20.cpp",
+   "Source/gfx/T45EDE0Sub.hpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -33250,7 +33248,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/draw_area.cpp",
-   "Source/autopilot/auto_460620.c"
+   "data/autopilot/auto_460620.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -33530,7 +33528,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/draw_area.cpp",
-   "Source/autopilot/auto_461b40.c"
+   "data/autopilot/auto_461b40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -33681,7 +33679,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_vt62094C.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -33837,7 +33835,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_cluster_462B50.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -33850,7 +33848,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_cluster_462B50.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -34112,7 +34110,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_464480.c"
+   "data/autopilot/auto_464480.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -34201,9 +34199,11 @@
   "names": [],
   "size": 177,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_6645C4.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -34816,7 +34816,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_465920.c"
+   "data/autopilot/auto_465920.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -34840,8 +34840,8 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_4659a0.c"
+   "Source/gfx/C_cluster_465940.cpp",
+   "data/autopilot/auto_4659a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -34888,7 +34888,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_465b10.c"
+   "data/autopilot/auto_465b10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -35858,7 +35858,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_46a500.c"
+   "data/autopilot/auto_46a500.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36025,7 +36025,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46a980.c"
+   "data/autopilot/auto_46a980.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36052,7 +36052,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46a9b0.c"
+   "data/autopilot/auto_46a9b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36066,7 +36066,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46a9c0.c"
+   "data/autopilot/auto_46a9c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36093,7 +36093,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46a9e0.c"
+   "data/autopilot/auto_46a9e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36120,7 +36120,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46aa00.c"
+   "data/autopilot/auto_46aa00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36147,7 +36147,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46aa20.c"
+   "data/autopilot/auto_46aa20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36174,7 +36174,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46aa50.c"
+   "data/autopilot/auto_46aa50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36201,7 +36201,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46aa70.c"
+   "data/autopilot/auto_46aa70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36228,7 +36228,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46aa90.c"
+   "data/autopilot/auto_46aa90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36303,7 +36303,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp",
-   "Source/autopilot/auto_46ab60.c"
+   "data/autopilot/auto_46ab60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36316,7 +36316,7 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/gfx/C_vt620A64.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -36341,7 +36341,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_46ae40.c"
+   "data/autopilot/auto_46ae40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36740,7 +36740,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_46c730.c"
+   "data/autopilot/auto_46c730.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36754,7 +36754,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_46c750.c"
+   "data/autopilot/auto_46c750.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -36955,7 +36955,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/free_gfx.cpp",
-   "Source/autopilot/auto_46cdf0.c"
+   "data/autopilot/auto_46cdf0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -37262,11 +37262,9 @@
   "names": [],
   "size": 403,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "promoted",
-  "files": [
-   "Source/gfx/C_cluster_46E2D0.hpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 5,
   "imports": []
  },
@@ -37781,11 +37779,10 @@
   "names": [],
   "size": 25,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
+  "module": "unclassified",
+  "state": "verified",
   "files": [
-   "Source/gfx/C_cluster_46E2D0.cpp",
-   "Source/autopilot/auto_472420.c"
+   "data/autopilot/auto_472420.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -37886,7 +37883,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_472a70.c"
+   "data/autopilot/auto_472a70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -37932,7 +37929,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_472b00.c"
+   "data/autopilot/auto_472b00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -38011,9 +38008,11 @@
   "names": [],
   "size": 185,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_6645C4.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -38081,10 +38080,11 @@
   "names": [],
   "size": 31,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "verified",
+  "module": "game",
+  "state": "matched",
   "files": [
-   "Source/autopilot/auto_4731e0.c"
+   "Source/game/C_global_6645C4.cpp",
+   "data/autopilot/auto_4731e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -38521,7 +38521,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_474400.c"
+   "data/autopilot/auto_474400.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -38667,10 +38667,10 @@
   "names": [],
   "size": 7,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -39970,7 +39970,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_477990.c"
+   "data/autopilot/auto_477990.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -39983,7 +39983,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4779a0.c"
+   "data/autopilot/auto_4779a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -39996,7 +39996,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4779b0.c"
+   "data/autopilot/auto_4779b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -41780,7 +41780,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_47f770.c"
+   "data/autopilot/auto_47f770.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -42585,7 +42585,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4829d0.c"
+   "data/autopilot/auto_4829d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -43918,7 +43918,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4872d0.c"
+   "data/autopilot/auto_4872d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44019,7 +44019,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_487580.c"
+   "data/autopilot/auto_487580.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44065,7 +44065,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_487710.c"
+   "data/autopilot/auto_487710.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44320,7 +44320,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_488310.c"
+   "data/autopilot/auto_488310.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44330,9 +44330,11 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -44396,10 +44398,11 @@
   "names": [],
   "size": 33,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "verified",
+  "module": "gfx",
+  "state": "matched",
   "files": [
-   "Source/autopilot/auto_4886c0.c"
+   "Source/gfx/C_vt620A64.cpp",
+   "data/autopilot/auto_4886c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44667,7 +44670,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_489ee0.c"
+   "data/autopilot/auto_489ee0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44812,7 +44815,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_48a840.c"
+   "data/autopilot/auto_48a840.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44825,7 +44828,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_48a850.c"
+   "data/autopilot/auto_48a850.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -44860,7 +44863,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_48a890.c"
+   "data/autopilot/auto_48a890.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -45000,7 +45003,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_48b530.c"
+   "data/autopilot/auto_48b530.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -45213,7 +45216,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_48bf10.c"
+   "data/autopilot/auto_48bf10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -45394,7 +45397,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_48cbb0.c"
+   "data/autopilot/auto_48cbb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -45475,7 +45478,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_48d440.c"
+   "data/autopilot/auto_48d440.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -45645,7 +45648,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_48e2d0.c"
+   "data/autopilot/auto_48e2d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -45683,7 +45686,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_48e340.c"
+   "data/autopilot/auto_48e340.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -46040,9 +46043,11 @@
   "names": [],
   "size": 240,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -46055,7 +46060,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_48f950.c"
+   "data/autopilot/auto_48f950.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -46368,7 +46373,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_4919a0.c"
+   "data/autopilot/auto_4919a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -46378,9 +46383,11 @@
   "names": [],
   "size": 184,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "promoted",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -46389,9 +46396,11 @@
   "names": [],
   "size": 175,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -47031,7 +47040,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_493780.c"
+   "data/autopilot/auto_493780.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -47044,7 +47053,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4937a0.c"
+   "data/autopilot/auto_4937a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -47409,7 +47418,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_494da0.c"
+   "data/autopilot/auto_494da0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -49061,7 +49070,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_499ba0.c"
+   "data/autopilot/auto_499ba0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -49162,7 +49171,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_499e40.c"
+   "data/autopilot/auto_499e40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -49769,7 +49778,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_49bca0.c"
+   "data/autopilot/auto_49bca0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -49848,7 +49857,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_49c1b0.c"
+   "data/autopilot/auto_49c1b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -49894,7 +49903,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_49c2c0.c"
+   "data/autopilot/auto_49c2c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -50281,7 +50290,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_49f240.c"
+   "data/autopilot/auto_49f240.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -50349,7 +50358,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_49f480.c"
+   "data/autopilot/auto_49f480.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -50670,7 +50679,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_49ffb0.c"
+   "data/autopilot/auto_49ffb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -50683,7 +50692,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_49ffc0.c"
+   "data/autopilot/auto_49ffc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51422,7 +51431,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a2040.c"
+   "data/autopilot/auto_4a2040.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51501,7 +51510,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a21b0.c"
+   "data/autopilot/auto_4a21b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51558,7 +51567,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a22f0.c"
+   "data/autopilot/auto_4a22f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51741,7 +51750,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a3410.c"
+   "data/autopilot/auto_4a3410.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51820,7 +51829,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a38f0.c"
+   "data/autopilot/auto_4a38f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51833,7 +51842,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a3900.c"
+   "data/autopilot/auto_4a3900.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51846,7 +51855,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a3910.c"
+   "data/autopilot/auto_4a3910.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51859,7 +51868,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a3920.c"
+   "data/autopilot/auto_4a3920.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51872,7 +51881,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a3960.c"
+   "data/autopilot/auto_4a3960.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51885,7 +51894,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a3980.c"
+   "data/autopilot/auto_4a3980.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51898,7 +51907,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a39a0.c"
+   "data/autopilot/auto_4a39a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51911,7 +51920,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a39c0.c"
+   "data/autopilot/auto_4a39c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -51924,7 +51933,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a39e0.c"
+   "data/autopilot/auto_4a39e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52014,7 +52023,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a3cf0.c"
+   "data/autopilot/auto_4a3cf0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52456,7 +52465,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a64f0.c"
+   "data/autopilot/auto_4a64f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52469,7 +52478,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a6500.c"
+   "data/autopilot/auto_4a6500.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52482,7 +52491,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a6510.c"
+   "data/autopilot/auto_4a6510.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52550,7 +52559,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a68a0.c"
+   "data/autopilot/auto_4a68a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52607,7 +52616,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a69f0.c"
+   "data/autopilot/auto_4a69f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52620,7 +52629,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a6a10.c"
+   "data/autopilot/auto_4a6a10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52633,7 +52642,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a6a30.c"
+   "data/autopilot/auto_4a6a30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52657,7 +52666,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a6a90.c"
+   "data/autopilot/auto_4a6a90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -52692,7 +52701,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a6b50.c"
+   "data/autopilot/auto_4a6b50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -53871,7 +53880,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4a9f20.c"
+   "data/autopilot/auto_4a9f20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -54467,7 +54476,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ac3e0.c"
+   "data/autopilot/auto_4ac3e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -54590,7 +54599,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4acb60.c"
+   "data/autopilot/auto_4acb60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -54735,7 +54744,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ad440.c"
+   "data/autopilot/auto_4ad440.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -54946,7 +54955,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4adf40.c"
+   "data/autopilot/auto_4adf40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -54970,7 +54979,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4adf90.c"
+   "data/autopilot/auto_4adf90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55357,7 +55366,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4aed50.c"
+   "data/autopilot/auto_4aed50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55436,7 +55445,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4af0b0.c"
+   "data/autopilot/auto_4af0b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55449,7 +55458,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4af0d0.c"
+   "data/autopilot/auto_4af0d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55506,7 +55515,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4af350.c"
+   "data/autopilot/auto_4af350.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55574,7 +55583,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4af4b0.c"
+   "data/autopilot/auto_4af4b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55675,7 +55684,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4af860.c"
+   "data/autopilot/auto_4af860.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55754,7 +55763,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4af9f0.c"
+   "data/autopilot/auto_4af9f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55767,7 +55776,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4afa00.c"
+   "data/autopilot/auto_4afa00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55780,7 +55789,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4afa10.c"
+   "data/autopilot/auto_4afa10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -56205,7 +56214,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b0ee0.c"
+   "data/autopilot/auto_4b0ee0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -56812,7 +56821,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b27f0.c"
+   "data/autopilot/auto_4b27f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -57287,7 +57296,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b3830.c"
+   "data/autopilot/auto_4b3830.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -57621,7 +57630,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b4600.c"
+   "data/autopilot/auto_4b4600.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -58210,7 +58219,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b5a00.c"
+   "data/autopilot/auto_4b5a00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -58755,7 +58764,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b67d0.c"
+   "data/autopilot/auto_4b67d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -58801,7 +58810,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b6860.c"
+   "data/autopilot/auto_4b6860.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -58814,7 +58823,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b6880.c"
+   "data/autopilot/auto_4b6880.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -58871,7 +58880,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b6c30.c"
+   "data/autopilot/auto_4b6c30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -58952,7 +58961,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b7720.c"
+   "data/autopilot/auto_4b7720.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -58998,7 +59007,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b7840.c"
+   "data/autopilot/auto_4b7840.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -59334,7 +59343,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4b8c30.c"
+   "data/autopilot/auto_4b8c30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -60030,9 +60039,11 @@
   "names": [],
   "size": 18,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_cluster_443970.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -61058,7 +61069,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bbac0.c"
+   "data/autopilot/auto_4bbac0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -61806,7 +61817,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bce40.c"
+   "data/autopilot/auto_4bce40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -61819,7 +61830,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bce50.c"
+   "data/autopilot/auto_4bce50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -61832,7 +61843,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bce60.c"
+   "data/autopilot/auto_4bce60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62010,7 +62021,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bd3e0.c"
+   "data/autopilot/auto_4bd3e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62023,7 +62034,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bd400.c"
+   "data/autopilot/auto_4bd400.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62102,7 +62113,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bd5b0.c"
+   "data/autopilot/auto_4bd5b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62194,7 +62205,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bd7c0.c"
+   "data/autopilot/auto_4bd7c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62273,7 +62284,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bdbb0.c"
+   "data/autopilot/auto_4bdbb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62891,7 +62902,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bf670.c"
+   "data/autopilot/auto_4bf670.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62904,7 +62915,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bf6b0.c"
+   "data/autopilot/auto_4bf6b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -62917,7 +62928,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4bf6e0.c"
+   "data/autopilot/auto_4bf6e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67209,7 +67220,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ce550.c"
+   "data/autopilot/auto_4ce550.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67222,7 +67233,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ce570.c"
+   "data/autopilot/auto_4ce570.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67235,7 +67246,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ce590.c"
+   "data/autopilot/auto_4ce590.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67468,7 +67479,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ced60.c"
+   "data/autopilot/auto_4ced60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67481,7 +67492,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ced70.c"
+   "data/autopilot/auto_4ced70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67494,7 +67505,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ced80.c"
+   "data/autopilot/auto_4ced80.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67507,7 +67518,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4ceda0.c"
+   "data/autopilot/auto_4ceda0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -67520,7 +67531,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4cedc0.c"
+   "data/autopilot/auto_4cedc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -74298,7 +74309,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4e8230.c"
+   "data/autopilot/auto_4e8230.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -74311,7 +74322,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4e8270.c"
+   "data/autopilot/auto_4e8270.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -74434,7 +74445,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4e8610.c"
+   "data/autopilot/auto_4e8610.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -74886,9 +74897,11 @@
   "names": [],
   "size": 139,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "promoted",
+  "files": [
+   "Source/game/T4ED280Global.hpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -78464,7 +78477,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_4fa920.c"
+   "data/autopilot/auto_4fa920.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -80798,7 +80811,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_501980.c"
+   "data/autopilot/auto_501980.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -81528,7 +81541,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_503310.c"
+   "data/autopilot/auto_503310.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88215,7 +88228,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_520130.c"
+   "data/autopilot/auto_520130.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88305,7 +88318,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_520500.c"
+   "data/autopilot/auto_520500.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88362,7 +88375,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_520750.c"
+   "data/autopilot/auto_520750.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88584,7 +88597,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_520f50.c"
+   "data/autopilot/auto_520f50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88597,7 +88610,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_520f60.c"
+   "data/autopilot/auto_520f60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88764,7 +88777,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5219b0.c"
+   "data/autopilot/auto_5219b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88777,7 +88790,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5219e0.c"
+   "data/autopilot/auto_5219e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -89186,7 +89199,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_522e90.c"
+   "data/autopilot/auto_522e90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -89617,7 +89630,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_524320.c"
+   "data/autopilot/auto_524320.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -89707,7 +89720,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5247e0.c"
+   "data/autopilot/auto_5247e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90094,7 +90107,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_525870.c"
+   "data/autopilot/auto_525870.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90936,7 +90949,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_529b60.c"
+   "data/autopilot/auto_529b60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91213,7 +91226,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_52a340.c"
+   "data/autopilot/auto_52a340.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91401,9 +91414,11 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -91412,9 +91427,11 @@
   "names": [],
   "size": 25,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -91663,7 +91680,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_52b820.c"
+   "data/autopilot/auto_52b820.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91966,7 +91983,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_52c120.c"
+   "data/autopilot/auto_52c120.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -92020,11 +92037,11 @@
   "names": [],
   "size": 56,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp",
-   "Source/autopilot/auto_52c430.c"
+   "Source/app/C_vt61DA40.cpp",
+   "data/autopilot/auto_52c430.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -92034,10 +92051,10 @@
   "names": [],
   "size": 401,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -92047,10 +92064,10 @@
   "names": [],
   "size": 7,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -92075,7 +92092,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp",
-   "Source/autopilot/auto_52c6a0.c"
+   "data/autopilot/auto_52c6a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -93386,7 +93403,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_531b00.c"
+   "data/autopilot/auto_531b00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -93454,7 +93471,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_531f00.c"
+   "data/autopilot/auto_531f00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -93552,9 +93569,11 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -93783,9 +93802,11 @@
   "names": [],
   "size": 798,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -94721,7 +94742,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_535e70.c"
+   "data/autopilot/auto_535e70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -94734,7 +94755,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_535e90.c"
+   "data/autopilot/auto_535e90.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -94747,7 +94768,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_535ec0.c"
+   "data/autopilot/auto_535ec0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -95662,7 +95683,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_537d50.c"
+   "data/autopilot/auto_537d50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -95675,7 +95696,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_537d70.c"
+   "data/autopilot/auto_537d70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -95795,9 +95816,11 @@
   "names": [],
   "size": 5,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -95963,7 +95986,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_539870.c"
+   "data/autopilot/auto_539870.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -95976,7 +95999,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_539890.c"
+   "data/autopilot/auto_539890.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -95989,7 +96012,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5398d0.c"
+   "data/autopilot/auto_5398d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -98559,9 +98582,11 @@
   "names": [],
   "size": 13,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -99717,7 +99742,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_53f060.c"
+   "data/autopilot/auto_53f060.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -100255,11 +100280,9 @@
   "names": [],
   "size": 27,
   "is_thunk": false,
-  "module": "app",
-  "state": "matched",
-  "files": [
-   "Source/app/C_vt628448.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -100392,7 +100415,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_540bd0.c"
+   "data/autopilot/auto_540bd0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -100405,7 +100428,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_540be0.c"
+   "data/autopilot/auto_540be0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -100459,11 +100482,9 @@
   "names": [],
   "size": 18,
   "is_thunk": false,
-  "module": "app",
-  "state": "matched",
-  "files": [
-   "Source/app/C_vt628528.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 1,
   "imports": []
  },
@@ -100472,11 +100493,9 @@
   "names": [],
   "size": 21,
   "is_thunk": false,
-  "module": "app",
-  "state": "matched",
-  "files": [
-   "Source/app/C_vt628528.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -100540,11 +100559,9 @@
   "names": [],
   "size": 35,
   "is_thunk": false,
-  "module": "app",
-  "state": "matched",
-  "files": [
-   "Source/app/C_vt628608.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -104326,10 +104343,10 @@
   "names": [],
   "size": 3,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/gfx/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -104386,7 +104403,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_548110.c"
+   "data/autopilot/auto_548110.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -105870,11 +105887,9 @@
   "names": [],
   "size": 10,
   "is_thunk": false,
-  "module": "app",
-  "state": "matched",
-  "files": [
-   "Source/app/C_vt61C9D4.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -106326,7 +106341,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_54bdb0.c"
+   "data/autopilot/auto_54bdb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -106339,7 +106354,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_54bde0.c"
+   "data/autopilot/auto_54bde0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -109102,7 +109117,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_54fe60.c"
+   "data/autopilot/auto_54fe60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -109423,7 +109438,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5508f0.c"
+   "data/autopilot/auto_5508f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -109480,7 +109495,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_550990.c"
+   "data/autopilot/auto_550990.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -109765,11 +109780,9 @@
   "names": [],
   "size": 1728,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/C_cluster_456360.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 1,
   "imports": []
  },
@@ -110009,11 +110022,9 @@
   "names": [],
   "size": 1836,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/C_cluster_456360.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 1,
   "imports": []
  },
@@ -110209,11 +110220,9 @@
   "names": [],
   "size": 1884,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/C_cluster_456360.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 1,
   "imports": []
  },
@@ -110409,11 +110418,9 @@
   "names": [],
   "size": 6,
   "is_thunk": false,
-  "module": "gfx",
-  "state": "matched",
-  "files": [
-   "Source/gfx/C_cluster_456360.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -118529,9 +118536,11 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -118895,7 +118904,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_55d910.c"
+   "data/autopilot/auto_55d910.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -119436,7 +119445,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_55f910.c"
+   "data/autopilot/auto_55f910.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -119449,7 +119458,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_55f940.c"
+   "data/autopilot/auto_55f940.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -121288,7 +121297,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_562550.c"
+   "data/autopilot/auto_562550.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -121301,7 +121310,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_562580.c"
+   "data/autopilot/auto_562580.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -121314,7 +121323,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5625b0.c"
+   "data/autopilot/auto_5625b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -121327,7 +121336,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5625f0.c"
+   "data/autopilot/auto_5625f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -121406,7 +121415,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_562ee0.c"
+   "data/autopilot/auto_562ee0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -121419,7 +121428,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_562f00.c"
+   "data/autopilot/auto_562f00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -122070,7 +122079,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_564e80.c"
+   "data/autopilot/auto_564e80.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -122281,7 +122290,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_565b70.c"
+   "data/autopilot/auto_565b70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -122635,7 +122644,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_567770.c"
+   "data/autopilot/auto_567770.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -122648,7 +122657,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_567790.c"
+   "data/autopilot/auto_567790.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -122727,7 +122736,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_567bc0.c"
+   "data/autopilot/auto_567bc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -122740,7 +122749,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_567bd0.c"
+   "data/autopilot/auto_567bd0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -122753,7 +122762,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_567be0.c"
+   "data/autopilot/auto_567be0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -123063,7 +123072,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_569bc0.c"
+   "data/autopilot/auto_569bc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -124538,9 +124547,11 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -125740,7 +125751,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5716a0.c"
+   "data/autopilot/auto_5716a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -125753,7 +125764,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5716c0.c"
+   "data/autopilot/auto_5716c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -125785,9 +125796,11 @@
   "names": [],
   "size": 30,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -126203,10 +126216,11 @@
   "names": [],
   "size": 13,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "verified",
+  "module": "app",
+  "state": "matched",
   "files": [
-   "Source/autopilot/auto_573f50.c"
+   "Source/app/C_vt61CE24.cpp",
+   "data/autopilot/auto_573f50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -127583,7 +127597,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_579640.c"
+   "data/autopilot/auto_579640.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -129268,7 +129282,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_580af0.c"
+   "data/autopilot/auto_580af0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -129281,7 +129295,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_580b20.c"
+   "data/autopilot/auto_580b20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -129349,7 +129363,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_580e50.c"
+   "data/autopilot/auto_580e50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -129461,7 +129475,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5812e0.c"
+   "data/autopilot/auto_5812e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -129474,7 +129488,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_581310.c"
+   "data/autopilot/auto_581310.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -129927,7 +129941,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_583670.c"
+   "data/autopilot/auto_583670.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -130963,7 +130977,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_587440.c"
+   "data/autopilot/auto_587440.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -131383,7 +131397,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_589ae0.c"
+   "data/autopilot/auto_589ae0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -131638,7 +131652,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_58a7f0.c"
+   "data/autopilot/auto_58a7f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -136007,7 +136021,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_594e70.c"
+   "data/autopilot/auto_594e70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -136130,7 +136144,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_595540.c"
+   "data/autopilot/auto_595540.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -136143,7 +136157,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_595560.c"
+   "data/autopilot/auto_595560.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -136167,7 +136181,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5955c0.c"
+   "data/autopilot/auto_5955c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -136180,7 +136194,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5955e0.c"
+   "data/autopilot/auto_5955e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -137766,7 +137780,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_59a3b0.c"
+   "data/autopilot/auto_59a3b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -137856,7 +137870,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_59abf0.c"
+   "data/autopilot/auto_59abf0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -140845,7 +140859,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a46c0.c"
+   "data/autopilot/auto_5a46c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -140937,7 +140951,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a4800.c"
+   "data/autopilot/auto_5a4800.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -140950,7 +140964,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a4820.c"
+   "data/autopilot/auto_5a4820.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -141029,7 +141043,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a4a60.c"
+   "data/autopilot/auto_5a4a60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -141427,7 +141441,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a5490.c"
+   "data/autopilot/auto_5a5490.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -141869,7 +141883,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a5ad0.c"
+   "data/autopilot/auto_5a5ad0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -142053,7 +142067,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a6780.c"
+   "data/autopilot/auto_5a6780.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -142066,7 +142080,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a6790.c"
+   "data/autopilot/auto_5a6790.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -142079,7 +142093,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a67a0.c"
+   "data/autopilot/auto_5a67a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -142092,7 +142106,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a67b0.c"
+   "data/autopilot/auto_5a67b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -142105,7 +142119,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5a67d0.c"
+   "data/autopilot/auto_5a67d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -144545,7 +144559,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ae500.c"
+   "data/autopilot/auto_5ae500.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -144730,7 +144744,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5aed50.c"
+   "data/autopilot/auto_5aed50.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -144743,7 +144757,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5aed60.c"
+   "data/autopilot/auto_5aed60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -145552,7 +145566,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5b0800.c"
+   "data/autopilot/auto_5b0800.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -145598,7 +145612,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5b08f0.c"
+   "data/autopilot/auto_5b08f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -148064,7 +148078,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5b4530.c"
+   "data/autopilot/auto_5b4530.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150233,7 +150247,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bad60.c"
+   "data/autopilot/auto_5bad60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150422,7 +150436,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5baf20.c"
+   "data/autopilot/auto_5baf20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150446,7 +150460,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5baf40.c"
+   "data/autopilot/auto_5baf40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150481,7 +150495,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5baf70.c"
+   "data/autopilot/auto_5baf70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150516,7 +150530,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bafc0.c"
+   "data/autopilot/auto_5bafc0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150529,7 +150543,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bafd0.c"
+   "data/autopilot/auto_5bafd0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150553,7 +150567,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bb000.c"
+   "data/autopilot/auto_5bb000.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150588,7 +150602,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bb060.c"
+   "data/autopilot/auto_5bb060.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150766,7 +150780,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bb1b0.c"
+   "data/autopilot/auto_5bb1b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150779,7 +150793,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bb1c0.c"
+   "data/autopilot/auto_5bb1c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -150847,7 +150861,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bb220.c"
+   "data/autopilot/auto_5bb220.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -151234,7 +151248,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bc4d0.c"
+   "data/autopilot/auto_5bc4d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -152633,7 +152647,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bdbf0.c"
+   "data/autopilot/auto_5bdbf0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153108,7 +153122,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5be8d0.c"
+   "data/autopilot/auto_5be8d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153132,7 +153146,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5be940.c"
+   "data/autopilot/auto_5be940.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153145,7 +153159,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5be970.c"
+   "data/autopilot/auto_5be970.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153202,7 +153216,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5beb10.c"
+   "data/autopilot/auto_5beb10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153215,7 +153229,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5beb40.c"
+   "data/autopilot/auto_5beb40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153228,7 +153242,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5beb70.c"
+   "data/autopilot/auto_5beb70.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153241,7 +153255,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bebb0.c"
+   "data/autopilot/auto_5bebb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153254,7 +153268,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bebe0.c"
+   "data/autopilot/auto_5bebe0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153267,7 +153281,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bec10.c"
+   "data/autopilot/auto_5bec10.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153280,7 +153294,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bec40.c"
+   "data/autopilot/auto_5bec40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153502,7 +153516,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bf6b0.c"
+   "data/autopilot/auto_5bf6b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153559,7 +153573,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bf970.c"
+   "data/autopilot/auto_5bf970.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153627,7 +153641,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bfb20.c"
+   "data/autopilot/auto_5bfb20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153673,7 +153687,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bfbb0.c"
+   "data/autopilot/auto_5bfbb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153697,7 +153711,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5bfbd0.c"
+   "data/autopilot/auto_5bfbd0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153842,7 +153856,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c06b0.c"
+   "data/autopilot/auto_5c06b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -153888,7 +153902,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c0840.c"
+   "data/autopilot/auto_5c0840.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154121,7 +154135,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1360.c"
+   "data/autopilot/auto_5c1360.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154145,7 +154159,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c13a0.c"
+   "data/autopilot/auto_5c13a0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154169,7 +154183,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c13d0.c"
+   "data/autopilot/auto_5c13d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154193,7 +154207,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c13f0.c"
+   "data/autopilot/auto_5c13f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154217,7 +154231,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1410.c"
+   "data/autopilot/auto_5c1410.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154263,7 +154277,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c14e0.c"
+   "data/autopilot/auto_5c14e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154276,7 +154290,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1510.c"
+   "data/autopilot/auto_5c1510.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154289,7 +154303,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1530.c"
+   "data/autopilot/auto_5c1530.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154302,7 +154316,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1550.c"
+   "data/autopilot/auto_5c1550.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154315,7 +154329,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1570.c"
+   "data/autopilot/auto_5c1570.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154339,7 +154353,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c15c0.c"
+   "data/autopilot/auto_5c15c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154352,7 +154366,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c15d0.c"
+   "data/autopilot/auto_5c15d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154365,7 +154379,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c15e0.c"
+   "data/autopilot/auto_5c15e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154378,7 +154392,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c15f0.c"
+   "data/autopilot/auto_5c15f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154391,7 +154405,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1600.c"
+   "data/autopilot/auto_5c1600.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154404,7 +154418,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1610.c"
+   "data/autopilot/auto_5c1610.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154483,7 +154497,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1810.c"
+   "data/autopilot/auto_5c1810.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154496,7 +154510,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1830.c"
+   "data/autopilot/auto_5c1830.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154542,7 +154556,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1910.c"
+   "data/autopilot/auto_5c1910.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154555,7 +154569,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1930.c"
+   "data/autopilot/auto_5c1930.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154568,7 +154582,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1950.c"
+   "data/autopilot/auto_5c1950.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154581,7 +154595,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1970.c"
+   "data/autopilot/auto_5c1970.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154594,7 +154608,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1990.c"
+   "data/autopilot/auto_5c1990.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154607,7 +154621,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c19b0.c"
+   "data/autopilot/auto_5c19b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154653,7 +154667,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1a00.c"
+   "data/autopilot/auto_5c1a00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154666,7 +154680,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1a20.c"
+   "data/autopilot/auto_5c1a20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154679,7 +154693,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1a30.c"
+   "data/autopilot/auto_5c1a30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -154692,7 +154706,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c1a40.c"
+   "data/autopilot/auto_5c1a40.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -155805,7 +155819,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5c47c0.c"
+   "data/autopilot/auto_5c47c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -156160,7 +156174,7 @@
   "state": "matched",
   "files": [
    "Source/gfx/C_cluster_443970.cpp",
-   "Source/autopilot/auto_5c53b0.c"
+   "data/autopilot/auto_5c53b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -159862,7 +159876,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5cf950.c"
+   "data/autopilot/auto_5cf950.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -160403,7 +160417,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5d0c60.c"
+   "data/autopilot/auto_5d0c60.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -160826,7 +160840,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5d17b0.c"
+   "data/autopilot/auto_5d17b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -160839,7 +160853,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5d17d0.c"
+   "data/autopilot/auto_5d17d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -161006,7 +161020,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5d1f00.c"
+   "data/autopilot/auto_5d1f00.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -161806,7 +161820,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5d6120.c"
+   "data/autopilot/auto_5d6120.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -163900,7 +163914,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5dcc30.c"
+   "data/autopilot/auto_5dcc30.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -165884,7 +165898,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5e5160.c"
+   "data/autopilot/auto_5e5160.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -166252,7 +166266,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5e68c0.c"
+   "data/autopilot/auto_5e68c0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -166562,7 +166576,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ea290.c"
+   "data/autopilot/auto_5ea290.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -166597,7 +166611,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ea3d0.c"
+   "data/autopilot/auto_5ea3d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -166610,7 +166624,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ea3f0.c"
+   "data/autopilot/auto_5ea3f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -166656,7 +166670,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ea4d0.c"
+   "data/autopilot/auto_5ea4d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -166911,7 +166925,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5eacb0.c"
+   "data/autopilot/auto_5eacb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -167001,7 +167015,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5eb0f0.c"
+   "data/autopilot/auto_5eb0f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -167190,7 +167204,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ec090.c"
+   "data/autopilot/auto_5ec090.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -167258,7 +167272,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ec440.c"
+   "data/autopilot/auto_5ec440.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -167315,7 +167329,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ec6e0.c"
+   "data/autopilot/auto_5ec6e0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -168481,11 +168495,9 @@
   "names": [],
   "size": 6,
   "is_thunk": true,
-  "module": "game",
-  "state": "matched",
-  "files": [
-   "Source/game/C_cluster_42E650.cpp"
-  ],
+  "module": "unclassified",
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 1,
   "imports": [
    "__imp_DirectPlayCreate"
@@ -169192,7 +169204,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ee460.c"
+   "data/autopilot/auto_5ee460.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -169304,7 +169316,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5ee9f0.c"
+   "data/autopilot/auto_5ee9f0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -169460,7 +169472,7 @@
   "module": "unclassified",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5efe20.c"
+   "data/autopilot/auto_5efe20.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -169827,7 +169839,7 @@
   "module": "crt",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5f0c80.c"
+   "data/autopilot/auto_5f0c80.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -170009,7 +170021,7 @@
   "module": "crt",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5f31d0.c"
+   "data/autopilot/auto_5f31d0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -170023,7 +170035,7 @@
   "state": "matched",
   "files": [
    "Source/crt/free_crt.cpp",
-   "Source/autopilot/auto_5f3200.c"
+   "data/autopilot/auto_5f3200.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -170047,7 +170059,7 @@
   "module": "crt",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5f3290.c"
+   "data/autopilot/auto_5f3290.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -170360,7 +170372,7 @@
   "state": "matched",
   "files": [
    "Source/crt/free_crt.cpp",
-   "Source/autopilot/auto_5f3fb0.c"
+   "data/autopilot/auto_5f3fb0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -170461,7 +170473,7 @@
   "module": "crt",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5f4730.c"
+   "data/autopilot/auto_5f4730.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -171992,7 +172004,7 @@
   "module": "crt",
   "state": "verified",
   "files": [
-   "Source/autopilot/auto_5f87b0.c"
+   "data/autopilot/auto_5f87b0.c"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -172617,7 +172629,7 @@
   "state": "matched",
   "files": [
    "Source/crt/free_crt.cpp",
-   "Source/autopilot/auto_5f9780.c"
+   "data/autopilot/auto_5f9780.c"
   ],
   "ncalls_out": 0,
   "imports": []

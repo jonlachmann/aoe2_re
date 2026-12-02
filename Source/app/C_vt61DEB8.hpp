@@ -17,13 +17,35 @@ struct C_vt61DEB8_Gfx {
     unsigned char flags;          // +0x70 (1 animated, 8 stop at end)
 };
 
+// View/unit passed to Draw_41B4D0: +0x0c owner (+0x8c player, +0x9c id).
+struct C_vt61DEB8_Plr { char pad_00[0x94]; short id_94; };
+struct C_vt61DEB8_Own {
+    char pad_00[0x8c];
+    C_vt61DEB8_Plr* plr_8c;       // +0x8c
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9c
+};
+struct C_vt61DEB8_View { char pad_00[0xc]; C_vt61DEB8_Own* own_0c; };
+
+// Sprite drawer behind field_04 (thiscall callees of Draw_41B4D0).
+class C_vt61DEB8_Drawer {
+public:
+    void Draw_525D20(int facing, int frame, int x, int y, int a4, int a5,
+                     int a6, int a7, int a8);
+    void Shadow_525880(short prev, short cur, short facing,
+                       C_vt61DEB8_View* view, int a5, int a6);
+};
+
 class C_vt61DEB8 {
 public:
     char pad_00[4];
     int field_04;                 // +0x04, base pointer stored as int
-    char pad_08[0x14 - 0x08];
+    char pad_08[4];
+    int x_0c;                     // +0x0c draw offset x (Draw_41B4D0)
+    int y_10;                     // +0x10 draw offset y
     short field_14;               // +0x14 current frame
-    char pad_16[2];
+    unsigned char field_16;       // +0x16 owner-only draw flag
+    char pad_17;
     float rate_18;                // +0x18 seconds per frame
     float accum_1c;               // +0x1c
     short field_20;               // +0x20 previous frame
@@ -35,6 +57,8 @@ public:
 
     void Init_41B240();
     void Update_41B2C0(float dt, float speed);
+    void Draw_41B4D0(short facing, int x, int y, int a4, int a5, int a6,
+                     int a7, C_vt61DEB8_View* view);
     void M_41B600(short v);
     bool Check_41B610();
     char Get_41B660();

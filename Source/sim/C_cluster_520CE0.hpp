@@ -4,11 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-class C_cluster_5207B0 {
-public:
-    void Hook_520A80(char a1);     // unresolved callee at 0x520A80
-};
+#include "sim/C_cluster_5207B0.hpp"
 
 // Sound record built by 0x5210D0 (0x2E4 bytes, zero-filled): id, flags, name,
 // path, then the DirectSound buffer description/handle and the mp3 decoder

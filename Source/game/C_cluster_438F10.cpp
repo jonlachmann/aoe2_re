@@ -56,6 +56,20 @@ public:
 };
 extern int* g_6645c4;
 
+
+// sub_438FA0 (VA 0x438FA0) - stdcall: copies a 16-byte (four dword) struct.
+struct P438FA0 {
+    int field_0;
+    int field_4;
+    int field_8;
+    int field_c;
+};
+MATCH_FUNC(0x438FA0)
+extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
+{
+    *dst = *src;
+}
+
 // 0x439030 — rebuild the saved-game list: clear it (0x438F10), count the
 // "*.mgs" files in "c:\\" (when the app's +0xB44 flag is set) or the game's
 // save directory (0x439610), then read each name, ftLastWriteTime and 16-byte

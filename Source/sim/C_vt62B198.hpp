@@ -5,11 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
-
-class T475980 {
-public:
-    void Init_475980();
-};
+#include "ui/T475980.hpp"
 
 // Shared shapes for the creatable-object-type placement checks
 // (0x598B10 here, 0x597230 in C_vt62B0A8).

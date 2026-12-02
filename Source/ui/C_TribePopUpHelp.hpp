@@ -127,6 +127,9 @@ struct T4A1440Field20 {
 
 class C_TribePopUpHelp {
 public:
+    // 0x407C20/0x407C40: shared return-0 bodies (merged from the old gfx/ view)
+    int M_407C20(int a, int b, int c);
+    int M_407C40(int a, int b, int c, int d, int e);
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();

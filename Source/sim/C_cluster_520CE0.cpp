@@ -21,6 +21,71 @@ public:
     int M_520F60();               // matched in free_sim.cpp (post-increment +0x59C)
 };
 
+extern "C" int cv_ui_520f50;
+extern "C" int cv_ui_521090;
+
+// The instance dereferenced from the caller's +0x90 field: setter at +0x70 and
+// five 0x104-stride name buffers at +0x84..+0x494.
+class S52SetBulk {
+public:
+    void SetInt_520F50(int v);
+    void SetByte_52BC90(unsigned char v);
+    void CopyName_520DD0(char* a1);
+    void CopyName_520E10(char* a1);
+    void CopyName_520E50(char* a1);
+    void CopyName_520E90(char* a1);
+    void CopyName_520ED0(char* a1);
+
+    char pad_00[0x70];           // 0x00..0x70
+    int field_70;                // 0x70
+    char pad_74[0x10];           // 0x74..0x84
+    char name_84[0x104];         // 0x84..0x188
+    char name_188[0x104];        // 0x188..0x28c
+    char name_28c[0x104];        // 0x28c..0x390
+    char name_390[0x104];        // 0x390..0x494
+    char name_494[0x104];        // 0x494..0x598
+};
+
+// 0x521090 — store a4 at +0x78, run the 0x5210D0 dispatcher with a1/a2/a3 and
+// bump the +0x5B0 counter only when it returns a valid slot and a2 has bit 1.
+class T4EE210Obj {
+public:
+    char pad_00[0x78];
+    int field_78;                 // +0x78 stored selector
+    char pad_7c[0x5b0 - 0x7c];
+    int field_5b0;                // +0x5B0 validity counter
+    int M_5210D0(int a1, int a2, int a3);
+    void M_521090(int a1, int a2, int a3, int a4);
+};
+
+MATCH_FUNC(0x520F50)
+void S52SetBulk::SetInt_520F50(int v)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_520f50;
+#endif
+    field_70 = v;
+}
+
+MATCH_FUNC(0x520F60)
+int S520F60::M_520F60()
+{
+    int* f = (int*)this;
+    return f[0x59c / 4]++;
+}
+
+MATCH_FUNC(0x521090)
+void T4EE210Obj::M_521090(int a1, int a2, int a3, int a4)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_521090;
+#endif
+    field_78 = a4;
+    int r = M_5210D0(a1, a2, a3);
+    if (r != -1 && (a2 & 1))
+        field_5b0++;
+}
+
 // 0x5210D0 — load a sound: unless a3, probe "<+0x84><name>" and remember
 // whether it is missing; append a new {prev,next,rec} node to the +0x7C list
 // with a zeroed 0x2E4 record, build its path (missing: "<+0x494>game\<+0x84>

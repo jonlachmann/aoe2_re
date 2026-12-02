@@ -58,6 +58,38 @@ C_pnl_scbr* C_pnl_scbr::Init_4B8730()
     return this;
 }
 
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+#include "ui/T4A03B0.hpp"
+class S4B88A0 {
+public:
+    void M_4B88A0();
+};
+
+class Td4b88a0 {
+public:
+    void Other_4b88a0();
+};
+class Sd4B8880 {
+public:
+    Sd4B8880* D_4B8880(int flags);
+};
+MATCH_FUNC(0x4B8880)
+Sd4B8880* Sd4B8880::D_4B8880(int flags)
+{
+    ((Td4b88a0*)this)->Other_4b88a0();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4B88A0)
+void S4B88A0::M_4B88A0()
+{
+    *(void**)this = (void*)0x622E60;
+    ((T4A03B0*)this)->Other_4A03B0();
+}
+
 // 0x4B8CC0 — slot +0x4C scrollbar tick dispatcher. Read the +0x158 mode:
 // mode 1 jumps to the one-shot handler at the end; any other mode but 2
 // returns 0. In mode 2, bail when +0x14C is clear, then compare the tick delta

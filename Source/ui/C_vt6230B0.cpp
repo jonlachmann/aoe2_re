@@ -92,6 +92,51 @@ C_vt6230B0* C_vt6230B0::Init_4B9D20()
     return this;
 }
 
+
+// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
+extern int __cdecl sub_5F90B0(int a1);
+
+// 0x4B9F60 — tail-call forwarder to 0x4B9600.
+extern void sub_4B9600();
+
+// 0x4B9D70 — install the vtable at 0x6230B0 and forward to 0x4B88A0.
+class T4B88A0 {
+public:
+    void Other_4B88A0();
+};
+class S4B9D70 {
+public:
+    void M_4B9D70();
+};
+
+class Td4b9d70 {
+public:
+    void Other_4b9d70();
+};
+class Sd4B9D50 {
+public:
+    Sd4B9D50* D_4B9D50(int flags);
+};
+MATCH_FUNC(0x4B9D50)
+Sd4B9D50* Sd4B9D50::D_4B9D50(int flags)
+{
+    ((Td4b9d70*)this)->Other_4b9d70();
+    if (flags & 1)
+        sub_5F90B0((int)this);
+    return this;
+}
+MATCH_FUNC(0x4B9D70)
+void S4B9D70::M_4B9D70()
+{
+    *(void**)this = (void*)0x6230B0;
+    ((T4B88A0*)this)->Other_4B88A0();
+}
+MATCH_FUNC(0x4B9F60)
+void __cdecl sub_4B9F60()
+{
+    sub_4B9600();
+}
+
 MATCH_FUNC(0x4B9E00)
 void C_vt6230B0::slot03_4B9E00(int a1, int a2, int a3, int a4)
 {

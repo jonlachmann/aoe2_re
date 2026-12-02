@@ -19,11 +19,10 @@ extern int __stdcall sub_41FAC0(C_vt62C1E0* a1, int a2, int a3, int a4, int a5);
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
 extern int g_664520;                         // host config pointer slot (0x664520)
 extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
-
-class S50GetBulk { public: int Get_501950(); };
+#include "ui/S50GetBulk.hpp"
 class S49F620 { public: int Get_49F620(); };
 class S4FFDE0 { public: void M_4FFDE0(int v); };
-class S42D490 { public: int M_42D490(); };
+#include "game/S42D490.hpp"
 class C_cluster_42A9F0 { public: int Get_42D470(); };
 class C_vt61CE24 { public: int Get_48F970(); };
 
@@ -699,13 +698,13 @@ public:
     void Set_421C30(int index, unsigned char v);
     void Set_421C60(unsigned char v);
 };
-class S421BD0 { public: void M_421BD0(int index, unsigned char v); };   // free_game
-class S5BC460 { public: void Clear_5BC460(); };                   // free_sim
+#include "game/S421BD0.hpp"
+#include "sim/S5BC460.hpp"
 class S4BE080 { public: int M_4BE080(int a1, int a2); };          // free_ui
 class Sc422180 { public: bool M_422180(int a1); };                // free_game
 class S49F770 { public: int M_49F770(int a1, int a2); };          // free_ui
-class S41F5F0 { public: void M_41F5F0(); };                       // free_app
-class S4320E0 { public: void M_4320E0(unsigned char v); };        // free_game
+#include "app/S41F5F0.hpp"
+#include "game/S4320E0.hpp"
 class S4FFE00 { public: void M_4FFE00(int v); };                  // free_ui
 class S_5B1CD0 { public: void M_5B1CD0(); };                      // free_sim
 // Unresolved callees (lifted only).
@@ -1836,7 +1835,7 @@ C_vt62C1E0* C_vt62C1E0::NewApp(void* parent, int flag)
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 class C_cluster_520720 { public: C_cluster_520720* M_520720(int a1, int a2, int a3); };
-class C_cluster_5207B0 { public: void M_5207B0(int a1, int a2, int a3); };
+#include "sim/C_cluster_5207B0.hpp"
 class T5B1EB0Sound {
 public:
     char pad_00[0x20];             // 0x20 entry, initialized by 0x520720
