@@ -1,5 +1,6 @@
 #include "C_pnl_lst.hpp"
 #include "C_cluster_4BAE20.hpp"
+#include "C_cluster_4AF360.hpp"
 
 extern "C" int __stdcall sub_4BCF50(int v);
 extern int (__stdcall *g_61C3C8)();
@@ -11,6 +12,10 @@ class S4BBA00 {
 public:
     void M_4BBA40(int v);
     void M_4BBA80(int a1, int a2);
+};
+class S4B8C30 {
+public:
+    void Set_4B8C30(int a, int b, int c, int d, int e);
 };
 
 class C_vt622744 {
@@ -27,9 +32,9 @@ public:
 
     char pad_04[0xf8 - 4];
     void* field_f8;               // +0xF8 child list
-    char pad_fc[0x100 - 0xfc];
+    void* field_fc;               // +0xFC table owner
     void* field_100;              // +0x100 row-owner pointer
-    char pad_104[0x108 - 0x104];
+    void* field_104;              // +0x104 shape owner
     int field_108;                // +0x108
     char pad_10c[0x13c - 0x10c];
     unsigned char field_13c;      // +0x13C
@@ -46,6 +51,7 @@ public:
     void M_4B1AE0(int v);
     void M_4B1AB0(int a1, int a2);
     void M_4B1B10(int v);
+    void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
     void M_4B1B40(int v);
     void M_4B1E60(int v);
     int M_4B2910(int a1, int a2);
@@ -69,6 +75,20 @@ void C_vt622744::M_4B1AB0(int a1, int a2)
     field_15c = a2;
     if (field_f8 != 0)
         ((S4BBA00*)field_f8)->M_4BBA80(a1, a2);
+}
+
+MATCH_FUNC(0x4B1E00)
+void C_vt622744::M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    if (field_fc != 0)
+    {
+        if (a1 != 0)
+            ((C_cluster_4AF360*)field_fc)->M_4AF4D0(0, a1, a2);
+        else
+            ((C_cluster_4AF360*)field_fc)->M_4AF4D0(0, 0, -1);
+    }
+    if (field_104 != 0)
+        ((S4B8C30*)field_104)->Set_4B8C30(a1, a3, a4, a5, a6);
 }
 
 MATCH_FUNC(0x4B1B10)

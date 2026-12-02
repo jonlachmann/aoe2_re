@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 407 matched, 68 left to match (9 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 408 matched, 67 left to match (9 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (68)
+## Left to match (67)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -32,7 +32,6 @@
 | 425 | `sub_4BA310` | 35 |  | 4_click_random_map |  |
 | 426 | `sub_4B2C00` | 35 |  | 4_click_random_map |  |
 | 442 | `sub_4B1E60` | 59 |  | 4_click_random_map |  |
-| 445 | `sub_4B1E00` | 35 |  | 4_click_random_map |  |
 | 447 | `sub_4B1B80` | 35 |  | 4_click_random_map |  |
 | 452 | `sub_4B2AD0` | 62 |  | 4_click_random_map |  |
 | 454 | `sub_4B2810` | 90 |  | 4_click_random_map |  |
@@ -75,7 +74,7 @@
 | 599 | `sub_49F9C0` | 1 |  | 4_click_random_map |  |
 | 600 | `sub_4F9AE0` | 15 |  | 4_click_random_map |  |
 
-## Matched (407)
+## Matched (408)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -377,6 +376,7 @@
 | 441 | `sub_4B8B20` | 542 | MATCH | 1_boot_to_menu | C_cluster_4B8B20::M_4B8B20 |
 | 443 | `sub_5C05A0` | 59 | MATCH | 4_click_random_map | S5C05A0::Get_5C05A0 |
 | 444 | `sub_4A0890` | 59 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A0890 |
+| 445 | `sub_4B1E00` | 35 | MATCH | 4_click_random_map | C_vt622744::M_4B1E00 |
 | 446 | `sub_4B8C30` | 35 | MATCH | 1_boot_to_menu | S4B8C30::Set_4B8C30 |
 | 448 | `sub_4BBC20` | 106 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BBC20 |
 | 449 | `sub_4B5A10` | 35 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4B5A10 |

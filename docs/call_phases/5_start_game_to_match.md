@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 820 matched, 1453 left to match (39 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 821 matched, 1452 left to match (39 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (1453)
+## Left to match (1452)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -878,7 +878,6 @@
 | 1613 | `sub_4B1A20` | 6 |  | 4_click_random_map |  |
 | 1614 | `sub_4B2C00` | 1 |  | 4_click_random_map |  |
 | 1630 | `sub_4B1E60` | 5 |  | 4_click_random_map |  |
-| 1632 | `sub_4B1E00` | 1 |  | 4_click_random_map |  |
 | 1634 | `sub_4B1B80` | 1 |  | 4_click_random_map |  |
 | 1639 | `sub_4B2AD0` | 1 |  | 4_click_random_map |  |
 | 1641 | `sub_4B2810` | 1 |  | 4_click_random_map |  |
@@ -1460,7 +1459,7 @@
 | 2547 | `sub_48E300` | 70 |  | 5_start_game_to_match |  |
 | 2548 | `sub_531B50` | 3 |  | 5_start_game_to_match |  |
 
-## Matched (820)
+## Matched (821)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -2051,6 +2050,7 @@
 | 1628 | `sub_4B8C10` | 49 | MATCH | 1_boot_to_menu | C_cluster_4B8B20::M_4B8C10 |
 | 1629 | `sub_4B8B20` | 49 | MATCH | 1_boot_to_menu | C_cluster_4B8B20::M_4B8B20 |
 | 1631 | `sub_5C05A0` | 6 | MATCH | 4_click_random_map | S5C05A0::Get_5C05A0 |
+| 1632 | `sub_4B1E00` | 1 | MATCH | 4_click_random_map | C_vt622744::M_4B1E00 |
 | 1633 | `sub_4B8C30` | 1 | MATCH | 1_boot_to_menu | S4B8C30::Set_4B8C30 |
 | 1635 | `sub_4BBC20` | 3 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BBC20 |
 | 1636 | `sub_4B5A10` | 1 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4B5A10 |
