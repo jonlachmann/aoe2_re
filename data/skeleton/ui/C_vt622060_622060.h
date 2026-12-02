@@ -87,7 +87,7 @@ public:
     virtual void slot_074();  // slot +0x128: sub_4A4830 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_075();  // slot +0x12C: sub_4A4B20 [lifted]
     virtual void slot_076();  // slot +0x130: sub_4A4CE0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_077();  // slot +0x134: sub_4A4ED0 [lifted]
+    virtual void slot_077();  // slot +0x134: sub_4A4ED0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_078();  // slot +0x138: sub_4A5230 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_079();  // slot +0x13C: sub_4A5480 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_080();  // slot +0x140: sub_4A55F0 [matched] — Source/ui/free_ui.cpp
@@ -98,5 +98,5 @@ public:
     virtual void slot_085();  // slot +0x154: sub_4A6730 [lifted]
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [lifted]
     void method_000();  // sub_4A2C00 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt621F6C.cpp
-    void method_001();  // sub_4A2C70 [lifted]: same object, connected by this-edge call sites
+    void method_001();  // sub_4A2C70 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt621F6C.cpp
 };

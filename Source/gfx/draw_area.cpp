@@ -44,7 +44,7 @@ struct DDObj {
 
     void Lost_45F0A0(int hr);
     void Fail_45F0F0(int hr);
-    void Error_45F1A0(int hr);
+    int Error_45F1A0(int hr);
     void Error_45F3F0(int hr);
 };
 
@@ -644,6 +644,133 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 }
 
 
+// 0x460880 — copy rect (inclusive; null = whole area) of this area to dst at
+// (x, y). A GDI pair (type 1) goes through the software blitters 0x445850 /
+// 0x445AC0 (transparent when field_EC && trans); otherwise both surfaces are
+// clipped by hand and IDirectDrawSurface::Blt'd (DDBLT_WAIT, +KEYSRC).
+struct DARect460880 { int left, top, right, bottom; };
+extern "C" __declspec(dllimport) int __stdcall SetRect(DARect460880* r, int l, int t, int rr, int b);
+extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
+                           int w, int h, int* sblk, unsigned char* sbits, int a10,
+                           int sl, int st, int sw, int sh, int a15, int a16, int a17,
+                           int a18);
+extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
+                           int w, int h, int* sblk, unsigned char* sbits,
+                           int sl, int st, int sw, int sh, int a14, int a15, int a16);
+extern int g_66c9b0;
+extern int g_66c9b4;
+// WIP: 864 vs 865 bytes. Left: (1) `lea ebx,[ecx+edi]` for l+w (ours
+// [edi+ecx]; `w + l`, `Width < l + w`, `l + w - 1 >= Width`, swapping the two
+// clamps don't fix it); (2) in the Blt tail VC6 hoists 0 into edi (`xor edi,edi`,
+// `push edi`, `cmp eax,edi`) where the original uses immediates/`test`. Dropping
+// one zero use (the first g_66c9b4 = 0) removes the hoist, so it's a use-count
+// threshold. Tried: volatile/long/unsigned/void* globals, an int fx param, a
+// ternary, a DDObj* local, nested-if form, the hr==0 || Error()==0 tail (that
+// one fixed the branch targets). Merging the two GDI calls into if/else with
+// one shared `g_66c9b4 = 0` removed the same hoist there.
+WIP_FUNC(0x460880)
+void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
+{
+    if (field_0 != 0 && field_0->type_3C == 1) {
+        if (Bits == 0 || dst == 0 || dst->Bits == 0)
+            return;
+        int l, t, w, h;
+        if (rect == 0) {
+            w = Width;
+            h = Height;
+            l = 0;
+            t = 0;
+        } else {
+            l = rect[0];
+            t = rect[1];
+            w = rect[2] - l + 1;
+            h = rect[3] - t + 1;
+        }
+        if (l + w > Width)
+            w = Width - l;
+        if (t + h > Height)
+            h = Height - t;
+        if (field_EC != 0 && trans != 0)
+            sub_445AC0(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, w, h,
+                       field_C, Bits, 0, l, t, w, h, 1, 0, 0, field_FC);
+        else
+            sub_445850(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, w, h,
+                       field_C, Bits, l, t, w, h, 1, 0, 0);
+        g_66c9b4 = 0;
+        return;
+    }
+    if (field_3C == 0 || dst == 0 || dst->field_3C == 0)
+        return;
+    DARect460880 s;
+    DARect460880 d;
+    if (rect == 0) {
+        s.left = 0;
+        s.top = 0;
+        s.right = Width - 1;
+        s.bottom = Height - 1;
+    } else {
+        s.left = rect[0];
+        s.top = rect[1];
+        s.right = rect[2];
+        s.bottom = rect[3];
+    }
+    s.right++;
+    s.bottom++;
+    SetRect(&d, x, y, x + s.right - s.left, y + s.bottom - s.top);
+    if (s.left < 0) {
+        int o = -s.left;
+        s.left = 0;
+        d.left += o;
+    }
+    if (s.top < 0) {
+        int o = -s.top;
+        s.top = 0;
+        d.top += o;
+    }
+    if (s.right > Width) {
+        int o = s.right - Width;
+        s.right -= o;
+        d.right -= o;
+    }
+    if (s.bottom > Height) {
+        int o = s.bottom - Height;
+        s.bottom -= o;
+        d.bottom -= o;
+    }
+    if (d.left < dst->ClipLeft) {
+        int o = dst->ClipLeft - d.left;
+        d.left += o;
+        s.left += o;
+    }
+    if (d.top < dst->ClipTop) {
+        int o = dst->ClipTop - d.top;
+        d.top += o;
+        s.top += o;
+    }
+    if (d.right > dst->ClipRight + 1) {
+        int o = d.right - dst->ClipRight - 1;
+        d.right -= o;
+        s.right -= o;
+    }
+    if (d.bottom > dst->ClipBottom + 1) {
+        int o = d.bottom - dst->ClipBottom - 1;
+        d.bottom -= o;
+        s.bottom -= o;
+    }
+    if (d.left >= d.right || d.top >= d.bottom || s.left >= s.right || s.top >= s.bottom)
+        return;
+    g_66c9b0 = 1;
+    int hr;
+    if (field_EC != 0 && trans != 0)
+        hr = dst->field_3C->lpVtbl->fn_14(dst->field_3C, &d, field_3C, &s, 0x1008000, 0);
+    else
+        hr = dst->field_3C->lpVtbl->fn_14(dst->field_3C, &d, field_3C, &s, 0x1000000, 0);
+    g_66c9b0 = hr;
+    g_66c9b4 = 0;
+    if (hr == 0 || (g_66c9b4 = field_0->Error_45F1A0(hr)) == 0)
+        g_66c9b4 = 0;
+}
+
 // One opaque run of a row's span list: inclusive [start, end] columns.
 struct TSpan {
     TSpan* next;              // +0x00
@@ -872,6 +999,28 @@ void TDrawArea::VLine_461400(int x, int y, int len, int color)
 // MATCHED: compute p before step in each orientation arm (as VLine_461400
 // does). Then VC6 doesn't tail-merge `+ Bits + x0`, which frees the register
 // phase and the width reload.
+// 0x461640 — four-colour bevel: Bevel6_461760 with two bands (c0/c1 on the
+// far sides, c3/c2 on the near sides).
+MATCH_FUNC(0x461640)
+void TDrawArea::Bevel4_461640(int x0, int y0, int x1, int y1, int c0, int c1,
+                              int c2, int c3)
+{
+    if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
+    if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
+    int w = x1 - x0 + 1;
+    if (w < 1) return;
+    int h = y1 - y0 + 1;
+    if (h < 1) return;
+    HLine_461370(x0 + 1, y0, w - 1, c0);
+    VLine_461400(x1, y0 + 1, h - 2, c0);
+    HLine_461370(x0 + 2, y0 + 1, w - 3, c1);
+    VLine_461400(x1 - 1, y0 + 2, h - 4, c1);
+    HLine_461370(x0, y1, w, c3);
+    VLine_461400(x0, y0, h - 1, c3);
+    HLine_461370(x0 + 1, y1 - 1, w - 2, c2);
+    VLine_461400(x0 + 1, y0 + 1, h - 3, c2);
+}
+
 // 0x461760 — six-colour raised bevel. The rectangle corners are normalised
 // first (x0/x1 and y0/y1 swapped when reversed), then the two spans w/h are
 // measured; either span below 1 leaves the area untouched. Twelve HLine/VLine

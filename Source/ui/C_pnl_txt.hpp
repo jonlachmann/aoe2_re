@@ -14,11 +14,11 @@ class C_pnl_txt : public C_vt621F6C {
 public:
     virtual void slot_61();
     virtual void slot_62();
-    virtual void slot_63();
+    virtual void slot_63(char* text, int a2);   // +0xFC set text (0x4BA5C0)
     virtual void slot_64();
     virtual void slot_65();
     virtual void slot_66();
-    virtual void slot_67();
+    virtual void slot_67(int a1, int c0, int c1, int c2, int c3, int c4, int c5); // +0x10C (0x4BBC20)
     virtual void slot_68();
     virtual void slot_69(int dc, int a2, short row, int flag);   // +0x114 draw row (0x4BC750)
     virtual void slot_70();
@@ -86,4 +86,7 @@ public:
     void draw_4BC260();           // 0x4BC260 slot 12 override (pnl_txt::draw)
     void M_4BC360();              // 0x4BC360 draw background
     void M_4BC560();              // 0x4BC560 draw bevel/border
+    void M_4BB9E0(int a1, int a2);
+    void M_4BBBD0(int a1, unsigned char a2);
+    void M_4BBA80(int color, int shadow);  // 0x4BBA80 set text colours
 };

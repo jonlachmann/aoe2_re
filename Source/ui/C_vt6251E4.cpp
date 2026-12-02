@@ -202,13 +202,21 @@ public:
 class T6251Obj9F8 {
 public:
     T6251Obj9F8();
+    ~T6251Obj9F8();               // 0x4378C0 (empty, folded)
     char pad[0x2584];
+};
+
+// Join list at +0x9F4 (dtor 0x437BF0).
+class T6251Join9F4 {
+public:
+    ~T6251Join9F4();
 };
 
 // 0x1C-byte shape at +0xC20 (ctor 0x51E7F0).
 class T6251Shape {
 public:
     T6251Shape(char* name, int id);
+    ~T6251Shape();                // 0x51EAE0
     char pad_00[0x14];
     unsigned char field_14;       // +0x14 loaded
     char pad_15[0x1c - 0x15];
@@ -291,21 +299,9 @@ public:
     char pad_32e[0x7ec - 0x32e];
 };
 
-class C_vt6251E4_4EB4B0 : public TScreen6251 {
-public:
-    C_vt6251E4_4EB4B0();
-
-    void M_4ECF00();
-    void M_4ED000();
-    void M_4ED180();
-    void M_4ECF80();
-    void M_4ED280();
-    void M_4ED360(int a1);
-    void M_4F0D70();
-    void M_4ED630(int a1);
-    void M_4EFD70(int a1);
-    void M_4EE210();
-
+// The main-menu fields from +0x7EC, shared by the ctor/method view and the
+// dtor view (0x4ED7C0) as a non-virtual second base at +0x7EC.
+struct F6251E4Fields {
     int field_7ec;                // +0x7EC
     int field_7f0;
     int field_7f4;
@@ -395,6 +391,23 @@ public:
     unsigned char field_c25;
     char pad_c26[0xc2c - 0xc26];
     unsigned char field_c2c;
+};
+
+class C_vt6251E4_4EB4B0 : public TScreen6251, public F6251E4Fields {
+public:
+    C_vt6251E4_4EB4B0();
+
+    void M_4ECF00();
+    void M_4ED000();
+    void M_4ED180();
+    void M_4ECF80();
+    void M_4ED280();
+    void M_4ED360(int a1);
+    void M_4F0D70();
+    void M_4ED630(int a1);
+    void M_4EFD70(int a1);
+    void M_4EE210();
+    void M_4EE2D0();
 };
 
 // Matched with: the vtable written as the first body statement, field stores in
@@ -915,6 +928,118 @@ void C_vt6251E4_4EB4B0::M_4ED360(int a1)
     field_990->M_4BBA80(0xfafafa, 0);
 }
 
+// 0x4ED7C0 — main-menu destructor: drop the child panels (0x4A2120), the
+// service list (+0x9F8), join list (+0x9F4) and shape (+0xC20), then the
+// screen base dtor 0x4B9B50.
+// The vtable store must be compiler-emitted (before the EH state = 0 store),
+// so the dtor view has a local vptr-carrying screen base (B4ED7C0, dtor
+// 0x4B9B50) with the main-menu fields as a second base at +0x7EC.
+class B4ED7C0 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4ED7C0();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x7ec - 4];
+};
+class C_vt6251E4_4ED7C0 : public B4ED7C0, public F6251E4Fields {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt6251E4_4ED7C0();
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4ED7C0)
+C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
+{
+    int i;
+
+    ((C_vt6251E4_4EB4B0*)this)->M_4EE2D0();
+    Destroy_4A2120(&field_7ec);
+    Destroy_4A2120(&field_7f0);
+    Destroy_4A2120(&field_7f4);
+    Destroy_4A2120(&field_7fc);
+    Destroy_4A2120(&field_800);
+    Destroy_4A2120(&field_804);
+    Destroy_4A2120(&field_808);
+    Destroy_4A2120(&field_7f8);
+    Destroy_4A2120(&field_8a4);
+    Destroy_4A2120(&field_8a8);
+    Destroy_4A2120(&field_8ac);
+    Destroy_4A2120(&field_8b0);
+    Destroy_4A2120(&field_8b4);
+    Destroy_4A2120(&field_8b8);
+    Destroy_4A2120(&field_8bc);
+    Destroy_4A2120(&field_8c0);
+    Destroy_4A2120(&field_8c4);
+    Destroy_4A2120(&field_8c8);
+    Destroy_4A2120(&field_8cc);
+    Destroy_4A2120(&field_8d0);
+    Destroy_4A2120(&field_8a0);
+    delete field_9f8;
+    for (i = 0; i < 9; i++) {
+        Destroy_4A2120(&field_80c[i]);
+        Destroy_4A2120(&field_830[i]);
+    }
+    for (i = 0; i < 19; i++)
+        Destroy_4A2120(&field_854[i]);
+    Destroy_4A2120(&field_934);
+    Destroy_4A2120(&field_930);
+    for (i = 0; i < 4; i++) {
+        Destroy_4A2120(&field_938[i]);
+        Destroy_4A2120(&field_948[i]);
+    }
+    for (i = 0; i < 3; i++) {
+        Destroy_4A2120(&field_958[i]);
+        Destroy_4A2120(&field_964[i]);
+    }
+    Destroy_4A2120(&field_970);
+    Destroy_4A2120(&field_974);
+    Destroy_4A2120(&field_978);
+    Destroy_4A2120(&field_97c);
+    Destroy_4A2120(&field_8e8);
+    Destroy_4A2120(&field_8ec);
+    Destroy_4A2120(&field_8e0);
+    Destroy_4A2120(&field_8e4);
+    Destroy_4A2120(&field_9e8);
+    Destroy_4A2120(&field_9ec);
+    Destroy_4A2120(&field_9b8);
+    Destroy_4A2120(&field_9f0);
+    Destroy_4A2120(&field_8f0);
+    if (field_9f4) {
+        delete (T6251Join9F4*)field_9f4;
+        field_9f4 = 0;
+    }
+    Destroy_4A2120(&field_8f4);
+    Destroy_4A2120(&field_8d4);
+    Destroy_4A2120(&field_8d8);
+    Destroy_4A2120(&field_8dc);
+    if (field_c20) {
+        delete field_c20;
+        field_c20 = 0;
+    }
+    Destroy_4A2120(&field_8f8);
+    Destroy_4A2120(&field_8fc);
+    Destroy_4A2120(&field_900);
+    Destroy_4A2120(&field_904);
+    Destroy_4A2120(&field_908);
+    Destroy_4A2120(&field_90c);
+    Destroy_4A2120(&field_910);
+    Destroy_4A2120(&field_914);
+    Destroy_4A2120(&field_918);
+    Destroy_4A2120(&field_91c);
+    Destroy_4A2120(&field_920);
+    Destroy_4A2120(&field_924);
+    Destroy_4A2120(&field_928);
+    Destroy_4A2120(&field_92c);
+    Destroy_4A2120(&field_980);
+    Destroy_4A2120(&field_990);
+    Destroy_4A2120(&field_994);
+    Destroy_4A2120(&field_998);
+    Destroy_4A2120(&field_99c);
+    Destroy_4A2120(&field_988);
+    Destroy_4A2120(&field_98c);
+}
+#endif
+
 // 0x4EE340 — the main menu's action handler (from, code, p1, p2): the
 // multiplayer-name edit (+0x9B8) and service list (+0x9E8) store their values
 // in the registry, +0x8E8 joins a selected game, and in mode 7 (options) the
@@ -1070,6 +1195,7 @@ public:
     void M_4F1010();
     void M_4F1440();
     void M_4F0480(int a1);
+    void Nop_4378C0();            // 0x4378C0 (empty)
 };
 
 MATCH_FUNC(0x4EE340)
@@ -1740,6 +1866,275 @@ void C_vt6251E4::M_4EFD70(int mode)
     }
 done:;
 }
+
+// 0x4F0480 — run a main-menu sub-panel button (a1 = button index): set the
+// game-mode flags and open the scenario / campaign / saved-game / editor /
+// credits screens (each new screen is activated, then "Main Menu" is
+// destroyed), join a multiplayer service (9: TCP/IP-aware session create via
+// closedpw.exe, then "MP Setup Screen" or "Create Dialog"), or launch the
+// browser command line (+0xA08).
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned int __stdcall WinExec(const char* cmd, unsigned int show);
+extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(T6251Guid* guid);
+extern "C" __declspec(dllimport) void* __stdcall FindWindowA(const char* cls, const char* name);
+extern "C" __declspec(dllimport) long __stdcall SendMessageA(void* wnd, unsigned int msg,
+    unsigned int wp, long lp);
+typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
+extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
+extern T6251Guid g_62e3b8;
+extern T6251Guid g_62e3d8;
+
+class T4F0480App {
+public:
+    char* M_41CE60();
+    void M_41F5F0();
+    int M_41F8A0();
+    void Set928_421A60(unsigned char v);
+    void Set9D4_421AB0(int v);
+    void Set9D8_421AC0(int v);
+    void M_421AF0(int v);
+    void Hook_421E60();
+    void M_5B44D0(int id, char* name, int a3, int a4);
+    int M_5BA080(char* name, int a2);
+    void SetByte_5BB1E0(unsigned char v);
+    void SetByte_5BB1F0(unsigned char v);
+    void SetByte_5BB210(unsigned char v);
+};
+#define APP480 ((T4F0480App*)g_6645c4)
+
+class T4F0480Net {
+public:
+    void M_42D020(int a1);
+    void M_42E1E0(char* text, int a2);
+    void M_42E2F0(char* name);
+    int M_42E730(T6251Guid* guid, int a2, int a3);
+    void M_42F0B0(T6251Guid g);
+    void M_4320E0(unsigned char v);
+    char pad_00[0x12dc];
+    T6251Guid field_12dc;         // +0x12DC
+};
+#define NET480 ((T4F0480Net*)g_664520)
+
+// The draw system's IDirectDraw (+0x18): slot 10 = FlipToGDISurface.
+class T4F0480DD {
+public:
+    virtual long __stdcall s0(); virtual long __stdcall s1(); virtual long __stdcall s2();
+    virtual long __stdcall s3(); virtual long __stdcall s4(); virtual long __stdcall s5();
+    virtual long __stdcall s6(); virtual long __stdcall s7(); virtual long __stdcall s8();
+    virtual long __stdcall s9();
+    virtual long __stdcall FlipToGDISurface_28();
+};
+struct T4F0480Sys {
+    char pad_00[0x18];
+    T4F0480DD* dd;                // +0x18
+    char pad_1c[0x3c - 0x1c];
+    unsigned char field_3c;
+    unsigned char field_3d;
+};
+struct T4F0480Area {
+    T4F0480Sys* sys;
+};
+struct T4F0480Ctl {
+    char pad_00[0x6c];
+    int field_6c;
+};
+
+class T4F0480MP { public: T4F0480MP(); char pad[0xdbc]; };          // 0x4F4920
+class T4F0480Scn { public: T4F0480Scn(); char pad[0x854]; };        // 0x51C320
+class T4F0480CGame { public: T4F0480CGame(); char pad[0x98c]; };    // 0x4E8620
+class T4F0480CSel { public: T4F0480CSel(); char pad[0x838]; };      // 0x4D53F0
+class T4F0480Load { public: T4F0480Load(); char pad[0x800]; };      // 0x4EAB30
+class T4F0480EdOpen { public: T4F0480EdOpen(); char pad[0x800]; };  // 0x51BB40
+class T4F0480CEd { public: T4F0480CEd(); char pad[0x830]; };        // 0x4D3F90
+class T4F0480MPLoad { public: T4F0480MPLoad(); char pad[0x808]; };  // 0x4F25D0
+class T4F0480Credits { public: T4F0480Credits(); char pad[0xc28]; }; // 0x4D6120
+
+// Matched with: cases in body-address order, the 0x62E3B8 GUID test as an
+// if/else with the 0x5B44D0 call in both arms (a ternary gives cmpsb + sbb),
+// a 100-byte text buffer, and the +0x20 area read before the screen switch.
+MATCH_FUNC(0x4F0480)
+void C_vt6251E4_4EE340::M_4F0480(int a1)
+{
+    Nop_4378C0();
+    switch (a1) {
+    case 0:
+        M_4EE2D0();
+        APP480->M_421AF0(0);
+        APP480->Set9D4_421AB0(0);
+        APP480->Set9D8_421AC0(0);
+        APP480->Set928_421A60(0);
+        APP480->SetByte_5BB1E0(0);
+        APP480->SetByte_5BB210(0);
+        APP480->SetByte_5BB1F0(0);
+        APP480->Hook_421E60();
+        new T4F0480MP;
+        SCREENS->M_49F770("MP Setup Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 2:
+        M_4EE2D0();
+        APP480->M_421AF0(0);
+        APP480->Set9D4_421AB0(0);
+        APP480->Set9D8_421AC0(0);
+        APP480->Set928_421A60(0);
+        APP480->SetByte_5BB1E0(0);
+        APP480->SetByte_5BB210(0);
+        APP480->Hook_421E60();
+        APP480->SetByte_5BB1F0(1);
+        new T4F0480MP;
+        SCREENS->M_49F770("MP Setup Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 1:
+        M_4EE2D0();
+        APP480->M_421AF0(0);
+        APP480->Set9D4_421AB0(0);
+        APP480->Set9D8_421AC0(0);
+        APP480->Set928_421A60(0);
+        APP480->SetByte_5BB1E0(1);
+        APP480->SetByte_5BB210(0);
+        APP480->SetByte_5BB1F0(0);
+        APP480->Hook_421E60();
+        new T4F0480MP;
+        SCREENS->M_49F770("MP Setup Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 3:
+        M_4EE2D0();
+        APP480->M_421AF0(0);
+        APP480->Set9D4_421AB0(0);
+        APP480->Set9D8_421AC0(0);
+        APP480->Set928_421A60(1);
+        APP480->SetByte_5BB1E0(0);
+        APP480->SetByte_5BB210(0);
+        APP480->SetByte_5BB1F0(0);
+        APP480->Hook_421E60();
+        new T4F0480Scn;
+        SCREENS->M_49F770("Select Scenario Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 4:
+        M_4EE2D0();
+        APP480->M_421AF0(0);
+        APP480->Hook_421E60();
+        new T4F0480CGame;
+        SCREENS->M_49F770("Campaign Game Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 5:
+        M_4EE2D0();
+        APP480->M_421AF0(0);
+        APP480->Hook_421E60();
+        new T4F0480CSel;
+        SCREENS->M_49F770("Campaign Selection Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 6:
+        M_4EE2D0();
+        APP480->M_421AF0(0);
+        APP480->Hook_421E60();
+        new T4F0480Load;
+        SCREENS->M_49F770("Load Saved Game Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 11:
+        M_4EE2D0();
+        APP480->M_5BA080(0, 0);
+        break;
+    case 12:
+        M_4EE2D0();
+        new T4F0480EdOpen;
+        SCREENS->M_49F770("Scenario Editor Open", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 13:
+        M_4EE2D0();
+        APP480->Hook_421E60();
+        new T4F0480CEd;
+        SCREENS->M_49F770("Campaign Editor Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    case 7:
+        if (((T4F0480Ctl*)field_9e8)->field_6c && !field_c25 && !field_c1c)
+            M_4F1010();
+        break;
+    case 8:
+        if (field_9f4 && ((T4EE340Join*)field_9f4)->M_437C40() >= 1) {
+            M_4EE2D0();
+            M_4F1440();
+        }
+        break;
+    case 10:
+        M_4EE2D0();
+        if (CTL340(field_9e8)->M_4BD5A0() != -1) {
+            new T4F0480MPLoad;
+            SCREENS->M_49F770("Load Multiplayer Saved Game Screen", 0);
+        }
+        break;
+    case 9:
+        M_4EE2D0();
+        if (CTL340(field_9e8)->M_4BD5A0() != -1) {
+            char buf[100];
+            T6251Guid guid;
+            M_4ECE90();
+            APP480->Hook_421E60();
+            APP480->M_421AF0(1);
+            if (CTL340(field_9e8)->M_4BD5A0() == -2)
+                NET480->M_42F0B0(((T4EE340Svcs*)field_9f8)->M_4379E0(field_c18));
+            else
+                NET480->M_42F0B0(((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()));
+            NET480->M_4320E0(0);
+            NET480->M_42E2F0(APP480->M_41CE60());
+            ((Sprintf4F0480)sub_5FCE14_sprintf)(buf, GetString_4A2180(0x2415), APP480->M_41CE60());
+            NET480->M_42E1E0(buf, 0);
+            NET480->M_42E1E0(buf, 1);
+            T4F0480Area* area = (T4F0480Area*)field_20;
+            SCREENS->M_49F770("Main Menu", 0);
+            APP480->M_41F8A0();
+            T6251Guid cur = NET480->field_12dc;
+            if (cur == g_62e3b8)
+                APP480->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
+            else
+                APP480->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
+            APP480->M_41F8A0();
+            WinExec("data\\closedpw.exe", 0);
+            T4F0480Sys* sys = area->sys;
+            if (sys->field_3c == 2 && sys->field_3d == 2)
+                sys->dd->FlipToGDISurface_28();
+            CoCreateGuid(&guid);
+            int ok = NET480->M_42E730(&guid, 0,
+                CTL340(field_9e8)->M_4BD5A0() >= 0
+                && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_62e3d8);
+            void* wnd = FindWindowA("closedpw", "closedpw");
+            if (wnd)
+                SendMessageA(wnd, 0x10, 0, 0);
+            if (!ok) {
+                NET480->M_4320E0(0);
+                new T4F0480MP;
+                SCREENS->M_49F770("MP Setup Screen", 0);
+                SCREENS->M_49F960("Main Menu");
+            } else {
+                NET480->M_42D020(2);
+                SCREENS->M_49F770("Main Menu", 0);
+                SCREENS->M_49F960("Create Dialog");
+            }
+        }
+        break;
+    case 16:
+        M_4EE2D0();
+        APP480->Hook_421E60();
+        WinExec(field_a08, 3);
+        APP480->M_41F5F0();
+        break;
+    case 18:
+        M_4EE2D0();
+        new T4F0480Credits;
+        SCREENS->M_49F770("Credits Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        break;
+    }
+}
+#endif
 
 // 0x4F0D70 — fill the +0x9E8 service list from the +0x9F8 service table:
 // every valid named entry is added; the TCP/IP provider (GUID 0x62E3B8) gets

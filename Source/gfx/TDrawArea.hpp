@@ -91,6 +91,8 @@ public:
     void VLine_461400(int x, int y, int len, int color);
     void FillRect_461490(int x0, int y0, int x1, int y1, int color);
     void RemapRect_461B50(int left, int top, int right, int bottom);
+    void Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans);
+    void Bevel4_461640(int x0, int y0, int x1, int y1, int c0, int c1, int c2, int c3);
     void Bevel6_461760(int x0, int y0, int x1, int y1, int c0, int c1,
                        int c2, int c3, int c4, int c5);
 };

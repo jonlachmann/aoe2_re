@@ -38,33 +38,120 @@ public:
     int field_7ec;
     int field_7f0;
     int field_7f4;
-    char pad_7f8[0x860 - 0x7f8];
+    int field_7f8;                      // +0x7F8 (fields to +0xDB0: reset by 0x4F5AB0)
+    int field_7fc;
+    int field_800;
+    int field_804;
+    int field_808;
+    int field_80c;
+    int field_810;
+    int field_814;
+    int field_818;
+    char pad_81c[0x840 - 0x81c];
+    int array_840[8];                   // +0x840
     class T4F6850Text* latency_860[8];  // +0x860
-    class T4F6850Text* array_880[32];   // +0x880
+    class T4F6850Text* array_880[8];    // +0x880
+    int array_8a0[8];                   // +0x8A0
+    int array_8c0[8];                   // +0x8C0
+    int array_8e0[8];                   // +0x8E0
     class T4F6850Text* array_900[8];    // +0x900
-    class T4F6850Text* array_920[16];   // +0x920
+    class T4F6850Text* array_920[8];    // +0x920
+    int array_940[8];                   // +0x940
     class C_pnl_btn* array_960[8];      // +0x960
     class C_pnl_btn* array_980[8];      // +0x980
-    char pad_9a0[0x9c0 - 0x9a0];
-    class T6256Label* array_9c0[8];     // +0x9c0
-    char pad_9e0[0xac8 - 0x9e0];
-    class T4F6850Btn* field_ac8;
-    char pad_acc[0xb9c - 0xacc];
-    int field_b9c;
-    char pad_ba0[0xbac - 0xba0];
+    int array_9a0[8];                   // +0x9A0
+    class T6256Label* array_9c0[8];     // +0x9C0
+    int array_9e0[8];                   // +0x9E0
+    int field_a00;                      // +0xA00
+    int field_a04;
+    int field_a08;
+    int field_a0c;
+    int field_a10;
+    int field_a14;
+    int field_a18;
+    int array_a1c[20];                  // +0xA1C
+    int array_a6c[20];                  // +0xA6C
+    int field_abc;                      // +0xABC
+    int field_ac0;
+    int field_ac4;
+    class T4F6850Btn* field_ac8;        // +0xAC8
+    int field_acc;
+    int field_ad0;
+    int field_ad4;
+    int field_ad8;
+    int field_adc;
+    int field_ae0;
+    int field_ae4;
+    int field_ae8;
+    int field_aec;
+    int field_af0;
+    int field_af4;
+    int field_af8;
+    int field_afc;
+    int field_b00;                      // +0xB00
+    int field_b04;
+    int field_b08;
+    int field_b0c;
+    int field_b10;
+    int field_b14;
+    int field_b18;
+    int field_b1c;
+    int field_b20;
+    int field_b24;
+    int field_b28;
+    int field_b2c;
+    int field_b30;
+    int field_b34;
+    int array_b38[5];                   // +0xB38
+    int array_b4c[5];                   // +0xB4C
+    int field_b60;                      // +0xB60
+    int field_b64;
+    char pad_b68[0xb70 - 0xb68];
+    int field_b70;                      // +0xB70
+    int field_b74;
+    int field_b78;
+    int field_b7c;
+    char pad_b80[0xb84 - 0xb80];
+    int field_b84;                      // +0xB84
+    char pad_b88[0xb90 - 0xb88];
+    int field_b90;                      // +0xB90
+    int field_b94;
+    int field_b98;
+    int field_b9c;                      // +0xB9C
+    int field_ba0;
+    int field_ba4;
+    int field_ba8;
     int field_bac;                      // +0xBAC
-    char pad_bb0[0xbb4 - 0xbb0];
+    int field_bb0;
     int field_bb4;                      // +0xBB4
     int field_bb8;                      // +0xBB8
-    char pad_bba[0xd60 - 0xbbc];
-    unsigned long field_d60;
+    int field_bbc;
+    unsigned char field_bc0;            // +0xBC0
+    char pad_bc1[0xcc0 - 0xbc1];
+    int field_cc0;                      // +0xCC0
+    int field_cc4;
+    int array_cc8[20];                  // +0xCC8
+    int field_d18;                      // +0xD18
+    int field_d1c;
+    int field_d20;
+    int field_d24;
+    int field_d28;
+    int field_d2c;
+    int field_d30;
+    int field_d34;
+    unsigned char array_d38[8];         // +0xD38
+    int array_d40[8];                   // +0xD40
+    unsigned long field_d60;            // +0xD60
     unsigned long field_d64;
-    unsigned long latency_time_d68[8];
-    char pad_d88[0xdac - 0xd88];
-    unsigned long field_dac;
+    unsigned long latency_time_d68[8];  // +0xD68
+    int field_d88;                      // +0xD88
+    char pad_d8c[0xda8 - 0xd8c];
+    int field_da8;                      // +0xDA8
+    unsigned long field_dac;            // +0xDAC
     unsigned int field_db0;
 
     int M_4A1160();
+    void M_4F5AB0();
     void M_4F6B70(int a);
     void M_4F6BE0(int a);
     void M_4F9520(int a);

@@ -354,7 +354,8 @@ public:
     int Get9B1_421830();
     int Get9AB_4217D0();
     int Get9AC_4217E0();
-    bool IsZero928_421770();
+    int IsZero928_421770();       // returns BOOL (callers test eax)
+    int M_4221E0(char* name);     // 0x4221E0
     int Get9B3_4219F0();
     int GetIndexed9C0_421A00(int index);
     unsigned char Get1094_421A20();

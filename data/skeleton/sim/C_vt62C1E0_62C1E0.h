@@ -130,7 +130,7 @@ public:
     void method_030();  // sub_5B88C0 [wip]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_031();  // sub_5B9430 [lifted]: same object, connected by this-edge call sites
     void method_032();  // sub_5BA080 [lifted]: same object, connected by this-edge call sites
-    void method_033();  // sub_5BAB10 [lifted]: same object, connected by this-edge call sites
+    void method_033();  // sub_5BAB10 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_034();  // sub_5BAD60 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_035();  // sub_5BAD80 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_036();  // sub_5BAEC0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp

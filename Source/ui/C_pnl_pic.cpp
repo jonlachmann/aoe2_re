@@ -226,6 +226,41 @@ C_pnl_pic* C_pnl_pic::M_4B7F20()
     return this;
 }
 
+// 0x4B7FF0 — pnl_pic destructor: reinstall the 0x622D6C vtable, release the
+// owned picture objects (0x4B83D0) and let the panel-base destructor 0x4A03B0
+// finish. Like 0x4A2C00 the vtable store must be compiler-emitted (before the
+// EH state = 0 store), so under VC6 the dtor uses a local vptr-carrying base
+// (B4B7FF0, dtor = 0x4A03B0); natively the raw-store form is kept.
+#ifndef MATCHED_NATIVE
+class B4B7FF0 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4B7FF0();                    // 0x4A03B0
+};
+class C_pnl_pic_4B7FF0 : public B4B7FF0 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_pnl_pic_4B7FF0();
+};
+#else
+#include "ui/T4A03B0.hpp"
+class C_pnl_pic_4B7FF0 {
+public:
+    ~C_pnl_pic_4B7FF0();
+};
+#endif
+MATCH_FUNC(0x4B7FF0)
+C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
+{
+#ifdef MATCHED_NATIVE
+    *(int*)this = 0x622D6C;
+#endif
+    ((C_pnl_pic*)this)->M_4B83D0();
+#ifdef MATCHED_NATIVE
+    ((T4A03B0*)this)->Other_4A03B0();
+#endif
+}
+
 // 0x4B9D80 — setter forwarding 14 arguments to 0x4B88B0: record the +0x1C8/
 // +0x1CC pair from the last two arguments, forward the rest with five zeros
 // inserted at positions 8, 9, 11, 13 and 15; on success store the +0x100/

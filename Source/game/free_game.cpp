@@ -484,7 +484,7 @@ MATCH_FUNC(0x421740)
 unsigned char C_vt61DF78::Get9BF_421740() { return field_9BF; }
 
 MATCH_FUNC(0x421770)
-bool C_vt61DF78::IsZero928_421770() { return field_928 == 0; }
+int C_vt61DF78::IsZero928_421770() { return field_928 == 0; }
 
 MATCH_FUNC(0x421790)
 int C_vt61DF78::Get9D8_421790() { return field_9D8; }

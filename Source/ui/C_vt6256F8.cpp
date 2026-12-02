@@ -65,6 +65,204 @@ Sd4F3440* Sd4F3440::D_4F3440(int flags)
     return this;
 }
 
+// 0x4F5AB0 — reset the setup screen's state (slot 89, shared by the 0x6256F8
+// and 0x6258F8 vtables): clear the control/value fields, then reset the game
+// object's settings and the eight player slots (multiplayer: colours, teams,
+// civs; single-player: the scenario defaults). Matched with the 15-array
+// clear loop in the original's store order (Scripts/hc_order.py); the
+// +0xB60..+0xB7C block really is cleared twice.
+extern unsigned char g_64d4ac;
+extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
+class T4F5AB0Prof {
+public:
+    void M_465110();
+    void M_465140();
+};
+MATCH_FUNC(0x4F5AB0)
+void C_vt6256F8::M_4F5AB0()
+{
+    int i;
+
+    field_7f8 = 0;
+    field_7fc = 0;
+    field_800 = 0;
+    field_808 = 0;
+    field_80c = 0;
+    field_810 = 0;
+    field_814 = 0;
+    field_818 = 0;
+    field_d64 = 0;
+    field_7e4 = 0;
+    field_7e8 = 0;
+    field_7ec = 0;
+    field_7f0 = 0;
+    field_7f4 = 0;
+    field_dac = 0;
+    field_db0 = 0;
+    field_da8 = 0;
+    field_b9c = -1;
+    field_ba0 = -1;
+    for (i = 0; i < 8; i++) {
+        latency_time_d68[i] = 0;
+        array_9a0[i] = 0;
+        array_9c0[i] = 0;
+        array_9e0[i] = 0;
+        array_940[i] = 0;
+        array_960[i] = 0;
+        array_980[i] = 0;
+        array_840[i] = 0;
+        latency_860[i] = 0;
+        array_880[i] = 0;
+        array_8a0[i] = 0;
+        array_8c0[i] = 0;
+        array_8e0[i] = 0;
+        array_900[i] = 0;
+        array_920[i] = 0;
+    }
+    field_a00 = 0;
+    field_a04 = 0;
+    field_a0c = 0;
+    field_a08 = 0;
+    field_b90 = 0;
+    field_a10 = 0;
+    field_a14 = 0;
+    field_a18 = 0;
+    for (i = 0; i < 20; i++) {
+        array_a1c[i] = 0;
+        array_a6c[i] = 0;
+        array_cc8[i] = 1;
+    }
+    field_abc = 0;
+    field_ac0 = 0;
+    field_ac4 = 0;
+    field_ae4 = 0;
+    field_ac8 = 0;
+    field_acc = 0;
+    field_ad0 = 0;
+    field_ad4 = 0;
+    field_ad8 = 0;
+    field_adc = 0;
+    field_ae0 = 0;
+    field_ae8 = 0;
+    field_aec = 0;
+    field_af0 = 0;
+    field_af4 = 0;
+    field_af8 = 0;
+    field_afc = 0;
+    field_b20 = 0;
+    field_b24 = 0;
+    field_b28 = 0;
+    field_b2c = 0;
+    field_b30 = 0;
+    field_b34 = 0;
+    field_b00 = 0;
+    field_b04 = 0;
+    field_b10 = 0;
+    field_b14 = 0;
+    field_b08 = 0;
+    field_b0c = 0;
+    field_b18 = 0;
+    field_b1c = 0;
+    field_b60 = 0;
+    field_b64 = 0;
+    field_b70 = 0;
+    field_b74 = 0;
+    field_b78 = 0;
+    field_b7c = 0;
+    field_b84 = 0;
+    for (i = 0; i < 5; i++) {
+        array_b38[i] = 0;
+        array_b4c[i] = 0;
+    }
+    field_b60 = 0;
+    field_b64 = 0;
+    field_b70 = 0;
+    field_b74 = 0;
+    field_b78 = 0;
+    field_b7c = 0;
+    field_b94 = -2;
+    field_b98 = 0;
+    field_ba4 = 0;
+    field_bac = 0;
+    field_bb0 = -1;
+    field_bb4 = 0;
+    field_bb8 = 0;
+    field_bbc = 0;
+    field_bc0 = 0;
+    field_cc0 = g_6645c4->IsZero928_421770();
+    field_d20 = 8;
+    field_ba8 = 8;
+    field_cc4 = 0;
+    field_d18 = 0;
+    field_d1c = 0;
+    field_d24 = 0;
+    field_d28 = 0;
+    field_d2c = 0;
+    field_d30 = 0;
+    field_d34 = 0;
+    for (i = 0; i < 8; i++)
+        array_d40[i] = 0;
+    field_d60 = 0;
+    field_d88 = 0;
+    g_6645c4->Set9D0_421B60(0);
+    if (g_6645c4->Get9AA_4217C0()) {
+        g_6645c4->Set9D4_421AB0(0);
+        g_6645c4->Set9D8_421AC0(0);
+        g_6645c4->Set928_421A60(0);
+        g_6645c4->M_421A80(g_662be0);
+        ((T4F5AB0Prof*)g_6645c4->field_1C)->M_465140();
+        g_6645c4->SetInt_5BAF20(1);
+        g_6645c4->SetInt_5BAF40(1);
+        g_6645c4->Set9B3_421B90(8);
+        g_6645c4->Set9B1_421B70(1);
+        g_6645c4->Set9AE_421B40(0);
+        g_6645c4->SetByte_5BB180(0);
+        g_6645c4->SetByte_5BB170(1);
+        g_6645c4->Set9BF_421710(0);
+        g_6645c4->SetByte_5BB1D0(0);
+        g_6645c4->SetByte_5BB1E0(0);
+        g_6645c4->SetByte_5BB1F0(0);
+        g_6645c4->SetByte_5BB210(0);
+        g_6645c4->Set9AE_421B40(0);
+        sub_5FCA3B(timeGetTime());
+        for (i = 0; i < 8; i++) {
+            array_d38[i] = (unsigned char)(i + 1);
+            g_6645c4->SetByte_5BAFA0(i, 0x1e);
+            g_6645c4->SetInt_5BAFD0(i, i);
+            g_6645c4->SetBit_421BB0(i, 0);
+            g_6645c4->M_421BD0(i, g_64d4ac);
+            g_6645c4->Set_5BB000(i, array_d38[i]);
+            g_6645c4->Set_421C30(i, 1);
+            g_6645c4->SetByte2_5BB040(i, 0);
+            g_6645c4->M_5BB080(i, 0);
+        }
+        if (g_664520->M_42D490()) {
+            g_6645c4->M_421BD0(0, g_64d4ac);
+            g_6645c4->slot_019();
+            field_d88 = 0;
+        }
+    } else {
+        sub_5FCA3B(timeGetTime());
+        ((T4F5AB0Prof*)g_6645c4->field_1C)->M_465110();
+        g_6645c4->Set9D4_421AB0(0);
+        g_6645c4->Set9D8_421AC0(0);
+        g_6645c4->SetInt_5BAF20(1);
+        g_6645c4->SetInt_5BAF40(1);
+        g_6645c4->Set9B1_421B70(1);
+        g_6645c4->Set9AE_421B40(1);
+        g_6645c4->SetByte_5BB180(0);
+        g_6645c4->SetByte_5BB170(1);
+        g_6645c4->SetByte_5BB1D0(0);
+        g_6645c4->SetByte_5BB210(0);
+        for (i = 0; i < 8; i++) {
+            g_6645c4->SetBit_421BB0(i, 0);
+            g_6645c4->M_421BD0(i, g_64d4ac);
+        }
+        if (g_6645c4->Get928_421760())
+            g_6645c4->Set_5BAF70(0, 0);
+    }
+}
+
 MATCH_FUNC(0x4F6850)
 int C_vt6256F8::M_4F6850()
 {

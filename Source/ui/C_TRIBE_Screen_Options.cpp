@@ -1523,6 +1523,104 @@ int C_vt622060::M_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
     return 0;
 }
 
+// 0x170-byte drop-down list panel (vtable 0x622744, ctor 0x4B1230); its +0xF8
+// text and +0x100 list children are text panels.
+class T4A4ED0Drop {
+public:
+    T4A4ED0Drop();
+    int Setup_4B1390(void* a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                     int a8, int a9, int x, int y, int w, int h, int a14,
+                     int a15, int a16, int a17, int a18, int a19, int a20,
+                     char** a21, int a22, int a23, int a24, int a25, int a26,
+                     int a27, int a28, int a29);
+    void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
+    void M_4B1B80(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void M_4B1AB0(int a1, int a2);
+    void M_4B2AD0();
+    void M_4A1E50(int a1, int a2);
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0xf8 - 0xe0];
+    T4A4600Txt* field_f8;         // +0xF8 text child
+    char pad_fc[0x100 - 0xfc];
+    T4A4600Txt* field_100;        // +0x100 list child
+    char pad_104[0x170 - 0x104];
+};
+
+// 0x4A4ED0 — panel_ez slot +0x134: create a drop-down list. Scale x/y/w/h and
+// the a3/a4 list extents plus an 18-unit item height, build a one-entry " "
+// string table (as 0x4A5230), new the 0x170-byte panel and set it up through
+// 0x4B1390 with the font a9, then apply the +0x45C shape, +0x328 bevel and
+// +0x330..+0x33C colours to it and its two children, clear and activate it.
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4A4ED0)
+int C_vt622060::M_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4, int x,
+                         int y, int w, int h, int font)
+{
+    int sx = field_14 * x / field_F8;
+    int sy = field_18 * y / field_FC;
+    int sw = field_14 * w / field_F8;
+    int sh = field_18 * h / field_FC;
+    int ih = field_14 * 18 / field_F8;
+    int lw = field_14 * a3 / field_F8;
+    int lh = field_18 * a4 / field_FC;
+    if (font >= 0)
+        (T4A3DE0Color*)g_6645c4->Entry_41F6A0(font);
+    else
+        (T4A3DE0Color*)g_6645c4->Entry_41F6A0(10);
+    char** list = (char**)sub_5F8FF0(1, 4);
+    if (list == 0)
+    {
+        field_dc = 1;
+        return 0;
+    }
+    *list = (char*)sub_5F8FF0(0x14, 1);
+    if (*list == 0)
+        return 0;
+    strcpy(*list, g_64DB20);
+    if (field_dc == 0)
+    {
+        *out = new T4A4ED0Drop;
+        if (*out != 0 && (*out)->field_dc == 0)
+        {
+            T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(font);
+            if ((*out)->Setup_4B1390(field_20, a1, f->c0, f->c1, f->c2, 0, 0,
+                                     1, 0xff, sx, sy, sw, sh, 0, 0, ih, sh, 0,
+                                     lw, lh, list, 1, ih, 0, 0, 0, 0, ih, ih))
+            {
+                if (field_45C)
+                    (*out)->M_4B1E00(field_45C, 0xe, -1, 8, 10, 12);
+                if (field_320)
+                    (*out)->M_4B1B80(3, field_328[0], field_328[1],
+                                     field_328[2], field_328[3],
+                                     field_328[4], field_328[5]);
+                (*out)->M_4B1AB0(field_330, field_334);
+                (*out)->field_f8->M_4BBAA0(field_338, field_33C);
+                T4A4600Txt* l = (*out)->field_100;
+                l->M_4BBA80(field_330, field_334);
+                l->M_4BBAA0(field_338, field_33C);
+                (*out)->field_f8->SetColors_67(3, field_328[0], field_328[1],
+                                               field_328[2], field_328[3],
+                                               field_328[4], field_328[5]);
+                (*out)->M_4B2AD0();
+                (*out)->M_4A1E50(1, 0);
+            }
+            else
+                field_dc = 1;
+        }
+        else
+            field_dc = 1;
+    }
+    if (*list)
+    {
+        Free_5F90B0(*list);
+        *list = 0;
+    }
+    Free_5F90B0(list);
+    return field_dc == 0;
+}
+#pragma function(strcpy)
+
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte sibling
 // (ctor 0x4B9D20) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters.
 class T4A5480Scroll {

@@ -85,9 +85,9 @@ public:
     virtual void slot02_4A0750(TPanelRect r);                        // +0x08 set rect (l,t,r,b)
     virtual void slot_03(int x, int y, int w, int h);                // +0x0C set position/size
     virtual void slot_04(int a1);
-    virtual void slot_05();
+    virtual void slot_05(int active);                                // +0x14 set active (0x4A07A0)
     virtual void slot_06(int z0, int a1, int a2, int z1, int z2, int a3, int a3b, int a4, int a4b, int z3, int z4, int z5, int z6);
-    virtual void slot_07();
+    virtual void slot_07(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
     virtual int slot_08(int v);                                      // +0x20 set redraw
     virtual void slot_09();
     virtual void slot_10(int a1);                                    // +0x28 pre-draw
@@ -134,7 +134,7 @@ public:
     virtual int slot_51(int x, int y);                               // +0xCC point-in-panel test
     virtual void slot_52(int on);                                    // +0xD0 focus
     virtual void slot_53(C_vt621F6C* prev, C_vt621F6C* next);        // +0xD4 tab links
-    virtual void slot_54();
+    virtual void slot54_4A1FF0(C_vt621F6C** list, short n);        // +0xD8 link a tab ring
     virtual void slot_55();
     virtual void slot_56();
     virtual void slot_57();
@@ -220,6 +220,7 @@ public:
     void M_4A0890(int a1, int a2, int a3, int a4);
     void Hook_4A08C0(int a1);     // slot 8 body (set redraw), in ui/free_ui.cpp
     void M_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg);
+    void Draw_4A0A50();           // slot 12 (draw) base body
     void M_4A0AB0(int* a1);
     void M_4A0BB0(int* rect);       // draw background with +0xF6 set
     void M_4A0C60();

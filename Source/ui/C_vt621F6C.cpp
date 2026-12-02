@@ -75,6 +75,67 @@ C_vt621F6C_4A0270::C_vt621F6C_4A0270()
     field_ec = -1;
 }
 
+// 0x4A03B0 — panel base destructor body. Reinstall the 0x621F6C vtable word,
+// release mouse capture (0x4A1CD0), drop the panel from the panel system
+// (unlink its named node when registered, then clear the slots naming it),
+// unlink and free its node in the parent chain, delete the clip region, ask
+// the parent for a full redraw and free the name. No members with dtors, so
+// no EH frame; the raw vtable store keeps the native layout (see 0x4A2C00).
+extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* h);
+extern void __cdecl sub_5F90B0(void* p);
+class C_vt621F6C_4A03B0 {
+public:
+    int field_00;
+    ~C_vt621F6C_4A03B0();
+};
+MATCH_FUNC(0x4A03B0)
+C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
+{
+    C_vt621F6C* p = (C_vt621F6C*)this;
+    field_00 = 0x621f6c;
+    p->Hook_4A1CD0();
+    if (p->field_1c != 0 && g_66EA48.M_49F9C0((T49F650Key*)p) != 0)
+        g_66EA48.M_49F6E0((const char*)((T49F650Key*)p)->Get_4A2060());
+    g_66EA48.M_49F730((int)p);
+    if (p->field_54 != 0) {
+        if (p->field_40 != 0) {
+            p->field_40->Unlink_4A05D0(p->field_54);
+            p->field_40 = 0;
+        }
+        sub_5F90B0(p->field_54);
+        p->field_54 = 0;
+    }
+    p->field_58 = 0;
+    if (p->field_8c != 0) {
+        DeleteObject((void*)p->field_8c);
+        p->field_8c = 0;
+    }
+    if (p->field_40 != 0)
+        p->field_40->slot_08(2);
+    if (p->field_1c != 0)
+        sub_5F90B0((void*)p->field_1c);
+}
+
+// 0x4A0A50 — panel base slot 12 (draw): clear the redraw state, then, when the
+// panel has a draw area and is visible and active, erase its rect: through
+// the parent's background slot (+0x3C with +0xF6 set, else +0x34) unless
+// +0xF4 is set or there is no parent, else by filling it with colour +0xF3.
+MATCH_FUNC(0x4A0A50)
+void C_vt621F6C::Draw_4A0A50()
+{
+    field_38 = 0;
+    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+        return;
+    if (field_f4 == 0 && field_40 != 0) {
+        if (field_f6 != 0)
+            field_40->DrawBackground_3C(field_24);
+        else
+            field_40->DrawBackground_34(field_24);
+        return;
+    }
+    field_20->Fill_460180(field_24, field_f3);
+}
+
 // 0x4B9F70 — C_pnl_txt constructor. Call the base ctor at 0x4A0270 (installing
 // the 0x621F6C base vtable), zero the +0xF8..+0x1A4 extension in the observed
 // order, then install the C_pnl_txt vtable 0x623318 at +0 and set +0xF2 = 1.
@@ -284,6 +345,100 @@ C_vt622060_4A2C00::~C_vt622060_4A2C00()
         if (n)
             n->vslot_00(1);
     }
+}
+
+#include "gfx/TDrawArea.hpp"
+
+// 0x4A2C70 — panel_ez teardown: delete the shadow draw area (+0x480), the
+// edit brush (+0x478, only when not shared: +0x474 == 0), both background
+// pictures, release the cached palette (+0x210), destroy the shadow remap
+// object (+0x460, virtual deleting dtor) and the button shape (+0x45C).
+MATCH_FUNC(0x4A2C70)
+void C_vt622060::M_4A2C70()
+{
+    if (field_480 != 0) {
+        delete (TDrawArea*)field_480;
+        field_480 = 0;
+    }
+    if (field_478 != 0) {
+        if (field_474 == 0)
+            DeleteObject((void*)field_478);
+        field_478 = 0;
+    }
+    if (field_208 != 0) {
+        delete field_208;
+        field_208 = 0;
+    }
+    if (field_20C != 0) {
+        delete field_20C;
+        field_20C = 0;
+    }
+    if (field_210 != 0) {
+        g_66EA48.M_49FE00(field_210);
+        field_210 = 0;
+    }
+    if (field_460 != 0) {
+        ((T4A2C00Node*)field_460)->vslot_00(1);
+        field_460 = 0;
+    }
+    if (field_45C != 0) {
+        delete (T51E7F0Entry*)field_45C;
+        field_45C = 0;
+    }
+}
+
+// 0x4A2D50 — (re)build the shadow draw area (+0x480) when missing or when
+// forced: with the draw system's +0x28 flags temporarily masked to bit 0,
+// create the "<name> Shadow Panel" area, size it to the background picture
+// (clamped to the panel), fill it with +0x468, draw the picture into it and
+// remap the whole area through the +0x460 shadow table.
+struct T4A2D50Sys {
+    char pad_00[0x28];
+    int flags_28;                 // +0x28
+};
+typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
+// WIP: 72 diff lines, same size (467). The flags re-read inside the branch
+// needs the volatile read of `saved` (a plain read is CSE'd into ebp). What's
+// left is a one-step eax->ecx->edx register rotation from the first temp on
+// (orig: sys in edx then `mov eax,edx`; ours: sys in eax), which also moves the
+// sprintf/M_51EB90/M_45FB60/Draw_51EFF0 argument preloads. Tried: sys local,
+// s2 copy, volatile field, `x = x & 1`, all 24 orders of x0/y0/x1/y1 (no effect).
+WIP_FUNC(0x4A2D50)
+void C_vt622060::SetupShadowArea_4A2D50(int force)
+{
+#ifndef MATCHED_NATIVE
+    char name[256];
+    if (field_480 != 0 && force == 0)
+        return;
+    if (field_208 == 0 || field_460 == 0)
+        return;
+    int saved = *(volatile int*)&((T4A2D50Sys*)field_20->field_00)->flags_28;
+    if (field_480 == 0) {
+        ((T4A2D50Sys*)field_20->field_00)->flags_28 &= 1;
+        ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", field_1c);
+        field_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
+    }
+    if (field_480 != 0) {
+        int x0, y0, x1, y1;
+        field_208->M_51EB90(&x0, &y0, &x1, &y1, 0);
+        int w = x1 - x0 + 1;
+        int h = y1 - y0 + 1;
+        if (w > field_14)
+            w = field_14;
+        if (h > field_18)
+            h = field_18;
+        if (((TDrawArea*)field_480)->M_45FB60(field_20->field_00, w, h, 0, 0) != 0) {
+            ((TDrawArea*)field_480)->Fill_460180(0, field_468);
+            if (((TDrawArea*)field_480)->Lock_45FD90((int)"panel_ez::setup_shadow_area", 1) != 0) {
+                field_208->Draw_51EFF0((TDrawArea*)field_480, 0, 0, 0, 0);
+                ((TDrawArea*)field_480)->Set_461B40(field_460);
+                ((TDrawArea*)field_480)->RemapRect_461B50(0, 0, w - 1, h - 1);
+                ((TDrawArea*)field_480)->Unlock_45FE10((int)"panel_ez::setup_shadow_area");
+            }
+        }
+    }
+    ((T4A2D50Sys*)field_20->field_00)->flags_28 = saved;
+#endif
 }
 
 // The parent panel: only its +0x18/+0x1C extent is read.

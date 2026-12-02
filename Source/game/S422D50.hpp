@@ -14,6 +14,7 @@ public:
     int arr_2c[10];           // +0x2C
     int arr_54[51];           // +0x54
 
+    void M_422D40(int v);     // 0x422D40
     void M_422D50(int i, int v);
     void M_422D90(int i, int v);
     int M_422D70(int i);

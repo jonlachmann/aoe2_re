@@ -51,19 +51,26 @@ public:
     virtual void slot_62();
     virtual void slot_63();
     virtual void slot_64(int w, int h);                       // +0x100 resize to (w, h)
-    virtual void slot_65();
+    virtual int slot_65(C_vt621F6C* parent, void* out, int text, int text2,
+                        int x, int y, int w, int h, int a9, int a10, int a11); // +0x104 (0x4A3D40)
     virtual void slot_66(int a1, int a2, int a3, int a4, int a5, int a6,
                          int a7, int a8, int a9, int a10, int a11);
-    virtual void slot_67();
+    virtual int slot_67(C_vt621F6C* parent, void* out, int x, int y, int w,
+                        int h, int font, int id);              // +0x10C (0x4A4010)
     virtual void slot_68();
     virtual void slot_69();
     virtual void slot_70();
     virtual void slot_71(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int* a8, int a9, int a10, int a11, int c1, int c2);
-    virtual void slot_72();
+    virtual int slot_72(C_vt621F6C* parent, void* out, int text, int x, int y,
+                        int w, int h, int a8, int a9, int a10, int a11); // +0x120 (0x4A4570)
     virtual void slot_73();
-    virtual void slot_74(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                         int a8, int a9, int a10, int a11);
+    virtual int slot_74(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                         int a8, int a9, int a10, int a11);  // +0x128 (0x4A4830)
+    virtual void slot_75();                                   // +0x12C (0x4A4B20)
+    virtual void slot_76();                                   // +0x130 (0x4A4CE0)
+    virtual int slot_77(C_vt621F6C* parent, void* out, int a3, int a4, int x,
+                        int y, int w, int h, int font);       // +0x134 (0x4A4ED0) create drop-down
 
     int field_F8;                 // +0xF8
     int field_FC;                 // +0xFC
@@ -72,7 +79,7 @@ public:
     int field_204;                // +0x204 background picture id
     T51E7F0Entry* field_208;      // +0x208 background picture (normal)
     T51E7F0Entry* field_20C;      // +0x20C background picture (alternate)
-    char pad_210[0x214 - 0x210];
+    int field_210;                // +0x210 cached palette (0x49FB60/0x49FE00)
     char name_214[0x104];         // +0x214 alternate picture name (0x4A38A0)
     int field_318;                // +0x318 alternate picture id
     int field_31C;                // +0x31C background mode: 0 at pos, 1 centred, 2 tiled
@@ -108,6 +115,7 @@ public:
                  int a6, int a7, int a8, int a9, int a10);
     void M_4A2AC0();
     void M_4A2C70();
+    void SetupShadowArea_4A2D50(int force);
     int M_4A3370(int a1, int a2, int a3, int a4, int a5);
     void M_4A33C0(char* a1, int a2);
     int M_4A3430(char* Str, int FileHandle);
@@ -131,6 +139,8 @@ public:
     int M_4A6290(char a1, int a2, int a3);
     int M_4A6360(class T4A6360Panel* a1, int a2, int a3, int a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
+    void M_4A5CE0(int text, int a2, int a3, int a4, int a5);   // message box by string id
+    void M_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
     void M_4A4570(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
     void M_4A3D40(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
@@ -153,9 +163,12 @@ public:
     int M_4A4CE0(int parent, class T4A4CE0Edit** out, int a3, int a4, int a5,
                  int x, int y, int w, int h, int font, int a11, int a12,
                  int a13);
+    int M_4A4ED0(int parent, class T4A4ED0Drop** out, int a3, int a4, int x,
+                 int y, int w, int h, int font);
     int M_4A5480(int parent, class T4A5480Scroll** out,
                  class T4A5480Owner* owner, int a4, int x, int y, int w,
                  int h);
+    void M_4A6520(C_vt621F6C* child, int id, int a3);
     int M_4A5640(int parent, class T4A5640Scroll** out, int a3, int a4,
                  int a5, int x, int y, int w, int h);
 };

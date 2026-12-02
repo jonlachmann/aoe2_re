@@ -17,6 +17,7 @@ class C_cluster_423AC0;
 class C_cluster_437740;
 class S438120;
 class Sc439CB0;
+class S434530;
 
 // 0x38-byte row, 0x1F6 of them under +0x1DD8.
 struct S42AF60Row {
@@ -43,7 +44,10 @@ public:
     int field_1c;                 // +0x1C (0x42D5B0)
     char pad_20[0x10e0 - 0x20];
     int field_10e0;               // +0x10E0 notify id (0x4316A0)
-    char pad_10e4[0x12d8 - 0x10e4];
+    char pad_10e4[0x12c8 - 0x10e4];
+    GPTR(char) field_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
+    GPTR(char) field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
+    char pad_12d0[0x12d8 - 0x12d0];
     unsigned short count_12d8;    // +0x12D8 player/slot count
     char pad_12da[0x130c - 0x12da];
     int field_130c;               // +0x130C window handle (0x428470)
@@ -57,10 +61,13 @@ public:
     int a_14b0[10];               // +0x14B0
     char pad_14d8[0x15e8 - 0x14d8];
     GPTR(C_cluster_437740) field_15e8; // +0x15E8 0x7D0 object (0x437100)
-    char pad_15ec[0x15f8 - 0x15ec];
+    char pad_15ec[0x15f0 - 0x15ec];
+    GPTR(S434530) field_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
+    char pad_15f4[0x15f8 - 0x15f4];
     GPTR(S438120) field_15f8;     // +0x15F8 0x1168 object (0x438120)
     GPTR(Sc439CB0) field_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
-    char pad_1600[0x1610 - 0x1600];
+    char pad_1600[0x160c - 0x1600];
+    int field_160c;               // +0x160C log handle (0x4378C0)
     GPTR(C_cluster_423AC0) field_1610; // +0x1610 player settings (0x423AC0) [mD]
     char pad_1614[0x17e4 - 0x1614];
     int field_17e4;               // +0x17E4 file handle (-1 = closed)
@@ -94,7 +101,11 @@ public:
     int field_1e38;               // +0x1E38 (3 = state checked by 0x42D5B0)
     char pad_1e3c[0x1e44 - 0x1e3c];
     int array_1e44[10];           // +0x1E44
-    char pad_1e6c[0x2008 - 0x1e6c];
+    char pad_1e6c[0x1e74 - 0x1e6c];
+    int array_1e74[10];           // +0x1E74 (0x42F130)
+    char pad_1e9c[0x1fb4 - 0x1e9c];
+    int array_1fb4[10];           // +0x1FB4 player-data state 0..6 (0x42F130)
+    char pad_1fdc[0x2008 - 0x1fdc];
     int field_2008;               // +0x2008
     char pad_200C[0x267C - 0x200C];
     int array_267C[10];           // +0x267C (0x432B30)
@@ -123,11 +134,22 @@ public:
     void M_42D1D0();              // 0x42D1D0
     int M_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
     int M_42D490();               // 0x42D490 [mD]
+    int M_42D580(int player);     // 0x42D580 player state (2 = human, 4 = ...)
+    void M_42F540(int player, int* a2, int* civ, unsigned int* slot, int* ready,
+                  int* color, int* team, int* a8, int* a9); // 0x42F540
+    int M_42F5C0(int player);     // 0x42F5C0
+    int M_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
+    int M_42DB70(int player);     // 0x42DB70
+    int M_42DBB0();               // 0x42DBB0
+    void M_42E3D0(int v);         // 0x42E3D0
+    void M_4266D0();              // 0x4266D0
     int M_42F680();               // 0x42F680 [mD]
     void M_433350();              // 0x433350 [mD]
     void M_42D5B0(unsigned int a1, int a2); // 0x42D5B0
+    int M_42D610(unsigned int i); // 0x42D610
     void M_42DEC0(unsigned int a1, int a2, int a3, int a4); // 0x42DEC0
     void M_42F130(int a1, int a2);// 0x42F130
+    void M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0
     int Get_42FBC0();
     void Init_42FD20();
     void Init_42FD60();
@@ -135,6 +157,8 @@ public:
     void M_431680();              // 0x431680
     void Hook_4316A0();           // 0x4316A0
     void Other_431710();          // 0x431710
+    int M_431740();               // 0x431740 field_17e4 != -1
+    int M_431750();               // 0x431750 field_1a50 != -1
     int Get2C44_432060();
     int Get1E31_432100();
     void Set1C68_4329B0(int v);
@@ -143,6 +167,9 @@ public:
     void Set26A4_432B60(int v);
     void M_432C50(int a1, char* a2);
     int Get352C_432CB0();
+    void M_432CC0(char* name);    // 0x432CC0
+    void M_432D30();              // 0x432D30
+    void M_4332E0(void* msg, int to); // 0x4332E0 send a game message (to -1 = all)
 };
 
 // The global 0x664520 holds this object (0x41DF9A: g_664520 = app+0x1B0).

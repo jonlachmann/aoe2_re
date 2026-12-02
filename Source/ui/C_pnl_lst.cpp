@@ -1,6 +1,7 @@
 #include "C_pnl_lst.hpp"
 #include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
+#include "ui/C_cluster_49F630.hpp"
 
 extern "C" int __stdcall sub_4BCF50(int v);
 extern int (__stdcall *g_61C3C8)();
@@ -36,24 +37,64 @@ public:
     virtual void slot_007();
     virtual void slot_008(int a1);
 
-    char pad_04[0xf8 - 4];
-    void* field_f8;               // +0xF8 child list
-    void* field_fc;               // +0xFC table owner
-    void* field_100;              // +0x100 row-owner pointer
-    void* field_104;              // +0x104 shape owner
-    int field_108;                // +0x108
-    char pad_10c[0x13c - 0x10c];
-    unsigned char field_13c;      // +0x13C
+    char pad_04[0x0c - 4];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    char pad_1c[0x20 - 0x1c];
+    void* field_20;               // +0x20 draw area
+    int field_24[4];              // +0x24 panel rect
+    char pad_34[0x40 - 0x34];
+    void* field_40;               // +0x40 parent panel
+    char pad_44[0xf2 - 0x44];
+    unsigned char field_f2;       // +0xF2
+    char pad_f3[0xf5 - 0xf3];
+    unsigned char field_f5;       // +0xF5
+    char pad_f6[0xf8 - 0xf6];
+    void* field_f8;               // +0xF8 child list (text panel)
+    void* field_fc;               // +0xFC table owner (drop button)
+    void* field_100;              // +0x100 row-owner pointer (list)
+    void* field_104;              // +0x104 shape owner (scroll bar)
+    int field_108;                // +0x108 drop state (1 closed, 2 open)
+    short field_10c;              // +0x10C
+    char pad_10e[0x110 - 0x10e];
+    int field_110;                // +0x110 text width
+    int field_114;                // +0x114 text height
+    int field_118;                // +0x118 button width
+    int field_11c;                // +0x11C button height
+    int field_120;                // +0x120 list width
+    int field_124;                // +0x124 list height
+    int field_128;                // +0x128 scroll bar width
+    int field_12c;                // +0x12C
+    int field_130;                // +0x130
+    unsigned char field_134;      // +0x134 opened upwards
+    char pad_135[0x138 - 0x135];
+    int field_138;                // +0x138 row height
+    unsigned char field_13c;      // +0x13C (stored as a dword by 0x4B1390)
     char pad_13d[0x140 - 0x13d];
     int field_140;                // +0x140
     int field_144;                // +0x144
     void* field_148;              // +0x148
-    char pad_14c[0x158 - 0x14c];
+    int field_14c;                // +0x14C colour scheme
+    unsigned char field_150[6];   // +0x150 scheme colours
+    char pad_156[0x158 - 0x156];
     int field_158;                // +0x158
     int field_15c;                // +0x15C
-    char pad_160[0x168 - 0x160];
+    int field_160;                // +0x160
+    int field_164;                // +0x164
     int field_168;                // +0x168
+    int field_16c;                // +0x16C
 
+    C_vt622744* M_4B1230();
+    int M_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+                 unsigned char a9, int a10, int a11, int a12, int a13, int a14,
+                 short a15, int a16, int a17, int a18, int a19, int a20,
+                 int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
+                 int a28, int a29);
+    void M_4B1A20(int a1, int a2, int a3, int a4);
+    void M_4B1B80(int mode, int a2, int a3, int a4,
+                  int a5, int a6, int a7);
     void M_4B1AE0(int v);
     void M_4B1AB0(int a1, int a2);
     void M_4B1B10(int v);
@@ -68,6 +109,180 @@ public:
     int M_4B2A90();
     int M_4B2A50();
 };
+
+// 0x4B1230 — C_vt622744 constructor body: run the panel-base init 0x4A0270,
+// install the 0x622744 vtable, zero the child pointers/geometry/colour block,
+// set the +0xF2 mode byte to 6, +0x144 = 1, +0x158 = white, +0x168 = 2.
+MATCH_FUNC(0x4B1230)
+C_vt622744* C_vt622744::M_4B1230()
+{
+    ((C_vt621F6C*)this)->Hook_4A0270();
+    *(int*)this = 0x622744;
+    field_f8 = 0;
+    field_fc = 0;
+    field_100 = 0;
+    field_104 = 0;
+    field_108 = 0;
+    field_10c = 0;
+    field_134 = 0;
+    field_140 = 0;
+    field_148 = 0;
+    field_14c = 0;
+    field_150[0] = 0;
+    field_150[1] = 0;
+    field_150[2] = 0;
+    field_150[3] = 0;
+    field_150[4] = 0;
+    field_150[5] = 0;
+    field_15c = 0;
+    field_160 = 0;
+    field_164 = 0;
+    field_16c = 0;
+    field_f2 = 6;
+    field_144 = 1;
+    field_158 = 0xffffff;
+    field_168 = 2;
+    return this;
+}
+
+// 0x4B1390 children: text panel (0x1A8, ctor 0x4B9F70), button (0x2D8, ctor
+// 0x4B2C00(owner)), list panel (0x1CC, ctor 0x4B5950), scroll bar (0x1C8,
+// ctor 0x4B8730).
+class T4B1390Txt {
+public:
+    T4B1390Txt();
+    int Setup_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
+                     int a8, int a9, int a10, int a11, int a12, int a13,
+                     unsigned char a14, int a15, int a16);
+    void M_4BB9E0(int a1, int a2);
+    char pad_00[0x1a8];
+};
+class T4B1390Btn {
+public:
+    T4B1390Btn(void* owner);
+    int Setup_4AF2E0(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
+                     int a8, int a9, int a10);
+    char pad_00[0x2d8];
+};
+class T4B1390Lst {
+public:
+    T4B1390Lst();
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05(int a1);
+    int Setup_4BA390(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
+                     int a8, int a9, int a10, int a11, int a12, int a13,
+                     unsigned char a14, int a15, int* a16, int a17);
+    void M_4B5A00(int a1);
+    void M_4BCE70(int a1);
+    void M_4BA530(void* a1, int a2);
+    char pad_04[0x1cc - 4];
+};
+class T4B1390Scb {
+public:
+    T4B1390Scb();
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05(int a1);
+    int Setup_4B88B0(void* a1, void* a2, int a3, int a4, int a5, int a6,
+                     char* a7, char* a8, char* a9, char* a10, int a11, int a12,
+                     void* a13, int a14, int a15);
+    char pad_04[0x1c8 - 4];
+};
+extern char g_662be0[];
+
+// 0x4B1390 — set up the list box: record the geometry (+0x10C row, +0x110..
+// +0x130, +0x138, +0x13C), run the panel setup 0x4A0460, then create and set
+// up the text panel (+0xF8), the button (+0xFC), the list (+0x100) and the
+// scroll bar (+0x104), link the scroll bar to the list and lay them out with
+// 0x4B1E60(1). Returns 1, 0 when any allocation/setup fails.
+MATCH_FUNC(0x4B1390)
+int C_vt622744::M_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+                         unsigned char a9, int a10, int a11, int a12, int a13, int a14,
+                         short a15, int a16, int a17, int a18, int a19, int a20,
+                         int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
+                         int a28, int a29)
+{
+    field_10c = a15;
+    field_110 = a12 - a16 - 1;
+    field_114 = a13;
+    field_118 = a16;
+    field_11c = a17;
+    field_120 = a19;
+    field_124 = a20;
+    field_128 = a23;
+    field_12c = a28;
+    field_130 = a29;
+    field_138 = a5;
+    *(int*)&field_13c = a9;
+    ((C_vt621F6C*)this)->M_4A0460(a1, a2, a10, a11, a12, a13, 0);
+    T4B1390Txt* txt = new T4B1390Txt;
+    field_f8 = txt;
+    if (txt == 0)
+        return 0;
+    if (!txt->Setup_4BA310(a1, this, 0, 0, field_110, field_114, a3, a4, a5, 0,
+                           a6, a7, a8, a9, a14, a21[field_10c]))
+        return 0;
+    ((T4B1390Txt*)field_f8)->M_4BB9E0(0, 1);
+    T4B1390Btn* btn = new T4B1390Btn(this);
+    field_fc = btn;
+    if (btn == 0)
+        return 0;
+    if (!btn->Setup_4AF2E0(a1, this, 0, 0, field_118, field_11c, 6, 0, 1, 0))
+        return 0;
+    T4B1390Lst* lst = new T4B1390Lst;
+    field_100 = lst;
+    if (lst == 0)
+        return 0;
+    if (!lst->Setup_4BA390(a1, this, 0, 0, field_120, field_124, a3, a4, a5, 0,
+                           a6, a7, a8, a9, a14, a21, a22))
+        return 0;
+    ((T4B1390Lst*)field_100)->M_4B5A00(1);
+    ((T4B1390Lst*)field_100)->slot_05(0);
+    ((T4B1390Lst*)field_100)->M_4BCE70(field_10c);
+    T4B1390Scb* scb = new T4B1390Scb;
+    field_104 = scb;
+    if (scb == 0)
+        return 0;
+    if (!scb->Setup_4B88B0(field_20, this, 0, 0, field_128, field_124, g_662be0,
+                           g_662be0, g_662be0, g_662be0, field_12c, field_130,
+                           field_100, (short)a22, 0))
+        return 0;
+    ((T4B1390Lst*)field_100)->M_4BA530(field_104, 0);
+    ((T4B1390Scb*)field_104)->slot_05(0);
+    M_4B1E60(1);
+    return 1;
+}
+
+// 0x4B1A20 — slot 3 (resize): run the base 0x4A0630, then re-lay the list
+// part: mode 1 (+0x108) keeps the button column (+0x118) on the right and
+// re-runs 0x4B1E60(0)/(1); mode 2 puts the list below the text row and
+// re-runs 0x4B1E60(1)/(2).
+MATCH_FUNC(0x4B1A20)
+void C_vt622744::M_4B1A20(int a1, int a2, int a3, int a4)
+{
+    ((C_vt621F6C*)this)->M_4A0630(a1, a2, a3, a4);
+    if (field_108 == 1)
+    {
+        field_110 = field_14 - field_118 - 1;
+        field_114 = field_18;
+        M_4B1E60(0);
+        M_4B1E60(1);
+    }
+    else if (field_108 == 2)
+    {
+        field_120 = field_14;
+        field_124 = field_18 - field_114 - 1;
+        M_4B1E60(1);
+        M_4B1E60(2);
+    }
+}
 
 MATCH_FUNC(0x4B1AE0)
 void C_vt622744::M_4B1AE0(int v)
@@ -124,6 +339,456 @@ void C_vt622744::M_4B1B40(int v)
         ((C_pnl_lst*)field_f8)->M_4BBBD0(v, field_13c);
         slot_008(1);
     }
+}
+
+// 0x4B1B80 — set the colour scheme: store the mode (+0x14C) and the six
+// colour bytes (+0x150..+0x155), then for each child (+0xF8 text, +0x100 list,
+// +0x104 scroll bar, +0xFC button) map the mode to the child's own scheme id
+// in +0x14C and forward it with the six colours.
+class T4B1B80Pnl {
+public:
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual void slot_07();
+    virtual void slot_08();
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13();
+    virtual void slot_14();
+    virtual void slot_15();
+    virtual void slot_16();
+    virtual void slot_17();
+    virtual void slot_18();
+    virtual void slot_19();
+    virtual void slot_20();
+    virtual void slot_21();
+    virtual void slot_22();
+    virtual void slot_23();
+    virtual void slot_24();
+    virtual void slot_25();
+    virtual void slot_26();
+    virtual void slot_27();
+    virtual void slot_28();
+    virtual void slot_29();
+    virtual void slot_30();
+    virtual void slot_31();
+    virtual void slot_32();
+    virtual void slot_33();
+    virtual void slot_34();
+    virtual void slot_35();
+    virtual void slot_36();
+    virtual void slot_37();
+    virtual void slot_38();
+    virtual void slot_39();
+    virtual void slot_40();
+    virtual void slot_41();
+    virtual void slot_42();
+    virtual void slot_43();
+    virtual void slot_44();
+    virtual void slot_45();
+    virtual void slot_46();
+    virtual void slot_47();
+    virtual void slot_48();
+    virtual void slot_49();
+    virtual void slot_50();
+    virtual void slot_51();
+    virtual void slot_52();
+    virtual void slot_53();
+    virtual void slot_54();
+    virtual void slot_55();
+    virtual void slot_56();
+    virtual void slot_57();
+    virtual void slot_58();
+    virtual void slot_59();
+    virtual void slot_60();
+    virtual void slot_61();
+    virtual void slot_62();
+    virtual void slot_63();
+    virtual void slot_64();
+    virtual void slot_65();
+    virtual void slot_66();
+    virtual void SetColors_67(int mode, unsigned char c0, unsigned char c1,
+                              unsigned char c2, unsigned char c3, unsigned char c4,
+                              unsigned char c5);   // +0x10C
+};
+class T4B1B80Scb {
+public:
+    void SetColors_4B8C70(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
+                          unsigned char c3, unsigned char c4, unsigned char c5);
+};
+class T4B1B80Btn {
+public:
+    void SetColors_4AF930(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
+                          unsigned char c3, unsigned char c4, unsigned char c5);
+};
+MATCH_FUNC(0x4B1B80)
+void C_vt622744::M_4B1B80(int mode, int a2, int a3, int a4,
+                          int a5, int a6, int a7)
+{
+    field_14c = mode;
+    field_150[0] = a2;
+    field_150[1] = a3;
+    field_150[2] = a4;
+    field_150[3] = a5;
+    field_150[4] = a6;
+    field_150[5] = a7;
+    if (field_f8 != 0)
+    {
+        switch (mode)
+        {
+        case 1: field_14c = 1; break;
+        case 2: field_14c = 5; break;
+        case 3: field_14c = 6; break;
+        case 4: field_14c = 7; break;
+        default: field_14c = 0; break;
+        }
+        ((T4B1B80Pnl*)field_f8)->SetColors_67(field_14c, a2, a3, a4, a5, a6, a7);
+    }
+    if (field_100 != 0)
+    {
+        switch (mode)
+        {
+        case 1: field_14c = 1; break;
+        case 2: field_14c = 2; break;
+        case 3: field_14c = 3; break;
+        case 4: field_14c = 4; break;
+        default: field_14c = 0; break;
+        }
+        ((T4B1B80Pnl*)field_100)->SetColors_67(field_14c, a2, a3, a4, a5, a6, a7);
+    }
+    if (field_104 != 0)
+    {
+        switch (mode)
+        {
+        case 1: field_14c = 1; break;
+        case 2: field_14c = 2; break;
+        case 3: field_14c = 3; break;
+        case 4: field_14c = 4; break;
+        default: field_14c = 0; break;
+        }
+        ((T4B1B80Scb*)field_104)->SetColors_4B8C70(field_14c, a2, a3, a4, a5, a6, a7);
+    }
+    if (field_fc != 0)
+    {
+        switch (mode)
+        {
+        case 1: field_14c = 1; break;
+        case 2: field_14c = 2; break;
+        case 3: field_14c = 3; break;
+        case 4: field_14c = 4; break;
+        default: field_14c = 0; break;
+        }
+        ((T4B1B80Btn*)field_fc)->SetColors_4AF930(field_14c, a2, a3, a4, a5, a6, a7);
+    }
+}
+
+// 0x4B1E60 helpers: the child/parent panel view (slot +0x14 show, +0x18 tab
+// links, +0x1C set rect, +0x20 redraw, +0xC4 notify; the 0x47DA00/0x49F620/
+// 0x5C07A0/0x5C05A0 x/y/w/h getters; the pnl_lst row-count getters
+// 0x4BCE40/0x4BCE50 and its +0x198 border / +0x19C row gap).
+class T4B1E60Pnl {
+public:
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05(int a1);
+    virtual void slot_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                         int a8, int a9, void* a10, void* a11, void* a12, void* a13);
+    virtual void slot_07(int x, int y, int w, int h);
+    virtual void slot_08(int a1);
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13();
+    virtual void slot_14();
+    virtual void slot_15();
+    virtual void slot_16();
+    virtual void slot_17();
+    virtual void slot_18();
+    virtual void slot_19();
+    virtual void slot_20();
+    virtual void slot_21();
+    virtual void slot_22();
+    virtual void slot_23();
+    virtual void slot_24();
+    virtual void slot_25();
+    virtual void slot_26();
+    virtual void slot_27();
+    virtual void slot_28();
+    virtual void slot_29();
+    virtual void slot_30();
+    virtual void slot_31();
+    virtual void slot_32();
+    virtual void slot_33();
+    virtual void slot_34();
+    virtual void slot_35();
+    virtual void slot_36();
+    virtual void slot_37();
+    virtual void slot_38();
+    virtual void slot_39();
+    virtual void slot_40();
+    virtual void slot_41();
+    virtual void slot_42();
+    virtual void slot_43();
+    virtual void slot_44();
+    virtual void slot_45();
+    virtual void slot_46();
+    virtual void slot_47();
+    virtual void slot_48();
+    virtual void slot_49(void* from, int a2, int a3, int a4);
+    int GetX_47DA00();
+    int GetY_49F620();
+    int GetW_5C07A0();
+    int GetH_5C05A0();
+    int M_4BCE40();
+    int M_4BCE50();
+    void SetCurrChild_4A1DD0(void* child);
+    void M_4A1E50(int a1, int a2);
+    char pad_04[0x40 - 4];
+    T4B1E60Pnl* field_40;         // +0x40
+    char pad_44[0x6c - 0x44];
+    int field_6c;                 // +0x6C
+    char pad_70[0x198 - 0x70];
+    int field_198;                // +0x198
+    int field_19c;                // +0x19C
+};
+struct T4B1E60Area {
+    char pad_00[0x18];
+    int field_18;
+    int field_1c;
+};
+
+// 0x4B1E60 — set the drop-down state (+0x108): 1 = closed (text + button
+// only), 2 = open (list and scroll bar shown below, or above when the list
+// would leave the screen). Re-links the tab order of the children, resizes
+// the panel and updates the focus/notification state.
+// WIP (2192 vs 2190 bytes, 14 diff lines, everything else identical): (1) the
+// closed-state width f110+f118+1 loads +0x118 before +0x110 (original: +0x110
+// into eax first); operand order, temporaries, unsigned, cw++ and statement
+// order around field_f5 = 1 don't move it; (2) in the "fits below" branch
+// (room >= over) VC6 puts h in ebp and the 0x4BCE50 result in edi, the
+// original the other way round (tried a separate h, reusing vis/over for
+// the compare, hoisted declarations; `CE50() < CE40()` swaps the registers
+// but flips the compare to cmp ebp,eax/jge).
+WIP_FUNC(0x4B1E60)
+void C_vt622744::M_4B1E60(int v)
+{
+    if (v == field_108)
+        return;
+    T4B1E60Pnl* parent = (T4B1E60Pnl*)field_40;
+    int px;
+    int py;
+    int pw;
+    int ph;
+    if (parent != 0)
+    {
+        px = parent->GetX_47DA00();
+        py = ((T4B1E60Pnl*)field_40)->GetY_49F620();
+        pw = ((T4B1E60Pnl*)field_40)->GetW_5C07A0();
+        ph = ((T4B1E60Pnl*)field_40)->GetH_5C05A0();
+    }
+    else
+    {
+        px = 0;
+        py = 0;
+        pw = ((T4B1E60Area*)field_20)->field_18;
+        ph = ((T4B1E60Area*)field_20)->field_1c;
+    }
+    int old = field_108;
+    field_108 = 0;
+    if (v == 1)
+    {
+        if (old == 2 && field_40 != 0 && ((T4B1E60Pnl*)field_40)->field_40 != 0)
+        {
+            if (field_24[0] < px || field_24[1] < py || field_24[2] > pw + px - 1 ||
+                field_24[3] > ph + py - 1)
+                ((T4B1E60Pnl*)field_40)->field_40->slot_08(2);
+        }
+        ((T4B1E60Pnl*)field_100)->slot_05(0);
+        ((T4B1E60Pnl*)field_104)->slot_05(0);
+        if (field_140 == 1)
+        {
+            ((T4B1E60Pnl*)field_fc)->slot_06(7, 0, 0, 1, 0, field_118, field_118,
+                                             field_11c, field_11c, 0, 0, 0, 0);
+            ((T4B1E60Pnl*)field_f8)->slot_06(7, 1, 0, 0, 0, field_110, field_110,
+                                             field_114, field_114, field_fc, 0, 0, 0);
+        }
+        else
+        {
+            ((T4B1E60Pnl*)field_f8)->slot_06(7, 0, 0, 1, 0, field_110, field_110,
+                                             field_114, field_114, 0, 0, 0, 0);
+            ((T4B1E60Pnl*)field_fc)->slot_06(7, 1, 0, 0, 0, field_118, field_118,
+                                             field_11c, field_11c, field_f8, 0, 0, 0);
+        }
+        field_f5 = 1;
+        int cw = field_110 + 1 + field_118;
+        int ch = field_114;
+        if (field_134 != 0)
+        {
+            ((T4B1E60Pnl*)this)->slot_07(field_0c - px, field_10 + field_18 - ch - py,
+                                         cw, ch);
+            field_134 = 0;
+        }
+        else
+        {
+            ((T4B1E60Pnl*)this)->slot_07(field_0c - px, field_10 - py, cw, ch);
+        }
+        if (field_40 != 0)
+            ((T4B1E60Pnl*)field_40)->slot_08(1);
+        else
+            ((T4B1E60Pnl*)this)->slot_08(1);
+        ((T4B1E60Pnl*)this)->SetCurrChild_4A1DD0(field_f8);
+        if (old == 2)
+        {
+            if (g_66EA48.M_49F910() == 0)
+                g_66EA48.M_49F850(0);
+            if (field_40 != 0)
+                ((T4B1E60Pnl*)field_40)->slot_49(this, 2, 0, 0);
+            ((T4B1E60Pnl*)this)->M_4A1E50(2, 0);
+        }
+    }
+    else if (v == 2)
+    {
+        ((T4B1E60Pnl*)field_100)->slot_05(1);
+        int gap = ((T4B1E60Pnl*)field_100)->field_19c;
+        if (gap == 0)
+        {
+            int brd = ((T4B1E60Pnl*)field_100)->field_198;
+            field_124 = ((T4B1E60Pnl*)field_100)->M_4BCE40() * (field_138 + 2) + brd * 2;
+        }
+        else
+        {
+            int brd = ((T4B1E60Pnl*)field_100)->field_198;
+            field_124 = ((T4B1E60Pnl*)field_100)->M_4BCE40() * (field_138 + gap * 2 + 1) + brd * 2;
+        }
+        ((T4B1E60Pnl*)field_100)->slot_07(0, 0, field_120, field_124);
+        int vis = ((T4B1E60Pnl*)field_100)->M_4BCE50();
+        if (((T4B1E60Pnl*)field_100)->M_4BCE40() > vis)
+            ((T4B1E60Pnl*)field_104)->slot_05(1);
+        else
+            ((T4B1E60Pnl*)field_104)->slot_05(0);
+        if (field_140 == 1)
+        {
+            ((T4B1E60Pnl*)field_fc)->slot_06(7, 0, 0, 1, 0, field_118, field_118,
+                                             field_11c, field_11c, 0, 0, 0, 0);
+            ((T4B1E60Pnl*)field_f8)->slot_06(7, 1, 0, 0, 0, field_110, field_110,
+                                             field_114, field_114, field_fc, 0, 0, 0);
+        }
+        else
+        {
+            ((T4B1E60Pnl*)field_f8)->slot_06(7, 0, 0, 1, 0, field_110, field_110,
+                                             field_114, field_114, 0, 0, 0, 0);
+            ((T4B1E60Pnl*)field_fc)->slot_06(7, 1, 0, 0, 0, field_118, field_118,
+                                             field_11c, field_11c, field_f8, 0, 0, 0);
+        }
+        ((T4B1E60Pnl*)field_104)->slot_06(10, 1, 1, 0, 0, field_128, field_128, 0, 0,
+                                          0, field_f8, 0, 0);
+        ((T4B1E60Pnl*)field_100)->slot_06(8, 0, 1, 1, 0, 0, 0, 0, 0, 0, field_f8,
+                                          field_104, 0);
+        int h = field_124 + field_114 + 1;
+        field_f5 = 0;
+        int w = field_120;
+        ((T4B1E60Pnl*)this)->slot_07(field_0c - px, field_10 - py, w, h);
+        if (((T4B1E60Pnl*)field_100)->GetH_5C05A0() + ((T4B1E60Pnl*)field_100)->GetY_49F620() >
+            ((T4B1E60Area*)field_20)->field_1c - 4)
+        {
+            int over = ((T4B1E60Pnl*)field_100)->GetH_5C05A0() +
+                       ((T4B1E60Pnl*)field_100)->GetY_49F620() -
+                       ((T4B1E60Area*)field_20)->field_1c + 4;
+            int room = ((T4B1E60Pnl*)field_100)->GetH_5C05A0() - field_10 + 4;
+            if (room < over)
+            {
+                if (room > 0)
+                {
+                    field_124 -= room;
+                    ((T4B1E60Pnl*)field_100)->slot_07(0, 0, field_120, field_124);
+                    int gap = ((T4B1E60Pnl*)field_100)->field_19c;
+                    if (gap == 0)
+                    {
+                        int brd = ((T4B1E60Pnl*)field_100)->field_198;
+                        field_124 = ((T4B1E60Pnl*)field_100)->M_4BCE50() * (field_138 + 2) + brd * 2;
+                    }
+                    else
+                    {
+                        int brd = ((T4B1E60Pnl*)field_100)->field_198;
+                        field_124 = ((T4B1E60Pnl*)field_100)->M_4BCE50() * (field_138 + gap * 2 + 1) + brd * 2;
+                    }
+                    h = field_124 + field_114 + 1;
+                    if (((T4B1E60Pnl*)field_104)->field_6c == 0)
+                    {
+                        ((T4B1E60Pnl*)field_100)->slot_07(0, 0, field_120, field_124);
+                        int vis2 = ((T4B1E60Pnl*)field_100)->M_4BCE50();
+                        if (((T4B1E60Pnl*)field_100)->M_4BCE40() > vis2)
+                            ((T4B1E60Pnl*)field_104)->slot_05(1);
+                    }
+                }
+                if (field_140 == 1)
+                {
+                    ((T4B1E60Pnl*)field_fc)->slot_06(8, 0, 0, 1, 0, field_118, field_118,
+                                                     field_11c, field_11c, 0, 0, 0, 0);
+                    ((T4B1E60Pnl*)field_f8)->slot_06(8, 1, 0, 0, 0, field_110, field_110,
+                                                     field_114, field_114, field_fc, 0, 0, 0);
+                }
+                else
+                {
+                    ((T4B1E60Pnl*)field_f8)->slot_06(8, 0, 0, 1, 0, field_110, field_110,
+                                                     field_114, field_114, 0, 0, 0, 0);
+                    ((T4B1E60Pnl*)field_fc)->slot_06(8, 1, 0, 0, 0, field_118, field_118,
+                                                     field_11c, field_11c, field_f8, 0, 0, 0);
+                }
+                ((T4B1E60Pnl*)field_104)->slot_06(9, 1, 1, 0, 0, field_128, field_128, 0, 0,
+                                                  0, 0, 0, field_f8);
+                ((T4B1E60Pnl*)field_100)->slot_06(7, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+                                                  field_104, field_f8);
+                ((T4B1E60Pnl*)this)->slot_07(field_0c - px, field_10 + field_114 - h - py, w, h);
+                field_134 = 1;
+            }
+            else
+            {
+                field_124 -= over;
+                ((T4B1E60Pnl*)field_100)->slot_07(0, 0, field_120, field_124);
+                int gap = ((T4B1E60Pnl*)field_100)->field_19c;
+                if (gap == 0)
+                {
+                    int brd = ((T4B1E60Pnl*)field_100)->field_198;
+                    field_124 = ((T4B1E60Pnl*)field_100)->M_4BCE50() * (field_138 + 2) + brd * 2;
+                }
+                else
+                {
+                    int brd = ((T4B1E60Pnl*)field_100)->field_198;
+                    field_124 = ((T4B1E60Pnl*)field_100)->M_4BCE50() * (field_138 + gap * 2 + 1) + brd * 2;
+                }
+                int h2 = field_124 + field_114 + 1;
+                if (((T4B1E60Pnl*)field_104)->field_6c == 0)
+                {
+                    ((T4B1E60Pnl*)field_100)->slot_07(0, 0, field_120, field_124);
+                    over = ((T4B1E60Pnl*)field_100)->M_4BCE50();
+                    if (((T4B1E60Pnl*)field_100)->M_4BCE40() > over)
+                        ((T4B1E60Pnl*)field_104)->slot_05(1);
+                    ((T4B1E60Pnl*)field_100)->slot_06(8, 0, 1, 1, 0, 0, 0, 0, 0, 0, field_f8,
+                                                      field_104, 0);
+                }
+                ((T4B1E60Pnl*)this)->slot_07(field_0c - px, field_10 - py, w, h2);
+            }
+        }
+        ((T4B1E60Pnl*)this)->slot_08(1);
+        ((T4B1E60Pnl*)this)->M_4A1E50(1, 0);
+        ((T4B1E60Pnl*)this)->SetCurrChild_4A1DD0(field_100);
+        g_66EA48.M_49F850((int)this);
+        if (field_40 != 0)
+            ((T4B1E60Pnl*)field_40)->slot_49(this, 1, 0, 0);
+    }
+    field_108 = v;
 }
 
 MATCH_FUNC(0x4B2910)
@@ -359,6 +1024,20 @@ void C_pnl_lst::M_4B5690()
         field_100 = lim - 1;
     M_4BBF20(1, old100, 1);
     slot_08(1);
+}
+
+// 0x4BA310 — sixteen-argument sibling of 0x4BA390: fill a four-int temporary
+// with a7 and forward to 0x4BA190.
+MATCH_FUNC(0x4BA310)
+void C_pnl_lst::M_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                         int a8, int a9, int a10, int a11, int a12, int a13,
+                         int a14, int a15, int a16)
+{
+    int tmp[4];
+    for (int i = 0; i < 4; i++)
+        tmp[i] = a7;
+    M_4BA190(a1, a2, a3, a4, a5, a6, tmp, a8, a9, a10, a11, a12, a13,
+             a14, a15, a16);
 }
 
 // 0x4BA390 — fill a four-int temporary with the seventh argument (a loop:

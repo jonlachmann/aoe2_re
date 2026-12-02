@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 302 matched, 513 left to match (34 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 304 matched, 511 left to match (33 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (513)
+## Left to match (511)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -12,7 +12,6 @@
 | 21 | `sub_4E6480` | 660718 |  | 5_start_game_to_match |  |
 | 26 | `sub_5AAD10` | 660718 | WIP | 5_start_game_to_match | C_tpnl_obj_5AAD10::HandleIdle_5AAD10 |
 | 28 | `sub_5DF020` | 660718 |  | 5_start_game_to_match |  |
-| 29 | `sub_5DF040` | 660718 | WIP | 5_start_game_to_match | E5DF_View::EdgeScroll_5DF040 |
 | 30 | `sub_41F660` | 1321436 |  | 5_start_game_to_match |  |
 | 33 | `sub_5C7E60` | 660718 | WIP | 5_start_game_to_match | C_vt62C7CC_7E60::KeyScroll_5C7E60 |
 | 34 | `sub_5C84A0` | 5285744 |  | 5_start_game_to_match |  |
@@ -374,7 +373,7 @@
 | 660 | `sub_444370` | 18 |  | 5_start_game_to_match | diam_map::draw |
 | 661 | `sub_444740` | 18 |  | 5_start_game_to_match | diam_map::draw_explored_tiles |
 | 662 | `sub_444690` | 18 |  | 5_start_game_to_match |  |
-| 663 | `sub_460880` | 18 |  | 4_click_random_map |  |
+| 663 | `sub_460880` | 18 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
 | 664 | `sub_444C90` | 18 |  | 5_start_game_to_match | diam_map::draw_selected_area |
 | 665 | `sub_5D4190` | 18 |  | 5_start_game_to_match |  |
 | 667 | `sub_5C4880` | 6210 | WIP | 5_start_game_to_match | C_diam_map::DrawObj_5C4880 |
@@ -408,7 +407,6 @@
 | 736 | `sub_55A060` | 12 |  | 5_start_game_to_match |  |
 | 737 | `sub_54FCF0` | 12 |  | 5_start_game_to_match |  |
 | 738 | `sub_40E530` | 12 |  | 5_start_game_to_match |  |
-| 743 | `sub_410710` | 9858 | WIP | 5_start_game_to_match | C_cluster_40F0C0_Op::Call_410710 |
 | 744 | `sub_556840` | 120 |  | 5_start_game_to_match |  |
 | 746 | `sub_560E10` | 1188 | WIP | 5_start_game_to_match | C_cluster_55FA40::Map_560E10 |
 | 747 | `sub_553610` | 276 |  | 5_start_game_to_match |  |
@@ -520,71 +518,72 @@
 | 878 | `sub_4845F0` | 3 |  | 5_start_game_to_match |  |
 | 879 | `sub_48BD90` | 1 |  | 5_start_game_to_match |  |
 
-## Matched (302)
+## Matched (304)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
 | 0 | `sub_5BB2D0` | 660718 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BB2D0 |
 | 1 | `sub_420450` | 660718 | MATCH | 1_boot_to_menu | C_vt61DF78::M_420450 |
 | 2 | `sub_5C6880` | 666845 | MATCH | 1_boot_to_menu | C_pnl_btn::M_5C6880 |
-| 3 | `sub_41C800` | 1387531 | MATCH | 1_boot_to_menu | S41C800Table::Add_41C800 |
+| 3 | `sub_41C800` | 1387531 | MATCH | 1_boot_to_menu | C_vt61DF78::Add_41C800 |
 | 4 | `sub_5214E0` | 660718 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_5214E0 |
 | 5 | `sub_521580` | 660718 | MATCH | 1_boot_to_menu | C_cluster_520CE0::Hook_521580 |
 | 6 | `sub_521500` | 660718 | MATCH | 1_boot_to_menu | C_cluster_520CE0::Hook_521500 |
 | 7 | `sub_522C30` | 660718 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_522C30 |
-| 8 | `sub_49F620` | 684986 | MATCH | 1_boot_to_menu | S49F620::Get_49F620 |
+| 8 | `sub_49F620` | 684986 | MATCH | 1_boot_to_menu | C_cluster_49F630::Get_49F620 |
 | 10 | `sub_4E1E10` | 660718 | MATCH | 5_start_game_to_match | C_scr_game::TerrainMusic_4E1E10 |
 | 11 | `sub_4E1FD0` | 660718 | MATCH | 5_start_game_to_match | C_scr_game::UpdateTip_4E1FD0 |
 | 12 | `sub_40B630` | 672732 | MATCH | 5_start_game_to_match | S40B630::Get_40B630 |
 | 13 | `sub_47DA00` | 1327515 | MATCH | 1_boot_to_menu | C_cluster_47DA00::Get_47DA00 |
 | 15 | `sub_4E2370` | 660718 | MATCH | 5_start_game_to_match | C_scr_game::GetHelpInfo_4E2370 |
 | 16 | `sub_445560` | 660718 | MATCH | 5_start_game_to_match | C_diam_map_rge::Pick_445560 |
-| 18 | `sub_4A1D10` | 660718 | MATCH | 3_click_single_player | C_TRIBE_Screen_Options::Contains_4A1D10 |
-| 19 | `sub_4A07A0` | 1321436 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A07A0 |
+| 18 | `sub_4A1D10` | 660718 | MATCH | 3_click_single_player | C_vt621F6C::Contains_4A1D10 |
+| 19 | `sub_4A07A0` | 1321436 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A07A0 |
 | 20 | `sub_4BBCE0` | 660718 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BBCE0 |
-| 22 | `sub_4A1160` | 23785848 | MATCH | 1_boot_to_menu | C_pnl_pic::M_4A1160 |
+| 22 | `sub_4A1160` | 23785848 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A1160 |
 | 23 | `sub_4B8CC0` | 660718 | MATCH | 1_boot_to_menu | C_pnl_scbr::M_4B8CC0 |
 | 24 | `sub_4B5AB0` | 660718 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4B5AB0 |
 | 25 | `sub_5A6680` | 24446566 | MATCH | 1_boot_to_menu | C_tpnl_btn::M_5A6680 |
 | 27 | `sub_5A6F90` | 660718 | MATCH | 5_start_game_to_match | C_tpnl_inv::HandleIdle_5A6F90 |
-| 31 | `sub_4217C0` | 1988161 | MATCH | 1_boot_to_menu | C_vt62C1E0::Get9AA_4217C0 |
+| 29 | `sub_5DF040` | 660718 | MATCH | 5_start_game_to_match | E5DF_View::EdgeScroll_5DF040 |
+| 31 | `sub_4217C0` | 1988161 | MATCH | 1_boot_to_menu | C_vt61DF78::Get9AA_4217C0 |
 | 32 | `sub_48F970` | 681610 | MATCH | 3_click_single_player | C_vt61CE24::Get_48F970 |
 | 35 | `sub_472E50` | 5285744 | MATCH | 5_start_game_to_match | C_cluster_472E50::Get_472E50 |
 | 36 | `sub_4B7650` | 21803694 | MATCH | 5_start_game_to_match | C_cluster_4B7720::M_4B7650 |
 | 37 | `sub_5ACC70` | 7267898 | MATCH | 5_start_game_to_match | C_tpnl_tim::HandleIdle_5ACC70 |
 | 39 | `sub_42D210` | 660718 | MATCH | 1_boot_to_menu | S42D210::Check_42D210 |
 | 41 | `sub_5E5CF0` | 6007 | MATCH | 5_start_game_to_match | C_vt62D238::Update_5E5CF0 |
-| 49 | `sub_41C840` | 6007 | MATCH | 5_start_game_to_match | S41C840::Inc_41C840 |
-| 50 | `sub_41F840` | 18021 | MATCH | 3_click_single_player | S41F840Lookup::Entry_41F840 |
+| 49 | `sub_41C840` | 6007 | MATCH | 5_start_game_to_match | C_vt61DF78::Inc_41C840 |
+| 50 | `sub_41F840` | 18021 | MATCH | 3_click_single_player | C_vt61DF78::M_41F840 |
 | 51 | `sub_4E85F0` | 6007 | MATCH | 5_start_game_to_match | C_scr_game::M_4E85F0 |
 | 52 | `sub_5D3FE0` | 6007 | MATCH | 5_start_game_to_match | C_view::slot08_5D3FE0 |
-| 53 | `sub_4A08C0` | 288498 | MATCH | 1_boot_to_menu | C_pnl_edit::Hook_4A08C0 |
-| 54 | `sub_41F8A0` | 6007 | MATCH | 5_start_game_to_match | S41F8A0::M_41F8A0 |
+| 53 | `sub_4A08C0` | 288498 | MATCH | 1_boot_to_menu | C_vt621F6C::Hook_4A08C0 |
+| 54 | `sub_41F8A0` | 6007 | MATCH | 5_start_game_to_match | C_vt61DF78::M_41F8A0 |
 | 55 | `sub_41D670` | 6127 | MATCH | 1_boot_to_menu | sub_41D670 |
 | 56 | `sub_5BB240` | 6127 | MATCH | 1_boot_to_menu | sub_5BB240 |
 | 57 | `sub_41FAC0` | 6127 | MATCH | 1_boot_to_menu |  |
 | 58 | `sub_4998B0` | 6127 | MATCH | 1_boot_to_menu | C_cluster_498F00::M_4998B0 |
 | 59 | `sub_4DC1E0` | 6127 | MATCH | 5_start_game_to_match | C_scr_game::HandleInput_4DC1E0 |
-| 60 | `sub_4A0CD0` | 588192 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A0CD0 |
+| 60 | `sub_4A0CD0` | 588192 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A0CD0 |
 | 61 | `sub_4B0AE0` | 226699 | MATCH | 1_boot_to_menu | C_pnl_btn::M_4B0AE0 |
 | 62 | `sub_4208F0` | 6007 | MATCH | 1_boot_to_menu | C_vt61DF78::M_4208F0 |
-| 63 | `sub_41F470` | 6007 | MATCH | 1_boot_to_menu | C_cluster_41F470::M_41F470 |
+| 63 | `sub_41F470` | 6007 | MATCH | 1_boot_to_menu | C_vt61DF78::M_41F470 |
 | 64 | `sub_45E930` | 6007 | MATCH | 1_boot_to_menu | C_cluster_45DF20::Restore_45E930 |
 | 65 | `sub_45FC30` | 402469 | MATCH | 1_boot_to_menu | TDrawArea::Restore_45FC30 |
-| 66 | `sub_5204C0` | 6007 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_5204C0 |
+| 66 | `sub_5204C0` | 6007 | MATCH | 1_boot_to_menu | C_cluster_5200F0_View5204C0::M_5204C0 |
 | 67 | `sub_520500` | 6007 | MATCH | 1_boot_to_menu | S52SetImmBulk::Set_520500 |
 | 68 | `sub_48B300` | 6007 | MATCH | 5_start_game_to_match | C_mouseptr::Erase_48B300 |
 | 69 | `sub_4DB5A0` | 6007 | MATCH | 5_start_game_to_match | C_scr_game::Draw_4DB5A0 |
 | 70 | `sub_4A1440` | 570665 | MATCH | 1_boot_to_menu | C_TribePopUpHelp::M_4A1440 |
 | 71 | `sub_4DA4B0` | 6079 | MATCH | 5_start_game_to_match | C_scr_game::Overlap_4DA4B0 |
 | 73 | `sub_5E0FC0` | 6007 | MATCH | 5_start_game_to_match | E5E0_View::Draw_5E0FC0 |
-| 74 | `sub_41C8C0` | 12014 | MATCH | 5_start_game_to_match | S41C860::M_41C8C0 |
-| 76 | `sub_523060` | 36186 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_523060 |
-| 77 | `sub_522E90` | 36186 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_522E90 |
+| 74 | `sub_41C8C0` | 12014 | MATCH | 5_start_game_to_match | C_vt61DF78::M_41C8C0 |
+| 76 | `sub_523060` | 36186 | MATCH | 1_boot_to_menu | C_cluster_522EB0::Begin_523060 |
+| 77 | `sub_522E90` | 36186 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522E90 |
 | 79 | `sub_4A0C10` | 6079 | MATCH | 1_boot_to_menu | S4A0C10::M_4A0C10 |
 | 80 | `sub_460660` | 12158 | MATCH | 1_boot_to_menu | TDrawArea::SetClipRect_460660 |
-| 82 | `sub_522FF0` | 24172 | MATCH | 1_boot_to_menu | TClipSpan::SetRect_522FF0 |
-| 83 | `sub_5230F0` | 6234352 | MATCH | 1_boot_to_menu | C_cluster_522E90::M_5230F0 |
+| 82 | `sub_522FF0` | 24172 | MATCH | 1_boot_to_menu | C_cluster_522EB0::SetRect_522FF0 |
+| 83 | `sub_5230F0` | 6234352 | MATCH | 1_boot_to_menu | C_cluster_522EB0::ClipSpan_5230F0 |
 | 84 | `sub_522D90` | 6234352 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522D90 |
 | 85 | `sub_48B5B0` | 79411 | MATCH | 5_start_game_to_match | C_mouseptr::DrawPrimary_48B5B0 |
 | 86 | `sub_5D5050` | 6007 | MATCH | 5_start_game_to_match | V5D_View::Run_5D5050 |
@@ -595,7 +594,7 @@
 | 93 | `sub_5276E0` | 96112 | MATCH | 5_start_game_to_match | C_vt627094::Draw_5276E0 |
 | 95 | `sub_525B00` | 222259 | MATCH | 5_start_game_to_match | C_cluster_525610::Draw_525B00 |
 | 96 | `sub_525A40` | 222259 | MATCH | 5_start_game_to_match | C_cluster_525610::Frame_525A40 |
-| 98 | `sub_51EFF0` | 222313 | MATCH | 1_boot_to_menu | T4B83D0Obj214::Draw_51EFF0 |
+| 98 | `sub_51EFF0` | 222313 | MATCH | 1_boot_to_menu | T51E7F0Entry::Draw_51EFF0 |
 | 99 | `sub_6198E0` | 168196 | MATCH | 5_start_game_to_match | M_6198E0 |
 | 100 | `sub_5DC6D0` | 168196 | MATCH | 5_start_game_to_match | TDrawList5DC::Add_5DC6D0 |
 | 102 | `sub_41B4D0` | 24028 | MATCH | 5_start_game_to_match | C_vt61DEB8::Draw_41B4D0 |
@@ -608,19 +607,19 @@
 | 115 | `sub_5E1A50` | 12014 | MATCH | 5_start_game_to_match | C_view::Pick_5E1A50 |
 | 121 | `sub_4AF0B0` | 6745 | MATCH | 5_start_game_to_match | S4AF0B0::M_4AF0B0 |
 | 123 | `sub_5DA370` | 2018352 | MATCH | 5_start_game_to_match | V5D_View::Hit_5DA370 |
-| 124 | `sub_51EC30` | 12014 | MATCH | 3_click_single_player | T4B83D0Obj214::Hit_51EC30 |
+| 124 | `sub_51EC30` | 12014 | MATCH | 3_click_single_player | T51E7F0Entry::Hit_51EC30 |
 | 125 | `sub_51ECE0` | 84098 | MATCH | 3_click_single_player | ShapeHit_51ECE0 |
 | 126 | `sub_5DA280` | 6007 | MATCH | 5_start_game_to_match | V5D_View::Frame_5DA280 |
 | 127 | `sub_481410` | 6007 | MATCH | 5_start_game_to_match | S481410Map::Project_481410 |
 | 128 | `sub_5DA140` | 6007 | MATCH | 5_start_game_to_match | C_view::Find_5DA140 |
 | 130 | `sub_48B420` | 6007 | MATCH | 1_boot_to_menu | S48B3C0::M_48B420 |
-| 131 | `sub_5239A0` | 6007 | MATCH | 5_start_game_to_match | C_cluster_522E90::M_5239A0 |
+| 131 | `sub_5239A0` | 6007 | MATCH | 5_start_game_to_match | C_cluster_522EB0::M_5239A0 |
 | 132 | `sub_5D8340` | 72084 | MATCH | 5_start_game_to_match | V5D_View::Draw_5D8340 |
 | 133 | `sub_460BF0` | 6007 | MATCH | 5_start_game_to_match | TDrawArea::CopySpans_460BF0 |
 | 134 | `sub_5D8280` | 6007 | MATCH | 5_start_game_to_match | V5D_View::Post_5D8280 |
 | 137 | `sub_45FE10` | 12104 | MATCH | 1_boot_to_menu | TDrawArea::Unlock_45FE10 |
-| 138 | `sub_4A0C60` | 6079 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4A0C60 |
-| 139 | `sub_41C850` | 6007 | MATCH | 5_start_game_to_match | S41C850::Inc_41C850 |
+| 138 | `sub_4A0C60` | 6079 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A0C60 |
+| 139 | `sub_41C850` | 6007 | MATCH | 5_start_game_to_match | C_vt61DF78::Inc_41C850 |
 | 140 | `sub_48B000` | 6007 | MATCH | 5_start_game_to_match | C_mouseptr::Draw_48B000 |
 | 141 | `sub_48ACF0` | 6007 | MATCH | 5_start_game_to_match | C_mouseptr::Track_48ACF0 |
 | 143 | `sub_45EF10` | 6007 | MATCH | 1_boot_to_menu | C_cluster_45DF20::Present_45EF10 |
@@ -713,7 +712,7 @@
 | 401 | `sub_5A0F60` | 1 | MATCH | 5_start_game_to_match | C_vt62B5A0::M_5A0F60 |
 | 404 | `sub_5EA510` | 1 | MATCH | 5_start_game_to_match | C_view::Add_5EA510 |
 | 409 | `sub_52AFE0` | 241 | MATCH | 5_start_game_to_match | C_vt627094::Explore_52AFE0 |
-| 417 | `sub_4089C0` | 1890 | MATCH | 5_start_game_to_match | S4089C0::M_4089C0 |
+| 417 | `sub_4089C0` | 1890 | MATCH | 5_start_game_to_match | C_vt61CE24::M_4089C0 |
 | 421 | `sub_585DC0` | 270 | MATCH | 5_start_game_to_match | C_vt62A0C0::M_585DC0 |
 | 429 | `sub_41B5F0` | 240 | MATCH | 5_start_game_to_match | C_vt61DE70::Get_41B5F0 |
 | 431 | `sub_42D490` | 240 | MATCH | 5_start_game_to_match | S42D490::M_42D490 |
@@ -730,7 +729,7 @@
 | 467 | `sub_5BF820` | 11882 | MATCH | 5_start_game_to_match | S5BF820::Get_5BF820 |
 | 471 | `sub_57C0D0` | 720 | MATCH | 5_start_game_to_match | S57BAC0::Try_57C0D0 |
 | 472 | `sub_412BD0` | 1497 | MATCH | 5_start_game_to_match | S412BD0::Get_412BD0 |
-| 475 | `sub_4219E0` | 270 | MATCH | 4_click_random_map | S421Accessors::Get9BE_4219E0 |
+| 475 | `sub_4219E0` | 270 | MATCH | 4_click_random_map | C_vt61DF78::Get9BE_4219E0 |
 | 483 | `sub_57FE10` | 480 | MATCH | 5_start_game_to_match | S57BAC0::Near_57FE10 |
 | 486 | `sub_410E10` | 480 | MATCH | 5_start_game_to_match | C_vt61D5A8::Count_410E10 |
 | 487 | `sub_4111E0` | 480 | MATCH | 5_start_game_to_match | C_vt61D5A8::Best_4111E0 |
@@ -747,9 +746,9 @@
 | 518 | `sub_4AD440` | 1800 | MATCH | 5_start_game_to_match | C_cluster_4ACB80::M_4AD440 |
 | 521 | `sub_5D17D0` | 360 | MATCH | 5_start_game_to_match | S5D17D0::Check_5D17D0 |
 | 522 | `sub_4CF6F0` | 120 | MATCH | 5_start_game_to_match | S4CF6F0::Get_4CF6F0 |
-| 523 | `sub_4266B0` | 120 | MATCH | 5_start_game_to_match | S4266B0::M_4266B0 |
-| 524 | `sub_43A070` | 120 | MATCH | 5_start_game_to_match | T43A410::SetInt_43A070 |
-| 525 | `sub_4217B0` | 120 | MATCH | 4_click_random_map | C_vt62C1E0::Get9A9_4217B0 |
+| 523 | `sub_4266B0` | 120 | MATCH | 5_start_game_to_match | C_global_66451C::M_4266B0 |
+| 524 | `sub_43A070` | 120 | MATCH | 5_start_game_to_match | Sc439CB0::SetInt_43A070 |
+| 525 | `sub_4217B0` | 120 | MATCH | 4_click_random_map | C_vt61DF78::Get9A9_4217B0 |
 | 527 | `sub_415750` | 120 | MATCH | 1_boot_to_menu | C_vt61D890::M_415750 |
 | 528 | `sub_4364F0` | 1692 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4364F0 |
 | 535 | `sub_4058C0` | 73 | MATCH | 5_start_game_to_match | C_vt61CAB4::Clear_4058C0 |
@@ -794,7 +793,7 @@
 | 672 | `sub_461490` | 144 | MATCH | 1_boot_to_menu | TDrawArea::FillRect_461490 |
 | 675 | `sub_461370` | 36 | MATCH | 1_boot_to_menu | TDrawArea::HLine_461370 |
 | 676 | `sub_460F20` | 288 | MATCH | 5_start_game_to_match | TDrawArea::SetPixel_460F20 |
-| 679 | `sub_51EB90` | 54 | MATCH | 1_boot_to_menu | S51EB90::M_51EB90 |
+| 679 | `sub_51EB90` | 54 | MATCH | 1_boot_to_menu | T51E7F0Entry::M_51EB90 |
 | 714 | `sub_4073F0` | 12 | MATCH | 5_start_game_to_match | Sc4073F0::Init_4073F0 |
 | 716 | `sub_412BF0` | 11 | MATCH | 5_start_game_to_match | S412BE0::M_412BF0 |
 | 731 | `sub_49F480` | 29 | MATCH | 5_start_game_to_match | S49F480::Insert_49F480 |
@@ -804,6 +803,7 @@
 | 740 | `sub_410700` | 1320 | MATCH | 5_start_game_to_match | S410700::Clear_410700 |
 | 741 | `sub_40E830` | 6948 | MATCH | 5_start_game_to_match | C_cluster_40F0C0::Fire_40E830 |
 | 742 | `sub_40E710` | 10602 | MATCH | 5_start_game_to_match | C_cluster_40F0C0::Eval_40E710 |
+| 743 | `sub_410710` | 9858 | MATCH | 5_start_game_to_match | C_cluster_40F0C0_Op::Call_410710 |
 | 745 | `sub_560BE0` | 504 | MATCH | 5_start_game_to_match | C_cluster_560BE0::Map_560BE0 |
 | 749 | `sub_562EE0` | 4560 | MATCH | 5_start_game_to_match | S562EE0::Get_562EE0 |
 | 753 | `sub_5795D0` | 108 | MATCH | 5_start_game_to_match | S57GetBulk::Get_5795D0 |
@@ -815,7 +815,7 @@
 | 785 | `sub_562F00` | 36 | MATCH | 5_start_game_to_match | S562F00::Set_562F00 |
 | 797 | `sub_5508F0` | 12 | MATCH | 5_start_game_to_match | S5508F0::Get_5508F0 |
 | 802 | `sub_5BAD50` | 54 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BAD50 |
-| 803 | `sub_5BB150` | 27 | MATCH | 4_click_random_map | S5BGetBulk::Get_5BB150 |
+| 803 | `sub_5BB150` | 27 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BB150 |
 | 806 | `sub_5EA410` | 41 | MATCH | 5_start_game_to_match | C_view::M_5EA410 |
 | 812 | `sub_416D20` | 13 | MATCH | 5_start_game_to_match | C_vt62A628::M_416D20 |
 | 817 | `sub_4937A0` | 12 | MATCH | 5_start_game_to_match | S4937A0::Get_4937A0 |

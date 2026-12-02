@@ -213,6 +213,63 @@ void C_vt62C1E0::Wrap_5B5C50()
             (char*)this + 0x430, (char*)this + 0x19b8);
 }
 
+// 0x5BAB10 — apply a game-settings block (the caller passes it as an int) to
+// the game object through its setters: the leading scalars and name string,
+// the nine per-player byte/int/byte/byte rows, then the trailing option bytes.
+struct T5BAB10Settings {
+    int f00;                      // +0x00
+    int f04;                      // +0x04
+    int f08;                      // +0x08
+    int f0c;                      // +0x0C
+    int f10;                      // +0x10
+    int f14;                      // +0x14
+    int f18;                      // +0x18
+    unsigned char b1c[9];         // +0x1C
+    char pad_25[3];
+    int i28[9];                   // +0x28
+    unsigned char b4c[9];         // +0x4C
+    unsigned char b55[9];         // +0x55
+    unsigned char b5e;            // +0x5E
+    unsigned char b5f;            // +0x5F
+    unsigned char b60;            // +0x60
+    unsigned char b61;            // +0x61
+    int f64;                      // +0x64
+    int f68;                      // +0x68
+    unsigned char b6c;            // +0x6C
+    unsigned char b6d;            // +0x6D
+    unsigned char b6e;            // +0x6E
+    unsigned char b6f;            // +0x6F
+    char name_70[1];              // +0x70
+};
+MATCH_FUNC(0x5BAB10)
+void C_vt62C1E0::M_5BAB10(int a1)
+{
+    T5BAB10Settings* s = (T5BAB10Settings*)a1;
+    M_5BAD80(s->f00);
+    M_5BAEC0(s->f04);
+    SetInt_5BAD60(s->f08);
+    M_5BAEE0(s->name_70);
+    SetInt_5BAF20(s->f0c);
+    SetInt_5BAF40(s->f10);
+    Set_5BAF70(s->f14, s->f18);
+    for (int i = 0; i < 9; i++) {
+        SetByte_5BAFA0(i, s->b1c[i]);
+        SetInt_5BAFD0(i, s->i28[i]);
+        Set_5BB000(i, s->b4c[i]);
+        SetByte2_5BB040(i, s->b55[i]);
+    }
+    SetByte_5BB170(s->b5e);
+    SetByte_5BB180(s->b5f);
+    SetByte_5BB190(s->b60);
+    SetByte_5BB1A0(s->b61);
+    SetInt_5BB1B0(s->f64);
+    SetInt_5BB1C0(s->f68);
+    SetByte_5BB1D0(s->b6c);
+    SetByte_5BB1E0(s->b6d);
+    SetByte_5BB1F0(s->b6e);
+    SetByte_5BB200(s->b6f);
+}
+
 MATCH_FUNC(0x5BAD50)
 int C_vt62C1E0::Get_5BAD50()
 {
@@ -263,7 +320,7 @@ void C_vt62C1E0::Set_5BAF70(int a, int b)
 }
 
 MATCH_FUNC(0x5BAFA0)
-void C_vt62C1E0::SetByte_5BAFA0(int index, unsigned char v)
+void C_vt62C1E0::SetByte_5BAFA0(int index, int v)
 {
     array_11EC[index] = v;
 }
@@ -287,31 +344,31 @@ int C_vt62C1E0::Set_5BB000(int a2, int a3)
 }
 
 MATCH_FUNC(0x5BB040)
-void C_vt62C1E0::SetByte2_5BB040(int index, unsigned char v)
+void C_vt62C1E0::SetByte2_5BB040(int index, int v)
 {
     *((unsigned char*)this + 0x1225 + index) = v;
 }
 
 MATCH_FUNC(0x5BB170)
-void C_vt62C1E0::SetByte_5BB170(unsigned char v)
+void C_vt62C1E0::SetByte_5BB170(int v)
 {
     *(unsigned char*)((char*)this + 0x122e) = v;
 }
 
 MATCH_FUNC(0x5BB180)
-void C_vt62C1E0::SetByte_5BB180(unsigned char v)
+void C_vt62C1E0::SetByte_5BB180(int v)
 {
     *(unsigned char*)((char*)this + 0x122f) = v;
 }
 
 MATCH_FUNC(0x5BB190)
-void C_vt62C1E0::SetByte_5BB190(unsigned char v)
+void C_vt62C1E0::SetByte_5BB190(int v)
 {
     *(unsigned char*)((char*)this + 0x1230) = v;
 }
 
 MATCH_FUNC(0x5BB1A0)
-void C_vt62C1E0::SetByte_5BB1A0(unsigned char v)
+void C_vt62C1E0::SetByte_5BB1A0(int v)
 {
     *(unsigned char*)((char*)this + 0x1231) = v;
 }
@@ -329,7 +386,7 @@ void C_vt62C1E0::SetInt_5BB1C0(int v)
 }
 
 MATCH_FUNC(0x5BB1D0)
-void C_vt62C1E0::SetByte_5BB1D0(unsigned char v)
+void C_vt62C1E0::SetByte_5BB1D0(int v)
 {
     *(unsigned char*)((char*)this + 0x123c) = v;
 }

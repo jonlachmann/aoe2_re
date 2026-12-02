@@ -10,7 +10,7 @@ public:
     void method_001();  // sub_45A510 [lifted]
     void method_002();  // sub_4A0270 [matched] — Source/ui/C_vt621F6C.cpp
     void method_003();  // sub_4AF0E0 [matched] — Source/ui/C_pnl_btn.cpp
-    void method_004();  // sub_4B1230 [lifted]
+    void method_004();  // sub_4B1230 [matched] — Source/ui/C_pnl_lst.cpp
     void method_005();  // sub_4B2C00 [matched] — Source/ui/C_pnl_btn.cpp
     void method_006();  // sub_4B2D50 [matched] — Source/ui/C_pnl_edit.cpp
     void method_007();  // sub_4B4570 [lifted]
@@ -26,7 +26,7 @@ public:
     void method_017();  // sub_5A5C50 [matched] — Source/sim/C_tpnl_btn.cpp
     void method_018();  // sub_5A68A0 [lifted]
     void method_019();  // sub_5A7420 [lifted]
-    void method_020();  // sub_5AC0F0 [lifted]
+    void method_020();  // sub_5AC0F0 [matched] — Source/sim/C_tpnl_per.cpp
     void method_021();  // sub_5AC2E0 [lifted]
     void method_022();  // sub_5AD270 [lifted]
     void method_023();  // sub_5C3170 [lifted]

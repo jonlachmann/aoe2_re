@@ -27,6 +27,60 @@ Sd4BA0E0* Sd4BA0E0::D_4BA0E0(int flags)
     return this;
 }
 
+// 0x4BA100 — pnl_txt destructor: reinstall the 0x623318 vtable, tear down the
+// +0xF8 node chain (0x4BD5F0), delete the +0x15C background shape, release the
+// +0x194 GDI object (DeleteObject), then the panel-base destructor 0x4A03B0.
+// As in 0x4A2C00, the vtable store must be compiler-emitted ahead of the EH
+// state store, so under VC6 a local vptr-carrying base (dtor = 0x4A03B0) is used.
+extern int (__stdcall *g_61C098)(void* a1);
+class T4BD5F0Owner {
+public:
+    void M_4BD5F0();
+};
+#ifndef MATCHED_NATIVE
+class B4BA100 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4BA100();                    // 0x4A03B0
+};
+class C_pnl_txt_4BA100 : public B4BA100 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_pnl_txt_4BA100();
+    char pad_04[0x15c - 4];
+    T51E7F0Entry* field_15c;       // +0x15C
+    char pad_160[0x194 - 0x160];
+    void* field_194;               // +0x194
+};
+#else
+class C_pnl_txt_4BA100 {
+public:
+    ~C_pnl_txt_4BA100();
+    char pad_00[0x15c];
+    int field_15c;                 // +0x15C (guest pointer)
+    char pad_160[0x194 - 0x160];
+    int field_194;                 // +0x194 (guest handle)
+};
+#endif
+MATCH_FUNC(0x4BA100)
+C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
+{
+#ifdef MATCHED_NATIVE
+    *(int*)((char*)this + 0) = 0x623318;
+#endif
+    ((T4BD5F0Owner*)this)->M_4BD5F0();
+    if (field_15c != 0)
+    {
+        delete (T51E7F0Entry*)(long)field_15c;
+        field_15c = 0;
+    }
+    if (field_194 != 0)
+    {
+        g_61C098((void*)(long)field_194);
+        field_194 = 0;
+    }
+}
+
 // 0x4BC260 — slot 12 (pnl_txt::draw). Zero the +0x38 result; return when the
 // +0x20 surface, +0x70 or +0x6C gates are clear. Otherwise run slot 10 and the
 // +0x4BC360 background, take the surface DC (0x653874 marker), and when the DC

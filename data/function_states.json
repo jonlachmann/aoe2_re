@@ -19981,9 +19981,11 @@
   "names": [],
   "size": 646,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 7,
   "imports": []
  },
@@ -33289,9 +33291,11 @@
   "names": [],
   "size": 865,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/draw_area.cpp"
+  ],
   "ncalls_out": 6,
   "imports": []
  },
@@ -33448,9 +33452,11 @@
   "names": [],
   "size": 284,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/draw_area.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },

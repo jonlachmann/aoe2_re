@@ -57,6 +57,11 @@ public:
     int field_2c8;                // +0x2C8
 
     void slot03_4AF9D0(int a, int b, int c, int d); // slot 3 override
+    void M_4AF7D0(int a1, int a2, int a3);
+    void M_4AF490(short n);       // entry count
+    void M_4AF4B0(short index, int a2, int a3);
+    int M_4AF510(short index, char* text);
+    void M_4AF800(int index, int color, int a3);
     void draw_4AFAC0();           // slot 12 override (pnl_btn::draw)
     void Hook_4B0C30(int a1);     // 0x4B0C30 notify parent / post WM_COMMAND
     void M_4AF870();
@@ -74,6 +79,7 @@ public:
     void GetColors_4AFA60(short index, int* color, int* shadow);
     int GetText_4AFA20(short index, char** line1, char** line2);
     void M_4AF980(int disabled);
+    void M_5AED50(int v);         // 0x5AED50 (ret 4)
     void M_4B0EE0();
     int M_5C6880(int a, int b, int c, int d);
     int M_4B0AE0(int a1, int a2, int a3, int a4);

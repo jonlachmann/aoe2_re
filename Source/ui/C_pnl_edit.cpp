@@ -37,6 +37,79 @@ Sd4B2E10* Sd4B2E10::D_4B2E10(int flags)
         sub_5F90B0(this);
     return this;
 }
+// 0x4B2E30 — pnl_edit destructor: reinstall the 0x622934 vtable, hide the
+// edit window (+0xF8) unless +0x108 already did, free the +0x100 text buffer,
+// then release the +0x164 input context (0x5ED9F4/0x4B2F30, and 0x5ED9EE when
+// +0x168 says it was associated), destroy the window if it still exists and
+// let the panel-base destructor 0x4A03B0 finish. Same compiler-emitted vptr
+// trick as 0x4B7FF0 under VC6; natively the raw-store form is kept.
+extern int (__stdcall *g_61C30C)(void* a1);
+extern void (__stdcall *g_61C2EC)(void* a1);
+extern void __stdcall sub_5ED9F4(int a1, int a2, int a3, int a4);
+extern void __stdcall sub_5ED9EE(void* a1, int a2);
+extern void __cdecl sub_4B2F30(void* a1, int a2);
+#ifndef MATCHED_NATIVE
+class B4B2E30 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4B2E30();                    // 0x4A03B0
+};
+class C_pnl_edit_4B2E30 : public B4B2E30 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_pnl_edit_4B2E30();
+    char pad_04[0xf8 - 4];
+#else
+#include "ui/T4A03B0.hpp"
+class C_pnl_edit_4B2E30 {
+public:
+    ~C_pnl_edit_4B2E30();
+    char pad_00[0xf8];
+#endif
+    void* field_f8;               // +0xF8 edit HWND
+    char pad_fc[0x100 - 0xfc];
+    int field_100;                // +0x100 text buffer
+    char pad_104[0x108 - 0x104];
+    int field_108;                // +0x108
+    char pad_10c[0x164 - 0x10c];
+    int field_164;                // +0x164 input context
+    int field_168;                // +0x168
+};
+MATCH_FUNC(0x4B2E30)
+C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
+{
+#ifdef MATCHED_NATIVE
+    *(int*)this = 0x622934;
+#endif
+    if (field_f8 != 0 && field_108 == 0)
+    {
+        g_61C2FC(field_f8, 0);
+        field_108 = 1;
+    }
+    if (field_100 != 0)
+    {
+        sub_5F90B0((void*)field_100);
+        field_100 = 0;
+    }
+    if (field_f8 != 0)
+    {
+        if (field_164 != 0)
+        {
+            sub_5ED9F4(field_164, 0x15, 4, 0);
+            sub_4B2F30(field_f8, 0);
+            if (field_168 != 0)
+                sub_5ED9EE(field_f8, field_164);
+            field_164 = 0;
+        }
+        if (g_61C30C(field_f8))
+            g_61C2EC(field_f8);
+        field_f8 = 0;
+    }
+#ifdef MATCHED_NATIVE
+    ((T4A03B0*)this)->Other_4A03B0();
+#endif
+}
+
 MATCH_FUNC(0x4B3740)
 void S4B3740::M_4B3740(int a1, int a2)
 {

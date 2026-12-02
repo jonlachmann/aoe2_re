@@ -80,17 +80,17 @@ public:
     void SetInt_5BAF40(int v);
     void M_5BAEC0(int a1);
     void Set_5BAF70(int a, int b);
-    void SetByte_5BAFA0(int index, unsigned char v);
+    void SetByte_5BAFA0(int index, int v);
     void SetInt_5BAFD0(int index, int v);
     int Set_5BB000(int a2, int a3);
-    void SetByte2_5BB040(int index, unsigned char v);
-    void SetByte_5BB170(unsigned char v);
-    void SetByte_5BB180(unsigned char v);
-    void SetByte_5BB190(unsigned char v);
-    void SetByte_5BB1A0(unsigned char v);
+    void SetByte2_5BB040(int index, int v);
+    void SetByte_5BB170(int v);
+    void SetByte_5BB180(int v);
+    void SetByte_5BB190(int v);
+    void SetByte_5BB1A0(int v);
     void SetInt_5BB1B0(int v);
     void SetInt_5BB1C0(int v);
-    void SetByte_5BB1D0(unsigned char v);
+    void SetByte_5BB1D0(int v);
     void SetByte_5BB1E0(unsigned char v);
     void SetByte_5BB1F0(unsigned char v);
     void SetByte_5BB200(unsigned char v);
@@ -123,6 +123,8 @@ public:
     void M_5BC7C0();
     int GetId_5BAF90(int index);
     int Get_5BAFF0(int index);
+    int Get_5BAFC0(int index);    // array_11F8[index]
+    void M_5B7BC0(int a1);
     int Get_5BB030(int index);
     char* M_5BB060(int index);
     int M_5BC3A0(int civ);
@@ -136,6 +138,8 @@ public:
     int Get_5BAF30();
     int Get_5BAF50();
     int Get_5BAF60();
+    int Get_5BB0F0();             // byte +0x1230 (body on free_sim.cpp S5BB0F0)
+    int Get_5BB100();             // byte +0x1231 (body on free_sim.cpp S5BB100)
     int Get_5BB110();
     int Get_5BB120();
     unsigned char Get_5BB140();
