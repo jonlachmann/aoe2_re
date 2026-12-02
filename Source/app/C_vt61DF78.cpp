@@ -1,5 +1,6 @@
 #include "C_vt61DF78.hpp"
 #include "matched_mem.h"
+#include "ui/C_cluster_49F630.hpp"
 #ifdef MATCHED_NATIVE
 extern "C" int g_cvt_slot36_hits = 0;
 extern "C" int g_cvt_slot37_hits = 0;
@@ -106,7 +107,9 @@ class S4256A0 {
 public:
     void M_4256A0(int a1);
 };
-class C_vt61CE24 {
+// 0x408650 is an empty ret-4 stub (COMDAT-folded; also C_vt61CE24 slot +0xB4);
+// here it is a method of the screen object, not a C_vt61CE24 view.
+class S408650Nop {
 public:
     void M_408650(int unused);
 };
@@ -211,9 +214,9 @@ extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unr
 #include "ui/T49FB60.hpp"
 
 MATCH_FUNC(0x41C920)
-char* C_vt61DF78::slot09_41C920(char* a1, char* buf, int len)
+char* C_vt61DF78::slot09_41C920(int id, char* buf, int len)
 {
-    if (!Hook_473AE0(g_664510, (int)a1, buf, len))
+    if (!Hook_473AE0(g_664510, id, buf, len))
         buf[0] = 0;
     buf[len - 1] = 0;
     return buf;
@@ -332,12 +335,6 @@ public:
     virtual void Vt_EC();
 };
 
-class S49F620Global {
-public:
-    char pad_00[0x10];
-    T49F620Result* Get_49F620();
-};
-
 MATCH_FUNC(0x420BE0)
 int C_vt61DF78::M_420BE0(int a1, int a2, int a3, int a4)
 {
@@ -355,9 +352,9 @@ int C_vt61DF78::M_420BE0(int a1, int a2, int a3, int a4)
             *(int*)((char*)this + 0xb38) = 0;
             Hook_41F730(0, 0);
         }
-        if (((S49F620Global*)ADDR(0x66ea48))->Get_49F620() != 0)
+        if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
         {
-            ((T49F620Result*)((S49F620Global*)ADDR(0x66ea48))->Get_49F620())->Vt_EC();
+            ((T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620())->Vt_EC();
         }
         slot_074();
         return 1;
@@ -367,7 +364,7 @@ int C_vt61DF78::M_420BE0(int a1, int a2, int a3, int a4)
         int cur = *(int*)((char*)this + 0x1d8);
         if (cur == 4 || cur == 6 || cur == 7)
         {
-            if (Hook_4217B0() == 1 && *(unsigned char*)ADDR(0x664544) == 0)
+            if (Get9A9_4217B0() == 1 && *(unsigned char*)ADDR(0x664544) == 0)
             {
                 int r = Hook_41F660(1);
                 if (r == 0)
@@ -439,7 +436,7 @@ MATCH_FUNC(0x4213D0)
 void C_vt61DF78::Wrap_4213D0()
 {
     if (field_1B0)
-        ((T42FAE0*)field_1B0)->M_42FAE0(buf_924, 0xb0);
+        ((T42FAE0*)field_1B0)->M_42FAE0((char*)&field_924, 0xb0);
 }
 
 MATCH_FUNC(0x421A40)
@@ -463,9 +460,9 @@ bool C_vt61DF78::M_4208B0(int a, int b, int c, int d)
 }
 
 MATCH_FUNC(0x41C900)
-char* C_vt61DF78::M_41C900(char* a)
+char* C_vt61DF78::M_41C900(int id)
 {
-    slot09_41C920(a, (char*)0x664308, 0x200);
+    slot09_41C920(id, (char*)0x664308, 0x200);
     return (char*)0x664308;
 }
 
@@ -1073,7 +1070,7 @@ public:
 class S49FF20 { public: void M_49FF20(); };
 class C_cluster_45DF20 { public: void M_45DF20(int a1); };
 class S45EA60 { public: void M_45EF10(int* a1); void Clear_45EA60(); };
-class T4A0C20 { public: void M_460180(void* a1, int a2); };
+#include "gfx/TDrawArea.hpp"
 class S45DDB0 { public: S45DDB0* Init_45DDB0(); };
 // The 0x4B8 draw system at +0x68 (ctor 0x45DDB0).
 class T41D7F0Draw {
@@ -1154,7 +1151,7 @@ int C_vt61DF78::slot33_41D7F0()
     field_34 = ((T49FB60*)ADDR(0x66ea48))->Hook_49FB60(
         (void*)(*(int*)((char*)this + 0x24) + 0x66e), 0xc544, 1);
     *(void**)((char*)this + 0x6c) = (*(T41D7F0Draw**)((char*)this + 0x68))->field_0c;
-    ((T4A0C20*)*(void**)((char*)this + 0x6c))->M_460180(0, 0);
+    (*(TDrawArea**)((char*)this + 0x6c))->Fill_460180(0, 0);
     ((S45EA60*)*(T41D7F0Draw**)((char*)this + 0x68))->M_45EF10(0);
     ((S49FF20*)ADDR(0x66ea48))->M_49FF20();
     return 1;
@@ -1484,13 +1481,13 @@ int C_vt61DF78::slot39_41DE50()
     ((S47C4Screen*)p)->M_425750(hwnd, (int)(size_t)cfg,
         *(int*)ADDR(0x664524), b0, b1, b2, b3);
     *(void**)((char*)this + 0x1b0) = p;
-    ((C_vt61CE24*)p)->M_408650(
+    ((S408650Nop*)p)->M_408650(
         (int)(size_t)((char*)this + 0x1078));
     ((Sc425650*)p)->M_425650(*(int*)((char*)this + 0x1b4));
     ((S425680*)p)->M_425680(*(int*)((char*)this + 0x1bc));
-    ((C_vt61CE24*)p)->M_408650(*(int*)((char*)this + 0x1c0));
+    ((S408650Nop*)p)->M_408650(*(int*)((char*)this + 0x1c0));
     ((S4256A0*)p)->M_4256A0(*(int*)((char*)this + 0x1c4));
-    ((C_vt61CE24*)p)->M_408650(*(int*)((char*)this + 0x1b8));
+    ((S408650Nop*)p)->M_408650(*(int*)((char*)this + 0x1b8));
     *(int*)&g_664520 = (int)(size_t)p;
 #ifdef MATCHED_NATIVE
     {
@@ -2065,11 +2062,7 @@ int C_vt61DF78::slot44_41EA60()
 // depends on the calloc call reading the +0x208 count field rather than a
 // literal 0x24, even though the pushed constants are identical.
 #ifndef MATCHED_NATIVE
-class TDrawArea {
-public:
-    int GetDC_45FE50(int unused);
-    void ReleaseDC_45FEA0(int unused);
-};
+#include "gfx/TDrawArea.hpp"
 class T41EEE0 {
 public:
     int M_41EEE0(int dc, int id, int flag);
@@ -2195,10 +2188,10 @@ int C_vt61DF78::slot63_420D10(int a1, int a2, int a3, int a4)
                     (*(S45EDE0**)((char*)this + 0x68))->field_30;
             }
         }
-        if (((S49F620Global*)ADDR(0x66ea48))->Get_49F620() != 0)
+        if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
         {
             T49F620Result* res =
-                ((S49F620Global*)ADDR(0x66ea48))->Get_49F620();
+                (T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620();
             int cfg = *(int*)((char*)this + 0x24);
             res->Vt_14(*(int*)(cfg + 0x8e4), *(int*)(cfg + 0x8e8));
         }
@@ -2266,7 +2259,6 @@ public:
 };
 struct TDimFC0 { char pad0[0x18]; int w; int h; };
 class T48A610 { public: void M_48A610(); };
-class T49F960 { public: void M_49F960(const char* s); };
 class AppFC0 {
 public:
     void* vt;
@@ -2334,7 +2326,7 @@ void C_vt61DF78::slot22_421FC0(int w, int h)
             SetWindowPos(app->hwnd_28, 0, wr.left, wr.top, wr.right - wr.left - cr.right + w,
                          wr.bottom - wr.top - cr.bottom + h, 0);
     }
-    ((T49F960*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
+    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
 #else
     (void)w; (void)h;
 #endif
@@ -3148,7 +3140,6 @@ class S41C800Table { public: S41C800Stats* Add_41C800(int index, unsigned value)
 class C_cluster_45F8A0 { public: void M_45F8A0(); };
 class C_pnl_btn { public: int M_5C6880(int a1, int a2, int a3, int a4); };
 class C_cluster_520CE0 { public: void M_5214E0(); };
-class C_vt62C1E0 { public: int Get9AA_4217C0(); };
 
 // 0x420450 — periodic tick housekeeping. Return 0 when +0x2C or +0x28 is
 // clear. Otherwise, with +0x30 set, +0x1D8 not 1 and a +0x68 child, refresh
@@ -3194,12 +3185,12 @@ int C_vt61DF78::M_420450()
             ((C_cluster_520CE0*)(*(void**)((char*)this + 0x90)))->M_5214E0();
         ((S41C800Table*)g_6645c4)->Add_41C800(0x10, tick() - t2);
     }
-    T49F620Result* res = ((S49F620Global*)ADDR(0x66ea48))->Get_49F620();
+    T49F620Result* res = (T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620();
     if (res != 0)
         res->Vt_13();
     if (*(void**)((char*)this + 0x1b0) != 0)
     {
-        if (((C_vt62C1E0*)this)->Get9AA_4217C0() != 0)
+        if (Get9AA_4217C0() != 0)
         {
             int t = tick();
             ((C_global_66451C*)(*(void**)((char*)this + 0x1b0)))->M_427120();
@@ -3305,7 +3296,6 @@ public:
     virtual void Vt_11(); virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14();
     virtual void Vt_15();
 };
-class S49F620Sink { public: TSink4208F0* Get_49F620(); };
 
 #endif
 MATCH_FUNC(0x4208F0)
@@ -3358,7 +3348,7 @@ int C_vt61DF78::M_4208F0(int a1, int a2, int a3, int a4)
     }
     unsigned long d = timeGetTime() - t3;
     unsigned long t2 = timeGetTime();
-    TSink4208F0* res = ((S49F620Sink*)ADDR(0x66ea48))->Get_49F620();
+    TSink4208F0* res = (TSink4208F0*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620();
     if (res)
     {
         if (*(int*)((char*)this + 0x420))
@@ -3562,12 +3552,12 @@ void C_vt61DF78::M_420FA0()
 // argument (0x5BB240 pushes the object together with hwnd/msg/wp/lp), so it is
 // a free __stdcall handler rather than a thiscall slot. The message payload is
 // spread across four ints: hwnd, msg, wParam, lParam.
+class C_vt62C1E0;   // sim/C_vt62C1E0.hpp (derives from C_vt61DF78)
 #ifdef MATCHED_NATIVE
 class C_vt621F64 { public: void M_49FED0(); };
 class S49FF20 { public: void M_49FF20(); };
 class S45EA60 { public: void Clear_45EA60(); };
 #endif
-class S49F620 { public: int Get_49F620(); };       // 0x66EA48 accessor owner
 class C_cluster_498F00 { public: int M_4998B0(int a1, int a2, int a3, int a4); };
 class S41F8B0 { public: void M_41F8B0(); };
 
@@ -3793,9 +3783,9 @@ int __stdcall sub_41FAC0(C_vt62C1E0* a1, int hwnd, int msg, int wp, int lp)
     if (*(void**)(o + 0x84) != 0)
         ((C_cluster_498F00*)*(void**)(o + 0x84))->M_4998B0(hwnd, msg, wp, lp);
     v17 = 0;
-    if (((S49F620*)ADDR(0x66ea48))->Get_49F620() != 0)
+    if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
     {
-        v17 = ((TMsgSink41*)((S49F620*)ADDR(0x66ea48))->Get_49F620())->Vt_18(hwnd, msg, wp, lp);
+        v17 = ((TMsgSink41*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620())->Vt_18(hwnd, msg, wp, lp);
         if (v17 != 0 && msg != 0x200 && msg != 0x113)
             return v17;
     }
@@ -3875,8 +3865,8 @@ int __stdcall sub_41FAC0(C_vt62C1E0* a1, int hwnd, int msg, int wp, int lp)
         }
         break;
     case 0x105:
-        if (wp == 0x12 && ((S49F620*)ADDR(0x66ea48))->Get_49F620() != 0)
-            ((TMsgSink41*)((S49F620*)ADDR(0x66ea48))->Get_49F620())->Vt_59();
+        if (wp == 0x12 && ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
+            ((TMsgSink41*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620())->Vt_59();
         break;
     case 0x1c:
         if (*(int*)(o + 0x2c) != 0)
@@ -4005,9 +3995,9 @@ int __stdcall sub_41FAC0(C_vt62C1E0* a1, int a2, int a3, int a4, int a5)
     if (*(void**)(o + 0x84) != 0)
         ((C_cluster_498F00*)*(void**)(o + 0x84))->M_4998B0(hwnd, msg, wp, lp);
 
-    if (((S49F620*)ADDR(0x66ea48))->Get_49F620() != 0)
+    if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
     {
-        int v8 = ((S49F620*)ADDR(0x66ea48))->Get_49F620();
+        int v8 = ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620();
         v17 = ((TMsgSink41*)v8)->Vt_18(hwnd, msg, wp, lp);
         if (v17 != 0 && msg != 512 && msg != 275)
             return v17;
@@ -4105,9 +4095,9 @@ int __stdcall sub_41FAC0(C_vt62C1E0* a1, int a2, int a3, int a4, int a5)
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
     case 0x105:  // WM_SYSKEYUP/CAPTURE
         if (wp == 18
-            && ((S49F620*)ADDR(0x66ea48))->Get_49F620() != 0)
+            && ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
         {
-            int v14 = ((S49F620*)ADDR(0x66ea48))->Get_49F620();
+            int v14 = ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620();
             ((TMsgSink41*)v14)->Vt_59();
         }
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);

@@ -489,10 +489,7 @@ class C_cluster_4B8B20 {
 public:
     void M_4B8C10(int a1, int a2);
 };
-class C_TRIBE_Screen_Options {
-public:
-    void M_4A0630(int a1, int a2, int a3, int a4);
-};
+#include "ui/C_TRIBE_Screen_Options.hpp"
 class T4BBDSlot {
 public:
     virtual void Vt_00();

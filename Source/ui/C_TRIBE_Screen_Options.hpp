@@ -7,8 +7,6 @@
 
 #include "Function.hpp"
 
-// Object reached through the node chain walked by 0x4A2280/0x4A22D0. Slot
-// +0xE0 (index 56) and +0xEC (index 59) are the ones those loops dispatch.
 // Subobject reached through [C_TRIBE_Screen_Options+0x20] by 0x4A0C60.
 class TField20Obj {
 public:
@@ -29,141 +27,19 @@ public:
                        unsigned char c4, unsigned char c5);
 };
 
-class T4A2280Obj {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08(int v);
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual int Vt_20(int w, int h);   // +0x50 parent resized
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();
-    virtual void Vt_53();
-    virtual void Vt_54();
-    virtual void Vt_55();
-    virtual void Vt_56();
-    virtual void Vt_57();
-    virtual void Vt_58();
-    virtual void Vt_59();
+class C_TRIBE_Screen_Options;
 
-    char pad_04[0x24 - 0x04];
-    int field_24;                 // +0x24 rect left
-    int field_28;                 // +0x28 rect top
-    int field_2c;                 // +0x2C rect right
-    int field_30;                 // +0x30 rect bottom
-    char pad_34[0xe0 - 0x34];
-    int field_e0;                 // +0xE0 overlap priority
-    void M_4A0530(int a1, int a2, int a3);
-};
 
-// Chain node at [this+0x58]: it holds the object pointer at +0x00 and the next
-// node at +0x08.
+// Child-chain node (0xC bytes, 0x4A0460): head at [this+0x58] walked via +0x08,
+// tail at [this+0x5C] walked back via +0x04.
 class T4A2280Node {
 public:
-    T4A2280Obj* field_0;
-    char pad_4[4];
-    T4A2280Node* field_8;
+    C_TRIBE_Screen_Options* field_0; // +0x00 panel
+    T4A2280Node* field_4;         // +0x04 prev
+    T4A2280Node* field_8;         // +0x08 next
 };
 
-struct R4A0630Target {
-    char pad_00[0x18];
-    int field_18;                 // +0x18
-    int field_1c;                 // +0x1C
-    char pad_20[0x24 - 0x20];
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    int field_2c;                 // +0x2C
-    int field_30;                 // +0x30
-};
 
-// Shared screen input-dispatch target: the 0x4A0CD0 node chain and mouse/key
-// fallbacks dispatch this same 87-slot object layout. Only the slots reached by
-// the dispatcher are declared with real signatures; the placeholders keep the
-// +0x48..+0x88 offsets.
-class TInputDisp {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual int Vt_18(int a2, unsigned a3, unsigned a4, int a5);   // +0x48
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual int Vt_22(unsigned a4, int a5, int ctrl, int alt, int shift); // +0x58
-    virtual int Vt_23(unsigned a4, int a5);                        // +0x5C
-    virtual int Vt_24(unsigned a4, int a5);                        // +0x60
-    virtual int Vt_25(unsigned a4, int a5);                        // +0x64
-    virtual int Vt_26(unsigned a4, int a5);                        // +0x68
-    virtual int Vt_27(int x, int y);                               // +0x6C
-    virtual int Vt_28(int button, int x, int y, int ctrl, int shift); // +0x70
-    virtual int Vt_29(int x, int y, int ctrl, int shift);          // +0x74
-    virtual int Vt_30(int button, int x, int y, int ctrl, int shift); // +0x78
-    virtual int Vt_31(int button, int x, int y, int ctrl, int shift); // +0x7C
-    virtual int Vt_32(unsigned msg, unsigned w, int l);            // +0x80
-    virtual void Vt_33();
-    virtual int Vt_34(unsigned msg, unsigned w, int l);            // +0x88
-};
 
 // Picture objects drawn by panel_ez::draw_background (0x4A2F90).
 class T4A2F90Pic {
@@ -231,21 +107,21 @@ public:
     virtual void slot_17();
     virtual int M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5);  // slot +0x048 input dispatcher
     virtual void slot_19();
-    virtual void slot_20(int a1, int a2);
+    virtual int slot_20(int w, int h);    // +0x50 resize (0x4A11F0)
     virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
+    virtual int slot_22(unsigned a4, int a5, int alt, int ctrl, int shift); // +0x58 key
+    virtual int slot_23(unsigned a4, int a5);                        // +0x5C char
+    virtual int slot_24(unsigned a4, int a5);                        // +0x60 WM_COMMAND
+    virtual int slot_25(unsigned a4, int a5);                        // +0x64 WM_USER
+    virtual int slot_26(unsigned a4, int a5);                        // +0x68 WM_TIMER
+    virtual int slot_27(int x, int y);                               // +0x6C
+    virtual int slot_28(int button, int x, int y, int ctrl, int shift); // +0x70 mouse down
+    virtual int slot_29(int x, int y, int ctrl, int shift);          // +0x74 mouse move
+    virtual int slot_30(int button, int x, int y, int ctrl, int shift); // +0x78 mouse up
+    virtual int slot_31(int button, int x, int y, int ctrl, int shift); // +0x7C double click
+    virtual int slot_32(unsigned msg, unsigned w, int l);            // +0x80 wheel
     virtual void slot_33();
-    virtual void slot_34();
+    virtual int slot_34(unsigned msg, unsigned w, int l);            // +0x88
     virtual void slot_35();
     virtual int slot_36(int x, int y, int ctrl, int shift);   // +0x90
     virtual int slot_37(int x, int y, int ctrl, int shift);   // +0x94
@@ -260,11 +136,12 @@ public:
     virtual void slot_46();
     virtual void slot_47();
     virtual void slot_48();
-    virtual void slot_49();
+    virtual int slot_49(int a1, int a2, int a3, int a4);   // +0xC4
     virtual void slot_50();
     virtual int slot_51(int x, int y);  // +0xCC point-in-panel test
-    virtual void slot_52();
-    virtual void slot_53();
+    virtual void slot_52(int on);                          // +0xD0 focus
+    virtual void slot_53(C_TRIBE_Screen_Options* prev,
+                         C_TRIBE_Screen_Options* next); // +0xD4 tab links
     virtual void slot_54();
     virtual void slot_55();
     virtual void slot_56();
@@ -301,12 +178,12 @@ public:
     int field_34;                 // +0x34
     void* field_38;               // +0x38
     int field_3C;                 // +0x3C, suspended by 0x4A1EA0
-    T4A2280Obj* field_40;         // +0x40, subobject toggled by 0x4A07A0
+    C_TRIBE_Screen_Options* field_40; // +0x40 parent panel
     int field_44;                 // +0x44
     int field_48;                 // +0x48
     int field_4c;                 // +0x4C
     int field_50;                 // +0x50
-    void* field_54;                // +0x54 node pointer
+    T4A2280Node* field_54;        // +0x54 own node in the parent chain
     T4A2280Node* field_58;        // +0x58, chain head
     T4A2280Node* field_5C;        // +0x5C, chain tail
     int field_60;                 // +0x60
@@ -341,7 +218,8 @@ public:
     int field_D4;                 // +0xD4 mouse-down shift
     int field_D8;                 // +0xD8 mouse-down time
     int field_dc;                 // +0xDC error flag, set by 0x4A3DE0
-    char pad_E0[0xE8 - 0xE0];
+    int field_e0;                 // +0xE0 child overlap/z priority (0x4A0920, 0x4A1EA0)
+    char pad_E4[0xE8 - 0xE4];
     int field_E8;                 // +0xE8
     int field_EC;                 // +0xEC
     unsigned char field_F0;       // +0xF0 mouse state
@@ -396,7 +274,7 @@ public:
     void M_4A3D40(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
     int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_4A0920(T4A2280Obj* item, T4A2280Obj* skip, int arg);
+    void M_4A0920(C_TRIBE_Screen_Options* item, C_TRIBE_Screen_Options* skip, int arg);
     void M_4A0780(unsigned char v);
     void M_4A07E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11, int a12, int a13);
@@ -430,7 +308,7 @@ public:
     T4A2280Node* Insert_4A0530(T4A2280Node* node, T4A2280Node* at, int after);
     void Unlink_4A05D0(T4A2280Node* node);
     int Resize_4A11F0(int w, int h);
-    void SetChildOrder_4A1EA0(T4A2280Obj* child, unsigned char mode, short pos);
+    void SetChildOrder_4A1EA0(C_TRIBE_Screen_Options* child, unsigned char mode, short pos);
     void LoadButtonShape_4A3A50(char* name, int id);
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
     int MouseMove_4A1830(int x, int y, int ctrl, int shift);
@@ -438,7 +316,7 @@ public:
     int Forward_4A1BE0(int a1, int a2, int a3, int a4);
     int CaptureMouse_4A1C70();
     int Contains_4A1D10(int x, int y);
-    void SetCurrChild_4A1DD0(class TPanelVt* child);
+    void SetCurrChild_4A1DD0(C_TRIBE_Screen_Options* child);
     int M_4A4CE0(int parent, class T4A4CE0Edit** out, int a3, int a4, int a5,
                  int x, int y, int w, int h, int font, int a11, int a12,
                  int a13);

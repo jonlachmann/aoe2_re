@@ -3,10 +3,7 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "game/PalEntry422FF0.hpp"
-class TDrawArea {
-public:
-    void CopyPalette_461C70(int* dest);
-};
+#include "gfx/TDrawArea.hpp"
 extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
                                  int percent, int a5, int a6);
 

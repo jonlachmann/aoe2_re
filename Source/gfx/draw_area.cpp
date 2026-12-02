@@ -64,85 +64,7 @@ public:
     void ClipSpan_5230F0(int l, int r, int y);
 };
 
-class TDrawArea {
-public:
-    DDObj* field_0;           // 0x00  display surface object (type tag at [obj+0x3c])
-    int field_4;              // 0x04  copy of the draw system's +0x04
-    unsigned char* Bits;      // 0x08
-    int* field_C;             // 0x0C  descriptor block ([blk+4] gets the pitch)
-    int field_10;             // 0x10
-    int field_14;             // 0x14
-    int Width;                // 0x18
-    int Height;               // 0x1C
-    int Pitch;                // 0x20
-    int Orientation;          // 0x24  1 = top-down rows, else bottom-up
-    int ClipLeft;             // 0x28
-    int ClipTop;              // 0x2C
-    int ClipRight;            // 0x30
-    int ClipBottom;           // 0x34
-    int field_38;             // 0x38  cached DC, for a GDI draw area (type 1)
-    DDObj* field_3C;          // 0x3C  secondary surface object
-    char field_40[0x50 - 0x40];  // 0x40  DDSURFACEDESC filled by Lock
-    int field_50;             // 0x50  desc lpPitch
-    char pad_54[0x64 - 0x54];
-    unsigned char* field_64;  // 0x64  desc lpSurface (the locked pixel pointer)
-    char pad_68[0xA8 - 0x68];
-    unsigned long field_A8;   // 0xA8  status flags (bit 0x800 tested)
-    void* field_AC;           // 0xAC  draw-system list node
-    char* Name;               // 0xB0  strdup'd name
-    unsigned char* field_B4;  // 0xB4  row-pointer base mirrored from Bits
-    char pad_B8[0xBC - 0xB8];
-    int* field_BC;            // 0xBC  cached row-pointer array (Height entries)
-    int* field_C0;            // 0xC0  copy of the active row-pointer array
-    int* field_C4;            // 0xC4  rotated row-pointer array
-    int field_C8;             // 0xC8  value from Set_461B40
-    TClipSpan* field_CC;      // 0xCC  clip-span builder (see SetClipBounds_460740)
-    TClipSpan* field_D0;      // 0xD0  copy of field_CC
-    int field_D4;             // 0xD4  last dx
-    int field_D8;             // 0xD8  last dy
-    int field_DC;             // 0xDC  byte size of field_BC
-    int field_E0;             // 0xE0  byte size of field_C4
-    int field_E4;             // 0xE4  ctor flag (forces system-memory surface)
-    int field_E8;             // 0xE8  0/1 flag set from field_A8 bit 0x800
-    int field_EC;             // 0xEC  display mode / palette id
-    int field_F0;             // 0xF0  1 = use the draw system's primary surface
-    int field_F4;             // 0xF4  set after a surface restore
-    int field_F8;             // 0xF8  row-rotation enable
-    unsigned char field_FC;   // 0xFC  palette-bpp or flag byte
-    int field_100;            // 0x100
-    unsigned char field_104;  // 0x104
-
-    TDrawArea* Init_45F8E0(char* name, int a2);
-    char Restore_45FC30();
-    void SetSize_45FED0(int w, int h, int extra);
-    void M_460180(int a1, int a2);
-    void M_460360(int a1, int a2);
-
-    void BuildRowPtrs_460490();
-    void SetMode_460EC0(int mode, unsigned char flag);
-    void SetClipRect_460660(const int* rect);
-    void SetClipBounds_460740(int left, int top, int right, int bottom);
-    int Lock_45FD90(int unused, int flags);
-    void CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, struct TSpan** spans);
-    int GetDC_45FE50(int unused);
-    void Unlock_45FE10(int unused);
-    void ReleaseDC_45FEA0(int unused);
-    void Set_461B40(int v);
-    void CopyPalette_461C70(int* dest);
-
-    void RotateRowPtrs_460570(int dx, int dy);
-    void UpdatePitch_460620();
-    int GetPitch_460650();
-    void SetPixel_460F20(int x, int y, int color);
-    unsigned char* GetPixelPtr_460F80(int x, int y);
-    void FrameRect_461130(int x0, int y0, int x1, int y1, int color);
-    void HLine_461370(int x, int y, int len, int color);
-    void VLine_461400(int x, int y, int len, int color);
-    void FillRect_461490(int x0, int y0, int x1, int y1, int color);
-    void RemapRect_461B50(int left, int top, int right, int bottom);
-    void Bevel6_461760(int x0, int y0, int x1, int y1, int c0, int c1,
-                       int c2, int c3, int c4, int c5);
-};
+#include "gfx/TDrawArea.hpp"
 
 
 // Records the display mode in field_EC; a zero mode resets field_FC to 0xff,
@@ -449,7 +371,7 @@ void TDrawArea::SetSize_45FED0(int w, int h, int extra)
         } else
             field_3C = field_0->field_1C;
         SetClipRect_460660(0);
-        M_460180(0, 0);
+        Fill_460180(0, 0);
     }
 clip:
     if (field_CC != 0)
@@ -471,11 +393,11 @@ extern int g_65299c;
 // pointer reads the Bits member directly (a cached local reorders the adds).
 struct DARect460180 { int l, t, r, b; };
 MATCH_FUNC(0x460180)
-void TDrawArea::M_460180(int a1, int a2)
+void TDrawArea::Fill_460180(int* a1, int a2)
 {
     DDBltFx fx;
     if (g_65299c == 0) {
-        M_460360(a1, a2);
+        Fill_460360(a1, a2);
         return;
     }
     if (field_0 != 0 && field_0->type_3C == 1) {

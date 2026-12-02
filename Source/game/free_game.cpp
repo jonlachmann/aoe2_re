@@ -967,10 +967,7 @@ int T4ED280Global::Get_422E10()
 }
 #include "game/PalEntry422FF0.hpp"
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-class TDrawArea {
-public:
-    void CopyPalette_461C70(int* dest);
-};
+#include "gfx/TDrawArea.hpp"
 class S461CA0 {
 public:
     void M_461CA0(char* a1);
@@ -2662,29 +2659,16 @@ extern int (__stdcall *g_61c308)(int a1, int a2);
 extern int (__stdcall *g_61c31c)(int a1);
 #include "ui/T66EA48_421EC0.hpp"
 extern char g_66ea48;
-class T41FA40_421EC0 {
-public:
-    void Other_41FA40(int a1);
-};
-class C_vt62C1E0 {
-public:
-    char pad_00[0x1f4];
-    void* field_1f4;              // +0x1F4 optional target
-    char pad_1f8[0x200 - 0x1f8];  // +0x1F8..+0x200
-    int field_200;                // +0x200 active flag
-    int field_204;                // +0x204 early-exit flag
-    void Hook_421E60();
-    void Hook_421EC0();
-};
+#include "app/C_vt61DF78.hpp"   // basegame object (base of C_vt62C1E0)
 
 // 0x421E60 — restore the +0x1F4 cursor through 0x41FA40 with the 0x7F02
 // cursor id, clear the +0x200 active flag and the 0x66EA48 manager through
 // 0x49FFC0, then run the 0x61C3xx callbacks and 0x61C31C when +0x204 is set.
 MATCH_FUNC(0x421E60)
-void C_vt62C1E0::Hook_421E60()
+void C_vt61DF78::Hook_421E60()
 {
     if (field_1f4)
-        ((T41FA40_421EC0*)this)->Other_41FA40(g_61c308(0, 0x7f02));
+        M_41FA40(g_61c308(0, 0x7f02));
     ((T66EA48_421EC0*)&g_66ea48)->Set_49FFC0();
     int v = field_204;
     field_200 = 0;
@@ -2697,7 +2681,7 @@ void C_vt62C1E0::Hook_421E60()
 }
 
 MATCH_FUNC(0x421EC0)
-void C_vt62C1E0::Hook_421EC0()
+void C_vt61DF78::Hook_421EC0()
 {
     if (field_204)
     {
@@ -2707,7 +2691,7 @@ void C_vt62C1E0::Hook_421EC0()
     ((T66EA48_421EC0*)&g_66ea48)->Other_49FFB0();
     field_200 = 1;
     if (field_1f4)
-        ((T41FA40_421EC0*)this)->Other_41FA40(g_61c308(0, 0x7f00));
+        M_41FA40(g_61c308(0, 0x7f00));
 }
 
 // 0x4378D0 — clear the +0x2580 field and initialise the 100-record table in

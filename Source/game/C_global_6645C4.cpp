@@ -908,17 +908,7 @@ void C_global_6645C4::M_53BD10(int a, int b)
     }
 }
 
-class S5BGetBulk {
-public:
-    unsigned char Get_5BB140();
-    unsigned char Get_5BB150();
-};
-class C_vt62C1E0 {
-public:
-    void SetByte_5BB1E0(unsigned char v);
-    void SetByte_5BB1F0(unsigned char v);
-    void M_5BAB10(int a1);
-};
+#include "sim/C_vt62C1E0.hpp"
 class S421Accessors {
 public:
     void Set9B3_421B90(int v);
@@ -927,10 +917,6 @@ public:
 class S421C00 {
 public:
     void Set_421C30(int index, int v);
-};
-class S421CF0 {
-public:
-    void ConditionCA_421D90(unsigned char v);
 };
 
 // 0x464610 — sync the global object's read/write bytes and nine-cell table:
@@ -942,8 +928,8 @@ public:
 MATCH_FUNC(0x464610)
 void C_global_6645C4::Other_464610()
 {
-    unsigned char a = ((S5BGetBulk*)g_p6645c4)->Get_5BB140();
-    unsigned char b = ((S5BGetBulk*)g_p6645c4)->Get_5BB150();
+    unsigned char a = ((C_vt62C1E0*)g_p6645c4)->Get_5BB140();
+    unsigned char b = ((C_vt62C1E0*)g_p6645c4)->Get_5BB150();
     ((C_vt62C1E0*)g_p6645c4)->M_5BAB10(field_134);
     ((C_vt62C1E0*)g_p6645c4)->SetByte_5BB1E0(a);
     ((C_vt62C1E0*)g_p6645c4)->SetByte_5BB1F0(b);
@@ -954,5 +940,5 @@ void C_global_6645C4::Other_464610()
         S421C00* tbl = (S421C00*)g_p6645c4;
         tbl->Set_421C30(i, array_128[i]);
     }
-    ((S421CF0*)g_p6645c4)->ConditionCA_421D90(field_13c);
+    ((C_vt62C1E0*)g_p6645c4)->ConditionCA_421D90(field_13c);
 }

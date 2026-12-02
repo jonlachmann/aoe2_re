@@ -2013,11 +2013,6 @@ public:
     char pad_00[0x8];
     int Get_47D9F0();
 };
-class S49F620 {
-public:
-    char pad_00[0x10];
-    int Get_49F620();
-};
 class S4A2060 {
 public:
     char pad_00[0x1c];
@@ -2033,11 +2028,7 @@ int S47D9F0::Get_47D9F0()
 {
     return *(int*)((char*)this + 0x8);
 }
-MATCH_FUNC(0x49F620)
-int S49F620::Get_49F620()
-{
-    return *(int*)((char*)this + 0x10);
-}
+// 0x49F620 (C_cluster_49F630::Get_49F620) lives in ui/C_cluster_49F630.cpp.
 MATCH_FUNC(0x4A2060)
 int S4A2060::Get_4A2060()
 {
@@ -5265,12 +5256,7 @@ public:
     int Hook_48F970();
     void Hook_5BE8D0(int a1);
 };
-class C_TRIBE_Screen_Options {
-public:
-    char pad_00[0x68];
-    int field_68;                 // +0x68
-    void Hook_4A1CD0();
-};
+#include "ui/C_TRIBE_Screen_Options.hpp"
 
 MATCH_FUNC(0x4A1CD0)
 void C_TRIBE_Screen_Options::Hook_4A1CD0()
@@ -6094,62 +6080,7 @@ void __stdcall Destroy_4A2120_4A2120(void** slot)
     }
 }
 
-// 0x49F960 — remove a registered entry: locate its node through 0x49FA50,
-// decrement the +0x18 count, unlink the +0x04/+0x08 neighbours, dispatch the
-// node object's slot 0, free the node and report success.
-class T49F960NodeObj {
-public:
-    virtual void Vt_00(int a1);
-};
-class T49F960Node {
-public:
-    T49F960NodeObj* field_0Obj;   // +0x00 registered object
-    T49F960Node* prev_04;         // +0x04
-    T49F960Node* next_08;         // +0x08
-};
-class C_cluster_49F630 {
-public:
-    char pad_00[0x14];            // +0x00..+0x14
-    T49F960Node* head_14;         // +0x14 sentinel head
-    int count_18;                 // +0x18 entry count
-    T49F960Node* M_49FA50(int a1);
-    int M_49F960(int a1);
-    void M_49F730(int a1);
-};
-
-// 0x49F730 — clear every matching registration-id word in the panel-system
-// object: +0x10 first, then +0x04/+0x08/+0x0C/+0x1C.
-MATCH_FUNC(0x49F730)
-void C_cluster_49F630::M_49F730(int a1)
-{
-    if (*(int*)((char*)this + 0x10) == a1)
-        *(int*)((char*)this + 0x10) = 0;
-    if (*(int*)((char*)this + 0x04) == a1)
-        *(int*)((char*)this + 0x04) = 0;
-    if (*(int*)((char*)this + 0x08) == a1)
-        *(int*)((char*)this + 0x08) = 0;
-    if (*(int*)((char*)this + 0x0c) == a1)
-        *(int*)((char*)this + 0x0c) = 0;
-    if (*(int*)((char*)this + 0x1c) == a1)
-        *(int*)((char*)this + 0x1c) = 0;
-}
-
-MATCH_FUNC(0x49F960)
-int C_cluster_49F630::M_49F960(int a1)
-{
-    if (a1 == 0)
-        return 0;
-    T49F960Node* node = M_49FA50(a1);
-    if (node == 0)
-        return 0;
-    count_18--;
-    node->prev_04->next_08 = node->next_08;
-    node->next_08->prev_04 = node->prev_04;
-    if (node->field_0Obj)
-        node->field_0Obj->Vt_00(1);
-    sub_5F90B0((int)node);
-    return 1;
-}
+// 0x49F730 / 0x49F960 (C_cluster_49F630) live in ui/C_cluster_49F630.cpp.
 
 // 0x4BE010 — build a six-argument request through the field_04 or field_08
 // object depending on a1, using the two one/-one locals and the +0x10 object,
@@ -6851,14 +6782,8 @@ void sub_4EE2D0()
         ((T6645Ef*)g_6645c4)->field_0c = -1;
     }
 }
-class C_vt62C1E0 {
-public:
-    void Hook_421EC0();
-};
-class C_pnl_pic {
-public:
-    int M_4A1160();
-};
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_pnl_pic.hpp"
 class C_vt6251E4 {
 public:
     char pad_00[0x78];

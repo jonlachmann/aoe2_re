@@ -156,11 +156,7 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long 
 extern "C" __declspec(dllimport) int __stdcall MoveWindow(void* hwnd, int x, int y, int w,
     int h, int repaint);
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
-class C_TRIBE_Screen_Options {
-public:
-    void M_4A0630(int a1, int a2, int a3, int a4);
-    int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
-};
+#include "ui/C_TRIBE_Screen_Options.hpp"
 
 MATCH_FUNC(0x4B4520)
 void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)

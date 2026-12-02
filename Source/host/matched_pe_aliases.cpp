@@ -36,11 +36,7 @@ public:
     void Init_5DCC30();
 };
 
-class C_TRIBE_Screen_Options {
-public:
-    void Hook_4A1CD0();
-    int M_4364F0(int,int);
-};
+#include "ui/C_TRIBE_Screen_Options.hpp"
 
 class S4AF4B0 {
 public:
@@ -52,11 +48,7 @@ public:
     void M_48B3C0(int);
 };
 
-class TDrawArea {
-public:
-    int GetDC_45FE50(int);
-    void ReleaseDC_45FEA0(int);
-};
+#include "gfx/TDrawArea.hpp"
 
 class S46GetBulk {
 public:
@@ -84,11 +76,19 @@ public:
     int M_4BD3E0();
 };
 
+// Minimal view (authoritative layout: app/C_vt61CE24.hpp, where these are
+// virtual slots; Itanium mangling ignores virtual, and the calls below must
+// stay direct, so this TU keeps its own non-virtual declaration).
 class C_vt61CE24 {
 public:
     int Get_48F970();
     double Get_48E2D0();
+    void M_408650(int unused);
 };
+
+// Folded-body names used by other TUs (0x48F970 return +4, 0x408650 empty).
+class S48F970Get { public: int Get_48F970(); };
+class S408650Nop { public: void M_408650(int unused); };
 
 class S4A0C10 {
 public:
@@ -348,9 +348,12 @@ public:
     int Get_567BC0(int);
 };
 
-class C_cluster_49F630 {
+#include "ui/C_cluster_49F630.hpp"
+
+// Linker-folded 0x49F620 body as called on a parent panel by ui/C_pnl_inp.cpp.
+class TPnlInpParent49F620 {
 public:
-    void Hook_49FB00(int,int);
+    int Get_49F620();
 };
 
 class T425650Sub {
@@ -359,10 +362,6 @@ public:
     void Hook_43A0A0(int);
 };
 
-class T49F650Key {
-public:
-    int Get_4A2060();
-};
 
 class T4A08C0 {
 public:
@@ -464,6 +463,12 @@ int T463260::Other_463260()
 int C_global_66EA48::Hook_48F970()
 { return ((C_vt61CE24*)this)->Get_48F970(); }
 
+int S48F970Get::Get_48F970()
+{ return ((C_vt61CE24*)this)->Get_48F970(); }
+
+void S408650Nop::M_408650(int a1)
+{ ((C_vt61CE24*)this)->M_408650(a1); }
+
 void T4A0C10::Other_4A0C10(int a1)
 { ((S4A0C10*)this)->M_4A0C10(a1); }
 
@@ -514,6 +519,9 @@ void T425650Sub::Hook_43A0A0(int a1)
 
 int T49F650Key::Get_4A2060()
 { return ((S4A2060*)this)->Get_4A2060(); }
+
+int TPnlInpParent49F620::Get_49F620()
+{ return ((C_cluster_49F630*)this)->Get_49F620(); }
 
 void T4A08C0::Other_4A08C0(int a1)
 { ((C_pnl_edit*)this)->Hook_4A08C0(a1); }

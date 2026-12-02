@@ -1,11 +1,17 @@
-// C_vt62C1E0 — vtable class 0x62C1E0 (basegame; skeleton: Source/skeleton/
-// sim/C_vt62C1E0_62C1E0.h holds all 87 slots and lifted methods).
-// This TU carries the 48 byte-verified methods. The layout is partial: the
+// C_vt62C1E0 — vtable class 0x62C1E0, the TRIBE game/application object
+// (global 0x6645C4). Authoritative declaration. Derives from the basegame
+// C_vt61DF78 (app/C_vt61DF78.hpp): the 0x5B0EC0 constructor runs the base
+// 0x41B760 body first and its vtable repeats the base slots it does not
+// override, so the base fields (+0x00..+0x10A4) and the 0x41xxxx/0x42xxxx
+// methods live in the base. The vtable overrides (0x5BB2D0 slot +0xD0,
+// 0x5BB8A0 slot +0xF0, 0x5BC500 slot +0x158, ...) are declared non-virtual
+// here; the matched bodies call them directly. The layout is partial: the
 // +0x430/+0x149c/+0x19b8 forwarding bytes of 0x5B5C50 stay raw to avoid
-// overlapping the accessor block; fields below cover the rest the methods use.
+// overlapping the accessor block.
 #pragma once
 
 #include "Function.hpp"
+#include "app/C_vt61DF78.hpp"
 
 // Subobject at [this+0x149c] used by 0x5B5C50.
 class T4DF8F0 {
@@ -13,53 +19,10 @@ public:
     void M_4DF8F0(char* a, char* b);
 };
 
-class C_vt62C1E0 {
+class C_vt62C1E0 : public C_vt61DF78 {
 public:
-    char pad_00[0x24];
-    void* field_24;               // +0x24 basegame object
-    void* field_28;               // +0x28 window handle
-    char pad_2c[0x6c - 0x2c];
-    int field_6c;                 // +0x6C
-    char pad_70[0x74 - 0x70];
-    int field_74;                 // +0x74
-    char pad_78[0x88 - 0x78];     // +0x78..+0x88
-    short field_88;               // +0x88 active screen count
-    char pad_8a[0x8c - 0x8a];     // +0x8A..+0x8C
-    int field_8c;                 // +0x8C screen object pointer
-    char pad_90[0x1b0 - 0x90];    // +0x90..+0x1B0
-    void* field_1b0;              // +0x1B0 screen/menu subobject
-    char pad_1b4[0x1d8 - 0x1b4];  // +0x1B4..+0x1D8
-    int field_1d8;                // +0x1D8
-    char pad_1dc[0x1f4 - 0x1dc];  // +0x1DC..+0x1F4
-    int field_1f4;                // +0x1F4
-    int field_1f8;                // +0x1F8
-    int field_1fc;                // +0x1FC
-    int field_200;                // +0x200
-    char pad_204[0x41c - 0x204];
-    int field_41c;                 // +0x41C scene object pointer
-    char pad_420[0x924 - 0x420];
-    float field_924;              // +0x924
-    unsigned char field_928;      // +0x928
-    char pad_929[0x9A9 - 0x929];
-    unsigned char field_9A9;      // +0x9A9
-    unsigned char field_9AA;      // +0x9AA
-    unsigned char field_9AB;      // +0x9AB
-    unsigned char field_9AC;      // +0x9AC
-    unsigned char field_9AD;      // +0x9AD
-    unsigned char field_9AE;      // +0x9AE
-    char pad_9AF[0x9B1 - 0x9AF];
-    unsigned char field_9B1;      // +0x9B1
-    char pad_9B2[0x9BE - 0x9B2];
-    unsigned char field_9BE;      // +0x9BE
-    char pad_9BF[0x9C9 - 0x9BF];
-    unsigned char field_9C9;      // +0x9C9
-    unsigned char field_9CA;      // +0x9CA
-    char pad_9CB[0x9D4 - 0x9CB];
-    int field_9D4;                // +0x9D4
-    int field_9D8;                // +0x9D8
-    char pad_9DC[0x1090 - 0x9DC];
-    int field_1090;               // +0x1090
-    char pad_1094[0x11C0 - 0x1094];
+    // +0x000..+0x10A4: C_vt61DF78 (basegame) subobject.
+    char pad_10A4[0x11C0 - 0x10A4];  // +0x10A4..+0x11C0
     int field_11C0;               // +0x11C0
     int field_11C4;               // +0x11C4
     int field_11C8;               // +0x11C8
@@ -92,35 +55,10 @@ public:
     int field_1C8C;               // +0x1C8C
     int field_1C90;               // +0x1C90
 
-    float Get924_421750();
-    int Get928_421760();
-    int Get9D4_421780();
-    char* Ptr9A9_4217A0();
-    int Get9A9_4217B0();
-    int Get9AA_4217C0();
-    void Set928_421A60(unsigned char v);
-    void Set9D4_421AB0(int v);
-    void Set9D8_421AC0(int v);
-    void M_421AD0(int v);
-    void M_421B10(unsigned char a, unsigned char b, unsigned char c);
     void M_5BAD80(int a1);
-    void Set9AE_421B40(unsigned char v);
-    void Hook_420BE0(int a1, int a2, int a3, int a4);
-    void Hook_421E60();
-    void Hook_421EC0();
     void Hook_5B4B10(int a1);
     int M_5BB8A0(int a1, int a2, int a3, int a4);
     void M_5BCA10(int a1, int a2);
-    void Set9B1_421B70(unsigned char v);
-    void Set9BE_421C20(unsigned char v);
-    void SetC9_421CF0();
-    void SetCA_421D00();
-    void ClearC9_421D30();
-    void ClearCA_421D40();
-    void ConditionC9_421D70(unsigned char v);
-    void ConditionCA_421D90(unsigned char v);
-    int Get_422320();
-    C_vt62C1E0* M_41B760(void* parent, int flag);  // base constructor 0x41B760
     // Derived constructor 0x5B0EC0 is the real C++ constructor
     // CvApp_5B0EC0::CvApp_5B0EC0 in C_vt62C1E0.cpp; this inline entry keeps
     // WinMain's thiscall-member call site (free_boot.cpp) and constructs in place.
@@ -130,7 +68,6 @@ public:
     int M_5B1D40();              // 0x5B1D40 slot30 override (command-line extras)
     void M_5B5AB0();             // 0x5B5AB0 timing-stats strings into +0x19B8/+0x430
     int M_5BB2D0();              // 0x5BB2D0 idle tick (vtable slot +0xD0)
-    void Hook_5BAD80(int a1);     // unresolved callee at 0x5BAD80
     void M_5BAEE0(char* src);     // inline strcpy into +0x1240
     void Wrap_5B5C50();
     int Get_5BAD50();
@@ -140,8 +77,6 @@ public:
     char* Get_5BAEB0();
     void SetInt_5BAF20(int v);
     void SetInt_5BAF40(int v);
-    void M_421A80(char* src);     // 0x80-byte copy into +0x929, terminator +0x9A8
-    void M_41FA40(int a1);
     void M_5BAEC0(int a1);
     void Set_5BAF70(int a, int b);
     void SetByte_5BAFA0(int index, unsigned char v);
@@ -169,4 +104,38 @@ public:
     int M_5B4590(int id, char* name); // 0x5B4590 start a multimedia screen / AVI
     int M_5B50D0(int a1);        // 0x5B50D0 open the scenario-editor screen
     int M_5B88C0(int a1);        // 0x5B88C0 game start (launch record)
+    // 0x62C1E0 methods the matched bodies call that are still lifted only.
+    int M_5B8260(char* name, int a2);
+    int M_5BA080(char* name, int a2);
+    int M_5B84F0(char* name, int a2);
+    void M_5B5740();
+    void M_5B9DF0();
+    int Get_5B4540();
+    unsigned char Get_5B4560();
+    unsigned char Get_5B4580();
+    unsigned char Get_5BCA00();
+    int M_5BC550();
+    void M_5B9430();
+    int M_5BC350(int a1);
+    void M_5B5360();
+    void M_5BC7C0();
+    int GetId_5BAF90(int index);
+    int Get_5BAFF0(int index);
+    int Get_5BB030(int index);
+    char* M_5BB060(int index);
+    int M_5BC3A0(int civ);
+    int M_5B9240();
+    void M_5BAB10(int a1);
+    // Accessors matched in sim/free_sim.cpp.
+    char* Get_5B42E0();
+    int Get_5BAF10();
+    int Get_5BAF30();
+    int Get_5BAF50();
+    int Get_5BAF60();
+    int Get_5BB110();
+    int Get_5BB120();
+    unsigned char Get_5BB140();
+    unsigned char Get_5BB150();
+    unsigned char Get_5BB160();
+    int Get_5BC9B0();
 };

@@ -6,23 +6,8 @@
 
 #include "Function.hpp"
 
-// Draw-surface methods (bodies in Source/gfx/draw_area.cpp where defined;
-// same signatures so the symbols resolve to those definitions).
+#include "gfx/TDrawArea.hpp"  // draw surfaces (field_3C is the DD surface)
 struct TMPSurf;
-class TDrawArea {
-public:
-    char pad_000[0x3c];           // 0x208-byte surface object
-    TMPSurf* dds_3c;              // +0x3C DirectDraw surface
-    char pad_040[0x208 - 0x40];
-    TDrawArea(char* name, int a2);  // 0x45F8E0
-    ~TDrawArea();                 // 0x45FA20
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
-    void M_460180(void* rect, int color);
-    void SetMode_460EC0(int mode, unsigned char flag);
-    int Lock_45FD90(int unused, int flags);
-    void Unlock_45FE10(int unused);
-    void FillRect_461490(int x0, int y0, int x1, int y1, int color);
-};
 
 // IDirectDrawSurface-shaped view used by the mouseptr blits.
 struct TMousePtrRect {

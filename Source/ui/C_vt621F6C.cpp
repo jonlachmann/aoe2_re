@@ -140,15 +140,8 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 // Minimal owners of the callees reached at the end of the ctor. Both bodies are
 // already matched elsewhere (0x4A2070, 0x49F650); only the mangled symbols are
 // needed here so the relocatable calls resolve.
-class C_TRIBE_Screen_Options {
-public:
-    void M_4A2070(char* a1);
-    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-};
-class C_cluster_49F630 {
-public:
-    int M_49F650(void* key, int a2, int a3);
-};
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "C_cluster_49F630.hpp"
 
 // 0x4A00E0 — one-argument constructor of the 0x621F6C base object. Same
 // zero-init sequence and defaults as the default ctor, but also clears +0x84,
@@ -224,7 +217,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     field_ec = -1;
     field_f7 = 0;
     if (field_1c != 0 && *(char*)field_1c != 0)
-        ((C_cluster_49F630*)0x66ea48)->M_49F650((void*)this, 0, 0);
+        ((C_cluster_49F630*)0x66ea48)->M_49F650((T49F650Key*)this, 0, 0);
 }
 
 // Minimal owner of the 0x4A2AC0 setup method (the full 0x622060 class is still

@@ -189,14 +189,8 @@ public:
 };
 
 // Callees of the picture setter, matched elsewhere and called on this object.
-class C_TRIBE_Screen_Options {
-public:
-    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-};
-class C_pnl_pic {
-public:
-    void M_4B83D0();
-};
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "ui/C_pnl_pic.hpp"
 class T4B81C0 {
 public:
     int M_4B81C0();

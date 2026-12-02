@@ -2,6 +2,13 @@
 #pragma intrinsic(strcmp)
 
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern int __cdecl sub_5F90B0(int a1);
+
+MATCH_FUNC(0x49F620)
+int C_cluster_49F630::Get_49F620()
+{
+    return current_10;
+}
 
 // 0x49F650 — when the 0x49FA50 name scan misses, allocate a 0x0C-byte node,
 // record the key object, register it through 0x5BE8D0(0) and splice it into
@@ -11,13 +18,13 @@ extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 MATCH_FUNC(0x49F650)
 int C_cluster_49F630::M_49F650(T49F650Key* key, int a2, int a3)
 {
-    int name = ((T49F650Key*)key)->Get_4A2060();
+    const char* name = (const char*)key->Get_4A2060();
     if (M_49FA50(name) == 0)
     {
         S49FA50Node* n = (S49FA50Node*)sub_5F8FF0(1, 0xC);
         if (n == 0)
             return 0;
-        n->field_0 = (int)key;
+        n->field_0 = key;
         key->SetIndex_5BE8D0(0);
         n->field_4 = head_14->field_4;
         n->field_8 = head_14;
@@ -27,6 +34,42 @@ int C_cluster_49F630::M_49F650(T49F650Key* key, int a2, int a3)
     }
     if (a2 != 0)
         Hook_49FB00((int)key, a3);
+    return 1;
+}
+
+// 0x49F730 — clear every slot word that still names the given panel:
+// +0x10 first, then +0x04/+0x08/+0x0C/+0x1C.
+MATCH_FUNC(0x49F730)
+void C_cluster_49F630::M_49F730(int panel)
+{
+    if (current_10 == panel)
+        current_10 = 0;
+    if (field_04 == panel)
+        field_04 = 0;
+    if (field_08 == panel)
+        field_08 = 0;
+    if (field_0c == panel)
+        field_0c = 0;
+    if (field_1c == panel)
+        field_1c = 0;
+}
+
+// 0x49F960 — unlink the node registered under the given name, run the panel's
+// deleting destructor and free the node. 1 when a node was removed.
+MATCH_FUNC(0x49F960)
+int C_cluster_49F630::M_49F960(const char* name)
+{
+    if (name == 0)
+        return 0;
+    S49FA50Node* node = M_49FA50(name);
+    if (node == 0)
+        return 0;
+    count_18--;
+    node->field_4->field_8 = node->field_8;
+    node->field_8->field_4 = node->field_4;
+    if (node->field_0)
+        node->field_0->Vt_00(1);
+    sub_5F90B0((int)node);
     return 1;
 }
 
@@ -64,20 +107,20 @@ void C_global_66EA48::Hook_5BE8D0(int index)
 }
 
 MATCH_FUNC(0x49FA50)
-int C_cluster_49F630::M_49FA50(int name)
+S49FA50Node* C_cluster_49F630::M_49FA50(const char* name)
 {
     if (name == 0)
         return 0;
     S49FA50Node* n = head_14->field_8;
     while (n != head_14)
     {
-        if (strcmp((char*)((T49F650Key*)n->field_0)->Get_4A2060(), (char*)name) == 0)
+        if (strcmp((char*)n->field_0->Get_4A2060(), name) == 0)
             break;
         n = n->field_8;
     }
     if (n != head_14 &&
-        strcmp((char*)((T49F650Key*)n->field_0)->Get_4A2060(), (char*)name) == 0)
-        return (int)n;
+        strcmp((char*)n->field_0->Get_4A2060(), name) == 0)
+        return n;
     return 0;
 }
 
@@ -88,7 +131,7 @@ int C_cluster_49F630::M_49F9C0(T49F650Key* key)
 {
     if (key != 0)
     {
-        int name = key->Get_4A2060();
+        const char* name = (const char*)key->Get_4A2060();
         if (M_49FA50(name) != 0)
             return 1;
     }

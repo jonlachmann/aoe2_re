@@ -3,14 +3,8 @@
 // Callee identities for the rectangle layout: the origin setter is the matched
 // 4A0630 on the screen-options base, and the rectangle fixup is the matched
 // 4B8A80 on the picture shape this object shares.
-class C_TRIBE_Screen_Options {
-public:
-    void M_4A0630(int a1, int a2, int a3, int a4);
-};
-class C_pnl_pic {
-public:
-    void M_4B8A80();
-};
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "ui/C_pnl_pic.hpp"
 
 // 0x4B8910 — recompute the scrollbar rectangles after forwarding the four
 // origin/size words to 4A0630. Mode +0x1B8 == 1 lays the vertical arrangement

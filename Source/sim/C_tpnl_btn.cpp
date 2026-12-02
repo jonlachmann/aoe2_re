@@ -7,20 +7,8 @@ extern int (__stdcall *g_61C3C8)();
 // draw_5A6030 dereferences 32-bit guest pointers and calls GDI directly; it is
 // compiled only for VC6 matching. The native matched build keeps its previous
 // behaviour (no definition; the slot stays with the guest image).
-// Draw-surface methods (bodies in Source/gfx/draw_area.cpp; same signatures so
-// the symbols resolve to those definitions). +0x38 is the cached GDI DC.
-class TDrawArea {
-public:
-    char pad_00[0x38];
-    int field_38;             // +0x38 cached DC
-
-    void SetClipRect_460660(const int* rect);
-    void SetClipBounds_460740(int left, int top, int right, int bottom);
-    int Lock_45FD90(int unused, int flags);
-    int GetDC_45FE50(int unused);
-    void Unlock_45FE10(int unused);
-    void ReleaseDC_45FEA0(int unused);
-};
+// Draw surface: +0x38 (field_38) is the cached GDI DC.
+#include "gfx/TDrawArea.hpp"
 
 // Parent panel: slot 13 (+0x34) redraws a rect.
 class C_tpnl_btn_parent {

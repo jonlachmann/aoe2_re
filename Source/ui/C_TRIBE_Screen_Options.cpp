@@ -248,7 +248,7 @@ void C_TRIBE_Screen_Options::M_4A07A0(int v)
     }
     this->Hook_4A1CD0();
     if (field_40)
-        field_40->Vt_08(1);
+        field_40->slot_08(1);
 }
 
 MATCH_FUNC(0x4A0C60)
@@ -291,13 +291,13 @@ int C_TRIBE_Screen_Options::M_4364F0(int a, int b)
 MATCH_FUNC(0x4474F0)
 int C_TRIBE_Screen_Options::Get_4474F0()
 {
-    return *(int*)((char*)this + 0xfc);
+    return field_FC;
 }
 
 MATCH_FUNC(0x447500)
 int C_TRIBE_Screen_Options::Get_447500()
 {
-    return *(int*)((char*)this + 0xf8);
+    return field_F8;
 }
 
 MATCH_FUNC(0x4A0BB0)
@@ -319,10 +319,10 @@ void C_TRIBE_Screen_Options::M_4A2040(int a, int b)
 MATCH_FUNC(0x4A22F0)
 void C_TRIBE_Screen_Options::Get_4A22F0(int* out)
 {
-    out[0] = *(int*)((char*)this + 0x90);
-    out[1] = *(int*)((char*)this + 0x94);
-    out[2] = *(int*)((char*)this + 0x98);
-    out[3] = *(int*)((char*)this + 0x9c);
+    out[0] = field_90;
+    out[1] = field_94;
+    out[2] = field_98;
+    out[3] = field_9C;
 }
 
 // 0x4A2F90 — panel_ez::draw_background(alt). Open the draw cycle (slot +0x28),
@@ -462,11 +462,11 @@ void C_TRIBE_Screen_Options::M_4A0780(unsigned char v)
 // every node object (other than item/skip) with a higher +0xE0 priority whose
 // rect overlaps item's rect, testing q-in-r first, then r-in-q.
 MATCH_FUNC(0x4A0920)
-void C_TRIBE_Screen_Options::M_4A0920(T4A2280Obj* item, T4A2280Obj* skip, int arg)
+void C_TRIBE_Screen_Options::M_4A0920(C_TRIBE_Screen_Options* item, C_TRIBE_Screen_Options* skip, int arg)
 {
     TPanelRect r = *(TPanelRect*)&item->field_24;
     for (T4A2280Node* n = field_58; n; n = n->field_8) {
-        T4A2280Obj* o = n->field_0;
+        C_TRIBE_Screen_Options* o = n->field_0;
         if (o == item || o == skip || o->field_e0 <= item->field_e0)
             continue;
         TPanelRect q = *(TPanelRect*)&o->field_24;
@@ -476,7 +476,7 @@ void C_TRIBE_Screen_Options::M_4A0920(T4A2280Obj* item, T4A2280Obj* skip, int ar
             && ((q.top >= r.top && q.top <= r.bottom)
                 || (q.bottom >= r.top && q.bottom <= r.bottom)
                 || (q.top < r.top && q.bottom > r.bottom))) {
-            o->Vt_08(arg);
+            o->slot_08(arg);
             continue;
         }
         if (((r.left >= q.left && r.left <= q.right)
@@ -485,7 +485,7 @@ void C_TRIBE_Screen_Options::M_4A0920(T4A2280Obj* item, T4A2280Obj* skip, int ar
             && ((r.top >= q.top && r.top <= q.bottom)
                 || (r.bottom >= q.top && r.bottom <= q.bottom)
                 || (r.top < q.top && r.bottom > q.bottom)))
-            o->Vt_08(arg);
+            o->slot_08(arg);
     }
 }
 
@@ -495,7 +495,7 @@ void C_TRIBE_Screen_Options::M_4A2280()
     T4A2280Node* n = field_58;
     while (n)
     {
-        n->field_0->Vt_56();
+        n->field_0->slot_56();
         n = n->field_8;
     }
 }
@@ -506,7 +506,7 @@ void C_TRIBE_Screen_Options::M_4A22D0()
     T4A2280Node* n = field_58;
     while (n)
     {
-        n->field_0->Vt_59();
+        n->field_0->slot_59();
         n = n->field_8;
     }
 }
@@ -517,7 +517,7 @@ MATCH_FUNC(0x4A0AB0)
 void C_TRIBE_Screen_Options::M_4A0AB0(int* a1)
 {
     struct Quad { int a, b, c, d; };
-    Quad* q = (Quad*)((char*)this + 0x24);
+    Quad* q = (Quad*)field_24;
     Quad old = *q;
     *q = *(Quad*)a1;
     slot_12();
@@ -590,17 +590,17 @@ void C_TRIBE_Screen_Options::M_4A0630(int a1, int a2, int a3, int a4)
     field_24[1] = a2;
     field_24[2] = right;
     field_24[3] = bottom;
-    R4A0630Target* t = (R4A0630Target*)field_40;
+    C_TRIBE_Screen_Options* t = field_40;
     if (t != 0 && field_F5 != 0)
     {
-        if (a1 < t->field_24)
-            field_24[0] = t->field_24;
-        if (a2 < t->field_28)
-            field_24[1] = t->field_28;
-        if (right > t->field_2c)
-            field_24[2] = t->field_2c;
-        if (bottom > t->field_30)
-            field_24[3] = t->field_30;
+        if (a1 < t->field_24[0])
+            field_24[0] = t->field_24[0];
+        if (a2 < t->field_24[1])
+            field_24[1] = t->field_24[1];
+        if (right > t->field_24[2])
+            field_24[2] = t->field_24[2];
+        if (bottom > t->field_24[3])
+            field_24[3] = t->field_24[3];
     }
     if (field_24[0] < 0)
         field_24[0] = 0;
@@ -762,18 +762,18 @@ MATCH_FUNC(0x4A0460)
 int C_TRIBE_Screen_Options::M_4A0460(int a1, int a2, int a3, int a4, int a5,
                                      int a6, int a7)
 {
-    *(int*)((char*)this + 0x40) = a2;
-    *(int*)((char*)this + 0x20) = a1;
-    if (*(int*)((char*)this + 0x34) == 0)
+    field_40 = (C_TRIBE_Screen_Options*)a2;
+    field_20 = (TField20Obj*)a1;
+    if (field_34 == 0)
     {
-        *(int*)((char*)this + 0xa0) = a3;
-        *(int*)((char*)this + 0xa4) = a4;
-        *(int*)((char*)this + 0xb0) = a5;
-        *(int*)((char*)this + 0xb4) = a5;
-        *(int*)((char*)this + 0xa8) = 0;
-        *(int*)((char*)this + 0xac) = 0;
-        *(int*)((char*)this + 0xb8) = a6;
-        *(int*)((char*)this + 0xbc) = a6;
+        field_A0 = a3;
+        field_A4 = a4;
+        field_B0 = a5;
+        field_B4 = a5;
+        field_A8 = 0;
+        field_AC = 0;
+        field_B8 = a6;
+        field_BC = a6;
     }
     TField20Obj* p20 = (TField20Obj*)a1;
     if (p20 != 0)
@@ -781,31 +781,30 @@ int C_TRIBE_Screen_Options::M_4A0460(int a1, int a2, int a3, int a4, int a5,
     else
         slot_20(0, 0);
     slot_04(a7);
-    int* existing = (int*)field_54;
+    T4A2280Node* existing = field_54;
     field_68 = 0;
     if (existing == 0)
     {
-        int* n = (int*)sub_5F8FF0(1, 0xc);
+        T4A2280Node* n = (T4A2280Node*)sub_5F8FF0(1, 0xc);
         field_54 = n;
         if (n == 0)
             return 0;
-        *n = (int)this;
-        *(int*)((char*)field_54 + 4) = 0;
-        *(int*)((char*)field_54 + 8) = 0;
-        if (*(int*)((char*)this + 0x40) != 0)
-            ((T4A2280Obj*)*(int*)((char*)this + 0x40))->M_4A0530(
-                (int)field_54, 0, 0);
+        n->field_0 = this;
+        field_54->field_4 = 0;
+        field_54->field_8 = 0;
+        if (field_40 != 0)
+            field_40->Insert_4A0530(field_54, 0, 0);
     }
     return 1;
 }
 #include "ui/S49GetBulk.hpp"
 class S47D9F0 { public: int Get_47D9F0(); };
 class C_cluster_47DA00 { public: int Get_47DA00(); };
-class C_vt61CE24 { public: int Get_48F970(); };
+// 0x48F970 (return +0x04) is COMDAT-folded; not a C_vt61CE24 view here.
+class S48F970Get { public: int Get_48F970(); };
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 // 0x4A1C10 is called as a thiscall member here (ecx = this, unused by it).
 struct TSplit { int Split_4A1C10(int flags, int packed, int* pt, int* ctrl, int* shift); };
-struct TInputNode { TInputDisp* obj; TInputNode* next; };
 
 // 0x4A1C10 — split a packed short pair into the two caller-provided outputs:
 // the low word goes to a3[0] and the high word to a3[1], each corrected by
@@ -846,7 +845,7 @@ int C_TRIBE_Screen_Options::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     unsigned msg = a3;
     int ctrl;
     int shift;
-    TInputDisp* t;
+    C_TRIBE_Screen_Options* t;
     switch (msg)
     {
     case 0x200: case 0x201: case 0x202: case 0x203: case 0x204:
@@ -858,29 +857,29 @@ int C_TRIBE_Screen_Options::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
             break;
         int pt[2];
         ((TSplit*)this)->Split_4A1C10(a4, a5, pt, &ctrl, &shift);
-        if (((C_vt61CE24*)ADDR(0x66ea48))->Get_48F970() != 0)
-            t = (TInputDisp*)((C_vt61CE24*)ADDR(0x66ea48))->Get_48F970();
+        if (((S48F970Get*)ADDR(0x66ea48))->Get_48F970() != 0)
+            t = (C_TRIBE_Screen_Options*)((S48F970Get*)ADDR(0x66ea48))->Get_48F970();
         else if (((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (TInputDisp*)((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0();
+            t = (C_TRIBE_Screen_Options*)((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0();
         else if (((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00() != 0)
-            t = (TInputDisp*)((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00();
+            t = (C_TRIBE_Screen_Options*)((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00();
         else
-            t = (TInputDisp*)this;
+            t = this;
         switch (msg)
         {
-        case 0x200: return t->Vt_29(pt[0], pt[1], ctrl, shift);
-        case 0x201: return t->Vt_28(1, pt[0], pt[1], ctrl, shift);
-        case 0x202: return t->Vt_30(1, pt[0], pt[1], ctrl, shift);
-        case 0x203: return t->Vt_31(1, pt[0], pt[1], ctrl, shift);
-        case 0x204: return t->Vt_28(2, pt[0], pt[1], ctrl, shift);
-        case 0x205: return t->Vt_30(2, pt[0], pt[1], ctrl, shift);
-        case 0x206: return t->Vt_31(2, pt[0], pt[1], ctrl, shift);
-        case 0x20a: return t->Vt_32(msg, a4, a5);
-        case 0x207: return t->Vt_28(3, pt[0], pt[1], ctrl, shift);
-        case 0x208: return t->Vt_30(3, pt[0], pt[1], ctrl, shift);
-        case 0x209: return t->Vt_31(3, pt[0], pt[1], ctrl, shift);
-        case 0x20b: return t->Vt_34(msg, a4, a5);
-        case 0x20c: return t->Vt_34(msg, a4, a5);
+        case 0x200: return t->slot_29(pt[0], pt[1], ctrl, shift);
+        case 0x201: return t->slot_28(1, pt[0], pt[1], ctrl, shift);
+        case 0x202: return t->slot_30(1, pt[0], pt[1], ctrl, shift);
+        case 0x203: return t->slot_31(1, pt[0], pt[1], ctrl, shift);
+        case 0x204: return t->slot_28(2, pt[0], pt[1], ctrl, shift);
+        case 0x205: return t->slot_30(2, pt[0], pt[1], ctrl, shift);
+        case 0x206: return t->slot_31(2, pt[0], pt[1], ctrl, shift);
+        case 0x20a: return t->slot_32(msg, a4, a5);
+        case 0x207: return t->slot_28(3, pt[0], pt[1], ctrl, shift);
+        case 0x208: return t->slot_30(3, pt[0], pt[1], ctrl, shift);
+        case 0x209: return t->slot_31(3, pt[0], pt[1], ctrl, shift);
+        case 0x20b: return t->slot_34(msg, a4, a5);
+        case 0x20c: return t->slot_34(msg, a4, a5);
         }
     }
     case 0x100: case 0x102: case 0x104:
@@ -889,33 +888,33 @@ int C_TRIBE_Screen_Options::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
             || ((S49GetBulk*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         if (((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (TInputDisp*)((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0();
+            t = (C_TRIBE_Screen_Options*)((S47D9F0*)ADDR(0x66ea48))->Get_47D9F0();
         else if (((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00() != 0)
-            t = (TInputDisp*)((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00();
+            t = (C_TRIBE_Screen_Options*)((C_cluster_47DA00*)ADDR(0x66ea48))->Get_47DA00();
         else
-            t = (TInputDisp*)this;
+            t = this;
         if (msg != 0x100 && msg != 0x104)
-            return t->Vt_23(a4, a5);
+            return t->slot_23(a4, a5);
         int alt = GetKeyState(0x12) < 0;
         ctrl = GetKeyState(0x11) < 0;
         shift = GetKeyState(0x10) < 0;
-        return t->Vt_22(a4, a5, alt, ctrl, shift);
+        return t->slot_22(a4, a5, alt, ctrl, shift);
     }
     default:
     {
-        for (TInputNode* n = (TInputNode*)field_5C; n; n = n->next)
+        for (T4A2280Node* n = field_5C; n; n = n->field_4)
         {
-            int r = n->obj->Vt_18(a2, msg, a4, a5);
+            int r = n->field_0->M_4A0CD0(a2, msg, a4, a5);
             if (r)
                 return r;
         }
         switch (msg)
         {
-        case 0x111: return ((TInputDisp*)this)->Vt_24(a4, a5);
-        case 0x113: return ((TInputDisp*)this)->Vt_26(a4, a5);
+        case 0x111: return slot_24(a4, a5);
+        case 0x113: return slot_26(a4, a5);
         case 0x114: case 0x115:
-            return ((TInputDisp*)this)->Vt_27(a4 & 0xffff, a4 >> 16);
-        case 0x400: return ((TInputDisp*)this)->Vt_25(a4, a5);
+            return slot_27(a4 & 0xffff, a4 >> 16);
+        case 0x400: return slot_25(a4, a5);
         }
     }
     }
@@ -1356,7 +1355,7 @@ int C_TRIBE_Screen_Options::Resize_4A11F0(int w, int h)
     {
         for (T4A2280Node* n = field_58; n; n = n->field_8)
         {
-            int res = n->field_0->Vt_20(w, h);
+            int res = n->field_0->slot_20(w, h);
             if (res)
                 return res;
         }
@@ -1370,7 +1369,7 @@ int C_TRIBE_Screen_Options::Resize_4A11F0(int w, int h)
 // the first node with a higher priority (or after the +0x5C tail), with
 // +0x3C held at 0 meanwhile.
 MATCH_FUNC(0x4A1EA0)
-void C_TRIBE_Screen_Options::SetChildOrder_4A1EA0(T4A2280Obj* child,
+void C_TRIBE_Screen_Options::SetChildOrder_4A1EA0(C_TRIBE_Screen_Options* child,
                                                   unsigned char mode, short pos)
 {
     T4A2280Node* n;
@@ -1613,65 +1612,6 @@ int C_TRIBE_Screen_Options::M_4A5640(int a1, T4A5640Scroll** out, int a3,
     return 1;
 }
 
-// Panel-shaped object as seen by 0x4A1BE0/0x4A1DD0/0x4A1FF0: the +0x40
-// parent's slot +0xC4, a child's focus slot +0xD0 and tab-link slot +0xD4.
-class TPanelVt {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual int Vt_49(int a1, int a2, int a3, int a4);   // +0xC4
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52(int on);                          // +0xD0 focus
-    virtual void Vt_53(TPanelVt* prev, TPanelVt* next);  // +0xD4 tab links
-};
 class C_cluster_66EA48 { public: void Set_5BE8D0(void* panel); };
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
@@ -1697,9 +1637,9 @@ int C_TRIBE_Screen_Options::MouseDown_4A16C0(int button, int x, int y,
     {
         if (!slot_51(x, y))
             return 0;
-        for (TInputNode* n = (TInputNode*)field_5C; n; n = n->next)
+        for (T4A2280Node* n = field_5C; n; n = n->field_4)
         {
-            res = n->obj->Vt_28(button, x, y, ctrl, shift);
+            res = n->field_0->slot_28(button, x, y, ctrl, shift);
             if (res)
                 return res;
         }
@@ -1713,7 +1653,7 @@ int C_TRIBE_Screen_Options::MouseDown_4A16C0(int button, int x, int y,
         field_D8 = timeGetTime();
         field_F0 = 1;
         if (field_74 && field_40 && field_F1 == 1)
-            ((C_TRIBE_Screen_Options*)field_40)->SetCurrChild_4A1DD0((TPanelVt*)this);
+            field_40->SetCurrChild_4A1DD0((C_TRIBE_Screen_Options*)this);
     }
     if (!field_80)
         return 0;
@@ -1739,9 +1679,9 @@ int C_TRIBE_Screen_Options::MouseMove_4A1830(int x, int y, int ctrl, int shift)
     {
         if (!slot_51(x, y))
             return 0;
-        for (TInputNode* n = (TInputNode*)field_5C; n; n = n->next)
+        for (T4A2280Node* n = field_5C; n; n = n->field_4)
         {
-            int res = n->obj->Vt_29(x, y, ctrl, shift);
+            int res = n->field_0->slot_29(x, y, ctrl, shift);
             if (res)
                 return res;
         }
@@ -1786,9 +1726,9 @@ int C_TRIBE_Screen_Options::MouseUp_4A19E0(int button, int x, int y,
     {
         if (!slot_51(x, y))
             return 0;
-        for (TInputNode* n = (TInputNode*)field_5C; n; n = n->next)
+        for (T4A2280Node* n = field_5C; n; n = n->field_4)
         {
-            int res = n->obj->Vt_30(button, x, y, ctrl, shift);
+            int res = n->field_0->slot_30(button, x, y, ctrl, shift);
             if (res)
                 return res;
         }
@@ -1816,7 +1756,7 @@ MATCH_FUNC(0x4A1BE0)
 int C_TRIBE_Screen_Options::Forward_4A1BE0(int a1, int a2, int a3, int a4)
 {
     if (field_40)
-        return ((TPanelVt*)field_40)->Vt_49(a1, a2, a3, a4);
+        return field_40->slot_49(a1, a2, a3, a4);
     return 0;
 }
 
@@ -1826,10 +1766,10 @@ int C_TRIBE_Screen_Options::Forward_4A1BE0(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4A1C70)
 int C_TRIBE_Screen_Options::CaptureMouse_4A1C70()
 {
-    if (((C_vt61CE24*)ADDR(0x66ea48))->Get_48F970()
-        && ((C_vt61CE24*)ADDR(0x66ea48))->Get_48F970() != (int)this)
+    if (((S48F970Get*)ADDR(0x66ea48))->Get_48F970()
+        && ((S48F970Get*)ADDR(0x66ea48))->Get_48F970() != (int)this)
         return 0;
-    if (((C_vt61CE24*)ADDR(0x66ea48))->Get_48F970() == (int)this)
+    if (((S48F970Get*)ADDR(0x66ea48))->Get_48F970() == (int)this)
         return 1;
     SetCapture(*(void**)((char*)field_20 + 4));
     ((C_cluster_66EA48*)ADDR(0x66ea48))->Set_5BE8D0(this);
@@ -1850,26 +1790,26 @@ int C_TRIBE_Screen_Options::Contains_4A1D10(int x, int y)
 // 0x4A1DD0 — set the focused child (+0x3C): the old one loses focus and the
 // new one gains it through slot +0xD0 while +0x78 is set.
 MATCH_FUNC(0x4A1DD0)
-void C_TRIBE_Screen_Options::SetCurrChild_4A1DD0(TPanelVt* child)
+void C_TRIBE_Screen_Options::SetCurrChild_4A1DD0(C_TRIBE_Screen_Options* child)
 {
-    if (child == (TPanelVt*)field_3C)
+    if (child == (C_TRIBE_Screen_Options*)field_3C)
         return;
     if (field_3C && field_78)
-        ((TPanelVt*)field_3C)->Vt_52(0);
+        ((C_TRIBE_Screen_Options*)field_3C)->slot_52(0);
     field_3C = (int)child;
     if (child && field_78)
-        child->Vt_52(1);
+        child->slot_52(1);
 }
 
 // 0x4A1FF0 — link a ring of n panels: each gets (previous, next) through
 // slot +0xD4, wrapping at both ends. `this` is unused (`ret 8`).
 MATCH_FUNC(0x4A1FF0)
-void __stdcall sub_4A1FF0(TPanelVt** list, short n)
+void __stdcall sub_4A1FF0(C_TRIBE_Screen_Options** list, short n)
 {
     for (int i = 0; i < n; i++)
     {
-        TPanelVt* prev = i == 0 ? list[n - 1] : list[i - 1];
-        TPanelVt* next = i == n - 1 ? list[0] : list[i + 1];
-        list[i]->Vt_53(prev, next);
+        C_TRIBE_Screen_Options* prev = i == 0 ? list[n - 1] : list[i - 1];
+        C_TRIBE_Screen_Options* next = i == n - 1 ? list[0] : list[i + 1];
+        list[i]->slot_53(prev, next);
     }
 }

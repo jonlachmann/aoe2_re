@@ -193,7 +193,7 @@ int C_mouseptr::LoadCursors_48A8C0(char* name, int id, int keep)
                 return 0;
         }
         for (i = 0; i < count_14; i++) {
-            surf_18[i]->M_460180(0, 0);
+            surf_18[i]->Fill_460180(0, 0);
             surf_18[i]->SetMode_460EC0(1, 0);
             if (i < count_10) {
                 if (surf_18[i]->Lock_45FD90((int)ADDR(0x65320c), 1)) {
@@ -373,14 +373,14 @@ void C_mouseptr::Draw_48B000(int force)
         return;
     field_150 = now;
     if (field_c4 != 0 && field_128 != field_130) {
-        hr = field_128->lpVtbl->Blt(field_128, &rect_108, surf_8->dds_3c, &rect_c8, 0x1000000, 0);
+        hr = field_128->lpVtbl->Blt(field_128, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             return;
         }
     }
     if (field_14c != 0) {
-        hr = surf_8->dds_3c->lpVtbl->Blt(surf_8->dds_3c, &rect_f8, field_12c, &rect_d8, 0x1000000, 0);
+        hr = ((TMPSurf*)surf_8->field_3C)->lpVtbl->Blt((TMPSurf*)surf_8->field_3C, &rect_f8, field_12c, &rect_d8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             return;
@@ -413,7 +413,7 @@ void C_mouseptr::Draw_48B000(int force)
         if (field_68 == 0) {
             surf_18[field_9c]->SetMode_460EC0(1, 0);
             hr = field_12c->lpVtbl->BltFast(field_12c, rect_d8.left, rect_d8.top,
-                                            surf_18[field_9c]->dds_3c, &rect_e8, 0x11);
+                                            (TMPSurf*)surf_18[field_9c]->field_3C, &rect_e8, 0x11);
             if (hr != 0) {
                 field_154 = hr;
                 return;
@@ -446,7 +446,7 @@ void C_mouseptr::Erase_48B300()
     if (field_134 == 0 || field_0 == 0 || field_138 == 0 || field_c4 == 0
         || field_128 == field_130)
         return;
-    hr = field_128->lpVtbl->Blt(field_128, &rect_108, surf_8->dds_3c, &rect_c8, 0x1000000, 0);
+    hr = field_128->lpVtbl->Blt(field_128, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
     if (hr != 0) {
         field_154 = hr;
         return;
@@ -497,13 +497,13 @@ void C_mouseptr::DrawPrimary_48B5B0()
         }
     }
     if (field_c4 != 0) {
-        hr = field_128->lpVtbl->Blt(field_128, &rect_108, surf_8->dds_3c, &rect_c8, 0x1000000, 0);
+        hr = field_128->lpVtbl->Blt(field_128, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             return;
         }
         if (field_128 != field_130) {
-            hr = field_130->lpVtbl->Blt(field_130, &rect_108, surf_8->dds_3c, &rect_c8, 0x1000000, 0);
+            hr = field_130->lpVtbl->Blt(field_130, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
             if (hr != 0) {
                 field_154 = hr;
                 return;
@@ -511,7 +511,7 @@ void C_mouseptr::DrawPrimary_48B5B0()
         }
     }
     if (field_14c != 0) {
-        hr = surf_8->dds_3c->lpVtbl->Blt(surf_8->dds_3c, &rect_f8, field_130, &rect_d8, 0x1000000, 0);
+        hr = ((TMPSurf*)surf_8->field_3C)->lpVtbl->Blt((TMPSurf*)surf_8->field_3C, &rect_f8, field_130, &rect_d8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             field_154 = MapError_48B8D0(hr);
@@ -524,7 +524,7 @@ void C_mouseptr::DrawPrimary_48B5B0()
         if (field_68 == 0) {
             surf_18[field_9c]->SetMode_460EC0(1, 0);
             hr = field_130->lpVtbl->BltFast(field_130, rect_d8.left, rect_d8.top,
-                                            surf_18[field_9c]->dds_3c, &rect_e8, 0x11);
+                                            (TMPSurf*)surf_18[field_9c]->field_3C, &rect_e8, 0x11);
             if (hr != 0) {
                 field_154 = hr;
                 return;

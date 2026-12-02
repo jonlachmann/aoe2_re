@@ -58,24 +58,10 @@ class T4060A0 {
 public:
     unsigned char Other_4060A0();
 };
-class S4089C0 {
-public:
-    char pad_00[0x130];
-    T4060A0* field_130;           // +0x130
-    bool M_4089C0();
-};
 
 // Scalar deleting destructor wrappers.
 extern int __cdecl sub_5F90B0(int a1);
 
-class Td407dc0 {
-public:
-    void Other_407dc0();
-};
-class Sd407D30 {
-public:
-    Sd407D30* D_407D30(int flags);
-};
 
 class Td40bce0 {
 public:
@@ -145,23 +131,11 @@ class Tc4060B0 {
 public:
     int Other_4060B0(int a1);
 };
-class Sc408C20 {
-public:
-    char pad_00[0x130];
-    Tc4060B0* field_130;          // +0x130
-    int M_408C20(int a1);
-};
 
 // 0x408830 — conditional call on the object referenced at +0x130.
 class T405F00 {
 public:
     void Hook_405F00(int a1);     // unresolved callee at 0x405F00
-};
-class Sc408830 {
-public:
-    char pad_00[0x130];
-    void* field_130;              // +0x130
-    void M_408830(int a1);
 };
 
 // 0x408880 — conditional call on the object referenced at +0x130.
@@ -169,42 +143,36 @@ class T405F50 {
 public:
     void Hook_405F50(int a1);     // unresolved callee at 0x405F50
 };
-class Sc408880 {
-public:
-    char pad_00[0x130];
-    void* field_130;              // +0x130
-    void M_408880(int a1);
-};
 MATCH_FUNC(0x407D30)
-Sd407D30* Sd407D30::D_407D30(int flags)
+C_vt61CE24* C_vt61CE24::D_407D30(int flags)
 {
-    ((Td407dc0*)this)->Other_407dc0();
+    Dtor_407DC0();
     if (flags & 1)
         sub_5F90B0((int)this);
     return this;
 }
 MATCH_FUNC(0x408830)
-void Sc408830::M_408830(int a1)
+void C_vt61CE24::M_408830(int a1)
 {
     if (a1 != 0)
         ((T405F00*)this->field_130)->Hook_405F00(a1);
 }
 MATCH_FUNC(0x408880)
-void Sc408880::M_408880(int a1)
+void C_vt61CE24::M_408880(int a1)
 {
     if (a1 != 0)
         ((T405F50*)this->field_130)->Hook_405F50(a1);
 }
 MATCH_FUNC(0x4089C0)
-bool S4089C0::M_4089C0()
+bool C_vt61CE24::M_4089C0()
 {
-    return this->field_130->Other_4060A0() ? true : false;
+    return ((T4060A0*)this->field_130)->Other_4060A0() ? true : false;
 }
 MATCH_FUNC(0x408C20)
-int Sc408C20::M_408C20(int a1)
+int C_vt61CE24::M_408C20(int a1)
 {
     if (this->field_130)
-        return this->field_130->Other_4060B0(a1);
+        return ((Tc4060B0*)this->field_130)->Other_4060B0(a1);
     return 0;
 }
 MATCH_FUNC(0x40B7B0)
@@ -447,25 +415,25 @@ int C_vt61CE24::M_407C60(int unused)
 MATCH_FUNC(0x407C70)
 float C_vt61CE24::Get_407C70()
 {
-    return *(float*)((char*)this + 0xa4);
+    return field_A4;
 }
 
 MATCH_FUNC(0x407C80)
 float C_vt61CE24::Get_407C80()
 {
-    return *(float*)((char*)this + 0xb8);
+    return field_B8;
 }
 
 MATCH_FUNC(0x407C90)
 void C_vt61CE24::Set_407C90()
 {
-    *(int*)((char*)this + 0xdc) = 0x0;
+    count = 0;
 }
 
 MATCH_FUNC(0x407CA0)
 int C_vt61CE24::Get_407CA0()
 {
-    return *(int*)((char*)this + 0xdc);
+    return count;
 }
 
 MATCH_FUNC(0x407CB0)
@@ -477,13 +445,13 @@ S407CB0Vec3 C_vt61CE24::CopyE4_407CB0()
 MATCH_FUNC(0x407CE0)
 int C_vt61CE24::Get_407CE0()
 {
-    return *(int*)((char*)this + 0x108);
+    return (int)field_108;
 }
 
 MATCH_FUNC(0x407CF0)
 int C_vt61CE24::Get_407CF0()
 {
-    return *(int*)((char*)this + 0x114);
+    return field_114;
 }
 
 MATCH_FUNC(0x407D00)
@@ -585,7 +553,7 @@ unsigned char C_vt61CE24::M_48CB90()
 MATCH_FUNC(0x48CBB0)
 void C_vt61CE24::Set_48CBB0()
 {
-    *(int*)((char*)this + 0xa4) = 0x0;
+    field_A4 = 0.0f;
 }
 
 #define UNIT ((T48CF00Unit*)field_08)
@@ -646,7 +614,7 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
     float oz = field_40;
     T48CF00Tile* oldTile = field_1C;
     char oldC0 = field_C0;
-    if (Vat_118() > 0.0000001f) {
+    if (Get_48E2D0() > 0.0000001f) {
         float w;
         float lox = UNIT->field_34 + 0.01f;
         if (x < lox) {
@@ -727,7 +695,7 @@ double C_vt61CE24::Get_48E2D0()
 MATCH_FUNC(0x48E330)
 void C_vt61CE24::SetByte_48E330(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0xd4) = v;
+    byte_D4 = v;
 }
 
 MATCH_FUNC(0x48E340)
@@ -825,7 +793,7 @@ void C_vt61CE24::M_48F950(int v)
 MATCH_FUNC(0x48F970)
 int C_vt61CE24::Get_48F970()
 {
-    return *(int*)((char*)this + 0x4);
+    return field_04;
 }
 
 MATCH_FUNC(0x4919A0)
@@ -945,7 +913,7 @@ int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
         Vat_27C(lo);
         return 1;
     }
-    float h = Vat_2A8(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    float h = Get_4919A0(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
     Vector3 d;
     d = *target - vec_E4;
     Vector3 dir = d;
@@ -991,7 +959,7 @@ Vector3 C_vt61CE24::Project_492040(Vector3* dir, float t)
         return vec_E4;
     Vector3 p;
     p = ((TPath492040*)field_110)->pos + t * ((TPath492040*)field_110)->vel;
-    float h = Vat_2A8(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    float h = Get_4919A0(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
     if (p.z > h || p.z <= 0.0f)
         p.z = h;
     Vector3 r;
@@ -1409,13 +1377,13 @@ void C_vt61CE24::Set_52B330(unsigned short a, int b)
 MATCH_FUNC(0x52BC80)
 char C_vt61CE24::Get_52BC80()
 {
-    return *(char*)((char*)this + 0x76);
+    return field_76;
 }
 
 MATCH_FUNC(0x52BC90)
 void C_vt61CE24::SetByte_52BC90(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x76) = v;
+    field_76 = v;
 }
 
 MATCH_FUNC(0x52C6A0)

@@ -20,11 +20,12 @@ extern int __stdcall sub_41FAC0(C_vt62C1E0* a1, int a2, int a3, int a4, int a5);
 extern int g_664520;                         // host config pointer slot (0x664520)
 extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "ui/S50GetBulk.hpp"
-class S49F620 { public: int Get_49F620(); };
+#include "ui/C_cluster_49F630.hpp"
 class S4FFDE0 { public: void M_4FFDE0(int v); };
 #include "game/S42D490.hpp"
 class C_cluster_42A9F0 { public: int Get_42D470(); };
-class C_vt61CE24 { public: int Get_48F970(); };
+// 0x48F970 (return +0x04) is COMDAT-folded; not a C_vt61CE24 view here.
+class S48F970Get { public: int Get_48F970(); };
 
 extern "C" void __stdcall Hook_5F8F60(int size);
 extern "C" void __stdcall Hook_433ED0(void* obj);
@@ -54,7 +55,7 @@ static void* GuestPtr(unsigned va)
 }
 
 MATCH_FUNC(0x41FA40)
-void C_vt62C1E0::M_41FA40(int a1)
+void C_vt61DF78::M_41FA40(int a1)
 {
     field_1fc = a1;
     if (a1 != 0)
@@ -68,7 +69,7 @@ void C_vt62C1E0::M_41FA40(int a1)
 }
 
 MATCH_FUNC(0x421A80)
-void C_vt62C1E0::M_421A80(char* src)
+void C_vt61DF78::M_421A80(char* src)
 {
     sub_5FCB40((char*)this + 0x929, src, 0x80);
     ((unsigned char*)this)[0x9a8] = 0;
@@ -79,7 +80,7 @@ void C_vt62C1E0::M_5BAEC0(int a1)
 {
     int old = field_11D0;
     field_11D4 = a1;
-    this->Hook_5BAD80(old);
+    M_5BAD80(old);
 }
 
 MATCH_FUNC(0x5BAEE0)
@@ -89,41 +90,41 @@ void C_vt62C1E0::M_5BAEE0(char* src)
 }
 
 MATCH_FUNC(0x421750)
-float C_vt62C1E0::Get924_421750() { return field_924; }
+float C_vt61DF78::Get924_421750() { return field_924; }
 
 MATCH_FUNC(0x421760)
-int C_vt62C1E0::Get928_421760() { return field_928; }
+int C_vt61DF78::Get928_421760() { return field_928; }
 
 MATCH_FUNC(0x421780)
-int C_vt62C1E0::Get9D4_421780() { return field_9D4; }
+int C_vt61DF78::Get9D4_421780() { return field_9D4; }
 
 MATCH_FUNC(0x4217A0)
-char* C_vt62C1E0::Ptr9A9_4217A0() { return (char*)this + 0x929; }
+char* C_vt61DF78::Ptr9A9_4217A0() { return (char*)this + 0x929; }
 
 MATCH_FUNC(0x4217B0)
-int C_vt62C1E0::Get9A9_4217B0() { return field_9A9; }
+int C_vt61DF78::Get9A9_4217B0() { return field_9A9; }
 
 MATCH_FUNC(0x4217C0)
-int C_vt62C1E0::Get9AA_4217C0() { return field_9AA; }
+int C_vt61DF78::Get9AA_4217C0() { return field_9AA; }
 
 MATCH_FUNC(0x421A60)
-void C_vt62C1E0::Set928_421A60(unsigned char v) { field_928 = v; }
+void C_vt61DF78::Set928_421A60(unsigned char v) { field_928 = v; }
 
 MATCH_FUNC(0x421AB0)
-void C_vt62C1E0::Set9D4_421AB0(int v) { field_9D4 = v; }
+void C_vt61DF78::Set9D4_421AB0(int v) { field_9D4 = v; }
 
 MATCH_FUNC(0x421AC0)
-void C_vt62C1E0::Set9D8_421AC0(int v) { field_9D8 = v; }
+void C_vt61DF78::Set9D8_421AC0(int v) { field_9D8 = v; }
 
 MATCH_FUNC(0x421AD0)
-void C_vt62C1E0::M_421AD0(int v)
+void C_vt61DF78::M_421AD0(int v)
 {
     field_9A9 = (unsigned char)v;
     field_9AA = (v == 0);
 }
 
 MATCH_FUNC(0x421B10)
-void C_vt62C1E0::M_421B10(unsigned char a, unsigned char b, unsigned char c)
+void C_vt61DF78::M_421B10(unsigned char a, unsigned char b, unsigned char c)
 {
     field_9AB = a;
     field_9AC = b;
@@ -131,28 +132,28 @@ void C_vt62C1E0::M_421B10(unsigned char a, unsigned char b, unsigned char c)
 }
 
 MATCH_FUNC(0x421B40)
-void C_vt62C1E0::Set9AE_421B40(unsigned char v) { field_9AE = v; }
+void C_vt61DF78::Set9AE_421B40(unsigned char v) { field_9AE = v; }
 
 MATCH_FUNC(0x421B70)
-void C_vt62C1E0::Set9B1_421B70(unsigned char v) { field_9B1 = v; }
+void C_vt61DF78::Set9B1_421B70(unsigned char v) { field_9B1 = v; }
 
 MATCH_FUNC(0x421C20)
-void C_vt62C1E0::Set9BE_421C20(unsigned char v) { field_9BE = v; }
+void C_vt61DF78::Set9BE_421C20(unsigned char v) { field_9BE = v; }
 
 MATCH_FUNC(0x421CF0)
-void C_vt62C1E0::SetC9_421CF0() { field_9C9 = 1; }
+void C_vt61DF78::SetC9_421CF0() { field_9C9 = 1; }
 
 MATCH_FUNC(0x421D00)
-void C_vt62C1E0::SetCA_421D00() { field_9CA = 1; }
+void C_vt61DF78::SetCA_421D00() { field_9CA = 1; }
 
 MATCH_FUNC(0x421D30)
-void C_vt62C1E0::ClearC9_421D30() { field_9C9 = 0; }
+void C_vt61DF78::ClearC9_421D30() { field_9C9 = 0; }
 
 MATCH_FUNC(0x421D40)
-void C_vt62C1E0::ClearCA_421D40() { field_9CA = 0; }
+void C_vt61DF78::ClearCA_421D40() { field_9CA = 0; }
 
 MATCH_FUNC(0x421D70)
-void C_vt62C1E0::ConditionC9_421D70(unsigned char v)
+void C_vt61DF78::ConditionC9_421D70(unsigned char v)
 {
     if (v != 0)
         SetC9_421CF0();
@@ -161,7 +162,7 @@ void C_vt62C1E0::ConditionC9_421D70(unsigned char v)
 }
 
 MATCH_FUNC(0x421D90)
-void C_vt62C1E0::ConditionCA_421D90(unsigned char v)
+void C_vt61DF78::ConditionCA_421D90(unsigned char v)
 {
     if (v != 0)
         SetCA_421D00();
@@ -170,7 +171,7 @@ void C_vt62C1E0::ConditionCA_421D90(unsigned char v)
 }
 
 MATCH_FUNC(0x422320)
-int C_vt62C1E0::Get_422320() { return field_1090; }
+int C_vt61DF78::Get_422320() { return field_1090; }
 
 // 0x5B5AB0 — format the frame-timing stats: +0x19B8 gets the avg (0x75FF48 == 0,
 // sums / +0x534 count) or max line, +0x430 the avg view time (+0x618 / +0x538).
@@ -476,8 +477,8 @@ void C_vt62C1E0::M_5BCA10(int a1, int a2)
 MATCH_FUNC(0x5BB8A0)
 int C_vt62C1E0::M_5BB8A0(int a1, int a2, int a3, int a4)
 {
-    this->Hook_420BE0(a1, a2, a3, a4);
-    if (field_1d8 != 1)
+    M_420BE0(a1, a2, a3, a4);
+    if (field_1D8 != 1)
         return 1;
     if (field_1460 == 0)
         return 1;
@@ -510,7 +511,7 @@ int __stdcall sub_5BB240(C_vt62C1E0* a1, int a2, unsigned int a3, int a4, int a5
     {
     case 0x201:
     case 0x204:
-        if (a1->field_1d8 == 1)
+        if (a1->field_1D8 == 1)
         {
             a1->Hook_5B4B10(1);
             return 0;
@@ -523,7 +524,7 @@ int __stdcall sub_5BB240(C_vt62C1E0* a1, int a2, unsigned int a3, int a4, int a5
             a1->Hook_421EC0();
         break;
     case 0x200:
-        if (a1->field_1d8 == 1)
+        if (a1->field_1D8 == 1)
             g_61C284(0);
         break;
     }
@@ -709,7 +710,6 @@ class S4FFE00 { public: void M_4FFE00(int v); };                  // free_ui
 class S_5B1CD0 { public: void M_5B1CD0(); };                      // free_sim
 // Unresolved callees (lifted only).
 class T4A5CE0 { public: void M_4A5CE0(int a1, int a2, int a3, int a4, int a5); };
-class C_cluster_49F630 { public: T4A5CE0* M_49F630(int name); int M_49F960(int a1); };
 class T42DBC0 { public: int M_42DBC0(); };                        // [this+0x1B0] screen manager
 class T51D140 { public: char pad_00[0x840]; T51D140(int a1, int a2, int a3, int a4, int a5); };
 class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[0x7f0 - 0xe0]; T4F2390(); };
@@ -718,106 +718,6 @@ class T4F4920 : public T4A5D40 { public: char pad_00[0xdbc]; T4F4920(); };
 class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(int a1); };
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
 class T1B0 { public: char pad_00[0x15f0]; T15F0* field_15f0; T15F0* Get15F0() { return field_15f0; } };
-class S5B1Session {                                                // 0x62C1E0 methods, unresolved
-public:
-    int M_5B8260(char* name, int a2);
-    int M_5BA080(char* name, int a2);
-    int M_5B84F0(char* name, int a2);
-    int M_5B50D0(int a1);
-    void M_5B4590(int a1, char* a2);
-    void M_5B5740();
-};
-// Virtual dispatch through the 0x62C1E0 vtable (+0x20 string getter, +0x158).
-class CvVt62C1E0 {
-public:
-    virtual void vs_000();
-    virtual void vs_004();
-    virtual void vs_008();
-    virtual void vs_00C();
-    virtual void vs_010();
-    virtual void vs_014();
-    virtual void vs_018();
-    virtual void vs_01C();
-    virtual char* GetString_20(int id);   // +0x020 (0x41C900)
-    virtual void vs_024();
-    virtual void vs_028();
-    virtual void vs_02C();
-    virtual void vs_030();
-    virtual void vs_034();
-    virtual void vs_038();
-    virtual void vs_03C();
-    virtual void vs_040();
-    virtual void vs_044();
-    virtual void vs_048();
-    virtual void vs_04C();
-    virtual void vs_050();
-    virtual void vs_054();
-    virtual void vs_058();
-    virtual void vs_05C();
-    virtual void vs_060();
-    virtual void vs_064();
-    virtual void vs_068();
-    virtual void vs_06C();
-    virtual void vs_070();
-    virtual void vs_074();
-    virtual void vs_078();
-    virtual void vs_07C();
-    virtual void vs_080();
-    virtual void vs_084();
-    virtual void vs_088();
-    virtual void vs_08C();
-    virtual void vs_090();
-    virtual void vs_094();
-    virtual void vs_098();
-    virtual void vs_09C();
-    virtual void vs_0A0();
-    virtual void vs_0A4();
-    virtual void vs_0A8();
-    virtual void vs_0AC();
-    virtual void vs_0B0();
-    virtual void vs_0B4();
-    virtual void vs_0B8();
-    virtual void vs_0BC();
-    virtual void vs_0C0();
-    virtual void vs_0C4();
-    virtual void vs_0C8();
-    virtual void vs_0CC();
-    virtual void vs_0D0();
-    virtual void vs_0D4();
-    virtual void vs_0D8();
-    virtual void vs_0DC();
-    virtual void vs_0E0();
-    virtual void vs_0E4();
-    virtual void vs_0E8();
-    virtual void vs_0EC();
-    virtual void vs_0F0();
-    virtual void vs_0F4();
-    virtual void vs_0F8();
-    virtual void vs_0FC();
-    virtual void vs_100();
-    virtual void vs_104();
-    virtual void vs_108();
-    virtual void vs_10C();
-    virtual void vs_110();
-    virtual void vs_114();
-    virtual void vs_118();
-    virtual void vs_11C();
-    virtual void vs_120();
-    virtual void vs_124();
-    virtual void vs_128();
-    virtual void vs_12C();
-    virtual void vs_130();
-    virtual void vs_134();
-    virtual void vs_138();
-    virtual void vs_13C();
-    virtual void vs_140();
-    virtual void vs_144();
-    virtual void vs_148();
-    virtual void vs_14C();
-    virtual void vs_150();
-    virtual void vs_154();
-    virtual void Slot_158();              // +0x158 (0x5BC500)
-};
 
 extern int g_664514, g_664518, g_664520, g_664524, g_664528, g_66452c, g_66450c;
 extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
@@ -846,7 +746,7 @@ extern char* __cdecl sub_5FCC80(char* a1, char* a2);                      // str
 // short -1 (so VC6 shares one -1 register with the +8..+18 dwords) and those
 // five dwords were a loop. memset/strcpy are the inline intrinsics here.
 MATCH_FUNC(0x41B760)
-C_vt62C1E0* C_vt62C1E0::M_41B760(void* parent, int flag)
+C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
 {
     int i;
 #ifdef MATCHED_NATIVE
@@ -1051,47 +951,47 @@ C_vt62C1E0* C_vt62C1E0::M_41B760(void* parent, int flag)
 MATCH_FUNC(0x5B1560)
 void C_vt62C1E0::M_5B1560(int a1)
 {
-    PANELS_5B1560->M_49F960((int)"OKDialog");
-    PANELS_5B1560->M_49F960((int)"YesNoDialog");
-    PANELS_5B1560->M_49F960((int)"RestartDialog");
-    PANELS_5B1560->M_49F960((int)"QuitGameDialog");
-    PANELS_5B1560->M_49F960((int)"CloseProgramDialog");
-    PANELS_5B1560->M_49F960((int)"QuitAndLoadDialog");
-    PANELS_5B1560->M_49F960((int)"ResignDialog");
-    PANELS_5B1560->M_49F960((int)"Quit Dialog");
-    PANELS_5B1560->M_49F960((int)"New Dialog");
-    PANELS_5B1560->M_49F960((int)"Open Dialog");
-    PANELS_5B1560->M_49F960((int)"Load Dialog");
-    PANELS_5B1560->M_49F960((int)"NewSaveDialog");
-    PANELS_5B1560->M_49F960((int)"OpenSaveDialog");
-    PANELS_5B1560->M_49F960((int)"QuitSaveDialog");
-    PANELS_5B1560->M_49F960((int)"RestartReplayDialog");
-    PANELS_5B1560->M_49F960((int)"SessionCancelledOKDialog");
-    PANELS_5B1560->M_49F960((int)"Cancel Dialog");
-    PANELS_5B1560->M_49F960((int)"Help Dialog");
-    PANELS_5B1560->M_49F960((int)"About Dialog");
-    PANELS_5B1560->M_49F960((int)"Send Quick Message Dialog");
-    PANELS_5B1560->M_49F960((int)"Mission Dialog");
-    PANELS_5B1560->M_49F960((int)"Send Message Dialog");
-    PANELS_5B1560->M_49F960((int)"Vote System Dialog");
-    PANELS_5B1560->M_49F960((int)"Diplomacy Dialog");
-    PANELS_5B1560->M_49F960((int)"Menu Dialog");
-    PANELS_5B1560->M_49F960((int)"Objective Dialog");
-    PANELS_5B1560->M_49F960((int)"Object List Dialog");
-    PANELS_5B1560->M_49F960((int)"Save Game Screen");
-    PANELS_5B1560->M_49F960((int)"Load Saved Game Screen");
-    PANELS_5B1560->M_49F960((int)"Load Multiplayer Saved Game Screen");
-    PANELS_5B1560->M_49F960((int)"End Screen");
-    PANELS_5B1560->M_49F960((int)"Aftermath Screen");
-    PANELS_5B1560->M_49F960((int)"Achievements Screen");
-    PANELS_5B1560->M_49F960((int)"Multiplayer Wait Screen");
-    PANELS_5B1560->M_49F960((int)"Multiplayer Disconnect Screen");
-    PANELS_5B1560->M_49F960((int)"Multiplayer Save Game Screen");
-    PANELS_5B1560->M_49F960((int)"One Button Tech Tree Screen");
+    PANELS_5B1560->M_49F960("OKDialog");
+    PANELS_5B1560->M_49F960("YesNoDialog");
+    PANELS_5B1560->M_49F960("RestartDialog");
+    PANELS_5B1560->M_49F960("QuitGameDialog");
+    PANELS_5B1560->M_49F960("CloseProgramDialog");
+    PANELS_5B1560->M_49F960("QuitAndLoadDialog");
+    PANELS_5B1560->M_49F960("ResignDialog");
+    PANELS_5B1560->M_49F960("Quit Dialog");
+    PANELS_5B1560->M_49F960("New Dialog");
+    PANELS_5B1560->M_49F960("Open Dialog");
+    PANELS_5B1560->M_49F960("Load Dialog");
+    PANELS_5B1560->M_49F960("NewSaveDialog");
+    PANELS_5B1560->M_49F960("OpenSaveDialog");
+    PANELS_5B1560->M_49F960("QuitSaveDialog");
+    PANELS_5B1560->M_49F960("RestartReplayDialog");
+    PANELS_5B1560->M_49F960("SessionCancelledOKDialog");
+    PANELS_5B1560->M_49F960("Cancel Dialog");
+    PANELS_5B1560->M_49F960("Help Dialog");
+    PANELS_5B1560->M_49F960("About Dialog");
+    PANELS_5B1560->M_49F960("Send Quick Message Dialog");
+    PANELS_5B1560->M_49F960("Mission Dialog");
+    PANELS_5B1560->M_49F960("Send Message Dialog");
+    PANELS_5B1560->M_49F960("Vote System Dialog");
+    PANELS_5B1560->M_49F960("Diplomacy Dialog");
+    PANELS_5B1560->M_49F960("Menu Dialog");
+    PANELS_5B1560->M_49F960("Objective Dialog");
+    PANELS_5B1560->M_49F960("Object List Dialog");
+    PANELS_5B1560->M_49F960("Save Game Screen");
+    PANELS_5B1560->M_49F960("Load Saved Game Screen");
+    PANELS_5B1560->M_49F960("Load Multiplayer Saved Game Screen");
+    PANELS_5B1560->M_49F960("End Screen");
+    PANELS_5B1560->M_49F960("Aftermath Screen");
+    PANELS_5B1560->M_49F960("Achievements Screen");
+    PANELS_5B1560->M_49F960("Multiplayer Wait Screen");
+    PANELS_5B1560->M_49F960("Multiplayer Disconnect Screen");
+    PANELS_5B1560->M_49F960("Multiplayer Save Game Screen");
+    PANELS_5B1560->M_49F960("One Button Tech Tree Screen");
     if (a1 != 0)
     {
-        PANELS_5B1560->M_49F960((int)"Game Screen");
-        PANELS_5B1560->M_49F960((int)"Combat Comparison Run Screen");
+        PANELS_5B1560->M_49F960("Game Screen");
+        PANELS_5B1560->M_49F960("Combat Comparison Run Screen");
         field_149c = 0;
     }
 }
@@ -1147,13 +1047,13 @@ int C_vt62C1E0::M_5B17D0()
         CV_I32(0x1c90) = 1;
     else
         CV_I32(0x1c90) = 0;
-    char* s = ((CvVt62C1E0*)this)->GetString_20(0x63);
+    char* s = slot08_41C900(0x63);
     if (s != 0 && *s == '0')
         g_65d3e4 = 0;
     if (sub_5FCC80(CV_CFG() + 0x518, (char*)ADDR(0x65d5b4)) != 0
         || sub_5FCC80(CV_CFG() + 0x518, (char*)ADDR(0x65d5ac)) != 0)
     {
-        ((S5B1Session*)this)->M_5B5740();
+        M_5B5740();
         CV_I32(0x60) = 4;
         return 0;
     }
@@ -1169,7 +1069,7 @@ int C_vt62C1E0::M_5B17D0()
                 return 0;
             ((S4FFE00*)p)->M_4FFE00(0x96a);
             ((S49F770*)ADDR(0x66ea48))->M_49F770((int)(size_t)ADDR(0x6547b4), 0);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((int)(size_t)ADDR(0x64d90c));
+            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
         }
         else if (r != 1)
         {
@@ -1189,7 +1089,7 @@ int C_vt62C1E0::M_5B17D0()
                 if (g_664538 != 0)
                 {
                     if (scr != 0)
-                        scr->M_4A5D40(((CvVt62C1E0*)this)->GetString_20(0x7df), 0, 400, 0xbe, 1);
+                        scr->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
                     g_664538 = 0;
                 }
             }
@@ -1202,7 +1102,7 @@ int C_vt62C1E0::M_5B17D0()
                 if (g_664538 != 0)
                 {
                     if (scr != 0)
-                        scr->M_4A5D40(((CvVt62C1E0*)this)->GetString_20(0x7df), 0, 400, 0xbe, 1);
+                        scr->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
                     g_664538 = 0;
                 }
             }
@@ -1212,43 +1112,43 @@ int C_vt62C1E0::M_5B17D0()
     {
         if (CV_U8(0x14a0) != 0)
         {
-            if (!((S5B1Session*)this)->M_5B8260((char*)this + 0x14a0, 1))
+            if (!M_5B8260((char*)this + 0x14a0, 1))
             {
-                if (!((S5B1Session*)this)->M_5B50D0(0))
+                if (!M_5B50D0(0))
                     return 0;
-                T4A5CE0* w = ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((int)(size_t)ADDR(0x652338));
+                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
         }
         else if (CV_U8(0x15a4) != 0)
         {
-            if (!((S5B1Session*)this)->M_5BA080((char*)this + 0x15a4, 0))
+            if (!M_5BA080((char*)this + 0x15a4, 0))
             {
-                if (!((S5B1Session*)this)->M_5B50D0(0))
+                if (!M_5B50D0(0))
                     return 0;
-                T4A5CE0* w = ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((int)(size_t)ADDR(0x652338));
+                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
         }
         else if (CV_U8(0x16a8) != 0)
         {
-            if (!((S5B1Session*)this)->M_5B84F0((char*)this + 0x16a8, 0))
+            if (!M_5B84F0((char*)this + 0x16a8, 0))
             {
-                if (!((S5B1Session*)this)->M_5B50D0(0))
+                if (!M_5B50D0(0))
                     return 0;
-                T4A5CE0* w = ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((int)(size_t)ADDR(0x652338));
+                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
         }
         else if (*(int*)(CV_CFG() + 0x890) == 0)
-            ((S5B1Session*)this)->M_5B4590(0, (char*)ADDR(0x65d5a4));
-        else if (!((S5B1Session*)this)->M_5B50D0(0))
+            M_5B4590(0, (char*)ADDR(0x65d5a4));
+        else if (!M_5B50D0(0))
             return 0;
     }
-    ((CvVt62C1E0*)this)->Slot_158();
+    slot86_4378C0();
     ((S_5B1CD0*)this)->M_5B1CD0();
     return 1;
 }
@@ -1336,11 +1236,6 @@ extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned
 class T5BB_Cfg { public: void M_433ED0(); };
 class T5BB_Game { public: int M_42D490(); };
 class T5BB_Text { public: void M_4FFDE0(char* text); };
-class T5BB_Panels {
-public:
-    T4A5D40* Get_49F620();
-    T5BB_Text* M_49F630(char* name);
-};
 class T5BB_Menu {
 public:
     int M_42F640();
@@ -1370,21 +1265,13 @@ public:
     void M_5C9DC0();
 };
 class T5BB_Ui { public: void M_4DB890(); };
-class T5BB_Self {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual char* GetString_20(int id);
-    virtual void GetText_24(int id, char* buf, int len);
-    void M_5B9DF0();
-};
 class T5B4B10Obj;
 extern T5B4B10Obj* g_75ff3c;
 extern unsigned int g_75ff50;
 #define GAME_5BB ((T5BB_Game*)g_664520)
-#define PANELS_5BB ((T5BB_Panels*)ADDR(0x66ea48))
-#define MENU_5BB ((T5BB_Menu*)CV_PTR(0x1b0))
-#define SCENE_5BB ((T5BB_Scene*)CV_PTR(0x41c))
+#define PANELS_5BB ((C_cluster_49F630*)ADDR(0x66ea48))
+#define MENU_5BB ((T5BB_Menu*)field_1B0)
+#define SCENE_5BB ((T5BB_Scene*)field_41c)
 #endif
 MATCH_FUNC(0x5BB2D0)
 int C_vt62C1E0::M_5BB2D0()
@@ -1412,12 +1299,12 @@ int C_vt62C1E0::M_5BB2D0()
             if (cfg != 0 && *(int*)(cfg + 380) == 0)
                 Hook_5F8F60(2032);
             ((S49F770*)ADDR(0x66ea48))->M_49F770(*(int*)ADDR(0x6504e8), 0);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960(*(int*)ADDR(0x64d90c));
+            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)*(int*)ADDR(0x64d90c));
             if (*(int*)ADDR(0x664538) != 0)
             {
-                if (((S49F620*)ADDR(0x66ea48))->Get_49F620() != 0)
+                if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
                 {
-                    char* v3 = ((C_vt61DF78*)(void*)this)->C_vt61DF78::M_41C900((char*)(void*)this);
+                    char* v3 = ((C_vt61DF78*)(void*)this)->C_vt61DF78::M_41C900((int)(size_t)this);
                     Hook_4A5D40((int)(size_t)v3, (char*)ADDR(0x7df), 0, 400, 190);
                 }
                 *(int*)ADDR(0x664538) = 0;
@@ -1445,7 +1332,7 @@ int C_vt62C1E0::M_5BB2D0()
                 {
                     char v17[2304];
                     ((C_vt61DF78*)(void*)this)->C_vt61DF78::slot09_41C920(
-                        (char*)(size_t)1108, v17, 2304);
+                        1108, v17, 2304);
                     strcat(v17, (char*)ADDR(0x652d84));
                     do
                     {
@@ -1483,7 +1370,7 @@ int C_vt62C1E0::M_5BB2D0()
                                 do
                                 {
                                     void* v10 = *(void**)(*(int*)(v9 + 76) + 4 * v2);
-                                    if (((C_vt61CE24*)v10)->Get_48F970() != 0
+                                    if (((S48F970Get*)v10)->Get_48F970() != 0
                                         && *(int*)((char*)v10 + 1050 * 4) == 0)
                                     {
                                         if (*(int*)(*(int*)(self + 0x41c) + 504) == 0)
@@ -1551,11 +1438,11 @@ int C_vt62C1E0::M_5BB2D0()
     int i;
     if (g_75ff3c != 0 && ((S50GetBulk*)g_75ff3c)->Get_501950() != 0)
         Hook_5B4B10(1);
-    if (CV_I32(0x1c58) != 0)
+    if (field_1C58 != 0)
     {
-        if (timeGetTime() - CV_I32(0x1c5c) > 0x7530)
+        if (timeGetTime() - field_1C5C > 0x7530)
         {
-            CV_I32(0x1c58) = 0;
+            field_1C58 = 0;
             if (((T1B0*)g_664520)->Get15F0()->field_17c == 0)
             {
                 T4F2390* p = new T4F2390();
@@ -1563,18 +1450,18 @@ int C_vt62C1E0::M_5BB2D0()
                 {
                     ((S4FFE00*)p)->M_4FFE00(0x3338);
                     ((S49F770*)ADDR(0x66ea48))->M_49F770((int)(size_t)ADDR(0x6547b4), 0);
-                    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((int)(size_t)ADDR(0x64d90c));
+                    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
                 }
             }
             else
             {
                 ((S49F770*)ADDR(0x66ea48))->M_49F770((int)(size_t)ADDR(0x6504e8), 0);
-                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((int)(size_t)ADDR(0x64d90c));
+                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
                 if (g_664538 != 0)
                 {
-                    T4A5D40* scr = PANELS_5BB->Get_49F620();
+                    T4A5D40* scr = (T4A5D40*)PANELS_5BB->Get_49F620();
                     if (scr != 0)
-                        scr->M_4A5D40(((T5BB_Self*)this)->GetString_20(0x7df), 0, 400, 0xbe, 1);
+                        scr->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
                     g_664538 = 0;
                 }
             }
@@ -1589,35 +1476,35 @@ int C_vt62C1E0::M_5BB2D0()
     int result = ((C_vt61DF78*)(void*)this)->C_vt61DF78::M_420450();
     if (result == 0)
         return result;
-    if (CV_I32(0x1c54) != 0)
+    if (field_1C54 != 0)
         return 0;
     i = 1;
-    CV_I32(0x1c54) = 1;
-    if (CV_I32(0x1d8) == 1 && CV_PTR(0x1460) != 0)
+    field_1C54 = 1;
+    if (field_1D8 == 1 && field_1460 != 0)
     {
-        if (timeGetTime() - CV_I32(0x1470) >= 1000)
+        if (timeGetTime() - field_1470 >= 1000)
         {
             char reply[100];
-            SendMessageA(CV_PTR(0x1460), 0x46a, 100, (int)reply);
+            SendMessageA(field_1460, 0x46a, 100, (int)reply);
             if (reply[0] == 0 || strcmp(reply, (char*)ADDR(0x65d8bc)) == 0)
                 Hook_5B4B10(1);
-            else if (CV_I32(0x146c) == 0 && strcmp(reply, (char*)ADDR(0x65dbc8)) == 0)
+            else if (field_146c == 0 && strcmp(reply, (char*)ADDR(0x65dbc8)) == 0)
             {
-                SendMessageA(CV_PTR(0x1460), 0x855, 0, 0);
-                CV_I32(0x1470) = timeGetTime();
+                SendMessageA(field_1460, 0x855, 0, 0);
+                field_1470 = timeGetTime();
                 goto done;
             }
-            CV_I32(0x1470) = timeGetTime();
+            field_1470 = timeGetTime();
         }
     }
-    else if (CV_I32(0x1d8) == 3)
+    else if (field_1D8 == 3)
     {
         if (MENU_5BB->M_42F640() != 0)
-            ((T5BB_Self*)this)->M_5B9DF0();
+            M_5B9DF0();
         else if (timeGetTime() - g_75ff50 >= 500)
         {
             char text[2304];
-            ((T5BB_Self*)this)->GetText_24(0x454, text, 0x900);
+            slot09_41C920(0x454, text, 0x900);
             strcat(text, (char*)ADDR(0x652d84));
             do
             {
@@ -1628,13 +1515,13 @@ int C_vt62C1E0::M_5BB2D0()
                 }
                 i++;
             } while (i < 9);
-            T5BB_Text* t = PANELS_5BB->M_49F630((char*)ADDR(0x655084));
+            T5BB_Text* t = (T5BB_Text*)PANELS_5BB->M_49F630((char*)ADDR(0x655084));
             if (t != 0)
                 t->M_4FFDE0(text);
             g_75ff50 = timeGetTime();
         }
     }
-    else if ((CV_I32(0x1d8) == 4 || CV_I32(0x1d8) == 6 || CV_I32(0x1d8) == 5) && g_6645b4 == 0)
+    else if ((field_1D8 == 4 || field_1D8 == 6 || field_1D8 == 5) && g_6645b4 == 0)
     {
         if (g_75ff35 != 0)
         {
@@ -1651,11 +1538,11 @@ int C_vt62C1E0::M_5BB2D0()
                         if (SCENE_5BB->field_1f8 == 0)
                         {
                             int k;
-                            for (k = 0; k < *(short*)((char*)this + 0x88); k++)
+                            for (k = 0; k < field_88; k++)
                             {
-                                T5BB_Unit* u = ((T5BB_Unit**)CV_PTR(0x8c))[k];
+                                T5BB_Unit* u = ((T5BB_Unit**)field_8c)[k];
                                 if (u != 0 && u->M_520C40() != 0)
-                                    ((T5BB_Unit**)CV_PTR(0x8c))[k]->M_520BA0();
+                                    ((T5BB_Unit**)field_8c)[k]->M_520BA0();
                             }
                             for (k = 0; k < SCENE_5BB->count_38; k++)
                             {
@@ -1671,11 +1558,11 @@ int C_vt62C1E0::M_5BB2D0()
                     SCENE_5BB->M_5C9DC0();
             }
         }
-        if (CV_PTR(0x149c) != 0)
-            ((T5BB_Ui*)CV_PTR(0x149c))->M_4DB890();
+        if (field_149c != 0)
+            ((T5BB_Ui*)field_149c)->M_4DB890();
     }
 done:
-    CV_I32(0x1c54) = 0;
+    field_1C54 = 0;
     return result;
 #endif
 }
@@ -1974,20 +1861,7 @@ public:
     T5B4590Media(int a, int b, int c);                // 0x500940
 };
 class T5B4590Reg { public: char* M_4BE010(int a1, char* name); };   // [this+0x1D4]
-class T5B4590Player { public: char pad_00[0xa2]; unsigned char field_a2; };
 class T5B4590View { public: void M_45E8F0(); void M_45F5C0(int a1); };   // [this+0x68]
-class T5B4590Vt { public: virtual void v00(); virtual void v04(); virtual void v08(); virtual void Slot_0C(int a1); };
-class S5B4590Self {                                   // 0x62C1E0 methods
-public:
-    int Get_5B4540();
-    unsigned char Get_5B4560();
-    unsigned char Get_5B4580();
-    unsigned char Get_5BCA00();
-    T5B4590Player* M_41F840();
-    int M_5BC550();
-    void M_422420();
-};
-#define SELF_5B4590 ((S5B4590Self*)this)
 #define PANELS_5B4590 ((S49F770*)ADDR(0x66ea48))
 #define VIEW_5B4590 (*(T5B4590View**)((char*)this + 0x68))
 
@@ -2005,15 +1879,15 @@ int C_vt62C1E0::M_5B4590(int id, char* name)
         SendMessageA(field_1460, 0x10, 0, 0);
         field_1460 = 0;
     }
-    if (SELF_5B4590->Get_5B4540() != 0)
+    if (Get_5B4540() != 0)
     {
-        ((T5B4590Vt*)this)->Slot_0C(2);
+        slot03_41BC00(2);
         if (g_75ff3c == 0)
         {
-            int a = SELF_5B4590->Get_5B4560();
-            int b = SELF_5B4590->Get_5B4580();
+            int a = Get_5B4560();
+            int b = Get_5B4580();
             int custom = 0;
-            if (SELF_5B4590->Get_5BCA00() == 3)
+            if (Get_5BCA00() == 3)
             {
                 if (a == 8 && b == 1 && g_75ff40 == 0)
                 {
@@ -2023,7 +1897,7 @@ int C_vt62C1E0::M_5B4590(int id, char* name)
                 else
                     g_75ff3c = (T5B4B10Obj*)new T5B4590Media(a, b, 1);
             }
-            else if (SELF_5B4590->M_41F840()->field_a2 == 1)
+            else if (M_41F840()->field_a2 == 1)
                 g_75ff3c = (T5B4B10Obj*)new T5B4590Media(a, b, 0);
             if (g_75ff3c != 0)
             {
@@ -2054,7 +1928,7 @@ int C_vt62C1E0::M_5B4590(int id, char* name)
     }
     if (g_75ff44 == 0)
         goto fail;
-    if (CV_I32(0x1474) == 0 && SELF_5B4590->M_5BC550() == 0)
+    if (CV_I32(0x1474) == 0 && M_5BC550() == 0)
         goto fail;
     field_1460 = MCIWndCreate_5ECE3E(field_28, *(int*)(CV_CFG() + 0x410), 0x50001f0a, path);
     if (field_1460 == 0)
@@ -2088,7 +1962,7 @@ int C_vt62C1E0::M_5B4590(int id, char* name)
         MoveWindow(field_1460, *(int*)(CV_CFG() + 0x8e4) / 2 - rc.right / 2,
                    *(int*)(CV_CFG() + 0x8e8) / 2 - rc.bottom / 2, rc.right, rc.bottom, 0);
     }
-    SELF_5B4590->M_422420();
+    M_422420();
     InvalidateRect(field_28, 0, 1);
     SendMessageA(field_28, 0xf, 0, 0);
     VIEW_5B4590->M_45E8F0();
@@ -2103,7 +1977,6 @@ fail:
     Hook_5B4B10(1);
     return 0;
 }
-#undef SELF_5B4590
 #undef PANELS_5B4590
 #undef VIEW_5B4590
 #endif // !MATCHED_NATIVE
@@ -2127,7 +2000,6 @@ class T5B4B10View { public: void M_45E8F0(); void M_45F5C0(int a1); };   // [thi
 class T5B4B10Obj { public: virtual ~T5B4B10Obj(); };                     // *0x75FF3C
 extern T5B4B10Obj* g_75ff3c;
 extern int g_75ff40;
-class T5B4B10Player { public: char pad_00[0xa2]; unsigned char field_a2; };
 class T5B4B10Scen {                                                       // [+0x41C]+0x6C
 public:
     char pad_00[0x19f0];
@@ -2140,24 +2012,6 @@ class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(int a1); void M_4D3970(); };
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[0x978]; T4E91A0(int a1, int a2, int a3, int a4); };
-class S5B4B10Self {                                                       // 0x62C1E0 methods
-public:
-    void M_422420();
-    int Get_5B4540();
-    unsigned char Get_5B4560();
-    unsigned char Get_5B4580();
-    unsigned char Get_5BCA00();
-    void M_5B4590(int a1, char* a2);
-    void M_5B9430();
-    void M_421F40();
-    void M_5B1560(int a1);
-    int M_5BC350(int a1);
-    void M_5B5360();
-    void M_5BC7C0();
-    int M_5B50D0(int a1);
-    T5B4B10Player* M_41F840();
-};
-#define SELF_5B4B10 ((S5B4B10Self*)this)
 #define PANELS_5B4B10 ((S49F770*)ADDR(0x66ea48))
 
 MATCH_FUNC(0x5B4B10)
@@ -2175,12 +2029,12 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
         field_1460 = 0;
         (*(T5B4B10View**)((char*)this + 0x68))->M_45E8F0();
         (*(T5B4B10View**)((char*)this + 0x68))->M_45F5C0(CV_I32(0x34));
-        SELF_5B4B10->M_422420();
+        M_422420();
         InvalidateRect(field_28, 0, 1);
         SendMessageA(field_28, 0xf, 0, 0);
         (*(T5B4B10View**)((char*)this + 0x68))->M_45E8F0();
     }
-    if (SELF_5B4B10->Get_5B4540() != 0)
+    if (Get_5B4540() != 0)
     {
         if (g_75ff3c != 0)
         {
@@ -2188,31 +2042,31 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
             delete g_75ff3c;
             g_75ff3c = 0;
         }
-        if (SELF_5B4B10->Get_5B4560() == 8 && SELF_5B4B10->Get_5B4580() == 1 && g_75ff40 == 0)
+        if (Get_5B4560() == 8 && Get_5B4580() == 1 && g_75ff40 == 0)
         {
             g_75ff40 = 1;
-            SELF_5B4B10->M_5B4590(3, (char*)ADDR(0x662be0));
+            M_5B4590(3, (char*)ADDR(0x662be0));
             return;
         }
-        if (SELF_5B4B10->Get_5BCA00() == 4)
+        if (Get_5BCA00() == 4)
         {
-            if (field_41c != 0 && SELF_5B4B10->Get_5B4560() != 8)
+            if (field_41c != 0 && Get_5B4560() != 8)
             {
                 PANELS_5B4B10->M_49F770((int)"Blank Screen", 0);
-                SELF_5B4B10->M_421F40();
-                SELF_5B4B10->M_5B1560(0);
-                if (new T4CFC10(SELF_5B4B10->M_5BC350(2)) == 0)
+                M_421F40();
+                M_5B1560(0);
+                if (new T4CFC10(M_5BC350(2)) == 0)
                 {
-                    SELF_5B4B10->M_5B5360();
+                    M_5B5360();
                     return;
                 }
                 PANELS_5B4B10->M_49F770((int)"Achievements Screen", 0);
                 return;
             }
-            SELF_5B4B10->M_5B5360();
+            M_5B5360();
             return;
         }
-        SELF_5B4B10->M_5B9430();
+        M_5B9430();
         return;
     }
     switch (prev)
@@ -2220,10 +2074,10 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 0:
         if ((char)a1)
         {
-            SELF_5B4B10->M_5B4590(1, "eslogo");
+            M_5B4590(1, "eslogo");
             return;
         }
-        if (SELF_5B4B10->M_5B50D0(0) == 0)
+        if (M_5B50D0(0) == 0)
         {
             ((S41F5F0*)this)->M_41F5F0();
             return;
@@ -2232,10 +2086,10 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 1:
         if ((char)a1)
         {
-            SELF_5B4B10->M_5B4590(10, "age2");
+            M_5B4590(10, "age2");
             return;
         }
-        if (SELF_5B4B10->M_5B50D0(0) == 0)
+        if (M_5B50D0(0) == 0)
         {
             ((S41F5F0*)this)->M_41F5F0();
             return;
@@ -2243,10 +2097,10 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
         break;
     case 10:
         if (CV_I32(0x1474) != 0)
-            SELF_5B4B10->M_5BC7C0();
+            M_5BC7C0();
     case 2:
     case 5:
-        if (SELF_5B4B10->M_5B50D0(0) == 0)
+        if (M_5B50D0(0) == 0)
         {
             ((S41F5F0*)this)->M_41F5F0();
             return;
@@ -2255,12 +2109,12 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 3:
     {
         if (CV_I32(0x1474) != 0)
-            SELF_5B4B10->M_5BC7C0();
+            M_5BC7C0();
         T5B4B10Scen* scen = ((T5B4B10World*)field_41c)->field_6c;
         char* name = scen->M_4CE690();
         if (name == 0 || *name == 0 || Get9AA_4217C0() != 0 || Get928_421760() == 0)
         {
-            SELF_5B4B10->M_5B9430();
+            M_5B9430();
             break;
         }
         new T51E060(name, 0, ((T5B4B10World*)field_41c)->field_6c->field_19f0);
@@ -2270,22 +2124,22 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 4:
     {
         if (CV_I32(0x1474) != 0)
-            SELF_5B4B10->M_5BC7C0();
+            M_5BC7C0();
         if (field_41c == 0)
             break;
         PANELS_5B4B10->M_49F770((int)"Blank Screen", 0);
-        SELF_5B4B10->M_421F40();
-        SELF_5B4B10->M_5B1560(0);
-        T4CFC10* scr = new T4CFC10(SELF_5B4B10->M_5BC350(2));
+        M_421F40();
+        M_5B1560(0);
+        T4CFC10* scr = new T4CFC10(M_5BC350(2));
         if (scr == 0)
         {
-            SELF_5B4B10->M_5B5360();
+            M_5B5360();
             return;
         }
-        if (SELF_5B4B10->Get_5B4540() == 0 && Get928_421760() != 0)
+        if (Get_5B4540() == 0 && Get928_421760() != 0)
         {
             char* n;
-            if (SELF_5B4B10->M_41F840()->field_a2 == 1)
+            if (M_41F840()->field_a2 == 1)
                 n = ((T5B4B10World*)field_41c)->field_6c->M_4CFA00(2);
             else
                 n = ((T5B4B10World*)field_41c)->field_6c->M_4CFA00(3);
@@ -2301,7 +2155,7 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     }
     case 6:
         if (CV_I32(0x1474) != 0)
-            SELF_5B4B10->M_5BC7C0();
+            M_5BC7C0();
         if (field_41c != 0)
         {
             new T4E91A0(0, 0, 0, 0);
@@ -2316,12 +2170,11 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 8:
     case 9:
         if (CV_I32(0x1474) != 0)
-            SELF_5B4B10->M_5BC7C0();
+            M_5BC7C0();
         PANELS_5B4B10->M_49F770((int)"Campaign Game Screen", 0);
         break;
     }
 }
-#undef SELF_5B4B10
 #undef PANELS_5B4B10
 #endif // !MATCHED_NATIVE
 
@@ -2350,20 +2203,6 @@ public:
     T5B50D0List(char* a1, int a2, int a3, int a4);
 };
 class T5B50D0Save : public T5B50D0Screen { public: char pad_e0[0x838 - 0xe0]; T5B50D0Save(); };      // 0x4D53F0
-class S5B50D0Self {                                   // 0x62C1E0 methods
-public:
-    void M_5BC7C0();
-    void M_421F40();
-    unsigned char Get_5BCA00();
-};
-class T5B50D0Vt {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08();
-    virtual void Slot_0C(int a1);  // +0x0C
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual char* GetString_20(int id);   // +0x20
-};
-#define SELF_5B50D0 ((S5B50D0Self*)this)
 #define PANELS_5B50D0 ((S49F770*)ADDR(0x66ea48))
 #define PANELREM_5B50D0 ((C_cluster_49F630*)ADDR(0x66ea48))
 
@@ -2372,21 +2211,21 @@ int C_vt62C1E0::M_5B50D0(int a1)
 {
     T5B50D0Screen* s;
     if (CV_I32(0x1474) != 0)
-        SELF_5B50D0->M_5BC7C0();
+        M_5BC7C0();
     PANELS_5B50D0->M_49F770((int)"Blank Screen", 0);
     M_5B1560(1);
-    PANELREM_5B50D0->M_49F960((int)"Scenario Editor Menu");
-    PANELREM_5B50D0->M_49F960((int)"Scenario Editor Open");
-    PANELREM_5B50D0->M_49F960((int)"Save Game Screen");
-    PANELREM_5B50D0->M_49F960((int)"Scenario Editor Screen");
-    SELF_5B50D0->M_421F40();
+    PANELREM_5B50D0->M_49F960("Scenario Editor Menu");
+    PANELREM_5B50D0->M_49F960("Scenario Editor Open");
+    PANELREM_5B50D0->M_49F960("Save Game Screen");
+    PANELREM_5B50D0->M_49F960("Scenario Editor Screen");
+    M_421F40();
     if (a1 == 1)
         s = new T5B50D0Menu();
     else if (a1 == 2)
     {
-        if (SELF_5B50D0->Get_5BCA00() == 1)
+        if (Get_5BCA00() == 1)
             s = new T5B50D0Open();
-        else if (SELF_5B50D0->Get_5BCA00() == 3)
+        else if (Get_5BCA00() == 3)
             s = new T5B50D0List("King Scenarios", 0, 0, 0);
         else
             s = new T5B50D0Save();
@@ -2405,15 +2244,14 @@ int C_vt62C1E0::M_5B50D0(int a1)
         return 0;
     }
     PANELS_5B50D0->M_49F770((int)s->M_4A2060(), 0);
-    ((T5B50D0Vt*)this)->Slot_0C(2);
+    slot03_41BC00(2);
     if (g_664538 != 0)
     {
-        s->M_4A5D40(((T5B50D0Vt*)this)->GetString_20(0x7df), 0, 400, 0xbe, 1);
+        s->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
         g_664538 = 0;
     }
     return 1;
 }
-#undef SELF_5B50D0
 #undef PANELS_5B50D0
 #undef PANELREM_5B50D0
 #endif // !MATCHED_NATIVE
@@ -2448,7 +2286,7 @@ public:
     void M_42E360(int slot, char* name);
     int Get_42D470();
 };
-class T5B88C0Saved {                // 0x41CB00 result
+class T41CB00Saved {                // 0x41CB00 result
 public:
     virtual void v00();
     virtual void Delete(int flag);
@@ -2531,58 +2369,10 @@ class T5B88C0Cfg { public: char pad_00[0x1610]; class C_cluster_423AC0* field_16
 class C_cluster_423AC0 { public: void M_423AC0(); };
 class T5B88C0Name { public: char* Other_464FD0(); };
 class T5B88C0Flag { public: char pad_00[5]; unsigned char field_5; };
-class S5B88C0Self {
-public:
-    void M_421C70(int a1);
-    void M_421C90(int a1);
-    int Get9A9_4217B0();
-    int Get9D4_421780();
-    void ClearCA_421D40();
-    void ClearC9_421D30();
-    void Set9AE_421B40(unsigned char v);
-    int Get_5B4540();
-    unsigned char Get_5B4560();
-    void Set108C_421CE0(int v);
-    void SetC9_421CF0();
-    char* Get_5BAEB0();
-    int Get928_421760();
-    char* Ptr9A9_4217A0();
-    int Get_5BAEA0();
-    int Get9AB_4217D0();
-    int Get9AC_4217E0();
-    T5B88C0Saved* M_41CB00(char* name, int a2);
-    void Set_422220(int index, int v);
-    int IsZero928_421770();
-    int Get9B3_4219F0();
-    int Get_5BAFF0(int index);
-    int Set_5BB000(int a2, int a3);
-    int Get9AA_4217C0();
-    void Clear_5BC460();
-    int Get_422210(int index);
-    int GetId_5BAF90(int index);
-    int GetIndexed9C0_421A00(int index);
-    char* M_5BB060(int index);
-    int Get_5BB030(int index);
-    int M_5BC3A0(int civ);
-    void Clear_422240(int index);
-    int Get9B1_421830();
-    int Get_5BAD50();
-    unsigned char Get9AF_421A30();
-    unsigned char Get1094_421A20();
-    int M_5B9240();
-};
-class T5B88C0Vt {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual void GetString_24(int id, char* buf, int len);   // +0x24
-};
 extern int g_664568, g_64d4c8, g_75ff4c;
 extern "C" void __cdecl Set_5FCA3B(int v);       // srand
 extern "C" int __cdecl sub_5FCA45();             // rand
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
-#define SELF_5B88C0 ((S5B88C0Self*)this)
 #define SLOTS_5B88C0 ((T5B88C0Slots*)CV_PTR(0x1b0))
 #define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
 #pragma intrinsic(memset, strcpy)
@@ -2600,7 +2390,7 @@ int C_vt62C1E0::M_5B88C0(int a1)
     char file[0x104];
     char scen[0x520];
     int map[9];
-    T5B88C0Saved* saved;
+    T41CB00Saved* saved;
     int count;
     int nextId;
     int i;
@@ -2623,14 +2413,14 @@ int C_vt62C1E0::M_5B88C0(int a1)
     CV_I32(0x914) = 0;
     CV_I32(0x918) = 0;
     CV_I32(0x91c) = 0;
-    SELF_5B88C0->M_421C70(0);
-    SELF_5B88C0->M_421C90(0);
-    if (SELF_5B88C0->Get9A9_4217B0() && SELF_5B88C0->Get9D4_421780())
-        SELF_5B88C0->ClearCA_421D40();
-    if (SELF_5B88C0->Get9A9_4217B0())
+    M_421C70(0);
+    M_421C90(0);
+    if (Get9A9_4217B0() && Get9D4_421780())
+        ClearCA_421D40();
+    if (Get9A9_4217B0())
     {
-        SELF_5B88C0->ClearC9_421D30();
-        SELF_5B88C0->Set9AE_421B40(1);
+        ClearC9_421D30();
+        Set9AE_421B40(1);
     }
     ((T5B88C0Cfg*)g_664520)->field_1610->M_423AC0();
     for (i = 1; i < 9; i++)
@@ -2645,29 +2435,29 @@ int C_vt62C1E0::M_5B88C0(int a1)
     g_6645b4 = 0;
     g_75ff35 = 0;
     g_75ff4c = 0;
-    if (SELF_5B88C0->Get_5B4540() && SELF_5B88C0->Get_5B4560() == 8)
+    if (Get_5B4540() && Get_5B4560() == 8)
     {
-        SELF_5B88C0->Set108C_421CE0(0x3fc00000);
-        SELF_5B88C0->SetC9_421CF0();
+        Set108C_421CE0(0x3fc00000);
+        SetC9_421CF0();
     }
     memset(&setup, 0, sizeof(setup));
     memset(scen, 0, sizeof(scen));
-    strcpy(setup.path, SELF_5B88C0->Get_5BAEB0());
-    if (SELF_5B88C0->Get9D4_421780())
+    strcpy(setup.path, Get_5BAEB0());
+    if (Get9D4_421780())
         setup.b2a8 = 1;
-    else if (SELF_5B88C0->Get928_421760())
+    else if (Get928_421760())
     {
-        if (!SELF_5B88C0->Ptr9A9_4217A0())
+        if (!Ptr9A9_4217A0())
             return 0;
-        ((Fn5B88C0Sprintf)sub_5FCE14)(file, (char*)ADDR(0x654adc), SELF_5B88C0->Ptr9A9_4217A0());
+        ((Fn5B88C0Sprintf)sub_5FCE14)(file, (char*)ADDR(0x654adc), Ptr9A9_4217A0());
         setup.file = file;
     }
     else
     {
         setup.scen = scen;
-        setup.s2a0 = SELF_5B88C0->Get_5BAEA0();
-        setup.s2a2 = SELF_5B88C0->Get9AB_4217D0();
-        setup.s2a4 = SELF_5B88C0->Get9AC_4217E0();
+        setup.s2a0 = Get_5BAEA0();
+        setup.s2a2 = Get9AB_4217D0();
+        setup.s2a4 = Get9AC_4217E0();
     }
     setup.count = 0;
     for (i = 0; i < 9; i++)
@@ -2678,37 +2468,37 @@ int C_vt62C1E0::M_5B88C0(int a1)
         setup.civ[i] = 1;
         setup.color[i] = -1;
     }
-    if (SELF_5B88C0->Get9D4_421780())
+    if (Get9D4_421780())
     {
-        if ((saved = SELF_5B88C0->M_41CB00(0, 1)) == 0)
+        if ((saved = M_41CB00(0, 1)) == 0)
         {
 fail:
             return 0;
         }
     }
-    else if (SELF_5B88C0->Get928_421760())
+    else if (Get928_421760())
     {
-        if ((saved = SELF_5B88C0->M_41CB00(setup.file, 0)) == 0)
+        if ((saved = M_41CB00(setup.file, 0)) == 0)
             goto fail;
     }
     else
         saved = 0;
     memset(map, 0xff, sizeof(map));
     for (i = 0; i < 9; i++)
-        SELF_5B88C0->Set_422220(i, 0);
+        Set_422220(i, 0);
     nextId = 0;
-    if (SELF_5B88C0->IsZero928_421770() && !SELF_5B88C0->Get9D4_421780())
+    if (IsZero928_421770() && !Get9D4_421780())
         count = 8;
     else
-        count = SELF_5B88C0->Get9B3_4219F0();
+        count = Get9B3_4219F0();
     for (p = 1; p <= count; p++)
     {
         if (SLOTS_5B88C0->M_42D580(p) == 2)
         {
-            k = SELF_5B88C0->Get_5BAFF0(p - 1) - 1;
+            k = Get_5BAFF0(p - 1) - 1;
             if (map[k] == -1)
                 map[k] = nextId++;
-            SELF_5B88C0->Set_422220(p, map[k] + 1);
+            Set_422220(p, map[k] + 1);
         }
         else if (SLOTS_5B88C0->M_42D580(p) == 4)
         {
@@ -2719,7 +2509,7 @@ fail:
                     found = 0;
                     for (q = 1; q < 9; q++)
                     {
-                        if (SLOTS_5B88C0->M_42D580(q) == 2 && SELF_5B88C0->Get_5BAFF0(q - 1) - 1 == j)
+                        if (SLOTS_5B88C0->M_42D580(q) == 2 && Get_5BAFF0(q - 1) - 1 == j)
                         {
                             found = 1;
                             break;
@@ -2727,20 +2517,20 @@ fail:
                     }
                     if (!found)
                     {
-                        SELF_5B88C0->Set_5BB000(p - 1, j + 1);
+                        Set_5BB000(p - 1, j + 1);
                         map[j] = nextId++;
-                        SELF_5B88C0->Set_422220(p, map[j] + 1);
+                        Set_422220(p, map[j] + 1);
                         break;
                     }
                 }
             }
         }
     }
-    if (((S5B88C0Self*)g_6645c4)->Get9AA_4217C0())
+    if (((C_vt62C1E0*)g_6645c4)->Get9AA_4217C0())
         Set_5FCA3B(((T5B88C0Cfg*)g_664520)->M_42D440());
     else
         Set_5FCA3B(g_61c3c8());
-    SELF_5B88C0->Clear_5BC460();
+    ((S5BC460*)this)->Clear_5BC460();
     anyHuman = 0;
     for (i = 0; i < 8; i++)
     {
@@ -2753,7 +2543,7 @@ fail:
         p = 0;
         for (i = 1; i < 9; i++)
         {
-            if (SELF_5B88C0->Get_422210(i) == s + 1)
+            if (Get_422210(i) == s + 1)
             {
                 p = i;
                 break;
@@ -2763,15 +2553,15 @@ fail:
             continue;
         ptype = SLOTS_5B88C0->M_42D580(p);
         idx = p - 1;
-        k = SELF_5B88C0->Get_5BAFF0(idx) - 1;
+        k = Get_5BAFF0(idx) - 1;
         if (ptype == 4 || g_664568 == 1 || (g_664568 == 2 && s > 0))
             setup.cflag[s] = 4;
         else
             setup.cflag[s] = 0;
-        if (SELF_5B88C0->Get9D4_421780())
+        if (Get9D4_421780())
             setup.civ[s] = saved->Get_4CEDA0(k);
         else
-            setup.civ[s] = SELF_5B88C0->GetId_5BAF90(idx);
+            setup.civ[s] = GetId_5BAF90(idx);
         if (setup.civ[s] == 0x1e)
         {
             do
@@ -2782,7 +2572,7 @@ fail:
                 dup = 0;
                 for (i = 0; i < 8; i++)
                 {
-                    if (!anyHuman || SELF_5B88C0->GetIndexed9C0_421A00(s) == SELF_5B88C0->GetIndexed9C0_421A00(i))
+                    if (!anyHuman || GetIndexed9C0_421A00(s) == GetIndexed9C0_421A00(i))
                     {
                         if (setup.civ[s] == setup.civ[i])
                             dup = 1;
@@ -2790,11 +2580,11 @@ fail:
                 }
             } while (dup);
         }
-        if (SELF_5B88C0->Get9AA_4217C0() && ptype == 2)
+        if (Get9AA_4217C0() && ptype == 2)
             sub_5FCB40(setup.names[s], SLOTS_5B88C0->M_42DB70(p), 0x40);
         else
         {
-            if (SELF_5B88C0->Get9D4_421780() && setup.cflag[s] == 0)
+            if (Get9D4_421780() && setup.cflag[s] == 0)
             {
                 if (((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
                     strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
@@ -2802,13 +2592,13 @@ fail:
             else
             {
                 char* src;
-                if (!SELF_5B88C0->Get9D4_421780() && SELF_5B88C0->IsZero928_421770() && setup.cflag[s] == 0)
+                if (!Get9D4_421780() && IsZero928_421770() && setup.cflag[s] == 0)
                 {
                     if (!((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
                         goto named;
                     src = ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0();
                 }
-                else if (SELF_5B88C0->Get9D4_421780() || SELF_5B88C0->Get928_421760())
+                else if (Get9D4_421780() || Get928_421760())
                 {
                     if (!saved->Ref_4CED60(k))
                         goto named;
@@ -2824,18 +2614,18 @@ named:
                 if (setup.cflag[s] == 0)
                 {
                     if (!((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
-                        ((T5B88C0Vt*)this)->GetString_24(0x286d, setup.names[s], 0x41);
+                        slot09_41C920(0x286d, setup.names[s], 0x41);
                     else
                         strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
                 }
-                else if (SELF_5B88C0->Get9D4_421780())
-                    ((T5B88C0Vt*)this)->GetString_24(SELF_5B88C0->M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
-                else if (*SELF_5B88C0->M_5BB060(idx) != 0)
-                    strcpy(setup.names[s], SELF_5B88C0->M_5BB060(idx));
-                else if (SELF_5B88C0->Get_5BB030(idx) == 0)
-                    ((T5B88C0Vt*)this)->GetString_24(SELF_5B88C0->M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
+                else if (Get9D4_421780())
+                    slot09_41C920(M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
+                else if (*M_5BB060(idx) != 0)
+                    strcpy(setup.names[s], M_5BB060(idx));
+                else if (Get_5BB030(idx) == 0)
+                    slot09_41C920(M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
                 else
-                    ((T5B88C0Vt*)this)->GetString_24(SELF_5B88C0->Get_5BB030(idx) + 0x1130, setup.names[s], 0x41);
+                    slot09_41C920(Get_5BB030(idx) + 0x1130, setup.names[s], 0x41);
             }
             SLOTS_5B88C0->M_42E360(p, setup.names[s]);
         }
@@ -2848,13 +2638,13 @@ named:
     if (setup.count == 0)
         goto fail;
     for (i = 0; i < WORLD_5B88C0->count_48; i++)
-        SELF_5B88C0->Clear_422240(i);
+        Clear_422240(i);
     if (CV_PTR(0x80) != 0)
         ((T5B88C0Flag*)CV_PTR(0x80))->field_5 = 1;
-    if (SELF_5B88C0->Get9AA_4217C0())
-        player = SELF_5B88C0->Get_422210(SLOTS_5B88C0->Get_42D470());
+    if (Get9AA_4217C0())
+        player = Get_422210(SLOTS_5B88C0->Get_42D470());
     else
-        player = SELF_5B88C0->Get_422210(1);
+        player = Get_422210(1);
     ok = ((T5B88C0WorldVt*)CV_PTR(0x41c))->Start_E8(&setup, player);
     if (ok && WORLD_5B88C0->count_48 < 2)
     {
@@ -2864,11 +2654,11 @@ named:
     if (CV_PTR(0x80) != 0)
         ((T5B88C0Flag*)CV_PTR(0x80))->field_5 = 0;
     WORLD_5B88C0->M_5EA9D0();
-    SELF_5B88C0->M_421C70(0);
-    SELF_5B88C0->M_421C90(SELF_5B88C0->Get9B1_421830());
-    if (SELF_5B88C0->Get_5BAD50())
+    M_421C70(0);
+    M_421C90(Get9B1_421830());
+    if (Get_5BAD50())
     {
-        if (SELF_5B88C0->Get_5BAD50() != 3)
+        if (Get_5BAD50() != 3)
         {
             for (i = 1; i < WORLD_5B88C0->count_48; i++)
             {
@@ -2876,13 +2666,13 @@ named:
                     WORLD_5B88C0->players_4c[i]->field_88->M_5DDC60();
             }
         }
-        if (SELF_5B88C0->Get_5BAD50() == 2 || SELF_5B88C0->Get_5BAD50() == 3)
-            SELF_5B88C0->M_421C90(0);
+        if (Get_5BAD50() == 2 || Get_5BAD50() == 3)
+            M_421C90(0);
     }
-    if (SELF_5B88C0->Get9AA_4217C0())
-        speed = SELF_5B88C0->Get9AF_421A30();
+    if (Get9AA_4217C0())
+        speed = Get9AF_421A30();
     else
-        speed = SELF_5B88C0->Get1094_421A20();
+        speed = Get1094_421A20();
     switch (speed)
     {
     case 1:
@@ -2897,10 +2687,9 @@ named:
     }
     for (i = 1; i < 9; i++)
         CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->M_42D580(i);
-    return SELF_5B88C0->M_5B9240() ? ok : 0;
+    return M_5B9240() ? ok : 0;
 }
 #pragma function(memset, strcpy)
-#undef SELF_5B88C0
 #undef SLOTS_5B88C0
 #undef WORLD_5B88C0
 #endif // !MATCHED_NATIVE

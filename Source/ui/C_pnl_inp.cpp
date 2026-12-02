@@ -783,11 +783,12 @@ void C_pnl_inp::M_4B3160(char* a2)
 // Callee owners reached from the +0x40 subobject (duplicated as minimal class
 // declarations so the mangled symbols resolve to the matched bodies).
 class C_cluster_47DA00 { public: int Get_47DA00(); };
-class S49F620 { public: int Get_49F620(); };
-class C_TRIBE_Screen_Options {
-public:
-    void M_4A0630(int a1, int a2, int a3, int a4);
-};
+// 0x49F620 is a linker-folded "return [this+0x10]" body: here it reads the
+// parent panel's +0x10 (y) word, not the 0x66EA48 panel system that owns the
+// name (C_cluster_49F630::Get_49F620). Local view; host/matched_pe_aliases.cpp
+// forwards it to the matched body.
+class TPnlInpParent49F620 { public: int Get_49F620(); };
+#include "ui/C_TRIBE_Screen_Options.hpp"
 
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern int (__stdcall *g_61C098)(void* a1);
@@ -822,7 +823,7 @@ void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
             d0c = *(int*)((char*)this + 0xc) -
                   ((C_cluster_47DA00*)field_40)->Get_47DA00();
             d10 = *(int*)((char*)this + 0x10) -
-                  ((S49F620*)field_40)->Get_49F620();
+                  ((TPnlInpParent49F620*)field_40)->Get_49F620();
         }
         else
         {
