@@ -45,6 +45,9 @@ public:
     int Copy_596320(C_vt62B0A8* src);
     int Load_596480(int fd, void** tbl2, void** tbl3);
     void Init_596A60();
+    void* Vt_596E50(int a1, int a2, int a3, int a4, int a5);
+    void* Vt_596ED0(int a1, int a2, int a3, int a4);
+    C_vt62B0A8* Clone_596F50();
     char Check_597230(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, SObj98* skip, char mode);
 };

@@ -57,6 +57,7 @@ TMasterCopyBase70::~TMasterCopyBase70() {}
 class TMasterCopy80_596130 : public TMasterCopyBase70 {
 public:
     TMasterCopy80_596130(void* src, int copy);
+    char pad_01[0x214];           // guest object size 0x214
 };
 MATCH_FUNC(0x596130)
 TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBase70(src)
@@ -287,3 +288,41 @@ char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int
     }
     return 0;
 }
+
+// 0x596E50 — slot factory: allocate a guest 0x258-byte object and run ctor
+// 52C930 with (this, a1, a2, a3, a4, a5, 1).
+#ifndef MATCHED_NATIVE
+class TNew596E50 {
+public:
+    char pad_00[0x258];           // guest object size 0x258
+    TNew596E50(void* owner, int a1, int a2, int a3, int a4, int a5, int flag);
+};
+MATCH_FUNC(0x596E50)
+void* C_vt62B0A8::Vt_596E50(int a1, int a2, int a3, int a4, int a5)
+{
+    return new TNew596E50(this, a1, a2, a3, a4, a5, 1);
+}
+
+// 0x596ED0 — slot factory: allocate a guest 0x258-byte object and run ctor
+// 52CB90 with (this, a1, a2, a3, a4, 1).
+class TNew596ED0 {
+public:
+    char pad_00[0x258];           // guest object size 0x258
+    TNew596ED0(void* owner, int a1, int a2, int a3, int a4, int flag);
+};
+MATCH_FUNC(0x596ED0)
+void* C_vt62B0A8::Vt_596ED0(int a1, int a2, int a3, int a4)
+{
+    return new TNew596ED0(this, a1, a2, a3, a4, 1);
+}
+#endif
+
+// 0x596F50 — clone this type object: allocate a guest 0x214-byte copy and run
+// the type-80 copy ctor 596130 with the copy flag set.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x596F50)
+C_vt62B0A8* C_vt62B0A8::Clone_596F50()
+{
+    return (C_vt62B0A8*)new TMasterCopy80_596130(this, 1);
+}
+#endif
