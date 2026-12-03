@@ -23,4 +23,6 @@ public:
     void Init_5995B0();
     void Vt_599820(int a1);
     void Vt_599880(int p1, int p2, int p3, int p4);
+    bool M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
+    bool M_5998F0(int a1, int a2, int a3, int a4);
 };

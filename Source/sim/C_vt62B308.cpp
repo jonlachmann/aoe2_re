@@ -34,6 +34,104 @@ void C_vt62B308::Init_5995B0()
     ((T47BC70*)this)->Init_47BC70();
 }
 
+// 0x5998F0 — draw the clamped a3-wide box around (a1,a2); the lit path uses
+// a2 as the tile id, the unlit path uses a4.
+class T59ABF0 {
+public:
+    bool M_59ABF0(int a4);
+};
+class T59AF30 {
+public:
+    bool M_59AF30(int x, int y);
+};
+class T481AA0 {
+public:
+    void M_481AA0(void* p, int x, int y, int a4, int a5, int a6);
+};
+MATCH_FUNC(0x5998F0)
+bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
+{
+    int x0 = a1 - a3;
+    int x1 = a1 + a3;
+    int y0 = a2 - a3;
+    int y1 = a3 + a2;
+
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= *(int*)((char*)this + 8))
+        x1 = *(int*)((char*)this + 8) - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= *(int*)((char*)this + 0xc))
+        y1 = *(int*)((char*)this + 0xc) - 1;
+
+    if (((T59ABF0*)this)->M_59ABF0(a4))
+    {
+        for (int yy = y0; yy <= y1; yy++)
+        {
+            for (int xx = x0; xx <= x1; xx++)
+            {
+                if (((T59AF30*)this)->M_59AF30(xx, yy))
+                    ((T481AA0*)this)->M_481AA0(*(void**)((char*)this + 0x8ee8), xx, yy, a4, 0, 0);
+            }
+        }
+    }
+    else
+    {
+        for (int yy = y0; yy <= y1; yy++)
+        {
+            for (int xx = x0; xx <= x1; xx++)
+                ((T481AA0*)this)->M_481AA0(*(void**)((char*)this + 0x8ee8), xx, yy, a4, 0, 0);
+        }
+    }
+    return true;
+}
+
+// 0x5999F0 — clamp helper call, then normalise the two diagonal point pairs
+// around the radius a5 and forward to the 0x59B0E0 drawer (this in ecx).
+class T47EB50 {
+public:
+    void M_47EB50(int x0, int y0, int x1, int y1, int r, int a6);
+};
+class T59B0E0 {
+public:
+    void M_59B0E0(int x0, int y0, int x1, int y1, int a5, int a6);
+};
+MATCH_FUNC(0x5999F0)
+bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    ((T47EB50*)this)->M_47EB50(a1, a2, a3, a4, a5, a6);
+
+    if (a1 < a3)
+    {
+        a1 -= a5;
+        a3 += a5;
+    }
+    else
+    {
+        int t = a1;
+        a3 -= a5;
+        a1 = a3;
+        a3 = t + a5;
+    }
+
+    if (a2 < a4)
+    {
+        a2 -= a5;
+        a4 += a5;
+    }
+    else
+    {
+        int t = a2;
+        a4 -= a5;
+        a2 = a4;
+        a4 = t + a5;
+    }
+
+    ((T59B0E0*)this)->M_59B0E0(a1 - 2, a2 - 2, a3 + 2, a4 + 2, 1, a6);
+    return true;
+}
+
 // 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and
 // store it at +0x8EE4.
 #ifndef MATCHED_NATIVE
