@@ -240,6 +240,29 @@ void C_vt62B198::Vt_598700(float v, int id)
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
+// 0x598850 — slot +0x14: load/serialize the combat block from st a1: first run
+// the base load 0x476350 on the parent part, then stream the three 6-byte
+// entries at +0x16C, the word at +0x17E, the float at +0x194 and the byte at
+// +0x198 through cdecl 0x4BEBD0(a1, dst, size).
+class Ta476350 {
+public:
+    void Other_476350(int a1);
+};
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+MATCH_FUNC(0x598850)
+void C_vt62B198::Vt_598850(int a1)
+{
+    ((Ta476350*)this)->Other_476350(a1);
+    char* p = (char*)this + 0x16c;
+    for (int i = 3; i != 0; i--) {
+        sub_4BEBD0(a1, p, 6);
+        p += 6;
+    }
+    sub_4BEBD0(a1, (char*)this + 0x17e, 2);
+    sub_4BEBD0(a1, (char*)this + 0x194, 4);
+    sub_4BEBD0(a1, (char*)this + 0x198, 1);
+}
+
 // 0x598B10 — creatable-type placement check at (x, y): run the base check
 // 0x47A080, then (when a10) scan the map tiles within 8 of the point for an
 // overlapping object; returns 6 (blocked; *out = its id) or 9 (blocked by an
