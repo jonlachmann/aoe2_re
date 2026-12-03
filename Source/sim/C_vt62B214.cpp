@@ -1,5 +1,35 @@
 #include "C_vt62B214.hpp"
 
+// The skeleton's own free factory for this class: allocate 0xC and run the
+// base init 0x58A130 (vtable 0x62AA3C, +4/+8 cleared), then store the derived
+// literal vtable 0x62B214. No caller in the catalog, no `this` read => free
+// function; kept in the owning class TU, before 5C2370 in address order.
+class S58A130 {
+public:
+    int vtbl_0;
+    int field_4;
+    unsigned short field_8;
+    S58A130* Init_58A130();
+};
+class TBase598360 {
+public:
+    int vtbl_0;
+    int field_4;
+    unsigned short field_8;
+    TBase598360() { ((S58A130*)this)->Init_58A130(); }
+    ~TBase598360();
+};
+TBase598360::~TBase598360() {}
+class TNew598360 : public TBase598360 {
+public:
+    TNew598360() { *(int*)this = 0x62b214; }
+};
+MATCH_FUNC(0x598360)
+C_vt62B214* Create_598360()
+{
+    return (C_vt62B214*)new TNew598360();
+}
+
 // Remaining diff is register allocation (~85% of lines equal): the original
 // caches this/action/actor/target in esi/di/ebp/ebx at entry and reloads the
 // params from their slots later; ours picks other regs per region.
