@@ -12,6 +12,8 @@ class S4779C8 {
 public:
     char pad_00[0x60];
     short field_60;               // +0x60
+    char pad_62[0x72 - 0x62];
+    short field_72;               // +0x72
 };
 
 class C_vt620C7C {
@@ -43,9 +45,14 @@ public:
     char pad_B1[0xC4 - 0xB1];
     float field_C4;               // +0xC4
     class S4779C8* field_C8;      // +0xC8
-    char pad_CC[0xD0 - 0xCC];
+    class S4779C8* field_CC;      // +0xCC
     float field_D0;               // +0xD0
-    char pad_D4[0xE4 - 0xD4];
+    char field_D4;                // +0xD4
+    short field_D6;               // +0xD6
+    char field_D8;                // +0xD8
+    int field_DC;                 // +0xDC
+    char field_E0;                // +0xE0
+    char pad_E1[0xE4 - 0xE1];
     float field_E4;               // +0xE4
     float field_E8;               // +0xE8
     float field_EC;               // +0xEC
@@ -66,6 +73,10 @@ public:
     void Vt_474590(float v, int id);
     void Vt_477C00(float v, char id);
     void Vt_477C30(float v, char id);
+    void Vt_477B50(C_vt620C7C* src);
+    void Vt_477BD0(float v, char id);
+    int Vt_477A40(float a, float b);
+    void Vt_477C90(int stream);
     void* Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4);
     void* Vt_477AE0();
     int Vt_4779C0();

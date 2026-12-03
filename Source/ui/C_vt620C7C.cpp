@@ -302,8 +302,14 @@ int C_vt620C7C::Vt_4779C0()
 
 // 0x477C00 — vtable +0x0C: id 6 adds the value to +0xD0; other ids go through
 // the 474C50 dispatcher (still thiscall, ecx = this).
+class T474CE0 {
+public:
+    void M_474CE0(int stream);
+};
 class T474CBasic {
 public:
+    void M_474C00(C_vt620C7C* src);
+    void M_474C20(float v, char id);
     void M_474C50(float v, char id);
     void M_474C80(float v, char id);
 };
@@ -328,6 +334,80 @@ void C_vt620C7C::Vt_477C30(float v, char id)
         return;
     }
     field_D0 *= v;
+}
+
+// 0x477B50 — vtable +0x04: copy the +0xC8..+0xE0 state block from another
+// object after its 474C00 update.
+MATCH_FUNC(0x477B50)
+void C_vt620C7C::Vt_477B50(C_vt620C7C* src)
+{
+    ((T474CBasic*)this)->M_474C00(src);
+    field_C8 = src->field_C8;
+    field_CC = src->field_CC;
+    field_D0 = src->field_D0;
+    field_D4 = src->field_D4;
+    field_D6 = src->field_D6;
+    field_D8 = src->field_D8;
+    field_DC = src->field_DC;
+    field_E0 = src->field_E0;
+}
+
+// 0x477BD0 — vtable +0x08: id 6 replaces +0xD0 with the value; other ids go
+// through 474C20.
+MATCH_FUNC(0x477BD0)
+void C_vt620C7C::Vt_477BD0(float v, char id)
+{
+    if (id != 6) {
+        ((T474CBasic*)this)->M_474C20(v, id);
+        return;
+    }
+    field_D0 = v;
+}
+
+// 0x477A40 — vtable +0x54: rejects a==0/b==0 (x87 C3 test), stores both raw
+// values at +0xE4/+0xE8 and derives +0xEC = g_62117c / (a*g_62117c/b).
+MATCH_FUNC(0x477A40)
+int C_vt620C7C::Vt_477A40(float a, float b)
+{
+    if (a == g_61c584 || b == g_61c584)
+        return 0;
+    float t = a;
+    t *= g_62117c;
+    field_E4 = a;
+    field_E8 = b;
+    field_EC = g_62117c / (t / b);
+    return 1;
+}
+
+// 0x477C90 — vtable +0x14: serialize node ids (+0xC8/+0xCC at +0x72, or -1)
+// then the raw +0xD0..+0xF4 state block through cdecl 0x4BEBD0.
+// WIP: register phase only. `short` locals reproduce the original's raw `mov ax`/
+// `mov cx` field loads (int locals gave `movsx`), but ours keeps `this` in esi and
+// stream in edi while the original keeps `this` in edi and stream in esi; the body is
+// also one byte longer (missing shared jmp, 0x477cac). Try more forms before moving on.
+WIP_FUNC(0x477C90)
+void C_vt620C7C::Vt_477C90(int stream)
+{
+    short c8 = -1;
+    if (field_C8)
+        c8 = field_C8->field_72;
+    short cc = -1;
+    if (field_CC)
+        cc = field_CC->field_72;
+    ((T474CE0*)this)->M_474CE0(stream);
+    sub_4BEBD0(stream, &c8, 2);
+    sub_4BEBD0(stream, &cc, 2);
+    sub_4BEBD0(stream, &field_D0, 4);
+    sub_4BEBD0(stream, &field_D4, 1);
+    sub_4BEBD0(stream, &field_D6, 2);
+    sub_4BEBD0(stream, &field_D8, 1);
+    sub_4BEBD0(stream, &field_DC, 4);
+    sub_4BEBD0(stream, &field_E0, 1);
+    sub_4BEBD0(stream, &field_E4, 4);
+    sub_4BEBD0(stream, &field_E8, 4);
+    sub_4BEBD0(stream, &field_EC, 4);
+    sub_4BEBD0(stream, &field_F0, 4);
+    sub_4BEBD0(stream, &field_F4, 4);
 }
 
 // 0x4778C0 — vtable +0x1C: ask the arg's +0x8C service for a placement object

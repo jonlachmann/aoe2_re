@@ -313,12 +313,10 @@ void C_vt61C524::M_401500(char a1)
             return;
         }
     }
-    if (r == 0 && out != 1)
-    {
+    if (r != 0 || out == 1)
+        SetState_4015F0(6);
+    else
         SetState_4015F0(0xd);
-        return;
-    }
-    SetState_4015F0(6);
 }
 
 MATCH_FUNC(0x402850)
