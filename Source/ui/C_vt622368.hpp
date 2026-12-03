@@ -68,6 +68,7 @@ struct S622368Slot {
 };
 // The +0x8C world.
 class S622368WorldSub { public: int M_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int); };
+struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
 class S622368Owner { public: char pad_00[0x9c]; int player_id; };
 class S622368Act {
 public:
@@ -82,10 +83,18 @@ public:
 };
 class S622368World {
 public:
-    char pad_00[0x48];
+    char pad_00[0x29];
+    char b_29;                    // +0x29 (paused settings gate)
+    char pad_2a[0x34 - 0x2a];
+    S622368Map34* map_34;         // +0x34
+    char pad_38[0x48 - 0x38];
     short player_count;           // +0x48
     char pad_4a[0x68 - 0x4a];
     S622368WorldSub* sub_68;      // +0x68
+    char pad_6c[0x7c - 0x6c];
+    int* tab_7c;                  // +0x7C
+    char pad_80[0xa8 - 0x80];
+    float rate_a8;                // +0xA8
     S622368Obj2* Get_5EA420(int id);
 };
 class S622368WorldVT {
@@ -151,12 +160,22 @@ public:
     float* attrs;                 // +0xA8
     char member_ac[0xd4 - 0xac];  // +0xAC
     char* diplomacy;              // +0xD4
-    char pad_d8[0x164 - 0xd8];
+    char pad_d8[0x158 - 0xd8];
+    int field_158;                // +0x158 (owner table entry)
+    char pad_15c[0x164 - 0x15c];
     S622368Map* map_164;          // +0x164
-    char pad_168[0x170 - 0x168];
+    float field_168;              // +0x168, current x
+    float field_16c;              // +0x16C, current y
     short view_170;               // +0x170, start view x (0x4ACA10)
     short view_172;               // +0x172, start view y
-    char pad_174[0x194 - 0x174];
+    float field_174;              // +0x174, delta x
+    float field_178;              // +0x178, delta y
+    float field_17c;              // +0x17C, end x
+    float field_180;              // +0x180, end y
+    float field_184;              // +0x184, start x
+    float field_188;              // +0x188, start y
+    float field_18c;              // +0x18C, duration
+    float field_190;              // +0x190, elapsed
     short field_194[7];           // +0x194, seven -1 sentinels
     int field_1a4;                // +0x1A4
     int field_1a8[40];            // +0x1A8
@@ -204,6 +223,9 @@ public:
     int Added_4AE810(void* obj, int a, int b);
     void Removed_4AE880(void* obj, int a, int b, int c);
     void Step_4AEE80();           // body in C_cluster_4ACA10.cpp (same object)
+    void Set_4ACA10(unsigned short a, unsigned short b);
+    void SetPos_4ACA30(float x, float y, int force);
+    void SetTab_4ACB40(unsigned char i);
     int ViewX_5A5B10();           // body in sim/free_sim.cpp
     int ViewY_5A5B50();
 };

@@ -1,3 +1,4 @@
+#include "C_vt622368.hpp"
 #include "C_cluster_4ACA10.hpp"
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
@@ -7,38 +8,38 @@ extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocato
 extern "C" void sub_5F90B0(void* p);                     // free
 
 MATCH_FUNC(0x4ACA10)
-void C_cluster_4ACA10::Set_4ACA10(unsigned short a, unsigned short b)
+void C_vt622368::Set_4ACA10(unsigned short a, unsigned short b)
 {
-    *(unsigned short*)((char*)this + 0x170) = a;
-    *(unsigned short*)((char*)this + 0x172) = b;
+    view_170 = a;
+    view_172 = b;
 }
 
 // 0x4ACA30 — set the position, clamped to [0, size-1] of the map; ignored
 // while the player settings say paused (+0x4 > 0, +0x528) unless forced or
 // +0x29 of the owner is set. The 0.0f literal folds onto 0x61C584.
 MATCH_FUNC(0x4ACA30)
-void C_cluster_4ACA10::SetPos_4ACA30(float x, float y, int force)
+void C_vt622368::SetPos_4ACA30(float x, float y, int force)
 {
     C_cluster_423AC0* s = g_664520->field_1610;
-    if (s->field_4 > 0 && s->field_528 != 0 && force == 0 && field_8c->field_29 == 0)
+    if (s->field_4 > 0 && s->field_528 != 0 && force == 0 && world_8c->b_29 == 0)
         return;
     field_168 = x;
     field_16c = y;
     if (x < 0.0f)
         field_168 = 0.0f;
-    else if (x > (float)(field_8c->map_34->w - 1))
-        field_168 = (float)(field_8c->map_34->w - 1);
+    else if (x > (float)(world_8c->map_34->w_08 - 1))
+        field_168 = (float)(world_8c->map_34->w_08 - 1);
     if (y < 0.0f)
         field_16c = 0.0f;
-    else if (y > (float)(field_8c->map_34->h - 1))
-        field_16c = (float)(field_8c->map_34->h - 1);
+    else if (y > (float)(world_8c->map_34->h_0c - 1))
+        field_16c = (float)(world_8c->map_34->h_0c - 1);
 }
 
 // 0x4ACB40 — +0x158 = owner table +0x7C entry i.
 MATCH_FUNC(0x4ACB40)
-void C_cluster_4ACA10::SetTab_4ACB40(unsigned char i)
+void C_vt622368::SetTab_4ACB40(unsigned char i)
 {
-    field_158 = field_8c->tab_7c[i];
+    field_158 = world_8c->tab_7c[i];
 }
 
 // 0x4AEE80 — advance the eased move: past the end (or with no time left)
@@ -46,7 +47,7 @@ void C_cluster_4ACA10::SetTab_4ACB40(unsigned char i)
 // rate*duration*(3*remaining/duration + 0.5) and place at start + t*delta.
 // `k` must be split into two statements or VC6 evaluates rate*duration first.
 MATCH_FUNC(0x4AEE80)
-void C_cluster_4ACA10::Step_4AEE80()
+void C_vt622368::Step_4AEE80()
 {
     if (field_18c > 0.0f) {
         float r;
@@ -63,7 +64,7 @@ void C_cluster_4ACA10::Step_4AEE80()
         }
         float k = r / field_18c;
         k = k * 3.0f + 0.5f;
-        field_190 += k * (field_8c->rate * field_18c);
+        field_190 += k * (world_8c->rate_a8 * field_18c);
         float f = field_190 / field_18c;
         float x = f * field_174 + field_184;
         field_168 = x;
