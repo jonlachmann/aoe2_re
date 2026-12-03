@@ -2,7 +2,75 @@
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (world list at +0x41C)
 
+extern void __cdecl sub_5F90B0(void* p);
+
+// Object at game+0x41C: a ref-counted list that owns entries with +0x28 count.
+class T4A6World {
+public:
+    void M_5EAD90(void* entry);
+};
+
+// List entry owned by the +0x10 field: +0x08 id, +0x28 reference count.
+class S4A6Child {
+public:
+    char pad_00[8];
+    int field_08;                 // +0x08
+    char pad_0c[0x28 - 0x0c];
+    int field_28;                 // +0x28
+};
+
+// 0x4A6990 — reset this list holder: release the +4 node, clear state,
+// mark +0x14/+0x24 as -1 and +0x2C as 10.
+class T4A6990 {
+public:
+    int Other_4A6990();
+};
+class S4A6990 {
+public:
+    char pad_00[4];
+    S4A6990* field_04;            // +0x04 list node
+    int field_08;                 // +0x08
+    int field_0C;                 // +0x0C
+    S4A6Child* field_10;          // +0x10 current entry
+    int field_14;                 // +0x14
+    int field_18;                 // +0x18
+    int field_1C;                 // +0x1C
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    int field_28;                 // +0x28
+    int field_2C;                 // +0x2C
+    int field_30;                 // +0x30
+
+    void M_4A6990();
+    void M_4A6AC0(S4A6Child* obj, int a2, int a3);
+    void M_4A6B10(S4A6Child* obj);
+    void M_4A6DD0();
+};
+
+MATCH_FUNC(0x4A6990)
+void S4A6990::M_4A6990()
+{
+    M_4A6DD0();
+    S4A6990* node = field_04;
+    if (node) {
+        ((T4A6990*)node)->Other_4A6990();
+        sub_5F90B0(node);
+        field_04 = 0;
+    }
+    field_08 = 0;
+    field_0C = 0;
+    field_10 = 0;
+    field_18 = 0;
+    field_1C = 0;
+    field_20 = 0;
+    field_28 = 0;
+    field_30 = 0;
+    field_14 = -1;
+    field_24 = -1;
+    field_2C = 10;
+}
 
 // sub_4A6A30 (VA 0x4A6A30) - member: last node of the +4 list (0 when empty).
 // The object is itself the list's head node, so the walk starts at `this`.
@@ -20,10 +88,6 @@ public:
 };
 
 // 0x4A6B70 — call the reset helper and set the state field to 6.
-class T4A6990 {
-public:
-    int Other_4A6990();
-};
 class S4A6B70 {
 public:
     char pad_00[0x1c];
@@ -67,6 +131,35 @@ int S4A6A90::M_4A6A90(int v)
     return result;
 }
 
+MATCH_FUNC(0x4A6AC0)
+void S4A6990::M_4A6AC0(S4A6Child* obj, int a2, int a3)
+{
+    if (obj) {
+        M_4A6DD0();
+        obj->field_28++;
+        field_10 = obj;
+        field_14 = obj->field_08;
+        field_18 = 1;
+        field_1C = 2;
+        field_20 = a2;
+        field_24 = a3;
+        field_2C = 10;
+    }
+}
+
+MATCH_FUNC(0x4A6B10)
+void S4A6990::M_4A6B10(S4A6Child* obj)
+{
+    if (obj) {
+        M_4A6DD0();
+        obj->field_28++;
+        field_10 = obj;
+        field_14 = obj->field_08;
+        field_18 = 1;
+        field_1C = 3;
+    }
+}
+
 MATCH_FUNC(0x4A6B50)
 void S4A6B50::M_4A6B50(int a, int b)
 {
@@ -80,4 +173,24 @@ int S4A6B70::M_4A6B70()
     int result = ((T4A6990*)this)->Other_4A6990();
     field_1c = 6;
     return result;
+}
+
+// 0x4A6DD0 — release the current entry at +0x10: skip when +0x14 is -1 or the
+// entry is null, skip while the world list is locked (+0x29), decrement the
+// entry's +0x28 refcount and hand it back to the world when it reaches 0.
+MATCH_FUNC(0x4A6DD0)
+void S4A6990::M_4A6DD0()
+{
+    if (field_14 == -1)
+        return;
+    if (!field_10)
+        return;
+    if (*(char*)((char*)*(T4A6World**)((char*)g_6645c4 + 0x41c) + 0x29))
+        return;
+    field_10->field_28--;
+    if (field_10->field_28 > 0)
+        return;
+    (*(T4A6World**)((char*)g_6645c4 + 0x41c))->M_5EAD90(field_10);
+    field_10 = 0;
+    field_14 = -1;
 }
