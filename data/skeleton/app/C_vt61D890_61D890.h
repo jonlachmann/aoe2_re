@@ -13,24 +13,24 @@ public:
     virtual void slot_001();  // slot +0x004: sub_412080 [lifted]
     virtual void slot_002();  // slot +0x008: sub_412530 [lifted]
     virtual void slot_003();  // slot +0x00C: sub_412BC0 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_004();  // slot +0x010: sub_413350 [lifted]
-    virtual void slot_005();  // slot +0x014: sub_413450 [lifted]
+    virtual void slot_004();  // slot +0x010: sub_413350 [matched] — Source/app/C_vt61D890.cpp
+    virtual void slot_005();  // slot +0x014: sub_413450 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_006();  // slot +0x018: sub_413540 [lifted]
     virtual void slot_007();  // slot +0x01C: sub_413510 [lifted]
-    virtual void slot_008();  // slot +0x020: sub_4135D0 [lifted]
+    virtual void slot_008();  // slot +0x020: sub_4135D0 [wip] — Source/app/C_vt61D890.cpp
     virtual void slot_009();  // slot +0x024: sub_413790 [lifted]
     virtual void slot_010();  // slot +0x028: sub_5EA410 [matched] — Source/engine-late/C_view.cpp
-    virtual void slot_011();  // slot +0x02C: sub_4137C0 [lifted]
+    virtual void slot_011();  // slot +0x02C: sub_4137C0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_012();  // slot +0x030: sub_414BD0 [lifted]
     virtual void slot_013();  // slot +0x034: sub_414CA0 [lifted]
     virtual void slot_014();  // slot +0x038: sub_414D30 [lifted]
-    virtual void slot_015();  // slot +0x03C: sub_414F00 [lifted]
+    virtual void slot_015();  // slot +0x03C: sub_414F00 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_016();  // slot +0x040: sub_415160 [lifted]
     virtual void slot_017();  // slot +0x044: sub_4153F0 [lifted]
     virtual void slot_018();  // slot +0x048: sub_4197C0 [lifted]
     virtual void slot_019();  // slot +0x04C: sub_415750 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_020();  // slot +0x050: sub_411C20 [matched] — Source/app/C_vt61D7C0.cpp
-    virtual void slot_021();  // slot +0x054: sub_415760 [lifted]
+    virtual void slot_021();  // slot +0x054: sub_415760 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_022();  // slot +0x058: sub_4157E0 [lifted]
     virtual void slot_023();  // slot +0x05C: sub_415870 [lifted]
     virtual void slot_024();  // slot +0x060: sub_415920 [lifted]
@@ -44,7 +44,7 @@ public:
     virtual void slot_032();  // slot +0x080: sub_415E00 [lifted]
     virtual void slot_033();  // slot +0x084: sub_415ED0 [lifted]
     virtual void slot_034();  // slot +0x088: sub_415E60 [lifted]
-    virtual void slot_035();  // slot +0x08C: sub_416090 [lifted]
+    virtual void slot_035();  // slot +0x08C: sub_416090 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_036();  // slot +0x090: sub_416000 [lifted]
     virtual void slot_037();  // slot +0x094: sub_415F70 [lifted]
     virtual void slot_038();  // slot +0x098: sub_416100 [lifted]
@@ -59,12 +59,12 @@ public:
     virtual void slot_047();  // slot +0x0BC: sub_5A4790 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_049();  // slot +0x0C4: sub_417560 [lifted]
-    virtual void slot_050();  // slot +0x0C8: sub_4175E0 [lifted]
+    virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_052();  // slot +0x0D0: sub_417690 [lifted]
+    virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_053();  // slot +0x0D4: sub_417A40 [wip] — Source/app/C_vt61D890.cpp
-    virtual void slot_054();  // slot +0x0D8: sub_418880 [lifted]
+    virtual void slot_054();  // slot +0x0D8: sub_418880 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_055();  // slot +0x0DC: sub_418930 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_056();  // slot +0x0E0: sub_419120 [lifted]
+    virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/C_vt61D890.cpp
     void method_000();  // sub_411F80 [lifted]: same object, connected by this-edge call sites
 };

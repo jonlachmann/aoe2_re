@@ -6,6 +6,8 @@
 
 #include "Function.hpp"
 
+class C_vt627094;
+
 class T51FF10 {
 public:
     void Play_51FF10(int a, int b, int c, int d, int e);
@@ -16,7 +18,9 @@ struct T627094Tile {
     unsigned char field_04;       // +0x04 shape type
     char pad_05;
     unsigned char field_06;       // +0x06 elevation
-    char pad_07[0x1c - 7];
+    char pad_07[0x0f - 7];
+    unsigned char field_0f;       // +0x0f
+    char pad_10[0x1c - 0x10];
 };
 
 struct T627094Map {
@@ -31,6 +35,8 @@ struct T627094Map {
     char pad_8ea0[0x8eb2 - 0x8ea0];
     short field_8eb2;             // +0x8eb2
     short field_8eb4;             // +0x8eb4
+    char pad_8eb6[0x8eec - 0x8eb6];
+    class T627094Sounds* field_8eec; // +0x8eec
     void M_482270(short* sx, short* sy, float x, float y, float z, int a, int b);
 };
 
@@ -38,11 +44,15 @@ class T627094Proto {
 public:
     char pad_00[0x34];
     struct T627094Map* field_34;  // +0x34
-    char pad_38[0x94 - 0x38];
+    char pad_38[0x5e - 0x38];
+    short field_5e;               // +0x5e
+    int* field_60;                // +0x60
+    char pad_64[0x94 - 0x64];
     short field_94;               // +0x94
     char pad_96[0xa8 - 0x96];
     float field_a8;               // +0xa8
     int NewId_5EA470();
+    char M_5EA770(unsigned char type, C_vt627094* o);
     int NewId_5EA4D0();
 };
 
@@ -75,10 +85,16 @@ public:
     char pad_40[0x44 - 0x40];
     T51FF10* field_44;            // +0x44
     T51FF10* field_48;            // +0x48
-    char pad_4c[0x72 - 0x4c];
+    char pad_4c[0x50 - 0x4c];
+    short field_50;               // +0x50 dead-unit id
+    char pad_52[0x6e - 0x52];
+    short field_6e;               // +0x6e sound table index
+    unsigned char field_70;       // +0x70 elevation mode
+    char pad_71;
     short field_72[3];            // +0x72 attribute ids (-1 none)
     float field_78[3];            // +0x78 attribute amounts
-    char pad_84[0x88 - 0x84];
+    short field_84;               // +0x84 attribute cap
+    char pad_86[0x88 - 0x86];
     float field_88;               // +0x88
     char pad_8c[0x90 - 0x8c];
     unsigned char field_90[3];    // +0x90 attribute flags
@@ -88,7 +104,9 @@ public:
     unsigned char field_a0;       // +0xa0 flags
     char pad_a1[0xb0 - 0xa1];
     char field_b0;                // +0xb0
-    char pad_b1[0xb4 - 0xb1];
+    char pad_b1;
+    unsigned char field_b2;       // +0xb2
+    char pad_b3;
     unsigned char field_b4;       // +0xb4
 };
 
@@ -99,14 +117,20 @@ public:
     char pad_62[0x70 - 0x62];
     unsigned char field_70;       // +0x70
     void Draw_525D20(int a, int b, int c, int d, int e, int f, int g, int h, int i);
+    int M_5267D0();
 };
 
 class T627094Sprite {
 public:
     virtual void s00(); virtual void s01(); virtual void s02();
     virtual void Draw(short a, short b, short c, short d, short e, int f, int g); // +0x0c
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void SetFacing(short facing, int x, int y);                          // +0x20
+    T627094Sprite(C_vt627094* o); // 0x41A420
+    void M_41A690();
     void M_41A760(int g, int a, int b, int c, short d);
     void Other_41A820(int g);
+    char pad_04[0x0c - 4];
 };
 struct T627094Hit { char pad_00[4]; int field_04; };
 struct T627094Color { char pad_00[0x10]; int field_10; };
@@ -143,37 +167,50 @@ public:
     virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
     virtual int V110(C_vt627094* a, int b, int c);             // +0x110
     virtual void V114(C_vt627094* a, int b, int c, int d);     // +0x114
-    char pad_04[0x88 - 4];
+    char pad_04[0x74 - 4];
+    class T627094Gfx** field_74;  // +0x74
+    char pad_78[0x84 - 0x78];
+    class T627094Cells* field_84; // +0x84
     T627094Vis* field_88;         // +0x88
     T627094Proto* field_8c;       // +0x8c
     char pad_90[0x9c - 0x90];
     int field_9c;                 // +0x9c
     char pad_a0[0x158 - 0xa0];
     T627094Color* field_158;      // +0x158
+    void M_4AD860(C_vt627094* o);
 };
 
 class C_vt627094 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void Del(int flags);                               // +0x00
+    virtual void v01();
+    virtual void Destroy_526CA0();                             // +0x08
+    virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09();
     virtual void V28();                                        // +0x28
     virtual void v0b(); virtual void v0c(); virtual void v0d();
     virtual float SetLocation(float x, float y, float z);       // +0x38
-    virtual float V3C(float z);                                // +0x3c
-    virtual void V40(int a);                                   // +0x40
+    virtual float SetZ_52A340(float z);                        // +0x3c
+    virtual void SetGraphic_52A380(int g);                     // +0x40
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void SetState(unsigned char s);                    // +0x64
-    virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void v1d();
+    virtual void SetState_52AC50(unsigned char s);             // +0x64
+    virtual void V68();                                        // +0x68
+    virtual void V6C();                                        // +0x6c
+    virtual void Kill_52A990();                                // +0x70
+    virtual void v1d();
     virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21();
-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v22();
+    virtual void SetAttr_52B350(float v, char add, char clamp); // +0x8c
+    virtual void v24(); virtual void v25();
     virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d();
     virtual void v2e(); virtual void v2f(); virtual void v30();
-    virtual void VC4();                                        // +0xc4
+    virtual int Corpse_529AB0();                               // +0xc4
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void VE4();                                        // +0xe4
     virtual void v3a(); virtual void v3b();
     virtual void VF0(T627094Owner* o, int a, int b, int c);    // +0xf0
     virtual void VF4(T627094Owner* o, int a, int b, int c);    // +0xf4
@@ -186,7 +223,7 @@ public:
     T627094Sprite* field_18;      // +0x18
     T627094Tile* field_1c;        // +0x1c
     C_vt627094* field_20;         // +0x20
-    int field_24;                 // +0x24
+    class T627094List* field_24;  // +0x24 attached objects
     short field_28;               // +0x28
     short field_2a;               // +0x2a
     short field_2c;               // +0x2c
@@ -207,11 +244,15 @@ public:
     short field_4c;               // +0x4c
     unsigned char field_4e;       // +0x4e
     unsigned char field_4F;       // +0x4F
-    char pad_50[0x58 - 0x50];
+    char pad_50[0x54 - 0x50];
+    int field_54;                 // +0x54
     int field_58;                 // +0x58
     char pad_5c[0x68 - 0x5c];
     unsigned char field_68;       // +0x68
-    char pad_69[0x80 - 0x69];
+    char pad_69[0x6c - 0x69];
+    class T627094Del* field_6c;   // +0x6c
+    int field_70;                 // +0x70 sound id (-1 none)
+    char pad_74[0x80 - 0x74];
     char field_80[0xa8 - 0x80];   // +0x80
     T627094Hit* field_a8;         // +0xa8
     char pad_ac[0xc0 - 0xac];
@@ -219,6 +260,10 @@ public:
 
     int Other_52C190(int v);
 
+    void M_527680();
+    void Set_52C130();
+    T627094Sprite* NewSprite_527500();
+    char Sound_52BDB0(int a, int b);
     int Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, float z);
     void M_527560();
     void M_5275B0();
@@ -231,4 +276,8 @@ public:
     int Explore_52AFE0(T627094Owner* o, char area, int r, int d);
     void Unexplore_52B110(T627094Owner* o, char area, int r, int d);
     void M_52B400(int a, int b, int c);
+    float Dist_52B460(C_vt627094* o);
+    float Dist_52B480(C_vt627094* o, float x, float y);
+    float Dist_52B510(float x, float y, float z);
+    void SetFacing_52C200(unsigned char facing);
 };

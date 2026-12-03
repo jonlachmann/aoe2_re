@@ -5,10 +5,164 @@
 
 #include "Function.hpp"
 
+// Views of the objects the player methods touch (batch 15).
+struct TB5Proto {                 // master object (unit type)
+    char pad_00[4];
+    unsigned char type_04;        // +0x04
+    char pad_05[0x16 - 5];
+    short class_16;               // +0x16
+    char pad_18[0xb1 - 0x18];
+    unsigned char b_b1;           // +0xB1
+    char pad_b2;
+    unsigned char b_b3;           // +0xB3
+    char pad_b4[0x16c - 0xb4];
+    struct { short kind; short amount; short flag; } cost_16c[3];  // +0x16C
+    char pad_17e[0x1fa - 0x17e];
+    short field_1fa;              // +0x1FA
+};
+class TB5Sub {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18();
+    virtual void Notify_1C(int id, int code);   // +0x1C
+};
+class TB5Obj {                    // game object
+public:
+#define VB5(n) virtual void Vb5_##n();
+    VB5(00) VB5(01) VB5(02) VB5(03) VB5(04) VB5(05) VB5(06) VB5(07) VB5(08) VB5(09) VB5(0a) VB5(0b) VB5(0c) VB5(0d) VB5(0e) VB5(0f)
+    VB5(10) VB5(11) VB5(12) VB5(13) VB5(14) VB5(15) VB5(16) VB5(17) VB5(18) VB5(19) VB5(1a) VB5(1b) VB5(1c) VB5(1d) VB5(1e) VB5(1f)
+    VB5(20) VB5(21) VB5(22) VB5(23) VB5(24) VB5(25) VB5(26) VB5(27) VB5(28) VB5(29) VB5(2a) VB5(2b) VB5(2c) VB5(2d) VB5(2e) VB5(2f)
+    VB5(30) VB5(31) VB5(32) VB5(33) VB5(34) VB5(35) VB5(36) VB5(37) VB5(38) VB5(39) VB5(3a) VB5(3b) VB5(3c) VB5(3d) VB5(3e) VB5(3f)
+    VB5(40) VB5(41) VB5(42) VB5(43) VB5(44) VB5(45) VB5(46) VB5(47) VB5(48) VB5(49) VB5(4a) VB5(4b) VB5(4c) VB5(4d) VB5(4e) VB5(4f)
+    VB5(50) VB5(51) VB5(52) VB5(53) VB5(54) VB5(55) VB5(56) VB5(57) VB5(58) VB5(59) VB5(5a) VB5(5b) VB5(5c) VB5(5d) VB5(5e) VB5(5f)
+    VB5(60) VB5(61) VB5(62) VB5(63) VB5(64) VB5(65) VB5(66) VB5(67) VB5(68) VB5(69) VB5(6a) VB5(6b) VB5(6c) VB5(6d) VB5(6e) VB5(6f)
+    VB5(70) VB5(71) VB5(72) VB5(73) VB5(74) VB5(75) VB5(76) VB5(77) VB5(78) VB5(79) VB5(7a) VB5(7b) VB5(7c) VB5(7d) VB5(7e) VB5(7f)
+    VB5(80) VB5(81) VB5(82) VB5(83) VB5(84) VB5(85) VB5(86) VB5(87) VB5(88) VB5(89) VB5(8a) VB5(8b) VB5(8c) VB5(8d) VB5(8e) VB5(8f)
+    VB5(90) VB5(91) VB5(92) VB5(93) VB5(94) VB5(95) VB5(96) VB5(97) VB5(98) VB5(99) VB5(9a) VB5(9b) VB5(9c) VB5(9d) VB5(9e) VB5(9f)
+    VB5(a0) VB5(a1) VB5(a2) VB5(a3) VB5(a4) VB5(a5) VB5(a6) VB5(a7) VB5(a8) VB5(a9) VB5(aa) VB5(ab) VB5(ac) VB5(ad) VB5(ae) VB5(af)
+    VB5(b0) VB5(b1) VB5(b2) VB5(b3) VB5(b4) VB5(b5) VB5(b6) VB5(b7)
+#undef VB5
+    virtual int Test_2E0(int a);  // +0x2E0
+    int id_04;                    // +0x04
+    TB5Proto* proto_08;           // +0x08
+    char pad_0c[0x10 - 0x0c];
+    int f_10;                     // +0x10
+    char pad_14[0x18 - 0x14];
+    TB5Sub* sub_18;               // +0x18
+    char pad_1c[0x38 - 0x1c];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    void M_52F5D0(float v);
+    void M_537610();
+    void M_537690();
+};
+struct TB5Node { TB5Obj* obj_00; TB5Node* next_04; };
+class TB5Set {                    // object list (add 0x499D90 / remove 0x499DD0)
+public:
+    char pad_00[4];
+    TB5Node* head_04;             // +0x04
+    void Remove_499DD0(TB5Obj* obj, int flag);
+};
+struct TB5ObjList { char pad_00[4]; TB5Obj** items_04; int count_08; };
+class TB5Visible { public: char M_5DDB50(int x, int y); };
+class TB5Explored { public: void M_5DD5F0(int id, int r); };
+struct TB5Player {
+    char pad_00[0x88];
+    TB5Visible* vis_88;           // +0x88
+    char pad_8c[0x164 - 0x8c];
+    TB5Explored* exp_164;         // +0x164
+};
+class TB5World {
+public:
+    char pad_00[0x29];
+    unsigned char b_29;           // +0x29
+    char pad_2a[0x48 - 0x2a];
+    short count_48;               // +0x48
+    char pad_4a[2];
+    TB5Player** players_4c;       // +0x4C
+    void M_5C9E10(short player, int a1, int a2, int a3, int a4);
+    void M_5EA9D0();
+};
+class TB5Tech {                   // tech tree (+0x102C)
+public:
+    char pad_00[4];
+    short count_04;               // +0x04
+    void M_591A3D(int a);
+    void M_5919A5(int a);
+    void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);
+};
+class TB5List104 { public: void M_550380(int a1, int a2); };
+class TB5Obj1658 { public: void M_55EB20(int a1, int a2); };
+class TB5View {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
+    virtual void Add_40(TB5Obj* obj);   // +0x40
+    virtual void Remove_44(int id);     // +0x44
+    char pad_04[0x104 - 4];
+    TB5List104 list_104;          // +0x104
+    char pad_105[0x1658 - 0x105];
+    TB5Obj1658 obj_1658;          // +0x1658
+};
+class TB5Obj84 {
+public:
+    TB5Obj84(void* owner);        // 0x5C30C0
+    char pad[0x28];
+};
+
 class C_vt62B5A0 {
 public:
+    char pad_00[0x40];
+    float f_40, f_44, f_48, f_4c; // +0x40
+    char pad_50[0x70 - 0x50];
+    int masterCount_70;           // +0x70
+    TB5Proto** masters_74;        // +0x74
+    TB5ObjList* list_78;          // +0x78
+    char pad_7c[0x84 - 0x7c];
+    TB5Obj84* obj_84;             // +0x84
+    char pad_88[0x8c - 0x88];
+    TB5World* world_8c;           // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+    char pad_a0[0xa8 - 0xa0];
+    float* attr_a8;               // +0xA8
+    char pad_ac[0x150 - 0xac];
+    int f_150;                    // +0x150
+    char pad_154[0x102c - 0x154];
+    TB5Tech* tech_102c;           // +0x102C
+    char pad_1030[0x1068 - 0x1030];
+    TB5View* view_1068;           // +0x1068
+    char pad_106c[0x1bd8 - 0x106c];
+    TB5Set* set_1bd8;             // +0x1BD8
+    char pad_1bdc[0x1c00 - 0x1bdc];
+    TB5Set* set_1c00;             // +0x1C00
+    int count_1c04;               // +0x1C04
+
     int Base_4AE810(void* obj, int a2, int a3);   // base-class method (0x4AE810)
+    TB5Obj* Base_4AD4F0(int a1, int a2, int a3, int a4, int a5);
+    void Base_4AE880(TB5Obj* o, int a2, int a3, int a4);
+    void Base_4AC250(short attr, float v);
+    void Base_4AC310(short attr, float v, char flag);
+    void Base_4ACFC0(int a1, int a2, int a3, int a4);
+    void Base_4AD150(int a1, int a2, int a3, int a4);
+
+    TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
+    void Tech_59FAD0(int a1, char flag);
     int M_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
+    void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
+    void M_5A1210(int a1, int a2);
     void M_5A12C0(int a, int b, int c, int d);
+    void New84_5A23B0();
+    void SetAttr_5A2410(short attr, float v);
+    void AddAttr_5A2480(short attr, float v, char flag);
     int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);
+    void M_5A3480(int a1, int a2, int a3, int a4);
+    void M_5A3500(int a1, int a2, int a3, int a4);
+    void Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3);
+    void AddCosts_5A3780(short id, int tech);
+    void Inc_5A5190(int a1);
+    void Dec_5A51E0(int a1);
+    void M_5A5C20(int a1, int a2);
 };

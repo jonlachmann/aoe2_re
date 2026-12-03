@@ -1,4 +1,5 @@
 #include "C_vt627094.hpp"
+#include <math.h>
 
 extern int __cdecl rand_5FCA45();
 extern void __cdecl srand_5FCA3B(unsigned seed);
@@ -10,7 +11,12 @@ public:
 };
 struct T627094World { char pad_00[0x34]; T627094Grid* field_34; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-class T49B660 { public: void M_49B660(C_vt627094* o); };
+class T49B660 {
+public:
+    void M_49B660(C_vt627094* o);
+    void M_49BBB0(C_vt627094* o);
+    void M_49C1D0(C_vt627094* o);
+};
 extern T49B660* g_66db74;
 
 extern int g_7407a8;
@@ -39,6 +45,64 @@ Sd526900* Sd526900::D_526900(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x526CA0 — vtable +0x08: remove from the world. Objects that cannot be
+// recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
+class T627094Cells { public: void M_5D0760(C_vt627094* o); };
+class T627094List {
+public:
+    C_vt627094** items;           // +0x00
+    int count;                    // +0x04
+    ~T627094List();               // 0x49ADC0
+    void Remove_49AE60(C_vt627094* o);
+};
+class T627094Del { public: virtual ~T627094Del(); };
+extern float g_61c584;
+MATCH_FUNC(0x526CA0)
+void C_vt627094::Destroy_526CA0()
+{
+    if (field_08->field_b0 && field_0c->field_8c->M_5EA770(field_08->field_04, this)) {
+        if (field_48 < 3)
+            M_527680();
+        if (field_48 < 7)
+            field_0c->field_84->M_5D0760(this);
+        if (field_18)
+            field_18->M_41A690();
+        if (field_0c) {
+            if (field_36 & 1)
+                field_0c->M_4AD860(this);
+            field_0c->V114(this, field_49, field_4a, field_58);
+            field_0c = 0;
+        }
+        if (field_1c && !field_1c->field_0f) {
+            ((T627094World*)g_6645c4->field_41c)->field_34->Remove_482760(field_1c, this);
+            field_1c = 0;
+        }
+        if (field_20) {
+            field_20->field_24->Remove_49AE60(this);
+            field_20 = 0;
+        }
+        if (field_24) {
+            for (int i = field_24->count - 1; i >= 0; i--)
+                field_24->items[i]->VE4();
+            delete field_24;
+            field_24 = 0;
+        }
+        if (field_6c) {
+            delete field_6c;
+            field_6c = 0;
+        }
+        Set_52C120();
+        if (field_08 && field_08->field_3c > g_61c584)
+            g_66db74->M_49BBB0(this);
+        if (field_54)
+            g_66db74->M_49C1D0(this);
+        field_08 = 0;
+    } else {
+        if (this)
+            Del(1);
+    }
 }
 
 // 0x526E10 — init: bind unit/owner, reset draw state, take a fresh object id,
@@ -80,7 +144,7 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
     field_38 = x;
     field_3c = y;
     field_40 = z;
-    V40(field_08->field_18);
+    SetGraphic_52A380(field_08->field_18);
     field_14 = 0;
     if (field_10 && (field_10->field_70 & 4) && field_10->field_60 > 0) {
         field_35 = rand_5FCA45() * field_10->field_60 / 32767;
@@ -93,6 +157,13 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
         field_08->field_44->Play_51FF10(1, 0, 0, -1, -1);
     Set_52C120();
     return 1;
+}
+
+// 0x527500 — vtable +0x238: create the sprite object for this unit.
+MATCH_FUNC(0x527500)
+T627094Sprite* C_vt627094::NewSprite_527500()
+{
+    return new T627094Sprite(this);
 }
 
 // 0x527560 — take the last unflagged attribute slot of the unit type as the
@@ -183,8 +254,8 @@ char C_vt627094::Update_529640()
             V28();
         case 0:
             if (field_30 < 1.0f) {
-                SetState(3);
-                V40(field_08->field_20);
+                SetState_52AC50(3);
+                SetGraphic_52A380(field_08->field_20);
                 if (field_18 == 0 && field_10 && (field_10->field_70 & 4) && field_10->field_60 > 0) {
                     field_35 = rand_5FCA45() * field_10->field_60 / 32767;
                     if (field_35 >= field_10->field_60)
@@ -209,15 +280,15 @@ char C_vt627094::Update_529640()
                 break;
             }
             if (field_08->field_28) {
-                SetState(6);
-                V40(field_08->field_24);
+                SetState_52AC50(6);
+                SetGraphic_52A380(field_08->field_24);
             } else {
-                SetState(7);
-                VC4();
+                SetState_52AC50(7);
+                Corpse_529AB0();
             }
             break;
         case 7:
-            SetState(8);
+            SetState_52AC50(8);
             break;
         case 8:
             result = field_08->field_b0 ? 2 : 1;
@@ -226,7 +297,7 @@ char C_vt627094::Update_529640()
     } else {
         C_vt627094* a = field_20;
         if (a->field_48 > 2)
-            SetState(a->field_48);
+            SetState_52AC50(a->field_48);
     }
     return result;
 }
@@ -255,7 +326,7 @@ void C_vt627094::UpdateDamage_529870()
                         if (g) {
                             switch (field_08->field_9c[newIdx].field_05) {
                             case 2:
-                                V40(g);
+                                SetGraphic_52A380(g);
                                 break;
                             case 1:
                                 if (field_18) {
@@ -282,7 +353,7 @@ void C_vt627094::UpdateDamage_529870()
                             switch (w->field_9c[oldIdx].field_05) {
                             case 2:
                                 if (newIdx < 0 || w->field_9c[newIdx].field_05 != 2)
-                                    V40(w->field_18);
+                                    SetGraphic_52A380(w->field_18);
                                 break;
                             case 0:
                             case 1:
@@ -301,6 +372,26 @@ void C_vt627094::UpdateDamage_529870()
 // 0x529E50 — move to (x, y, z): clamp to the map, relink into the tile's
 // object list when the tile changes, derive the terrain height from the tile
 // shape (field_04) and elevation, and refresh the screen offsets.
+// 0x529AB0 — vtable +0xC4: spawn the dead-unit object (+0x50 of the type)
+// at this position through its graphic factory slot +0x1C.
+class T627094Gfx {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06();
+    virtual int Make_1C(T627094Owner* o, float x, float y, float z);  // +0x1c
+};
+MATCH_FUNC(0x529AB0)
+int C_vt627094::Corpse_529AB0()
+{
+    short id = field_08->field_50;
+    if (id >= 0) {
+        T627094Gfx* g = field_0c->field_74[id];
+        if (g)
+            return g->Make_1C(field_0c, field_38, field_3c, field_40);
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x529E50)
 float C_vt627094::SetLocation_529E50(float x, float y, float z)
 {
@@ -414,7 +505,7 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
         break;
     }
     z = field_1c->field_06 + dz;
-    V3C(z);
+    SetZ_52A340(z);
     float a = v + fy + 1.0f - fx;
     field_28 = (short)((fy + fx) * map->field_8eb4);
     field_2a = (short)((a - field_40) * map->field_8eb2);
@@ -426,6 +517,94 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
 // 0x52AFE0 — reveal the map around this object for owner o: a circle of
 // radius r (default: the unit's line of sight) or, in area mode, the
 // footprint rectangle.
+// 0x52A340 — vtable +0x3C: set the height by the type's elevation mode
+// (0 always, 1 only upward).
+// Remaining diff: the original hoists `fld [this+0x40]` above the case-1
+// `dec eax` (default and case 1 share it); ours loads after. Tried: case
+// order swapped, explicit default return, per-case returns, a cached
+// local, if/else chain, inverted compare, ternary.
+WIP_FUNC(0x52A340)
+float C_vt627094::SetZ_52A340(float z)
+{
+    switch (field_08->field_70) {
+    case 0:
+        field_40 = z;
+        break;
+    case 1:
+        if (field_40 < z)
+            field_40 = z;
+        break;
+    }
+    return field_40;
+}
+
+// 0x52A380 — vtable +0x40: switch the graphic (0 = the type's standing one),
+// moving the sprite or the shadow state over to it.
+MATCH_FUNC(0x52A380)
+void C_vt627094::SetGraphic_52A380(int g)
+{
+    if (!g)
+        g = field_08->field_18;
+    if ((int)field_10 != g) {
+        field_14 = (int)field_10;
+        if (field_18)
+            field_18->Other_41A820((int)field_10);
+        else if (field_10 && field_10->M_5267D0())
+            Set_52C130();
+        field_10 = (T627094Target*)g;
+        if (field_18)
+            field_18->M_41A760(g, 0x3c, 0, 0, field_35);
+        else if (g && ((T627094Target*)g)->M_5267D0())
+            Set_52C130();
+        field_35 = 0;
+    }
+}
+
+// 0x52A990 — vtable +0x70: kill (detach, zero hit points, state 7).
+MATCH_FUNC(0x52A990)
+void C_vt627094::Kill_52A990()
+{
+    if (field_48 < 7) {
+        if (field_20)
+            VE4();
+        if (field_36 & 1)
+            field_0c->M_4AD860(this);
+        field_30 = 0;
+        Other_52C190(0);
+        SetState_52AC50(7);
+    }
+}
+
+// 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility
+// side effects.
+MATCH_FUNC(0x52AC50)
+void C_vt627094::SetState_52AC50(unsigned char s)
+{
+    if (s == field_48)
+        return;
+    if (s < field_48 && s != 0)
+        return;
+    if (s >= 3 && field_48 < 3) {
+        M_527680();
+        if (field_08->field_b2 == 2)
+            V6C();
+    }
+    if (field_48 <= 3 && s >= 7)
+        V68();
+    if ((s >= 3 || s == 0) && field_48 == 2 && field_1c) {
+        VF4(field_0c, 0, -1, 0);
+        if (field_08->field_2c > g_61c584)
+            VF0(field_0c, 1, -1, 0);
+    }
+    if (field_48 < 7 && s == 7 && field_1c) {
+        if (field_08->field_2c > g_61c584)
+            VF4(field_0c, 1, -1, 0);
+    }
+    field_48 = s;
+    if (field_49 && s != 2 && s != 6)
+        Other_52C190(0);
+}
+
 MATCH_FUNC(0x52AFE0)
 int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 {
@@ -478,6 +657,22 @@ void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
     }
 }
 
+// 0x52B350 — vtable +0x8C: set or add to the carried attribute amount,
+// optionally capped at the type's +0x84.
+MATCH_FUNC(0x52B350)
+void C_vt627094::SetAttr_52B350(float v, char add, char clamp)
+{
+    if (add)
+        field_44 += v;
+    else
+        field_44 = v;
+    if (clamp) {
+        float m = (float)field_08->field_84;
+        if (m < field_44)
+            field_44 = m;
+    }
+}
+
 MATCH_FUNC(0x52B400)
 void C_vt627094::M_52B400(int a, int b, int c)
 {
@@ -485,4 +680,85 @@ void C_vt627094::M_52B400(int a, int b, int c)
     if (field_4F < 0xfa)
         field_4F++;
     Other_52C190(0);
+}
+
+// Edge-to-edge distance to another object (footprint radii subtracted, each
+// axis clamped at 0); FLT_MAX when there is none.
+MATCH_FUNC(0x52B460)
+float C_vt627094::Dist_52B460(C_vt627094* o)
+{
+    return Dist_52B480(o, field_38, field_3c);
+}
+
+MATCH_FUNC(0x52B480)
+float C_vt627094::Dist_52B480(C_vt627094* o, float x, float y)
+{
+    if (!o)
+        return 3.402823466e+38f;
+    float dx = (float)fabs(o->field_38 - x) - field_08->field_34 - o->field_08->field_34;
+    float dy = (float)fabs(o->field_3c - y) - field_08->field_38 - o->field_08->field_38;
+    if (dx < 0.0f)
+        dx = 0.0f;
+    if (dy < 0.0f)
+        dy = 0.0f;
+    float d = (float)sqrt(dy * dy + dx * dx);
+    if (d <= 0.0f)
+        d = 0.0f;
+    return d;
+}
+
+// Distance from this object's footprint edge to a point (z unused).
+MATCH_FUNC(0x52B510)
+float C_vt627094::Dist_52B510(float x, float y, float z)
+{
+    (void)z;
+    float dx = (float)fabs(x - field_38) - field_08->field_34;
+    float dy = (float)fabs(y - field_3c) - field_08->field_38;
+    if (dx < 0.0f)
+        dx = 0.0f;
+    if (dy < 0.0f)
+        dy = 0.0f;
+    float d = (float)sqrt(dy * dy + dx * dx);
+    if (d <= 0.0f)
+        d = 0.0f;
+    return d;
+}
+
+// 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
+// created on first use and cached in field_70.
+// Remaining diff: register choice; the original keeps a/b in ebx/edi and
+// &field_70 in esi (pushed late, inside the create branch) and computes the
+// table entry before loading +0x5e. Tried: nested if, split guards, !e
+// form, a cached `int* id`, entry/proto locals.
+class T627094SoundEntry { public: char M_5EC090(int a, int b); };
+class T627094Sounds {
+public:
+    T627094SoundEntry* M_5EC5D0(int entry, int n, int* out);
+    T627094SoundEntry* M_5EC6E0(int id);
+};
+WIP_FUNC(0x52BDB0)
+char C_vt627094::Sound_52BDB0(int a, int b)
+{
+    if (a < 0 || b < 0)
+        return 0;
+    T627094SoundEntry* e;
+    if (field_70 == -1)
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(
+            field_0c->field_8c->field_60[field_08->field_6e], field_0c->field_8c->field_5e, &field_70);
+    else
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC6E0(field_70);
+    if (e)
+        return e->M_5EC090(a, b);
+    return 0;
+}
+
+// Set the facing byte and re-orient the sprite at the current tile position.
+MATCH_FUNC(0x52C200)
+void C_vt627094::SetFacing_52C200(unsigned char facing)
+{
+    if (field_35 != facing) {
+        field_35 = facing;
+        if (field_18)
+            field_18->SetFacing(facing, (int)field_38, (int)field_3c);
+    }
 }

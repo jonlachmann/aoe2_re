@@ -1492,6 +1492,49 @@ S4A68A0* S4A68A0::Init_4A68A0()
     return this;
 }
 
+// 0x4A68C0 — step the mover (the S4A68A0 object, C_vt621A28_Mover in
+// ui/C_vt621A28.hpp): take the owner's position (slot +0x23C, a 12-byte vector
+// by value), the new speed from slot +0x294 (speed +0x08, +0x14, dt, position),
+// keep it at +0x08 and move by speed*dt (slot +0x280).
+struct S4A68C0Vec { float x, y, z; };
+class S4A68C0Owner {
+public:
+#define V4_4A68C0(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4_4A68C0(0) V4_4A68C0(1) V4_4A68C0(2) V4_4A68C0(3) V4_4A68C0(4) V4_4A68C0(5)
+    V4_4A68C0(6) V4_4A68C0(7) V4_4A68C0(8) V4_4A68C0(9) V4_4A68C0(10) V4_4A68C0(11)
+    V4_4A68C0(12) V4_4A68C0(13) V4_4A68C0(14) V4_4A68C0(15) V4_4A68C0(16) V4_4A68C0(17)
+    V4_4A68C0(18) V4_4A68C0(19) V4_4A68C0(20) V4_4A68C0(21) V4_4A68C0(22) V4_4A68C0(23)
+    V4_4A68C0(24) V4_4A68C0(25) V4_4A68C0(26) V4_4A68C0(27) V4_4A68C0(28) V4_4A68C0(29)
+    V4_4A68C0(30) V4_4A68C0(31) V4_4A68C0(32) V4_4A68C0(33) V4_4A68C0(34)
+    virtual void v_230(); virtual void v_234(); virtual void v_238();
+    virtual S4A68C0Vec Pos_23C();
+    V4_4A68C0(36) V4_4A68C0(37) V4_4A68C0(38) V4_4A68C0(39)
+    virtual void Move_280(float d);
+    virtual void v_284(); virtual void v_288(); virtual void v_28c(); virtual void v_290();
+    virtual float Speed_294(float speed, float a, float dt, const S4A68C0Vec& pos);
+#undef V4_4A68C0
+};
+class S4A68C0Mover {
+public:
+    int field_0;
+    int field_4;
+    float speed_8;            // +0x08
+    int field_c;
+    int field_10;
+    float field_14;           // +0x14
+    int Step_4A68C0(S4A68C0Owner* owner, float dt);
+};
+
+MATCH_FUNC(0x4A68C0)
+int S4A68C0Mover::Step_4A68C0(S4A68C0Owner* owner, float dt)
+{
+    if (!owner)
+        return 0;
+    speed_8 = owner->Speed_294(speed_8, field_14, dt, owner->Pos_23C());
+    owner->Move_280(speed_8 * dt);
+    return 1;
+}
+
 // Family at 0x4A69F0/0x4A6A10: a linked list with its head at +4. Both walk the
 // list; one reports the last node's +0x14 dword (default -1), the other the last
 // node's +0x10 dword (default this+0x10).
@@ -6170,6 +6213,26 @@ S4BEF50* S4BEF50::M_4BEF50()
     field_2b0 = 0;
     return this;
 }
+
+// 0x499BC0 — *dst = a + b in a fresh calloc'd buffer (zero-terminated by
+// the calloc); the old *dst is freed.
+extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+#pragma intrinsic(strlen)
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x499BC0)
+void __cdecl sub_499BC0(char** dst, char* a, char* b)
+{
+    int la = strlen(a);
+    int lb = strlen(b);
+    char* p = (char*)sub_5F8FF0(la + lb + 1, 1);
+    memcpy(p, a, la);
+    memcpy(p + la, b, lb);
+    if (*dst)
+        sub_5F90B0(*dst);
+    *dst = p;
+}
+#pragma function(memcpy)
+#pragma function(strlen)
 
 // 0x499C40 — replace a heap string: free the existing pointer, then allocate
 // strlen(source)+1 and inline-copy the source into it.

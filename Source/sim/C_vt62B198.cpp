@@ -1,6 +1,35 @@
 #include "C_vt62B198.hpp"
 
 
+#ifndef MATCHED_NATIVE
+// 0x5979C0 — type-70 copy ctor (vtable 0x62B198), written as a real C++ ctor
+// for the EH frame: type-50 copy ctor 0x474D10 with 0 (state 0), the literal
+// vtable store, then the type-70 copy 0x597BB0 when the flag is set. The base
+// dtor is an empty stand-in for the unwind path.
+class T474D10Calls {
+public:
+    void CopyCtor50(void* src, int copy);
+    int Copy_597BB0(void* src);
+};
+class TMasterCopyBase50s {
+public:
+    TMasterCopyBase50s(void* src) { ((T474D10Calls*)this)->CopyCtor50(src, 0); }
+    ~TMasterCopyBase50s();
+};
+TMasterCopyBase50s::~TMasterCopyBase50s() {}
+class TMasterCopy70_5979C0 : public TMasterCopyBase50s {
+public:
+    TMasterCopy70_5979C0(void* src, int copy);
+};
+MATCH_FUNC(0x5979C0)
+TMasterCopy70_5979C0::TMasterCopy70_5979C0(void* src, int copy) : TMasterCopyBase50s(src)
+{
+    *(int*)this = 0x62b198;
+    if (copy)
+        ((T474D10Calls*)this)->Copy_597BB0(src);
+}
+#endif
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -20,6 +49,35 @@ Sd597A20* Sd597A20::D_597A20(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x597A40 — type-70 load ctor (vtable 0x62B198): type-50 load ctor 0x474D90
+// (a1, a2, a3, 0) as the EH base, the literal vtable store, then the type-70
+// load 0x597CE0 when the flag is set.
+class T474D90Calls {
+public:
+    void Ctor50_474D90(int a1, int a2, int a3, int a4);
+    int Load_597CE0(int a1, int a2, int a3);
+};
+class TMasterLoadBase50s {
+public:
+    TMasterLoadBase50s(int a1, int a2, int a3) { ((T474D90Calls*)this)->Ctor50_474D90(a1, a2, a3, 0); }
+    ~TMasterLoadBase50s();
+};
+TMasterLoadBase50s::~TMasterLoadBase50s() {}
+class TMasterLoad70_597A40 : public TMasterLoadBase50s {
+public:
+    TMasterLoad70_597A40(int a1, int a2, int a3, int load);
+};
+MATCH_FUNC(0x597A40)
+TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, int a2, int a3, int load)
+    : TMasterLoadBase50s(a1, a2, a3)
+{
+    *(int*)this = 0x62b198;
+    if (load)
+        ((T474D90Calls*)this)->Load_597CE0(a1, a2, a3);
+}
+#endif
 
 MATCH_FUNC(0x598350)
 void C_vt62B198::Init_598350()

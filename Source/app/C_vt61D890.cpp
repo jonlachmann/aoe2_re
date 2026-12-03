@@ -296,11 +296,546 @@ int S412C30AI::Update_412C30(unsigned long time)
     return 1;
 }
 
+// ---- 0x413350..0x417690: unit-AI slots (S413AI is a view of C_vt61D890) ----
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"
+extern int __cdecl rand_5FCA45();
+extern void __cdecl srand_5FCA3B(unsigned seed);
+extern int g_77224C[5];
+struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
+extern S413Rec* g_772260[5];
+extern int g_77225C;
+class S413Grid { public: int Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds); };
+extern S413Grid* g_772278;
+struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
+struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
+class S413Obj;
+class S413Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
+class S413World { public: int F_5EA3A0(); S413Obj* Get_5EA420(int id); S413Grp* Get_5EB0F0(int id); };
+class S413Player {
+public:
+    virtual void q_0(); virtual void q_4(); virtual void q_8(); virtual void q_C(); virtual void q_10(); virtual void q_14(); virtual void q_18(); virtual void q_1C();
+    virtual void q_20(); virtual void q_24(); virtual void q_28(); virtual void q_2C(); virtual void q_30(); virtual void q_34(); virtual void q_38(); virtual void q_3C();
+    virtual void q_40(); virtual void q_44(); virtual void q_48(); virtual void q_4C(); virtual void q_50(); virtual void q_54(); virtual void q_58(); virtual void q_5C();
+    virtual void q_60(); virtual void q_64(); virtual void q_68(); virtual void q_6C(); virtual void q_70(); virtual void q_74(); virtual void q_78(); virtual void q_7C();
+    virtual void q_80(); virtual void q_84(); virtual void q_88(); virtual void q_8C(); virtual void q_90(); virtual void q_94(); virtual void q_98(); virtual void q_9C();
+    virtual void q_A0(); virtual void q_A4(); virtual void q_A8(); virtual void q_AC(); virtual void q_B0(); virtual void q_B4(); virtual void q_B8(); virtual void q_BC();
+    virtual void q_C0(); virtual void q_C4(); virtual void q_C8(); virtual void q_CC(); virtual void q_D0(); virtual void q_D4(); virtual void q_D8(); virtual void q_DC();
+    virtual void q_E0(); virtual void q_E4(); virtual void q_E8(); virtual void q_EC(); virtual void q_F0(); virtual void q_F4(); virtual void q_F8(); virtual void q_FC();
+    virtual void q_100(); virtual void q_104(); virtual void q_108(); virtual void q_10C(); virtual void q_110(); virtual void q_114(); virtual void q_118();
+    virtual void Notify_11C(int a, int b, int type, int p1, int p2, int p3);   // +0x11C
+
+    int F_48F970();
+    char pad_04[0x88];
+    S413World* world_8c;             // +0x8c
+    char pad_90[0xc];
+    int id_9c;                       // +0x9c
+    char pad_a0[0x38];
+    int field_d8;                    // +0xd8
+    char pad_dc[0x1020 - 0xdc];
+    int field_1020;                  // +0x1020
+    int field_1024;                  // +0x1024
+};
+class S413Master { public: char pad_00[0x10]; short id_10; char pad_12[4]; short type_16; char pad_18[0x14]; float f_2c; };
+class S413Obj {
+public:
+    virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_C(); virtual void u_10(); virtual void u_14(); virtual void u_18(); virtual void u_1C();
+    virtual void u_20(); virtual void u_24(); virtual void u_28(); virtual void u_2C(); virtual void u_30(); virtual void u_34(); virtual void u_38(); virtual void u_3C();
+    virtual void u_40(); virtual void u_44(); virtual void u_48(); virtual void u_4C(); virtual void u_50(); virtual void u_54(); virtual void u_58(); virtual void u_5C();
+    virtual void u_60(); virtual void u_64(); virtual void u_68(); virtual void u_6C(); virtual void u_70(); virtual void u_74(); virtual void u_78(); virtual void u_7C();
+    virtual void u_80(); virtual void u_84(); virtual void u_88(); virtual void u_8C(); virtual void u_90(); virtual void u_94(); virtual void u_98(); virtual void u_9C();
+    virtual void u_A0(); virtual void u_A4(); virtual void u_A8(); virtual void u_AC(); virtual void u_B0(); virtual void u_B4(); virtual void u_B8(); virtual void u_BC();
+    virtual void u_C0(); virtual void u_C4(); virtual void u_C8(); virtual void u_CC(); virtual void u_D0(); virtual void u_D4(); virtual void u_D8(); virtual void u_DC();
+    virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
+    virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
+    virtual void u_120(); virtual void u_124(); virtual void u_128(); virtual void u_12C(); virtual void u_130(); virtual void u_134(); virtual void u_138();
+    virtual float V_13C();   // +0x13C
+    virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C();
+    virtual float V_160();   // +0x160
+    virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual void u_178();
+    virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
+    virtual void u_180(); virtual void u_184(); virtual void u_188(); virtual void u_18C(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19C();
+    virtual void u_1A0(); virtual void u_1A4(); virtual void u_1A8(); virtual void u_1AC(); virtual void u_1B0();
+    virtual void V_1B4();   // +0x1B4
+    virtual void u_1B8();
+    virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
+    virtual void u_1C0(); virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
+    virtual void u_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void u_1EC(); virtual void u_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual void u_1FC();
+    virtual void u_200(); virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
+    virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238(); virtual void u_23C();
+    virtual void u_240();
+    virtual int V_244();   // +0x244
+
+    void* Act_52BDA0();
+    int id_04;                       // +0x04
+    S413Master* master_08;           // +0x08
+    S413Player* owner_0c;            // +0x0c
+    char pad_10[0x28];
+    float x_38, y_3c, z_40;          // +0x38
+    char pad_44[4];
+    unsigned char state_48;          // +0x48
+    char pad_49[6];
+    unsigned char field_4f;          // +0x4f
+    char pad_50[0x28];
+    int group_78;                    // +0x78
+};
+struct S413Ent { int a; unsigned int t; };
+class S413AI {
+public:
+    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
+    virtual void V_20(float x, float y, int f);   // +0x20
+    virtual void m_24();
+    virtual int V_28(int a);   // +0x28
+    virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
+    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
+    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C(); virtual void m_50();
+    virtual void V_54(int f);   // +0x54
+    virtual int V_58(int id, int f);   // +0x58
+    virtual int V_5C(int id);   // +0x5C
+    virtual int V_60(int id, int f);   // +0x60
+    virtual int V_64(int id, int f);   // +0x64
+    virtual int V_68(int id, int f);   // +0x68
+    virtual int V_6C(int id, int f);   // +0x6C
+    virtual int V_70(int id, int f);   // +0x70
+    virtual int V_74(int id, int f);   // +0x74
+    virtual void m_78();
+    virtual int V_7C(int x, int y, int f);   // +0x7C
+    virtual int V_80(int id, int f);   // +0x80
+    virtual int V_84(int f, float x, float y);   // +0x84
+    virtual int V_88(float x, float y, float z, int f);   // +0x88
+    virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
+    virtual void m_90(); virtual void m_94(); virtual void m_98(); virtual void m_9C();
+    virtual int V_A0(int a, int b);   // +0xA0
+    virtual int V_A4(int id, float r, int f);   // +0xA4
+    virtual int V_A8(int id, float r, int f);   // +0xA8
+    virtual int V_AC(float x, float y, float r, int f);   // +0xAC
+    virtual int V_B0(int id, int x, int y, int f);   // +0xB0
+    virtual int V_B4(int x, int y, int f);   // +0xB4
+    virtual void m_B8(); virtual void m_BC(); virtual void m_C0(); virtual void m_C4(); virtual void m_C8(); virtual void m_CC();
+    virtual int V_D0(S413Ord* o, int i);   // +0xD0
+    virtual void m_D4(); virtual void m_D8(); virtual void m_DC();
+    virtual int V_E0();   // +0xE0
+
+    int F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11);
+    int F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6);
+    void F_4135D0_4135D0(float x, float y, char f);
+    int F_4137C0_4137C0(int a);
+    float F_414AD0_414AD0();
+    int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
+    int F_415760_415760(int a);
+    int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
+    int F_4175E0_4175E0(int id);
+    int F_417690_417690(S413Ord* o, int idx);
+    int F_419120_419120();
+    void F_419190_419190();
+    void F_419700_419700(unsigned long t);
+    void F_412BF0(int v);
+    void F_416D20();
+    void F_416D50(int id, float x, float y, float z);
+    void F_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
+    int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void F_419700(unsigned long t);
+    S413Obj* Lookup_419790(int id);
+
+    S413Obj* unit_04;                // +0x04
+    char pad_08[8];
+    int num_10;                      // +0x10
+    char pad_14[4];
+    S413Ord* list_18;                // +0x18
+    int num_1c;                      // +0x1c
+    char pad_20[4];
+    S413Note* list_24;               // +0x24
+    int order_28;                    // +0x28
+    int field_2c;                    // +0x2c
+    int field_30;                    // +0x30
+    int target_34;                   // +0x34
+    int field_38;                    // +0x38
+    float tx_3c, ty_40, tz_44;       // +0x3c
+    float range_48;                  // +0x48
+    int field_4c;                    // +0x4c
+    int field_50;                    // +0x50
+    int field_54;                    // +0x54
+    char pad_58[4];
+    int field_5c;                    // +0x5c
+    char pad_60[0x3c];
+    int* arr_9c;                     // +0x9c
+    int num_a0;                      // +0xa0
+    char pad_a4[4];
+    int max_a8;                      // +0xa8
+    char pad_ac[0x84];
+    unsigned long t_130;             // +0x130
+    char pad_134[0x2c];
+    int* cols_160;                   // +0x160
+    int ncols_164;                   // +0x164
+    char mode_168;                   // +0x168
+    char mode_169;                   // +0x169
+    char pad_16a[2];
+    float hx_16c, hy_170;            // +0x16c
+    float timer_174;                 // +0x174
+    char flag_178;                   // +0x178
+    char pad_179[0x1b];
+    int nent_194;                    // +0x194
+    char pad_198[4];
+    S413Ent* ent_19c;                // +0x19c
+
+    int Contains(int v) {
+        for (int i = 0; i < num_a0; i++) {
+            if (i >= max_a8) return 0;
+            if (arr_9c[i] == v) return 1;
+        }
+        return 0;
+    }
+};
+
+MATCH_FUNC(0x413350)
+int S413AI::F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11)
+{
+    if (unit_04->state_48 > 2)
+        return 0;
+    if (a9 == 0) {
+        F_419350(a1, a2, a3, a4, a5, a6, a7, a8, a10, a11);
+        return 1;
+    }
+    if (a10 == 1)
+        F_419350(unit_04->id_04, order_28, target_34, -1, tx_3c, ty_40, tz_44, range_48, 1, field_2c);
+    F_419350(a1, a2, a3, a4, a5, a6, a7, a8, 1, a11);
+    if (a2 != 0x2d9) {
+        F_416D20();
+        V_54(1);
+    }
+    F_419700(0);
+    V_D0(list_18, 0);
+    return 1;
+}
+
+MATCH_FUNC(0x413450)
+int S413AI::F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    if (unit_04->state_48 != 2)
+        return 0;
+    if (a3 == 0x2bb) {
+        if (!Contains(a1))
+            return 0;
+    } else if (a3 == 0x1fb) {
+        if (a4 != field_30)
+            return 0;
+    } else if (a3 == 0x1fa && a4 == 0x262 && field_30 != a4 && field_30 != 0x268) {
+        return 1;
+    }
+    return F_4195E0(a1, a2, a3, a4, a5, a6);
+}
+
+// WIP: body/blocks match; remaining diff is allocation of the rand() seed: the
+// original keeps it only in the frame slot (push ecx) and uses ebp just for the
+// unit_04 cache in the range path (push/pop ebp around it); ours puts seed in ebp
+// for the whole body. Tried volatile seed (3 small scheduling diffs left), seed[1],
+// an inline int& restore helper, a named unit local.
+WIP_FUNC(0x4135D0)
+void S413AI::F_4135D0_4135D0(float x, float y, char f)
+{
+    int seed = rand_5FCA45();
+    if (g_6642E4 != 1) {
+        g_6642E4 = 1;
+        if (cols_160 != 0) {
+            if (order_28 == 0x2bd && field_4c != -1) {
+                S413Obj* obj = Lookup_419790(field_4c);
+                if (obj != 0 && obj->Act_52BDA0() != 0) {
+                    g_6642E8 = g_772278->Gather_5DD0B0((int)obj->x_38, (int)obj->y_3c, (int)obj->master_08->f_2c,
+                                                       obj->owner_0c->id_9c, cols_160, ncols_164, &unit_04->owner_0c->field_d8);
+                    srand_5FCA3B(seed);
+                    return;
+                }
+            }
+            int range = (int)unit_04->V_160();
+            int r2 = (int)unit_04->master_08->f_2c + 1;
+            if (range < r2)
+                range = r2;
+            g_6642E8 = g_772278->Gather_5DD0B0((int)x, (int)y, range, unit_04->owner_0c->id_9c, cols_160, ncols_164,
+                                               &unit_04->owner_0c->field_d8);
+            if (g_77225C > 0) {
+                flag_178 = 1;
+                if (f == 1) {
+                    if (timer_174 > 10.0f)
+                        unit_04->owner_0c->Notify_11C(unit_04->id_04, unit_04->id_04, 0x210, 0, 0, 0);
+                    timer_174 = 0;
+                    srand_5FCA3B(seed);
+                    return;
+                }
+            } else {
+                flag_178 = 0;
+            }
+        }
+    }
+    srand_5FCA3B(seed);
+}
+
+MATCH_FUNC(0x4137C0)
+int S413AI::F_4137C0_4137C0(int a)
+{
+    if (mode_168 == 1 || a == 0x258 || a == 0x259 || a == 0x25b || a == 0x25c || a == 0x26a || a == 0x264)
+        return 1;
+    return 0;
+}
+
+MATCH_FUNC(0x414AD0)
+float S413AI::F_414AD0_414AD0()
+{
+    int n = unit_04->owner_0c->world_8c->F_5EA3A0();
+    if (unit_04->owner_0c->F_48F970() == 0 || n < 3)
+        return unit_04->master_08->f_2c + unit_04->master_08->f_2c;
+    int pct = 100;
+    if (g_6645c4->Get928_421760() == 1) {
+        if (n == 3 && unit_04->owner_0c->field_1024 != 100)
+            pct = unit_04->owner_0c->field_1024;
+        else if (n == 4 && unit_04->owner_0c->field_1020 != 100)
+            pct = unit_04->owner_0c->field_1020;
+        if (pct > 100) pct = 100;
+        else if (pct < 0) pct = 0;
+    } else if (n == 3) {
+        pct = 75;
+    } else if (n == 4) {
+        pct = 50;
+    }
+    float r = pct * unit_04->master_08->f_2c * 0.01f;
+    if (r < 1.0f)
+        return 1.0f;
+    return r;
+}
+
+MATCH_FUNC(0x414F00)
+int S413AI::F_414F00_414F00(int type, int side, int state, int id, int hp, int* val)
+{
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    int bestId = -1;
+    float best = -1.0f;
+    int seen[9];
+    for (int k = 0; k < 9; k++)
+        seen[k] = 0;
+    for (int i = 0; i <= 4; i++) {
+        for (int j = 0; j < g_77224C[i]; j++) {
+            seen[g_772260[i][j].kind_5] = 1;
+            if (unit_04->id_04 == g_772260[i][j].id)
+                continue;
+            S413Obj* obj = unit_04->owner_0c->world_8c->Get_5EA420(g_772260[i][j].id);
+            if (obj == 0 || obj->state_48 >= 7)
+                continue;
+            if (side == 0) {
+                if (i != 2 && i != 1) continue;
+            } else if (side == 2) {
+                if (i != 4) continue;
+            } else if (side == 3) {
+                if (i != 1) continue;
+            } else if (side == 1) {
+                if (i != 3) continue;
+            }
+            if (type != -1 && obj->master_08->type_16 != type)
+                continue;
+            if (id != -1 && obj->master_08->id_10 != id)
+                continue;
+            if (state != -1 && obj->state_48 != state)
+                continue;
+            if (hp != -1 && obj->field_4f >= hp)
+                continue;
+            if (state == 0 && obj->master_08->id_10 == 0x32 && obj->field_4f > 0)
+                continue;
+            if (type == 0x3a) {
+                if (unit_04->owner_0c != obj->owner_0c && obj->state_48 == 2)
+                    continue;
+                if (obj->V_13C() != -1.0f && obj->V_244() == 0x6b)
+                    continue;
+                if (unit_04->V_1BC(obj->id_04, 0, 0, -1, -1, 0) == 0)
+                    continue;
+            }
+            if (bestId == -1 || g_772260[i][j].val_4 < best) {
+                bestId = g_772260[i][j].id;
+                best = g_772260[i][j].val_4;
+            }
+        }
+    }
+    g_6642EC = 0;
+    for (int m = 1; m < 9; m++)
+        if (seen[m] == 1)
+            g_6642EC++;
+    if (val != 0)
+        *val = (int)best;
+    return bestId;
+}
+
 MATCH_FUNC(0x415750)
 int C_vt61D890::M_415750(int unused)
 {
     (void)unused;
     return 1;
+}
+
+MATCH_FUNC(0x415760)
+int S413AI::F_415760_415760(int a)
+{
+    field_54 = field_30;
+    if (a == 0 || field_30 + 100 == order_28 || order_28 == 0x2c7) {
+        field_50 = order_28;
+        order_28 = -1;
+        field_2c = -1;
+        if (unit_04->master_08->type_16 != 0x12) {
+            hx_16c = unit_04->x_38;
+            hy_170 = unit_04->y_3c;
+        }
+    }
+    unit_04->V_1B4();
+    field_30 = -1;
+    return 1;
+}
+
+MATCH_FUNC(0x416090)
+int S413AI::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
+{
+    if (a5 != 0 || field_30 == -1) {
+        if (unit_04->V_17C(x, y, z, a4, a5, a6) == 1) {
+            F_412BF0(0x262);
+            F_416D50(-1, x, y, z);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x4175E0)
+int S413AI::F_4175E0_4175E0(int id)
+{
+    if (((S413World*)g_6645c4->field_41c)->Get_5EA420(id) == 0 && id != -1)
+        return 0;
+    if (unit_04->group_78 != -1) {
+        S413Grp* grp = unit_04->owner_0c->world_8c->Get_5EB0F0(unit_04->group_78);
+        if (grp != 0) {
+            if (grp->F_46E810(1) == 0)
+                return 0;
+            if (grp->field_f4 != 0)
+                return grp->F_46C770(unit_04->id_04, id);
+            return 1;
+        }
+    }
+    if (order_28 == -1 && mode_169 != 0 && mode_169 != 1)
+        return 0;
+    return 1;
+}
+
+MATCH_FUNC(0x417690)
+int S413AI::F_417690_417690(S413Ord* o, int idx)
+{
+    int r = 0;
+    switch (o->type_4) {
+    case 0x2c2:
+        F_416D20();
+        V_54(1);
+        r = 1;
+        goto done;
+    case 0x2bc:
+        r = V_58(o->id_c, 1);
+        break;
+    case 0x2d9:
+        r = V_5C(o->id_c);
+        break;
+    case 0x2bd:
+        if (unit_04->master_08->id_10 == 0x80)
+            goto out;
+        if (o->id_c != -1)
+            r = V_A8(o->id_c, o->r_20, 1);
+        else
+            r = V_AC(o->x_14, o->y_18, o->r_20, 1);
+        break;
+    case 0x2ce:
+        r = V_70(o->id_c, 1);
+        break;
+    case 0x2d1:
+        r = V_84(1, o->x_14, o->y_18);
+        break;
+    case 0x2d2:
+        r = V_B0(o->id_c, (int)o->x_14, (int)o->y_18, 1);
+        break;
+    case 0x2d3:
+        r = V_B4((int)o->x_14, (int)o->y_18, 1);
+        break;
+    case 0x2c1:
+        r = V_7C((int)o->x_14, (int)o->y_18, 1);
+        break;
+    case 0x2da:
+        r = V_7C((int)o->x_14, (int)o->y_18, 1);
+        F_412BF0(0x276);
+        break;
+    case 0x2be:
+        r = V_74(o->id_c, 1);
+        break;
+    case 0x2c6:
+    case 0x2d4:
+        r = V_8C(o->x_14, o->y_18, o->z_1c, o->r_20, 1, 0);
+        break;
+    case 0x2c8:
+        r = V_A4(o->id_c, o->r_20, 1);
+        break;
+    case 0x2cd:
+        r = V_80(o->id_c, 1);
+        break;
+    case 0x2ca:
+        r = V_88(o->x_14, o->y_18, o->z_1c, 1);
+        break;
+    case 0x2bf:
+        r = V_6C(o->id_c, 1);
+        break;
+    case 0x2c0:
+        r = V_68(o->id_c, 1);
+        break;
+    case 0x2d8:
+        r = 1;
+        field_30 = 0x274;
+        order_28 = 0x2d8;
+        goto done;
+    case 0x2c5:
+        r = V_64(o->id_c, 1);
+        break;
+    case 0x2c9:
+        r = V_60(o->id_c, 1);
+        break;
+    case 0x2c7:
+        r = 0;
+        goto out;
+    case 0x2c3:
+        r = V_A0(1, -1);
+        break;
+    default:
+        goto out;
+    }
+    if (r == 1) {
+done:
+        int t = o->type_4;
+        if (t == 0x2c2) {
+            order_28 = -1;
+            field_2c = -1;
+        } else {
+            if (t == 0x2d9)
+                order_28 = 0x2bc;
+            else if (t == 0x2bc && unit_04->master_08->id_10 == 0x7d) {
+                order_28 = -1;
+                target_34 = -1;
+            } else
+                order_28 = t;
+            field_2c = o->f_8;
+        }
+    }
+out:
+    if (idx >= 0 && idx < num_10 && list_18 != 0) {
+        for (int j = idx; j < num_10 - 1; j++) {
+            list_18[j].f_0 = list_18[j + 1].f_0;
+            list_18[j].type_4 = list_18[j + 1].type_4;
+            list_18[j].f_8 = list_18[j + 1].f_8;
+            list_18[j].id_c = list_18[j + 1].id_c;
+            list_18[j].f_10 = list_18[j + 1].f_10;
+            list_18[j].x_14 = list_18[j + 1].x_14;
+            list_18[j].y_18 = list_18[j + 1].y_18;
+            list_18[j].z_1c = list_18[j + 1].z_1c;
+        }
+        num_10--;
+    }
+    return r == 1;
 }
 
 // ---- 0x417A40: unit-AI notify handler (processNotify(event, time)) ----
@@ -910,6 +1445,9 @@ public:
     virtual void M_B4(); virtual void M_B8(); virtual void M_BC(); virtual void M_C0(); virtual void M_C4(); virtual void M_C8(); virtual void M_CC(); virtual void M_D0();
     virtual void M_D4();
     virtual int V_D8(int a);   // +0xD8
+    virtual void M_DC();
+    virtual int V_E0();   // +0xE0
+    int F_418880_418880(int a);
     void F_416D20();
     char F_416E20(int a, int x, int y);
     void F_416E90(int ms);
@@ -943,6 +1481,21 @@ public:
 
     int CurOrder() { if (order_28 != -1) return order_28; if (field_30 != -1) return field_30 + 100; return -1; }
 };
+
+MATCH_FUNC(0x418880)
+int S418930AI::F_418880_418880(int a)
+{
+    if (a == 1 && V_E0() == 8)
+        return 6;
+    if (mode_169 == 3) {
+        V_20(unit_04->x_38, unit_04->y_38, 1);
+        return 5;
+    }
+    int id = F_413810(unit_04->Pos_23C(0, 1, 1, 0, 0, 1, 0));
+    if (id != -1 && V_58(id, 1) == 1)
+        return 6;
+    return 5;
+}
 
 MATCH_FUNC(0x418930)
 int C_vt61D890::Order_418930()
@@ -1159,6 +1712,55 @@ int C_vt61D890::Order_418930()
     if (id == -1 || id == self->target_34 || self->V_58(id, 1) != 1)
         return 9;
     return 10;
+}
+
+MATCH_FUNC(0x419120)
+int S413AI::F_419120_419120()
+{
+    if (V_28(field_50) == 1) {
+        int r = V_3C(field_5c, -1, -1, -1, -1, 0);
+        if (r != -1) {
+            switch (field_50) {
+            case 0x2c9:
+                return V_60(r, 0) == 1 ? 8 : 7;
+            case 0x2c5:
+                return V_64(r, 0) == 1 ? 8 : 7;
+            }
+        }
+    }
+    return 7;
+}
+
+MATCH_FUNC(0x419190)
+void S413AI::F_419190_419190()
+{
+    int i = 0;
+    while (i < nent_194) {
+        if (ent_19c[i].t > g_6645c4->field_41c->world_time_10) {
+            i++;
+        } else {
+            for (int j = i; j < nent_194 - 1; j++)
+                ent_19c[j] = ent_19c[j + 1];
+            nent_194--;
+        }
+    }
+}
+
+MATCH_FUNC(0x419700)
+void S413AI::F_419700_419700(unsigned long t)
+{
+    for (int i = 0; i < num_1c; i++) {
+        if (list_24[i].type_8 == 0x1fa) {
+            int p = list_24[i].p1_c;
+            if ((p != 0x262 || field_30 == p || field_30 == 0x268) && order_28 == -1 && field_30 == p) {
+                F_416D20();
+                V_54(1);
+                break;
+            }
+        }
+    }
+    num_1c = 0;
+    t_130 = t;
 }
 
 MATCH_FUNC(0x5A4790)

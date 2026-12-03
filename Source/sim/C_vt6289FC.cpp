@@ -95,3 +95,34 @@ TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, int a2, int a3, int a4, int 
     return 0;
 #endif
 }
+
+// 0x546180 — drop every listed object whose state is 1 or 3 (delete it and
+// free its node); returns the number of objects kept.
+MATCH_FUNC(0x546180)
+int C_vt6289FC::Purge_546180()
+{
+    int n = 0;
+    if (list_8 == 0)
+        return 0;
+    TNode546180* prev = 0;
+    TNode546180* p = list_8;
+    while (p) {
+        char st = p->obj_0->State();
+        if (st == 1 || st == 3) {
+            TNode546180* next = p->next_4;
+            if (prev == 0)
+                list_8 = next;
+            else
+                prev->next_4 = next;
+            if (p->obj_0)
+                p->obj_0->Delete(1);
+            sub_5F90B0(p);
+            p = next;
+        } else {
+            prev = p;
+            p = p->next_4;
+            n++;
+        }
+    }
+    return n;
+}

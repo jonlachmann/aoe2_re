@@ -85,6 +85,154 @@ void C_vt6213C0::Edge_482080(int x, int y)
     else t->flags &= ~1;
 }
 
+// Object-list block pool (size classes at +0x8F24, class table at +0x8F00).
+// The pool helpers ignore `this`; callers still pass the map in ecx.
+extern "C" void* __cdecl sub_5F8F60(unsigned int n);   // operator new
+#ifndef MATCHED_NATIVE
+
+// 0x4824B0 — grow pool p's block/count arrays to n entries (no-op when they
+// already hold more), carrying the old entries over.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4824B0)
+void C_vt6213C0::Grow_4824B0(M6213Pool* p, int n)
+{
+    if (n < p->cap)
+        return;
+    int** nb = (int**)sub_5F8F60(n * 4);
+    memset(nb, 0, n * 4);
+    int* nc = (int*)sub_5F8F60(n * 4);
+    memset(nc, 0, n * 4);
+    if (p->blocks) {
+        for (int i = 0; i < p->nblocks; i++) {
+            nb[i] = p->blocks[i];
+            nc[i] = p->counts[i];
+        }
+        sub_5F90B0(p->blocks);
+        sub_5F90B0(p->counts);
+    }
+    p->counts = nc;
+    p->blocks = nb;
+    p->cap = n;
+}
+#pragma function(memset)
+
+// 0x482570 — add a block of n cells to pool p.
+MATCH_FUNC(0x482570)
+void C_vt6213C0::AddBlock_482570(M6213Pool* p, int n)
+{
+    if (p->nblocks == p->cap)
+        Grow_4824B0(p, p->nblocks + 4);
+    int i = p->nblocks;
+    p->nblocks = i + 1;
+    int sz = p->size_30 * n;
+    p->counts[i] = n;
+    p->blocks[i] = (int*)sub_5F8F60(sz * 4);
+    p->allocs_3c++;
+    p->total += n;
+    p->avail += n;
+    if (p->cur == -1) {
+        p->cur = i;
+        p->idx = 0;
+    }
+}
+
+// 0x482760 — remove u from a tile's object list; moves the list to the
+// next smaller size class when its length crosses a class boundary.
+// WIP: one byte short. The original loads the class-table bytes as
+// [t+n] / [t+n+1] with a dead `lea eax,[t+n]`; ours forms t+n once (`add`)
+// and loads [eax]/[eax+1]. Tried t[n]/t[n+1] via a local, &t[n] pointer,
+// unsigned char n, int temporaries, m = n-1 with t[m]/t[n], if/else join.
+#pragma intrinsic(memcpy)
+WIP_FUNC(0x482760)
+void C_vt6213C0::Remove_482760(M6213List* list, M6213Unit* u)
+{
+    int n = list->count;
+    M6213Unit** items = list->items;
+    int cls = cls_8f00[n];
+    if (n > 0) {
+        int i;
+        for (i = 0; i < n; i++) {
+            if (items[i] == u)
+                goto found;
+        }
+        return;
+found:
+        n--;
+        if (i < n)
+            items[i] = items[n];
+        if (n == 0) {
+            Free_4829B0(&pools[cls], (void**)items);
+            list->count = (unsigned char)n;
+            return;
+        }
+        if (cls_8f00[n] != cls_8f00[n + 1]) {
+            M6213Unit** nw = (M6213Unit**)Alloc_482920(cls - 1);
+            memcpy(nw, items, n * 4);
+            Free_4829B0(&pools[cls], (void**)items);
+            list->items = nw;
+        }
+        list->count = (unsigned char)n;
+    }
+}
+
+// 0x482860 — append u to a tile's object list (at most 250 entries),
+// moving the list to the next size class when needed.
+MATCH_FUNC(0x482860)
+void C_vt6213C0::Add_482860(M6213List* list, M6213Unit* u)
+{
+    int n = list->count;
+    if (n == 0) {
+        M6213Unit** p = (M6213Unit**)Alloc_482920(0);
+        list->items = p;
+        p[0] = u;
+        list->count = 1;
+        return;
+    }
+    M6213Unit** items = list->items;
+    int cls = cls_8f00[n];
+    if (n < 250) {
+        if (cls != cls_8f00[n + 1]) {
+            M6213Unit** nw = (M6213Unit**)Alloc_482920(cls + 1);
+            memcpy(nw, items, n * 4);
+            Free_4829B0(&pools[cls], (void**)items);
+            list->items = nw;
+        }
+        list->items[n] = u;
+        list->count++;
+    }
+}
+#pragma function(memcpy)
+
+// 0x482920 — take one cell from size class cls: the free list first, else
+// carve the current block (adding a block when none is available).
+MATCH_FUNC(0x482920)
+void** C_vt6213C0::Alloc_482920(int cls)
+{
+    M6213Pool* p = &pools[cls];
+    if (p->avail == 0)
+        AddBlock_482570(p, p->grow);
+    void** c = p->free_18;
+    if (c) {
+        p->free_18 = (void**)*c;
+        p->avail--;
+        return c;
+    }
+    c = (void**)&p->blocks[p->cur][p->size_30 * p->idx];
+    p->avail--;
+    p->idx++;
+    if (p->idx == p->counts[p->cur]) {
+        p->cur++;
+        p->idx = 0;
+        if (p->cur == p->nblocks) {
+            p->cur = -1;
+            if (p->avail > 0)
+                __asm int 3
+        }
+    }
+    return c;
+}
+#endif
+
 // 0x482BB0 — draw one tile's object list (this unused). mode 15 = plain,
 // 0 = with highlight surface prep, 0x80 = also draw fogged objects.
 MATCH_FUNC(0x482BB0)

@@ -27,4 +27,7 @@ public:
     void Wrap_56ABD0(int arg);
     void Wrap_56ABF0(int arg);
     int Update_56B130(int arg);     // vtable slot +0x30
+    int Add_56BB10(int obj);
+    int Remove_56BB50(int obj);
+    void Refresh_56BCD0();
 };

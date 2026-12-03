@@ -96,6 +96,6 @@ public:
     virtual void slot_083();  // slot +0x14C: sub_4A5A60 [lifted]
     virtual void slot_084();  // slot +0x150: sub_4A5920 [lifted]
     virtual void slot_085();  // slot +0x154: sub_4A6730 [lifted]
-    virtual void slot_086();  // slot +0x158: sub_4A5BB0 [lifted]
+    virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     void method_000();  // sub_4D9B10 [lifted]: same object, connected by this-edge call sites
 };

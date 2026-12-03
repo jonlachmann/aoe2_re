@@ -196,10 +196,27 @@ public:
     TObj545850 *Make_405B70(TKey545850 *a1, int a2, int a3, int a4, int a5);
 };
 
+// 0x546180 list: node {object, next}; the object's slot +0x28 returns its
+// state (1/3 = dead), slot 0 is the scalar deleting destructor.
+class TObj546180 {
+public:
+    virtual void Delete(int flags);
+    virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20();
+    virtual void v24();
+    virtual char State();         // +0x28
+};
+struct TNode546180 {
+    TObj546180* obj_0;
+    TNode546180* next_4;
+};
+
 class C_vt6289FC {
 public:
     int vt_0;     // +0x00
     int field_4;  // +0x04
+    TNode546180* list_8;  // +0x08
     void M_545090();
+    int Purge_546180();
     TObj545850 *Make_545850(TKey545850 *a1, int a2, int a3, int a4, int a5);
 };

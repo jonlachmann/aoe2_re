@@ -6,12 +6,12 @@
 
 class C_global_741F60 {
 public:
-    void method_000();  // sub_553540 [lifted]
-    void method_001();  // sub_553610 [lifted]
+    void method_000();  // sub_553540 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_001();  // sub_553610 [matched] — Source/sim/C_cluster_456360.cpp
     void method_002();  // sub_554BF0 [lifted]
-    void method_003();  // sub_554C80 [lifted]
-    void method_004();  // sub_556840 [lifted]
-    void method_005();  // sub_5569A0 [lifted]
+    void method_003();  // sub_554C80 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_004();  // sub_556840 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_005();  // sub_5569A0 [matched] — Source/sim/C_cluster_456360.cpp
     void method_006();  // sub_556B20 [lifted]
     void method_007();  // sub_556BB0 [lifted]
 };

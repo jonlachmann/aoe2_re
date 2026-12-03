@@ -6,8 +6,8 @@
 
 class C_cluster_4824B0 {
 public:
-    void method_000();  // sub_4824B0 [lifted]
-    void method_001();  // sub_482570 [lifted]
-    void method_002();  // sub_482860 [lifted]
-    void method_003();  // sub_482920 [lifted]
+    void method_000();  // sub_4824B0 [matched] — Source/ui/C_vt6213C0.cpp
+    void method_001();  // sub_482570 [matched] — Source/ui/C_vt6213C0.cpp
+    void method_002();  // sub_482860 [matched] — Source/ui/C_vt6213C0.cpp
+    void method_003();  // sub_482920 [matched] — Source/ui/C_vt6213C0.cpp
 };

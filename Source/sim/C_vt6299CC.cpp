@@ -340,3 +340,78 @@ int C_vt6299CC::Update_56B130(int arg)
 }
 #undef player_f0
 #undef FIELD
+
+// The 0x56BB10..0x56BCD0 bodies use the C_vt61D5A8 base (id list at +0xF4,
+// world at +0xF0, 0x410CC0/0x410DA0/0x410F20).
+#include "app/C_vt61D5A8.hpp"
+
+class T575660 {
+public:
+    void M_575660(int obj);
+    void M_575C20(int obj);
+};
+class T562AD0 {
+public:
+    void M_562AD0(int obj);
+    void M_562D50(int obj);
+};
+class T550560 {
+public:
+    void M_550560(int obj);
+    void M_5502B0(C_vt61D5A8_Obj* obj, int a);
+};
+class T40C530 {
+public:
+    void M_40C530(int w, int h, int x, int y, int z);
+};
+struct TMap6299 {
+    char pad_00[8];
+    int width_8;                  // +0x08
+    int height_C;                 // +0x0C
+};
+struct TWorld8C6299 {
+    char pad_00[0x34];
+    TMap6299* map_34;             // +0x34
+};
+
+// 0x56BB10 — register an object with the +0x40E4 and +0x1658 subsystems and
+// the base list (0x410CC0).
+MATCH_FUNC(0x56BB10)
+int C_vt6299CC::Add_56BB10(int obj)
+{
+    if (obj == 0)
+        return 0;
+    ((T575660*)((char*)this + 0x40e4))->M_575660(obj);
+    ((T562AD0*)((char*)this + 0x1658))->M_562AD0(obj);
+    return ((C_vt61D5A8*)this)->M_410CC0(obj);
+}
+
+// 0x56BB50 — unregister an object from +0x40E4, +0x104, +0x1658 and the base
+// list (0x410DA0).
+MATCH_FUNC(0x56BB50)
+int C_vt6299CC::Remove_56BB50(int obj)
+{
+    ((T575660*)((char*)this + 0x40e4))->M_575C20(obj);
+    ((T550560*)((char*)this + 0x104))->M_550560(obj);
+    ((T562AD0*)((char*)this + 0x1658))->M_562D50(obj);
+    return ((C_vt61D5A8*)this)->M_410DA0(obj);
+}
+
+// 0x56BCD0 — re-add every listed object to the +0x104 table; type 0x6D
+// objects also mark the +0x1030 map grid at their position.
+MATCH_FUNC(0x56BCD0)
+void C_vt6299CC::Refresh_56BCD0()
+{
+    C_vt61D5A8* self = (C_vt61D5A8*)this;
+    for (int i = 0; i < self->ids.count; i++) {
+        C_vt61D5A8_Obj* o = self->Get_410F20(self->ids.At(i));
+        if (o) {
+            ((T550560*)((char*)this + 0x104))->M_5502B0(o, 0);
+            if (o->type_8->f10 == 0x6d) {
+                TMap6299* map = ((TWorld8C6299*)self->world_f0->objects_8c)->map_34;
+                ((T40C530*)((char*)this + 0x1030))->M_40C530(map->width_8, map->height_C,
+                    *(int*)((char*)o + 0x38), *(int*)((char*)o + 0x3c), *(int*)((char*)o + 0x40));
+            }
+        }
+    }
+}

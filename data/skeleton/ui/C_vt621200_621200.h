@@ -12,12 +12,12 @@ public:
     virtual void slot_000();  // slot +0x000: sub_477DD0 [matched] — Source/ui/free_ui.cpp
     virtual void slot_001();  // slot +0x004: sub_479350 [lifted]
     virtual void slot_002();  // slot +0x008: sub_479760 [lifted]
-    virtual void slot_003();  // slot +0x00C: sub_479830 [lifted]
-    virtual void slot_004();  // slot +0x010: sub_479910 [lifted]
+    virtual void slot_003();  // slot +0x00C: sub_479830 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_004();  // slot +0x010: sub_479910 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_005();  // slot +0x014: sub_479A30 [lifted]
     virtual void slot_006();  // slot +0x018: sub_479B10 [lifted]
-    virtual void slot_007();  // slot +0x01C: sub_479210 [lifted]
-    virtual void slot_008();  // slot +0x020: sub_4792E0 [lifted]
+    virtual void slot_007();  // slot +0x01C: sub_479210 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_008();  // slot +0x020: sub_4792E0 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_009();  // slot +0x024: sub_47A080 [wip] — Source/ui/C_vt620C7C.cpp
     virtual void slot_010();  // slot +0x028: sub_47A930 [lifted]
     virtual void slot_011();  // slot +0x02C: sub_47ADB0 [lifted]
@@ -34,5 +34,5 @@ public:
     virtual void slot_022();  // slot +0x058: sub_474810 [matched] — Source/app/C_vt61DA40.cpp
     virtual void slot_023();  // slot +0x05C: sub_474810 [matched] — Source/app/C_vt61DA40.cpp
     virtual void slot_024();  // slot +0x060: sub_407C50 [matched] — Source/app/C_vt61CE24.cpp
-    void method_000();  // sub_4791D0 [lifted]: same object, connected by this-edge call sites
+    void method_000();  // sub_4791D0 [matched]: same object, connected by this-edge call sites — Source/ui/C_cluster_473C10.cpp
 };

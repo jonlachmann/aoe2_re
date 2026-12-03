@@ -11,3 +11,86 @@ void __cdecl sub_494560()
 {
     sub_4A6E60(-1);
 }
+
+// 0x4A6E60.. — a growable array of 12-byte (x, y, z) float points that is
+// also the head of a ring (+0/+4 point at itself when empty). The static
+// instance is built by 0x494560. Ctor named by class suffix for match.py.
+extern unsigned int g_6221bc;
+extern unsigned int g_6221c0;
+extern unsigned int g_6221c4;
+struct TPt12 {
+    float x, y, z;
+    TPt12() : x(0.0f), y(0.0f), z(0.0f) {}
+};
+struct TFlags20 {
+    unsigned int v;
+    TFlags20() : v(0) {}
+    void Clr(unsigned int m) { v &= ~m; }
+    void Set(unsigned int m) { v |= m; }
+};
+class TPtList_4A6E60 {
+public:
+    TPtList_4A6E60* next_00;      // +0x00
+    TPtList_4A6E60* prev_04;      // +0x04
+    int field_08;                 // +0x08
+    int count_0c;                 // +0x0C
+    int cap_10;                   // +0x10
+    TPt12* data_14;               // +0x14
+    int field_18;                 // +0x18
+    int field_1c;                 // +0x1C
+    TFlags20 flags_20;            // +0x20
+    int grow_24;                  // +0x24 initial capacity
+    int field_28, field_2c, field_30;
+
+    TPtList_4A6E60(int a1);
+    TPt12 GetAt_4A6EE0(int i);
+    int PushFront_4A6F50(const TPt12& p);
+    int Reserve_4A7580(int n);
+};
+
+// 0x4A6E60 — constructor: empty array (grow step 4), flags from the three
+// globals, ring links to itself. The TFlags20 member ctor keeps the first
+// +0x20 store the body overwrites.
+MATCH_FUNC(0x4A6E60)
+TPtList_4A6E60::TPtList_4A6E60(int a1)
+    : field_08(a1), count_0c(0), cap_10(0), data_14(0), field_18(0), field_1c(0),
+      grow_24(4), field_28(0), field_2c(0), field_30(0)
+{
+    flags_20.v = 0;
+    flags_20.Clr(g_6221bc);
+    flags_20.Set(g_6221c0);
+    flags_20.Set(g_6221c4);
+    next_00 = this;
+    prev_04 = this;
+}
+
+// 0x4A6EE0 — element i by value; a zero point when out of range. The
+// float members keep the zero temporary on the stack as in the original.
+MATCH_FUNC(0x4A6EE0)
+TPt12 TPtList_4A6E60::GetAt_4A6EE0(int i)
+{
+    if (i >= 0 && i < count_0c)
+        return data_14[i];
+    TPt12 t;
+    return t;
+}
+
+// 0x4A6F50 — insert p at index 0, growing (first to grow_24, then doubling)
+// when full. 0 when an allocation fails.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4A6F50)
+int TPtList_4A6E60::PushFront_4A6F50(const TPt12& p)
+{
+    if (count_0c >= cap_10) {
+        if (cap_10 == 0 && !Reserve_4A7580(grow_24))
+            return 0;
+        if (!Reserve_4A7580(cap_10 * 2))
+            return 0;
+    }
+    for (int i = count_0c; i >= 1; i--)
+        data_14[i] = data_14[i - 1];
+    data_14[0] = p;
+    count_0c++;
+    return 1;
+}
+#endif

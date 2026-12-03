@@ -1,5 +1,40 @@
 #include "C_cluster_55FA40.hpp"
 
+// This object is the AI player's +0x1658 sub-object (vtable 0x62983C, ctor
+// 0x55B520); 0x55A087 stores its address in the global 0x741F60.
+
+MATCH_FUNC(0x55EAD0)
+int C_cluster_55FA40::IsSet_55EAD0(int x, int y)
+{
+    if (x >= 0 && y >= 0 && x < width_2ac && y < height_2b0
+        && grid_300.Get_473690(x, y) != 0xff)
+        return 1;
+    return 0;
+}
+
+MATCH_FUNC(0x55EB20)
+void C_cluster_55FA40::Clear_55EB20(int x, int y)
+{
+    if (x < 0 || y < 0 || x >= width_2ac || y >= height_2b0)
+        return;
+    grid_300.Set_4736C0(x, y, 0);
+}
+
+MATCH_FUNC(0x55F0E0)
+int C_cluster_55FA40::Count_55F0E0(int b, int type)
+{
+    int n = 0;
+    for (int i = 0; i < count_2b8; i++) {
+        int id = recs_2bc[i].id_0;
+        if (id != -1) {
+            Obj55FA40* o = player_100->ctx_5278->world_8c->Find_5EA420(id);
+            if (o && o->info_c->f9c == type && (b == -1 || b == recs_2bc[i].b_b))
+                n++;
+        }
+    }
+    return n;
+}
+
 // Unit-id upgrade map (id -> successor id, -1 if none). Called on the global
 // instance at 0x741F60.
 // WIP: same cases/bodies/tables, but VC6 builds a different compare tree: the

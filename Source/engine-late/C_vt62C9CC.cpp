@@ -1,5 +1,46 @@
 #include "C_vt62C9CC.hpp"
 
+// ---- C_TribeWorld (vtable 0x62C9CC) overrides of base-world slots ----
+class TWorldEntry {
+public:
+    virtual void slot_000();
+    virtual void Load_004(int fd, TWorldSprite** sprites, TWorldSound** sounds);
+};
+class TTribeEntry : public TWorldEntry {
+public:
+    TTribeEntry(int fd);                      // 0x59B870
+    char pad_04[0x2c];                        // sizeof == 0x30
+};
+
+// 0x5C8D40 — slot +0x30: entries with flag 1 are tribe entries (0x59B870,
+// then their slot +0x04 load with the sprite and sound tables); the rest go
+// to the base loader 0x5E3DE0. (Switch on the unsigned byte gives the
+// and 0xff / dec test.)
+MATCH_FUNC(0x5C8D40)
+char C_TribeWorld::LoadEntry_5C8D40(int fd, short id, char flag)
+{
+    switch ((unsigned char)flag)
+    {
+    case 1:
+        entries_54[id] = new TTribeEntry(fd);
+        entries_54[id]->Load_004(fd, sprites_44, sounds_3c);
+        return 1;
+    }
+    return C_vt62D238::LoadEntry_030(fd, id, flag);
+}
+
+// 0x5CE600 — slot +0xD0: base world update 0x5E5CF0, then the +0x298
+// object's 0x5BFF90 when game time advanced (+0xA8 > 0).
+MATCH_FUNC(0x5CE600)
+char C_TribeWorld::Update_5CE600()
+{
+    delta_sec_a8 = 0.0f;
+    C_vt62D238::Update_5E5CF0();
+    if (delta_sec_a8 > 0.0f && obj_298)
+        obj_298->M_5BFF90();
+    return game_state_29;
+}
+
 
 // sub_5E3100 (VA 0x5E3100, 20 bytes) - member: forwards the byte arg to the
 // pointer at +0x34 (a settings store). Null does nothing.

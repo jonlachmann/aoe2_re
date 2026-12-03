@@ -279,7 +279,7 @@ void sub_434460();  // size 206, calls 3, lifted, module game
 void sub_434530();  // size 63, calls 1, matched, module game
 void sub_434570();  // size 204, calls 2, lifted, module game
 void sub_434640();  // size 242, calls 4, lifted, module game
-void sub_434740();  // size 131, calls 2, lifted, module game
+void sub_434740();  // size 131, calls 2, matched, module game
 void sub_4347F0();  // size 101, calls 2, lifted, module game
 void sub_434860();  // size 156, calls 3, lifted, module game
 void sub_435830();  // size 16, calls 0, matched, module game

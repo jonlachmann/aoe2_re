@@ -1,4 +1,9 @@
 #include "C_vt62B5A0.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+
+class TGlobal66DB74 { public: void M_49B660(TB5Obj* o); void M_49BBB0(TB5Obj* o); };
+extern TGlobal66DB74* g_66db74;
+extern float g_61d990;          // 0.0f
 
 // Types used by 0x5A0F60.
 struct T5A0F60Proto {
@@ -96,6 +101,48 @@ void __cdecl sub_59D7F0()
     sub_4AC4B0();
 }
 
+// 0x59E600 — create an object (base 0x4AD4F0); for new placements also tell
+// the world (0x5C9E10) and give buildings (type 0x50) 10000 of +0x38 via
+// 0x52F5D0; in game mode 7 notify the +0x18 owner of classes 5/0x21/0x1F.
+// Then mark it explored for every player that can see its tile. The second
+// half dereferences obj without a null check (original behaviour).
+MATCH_FUNC(0x59E600)
+TB5Obj* C_vt62B5A0::Make_59E600(int a1, int a2, int a3, int a4, int a5)
+{
+    TB5Obj* obj = Base_4AD4F0(a1, a2, a3, a4, a5);
+    if (obj) {
+        if (a5) {
+            world_8c->M_5C9E10((short)id_9c, a1, a2, a3, 0);
+            if (obj->proto_08->type_04 == 0x50)
+                obj->M_52F5D0(10000.0f);
+        }
+        if (g_6645c4->field_1D8 == 7) {
+            short c = obj->proto_08->class_16;
+            if ((c == 5 || c == 0x21 || c == 0x1f) && obj->sub_18)
+                obj->sub_18->Notify_1C(obj->f_10, 5);
+        }
+    }
+    if (obj->proto_08->b_b1 && !world_8c->b_29) {
+        int x = (int)obj->x_38;
+        int y = (int)obj->y_3c;
+        for (int i = 0; i < world_8c->count_48; i++) {
+            if (world_8c->players_4c[i]->vis_88->M_5DDB50(x, y))
+                world_8c->players_4c[i]->exp_164->M_5DD5F0(obj->id_04, obj->proto_08->b_b3);
+        }
+    }
+    return obj;
+}
+
+// 0x59FAD0 — tech tree +0x102C: 0x591A3D when flag is set, else 0x5919A5.
+MATCH_FUNC(0x59FAD0)
+void C_vt62B5A0::Tech_59FAD0(int a1, char flag)
+{
+    if (flag)
+        tech_102c->M_591A3D(a1);
+    else
+        tech_102c->M_5919A5(a1);
+}
+
 MATCH_FUNC(0x5A02C0)
 int S5A02C0::Check_5A02C0(int index)
 {
@@ -136,10 +183,89 @@ int C_vt62B5A0::M_5A0F60(void* obj, int a2, int a3)
     return r;
 }
 
+// 0x5A1020 — counterpart of 0x5A0F60: unregister from the view, base remove
+// (0x4AE880), then drop from the +0x1BD8 / +0x1C00 sets.
+MATCH_FUNC(0x5A1020)
+void C_vt62B5A0::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
+{
+    if (view_1068 && o->proto_08->class_16 != 11 && o->id_04 >= 0)
+        view_1068->Remove_44(o->id_04);
+    Base_4AE880(o, a2, a3, a4);
+    if (o->proto_08->class_16 == 0x2a || o->proto_08->class_16 == 0x2b)
+        set_1bd8->Remove_499DD0(o, 0);
+    if (o->proto_08->type_04 == 0x50 && o->proto_08->field_1fa >= 0)
+        set_1c00->Remove_499DD0(o, 0);
+}
+
+MATCH_FUNC(0x5A1210)
+void C_vt62B5A0::M_5A1210(int a1, int a2)
+{
+    if (view_1068)
+        view_1068->list_104.M_550380(a1, a2);
+}
+
 MATCH_FUNC(0x5A12C0)
 void C_vt62B5A0::M_5A12C0(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
+}
+
+MATCH_FUNC(0x5A23B0)
+void C_vt62B5A0::New84_5A23B0()
+{
+    obj_84 = new TB5Obj84(this);
+}
+
+// 0x5A2410 — set attribute (base 0x4AC250); attr 0x32 / 0xB7 refresh the world.
+MATCH_FUNC(0x5A2410)
+void C_vt62B5A0::SetAttr_5A2410(short attr, float v)
+{
+    if (attr == 0x32) {
+        f_150 = 1;
+        world_8c->M_5EA9D0();
+    }
+    Base_4AC250(attr, v);
+    if (attr == 0xb7) {
+        world_8c->M_5EA9D0();
+        g_6645c4->Notify_40(0x8b, id_9c, 0, 0, 0);
+    }
+}
+
+// 0x5A2480 — add to an attribute (base 0x4AC310) with the side effects of
+// food/wood/stone/gold (running totals 0xA6..0xA9); notify 0x80 when a
+// resource crosses zero.
+MATCH_FUNC(0x5A2480)
+void C_vt62B5A0::AddAttr_5A2480(short attr, float v, char flag)
+{
+    if (attr == 3) {
+        if (flag)
+            attr_a8[0x31] += v;
+        if (flag == 1)
+            Base_4AC310(0xa9, v, 1);
+    } else if (attr == 0) {
+        if (flag == 1)
+            Base_4AC310(0xa6, v, 1);
+    } else if (attr == 1) {
+        if (flag == 1)
+            Base_4AC310(0xa7, v, 1);
+    } else if (attr == 2) {
+        if (flag == 1)
+            Base_4AC310(0xa8, v, 1);
+    } else if (attr == 0x32) {
+        f_150 = 1;
+        world_8c->M_5EA9D0();
+    } else if (attr == 0xb7) {
+        world_8c->M_5EA9D0();
+        g_6645c4->Notify_40(0x8b, id_9c, 0, 0, 0);
+    }
+    float old = attr_a8[attr];
+    Base_4AC310(attr, v, flag);
+    if (attr == 1 || attr == 0 || attr == 2 || attr == 0x38) {
+        if ((old >= g_61d990 && attr_a8[attr] < g_61d990) || (old < g_61d990 && attr_a8[attr] >= g_61d990))
+            g_6645c4->Notify_40(0x80, attr, 0, 0, 0);
+    } else if (attr == 3) {
+        g_6645c4->Notify_40(0x80, 3, 0, 0, 0);
+    }
 }
 
 
@@ -272,7 +398,8 @@ public:
 
 // Hover help for the object under the cursor: writes cursor id / help string id.
 // Catalog size 703 is wrong: the body runs to 0x5A3308 (+ jump tables); the
-// catalog "start" 0x5A2ABF is a chunk of this function.
+// catalog "start" 0x5A2ABF is a chunk of this function. size_overrides.json
+// now says 2824, so the whole body is compared (ours is 3056 bytes, about 230 too long).
 // WIP: control flow and layout match; remaining diffs are register/slot choice
 // (owner gets edi instead of a stack slot, this/base slots 0x14/0x18 swapped),
 // case 0's shared "*help=h; *cursor=3" tail is not cross-jumped, and the
@@ -661,4 +788,114 @@ garrison:
 #else
     return 0;
 #endif
+}
+
+// 0x5A3480 / 0x5A3500 — wrap base 0x4ACFC0 / 0x4AD150 with 0x537610 before
+// and 0x537690 after on every object of type 0x46/0x50 in the +0x78 list.
+MATCH_FUNC(0x5A3480)
+void C_vt62B5A0::M_5A3480(int a1, int a2, int a3, int a4)
+{
+    int n = list_78->count_08;
+    TB5Obj** items = list_78->items_04;
+    int i;
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537610();
+    Base_4ACFC0(a1, a2, a3, a4);
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537690();
+}
+
+MATCH_FUNC(0x5A3500)
+void C_vt62B5A0::M_5A3500(int a1, int a2, int a3, int a4)
+{
+    int n = list_78->count_08;
+    TB5Obj** items = list_78->items_04;
+    int i;
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537610();
+    Base_4AD150(a1, a2, a3, a4);
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537690();
+}
+
+// 0x5A3600 — add the cost of a tech (tech != 0, via 0x59088F) or of a master
+// object (its three +0x16C cost entries) to the four resource counters.
+MATCH_FUNC(0x5A3600)
+void C_vt62B5A0::Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3)
+{
+    if (tech) {
+        if (tech_102c && id >= 0 && id < tech_102c->count_04) {
+            short amt[3];
+            short kind[3];
+            tech_102c->Costs_59088F(id, &kind[0], &amt[0], &kind[1], &amt[1], &kind[2], &amt[2]);
+            for (int i = 0; i < 3; i++) {
+                switch (kind[i]) {
+                case 0: *c0 += amt[i]; break;
+                case 1: *c1 += amt[i]; break;
+                case 2: *c2 += amt[i]; break;
+                case 3: *c3 += amt[i]; break;
+                }
+            }
+        }
+    } else {
+        if (id >= 0 && id < masterCount_70) {
+            TB5Proto* p = masters_74[id];
+            if (p && (p->type_04 == 0x46 || p->type_04 == 0x50)) {
+                for (int i = 0; i < 3; i++) {
+                    switch (p->cost_16c[i].kind) {
+                    case 0: *c0 += p->cost_16c[i].amount; break;
+                    case 1: *c1 += p->cost_16c[i].amount; break;
+                    case 2: *c2 += p->cost_16c[i].amount; break;
+                    case 3: *c3 += p->cost_16c[i].amount; break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 0x5A3780 — accumulate that cost into the float totals at +0x40..+0x4C.
+MATCH_FUNC(0x5A3780)
+void C_vt62B5A0::AddCosts_5A3780(short id, int tech)
+{
+    short c0 = 0;
+    short c1 = 0;
+    short c2 = 0;
+    short c3 = 0;
+    Costs_5A3600(id, tech, &c0, &c1, &c2, &c3);
+    f_40 += c0;
+    f_44 += c1;
+    f_48 += c2;
+    f_4c += c3;
+}
+
+// 0x5A5190 / 0x5A51E0 — bump the +0x1C04 counter and re-run 0x49BBB0 /
+// 0x49B660 on g_66db74 for every +0x1C00 object whose slot +0x2E0 accepts a1.
+MATCH_FUNC(0x5A5190)
+void C_vt62B5A0::Inc_5A5190(int a1)
+{
+    count_1c04++;
+    for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
+        if (n->obj_00->Test_2E0(a1))
+            g_66db74->M_49BBB0(n->obj_00);
+}
+
+MATCH_FUNC(0x5A51E0)
+void C_vt62B5A0::Dec_5A51E0(int a1)
+{
+    count_1c04--;
+    for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
+        if (n->obj_00->Test_2E0(a1))
+            g_66db74->M_49B660(n->obj_00);
+}
+
+MATCH_FUNC(0x5A5C20)
+void C_vt62B5A0::M_5A5C20(int a1, int a2)
+{
+    if (view_1068)
+        view_1068->obj_1658.M_55EB20(a1, a2);
 }

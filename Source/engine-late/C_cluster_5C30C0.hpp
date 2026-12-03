@@ -5,12 +5,45 @@
 
 #include "Function.hpp"
 
+// Score-item record the base class updates per category (0x5D07A0 switch).
+struct ScoreItem5C30C0 {
+    unsigned char type;           // +0x00 category 0..6
+    unsigned char disabled;       // +0x01
+    char pad_02[6];
+    int attr;                     // +0x08 player attribute index
+    int attr2;                    // +0x0C second attribute index
+    int divisor;                  // +0x10 (category 4: best other player's value)
+    int points;                   // +0x14
+    int value;                    // +0x18 current points
+    float best;                   // +0x1C
+    float best2;                  // +0x20
+};
+
+struct ScoreWorld5C30C0;
+
+// Player fields the score code reads.
+struct ScorePlayer5C30C0 {
+    char pad_00[0x8C];
+    ScoreWorld5C30C0* world;      // +0x8C
+    char pad_90[0x9C - 0x90];
+    int id;                       // +0x9C
+    char pad_a0[0xA8 - 0xA0];
+    float* attributes;            // +0xA8
+};
+
+struct ScoreWorld5C30C0 {
+    char pad_00[0x48];
+    short num_players;            // +0x48
+    char pad_4a[2];
+    ScorePlayer5C30C0** players;  // +0x4C
+};
+
 class C_cluster_5C30C0 {
 public:
     int vtbl_0;                   // +0x00
     int field_4;                  // +0x04
     int field_8;                  // +0x08
-    C_cluster_5C30C0* owner_C;    // +0x0C
+    ScorePlayer5C30C0* owner_C;   // +0x0C
     unsigned char field_10;       // +0x10
     char pad_11[0x14 - 0x11];
     int field_14;                 // +0x14
@@ -19,5 +52,13 @@ public:
     int field_20;                 // +0x20
     int field_24;                 // +0x24
 
-    C_cluster_5C30C0* Init_5D0370(C_cluster_5C30C0* owner);
+    C_cluster_5C30C0* Init_5D0370(ScorePlayer5C30C0* owner);
+    void Update_5D07A0(ScoreItem5C30C0* it);
+    void UpdateAttr_5D19D0(ScoreItem5C30C0* it);
+    void UpdateDiff_5D1A30(ScoreItem5C30C0* it);
+    void UpdateCat1_5D1AC0(ScoreItem5C30C0* it);
+    void UpdateCat2_5D1B90(ScoreItem5C30C0* it);
+    void UpdateCat3_5D1C80(ScoreItem5C30C0* it);
+    void UpdateMost_5D1D70(ScoreItem5C30C0* it);
+    void UpdateRatio_5D1E60(ScoreItem5C30C0* it);
 };

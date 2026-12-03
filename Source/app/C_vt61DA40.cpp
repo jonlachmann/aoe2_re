@@ -85,6 +85,58 @@ S41A0D0Triple C_vt61DA40::M_41A110()
     return t;
 }
 
+// 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
+// create the sprite (slot +0x238) and reset the graphic (slot +0x40) when
+// there is none yet. View with the two dispatched slots.
+#define V41A210_S8(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); \
+    virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); \
+    virtual void p##7();
+struct C_vt61DA40_InitUnit { char pad_00[0x18]; int field_18; };
+class C_vt61DA40_Init {
+public:
+    V41A210_S8(a) V41A210_S8(b)                    // +0x00..+0x3C
+    virtual void SetGraphic_40(int g);             // +0x40
+    V41A210_S8(c) V41A210_S8(d) V41A210_S8(e) V41A210_S8(f) V41A210_S8(g)
+    V41A210_S8(h) V41A210_S8(i) V41A210_S8(j) V41A210_S8(k) V41A210_S8(l)
+    V41A210_S8(m) V41A210_S8(n) V41A210_S8(o) V41A210_S8(p) V41A210_S8(q)
+    virtual void r0(); virtual void r1(); virtual void r2(); virtual void r3();
+    virtual void r4();                             // +0x44..+0x234
+    virtual void* NewSprite_238();                 // +0x238
+
+    int field_04;
+    C_vt61DA40_InitUnit* field_08;
+    int field_0c;
+    int field_10;
+    int field_14;
+    void* field_18;
+    char pad_1c[0x4e - 0x1c];
+    unsigned char field_4e;
+    char pad_4f[0xa4 - 0x4f];
+    int field_a4;
+
+    int Init_526E10(int a1, int a2, int a3, int a4, int a5);
+    void Other_52C190(int v);
+    int Init_41A210(int a1, int a2, int a3, int a4, int a5);
+};
+#undef V41A210_S8
+
+MATCH_FUNC(0x41A210)
+int C_vt61DA40_Init::Init_41A210(int a1, int a2, int a3, int a4, int a5)
+{
+#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
+    Init_526E10(a1, a2, a3, a4, a5);
+    field_4e = 0x14;
+    field_a4 = 0;
+    Other_52C190(0);
+    if (!field_18) {
+        field_18 = NewSprite_238();
+        field_10 = 0;
+        SetGraphic_40(field_08->field_18);
+    }
+#endif
+    return 1;
+}
+
 // 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
 // state 3/4 transitions and the random retarget between owner ids +0x18/+0x1C.
 // Helper view of the object with its vtable (the C_vt61DA40 shape has none).

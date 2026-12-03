@@ -6,12 +6,12 @@
 
 class C_cluster_5D07A0 {
 public:
-    void method_000();  // sub_5D07A0 [lifted]
-    void method_001();  // sub_5D19D0 [lifted]
-    void method_002();  // sub_5D1A30 [lifted]
+    void method_000();  // sub_5D07A0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_001();  // sub_5D19D0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_002();  // sub_5D1A30 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
     void method_003();  // sub_5D1AC0 [lifted]
     void method_004();  // sub_5D1B90 [lifted]
     void method_005();  // sub_5D1C80 [lifted]
-    void method_006();  // sub_5D1D70 [lifted]
-    void method_007();  // sub_5D1E60 [lifted]
+    void method_006();  // sub_5D1D70 [wip] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_007();  // sub_5D1E60 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
 };

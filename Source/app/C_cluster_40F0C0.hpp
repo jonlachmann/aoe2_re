@@ -33,8 +33,10 @@ public:
     unsigned char argc_0c;        // +0xc
     char pad_0d[0x10 - 0xd];
     int (*fn_10)(int a, int b, int c, int d); // +0x10 (cdecl: caller cleans args)
-    char pad_14[0x18 - 0x14];
+    unsigned char t_14, t_15, t_16, t_17; // +0x14..+0x17
 
+    void Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
+                     unsigned char a, unsigned char b, unsigned char c, unsigned char d);
     int Argc_4107E0();
     int Call_410710(int a, int b, int c, int d);
 };
@@ -86,7 +88,8 @@ public:
     C_cluster_40F0C0_Op2* ops2;   // +0x18
     char pad_1c[0x34 - 0x1c];
     C_cluster_40F0C0_SymTab syms; // +0x34
-    char pad_35[0x40 - 0x35];
+    char pad_35[0x3c - 0x35];
+    C_cluster_40F0C0_SymTab** symtabs; // +0x3c per-context name tables (index field_1D8)
     int depth;                    // +0x40
     C_cluster_40F0C0_Rule rule;   // +0x44
     C_cluster_40F0C0_Node nodes[16]; // +0x54
@@ -103,11 +106,14 @@ public:
     int pad_3f4;
     int line_no;                  // +0x3f8
     char pad_3fc[0xEA4 - 0x3fc];
-    int field_EA4;                // +0xEA4
+    int field_EA4;                // +0xEA4 #load-if nesting depth (max 0x32)
+    int cond_stack[0x32];         // +0xEA8 saved field_1E0 per #load-if level
+    void (*fn_F70)(char* out, char* name); // +0xF70 cdecl callback (load-random entries)
 
     short Intern_40F0C0(const char* name);
     C_cluster_40F0C0_Sym* Lookup_40F130(const char* name, int kind);
     int Close_40F170();
+    int Word_40F1B0();
     int String_40DFE0(const char* s);
     int AddRule_40E100(int a, int b, C_cluster_40F0C0_Rule* r);
     int Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx);
@@ -115,14 +121,19 @@ public:
     int AddConst_40EC20(int a, const char* name, short value);
     int Load_40EF50(const char* name);
     int Next_40F1F0();
-    bool Check_40F4B0();
+    int Empty_40F4A0();
+    int Check_40F4B0();
+    int Top_40F4C0();
     int Push_40F4D0();
     int Leaf_40F4F0();
     int Expr_40F690(int open_done);
     int Form_40F8D0();
+    int Directive_40FCD0();
     int LoadRandom_40FF00();
     int Rule_4101D0();
     void Pop_410390();
+    void PopCond_410410();
     void Push_410430();
+    void PushCond_410500();
     void Error_410570(int code, const char* msg);
 };

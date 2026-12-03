@@ -6,23 +6,23 @@
 
 class C_cluster_473C10 {
 public:
-    void method_000();  // sub_473C10 [lifted]
-    void method_001();  // sub_473E40 [lifted]
-    void method_002();  // sub_474790 [lifted]
-    void method_003();  // sub_4749B0 [lifted]
-    void method_004();  // sub_474D10 [lifted]
+    void method_000();  // sub_473C10 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_001();  // sub_473E40 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_002();  // sub_474790 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_003();  // sub_4749B0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_004();  // sub_474D10 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_005();  // sub_474F00 [matched] — Source/ui/C_cluster_473C10.cpp
-    void method_006();  // sub_4766F0 [lifted]
-    void method_007();  // sub_4768E0 [lifted]
-    void method_008();  // sub_476B30 [lifted]
-    void method_009();  // sub_476D20 [lifted]
-    void method_010();  // sub_477240 [lifted]
-    void method_011();  // sub_4774C0 [lifted]
-    void method_012();  // sub_477DA0 [lifted]
+    void method_006();  // sub_4766F0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_007();  // sub_4768E0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_008();  // sub_476B30 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_009();  // sub_476D20 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_010();  // sub_477240 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_011();  // sub_4774C0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_012();  // sub_477DA0 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_013();  // sub_477EA0 [matched] — Source/ui/C_cluster_473C10.cpp
-    void method_014();  // sub_596130 [lifted]
-    void method_015();  // sub_596320 [lifted]
-    void method_016();  // sub_5979C0 [lifted]
+    void method_014();  // sub_596130 [matched] — Source/sim/C_vt62B0A8.cpp
+    void method_015();  // sub_596320 [matched] — Source/sim/C_vt62B0A8.cpp
+    void method_016();  // sub_5979C0 [matched] — Source/sim/C_vt62B198.cpp
     void method_017();  // sub_597BB0 [matched] — Source/sim/free_sim.cpp
     void method_018();  // sub_598F10 [lifted]
 };

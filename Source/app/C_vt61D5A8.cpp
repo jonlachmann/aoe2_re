@@ -34,6 +34,13 @@ int C_vt61D5A8::Count_410E10(int player)
     return n;
 }
 
+// 0x410F20 — resolve an object id through the world at +0xF0.
+MATCH_FUNC(0x410F20)
+C_vt61D5A8_Obj* C_vt61D5A8::Get_410F20(int id)
+{
+    return world_f0->objects_8c->Get_5EA420(id);
+}
+
 // First listed object matching every filter that isn't -1 (arg 8 unused).
 MATCH_FUNC(0x410F40)
 C_vt61D5A8_Obj* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v, int g1,

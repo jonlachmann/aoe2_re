@@ -139,6 +139,7 @@ public:
     int M_4A6290(char a1, int a2, int a3);
     int M_4A6360(class T4A6360Panel* a1, int a2, int a3, int a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
+    void Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h); // slot +0x158
     void M_4A5CE0(int text, int a2, int a3, int a4, int a5);   // message box by string id
     void M_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
     void M_4A4570(int a1, int a2, int a3, int a4, int a5, int a6, int a7,

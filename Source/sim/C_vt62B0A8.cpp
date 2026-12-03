@@ -39,6 +39,34 @@ class Sb596C50 {
 public:
     void M_596C50(int a1);
 };
+#ifndef MATCHED_NATIVE
+// 0x596130 — type-80 copy ctor (vtable 0x62B0A8), written as a real C++ ctor
+// for the EH frame: type-70 copy ctor 0x5979C0 with 0 (state 0), the literal
+// vtable store, then Copy_596320 when the flag is set. The base dtor is an
+// empty stand-in for the unwind path.
+class T5979C0Calls {
+public:
+    void CopyCtor70(void* src, int copy);
+};
+class TMasterCopyBase70 {
+public:
+    TMasterCopyBase70(void* src) { ((T5979C0Calls*)this)->CopyCtor70(src, 0); }
+    ~TMasterCopyBase70();
+};
+TMasterCopyBase70::~TMasterCopyBase70() {}
+class TMasterCopy80_596130 : public TMasterCopyBase70 {
+public:
+    TMasterCopy80_596130(void* src, int copy);
+};
+MATCH_FUNC(0x596130)
+TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBase70(src)
+{
+    *(int*)this = 0x62b0a8;
+    if (copy)
+        ((C_vt62B0A8*)this)->Copy_596320((C_vt62B0A8*)src);
+}
+#endif
+
 MATCH_FUNC(0x596190)
 Sd596190* Sd596190::D_596190(int flags)
 {
@@ -57,6 +85,45 @@ void Sb596C50::M_596C50(int a1)
 {
     ((Ta598850*)this)->Other_598850(a1);
     sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
+}
+
+// 0x596320 — copy the type-80 (building) record from src after the type-70
+// copy 0x597BB0.
+class T597BB0Calls {
+public:
+    int Copy_597BB0(void* src);
+};
+MATCH_FUNC(0x596320)
+int C_vt62B0A8::Copy_596320(C_vt62B0A8* src)
+{
+    int i;
+    ((T597BB0Calls*)this)->Copy_597BB0(src);
+    type_4 = 80;
+    f1bc = src->f1bc;
+    f1c0 = src->f1c0;
+    f1c2 = src->f1c2;
+    f1c4 = src->f1c4;
+    f1c6 = src->f1c6;
+    f1c8 = src->f1c8;
+    f1ca = src->f1ca;
+    f1cc = src->f1cc;
+    f1ce = src->f1ce;
+    for (i = 0; i < 4; i++) {
+        f1d0[i] = src->f1d0[i];
+        f1d8[i] = src->f1d8[i];
+        f1e8[i] = src->f1e8[i];
+    }
+    f1f8 = src->f1f8;
+    f1fa = src->f1fa;
+    f1fc = src->f1fc;
+    f1b8 = src->f1b8;
+    f200 = src->f200;
+    f204 = src->f204;
+    f208 = src->f208;
+    f20c = src->f20c;
+    for (i = 0; i < 6; i++)
+        f20e[i] = src->f20e[i];
+    return 1;
 }
 
 // 0x596480 — load the type-0x50 object-type record from fd: the type-0x46

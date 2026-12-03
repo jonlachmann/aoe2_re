@@ -17,19 +17,225 @@ public:
     int Get_5E68C0(int id);
 };
 struct T435AD0Owner { char pad[0x8c]; T435AD0World* world_8c; char pad90[0x9c - 0x90]; int id_9c; };
-struct T435AD0Type { char pad[4]; unsigned char kind_4; char pad5[0x16 - 5]; short w_16; };
-class T435AD0Obj6c { public: void M_412C30(int v); };
+struct S436B50Ent { short a; short v; };
+struct T435AD0Type {
+    char pad[4]; unsigned char kind_4; char pad5[0x16 - 5]; short w_16;
+    int field_18;                 // +0x18
+    char pad_1c[0xc8 - 0x1c];
+    int task_c8;                  // +0xC8
+    int task_cc;                  // +0xCC
+    char pad_d0[0x128 - 0xd0];
+    short count_128;              // +0x128
+    short pad_12a;
+    S436B50Ent* ents_12c;         // +0x12C
+};
+class T435AD0Obj6c {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+    virtual int V_14(int a1, int a2, int a3, int a4, int a5, int a6);   // +0x14
+    virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
+    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18(); virtual void s19(); virtual void s20();
+    virtual void V_54(int a);                                          // +0x54
+    void M_412C30(int v);
+    void F_416D20();
+};
 class T435AD0Vis { public: void M_5DCEF0(int a, int b, int x, int y, int c, int d, unsigned int o, unsigned int n, void* p); };
 class T435AD0Snd { public: void M_5D3AA0(int a, int b, int c, int d); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern T435AD0Vis* g_772278;
 extern unsigned int* g_77227c[];
 
+// Views for the task queue at +0x130 and its current task (0x4363xx-0x436Cxx).
+class T406170Task {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5();
+    virtual short Kind_18();                                           // +0x18
+    virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual int Retarget_30(C_vt61E328* o, float x, float y, float z); // +0x30
+    virtual void Move_34(int a, float x, float y, int c);              // +0x34
+    float Get_409DE0();
+    float Get_409DF0();
+    float Get_409E00();
+};
+class T4060A0Queue {
+public:
+    void M_4058C0();
+    unsigned char M_4060A0();
+    T406170Task* M_406170();
+};
+class T4073F0Task {
+public:
+    T4073F0Task(C_vt61E328* o, float x, float y, float z, int a, int t);
+    ~T4073F0Task();
+    char body[0x44];
+};
+class T4039E0Task {
+public:
+    T4039E0Task(C_vt61E328* o, int a, float x, float y, int c);
+    ~T4039E0Task();
+    char body[0x40];
+};
+struct S436D50Spr { char pad[6]; unsigned char x_6; unsigned char y_7; };
+class T436DD0Vis { public: char Get_5DDB50(int x, int y); };
+class T436DD0Player {
+public:
+    char pad_00[0x88]; T436DD0Vis* vis_88;
+    char pad_8c[0x120 - 0x8c]; unsigned int mask_120; unsigned int mask_124;
+};
+class T435E30Owner {
+public:
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22();
+    virtual void s23();
+    virtual void s24();
+    virtual void s25();
+    virtual void s26();
+    virtual void s27();
+    virtual void s28();
+    virtual void s29();
+    virtual void s30();
+    virtual void s31();
+    virtual void s32();
+    virtual void s33();
+    virtual void s34();
+    virtual void s35();
+    virtual void s36();
+    virtual void s37();
+    virtual void s38();
+    virtual void s39();
+    virtual void s40();
+    virtual void s41();
+    virtual void s42();
+    virtual void s43();
+    virtual void s44();
+    virtual void s45();
+    virtual void s46();
+    virtual void s47();
+    virtual void s48();
+    virtual void s49();
+    virtual void s50();
+    virtual void s51();
+    virtual void s52();
+    virtual void s53();
+    virtual void s54();
+    virtual void s55();
+    virtual void s56();
+    virtual void s57();
+    virtual void s58();
+    virtual void s59();
+    virtual void s60();
+    virtual void s61();
+    virtual void s62();
+    virtual void s63();
+    virtual void s64();
+    virtual void s65();
+    virtual void s66();
+    virtual void s67();
+    virtual void s68();
+    virtual void s69();
+    virtual void s70();
+    virtual void V_11C(int a1, int a2, int a3, int a4, int a5, int a6); // +0x11C
+};
+extern float g_61c5a8;
+
+#ifndef MATCHED_NATIVE
+// 0x434740 — ctor: base (0x407AA0) then the 0x61E328 vptr; a6 != 0 runs Init.
+class T434740Base {
+public:
+    T434740Base(int a1, int a2, int a3, int a4, int a5, int a6);
+    ~T434740Base();
+    virtual void slot_000();
+};
+class C_vt61E328_434740 : public T434740Base {
+public:
+    C_vt61E328_434740(int a1, int a2, int a3, int a4, int a5, int a6);
+    int Init_434970(int a1, int a2, int a3, int a4, int a5);
+};
+MATCH_FUNC(0x434740)
+C_vt61E328_434740::C_vt61E328_434740(int a1, int a2, int a3, int a4, int a5, int a6)
+    : T434740Base(a1, a2, a3, a4, a5, 0)
+{
+    if (a6)
+        Init_434970(a1, a2, a3, a4, a5);
+}
+#endif
+
+MATCH_FUNC(0x434970)
+int C_vt61E328::Init_434970(int a1, int a2, int a3, int a4, int a5)
+{
+#ifndef MATCHED_NATIVE
+    for (int i = 0; i < 9; i++)
+        field_138[i] = 0;
+    radius_160 = 0;
+    vis_15c = 0;
+    field_161 = 0;
+    field_16d = 0;
+    field_16e = 0;
+    field_16f = 0;
+    field_164 = 0;
+    Init_407E80(a1, a2, a3, a4, a5);
+    field_4e = 0x32;
+    field_168 = 0;
+    field_16c = 0;
+#endif
+    return 1;
+}
+
+MATCH_FUNC(0x434BC0)
+void C_vt61E328::M_434BC0()
+{
+#ifndef MATCHED_NATIVE
+    M_4088A0();
+    if (field_6c) {
+        field_6c->V_54(0);
+        field_6c->F_416D20();
+    }
+#endif
+}
+
 MATCH_FUNC(0x434BE0)
 float C_vt61E328::Get_434BE0(int unused)
 {
     (void)unused;
     return g_61c598;
+}
+
+MATCH_FUNC(0x434BF0)
+void C_vt61E328::M_434BF0(int a)
+{
+#ifndef MATCHED_NATIVE
+    if (field_04 >= 0)
+        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           ((T435AD0Type*)field_08)->w_16, vis_15c, 0, field_138);
+    M_408010(a);
+    if (field_04 >= 0)
+        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           ((T435AD0Type*)field_08)->w_16, 0, vis_15c, field_138);
+#endif
 }
 
 MATCH_FUNC(0x435810)
@@ -53,6 +259,16 @@ void C_vt61E328::M_4359E0(int* a, int* b)
 {
     *a = *(int*)((char*)field_08 + 0x140);
     *b = *(int*)((char*)field_08 + 0x164);
+}
+
+MATCH_FUNC(0x435A10)
+void C_vt61E328::M_435A10(C_vt61E328* o)
+{
+#ifndef MATCHED_NATIVE
+    M_41A410(o);
+    if (o->field_04 >= 0)
+        V_170(o->field_04, field_04, 0x2bb, ((T435AD0Type*)o->field_08)->w_16, 0, 0);
+#endif
 }
 
 MATCH_FUNC(0x435AD0)
@@ -141,6 +357,77 @@ unsigned char C_vt61E328::M_435AD0()
 #endif
 }
 
+MATCH_FUNC(0x435E30)
+void C_vt61E328::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    if (field_48 == 2 || (field_48 == 0 && a3 == 0x1f4)) {
+        if (field_6c == 0 || !field_6c->V_14(a1, a2, a3, a4, a5, a6)) {
+            if (a3 != 0x2bb)
+                ((T435E30Owner*)owner_0c)->V_11C(a1, a2, a3, a4, a5, a6);
+        }
+    }
+}
+
+MATCH_FUNC(0x436370)
+int C_vt61E328::M_436370(float a1, float a2, float a3, int a4, int a5, int a6)
+{
+#ifndef MATCHED_NATIVE
+    if (!a5 && field_130->M_4060A0() == 1 &&
+        field_130->M_406170()->Get_409DE0() == a1 &&
+        field_130->M_406170()->Get_409DF0() == a2 &&
+        field_130->M_406170()->Get_409E00() == a3 &&
+        field_130->M_406170()->Kind_18() == 1)
+        return 1;
+    if (field_130->M_4060A0() == 1 &&
+        field_130->M_406170()->Retarget_30(this, a1, a2, a3) == 1)
+        return 1;
+    int t;
+    if (a6) {
+        t = ((T435AD0Type*)field_08)->task_c8;
+    } else {
+        t = ((T435AD0Type*)field_08)->task_cc;
+        if (!t)
+            t = ((T435AD0Type*)field_08)->task_c8;
+    }
+    T4073F0Task* task = new T4073F0Task(this, a1, a2, a3, a4, t);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+#endif
+    return 1;
+}
+
+MATCH_FUNC(0x436690)
+int C_vt61E328::M_436690(int a1, int a2, int a3)
+{
+#ifndef MATCHED_NATIVE
+    if (!a3 && field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 4)
+        return 1;
+    if (field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 4) {
+        field_130->M_406170()->Move_34(0, (float)a1, (float)a2, field_40);
+        return 1;
+    }
+    T4039E0Task* task = new T4039E0Task(this, 0, (float)a1, (float)a2, field_40);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+#endif
+    return 1;
+}
+
+MATCH_FUNC(0x436AF0)
+int C_vt61E328::M_436AF0()
+{
+#ifndef MATCHED_NATIVE
+    field_130->M_4058C0();
+    if (field_48 == 2)
+        Vat_40(((S436B20Sub*)field_08)->field_18);
+#endif
+    return 1;
+}
+
 MATCH_FUNC(0x436B20)
 int C_vt61E328::M_436B20()
 {
@@ -154,6 +441,35 @@ float C_vt61E328::Get_436B40()
     return *(float*)((char*)field_08 + 0x140);
 }
 
+MATCH_FUNC(0x436B50)
+float C_vt61E328::Sum_436B50()
+{
+    float r = g_61C584;
+    T435AD0Type* t = (T435AD0Type*)field_08;
+    S436B50Ent* e = t->ents_12c;
+    int n;
+    if (e && (n = t->count_128) > 0) {
+        for (int i = 0; i < n; i++) {
+            float v = (float)e[i].v;
+            if (v > g_61C584)
+                r += v;
+        }
+    }
+    return r;
+}
+
+MATCH_FUNC(0x436BE0)
+int C_vt61E328::M_436BE0(int a, int* out)
+{
+#ifndef MATCHED_NATIVE
+    float d = Dist_52B460(a);
+    *out = Get_12C() > d;
+    if (Get_128() >= d && *out == 0)
+        return 1;
+#endif
+    return 0;
+}
+
 MATCH_FUNC(0x436C50)
 float C_vt61E328::Get_436C50()
 {
@@ -164,6 +480,58 @@ MATCH_FUNC(0x436C60)
 float C_vt61E328::Get_436C60()
 {
     return *(float*)((char*)field_08 + 0x158);
+}
+
+MATCH_FUNC(0x436CC0)
+float C_vt61E328::Get_436CC0()
+{
+#ifndef MATCHED_NATIVE
+    if (field_130->M_4060A0() == 1)
+        return field_130->M_406170()->Get_409DE0();
+    return g_61c5a8;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x436D50)
+void C_vt61E328::M_436D50(float a, float b, float c)
+{
+#ifndef MATCHED_NATIVE
+    int ox = (int)x_38;
+    int oy = (int)y_3c;
+    SetLocation_48CF00(a, b, c);
+    if (field_04 >= 0) {
+        int nx = (int)x_38;
+        int ny = (int)y_3c;
+        if (nx != ox || ny != oy) {
+            for (int i = 0; i < 9; i++) {
+                S436D50Spr* sp = field_138[i];
+                if (sp) {
+                    sp->x_6 = nx;
+                    sp->y_7 = ny;
+                }
+            }
+        }
+    }
+#endif
+}
+
+MATCH_FUNC(0x436DD0)
+char C_vt61E328::M_436DD0(T436DD0Player* p)
+{
+#ifndef MATCHED_NATIVE
+    char v = p->vis_88->Get_5DDB50((int)x_38, (int)y_3c);
+    if (v != 0xf && radius_160) {
+        if (vis_15c & p->mask_124)
+            return 0xf;
+        if (p->mask_120 & vis_15c)
+            return (char)0x80;
+    }
+    return v;
+#else
+    return 0;
+#endif
 }
 
 MATCH_FUNC(0x436220)

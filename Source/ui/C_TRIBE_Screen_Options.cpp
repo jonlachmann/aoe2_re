@@ -1702,6 +1702,15 @@ int C_vt622060::M_4A5640(int a1, T4A5640Scroll** out, int a3,
     return 1;
 }
 
+// 0x4A5BB0 — slot +0x158: place a child at a rect given in the +0xF8/+0xFC
+// design resolution, scaled to this panel's size (+0x14/+0x18).
+MATCH_FUNC(0x4A5BB0)
+void C_vt622060::Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h)
+{
+    child->slot_07(x * field_14 / field_F8, y * field_18 / field_FC,
+                   w * field_14 / field_F8, h * field_18 / field_FC);
+}
+
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" int __cdecl abs(int v);

@@ -7,8 +7,8 @@
 class C_global_66DB74 {
 public:
     void method_000();  // sub_48BAF0 [matched] — Source/ui/C_global_66DB74.cpp
-    void method_001();  // sub_48D550 [lifted]
+    void method_001();  // sub_48D550 [matched] — Source/app/C_vt61CE24.cpp
     void method_002();  // sub_531D80 [lifted]
-    void method_003();  // sub_5A5190 [lifted]
-    void method_004();  // sub_5A51E0 [lifted]
+    void method_003();  // sub_5A5190 [matched] — Source/sim/C_vt62B5A0.cpp
+    void method_004();  // sub_5A51E0 [matched] — Source/sim/C_vt62B5A0.cpp
 };

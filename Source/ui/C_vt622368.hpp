@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "matched_mem.h"
 
 class S4AC9Sub {
 public:
@@ -12,7 +13,94 @@ public:
     virtual void V1();
     virtual void V2();
     virtual void V3(int v);
+    char M_5D0700();
 };
+
+// Object list at +0x78/+0x7C/+0x80: items[count], each item's +8 is its type
+// record; item vtable +0x0C/+0x10/+0x54/+0x58 are the per-type notifiers.
+struct S622368Obj;
+struct S622368Rec { char pad_00[0x10]; short id_10; };
+struct S622368Ent { char pad_00[4]; int id_4; S622368Rec* rec_8; };
+class S622368ObjVT {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08();
+    virtual void V0C(int a, short b);
+    virtual void V10(int a, short b);
+    virtual void V14(); virtual void V18();
+    virtual int V1C(void* owner, int a, int b, int c);
+};
+class S622368Item {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08();
+    virtual void V0C(int a, short b);
+    virtual void V10(int a, short b);
+    virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
+    virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4C();
+    virtual void V50();
+    virtual void V54(int a, short b);
+    virtual void V58(int a, short b);
+    int pad_04;
+    S622368Obj* type_8;           // +0x08
+};
+struct S622368Unit {
+    char pad_00[0x38];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+};
+class S622368List {
+public:
+    char pad_00[4];
+    S622368Item** items;          // +0x04
+    int count;                    // +0x08
+    int M_49A260(void* obj);
+    int M_49A310(void* obj, int a);
+    void M_49A6A0();
+    S622368Unit* Find_49A920(int type, float a, float b, int c, int d, int e);
+};
+// Building-queue entry at +0x1A8 (4ADEF0).
+struct S622368Slot {
+    char pad_00[0x20];
+    int f20;                      // +0x20
+    char pad_24[0x48 - 0x24];
+    unsigned char b48;            // +0x48
+};
+// The +0x8C world.
+class S622368WorldSub { public: int M_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int); };
+class S622368Owner { public: char pad_00[0x9c]; int player_id; };
+class S622368Act {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(int, int, int, int, int, int, int, int, int, int, int);
+};
+class S622368Obj2 {
+public:
+    char pad_00[0xc];
+    S622368Owner* owner_c;        // +0x0C
+    S622368Act* Act_52BDA0();
+};
+class S622368World {
+public:
+    char pad_00[0x48];
+    short player_count;           // +0x48
+    char pad_4a[0x68 - 0x4a];
+    S622368WorldSub* sub_68;      // +0x68
+    S622368Obj2* Get_5EA420(int id);
+};
+class S622368WorldVT {
+public:
+#define V4_622368(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4_622368(0) V4_622368(1) V4_622368(2) V4_622368(3) V4_622368(4) V4_622368(5)
+    V4_622368(6) V4_622368(7) V4_622368(8) V4_622368(9) V4_622368(10) V4_622368(11)
+    V4_622368(12) V4_622368(13) V4_622368(14) V4_622368(15) V4_622368(16)
+#undef V4_622368
+    virtual void v_110();
+    virtual void Added_114(void* obj);
+    virtual void Removed_118(int id);
+};
+class S622368Map { public: void M_5DD520(void* p); };
+class S622368View { public: void M_48B5B0(); };
 
 // Master-object (unit type) record reached through the +0x74 table.
 struct S622368Obj {
@@ -20,9 +108,11 @@ struct S622368Obj {
     unsigned char type;           // +0x04
     char pad_05[0x12 - 0x05];
     short s12;                    // +0x12, base type id
-    char pad_14[2];
+    short s14;                    // +0x14
     short s16;                    // +0x16, class (0..99)
-    char pad_18[0x97 - 0x18];
+    char pad_18[0x5a - 0x18];
+    unsigned char b5a;            // +0x5A
+    char pad_5b[0x97 - 0x5b];
     char b97;                     // +0x97
     char pad_98[0x180 - 0x98];
     short s180;                   // +0x180
@@ -36,11 +126,37 @@ struct S622368Obj {
 
 class C_vt622368 {
 public:
-    char pad_00[0x74];
+    int vt_00;                    // +0x00, vptr (0x622368)
+    int field_4;                  // +0x04
+    int field_8;                  // +0x08
+    int field_c;                  // +0x0C
+    int field_10;                 // +0x10
+    char pad_14[0x20 - 0x14];
+    char b20;                     // +0x20
+    char pad_21[0x50 - 0x21];
+    float field_50[4];            // +0x50
+    float field_60[4];            // +0x60
+    int obj_count;                // +0x70
     S622368Obj** objs;            // +0x74, 750 type records
-    char pad_78[0x84 - 0x78];
+    S622368List* list_78;         // +0x78
+    S622368List* list_7c;         // +0x7C
+    S622368List* list_80;         // +0x80
     void* field_84;               // +0x84, subobject pointer
-    char pad_88[0x194 - 0x88];
+    char pad_88[0x8c - 0x88];
+    S622368World* world_8c;       // +0x8C
+    char pad_90[0x9c - 0x90];
+    int player_id;                // +0x9C
+    char pad_a0[0xa4 - 0xa0];
+    int attr_count;               // +0xA4
+    float* attrs;                 // +0xA8
+    char member_ac[0xd4 - 0xac];  // +0xAC
+    char* diplomacy;              // +0xD4
+    char pad_d8[0x164 - 0xd8];
+    S622368Map* map_164;          // +0x164
+    char pad_168[0x170 - 0x168];
+    short view_170;               // +0x170, start view x (0x4ACA10)
+    short view_172;               // +0x172, start view y
+    char pad_174[0x194 - 0x174];
     short field_194[7];           // +0x194, seven -1 sentinels
     int field_1a4;                // +0x1A4
     int field_1a8[40];            // +0x1A8
@@ -66,4 +182,38 @@ public:
     void M_4AD530();
     void Count_4AEA70(int id, int delta);
     void Count_4AEB80(int id, int delta);
+
+    int IsEnemy_4AAEA0(int p);
+    int IsSelf_4AAEE0(int p);
+    int IsAlly_4AAF30(int p);
+    int AllAllied_4AAF70();
+    int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
+                       int a7, int a8, int a9, int a10, int a11, int a12);
+    void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, int a6,
+                        int a7, int a8, int a9, int a10, int a11, int a12);
+    int M_4AB180(int id);
+    int M_4AB200(int v);
+    void SetAttr_4AC250(short i, float v);
+    void AddAttr_4AC310(short i, float v, int unused);
+    void M_4AC440();
+    void Notify_4ACFC0(short id, short cls, int a, short b);
+    void Notify_4AD150(short id, short cls, int a, short b);
+    int M_4AD4F0(int id, int a, int b, int c, int d);
+    void M_4AD8B0(short i);
+    void M_4ADEF0();
+    int Added_4AE810(void* obj, int a, int b);
+    void Removed_4AE880(void* obj, int a, int b, int c);
+    void Step_4AEE80();           // body in C_cluster_4ACA10.cpp (same object)
+    int ViewX_5A5B10();           // body in sim/free_sim.cpp
+    int ViewY_5A5B50();
+};
+
+// Own-vtable view for the slot calls (no real vptr in the layout).
+class C_vt622368_VT {
+public:
+    virtual void V00();
+    virtual void Del_04(int flags);
+    virtual void V08(); virtual void V0C(); virtual void V10(); virtual void V14();
+    virtual void V18(); virtual void V1C();
+    virtual int IsAlly_20(int p);
 };

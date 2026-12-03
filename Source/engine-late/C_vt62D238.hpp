@@ -20,8 +20,8 @@ public:
     virtual void slot_024();
     virtual void slot_028();
     virtual void slot_02c();
-    virtual void slot_030();
-    virtual void slot_034();
+    virtual char LoadEntry_030(int fd, short id, char flag); // +0x30 0x5E3DE0
+    virtual char LoadEntries_5E3E70(int fd); // +0x34
     virtual void slot_038();
     virtual void slot_03c();
     virtual void slot_040();
@@ -55,7 +55,7 @@ public:
     virtual void WriteStatus_0b0(void* f, int full);
     virtual void slot_0b4();
     virtual void slot_0b8();
-    virtual void slot_0bc();
+    virtual void slot_0bc(void* scen);
     virtual void slot_0c0();
     virtual void slot_0c4();
     virtual void slot_0c8();
@@ -75,12 +75,26 @@ public:
     virtual void slot_100();
     virtual void slot_104();
     virtual void slot_108(int on);            // +0x108 0x5E30D0 (0x4207F0)
+    virtual void slot_10c(void* world);       // +0x10C 0x5E4250
 
     static bool M_5E51F0();
     void SyncA_5E5C70(unsigned now);   // 0x5E5C70
     void SyncB_5E5CB0(unsigned now);   // 0x5E5CB0
+    void ClearEffects_5EAF10();        // 0x5EAF10
     void UpdateViews_5EAF70();         // 0x5EAF70
+    class T5E5CF0Effect* FindEffect_5EB0F0(int id);  // 0x5EB0F0
     char Update_5E5CF0();
+    void Load_5E3EE0(int fd);          // 0x5E3EE0 (slot +0x40)
+    void LoadColors_5E3FD0(int fd);    // 0x5E3FD0 (slot +0x3C)
+    void LoadSounds_5E4070(int fd, int a2); // 0x5E4070 (slot +0x44)
+    void LoadSprites_5E4110(int fd);   // 0x5E4110 (slot +0x48)
+    void SoundsInit_5E45E0();          // 0x5E45E0 (slot +0xC8)
+    void PlayersInit_5E4630();         // 0x5E4630
+    void AssignColors_5E52C0(struct TWorldScen* scen); // 0x5E52C0 (slot +0xBC)
+    char Init_5E5B30(struct TWorldScen* scen); // 0x5E5B30 (slot +0x6C)
+    int MapNotify_5EA740();            // 0x5EA740
+    int ClearId_5EA6E0(int id);        // 0x5EA6E0 (slot +0x118)
+    int PopList_5EA880(int which);     // 0x5EA880
 
     char pad_004[0x8];
     struct T5E5CF0Game* game_0c;              // +0x0C (+0x1610 comm handler)
@@ -92,17 +106,35 @@ public:
     float game_speed_24;                      // +0x24
     char resync_28;                           // +0x28
     char game_state_29;                       // +0x29
-    char pad_02a[0xa];
+    char pad_02a[0x2];
+    int sound_cycle_2c;                       // +0x2C (0x5E5C70)
+    int sprite_cycle_30;                      // +0x30 (0x5E5CB0)
     struct T5E5CF0Map* map_34;                // +0x34
-    char pad_038[0x10];
+    short sound_count_38;                     // +0x38
+    short pad_03a;
+    class TWorldSound** sounds_3c;            // +0x3C
+    short sprite_count_40;                    // +0x40
+    short pad_042;
+    class TWorldSprite** sprites_44;          // +0x44
     short player_count_48;                    // +0x48
     short pad_04a;
     class T5E5CF0Player** players_4c;         // +0x4C
-    char pad_050[0x18];
+    short entry_count_50;                     // +0x50
+    short pad_052;
+    class TWorldEntry** entries_54;           // +0x54 (filled by slot +0x30)
+    int field_58;                             // +0x58
+    short tbl_rows_5c;                        // +0x5C
+    short tbl_cols_5e;                        // +0x5E
+    int** tbl_60;                             // +0x60 [rows][cols] dwords
+    int** tbl_64;                             // +0x64 [rows][cols] 16-byte records
     class T5E5CF0Sim* sim_68;                 // +0x68
     class T5E5CF0Obj6C* obj_6c;               // +0x6C
     class T5E5CF0Obj70* obj_70;               // +0x70
-    char pad_074[0x1c];
+    char pad_074[0x4];
+    short color_count_78;                     // +0x78
+    short pad_07a;
+    class TWorldColor** colors_7c;            // +0x7C
+    char pad_080[0x10];
     unsigned random_seed_90;                  // +0x90
     short curr_player_94;                     // +0x94
     short pad_096;
@@ -111,9 +143,16 @@ public:
     float tile_scale_a0;                      // +0xA0
     int field_a4;                             // +0xA4
     float delta_sec_a8;                       // +0xA8
-    char pad_0ac[0x24];
+    int* ids_ac;                              // +0xAC
+    int field_b0;                             // +0xB0
+    int id_count_b4;                          // +0xB4
+    int* neg_ids_b8;                          // +0xB8
+    int field_bc;                             // +0xBC
+    int neg_id_count_c0;                      // +0xC0
+    char pad_0c4[0xc];
     int turn_player_d0;                       // +0xD0
-    unsigned player_time_d4[16];              // +0xD4
+    unsigned player_time_d4[9];               // +0xD4
+    class TWorldList* lists_f8[7];            // +0xF8..+0x110 (0x5EA880: ids 10,20,30,40,50,60,25)
     unsigned base_ms_114;                     // +0x114
     int scaled_ms_118;                        // +0x118
     char pad_11c[0x6c];
@@ -121,10 +160,11 @@ public:
     char pad_18c[0x4c];
     class T5E5CF0Effect* effects_1d8;         // +0x1D8 list sentinel
     int effect_count_1dc;                     // +0x1DC
-    char pad_1e0[0x8];
+    int field_1e0;                            // +0x1E0
+    char pad_1e4[0x4];
     unsigned wait_start_1e8;                  // +0x1E8
     unsigned wait_ms_1ec;                     // +0x1EC
     unsigned stop_time_1f0;                   // +0x1F0
     char pad_1f4[0x298 - 0x1f4];
-    struct TWorld298 { char pad_00[4]; char flag_4; }* obj_298; // +0x298 (0x4E6480 reads +4)
+    struct TWorld298 { char pad_00[4]; char flag_4; void M_5BFF90(); }* obj_298; // +0x298 (0x4E6480 reads +4; 0x5CE600 calls 0x5BFF90)
 };

@@ -63,6 +63,23 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, T525Pal** pals, T525Pal*
     return this;
 }
 
+// 0x525610 — resolve the delta list's sprite indices against the loaded
+// sprite table (-1 = this record), then reset the lazy shape.
+MATCH_FUNC(0x525610)
+void C_cluster_525610::Link_525610(C_cluster_525610** sprites)
+{
+    if (count_36 > 0 && data_38 != 0) {
+        for (short i = 0; i < count_36; i++) {
+            T525Delta* d = &((T525Delta*)data_38)[i];
+            if (d->id_00 == -1)
+                d->sprite_04 = this;
+            else
+                d->sprite_04 = sprites[d->id_00];
+        }
+    }
+    Set_525870((int)sprites);
+}
+
 MATCH_FUNC(0x525870)
 void C_cluster_525610::Set_525870(int unused)
 {
@@ -192,5 +209,57 @@ int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int
         else
             Draw_525B00(frame, a2, x1, y1, pal, area, a9);
         return 1;
+    }
+}
+
+// 0x526710 — new the sprite player for this record: the animated one
+// (0x2C bytes, 0x41B020) when +0x70 bit0 is set, else the static one (0x18
+// bytes, 0x41AC60, shadow on). The players take (record, a2, a1). The
+// stand-in ctors give the original's EH states; bodies are VC6-only.
+#ifndef MATCHED_NATIVE
+class T526710Anim { public: T526710Anim(C_cluster_525610* g, int a2, int a3); char pad_00[0x2c]; };
+class T526710Static { public: T526710Static(C_cluster_525610* g, int a2, int a3, unsigned char shadow); char pad_00[0x18]; };
+MATCH_FUNC(0x526710)
+void* C_cluster_525610::MakeSprite_526710(int a1, int a2)
+{
+    if (field_70 & 1)
+        return new T526710Anim(this, a2, a1);
+    return new T526710Static(this, a2, a1, 1);
+}
+#endif
+
+// 0x5267D0 — 1 when any delta child (or, without a delta list, this record)
+// has +0x29 <= 5.
+MATCH_FUNC(0x5267D0)
+int C_cluster_525610::Small_5267D0()
+{
+    if (count_36 > 0 && data_38 != 0) {
+        for (int i = 0; i < count_36; i++) {
+            if (((T525Delta*)data_38)[i].sprite_04->field_29 <= 5)
+                return 1;
+        }
+    } else if (field_29 <= 5) {
+        return 1;
+    }
+    return 0;
+}
+
+// 0x526810 — age the lazily loaded shape: +0x24 accumulates time since
+// first use (+0x20 = last tick); after 180 s unused the shape is freed.
+MATCH_FUNC(0x526810)
+void C_cluster_525610::Age_526810(int now)
+{
+    if (field_14 && entry_1c) {
+        if (field_24 == 0.0) {
+            field_24 = 1;
+            field_20 = now;
+            return;
+        }
+        field_24 = field_24 - field_20 + now;
+        field_20 = now;
+        if (field_24 >= 180000) {
+            delete entry_1c;
+            entry_1c = 0;
+        }
     }
 }

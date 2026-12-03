@@ -7,5 +7,5 @@
 class C_cluster_49C1D0 {
 public:
     void method_000();  // sub_49C1D0 [lifted]
-    void method_001();  // sub_49C210 [lifted]
+    void method_001();  // sub_49C210 [matched] — Source/ui/C_cluster_49B030.cpp
 };

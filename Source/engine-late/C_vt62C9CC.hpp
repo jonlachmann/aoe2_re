@@ -42,3 +42,16 @@ public:
     void M_5E4380(int arg);
     void M_5E3BE0(int a, int b, int c, int d);
 };
+
+// The real 0x62C9CC class is the derived (tribe) game world: its vtable
+// overrides slots of the base world C_vt62D238 (0x62D238) with bodies in the
+// 0x5C8xxx..0x5CFxxx sim region (the 0x5E3xxx..0x5EAxxx slots it shares are
+// base-world methods). C_vt62C9CC above is an older standalone view of
+// base-world slots; the overrides live here, derived from the real base.
+#include "C_vt62D238.hpp"
+
+class C_TribeWorld : public C_vt62D238 {
+public:
+    char LoadEntry_5C8D40(int fd, short id, char flag); // slot +0x30
+    char Update_5CE600();                                // slot +0xD0
+};

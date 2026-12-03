@@ -3,6 +3,7 @@
 #ifndef MATCHED_NATIVE
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 // The original calls the CRT function (0x5FD0A0), not the <ctype.h> macro.
 extern "C" int isdigit(int);
 extern "C" int isalpha(int);
@@ -52,6 +53,22 @@ int C_cluster_40F0C0::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
 #endif
 }
 
+// 0x4106B0 — fill one 24-byte operator descriptor.
+MATCH_FUNC(0x4106B0)
+void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
+                                      unsigned char a, unsigned char b, unsigned char c, unsigned char d)
+{
+    kind_00 = kind;
+    valid_04 = 0;
+    value_08 = 0;
+    argc_0c = argc;
+    fn_10 = fn;
+    t_14 = a;
+    t_15 = b;
+    t_16 = c;
+    t_17 = d;
+}
+
 // 0x410710 — operator call. kind 1 dispatches through argc_0c (0..4 leading
 // arguments), kind 2 memoizes a nullary call, otherwise the last value is
 // returned. The stored fn_10 is called with the selected number of arguments.
@@ -83,6 +100,62 @@ int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
     default:
         return value_08;
     }
+}
+
+// Name lookup: the current context's table first, then the global one.
+MATCH_FUNC(0x40F130)
+C_cluster_40F0C0_Sym* C_cluster_40F0C0::Lookup_40F130(const char* name, int kind)
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_40F0C0_Sym* s = symtabs[field_1D8]->Find_52C8C0(name, kind);
+    if (!s)
+        s = syms.Find_52C8C0(name, kind);
+    return s;
+#else
+    return 0;
+#endif
+}
+
+// Expect a ')' token.
+MATCH_FUNC(0x40F170)
+int C_cluster_40F0C0::Close_40F170()
+{
+#ifndef MATCHED_NATIVE
+    int r = Next_40F1F0();
+    if (r != 2) {
+        if (r == 1)
+            Error_410570(0x1a, 0);
+        return 0;
+    }
+    if (state != 3) {
+        Error_410570(8, 0);
+        return 0;
+    }
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+// Expect a word token.
+MATCH_FUNC(0x40F1B0)
+int C_cluster_40F0C0::Word_40F1B0()
+{
+#ifndef MATCHED_NATIVE
+    int r = Next_40F1F0();
+    if (r != 2) {
+        if (r == 1)
+            Error_410570(0x1a, 0);
+        return 0;
+    }
+    if (state != 1) {
+        Error_410570(0x10, 0);
+        return 0;
+    }
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 // Tokenizer: skips blanks, reads a new line on NUL or ';' (comment), returns
@@ -196,9 +269,24 @@ int C_cluster_40F0C0::Next_40F1F0()
 }
 
 MATCH_FUNC(0x40F4B0)
-bool C_cluster_40F0C0::Check_40F4B0()
+int C_cluster_40F0C0::Check_40F4B0()
 {
     return field_EA4 == 0x32;
+}
+
+// Nesting depth for a new rule/expression level (max 16).
+MATCH_FUNC(0x40F4D0)
+int C_cluster_40F0C0::Push_40F4D0()
+{
+#ifndef MATCHED_NATIVE
+    if (++depth >= 16) {
+        Error_410570(0x14, 0);
+        return 0;
+    }
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 MATCH_FUNC(0x40F4F0)
@@ -471,6 +559,172 @@ int C_cluster_40F0C0::Form_40F8D0()
     }
     Error_410570(4, token);
     return 0;
+#else
+    return 0;
+#endif
+}
+
+// Preprocessor directives: #load-if-defined / #load-if-not-defined NAME push
+// the load flag (field_1E0) and AND it with the test; #else flips it when the
+// enclosing level loads; #end-if pops it.
+MATCH_FUNC(0x40FCD0)
+int C_cluster_40F0C0::Directive_40FCD0()
+{
+#ifndef MATCHED_NATIVE
+    char* t = token;
+    int kind;
+    if (strcmp(t, "#load-if-defined") == 0)
+        kind = 1;
+    else if (strcmp(t, "#load-if-not-defined") == 0)
+        kind = 2;
+    else if (strcmp(t, "#else") == 0)
+        kind = 3;
+    else if (strcmp(t, "#end-if") == 0)
+        kind = 4;
+    else {
+        Error_410570(5, t);
+        return 0;
+    }
+    switch (kind) {
+    case 1:
+    case 2: {
+        if (Check_40F4B0()) {
+            Error_410570(0x13, 0);
+            return 0;
+        }
+        if (!Word_40F1B0())
+            return 0;
+        PushCond_410500();
+        int def = 0;
+        if (Lookup_40F130(t, 5))
+            def = 1;
+        if (kind == 1)
+            field_1E0 = field_1E0 && def;
+        else
+            field_1E0 = field_1E0 && !def;
+        break;
+    }
+    case 3:
+        if (Empty_40F4A0()) {
+            Error_410570(0x17, 0);
+            return 0;
+        }
+        field_1E0 = Top_40F4C0() && !field_1E0;
+        break;
+    case 4:
+        if (Empty_40F4A0()) {
+            Error_410570(0x18, 0);
+            return 0;
+        }
+        PopCond_410410();
+        break;
+    }
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+// load-random: a list of `pct "file"` pairs, optionally ending with a default
+// "file"; loads the entry whose cumulative percentage bracket holds a d100 roll.
+MATCH_FUNC(0x40FF00)
+int C_cluster_40F0C0::LoadRandom_40FF00()
+{
+#ifndef MATCHED_NATIVE
+    char deflt[260];
+    char name[260];
+    char single[260];
+    char file[260];
+    char out[264]; // 264: the frame has one extra dword above it (0x530)
+    int st = 0;
+    int roll = rand() % 100 + 1;
+    int acc = 0;
+    int pct = 0;
+    int done = 0;
+    int r;
+    for (;;) {
+        r = Next_40F1F0();
+        if (r != 2) {
+            if (r == 1)
+                Error_410570(0x1a, 0);
+            return 0;
+        }
+        int tk;
+        if (state == 1 && (isdigit(token[0]) || token[0] == '+'))
+            tk = 1;
+        else if (state == 4)
+            tk = 2;
+        else if (state == 3)
+            tk = 3;
+        else {
+            Error_410570(0xc, 0);
+            return 0;
+        }
+        switch (st) {
+        case 0:
+            switch (tk) {
+            case 1:
+                pct = atoi(token);
+                st = 1;
+                break;
+            case 2: {
+                strcpy(single, token);
+                if (!Close_40F170())
+                    return 0;
+                Push_410430();
+                int res = Load_40EF50(single);
+                Pop_410390();
+                return res;
+            }
+            default:
+                Error_410570(0xc, 0);
+                return 0;
+            }
+            break;
+        case 1: {
+            if (tk != 2) {
+                Error_410570(0xc, 0);
+                return 0;
+            }
+            int prev = acc;
+            acc += pct;
+            strcpy(name, token);
+            st = 2;
+            fn_F70(out, name);
+            if (!done && roll > prev && roll <= acc) {
+                strcpy(file, token);
+                Push_410430();
+                int res = Load_40EF50(file);
+                Pop_410390();
+                if (!res)
+                    return 0;
+                done = 1;
+            }
+            break;
+        }
+        case 2:
+            switch (tk) {
+            case 1:
+                pct = atoi(token);
+                st = 1;
+                break;
+            case 2: {
+                strcpy(deflt, token);
+                if (!Close_40F170())
+                    return 0;
+                if (done)
+                    return 1;
+                Push_410430();
+                int res = Load_40EF50(deflt);
+                Pop_410390();
+                return res;
+            }
+            case 3:
+                return 1;
+            }
+            break;
+        }
+    }
 #else
     return 0;
 #endif

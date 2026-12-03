@@ -7,5 +7,5 @@
 class C_cluster_41A410 {
 public:
     void method_000();  // sub_41A410 [matched] — Source/app/C_vt61CE24.cpp
-    void method_001();  // sub_435A10 [lifted]
+    void method_001();  // sub_435A10 [matched] — Source/game/C_vt61E328.cpp
 };

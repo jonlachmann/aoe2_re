@@ -768,6 +768,29 @@ double S5A5AD0::Sum_5A5AD0(int a2)
     return result;
 }
 
+// 0x5A5B10/0x5A5B50 — player (ui/C_vt622368) start-view x/y: the position of
+// the first town centre (type 0x6D) in the +0x78 object list, else the stored
+// +0x170/+0x172 words.
+#include "ui/C_vt622368.hpp"
+
+MATCH_FUNC(0x5A5B10)
+int C_vt622368::ViewX_5A5B10()
+{
+    S622368Unit* u = list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+    if (u)
+        return (int)u->x_38;
+    return view_170;
+}
+
+MATCH_FUNC(0x5A5B50)
+int C_vt622368::ViewY_5A5B50()
+{
+    S622368Unit* u = list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+    if (u)
+        return (int)u->y_3c;
+    return view_172;
+}
+
 // 0x5A67D0 — branch between two cached values and stores a flag.
 class S5A67D0 {
 public:

@@ -185,6 +185,14 @@ void C_vt61CE24::M_408830(int a1)
     if (a1 != 0)
         ((T405F00*)this->field_130)->Hook_405F00(a1);
 }
+// 0x408850 — vtable +0x318: clear the +0x130 list, then add a1 when non-null.
+MATCH_FUNC(0x408850)
+void C_vt61CE24::M_408850(void* a1)
+{
+    field_130->Clear_4058C0();
+    if (a1)
+        ((T405F00*)field_130)->Hook_405F00((int)a1);
+}
 MATCH_FUNC(0x408880)
 void C_vt61CE24::M_408880(int a1)
 {
@@ -217,6 +225,20 @@ int C_vt61CE24::M_408A90()
     T408A90Entry* e = ((T408A90List*)field_130)->Get_406170();
     if (e)
         return e->V4C();
+    return 0;
+}
+
+// 0x408B90 — vtable +0x150: the current entry's +0x0C byte when the +0x130
+// list has one, else 0.
+struct T408B90Entry {
+    char pad_00[0xc];
+    unsigned char byte_0c;        // +0x0C
+};
+MATCH_FUNC(0x408B90)
+unsigned char C_vt61CE24::M_408B90()
+{
+    if (((T4060A0*)field_130)->Other_4060A0() == 1)
+        return ((T408B90Entry*)((T408A90List*)field_130)->Get_406170())->byte_0c;
     return 0;
 }
 
@@ -355,7 +377,7 @@ void C_vt61CE24::M_408030()
 MATCH_FUNC(0x407E80)
 int C_vt61CE24::M_407E80(int a1, int a2, int a3, int a4, int a5)
 {
-    this->Hook_48C330(a1, a2, a3, a4, a5);
+    C_vt61CE24::Init_48C330(a1, a2, a3, a4, a5);
     this->byte_4e = 0x28;
     this->byte_12c = 0;
     this->field_130 = (T4058C0Target*)this->Vat_32C();
@@ -594,6 +616,59 @@ float C_vt61CE24::Get_474800()
     return g_61c584;
 }
 
+// 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
+// a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
+// Remaining diff: the original copies the graphic pointer eax -> edx before
+// `movsx edi, [edx+0x60]` (2 bytes, shifts the tail). Tried: n via local g
+// (VC6 then CSEs the short into ax), via a re-read of field_10, an inline
+// getter (member / free taking this), a second local g2, both casts in the
+// condition, and reading field_60 twice inside the expression.
+struct T48C330Gfx {
+    char pad_00[0x60];
+    short field_60;               // +0x60 facing count
+    char pad_62[0x70 - 0x62];
+    unsigned char field_70;       // +0x70 flags
+};
+extern "C" int __cdecl rand_5FCA45();
+extern double g_621d30;
+extern float g_62117c;
+WIP_FUNC(0x48C330)
+int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
+{
+    Reset_492210();
+    Init_41A210(a1, a2, a3, a4, a5);
+    byte_4e = 0x1e;
+    T48C330Gfx* g = (T48C330Gfx*)field_10;
+    if (g && (g->field_70 & 2) && g->field_60 > 1) {
+        int n = ((T48C330Gfx*)field_10)->field_60;
+        field_B8 = (float)((rand_5FCA45() * n / 0x7fff) * (g_621d30 / n));
+        if (field_B8 < g_61C584)
+            field_B8 += g_62117c;
+        else if (field_B8 > g_62117c)
+            field_B8 -= g_62117c;
+    }
+    SyncFacing_48CE80();
+    return 1;
+}
+
+// 0x48CAE0 — vtable +0x40: set the graphic (null = the unit's default at
+// [+0x08]+0x18), remembering the previous one, then resync the facing.
+struct T48CAE0Unit {
+    char pad_00[0x18];
+    void* field_18;               // +0x18 default graphic
+};
+MATCH_FUNC(0x48CAE0)
+void C_vt61CE24::SetGraphic_48CAE0(void* p)
+{
+    if (!p)
+        p = ((T48CAE0Unit*)field_08)->field_18;
+    if (field_10 != p) {
+        field_14 = field_10;
+        SetGraphic_52A380(p);
+        SyncFacing_48CE80();
+    }
+}
+
 MATCH_FUNC(0x48CB90)
 unsigned char C_vt61CE24::M_48CB90()
 {
@@ -779,6 +854,22 @@ float C_vt61CE24::SetZ_48D400(float z)
     return field_40;
 }
 
+// 0x48D550 — after the update: mark this unit in the obstruction map
+// (g_66db74, matched as stdcall sub_49BCA0 in ui/free_ui.cpp) with 0x10 while
+// it is moving (+0x28C), else 0. Two call sites, as in the original.
+#ifndef MATCHED_NATIVE
+class T48D550Map { public: int Mark_49BCA0(C_vt61CE24* u, char v); };
+extern T48D550Map* g_66db74;
+MATCH_FUNC(0x48D550)
+void C_vt61CE24::Post_48D550()
+{
+    if (Moving_48F7F0() == 1)
+        g_66db74->Mark_49BCA0(this, 0x10);
+    else
+        g_66db74->Mark_49BCA0(this, 0);
+}
+#endif
+
 MATCH_FUNC(0x48E2D0)
 double C_vt61CE24::Get_48E2D0()
 {
@@ -787,6 +878,16 @@ double C_vt61CE24::Get_48E2D0()
         return *(float*)((char*)this->field_08 + 196) * *(float*)((char*)v1 + 100);
     else
         return *(float*)((char*)this->field_08 + 196);
+}
+
+// 0x48E300 — vtable +0x14C: byte_D4 unless the slot +0x150 state is 6 or 7.
+MATCH_FUNC(0x48E300)
+unsigned char C_vt61CE24::M_48E300()
+{
+    int s = M_408B90();
+    if (s == 6 || s == 7)
+        return 0;
+    return byte_D4;
 }
 
 MATCH_FUNC(0x48E330)
@@ -802,6 +903,19 @@ int C_vt61CE24::Get_48E340(int index)
         return 0;
     else
         return (int)this->records + 12 * index;
+}
+
+// 0x48E4C0 — vtable +0x1F4: free the 12-byte record array.
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x48E4C0)
+void C_vt61CE24::Clear_48E4C0()
+{
+    if (records) {
+        sub_5F90B0(records);
+        records = 0;
+    }
+    count = 0;
+    field_E0 = 0;
 }
 
 // 0x48F190 — vtable +0x25C: face along dir (base 0x52C470), keep it as the
@@ -823,12 +937,45 @@ float C_vt61CE24::M_48F470()
     return g_61C584;
 }
 
+// 0x48F490 / 0x48F540 — vtable +0x274/+0x27C: store into the +0x110 movement
+// record (allocated on the first non-zero value).
+class T48F490Path {
+public:
+    float f[6];
+    T48F490Path();                // 0x4A68A0
+};
+MATCH_FUNC(0x48F490)
+void C_vt61CE24::SetPathZ_48F490(float a)
+{
+    if (!field_110) {
+        if (a == g_61C584)
+            return;
+        field_110 = new T48F490Path;
+        if (!field_110)
+            return;
+    }
+    ((T48F490Path*)field_110)->f[2] = a;
+}
+
 MATCH_FUNC(0x48F520)
 float C_vt61CE24::M_48F520()
 {
     if (field_110 != 0)
         return *(float*)((char*)field_110 + 0x14);
     return g_61C584;
+}
+
+MATCH_FUNC(0x48F540)
+void C_vt61CE24::SetSpeed_48F540(float speed)
+{
+    if (!field_110) {
+        if (speed == g_61C584)
+            return;
+        field_110 = new T48F490Path;
+        if (!field_110)
+            return;
+    }
+    ((T48F490Path*)field_110)->f[5] = speed;
 }
 
 // 0x48F5D0 — vtable +0x280: move t along the forward vector from the last
@@ -875,6 +1022,17 @@ int C_vt61CE24::Moving_48F7F0()
     if (field_110 != 0 && ((Vector3*)field_110)->Magnitude() > g_61c584)
         return 1;
     return 0;
+}
+
+// 0x48F830 — vtable +0x290: stop (zero both movement values, clear byte_D4
+// and the +0x60 dword via 0x52C120).
+MATCH_FUNC(0x48F830)
+void C_vt61CE24::Stop_48F830()
+{
+    SetPathZ_48F490(0);
+    SetSpeed_48F540(0);
+    SetByte_48E330(0);
+    Set_52C120();
 }
 
 // 0x48F860 — vtable +0x294: projected distance a1 + a2*a3 (kept in a2), clamped to
@@ -1061,7 +1219,7 @@ int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
     float lo = ((T491CF0Unit*)field_08)->MinSpeed(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
     float hi = ((T491CF0Unit*)field_08)->MaxSpeed(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
     if (field_110 == 0) {
-        Vat_27C(lo);
+        SetSpeed_48F540(lo);
         return 1;
     }
     float h = Get_4919A0(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
@@ -1072,8 +1230,8 @@ int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
     float ang = vec_F0.Angle(dir);
     float speed = Speed_491CA0();
     if (mode == 1) {
-        Vat_27C(hi);
-        Vat_274(0);
+        SetSpeed_48F540(hi);
+        SetPathZ_48F490(0);
         return 1;
     }
     if (((TPath492040*)field_110)->pos.z > g_61C584 && fabs(ang) > 0.0000001f) {
@@ -1092,12 +1250,12 @@ int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
         Vector3 r;
         r = *target - u;
         if (r.Magnitude() < speed) {
-            Vat_27C(hi);
+            SetSpeed_48F540(hi);
             return 1;
         }
     }
     if (((TPath492040*)field_110)->pos.z < h)
-        Vat_27C(lo);
+        SetSpeed_48F540(lo);
     return 1;
 }
 
@@ -1123,7 +1281,7 @@ int C_vt61CE24::UseCC_4921B0()
 {
     int* p = ((S492100Sub*)field_08)->field_cc;
     if (p != 0) {
-        Vat_40(p);
+        SetGraphic_48CAE0(p);
         return 1;
     }
     return 0;
@@ -1134,7 +1292,7 @@ int C_vt61CE24::UseC8_4921D0()
 {
     int* p = ((S492100Sub*)field_08)->field_c8;
     if (p != 0) {
-        Vat_40(p);
+        SetGraphic_48CAE0(p);
         return 1;
     }
     return 0;
@@ -1145,7 +1303,7 @@ int C_vt61CE24::M_4921F0()
 {
     char* q = ((T4921F0*)field_08)->field_18;
     if (q != 0) {
-        Vat_40(q);
+        SetGraphic_48CAE0(q);
         return 1;
     }
     return 0;

@@ -34,7 +34,8 @@ class Matrix3 {
 public:
     float m[12];
     void Rotation_4875B0(float angle, Vector3* axis);  // 0x4875B0
-    Vector3 operator*(const Vector3& v) const;        // 0x487670
+    Vector3 Mul_487670(const Vector3& v) const;       // 0x487670
+    Vector3 operator*(const Vector3& v) const;        // 0x487670 (same body; callers use the operator)
 };
 
 // The pair of vec getters return the position/direction vectors by value.
@@ -336,7 +337,7 @@ public:
     virtual void slot_013();                                     // +0x034 0x529DB0
     virtual float SetLocation_48CF00(float x, float y, float z); // +0x038 0x48CF00
     virtual float SetZ_48D400(float z);                          // +0x03C 0x48D400
-    virtual void Vat_40(void* p);                                // +0x040 0x48CAE0
+    virtual void SetGraphic_48CAE0(void* p);                     // +0x040 0x48CAE0
     virtual void slot_017();                                     // +0x044 0x52A410
     virtual void M_52A440(int v);                                // +0x048 0x52A440
     virtual void slot_019();                                     // +0x04C 0x408960
@@ -403,8 +404,8 @@ public:
     virtual void slot_080();                                     // +0x140 0x407BB0
     virtual void slot_081();                                     // +0x144 0x407BB0
     virtual void SetByte_48E330(unsigned char v);                // +0x148 0x48E330
-    virtual void slot_083();                                     // +0x14C 0x48E300
-    virtual void slot_084();                                     // +0x150 0x408B90
+    virtual unsigned char M_48E300();                            // +0x14C 0x48E300
+    virtual unsigned char M_408B90();                            // +0x150 0x408B90
     virtual bool M_407BC0(int unused);                           // +0x154 0x407BC0
     virtual bool M_407BD0(int unused);                           // +0x158 0x407BD0
     virtual bool M_407BE0();                                     // +0x15C 0x407BE0
@@ -445,7 +446,7 @@ public:
     virtual int Get_48E340(int index);                           // +0x1E8 0x48E340
     virtual void slot_123();                                     // +0x1EC 0x48E370
     virtual void Set_407C90();                                   // +0x1F0 0x407C90
-    virtual void slot_125();                                     // +0x1F4 0x48E4C0
+    virtual void Clear_48E4C0();                                 // +0x1F4 0x48E4C0
     virtual int Get_407CA0();                                    // +0x1F8 0x407CA0
     virtual void slot_127();                                     // +0x1FC 0x48E5C0
     virtual void slot_128();                                     // +0x200 0x48E710
@@ -477,14 +478,14 @@ public:
     virtual void slot_154();                                     // +0x268 0x48F350
     virtual void slot_155();                                     // +0x26C 0x48F3C0
     virtual float M_48F470();                                    // +0x270 0x48F470
-    virtual void Vat_274(int a);                                 // +0x274 0x48F490
+    virtual void SetPathZ_48F490(float a);                       // +0x274 0x48F490
     virtual float M_48F520();                                    // +0x278 0x48F520
-    virtual void Vat_27C(float speed);                           // +0x27C 0x48F540
+    virtual void SetSpeed_48F540(float speed);                   // +0x27C 0x48F540
     virtual void Advance_48F5D0(float t);                        // +0x280 0x48F5D0
     virtual void slot_161();                                     // +0x284 0x48F660
     virtual void Rotate_48F6A0(float angle);                     // +0x288 0x48F6A0
     virtual int Moving_48F7F0();                                 // +0x28C 0x48F7F0
-    virtual void slot_164();                                     // +0x290 0x48F830
+    virtual void Stop_48F830();                                  // +0x290 0x48F830
     virtual float Range_48F860(float a1, float a2, float a3, int a4); // +0x294 0x48F860
     virtual int Get_407CF0();                                    // +0x298 0x407CF0
     virtual void M_48F950(int v);                                // +0x29C 0x48F950
@@ -512,7 +513,7 @@ public:
     virtual void SyncFacing_48CE80();                            // +0x2F4 0x48CE80
     virtual void slot_190();                                     // +0x2F8 0x48DFC0
     virtual void slot_191();                                     // +0x2FC 0x48DE30
-    virtual void slot_192();                                     // +0x300 0x48C330
+    virtual int Init_48C330(int a1, int a2, int a3, int a4, int a5); // +0x300 0x48C330
     virtual void slot_193();                                     // +0x304 0x48EAE0
     virtual void Vat_308(void* a1, int a2, int a3, int a4, int a5, int a6); // +0x308 0x408370
     virtual void Attach_408770(short id);                        // +0x30C 0x408770
@@ -529,7 +530,7 @@ public:
     void* field_08;               // +0x08, generic subobject pointer
     int field_0C;                 // +0x0C
     void* field_10;               // +0x10, generic subobject pointer
-    char pad_14[0x18 - 0x14];
+    void* field_14;               // +0x14, previous graphic (0x48CAE0)
     void* field_18;               // +0x18, generic subobject pointer
     T48CF00Tile* field_1C;        // +0x1C, current map tile
     T52AF30Sub* field_20;         // +0x20, subobject dispatched by 0x52AF30
@@ -563,7 +564,7 @@ public:
     char pad_D5[0xD8 - 0xD5];
     int* records;                 // +0xD8, 12-byte stride
     int count;                    // +0xDC
-    char pad_E0[0xE4 - 0xE0];
+    int field_E0;                 // +0xE0 (cleared by 0x48E4C0)
     S407CB0Vec3 vec_E4;           // +0xE4
     S407CB0Vec3 vec_F0;           // +0xF0
     Vector3 vec_FC;               // +0xFC
@@ -581,7 +582,10 @@ public:
     void Hook_529AF0();           // unresolved callee at 0x529AF0
     void Hook_52A990();           // unresolved callee at 0x52A990
     void Hook_48C240(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C240
-    void Hook_48C330(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C330
+    int Init_41A210(int a1, int a2, int a3, int a4, int a5);  // base init 0x41A210 (C_vt61DA40)
+    void Reset_492210();          // 0x492210
+    void SetGraphic_52A380(void* g);  // base 0x52A380 (C_vt627094 slot +0x40)
+    void Set_52C120();            // 0x52C120 (C_vt627094)
 
     void Dtor_407DC0();           // destructor body (0x407DC0), called by D_407D30
     unsigned char Base_48D490();  // base update (0x48D490)

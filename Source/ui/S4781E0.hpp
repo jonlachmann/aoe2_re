@@ -21,11 +21,11 @@ public:
     char f28;               // +0x28
     char pad29;
     short f2a;              // +0x2a
-    int f2c;                // +0x2c
+    float f2c;              // +0x2c
     char f30;               // +0x30
     char pad31[3];
-    int f34;                // +0x34
-    int f38;                // +0x38
+    float f34;              // +0x34
+    float f38;              // +0x38
     int f3c;                // +0x3c
     void* f40;              // +0x40
     void* f44;              // +0x44
@@ -52,7 +52,7 @@ public:
     char f70;               // +0x70
     char pad71;
     short f72[3];           // +0x72
-    int f78[3];             // +0x78
+    float f78[3];           // +0x78
     short f84;              // +0x84
     short pad86;
     int f88;                // +0x88
@@ -82,10 +82,17 @@ public:
     char fb4;               // +0xb4
     char fb5;               // +0xb5
     short padb6;
-    int fb8;                // +0xb8
-    int fbc;                // +0xbc
+    float fb8;              // +0xb8
+    float fbc;              // +0xbc
     int fc0;                // +0xc0
 
     int Copy_477EA0(S4781E0* src);
     int Load_4781E0(int fd, void** tbl2, void** tbl3);
+    S4781E0* Ctor_477DA0(S4781E0* src, int copy);  // copy ctor (vtable 0x621200)
+    S4781E0* Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load);  // load ctor (vtable 0x621200)
+    void Dtor_4791D0();
+    void* Make_479210(void* world, int a2, int a3, int a4);
+    void* Clone_4792E0();
+    void Add_479830(float v, unsigned char attr);
+    void Mul_479910(float v, unsigned char attr);
 };

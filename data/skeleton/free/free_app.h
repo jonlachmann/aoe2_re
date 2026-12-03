@@ -172,10 +172,10 @@ void sub_40ECE0();  // size 84, calls 2, lifted, module app
 void sub_40ED40();  // size 79, calls 2, lifted, module app
 void sub_40EEA0();  // size 168, calls 3, lifted, module app
 void sub_40EF50();  // size 365, calls 6, lifted, module app
-void sub_40F130();  // size 52, calls 1, lifted, module app
+void sub_40F130();  // size 52, calls 1, matched, module app
 void sub_40F4A0();  // size 14, calls 0, matched, module app
 void sub_40F4C0();  // size 14, calls 0, matched, module app
-void sub_40FF00();  // size 64, calls 9, lifted, module app
+void sub_40FF00();  // size 64, calls 9, matched, module app
 void sub_40FF40();  // size 643, calls 8, lifted, module app
 void sub_410390();  // size 123, calls 0, lifted, module app
 void sub_410410();  // size 27, calls 0, matched, module app
@@ -184,7 +184,7 @@ void sub_410500();  // size 33, calls 0, matched, module app
 void sub_410530();  // size 55, calls 0, matched, module app
 void sub_410680();  // size 31, calls 0, matched, module app
 void sub_4106A0();  // size 8, calls 0, matched, module app
-void sub_4106B0();  // size 59, calls 0, lifted, module app
+void sub_4106B0();  // size 59, calls 0, matched, module app
 void sub_4106F0();  // size 16, calls 0, matched, module app
 void sub_410700();  // size 13, calls 0, matched, module app
 void sub_410710();  // size 179, calls 0, matched, module app
@@ -236,7 +236,7 @@ void sub_414300();  // size 1, calls 0, matched, module app
 void sub_414310();  // size 690, calls 2, lifted, module app
 void sub_4145D0();  // size 333, calls 0, lifted, module app
 void sub_414720();  // size 942, calls 2, lifted, module app
-void sub_414AD0();  // size 242, calls 3, lifted, module app
+void sub_414AD0();  // size 242, calls 3, matched, module app
 void sub_414C55();  // size 70, calls 1, lifted, module app
 void sub_415001();  // size 350, calls 2, lifted, module app
 void sub_4156B0();  // size 79, calls 0, lifted, module app
@@ -254,7 +254,7 @@ void sub_4175B0();  // size 34, calls 0, matched, module app
 void sub_4178DA();  // size 7, calls 0, lifted, module app
 void sub_4178E1();  // size 221, calls 0, lifted, module app
 void sub_4181C7();  // size 23, calls 1, lifted, module app
-void sub_419190();  // size 103, calls 0, lifted, module app
+void sub_419190();  // size 103, calls 0, matched, module app
 void sub_419200();  // size 271, calls 2, lifted, module app
 void sub_419810();  // size 14, calls 0, matched, module app
 void sub_419820();  // size 38, calls 0, lifted, module app

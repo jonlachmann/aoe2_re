@@ -17,7 +17,8 @@ struct T525Ent {
 class C_cluster_525610;
 // One 16-byte record of the +0x38 delta list (child sprite + offset).
 struct T525Delta {
-    int field_00;                 // +0x00
+    short id_00;                  // +0x00 sprite index (-1: self)
+    short field_02;               // +0x02
     C_cluster_525610* sprite_04;  // +0x04
     short x_08;                   // +0x08
     short y_0a;                   // +0x0A
@@ -62,8 +63,12 @@ public:
     unsigned char field_75;       // +0x75 (data version >= 10.72)
 
     C_cluster_525610* Init_525080(int fd, T525Pal** pals, T525Pal** table);
+    void Link_525610(C_cluster_525610** sprites);
     void Set_525870(int unused);
     bool Frame_525A40(int a1, int a2, int* frame);
     void Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char a7);
     int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9);
+    void* MakeSprite_526710(int a1, int a2);
+    int Small_5267D0();
+    void Age_526810(int now);
 };

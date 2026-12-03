@@ -1,10 +1,44 @@
 #include "C_cluster_4ACA10.hpp"
+#include "game/C_global_66451C.hpp"
+#include "game/C_cluster_423AC0.hpp"
+#include <string.h>
+
+extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocator
+extern "C" void sub_5F90B0(void* p);                     // free
 
 MATCH_FUNC(0x4ACA10)
 void C_cluster_4ACA10::Set_4ACA10(unsigned short a, unsigned short b)
 {
     *(unsigned short*)((char*)this + 0x170) = a;
     *(unsigned short*)((char*)this + 0x172) = b;
+}
+
+// 0x4ACA30 — set the position, clamped to [0, size-1] of the map; ignored
+// while the player settings say paused (+0x4 > 0, +0x528) unless forced or
+// +0x29 of the owner is set. The 0.0f literal folds onto 0x61C584.
+MATCH_FUNC(0x4ACA30)
+void C_cluster_4ACA10::SetPos_4ACA30(float x, float y, int force)
+{
+    C_cluster_423AC0* s = g_664520->field_1610;
+    if (s->field_4 > 0 && s->field_528 != 0 && force == 0 && field_8c->field_29 == 0)
+        return;
+    field_168 = x;
+    field_16c = y;
+    if (x < 0.0f)
+        field_168 = 0.0f;
+    else if (x > (float)(field_8c->map_34->w - 1))
+        field_168 = (float)(field_8c->map_34->w - 1);
+    if (y < 0.0f)
+        field_16c = 0.0f;
+    else if (y > (float)(field_8c->map_34->h - 1))
+        field_16c = (float)(field_8c->map_34->h - 1);
+}
+
+// 0x4ACB40 — +0x158 = owner table +0x7C entry i.
+MATCH_FUNC(0x4ACB40)
+void C_cluster_4ACA10::SetTab_4ACB40(unsigned char i)
+{
+    field_158 = field_8c->tab_7c[i];
 }
 
 // 0x4AEE80 — advance the eased move: past the end (or with no time left)
@@ -36,4 +70,62 @@ void C_cluster_4ACA10::Step_4AEE80()
         field_16c = f * field_178 + field_188;
         Set_4ACA10((unsigned short)x, (unsigned short)field_16c);
     }
+}
+
+#ifdef MATCHED_NATIVE
+#define INT3_4AF060() __builtin_trap()
+#else
+#define INT3_4AF060() __asm int 3
+#endif
+
+// 0x4AEF90 — append (a, b), doubling the calloc'd array when full; int3 on
+// count > capacity or capacity > 65000.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4AEF90)
+void S4AF060Vec::Add_4AEF90(int a, int b)
+{
+    if (count_04 >= cap_00) {
+        if (count_04 > cap_00)
+            INT3_4AF060();
+        if (cap_00 > 65000)
+            INT3_4AF060();
+        S4AF060Pair* p = (S4AF060Pair*)sub_5F8FF0(cap_00 * 2, 8);
+        memcpy(p, data_10, cap_00 * 8);
+        sub_5F90B0(data_10);
+        data_10 = p;
+        cap_00 *= 2;
+    }
+    data_10[count_04].a = a;
+    data_10[count_04].b = b;
+    count_04++;
+    total_08++;
+}
+#pragma function(memcpy)
+
+// 0x4AF020 — clear; when flagged, also shrink back to 8 entries.
+MATCH_FUNC(0x4AF020)
+void S4AF060Vec::Reset_4AF020()
+{
+    count_04 = 0;
+    total_08 = 0;
+    if (dirty_0c) {
+        sub_5F90B0(data_10);
+        cap_00 = 8;
+        data_10 = (S4AF060Pair*)sub_5F8FF0(8, 8);
+        dirty_0c = 0;
+    }
+}
+
+// 0x4AF060 — constructor body: n entries (int3 when n < 100).
+MATCH_FUNC(0x4AF060)
+S4AF060Vec* S4AF060Vec::Init_4AF060(int n)
+{
+    if (n < 100)
+        INT3_4AF060();
+    data_10 = (S4AF060Pair*)sub_5F8FF0(n, 8);
+    cap_00 = n;
+    count_04 = 0;
+    total_08 = 0;
+    dirty_0c = 0;
+    return this;
 }

@@ -114,6 +114,9 @@ public:
     C_vt61D5A8_List ids;          // +0xf4
 
     int Count_410E10(int player);
+    C_vt61D5A8_Obj* Get_410F20(int id);
+    int M_410CC0(int a);          // 0x410CC0
+    int M_410DA0(int a);          // 0x410DA0
     C_vt61D5A8_Obj* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
     C_vt61D5A8_Obj* Best_4111E0(int t16, int t10, int all);

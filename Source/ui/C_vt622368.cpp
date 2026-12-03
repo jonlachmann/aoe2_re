@@ -218,3 +218,298 @@ void C_vt622368::M_4AD530()
     for (i = 0; i < 0x7f; i++)
         field_250[i] = 0;
 }
+extern S622368View* g_66db7c;
+
+MATCH_FUNC(0x4AAEA0)
+int C_vt622368::IsEnemy_4AAEA0(int p)
+{
+    if (p != player_id && p > 0 && p < world_8c->player_count && diplomacy[p] == 3)
+        return 1;
+    return 0;
+}
+
+MATCH_FUNC(0x4AAEE0)
+int C_vt622368::IsSelf_4AAEE0(int p)
+{
+    if (p == player_id)
+        return 1;
+    if (p > 0 && p < world_8c->player_count && diplomacy[p] == 0)
+        return 1;
+    return 0;
+}
+
+MATCH_FUNC(0x4AAF30)
+int C_vt622368::IsAlly_4AAF30(int p)
+{
+    if (p != player_id && p > 0 && p < world_8c->player_count && diplomacy[p] == 1)
+        return 1;
+    return 0;
+}
+
+MATCH_FUNC(0x4AAF70)
+int C_vt622368::AllAllied_4AAF70()
+{
+    for (int i = 1; i < world_8c->player_count; i++) {
+        if (i != player_id && !((C_vt622368_VT*)this)->IsAlly_20(i))
+            return 0;
+    }
+    return 1;
+}
+
+MATCH_FUNC(0x4AAFD0)
+int C_vt622368::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
+                               int a7, int a8, int a9, int a10, int a11, int a12)
+{
+    return world_8c->sub_68->M_43DA20(a1, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+}
+
+MATCH_FUNC(0x4AB020)
+void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, int a6,
+                                int a7, int a8, int a9, int a10, int a11, int a12)
+{
+    S622368Obj2* o = world_8c->Get_5EA420(a2);
+    if (o && o->Act_52BDA0() && o->owner_c->player_id == player_id)
+        o->Act_52BDA0()->V10(a1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+}
+
+MATCH_FUNC(0x4AB180)
+int C_vt622368::M_4AB180(int id)
+{
+    if (!objs[id])
+        return 0;
+    int t = objs[id]->s14;
+    S622368Obj* o = objs[t];
+    if (o->type == 0x50) {
+        short u = o->s1f8;
+        if (u != -1) {
+            t = u;
+            if (!objs[t])
+                return 0;
+            t = objs[t]->s14;
+        }
+    }
+    S622368Obj* o3 = objs[t];
+    if (!o3)
+        return 0;
+    if (t == 0x26d && field_2d0[109] == 0)
+        return 1;
+    return o3->b5a;
+}
+
+MATCH_FUNC(0x4AB200)
+int C_vt622368::M_4AB200(int v)
+{
+    if (field_c != -1 && v > field_c)
+        return 1;
+    if (field_8 == -1)
+        return 1;
+    return field_10 < field_8;
+}
+
+MATCH_FUNC(0x4AC250)
+void C_vt622368::SetAttr_4AC250(short i, float v)
+{
+    if (i < 0 || i >= attr_count)
+        return;
+    attrs[i] = v;
+    if (!field_4)
+        return;
+    if (i == 0 || i == 1 || i == 2 || i == 3) {
+        if (v > 0.0f && field_60[i] > 0.0f)
+            field_50[i] = v * field_60[i];
+        if (field_50[i] > attrs[i]) {
+            if (attrs[i] < 0.0f)
+                field_50[i] = 0;
+            else
+                field_50[i] = attrs[i];
+        }
+    }
+}
+
+MATCH_FUNC(0x4AC310)
+void C_vt622368::AddAttr_4AC310(short i, float v, int unused)
+{
+    if (i < 0 || i >= attr_count)
+        return;
+    attrs[i] += v;
+    if (!field_4)
+        return;
+    if (i == 0 || i == 1 || i == 2 || i == 3) {
+        if (v > 0.0f && field_60[i] > 0.0f)
+            field_50[i] += v * field_60[i];
+        if (field_50[i] > attrs[i]) {
+            if (attrs[i] < 0.0f)
+                field_50[i] = 0;
+            else
+                field_50[i] = attrs[i];
+        }
+    }
+}
+
+MATCH_FUNC(0x4AC440)
+void C_vt622368::M_4AC440()
+{
+    if (g_66db7c)
+        g_66db7c->M_48B5B0();
+    Step_4AEE80();
+    field_10 = 0;
+    list_78->M_49A6A0();
+    M_4ADEF0();
+    if (((S4AC9Sub*)field_84)->M_5D0700() == 1)
+        ((C_vt622368_VT*)this)->Del_04(2);
+    b20 = 0;
+    if (map_164)
+        map_164->M_5DD520(member_ac);
+}
+
+MATCH_FUNC(0x4ACFC0)
+void C_vt622368::Notify_4ACFC0(short id, short cls, int a, short b)
+{
+    int i;
+    if (id >= 0 && id < obj_count) {
+        if (!objs[id])
+            return;
+        if (list_78) {
+            for (i = 0; i < list_78->count; i++) {
+                S622368Item* it = list_78->items[i];
+                if (it->type_8 == objs[id])
+                    it->V54(a, b);
+            }
+        }
+        if (list_7c) {
+            for (i = 0; i < list_7c->count; i++) {
+                S622368Item* it = list_7c->items[i];
+                if (it->type_8 == objs[id])
+                    it->V54(a, b);
+            }
+        }
+        ((S622368ObjVT*)objs[id])->V0C(a, b);
+        return;
+    }
+    if (cls < 0)
+        return;
+    for (int j = 0; j < obj_count; j++) {
+        if (objs[j] && objs[j]->s16 == cls) {
+            if (list_78) {
+                for (i = 0; i < list_78->count; i++) {
+                    S622368Item* it = list_78->items[i];
+                    if (it->type_8 == objs[j])
+                        it->V54(a, b);
+                }
+            }
+            if (list_7c) {
+                for (i = 0; i < list_7c->count; i++) {
+                    S622368Item* it = list_7c->items[i];
+                    if (it->type_8 == objs[j])
+                        it->V54(a, b);
+                }
+            }
+            ((S622368ObjVT*)objs[j])->V0C(a, b);
+        }
+    }
+}
+
+MATCH_FUNC(0x4AD150)
+void C_vt622368::Notify_4AD150(short id, short cls, int a, short b)
+{
+    int i;
+    if (id >= 0 && id < obj_count) {
+        if (!objs[id])
+            return;
+        if (list_78) {
+            for (i = 0; i < list_78->count; i++) {
+                S622368Item* it = list_78->items[i];
+                if (it->type_8 == objs[id])
+                    it->V58(a, b);
+            }
+        }
+        if (list_7c) {
+            for (i = 0; i < list_7c->count; i++) {
+                S622368Item* it = list_7c->items[i];
+                if (it->type_8 == objs[id])
+                    it->V58(a, b);
+            }
+        }
+        ((S622368ObjVT*)objs[id])->V10(a, b);
+        return;
+    }
+    if (cls < 0)
+        return;
+    for (int j = 0; j < obj_count; j++) {
+        if (objs[j] && objs[j]->s16 == cls) {
+            if (list_78) {
+                for (i = 0; i < list_78->count; i++) {
+                    S622368Item* it = list_78->items[i];
+                    if (it->type_8 == objs[j])
+                        it->V58(a, b);
+                }
+            }
+            if (list_7c) {
+                for (i = 0; i < list_7c->count; i++) {
+                    S622368Item* it = list_7c->items[i];
+                    if (it->type_8 == objs[j])
+                        it->V58(a, b);
+                }
+            }
+            ((S622368ObjVT*)objs[j])->V10(a, b);
+        }
+    }
+}
+
+MATCH_FUNC(0x4AD4F0)
+int C_vt622368::M_4AD4F0(int id, int a, int b, int c, int d)
+{
+    if (id >= 0 && objs[id])
+        return ((S622368ObjVT*)objs[id])->V1C(this, a, b, c);
+    return 0;
+}
+
+MATCH_FUNC(0x4ADEF0)
+void C_vt622368::M_4ADEF0()
+{
+    short i = 0, n = 0;
+    for (; i < 40; i++) {
+        if (n >= field_24c)
+            break;
+        S622368Slot* s = (S622368Slot*)ADDR(field_1a8[i]);
+        if (s) {
+            if (s->b48 < 7 && s->f20 == 0)
+                n++;
+            else
+                M_4AD8B0(i);
+        }
+    }
+}
+
+MATCH_FUNC(0x4AE810)
+int C_vt622368::Added_4AE810(void* obj, int a, int b)
+{
+    S622368Ent* e = (S622368Ent*)obj;
+    Count_4AEA70(e->rec_8->id_10, 1);
+    Count_4AEB80(e->rec_8->id_10, 1);
+    int r;
+    if (a)
+        r = list_7c->M_49A260(obj);
+    else if (b)
+        r = list_80->M_49A260(obj);
+    else
+        r = list_78->M_49A260(obj);
+    ((S622368WorldVT*)world_8c)->Added_114(obj);
+    return r;
+}
+
+MATCH_FUNC(0x4AE880)
+void C_vt622368::Removed_4AE880(void* obj, int a, int b, int c)
+{
+    S622368Ent* e = (S622368Ent*)obj;
+    Count_4AEA70(e->rec_8->id_10, -1);
+    Count_4AEB80(e->rec_8->id_10, -1);
+    if (a)
+        list_7c->M_49A310(obj, c);
+    else if (b)
+        list_80->M_49A310(obj, c);
+    else
+        list_78->M_49A310(obj, c);
+    ((S622368WorldVT*)world_8c)->Removed_118(e->id_4);
+}
+

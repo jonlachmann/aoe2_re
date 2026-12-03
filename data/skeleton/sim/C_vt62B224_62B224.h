@@ -12,8 +12,8 @@ public:
     virtual void slot_000();  // slot +0x000: sub_598F80 [matched] — Source/sim/C_vt62B224.cpp
     virtual void slot_001();  // slot +0x004: sub_479350 [lifted]
     virtual void slot_002();  // slot +0x008: sub_479760 [lifted]
-    virtual void slot_003();  // slot +0x00C: sub_479830 [lifted]
-    virtual void slot_004();  // slot +0x010: sub_479910 [lifted]
+    virtual void slot_003();  // slot +0x00C: sub_479830 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_004();  // slot +0x010: sub_479910 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_005();  // slot +0x014: sub_479A30 [lifted]
     virtual void slot_006();  // slot +0x018: sub_479B10 [lifted]
     virtual void slot_007();  // slot +0x01C: sub_599130 [lifted]

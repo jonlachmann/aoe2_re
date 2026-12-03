@@ -1,0 +1,106 @@
+#include "C_cluster_51FB60.hpp"
+#include "sim/C_cluster_520720.hpp"
+
+#ifndef MATCHED_NATIVE
+void __cdecl sub_4BE980(int fd, char* buf, int n);   // read n bytes from fd
+void* __cdecl sub_5F8FF0(int n, int size);            // calloc
+
+// new(0x20) wave object; its constructor is 0x520720 (C_cluster_520720::M_520720).
+class TWave51F {
+public:
+    char pad_00[0x20];
+    TWave51F(int a1, int a2, int a3);
+};
+TWave51F::TWave51F(int a1, int a2, int a3)
+{
+    ((C_cluster_520720*)this)->M_520720(a1, a2, a3);
+}
+#endif
+
+// 0x51FB60 — load from the data file (constructor body).
+MATCH_FUNC(0x51FB60)
+C_cluster_51FB60* C_cluster_51FB60::Init_51FB60(int fd, int a2)
+{
+#ifndef MATCHED_NATIVE
+    sub_4BE980(fd, (char*)&field_0c, 2);
+    sub_4BE980(fd, (char*)&id_00, 2);
+    sub_4BE980(fd, (char*)&count_02, 2);
+    sub_4BE980(fd, (char*)&cache_08, 4);
+    if (count_02 > 0) {
+        items_04 = (TSoundItem51F*)sub_5F8FF0(count_02, 0x28);
+        for (int i = 0; i < count_02; i++) {
+            sub_4BE980(fd, items_04[i].name_00, 0xd);
+            sub_4BE980(fd, (char*)&items_04[i].resource_10, 4);
+            sub_4BE980(fd, (char*)&items_04[i].prob_14, 2);
+            sub_4BE980(fd, (char*)&items_04[i].civ_16, 2);
+            sub_4BE980(fd, (char*)&items_04[i].player_18, 2);
+            items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (int)&items_04[i], items_04[i].resource_10);
+            items_04[i].state_20 = 2;
+        }
+    } else {
+        items_04 = 0;
+    }
+#endif
+    return this;
+}
+
+MATCH_FUNC(0x51FEB0)
+void C_cluster_51FB60::Release_51FEB0(unsigned long now)
+{
+    if (count_02 > 0 && cache_08 > 0) {
+        for (int i = 0; i < count_02; i++) {
+            TSoundItem51F* it = &items_04[i];
+            if (it->state_20 == 1 && now - it->time_24 > cache_08) {
+                it->wave_1c->Release_520A40();
+                items_04[i].state_20 = 2;
+            }
+        }
+    }
+}
+
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"
+extern unsigned char g_7407cc;
+// Second name for C_cluster_520720::Play_520A80: the original keeps the
+// mode-0 call site separate from the identical one VC6 would merge it with.
+class TWavePlay51F { public: int Play_520A80(char a1); };
+#endif
+
+// 0x51FF10 — pick an item by weighted random among those matching the civ /
+// player filters, set its pan and volume and play it (mode 2: don't restart).
+MATCH_FUNC(0x51FF10)
+void C_cluster_51FB60::Play_51FF10(int mode, int pan, int volume, short civ, short player)
+{
+#ifndef MATCHED_NATIVE
+    if (g_7407cc)
+        return;
+    short n = count_02;
+    if (n <= 0)
+        return;
+    int r = g_6645c4->field_41c->random_seed_90 * 100 / 0x7fff;
+    for (int i = n - 1; i >= 0; i--) {
+        TSoundItem51F* it = &items_04[i];
+        if ((it->civ_16 == -1 || it->civ_16 == civ) && (it->player_18 == -1 || it->player_18 == player)) {
+            r -= it->prob_14;
+            if (r <= 0) {
+                if (!items_04[i].wave_1c)
+                    return;
+                items_04[i].wave_1c->SetPan_520C10(pan);
+                items_04[i].wave_1c->SetVolume_520BE0(volume);
+                if (mode) {
+                    if (mode == 2)
+                        items_04[i].wave_1c->Play_520A80(0);
+                    else
+                        items_04[i].wave_1c->Play_520A80(1);
+                } else
+                    ((TWavePlay51F*)items_04[i].wave_1c)->Play_520A80(1);
+                items_04[i].state_20 = 1;
+                items_04[i].time_24 = timeGetTime();
+                return;
+            }
+        }
+    }
+#endif
+}

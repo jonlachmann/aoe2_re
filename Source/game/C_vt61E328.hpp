@@ -88,8 +88,8 @@ public:
     virtual void slot_071();
     virtual void slot_072();
     virtual void slot_073();
-    virtual void slot_074();
-    virtual void slot_075();
+    virtual float Get_128();  // +0x128
+    virtual float Get_12C();  // +0x12C
     virtual void slot_076();
     virtual void slot_077();
     virtual void slot_078();
@@ -106,11 +106,113 @@ public:
     virtual void slot_089();
     virtual void slot_090();
     virtual void slot_091();
-    virtual void slot_092();
+    virtual void V_170(int a, int b, int c, int d, int e, int f); // +0x170
     virtual void slot_093();
     virtual void slot_094();
     virtual void slot_095();
     virtual void Vat_180(int a, float f, int b);
+    virtual void slot_097();
+    virtual void slot_098();
+    virtual void slot_099();
+    virtual void slot_100();
+    virtual void slot_101();
+    virtual void slot_102();
+    virtual void slot_103();
+    virtual void slot_104();
+    virtual void slot_105();
+    virtual void slot_106();
+    virtual void slot_107();
+    virtual void slot_108();
+    virtual void slot_109();
+    virtual void slot_110();
+    virtual void slot_111();
+    virtual void slot_112();
+    virtual void slot_113();
+    virtual void slot_114();
+    virtual void slot_115();
+    virtual void slot_116();
+    virtual void slot_117();
+    virtual void slot_118();
+    virtual void slot_119();
+    virtual void slot_120();
+    virtual void slot_121();
+    virtual void slot_122();
+    virtual void slot_123();
+    virtual void slot_124();
+    virtual void slot_125();
+    virtual void slot_126();
+    virtual void slot_127();
+    virtual void slot_128();
+    virtual void slot_129();
+    virtual void slot_130();
+    virtual void slot_131();
+    virtual void slot_132();
+    virtual void slot_133();
+    virtual void slot_134();
+    virtual void slot_135();
+    virtual void slot_136();
+    virtual void slot_137();
+    virtual void slot_138();
+    virtual void slot_139();
+    virtual void slot_140();
+    virtual void slot_141();
+    virtual void slot_142();
+    virtual void slot_143();
+    virtual void slot_144();
+    virtual void slot_145();
+    virtual void slot_146();
+    virtual void slot_147();
+    virtual void slot_148();
+    virtual void slot_149();
+    virtual void slot_150();
+    virtual void slot_151();
+    virtual void slot_152();
+    virtual void slot_153();
+    virtual void slot_154();
+    virtual void slot_155();
+    virtual void slot_156();
+    virtual void slot_157();
+    virtual void slot_158();
+    virtual void slot_159();
+    virtual void slot_160();
+    virtual void slot_161();
+    virtual void slot_162();
+    virtual void slot_163();
+    virtual void slot_164();
+    virtual void slot_165();
+    virtual void slot_166();
+    virtual void slot_167();
+    virtual void slot_168();
+    virtual void slot_169();
+    virtual void slot_170();
+    virtual void slot_171();
+    virtual void slot_172();
+    virtual void slot_173();
+    virtual void slot_174();
+    virtual void slot_175();
+    virtual void slot_176();
+    virtual void slot_177();
+    virtual void slot_178();
+    virtual void slot_179();
+    virtual void slot_180();
+    virtual void slot_181();
+    virtual void slot_182();
+    virtual void slot_183();
+    virtual void slot_184();
+    virtual void slot_185();
+    virtual void slot_186();
+    virtual void slot_187();
+    virtual void slot_188();
+    virtual void slot_189();
+    virtual void slot_190();
+    virtual void slot_191();
+    virtual void slot_192();
+    virtual void slot_193();
+    virtual void slot_194();
+    virtual void slot_195();
+    virtual void slot_196();
+    virtual void slot_197();
+    virtual void V_318(void* task); // +0x318
 
     int field_04;                 // +0x04, object id
     void* field_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
@@ -120,20 +222,50 @@ public:
     char pad_20[0x38 - 0x20];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0x6c - 0x40];
+    int field_40;                 // +0x40
+    char pad_44[0x48 - 0x44];
+    unsigned char field_48;       // +0x48
+    char pad_49[0x4e - 0x49];
+    unsigned char field_4e;       // +0x4E
+    char pad_4f[0x6c - 0x4f];
     class T435AD0Obj6c* field_6c; // +0x6C
-    char pad_70[0x138 - 0x70];
-    char field_138[0x15c - 0x138]; // +0x138
+    char pad_70[0x130 - 0x70];
+    class T4060A0Queue* field_130; // +0x130
+    char pad_134[0x138 - 0x134];
+    struct S436D50Spr* field_138[9]; // +0x138 attached sprites
     unsigned int vis_15c;         // +0x15C, visibility bit mask
     unsigned char radius_160;     // +0x160
     unsigned char field_161;      // +0x161
-    char pad_162[0x168 - 0x162];
+    char pad_162[0x164 - 0x162];
+    int field_164;                // +0x164
     float field_168;              // +0x168
     unsigned char field_16c;      // +0x16C
-    char pad_16d[0x1c4 - 0x16d];
+    unsigned char field_16d;      // +0x16D
+    unsigned char field_16e;      // +0x16E
+    unsigned char field_16f;      // +0x16F
+    char pad_170[0x1c4 - 0x170];
     C_vt61E328* field_1c4;        // +0x1C4
 
     void M_436220(int a, int b);
+    int Init_407E80(int a1, int a2, int a3, int a4, int a5);
+    int Init_434970(int a1, int a2, int a3, int a4, int a5);
+    void M_4088A0();
+    void M_434BC0();
+    void M_408010(int a);
+    void M_434BF0(int a);
+    void M_41A410(C_vt61E328* o);
+    void M_435A10(C_vt61E328* o);
+    void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
+    int M_436370(float a1, float a2, float a3, int a4, int a5, int a6);
+    int M_436690(int a1, int a2, int a3);
+    int M_436AF0();
+    float Sum_436B50();
+    float Dist_52B460(int a);
+    int M_436BE0(int a, int* out);
+    float Get_436CC0();
+    void SetLocation_48CF00(float a, float b, float c);
+    void M_436D50(float a, float b, float c);
+    char M_436DD0(class T436DD0Player* p);
     float Get_434BE0(int unused);
     unsigned char M_435810();
     void M_4359B0(int* a, int* b);

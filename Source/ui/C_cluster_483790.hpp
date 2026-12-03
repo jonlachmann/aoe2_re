@@ -66,7 +66,11 @@ public:
     int maxYb;                        // +0x100
     int goalX;                        // +0x104
     int goalY;                        // +0x108
+    char pad_10c[0x124 - 0x10c];      // sizeof 0x124 (new in 0x487420)
 
+    C_cluster_483790(void* world, int a, int b);              // 0x4834F0 (0x124 bytes)
+    unsigned char Same_483740(int a, int b);                  // 0x483740
+    void Update_4838A0(int a, int b, int c, int d);           // 0x4838A0
     unsigned char Build_4837C0(unsigned char level, int x, int y);
     C_cluster_483790_Node* Expand_4845F0(int level, int x, int y, float r,
                                          C_cluster_483790_Node* src, unsigned char dir);

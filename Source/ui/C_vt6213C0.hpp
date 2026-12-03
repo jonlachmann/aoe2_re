@@ -72,6 +72,25 @@ struct M6213List {
     M6213Unit** items;          // +0x14
 };
 
+// One size class of the object-list block pool (0x44 bytes, map+0x8F24).
+// Blocks hold `size_30`-dword cells; freed cells go on the +0x18 list.
+struct M6213Pool {
+    int** blocks;               // +0x00 block pointers
+    int pad_04;
+    int* counts;                // +0x08 cells per block
+    int pad_0c;
+    int nblocks;                // +0x10
+    int cap;                    // +0x14 capacity of blocks/counts
+    void** free_18;             // +0x18 free-cell list
+    int cur;                    // +0x1C block being carved (-1 none)
+    int idx;                    // +0x20 next cell in it
+    int total;                  // +0x24
+    int avail;                  // +0x28
+    int grow;                   // +0x2C cells per new block
+    int size_30;                // +0x30 cell size in dwords
+    int f34, f38, allocs_3c, f40;  // +0x34..+0x40 (cleared by 0x4829D0)
+};
+
 class C_vt6213C0 {
 public:
     char pad_00[8];
@@ -81,9 +100,19 @@ public:
     M6213Terrain terr[42];      // +0xB4
     char pad_44f4[0x8e8c - 0xb4 - 42 * 0x1a0];
     M6213Tile** rows;           // +0x8E8C
+    char pad_8e90[0x8f00 - 0x8e90];
+    unsigned char* cls_8f00;    // +0x8F00 list length -> pool size class
+    char pad_8f04[0x8f24 - 0x8f04];
+    M6213Pool pools[1];         // +0x8F24 (count unknown)
 
     bool M_47EED0(int a, int b, int c, int d);
     void Edge_482080(int x, int y);
+    void Grow_4824B0(M6213Pool* p, int n);
+    void AddBlock_482570(M6213Pool* p, int n);
+    void Remove_482760(M6213List* list, M6213Unit* u);
+    void Add_482860(M6213List* list, M6213Unit* u);
+    void** Alloc_482920(int cls);
+    void Free_4829B0(M6213Pool* p, void** cell);   // matched as stdcall sub_4829B0 (free_ui)
     void DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf* surf, unsigned char mode);
     void Touch_483470(M6213Tile* t);
 };

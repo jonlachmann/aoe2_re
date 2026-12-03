@@ -6,6 +6,6 @@
 
 class C_cluster_5EAF70 {
 public:
-    void method_000();  // sub_5EAF70 [lifted]
-    void method_001();  // sub_5EB0F0 [verified]
+    void method_000();  // sub_5EAF70 [wip] — Source/engine-late/C_vt62D238.cpp
+    void method_001();  // sub_5EB0F0 [matched] — Source/engine-late/C_vt62D238.cpp
 };

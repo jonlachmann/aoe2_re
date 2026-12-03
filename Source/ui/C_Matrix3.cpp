@@ -32,3 +32,14 @@ void Matrix3::Rotation_4875B0(float angle, Vector3* axis)
     m[9] = yz * t + x * s;
     m[10] = z * z * t + c;
 }
+
+// 0x487670 — transform a vector by the 3x3 part (translation ignored).
+MATCH_FUNC(0x487670)
+Vector3 Matrix3::Mul_487670(const Vector3& v) const
+{
+    Vector3 r;
+    r.x = m[1] * v.y + m[2] * v.z + v.x * m[0];
+    r.y = m[5] * v.y + m[4] * v.x + m[6] * v.z;
+    r.z = m[9] * v.y + m[8] * v.x + m[10] * v.z;
+    return r;
+}
