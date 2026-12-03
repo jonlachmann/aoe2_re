@@ -195,7 +195,9 @@ public:
     class Obs531120* obs_94;   // +94
     char pad_98[0x9c - 0x98];
     int id_9c;             // +9C
-    char pad_a0[0xa8 - 0xa0];
+    char pad_a0[0xa1 - 0xa0];
+    unsigned char fA1;     // +A1 busy flag
+    char pad_a2[0xa8 - 0xa2];
     Res531120* res_a8;     // +A8
 };
 
@@ -548,6 +550,110 @@ extern float g_621494;
 extern float g_6277c0;
 extern float g_6277bc;
 extern void __cdecl sub_532F10(C_vt627428* u, float f);
+
+// 0x530360 — count a1: class-4 adds +0x1C0, kind-0x46 with +0x180 adds
+// +0x1F8, class-0x2A with the owner busy flag adds +0x1F0 and +1.0 to the
+// resource's +0x1C float.
+class T537510Call { public: void M_537510(C_vt627428* a1); };
+MATCH_FUNC(0x530360)
+void C_vt627428::M_530360(C_vt627428* a1)
+{
+    ((T537510Call*)this)->M_537510(a1);
+    if (((Master627428*)a1->field_08)->class_16 == 4)
+        field_1C0++;
+    if (((Master627428*)a1->field_08)->kind_4 == 0x46 && a1->field_180 != 0)
+        field_1F8++;
+    if (((Master627428*)a1->field_08)->class_16 == 0x2a) {
+        Owner531120* o = (Owner531120*)owner_0C;
+        if (o->fA1) {
+            field_1F0++;
+            float t = o->res_a8->f[0x1c / 4];
+            t += g_61c598;
+            o->res_a8->f[0x1c / 4] = t;
+        }
+    }
+}
+
+// 0x530F40 — return the resource type at item index a1 by walking the
+// +0x1DC {type, amount} pairs; -1 when out of range.
+// WIP: original keeps `this` in ecx and reloads [ecx+0x1DC] per iteration with
+// the scratch in ebp; ours spills `this` to the stack and strength-reduces the
+// pair index into a pointer (esi+2/esi+4) using ecx for the amount, plus a
+// rotated loop guard. Tried: while / for / break / early return / local
+// amount; all give the same 112-byte shape.
+WIP_FUNC(0x530F40)
+short C_vt627428::M_530F40(int a1)
+{
+    short count = field_1E2;
+    if (count == 0)
+        return -1;
+    int j = 0;
+    int k = 0;
+    for (int i = 0;; i++) {
+        if (i == a1)
+            return id_1DC[j * 2];
+        short amount = id_1DC[j * 2 + 1];
+        k++;
+        if (k >= amount) {
+            k = count;
+            j++;
+            if (j >= k)
+                return -1;
+            k = 0;
+        }
+    }
+}
+
+// 0x5303E0 — the subtract counterpart of 0x530360.
+class T537590Call { public: void M_537590(C_vt627428* a1); };
+MATCH_FUNC(0x5303E0)
+void C_vt627428::M_5303E0(C_vt627428* a1)
+{
+    ((T537590Call*)this)->M_537590(a1);
+    if (((Master627428*)a1->field_08)->class_16 == 4)
+        field_1C0--;
+    if (((Master627428*)a1->field_08)->kind_4 == 0x46 && a1->field_180 != 0)
+        field_1F8--;
+    if (((Master627428*)a1->field_08)->class_16 == 0x2a) {
+        Owner531120* o = (Owner531120*)owner_0C;
+        if (o->fA1) {
+            field_1F0--;
+            float t = o->res_a8->f[0x1c / 4];
+            t -= g_61c598;
+            o->res_a8->f[0x1c / 4] = t;
+        }
+    }
+}
+
+// 0x5306A0 — if the unit's voice pan/volume resolves and the owner's world
+// has a sound player, play sound mode 1 at that pan/volume.
+class T5306A0Pan { public: char Pan_52C240(int* pan, int* vol); };
+class T5306A0Sound {
+public:
+    void Play_51FF10(int mode, int pan, int volume, short civ, short player);
+};
+class T5306A0Outer {
+public:
+    char pad_00[0x65C];
+    T5306A0Sound* snd_65C;      // +0x65C
+};
+class T5306A0Mid {
+public:
+    char pad_00[0x3C];
+    T5306A0Outer* outer_3C;     // +0x3C
+};
+MATCH_FUNC(0x5306A0)
+void C_vt627428::M_5306A0()
+{
+    int volume;
+    int pan;
+    if (((T5306A0Pan*)this)->Pan_52C240(&pan, &volume)) {
+        T5306A0Outer* o = ((T5306A0Mid*)owner_0C->map_8c)->outer_3C;
+        T5306A0Sound* s = o->snd_65C;
+        if (s != 0)
+            s->Play_51FF10(1, pan, volume, -1, -1);
+    }
+}
 
 MATCH_FUNC(0x52C190)
 void C_vt627428::M_52C190(unsigned char v)

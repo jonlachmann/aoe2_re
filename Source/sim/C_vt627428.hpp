@@ -80,7 +80,8 @@ public:
     int field_1A8;                // +0x1A8
     char pad_1AC[0x1BC - 0x1AC];
     class T406170* field_1BC;     // +0x1BC
-    char pad_1C0[0x1C8 - 0x1C0];
+    int field_1C0;                // +0x1C0
+    char pad_1C4[0x1C8 - 0x1C4];
     int* table[4];                // +0x1C8
     char pad_1D8[0x1DC - 0x1D8];
     short* id_1DC;                // +0x1DC
@@ -122,6 +123,7 @@ public:
     float M_537D90();
     void M_5306F0(int a1, int a2);
     void M_530AC0();
+    short M_530F40(int a1);
     void M_530FA0();
     void M_531050();
     void M_531120();
@@ -140,6 +142,9 @@ public:
     void M_537C90();
     void M_537710(int a1);
     void M_537150();
+    void M_530360(C_vt627428* a1);
+    void M_5303E0(C_vt627428* a1);
+    void M_5306A0();
     int M_531740();
     void M_531BC0(int a1);
     void M_5339E0(int a1, char a2);
