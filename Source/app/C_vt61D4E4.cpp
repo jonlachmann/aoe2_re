@@ -15,6 +15,91 @@ class Sd40EA00 {
 public:
     Sd40EA00* D_40EA00(int flags);
 };
+#ifndef MATCHED_NATIVE
+// 0x40E8D0 — rule-system constructor (vtable 0x61D4E4): rule-table base
+// 0x40D830(a1..a4), the global name table (+0x34, 0x52C6B0(0x3F5)) and the
+// rule header (+0x44, 0x411900) as members, a4 per-context table slots
+// (+0x3C), then the parser state of C_cluster_40F0C0 cleared.
+#include <string.h>
+class B40E8D0 {
+public:
+    B40E8D0(short a1, short a2, short a3, short a4);   // 0x40D830
+    ~B40E8D0();
+    virtual void V0();
+    char pad_04[0x34 - 4];
+};
+class S40E8D0Tab {
+public:
+    S40E8D0Tab(int n);            // 0x52C6B0
+    ~S40E8D0Tab();
+    int f0, f4;
+};
+class S40E8D0Rule {
+public:
+    S40E8D0Rule();                // 0x411900
+    ~S40E8D0Rule();
+    int f0, f4, f8, fc;
+};
+class T_40E8D0 : public B40E8D0 {
+public:
+    S40E8D0Tab syms;              // +0x34
+    void** symtabs;               // +0x3C
+    int depth;                    // +0x40
+    S40E8D0Rule rule;             // +0x44
+    char nodes[0x180];            // +0x54
+    int field_1D4;                // +0x1D4
+    int field_1D8;                // +0x1D8
+    int field_1DC;                // +0x1DC
+    int field_1E0;                // +0x1E0
+    int state;                    // +0x1E4
+    char token[0x100];            // +0x1E8
+    char* tokp;                   // +0x2E8
+    void* file;                   // +0x2EC
+    char line[0x100];             // +0x2F0
+    char* cur;                    // +0x3F0
+    const char* name_3f4;         // +0x3F4
+    int line_no;                  // +0x3F8
+    int field_3FC;                // +0x3FC
+    int inc_depth;                // +0x400
+    char inc[0xAA0];              // +0x404
+    int field_EA4;                // +0xEA4
+    int cond_stack[0x32];         // +0xEA8
+    void* fn_F70;                 // +0xF70
+
+    T_40E8D0(short a1, short a2, short a3, short a4);
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x40E8D0)
+T_40E8D0::T_40E8D0(short a1, short a2, short a3, short a4)
+    : B40E8D0(a1, a2, a3, a4), syms(0x3f5)
+{
+    int i;
+    symtabs = (void**)operator new(a4 * 4);
+    for (i = 0; i < a4; i++)
+        symtabs[i] = 0;
+    cur = line;
+    line[0] = 0;
+    depth = 0;
+    field_1D4 = -1;
+    field_1D8 = 0;
+    field_1DC = 0;
+    field_1E0 = 1;
+    state = 0;
+    token[0] = 0;
+    tokp = 0;
+    file = 0;
+    name_3f4 = 0;
+    line_no = 0;
+    field_3FC = 0;
+    inc_depth = 0;
+    field_EA4 = 0;
+    fn_F70 = 0;
+    memset(inc, 0, sizeof(inc));
+    memset(cond_stack, 0, sizeof(cond_stack));
+}
+#pragma function(memset)
+#endif
+
 MATCH_FUNC(0x40EA00)
 Sd40EA00* Sd40EA00::D_40EA00(int flags)
 {

@@ -1,4 +1,120 @@
 #include "C_global_66451C.hpp"
+#include "game/C_cluster_423AC0.hpp"
+#include "game/C_cluster_437740.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt622060.hpp"
+
+// 0x4263E0 — forward to the +0x15E8 record table (0x437520).
+MATCH_FUNC(0x4263E0)
+int C_global_66451C::M_4263E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+    return field_15e8->M_437520(a1, a2, a3, a4, a5, a6, a7);
+}
+
+// 0x426420 — check the +0x1610 player settings: with pending entries
+// (+0x4) poll 0x424430(&result, &b, &d); on 2/0/other-than-1,4 show
+// string 0x2336 (2 only), reset (0x4242F0) and flag the app's +0x149C screen
+// (+0x17A8 = 1, kept at +0x4700). Otherwise take the result from the +0x15E8
+// table (0x437760, or 0x4377C0 by turn when networked). A result that
+// 0x4243A0 rejects resets the settings (0x4241B0) and shows string 0x2333.
+// Stores the world time at +0x1614 and returns the result.
+MATCH_FUNC(0x426420)
+int C_global_66451C::M_426420()
+{
+#ifndef MATCHED_NATIVE
+    int result = 0;
+    int b = 1;
+    unsigned int t = g_6645c4->field_41c->world_time_10;
+    char buf[260];
+    if (field_1610->field_4 > 0) {
+        int d;
+        int r = field_1610->M_424430(&result, &b, &d);
+        if (r != 1) {
+            C_cluster_423AC0* s = field_1610;
+            strcpy(buf, s->text_420);
+            if (r == 2) {
+                C_vt622060* p = (C_vt622060*)g_66EA48.Get_49F620();
+                if (p)
+                    p->M_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
+                field_1610->M_4242F0();
+                field_4700 = (int)g_6645c4->field_149c;
+                if (field_4700)
+                    *(int*)((char*)field_4700 + 0x17a8) = 1;
+            } else if (r == 0) {
+                field_4700 = (int)g_6645c4->field_149c;
+                if (field_4700)
+                    *(int*)((char*)field_4700 + 0x17a8) = 1;
+            } else if (r != 4) {
+                s->M_4242F0();
+                field_4700 = (int)g_6645c4->field_149c;
+                if (field_4700)
+                    *(int*)((char*)field_4700 + 0x17a8) = 1;
+            }
+        }
+    } else if (field_1e38 == 3) {
+        result = field_15e8->M_437760(&b);
+    } else if (field_10e4 == 0) {
+        result = field_15e8->M_437760(&b);
+    } else {
+        result = field_15e8->M_4377C0(field_10c8, &b);
+    }
+    if (result && field_1610->field_0 > 0) {
+        if (!field_1610->M_4243A0(result, b, t)) {
+            field_1610->M_4241B0();
+            C_vt622060* p = (C_vt622060*)g_66EA48.Get_49F620();
+            if (p)
+                p->M_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
+        }
+    }
+    field_1614 = t;
+    return result;
+#else
+    return 0;
+#endif
+}
+
+// 0x42D0D0 — session status code: 15/14/13 for the post-turn-6 / state-5
+// cases, 12 options pending (+0x1E30), 9 (g_665348), 7 (+0x1C), 6/5 when the
+// +0x1318 GUID differs from +0x12FC/+0x12DC, 4 DirectPlay up, 3 networked,
+// else 2 when +0x10E0 == 1, 1 otherwise.
+extern int g_665348;
+extern int g_665340;
+MATCH_FUNC(0x42D0D0)
+int C_global_66451C::M_42D0D0()
+{
+    if (M_42D210() && field_10c8 >= 6)
+        return 15;
+    if (field_1e38 == 5 && field_10c8 >= 6)
+        return 14;
+    if (field_1e38 == 5 && field_10c8 < 6)
+        return 13;
+    if (field_1e30)
+        return 12;
+    if (g_665348)
+        return 9;
+    if (field_1c)
+        return 7;
+    if (memcmp(guid_12fc, guid_1318, 16))
+        return 6;
+    if (memcmp(guid_12dc, guid_1318, 16))
+        return 5;
+    if (g_665340)
+        return 4;
+    if (field_10e4)
+        return 3;
+    return field_10e0 == 1 ? 2 : 1;
+}
+
+// 0x42D580 — player state of slot p (+0x1FB4), 0 outside 1..count_12d8.
+MATCH_FUNC(0x42D580)
+int C_global_66451C::M_42D580(unsigned int player)
+{
+    if (player >= 1 && player <= count_12d8)
+        return array_1fb4[player];
+    return 0;
+}
 
 // 0x42F130 — refresh player slot a1 from its DirectPlay id (+0x1E44) by the
 // +0x1FB4 state: 0/3 and 1/4 drop the id (+0x1E74 = 0/1); 6 flags +0x1E74 and
@@ -108,6 +224,56 @@ void C_global_66451C::M_42F130(int a1, int a2)
     if (a2)
         M_428460(0x17ac);
 #endif
+}
+
+// 0x42F5F0 — 1 when not networked (+0x10E4 == 0), else turn +0x10C8 > 6.
+MATCH_FUNC(0x42F5F0)
+int C_global_66451C::M_42F5F0()
+{
+    if (field_10e4 == 0)
+        return 1;
+    return field_10c8 > 6;
+}
+
+// 0x42F640 — like 0x42F5F0, but before turn 7 run 0x428C20(0, 1) and poll
+// 0x426740(0), returning 0.
+MATCH_FUNC(0x42F640)
+int C_global_66451C::M_42F640()
+{
+    if (field_10e4 == 0)
+        return 1;
+    if (field_10c8 > 6)
+        return 1;
+    this->M_428C20(0, 1);
+    this->M_426740(0);
+    return 0;
+}
+
+// 0x42FAE0 — host sets the options block: reject len > 2000, reset (0x42FB90),
+// copy buf into a new len+1 block at +0x4 (+0x2010 = len), flag +0x1E30 when
+// +0x1C is set, and log the size.
+#ifndef MATCHED_NATIVE
+typedef void (__cdecl *Log3Fn_42FAE0)(int h, const char* fmt, unsigned int v);
+#endif
+MATCH_FUNC(0x42FAE0)
+int C_global_66451C::M_42FAE0(char* buf, unsigned int len)
+{
+#ifndef MATCHED_NATIVE
+    if (len > 2000)
+        return 0;
+    this->M_42FB90();
+    if (buf != 0 && len != 0) {
+        field_4 = (char*)operator new(len + 1);
+        if (field_4 == 0)
+            return 0;
+        memcpy(field_4, buf, len);
+        field_2010 = len;
+    }
+    if (field_1c != 0)
+        field_1e30 = 1;
+    ((Log3Fn_42FAE0)sub_4378C0)(g_669558, "Host Set Options to size %d", len);
+#endif
+    return 1;
 }
 
 MATCH_FUNC(0x42FD20)

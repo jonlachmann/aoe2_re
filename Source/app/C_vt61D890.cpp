@@ -311,7 +311,32 @@ struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; in
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class S413Obj;
 class S413Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
-class S413World { public: int F_5EA3A0(); S413Obj* Get_5EA420(int id); S413Grp* Get_5EB0F0(int id); };
+class S413World { public: int F_5EA3A0(); S413Obj* Get_5EA420(int id); S413Grp* Get_5EB0F0(int id); char pad_00[0x10]; int time_10; };
+// Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
+struct S4199Vec { int x, y, z; S4199Vec() { x = 0; y = 0; z = 0; } };
+struct S4199Rec {
+    int f_0, f_4, time_8;
+    S4199Vec pos_c;
+    int target_18, class_1c;
+    S4199Vec pos_20;
+    S4199Rec* prev_2c;
+    S4199Rec* next_30;
+    void Reset() {
+        time_8 = 0; f_0 = -1; f_4 = -1;
+        pos_c.x = 0; pos_c.y = 0; pos_c.z = 0;
+        target_18 = -1; class_1c = -1;
+        pos_20.x = 0; pos_20.y = 0; pos_20.z = 0;
+        next_30 = this; prev_2c = this;
+    }
+    S4199Rec() {
+        f_0 = -1; f_4 = -1; time_8 = 0;
+        pos_c.x = 0; pos_c.y = 0; pos_c.z = 0;
+        target_18 = -1; class_1c = -1;
+        pos_20.x = 0; pos_20.y = 0; pos_20.z = 0;
+        next_30 = this; prev_2c = this;
+    }
+};
+extern int __cdecl Classify_411C30(int id, int kind);
 class S413Player {
 public:
     virtual void q_0(); virtual void q_4(); virtual void q_8(); virtual void q_C(); virtual void q_10(); virtual void q_14(); virtual void q_18(); virtual void q_1C();
@@ -367,6 +392,7 @@ public:
     virtual int V_244();   // +0x244
 
     void* Act_52BDA0();
+    float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
     S413Master* master_08;           // +0x08
     S413Player* owner_0c;            // +0x0c
@@ -424,6 +450,9 @@ public:
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
     int F_415760_415760(int a);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
+    void F_416E90_416E90(unsigned int t);
+    void F_416EE0_416EE0();
+    int F_4174F0_4174F0();
     int F_4175E0_4175E0(int id);
     int F_417690_417690(S413Ord* o, int idx);
     int F_419120_419120();
@@ -436,6 +465,9 @@ public:
     int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
     S413Obj* Lookup_419790(int id);
+    bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
+    bool F_419E80_419E80(S4199Rec* r);
+    S4199Rec* F_419EE0();
 
     S413Obj* unit_04;                // +0x04
     char pad_08[8];
@@ -457,14 +489,19 @@ public:
     int field_54;                    // +0x54
     char pad_58[4];
     int field_5c;                    // +0x5c
-    char pad_60[0x3c];
+    S4199Rec ring_60;                // +0x60 sentinel
+    int nring_94;                    // +0x94
+    char pad_98[4];
     int* arr_9c;                     // +0x9c
     int num_a0;                      // +0xa0
     char pad_a4[4];
     int max_a8;                      // +0xa8
     char pad_ac[0x84];
     unsigned long t_130;             // +0x130
-    char pad_134[0x2c];
+    char pad_134[0x10];
+    int field_144;                   // +0x144
+    int field_148;                   // +0x148
+    char pad_14c[0x14];
     int* cols_160;                   // +0x160
     int ncols_164;                   // +0x164
     char mode_168;                   // +0x168
@@ -473,7 +510,9 @@ public:
     float hx_16c, hy_170;            // +0x16c
     float timer_174;                 // +0x174
     char flag_178;                   // +0x178
-    char pad_179[0x1b];
+    char pad_179[0xf];
+    unsigned int field_188;          // +0x188
+    char pad_18c[8];
     int nent_194;                    // +0x194
     char pad_198[4];
     S413Ent* ent_19c;                // +0x19c
@@ -693,6 +732,59 @@ int S413AI::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
         if (unit_04->V_17C(x, y, z, a4, a5, a6) == 1) {
             F_412BF0(0x262);
             F_416D50(-1, x, y, z);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// Random delay in [3t/4, 5t/4) (t at least 1000) for the +0x188 timer.
+MATCH_FUNC(0x416E90)
+void S413AI::F_416E90_416E90(unsigned int t)
+{
+    if (t < 1000)
+        t = 1000;
+    field_188 = rand_5FCA45() % (t >> 1) + (t * 3 >> 2);
+}
+
+// Re-announce (notify 0x20D) every tracked object: all of list 0 that is not
+// type 0xF, then lists 4..n (n = 2 with 0x48F970 set, else 3) in states 0..2.
+// The rand() state is saved around it and the +0x148 timer re-armed.
+MATCH_FUNC(0x416EE0)
+void S413AI::F_416EE0_416EE0()
+{
+    int i, j;
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    int seed = rand_5FCA45();
+    int me = unit_04->id_04;
+    int player = unit_04->owner_0c->id_9c;
+    S413World* world = unit_04->owner_0c->world_8c;
+    for (j = 0; j < g_77224C[0]; j++) {
+        S413Obj* obj = world->Get_5EA420(g_772260[0][j].id);
+        if (obj != 0 && obj->master_08->type_16 != 0xf)
+            unit_04->owner_0c->Notify_11C(me, player, 0x20d, obj->id_04, 0, 0);
+    }
+    int n = unit_04->owner_0c->F_48F970() ? 2 : 3;
+    for (i = 4; i >= n; i--) {
+        for (j = 0; j < g_77224C[i]; j++) {
+            S413Obj* obj = world->Get_5EA420(g_772260[i][j].id);
+            if (obj != 0 && obj->state_48 <= 2)
+                unit_04->owner_0c->Notify_11C(me, player, 0x20d, obj->id_04, 0, 0);
+        }
+    }
+    srand_5FCA3B(seed);
+    field_144 = 0;
+    field_148 = rand_5FCA45() % 1000 + 4000;
+}
+
+// Head home (+0x16C/+0x170) when away from it.
+MATCH_FUNC(0x4174F0)
+int S413AI::F_4174F0_4174F0()
+{
+    if (unit_04->Dist_52B510(hx_16c, hy_170, unit_04->z_40) > 1.0f) {
+        // 4th argument is really the float 1.0f (V_17C's view types it int).
+        if (unit_04->V_17C(hx_16c, hy_170, unit_04->z_40, 0x3f800000, 1, 0) == 1) {
+            F_412BF0(0x262);
             return 1;
         }
     }
@@ -1761,6 +1853,48 @@ void S413AI::F_419700_419700(unsigned long t)
     }
     num_1c = 0;
     t_130 = t;
+}
+
+// Remember an event about object `target` (max 8; when full the oldest record
+// from 0x419EE0 is recycled).
+MATCH_FUNC(0x4199C0)
+bool S413AI::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2)
+{
+    if (target < 0)
+        return false;
+    S413Obj* obj = unit_04->owner_0c->world_8c->Get_5EA420(target);
+    if (obj == 0)
+        return false;
+    S4199Rec* r;
+    if (nring_94 >= 8) {
+        r = F_419EE0();
+        if (r != 0)
+            r->Reset();
+    } else
+        r = new S4199Rec;
+    if (r == 0)
+        return false;
+    r->f_0 = a1;
+    r->f_4 = a2;
+    r->time_8 = unit_04->owner_0c->world_8c->time_10;
+    r->pos_c = pos;
+    r->target_18 = target;
+    r->class_1c = Classify_411C30(obj->master_08->id_10, obj->master_08->type_16);
+    r->pos_20 = pos2;
+    F_419E80_419E80(r);
+    return true;
+}
+
+// Append a record at the ring's tail.
+MATCH_FUNC(0x419E80)
+bool S413AI::F_419E80_419E80(S4199Rec* r)
+{
+    r->next_30 = &ring_60;
+    r->prev_2c = ring_60.prev_2c;
+    r->prev_2c->next_30 = r;
+    ring_60.prev_2c = r;
+    nring_94++;
+    return true;
 }
 
 MATCH_FUNC(0x5A4790)

@@ -95,6 +95,12 @@ public:
     int MapNotify_5EA740();            // 0x5EA740
     int ClearId_5EA6E0(int id);        // 0x5EA6E0 (slot +0x118)
     int PopList_5EA880(int which);     // 0x5EA880
+    void Reset_5E3090();               // 0x5E3090
+    void NextPlayer_5EA1F0(int id);    // 0x5EA1F0
+    int FindObj_5EA2C0(int player, int type, int x, int y, int* count, int flag); // 0x5EA2C0
+    class TWorldPath* AddPath_5EACE0();          // 0x5EACE0
+    int RemovePath_5EAD90(class TWorldPath* p);  // 0x5EAD90
+    void ClearPaths_5EADE0();                    // 0x5EADE0
 
     char pad_004[0x8];
     struct T5E5CF0Game* game_0c;              // +0x0C (+0x1610 comm handler)
@@ -134,7 +140,8 @@ public:
     short color_count_78;                     // +0x78
     short pad_07a;
     class TWorldColor** colors_7c;            // +0x7C
-    char pad_080[0x10];
+    int field_80;                             // +0x80 (0x5E3090)
+    char pad_084[0xc];
     unsigned random_seed_90;                  // +0x90
     short curr_player_94;                     // +0x94
     short pad_096;
@@ -155,9 +162,15 @@ public:
     class TWorldList* lists_f8[7];            // +0xF8..+0x110 (0x5EA880: ids 10,20,30,40,50,60,25)
     unsigned base_ms_114;                     // +0x114
     int scaled_ms_118;                        // +0x118
-    char pad_11c[0x6c];
+    int field_11c;                            // +0x11C player index (0x5EA1F0)
+    char pad_120[0x68];
     int timeout_188;                          // +0x188
-    char pad_18c[0x4c];
+    char pad_18c[0x10];
+    class TWorldPath* path_head_19c;          // +0x19C ring sentinel {next, prev}
+    class TWorldPath* path_tail_1a0;          // +0x1A0
+    char pad_1a4[0x2c];
+    int path_count_1d0;                       // +0x1D0
+    int next_path_id_1d4;                     // +0x1D4
     class T5E5CF0Effect* effects_1d8;         // +0x1D8 list sentinel
     int effect_count_1dc;                     // +0x1DC
     int field_1e0;                            // +0x1E0

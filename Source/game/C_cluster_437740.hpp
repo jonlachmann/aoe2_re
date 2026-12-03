@@ -43,5 +43,8 @@ public:
     int Resize_437210(unsigned n);
     int MarkRecord_437740(unsigned index);
     void M_437490(int key);
+    int M_437520(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x437520
+    int M_437760(int* a1);        // 0x437760
+    int M_4377C0(unsigned int t, int* a2); // 0x4377C0
     C_cluster_437740* Init_437100(int a1);
 };

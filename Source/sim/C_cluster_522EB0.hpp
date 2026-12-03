@@ -40,6 +40,8 @@ public:
     void SetRect_522FF0(int l, int t, int r, int b);    // 0x522FF0
     void Begin_523060();                                // 0x523060
     void ClipSpan_5230F0(int x0, int x1, int y);        // 0x5230F0
+    void AddRuns_523700(unsigned char* p, int dx, int dy);   // 0x523700
+    void EraseRuns_523750(unsigned char* p, int dx, int dy); // 0x523750
     void M_5237A0(int x0, int x1, int y);               // 0x5237A0
     void M_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b); // 0x5239A0
 };

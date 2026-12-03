@@ -23,6 +23,23 @@ Sd5E2CD0* Sd5E2CD0::D_5E2CD0(int flags)
     return this;
 }
 
+// 0x5E3090 — reset the clocks, turn state and per-player times.
+MATCH_FUNC(0x5E3090)
+void C_vt62D238::Reset_5E3090()
+{
+    world_time_10 = 0;
+    old_world_time_14 = 0;
+    world_time_delta_18 = 0;
+    delta_sec_a8 = 0;
+    field_1c = 0;
+    last_tick_20 = 0;
+    resync_28 = 0;
+    field_80 = 0;
+    turn_player_d0 = 0;
+    for (int i = 0; i < 9; i++)
+        player_time_d4[i] = 0;
+}
+
 MATCH_FUNC(0x5E51F0)
 bool C_vt62D238::M_5E51F0()
 {
@@ -86,7 +103,9 @@ struct T5E5CF0Map {
     int field_4;                 // +0x0004
     int width_8;                 // +0x0008
     int height_c;                // +0x000C
-    char pad_0010[0x8eb4 - 0x10];
+    char pad_0010[0x8e8c - 0x10];
+    struct TWorldTile** rows_8e8c; // +0x8E8C tile rows (0x1C-byte tiles)
+    char pad_8e90[0x8eb4 - 0x8e90];
     short tile_size_8eb4;        // +0x8EB4
 };
 
@@ -210,7 +229,10 @@ public:
     char pad_084[0xc];
     T5E5CF0Obj90* obj_90;        // +0x90
     T5E5CF0Obj94* obj_94;        // +0x94
-    char pad_098[0xa];
+    char pad_098[0x4];
+    int id_9c;                   // +0x9C
+    unsigned char index_a0;      // +0xA0
+    char pad_0a1;
     char won_a2;                 // +0xA2
     char pad_0a3[0x9];
     T5E5CF0ObjAC obj_ac;         // +0xAC
@@ -922,6 +944,78 @@ char C_vt62D238::Update_5E5CF0()
     return game_state_29;
 }
 
+// 0x5EA1F0 — pick the player whose byte +0xA0 equals id: the first one when
+// +0x11C is -1, else the next one after +0x11C (wrapping).
+MATCH_FUNC(0x5EA1F0)
+void C_vt62D238::NextPlayer_5EA1F0(int id)
+{
+    int cur = field_11c;
+    if (cur == -1) {
+        for (int i = 0; i < player_count_48; i++) {
+            if (players_4c[i]->index_a0 == id) {
+                field_11c = i;
+                return;
+            }
+        }
+        return;
+    }
+    int n = player_count_48;
+    int i = field_11c;
+    int k = 0;
+    while (i < n && k < n) {
+        if (players_4c[i]->index_a0 == id && i != field_11c) {
+            field_11c = i;
+            return;
+        }
+        i = (i + 1) % n;
+        k++;
+    }
+}
+
+struct TWorldTileMaster { char pad_00[0x16]; short id_16; };
+struct TWorldTileObj {
+    int field_0;
+    int id_4;                                 // +0x04
+    TWorldTileMaster* master_8;               // +0x08
+    T5E5CF0Player* owner_c;                   // +0x0C
+};
+struct TWorldTile {                           // 0x1C bytes
+    char pad_00[0xd];
+    unsigned char count_d;                    // +0x0D
+    char pad_0e[6];
+    TWorldTileObj** objs_14;                  // +0x14
+    char pad_18[4];
+};
+
+// 0x5EA2C0 — id of the first object of master type `type` on tile (x, y),
+// filtered by owner (flag: only `player`'s / only others'); *count gets the
+// tile's object count. -1 when none.
+MATCH_FUNC(0x5EA2C0)
+int C_vt62D238::FindObj_5EA2C0(int player, int type, int x, int y, int* count, int flag)
+{
+    if (x >= 0 && y >= 0 && x < map_34->width_8 && y < map_34->height_c) {
+        TWorldTile* t = &map_34->rows_8e8c[y][x];
+        *count = t->count_d;
+        int n = t->count_d;
+        for (int i = 0; i < n; i++) {
+            TWorldTileObj* o = t->objs_14[i];
+            if (o == 0)
+                return -1;
+            if (player != -1) {
+                if (o->owner_c->id_9c != player && flag == 0)
+                    continue;
+                if (o->owner_c->id_9c == player && flag != 0)
+                    continue;
+            }
+            if (o->master_8->id_16 == type)
+                return o->id_4;
+        }
+        return -1;
+    }
+    *count = 0;
+    return -1;
+}
+
 // 0x5EA6E0 — slot +0x118: clear an id slot; negative ids index +0xB8
 // (count +0xC0), others +0xAC (count +0xB4). Returns 1 when in range.
 MATCH_FUNC(0x5EA6E0)
@@ -1004,6 +1098,62 @@ int C_vt62D238::PopList_5EA880(int which)
         break;
     }
     return v;
+}
+
+class TWorldPath {
+public:
+    TWorldPath(int id);                       // 0x4A6E60
+    ~TWorldPath();                            // 0x4A6ED0
+    TWorldPath* next_00;                      // +0x00
+    TWorldPath* prev_04;                      // +0x04
+    char pad_08[0x14];
+    unsigned time_1c;                         // +0x1C
+    char pad_20[0x14];
+};
+
+// 0x5EACE0 — append a new path (id +0x1D4) to the ring at +0x19C.
+MATCH_FUNC(0x5EACE0)
+TWorldPath* C_vt62D238::AddPath_5EACE0()
+{
+    TWorldPath* p = new TWorldPath(next_path_id_1d4);
+    if (p == 0)
+        return 0;
+    p->next_00 = (TWorldPath*)&path_head_19c;
+    p->prev_04 = path_tail_1a0;
+    path_tail_1a0->next_00 = p;
+    path_tail_1a0 = p;
+    path_count_1d0++;
+    next_path_id_1d4++;
+    p->time_1c = world_time_10;
+    return p;
+}
+
+MATCH_FUNC(0x5EAD90)
+int C_vt62D238::RemovePath_5EAD90(TWorldPath* p)
+{
+    if (p == 0)
+        return 0;
+    path_count_1d0--;
+    p->next_00->prev_04 = p->prev_04;
+    p->prev_04->next_00 = p->next_00;
+    delete p;
+    return 1;
+}
+
+MATCH_FUNC(0x5EADE0)
+void C_vt62D238::ClearPaths_5EADE0()
+{
+    TWorldPath* head = (TWorldPath*)&path_head_19c;
+    TWorldPath* p = path_head_19c;
+    while (p != head) {
+        TWorldPath* next = p->next_00;
+        delete p;
+        p = next;
+    }
+    path_head_19c = head;
+    path_tail_1a0 = head;
+    path_count_1d0 = 0;
+    next_path_id_1d4 = 1;
 }
 
 MATCH_FUNC(0x5EAF10)

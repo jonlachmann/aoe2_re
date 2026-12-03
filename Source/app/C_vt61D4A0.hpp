@@ -1,0 +1,17 @@
+// C_vt61D4A0 — "Emotional AI" module (vtable 0x61D4A0, id 0x3EC), derived from
+// the AI module base C_vt61D608 (ctor 0x411450): six emotion levels at +0xF4
+// (default 0x31) and their names (30-byte slots) at +0x10C.
+#pragma once
+
+#include "Function.hpp"
+#include "C_vt61D604.hpp"
+
+class C_vt61D4A0 : public C_vt61D608 {
+public:
+    void* player_f0;              // +0xF0
+    int level_f4[6];              // +0xF4
+    char name_10c[6][0x1e];       // +0x10C
+
+    C_vt61D4A0* Init_40D370(int a1, int a2);
+    void SetPersonality_40D690(int kind);
+};

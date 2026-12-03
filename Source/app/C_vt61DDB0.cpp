@@ -1,4 +1,5 @@
 #include "C_vt61DDB0.hpp"
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 
 
 // 0x41A740 — call the thiscall helper then store the argument at +4.
@@ -62,6 +63,65 @@ void S41A740::M_41A740(int a1)
 {
     ((T41A690*)this)->Other_41A690();
     this->field_04 = a1;
+}
+
+// Add a sprite for `g` (or bump the existing one's reference count), keeping
+// the list ordered by draw group.
+// WIP: original keeps the head in ecx, searches with eax, loads `group` after
+// the search and emits the insert-position loop unrotated (jmp back) with the
+// bump-count block after it; ours rotates it (tried for/while/goto/inline
+// find helper shapes).
+WIP_FUNC(0x41A760)
+void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5)
+{
+    if (g == 0)
+        return;
+    if (g->M_5267D0() && field_8)
+        ((T52C130*)field_8)->M_52C130();
+    N41AAC0** link = &list_4;
+    N41AAC0* n = *link;
+    N41AAC0* p;
+    for (p = n; p; p = p->next_8) {
+        if (p->obj_0->id_04 == (int)g) {
+            p->count_6++;
+            return;
+        }
+    }
+    while (n && n->group_4 < group) {
+        link = &n->next_8;
+        n = n->next_8;
+    }
+    N41AAC0* node = (N41AAC0*)sub_5F8FF0(1, 0xc);
+    node->obj_0 = g->Make_526710(field_8, a5);
+    node->obj_0->Init_04(a3, a4);
+    node->group_4 = group;
+    node->next_8 = *link;
+    node->flags_5 = 0;
+    *link = node;
+}
+
+// Drop one reference to the sprite with key `id`; the last one unlinks and
+// deletes it.
+MATCH_FUNC(0x41A820)
+void C_vt61DDB0::Remove_41A820(int id)
+{
+    N41AAC0** link = &list_4;
+    for (N41AAC0* n = *link; n; n = n->next_8) {
+        if (n->obj_0->id_04 == id) {
+            if (n->count_6 > 0) {
+                n->count_6--;
+                return;
+            }
+            *link = n->next_8;
+            if (n->obj_0->M_41B010() && field_8)
+                ((T52C130*)field_8)->M_52C130();
+            if (n->obj_0)
+                n->obj_0->Delete_0(1);
+            sub_5F90B0(n);
+            return;
+        }
+        link = &n->next_8;
+    }
 }
 
 MATCH_FUNC(0x41A890)

@@ -205,6 +205,73 @@ Sd52CB70* Sd52CB70::D_52CB70(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x52CB90 — constructor (6 args): the 0x52C930 body without the +0x24C
+// argument (+0x24C = -1) and with Init_52D2E0 gated on a6.
+// WIP: same scheduling plateau as 0x52C930: the original materialises
+// ecx=1 / eax=-1 before the +0x1E0 stores and stores +0x240 next to +0x238;
+// ours loads them at first use and stores +0x240 early. Brute-forced 98
+// positions of the 1/-1 stores (+0x1E6/+0x1EE/+0x240/+0x24C): no change.
+#ifndef MATCHED_NATIVE
+class U_52CB90 : public B52C930 {
+public:
+    unsigned char f1b4, f1b5; char p1b6[2];
+    int f1b8, f1bc, f1c0, f1c4;
+    int f1c8[4];
+    int f1d8;
+    int f1dc;
+    short f1e0, f1e2, f1e4; unsigned char f1e6; char p1e7;
+    int f1e8;
+    unsigned char f1ec, f1ed; short f1ee;
+    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
+    short f210; char p212[2];
+    int f214; int f218;
+    unsigned char f21c, f21d; char p21e[2];
+    int f220, f224, f228, f22c, f230, f234, f238, f23c, f240, f244;
+    unsigned char f248, f249; char p24a[2];
+    int f24c; int f250; int f254;
+    U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Init_52D2E0(int a1, int a2, int a3, int a4, int a5);
+};
+WIP_FUNC(0x52CB90)
+U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
+    : B52C930(a1, a2, a3, a4, a5, 0)
+{
+    f1b4 = 0; f1b5 = 0;
+    f1b8 = 0; f1bc = 0; f1c0 = 0; f1c4 = 0;
+    f1dc = 0;
+    f1e0 = 0; f1e2 = 0; f1e4 = 0;
+    f1e6 = 1;
+    f1e8 = 0;
+    f1ec = 0; f1ed = 0;
+    f1ee = -1;
+    f1f0 = 0; f1f4 = 0; f1f8 = 0;
+    f214 = 0;
+    f21c = 0; f21d = 0;
+    f220 = 0; f224 = 0; f228 = 0; f22c = 0; f230 = 0; f234 = 0; f238 = 0;
+    f240 = 1;
+    f23c = 0;
+    f244 = 0;
+    f248 = 0xff;
+    f249 = 0;
+    f24c = -1;
+    f254 = 0;
+    vptr_00 = &g_vt_627428;
+    for (int i = 0; i < 4; i++) f1c8[i] = 0;
+    f20c = -1;
+    f210 = -1;
+    f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
+    if (a6)
+        Init_52D2E0(a1, a2, a3, a4, a5);
+    short k = field_08->f16;
+    if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
+        int y = (int)f3c;
+        int x = (int)f38;
+        f254 = field_0c->f90->M_45DA00(this, &g_77227c[y][x]);
+    }
+}
+#endif
+
 MATCH_FUNC(0x52F020)
 void S52F020::M_52F020(int a1)
 {
@@ -417,6 +484,99 @@ void C_vt627428::M_52C190(unsigned char v)
     field_4B = 1;
     field_49 = v;
 }
+
+// 0x52F480 / 0x52F510 — swap to / back from the foundation (construction
+// site) unit type: 0x52F480 clones the type (slot +0x20), zeroes its +0x3c /
+// +0x93 and unregisters from the obstruction map; 0x52F510 deletes the clone,
+// restores the owner's type (+0x74[id]) and re-registers the map cell.
+// Local vptr-carrying view (the shared header has no vtable); guest-only.
+#ifndef MATCHED_NATIVE
+extern int* g_77227c[];
+extern char g_655c58;
+#define VF52F(n) virtual void vf_##n();
+#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
+class Kind52F480 {
+public:
+    VF52F(00) VF52F(01) VF52F(02) VF52F(03) VF52F(04) VF52F(05) VF52F(06) VF52F(07)
+    virtual Kind52F480* Clone_20();                     // +0x20
+    char pad_04[0x10 - 4];
+    short f10;                                          // +0x10 type id
+    char pad_12[0x16 - 0x12];
+    short f16;                                          // +0x16 class
+    char pad_18[0x3c - 0x18];
+    float f3c;                                          // +0x3C
+    char pad_40[0x93 - 0x40];
+    unsigned char f93;                                  // +0x93
+};
+class KindDel52F510 { public: virtual ~KindDel52F510(); };
+struct Map52F480 { int M_45DA00(void* o, int* cell); void M_45DAB0(void* o); };
+struct World52F510 { char pad_00[0x10]; int time_10; };
+struct Own52F480 { char pad_00[0x74]; Kind52F480** kinds_74; char pad_78[0x8c - 0x78]; World52F510* world_8c; Map52F480* map_90; };
+class Obs52F480 { public: void M_49B660(void* o); void M_49BBB0(void* o); };
+extern Obs52F480* g_66db74;
+class C_vt627428_52F480 {
+public:
+    VF52F16(0) VF52F16(1) VF52F16(2) VF52F16(3) VF52F16(4)
+    VF52F(50) VF52F(51) VF52F(52) VF52F(53) VF52F(54) VF52F(55) VF52F(56) VF52F(57) VF52F(58) VF52F(59)
+    virtual void __cdecl Log_168(void* a);              // +0x168
+    char pad_04[0x08 - 4];
+    Kind52F480* field_08;         // +0x08
+    Own52F480* field_0c;          // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x114 - 0x40];
+    int field_114;                // +0x114
+    char pad_118[0x195 - 0x118];
+    char field_195;               // +0x195
+    char pad_196[0x1c4 - 0x196];
+    int field_1c4;                // +0x1C4
+    char pad_1c8[0x218 - 0x1c8];
+    float field_218;              // +0x218
+    char pad_21c;
+    char field_21d;               // +0x21D
+    char pad_21e[0x254 - 0x21e];
+    int field_254;                // +0x254
+    void Found_52F480();
+    void Unfound_52F510();
+};
+MATCH_FUNC(0x52F480)
+void C_vt627428_52F480::Found_52F480()
+{
+    if (!field_195 && field_218 == g_61C584 && !field_21d) {
+        Log_168(&g_655c58);
+        g_66db74->M_49BBB0(this);
+        field_08 = field_08->Clone_20();
+        field_195 = 1;
+        field_08->f3c = 0;
+        field_08->f93 = 0;
+        field_0c->map_90->M_45DAB0(this);
+        field_254 = 0;
+        field_21d = 1;
+    }
+}
+
+MATCH_FUNC(0x52F510)
+void C_vt627428_52F480::Unfound_52F510()
+{
+    if (field_195 && field_21d) {
+        int id = field_08->f10;
+        if (field_08)
+            delete (KindDel52F510*)field_08;
+        field_08 = field_0c->kinds_74[id];
+        field_195 = 0;
+        field_21d = 0;
+        short k = field_08->f16;
+        if (k != 0x33 && k != 0x36 && (!field_1c4 || k == 0x27)) {
+            int y = (int)y_3c;
+            int x = (int)x_38;
+            field_254 = field_0c->map_90->M_45DA00(this, &g_77227c[y][x]);
+        }
+        g_66db74->M_49B660(this);
+        field_114 = field_0c->world_8c->time_10;
+    }
+}
+#endif
 
 MATCH_FUNC(0x52F5D0)
 char C_vt627428::M_52F5D0(float amt)

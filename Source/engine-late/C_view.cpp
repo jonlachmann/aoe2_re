@@ -54,6 +54,71 @@ void C_view::Focus_5D2590(int on)
         g_66db7c->M_48A850(this->f78);
 }
 
+// 0x5D2DA0 — build the 256-entry edge tables: bits 0..3 of i are the side
+// neighbours, bits 4..7 the corners (a corner clears its two sides). The
+// sides give shapes 0x13/0x12/0x10/0x11, the corner nibble one more shape;
+// +0x8A4[i] is the bit mask of the shapes, +0x8A8[i*4..] the list.
+// WIP: logic and frame match; register allocation differs: the original keeps
+// b0 in memory ([esp+0x13]) and uses ebx as a zero register for the corner
+// clears (cmp al,bl / mov [..],bl, list fill via bl=0xFF); ours enregisters b0
+// in bl. Tried: char/bool/int flags, ~100 declaration orders, ternary/chained/
+// ==1 clear forms, list declared first/last (scratch brute force).
+WIP_FUNC(0x5D2DA0)
+void C_view::BuildEdges_5D2DA0()
+{
+    edge_mask_8a4 = (int*)operator new(0x400);
+    edge_list_8a8 = (unsigned char*)operator new(0x400);
+    for (int i = 0; i < 256; i++)
+    {
+        unsigned char b0 = i & 1;
+        unsigned char b1 = ((unsigned)i >> 1) & 1;
+        unsigned char b2 = ((unsigned)i >> 2) & 1;
+        unsigned char b3 = ((unsigned)i >> 3) & 1;
+        unsigned char b4 = ((unsigned)i >> 4) & 1;
+        unsigned char b5 = ((unsigned)i >> 5) & 1;
+        unsigned char b6 = ((unsigned)i >> 6) & 1;
+        unsigned char b7 = ((unsigned)i >> 7) & 1;
+        if (b4) { b0 = 0; b1 = 0; }
+        if (b5) { b1 = 0; b2 = 0; }
+        if (b6) { b2 = 0; b3 = 0; }
+        if (b7) { b3 = 0; b0 = 0; }
+        unsigned char list[4];
+        list[0] = 0xff;
+        list[1] = 0xff;
+        list[2] = 0xff;
+        list[3] = 0xff;
+        int n = 0;
+        if (b0) list[n++] = 0x13;
+        if (b1) list[n++] = 0x12;
+        if (b2) list[n++] = 0x10;
+        if (b3) list[n++] = 0x11;
+        switch ((i >> 4) & 0xf)
+        {
+        case 1: list[n++] = 0xc; break;
+        case 2: list[n++] = 4; break;
+        case 3: list[n++] = 0x17; break;
+        case 4: list[n++] = 0; break;
+        case 5: list[n++] = 0x15; break;
+        case 6: list[n++] = 0x19; break;
+        case 7: list[n++] = 0x1d; break;
+        case 8: list[n++] = 8; break;
+        case 9: list[n++] = 0x16; break;
+        case 10: list[n++] = 0x14; break;
+        case 11: list[n++] = 0x1c; break;
+        case 12: list[n++] = 0x18; break;
+        case 13: list[n++] = 0x1b; break;
+        case 14: list[n++] = 0x1a; break;
+        case 15: list[n++] = 0x1e; break;
+        }
+        int mask = 0;
+        for (int j = 0; j < n; j++)
+            mask |= 1 << list[j];
+        edge_mask_8a4[i] = mask;
+        for (int k = 0; k < 4; k++)
+            edge_list_8a8[i * 4 + k] = list[k];
+    }
+}
+
 // 0x5D3B30 — slot +0x0C (set position/size): base body, recompute the tile
 // grid and the back buffer, rebuild the three clip spans, clip the pointer.
 MATCH_FUNC(0x5D3B30)
@@ -190,6 +255,46 @@ void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
     if (this->map && g_6645c4->field_1DC != 0x15)
         this->map->M_47C740(x0, y0, x1, y1, 0x10);
     ((ViewVt*)this)->SetRedraw_20(1);
+}
+
+// 0x5D4190 — the +0x148 map rect clamped into the map (0 when unset, all -1);
+// sort orders the corners.
+MATCH_FUNC(0x5D4190)
+int C_view::GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort)
+{
+    *x0 = this->f148;
+    *y0 = this->f14c;
+    *x1 = this->f150;
+    *y1 = this->f154;
+    if (*x0 == -1 && *y0 == -1 && *x1 == -1 && *y1 == -1)
+        return 0;
+    if (*x0 < 0)
+        *x0 = 0;
+    else if (*x0 >= this->map->width)
+        *x0 = this->map->width - 1;
+    if (*y0 < 0)
+        *y0 = 0;
+    else if (*y0 >= this->map->height)
+        *y0 = this->map->height - 1;
+    if (*x1 < 0)
+        *x1 = 0;
+    else if (*x1 >= this->map->width)
+        *x1 = this->map->width - 1;
+    if (*y1 < 0)
+        *y1 = 0;
+    else if (*y1 >= this->map->height)
+        *y1 = this->map->height - 1;
+    if (sort) {
+        int a = *x0;
+        int b = *y0;
+        int c = *x1;
+        int d = *y1;
+        *x0 = a < c ? a : c;
+        *y0 = b < d ? b : d;
+        *x1 = a > c ? a : c;
+        *y1 = b > d ? b : d;
+    }
+    return 1;
 }
 
 extern int g_74079c;
@@ -826,6 +931,29 @@ int C_view::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char edg
 #else
     return 0;
 #endif
+}
+
+// 0x5D95E0 — cursor position (client coords when windowed, 16-bit wrapped),
+// offset by (dx, dy); 1 when it lies inside the clip rect +0x90..+0x9C.
+struct ViewMousePt { int x; int y; };
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(ViewMousePt* pt);
+extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, ViewMousePt* pt);
+MATCH_FUNC(0x5D95E0)
+int C_view::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
+{
+    GetCursorPos(pt);
+    if (render_area->sys->windowed_3d == 1) {
+        ScreenToClient(render_area->hwnd_04, pt);
+        if (pt->x > 0x7fff)
+            pt->x -= 0x10000;
+        if (pt->y > 0x7fff)
+            pt->y -= 0x10000;
+    }
+    pt->x += dx;
+    pt->y += dy;
+    if (pt->x >= clip_left && pt->x <= clip_right && pt->y >= clip_top && pt->y <= clip_bottom)
+        return 1;
+    return 0;
 }
 
 // 0x5D9680 — screen point (x, y) -> map tile (c, r) on the diamond grid.

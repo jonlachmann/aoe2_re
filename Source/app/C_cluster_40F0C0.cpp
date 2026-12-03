@@ -102,6 +102,211 @@ int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
     }
 }
 
+// Call a 12-byte action descriptor with its declared number of arguments.
+typedef void (__cdecl* Op2Fn1)(int);
+typedef void (__cdecl* Op2Fn2)(int, int);
+typedef void (__cdecl* Op2Fn3)(int, int, int);
+typedef void (__cdecl* Op2Fn4)(int, int, int, int);
+MATCH_FUNC(0x409EC0)
+void C_cluster_40F0C0_Op2::Call_409EC0(int a, int b, int c, int d)
+{
+    switch (argc_00) {
+    case 0:
+        fn_04();
+        break;
+    case 1:
+        ((Op2Fn1)fn_04)(a);
+        break;
+    case 2:
+        ((Op2Fn2)fn_04)(a, b);
+        break;
+    case 3:
+        ((Op2Fn3)fn_04)(a, b, c);
+        break;
+    case 4:
+        ((Op2Fn4)fn_04)(a, b, c, d);
+        break;
+    }
+}
+
+// Name registration helpers: insert {kind, id} under `name` and report
+// whether the stored entry is the one just inserted.
+MATCH_FUNC(0x40EBA0)
+int C_cluster_40F0C0::AddWord_40EBA0(const char* name, short id)
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_40F0C0_SymVal v;
+    v.kind = 1;
+    v.id = id;
+    return syms.Insert_52C7B0(name, &v)->id == v.id;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x40EBE0)
+int C_cluster_40F0C0::AddFlag_40EBE0(int ctx, const char* name)
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_40F0C0_SymVal v;
+    v.kind = 5;
+    v.id = 1;
+    return symtabs[ctx]->Insert_52C7B0(name, &v)->id == v.id;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x40EC20)
+int C_cluster_40F0C0::AddConst_40EC20(int a, const char* name, short value)
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_40F0C0_SymVal v;
+    v.kind = 2;
+    v.id = value;
+    return symtabs[a]->Insert_52C7B0(name, &v)->id == v.id;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x40EC60)
+int C_cluster_40F0C0::AddFlag_40EC60(const char* name)
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_40F0C0_SymVal v;
+    v.kind = 5;
+    v.id = 1;
+    return syms.Insert_52C7B0(name, &v)->id == v.id;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x40ECA0)
+int C_cluster_40F0C0::AddConst_40ECA0(const char* name, short id)
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_40F0C0_SymVal v;
+    v.kind = 2;
+    v.id = id;
+    return syms.Insert_52C7B0(name, &v)->id == v.id;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x40ECE0)
+int C_cluster_40F0C0::AddOp_40ECE0(const char* name, int kind, int argc, int fn)
+{
+#ifndef MATCHED_NATIVE
+    int r = AddOp_40E060(kind, argc, fn);
+    if (r == -1)
+        return 0;
+    C_cluster_40F0C0_SymVal v;
+    v.kind = 3;
+    v.id = r;
+    return syms.Insert_52C7B0(name, &v)->id == v.id;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x40ED40)
+int C_cluster_40F0C0::AddAction_40ED40(const char* name, unsigned char a, int b)
+{
+#ifndef MATCHED_NATIVE
+    int r = AddAction_40E0B0(a, b);
+    if (r == -1)
+        return 0;
+    C_cluster_40F0C0_SymVal v;
+    v.kind = 0;
+    v.id = r;
+    return syms.Insert_52C7B0(name, &v)->id == v.id;
+#else
+    return 0;
+#endif
+}
+
+#pragma intrinsic(memset)
+// Parse a rule file: reset the parser state and include stack, load it.
+MATCH_FUNC(0x40EEA0)
+int C_cluster_40F0C0::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), int a4)
+{
+#ifndef MATCHED_NATIVE
+    int i;
+    field_1D8 = ctx;
+    field_3FC = a4;
+    fn_F70 = fn;
+    field_1DC = 0;
+    field_1E0 = 1;
+    inc_depth = 0;
+    field_EA4 = 0;
+    memset(inc, 0, sizeof(inc));
+    memset(cond_stack, 0, sizeof(cond_stack));
+    Reset_410530();
+    if (!Load_40EF50(name))
+        return 0;
+    if (field_1DC == 0) {
+        Error_410570(0x12, 0);
+        return 0;
+    }
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+#pragma function(memset)
+// Open `name` (resolved through fn_F70) and parse top-level forms until EOF.
+MATCH_FUNC(0x40EF50)
+int C_cluster_40F0C0::Load_40EF50(const char* name)
+{
+#ifndef MATCHED_NATIVE
+    char path[0x108];
+    name_3f4 = name;
+    fn_F70(path, (char*)name);
+    file = (C_cluster_40F0C0_File*)fopen(path, (const char*)0x64d2b4);
+    if (!file) {
+        Error_410570(1, 0);
+        return 0;
+    }
+    int depth = field_EA4;
+    cur = line;
+    line[0] = 0;
+    line_no = 0;
+    int r = Next_40F1F0();
+    while (r == 2) {
+        if (state == 1) {
+            if (!Directive_40FCD0()) {
+                fclose((FILE*)file);
+                return 0;
+            }
+        } else if (state != 2) {
+            Error_410570(0xf, 0);
+            fclose((FILE*)file);
+            return 0;
+        } else {
+            if (!Form_40F8D0()) {
+                fclose((FILE*)file);
+                return 0;
+            }
+        }
+        r = Next_40F1F0();
+    }
+    fclose((FILE*)file);
+    if (!r)
+        return 0;
+    if (depth != field_EA4) {
+        Error_410570(10, 0);
+        return 0;
+    }
+    return 1;
+#else
+    return 0;
+#endif
+}
+
 // Name lookup: the current context's table first, then the global one.
 MATCH_FUNC(0x40F130)
 C_cluster_40F0C0_Sym* C_cluster_40F0C0::Lookup_40F130(const char* name, int kind)
@@ -797,5 +1002,33 @@ int C_cluster_40F0C0::Rule_4101D0()
     return 1;
 #else
     return 0;
+#endif
+}
+
+// Leave an #include level: restore the outer file's reader state.
+MATCH_FUNC(0x410390)
+void C_cluster_40F0C0::Pop_410390()
+{
+#ifndef MATCHED_NATIVE
+    int d = --inc_depth;
+    file = inc[d].file;
+    name_3f4 = inc[d].name;
+    cur = inc[d].cur;
+    line_no = inc[d].line_no;
+    strcpy(line, inc[d].line);
+#endif
+}
+
+// Enter an #include level: save the current file's reader state.
+MATCH_FUNC(0x410430)
+void C_cluster_40F0C0::Push_410430()
+{
+#ifndef MATCHED_NATIVE
+    inc[inc_depth].file = file;
+    inc[inc_depth].name = name_3f4;
+    inc[inc_depth].cur = cur;
+    inc[inc_depth].line_no = line_no;
+    strcpy(inc[inc_depth].line, line);
+    inc_depth++;
 #endif
 }

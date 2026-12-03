@@ -51,7 +51,7 @@ struct List55FA40 {
     }
 };
 
-struct Type55FA40 { char pad[0x10]; short f10; };
+struct Type55FA40 { char pad[0x10]; short f10; char pad_12[0x16 - 0x12]; short f16; char pad_18[0x180 - 0x18]; short f180; };
 struct Info55FA40 { char pad[0x9c]; int f9c; };
 struct Obj55FA40;
 class World55FA40 {
@@ -118,14 +118,21 @@ public:
     GPTR(Rec55FA40) recs_2bc;   // +2BC
     char pad_2c0[0x300 - 0x2c0];
     Grid55FA40 grid_300;        // +300
-    char pad_301[0x2060 - 0x301];
+    char pad_301[0x120c - 0x301];
+    char name_120c[0x104];      // +120C AI file name (0x55D4E0)
+    char pad_1310[0x2060 - 0x1310];
     List55FA40 list_2060;       // +2060
     List55FA40 list_2070;       // +2070
     List55FA40 list_2080;       // +2080
 
+    int Init_55D4E0();
     int IsSet_55EAD0(int x, int y);
     void Clear_55EB20(int x, int y);
     int Count_55F0E0(int b, int type);
+    int Find_55F170(int id);
+    int Add_55F9B0(void* obj);
+    int Add_55FA40(int id, short type, short cls, int x, int y, int z, char player, int hp,
+                   int a9, int a10, float a11, float a12, float a13);
     int M_5605B0(Obj55FA40* o);
     int M_5606A0(Obj55FA40* o);
     int Map_560E10(int id);

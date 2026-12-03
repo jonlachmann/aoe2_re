@@ -1,0 +1,63 @@
+// C_vt61D460 — "Diplomacy AI" module (vtable 0x61D460, id 0x3EB), derived from
+// the AI module base C_vt61D608 (ctor 0x411450). Per-player tables indexed by
+// player number 1..N-1: +0xF4 and +0x11C (both default 0x31) and +0x144 flags.
+#pragma once
+
+#include "Function.hpp"
+#include "C_vt61D604.hpp"
+
+// Per-player record in the scenario's player array (+0x4C).
+struct P61D460Rec {
+    char pad_00[0x84];
+    struct R61D460* field_84;     // +0x84 (0x4A2060 getter)
+    char pad_88[0xa2 - 0x88];
+    unsigned char field_a2;       // +0xA2
+};
+struct R61D460 { int Get_4A2060(); };
+
+struct S61D460Scen {
+    char pad_00[0x48];
+    short count_48;               // +0x48 player count
+    char pad_4a[0x4c - 0x4a];
+    P61D460Rec** players_4c;      // +0x4C
+};
+
+struct W61D460 {
+    char pad_00[0x8c];
+    S61D460Scen* scen_8c;         // +0x8C
+    char pad_90[0x9c - 0x90];
+    int field_9c;                 // +0x9C (own/gaia player number)
+    char pad_a0[0xd4 - 0xa0];
+    unsigned char* field_d4;      // +0xD4 per-player byte table
+};
+
+class T61D460Player {
+public:
+    virtual void p_0(); virtual void p_1(); virtual void p_2(); virtual void p_3();
+    virtual void p_4(); virtual void p_5(); virtual void p_6(); virtual void p_7();
+    virtual void p_8(); virtual void p_9(); virtual void p_10(); virtual void p_11();
+    virtual void p_12(); virtual void p_13(); virtual void p_14(); virtual void p_15();
+    virtual void p_16(); virtual void p_17(); virtual void p_18(); virtual void p_19();
+    virtual void p_20(); virtual void p_21();
+    virtual int V_58(int player);  // +0x58
+    char pad_04[0xf0 - 4];
+    W61D460* world_f0;            // +0xF0
+};
+
+class C_vt61D460 : public C_vt61D608 {
+public:
+    T61D460Player* player_f0;     // +0xF0
+    int field_f4[10];             // +0xF4
+    int field_11c[10];            // +0x11C
+    unsigned char field_144[10];  // +0x144
+
+    C_vt61D460* Init_40CA70(int a1, int a2);
+    int Get_40CCC0(int p, int kind);
+    void Set_40CE70(int p, int kind, int v);
+    int M_40CF70(int p);
+    int M_40D030(int a1, int a2, int a3, int a4);
+    int M_40D160(int a1, int a2);
+    int M_40D230(int p);
+    int M_40D280(int p);
+    int M_40D2D0(int p);
+};

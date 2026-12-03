@@ -1139,6 +1139,20 @@ int Get_5562D0()
     return *(int*)(((char*)ADDR(g_741f60)) + 0x1320);
 }
 
+// 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
+// 0x741F58 table (0x411B40).
+class S5566D0Table { public: int M_411B40(int a, int b); };
+extern S5566D0Table* g_741f58;
+MATCH_FUNC(0x5566D0)
+int Get_5566D0(int b)
+{
+#ifndef MATCHED_NATIVE
+    return g_741f58->M_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
+#else
+    return 0;
+#endif
+}
+
 extern int* g_741f5c;
 MATCH_FUNC(0x5566F0)
 int Get_5566F0()

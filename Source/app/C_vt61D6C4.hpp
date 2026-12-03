@@ -7,5 +7,15 @@
 
 class C_vt61D6C4 {
 public:
+    void* vtbl_00;                // +0x00
+    int field_04;                 // +0x04
+    int field_08;                 // +0x08
+    int value_0c[8];              // +0x0C
+    int field_2c[8];              // +0x2C
+    int field_4c[8];              // +0x4C
+    int count_6c;                 // +0x6C
+
     void Init_4118B0();
+    C_vt61D6C4* Init_411840(int n);
+    void Add_4118E0(int index, int v);
 };

@@ -30,6 +30,40 @@ extern char g_664544;
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
+// 0x526890 — constructor (6 args): field defaults, vtable 0x627094, then
+// Init_526E10(u, o, x, y, z) when `init`. The vtable is a literal store in
+// the middle of the field stores, so it is written through a vptr-only view.
+extern char g_vt_627094;
+class C_vt627094_526890 {
+public:
+    void* vptr;
+    C_vt627094_526890* Init_526890(T627094Unit* u, T627094Owner* o, float x, float y, float z, int init);
+};
+MATCH_FUNC(0x526890)
+C_vt627094_526890* C_vt627094_526890::Init_526890(T627094Unit* u, T627094Owner* o, float x, float y, float z, int init)
+{
+    C_vt627094* t = (C_vt627094*)this;
+    t->field_70 = -1;
+    t->field_10 = 0;
+    t->field_78 = -1;
+    t->field_14 = 0;
+    t->field_50 = 0;
+    t->field_54 = 0;
+    t->field_5c = 0;
+    t->field_60 = 0;
+    t->field_64 = 0;
+    t->field_6c = 0;
+    t->field_74 = 0;
+    t->field_75 = 0;
+    t->field_76 = 0;
+    t->field_7c = 0;
+    vptr = &g_vt_627094;
+    t->field_58 = 0;
+    if (init)
+        t->Init_526E10(u, o, x, y, z);
+    return this;
+}
+
 class Td526980 {
 public:
     void Other_526980();
@@ -59,6 +93,77 @@ public:
 };
 class T627094Del { public: virtual ~T627094Del(); };
 extern float g_61c584;
+
+// 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
+// 0x52AA10 teardown, return carried attributes, delete the sprite, detach
+// from owner/map/grid/obstruction lists, the attached objects and the group
+// (+0x78, world 0x5EB0F0 -> 0x46BE70), free +0x6c and the +0x5c buffer.
+// The destructor symbol carries the address in its class name.
+class T627094Group { public: char pad_00[0xf4]; int field_f4; void M_46BE70(int id); };
+class T627094GroupWorld { public: T627094Group* M_5EB0F0(int id); };
+class C_vt627094_526980 {
+public:
+    virtual void v00(int flags);
+    ~C_vt627094_526980();
+};
+MATCH_FUNC(0x526980)
+C_vt627094_526980::~C_vt627094_526980()
+{
+    C_vt627094* t = (C_vt627094*)this;
+    t->M_52AA10();
+    if (t->field_0c) {
+        if (t->field_48 < 3)
+            t->M_527680();
+        if (t->field_48 < 7)
+            t->field_0c->field_84->M_5D0760(t);
+    }
+    if (t->field_18) {
+        delete (T627094Del*)t->field_18;
+        t->field_18 = 0;
+    }
+    if (t->field_0c) {
+        if (t->field_36 & 1)
+            t->field_0c->M_4AD860(t);
+        t->field_0c->V114(t, t->field_49, t->field_4a, t->field_58);
+        t->field_0c = 0;
+    }
+    if (t->field_1c && !t->field_1c->field_0f) {
+        ((T627094World*)g_6645c4->field_41c)->field_34->Remove_482760(t->field_1c, t);
+        t->field_1c = 0;
+    }
+    if (t->field_08 && t->field_08->field_3c > g_61c584 && !t->field_7c)
+        g_66db74->M_49BBB0(t);
+    if (t->field_54)
+        g_66db74->M_49C1D0(t);
+    if (t->field_20) {
+        t->field_20->field_24->Remove_49AE60(t);
+        t->field_20 = 0;
+    }
+    if (t->field_24) {
+        for (int i = t->field_24->count - 1; i >= 0; i--)
+            t->field_24->items[i]->VE4();
+        delete t->field_24;
+        t->field_24 = 0;
+    }
+    if (t->field_78 != -1) {
+        T627094GroupWorld* w = (T627094GroupWorld*)g_6645c4->field_41c;
+        T627094Group* g = w->M_5EB0F0(t->field_78);
+        if (g)
+            g->M_46BE70(t->field_04);
+    }
+    if (t->field_6c) {
+        delete t->field_6c;
+        t->field_6c = 0;
+    }
+    if (t->field_5c) {
+        sub_5F90B0(t->field_5c);
+        t->field_5c = 0;
+    }
+    t->field_60 = 0;
+    t->field_64 = 0;
+}
+
+// (0x526CA0 — see the comment above the helper classes.)
 MATCH_FUNC(0x526CA0)
 void C_vt627094::Destroy_526CA0()
 {
@@ -192,6 +297,26 @@ void C_vt627094::M_5275B0()
             if (field_08->field_72[i] >= 0)
                 field_0c->V78(field_08->field_72[i], field_08->field_78[i], 0);
         }
+    }
+}
+
+// 0x527620 — hand the unit type's mode-2 attribute slots to the owner.
+MATCH_FUNC(0x527620)
+void C_vt627094::M_527620()
+{
+    for (int i = 0; i < 3; i++) {
+        if (field_08->field_90[i] == 2 && field_08->field_72[i] >= 0)
+            field_0c->V78(field_08->field_72[i], field_08->field_78[i], 0);
+    }
+}
+
+// 0x527680 — take the mode-2 attribute slots back from the owner.
+MATCH_FUNC(0x527680)
+void C_vt627094::M_527680()
+{
+    for (int i = 0; i < 3; i++) {
+        if (field_08->field_90[i] == 2 && field_08->field_72[i] >= 0)
+            field_0c->V78(field_08->field_72[i], -field_08->field_78[i], 0);
     }
 }
 
@@ -750,6 +875,48 @@ char C_vt627094::Sound_52BDB0(int a, int b)
     if (e)
         return e->M_5EC090(a, b);
     return 0;
+}
+
+// 0x52BEA0 — 0x52BDB0 at the object's own tile position.
+// Remaining diff: same as 0x52BDB0: the original holds &field_70 in edi from
+// entry and loads the +0x6e table entry before +0x5e. Tried: int* id local,
+// proto/unit locals, entry/table locals, short index, ternary.
+WIP_FUNC(0x52BEA0)
+char C_vt627094::Sound_52BEA0()
+{
+    T627094SoundEntry* e;
+    if (field_70 == -1) {
+        int entry = field_0c->field_8c->field_60[field_08->field_6e];
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, field_0c->field_8c->field_5e, &field_70);
+    } else
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC6E0(field_70);
+    if (e)
+        return e->M_5EC090((int)field_38, (int)field_3c);
+    return 0;
+}
+
+// 0x52C040 — 1 when the object's group (+0x78) exists and has +0xf4 set.
+MATCH_FUNC(0x52C040)
+int C_vt627094::HasGroup_52C040()
+{
+    int r = 0;
+    if (field_78 != -1) {
+        T627094Group* g = ((T627094GroupWorld*)field_0c->field_8c)->M_5EB0F0(field_78);
+        if (g && g->field_f4)
+            r = 1;
+    }
+    return r;
+}
+
+// 0x52C130 — mark the map rectangle covered by the unit's footprint
+// (radius +0x34/+0x38, height +0x3c) via map 0x47C740.
+MATCH_FUNC(0x52C130)
+void C_vt627094::Set_52C130()
+{
+    T627094Unit* u = field_08;
+    field_0c->field_8c->field_34->M_47C740((int)(field_38 - u->field_34) - 1,
+        (int)(field_3c - u->field_38) - (int)u->field_3c - 1,
+        (int)(u->field_34 + field_38), (int)(u->field_38 + field_3c), 0);
 }
 
 // Set the facing byte and re-orient the sprite at the current tile position.

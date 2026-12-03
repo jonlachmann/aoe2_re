@@ -1094,13 +1094,26 @@ void S4106F0::M_4106F0()
 class S411AF0 {
 public:
     void M_411AF0(int a, int b);
+    int M_411B40(int a, int b);
 };
+struct T411B40 { char pad_00[0x10]; unsigned int field_10; };
 
 MATCH_FUNC(0x411AF0)
 void S411AF0::M_411AF0(int a, int b)
 {
     int idx = b + a * 10;
     *(int*)((char*)this + idx * 4 - 0x28) = -1;
+}
+
+// 0x411B40 — entry (b + 10*a) of the same table: 0 if unset (-1), else
+// whether the owner's +0x10 counter has reached it.
+MATCH_FUNC(0x411B40)
+int S411AF0::M_411B40(int a, int b)
+{
+    unsigned int v = *(unsigned int*)((char*)this + (b + a * 10) * 4 - 0x28);
+    if (v == (unsigned int)-1)
+        return 0;
+    return (*(T411B40**)this)->field_10 >= v;
 }
 
 // sub_41F5F0 (VA 0x41F5F0, 0x11 bytes) - member: calls the global function

@@ -22,6 +22,19 @@ Sd40B520* Sd40B520::D_40B520(int flags)
     return this;
 }
 
+MATCH_FUNC(0x40B540)
+C_vt61D380* C_vt61D380::Init_40B540(float x, float y, float z, int a4, int a5, int a6, int a7, char* name)
+{
+    this->Init_409FD0(a7, -1, -1, name, x, y, z, a4, a5, a6);
+    this->vtbl_00 = (void*)0x61d380;
+    this->next_6c = 0;
+    this->prev_70 = 0;
+    this->field_74 = 0;
+    this->field_78 = 0;
+    this->field_7c = 0;
+    return this;
+}
+
 MATCH_FUNC(0x40B5E0)
 void C_vt61D380::Init_40B5E0()
 {

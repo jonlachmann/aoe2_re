@@ -65,6 +65,7 @@ public:
     C_cluster_525610* Init_525080(int fd, T525Pal** pals, T525Pal** table);
     void Link_525610(C_cluster_525610** sprites);
     void Set_525870(int unused);
+    void Sound_525880(short from, short to, short facing, class T525880Unit* u, int pan, int vol);
     bool Frame_525A40(int a1, int a2, int* frame);
     void Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char a7);
     int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9);

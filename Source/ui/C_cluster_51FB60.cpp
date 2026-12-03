@@ -104,3 +104,15 @@ void C_cluster_51FB60::Play_51FF10(int mode, int pan, int volume, short civ, sho
     }
 #endif
 }
+
+// 0x5200A0 — stop every item wave that is still playing.
+MATCH_FUNC(0x5200A0)
+void C_cluster_51FB60::Stop_5200A0()
+{
+    if (count_02 > 0) {
+        for (int i = 0; i < count_02; i++) {
+            if (items_04[i].wave_1c && items_04[i].wave_1c->IsPlaying_520C40())
+                items_04[i].wave_1c->Stop_520BA0();
+        }
+    }
+}

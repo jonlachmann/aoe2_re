@@ -140,12 +140,14 @@ struct ViewRect {
 struct ViewDrawSys {
     char pad_00[0x3c];
     unsigned char f3c;            // +0x3C
+    unsigned char windowed_3d;    // +0x3D (0x5D95E0: 1 = map to client coords)
 };
 
 // TDrawArea subset used by view::draw.
 struct ViewDrawArea {
     ViewDrawSys* sys;             // +0x00
-    char pad_04[0x18 - 0x04];
+    void* hwnd_04;                // +0x04
+    char pad_08[0x18 - 0x08];
     int width;                    // +0x18
     int height;                   // +0x1C
     char pad_20[0x28 - 0x20];
@@ -465,11 +467,15 @@ public:
     int f354;                     // +0x354
     char pad_358[0x360 - 0x358];
     int f360;                     // +0x360
+    char pad_364[0x8a4 - 0x364];
+    int* edge_mask_8a4;           // +0x8A4 256 bit masks of the edge shapes (0x5D2DA0)
+    unsigned char* edge_list_8a8; // +0x8A8 256 x 4 edge shape ids, 0xFF = none (0x5D2DA0)
 
     int Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                      char* name);
     void Sub_5D25C0();
     void Sub_5D28D0();
+    void BuildEdges_5D2DA0();     // 0x5D2DA0
     void Focus_5D2590(int on);    // slot +0xD0
     void SetPos_5D3B30(int x, int y, int w, int h);   // slot +0x0C
     int Sub_5D3CF0();
@@ -477,6 +483,7 @@ public:
     void SetTable_5D4000(ViewObjTable* t);
     void SetWorld_5D40C0(ViewWorld* w);
     void SetRect_5D40F0(int x0, int y0, int x1, int y1);
+    int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort);
     int Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8);  // slot +0xF0
     void Draw_5D46C0();
     void Sub_5D42B0(ViewRect* dst, ViewRect* src, int dx, int dy);
@@ -496,6 +503,7 @@ public:
                             ViewPoint* pt, int a4, short* a8, short* a9,
                             ViewObject* prev, char flag);
     int Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1);
+    int MouseIn_5D95E0(struct ViewMousePt* pt, int dx, int dy);
     int Tile_5D9680(int x, int y, int* out_c, int* out_r);
     int Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
     int Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out);

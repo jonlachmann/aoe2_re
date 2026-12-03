@@ -40,18 +40,28 @@ struct R42AE50Row18 {
 
 class C_global_66451C {
 public:
-    char pad_00[0x1c];
+    char pad_00[0x4];
+    GPTR(char) field_4;           // +0x04 host options block (0x42FAE0)
+    char pad_08[0x1c - 0x8];
     int field_1c;                 // +0x1C (0x42D5B0)
-    char pad_20[0x10e0 - 0x20];
+    char pad_20[0x10c8 - 0x20];
+    unsigned int field_10c8;      // +0x10C8 turn (0x42F5F0)
+    char pad_10cc[0x10e0 - 0x10cc];
     int field_10e0;               // +0x10E0 notify id (0x4316A0)
-    char pad_10e4[0x12c8 - 0x10e4];
+    int field_10e4;               // +0x10E4 (0x42F5F0)
+    char pad_10e8[0x12c8 - 0x10e8];
     GPTR(char) field_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
     GPTR(char) field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
     char pad_12d0[0x12d8 - 0x12d0];
     unsigned short count_12d8;    // +0x12D8 player/slot count
-    char pad_12da[0x130c - 0x12da];
+    char pad_12da[0x12dc - 0x12da];
+    unsigned char guid_12dc[0x10]; // +0x12DC GUID (0x42D0D0)
+    char pad_12ec[0x12fc - 0x12ec];
+    unsigned char guid_12fc[0x10]; // +0x12FC GUID (0x42D0D0)
     int field_130c;               // +0x130C window handle (0x428470)
-    char pad_1310[0x1348 - 0x1310];
+    char pad_1310[0x1318 - 0x1310];
+    unsigned char guid_1318[0x10]; // +0x1318 GUID compared with +0x12FC/+0x12DC (0x42D0D0)
+    char pad_1328[0x1348 - 0x1328];
     int arr_1348[20];             // +0x1348..+0x1398
     int arr_1398[19];             // +0x1398..+0x13E4
     int a_13e4[10];               // +0x13E4, cleared per slot by 0x42AE00
@@ -69,7 +79,8 @@ public:
     char pad_1600[0x160c - 0x1600];
     int field_160c;               // +0x160C log handle (0x4378C0)
     GPTR(C_cluster_423AC0) field_1610; // +0x1610 player settings (0x423AC0) [mD]
-    char pad_1614[0x17e4 - 0x1614];
+    unsigned int field_1614;      // +0x1614 world time of the last settings check (0x426420)
+    char pad_1618[0x17e4 - 0x1618];
     int field_17e4;               // +0x17E4 file handle (-1 = closed)
     char pad_17e8[0x17f8 - 0x17e8];
     int field_17f8;               // +0x17F8
@@ -107,7 +118,9 @@ public:
     int array_1fb4[10];           // +0x1FB4 player-data state 0..6 (0x42F130)
     char pad_1fdc[0x2008 - 0x1fdc];
     int field_2008;               // +0x2008
-    char pad_200C[0x267C - 0x200C];
+    char pad_200C[0x2010 - 0x200C];
+    int field_2010;               // +0x2010 host options size (0x42FAE0)
+    char pad_2014[0x267C - 0x2014];
     int array_267C[10];           // +0x267C (0x432B30)
     int field_26a4;               // +0x26A4
     char pad_26a8[0x2c44 - 0x26a8];
@@ -115,13 +128,18 @@ public:
     char pad_2c48[0x352c - 0x2c48];
     int field_352c;               // +0x352C name marker
     char text_3530[0x100];        // +0x3530 copied name buffer
-    char pad_3630[0x47c4 - 0x3630]; // 0x4308C0 clears bytes at +0x3860 + i*0x20C
+    char pad_3630[0x4700 - 0x3630]; // 0x4308C0 clears bytes at +0x3860 + i*0x20C
+    int field_4700;               // +0x4700 game screen (app +0x149C) after a settings check (0x426420)
+    char pad_4704[0x47c4 - 0x4704];
     // sizeof == 0x47C4 (operator new size of the 0x425750 object)
 
     void M_425650(int a1);        // 0x425650
     void M_425680(int a1);        // 0x425680
     void M_4256A0(int a1);        // 0x4256A0
+    int M_4263E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
+    int M_426420();               // 0x426420 settings check
     void M_4266B0(int a1);        // 0x4266B0
+    int M_426740(unsigned int t); // 0x426740
     void M_427120();              // lifted callee at 0x427120
     void M_427550(int a1, char* a2, int a3, int a4, int a5, int a6);
     void M_428460(int a1);        // 0x428460
@@ -134,10 +152,16 @@ public:
     void M_42D1D0();              // 0x42D1D0
     int M_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
     int M_42D490();               // 0x42D490 [mD]
-    int M_42D580(int player);     // 0x42D580 player state (2 = human, 4 = ...)
+    int M_42D0D0();               // 0x42D0D0 session status code 1..15
+    int M_42D210();               // 0x42D210 field_1e38 == 4 (S42D210 in free_game.cpp)
+    int M_42D580(unsigned int player); // 0x42D580 player state (2 = human, 4 = ...)
     void M_42F540(int player, int* a2, int* civ, unsigned int* slot, int* ready,
                   int* color, int* team, int* a8, int* a9); // 0x42F540
     int M_42F5C0(int player);     // 0x42F5C0
+    int M_42F5F0();               // 0x42F5F0
+    int M_42F640();               // 0x42F640
+    int M_42FAE0(char* buf, unsigned int len); // 0x42FAE0 host options block
+    void M_42FB90();              // 0x42FB90
     int M_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
     int M_42DB70(int player);     // 0x42DB70
     int M_42DBB0();               // 0x42DBB0

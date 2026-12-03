@@ -38,6 +38,7 @@ struct T627094Map {
     char pad_8eb6[0x8eec - 0x8eb6];
     class T627094Sounds* field_8eec; // +0x8eec
     void M_482270(short* sx, short* sy, float x, float y, float z, int a, int b);
+    void M_47C740(int x0, int y0, int x1, int y1, int a);
 };
 
 class T627094Proto {
@@ -244,15 +245,23 @@ public:
     short field_4c;               // +0x4c
     unsigned char field_4e;       // +0x4e
     unsigned char field_4F;       // +0x4F
-    char pad_50[0x54 - 0x50];
+    int field_50;                 // +0x50
     int field_54;                 // +0x54
     int field_58;                 // +0x58
-    char pad_5c[0x68 - 0x5c];
+    void* field_5c;               // +0x5c owned buffer (operator delete)
+    int field_60;                 // +0x60
+    int field_64;                 // +0x64
     unsigned char field_68;       // +0x68
     char pad_69[0x6c - 0x69];
     class T627094Del* field_6c;   // +0x6c
     int field_70;                 // +0x70 sound id (-1 none)
-    char pad_74[0x80 - 0x74];
+    unsigned char field_74;       // +0x74
+    unsigned char field_75;       // +0x75
+    unsigned char field_76;       // +0x76
+    char pad_77;
+    int field_78;                 // +0x78 linked object id (-1 none)
+    unsigned char field_7c;       // +0x7c
+    char pad_7d[0x80 - 0x7d];
     char field_80[0xa8 - 0x80];   // +0x80
     T627094Hit* field_a8;         // +0xa8
     char pad_ac[0xc0 - 0xac];
@@ -260,6 +269,10 @@ public:
 
     int Other_52C190(int v);
 
+    void M_52AA10();
+    char Sound_52BEA0();
+    int HasGroup_52C040();
+    void M_527620();
     void M_527680();
     void Set_52C130();
     T627094Sprite* NewSprite_527500();

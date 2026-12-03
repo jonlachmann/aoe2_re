@@ -72,6 +72,7 @@ public:
 
     int Hook_520170(int a1, int a2);    // DirectSound init at 0x520170
     int M_520510();                     // mixer volume probe at 0x520510
+    int M_520470(class C_cluster_520720* s, int a);
     int Reset_520130();
     C_cluster_5200F0* M_5200F0(int a1, int a2);
 };

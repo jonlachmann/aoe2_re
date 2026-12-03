@@ -28,5 +28,7 @@ public:
     void SetVolume_520BE0(int vol);
     void SetPan_520C10(int pan);
     int IsPlaying_520C40();
+    void Stop_520BA0();
+    int Play_520C90(int a);
     C_cluster_520720* M_520720(int a1, int a2, int a3);
 };

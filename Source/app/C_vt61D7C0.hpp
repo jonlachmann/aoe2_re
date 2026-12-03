@@ -4,8 +4,14 @@
 #pragma once
 
 #include "Function.hpp"
+#include "C_vt61D604.hpp"
 
-class C_vt61D7C0 {
+// "Trade AI" module (id 0x3F2), derived from the AI module base.
+class C_vt61D7C0 : public C_vt61D608 {
 public:
+    int field_f0;                 // +0xF0
+
+    C_vt61D7C0* Init_411B70(int a1, int a2);
     int M_411C20(int unused);
+    static int __cdecl Classify_411C30(int id, int kind);
 };

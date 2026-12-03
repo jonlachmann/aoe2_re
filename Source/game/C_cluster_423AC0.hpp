@@ -12,7 +12,8 @@ public:
     int field_8;                  // +0x08
     char pad_c[0x14 - 0xc];
     unsigned char field_14;       // +0x14
-    char pad_15[0x524 - 0x15];
+    char pad_15[0x420 - 0x15];
+    char text_420[0x104];         // +0x420 (copied by 0x426420)
     int field_524;                // +0x524
     int field_528;                // +0x528 (0x4F0A50 game screen, via g_664520+0x1610)
     int field_52c;                // +0x52C
@@ -24,6 +25,8 @@ public:
     int field_544;                // +0x544
 
     void M_4241B0();
+    int M_424430(int* a1, int* a2, int* a3); // 0x424430
+    int M_4243A0(int a1, int a2, unsigned int a3); // 0x4243A0
     void M_4242F0();
     void M_423AC0();
 };

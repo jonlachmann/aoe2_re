@@ -10,6 +10,7 @@ extern void (__stdcall *g_61C288)(void* a1, int a2, int a3);
 class T48B490 {
 public:
     void Hook_48B490();
+    void M_48B4F0();
 };
 
 MATCH_FUNC(0x41F920)
@@ -23,5 +24,36 @@ void C_vt61DF78::M_41F920()
             ((T48B490*)field_1E8)->Hook_48B490();
         }
         field_1f4 = 0;
+    }
+}
+
+// 0x41F980 — choose the system or the game cursor: with +0x74 set the
+// argument decides (+0x1F8), else the system one. Game cursor: clear the
+// window class cursor and show the +0x1E8 pointer (0x48B4F0 while the latch
+// +0x1F4 is set, else 0x48B490); system cursor: 0x48B490, then restore the
+// latched +0x1FC cursor (or none).
+MATCH_FUNC(0x41F980)
+void C_vt61DF78::M_41F980(int show)
+{
+    if (field_74 != 0)
+        field_1f8 = show;
+    else
+        field_1f8 = 1;
+    if (field_74 != 0 && field_1f8 == 0) {
+        g_61C284(0);
+        g_61C288(field_28, -0xc, 0);
+        if (field_1f4 != 0)
+            ((T48B490*)field_1E8)->M_48B4F0();
+        else
+            ((T48B490*)field_1E8)->Hook_48B490();
+        return;
+    }
+    ((T48B490*)field_1E8)->Hook_48B490();
+    if (field_1f4 != 0) {
+        g_61C284(field_1fc);
+        g_61C288(field_28, -0xc, field_1fc);
+    } else {
+        g_61C284(0);
+        g_61C288(field_28, -0xc, 0);
     }
 }

@@ -37,6 +37,14 @@ public:
     void* Alloc_487760();
 };
 
+// 0x4876F0 — allocate the block's storage (size * count dwords).
+MATCH_FUNC(0x4876F0)
+bool T487760Block::Init_4876F0(int size, int count)
+{
+    data = (char*)operator new(size * count * 4);
+    return true;
+}
+
 // 0x487760 — pop an element; when the free stack is empty grow it (inline
 // Reserve: the per_block argument is loaded before free_cap), allocate a new
 // block and push all its elements. Zero-fills when +0x18 is set.

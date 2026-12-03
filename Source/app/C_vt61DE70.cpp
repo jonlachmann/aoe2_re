@@ -13,6 +13,36 @@ class Sd41AD00 {
 public:
     Sd41AD00* D_41AD00(int flags);
 };
+// 0x41AC60 — constructor: vtable, graphic, a random start frame for
+// graphics flagged 4 (rand() * frames / 0x7FFF, clamped to the last frame),
+// and with `shadow` the graphic's 0x525880 setup at (a2, a3).
+extern int __cdecl rand_5FCA45();
+class G41AC60 { public: void M_525880(int a1, int a2, int a3, int a4, int a5, int a6); };
+// WIP: original keeps `gfx` in eax and copies it to edi only inside the
+// frame branch (mov edi,eax after the flag test); ours holds it in edi from
+// entry (tried param vs local, field_04 reads, short temp).
+WIP_FUNC(0x41AC60)
+C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow)
+{
+    *(int*)this = 0x61de70;
+    *((unsigned char*)this + 8) = 1;
+    field_04 = gfx;
+    field_0C = 0;
+    field_10 = 0;
+    field_14 = 0;
+    field_16 = 0;
+    if (((C_vt61DEB8_Gfx*)gfx)->flags & 4) {
+        C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)gfx;
+        field_14 = (unsigned short)(rand_5FCA45() * g->frames / 0x7fff);
+        if ((short)field_14 >= g->frames)
+            field_14 = g->frames - 1;
+    } else
+        field_14 = 0;
+    if (shadow && field_04)
+        ((G41AC60*)field_04)->M_525880(0, 1, a2, a3, 0, 0);
+    return this;
+}
+
 MATCH_FUNC(0x41AD00)
 Sd41AD00* Sd41AD00::D_41AD00(int flags)
 {

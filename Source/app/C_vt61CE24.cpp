@@ -402,6 +402,29 @@ void C_vt61CE24::M_407E50(int a1, int a2, int a3, int a4, int a5)
     this->byte_12c = 0;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x407AA0 — unit constructor: base 0x48BF30(a1..a5, 0), vtable 0x61CE24,
+// and with a6 != 0 the 0x407E80 setup (a1..a5). Real C++ ctor (EH state 0).
+class B407AA0 {
+public:
+    B407AA0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x48BF30
+    ~B407AA0();
+    virtual void V0();
+};
+class T_407AA0 : public B407AA0 {
+public:
+    T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6);
+    int M_407E80(int a1, int a2, int a3, int a4, int a5);
+};
+MATCH_FUNC(0x407AA0)
+T_407AA0::T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6)
+    : B407AA0(a1, a2, a3, a4, a5, 0)
+{
+    if (a6)
+        M_407E80(a1, a2, a3, a4, a5);
+}
+#endif
+
 MATCH_FUNC(0x407B30)
 bool C_vt61CE24::M_407B30()
 {

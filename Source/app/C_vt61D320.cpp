@@ -21,6 +21,26 @@ Sd409FB0* Sd409FB0::D_409FB0(int flags)
     return this;
 }
 
+extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);   // strncpy
+MATCH_FUNC(0x409FD0)
+C_vt61D320* C_vt61D320::Init_409FD0(int a1, int a2, int a3, char* name, float x, float y,
+                                    float z, int a8, int a9, int a10)
+{
+    this->field_04 = a1;
+    this->field_08 = a2;
+    this->field_0c = a3;
+    this->field_50 = x;
+    this->field_54 = y;
+    this->field_58 = z;
+    this->field_5c = a8;
+    this->field_60 = a9;
+    this->field_64 = a10;
+    this->field_68 = 0;
+    this->vtbl_00 = (void*)0x61d320;
+    sub_5FCB40(this->name_10, name, 0x3f);
+    return this;
+}
+
 MATCH_FUNC(0x40A0C0)
 void C_vt61D320::SetVt_40A0C0()
 {

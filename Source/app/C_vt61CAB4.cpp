@@ -201,6 +201,22 @@ void C_vt61CAB4::M_405F00(int a1)
     }
 }
 
+MATCH_FUNC(0x405FD0)
+void C_vt61CAB4::Hook_405FD0()
+{
+    N4061C0* node = this->field_08;
+    if (node != 0)
+    {
+        this->field_08 = node->next_4;
+        if (node->obj_0 != 0)
+            ((T4061C0*)node->obj_0)->Vt_0(1);
+        sub_5F90B0(node);
+        N4061C0* next = this->field_08;
+        if (next != 0 && *(unsigned char*)((char*)this->field_04 + 0x48) < 3)
+            ((T4061C0*)next->obj_0)->Vt_7(0);
+    }
+}
+
 MATCH_FUNC(0x406060)
 void C_vt61CAB4::M_406060(int a1)
 {

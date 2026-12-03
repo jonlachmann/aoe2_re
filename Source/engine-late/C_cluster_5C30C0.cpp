@@ -6,7 +6,7 @@ C_cluster_5C30C0* C_cluster_5C30C0::Init_5D0370(ScorePlayer5C30C0* owner)
     owner_C = owner;
     vtbl_0 = 0x62cbac;
     field_8 = 0;
-    field_4 = 0;
+    head_4 = 0;
     field_14 = 0;
     field_10 = 0;
     field_18 = 0;
@@ -14,6 +14,106 @@ C_cluster_5C30C0* C_cluster_5C30C0::Init_5D0370(ScorePlayer5C30C0* owner)
     field_20 = 0;
     field_24 = -1;
     return this;
+}
+
+// 0x5D0620 — group the +0x04 nodes by +0x2C and settle +0x10: 1 when every
+// group holds a kind-1 node, 2 when a group without one has kind-2 nodes and
+// all its nodes are kind 2 or 3 (the kind-3 count runs across groups).
+// WIP: one branch differs: the original's unmarked-node search loops back
+// with `n = next; if (!n) goto done; jmp <mark test>` (4 bytes longer); ours
+// jumps back to the loop's top `n` test. Tried for+break+if(!n) (adds a found-
+// path check and drops the dead inner guard), &&-condition search, rotated
+// while/for(;;)/goto loops (rotate the outer loop), deref before the check.
+WIP_FUNC(0x5D0620)
+void C_cluster_5C30C0::Check_5D0620()
+{
+    int k3 = 0;
+    int groups = 0;
+    int settled = 0;
+    if (head_4 == 0)
+        return;
+    field_10 = 0;
+    ScoreNode5C30C0* n = head_4;
+    do {
+        n->mark_2f = 0;
+        n = n->next_30;
+    } while (n);
+    for (;;) {
+        for (n = head_4; n; n = n->next_30)
+            if (!n->mark_2f)
+                goto found;
+        goto done;
+    found:
+        unsigned int grp = n->group_2c;
+        groups++;
+        if (n == 0)
+            break;
+        int cnt = 0;
+        int k2 = 0;
+        int has1 = 0;
+        do {
+            if (n->group_2c == grp) {
+                cnt++;
+                n->mark_2f = 1;
+                switch (n->kind_2e) {
+                case 1: has1 = 1; break;
+                case 2: k2++; break;
+                case 3: k3++; break;
+                }
+            }
+            n = n->next_30;
+        } while (n);
+        if (has1 == 1) {
+            settled++;
+            continue;
+        }
+        if (k2 > 0 && cnt == k2 + k3) {
+            field_10 = 2;
+            break;
+        }
+    }
+done:
+    if (groups == settled)
+        field_10 = 1;
+}
+
+// 0x5D0700 — refresh every live item (+0x14 list, vslot 0) and node (+0x04
+// list, vslot 1; kinds 1 and 3 are skipped), then settle +0x10 (0x5D0620).
+#ifndef MATCHED_NATIVE
+class V5D0700 {
+public:
+    virtual void Item(ScoreItem5C30C0* it);
+    virtual void Node(ScoreNode5C30C0* n);
+};
+#endif
+MATCH_FUNC(0x5D0700)
+unsigned char C_cluster_5C30C0::Refresh_5D0700()
+{
+#ifndef MATCHED_NATIVE
+    ScoreItem5C30C0* it;
+    for (it = (ScoreItem5C30C0*)field_14; it; it = it->next_24)
+        if (it->disabled != 3 && it->disabled != 1)
+            ((V5D0700*)this)->Item(it);
+    ScoreNode5C30C0* n;
+    for (n = head_4; n; n = n->next_30)
+        if (n->kind_2e != 3 && n->kind_2e != 1)
+            ((V5D0700*)this)->Node(n);
+    Check_5D0620();
+#endif
+    return field_10;
+}
+
+// 0x5D0760 — run 0x5D1540 on every list node that references attribute attr.
+MATCH_FUNC(0x5D0760)
+void C_cluster_5C30C0::Notify_5D0760(int attr)
+{
+    ScoreNode5C30C0* n = head_4;
+    while (n) {
+        ScoreNode5C30C0* next = n->next_30;
+        if (n->attr_24 == attr || n->attr_28 == attr)
+            Update_5D1540(n);
+        n = next;
+    }
 }
 
 MATCH_FUNC(0x5D07A0)

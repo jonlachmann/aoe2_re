@@ -6,6 +6,6 @@
 
 class C_cluster_49F3A0 {
 public:
-    void method_000();  // sub_49F3A0 [lifted]
-    void method_001();  // sub_49F410 [lifted]
+    void method_000();  // sub_49F3A0 [matched] — Source/ui/C_cluster_49F3A0.cpp
+    void method_001();  // sub_49F410 [matched] — Source/ui/C_cluster_49F3A0.cpp
 };

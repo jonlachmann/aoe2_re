@@ -284,6 +284,30 @@ void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
     }
 }
 
+// 0x523700 — add a run list {y, x0, x1} (0xFF-terminated) offset by (dx, dy).
+MATCH_FUNC(0x523700)
+void C_cluster_522EB0::AddRuns_523700(unsigned char* p, int dx, int dy)
+{
+    for (; p; p += 3) {
+        int y = p[0];
+        if (y == 0xff)
+            return;
+        ClipSpan_5230F0(p[1] + dx, p[2] + dx, y + dy);
+    }
+}
+
+// 0x523750 — erase a run list {y, x0, x1} (0xFF-terminated) offset by (dx, dy).
+MATCH_FUNC(0x523750)
+void C_cluster_522EB0::EraseRuns_523750(unsigned char* p, int dx, int dy)
+{
+    for (; p; p += 3) {
+        int y = p[0];
+        if (y == 0xff)
+            return;
+        M_5237A0(p[1] + dx, p[2] + dx, y + dy);
+    }
+}
+
 // 0x5237A0 — erase the column run [x0,x1] from row y's span list: clip like
 // 0x5230F0; a run covering the row frees it all (0x522E30); a run inside one
 // span splits it (0x522D90); otherwise trim the first span, unlink/free the

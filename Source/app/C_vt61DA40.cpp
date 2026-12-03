@@ -3,6 +3,31 @@
 extern float g_61dd2c;
 extern int __cdecl rand_5FCA45();
 
+#ifndef MATCHED_NATIVE
+// 0x419FA0 — constructor: base 0x526890(a1..a5, 0), then this class's vtable
+// (0x61DA40); a6 != 0 also runs the 0x41A210 setup with a1..a5. A real C++
+// ctor (EH state 0 after the base); the base dtor is non-virtual so no
+// deleting-dtor COMDAT shares the _419FA0 suffix.
+class B419FA0 {
+public:
+    B419FA0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x526890
+    ~B419FA0();
+    virtual void V0();
+};
+class T_419FA0 : public B419FA0 {
+public:
+    T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void M_41A210(int a1, int a2, int a3, int a4, int a5);
+};
+MATCH_FUNC(0x419FA0)
+T_419FA0::T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6)
+    : B419FA0(a1, a2, a3, a4, a5, 0)
+{
+    if (a6)
+        M_41A210(a1, a2, a3, a4, a5);
+}
+#endif
+
 MATCH_FUNC(0x41A030)
 void C_vt61DA40::M_41A030(int a, int b, int c, int d)
 {

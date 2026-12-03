@@ -6,6 +6,6 @@
 
 class C_cluster_5D0620 {
 public:
-    void method_000();  // sub_5D0620 [lifted]
-    void method_001();  // sub_5D0700 [lifted]
+    void method_000();  // sub_5D0620 [wip] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_001();  // sub_5D0700 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
 };

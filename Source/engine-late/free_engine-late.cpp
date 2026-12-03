@@ -752,10 +752,15 @@ struct T5EB310Pool {
 };
 class S5EB310 {
 public:
-    char pad_00[0x528];
+    char pad_00[0x51c];
+    int n_51c;                    // +0x51C table side (0x5EB8B0)
+    unsigned char* tab_520;       // +0x520 n x n link table (0x5EB8B0)
+    unsigned char* tab_524;       // +0x524 n x n via table (0x5EBD00)
     T5EB310Pool* pool;            // +0x528
     bool Pop_5EB310(T5EB310Node** head, T5EB310Node** tail, int* a, int* b);
     void Push_5EB360(T5EB310Node** head, T5EB310Node** tail, int a, int b);
+    char Get_5EB8B0(unsigned char a, unsigned char b);
+    void SetVia_5EBD00(unsigned char a, unsigned char b);
 };
 
 MATCH_FUNC(0x5EB310)
@@ -784,6 +789,30 @@ void S5EB310::Push_5EB360(T5EB310Node** head, T5EB310Node** tail, int a, int b)
     *tail = n;
     if (!*head)
         *head = n;
+}
+
+// 0x5EB8B0 — +0x520[a][b] (n x n bytes), 0 when a or b is past +0x51C.
+MATCH_FUNC(0x5EB8B0)
+char S5EB310::Get_5EB8B0(unsigned char a, unsigned char b)
+{
+    if (a > n_51c || b > n_51c)
+        return 0;
+    return tab_520[n_51c * a + b];
+}
+
+// 0x5EBD00 — store in +0x524[a][b] the first i linked to both a and b
+// (0x5EB8B0); nothing when there is none or a/b is out of range.
+MATCH_FUNC(0x5EBD00)
+void S5EB310::SetVia_5EBD00(unsigned char a, unsigned char b)
+{
+    if (a > n_51c || b > n_51c)
+        return;
+    for (int i = 0; i < n_51c; i++) {
+        if (Get_5EB8B0(a, i) && Get_5EB8B0(b, i)) {
+            tab_524[a * n_51c + b] = i;
+            return;
+        }
+    }
 }
 
 class S5EC090 {
@@ -890,13 +919,119 @@ extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 class OccGrid {
 public:
     OccCell** rows_00;            // +0x00
-    char pad_04[0x18 - 4];
+    void* buckets_04[5];          // +0x04 per-class gather buffers (0x772260)
     int nrows_18;                 // +0x18
     int ncols_1c;                 // +0x1C
+    unsigned char* dist_20;       // +0x20 32x32 distance table
+    OccGrid* Init_5DCC40(int nrows, int ncols);
+    void Free_5DCD10();
+    void Reset_5DCDD0();
     void Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned char b7,
                        unsigned char b4, int col, unsigned old_bits, unsigned new_bits,
                        OccEntry** slots);
 };
+
+extern int g_77224c[5];
+extern void* g_772260[5];
+extern OccGrid* g_772278;         // 0x772278 the live grid
+struct VisSpan { int dy; int x0; int x1; };   // terminated by dy == 999
+extern VisSpan* g_661154[];       // 0x661154 circle spans by radius (0..20)
+#include <math.h>
+
+// 0x5DCC40 — allocate nrows x (ncols + 1) cells (32 entries each) and the
+// five gather buffers, build the distance table, become the live grid.
+MATCH_FUNC(0x5DCC40)
+OccGrid* OccGrid::Init_5DCC40(int nrows, int ncols)
+{
+    nrows_18 = nrows;
+    ncols_1c = ncols + 1;
+    dist_20 = 0;
+    rows_00 = (OccCell**)sub_5F8FF0(nrows, 4);
+    for (int r = 0; r < nrows_18; r++) {
+        rows_00[r] = (OccCell*)sub_5F8FF0(ncols_1c, 8);
+        OccCell* c = rows_00[r];
+        for (int j = 0; j < ncols_1c; j++) {
+            c[j].cap = 0x20;
+            c[j].count = 0;
+            c[j].items = (OccEntry*)sub_5F8FF0(0x20, 8);
+        }
+    }
+    for (int k = 0; k < 5; k++) {
+        buckets_04[k] = sub_5F8F80(0x800);
+        g_772260[k] = buckets_04[k];
+        g_77224c[k] = 0;
+    }
+    Reset_5DCDD0();
+    g_772278 = this;
+    return this;
+}
+
+MATCH_FUNC(0x5DCD10)
+void OccGrid::Free_5DCD10()
+{
+    if (rows_00 != 0) {
+        for (int r = 0; r < nrows_18; r++) {
+            OccCell* c = rows_00[r];
+            if (c) {
+                for (int j = 0; j < ncols_1c; j++)
+                    if (c[j].items)
+                        sub_5F90B0(c[j].items);
+                sub_5F90B0(c);
+            }
+        }
+        sub_5F90B0(rows_00);
+    }
+    for (int k = 0; k < 5; k++) {
+        if (buckets_04[k])
+            sub_5F90B0(buckets_04[k]);
+        g_772260[k] = 0;
+        g_77224c[k] = 0;
+    }
+    if (dist_20)
+        sub_5F90B0(dist_20);
+    g_772278 = 0;
+}
+
+// 0x5DCDD0 — 32x32 distance table: span-table radius where a circle covers
+// the cell, else the rounded Euclidean distance.
+// WIP: register allocation. The original keeps r in memory ([esp+0x10], also
+// the byte stored) and the g_661154 cursor in ebp; ours keeps r in a register.
+// Second pass: the original rebuilds the row index (y << 5) per row in edi
+// with `this` reloaded into ebx; ours strength-reduces to a 0x400 bound.
+// Tried: 2-D table type, index variables, r as int/uchar/char, explicit
+// table-pointer loop, block forms.
+#pragma intrinsic(memset)
+WIP_FUNC(0x5DCDD0)
+void OccGrid::Reset_5DCDD0()
+{
+    if (dist_20)
+        sub_5F90B0(dist_20);
+    dist_20 = (unsigned char*)sub_5F8F80(0x400);
+    memset(dist_20, 0xff, 0x400);
+    int r;
+    for (r = 0; r <= 20; r++) {
+        for (VisSpan* s = g_661154[r]; s->dy != 999; s++) {
+            int dy = s->dy;
+            int x0 = s->x0;
+            int x1 = s->x1;
+            if (dy >= 0 && dy <= 31) {
+                if (x0 < 0)
+                    x0 = 0;
+                if (x1 > 31)
+                    x1 = 31;
+                int i = dy * 32 + x0;
+                for (int x = x0; x <= x1; x++, i++)
+                    if (dist_20[i] == 0xff)
+                        dist_20[i] = r;
+            }
+        }
+    }
+    for (int y = 0; y < 32; y++)
+        for (int x = 0; x < 32; x++)
+            if (dist_20[y * 32 + x] == 0xff)
+                dist_20[y * 32 + x] = (unsigned char)(sqrt((double)(x * x + y * y)) + 0.5);
+}
+#pragma function(memset)
 
 // Remaining diff: register allocation only. The original keeps the changed
 // mask in edx and new_bits reloads in eax (ours: ebx/edx), which shifts the
@@ -958,8 +1093,6 @@ void OccGrid::Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned
 // 0x5DD0B0 — gather the occupant entries of `n` cells of one layer row that
 // lie within `range` (+7) of (x, y) into the five per-class buckets
 // 0x772260[k] (counts 0x77224C[k], 256 max); the hot loop is inline asm.
-extern int g_77224c[5];
-extern void* g_772260[5];
 class OccGrid2 {
 public:
     OccCell** rows_00;            // +0x00
@@ -1163,9 +1296,34 @@ public:
     int* count_8;                 // +0x08 per-class count
     V5DD_Player* player_c;        // +0x0C
     int enabled_10;               // +0x10
+    V5DD_ObjLists* Init_5DD260(V5DD_Player* player, int n);
     void Scan_5DD520(V5DD_PtSrc* src);
     void Add_5DD5F0(int id, int cls);
+    int Remove_5DD6E0(int id, int cls);
 };
+
+// 0x5DD260 — n per-class entry lists of 32 entries each.
+MATCH_FUNC(0x5DD260)
+V5DD_ObjLists* V5DD_ObjLists::Init_5DD260(V5DD_Player* player, int n)
+{
+    enabled_10 = n;
+    if (n > 0) {
+        lists_0 = (V5DD_Ent**)sub_5F8FF0(n, 4);
+        cap_4 = (int*)sub_5F8FF0(enabled_10, 4);
+        count_8 = (int*)sub_5F8FF0(enabled_10, 4);
+        for (int i = 0; i < enabled_10; i++) {
+            lists_0[i] = (V5DD_Ent*)sub_5F8F80(0x100);
+            cap_4[i] = 0x20;
+            count_8[i] = 0;
+        }
+    } else {
+        lists_0 = 0;
+        cap_4 = 0;
+        count_8 = 0;
+    }
+    player_c = player;
+    return this;
+}
 
 MATCH_FUNC(0x5DD520)
 void V5DD_ObjLists::Scan_5DD520(V5DD_PtSrc* src)
@@ -1216,6 +1374,29 @@ void V5DD_ObjLists::Add_5DD5F0(int id, int cls)
     count_8[cls]++;
 }
 
+// 0x5DD6E0 — drop id from class list cls (last entry moves into its slot);
+// its old index, or -1.
+MATCH_FUNC(0x5DD6E0)
+int V5DD_ObjLists::Remove_5DD6E0(int id, int cls)
+{
+    if (enabled_10 == 0)
+        return -1;
+    int last = count_8[cls];
+    if (last == 0)
+        return 0;
+    last--;
+    V5DD_Ent* e = lists_0[cls];
+    for (int i = 0; i <= last; i++) {
+        if (e[i].id == id) {
+            if (i < last)
+                e[i] = e[last];
+            count_8[cls]--;
+            return i;
+        }
+    }
+    return -1;
+}
+
 // 0x5DDB50 — visibility of tile (x, y) for the +0x08 player masks: 0x0F
 // when the explored-now mask (+0x124) hits, 0x80 for the seen mask (+0x120).
 extern int* g_77227c[];
@@ -1257,8 +1438,6 @@ float S5DDCF0::M_5DDCF0()
 
 // Visibility map (fog of war) helpers 0x5DDD40..0x5DE320.
 extern int* g_77227c[];           // 0x77227C per-row visibility bit words
-struct VisSpan { int dy; int x0; int x1; };   // terminated by dy == 999
-extern VisSpan* g_661154[];       // 0x661154 circle spans by radius (0..20)
 extern VisSpan* g_6611a8[];       // 0x6611A8 square spans by radius
 struct VisTile { char pad_00[9]; unsigned char b9; char pad_0a[0x1c - 0xa]; };  // 28 bytes
 class VisExplore {
@@ -1276,7 +1455,9 @@ public:
     virtual void TileSeen_50(int x, int y);
     char pad_04[0x4c - 4];
     VisPlayer** players_4c;       // +0x4C
-    char pad_50[0x94 - 0x50];
+    char pad_50[0x8c - 0x50];
+    VisPlayer* world_8c;          // +0x8C
+    char pad_90[0x94 - 0x90];
     short ally_94;                // +0x94
     char pad_96[0x9c - 0x96];
     int id_9c;                    // +0x9C
@@ -1288,7 +1469,10 @@ public:
 };
 class VisMap {
 public:
-    char pad_00[0x8e8c];
+    char pad_00[8];
+    int w_8;                      // +0x08
+    int h_c;                      // +0x0C
+    char pad_10[0x8e8c - 0x10];
     VisTile** rows_8e8c;          // +0x8E8C
     char Sub_47CC40(int x, int y, int* col, int* row);
     char Sub_47CCF0(int x, int y, int* a, int* b, int* c, int* d);
@@ -1299,20 +1483,69 @@ public:
     VisPlayer* player_04;         // +0x04
     VisPlayer* player_08;         // +0x08
     VisMap* map_0c;               // +0x0C
-    char pad_10[4];
+    unsigned char* grid_10;       // +0x10 w*h counters (rows_00 point into it)
     int w_14;                     // +0x14
     int h_18;                     // +0x18
     int explored_1c;              // +0x1C
-    char pad_20[4];
+    int size_20;                  // +0x20
     int or_24;                    // +0x24
     int and_28;                   // +0x28
     int or_2c;                    // +0x2C
+    int and_30;                   // +0x30
+    VisGrid* Init_5DD890(VisMap* map, VisPlayer* player);
+    void Free_5DDA80();
     int Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7);
-    void Sub_5DE450(int a, int b, int c, int d, int flag, int a6);
+    int ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6);
     void Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, int a7);
     int ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
     void UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
 };
+
+// 0x5DD890 — per-player counter grid (0xFF = never seen) and the player's
+// visible / explored bit masks.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x5DD890)
+VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
+{
+    player_04 = player->world_8c;
+    player_08 = player;
+    map_0c = map;
+    w_14 = map->w_8;
+    h_18 = map->h_c;
+    explored_1c = 0;
+    size_20 = w_14 * h_18;
+    if (w_14 > 0 && h_18 > 0) {
+        grid_10 = (unsigned char*)sub_5F8FF0(size_20, 1);
+        rows_00 = (unsigned char**)sub_5F8FF0(h_18, 4);
+        for (int i = 0; i < h_18; i++)
+            rows_00[i] = grid_10 + w_14 * i;
+        memset(grid_10, 0xff, h_18 * w_14);
+    } else {
+        grid_10 = 0;
+        rows_00 = 0;
+    }
+    or_24 = 1 << player->id_9c;
+    and_28 = ~or_24;
+    or_2c = or_24 << 16;
+    and_30 = ~or_2c;
+    return this;
+}
+#pragma function(memset)
+
+MATCH_FUNC(0x5DDA80)
+void VisGrid::Free_5DDA80()
+{
+    if (grid_10) {
+        sub_5F90B0(grid_10);
+        grid_10 = 0;
+    }
+    if (rows_00) {
+        sub_5F90B0(rows_00);
+        rows_00 = 0;
+    }
+    player_08 = 0;
+    map_0c = 0;
+}
 
 // 0x5DDD40 — explore/see the tiles of span table r (circle or square) around
 // (x, y): first sight counts as explored (player +0xAC, shared ally +0xC0).
@@ -1371,7 +1604,7 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
                     if (map_0c->Sub_47CC40(tx, ty, &col, &row) && rows_00[row][col] == 0xff
                         && map_0c->Sub_47CCF0(tx, ty, &col, &row, &c3, &d3)) {
                         *p = 1;
-                        Sub_5DE450(col, row, c3, d3, flag, a6);
+                        ExploreNew_5DE450(col, row, c3, d3, flag, a6);
                     }
                 }
                 *v |= or_2c;
@@ -1539,6 +1772,89 @@ void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6,
             t++;
         }
     }
+}
+
+// 0x5DE450 — explore the never-seen tiles (counter 0xFF) of a clamped tile
+// rectangle: counter -> 0, explored marks (player +0xAC, shared ally +0xC0),
+// optional fog byte 0x80, explored bit word. Returns the count.
+// WIP: register allocation from the prologue on: the original zeroes with
+// edi (ours ebx), keeps x1 in ebp / w in edx for the clamps (ours edx/edi)
+// and keeps x0 in ecx through the row loop. Tried: looping on y0, count
+// declared late, t as a byte pointer to +9, pointer bump order.
+WIP_FUNC(0x5DE450)
+int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
+{
+    int count = 0;
+    if (g_77267c != 0)
+        return 0;
+    int shared;
+    short ally = player_04->ally_94;
+    if (ally != -1 && player_04->players_4c[ally]->shared_fc[player_08->id_9c] == 1)
+        shared = 1;
+    else
+        shared = 0;
+    VisPlayer* other = 0;
+    if (shared)
+        other = player_04->players_4c[ally];
+    if (x0 >= w_14 || x1 < 0 || y0 >= h_18 || y1 < 0)
+        return 0;
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= w_14)
+        x1 = w_14 - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= h_18)
+        y1 = h_18 - 1;
+    for (int ty = y0; ty <= y1; ty++) {
+        unsigned char* p = rows_00[ty] + x0;
+        int* v = &g_77227c[ty][x0];
+        VisTile* t = &map_0c->rows_8e8c[ty][x0];
+        for (int tx = x0; tx <= x1; tx++) {
+            if (*p == 0xff) {
+                count++;
+                explored_1c++;
+                player_08->explore_ac.Mark_4AEF90(tx, ty);
+                if (shared)
+                    ((VisExplore*)((char*)other + 0xc0))->Mark_4AEF90(tx, ty);
+                if (flag)
+                    t->b9 = 0x80;
+                *v |= or_2c;
+                *p = 0;
+            }
+            p++;
+            t++;
+            v++;
+        }
+    }
+    return count;
+}
+
+// 0x5DE630 — the global w x h visibility bit words (g_77267c cleared).
+class VisBits {
+public:
+    int w_0;                      // +0x00
+    int h_4;                      // +0x04
+    int* bits_8;                  // +0x08
+    VisBits* Init_5DE630(int w, int h);
+    void Clear_5DE7B0();
+};
+MATCH_FUNC(0x5DE630)
+VisBits* VisBits::Init_5DE630(int w, int h)
+{
+    w_0 = w;
+    h_4 = h;
+    g_77267c = 0;
+    if (h_4 > 0 && w_0 > 0) {
+        bits_8 = (int*)sub_5F8FF0(w_0 * h_4, 4);
+        Clear_5DE7B0();
+        return this;
+    }
+    bits_8 = 0;
+    w_0 = 0;
+    h_4 = 0;
+    Clear_5DE7B0();
+    return this;
 }
 
 // Scalar deleting destructor wrappers.

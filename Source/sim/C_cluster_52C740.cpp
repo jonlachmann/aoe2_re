@@ -22,10 +22,22 @@ public:
     unsigned int field_00;        // +0x00 bucket count
     T52C740Node** field_04;       // +0x04 buckets
 
+    C_cluster_52C740* Init_52C6B0(int n);
     int Hash_52C740(const char* key);
     T52C740Value* Find_52C7B0(const char* key, T52C740Value* v);
     T52C740Value* Get_52C8C0(const char* key, char kind);
 };
+
+// 0x52C6B0 — ctor: n empty buckets.
+MATCH_FUNC(0x52C6B0)
+C_cluster_52C740* C_cluster_52C740::Init_52C6B0(int n)
+{
+    field_00 = n;
+    field_04 = (T52C740Node**)operator new(n * 4);
+    for (int i = 0; i < (int)field_00; i++)
+        field_04[i] = 0;
+    return this;
+}
 
 // 0x52C740 — bucket of `key`: sum of its whole dwords plus the zero-padded
 // tail dword, mod the bucket count. WIP: original keeps the dword count in

@@ -3,6 +3,41 @@
 // This object is the AI player's +0x1658 sub-object (vtable 0x62983C, ctor
 // 0x55B520); 0x55A087 stores its address in the global 0x741F60.
 
+// 0x55D4E0 — cache the map size (+0x2AC/+0x2B0) and build the AI file
+// name at +0x120C from the current player profile (or the default name).
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "gfx/T464FD0.hpp"
+#include <string.h>
+extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+extern char g_659370[];
+extern char g_659384[];
+struct Map55D4E0 { char pad_00[8]; int width_8; int height_c; };
+struct World55D4E0 { char pad_00[0x34]; Map55D4E0* map_34; };
+struct Res55D4E0 { char pad_00[0x8c]; World55D4E0* world_8c; };
+struct Player55D4E0 { char pad_00[0xf0]; Res55D4E0* res_f0; };
+#pragma intrinsic(strcpy)
+#endif
+MATCH_FUNC(0x55D4E0)
+int C_cluster_55FA40::Init_55D4E0()
+{
+#ifndef MATCHED_NATIVE
+    Map55D4E0* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
+    width_2ac = m->width_8;
+    height_2b0 = m->height_c;
+    T464FD0* prof = (T464FD0*)g_6645c4->field_1C;
+    if (prof->Other_464FD0()) {
+        sub_5FCE14(name_120c, g_659384, prof->Other_464FD0());
+        return 1;
+    }
+    strcpy(name_120c, g_659370);
+#endif
+    return 1;
+}
+#ifndef MATCHED_NATIVE
+#pragma function(strcpy)
+#endif
+
 MATCH_FUNC(0x55EAD0)
 int C_cluster_55FA40::IsSet_55EAD0(int x, int y)
 {
@@ -33,6 +68,76 @@ int C_cluster_55FA40::Count_55F0E0(int b, int type)
         }
     }
     return n;
+}
+
+// 0x55F170 — the build record (0x56C0A0) for the type id's +0x180 key; its
+// +4 value or -1.
+struct Rec56C0A0 { int f0; int value_4; };
+class Types55F170 { public: char pad_00[0x74]; Type55FA40** types_74; };
+class Player55F170 { public: char pad_00[0xf0]; Types55F170* f0f0; Rec56C0A0* Find_56C0A0(int key); };
+MATCH_FUNC(0x55F170)
+int C_cluster_55FA40::Find_55F170(int id)
+{
+#ifndef MATCHED_NATIVE
+    Player55F170* p = (Player55F170*)player_100;
+    Rec56C0A0* r = p->Find_56C0A0(p->f0f0->types_74[id]->f180);
+    if (!r)
+        return -1;
+    return r->value_4;
+#else
+    return -1;
+#endif
+}
+
+// 0x55F9B0 — add a unit object: forward its id, type ids, tile position,
+// owner, hit points and three virtual float stats to 0x55FA40.
+class Unit55F9B0 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
+    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
+    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b();
+    virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
+    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
+    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
+    virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b();
+    virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
+    virtual void s44(); virtual void s45(); virtual void s46();
+    virtual float V11C();                                // +0x11C
+    virtual void s48();
+    virtual float V124();                                // +0x124
+    virtual float V128(Unit55F9B0* o);                   // +0x128
+    int id_4;                     // +0x04
+    Type55FA40* type_8;           // +0x08
+    Info55FA40* info_c;           // +0x0C
+    char pad_10[0x30 - 0x10];
+    float hp_30;                  // +0x30
+    char pad_34[0x38 - 0x34];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+};
+MATCH_FUNC(0x55F9B0)
+int C_cluster_55FA40::Add_55F9B0(void* obj)
+{
+#ifndef MATCHED_NATIVE
+    Unit55F9B0* o = (Unit55F9B0*)obj;
+    if (!o)
+        return 0;
+    Type55FA40* t = o->type_8;
+    return Add_55FA40(o->id_4, t->f10, t->f16, (int)o->x_38, (int)o->y_3c, (int)o->z_40,
+        (char)o->info_c->f9c, (int)o->hp_30, 0, 0, o->V124(), o->V11C(), o->V128(o));
+#else
+    return 0;
+#endif
 }
 
 // Unit-id upgrade map (id -> successor id, -1 if none). Called on the global

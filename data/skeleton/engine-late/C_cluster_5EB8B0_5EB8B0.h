@@ -6,6 +6,6 @@
 
 class C_cluster_5EB8B0 {
 public:
-    void method_000();  // sub_5EB8B0 [lifted]
-    void method_001();  // sub_5EBD00 [lifted]
+    void method_000();  // sub_5EB8B0 [matched] — Source/engine-late/free_engine-late.cpp
+    void method_001();  // sub_5EBD00 [matched] — Source/engine-late/free_engine-late.cpp
 };

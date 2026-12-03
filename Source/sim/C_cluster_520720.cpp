@@ -243,3 +243,12 @@ int C_cluster_520720::IsPlaying_520C40()
     return 0;
 #endif
 }
+
+// 0x520C90 — forward to the DirectSound owner (0x520470) unless sound is off.
+MATCH_FUNC(0x520C90)
+int C_cluster_520720::Play_520C90(int a)
+{
+    if (g_7407E0 && !g_7407E0->flag_05)
+        return g_7407E0->M_520470(this, a);
+    return 0;
+}

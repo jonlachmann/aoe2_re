@@ -18,10 +18,28 @@ struct C_cluster_40F0C0_Sym {
     short id;                     // +2
 };
 
+// Value stored per name by Insert_52C7B0 (kind: 0 action, 1 word,
+// 2 constant, 3 operator, 5 flag).
+struct C_cluster_40F0C0_SymVal {
+    unsigned char kind;           // +0
+    char pad_1;
+    short id;                     // +2
+};
+
 // Name table at this+0x34; Find_52C8C0 is a thiscall on it.
 class C_cluster_40F0C0_SymTab {
 public:
     C_cluster_40F0C0_Sym* Find_52C8C0(const char* name, int kind);
+    C_cluster_40F0C0_SymVal* Insert_52C7B0(const char* name, C_cluster_40F0C0_SymVal* v);
+};
+
+// One saved #include level (array at this+0x404, depth at this+0x400).
+struct C_cluster_40F0C0_Inc {
+    C_cluster_40F0C0_File* file;  // +0x000
+    char line[0x100];             // +0x004
+    char* cur;                    // +0x104
+    const char* name;             // +0x108
+    int line_no;                  // +0x10C
 };
 
 // 24-byte operator descriptor (array at this+0x10); arg count at +0xc.
@@ -61,7 +79,10 @@ struct C_cluster_40F0C0_RuleNodes {
 // 12-byte descriptor (array at this+0x18).
 class C_cluster_40F0C0_Op2 {
 public:
-    char pad_00[0xc];
+    unsigned char argc_00;        // +0 (0..4)
+    char pad_01[3];
+    void (*fn_04)();              // +4 cdecl action, called with argc_00 args
+    char pad_08[0xc - 8];
 
     void Call_409EC0(int a, int b, int c, int d);
     int Argc_409F40();
@@ -103,9 +124,11 @@ public:
     C_cluster_40F0C0_File* file;  // +0x2ec
     char line[0x100];             // +0x2f0
     char* cur;                    // +0x3f0
-    int pad_3f4;
+    const char* name_3f4;         // +0x3f4 current file name
     int line_no;                  // +0x3f8
-    char pad_3fc[0xEA4 - 0x3fc];
+    int field_3FC;                // +0x3fc
+    int inc_depth;                // +0x400
+    C_cluster_40F0C0_Inc inc[10]; // +0x404
     int field_EA4;                // +0xEA4 #load-if nesting depth (max 0x32)
     int cond_stack[0x32];         // +0xEA8 saved field_1E0 per #load-if level
     void (*fn_F70)(char* out, char* name); // +0xF70 cdecl callback (load-random entries)
@@ -118,8 +141,18 @@ public:
     int AddRule_40E100(int a, int b, C_cluster_40F0C0_Rule* r);
     int Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx);
     int Fire_40E830(C_cluster_40F0C0_RuleNodes* r);
+    int AddWord_40EBA0(const char* name, short id);
+    int AddFlag_40EBE0(int ctx, const char* name);
     int AddConst_40EC20(int a, const char* name, short value);
+    int AddFlag_40EC60(const char* name);
+    int AddConst_40ECA0(const char* name, short id);
+    int AddOp_40ECE0(const char* name, int kind, int argc, int fn);
+    int AddAction_40ED40(const char* name, unsigned char a, int b);
+    int Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), int a4);
     int Load_40EF50(const char* name);
+    int AddOp_40E060(int kind, int argc, int fn);
+    int AddAction_40E0B0(unsigned char a, int b);
+    void Reset_410530();
     int Next_40F1F0();
     int Empty_40F4A0();
     int Check_40F4B0();

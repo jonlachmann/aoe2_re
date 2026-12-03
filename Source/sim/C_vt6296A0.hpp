@@ -14,4 +14,5 @@ public:
 class C_vt6296A0 {
 public:
     void Init_550980();
+    C_vt6296A0* Init_550900(int a1, int a2);
 };

@@ -2181,7 +2181,7 @@ public:
     virtual void Vt_6();
     virtual void Vt_7();
     virtual void Vt_8();
-    virtual void Vt_9();
+    virtual bool Vt_9();
     virtual void Vt_10();
     virtual void Vat_2c();
 };
@@ -2191,6 +2191,7 @@ public:
     T49A670** arr_4;
     int count_8;
     void M_49A670();
+    void M_49A6A0();
 };
 
 MATCH_FUNC(0x49A670)
@@ -2198,6 +2199,29 @@ void S49A670::M_49A670()
 {
     for (int i = 0; i < count_8; i++)
         arr_4[i]->Vat_2c();
+}
+
+// 0x49A6A0 — sweep the +4 array: elements whose slot +0x24 says done are
+// released through slot +0x08 (which removes them, so the index steps back);
+// every 91 elements redraw the mouse pointer (0x48B5B0).
+#include "ui/C_mouseptr.hpp"
+extern C_mouseptr* g_66db7c;
+MATCH_FUNC(0x49A6A0)
+void S49A670::M_49A6A0()
+{
+    int n = 0;
+    for (int i = 0; i < count_8; i++) {
+        T49A670* o = arr_4[i];
+        if (o->Vt_9()) {
+            o->Vt_2();
+            i--;
+        }
+        if (++n > 90) {
+            n = 0;
+            if (g_66db7c)
+                g_66db7c->DrawPrimary_48B5B0();
+        }
+    }
 }
 
 // sub_49C2C0 (VA 0x49C2C0) - member: stores three args at +0x1dc, +476, +480.
@@ -7229,12 +7253,44 @@ class Obs_496480 {
 public:
     int count;          // +0x00
     Pt2_496480* pts;    // +0x04
+    int cap;            // +0x08 point capacity (16 at construction)
+    int* vals;          // +0x0c per-point values
+    int f10;            // +0x10
+    int f14;            // +0x14
+    int f18;            // +0x18
+    int f1c;            // +0x1c
+    int nBoxes;         // +0x20
+    int capBoxes;       // +0x24 (8 at construction)
+    Box_4954F0* boxes;  // +0x28
+    Obs_496480* Init_4929C0();
     bool Contains_4934B0(float x, float y);
     void Reset_493780();
     int Find_4937A0(int v);
     void Insert_493710(Pt2_496480* p, int at, int v);
     void AddBox_492EC0(Box_4954F0* b, char f);
+    bool Cross_493580(char ends, Pt2_496480* a, Pt2_496480* b, Pt2_496480* out, int* edge);
 };
+
+// 0x4929C0 — obstacle polygon ctor (new'd 0x2C bytes by 0x495A40): 16
+// points + 16 values, 8 boxes; counts the live obstacles in g_66e800.
+extern int g_66e800;
+MATCH_FUNC(0x4929C0)
+Obs_496480* Obs_496480::Init_4929C0()
+{
+    count = 0;
+    cap = 0x10;
+    pts = (Pt2_496480*)operator new(0x80);
+    vals = (int*)operator new(cap * 4);
+    f1c = 0;
+    f18 = 0;
+    f14 = 0;
+    f10 = 0;
+    nBoxes = 0;
+    capBoxes = 8;
+    boxes = (Box_4954F0*)operator new(0xa0);
+    g_66e800++;
+    return this;
+}
 
 class Node_496480 {
 public:
@@ -7412,6 +7468,10 @@ public:
     int bc;                 // +0xbc
     Path_496480* c0;        // +0xc0
     Path_496480* c4;        // +0xc4
+    float lo_c8;            // +0xc8 search bounds
+    float lo_cc;            // +0xcc
+    float hi_d0;            // +0xd0
+    float hi_d4;            // +0xd4
 
     int Radius_494DA0(float r);
     bool Check_494DE0(float x, float y);
@@ -7421,6 +7481,7 @@ public:
     void Step_494970(int a);
     void Prep_494E40(int p7, float r, int p10, int p11, int p12);
     void Block_4954F0(int x, int y, int x0, int y0, int x1, int y1, float r, int mask, int* idx, int a9, int* list, int cnt);
+    void BlockIf_4956A0(int x, int y, float r);
     void BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9, int* list, int cnt);
     int FindObs_495880(float* lo, float* hi);
     Node_496480* Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* g, int obs, int vert, int c, char d);
@@ -7448,6 +7509,118 @@ public:
     int Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                     Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode);
 };
+
+// 0x494D00 — size the hit list for n entries (0 frees it).
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x494D00)
+void Path_496480_Sys::Clear_494D00(int n)
+{
+    if (n == 0) {
+        nHits = 0;
+        maxHits = 0;
+        if (hits)
+            operator delete(hits);
+        hits = 0;
+        return;
+    }
+    if (n > maxHits) {
+        Hit_496480** nb = (Hit_496480**)operator new(n * 4);
+        if (hits) {
+            if (nHits > 0)
+                memcpy(nb, hits, nHits * 4);
+            operator delete(hits);
+        }
+        hits = nb;
+        maxHits = n;
+    }
+}
+#pragma function(memcpy)
+
+// 0x494DE0 — is (x,y) inside the search bounds (+0xC8..+0xD4)?
+MATCH_FUNC(0x494DE0)
+bool Path_496480_Sys::Check_494DE0(float x, float y)
+{
+    if (x < lo_c8)
+        return 0;
+    if (x > hi_d0)
+        return 0;
+    if (y < lo_cc)
+        return 0;
+    if (y > hi_d4)
+        return 0;
+    return 1;
+}
+
+// 0x495F80 — unlink n from the open list and push it on closed list a.
+MATCH_FUNC(0x495F80)
+void Path_496480_Sys::Remove_495F80(int a, Node_496480* n)
+{
+    Node_496480* prev = n->lprev;
+    prev->lnext = n->lnext;
+    if (n->lnext)
+        n->lnext->lprev = prev;
+    int c = closed[a].count;
+    closed[a].SetCount(c + 1);
+    closed[a].data[c] = n;
+}
+
+// 0x496040 — nearest crossing of the segment n..g with any obstacle: g is
+// pulled in to the hit, the obstacle/edge go to *obs/*vert (the edge index
+// lives in pt's argument slot; pt itself is never read).
+// WIP: logic and frame match; register choice differs (original: this in
+// ebp, g in ebx, n in edi; ours: this in ebx, n in ebp, g in edi). Tried a
+// local Obs*, best/found order, field-wise *g copy.
+WIP_FUNC(0x496040)
+bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* pt, int* obs, int* vert)
+{
+    float best = 3.4028235e38f;
+    bool found = 0;
+    for (int i = 0; i < nObs; i++) {
+        Pt2_496480 p;
+        if (!this->obs[i]->Cross_493580(a, (Pt2_496480*)n, g, &p, (int*)&pt))
+            continue;
+        float dx = p.x - n->x;
+        float dy = p.y - n->y;
+        found = 1;
+        float d = dx * dx + dy * dy;
+        if (d < best) {
+            *g = p;
+            *obs = i;
+            best = d;
+            *vert = (int)pt;
+        }
+    }
+    return found;
+}
+
+static inline void SetPt3_497C80(Pt3_496480* q, float x, float y, float z)
+{
+    q->x = x;
+    q->z = z;
+    q->y = y;
+}
+
+// 0x497C80 — smooth the node chain (drop a middle node whenever the line past
+// it is clear) and append the remaining points to the path.
+MATCH_FUNC(0x497C80)
+void Path_496480_Sys::Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, int p11, int p12)
+{
+    Node_496480* m = n;
+    while (m) {
+        if (m->next == 0 || m->next->next == 0)
+            break;
+        map->Line_49BF00(m->x, m->y, m->next->next->x, m->next->next->y, p7);
+        if (!map->Clear_49C310(m->x, m->y, m->next->next->x, m->next->next->y, 0x40, p10, p11, p12))
+            m->next = m->next->next;
+        else
+            m = m->next;
+    }
+    for (m = n; m; m = m->next) {
+        Pt3_496480 q;
+        SetPt3_497C80(&q, m->x, 0.0f, m->y);   // path points are (x, 0, y)
+        path->Append_4A6FF0(&q);
+    }
+}
 
 // 0x4954F0 — block tile (x,y) for a unit of half-size r: if the tile's flag
 // row matches `mask` and its key isn't already in the +0x94 list, add the
@@ -7488,6 +7661,15 @@ void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1,
                 BlockTile_495700(&g_app_4954F0->world->map->rows[oy][ox], r, idx, a9, list, cnt);
         }
     }
+}
+
+// 0x4956A0 — block the units of tile (x,y) when its flag row says class 6
+// ((flags & 0x3F00) == 0x600).
+MATCH_FUNC(0x4956A0)
+void Path_496480_Sys::BlockIf_4956A0(int x, int y, float r)
+{
+    if ((map->rows[y][x] & 0x3f00) == 0x600)
+        BlockTile_495700(&g_app_4954F0->world->map->rows[y][x], r, 0, -1, 0, 0);
 }
 
 // 0x495700 — add every solid unit on tile `t` (footprint grown by r) as an

@@ -64,6 +64,61 @@ Sc4073F0* Sc4073F0::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x407460 — move-to-object constructor (type 1): base 0x409600(unit, 1),
+// target via 0x409AD0 and its position, then the range default from the
+// actor's master object (+0xC8, else +0x18). Real C++ ctor (EH state 0).
+struct M407460 { char pad_00[0x18]; int field_18; char pad_1c[0xc8 - 0x1c]; int field_c8; };
+struct U407460 { char pad_00[8]; M407460* master_08; char pad_0c[0x38 - 0xc]; int field_38, field_3c, field_40; };
+class B407460 {
+public:
+    B407460(U407460* unit, int a2);   // 0x409600
+    ~B407460();
+    void* vtbl_00;                // +0x00
+    short type_04;                // +0x04
+    char pad_06[2];
+    U407460* unit_08;             // +0x08
+    char pad_0c[0x20 - 0x0c];
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    int field_28;                 // +0x28
+    char pad_2c[0x38 - 0x2c];
+    int field_38;                 // +0x38
+    int pad_3c;
+    int field_40;                 // +0x40
+    void Hook_409AD0(U407460* t);
+};
+class T_407460 : public B407460 {
+public:
+    T_407460(U407460* unit, U407460* target, int a3, int a4);
+};
+MATCH_FUNC(0x407460)
+T_407460::T_407460(U407460* unit, U407460* target, int a3, int a4)
+    : B407460(unit, 1)
+{
+    vtbl_00 = (void*)0x61cd2c;
+    type_04 = 1;
+    Hook_409AD0(target);
+    if (target != 0)
+    {
+        field_20 = target->field_38;
+        field_24 = target->field_3c;
+        field_28 = target->field_40;
+    }
+    field_40 = a3;
+    field_38 = a4;
+    if (a4 == 0)
+    {
+        M407460* m = unit_08->master_08;
+        int c = m->field_c8;
+        if (c == 0)
+            field_38 = m->field_18;
+        else
+            field_38 = c;
+    }
+}
+#endif
+
 // 0x407650 — slot +0x28 update of the move action.
 // WIP: only diff is cases 1/13 (notify 0x1FA/0x1F9): original loads unit_08 into
 // esi and copies it to ecx; ours loads straight into ecx (2 bytes short).

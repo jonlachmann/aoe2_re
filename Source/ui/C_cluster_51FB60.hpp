@@ -33,4 +33,5 @@ public:
     C_cluster_51FB60* Init_51FB60(int fd, int a2);
     void Release_51FEB0(unsigned long now);
     void Play_51FF10(int mode, int pan, int volume, short civ, short player);
+    void Stop_5200A0();
 };

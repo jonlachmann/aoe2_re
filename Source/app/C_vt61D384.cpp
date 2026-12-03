@@ -1,0 +1,145 @@
+// C_vt61D384 — "ConAI" module (vtable 0x61D384, id 0x3EA): AI module base
+// 0x411450 plus two build lists whose sentinels are C_vt61D380 nodes
+// (+0xF4 and +0x178).
+#include "Function.hpp"
+#include "C_vt61D380.hpp"
+#include "matched_mem.h"
+#include <string.h>
+
+// Build-list node accessors as 0x40C530 calls them (out-of-line getters).
+class N40C530 {
+public:
+    virtual void Delete(int flags);
+    float GetX_40A0E0();
+    float GetY_40A0F0();
+    float GetZ_40A100();
+    float GetW_40A110();
+    float GetH_40A120();
+    void SetX_40A150(float v);
+    void SetY_40A160(float v);
+    void SetZ_40A170(float v);
+    char pad_04[0x6c - 4];
+    N40C530* next_6c;             // +0x6C
+    N40C530* prev_70;             // +0x70
+};
+
+class C_vt61D384 {
+public:
+    char pad_00[0xf0];
+    int count_f0;                 // +0xF0 build-list length
+    C_vt61D380 list_f4;           // +0xF4 sentinel (links at +0x160/+0x164)
+    char pad_174[0x2fc - 0x174];
+    float off_2fc;                // +0x2FC
+    float off_300;                // +0x300
+    float off_304;                // +0x304
+    int width_308;                // +0x308
+    int height_30c;               // +0x30C
+
+    void MoveToFront_40B370(C_vt61D380* n);
+    void Shift_40C530(int w, int h, float dx, float dy, float dz);
+    void Clear_40C9D0();
+};
+
+// Unlink `n` and insert it right after the first list's head.
+MATCH_FUNC(0x40B370)
+void C_vt61D384::MoveToFront_40B370(C_vt61D380* n)
+{
+    if (n != 0)
+    {
+        n->prev_70->next_6c = n->next_6c;
+        n->next_6c->prev_70 = n->prev_70;
+        C_vt61D380* h = this->list_f4.next_6c;
+        n->prev_70 = h;
+        n->next_6c = h->next_6c;
+        n->next_6c->prev_70 = n;
+        h->next_6c = n;
+    }
+}
+
+// New map size and origin shift: move every planned building by (dx, dy, dz)
+// and drop the ones whose footprint leaves the map; bad sizes clear the list.
+MATCH_FUNC(0x40C530)
+void C_vt61D384::Shift_40C530(int w, int h, float dx, float dy, float dz)
+{
+    width_308 = w;
+    height_30c = h;
+    off_2fc = dx;
+    off_300 = dy;
+    off_304 = dz;
+    if (dx > 0.0 && dy > 0.0 && w > dx && h > dy) {
+        N40C530* n = (N40C530*)list_f4.next_6c;
+        while (n != (N40C530*)&list_f4) {
+            if (n == 0)
+                break;
+            n->SetX_40A150(n->GetX_40A0E0() + dx);
+            n->SetY_40A160(n->GetY_40A0F0() + dy);
+            n->SetZ_40A170(n->GetZ_40A100() + dz);
+            if (n->GetX_40A0E0() - n->GetW_40A110() * 0.5f < 0.0f ||
+                n->GetY_40A0F0() - n->GetH_40A120() * 0.5f < 0.0f ||
+                n->GetW_40A110() * 0.5f + n->GetX_40A0E0() > width_308 - 1 ||
+                n->GetH_40A120() * 0.5f + n->GetY_40A0F0() > height_30c - 1) {
+                count_f0--;
+                N40C530* next = n->next_6c;
+                n->prev_70->next_6c = n->next_6c;
+                n->next_6c->prev_70 = n->prev_70;
+                n->Delete(1);
+                n = next;
+            } else
+                n = n->next_6c;
+        }
+        return;
+    }
+    Clear_40C9D0();
+}
+
+#ifndef MATCHED_NATIVE
+class B40B6B0 {
+public:
+    B40B6B0(char* name, int id, int player, int a4);   // 0x411450
+    ~B40B6B0();
+    void* vtbl_00;                // +0x00
+    char pad_04[0xf0 - 4];
+};
+class N40B6B0 {
+public:
+    N40B6B0();                    // 0x40B4F0
+    ~N40B6B0();
+    char pad_00[0x6c];
+    N40B6B0* next_6c;             // +0x6C
+    N40B6B0* prev_70;             // +0x70
+    char pad_74[0x80 - 0x74];
+};
+class T_40B6B0 : public B40B6B0 {
+public:
+    int field_f0;                 // +0xF0
+    N40B6B0 list_f4;              // +0xF4
+    int field_174;                // +0x174
+    N40B6B0 list_178;             // +0x178
+    char name_1f8[0x104];         // +0x1F8
+    float field_2fc;              // +0x2FC
+    float field_300;              // +0x300
+    float field_304;              // +0x304
+    int field_308;                // +0x308
+    int field_30c;                // +0x30C
+    int field_310;                // +0x310
+
+    T_40B6B0(int a1, int a2);
+};
+MATCH_FUNC(0x40B6B0)
+T_40B6B0::T_40B6B0(int a1, int a2)
+    : B40B6B0((char*)0x64d250, 0x3ea, a2, a1), field_f0(0), field_174(0)
+{
+    field_2fc = -1.0f;
+    field_300 = -1.0f;
+    field_304 = -1.0f;
+    field_308 = -1;
+    field_30c = -1;
+    field_310 = 0;
+    list_178.next_6c = &list_178;
+    list_178.prev_70 = &list_178;
+    vtbl_00 = (void*)0x61d384;
+    list_f4.next_6c = &list_f4;
+    list_f4.prev_70 = &list_f4;
+    strcpy(name_1f8, (char*)ADDR(0x662be0));
+}
+#endif

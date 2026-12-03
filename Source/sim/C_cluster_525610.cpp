@@ -87,6 +87,57 @@ void C_cluster_525610::Set_525870(int unused)
     *(unsigned char*)((char*)this + 0x14) = 1;
 }
 
+// 0x525880 — play the frame-transition sounds between frames `from` and
+// `to` (wrapping when to < from): the record sound (+0x3C) on a restart and
+// the facing's three cue sounds (+0x44) whose frame lies in the range. Pan
+// and volume come from the unit (0x52C240) when there is one.
+#include "ui/C_cluster_51FB60.hpp"
+class T525880Unit { public: char Pan_52C240(int* pan, int* vol); };
+MATCH_FUNC(0x525880)
+void C_cluster_525610::Sound_525880(short from, short to, short facing, T525880Unit* u, int pan, int vol)
+{
+    if (facing >= count_60)
+        facing = 0;
+    if (from == to)
+        return;
+    if (pal_3c && (from == 0 || (to < from && to != 0))) {
+        if (u) {
+            if (u->Pan_52C240(&pan, &vol))
+                ((C_cluster_51FB60*)pal_3c)->Play_51FF10(2, pan, vol, -1, -1);
+        } else
+            ((C_cluster_51FB60*)pal_3c)->Play_51FF10(2, pan, vol, -1, -1);
+    }
+    if (!field_40)
+        return;
+    if (from < to) {
+        for (int i = 0; i < 3; i++) {
+            int v = ents_44[facing].val[i];
+            if (v <= -1)
+                return;
+            if (v >= from && v < to) {
+                if (u) {
+                    if (u->Pan_52C240(&pan, &vol))
+                        ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
+                } else
+                    ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, 0, 0, -1, -1);
+            }
+        }
+    } else {
+        for (int i = 0; i < 3; i++) {
+            int v = ents_44[facing].val[i];
+            if (v <= -1)
+                return;
+            if (v >= from || v < to) {
+                if (u) {
+                    if (u->Pan_52C240(&pan, &vol))
+                        ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
+                } else
+                    ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
+            }
+        }
+    }
+}
+
 // 0x525A40 — map a facing (a1) to a frame index (base a2). Mirrored records
 // (+0x74) fold facings outside [count_60/4, field_74] and return 1 (draw flipped).
 MATCH_FUNC(0x525A40)

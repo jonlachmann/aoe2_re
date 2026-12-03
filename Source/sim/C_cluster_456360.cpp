@@ -21,15 +21,24 @@ public:
     char pad_8b6[0x974 - 0x8b6];
     short counts_974[754];   // +0x974
     short total_f58;         // +0xf58
+    char pad_f5a[0x102c - 0xf5a];
+    struct EJ_List552* list_102c; // +0x102c
+    char pad_1030[0x1068 - 0x1030];
+    char* ai_1068;           // +0x1068 AI player object
     int IsActive_48F970();
     char Stance_4AD440(int player);
     int Has_4AB180(int id);
     char Can_59F7F0(int id, int a, float f, int b, int c, int d);
+    char Can_59FA60(int id, int a, int b, int c);
 };
+struct EJ_Item552 { char pad_00[4]; short kind_4; char pad_06[0x10 - 6]; };
+struct EJ_List552 { EJ_Item552* items; short count; };
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
-    char pad_00[0x48];
+    char pad_00[0x10];
+    unsigned time_10;        // +0x10 world time (ms)
+    char pad_14[0x48 - 0x14];
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
@@ -484,10 +493,18 @@ class EJ_Info553 {
 public:
     char pad_00[0x1a8];
     int f1a8;                // +0x1a8
+    char pad_1ac[0x1324 - 0x1ac];
+    int f1324;               // +0x1324
+    int f1328;               // +0x1328
+    int f132c;               // +0x132c
+    int f1330;               // +0x1330
     int Map_560BE0(int id);
     int Map_560E10(int id);
     int Get_562EE0(int index);
     int Map_5612F0(int id);
+    int Find_55F170(int id);
+    int Find_55F1B0(int id);
+    int Count_567B90(int player, int id);
 };
 class EJ_Ctx553 {
 public:
@@ -496,12 +513,19 @@ public:
 extern EJ_Info553* g_ej_741f60;
 extern EJ_Ctx553* g_ej_741f64;
 extern int g_ej_740af8;
+extern int g_ej_741f88;
+extern int g_ej_741f94;
+extern unsigned char g_ej_740e58[][256];
 
 int Fact_553F20(int player, int id, int op, int x);
 int Fact_554110(int player, int id, int op, int x);
 int Fact_555470(int player, int op, int x);
 int Fact_555690(int player, int op, int x);
 int Fact_555900(int player, int x);
+int Fact_5551A0(int player, int id, int op, int x);
+int Fact_5553A0(int player, int op, int x);
+int Fact_556360(int player, int x);
+int Fact_556650(int player, int x);
 
 #define EJ_CMP(v, op, x) \
     { int r = 0; \
@@ -543,6 +567,25 @@ int Fact_553610(int id, int op, int x)
     EJ_CMP(v, op, x)
 }
 
+MATCH_FUNC(0x553840)
+int Fact_553840(int id)
+{
+    if (g_ej_740af8)
+        return 0;
+    if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
+        return 0;
+    if (id < -397 && id > -400) {
+        id = g_ej_741f60->Map_5612F0(id);
+        if (id == -1)
+            return 0;
+    } else if (!g_ej_741f68->Has_4AB180(id)) {
+        return 0;
+    }
+    if (!g_ej_741f68->Can_59F7F0(id, 0, 1.0f, 1, 1, 1))
+        return 0;
+    return g_ej_741f64->Get_5508F0(id) <= 0;
+}
+
 MATCH_FUNC(0x553B20)
 int Fact_553B20(int id)
 {
@@ -560,6 +603,31 @@ int Fact_553B20(int id)
     if (!g_ej_741f68->Can_59F7F0(id, 0, 1.0f, 1, 1, 0))
         return 0;
     return g_ej_741f64->Get_5508F0(id) <= 0;
+}
+
+MATCH_FUNC(0x553C60)
+int Fact_553C60(int id)
+{
+    if (id >= 0 && id < g_ej_741f68->list_102c->count
+        && g_ej_741f68->list_102c->items[id].kind_4 == 1
+        && g_ej_741f68->Can_59FA60(id, 0, 1, 0))
+        return g_ej_741f60->Find_55F1B0(id) != -1;
+    return 0;
+}
+
+MATCH_FUNC(0x553D50)
+int Fact_553D50(int id)
+{
+    if (id < -270 && id > -300) {
+        id = g_ej_741f60->Map_5612F0(id);
+        if (id == -1)
+            return 0;
+    } else if (!g_ej_741f68->Has_4AB180(id)) {
+        return 0;
+    }
+    if (!g_ej_741f68->Can_59F7F0(id, 0, 1.0f, 0, 1, 1))
+        return 0;
+    return g_ej_741f60->Find_55F170(id) != -1;
 }
 
 // The per-player body of 0x553F20 (an inline helper keeps the edi save
@@ -616,6 +684,41 @@ int Fact_554110(int player, int id, int op, int x)
     return PlayerCount974_554110(player, id, op, x);
 }
 
+MATCH_FUNC(0x5542E0)
+int Fact_5542E0(int op, int x)
+{
+    int v = (int)g_ej_741f68->attrs[37];
+    EJ_CMP(v, op, x)
+}
+
+MATCH_FUNC(0x554490)
+int Fact_554490(int op, int x)
+{
+    int age = x;               // 101..105 -> age index
+    switch (age) {
+    case 104: age = 0; break;
+    case 101: age = 1; break;
+    case 102: age = 2; break;
+    case 103:
+    case 105: age = 3; break;
+    }
+    int v = (int)g_ej_741f68->attrs[6];
+    EJ_CMP(v, op, age)
+}
+
+MATCH_FUNC(0x554810)
+int Fact_554810(int op, int x)
+{
+    EJ_CMP(g_ej_741f94, op, x)
+}
+
+MATCH_FUNC(0x554B60)
+int Fact_554B60(int op, int x)
+{
+    int v = g_ej_741f70->time_10 / 1000;
+    EJ_CMP(v, op, x)
+}
+
 MATCH_FUNC(0x554C80)
 int Fact_554C80(int index, int v)
 {
@@ -633,6 +736,61 @@ MATCH_FUNC(0x554D30)
 int Fact_554D30(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[4];
+    EJ_CMP(v, op, x)
+}
+
+MATCH_FUNC(0x554E90)
+int Fact_554E90(int op, int x)
+{
+    int v = (int)g_ej_741f68->attrs[40];
+    EJ_CMP(v, op, x)
+}
+
+// The per-player body of 0x5551A0 (inline helper: late ebp/edi save, as 0x553F20).
+static inline int PlayerCount_5551A0(int player, int id, int op, int x)
+{
+    EJ_Player552* p = g_ej_741f70->Player(player);
+    if (!p)
+        return 0;
+    int ally;
+    if (g_ej_741f68->id == player
+        || (!g_ej_741f68->Stance_4AD440(player) && !p->Stance_4AD440(g_ej_741f68->id)))
+        ally = 1;
+    else
+        ally = 0;
+    int v = 0;
+    if (id < -397 && id > -400) {
+        for (int i = g_ej_741f60->Map_560BE0(id); i != -1; i = g_ej_741f60->Map_560E10(i)) {
+            if (ally)
+                v += p->counts_2d0[i];
+            else
+                v += g_ej_741f60->Count_567B90(player, i);
+        }
+    } else if (ally) {
+        v = p->counts_2d0[id];
+    } else {
+        v = g_ej_741f60->Count_567B90(player, id);
+    }
+    EJ_CMP(v, op, x)
+}
+
+MATCH_FUNC(0x5551A0)
+int Fact_5551A0(int player, int id, int op, int x)
+{
+    if (player < -100 && player > -206)
+        return ForEachPlayer_552AE0(player, Fact_5551A0, id, op, x);
+    return PlayerCount_5551A0(player, id, op, x);
+}
+
+MATCH_FUNC(0x5553A0)
+int Fact_5553A0(int player, int op, int x)
+{
+    if (player < -100 && player > -206)
+        return ForEachPlayer_552300(player, Fact_5553A0, op, x);
+    EJ_Player552* p = g_ej_741f70->Player(player);
+    if (!p)
+        return 0;
+    int v = (int)p->attrs[37];
     EJ_CMP(v, op, x)
 }
 
@@ -689,11 +847,67 @@ int Fact_555F80(int op, int x)
     EJ_CMP(v, op, x)
 }
 
+MATCH_FUNC(0x5560A0)
+int Fact_5560A0(int op, int x)
+{
+    float* a = g_ej_741f68->attrs;
+    int v = (int)(a[32] - (a[11] + a[4]));
+    EJ_CMP(v, op, x)
+}
+
 MATCH_FUNC(0x556130)
 int Fact_556130(int op, int x)
 {
     int v = g_ej_741f60->f1a8;
     EJ_CMP(v, op, x)
+}
+
+MATCH_FUNC(0x5561C0)
+int Fact_5561C0(int id)
+{
+    if (id >= 0 && id < g_ej_741f68->list_102c->count)
+        return g_ej_741f68->list_102c->items[id].kind_4 == 1;
+    return 0;
+}
+
+MATCH_FUNC(0x556240)
+int Fact_556240(int which)
+{
+    switch (which) {
+    case 0: return g_ej_741f60->f1324;
+    case 1: return g_ej_741f60->f1328;
+    case 2: return g_ej_741f60->f132c;
+    case 3: return g_ej_741f60->f1330;
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x556360)
+int Fact_556360(int player, int x)
+{
+    if (player < -100 && player > -206)
+        return ForEachPlayer_551B90(player, Fact_556360, x);
+    if (player >= g_ej_741f70->numPlayers)
+        return 0;
+    return (unsigned char)g_ej_741f68->Stance_4AD440(player) == x;
+}
+
+MATCH_FUNC(0x556490)
+int Fact_556490(int op, int x)
+{
+    EJ_CMP(g_ej_741f88, op, x)
+}
+
+MATCH_FUNC(0x556650)
+int Fact_556650(int player, int x)
+{
+    if (player < -100 && player > -206)
+        return ForEachPlayer_551B90(player, Fact_556650, x);
+    if (!g_ej_741f70->Player(player))
+        return 0;
+    if (x < 1 || x > 256)
+        return 0;
+    return (g_ej_740e58[g_ej_741f68->id][x - 1] & (unsigned char)(1 << (player - 1))) != 0;
 }
 
 MATCH_FUNC(0x556840)
@@ -731,3 +945,158 @@ int Fact_5569A0(int id, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
+
+MATCH_FUNC(0x556CC0)
+int Fact_556CC0(int op, int x)
+{
+    int v = (int)g_ej_741f68->attrs[1];
+    EJ_CMP(v, op, x)
+}
+
+// 0x55A010 — register two default entries (0x559DE0) for gaia's type 83.
+// 0x55A060 — select the current AI player: cache its rule context (+0x104),
+// info object (+0x1658) and +0x40E4 block; reset the wildcard matches.
+// 0x55A110 — rule-engine constructor: bind world/context, allocate the
+// 0x144-byte 0x411A40 object, clear the fact tables.
+extern int g_ej_741f5c;
+extern int g_ej_741f58;
+extern int g_ej_741f98;
+extern int g_ej_741f9c;
+extern int g_ej_629780;
+extern int g_ej_62977c;
+extern int g_ej_740b58[256];
+extern int g_ej_740f58[512];
+extern int g_ej_741758[256];
+extern int g_ej_741b58[256];
+
+extern void __cdecl sub_5F90B0(void* p);
+
+// 0x559DE0 — offer a map position to the AI players: for up to six probe
+// offsets around (x, y) (steps d1/d2), query the per-player hit lists
+// (0x485620) and hand the first entry of kind > 3 with its flag set to that
+// player's AI info (0x562620, once per player); stop when all have one.
+struct EJ_Hit559 { int kind_0; unsigned char flag_4; char pad_05[0x18 - 5]; EJ_Hit559* next_18; };
+struct EJ_HitList559 { int count; EJ_Hit559* head; };
+class EJ_Map559 { public: EJ_HitList559* Query_485620(int x, int y, int a); };
+class EJ_Info559 { public: void M_562620(int id, EJ_HitList559* l); };
+MATCH_FUNC(0x559DE0)
+void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
+{
+#ifndef MATCHED_NATIVE
+    int done = 0;
+    int flags[8];
+    int pass;
+    for (int k0 = 0; k0 < 8; k0++)
+        flags[k0] = 0;
+    for (pass = 0; pass < 6; pass++) {
+        int x, y;
+        switch (pass) {
+        case 1: x = x0 + d1; y = y0 + d1; break;
+        case 2: x = x0 + d1 * 2; y = y0 + d1 * 2; break;
+        case 3: x = x0 + d2; y = y0 - d2; break;
+        case 4: x = x0 + d1 + d2; y = y0 - d2 + d1; break;
+        case 5: x = x0 + d1 * 2 + d2; y = d1 * 2 - d2 + y0; break;
+        case 0: x = x0; y = y0; break;
+        default: x = x0; y = y0; break;
+        }
+        EJ_HitList559* lists = m->Query_485620(x, y, 1);
+        for (int i = 0; i < g_ej_741f70->numPlayers - 1; i++) {
+            if (flags[i])
+                continue;
+            EJ_Player552* p = g_ej_741f70->players[i + 1];
+            if (p->IsActive_48F970() && p->ai_1068) {
+                EJ_HitList559* l = &lists[p->id];
+                int n = l->count;
+                if (n < 1)
+                    continue;
+                EJ_Hit559* q = l->head;
+                int k;
+                for (k = 0; k < n && q; k++) {
+                    if (q->kind_0 > 3 && q->flag_4) {
+                        ((EJ_Info559*)(p->ai_1068 + 0x1658))->M_562620(id, l);
+                        flags[i] = 1;
+                        done++;
+                        break;
+                    }
+                    q = q->next_18;
+                }
+                q = l->head;
+                for (k = 0; k < n && q; k++) {
+                    EJ_Hit559* nx = q->next_18;
+                    sub_5F90B0(q);
+                    q = nx;
+                }
+                l->head = 0;
+            } else {
+                flags[i] = 1;
+                done++;
+            }
+        }
+        sub_5F90B0(lists);
+        if (done >= g_ej_741f70->numPlayers - 1)
+            break;
+    }
+#endif
+}
+
+#ifndef MATCHED_NATIVE
+struct EJ_Type55A010;
+struct EJ_Types55A010 { char pad_00[0x74]; EJ_Type55A010** types_74; };
+class EJ_Res55A010 { public: EJ_Map559* M_487370(EJ_Type55A010* t); };
+struct EJ_World55A010 { char pad_00[0x4c]; EJ_Types55A010** players_4c; char pad_50[0x74 - 0x50]; EJ_Res55A010* res_74; };
+#endif
+
+MATCH_FUNC(0x55A010)
+void Init_55A010()
+{
+#ifndef MATCHED_NATIVE
+    EJ_World55A010* w = (EJ_World55A010*)g_ej_741f70;
+    EJ_Map559* r = w->res_74->M_487370(w->players_4c[0]->types_74[83]);
+    Add_559DE0(r, 0, 10, 20, 2, 2);
+    Add_559DE0(r, 1, 0x12, 0x1e, 3, 3);
+#endif
+}
+
+MATCH_FUNC(0x55A060)
+void SetPlayer_55A060(EJ_Player552* p)
+{
+#ifndef MATCHED_NATIVE
+    g_ej_741f68 = p;
+    g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + 0x104);
+    g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + 0x1658);
+    g_ej_741f5c = (int)(p->ai_1068 + 0x40e4);
+    for (int i = 0; i < 11; i++) {
+        g_ej_740b00[i].player = -1;
+        g_ej_740b00[i].value = -1;
+    }
+#endif
+}
+
+#pragma intrinsic(memset)
+class EJ_Ctx55A110;
+class EJ_Obj411A40 {
+public:
+    EJ_Obj411A40(EJ_World552* w);   // 0x411A40
+    char pad_00[0x144];
+};
+class EJ_Engine55A110 {
+public:
+    EJ_Engine55A110* Init_55A110(EJ_World552* w, EJ_Ctx552* ctx);
+};
+MATCH_FUNC(0x55A110)
+EJ_Engine55A110* EJ_Engine55A110::Init_55A110(EJ_World552* w, EJ_Ctx552* ctx)
+{
+#ifndef MATCHED_NATIVE
+    g_ej_741f9c = g_ej_62977c;
+    g_ej_741f98 = g_ej_629780;
+    g_ej_741f70 = w;
+    g_ej_741f6c = ctx;
+    g_ej_741f58 = (int)new EJ_Obj411A40(w);
+    memset(g_ej_740b58, -1, sizeof(g_ej_740b58));
+    memset(g_ej_741b58, 0, sizeof(g_ej_741b58));
+    memset(g_ej_741758, 0, sizeof(g_ej_741758));
+    memset(g_ej_740f58, 0, sizeof(g_ej_740f58));
+#endif
+    return this;
+}
+#pragma function(memset)

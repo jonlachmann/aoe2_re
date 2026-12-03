@@ -21,10 +21,43 @@ Sd411820* Sd411820::D_411820(int flags)
     return this;
 }
 
+// Slots [0, n) start at value 0, the rest (up to 8) at -1.
+MATCH_FUNC(0x411840)
+C_vt61D6C4* C_vt61D6C4::Init_411840(int n)
+{
+    int i;
+    this->field_04 = 0;
+    this->field_08 = 0;
+    this->count_6c = n;
+    this->vtbl_00 = (void*)0x61d6c4;
+    for (i = 0; i < this->count_6c; i++)
+    {
+        if (i >= 8)
+            return this;
+        this->value_0c[i] = 0;
+        this->field_2c[i] = -1;
+        this->field_4c[i] = -1;
+    }
+    for (; i < 8; i++)
+    {
+        this->value_0c[i] = -1;
+        this->field_2c[i] = -1;
+        this->field_4c[i] = -1;
+    }
+    return this;
+}
+
 MATCH_FUNC(0x4118B0)
 void C_vt61D6C4::Init_4118B0()
 {
     *(int*)((char*)this) = 0x61d6c4;
     *(int*)((char*)this + 8) = 0;
     *(int*)((char*)this + 4) = 0;
+}
+
+MATCH_FUNC(0x4118E0)
+void C_vt61D6C4::Add_4118E0(int index, int v)
+{
+    if (index >= 0 && index < this->count_6c)
+        this->value_0c[index] += v;
 }

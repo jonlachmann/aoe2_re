@@ -37,9 +37,55 @@ public:
     unsigned char b34, b35, b36, b37;
     TPalMap4233E0* Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
                                PalEntry422FF0* src);
+    TPalMap4233E0* Init_423260(int fd);
 };
 void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
                           int percent, int a5, int a6);
+// 0x423260 — ctor from a world file (TWorldColor, read by 0x5E3FD0): read
+// the nine dwords +0x04, +0x0C..+0x28; type 10 loads the 256-entry +0x08 map
+// from data\\shadow.col ("%d" per entry). Clears +0x2C..+0x37.
+extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                                // fclose
+extern int __cdecl sub_5FE1FC(void* f, const char* fmt, ...);          // fscanf
+typedef int (__cdecl *Fscanf3Fn_423260)(void* f, const char* fmt, int* v);
+MATCH_FUNC(0x423260)
+TPalMap4233E0* TPalMap4233E0::Init_423260(int fd)
+{
+    *(int*)this = 0x61e15c;
+    rge_read_4BE980(fd, &field_04, 4);
+    rge_read_4BE980(fd, &f_0C, 4);
+    rge_read_4BE980(fd, &f_10, 4);
+    rge_read_4BE980(fd, &f_14, 4);
+    rge_read_4BE980(fd, &f_18, 4);
+    rge_read_4BE980(fd, &f_1C, 4);
+    rge_read_4BE980(fd, &f_20, 4);
+    rge_read_4BE980(fd, &f_24, 4);
+    rge_read_4BE980(fd, &f_28, 4);
+    map_08 = 0;
+    if (field_04 == 10)
+    {
+        map_08 = (unsigned char*)sub_5F8F60(0x100);
+        void* f = sub_5FCE01("data\\shadow.col", "r");
+        if (f != 0)
+        {
+            for (int i = 0; i < 256; i++)
+            {
+                int v;
+                ((Fscanf3Fn_423260)sub_5FE1FC)(f, "%d", &v);
+                map_08[i] = (unsigned char)v;
+            }
+            sub_5FCD00(f);
+        }
+    }
+    f_2C = 0;
+    f_30 = 0;
+    b34 = 0;
+    b35 = 0;
+    b36 = 0;
+    b37 = 0;
+    return this;
+}
 MATCH_FUNC(0x423360)
 Sd423360* Sd423360::D_423360(int flags)
 {

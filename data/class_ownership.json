@@ -8,11 +8,11 @@
    "vtable": "0x61C524",
    "anchor": "0x401150",
    "methods": 25,
-   "owned_methods": 8,
-   "unowned_methods": 17,
+   "owned_methods": 14,
+   "unowned_methods": 11,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 7,
+    "Source/app/C_vt61C524.cpp": 13,
     "Source/ui/C_pnl_btn.cpp": 1
    },
    "other_files": [
@@ -28,16 +28,16 @@
    "vtable": "0x61C62C",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 9,
-   "unowned_methods": 15,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "owned_methods": 13,
+   "unowned_methods": 11,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 4,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
+    "Source/app/C_vt61C62C.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -50,11 +50,11 @@
    "vtable": "0x61C71C",
    "anchor": "0x402DF0",
    "methods": 25,
-   "owned_methods": 10,
-   "unowned_methods": 15,
+   "owned_methods": 14,
+   "unowned_methods": 11,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 5,
+    "Source/app/C_vt61C524.cpp": 9,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/free_sim.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
@@ -74,17 +74,17 @@
    "vtable": "0x61C800",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 9,
-   "unowned_methods": 15,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "owned_methods": 13,
+   "unowned_methods": 11,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/C_vt61C800.cpp": 2,
     "Source/ui/C_pnl_btn.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
+    "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61C800.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -98,11 +98,11 @@
    "vtable": "0x61C8E4",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 7,
-   "unowned_methods": 17,
+   "owned_methods": 11,
+   "unowned_methods": 13,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/free_app.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1
@@ -122,17 +122,17 @@
    "vtable": "0x61C9D4",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 9,
-   "unowned_methods": 15,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "owned_methods": 13,
+   "unowned_methods": 11,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
+    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt61C9D4.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -166,11 +166,11 @@
    "vtable": "0x61CB58",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 10,
-   "unowned_methods": 14,
+   "owned_methods": 14,
+   "unowned_methods": 10,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 4,
+    "Source/app/C_vt61C524.cpp": 8,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/free_sim.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
@@ -190,18 +190,18 @@
    "vtable": "0x61CC40",
    "anchor": "0x406530",
    "methods": 25,
-   "owned_methods": 10,
-   "unowned_methods": 15,
-   "primary_file": "Source/app/C_vt61CC40.cpp",
+   "owned_methods": 14,
+   "unowned_methods": 11,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/C_vt61CC40.cpp": 3,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
     "Source/app/C_vt61C62C.cpp",
+    "Source/app/C_vt61CC40.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -214,11 +214,11 @@
    "vtable": "0x61CD2C",
    "anchor": "0x4073D0",
    "methods": 25,
-   "owned_methods": 9,
-   "unowned_methods": 16,
+   "owned_methods": 13,
+   "unowned_methods": 12,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/app/C_vt61CD2C.cpp": 2,
     "Source/sim/free_sim.cpp": 1,
@@ -272,11 +272,11 @@
    "vtable": "0x61D1D8",
    "anchor": "0x403DC0",
    "methods": 25,
-   "owned_methods": 6,
-   "unowned_methods": 19,
+   "owned_methods": 10,
+   "unowned_methods": 15,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt61C8E4.cpp": 1
    },
@@ -294,11 +294,11 @@
    "vtable": "0x61D2C0",
    "anchor": "0x4095E0",
    "methods": 24,
-   "owned_methods": 10,
-   "unowned_methods": 14,
+   "owned_methods": 14,
+   "unowned_methods": 10,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 4,
+    "Source/app/C_vt61C524.cpp": 8,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/sim/C_vt61C9D4.cpp": 1,
@@ -3499,17 +3499,17 @@
    "vtable": "0x6280B4",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 8,
-   "unowned_methods": 16,
-   "primary_file": "Source/sim/C_vt6280B4.cpp",
+   "owned_methods": 12,
+   "unowned_methods": 12,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt6280B4.cpp": 3
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
-    "Source/app/C_vt61C62C.cpp"
+    "Source/app/C_vt61C62C.cpp",
+    "Source/sim/C_vt6280B4.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3521,11 +3521,11 @@
    "vtable": "0x62819C",
    "anchor": "0x53D8E0",
    "methods": 24,
-   "owned_methods": 7,
-   "unowned_methods": 17,
+   "owned_methods": 11,
+   "unowned_methods": 13,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/free_sim.cpp": 2
@@ -3545,11 +3545,11 @@
    "vtable": "0x628280",
    "anchor": "0x53E850",
    "methods": 25,
-   "owned_methods": 7,
-   "unowned_methods": 18,
+   "owned_methods": 11,
+   "unowned_methods": 14,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt6280B4.cpp": 1,
     "Source/sim/C_vt628280.cpp": 2
@@ -3569,11 +3569,11 @@
    "vtable": "0x628368",
    "anchor": "0x53F450",
    "methods": 24,
-   "owned_methods": 7,
-   "unowned_methods": 17,
+   "owned_methods": 11,
+   "unowned_methods": 13,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/free_sim.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1
@@ -3593,18 +3593,18 @@
    "vtable": "0x628448",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 10,
-   "unowned_methods": 14,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "owned_methods": 14,
+   "unowned_methods": 10,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/C_vt6280B4.cpp": 1,
     "Source/sim/C_vt628448.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
+    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt6280B4.cpp",
     "Source/sim/C_vt628448.cpp",
     "Source/ui/C_pnl_btn.cpp"
@@ -3619,17 +3619,17 @@
    "vtable": "0x628528",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 10,
-   "unowned_methods": 14,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "owned_methods": 14,
+   "unowned_methods": 10,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/C_vt628528.cpp": 2,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
+    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt628528.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -3643,17 +3643,17 @@
    "vtable": "0x628608",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 9,
-   "unowned_methods": 15,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "owned_methods": 13,
+   "unowned_methods": 11,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/C_vt628608.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
+    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt628608.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -3667,11 +3667,11 @@
    "vtable": "0x6286E8",
    "anchor": "0x5412C0",
    "methods": 26,
-   "owned_methods": 7,
-   "unowned_methods": 19,
+   "owned_methods": 11,
+   "unowned_methods": 15,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/free_sim.cpp": 2
@@ -3691,16 +3691,16 @@
    "vtable": "0x6287CC",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 7,
-   "unowned_methods": 17,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "owned_methods": 11,
+   "unowned_methods": 13,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/ui/C_pnl_btn.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
+    "Source/app/C_vt61C62C.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -3713,11 +3713,11 @@
    "vtable": "0x6288B8",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 5,
-   "unowned_methods": 19,
+   "owned_methods": 9,
+   "unowned_methods": 15,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2
    },
    "other_files": [
@@ -3733,19 +3733,19 @@
    "vtable": "0x628998",
    "anchor": "0x544D60",
    "methods": 24,
-   "owned_methods": 10,
-   "unowned_methods": 14,
-   "primary_file": "Source/sim/C_vt628998.cpp",
+   "owned_methods": 14,
+   "unowned_methods": 10,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt628998.cpp": 3,
     "Source/sim/free_sim.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
     "Source/app/C_vt61C62C.cpp",
+    "Source/sim/C_vt628998.cpp",
     "Source/sim/free_sim.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -3779,11 +3779,11 @@
    "vtable": "0x628A9C",
    "anchor": "0x546280",
    "methods": 25,
-   "owned_methods": 8,
-   "unowned_methods": 17,
+   "owned_methods": 12,
+   "unowned_methods": 13,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt6280B4.cpp": 1,
@@ -3805,11 +3805,11 @@
    "vtable": "0x628B7C",
    "anchor": "0x546830",
    "methods": 25,
-   "owned_methods": 7,
-   "unowned_methods": 18,
+   "owned_methods": 11,
+   "unowned_methods": 14,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/free_sim.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
@@ -3829,11 +3829,11 @@
    "vtable": "0x628C60",
    "anchor": "0x547220",
    "methods": 25,
-   "owned_methods": 8,
-   "unowned_methods": 17,
+   "owned_methods": 12,
+   "unowned_methods": 13,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt6280B4.cpp": 1,
@@ -3857,11 +3857,11 @@
    "vtable": "0x628D40",
    "anchor": "0x403DC0",
    "methods": 24,
-   "owned_methods": 8,
-   "unowned_methods": 16,
+   "owned_methods": 12,
+   "unowned_methods": 12,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/C_vt61DA40.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
@@ -3883,11 +3883,11 @@
    "vtable": "0x628E24",
    "anchor": "0x548200",
    "methods": 25,
-   "owned_methods": 9,
-   "unowned_methods": 16,
+   "owned_methods": 13,
+   "unowned_methods": 12,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 4,
+    "Source/app/C_vt61C524.cpp": 8,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt628528.cpp": 1,
     "Source/sim/free_sim.cpp": 1,
@@ -3909,19 +3909,19 @@
    "vtable": "0x628F04",
    "anchor": "0x548620",
    "methods": 24,
-   "owned_methods": 8,
-   "unowned_methods": 16,
-   "primary_file": "Source/sim/C_vt628F04.cpp",
+   "owned_methods": 12,
+   "unowned_methods": 12,
+   "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt628F04.cpp": 3
    },
    "other_files": [
-    "Source/app/C_vt61C524.cpp",
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp"
+    "Source/sim/C_vt61C8E4.cpp",
+    "Source/sim/C_vt628F04.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3933,11 +3933,11 @@
    "vtable": "0x628FE4",
    "anchor": "0x549330",
    "methods": 26,
-   "owned_methods": 7,
-   "unowned_methods": 19,
+   "owned_methods": 11,
+   "unowned_methods": 15,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt6280B4.cpp": 1,
@@ -3959,11 +3959,11 @@
    "vtable": "0x6290C4",
    "anchor": "0x54ABC0",
    "methods": 25,
-   "owned_methods": 9,
-   "unowned_methods": 16,
+   "owned_methods": 13,
+   "unowned_methods": 12,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/sim/free_sim.cpp": 2,
@@ -3985,11 +3985,11 @@
    "vtable": "0x6291AC",
    "anchor": "0x54B0D0",
    "methods": 25,
-   "owned_methods": 7,
-   "unowned_methods": 18,
+   "owned_methods": 11,
+   "unowned_methods": 14,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt6291AC.cpp": 2
@@ -4009,11 +4009,11 @@
    "vtable": "0x629294",
    "anchor": "0x54C040",
    "methods": 25,
-   "owned_methods": 9,
-   "unowned_methods": 16,
+   "owned_methods": 13,
+   "unowned_methods": 12,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 4,
+    "Source/app/C_vt61C524.cpp": 8,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt629294.cpp": 2,
     "Source/ui/C_pnl_btn.cpp": 2
@@ -4033,11 +4033,11 @@
    "vtable": "0x629374",
    "anchor": "0x54C720",
    "methods": 25,
-   "owned_methods": 9,
-   "unowned_methods": 16,
+   "owned_methods": 13,
+   "unowned_methods": 12,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 1,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/free_sim.cpp": 2,
@@ -4059,11 +4059,11 @@
    "vtable": "0x629458",
    "anchor": "0x54CD10",
    "methods": 25,
-   "owned_methods": 10,
-   "unowned_methods": 15,
+   "owned_methods": 14,
+   "unowned_methods": 11,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 3,
+    "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt629458.cpp": 2,
     "Source/sim/free_sim.cpp": 1,
@@ -4915,8 +4915,8 @@
    "vtable": "0x62B750",
    "anchor": "0x5A4330",
    "methods": 102,
-   "owned_methods": 30,
-   "unowned_methods": 72,
+   "owned_methods": 33,
+   "unowned_methods": 69,
    "primary_file": "Source/sim/C_vt62B5A0.cpp",
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 2,
@@ -4924,7 +4924,7 @@
     "Source/app/C_vt61DA40.cpp": 1,
     "Source/app/C_vt61DF78.cpp": 1,
     "Source/sim/C_vt62B5A0.cpp": 15,
-    "Source/sim/C_vt62B750.cpp": 2,
+    "Source/sim/C_vt62B750.cpp": 5,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/C_vt622368.cpp": 7
    },
@@ -5531,10 +5531,12 @@
    "vtable": null,
    "anchor": "0x437030",
    "methods": 1,
-   "owned_methods": 0,
-   "unowned_methods": 1,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 1,
+   "unowned_methods": 0,
+   "primary_file": "Source/game/C_vt61E328.cpp",
+   "owner_files": {
+    "Source/game/C_vt61E328.cpp": 1
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -5622,10 +5624,12 @@
    "vtable": null,
    "anchor": "0x49A6A0",
    "methods": 1,
-   "owned_methods": 0,
-   "unowned_methods": 1,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 1,
+   "unowned_methods": 0,
+   "primary_file": "Source/ui/free_ui.cpp",
+   "owner_files": {
+    "Source/ui/free_ui.cpp": 1
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -5684,10 +5688,12 @@
    "vtable": null,
    "anchor": "0x54EF50",
    "methods": 3,
-   "owned_methods": 0,
-   "unowned_methods": 3,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 1,
+   "unowned_methods": 2,
+   "primary_file": "Source/sim/free_sim.cpp",
+   "owner_files": {
+    "Source/sim/free_sim.cpp": 1
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -5776,15 +5782,26 @@
    "vtable": null,
    "anchor": "0x46FC10",
    "methods": 8,
-   "owned_methods": 1,
-   "unowned_methods": 7,
-   "primary_file": "Source/crt/free_crt.cpp",
+   "owned_methods": 6,
+   "unowned_methods": 2,
+   "primary_file": "Source/ui/C_pool_487760.cpp",
    "owner_files": {
-    "Source/crt/free_crt.cpp": 1
+    "Source/crt/free_crt.cpp": 1,
+    "Source/engine-late/C_view.cpp": 1,
+    "Source/sim/C_cluster_524360.cpp": 1,
+    "Source/sim/C_cluster_52C740.cpp": 1,
+    "Source/ui/C_pool_487760.cpp": 1,
+    "Source/ui/free_ui.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/crt/free_crt.cpp",
+    "Source/engine-late/C_view.cpp",
+    "Source/sim/C_cluster_524360.cpp",
+    "Source/sim/C_cluster_52C740.cpp",
+    "Source/ui/free_ui.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_global_66DB74_member_8",
@@ -7676,10 +7693,12 @@
    "vtable": null,
    "anchor": "0x493860",
    "methods": 5,
-   "owned_methods": 0,
-   "unowned_methods": 5,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 5,
+   "unowned_methods": 0,
+   "primary_file": "Source/ui/C_cluster_493710.cpp",
+   "owner_files": {
+    "Source/ui/C_cluster_493710.cpp": 5
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -7691,10 +7710,12 @@
    "vtable": null,
    "anchor": "0x493C50",
    "methods": 5,
-   "owned_methods": 0,
-   "unowned_methods": 5,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 5,
+   "unowned_methods": 0,
+   "primary_file": "Source/ui/C_cluster_493710.cpp",
+   "owner_files": {
+    "Source/ui/C_cluster_493710.cpp": 5
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -7768,11 +7789,11 @@
    "vtable": null,
    "anchor": "0x4956A0",
    "methods": 2,
-   "owned_methods": 1,
-   "unowned_methods": 1,
+   "owned_methods": 2,
+   "unowned_methods": 0,
    "primary_file": "Source/ui/free_ui.cpp",
    "owner_files": {
-    "Source/ui/free_ui.cpp": 1
+    "Source/ui/free_ui.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7934,10 +7955,12 @@
    "vtable": null,
    "anchor": "0x49F3A0",
    "methods": 2,
-   "owned_methods": 0,
-   "unowned_methods": 2,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 2,
+   "unowned_methods": 0,
+   "primary_file": "Source/ui/C_cluster_49F3A0.cpp",
+   "owner_files": {
+    "Source/ui/C_cluster_49F3A0.cpp": 2
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -10228,10 +10251,12 @@
    "vtable": null,
    "anchor": "0x5D0620",
    "methods": 2,
-   "owned_methods": 0,
-   "unowned_methods": 2,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 2,
+   "unowned_methods": 0,
+   "primary_file": "Source/engine-late/C_cluster_5C30C0.cpp",
+   "owner_files": {
+    "Source/engine-late/C_cluster_5C30C0.cpp": 2
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -10358,10 +10383,12 @@
    "vtable": null,
    "anchor": "0x5EB8B0",
    "methods": 2,
-   "owned_methods": 0,
-   "unowned_methods": 2,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 2,
+   "unowned_methods": 0,
+   "primary_file": "Source/engine-late/free_engine-late.cpp",
+   "owner_files": {
+    "Source/engine-late/free_engine-late.cpp": 2
+   },
    "other_files": [],
    "staged_files": [],
    "split": false

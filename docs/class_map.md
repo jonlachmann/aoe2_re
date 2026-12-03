@@ -22,27 +22,27 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 2529 |
-| wip | 79 |
+| matched | 2728 |
+| wip | 90 |
 | verified | 13 |
-| lifted | 5129 |
+| lifted | 4919 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
 |---|---|---|---|---|---|---|
-| `0x61C524` | `C_vt61C524` | 24 | 1 | — | 8 | 17 |
-| `0x61C62C` | `C_vt61C62C` | 24 | 0 | — | 9 | 15 |
-| `0x61C71C` | `C_vt61C71C` | 24 | 1 | — | 10 | 15 |
-| `0x61C800` | `C_vt61C800` | 24 | 0 | — | 9 | 15 |
-| `0x61C8E4` | `C_vt61C8E4` | 24 | 0 | — | 7 | 17 |
-| `0x61C9D4` | `C_vt61C9D4` | 24 | 0 | — | 9 | 15 |
+| `0x61C524` | `C_vt61C524` | 24 | 1 | — | 13 | 12 |
+| `0x61C62C` | `C_vt61C62C` | 24 | 0 | — | 13 | 11 |
+| `0x61C71C` | `C_vt61C71C` | 24 | 1 | — | 14 | 11 |
+| `0x61C800` | `C_vt61C800` | 24 | 0 | — | 13 | 11 |
+| `0x61C8E4` | `C_vt61C8E4` | 24 | 0 | — | 11 | 13 |
+| `0x61C9D4` | `C_vt61C9D4` | 24 | 0 | — | 13 | 11 |
 | `0x61CAB4` | `C_vt61CAB4` | 8 | 0 | — | 7 | 1 |
-| `0x61CB58` | `C_vt61CB58` | 24 | 0 | — | 10 | 14 |
-| `0x61CC40` | `C_vt61CC40` | 24 | 1 | — | 10 | 15 |
-| `0x61CD2C` | `C_vt61CD2C` | 24 | 1 | — | 8 | 17 |
+| `0x61CB58` | `C_vt61CB58` | 24 | 0 | — | 14 | 10 |
+| `0x61CC40` | `C_vt61CC40` | 24 | 1 | — | 14 | 11 |
+| `0x61CD2C` | `C_vt61CD2C` | 24 | 1 | — | 12 | 13 |
 | `0x61CE24` | `C_vt61CE24` | 204 | 1 | — | 130 | 75 |
-| `0x61D1D8` | `C_vt61D1D8` | 25 | 0 | — | 6 | 19 |
-| `0x61D2C0` | `C_vt61D2C0` | 24 | 0 | — | 10 | 14 |
+| `0x61D1D8` | `C_vt61D1D8` | 25 | 0 | — | 10 | 15 |
+| `0x61D2C0` | `C_vt61D2C0` | 24 | 0 | — | 14 | 10 |
 | `0x61D320` | `C_vt61D320` | 1 | 1 | — | 2 | 0 |
 | `0x61D324` | `C_vt61D324` | 1 | 1 | — | 2 | 0 |
 | `0x61D328` | `C_vt61D328` | 18 | 2 | — | 14 | 6 |
@@ -173,30 +173,30 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x627844` | `C_vt627844` | 223 | 0 | — | 109 | 114 |
 | `0x627D48` | `C_vt627D48` | 1 | 1 | — | 1 | 1 |
 | `0x627D4C` | `C_vt627D4C` | 186 | 0 | — | 153 | 33 |
-| `0x6280B4` | `C_vt6280B4` | 24 | 0 | — | 8 | 16 |
-| `0x62819C` | `C_vt62819C` | 24 | 0 | — | 7 | 17 |
-| `0x628280` | `C_vt628280` | 24 | 1 | — | 7 | 18 |
-| `0x628368` | `C_vt628368` | 24 | 0 | — | 7 | 17 |
-| `0x628448` | `C_vt628448` | 24 | 0 | — | 10 | 14 |
-| `0x628528` | `C_vt628528` | 24 | 0 | — | 10 | 14 |
-| `0x628608` | `C_vt628608` | 24 | 0 | — | 9 | 15 |
-| `0x6286E8` | `C_vt6286E8` | 24 | 2 | — | 7 | 19 |
-| `0x6287CC` | `C_vt6287CC` | 24 | 0 | — | 7 | 17 |
-| `0x6288B8` | `C_vt6288B8` | 24 | 0 | — | 5 | 19 |
-| `0x628998` | `C_vt628998` | 24 | 0 | — | 10 | 14 |
+| `0x6280B4` | `C_vt6280B4` | 24 | 0 | — | 12 | 12 |
+| `0x62819C` | `C_vt62819C` | 24 | 0 | — | 11 | 13 |
+| `0x628280` | `C_vt628280` | 24 | 1 | — | 11 | 14 |
+| `0x628368` | `C_vt628368` | 24 | 0 | — | 11 | 13 |
+| `0x628448` | `C_vt628448` | 24 | 0 | — | 14 | 10 |
+| `0x628528` | `C_vt628528` | 24 | 0 | — | 14 | 10 |
+| `0x628608` | `C_vt628608` | 24 | 0 | — | 13 | 11 |
+| `0x6286E8` | `C_vt6286E8` | 24 | 2 | — | 11 | 15 |
+| `0x6287CC` | `C_vt6287CC` | 24 | 0 | — | 11 | 13 |
+| `0x6288B8` | `C_vt6288B8` | 24 | 0 | — | 9 | 15 |
+| `0x628998` | `C_vt628998` | 24 | 0 | — | 14 | 10 |
 | `0x6289FC` | `C_vt6289FC` | 8 | 1 | — | 8 | 1 |
-| `0x628A9C` | `C_vt628A9C` | 24 | 1 | — | 8 | 17 |
-| `0x628B7C` | `C_vt628B7C` | 24 | 1 | — | 7 | 18 |
-| `0x628C60` | `C_vt628C60` | 24 | 1 | — | 8 | 17 |
-| `0x628D40` | `C_vt628D40` | 24 | 0 | — | 8 | 16 |
-| `0x628E24` | `C_vt628E24` | 24 | 1 | — | 9 | 16 |
-| `0x628F04` | `C_vt628F04` | 24 | 0 | — | 8 | 16 |
-| `0x628FE4` | `C_vt628FE4` | 24 | 2 | — | 7 | 19 |
-| `0x6290C4` | `C_vt6290C4` | 24 | 1 | — | 9 | 16 |
-| `0x6291AC` | `C_vt6291AC` | 24 | 1 | — | 7 | 18 |
-| `0x629294` | `C_vt629294` | 24 | 1 | — | 9 | 16 |
-| `0x629374` | `C_vt629374` | 24 | 1 | — | 9 | 16 |
-| `0x629458` | `C_vt629458` | 24 | 1 | — | 10 | 15 |
+| `0x628A9C` | `C_vt628A9C` | 24 | 1 | — | 12 | 13 |
+| `0x628B7C` | `C_vt628B7C` | 24 | 1 | — | 11 | 14 |
+| `0x628C60` | `C_vt628C60` | 24 | 1 | — | 12 | 13 |
+| `0x628D40` | `C_vt628D40` | 24 | 0 | — | 12 | 12 |
+| `0x628E24` | `C_vt628E24` | 24 | 1 | — | 13 | 12 |
+| `0x628F04` | `C_vt628F04` | 24 | 0 | — | 12 | 12 |
+| `0x628FE4` | `C_vt628FE4` | 24 | 2 | — | 11 | 15 |
+| `0x6290C4` | `C_vt6290C4` | 24 | 1 | — | 13 | 12 |
+| `0x6291AC` | `C_vt6291AC` | 24 | 1 | — | 11 | 14 |
+| `0x629294` | `C_vt629294` | 24 | 1 | — | 13 | 12 |
+| `0x629374` | `C_vt629374` | 24 | 1 | — | 13 | 12 |
+| `0x629458` | `C_vt629458` | 24 | 1 | — | 14 | 11 |
 | `0x6295D8` | `C_vt6295D8` | 18 | 1 | — | 15 | 4 |
 | `0x6296A0` | `C_vt6296A0` | 23 | 1 | — | 16 | 8 |
 | `0x62983C` | `C_vt62983C` | 15 | 1 | — | 13 | 3 |
@@ -232,7 +232,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62B450` | `C_vt62B450` | 6 | 1 | — | 3 | 4 |
 | `0x62B4E8` | `C_vt62B4E8` | 1 | 0 | — | 0 | 1 |
 | `0x62B5A0` | `C_vt62B5A0` | 101 | 1 | — | 30 | 72 |
-| `0x62B750` | `C_vt62B750` | 101 | 1 | — | 29 | 73 |
+| `0x62B750` | `C_vt62B750` | 101 | 1 | — | 32 | 70 |
 | `0x62B970` | `C_tpnl_btn` | 63 | 0 | tpnl_btn, tpnl_inv | 44 | 19 |
 | `0x62BAEC` | `C_tpnl_inv` | 61 | 1 | tpnl_inv | 49 | 13 |
 | `0x62BC64` | `C_tpnl_obj` | 63 | 3 | tpnl_obj | 46 | 20 |
@@ -369,14 +369,14 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_48F990` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_492EC0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_493710` | this-edge component with no rooted object identity | 2 | 0 | 2 |
-| `C_cluster_493860` | this-edge component with no rooted object identity | 5 | 0 | 5 |
-| `C_cluster_493C50` | this-edge component with no rooted object identity | 5 | 0 | 5 |
+| `C_cluster_493860` | this-edge component with no rooted object identity | 5 | 5 | 0 |
+| `C_cluster_493C50` | this-edge component with no rooted object identity | 5 | 5 | 0 |
 | `C_cluster_494560` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_494560_embedded_4` | embedded object at +0x4 of C_cluster_494560 | 1 | 0 | 1 |
 | `C_cluster_494680` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_494A80` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_494C80` | this-edge component with no rooted object identity | 2 | 0 | 2 |
-| `C_cluster_4956A0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
+| `C_cluster_4956A0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_497DA0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_498AD0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_498E00` | this-edge component with no rooted object identity | 2 | 1 | 1 |
@@ -386,7 +386,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_49B030` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_49C1D0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_49D7E0` | this-edge component with no rooted object identity | 5 | 0 | 5 |
-| `C_cluster_49F3A0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
+| `C_cluster_49F3A0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_49F4A0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_49F570` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_49F630` | this-edge component with no rooted object identity | 3 | 2 | 1 |
@@ -528,7 +528,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_5C85D0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_5CFC50` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_5D03A0` | this-edge component with no rooted object identity | 4 | 0 | 4 |
-| `C_cluster_5D0620` | this-edge component with no rooted object identity | 2 | 0 | 2 |
+| `C_cluster_5D0620` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_5D07A0` | this-edge component with no rooted object identity | 8 | 4 | 4 |
 | `C_cluster_5D17E0` | this-edge component with no rooted object identity | 5 | 0 | 5 |
 | `C_cluster_5D3A00` | this-edge component with no rooted object identity | 2 | 1 | 1 |
@@ -537,13 +537,13 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_5EA420` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_5EA420_member_4` | member pointer at +0x4 of C_cluster_5EA420 | 1 | 0 | 1 |
 | `C_cluster_5EAF70` | this-edge component with no rooted object identity | 2 | 1 | 1 |
-| `C_cluster_5EB8B0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
+| `C_cluster_5EB8B0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5EC0B0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_5ED0C0` | this-edge component with no rooted object identity | 12 | 0 | 12 |
 | `C_cluster_5EDEC0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_5EE380` | this-edge component with no rooted object identity | 5 | 0 | 5 |
 | `C_cluster_5EF1F0` | this-edge component with no rooted object identity | 3 | 0 | 3 |
-| `C_global_6619B0` | every call site passes the global object at 0x6619B0 | 8 | 1 | 7 |
+| `C_global_6619B0` | every call site passes the global object at 0x6619B0 | 8 | 5 | 3 |
 | `C_global_66450C` | every call site passes the global object at 0x66450C | 1 | 0 | 1 |
 | `C_global_664510` | every call site passes the global object at 0x664510 | 1 | 1 | 0 |
 | `C_global_66451C` | every call site passes the global object at 0x66451C | 26 | 9 | 17 |
@@ -555,18 +555,18 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_global_66A478` | every call site passes the global object at 0x66A478 | 2 | 0 | 2 |
 | `C_global_66DB74` | every call site passes the global object at 0x66DB74 | 5 | 4 | 1 |
 | `C_global_66DB74_member_8` | member pointer at +0x8 of C_global_66DB74 | 1 | 0 | 1 |
-| `C_global_66DB7C` | every call site passes the global object at 0x66DB7C | 1 | 0 | 1 |
+| `C_global_66DB7C` | every call site passes the global object at 0x66DB7C | 1 | 1 | 0 |
 | `C_global_73FE44` | every call site passes the global object at 0x73FE44 | 3 | 0 | 3 |
 | `C_global_7409DC` | every call site passes the global object at 0x7409DC | 1 | 0 | 1 |
 | `C_global_7409E4` | every call site passes the global object at 0x7409E4 | 2 | 0 | 2 |
 | `C_global_7409EC` | every call site passes the global object at 0x7409EC | 5 | 1 | 4 |
 | `C_global_7409F0` | every call site passes the global object at 0x7409F0 | 2 | 0 | 2 |
-| `C_global_741F58` | every call site passes the global object at 0x741F58 | 3 | 0 | 3 |
+| `C_global_741F58` | every call site passes the global object at 0x741F58 | 3 | 1 | 2 |
 | `C_global_741F5C` | every call site passes the global object at 0x741F5C | 7 | 0 | 7 |
 | `C_global_741F60` | every call site passes the global object at 0x741F60 | 8 | 5 | 3 |
 | `C_global_741F68` | every call site passes the global object at 0x741F68 | 8 | 0 | 8 |
 | `C_global_772270` | every call site passes the global object at 0x772270 | 1 | 0 | 1 |
-| `C_global_772278` | every call site passes the global object at 0x772278 | 1 | 0 | 1 |
+| `C_global_772278` | every call site passes the global object at 0x772278 | 1 | 1 | 0 |
 | `C_vt61CE24_member_10` | member pointer at +0x10 of C_vt61CE24 | 1 | 0 | 1 |
 
 ## Region distribution (coarse address evidence only)
@@ -597,14 +597,14 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Functions with no class evidence
 | Region | Functions | Matched | WIP | Left |
 |---|---|---|---|---|
-| app | 323 | 152 | 1 | 170 |
+| app | 323 | 214 | 3 | 106 |
 | crt | 647 | 61 | 0 | 586 |
-| engine-late | 319 | 73 | 6 | 240 |
-| game | 436 | 174 | 1 | 261 |
+| engine-late | 319 | 96 | 9 | 214 |
+| game | 436 | 182 | 1 | 253 |
 | gfx | 410 | 98 | 2 | 310 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1283 | 324 | 9 | 950 |
-| ui | 1229 | 438 | 21 | 770 |
+| sim | 1283 | 372 | 11 | 900 |
+| ui | 1229 | 465 | 22 | 742 |
 
 ## Skeleton tree
 `data/skeleton/` holds declarations only, generated from this map and
