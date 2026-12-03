@@ -2915,6 +2915,8 @@ char RmsParser_4C7900::sub_4C70C0(int tok, char* out)
 
 // 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,
 // store it through `out`, and log when neither a label nor a remark exists.
+extern int __cdecl sub_5FD067(char* a1);   // atoi-like token converter
+
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C70E0)
 char RmsParser_4C7900::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
@@ -2931,6 +2933,26 @@ char RmsParser_4C7900::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
     if (!label_28858 && !remark_depth_28860)
         sub_4378C0(g_73fe44, (char*)0x653cb4, buf);
     label_28858 = 0;
+    return 1;
+}
+
+// 0x4C7190 — same token-to-buffer formatting as 4C70E0, but resolves a command
+// label and converts the word to an int through the atoi helper when the label
+// is not a plain name.
+MATCH_FUNC(0x4C7190)
+char RmsParser_4C7900::sub_4C7190(int tok, int* out)
+{
+    char buf[100];
+    buf[0] = g_662be0[0];
+    memset(buf + 1, 0, 99);
+    if (!sub_4C70C0(tok, buf))
+        return 0;
+    RmsCmd_4C7900* c = sub_4C7870(buf);
+    if (c && !c->kind_64) {
+        label_28858 = c;
+        return 0;
+    }
+    *out = sub_5FD067(buf);
     return 1;
 }
 #pragma function(memset)
