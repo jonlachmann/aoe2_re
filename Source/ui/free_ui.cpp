@@ -2824,6 +2824,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_73fe44;
+extern char g_662be0[];
 extern int __cdecl rand_5FCA45();
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern void __cdecl sub_4378C0(int a1, ...);
@@ -2879,6 +2880,7 @@ public:
     void sub_4C6DE0(int a, char* s);
     void sub_4C6E50(char* s, int a);
     char sub_4C70C0(int tok, char* out);
+    char sub_4C70E0(char* tok, RmsCmd_4C7900** out);
     char sub_4C7190(int tok, int* out);
     char sub_4C7220(int tok, char* out);
     char sub_4C7420(int tok, char* out);
@@ -2897,6 +2899,42 @@ public:
 // 0x4C7420..0x4C78B0 — RMS token -> word/command lookups and the name tree
 // (insert 0x4C7540 tree / 0x4C7660 sorted list, 0x4C7730 list->tree
 // balance, 0x4C77F0 strcmp-like compare, 0x4C7870 find, 0x4C78B0 free).
+extern int __cdecl sub_5FE1FC(char* buf, char* fmt, char* val);
+
+// 0x4C70C0 — format a token through the "%s" helper (0x64D2B8) and report
+// whether the CRT-wrapped formatter succeeded (result != -1).
+// WIP (48 vs 32): body and call sequence match; VC6 materialises the bool
+// through dl (xor edx,edx; setne dl; mov al/eax,dl) while the original does
+// a direct `setne al`. Tried char/bool/int returns and a ternary; all keep the
+// dl temp. The helper 5FE1FC wraps 601C7F (vsprintf: buffer, fmt, va).
+WIP_FUNC(0x4C70C0)
+char RmsParser_4C7900::sub_4C70C0(int tok, char* out)
+{
+    return (char)(sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) != -1);
+}
+
+// 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,
+// store it through `out`, and log when neither a label nor a remark exists.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4C70E0)
+char RmsParser_4C7900::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
+{
+    char buf[100];
+    buf[0] = g_662be0[0];
+    memset(buf + 1, 0, 99);
+    if (!label_28858) {
+        if (!sub_4C70C0((int)tok, buf))
+            return 0;
+        label_28858 = sub_4C7870(buf);
+    }
+    *out = label_28858;
+    if (!label_28858 && !remark_depth_28860)
+        sub_4378C0(g_73fe44, (char*)0x653cb4, buf);
+    label_28858 = 0;
+    return 1;
+}
+#pragma function(memset)
+
 MATCH_FUNC(0x4C7420)
 char RmsParser_4C7900::sub_4C7420(int tok, char* out)
 {
