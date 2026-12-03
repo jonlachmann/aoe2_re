@@ -121,6 +121,7 @@ public:
     int Tick_537D50();
     int Pop_537D70();
     float M_537D90();
+    void M_537DB0();
     void M_5306F0(int a1, int a2);
     void M_530AC0();
     short M_530F40(int a1);

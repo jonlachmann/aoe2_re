@@ -659,9 +659,7 @@ void C_vt627428::M_5306A0()
 // Vt_78 with id 0x50 and the negated 5A5AD0 value, decrement its amount and
 // the carried total, advance the change counter, then drop the entry and
 // compact the +0x1DC pair array.
-#ifndef MATCHED_NATIVE
 struct P530FA0 { short type; short amount; };
-#endif
 MATCH_FUNC(0x530FA0)
 void C_vt627428::M_530FA0()
 {
@@ -681,6 +679,51 @@ void C_vt627428::M_530FA0()
         ((P530FA0*)id_1DC)[i].type = ((P530FA0*)id_1DC)[i + 1].type;
         ((P530FA0*)id_1DC)[i].amount = ((P530FA0*)id_1DC)[i + 1].amount;
     }
+}
+
+// 0x531050 — drain the carried list: for each {type, amount} entry call the
+// owner's 59FA00 `amount` times, notify Vt_78(0x50, -value*amount, 0), then
+// clear the stance notify, the acts list, count/total, and bump the change
+// counter.
+class T531050Owner { public: void M_59FA00(int type); };
+class T531050Acts { public: void Clear_4058C0(); };
+MATCH_FUNC(0x531050)
+void C_vt627428::M_531050()
+{
+    for (int i = 0; i < field_1E2; i++) {
+        int type = ((P530FA0*)id_1DC)[i].type;
+        int amount = ((P530FA0*)id_1DC)[i].amount;
+        if (amount > 0) {
+            for (int n = amount; n != 0; n--)
+                ((T531050Owner*)owner_0C)->M_59FA00(type);
+        }
+        ((Owner531120*)owner_0C)->Vt_78(0x50,
+            -((Owner531120*)owner_0C)->M_5A5AD0(type) * amount, 0);
+    }
+    if (field_1EE != -1) {
+        g_6645c4->Notify_40(0x7d, ((Owner531120*)owner_0C)->id_9c, field_1EE, 0, 0);
+        field_1EE = -1;
+    }
+    field_1E2 = 0;
+    ((T531050Acts*)acts_1E8)->Clear_4058C0();
+    unsigned char change = *(unsigned char*)((char*)this + 0x1EC);
+    *(short*)((char*)this + 0x1E4) = 0;
+    change++;
+    *(unsigned char*)((char*)this + 0x1EC) = change;
+}
+
+// 0x537DB0 — class-0x2A returns; class-0x3A returns only when the +0x44
+// value is above g_61C584; otherwise tail-jumps to 0x52A9E0.
+class T52A9E0Call { public: void M_52A9E0(); };
+MATCH_FUNC(0x537DB0)
+void C_vt627428::M_537DB0()
+{
+    short cls = ((Master627428*)field_08)->class_16;
+    if (cls == 0x2a)
+        return;
+    if (cls == 0x3a && field_44 > g_61C584)
+        return;
+    ((T52A9E0Call*)this)->M_52A9E0();
 }
 
 MATCH_FUNC(0x52C190)
@@ -1318,6 +1361,14 @@ void C_vt627428::M_532C60(unsigned char v)
 // Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
 #ifndef MATCHED_NATIVE
 class T434860Call { public: void M_434860(); };
+#ifdef MATCHED_NATIVE
+class U_532EB0 {
+public:
+    char pad_00[0x1AC];
+    void M_537C90();
+    ~U_532EB0();
+};
+#else
 class B532EB0 {
 public:
     virtual void v00();
@@ -1448,7 +1499,6 @@ void C_vt627428::M_537C90()
 
 // 0x537CD0 — clear the acts list, allocate a 0x44 act (0x54C740) with
 // (this, a1), and register it through the acts list's 0x405F00.
-#ifndef MATCHED_NATIVE
 class T537CD0Acts {
 public:
     void Clear_4058C0();
@@ -1459,7 +1509,6 @@ public:
     T54C740(C_vt627428* unit, int a2);
     char pad_00[0x44];
 };
-#endif
 MATCH_FUNC(0x537CD0)
 void C_vt627428::M_537CD0(int a1)
 {
