@@ -5,6 +5,15 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (world list at +0x41C)
 
 extern void __cdecl sub_5F90B0(void* p);
+extern void __cdecl sub_4A6990();
+
+// 0x4A6980 — tail-call forwarder to 0x4A6990 (moved from free_ui.cpp; the
+// target's owner is S4A6990 in this TU).
+MATCH_FUNC(0x4A6980)
+void __cdecl sub_4A6980()
+{
+    sub_4A6990();
+}
 
 // Object at game+0x41C: a ref-counted list that owns entries with +0x28 count.
 class T4A6World {

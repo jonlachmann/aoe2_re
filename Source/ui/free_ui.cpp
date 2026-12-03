@@ -3718,14 +3718,6 @@ void __cdecl sub_4988D0()
     sub_498AD0();
 }
 
-// 0x4A6980 — tail-call forwarder to 0x4A6990.
-extern void sub_4A6990();
-MATCH_FUNC(0x4A6980)
-void __cdecl sub_4A6980()
-{
-    sub_4A6990();
-}
-
 // 0x49F4D0 — destroy the panel system at 0x66EA48 (atexit thunk).
 MATCH_FUNC(0x49F4D0)
 void __cdecl sub_49F4D0()
