@@ -54,7 +54,9 @@ public:
     int field_58;                 // +0x58
     char pad_5C[0x6C - 0x5C];
     int field_6C;                 // +0x6C
-    char pad_70[0x130 - 0x70];
+    char pad_70[0x114 - 0x70];
+    int field_114;                // +0x114 resource-lookup result
+    char pad_118[0x130 - 0x118];
     class Acts531120* acts_130;   // +0x130
     char pad_134[0x16C - 0x134];
     char field_16C;               // +0x16C
@@ -142,6 +144,11 @@ public:
     void M_537C90();
     void M_537710(int a1);
     void M_537150();
+    int M_531740();
+    void M_531BC0(int a1);
+    void M_5339E0(int a1, char a2);
+    void M_533A00(float a1, char a2);
+    void M_533A30(float a1, char a2);
     char M_52DBA0(float a1);
     void M_52F840();
     void M_52DB00();

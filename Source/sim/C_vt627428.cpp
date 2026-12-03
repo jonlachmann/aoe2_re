@@ -490,6 +490,10 @@ public:
     char pad_00[4];
     short id_4;                // +4
     int M_54AFA0(short* b, short* c, int d, int e);
+    int M_547130(short* b, short* c, int d, int e);
+    void M_545000(short* c);
+    void M_548550(short* c);
+    void M_548551(short* c);   // identical callee; case 0x7d keeps its own body
 };
 class T406170 {
 public:
@@ -514,7 +518,9 @@ public:
     char pad_6c[0x16c - 0x6c];
     Cost627428 cost[3];        // +16C
     short f17e;                // +17E
-    char pad_180[0x1bc - 0x180];
+    char pad_180[0x198 - 0x180];
+    unsigned char f198;        // +0x198 max count
+    char pad_199[0x1bc - 0x199];
     int field_1bc;             // +0x1BC
     char field_1c0;            // +0x1C0
 };
@@ -780,6 +786,20 @@ void C_vt627428::M_531720()
     }
 }
 
+// 0x531740 — clamp the +0x198 float to the master's +0x198 byte, then
+// decrement if positive.
+MATCH_FUNC(0x531740)
+int C_vt627428::M_531740()
+{
+    int v = (int)*(float*)&field_198;
+    int m = ((Master627428*)field_08)->f198;
+    if (v > m)
+        v = m;
+    if (v > 0)
+        v--;
+    return v;
+}
+
 MATCH_FUNC(0x5317D0)
 void C_vt627428::Vt_5317D0(int a1, int a2, int a3, int a4)
 {
@@ -823,6 +843,18 @@ bool C_vt627428::Vt_531B20()
     if (acts_1E8->M_4060A0())
         return 1;
     return 0;
+}
+
+// 0x531BC0 — record mode a1; on mode 1 pull the +0x41C object's +0x10 value
+// into +0x114.
+struct S531BC0Lookup { char pad_00[0x10]; int f10; };
+struct W531BC0 { char pad_00[0x41c]; S531BC0Lookup* f41c; };
+MATCH_FUNC(0x531BC0)
+void C_vt627428::M_531BC0(int a1)
+{
+    field_23C = a1;
+    if (a1 == 1)
+        field_114 = ((W531BC0*)g_6645c4)->f41c->f10;
 }// Slot +0x378 init override. Remaining diff: ours caches field_08 in edi from the
 // 0x12/0x35 test to the 0x50 test (original reloads it, pushes edi only in the
 // cost loop) and stores the three 0.0f at +0x170 with ebx, not a fresh xor eax.
@@ -880,6 +912,46 @@ MATCH_FUNC(0x533510)
 T545050* C_vt627428::Vt_533510()
 {
     return new T545050(this);
+}
+
+// 0x5339E0 / 0x533A00 / 0x533A30 — slot +0x198 setters used by the +0x50
+// dispatch: on id 0x66 replace / add / multiply the field by v, then forward
+// (v, id) to 0x52A5A0 / 0x52A680 / 0x52A710.
+class T5339Call {
+public:
+    void M_52A5A0(int a1, char a2);
+    void M_52A680(float a1, char a2);
+    void M_52A710(float a1, char a2);
+};
+// WIP: same size/shape; VC6 hoists `mov edx,[esp+4]` before the 0x66 compare
+// and pushes that edx, while the original loads inside the branch and
+// reloads arg1 into eax. Tried float/int arg, int/float bit forms.
+WIP_FUNC(0x5339E0)
+void C_vt627428::M_5339E0(int a1, char a2)
+{
+    if (a2 == 0x66)
+        field_198 = a1;
+    ((T5339Call*)this)->M_52A5A0(a1, a2);
+}
+
+MATCH_FUNC(0x533A00)
+void C_vt627428::M_533A00(float a1, char a2)
+{
+    if (a2 == 0x66) {
+        float* p = (float*)&field_198;
+        *p += a1;
+    }
+    ((T5339Call*)this)->M_52A680(a1, a2);
+}
+
+MATCH_FUNC(0x533A30)
+void C_vt627428::M_533A30(float a1, char a2)
+{
+    if (a2 == 0x66) {
+        float* p = (float*)&field_198;
+        *p *= a1;
+    }
+    ((T5339Call*)this)->M_52A710(a1, a2);
 }
 
 // ---- batch 17: further 0x627428 slots ----
@@ -947,7 +1019,7 @@ public:
 class T533A80Call { public: void M_533A80(void* src); };
 class T52F210Call { public: void M_52F210(int a); };
 class T48E940Call { public: void M_48E940(int a1); };
-extern void __stdcall sub_5339E0(float v, char id);
+
 struct Vt1cItem627428 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06();
@@ -977,7 +1049,7 @@ MATCH_FUNC(0x52EFF0)
 void C_vt627428::Vt_52EFF0(float v, char id)
 {
     if (id != 0x11) {
-        sub_5339E0(v, id);
+        M_5339E0(*(int*)&v, id);
         return;
     }
     field_35 = (char)(int)v;
@@ -1200,6 +1272,39 @@ void C_vt627428::M_537710(int a1)
     ((T48CAE0Call*)this)->M_48CAE0(a1);
     field_35 = t;
 #endif
+}
+
+// 0x537B60 — what the +0x130 action object reports: store its +4 id into a,
+// else 0; cases 0x66/0x67 pass (b,c,0,0), 0x7b-0x7d pass c; default fails.
+MATCH_FUNC(0x537B60)
+int C_vt627428::M_537B60(short* a, short* b, short* c, int d, int e)
+{
+    *b = -1;
+    *c = 0;
+    Obj406170* o = (Obj406170*)((T406170*)acts_130)->M_406170();
+    if (o)
+        *a = o->id_4;
+    else
+        *a = 0;
+    switch ((int)*a) {
+    case 0x66:
+        o->M_547130(b, c, 0, 0);
+        return 1;
+    case 0x67:
+        o->M_54AFA0(b, c, 0, 0);
+        return 1;
+    case 0x7b:
+        o->M_545000(c);
+        return 1;
+    case 0x7c:
+        o->M_548550(c);
+        return 1;
+    case 0x7d:
+        o->M_548551(c);
+        return 1;
+    default:
+        return 0;
+    }
 }
 
 // 0x52DBA0 — travel-time probe: convert master speed*amount/f17e into a
