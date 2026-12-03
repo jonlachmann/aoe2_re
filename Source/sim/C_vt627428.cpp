@@ -1,4 +1,5 @@
 #include "C_vt627428.hpp"
+#include <math.h>
 
 // 0x52C930 — constructor (7 args): base ctor 0x532CD0(a1..a5, 0), field
 // defaults +0x1B4..+0x254, vtable 0x627428, optional Init_52D2E0(a1..a5)
@@ -512,7 +513,9 @@ public:
     short class_16;            // +16
     char pad_18[0x2a - 0x18];
     short hp_2a;               // +2A
-    char pad_2c[0x64 - 0x2c];
+    char pad_2c[0x34 - 0x2c];
+    float f34;                 // +0x34 radius
+    char pad_38[0x64 - 0x38];
     float rx_64;               // +64
     float ry_68;               // +68
     char pad_6c[0x16c - 0x6c];
@@ -520,7 +523,9 @@ public:
     short f17e;                // +17E
     char pad_180[0x198 - 0x180];
     unsigned char f198;        // +0x198 max count
-    char pad_199[0x1bc - 0x199];
+    char pad_199[0x1b0 - 0x199];
+    unsigned char f1b0;        // +0x1B0 stance/mode
+    char pad_1b1[0x1bc - 0x1b1];
     int field_1bc;             // +0x1BC
     char field_1c0;            // +0x1C0
 };
@@ -537,6 +542,11 @@ public:
 };
 
 extern float g_61c598;  // 1.0f
+extern float g_61d23c;  // distance threshold
+extern float g_623e70;
+extern float g_621494;
+extern float g_6277c0;
+extern float g_6277bc;
 extern void __cdecl sub_532F10(C_vt627428* u, float f);
 
 MATCH_FUNC(0x52C190)
@@ -729,6 +739,26 @@ public:
 };
 extern void __cdecl sub_5CF9B0(int* x0, int* y0, int* x1, int* y1, int minx, int miny, int maxx, int maxy);
 extern double g_61deb0;  // 0.001
+
+// 0x531400 — travel factor: 534700(a1) then scale by this's +0x1F4/+0x1F0
+// and, when a1's master is kind 0x50, by a1's +0x1F4/+0x1F0.
+class T534700Call { public: float M_534700(C_vt627428* a1); };
+MATCH_FUNC(0x531400)
+float C_vt627428::M_531400(C_vt627428* a1)
+{
+    float t = ((T534700Call*)this)->M_534700(a1);
+    if (field_1F4 > 0)
+        t *= g_623e70;
+    else if (field_1F0 > 0)
+        t *= g_621494;
+    if (((Master627428*)a1->field_08)->kind_4 == 0x50) {
+        if (a1->field_1F4 > 0)
+            t *= g_6277c0;
+        else if (a1->field_1F0 > 0)
+            t *= g_6277bc;
+    }
+    return t;
+}
 
 MATCH_FUNC(0x531550)
 void C_vt627428::M_531550(char terrain)
@@ -1160,6 +1190,26 @@ void C_vt627428::M_533A60(int a1)
     ((T434BF0Call*)this)->M_434BF0(a1);
 }
 
+// 0x536FF0 — grouped id switch: 2->0, 1->1, 0x38->2, 3->3, 0->4, else -1.
+MATCH_FUNC(0x536FF0)
+int C_vt627428::M_536FF0(int a1)
+{
+    switch (a1) {
+    case 2:
+        return 0;
+    case 1:
+        return 1;
+    case 0x38:
+        return 2;
+    case 3:
+        return 3;
+    case 0:
+        return 4;
+    default:
+        return -1;
+    }
+}
+
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
 void C_vt627428::M_537B30(int a1, int a2, int a3, int a4)
@@ -1174,6 +1224,35 @@ MATCH_FUNC(0x537770)
 void C_vt627428::M_537770()
 {
     ((T537770Call*)acts_130)->M_4060B0(0x85);
+}
+
+// 0x537790 — range gate: id must match the master's +0x1B0; id 3 and a live
+// target then check sqrt(dx^2+dy^2) minus both masters' +0x34 radii against
+// g_61d23c (below -> fail).
+struct Obj537790 {
+    char pad_00[8];
+    Master627428* m08;         // +0x08
+    char pad_0c[0x38 - 0x0c];
+    float x38;                 // +0x38
+    float y3c;                 // +0x3C
+};
+MATCH_FUNC(0x537790)
+bool C_vt627428::M_537790(unsigned char id, void* a2)
+{
+    Master627428* m = (Master627428*)field_08;
+    if (id != m->f1b0)
+        return 0;
+    if (id == 3 && a2) {
+        Obj537790* o = (Obj537790*)a2;
+        float dx = o->x38 - x_38;
+        float dy = o->y3c - y_3c;
+        float d = (float)sqrt((float)(dx * dx + dy * dy));
+        d -= m->f34;
+        d -= o->m08->f34;
+        if (d < g_61d23c)
+            return 0;
+    }
+    return 1;
 }
 
 // 0x537C90 — refresh field_08 from the owner's +0x74 type table indexed by the

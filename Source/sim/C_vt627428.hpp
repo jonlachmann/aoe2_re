@@ -98,7 +98,8 @@ public:
     char pad_1EC;
     char field_1ED;               // +0x1ED
     short field_1EE;              // +0x1EE
-    char pad_1F0[0x1F8 - 0x1F0];
+    int field_1F0;                // +0x1F0
+    int field_1F4;                // +0x1F4
     int field_1F8;                // +0x1F8
     char pad_1FC[0x218 - 0x1FC];
     float field_218;              // +0x218
@@ -149,6 +150,9 @@ public:
     void M_5339E0(int a1, char a2);
     void M_533A00(float a1, char a2);
     void M_533A30(float a1, char a2);
+    int M_536FF0(int a1);
+    bool M_537790(unsigned char id, void* a2);
+    float M_531400(C_vt627428* a1);
     char M_52DBA0(float a1);
     void M_52F840();
     void M_52DB00();
