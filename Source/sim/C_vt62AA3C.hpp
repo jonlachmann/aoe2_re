@@ -9,4 +9,5 @@
 class C_vt62AA3C {
 public:
     static bool __stdcall M_58A5C0(char* p);
+    void* Vt_58A350(short mode, int arg);
 };
