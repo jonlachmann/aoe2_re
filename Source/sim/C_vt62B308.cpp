@@ -132,6 +132,106 @@ bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
     return true;
 }
 
+// 0x599DD0 — compute the +0x9180 table entry index from (a1..a4), then store
+// a5..a8, the float a9 at +0x91A0, a10 at +0x91A4, and a1..a4 at +0x9190..9C.
+MATCH_FUNC(0x599DD0)
+void C_vt62B308::M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
+                          int a7, int a8, float a9, int a10)
+{
+    int i = a2 + a1 * 4;
+    i = a3 + i * 4;
+    i = a4 + i * 4 + 0x55;
+
+    int j = i * 5;
+    int* p = (int*)((char*)this + j * 8);
+
+    *(int*)((char*)p + 0x9180) = a5;
+    *(int*)((char*)p + 0x9184) = a6;
+    *(int*)((char*)p + 0x9188) = a7;
+    *(int*)((char*)p + 0x918c) = a8;
+    *(float*)((char*)this + (i * 5 + 0x1234) * 8) = a9;
+    *(int*)((char*)p + 0x91a4) = a10;
+    int* q = (int*)((char*)p + 0x9190);
+    q[0] = a1;
+    q[1] = a2;
+    q[2] = a3;
+    q[3] = a4;
+}
+
+// 0x599FD0 — find the +0x9180 entry whose stored pair (a5,a6) or (a7,a8)
+// matches the item's (word at [ptr+8]+0x10, byte at item+0x35) and copy that
+// entry's +0x9190 tuple to out. Zero out when no item or no hit.
+// WIP: the two zero-out exits use four distinct zero registers in the original
+// (xor ebp/ebx/edx/esi, out = ebp,ebx,edx,esi; no-hit = ebp,ebx,ecx,ecx) while
+// VC6 coalesces our literal/local zeros into one ebp and drops push ebx/esi.
+// Tried literal stores, four int locals, early-out branch: all coalesce.
+struct S599FD0Inner {
+    char pad_0[0x10];
+    short word_10;
+};
+struct S599FD0Item {
+    char pad_0[8];
+    S599FD0Inner* ptr_8;
+    char pad_C[0x29];
+    unsigned char field_35;
+};
+WIP_FUNC(0x599FD0)
+void C_vt62B308::M_599FD0(int* out, S599FD0Item* item)
+{
+    if (item == 0)
+    {
+        out[0] = 0;
+        out[1] = 0;
+        out[2] = 0;
+        out[3] = 0;
+        return;
+    }
+
+    int key = item->field_35;
+    int w = item->ptr_8->word_10;
+    int* p = (int*)((char*)this + 0x9184);
+    int i = 0;
+    for (;;)
+    {
+        if (p[-1] == w && p[0] == key)
+            break;
+        if (p[1] == w && p[2] == key)
+            break;
+        if (++i >= 0x100)
+            break;
+        p = (int*)((char*)p + 0x28);
+    }
+    if (i >= 0x100)
+    {
+        out[0] = 0;
+        out[1] = 0;
+        out[2] = 0;
+        out[3] = 0;
+        return;
+    }
+    int* src = (int*)((char*)this + i * 40 + 0x9190);
+    out[0] = src[0];
+    out[1] = src[1];
+    out[2] = src[2];
+    out[3] = src[3];
+}
+
+// 0x59A080 — index the +0x9EC8 table by (a1,a2,a3,a4) scaled 8 and return
+// whether that pointer entry is non-negative.
+// WIP: only the first pair's load/lea registers differ — original has
+// eax=a1, edx=a2, lea [edx+eax*4]; ours has eax=a2, edx=a1, lea [eax+edx*4].
+// Both operand orders of the source expression give ours' swap.
+WIP_FUNC(0x59A080)
+bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
+{
+    int i = a1 * 4 + a2;
+    i = a3 + i * 4;
+    i = a4 + i * 4;
+    i = i * 5;
+    int v = *(int*)((char*)this + i * 8 + 0x9ec8);
+    return v >= 0;
+}
+
 // 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and
 // store it at +0x8EE4.
 #ifndef MATCHED_NATIVE

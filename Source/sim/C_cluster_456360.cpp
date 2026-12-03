@@ -9,9 +9,12 @@
 // the fact table, compare a player/AI value against an operand with op 0..5).
 
 // The player (world players[] and the current player at 0x741F68).
+struct EJ_Type559;
 class EJ_Player552 {
 public:
-    char pad_00[0x9c];
+    char pad_00[0x74];
+    struct EJ_Type559** types_74; // +0x74 type-object pointer array
+    char pad_78[0x9c - 0x78];
     int id;                  // +0x9c
     char pad_a0[0xa8 - 0xa0];
     float* attrs;            // +0xa8 attribute/resource values
@@ -30,9 +33,10 @@ public:
     int Has_4AB180(int id);
     char Can_59F7F0(int id, int a, float f, int b, int c, int d);
     char Can_59FA60(int id, int a, int b, int c);
+    char Can_59F980(int id, float f, int b);
 };
 struct EJ_Item552 { char pad_00[4]; short kind_4; char pad_06[0x10 - 6]; };
-struct EJ_List552 { EJ_Item552* items; short count; };
+struct EJ_List552 { EJ_Item552* items; short count; char M_590AFF(int,int,int,int); };
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
@@ -1100,3 +1104,54 @@ EJ_Engine55A110* EJ_Engine55A110::Init_55A110(EJ_World552* w, EJ_Ctx552* ctx)
     return this;
 }
 #pragma function(memset)
+
+// 0x59F980 / 0x59FA60 — the per-player combat and rule-list checks. 59F980
+// forwards to Can_59F7F0(id,0,f,b,0,0), then applies (amount * f) as a
+// subtraction to the player's +0xA8 attribute array for each of the three
+// cost records of the type object (type at +0x16C, amount +0x16E, flag +0x170)
+// when the type is >= 0 and the flag is set. 59FA60 tail-jumps the +0x102C
+// rule list.
+struct EJ_Cost559 {
+    short type;
+    short amount;
+    unsigned char flag;
+    char pad;
+};
+struct EJ_Type559 {
+    char pad_00[0x16c];
+    EJ_Cost559 cost[3];
+};
+
+MATCH_FUNC(0x59F980)
+char EJ_Player552::Can_59F980(int id, float f, int b)
+{
+#ifndef MATCHED_NATIVE
+    if (Can_59F7F0(id, 0, f, b, 0, 0))
+    {
+        EJ_Type559* t = (EJ_Type559*)types_74[(short)id];
+        char* c = (char*)t + 0x170;
+        int n = 3;
+        do
+        {
+            int idx = *(short*)(c - 4);
+            if (idx >= 0 && *(unsigned char*)c)
+                attrs[idx] = attrs[idx] - (float)*(short*)(c - 2) * f;
+            c += 6;
+        } while (--n);
+        return 1;
+    }
+    return 0;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x59FA60)
+char EJ_Player552::Can_59FA60(int id, int a, int b, int c)
+{
+#ifndef MATCHED_NATIVE
+    return list_102c->M_590AFF(id, a, b, c);
+#else
+    return 0;
+#endif
+}

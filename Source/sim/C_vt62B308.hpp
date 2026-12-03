@@ -7,6 +7,8 @@
 
 #include "Function.hpp"
 
+struct S599FD0Item;
+
 class T47BED0 {
 public:
     void Init_47BED0();
@@ -25,4 +27,8 @@ public:
     void Vt_599880(int p1, int p2, int p3, int p4);
     bool M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
     bool M_5998F0(int a1, int a2, int a3, int a4);
+    bool M_59A080(int a1, int a2, int a3, int a4);
+    void M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                  int a8, float a9, int a10);
+    void M_599FD0(int* out, S599FD0Item* item);
 };
