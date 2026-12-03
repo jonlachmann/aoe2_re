@@ -337,57 +337,6 @@ void C_vt621110::Vt_477C90(int stream)
     sub_4BEBD0(stream, &field_F4, 4);
 }
 
-// 0x4778C0 — vtable +0x1C: ask the arg's +0x8C service for a placement object
-// when +0xB0 is set; if found, run its +4 slot with (this, arg, a2..a4) and
-// return it. Otherwise allocate a 0x12C-byte object and construct it.
-struct S4778C0Arg {
-    char pad_00[0x8c];
-    class T5EA880* field_8c;      // +0x8C
-};
-class T5EA880 {
-public:
-    void* M_5EA880(char type);
-};
-class T4778C0Ret {
-public:
-    virtual void v00();
-    virtual void V_4(C_vt621110* owner, S4778C0Arg* arg, int a2, int a3, int a4); // +0x04
-};
-class SNew4778C0 {
-public:
-    SNew4778C0(C_vt621110* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
-    void* vptr_00;                // +0x00
-    char pad_04[0x12c - 4];
-};
-
-MATCH_FUNC(0x4778C0)
-void* C_vt621110::Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)
-{
-    if (field_B0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
-        if (r) {
-            r->V_4(this, arg, a2, a3, a4);
-            return r;
-        }
-    }
-    return new SNew4778C0(this, arg, a2, a3, a4, 1);
-}
-
-// 0x477AE0 — vtable +0x20: allocate a 0xF8-byte object with this owner and
-// flag 1, then construct it. EH frame comes from the new-expression.
-class SNew477AE0 {
-public:
-    SNew477AE0(C_vt621110* owner, int one);
-    void* vptr_00;                // +0x00
-    char pad_04[0xf8 - 4];
-};
-
-MATCH_FUNC(0x477AE0)
-void* C_vt621110::Vt_477AE0()
-{
-    return new SNew477AE0(this, 1);
-}
-
 // 0x477AA0 — vtable +0x60: store the radius and its reciprocal (or the max
 // float when zero).
 // WIP: store scheduling — original stores +0xF0 between fcomp and fnstsw;
