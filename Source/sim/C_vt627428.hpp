@@ -137,6 +137,9 @@ public:
     int M_531380(short* b, short* c);
     int M_537B60(short* a, short* b, short* c, int d, int e);
     void M_537B30(int a1, int a2, int a3, int a4);
+    void M_533A60(int a1);
+    void M_537770();
+    void M_537C90();
     char M_52DBA0(float a1);
     void M_52F840();
     void M_52DB00();

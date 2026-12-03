@@ -1077,12 +1077,62 @@ void C_vt627428::M_532C60(unsigned char v)
     }
 }
 
+// 0x533A60 — refresh the field_08 type pointer (0x537C90) then forward to the
+// same object's 0x434BF0 with a1.
+class T537C90Call { public: void M_537C90(); };
+class T434BF0Call { public: void M_434BF0(int a1); };
+MATCH_FUNC(0x533A60)
+void C_vt627428::M_533A60(int a1)
+{
+    ((T537C90Call*)this)->M_537C90();
+    ((T434BF0Call*)this)->M_434BF0(a1);
+}
+
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
 void C_vt627428::M_537B30(int a1, int a2, int a3, int a4)
 {
     field_184 = 0;
     ((T408200Call*)this)->M_408200(a1, a2, a3, a4);
+}
+
+// 0x537770 — ask the +0x130 action list for code 0x85.
+class T537770Call { public: void M_4060B0(int a); };
+MATCH_FUNC(0x537770)
+void C_vt627428::M_537770()
+{
+    ((T537770Call*)acts_130)->M_4060B0(0x85);
+}
+
+// 0x537C90 — refresh field_08 from the owner's +0x74 type table indexed by the
+// current type's +0x10 short, clear +0x195, and notify the old type vtable
+// slot 0 with 1 when it was non-null.
+struct S537C90Kind {
+    char pad_00[0x10];
+    short f10;                    // +0x10
+};
+struct S537C90Owner {
+    char pad_00[0x74];
+    S537C90Kind** types_74;       // +0x74
+};
+class S537C90Vt {
+public:
+    virtual void Vt_00(int a);
+};
+MATCH_FUNC(0x537C90)
+void C_vt627428::M_537C90()
+{
+#ifndef MATCHED_NATIVE
+    if (field_195) {
+        S537C90Kind* k = (S537C90Kind*)field_08;
+        S537C90Owner* o = (S537C90Owner*)owner_0C;
+        int i = k->f10;
+        field_08 = o->types_74[i];
+        field_195 = 0;
+        if (k)
+            ((S537C90Vt*)k)->Vt_00(1);
+    }
+#endif
 }
 
 // 0x52DBA0 — travel-time probe: convert master speed*amount/f17e into a
