@@ -4,25 +4,25 @@ extern float g_61dd2c;
 extern float g_621178;
 
 MATCH_FUNC(0x473C70)
-float C_vt620C7C::Get_473C70()
+float C_vt621110::Get_473C70()
 {
     return *(float*)((char*)this + 0xe4);
 }
 
 MATCH_FUNC(0x473C80)
-float C_vt620C7C::Get_473C80()
+float C_vt621110::Get_473C80()
 {
     return *(float*)((char*)this + 0xe8);
 }
 
 MATCH_FUNC(0x473C90)
-float C_vt620C7C::Get_473C90()
+float C_vt621110::Get_473C90()
 {
     return *(float*)((char*)this + 0xec);
 }
 
 MATCH_FUNC(0x473CA0)
-float C_vt620C7C::Get_473CA0()
+float C_vt621110::Get_473CA0()
 {
     return *(float*)((char*)this + 0xf4);
 }
@@ -250,21 +250,21 @@ int S47GetBulk::Get_47ADA0()
 }
 
 MATCH_FUNC(0x477990)
-float C_vt620C7C::Get_477990(int unused)
+float C_vt621110::Get_477990(int unused)
 {
     (void)unused;
     return *(float*)((char*)this + 0xc4);
 }
 
 MATCH_FUNC(0x4779A0)
-float C_vt620C7C::Get_4779A0(int unused)
+float C_vt621110::Get_4779A0(int unused)
 {
     (void)unused;
     return g_61dd2c;
 }
 
 MATCH_FUNC(0x4779B0)
-float C_vt620C7C::Get_4779B0(int unused)
+float C_vt621110::Get_4779B0(int unused)
 {
     (void)unused;
     return g_621178;
@@ -282,7 +282,7 @@ public:
     virtual void Vt_60(float a);                               // +0x60
 };
 MATCH_FUNC(0x4779C0)
-int C_vt620C7C::Vt_4779C0()
+int C_vt621110::Vt_4779C0()
 {
     if (field_D0 == g_61c584) {
         field_E4 = 0.0f;
@@ -308,14 +308,14 @@ public:
 };
 class T474CBasic {
 public:
-    void M_474C00(C_vt620C7C* src);
+    void M_474C00(C_vt621110* src);
     void M_474C20(float v, char id);
     void M_474C50(float v, char id);
     void M_474C80(float v, char id);
 };
 
 MATCH_FUNC(0x477C00)
-void C_vt620C7C::Vt_477C00(float v, char id)
+void C_vt621110::Vt_477C00(float v, char id)
 {
     if (id != 6) {
         ((T474CBasic*)this)->M_474C50(v, id);
@@ -327,7 +327,7 @@ void C_vt620C7C::Vt_477C00(float v, char id)
 // 0x477C30 — vtable +0x10: id 6 multiplies +0xD0 by the value; other ids go
 // through 474C80.
 MATCH_FUNC(0x477C30)
-void C_vt620C7C::Vt_477C30(float v, char id)
+void C_vt621110::Vt_477C30(float v, char id)
 {
     if (id != 6) {
         ((T474CBasic*)this)->M_474C80(v, id);
@@ -339,7 +339,7 @@ void C_vt620C7C::Vt_477C30(float v, char id)
 // 0x477B50 — vtable +0x04: copy the +0xC8..+0xE0 state block from another
 // object after its 474C00 update.
 MATCH_FUNC(0x477B50)
-void C_vt620C7C::Vt_477B50(C_vt620C7C* src)
+void C_vt621110::Vt_477B50(C_vt621110* src)
 {
     ((T474CBasic*)this)->M_474C00(src);
     field_C8 = src->field_C8;
@@ -355,7 +355,7 @@ void C_vt620C7C::Vt_477B50(C_vt620C7C* src)
 // 0x477BD0 — vtable +0x08: id 6 replaces +0xD0 with the value; other ids go
 // through 474C20.
 MATCH_FUNC(0x477BD0)
-void C_vt620C7C::Vt_477BD0(float v, char id)
+void C_vt621110::Vt_477BD0(float v, char id)
 {
     if (id != 6) {
         ((T474CBasic*)this)->M_474C20(v, id);
@@ -367,7 +367,7 @@ void C_vt620C7C::Vt_477BD0(float v, char id)
 // 0x477A40 — vtable +0x54: rejects a==0/b==0 (x87 C3 test), stores both raw
 // values at +0xE4/+0xE8 and derives +0xEC = g_62117c / (a*g_62117c/b).
 MATCH_FUNC(0x477A40)
-int C_vt620C7C::Vt_477A40(float a, float b)
+int C_vt621110::Vt_477A40(float a, float b)
 {
     if (a == g_61c584 || b == g_61c584)
         return 0;
@@ -386,7 +386,7 @@ int C_vt620C7C::Vt_477A40(float a, float b)
 // stream in edi while the original keeps `this` in edi and stream in esi; the body is
 // also one byte longer (missing shared jmp, 0x477cac). Try more forms before moving on.
 WIP_FUNC(0x477C90)
-void C_vt620C7C::Vt_477C90(int stream)
+void C_vt621110::Vt_477C90(int stream)
 {
     short c8 = -1;
     if (field_C8)
@@ -424,17 +424,17 @@ public:
 class T4778C0Ret {
 public:
     virtual void v00();
-    virtual void V_4(C_vt620C7C* owner, S4778C0Arg* arg, int a2, int a3, int a4); // +0x04
+    virtual void V_4(C_vt621110* owner, S4778C0Arg* arg, int a2, int a3, int a4); // +0x04
 };
 class SNew4778C0 {
 public:
-    SNew4778C0(C_vt620C7C* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew4778C0(C_vt621110* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x12c - 4];
 };
 
 MATCH_FUNC(0x4778C0)
-void* C_vt620C7C::Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* C_vt621110::Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)
 {
     if (field_B0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
@@ -450,13 +450,13 @@ void* C_vt620C7C::Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)
 // flag 1, then construct it. EH frame comes from the new-expression.
 class SNew477AE0 {
 public:
-    SNew477AE0(C_vt620C7C* owner, int one);
+    SNew477AE0(C_vt621110* owner, int one);
     void* vptr_00;                // +0x00
     char pad_04[0xf8 - 4];
 };
 
 MATCH_FUNC(0x477AE0)
-void* C_vt620C7C::Vt_477AE0()
+void* C_vt621110::Vt_477AE0()
 {
     return new SNew477AE0(this, 1);
 }
@@ -466,7 +466,7 @@ void* C_vt620C7C::Vt_477AE0()
 // WIP: store scheduling — original stores +0xF0 between fcomp and fnstsw;
 // ours stores before the compare. Tried: field store after the compare.
 WIP_FUNC(0x477AA0)
-void C_vt620C7C::Vt_477AA0(float v)
+void C_vt621110::Vt_477AA0(float v)
 {
     field_F0 = v;
     if (v == g_61c584)
@@ -515,7 +515,7 @@ struct S47A080Player {
 struct S47A080Obj {
     char pad_00[4];
     int id_04;                    // +0x04
-    C_vt620C7C* master_08;        // +0x08
+    C_vt621110* master_08;        // +0x08
     char pad_0C[0x38 - 0x0C];
     float x_38;                   // +0x38
     float y_3C;                   // +0x3C
@@ -529,7 +529,7 @@ struct S47A080Obj {
 // tx0 in edi / xa,xb in ebp,ebx at entry, we pick ebp/ebx/stack), and the master
 // height in section 4 is x87-resident in orig but spilled in ours.
 WIP_FUNC(0x47A080)
-char C_vt620C7C::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
+char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                        char check_visible, char check_terrain, int unused6,
                                        char use_alt_radius, char ignore_height, char check_objects,
                                        S47A080Obj* skip, int unused11)
@@ -697,7 +697,7 @@ char C_vt620C7C::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
                             continue;
                         if (o->state_48 >= 7)
                             continue;
-                        C_vt620C7C* m = o->master_08;
+                        C_vt621110* m = o->master_08;
                         if (m->flag_53 == 1)
                             continue;
                         float mrx = m->radius_x_34;
