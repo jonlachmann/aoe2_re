@@ -21,4 +21,6 @@ class C_vt62B308 {
 public:
     void M_5995C0();
     void Init_5995B0();
+    void Vt_599820(int a1);
+    void Vt_599880(int p1, int p2, int p3, int p4);
 };
