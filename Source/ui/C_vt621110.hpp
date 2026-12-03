@@ -8,6 +8,7 @@
 struct S47A080Obj;
 struct S47A080Player;
 struct S4778C0Arg;
+struct S47ADB0Arg;
 class C_cluster_51FB60;
 class S4779C8 {
 public:
@@ -88,6 +89,7 @@ public:
     void* Vt_477AE0();
     int Vt_4779C0();
     void Vt_477AA0(float v);
+    int Vt_47ADB0(S47ADB0Arg* arg);
     char CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                char check_visible, char check_terrain, int unused6,
                                char use_alt_radius, char ignore_height, char check_objects,

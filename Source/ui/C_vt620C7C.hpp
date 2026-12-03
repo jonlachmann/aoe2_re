@@ -14,4 +14,5 @@ public:
     void Vt_474590(float v, int id);
     void Vt_4746F0(int a1);
     void Vt_474740(int a1);
+    void* Vt_474260();
 };

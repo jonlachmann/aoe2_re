@@ -150,6 +150,21 @@ int S474400::M_474400(short id)
 extern float g_62117c;
 extern float g_61c584;
 
+// 0x474260 — vtable +0x64: allocate a 0xC-byte object and construct it (the
+// constructor is 58A130, which writes vtable 0x62AA3C and clears +4/+8).
+class SNew474260 {
+public:
+    SNew474260();
+    void* vptr_00;                // +0x00
+    char pad_04[0xc - 4];
+};
+
+MATCH_FUNC(0x474260)
+void* C_vt620C7C::Vt_474260()
+{
+    return new SNew474260();
+}
+
 // 0x474480 — vtable +0x04 override: copy base state through 477B50, then the
 // +0xF8..+0x114 block of the same master object.
 MATCH_FUNC(0x474480)
@@ -791,4 +806,38 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
         }
     }
     return 0;
+}
+
+// 0x47ADB0 — vtable +0x2C: sum the signed 16-bit values in the arg's +0x12C
+// array (stride 4, starting +2) when the +0x128 count is positive, keeping only
+// entries above g_61c690; clamp to 1.0 when below g_61c948, return (int)total.
+struct S47ADB0Arg {
+    char pad_00[0x128];
+    short field_128;              // +0x128 count
+    char pad_12A[0x12C - 0x12A];
+    int* field_12C;               // +0x12C array
+};
+extern double g_61c690;
+extern double g_61c948;
+extern float g_61c598;
+
+MATCH_FUNC(0x47ADB0)
+int C_vt621110::Vt_47ADB0(S47ADB0Arg* arg)
+{
+    float total = g_61c584;
+    int count = arg->field_128;
+    int* values = arg->field_12C;
+    if (values && count > 0) {
+        int* q = (int*)((char*)values + 2);
+        do {
+            int v = *(short*)q;
+            float f = (float)v;
+            if (f > g_61c690)
+                total += f;
+            q = (int*)((char*)q + 4);
+        } while (--count);
+    }
+    if (total < g_61c948)
+        total = g_61c598;
+    return (int)total;
 }
