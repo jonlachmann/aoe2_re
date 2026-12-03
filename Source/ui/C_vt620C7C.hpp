@@ -7,6 +7,7 @@
 
 struct S47A080Obj;
 struct S47A080Player;
+struct S4778C0Arg;
 class S4779C8 {
 public:
     char pad_00[0x60];
@@ -37,7 +38,9 @@ public:
     unsigned char terrain_mode_6C; // +0x6C
     char pad_6D;
     short terrain_table_6E;       // +0x6E
-    char pad_70[0xC4 - 0x70];
+    char pad_70[0xB0 - 0x70];
+    char field_B0;                // +0xB0
+    char pad_B1[0xC4 - 0xB1];
     float field_C4;               // +0xC4
     class S4779C8* field_C8;      // +0xC8
     char pad_CC[0xD0 - 0xCC];
@@ -61,6 +64,10 @@ public:
     float Get_4779B0(int unused);
     void Vt_474550(float v, int id);
     void Vt_474590(float v, int id);
+    void Vt_477C00(float v, char id);
+    void Vt_477C30(float v, char id);
+    void* Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4);
+    void* Vt_477AE0();
     int Vt_4779C0();
     void Vt_477AA0(float v);
     char CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,

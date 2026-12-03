@@ -148,18 +148,16 @@ int S474400::M_474400(short id)
 }
 extern float g_62117c;
 extern float g_61c584;
-extern void __stdcall sub_477C00(float v, int id);
-extern void __stdcall sub_477C30(float v, int id);
 
 // 0x474550 / 0x474590 — vtable +0xC/+0x10: add or multiply one of the two
 // accumulator floats (+0x100 id 0x17, +0x104 id 0xD); other ids go through the
-// 477C00/477C30 dispatchers.
+// 477C00/477C30 dispatchers (method slots of this same object).
 MATCH_FUNC(0x474550)
 void C_vt620C7C::Vt_474550(float v, int id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
-            sub_477C00(v, id);
+            Vt_477C00(v, id);
             return;
         }
         field_100 += v;
@@ -173,7 +171,7 @@ void C_vt620C7C::Vt_474590(float v, int id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
-            sub_477C30(v, id);
+            Vt_477C30(v, id);
             return;
         }
         field_100 *= v;
@@ -300,6 +298,87 @@ int C_vt620C7C::Vt_4779C0()
     ((Vt620C7C*)this)->Vt_60((float)n * field_D0);
     field_EC = field_F4;
     return 1;
+}
+
+// 0x477C00 — vtable +0x0C: id 6 adds the value to +0xD0; other ids go through
+// the 474C50 dispatcher (still thiscall, ecx = this).
+class T474CBasic {
+public:
+    void M_474C50(float v, char id);
+    void M_474C80(float v, char id);
+};
+
+MATCH_FUNC(0x477C00)
+void C_vt620C7C::Vt_477C00(float v, char id)
+{
+    if (id != 6) {
+        ((T474CBasic*)this)->M_474C50(v, id);
+        return;
+    }
+    field_D0 += v;
+}
+
+// 0x477C30 — vtable +0x10: id 6 multiplies +0xD0 by the value; other ids go
+// through 474C80.
+MATCH_FUNC(0x477C30)
+void C_vt620C7C::Vt_477C30(float v, char id)
+{
+    if (id != 6) {
+        ((T474CBasic*)this)->M_474C80(v, id);
+        return;
+    }
+    field_D0 *= v;
+}
+
+// 0x4778C0 — vtable +0x1C: ask the arg's +0x8C service for a placement object
+// when +0xB0 is set; if found, run its +4 slot with (this, arg, a2..a4) and
+// return it. Otherwise allocate a 0x12C-byte object and construct it.
+struct S4778C0Arg {
+    char pad_00[0x8c];
+    class T5EA880* field_8c;      // +0x8C
+};
+class T5EA880 {
+public:
+    void* M_5EA880(char type);
+};
+class T4778C0Ret {
+public:
+    virtual void v00();
+    virtual void V_4(C_vt620C7C* owner, S4778C0Arg* arg, int a2, int a3, int a4); // +0x04
+};
+class SNew4778C0 {
+public:
+    SNew4778C0(C_vt620C7C* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    void* vptr_00;                // +0x00
+    char pad_04[0x12c - 4];
+};
+
+MATCH_FUNC(0x4778C0)
+void* C_vt620C7C::Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)
+{
+    if (field_B0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
+        if (r) {
+            r->V_4(this, arg, a2, a3, a4);
+            return r;
+        }
+    }
+    return new SNew4778C0(this, arg, a2, a3, a4, 1);
+}
+
+// 0x477AE0 — vtable +0x20: allocate a 0xF8-byte object with this owner and
+// flag 1, then construct it. EH frame comes from the new-expression.
+class SNew477AE0 {
+public:
+    SNew477AE0(C_vt620C7C* owner, int one);
+    void* vptr_00;                // +0x00
+    char pad_04[0xf8 - 4];
+};
+
+MATCH_FUNC(0x477AE0)
+void* C_vt620C7C::Vt_477AE0()
+{
+    return new SNew477AE0(this, 1);
 }
 
 // 0x477AA0 — vtable +0x60: store the radius and its reciprocal (or the max
