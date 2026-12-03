@@ -112,6 +112,69 @@ void C_vt62B198::Init_598350()
     ((T475980*)this)->Init_475980();
 }
 
+// 0x5985E0 — slot +0x0C: apply a delta to the type's three 6-byte combat
+// entries selected by the low byte of the id (100..107), or forward other ids
+// to the base slot 0x475E70. Write the switch on the raw id bytes with the
+// 100..107 case labels: VC6 then emits the `add eax,-0x64` base subtraction of
+// its own.
+class T475E70Calls {
+public:
+    void M_475E70(float v, int id);
+};
+MATCH_FUNC(0x5985E0)
+void C_vt62B198::Vt_5985E0(float v, int id)
+{
+    short sel = 0;
+    switch (id & 0xff) {
+    case 100:
+    case 103:
+    case 104:
+    case 105:
+    case 106:
+        switch ((id & 0xff) - 100) {
+        case 0:
+            sel = -1;
+            break;
+        case 3:
+            sel = 0;
+            break;
+        case 4:
+            sel = 1;
+            break;
+        case 5:
+            sel = 3;
+            break;
+        case 6:
+            sel = 2;
+            break;
+        }
+        {
+            short* p = (short*)((char*)this + 0x16e);
+            for (int i = 3; i != 0; i--) {
+                if (*(char*)((char*)p + 2)) {
+                    if (sel == -1 || *(short*)((char*)p - 2) == sel) {
+                        *p = (short)(*p + (short)(int)v);
+                    }
+                }
+                p = (short*)((char*)p + 6);
+            }
+        }
+        return;
+    case 101:
+        *(short*)((char*)this + 0x17e) += (short)(int)v;
+        return;
+    case 102:
+        *(float*)((char*)this + 0x194) += v;
+        return;
+    case 107:
+        *(char*)((char*)this + 0x198) += (char)(int)v;
+        return;
+    default:
+        ((T475E70Calls*)this)->M_475E70(v, id);
+        return;
+    }
+}
+
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x598B10 — creatable-type placement check at (x, y): run the base check
