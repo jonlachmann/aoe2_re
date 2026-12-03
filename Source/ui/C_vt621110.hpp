@@ -8,6 +8,7 @@
 struct S47A080Obj;
 struct S47A080Player;
 struct S4778C0Arg;
+class C_cluster_51FB60;
 class S4779C8 {
 public:
     char pad_00[0x60];
@@ -58,9 +59,17 @@ public:
     float field_EC;               // +0xEC
     float field_F0;               // +0xF0
     float field_F4;               // +0xF4
-    char pad_F8[0x100 - 0xF8];
+    int field_F8;                 // +0xF8
+    short field_FC;               // +0xFC
+    char pad_FE[0x100 - 0xFE];
     float field_100;              // +0x100
     float field_104;              // +0x104
+    short field_108;              // +0x108
+    short field_10A;              // +0x10A
+    char field_10C;               // +0x10C
+    char pad_10D[0x110 - 0x10D];
+    class C_cluster_51FB60* field_110; // +0x110
+    class C_cluster_51FB60* field_114; // +0x114
 
     float Get_473C70();
     float Get_473C80();

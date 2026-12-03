@@ -1,4 +1,5 @@
 #include "C_vt620C7C.hpp"
+#include "C_cluster_51FB60.hpp"
 
 extern float g_61dd2c;
 extern float g_621178;
@@ -149,6 +150,39 @@ int S474400::M_474400(short id)
 extern float g_62117c;
 extern float g_61c584;
 
+// 0x474480 — vtable +0x04 override: copy base state through 477B50, then the
+// +0xF8..+0x114 block of the same master object.
+MATCH_FUNC(0x474480)
+void C_vt620C7C::Vt_474480(C_vt620C7C* src)
+{
+    Vt_477B50(src);
+    field_FC = src->field_FC;
+    field_100 = src->field_100;
+    field_104 = src->field_104;
+    field_108 = src->field_108;
+    field_10A = src->field_10A;
+    field_10C = src->field_10C;
+    field_110 = src->field_110;
+    field_114 = src->field_114;
+    field_F8 = src->field_F8;
+}
+
+// 0x474510 — vtable +0x08 override: id 0xd replaces +0x104, id 0x17 replaces
+// +0x100; other ids go through base 477BD0.
+MATCH_FUNC(0x474510)
+void C_vt620C7C::Vt_474510(float v, char id)
+{
+    if ((unsigned char)id != 0xd) {
+        if ((unsigned char)id != 0x17) {
+            Vt_477BD0(v, id);
+            return;
+        }
+        field_100 = v;
+    } else {
+        field_104 = v;
+    }
+}
+
 // 0x474550 / 0x474590 — vtable +0xC/+0x10: add or multiply one of the two
 // accumulator floats (+0x100 id 0x17, +0x104 id 0xD); other ids go through the
 // 477C00/477C30 dispatchers (method slots of this same object).
@@ -178,6 +212,34 @@ void C_vt620C7C::Vt_474590(float v, int id)
     } else {
         field_104 *= v;
     }
+}
+
+// 0x4746F0 — vtable +0x30 override: when the sound manager at +0x110 exists,
+// play item 1 (mode 1, pan 0, volume 0) with civ/player bytes from the arg or
+// -1/-1 when there is no arg.
+MATCH_FUNC(0x4746F0)
+void C_vt620C7C::Vt_4746F0(int a1)
+{
+    if (!field_110)
+        return;
+    if (a1)
+        field_110->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
+                               *(unsigned char*)(a1 + 0xa1));
+    else
+        field_110->Play_51FF10(1, 0, 0, -1, -1);
+}
+
+// 0x474740 — vtable +0x34 override: same gate on the +0x114 sound manager.
+MATCH_FUNC(0x474740)
+void C_vt620C7C::Vt_474740(int a1)
+{
+    if (!field_114)
+        return;
+    if (a1)
+        field_114->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
+                               *(unsigned char*)(a1 + 0xa1));
+    else
+        field_114->Play_51FF10(1, 0, 0, -1, -1);
 }
 
 
