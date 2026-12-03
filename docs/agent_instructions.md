@@ -1,22 +1,39 @@
-# Goal prompt — autonomous matching + class structuring (single local agent)
+# Agent instructions — matching + class structuring toward a full decomp
 
-Paste everything below the line into opencode / a local agent session started in the repo root.
+Working instructions for an autonomous agent (opencode `/goal`, or any local agent).
+The goal itself is one line; this file says how to work toward it.
 
----
+This repo is a byte-exact VC6 matching decompilation of Age of Empires II (1999).
+Read CLAUDE.md and docs/matching.md (all of it, including the "Source layout" section
+and the batch lessons) before touching code. Then read docs/agent_progress.md, if it
+exists, to see what the previous session did.
 
-You are continuing a byte-exact VC6 matching decompilation of Age of Empires II (1999),
-repo aoe2_re (this directory). Work autonomously in a loop until stopped. Read CLAUDE.md
-and docs/matching.md (all of it, including the "Source layout" section and the batch
-lessons) before touching code.
+## End state (the goal)
+- **Every game function is matched.** "Game function" means every non-CRT function in the
+  catalog. CRT/library code at >= 0x5F8000 is LIBRARY_FUNC territory and comes last, if
+  at all.
+- **Every body lives in its real owning class TU.** The `free_*.cpp` files hold only true
+  free functions.
+- **One authoritative header per class.** It has named fields, a real inheritance chain,
+  and no duplicate local views.
+- From that state, the next step is auditing what is still missing for a full decomp:
+  data, globals, the link. Keep docs/agent_progress.md current so that audit can start
+  straight from it.
 
-## Goal
-1. **Match** functions on the gameplay path (phases 5 "start game to match" and 6 "match
-   idle"): write C++ that VC6 /O2 compiles to the original bytes.
-2. **Structure classes**: put every body in its real owning class TU, grow the
-   authoritative class headers instead of writing local views, merge duplicate views.
+## Priority order (work top-down; re-check each session)
+1. Existing `WIP_FUNC`s whose comment says the diff is small or not yet tried
+   (`grep -rn WIP_FUNC Source --include=*.cpp`).
+2. Unmarked functions on the runtime path:
+   - phases 5 and 6, via `Scripts/phase_todo.py`;
+   - phases 1–4, by reading the "left to match" rows in docs/call_phases/*.md
+     (regenerate them with `./venv/bin/python Scripts/phase_report.py data/call_phases.tsv`).
+3. Everything else, class by class, via `./venv/bin/python Scripts/match.py --next 50`.
+   Prefer finishing a class over cherry-picking across classes.
+4. Big bodies (> 2 KB) and the remaining register-allocation WIPs.
 
 Alternate: roughly 4 matching cycles, then 1 structuring cycle. Commit after each cycle
-that passes the checks below.
+that passes the checks below. Never stop just because a list is empty: go to the next
+priority level.
 
 ## Setup (every shell)
 ```
@@ -26,7 +43,7 @@ Python is `./venv/bin/python`. The game exe and data are local only: never commi
 binaries, game data, extracted assets, or logs.
 
 ## Matching cycle
-1. Pick work:
+1. Pick work (see Priority order):
    `./venv/bin/python Scripts/class_map.py && ./venv/bin/python Scripts/decomp_dashboard.py`
    then `./venv/bin/python Scripts/phase_todo.py 40`. Pick one group (one class/region),
    hottest first, bodies under ~1 KB first. Also good: existing `WIP_FUNC`s
@@ -44,8 +61,11 @@ binaries, game data, extracted assets, or logs.
      right = ours) until OK, then change the marker to `MATCH_FUNC`.
 3. Stop on a function after ~45 minutes or when only register allocation differs. Leave it
    `WIP_FUNC` with a one-line comment above it: the remaining diff and what you tried. Move on.
-4. Skip: bodies over 2 KB (unless nothing else is left), CRT/library (>= 0x5F8000),
-   `426EED` (not a function), `48F990` and `5575D0` (7–10 KB).
+4. Skip until priority 4: bodies over 2 KB, e.g. `48F990` and `5575D0` (7–10 KB).
+   Always skip CRT/library (>= 0x5F8000).
+5. Some catalog entries are not real functions. Examples: `426EED` is an SEH epilogue
+   fragment, and there are 16-byte entries with 0 calls in `--next`. Don't force a match;
+   note them in docs/agent_progress.md under "not functions".
 
 ## Structuring cycle (pick one)
 - Move bodies out of `free_*.cpp` into their owner TU once the owner is known
