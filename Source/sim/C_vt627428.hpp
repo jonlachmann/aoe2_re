@@ -140,6 +140,7 @@ public:
     void M_533A60(int a1);
     void M_537770();
     void M_537C90();
+    void M_537CD0(int a1);
     void M_537710(int a1);
     void M_537150();
     void M_530360(C_vt627428* a1);

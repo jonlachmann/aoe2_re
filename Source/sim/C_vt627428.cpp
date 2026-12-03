@@ -655,6 +655,34 @@ void C_vt627428::M_5306A0()
     }
 }
 
+// 0x530FA0 — remove the first carried resource entry: notify the owner's
+// Vt_78 with id 0x50 and the negated 5A5AD0 value, decrement its amount and
+// the carried total, advance the change counter, then drop the entry and
+// compact the +0x1DC pair array.
+#ifndef MATCHED_NATIVE
+struct P530FA0 { short type; short amount; };
+#endif
+MATCH_FUNC(0x530FA0)
+void C_vt627428::M_530FA0()
+{
+    if (field_1E2 == 0)
+        return;
+    ((Owner531120*)owner_0C)->Vt_78(
+        0x50, -((Owner531120*)owner_0C)->M_5A5AD0(((P530FA0*)id_1DC)->type), 0);
+    ((P530FA0*)id_1DC)->amount--;
+    unsigned char change = *(unsigned char*)((char*)this + 0x1EC);
+    *(short*)((char*)this + 0x1E4) -= 1;
+    change++;
+    *(unsigned char*)((char*)this + 0x1EC) = change;
+    if (((P530FA0*)id_1DC)->amount > 0)
+        return;
+    field_1E2--;
+    for (int i = 0; i < field_1E2; i++) {
+        ((P530FA0*)id_1DC)[i].type = ((P530FA0*)id_1DC)[i + 1].type;
+        ((P530FA0*)id_1DC)[i].amount = ((P530FA0*)id_1DC)[i + 1].amount;
+    }
+}
+
 MATCH_FUNC(0x52C190)
 void C_vt627428::M_52C190(unsigned char v)
 {
@@ -1285,6 +1313,32 @@ void C_vt627428::M_532C60(unsigned char v)
     }
 }
 
+// 0x532EB0 — 0x627844 destructor: vtable store, refresh type pointer
+// (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
+// Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
+#ifndef MATCHED_NATIVE
+class T434860Call { public: void M_434860(); };
+class B532EB0 {
+public:
+    virtual void v00();
+    ~B532EB0();
+};
+extern void sub_ThrowDummy();
+B532EB0::~B532EB0() { sub_ThrowDummy(); }
+class U_532EB0 : public B532EB0 {
+public:
+    char pad_04[0x1AC - 4];
+    void M_537C90();
+    ~U_532EB0();
+};
+#endif
+MATCH_FUNC(0x532EB0)
+U_532EB0::~U_532EB0()
+{
+    M_537C90();
+    sub_532F10((C_vt627428*)this, -1.0f);
+}
+
 // 0x533A60 — refresh the field_08 type pointer (0x537C90) then forward to the
 // same object's 0x434BF0 with a1.
 class T537C90Call { public: void M_537C90(); };
@@ -1390,6 +1444,29 @@ void C_vt627428::M_537C90()
             ((S537C90Vt*)k)->Vt_00(1);
     }
 #endif
+}
+
+// 0x537CD0 — clear the acts list, allocate a 0x44 act (0x54C740) with
+// (this, a1), and register it through the acts list's 0x405F00.
+#ifndef MATCHED_NATIVE
+class T537CD0Acts {
+public:
+    void Clear_4058C0();
+    void M_405F00(int a1);
+};
+class T54C740 {
+public:
+    T54C740(C_vt627428* unit, int a2);
+    char pad_00[0x44];
+};
+#endif
+MATCH_FUNC(0x537CD0)
+void C_vt627428::M_537CD0(int a1)
+{
+    ((T537CD0Acts*)acts_130)->Clear_4058C0();
+    T54C740* n = new T54C740(this, a1);
+    if (n)
+        ((T537CD0Acts*)acts_130)->M_405F00((int)n);
 }
 
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
