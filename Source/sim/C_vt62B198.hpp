@@ -103,6 +103,7 @@ public:
     C_vt62B198* Clone_598AA0();
     void* Vt_598A20(int a1, int a2, int a3, int a4);
     void Vt_5985E0(float v, int id);
+    void Vt_598700(float v, int id);
     char Check_598B10(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, SObj98* skip, char mode);
 };

@@ -175,6 +175,69 @@ void C_vt62B198::Vt_5985E0(float v, int id)
     }
 }
 
+// 0x598700 — slot +0x10, the scaled counterpart of 5985E0: multiply the
+// selected combat entry by v, add the 0.5 rounding constant g_61c588 and
+// truncate through __ftol; other ids forward to base slot 0x476090.
+extern float g_61c588;   // 0.5f
+class T476090Calls {
+public:
+    void M_476090(float v, int id);
+};
+MATCH_FUNC(0x598700)
+void C_vt62B198::Vt_598700(float v, int id)
+{
+    short sel = 0;
+    switch (id & 0xff) {
+    case 100:
+    case 103:
+    case 104:
+    case 105:
+    case 106:
+        switch ((id & 0xff) - 100) {
+        case 0:
+            sel = -1;
+            break;
+        case 3:
+            sel = 0;
+            break;
+        case 4:
+            sel = 1;
+            break;
+        case 5:
+            sel = 3;
+            break;
+        case 6:
+            sel = 2;
+            break;
+        }
+        {
+            short* p = (short*)((char*)this + 0x16e);
+            for (int i = 3; i != 0; i--) {
+                if (*(char*)((char*)p + 2)) {
+                    if (sel == -1 || *(short*)((char*)p - 2) == sel) {
+                        *p = (short)(*p * v + g_61c588);
+                    }
+                }
+                p = (short*)((char*)p + 6);
+            }
+        }
+        return;
+    case 101:
+        *(short*)((char*)this + 0x17e) = (short)(*(short*)((char*)this + 0x17e) * v + g_61c588);
+        return;
+    case 102:
+        *(float*)((char*)this + 0x194) *= v;
+        return;
+    case 107:
+        *(unsigned char*)((char*)this + 0x198) =
+            (unsigned char)(*(unsigned char*)((char*)this + 0x198) * v + g_61c588);
+        return;
+    default:
+        ((T476090Calls*)this)->M_476090(v, id);
+        return;
+    }
+}
+
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x598B10 — creatable-type placement check at (x, y): run the base check
