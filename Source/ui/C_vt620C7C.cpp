@@ -146,7 +146,43 @@ int S474400::M_474400(short id)
         return (*(int**)(field_f8 + 4))[id];
     return 0;
 }
-MATCH_FUNC(0x4745D0)
+extern float g_62117c;
+extern float g_61c584;
+extern void __stdcall sub_477C00(float v, int id);
+extern void __stdcall sub_477C30(float v, int id);
+
+// 0x474550 / 0x474590 — vtable +0xC/+0x10: add or multiply one of the two
+// accumulator floats (+0x100 id 0x17, +0x104 id 0xD); other ids go through the
+// 477C00/477C30 dispatchers.
+MATCH_FUNC(0x474550)
+void C_vt620C7C::Vt_474550(float v, int id)
+{
+    if ((unsigned char)id != 0xd) {
+        if ((unsigned char)id != 0x17) {
+            sub_477C00(v, id);
+            return;
+        }
+        field_100 += v;
+    } else {
+        field_104 += v;
+    }
+}
+
+MATCH_FUNC(0x474590)
+void C_vt620C7C::Vt_474590(float v, int id)
+{
+    if ((unsigned char)id != 0xd) {
+        if ((unsigned char)id != 0x17) {
+            sub_477C30(v, id);
+            return;
+        }
+        field_100 *= v;
+    } else {
+        field_104 *= v;
+    }
+}
+
+
 void Sc4745D0::M_4745D0(int a1)
 {
     ((Ta477C60*)this)->Other_477C60(a1);
@@ -234,6 +270,50 @@ float C_vt620C7C::Get_4779B0(int unused)
 {
     (void)unused;
     return g_621178;
+}
+
+// 0x4779C0 — vtable +0x50: reset the four radius floats when +0xD0 is zero;
+// otherwise scale the node's +0x60 by it through slot 0x60 and copy +0xF4 to
+// +0xEC. 0 when there is no node.
+#define V_V620(n) virtual void v620_##n();
+class Vt620C7C {
+public:
+    V_V620(00) V_V620(01) V_V620(02) V_V620(03) V_V620(04) V_V620(05) V_V620(06) V_V620(07)
+    V_V620(08) V_V620(09) V_V620(0a) V_V620(0b) V_V620(0c) V_V620(0d) V_V620(0e) V_V620(0f)
+    V_V620(10) V_V620(11) V_V620(12) V_V620(13) V_V620(14) V_V620(15) V_V620(16) V_V620(17)
+    virtual void Vt_60(float a);                               // +0x60
+};
+MATCH_FUNC(0x4779C0)
+int C_vt620C7C::Vt_4779C0()
+{
+    if (field_D0 == g_61c584) {
+        field_E4 = 0.0f;
+        field_E8 = 3.40282347e38f;
+        field_EC = 3.40282347e38f;
+        field_F0 = 0.0f;
+        field_F4 = 3.40282347e38f;
+        return 0;
+    }
+    if (!field_C8)
+        return 0;
+    int n = field_C8->field_60;
+    ((Vt620C7C*)this)->Vt_60((float)n * field_D0);
+    field_EC = field_F4;
+    return 1;
+}
+
+// 0x477AA0 — vtable +0x60: store the radius and its reciprocal (or the max
+// float when zero).
+// WIP: store scheduling — original stores +0xF0 between fcomp and fnstsw;
+// ours stores before the compare. Tried: field store after the compare.
+WIP_FUNC(0x477AA0)
+void C_vt620C7C::Vt_477AA0(float v)
+{
+    field_F0 = v;
+    if (v == g_61c584)
+        field_F4 = 3.40282347e38f;
+    else
+        field_F4 = g_62117c / v;
 }
 
 // sub_47A080 (vtable slot +0x24): placement check for this master at (x, y).

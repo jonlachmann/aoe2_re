@@ -7,6 +7,11 @@
 
 struct S47A080Obj;
 struct S47A080Player;
+class S4779C8 {
+public:
+    char pad_00[0x60];
+    short field_60;               // +0x60
+};
 
 class C_vt620C7C {
 public:
@@ -34,12 +39,18 @@ public:
     short terrain_table_6E;       // +0x6E
     char pad_70[0xC4 - 0x70];
     float field_C4;               // +0xC4
-    char pad_C8[0xE4 - 0xC8];
+    class S4779C8* field_C8;      // +0xC8
+    char pad_CC[0xD0 - 0xCC];
+    float field_D0;               // +0xD0
+    char pad_D4[0xE4 - 0xD4];
     float field_E4;               // +0xE4
     float field_E8;               // +0xE8
     float field_EC;               // +0xEC
-    char pad_F0[0xF4 - 0xF0];
+    float field_F0;               // +0xF0
     float field_F4;               // +0xF4
+    char pad_F8[0x100 - 0xF8];
+    float field_100;              // +0x100
+    float field_104;              // +0x104
 
     float Get_473C70();
     float Get_473C80();
@@ -48,6 +59,10 @@ public:
     float Get_477990(int unused);
     float Get_4779A0(int unused);
     float Get_4779B0(int unused);
+    void Vt_474550(float v, int id);
+    void Vt_474590(float v, int id);
+    int Vt_4779C0();
+    void Vt_477AA0(float v);
     char CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                char check_visible, char check_terrain, int unused6,
                                char use_alt_radius, char ignore_height, char check_objects,

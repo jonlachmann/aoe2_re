@@ -16,6 +16,8 @@ class S535EC0Sub {
 public:
     char pad_00[0x16];
     short field_16;
+    char pad_18[0x1fa - 0x18];
+    short field_1fa;             // +0x1FA
 };
 
 class T537150 {
@@ -99,6 +101,9 @@ public:
     int field_23C;                // +0x23C
     char pad_240[0x248 - 0x240];
     char field_248;               // +0x248
+    unsigned char field_249;      // +0x249
+    char pad_24A[0x251 - 0x24A];
+    unsigned char field_251;      // +0x251
 
     int Get_52CB50();
     int Get_52CB60();
@@ -110,16 +115,25 @@ public:
     int Tick_537D50();
     int Pop_537D70();
     float M_537D90();
+    void M_5306F0(int a1, int a2);
     void M_530AC0();
     void M_530FA0();
     void M_531050();
     void M_531120();
     void M_52C190(unsigned char v);
+    void M_532C60(unsigned char v);
     char M_52F5D0(float amt);
     void M_52F510();
     int Vt_52F700(short* a, short* b, short* c, char* d, int e);
+    int M_531B50(int a1);
+    void M_531F30(int a1, int a2, int a3);
     int M_531380(short* b, short* c);
     int M_537B60(short* a, short* b, short* c, int d, int e);
+    void M_537B30(int a1, int a2, int a3, int a4);
+    void M_52F840();
+    void M_52DB00();
+    void M_52EA20(int a1, void* o, int a3, int a4);
+    void M_52EA90(int a1, void* o, int a3, int a4);
     void M_531550(char terrain);
     void M_531720();
     void Vt_5317D0(int a1, int a2, int a3, int a4);

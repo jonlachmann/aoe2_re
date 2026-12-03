@@ -109,6 +109,11 @@ struct Res531120 {
     float f[0x148 / 4];
 };
 #define VO531120(n) virtual void vo_##n();
+class Obs531120 {
+public:
+    void M_436F10(void* unit);
+    void M_436FC0(void* unit);
+};
 class Owner531120 {
 public:
     VO531120(00) VO531120(01) VO531120(02) VO531120(03) VO531120(04) VO531120(05) VO531120(06)
@@ -116,7 +121,7 @@ public:
     VO531120(08) VO531120(09) VO531120(0a) VO531120(0b) VO531120(0c) VO531120(0d) VO531120(0e) VO531120(0f)
     VO531120(10) VO531120(11) VO531120(12) VO531120(13) VO531120(14) VO531120(15) VO531120(16) VO531120(17)
     VO531120(18) VO531120(19) VO531120(1a) VO531120(1b) VO531120(1c) VO531120(1d)
-    virtual void Vt_78(int id, float v, int z);                     // +0x78
+    virtual void Vt_78(short id, float v, int z);                   // +0x78
     VO531120(1f) VO531120(20) VO531120(21) VO531120(22) VO531120(23) VO531120(24) VO531120(25) VO531120(26)
     VO531120(27) VO531120(28) VO531120(29) VO531120(2a) VO531120(2b) VO531120(2c) VO531120(2d) VO531120(2e)
     VO531120(2f) VO531120(30) VO531120(31) VO531120(32) VO531120(33) VO531120(34) VO531120(35) VO531120(36)
@@ -128,7 +133,9 @@ public:
     float M_5A5AD0(int id);
     char pad_04[0x8c - 4];
     class Map531550* map_8c;   // +8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[0x94 - 0x90];
+    class Obs531120* obs_94;   // +94
+    char pad_98[0x9c - 0x98];
     int id_9c;             // +9C
     char pad_a0[0xa8 - 0xa0];
     Res531120* res_a8;     // +A8
@@ -650,6 +657,8 @@ class World531550 {
 public:
     char pad_00[0x34];
     Map531550* map_34;         // +34
+    char pad_38[0x4c - 0x38];
+    void** list_4c;            // +4C
 };
 extern void __cdecl sub_5CF9B0(int* x0, int* y0, int* x1, int* y1, int minx, int miny, int maxx, int maxy);
 extern double g_61deb0;  // 0.001
@@ -788,4 +797,195 @@ MATCH_FUNC(0x533510)
 T545050* C_vt627428::Vt_533510()
 {
     return new T545050(this);
+}
+
+// ---- batch 17: further 0x627428 slots ----
+extern unsigned char g_740960;
+struct Unit627428 {
+    char pad_00[0x34];
+    float x_34;                   // +0x34
+    float y_38;                   // +0x38
+    char pad_3c[0x72 - 0x3c];
+    short f72[3];                 // +0x72
+    float f78[3];                 // +0x78
+    char pad_84[0x90 - 0x84];
+    unsigned char f90[3];         // +0x90
+};
+struct AttachList627428 {
+    void** array_0;               // +0x00
+    int count_4;                  // +0x04
+};
+struct AttachOwner627428 {
+    char pad_00[0x9c];
+    int id_9c;                    // +0x9C
+};
+#define V_AT(n) virtual void va_##n();
+class AttachUnit627428 {
+public:
+    V_AT(00) V_AT(01) V_AT(02) V_AT(03) V_AT(04) V_AT(05) V_AT(06) V_AT(07)
+    V_AT(08) V_AT(09) V_AT(0a) V_AT(0b) V_AT(0c) V_AT(0d) V_AT(0e) V_AT(0f)
+    V_AT(10) V_AT(11) V_AT(12) V_AT(13) V_AT(14) V_AT(15) V_AT(16) V_AT(17)
+    V_AT(18) V_AT(19) V_AT(1a) V_AT(1b)
+    virtual void V70();                                        // +0x70
+    V_AT(1d) V_AT(1e) V_AT(1f) V_AT(20) V_AT(21) V_AT(22) V_AT(23)
+    V_AT(24) V_AT(25) V_AT(26) V_AT(27) V_AT(28) V_AT(29) V_AT(2a) V_AT(2b)
+    V_AT(2c) V_AT(2d) V_AT(2e) V_AT(2f) V_AT(30) V_AT(31) V_AT(32) V_AT(33)
+    V_AT(34) V_AT(35) V_AT(36) V_AT(37) V_AT(38)
+    virtual void VE4();                                        // +0xE4
+    char pad_04[0x0c - 4];
+    AttachOwner627428* f0c;       // +0x0C
+    char pad_10[0x20 - 0x10];
+    int f20;                      // +0x20
+};
+class T5370E0Call { public: void M_5370E0(int a1, int a2); };
+class T530460Call { public: void M_530460(AttachUnit627428* p, float a, float b); };
+class T41A3F0Call { public: void M_41A3F0(int a1, int a2, int a3); };
+class T408200Call { public: void M_408200(int a1, int a2, int a3, int a4); };
+class T48CE80Call { public: void Sync_48CE80(); };
+class T52ExploreCall {
+public:
+    int Explore_52AFE0(void* o, unsigned char area, int r, int d);
+    void Unexplore_52B110(void* o, unsigned char area, int r, int d);
+};
+struct Vt1cItem627428 {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual int Vt_1c(int a);                                  // +0x1C
+};
+
+// 0x5306F0 — vtable +0x9C: refresh attached units whose owner is a1.
+// WIP: register phase — original keeps a1 in ebp, rebuilds [this+0x24] each
+// loop iteration, and uses edx for both vtable loads; ours caches the list in
+// ebp and uses eax for the slots. Tried: local list, count-first, pointer bump.
+WIP_FUNC(0x5306F0)
+void C_vt627428::M_5306F0(int a1, int a2)
+{
+    ((T5370E0Call*)this)->M_5370E0(a1, a2);
+    if ((unsigned char)a2) {
+        AttachList627428* list = (AttachList627428*)field_24;
+        int n = 0;
+        if (list)
+            n = list->count_4;
+        for (int i = n - 1; i >= 0; i--) {
+            AttachUnit627428* p = (AttachUnit627428*)list->array_0[i];
+            if (p->f0c->id_9c == a1) {
+                ((T530460Call*)this)->M_530460(p, -1.0f, -1.0f);
+                if (p->f20) {
+                    p->VE4();
+                    p->V70();
+                }
+            }
+        }
+    }
+}
+
+// 0x531B50 — vtable +0x2E0: is a1 a live player whose object is visible?
+MATCH_FUNC(0x531B50)
+int C_vt627428::M_531B50(int a1)
+{
+    if (((S535EC0Sub*)field_08)->field_16 == 0x27
+        && ((S535EC0Sub*)field_08)->field_1fa != -1
+        && field_23C != 1
+        && owner_0C->Vt_1c(a1)
+        && ((Vt1cItem627428*)((World531550*)owner_0C->map_8c)->list_4c[a1])
+               ->Vt_1c(owner_0C->id_9c))
+        return 1;
+    return 0;
+}
+
+// 0x531F30 — vtable +0xCC: base init then clear attached state when set.
+MATCH_FUNC(0x531F30)
+void C_vt627428::M_531F30(int a1, int a2, int a3)
+{
+    ((T41A3F0Call*)this)->M_41A3F0(a1, a2, a3);
+    if (field_249)
+        M_532C60(0);
+}
+
+// 0x532C60 — set the +0x249 flag and notify the owner's list.
+MATCH_FUNC(0x532C60)
+void C_vt627428::M_532C60(unsigned char v)
+{
+    if (v == field_249)
+        return;
+    field_249 = v;
+    if (v) {
+        M_52C190(1);
+        owner_0C->obs_94->M_436F10(this);
+    } else {
+        M_52C190(0);
+        owner_0C->obs_94->M_436FC0(this);
+    }
+}
+
+// 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
+MATCH_FUNC(0x537B30)
+void C_vt627428::M_537B30(int a1, int a2, int a3, int a4)
+{
+    field_184 = 0;
+    ((T408200Call*)this)->M_408200(a1, a2, a3, a4);
+}
+
+// 0x52F840 — vtable +0x2F4: facing sync unless the subtype excludes it.
+MATCH_FUNC(0x52F840)
+void C_vt627428::M_52F840()
+{
+    if (((S535EC0Sub*)field_08)->field_16 == 0x1b)
+        return;
+    ((T48CE80Call*)this)->Sync_48CE80();
+}
+
+// 0x52DB00 — vtable +0x380: notify the owner of the three attribute ids.
+// WIP: original drives three parallel pointers (edi index, ebp +0x72, esi
+// +0x78) and re-reads [this+8] each iteration; ours uses i<3 with a cached
+// unit base. Tried: array fields, pointer loop, re-read unit.
+MATCH_FUNC(0x52DB00)
+void C_vt627428::M_52DB00()
+{
+    for (int i = 0; i < 3; i++) {
+        unsigned char* u = (unsigned char*)field_08;
+        if (u[0x90 + i] >= 4 && *(short*)(u + 0x72 + i * 2) >= 0)
+            owner_0C->Vt_78(*(short*)(u + 0x72 + i * 2), *(float*)(u + 0x78 + i * 4), 0);
+    }
+}
+
+// 0x52EA20 — vtable +0xF0: reveal around this object.
+// WIP: argument preloads — original keeps a3/a4 in ecx/edx; ours reorders
+// pushes because the tail call has 4 args. Tried: direct arg use, no locals.
+WIP_FUNC(0x52EA20)
+void C_vt627428::M_52EA20(int a1, void* o, int a3, int a4)
+{
+    if (field_251) {
+        Unit627428* u = (Unit627428*)field_08;
+        float s = u->y_38 + u->x_34;
+        int x = 1;
+        if ((int)s & 1)
+            x = a4;
+        if (g_740960)
+            x = 0;
+        ((T52ExploreCall*)this)->Explore_52AFE0(o, (unsigned char)a3, a4, x);
+    } else {
+        ((T52ExploreCall*)this)->Explore_52AFE0(o, 1, a3, a4);
+    }
+}
+
+// 0x52EA90 — vtable +0xF4: drop this object's visibility.
+// WIP: the field_251 test loads cl in ours (original al + separate test); the
+// x87 cast branch also differs in register order. Tried: cache flag in int.
+WIP_FUNC(0x52EA90)
+void C_vt627428::M_52EA90(int a1, void* o, int a3, int a4)
+{
+    int x;
+    if (field_251) {
+        Unit627428* u = (Unit627428*)field_08;
+        float s = u->y_38 + u->x_34;
+        x = 1;
+        if ((int)s & 1)
+            x = a4;
+        if (g_740960)
+            x = 0;
+    } else {
+        x = a4;
+    }
+    ((T52ExploreCall*)this)->Unexplore_52B110(o, (unsigned char)a3, a4, x);
 }
