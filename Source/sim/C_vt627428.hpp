@@ -30,11 +30,16 @@ public:
     char pad_00[8];
     void* field_08;               // +0x08, generic subobject pointer
     class Owner531120* owner_0C;  // +0x0C, owning player
-    char pad_10[0x24 - 0x10];
+    void* field_10;               // +0x10 target object
+    char pad_14[0x18 - 0x14];
+    void* field_18;               // +0x18 sprite/animation object
+    char pad_1c[0x24 - 0x1c];
     void* field_24;               // +0x24, generic subobject pointer
     char pad_28[0x30 - 0x28];
     float hp_30;                  // +0x30
-    char pad_34[4];
+    char field_34;                // +0x34
+    char field_35;                // +0x35
+    char pad_36[2];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     char pad_40[4];
@@ -105,6 +110,8 @@ public:
     char pad_24A[0x251 - 0x24A];
     unsigned char field_251;      // +0x251
 
+    void Vt_527A10(int a1, int a2, int a3);
+    void Vt_527A90(int a1, int a2, int a3);
     int Get_52CB50();
     int Get_52CB60();
     int Diff_531B00();
@@ -130,13 +137,20 @@ public:
     int M_531380(short* b, short* c);
     int M_537B60(short* a, short* b, short* c, int d, int e);
     void M_537B30(int a1, int a2, int a3, int a4);
+    char M_52DBA0(float a1);
     void M_52F840();
     void M_52DB00();
+    bool Vt_52E420();
+    void Vt_52EFF0(float v, char id);
+    void Vt_52F850(int a1);
+    void Vt_52F7F0(void* src);
     void M_52EA20(int a1, void* o, int a3, int a4);
     void M_52EA90(int a1, void* o, int a3, int a4);
     void M_531550(char terrain);
     void M_531720();
     void Vt_5317D0(int a1, int a2, int a3, int a4);
+    void M_531860(int a1, int a2, int a3, int a4);
+    void M_5318E0(int a1, int a2, int a3);
     void Base_5276E0(int a1, int a2, int a3, int a4);
     bool Vt_531B20();
     void M_531960();

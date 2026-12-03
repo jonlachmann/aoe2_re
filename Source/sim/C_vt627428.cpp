@@ -105,6 +105,63 @@ int C_vt627428::Get_52CB60()
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
+// 0x527A10 — vtable +0x18: game-screen gate. If the game object is in state
+// 1 (or the +0x70 mode is 1) forward to 0x528BB0; mode 0 forwards through this
+// vtable's +0x20 slot; modes 2/3 forward to 0x528570; else ignore.
+class T527A10Base {
+public:
+    void M_528BB0(int a1, int a2, int a3);
+    void M_528570(int a1, int a2, int a3);
+    void M_5283B0(int a1, int a2, int a3);
+    void M_5287F0(int a1, int a2, int a3);
+};
+class Vt527A10Slots {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void V_20(int a1, int a2, int a3);                  // +0x20
+};
+
+MATCH_FUNC(0x527A10)
+void C_vt627428::Vt_527A10(int a1, int a2, int a3)
+{
+    if (g_6645c4->field_1DC == 1) {
+        ((T527A10Base*)this)->M_528BB0(a1, a2, a3);
+        return;
+    }
+    switch ((unsigned char)g_6645c4->field_70) {
+    case 0:
+        ((Vt527A10Slots*)this)->V_20(a1, a2, a3);
+        return;
+    case 1:
+        ((T527A10Base*)this)->M_528BB0(a1, a2, a3);
+        return;
+    case 2:
+    case 3:
+        ((T527A10Base*)this)->M_528570(a1, a2, a3);
+        return;
+    }
+}
+
+// 0x527A90 — vtable +0x1C: same game-screen gate family. State 1 or mode 1
+// forwards to 0x5287F0; modes 2/3 forward to 0x5283B0; else ignore.
+// WIP: branch/block order now matches; only the two arg-preload sites have
+// swapped eax/edx (original 5283B0 site edx-first, ours eax-first, and the
+// reverse at 5287F0). Tried: state-first, two early-outs, nested mode!=1.
+WIP_FUNC(0x527A90)
+void C_vt627428::Vt_527A90(int a1, int a2, int a3)
+{
+    if (g_6645c4->field_1DC != 1) {
+        unsigned char mode = (unsigned char)g_6645c4->field_70;
+        if (mode != 1) {
+            if (mode > 1 && mode <= 3)
+                ((T527A10Base*)this)->M_5283B0(a1, a2, a3);
+            return;
+        }
+    }
+    ((T527A10Base*)this)->M_5287F0(a1, a2, a3);
+}
+
 struct Res531120 {
     float f[0x148 / 4];
 };
@@ -457,6 +514,9 @@ public:
     char pad_6c[0x16c - 0x6c];
     Cost627428 cost[3];        // +16C
     short f17e;                // +17E
+    char pad_180[0x1bc - 0x180];
+    int field_1bc;             // +0x1BC
+    char field_1c0;            // +0x1C0
 };
 
 #define VS627428(n) virtual void vs_##n();
@@ -464,8 +524,9 @@ class Vt627428 {
 public:
     VS627428(00) VS627428(01) VS627428(02) VS627428(03) VS627428(04) VS627428(05) VS627428(06) VS627428(07)
     VS627428(08) VS627428(09) VS627428(0a) VS627428(0b) VS627428(0c) VS627428(0d) VS627428(0e) VS627428(0f)
-    VS627428(10) VS627428(11) VS627428(12) VS627428(13) VS627428(14) VS627428(15) VS627428(16) VS627428(17)
-    VS627428(18)
+    virtual void Vt_40(int a);                                      // +0x40
+    VS627428(11) VS627428(12) VS627428(13) VS627428(14)
+    VS627428(15) VS627428(16) VS627428(17) VS627428(18)
     virtual void Vt_64(int a);                                      // +0x64
 };
 
@@ -730,6 +791,30 @@ void C_vt627428::Vt_5317D0(int a1, int a2, int a3, int a4)
     }
 }
 
+class T5278Base {
+public:
+    void M_5278A0(int a1, int a2, int a3, int a4);
+    void M_527940(int a1, int a2, int a3);
+};
+
+MATCH_FUNC(0x531860)
+void C_vt627428::M_531860(int a1, int a2, int a3, int a4)
+{
+    if (field_48 || field_218 != g_61C584
+        || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->M_41F840())->id_9c)
+            && ((Owner531120*)g_6645c4->M_41F840())->Vt_1c(owner_0C->id_9c)))
+        ((T5278Base*)this)->M_5278A0(a1, a2, a3, a4);
+}
+
+MATCH_FUNC(0x5318E0)
+void C_vt627428::M_5318E0(int a1, int a2, int a3)
+{
+    if (field_48 || field_218 != g_61C584
+        || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->M_41F840())->id_9c)
+            && ((Owner531120*)g_6645c4->M_41F840())->Vt_1c(owner_0C->id_9c)))
+        ((T5278Base*)this)->M_527940(a1, a2, a3);
+}
+
 MATCH_FUNC(0x531B20)
 bool C_vt627428::Vt_531B20()
 {
@@ -738,9 +823,7 @@ bool C_vt627428::Vt_531B20()
     if (acts_1E8->M_4060A0())
         return 1;
     return 0;
-}
-
-// Slot +0x378 init override. Remaining diff: ours caches field_08 in edi from the
+}// Slot +0x378 init override. Remaining diff: ours caches field_08 in edi from the
 // 0x12/0x35 test to the 0x50 test (original reloads it, pushes edi only in the
 // cost loop) and stores the three 0.0f at +0x170 with ebx, not a fresh xor eax.
 // Tried: chained/inline-helper/explicit-this zeroing, volatile, separate struct
@@ -847,11 +930,87 @@ public:
     int Explore_52AFE0(void* o, unsigned char area, int r, int d);
     void Unexplore_52B110(void* o, unsigned char area, int r, int d);
 };
+struct T52F850Target {
+    char pad_00[0x10];
+    short f10;                    // +0x10
+    char pad_12[0x5e - 0x12];
+    short f5e;                    // +0x5E
+};
+class T52F850Sprite {
+public:
+    virtual void v00();
+    virtual short GetNext(T52F850Target* t);                    // +0x04
+    virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18();
+    virtual void Set(T52F850Target* t, short n);                // +0x1C
+};
+class T533A80Call { public: void M_533A80(void* src); };
+class T52F210Call { public: void M_52F210(int a); };
+class T48E940Call { public: void M_48E940(int a1); };
+extern void __stdcall sub_5339E0(float v, char id);
 struct Vt1cItem627428 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06();
     virtual int Vt_1c(int a);                                  // +0x1C
 };
+
+// 0x52E420 — vtable +0x24: when +0x249/+0x4B are set, raise the 0x49 flag and
+// run the owner's 0x114/0x110 unit notifications, keeping the latter's result.
+// Only the first branch is modelled here. Catalog size is 1535 bytes: the
+// field_249==0 path jumps past the early ret and resumes at 0x52E47B, so this
+// is a >1 KB body — deferred to priority 4.
+WIP_FUNC(0x52E420)
+bool C_vt627428::Vt_52E420()
+{
+    if (field_249 && field_4B) {
+        field_4B = 0;
+        field_49 = 1;
+        owner_0C->Vt_114(this, 0, field_4A, field_58);
+        field_58 = owner_0C->Vt_110(this, 1, field_4A);
+    }
+    return 0;
+}
+
+// 0x52EFF0 — vtable +0x50: id 0x11 casts the float value to the +0x35 byte,
+// otherwise dispatch both args to 0x5339E0.
+MATCH_FUNC(0x52EFF0)
+void C_vt627428::Vt_52EFF0(float v, char id)
+{
+    if (id != 0x11) {
+        sub_5339E0(v, id);
+        return;
+    }
+    field_35 = (char)(int)v;
+}
+
+// 0x52F7F0 — vtable +0x60: when the target matches the type's id set the
+// +0x40 slot, copy via 0x533A80, then bump 0x52F210 when +0x1C0 is set.
+MATCH_FUNC(0x52F7F0)
+void C_vt627428::Vt_52F7F0(void* src)
+{
+    Master627428* m = (Master627428*)field_08;
+    if (field_10 == *(void**)((char*)m + 0x1bc)) {
+        int a = *(int*)((char*)src + 0x1bc);
+        ((Vt627428*)this)->Vt_40(a);
+    }
+    ((T533A80Call*)this)->M_533A80(src);
+    if (((Master627428*)field_08)->field_1c0)
+        ((T52F210Call*)this)->M_52F210(1);
+}
+
+// 0x52F850 — vtable +0x80: type id 0x46 with a target cycles the target's
+// next animation frame through the +0x18 sprite slots, then base 0x48E940.
+MATCH_FUNC(0x52F850)
+void C_vt627428::Vt_52F850(int a1)
+{
+    if (((Master627428*)field_08)->f10 == 0x46 && field_10) {
+        short n = ((T52F850Sprite*)field_18)->GetNext((T52F850Target*)field_10) + 1;
+        if (n >= ((T52F850Target*)field_10)->f5e)
+            n = 0;
+        ((T52F850Sprite*)field_18)->Set((T52F850Target*)field_10, n);
+    }
+    ((T48E940Call*)this)->M_48E940(a1);
+}
 
 // 0x5306F0 — vtable +0x9C: refresh attached units whose owner is a1.
 // WIP: register phase — original keeps a1 in ebp, rebuilds [this+0x24] each
@@ -924,6 +1083,32 @@ void C_vt627428::M_537B30(int a1, int a2, int a3, int a4)
 {
     field_184 = 0;
     ((T408200Call*)this)->M_408200(a1, a2, a3, a4);
+}
+
+// 0x52DBA0 — travel-time probe: convert master speed*amount/f17e into a
+// distance, clamp around +0x30, ask the owner's 0x59F980 pick, then 0x536B20.
+class T59F980Owner {
+public:
+    char M_59F980(short idx, float value, int zero);
+};
+class T536B20Call { public: char M_536B20(float amt); };
+
+WIP_FUNC(0x52DBA0)
+char C_vt627428::M_52DBA0(float a1)
+{
+    Master627428* m = (Master627428*)field_08;
+    short n = m->hp_2a;
+    short e = m->f17e;
+    a1 = (float)n * a1 / (float)e;
+    float t = a1 + hp_30;
+    if (t > (float)n) {
+        t -= hp_30;
+        a1 = t;
+    }
+    short idx = m->f10;
+    if (((T59F980Owner*)owner_0C)->M_59F980(idx, a1 / (float)(n * 2), 0))
+        return ((T536B20Call*)this)->M_536B20(a1);
+    return 2;
 }
 
 // 0x52F840 — vtable +0x2F4: facing sync unless the subtype excludes it.
