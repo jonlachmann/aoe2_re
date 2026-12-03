@@ -38,7 +38,7 @@ public:
     char pad_28[0x30 - 0x28];
     float hp_30;                  // +0x30
     char field_34;                // +0x34
-    char field_35;                // +0x35
+    unsigned char field_35;       // +0x35
     char pad_36[2];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -140,6 +140,8 @@ public:
     void M_533A60(int a1);
     void M_537770();
     void M_537C90();
+    void M_537710(int a1);
+    void M_537150();
     char M_52DBA0(float a1);
     void M_52F840();
     void M_52DB00();

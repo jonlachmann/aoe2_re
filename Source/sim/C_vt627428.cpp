@@ -1135,6 +1135,73 @@ void C_vt627428::M_537C90()
 #endif
 }
 
+// 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
+// 0x627C04/08 thresholds, then store at +0x35 when below the +0x10 target's
+// +0x60 count and changed.
+extern float g_627c08;
+extern float g_627c04;
+struct S537150Master {
+    char pad_00[0x16];
+    short class_16;               // +0x16
+};
+struct S537150Target {
+    char pad_00[0x60];
+    short count_60;               // +0x60
+};
+MATCH_FUNC(0x537150)
+void C_vt627428::M_537150()
+{
+    if (((S537150Master*)field_08)->class_16 != 0x28)
+        return;
+    unsigned char v;
+    if (field_44 < g_627c08)
+        v = 2;
+    else if (field_44 < g_627c04)
+        v = 1;
+    else
+        v = 0;
+    if ((short)v >= ((S537150Target*)field_10)->count_60)
+        return;
+    if (v != field_35)
+        field_35 = v;
+}
+
+// 0x537710 — retarget the +0x10 target: when changed and +0x19D is set, pick
+// the owner's +0x8C/+0x44 entry indexed by the master's +0x1AC, notify the
+// +0x18 object (0x41A820), clear +0x19D, then refresh +0x35 around 0x48CAE0.
+struct S537710Master {
+    char pad_00[0x1ac];
+    int f1ac;                     // +0x1AC
+};
+struct S537710World {
+    char pad_00[0x44];
+    void** arr_44;                // +0x44
+};
+struct S537710Owner {
+    char pad_00[0x8c];
+    S537710World* world_8c;       // +0x8C
+};
+class T41A820Call { public: void M_41A820(void* p); };
+class T48CAE0Call { public: void M_48CAE0(int a1); };
+MATCH_FUNC(0x537710)
+void C_vt627428::M_537710(int a1)
+{
+#ifndef MATCHED_NATIVE
+    if (*(int*)((char*)this + 0x10) == a1)
+        return;
+    if (field_19D) {
+        int idx = ((S537710Master*)field_08)->f1ac;
+        S537710Owner* o = (S537710Owner*)owner_0C;
+        void* p = o->world_8c->arr_44[idx];
+        ((T41A820Call*)field_18)->M_41A820(p);
+        field_19D = 0;
+    }
+    unsigned char t = field_35;
+    ((T48CAE0Call*)this)->M_48CAE0(a1);
+    field_35 = t;
+#endif
+}
+
 // 0x52DBA0 — travel-time probe: convert master speed*amount/f17e into a
 // distance, clamp around +0x30, ask the owner's 0x59F980 pick, then 0x536B20.
 class T59F980Owner {
