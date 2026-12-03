@@ -12,6 +12,11 @@ public:
     void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
 };
 
+class T497E90 {
+public:
+    void Init_497E90(int a1);
+};
+
 // Objects built by Make_59B8A0 (type 0x46 / 0x50 / 0x0F).
 class TObj59B8A0 { public: char pad_[4]; };
 class T597A40 : public TObj59B8A0 { public: T597A40(int, int, int, int); char p_[0x1b8 - 4]; };
@@ -23,5 +28,6 @@ public:
     char pad_00[0x1c];
     TObj59B8A0** objs_1c;         // +0x1C
     void Init_59B890();
+    C_vt62B450* Init_59B870(int a1);
     void Make_59B8A0(int a1, unsigned char type, int a3, int a4, short idx);
 };

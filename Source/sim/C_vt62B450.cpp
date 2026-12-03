@@ -28,6 +28,17 @@ void C_vt62B450::Init_59B890()
     ((T497F40*)this)->Init_497F40();
 }
 
+// 0x59B870 — the 1-arg vtable-0x62B450 constructor: base init 497E90, literal
+// vtable store, then +0x29 = 1; returns this.
+MATCH_FUNC(0x59B870)
+C_vt62B450* C_vt62B450::Init_59B870(int a1)
+{
+    ((T497E90*)this)->Init_497E90(a1);
+    *(int*)((char*)this) = 0x62b450;
+    *(unsigned char*)((char*)this + 0x29) = 1;
+    return this;
+}
+
 // 0x59B8A0 — factory override: types 0x46/0x50/0x0F get their own object
 // class stored at objs_1c[idx]; anything else goes to the base 0x498060.
 // Case order 0x46 before 0x50 gives the original EH state numbers.
