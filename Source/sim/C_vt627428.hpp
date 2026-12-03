@@ -20,11 +20,6 @@ public:
     short field_1fa;             // +0x1FA
 };
 
-class T537150 {
-public:
-    void M_537150();
-};
-
 class C_vt627428 {
 public:
     char pad_00[8];
