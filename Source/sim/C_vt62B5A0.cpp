@@ -197,6 +197,21 @@ void C_vt62B5A0::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
         set_1c00->Remove_499DD0(o, 0);
 }
 
+// 0x5A10F0 / 0x5A1310 — allocate a 4-byte holder for a1, hand it to the
+// world's +0x68 manager (58DB40 / 43D7B0) as (id_9c, holder, 1, a2, a3, a4, a5),
+// then free it. 0x5A1240 is the same manager call without a holder (58D8D0).
+extern void* __cdecl Alloc_5A10F0(int count, int size);
+extern void __cdecl Free_5A10F0(void* p);
+
+MATCH_FUNC(0x5A10F0)
+void C_vt62B5A0::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
+{
+    int* p = (int*)Alloc_5A10F0(1, 4);
+    *p = a1;
+    world_8c->f_68->M_58DB40(id_9c, p, 1, a2, a3, a4, a5);
+    Free_5A10F0(p);
+}
+
 MATCH_FUNC(0x5A1210)
 void C_vt62B5A0::M_5A1210(int a1, int a2)
 {
@@ -204,10 +219,25 @@ void C_vt62B5A0::M_5A1210(int a1, int a2)
         view_1068->list_104.M_550380(a1, a2);
 }
 
+MATCH_FUNC(0x5A1240)
+void C_vt62B5A0::M_5A1240(int a1, int a2, int a3)
+{
+    world_8c->f_68->M_58D8D0(id_9c, a2, a1, a3);
+}
+
 MATCH_FUNC(0x5A12C0)
 void C_vt62B5A0::M_5A12C0(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
+}
+
+MATCH_FUNC(0x5A1310)
+void C_vt62B5A0::M_5A1310(int a1, int a2, int a3, int a4, int a5)
+{
+    int* p = (int*)Alloc_5A10F0(1, 4);
+    *p = a1;
+    world_8c->f_68->M_43D7B0(id_9c, p, 1, a2, a3, a4, a5);
+    Free_5A10F0(p);
 }
 
 MATCH_FUNC(0x5A23B0)

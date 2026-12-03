@@ -72,6 +72,12 @@ struct TB5Player {
     char pad_8c[0x164 - 0x8c];
     TB5Explored* exp_164;         // +0x164
 };
+class TB5World68 {
+public:
+    void M_58D8D0(int id, int a2, int a1, int a3);
+    void M_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
+    void M_43D7B0(int id, void* obj, int n, int a2, int a3, int a4, int a5);
+};
 class TB5World {
 public:
     char pad_00[0x29];
@@ -80,6 +86,8 @@ public:
     short count_48;               // +0x48
     char pad_4a[2];
     TB5Player** players_4c;       // +0x4C
+    char pad_50[0x68 - 0x50];
+    TB5World68* f_68;             // +0x68
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
     void M_5EA9D0();
 };
@@ -152,7 +160,10 @@ public:
     void Tech_59FAD0(int a1, char flag);
     int M_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
+    void M_5A10F0(int a1, int a2, int a3, int a4, int a5);
     void M_5A1210(int a1, int a2);
+    void M_5A1240(int a1, int a2, int a3);
+    void M_5A1310(int a1, int a2, int a3, int a4, int a5);
     void M_5A12C0(int a, int b, int c, int d);
     void New84_5A23B0();
     void SetAttr_5A2410(short attr, float v);
