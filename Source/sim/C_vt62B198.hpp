@@ -100,6 +100,7 @@ public:
     char pad6c[0x1b8 - 0x6c];
 
     void Init_598350();
+    C_vt62B198* Clone_598AA0();
     char Check_598B10(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, SObj98* skip, char mode);
 };

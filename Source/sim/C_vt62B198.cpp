@@ -20,6 +20,7 @@ TMasterCopyBase50s::~TMasterCopyBase50s() {}
 class TMasterCopy70_5979C0 : public TMasterCopyBase50s {
 public:
     TMasterCopy70_5979C0(void* src, int copy);
+    char pad_01[0x1b8];           // guest object size 0x1B8
 };
 MATCH_FUNC(0x5979C0)
 TMasterCopy70_5979C0::TMasterCopy70_5979C0(void* src, int copy) : TMasterCopyBase50s(src)
@@ -27,6 +28,16 @@ TMasterCopy70_5979C0::TMasterCopy70_5979C0(void* src, int copy) : TMasterCopyBas
     *(int*)this = 0x62b198;
     if (copy)
         ((T474D10Calls*)this)->Copy_597BB0(src);
+}
+#endif
+
+// 0x598AA0 — clone this type object: allocate a guest 0x1B8-byte copy and run
+// the type-70 copy ctor 5979C0 with the copy flag set.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x598AA0)
+C_vt62B198* C_vt62B198::Clone_598AA0()
+{
+    return (C_vt62B198*)new TMasterCopy70_5979C0(this, 1);
 }
 #endif
 
