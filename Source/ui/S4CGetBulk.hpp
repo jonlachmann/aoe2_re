@@ -17,5 +17,11 @@ public:
     char name_180c[0xE0];         // +0x180C
 
     void M_4CE380(char* s);
+    int Get_4CE680();
+    int Get_4CE690();
+    char* Get_4CE6A0();
+    char* Get_4CE6B0();
+    char* Get_4CE6C0();
+    char* Get_4CE6D0();
     void M_4CF700(char* s);
 };

@@ -1,6 +1,6 @@
 // C_vt6236D0 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
-#include "Function.hpp"
+#include "C_vt6236D0.hpp"
 #include "matched_mem.h"
 
 
@@ -11,25 +11,6 @@ public:
 class C_vt623804 {
 public:
     C_vt623804* Init_4C25B0(int a1, int a2, int a3);
-};
-
-// 0x4C02F0 ctor argument block: 0x131 dwords copied into the object.
-struct T4C02F0Data {
-    int d[0x131];
-};
-class C_vt6236D0 {
-public:
-    char pad_00[0x24];
-    float f24;                    // +0x24
-    char pad_28[0x38 - 0x28];
-    int f38;                      // +0x38
-    int f3c;                      // +0x3C
-    int arr_40[0x12f];            // +0x40 (rest of the 0x131-dword block)
-
-    C_vt6236D0* Init_4C02F0(int a1, int a2, T4C02F0Data data);
-    void M_4C0380();
-    void M_4C0630();
-    char M_4C0330();
 };
 
 extern int __cdecl sub_5FCA45();   // rand
