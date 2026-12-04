@@ -135,7 +135,8 @@ public:
     int field_2f0;                 // +0x2F0 running total
     char pad_2f4[0x3f8 - 0x2f4];   // +0x2F4..+0x3F8
     int field_3f8;                 // +0x3F8
-    char pad_3fc[0x5fc - 0x3fc];   // +0x3FC..+0x5FC
+    char name_3fc[0x5fb - 0x3fc];  // +0x3FC name buffer (0x1FF)
+    unsigned char zero_5fb;        // +0x5FB forced terminator
     unsigned char field_5fc;       // +0x5FC enabled flag
     unsigned char field_5fd;       // +0x5FD
     unsigned char field_5fe;       // +0x5FE reset flag
@@ -151,6 +152,7 @@ public:
     int field_620;                 // +0x620
 
     int M_4A1D10(int x, int y);
+    void M_5A5E10(char* name);
     int M_5A5E50(int x, int y);
     int M_5A5EF0(int x, int y);
     void draw_5A6030();
