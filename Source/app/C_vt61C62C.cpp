@@ -2,6 +2,53 @@
 
 extern int __cdecl rand_5FCA45();
 
+// 0x402A00 — slot +0x1C: nothing when the flag is 0; otherwise drive the
+// unit's +0x38 slot with its two fields and 9.0f, then set state 3.
+MATCH_FUNC(0x402A00)
+void C_vt61C62C::M_402A00(char a1)
+{
+    if (a1)
+    {
+        T402AF0Unit* u = unit_08;
+        ((T402AUnitVt*)u)->U_38(u->f38_38, u->f3c_3c, 9.0f);
+        M_402A40(3);
+    }
+    else
+        M_402A40(3);
+}
+
+// 0x402A40 — slot +0x5C: set the state byte; in states 4/2 roll a 5..10 timer
+// and notify the unit's +0x40 slot with target 0x38/0x34 (or the unit's +8
+// object's +0x18 when zero); any other state clears the action list.
+MATCH_FUNC(0x402A40)
+void C_vt61C62C::M_402A40(unsigned char state)
+{
+    state_0c = state;
+    int v;
+    switch (state)
+    {
+    case 6:
+        timer_2c = (float)(rand_5FCA45() * 10 / 32767 + 5);
+        v = target_30->f38_38;
+        if (v)
+            ((T402AUnitVt*)unit_08)->U_40(v);
+        else
+            ((T402AUnitVt*)unit_08)->U_40(*(int*)(*(int*)((char*)unit_08 + 8) + 0x18));
+        break;
+    case 4:
+        timer_2c = (float)(rand_5FCA45() * 10 / 32767 + 5);
+        v = target_30->f34_34;
+        if (v)
+            ((T402AUnitVt*)unit_08)->U_40(v);
+        else
+            ((T402AUnitVt*)unit_08)->U_40(*(int*)(*(int*)((char*)unit_08 + 8) + 0x18));
+        break;
+    default:
+        list_34->Clear_4058C0();
+        return;
+    }
+}
+
 // 0x402AF0 — slot +0x28 update: random wander (state 3 picks a map point and
 // queues a 0x61CD2C move action), waits in states 4/6 on the action list.
 MATCH_FUNC(0x402AF0)
@@ -14,22 +61,22 @@ char C_vt61C62C::Update_402AF0()
     {
     case 4:
         if (timer_2c <= 0.0)
-            SetState_5C(6);
+            M_402A40(6);
         switch (list_34->State_10())
         {
         case 1:
         case 3:
-            SetState_5C(3);
+            M_402A40(3);
             return 0;
         }
         break;
     case 6:
         if (timer_2c <= 0.0)
-            SetState_5C(4);
+            M_402A40(4);
         switch (list_34->State_10())
         {
         case 1:
-            SetState_5C(3);
+            M_402A40(3);
             break;
         }
         break;
@@ -50,11 +97,11 @@ char C_vt61C62C::Update_402AF0()
         T402AF0Move* m = new T402AF0Move(unit_08, x_20, y_24, z_28, target_30->field_24, unit_08->field_10);
         if (m == 0)
         {
-            SetState_5C(3);
+            M_402A40(3);
             return 0;
         }
         list_34->M_405F00(m);
-        SetState_5C(4);
+        M_402A40(4);
         break;
     }
     case 1:
@@ -84,6 +131,33 @@ Sd403DC0* Sd403DC0::D_403DC0(int flags)
     return this;
 }
 
+
+// 0x409AD0 — slot +0x54: notify the owner world's old target before switching
+// to the new one; a non-null new target stores its +4 id and gets the unit,
+// this's +4 code and 0 through its +0xCC slot; null stores -1.
+MATCH_FUNC(0x409AD0)
+void C_vt61C62C::M_409AD0(T402AF0Unit* t)
+{
+    if (old_target_10 && old_target_10 != t)
+    {
+        T402AF0Ref* found = unit_08->owner_0c->world_8c->Find_5EA420(old_target_id_18);
+        if (found)
+            ((T409AD0Target*)found)->Td0(unit_08);
+    }
+    if (old_target_10 != t)
+    {
+        old_target_10 = t;
+        if (t)
+        {
+            old_target_id_18 = *(int*)((char*)t + 4);
+            ((T409AD0Target*)t)->Tcc(unit_08, *(short*)((char*)this + 4), 0);
+        }
+        else
+        {
+            old_target_id_18 = -1;
+        }
+    }
+}
 
 MATCH_FUNC(0x409A10)
 int C_vt61C62C::M_409A10()
