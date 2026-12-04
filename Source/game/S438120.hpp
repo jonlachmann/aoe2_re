@@ -34,7 +34,8 @@ public:
     int pad_210;
     int field_214;                // +0x214
     int field_218;                // +0x218
-    int pad_21c[2];
+    int pad_21c;
+    int field_220;                // +0x220
     int field_224;                // +0x224
     int field_228;
     int field_22c;
@@ -47,7 +48,9 @@ public:
     // +0x564..+0x1168 not reconstructed (operator new size 0x1168)
 
     S438120* Init_438120(int a1);
+    int M_438730(unsigned int a1);
     void M_438820();
+    void M_438840(int a1, int a2);
     void SetInt_438620(int v);
     int Latency_438910(int player); // 0x438910 [mD]
 };
