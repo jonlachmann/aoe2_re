@@ -18,9 +18,11 @@ struct GridNode4BF6B0 {
 
 // One 0x1C-byte map tile of the map's +0x8E8C row table (terrain at +5).
 struct MapTile4BF6B0 {
-    char pad_00[5];
+    char pad_00[4];
+    unsigned char occupied;      // +0x04 object-present byte
     unsigned char terrain;       // +0x05
-    char pad_06[0x1c - 6];
+    unsigned char elevation;     // +0x06
+    char pad_07[0x1c - 7];
 };
 
 class C_cluster_4BF6B0;
@@ -41,7 +43,7 @@ public:
     int height;                  // +0x18
     int width_m1;                // +0x1C
     int height_m1;               // +0x20
-    char pad_24[4];              // +0x24
+    float field_24;              // +0x24 (derived ctors write 2.0f/2.1f)
     int* pool_28;                // +0x28
     int* pool_2c;                // +0x2C
     int* cells_30;               // +0x30
