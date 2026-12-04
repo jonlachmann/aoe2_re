@@ -66,6 +66,110 @@ char C_vt623B20::Build_4CAE60()
     return 1;
 }
 
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+#pragma intrinsic(memset)
+
+// 0x4CB2A0 — vtable-0x623B20 slot 2 scoring field: clear the width*height
+// byte grid at +0x28, then for every (y,x) sum, over the +0x1140 0x10-byte
+// entries (x,y,limit,weight), weight*(limit - (int)sqrt(dx*dx+dy*dy)) when
+// the limit is positive, and store the total (0x65 when it exceeds 100) into
+// pool_2c[y][x].
+// WIP: only register allocation differs (240 vs 244). Original keeps this in
+// ebp, y in ebx, x in edi, record pointer in esi and count on [esp+0x14];
+// ours chooses this in esi (spilled), y in edx, x in ebp, count in edi.
+// Tried: direct pool_2c[y][x] indexing (256), early y=0 (224), explicit
+// C_vt623B20* t = this (240). Pointer midpoint +0x1144 vs base also differs.
+WIP_FUNC(0x4CB2A0)
+void C_vt623B20::M_4CB2A0()
+{
+    memset(pool_28, 0, width * height);
+    if (height <= 0)
+        return;
+    for (int y = 0; y < height; y++)
+    {
+        if (width <= 0)
+            continue;
+        for (int x = 0; x < width; x++)
+        {
+            int total = 0;
+            int n = count_1770;
+            if (n > 0)
+            {
+                S4CB2A0Rec* r = records_1140;
+                do
+                {
+                    int dx = x - r->x;
+                    if (dx < 0)
+                        dx = -dx;
+                    int dy = y - r->y;
+                    if (dy < 0)
+                        dy = -dy;
+                    int sq = dy * dy + dx * dx;
+                    int lim = r->limit - (int)sqrt((float)sq);
+                    if (lim > 0)
+                        total += r->weight * lim;
+                    ++r;
+                } while (--n != 0);
+            }
+            char* row = ((char**)pool_2c)[y];
+            if (total > 100)
+                row[x] = 0x65;
+            else
+                row[x] = (char)total;
+        }
+    }
+}
+#pragma function(memset)
+#pragma function(sqrt)
+
+// 0x4CAF60 — vtable slot 3 terrain refinement: for every tile whose terrain
+// 4C9A70() reports as zero, mark it terrain 2 when a neighbour (above/below,
+// left and its diagonals, or right and its diagonals) is reported nonzero.
+// 0x4CAF60 — vtable slot 3 terrain refinement: for every tile whose terrain
+// 4C9A70() reports as zero, mark it terrain 2 when a neighbour (above/below,
+// left and its diagonals, or right and its diagonals) is reported nonzero.
+MATCH_FUNC(0x4CAF60)
+void C_vt623B20::M_4CAF60()
+{
+    int y = 0;
+    int hm1 = height - 1;
+    int wm1 = width - 1;
+    if (height <= 0)
+        return;
+    for (; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            if (M_4C9A70(tiles[y][x].terrain) != 0)
+                continue;
+            char bl = 0;
+            if ((y > 0 && M_4C9A70(tiles[y - 1][x].terrain) != 0)
+                || (y < hm1 && M_4C9A70(tiles[y + 1][x].terrain) != 0))
+                bl = 1;
+            if (x > 0)
+            {
+                if (M_4C9A70(tiles[y][x - 1].terrain) != 0
+                    || (y > 0 && M_4C9A70(tiles[y - 1][x - 1].terrain) != 0)
+                    || (y < hm1 && M_4C9A70(tiles[y + 1][x - 1].terrain) != 0))
+                    bl = 1;
+            }
+            if (x < wm1)
+            {
+                if (M_4C9A70(tiles[y][x + 1].terrain) != 0
+                    || (y > 0 && M_4C9A70(tiles[y - 1][x + 1].terrain) != 0)
+                    || (y < hm1 && M_4C9A70(tiles[y + 1][x + 1].terrain) != 0))
+                    goto mark;
+            }
+            if (bl == 1)
+            {
+mark:
+                tiles[y][x].terrain = 2;
+            }
+        }
+    }
+}
+
 WIP_FUNC(0x4CB0E0)
 unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
     int terr2, int a8, int a9, int lo, int hi, int noObj)

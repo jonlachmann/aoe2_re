@@ -13,11 +13,20 @@ struct S4CB4A0Rec {
     int data[11];                // +0x00 .. +0x28
 };
 
+// One 0x10-byte scoring entry of the +0x1140 table read by 4CB2A0.
+struct S4CB2A0Rec {
+    int x;                       // +0x00
+    int y;                       // +0x04
+    int limit;                   // +0x08
+    int weight;                  // +0x0C
+};
+
 class C_vt623B20 : public C_cluster_4BF6B0 {
 public:
     char pad_38[0x1104];         // +0x38..+0x113C, 99 entries of S4CB4A0Rec
     int count_113c;              // +0x113C entry count
-    char pad_1140[0x1774 - 0x1140];
+    S4CB2A0Rec records_1140[99]; // +0x1140..+0x1770
+    int count_1770;              // +0x1770 scoring entry count
     int field_1774;              // +0x1774 (after the copied payload)
     char pad_1778[4];            // +0x1778
 
@@ -26,6 +35,7 @@ public:
     void M_4CB2A0();
     void M_4CB4A0(S4CB4A0Rec rec);
     void M_4CAF60();
+    char M_4C9A70(unsigned char a1);
     unsigned char Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5,
         int radius, int terr2, int a8, int a9, int lo, int hi, int noObj);
 };
