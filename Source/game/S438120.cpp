@@ -24,8 +24,11 @@ public:
 // pending-entry check.
 class C66451CComm {
 public:
+    char pad_00[0x10c8];
+    int field_10c8;               // +0x10C8
     int M_42AAF0();
     int M_42D610(int player);
+    int M_42F620();
 };
 
 // 0x438120 — constructor of the 0x1168 object: seeds the +0x108 parent pointer
@@ -77,6 +80,90 @@ MATCH_FUNC(0x438620)
 void S438120::SetInt_438620(int v)
 {
     field_118 = v;
+}
+
+// 0x438550 — seed one player's two per-slot tables: +0x1BC masked to a byte,
+// +0x1E4 masked and scaled by 10. Players outside 1..9 are ignored.
+MATCH_FUNC(0x438550)
+void S438120::M_438550(unsigned int player, int a2, int a3)
+{
+    if (player < 1 || player > 9)
+        return;
+    arr_1bc[player] = a2 & 0xff;
+    arr_1e4[player] = (a3 & 0xff) * 10;
+}
+
+// 0x438590 — clamp one player's +0x144 value: no work outside 1..9; a passing
+// comm check raises values below 30 to 30, then all values cap at 0x1770; store
+// the result and advance the +0x244 row cursor through M_438840.
+MATCH_FUNC(0x438590)
+void S438120::M_438590(unsigned int player, unsigned int a2)
+{
+    if (player < 1 || player > 9)
+        return;
+    if (((C66451CComm*)field_108)->M_42F620()) {
+        if (a2 < 0x1e)
+            a2 = 0x1e;
+    }
+    if (a2 > 0x1770)
+        a2 = 0x1770;
+    arr_144[player] = a2;
+    M_438840(player, a2);
+}
+
+// 0x438630 — getter for +0x238.
+MATCH_FUNC(0x438630)
+int S438120::Get_438630()
+{
+    return field_238;
+}
+
+// 0x438680 — getter for +0x124.
+MATCH_FUNC(0x438680)
+int S438120::Get_438680()
+{
+    return field_124;
+}
+
+// 0x438690 — increment and return +0x210.
+MATCH_FUNC(0x438690)
+int S438120::M_438690()
+{
+    int v = field_210;
+    v++;
+    field_210 = v;
+    return v;
+}
+
+// 0x4386A0 — once +0x140 is nonzero, clear +0x224 and only when the comm
+// object's +0x10C8 counter has reached it reset the budget, bump +0x238 and
+// replace the current limits with the +0x120/+0x130 seeds.
+MATCH_FUNC(0x4386A0)
+void S438120::M_4386A0()
+{
+    if (field_140 == 0)
+        return;
+    field_224 = 0;
+    unsigned int x = ((C66451CComm*)field_108)->field_10c8;
+    if (x < (unsigned int)field_140)
+        return;
+    field_140 = 0;
+    field_238++;
+    field_11c = field_120;
+    field_12c = field_130;
+    field_120 = 0;
+    field_130 = 0;
+}
+
+// 0x438700 — reset the +0x100 panel clock, clear +0x234, run M_4386A0 and set
+// the +0x124 budget to +0x11C.
+MATCH_FUNC(0x438700)
+void S438120::M_438700()
+{
+    field_100->M_4BF040();
+    field_234 = 0;
+    M_4386A0();
+    field_124 = field_11c;
 }
 
 // 0x438730 — player-slot update. Refresh the timing panel (0x4BF110 when the

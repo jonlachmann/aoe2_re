@@ -31,7 +31,7 @@ public:
     int arr_1bc[10];              // +0x1BC
     int arr_1e4[10];              // +0x1E4
     int field_20c;                // +0x20C
-    int pad_210;
+    int field_210;                // +0x210
     int field_214;                // +0x214
     int field_218;                // +0x218
     int pad_21c;
@@ -48,6 +48,13 @@ public:
     // +0x564..+0x1168 not reconstructed (operator new size 0x1168)
 
     S438120* Init_438120(int a1);
+    void M_438550(unsigned int player, int a2, int a3);
+    void M_438590(unsigned int player, unsigned int a2);
+    int Get_438630();
+    int Get_438680();
+    int M_438690();
+    void M_4386A0();
+    void M_438700();
     int M_438730(unsigned int a1);
     void M_438820();
     void M_438840(int a1, int a2);
