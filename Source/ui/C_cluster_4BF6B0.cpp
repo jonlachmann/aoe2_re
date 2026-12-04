@@ -1,9 +1,7 @@
 #include "C_cluster_4BF6B0.hpp"
 #include "ui/S47GetBulk.hpp"
-
-class S47D9E0 { public: int Get_47D9E0(); };
-class S47D9F0 { public: int Get_47D9F0(); };
-class C_cluster_47DA00 { public: int Get_47DA00(); };
+#include "ui/S47D9F0.hpp"
+#include "ui/C_cluster_47DA00.hpp"
 
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void __cdecl sub_5F90B0(void* p);
@@ -26,7 +24,7 @@ C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
     map = (void*)a1;
     if (a1)
     {
-        tiles = (MapTile4BF6B0**)((S47D9E0*)map)->Get_47D9E0();
+        tiles = (MapTile4BF6B0**)((S47GetBulk*)map)->Get_47D9E0();
         width = ((S47D9F0*)map)->Get_47D9F0();
         height = ((C_cluster_47DA00*)map)->Get_47DA00();
         width_m1 = width - 1;
