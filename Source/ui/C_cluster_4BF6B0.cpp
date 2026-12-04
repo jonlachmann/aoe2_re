@@ -350,3 +350,30 @@ char C_cluster_4BF6B0::M_4BF980(int a1, int a2, int a3, int a4, int a5)
     return r;
 }
 
+// 0x4C2AD0 — unlink every node in the square around (x,y) with radius r:
+// clamp x0/y0 to 0, x1 to width-1, then walk y0..x1 rows and x0..x1 columns
+// (the original reuses x1 as the row bound) and call Unlink_4BF810.
+MATCH_FUNC(0x4C2AD0)
+void C_cluster_4BF6B0::M_4C2AD0(int x, int y, int r)
+{
+    int x0 = x - r;
+    int y0 = y - r;
+    int x1 = x + r;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    int yy = y0;
+    if (y0 > x1)
+        return;
+    for (; yy <= x1; yy++)
+    {
+        if (x0 > x1)
+            continue;
+        for (int xx = x0; xx <= x1; xx++)
+            Unlink_4BF810(&rows[yy][xx]);
+    }
+}
+
