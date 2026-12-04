@@ -852,6 +852,24 @@ void C_vt62B5A0::M_5A3500(int a1, int a2, int a3, int a4)
             items[i]->M_537690();
 }
 
+// 0x5A19A0 — when the +0x1068 view exists, tail-forward to the object embedded
+// at view+0x3818 (0x56F3B0).
+class T5A19A0View {
+public:
+    int M_56F3B0();
+};
+MATCH_FUNC(0x5A19A0)
+int C_vt62B5A0::M_5A19A0()
+{
+#ifndef MATCHED_NATIVE
+    if (view_1068 == 0)
+        return 0;
+    return ((T5A19A0View*)((char*)view_1068 + 0x3818))->M_56F3B0();
+#else
+    return 0;
+#endif
+}
+
 // 0x5A3600 — add the cost of a tech (tech != 0, via 0x59088F) or of a master
 // object (its three +0x16C cost entries) to the four resource counters.
 MATCH_FUNC(0x5A3600)
@@ -901,6 +919,21 @@ void C_vt62B5A0::AddCosts_5A3780(short id, int tech)
     f_44 += c1;
     f_48 += c2;
     f_4c += c3;
+}
+
+// 0x5A3830 — subtract that cost from the float totals at +0x40..+0x4C.
+MATCH_FUNC(0x5A3830)
+void C_vt62B5A0::SubCosts_5A3830(int id, int tech)
+{
+    int c0 = 0;
+    int c1 = 0;
+    int c2 = 0;
+    int c3 = 0;
+    Costs_5A3600(id, tech, (short*)&c0, (short*)&c1, (short*)&c2, (short*)&c3);
+    f_40 -= (float)(short)c0;
+    f_44 -= (float)(short)c1;
+    f_48 -= (float)(short)c2;
+    f_4c -= (float)(short)c3;
 }
 
 // 0x5A5190 / 0x5A51E0 — bump the +0x1C04 counter and re-run 0x49BBB0 /

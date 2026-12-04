@@ -173,6 +173,8 @@ public:
     void M_5A3500(int a1, int a2, int a3, int a4);
     void Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3);
     void AddCosts_5A3780(short id, int tech);
+    void SubCosts_5A3830(int id, int tech);
+    int M_5A19A0();
     void Inc_5A5190(int a1);
     void Dec_5A51E0(int a1);
     void M_5A5C20(int a1, int a2);
