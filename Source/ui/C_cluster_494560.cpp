@@ -57,6 +57,7 @@ public:
     void M_4A72F0(TPtList_4A6E60* other);
     int Reserve_4A7580(int n);
     void Clear_4A7690();
+    void M_4A6ED0();
 };
 
 extern void* __cdecl sub_5F8F60(int n);
@@ -76,6 +77,14 @@ TPtList_4A6E60::TPtList_4A6E60(int a1)
     flags_20.Set(g_6221c4);
     next_00 = this;
     prev_04 = this;
+}
+
+// 0x4A6ED0 — tail-jump thunk to the list clear (callers at 0x4A7BA9/0x4A7C07
+// pass a stack TPtList in ecx, the same object they run 0x4A70C0 on).
+MATCH_FUNC(0x4A6ED0)
+void TPtList_4A6E60::M_4A6ED0()
+{
+    Clear_4A7690();
 }
 
 // 0x4A6EE0 — element i by value; a zero point when out of range. The

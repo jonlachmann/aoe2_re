@@ -3299,7 +3299,6 @@ void S4C8222::Init_4C8222(int unused)
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 void sub_487300();
-void sub_4A7690();
 
 MATCH_FUNC(0x4872F0)
 void sub_4872F0()
@@ -3307,11 +3306,6 @@ void sub_4872F0()
     sub_487300();
 }
 
-MATCH_FUNC(0x4A6ED0)
-void sub_4A6ED0()
-{
-    sub_4A7690();
-}
 
 // 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
 // non-null, notify the 0x61C2F4 callback with kind 0x282 and count
