@@ -2,6 +2,7 @@
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
+#include "app/C_vt61CE24.hpp"   // Vector3
 
 
 // 0x494560 — call the -1 setup helper.
@@ -37,7 +38,7 @@ public:
     int count_0c;                 // +0x0C
     int cap_10;                   // +0x10
     TPt12* data_14;               // +0x14
-    int field_18;                 // +0x18
+    float field_18;               // +0x18 length
     int field_1c;                 // +0x1C
     TFlags20 flags_20;            // +0x20
     int grow_24;                  // +0x24 initial capacity
@@ -50,6 +51,7 @@ public:
     int PushFront_4A6F50(const TPt12& p);
     int Append_4A6FF0(const TPt12& p);
     int M_4A7240(int a1);
+    int M_4A7060(int a1);
     int M_4A7270(int* src, int count);
     void M_4A70C0();
     void M_4A72F0(TPtList_4A6E60* other);
@@ -122,6 +124,40 @@ int TPtList_4A6E60::Append_4A6FF0(const TPt12& p)
 }
 #endif
 
+// 0x4A7060 — remove the point at index a1, shifting the rest left; 0 when the
+// index is out of range.
+MATCH_FUNC(0x4A7060)
+int TPtList_4A6E60::M_4A7060(int a1)
+{
+    if (a1 < 0 || a1 >= count_0c)
+        return 0;
+    count_0c--;
+    if (a1 < count_0c) {
+        for (int i = a1; i < count_0c; i++)
+            data_14[i] = data_14[i + 1];
+    }
+    return 1;
+}
+
+// 0x4A70C0 — recompute the +0x18 length as the sum of the distances between
+// consecutive points (count-1 segments).
+// WIP: 128 vs 123. Semantics and loads match, only the x87 square style differs:
+// original `fld y; fld z; fld st(0); fmul st(1); fld st(2); fmul st(3)` (keeps both
+// operands on the stack) plus a dead `fstp st(2); fstp st(0)` before the final
+// fadd; ours squares each with `fmul [mem]` and has no dead pops. Expression
+// grouping/order, locals dx/dy/dz, double casts and Magnitude() all still emit
+// the memory-square form (same as the 5EAF70 WIP).
+WIP_FUNC(0x4A70C0)
+void TPtList_4A6E60::M_4A70C0()
+{
+    field_18 = 0.0f;
+    for (int i = 0; i < count_0c - 1; i++) {
+        Vector3 d;
+        d = ((Vector3*)data_14)[i + 1] - ((Vector3*)data_14)[i];
+        field_18 += (float)sqrt(d.x * d.x + d.z * d.z + d.y * d.y);
+    }
+}
+
 // 0x4A7240 — linear search for a1 in the +0x30 index buffer of +0x2c dwords.
 MATCH_FUNC(0x4A7240)
 int TPtList_4A6E60::M_4A7240(int a1)
@@ -163,7 +199,7 @@ void TPtList_4A6E60::M_4A72F0(TPtList_4A6E60* other)
         return;
     for (int i = 0; i < count_0c; i++)
         other->Append_4A6FF0(data_14[i]);
-    if (*(float*)&field_18 > g_61d998)
+    if (field_18 > g_61d998)
         other->field_18 = field_18;
     else
         other->M_4A70C0();
@@ -171,4 +207,37 @@ void TPtList_4A6E60::M_4A72F0(TPtList_4A6E60* other)
     other->flags_20 = flags_20;
     if (field_2c > 0 && field_30)
         other->M_4A7270(field_30, field_2c);
+}
+
+// 0x4A7580 — grow the point buffer to exactly a1 elements. Only grows when a1
+// exceeds the current cap or the cap is zero (a positive cap >= a1 returns 0);
+// copies the old points, frees the old buffer, zero-fills the rest.
+// WIP: 336 vs 264. Guard/alloc/old-copy/free/tail all present, but the original
+// zero-all loop is a countdown (`ecx=a1-1; cmp 0; inc; stores; dec; jne`) with a
+// shared zero in esi, and it keeps a1 in ebp from entry; ours uses ebx for a1 and
+// materialises TPt12() temps (0x53..0x99 loop), adding ~70 bytes. Tried natural
+// loops and TPt12() assignment; the register roles and loop idiom stay divergent.
+WIP_FUNC(0x4A7580)
+int TPtList_4A6E60::Reserve_4A7580(int a1)
+{
+    if (a1 <= 0)
+        return 0;
+    if (cap_10 >= a1 && cap_10 > 0)
+        return 0;
+    TPt12* p = (TPt12*)sub_5F8F60(a1 * 12);
+    if (!p)
+        return 0;
+    for (int i = 0; i < a1; i++)
+        p[i] = TPt12();
+    if (data_14) {
+        if (count_0c > 0)
+            for (int i = 0; i < count_0c; i++)
+                p[i] = data_14[i];
+        sub_5F90B0(data_14);
+    }
+    for (int j = count_0c; j < a1; j++)
+        p[j] = TPt12();
+    cap_10 = a1;
+    data_14 = p;
+    return 1;
 }
