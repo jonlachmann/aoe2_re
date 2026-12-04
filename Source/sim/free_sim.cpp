@@ -4523,7 +4523,9 @@ public:
     S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
     int f82c; // 0x82c
     int f830; // 0x830
-    char pad_834[0x850 - 0x834];
+    int f834; // 0x834 row count
+    int f838[5]; // 0x838 rows
+    int f84c; // 0x84c
     O5AADPlr* f850; // 0x850
     O5AADObj* f854; // 0x854
     char pad_858[0x4];
@@ -4578,9 +4580,12 @@ public:
     void SetObj_5A78A0(int o);
     void Refresh_5AB490();
     int HandleIdle_5AAD10();
+    int M_5AB7C0(int a1, int a2, int a3, int a4);
     void M_5ABD60();
     int M_5ABD90(int a1, int a2);
     int M_5AB860(int a1, int a2, int a3, int a4);
+    int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
+    int M_5ABEA0(int a1, int a2, int a3, int* a4);
 };
 
 #ifndef MATCHED_NATIVE
@@ -4788,6 +4793,32 @@ tail:
 #endif
 }
 
+// 0x5AB7C0 — C_tpnl_obj slot +0x94: only in game modes 4/6/7, probe the
+// records for (a1,a2); a hit stores it at +0x82C, redraws, plays the sound at
+// the game's +0x1D8 sound array entry 1, captures the mouse and returns 1.
+MATCH_FUNC(0x5AB7C0)
+int C_tpnl_obj_5AAD10::M_5AB7C0(int a1, int a2, int a3, int a4)
+{
+    int mode = g_6645c4->field_1D8;
+    if (mode != 4 && mode != 6 && mode != 7)
+        return 0;
+    int r = M_5ABD90(a1, a2);
+    f82c = r;
+    if (r == -1)
+        return 0;
+    f830 = 1;
+    v_020(1);
+    C_cluster_520720* snd = (C_cluster_520720*)g_6645c4->Hook_41F6E0(1);
+    if (snd)
+    {
+        if (snd->IsPlaying_520C40())
+            snd->Stop_520BA0();
+        snd->Play_520A80(1);
+    }
+    ((C_vt621F6C*)this)->CaptureMouse_4A1C70();
+    return 1;
+}
+
 // 0x5ABD60 — C_tpnl_obj: drop the selected +0x82C record when its +0x148
 // table byte has been cleared, then detach from the panel system.
 MATCH_FUNC(0x5ABD60)
@@ -4817,10 +4848,10 @@ int C_tpnl_obj_5AAD10::M_5ABD90(int a1, int a2)
         if (r->b28 == 1)
         {
             int rect[4];
-            rect[0] = f_c + r->x0;
-            rect[1] = f_10 + r->y0;
-            rect[2] = r->w + rect[0] - 1;
-            rect[3] = r->h + rect[1] - 1;
+            rect[0] = f_c + r->f0;
+            rect[1] = f_10 + r->f4;
+            rect[2] = r->f8 + rect[0] - 1;
+            rect[3] = r->fc + rect[1] - 1;
             if (((C_vt621F6C*)this)->M_4A1D50(*(volatile int*)&a1, a2save, rect))
                 return i;
         }
@@ -4841,6 +4872,97 @@ int C_tpnl_obj_5AAD10::M_5AB860(int a1, int a2, int a3, int a4)
         v_020(1);
         f830 = eq;
     }
+    return 1;
+}
+
+// 0x5ABEA0 — C_tpnl_obj: hit selector over the +0x120 records. Two fixed
+// rects around the screen produce 0xA424/0xA425 (+1000 when a3); a found
+// record returns its +0x18 value (+1000 when a3) and writes +0x1C to *a4;
+// otherwise a +0x834 row scan returns the matching +0x838 row.
+// WIP remaining: guard emits mov/test vs original cmp [0x84C],ebp; loop
+// rect pointer is pushed early (stores into post-push slots) vs original
+// storing rect0/1/2 first and lea/push after rect1; record found block
+// rotates dest/value/base registers (orig ecx/eax/esi, ours edx/ecx/eax).
+WIP_FUNC(0x5ABEA0)
+int C_tpnl_obj_5AAD10::M_5ABEA0(int a1, int a2, int a3, int* a4)
+{
+    int aa1 = a1;
+    int aa2 = a2;
+    int off = 0;
+    if (f84c)
+    {
+        int rect[4];
+        rect[0] = f_c + 0xf;
+        rect[1] = f_10 + 0x15;
+        rect[2] = rect[0] + 0x28;
+        rect[3] = rect[1] + 0x28;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+            return 0xa424 + (a3 ? 0x3e8 : 0);
+        rect[0] = f_c + 0xf;
+        rect[1] = f_10 + 0x3d;
+        rect[2] = rect[0] + 0x27;
+        rect[3] = rect[1] + 4;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+            return 0xa425 + (a3 ? 0x3e8 : 0);
+        rect[0] = f_c + 0x39;
+        rect[1] = f_10 + 0x38;
+        rect[2] = rect[0] + 0x37;
+        rect[3] = rect[1] + 0xb;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+            return 0xa425 + (a3 ? 0x3e8 : 0);
+    }
+    int r = M_5ABD90(aa1, aa2);
+    if (r != -1)
+    {
+        *a4 = *(int*)((char*)this + r * 0x2c + 0x13c);
+        char* rr = (char*)this + r * 0x2c;
+        int v = *(int*)(rr + 0x138);
+        if (a3 == 0)
+            return v;
+        return v + 0x3e8;
+    }
+    int i;
+    for (i = off; i < f834; i++, off += 0x14)
+    {
+        int rect[4];
+        rect[0] = f_c + 0xf;
+        rect[2] = rect[0] + 0x64;
+        rect[1] = f_10 + off + 0x48;
+        rect[3] = rect[1] + 0x12;
+        int* pr = rect;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, pr))
+        {
+            if (a3)
+                return f838[i] + 0x3e8;
+            return f838[i];
+        }
+    }
+    return 0;
+}
+
+// 0x5ABE20 — C_tpnl_obj slot: when the +/- selection slot +0xCC accepts
+// (a1,a2), publish the game's +0xB48 help value at *a5, run the record
+// selector, and write its raw/masked results to *a6/*a3, then copy *a7 to
+// *a5 and clear *a8.
+// WIP remaining: 128 vs 119. Callee-saved rotation: original keeps a1 in ebx,
+// a2 in ebp, this in esi (and ecx still this for the v_0cc call), a5 reloaded
+// in edx; ours puts this in ebx, a1 in ecx, a5 cached in esi. Param-copy locals
+// (aa1/aa2) and direct *a5 stores did not move it; register plateau.
+WIP_FUNC(0x5ABE20)
+int C_tpnl_obj_5AAD10::M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9)
+{
+    int aa1 = a1;
+    int aa2 = a2;
+    if (v_0cc(aa1, aa2) == 0)
+        return 0;
+    int help = g_6645c4->field_B48;
+    *a5 = help;
+    int r = M_5ABEA0(aa1, aa2, help, a7);
+    *a6 = r;
+    *a3 = (r == -1) ? 0 : r;
+    *a5 = *a7;
+    if (a8)
+        *a8 = 0;
     return 1;
 }
 
