@@ -252,7 +252,6 @@ void C_tpnl_obj::M_5ABD60()
 WIP_FUNC(0x5ABD90)
 int C_tpnl_obj::M_5ABD90(int a1, int a2)
 {
-    int a2save = a2;
     int i = 0x28;
     S5ABD60Rec* r = &rec[0x28];
     for (; i >= 0; i--)
@@ -264,7 +263,7 @@ int C_tpnl_obj::M_5ABD90(int a1, int a2)
             rect[1] = field_10 + r->f4;
             rect[2] = r->f8 + rect[0] - 1;
             rect[3] = r->fc + rect[1] - 1;
-            if (((C_vt621F6C*)this)->M_4A1D50(*(volatile int*)&a1, a2save, rect))
+            if (((C_vt621F6C*)this)->M_4A1D50(*(volatile int*)&a1, a2, rect))
                 return i;
         }
         r--;

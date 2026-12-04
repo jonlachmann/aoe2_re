@@ -224,7 +224,9 @@ void C_vt62B308::M_599FD0(int* out, S599FD0Item* item)
 WIP_FUNC(0x59A080)
 bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
 {
-    int i = a1 * 4 + a2;
+    int i;
+    i = a1 * 4;
+    i += a2;
     i = a3 + i * 4;
     i = a4 + i * 4;
     i = i * 5;

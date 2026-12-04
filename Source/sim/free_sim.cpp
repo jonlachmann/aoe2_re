@@ -5742,3 +5742,52 @@ char Fg5CCWorld::Update_5CC990()
     }
     return M_5E68E0();
 }
+
+// 0x53E7E0 — slot +0x54: when the new target differs and a live target is
+// tracked, decrement its +0x194 and clear +0x40, then forward a1 to 0x409AD0.
+#ifndef MATCHED_NATIVE
+class T53D900Unit {
+public:
+    char pad_00[0x0c];
+    char pad_0c[0x34];
+};
+class T53E790Obj {
+public:
+    char pad_00[0x194];
+    unsigned char b194;           // +0x194
+};
+class C_vt62819C_53E790 {
+public:
+    char pad_00[0x10];
+    void* target_10;              // +0x10
+    char pad_14[4];
+    int target_id_18;             // +0x18
+    T53E790Obj* Target_53E790();
+};
+class C_vt62819C_53D900 {
+public:
+    char pad_00[0x10];
+    void* target_10;              // +0x10
+    char pad_14[4];
+    int target_id_18;             // +0x18
+    char pad_1c[0x24];
+    int f40;                      // +0x40
+    void SetTarget_53E7E0(T53D900Unit* t);
+    void M_409AD0(T53D900Unit* t);
+};
+MATCH_FUNC(0x53E7E0)
+void C_vt62819C_53D900::SetTarget_53E7E0(T53D900Unit* t)
+{
+    if (t != (T53D900Unit*)target_10)
+    {
+        if (f40)
+        {
+            T53E790Obj* o = ((C_vt62819C_53E790*)this)->Target_53E790();
+            if (o)
+                o->b194--;
+            f40 = 0;
+        }
+    }
+    M_409AD0(t);
+}
+#endif
