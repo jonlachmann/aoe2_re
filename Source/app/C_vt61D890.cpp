@@ -1441,7 +1441,7 @@ public:
     int F_48F970();
     char pad_04[0x84];
     int field_88;                    // +0x88
-    S418930Clock* clock_8c;          // +0x8c
+    S413World* world_8c;             // +0x8c (world/object table, also holds time at +0x10)
     char pad_90[0xc];
     int id_9c;                       // +0x9c
 };
@@ -1749,7 +1749,7 @@ int C_vt61D890::Order_418930()
         }
     }
 
-    unsigned int now = self->unit_04->owner_0c->clock_8c->time_10;
+    unsigned int now = self->unit_04->owner_0c->world_8c->time_10;
     if (now - self->last_98 < self->interval_188)
         return 9;
     self->last_98 = now;
@@ -1853,6 +1853,21 @@ void S413AI::F_419700_419700(unsigned long t)
     }
     num_1c = 0;
     t_130 = t;
+}
+
+MATCH_FUNC(0x419790)
+S418930Obj* S418930AI::Lookup_419790(int id)
+{
+    S418930Obj* unit = unit_04;
+    if (unit != 0) {
+        S418930Player* owner = unit->owner_0c;
+        if (owner != 0) {
+            S413World* world = owner->world_8c;
+            if (world != 0)
+                return (S418930Obj*)world->Get_5EA420(id);
+        }
+    }
+    return 0;
 }
 
 // Remember an event about object `target` (max 8; when full the oldest record
