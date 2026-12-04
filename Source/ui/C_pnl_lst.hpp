@@ -77,6 +77,8 @@ public:
     int M_4BD490();
     void M_4BCEB0(short v);
     int M_4BCE60();
+    int M_4BD000(int a, int b, int c, int d);
+    int M_4BD260(int a1, int a2, int a3, int a4);
     void M_4BAE20(int* a1, short a2);
     __int16 Hook_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0
     int Hook_4BA5C0(int a1, int a2); // unresolved callee at 0x4BA5C0

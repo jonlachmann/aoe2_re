@@ -105,6 +105,9 @@ public:
     int M_4B2940(int a1, int a2);
     void M_4B2740(int a1);
     void M_4B2860(int a1);
+    int M_4B2710();
+    int M_4B2970(int a1, int a2, int a3);
+    int M_4B29A0(int a1, int a2, int a3);
     void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);
     void M_4B2810(int v);
     void M_4B2AD0();
@@ -812,6 +815,15 @@ int C_vt622744::M_4B2940(int a1, int a2)
     return 0;
 }
 
+// 0x4B2710 — return the +0x100 owner's 0x4BCE60 row word, or 0 when no owner.
+MATCH_FUNC(0x4B2710)
+int C_vt622744::M_4B2710()
+{
+    if (field_100 != 0)
+        return ((C_pnl_lst*)field_100)->M_4BCE60();
+    return 0;
+}
+
 // 0x4B2740 — choose the +0x100 row owner's row (via 0x4B6840), store its
 // 0x4BD3E0 signed row word at +0x10C, then when the +0xF8 node chain exists
 // dispatch owner slot +0x11C with that row and pass the result + 0 to the
@@ -843,6 +855,26 @@ void C_vt622744::M_4B2860(int a1)
             ((C_pnl_lst*)field_f8)->slot_63(
                 ((C_pnl_lst*)field_100)->M_4BD490(), 0);
     }
+}
+
+// 0x4B2970 — dispatch the three args (plus a 0) to the +0x100 owner's
+// 0x4BD000 path, or 0 when no owner.
+MATCH_FUNC(0x4B2970)
+int C_vt622744::M_4B2970(int a1, int a2, int a3)
+{
+    if (field_100 != 0)
+        return ((C_pnl_lst*)field_100)->M_4BD000(a1, a2, a3, 0);
+    return 0;
+}
+
+// 0x4B29A0 — dispatch the three args (plus a 0) to the +0x100 owner's
+// 0x4BD260 path, or 0 when no owner.
+MATCH_FUNC(0x4B29A0)
+int C_vt622744::M_4B29A0(int a1, int a2, int a3)
+{
+    if (field_100 != 0)
+        return ((C_pnl_lst*)field_100)->M_4BD260(a1, a2, a3, 0);
+    return 0;
 }
 
 // 0x4B27C0 — slot +0xD4 (tab links) override: run the base 0x4A2040 link
