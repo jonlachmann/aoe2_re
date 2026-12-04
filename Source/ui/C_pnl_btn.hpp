@@ -63,6 +63,9 @@ public:
     int M_4AF510(short index, char* text);
     void M_4AF800(int index, int color, int a3);
     void draw_4AFAC0();           // slot 12 override (pnl_btn::draw)
+    void M_4AFAA0();
+    void M_4AF620(short index, char* a2, char* a3);
+    void M_4AF760(int a1, int a2, int a3);
     void Hook_4B0C30(int a1);     // 0x4B0C30 notify parent / post WM_COMMAND
     void M_4AF870();
     int M_4B0390(int a1, int a2, int a3, int a4, int a5);

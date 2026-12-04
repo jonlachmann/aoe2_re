@@ -350,6 +350,78 @@ extern void (__stdcall *cv_61C07C)(int a1, int a2);
 extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);
 extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
 
+// 0x4AF620 — replace the two per-state text-line pointers for one index:
+// release the old +0x1A4/+0x1C8 entries, allocate and copy each non-empty new
+// string through 0x5F8FF0(count,1), then redraw through slot 8.
+extern void* __cdecl sub_5F8FF0(int a1, int a2);
+#include <string.h>
+#pragma intrinsic(strlen)
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4AF620)
+void C_pnl_btn::M_4AF620(short index, char* a2, char* a3)
+{
+    if (field_1a4[index] != 0)
+    {
+        sub_5F90B0(field_1a4[index]);
+        field_1a4[index] = 0;
+    }
+    if (field_1c8[index] != 0)
+    {
+        sub_5F90B0(field_1c8[index]);
+        field_1c8[index] = 0;
+    }
+    if (a2 != 0 && *a2 != 0)
+    {
+        int len = strlen(a2) + 1;
+        char* p = (char*)sub_5F8FF0(len, 1);
+        field_1a4[index] = p;
+        if (p != 0)
+        {
+            strcpy(p, a2);
+            if (a3 != 0 && *a3 != 0)
+            {
+                int len2 = strlen(a3) + 1;
+                char* p2 = (char*)sub_5F8FF0(len2, 1);
+                field_1c8[index] = p2;
+                if (p2 != 0)
+                    strcpy(p2, a3);
+            }
+        }
+    }
+    slot_08(1);
+}
+#pragma function(strcpy)
+#pragma function(strlen)
+
+// 0x4AF760 — build two 0x100-byte strings through 0x4A2140 for a2/a3, then hand
+// them with a1 to 0x4AF620.
+class T4A2140Call {
+public:
+    void M_4A2140(int a1, char* a2, int a3);
+};
+MATCH_FUNC(0x4AF760)
+void C_pnl_btn::M_4AF760(int a1, int a2, int a3)
+{
+    char bufA[0x100];
+    char bufB[0x100];
+    ((T4A2140Call*)this)->M_4A2140(a2, bufA, 0x100);
+    ((T4A2140Call*)this)->M_4A2140(a3, bufB, 0x100);
+    M_4AF620((short)a1, bufA, bufB);
+}
+
+// 0x4AFAA0 — redraw with the parent temporarily cleared: save +0x40, clear it,
+// set the +0x38 redraw state to 1, call the vtable draw slot (+0x30), restore
+// +0x40.
+MATCH_FUNC(0x4AFAA0)
+void C_pnl_btn::M_4AFAA0()
+{
+    C_vt621F6C* saved = field_40;
+    field_40 = 0;
+    field_38 = 1;
+    slot_12();
+    field_40 = saved;
+}
+
 // 0x4AFAC0 — pnl_btn::draw (slot 12). Clear +0x38 and return when the +0x20
 // draw area, +0x70/+0x6C gates are clear or mode +0x14C is 1. Otherwise draw
 // the background (mode 5: fill +0x24 with +0xF3; else ask the parent), run
