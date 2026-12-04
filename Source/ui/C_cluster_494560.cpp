@@ -47,6 +47,7 @@ public:
     TPtList_4A6E60(int a1);
     TPt12 GetAt_4A6EE0(int i);
     int PushFront_4A6F50(const TPt12& p);
+    int Append_4A6FF0(const TPt12& p);
     int M_4A7240(int a1);
     int M_4A7270(int src, int count);
     int Reserve_4A7580(int n);
@@ -97,6 +98,22 @@ int TPtList_4A6E60::PushFront_4A6F50(const TPt12& p)
     for (int i = count_0c; i >= 1; i--)
         data_14[i] = data_14[i - 1];
     data_14[0] = p;
+    count_0c++;
+    return 1;
+}
+
+// 0x4A6FF0 — append p at count_0c, growing the same way as PushFront; 0 when
+// an allocation fails.
+MATCH_FUNC(0x4A6FF0)
+int TPtList_4A6E60::Append_4A6FF0(const TPt12& p)
+{
+    if (count_0c >= cap_10) {
+        if (cap_10 == 0 && !Reserve_4A7580(grow_24))
+            return 0;
+        if (!Reserve_4A7580(cap_10 * 2))
+            return 0;
+    }
+    data_14[count_0c] = p;
     count_0c++;
     return 1;
 }
