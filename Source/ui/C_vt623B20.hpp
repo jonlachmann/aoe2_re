@@ -8,14 +8,24 @@
 #include "Function.hpp"
 #include "ui/C_cluster_4BF6B0.hpp"
 
+// One 0x2C-byte entry of the +0x38 payload, passed by value to 0x4CB4A0.
+struct S4CB4A0Rec {
+    int data[11];                // +0x00 .. +0x28
+};
+
 class C_vt623B20 : public C_cluster_4BF6B0 {
 public:
-    char pad_38[0x1774 - 0x38];
+    char pad_38[0x1104];         // +0x38..+0x113C, 99 entries of S4CB4A0Rec
+    int count_113c;              // +0x113C entry count
+    char pad_1140[0x1774 - 0x1140];
     int field_1774;              // +0x1774 (after the copied payload)
     char pad_1778[4];            // +0x1778
 
     C_vt623B20* Init_4CAE20(int a1, int a2, void* src);
-    void Build_4CAE60();
+    char Build_4CAE60();
+    void M_4CB2A0();
+    void M_4CB4A0(S4CB4A0Rec rec);
+    void M_4CAF60();
     unsigned char Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5,
         int radius, int terr2, int a8, int a9, int lo, int hi, int noObj);
 };

@@ -4,6 +4,16 @@
 #include "ui/C_vt623B20.hpp"
 #include "matched_mem.h"
 
+class S5ECB623B20 {
+public:
+    int M_5EC4B0(int* a1, int a2);
+    int M_5EC6E0(int a1);
+};
+class S47E630 {
+public:
+    void M_47E630(int a1, int a2, int a3, int a4, int a5);
+};
+
 
 // 0x4CB0E0 — RMS placement score at (x,y): 0 unless the elevation byte is in
 // [lo,hi] and (radius > 0) every tile of the clamped square is terrain terr or
@@ -30,6 +40,31 @@ C_vt623B20* C_vt623B20::Init_4CAE20(int a1, int a2, void* src)
     return this;
 }
 #pragma function(memcpy)
+
+// 0x4CAE60 — vtable slot 1 build: reset the base grid, fill a 99-float table
+// with 0..98, map the table through the map's +0x8EEC object (5EC4B0 then
+// 5EC6E0) storing the result at +0x1774, run the +0x38 0x2C-entry list through
+// 4CB4A0 by value, clear terrain 0x10 in every tile, refresh the whole map
+// through 47E630, then run 4CAF60 and return 1.
+MATCH_FUNC(0x4CAE60)
+char C_vt623B20::Build_4CAE60()
+{
+    M_4CB2A0();
+    float arr[99];
+    for (int i = 0; i < 99; i++)
+        arr[i] = (float)i;
+    int r = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->M_5EC4B0((int*)arr, 99);
+    field_1774 = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->M_5EC6E0(r);
+    for (int k = 0; k < count_113c; k++)
+        M_4CB4A0(((S4CB4A0Rec*)((char*)this + 0x38))[k]);
+    for (int x = 0; x < width; x++)
+        for (int y = 0; y < height; y++)
+            if (tiles[y][x].terrain == 0x10)
+                tiles[y][x].terrain = 0;
+    ((S47E630*)map)->M_47E630(0, 0, width, height, 1);
+    M_4CAF60();
+    return 1;
+}
 
 WIP_FUNC(0x4CB0E0)
 unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
