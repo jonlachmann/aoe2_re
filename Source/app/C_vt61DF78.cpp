@@ -163,6 +163,41 @@ char* C_vt61DF78::slot09_41C920(int id, char* buf, int len)
     return buf;
 }
 
+// Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
+// -1 (M_41CE50) or 0 (M_41CE60); the arg-taking variant just forwards.
+#include "gfx/T464FD0.hpp"
+class T5BFBF0 {
+public:
+    int Other_5BFBF0();
+};
+class T464D90 {
+public:
+    void Other_464D90(int v);
+};
+
+MATCH_FUNC(0x41CE50)
+int C_vt61DF78::M_41CE50()
+{
+    if (field_1C == 0)
+        return -1;
+    return ((T5BFBF0*)field_1C)->Other_5BFBF0();
+}
+
+MATCH_FUNC(0x41CE60)
+int C_vt61DF78::M_41CE60()
+{
+    if (field_1C == 0)
+        return 0;
+    return (int)(size_t)((T464FD0*)field_1C)->Other_464FD0();
+}
+
+MATCH_FUNC(0x41CE70)
+void C_vt61DF78::M_41CE70(int v)
+{
+    if (field_1C != 0)
+        ((T464D90*)field_1C)->Other_464D90(v);
+}
+
 MATCH_FUNC(0x41DA70)
 int C_vt61DF78::slot34_41DA70()
 {
