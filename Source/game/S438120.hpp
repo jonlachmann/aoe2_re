@@ -70,4 +70,5 @@ public:
     char* M_438AA0();               // 0x438AA0 [mD]
     int M_438B80();                 // 0x438B80 [mD]
     int M_438C10();                 // 0x438C10 [mD]
+    int M_438C50(int* a1, int* a2, int a3); // 0x438C50 [mD]
 };

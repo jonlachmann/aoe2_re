@@ -1,4 +1,5 @@
 #include "game/S438120.hpp"
+#include "game/C_global_66451C.hpp"
 #include "matched_mem.h"
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, int);
@@ -6,6 +7,8 @@ extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
 extern int __cdecl sub_5FCE14_2(char* dst, char* fmt);
 extern int __cdecl sub_5FCE14_5(char* dst, char* fmt, int, int, int);
 extern int __cdecl sub_5FCE14_6(char* dst, char* fmt, int, int, int, int);
+extern void __cdecl sub_4378C0_8(int, int, char*, int, int, int, int, int);
+extern "C" int __cdecl abs(int);
 
 #pragma intrinsic(strcpy, strcat)
 
@@ -28,9 +31,13 @@ class C66451CComm {
 public:
     char pad_00[0x10c8];
     int field_10c8;               // +0x10C8
+    char pad_10cc[0x1e70 - 0x10cc];
+    unsigned char field_1e70;     // +0x1E70
     int M_42AAF0();
+    int M_42D490();
     int M_42D610(int player);
     int M_42F620();
+    int M_42A930(int a1, int a2, int a3);
 };
 
 // 0x438120 — constructor of the 0x1168 object: seeds the +0x108 parent pointer
@@ -429,4 +436,106 @@ int S438120::M_438C10()
     field_218 = v;
     return v;
 }
+
+// 0x438C50 — per-turn player latency update. The comm object must pass its
+// pending check, no budget window may remain, the counted turn may not be under
+// 0x14, and this slot update only fires on the fifth call. It then takes the
+// largest +0x144 and +0x1E4 values over accepted players 1..9, derives the
+// low/high timing divisors, compares them with +0x11C/+0x12C, writes the two
+// results through the out pointers and seeds the next +0x120/+0x130/+0x140
+// window on arg3.
+//
+// WIP: logic and block layout now match; only register allocation/save order
+// differs (598 vs 608 bytes). The original saves ebp at entry (so `this` is
+// [esp+0x10], sum [esp+0x1c]); ours pushes ebp late in the maxima block
+// ([esp+0xc]/[esp+0x18]) and rotates the post-loop temporaries differently:
+// original minv in ebx (old low) and pnew in ebp (old high); ours minv in ebp
+// and pnew in ebx. Fixed so far: low/i/high/p declaration order (matches
+// ebx=low, edi=i, ebp=high, esi=p) and two separate pold/pnew ifs (matches the
+// duplicated compare/jump layout). Tried without effect: else-if form, cached
+// operands, permute.py (6 rounds x40, best 74, no exact).
+WIP_FUNC(0x438C50)
+int S438120::M_438C50(int* a1, int* a2, int a3)
+{
+    if (!((C66451CComm*)field_108)->M_42D490())
+        return 0;
+    if (field_140 != 0)
+        return 0;
+    C66451CComm* comm = (C66451CComm*)field_108;
+    unsigned int sum = comm->field_1e70 + comm->field_10c8;
+    if (sum < 0x14)
+        return 0;
+    unsigned int c = ++field_224;
+    if (c < 5)
+        return 0;
+    unsigned int low = 0x1e;
+    int i = 1;
+    unsigned int high = 0x1e;
+    int* p = &arr_1e4[1];
+    for (; i <= 9; i++, p++) {
+        if (((C66451CComm*)field_108)->M_42D610(i)) {
+            unsigned int vlo = *(p - 10);
+            if (low <= vlo)
+                low = vlo;
+            unsigned int vhi = *p;
+            if (high <= vhi)
+                high = vhi;
+        }
+    }
+    unsigned int span = ((low + 5) / 10) * 10;
+    if (span > 0x96)
+        span = 0x96;
+    int limit = field_12c;
+    int delta = abs((int)span - limit);
+    if ((unsigned int)delta < 0xa)
+        span = limit;
+    if (span < 0x1e)
+        span = 0x1e;
+    unsigned int v1 = (high + 0x64) / span;
+    unsigned int v2 = 0x7d0 / span;
+    unsigned int minv = 0xfa / span + 1;
+    if (minv <= 4)
+        minv = 4;
+    if (v1 >= v2)
+        v1 = v2;
+    if (v1 <= minv)
+        v1 = minv;
+    int pnew = (int)span * (int)v1;
+    int pold = field_11c * field_12c;
+    unsigned int delta2 = abs(pnew - pold);
+    if ((unsigned int)pold > (unsigned int)pnew) {
+        if (delta2 > 0xfa) {
+            int k = abs(pold - 0xfa);
+            if ((unsigned int)k <= 0xfa)
+                k = 0xfa;
+            v1 = (unsigned int)k / span;
+            if (v1 <= minv)
+                v1 = minv;
+        }
+    }
+    if ((unsigned int)pold < (unsigned int)pnew) {
+        if (delta2 > 0x2ee) {
+            int k = pold + 0x2ee;
+            if ((unsigned int)k >= 0x7d0)
+                k = 0x7d0;
+            v1 = (unsigned int)k / span;
+            if (v1 < v2)
+                v1 = v1;
+            else
+                v1 = v2;
+        }
+    }
+    if (span == (unsigned int)field_12c && v1 == (unsigned int)field_11c)
+        return 0;
+    sub_4378C0_8(g_664520->field_160c, 6, (char*)ADDR(0x65109c),
+                 pold, (int)span, delta2, v1, (int)span);
+    *a1 = span;
+    *a2 = v1;
+    if (a3 != 0 && field_118 != 0) {
+        M_4385F0(v1, (int)span, sum);
+        ((C66451CComm*)field_108)->M_42A930(v1, (int)span, 0);
+    }
+    return 1;
+}
+
 #pragma function(strcpy, strcat)

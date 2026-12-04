@@ -46,6 +46,8 @@ extern "C" __declspec(dllimport) int __stdcall FindClose(void*);
 
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);          // calloc
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
+extern int __cdecl sub_5FCE14_14(char* dst, char* fmt,
+    int, int, int, int, int, int, int, int, int, int, int, int);
 extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);           // _open
 extern int __cdecl sub_5FDADE(int fh, void* buf, int n);           // _read
 extern int __cdecl sub_5FDA2B(int a1);                             // _close
@@ -64,6 +66,17 @@ MATCH_FUNC(0x438FA0)
 extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
 {
     *dst = *src;
+}
+
+// 0x438FD0 — format a 0x14-byte saved-game header into arg1 with the
+// 0x6510E0 format: dword +0, words +4/+6, then bytes +8..+0x10.
+MATCH_FUNC(0x438FD0)
+void C_cluster_438F10::M_438FD0(char* dst, R438FD0Data* src)
+{
+    sub_5FCE14_14(dst, (char*)ADDR(0x6510e0), src->field_0,
+                  src->field_4, src->field_6, src->field_8, src->field_9,
+                  src->field_a, src->field_b, src->field_c, src->field_d,
+                  src->field_e, src->field_f, src->field_10);
 }
 
 // 0x439030 — rebuild the saved-game list: clear it (0x438F10), count the
@@ -85,6 +98,7 @@ extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
 // unsigned __int64 casts, split hi/lo compare (fixes the frame, wrong shape),
 // for vs do-while (do-while needed), cached count, i[field_E54],
 // t < x / !(x <= t) / signed __int64 compare forms.
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x439030)
 void C_cluster_438F10::Scan_439030()
 {

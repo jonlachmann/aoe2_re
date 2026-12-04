@@ -24,6 +24,7 @@ public:
 
     void Hook_439030();           // unresolved callee at 0x439030
     void Hook_439410(int* out);   // unresolved callee at 0x439410
+    void M_438EB0(int a1);
     void M_439950();
     C_cluster_438ED0* M_438ED0(T438ED0Obj* owner);
 };
