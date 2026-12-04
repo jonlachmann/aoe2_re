@@ -569,9 +569,19 @@ public:
     T462C10(int fd, int a2, int a3);
     int Get_463260();
     char M_463130(int a1, int a2);
+    int M_4631D0(int a1, int a2);
     void M_463270();
     char M_4632D0(int a1);
-    int M_4631D0(int a1, int a2);
+    int M_463300();
+    int M_462FD0(int a1, int a2);
+    void M_4642A0(char* src);
+};
+
+// The object pointed to by a record's +0x110: a per-index string table.
+class T422860Table {
+public:
+    char* M_422960(int index);
+    int M_422860(int index);
 };
 
 // 0x463130 — select index a1 into field_100 for this record when a1 is inside
@@ -601,6 +611,27 @@ char T462C10::M_463130(int a1, int a2)
     }
     field_100 = a1;
     return 1;
+}
+
+// 0x4631D0 — allocate the +0x10c+1 path-pointer table at the caller's out
+// pointer, fill entries 0..field_10c from the +0x110 string table, then report
+// the selected index (+0x100) in the other out slot and return count+1.
+MATCH_FUNC(0x4631D0)
+int T462C10::M_4631D0(int a1, int a2)
+{
+    if (field_110 != 0)
+    {
+        *(int*)a1 = (int)sub_5F8FF0(field_10c + 1, 4);
+        for (int i = 0; i <= field_10c; i++)
+        {
+            char* p = ((T422860Table*)field_110)->M_422960(i);
+            sub_499C40(&(*(int**)a1)[i], p);
+        }
+        *(int*)a2 = field_100;
+        return field_10c + 1;
+    }
+    *(int*)a2 = -1;
+    return -1;
 }
 
 // 0x463270 — commit the current selection: flag it 1, advance the cursor
@@ -634,6 +665,17 @@ char T462C10::M_4632D0(int a1)
     if (a1 > -1 && a1 < field_104 && flags_108[a1] == 1)
         return 1;
     return 0;
+}
+
+// 0x463300 — forward the selected index to the +0x110 string table, -1 when
+// no index is selected.
+MATCH_FUNC(0x463300)
+int T462C10::M_463300()
+{
+    int i = field_100;
+    if (i > -1)
+        return ((T422860Table*)field_110)->M_422860(i);
+    return -1;
 }
 
 struct T463320Slot {
@@ -682,6 +724,7 @@ public:
     char b_13e;                 // +0x13e
 
     T463320* Init_463320(int fd, int a2, int a3, int version);
+    void M_464240(int a1, int a2);
 };
 
 MATCH_FUNC(0x463320)
@@ -826,6 +869,27 @@ T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
     }
     return this;
 }
+
+// 0x464240 — store the two forwarded args at +0x110/+0x114 and pass them to
+// every record in the items table.
+MATCH_FUNC(0x464240)
+void T463320::M_464240(int a1, int a2)
+{
+    field_110 = a2;
+    field_114 = a1;
+    for (int i = 0; i < count_108; i++)
+        items_10c[i]->M_462FD0(field_114, field_110);
+}
+
+// 0x4642A0 — copy the caller's string into this record's 0xff-byte name at
+// +0x00 with VC6's inline strcpy (scan + rep movsd/movsb).
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4642A0)
+void T462C10::M_4642A0(char* src)
+{
+    strcpy(name_00, src);
+}
+#pragma function(strcpy)
 
 MATCH_FUNC(0x464290)
 int S46GetBulk::Get_464290()
@@ -1017,6 +1081,7 @@ public:
     int M_464500(int a1, int a2);
     void M_464530();
     char M_464550(int a1);
+    int M_464580();
 };
 
 MATCH_FUNC(0x464490)
@@ -1063,6 +1128,37 @@ char S464490::M_464550(int a1)
     if (i > -1)
         return arr_10c[i]->M_4632D0(a1);
     return 0;
+}
+
+// 0x464580 — tail-forward the selected record's 0x463300 string-table access,
+// or -1 when no index is selected.
+MATCH_FUNC(0x464580)
+int S464490::M_464580()
+{
+    int i = index_100;
+    if (i > -1)
+        return arr_10c[i]->M_463300();
+    return -1;
+}
+
+// 0x464D70 — copy the caller's name into the record selected by the index at
+// +0x00; 0 when the index is invalid.
+class S464D70 {
+public:
+    int index_00;                 // +0x00
+    char pad_04[4];
+    T462C10** array_08;           // +0x08
+    char M_464D70(char* a1);
+};
+
+MATCH_FUNC(0x464D70)
+char S464D70::M_464D70(char* a1)
+{
+    int i = index_00;
+    if (i < 0)
+        return 0;
+    array_08[i]->M_4642A0(a1);
+    return 1;
 }
 
 // 0x4647C0 — constructor body (returns this) of the record-table file: clear the header, copy the
