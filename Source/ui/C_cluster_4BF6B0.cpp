@@ -233,6 +233,21 @@ void C_cluster_4BF6B0::SetMap_4BF610(void* m)
     }
 }
 
+// 0x4BF670 — copy the four +0x28/+0x2C/+0x30/+0x34 pool pointers through the
+// four out pointers when each out argument is non-null.
+MATCH_FUNC(0x4BF670)
+void C_cluster_4BF6B0::M_4BF670(void* a1, void* a2, void* a3, void* a4)
+{
+    if (a1)
+        *(int**)a1 = pool_28;
+    if (a2)
+        *(int**)a2 = pool_2c;
+    if (a3)
+        *(int**)a3 = cells_30;
+    if (a4)
+        *(GridNode4BF6B0***)a4 = rows;
+}
+
 MATCH_FUNC(0x4BF6B0)
 void C_cluster_4BF6B0::Set_4BF6B0(int* out)
 {
