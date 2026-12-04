@@ -1,4 +1,7 @@
 #include "game/S438120.hpp"
+#include "matched_mem.h"
+
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, int);
 
 // The +0x100/+0x104 objects are the 0x2BC UI-state panels (0x4BEF50); the
 // +0x2A4 field at that offset is refreshed by 0x4BF110.
@@ -7,6 +10,7 @@ public:
     int M_4BF020();
     void M_4BF040();
     void M_4BF110();
+    int M_4BF130(int a1);
 };
 
 // The +0x108 field points at the comm object (C_global_66451C); 0x42AAF0 is its
@@ -105,6 +109,16 @@ int S438120::M_438880()
     return r;
 }
 
+// 0x4388F0 — the raw per-player value: 0 outside players 1..9, else
+// arr_144[player] (no comm-object check).
+MATCH_FUNC(0x4388F0)
+int S438120::M_4388F0(unsigned int player)
+{
+    if (player < 1 || player > 9)
+        return 0;
+    return arr_144[player];
+}
+
 // 0x438910 — the per-player latency: -1 when the player is outside 1..9 or the
 // comm object rejects it, otherwise arr_144[player].
 MATCH_FUNC(0x438910)
@@ -115,4 +129,22 @@ int S438120::Latency_438910(unsigned int player)
     if (!((C66451CComm*)field_108)->M_42D610(player))
         return -1;
     return arr_144[player];
+}
+
+// 0x438A40 — format the per-player timer text into the 0x6654A0 buffer:
+// invalid players return 0; otherwise 0x4BF130(50) supplies one argument and
+// +0x11C * +0x12C another, plus +0x124, through the 0x65103C format string.
+MATCH_FUNC(0x438A40)
+char* S438120::M_438A40(int player)
+{
+    if (player < 0 || player > 9)
+        return 0;
+    int b = field_12c;
+    int a = field_11c;
+    int elapsed = ((S4BEF50*)field_104)->M_4BF130(0x32);
+    int prod = a * b;
+    int rem = field_124;
+    sub_5FCE14((char*)ADDR(0x6654a0), (char*)ADDR(0x65103c),
+               rem, a, b, prod, elapsed);
+    return (char*)ADDR(0x6654a0);
 }

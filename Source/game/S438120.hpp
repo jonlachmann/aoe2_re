@@ -52,6 +52,8 @@ public:
     void M_438820();
     void M_438840(int a1, int a2);
     int M_438880();                 // 0x438880 [mD]
+    int M_4388F0(unsigned int player); // 0x4388F0 [mD]
     void SetInt_438620(int v);
     int Latency_438910(unsigned int player); // 0x438910 [mD]
+    char* M_438A40(int player);     // 0x438A40 [mD]
 };
