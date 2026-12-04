@@ -100,7 +100,7 @@ public:
     void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);
 };
 class TB5List104 { public: void M_550380(int a1, int a2); };
-class TB5Obj1658 { public: void M_55EB20(int a1, int a2); };
+class TB5Obj1658 { public: void M_55EB20(int a1, int a2); void M_5603C0(int a1); void M_569DD0(int a1, int a2); };
 class TB5View {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -164,6 +164,7 @@ public:
     void M_5A1210(int a1, int a2);
     void M_5A1240(int a1, int a2, int a3);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
+    void M_5A1CF0(int a1, int a2);
     void M_5A12C0(int a, int b, int c, int d);
     void New84_5A23B0();
     void SetAttr_5A2410(short attr, float v);

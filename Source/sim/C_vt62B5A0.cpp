@@ -240,6 +240,17 @@ void C_vt62B5A0::M_5A1310(int a1, int a2, int a3, int a4, int a5)
     Free_5A10F0(p);
 }
 
+// 0x5A1CF0 — when the +0x1068 view exists, call the embedded +0x1658 object's
+// setup with a2 and then its two-argument update with (a1, a2).
+MATCH_FUNC(0x5A1CF0)
+void C_vt62B5A0::M_5A1CF0(int a1, int a2)
+{
+    if (view_1068) {
+        view_1068->obj_1658.M_5603C0(a2);
+        view_1068->obj_1658.M_569DD0(a1, a2);
+    }
+}
+
 MATCH_FUNC(0x5A23B0)
 void C_vt62B5A0::New84_5A23B0()
 {
