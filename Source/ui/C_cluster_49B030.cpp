@@ -9,6 +9,7 @@
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"            // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"    // game world (world_time_10)
+#include "C_cluster_49F3A0.hpp"          // authoritative TObPool / TObPoolNode
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -33,20 +34,8 @@ extern float g_66E838;
 extern float g_66E83C;
 extern unsigned char g_653360[];          // terrain -> obstruction class
 
-// Node pool (0x28 bytes; ctor 0x49F250, dtor 0x49F2A0, alloc 0x49F410,
-// free 0x49F480 matched in free_ui.cpp as S49F480::Insert_49F480).
-class S49F480Node;
-class S49F480 {
-public:
-    void Insert_49F480(S49F480Node* p);
-};
-class TObPool : public S49F480 {
-public:
-    TObPool(int n, int grow);             // 0x49F250
-    void Dtor_49F2A0();
-    S49F480Node* Alloc_49F410();
-    char pad_00[0x28];
-};
+// Node pool: authoritative TObPool / TObPoolNode live in ui/C_cluster_49F3A0.hpp
+// and its .cpp (ctor 0x49F250, dtor 0x49F2A0, alloc 0x49F410, free 0x49F480).
 
 // 0xD8-byte helper owned at +0x1B8 (ctor 0x494320(owner), dtor 0x494390).
 class TObHelper {
@@ -224,7 +213,7 @@ public:
     int cbCtx_1F4;                        // +0x1F4
     TObNode* marked_1F8;                  // +0x1F8 list of marked tiles
     int filter_1FC;                       // +0x1FC
-    S49F480Node* spare_200[4];            // +0x200
+    TObPoolNode* spare_200[4];            // +0x200
 
     C_cluster_49B030* Ctor_49AFB0();
     void Dtor_49B030();
@@ -817,7 +806,7 @@ void C_cluster_49B030::Unlink_49C210(TObNode* p)
     c->count_4--;
     if (p->kind_07 == 0xED)
         field_24--;
-    pool_1C4->Insert_49F480((S49F480Node*)p);
+    pool_1C4->Insert_49F480((TObPoolNode*)p);
 }
 
 // 0x49C270 — set the id skip list (enabled only with a list and count > 0).

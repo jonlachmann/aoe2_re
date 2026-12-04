@@ -25,6 +25,13 @@ TObPool* TObPool::Ctor_49F250(int n, int grow)
     return this;
 }
 
+// Real C++ constructor for `new TObPool(...)`; delegates to the matched init
+// body so the caller's new-expression keeps its original call shape.
+TObPool::TObPool(int n, int grow)
+{
+    Ctor_49F250(n, grow);
+}
+
 // 0x49F2A0 — free every block and both arrays.
 MATCH_FUNC(0x49F2A0)
 void TObPool::Dtor_49F2A0()

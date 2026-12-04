@@ -25,6 +25,7 @@ public:
     int avail_20;                         // +0x20 nodes still available
     int grow_24;                          // +0x24 nodes per new block
 
+    TObPool(int n, int grow);
     TObPool* Ctor_49F250(int n, int grow);
     void Dtor_49F2A0();
     void Grow_49F2F0(int n);
