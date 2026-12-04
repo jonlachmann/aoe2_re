@@ -100,6 +100,7 @@ void C_pnl_pic::M_4B8A80()
 // A valid shape (+0x14) sets +0x208/+0x20C. Otherwise the shape is deleted and
 // "%s.bmp" is loaded as a 0x24 bitmap (4A9AE0) into +0x210: valid (+0x00)
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
+extern char* __cdecl sub_5FCC80(char* s, char* sub);
 class T4B81C0Bitmap {
 public:
     int field_00;
@@ -107,7 +108,6 @@ public:
     T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
     ~T4B81C0Bitmap();
 };
-extern char* __cdecl sub_5FCC80(char* s, char* sub);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 MATCH_FUNC(0x4B81C0)
@@ -166,6 +166,31 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern int __cdecl sub_5FCB40(void* dst, void* src, int n);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
+extern void __cdecl FreeGlobal_446E70(void* p);
+
+// 0x4A9CA0 — destroy the 0x24 bitmap object: if +0x10 (mode) is nonzero, free
+// the +0x0c detail structure (its +0x14 bits when the +0 field is set) then the
+// detail, then free +0 depending on the mode (2 = plain free, else GlobalAlloc).
+MATCH_FUNC(0x4A9CA0)
+void T4B83D0Obj210::M_4A9CA0()
+{
+    if (*(int*)((char*)this + 0x10) == 0)
+        return;
+    if (*(void**)((char*)this + 0xc)) {
+        char* d = (char*)*(void**)((char*)this + 0xc);
+        char* bits = *(char**)(d + 0x14);
+        if (bits != 0 && *(int*)d != 0)
+            sub_5F90B0(bits);
+        sub_5F90B0(*(void**)((char*)this + 0xc));
+    }
+    char* handle = *(char**)((char*)this + 0x00);
+    if (handle == 0)
+        return;
+    if (*(int*)((char*)this + 0x10) == 2)
+        sub_5F90B0(handle);
+    else
+        FreeGlobal_446E70(handle);
+}
 
 MATCH_FUNC(0x4B83D0)
 void C_pnl_pic::M_4B83D0()
