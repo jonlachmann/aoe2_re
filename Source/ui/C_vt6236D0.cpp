@@ -22,10 +22,18 @@ public:
     char pad_00[0x24];
     float f24;                    // +0x24
     char pad_28[0x38 - 0x28];
-    int arr_38[0x131];            // +0x38
+    int f38;                      // +0x38
+    int f3c;                      // +0x3C
+    int arr_40[0x12f];            // +0x40 (rest of the 0x131-dword block)
 
     C_vt6236D0* Init_4C02F0(int a1, int a2, T4C02F0Data data);
+    void M_4C0380();
+    void M_4C0630();
+    char M_4C0330();
 };
+
+extern int __cdecl sub_5FCA45();   // rand
+
 
 // 0x4C02F0 — vtable-0x6236D0 constructor: base init 4BF1C0(a1,a2,1), copy
 // the 0x4C4-byte block arg3 to +0x38, literal vtable store, +0x24 = 1.75f.
@@ -40,6 +48,29 @@ C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
     return this;
 }
 #pragma function(memcpy)
+
+// 0x4C0330 — run the 4C0380 reset, then repeat 4C0630 a random-scaled count
+// based on the +0x38 start and +0x3C range; returns 1.
+//
+// WIP: random-scale math only. The original inlines one-operand `imul ecx`
+// with eax=0x80010003, then `add edx,ecx; sar edx,0xE` and a sign fixup
+// (80 vs 69). Writing `__int64 v = (__int64)(rand()*span) * 0x180010003`
+// instead made VC6 call the allmul helper (push/push/push/push/call); candidate
+// division/multiply shapes still to try before spending more here.
+WIP_FUNC(0x4C0330)
+char C_vt6236D0::M_4C0330()
+{
+    M_4C0380();
+    int start = f38;
+    int span = f3c - start;
+    int r = sub_5FCA45();
+    __int64 v = (__int64)(r * span) * 0x180010003;
+    int d = (int)(v >> 46);
+    int count = start + d;
+    for (int i = count; i > 0; i--)
+        M_4C0630();
+    return 1;
+}
 
 // 0x4C25B0 — vtable-0x623804 constructor: base init 4BF1C0(a1,a2,1), copy the
 // 0x3E0-dword block from a3 to +0x38, literal vtable store, +0x24 = 1.5f.
