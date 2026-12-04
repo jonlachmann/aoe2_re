@@ -85,6 +85,8 @@ public:
     int Hook_4BA5C0(int a1, int a2); // unresolved callee at 0x4BA5C0
 
     void M_4B5690();
+    int M_4B6090(int a1, int a2, int a3, int a4);
+    int M_4BC0B0(int a1, int a2, int a3, int a4);
     void M_4BBF20(int a1, short a2, int a3);
     void M_4BB990(int* a1, int a2, int a3);
     void M_4BB9E0(int a1, int a2);

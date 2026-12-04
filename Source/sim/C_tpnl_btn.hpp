@@ -99,7 +99,9 @@ public:
     char pad_44[0x6c - 0x44];      // +0x44..+0x6C
     int field_6c;                  // +0x6C
     int field_70;                  // +0x70
-    char pad_74[0x8c - 0x74];      // +0x74..+0x8C
+    char pad_74[4];                // +0x74
+    int field_78;                  // +0x78
+    char pad_7c[0x8c - 0x7c];      // +0x7C..+0x8C
     int field_8c;                  // +0x8C font
     char pad_90[0x14c - 0x90];     // +0x90..+0x14C
     int field_14c;                 // +0x14C
@@ -153,5 +155,7 @@ public:
     int M_5A5EF0(int x, int y);
     void draw_5A6030();
     int M_5A6680();
+    void M_5A6810(int a1);
+    void M_5A67D0(int a1);
     void SetFrame_5A6870(int frame);
 };

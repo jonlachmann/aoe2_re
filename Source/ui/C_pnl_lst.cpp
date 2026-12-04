@@ -1484,6 +1484,15 @@ __int16 C_pnl_lst::M_4B5E30(int a2, int a3)
     return result;
 }
 
+// 0x4B6090 — four-argument forwarder to the row/scroll dispatcher 4BC0B0.
+MATCH_FUNC(0x4B6090)
+int C_pnl_lst::M_4B6090(int a1, int a2, int a3, int a4)
+{
+#ifndef MATCHED_NATIVE
+    return M_4BC0B0(a1, a2, a3, a4);
+#endif
+}
+
 // The +0x40 owner/notify target of a list: slot +0xC4 takes (list, 1, row, 0).
 class T4B60B0Owner {
 public:

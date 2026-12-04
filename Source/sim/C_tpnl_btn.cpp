@@ -1,4 +1,5 @@
 #include "C_tpnl_btn.hpp"
+#include "ui/C_TribePopUpHelp.hpp"
 #include <string.h>
 
 extern int (__stdcall *g_61C3C8)();
@@ -342,6 +343,23 @@ void C_tpnl_btn::draw_5A6030()
 }
 #endif // !MATCHED_NATIVE
 
+// 0x5A67D0 — switch the background frame between the +0x600 base and the
+// +0x620 dragged frame, tracking the choice in +0x618.
+MATCH_FUNC(0x5A67D0)
+void C_tpnl_btn::M_5A67D0(int a1)
+{
+    if (a1)
+    {
+        field_618 = 1;
+        field_2f0 = field_620;
+    }
+    else
+    {
+        field_618 = 0;
+        field_2f0 = field_600;
+    }
+}
+
 // 0x5A6680 — periodic button update: bail unless both +0x5FC and +0x5FE are
 // set, compare the elapsed timestamp against +0x60C, roll the +0x608 counter
 // into +0x2F0 (resetting everything once it reaches 20), notify the button
@@ -367,6 +385,17 @@ int C_tpnl_btn::M_5A6680()
     slot_008(2);
     field_610 = now();
     return 0;
+}
+
+// 0x5A6810 — toggle focus (4A1E20 stores +0x78 and notifies +0x3C), then
+// re-frame from the stored +0x78 value.
+MATCH_FUNC(0x5A6810)
+void C_tpnl_btn::M_5A6810(int a1)
+{
+#ifndef MATCHED_NATIVE
+    ((C_TribePopUpHelp*)this)->M_4A1E20(a1);
+    M_5A67D0(field_78);
+#endif
 }
 
 // 0x5A6870 — set the background frame +0x2F0; on change clear +0x38 and
