@@ -14,6 +14,7 @@ public:
 class C66451CComm {
 public:
     int M_42AAF0();
+    int M_42D610(int player);
 };
 
 // 0x438730 — player-slot update. Refresh the timing panel (0x4BF110 when the
@@ -79,4 +80,39 @@ void S438120::M_438840(int a1, int a2)
     unsigned n = ++field_240;
     if (n >= 20)
         field_240 = 0;
+}
+
+// 0x438880 — find the largest +0x144 per-slot value over players 1..9 that the
+// comm object still accepts, store it at +0x20C, then return (max+5)/10 clamped
+// to 1..255.
+MATCH_FUNC(0x438880)
+int S438120::M_438880()
+{
+    unsigned int best = 0;
+    for (unsigned int i = 1; i <= 9; i++) {
+        if (((C66451CComm*)field_108)->M_42D610(i)) {
+            unsigned int v = arr_144[i];
+            if (best <= v)
+                best = v;
+        }
+    }
+    field_20c = best;
+    unsigned int r = (best + 5) / 10;
+    if (r <= 1)
+        return 1;
+    if (r >= 0xff)
+        return 0xff;
+    return r;
+}
+
+// 0x438910 — the per-player latency: -1 when the player is outside 1..9 or the
+// comm object rejects it, otherwise arr_144[player].
+MATCH_FUNC(0x438910)
+int S438120::Latency_438910(unsigned int player)
+{
+    if (player < 1 || player > 9)
+        return -1;
+    if (!((C66451CComm*)field_108)->M_42D610(player))
+        return -1;
+    return arr_144[player];
 }
