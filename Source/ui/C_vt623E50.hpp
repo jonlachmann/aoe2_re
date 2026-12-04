@@ -8,5 +8,13 @@
 
 class C_vt623E50 {
 public:
+    char pad_00[0x4];             // +0x00 vptr (raw guest layout)
+    int field_4;                  // +0x04
+    int field_8;                  // +0x08
+    int field_c;                  // +0x0C
+    char* field_10;               // +0x10 owned string
+
     int M_4CD410();
+    void M_4CD3E0();              // vptr reset + +0x10 release
+    void Copy_4CD430(void* writer);
 };

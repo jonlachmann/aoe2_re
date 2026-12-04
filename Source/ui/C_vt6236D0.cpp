@@ -13,6 +13,34 @@ public:
     C_vt623804* Init_4C25B0(int a1, int a2, int a3);
 };
 
+// 0x4C02F0 ctor argument block: 0x131 dwords copied into the object.
+struct T4C02F0Data {
+    int d[0x131];
+};
+class C_vt6236D0 {
+public:
+    char pad_00[0x24];
+    float f24;                    // +0x24
+    char pad_28[0x38 - 0x28];
+    int arr_38[0x131];            // +0x38
+
+    C_vt6236D0* Init_4C02F0(int a1, int a2, T4C02F0Data data);
+};
+
+// 0x4C02F0 — vtable-0x6236D0 constructor: base init 4BF1C0(a1,a2,1), copy
+// the 0x4C4-byte block arg3 to +0x38, literal vtable store, +0x24 = 1.75f.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4C02F0)
+C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
+{
+    ((T4BF1C0*)this)->Init_4BF1C0(a1, a2, 1);
+    *(int*)((char*)this) = 0x6236d0;
+    memcpy((char*)this + 0x38, &data, 0x4c4);
+    *(float*)((char*)this + 0x24) = 1.75f;
+    return this;
+}
+#pragma function(memcpy)
+
 // 0x4C25B0 — vtable-0x623804 constructor: base init 4BF1C0(a1,a2,1), copy the
 // 0x3E0-dword block from a3 to +0x38, literal vtable store, +0x24 = 1.5f.
 // (Caller 0x4C1487 passes a1=ecx_value, a2=esi, a3=esi+0x4798; the post-call
