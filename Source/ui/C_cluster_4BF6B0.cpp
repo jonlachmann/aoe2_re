@@ -1,6 +1,7 @@
 #include "C_cluster_4BF6B0.hpp"
 #include "ui/S47GetBulk.hpp"
 
+class S47D9E0 { public: int Get_47D9E0(); };
 class S47D9F0 { public: int Get_47D9F0(); };
 class C_cluster_47DA00 { public: int Get_47DA00(); };
 
@@ -12,6 +13,50 @@ class TVt4BF2A0 {
 public:
     virtual void slot_00(int a1);
 };
+
+// 0x4BF1C0 — vtable-0x62363C grid constructor: store the literal vtable, the
+// +0x04 parent object and the +0x0C map object; non-null map derives tiles/
+// width/height and the minus-one bounds, null zeroes them; clear the lists and
+// pools, register with the parent when a2 is set, else init the grid when a3.
+MATCH_FUNC(0x4BF1C0)
+C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
+{
+    *(int*)((char*)this) = 0x62363c;
+    field_04 = a2;
+    map = (void*)a1;
+    if (a1)
+    {
+        tiles = (MapTile4BF6B0**)((S47D9E0*)map)->Get_47D9E0();
+        width = ((S47D9F0*)map)->Get_47D9F0();
+        height = ((C_cluster_47DA00*)map)->Get_47DA00();
+        width_m1 = width - 1;
+        height_m1 = height - 1;
+    }
+    else
+    {
+        tiles = 0;
+        width = 0;
+        height = 0;
+        width_m1 = 0;
+        height_m1 = 0;
+    }
+    children = 0;
+    pool_28 = 0;
+    pool_2c = 0;
+    cells_30 = 0;
+    rows = 0;
+    if (field_04 == 0)
+    {
+        if (a3)
+            InitGrid_4BF4B0();
+    }
+    else
+    {
+        ((C_cluster_4BF6B0*)field_04)->AddChild_4BF410(this);
+        ((C_cluster_4BF6B0*)field_04)->M_4BF670(&pool_28, &pool_2c, &cells_30, &rows);
+    }
+    return this;
+}
 
 // 0x4BF280 — scalar deleting destructor over the vtable 0x62363C view.
 MATCH_FUNC(0x4BF280)
@@ -75,6 +120,7 @@ char C_cluster_4BF6B0::AddChild_4BF410(void* obj)
 // 0x4BF450 — unlink the child GridLink whose +0 payload equals obj and free it.
 // WIP (57 bytes exact): only the pointer-walk register assignment is rotated —
 // original keeps cur in ecx and the link pointer in eax, ours the reverse.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4BF450)
 char C_cluster_4BF6B0::Remove_4BF450(void* obj)
 {
