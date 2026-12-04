@@ -324,3 +324,29 @@ void C_cluster_4BF6B0::ClearLinks_4BF840()
             rows[y][x].prev = 0;
         }
 }
+
+// 0x4BF6E0 — detach the node from the list headed by its owner: clear the
+// successor's prev link and the node's next link.
+MATCH_FUNC(0x4BF6E0)
+void C_cluster_4BF6B0::M_4BF6E0(GridNode4BF6B0* n)
+{
+    GridNode4BF6B0* q = n->next;
+    if (q != 0)
+    {
+        q->prev = 0;
+        n->next = 0;
+    }
+}
+
+// 0x4BF980 — compute one placement through 4BF9D0 on a freshly initialised
+// 0x18 node, detach the node from the caller's list, return the 4BF9D0 result.
+MATCH_FUNC(0x4BF980)
+char C_cluster_4BF6B0::M_4BF980(int a1, int a2, int a3, int a4, int a5)
+{
+    GridNode4BF6B0 node;
+    Set_4BF6B0((int*)&node);
+    char r = M_4BF9D0(&node, a1, a2, a3, a4, a5);
+    M_4BF6E0(&node);
+    return r;
+}
+

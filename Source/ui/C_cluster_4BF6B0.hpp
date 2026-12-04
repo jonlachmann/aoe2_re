@@ -65,4 +65,7 @@ public:
     void Insert_4BF7D0(GridNode4BF6B0* after, GridNode4BF6B0* n);
     void Unlink_4BF810(GridNode4BF6B0* n);
     void ClearLinks_4BF840();
+    void M_4BF6E0(GridNode4BF6B0* n);
+    char M_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5);
+    char M_4BF980(int a1, int a2, int a3, int a4, int a5);
 };
