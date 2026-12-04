@@ -171,11 +171,21 @@ public:
     short field_1e;
     int field_20;
     T4B83D0Obj210* Init_4A9AE0(int a1, int a2, int a3, int a4, int a5);
+    T4B83D0Obj210* Init_4A9B30(int a1, int a2);
     void M_4A9D80(int a1, int a2, int a3, int a4, int a5);
     void M_4A9CA0();
 };
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern void* __cdecl sub_5F8F80(unsigned int size);
+extern int __cdecl sub_4BE980(int a1, void* dst, int n);
+extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
+class S4A9F20 {
+public:
+    char pad_00[20];
+    int field_14;
+    int Round_4A9F20();
+};
 extern int __cdecl sub_5FCB40(void* dst, void* src, int n);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern void __cdecl FreeGlobal_446E70(void* p);
@@ -196,6 +206,70 @@ T4B83D0Obj210* T4B83D0Obj210::Init_4A9AE0(int a1, int a2, int a3, int a4, int a5
     M_4A9D80(a1, a2, a3, a4, a5);
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4A9B30 — load the bitmap header fields from a1 through 0x4BE980, force +0x10
+// to 2 when nonzero, allocate the +0x00..+0x08 buffer for positive +0x14/+0x18
+// sizes, then register the +0x0c 0x18 record through 0x446090 when a2 and +0 exist.
+MATCH_FUNC(0x4A9B30)
+T4B83D0Obj210* T4B83D0Obj210::Init_4A9B30(int a1, int a2)
+{
+    field_00 = 0;
+    field_04 = 0;
+    field_08 = 0;
+    field_0c = 0;
+    field_10 = 0;
+    field_14 = 0;
+    field_18 = 0;
+    field_1c = 1;
+    sub_4BE980(a1, &field_10, 4);
+    sub_4BE980(a1, &field_14, 4);
+    sub_4BE980(a1, &field_18, 4);
+    sub_4BE980(a1, &field_1c, 2);
+    if (field_10 != 0)
+        field_10 = 2;
+    if (field_14 > 0 && field_18 > 0)
+    {
+        field_00 = (int)sub_5F8FF0(
+            ((S4A9F20*)this)->Round_4A9F20() * field_18 + 0x428, 1);
+        int sz = ((S4A9F20*)this)->Round_4A9F20() * field_18 + 0x428;
+        sub_4BE980(a1, (void*)field_00, sz);
+        field_04 = field_00;
+        field_08 = field_00 + 0x428;
+    }
+    else
+    {
+        field_00 = 0;
+        field_04 = 0;
+        field_08 = 0;
+    }
+    field_0c = 0;
+    if (a2 != 0 && field_00 != 0)
+    {
+        field_0c = (int)sub_5F8F80(0x18);
+        if (field_0c != 0)
+        {
+            char* b = (char*)field_00;
+            if (*(int*)(b + 0x10) == 3)
+                sub_446090(b, (void*)field_0c, (char*)(*(int*)b + (int)b + 0xc));
+            else
+                sub_446090(b, (void*)field_0c,
+                    (char*)(*(int*)b + *(int*)(b + 0x20) * 4 + (int)b));
+        }
+        else
+        {
+            FreeGlobal_446E70((void*)field_00);
+            field_00 = 0;
+            field_04 = 0;
+            field_10 = 0;
+            field_14 = 0;
+            field_18 = 0;
+            field_1c = 1;
+        }
+    }
+    return this;
+}
+#endif
 
 // 0x4A9CA0 — destroy the 0x24 bitmap object: if +0x10 (mode) is nonzero, free
 // the +0x0c detail structure (its +0x14 bits when the +0 field is set) then the
