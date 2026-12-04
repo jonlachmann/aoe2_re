@@ -18,6 +18,7 @@ void __cdecl sub_494560()
 extern unsigned int g_6221bc;
 extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
+extern float g_61d998;
 struct TPt12 {
     float x, y, z;
     TPt12() : x(0.0f), y(0.0f), z(0.0f) {}
@@ -49,7 +50,9 @@ public:
     int PushFront_4A6F50(const TPt12& p);
     int Append_4A6FF0(const TPt12& p);
     int M_4A7240(int a1);
-    int M_4A7270(int src, int count);
+    int M_4A7270(int* src, int count);
+    void M_4A70C0();
+    void M_4A72F0(TPtList_4A6E60* other);
     int Reserve_4A7580(int n);
 };
 
@@ -132,7 +135,7 @@ int TPtList_4A6E60::M_4A7240(int a1)
 // 0x4A7270 — replace the +0x30 index buffer: free the old one, allocate
 // count*4 bytes, copy from src, and store the count at +0x2c.
 MATCH_FUNC(0x4A7270)
-int TPtList_4A6E60::M_4A7270(int src, int count)
+int TPtList_4A6E60::M_4A7270(int* src, int count)
 {
     if (src == 0 || count <= 0)
         return 0;
@@ -148,4 +151,24 @@ int TPtList_4A6E60::M_4A7270(int src, int count)
     memcpy(field_30, (void*)src, n);
     field_2c = count;
     return 1;
+}
+
+// 0x4A72F0 — append every point of this list to other, then copy the length
+// (recomputing it on other when this length is not above g_61d998), the +0x1c
+// field and flags, and the secondary index buffer.
+MATCH_FUNC(0x4A72F0)
+void TPtList_4A6E60::M_4A72F0(TPtList_4A6E60* other)
+{
+    if (!other)
+        return;
+    for (int i = 0; i < count_0c; i++)
+        other->Append_4A6FF0(data_14[i]);
+    if (*(float*)&field_18 > g_61d998)
+        other->field_18 = field_18;
+    else
+        other->M_4A70C0();
+    other->field_1c = field_1c;
+    other->flags_20 = flags_20;
+    if (field_2c > 0 && field_30)
+        other->M_4A7270(field_30, field_2c);
 }
