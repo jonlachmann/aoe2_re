@@ -47,6 +47,7 @@ public:
     // +0x564..+0x1168 not reconstructed (operator new size 0x1168)
 
     S438120* Init_438120(int a1);
+    void M_438820();
     void SetInt_438620(int v);
     int Latency_438910(int player); // 0x438910 [mD]
 };
