@@ -2,6 +2,27 @@
 
 class S47E630 { public: void M_47E630(int a1, int a2, int a3, int a4, int a5); };
 
+class T4BF1C0 {
+public:
+    void Init_4BF1C0(int a1, int a2, int a3);
+};
+
+// 0x4C9980 — vtable-0x623A5C copy constructor: base init 4BF1C0(a1,a2,1),
+// literal vtable store, +0x24 = 2.1f, copy the 0x8AD6-dword block from src
+// into +0x38 (memcpy intrinsic -> rep movsd), return this. Caller 0x4C585A
+// allocates 0x22B90 and passes (owner+0xC, owner, owner+0x10DC).
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4C9980)
+C_vt623A5C* C_vt623A5C::Ctor_4C9980(int a1, int a2, void* src)
+{
+    ((T4BF1C0*)this)->Init_4BF1C0(a1, a2, 1);
+    *(int*)((char*)this) = 0x623A5C;
+    *(float*)((char*)this + 0x24) = 2.1f;
+    memcpy((char*)this + 0x38, src, 0x8ad6 * 4);
+    return this;
+}
+#pragma function(memcpy)
+
 // 0x4C99D0 - slot 1: clear the node links, link every pair of members in
 // each group (0x4C9C30), refresh the whole map (0x47E630), mark the shore.
 MATCH_FUNC(0x4C99D0)

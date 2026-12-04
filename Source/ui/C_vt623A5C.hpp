@@ -23,4 +23,5 @@ public:
     bool IsWater_4C9A70(unsigned char terrain);
     void MarkShore_4C9AA0();
     void Link_4C9C30(int group, int a, int b);
+    C_vt623A5C* Ctor_4C9980(int a1, int a2, void* src);
 };

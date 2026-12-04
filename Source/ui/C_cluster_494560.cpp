@@ -51,6 +51,7 @@ public:
     int PushFront_4A6F50(const TPt12& p);
     int Append_4A6FF0(const TPt12& p);
     int M_4A7240(int a1);
+    int M_4A7140(int a1, int a2);
     int M_4A7060(int a1);
     int M_4A7270(int* src, int count);
     void M_4A70C0();
@@ -166,6 +167,38 @@ void TPtList_4A6E60::M_4A70C0()
         d = ((Vector3*)data_14)[i + 1] - ((Vector3*)data_14)[i];
         field_18 += (float)sqrt(d.x * d.x + d.z * d.z + d.y * d.y);
     }
+}
+
+// 0x4A7140 — advance an index a1 one step depending on the +0x20 flag group:
+// the g_6221bc verdict, then the c0/c4 categories steer the clamp and the flag
+// clear/set when a2 is 1; returns the new index (-1 when no bc bit).
+// WIP: 128 vs 132. Control flow and guarded returns match; the only diff is the
+// scratch register: original reuses esi for both count_0c and a2 and never pushes
+// it twice (only `push esi`), ours caches count/a2 in edi (`push esi; push edi`,
+// `lea eax,[edi-2]`), shifting arg slots by 4. n-locals and direct expressions
+// both keep the edi cache. Register-allocation plateau.
+WIP_FUNC(0x4A7140)
+int TPtList_4A6E60::M_4A7140(int a1, int a2)
+{
+    if (!(flags_20.v & g_6221bc))
+        return -1;
+    if (g_6221c0 & flags_20.v) {
+        if (g_6221c4 & flags_20.v) {
+            if (a1 + 1 < count_0c)
+                return a1 + 1;
+            if (a2 == 1)
+                flags_20.v &= ~g_6221c4;
+            return count_0c - 2;
+        }
+        if (a1 - 1 >= 0)
+            return a1 - 1;
+        if (a2 == 1)
+            flags_20.v |= g_6221c4;
+        return 1;
+    }
+    if (a1 + 1 < count_0c)
+        return a1 + 1;
+    return 0;
 }
 
 // 0x4A7240 — linear search for a1 in the +0x30 index buffer of +0x2c dwords.
