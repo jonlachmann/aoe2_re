@@ -49,6 +49,7 @@ public:
     int* cells_30;               // +0x30
     GridNode4BF6B0** rows;       // +0x34
 
+    C_cluster_4BF6B0* Init_4BF1C0(int a1, int a2, int a3);
     C_cluster_4BF6B0* D_4BF280(int flags);
     void D_4BF2A0();
     char AddChild_4BF410(void* obj);

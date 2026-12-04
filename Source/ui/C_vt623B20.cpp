@@ -16,6 +16,21 @@
 // Bucket RA-SPILL. w3 sweep: permute.py's y0-before-x0 / x0-last definition
 // order (applied) takes it 186 -> 148 diff lines; the original keeps `this` in
 // ebp (+ spill) and rows cached at [esp+0x20], ours keeps this in ecx.
+// 0x4CAE20 — vtable-0x623B20 copy constructor: base grid init 4BF1C0(a1,a2,1),
+// literal vtable store, copy the 0x5CF-dword block from src into +0x38, +0x24
+// = 2.0f, return this. Caller allocates 0x1778 (class size).
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4CAE20)
+C_vt623B20* C_vt623B20::Init_4CAE20(int a1, int a2, void* src)
+{
+    Init_4BF1C0(a1, a2, 1);
+    *(int*)((char*)this) = 0x623b20;
+    memcpy((char*)this + 0x38, src, 0x5cf * 4);
+    *(float*)((char*)this + 0x24) = 2.0f;
+    return this;
+}
+#pragma function(memcpy)
+
 WIP_FUNC(0x4CB0E0)
 unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
     int terr2, int a8, int a9, int lo, int hi, int noObj)
