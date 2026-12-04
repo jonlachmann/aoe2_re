@@ -64,7 +64,10 @@ public:
     int M_4388F0(unsigned int player); // 0x4388F0 [mD]
     void SetInt_438620(int v);
     int Latency_438910(unsigned int player); // 0x438910 [mD]
+    char* M_438A00();               // 0x438A00 [mD]
     char* M_438A40(int player);     // 0x438A40 [mD]
     S438120* M_438950();            // 0x438950 [mD]
     char* M_438AA0();               // 0x438AA0 [mD]
+    int M_438B80();                 // 0x438B80 [mD]
+    int M_438C10();                 // 0x438C10 [mD]
 };

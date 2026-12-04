@@ -5,6 +5,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, int);
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
 extern int __cdecl sub_5FCE14_2(char* dst, char* fmt);
 extern int __cdecl sub_5FCE14_5(char* dst, char* fmt, int, int, int);
+extern int __cdecl sub_5FCE14_6(char* dst, char* fmt, int, int, int, int);
 
 #pragma intrinsic(strcpy, strcat)
 
@@ -18,6 +19,7 @@ public:
     void M_4BF040();
     void M_4BF110();
     int M_4BF130(int a1);
+    int M_4BFD0(int a1);
 };
 
 // The +0x108 field points at the comm object (C_global_66451C); 0x42AAF0 is its
@@ -300,6 +302,21 @@ int S438120::Latency_438910(unsigned int player)
     return arr_144[player];
 }
 
+// 0x438A00 — format the +0x214 divisor result and the panel's 0x4BFD0(50)
+// clamp into the 0x6655A0 buffer through the 0x650FF8 format string; returns the
+// buffer.
+MATCH_FUNC(0x438A00)
+char* S438120::M_438A00()
+{
+    int a = M_438B80();
+    int b = M_438C10();
+    int prod = a * b;
+    int q = 0x3e8 / b;
+    sub_5FCE14_6((char*)ADDR(0x6655a0), (char*)ADDR(0x650ff8),
+                 a, b, q, prod);
+    return (char*)ADDR(0x6655a0);
+}
+
 // 0x438A40 — format the per-player timer text into the 0x6654A0 buffer:
 // invalid players return 0; otherwise 0x4BF130(50) supplies one argument and
 // +0x11C * +0x12C another, plus +0x124, through the 0x65103C format string.
@@ -366,5 +383,50 @@ char* S438120::M_438AA0()
         p++;
     } while (i <= 9);
     return (char*)ADDR(0x6653a0);
+}
+
+// 0x438B80 — the largest accepted +0x144 value over players 1..9 divided by
+// +0x12C, clamped between the 0x7D0 divisor result and 4, then +1 into +0x214.
+MATCH_FUNC(0x438B80)
+int S438120::M_438B80()
+{
+    unsigned int best = 0;
+    int* p = &arr_144[1];
+    for (int i = 1; i <= 9; i++, p++) {
+        if (((C66451CComm*)field_108)->M_42D610(i)) {
+            unsigned int v = *p;
+            if (best <= v)
+                best = v;
+        }
+    }
+    unsigned int limit = field_12c;
+    unsigned int x = best / limit;
+    field_214 = x;
+    unsigned int y = 0x7d0 / limit;
+    if (x >= y)
+        x = y;
+    field_214 = x;
+    if (x <= 4)
+        x = 4;
+    field_214 = x;
+    int ret = x + 1;
+    field_214 = ret;
+    return ret;
+}
+
+// 0x438C10 — the panel's 0x4BFD0(50) value clamped to 0x1E..0x96 into +0x218;
+// returns the clamped value.
+MATCH_FUNC(0x438C10)
+int S438120::M_438C10()
+{
+    unsigned int v = ((S4BEF50*)field_104)->M_4BFD0(0x32);
+    field_218 = v;
+    if (v > 0x96)
+        v = 0x96;
+    field_218 = v;
+    if (v < 0x1e)
+        v = 0x1e;
+    field_218 = v;
+    return v;
 }
 #pragma function(strcpy, strcat)
