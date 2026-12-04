@@ -3,6 +3,8 @@
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, int);
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
+extern int __cdecl sub_5FCE14_2(char* dst, char* fmt);
+extern int __cdecl sub_5FCE14_5(char* dst, char* fmt, int, int, int);
 
 #pragma intrinsic(strcpy, strcat)
 
@@ -172,5 +174,33 @@ S438120* S438120::M_438950()
         p++;
     } while (i <= 9);
     return this;
+}
+
+// 0x438AA0 — rebuild the per-player timer summary in the global 0x6653A0
+// buffer: copy the 0x651090 header, then for each accepted player 1..9 format
+// either the empty marker (0x651080) or (0x65106C, player, 1000/arr_1BC[i],
+// arr_1E4[i]) into the 24-byte local buffer and append it. Returns 0x6653A0.
+MATCH_FUNC(0x438AA0)
+char* S438120::M_438AA0()
+{
+    strcpy((char*)ADDR(0x6653a0), (char*)ADDR(0x651090));
+    int i = 1;
+    int* p = &arr_1bc[1];
+    do {
+        if (((C66451CComm*)field_108)->M_42D610(i)) {
+            char buf[24];
+            if (*p == 0) {
+                sub_5FCE14_2(buf, (char*)ADDR(0x651080));
+            } else {
+                int other = *(int*)((char*)p + 0x28);
+                unsigned int q = 0x3e8 / (unsigned int)*p;
+                sub_5FCE14_5(buf, (char*)ADDR(0x65106c), i, q, other);
+            }
+            strcat((char*)ADDR(0x6653a0), buf);
+        }
+        i++;
+        p++;
+    } while (i <= 9);
+    return (char*)ADDR(0x6653a0);
 }
 #pragma function(strcpy, strcat)

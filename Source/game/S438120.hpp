@@ -57,4 +57,5 @@ public:
     int Latency_438910(unsigned int player); // 0x438910 [mD]
     char* M_438A40(int player);     // 0x438A40 [mD]
     S438120* M_438950();            // 0x438950 [mD]
+    char* M_438AA0();               // 0x438AA0 [mD]
 };
