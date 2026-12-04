@@ -3451,6 +3451,32 @@ void sub_4BCE80()
     sub_4BD490();
 }
 
+// 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
+// non-null, notify the 0x61C2F4 callback with kind 0x282 and count
+// (a2 != 0) + 1.
+extern int __stdcall sub_5ED9FA(int a1);
+extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
+MATCH_FUNC(0x4B2F30)
+void __cdecl sub_4B2F30(void* a1, int a2)
+{
+    void* p = (void*)sub_5ED9FA((int)a1);
+    if (p != 0)
+        g_61C2F4((int)p, 0x282, (a2 != 0) + 1, 0);
+}
+
+// 0x4B3550 — when the id argument is 0xF029, cancel the timer on the object
+// and re-run the 4B2F30 cleanup.
+extern int (__stdcall *g_61C314)(void* a1, int a2);
+MATCH_FUNC(0x4B3550)
+void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
+{
+    if (a3 == 0xF029)
+    {
+        g_61C314((void*)a1, 0xF029);
+        sub_4B2F30(a1, 1);
+    }
+}
+
 // 0x492340 — call a free helper and consume one stacked argument.
 extern int __stdcall sub_492210();
 MATCH_FUNC(0x492340)

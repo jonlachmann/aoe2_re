@@ -108,6 +108,7 @@ public:
     int M_4B2710();
     int M_4B2970(int a1, int a2, int a3);
     int M_4B29A0(int a1, int a2, int a3);
+    int M_4B2A70(int a1);
     void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);
     void M_4B2810(int v);
     void M_4B2AD0();
@@ -874,6 +875,15 @@ int C_vt622744::M_4B29A0(int a1, int a2, int a3)
 {
     if (field_100 != 0)
         return ((C_pnl_lst*)field_100)->M_4BD260(a1, a2, a3, 0);
+    return 0;
+}
+
+// 0x4B2A70 — call the +0x100 row owner's slot +0x11C with a1, or 0.
+MATCH_FUNC(0x4B2A70)
+int C_vt622744::M_4B2A70(int a1)
+{
+    if (field_100 != 0)
+        return (int)((C_pnl_lst*)field_100)->slot_71(a1);
     return 0;
 }
 
