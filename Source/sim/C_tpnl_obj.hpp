@@ -1,0 +1,447 @@
+// C_tpnl_obj — the game-panel object (vtable 0x62BC64), a C_vt621F6C panel
+// derivative. Authoritative header for the class; the bodies live in
+// sim/C_tpnl_obj.cpp.
+#pragma once
+
+#include "Function.hpp"
+#include "ui/C_vt621F6C.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include "C_cluster_520720.hpp"
+
+class O5AADHit { public: char pad_0[0x2c]; float f2c; };
+class O5AADSub130 { public: O5AADHit* Get_406170(); };
+class O5AADOrd { public: char pad_0[0x169]; char b169; };
+class O5AADType { public: char pad_0[4]; unsigned char b4; char pad_5[0xb]; short w10; char pad_12[4]; short w16; char pad_18[0x14]; float f2c; char pad_30[0x88]; float fb8; };
+class O5AADMap { public: unsigned char Terrain_5DDB50(int x, int y); };
+class O5AADWld { public: char pad_0[0x8ece]; char b8ece; };
+class O5AADGm { public: char pad_0[0x34]; O5AADWld* f34; };
+class O5AADAttr { public: char pad_0[0xc]; float fc; };
+class O5AADObj;
+class O5AADPlr {
+public:
+    char pad_0[0x88];
+    O5AADMap* f88; // 0x88
+    O5AADGm* f8c; // 0x8c
+    char pad_90[0x18];
+    O5AADAttr* fa8; // 0xa8
+    char pad_ac[0xf8];
+    O5AADObj* f1a4; // 0x1a4
+    void Select_4AD860(O5AADObj* o);
+};
+class O5AADObj {
+public:
+    virtual void v_000();
+    virtual void v_004();
+    virtual void v_008();
+    virtual void v_00c();
+    virtual void v_010();
+    virtual void v_014();
+    virtual void v_018();
+    virtual void v_01c();
+    virtual void v_020();
+    virtual void v_024();
+    virtual void v_028();
+    virtual void v_02c();
+    virtual void v_030();
+    virtual void v_034();
+    virtual void v_038();
+    virtual void v_03c();
+    virtual void v_040();
+    virtual void v_044();
+    virtual void v_048();
+    virtual void v_04c();
+    virtual void v_050();
+    virtual void v_054();
+    virtual void v_058();
+    virtual void v_05c();
+    virtual void v_060();
+    virtual void v_064();
+    virtual void v_068();
+    virtual void v_06c();
+    virtual void v_070();
+    virtual void v_074();
+    virtual void v_078();
+    virtual void v_07c();
+    virtual void v_080();
+    virtual void v_084();
+    virtual void v_088();
+    virtual void v_08c();
+    virtual void v_090();
+    virtual void v_094();
+    virtual void v_098();
+    virtual void v_09c();
+    virtual void v_0a0();
+    virtual void v_0a4();
+    virtual void v_0a8();
+    virtual void v_0ac();
+    virtual void v_0b0();
+    virtual void v_0b4();
+    virtual void v_0b8();
+    virtual void v_0bc();
+    virtual void v_0c0();
+    virtual void v_0c4();
+    virtual void v_0c8();
+    virtual void v_0cc();
+    virtual void v_0d0();
+    virtual void v_0d4();
+    virtual void v_0d8();
+    virtual void v_0dc();
+    virtual void v_0e0();
+    virtual void v_0e4();
+    virtual void v_0e8();
+    virtual void v_0ec();
+    virtual void v_0f0();
+    virtual void v_0f4();
+    virtual void v_0f8();
+    virtual void v_0fc();
+    virtual void v_100();
+    virtual void v_104();
+    virtual void v_108();
+    virtual void v_10c();
+    virtual void v_110();
+    virtual void v_114();
+    virtual void v_118();
+    virtual void v_11c();
+    virtual void v_120();
+    virtual void v_124();
+    virtual void v_128();
+    virtual void v_12c();
+    virtual void v_130();
+    virtual void v_134();
+    virtual void v_138();
+    virtual void v_13c();
+    virtual void v_140();
+    virtual void v_144();
+    virtual void v_148();
+    virtual void v_14c();
+    virtual void v_150();
+    virtual void v_154();
+    virtual void v_158();
+    virtual void v_15c();
+    virtual void v_160();
+    virtual unsigned char v_164();
+    virtual void v_168();
+    virtual void v_16c();
+    virtual void v_170();
+    virtual void v_174();
+    virtual void v_178();
+    virtual void v_17c();
+    virtual void v_180();
+    virtual void v_184();
+    virtual void v_188();
+    virtual void v_18c();
+    virtual void v_190();
+    virtual void v_194();
+    virtual void v_198();
+    virtual void v_19c();
+    virtual void v_1a0();
+    virtual void v_1a4();
+    virtual void v_1a8();
+    virtual void v_1ac();
+    virtual void v_1b0();
+    virtual void v_1b4();
+    virtual void v_1b8();
+    virtual void v_1bc();
+    virtual void v_1c0();
+    virtual void v_1c4();
+    virtual void v_1c8();
+    virtual void v_1cc();
+    virtual void v_1d0();
+    virtual void v_1d4();
+    virtual void v_1d8();
+    virtual void v_1dc();
+    virtual void v_1e0();
+    virtual void v_1e4();
+    virtual void v_1e8();
+    virtual void v_1ec();
+    virtual void v_1f0();
+    virtual void v_1f4();
+    virtual void v_1f8();
+    virtual void v_1fc();
+    virtual void v_200();
+    virtual void v_204();
+    virtual void v_208();
+    virtual void v_20c();
+    virtual void v_210();
+    virtual void v_214();
+    virtual int v_218();
+    virtual void v_21c();
+    virtual void v_220();
+    virtual void v_224();
+    virtual void v_228();
+    virtual void v_22c();
+    virtual void v_230();
+    virtual void v_234();
+    virtual void v_238();
+    virtual void v_23c();
+    virtual void v_240();
+    virtual void v_244();
+    virtual void v_248();
+    virtual void v_24c();
+    virtual void v_250();
+    virtual void v_254();
+    virtual void v_258();
+    virtual void v_25c();
+    virtual void v_260();
+    virtual void v_264();
+    virtual void v_268();
+    virtual void v_26c();
+    virtual void v_270();
+    virtual void v_274();
+    virtual void v_278();
+    virtual void v_27c();
+    virtual void v_280();
+    virtual void v_284();
+    virtual void v_288();
+    virtual void v_28c();
+    virtual void v_290();
+    virtual void v_294();
+    virtual void v_298();
+    virtual void v_29c();
+    virtual void v_2a0();
+    virtual void v_2a4();
+    virtual void v_2a8();
+    virtual void v_2ac();
+    virtual void v_2b0();
+    virtual void v_2b4();
+    virtual void v_2b8();
+    virtual void v_2bc();
+    virtual void v_2c0();
+    virtual void v_2c4();
+    virtual void v_2c8();
+    virtual void v_2cc();
+    virtual void v_2d0();
+    virtual void v_2d4();
+    virtual void v_2d8();
+    virtual void v_2dc();
+    virtual void v_2e0();
+    virtual void v_2e4();
+    virtual void v_2e8();
+    virtual void v_2ec();
+    virtual void v_2f0();
+    virtual void v_2f4();
+    virtual void v_2f8();
+    virtual void v_2fc();
+    virtual void v_300();
+    virtual void v_304();
+    virtual void v_308();
+    virtual void v_30c();
+    virtual void v_310();
+    virtual void v_314();
+    virtual void v_318();
+    virtual void v_31c();
+    virtual void v_320();
+    virtual void v_324();
+    virtual void v_328();
+    virtual void v_32c();
+    virtual void v_330();
+    virtual void v_334();
+    virtual void v_338();
+    virtual void v_33c();
+    virtual void v_340(short* a, short* b);
+    virtual void v_344(short* a, short* b);
+    virtual void v_348(float* a, float* b);
+    virtual void v_34c(float* a, float* b);
+    virtual void v_350();
+    virtual void v_354();
+    virtual void v_358();
+    virtual void v_35c(short* a, short* b);
+    virtual void v_360();
+    virtual void v_364();
+    virtual void v_368();
+    virtual void v_36c(short* a, short* b, short* c, int d, int e);
+    char pad_4[0x4];
+    O5AADType* f8; // 0x8
+    O5AADPlr* fc; // 0xc
+    char pad_10[0x20];
+    float f30; // 0x30
+    char pad_34[0x1];
+    char b35; // 0x35
+    char pad_36[0x1];
+    char b37; // 0x37
+    float f38; // 0x38
+    float f3c; // 0x3c
+    char pad_40[0x4];
+    float f44; // 0x44
+    char b48; // 0x48
+    char pad_49[0x3];
+    short w4c; // 0x4c
+    char pad_4e[0x2a];
+    int f78; // 0x78
+    char pad_7c[0xb4];
+    O5AADSub130* f130; // 0x130
+    char pad_134[0x28];
+    int f15c; // 0x15c
+    char b160; // 0x160
+    char pad_161[0x54];
+    char b1b5; // 0x1b5
+    char pad_1b6[0x36];
+    char b1ec; // 0x1ec
+    char pad_1ed[0x1];
+    short w1ee; // 0x1ee
+    O5AADOrd* Order_52BDA0();
+    short Hp_52F7A0();
+    int Busy_531380(short* a, short* b);
+};
+class O5AADPc { public: int Get_4A2060(); };
+class O5AADPe { public: char pad_0[0x84]; O5AADPc* f84; };
+class O5AADWs { public: char pad_0[0x4c]; O5AADPe** f4c; };
+class O5AADG {
+public:
+    char pad_0[0x1d8];
+    int f1d8; // 0x1d8
+    int f1dc; // 0x1dc
+    char pad_1e0[0x23c];
+    O5AADWs* f41c; // 0x41c
+    char pad_420[0x1078];
+    int f1498; // 0x1498
+    int Player_422210(int i);
+};
+class C_tpnl_obj;
+class O5AADScr {
+public:
+    virtual void v_000();
+    virtual void v_004();
+    virtual void v_008();
+    virtual void v_00c();
+    virtual void v_010();
+    virtual void v_014();
+    virtual void v_018();
+    virtual void v_01c();
+    virtual void v_020();
+    virtual void v_024();
+    virtual void v_028();
+    virtual void v_02c();
+    virtual void v_030();
+    virtual void v_034();
+    virtual void v_038();
+    virtual void v_03c();
+    virtual void v_040();
+    virtual void v_044();
+    virtual void v_048();
+    virtual void v_04c();
+    virtual void v_050();
+    virtual void v_054();
+    virtual void v_058();
+    virtual void v_05c();
+    virtual void v_060();
+    virtual void v_064();
+    virtual void v_068();
+    virtual void v_06c();
+    virtual void v_070();
+    virtual void v_074();
+    virtual void v_078();
+    virtual void v_07c();
+    virtual void v_080();
+    virtual void v_084();
+    virtual void v_088();
+    virtual void v_08c();
+    virtual void v_090();
+    virtual void v_094();
+    virtual void v_098();
+    virtual void v_09c();
+    virtual void v_0a0();
+    virtual void v_0a4();
+    virtual void v_0a8();
+    virtual void v_0ac();
+    virtual void v_0b0();
+    virtual void v_0b4();
+    virtual void v_0b8();
+    virtual void v_0bc();
+    virtual void v_0c0();
+    virtual void v_0c4(C_tpnl_obj* p, int a, int b, int c);
+    char pad_4[0x12d4];
+    int f12d8; // 0x12d8
+    int f12dc; // 0x12dc
+    void Redraw_4E00D0();
+};
+class S5ABD60Rec {
+public:
+    int f0;                  // +0x00
+    int f4;                  // +0x04
+    int f8;                  // +0x08
+    int fc;                  // +0x0C
+    int f10;                 // +0x10
+    int f14;                 // +0x14
+    int f18;                 // +0x18
+    int f1c;                 // +0x1C
+    int f20;                 // +0x20
+    int f24;                 // +0x24
+    unsigned char b28;       // +0x28
+    char pad_29[0x3];        // to 0x2C
+};
+class C_tpnl_obj : public C_vt621F6C {
+public:
+    // The panel base supplies the vptr, the 61 slots and fields through
+    // +0xF7; derived bytes follow at +0xF8.
+    char pad_f8[0x120 - 0xf8]; // +0xF8..+0x11F
+    S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
+    int f82c; // 0x82c
+    int f830; // 0x830
+    int f834; // 0x834 row count
+    int f838[5]; // 0x838 rows
+    int f84c; // 0x84c
+    O5AADPlr* f850; // 0x850
+    O5AADObj* f854; // 0x854
+    char pad_858[0x4];
+    unsigned long f85c; // 0x85c
+    unsigned long f860; // 0x860
+    char b864; // 0x864
+    char pad_865[0x3];
+    O5AADType* f868; // 0x868
+    char pad_86c[0x4];
+    short w870; // 0x870
+    char pad_872[0x2];
+    float f874; // 0x874
+    char b878; // 0x878
+    char pad_879[0x3];
+    float f87c; // 0x87c
+    short w880; // 0x880
+    char pad_882[0xa];
+    float f88c; // 0x88c
+    short w890; // 0x890
+    short w892; // 0x892
+    short w894; // 0x894
+    char pad_896[0x2];
+    float f898; // 0x898
+    float f89c; // 0x89c
+    short w8a0; // 0x8a0
+    short w8a2; // 0x8a2
+    short w8a4; // 0x8a4
+    char pad_8a6[0x64];
+    char b90a; // 0x90a
+    char pad_90b[0x1];
+    float f90c; // 0x90c
+    float f910; // 0x910
+    char pad_914[0x8];
+    char b91c; // 0x91c
+    char pad_91d[0x3];
+    O5AADPlr* f920; // 0x920
+    char pad_924[0x4];
+    unsigned char b928; // 0x928
+    char pad_929[0x3];
+    int f92c[9]; // 0x92c
+    int f950; // 0x950
+    char b954; // 0x954
+    char b955; // 0x955
+    char b956; // 0x956
+    char pad_957[0x1];
+    short w958; // 0x958
+    char pad_95a[0x2];
+    int f95c; // 0x95c
+    float f960; // 0x960
+    short w964; // 0x964
+    void SetObj_5A78A0(int o);
+    void Refresh_5AB490();
+    int HandleIdle_5AAD10();
+    int M_5AB7C0(int a1, int a2, int a3, int a4);
+    void M_5ABD60();
+    int M_5ABD90(int a1, int a2);
+    int M_5AB860(int a1, int a2, int a3, int a4);
+    int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
+    int M_5ABEA0(int a1, int a2, int a3, int* a4);
+};
+#ifndef MATCHED_NATIVE
+extern O5AADG* g_O5AAD_6645C4;   // 0x6645C4
+extern int g_O5AAD_772210;       // 0x772210
+#endif

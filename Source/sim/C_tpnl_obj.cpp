@@ -1,0 +1,379 @@
+// C_tpnl_obj bodies, moved out of sim/free_sim.cpp (cycle 54).
+#include "C_tpnl_obj.hpp"
+
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#endif
+
+// WIP: everything matches up to the unit (+0x854 type 0x50) section. There the
+// original keeps `u = f854` as a separate variable (`mov edi,eax` after the
+// type test) while VC6 here coalesces it into the load (`mov edi,[esi+0x854]`),
+// which rotates the scratch registers of the rest of that section. Loading u
+// through `O5AADObj*& ur = f854; u = ur;` fixes the whole phase except that one
+// load (reload instead of the eax copy). Catalog size 1809 is short: the body
+// runs to 0x5AB48D (aliases 0x5AB421/0x5AB483 are its tail).
+WIP_FUNC(0x5AAD10)
+int C_tpnl_obj::HandleIdle_5AAD10()
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    M_4A1160();
+    if (!field_6c)
+        return 0;
+    if (timeGetTime() - f85c < f860)
+        return 0;
+    f85c = timeGetTime();
+
+    if (b864 == 2) {
+        for (int i = 1; i < 9; i++) {
+            int p = g_O5AAD_6645C4->Player_422210(i);
+            O5AADWs* ws;
+            if (p > 0 && f92c[p] != (ws = g_O5AAD_6645C4->f41c, ws->f4c[p]->f84->Get_4A2060())) {
+                if (!field_38)
+                    slot_08(1);
+                Refresh_5AB490();
+                return 0;
+            }
+        }
+        return 0;
+    }
+
+    if ((f850 == 0 && f854 != 0) || (f850 != 0 && f850->f1a4 != f854)) {
+        if (f850)
+            SetObj_5A78A0((int)f850->f1a4);
+        else
+            SetObj_5A78A0(0);
+        return 0;
+    }
+    if (f850 && f854 && f854->fc != f850 && f854->f8->w10 != 0x2d && f854->f8->w10 != 0x54
+        && f850->f8c->f34->b8ece
+        && f850->f88->Terrain_5DDB50((int)f854->f38, (int)f854->f3c) != 0xf) {
+        O5AADObj* o = f854;
+        if (o->f8->b4 < 0x32 || !o->b160 || !(g_O5AAD_772210 & o->f15c)) {
+            f850->Select_4AD860(o);
+            return 0;
+        }
+    }
+
+    {
+    int a = 0;
+    int b = 0;
+    short s0, s1;
+    short x, y;
+    float r0;
+    int act;
+    float r1;
+    if (f854) {
+    if (f854->fc != f920) {
+        a = 1; b = 1;
+    } else if (f854->b37 != b91c) {
+        a = 1; b = 1;
+    } else if (f854->f8 != f868) {
+        a = 1; b = 1;
+    } else if (f854->v_218() != w880) {
+        a = 1; b = 1;
+    } else if (f854->f44 != f874) {
+        a = 1;
+        if (f854->f44 == 0.0f || f874 == 0.0f)
+            b = 1;
+    } else if (f854->w4c != w870 || f854->f30 != f88c || f854->f8->f2c != f910) {
+        a = 1;
+    }
+
+    if (f854->f8->b4 >= 0x46 && f854->f8->b4 != 0xf) {
+        if (!b && f854->v_164() != b928) {
+            b = 1;
+            goto tail;
+        }
+        if (!a) {
+            f854->v_340(&s0, &s1);
+            if (s0 != w890) a = 1;
+            else {
+                f854->v_35c(&s0, &s1);
+                if (s0 != w892) a = 1;
+                else {
+                    f854->v_344(&s0, &s1);
+                    if (s0 != w894) a = 1;
+                    else {
+                        f854->v_348(&r0, &r1);
+                        if (r0 != f898) a = 1;
+                        else {
+                            f854->v_34c(&r0, &r1);
+                            if (r0 != f89c) a = 1;
+                            else if (f854->f8->b4 == 0x50 && f854->b1b5 != b955) a = 1;
+                        }
+                    }
+                }
+            }
+        }
+        if (!b) {
+            O5AADObj* o = f854;
+            if (o->f8->b4 == 0x50 && (o->b1ec != b956 || o->w1ee != w958)) {
+                b = 1;
+                goto tail;
+            }
+            if (o->fc == f850 && o->Order_52BDA0() && b954 != f854->Order_52BDA0()->b169) {
+                b = 1;
+                goto tail;
+            }
+            if (f854->f78 != f95c) {
+                b = 1;
+                goto tail;
+            }
+            if (f854->f8->w16 != w964) {
+                b = 1;
+                goto tail;
+            }
+        }
+    }
+
+    if (!a) {
+        O5AADObj* o = f854;
+        O5AADType* t = o->f8;
+        if (t->b4 >= 0x1e && g_O5AAD_6645C4->f1dc == 0x14 && g_O5AAD_6645C4->f1498) {
+            if (o->b35 != b90a || t->fb8 != f90c)
+                a = 1;
+        }
+    }
+    if (!a || !b) {
+        if (f854->f8->b4 == 0x50) {
+            O5AADObj* u = f854;
+            if (u->b48 != b878) {
+                b = 1;
+                goto tail;
+            }
+            if (!a || !b) {
+                short hp = u->Hp_52F7A0();
+                if (hp != f87c) {
+                    a = 1;
+                    if (hp > 99.0f) {
+                        b = 1;
+                        goto tail;
+                    }
+                }
+            }
+            if (!a || !b) {
+                u->v_36c((short*)&act, &x, &y, 0, 0);
+                if ((short)act != 0x67 && (short)act != 0x66 && (short)act != 0x7b && (short)act != 0x7c && (short)act != 0x7d) {
+                    if (u->Busy_531380(&x, &y))
+                        act = 0x66;
+                }
+                if ((short)act != w8a0 || x != w8a2 || y != w8a4) {
+                    a = 1;
+                    if ((short)act != w8a0 || x != w8a2) {
+                        b = 1;
+                    }
+                }
+            }
+            if (!a || !b) {
+                O5AADObj* o = f854;
+                if (o->fc == f850 && (o->f8->w10 == 0x32 || o->f8->w10 == 0xc7)) {
+                    O5AADHit* h = u->f130->Get_406170();
+                    if (h) {
+                        float r = h->f2c;
+                        if (f950 != (int)(r + f854->f44 + 0.5f))
+                            a = 1;
+                    }
+                }
+            }
+            if (!a || !b) {
+                O5AADObj* o = f854;
+                if (o->f8->w10 == 0x52 && o->fc == f850) {
+                    float v = f850->fa8->fc;
+                    if ((f960 < 400.0f && v >= 400.0f) || (f960 >= 400.0f && v < 400.0f)) {
+                        b = 1;
+                        goto tail;
+                    }
+                }
+            }
+        }
+    }
+    if (a) {
+tail:
+    if (!field_38)
+        slot_08(1);
+    Refresh_5AB490();
+    if (g_O5AAD_6645C4->f1d8 != 7 && slot_51(((O5AADScr*)field_40)->f12d8, ((O5AADScr*)field_40)->f12dc))
+        ((O5AADScr*)field_40)->Redraw_4E00D0();
+    if (b)
+        ((O5AADScr*)field_40)->v_0c4(this, 1, 0, 0);
+    }
+    }
+    return 0;
+    }
+#endif
+}
+
+// 0x5AB7C0 — C_tpnl_obj slot +0x94: only in game modes 4/6/7, probe the
+// records for (a1,a2); a hit stores it at +0x82C, redraws, plays the sound at
+// the game's +0x1D8 sound array entry 1, captures the mouse and returns 1.
+MATCH_FUNC(0x5AB7C0)
+int C_tpnl_obj::M_5AB7C0(int a1, int a2, int a3, int a4)
+{
+    int mode = g_6645c4->field_1D8;
+    if (mode != 4 && mode != 6 && mode != 7)
+        return 0;
+    int r = M_5ABD90(a1, a2);
+    f82c = r;
+    if (r == -1)
+        return 0;
+    f830 = 1;
+    slot_08(1);
+    C_cluster_520720* snd = (C_cluster_520720*)g_6645c4->Hook_41F6E0(1);
+    if (snd)
+    {
+        if (snd->IsPlaying_520C40())
+            snd->Stop_520BA0();
+        snd->Play_520A80(1);
+    }
+    ((C_vt621F6C*)this)->CaptureMouse_4A1C70();
+    return 1;
+}
+
+// 0x5ABD60 — C_tpnl_obj: drop the selected +0x82C record when its +0x148
+// table byte has been cleared, then detach from the panel system.
+MATCH_FUNC(0x5ABD60)
+void C_tpnl_obj::M_5ABD60()
+{
+    if (f82c == -1)
+        return;
+    if (rec[f82c].b28)
+        return;
+    f82c = -1;
+    ((C_vt621F6C*)this)->Hook_4A1CD0();
+}
+
+// 0x5ABD90 — C_tpnl_obj: scan the 0x29 +0x120 records backwards for the
+// first flagged rect containing (a1,a2); return its index, else -1.
+// WIP: frame/rect order now identical; only the callee-saved assignment
+// rotates (orig ebx=a2 / ebp=i; ours ebp=a2 / ebx=i). Param-to-local copy,
+// reordered decls and full stack reloads all keep the rotation.
+WIP_FUNC(0x5ABD90)
+int C_tpnl_obj::M_5ABD90(int a1, int a2)
+{
+    int a2save = a2;
+    int i = 0x28;
+    S5ABD60Rec* r = &rec[0x28];
+    for (; i >= 0; i--)
+    {
+        if (r->b28 == 1)
+        {
+            int rect[4];
+            rect[0] = field_0c + r->f0;
+            rect[1] = field_10 + r->f4;
+            rect[2] = r->f8 + rect[0] - 1;
+            rect[3] = r->fc + rect[1] - 1;
+            if (((C_vt621F6C*)this)->M_4A1D50(*(volatile int*)&a1, a2save, rect))
+                return i;
+        }
+        r--;
+    }
+    return -1;
+}
+
+// 0x5AB860 — C_tpnl_obj: probe the records for (a1,a2); when the found index
+// differs from the tracked +0x82C one, redraw via slot +0x20 and store the
+// "found current" flag at +0x830.
+MATCH_FUNC(0x5AB860)
+int C_tpnl_obj::M_5AB860(int a1, int a2, int a3, int a4)
+{
+    int eq = M_5ABD90(a1, a2) == f82c;
+    if (f830 != eq)
+    {
+        slot_08(1);
+        f830 = eq;
+    }
+    return 1;
+}
+
+// 0x5ABEA0 — C_tpnl_obj: hit selector over the +0x120 records. Two fixed
+// rects around the screen produce 0xA424/0xA425 (+1000 when a3); a found
+// record returns its +0x18 value (+1000 when a3) and writes +0x1C to *a4;
+// otherwise a +0x834 row scan returns the matching +0x838 row.
+// WIP remaining: guard emits mov/test vs original cmp [0x84C],ebp; loop
+// rect pointer is pushed early (stores into post-push slots) vs original
+// storing rect0/1/2 first and lea/push after rect1; record found block
+// rotates dest/value/base registers (orig ecx/eax/esi, ours edx/ecx/eax).
+WIP_FUNC(0x5ABEA0)
+int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
+{
+    int aa1 = a1;
+    int aa2 = a2;
+    int off = 0;
+    if (f84c)
+    {
+        int rect[4];
+        rect[0] = field_0c + 0xf;
+        rect[1] = field_10 + 0x15;
+        rect[2] = rect[0] + 0x28;
+        rect[3] = rect[1] + 0x28;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+            return 0xa424 + (a3 ? 0x3e8 : 0);
+        rect[0] = field_0c + 0xf;
+        rect[1] = field_10 + 0x3d;
+        rect[2] = rect[0] + 0x27;
+        rect[3] = rect[1] + 4;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+            return 0xa425 + (a3 ? 0x3e8 : 0);
+        rect[0] = field_0c + 0x39;
+        rect[1] = field_10 + 0x38;
+        rect[2] = rect[0] + 0x37;
+        rect[3] = rect[1] + 0xb;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+            return 0xa425 + (a3 ? 0x3e8 : 0);
+    }
+    int r = M_5ABD90(aa1, aa2);
+    if (r != -1)
+    {
+        *a4 = *(int*)((char*)this + r * 0x2c + 0x13c);
+        char* rr = (char*)this + r * 0x2c;
+        int v = *(int*)(rr + 0x138);
+        if (a3 == 0)
+            return v;
+        return v + 0x3e8;
+    }
+    int i;
+    for (i = off; i < f834; i++, off += 0x14)
+    {
+        int rect[4];
+        rect[0] = field_0c + 0xf;
+        rect[2] = rect[0] + 0x64;
+        rect[1] = field_10 + off + 0x48;
+        rect[3] = rect[1] + 0x12;
+        int* pr = rect;
+        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, pr))
+        {
+            if (a3)
+                return f838[i] + 0x3e8;
+            return f838[i];
+        }
+    }
+    return 0;
+}
+
+// 0x5ABE20 — C_tpnl_obj slot: when the +/- selection slot +0xCC accepts
+// (a1,a2), publish the game's +0xB48 help value at *a5, run the record
+// selector, and write its raw/masked results to *a6/*a3, then copy *a7 to
+// *a5 and clear *a8.
+// WIP remaining: 128 vs 119. Callee-saved rotation: original keeps a1 in ebx,
+// a2 in ebp, this in esi (and ecx still this for the v_0cc call), a5 reloaded
+// in edx; ours puts this in ebx, a1 in ecx, a5 cached in esi. Param-copy locals
+// (aa1/aa2) and direct *a5 stores did not move it; register plateau.
+WIP_FUNC(0x5ABE20)
+int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9)
+{
+    int aa1 = a1;
+    int aa2 = a2;
+    if (slot_51(aa1, aa2) == 0)
+        return 0;
+    int help = g_6645c4->field_B48;
+    *a5 = help;
+    int r = M_5ABEA0(aa1, aa2, help, a7);
+    *a6 = r;
+    *a3 = (r == -1) ? 0 : r;
+    *a5 = *a7;
+    if (a8)
+        *a8 = 0;
+    return 1;
+}
