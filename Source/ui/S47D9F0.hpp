@@ -2,6 +2,8 @@
 // (body matched in ui/free_ui.cpp; same layout as the grid map object).
 #pragma once
 
+#include "Function.hpp"
+
 class S47D9F0 {
 public:
     char pad_00[0x8];

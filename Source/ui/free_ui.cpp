@@ -1999,11 +1999,6 @@ public:
     char pad_00[0xc];
     char Get_4CF6F0();
 };
-class S47D9F0 {
-public:
-    char pad_00[0x8];
-    int Get_47D9F0();
-};
 class S4A2060 {
 public:
     char pad_00[0x1c];
@@ -2013,11 +2008,6 @@ MATCH_FUNC(0x4CF6F0)
 char S4CF6F0::Get_4CF6F0()
 {
     return *(char*)((char*)this + 0xc);
-}
-MATCH_FUNC(0x47D9F0)
-int S47D9F0::Get_47D9F0()
-{
-    return *(int*)((char*)this + 0x8);
 }
 // 0x49F620 (C_cluster_49F630::Get_49F620) lives in ui/C_cluster_49F630.cpp.
 MATCH_FUNC(0x4A2060)
