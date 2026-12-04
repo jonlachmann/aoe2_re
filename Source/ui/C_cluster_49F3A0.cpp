@@ -1,37 +1,10 @@
 // C_cluster_49F3A0 — TObPool, the obstruction manager's node pool (owned at
 // ob manager +0x1C4, see ui/C_cluster_49B030.cpp): blocks of 0x40-byte nodes
 // handed out in order, with a free list (next at node +0x0C). Release
-// 0x49F480 is matched in free_ui.cpp (S49F480::Insert_49F480).
-#include "Function.hpp"
+#include "C_cluster_49F3A0.hpp"
 
 extern void* __cdecl sub_5F8F60(int n);                     // operator new / malloc
 extern void __cdecl sub_5F90B0(void* p);                    // operator delete / free
-
-struct TObPoolNode {                      // 0x40 bytes
-    char pad_00[0xC];
-    TObPoolNode* next_C;                  // +0x0C free-list link
-    char pad_10[0x40 - 0x10];
-};
-
-class TObPool {
-public:
-    TObPoolNode** blocks_0;               // +0x00
-    int* sizes_4;                         // +0x04 nodes per block
-    int count_8;                          // +0x08 blocks in use
-    int cap_C;                            // +0x0C block slots
-    TObPoolNode* free_10;                 // +0x10 free list
-    int curBlock_14;                      // +0x14 next fresh block (-1 none)
-    int curIdx_18;                        // +0x18 next fresh node in it
-    int total_1C;                         // +0x1C
-    int avail_20;                         // +0x20
-    int grow_24;                          // +0x24 nodes per new block
-
-    TObPool* Ctor_49F250(int n, int grow);
-    void Dtor_49F2A0();
-    void Grow_49F2F0(int n);
-    void AddBlock_49F3A0(int n);
-    TObPoolNode* Alloc_49F410();
-};
 
 // 0x49F250 — empty pool with 8 block slots and a first block of n nodes.
 MATCH_FUNC(0x49F250)
@@ -131,4 +104,13 @@ TObPoolNode* TObPool::Alloc_49F410()
             curBlock_14 = -1;
     }
     return p;
+}
+
+// 0x49F480 — return a node to the free list (node +0x0C becomes the old head).
+MATCH_FUNC(0x49F480)
+void TObPool::Insert_49F480(TObPoolNode* p)
+{
+    p->next_C = free_10;
+    free_10 = p;
+    ++avail_20;
 }
