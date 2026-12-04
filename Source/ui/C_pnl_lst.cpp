@@ -19,10 +19,6 @@ public:
     void Set_4B8C30(int a, int b, int c, int d, int e);
 };
 #include "ui/S4BD5A0.hpp"
-class S4BD490 {
-public:
-    int M_4BD490();
-};
 #include "ui/S4BD5E0.hpp"
 
 class C_vt622744 {
@@ -934,7 +930,7 @@ int C_vt622744::M_4B2A90()
 MATCH_FUNC(0x4B2A50)
 int C_vt622744::M_4B2A50()
 {
-    return field_100 ? ((S4BD490*)field_100)->M_4BD490() : 0;
+    return field_100 ? ((C_pnl_lst*)field_100)->M_4BD490() : 0;
 }
 
 MATCH_FUNC(0x4B6840)
@@ -955,6 +951,29 @@ void C_pnl_lst::M_4BCEB0(short v)
 {
     field_104 = v;
     Other_4BBD30(1);
+}
+
+// 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
+MATCH_FUNC(0x4BCE80)
+int C_pnl_lst::M_4BCE80()
+{
+    return M_4BD490();
+}
+
+// 0x4BD3E0 — -1 when the +0xFC row word is 0, else the signed +0x104 word.
+MATCH_FUNC(0x4BD3E0)
+int C_pnl_lst::M_4BD3E0()
+{
+    if (field_fc == 0)
+        return -1;
+    return field_104;
+}
+
+// 0x4BD490 — dispatch the +0x104 row word through virtual slot +0x11C.
+MATCH_FUNC(0x4BD490)
+int C_pnl_lst::M_4BD490()
+{
+    return (int)slot_71(field_104);
 }
 
 // 0x4BAE20 — panel-list slot +0xF4: drive slot +0x120, then either re-add the

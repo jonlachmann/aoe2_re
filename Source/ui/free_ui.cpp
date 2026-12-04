@@ -5,6 +5,7 @@
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "ui/C_vt622060.hpp"   // panel base C_vt621F6C + panel_ez C_vt622060
+#include "ui/C_pnl_lst.hpp"
 
 extern int g_66e3ec;
 extern int g_66e3f0;
@@ -2409,25 +2410,6 @@ void S4B84F0::M_4B84F0(int v)
     Vat_20(1);
 }
 
-// sub_4BD3E0 (VA 0x4BD3E0) - member: -1 when the word at +0xfc is 0, else
-// the signed word at +0x104.
-class S4BD3E0 {
-public:
-    char pad_00[0xfc];
-    short field_fc;
-    char pad_0fe[0x104 - 0xfe];
-    short field_104;
-    int M_4BD3E0();
-};
-
-MATCH_FUNC(0x4BD3E0)
-int S4BD3E0::M_4BD3E0()
-{
-    if (field_fc == 0)
-        return -1;
-    return field_104;
-}
-
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
 class S4BD400 {
@@ -2449,92 +2431,6 @@ int S4BD400::M_4BD400(int v)
         i++;
     }
     return -1;
-}
-
-// sub_4BD490 (VA 0x4BD490) - member: calls virtual slot 0x11c with the signed
-// word at +0x104 as its single argument.
-class S4BD490 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vt_8();
-    virtual void Vt_9();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();
-    virtual void Vt_53();
-    virtual void Vt_54();
-    virtual void Vt_55();
-    virtual void Vt_56();
-    virtual void Vt_57();
-    virtual void Vt_58();
-    virtual void Vt_59();
-    virtual void Vt_60();
-    virtual void Vt_61();
-    virtual void Vt_62();
-    virtual void Vt_63();
-    virtual void Vt_64();
-    virtual void Vt_65();
-    virtual void Vt_66();
-    virtual void Vt_67();
-    virtual void Vt_68();
-    virtual void Vt_69();
-    virtual void Vt_70();
-    virtual int Vat_11c(int v);
-
-    int M_4BD490();
-};
-
-MATCH_FUNC(0x4BD490)
-int S4BD490::M_4BD490()
-{
-    return Vat_11c(*(short*)((char*)this + 0x104));
 }
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
@@ -2781,14 +2677,10 @@ void S501AF0::M_501AF0()
 
 // sub_51CE40 (VA 0x51CE40) - member: field_844 <- M_4BD3E0() of the object at
 // +0x800.
-class C4BD3E0 {
-public:
-    int M_4BD3E0();
-};
 class S51CE40 {
 public:
     char pad_00[0x800];
-    C4BD3E0* field_800;
+    C_pnl_lst* field_800;
     char pad_804[0x844 - 0x804];
     int field_844;
     void M_51CE40();
@@ -3431,7 +3323,6 @@ void S4C8222::Init_4C8222(int unused)
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 void sub_487300();
 void sub_4A7690();
-void sub_4BD490();
 
 MATCH_FUNC(0x4872F0)
 void sub_4872F0()
@@ -3443,12 +3334,6 @@ MATCH_FUNC(0x4A6ED0)
 void sub_4A6ED0()
 {
     sub_4A7690();
-}
-
-MATCH_FUNC(0x4BCE80)
-void sub_4BCE80()
-{
-    sub_4BD490();
 }
 
 // 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
@@ -5228,7 +5113,7 @@ int Sc4B26F0::M_4B26F0()
 class Sc4B29F0 {
 public:
     char pad_00[0x100];
-    S4BD3E0* field_100;           // +0x100
+    C_pnl_lst* field_100;         // +0x100
     int M_4B29F0();
 };
 MATCH_FUNC(0x4B29F0)
