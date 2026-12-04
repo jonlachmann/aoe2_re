@@ -72,6 +72,9 @@ public:
     void Other_4BCF90(int a1, int a2, int a3);
 
     int M_4B6840(int v);
+    int M_4BD3E0();
+    void M_4BCED0(int a1);
+    int M_4BD490();
     void M_4BCEB0(short v);
     int M_4BCE60();
     void M_4BAE20(int* a1, short a2);

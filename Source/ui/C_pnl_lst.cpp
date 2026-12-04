@@ -103,6 +103,8 @@ public:
     void M_4B1E60(int v);
     int M_4B2910(int a1, int a2);
     int M_4B2940(int a1, int a2);
+    void M_4B2740(int a1);
+    void M_4B2860(int a1);
     void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);
     void M_4B2810(int v);
     void M_4B2AD0();
@@ -808,6 +810,39 @@ int C_vt622744::M_4B2940(int a1, int a2)
     if (field_100 != 0)
         return ((C_cluster_4BAE20*)field_100)->M_4BCFE0(a1, a2);
     return 0;
+}
+
+// 0x4B2740 — choose the +0x100 row owner's row (via 0x4B6840), store its
+// 0x4BD3E0 signed row word at +0x10C, then when the +0xF8 node chain exists
+// dispatch owner slot +0x11C with that row and pass the result + 0 to the
+// chain's slot +0xFC.
+MATCH_FUNC(0x4B2740)
+void C_vt622744::M_4B2740(int a1)
+{
+    if (field_100 != 0)
+    {
+        ((C_pnl_lst*)field_100)->M_4B6840(a1);
+        short v = (short)((C_pnl_lst*)field_100)->M_4BD3E0();
+        field_10c = v;
+        if (field_f8 != 0)
+            ((C_pnl_lst*)field_f8)->slot_63(
+                (int)((C_pnl_lst*)field_100)->slot_71(v), 0);
+    }
+}
+
+// 0x4B2860 — pass the capture arg to the +0x100 owner's 0x4BCED0 path, then
+// when the +0xF8 chain exists dispatch owner 0x4BD490 and pass the result + 0
+// to the chain's slot +0xFC.
+MATCH_FUNC(0x4B2860)
+void C_vt622744::M_4B2860(int a1)
+{
+    if (field_100 != 0)
+    {
+        ((C_pnl_lst*)field_100)->M_4BCED0(a1);
+        if (field_f8 != 0)
+            ((C_pnl_lst*)field_f8)->slot_63(
+                ((C_pnl_lst*)field_100)->M_4BD490(), 0);
+    }
 }
 
 // 0x4B27C0 — slot +0xD4 (tab links) override: run the base 0x4A2040 link
