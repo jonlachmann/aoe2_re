@@ -25,6 +25,32 @@ TLoad62B224_598F10::TLoad62B224_598F10(S4781E0* src, int copy)
     }
 }
 
+// 0x598FB0 — load ctor of vtable 0x62B224 over the 0x621200 type-10 base:
+// base load ctor 477DF0(fd,tbl2,tbl3,0) inside the EH frame, literal derived
+// vtable store, then when load is set the base load 4781E0(fd,tbl2,tbl3) and
+// +4=0xF.
+class TBase62B224Load {
+public:
+    TBase62B224Load(int fd, void** tbl2, void** tbl3)
+        { ((S4781E0*)this)->Ctor_477DF0(fd, tbl2, tbl3, 0); }
+    ~TBase62B224Load();
+};
+TBase62B224Load::~TBase62B224Load() {}
+class TLoad62B224_598FB0 : public TBase62B224Load {
+public:
+    TLoad62B224_598FB0(int fd, void** tbl2, void** tbl3, int load);
+};
+MATCH_FUNC(0x598FB0)
+TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, void** tbl2, void** tbl3, int load)
+    : TBase62B224Load(fd, tbl2, tbl3)
+{
+    *(int*)this = 0x62b224;
+    if (load) {
+        ((S4781E0*)this)->Load_4781E0(fd, tbl2, tbl3);
+        *(char*)((char*)this + 4) = 0xf;
+    }
+}
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 

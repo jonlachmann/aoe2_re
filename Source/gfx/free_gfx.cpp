@@ -1409,6 +1409,41 @@ void S461CA0::M_461CA0(char* a1)
     ((T45F6F0_461CA0*)field_00)->Other_45F6F0(0, 0x100, a1);
 }
 #include "gfx/T45EDE0Sub.hpp"
+// 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
+// entries (or 32 more than now when n only just outgrows it), keeping the
+// old entries. Returns 0 when the allocation fails.
+// WIP: only diff is a register swap (original: count in ebx, new table in edi;
+// ours the reverse). Tried ternary/||/&&/nested-if forms, reassigning n, local
+// declaration orders, while loop, operator new, delete[], swapped loop tests.
+class S440A20 {
+public:
+    void** data_00;               // +0x00
+    int count_04;                 // +0x04
+    int pad_08;
+    int cap_0c;                   // +0x0C
+    int Grow_440A20(int n);
+};
+WIP_FUNC(0x440A20)
+int S440A20::Grow_440A20(int n)
+{
+    int c;
+    if (n >= cap_0c) {
+        c = cap_0c + 32;
+        if (c <= n)
+            c = n;
+    } else
+        c = n;
+    void** p = new void*[c];
+    if (p == 0)
+        return 0;
+    for (int i = 0; i < cap_0c && i < c; i++)
+        p[i] = data_00[i];
+    delete data_00;
+    data_00 = p;
+    cap_0c = c;
+    return 1;
+}
+
 
 // 0x440A90 — constructor body of the 0xCEC logging/device object (vtable
 // 0x61E948). It clears the +0x04/+0x10/+0x1C/+0x20/+0x24/+0x28/+0x2C scalars and
