@@ -557,9 +557,84 @@ extern int g_652a64;   // "1.02"
 
 class T462C10 {
 public:
-    char pad_00[0x11c];
+    char name_00[0x100];        // +0x000
+    int field_100;              // +0x100
+    int field_104;              // +0x104
+    char* flags_108;            // +0x108 allocated at field_104 bytes
+    int field_10c;              // +0x10C cursor
+    int field_110;              // +0x110
+    int field_114;              // +0x114
+    int field_118;              // +0x118
+
     T462C10(int fd, int a2, int a3);
+    int Get_463260();
+    char M_463130(int a1, int a2);
+    void M_463270();
+    char M_4632D0(int a1);
+    int M_4631D0(int a1, int a2);
 };
+
+// 0x463130 — select index a1 into field_100 for this record when a1 is inside
+// [field_104) and, for the flagged form (a2 == 0), the flag byte is 1; the
+// cursor field_10c caps the stored index.
+MATCH_FUNC(0x463130)
+char T462C10::M_463130(int a1, int a2)
+{
+    if (a2 == 0)
+    {
+        if (a1 >= field_104 || flags_108[a1] == 0)
+            return 0;
+        if (a1 > field_10c)
+        {
+            field_100 = field_10c;
+            return 1;
+        }
+    }
+    else
+    {
+        if (a1 < field_104)
+        {
+            field_100 = a1;
+            return 1;
+        }
+        return 0;
+    }
+    field_100 = a1;
+    return 1;
+}
+
+// 0x463270 — commit the current selection: flag it 1, advance the cursor
+// field_10c through 0x463130 and then either flag the cursor 2 or pull the
+// cursor back to field_104 - 1.
+MATCH_FUNC(0x463270)
+void T462C10::M_463270()
+{
+    if (field_100 <= -1)
+        return;
+    flags_108[field_100] = 1;
+    int i = field_100;
+    if (field_10c <= i)
+    {
+        i++;
+        field_10c = i;
+        M_463130(i, 0);
+    }
+    int c;
+    c = field_10c;
+    if (c >= field_104)
+        field_10c = field_104 - 1;
+    else
+        flags_108[c] = 2;
+}
+
+// 0x4632D0 — report whether index a1 is inside [field_104) and its flag is 1.
+MATCH_FUNC(0x4632D0)
+char T462C10::M_4632D0(int a1)
+{
+    if (a1 > -1 && a1 < field_104 && flags_108[a1] == 1)
+        return 1;
+    return 0;
+}
 
 struct T463320Slot {
     int field_00;          // +0x00
@@ -929,19 +1004,19 @@ void S45AEF0::M_45AEF0(int a, int b, int c)
 
 // sub_464490 (VA 0x464490) - member: tail-calls the entry at field_100 in the
 // two tables 0x10c/0x114, -1 when the index is invalid or the flag slot is 0.
-class T463260 {
-public:
-    int Other_463260();
-};
 class S464490 {
 public:
     char pad_00[0x100];
     int index_100;
     char pad_104[0x10c - 0x104];
-    T463260** arr_10c;
+    T462C10** arr_10c;
     char pad_110[0x114 - 0x110];
     int* flags_114;
     int M_464490();
+    char M_4644C0(int a1, int a2);
+    int M_464500(int a1, int a2);
+    void M_464530();
+    char M_464550(int a1);
 };
 
 MATCH_FUNC(0x464490)
@@ -952,7 +1027,42 @@ int S464490::M_464490()
         return -1;
     if (flags_114[i] == 0)
         return -1;
-    return arr_10c[i]->Other_463260();
+    return ((S46GetBulk*)arr_10c[i])->Get_463260();
+}
+
+MATCH_FUNC(0x4644C0)
+char S464490::M_4644C0(int a1, int a2)
+{
+    int i = index_100;
+    if (i > -1 && flags_114[i] != 0)
+        return arr_10c[i]->M_463130(a1, a2);
+    return 0;
+}
+
+MATCH_FUNC(0x464500)
+int S464490::M_464500(int a1, int a2)
+{
+    int i = index_100;
+    if (i > -1)
+        return arr_10c[i]->M_4631D0(a1, a2);
+    return 0;
+}
+
+MATCH_FUNC(0x464530)
+void S464490::M_464530()
+{
+    int i = index_100;
+    if (i > -1)
+        arr_10c[i]->M_463270();
+}
+
+MATCH_FUNC(0x464550)
+char S464490::M_464550(int a1)
+{
+    int i = index_100;
+    if (i > -1)
+        return arr_10c[i]->M_4632D0(a1);
+    return 0;
 }
 
 // 0x4647C0 — constructor body (returns this) of the record-table file: clear the header, copy the
