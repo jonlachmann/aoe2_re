@@ -160,6 +160,18 @@ int C_pnl_pic::M_4B81C0()
 // set, then clear all three.
 class T4B83D0Obj210 {
 public:
+    int field_00;
+    int field_04;
+    int field_08;
+    int field_0c;
+    int field_10;
+    int field_14;
+    int field_18;
+    short field_1c;
+    short field_1e;
+    int field_20;
+    T4B83D0Obj210* Init_4A9AE0(int a1, int a2, int a3, int a4, int a5);
+    void M_4A9D80(int a1, int a2, int a3, int a4, int a5);
     void M_4A9CA0();
 };
 extern void __cdecl sub_5F90B0(void* p);
@@ -167,6 +179,23 @@ extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern int __cdecl sub_5FCB40(void* dst, void* src, int n);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern void __cdecl FreeGlobal_446E70(void* p);
+
+// 0x4A9AE0 — initialise the 0x24 bitmap object: zero +0x00..+0x18, word +0x1c = 1,
+// then run the 0x4A9D80 setup with the five arguments; returns this.
+MATCH_FUNC(0x4A9AE0)
+T4B83D0Obj210* T4B83D0Obj210::Init_4A9AE0(int a1, int a2, int a3, int a4, int a5)
+{
+    field_00 = 0;
+    field_04 = 0;
+    field_08 = 0;
+    field_0c = 0;
+    field_10 = 0;
+    field_14 = 0;
+    field_18 = 0;
+    field_1c = 1;
+    M_4A9D80(a1, a2, a3, a4, a5);
+    return this;
+}
 
 // 0x4A9CA0 — destroy the 0x24 bitmap object: if +0x10 (mode) is nonzero, free
 // the +0x0c detail structure (its +0x14 bits when the +0 field is set) then the
