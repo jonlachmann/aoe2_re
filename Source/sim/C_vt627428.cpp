@@ -1133,11 +1133,11 @@ public:
 // WIP: same size/shape; VC6 hoists `mov edx,[esp+4]` before the 0x66 compare
 // and pushes that edx, while the original loads inside the branch and
 // reloads arg1 into eax. Tried float/int arg, int/float bit forms.
-WIP_FUNC(0x5339E0)
+MATCH_FUNC(0x5339E0)
 void C_vt627428::M_5339E0(int a1, char a2)
 {
     if (a2 == 0x66)
-        field_198 = a1;
+        field_198 = *(volatile int*)&a1;
     ((T5339Call*)this)->M_52A5A0(a1, a2);
 }
 
