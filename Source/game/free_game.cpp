@@ -1155,12 +1155,6 @@ void S43SetImmBulk::Set_43F9B0()
 #include "game/Sc439CB0.hpp"
 #include "game/T43A410.hpp"
 
-MATCH_FUNC(0x438620)
-void S438120::SetInt_438620(int v)
-{
-    field_118 = v;
-}
-
 MATCH_FUNC(0x43A070)
 void Sc439CB0::SetInt_43A070(int v)
 {
@@ -2431,51 +2425,6 @@ public:
     void Hook_4308C0();
 #endif
 };
-
-// 0x438120 — constructor of the 0x1168 object stored at screen +0x15F8.
-// Seeds the 0x108 parent pointer and the +0x118..+0x240 counters, fills the
-// five 10-entry per-slot arrays and the 10x20 +0x244 table (0x1E), then `new`s
-// two 0x2BC 0x4BEF50 panels into +0x104/+0x100 (EH states 0/1 -> the 0x4BEF50
-// call is an out-of-line constructor).
-MATCH_FUNC(0x438120)
-S438120* S438120::Init_438120(int a1)
-{
-    field_108 = a1;
-    field_11c = 10;
-    field_214 = 10;
-    field_118 = 1;
-    field_134 = 0;
-    field_224 = 0;
-    field_238 = 0;
-    field_23c = 0;
-    field_124 = 0;
-    field_12c = 0x5a;
-    field_218 = 0x5a;
-    field_138 = 0;
-    field_128 = 0x1f4;
-    field_228 = 0;
-    field_22c = 0;
-    field_230 = 0;
-    field_234 = 0;
-    field_140 = 0;
-    field_120 = 0;
-    field_130 = 0;
-    for (int i = 0; i < 10; i++)
-    {
-        arr_144[i] = 0x1e;
-        arr_16c[i] = 0;
-        arr_1a8[i] = 0;
-        arr_1bc[i] = 0;
-        arr_1e4[i] = 0;
-        for (int j = 0; j < 20; j++)
-            arr_244[i][j] = 0x1e;
-    }
-    field_240 = 0;
-    field_20c = 0x1f4;
-    field_104 = new S4BEF50;
-    field_100 = new S4BEF50;
-    return this;
-}
 
 // 0x425750 — main-menu screen constructor (2322 bytes). Faithful body (non-
 // MATCHED_NATIVE): clears the record arrays, copies the rect arg to +0x12EC and
