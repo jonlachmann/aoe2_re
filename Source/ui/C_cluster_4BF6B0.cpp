@@ -4,6 +4,161 @@
 class S47D9F0 { public: int Get_47D9F0(); };
 class C_cluster_47DA00 { public: int Get_47DA00(); };
 
+extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern void __cdecl sub_5F90B0(void* p);
+
+// The child payload destroys through virtual slot +0 with argument 1.
+class TVt4BF2A0 {
+public:
+    virtual void slot_00(int a1);
+};
+
+// 0x4BF280 — scalar deleting destructor over the vtable 0x62363C view.
+MATCH_FUNC(0x4BF280)
+C_cluster_4BF6B0* C_cluster_4BF6B0::D_4BF280(int flags)
+{
+    D_4BF2A0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x4BF2A0 — clear the literal vtable 0x62363C, destroy every +0x08 child
+// payload through virtual slot +0, then unregister from the +0x04 owner
+// (freeing pools) or just clear them; both zero map/tiles/width/height.
+MATCH_FUNC(0x4BF2A0)
+void C_cluster_4BF6B0::D_4BF2A0()
+{
+    GridLink4BF6B0* l = children;
+    *(int*)this = 0x62363c;
+    while (l)
+    {
+        C_cluster_4BF6B0* o = l->obj;
+        if (o)
+            ((TVt4BF2A0*)o)->slot_00(1);
+        l = children;
+    }
+    if (!field_04)
+    {
+        Clear_4BF590();
+        map = 0;
+        tiles = 0;
+        width = 0;
+        height = 0;
+        return;
+    }
+    ((C_cluster_4BF6B0*)field_04)->Remove_4BF450(this);
+    pool_28 = 0;
+    pool_2c = 0;
+    cells_30 = 0;
+    rows = 0;
+    map = 0;
+    tiles = 0;
+    width = 0;
+    height = 0;
+}
+
+// 0x4BF410 — prepend a child object to the +0x08 GridLink list, returning
+// false for a null payload.
+MATCH_FUNC(0x4BF410)
+char C_cluster_4BF6B0::AddChild_4BF410(void* obj)
+{
+    if (!obj)
+        return 0;
+    GridLink4BF6B0* l = (GridLink4BF6B0*)sub_5F8FF0(1, 8);
+    l->next = children;
+    l->obj = (C_cluster_4BF6B0*)obj;
+    children = l;
+    return 1;
+}
+
+// 0x4BF450 — unlink the child GridLink whose +0 payload equals obj and free it.
+// WIP (57 bytes exact): only the pointer-walk register assignment is rotated —
+// original keeps cur in ecx and the link pointer in eax, ours the reverse.
+WIP_FUNC(0x4BF450)
+char C_cluster_4BF6B0::Remove_4BF450(void* obj)
+{
+    GridLink4BF6B0* gone = 0;
+    GridLink4BF6B0* n = children;
+    if (n)
+    {
+        if (n->obj == (C_cluster_4BF6B0*)obj)
+        {
+            gone = n;
+            n = gone->next;
+            children = n;
+        }
+        else
+        {
+            GridLink4BF6B0** pp = &n->next;
+            GridLink4BF6B0* cur = n->next;
+            if (!cur)
+                return 0;
+            while (cur)
+            {
+                if (cur->obj == (C_cluster_4BF6B0*)obj)
+                {
+                    gone = cur;
+                    cur = gone->next;
+                    *pp = cur;
+                }
+                pp = &(*pp)->next;
+                cur = *pp;
+            }
+        }
+    }
+    if (gone)
+    {
+        sub_5F90B0(gone);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x4BF4B0 — allocate the width*height grid (+0x28), the per-row grid
+// addresses (+0x2C), the width*height 0x18 nodes (+0x30) and their row
+// pointers (+0x34); stamp each node +0/+4 with the column/row index.
+MATCH_FUNC(0x4BF4B0)
+void C_cluster_4BF6B0::InitGrid_4BF4B0()
+{
+    int i;
+    int j;
+    pool_28 = (int*)sub_5F8FF0(width * height, 1);
+    pool_2c = (int*)sub_5F8FF0(height, 4);
+    for (i = 0; i < height; i++)
+        pool_2c[i] = (int)((char*)pool_28 + i * width);
+    cells_30 = (int*)sub_5F8FF0(width * height, 0x18);
+    rows = (GridNode4BF6B0**)sub_5F8FF0(height, 4);
+    for (i = 0; i < height; i++)
+        rows[i] = (GridNode4BF6B0*)((char*)cells_30 + i * width * 0x18);
+    for (i = 0; i < height; i++)
+    {
+        for (j = 0; j < width; j++)
+        {
+            rows[i][j].a = j;
+            rows[i][j].b = i;
+        }
+    }
+}
+
+// 0x4BF590 — free and zero the four pooled pointers at +0x28..+0x34.
+MATCH_FUNC(0x4BF590)
+void C_cluster_4BF6B0::Clear_4BF590()
+{
+    if (pool_28)
+        sub_5F90B0(pool_28);
+    pool_28 = 0;
+    if (pool_2c)
+        sub_5F90B0(pool_2c);
+    pool_2c = 0;
+    if (cells_30)
+        sub_5F90B0(cells_30);
+    cells_30 = 0;
+    if (rows)
+        sub_5F90B0(rows);
+    rows = 0;
+}
+
 MATCH_FUNC(0x4BF5F0)
 void C_cluster_4BF6B0::Propagate_4BF5F0()
 {

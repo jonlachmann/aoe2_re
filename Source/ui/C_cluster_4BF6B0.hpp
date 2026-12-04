@@ -41,9 +41,18 @@ public:
     int height;                  // +0x18
     int width_m1;                // +0x1C
     int height_m1;               // +0x20
-    int pad_24[4];               // +0x24
+    char pad_24[4];              // +0x24
+    int* pool_28;                // +0x28
+    int* pool_2c;                // +0x2C
+    int* cells_30;               // +0x30
     GridNode4BF6B0** rows;       // +0x34
 
+    C_cluster_4BF6B0* D_4BF280(int flags);
+    void D_4BF2A0();
+    char AddChild_4BF410(void* obj);
+    char Remove_4BF450(void* obj);
+    void InitGrid_4BF4B0();
+    void Clear_4BF590();
     void Propagate_4BF5F0();
     void SetMap_4BF610(void* m);
     void Set_4BF6B0(int* out);

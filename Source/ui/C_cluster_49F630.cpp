@@ -10,6 +10,17 @@ int C_cluster_49F630::Get_49F620()
     return current_10;
 }
 
+// 0x49F630 — find the registered panel by name and return the node's key
+// pointer as an int, or 0 when the scan misses.
+MATCH_FUNC(0x49F630)
+int C_cluster_49F630::M_49F630(const char* name)
+{
+    S49FA50Node* n = M_49FA50(name);
+    if (n != 0)
+        return (int)n->field_0;
+    return 0;
+}
+
 // 0x49F650 — when the 0x49FA50 name scan misses, allocate a 0x0C-byte node,
 // record the key object, register it through 0x5BE8D0(0) and splice it into
 // the circular list at +0x14 (previous/next pair around the head) before
