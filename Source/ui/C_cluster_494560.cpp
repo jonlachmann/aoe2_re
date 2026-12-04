@@ -56,6 +56,7 @@ public:
     void M_4A70C0();
     void M_4A72F0(TPtList_4A6E60* other);
     int Reserve_4A7580(int n);
+    void Clear_4A7690();
 };
 
 extern void* __cdecl sub_5F8F60(int n);
@@ -240,4 +241,23 @@ int TPtList_4A6E60::Reserve_4A7580(int a1)
     cap_10 = a1;
     data_14 = p;
     return 1;
+}
+
+// 0x4A7690 — clear the list: free the point buffer and the secondary index,
+// then zero count/cap/index count/state.
+MATCH_FUNC(0x4A7690)
+void TPtList_4A6E60::Clear_4A7690()
+{
+    if (data_14) {
+        sub_5F90B0(data_14);
+        data_14 = 0;
+    }
+    count_0c = 0;
+    cap_10 = 0;
+    if (field_30) {
+        sub_5F90B0(field_30);
+        field_30 = 0;
+    }
+    field_2c = 0;
+    field_28 = 0;
 }
