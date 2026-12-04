@@ -50,7 +50,9 @@ public:
     S438120* Init_438120(int a1);
     void M_438550(unsigned int player, int a2, int a3);
     void M_438590(unsigned int player, unsigned int a2);
+    void M_4385F0(int a1, int a2, int a3);
     int Get_438630();
+    int M_438640();
     int Get_438680();
     int M_438690();
     void M_4386A0();

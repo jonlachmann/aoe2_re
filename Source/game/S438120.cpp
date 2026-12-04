@@ -111,11 +111,35 @@ void S438120::M_438590(unsigned int player, unsigned int a2)
     M_438840(player, a2);
 }
 
+// 0x4385F0 — seed the next limits into +0x120/+0x130/+0x140, unless a budget
+// window is already pending.
+MATCH_FUNC(0x4385F0)
+void S438120::M_4385F0(int a1, int a2, int a3)
+{
+    if (field_140)
+        return;
+    field_120 = a1;
+    field_130 = a2;
+    field_140 = a3;
+}
+
 // 0x438630 — getter for +0x238.
 MATCH_FUNC(0x438630)
 int S438120::Get_438630()
 {
     return field_238;
+}
+
+// 0x438640 — set the +0x23C flag, then when the comm check passes raise the
+// +0x12C limit to at least 30; returns the (possibly raised) limit.
+MATCH_FUNC(0x438640)
+int S438120::M_438640()
+{
+    field_23c = 1;
+    if (((C66451CComm*)field_108)->M_42F620()
+        && (unsigned int)field_12c < 0x1e)
+        field_12c = 0x1e;
+    return field_12c;
 }
 
 // 0x438680 — getter for +0x124.
