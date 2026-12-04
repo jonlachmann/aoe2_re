@@ -2,6 +2,9 @@
 #include "matched_mem.h"
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, int);
+extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
+
+#pragma intrinsic(strcpy, strcat)
 
 // The +0x100/+0x104 objects are the 0x2BC UI-state panels (0x4BEF50); the
 // +0x2A4 field at that offset is refreshed by 0x4BF110.
@@ -148,3 +151,26 @@ char* S438120::M_438A40(int player)
                rem, a, b, prod, elapsed);
     return (char*)ADDR(0x6654a0);
 }
+
+// 0x438950 — rebuild the object's leading player summary string: copy the
+// 0x650FEC header, then for each accepted player 1..9 format (0x650FE4,
+// player, arr_144[player]) into a 24-byte local buffer and append it; returns
+// this.
+MATCH_FUNC(0x438950)
+S438120* S438120::M_438950()
+{
+    strcpy((char*)this, (char*)ADDR(0x650fec));
+    int* p = &arr_144[1];
+    unsigned int i = 1;
+    do {
+        if (((C66451CComm*)field_108)->M_42D610(i)) {
+            char buf[24];
+            sub_5FCE14_4(buf, (char*)ADDR(0x650fe4), i, *p);
+            strcat((char*)this, buf);
+        }
+        i++;
+        p++;
+    } while (i <= 9);
+    return this;
+}
+#pragma function(strcpy, strcat)
