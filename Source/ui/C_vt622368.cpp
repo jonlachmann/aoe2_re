@@ -346,6 +346,21 @@ void C_vt622368::AddAttr_4AC310(short i, float v, int unused)
     }
 }
 
+// 0x4AC420 — index the +0x74 type-record table by the signed short id and,
+// when the record exists, store the arg byte through 0x47A910 (at +0x5A when
+// the +0x5B flag is clear).
+class S47A910 {
+public:
+    void M_47A910(unsigned char v);
+};
+MATCH_FUNC(0x4AC420)
+void C_vt622368::M_4AC420(short id, int v)
+{
+    S622368Obj* o = objs[id];
+    if (o != 0)
+        ((S47A910*)o)->M_47A910((unsigned char)v);
+}
+
 MATCH_FUNC(0x4AC440)
 void C_vt622368::M_4AC440()
 {

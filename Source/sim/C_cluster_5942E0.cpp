@@ -1,5 +1,47 @@
 #include "C_cluster_5942E0.hpp"
 
+// 0x595380 — scan the 0x90-stride table at +0x04 (count byte +0x00) for the
+// entry whose first dword equals a1; return that entry or 0.
+// WIP: same register-rotation plateau as 595420 below.
+WIP_FUNC(0x595380)
+S595380Rec* C_cluster_5942E0::Find_595380(int a1)
+{
+    S595380Rec* res = 0;
+    int n = count_0;
+    int i = 0;
+    if (n > 0)
+    {
+        S595380Rec* base = arr_4;
+        for (; i < n; i++)
+        {
+            if (base[i].field_0 == a1)
+                return &base[i];
+        }
+    }
+    return res;
+}
+
+// 0x5953D0 — scan the 0x88-stride table at +0x0C (count byte +0x08) for the
+// entry whose first dword equals a1; return that entry or 0.
+// WIP: same register-rotation plateau as 595420 below.
+WIP_FUNC(0x5953D0)
+S5953D0Rec* C_cluster_5942E0::Find_5953D0(int a1)
+{
+    S5953D0Rec* res = 0;
+    int n = count_8;
+    int i = 0;
+    if (n > 0)
+    {
+        S5953D0Rec* base = arr_c;
+        for (; i < n; i++)
+        {
+            if (base[i].field_0 == a1)
+                return &base[i];
+        }
+    }
+    return res;
+}
+
 // 0x595420 — scan the 0x7C-stride table at +0x14 (count byte +0x10) for the
 // entry whose first dword equals a1; return that entry or 0.
 // WIP (64 vs 66): loop/return shape matches, but the register assignment is

@@ -214,6 +214,7 @@ public:
     int M_4AB200(int v);
     void SetAttr_4AC250(short i, float v);
     void AddAttr_4AC310(short i, float v, int unused);
+    void M_4AC420(short i, int v);
     void M_4AC440();
     void Notify_4ACFC0(short id, short cls, int a, short b);
     void Notify_4AD150(short id, short cls, int a, short b);
