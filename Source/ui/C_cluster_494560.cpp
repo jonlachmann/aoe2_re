@@ -40,13 +40,20 @@ public:
     int field_1c;                 // +0x1C
     TFlags20 flags_20;            // +0x20
     int grow_24;                  // +0x24 initial capacity
-    int field_28, field_2c, field_30;
+    int field_28;                 // +0x28
+    int field_2c;                 // +0x2C secondary index count
+    int* field_30;                // +0x30 secondary index buffer
 
     TPtList_4A6E60(int a1);
     TPt12 GetAt_4A6EE0(int i);
     int PushFront_4A6F50(const TPt12& p);
+    int M_4A7240(int a1);
+    int M_4A7270(int src, int count);
     int Reserve_4A7580(int n);
 };
+
+extern void* __cdecl sub_5F8F60(int n);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4A6E60 — constructor: empty array (grow step 4), flags from the three
 // globals, ring links to itself. The TFlags20 member ctor keeps the first
@@ -94,3 +101,34 @@ int TPtList_4A6E60::PushFront_4A6F50(const TPt12& p)
     return 1;
 }
 #endif
+
+// 0x4A7240 — linear search for a1 in the +0x30 index buffer of +0x2c dwords.
+MATCH_FUNC(0x4A7240)
+int TPtList_4A6E60::M_4A7240(int a1)
+{
+    for (int i = 0; i < field_2c; i++)
+        if (a1 == field_30[i])
+            return 1;
+    return 0;
+}
+
+// 0x4A7270 — replace the +0x30 index buffer: free the old one, allocate
+// count*4 bytes, copy from src, and store the count at +0x2c.
+MATCH_FUNC(0x4A7270)
+int TPtList_4A6E60::M_4A7270(int src, int count)
+{
+    if (src == 0 || count <= 0)
+        return 0;
+    if (field_30) {
+        sub_5F90B0(field_30);
+        field_30 = 0;
+    }
+    int n = count * 4;
+    field_2c = 0;
+    field_30 = (int*)sub_5F8F60(n);
+    if (!field_30)
+        return 0;
+    memcpy(field_30, (void*)src, n);
+    field_2c = count;
+    return 1;
+}
