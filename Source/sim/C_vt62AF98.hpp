@@ -1,17 +1,34 @@
-// C_vt62AF98 — vtable class 0x62AF98 (skeleton: Source/skeleton/sim/
-// C_vt62AF98_62AF98.h). This TU carries the 5-byte tail-jump thunk into the
-// thiscall target at 0x462850. The target is a placeholder until its class TU
-// carries the body.
+// C_vt62AF98 — vtable class 0x62AF98, the tech table shared with the body at
+// 0x4629C0 (C_vt62094C): +0x04 tech array (0x2C stride), +0x08 count. This TU
+// carries the 5-byte tail-jump thunk into 0x462850 and the per-tech effect applier.
 #pragma once
 
 #include "Function.hpp"
+
+class C_vt62B5A0;
 
 class T462850 {
 public:
     void Init_462850();
 };
 
+struct T595AE0Effect {           // 0xC bytes
+    unsigned char type_00;       // +0x00
+    char pad_01[0x8 - 1];
+    float v_08;                  // +0x08
+};
+
+struct T595AE0Tech {             // 0x2C bytes
+    char pad_00[0x24];
+    short effect_count_24;       // +0x24
+    T595AE0Effect* effects_28;   // +0x28
+};
+
 class C_vt62AF98 {
 public:
+    char pad_00[4];
+    T595AE0Tech* techs_04;       // +0x04
+    int count_08;                // +0x08
     void M_595AD0();
+    void M_595AE0(short id, C_vt62B5A0* p);
 };

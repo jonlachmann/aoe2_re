@@ -5,6 +5,7 @@
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "ui/C_vt621F6C.hpp"    // panel base Hook_4A1CD0
 #include "C_cluster_520720.hpp"
 #include <math.h>
 extern "C" int cv_ui_520cc0;
@@ -4445,6 +4446,16 @@ public:
     int f12dc; // 0x12dc
     void Redraw_4E00D0();
 };
+class S5ABD60Rec {
+public:
+    int x0;                  // +0x00
+    int y0;                  // +0x04
+    int w;                   // +0x08
+    int h;                   // +0x0C
+    char pad_10[0x18];
+    unsigned char b28;       // +0x28
+    char pad_29[0x3];        // to 0x2C
+};
 class C_tpnl_obj_5AAD10 {
 public:
     virtual void v_000();
@@ -4499,13 +4510,20 @@ public:
     virtual void v_0c4();
     virtual void v_0c8();
     virtual int v_0cc(int a, int b);
-    char pad_4[0x34];
+    char pad_4[0x0c - 0x04];
+    int f_c; // 0xc
+    int f_10; // 0x10
+    char pad_14[0x38 - 0x14];
     int f38; // 0x38
     char pad_3c[0x4];
     O5AADScr* f40; // 0x40
     char pad_44[0x28];
     int f6c; // 0x6c
-    char pad_70[0x7e0];
+    char pad_70[0x120 - 0x70];
+    S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
+    int f82c; // 0x82c
+    int f830; // 0x830
+    char pad_834[0x850 - 0x834];
     O5AADPlr* f850; // 0x850
     O5AADObj* f854; // 0x854
     char pad_858[0x4];
@@ -4560,6 +4578,9 @@ public:
     void SetObj_5A78A0(int o);
     void Refresh_5AB490();
     int HandleIdle_5AAD10();
+    void M_5ABD60();
+    int M_5ABD90(int a1, int a2);
+    int M_5AB860(int a1, int a2, int a3, int a4);
 };
 
 #ifndef MATCHED_NATIVE
@@ -4765,6 +4786,62 @@ tail:
     return 0;
     }
 #endif
+}
+
+// 0x5ABD60 — C_tpnl_obj: drop the selected +0x82C record when its +0x148
+// table byte has been cleared, then detach from the panel system.
+MATCH_FUNC(0x5ABD60)
+void C_tpnl_obj_5AAD10::M_5ABD60()
+{
+    if (f82c == -1)
+        return;
+    if (rec[f82c].b28)
+        return;
+    f82c = -1;
+    ((C_vt621F6C*)this)->Hook_4A1CD0();
+}
+
+// 0x5ABD90 — C_tpnl_obj: scan the 0x29 +0x120 records backwards for the
+// first flagged rect containing (a1,a2); return its index, else -1.
+// WIP: frame/rect order now identical; only the callee-saved assignment
+// rotates (orig ebx=a2 / ebp=i; ours ebp=a2 / ebx=i). Param-to-local copy,
+// reordered decls and full stack reloads all keep the rotation.
+WIP_FUNC(0x5ABD90)
+int C_tpnl_obj_5AAD10::M_5ABD90(int a1, int a2)
+{
+    int a2save = a2;
+    int i = 0x28;
+    S5ABD60Rec* r = &rec[0x28];
+    for (; i >= 0; i--)
+    {
+        if (r->b28 == 1)
+        {
+            int rect[4];
+            rect[0] = f_c + r->x0;
+            rect[1] = f_10 + r->y0;
+            rect[2] = r->w + rect[0] - 1;
+            rect[3] = r->h + rect[1] - 1;
+            if (((C_vt621F6C*)this)->M_4A1D50(*(volatile int*)&a1, a2save, rect))
+                return i;
+        }
+        r--;
+    }
+    return -1;
+}
+
+// 0x5AB860 — C_tpnl_obj: probe the records for (a1,a2); when the found index
+// differs from the tracked +0x82C one, redraw via slot +0x20 and store the
+// "found current" flag at +0x830.
+MATCH_FUNC(0x5AB860)
+int C_tpnl_obj_5AAD10::M_5AB860(int a1, int a2, int a3, int a4)
+{
+    int eq = M_5ABD90(a1, a2) == f82c;
+    if (f830 != eq)
+    {
+        v_020(1);
+        f830 = eq;
+    }
+    return 1;
 }
 
 class Td5ad430 {
