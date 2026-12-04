@@ -33,11 +33,30 @@ public:
     S4BF410Node* next_04;         // +4
 };
 
+class TVt4BF2A0 {
+public:
+    virtual void slot_00(int a1);
+};
+
+class T4BF610Line {
+public:
+    int M_47D9E0();
+    int M_47D9F0();
+    int M_47DA00();
+};
+
 class S4BF410 {
 public:
-    char pad_00[8];
-    S4BF410Node* head_08;         // +8
-    char pad_0c[0x28 - 0x0c];
+    char pad_00[4];
+    S4BF410* f_04;                 // +4
+    S4BF410Node* head_08;          // +8
+    int f_0c;                      // +0xC
+    int f_10;                      // +0x10
+    int f_14;                      // +0x14
+    int f_18;                      // +0x18
+    int f_1c;                      // +0x1C
+    int f_20;                      // +0x20
+    char pad_24[0x28 - 0x24];
     void* f_28;                   // +0x28
     void* f_2c;                   // +0x2C
     void* f_30;                   // +0x30
@@ -45,8 +64,46 @@ public:
 
     char Push_4BF410(int* a1);
     char Remove_4BF450(int* a1);
+    void D_4BF2A0();
     void Clear_4BF590();
+    void Walk_4BF5F0();
+    void Init_4BF610(int a1);
 };
+
+// 0x4BF2A0 — clear the literal vtable 0x62363C, destroy every +0x08 list
+// payload through its virtual slot +0, then unregister from the +0x04 owner
+// (freeing the pools) or just clear the pools.
+MATCH_FUNC(0x4BF2A0)
+void S4BF410::D_4BF2A0()
+{
+    S4BF410Node* n = this->head_08;
+    *(int*)this = 0x62363c;
+    while (n)
+    {
+        TVt4BF2A0* p = (TVt4BF2A0*)n->value_00;
+        if (p)
+            p->slot_00(1);
+        n = this->head_08;
+    }
+    if (!this->f_04)
+    {
+        this->Clear_4BF590();
+        this->f_0c = 0;
+        this->f_10 = 0;
+        this->f_14 = 0;
+        this->f_18 = 0;
+        return;
+    }
+    this->f_04->Remove_4BF450((int*)this);
+    this->f_28 = 0;
+    this->f_2c = 0;
+    this->f_30 = 0;
+    this->f_34 = 0;
+    this->f_0c = 0;
+    this->f_10 = 0;
+    this->f_14 = 0;
+    this->f_18 = 0;
+}
 
 MATCH_FUNC(0x4BF410)
 char S4BF410::Push_4BF410(int* a1)
@@ -120,4 +177,41 @@ void S4BF410::Clear_4BF590()
     if (this->f_34)
         sub_5F90B0(this->f_34);
     this->f_34 = 0;
+}
+
+// 0x4BF5F0 — for each +0x08 list payload, re-init it with this +0x0C argument.
+MATCH_FUNC(0x4BF5F0)
+void S4BF410::Walk_4BF5F0()
+{
+    S4BF410Node* n = this->head_08;
+    while (n)
+    {
+        ((S4BF410*)n->value_00)->Init_4BF610(this->f_0c);
+        n = n->next_04;
+    }
+}
+
+// 0x4BF610 — store a1 at +0x0C, derive the +0x10/+0x14/+0x18 pointers through
+// the a1 line slot getters, derive +0x1C/+0x20 (each pointer - 1), then walk.
+MATCH_FUNC(0x4BF610)
+void S4BF410::Init_4BF610(int a1)
+{
+    this->f_0c = a1;
+    if (a1)
+    {
+        this->f_10 = ((T4BF610Line*)a1)->M_47D9E0();
+        this->f_14 = ((T4BF610Line*)this->f_0c)->M_47D9F0();
+        this->f_18 = ((T4BF610Line*)this->f_0c)->M_47DA00();
+        this->f_1c = this->f_14 - 1;
+        this->f_20 = this->f_18 - 1;
+    }
+    else
+    {
+        this->f_10 = 0;
+        this->f_14 = 0;
+        this->f_18 = 0;
+        this->f_1c = 0;
+        this->f_20 = 0;
+    }
+    this->Walk_4BF5F0();
 }
