@@ -1,4 +1,5 @@
 #include "C_vt627094.hpp"
+#include "ui/C_vt622368.hpp"    // authoritative owner-player header (M_4AD860)
 #include <math.h>
 
 extern int __cdecl rand_5FCA45();
@@ -123,7 +124,7 @@ C_vt627094_526980::~C_vt627094_526980()
     }
     if (t->field_0c) {
         if (t->field_36 & 1)
-            t->field_0c->M_4AD860(t);
+            ((C_vt622368*)t->field_0c)->M_4AD860((S622368Item*)t);
         t->field_0c->V114(t, t->field_49, t->field_4a, t->field_58);
         t->field_0c = 0;
     }
@@ -176,7 +177,7 @@ void C_vt627094::Destroy_526CA0()
             field_18->M_41A690();
         if (field_0c) {
             if (field_36 & 1)
-                field_0c->M_4AD860(this);
+                ((C_vt622368*)field_0c)->M_4AD860((S622368Item*)this);
             field_0c->V114(this, field_49, field_4a, field_58);
             field_0c = 0;
         }
@@ -693,7 +694,7 @@ void C_vt627094::Kill_52A990()
         if (field_20)
             VE4();
         if (field_36 & 1)
-            field_0c->M_4AD860(this);
+            ((C_vt622368*)field_0c)->M_4AD860((S622368Item*)this);
         field_30 = 0;
         Other_52C190(0);
         SetState_52AC50(7);

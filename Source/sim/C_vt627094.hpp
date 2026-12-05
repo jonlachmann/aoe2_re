@@ -178,7 +178,6 @@ public:
     int field_9c;                 // +0x9c
     char pad_a0[0x158 - 0xa0];
     T627094Color* field_158;      // +0x158
-    void M_4AD860(C_vt627094* o);
 };
 
 class C_vt627094 {
