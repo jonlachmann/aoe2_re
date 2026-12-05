@@ -40,6 +40,15 @@ public:
     virtual void Load_18(int fd);
 };
 
+// Objects built by Make2_498350, each with the original 5-argument ctor.
+class T498350A : public TObj498060 { public: T498350A(int, int, int, int, int); char p_[0xc4 - 4]; };
+class T498350B : public TObj498060 { public: T498350B(int, int, int, int, int); char p_[0xc8 - 4]; };
+class T498350C : public TObj498060 { public: T498350C(int, int, int, int, int); char p_[0xf8 - 4]; };
+class T498350D : public TObj498060 { public: T498350D(int, int, int, int, int); char p_[0x11c - 4]; };
+class T498350E : public TObj498060 { public: T498350E(int, int, int, int, int); char p_[0x16c - 4]; };
+class T498350F : public TObj498060 { public: T498350F(int, int, int, int, int); char p_[0xc8 - 4]; };
+class T498350G : public TObj498060 { public: T498350G(int, int, int, int, int); char p_[0x178 - 4]; };
+
 // Vtable view for the +0x08 factory dispatch.
 class S621E20VT {
 public:
@@ -103,6 +112,38 @@ void C_vt621E20::Load_498630(int fd)
                 ((S498630Obj*)o)->Load_18(fd);
         }
     }
+}
+
+// 0x498350 — vtable +0x10: the second object factory; same shape as 498060
+// but builds the five-argument-ctor object classes.
+MATCH_FUNC(0x498350)
+void C_vt621E20::Make2_498350(int a1, unsigned char type, int a3, int a4, int idx)
+{
+#ifndef MATCHED_NATIVE
+    switch (type) {
+    case 0x0a:
+        objs_1c[(short)idx] = new T498350A(a1, a3, a4, idx, 1);
+        break;
+    case 0x14:
+        objs_1c[(short)idx] = new T498350B(a1, a3, a4, idx, 1);
+        break;
+    case 0x1e:
+        objs_1c[(short)idx] = new T498350C(a1, a3, a4, idx, 1);
+        break;
+    case 0x3c:
+        objs_1c[(short)idx] = new T498350G(a1, a3, a4, idx, 1);
+        break;
+    case 0x28:
+        objs_1c[(short)idx] = new T498350D(a1, a3, a4, idx, 1);
+        break;
+    case 0x32:
+        objs_1c[(short)idx] = new T498350E(a1, a3, a4, idx, 1);
+        break;
+    case 0x19:
+        objs_1c[(short)idx] = new T498350F(a1, a3, a4, idx, 1);
+        break;
+    }
+#endif
 }
 
 MATCH_FUNC(0x498060)
