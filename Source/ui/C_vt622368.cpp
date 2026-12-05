@@ -289,6 +289,22 @@ void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, int a6,
         o->Act_52BDA0()->V10(a1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
+// 0x4AB0B0 — rewrite the first argument into its stack home and relay
+// (1, &a1, a2, a3, a4) to the world sub-object's 0x43D500.
+MATCH_FUNC(0x4AB0B0)
+void C_vt622368::M_4AB0B0(int a1, int a2, int a3, int a4)
+{
+    int t = a1;
+    ((S622368WorldSub*)world_8c->sub_68)->M_43D500(&t, 1, a2, a3, a4);
+}
+
+// 0x4AB0E0 — relay (player, a1, a2, a3) to the world sub-object's 0x43DC80.
+MATCH_FUNC(0x4AB0E0)
+void C_vt622368::M_4AB0E0(int a1, int a2, int a3)
+{
+    ((S622368WorldSub*)world_8c->sub_68)->M_43DC80(player_id, a1, a2, a3);
+}
+
 MATCH_FUNC(0x4AB180)
 int C_vt622368::M_4AB180(int id)
 {
@@ -392,6 +408,16 @@ void C_vt622368::M_4AC440()
     b20 = 0;
     if (map_164)
         map_164->M_5DD520(member_ac);
+}
+
+// 0x4AC4B0 — drop the global 0x66DB7C owner, then flush lists 0x80 and 0x90.
+MATCH_FUNC(0x4AC4B0)
+void C_vt622368::M_4AC4B0()
+{
+    if (g_66db7c)
+        g_66db7c->M_48B5B0();
+    list_80->M_49A6A0();
+    ((S45DB50*)field_90)->M_45DB50();
 }
 
 MATCH_FUNC(0x4ACFC0)
@@ -532,6 +558,42 @@ void C_vt622368::M_4ADEF0()
                 M_4AD8B0(i);
         }
     }
+}
+
+// 0x4AE1C0 — same 0x43D500 relay as 0x4AB0B0, but always reports success.
+MATCH_FUNC(0x4AE1C0)
+bool C_vt622368::M_4AE1C0(int a1, int a2, int a3, int a4)
+{
+    int t = a1;
+    ((S622368WorldSub*)world_8c->sub_68)->M_43D500(&t, 1, a2, a3, a4);
+    return true;
+}
+
+// 0x4AE260 — gate on a valid type id and an existing type record, then relay
+// (a1, player, a2, a3, a4) to the world sub-object's 0x43D950.
+MATCH_FUNC(0x4AE260)
+bool C_vt622368::M_4AE260(int a1, int a2, int a3, int a4)
+{
+    short id = (short)a1;
+    if (id != -1) {
+        if (objs[id]) {
+            ((S622368WorldSub*)world_8c->sub_68)->M_43D950(a1, (short)player_id, a2, a3, a4);
+            return true;
+        }
+    }
+    return false;
+}
+
+// 0x4AE2B0 — relay an id and a nonzero float to the world sub-object's
+// 0x43D9A0; -1 or a zero float returns false.
+MATCH_FUNC(0x4AE2B0)
+bool C_vt622368::M_4AE2B0(int id, float v)
+{
+    if (id != -1 && v != 0.0f) {
+        ((S622368WorldSub*)world_8c->sub_68)->M_43D9A0(player_id, id, v);
+        return true;
+    }
+    return false;
 }
 
 // 0x4AE350 — relay a player order to the world sub-object's 0x43DC40 when the

@@ -76,16 +76,17 @@ struct S622368Slot {
 class S622368WorldSub {
 public:
     int M_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int);
-    void M_43D500(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                  int a8, int a9, int* a10, int a11, int a12, int a13, int a14);
-    void M_43D9A0(int p, int a, int b);
+    void M_43D500(int* a0, int a1, int a2, int a3, int a4);
+    void M_43D9A0(int p, int id, float v);
     void M_43DC40(int p, int a, int b);
-    void M_43DC80(int p, int a, int b);
+    void M_43DC80(int p, int a1, int a2, int a3);
+    void M_43D950(int a0, short a1, int a2, int a3, int a4);
     void M_43E320(char p, int a, int b);
     void M_43E360(char p, int a);
     void M_43E400(char p, int a);
     void M_43E440(char p, int a, int b);
 };
+class S45DB50 { public: void M_45DB50(); };
 struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
 class S622368Owner { public: char pad_00[0x9c]; int player_id; };
 class S622368Act {
@@ -171,7 +172,8 @@ public:
     void* field_84;               // +0x84, subobject pointer
     T5DDB90* field_88;            // +0x88 owned 0x38 object (4AE910/4AE920)
     S622368World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    S45DB50* field_90;            // +0x90 owner object (0x45DB50 M_45DB50)
+    char pad_94[0x9c - 0x94];
     int player_id;                // +0x9C
     char pad_a0[2];
     char b_a2;                    // +0xA2 (paused gate of 0x4AE350)
@@ -251,6 +253,9 @@ public:
     void AddAttr_4AC310(short i, float v, int unused);
     void M_4AC420(short i, int v);
     void M_4AC440();
+    void M_4AC4B0();
+    void M_4AB0B0(int a1, int a2, int a3, int a4);
+    void M_4AB0E0(int a1, int a2, int a3);
     void Notify_4ACFC0(short id, short cls, int a, short b);
     void Notify_4AD150(short id, short cls, int a, short b);
     int M_4AD4F0(int id, int a, int b, int c, int d);
@@ -259,6 +264,9 @@ public:
     void M_4ADEF0();
     int Added_4AE810(void* obj, int a, int b);
     void Removed_4AE880(void* obj, int a, int b, int c);
+    bool M_4AE1C0(int a1, int a2, int a3, int a4);
+    bool M_4AE260(int a1, int a2, int a3, int a4);
+    bool M_4AE2B0(int id, float v);
     bool M_4AE350(int a, int b);
     bool M_4AE730(int a, int b);
     bool M_4AE760(int a, int b);
