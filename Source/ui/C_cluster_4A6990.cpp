@@ -6,6 +6,7 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4A6990();
+extern int g_6221bc[32];       // 0x6221BC bit-mask table indexed by category
 
 // 0x4A6980 — tail-call forwarder to 0x4A6990 (moved from free_ui.cpp; the
 // target's owner is S4A6990 in this TU).
@@ -55,6 +56,7 @@ public:
     void M_4A6990();
     void M_4A6AC0(S4A6Child* obj, int a2, int a3);
     void M_4A6B10(S4A6Child* obj);
+    void M_4A6B90(int a, int b);
     void M_4A6DD0();
 };
 
@@ -182,6 +184,34 @@ int S4A6B70::M_4A6B70()
     int result = ((T4A6990*)this)->Other_4A6990();
     field_1c = 6;
     return result;
+}
+
+// 0x4A6B90 — set (b==1) or clear the +0x30 mask bit for category a through the
+// 0x6221BC table when 0<=a<0x20; then walk the +4 node chain and keep setting
+// the bit when a==2.
+MATCH_FUNC(0x4A6B90)
+void S4A6990::M_4A6B90(int a, int b)
+{
+    int mode = b;
+    int cat = a;
+    S4A6990* p = this;
+    for (;;)
+    {
+        if (mode == 1)
+        {
+            if (cat >= 0 && cat < 0x20)
+                p->field_30 |= g_6221bc[cat];
+        }
+        else
+        {
+            if (cat >= 0 && cat < 0x20)
+                p->field_30 &= ~g_6221bc[cat];
+        }
+        p = p->field_04;
+        if (!p || cat != 2)
+            break;
+        mode = 1;
+    }
 }
 
 // 0x4A6DD0 — release the current entry at +0x10: skip when +0x14 is -1 or the

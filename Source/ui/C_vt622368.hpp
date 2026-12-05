@@ -7,6 +7,7 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 
+class T5DDB90;
 class S4AC9Sub {
 public:
     virtual void V0();
@@ -151,7 +152,7 @@ public:
     S622368List* list_7c;         // +0x7C
     S622368List* list_80;         // +0x80
     void* field_84;               // +0x84, subobject pointer
-    char pad_88[0x8c - 0x88];
+    T5DDB90* field_88;            // +0x88 owned 0x38 object (4AE910/4AE920)
     S622368World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int player_id;                // +0x9C
@@ -160,7 +161,14 @@ public:
     float* attrs;                 // +0xA8
     char member_ac[0xd4 - 0xac];  // +0xAC
     char* diplomacy;              // +0xD4
-    char pad_d8[0x158 - 0xd8];
+    char pad_d8[0xfc - 0xd8];
+    int shared_fc[9];             // +0xFC per player: mutual-ally flag (0x5EA9D0)
+    int mask_120;                 // +0x120 1 << (p + 16) per allied player (0x5EA9D0)
+    int mask_124;                 // +0x124 1 << p per allied player
+    int mask_128;                 // +0x128 1 << p per player reached through an ally
+    int via_12c[9];               // +0x12C per player: mask of the allies linking it
+    int ally_all_150;             // +0x150 1 = ally with every neutral-to-neutral player
+    char pad_154[0x158 - 0x154];
     int field_158;                // +0x158 (owner table entry)
     char pad_15c[0x164 - 0x15c];
     S622368Map* map_164;          // +0x164
@@ -198,6 +206,7 @@ public:
     static int __stdcall M_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                   int* p6, int* p7);
     void M_4AE900(int a, int b, int c, int d, int e, int f);
+    void M_4AE920();
     void M_4AD530();
     void Count_4AEA70(int id, int delta);
     void Count_4AEB80(int id, int delta);

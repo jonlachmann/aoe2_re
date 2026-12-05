@@ -34,7 +34,10 @@ public:
 // 0x4AE910 — forward 1 through the object at +0x88.
 class T5DDB90 {
 public:
+    char pad_00[0x38];            // size 0x38 (operator new push)
     int Other_5DDB90(int a1);
+    T5DDB90(void* map, C_vt622368* parent);  // 0x5DD890 (map, parent)
+    void D_5DDA80();              // 0x5DDA80
 };
 class S4AE910 {
 public:
@@ -80,6 +83,20 @@ MATCH_FUNC(0x4AE910)
 int S4AE910::M_4AE910()
 {
     return field_88->Other_5DDB90(1);
+}
+
+// 0x4AE920 — release the owned +0x88 0x38-byte object (its dtor then free) and
+// build a fresh one from the +0x8C world's +0x34 map, passing this as parent.
+MATCH_FUNC(0x4AE920)
+void C_vt622368::M_4AE920()
+{
+    T5DDB90* old = field_88;
+    if (old != 0)
+    {
+        old->D_5DDA80();
+        sub_5F90B0(old);
+    }
+    field_88 = new T5DDB90(world_8c->map_34, this);
 }
 
 MATCH_FUNC(0x4AAFC0)
