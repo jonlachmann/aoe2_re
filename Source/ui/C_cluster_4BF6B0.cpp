@@ -372,6 +372,28 @@ void C_cluster_4BF6B0::M_4C2AD0(int x, int y, int r)
     {
         if (x0 > x1)
             continue;
+// 0x4C4100 — unlink the square around (a1,a2) with radius a3: clamp the lower
+// bounds to 0 and the upper bounds to width-1/height-1, then for each row walk
+// the cell nodes from x0..x1 through Unlink_4BF810, stepping a node 0x18.
+MATCH_FUNC(0x4C4100)
+void C_cluster_4BF6B0::M_4C4100(int a1, int a2, int a3)
+{
+    int x0 = a1 - a3;
+    int y0 = a2 - a3;
+    int x1 = a1 + a3;
+    int y1 = a2 + a3;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    for (int yy = y0; yy <= y1; yy++)
+    {
+        if (x0 > x1)
+            continue;
         for (int xx = x0; xx <= x1; xx++)
             Unlink_4BF810(&rows[yy][xx]);
     }
