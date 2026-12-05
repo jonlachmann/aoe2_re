@@ -21,6 +21,11 @@ public:
     char pad_04[0x7c - 4];
 };
 
+struct S595470Rec {            // 0x84-byte row (search 0x595470)
+    int field_0;                    // +0x00
+    char pad_04[0x84 - 4];
+};
+
 class C_cluster_5942E0 {
 public:
     unsigned char count_0;          // +0x00
@@ -32,8 +37,12 @@ public:
     unsigned char count_10;         // +0x10
     char pad_11[3];
     S595420* arr_14;                // +0x14
+    unsigned char count_18;         // +0x18
+    char pad_19[3];
+    S595470Rec* arr_1c;             // +0x1C
 
     S595380Rec* Find_595380(int a1);
     S5953D0Rec* Find_5953D0(int a1);
     S595420* Find_595420(int a1);
+    S595470Rec* Find_595470(int a1);
 };

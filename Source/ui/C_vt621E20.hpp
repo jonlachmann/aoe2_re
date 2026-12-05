@@ -29,6 +29,7 @@ public:
     char field_29;                // +0x29
     short field_2a;               // +0x2A
     short field_2c;               // +0x2C
+    C_vt621E20* M_497E90(int fd);
     void Clear_497F40();
     void Load_497FC0(int fd, int a2, int a3);
     void SetCount_498320(short n);

@@ -3,6 +3,9 @@
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
+extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void* __cdecl sub_5F8FF0(int n, int size);
+extern float g_6611fc;
 
 class Td497f40 {
 public:
@@ -25,6 +28,34 @@ Sd497E70* Sd497E70::D_497E70(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x497E90 — stream-load construction: write the 0x621E20 vtable, read the
+// +0x04 0x14-byte block and the +0x20/+0x2A counts, read the +0x2C count only
+// when the data-version float is not below 10.38, allocate the +0x24 count*4
+// int array from +0x20 when positive and read it, then read the +0x28 byte.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x497E90)
+C_vt621E20* C_vt621E20::M_497E90(int fd)
+{
+    *(int*)this = 0x621e20;
+    sub_4BE980(fd, field_4, 0x14);
+    sub_4BE980(fd, (char*)&field_20, 2);
+    sub_4BE980(fd, (char*)&field_2a, 2);
+    if (g_6611fc >= 10.38f)
+        sub_4BE980(fd, (char*)&field_2c, 2);
+    else
+        field_2c = -1;
+    if (field_20 > 0)
+    {
+        field_24 = (int*)sub_5F8FF0(field_20, 4);
+        sub_4BE980(fd, (char*)field_24, field_20 * 4);
+    }
+    else
+        field_24 = 0;
+    sub_4BE980(fd, &field_28, 1);
+    return this;
+}
+#endif
 
 // 0x497F40 — reset body called by the deleting dtor: release both streams
 // (+0x24 array / +0x1C object array). Each object is deleted via its slot-0
