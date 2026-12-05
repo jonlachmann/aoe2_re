@@ -20,6 +20,7 @@ public:
 // Object list at +0x78/+0x7C/+0x80: items[count], each item's +8 is its type
 // record; item vtable +0x0C/+0x10/+0x54/+0x58 are the per-type notifiers.
 struct S622368Obj;
+class S622368Owner;
 struct S622368Rec { char pad_00[0x10]; short id_10; };
 struct S622368Ent { char pad_00[4]; int id_4; S622368Rec* rec_8; };
 class S622368ObjVT {
@@ -62,11 +63,14 @@ public:
     virtual void V9C(int p, char v);   // +0x9C stance change of one list item
     int pad_04;
     S622368Obj* type_8;           // +0x08
-    char pad_0c[0x36 - 0x0c];
+    S622368Owner* owner_c;        // +0x0C (58BA90 cmd 9 notification target)
+    char pad_10[0x36 - 0x10];
     unsigned char b36;            // +0x36 update flags of 0x4AE6C0
     unsigned char b37;            // +0x37 clamped stance byte
     char pad_38[0x78 - 0x38];
     int linked_78;                // +0x78 linked owner id compared by 4AE6C0
+    char pad_7c[0x1ee - 0x7c];
+    short notify_1ee;             // +0x1EE pending notify id (58BA90 cmd 9)
 };
 struct S622368Unit {
     char pad_00[0x38];
@@ -282,6 +286,8 @@ public:
     char stance_16c4;             // +0x16C4
     char stance_16c5;             // +0x16C5
     char stance_16c6[9];          // +0x16C6 per-player stance byte (5A47A0)
+    char pad_16cf[0x1bfc - 0x16cf];
+    char f1bfc;                   // +0x1BFC
 
     void M_4AA5D0(int a, int b, int c);
     void M_4AAE60(int a1);
@@ -293,6 +299,10 @@ public:
     bool M_4AE6C0(int a1);
     void M_4AE920();
     void M_4AD530();
+    void M_4AD420(char v);         // player stance reset (58BA90 cmd 5)
+    void M_4ACBA0();               // 58BA90 cmd 8 sync-error path
+    void M_5A3810(int a, int b);   // 58BA90 cmd 10
+    void M_5A3F60();               // 58BA90 cmd 10
     void Count_4AEA70(int id, int delta);
     void Count_4AEB80(int id, int delta);
 
@@ -362,7 +372,11 @@ public:
     virtual void V18(); virtual void V1C();
     virtual int IsAlly_20(int p);
 #define VS4VT(n) virtual void s##n##0(); virtual void s##n##1(); virtual void s##n##2(); virtual void s##n##3();
-    VS4VT(9) VS4VT(13) VS4VT(17) VS4VT(21) VS4VT(25) VS4VT(29) VS4VT(33) VS4VT(37)
+    VS4VT(9) VS4VT(13) VS4VT(17) VS4VT(21) VS4VT(25)
+    virtual void s290();
+    virtual void V78(short a, int b, int c);      // +0x78 slot 30
+    virtual void s292(); virtual void s293();
+    VS4VT(33) VS4VT(37)
 #undef VS4VT
     virtual void s410();
     virtual bool V42(void** out0, int* out1, int a2, int a3, int a4, int a5, int a6, int a7);  // +0xA8
