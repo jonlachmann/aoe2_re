@@ -73,7 +73,19 @@ struct S622368Slot {
     unsigned char b48;            // +0x48
 };
 // The +0x8C world.
-class S622368WorldSub { public: int M_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int); };
+class S622368WorldSub {
+public:
+    int M_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int);
+    void M_43D500(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                  int a8, int a9, int* a10, int a11, int a12, int a13, int a14);
+    void M_43D9A0(int p, int a, int b);
+    void M_43DC40(int p, int a, int b);
+    void M_43DC80(int p, int a, int b);
+    void M_43E320(char p, int a, int b);
+    void M_43E360(char p, int a);
+    void M_43E400(char p, int a);
+    void M_43E440(char p, int a, int b);
+};
 struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
 class S622368Owner { public: char pad_00[0x9c]; int player_id; };
 class S622368Act {
@@ -161,7 +173,9 @@ public:
     S622368World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int player_id;                // +0x9C
-    char pad_a0[0xa4 - 0xa0];
+    char pad_a0[2];
+    char b_a2;                    // +0xA2 (paused gate of 0x4AE350)
+    char pad_a3;
     int attr_count;               // +0xA4
     float* attrs;                 // +0xA8
     char member_ac[0xd4 - 0xac];  // +0xAC
@@ -245,6 +259,11 @@ public:
     void M_4ADEF0();
     int Added_4AE810(void* obj, int a, int b);
     void Removed_4AE880(void* obj, int a, int b, int c);
+    bool M_4AE350(int a, int b);
+    bool M_4AE730(int a, int b);
+    bool M_4AE760(int a, int b);
+    bool M_4AE790(int a);
+    bool M_4AE7F0(int a);
     void Step_4AEE80();           // body in C_cluster_4ACA10.cpp (same object)
     void Set_4ACA10(unsigned short a, unsigned short b);
     void SetPos_4ACA30(float x, float y, int force);

@@ -534,6 +534,50 @@ void C_vt622368::M_4ADEF0()
     }
 }
 
+// 0x4AE350 — relay a player order to the world sub-object's 0x43DC40 when the
+// +0xA2 paused gate is clear.
+MATCH_FUNC(0x4AE350)
+bool C_vt622368::M_4AE350(int a, int b)
+{
+    if (b_a2 == 0) {
+        ((S622368WorldSub*)world_8c->sub_68)->M_43DC40(player_id, a, b);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE730 — three-argument relay to the world sub-object's 0x43E320.
+MATCH_FUNC(0x4AE730)
+bool C_vt622368::M_4AE730(int a, int b)
+{
+    ((S622368WorldSub*)world_8c->sub_68)->M_43E320((char)player_id, a, b);
+    return true;
+}
+
+// 0x4AE760 — three-argument relay to the world sub-object's 0x43E440.
+MATCH_FUNC(0x4AE760)
+bool C_vt622368::M_4AE760(int a, int b)
+{
+    ((S622368WorldSub*)world_8c->sub_68)->M_43E440((char)player_id, a, b);
+    return true;
+}
+
+// 0x4AE790 — two-argument relay to the world sub-object's 0x43E360.
+MATCH_FUNC(0x4AE790)
+bool C_vt622368::M_4AE790(int a)
+{
+    ((S622368WorldSub*)world_8c->sub_68)->M_43E360((char)player_id, a);
+    return true;
+}
+
+// 0x4AE7F0 — two-argument relay to the world sub-object's 0x43E400.
+MATCH_FUNC(0x4AE7F0)
+bool C_vt622368::M_4AE7F0(int a)
+{
+    ((S622368WorldSub*)world_8c->sub_68)->M_43E400((char)player_id, a);
+    return true;
+}
+
 MATCH_FUNC(0x4AE810)
 int C_vt622368::Added_4AE810(void* obj, int a, int b)
 {
