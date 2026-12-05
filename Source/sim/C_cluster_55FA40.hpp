@@ -130,6 +130,7 @@ public:
     void Clear_55EB20(int x, int y);
     int Count_55F0E0(int b, int type);
     int Find_55F170(int id);
+    Rec55FA40* Find_55F970(int id);
     int Add_55F9B0(void* obj);
     int Add_55FA40(int id, short type, short cls, int x, int y, int z, char player, int hp,
                    int a9, int a10, float a11, float a12, float a13);

@@ -89,6 +89,20 @@ int C_cluster_55FA40::Find_55F170(int id)
 #endif
 }
 
+// 0x55F970 — find the +0x2BC record whose id matches; -1 or no rows -> null.
+MATCH_FUNC(0x55F970)
+Rec55FA40* C_cluster_55FA40::Find_55F970(int id)
+{
+    if (id == -1)
+        return 0;
+    int n = count_2b8;
+    for (int i = 0; i < n; i++) {
+        if (recs_2bc[i].id_0 == id)
+            return &recs_2bc[i];
+    }
+    return 0;
+}
+
 // 0x55F9B0 — add a unit object: forward its id, type ids, tile position,
 // owner, hit points and three virtual float stats to 0x55FA40.
 class Unit55F9B0 {
