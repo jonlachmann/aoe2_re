@@ -6839,6 +6839,37 @@ int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
     }
     return p;
 }
+
+// 0x4BE650 — load one animation resource: locate the record through
+// 0x4BE490(tag,id,&tag,&id); if found, fopen the name (0x5FCE01), and when
+// id > 0 read id bytes into the record (0x5FFC19) and rewind (0x5FFB8D),
+// then fclose. tag == 1 frees the record; returns whether the file opened.
+extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                    // fclose
+extern int __cdecl sub_5FFC19(void* buf, int size, int count, void* f);
+extern int __cdecl sub_5FFB8D(void* f, int offset, int origin);
+
+MATCH_FUNC(0x4BE650)
+int __cdecl sub_4BE650(int tag, int id, char* name)
+{
+    int p = sub_4BE490(tag, id, &tag, &id);
+    void* f;
+    if (!p)
+        return p;
+    f = sub_5FCE01(name, (char*)ADDR(0x65399c));
+    if (!f)
+        goto release;
+    if (id > 0)
+    {
+        sub_5FFC19((void*)p, id, 1, f);
+        sub_5FFB8D(f, 0, 0);
+    }
+    sub_5FCD00(f);
+release:
+    if (tag == 1)
+        sub_5F90B0((void*)p);
+    return f != 0;
+}
 class T6251Slots {
 public:
     virtual void Vt_00();
