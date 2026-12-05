@@ -598,6 +598,39 @@ void C_vt622368::M_4ADEF0()
     }
 }
 
+// 0x4ADFB0 — out query (-1,-1,-1,-1,0,0), then slot +0xBC on the returned object
+// and relay (out0, out1, a1, a2, a3) to the world sub's 0x43D830.
+MATCH_FUNC(0x4ADFB0)
+bool C_vt622368::M_4ADFB0(int a1, int a2, int a3)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
+        ((C_vt622368_VT*)*(void**)l0)->V47();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43D830(l0, l1, a1, a2, a3);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE130 — out query (-1,-1,-1,-1,0,0), then a 4-argument +0xC8 query on the
+// returned object; when that yields a pointer, call its +0x30 slot with `this`,
+// then relay (out0, out1, a1, a2, a3) to the world sub's 0x43D500.
+MATCH_FUNC(0x4AE130)
+bool C_vt622368::M_4AE130(int a1, int a2, int a3)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
+        S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
+        if (e)
+            ((S622368Act2*)e)->V30(this);
+        ((S622368WorldSub*)world_8c->sub_68)->M_43D500((int*)l0, l1, a1, a2, a3);
+        return true;
+    }
+    return false;
+}
+
 // 0x4AE1C0 — same 0x43D500 relay as 0x4AB0B0, but always reports success.
 MATCH_FUNC(0x4AE1C0)
 bool C_vt622368::M_4AE1C0(int a1, int a2, int a3, int a4)
@@ -644,6 +677,19 @@ bool C_vt622368::M_4AE2B0(int id, float v)
 {
     if (id != -1 && v != 0.0f) {
         ((S622368WorldSub*)world_8c->sub_68)->M_43D9A0(player_id, id, v);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE2F0 — gate on id != -1, a nonzero float and a float above the +0xA8
+// attribute table entry for `a2`, then relay (player, a1, a2, a3) to the world
+// sub-object's polymorphic +0x10 slot.
+MATCH_FUNC(0x4AE2F0)
+bool C_vt622368::M_4AE2F0(int a1, int a2, float a3)
+{
+    if (a2 != -1 && a3 != 0.0f && a3 <= attrs[a2]) {
+        ((S622368SubVT*)world_8c->sub_68)->V10(player_id, a1, a2, a3);
         return true;
     }
     return false;
@@ -807,6 +853,14 @@ MATCH_FUNC(0x4AE790)
 bool C_vt622368::M_4AE790(int a)
 {
     ((S622368WorldSub*)world_8c->sub_68)->M_43E360((char)player_id, a);
+    return true;
+}
+
+// 0x4AE7B0 — six-argument relay to the world sub-object's 0x43E3A0.
+MATCH_FUNC(0x4AE7B0)
+bool C_vt622368::M_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    ((S622368WorldSub*)world_8c->sub_68)->M_43E3A0((char)player_id, a1, a2, a3, a4, a5, a6);
     return true;
 }
 

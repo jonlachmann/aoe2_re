@@ -92,9 +92,11 @@ public:
     void M_43E440(char p, int a, int b);
     void M_43E2E0(char p, int a);
     void M_43DEC0(void* a0, int a1, int a2);
+    void M_43D830(void* a0, int a1, int a2, int a3, int a4);
     void M_43E0C0(void* a0, int a1, int a2, int a3, int a4);
     void M_43E1A0(void* a0, int a1, int a2, int a3);
     void M_43E240(void* a0, int a1, char a2, int a3);
+    void M_43E3A0(char p, int a1, int a2, int a3, int a4, int a5, int a6);
     void M_43DF60(void* a0, int a1, int a2);
     void M_43E010(void* a0, int a1, int a2);
     void M_43DCF0(void* a0, int a1, int a2, int a3);
@@ -142,6 +144,20 @@ public:
     virtual void Removed_118(int id);
 };
 class S622368Map { public: void M_5DD520(void* p); };
+// Fake vtable view for the pointer returned by the +0xC8 slot query.
+class S622368Act2 {
+public:
+    virtual void a000(); virtual void a004(); virtual void a008(); virtual void a00c();
+    virtual void a010(); virtual void a014(); virtual void a018(); virtual void a01c();
+    virtual void a020(); virtual void a024(); virtual void a028(); virtual void a02c();
+    virtual void V30(void* owner);   // +0x30
+};
+// Fake vtable view for the world sub-object's polymorphic slot calls.
+class S622368SubVT {
+public:
+    virtual void s000(); virtual void s004(); virtual void s008(); virtual void s00c();
+    virtual void V10(int player, int a1, int a2, float a3);  // +0x10
+};
 class S622368View { public: void M_48B5B0(); };
 
 // Master-object (unit type) record reached through the +0x74 table.
@@ -283,6 +299,8 @@ public:
     void Removed_4AE880(void* obj, int a, int b, int c);
     bool M_4AE1C0(int a1, int a2, int a3, int a4);
     bool M_4AE410(int a1);
+    bool M_4AE130(int a1, int a2, int a3);
+    bool M_4ADFB0(int a1, int a2, int a3);
     bool M_4AE480(int a1);
     bool M_4AE4F0(int a1);
     bool M_4AE560(int a1, int a2, int a3);
@@ -297,6 +315,8 @@ public:
     bool M_4AE760(int a, int b);
     bool M_4AE790(int a);
     bool M_4AE7F0(int a);
+    bool M_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6);
+    bool M_4AE2F0(int a1, int a2, float a3);
     void Step_4AEE80();           // body in C_cluster_4ACA10.cpp (same object)
     void Set_4ACA10(unsigned short a, unsigned short b);
     void SetPos_4ACA30(float x, float y, int force);
@@ -321,4 +341,7 @@ public:
     virtual bool V42(void** out0, int* out1, int a2, int a3, int a4, int a5, int a6, int a7);  // +0xA8
     virtual void s430(); virtual void s440(); virtual void s450();
     virtual void V46();           // +0xB8
+    virtual void V47();           // +0xBC
+    virtual void s480(); virtual void s490();
+    virtual S622368Act2* V50(int a1, int a2, int a3, int a4);  // +0xC8
 };
