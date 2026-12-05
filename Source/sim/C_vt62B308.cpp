@@ -1,4 +1,5 @@
 #include "C_vt62B308.hpp"
+#include "ui/C_vt6213C0.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -232,6 +233,25 @@ bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
     i = i * 5;
     int v = *(int*)((char*)this + i * 8 + 0x9ec8);
     return v >= 0;
+}
+
+// 0x59AB70 — refresh the +0x916C..+0x917C cell record when the divided
+// (a1,a2) cell differs, then forward the six bounds to the inherited line
+// drawer and report success.
+MATCH_FUNC(0x59AB70)
+bool C_vt62B308::M_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    if (*(int*)((char*)this + 0x9174) != a1 / 3 ||
+        *(int*)((char*)this + 0x9178) != a2 / 3)
+    {
+        *(int*)((char*)this + 0x916c) = -1;
+        *(int*)((char*)this + 0x9170) = -1;
+        *(int*)((char*)this + 0x9174) = -1;
+        *(int*)((char*)this + 0x9178) = -1;
+        *(int*)((char*)this + 0x917c) = -1;
+    }
+    ((C_vt6213C0*)this)->Line_47EEE0(a1, a2, a3, a4, a5, a6);
+    return 1;
 }
 
 // 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and
