@@ -17,7 +17,10 @@ class T476770 : public TObj498060 { public: T476770(int, int, int, int); char p_
 
 class C_vt621E20 {
 public:
-    char pad_00[0x1c];
+    char pad_00[0x18];
+    short count_18;               // +0x18 object count
+    char pad_1a[0x1c - 0x1a];
     TObj498060** objs_1c;         // +0x1C
+    void Load_497FC0(int fd, int a2, int a3);
     void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
 };

@@ -24,6 +24,39 @@ Sd497E70* Sd497E70::D_497E70(int flags)
 // 0x498060 — base object factory (vtable slot +0x08): builds the object for
 // `type` and stores it at objs_1c[idx]; unknown types store nothing.
 // Source case order sets the EH state numbers (0x0A..0x19 = states 0..6).
+extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void* __cdecl sub_5F8FF0(int n, int size);
+
+// Vtable view for the +0x08 factory dispatch.
+class S621E20VT {
+public:
+    virtual void s00();
+    virtual void s01();
+    virtual void Make_08(int fd, unsigned char type, int a3, int a4, short idx);
+};
+
+// 0x497FC0 — vtable +0x04: load the object count, the nonzero-id array, and
+// the per-object type bytes from the file, then build each object through
+// the +0x08 factory with the file handle as the constructor's first argument.
+MATCH_FUNC(0x497FC0)
+void C_vt621E20::Load_497FC0(int fd, int a2, int a3)
+{
+    sub_4BE980(fd, (char*)&count_18, 2);
+    if (count_18 > 0) {
+        objs_1c = (TObj498060**)sub_5F8FF0(count_18, 4);
+        sub_4BE980(fd, (char*)objs_1c, (short)count_18 << 2);
+        for (short i = 0; i < count_18; i++) {
+            if (objs_1c[i] != 0) {
+                unsigned char type;
+                sub_4BE980(fd, (char*)&type, 1);
+                ((S621E20VT*)this)->Make_08(fd, type, a2, a3, i);
+            }
+        }
+        return;
+    }
+    objs_1c = 0;
+}
+
 MATCH_FUNC(0x498060)
 void C_vt621E20::Make_498060(int a1, unsigned char type, int a3, int a4, short idx)
 {
