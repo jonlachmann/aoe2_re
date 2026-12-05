@@ -343,6 +343,22 @@ void C_vt622368::M_4AB0E0(int a1, int a2, int a3)
     ((S622368WorldSub*)world_8c->sub_68)->M_43DC80(player_id, a1, a2, a3);
 }
 
+// 0x4AB110 — resolve an id through the world's Get_5EA420 and, for each of `n`
+// three-byte triples starting at `p`, convert the three unsigned bytes to floats
+// (rightmost byte first) and pass them to the object's +0x1EC slot.
+MATCH_FUNC(0x4AB110)
+void C_vt622368::M_4AB110(int id, unsigned char* p, int n)
+{
+    S5EA420ObjVT* o = (S5EA420ObjVT*)world_8c->Get_5EA420(id);
+    if (!o || n <= 0)
+        return;
+    unsigned char* q = p + 1;
+    for (; n != 0; n--) {
+        o->V1EC((float)q[-1], (float)q[0], (float)q[1]);
+        q += 3;
+    }
+}
+
 MATCH_FUNC(0x4AB180)
 int C_vt622368::M_4AB180(int id)
 {
@@ -375,6 +391,30 @@ int C_vt622368::M_4AB200(int v)
     if (field_8 == -1)
         return 1;
     return field_10 < field_8;
+}
+
+// 0x4AB250 — gate on the type record for the signed-short `a4`, query it through
+// its +0x1C slot with (this,a1,a2,a3), then dispatch the returned object by the
+// unsigned byte `a5` (>7 → +0x70, >2 → +0x74, else +0xC0(a6)) and return it.
+// WIP: gate/call register roles differ — original keeps `this` in edx and the
+// object in ecx (prezeroing eax for the tail return), ours loads the object into
+// eax and pushes this in ecx. Tried success-first, q local, and direct
+// `objs[a4]` receiver forms; all give the same 112-vs-102 shape.
+WIP_FUNC(0x4AB250)
+S622368ObjVT2* C_vt622368::M_4AB250(int a1, int a2, int a3, short a4,
+                                    unsigned char a5, int a6)
+{
+    if (objs[a4]) {
+        S622368ObjVT2* p = (S622368ObjVT2*)((S622368ObjVT*)objs[a4])->V1C(this, a1, a2, a3);
+        if (a5 >= 7)
+            p->V70();
+        else if (a5 > 2)
+            p->V74();
+        else
+            p->VC0(a6);
+        return p;
+    }
+    return 0;
 }
 
 MATCH_FUNC(0x4AC250)

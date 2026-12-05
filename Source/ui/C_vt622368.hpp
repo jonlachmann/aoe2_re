@@ -30,6 +30,19 @@ public:
     virtual void V14(); virtual void V18();
     virtual int V1C(void* owner, int a, int b, int c);
 };
+class S622368ObjVT2 {
+public:
+#define V4O(n) virtual void o##n##_0(); virtual void o##n##_1(); virtual void o##n##_2(); virtual void o##n##_3();
+    V4O(0) V4O(1) V4O(2) V4O(3) V4O(4) V4O(5) V4O(6)
+#undef V4O
+    virtual void V70();            // +0x70
+    virtual void V74();            // +0x74
+#define V4O2(n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3();
+    V4O2(30) V4O2(34) V4O2(38) V4O2(42)
+#undef V4O2
+    virtual void s460(); virtual void s470();
+    virtual void VC0(int a6);      // +0xC0
+};
 class S622368Item {
 public:
     virtual void V00(); virtual void V04(); virtual void V08();
@@ -159,6 +172,18 @@ public:
     virtual void V10(int player, int a1, int a2, float a3);  // +0x10
 };
 class S622368View { public: void M_48B5B0(); };
+// Fake vtable view for the object returned by the world's Get_5EA420.
+class S5EA420ObjVT {
+public:
+#define V4E(n) virtual void e##n##_0(); virtual void e##n##_1(); virtual void e##n##_2(); virtual void e##n##_3();
+    V4E(0) V4E(4) V4E(8) V4E(12) V4E(16) V4E(20) V4E(24) V4E(28)
+    V4E(32) V4E(36) V4E(40) V4E(44) V4E(48) V4E(52) V4E(56) V4E(60)
+    V4E(64) V4E(68) V4E(72) V4E(76) V4E(80) V4E(84) V4E(88) V4E(92)
+    V4E(96) V4E(100) V4E(104) V4E(108) V4E(112) V4E(116)
+#undef V4E
+    virtual void s120(); virtual void s121(); virtual void s122();
+    virtual void V1EC(float a0, float a1, float a2);  // +0x1EC
+};
 
 // Master-object (unit type) record reached through the +0x74 table.
 struct S622368Obj {
@@ -281,6 +306,8 @@ public:
                         int a7, int a8, int a9, int a10, int a11, int a12);
     int M_4AB180(int id);
     int M_4AB200(int v);
+    void M_4AB110(int id, unsigned char* p, int n);
+    S622368ObjVT2* M_4AB250(int a1, int a2, int a3, short a4, unsigned char a5, int a6);
     void SetAttr_4AC250(short i, float v);
     void AddAttr_4AC310(short i, float v, int unused);
     void M_4AC420(short i, int v);
