@@ -49,6 +49,11 @@ public:
     virtual void V9C(int p, char v);   // +0x9C stance change of one list item
     int pad_04;
     S622368Obj* type_8;           // +0x08
+    char pad_0c[0x36 - 0x0c];
+    unsigned char b36;            // +0x36 update flags of 0x4AE6C0
+    unsigned char b37;            // +0x37 clamped stance byte
+    char pad_38[0x78 - 0x38];
+    int linked_78;                // +0x78 linked owner id compared by 4AE6C0
 };
 struct S622368Unit {
     char pad_00[0x38];
@@ -85,6 +90,7 @@ public:
     void M_43E360(char p, int a);
     void M_43E400(char p, int a);
     void M_43E440(char p, int a, int b);
+    void M_43E2E0(char p, int a);
 };
 class S45DB50 { public: void M_45DB50(); };
 struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
@@ -177,7 +183,7 @@ public:
     int player_id;                // +0x9C
     char pad_a0[2];
     char b_a2;                    // +0xA2 (paused gate of 0x4AE350)
-    char pad_a3;
+    char b_a3;                    // +0xA3 reset guard of 0x4AAE60
     int attr_count;               // +0xA4
     float* attrs;                 // +0xA8
     char member_ac[0xd4 - 0xac];  // +0xAC
@@ -229,11 +235,13 @@ public:
     char stance_16c6[9];          // +0x16C6 per-player stance byte (5A47A0)
 
     void M_4AA5D0(int a, int b, int c);
+    void M_4AAE60(int a1);
     void M_4AAFC0(int a, int b, int c, int d, int e);
     void Call_4AC9F0(int v);
     static int __stdcall M_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                   int* p6, int* p7);
     void M_4AE900(int a, int b, int c, int d, int e, int f);
+    bool M_4AE6C0(int a1);
     void M_4AE920();
     void M_4AD530();
     void Count_4AEA70(int id, int delta);
@@ -261,6 +269,7 @@ public:
     int M_4AD4F0(int id, int a, int b, int c, int d);
     void M_4AD450(int p, char v);
     void M_4AD8B0(short i);
+    void M_4AD860(S622368Item* o);
     void M_4ADEF0();
     int Added_4AE810(void* obj, int a, int b);
     void Removed_4AE880(void* obj, int a, int b, int c);

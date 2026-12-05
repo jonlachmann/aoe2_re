@@ -1,4 +1,5 @@
 #include "C_vt622368.hpp"
+#include "sim/C_vt62C1E0.hpp"
 
 MATCH_FUNC(0x4AA5D0)
 void C_vt622368::M_4AA5D0(int a, int b, int c)
@@ -235,7 +236,44 @@ void C_vt622368::M_4AD530()
     for (i = 0; i < 0x7f; i++)
         field_250[i] = 0;
 }
+
+// 0x4AD860 — locate the +0x1A8 slot that holds `o` among the first field_24c
+// non-null slots (scanning at most 40) and re-init it through 0x4AD8B0.
+MATCH_FUNC(0x4AD860)
+void C_vt622368::M_4AD860(S622368Item* o)
+{
+    int n = field_24c;
+    if (n <= 0)
+        return;
+    short j = 0;
+    short i = 0;
+    for (; j < 40; j++) {
+        if (i >= n)
+            break;
+        S622368Item* s = (S622368Item*)ADDR(field_1a8[j]);
+        if (s) {
+            if (s == o) {
+                M_4AD8B0(j);
+                return;
+            }
+            i++;
+        }
+    }
+}
 extern S622368View* g_66db7c;
+extern C_vt62C1E0* g_6645c4;
+
+// 0x4AAE60 — flag the +0xA3 guard, reset through the +4 vtable slot, and when
+// the guard was previously clear notify game message 5 with the player and arg.
+MATCH_FUNC(0x4AAE60)
+void C_vt622368::M_4AAE60(int a1)
+{
+    char old = b_a3;
+    b_a3 = 1;
+    ((C_vt622368_VT*)this)->Del_04(2);
+    if (old == 0)
+        g_6645c4->Notify_40(5, player_id, a1, 0, 0);
+}
 
 MATCH_FUNC(0x4AAEA0)
 int C_vt622368::IsEnemy_4AAEA0(int p)
@@ -609,6 +647,29 @@ bool C_vt622368::M_4AE350(int a, int b)
 }
 
 // 0x4AE730 — three-argument relay to the world sub-object's 0x43E320.
+// 0x4AE6C0 — for every list-0 item linked to `a1` that carries both the +1 and
+// +8 update flags, clamp its +0x37 stance byte and re-init through 0x4AD860;
+// then relay (player, a1) to the world sub-object's 0x43E2E0 and return true.
+MATCH_FUNC(0x4AE6C0)
+bool C_vt622368::M_4AE6C0(int a1)
+{
+    for (int i = 0; i < list_78->count; i++) {
+        S622368Item* it = list_78->items[i];
+        if (it) {
+            if (it->linked_78 == a1) {
+                if (it->b37 > 9)
+                    it->b37 = 0;
+                if (it->b36 & 1) {
+                    if (it->b36 & 8)
+                        M_4AD860(it);
+                }
+            }
+        }
+    }
+    ((S622368WorldSub*)world_8c->sub_68)->M_43E2E0((char)player_id, a1);
+    return true;
+}
+
 MATCH_FUNC(0x4AE730)
 bool C_vt622368::M_4AE730(int a, int b)
 {
