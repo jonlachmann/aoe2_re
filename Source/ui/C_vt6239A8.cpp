@@ -17,7 +17,10 @@ struct S4C82Arg {
 class C_vt6239A8 {
 public:
     char Init_4C5540(char* s, int v);   // member-shaped, ctor helper below
+    void Init_4C5A50();
     char M_4C82B0(S4C82Arg* a1);
+    void M_4C8A60(int a1, int a2);
+    char M_4C8E20(S4C82Arg* a1);
 };
 
 // 0x4C5540 — vtable-0x6239A8 constructor. Shadow base carries the 0x38-byte
@@ -133,8 +136,55 @@ C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
         sub_4C78B0(&root_28854);
 }
 
+// 0x4C5A50 — zero the six large parser-state blocks (0x15C/0x10DC/0x23C34/
+// 0x25370/0x26F50/0x27414) through intrinsic memset (rep stosd), then set the
+// +0x26F50 pair/list defaults {3,9,5,0x24,2,2,9}.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4C5A50)
+void C_vt6239A8::Init_4C5A50()
+{
+    char* b = (char*)this;
+    memset(b + 0x15c, 0, 0xf80);
+    memset(b + 0x10dc, 0, 0x22b58);
+    memset(b + 0x23c34, 0, 0x173c);
+    memset(b + 0x25370, 0, 0x1be0);
+    int* p = (int*)(b + 0x26f50);
+    memset(p, 0, 0x4c4);
+    memset(b + 0x27414, 0, 0x1438);
+    p[0] = 3;
+    *(int*)(b + 0x26f54) = 9;
+    *(int*)(b + 0x26f5c) = 9;
+    *(int*)(b + 0x26f58) = 5;
+    *(int*)(b + 0x26f60) = 0x24;
+    *(int*)(b + 0x26f68) = 2;
+    *(int*)(b + 0x26f64) = 2;
+}
+#pragma function(memset)
+
 // 0x4C82B0 — accept only a +0x68 value in 0xC..0x10, else report through the
 // empty 0x4378C0 logger; always returns 1.
+// 0x4C8E20 — switch on (arg->+0x68) - 0x23 to copy the +0x2F7DC dword into
+// the +0x26F50 default pairs; values outside 0..6 log through 0x4378C0.
+MATCH_FUNC(0x4C8E20)
+char C_vt6239A8::M_4C8E20(S4C82Arg* a1)
+{
+    int v = a1->field_68 + -0x23;
+    int* b = (int*)((char*)this + 0x2f7dc);
+    switch (v)
+    {
+    case 0: *(int*)((char*)this + 0x26f50) = b[0]; return 1;
+    case 1: *(int*)((char*)this + 0x26f54) = b[0]; return 1;
+    case 2: *(int*)((char*)this + 0x26f58) = b[0]; return 1;
+    case 3: *(int*)((char*)this + 0x26f5c) = b[0]; return 1;
+    case 4: *(int*)((char*)this + 0x26f60) = b[0]; return 1;
+    case 5: *(int*)((char*)this + 0x26f68) = b[0]; return 1;
+    case 6: *(int*)((char*)this + 0x26f64) = b[0]; return 1;
+    default:
+        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+        return 1;
+    }
+}
+
 MATCH_FUNC(0x4C82B0)
 char C_vt6239A8::M_4C82B0(S4C82Arg* a1)
 {
@@ -142,4 +192,37 @@ char C_vt6239A8::M_4C82B0(S4C82Arg* a1)
     if (v < 0xc || v > 0x10)
         sub_4378C0_2(g_73fe44, (const char*)0x653d04);
     return 1;
+}
+
+// 0x4C8A60 — fill the 52-byte record +0x27414 and the +0x26924/+0x26928 pair
+// for index a1. WIP: the +0x2742C byte store and the first index lea are
+// hoisted above the +0x27440/+0x27430 stores (original puts them after), and
+// the f18 reload then lands in edx instead of ebx; permute found no variant.
+WIP_FUNC(0x4C8A60)
+void C_vt6239A8::M_4C8A60(int a1, int a2)
+{
+    char* blk = (char*)this + a1 * 16;
+    *(int*)(blk + 0x26928) = a2;
+    if (a2 > 0)
+        *(int*)(blk + 0x26924) = 1;
+    else
+        *(int*)(blk + 0x26924) = 0;
+    *(int*)((char*)this + 0x26f4c) = a1 + 1;
+    char* rec = (char*)this + a1 * 52;
+    *(int*)(rec + 0x27434) = 0;
+    *(int*)(rec + 0x27438) = 0;
+    *(int*)(rec + 0x2743c) = *(int*)((char*)this + 0x14);
+    *(int*)(rec + 0x27440) = *(int*)((char*)this + 0x18);
+    *(int*)(rec + 0x27430) = 8;
+    *(char*)(rec + 0x2742c) = (char)a2;
+    int j = a1 + a1 * 2 + 0x243f;
+    *(int*)(rec + 0x27428) = 0;
+    int k = a1 + j * 4 + 0xc15;
+    *(char*)((char*)this + k * 4) = 0x14;
+    *(int*)(rec + 0x27424) = 3;
+    int v = -1;
+    *(int*)(rec + 0x2741c) = v;
+    *(int*)(rec + 0x27420) = v;
+    *(int*)(rec + 0x27414) = *(int*)((char*)this + 0x18) * *(int*)((char*)this + 0x14);
+    *(int*)((char*)this + a1 * 4 + 0x2f2c0) = v;
 }
