@@ -350,6 +350,24 @@ char C_cluster_4BF6B0::M_4BF980(int a1, int a2, int a3, int a4, int a5)
     return r;
 }
 
+// 0x4C2A20 — scan the whole grid for cells whose terrain and elevation bytes
+// equal the two arguments while the occupancy byte is zero, appending each
+// cell node to head; then propagate the head list through 4BF890.
+MATCH_FUNC(0x4C2A20)
+void C_cluster_4BF6B0::M_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation)
+{
+    for (int y = 0; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            if (tiles[y][x].terrain == terrain && tiles[y][x].elevation == elevation
+                && ((unsigned char*)pool_2c[y])[x] == 0)
+                Insert_4BF7D0(head, &rows[y][x]);
+        }
+    }
+    M_4BF890(head);
+}
+
 // 0x4C2AD0 — unlink every node in the square around (x,y) with radius r:
 // clamp x0/y0 to 0, x1 to width-1, then walk y0..x1 rows and x0..x1 columns
 // (the original reuses x1 as the row bound) and call Unlink_4BF810.

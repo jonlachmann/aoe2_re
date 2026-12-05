@@ -214,3 +214,41 @@ unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, i
     }
     return count;
 }
+
+extern int __cdecl rand_5FCA45();
+
+// 0x4CB3C0 — rebuild the doubly linked 0x18-byte node chain over the +0x30
+// cell array: first->prev = head, first->next = first+1, head->next = first,
+// last->prev = last-1, last->next = 0, interior nodes link neighbours; then
+// insert width*height/8 random nodes (x/y = rand()*(dim-1)/32767) after head.
+// WIP (224 vs 215): logic exact; original keeps rows in eax / sign-fix in ecx /
+// x*3 in ecx / node in eax, stores last->next/prev after the `< last` compare,
+// and hoists count*3 after wm1; ours rotates eax/ecx and schedules those first.
+// Tried: wm1-before-hm1, countdown for-loop, named node, x-before-y.
+WIP_FUNC(0x4CB3C0)
+void C_vt623B20::M_4CB3C0(GridNode4BF6B0* head, int a2)
+{
+    int wm1 = width - 1;
+    int hm1 = height - 1;
+    int count = height * width;
+    GridNode4BF6B0* first = (GridNode4BF6B0*)cells_30;
+    GridNode4BF6B0* last = first + count - 1;
+    first->prev = head;
+    first->next = first + 1;
+    head->next = first;
+    last->next = 0;
+    last->prev = last - 1;
+    for (GridNode4BF6B0* p = first + 1; p < last; p++)
+    {
+        p->next = p + 1;
+        p->prev = p - 1;
+    }
+    int n = width * height / 8;
+    for (int i = n; i > 0; i--)
+    {
+        int x = rand_5FCA45() * wm1 / 32767;
+        int y = rand_5FCA45() * hm1 / 32767;
+        GridNode4BF6B0* node = rows[y] + x;
+        Insert_4BF7D0(head, node);
+    }
+}

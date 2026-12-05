@@ -33,6 +33,7 @@ public:
     C_vt623B20* Init_4CAE20(int a1, int a2, void* src);
     char Build_4CAE60();
     void M_4CB2A0();
+    void M_4CB3C0(GridNode4BF6B0* head, int a2);
     void M_4CB4A0(S4CB4A0Rec rec);
     void M_4CAF60();
     char M_4C9A70(unsigned char a1);

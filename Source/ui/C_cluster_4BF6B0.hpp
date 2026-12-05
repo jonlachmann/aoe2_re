@@ -68,6 +68,7 @@ public:
     void M_4BF6E0(GridNode4BF6B0* n);
     char M_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5);
     char M_4BF980(int a1, int a2, int a3, int a4, int a5);
+    void M_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation);
     void M_4C2AD0(int x, int y, int r);
     void M_4C4100(int a1, int a2, int a3);
 };
