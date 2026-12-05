@@ -22,5 +22,6 @@ public:
     char pad_1a[0x1c - 0x1a];
     TObj498060** objs_1c;         // +0x1C
     void Load_497FC0(int fd, int a2, int a3);
+    void SetCount_498320(short n);
     void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
 };

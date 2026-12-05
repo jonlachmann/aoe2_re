@@ -57,6 +57,16 @@ void C_vt621E20::Load_497FC0(int fd, int a2, int a3)
     objs_1c = 0;
 }
 
+// 0x498320 — vtable +0x0C: store the new object count and, when positive,
+// allocate its pointer array.
+MATCH_FUNC(0x498320)
+void C_vt621E20::SetCount_498320(short n)
+{
+    count_18 = n;
+    if (n > 0)
+        objs_1c = (TObj498060**)sub_5F8FF0(n, 4);
+}
+
 MATCH_FUNC(0x498060)
 void C_vt621E20::Make_498060(int a1, unsigned char type, int a3, int a4, short idx)
 {
