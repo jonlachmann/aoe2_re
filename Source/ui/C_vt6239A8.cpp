@@ -1,7 +1,8 @@
-// C_vt6239A8 — bodies moved out of free_ui.cpp by owner evidence
-// (class map or same-class address neighbours); declarations are local views.
+// C_vt6239A8 — bodies + codegen helpers; the class lives in the authoritative
+// header C_vt6239A8.hpp.
 #include "Function.hpp"
 #include "matched_mem.h"
+#include "C_vt6239A8.hpp"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -9,19 +10,8 @@ extern void __cdecl sub_5F90B0(void* p);
 extern int g_73fe44;                                       // RmsParser log handle
 extern void __cdecl sub_4378C0_2(int, const char*);         // empty debug log
 
-// Object read by 4C82B0: the +0x68 category/reference dword.
-struct S4C82Arg {
-    char pad_00[0x68];
-    int field_68;                // +0x68
-};
-class C_vt6239A8 {
-public:
-    char Init_4C5540(char* s, int v);   // member-shaped, ctor helper below
-    void Init_4C5A50();
-    char M_4C82B0(S4C82Arg* a1);
-    void M_4C8A60(int a1, int a2);
-    char M_4C8E20(S4C82Arg* a1);
-};
+// Object read by 4C82B0/4C8E20: the +0x68 category/reference dword (S4C82Arg
+// is in the authoritative header).
 
 // 0x4C5540 — vtable-0x6239A8 constructor. Shadow base carries the 0x38-byte
 // grid prefix and an out-of-line non-virtual dtor (EH frame). Base ctor runs
