@@ -63,6 +63,7 @@ public:
                      int a7, C_vt61DEB8_View* view);
     void M_41B600(short v);
     bool Check_41B610();
+    int M_41B630(short p);
     char Get_41B660();
     void Move_41B6E0();
 };

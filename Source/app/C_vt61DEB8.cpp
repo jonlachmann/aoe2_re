@@ -166,6 +166,17 @@ bool C_vt61DEB8::Check_41B610()
     return this->field_24 != 0 && (*(unsigned char*)(v1 + 0x70) & 1) != 0;
 }
 
+// 0x41B630 — 1 when the frame changed and either wrapped or the word `p` lies
+// in the half-open frame interval (current, previous].
+MATCH_FUNC(0x41B630)
+int C_vt61DEB8::M_41B630(short p)
+{
+    if (field_22 != 0 &&
+        (field_23 != 0 || (field_14 >= p && field_20 < p)))
+        return 1;
+    return 0;
+}
+
 MATCH_FUNC(0x41B660)
 char C_vt61DEB8::Get_41B660()
 {

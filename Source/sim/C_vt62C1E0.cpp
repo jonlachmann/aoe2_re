@@ -1268,7 +1268,9 @@ public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void Update_10();
     int Get_48F970();
+    void M_5A19A0();
 };
+extern "C" void sub_556D50(int a1, int a2, int a3);
 class T5BB_Unit { public: int M_520C40(); void M_520BA0(); };
 class T5BB_Obj { public: void M_5200A0(); };
 class T5BB_Scene {
@@ -1282,6 +1284,7 @@ public:
     char pad_50[0x1f8 - 0x50];
     int field_1f8;                // +0x1F8
     void M_5C9A50();
+    void M_5C9B90();
     void M_5C9DC0();
 };
 class T5BB_Ui { public: void M_4DB890(); };
@@ -2708,6 +2711,20 @@ named:
     for (i = 1; i < 9; i++)
         CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->M_42D580(i);
     return M_5B9240() ? ok : 0;
+}
+// 0x5C9DC0 — scene 0x41C hook helper: reset the 0x556D50 dynamic state, run
+// M_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
+// presence getter and, when it answers nonzero, M_5A19A0 (+0x1068 refresh).
+MATCH_FUNC(0x5C9DC0)
+void T5BB_Scene::M_5C9DC0()
+{
+    sub_556D50(0, 0, 0);
+    M_5C9B90();
+    for (int i = 1; i < count_48; i++)
+    {
+        if (players_4c[i]->Get_48F970() != 0)
+            players_4c[i]->M_5A19A0();
+    }
 }
 #pragma function(memset, strcpy)
 #undef SLOTS_5B88C0
