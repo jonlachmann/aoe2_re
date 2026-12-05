@@ -408,7 +408,9 @@ public:
 struct S413Ent { int a; unsigned int t; };
 class S413AI {
 public:
-    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
+    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14();
+    virtual int V_18(int caller, int recip, int type, int p1, int p2, int p3);   // +0x18
+    virtual void V_1C(S413Note* n);   // +0x1C
     virtual void V_20(float x, float y, int f);   // +0x20
     virtual void m_24();
     virtual int V_28(int a);   // +0x28
@@ -444,6 +446,8 @@ public:
 
     int F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11);
     int F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6);
+    void F_413510_413510(S413Note* n);
+    int F_413540_413540(int caller, int recip, int type, int p1, int p2, int p3);
     void F_4135D0_4135D0(float x, float y, char f);
     int F_4137C0_4137C0(int a);
     float F_414AD0_414AD0();
@@ -562,6 +566,23 @@ int S413AI::F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6)
         return 1;
     }
     return F_4195E0(a1, a2, a3, a4, a5, a6);
+}
+
+// 0x413510 — slot +0x1C: forward a notify record's six dwords to the class's
+// own slot +0x18 (0x413540).
+MATCH_FUNC(0x413510)
+void S413AI::F_413510_413510(S413Note* n)
+{
+    V_18(n->caller_0, n->recip_4, n->type_8, n->p1_c, n->p2_10, n->p3_14);
+}
+
+// 0x413540 — slot +0x18: forward the six notify dwords to the owning player's
+// Notify_11C slot; always returns 1.
+MATCH_FUNC(0x413540)
+int S413AI::F_413540_413540(int caller, int recip, int type, int p1, int p2, int p3)
+{
+    unit_04->owner_0c->Notify_11C(caller, recip, type, p1, p2, p3);
+    return 1;
 }
 
 // WIP: body/blocks match; remaining diff is allocation of the rand() seed: the
