@@ -751,6 +751,7 @@ extern int (__stdcall *g_61c398)(int ex, char* cls, char* name, int style, int x
                                   int w, int h, int parent, int menu, int inst, void* param); // CreateWindowExA
 extern unsigned int (__stdcall *g_61c3c8)();                              // timeGetTime
 extern "C" void __cdecl sub_4BE0F0(char* a1, char* a2, char* a3, int a4);    // registry write
+extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // animation-name registry
 extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info); // MSVFW32 thunk
 extern char* __cdecl sub_5FCC80(char* a1, char* a2);                      // strstr
 
@@ -2712,6 +2713,41 @@ named:
         CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->M_42D580(i);
     return M_5B9240() ? ok : 0;
 }
+// 0x5C9B90 — scene helper: register 27 animation-name records through the
+// cdecl 0x4BE650(tag, id, name) writer. VC6 batches the three-argument pops
+// across groups of six calls (0x48) and the final three (0x24).
+MATCH_FUNC(0x5C9B90)
+void T5BB_Scene::M_5C9B90()
+{
+    sub_4BE650(0x62696e61, 0xea61, (char*)ADDR(0x65e1b4));
+    sub_4BE650(0x62696e61, 0xea62, (char*)ADDR(0x65e190));
+    sub_4BE650(0x62696e61, 0xea63, (char*)ADDR(0x65e170));
+    sub_4BE650(0x62696e61, 0xea64, (char*)ADDR(0x65e150));
+    sub_4BE650(0x62696e61, 0xea65, (char*)ADDR(0x65e130));
+    sub_4BE650(0x62696e61, 0xea66, (char*)ADDR(0x65e110));
+    sub_4BE650(0x62696e61, 0xea67, (char*)ADDR(0x65e0ec));
+    sub_4BE650(0x62696e61, 0xea68, (char*)ADDR(0x65e0c4));
+    sub_4BE650(0x62696e61, 0xea69, (char*)ADDR(0x65e0a0));
+    sub_4BE650(0x62696e61, 0xea6a, (char*)ADDR(0x65e07c));
+    sub_4BE650(0x62696e61, 0xea6b, (char*)ADDR(0x65e058));
+    sub_4BE650(0x62696e61, 0xea6c, (char*)ADDR(0x65e038));
+    sub_4BE650(0x62696e61, 0xea6d, (char*)ADDR(0x65e014));
+    sub_4BE650(0x62696e61, 0xea6e, (char*)ADDR(0x65dff4));
+    sub_4BE650(0x62696e61, 0xea6f, (char*)ADDR(0x65dfd4));
+    sub_4BE650(0x62696e61, 0xea70, (char*)ADDR(0x65dfb4));
+    sub_4BE650(0x62696e61, 0xea71, (char*)ADDR(0x65df94));
+    sub_4BE650(0x62696e61, 0xea72, (char*)ADDR(0x65df70));
+    sub_4BE650(0x62696e61, 0xea73, (char*)ADDR(0x65df50));
+    sub_4BE650(0x62696e61, 0xea74, (char*)ADDR(0x65df2c));
+    sub_4BE650(0x62696e61, 0xea75, (char*)ADDR(0x65df0c));
+    sub_4BE650(0x62696e61, 0xea76, (char*)ADDR(0x65dee8));
+    sub_4BE650(0x62696e61, 0xea77, (char*)ADDR(0x65dec4));
+    sub_4BE650(0x62696e61, 0xea78, (char*)ADDR(0x65de9c));
+    sub_4BE650(0x62696e61, 0xea79, (char*)ADDR(0x65de80));
+    sub_4BE650(0x62696e61, 0xea7a, (char*)ADDR(0x65de64));
+    sub_4BE650(0x62696e61, 0xea7b, (char*)ADDR(0x65de40));
+}
+
 // 0x5C9DC0 — scene 0x41C hook helper: reset the 0x556D50 dynamic state, run
 // M_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
 // presence getter and, when it answers nonzero, M_5A19A0 (+0x1068 refresh).
