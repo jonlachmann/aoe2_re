@@ -4,6 +4,7 @@
 
 extern int (__stdcall *g_61C3C8)();
 extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
+extern char* __stdcall sub_4A2180(int id);           // string-table lookup (0x66E848)
 
 #if !defined(MATCHED_NATIVE)
 // draw_5A6030 dereferences 32-bit guest pointers and calls GDI directly; it is
@@ -160,6 +161,31 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int
         return;
     }
     M_4AF7D0(a4, a5, a6);
+}
+
+// 0x5A5D90 — set the button text from a string-table id: null or -1 uses the
+// 0x662BE0 global, otherwise the +0x2F97C-style lookup 0x4A2180(id).
+MATCH_FUNC(0x5A5D90)
+void C_tpnl_btn::M_5A5D90(int id)
+{
+    if (id != 0 && id != -1)
+        M_5A5DD0(sub_4A2180(id));
+    else
+        M_5A5DD0((char*)0x662be0);
+}
+
+// 0x5A5DD0 — set the +0x2F4 text buffer: null clears its first byte; else
+// copy 0x100 bytes through strncpy and force the last byte (+0x3F3) to zero.
+MATCH_FUNC(0x5A5DD0)
+void C_tpnl_btn::M_5A5DD0(char* text)
+{
+    if (!text)
+    {
+        text_2f4[0] = 0;
+        return;
+    }
+    sub_5FCB40(text_2f4, text, 0x100);
+    text_2f4[0xff] = 0;
 }
 
 // 0x5A5E10 — set the +0x3FC name buffer: null clears its first byte; else

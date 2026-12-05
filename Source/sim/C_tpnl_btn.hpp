@@ -133,7 +133,8 @@ public:
     TPNL_BTN_PTR(C_tpnl_btn_shape) field_2e8;   // +0x2E8 background shape
     int field_2ec;                 // +0x2EC player color
     int field_2f0;                 // +0x2F0 running total
-    char pad_2f4[0x3f8 - 0x2f4];   // +0x2F4..+0x3F8
+    char text_2f4[0x100];          // +0x2F4 text buffer (0xFF terminator at +0x3F3)
+    int field_3f4;                 // +0x3F4
     int field_3f8;                 // +0x3F8
     char name_3fc[0x5fb - 0x3fc];  // +0x3FC name buffer (0x1FF)
     unsigned char zero_5fb;        // +0x5FB forced terminator
@@ -152,6 +153,8 @@ public:
     int field_620;                 // +0x620
 
     int M_4A1D10(int x, int y);
+    void M_5A5DD0(char* text);
+    void M_5A5D90(int id);
     void M_5A5E10(char* name);
     int M_5A5E50(int x, int y);
     int M_5A5EF0(int x, int y);

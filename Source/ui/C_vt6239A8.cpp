@@ -303,3 +303,109 @@ char C_vt6239A8::M_4C94B0(S4C82Arg* a1)
     }
     return 1;
 }
+
+// 0x4C96D0 — map the +0xAA4..+0x2F4B8 row window onto the 0x18-byte six-int
+// row records at +0x15C (+0x15C/+0x160/+0x164/+0x168/+0x16C/+0x170) and the
+// +0x2F4BC flag array. First call (state +0x28864 zero) requires category 0x50,
+// then seeds each row's columns; later calls switch on (category - 0x13):
+// 0 fills +0x170 from the +0x2F97C command, 26/55/62 fill the
+// +0x164/+0x15C/+0x168 columns from +0x2F7DC, 56/57 set the flags to 1/2,
+// all other values log 0x653D04.
+// WIP: logic/tables/arms exact; 688 vs 592 bytes is register rotation — zero
+// path matches except the +0x2F4B4 re-read is ebx ours vs ebp original; the
+// nonzero guard keeps start/end in eax/esi ours vs esi/edx original, so each
+// arm's counter/base pair rotates (counter edx/base eax ours vs eax/edx orig).
+// Tried shared vs per-arm counters and member-bound loops; no change.
+WIP_FUNC(0x4C96D0)
+char C_vt6239A8::M_4C96D0(S4C82Arg* a1)
+{
+    if (field_28864 == 0)
+    {
+        if (a1->field_68 != 0x50)
+            return 1;
+        int i = *(int*)((char*)this + 0xaa4);
+        int end = *(int*)((char*)this + 0x2f7dc) + i;
+        *(int*)((char*)this + 0x2f4b4) = i;
+        *(int*)((char*)this + 0xaa4) = end;
+        *(int*)((char*)this + 0x2f4b8) = end;
+        if (i >= end)
+            return 1;
+        for (; i < *(int*)((char*)this + 0x2f4b8); i++)
+        {
+            *(int*)((char*)this + i * 0x18 + 0x15c) = *(int*)((char*)this + 0x14);
+            int d = i - *(int*)((char*)this + 0x2f4b4) + 1;
+            *(int*)((char*)this + i * 0x18 + 0x160) = d;
+            if (d > 7)
+                *(int*)((char*)this + i * 0x18 + 0x160) = 7;
+            *(int*)((char*)this + i * 0x18 + 0x164) = 1;
+            int e = i == *(int*)((char*)this + 0x2f4b4);
+            *(int*)((char*)this + i * 0x18 + 0x168) = e + 1;
+            *(int*)((char*)this + i * 0x18 + 0x16c) = i - *(int*)((char*)this + 0x2f4b4);
+            *(int*)((char*)this + i * 4 + 0x2f4bc) = 0;
+        }
+        return 1;
+    }
+
+    int start = *(int*)((char*)this + 0x2f4b4);
+    int end = *(int*)((char*)this + 0x2f4b8);
+    if (start < 0 || end < 0)
+    {
+        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        return 1;
+    }
+    switch (a1->field_68 - 0x13)
+    {
+    case 0:
+    {
+        int j;
+        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
+            *(int*)((char*)this + j * 0x18 + 0x170) =
+                ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68;
+        return 1;
+    }
+    case 26:
+    {
+        int j;
+        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
+            *(int*)((char*)this + j * 0x18 + 0x164) =
+                *(int*)((char*)this + 0x2f7dc);
+        return 1;
+    }
+    case 55:
+    {
+        int j;
+        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
+            *(int*)((char*)this + j * 0x18 + 0x15c) =
+                *(int*)((char*)this + 0x2f7dc);
+        return 1;
+    }
+    case 56:
+    {
+        int j;
+        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
+            *(int*)((char*)this + j * 4 + 0x2f4bc) = 1;
+        return 1;
+    }
+    case 57:
+    {
+        int j;
+        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
+            *(int*)((char*)this + j * 4 + 0x2f4bc) = 2;
+        return 1;
+    }
+    case 62:
+    {
+        if (*(int*)((char*)this + 0x2f7dc) > 0)
+        {
+            int j;
+            for (j = start + 1; j < *(int*)((char*)this + 0x2f4b8); j++)
+                *(int*)((char*)this + j * 0x18 + 0x168) =
+                    *(int*)((char*)this + 0x2f7dc);
+        }
+        return 1;
+    }
+    default:
+        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+        return 1;
+    }
+}
