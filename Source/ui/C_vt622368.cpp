@@ -488,6 +488,27 @@ void C_vt622368::Notify_4AD150(short id, short cls, int a, short b)
     }
 }
 
+// 0x4AD450 — record a player's stance byte and its 0..4 class, then notify
+// every object of list 0 through the item slot +0x9C.
+MATCH_FUNC(0x4AD450)
+void C_vt622368::M_4AD450(int p, char v)
+{
+    diplomacy[p] = v;
+    if (p == 0) {
+        stance_d8[0] = p;
+    } else if (p == player_id) {
+        stance_d8[p] = 1;
+    } else if (v == 0) {
+        stance_d8[p] = 2;
+    } else if (v == 1) {
+        stance_d8[p] = 3;
+    } else {
+        stance_d8[p] = 4;
+    }
+    for (int i = 0; i < list_78->count; i++)
+        ((S622368Item*)list_78->items[i])->V9C(p, v);
+}
+
 MATCH_FUNC(0x4AD4F0)
 int C_vt622368::M_4AD4F0(int id, int a, int b, int c, int d)
 {
@@ -543,5 +564,26 @@ void C_vt622368::Removed_4AE880(void* obj, int a, int b, int c)
     else
         list_78->M_49A310(obj, c);
     ((S622368WorldVT*)world_8c)->Removed_118(e->id_4);
+}
+
+// 0x5A47A0 — set one player's +0x16C6 stance byte, then map stances 1..5 to
+// the 3/1/0 stance class through 0x4AD450.
+MATCH_FUNC(0x5A47A0)
+void C_vt622368::M_5A47A0(short p, char v)
+{
+    stance_16c6[p] = v;
+    switch ((unsigned char)v) {
+    case 1:
+    case 2:
+        M_4AD450(p, 3);
+        break;
+    case 3:
+        M_4AD450(p, 1);
+        break;
+    case 4:
+    case 5:
+        M_4AD450(p, 0);
+        break;
+    }
 }
 

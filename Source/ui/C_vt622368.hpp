@@ -42,6 +42,11 @@ public:
     virtual void V50();
     virtual void V54(int a, short b);
     virtual void V58(int a, short b);
+    virtual void V5C(); virtual void V60(); virtual void V64(); virtual void V68();
+    virtual void V6C(); virtual void V70(); virtual void V74(); virtual void V78();
+    virtual void V7C(); virtual void V80(); virtual void V84(); virtual void V88();
+    virtual void V8C(); virtual void V90(); virtual void V94(); virtual void V98();
+    virtual void V9C(int p, char v);   // +0x9C stance change of one list item
     int pad_04;
     S622368Obj* type_8;           // +0x08
 };
@@ -160,8 +165,8 @@ public:
     int attr_count;               // +0xA4
     float* attrs;                 // +0xA8
     char member_ac[0xd4 - 0xac];  // +0xAC
-    char* diplomacy;              // +0xD4
-    char pad_d8[0xfc - 0xd8];
+    char* diplomacy;              // +0xD4 per-player stance byte written by 4AD450
+    int stance_d8[9];             // +0xD8 per-player stance class 0..4 (4AD450)
     int shared_fc[9];             // +0xFC per player: mutual-ally flag (0x5EA9D0)
     int mask_120;                 // +0x120 1 << (p + 16) per allied player (0x5EA9D0)
     int mask_124;                 // +0x124 1 << p per allied player
@@ -199,6 +204,13 @@ public:
     short field_101a;             // +0x101A
     short field_101c;             // +0x101C
     short field_101e;             // +0x101E
+    int f1020;                    // +0x1020
+    int f1024;                    // +0x1024
+    char f1028;                   // +0x1028
+    char pad_1029[0x16c4 - 0x1029];
+    char stance_16c4;             // +0x16C4
+    char stance_16c5;             // +0x16C5
+    char stance_16c6[9];          // +0x16C6 per-player stance byte (5A47A0)
 
     void M_4AA5D0(int a, int b, int c);
     void M_4AAFC0(int a, int b, int c, int d, int e);
@@ -228,6 +240,7 @@ public:
     void Notify_4ACFC0(short id, short cls, int a, short b);
     void Notify_4AD150(short id, short cls, int a, short b);
     int M_4AD4F0(int id, int a, int b, int c, int d);
+    void M_4AD450(int p, char v);
     void M_4AD8B0(short i);
     void M_4ADEF0();
     int Added_4AE810(void* obj, int a, int b);
@@ -236,6 +249,7 @@ public:
     void Set_4ACA10(unsigned short a, unsigned short b);
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
+    void M_5A47A0(short p, char v);
     int ViewX_5A5B10();           // body in sim/free_sim.cpp
     int ViewY_5A5B50();
 };
