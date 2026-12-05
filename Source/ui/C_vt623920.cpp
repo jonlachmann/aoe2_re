@@ -2,7 +2,7 @@
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
-#include "ui/C_cluster_4BF6B0.hpp"
+#include "ui/C_vt623920.hpp"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -26,37 +26,7 @@ Sd4C3B40* Sd4C3B40::D_4C3B40(int flags)
     return this;
 }
 
-// ---- vtable-0x623920 row class (ctor 0x4C3A50, size past +0x1C48) ----
-// One 0x38-byte row of the +0x3C table, passed to 4C3CD0 by address (+9 state).
-struct S4C3Row {
-    char pad_00[9];
-    unsigned char state_09;      // +0x09
-    char pad_0a[0x14 - 0x0a];
-    int field_14;                // +0x14
-    char pad_18[0x20 - 0x18];
-    int field_20;                // +0x20
-    int field_24;                // +0x24
-    int field_28;                // +0x28
-    char pad_2c[0x38 - 0x2c];
-};
-// One 0x10-byte entry of the +0x15E8 table (x,y,id,value).
-struct S4C3Entry {
-    int x;                       // +0x00
-    int y;                       // +0x04
-    int id;                      // +0x08
-    int value;                   // +0x0C
-};
-// Row at +0x38 whose +0x48 word is read by 4C3CD0; +0x4C points at the
-// player-pointer table used by 4C3C20's paint call.
-class S4C3Map {
-public:
-    char pad_00[0x48];
-    short field_48;              // +0x48
-    char pad_4a[0x4c - 0x4a];
-    void* field_4c;              // +0x4C player-pointer array
-    char pad_50[0x60 - 0x50];
-    void* field_60;              // +0x60 terrain->float-table array
-};
+// ---- vtable-0x623920 row class: types and layout live in ui/C_vt623920.hpp ----
 class T4C3World {
 public:
     void M_481BA0(int a1, int a2, int a3, int a4, unsigned short a5,
@@ -66,48 +36,7 @@ class S5EC700 {
 public:
     void Clear_5EC700();
 };
-// The 12-byte object at +0x1C44 (ctor 0x4872D0 with map_38, dtor 0x4872F0):
-// +0 item-pointer array, +4 count, +8 map_38.
-class S4C3Owner {
-public:
-    void D_4872F0();
-};
-// One 0x1C-byte node hung off an +0x1C48 entry; +0x18 is the next-node link.
-struct S4C3OwnerNode {
-    char pad_00[0x18];
-    S4C3OwnerNode* next_18;
-};
-// The +0x1C48 array: count at +0, then 8-byte entries {node,+4 int}.
-struct S4C3OwnerEntry {
-    S4C3OwnerNode* node;         // +0x00
-    int field_04;                // +0x04
-};
-class S4C3OwnerArray {
-public:
-    int count;                   // +0x00
-    S4C3OwnerEntry items[1];     // +0x04
-};
-
-class C_vt623920 : public C_cluster_4BF6B0 {
-public:
-    S4C3Map* map_38;             // +0x38
-    S4C3Row rows_3c[99];         // +0x3C..+0x15E4 (0x38-byte rows)
-    int count_15e4;              // +0x15E4 row count
-    S4C3Entry entries_15e8[99];  // +0x15E8..+0x1C18
-    int count_1c18;              // +0x1C18 entry count
-    int a_1c1c[8];               // +0x1C1C..+0x1C3C cleared by 4C3C20
-    unsigned char byte_1c3c;     // +0x1C3C paint switch
-    int field_1c40;              // +0x1C40 region result from 5EC5D0
-    S4C3Owner* obj_1c44;         // +0x1C44 owner object (ctor 4872D0)
-    S4C3OwnerArray* array_1c48;  // +0x1C48 owned entry array
-
-    char M_4C3C20();
-    void M_4C3CD0(S4C3Row* a2);
-    void M_4C3FD0(int x, int y, int r, unsigned char colour, int pi);
-    void M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6);
-    void M_4C4460(S4C3Row* row);
-    void M_4C41A0(S4C3Row* row, int a3);
-};
+// ---- owned +0x1C44/+0x1C48 types live in ui/C_vt623920.hpp ----
 
 // The class destructor (0x4C3B60). Helper name carries the address suffix so
 // match.py can find VC6's mangled destructor symbol. Set the 0x623920 vptr,
