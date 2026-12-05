@@ -592,6 +592,7 @@ public:
     void Post_48D550();           // 0x48D550
     float SetLocation_529E50(float x, float y, float z);  // base-class method (C_vt627094)
     float SetZ_52A340(float z);   // base-class method 0x52A340 (C_vt627094)
+    float Diff_48CBC0(C_vt61CE24* t, float x, float y);  // 0x48CBC0 facing delta (facing units)
     void SetFacing_52C200(int facing);  // 0x52C200 (C_vt61DA40)
     void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (C_vt61DA40)
     int M_4079B0();

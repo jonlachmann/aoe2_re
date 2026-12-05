@@ -706,6 +706,50 @@ void C_vt61CE24::Set_48CBB0()
     field_A4 = 0.0f;
 }
 
+// 0x48CBC0 — facing delta in facing units: angle of (t - this) [or the given
+// point] normalized into (-pi,pi] after subtracting the current facing +0xB8,
+// scaled by the type's facing count (min 8) and 1/(2*pi).
+extern float g_621404;
+extern float g_621d4c;
+extern float g_621d48;
+MATCH_FUNC(0x48CBC0)
+float C_vt61CE24::Diff_48CBC0(C_vt61CE24* t, float x, float y)
+{
+    int n;
+    float dx, dy;
+    float a;
+    if (field_10 != 0)
+    {
+        n = ((T48C330Gfx*)field_10)->field_60;
+        if (n < 8)
+            n = 8;
+    }
+    else
+        n = 8;
+    if (field_10 == 0 || ((T48C330Gfx*)field_10)->field_60 <= 0)
+        return 0.0f;
+    if (t != 0)
+    {
+        dx = t->field_38 - field_38;
+        dy = t->field_3C;
+    }
+    else
+    {
+        dx = x - field_38;
+        dy = y;
+    }
+    dy -= field_3C;
+    a = (float)atan2(dy, dx);
+    if (a < g_61c584)
+        a += g_62117c;
+    a -= field_B8;
+    if (a > g_621404)
+        a -= g_62117c;
+    if (a < g_621d4c)
+        a += g_62117c;
+    return a * n * g_621d48;
+}
+
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
 struct T48CE80Gfx {
