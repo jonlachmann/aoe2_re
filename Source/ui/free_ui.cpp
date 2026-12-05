@@ -2690,12 +2690,34 @@ public:
     void sub_4C78B0(RmsCmd_4C7900** pp);
     void sub_4C81C0(int id);
     char Parse_4C7900(int tok, RmsCmd_4C7900* cmd);
+    void sub_4CC4F0(RmsCmd_4C7900* c);
+    void sub_4C8B20(RmsCmd_4C7900* c);
 };
 
 // 0x4C7420..0x4C78B0 — RMS token -> word/command lookups and the name tree
 // (insert 0x4C7540 tree / 0x4C7660 sorted list, 0x4C7730 list->tree
 // balance, 0x4C77F0 strcmp-like compare, 0x4C7870 find, 0x4C78B0 free).
 extern int __cdecl sub_5FE1FC(char* buf, char* fmt, char* val);
+extern int __cdecl sub_4BE550(unsigned name, int a, char* out, int* v);
+extern void __cdecl sub_5FCD00(int a);
+extern void __cdecl sub_5FCC68(char* s);
+
+// 0x4C6DE0 — load the named 'anib' chunk for arg1 into a 0x100 buffer, convert
+// the stored int through 5FCD00, parse the buffer through 4C6E50(buf, 1), then
+// release it through 5FCC68. The second argument is unused.
+MATCH_FUNC(0x4C6DE0)
+void RmsParser_4C7900::sub_4C6DE0(int a, char* s)
+{
+    int v = 0;
+    char buf[0x104];
+    buf[0] = 0;
+    if (sub_4BE550(0x62696e61, a, buf, &v))
+    {
+        sub_5FCD00(v);
+        sub_4C6E50(buf, 1);
+        sub_5FCC68(buf);
+    }
+}
 
 // 0x4C70C0 — format a token through the "%s" helper (0x64D2B8) and report
 // whether the CRT-wrapped formatter succeeded (result != -1).
@@ -3192,6 +3214,27 @@ void RmsParser_4C7900::sub_4C81C0(int id)
         f2f4b8 = -1;
         break;
     }
+}
+
+// 0x4CC4F0 — after the 4C8B20 state update, mark the current 0x2C-byte record
+// (indexed by +0x2F44C) when not inside a brace and the command id is 0x2B.
+// WIP (80 vs 69): logic and call sequence match; only register/operand layout
+// differs. Original keeps the index in ecx and emits the *11-then-*4 lea chain
+// into ecx so the field test is `cmp [ecx+0x23c3c],edx` with edx=1; VC6 here
+// loads the index into eax, folds the base into `[esi+edx*4+0x23c3c]` and keeps
+// 1 in ecx. Tried matcher forms (combined base, split pointer, early-out ifs);
+// all keep the eax/eax double-lea shape. Parked.
+WIP_FUNC(0x4CC4F0)
+void RmsParser_4C7900::sub_4CC4F0(RmsCmd_4C7900* c)
+{
+    sub_4C8B20(c);
+    if (in_brace_28864 != 0)
+        return;
+    if (c->id_68 != 0x2b)
+        return;
+    int* rec = (int*)((char*)this + f2f44c * 0x2c);
+    if (*(int*)((char*)rec + 0x23c3c) == 1)
+        *(int*)((char*)rec + 0x23c5c) = 1;
 }
 #endif // MATCHED_NATIVE
 
