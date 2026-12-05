@@ -12,6 +12,11 @@ class Sd497E70 {
 public:
     Sd497E70* D_497E70(int flags);
 };
+// Object view for the slot-0 deleting destructor.
+class S497F40Obj {
+public:
+    virtual void Delete_00(int flags);
+};
 MATCH_FUNC(0x497E70)
 Sd497E70* Sd497E70::D_497E70(int flags)
 {
@@ -19,6 +24,34 @@ Sd497E70* Sd497E70::D_497E70(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x497F40 — reset body called by the deleting dtor: release both streams
+// (+0x24 array / +0x1C object array). Each object is deleted via its slot-0
+// deleting destructor with flag 1 before its pointer slot is cleared.
+MATCH_FUNC(0x497F40)
+void C_vt621E20::Clear_497F40()
+{
+#ifndef MATCHED_NATIVE
+    *(int*)this = 0x621e20;
+    if (field_20 > 0 && field_24 != 0) {
+        sub_5F90B0(field_24);
+        field_24 = 0;
+        field_20 = 0;
+    }
+    if (count_18 > 0 && objs_1c != 0) {
+        for (short i = 0; i < count_18; i++) {
+            TObj498060* o = objs_1c[i];
+            if (o != 0) {
+                ((S497F40Obj*)o)->Delete_00(1);
+                objs_1c[i] = 0;
+            }
+        }
+        sub_5F90B0(objs_1c);
+        objs_1c = 0;
+        count_18 = 0;
+    }
+#endif
 }
 
 // 0x498060 — base object factory (vtable slot +0x08): builds the object for
