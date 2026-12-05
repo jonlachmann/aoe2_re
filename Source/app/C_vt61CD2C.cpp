@@ -5,9 +5,19 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td407510 {
+// The class destructor (0x407510) is a derived destructor: VC6 writes the
+// 0x61CD2C vptr at entry and an EH frame only when the class has a polymorphic
+// base with an out-of-line non-virtual dtor. Helper keeps the shadow base.
+class SdBase510 {
 public:
-    void Other_407510();
+    virtual void Vt_00();
+    ~SdBase510();
+    char pad_04[4];
+};
+class C_vt61CD2C_407510 : public SdBase510 {
+public:
+    T407650Unit* unit_08;         // +0x08
+    ~C_vt61CD2C_407510();
 };
 class Sd4073D0 {
 public:
@@ -36,7 +46,7 @@ public:
 MATCH_FUNC(0x4073D0)
 Sd4073D0* Sd4073D0::D_4073D0(int flags)
 {
-    ((Td407510*)this)->Other_407510();
+    ((C_vt61CD2C_407510*)this)->~C_vt61CD2C_407510();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -118,6 +128,15 @@ T_407460::T_407460(U407460* unit, U407460* target, int a3, int a4)
     }
 }
 #endif
+
+// 0x407510 — class destructor: restore the 0x61CD2C vptr (automatic), stop the
+// actor/subobject at +0x08 through its virtual slot +0x290 (Stop_48F830), then
+// the automatic base destructor 0x409630.
+MATCH_FUNC(0x407510)
+C_vt61CD2C_407510::~C_vt61CD2C_407510()
+{
+    unit_08->Stop_48F830();
+}
 
 // 0x407650 — slot +0x28 update of the move action.
 // WIP: only diff is cases 1/13 (notify 0x1FA/0x1F9): original loads unit_08 into

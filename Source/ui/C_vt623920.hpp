@@ -46,6 +46,11 @@ public:
 // 0x4872F0): +0 item-pointer array, +4 count, +8 map.
 class S4C3Owner {
 public:
+    void* items_00;              // +0x00 item-pointer array
+    int count_04;                // +0x04
+    S4C3Map* map_08;             // +0x08
+    S4C3Owner(S4C3Map* map);     // 0x4872D0
+    void Init_4873F0(int a);     // 0x4873F0
     void D_4872F0();
 };
 
@@ -82,6 +87,7 @@ public:
 
     char M_4C3C20();
     void M_4C3CD0(S4C3Row* a2);
+    char M_4C3F70(S4C3Row* row, int x, int y);
     void M_4C3FD0(int x, int y, int r, unsigned char colour, int pi);
     void M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6);
     void M_4C4460(S4C3Row* row);

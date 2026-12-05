@@ -57,7 +57,7 @@ public:
     virtual void U_240(); virtual void U_244(); virtual void U_248(); virtual void U_24C(); virtual void U_250(); virtual void U_254();
     virtual void U_258(); virtual void U_25C(); virtual void U_260(); virtual void U_264(); virtual void U_268(); virtual void U_26C();
     virtual void U_270(); virtual void U_274(); virtual void U_278(); virtual void U_27C(); virtual void U_280(); virtual void U_284();
-    virtual void U_288(); virtual void U_28C(); virtual void U_290(); virtual void U_294(); virtual void U_298(); virtual void U_29C();
+    virtual void U_288(); virtual void U_28C(); virtual void Stop_48F830(); virtual void U_294(); virtual void U_298(); virtual void U_29C();
     virtual void U_2A0(); virtual int Check_2A4(); virtual void U_2A8(); virtual void U_2AC(); virtual void U_2B0(); virtual void U_2B4();
     virtual void U_2B8(); virtual void U_2BC(); virtual void U_2C0(); virtual void U_2C4(); virtual void U_2C8(); virtual void U_2CC();
     virtual void U_2D0(); virtual void U_2D4(); virtual void U_2D8(); virtual void U_2DC(); virtual void U_2E0(); virtual void U_2E4();

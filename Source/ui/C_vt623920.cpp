@@ -9,6 +9,87 @@
 extern void __cdecl sub_5F90B0(void* p);
 extern float g_61c584;   // 0.0f barrier constant
 
+// 0x4C3A50 — vtable-0x623920 constructor. Shadow base carries the proven
+// 0x38-byte grid prefix and a non-virtual out-of-line dtor (EH frame); the
+// helper derives from it so VC6 emits the base-ctor call and the EH state.
+class B4C3A50 {
+public:
+    void* vtbl_00;               // +0x00 (literal 0x623920 store here)
+    int field_04;                // +0x04
+    GridLink4BF6B0* children_08; // +0x08
+    void* map_0c;                // +0x0C
+    MapTile4BF6B0** tiles_10;    // +0x10
+    int width_14;                // +0x14
+    int height_18;               // +0x18
+    int width_m1_1c;             // +0x1C
+    int height_m1_20;            // +0x20
+    float field_24;              // +0x24
+    int* pool_28;                // +0x28
+    int* pool_2c;                // +0x2C
+    int* cells_30;               // +0x30
+    GridNode4BF6B0** rows_34;    // +0x34
+    B4C3A50(int a1, int a2, char a3);
+    ~B4C3A50();
+};
+
+// The +0x4C player pointer array's first record: +0x74 type table, whose
+// +0x14C dword is passed to the owner's 0x4873F0 init.
+class S4C3TypeTable {
+public:
+    char pad_00[0x14c];
+    int field_14c;               // +0x14C
+};
+class S4C3Player143 {
+public:
+    char pad_00[0x74];
+    S4C3TypeTable* tab_74;       // +0x74
+};
+
+class C_vt623920_4C3A50 : public B4C3A50 {
+public:
+    S4C3Map* map_38;             // +0x38
+    S4C3Row rows_3c[99];         // +0x3C..+0x15E4 (0x38-byte rows)
+    int count_15e4;              // +0x15E4
+    S4C3Entry entries_15e8[99];  // +0x15E8..+0x1C18
+    int count_1c18;              // +0x1C18
+    int a_1c1c[8];               // +0x1C1C..+0x1C3C
+    unsigned char byte_1c3c;     // +0x1C3C
+    int field_1c40;              // +0x1C40
+    S4C3Owner* obj_1c44;         // +0x1C44
+    S4C3OwnerArray* array_1c48;  // +0x1C48
+    C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
+                      unsigned char paint);
+};
+
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4C3A50)
+C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
+                                     unsigned char paint)
+    : B4C3A50(a1, a2, 1)
+{
+    vtbl_00 = (void*)0x623920;
+    map_38 = map;
+    if (src != 0)
+    {
+        memcpy((void*)((char*)this + 0x3c), src, 0x1be0);
+    }
+    else
+    {
+        count_15e4 = 0;
+        count_1c18 = 0;
+    }
+    field_24 = 3.0f;
+    field_1c40 = 0;
+    byte_1c3c = paint;
+    S4C3Owner* obj = new S4C3Owner(map_38);
+    obj_1c44 = obj;
+    S4C3Player143* pl = *(S4C3Player143**)map_38->field_4c;
+    int arg = *(int*)((char*)pl->tab_74 + 0x14c);
+    obj->Init_4873F0(arg);
+    array_1c48 = 0;
+}
+#pragma function(memcpy)
+
 class Td4c3b60 {
 public:
     void Other_4c3b60();
@@ -153,6 +234,41 @@ void C_vt623920::M_4C3CD0(S4C3Row* a2)
         if (id == -2)
             M_4C41A0(a2, a2->field_24);
     }
+}
+
+// 0x4C3F70 — test whether (x,y) lies inside the +0x15EC entry square of the
+// row's +0x24 id. Entries are 0x10-byte (x,y,id,value) records; the scan uses
+// abs(x-ex) and abs(y-ey) both strictly under id. Returns 1 on a hit, 0 else.
+//
+// WIP: 96 vs 93 bytes; logic and block layout exact, only the loop-counter
+// registers rotate: original n in edi / i in esi, ours n in esi / i in edi.
+// Tried declaring i before n, n/i before the guard, and a plain member-count
+// loop (worse); the counter register pair stays swapped.
+WIP_FUNC(0x4C3F70)
+char C_vt623920::M_4C3F70(S4C3Row* a1, int x, int y)
+{
+    int id = a1->field_24;
+    if (id > -1)
+    {
+        int i = 0;
+        int n = count_1c18;
+        if (n > 0)
+        {
+            int* p = (int*)((char*)this + 0x15ec);
+            for (; i < n; i++, p += 4)
+            {
+                int dx = x - p[-1];
+                if (dx < 0)
+                    dx = -dx;
+                int dy = y - p[0];
+                if (dy < 0)
+                    dy = -dy;
+                if (dx < id && dy < id)
+                    return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 // 0x4C3FD0 — paint a minimap square: for every tile in the radius-r box
