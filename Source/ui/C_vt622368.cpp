@@ -607,6 +607,21 @@ bool C_vt622368::M_4AE1C0(int a1, int a2, int a3, int a4)
     return true;
 }
 
+// 0x4AE200 — own-slot +0xA8 out query with (3,-1,-1,-1,0,0), then slot +0xB8
+// on the returned object and relay (out0, out1) to the world sub's 0x43D620.
+MATCH_FUNC(0x4AE200)
+bool C_vt622368::M_4AE200()
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, 3, -1, -1, -1, 0, 0)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43D620(l0, l1);
+        return true;
+    }
+    return false;
+}
+
 // 0x4AE260 — gate on a valid type id and an existing type record, then relay
 // (a1, player, a2, a3, a4) to the world sub-object's 0x43D950.
 MATCH_FUNC(0x4AE260)
@@ -647,6 +662,36 @@ bool C_vt622368::M_4AE350(int a, int b)
 }
 
 // 0x4AE730 — three-argument relay to the world sub-object's 0x43E320.
+// 0x4AE390 — own-slot +0xA8 out query with (-1,-1,-1,-1,0,0), then slot +0xB8
+// on the returned object and relay (out0, out1, (int)a1, (int)a2) to 0x43DCF0.
+MATCH_FUNC(0x4AE390)
+bool C_vt622368::M_4AE390(float a1, float a2, int a3)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43DCF0(l0, l1, (int)a1, (int)a2);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE410 — own-slot +0xA8 out query with (4,-1,-1,4,0,0), then slot +0xB8
+// on the returned object and relay (out0, out1, a1) to the world sub's 0x43DEC0.
+MATCH_FUNC(0x4AE410)
+bool C_vt622368::M_4AE410(int a1)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, 4, -1, -1, 4, 0, 0)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43DEC0(l0, l1, a1);
+        return true;
+    }
+    return false;
+}
+
 // 0x4AE6C0 — for every list-0 item linked to `a1` that carries both the +1 and
 // +8 update flags, clamp its +0x37 stance byte and re-init through 0x4AD860;
 // then relay (player, a1) to the world sub-object's 0x43E2E0 and return true.

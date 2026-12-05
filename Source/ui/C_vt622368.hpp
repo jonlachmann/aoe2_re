@@ -91,6 +91,9 @@ public:
     void M_43E400(char p, int a);
     void M_43E440(char p, int a, int b);
     void M_43E2E0(char p, int a);
+    void M_43DEC0(void* a0, int a1, int a2);
+    void M_43DCF0(void* a0, int a1, int a2, int a3);
+    void M_43D620(void* a0, short a1);
 };
 class S45DB50 { public: void M_45DB50(); };
 struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
@@ -274,6 +277,9 @@ public:
     int Added_4AE810(void* obj, int a, int b);
     void Removed_4AE880(void* obj, int a, int b, int c);
     bool M_4AE1C0(int a1, int a2, int a3, int a4);
+    bool M_4AE410(int a1);
+    bool M_4AE390(float a1, float a2, int a3);
+    bool M_4AE200();
     bool M_4AE260(int a1, int a2, int a3, int a4);
     bool M_4AE2B0(int id, float v);
     bool M_4AE350(int a, int b);
@@ -298,4 +304,11 @@ public:
     virtual void V08(); virtual void V0C(); virtual void V10(); virtual void V14();
     virtual void V18(); virtual void V1C();
     virtual int IsAlly_20(int p);
+#define VS4VT(n) virtual void s##n##0(); virtual void s##n##1(); virtual void s##n##2(); virtual void s##n##3();
+    VS4VT(9) VS4VT(13) VS4VT(17) VS4VT(21) VS4VT(25) VS4VT(29) VS4VT(33) VS4VT(37)
+#undef VS4VT
+    virtual void s410();
+    virtual bool V42(void** out0, int* out1, int a2, int a3, int a4, int a5, int a6, int a7);  // +0xA8
+    virtual void s430(); virtual void s440(); virtual void s450();
+    virtual void V46();           // +0xB8
 };
