@@ -17,11 +17,20 @@ class T476770 : public TObj498060 { public: T476770(int, int, int, int); char p_
 
 class C_vt621E20 {
 public:
-    char pad_00[0x18];
+    char pad_00[4];               // vtable pointer
+    char field_4[0x18 - 0x04];    // +0x04..+0x18
     short count_18;               // +0x18 object count
     char pad_1a[0x1c - 0x1a];
     TObj498060** objs_1c;         // +0x1C
+    short field_20;               // +0x20 array count
+    char pad_22[0x24 - 0x22];
+    int* field_24;                // +0x24 pointer array
+    char field_28;                // +0x28
+    char field_29;                // +0x29
+    short field_2a;               // +0x2A
+    short field_2c;               // +0x2C
     void Load_497FC0(int fd, int a2, int a3);
     void SetCount_498320(short n);
+    void Load_498630(int fd);
     void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
 };

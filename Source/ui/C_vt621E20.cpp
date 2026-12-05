@@ -25,7 +25,20 @@ Sd497E70* Sd497E70::D_497E70(int flags)
 // `type` and stores it at objs_1c[idx]; unknown types store nothing.
 // Source case order sets the EH state numbers (0x0A..0x19 = states 0..6).
 extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
+
+// Object view for the +0x18 load slot.
+class S498630Obj {
+public:
+    virtual void s00();
+    virtual void s01();
+    virtual void s02();
+    virtual void s03();
+    virtual void s04();
+    virtual void s05();
+    virtual void Load_18(int fd);
+};
 
 // Vtable view for the +0x08 factory dispatch.
 class S621E20VT {
@@ -65,6 +78,31 @@ void C_vt621E20::SetCount_498320(short n)
     count_18 = n;
     if (n > 0)
         objs_1c = (TObj498060**)sub_5F8FF0(n, 4);
+}
+
+// 0x498630 — vtable +0x14: read the fixed state, the +0x20 array with its
+// +0x24 buffer, then the object count and pointers, and load each object
+// through its own +0x18 slot.
+MATCH_FUNC(0x498630)
+void C_vt621E20::Load_498630(int fd)
+{
+    sub_4BEBD0(fd, (char*)&field_29, 1);
+    sub_4BEBD0(fd, field_4, 0x14);
+    sub_4BEBD0(fd, (char*)&field_20, 2);
+    sub_4BEBD0(fd, (char*)&field_2a, 2);
+    sub_4BEBD0(fd, (char*)&field_2c, 2);
+    if (field_20 > 0)
+        sub_4BEBD0(fd, (char*)field_24, (short)field_20 << 2);
+    sub_4BEBD0(fd, (char*)&field_28, 1);
+    sub_4BEBD0(fd, (char*)&count_18, 2);
+    if (count_18 > 0) {
+        sub_4BEBD0(fd, (char*)objs_1c, (short)count_18 << 2);
+        for (short i = 0; i < count_18; i++) {
+            TObj498060* o = objs_1c[i];
+            if (o != 0)
+                ((S498630Obj*)o)->Load_18(fd);
+        }
+    }
 }
 
 MATCH_FUNC(0x498060)
