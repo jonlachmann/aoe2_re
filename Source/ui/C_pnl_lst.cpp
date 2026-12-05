@@ -112,6 +112,26 @@ public:
     int M_4B2A50();
 };
 
+// 0x4B1310 — C_vt622744 destructor (vtable 0x622744): release the +0xFC/+0x100/
+// +0x104/+0xF8 child objects through the member-shaped 4A2120 (passed the field's
+// address), then the automatic panel-base dtor 4A03B0. The helper name carries
+// the address suffix; the shadow base gives the automatic vptr store + EH frame.
+class SdBaseB1310 {
+public:
+    virtual void Vt_00();
+    ~SdBaseB1310();
+    char pad_04[0xf8 - 4];
+};
+class C_vt622744_4B1310 : public SdBaseB1310 {
+public:
+    void* f8;                     // +0xF8
+    void* fc;                     // +0xFC
+    void* f100;                   // +0x100
+    void* f104;                   // +0x104
+    ~C_vt622744_4B1310();
+    void M_4A2120(void* p);
+};
+
 // 0x4B1230 — C_vt622744 constructor body: run the panel-base init 0x4A0270,
 // install the 0x622744 vtable, zero the child pointers/geometry/colour block,
 // set the +0xF2 mode byte to 6, +0x144 = 1, +0x158 = white, +0x168 = 2.
@@ -198,6 +218,15 @@ public:
     char pad_04[0x1c8 - 4];
 };
 extern char g_662be0[];
+
+MATCH_FUNC(0x4B1310)
+C_vt622744_4B1310::~C_vt622744_4B1310()
+{
+    M_4A2120(&fc);
+    M_4A2120(&f100);
+    M_4A2120(&f104);
+    M_4A2120(&f8);
+}
 
 // 0x4B1390 — set up the list box: record the geometry (+0x10C row, +0x110..
 // +0x130, +0x138, +0x13C), run the panel setup 0x4A0460, then create and set

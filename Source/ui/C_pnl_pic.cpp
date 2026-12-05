@@ -189,6 +189,11 @@ public:
 extern int __cdecl sub_5FCB40(void* dst, void* src, int n);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern void __cdecl FreeGlobal_446E70(void* p);
+extern void* __cdecl sub_4464E0(void* p);
+extern void __cdecl sub_446840(void* a1, int a2, int a3, int a4);
+extern int __cdecl sub_4BE550(unsigned name, int a, char* out, int* v);
+extern void __cdecl sub_5FCD00(int a);
+extern void __cdecl sub_5FCC68(char* s);
 
 // 0x4A9AE0 — initialise the 0x24 bitmap object: zero +0x00..+0x18, word +0x1c = 1,
 // then run the 0x4A9D80 setup with the five arguments; returns this.
@@ -294,6 +299,101 @@ void T4B83D0Obj210::M_4A9CA0()
     else
         FreeGlobal_446E70(handle);
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4A9D80 — load/build the bitmap object behind +0x00/+0x04/+0x08:
+// start +0x0C=0, +0x10=1; when +0x00 is null and a2 (the 'anib' chunk id) is
+// not -1, fetch the chunk into the frame buffer through 4BE550, convert the
+// stored int through 5FCD00, build the surface from the chunk descriptor at
+// buf+4 through 4464E0 and release the tail at buf+8 through 5FCC68; else
+// build from a1. Then copy +0x04/+0x08/+0x14/+0x18 and the sign word +0x1C
+// from the surface, optional 446840 shape call with a4/a3/a5, and allocate
+// the +0x0C 0x18 record registered through 446090 at the mode-3 buffer.
+// WIP: only the two 446090 data-arg registers differ — original keeps the mode-3
+// address in ecx (lea ecx,[ecx+esi+0xc]) and loads [esi+0x20] into edx before [esi]
+// into ecx; ours uses edx for the lea and swaps the else load pair. Cast/local/
+// ternary forms and a fresh pointer local were tried; same rotation.
+WIP_FUNC(0x4A9D80)
+void T4B83D0Obj210::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
+{
+    char buf[0x104];
+    int v;
+    field_0c = 0;
+    field_10 = 1;
+    if (field_00 == 0)
+    {
+        if (a2 != -1)
+        {
+            if (sub_4BE550(0x62696e61, a2, buf, &v))
+            {
+                sub_5FCD00(v);
+                field_00 = (int)sub_4464E0(buf);
+                sub_5FCC68(buf);
+            }
+        }
+        if (field_00 == 0)
+            field_00 = (int)sub_4464E0((void*)a1);
+    }
+    if (field_00 != 0)
+    {
+        field_04 = field_00;
+        char* b = (char*)field_00;
+        field_08 = (*(int*)(b + 0x10) == 3)
+            ? *(int*)b + (int)b + 0xc
+            : *(int*)b + *(int*)(b + 0x20) * 4 + (int)b;
+        field_14 = *(int*)(b + 4);
+        int h8 = *(int*)(b + 8);
+        field_18 = h8;
+        if (h8 < 0)
+        {
+            field_1c = 1;
+            field_18 = -h8;
+        }
+        else
+            field_1c = -1;
+        if (a4 != 0)
+            sub_446840((void*)field_00, a4, a3, a5);
+        if (a3 == 0)
+            return;
+        field_0c = (int)sub_5F8F80(0x18);
+        if (field_0c != 0)
+        {
+            char* r = (char*)field_00;
+            if (*(int*)(r + 0x10) == 3)
+            {
+                char* d = (char*)(*(int*)r + (int)r + 0xc);
+                sub_446090(r, (void*)field_0c, d);
+            }
+            else
+            {
+                char* d = (char*)(*(int*)r + *(int*)(r + 0x20) * 4 + (int)r);
+                sub_446090(r, (void*)field_0c, d);
+            }
+        }
+        else
+        {
+            FreeGlobal_446E70((void*)field_00);
+            field_00 = 0;
+            field_04 = 0;
+            field_10 = 0;
+            field_14 = 0;
+            field_18 = 0;
+            field_1c = 1;
+        }
+    }
+    else
+    {
+        field_00 = 0;
+        field_04 = 0;
+        field_08 = 0;
+        field_0c = 0;
+        field_10 = 0;
+        field_14 = 0;
+        field_18 = 0;
+        field_1c = 1;
+    }
+}
+#endif
 
 MATCH_FUNC(0x4B83D0)
 void C_pnl_pic::M_4B83D0()

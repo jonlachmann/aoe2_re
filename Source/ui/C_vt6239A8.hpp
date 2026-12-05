@@ -64,4 +64,5 @@ public:
     char M_4C82B0(S4C82Arg* a1);
     void M_4C8A60(int a1, int a2);
     char M_4C8E20(S4C82Arg* a1);
+    char M_4C94B0(S4C82Arg* a1);
 };

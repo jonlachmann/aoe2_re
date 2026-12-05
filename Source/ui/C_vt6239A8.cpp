@@ -216,3 +216,90 @@ void C_vt6239A8::M_4C8A60(int a1, int a2)
     *(int*)(rec + 0x27414) = *(int*)((char*)this + 0x18) * *(int*)((char*)this + 0x14);
     *(int*)((char*)this + a1 * 4 + 0x2f2c0) = v;
 }
+
+// 0x4C94B0 — register one terrain-row sample: on the first call (state
+// +0x28864 zero) take the next free row from +0x23C30, seed 40 entries of
+// four tables with 1.0f/1/0/-1 and record the category at +0x2F650[row];
+// afterwards switch on (category - 0x52) to fill one table from the
+// +0x2F97C command pair or the +0x2F7E0/+0x2F7E4 value pair.
+// WIP: logic exact; 544 vs 524 bytes is register-allocation/scheduling — the
+// original keeps i in eax and -1 in edi (or edi,-1), ours keeps i in edx and
+// folds -1/-1 immediates with 1 hoisted in eax; final row store reload order
+// also differs. permute.py 6 rounds/60 variants kept 71 diff lines.
+WIP_FUNC(0x4C94B0)
+char C_vt6239A8::M_4C94B0(S4C82Arg* a1)
+{
+    if (field_28864 == 0)
+    {
+        if (a1->field_68 < 0x3f || a1->field_68 > 0x42)
+        {
+            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            return 1;
+        }
+        int row = *(int*)((char*)this + 0x23c30);
+        *(int*)((char*)this + 0x2f64c) = row;
+        *(int*)((char*)this + 0x23c30) = row + 1;
+        int i;
+        int neg = -1;
+        for (i = 0; i < 0x28; i++)
+        {
+            *(int*)((char*)this + 0x15d8 +
+                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 0x3f800000;
+            *(int*)((char*)this + 0x13f8 +
+                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 1;
+            *(int*)((char*)this + 0x1498 +
+                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 0;
+            *(int*)((char*)this + 0x1538 +
+                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = neg;
+        }
+        *(int*)((char*)this + 0x2f650 +
+            *(int*)((char*)this + 0x2f64c) * 4) = a1->field_68;
+        return 1;
+    }
+
+    int row = *(int*)((char*)this + 0x2f64c);
+    if (row < 0)
+    {
+        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        return 1;
+    }
+    switch (a1->field_68 - 0x52)
+    {
+    case 0:
+    {
+        int j;
+        for (j = 0; j < 0x28; j++)
+        {
+            *(int*)((char*)this + 0x1538 +
+                (*(int*)((char*)this + 0x2f64c) * 359 + j) * 4) =
+                ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68;
+        }
+        return 1;
+    }
+    case 1:
+        *(int*)((char*)this + 0x1538 +
+            (row * 359 +
+             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
+            ((S4C82Arg*)*(void**)((char*)this + 0x2f980))->field_68;
+        return 1;
+    case 2:
+        *(float*)((char*)this + 0x15d8 +
+            (row * 359 +
+             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
+            (float)*(int*)((char*)this + 0x2f7e0);
+        return 1;
+    case 3:
+        *(int*)((char*)this + 0x13f8 +
+            (row * 359 +
+             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
+            *(int*)((char*)this + 0x2f7e0);
+        *(int*)((char*)this + 0x1498 +
+            (*(int*)((char*)this + 0x2f64c) * 359 +
+             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
+            *(int*)((char*)this + 0x2f7e4);
+        break;
+    default:
+        break;
+    }
+    return 1;
+}
