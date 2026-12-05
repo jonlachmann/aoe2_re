@@ -92,6 +92,11 @@ public:
     void M_43E440(char p, int a, int b);
     void M_43E2E0(char p, int a);
     void M_43DEC0(void* a0, int a1, int a2);
+    void M_43E0C0(void* a0, int a1, int a2, int a3, int a4);
+    void M_43E1A0(void* a0, int a1, int a2, int a3);
+    void M_43E240(void* a0, int a1, char a2, int a3);
+    void M_43DF60(void* a0, int a1, int a2);
+    void M_43E010(void* a0, int a1, int a2);
     void M_43DCF0(void* a0, int a1, int a2, int a3);
     void M_43D620(void* a0, short a1);
 };
@@ -278,6 +283,11 @@ public:
     void Removed_4AE880(void* obj, int a, int b, int c);
     bool M_4AE1C0(int a1, int a2, int a3, int a4);
     bool M_4AE410(int a1);
+    bool M_4AE480(int a1);
+    bool M_4AE4F0(int a1);
+    bool M_4AE560(int a1, int a2, int a3);
+    bool M_4AE5E0(int a1, int a2);
+    bool M_4AE650(int a1);
     bool M_4AE390(float a1, float a2, int a3);
     bool M_4AE200();
     bool M_4AE260(int a1, int a2, int a3, int a4);

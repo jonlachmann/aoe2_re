@@ -692,6 +692,78 @@ bool C_vt622368::M_4AE410(int a1)
     return false;
 }
 
+// 0x4AE480 — own-slot +0xA8 out query with (4,-1,-1,-1,0,2), then slot +0xB8
+// on the returned object and relay (out0, out1, a1) to the world sub's 0x43DF60.
+MATCH_FUNC(0x4AE480)
+bool C_vt622368::M_4AE480(int a1)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, 4, -1, -1, -1, 0, 2)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43DF60(l0, l1, a1);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE4F0 — same out query as 0x4AE480, relayed to the world sub's 0x43E010.
+MATCH_FUNC(0x4AE4F0)
+bool C_vt622368::M_4AE4F0(int a1)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, 4, -1, -1, -1, 0, 2)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43E010(l0, l1, a1);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE560 — own-slot +0xA8 out query with (4,-1,-1,-1,0,0), then slot +0xB8
+// on the returned object and relay (out0, out1, a1, a2, a3) to world sub's 0x43E0C0.
+MATCH_FUNC(0x4AE560)
+bool C_vt622368::M_4AE560(int a1, int a2, int a3)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, 4, -1, -1, -1, 0, 0)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43E0C0(l0, l1, a1, a2, a3);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE5E0 — same out query as 0x4AE560 with two int args, relayed to 0x43E1A0.
+MATCH_FUNC(0x4AE5E0)
+bool C_vt622368::M_4AE5E0(int a1, int a2)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, 4, -1, -1, -1, 0, 0)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43E1A0(l0, l1, a1, a2);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE650 — out query (4,-1,-1,-1,0,1), relay (out0, out1, player, a1) to 0x43E240.
+MATCH_FUNC(0x4AE650)
+bool C_vt622368::M_4AE650(int a1)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, 4, -1, -1, -1, 0, 1)) {
+        ((C_vt622368_VT*)*(void**)l0)->V46();
+        ((S622368WorldSub*)world_8c->sub_68)->M_43E240(l0, l1, (char)player_id, a1);
+        return true;
+    }
+    return false;
+}
+
 // 0x4AE6C0 — for every list-0 item linked to `a1` that carries both the +1 and
 // +8 update flags, clamp its +0x37 stance byte and re-init through 0x4AD860;
 // then relay (player, a1) to the world sub-object's 0x43E2E0 and return true.
