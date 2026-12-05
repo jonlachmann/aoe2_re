@@ -210,7 +210,7 @@ int C_tpnl_btn::M_5A5E50(int x, int y)
 {
     if (field_2e4 == 100)
         return ((C_pnl_btn*)this)->M_4B0BA0(x, y);
-    if (!slot_051(x, y))
+    if (!HitTest_CC(x, y))
         return 0;
     if (field_19c == 0 && field_2e8 != 0 && field_2f0 != -1)
     {
@@ -233,7 +233,7 @@ int C_tpnl_btn::M_5A5EF0(int x, int y)
         if (field_2e8 == 0 || field_2f0 == -1 || !M_4A1D10(x, y)
             || field_2e8->HitTest_51EC30(x - field_c, y - field_10, field_2f0, 0, 0, 1))
         {
-            if (field_2d4 && field_40->field_1068 && field_40->field_1068->slot_051(x, y))
+            if (field_2d4 && field_40->field_1068 && field_40->field_1068->HitTest_CC(x, y))
                 return 0;
             if (field_5fc && !field_5fe)
                 SetFrame_5A6870(field_600 + 1);

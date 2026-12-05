@@ -70,7 +70,7 @@ public:
     virtual void slot_048();
     virtual void slot_049();
     virtual void slot_050();
-    virtual int slot_051(int x, int y);           // +0xCC hit test
+    virtual int HitTest_CC(int x, int y);         // +0xCC hit test
     virtual void slot_052();
     virtual void slot_053();
     virtual void slot_054();
@@ -79,9 +79,9 @@ public:
     virtual void slot_057();
     virtual void slot_058();
     virtual void slot_059();
-    virtual void slot_060();
-    virtual void slot_061();
-    virtual void slot_062();
+    virtual int HelpAt_F0(int x, int y, int* a, int* b, int* mode, int* page, char* buf, int len);  // +0xF0
+    virtual int HelpAt_F4(int x, int y, int* a, int* b, int* mode, int* page, int* c, char* buf, int len);  // +0xF4
+    virtual int HitTest_F8(int x, int y);         // +0xF8
 
     char pad_04[0x0c - 0x04];      // +0x04..+0x0C
     int field_c;                   // +0x0C screen x
@@ -120,9 +120,16 @@ public:
     char pad_1ec[0x202 - 0x1ec];   // +0x1EC..+0x202
     short field_202;               // +0x202 current state
     int field_204;                 // +0x204 pressed
-    char pad_208[0x2c8 - 0x208];   // +0x208..+0x2C8
+    char pad_208[0x2a8 - 0x208];   // +0x208..+0x2A8
+    int field_2a8;                 // +0x2A8 mapped command id (low byte)
+    int field_2ac;                 // +0x2AC type flag 0x10000000
+    int field_2b0;                 // +0x2B0 type flag 0x40000000
+    int field_2b4;                 // +0x2B4 type flag 0x20000000
+    char pad_2b8[0x2c8 - 0x2b8];   // +0x2B8..+0x2C8
     int field_2c8;                 // +0x2C8
-    char pad_2cc[0x2d4 - 0x2cc];   // +0x2CC..+0x2D4
+    char pad_2cc[0x2d0 - 0x2cc];   // +0x2CC..+0x2D0
+    char field_2d0;                // +0x2D0
+    char pad_2d1[0x2d4 - 0x2d1];   // +0x2D1..+0x2D4
     unsigned char field_2d4;       // +0x2D4
     char pad_2d5[0x2d8 - 0x2d5];   // +0x2D5
     int field_2d8;                 // +0x2D8 count mode
@@ -153,6 +160,13 @@ public:
     int field_620;                 // +0x620
 
     int M_4A1D10(int x, int y);
+    int Type_4AFA00();
+    int Id_4AFA10();
+    int HelpId_4A21A0();
+    void Set_48A850(int v);
+    void Sound_4B0EA0(int v);
+    void M_4AF4B0(short index, int a, int b);
+    void M_4A21B0(int a, int b);
     void M_5A5DD0(char* text);
     void M_5A5D90(int id);
     void M_5A5E10(char* name);

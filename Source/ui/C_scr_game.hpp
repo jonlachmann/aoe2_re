@@ -7,6 +7,7 @@
 #include "Function.hpp"
 #include "ui/T4A22A0.hpp"
 #include "ui/T51E7F0Entry.hpp"
+#include "sim/C_tpnl_btn.hpp"
 
 // Views of the objects 0x4DB890 (per-frame game-screen tick) touches.
 #define VS4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
@@ -117,29 +118,6 @@ extern int g_740684;
 extern int g_6645B4;
 extern const char g_6543C4[];       // "lost.wav" (same literal; see 0x4DB890)
 
-// Views used by the help-text lookup 0x4E2370.
-class SGHelpPnl {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11)
-    virtual void s30(); virtual void s31(); virtual void s32();
-    virtual int HitTest_CC(int x, int y);
-    VS4(s13) VS4(s14)
-    virtual int HelpAt_F0(int x, int y, int* a, int* b, int* mode, int* page, char* buf, int len);
-    virtual int HelpAt_F4(int x, int y, int* a, int* b, int* mode, int* page, int* c, char* buf, int len);
-    virtual int HitTest_F8(int x, int y);
-    int Type_4AFA00();
-    int Id_4AFA10();
-    int HelpId_4A21A0();
-    char pad_04[0x6c - 4];
-    int active_6c;                // +0x6C
-    char pad_70[0x2a8 - 0x70];
-    int id_2a8;                   // +0x2A8
-    char pad_2ac[0x2f4 - 0x2ac];
-    char text_2f4[0x3fc - 0x2f4]; // +0x2F4
-    char name_3fc[0x614 - 0x3fc]; // +0x3FC
-    int id_614;                   // +0x614
-};
-
 class SGHelpMap {
 public:
     int Hit_445560(int x, int y, short* col, short* row, int* tile);
@@ -230,20 +208,20 @@ public:
     SGPnl* map_1068;          // +0x1068
     SGPnl* pnl_106c;          // +0x106C
     SGPnl* pnl_1070;          // +0x1070
-    SGHelpPnl* btn_1074[29];  // +0x1074
-    SGHelpPnl* pnl_10e8;      // +0x10E8
+    C_tpnl_btn* btn_1074[29];  // +0x1074
+    C_tpnl_btn* pnl_10e8;      // +0x10E8
     SGPnl* pnl_10ec;          // +0x10EC
-    SGHelpPnl* pnl_10f0;      // +0x10F0
-    SGHelpPnl* pnl_10f4;
-    SGHelpPnl* pnl_10f8;
-    SGHelpPnl* pnl_10fc;
-    SGHelpPnl* pnl_1100;
-    SGHelpPnl* pnl_1104;
+    C_tpnl_btn* pnl_10f0;      // +0x10F0
+    C_tpnl_btn* pnl_10f4;
+    C_tpnl_btn* pnl_10f8;
+    C_tpnl_btn* pnl_10fc;
+    C_tpnl_btn* pnl_1100;
+    C_tpnl_btn* pnl_1104;
     char pad_1108[0x1118 - 0x1108];
     SGPnl* pnl_1118;          // +0x1118
     SGPnl* pnl_111c;          // +0x111C
     SGPnl* pnl_1120;          // +0x1120
-    SGHelpPnl* pnl_1124;      // +0x1124
+    C_tpnl_btn* pnl_1124;      // +0x1124
     SGPnl* pnl_1128;          // +0x1128
     char pad_112c[0x1130 - 0x112c];
     SGPnl* pnl_1130;          // +0x1130

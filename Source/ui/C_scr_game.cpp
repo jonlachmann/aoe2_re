@@ -455,7 +455,7 @@ void C_scr_game::M_4DF830()
 MATCH_FUNC(0x4E85F0)
 int C_scr_game::M_4E85F0()
 {
-    if (pnl_10e8 != 0 && pnl_10e8->active_6c != 0)
+    if (pnl_10e8 != 0 && pnl_10e8->field_6c != 0)
         return 1;
     return 0;
 }
@@ -717,7 +717,7 @@ MATCH_FUNC(0x4E2370)
 void C_scr_game::GetHelpInfo_4E2370(int x, int y)
 {
     char* s;
-    SGHelpPnl* p;
+    C_tpnl_btn* p;
     int id;
     int i;
     short col, row;
@@ -748,19 +748,19 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
         }
         return;
     }
-    if (((SGHelpPnl*)view_1064)->HelpAt_F0(x, y, &help_12ec, &help_12f0, &help_mode_12f4, &help_page_1300, help_text_1308, 0x400)) {
+    if (((C_tpnl_btn*)view_1064)->HelpAt_F0(x, y, &help_12ec, &help_12f0, &help_mode_12f4, &help_page_1300, help_text_1308, 0x400)) {
         help_obj_12e8 = view_1064;
         return;
     }
-    if (((SGHelpPnl*)pnl_1070)->HelpAt_F4(x, y, &help_12ec, &help_12f0, &help_mode_12f4, &help_page_1300, &help_1304, help_text_1308, 0x400)) {
+    if (((C_tpnl_btn*)pnl_1070)->HelpAt_F4(x, y, &help_12ec, &help_12f0, &help_mode_12f4, &help_page_1300, &help_1304, help_text_1308, 0x400)) {
         help_obj_12e8 = pnl_1070;
         return;
     }
-    if (((SGHelpPnl*)pnl_106c)->HelpAt_F0(x, y, &help_12ec, &help_12f0, &help_mode_12f4, &help_page_1300, help_text_1308, 0x400)) {
+    if (((C_tpnl_btn*)pnl_106c)->HelpAt_F0(x, y, &help_12ec, &help_12f0, &help_mode_12f4, &help_page_1300, help_text_1308, 0x400)) {
         help_obj_12e8 = pnl_106c;
         return;
     }
-    if (pnl_1124 && pnl_1124->active_6c && pnl_1124->HitTest_CC(x, y)) {
+    if (pnl_1124 && pnl_1124->field_6c && pnl_1124->HitTest_CC(x, y)) {
         help_obj_12e8 = pnl_1124;
         if (g_6645c4->field_B48) {
             help_page_1300 = 0x15ffc;
@@ -774,7 +774,7 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
 
     int found = -1;
     for (i = 0; i < 29; i++) {
-        if (btn_1074[i]->active_6c && btn_1074[i]->Type_4AFA00() != -1 &&
+        if (btn_1074[i]->field_6c && btn_1074[i]->Type_4AFA00() != -1 &&
             btn_1074[i]->HitTest_F8(x, y)) {
             found = i;
             break;
@@ -818,12 +818,12 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
             return;
         }
         if (btn_1074[found]->Type_4AFA00() == 0x12) {
-            TypeName_4DFCC0(btn_1074[found]->id_614, 0x12, extra);
+            TypeName_4DFCC0(btn_1074[found]->field_614, 0x12, extra);
         } else if (btn_1074[found]->Type_4AFA00() == 0x13) {
-            TypeName_4DFCC0(btn_1074[found]->id_614, 0x13, extra);
+            TypeName_4DFCC0(btn_1074[found]->field_614, 0x13, extra);
         } else {
             p = btn_1074[found];
-            id = p->id_2a8;
+            id = p->field_2a8;
             TypeName_4DFCC0(id, p->Type_4AFA00(), extra);
         }
         if (extra[0] == 0) {
@@ -836,32 +836,32 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
         return;
     }
     help_mode_12f4 = g_6645c4->field_B48;
-    if (pnl_10e8->HitTest_F8(x, y) && pnl_10e8->active_6c) help_obj_12e8 = pnl_10e8;
-    else if (((SGHelpPnl*)pnl_10ec)->HitTest_F8(x, y) && ((SGHelpPnl*)pnl_10ec)->active_6c) help_obj_12e8 = pnl_10ec;
-    else if (pnl_10f0->HitTest_F8(x, y) && pnl_10f0->active_6c) help_obj_12e8 = pnl_10f0;
-    else if (pnl_10f4->HitTest_F8(x, y) && pnl_10f4->active_6c) help_obj_12e8 = pnl_10f4;
-    else if (pnl_10f8->HitTest_F8(x, y) && pnl_10f8->active_6c) help_obj_12e8 = pnl_10f8;
-    else if (pnl_10fc->HitTest_F8(x, y) && pnl_10fc->active_6c) help_obj_12e8 = pnl_10fc;
-    else if (pnl_1100->HitTest_F8(x, y) && pnl_1100->active_6c) help_obj_12e8 = pnl_1100;
-    else if (pnl_1104->HitTest_F8(x, y) && pnl_1104->active_6c) help_obj_12e8 = pnl_1104;
+    if (pnl_10e8->HitTest_F8(x, y) && pnl_10e8->field_6c) help_obj_12e8 = pnl_10e8;
+    else if (((C_tpnl_btn*)pnl_10ec)->HitTest_F8(x, y) && ((C_tpnl_btn*)pnl_10ec)->field_6c) help_obj_12e8 = pnl_10ec;
+    else if (pnl_10f0->HitTest_F8(x, y) && pnl_10f0->field_6c) help_obj_12e8 = pnl_10f0;
+    else if (pnl_10f4->HitTest_F8(x, y) && pnl_10f4->field_6c) help_obj_12e8 = pnl_10f4;
+    else if (pnl_10f8->HitTest_F8(x, y) && pnl_10f8->field_6c) help_obj_12e8 = pnl_10f8;
+    else if (pnl_10fc->HitTest_F8(x, y) && pnl_10fc->field_6c) help_obj_12e8 = pnl_10fc;
+    else if (pnl_1100->HitTest_F8(x, y) && pnl_1100->field_6c) help_obj_12e8 = pnl_1100;
+    else if (pnl_1104->HitTest_F8(x, y) && pnl_1104->field_6c) help_obj_12e8 = pnl_1104;
     else return;
     if (help_mode_12f4 == 0) {
-        strcpy(help_text_1308, ((SGHelpPnl*)help_obj_12e8)->text_2f4);
+        strcpy(help_text_1308, ((C_tpnl_btn*)help_obj_12e8)->text_2f4);
         return;
     }
-    id = ((SGHelpPnl*)help_obj_12e8)->HelpId_4A21A0();
+    id = ((C_tpnl_btn*)help_obj_12e8)->HelpId_4A21A0();
     if (id == -1) {
         help_mode_12f4 = 0;
-        strcpy(help_text_1308, ((SGHelpPnl*)help_obj_12e8)->text_2f4);
+        strcpy(help_text_1308, ((C_tpnl_btn*)help_obj_12e8)->text_2f4);
         return;
     }
-    s = ((SGHelpPnl*)help_obj_12e8)->name_3fc;
+    s = ((C_tpnl_btn*)help_obj_12e8)->name_3fc;
     if (s != 0 && *s != 0)
         return;
     s = GetString_4A2180(id);
     if (s == 0 || *s == 0) {
         help_mode_12f4 = 0;
-        strcpy(help_text_1308, ((SGHelpPnl*)help_obj_12e8)->text_2f4);
+        strcpy(help_text_1308, ((C_tpnl_btn*)help_obj_12e8)->text_2f4);
         return;
     }
     strcpy(help_text_1308, s);
