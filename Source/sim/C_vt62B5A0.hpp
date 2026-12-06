@@ -91,10 +91,29 @@ public:
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
     void M_5EA9D0();
 };
+// The 0x44-byte tech-record entries and the source table the +0x08 pointer
+// describes (base pointer +0x00, short count +0x04).
+struct S590D26Rec {
+    char pad_00[0x16];
+    short f16_3[3];               // +0x16
+    short f1c_3[3];               // +0x1C
+    unsigned char flags_3[3];     // +0x22
+    char pad_25[0x44 - 0x25];
+};
+struct T590D26Src {
+    void* base_00;                // +0x00
+    short count_04;               // +0x04
+};
 class TB5Tech {                   // tech tree (+0x102C)
 public:
-    char pad_00[4];
+    void* table_00;               // +0x00 count*0x10 entries
     short count_04;               // +0x04
+    char pad_06[2];
+    T590D26Src* src_08;           // +0x08
+    void* field_0c;               // +0x0C
+    TB5Tech* Init_59030F(T590D26Src* a1, void* a2, int a3);
+    void M_590D26(short a1, short a2, short a3, int a4);
+    void M_591290();
     void M_591A3D(int a);
     void M_5919A5(int a);
     void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);

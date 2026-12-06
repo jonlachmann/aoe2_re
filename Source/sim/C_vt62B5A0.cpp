@@ -78,6 +78,56 @@ public:
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
+extern void* __cdecl sub_5F8FF0(int a1, int a2);
+
+// 0x59030F — initialize the tech table: adopt the source table at +0x08, the
+// world/player object at +0x0C, copy its short count, allocate count*0x10
+// output entries at +0, and run the refresh 0x591290 when a3's low byte is set.
+#pragma optimize("g", off)
+MATCH_FUNC(0x59030F)
+TB5Tech* TB5Tech::Init_59030F(T590D26Src* a1, void* a2, int a3)
+{
+    src_08 = a1;
+    field_0c = a2;
+    count_04 = a1->count_04;
+    if (count_04 > 0)
+        table_00 = sub_5F8FF0(0x10, count_04);
+    else
+        table_00 = 0;
+    if ((a3 & 0xff) != 0)
+        M_591290();
+    return this;
+}
+#pragma optimize("g", on)
+
+// 0x590D26 — apply the three research slots of record a1: for each flag byte,
+// when the record's +0x16 slot equals a2, write a3 (or a3 minus the +0x1C
+// slot when a4's low byte is zero) into the output table entry's short slots
+// +6/+8/+10, then return. WIP: logic/offsets/guards/pragma memory-locals now
+// reproduce exactly (unsigned char flags zero-extend), but the original merges
+// the two continue guards into a far block at 0xC4 (+jmp 0x42) *after* the
+// store-return merge 0xC2 -> 0xC9; ours lays the continue merge near the guard
+// (0x73) and the end at 0xC4 (202 vs 207). Tried: separate guards, merged `||`,
+// explicit return-after-store; all keep the block-layout rotation.
+#pragma optimize("g", off)
+WIP_FUNC(0x590D26)
+void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
+{
+    if (a1 < 0 || a1 >= count_04)
+        return;
+    S590D26Rec* rec = &((S590D26Rec*)src_08->base_00)[a1];
+    for (int i = 0; i < 3; i++)
+    {
+        if (!rec->flags_3[i] || rec->f16_3[i] != a2)
+            continue;
+        if ((a4 & 0xff) != 0)
+            ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3;
+        else
+            ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3 - rec->f1c_3[i];
+        return;
+    }
+}
+#pragma optimize("g", on)
 
 class Td59cbe0 {
 public:
