@@ -5,13 +5,54 @@
 // The +0x1C5C list (C_vt621EC8, ui/C_vt621EC8.cpp): short count at +0x08.
 class T62B750List {
 public:
-    char pad_00[8];
+    char pad_00[4];
+    void* field_04;               // +0x04
     short count_8;                // +0x08
+    char pad_a[2];
+    void* field_c;                // +0x0C
+    T62B750List();                // 0x499CA0
     void* AddHead_499D90(S622368Ent* data);
     void Remove_499DD0(S622368Ent* data, void* node);
     void MoveAfter_49A0E0(S622368Ent* data, int index);
 };
 extern "C" int __cdecl rand(void);
+extern int g_62B570;
+extern void* __cdecl sub_5F8F60(int n);
+
+// 0x5A4350 — vtable-0x62B750 constructor: the C_vt62B5A0 base ctor with ten
+// args, then the +0x1C34 tail (five 0x10-byte list records, timing fields,
+// the 18-float -1 table and two -1 sentinels).
+class B5A4350 {
+public:
+    char pad_00[0x1C34];
+    B5A4350(int a1, int a2, int a3, int a4, int a5, int a6,
+            int a7, int a8, int a9, int a10);
+    ~B5A4350();                   // gives the ctor its EH unwind frame
+};
+struct R5A4350 {
+    T62B750List* list_0;          // +0x00
+    float one_4;                  // +0x04
+    int zero_8;                   // +0x08
+    int lim_c;                    // +0x0C
+};
+class C_vt62B750_5A4350 : public B5A4350 {
+public:
+    float time_1C34;              // +0x1C34
+    int field_1C38;               // +0x1C38 0x3B
+    R5A4350 recs_1C3C[5];         // +0x1C3C..+0x1C8C
+    unsigned char b_1C8C;         // +0x1C8C
+    int field_1C90;               // +0x1C90 0
+    int field_1C94;               // +0x1C94 1000
+    int field_1C98;               // +0x1C98 random timing
+    int field_1C9C;               // +0x1C9C g_62B570
+    float arr_1CA0[18];           // +0x1CA0..+0x1CE8 all -1.0f
+    int field_1CE8;               // +0x1CE8 0
+    char pad_1CEC[0x1D14 - 0x1CEC];
+    int field_1D14;               // +0x1D14 -1
+    char pad_1D18[0x1EAC - 0x1D18];
+    int field_1EAC;               // +0x1EAC -1
+    C_vt62B750_5A4350(int a1, int a2, int a3, int a4, int a5);
+};
 
 
 // Scalar deleting destructor wrappers.
@@ -32,6 +73,45 @@ Sd5A4330* Sd5A4330::D_5A4330(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x5A4350 — vtable-0x62B750 constructor. The body follows the lifted stores:
+// literal vtable, byte +0xA0 = 2, then five 0x10-byte list records each
+// {new C_vt621EC8 list, 1.0f, 0, 100}, then +0x1C90..+0x1C9C timing/global,
+// the 18-float -1 table from +0x1CA0, and the two +0x1D14/+0x1EAC sentinels.
+MATCH_FUNC(0x5A4350)
+C_vt62B750_5A4350::C_vt62B750_5A4350(int a1, int a2, int a3, int a4, int a5)
+    : B5A4350(a1, a2, a3, a4, a5, 0, 1, 0, 0, 0)
+{
+    *(int*)this = 0x62B750;
+    *(unsigned char*)((char*)this + 0xa0) = 2;
+    b_1C8C = 0;
+    time_1C34 = 0.0f;
+    field_1C38 = 0x3b;
+    for (int i = 0; i < 5; i++)
+    {
+        T62B750List* l = new T62B750List();
+        recs_1C3C[i].list_0 = l;
+        recs_1C3C[i].one_4 = 1.0f;
+        recs_1C3C[i].zero_8 = 0;
+        recs_1C3C[i].lim_c = 100;
+    }
+    field_1C90 = 0;
+    field_1C94 = 1000;
+    field_1C98 = (rand() * 360 / 32767 + 0x528) * 1000;
+    field_1C9C = g_62B570;
+    float* p = (float*)((char*)this + 0x1cc4);
+    int n = 9;
+    do
+    {
+        *(p - 9) = -1.0f;
+        *p = -1.0f;
+        p++;
+        n--;
+    } while (n);
+    field_1D14 = -1;
+    field_1EAC = -1;
+    field_1CE8 = 0;
 }
 
 // 0x5A46A0 — accumulate the world's frame seconds (+0x1C34), then the
