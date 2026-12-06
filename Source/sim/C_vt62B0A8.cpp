@@ -66,6 +66,32 @@ TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBas
     if (copy)
         ((C_vt62B0A8*)this)->Copy_596320((C_vt62B0A8*)src);
 }
+// 0x5961B0 — type-80 load ctor (vtable 0x62B0A8): type-70 load ctor 0x597A40
+// (a1, a2, a3, 0) as the EH base, the literal vtable store, then Load_596480
+// when the fourth flag is set.
+class T597A40LoadCalls {
+public:
+    void Ctor70_597A40(int a1, void** tbl2, void** tbl3, int a4);
+};
+class TMasterLoadBase70 {
+public:
+    TMasterLoadBase70(int a1, void** tbl2, void** tbl3) { ((T597A40LoadCalls*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
+    ~TMasterLoadBase70();
+};
+TMasterLoadBase70::~TMasterLoadBase70() {}
+class TMasterLoad80_5961B0 : public TMasterLoadBase70 {
+public:
+    TMasterLoad80_5961B0(int a1, void** tbl2, void** tbl3, int load);
+    char pad_01[0x214];           // guest object size 0x214
+};
+MATCH_FUNC(0x5961B0)
+TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, void** tbl2, void** tbl3, int load)
+    : TMasterLoadBase70(a1, tbl2, tbl3)
+{
+    *(int*)this = 0x62b0a8;
+    if (load)
+        ((C_vt62B0A8*)this)->Load_596480(a1, tbl2, tbl3);
+}
 #endif
 
 MATCH_FUNC(0x596190)
