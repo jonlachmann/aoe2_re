@@ -480,7 +480,7 @@ public:
     char pad_14[4];
     S413Ord* list_18;                // +0x18
     int num_1c;                      // +0x1c
-    char pad_20[4];
+    int cap_20;                      // +0x20
     S413Note* list_24;               // +0x24
     int order_28;                    // +0x28
     int field_2c;                    // +0x2c
@@ -1871,6 +1871,41 @@ void S413AI::F_419190_419190()
             nent_194--;
         }
     }
+}
+
+// 0x4195E0 — grow/append the +0x24 S413Note vector: when count == capacity,
+// allocate cap*2 records, copy the live ones, free the old array and double the
+// capacity; then write the six distinct arguments into a record and count++.
+// The copy uses a struct assignment, which is why the original reloads +0x24.
+MATCH_FUNC(0x4195E0)
+int S413AI::F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    if (cap_20 == num_1c) {
+        S413Note* p = new S413Note[cap_20 * 2];
+        if (!p)
+            return 0;
+        for (int i = 0; i < num_1c; i++) {
+            p[i].caller_0 = list_24[i].caller_0;
+            p[i].recip_4 = list_24[i].recip_4;
+            p[i].type_8 = list_24[i].type_8;
+            p[i].p1_c = list_24[i].p1_c;
+            p[i].p2_10 = list_24[i].p2_10;
+            p[i].p3_14 = list_24[i].p3_14;
+        }
+        if (list_24)
+            sub_5F90B0(list_24);
+        list_24 = p;
+        cap_20 = cap_20 * 2;
+    }
+
+    list_24[num_1c].caller_0 = a1;
+    list_24[num_1c].recip_4 = a2;
+    list_24[num_1c].type_8 = a3;
+    list_24[num_1c].p1_c = a4;
+    list_24[num_1c].p2_10 = a5;
+    list_24[num_1c].p3_14 = a6;
+    num_1c++;
+    return 1;
 }
 
 MATCH_FUNC(0x419700)
