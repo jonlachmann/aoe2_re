@@ -98,7 +98,9 @@ struct S590D26Rec {
     short f16_3[3];               // +0x16
     short f1c_3[3];               // +0x1C
     unsigned char flags_3[3];     // +0x22
-    char pad_25[0x44 - 0x25];
+    char pad_25[1];
+    short f26;                    // +0x26
+    char pad_28[0x44 - 0x28];
 };
 struct T590D26Src {
     void* base_00;                // +0x00
@@ -113,9 +115,10 @@ public:
     void* field_0c;               // +0x0C
     TB5Tech* Init_59030F(T590D26Src* a1, void* a2, int a3);
     void M_590D26(short a1, short a2, short a3, int a4);
+    void M_590DF5(short a1, short a2, int a3);
     void M_591290();
-    void M_591A3D(int a);
-    void M_5919A5(int a);
+    void M_591A3D(short a);
+    void M_5919A5(short a);
     void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);
 };
 class TB5List104 { public: void M_550380(int a1, int a2); };

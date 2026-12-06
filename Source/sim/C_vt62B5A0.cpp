@@ -129,6 +129,60 @@ void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
 }
 #pragma optimize("g", on)
 
+// 0x590DF5 — set the research output entry slot at +0xC for index a1: when the
+// a3 low byte is set write a2, else write a2 minus the record's +0x26 short.
+#pragma optimize("g", off)
+MATCH_FUNC(0x590DF5)
+void TB5Tech::M_590DF5(short a1, short a2, int a3)
+{
+    if (a1 < 0 || a1 >= count_04)
+        return;
+    S590D26Rec* rec = &((S590D26Rec*)src_08->base_00)[a1];
+    if ((a3 & 0xff) != 0)
+        ((short*)((char*)table_00 + (a1 << 4)))[6] = a2;
+    else
+        ((short*)((char*)table_00 + (a1 << 4)))[6] = a2 - rec->f26;
+}
+#pragma optimize("g", on)
+
+// 0x5919A5 — clear (to -1) every table status slot differing from 3 for a1<0
+// entries; for a valid index clear only when the status is not 3.
+#pragma optimize("g", off)
+MATCH_FUNC(0x5919A5)
+void TB5Tech::M_5919A5(short a1)
+{
+    if (a1 < 0)
+    {
+        for (int i = 0; i < count_04; i++)
+            if (((short*)((char*)table_00 + (i << 4)))[2] != 3)
+                ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+    }
+    else if (a1 < count_04 && ((short*)((char*)table_00 + (a1 << 4)))[2] != 3)
+    {
+        ((short*)((char*)table_00 + (a1 << 4)))[2] = -1;
+    }
+}
+#pragma optimize("g", on)
+
+// 0x591A3D — clear (to 0) every table status slot equal to -1 for a1<0 entries;
+// for a valid index clear only when the status is -1.
+#pragma optimize("g", off)
+MATCH_FUNC(0x591A3D)
+void TB5Tech::M_591A3D(short a1)
+{
+    if (a1 < 0)
+    {
+        for (int i = 0; i < count_04; i++)
+            if (((short*)((char*)table_00 + (i << 4)))[2] == -1)
+                ((short*)((char*)table_00 + (i << 4)))[2] = 0;
+    }
+    else if (a1 < count_04 && ((short*)((char*)table_00 + (a1 << 4)))[2] == -1)
+    {
+        ((short*)((char*)table_00 + (a1 << 4)))[2] = 0;
+    }
+}
+#pragma optimize("g", on)
+
 class Td59cbe0 {
 public:
     void Other_59cbe0();
