@@ -226,7 +226,8 @@ public:
     int field_10;                 // +0x10
     char pad_14[0x1c - 0x14];
     int field_1c;                 // +0x1C
-    char pad_20[0x38 - 0x20];
+    void* field_20;               // +0x20
+    char pad_24[0x38 - 0x24];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     int field_40;                 // +0x40
@@ -260,9 +261,11 @@ public:
     void M_434BC0();
     void M_408010(int a);
     void M_408990(C_vt61E328* a1);
+    void M_52AE50(int a1, int a2);
     void M_434BF0(int a);
     bool M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6);
     void M_435DF0(C_vt61E328* a1);
+    void M_435A50(int a1, int a2);
     void M_436BA0(C_vt61E328* target);
     int M_436C70();
     float Get_436CF0();

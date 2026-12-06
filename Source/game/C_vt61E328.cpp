@@ -334,6 +334,21 @@ void C_vt61E328::M_435A10(C_vt61E328* o)
 #endif
 }
 
+// 0x435A50 — update the attached object (`persist` via 52AE50), then if the
+// object is alive move its sprites off the visibility map and clear the mask.
+MATCH_FUNC(0x435A50)
+void C_vt61E328::M_435A50(int a1, int a2)
+{
+#ifndef MATCHED_NATIVE
+    M_52AE50(a1, a2);
+    if (field_20 && field_04 >= 0) {
+        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           ((T435AD0Type*)field_08)->w_16, vis_15c, 0, field_138);
+        vis_15c = 0;
+    }
+#endif
+}
+
 MATCH_FUNC(0x435AD0)
 unsigned char C_vt61E328::M_435AD0()
 {
