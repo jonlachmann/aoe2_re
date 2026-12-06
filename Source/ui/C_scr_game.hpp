@@ -157,6 +157,9 @@ public:
     void M_4E6BA0();
     void M_4E6C30();
     void M_4E6C10();
+    void M_4DFF50(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    void ResetButtons_4DF9A0();
+    void ShowButtons_4DFA20();
     void M_4E8570();
     void M_4E4CE0();
     void M_4E8180();
@@ -208,7 +211,9 @@ public:
     int drawing_84;               // +0x84
     char pad_88[0x1008 - 0x88];
     T51E7F0Entry* shape_1008;     // +0x1008 background shape (0x4E1AC0)
-    char pad_100c[0x1044 - 0x100c];
+    char pad_100c[0x101c - 0x100c];
+    int f101c;                    // +0x101C
+    char pad_1020[0x1044 - 0x1020];
     int f1044;                    // +0x1044 (0x4E6480 button value)
     char pad_1048[0x1050 - 0x1048];
     T51E7F0Entry* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)

@@ -450,6 +450,19 @@ void C_scr_game::M_4DF830()
 #endif
 }
 
+// 0x4E6BA0 — set the current dispatch word to 0x11, reset the command buttons,
+// then configure buttons 0 and 0xE through M_4DFF50 with the +0x101C option
+// word and show them. Arguments are pushed reversed in the original.
+MATCH_FUNC(0x4E6BA0)
+void C_scr_game::M_4E6BA0()
+{
+    f17c4 = 0x11;
+    ResetButtons_4DF9A0();
+    M_4DFF50(f101c, 0, 0x3b, 0xa7, 0, 0x1342, -1, 0, 0, 0, 0, 0);
+    M_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
+    ShowButtons_4DFA20();
+}
+
 // 0x4E8180 — tie the current player id into +0x1214, clear +0x17C4 when it is
 // zero, then dispatch on that current-id word. Byte table 0x4E821C maps kinds
 // 3/4/5/17/10/0; the other kinds fall to the shared default. Case bodies must
