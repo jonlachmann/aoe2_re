@@ -2,6 +2,7 @@
 
 extern float g_61c598;
 extern float g_61C584;
+extern int __cdecl Rand_5FCA45();   // rand
 
 // Helper views used by 0x435AD0 (visibility/conversion tick).
 struct T435AD0Tbl { int count; int pad; int xy[1]; };
@@ -19,15 +20,23 @@ public:
 struct T435AD0Owner { char pad[0x8c]; T435AD0World* world_8c; char pad90[0x9c - 0x90]; int id_9c; };
 struct S436B50Ent { short a; short v; };
 struct T435AD0Type {
-    char pad[4]; unsigned char kind_4; char pad5[0x16 - 5]; short w_16;
+    char pad[4]; unsigned char kind_4; char pad5[0x10 - 5]; short w_10;
+    char pad_12[0x16 - 0x12]; short w_16;
     int field_18;                 // +0x18
     char pad_1c[0xc8 - 0x1c];
     int task_c8;                  // +0xC8
     int task_cc;                  // +0xCC
-    char pad_d0[0x128 - 0xd0];
+    char pad_d0[0x11c - 0xd0];
+    int field_11c;                // +0x11C
+    char pad_120[0x128 - 0x120];
     short count_128;              // +0x128
     short pad_12a;
     S436B50Ent* ents_12c;         // +0x12C
+    char pad_130[0x138 - 0x130];
+    float f138;                   // +0x138
+    char pad_13c[0x144 - 0x13c];
+    short w_144;                  // +0x144
+    short w_146;                  // +0x146
 };
 class T435AD0Obj6c {
 public:
@@ -237,6 +246,55 @@ void C_vt61E328::M_434BF0(int a)
                            ((T435AD0Type*)field_08)->w_16, 0, vis_15c, field_138);
 #endif
 }
+
+// 0x435DF0 — re-target gate: when this's +0x10 matches the subobject's +0x11C,
+// forward a non-null target +0x11C through slot +0x40, then run the base update 408990.
+MATCH_FUNC(0x435DF0)
+void C_vt61E328::M_435DF0(C_vt61E328* a1)
+{
+#ifndef MATCHED_NATIVE
+    if (field_10 == ((T435AD0Type*)field_08)->field_11c) {
+        int v = *(int*)((char*)a1 + 0x11c);
+        if (v)
+            Vat_40(v);
+    }
+    M_408990(a1);
+#endif
+}
+
+// 0x4354E0 — base placement/target guard (6 args). WIP diff: the draw block's
+// float argument materialisation. Original keeps the V_10C*a6 result in ST0 while
+// preloading a2/g, pushes 1/a2/owner, then spills it to the dead arg1 home
+// (fstp [esp+0x18]; mov ecx,[esp+0x18]; push ecx). Ours gets the same preload
+// order but VC6 reserves a placeholder push and fstp [esp] instead (5 bytes shorter),
+// shifting the tail labels. Tried: named float r (spills too early, fmul hoisted),
+// split V_10C + r*=a6, inline f*a6 argument, owner local (duplicated epilogue),
+// a2/g locals before the float (ebx frame). Only this materialisation/idiom differs.
+WIP_FUNC(0x4354E0)
+#ifndef MATCHED_NATIVE
+bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6)
+{
+    if (!target)
+        return false;
+    if (((T435AD0Type*)field_08)->f138 > g_61C584) {
+        V_330(a3, a4, a5, a2, 0, target);
+        return true;
+    }
+    if (((T435AD0Type*)field_08)->w_10 != 0x49 &&
+        ((T435AD0Type*)field_08)->w_10 != 0x22f)
+        V_170(field_04, field_04, 0x200, 0x258,
+              *(int*)((char*)target + 4), 0);
+    int q = Rand_5FCA45() * 100 / 32767;
+    if (q > ((T435AD0Type*)field_08)->w_146 &&
+        ((T435AD0Type*)field_08)->w_144 < 0)
+        return true;
+    float f = V_10C(target);
+    int arg2 = a2;
+    T435AD0Type* g = (T435AD0Type*)field_08;
+    target->V_78(g->count_128, (int)g->ents_12c, f * a6, owner_0c, arg2, 1);
+    return true;
+}
+#endif
 
 MATCH_FUNC(0x435810)
 unsigned char C_vt61E328::M_435810()

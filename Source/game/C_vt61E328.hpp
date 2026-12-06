@@ -44,7 +44,7 @@ public:
     virtual void slot_027();
     virtual void slot_028();
     virtual void slot_029();
-    virtual void slot_030();
+    virtual void V_78(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
     virtual void slot_031();
     virtual void slot_032();
     virtual void slot_033();
@@ -81,7 +81,7 @@ public:
     virtual void slot_064();
     virtual void slot_065();
     virtual void slot_066();
-    virtual void slot_067();
+    virtual float V_10C(C_vt61E328* a1); // +0x10C
     virtual void slot_068();
     virtual void slot_069();
     virtual void slot_070();
@@ -213,11 +213,18 @@ public:
     virtual void slot_196();
     virtual void slot_197();
     virtual void V_318(void* task); // +0x318
+    virtual void slot_199();
+    virtual void slot_200();
+    virtual void slot_201();
+    virtual void slot_202();
+    virtual void slot_203();
+    virtual void V_330(int a1, int a2, int a3, int a4, int a5, C_vt61E328* a6); // +0x330
 
     int field_04;                 // +0x04, object id
     void* field_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
     struct T435AD0Owner* owner_0c; // +0x0C
-    char pad_10[0x1c - 0x10];
+    int field_10;                 // +0x10
+    char pad_14[0x1c - 0x14];
     int field_1c;                 // +0x1C
     char pad_20[0x38 - 0x20];
     float x_38;                   // +0x38
@@ -252,7 +259,10 @@ public:
     void M_4088A0();
     void M_434BC0();
     void M_408010(int a);
+    void M_408990(C_vt61E328* a1);
     void M_434BF0(int a);
+    bool M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6);
+    void M_435DF0(C_vt61E328* a1);
     void M_41A410(C_vt61E328* o);
     void M_435A10(C_vt61E328* o);
     void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
