@@ -221,10 +221,14 @@ public:
 #define VS531120(n) virtual void vs_##n();
 #define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
 // Slot 0xDB (+0x36C) of the 0x627428 vtable.
+class T548220;
 class Vt531120 {
 public:
     V16_531120(0) V16_531120(1) V16_531120(2) V16_531120(3) V16_531120(4) V16_531120(5) V16_531120(6)
-    V16_531120(7) V16_531120(8) V16_531120(9) V16_531120(a) V16_531120(b) V16_531120(c)
+    V16_531120(7) V16_531120(8) V16_531120(9) V16_531120(a) V16_531120(b)
+    VS531120(c0) VS531120(c1) VS531120(c2) VS531120(c3) VS531120(c4) VS531120(c5)
+    virtual void V_318(T548220* p);                                 // +0x318
+    VS531120(c7) VS531120(c8) VS531120(c9) VS531120(ca) VS531120(cb) VS531120(cc) VS531120(cd) VS531120(ce) VS531120(cf)
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3) VS531120(d4) VS531120(d5) VS531120(d6)
     VS531120(d7) VS531120(d8) VS531120(d9)
     virtual int Vt_368(C_vt627428* a1);
@@ -1726,3 +1730,33 @@ void C_vt627428::M_52EA90(int a1, void* o, int a3, int a4)
     }
     ((T52ExploreCall*)this)->Unexplore_52B110(o, (unsigned char)a3, a4, x);
 }
+
+// 0x538560 — vtable +0x17C: for unit kinds 0x36/0x33 an active action whose
+// object kind is 0x7C/0x7D cancels; kind 0x36 creates the 0x48-byte 0x628E24
+// node (ctor 0x548220(this,-1)) through operator new and hands it to slot
+// +0x318; other kinds relay the six move args to 0x436370.
+class T548220 {
+public:
+    T548220(C_vt627428* owner, int a2);
+    ~T548220();
+    char pad_00[0x48];
+};
+class T436370Call { public: int M_436370(float a1, float a2, float a3, int a4, int a5, int a6); };
+MATCH_FUNC(0x538560)
+int C_vt627428::M_538560(float a1, float a2, float a3, int a4, int a5, int a6)
+{
+    if (((Master627428*)field_08)->class_16 == 0x36 ||
+        ((Master627428*)field_08)->class_16 == 0x33) {
+        Obj406170* o = ((T406170*)acts_130)->M_406170();
+        if (o != 0 && (o->id_4 == 0x7d || o->id_4 == 0x7c))
+            return 0;
+        if (((Master627428*)field_08)->class_16 == 0x36) {
+            T548220* p = new T548220(this, -1);
+            if (p)
+                ((Vt531120*)this)->V_318(p);
+            return 0;
+        }
+    }
+    return ((T436370Call*)this)->M_436370(a1, a2, a3, a4, a5, a6);
+}
+

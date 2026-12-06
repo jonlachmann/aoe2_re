@@ -178,4 +178,5 @@ public:
     class T545050* Vt_533510();
 
     float Sub_48E2D0();
+    int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
 };
