@@ -113,6 +113,10 @@ public:
     char pad_06[2];
     T590D26Src* src_08;           // +0x08
     void* field_0c;               // +0x0C
+    void M_590381();
+    short M_5903AB(short idx);
+    char M_5903E6(short idx);
+    char M_590445(short idx);
     TB5Tech* Init_59030F(T590D26Src* a1, void* a2, int a3);
     void M_590D26(short a1, short a2, short a3, int a4);
     void M_590DF5(short a1, short a2, int a3);

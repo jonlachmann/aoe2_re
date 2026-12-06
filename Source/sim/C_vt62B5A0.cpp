@@ -80,6 +80,63 @@ public:
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(int a1, int a2);
 
+// 0x590381 — release the +0x00 output table through 5F90B0 and clear it.
+#pragma optimize("g", off)
+MATCH_FUNC(0x590381)
+void TB5Tech::M_590381()
+{
+    if (table_00 != 0) {
+        sub_5F90B0(table_00);
+        table_00 = 0;
+    }
+}
+#pragma optimize("g", on)
+
+// 0x5903AB — return the status halfword (byte +0x04) of entry idx, or -1 when
+// idx is outside [0, count_04).
+#pragma optimize("g", off)
+MATCH_FUNC(0x5903AB)
+short TB5Tech::M_5903AB(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return -1;
+    return ((short*)((char*)table_00 + (idx << 4)))[2];
+}
+#pragma optimize("g", on)
+
+// 0x5903E6 — clear entry idx's status when it is at least 1 and refresh the
+// table, reporting 1; otherwise report 0.
+#pragma optimize("g", off)
+MATCH_FUNC(0x5903E6)
+char TB5Tech::M_5903E6(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return 0;
+    if (((short*)((char*)table_00 + (idx << 4)))[2] >= 1) {
+        ((short*)((char*)table_00 + (idx << 4)))[2] = 0;
+        M_591290();
+        return 1;
+    }
+    return 0;
+}
+#pragma optimize("g", on)
+
+// 0x590445 — clear entry idx's status when it is at least 1, reporting 1;
+// otherwise report 0 (no refresh).
+#pragma optimize("g", off)
+MATCH_FUNC(0x590445)
+char TB5Tech::M_590445(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return 0;
+    if (((short*)((char*)table_00 + (idx << 4)))[2] >= 1) {
+        ((short*)((char*)table_00 + (idx << 4)))[2] = 0;
+        return 1;
+    }
+    return 0;
+}
+#pragma optimize("g", on)
+
 // 0x59030F — initialize the tech table: adopt the source table at +0x08, the
 // world/player object at +0x0C, copy its short count, allocate count*0x10
 // output entries at +0, and run the refresh 0x591290 when a3's low byte is set.
