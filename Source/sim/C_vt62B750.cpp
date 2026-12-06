@@ -11,6 +11,7 @@ public:
     char pad_a[2];
     void* field_c;                // +0x0C
     T62B750List();                // 0x499CA0
+    void D_499CC0();              // list destructor 0x499CC0
     void* AddHead_499D90(S622368Ent* data);
     void Remove_499DD0(S622368Ent* data, void* node);
     void MoveAfter_49A0E0(S622368Ent* data, int index);
@@ -52,6 +53,22 @@ public:
     char pad_1D18[0x1EAC - 0x1D18];
     int field_1EAC;               // +0x1EAC -1
     C_vt62B750_5A4350(int a1, int a2, int a3, int a4, int a5);
+};
+
+// 0x5A44B0 — class destructor: loop the five 0x10-byte list records from
+// +0x1C3C, destroy (0x499CC0) and free each list, then the base dtor 0x59CBE0.
+class S5A44B0Base {
+public:
+    virtual void Vt_00();          // polymorphic by +0; dtor stays non-virtual
+    ~S5A44B0Base();               // non-virtual base dtor call (masked)
+    char pad_04[0x1C34 - 4];
+};
+class C_vt62B750_5A44B0 : public S5A44B0Base {
+public:
+    float time_1C34;              // +0x1C34
+    int field_1C38;               // +0x1C38
+    R5A4350 recs_1C3C[5];         // +0x1C3C..+0x1C8C
+    ~C_vt62B750_5A44B0();
 };
 
 
@@ -112,6 +129,25 @@ C_vt62B750_5A4350::C_vt62B750_5A4350(int a1, int a2, int a3, int a4, int a5)
     field_1D14 = -1;
     field_1EAC = -1;
     field_1CE8 = 0;
+}
+
+// 0x5A44B0 — class destructor: destroy/free the five list slots, base dtor.
+MATCH_FUNC(0x5A44B0)
+C_vt62B750_5A44B0::~C_vt62B750_5A44B0()
+{
+    R5A4350* r = recs_1C3C;
+    int n = 5;
+    do
+    {
+        T62B750List* l = r->list_0;
+        if (l != 0)
+        {
+            l->D_499CC0();
+            sub_5F90B0(l);
+        }
+        r = (R5A4350*)((char*)r + 0x10);
+        n--;
+    } while (n);
 }
 
 // 0x5A46A0 — accumulate the world's frame seconds (+0x1C34), then the
