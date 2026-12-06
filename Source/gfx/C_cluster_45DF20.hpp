@@ -181,4 +181,6 @@ public:
     void Present_45EF10(T45DFRect* r);
     void Lost_45F0A0(int hr);
     void Fail_45F0F0(int hr);
+    C_cluster_45DF20* Init_45DDB0();  // 0x45DDB0
+    void M_45F8A0();                  // 0x45F8A0
 };
