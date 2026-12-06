@@ -450,6 +450,29 @@ void C_scr_game::M_4DF830()
 #endif
 }
 
+// 0x4E8180 — tie the current player id into +0x1214, clear +0x17C4 when it is
+// zero, then dispatch on that current-id word. Byte table 0x4E821C maps kinds
+// 3/4/5/17/10/0; the other kinds fall to the shared default. Case bodies must
+// be in body-address order (3,4,5,17,10,0) and each ends with its own ret.
+MATCH_FUNC(0x4E8180)
+void C_scr_game::M_4E8180()
+{
+    int v = ((SGPlayer*)g_6645c4->M_41F840())->id_1a4;
+    player_1214 = v;
+    if (!v)
+        f17c4 = v;
+    switch (f17c4)
+    {
+    case 3: M_4E6680(); return;
+    case 4: M_4E68A0(); return;
+    case 5: M_4E6A90(); return;
+    case 17: M_4E6BA0(); return;
+    case 10: M_4E6C30(); return;
+    case 0: M_4E6C10(); return;
+    default: M_4E4CE0(); return;
+    }
+}
+
 // 0x4E85F0 — true when the help panel pointer exists and its +0x6C active
 // flag is set.
 MATCH_FUNC(0x4E85F0)

@@ -151,6 +151,14 @@ public:
     void M_4E4080();
     void M_4E0110();
     void M_4E40D0();
+    void M_4E6680();
+    void M_4E68A0();
+    void M_4E6A90();
+    void M_4E6BA0();
+    void M_4E6C30();
+    void M_4E6C10();
+    void M_4E4CE0();
+    void M_4E8180();
     void M_4DF6B0();
     int M_4E85F0();
     void M_4E2C00();
@@ -286,7 +294,8 @@ public:
     char f17b8;                   // +0x17B8 (0x4DB730: run 0x4E6430)
     char pad_17b9[0x17c0 - 0x17b9];
     unsigned flash_17c0;          // +0x17C0 last button flash (0x4E6480)
-    char pad_17c4[0x1804 - 0x17c4];
+    int f17c4;                    // +0x17C4
+    char pad_17c8[0x1804 - 0x17c8];
     int track_1804;               // +0x1804 terrain music track id
     char pad_1808[0x1818 - 0x1808];
     int f1818;                    // +0x1818
