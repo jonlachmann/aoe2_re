@@ -483,6 +483,23 @@ int C_scr_game::M_4E85F0()
     return 0;
 }
 
+// 0x4E8570 — propagate the current interface-set value (g_6645c4+0x1C8C) into
+// +0x1814 and the five interface button panels (btn_1074[26],[19],[22],[23],
+// [24], each V slot +0x14 = panel V_14), then refresh the dispatch. The
+// original keeps the value in memory and re-reads +0x1814 before every push
+// (no callee-saved temp).
+MATCH_FUNC(0x4E8570)
+void C_scr_game::M_4E8570()
+{
+    f1814 = g_6645c4->field_1C8C;
+    ((SGPnl*)btn_1074[26])->V_14(f1814);
+    ((SGPnl*)btn_1074[19])->V_14(f1814);
+    ((SGPnl*)btn_1074[22])->V_14(f1814);
+    ((SGPnl*)btn_1074[23])->V_14(f1814);
+    ((SGPnl*)btn_1074[24])->V_14(f1814);
+    M_4E8180();
+}
+
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern "C" int __cdecl abs(int);

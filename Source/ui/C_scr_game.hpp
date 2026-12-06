@@ -157,6 +157,7 @@ public:
     void M_4E6BA0();
     void M_4E6C30();
     void M_4E6C10();
+    void M_4E8570();
     void M_4E4CE0();
     void M_4E8180();
     void M_4DF6B0();
@@ -297,6 +298,7 @@ public:
     int f17c4;                    // +0x17C4
     char pad_17c8[0x1804 - 0x17c8];
     int track_1804;               // +0x1804 terrain music track id
-    char pad_1808[0x1818 - 0x1808];
+    char pad_1808[0x1814 - 0x1808];
+    int f1814;                    // +0x1814
     int f1818;                    // +0x1818
 };
