@@ -31,12 +31,7 @@ extern void (__stdcall *g_61C298)(void* a1, int a2);
 extern int (__stdcall *g_61C2A0)(int a1);
 extern int (__stdcall *g_61C29C)(void* a1, void* a2, int a3);
 extern void (__stdcall *g_61C2EC)(void* a1);
-class S45EA60 {
-public:
-    int M_45E930();
-    void Clear_45EA60();
-    void M_45EF10(int* a1);
-};
+#include "gfx/C_cluster_45DF20.hpp"   // +0x68 DirectDraw device (ctor 0x45DDB0)
 
 MATCH_FUNC(0x41F470)
 int C_vt61DF78::M_41F470()
@@ -56,16 +51,16 @@ int C_vt61DF78::M_41F470()
     {
         int local[4];
         if (g_61C29C(field_28, local, 0) != 0)
-            ((S45EA60*)field_68)->M_45EF10(local);
+            ((C_cluster_45DF20*)field_68)->Present_45EF10((T45DFRect*)local);
         g_61C298(field_28, 0);
         return 0;
     }
-    switch (((S45EA60*)field_68)->M_45E930() & 0xff)
+    switch (((C_cluster_45DF20*)field_68)->Restore_45E930() & 0xff)
     {
     case 1:
         return 0;
     case 2:
-        ((S45EA60*)field_68)->Clear_45EA60();
+        ((C_cluster_45DF20*)field_68)->Clear_45EA60();
         Mark_422420();
         break;
     case 3:

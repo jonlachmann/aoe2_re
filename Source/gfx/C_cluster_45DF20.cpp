@@ -7,27 +7,6 @@ extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
 extern int __stdcall Hook_5ECE5C(int a1, int a2, int a3);
 
 
-class S45EA60Inner {
-public:
-    char pad_00[0xf4];
-    int field_f4;
-};
-
-class S45EA60Node {
-public:
-    S45EA60Inner* field_0;
-    char pad_04[0x8 - 0x4];
-    S45EA60Node* field_8;
-};
-
-class S45EA60 {
-public:
-    char pad_00[0x14];
-    S45EA60Node* field_14;
-    char pad_18[0x4c - 0x18];
-    int field_4c;
-    void Clear_45EA60();
-};
 #include "gfx/T45EDE0Sub.hpp"
 class S45EDE0 {
 public:
@@ -47,13 +26,13 @@ public:
 extern void (__stdcall *g_61C2C4)(void* a1, int* a2);
 
 MATCH_FUNC(0x45EA60)
-void S45EA60::Clear_45EA60()
+void C_cluster_45DF20::Clear_45EA60()
 {
-    S45EA60Node* n = field_14;
+    T45DFNode* n = field_14;
     field_4c = 0;
     while (n != 0) {
-        n->field_0->field_f4 = 0;
-        n = n->field_8;
+        n->area->field_f4 = 0;
+        n = n->next;
     }
 }
 

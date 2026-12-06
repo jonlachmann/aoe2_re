@@ -102,7 +102,9 @@ class S_45FB60 {
 public:
     char pad_00[0x3c];
     void* field_3c;               // +0x3C back-buffer surface
-    char pad_40[0x208 - 0x40];
+    char pad_40[0xf4 - 0x40];
+    int field_f4;                 // +0xF4 draw-area active flag (cleared by Clear_45EA60)
+    char pad_f8[0x208 - 0xf8];
     S_45FB60(char* name, int a2);
     char Restore_45FC30();
     int M_45FB60(int a1, int a2, int a3, int a4, int a5);
@@ -174,6 +176,7 @@ public:
     int M_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
                  int w, int h, int flag);
     int M_45EAE0();
+    void Clear_45EA60();
     char Restore_45E930();
     void Present_45EF10(T45DFRect* r);
     void Lost_45F0A0(int hr);
