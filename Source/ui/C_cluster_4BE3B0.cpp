@@ -148,6 +148,40 @@ extern unsigned char g_73fe30;
 extern int g_73fe34;
 extern int g_73fe38;
 extern int g_73fe3c;
+extern int g_73fe40;
+extern int __cdecl sub_5FE04F(int fd, void* buf, int n);              // _write
+
+// 0x4BE920 — plain _read of n bytes and drop the 0x73FE3C remaining count
+// (no compressed-mode handling).
+MATCH_FUNC(0x4BE920)
+void __cdecl sub_4BE920(int fd, void* buf, int n)
+{
+    if (fd < 0)
+        return;
+    sub_5FDADE(fd, buf, n);
+    g_73fe3c -= n;
+}
+
+// 0x4BE950 — plain _write of n bytes; a nonpositive result sets the
+// 0x73FE40 error flag.
+MATCH_FUNC(0x4BE950)
+void __cdecl sub_4BE950(int fd, void* buf, int n)
+{
+    if (fd < 0)
+        return;
+    if (sub_5FE04F(fd, buf, n) <= 0)
+        g_73fe40 = 1;
+}
+
+// 0x4BEBA0 — _write on the cached file 0x73FE1C and the same error flag;
+// returns 0.
+MATCH_FUNC(0x4BEBA0)
+int __cdecl sub_4BEBA0(void* buf, int n)
+{
+    if (sub_5FE04F(g_73fe1c, buf, n) <= 0)
+        g_73fe40 = 1;
+    return 0;
+}
 
 // 0x4BE980 — read n bytes from the cached file fd into buf. Uncompressed
 // mode (0x6539AC == 0): plain _read, advance the 0x73FE18 position and drop
