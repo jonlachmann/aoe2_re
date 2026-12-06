@@ -143,11 +143,11 @@ char TB5Tech::M_590445(short idx)
 // output entries at +0, and run the refresh 0x591290 when a3's low byte is set.
 #pragma optimize("g", off)
 MATCH_FUNC(0x59030F)
-TB5Tech* TB5Tech::Init_59030F(T590D26Src* a1, void* a2, int a3)
+TB5Tech* TB5Tech::Init_59030F(C_cluster_58F260* a1, void* a2, int a3)
 {
     src_08 = a1;
     field_0c = a2;
-    count_04 = a1->count_04;
+    count_04 = a1->count_4;
     if (count_04 > 0)
         table_00 = sub_5F8FF0(0x10, count_04);
     else
@@ -173,15 +173,15 @@ void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
 {
     if (a1 < 0 || a1 >= count_04)
         return;
-    S590D26Rec* rec = &((S590D26Rec*)src_08->base_00)[a1];
+    C_cluster_58F260_Rec* rec = &src_08->recs_0[a1];
     for (int i = 0; i < 3; i++)
     {
-        if (!rec->flags_3[i] || rec->f16_3[i] != a2)
+        if (!rec->a22[i] || rec->a16[i] != a2)
             continue;
         if ((a4 & 0xff) != 0)
             ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3;
         else
-            ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3 - rec->f1c_3[i];
+            ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3 - rec->a1c[i];
         return;
     }
 }
@@ -206,7 +206,7 @@ char TB5Tech::M_590793(short idx, float v)
     {
         *(float*)((char*)table_00 + (idx << 4)) += v;
         float x = *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x158);
-        float scale = (float)((S590D26Rec*)src_08->base_00)[idx].f26;
+        float scale = (float)src_08->recs_0[idx].w26;
         if (x > g_61c584)
             scale *= x;
         int slot = (int)((short*)((char*)table_00 + (idx << 4)))[6];
@@ -227,11 +227,11 @@ void TB5Tech::M_590DF5(short a1, short a2, int a3)
 {
     if (a1 < 0 || a1 >= count_04)
         return;
-    S590D26Rec* rec = &((S590D26Rec*)src_08->base_00)[a1];
+    C_cluster_58F260_Rec* rec = &src_08->recs_0[a1];
     if ((a3 & 0xff) != 0)
         ((short*)((char*)table_00 + (a1 << 4)))[6] = a2;
     else
-        ((short*)((char*)table_00 + (a1 << 4)))[6] = a2 - rec->f26;
+        ((short*)((char*)table_00 + (a1 << 4)))[6] = a2 - rec->w26;
 }
 #pragma optimize("g", on)
 

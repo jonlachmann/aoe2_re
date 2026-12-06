@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "sim/C_cluster_58F260.hpp"   // the +0x08 tech source record table
 
 // Views of the objects the player methods touch (batch 15).
 struct TB5Proto {                 // master object (unit type)
@@ -91,39 +92,20 @@ public:
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
     void M_5EA9D0();
 };
-// The 0x44-byte tech-record entries and the source table the +0x08 pointer
-// describes (base pointer +0x00, short count +0x04).
-struct S590D26Rec {
-    char pad_00[0x16];
-    short f16_3[3];               // +0x16
-    short f1c_3[3];               // +0x1C
-    unsigned char flags_3[3];     // +0x22
-    char pad_25[1];
-    short f26;                    // +0x26
-    char pad_28[0x44 - 0x28];
-};
-struct T590D26Src {
-    void* base_00;                // +0x00
-    short count_04;               // +0x04
-    // Source-table helpers the wrappers below forward an index to
-    // (declarations only; the bodies live in their own TU).
-    int M_58FE5A(short idx);
-    int M_58FE93(short idx);
-    int M_58FECC(short idx);
-    int M_58FF05(short idx);
-};
+// The +0x44-byte tech-record write view used by the output-table setters is
+// C_cluster_58F260_Rec (Source/sim/C_cluster_58F260.hpp); no duplicate view.
 class TB5Tech {                   // tech tree (+0x102C)
 public:
     void* table_00;               // +0x00 count*0x10 entries
     short count_04;               // +0x04
     char pad_06[2];
-    T590D26Src* src_08;           // +0x08
+    C_cluster_58F260* src_08;     // +0x08 source record table
     void* field_0c;               // +0x0C
     void M_590381();
     short M_5903AB(short idx);
     char M_5903E6(short idx);
     char M_590445(short idx);
-    TB5Tech* Init_59030F(T590D26Src* a1, void* a2, int a3);
+    TB5Tech* Init_59030F(C_cluster_58F260* a1, void* a2, int a3);
     void M_590D26(short a1, short a2, short a3, int a4);
     void M_590DF5(short a1, short a2, int a3);
     char M_590793(short idx, float v);
