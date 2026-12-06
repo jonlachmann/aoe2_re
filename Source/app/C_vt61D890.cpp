@@ -513,8 +513,8 @@ public:
     int field_4c;                    // +0x4c
     int field_50;                    // +0x50
     int field_54;                    // +0x54
-    char pad_58[4];
-    int field_5c;                    // +0x5c
+    int field_58;                    // +0x58 saved target
+    int field_5c;                    // +0x5c saved sub-target
     S4199Rec ring_60;                // +0x60 sentinel
     int nring_94;                    // +0x94
     char pad_98[4];
@@ -1020,6 +1020,23 @@ int S413AI::F_416BE0(float a1, float a2, float a3, int a4)
     field_4c = -1;
     range_48 = a3;
     return 1;
+}
+
+// 0x416DA0 — save the old target_34/field_38 pair into +0x58/+0x5c, then store
+// the five arguments into +0x34/+0x38/+0x3C/+0x40/+0x44. Real owner is this
+// class: 415920/4159D0 call it as a this-call.
+MATCH_FUNC(0x416DA0)
+void S413AI::F_416DA0(int a1, int a2, float a3, float a4, float a5)
+{
+    int old34 = target_34;
+    int old38 = field_38;
+    field_58 = old34;
+    field_5c = old38;
+    target_34 = a1;
+    field_38 = a2;
+    tx_3c = a3;
+    ty_40 = a4;
+    tz_44 = a5;
 }
 
 // Random delay in [3t/4, 5t/4) (t at least 1000) for the +0x188 timer.
