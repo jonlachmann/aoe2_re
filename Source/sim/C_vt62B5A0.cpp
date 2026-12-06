@@ -4,6 +4,7 @@
 class TGlobal66DB74 { public: void M_49B660(TB5Obj* o); void M_49BBB0(TB5Obj* o); };
 extern TGlobal66DB74* g_66db74;
 extern float g_61d990;          // 0.0f
+extern float g_61c584;          // x87 scale threshold
 
 // Types used by 0x5A0F60.
 struct T5A0F60Proto {
@@ -186,6 +187,38 @@ void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
 }
 #pragma optimize("g", on)
 
+// 0x590793 — when entry idx has status 2 and its output float at +0x00, add v;
+// then scale the record's +0x26 value by the world sound factor at
+// [field_0c+0xA8]->[0x158] (only when above g_61c584) and compare
+// outputFloat[idx] against slot6 + scale: 1 when it is smaller, else clear
+// through M_5904DD and report 0. Bad idx or status != 2 reports 0.
+// WIP: 250 vs 252 — original saves `push esi` and keeps the slot's table pointer
+// in esi (`esi=this; esi=[esi]`), and spills `this` at [ebp-0xC] (x at -4,
+// scale at -8). Ours has no esi use and this at [ebp-0x10]. Tried x-first /
+// x,scale uninitialized declaration orders, `int slot` vs float copy, inline p.
+#pragma optimize("g", off)
+WIP_FUNC(0x590793)
+char TB5Tech::M_590793(short idx, float v)
+{
+    if (idx < 0 || idx >= count_04)
+        return 0;
+    if (((short*)((char*)table_00 + (idx << 4)))[2] == 2)
+    {
+        *(float*)((char*)table_00 + (idx << 4)) += v;
+        float x = *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x158);
+        float scale = (float)((S590D26Rec*)src_08->base_00)[idx].f26;
+        if (x > g_61c584)
+            scale *= x;
+        int slot = (int)((short*)((char*)table_00 + (idx << 4)))[6];
+        if (*(float*)((char*)table_00 + (idx << 4)) < (float)slot + scale)
+            return 1;
+        M_5904DD(idx);
+        return 0;
+    }
+    return 0;
+}
+#pragma optimize("g", on)
+
 // 0x590DF5 — set the research output entry slot at +0xC for index a1: when the
 // a3 low byte is set write a2, else write a2 minus the record's +0x26 short.
 #pragma optimize("g", off)
@@ -237,6 +270,40 @@ void TB5Tech::M_591A3D(short a1)
     {
         ((short*)((char*)table_00 + (a1 << 4)))[2] = 0;
     }
+}
+#pragma optimize("g", on)
+
+// 0x591AD5 / 0x591B0E / 0x591B47 / 0x591B80 — forward a valid entry index to
+// the four source-table helpers (this = src_08), reporting -1 for an index
+// outside [0, count_04).
+#pragma optimize("g", off)
+MATCH_FUNC(0x591AD5)
+int TB5Tech::M_591AD5(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return -1;
+    return src_08->M_58FE5A(idx);
+}
+MATCH_FUNC(0x591B0E)
+int TB5Tech::M_591B0E(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return -1;
+    return src_08->M_58FE93(idx);
+}
+MATCH_FUNC(0x591B47)
+int TB5Tech::M_591B47(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return -1;
+    return src_08->M_58FECC(idx);
+}
+MATCH_FUNC(0x591B80)
+int TB5Tech::M_591B80(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return -1;
+    return src_08->M_58FF05(idx);
 }
 #pragma optimize("g", on)
 

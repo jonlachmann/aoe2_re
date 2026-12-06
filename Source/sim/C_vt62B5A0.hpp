@@ -105,6 +105,12 @@ struct S590D26Rec {
 struct T590D26Src {
     void* base_00;                // +0x00
     short count_04;               // +0x04
+    // Source-table helpers the wrappers below forward an index to
+    // (declarations only; the bodies live in their own TU).
+    int M_58FE5A(short idx);
+    int M_58FE93(short idx);
+    int M_58FECC(short idx);
+    int M_58FF05(short idx);
 };
 class TB5Tech {                   // tech tree (+0x102C)
 public:
@@ -120,9 +126,15 @@ public:
     TB5Tech* Init_59030F(T590D26Src* a1, void* a2, int a3);
     void M_590D26(short a1, short a2, short a3, int a4);
     void M_590DF5(short a1, short a2, int a3);
+    char M_590793(short idx, float v);
+    void M_5904DD(short idx);
     void M_591290();
     void M_591A3D(short a);
     void M_5919A5(short a);
+    int M_591AD5(short idx);
+    int M_591B0E(short idx);
+    int M_591B47(short idx);
+    int M_591B80(short idx);
     void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);
 };
 class TB5List104 { public: void M_550380(int a1, int a2); };
