@@ -195,3 +195,20 @@ int C_tpnl_inv::HandleIdle_5A6F90()
     return 0;
 #endif
 }
+
+// 0x5A7100 — refresh the cached resource values: re-read the player's +0xA8
+// resource record seven times (the binary keeps each reload, no cached base)
+// into +0x100..+0x118; no player clears the path.
+MATCH_FUNC(0x5A7100)
+void C_tpnl_inv::Refresh_5A7100()
+{
+    if (field_fc == 0)
+        return;
+    field_100 = field_fc->field_a8->field_00;
+    field_104 = field_fc->field_a8->field_04;
+    field_108 = field_fc->field_a8->field_08;
+    field_10c = field_fc->field_a8->field_0c;
+    field_110 = field_fc->field_a8->field_e0;
+    field_114 = field_fc->field_a8->field_2c;
+    field_118 = field_fc->field_a8->field_10;
+}
