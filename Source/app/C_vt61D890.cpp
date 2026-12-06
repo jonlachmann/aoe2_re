@@ -380,7 +380,7 @@ public:
     virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual void u_178();
     virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
     virtual void u_180(); virtual void u_184(); virtual void u_188(); virtual void u_18C(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19C();
-    virtual void u_1A0(); virtual void u_1A4(); virtual void u_1A8(); virtual void u_1AC(); virtual void u_1B0();
+    virtual void u_1A0(); virtual int V_1A4(int a, int b, int c); virtual void u_1A8(); virtual void u_1AC(); virtual void u_1B0();
     virtual void V_1B4();   // +0x1B4
     virtual void u_1B8();
     virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
@@ -453,6 +453,7 @@ public:
     float F_414AD0_414AD0();
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
     int F_415760_415760(int a);
+    int F_415D90_415D90(int a1, int a2, int a3);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
     void F_416E90_416E90(unsigned int t);
     void F_416EE0_416EE0();
@@ -744,6 +745,19 @@ int S413AI::F_415760_415760(int a)
     unit_04->V_1B4();
     field_30 = -1;
     return 1;
+}
+
+MATCH_FUNC(0x415D90)
+int S413AI::F_415D90_415D90(int a1, int a2, int a3)
+{
+    if (a3 != 0 || field_30 == -1) {
+        if (unit_04->V_1A4(a1, a2, a3) == 1) {
+            F_412BF0(0x25d);
+            F_416D50(-1, (float)a1, (float)a2, 1.0f);
+            return 1;
+        }
+    }
+    return 0;
 }
 
 MATCH_FUNC(0x416090)

@@ -1,4 +1,5 @@
 #include "C_vt627428.hpp"
+#include "app/C_vt61CE24.hpp"
 #include <math.h>
 
 // 0x52C930 — constructor (7 args): base ctor 0x532CD0(a1..a5, 0), field
@@ -1869,6 +1870,47 @@ void C_vt627428::M_52EA90(int a1, void* o, int a3, int a4)
         x = a4;
     }
     ((T52ExploreCall*)this)->Unexplore_52B110(o, (unsigned char)a3, a4, x);
+}
+
+// 0x537F70 — vtable +0x324 (override of 0x408C40): for kinds 122/132/135 set
+// the AI pair 0x277/0x2DB, for kind 149 0x278/0x2DC, otherwise relay to the
+// base 408C40; then two identical 416DA0 position sets, both CopyE4 vectors
+// through their own vtable slots +0x23C and the 4199C0 notify, then flush.
+WIP_FUNC(0x537F70)
+void C_vt627428::M_537F70(int kind, C_vt61CE24* target, float x, float y, float z)
+{
+    C_vt61CE24* self = (C_vt61CE24*)this;
+    if (!self->field_6C)
+        return;
+    int a, b;
+    switch (kind) {
+    case 149: b = 0x278; a = 0x2dc; break;
+    case 122:
+    case 132:
+    case 135: b = 0x277; a = 0x2db; break;
+    default:
+        self->C_vt61CE24::M_408C40(kind, target, x, y, z);
+        return;
+    }
+    self->field_6C->SetA_412BE0(a);
+    self->field_6C->SetB_412BF0(b);
+    if (target) {
+        self->field_6C->Set_416DA0(target->field_04,
+            *(short*)((char*)target->field_08 + 0x16), x, y, z);
+        self->field_6C->Set_416DA0(target->field_04,
+            *(short*)((char*)target->field_08 + 0x16), x, y, z);
+        self->field_6C->Notify_4199C0(a, b, self->CopyE4_407CB0(),
+            target->field_04, target->CopyE4_407CB0());
+    } else {
+        self->field_6C->Set_416DA0(-1, -1, x, y, z);
+        self->field_6C->Set_416DA0(-1, -1, x, y, z);
+        Vector3 p;
+        p.x = x;
+        p.y = z;
+        p.z = y;
+        self->field_6C->Notify_4199C0(a, b, self->CopyE4_407CB0(), -1, p);
+    }
+    self->field_6C->Flush_416ED0();
 }
 
 // 0x538560 — vtable +0x17C: for unit kinds 0x36/0x33 an active action whose

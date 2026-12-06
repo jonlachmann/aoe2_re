@@ -20,6 +20,8 @@ public:
     short field_1fa;             // +0x1FA
 };
 
+class C_vt61CE24;
+
 class C_vt627428 {
 public:
     char pad_00[4];
@@ -184,4 +186,5 @@ public:
 
     float Sub_48E2D0();
     int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
+    void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
 };
