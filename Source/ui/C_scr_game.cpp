@@ -450,6 +450,23 @@ void C_scr_game::M_4DF830()
 #endif
 }
 
+// 0x4E6A90 — kind-5 arm: set the dispatch word to 5, reset the command buttons,
+// then configure buttons 0..4 plus 0xE through M_4DFF50 (the +0x101C option word
+// is re-read before each push) and show them.
+MATCH_FUNC(0x4E6A90)
+void C_scr_game::M_4E6A90()
+{
+    f17c4 = 5;
+    ResetButtons_4DF9A0();
+    M_4DFF50(f101c, 0, 0x2c, 0x53, 0, 0xa03b, -1, 0, 0, 0, 0, 0);
+    M_4DFF50(f101c, 1, 0x2b, 0x54, 0, 0xa03c, -1, 0, 0, 0, 0, 0);
+    M_4DFF50(f101c, 2, 0x28, 0x55, 0, 0xa03d, -1, 0, 0, 0, 0, 0);
+    M_4DFF50(f101c, 3, 0x3f, 0x56, 0, 0xa03e, -1, 0, 0, 0, 0, 0);
+    M_4DFF50(f101c, 4, 0x3e, 0x57, 0, 0xa03f, -1, 0, 0, 0, 0, 0);
+    M_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
+    ShowButtons_4DFA20();
+}
+
 // 0x4E6BA0 — set the current dispatch word to 0x11, reset the command buttons,
 // then configure buttons 0 and 0xE through M_4DFF50 with the +0x101C option
 // word and show them. Arguments are pushed reversed in the original.
