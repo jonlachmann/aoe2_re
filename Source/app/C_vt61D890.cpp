@@ -373,13 +373,16 @@ public:
     virtual void u_C0(); virtual void u_C4(); virtual void u_C8(); virtual void u_CC(); virtual void u_D0(); virtual void u_D4(); virtual void u_D8(); virtual void u_DC();
     virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
     virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
-    virtual void u_120(); virtual void u_124(); virtual void u_128(); virtual void u_12C(); virtual void u_130(); virtual void u_134(); virtual void u_138();
+    virtual void u_120(); virtual void u_124(); virtual float V_128();   // +0x128
+    virtual void u_12C(); virtual void u_130(); virtual void u_134(); virtual void u_138();
     virtual float V_13C();   // +0x13C
     virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C();
     virtual float V_160();   // +0x160
     virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual int V_178(int a1, int a2);   // +0x178
     virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
-    virtual void u_180(); virtual int V_184(int a1, int a2); virtual void u_188(); virtual void u_18C(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19C();
+    virtual void u_180(); virtual int V_184(int a1, int a2); virtual void u_188(); virtual int V_18C(int a1, int a2);   // +0x18C
+    virtual void u_190(); virtual int V_194(int a1, int a2);   // +0x194
+    virtual void u_198(); virtual void u_19C();
     virtual void u_1A0(); virtual int V_1A4(int a, int b, int c); virtual int V_1A8(int a, int b); virtual void u_1AC(); virtual int V_1B0(float a1, float a2, float a3, int a4);
     virtual void V_1B4();   // +0x1B4
     virtual void u_1B8();
@@ -392,6 +395,7 @@ public:
     virtual int V_244();   // +0x244
 
     void* Act_52BDA0();
+    float Dist_52B460(S413Obj* o);
     float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
     S413Master* master_08;           // +0x08
@@ -434,7 +438,8 @@ public:
     virtual int V_84(int f, float x, float y);   // +0x84
     virtual int V_88(float x, float y, float z, int f);   // +0x88
     virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
-    virtual void m_90(); virtual void m_94(); virtual void m_98(); virtual void m_9C();
+    virtual int V_90(int id, float range, int a);   // +0x90
+    virtual void m_94(); virtual void m_98(); virtual void m_9C();
     virtual int V_A0(int a, int b);   // +0xA0
     virtual int V_A4(int id, float r, int f);   // +0xA4
     virtual int V_A8(int id, float r, int f);   // +0xA8
@@ -463,7 +468,14 @@ public:
     int F_415E60(float a1, float a2, float a3, int a4);
     int F_415F70(int a1, int a2);
     int F_4157E0(int a1, int a2);
+    int F_415870(int a1);
+    int F_415920(int a1, int a2);
+    int F_4159D0(int a1, int a2);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
+    int F_416AC0(int a1, float a2, int a3);
+    int F_416B60(int a1, float a2, int a3);
+    int F_416BE0(float a1, float a2, float a3, int a4);
+    void F_416DA0(int a1, int a2, float a3, float a4, float a5);
     void F_416E90_416E90(unsigned int t);
     void F_416EE0_416EE0();
     int F_4174F0_4174F0();
@@ -776,6 +788,80 @@ int S413AI::F_4157E0(int a1, int a2)
     return 0;
 }
 
+// 0x415870 — fail early when target_34 equals a1; look up object a1 and fail
+// when it misses or V_4C(o) answers 0. When a live order exists, pull the unit
+// range V_128 and require the unit V_1BC(a1, range, 0,-1,-1,0) to be non-zero.
+// Then V_178(a1,1)==1 arms 0x258 and targets a1 at the object's +0x38/+0x3C/
+// +0x40, returning 1; 0 otherwise.
+MATCH_FUNC(0x415870)
+int S413AI::F_415870(int a1)
+{
+    if (target_34 != a1) {
+        S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+        if (o != 0 && V_4C(o)) {
+            if (field_30 == -1 || unit_04->V_1BC(a1, unit_04->V_128(), 0, -1, -1, 0) != 0) {
+                if (unit_04->V_178(a1, 1) == 1) {
+                    F_412BF0(0x258);
+                    F_416D50(a1, o->x_38, o->y_3c, o->z_40);
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// 0x415920 — gate on a2 and order 0x265; re-arm +0x54(1), require the unit
+// V_18C(a1,a2)==1, then arm 0x265 and set the target via 0x416DA0: a1 at the
+// world object's +0x38/+0x3C/+0x40 with its master type when the lookup hits,
+// else a1 with -1/no position. Returns 1; 0 on a failed gate.
+MATCH_FUNC(0x415920)
+int S413AI::F_415920(int a1, int a2)
+{
+    if (a2 != 0 || field_30 != 0x265) {
+        V_54(1);
+        if (unit_04->V_18C(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x265);
+            if (o == 0) {
+                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+                return 1;
+            }
+            F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x4159D0 — gate on a2 and order 0x25C; require the unit V_194(a1,a2)==1,
+// then arm 0x25C and set the target via 0x416DA0: a1 at the world object's
+// +0x38/+0x3C/+0x40 with its master type when the lookup hits, else a1 with
+// -1/no position. Returns 1; 0 on a failed gate.
+// WIP: 160 vs 150 bytes. Logic/offsets/calls decode; only the callee-saved
+// edi save differs: original defers `push edi` to the success block entry
+// (0x2e, no edi pop on the fail path), ours saves edi at the prologue (0x06)
+// and pops it in the shared fail epilogue, which also renumbers the arg home
+// ([esp+0xc] vs [esp+0x10]) and moves test/mov esi,ecx. Tried && gate form,
+// declaration/assignment split, if(o!=0)/else, zero/nonzero arm orders.
+WIP_FUNC(0x4159D0)
+int S413AI::F_4159D0(int a1, int a2)
+{
+    if (a2 != 0 || field_30 != 0x25c) {
+        if (unit_04->V_194(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x25c);
+            if (o == 0) {
+                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+                return 1;
+            }
+            F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x415750)
 int C_vt61D890::M_415750(int unused)
 {
@@ -875,6 +961,65 @@ int S413AI::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
         }
     }
     return 0;
+}
+
+// 0x416AC0 — gate on a3 and a live order; fail early when the world lookup for
+// a1 misses. Arm 0x264, target a1 at the object's +0x38/+0x3C/+0x40, store
+// a2 into +0x48 range, and when the unit distance to the object differs from
+// that range ask this's +0x90 slot (target_34, range, 1). Returns 1/0.
+// WIP: 160 vs 159 bytes. Logic/offsets/calls decode; the only diff is the
+// +0x48 range operand: original stores a2, calls 52B460, then reloads
+// `range_48` (`mov eax,[esi+0x48]; mov [esp+0x18],eax`) and fcompares it,
+// while ours copies a2 into eax before the call (`mov eax,edx; mov
+// [esp+0x1c],eax`) and reuses it, shifting the jne target by one. Tried `>`
+// vs `!=`, field-pointer re-read, and swapping the operand order.
+WIP_FUNC(0x416AC0)
+int S413AI::F_416AC0(int a1, float a2, int a3)
+{
+    if (a3 == 0 && field_30 != -1)
+        return 0;
+    S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+    if (o == 0)
+        return 0;
+    F_412BF0(0x264);
+    F_416D50(a1, o->x_38, o->y_3c, o->z_40);
+    range_48 = a2;
+    if (unit_04->Dist_52B460(o) > range_48)
+        V_90(target_34, range_48, 1);
+    return 1;
+}
+
+// 0x416B60 — gate on a3 and a live order; fail early when the world lookup for
+// a1 misses. Arm 0x259, target a1 at the object's +0x38/+0x3C/+0x40, store a1
+// into +0x4c and a2 into +0x48 range, return 1; 0 on a failed gate.
+MATCH_FUNC(0x416B60)
+int S413AI::F_416B60(int a1, float a2, int a3)
+{
+    if (a3 == 0 && field_30 != -1)
+        return 0;
+    S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+    if (o == 0)
+        return 0;
+    F_412BF0(0x259);
+    F_416D50(a1, o->x_38, o->y_3c, o->z_40);
+    field_4c = a1;
+    range_48 = a2;
+    return 1;
+}
+
+// 0x416BE0 — gate on a4 and a live order. Arm 0x259 and target no object (-1)
+// at (a1, a2, unit z); then clear +0x4c and store a3 into +0x48 range. Returns
+// 1; 0 on a failed gate.
+MATCH_FUNC(0x416BE0)
+int S413AI::F_416BE0(float a1, float a2, float a3, int a4)
+{
+    if (a4 == 0 && field_30 != -1)
+        return 0;
+    F_412BF0(0x259);
+    F_416D50(-1, a1, a2, unit_04->z_40);
+    field_4c = -1;
+    range_48 = a3;
+    return 1;
 }
 
 // Random delay in [3t/4, 5t/4) (t at least 1000) for the +0x188 timer.
