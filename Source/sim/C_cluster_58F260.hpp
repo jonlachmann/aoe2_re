@@ -19,7 +19,7 @@ struct C_cluster_58F260_Rec {
     short w14;                    // +0x14 (version >= 10.77, else 0)
     short a16[3];                 // +0x16
     short a1c[3];                 // +0x1C
-    char a22[3];                  // +0x22
+    unsigned char a22[3];         // +0x22
     char pad25;
     short w26;                    // +0x26
     short id_28;                  // +0x28
@@ -61,4 +61,6 @@ public:
     int M_58FF05(short i);          // +0x2C short as int
     char* M_58FF3F(short i);        // +0x00 name, default 0x75FBE4
     short M_58FF79(short i);        // +0x32 short
+    void M_58FFB4(short i, short* p0, short* p1, short* p2,
+                  short* p3, short* p4, short* p5);
 };

@@ -59,4 +59,46 @@ short C_cluster_58F260::M_58FF79(short i)
     return recs_0[i].w32;
 }
 
+
+// 0x58FFB4 — fill the six cost-pair out shorts from record i: each of the
+// three slots with a non-zero +0x22 flag copies its +0x16 value into the even
+// out pointer and, when that value is >= 0, its +0x1C value into the odd one;
+// then each pair whose odd value is <= 0 resets its even value to -1. The six
+// defaults are -1/0/-1/0/-1/0; a bad index leaves them at those defaults.
+MATCH_FUNC(0x58FFB4)
+void C_cluster_58F260::M_58FFB4(short i, short* p0, short* p1, short* p2,
+                                short* p3, short* p4, short* p5)
+{
+    *p0 = -1;
+    *p1 = 0;
+    *p2 = -1;
+    *p3 = 0;
+    *p4 = -1;
+    *p5 = 0;
+    if (i < 0 || i >= count_4)
+        return;
+    C_cluster_58F260_Rec* rec = &recs_0[i];
+    if (rec->a22[0]) {
+        *p0 = rec->a16[0];
+        if (*p0 >= 0)
+            *p1 = rec->a1c[0];
+    }
+    if (rec->a22[1]) {
+        *p2 = rec->a16[1];
+        if (*p2 >= 0)
+            *p3 = rec->a1c[1];
+    }
+    if (rec->a22[2]) {
+        *p4 = rec->a16[2];
+        if (*p4 >= 0)
+            *p5 = rec->a1c[2];
+    }
+    if (*p1 <= 0)
+        *p0 = -1;
+    if (*p3 <= 0)
+        *p2 = -1;
+    if (*p5 <= 0)
+        *p4 = -1;
+}
+
 #pragma optimize("", on)
