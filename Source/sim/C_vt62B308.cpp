@@ -1,5 +1,7 @@
 #include "C_vt62B308.hpp"
 #include "ui/C_vt6213C0.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
+#include "ui/C_cluster_4ACA10.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -171,13 +173,17 @@ struct S599FD0Inner {
     short word_10;
 };
 struct S599FD0Item {
-    char pad_0[8];
+    virtual void D_00(int flags);  // slot 0 deleting destructor
+    char pad_4[0x8 - 0x4];
     S599FD0Inner* ptr_8;
     char pad_C[0x29];
     unsigned char field_35;
+    char pad_36[0x38 - 0x36];
+    float f_38;
+    float f_3c;
 };
 WIP_FUNC(0x599FD0)
-void C_vt62B308::M_599FD0(int* out, S599FD0Item* item)
+int* C_vt62B308::M_599FD0(int* out, S599FD0Item* item)
 {
     if (item == 0)
     {
@@ -185,7 +191,7 @@ void C_vt62B308::M_599FD0(int* out, S599FD0Item* item)
         out[1] = 0;
         out[2] = 0;
         out[3] = 0;
-        return;
+        return out;
     }
 
     int key = item->field_35;
@@ -208,13 +214,90 @@ void C_vt62B308::M_599FD0(int* out, S599FD0Item* item)
         out[1] = 0;
         out[2] = 0;
         out[3] = 0;
-        return;
+        return out;
     }
     int* src = (int*)((char*)this + i * 40 + 0x9190);
     out[0] = src[0];
     out[1] = src[1];
     out[2] = src[2];
     out[3] = src[3];
+    return out;
+}
+
+// 0x59A0C0 — look up the +0x9180 record for (a3..a6), compute the two
+// values from the record floats, choose the (a5,a6)/(a7,a8) pair (a7 when
+// random picks it), place it through the current player's +0xA4 slot,
+// enqueue the 2x3 footprint cells on the player's +0xC0 vector, stamp the
+// returned object's +0x35 byte and clear the footprint. 0 when out of range.
+// WIP: logic/offsets/callees decode; 400 vs 383 bytes. Only register/frame
+// allocation differs: original frame sub esp,0x14 with this in edi, a3 cached
+// in eax, x/y at [esp+0xc]/[esp+0x10], v1/v2 at [esp+0x18]/[esp+0x1c] and obj
+// reusing [esp+0x1c] after the late push ebp; ours sub esp,0xc with this in ebp
+// /[esp+0x28], a3/a4 in edx/ecx and f1 stored at [esp+0x20]. Tried if(x<0)
+// early-return, success-first `if(x>=0){...} return 0;` (both 400, success-first
+// rotates the arg preloads more) and locals/definition orders.
+extern int __cdecl rand_5FCA45();
+struct S59A0PlayerVT {
+#define S59AVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
+    S59AVT4(0) S59AVT4(4) S59AVT4(8) S59AVT4(12) S59AVT4(16)
+    S59AVT4(20) S59AVT4(24) S59AVT4(28) S59AVT4(32) S59AVT4(36)
+#undef S59AVT4
+    virtual void p400();
+    virtual int V41(int id, int a, float b, int c, int d);  // +0xA4
+};
+WIP_FUNC(0x59A0C0)
+int C_vt62B308::M_59A0C0(S59A0Rect r, int a5, int a6)
+{
+    int i = r.f3 + r.f2 * 4;
+    i = a5 + i * 4;
+    i = a6 + i * 4 + 0x55;
+    int j = i * 5;
+    int* p = (int*)((char*)this + j * 8);
+
+    float f1 = (float)(r.f0 * 3) + *(float*)((char*)this + (i * 5 + 0x1234) * 8);
+    float f2 = (float)(r.f1 * 3) + *(float*)((char*)p + 0x91a4);
+
+    int x;
+    int y;
+    if (*(int*)((char*)p + 0x9188) > -1 && rand_5FCA45() * 2 > 0x7fff)
+    {
+        x = *(int*)((char*)p + 0x9188);
+        y = *(int*)((char*)p + 0x918c);
+    }
+    else
+    {
+        x = *(int*)((char*)p + 0x9180);
+        y = *(int*)((char*)p + 0x9184);
+    }
+    if (x < 0)
+        return 0;
+
+    C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+    S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
+
+    int obj = player->V41(x, r.f2, f2, 0, 0);
+    int c = -1;
+    int v2 = (int)f2;
+    int v1 = (int)f1;
+    do
+    {
+        int a = v1 + c;
+        int b = v2 - 1;
+        int n = 3;
+        do
+        {
+            world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+            player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
+            ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(a, b);
+            b++;
+        } while (--n != 0);
+        c++;
+    } while (c < 2);
+
+    if (obj != 0)
+        *(unsigned char*)((char*)obj + 0x35) = (unsigned char)y;
+    world->ClearFootprint_5C9E10(0, x, f1, f2, 1);
+    return obj;
 }
 
 // 0x59A080 — index the +0x9EC8 table by (a1,a2,a3,a4) scaled 8 and return
@@ -233,6 +316,197 @@ bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
     i = i * 5;
     int v = *(int*)((char*)this + i * 8 + 0x9ec8);
     return v >= 0;
+}
+
+// 0x59A240 — move-to step for direction dir (0 east,1 west,2 south,3 north):
+// bump/guard the cell coordinate against width/height, find the tile object at
+// (x,y), pull its +0x9190 tuple into rect, add a 3x3 footprint around the
+// object's float +0x38/+0x3c position to the current player's +0xC0 vector,
+// destroy the object through its slot 0, zero rect[opposite-dir] and rebuild
+// the footprint through 59A0C0(rect, x, y).
+// WIP: logic/offsets/call shape decode; 368 vs 346 bytes. The first four args
+// of 59A0C0 are one 4-int struct by value (callee arg homes +4..+0x10, a5/a6
+// +0x14/+0x18; caller sub esp,0x10 then copies). Remaining diff is scheduling:
+// original reserves the struct area (`sub esp,0x10`) and zeroes rect[k] BEFORE
+// pushing x/y; ours pushes x/y first, then subs, so rect[k] lands at 0x2c not
+// 0x24. Tried int[4] vs struct local, do-while vs for (both count-down ours) and
+// value-index cast.
+WIP_FUNC(0x59A240)
+void C_vt62B308::M_59A240(int x, int y, int dir)
+{
+    switch (dir)
+    {
+    case 0:
+        if (++x >= *(int*)((char*)this + 8))
+            return;
+        break;
+    case 1:
+        if (x <= 0)
+            return;
+        --x;
+        break;
+    case 2:
+        if (y <= 0)
+            return;
+        --y;
+        break;
+    case 3:
+        if (++y >= *(int*)((char*)this + 0xc))
+            return;
+        break;
+    default:
+        break;
+    }
+
+    S599FD0Item* found = M_599E60(x, y);
+    int out[4];
+    int* p = M_599FD0(out, found);
+    S59A0Rect rect;
+    rect.f0 = p[0];
+    rect.f1 = p[1];
+    rect.f2 = p[2];
+    rect.f3 = p[3];
+    if (found == 0)
+        return;
+
+    for (int i = -1; i < 2; i++)
+    {
+        for (int j = -1; j < 2; j++)
+        {
+            C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+            S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
+            ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
+                (int)found->f_38 + rect.f0, (int)found->f_3c + j);
+        }
+    }
+
+    found->D_00(1);
+    int k = M_59A3B0(dir);
+    ((int*)&rect)[k] = 0;
+    M_59A0C0(rect, x, y);
+}
+
+// 0x59A3B0 — return the opposite direction (dir + 2 modulo 4).
+MATCH_FUNC(0x59A3B0)
+int C_vt62B308::M_59A3B0(int dir)
+{
+    int d = dir + 2;
+    if (d >= 4)
+        d -= 4;
+    return d;
+}
+
+// 0x59A9B0 — re-seat the tile pair when it changed; validates the +8/+0xC
+// bounds, snaps a partial neighbour back to its old tile when the modulo
+// remainder is out of range, then drives the 0x59A3D0/0x59A3B0 slot pair.
+class S59A3B0 {
+public:
+    int Wrap_59A3B0(int value);
+};
+class T59A9Vt {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vt_8();
+    virtual void Vt_9();
+    virtual void Vt_10();
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15(int a1, int a2);   // slot +0x3C
+
+    char M_59A9B0(int a1, int a2, int a3, int a4);
+};
+
+WIP_FUNC(0x59A9B0)
+char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
+{
+    int qx = a1 / 3;
+    int qy = a2 / 3;
+    if (((C_vt6213C0*)this)->M_47EED0(a1, a2, a3, a4))
+        return 1;
+    int oldx = *(int*)((char*)this + 0x916c);
+    int oldy;
+    int rx;
+    int ry;
+    int mode;
+    int t1;
+    int t2;
+    *(int*)((char*)this + 0x9174) = qx;
+    *(int*)((char*)this + 0x9178) = qy;
+    if (oldx == qx && *(int*)((char*)this + 0x9170) == qy)
+        goto fail;
+    if (qx * 3 + 2 >= *(int*)((char*)this + 8))
+        goto fail;
+    if (qy * 3 + 2 >= *(int*)((char*)this + 0xc))
+        goto fail;
+    if (qx < 0)
+        goto fail;
+    if (qy < 0)
+        goto fail;
+    if (oldx != -1)
+    {
+        oldy = *(int*)((char*)this + 0x9170);
+        if (oldy != -1)
+        {
+            rx = a1 - oldx * 3;
+            ry = a2 - oldy * 3;
+            if (rx >= 3 || rx <= -1)
+                qy = oldy;
+            else
+            {
+                if (ry < 3)
+                {
+                    if (ry > -1)
+                        goto fail;
+                }
+                qx = oldx;
+            }
+        }
+    }
+    if (qx == oldx && qy == *(int*)((char*)this + 0x9170))
+        return 1;
+    if ((unsigned char)a4 != 0)
+    {
+        ((T59A9Vt*)this)->Vt_15(qx, qy);
+        return 1;
+    }
+    if (oldx == -1)
+    {
+        *(int*)((char*)this + 0x916c) = qx;
+        *(int*)((char*)this + 0x9170) = qy;
+        *(int*)((char*)this + 0x917c) = oldx;
+        return 1;
+    }
+    if (oldx < qx)
+        mode = 0;
+    else if (oldx > qx)
+        mode = 2;
+    else
+    {
+        oldy = *(int*)((char*)this + 0x9170);
+        mode = 1;
+        if (oldy >= qy)
+            mode = 3;
+    }
+    t1 = M_59A3D0(oldx, *(int*)((char*)this + 0x9170), mode, 0,
+                   *(int*)((char*)this + 0x917c));
+    t2 = ((S59A3B0*)this)->Wrap_59A3B0(mode);
+    *(int*)((char*)this + 0x917c) = t2;
+    *(int*)((char*)this + 0x916c) = qx;
+    *(int*)((char*)this + 0x9170) = qy;
+    M_59A3D0(qx, qy, t2, t1, -1);
+    return 1;
+
+fail:
+    return 0;
 }
 
 // 0x59AB70 — refresh the +0x916C..+0x917C cell record when the divided

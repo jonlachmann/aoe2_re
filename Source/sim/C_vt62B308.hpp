@@ -8,6 +8,12 @@
 #include "Function.hpp"
 
 struct S599FD0Item;
+struct S59A0Rect {
+    int f0;
+    int f1;
+    int f2;
+    int f3;
+};
 
 class T47BED0 {
 public:
@@ -28,8 +34,14 @@ public:
     bool M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
     bool M_5998F0(int a1, int a2, int a3, int a4);
     bool M_59A080(int a1, int a2, int a3, int a4);
+    int M_59A0C0(S59A0Rect r, int a5, int a6);
     void M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, float a9, int a10);
-    void M_599FD0(int* out, S599FD0Item* item);
+    int* M_599FD0(int* out, S599FD0Item* item);
+    S599FD0Item* M_599E60(int a1, int a2);
+    void M_59A240(int x, int y, int dir);
+    int M_59A3B0(int dir);
+    char M_59A9B0(int a1, int a2, int a3, int a4);
+    int M_59A3D0(int a1, int a2, int a3, int a4, int a5);
     bool M_59AB70(int a1, int a2, int a3, int a4, int a5, int a6);
 };
