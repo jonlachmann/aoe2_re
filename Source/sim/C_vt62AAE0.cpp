@@ -27,6 +27,89 @@ void C_vt62AAE0::M_58AA90()
     ((T43A3F0*)this)->Init_43A3F0();
 }
 
+#ifndef MATCHED_NATIVE
+
+// Declarations for the 0x58AAA0 packet-dispatch arms (all thiscall callees
+// that pop their single argument; only call shapes matter here).
+class T58AAA0Vt {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04();
+    virtual void Vt_14(void* c);                 // +0x14 arm (kind 108)
+    void Do100_58AD40(void* c);
+    void Do101_58AEC0(void* c);
+    void Do102_58B050(void* c);
+    void Do105_58B360(void* c);
+    void Do104_58BA00(void* c);
+    void Do103_58BA90(void* c);
+    void Do004_58ACE0(void* c);
+    void Do106_58BE60(void* c);
+    void Do107_58BEA0(void* c);
+    void Do109_58C2F0(void* c);
+    void Do110_58C330(void* c);
+    void Do116_58C3C0(void* c);
+    void Do117_58C420(void* c);
+    void Do118_58CB30(void* c);
+    void Do119_58CBB0(void* c);
+    void Do111_58CC30(void* c);
+    void Do114_58CF80(void* c);
+    void Do115_58D040(void* c);
+    void Do120_58D160(void* c);
+    void Do121_58D270(void* c);
+    void Do122_58D3C0(void* c);
+    void Do123_58D400(void* c);
+    void Do124_58D440(void* c);
+    void Do125_58D470(void* c);
+    void Do126_58D4E0(void* c);
+    void Do127_58D850(void* c);
+    void Do128_58D8B0(void* c);
+    void Def_43A750(void* c);
+};
+
+// 0x58AAA0 — vtable 0x62AAE0 packet dispatch: kind byte at +0 selects the
+// executor; kind-4 is the switch base and 0x7C the range. Case bodies are in
+// body-address order (100,101,102,105,104,103,4,106,107,108,vtable,109,110,
+// 116,117,118,119,111,114,115,120..128) then the default relay.
+MATCH_FUNC(0x58AAA0)
+void C_vt62AAE0::M_58AAA0(void* c)
+{
+    unsigned char kind = *(unsigned char*)c;
+    T58AAA0Vt* t = (T58AAA0Vt*)this;
+    switch (kind) {
+    case 100: t->Do100_58AD40(c); return;
+    case 101: t->Do101_58AEC0(c); return;
+    case 102: t->Do102_58B050(c); return;
+    case 105: t->Do105_58B360(c); return;
+    case 104: t->Do104_58BA00(c); return;
+    case 103: t->Do103_58BA90(c); return;
+    case 4:   t->Do004_58ACE0(c); return;
+    case 106: t->Do106_58BE60(c); return;
+    case 107: t->Do107_58BEA0(c); return;
+    case 108: t->Vt_14(c); return;
+    case 109: t->Do109_58C2F0(c); return;
+    case 110: t->Do110_58C330(c); return;
+    case 116: t->Do116_58C3C0(c); return;
+    case 117: t->Do117_58C420(c); return;
+    case 118: t->Do118_58CB30(c); return;
+    case 119: t->Do119_58CBB0(c); return;
+    case 111: t->Do111_58CC30(c); return;
+    case 114: t->Do114_58CF80(c); return;
+    case 115: t->Do115_58D040(c); return;
+    case 120: t->Do120_58D160(c); return;
+    case 121: t->Do121_58D270(c); return;
+    case 122: t->Do122_58D3C0(c); return;
+    case 123: t->Do123_58D400(c); return;
+    case 124: t->Do124_58D440(c); return;
+    case 125: t->Do125_58D470(c); return;
+    case 126: t->Do126_58D4E0(c); return;
+    case 127: t->Do127_58D850(c); return;
+    case 128: t->Do128_58D8B0(c); return;
+    default:  t->Def_43A750(c); return;
+    }
+}
+
+#endif
+
 // 0x58BA90 — execute command 0x67 (misc, sub-kind at +1): 0 diplomacy
 // stance (float +8 -> 4/3/2) with notify 8, 1 game speed, 2 player slot
 // +0x78, 4 set the game's +0x9DC, 5 player 0x4AD420 (+0x16C6 table), 6
