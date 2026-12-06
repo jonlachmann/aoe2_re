@@ -993,25 +993,6 @@ MATCH_FUNC(0x432CB0)
 int C_global_66451C::Get352C_432CB0() { return field_352c; }
 #pragma intrinsic(strcpy)
 
-// 0x432C50 — when the first argument is zero, run 0x4316A0 and clear the
-// +0x352C marker; otherwise, when a name is supplied, set the marker and copy
-// the name into the +0x3530 buffer.
-MATCH_FUNC(0x432C50)
-void C_global_66451C::M_432C50(int a1, char* a2)
-{
-    if (a1 == 0)
-    {
-        this->Hook_4316A0();
-        field_352c = 0;
-        return;
-    }
-    if (a2 != 0)
-    {
-        field_352c = 1;
-        strcpy(text_3530, a2);
-    }
-}
-
 // Family 0x437A40/0x437AA0: a table of 96-byte entries from +0x50 with two dword
 // fields (entry+0 -> +0x50, entry+0xC -> +0x5C). Bounded by field_2580.
 struct E437A40 {
@@ -1892,14 +1873,6 @@ int S434530::M_434530(int* out)
     sub_4378C0(field_0c, 8, 0x650dc8);
     memcpy(out, array_20, 0x158);
     return 1;
-}
-
-// 0x431680 — two chained helper calls.
-MATCH_FUNC(0x431680)
-void C_global_66451C::M_431680()
-{
-    this->Hook_4316A0();
-    this->Other_431710();
 }
 
 // 0x421CB0 — tail-call through the vtable slot at +0xc8 of the field at +0x41c.

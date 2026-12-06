@@ -321,6 +321,14 @@ void C_global_66451C::Set_432B30(int index, int v)
 
 extern int __cdecl sub_5FDA2B(int a1);                              // _close
 
+// 0x431680 — two chained helper calls.
+MATCH_FUNC(0x431680)
+void C_global_66451C::M_431680()
+{
+    this->Hook_4316A0();
+    this->Other_431710();
+}
+
 // 0x4316A0 — close the +0x17E4 handle (unless -1), reset through 0x42FD20, then
 // dispatch a 12-byte "^3" descriptor through 0x427550 using the +0x1E44 table
 // entry selected by 0x42FBC0 (arguments built right-to-left: table id, length,
@@ -341,3 +349,26 @@ void C_global_66451C::Hook_4316A0()
     if (field_10e0 != 0)
         this->M_428470(0x17aa, field_10e0);
 }
+
+#pragma intrinsic(strcpy)
+
+// 0x432C50 — when the first argument is zero, run 0x4316A0 and clear the
+// +0x352C marker; otherwise, when a name is supplied, set the marker and copy
+// the name into the +0x3530 buffer.
+MATCH_FUNC(0x432C50)
+void C_global_66451C::M_432C50(int a1, char* a2)
+{
+    if (a1 == 0)
+    {
+        this->Hook_4316A0();
+        field_352c = 0;
+        return;
+    }
+    if (a2 != 0)
+    {
+        field_352c = 1;
+        strcpy(text_3530, a2);
+    }
+}
+
+#pragma function(strcpy)
