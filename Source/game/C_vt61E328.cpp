@@ -2,6 +2,7 @@
 
 extern float g_61c598;
 extern float g_61C584;
+extern float g_61c5a8;
 extern int __cdecl Rand_5FCA45();   // rand
 
 // Helper views used by 0x435AD0 (visibility/conversion tick).
@@ -57,6 +58,7 @@ extern T435AD0Vis* g_772278;
 extern unsigned int* g_77227c[];
 
 // Views for the task queue at +0x130 and its current task (0x4363xx-0x436Cxx).
+struct S436C70Res { char pad_00[4]; int field_4; };   // +0x04 result id
 class T406170Task {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -65,6 +67,9 @@ public:
     virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual int Retarget_30(C_vt61E328* o, float x, float y, float z); // +0x30
     virtual void Move_34(int a, float x, float y, int c);              // +0x34
+    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18();
+    virtual S436C70Res* V_4C();                                        // +0x4C
     float Get_409DE0();
     float Get_409DF0();
     float Get_409E00();
@@ -550,12 +555,56 @@ float C_vt61E328::Get_436C60()
     return *(float*)((char*)field_08 + 0x158);
 }
 
+// 0x436C70 — current-task id: queue must be active, task +0x4C must be non-null.
+MATCH_FUNC(0x436C70)
+int C_vt61E328::M_436C70()
+{
+#ifndef MATCHED_NATIVE
+    if (field_130->M_4060A0() == 1) {
+        T406170Task* t = field_130->M_406170();
+        if (t->V_4C()) {
+            t = field_130->M_406170();
+            return t->V_4C()->field_4;
+        }
+    }
+    return -1;
+#else
+    return 0;
+#endif
+}
+
 MATCH_FUNC(0x436CC0)
 float C_vt61E328::Get_436CC0()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
         return field_130->M_406170()->Get_409DE0();
+    return g_61c5a8;
+#else
+    return 0;
+#endif
+}
+
+// 0x436CF0 — current task's 409DF0 value, or the 0x61C5A8 default.
+MATCH_FUNC(0x436CF0)
+float C_vt61E328::Get_436CF0()
+{
+#ifndef MATCHED_NATIVE
+    if (field_130->M_4060A0() == 1)
+        return field_130->M_406170()->Get_409DF0();
+    return g_61c5a8;
+#else
+    return 0;
+#endif
+}
+
+// 0x436D20 — current task's 409E00 value, or the 0x61C5A8 default.
+MATCH_FUNC(0x436D20)
+float C_vt61E328::Get_436D20()
+{
+#ifndef MATCHED_NATIVE
+    if (field_130->M_4060A0() == 1)
+        return field_130->M_406170()->Get_409E00();
     return g_61c5a8;
 #else
     return 0;

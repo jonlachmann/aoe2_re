@@ -264,6 +264,9 @@ public:
     bool M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6);
     void M_435DF0(C_vt61E328* a1);
     void M_436BA0(C_vt61E328* target);
+    int M_436C70();
+    float Get_436CF0();
+    float Get_436D20();
     void M_41A410(C_vt61E328* o);
     void M_435A10(C_vt61E328* o);
     void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
