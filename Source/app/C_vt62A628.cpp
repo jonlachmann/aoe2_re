@@ -29,3 +29,177 @@ void C_vt62A628::Set_416D50(int id, float x, float y, float z)
     if (o != 0)
         field_38 = o->master_08->field_16;
 }
+#include "../sim/C_cluster_411D20.hpp"
+
+// C_vt62A628 — AI expert-family class (vtable 0x62A628, base C_cluster_411D20).
+
+#ifndef MATCHED_NATIVE
+// VC6-only vtable view of the +0x04 unit object: slot +0x4C takes one
+// pointer. (The native build omits these slot bodies like the ctor.)
+class VtU588830 {
+public:
+    virtual void uvslot_0();
+    virtual void uvslot_1();
+    virtual void uvslot_2();
+    virtual void uvslot_3();
+    virtual void uvslot_4();
+    virtual void uvslot_5();
+    virtual void uvslot_6();
+    virtual void uvslot_7();
+    virtual void uvslot_8();
+    virtual void uvslot_9();
+    virtual void uvslot_10();
+    virtual void uvslot_11();
+    virtual void uvslot_12();
+    virtual void uvslot_13();
+    virtual void uvslot_14();
+    virtual void uvslot_15();
+    virtual void uvslot_16();
+    virtual void uvslot_17();
+    virtual void uvslot_18();
+    virtual int uvslot_4C(P416D50* o);   // slot +0x4C
+    char pad_04[0xc - 4];
+    P416D50* owner_0c;                   // +0x0C
+};
+
+class C_vt62A628_588330 : public C_cluster_411D20 {
+public:
+    C_vt62A628_588330(int a, int b);
+    virtual void vslot_00();
+    virtual void vslot_1();
+    virtual void vslot_2();
+    virtual void vslot_3();
+    virtual void vslot_4();
+    virtual void vslot_5();
+    virtual void vslot_6();
+    virtual void vslot_7();
+    virtual void vslot_8();
+    virtual void vslot_9();
+    virtual void vslot_10();
+    virtual void vslot_11();
+    virtual void vslot_12();
+    virtual void vslot_13();
+    virtual void vslot_14();
+    virtual int vslot_3C(int a, int b, int c, int d, int e, int* f);   // slot +0x3C
+    virtual void vslot_16();
+    virtual void vslot_17();
+    virtual void vslot_18();
+    virtual void vslot_19();
+    virtual void vslot_20();
+    virtual int vslot_54(int a);         // slot +0x54
+    virtual void vslot_22();
+    virtual void vslot_23();
+    virtual void vslot_24();
+    virtual void vslot_25();
+    virtual void vslot_26();
+    virtual void vslot_27();
+    virtual void vslot_28();
+    virtual void vslot_29();
+    virtual void vslot_30();
+    virtual void vslot_31();
+    virtual void vslot_32();
+    virtual void vslot_33();
+    virtual void vslot_34();
+    virtual void vslot_35();
+    virtual void vslot_36();
+    virtual void vslot_37();
+    virtual void vslot_38();
+    virtual void vslot_39();
+    virtual void vslot_40();
+    virtual void vslot_41();
+    virtual void vslot_42();
+    virtual void vslot_43();
+    virtual void vslot_44();
+    virtual void vslot_45();
+    virtual void vslot_46();
+    virtual void vslot_47();
+    virtual void vslot_48();
+    virtual void vslot_49();
+    virtual void vslot_50();
+    virtual void vslot_51();
+    virtual void vslot_52();
+    virtual void vslot_53();
+    virtual int M_588830(int a1);        // slot +0xD8
+    virtual int M_588890();              // slot +0xDC
+};
+
+// 0x588330 — C_vt62A628 constructor: 32-entry type table.
+MATCH_FUNC(0x588330)
+C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
+{
+    count_164 = 0x20;
+    types_160 = new int[0x20];
+    if (types_160) {
+        types_160[0] = 0;
+        types_160[1] = 4;
+        types_160[2] = 0x1a;
+        types_160[3] = 0x18;
+        types_160[4] = 6;
+        types_160[5] = 0x23;
+        types_160[6] = 0x19;
+        types_160[7] = 0x11;
+        types_160[8] = 0xc;
+        types_160[9] = 0x17;
+        types_160[10] = 0x24;
+        types_160[11] = 0x1c;
+        types_160[12] = 0x12;
+        types_160[13] = 0xd;
+        types_160[14] = 0x16;
+        types_160[15] = 0x14;
+        types_160[16] = 2;
+        types_160[17] = 0x15;
+        types_160[18] = 0x2c;
+        types_160[19] = 0x2e;
+        types_160[20] = 0x2b;
+        types_160[21] = 0x2d;
+        types_160[22] = 0x2f;
+        types_160[23] = 0x32;
+        types_160[24] = 0x33;
+        types_160[25] = 0x35;
+        types_160[26] = 0x36;
+        types_160[27] = 0x37;
+        types_160[28] = 0x38;
+        types_160[29] = 0x39;
+        types_160[30] = 0x13;
+        types_160[31] = 0x3b;
+    }
+    f169 = 0;
+    period_13c = 0x1388;
+    ResetTimer_416E60();
+}
+
+// 0x588830 — slot +0xD8: six-arg vtable query (-1,-1,-1,-1,-1,0); return 6
+// when the found object's +0x0C differs from the unit's owner, else 5.
+MATCH_FUNC(0x588830)
+int C_vt62A628_588330::M_588830(int)
+{
+    int r = vslot_3C(-1, -1, -1, -1, -1, 0);
+    if (g_6642ec > 1) {
+        return 5;
+    }
+    if (r == -1) {
+        return 5;
+    }
+    O416D50* o = ((VtU588830*)field_04)->owner_0c->world_8c->Get_5EA420(r);
+    if (o != 0 && ((VtU588830*)field_04)->owner_0c != o->field_0c) {
+        ((VtU588830*)field_04)->uvslot_4C(o->field_0c);
+        return 6;
+    }
+    return 5;
+}
+
+// 0x588890 — slot +0xDC: slot +0xD8 with 1; only result 6 resets the timer,
+// calls slot +0x54 and clears +0x134 (returning 10), else 9.
+MATCH_FUNC(0x588890)
+int C_vt62A628_588330::M_588890()
+{
+    if (M_588830(1) == 6) {
+        ((C_vt62A628*)this)->M_416D20();
+        vslot_54(1);
+        field_134 = 0;
+        return 10;
+    }
+    return 9;
+}
+#endif
+

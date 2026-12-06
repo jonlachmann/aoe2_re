@@ -161,14 +161,11 @@ TB5Tech* TB5Tech::Init_59030F(C_cluster_58F260* a1, void* a2, int a3)
 // 0x590D26 — apply the three research slots of record a1: for each flag byte,
 // when the record's +0x16 slot equals a2, write a3 (or a3 minus the +0x1C
 // slot when a4's low byte is zero) into the output table entry's short slots
-// +6/+8/+10, then return. WIP: logic/offsets/guards/pragma memory-locals now
-// reproduce exactly (unsigned char flags zero-extend), but the original merges
-// the two continue guards into a far block at 0xC4 (+jmp 0x42) *after* the
-// store-return merge 0xC2 -> 0xC9; ours lays the continue merge near the guard
-// (0x73) and the end at 0xC4 (202 vs 207). Tried: separate guards, merged `||`,
-// explicit return-after-store; all keep the block-layout rotation.
+// +6/+8/+10, then return. The outer success-first `if` with an explicit
+// trailing `continue` reproduces the original's far continue-merge block
+// (0xC4 -> jmp 0x42), placed after the store-return merge.
 #pragma optimize("g", off)
-WIP_FUNC(0x590D26)
+MATCH_FUNC(0x590D26)
 void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
 {
     if (a1 < 0 || a1 >= count_04)
@@ -176,13 +173,15 @@ void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
     C_cluster_58F260_Rec* rec = &src_08->recs_0[a1];
     for (int i = 0; i < 3; i++)
     {
-        if (!rec->a22[i] || rec->a16[i] != a2)
-            continue;
-        if ((a4 & 0xff) != 0)
-            ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3;
-        else
-            ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3 - rec->a1c[i];
-        return;
+        if (rec->a22[i] && rec->a16[i] == a2)
+        {
+            if ((a4 & 0xff) != 0)
+                ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3;
+            else
+                ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3 - rec->a1c[i];
+            return;
+        }
+        continue;
     }
 }
 #pragma optimize("g", on)

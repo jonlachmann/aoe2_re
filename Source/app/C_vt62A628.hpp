@@ -6,10 +6,13 @@
 #include "Function.hpp"
 
 struct M416D50 { char pad_00[0x16]; short field_16; };
-struct O416D50 { char pad_00[8]; M416D50* master_08; };
-class W416D50 { public: O416D50* Get_5EA420(int id); };
+class W416D50;
 struct P416D50 { char pad_00[0x8c]; W416D50* world_8c; };
+struct O416D50 { char pad_00[8]; M416D50* master_08; P416D50* field_0c; };
+class W416D50 { public: O416D50* Get_5EA420(int id); };
 struct U416D50 { char pad_00[0xc]; P416D50* owner_0c; };
+
+extern int g_6642ec;                 // +0x6642ec
 
 class C_vt62A628 {
 public:
