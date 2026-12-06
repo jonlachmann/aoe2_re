@@ -1,0 +1,58 @@
+// T5BB — authoritative view header for the multi-player game's scene, player,
+// menu and unit/obj subobjects. Previously declared twice in
+// sim/C_vt62C1E0.cpp: the T5BB_* set (scene at +0x41C, menu at +0x1B0) and the
+// duplicate T5BBD40World/T5BBD40Player views, which are merged here.
+#pragma once
+
+#include "Function.hpp"
+
+class C_cluster_49F630;
+
+extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
+class T5BB_Cfg { public: void M_433ED0(); };
+class T5BB_Game { public: int M_42D490(); };
+class T5BB_Text { public: void M_4FFDE0(char* text); };
+class T5BB_Menu {
+public:
+    int M_42F640();
+    int Get_42D470();
+    int M_42D610(int index);
+    char* M_425530(int index);
+};
+class T5BB_Player {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void Update_10();
+    int Get_48F970();
+    void M_5A19A0();
+    void M_4ACBA0();
+    char pad_04[0x98 - 0x04];
+    char* field_98;               // +0x98 (session player name)
+};
+extern "C" void sub_556D50(int a1, int a2, int a3);
+class T5BB_Unit { public: int M_520C40(); void M_520BA0(); };
+class T5BB_Obj { public: void M_5200A0(); };
+class T5BB_Scene {
+public:
+    char pad_00[0x38];
+    short count_38;               // +0x38
+    T5BB_Obj** objs_3c;           // +0x3C
+    char pad_40[0x48 - 0x40];
+    short count_48;               // +0x48
+    T5BB_Player** players_4c;     // +0x4C
+    char pad_50[0x94 - 0x50];
+    short field_94;               // +0x94 local player index
+    char pad_96[0x1f8 - 0x96];
+    int field_1f8;                // +0x1F8
+    void M_5C9A50();
+    void M_5C9B90();
+    void M_5C9DC0();
+};
+class T5BB_Ui { public: void M_4DB890(); };
+class T5B4B10Obj;
+extern T5B4B10Obj* g_75ff3c;
+extern unsigned int g_75ff50;
+#define GAME_5BB ((T5BB_Game*)g_664520)
+#define PANELS_5BB ((C_cluster_49F630*)ADDR(0x66ea48))
+#define MENU_5BB ((T5BB_Menu*)field_1B0)
+#define SCENE_5BB ((T5BB_Scene*)field_41c)

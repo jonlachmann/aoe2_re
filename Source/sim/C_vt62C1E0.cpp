@@ -4,6 +4,7 @@
 #include <string.h>
 #include "Function.hpp"
 #include "matched_mem.h"
+#include "sim/T5BB.hpp"
 
 extern unsigned char g_75fdc4;
 extern "C" void sub_5FCB40(char* dst, char* src, int size);   // unresolved callee at 0x5FCB40
@@ -1252,51 +1253,6 @@ int C_vt62C1E0::M_5B1D40()
 // and returns the tick result. The native build keeps its own host path.
 // `i = 1` sits just before the +0x1C54 store: that's what keeps the constant
 // 1 in ebx for the whole function as VC6 did.
-#ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
-class T5BB_Cfg { public: void M_433ED0(); };
-class T5BB_Game { public: int M_42D490(); };
-class T5BB_Text { public: void M_4FFDE0(char* text); };
-class T5BB_Menu {
-public:
-    int M_42F640();
-    int Get_42D470();
-    int M_42D610(int index);
-    char* M_425530(int index);
-};
-class T5BB_Player {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void Update_10();
-    int Get_48F970();
-    void M_5A19A0();
-};
-extern "C" void sub_556D50(int a1, int a2, int a3);
-class T5BB_Unit { public: int M_520C40(); void M_520BA0(); };
-class T5BB_Obj { public: void M_5200A0(); };
-class T5BB_Scene {
-public:
-    char pad_00[0x38];
-    short count_38;               // +0x38
-    T5BB_Obj** objs_3c;           // +0x3C
-    char pad_40[0x48 - 0x40];
-    short count_48;               // +0x48
-    T5BB_Player** players_4c;     // +0x4C
-    char pad_50[0x1f8 - 0x50];
-    int field_1f8;                // +0x1F8
-    void M_5C9A50();
-    void M_5C9B90();
-    void M_5C9DC0();
-};
-class T5BB_Ui { public: void M_4DB890(); };
-class T5B4B10Obj;
-extern T5B4B10Obj* g_75ff3c;
-extern unsigned int g_75ff50;
-#define GAME_5BB ((T5BB_Game*)g_664520)
-#define PANELS_5BB ((C_cluster_49F630*)ADDR(0x66ea48))
-#define MENU_5BB ((T5BB_Menu*)field_1B0)
-#define SCENE_5BB ((T5BB_Scene*)field_41c)
-#endif
 MATCH_FUNC(0x5BB2D0)
 int C_vt62C1E0::M_5BB2D0()
 {
