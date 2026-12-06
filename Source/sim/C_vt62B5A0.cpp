@@ -235,6 +235,40 @@ void TB5Tech::M_590DF5(short a1, short a2, int a3)
 }
 #pragma optimize("g", on)
 
+// 0x591761 / 0x59179E / 0x5917DC / 0x59181A — return record idx's +0x00 name
+// pointer / +0x32 short / +0x34 short / +0x2E byte; out-of-range reports the
+// default 0x75FBE8 / -1 / -1 / 0.
+#pragma optimize("g", off)
+MATCH_FUNC(0x591761)
+char* TB5Tech::M_591761(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return (char*)0x75fbe8;
+    return src_08->recs_0[idx].name_0;
+}
+MATCH_FUNC(0x59179E)
+short TB5Tech::M_59179E(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return -1;
+    return src_08->recs_0[idx].w32;
+}
+MATCH_FUNC(0x5917DC)
+short TB5Tech::M_5917DC(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return -1;
+    return src_08->recs_0[idx].w34;
+}
+MATCH_FUNC(0x59181A)
+char TB5Tech::M_59181A(short idx)
+{
+    if (idx < 0 || idx >= count_04)
+        return 0;
+    return src_08->recs_0[idx].b2e;
+}
+#pragma optimize("g", on)
+
 // 0x5919A5 — clear (to -1) every table status slot differing from 3 for a1<0
 // entries; for a valid index clear only when the status is not 3.
 #pragma optimize("g", off)

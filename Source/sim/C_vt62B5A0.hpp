@@ -111,6 +111,10 @@ public:
     char M_590793(short idx, float v);
     void M_5904DD(short idx);
     void M_591290();
+    char* M_591761(short idx);
+    short M_59179E(short idx);
+    short M_5917DC(short idx);
+    char M_59181A(short idx);
     void M_591A3D(short a);
     void M_5919A5(short a);
     int M_591AD5(short idx);
