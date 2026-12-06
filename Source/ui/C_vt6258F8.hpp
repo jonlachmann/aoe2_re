@@ -13,29 +13,82 @@ public:
 };
 
 // Drop-down list panel (vtable 0x622744, ctor 0x4B1230, created by panel_ez
-// slot +0x134 0x4A4ED0; methods matched in ui/C_pnl_lst.cpp's local view).
+// slot +0x134 0x4A4ED0). Authoritative class: the row/drop-down bodies live in
+// ui/C_pnl_lst.cpp and use the fields and method signatures declared here.
 class C_vt622744 : public C_vt621F6C {
 public:
+    C_vt622744* M_4B1230();                 // ctor body
+    int M_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+                 unsigned char a9, int a10, int a11, int a12, int a13, int a14,
+                 short a15, int a16, int a17, int a18, int a19, int a20,
+                 int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
+                 int a28, int a29);          // child control setup
+    int MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift);
+    int MouseMove_4B1870(int x, int y, int ctrl, int shift);
+    void M_4B1A20(int a1, int a2, int a3, int a4);
+    void M_4B1AE0(int v);
+    void M_4B1AB0(int color, int b);   // 0x4B1AB0 set text colours
+    void M_4B1B10(int v);
+    void M_4B1B40(int v);
+    void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
+    void M_4B1B80(int mode, int a2, int a3, int a4,
+                  int a5, int a6, int a7);
+    void M_4B1E60(int v);
+    int M_4B2710();
+    void M_4B2740(int a1);
+    void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);   // slot +0xD4 override
     void M_4B2810(int v);         // select by value
     int M_4B28B0(int v);
     int M_4B2910(char* text, int value);
     int M_4B2940(int text, int value);
+    int M_4B2970(int a, int b, int c);
+    int M_4B29A0(int a, int b, int c);
     int M_4B2A10(int v);
+    int M_4B2A70(int a1);
+    char* M_4B2A50();             // selected text
     int M_4B2A90();
     void M_4B2AD0();              // clear
+    void M_4B2860(char* text);    // select by text
     int M_4B26F0();
     void M_4B27F0(int v);
     void M_4B2AF0(int v);
-    void M_4B1AB0(int color, int b);   // 0x4B1AB0 set text colours
-    int M_4B2860(char* text);     // select by text
-    int M_4B2970(int a, int b, int c);
     int M_4B29D0(int a);
     int M_4B29F0();
-    char* M_4B2A50();             // selected text
     int M_4B2AB0(int a);
 
-    char pad_f8[0x108 - 0xf8];
-    int field_108;                // +0x108
+    void* field_f8;               // +0xF8 text panel node
+    void* field_fc;               // +0xFC drop button table owner
+    void* field_100;              // +0x100 row-owner pointer (list)
+    void* field_104;              // +0x104 shape owner (scroll bar)
+    int field_108;                // +0x108 drop state (1 closed, 2 open)
+    short field_10c;              // +0x10C
+    char pad_10e[0x110 - 0x10e];
+    int field_110;                // +0x110 text width
+    int field_114;                // +0x114 text height
+    int field_118;                // +0x118 button width
+    int field_11c;                // +0x11C button height
+    int field_120;                // +0x120 list width
+    int field_124;                // +0x124 list height
+    int field_128;                // +0x128 scroll bar width
+    int field_12c;                // +0x12C
+    int field_130;                // +0x130
+    unsigned char field_134;      // +0x134 opened upwards
+    char pad_135[0x138 - 0x135];
+    int field_138;                // +0x138 row height
+    unsigned char field_13c;      // +0x13C (stored as a dword by 0x4B1390)
+    char pad_13d[0x140 - 0x13d];
+    int field_140;                // +0x140
+    int field_144;                // +0x144
+    void* field_148;              // +0x148
+    int field_14c;                // +0x14C colour scheme
+    unsigned char field_150[6];   // +0x150 scheme colours
+    char pad_156[0x158 - 0x156];
+    int field_158;                // +0x158
+    int field_15c;                // +0x15C
+    int field_160;                // +0x160
+    int field_164;                // +0x164
+    int field_168;                // +0x168
+    int field_16c;                // +0x16C
 };
 
 

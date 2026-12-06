@@ -20,97 +20,10 @@ public:
 };
 #include "ui/S4BD5A0.hpp"
 #include "ui/S4BD5E0.hpp"
+// C_vt622744 authoritative class lives in ui/C_vt6258F8.hpp now: its row
+// bodies here use the class's fields and matched method signatures.
+#include "ui/C_vt6258F8.hpp"
 
-class C_vt622744 {
-public:
-    virtual void slot_000();
-    virtual void slot_001();
-    virtual void slot_002();
-    virtual void slot_003();
-    virtual void slot_004();
-    virtual void slot_005();
-    virtual void slot_006();
-    virtual void slot_007();
-    virtual void slot_008(int a1);
-
-    char pad_04[0x0c - 4];
-    int field_0c;                 // +0x0C x
-    int field_10;                 // +0x10 y
-    int field_14;                 // +0x14 width
-    int field_18;                 // +0x18 height
-    char pad_1c[0x20 - 0x1c];
-    void* field_20;               // +0x20 draw area
-    int field_24[4];              // +0x24 panel rect
-    char pad_34[0x40 - 0x34];
-    void* field_40;               // +0x40 parent panel
-    char pad_44[0xf2 - 0x44];
-    unsigned char field_f2;       // +0xF2
-    char pad_f3[0xf5 - 0xf3];
-    unsigned char field_f5;       // +0xF5
-    char pad_f6[0xf8 - 0xf6];
-    void* field_f8;               // +0xF8 child list (text panel)
-    void* field_fc;               // +0xFC table owner (drop button)
-    void* field_100;              // +0x100 row-owner pointer (list)
-    void* field_104;              // +0x104 shape owner (scroll bar)
-    int field_108;                // +0x108 drop state (1 closed, 2 open)
-    short field_10c;              // +0x10C
-    char pad_10e[0x110 - 0x10e];
-    int field_110;                // +0x110 text width
-    int field_114;                // +0x114 text height
-    int field_118;                // +0x118 button width
-    int field_11c;                // +0x11C button height
-    int field_120;                // +0x120 list width
-    int field_124;                // +0x124 list height
-    int field_128;                // +0x128 scroll bar width
-    int field_12c;                // +0x12C
-    int field_130;                // +0x130
-    unsigned char field_134;      // +0x134 opened upwards
-    char pad_135[0x138 - 0x135];
-    int field_138;                // +0x138 row height
-    unsigned char field_13c;      // +0x13C (stored as a dword by 0x4B1390)
-    char pad_13d[0x140 - 0x13d];
-    int field_140;                // +0x140
-    int field_144;                // +0x144
-    void* field_148;              // +0x148
-    int field_14c;                // +0x14C colour scheme
-    unsigned char field_150[6];   // +0x150 scheme colours
-    char pad_156[0x158 - 0x156];
-    int field_158;                // +0x158
-    int field_15c;                // +0x15C
-    int field_160;                // +0x160
-    int field_164;                // +0x164
-    int field_168;                // +0x168
-    int field_16c;                // +0x16C
-
-    C_vt622744* M_4B1230();
-    int M_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
-                 unsigned char a9, int a10, int a11, int a12, int a13, int a14,
-                 short a15, int a16, int a17, int a18, int a19, int a20,
-                 int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
-                 int a28, int a29);
-    void M_4B1A20(int a1, int a2, int a3, int a4);
-    void M_4B1B80(int mode, int a2, int a3, int a4,
-                  int a5, int a6, int a7);
-    void M_4B1AE0(int v);
-    void M_4B1AB0(int a1, int a2);
-    void M_4B1B10(int v);
-    void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
-    void M_4B1B40(int v);
-    void M_4B1E60(int v);
-    int M_4B2910(int a1, int a2);
-    int M_4B2940(int a1, int a2);
-    void M_4B2740(int a1);
-    void M_4B2860(int a1);
-    int M_4B2710();
-    int M_4B2970(int a1, int a2, int a3);
-    int M_4B29A0(int a1, int a2, int a3);
-    int M_4B2A70(int a1);
-    void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);
-    void M_4B2810(int v);
-    void M_4B2AD0();
-    int M_4B2A90();
-    int M_4B2A50();
-};
 
 // 0x4B1310 — C_vt622744 destructor (vtable 0x622744): release the +0xFC/+0x100/
 // +0x104/+0xF8 child objects through the member-shaped 4A2120 (passed the field's
@@ -368,7 +281,7 @@ void C_vt622744::M_4B1B40(int v)
     if (field_f8 != 0)
     {
         ((C_pnl_lst*)field_f8)->M_4BBBD0(v, field_13c);
-        slot_008(1);
+        ((C_vt621F6C*)this)->slot_08(1);
     }
 }
 
@@ -823,10 +736,10 @@ void C_vt622744::M_4B1E60(int v)
 }
 
 MATCH_FUNC(0x4B2910)
-int C_vt622744::M_4B2910(int a1, int a2)
+int C_vt622744::M_4B2910(char* a1, int a2)
 {
     if (field_100 != 0)
-        ((C_cluster_4BAE20*)field_100)->M_4BCF90(a1, a2, 0);
+        ((C_cluster_4BAE20*)field_100)->M_4BCF90((int)a1, a2, 0);
     else
         return 0;
 }
@@ -872,11 +785,11 @@ void C_vt622744::M_4B2740(int a1)
 // when the +0xF8 chain exists dispatch owner 0x4BD490 and pass the result + 0
 // to the chain's slot +0xFC.
 MATCH_FUNC(0x4B2860)
-void C_vt622744::M_4B2860(int a1)
+void C_vt622744::M_4B2860(char* a1)
 {
     if (field_100 != 0)
     {
-        ((C_pnl_lst*)field_100)->M_4BCED0(a1);
+        ((C_pnl_lst*)field_100)->M_4BCED0((int)a1);
         if (field_f8 != 0)
             ((C_pnl_lst*)field_f8)->slot_63(
                 ((C_pnl_lst*)field_100)->M_4BD490(), 0);
@@ -957,9 +870,9 @@ int C_vt622744::M_4B2A90()
 }
 
 MATCH_FUNC(0x4B2A50)
-int C_vt622744::M_4B2A50()
+char* C_vt622744::M_4B2A50()
 {
-    return field_100 ? ((C_pnl_lst*)field_100)->M_4BD490() : 0;
+    return field_100 ? (char*)((C_pnl_lst*)field_100)->M_4BD490() : 0;
 }
 
 MATCH_FUNC(0x4B6840)
