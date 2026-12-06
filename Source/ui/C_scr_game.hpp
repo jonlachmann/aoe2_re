@@ -160,6 +160,7 @@ public:
     void M_4DFF50(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
     void ResetButtons_4DF9A0();
     void ShowButtons_4DFA20();
+    void M_4E7C60(int mode);
     void M_4E8570();
     void M_4E4CE0();
     void M_4E8180();
@@ -209,7 +210,11 @@ public:
     int f78;                      // +0x78
     char pad_7c[0x84 - 0x7c];
     int drawing_84;               // +0x84
-    char pad_88[0x1008 - 0x88];
+    char pad_88[0x830 - 0x88];
+    int arr_830[250];             // +0x830 reset table (1000 bytes)
+    int field_c18;                // +0xC18
+    int arr_c1c[250];             // +0xC1C reset table (1000 bytes)
+    int field_1004;               // +0x1004
     T51E7F0Entry* shape_1008;     // +0x1008 background shape (0x4E1AC0)
     char pad_100c[0x101c - 0x100c];
     int f101c;                    // +0x101C

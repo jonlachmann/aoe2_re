@@ -463,6 +463,27 @@ void C_scr_game::M_4E6BA0()
     ShowButtons_4DFA20();
 }
 
+// 0x4E7C60 — mode 0 clears the +0x830 250-dword table and +0xC18; mode 1
+// clears the +0xC1C table and +0x1004. The original expands memset to the
+// `rep stosd` intrinsic, so a local intrinsic pair is required (mode 0 reuses
+// the already-zero eax, mode 1 zeroes it explicitly).
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4E7C60)
+void C_scr_game::M_4E7C60(int mode)
+{
+    if (mode == 0)
+    {
+        memset(arr_830, 0, 250 * 4);
+        field_c18 = 0;
+    }
+    else if (mode == 1)
+    {
+        memset(arr_c1c, 0, 250 * 4);
+        field_1004 = 0;
+    }
+}
+#pragma function(memset)
+
 // 0x4E8180 — tie the current player id into +0x1214, clear +0x17C4 when it is
 // zero, then dispatch on that current-id word. Byte table 0x4E821C maps kinds
 // 3/4/5/17/10/0; the other kinds fall to the shared default. Case bodies must
