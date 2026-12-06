@@ -45,7 +45,7 @@ public:
     virtual void slot_028();
     virtual void slot_029();
     virtual void V_78(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
-    virtual void slot_031();
+    virtual void V_7C(int a1, int a2, float a3, void* a4, C_vt61E328* a5); // +0x7C
     virtual void slot_032();
     virtual void slot_033();
     virtual void slot_034();
@@ -263,6 +263,7 @@ public:
     void M_434BF0(int a);
     bool M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6);
     void M_435DF0(C_vt61E328* a1);
+    void M_436BA0(C_vt61E328* target);
     void M_41A410(C_vt61E328* o);
     void M_435A10(C_vt61E328* o);
     void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);

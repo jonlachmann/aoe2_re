@@ -516,6 +516,16 @@ float C_vt61E328::Sum_436B50()
     return r;
 }
 
+// 0x436BA0 — project a target's entry list into this's +0x7C slot with the
+// target's V_10C(this) distance scaled by the target's master list.
+MATCH_FUNC(0x436BA0)
+void C_vt61E328::M_436BA0(C_vt61E328* target)
+{
+    float f = target->V_10C(this);
+    T435AD0Type* g = (T435AD0Type*)target->field_08;
+    V_7C(g->count_128, (int)g->ents_12c, f, target->owner_0c, target);
+}
+
 MATCH_FUNC(0x436BE0)
 int C_vt61E328::M_436BE0(int a, int* out)
 {
