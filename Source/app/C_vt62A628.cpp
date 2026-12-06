@@ -60,6 +60,8 @@ public:
     virtual int uvslot_4C(P416D50* o);   // slot +0x4C
     char pad_04[0xc - 4];
     P416D50* owner_0c;                   // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c;                    // +0x38
 };
 
 class C_vt62A628_588330 : public C_cluster_411D20 {
@@ -121,7 +123,24 @@ public:
     virtual void vslot_53();
     virtual int M_588830(int a1);        // slot +0xD8
     virtual int M_588890();              // slot +0xDC
+    void M_4174A0(char a1);
 };
+
+// 0x4174A0 — method_001: store the stance byte and the unit's x/y as the
+// +0x16C/+0x170 floats, then on stance 3 with either of the two town
+// coordinates call slot +0x54(1) and reset the snapshot.
+MATCH_FUNC(0x4174A0)
+void C_vt62A628_588330::M_4174A0(char a1)
+{
+    f169 = a1;
+    VtU588830* u = (VtU588830*)field_04;
+    field_16c = u->x_38;
+    field_170 = u->y_3c;
+    if (a1 == 3 && (field_28 == 0x2bc || field_30 == 0x258)) {
+        vslot_54(1);
+        ((C_vt62A628*)this)->M_416D20();
+    }
+}
 
 // 0x588330 — C_vt62A628 constructor: 32-entry type table.
 MATCH_FUNC(0x588330)

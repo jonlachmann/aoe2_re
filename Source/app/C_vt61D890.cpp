@@ -406,6 +406,7 @@ public:
     int group_78;                    // +0x78
 };
 struct S413Ent { int a; unsigned int t; };
+struct S413Pos { float x, y; char pad_08[8]; };
 class S413AI {
 public:
     virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14();
@@ -452,7 +453,10 @@ public:
     int F_4137C0_4137C0(int a);
     float F_414AD0_414AD0();
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
+    int F_4156B0_4156B0(int a1, int a2);
+    int F_415700_415700(int a1, int a2);
     int F_415760_415760(int a);
+    char* F_417560_417560(int a1);
     int F_415D90_415D90(int a1, int a2, int a3);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
     void F_416E90_416E90(unsigned int t);
@@ -501,7 +505,8 @@ public:
     int num_a0;                      // +0xa0
     char pad_a4[4];
     int max_a8;                      // +0xa8
-    char pad_ac[0x84];
+    S413Pos pos_ac[8];               // +0xac 8-entry position ring
+    int ndist_12c;                   // +0x12c ring count
     unsigned long t_130;             // +0x130
     char pad_134[0x10];
     int field_144;                   // +0x144
@@ -722,6 +727,31 @@ int S413AI::F_414F00_414F00(int type, int side, int state, int id, int hp, int* 
     return bestId;
 }
 
+// 0x4156B0 — append an (x, y) position pair to the 8-entry +0xAC ring
+// (wrapping to 0 at 8) and bump the +0x12C count; always returns 1.
+MATCH_FUNC(0x4156B0)
+int S413AI::F_4156B0_4156B0(int a1, int a2)
+{
+    if (ndist_12c >= 8)
+        ndist_12c = 0;
+    pos_ac[ndist_12c].x = a1;
+    pos_ac[ndist_12c].y = a2;
+    ndist_12c++;
+    return 1;
+}
+
+// 0x415700 — scan the +0xAC position ring for an exact (x, y) pair; 1 when
+// found, 0 otherwise.
+MATCH_FUNC(0x415700)
+int S413AI::F_415700_415700(int a1, int a2)
+{
+    for (int i = 0; i < ndist_12c; i++) {
+        if (pos_ac[i].x == a1 && pos_ac[i].y == a2)
+            return 1;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x415750)
 int C_vt61D890::M_415750(int unused)
 {
@@ -810,6 +840,20 @@ void S413AI::F_416EE0_416EE0()
     srand_5FCA3B(seed);
     field_144 = 0;
     field_148 = rand_5FCA45() % 1000 + 4000;
+}
+
+// 0x417560 — slot +0xC4: return one of the five cached name strings by index
+// (0..3), or the shared default address for anything larger.
+MATCH_FUNC(0x417560)
+char* S413AI::F_417560_417560(int a1)
+{
+    switch (a1) {
+    case 0: return (char*)0x64d338;
+    case 1: return (char*)0x64d4a4;
+    case 2: return (char*)0x64d498;
+    case 3: return (char*)0x64d48c;
+    default: return (char*)0x64d074;
+    }
 }
 
 // Head home (+0x16C/+0x170) when away from it.
