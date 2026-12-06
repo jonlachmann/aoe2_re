@@ -92,6 +92,17 @@ public:
     ~T4039E0Task();
     char body[0x40];
 };
+// 0x61D1D8-vtable entry built by 0x408F00; kind word at +0x04 is 0xc.
+class T408F00Task {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12();
+    virtual void Move_34(int a, float x, float y, int c);              // +0x34
+    char pad_04[0x40 - 0x04];
+    T408F00Task(C_vt61E328* o, int a2, float x, float y, int c);
+};
 struct S436D50Spr { char pad[6]; unsigned char x_6; unsigned char y_7; };
 class T436DD0Vis { public: char Get_5DDB50(int x, int y); };
 class T436DD0Player {
@@ -493,6 +504,58 @@ int C_vt61E328::M_436690(int a1, int a2, int a3)
     V_318(task);
 #endif
     return 1;
+}
+
+// 0x436900 — existing kind-0xC task moves to the caller's position; otherwise
+// build a 0x61D1D8 kind-0xC entry and move that instead.
+MATCH_FUNC(0x436900)
+int C_vt61E328::M_436900(float x, float y, int c, int d)
+{
+#ifndef MATCHED_NATIVE
+    if (field_130->M_4060A0() == 1) {
+        T406170Task* t = field_130->M_406170();
+        if (t->Kind_18() == 0xc) {
+            t = field_130->M_406170();
+            t->Move_34(0, x, y, c);
+            return 1;
+        }
+    }
+    T408F00Task* task = new T408F00Task(this, 0, x, y, c);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+    ((T406170Task*)task)->Move_34((int)this, x, y, c);
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+// 0x4369F0 — same kind-0xC move, but the new entry uses this's stored x/y/c and
+// the existing-task arm moves to this's stored x/y/c.
+MATCH_FUNC(0x4369F0)
+int C_vt61E328::M_4369F0(int a1, float x, float y, int c)
+{
+#ifndef MATCHED_NATIVE
+    if (field_130->M_4060A0() == 1) {
+        T406170Task* t = field_130->M_406170();
+        if (t->Kind_18() == 0xc) {
+            t = field_130->M_406170();
+            t->Move_34((int)this, x_38, y_3c, field_40);
+            return 1;
+        }
+    }
+    T408F00Task* task = new T408F00Task(this, 0, x_38, y_3c, field_40);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+    ((T406170Task*)task)->Move_34((int)this, x, y, c);
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 MATCH_FUNC(0x436AF0)
