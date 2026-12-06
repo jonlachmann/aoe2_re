@@ -28,6 +28,11 @@ struct C_tpnl_inv_App {
 };
 extern C_tpnl_inv_App* g_tpnl_inv_6645C4;
 
+struct C_tpnl_inv_Draw {
+    char pad_00[0x38];
+    void* hdc_38;                  // +0x38 cached DC
+};
+
 class C_tpnl_inv {
 public:
     virtual void v_000();
@@ -39,7 +44,12 @@ public:
     virtual void v_018();
     virtual void v_01c();
     virtual void v_020(int a);
-    char pad_04[0xfc - 0x04];
+    char pad_04[0x0c - 0x04];
+    int field_0c;                  // +0x0C x
+    int field_10;                  // +0x10 y
+    char pad_14[0x20 - 0x14];
+    C_tpnl_inv_Draw* field_20;     // +0x20 draw area
+    char pad_24[0xfc - 0x24];
     C_tpnl_inv_Player* field_fc;   // +0xFC
     float field_100;               // +0x100 cached resources
     float field_104;               // +0x104
@@ -50,14 +60,50 @@ public:
     float field_118;               // +0x118
     unsigned long field_11c;       // +0x11C last poll time
     unsigned long field_120;       // +0x120 poll interval
-    char pad_124[0x138 - 0x124];
+    int field_124;                 // +0x124
+    int field_128;                 // +0x128 text colour (0x5A6E80)
+    int field_12c;                 // +0x12C shadow colour (0x5A6E80)
+    char pad_130[0x138 - 0x130];
     unsigned long field_138;       // +0x138 last blink time
     char field_13c;                // +0x13C blink enabled
     char field_13d;                // +0x13D blink phase
     void Base_4A1160();
     void Refresh_5A7100();
+    void M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
     int HandleIdle_5A6F90();
 };
+
+#ifndef MATCHED_NATIVE
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern void (__stdcall *g_61C07C)(void* dc, int color);            // SetTextColor
+extern void (__stdcall *g_61C078)(void* dc, int x, int y, const char* text, int len); // TextOutA
+extern int (__stdcall *g_61C384)(int* rect, int left, int top, int right, int bottom); // SetRect
+#endif
+
+// 0x5A6E80 — inventory-panel row text (5 resource rows at +0x140, 0x10 bytes
+// each): format a4 0 -> " ", 1 -> "%ld"(a5), else "%ld/%d"(a5,a6); draw the
+// shadow text at +0x12C then the main text at +0x128, then SetRect the row's
+// 16-byte rect at +0x140 + a1*4.
+MATCH_FUNC(0x5A6E80)
+void C_tpnl_inv::M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6)
+{
+#ifndef MATCHED_NATIVE
+    char buf[0x14];
+    a2 += field_0c;
+    a3 += field_10;
+    if (a4 == 0)
+        sub_5FCE14(buf, " ");
+    else if (a4 == 1)
+        sub_5FCE14(buf, "%ld", a5);
+    else
+        sub_5FCE14(buf, "%ld/%d", a5, a6);
+    g_61C07C(field_20->hdc_38, field_12c);
+    g_61C078(field_20->hdc_38, a2 - 1, a3 + 1, buf, strlen(buf));
+    g_61C07C(field_20->hdc_38, field_128);
+    g_61C078(field_20->hdc_38, a2, a3, buf, strlen(buf));
+    g_61C384((int*)((char*)this + 0x140) + a1 * 4, a2 - 0x43, a3, a2 + 2, a3 + 0xf);
+#endif
+}
 
 
 // Scalar deleting destructor wrappers.
