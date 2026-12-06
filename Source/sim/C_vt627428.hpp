@@ -22,7 +22,8 @@ public:
 
 class C_vt627428 {
 public:
-    char pad_00[8];
+    char pad_00[4];
+    int field_04;                 // +0x04
     void* field_08;               // +0x08, generic subobject pointer
     class Owner531120* owner_0C;  // +0x0C, owning player
     void* field_10;               // +0x10 target object
@@ -154,7 +155,11 @@ public:
     void M_533A30(float a1, char a2);
     int M_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
+    char M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6);
     float M_534700(C_vt627428* a1);
+    void M_534FB0(short* a, short* b);
+    void M_535020(short* a, short* b);
+    void M_533FC0();
     float M_531400(C_vt627428* a1);
     char M_52DBA0(float a1);
     void M_52F840();
