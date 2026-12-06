@@ -480,6 +480,14 @@ void C_scr_game::M_4E6BA0()
     ShowButtons_4DFA20();
 }
 
+// 0x4E6C10 — kind-0 arm: reset the command buttons then show them.
+MATCH_FUNC(0x4E6C10)
+void C_scr_game::M_4E6C10()
+{
+    ResetButtons_4DF9A0();
+    ShowButtons_4DFA20();
+}
+
 // 0x4E7C60 — mode 0 clears the +0x830 250-dword table and +0xC18; mode 1
 // clears the +0xC1C table and +0x1004. The original expands memset to the
 // `rep stosd` intrinsic, so a local intrinsic pair is required (mode 0 reuses
