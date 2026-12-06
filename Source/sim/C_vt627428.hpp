@@ -37,7 +37,7 @@ public:
     char pad_36[2];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[4];
+    float field_40;               // +0x40
     float field_44;               // +0x44
     char field_48;                // +0x48
     unsigned char field_49;       // +0x49
@@ -139,7 +139,7 @@ public:
     int M_537B60(short* a, short* b, short* c, int d, int e);
     void M_537B30(int a1, int a2, int a3, int a4);
     void M_533A60(int a1);
-    void M_537770();
+    bool M_537770();
     void M_537C90();
     void M_537CD0(int a1);
     void M_537710(int a1);
@@ -154,6 +154,7 @@ public:
     void M_533A30(float a1, char a2);
     int M_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
+    float M_534700(C_vt627428* a1);
     float M_531400(C_vt627428* a1);
     char M_52DBA0(float a1);
     void M_52F840();

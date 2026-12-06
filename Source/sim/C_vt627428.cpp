@@ -226,7 +226,9 @@ public:
     V16_531120(0) V16_531120(1) V16_531120(2) V16_531120(3) V16_531120(4) V16_531120(5) V16_531120(6)
     V16_531120(7) V16_531120(8) V16_531120(9) V16_531120(a) V16_531120(b) V16_531120(c)
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3) VS531120(d4) VS531120(d5) VS531120(d6)
-    VS531120(d7) VS531120(d8) VS531120(d9) VS531120(da)
+    VS531120(d7) VS531120(d8) VS531120(d9)
+    virtual int Vt_368(C_vt627428* a1);
+
     virtual int Vt_36c(short* a, short* b, short* c, int d, int e);
     VS531120(dc)
     virtual void Vt_374();
@@ -937,6 +939,22 @@ float C_vt627428::M_531400(C_vt627428* a1)
     return t;
 }
 
+// 0x534700 — travel factor: 1.25 when the +0x368 slot accepts a1, else 0.75
+// when this's +0x40 is below a1's, else 1.0; doubled when the master is kind 3
+// and the +0x130 action list has code 0x85.
+MATCH_FUNC(0x534700)
+float C_vt627428::M_534700(C_vt627428* a1)
+{
+    float v = 1.0f;
+    if (((Vt531120*)this)->Vt_368(a1))
+        v = 1.25f;
+    else if (field_40 < a1->field_40)
+        v = 0.75f;
+    if (((Master627428*)field_08)->f1b0 == 3 && M_537770())
+        return v + v;
+    return v;
+}
+
 MATCH_FUNC(0x531550)
 void C_vt627428::M_531550(char terrain)
 {
@@ -1389,6 +1407,7 @@ U_532EB0::~U_532EB0()
     M_537C90();
     sub_532F10((C_vt627428*)this, -1.0f);
 }
+#endif
 
 // 0x533A60 — refresh the field_08 type pointer (0x537C90) then forward to the
 // same object's 0x434BF0 with a1.
@@ -1430,11 +1449,11 @@ void C_vt627428::M_537B30(int a1, int a2, int a3, int a4)
 }
 
 // 0x537770 — ask the +0x130 action list for code 0x85.
-class T537770Call { public: void M_4060B0(int a); };
+class T537770Call { public: bool M_4060B0(int a); };
 MATCH_FUNC(0x537770)
-void C_vt627428::M_537770()
+bool C_vt627428::M_537770()
 {
-    ((T537770Call*)acts_130)->M_4060B0(0x85);
+    return ((T537770Call*)acts_130)->M_4060B0(0x85);
 }
 
 // 0x537790 — range gate: id must match the master's +0x1B0; id 3 and a live
