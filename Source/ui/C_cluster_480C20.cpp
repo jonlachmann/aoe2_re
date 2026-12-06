@@ -142,6 +142,7 @@ public:
     char pad_8eb8[0x8ee8 - 0x8eb8];
     S481AA0World* world;        // +0x8EE8
     void Refresh_47C870(int x0, int y0, int x1, int y1);
+    void M_47C850();
     void Redraw_47C740(int x0, int y0, int x1, int y1, int flags);
     int F_480F50(S481AA0Src* src, short y, short x, short old, int one, int a5, int a6);
     void F_481100(int v, S481AA0Src* src, short y, short x, int r, int zero);
@@ -153,6 +154,13 @@ public:
     void PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                            int remove, int keepMin, int keepMax);
 };
+
+// 0x47C850 — refresh the whole map rectangle by forwarding width-1/height-1.
+MATCH_FUNC(0x47C850)
+void S480C20Map::M_47C850()
+{
+    Refresh_47C870(0, 0, width - 1, height - 1);
+}
 
 // 0x47C870 — clamp the four cell coordinates to the map extents, then project
 // every cell in the rectangle: +0 = (y+x)*half_x, +2 = (y-x)*half_y minus the
