@@ -77,9 +77,12 @@ public:
 };
 
 struct S480C20Tile {            // 0x1C bytes
-    unsigned char pad_00[5];
+    short f0;                   // +0x00 (0x47C870 projected x+y coordinate)
+    short f2;                   // +0x02 elevation-adjusted coordinate
+    unsigned char shade;        // +0x04 shade class (0x47C870)
     unsigned char terrain;      // +0x05
-    unsigned char pad_06[0xd - 6];
+    unsigned char elev;         // +0x06 elevation (0x47C870)
+    unsigned char pad_07[0xd - 7];
     unsigned char objCount;     // +0x0D
     unsigned char pad_0E[0x10 - 0xe];
     int f10;                    // +0x10
@@ -125,12 +128,20 @@ struct S481AA0Src {
 // The map (same object as C_vt6213C0: tile rows at +0x8E8C).
 class S480C20Map {
 public:
-    char pad_00[0x8c];
+    char pad_00[8];
+    int width;                  // +0x08
+    int height;                 // +0x0C
+    char pad_08[0x8c - 0x10];
     S480C20Terrain terrains[1];
     char pad[0x8e8c - 0x8c - 0x1a0];
     S480C20Tile** rows;         // +0x8E8C
-    char pad_8e90[0x8ee8 - 0x8e90];
+    char pad_8e90[0x8eb2 - 0x8e90];
+    short f8eb2;                // +0x8EB2 y half-tile
+    short f8eb4;                // +0x8EB4 x half-tile
+    short f8eb6;                // +0x8EB6 elevation scale
+    char pad_8eb8[0x8ee8 - 0x8eb8];
     S481AA0World* world;        // +0x8EE8
+    void Refresh_47C870(int x0, int y0, int x1, int y1);
     void Redraw_47C740(int x0, int y0, int x1, int y1, int flags);
     int F_480F50(S481AA0Src* src, short y, short x, short old, int one, int a5, int a6);
     void F_481100(int v, S481AA0Src* src, short y, short x, int r, int zero);
@@ -142,6 +153,53 @@ public:
     void PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                            int remove, int keepMin, int keepMax);
 };
+
+// 0x47C870 — clamp the four cell coordinates to the map extents, then project
+// every cell in the rectangle: +0 = (y+x)*half_x, +2 = (y-x)*half_y minus the
+// elevation term; shade classes 2/6/8/10/14/15/16 subtract one more elevation
+// step. The original assigns the clamped values back into the a1/a4 parameter
+// homes (re-read for each row), while a2/a3 stay in registers.
+MATCH_FUNC(0x47C870)
+void S480C20Map::Refresh_47C870(int a1, int a2, int a3, int a4)
+{
+    if (a1 < 0)
+        a1 = 0;
+    else if (a1 > width - 1)
+        a1 = width - 1;
+    if (a2 < 0)
+        a2 = 0;
+    else if (a2 > height - 1)
+        a2 = height - 1;
+    if (a3 < 0)
+        a3 = 0;
+    else if (a3 > width - 1)
+        a3 = width - 1;
+    if (a4 < 0)
+        a4 = 0;
+    else if (a4 > height - 1)
+        a4 = height - 1;
+    if (a2 > a4)
+        return;
+    for (int y = a2; y <= a4; y++)
+    {
+        S480C20Tile* tile = &rows[y][a1];
+        for (int x = a1; x <= a3; tile++, x++)
+        {
+            tile->f0 = (short)((y + x) * f8eb4);
+            short a = (short)((y - x) * f8eb2);
+            short b = (short)(tile->elev * f8eb6);
+            tile->f2 = a - b;
+            switch (tile->shade)
+            {
+            case 2: case 6: case 8: case 10: case 14: case 15: case 16:
+                tile->f2 -= f8eb6;
+                break;
+            case 3: case 4: case 5: case 7: case 9: case 11: case 12: case 13:
+                break;
+            }
+        }
+    }
+}
 
 // WIP (807 vs 752): (1) the original keeps the two RemoveObj_482670 branches
 // separate (tile reloaded from [esp+1c] via eax / edx) where ours cross-jumps
