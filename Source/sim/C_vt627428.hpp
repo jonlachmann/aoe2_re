@@ -157,6 +157,9 @@ public:
     void M_533A30(float a1, char a2);
     int M_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
+    void M_537880(void* a1, float a2, float a3, float a4, int a5, int a6);
+    void M_5377F0(void* a1);
+    void M_538150(int a1);
     char M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6);
     float M_534700(C_vt627428* a1);
     void M_534FB0(short* a, short* b);

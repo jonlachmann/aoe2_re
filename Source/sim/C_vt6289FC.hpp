@@ -175,6 +175,7 @@ public:
 class T54C060 : public TObj545850 {
 public:
     T54C060(int, int, int, int, int);
+    ~T54C060();
     char pad_[0x4C - 4];
 };
 

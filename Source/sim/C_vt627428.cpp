@@ -1,5 +1,6 @@
 #include "C_vt627428.hpp"
 #include "app/C_vt61CE24.hpp"
+#include "sim/C_vt6289FC.hpp"
 #include <math.h>
 
 // 0x52C930 — constructor (7 args): base ctor 0x532CD0(a1..a5, 0), field
@@ -251,7 +252,9 @@ public:
     VS531120(c7) VS531120(c8) VS531120(c9) VS531120(ca) VS531120(cb)
     virtual void V330(int a1, int a2, int a3, int a4, C_vt627428* a5, int a6); // +0x330
     VS531120(cd) VS531120(ce) VS531120(cf)
-    VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3) VS531120(d4) VS531120(d5) VS531120(d6)
+    VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3)
+    virtual int Vt_350(void* a1, int* out);                        // +0x350
+    VS531120(d5) VS531120(d6)
     VS531120(d7) VS531120(d8) VS531120(d9)
     virtual int Vt_368(C_vt627428* a1);
 
@@ -1605,11 +1608,15 @@ bool C_vt627428::M_537770()
 // target then check sqrt(dx^2+dy^2) minus both masters' +0x34 radii against
 // g_61d23c (below -> fail).
 struct Obj537790 {
-    char pad_00[8];
+    char pad_00[4];
+    int field_04;              // +0x04 unit id
     Master627428* m08;         // +0x08
-    char pad_0c[0x38 - 0x0c];
+    Owner531120* owner_0c;     // +0x0C owning player
+    char pad_10[0x38 - 0x10];
     float x38;                 // +0x38
     float y3c;                 // +0x3C
+    char pad_40[0x48 - 0x40];
+    unsigned char state_48;    // +0x48
 };
 MATCH_FUNC(0x537790)
 bool C_vt627428::M_537790(unsigned char id, void* a2)
@@ -1628,6 +1635,81 @@ bool C_vt627428::M_537790(unsigned char id, void* a2)
             return 0;
     }
     return 1;
+}
+
+// 0x537880 — vtable +0x308 override: gate on master class/active action, then
+// either publish a 0x48 0x548220 node (class 0x36) or a 0x4C 0x54C060 node
+// (class 0x33) through slot +0x318, or raise the 0x1FE order; afterwards the
+// stance/owner gates and the final six-argument relay to base 0x408370.
+class T548220 {
+public:
+    T548220(C_vt627428* owner, int a2);
+    ~T548220();
+    char pad_00[0x48];
+};
+MATCH_FUNC(0x537880)
+void C_vt627428::M_537880(void* a1, float a2, float a3, float a4, int a5, int a6)
+{
+    if (((Master627428*)field_08)->class_16 == 0x36) {
+        Obj406170* o = ((T406170*)acts_130)->M_406170();
+        if (o != 0 && (o->id_4 == 0x7d || o->id_4 == 0x7c))
+            return;
+    }
+    Obj537790* t = (Obj537790*)a1;
+    if (t != 0) {
+        if (owner_0C->F_48F970() != 1 ||
+            owner_0C->Vt_1c(t->owner_0c->id_9c) != 0)
+            goto AFTER;
+        int v;
+        int r = ((Vt531120*)this)->Vt_350(a1, &v);
+        if (((Master627428*)field_08)->class_16 == 0x36 && r == 0) {
+            T548220* p = new T548220(this, -1);
+            if (p)
+                ((Vt531120*)this)->V_318(p);
+            return;
+        }
+        if (((Master627428*)field_08)->class_16 == 0x33 && r != 0) {
+            T54C060* p = new T54C060((int)this, (int)t,
+                *(int*)&x_38, *(int*)&y_3c, -1);
+            if (p)
+                ((Vt531120*)this)->V_318((T548220*)p);
+            return;
+        }
+        if (v != 0) {
+            ((Vt531120*)this)->V170(field_04, field_04, 0x1fe, t->field_04, -1, -1);
+            return;
+        }
+    } else if (owner_0C->F_48F970() == 1
+        && ((Master627428*)field_08)->class_16 == 0x36) {
+        T548220* p = new T548220(this, -1);
+        if (p)
+            ((Vt531120*)this)->V_318(p);
+        return;
+    }
+AFTER:
+    if (((Master627428*)field_08)->f1b0 == 3 && t != 0
+        && t->state_48 < 3 && t->owner_0c != owner_0C
+        && owner_0C->Vt_1c(t->owner_0c->id_9c) == 0
+        && t->m08->class_16 != 1 && M_537790(3, t)) {
+        M_5377F0(t);
+        return;
+    }
+    if (((Master627428*)field_08)->f10 == 0x252) {
+        if (t) {
+            a2 = t->x38;
+            a3 = t->y3c;
+            a1 = 0;
+        }
+        field_184 = 0;
+    } else if (t != 0 && ((Master627428*)field_08)->class_16 == 4
+        && owner_0C->Vt_1c(t->owner_0c->id_9c) != 0
+        && (t->m08->class_16 == 0x34
+            || t->m08->f10 == 0x6d || t->m08->f10 == 0x52)) {
+        M_538150(1);
+    } else {
+        field_184 = 0;
+    }
+    ((C_vt61CE24*)this)->C_vt61CE24::Order_408370(a1, a2, a3, a4, a5, a6);
 }
 
 // 0x537C90 — refresh field_08 from the owner's +0x74 type table indexed by the
@@ -1917,12 +1999,6 @@ void C_vt627428::M_537F70(int kind, C_vt61CE24* target, float x, float y, float 
 // object kind is 0x7C/0x7D cancels; kind 0x36 creates the 0x48-byte 0x628E24
 // node (ctor 0x548220(this,-1)) through operator new and hands it to slot
 // +0x318; other kinds relay the six move args to 0x436370.
-class T548220 {
-public:
-    T548220(C_vt627428* owner, int a2);
-    ~T548220();
-    char pad_00[0x48];
-};
 class T436370Call { public: int M_436370(float a1, float a2, float a3, int a4, int a5, int a6); };
 MATCH_FUNC(0x538560)
 int C_vt627428::M_538560(float a1, float a2, float a3, int a4, int a5, int a6)
