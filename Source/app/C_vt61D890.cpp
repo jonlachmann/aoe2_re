@@ -304,6 +304,7 @@ extern void __cdecl srand_5FCA3B(unsigned seed);
 extern int g_77224C[5];
 struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
 extern S413Rec* g_772260[5];
+extern int* g_77227c[5];
 extern int g_77225C;
 class S413Grid { public: int Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds); };
 extern S413Grid* g_772278;
@@ -475,7 +476,10 @@ public:
     int F_416AC0(int a1, float a2, int a3);
     int F_416B60(int a1, float a2, int a3);
     int F_416BE0(float a1, float a2, float a3, int a4);
+    int F_416C40(int a1, int a2, int a3, int a4);
     void F_416DA0(int a1, int a2, float a3, float a4, float a5);
+    int F_416DE0(int v);
+    int F_4175B0();
     void F_416E90_416E90(unsigned int t);
     void F_416EE0_416EE0();
     int F_4174F0_4174F0();
@@ -1022,6 +1026,21 @@ int S413AI::F_416BE0(float a1, float a2, float a3, int a4)
     return 1;
 }
 
+// 0x416C40 — gate on a4 and a live order; require unit V_178(a1,a4)==1, then
+// arm 0x26e and target a1 at (a2,a3,1.0f). Returns 1; 0 on a failed gate.
+MATCH_FUNC(0x416C40)
+int S413AI::F_416C40(int a1, int a2, int a3, int a4)
+{
+    if (a4 != 0 || field_30 == -1) {
+        if (unit_04->V_178(a1, a4) == 1) {
+            F_412BF0(0x26e);
+            F_416D50(a1, (float)a2, (float)a3, 1.0f);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // 0x416DA0 — save the old target_34/field_38 pair into +0x58/+0x5c, then store
 // the five arguments into +0x34/+0x38/+0x3C/+0x40/+0x44. Real owner is this
 // class: 415920/4159D0 call it as a this-call.
@@ -1037,6 +1056,29 @@ void S413AI::F_416DA0(int a1, int a2, float a3, float a4, float a5)
     tx_3c = a3;
     ty_40 = a4;
     tz_44 = a5;
+}
+
+// 0x416DE0 — scan the +0x160 column-id array (count +0x164) for v; 1 when
+// found, 0 otherwise.
+// WIP: 64 vs 50 bytes. Logic decode (scan +0x160 cols array of +0x164 count).
+// Register roles match in the `for (i<N)` form (original eax=i/edx=N) but VC6
+// hoists the cols_160 pointer load before the loop guard; the while form places
+// the load after the guard but swaps roles (eax=N/edx=i). Tried both with
+// reordered definitions, pointer in/out of the if, and indexed vs p++.
+WIP_FUNC(0x416DE0)
+int S413AI::F_416DE0(int v)
+{
+    int i = 0;
+    if (ncols_164 > 0) {
+        int* p = cols_160;
+        while (i < ncols_164) {
+            if (*p == v)
+                return 1;
+            i++;
+            p++;
+        }
+    }
+    return 0;
 }
 
 // Random delay in [3t/4, 5t/4) (t at least 1000) for the +0x188 timer.
@@ -1423,6 +1465,16 @@ public:
     }
 };
 
+// 0x4175B0 — returns 1 only when flag_178 == 1, the +0xa0 entry count is 0
+// and field_30 is -1; 0 otherwise.
+MATCH_FUNC(0x4175B0)
+int S413AI::F_4175B0()
+{
+    if (flag_178 == 1 && num_a0 == 0 && field_30 == -1)
+        return 1;
+    return 0;
+}
+
 // WIP: same blocks/statements as the original; remaining diff: frame 0x2c vs 0x30
 // (original has one extra unused slot at +0x24), notify ptr in ebx vs edi / -1 cached
 // in edi vs ebx, and VC6 tail-merge placement in cases 0x1F9/0x1FA/0x1FB (original
@@ -1759,6 +1811,9 @@ public:
     S413World* world_8c;             // +0x8c (world/object table, also holds time at +0x10)
     char pad_90[0xc];
     int id_9c;                       // +0x9c
+    char pad_a0[0x80];
+    int field_120;                   // +0x120
+    int field_124;                   // +0x124
 };
 class S418930Master { public: char pad_00[0x16]; short type_16; };
 class S418930Act { public: virtual void A0(); virtual void A4(); virtual void A8(); virtual void AC();
@@ -1888,6 +1943,22 @@ public:
 
     int CurOrder() { if (order_28 != -1) return order_28; if (field_30 != -1) return field_30 + 100; return -1; }
 };
+
+// 0x416E20 — relation flags for (x, y) from the g_77227c[y][x] table; 0xF when
+// the +0x124 mask matches, 0x80 when the +0x120 mask matches, else 0.
+// WIP: 64 vs 60 bytes. Logic decode (g_77227c[y][x] mask test against player
+// +0x124 -> 0xF and +0x120 -> 0x80 via the neg/sbb/and trick). Only scheduling:
+// original loads owner into ecx BEFORE the row[x] value and keeps v in eax;
+// ours loads row[x] into edx before owner. Tried `(v=...)` inline, cached owner
+// pointer (swapped register roles), and direct reload.
+WIP_FUNC(0x416E20)
+char S418930AI::F_416E20(int a, int x, int y)
+{
+    int v = g_77227c[y][x];
+    if (unit_04->owner_0c->field_124 & v)
+        return 0xf;
+    return (unit_04->owner_0c->field_120 & v) ? 0x80 : 0;
+}
 
 MATCH_FUNC(0x418880)
 int S418930AI::F_418880_418880(int a)
