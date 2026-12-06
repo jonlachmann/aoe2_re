@@ -155,7 +155,7 @@ C_vt62B750_5A44B0::~C_vt62B750_5A44B0()
 MATCH_FUNC(0x5A46A0)
 void C_vt62B750::Update_5A46A0()
 {
-    time_1C34 = world_8c->delta_sec_a8 + time_1C34;
+    time_1C34 = ((C_vt62D238*)world_8c)->delta_sec_a8 + time_1C34;
     ((C_vt622368*)this)->M_4AC440();
 }
 
@@ -194,5 +194,5 @@ void C_vt62B750::Removed_5A4750(S622368Ent* e, int a2, int a3, int a4)
 {
     if (e->rec_8->id_10 == 0x7e)
         list_1C5C->Remove_499DD0(e, 0);
-    M_5A1020(e, a2, a3, a4);
+    Remove_5A1020((TB5Obj*)e, a2, a3, a4);
 }
