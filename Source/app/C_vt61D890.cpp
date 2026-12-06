@@ -377,10 +377,10 @@ public:
     virtual float V_13C();   // +0x13C
     virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C();
     virtual float V_160();   // +0x160
-    virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual void u_178();
+    virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual int V_178(int a1, int a2);   // +0x178
     virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
-    virtual void u_180(); virtual void u_184(); virtual void u_188(); virtual void u_18C(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19C();
-    virtual void u_1A0(); virtual int V_1A4(int a, int b, int c); virtual void u_1A8(); virtual void u_1AC(); virtual void u_1B0();
+    virtual void u_180(); virtual int V_184(int a1, int a2); virtual void u_188(); virtual void u_18C(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19C();
+    virtual void u_1A0(); virtual int V_1A4(int a, int b, int c); virtual int V_1A8(int a, int b); virtual void u_1AC(); virtual int V_1B0(float a1, float a2, float a3, int a4);
     virtual void V_1B4();   // +0x1B4
     virtual void u_1B8();
     virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
@@ -417,7 +417,8 @@ public:
     virtual int V_28(int a);   // +0x28
     virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
     virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
-    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C(); virtual void m_50();
+    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual int V_4C(S413Obj* o);   // +0x4C
+    virtual void m_50();
     virtual void V_54(int f);   // +0x54
     virtual int V_58(int id, int f);   // +0x58
     virtual int V_5C(int id);   // +0x5C
@@ -458,6 +459,10 @@ public:
     int F_415760_415760(int a);
     char* F_417560_417560(int a1);
     int F_415D90_415D90(int a1, int a2, int a3);
+    int F_415E00(int a1, int a2);
+    int F_415E60(float a1, float a2, float a3, int a4);
+    int F_415F70(int a1, int a2);
+    int F_4157E0(int a1, int a2);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
     void F_416E90_416E90(unsigned int t);
     void F_416EE0_416EE0();
@@ -752,6 +757,25 @@ int S413AI::F_415700_415700(int a1, int a2)
     return 0;
 }
 
+// 0x4157E0 — gate on a2, look up object a1; fail when it misses or slot
+// +0x4C(o) answers 0; else unit V_178(a1,a2)==1 arms 0x258 and targets a1 at
+// the found object's +0x38/+0x3C/+0x40, returning 1; 0 otherwise.
+MATCH_FUNC(0x4157E0)
+int S413AI::F_4157E0(int a1, int a2)
+{
+    if (a2 != 0 || field_30 == -1) {
+        S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+        if (o != 0 && V_4C(o)) {
+            if (unit_04->V_178(a1, a2) == 1) {
+                F_412BF0(0x258);
+                F_416D50(a1, o->x_38, o->y_3c, o->z_40);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x415750)
 int C_vt61D890::M_415750(int unused)
 {
@@ -784,6 +808,56 @@ int S413AI::F_415D90_415D90(int a1, int a2, int a3)
         if (unit_04->V_1A4(a1, a2, a3) == 1) {
             F_412BF0(0x25d);
             F_416D50(-1, (float)a1, (float)a2, 1.0f);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x415E00 — gate on a2==0 && field_30 != -1, ask unit V_1A8(a1,a2) for 1,
+// then arm 0x269 and target object a1 with -1/-1/-1; else 0.
+MATCH_FUNC(0x415E00)
+int S413AI::F_415E00(int a1, int a2)
+{
+    if (a2 != 0 || field_30 == -1) {
+        if (unit_04->V_1A8(a1, a2) == 1) {
+            F_412BF0(0x269);
+            F_416D50(a1, -1.0f, -1.0f, -1.0f);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x415E60 — same gate on a4, ask unit V_1B0(a1,a2,a3,a4) for 1, arm 0x266
+// and target no object (-1) at (a1,a2,a3); else 0.
+MATCH_FUNC(0x415E60)
+int S413AI::F_415E60(float a1, float a2, float a3, int a4)
+{
+    if (a4 != 0 || field_30 == -1) {
+        if (unit_04->V_1B0(a1, a2, a3, a4) == 1) {
+            F_412BF0(0x266);
+            F_416D50(-1, a1, a2, a3);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x415F70 — same gate on a2, ask unit V_184(a1,a2) for 1, then arm 0x262 and
+// target a1 either at origin (when the world lookup misses) or at the found
+// object's +0x38/+0x3C/+0x40; else 0.
+MATCH_FUNC(0x415F70)
+int S413AI::F_415F70(int a1, int a2)
+{
+    if (a2 != 0 || field_30 == -1) {
+        if (unit_04->V_184(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x262);
+            if (o == 0)
+                F_416D50(a1, 0.0f, 0.0f, 0.0f);
+            else
+                F_416D50(a1, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
