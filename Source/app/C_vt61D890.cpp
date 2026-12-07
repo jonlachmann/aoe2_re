@@ -514,6 +514,8 @@ public:
     bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
     bool F_419E80_419E80(S4199Rec* r);
     S4199Rec* F_419EE0();
+    void F_419F20_419F20();
+    S413AI* F_411F60_411F60(int flags);
 
     S413Obj* unit_04;                // +0x04
     char pad_08[8];
@@ -572,6 +574,108 @@ public:
         return 0;
     }
 };
+
+// 0x411F80 / 0x411F60 — the AI-object destructor pair. The real body must be a
+// compiler-generated C++ destructor to carry the EH frame (fs:[0] chain, state
+// var 0 -> -1) and the vptr store before the field frees; a plain function cannot.
+// T_411F80 is a local view of the same object (vtable 0x61D890), named with the
+// dtor address so match.py finds ??1T_411F80. Excluded natively so the local
+// vtable/dummy slots don't affect the native layout or link.
+#ifndef MATCHED_NATIVE
+class TPtList_4A6E60 {
+public:
+    void M_4A6ED0();
+};
+struct S9CArray {
+    int* data_00;                     // +0x00
+    int count_04;                     // +0x04
+    int field_08;                     // +0x08
+    int cap_0c;                       // +0x0c
+    ~S9CArray()
+    {
+        if (data_00 != 0) {
+            sub_5F90B0(data_00);
+            data_00 = 0;
+        }
+        count_04 = 0;
+        field_08 = 0;
+        cap_0c = 0;
+    }
+};
+class T_411F80 {
+public:
+    int vtbl_00;                      // +0x00
+    S413Obj* unit_04;                // +0x04
+    char pad_08[0x18 - 0x08];
+    void* f_18;                       // +0x18
+    char pad_1c[0x24 - 0x1c];
+    void* f_24;                       // +0x24
+    char pad_28[0x9c - 0x28];
+    S9CArray arr_9c;                  // +0x9c
+    char pad_ac[0x160 - 0xac];
+    void* f_160;                      // +0x160
+    char pad_164[0x180 - 0x164];
+    TPtList_4A6E60* f_180;            // +0x180
+    char pad_184[0x194 - 0x184];
+    int nent_194;                     // +0x194
+    int field_198;                    // +0x198
+    void* ent_19c;                    // +0x19c
+    ~T_411F80();
+};
+
+// 0x411F60 — scalar deleting destructor: run the complete dtor, free this when
+// the low bit of the delete flag is set, and return this.
+MATCH_FUNC(0x411F60)
+S413AI* S413AI::F_411F60_411F60(int flags)
+{
+    ((T_411F80*)this)->~T_411F80();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x411F80 — complete destructor: free the +0x18/+0x24/+0x160/+0x180/+0x19C
+// buffers (clearing the +0x180 point list through its +0x4A6ED0 thunk), clear the
+// +0x194/+0x198 event counts and the +0x8c ring via 419F20, then free +0x9C and
+// zero its +0xA0/+0xA4/+0xA8 counts.
+// WIP: only the vptr store is scheduled late (ours 0x0029 after the EH state=0
+// store, original 0x001e before the +0x18 load; ours 256 vs 254) and the EH
+// handler push compares `push 0` vs `push <reloc>` (mask-text false diff). The
+// +0x180 block now matches via the named `list` local (late push/pop ebx). Tried
+// shadow base with dtor (272: extra base call), inlined base dtor (extra base
+// vptr store), virtual dtor (no EH frame), and this member-S9CArray dtor form.
+WIP_FUNC(0x411F80)
+T_411F80::~T_411F80()
+{
+    vtbl_00 = 0x61d890;
+    if (f_18 != 0) {
+        sub_5F90B0(f_18);
+        f_18 = 0;
+    }
+    if (f_24 != 0) {
+        sub_5F90B0(f_24);
+        f_24 = 0;
+    }
+    if (f_160 != 0) {
+        sub_5F90B0(f_160);
+        f_160 = 0;
+    }
+    TPtList_4A6E60* list = f_180;
+    if (list != 0) {
+        list->M_4A6ED0();
+        sub_5F90B0(list);
+        f_180 = 0;
+    }
+    if (ent_19c != 0) {
+        sub_5F90B0(ent_19c);
+        ent_19c = 0;
+    }
+    nent_194 = 0;
+    field_198 = 0;
+    ((S413AI*)this)->F_419F20_419F20();
+    unit_04 = 0;
+}
+#endif
 
 MATCH_FUNC(0x413350)
 int S413AI::F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11)
@@ -2580,6 +2684,23 @@ bool S413AI::F_419E80_419E80(S4199Rec* r)
     ring_60.prev_2c = r;
     nring_94++;
     return true;
+}
+
+// 0x419F20 — clear the event ring: walk sentinel.prev_2c to the sentinel freeing
+// every node through its stored +0x2C link, then reset the head/tail links and count.
+MATCH_FUNC(0x419F20)
+void S413AI::F_419F20_419F20()
+{
+    S4199Rec* sent = &ring_60;
+    S4199Rec* p = ring_60.prev_2c;
+    while (p != sent) {
+        S4199Rec* next = p->prev_2c;
+        sub_5F90B0(p);
+        p = next;
+    }
+    ring_60.prev_2c = sent;
+    ring_60.next_30 = sent;
+    nring_94 = 0;
 }
 
 MATCH_FUNC(0x5A4790)
