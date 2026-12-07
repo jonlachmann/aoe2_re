@@ -369,7 +369,7 @@ public:
     virtual void u_20(); virtual void u_24(); virtual void u_28(); virtual void u_2C(); virtual void u_30(); virtual void u_34(); virtual void u_38(); virtual void u_3C();
     virtual void u_40(); virtual void u_44(); virtual void u_48(); virtual void u_4C(); virtual void u_50(); virtual void u_54(); virtual void u_58(); virtual void u_5C();
     virtual void u_60(); virtual void u_64(); virtual void u_68(); virtual void u_6C(); virtual void u_70(); virtual void u_74(); virtual void u_78(); virtual void u_7C();
-    virtual void u_80(); virtual void u_84(); virtual void u_88(); virtual void u_8C(); virtual void u_90(); virtual void u_94(); virtual void u_98(); virtual void u_9C();
+    virtual void u_80(); virtual void u_84(); virtual void u_88(); virtual void u_8C(); virtual int V_90(int a1, int a2); virtual void u_94(); virtual void u_98(); virtual void u_9C();
     virtual void u_A0(); virtual void u_A4(); virtual void u_A8(); virtual void u_AC(); virtual void u_B0(); virtual void u_B4(); virtual void u_B8(); virtual void u_BC();
     virtual void u_C0(); virtual void u_C4(); virtual void u_C8(); virtual void u_CC(); virtual void u_D0(); virtual void u_D4(); virtual void u_D8(); virtual void u_DC();
     virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
@@ -381,10 +381,10 @@ public:
     virtual float V_160();   // +0x160
     virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual int V_178(int a1, int a2);   // +0x178
     virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
-    virtual void u_180(); virtual int V_184(int a1, int a2); virtual void u_188(); virtual int V_18C(int a1, int a2);   // +0x18C
+    virtual int V_180(int a1, int a2, int a3); virtual int V_184(int a1, int a2); virtual void u_188(); virtual int V_18C(int a1, int a2);   // +0x18C
     virtual void u_190(); virtual int V_194(int a1, int a2);   // +0x194
     virtual void u_198(); virtual void u_19C();
-    virtual void u_1A0(); virtual int V_1A4(int a, int b, int c); virtual int V_1A8(int a, int b); virtual void u_1AC(); virtual int V_1B0(float a1, float a2, float a3, int a4);
+    virtual void u_1A0(); virtual int V_1A4(int a, int b, int c); virtual int V_1A8(int a, int b); virtual int V_1AC(int a1, int a2, int a3, float a4); virtual int V_1B0(float a1, float a2, float a3, int a4);
     virtual void V_1B4();   // +0x1B4
     virtual void u_1B8();
     virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
@@ -467,16 +467,20 @@ public:
     int F_415D90_415D90(int a1, int a2, int a3);
     int F_415E00(int a1, int a2);
     int F_415E60(float a1, float a2, float a3, int a4);
+    int F_415ED0(int a1, int a2, int a3);
     int F_415F70(int a1, int a2);
+    int F_416000(int a1, int a2, int a3);
     int F_4157E0(int a1, int a2);
     int F_415870(int a1);
     int F_415920(int a1, int a2);
     int F_4159D0(int a1, int a2);
+    int F_415A70(int a1, int a2);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
     int F_416AC0(int a1, float a2, int a3);
     int F_416B60(int a1, float a2, int a3);
     int F_416BE0(float a1, float a2, float a3, int a4);
     int F_416C40(int a1, int a2, int a3, int a4);
+    int F_416CB0(int a1, int a2, int a3);
     void F_416DA0(int a1, int a2, float a3, float a4, float a5);
     int F_416DE0(int v);
     int F_4175B0();
@@ -485,6 +489,7 @@ public:
     int F_4174F0_4174F0();
     int F_4175E0_4175E0(int id);
     int F_417690_417690(S413Ord* o, int idx);
+    int F_417220(int a1);
     int F_419120_419120();
     void F_419190_419190();
     void F_419700_419700(unsigned long t);
@@ -866,6 +871,32 @@ int S413AI::F_4159D0(int a1, int a2)
     return 0;
 }
 
+// 0x415A70 — gate on a2 and arm 0x25b; require unit slot +0x90(a1,a2)==1, then
+// target a1 at the world object with the object's type/x/y/z, return 1; 0 on a
+// failed gate. Same shape as the 4159D0 family.
+// WIP: 160 vs 150 bytes; same late-edi plateau as 4159D0: original pushes edi
+// only at the success-block entry (0x2e) and has no edi pop on the failed gates;
+// ours saves edi at the prologue (0x06) and pops it in the shared fail epilogue.
+// Everything else (offsets, calls, arg homes) matches. Tried &&-gate form and
+// if/else arms: unchanged.
+WIP_FUNC(0x415A70)
+int S413AI::F_415A70(int a1, int a2)
+{
+    if (a2 != 0 || field_30 != 0x25b) {
+        if (unit_04->V_90(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x25b);
+            if (o == 0) {
+                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+                return 1;
+            }
+            F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x415750)
 int C_vt61D890::M_415750(int unused)
 {
@@ -934,6 +965,26 @@ int S413AI::F_415E60(float a1, float a2, float a3, int a4)
     return 0;
 }
 
+// 0x415ED0 — gate on a1 and a live order; require unit V_1AC(a1,a2,a3,z) == 1,
+// arm 0x26d and target unit_04->id_04 at the unit itself (or (-1,0,0,0) when the
+// unit pointer is null). Returns 1; 0 on a failed gate.
+MATCH_FUNC(0x415ED0)
+int S413AI::F_415ED0(int a1, int a2, int a3)
+{
+    if (a1 != 0 || field_30 == -1) {
+        if (unit_04->V_1AC(a1, a2, a3, unit_04->z_40) == 1) {
+            S413Obj* obj = unit_04;
+            F_412BF0(0x26d);
+            if (obj == 0)
+                F_416DA0(unit_04->id_04, -1, 0.0f, 0.0f, 0.0f);
+            else
+                F_416DA0(unit_04->id_04, obj->master_08->type_16, obj->x_38, obj->y_3c, obj->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // 0x415F70 — same gate on a2, ask unit V_184(a1,a2) for 1, then arm 0x262 and
 // target a1 either at origin (when the world lookup misses) or at the found
 // object's +0x38/+0x3C/+0x40; else 0.
@@ -942,6 +993,26 @@ int S413AI::F_415F70(int a1, int a2)
 {
     if (a2 != 0 || field_30 == -1) {
         if (unit_04->V_184(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x262);
+            if (o == 0)
+                F_416D50(a1, 0.0f, 0.0f, 0.0f);
+            else
+                F_416D50(a1, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x416000 — gate on a3 and a live order; ask unit V_180(a1,a2,a3) for 1, arm
+// 0x262, then target a1 either at origin (world lookup miss) or at the found
+// object's +0x38/+0x3C/+0x40. Returns 1; 0 on a failed gate.
+MATCH_FUNC(0x416000)
+int S413AI::F_416000(int a1, int a2, int a3)
+{
+    if (a3 != 0 || field_30 == -1) {
+        if (unit_04->V_180(a1, a2, a3) == 1) {
             S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
             F_412BF0(0x262);
             if (o == 0)
@@ -1041,6 +1112,22 @@ int S413AI::F_416C40(int a1, int a2, int a3, int a4)
     return 0;
 }
 
+// 0x416CB0 — gate on a3 and a live order; require unit slot +0x1A4(a1,a2,a3)==1,
+// then arm 0x26f and target -1 at (float a2, float a3, 1.0f). Returns 1; 0 on a
+// failed gate.
+MATCH_FUNC(0x416CB0)
+int S413AI::F_416CB0(int a1, int a2, int a3)
+{
+    if (a3 != 0 || field_30 == -1) {
+        if (unit_04->V_1A4(a1, a2, a3) == 1) {
+            F_412BF0(0x26f);
+            F_416D50(-1, (float)a1, (float)a2, 1.0f);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // 0x416DA0 — save the old target_34/field_38 pair into +0x58/+0x5c, then store
 // the five arguments into +0x34/+0x38/+0x3C/+0x40/+0x44. Real owner is this
 // class: 415920/4159D0 call it as a this-call.
@@ -1060,23 +1147,12 @@ void S413AI::F_416DA0(int a1, int a2, float a3, float a4, float a5)
 
 // 0x416DE0 — scan the +0x160 column-id array (count +0x164) for v; 1 when
 // found, 0 otherwise.
-// WIP: 64 vs 50 bytes. Logic decode (scan +0x160 cols array of +0x164 count).
-// Register roles match in the `for (i<N)` form (original eax=i/edx=N) but VC6
-// hoists the cols_160 pointer load before the loop guard; the while form places
-// the load after the guard but swaps roles (eax=N/edx=i). Tried both with
-// reordered definitions, pointer in/out of the if, and indexed vs p++.
-WIP_FUNC(0x416DE0)
+MATCH_FUNC(0x416DE0)
 int S413AI::F_416DE0(int v)
 {
-    int i = 0;
-    if (ncols_164 > 0) {
-        int* p = cols_160;
-        while (i < ncols_164) {
-            if (*p == v)
-                return 1;
-            i++;
-            p++;
-        }
+    for (int i = 0; i < ncols_164; i++) {
+        if (cols_160[i] == v)
+            return 1;
     }
     return 0;
 }
@@ -1135,6 +1211,18 @@ char* S413AI::F_417560_417560(int a1)
 }
 
 // Head home (+0x16C/+0x170) when away from it.
+// 0x417220 — scan the +0x18 order list (count +0x10) for a record whose
+// +0x04 type equals a1; 1 when found, 0 otherwise.
+MATCH_FUNC(0x417220)
+int S413AI::F_417220(int a1)
+{
+    for (int i = 0; i < num_10; i++) {
+        if (list_18[i].type_4 == a1)
+            return 1;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x4174F0)
 int S413AI::F_4174F0_4174F0()
 {
