@@ -729,49 +729,6 @@ char C_vt61E328::M_436DD0(T436DD0Player* p)
 #endif
 }
 
-// 0x437030 — the player's +0x94 tracked-object list (owner class unknown;
-// called per player from 0x5E5CF0): for each entry re-read the visibility
-// bits of its tile (the 2x2 block ending at it when its flag byte is set) and,
-// when they changed, move the object in the occupancy grid (0x5DCEF0) and
-// store the bits in the entry and the object's +0x15C.
-struct S437030Ent {
-    C_vt61E328* obj;              // +0x00
-    int x;                        // +0x04
-    int y;                        // +0x08
-    unsigned int bits;            // +0x0C last visibility bits
-};
-class S437030 {
-public:
-    char pad_00[8];
-    int count_8;                  // +0x08
-    S437030Ent* ents_c;           // +0x0C
-    unsigned char* block_10;      // +0x10 per entry: use the 2x2 block
-    void Refresh_437030();
-};
-MATCH_FUNC(0x437030)
-void S437030::Refresh_437030()
-{
-#ifndef MATCHED_NATIVE
-    S437030Ent* e = ents_c;
-    for (int i = 0; i < count_8; i++, e++) {
-        unsigned int bits;
-        if (block_10[i]) {
-            bits = g_77227c[e->y - 1][e->x - 1] | g_77227c[e->y - 1][e->x]
-                 | g_77227c[e->y][e->x - 1] | g_77227c[e->y][e->x];
-        } else {
-            bits = g_77227c[e->y][e->x];
-        }
-        if (bits != e->bits) {
-            C_vt61E328* o = e->obj;
-            g_772278->M_5DCEF0(o->field_04, o->owner_0c->id_9c, e->x, e->y, o->field_161,
-                               ((T435AD0Type*)o->field_08)->w_16, e->bits, bits, o->field_138);
-            e->bits = bits;
-            o->vis_15c = bits;
-        }
-    }
-#endif
-}
-
 MATCH_FUNC(0x436220)
 void C_vt61E328::M_436220(int a, int b)
 {
