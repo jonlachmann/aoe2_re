@@ -7,6 +7,7 @@
 #include "ui/C_vt622060.hpp"   // panel base C_vt621F6C + panel_ez C_vt622060
 #include "ui/C_pnl_lst.hpp"
 #include "ui/S4ACB60.hpp"      // authoritative player owner-link view (4ACB60)
+#include "ui/S497D80.hpp"      // authoritative 0xC helper record (497D80/497D90)
 
 extern int g_66e3ec;
 extern int g_66e3f0;
@@ -364,19 +365,6 @@ MATCH_FUNC(0x49F240)
 void S49F240::Zero_49F240(int index)
 {
     *(int*)((char*)this + 0x68 + index * 4) = 0;
-}
-
-class S497D80 {
-public:
-    S497D80* Reset_497D80();
-};
-MATCH_FUNC(0x497D80)
-S497D80* S497D80::Reset_497D80()
-{
-    *(int*)((char*)this) = 0;
-    *(int*)((char*)this + 4) = 0;
-    *(int*)((char*)this + 8) = 0;
-    return this;
 }
 
 class S4AF0D0 {
@@ -3788,18 +3776,6 @@ void S487A30::M_487A30()
 }
 
 // 0x497D90 — call the helper on the nonzero field at +0.
-class S497D90 {
-public:
-    int field_00;                 // +0
-    void M_497D90();
-};
-MATCH_FUNC(0x497D90)
-void S497D90::M_497D90()
-{
-    if (this->field_00)
-        sub_5F90B0v(this->field_00);
-}
-
 // 0x4BEFB0 — call the helper on the nonzero field at +0x2b0.
 extern void __cdecl sub_5FCD00v(int a1);
 class S4BEFB0 {
