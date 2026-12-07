@@ -58,7 +58,7 @@ class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[0xf4
 class S412C30Obj;
 class S412C30World { public: char pad_00[0xa8]; float dt_a8; S412C30Obj* Get_5EA420(int id); S412C30Grp* Get_5EB0F0(int id); };
 class S412C30Player { public: int F_48F970(); char pad_00[0x8c]; S412C30World* world_8c; char pad_90[0xc]; int id_9c; };
-class S412C30Master { public: char pad_00[0x16]; short type_16; };
+class S412C30Master { public: char pad_00[0x16]; short type_16; char pad_18[0x128 - 0x18]; short field_128; int ndist_12c; };
 class S412C30AIx { public: int F_412C00(); };
 class S412C30Obj {
 public:
@@ -67,13 +67,13 @@ public:
     virtual void u_030(); virtual void u_034(); virtual void u_038(); virtual void u_03C(); virtual void u_040(); virtual void u_044();
     virtual void u_048(); virtual void u_04C(); virtual void u_050(); virtual void u_054(); virtual void u_058(); virtual void u_05C();
     virtual void u_060(); virtual void u_064(); virtual void u_068(); virtual void u_06C(); virtual void u_070(); virtual void u_074();
-    virtual void u_078(); virtual void u_07C(); virtual void u_080(); virtual void u_084(); virtual void u_088(); virtual void u_08C();
+    virtual void u_078(); virtual float V_7C(int a1, int a2, float f); virtual void u_080(); virtual void u_084(); virtual void u_088(); virtual void u_08C();
     virtual void u_090(); virtual void u_094(); virtual void u_098(); virtual void u_09C(); virtual void u_0A0(); virtual void u_0A4();
     virtual void u_0A8(); virtual void u_0AC(); virtual void u_0B0(); virtual void u_0B4(); virtual void u_0B8(); virtual void u_0BC();
     virtual void u_0C0(); virtual void u_0C4(); virtual void u_0C8(); virtual void u_0CC(); virtual void u_0D0(); virtual void u_0D4();
     virtual void u_0D8(); virtual void u_0DC(); virtual void u_0E0(); virtual void u_0E4(); virtual void u_0E8(); virtual void u_0EC();
     virtual void u_0F0(); virtual void u_0F4(); virtual void u_0F8(); virtual void u_0FC(); virtual void u_100(); virtual char V_104();
-    virtual void V_108(int f); virtual void u_10C(); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
+    virtual void V_108(int f); virtual float V_10C(S412C30Obj* o, S412C30Player* owner, S412C30Obj* o2); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
     virtual void u_120(); virtual void u_124(); virtual float V_128(); virtual void u_12C(); virtual void u_130(); virtual void u_134();
     virtual void u_138(); virtual void u_13C(); virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C();
     virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C(); virtual void u_160(); virtual void u_164();
@@ -118,6 +118,7 @@ public:
     void F_419190();
     void F_419700(unsigned long t);
     S412C30Obj* Lookup_419790(int id);
+    int F_414BD0(float* out);
     int F_414CA0(float* out);
 
     S412C30Obj* unit_04;             // +0x04
@@ -711,6 +712,32 @@ float S413AI::F_414AD0_414AD0()
     if (r < 1.0f)
         return 1.0f;
     return r;
+}
+
+// 0x414BD0 — slot +0x34 twin: reset the unit position, then scan g_77225C rows and
+// for each live object compute the unit's V_10C/V_7C distance pair, keeping the
+// first/nearest row id (bestRec) by that distance. The out pointer receives the
+// best distance; the winner row id is returned.
+MATCH_FUNC(0x414BD0)
+int S412C30AI::F_414BD0(float* out)
+{
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    float best = 0;
+    int bestRec = -1;
+    for (int i = 0; i < g_77225C; i++) {
+        S412C30Obj* o = Lookup_419790(g_772270[i * 2]);
+        if (o != 0) {
+            float d = unit_04->V_7C(o->master_08->field_128, o->master_08->ndist_12c,
+                                    unit_04->V_10C(o, o->owner_0c, o));
+            if (bestRec == -1 || d > best) {
+                best = d;
+                bestRec = g_772270[i * 2];
+            }
+        }
+    }
+    if (out != 0)
+        *out = best;
+    return bestRec;
 }
 
 // 0x414CA0 — slot +0x34: reset the unit position, then scan g_77225C rows of the
