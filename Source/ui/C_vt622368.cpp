@@ -5,6 +5,8 @@
 #include "sim/C_vt627094.hpp"
 #include "sim/C_cluster_48F830.hpp"
 
+extern float g_61c588;            // 0.5f
+
 // 0x4ACB60 owner node view (its real body is in ui/free_ui.cpp; +0x158 is this link).
 class S4ACB60Node {
 public:
@@ -1004,6 +1006,34 @@ bool C_vt622368::M_4ADFB0(int a1, int a2, int a3)
     if (((C_vt622368_VT*)this)->V42(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V47();
         ((S622368WorldSub*)world_8c->sub_68)->M_43D830(l0, l1, a1, a2, a3);
+        return true;
+    }
+    return false;
+}
+
+// 0x4AE030 — out query (-1,-1,-1,-1,0,0), then the +0xC8 query on the returned
+// object; when it yields a pointer, call its +0x30 slot with `this`, relay
+// (out0, out1, a1, a2, a3) to the world sub's 0x43D6D0, then for every element
+// of the out array notify through the own +0x30 slot with the item/unit fields.
+MATCH_FUNC(0x4AE030)
+bool C_vt622368::M_4AE030(int a1, int a2, int a3)
+{
+    void* l0;
+    int l1;
+    if (((C_vt622368_VT*)this)->V42(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
+        S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
+        if (e)
+            ((S622368Act2*)e)->V30(this);
+        ((S622368WorldSub*)world_8c->sub_68)->M_43D6D0(l0, l1, (void*)a1, a2, a3);
+        if (a1) {
+            for (int i = 0; i < (short)l1; i++) {
+                int* p = ((int**)l0)[i];
+                S622368Ent* u = (S622368Ent*)a1;
+                ((C_vt622368_VT*)this)->s93(player_id, p[1], 0x2bd, u->id_4,
+                    u->owner_c->player_id, u->f38, u->f3c, 1.0f,
+                    u->rec_8->r_2C * 0.5f, 0, 0, 0x64);
+            }
+        }
         return true;
     }
     return false;

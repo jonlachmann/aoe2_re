@@ -24,8 +24,16 @@ public:
 // record; item vtable +0x0C/+0x10/+0x54/+0x58 are the per-type notifiers.
 struct S622368Obj;
 class S622368Owner;
-struct S622368Rec { char pad_00[0x10]; short id_10; };
-struct S622368Ent { char pad_00[4]; int id_4; S622368Rec* rec_8; };
+struct S622368Rec { char pad_00[0x10]; short id_10; char pad_12[0x2c - 0x12]; float r_2C; };
+struct S622368Ent {
+    char pad_00[4];
+    int id_4;                     // +0x04
+    S622368Rec* rec_8;            // +0x08 type record (0x4AE030 reads +0x2C)
+    S622368Owner* owner_c;        // +0x0C
+    char pad_10[0x38 - 0x10];
+    float f38;                    // +0x38
+    float f3c;                    // +0x3C
+};
 class S622368ObjVT {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(int a, short b);
@@ -125,6 +133,7 @@ public:
     void M_43E010(void* a0, int a1, int a2);
     void M_43DCF0(void* a0, int a1, int a2, int a3);
     void M_43D620(void* a0, short a1);
+    void M_43D6D0(void* a0, int a1, void* a2, int a3, int a4);
 };
 class S45DB50 { public: void M_45DB50(); };
 struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
@@ -212,7 +221,9 @@ struct S622368Obj {
     short s12;                    // +0x12, base type id
     short s14;                    // +0x14
     short s16;                    // +0x16, class (0..99)
-    char pad_18[0x5a - 0x18];
+    char pad_18[0x2c - 0x18];
+    float r_2C;                   // +0x2C radius scaled by g_61c588 in 4AE030
+    char pad_30[0x5a - 0x30];
     unsigned char b5a;            // +0x5A
     char pad_5b[0x95 - 0x5b];
     unsigned char b95;            // +0x95 (4ADD70 tier filter)
@@ -366,6 +377,7 @@ public:
     bool M_4AE410(int a1);
     bool M_4AE130(int a1, int a2, int a3);
     bool M_4ADFB0(int a1, int a2, int a3);
+    bool M_4AE030(int a1, int a2, int a3);
     bool M_4AE480(int a1);
     bool M_4AE4F0(int a1);
     bool M_4AE560(int a1, int a2, int a3);
@@ -399,7 +411,8 @@ public:
     virtual void V08(); virtual void V0C(); virtual void V10(); virtual void V14();
     virtual void V18(); virtual void V1C();
     virtual int IsAlly_20(int p);
-#define VS4VT(n) virtual void s##n##0(); virtual void s##n##1(); virtual void s##n##2(); virtual void s##n##3();
+#define VS4VT(n) virtual void s##n##0(); virtual void s##n##1(); virtual void s##n##2(); virtual void s##n##3(  \
+    int p, int id, int a, int b, int c, float d, float e, float f, float g, int h, int i, int j);
     VS4VT(9) VS4VT(13) VS4VT(17) VS4VT(21) VS4VT(25)
     virtual void s290();
     virtual void V78(short a, int b, int c);      // +0x78 slot 30
