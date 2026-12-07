@@ -643,25 +643,23 @@ int C_vt622368::M_4AB200(int v)
 // 0x4AB250 — gate on the type record for the signed-short `a4`, query it through
 // its +0x1C slot with (this,a1,a2,a3), then dispatch the returned object by the
 // unsigned byte `a5` (>7 → +0x70, >2 → +0x74, else +0xC0(a6)) and return it.
-// WIP: gate/call register roles differ — original keeps `this` in edx and the
-// object in ecx (prezeroing eax for the tail return), ours loads the object into
-// eax and pushes this in ecx. Tried success-first, q local, and direct
-// `objs[a4]` receiver forms; all give the same 112-vs-102 shape.
-WIP_FUNC(0x4AB250)
+// The result must be a `p = 0` initialiser returned once: the original prezeroes
+// eax after saving esi (this in edx, receiver in ecx) and has no tail zeroing.
+MATCH_FUNC(0x4AB250)
 S622368ObjVT2* C_vt622368::M_4AB250(int a1, int a2, int a3, short a4,
                                     unsigned char a5, int a6)
 {
+    S622368ObjVT2* p = 0;
     if (objs[a4]) {
-        S622368ObjVT2* p = (S622368ObjVT2*)((S622368ObjVT*)objs[a4])->V1C(this, a1, a2, a3);
+        p = (S622368ObjVT2*)((S622368ObjVT*)objs[a4])->V1C(this, a1, a2, a3);
         if (a5 >= 7)
             p->V70();
         else if (a5 > 2)
             p->V74();
         else
             p->VC0(a6);
-        return p;
     }
-    return 0;
+    return p;
 }
 
 // 0x4AB560 — stream-load the player state block: the +0x98 name with a
