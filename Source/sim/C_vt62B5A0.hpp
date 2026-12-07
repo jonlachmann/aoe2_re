@@ -84,6 +84,7 @@ public:
     void M_43D9A0(int id, int p, float v);
     void M_58D9D0(int id, int a2, int a1, int a3);
     void M_58DE90(short id, short a1, short a2);
+    void M_58DD40(int id, void* obj, int n, int a2, int a3, int a4, int a5, int a6, int a7);
 };
 class TB5World {
 public:
@@ -137,14 +138,14 @@ public:
     void M_5397F0(char mode, int a2, int a3, int a4);
 };
 
-class TB5List104 { public: void M_550380(int a1, int a2); };
+class TB5List104 { public: void M_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
 class TB5View40E4 {
 public:
     int Get_579640(int index);
     int M_580180(int a1);
     void M_580B30(int a1, int a2, int a3);
 };
-class TB5Obj1658 { public: void M_55EB20(int a1, int a2); void M_5603C0(int a1); void M_569DD0(int a1, int a2); };
+class TB5Obj1658 { public: void M_55EB20(int a1, int a2); void M_5603C0(int a1); void M_569DD0(int a1, int a2); void M_408650(int a1); };
 class TB5View {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -158,6 +159,7 @@ public:
     char pad_105[0x1658 - 0x105];
     TB5Obj1658 obj_1658;          // +0x1658
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object
+    int M_56BE30(int a1, int a2, int a3, int a4, int a5);
 };
 class TB5Obj84 {
 public:
@@ -221,10 +223,13 @@ public:
     void Tech_59FAD0(int a1, char flag);
     void Res_59FCF0();
     int M_5A0EB0(int a);
+    int M_5A0F30(int a1, int a2, int a3, int a4, int a5);
     int M_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
     void M_5A10B0(int a1, int a2);
     void M_5A10F0(int a1, int a2, int a3, int a4, int a5);
+    void M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void M_5A1210(int a1, int a2);
     void M_5A1240(int a1, int a2, int a3);
     void M_5A1290(int a1, int a2, int a3);

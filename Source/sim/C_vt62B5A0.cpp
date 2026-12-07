@@ -619,6 +619,16 @@ int C_vt62B5A0::M_5A0EB0(int a)
     return -1;
 }
 
+// 0x5A0F30 — forward five command args to the +0x1068 view entry 0x56BE30;
+// returns 0 when there is no view.
+MATCH_FUNC(0x5A0F30)
+int C_vt62B5A0::M_5A0F30(int a1, int a2, int a3, int a4, int a5)
+{
+    if (!view_1068)
+        return 0;
+    return view_1068->M_56BE30(a1, a2, a3, a4, a5);
+}
+
 // 0x5A0F60 — vtable +0x110: base add (0x4AE810), then (unless proto id 11)
 // register the object with the +0x1068 view and its +0x104 list (flag 0 in
 // game modes 2/3), and with the +0x1BD8 / +0x1C00 sets by proto id/kind.
@@ -680,6 +690,31 @@ void C_vt62B5A0::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
     *p = a1;
     world_8c->f_68->M_58DB40(id_9c, p, 1, a2, a3, a4, a5);
     Free_5A10F0(p);
+}
+
+// 0x5A1150 / 0x5A11B0 — seven-argument +0x1068 view forwards: 0x58DD40 with a
+// fresh 4-byte holder carrying a1, then free it; and the +0x104 list entry
+// 0x550600 followed by the +0x1658 object update 0x408650 when a6 > 10000.
+extern void* __cdecl sub_5F8FF0(int n, int size);
+extern void __cdecl sub_5F90B0(void* p);
+
+MATCH_FUNC(0x5A1150)
+void C_vt62B5A0::M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+    int* p = (int*)sub_5F8FF0(1, 4);
+    *p = a1;
+    world_8c->f_68->M_58DD40(id_9c, p, 1, a2, a3, a4, a5, a6, a7);
+    sub_5F90B0(p);
+}
+
+MATCH_FUNC(0x5A11B0)
+void C_vt62B5A0::M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+    if (view_1068) {
+        view_1068->list_104.M_550600(a1, a2, a3, a4, a5, a6, a7);
+        if (a6 > 0x2710)
+            view_1068->obj_1658.M_408650(a6);
+    }
 }
 
 MATCH_FUNC(0x5A1210)
