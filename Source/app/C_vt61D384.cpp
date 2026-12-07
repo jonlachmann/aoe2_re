@@ -28,7 +28,9 @@ public:
     char pad_00[0xf0];
     int count_f0;                 // +0xF0 build-list length
     C_vt61D380 list_f4;           // +0xF4 sentinel (links at +0x160/+0x164)
-    char pad_174[0x2fc - 0x174];
+    int count_174;                // +0x174 second build-list length
+    C_vt61D380 list_178;          // +0x178 second sentinel (links +0x1E4/+0x1E8)
+    char pad_1f8[0x2fc - 0x1f8];
     float off_2fc;                // +0x2FC
     float off_300;                // +0x300
     float off_304;                // +0x304
@@ -38,6 +40,7 @@ public:
     void MoveToFront_40B370(C_vt61D380* n);
     void Shift_40C530(int w, int h, float dx, float dy, float dz);
     void Clear_40C9D0();
+    void Clear_40CA20();
 };
 
 // Unlink `n` and insert it right after the first list's head.
@@ -90,6 +93,44 @@ void C_vt61D384::Shift_40C530(int w, int h, float dx, float dy, float dz)
         return;
     }
     Clear_40C9D0();
+}
+
+// 0x40C9D0 / 0x40CA20 — drop every node of the first (sentinel at +0xF4) or
+// second (+0x178) build list through its virtual slot-0 delete(1), then reset
+// the sentinel links and the matching length. The second body only runs when
+// its +0x174 count is nonzero.
+MATCH_FUNC(0x40C9D0)
+void C_vt61D384::Clear_40C9D0()
+{
+    N40C530* n = (N40C530*)list_f4.next_6c;
+    while (n != (N40C530*)&list_f4) {
+        if (n == 0)
+            break;
+        N40C530* next = n->next_6c;
+        n->Delete(1);
+        n = next;
+    }
+    list_f4.next_6c = &list_f4;
+    list_f4.prev_70 = &list_f4;
+    count_f0 = 0;
+}
+
+MATCH_FUNC(0x40CA20)
+void C_vt61D384::Clear_40CA20()
+{
+    if (count_174 != 0) {
+        N40C530* n = (N40C530*)list_178.next_6c;
+        while (n != (N40C530*)&list_178) {
+            if (n == 0)
+                break;
+            N40C530* next = n->next_6c;
+            n->Delete(1);
+            n = next;
+        }
+        list_178.next_6c = &list_178;
+        list_178.prev_70 = &list_178;
+        count_174 = 0;
+    }
 }
 
 #ifndef MATCHED_NATIVE
