@@ -1,4 +1,5 @@
 #include "C_vt61D890.hpp"
+#include "ui/C_cluster_494560.hpp"   // TPtList_4A6E60
 
 MATCH_FUNC(0x412BC0)
 int C_vt61D890::Get_412BC0()
@@ -582,10 +583,6 @@ public:
 // dtor address so match.py finds ??1T_411F80. Excluded natively so the local
 // vtable/dummy slots don't affect the native layout or link.
 #ifndef MATCHED_NATIVE
-class TPtList_4A6E60 {
-public:
-    void M_4A6ED0();
-};
 struct S9CArray {
     int* data_00;                     // +0x00
     int count_04;                     // +0x04

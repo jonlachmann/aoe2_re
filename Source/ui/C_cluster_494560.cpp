@@ -3,6 +3,7 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "app/C_vt61CE24.hpp"   // Vector3
+#include "ui/C_cluster_494560.hpp"
 
 
 // 0x494560 — call the -1 setup helper.
@@ -20,46 +21,6 @@ extern unsigned int g_6221bc;
 extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
 extern float g_61d998;
-struct TPt12 {
-    float x, y, z;
-    TPt12() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-struct TFlags20 {
-    unsigned int v;
-    TFlags20() : v(0) {}
-    void Clr(unsigned int m) { v &= ~m; }
-    void Set(unsigned int m) { v |= m; }
-};
-class TPtList_4A6E60 {
-public:
-    TPtList_4A6E60* next_00;      // +0x00
-    TPtList_4A6E60* prev_04;      // +0x04
-    int field_08;                 // +0x08
-    int count_0c;                 // +0x0C
-    int cap_10;                   // +0x10
-    TPt12* data_14;               // +0x14
-    float field_18;               // +0x18 length
-    int field_1c;                 // +0x1C
-    TFlags20 flags_20;            // +0x20
-    int grow_24;                  // +0x24 initial capacity
-    int field_28;                 // +0x28
-    int field_2c;                 // +0x2C secondary index count
-    int* field_30;                // +0x30 secondary index buffer
-
-    TPtList_4A6E60(int a1);
-    TPt12 GetAt_4A6EE0(int i);
-    int PushFront_4A6F50(const TPt12& p);
-    int Append_4A6FF0(const TPt12& p);
-    int M_4A7240(int a1);
-    int M_4A7140(int a1, int a2);
-    int M_4A7060(int a1);
-    int M_4A7270(int* src, int count);
-    void M_4A70C0();
-    void M_4A72F0(TPtList_4A6E60* other);
-    int Reserve_4A7580(int n);
-    void Clear_4A7690();
-    void M_4A6ED0();
-};
 
 extern void* __cdecl sub_5F8F60(int n);
 extern void __cdecl sub_5F90B0(void* p);
