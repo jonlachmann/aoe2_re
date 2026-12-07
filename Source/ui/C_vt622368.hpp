@@ -28,7 +28,7 @@ struct S622368Rec { char pad_00[0x10]; short id_10; };
 struct S622368Ent { char pad_00[4]; int id_4; S622368Rec* rec_8; };
 class S622368ObjVT {
 public:
-    virtual void V00(); virtual void V04(); virtual void V08();
+    virtual void V00(); virtual void V04(); virtual void V08(int a, short b);
     virtual void V0C(int a, short b);
     virtual void V10(int a, short b);
     virtual void V14(int stream);
@@ -57,7 +57,7 @@ public:
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
     virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4C();
-    virtual void V50();
+    virtual void V50(int a, short b);
     virtual void V54(int a, short b);
     virtual void V58(int a, short b);
     virtual void V5C(); virtual void V60(); virtual void V64(); virtual void V68();
@@ -350,6 +350,7 @@ public:
     void M_4AC890(int stream);
     void M_4AB0B0(int a1, int a2, int a3, int a4);
     void M_4AB0E0(int a1, int a2, int a3);
+    void Notify_4ACE30(short id, short cls, int a, short b);
     void Notify_4ACFC0(short id, short cls, int a, short b);
     void Notify_4AD150(short id, short cls, int a, short b);
     int M_4AD4F0(int id, int a, int b, int c, int d);
