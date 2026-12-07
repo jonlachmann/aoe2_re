@@ -6,6 +6,7 @@
 #include "matched_mem.h"
 #include "ui/C_vt622060.hpp"   // panel base C_vt621F6C + panel_ez C_vt622060
 #include "ui/C_pnl_lst.hpp"
+#include "ui/S4ACB60.hpp"      // authoritative player owner-link view (4ACB60)
 
 extern int g_66e3ec;
 extern int g_66e3f0;
@@ -2172,19 +2173,6 @@ void C_cluster_49F630::Mark_4A00B0()
         n = n->field_8;
     }
 }
-
-class S4ACB60Node {
-public:
-    char pad_00[4];
-    int field_4;
-};
-
-class S4ACB60 {
-public:
-    char pad_00[0x158];
-    S4ACB60Node* field_158;
-    int Get_4ACB60();
-};
 
 MATCH_FUNC(0x4ACB60)
 int S4ACB60::Get_4ACB60()

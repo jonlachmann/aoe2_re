@@ -17,18 +17,8 @@ extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
 
-// 0x4ACB60 owner node view (its real body is in ui/free_ui.cpp; +0x158 is this link).
-class S4ACB60Node {
-public:
-    char pad_00[4];
-    int field_4;
-};
-class S4ACB60 {
-public:
-    char pad_00[0x158];
-    S4ACB60Node* field_158;
-    int Get_4ACB60();
-};
+// 0x4ACB60 owner node view (shared authoritative header; body in ui/free_ui.cpp).
+#include "ui/S4ACB60.hpp"
 // Fake vtable view for the +0x84 score subobject's slot +0xC stream hook.
 class S4ACC84VT {
 public:
