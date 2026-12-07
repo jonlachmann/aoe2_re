@@ -6,6 +6,8 @@
 #include "Function.hpp"
 #include "sim/C_cluster_58F260.hpp"   // the +0x08 tech source record table
 
+class C_vt62B5A0;
+
 // Views of the objects the player methods touch (batch 15).
 struct TB5Proto {                 // master object (unit type)
     char pad_00[4];
@@ -101,7 +103,7 @@ public:
     short count_04;               // +0x04
     char pad_06[2];
     C_cluster_58F260* src_08;     // +0x08 source record table
-    void* field_0c;               // +0x0C
+    C_vt62B5A0* field_0c;         // +0x0C owning player object
     void M_590381();
     short M_5903AB(short idx);
     char M_5903E6(short idx);
@@ -110,7 +112,7 @@ public:
     void M_590D26(short a1, short a2, short a3, int a4);
     void M_590DF5(short a1, short a2, int a3);
     char M_590793(short idx, float v);
-    void M_5904DD(short idx);
+    char M_5904DD(short idx);
     char M_591290();
     char* M_591761(short idx);
     short M_59179E(short idx);
@@ -129,6 +131,7 @@ public:
 class S538660 {
 public:
     void Add_539720(char skip, float x, float y);
+    void M_5397F0(char mode, int a2, int a3, int a4);
 };
 
 class TB5List104 { public: void M_550380(int a1, int a2); };
@@ -151,6 +154,19 @@ class TB5Obj84 {
 public:
     TB5Obj84(void* owner);        // 0x5C30C0
     char pad[0x28];
+};
+
+// Player-object vtable view: slot +0x78 is the bulk command sink used by the
+// tech tree progress body 0x5904DD.
+class TB5PlayerVt {
+public:
+#define VP(n) virtual void VP_##n();
+    VP(00) VP(01) VP(02) VP(03) VP(04) VP(05) VP(06) VP(07)
+    VP(08) VP(09) VP(0a) VP(0b) VP(0c) VP(0d) VP(0e) VP(0f)
+    VP(10) VP(11) VP(12) VP(13) VP(14) VP(15) VP(16) VP(17)
+    VP(18) VP(19) VP(1a) VP(1b) VP(1c) VP(1d)
+#undef VP
+    virtual void Notify_78(int id, float amount, int flag);  // +0x78
 };
 
 class C_vt62B5A0 {
@@ -183,6 +199,7 @@ public:
     TB5Set* set_1c00;             // +0x1C00
     int count_1c04;               // +0x1C04
 
+    int Get_48F970();             // +0x04 (generic folded getter)
     int Base_4AE810(void* obj, int a2, int a3);   // base-class method (0x4AE810)
     TB5Obj* Base_4AD4F0(int a1, int a2, int a3, int a4, int a5);
     void Base_4AE880(TB5Obj* o, int a2, int a3, int a4);

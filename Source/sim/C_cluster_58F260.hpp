@@ -25,7 +25,7 @@ struct C_cluster_58F260_Rec {
     short id_28;                  // +0x28
     short w2a;                    // +0x2A
     short w2c;                    // +0x2C
-    char b2e;                     // +0x2E
+    unsigned char b2e;            // +0x2E
     char pad2f;
     short w30;                    // +0x30
     short w32;                    // +0x32

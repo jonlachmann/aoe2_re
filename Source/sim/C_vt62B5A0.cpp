@@ -147,7 +147,7 @@ MATCH_FUNC(0x59030F)
 TB5Tech* TB5Tech::Init_59030F(C_cluster_58F260* a1, void* a2, int a3)
 {
     src_08 = a1;
-    field_0c = a2;
+    field_0c = (C_vt62B5A0*)a2;
     count_04 = a1->count_4;
     if (count_04 > 0)
         table_00 = sub_5F8FF0(0x10, count_04);
@@ -232,6 +232,68 @@ void TB5Tech::M_590DF5(short a1, short a2, int a3)
         ((short*)((char*)table_00 + (a1 << 4)))[6] = a2;
     else
         ((short*)((char*)table_00 + (a1 << 4)))[6] = a2 - rec->w26;
+}
+#pragma optimize("g", on)
+
+// 0x5904DD — begin research on entry idx. Guard range; require the table
+// status in (-1,3) then set it to 3; forward to the record sink
+// 0x58FAA3(idx, field_0c); refresh 0x591290. For a reachable record
+// (idx < src count, w30 >= 0, b2e > 0) send the 0x15 marker, read the six
+// cost slots via Costs_59088F and send their amount sum as 0x63. Then per
+// idx 0x65/0x66/0x67 feed the +0x1674 resource tracker with mode 0/1/2, and
+// for idx in 0x65..0x68, when field_04 is set and the game byte +0x9BE is
+// clear, send the four 0x5B..0x5E markers at 500.0. Reports 1 on success.
+#pragma optimize("g", off)
+MATCH_FUNC(0x5904DD)
+char TB5Tech::M_5904DD(short idx)
+{
+    int total = 0;
+    if (idx < 0 || idx >= count_04)
+        return 0;
+    if (((short*)((char*)table_00 + (idx << 4)))[2] < 3 &&
+        ((short*)((char*)table_00 + (idx << 4)))[2] > -1)
+    {
+        ((short*)((char*)table_00 + (idx << 4)))[2] = 3;
+        src_08->Forward_58FAA3(idx, (int)field_0c);
+        M_591290();
+        if (idx < src_08->count_4)
+        {
+            if (src_08->recs_0[idx].w30 >= 0)
+            {
+                if (src_08->recs_0[idx].b2e > 0)
+                {
+                    ((TB5PlayerVt*)field_0c)->Notify_78(0x15, 1.0f, 0);
+                    struct T5904DDCosts { int a1, k2, k1, k0, a0, a2; };
+                    T5904DDCosts c;
+                    Costs_59088F(idx, (short*)&c.k0, (short*)&c.a0, (short*)&c.k1,
+                                 (short*)&c.a1, (short*)&c.k2, (short*)&c.a2);
+                    total = (short)c.a0 + (short)c.a1 + (short)c.a2;
+                    ((TB5PlayerVt*)field_0c)->Notify_78(0x63, (float)total, 0);
+                }
+            }
+        }
+        if (idx == 0x65)
+            field_0c->res_1674->M_5397F0(0, 0, 0, 0);
+        else if (idx == 0x66)
+            field_0c->res_1674->M_5397F0(1, 0, 0, 0);
+        else if (idx == 0x67)
+            field_0c->res_1674->M_5397F0(2, 0, 0, 0);
+        if (idx == 0x68 || idx == 0x65 || idx == 0x66 || idx == 0x67)
+        {
+            if (field_0c->Get_48F970())
+            {
+                if (g_6645c4->Get9BE_4219E0() == 0)
+                {
+                    ((TB5PlayerVt*)field_0c)->Notify_78(0 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    ((TB5PlayerVt*)field_0c)->Notify_78(1 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    ((TB5PlayerVt*)field_0c)->Notify_78(3 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    ((TB5PlayerVt*)field_0c)->Notify_78(2 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                }
+            }
+        }
+        return 1;
+    }
+    return 0;
 }
 #pragma optimize("g", on)
 
