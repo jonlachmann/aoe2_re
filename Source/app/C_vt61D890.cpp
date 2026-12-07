@@ -382,9 +382,9 @@ public:
     virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual int V_178(int a1, int a2);   // +0x178
     virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
     virtual int V_180(int a1, int a2, int a3); virtual int V_184(int a1, int a2); virtual void u_188(); virtual int V_18C(int a1, int a2);   // +0x18C
-    virtual void u_190(); virtual int V_194(int a1, int a2);   // +0x194
-    virtual void u_198(); virtual void u_19C();
-    virtual void u_1A0(); virtual int V_1A4(int a, int b, int c); virtual int V_1A8(int a, int b); virtual int V_1AC(int a1, int a2, int a3, float a4); virtual int V_1B0(float a1, float a2, float a3, int a4);
+    virtual int V_190(int a1, int a2); virtual int V_194(int a1, int a2);   // +0x194
+    virtual int V_198(int a1, int a2); virtual int V_19C(int a1, int a2);
+    virtual int V_1A0(int a1, int a2); virtual int V_1A4(int a, int b, int c); virtual int V_1A8(int a, int b); virtual int V_1AC(int a1, int a2, int a3, float a4); virtual int V_1B0(float a1, float a2, float a3, int a4);
     virtual void V_1B4();   // +0x1B4
     virtual void u_1B8();
     virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
@@ -458,6 +458,7 @@ public:
     int F_413540_413540(int caller, int recip, int type, int p1, int p2, int p3);
     void F_4135D0_4135D0(float x, float y, char f);
     int F_4137C0_4137C0(int a);
+    int F_413790_413790(int a);
     float F_414AD0_414AD0();
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
     int F_4156B0_4156B0(int a1, int a2);
@@ -475,6 +476,10 @@ public:
     int F_415920(int a1, int a2);
     int F_4159D0(int a1, int a2);
     int F_415A70(int a1, int a2);
+    int F_415B10(int a1, int a2);
+    int F_415BB0(int a1, int a2);
+    int F_415C50(int a1, int a2);
+    int F_415CF0(int a1, int a2);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
     int F_416AC0(int a1, float a2, int a3);
     int F_416B60(int a1, float a2, int a3);
@@ -659,6 +664,16 @@ void S413AI::F_4135D0_4135D0(float x, float y, char f)
         }
     }
     srand_5FCA3B(seed);
+}
+
+// 0x413790 — slot +0x24: 1 when the argument is one of the notify types
+// 7/9/10/15/8/0x20; 0 otherwise.
+MATCH_FUNC(0x413790)
+int S413AI::F_413790_413790(int a)
+{
+    if (a == 7 || a == 9 || a == 0xa || a == 0xf || a == 8 || a == 0x20)
+        return 1;
+    return 0;
 }
 
 MATCH_FUNC(0x4137C0)
@@ -891,6 +906,80 @@ int S413AI::F_415A70(int a1, int a2)
                 return 1;
             }
             F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x415B10 — gate on a2 and order != 0x261; ask unit slot +0x190(a1,a2) for 1,
+// arm 0x261, then target a1 with the world object's type/x/y/z, or (-1,0,0,0)
+// when the lookup misses. Returns 1; 0 on a failed gate.
+MATCH_FUNC(0x415B10)
+int S413AI::F_415B10(int a1, int a2)
+{
+    if (a2 != 0 || field_30 != 0x261) {
+        if (unit_04->V_190(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x261);
+            if (o == 0)
+                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+            else
+                F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x415BB0 — same wrapper for order 0x26a and unit slot +0x198.
+MATCH_FUNC(0x415BB0)
+int S413AI::F_415BB0(int a1, int a2)
+{
+    if (a2 != 0 || field_30 != 0x26a) {
+        if (unit_04->V_198(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x26a);
+            if (o == 0)
+                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+            else
+                F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x415C50 — same wrapper for order 0x25a and unit slot +0x19C.
+MATCH_FUNC(0x415C50)
+int S413AI::F_415C50(int a1, int a2)
+{
+    if (a2 != 0 || field_30 != 0x25a) {
+        if (unit_04->V_19C(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x25a);
+            if (o == 0)
+                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+            else
+                F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x415CF0 — same wrapper for order 0x267 and unit slot +0x1A0.
+MATCH_FUNC(0x415CF0)
+int S413AI::F_415CF0(int a1, int a2)
+{
+    if (a2 != 0 || field_30 != 0x267) {
+        if (unit_04->V_1A0(a1, a2) == 1) {
+            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+            F_412BF0(0x267);
+            if (o == 0)
+                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+            else
+                F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
