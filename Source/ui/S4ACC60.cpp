@@ -27,6 +27,59 @@ bool S4ACC60::Check_4ACC60()
     return true;
 }
 
+// Local view of the +0x8C world for 4ACC80's scan.
+class S4ACC60World {
+public:
+    char pad_00[0x48];
+    short player_count;           // +0x48
+    char pad_4a[0x4c - 0x4a];
+    S4ACC60** players_4c;         // +0x4C
+};
+
+// 0x4ACC80 — reset/scan gate: with +0xA2 == 2 or a <=1 player count it returns
+// the true flag untouched; otherwise it zeroes `out` and scans players 1..count-1,
+// failing when a player with a zero +0xD4 byte also reports zero through either
+// 4AD440(player_id) or its +0x154 flag; `start` preserves the caller's `*out` so
+// only an unchanged counter returns true.
+// WIP: only stack/compare shape left. Ours reserves a frame slot for `ret`
+// (extra `push ecx`, ret at [esp+0x10]) while the original reuses the dead
+// argument slot ([esp+0x14]); the pre-loop count compare is 32-bit movsx in
+// ours vs original 16-bit `cmp word [count],cx`; the tail return blocks are
+// laid out in the opposite order (compiler shortcuts the second return).
+// Permute --climb 6 plateau 62; tried o pointer local, inline/re-read array,
+// i=ret, count<=i, goto vs direct returns.
+WIP_FUNC(0x4ACC80)
+char S4ACC60::M_4ACC80(int* out)
+{
+    char ret = 1;
+    int start = *out;
+    int i = ret;
+    if (field_a2 == 2)
+        goto done;
+    *out = 0;
+    if (field_8C->player_count <= i)
+        goto done;
+    while (i < field_8C->player_count) {
+        if (field_D4[i] == 0) {
+            if (((S4ACC60*)field_8C->players_4c[i])->M_4AD440(player_id) != 0)
+                goto fail;
+            if (((S4ACC60*)field_8C->players_4c[i])->field_154 == 0)
+                goto fail;
+        }
+        (*out)++;
+        i++;
+    }
+    goto done;
+fail:
+    ret = 0;
+done:
+    if (start < 0)
+        return ret;
+    if (*out == start)
+        return ret;
+    return 0;
+}
+
 // 0x4AD440 — byte table at +0xD4 indexed by the index argument.
 MATCH_FUNC(0x4AD440)
 char S4ACC60::M_4AD440(int index)

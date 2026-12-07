@@ -4,8 +4,15 @@
 #include "ui/S4ACC60.hpp"
 #include "sim/C_vt627094.hpp"
 #include "sim/C_cluster_48F830.hpp"
+#include "game/C_global_66451C.hpp"
 
 extern float g_61c588;            // 0.5f
+extern double g_6224c0;           // +0x4AB2C0 lower gate
+extern double g_61c948;           // +0x4AB2C0 second gate
+extern double g_6224b8;           // +0x4AB2C0 stance gate
+extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void* __cdecl sub_5F8FF0(int n, int size);
+extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4ACB60 owner node view (its real body is in ui/free_ui.cpp; +0x158 is this link).
 class S4ACB60Node {
@@ -660,6 +667,113 @@ S622368ObjVT2* C_vt622368::M_4AB250(int a1, int a2, int a3, short a4,
             p->VC0(a6);
     }
     return p;
+}
+
+// Local thiscall view for the +0x84 score subobject's 0x5D03A0 clear.
+class S5D03A0 {
+public:
+    void D_5D03A0();
+};
+
+// 0x4AB2C0 — stream-load the full player record behind the a3 gates: the
+// +0x98 name (two-byte count then a count-byte buffer allocated with
+// 0x5F8FF0), the +0x168/+0x16C move floats and +0x170/+0x172 view shorts,
+// the 1..8 ally scan flag, the +0x154 valid byte, the +0xA8 attributes,
+// then the +0xD4 diplomacy bytes and +0xD8 stance classes, finally the
+// +0x84 score subobject rebuild. Strict x87 comparisons: the body runs when
+// a3 is greater than 0x6224C0 / 0x6224B8 and when it is not greater than
+// 0x61C948.
+// WIP: only layout left: frame sub 8 vs 0x10 (count/c/n/flag/i homes), zero-reg
+// phase (ours xor ebx before first read then test ax/ptr vs original cmp ax,bx /
+// cmp eax,ebx), flag kept in a register vs [esp+0x18], and field_150 zero via
+// edi vs ebx. Tried: literal zeros, int zero local, flags[1] array, flag
+// declaration orders, pl cached to ebx.
+WIP_FUNC(0x4AB2C0)
+void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
+{
+    if (a3 > g_6224c0)
+        return;
+    int i;
+    short count;
+    char c;
+    int flags[1];
+    flags[0] = 0;
+    sub_4BE980(fd, (char*)&count, 2);
+    if (count > 0) {
+        char* buf = (char*)sub_5F8FF0(count, 1);
+        sub_4BE980(fd, buf, count);
+        if ((int)str_98 == 0)
+            str_98 = buf;
+        else
+            sub_5F90B0(buf);
+    }
+    sub_4BE980(fd, (char*)&field_168, 4);
+    sub_4BE980(fd, (char*)&field_16c, 4);
+    sub_4BE980(fd, (char*)&view_170, 2);
+    sub_4BE980(fd, (char*)&view_172, 2);
+    if (g_6645c4->field_1D8 != 7) {
+        i = 1;
+        while (i < 9) {
+            if (g_6645c4->Get_422210(i) == player_id) {
+                if (g_664520->M_42D580(i) == 2)
+                    goto found;
+                if (g_664520->M_42D580(i) == 4)
+                    goto found;
+            }
+            i++;
+        }
+        goto after;
+    found:
+        if (g_6645c4->GetIndexed9C0_421A00(i - 1) > 1)
+            flags[0] = 1;
+    after:;
+    }
+    if (a3 > g_61c948) {
+        sub_4BE980(fd, &c, 1);
+        if (flags[0] == 0)
+            b154 = c;
+    }
+    ally_all_150 = 0;
+    if (attr_count > 0)
+        sub_4BE980(fd, (char*)attrs, 0x74);
+    short n;
+    sub_4BE980(fd, (char*)&n, 2);
+    int* pl = players;
+    if (n > 0) {
+        for (i = 0; i < n; i++) {
+            int v;
+            sub_4BE980(fd, (char*)&v, 1);
+            if (v != 0)
+                continue;
+            int id = pl[i];
+            if (id >= world_8c->player_count)
+                continue;
+            if (id < 0)
+                continue;
+            diplomacy[id] = (char)v;
+            if (id == 0) {
+                stance_d8[id] = id;
+                continue;
+            }
+            if (i == player_id) {
+                stance_d8[id] = 1;
+                continue;
+            }
+            if (v == 0)
+                stance_d8[id] = 2;
+            else if (v == 1)
+                stance_d8[id] = 3;
+            else
+                stance_d8[id] = 4;
+        }
+    }
+    if (a3 > g_6224b8)
+        sub_4BE980(fd, (char*)stance_d8, 0x24);
+    if (field_84) {
+        ((S5D03A0*)field_84)->D_5D03A0();
+        sub_5F90B0(field_84);
+    }
+    ((C_vt622368_VT*)this)->slot_075(fd, (int)pl, 0);
 }
 
 // 0x4AB560 — stream-load the player state block: the +0x98 name with a

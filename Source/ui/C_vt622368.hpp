@@ -352,6 +352,7 @@ public:
     int M_4AB200(int v);
     void M_4AB110(int id, unsigned char* p, int n);
     S622368ObjVT2* M_4AB250(int a1, int a2, int a3, short a4, unsigned char a5, int a6);
+    void M_4AB2C0(int fd, int* players, float a3);  // +0x64 load of one player record
     void M_4AB560(int stream);
     void SetAttr_4AC250(short i, float v);
     void AddAttr_4AC310(short i, float v, int unused);
@@ -427,4 +428,11 @@ public:
     virtual void V47();           // +0xBC
     virtual void s480(); virtual void s490();
     virtual S622368Act2* V50(int a1, int a2, int a3, int a4);  // +0xC8
+#define FILLVT(n) virtual void f##n##();
+    FILLVT(51) FILLVT(52) FILLVT(53) FILLVT(54) FILLVT(55) FILLVT(56)
+    FILLVT(57) FILLVT(58) FILLVT(59) FILLVT(60) FILLVT(61) FILLVT(62)
+    FILLVT(63) FILLVT(64) FILLVT(65) FILLVT(66) FILLVT(67) FILLVT(68)
+    FILLVT(69) FILLVT(70) FILLVT(71) FILLVT(72) FILLVT(73) FILLVT(74)
+#undef FILLVT
+    virtual void slot_075(int a1, int a2, int a3);  // +0x12C -> 0x4AE9A0
 };
