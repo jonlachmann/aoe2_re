@@ -689,6 +689,7 @@ public:
 // edi vs ebx. Tried: literal zeros, int zero local, flags[1] array, flag
 // declaration orders, pl cached to ebx.
 WIP_FUNC(0x4AB2C0)
+#ifndef MATCHED_NATIVE
 void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
 {
     if (a3 > g_6224c0)
@@ -775,6 +776,7 @@ void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
     }
     ((C_vt622368_VT*)this)->slot_075(fd, (int)pl, 0);
 }
+#endif
 
 // 0x4AB560 — stream-load the player state block: the +0x98 name with a
 // two-byte length prefix, the +0x168/+0x16C move floats, the +0x170/+0x172
@@ -880,6 +882,86 @@ void C_vt622368::M_4AC4B0()
         g_66db7c->M_48B5B0();
     list_80->M_49A6A0();
     ((S45DB50*)field_90)->M_45DB50();
+}
+
+// 0x4AC4E0 — stream-save the full player record in the mirror order of
+// M_4AB560/M_4AB2C0: the +0xA0 byte, the tag bytes, the +0x8C player count
+// through +0xD4, the +0xD8 stance block, the +0x150/+0x154 flags, the +0x98
+// name with a 2-byte count (strlen+1) and its bytes, then the tagged +0xA4
+// attribute count and the count*4 block at +0xA8, the +0x168/+0x16C move
+// floats, the +0x170/+0x172 view shorts, the +0xA1/+0x155/+0xA2/+0xA3 bytes,
+// the +0x158 owner's +4 byte, the +0x8/+0xC dwords, the four count arrays at
+// +0x2D0/+0x8AC/+0x974/+0xF50, the +0x1018..+0x101E shorts, the +0x24..+0x3C
+// dwords, the three 0x10 blocks at +0x40/+0x50/+0x60, the +0x174..+0x190
+// floats and the +0x1020/+0x1024 dwords plus the +0x1028 byte, each group
+// separated by a tag byte.
+MATCH_FUNC(0x4AC4E0)
+void C_vt622368::M_4AC4E0(int stream)
+{
+    sub_4BEBD0(stream, (char*)this + 0xA0, 1);
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, diplomacy, world_8c->player_count);
+    sub_4BEBD0(stream, (char*)this + 0xD8, 0x24);
+    sub_4BEBD0(stream, (char*)this + 0x150, 4);
+    sub_4BEBD0(stream, (char*)this + 0x154, 1);
+    short n = (short)(strlen(str_98) + 1);
+    sub_4BEBD0(stream, &n, 2);
+    if (n > 0)
+        sub_4BEBD0(stream, str_98, n);
+    sub_4BEBD0(stream, &g_6536d5, 1);
+    sub_4BEBD0(stream, &attr_count, 4);
+    sub_4BEBD0(stream, &g_6536d6, 1);
+    if (attr_count > 0)
+        sub_4BEBD0(stream, (char*)attrs, attr_count * 4);
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &field_168, 4);
+    sub_4BEBD0(stream, &field_16c, 4);
+    sub_4BEBD0(stream, &view_170, 2);
+    sub_4BEBD0(stream, &view_172, 2);
+    sub_4BEBD0(stream, (char*)this + 0xA1, 1);
+    sub_4BEBD0(stream, (char*)this + 0x155, 1);
+    sub_4BEBD0(stream, (char*)this + 0xA2, 1);
+    sub_4BEBD0(stream, (char*)this + 0xA3, 1);
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    unsigned char owner;
+    if (field_158)
+        owner = (unsigned char)((S4ACB60Node*)field_158)->field_4;
+    else
+        owner = 0;
+    sub_4BEBD0(stream, &owner, 1);
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &field_8, 4);
+    sub_4BEBD0(stream, &field_c, 4);
+    sub_4BEBD0(stream, (char*)field_2d0, 0x5dc);
+    sub_4BEBD0(stream, (char*)field_8ac, 0xc8);
+    sub_4BEBD0(stream, (char*)field_974, 0x5dc);
+    sub_4BEBD0(stream, (char*)field_f50, 0xc8);
+    sub_4BEBD0(stream, &field_1018, 2);
+    sub_4BEBD0(stream, &field_101a, 2);
+    sub_4BEBD0(stream, &field_101c, 2);
+    sub_4BEBD0(stream, &field_101e, 2);
+    sub_4BEBD0(stream, (char*)this + 0x24, 4);
+    sub_4BEBD0(stream, (char*)this + 0x28, 4);
+    sub_4BEBD0(stream, (char*)this + 0x2c, 4);
+    sub_4BEBD0(stream, (char*)this + 0x30, 4);
+    sub_4BEBD0(stream, (char*)this + 0x34, 4);
+    sub_4BEBD0(stream, (char*)this + 0x38, 4);
+    sub_4BEBD0(stream, (char*)this + 0x3c, 4);
+    sub_4BEBD0(stream, (char*)this + 0x40, 0x10);
+    sub_4BEBD0(stream, (char*)this + 0x50, 0x10);
+    sub_4BEBD0(stream, (char*)this + 0x60, 0x10);
+    sub_4BEBD0(stream, &field_174, 4);
+    sub_4BEBD0(stream, &field_178, 4);
+    sub_4BEBD0(stream, &field_17c, 4);
+    sub_4BEBD0(stream, &field_180, 4);
+    sub_4BEBD0(stream, &field_184, 4);
+    sub_4BEBD0(stream, &field_188, 4);
+    sub_4BEBD0(stream, &field_18c, 4);
+    sub_4BEBD0(stream, &field_190, 4);
+    sub_4BEBD0(stream, &f1020, 4);
+    sub_4BEBD0(stream, &f1024, 4);
+    sub_4BEBD0(stream, &f1028, 1);
+    sub_4BEBD0(stream, &g_6536d4, 1);
 }
 
 // 0x4AC890 — stream-load the +0x70 object table (each slot becomes 1 when the

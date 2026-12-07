@@ -359,6 +359,7 @@ public:
     void M_4AC420(short i, int v);
     void M_4AC440();
     void M_4AC4B0();
+    void M_4AC4E0(int stream);
     void M_4AC890(int stream);
     void M_4AB0B0(int a1, int a2, int a3, int a4);
     void M_4AB0E0(int a1, int a2, int a3);
@@ -428,7 +429,7 @@ public:
     virtual void V47();           // +0xBC
     virtual void s480(); virtual void s490();
     virtual S622368Act2* V50(int a1, int a2, int a3, int a4);  // +0xC8
-#define FILLVT(n) virtual void f##n##();
+#define FILLVT(n) virtual void f##n##_();
     FILLVT(51) FILLVT(52) FILLVT(53) FILLVT(54) FILLVT(55) FILLVT(56)
     FILLVT(57) FILLVT(58) FILLVT(59) FILLVT(60) FILLVT(61) FILLVT(62)
     FILLVT(63) FILLVT(64) FILLVT(65) FILLVT(66) FILLVT(67) FILLVT(68)
