@@ -81,6 +81,9 @@ public:
     void M_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
     void M_43D7B0(int id, void* obj, int n, int a2, int a3, int a4, int a5);
     void M_58DFD0(short id);
+    void M_43D9A0(int id, int p, float v);
+    void M_58D9D0(int id, int a2, int a1, int a3);
+    void M_58DE90(short id, short a1, short a2);
 };
 class TB5World {
 public:
@@ -135,6 +138,12 @@ public:
 };
 
 class TB5List104 { public: void M_550380(int a1, int a2); };
+class TB5View40E4 {
+public:
+    int Get_579640(int index);
+    int M_580180(int a1);
+    void M_580B30(int a1, int a2, int a3);
+};
 class TB5Obj1658 { public: void M_55EB20(int a1, int a2); void M_5603C0(int a1); void M_569DD0(int a1, int a2); };
 class TB5View {
 public:
@@ -211,18 +220,24 @@ public:
     TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
     void Tech_59FAD0(int a1, char flag);
     void Res_59FCF0();
+    int M_5A0EB0(int a);
     int M_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
+    void M_5A10B0(int a1, int a2);
     void M_5A10F0(int a1, int a2, int a3, int a4, int a5);
     void M_5A1210(int a1, int a2);
     void M_5A1240(int a1, int a2, int a3);
+    void M_5A1290(int a1, int a2, int a3);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
+    void M_5A1370(int a1, int a2);
+    int M_5A1CD0(int a);
     void M_5A1CF0(int a1, int a2);
     void M_5A1270(int a1, int a2, int a3, int a4);
     void M_5A12C0(int a, int b, int c, int d);
     void M_5A12D0(int a1, int a2, int a3);
     void M_5A12F0();
     void New84_5A23B0();
+    void M_5A2310(int a1, int a2, int a3);
     void SetAttr_5A2410(short attr, float v);
     void AddAttr_5A2480(short attr, float v, char flag);
     int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);

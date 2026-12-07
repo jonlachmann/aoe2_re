@@ -609,6 +609,16 @@ void S5A10E0::M_5A10E0(int a1)
     sub_55A0D0(a1);
 }
 
+// 0x5A0EB0 — read strategic number a from the +0x40E4 stat holder; -1 when
+// there is no view.
+MATCH_FUNC(0x5A0EB0)
+int C_vt62B5A0::M_5A0EB0(int a)
+{
+    if (view_1068)
+        return ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(a);
+    return -1;
+}
+
 // 0x5A0F60 — vtable +0x110: base add (0x4AE810), then (unless proto id 11)
 // register the object with the +0x1068 view and its +0x104 list (flag 0 in
 // game modes 2/3), and with the +0x1BD8 / +0x1C00 sets by proto id/kind.
@@ -655,6 +665,14 @@ void C_vt62B5A0::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
 extern void* __cdecl Alloc_5A10F0(int count, int size);
 extern void __cdecl Free_5A10F0(void* p);
 
+// 0x5A10B0 — apply float change a2 to player command a1 on the world +0x68
+// manager entry (0x43D9A0).
+MATCH_FUNC(0x5A10B0)
+void C_vt62B5A0::M_5A10B0(int a1, int a2)
+{
+    world_8c->f_68->M_43D9A0(id_9c, a1, (float)a2);
+}
+
 MATCH_FUNC(0x5A10F0)
 void C_vt62B5A0::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
 {
@@ -688,6 +706,12 @@ void C_vt62B5A0::M_5A1270(int a1, int a2, int a3, int a4)
         view_1068->M_56BC40(a2);
 }
 
+MATCH_FUNC(0x5A1290)
+void C_vt62B5A0::M_5A1290(int a1, int a2, int a3)
+{
+    world_8c->f_68->M_58D9D0(id_9c, a2, a1, a3);
+}
+
 MATCH_FUNC(0x5A12C0)
 void C_vt62B5A0::M_5A12C0(int a, int b, int c, int d)
 {
@@ -719,6 +743,23 @@ void C_vt62B5A0::M_5A1310(int a1, int a2, int a3, int a4, int a5)
     Free_5A10F0(p);
 }
 
+// 0x5A1370 — short-id variant of the same world +0x68 command entry (0x58DE90).
+MATCH_FUNC(0x5A1370)
+void C_vt62B5A0::M_5A1370(int a1, int a2)
+{
+    world_8c->f_68->M_58DE90((short)id_9c, (short)a1, (short)a2);
+}
+
+// 0x5A1CD0 — nonzero test on the +0x40E4 stat holder entry (0x580180); 0 when
+// there is no view.
+MATCH_FUNC(0x5A1CD0)
+int C_vt62B5A0::M_5A1CD0(int a)
+{
+    if (!view_1068)
+        return 0;
+    return ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_580180(a);
+}
+
 // 0x5A1CF0 — when the +0x1068 view exists, call the embedded +0x1658 object's
 // setup with a2 and then its two-argument update with (a1, a2).
 MATCH_FUNC(0x5A1CF0)
@@ -728,6 +769,15 @@ void C_vt62B5A0::M_5A1CF0(int a1, int a2)
         view_1068->obj_1658.M_5603C0(a2);
         view_1068->obj_1658.M_569DD0(a1, a2);
     }
+}
+
+// 0x5A2310 — forward the three command args to the +0x40E4 stat holder entry
+// (0x580B30) when the view exists.
+MATCH_FUNC(0x5A2310)
+void C_vt62B5A0::M_5A2310(int a1, int a2, int a3)
+{
+    if (view_1068)
+        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_580B30(a1, a2, a3);
 }
 
 MATCH_FUNC(0x5A23B0)
