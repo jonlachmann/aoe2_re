@@ -13,4 +13,5 @@ public:
     void SetOne_4ACB80();
     void SetTwo_4ACBA0();
     bool Check_4ACC60();
+    char M_4ACC80(int* out);      // 0x4ACC80 (167 bytes; owner of +0x8C/+0xD4 layout)
 };

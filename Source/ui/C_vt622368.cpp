@@ -1,5 +1,7 @@
 #include "C_vt622368.hpp"
 #include "sim/C_vt62C1E0.hpp"
+#include "ui/S4ACC84.hpp"
+#include "ui/S4ACC60.hpp"
 
 MATCH_FUNC(0x4AA5D0)
 void C_vt622368::M_4AA5D0(int a, int b, int c)
@@ -110,6 +112,48 @@ MATCH_FUNC(0x4AC9F0)
 void C_vt622368::Call_4AC9F0(int v)
 {
     ((S4AC9Sub*)field_84)->V3(v);
+}
+
+MATCH_FUNC(0x4ACD30)
+unsigned char C_vt622368::State_4ACD30()
+{
+    int v = -1;
+    int i;
+    unsigned char valid;
+    char lost;
+    do {
+        if (b_a2 == 2)
+            break;
+        if (!((S4ACC84*)field_84)->M_5D17D0())
+            break;
+        valid = b154;
+        lost = 0;
+        if (valid != 0) {
+            for (i = 1; i < world_8c->player_count; i++) {
+                if (i == player_id || diplomacy[i] == 0) {
+                    if (!((S4ACC60*)world_8c->players_4c[i])->M_4ACC80(&v)) {
+                        lost = 1;
+                        break;
+                    }
+                }
+            }
+        }
+        if (b154 != 0) {
+            if (lost != 0)
+                break;
+            for (i = 1; i < world_8c->player_count; i++) {
+                if (diplomacy[i] == 0) {
+                    if (!((S4ACC60*)world_8c->players_4c[i])->Check_4ACC60())
+                        goto end;
+                }
+            }
+        } else if (lost != 0)
+            break;
+        ((C_vt622368_VT*)this)->Del_04(1);
+        world_8c->b_2a = 2;
+    } while (0);
+end:
+    return b_a2;
 }
 
 MATCH_FUNC(0x4ADF90)

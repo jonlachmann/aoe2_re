@@ -8,6 +8,7 @@
 #include "matched_mem.h"
 
 class T5DDB90;
+class C_vt622368;
 class S4AC9Sub {
 public:
     virtual void V0();
@@ -137,11 +138,15 @@ class S622368World {
 public:
     char pad_00[0x29];
     char b_29;                    // +0x29 (paused settings gate)
-    char pad_2a[0x34 - 0x2a];
+    char b_2a;                    // +0x2A (4ACD30 sets 2 on a lost game)
+    char pad_2b[0x34 - 0x2b];
     S622368Map34* map_34;         // +0x34
     char pad_38[0x48 - 0x38];
     short player_count;           // +0x48
-    char pad_4a[0x68 - 0x4a];
+    char pad_4a[2];
+    C_vt622368** players_4c;      // +0x4C, per-player array (5E68E0 / 4ACD30)
+    short entry_count_50;         // +0x50
+    char pad_52[0x68 - 0x52];
     S622368WorldSub* sub_68;      // +0x68
     char pad_6c[0x7c - 0x6c];
     int* tab_7c;                  // +0x7C
@@ -248,7 +253,8 @@ public:
     int mask_128;                 // +0x128 1 << p per player reached through an ally
     int via_12c[9];               // +0x12C per player: mask of the allies linking it
     int ally_all_150;             // +0x150 1 = ally with every neutral-to-neutral player
-    char pad_154[0x158 - 0x154];
+    unsigned char b154;           // +0x154 (per-player valid flag of 4ACD30/4ACC80)
+    char pad_155[0x158 - 0x155];
     int field_158;                // +0x158 (owner table entry)
     char pad_15c[0x164 - 0x15c];
     S622368Map* map_164;          // +0x164
@@ -293,6 +299,7 @@ public:
     void M_4AAE60(int a1);
     void M_4AAFC0(int a, int b, int c, int d, int e);
     void Call_4AC9F0(int v);
+    unsigned char State_4ACD30();  // 0x4ACD30 state 0 playing / 1 won / 2 lost
     static int __stdcall M_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                   int* p6, int* p7);
     void M_4AE900(int a, int b, int c, int d, int e, int f);
