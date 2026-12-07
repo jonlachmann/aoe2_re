@@ -192,25 +192,30 @@ void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
 // [field_0c+0xA8]->[0x158] (only when above g_61c584) and compare
 // outputFloat[idx] against slot6 + scale: 1 when it is smaller, else clear
 // through M_5904DD and report 0. Bad idx or status != 2 reports 0.
-// WIP: 250 vs 252 — original saves `push esi` and keeps the slot's table pointer
-// in esi (`esi=this; esi=[esi]`), and spills `this` at [ebp-0xC] (x at -4,
-// scale at -8). Ours has no esi use and this at [ebp-0x10]. Tried x-first /
-// x,scale uninitialized declaration orders, `int slot` vs float copy, inline p.
+// WIP: 250 vs 252 — only frame/register homes differ: original saves `push esi`
+// and at the final slot read loads the spilled `this` into esi then `esi=[esi]`,
+// while ours uses ecx/edx and no esi; slots ours this -0x10, slot -8, scale -4,
+// x -0xC vs original this -0xC, slot -0x14, scale -8, x -4 (same evaluation
+// order scale then x then slot, and fcomp `slot+scale > tableFloat` => je).
+// Tried declaration orders, a top-level/paired `void* p=table_00` pointer, a
+// `float* fp` compare-operand view, and flipped compare; all stayed layout-only.
 #pragma optimize("g", off)
 WIP_FUNC(0x590793)
 char TB5Tech::M_590793(short idx, float v)
 {
+    int slot;
+    float scale, x;
     if (idx < 0 || idx >= count_04)
         return 0;
     if (((short*)((char*)table_00 + (idx << 4)))[2] == 2)
     {
         *(float*)((char*)table_00 + (idx << 4)) += v;
-        float x = *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x158);
-        float scale = (float)src_08->recs_0[idx].w26;
+        scale = (float)src_08->recs_0[idx].w26;
+        x = *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x158);
         if (x > g_61c584)
             scale *= x;
-        int slot = (int)((short*)((char*)table_00 + (idx << 4)))[6];
-        if (*(float*)((char*)table_00 + (idx << 4)) < (float)slot + scale)
+        slot = ((short*)((char*)table_00 + (idx << 4)))[6];
+        if ((float)slot + scale > *(float*)((char*)table_00 + (idx << 4)))
             return 1;
         M_5904DD(idx);
         return 0;
