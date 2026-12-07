@@ -384,7 +384,7 @@ public:
     virtual float V_13C();   // +0x13C
     virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C();
     virtual float V_160();   // +0x160
-    virtual void u_164(); virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual int V_178(int a1, int a2);   // +0x178
+    virtual void u_164(); virtual void u_168(); virtual void __cdecl V_16C(char* buf); virtual void u_170(); virtual void u_174(); virtual int V_178(int a1, int a2);   // +0x178
     virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
     virtual int V_180(int a1, int a2, int a3); virtual int V_184(int a1, int a2); virtual void u_188(); virtual int V_18C(int a1, int a2);   // +0x18C
     virtual int V_190(int a1, int a2); virtual int V_194(int a1, int a2);   // +0x194
@@ -427,7 +427,8 @@ public:
     virtual int V_28(int a);   // +0x28
     virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
     virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
-    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual int V_4C(S413Obj* o);   // +0x4C
+    virtual void m_40(); virtual void m_44(); virtual void __cdecl F_4197C0_4197C0(char* fmt, int val);   // +0x48
+    virtual int V_4C(S413Obj* o);   // +0x4C
     virtual void m_50();
     virtual void V_54(int f);   // +0x54
     virtual int V_58(int id, int f);   // +0x58
@@ -2506,6 +2507,22 @@ void S413AI::F_419700_419700(unsigned long t)
     }
     num_1c = 0;
     t_130 = t;
+}
+
+// 0x4197C0 — cdecl vtable slot +0x48 (implicit `this` arrives on the stack):
+// format (fmt,val) into a 0x400 buffer through the CRT va helper 0x5FD11E, then,
+// when the +0x04 unit is non-null, forward the buffer through its cdecl slot
+// +0x16C (the implicit unit pointer is pushed as the first stack argument).
+extern void __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
+
+MATCH_FUNC(0x4197C0)
+void __cdecl S413AI::F_4197C0_4197C0(char* fmt, int val)
+{
+    char buf[0x400];
+    if (unit_04 != 0) {
+        sub_5FD11E(buf, fmt, &val);
+        unit_04->V_16C(buf);
+    }
 }
 
 MATCH_FUNC(0x419790)
