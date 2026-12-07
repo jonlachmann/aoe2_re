@@ -1552,15 +1552,6 @@ int S4A69F0::M_4A6A10()
     return r;
 }
 #include "ui/S4ACC84.hpp"
-#include "ui/S4ACC60.hpp"
-
-MATCH_FUNC(0x4ACC60)
-bool S4ACC60::Check_4ACC60()
-{
-    if (field_a2 != 2)
-        return field_84->M_5D17D0();
-    return true;
-}
 
 class S4AGetBulk {
 public:
