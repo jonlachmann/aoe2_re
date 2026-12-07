@@ -5,6 +5,7 @@ class TGlobal66DB74 { public: void M_49B660(TB5Obj* o); void M_49BBB0(TB5Obj* o)
 extern TGlobal66DB74* g_66db74;
 extern float g_61d990;          // 0.0f
 extern float g_61c584;          // x87 scale threshold
+extern double g_61c690;         // tech-tree output clamp threshold
 
 // Types used by 0x5A0F60.
 struct T5A0F60Proto {
@@ -231,6 +232,118 @@ void TB5Tech::M_590DF5(short a1, short a2, int a3)
         ((short*)((char*)table_00 + (a1 << 4)))[6] = a2;
     else
         ((short*)((char*)table_00 + (a1 << 4)))[6] = a2 - rec->w26;
+}
+#pragma optimize("g", on)
+
+// 0x591290 — research progress sweep over the entry table: per entry, read the
+// +0x04 status twice (>=2 or <=-1 fall to the shared tail which adds to `total`
+// only for status 2); a record with w12 > 0 is rejected (status -1) unless its
+// w12 matches the world byte at [field_0c+0x155], Get_5BB100() is live and w14
+// is zero; the skip path at i==0x198 rejects when Get_5BB150() is live or
+// Get_5BB140() is zero; otherwise total++, count found attribute slots (>= 0,
+// table[v].status == 3) and clear/downgrade the entry status by found vs w10,
+// else compare w26+slot3 against the entry float (set status 1, or call
+// M_5904DD and total--). Done: dead `restart` label kept by the opt-off region;
+// with total==0 clamp the world float at [field_0c+0xA8]->[0x9C] to 1.0 when it
+// equals g_61c690. Always reports 1 (char).
+// WIP: 821 vs 771 — logic/layout close; the original merges the two identical
+// `status=-1; continue` bodies into ONE shared block at 0x59135F after both the
+// mismatch and the Get_5BB100/w14 checks (mismatch jne to it, Get path falls
+// into it; same for the skip guard's setneg at 0x5913AB), while ours emits two
+// inline blocks (mismatch at 0x00ad, Get at 0x00e7). Tried flat `goto` labels
+// (VC6 islands every forward goto to a label scheduled at function end),
+// nested if, if/else, and dual identical-if bodies (no tail merge). Stack slots
+// also differ: ours this -0x24/total -0xc/recs -0x4/restart -8/i -0x10 vs
+// original -0x20/-8/-0x1c/-4/-0x18 (alloc order; sum both at -0x24). Restart
+// read is ours `movsx byte [ebp-8]` vs original `mov eax,[ebp-4]; and eax,0xff`.
+#pragma optimize("g", off)
+WIP_FUNC(0x591290)
+char TB5Tech::M_591290()
+{
+    short total = 0;
+    C_cluster_58F260_Rec* recs = src_08->recs_0;
+    char restart;
+    short i;
+restart:
+    restart = 0;
+    i = 0;
+    for (; i < count_04; i++)
+    {
+        if (((short*)((char*)table_00 + (i << 4)))[2] < 2 &&
+            ((short*)((char*)table_00 + (i << 4)))[2] > -1)
+        {
+            if (recs[i].w12 > 0 &&
+                recs[i].w12 != ((unsigned char*)field_0c)[0x155])
+            {
+                ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+                continue;
+            }
+            if (g_6645c4->Get_5BB100() != 0 && recs[i].w14 == 0)
+            {
+                ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+                continue;
+            }
+            if (i == 0x198)
+            {
+                if (g_6645c4->Get_5BB150() != 0)
+                {
+                    ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+                    continue;
+                }
+                if (g_6645c4->Get_5BB140() != 0)
+                {
+                    ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+                    continue;
+                }
+            }
+            total++;
+            {
+                char found = 0;
+                short nfound = 0;
+                for (short k = 0; k < 6; k++)
+                {
+                    if (recs[i].attr_4[k] < 0)
+                        continue;
+                    nfound++;
+                    if (((short*)((char*)table_00 +
+                                  (recs[i].attr_4[k] << 4)))[2] == 3)
+                        found++;
+                }
+                if ((unsigned char)found < recs[i].w10)
+                {
+                    if (((short*)((char*)table_00 + (i << 4)))[2] > 0)
+                        ((short*)((char*)table_00 + (i << 4)))[2] = 0;
+                }
+                else
+                {
+                    int sum = recs[i].w26 +
+                              ((short*)((char*)table_00 + (i << 4)))[6];
+                    if ((float)sum > *(float*)((char*)table_00 + (i << 4)))
+                    {
+                        if (((short*)((char*)table_00 + (i << 4)))[2] < 1)
+                            ((short*)((char*)table_00 + (i << 4)))[2] = 1;
+                    }
+                    else
+                    {
+                        M_5904DD(i);
+                        total--;
+                    }
+                }
+            }
+            continue;
+        }
+        if (((short*)((char*)table_00 + (i << 4)))[2] == 2)
+            total++;
+    }
+    if (restart)
+        goto restart;
+    if (total == 0)
+    {
+        if (*(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x9c)
+            == g_61c690)
+            *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x9c) = 1.0f;
+    }
+    return 1;
 }
 #pragma optimize("g", on)
 
