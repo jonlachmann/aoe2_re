@@ -88,7 +88,9 @@ public:
     int id_04;                       // +0x04
     S412C30Master* master_08;        // +0x08
     S412C30Player* owner_0c;         // +0x0c
-    char pad_10[0x28];
+    char pad_10[0x20];
+    float r_30;                      // +0x30
+    char pad_34[4];
     float x_38, y_3c, z_40;          // +0x38
     char pad_44[4];
     unsigned char state_48;          // +0x48
@@ -101,7 +103,7 @@ public:
 class S412C30AI {
 public:
     virtual void a_000(); virtual void a_004(); virtual void a_008(); virtual void a_00C(); virtual void a_010(); virtual void a_014();
-    virtual void a_018(); virtual void a_01C(); virtual void a_020(); virtual void a_024(); virtual void a_028(); virtual int V_2C(int o);
+    virtual void a_018(); virtual void a_01C(); virtual void V_20(float x, float y, int f); virtual void a_024(); virtual void a_028(); virtual int V_2C(int o);
     virtual void a_030(); virtual void a_034(); virtual void a_038(); virtual void a_03C(); virtual void a_040(); virtual void a_044();
     virtual void a_048(); virtual void a_04C(); virtual void a_050(); virtual void V_54(int a); virtual void a_058(); virtual void a_05C();
     virtual void a_060(); virtual void a_064(); virtual void a_068(); virtual void a_06C(); virtual void a_070(); virtual void a_074();
@@ -116,6 +118,7 @@ public:
     void F_419190();
     void F_419700(unsigned long t);
     S412C30Obj* Lookup_419790(int id);
+    int F_414CA0(float* out);
 
     S412C30Obj* unit_04;             // +0x04
     char pad_08[8];
@@ -306,6 +309,7 @@ struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2
 extern S413Rec* g_772260[5];
 extern int* g_77227c[5];
 extern int g_77225C;
+extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
 class S413Grid { public: int Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds); };
 extern S413Grid* g_772278;
 struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
@@ -707,6 +711,30 @@ float S413AI::F_414AD0_414AD0()
     if (r < 1.0f)
         return 1.0f;
     return r;
+}
+
+// 0x414CA0 — slot +0x34: reset the unit position, then scan g_77225C rows of the
+// g_772270 pair table, keeping the first/nearest row id (bestRec) by the object's
+// +0x30 range. When the out pointer is non-null the best range goes there; the
+// winner row id is returned.
+MATCH_FUNC(0x414CA0)
+int S412C30AI::F_414CA0(float* out)
+{
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    float best = 0;
+    int bestRec = -1;
+    for (int i = 0; i < g_77225C; i++) {
+        S412C30Obj* o = Lookup_419790(g_772270[i * 2]);
+        if (o != 0) {
+            if (bestRec == -1 || o->r_30 < best) {
+                best = o->r_30;
+                bestRec = g_772270[i * 2];
+            }
+        }
+    }
+    if (out != 0)
+        *out = best;
+    return bestRec;
 }
 
 MATCH_FUNC(0x414F00)
