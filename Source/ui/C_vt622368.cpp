@@ -2,6 +2,7 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/S4ACC84.hpp"
 #include "ui/S4ACC60.hpp"
+#include "sim/C_vt627094.hpp"
 
 MATCH_FUNC(0x4AA5D0)
 void C_vt622368::M_4AA5D0(int a, int b, int c)
@@ -25,6 +26,13 @@ public:
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
+// 0x4BEBD0 — stream read helper (stream, dst, size).
+extern void __cdecl sub_4BEBD0(int stream, void* dst, int size);
+extern unsigned char g_6536d4;
+extern unsigned char g_6536d5;
+extern unsigned char g_6536d6;
+extern int g_73e29c[];            // 4ADD70 collected-entry table
+
 // 0x4AB240 — increment the dword at +0x10.
 class S4AB240 {
 public:
@@ -39,6 +47,7 @@ class T5DDB90 {
 public:
     char pad_00[0x38];            // size 0x38 (operator new push)
     int Other_5DDB90(int a1);
+    void M_5DDAC0(int stream);  // 0x5DDAC0 (stream)
     T5DDB90(void* map, C_vt622368* parent);  // 0x5DD890 (map, parent)
     void D_5DDA80();              // 0x5DDA80
 };
@@ -172,6 +181,35 @@ void C_vt622368::M_4AE900(int a, int b, int c, int d, int e, int f)
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
 }
 
+// 0x4AE9A0/0x4AEA10 — replace the +0x84 score subobject with a fresh 0x28-byte
+// C_cluster_5C30C0 (its init 0x5D0370 / ctor 0x5CFFB0). Local placeholder
+// constructors give the `new` EH frames; the object is only pointer-stored.
+class TNew4AE9A0 {
+public:
+    char pad_00[0x28];
+    TNew4AE9A0(C_vt622368* owner, int a1, int a2, int a3);
+};
+MATCH_FUNC(0x4AE9A0)
+void C_vt622368::M_4AE9A0(int a1, int a2, int a3)
+{
+#ifndef MATCHED_NATIVE
+    field_84 = new TNew4AE9A0(this, a1, a2, a3);
+#endif
+}
+
+class TNew4AEA10 {
+public:
+    char pad_00[0x28];
+    TNew4AEA10(C_vt622368* owner);
+};
+MATCH_FUNC(0x4AEA10)
+void C_vt622368::M_4AEA10()
+{
+#ifndef MATCHED_NATIVE
+    field_84 = new TNew4AEA10(this);
+#endif
+}
+
 // 0x4AEA70 — add delta to the +0x2D0 counters for type id: resolve the base
 // type (+0x12 unless +0x97 is 2/10), follow a type-0x50 redirect (+0x1C6),
 // bump the per-type and (when 0<=class<100 and counted) per-class word, then
@@ -303,6 +341,69 @@ void C_vt622368::M_4AD860(S622368Item* o)
             i++;
         }
     }
+}
+
+// 0x4ADD70 — collect the +0x1A8 entries matching the optional type filters:
+// scan at most 40 slots but stop after field_24c non-null entries, and when an
+// entry of kind 2 passes every gate store it in the 0x73E29C table. Return the
+// table address and count through the two out params.
+// WIP: ours 416 vs original 384; original keeps the slot index in ebp and the
+// slot pointer in esi (saving ebx for the a8 byte), ours swaps ebx/ebp; the
+// a4/a5/a6 byte filters want `movzx` from the stack but ours emits mov cx+dl;
+// the seen/found [esp] homes are swapped too. permute --climb 6 plateau 101.
+WIP_FUNC(0x4ADD70)
+bool C_vt622368::M_4ADD70(int* outArr, short* outCount, short a3, short a4,
+                          short a5, short a6, char a7, char a8)
+{
+    *outArr = 0;
+    *outCount = 0;
+    if (field_24c == 0)
+        return false;
+    if (a3 == -1)
+        a3 = 3;
+    short cls = a6;
+    if (cls == 2)
+        cls = 10;
+    int seen = 0;
+    int found = 0;
+    for (int j = 0; j < 40; j++) {
+        if (seen >= field_24c)
+            break;
+        S622368Item* s = (S622368Item*)ADDR(field_1a8[j]);
+        if (s) {
+            do {
+                if (s->b48 != 2)
+                    break;
+                if (s->owner_c != (S622368Owner*)this && !a7)
+                    break;
+                S622368Obj* r = s->type_8;
+                if ((unsigned short)r->b95 < (unsigned short)a3 && player_id != 0)
+                    break;
+                if (a4 != -1 && (unsigned short)r->s16 != (unsigned char)a4)
+                    break;
+                if (a5 != -1 && (unsigned short)r->s10 != (unsigned char)a5)
+                    break;
+                if (a6 != -1 && r->b97 != (unsigned char)a6)
+                    break;
+                if (cls != -1 && r->b97 != (unsigned char)cls)
+                    break;
+                if (r->type < 0x28)
+                    break;
+                if (a8 != 0 && r->s16 == 0x3a)
+                    break;
+                if (a8 == 2 && ((C_vt627094*)s)->HasGroup_52C040())
+                    break;
+                g_73e29c[(short)found] = (int)s;
+                found++;
+            } while (0);
+            seen++;
+        }
+    }
+    if ((short)found == 0)
+        return false;
+    *outArr = (int)(g_73e29c);
+    *outCount = (short)found;
+    return true;
 }
 extern S622368View* g_66db7c;
 extern C_vt62C1E0* g_6645c4;
@@ -540,6 +641,45 @@ void C_vt622368::M_4AC4B0()
         g_66db7c->M_48B5B0();
     list_80->M_49A6A0();
     ((S45DB50*)field_90)->M_45DB50();
+}
+
+// 0x4AC890 — stream-load the +0x70 object table (each slot becomes 1 when the
+// stored record is non-null, or the file's value), then the two map helpers and
+// the three item lists, one tagged byte before each group.
+MATCH_FUNC(0x4AC890)
+void C_vt622368::M_4AC890(int stream)
+{
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &obj_count, 4);
+    if (obj_count > 0) {
+        int i;
+        int v;
+        for (i = 0; i < obj_count; i++) {
+            v = (int)objs[i];
+            if (v != 0)
+                v = 1;
+            sub_4BEBD0(stream, &v, 4);
+        }
+        sub_4BEBD0(stream, &g_6536d4, 1);
+        short k;
+        for (k = 0; k < obj_count; k++) {
+            if (objs[k]) {
+                sub_4BEBD0(stream, &g_6536d5, 1);
+                ((S622368ObjVT*)objs[k])->V14(stream);
+                sub_4BEBD0(stream, &g_6536d6, 1);
+            }
+        }
+    }
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    field_88->M_5DDAC0(stream);
+    map_164->M_5DD490(stream);
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    list_78->M_49A610(stream);
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    list_7c->M_49A610(stream);
+    sub_4BEBD0(stream, &g_6536d4, 1);
+    list_80->M_49A610(stream);
+    sub_4BEBD0(stream, &g_6536d4, 1);
 }
 
 MATCH_FUNC(0x4ACFC0)

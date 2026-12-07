@@ -29,7 +29,8 @@ public:
     virtual void V00(); virtual void V04(); virtual void V08();
     virtual void V0C(int a, short b);
     virtual void V10(int a, short b);
-    virtual void V14(); virtual void V18();
+    virtual void V14(int stream);
+    virtual void V18();
     virtual int V1C(void* owner, int a, int b, int c);
 };
 class S622368ObjVT2 {
@@ -68,7 +69,9 @@ public:
     char pad_10[0x36 - 0x10];
     unsigned char b36;            // +0x36 update flags of 0x4AE6C0
     unsigned char b37;            // +0x37 clamped stance byte
-    char pad_38[0x78 - 0x38];
+    char pad_38[0x48 - 0x38];
+    unsigned char b48;            // +0x48 entry kind (4ADD70 scans kind 2)
+    char pad_49[0x78 - 0x49];
     int linked_78;                // +0x78 linked owner id compared by 4AE6C0
     char pad_7c[0x1ee - 0x7c];
     short notify_1ee;             // +0x1EE pending notify id (58BA90 cmd 9)
@@ -86,6 +89,7 @@ public:
     int M_49A260(void* obj);
     int M_49A310(void* obj, int a);
     void M_49A6A0();
+    void M_49A610(int stream);
     S622368Unit* Find_49A920(int type, float a, float b, int c, int d, int e);
 };
 // Building-queue entry at +0x1A8 (4ADEF0).
@@ -165,7 +169,7 @@ public:
     virtual void Added_114(void* obj);
     virtual void Removed_118(int id);
 };
-class S622368Map { public: void M_5DD520(void* p); };
+class S622368Map { public: void M_5DD520(void* p); void M_5DD490(int stream); };
 // Fake vtable view for the pointer returned by the +0xC8 slot query.
 class S622368Act2 {
 public:
@@ -198,13 +202,16 @@ public:
 struct S622368Obj {
     char pad_00[4];
     unsigned char type;           // +0x04
-    char pad_05[0x12 - 0x05];
+    char pad_05[0x10 - 0x05];
+    short s10;                    // +0x10 (4ADD70 class filter)
     short s12;                    // +0x12, base type id
     short s14;                    // +0x14
     short s16;                    // +0x16, class (0..99)
     char pad_18[0x5a - 0x18];
     unsigned char b5a;            // +0x5A
-    char pad_5b[0x97 - 0x5b];
+    char pad_5b[0x95 - 0x5b];
+    unsigned char b95;            // +0x95 (4ADD70 tier filter)
+    char pad_96;
     char b97;                     // +0x97
     char pad_98[0x180 - 0x98];
     short s180;                   // +0x180
@@ -303,6 +310,8 @@ public:
     static int __stdcall M_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                   int* p6, int* p7);
     void M_4AE900(int a, int b, int c, int d, int e, int f);
+    void M_4AE9A0(int a1, int a2, int a3);
+    void M_4AEA10();
     bool M_4AE6C0(int a1);
     void M_4AE920();
     void M_4AD530();
@@ -330,6 +339,7 @@ public:
     void M_4AC420(short i, int v);
     void M_4AC440();
     void M_4AC4B0();
+    void M_4AC890(int stream);
     void M_4AB0B0(int a1, int a2, int a3, int a4);
     void M_4AB0E0(int a1, int a2, int a3);
     void Notify_4ACFC0(short id, short cls, int a, short b);
@@ -338,6 +348,8 @@ public:
     void M_4AD450(int p, char v);
     void M_4AD8B0(short i);
     void M_4AD860(S622368Item* o);
+    bool M_4ADD70(int* outArr, short* outCount, short a3, short a4, short a5,
+                  short a6, char a7, char a8);
     void M_4ADEF0();
     int Added_4AE810(void* obj, int a, int b);
     void Removed_4AE880(void* obj, int a, int b, int c);
