@@ -9,7 +9,10 @@
 extern float g_61c588;            // 0.5f
 extern double g_6224c0;           // +0x4AB2C0 lower gate
 extern double g_61c948;           // +0x4AB2C0 second gate
-extern double g_6224b8;           // +0x4AB2C0 stance gate
+extern double g_6224b8;           // +0x4AB2C0/4AB660 stance gate
+extern double g_6224d8;           // +0x4AB660 attribute gate
+extern double g_6224c8;           // +0x4AB660 tail gate
+extern float g_6224d0;           // +0x4AB660 tab gate
 extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
@@ -800,6 +803,133 @@ void C_vt622368::M_4AB560(int stream)
     int v = ((S4ACB60*)this)->Get_4ACB60();
     sub_4BEBD0(stream, &v, 4);
     ((S4ACC84VT*)field_84)->V0C(stream);
+}
+
+// 0x4AB660 — gated stream-load sibling of M_4AB2C0: the +0x98 name count and
+// buffer, the +0x168/+0x16C move floats and +0x170/+0x172 view shorts, the 1..8
+// ally scan flag, the valid byte (only while a3 > 0x61C948), the +0xA4 attr
+// count and the 0x74 attribute block (only while a3 <= 0x6224D8), the per-item
+// byte and nth diplomacy/stance scan (players as shorts), the 0x24 stance block
+// read+copy while a3 >= 0x6224B8, the 4-byte tab target while a3 >= 0x6224D0,
+// the +0x84 score subobject rebuild, then the own +0x12C slot call with a3 == 1
+// when a3 >= 0x6224C8 and 0 otherwise.
+// WIP: layout/register only. Frame sub 0x30 vs ours 0x2c: original homes are
+// c char +3, n short +4, count short +6, flag int +8, st[9] ints +0xC..0x30;
+// ours packs count +2, flag +4, st +8 and reuses the dead arg1 home for c.
+// Original keeps flag in ebx with a spill at [esp+0x18] (xor ebx,ebx /
+// mov [esp+0x18],ebx / reload ebx each item); ours stores zero straight to
+// [esp+0x14] with no ebx. Original loads g_6645c4 then field_1D8 into eax
+// before cmp eax,7; ours folds field_1D8 to cmp dword [ecx+0x1d8],7. Tried
+// permute.py --climb 6 --pop 60 (plateau 126, no change).
+WIP_FUNC(0x4AB660)
+void C_vt622368::M_4AB660(int fd, short* players, float a3)
+{
+    short count;
+    sub_4BE980(fd, (char*)&count, 2);
+    if (count > 0) {
+        char* buf = (char*)sub_5F8FF0(count, 1);
+        sub_4BE980(fd, buf, count);
+#ifndef MATCHED_NATIVE
+        if ((int)str_98 == 0)
+            str_98 = buf;
+        else
+            sub_5F90B0(buf);
+#else
+        sub_5F90B0(buf);
+#endif
+    }
+    sub_4BE980(fd, (char*)&field_168, 4);
+    sub_4BE980(fd, (char*)&field_16c, 4);
+    sub_4BE980(fd, (char*)&view_170, 2);
+    sub_4BE980(fd, (char*)&view_172, 2);
+    int flag = 0;
+    if (g_6645c4->field_1D8 != 7) {
+        int i = 1;
+        while (i < 9) {
+            if (g_6645c4->Get_422210(i) == player_id) {
+                if (g_664520->M_42D580(i) == 2)
+                    goto found;
+                if (g_664520->M_42D580(i) == 4)
+                    goto found;
+            }
+            i++;
+        }
+        goto after;
+    found:
+        if (g_6645c4->GetIndexed9C0_421A00(i - 1) > 1)
+            flag = 1;
+    after:;
+    }
+    if (a3 > g_61c948) {
+        char c;
+        sub_4BE980(fd, &c, 1);
+        if (flag == 0)
+            b154 = c;
+    }
+    if (a3 <= g_6224d8) {
+        if (attr_count > 0)
+            sub_4BE980(fd, (char*)attrs, 0x74);
+    }
+    short n;
+    sub_4BE980(fd, (char*)&n, 2);
+    if (n > 0) {
+        for (short i = 0; i < n; i++) {
+            char v;
+            sub_4BE980(fd, &v, 1);
+            if (flag != 0)
+                continue;
+            short id = i;
+            if (players != 0)
+                id = players[i];
+            if (id >= world_8c->player_count)
+                continue;
+            if (id < 0)
+                continue;
+            diplomacy[id] = v;
+            if (id == 0) {
+                stance_d8[id] = 0;
+                continue;
+            }
+            if (id == player_id) {
+                stance_d8[id] = 1;
+                continue;
+            }
+            if (v == 0)
+                stance_d8[id] = 2;
+            else if (v == 1)
+                stance_d8[id] = 3;
+            else
+                stance_d8[id] = 4;
+        }
+    }
+    if (a3 >= g_6224b8) {
+        int st[9];
+        sub_4BE980(fd, (char*)st, 0x24);
+        if (flag == 0 && n > 0) {
+            for (short k = 0; k < n; k++) {
+                short id = k;
+                if (players != 0 && players[k] != -1)
+                    id = players[k];
+                stance_d8[id] = st[k];
+            }
+        }
+    }
+    if (a3 >= g_6224d0) {
+        int v;
+        sub_4BE980(fd, (char*)&v, 4);
+        if (player_id != 0)
+            SetTab_4ACB40((unsigned char)v);
+    }
+    if (field_84) {
+        ((S5D03A0*)field_84)->D_5D03A0();
+        sub_5F90B0(field_84);
+    }
+#ifndef MATCHED_NATIVE
+    if (a3 >= g_6224c8)
+        ((C_vt622368_VT*)this)->slot_075(fd, (int)players, 1);
+    else
+        ((C_vt622368_VT*)this)->slot_075(fd, (int)players, 0);
+#endif
 }
 
 // 0x4AC250 — clamp and scale one attribute through the +0xA8 array.

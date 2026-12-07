@@ -354,6 +354,7 @@ public:
     S622368ObjVT2* M_4AB250(int a1, int a2, int a3, short a4, unsigned char a5, int a6);
     void M_4AB2C0(int fd, int* players, float a3);  // +0x64 load of one player record
     void M_4AB560(int stream);
+    void M_4AB660(int fd, short* players, float a3);  // +0x64 gated load sibling
     void SetAttr_4AC250(short i, float v);
     void AddAttr_4AC310(short i, float v, int unused);
     void M_4AC420(short i, int v);
