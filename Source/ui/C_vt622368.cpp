@@ -4,6 +4,27 @@
 #include "ui/S4ACC60.hpp"
 #include "sim/C_vt627094.hpp"
 
+// 0x4ACB60 owner node view (its real body is in ui/free_ui.cpp; +0x158 is this link).
+class S4ACB60Node {
+public:
+    char pad_00[4];
+    int field_4;
+};
+class S4ACB60 {
+public:
+    char pad_00[0x158];
+    S4ACB60Node* field_158;
+    int Get_4ACB60();
+};
+// Fake vtable view for the +0x84 score subobject's slot +0xC stream hook.
+class S4ACC84VT {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0C(int stream);
+};
+
 MATCH_FUNC(0x4AA5D0)
 void C_vt622368::M_4AA5D0(int a, int b, int c)
 {
@@ -562,6 +583,31 @@ S622368ObjVT2* C_vt622368::M_4AB250(int a1, int a2, int a3, short a4,
     return 0;
 }
 
+// 0x4AB560 — stream-load the player state block: the +0x98 name with a
+// two-byte length prefix, the +0x168/+0x16C move floats, the +0x170/+0x172
+// view shorts, the +0x154 valid byte, the world's +0x48 player count, the
+// +0xD4 diplomacy bytes and the +0xD8 stance block, then the +0x158 owner id
+// and the +0x84 score subobject's +0xC stream hook.
+MATCH_FUNC(0x4AB560)
+void C_vt622368::M_4AB560(int stream)
+{
+    short n = (short)(strlen(str_98) + 1);
+    sub_4BEBD0(stream, &n, 2);
+    sub_4BEBD0(stream, str_98, n);
+    sub_4BEBD0(stream, &field_168, 4);
+    sub_4BEBD0(stream, &field_16c, 4);
+    sub_4BEBD0(stream, &view_170, 2);
+    sub_4BEBD0(stream, &view_172, 2);
+    sub_4BEBD0(stream, &b154, 1);
+    sub_4BEBD0(stream, (char*)world_8c + 0x48, 2);
+    sub_4BEBD0(stream, diplomacy, world_8c->player_count);
+    sub_4BEBD0(stream, &stance_d8, 0x24);
+    int v = ((S4ACB60*)this)->Get_4ACB60();
+    sub_4BEBD0(stream, &v, 4);
+    ((S4ACC84VT*)field_84)->V0C(stream);
+}
+
+// 0x4AC250 — clamp and scale one attribute through the +0xA8 array.
 MATCH_FUNC(0x4AC250)
 void C_vt622368::SetAttr_4AC250(short i, float v)
 {

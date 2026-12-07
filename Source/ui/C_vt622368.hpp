@@ -6,6 +6,7 @@
 
 #include "Function.hpp"
 #include "matched_mem.h"
+#include "guest_ptr.hpp"
 
 class T5DDB90;
 class C_vt622368;
@@ -244,7 +245,8 @@ public:
     T5DDB90* field_88;            // +0x88 owned 0x38 object (4AE910/4AE920)
     S622368World* world_8c;       // +0x8C
     S45DB50* field_90;            // +0x90 owner object (0x45DB50 M_45DB50)
-    char pad_94[0x9c - 0x94];
+    char pad_94[0x98 - 0x94];
+    GPTR(char) str_98;            // +0x98 name string read by 4AB560
     int player_id;                // +0x9C
     char pad_a0[2];
     char b_a2;                    // +0xA2 (paused gate of 0x4AE350)
@@ -334,6 +336,7 @@ public:
     int M_4AB200(int v);
     void M_4AB110(int id, unsigned char* p, int n);
     S622368ObjVT2* M_4AB250(int a1, int a2, int a3, short a4, unsigned char a5, int a6);
+    void M_4AB560(int stream);
     void SetAttr_4AC250(short i, float v);
     void AddAttr_4AC310(short i, float v, int unused);
     void M_4AC420(short i, int v);
