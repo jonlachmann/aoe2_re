@@ -950,6 +950,48 @@ void C_vt622368::Notify_4AD150(short id, short cls, int a, short b)
     }
 }
 
+// 0x4AD2E0 — vtable slot +0xA0: gate on both type records, notify each list
+// (0x78 then 0x7C) item whose type equals objs[a1] through the item slot
+// +0x60 with objs[a2]; then adjust both per-type count tables by the type's
+// base id (or a1 when b97 is 2/0xA) around the type's +0x04 slot call.
+MATCH_FUNC(0x4AD2E0)
+void C_vt622368::M_4AD2E0(short a1, short a2)
+{
+    if (!objs[a1])
+        return;
+    if (!objs[a2])
+        return;
+    if (list_78) {
+        for (int i = 0; i < list_78->count; i++) {
+            S622368Item* it = list_78->items[i];
+            if (it->type_8 == objs[a1])
+                it->V60(objs[a2]);
+        }
+    }
+    if (list_7c) {
+        for (int i = 0; i < list_7c->count; i++) {
+            S622368Item* it = list_7c->items[i];
+            if (it->type_8 == objs[a1])
+                it->V60(objs[a2]);
+        }
+    }
+    S622368Obj* t = objs[a1];
+    short idx = t->s12;
+    if (t->b97 == 2 || t->b97 == 0xA)
+        idx = a1;
+    short c1 = field_2d0[idx];
+    if (c1 > 0)
+        Count_4AEA70(a1, -c1);
+    short c2 = field_974[idx];
+    if (c2 > 0)
+        Count_4AEB80(a1, -c2);
+    ((S622368ObjVT*)objs[a1])->V04(objs[a2]);
+    if (c1 > 0)
+        Count_4AEA70(a1, c1);
+    if (c2 > 0)
+        Count_4AEB80(a1, c2);
+}
+
 // 0x4AD450 — record a player's stance byte and its 0..4 class, then notify
 // every object of list 0 through the item slot +0x9C.
 MATCH_FUNC(0x4AD450)

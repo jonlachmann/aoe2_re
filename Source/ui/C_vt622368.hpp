@@ -36,7 +36,7 @@ struct S622368Ent {
 };
 class S622368ObjVT {
 public:
-    virtual void V00(); virtual void V04(); virtual void V08(int a, short b);
+    virtual void V00(); virtual void V04(void* p); virtual void V08(int a, short b);
     virtual void V0C(int a, short b);
     virtual void V10(int a, short b);
     virtual void V14(int stream);
@@ -68,7 +68,7 @@ public:
     virtual void V50(int a, short b);
     virtual void V54(int a, short b);
     virtual void V58(int a, short b);
-    virtual void V5C(); virtual void V60(); virtual void V64(); virtual void V68();
+    virtual void V5C(); virtual void V60(void* p); virtual void V64(); virtual void V68();
     virtual void V6C(); virtual void V70(); virtual void V74(); virtual void V78();
     virtual void V7C(); virtual void V80(); virtual void V84(); virtual void V88();
     virtual void V8C(); virtual void V90(); virtual void V94(); virtual void V98();
@@ -365,6 +365,7 @@ public:
     void Notify_4ACFC0(short id, short cls, int a, short b);
     void Notify_4AD150(short id, short cls, int a, short b);
     int M_4AD4F0(int id, int a, int b, int c, int d);
+    void M_4AD2E0(short a1, short a2);   // +0xA0 table/list notify
     void M_4AD450(int p, char v);
     void M_4AD8B0(short i);
     void M_4AD860(S622368Item* o);
