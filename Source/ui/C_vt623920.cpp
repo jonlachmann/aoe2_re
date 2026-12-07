@@ -239,20 +239,16 @@ void C_vt623920::M_4C3CD0(S4C3Row* a2)
 // 0x4C3F70 — test whether (x,y) lies inside the +0x15EC entry square of the
 // row's +0x24 id. Entries are 0x10-byte (x,y,id,value) records; the scan uses
 // abs(x-ex) and abs(y-ey) both strictly under id. Returns 1 on a hit, 0 else.
-//
-// WIP: 96 vs 93 bytes; logic and block layout exact, only the loop-counter
-// registers rotate: original n in edi / i in esi, ours n in esi / i in edi.
-// Tried declaring i before n, n/i before the guard, and a plain member-count
-// loop (worse); the counter register pair stays swapped.
-WIP_FUNC(0x4C3F70)
+// The `0 < n` guard form reproduces the original's counter registers
+// (n in edi, i in esi) — `n > 0` swaps them.
+MATCH_FUNC(0x4C3F70)
 char C_vt623920::M_4C3F70(S4C3Row* a1, int x, int y)
 {
     int id = a1->field_24;
     if (id > -1)
     {
-        int i = 0;
-        int n = count_1c18;
-        if (n > 0)
+        int i = 0, n = count_1c18;
+        if (0 < n)
         {
             int* p = (int*)((char*)this + 0x15ec);
             for (; i < n; i++, p += 4)
