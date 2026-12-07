@@ -15,6 +15,7 @@ public:
 
     void Other_43EB90();
     void Other_43EB80();
+    int Other_43EB70();
 };
 
 void sub_43EB60();

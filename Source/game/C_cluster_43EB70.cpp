@@ -1,5 +1,13 @@
 #include "C_cluster_43EB70.hpp"
 
+// 0x43EB70 — clear the object through its init helper and return itself.
+MATCH_FUNC(0x43EB70)
+int T43EB70::Other_43EB70()
+{
+    Other_43EB90();
+    return (int)this;
+}
+
 MATCH_FUNC(0x43EB80)
 void T43EB70::Other_43EB80()
 {

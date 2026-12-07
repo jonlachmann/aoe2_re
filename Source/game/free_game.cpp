@@ -1830,14 +1830,6 @@ void __cdecl sub_43EB50()
     sub_5FD62D((void*)&sub_43EB60);
 }
 
-// 0x43EB70 — clear the object through its init helper and return itself.
-MATCH_FUNC(0x43EB70)
-int T43EB70::Other_43EB70()
-{
-    Other_43EB90();
-    return (int)this;
-}
-
 // 0x438F00 — tail-call forwarder to 0x438F10.
 extern void sub_438F10();
 MATCH_FUNC(0x438F00)
