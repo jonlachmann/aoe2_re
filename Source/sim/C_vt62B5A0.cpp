@@ -486,10 +486,37 @@ void C_vt62B5A0::M_5A1240(int a1, int a2, int a3)
     world_8c->f_68->M_58D8D0(id_9c, a2, a1, a3);
 }
 
+// 0x5A1270 / 0x5A12D0 — when the +0x1068 view exists, forward a2 to its
+// +0x40E4 sub-object entry (0x56BC40). The unused args keep the original
+// 0x10 / 0xc stack pops.
+MATCH_FUNC(0x5A1270)
+void C_vt62B5A0::M_5A1270(int a1, int a2, int a3, int a4)
+{
+    (void)a1; (void)a3; (void)a4;
+    if (view_1068)
+        view_1068->M_56BC40(a2);
+}
+
 MATCH_FUNC(0x5A12C0)
 void C_vt62B5A0::M_5A12C0(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
+}
+
+MATCH_FUNC(0x5A12D0)
+void C_vt62B5A0::M_5A12D0(int a1, int a2, int a3)
+{
+    (void)a1; (void)a3;
+    if (view_1068)
+        view_1068->M_56BC40(a2);
+}
+
+// 0x5A12F0 — forward the object's short id to the +0x68 world manager entry
+// (0x58DFD0).
+MATCH_FUNC(0x5A12F0)
+void C_vt62B5A0::M_5A12F0()
+{
+    world_8c->f_68->M_58DFD0((short)id_9c);
 }
 
 MATCH_FUNC(0x5A1310)

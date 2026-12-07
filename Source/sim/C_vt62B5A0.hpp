@@ -78,6 +78,7 @@ public:
     void M_58D8D0(int id, int a2, int a1, int a3);
     void M_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
     void M_43D7B0(int id, void* obj, int n, int a2, int a3, int a4, int a5);
+    void M_58DFD0(short id);
 };
 class TB5World {
 public:
@@ -137,6 +138,7 @@ public:
     TB5List104 list_104;          // +0x104
     char pad_105[0x1658 - 0x105];
     TB5Obj1658 obj_1658;          // +0x1658
+    void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object
 };
 class TB5Obj84 {
 public:
@@ -189,7 +191,10 @@ public:
     void M_5A1240(int a1, int a2, int a3);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
     void M_5A1CF0(int a1, int a2);
+    void M_5A1270(int a1, int a2, int a3, int a4);
     void M_5A12C0(int a, int b, int c, int d);
+    void M_5A12D0(int a1, int a2, int a3);
+    void M_5A12F0();
     void New84_5A23B0();
     void SetAttr_5A2410(short attr, float v);
     void AddAttr_5A2480(short attr, float v, char flag);
