@@ -404,6 +404,17 @@ void C_vt62B5A0::Tech_59FAD0(int a1, char flag)
         tech_102c->M_5919A5(a1);
 }
 
+MATCH_FUNC(0x59FCF0)
+// 0x59FCF0 — AI resource-site tracker feed: below threshold sends (0,0,0).
+void C_vt62B5A0::Res_59FCF0()
+{
+    float* attr = attr_a8;
+    if (attr[0x2c / 4] < g_61c584)
+        res_1674->Add_539720(0, 0, 0);
+    else
+        res_1674->Add_539720(0, (float)(short)attr[0x94 / 4], (float)(short)attr[0xa0 / 4]);
+}
+
 MATCH_FUNC(0x5A02C0)
 int S5A02C0::Check_5A02C0(int index)
 {

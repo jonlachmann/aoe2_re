@@ -124,6 +124,13 @@ public:
     int M_591B80(short idx);
     void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);
 };
+// AI resource-site tracker created at 0x59BE33 and stored at player +0x1674.
+// Minimal view: the real class body (with Add_539720) lives in free_sim.cpp.
+class S538660 {
+public:
+    void Add_539720(char skip, float x, float y);
+};
+
 class TB5List104 { public: void M_550380(int a1, int a2); };
 class TB5Obj1658 { public: void M_55EB20(int a1, int a2); void M_5603C0(int a1); void M_569DD0(int a1, int a2); };
 class TB5View {
@@ -168,7 +175,9 @@ public:
     TB5Tech* tech_102c;           // +0x102C
     char pad_1030[0x1068 - 0x1030];
     TB5View* view_1068;           // +0x1068
-    char pad_106c[0x1bd8 - 0x106c];
+    char pad_106c[0x1674 - 0x106c];
+    S538660* res_1674;            // +0x1674
+    char pad_1678[0x1bd8 - 0x1678];
     TB5Set* set_1bd8;             // +0x1BD8
     char pad_1bdc[0x1c00 - 0x1bdc];
     TB5Set* set_1c00;             // +0x1C00
@@ -184,6 +193,7 @@ public:
 
     TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
     void Tech_59FAD0(int a1, char flag);
+    void Res_59FCF0();
     int M_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
     void M_5A10F0(int a1, int a2, int a3, int a4, int a5);
