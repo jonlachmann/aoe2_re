@@ -10,6 +10,7 @@
 
 class T5DDB90;
 class C_vt622368;
+class T4AACE0Group;
 class S4AC9Sub {
 public:
     virtual void V0();
@@ -64,7 +65,7 @@ public:
     virtual void V7C(); virtual void V80(); virtual void V84(); virtual void V88();
     virtual void V8C(); virtual void V90(); virtual void V94(); virtual void V98();
     virtual void V9C(int p, char v);   // +0x9C stance change of one list item
-    int pad_04;
+    int id_4;                     // +0x04 object id
     S622368Obj* type_8;           // +0x08
     S622368Owner* owner_c;        // +0x0C (58BA90 cmd 9 notification target)
     char pad_10[0x36 - 0x10];
@@ -141,7 +142,9 @@ public:
 };
 class S622368World {
 public:
-    char pad_00[0x29];
+    char pad_00[0x10];
+    unsigned int time_10;         // +0x10 elapsed time compared to 60000 by 4AACE0
+    char pad_14[0x29 - 0x14];
     char b_29;                    // +0x29 (paused settings gate)
     char b_2a;                    // +0x2A (4ACD30 sets 2 on a lost game)
     char pad_2b[0x34 - 0x2b];
@@ -158,6 +161,7 @@ public:
     char pad_80[0xa8 - 0x80];
     float rate_a8;                // +0xA8
     S622368Obj2* Get_5EA420(int id);
+    T4AACE0Group* M_5EB0F0(int id);   // 0x5EB0F0 group record by player id
 };
 class S622368WorldVT {
 public:
@@ -305,6 +309,7 @@ public:
     char f1bfc;                   // +0x1BFC
 
     void M_4AA5D0(int a, int b, int c);
+    void M_4AACE0(char a1);        // +0x04 status-change slot
     void M_4AAE60(int a1);
     void M_4AAFC0(int a, int b, int c, int d, int e);
     void Call_4AC9F0(int v);

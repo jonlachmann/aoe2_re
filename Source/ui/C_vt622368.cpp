@@ -3,6 +3,7 @@
 #include "ui/S4ACC84.hpp"
 #include "ui/S4ACC60.hpp"
 #include "sim/C_vt627094.hpp"
+#include "sim/C_cluster_48F830.hpp"
 
 // 0x4ACB60 owner node view (its real body is in ui/free_ui.cpp; +0x158 is this link).
 class S4ACB60Node {
@@ -29,6 +30,84 @@ MATCH_FUNC(0x4AA5D0)
 void C_vt622368::M_4AA5D0(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
+}
+
+// Views for 0x4AACE0's calls: the slot +0xB0 of a list item, the slot +0x20 of
+// the two objects returned by the game object's +0x2C/+0x30 slots, and the
+// group record returned by the world's 0x5EB0F0.
+class T4AACE0Group { public: void M_46BE70(int id); };
+class S4AACE0ObjVT {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(int v);      // +0x20
+};
+class T4AACE0ItemTail {
+public:
+#define V4A(n) virtual void a##n##_0(); virtual void a##n##_1(); virtual void a##n##_2(); virtual void a##n##_3();
+    V4A(0) V4A(1) V4A(2) V4A(3) V4A(4) V4A(5) V4A(6) V4A(7) V4A(8) V4A(9) V4A(10)
+    virtual void V_B0();          // +0xB0
+    V4A(11) V4A(12) V4A(13) V4A(14) V4A(15) V4A(16) V4A(17) V4A(18) V4A(19) V4A(20)
+    V4A(21) V4A(22) V4A(23) V4A(24) V4A(25) V4A(26) V4A(27) V4A(28) V4A(29) V4A(30)
+    V4A(31) V4A(32) V4A(33) V4A(34) V4A(35) V4A(36)
+#undef V4A
+    virtual void a_45();          // +0x24C filler before the next slot
+    virtual void V_258();         // +0x258
+};
+
+// 0x4AACE0 — status-change slot (+4): adopt the new byte when it differs from
+// b_a2, keep the store even on the reject path, then on status 2 and a clear
+// b_a3 reset the game object's per-player state and walk the +0x78 list.
+MATCH_FUNC(0x4AACE0)
+void C_vt622368::M_4AACE0(char a1)
+{
+    int j;
+    char guard;
+    if (a1 == b_a2)
+        goto done;
+    guard = b_a3;
+    if (guard && a1 != 2)
+        goto done;
+    b_a2 = a1;
+    if (a1 != 2)
+        goto done;
+    if (!guard) {
+        g_6645c4->Notify_40(6, player_id, 0, 0, 0);
+        for (int i = 0; i < 9; i++) {
+            if (g_6645c4->Get_422210(i) == player_id) {
+                g_6645c4->array_1095[i] = 1;
+                if (g_6645c4->Get9AA_4217C0() && i == g_6645c4->M_422440()) {
+                    g_6645c4->M_421C70(1);
+                    g_6645c4->M_421C90(0);
+                    S4AACE0ObjVT* s = (S4AACE0ObjVT*)g_6645c4->slot_011();
+                    if (s)
+                        s->V20(2);
+                    s = (S4AACE0ObjVT*)g_6645c4->slot_012();
+                    if (s)
+                        s->V20(2);
+                }
+            }
+        }
+    }
+    if (!g_6645c4->Get9A9_4217B0() && world_8c->time_10 <= 0xea60)
+        goto done;
+    if (!list_78)
+        goto done;
+    for (j = 0; j < list_78->count; j++) {
+        S622368Item* o = list_78->items[j];
+        if (!o)
+            continue;
+        if (o->linked_78 != -1) {
+            T4AACE0Group* grp = world_8c->M_5EB0F0(o->linked_78);
+            if (grp)
+                grp->M_46BE70(o->id_4);
+        }
+        ((C_cluster_48F830*)o)->Set_52C120();
+        ((T4AACE0ItemTail*)o)->V_B0();
+        ((T4AACE0ItemTail*)o)->V_258();
+    }
+done:
+    ;
 }
 
 
