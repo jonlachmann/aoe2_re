@@ -1342,8 +1342,21 @@ public:
     char pad_20[0x1d];
     char byte_3d;                 // +0x3d
     void Hook_4097C0(int a1);     // unresolved callee at 0x4097C0
+    void Hook_409660(int a1, int a2);
     S409600* Init_409600(int a1, int a2);
+    S409600* Init_4095A0(int fd, int a2, int a3);
 };
+MATCH_FUNC(0x4095A0)
+S409600* S409600::Init_4095A0(int a1, int a2, int a3)
+{
+    this->field_18 = -1;
+    this->field_1c = -1;
+    this->byte_3d = 0;
+    *(void**)this = &g_vt_61D2C0f;
+    if (a3 != 0)
+        this->Hook_409660(a1, a2);
+    return this;
+}
 MATCH_FUNC(0x409600)
 S409600* S409600::Init_409600(int a1, int a2)
 {
