@@ -4,6 +4,45 @@
 struct T6234C8G { char pad[0x424]; short field_424; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
+#ifndef MATCHED_NATIVE   // probe TU: ctor/deleting dtor call out, guest-only
+// 0x4BD970 — construct via helper then install vtable 0x6234C8.
+extern char g_vt_6234C8;
+class Tc44B980 {
+public:
+    void Other_44B980(int a1);
+};
+class Sc4BD970 {
+public:
+    Sc4BD970* Init_4BD970(int a1);
+};
+MATCH_FUNC(0x4BD970)
+Sc4BD970* Sc4BD970::Init_4BD970(int a1)
+{
+    ((Tc44B980*)this)->Other_44B980(a1);
+    *(void**)this = &g_vt_6234C8;
+    return this;
+}
+
+// 0x4BD990 — deleting dtor (slot 0): dtor body 0x4BDB20, then free.
+extern void __cdecl sub_5F90B0(void* p);
+class Td4bdb20 {
+public:
+    void Other_4bdb20();
+};
+class Sd4BD990 {
+public:
+    Sd4BD990* D_4BD990(int flags);
+};
+MATCH_FUNC(0x4BD990)
+Sd4BD990* Sd4BD990::D_4BD990(int flags)
+{
+    ((Td4bdb20*)this)->Other_4bdb20();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+#endif
+
 // 0x4BDE70 — switch on the +0x81C mode: case 1 reads the short at +0x424 of
 // the object stored in the 0x6645C4 global, otherwise return -1. (A switch,
 // not an if: the switch form is what picks eax for the global pointer.)

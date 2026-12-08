@@ -1,7 +1,7 @@
 // C_mouseptr — the mouse-pointer object (engine name from the scoped assert
 // string "mouseptr::LoadCursors", 0x65320C). Layout evidence from
 // LoadCursors 0x48A8C0 and the matched row selectors 0x48B3C0/0x48B420
-// (free_ui.cpp, S48B3C0 view of the same object).
+// (ui/C_mouseptr.cpp, S48B3C0 view of the same object).
 #pragma once
 
 #include "Function.hpp"

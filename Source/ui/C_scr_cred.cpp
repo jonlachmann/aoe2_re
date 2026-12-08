@@ -5,6 +5,41 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td4d6a40 {
+public:
+    void Other_4d6a40();
+};
+class Sd4D6A20 {
+public:
+    Sd4D6A20* D_4D6A20(int flags);
+};
+MATCH_FUNC(0x4D6A20)
+Sd4D6A20* Sd4D6A20::D_4D6A20(int flags)
+{
+    ((Td4d6a40*)this)->Other_4d6a40();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x4D6A40 — install the vtable at 0x624770 then forward.
+extern char g_vt_624770;
+class TD6A40 {
+public:
+    void Other_4BA100();
+};
+class S4D6A40 {
+public:
+    void M_4D6A40();
+};
+MATCH_FUNC(0x4D6A40)
+void S4D6A40::M_4D6A40()
+{
+    *(void**)this = &g_vt_624770;
+    ((TD6A40*)this)->Other_4BA100();
+}
+
 // 0x4D6C00 — draw one credits line: lay it out through the pnl_lst line
 // helper, latch the 12 s end timer once the last line is on screen (and flag
 // +0x1A8 when it expires), then draw the text with a (-1, +1) shadow.

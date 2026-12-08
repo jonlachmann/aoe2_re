@@ -272,7 +272,7 @@ public:
     void Remove_482760(M6213List* list, M6213Unit* u);
     void Add_482860(M6213List* list, M6213Unit* u);
     void** Alloc_482920(int cls);
-    void Free_4829B0(M6213Pool* p, void** cell);   // matched as stdcall sub_4829B0 (free_ui)
+    void Free_4829B0(M6213Pool* p, void** cell);   // matched as stdcall sub_4829B0 (C_vt6213C0.cpp)
     void DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf* surf, unsigned char mode);
     void CacheShape_483080(struct M6213CObj* o);
     void Touch_483470(M6213Tile* t);

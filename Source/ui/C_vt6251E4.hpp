@@ -121,7 +121,11 @@ public:
     virtual void Vt_06();
     virtual void Vt_07();
     virtual void Vt_08(int a1);                          // +0x20 redraw
-    char pad_04[0x80c - 0x04];
+    char pad_04[0x78 - 0x04];
+    int field_78;                 // +0x78 active
+    char pad_7c[0x7fc - 0x7c];
+    void* field_7fc;              // +0x7FC vtable object (slot +0x14 hidden by 0x4EDC70)
+    char pad_800[0x80c - 0x800];
     T6251Btn* field_80c;          // +0x80C button, mode 0
     T6251Btn* field_810;          // +0x810 button, mode 1
     T6251Btn* field_814;          // +0x814 button, mode 2
@@ -142,7 +146,7 @@ public:
     T6251Ctl* field_8e8;          // +0x8E8
     char pad_8ec[0x8f4 - 0x8ec];
     T6251Ctl* field_8f4;          // +0x8F4
-    char pad_8f8[0x8fc - 0x8f8];
+    void* field_8f8;              // +0x8F8 object with +0x6C
     T6251Ctl* field_8fc;          // +0x8FC
     char pad_900[0x9a0 - 0x900];
     T6251Ctl* field_9a0;          // +0x9A0
@@ -154,7 +158,9 @@ public:
     char pad_9ec[0x9f8 - 0x9ec];
     void* field_9f8;              // +0x9F8 multiplayer service list (0x437950..)
     int field_9fc;                // +0x9FC
-    char pad_a00[0xc18 - 0xa00];
+    char pad_a00[0xc08 - 0xa00];
+    unsigned int field_c08;       // +0xC08 clock baseline
+    char pad_c0c[0xc18 - 0xc0c];
     int field_c18;                // +0xC18 TCP/IP service index
     char pad_c1c[0xc24 - 0xc1c];
     unsigned char field_c24;      // +0xC24 menu mode
@@ -171,6 +177,8 @@ public:
     void M_4ED310(int a1);
     void M_4ED360(int a1);
     void M_4ED630(int a1);
+    int M_4EDC70();
+    void M_4EDD40();
     void M_4EE2D0();
     void M_4EEC90();
     void M_4EEFC0();

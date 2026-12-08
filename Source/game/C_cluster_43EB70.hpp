@@ -1,5 +1,5 @@
 // C_cluster_43EB70 — the unit-grouping helper at the global 0x665660 (callers
-// in game/C_vt61E8A0, sim/C_vt62AAE0_exec, sim/C_vt629C5C use local views):
+// in game/C_vt61E8A0, sim/C_vt62AAE0, sim/C_vt629C5C use local views):
 // a 40-entry unit list (count +0x04, ids +0x08), a group count (+0xA8) with
 // per-group sizes (+0xAC) and 40-id group rows (+0x14C, 0xA0 bytes each).
 // Clear 0x43EB70/0x43EB80/0x43EB90, accessors 0x43EBB0..0x43EC20.

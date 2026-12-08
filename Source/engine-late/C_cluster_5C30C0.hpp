@@ -161,5 +161,5 @@ public:
     int Sum_5D1ED0(unsigned char tag);
     int Last_5D1F00(char a2);
     int Best_5D1F20(unsigned char tag);
-    int Get_4A2060();             // +0x1C total (ui/free_ui.cpp)
+    int Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
 };

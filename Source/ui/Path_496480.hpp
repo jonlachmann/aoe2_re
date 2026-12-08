@@ -1,5 +1,5 @@
 // Path_496480 — authoritative header for the path finder system and its
-// supporting views. Bodies live in ui/free_ui.cpp (0x494680..0x497D60 and
+// supporting views. Bodies live in ui/Path_496480.cpp (0x494680..0x497D60 and
 // Find_496480); the obstacle polygon has its own ui/Obs_496480.hpp.
 // Sys object at +0: map, obstacle list, two open sentinels, closed node
 // vectors, ignore list, hit list and search bounds. Node 0x28-byte open-list

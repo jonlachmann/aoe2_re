@@ -4,10 +4,89 @@
 #include "matched_mem.h"
 #include "ui/Obs_496480.hpp"   // authoritative obstacle-polygon class + Pt2/Box
 
-// free_ui.cpp: segment/segment intersection (cdecl, WIP there).
+// Segment/segment intersection 0x492890 (cdecl); a segment is a point pair.
 struct S492890Seg { Pt2_496480 a; Pt2_496480 b; };
 struct S492890Pt { float x, y; };
 extern char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out);
+
+// 0x492890 — cdecl segment/segment intersection: a and b are {x0,y0,x1,y1}
+// segments; on a crossing (both parameters within [-1e-7, 1+1e-7]) writes the
+// point on a to *out and returns 1. The degenerate test compares the raw
+// |den| bit pattern (as an unsigned) against 1e-7f, so only den == 0 fails it.
+// b12: VC6 sinks `na` below the den test here (original computes it before,
+// leaving only na on x87); bits-local, if/else nesting, nb precompute don't
+// stop it. `na = inv * na` after tb gets closest (63 lines).
+// WIP: same arithmetic and order; the original keeps adx/ady/oy/ox in memory
+// (frame 0x14) and only bdy/bdx/na on the x87 stack, ours enregisters
+// oy/ox/ady (frame 0xc) and evaluates na after the den test.
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x492890)
+char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
+{
+    float bdy = b->b.y - b->a.y;
+    float adx = a->b.x - a->a.x;
+    float ady = a->b.y - a->a.y;
+    float bdx = b->b.x - b->a.x;
+    float den = adx * bdy - bdx * ady;
+    float oy = a->a.y - b->a.y;
+    float ox = a->a.x - b->a.x;
+    float na = oy * bdx - ox * bdy;
+    if ((*(unsigned long*)&den & 0x7fffffff) < 1e-7f)
+        return 0;
+    float inv = 1.0f / den;
+    float ta = inv * na;
+    float tb = (oy * adx - ox * ady) * inv;
+    if (ta < -1e-7f || ta > 1.0000001f || tb < -1e-7f || tb > 1.0000001f)
+        return 0;
+    out->x = adx * ta + a->a.x;
+    out->y = (a->b.y - a->a.y) * ta + a->a.y;
+    return 1;
+}
+
+#ifndef MATCHED_NATIVE
+// 0x4929C0 — obstacle polygon ctor (new'd 0x2C bytes by 0x495A40): 16
+// points + 16 values, 8 boxes; counts the live obstacles in g_66e800.
+extern int g_66e800;
+MATCH_FUNC(0x4929C0)
+Obs_496480* Obs_496480::Init_4929C0()
+{
+    count = 0;
+    cap = 0x10;
+    pts = (Pt2_496480*)operator new(0x80);
+    vals = (int*)operator new(cap * 4);
+    hi.y = 0;
+    hi.x = 0;
+    lo.y = 0;
+    lo.x = 0;
+    nBoxes = 0;
+    capBoxes = 8;
+    boxes = (Box_4954F0*)operator new(0xa0);
+    g_66e800++;
+    return this;
+}
+
+// 0x492A30 — obstacle polygon dtor: free the boxes, points and values; the
+// last live obstacle also frees the shared g_66e804 scratch buffer.
+extern Pt2_496480* g_66e804;
+extern int g_66e808;
+MATCH_FUNC(0x492A30)
+void Obs_496480::Dtor_492A30()
+{
+    if (boxes)
+        operator delete(boxes);
+    if (pts)
+        operator delete(pts);
+    if (vals)
+        operator delete(vals);
+    if (--g_66e800 == 0) {
+        if (g_66e804) {
+            operator delete(g_66e804);
+            g_66e804 = 0;
+        }
+        g_66e808 = 0;
+    }
+}
+#endif // MATCHED_NATIVE
 
 // 0x492AA0 — reset to the axis box lo..hi: four corner points, no boxes.
 MATCH_FUNC(0x492AA0)

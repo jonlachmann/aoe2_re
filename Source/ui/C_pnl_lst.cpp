@@ -132,6 +132,24 @@ public:
 };
 extern char g_662be0[];
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td4b1310 {
+public:
+    void Other_4b1310();
+};
+class Sd4B12F0 {
+public:
+    Sd4B12F0* D_4B12F0(int flags);
+};
+MATCH_FUNC(0x4B12F0)
+Sd4B12F0* Sd4B12F0::D_4B12F0(int flags)
+{
+    ((Td4b1310*)this)->Other_4b1310();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 MATCH_FUNC(0x4B1310)
 C_vt622744_4B1310::~C_vt622744_4B1310()
 {
@@ -202,6 +220,14 @@ int C_vt622744::M_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     ((T4B1390Scb*)field_104)->slot_05(0);
     M_4B1E60(1);
     return 1;
+}
+
+// 0x4B1700 — tail-call forwarder to 0x4A0A50.
+extern void sub_4A0A50();
+MATCH_FUNC(0x4B1700)
+void __cdecl sub_4B1700()
+{
+    sub_4A0A50();
 }
 
 // 0x4B1710 — redraw the drop-down's children while it is attached, visible and
@@ -817,6 +843,27 @@ int C_vt622744::M_4B2940(int a1, int a2)
     return 0;
 }
 
+class S4BCE40 {
+public:
+    char pad_00[0xfc];
+    int Get_4BCE40();
+};
+// 0x4B26F0 / 0x4B29F0 / 0x4B2A50 — zero-argument forwarders through the
+// +0x100 child pointer, zero when the child is absent.
+class Sc4B26F0 {
+public:
+    char pad_00[0x100];
+    S4BCE40* field_100;           // +0x100
+    int M_4B26F0();
+};
+MATCH_FUNC(0x4B26F0)
+int Sc4B26F0::M_4B26F0()
+{
+    if (this->field_100)
+        return this->field_100->Get_4BCE40();
+    return 0;
+}
+
 // 0x4B2710 — return the +0x100 owner's 0x4BCE60 row word, or 0 when no owner.
 MATCH_FUNC(0x4B2710)
 int C_vt622744::M_4B2710()
@@ -908,6 +955,26 @@ void C_vt622744::M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next)
         ((C_vt621F6C*)field_f8)->slot_53(0, 0);
 }
 
+class S4B27F0Node {
+public:
+    char pad_00[0x174];
+    int field_174;
+};
+
+class S4B27F0 {
+public:
+    char pad_00[0x100];
+    S4B27F0Node* field_100;
+    void Set_4B27F0(int v);
+};
+
+MATCH_FUNC(0x4B27F0)
+void S4B27F0::Set_4B27F0(int v)
+{
+    if (field_100 != 0)
+        field_100->field_174 = v;
+}
+
 // 0x4B2810 — store the row base word at +0x10C, then when the +0x100 owner is
 // present reset its +0x104 word via 0x4BCEB0 and, if the +0xF8 node chain
 // exists, dispatch owner slot +0x11C with the row: its returned pointer goes to
@@ -923,6 +990,24 @@ void C_vt622744::M_4B2810(int v)
             ((C_pnl_lst*)field_f8)->slot_63(
                 (int)((C_pnl_lst*)field_100)->slot_71(v), 0);
     }
+}
+
+class Tc4BD5B0 {
+public:
+    int Other_4BD5B0(int a1);
+};
+class Sc4B2AB0 {
+public:
+    char pad_00[0x100];
+    Tc4BD5B0* field_100;          // +0x100
+    int M_4B2AB0(int a1);
+};
+MATCH_FUNC(0x4B2AB0)
+int Sc4B2AB0::M_4B2AB0(int a1)
+{
+    if (this->field_100)
+        return this->field_100->Other_4BD5B0(a1);
+    return 0;
 }
 
 // 0x4B2AD0 — clear through the +0x100 owner's slot +0x120, then re-seat the row
@@ -969,6 +1054,75 @@ MATCH_FUNC(0x4B2A90)
 int C_vt622744::M_4B2A90()
 {
     return field_100 ? ((S4BD5A0*)field_100)->M_4BD5A0() : 0;
+}
+
+// 0x4B29D0 — one-argument call on the field at +0x100, zero when null.
+class Tc4BD310 {
+public:
+    int Other_4BD310(int a1);
+};
+class Sc4B29D0 {
+public:
+    char pad_00[0x100];
+    Tc4BD310* field_100;          // +0x100
+    int M_4B29D0(int a1);
+};
+MATCH_FUNC(0x4B29D0)
+int Sc4B29D0::M_4B29D0(int a1)
+{
+    if (this->field_100)
+        return this->field_100->Other_4BD310(a1);
+    return 0;
+}
+
+class Sc4B29F0 {
+public:
+    char pad_00[0x100];
+    C_pnl_lst* field_100;         // +0x100
+    int M_4B29F0();
+};
+MATCH_FUNC(0x4B29F0)
+int Sc4B29F0::M_4B29F0()
+{
+    if (this->field_100)
+        return this->field_100->M_4BD3E0();
+    return 0;
+}
+
+class Tc4BD400 {
+public:
+    int Other_4BD400(int a1);
+};
+class Sc4B2A10 {
+public:
+    char pad_00[0x100];
+    Tc4BD400* field_100;          // +0x100
+    int M_4B2A10(int a1);
+};
+MATCH_FUNC(0x4B2A10)
+int Sc4B2A10::M_4B2A10(int a1)
+{
+    if (this->field_100)
+        return this->field_100->Other_4BD400(a1);
+    return 0;
+}
+
+class Tc4BD430 {
+public:
+    int Other_4BD430(int a1);
+};
+class Sc4B2A30 {
+public:
+    char pad_00[0x100];
+    Tc4BD430* field_100;          // +0x100
+    int M_4B2A30(int a1);
+};
+MATCH_FUNC(0x4B2A30)
+int Sc4B2A30::M_4B2A30(int a1)
+{
+    if (this->field_100)
+        return this->field_100->Other_4BD430(a1);
+    return 0;
 }
 
 MATCH_FUNC(0x4B2A50)
@@ -1038,10 +1192,55 @@ void C_pnl_lst::DrawHighlight_4B6560()
     field_20->Unlock_45FE10(0x653734);
 }
 
+class S4BSetBulk {
+public:
+    void SetInt_4B4600(int v);
+    void SetInt_4B5A00(int v);
+    void SetInt_4B67D0(int v);
+    void SetInt_4B6880(int v);
+    void SetInt_4B7840(int v);
+};
+
+MATCH_FUNC(0x4B67D0)
+void S4BSetBulk::SetInt_4B67D0(int v)
+{
+    *(int*)((char*)this + 0x1bc) = v;
+}
+
+class S4BGetBulk {
+public:
+    int Get_4B67E0();
+    int Get_4B7830();
+};
+
+MATCH_FUNC(0x4B67E0)
+int S4BGetBulk::Get_4B67E0()
+{
+    return *(int*)((char*)this + 0x1bc);
+}
+
 MATCH_FUNC(0x4B6840)
 int C_pnl_lst::M_4B6840(int v)
 {
     return sub_4BCF50(v) >= 0;
+}
+
+MATCH_FUNC(0x4BCE40)
+int S4BCE40::Get_4BCE40()
+{
+    return *(short*)((char*)this + 0xfc);
+}
+
+class S4BCE50 {
+public:
+    char pad_00[0xfe];
+    int Get_4BCE50();
+};
+
+MATCH_FUNC(0x4BCE50)
+int S4BCE50::Get_4BCE50()
+{
+    return *(short*)((char*)this + 0xfe);
 }
 
 // 0x4BCE60 — sign-extended read of the +0x104 row word.
@@ -1049,6 +1248,28 @@ MATCH_FUNC(0x4BCE60)
 int C_pnl_lst::M_4BCE60()
 {
     return field_104;
+}
+
+class S4BCE90 {
+public:
+    char pad_00[0x102];
+    void Set_4BCE90(unsigned short v);
+};
+MATCH_FUNC(0x4BCE90)
+void S4BCE90::Set_4BCE90(unsigned short v)
+{
+    *(unsigned short*)((char*)this + 0x102) = v;
+}
+
+class S4BCEA0 {
+public:
+    char pad_00[0x100];
+    void Set_4BCEA0(unsigned short v);
+};
+MATCH_FUNC(0x4BCEA0)
+void S4BCEA0::Set_4BCEA0(unsigned short v)
+{
+    *(unsigned short*)((char*)this + 0x100) = v;
 }
 
 MATCH_FUNC(0x4BCEB0)
@@ -1079,6 +1300,14 @@ void C_pnl_lst::M_4BCED0(int a1)
     Other_4BBD30(1);
 }
 #pragma function(strcmp)
+
+// 0x4BCE70 — stdcall forwarder to 0x4BCEB0.
+extern int __stdcall sub_4BCEB0(__int16 a1);
+MATCH_FUNC(0x4BCE70)
+int __stdcall sub_4BCE70(__int16 a1)
+{
+    return sub_4BCEB0(a1);
+}
 
 // 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
 MATCH_FUNC(0x4BCE80)
@@ -1124,6 +1353,45 @@ void C_pnl_lst::M_4BAE20(int* a1, short a2)
         a1++;
         a2--;
     }
+}
+
+class Td4b59f0 {
+public:
+    void Other_4b59f0();
+};
+class Sd4B59D0 {
+public:
+    Sd4B59D0* D_4B59D0(int flags);
+};
+MATCH_FUNC(0x4B59D0)
+Sd4B59D0* Sd4B59D0::D_4B59D0(int flags)
+{
+    ((Td4b59f0*)this)->Other_4b59f0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x4B59F0 — install the vtable at 0x622B50 and forward to 0x4BA100.
+class T4BA100 {
+public:
+    void Other_4BA100();
+};
+class S4B59F0 {
+public:
+    void M_4B59F0();
+};
+MATCH_FUNC(0x4B59F0)
+void S4B59F0::M_4B59F0()
+{
+    *(void**)this = (void*)0x622B50;
+    ((T4BA100*)this)->Other_4BA100();
+}
+
+MATCH_FUNC(0x4B5A00)
+void S4BSetBulk::SetInt_4B5A00(int v)
+{
+    *(int*)((char*)this + 0x1a8) = v;
 }
 
 // 0x4B5A10 — set the +0x19C display mode from the seven-case argument, forward
@@ -1330,6 +1598,27 @@ void C_pnl_lst::M_4BBBD0(int a1, unsigned char a2)
         field_188 = 0;
     field_170 = a2;
     slot_08(1);
+}
+
+class S4B6860 {
+public:
+    char pad_00[0x1c0];
+    int field_1c0;
+    unsigned char field_1c4;
+    void Set_4B6860(int a, unsigned char b);
+};
+
+MATCH_FUNC(0x4B6860)
+void S4B6860::Set_4B6860(int a, unsigned char b)
+{
+    field_1c0 = a;
+    field_1c4 = b;
+}
+
+MATCH_FUNC(0x4B6880)
+void S4BSetBulk::SetInt_4B6880(int v)
+{
+    *(int*)((char*)this + 0x1c8) = v;
 }
 
 // 0x4BA190 — the sixteen-argument sibling of 0x4BA250: same 0x4A0460 seed and
@@ -1730,6 +2019,46 @@ int __stdcall sub_4A1D50(int a1, int a2, int* a3)
     return a1 >= a3[0] && a1 <= a3[2] && a2 >= a3[1] && a2 <= a3[3];
 }
 
+class S4BD7C0 {
+public:
+    int field_0;
+    int field_4;
+    int field_8;
+    S4BD7C0* Init_4BD7C0(int a, int b, int c);
+};
+
+class Tc4BD7A0 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vat_20(int v);
+    char pad_04[0x1a4 - 4];
+    int field_1a4;
+    void Other_4BD7A0(int v);
+};
+
+MATCH_FUNC(0x4BD7A0)
+void Tc4BD7A0::Other_4BD7A0(int v)
+{
+    field_1a4 = v;
+    Vat_20(1);
+}
+
+MATCH_FUNC(0x4BD7C0)
+S4BD7C0* S4BD7C0::Init_4BD7C0(int a, int b, int c)
+{
+    field_0 = a;
+    field_4 = b;
+    field_8 = c;
+    return this;
+}
+
 // 0x4D6A50 — text setter: run 0x4BA5C0 with the incoming string and a zero
 // index, then clear the +0x1B0 interval, +0x1AC stamp and +0x1A8 gate in that
 // descending order and return 0x4BA5C0's result. One stack argument (`ret 4`).
@@ -1846,6 +2175,29 @@ int C_pnl_lst::M_4BD310(int index)
     Other_4BBD30(1);
     slot_08(1);
     return 1;
+}
+
+// sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
+// dword equals the arg (following +0x24), or -1.
+class S4BD400 {
+public:
+    char pad_00[0xf8];
+    char* list_f8;
+    int M_4BD400(int v);
+};
+
+MATCH_FUNC(0x4BD400)
+int S4BD400::M_4BD400(int v)
+{
+    char* n = list_f8;
+    int i = 0;
+    while (n != 0) {
+        if (*(int*)(n + 8) == v)
+            return i;
+        n = *(char**)(n + 0x24);
+        i++;
+    }
+    return -1;
 }
 
 // 0x4BD430 — index of the first line whose text equals text, or -1.

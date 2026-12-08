@@ -1,4 +1,4 @@
-// T463320 — player profile record (methods 0x463320..0x464580), moved out
+// T463320 — player profile record (methods 0x463320..0x464610), moved out
 // of free_gfx.cpp. Layout and notes: gfx/T463320.hpp.
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -462,3 +462,49 @@ int T463320::M_464580()
         return items_10c[i]->M_463300();
     return -1;
 }
+
+// ---- 0x4645A0 / 0x464610: game-setup read-back / apply through the game
+// object g_6645c4 (formerly matched as C_global_6645C4 methods in
+// game/C_global_6645C4.cpp; T464FD0 calls them on its T463320 items).
+// Guest-only: slot_134 is passed to the game object as a 32-bit int.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+
+// 0x4645A0 — read-back counterpart of 0x464610: run 0x5BAC30 on +0x134, then
+// copy the game object's +0x9B3/+0x9BE ints, the nine +0x9C0 bytes and
+// condition CA into +0x11C/+0x120/+0x128[]/+0x13C.
+MATCH_FUNC(0x4645A0)
+void T463320::Other_4645A0()
+{
+    g_6645c4->M_5BAC30((int)slot_134);
+    field_11c = g_6645c4->Get9B3_4219F0();
+    field_120 = g_6645c4->Get9BE_4219E0();
+    for (int i = 0; i < 9; i++)
+    {
+        flags_128[i] = g_6645c4->GetIndexed9C0_421A00(i);
+    }
+    b_13c = g_6645c4->GetCA_421D60();
+}
+
+// 0x464610 — sync the game object's read/write bytes and nine-cell table:
+// read +0x123D/+0x123E (0x5BB140/0x5BB150), run 0x5BAB10 on +0x134, write the
+// two bytes back (0x5BB1E0/0x5BB1F0), set +0x9B3/+0x9BE from +0x11C/+0x120
+// (0x421B90/0x421C20), copy +0x128[0..8] into the +0x9C0 table (0x421C30,
+// zero-extended), and condition CA from +0x13C (0x421D90).
+MATCH_FUNC(0x464610)
+void T463320::Other_464610()
+{
+    unsigned char a = g_6645c4->Get_5BB140();
+    unsigned char b = g_6645c4->Get_5BB150();
+    g_6645c4->M_5BAB10((int)slot_134);
+    g_6645c4->SetByte_5BB1E0(a);
+    g_6645c4->SetByte_5BB1F0(b);
+    g_6645c4->Set9B3_421B90(field_11c);
+    g_6645c4->Set9BE_421C20(field_120);
+    for (int i = 0; i < 9; i++)
+    {
+        g_6645c4->Set_421C30(i, (unsigned char)flags_128[i]);
+    }
+    g_6645c4->ConditionCA_421D90(b_13c);
+}
+#endif

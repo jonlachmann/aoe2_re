@@ -146,7 +146,7 @@ public:
                       unsigned char mask);
     char HasWallOrGate_485ED0(int x, int y);
     void Expand_485F50(int x, int y, C_cluster_483790_Node* parent, unsigned char dir,
-                       char diag);            // matched as S485F50 (free_ui.cpp)
+                       char diag);            // matched as S485F50 (C_cluster_483790.cpp)
     // +0x60: free-node list sentinel (its next field is freeNodes, +0x80)
     C_cluster_483790_Node* Spare() { return (C_cluster_483790_Node*)((char*)this + 0x60); }
     char Passable_4861C0(int x, int y);

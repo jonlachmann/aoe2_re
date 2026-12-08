@@ -1,6 +1,7 @@
 #include "C_vt6213C0.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "matched_mem.h"
+#include "ui/S47GetBulk.hpp"
 #include <math.h>
 
 
@@ -82,6 +83,25 @@ Sd47B820* Sd47B820::D_47B820(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x47C1F0/0x47C200 — map flag bytes +0x8ECD/+0x8ECE (local setter view).
+class S47SetBulk {
+public:
+    void SetByte_47C1F0(unsigned char v);
+    void SetByte_47C200(unsigned char v);
+};
+
+MATCH_FUNC(0x47C1F0)
+void S47SetBulk::SetByte_47C1F0(unsigned char v)
+{
+    *(unsigned char*)((char*)this + 0x8ecd) = v;
+}
+
+MATCH_FUNC(0x47C200)
+void S47SetBulk::SetByte_47C200(unsigned char v)
+{
+    *(unsigned char*)((char*)this + 0x8ece) = v;
 }
 
 // 0x47C740 — mark every tile in the (normalised, clamped) rectangle dirty
@@ -401,6 +421,13 @@ void C_vt6213C0::AddPair_47D1C0(M6213Pair* list, int a, int b)
     list[n].a = a;
     list[n].b = b;
     list[0].a = n;
+}
+
+// 0x47D9E0 — map tile rows (+0x8E8C).
+MATCH_FUNC(0x47D9E0)
+int S47GetBulk::Get_47D9E0()
+{
+    return *(int*)((char*)this + 0x8e8c);
 }
 
 // 0x47DA10 — one elevation smoothing pass over [x0..x1]x[y0..y1] grown by
@@ -1377,6 +1404,40 @@ void** C_vt6213C0::Alloc_482920(int cls)
         }
     }
     return c;
+}
+
+// sub_4829B0 (VA 0x4829B0) - stdcall: pushes node's +0x18 onto b's front,
+// stores b as the new +0x18 head, and increments +0x28.
+struct S4829B0 {
+    char pad_00[0x18];
+    void* field_18;
+    char pad_1C[0x28 - 0x1C];
+    int field_28;
+};
+MATCH_FUNC(0x4829B0)
+extern "C" void __stdcall sub_4829B0(S4829B0* node, void** head)
+{
+    *head = node->field_18;
+    node->field_18 = head;
+    node->field_28++;
+}
+
+// sub_4829D0 (VA 0x4829D0) - stdcall: clears the four dwords at
+// p+0x34..+0x40.
+struct S4829D0 {
+    char pad_00[0x34];
+    int field_34;
+    int field_38;
+    int field_3c;
+    int field_40;
+};
+MATCH_FUNC(0x4829D0)
+extern "C" void __stdcall sub_4829D0(S4829D0* p)
+{
+    p->field_34 = 0;
+    p->field_38 = 0;
+    p->field_3c = 0;
+    p->field_40 = 0;
 }
 
 // 0x4829F0 — the object of a tile's list with type +0x10 == id (and owner

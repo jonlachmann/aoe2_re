@@ -48,3 +48,41 @@ void C_cluster_4B8B20::M_4B8B20(int a1)
     M_4B8A80();
     slot_008(1);
 }
+
+class S4B8C30 {
+public:
+    char pad_00[0x10c];
+    void Set_4B8C30(int a, int b, int c, int d, int e);
+};
+MATCH_FUNC(0x4B8C30)
+void S4B8C30::Set_4B8C30(int a, int b, int c, int d, int e)
+{
+    *(int*)((char*)this + 0x10c) = a;
+    *(int*)((char*)this + 0x110) = b;
+    *(int*)((char*)this + 0x114) = c;
+    *(int*)((char*)this + 0x118) = d;
+    *(int*)((char*)this + 0x11c) = e;
+}
+
+class S4B8C70 {
+public:
+    char pad_00[0x1bc];
+    void Set_4B8C70(int a, unsigned char b, unsigned char c,
+                    unsigned char d, unsigned char e, unsigned char f,
+                    unsigned char g);
+};
+MATCH_FUNC(0x4B8C70)
+void S4B8C70::Set_4B8C70(int a, unsigned char b, unsigned char c,
+                          unsigned char d, unsigned char e, unsigned char f,
+                          unsigned char g)
+{
+    *(int*)((char*)this + 0x1bc) = a;
+    *(unsigned char*)((char*)this + 0x1c0) = b;
+    *(unsigned char*)((char*)this + 0x1c1) = c;
+    *(unsigned char*)((char*)this + 0x1c2) = d;
+    *(unsigned char*)((char*)this + 0x1c3) = e;
+    *(unsigned char*)((char*)this + 0x1c4) = f;
+    *(unsigned char*)((char*)this + 0x1c5) = g;
+}
+
+

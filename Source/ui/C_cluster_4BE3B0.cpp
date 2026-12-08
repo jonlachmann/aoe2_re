@@ -1,5 +1,6 @@
 #include "C_cluster_4BE3B0.hpp"
 #include <string.h>
+#include "matched_mem.h"
 
 extern T4BE3B0Node* g_73facc;
 
@@ -150,6 +151,172 @@ extern int g_73fe38;
 extern int g_73fe3c;
 extern int g_73fe40;
 extern int __cdecl sub_5FE04F(int fd, void* buf, int n);              // _write
+
+// 0x4BE490 — locate a resource through the matched 0x4BE3B0 lookup, which
+// fills (fd, pos, inline, size) into the dead parameter slots. Inline hit:
+// *a3 = 0, return pos + inline. Otherwise *a3 = 1, allocate size bytes
+// (0x5F8F80), _lseek(fd, pos, 0) and _read(fd, p, size); return p only when
+// the read returned size. *a4 receives size on both hit paths.
+extern int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5,
+                              int* a6);
+extern int __cdecl sub_5FDFB5(int a1, int a2, int a3);
+extern int __cdecl sub_5FDADE(int a1, int a2, int a3);
+
+MATCH_FUNC(0x4BE490)
+int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
+{
+    int fd, pos, inl, size;
+    int p;
+    *a3 = -1;
+    *a4 = 0;
+    if (!sub_4BE3B0(a1, a2, &fd, &pos, &inl, &size))
+        return 0;
+    if (inl)
+    {
+        *a3 = 0;
+        p = pos + inl;
+        *a4 = size;
+    }
+    else
+    {
+        *a3 = 1;
+        p = (int)sub_5F8F80(size);
+        *a4 = size;
+        if (!p)
+            return p;
+        sub_5FDFB5(fd, pos, 0);
+        if (sub_5FDADE(fd, p, size) != size)
+            return 0;
+    }
+    return p;
+}
+
+extern void __cdecl sub_5F90B0(void* p);
+// 0x4BE650 — load one animation resource: locate the record through
+// 0x4BE490(tag,id,&tag,&id); if found, fopen the name (0x5FCE01), and when
+// id > 0 read id bytes into the record (0x5FFC19) and rewind (0x5FFB8D),
+// then fclose. tag == 1 frees the record; returns whether the file opened.
+extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                    // fclose
+extern int __cdecl sub_5FFC19(void* buf, int size, int count, void* f);
+extern int __cdecl sub_5FFB8D(void* f, int offset, int origin);
+
+MATCH_FUNC(0x4BE650)
+int __cdecl sub_4BE650(int tag, int id, char* name)
+{
+    int p = sub_4BE490(tag, id, &tag, &id);
+    void* f;
+    if (!p)
+        return p;
+    f = sub_5FCE01(name, (char*)ADDR(0x65399c));
+    if (!f)
+        goto release;
+    if (id > 0)
+    {
+        sub_5FFC19((void*)p, id, 1, f);
+        sub_5FFB8D(f, 0, 0);
+    }
+    sub_5FCD00(f);
+release:
+    if (tag == 1)
+        sub_5F90B0((void*)p);
+    return f != 0;
+}
+
+// 0x4BE6D0 — guarded indirect call through the global 0x61C11C function pointer.
+extern int (__stdcall* g_61C11C)(int a1, int a2, int a3);
+MATCH_FUNC(0x4BE6D0)
+int __cdecl sub_4BE6D0(int a1, int a2)
+{
+    if (a1 && a2 > 0)
+        return g_61C11C(a1, a2, 0x4000);
+    return 0;
+}
+
+// 0x4BE760 — allocate the +0x73FE18..+0x73FE3C global table: reserve a1/a2
+// bytes, install the two 0x10000-byte blocks, zero the counters and return the
+// allocation size (also on failure).
+extern int __cdecl sub_5FDCD4(int a1, int a2);
+extern int __cdecl sub_5FDFB5(int a1, int a2, int a3);
+extern int __cdecl sub_5FDFA4(int a1);
+extern unsigned char g_73fe30;
+extern int g_73fe28;
+extern int g_73fe34;
+extern int g_73fe2c;
+extern int g_73fe38;
+extern int g_73fe24;
+extern int g_73fe1c;
+extern int g_73fe3c;
+extern int g_73fe18;
+
+MATCH_FUNC(0x4BE760)
+int __cdecl sub_4BE760(int a1, int a2)
+{
+    int r = sub_5FDCD4(a1, a2);
+    if (r < 0)
+        return r;
+    g_73fe30 = 2;
+    g_73fe28 = 0;
+    void* h = sub_5F8FF0(0x10000, 1);
+    g_73fe34 = (int)h;
+    g_73fe2c = (int)h;
+    g_73fe38 = 0;
+    g_73fe24 = 0;
+    g_73fe1c = r;
+    sub_5FDFB5(r, 0, 2);
+    int v = sub_5FDFA4(r);
+    g_73fe3c = v;
+    g_73fe18 = 0;
+    sub_5FDFB5(r, 0, 0);
+    return r;
+}
+
+// 0x4BE860 — close/clean the 0x73FE18 file cache: when the ready byte is 1 and
+// the +0x24 handle is live, run the 0x440F90(handle,0,0,1) probe (a result of 2
+// marks +0x40), release through 0x4437F0, set +0x1C to -1 and free the three
+// +0x24/+0x34/+0x38 blocks, then hand `a1` to 0x5FDA2B and return its result.
+extern int __cdecl sub_440F90(int a1, int a2, int a3, int a4);
+extern int __cdecl sub_5F90B0(int a1);   // overload: int-handle callers
+extern int __cdecl sub_5FDA2B(int a1);
+extern void __cdecl sub_4437F0(int a1);
+
+MATCH_FUNC(0x4BE860)
+int __cdecl sub_4BE860(int a1)
+{
+    extern unsigned char g_73fe30;
+    extern int g_73fe24;
+    extern int g_73fe34;
+    extern int g_73fe38;
+    extern int g_73fe1c;
+    if (a1 >= 0)
+    {
+        if (g_73fe30 == 1 && g_73fe24 != 0)
+        {
+            int r = sub_440F90(g_73fe24, 0, 0, 1);
+            if (r == 2)
+                *(int*)ADDR(0x73fe40) = 1;
+            sub_4437F0(g_73fe24);
+        }
+        g_73fe1c = -1;
+        if (g_73fe34 != 0)
+        {
+            sub_5F90B0(g_73fe34);
+            g_73fe34 = 0;
+        }
+        if (g_73fe24 != 0)
+        {
+            sub_5F90B0(g_73fe24);
+            g_73fe24 = 0;
+        }
+        if (g_73fe38 != 0)
+        {
+            sub_5F90B0(g_73fe38);
+            g_73fe38 = 0;
+        }
+        return sub_5FDA2B(a1);
+    }
+    return a1;
+}
 
 // 0x4BE920 — plain _read of n bytes and drop the 0x73FE3C remaining count
 // (no compressed-mode handling).

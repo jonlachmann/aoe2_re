@@ -118,6 +118,21 @@ void S4B3740::M_4B3740(int a1, int a2)
     ((VT4B3740*)*(void**)this)->slot_20(1);
 }
 
+// 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
+extern void* (__stdcall *g_61C370)(int a1, int a2);
+class T4B3120Target {
+public:
+    void* Hook_4B3950(int a1, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x4B3120)
+void* __stdcall sub_4B3120(int a1, int a2, int a3, int a4)
+{
+    void* p = g_61C370(a1, -0x15);
+    if (p)
+        return ((T4B3120Target*)p)->Hook_4B3950(a1, a2, a3, a4);
+    return 0;
+}
+
 MATCH_FUNC(0x4B32F0)
 void C_pnl_edit::M_4B32F0(int a1)
 {
@@ -232,6 +247,23 @@ void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)
     MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
 
+#endif
+
+// 0x4B3550 — when the id argument is 0xF029, cancel the timer on the object
+// and re-run the 4B2F30 cleanup.
+extern int (__stdcall *g_61C314)(void* a1, int a2);
+MATCH_FUNC(0x4B3550)
+void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
+{
+    if (a3 == 0xF029)
+    {
+        g_61C314((void*)a1, 0xF029);
+        sub_4B2F30(a1, 1);
+    }
+}
+
+#ifndef MATCHED_NATIVE
+
 // 0x4B3580 — geometry for the static-text edit: forward the four origin/size
 // words to the matched 4A0630, then if the +0xF8 window exists move it into
 // the panel box (+0x160 border, +0x0C/+0x10 origin, +0x14/+0x18 extent) with
@@ -284,6 +316,23 @@ int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
     return field_160;
 }
 
+#endif
+
+// 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
+// non-null, notify the 0x61C2F4 callback with kind 0x282 and count
+// (a2 != 0) + 1.
+extern int __stdcall sub_5ED9FA(int a1);
+extern int (__stdcall *g_61C2F4)(void* hwnd, int msg, void* w, void* l);  // SendMessageA
+MATCH_FUNC(0x4B2F30)
+void __cdecl sub_4B2F30(void* a1, int a2)
+{
+    void* p = (void*)sub_5ED9FA((int)a1);
+    if (p != 0)
+        g_61C2F4(p, 0x282, (void*)((a2 != 0) + 1), 0);
+}
+
+#ifndef MATCHED_NATIVE
+
 MATCH_FUNC(0x4B2F60)
 int C_pnl_edit::M_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                          short maxlen, char* text, int style, int a11)
@@ -327,6 +376,24 @@ int C_pnl_edit::M_4B2F60(void* area, void* parent, int x, int y, int w, int h, i
     return 1;
 }
 #endif
+
+// sub_4B3830 (VA 0x4B3830) - member: stores three args at +0x168, +360, +364.
+class S4B3830 {
+public:
+    char pad_00[0x168];
+    int field_a;
+    int field_b;
+    int field_c;
+    void M_4B3830(int a, int b, int c);
+};
+
+MATCH_FUNC(0x4B3830)
+void S4B3830::M_4B3830(int a, int b, int c)
+{
+    field_a = a;
+    field_b = b;
+    field_c = c;
+}
 
 // 0x4B3860 — four-argument panel-edit dispatcher. When the guard chain
 // (+0xF8, +0x6C, +0x70 set, +0x108 clear) passes, switch on a2:

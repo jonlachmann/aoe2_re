@@ -99,3 +99,32 @@ int C_cluster_4B7720::M_4B7720()
         return *(int*)p;
     return 0;
 }
+
+class S4BGetBulk {
+public:
+    int Get_4B67E0();
+    int Get_4B7830();
+};
+
+MATCH_FUNC(0x4B7830)
+int S4BGetBulk::Get_4B7830()
+{
+    return *(int*)((char*)this + 0x300);
+}
+
+class S4BSetBulk {
+public:
+    void SetInt_4B4600(int v);
+    void SetInt_4B5A00(int v);
+    void SetInt_4B67D0(int v);
+    void SetInt_4B6880(int v);
+    void SetInt_4B7840(int v);
+};
+
+MATCH_FUNC(0x4B7840)
+void S4BSetBulk::SetInt_4B7840(int v)
+{
+    *(int*)((char*)this + 0x300) = v;
+}
+
+

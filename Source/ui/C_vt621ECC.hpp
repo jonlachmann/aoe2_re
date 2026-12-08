@@ -1,7 +1,7 @@
 // C_vt621ECC — growable pointer array (vtable 0x621ECC): items +0x04, count
 // +0x08, capacity +0x0C, grow step +0x10, locked flag +0x14. Each item keeps
 // a back-pointer to its slot at +0x58 (refreshed on swap-remove). The
-// per-item virtual call 0x49A670 is matched in free_ui.cpp (S49A670).
+// per-item virtual call 0x49A670 is matched in ui/C_vt621ECC.cpp (S49A670 view).
 // Authoritative header; the bodies live in ui/C_vt621ECC.cpp.
 #pragma once
 

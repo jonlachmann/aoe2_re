@@ -457,7 +457,6 @@ extern char g_vt_61E8A0[0x1000];
 extern char g_vt_621028[0x1000];
 extern char g_vt_621F64f[0x1000];
 extern char g_vt_622F54[0x1000];
-extern char g_vt_6234C8[0x1000];
 extern char g_vt_623AE4[0x1000];
 extern char g_vt_623BA8[0x1000];
 extern char g_vt_624770[0x1000];
@@ -920,7 +919,6 @@ extern "C" void SyncGuestGlobals()
     memcpy(g_vt_61E8A0, im + 0x21E8A0, 0x1000);
     memcpy(g_vt_621028, im + 0x221028, 0x1000);
     memcpy(g_vt_622F54, im + 0x222F54, 0x1000);
-    memcpy(g_vt_6234C8, im + 0x2234C8, 0x1000);
     memcpy(g_vt_623AE4, im + 0x223AE4, 0x1000);
     memcpy(g_vt_623BA8, im + 0x223BA8, 0x1000);
     memcpy(g_vt_624770, im + 0x224770, 0x1000);

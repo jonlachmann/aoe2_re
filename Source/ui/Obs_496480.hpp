@@ -1,7 +1,6 @@
 // Obs_496480 — authoritative header for the path finder's obstacle polygon.
-// Bodies live in ui/free_ui.cpp (4929C0/492A30/.../493780/4937A0) and
-// ui/C_cluster_493710.cpp (the ray/box/polygon helpers), which both include
-// this header. Points +0x00/+0x04 (cap +0x08, per-point values +0x0C), bounds
+// Bodies live in ui/C_cluster_493710.cpp (ctor/dtor 4929C0/492A30, the
+// ray/box/polygon helpers, 493780/4937A0); ui/Path_496480.cpp uses it too. Points +0x00/+0x04 (cap +0x08, per-point values +0x0C), bounds
 // lo +0x10 / hi +0x18, and an axis-box list +0x20/+0x28 (0x14-byte records).
 #pragma once
 

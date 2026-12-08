@@ -1,7 +1,8 @@
 // C_pool_487760 — fixed-size element pool: blocks of per_block elements
 // (0x4876F0 allocates a block's storage, 0x487710 appends it to the block
 // list) and a free-pointer stack at +0x14. 0x487740 (configure size/count/zero
-// flag) and 0x487860 (push a free pointer) are still in Source/ui/free_ui.cpp.
+// flag), 0x487860 (push a free pointer) and 0x487880 (block-chain deleting
+// dtor) are on local views below.
 #include "Function.hpp"
 
 class T487760Block {
@@ -45,6 +46,44 @@ bool T487760Block::Init_4876F0(int size, int count)
     return true;
 }
 
+// sub_487710 (VA 0x487710) - member: appends node at the tail of the +4 list.
+// The object is itself the head node: the walk starts at `this`, and the
+// empty-list store `[ecx+4]` is the same `p->next = node` with p == this.
+class S487710 {
+public:
+    char pad_00[4];
+    S487710* field_4;
+    void Append_487710(S487710* node);
+};
+
+MATCH_FUNC(0x487710)
+void S487710::Append_487710(S487710* node)
+{
+    S487710* p = this;
+    while (p->field_4)
+        p = p->field_4;
+    p->field_4 = node;
+}
+
+// 0x487740 — configure element size, per-block count and the zero-fill flag.
+class S487740 {
+public:
+    char pad_00[4];
+    int field_4;
+    int field_8;
+    char pad_0c[0x18 - 0x0c];
+    unsigned char field_18;
+    bool Set_487740(int a, int b, unsigned char c);
+};
+MATCH_FUNC(0x487740)
+bool S487740::Set_487740(int a, int b, unsigned char c)
+{
+    field_4 = a;
+    field_8 = b;
+    field_18 = c;
+    return true;
+}
+
 // 0x487760 — pop an element; when the free stack is empty grow it (inline
 // Reserve: the per_block argument is loaded before free_cap), allocate a new
 // block and push all its elements. Zero-fills when +0x18 is set.
@@ -76,3 +115,41 @@ void* C_pool_487760::Alloc_487760()
     return r;
 }
 #pragma function(memset)
+
+// sub_487860 (VA 0x487860) - member: appends the arg to the pointer array at
+// +0x14 using the count at +0xc.
+class S487860 {
+public:
+    char pad_00[0xc];
+    int count_c;
+    char pad_10[0x14 - 0x10];
+    int* arr_14;
+    void M_487860(int v);
+};
+
+MATCH_FUNC(0x487860)
+void S487860::M_487860(int v)
+{
+    arr_14[count_c] = v;
+    count_c++;
+}
+
+// 0x487880 — chained buffer node: free the buffer at +0, delete the next
+// node (+4) the same way, free this when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class S487880 {
+public:
+    void* buf;                    // +0x00
+    S487880* next;                // +0x04
+    S487880* D_487880(int flags);
+};
+MATCH_FUNC(0x487880)
+S487880* S487880::D_487880(int flags)
+{
+    sub_5F90B0(buf);
+    if (next)
+        next->D_487880(1);
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}

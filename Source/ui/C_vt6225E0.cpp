@@ -1,7 +1,7 @@
 // C_vt6225E0 — the 0x6225E0-vtable panel_ez screen base (89 slots): ctor
 // 0x4B0F30 runs the panel_ez ctor 0x4A2370, dtor body 0x4B11A0 runs the
 // panel_ez dtor 0x4A2C00; the game screens at 0x44xxxx call 0x4B0F30/0x4B11A0
-// as their base ctor/dtor. Deleting dtor 0x4B0F80 is in ui/free_ui.cpp.
+// as their base ctor/dtor; deleting dtor 0x4B0F80.
 // Own fields from +0x7E4 (the panel_ez part ends below it):
 //   +0x7E4, +0x7E8 (panel focused before this screen), +0x7EC (0x5C07A0
 //   object), +0x7F0/+0x7F4/+0x7F8 (default 11), +0x7FC.
@@ -61,6 +61,28 @@ public:
     ~C_vt6225E0_4B11A0();
 };
 
+#endif
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td4b11a0 {
+public:
+    void Other_4b11a0();
+};
+class Sd4B0F80 {
+public:
+    Sd4B0F80* D_4B0F80(int flags);
+};
+MATCH_FUNC(0x4B0F80)
+Sd4B0F80* Sd4B0F80::D_4B0F80(int flags)
+{
+    ((Td4b11a0*)this)->Other_4b11a0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+
 MATCH_FUNC(0x4B11A0)
 C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
 {
@@ -73,3 +95,28 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
     }
 }
 #endif
+
+// 0x4B1220 — thiscall forwarder to 0x4A5C10.
+class T4A5C10 {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Vt_08(int a1);   // +0x20 palette/rect refresh
+    void* Other_4A5C10(int a2);
+};
+class S4B1220 {
+public:
+    void* M_4B1220(int a2);
+};
+MATCH_FUNC(0x4B1220)
+void* S4B1220::M_4B1220(int a2)
+{
+    return ((T4A5C10*)this)->Other_4A5C10(a2);
+}
+

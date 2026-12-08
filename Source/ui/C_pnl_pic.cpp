@@ -110,6 +110,74 @@ public:
 };
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
+// 0x244-byte picture/value control built by C_vt622060::M_4A5920/M_4A5A60
+// (ctor 0x4B7F20; the C_pnl_pic layout). Named after the caller's view in
+// ui/C_TRIBE_Screen_Options.cpp so those calls bind to these bodies.
+class T4A5920Shape {
+public:
+    char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
+};
+class T4A5920Ctl {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void SetPos_0C(int x, int y, int w, int h);   // +0x0C
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual int Redraw_20(int v);                          // +0x20
+    char pad_04[0x0c - 0x04];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    char pad_14[0x1fc - 0x14];
+    int field_1fc;                // +0x1FC resource id
+    int field_200;                // +0x200
+    int field_204;                // +0x204
+    int field_208;                // +0x208
+    int field_20c;                // +0x20C shape valid
+    void* field_210;              // +0x210
+    T4A5920Shape* field_214;      // +0x214 shape
+    int field_218;                // +0x218 current frame
+    int field_21c;                // +0x21C animate gate
+    int field_220;                // +0x220 first frame
+    int field_224;                // +0x224 last frame
+    int field_228;                // +0x228 frame interval
+    int field_22c;                // +0x22C last tick
+    char pad_230[0x23c - 0x230];
+    unsigned char field_23c;      // +0x23C
+    unsigned char field_23d;      // +0x23D
+    void M_4B83D0();              // release (C_pnl_pic)
+    void M_4B8160(int a1, int a2);
+    void M_4B81A0(int a1, int a2);
+    void M_4B8440(int a1);
+    void M_4B84A0(int a1, int a2, int a3);
+};
+extern int (__cdecl *g_61C3C8)();
+
+// 0x4B8160 — release the old picture and adopt the external shape a1 with
+// resource id a2 (owned-gate +0x208 clear), then redraw.
+MATCH_FUNC(0x4B8160)
+void T4A5920Ctl::M_4B8160(int a1, int a2)
+{
+    M_4B83D0();
+    field_20c = 1;
+    field_214 = (T4A5920Shape*)a1;
+    field_1fc = a2;
+    field_208 = 0;
+    Redraw_20(1);
+}
+
+// 0x4B81A0 — store the two +0x23C/+0x23D bytes, then redraw.
+MATCH_FUNC(0x4B81A0)
+void T4A5920Ctl::M_4B81A0(int a1, int a2)
+{
+    field_23c = (unsigned char)a1;
+    field_23d = (unsigned char)a2;
+    Redraw_20(1);
+}
+
 MATCH_FUNC(0x4B81C0)
 int C_pnl_pic::M_4B81C0()
 {
@@ -415,6 +483,62 @@ void C_pnl_pic::M_4B83D0()
     field_208 = 0;
 }
 
+// 0x4B8440 — show frame a1; with a valid shape resize the control to the
+// frame size (0x51EB40) at its current position (slot +0x0C).
+MATCH_FUNC(0x4B8440)
+void T4A5920Ctl::M_4B8440(int a1)
+{
+    int w;
+    int h;
+    field_218 = a1;
+    if (field_200 && field_20c == 1 && field_214)
+    {
+        field_214->Size_51EB40(a1, &w, &h);
+        SetPos_0C(field_0c, field_10, w, h);
+    }
+}
+
+// 0x4B84A0 — animate frames a1..a2 every a3 ms starting at a1: redraw and
+// stamp the clock into +0x22C.
+MATCH_FUNC(0x4B84A0)
+void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
+{
+    field_220 = a1;
+    field_224 = a2;
+    field_218 = a1;
+    field_21c = 1;
+    field_228 = a3;
+    Redraw_20(1);
+    field_22c = g_61C3C8();
+}
+
+// sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
+// slot 0x20 with the constant 1.
+class S4B84F0 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vat_20(int v);
+
+    char pad_04[0x238 - 4];
+    int field_0x238;
+
+    void M_4B84F0(int v);
+};
+
+MATCH_FUNC(0x4B84F0)
+void S4B84F0::M_4B84F0(int v)
+{
+    field_0x238 = v;
+    Vat_20(1);
+}
+
 // 0x4B7F20 — panel-picture reset constructor: run the base 0x4A0270 init and
 // clear the +0x200/+0x208..+0x240 block (keeping +0x204 = 1), write the
 // 0x622D6C vtable pointer, set the +0xF2 mode byte to 2 and +0x1FC to -1.
@@ -471,6 +595,23 @@ public:
     ~C_pnl_pic_4B7FF0();
 };
 #endif
+class Td4b7ff0 {
+public:
+    void Other_4b7ff0();
+};
+class Sd4B7FD0 {
+public:
+    Sd4B7FD0* D_4B7FD0(int flags);
+};
+MATCH_FUNC(0x4B7FD0)
+Sd4B7FD0* Sd4B7FD0::D_4B7FD0(int flags)
+{
+    ((Td4b7ff0*)this)->Other_4b7ff0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 MATCH_FUNC(0x4B7FF0)
 C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 {

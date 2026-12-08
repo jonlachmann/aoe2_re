@@ -53,6 +53,5 @@ public:
     void M_539C80();
     void M_53A1C0(int unused);
     void M_53BD10(int a, int b);
-    void Other_4645A0();          // 0x4645A0
-    void Other_464610();          // 0x464610
+    // 0x4645A0 / 0x464610 are T463320 methods (gfx/T463320.cpp).
 };

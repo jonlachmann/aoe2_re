@@ -111,6 +111,28 @@ C_pnl_msg_4B6890::C_pnl_msg_4B6890(int a1, int a2, int a3)
     M_4A07A0(0);
 }
 
+#endif
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td4b69c0 {
+public:
+    void Other_4b69c0();
+};
+class Sd4B69A0 {
+public:
+    Sd4B69A0* D_4B69A0(int flags);
+};
+MATCH_FUNC(0x4B69A0)
+Sd4B69A0* Sd4B69A0::D_4B69A0(int flags)
+{
+    ((Td4b69c0*)this)->Other_4b69c0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+
 // 0x4B6AA0 — vtable slot +0x0C: configure the message panel's rect, cull the
 // old draw area and create the 0x208 one, then copy the rect or clear the two
 // sentinels and notify slot +0x20.
@@ -183,3 +205,22 @@ tail:
     ((S4B6AAVT*)this)->V20(1);
 }
 #endif
+
+// sub_4B6C30 (VA 0x4B6C30) - member: stores three args at +0x324, +804, +808.
+class S4B6C30 {
+public:
+    char pad_00[0x324];
+    int field_a;
+    int field_b;
+    int field_c;
+    void M_4B6C30(int a, int b, int c);
+};
+
+MATCH_FUNC(0x4B6C30)
+void S4B6C30::M_4B6C30(int a, int b, int c)
+{
+    field_a = a;
+    field_b = b;
+    field_c = c;
+}
+

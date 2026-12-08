@@ -1,5 +1,7 @@
 #include "Function.hpp"
 #include "ui/S4ACC60.hpp"
+#include "ui/S4AGetBulk.hpp"
+#include "ui/S4ASetBulk.hpp"
 
 // 0x4ACB80 — reset-slot one: only when the +0xA2 gate is clear.
 MATCH_FUNC(0x4ACB80)
@@ -78,6 +80,19 @@ done:
     if (*out == start)
         return ret;
     return 0;
+}
+
+// 0x4AD420/0x4AD430 — set/get the +0x154 per-player valid flag byte.
+MATCH_FUNC(0x4AD420)
+void S4ASetBulk::SetByte_4AD420(unsigned char v)
+{
+    *(unsigned char*)((char*)this + 0x154) = v;
+}
+
+MATCH_FUNC(0x4AD430)
+unsigned char S4AGetBulk::Get_4AD430()
+{
+    return *(unsigned char*)((char*)this + 0x154);
 }
 
 // 0x4AD440 — byte table at +0xD4 indexed by the index argument.

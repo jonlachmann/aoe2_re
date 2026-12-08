@@ -429,6 +429,120 @@ void S480C20Map::F_481100(int v, S481AA0Src* src, short y, short x, int r, int m
     }
 }
 
+// 0x481410 — pixel offset (px, py) inside a tile -> fractional tile coords
+// (*outX, *outY), corrected for the tile's slope shape (+4, see 0x481DA0).
+// Tile pixel size at +0x8EAE/+0x8EB0. The slope tests compare against the raw
+// py, not the normalized y (original behaviour).
+struct S481410Tile {
+    unsigned char pad_00[4];
+    unsigned char shape;        // +0x04
+};
+
+class S481410Map {
+public:
+    char pad_00[0x8eae];
+    short tileW;                // +0x8EAE
+    short tileH;                // +0x8EB0
+    void Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY);
+};
+
+MATCH_FUNC(0x481410)
+void S481410Map::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
+{
+    double x = (double)px / (double)tileW;
+    double yp = py;
+    double y = yp / (double)tileH;
+    double h = 0.0;
+    switch (tile->shape) {
+    case 0:
+    case 9:
+        h = 0.0;
+        break;
+    case 1:
+        if (x > 0.5)
+            h = y * 2.0 - (x - 0.5) * 2.0;
+        else
+            h = y * 2.0 - (0.5 - x) * 2.0;
+        break;
+    case 2:
+        if (x > 0.5)
+            h = x * -0.5 - (y - 0.5);
+        else
+            h = (1.0 - x) * -0.5 - (y - 0.5);
+        break;
+    case 3:
+        if (x * 0.5 < yp)
+            h = (1.0 - x) * 0.5 - (y - 0.5);
+        else
+            h = (1.0 - x) * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 4:
+        if ((1.0 - x) * 0.5 < yp)
+            h = x * 0.5 - (y - 0.5);
+        else
+            h = x * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 5:
+        h = 1.0 - x * 2.0 + y * 2.0;
+        break;
+    case 6:
+        h = x * -0.5 - (y - 0.5);
+        break;
+    case 7:
+        h = x * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 8:
+        h = (1.0 - x) * -0.5 - (y - 0.5);
+        break;
+    case 10:
+        if (y < 1.0)
+            h = -y;
+        else
+            h = -1.0;
+        break;
+    case 11:
+        if (x > 0.5)
+            h = 0.0;
+        else
+            h = (0.5 - x) * 2.0;
+        break;
+    case 12:
+        if (x > 0.5)
+            h = (x - 0.5) * 2.0;
+        else
+            h = 0.0;
+        break;
+    case 13:
+        if (x > 0.5)
+            h = (x - 0.5 + y) * 2.0;
+        else
+            h = (0.5 - x + y) * 2.0;
+        break;
+    case 14:
+        if (x > 0.5)
+            h = (1.0 - x) * -0.5 - (y - 0.5);
+        else
+            h = x * -0.5 - (y - 0.5);
+        break;
+    case 15:
+        if (1.0 - x * 0.5 < yp)
+            h = (1.0 - x) * -0.5 - (y - 0.5);
+        else
+            h = x * 2.0 - 1.0 + y * 2.0;
+        break;
+    case 16:
+        if (1.0 - (1.0 - x) * 0.5 < yp)
+            h = x * -0.5 - (y - 0.5);
+        else
+            h = 1.0 - x * 2.0 + y * 2.0;
+        break;
+    }
+    double x2 = x * 2.0;
+    float r = (float)((y * 2.0 - 1.0 + x2 + h) * 0.5);
+    *outY = r;
+    *outX = (float)(x2 - r);
+}
+
 // 0x481740 — terrain id of tile (x, y); 0 when above 0x20 or disabled with no alias.
 MATCH_FUNC(0x481740)
 unsigned char S480C20Map::TerrainAt_481740(short x, short y)
@@ -598,4 +712,68 @@ void S480C20Map::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, sho
         }
     }
     Redraw_47C740(x0, y0, x1, y1, 0);
+}
+
+// 0x481DA0 — map tile slope shape from the 8 neighbours' elevation: 0 = flat,
+// 5..8 / 0xd..0x10 = one or two raised edges, 1..4 / 9..12 = raised corner.
+// Map object: width +8, height +0xc, tile rows +0x8E8C (0x1C-byte tiles).
+struct S481DA0Tile {            // 0x1C bytes
+    unsigned char pad_00[6];
+    unsigned char elev;         // +0x06
+    unsigned char pad_07[0x1c - 7];
+};
+
+class S481DA0Map {
+public:
+    char pad_00[8];
+    int width;                  // +0x08
+    int height;                 // +0x0C
+    char pad_10[0x8E8C - 0x10];
+    S481DA0Tile** rows;         // +0x8E8C
+    char Slope_481DA0(short x, short y);
+};
+
+MATCH_FUNC(0x481DA0)
+char S481DA0Map::Slope_481DA0(short x, short y)
+{
+    if (x < 0 || x >= width || y < 0 || y >= height)
+        return 0;
+    short e = rows[y][x].elev;
+    short up = e + 1;
+    short down = e - 1;
+    short ur, u, r, dl, l, d, ul, dr;
+    if (y > 0 && x < width - 1) ur = rows[y - 1][x + 1].elev; else ur = e;
+    if (y > 0) u = rows[y - 1][x].elev; else u = e;
+    if (x < width - 1) r = rows[y][x + 1].elev; else r = e;
+    if (x > 0 && y < height - 1) dl = rows[y + 1][x - 1].elev; else dl = e;
+    if (x > 0) l = rows[y][x - 1].elev; else l = e;
+    if (y < height - 1) d = rows[y + 1][x].elev; else d = e;
+    if (y > 0 && x > 0) ul = rows[y - 1][x - 1].elev; else ul = e;
+    if (y < height - 1 && x < width - 1) dr = rows[y + 1][x + 1].elev; else dr = e;
+
+    if (u == up && r == up) return 0xe;
+    if (l == up && d == up) return 0xd;
+    if (u == up && l == up) return 0x10;
+    if (r == up && d == up) return 0xf;
+    if (u == up) return 6;
+    if (r == up) return 8;
+    if (l == up) return 5;
+    if (d == up) return 7;
+    if (ur == up) {
+        if (l == down && d == down) return 2;
+        return 10;
+    }
+    if (dl == up) {
+        if (u == down && r == down) return 1;
+        return 9;
+    }
+    if (ul == up) {
+        if (r == down && d == down) return 3;
+        return 11;
+    }
+    if (dr == up) {
+        if (u == down && l == down) return 4;
+        return 12;
+    }
+    return 0;
 }

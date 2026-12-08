@@ -391,6 +391,78 @@ char C_cluster_4BF6B0::M_4C26C0(int x, int y, unsigned char terrain, unsigned ch
     return 1;
 }
 
+// 0x4C2790 — RMS tile test at (x,y): with radius > 0 every tile within the
+// clamped square must have terrain `need` (never 0xFF) and elevation >=
+// minElev, else 0; then return the count of tiles in the clamped 5x5 whose
+// elevation byte equals `terr`.
+// WIP: register allocation — original keeps j in ecx and spills x1 to the
+// radius slot / y1 to [esp+0x14]; ours spills j and keeps x1 in a register.
+// b12: an inline Area() helper for the radius block, rows[j][i] indexing
+// and a hoisted count all stay >100 lines off. Same family as 0x4CB0E0.
+struct RmTile_4C2790 {
+    char pad0[4];
+    unsigned char b4;   // +4
+    unsigned char b5;   // +5 terrain
+    unsigned char b6;   // +6 elevation
+    char pad7[0x1c - 7];
+};
+class RmMap_4C2790 {
+public:
+    char pad0[0x10];
+    RmTile_4C2790** rows; // +0x10
+    int w;                // +0x14
+    int h;                // +0x18
+    unsigned char Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev);
+};
+WIP_FUNC(0x4C2790)
+unsigned char RmMap_4C2790::Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev)
+{
+    int count = 0;
+    if (radius > 0) {
+        int x0 = x - radius;
+        int y0 = y - radius;
+        int x1 = x + radius;
+        int y1 = y + radius;
+        if (x0 < 0) x0 = 0;
+        if (y0 < 0) y0 = 0;
+        if (x1 >= w) x1 = w - 1;
+        if (y1 >= h) y1 = h - 1;
+        for (int j = y0; j <= y1; j++) {
+            RmTile_4C2790* p = &rows[j][x0];
+            for (int i = x0; i <= x1; i++, p++) {
+                if (need == 0xff || p->b5 != need || p->b6 < minElev)
+                    return 0;
+            }
+        }
+    }
+    int x0 = x - 2;
+    int y0 = y - 2;
+    int x1 = x + 2;
+    int y1 = y + 2;
+    if (x0 < 0) x0 = 0;
+    if (y0 < 0) y0 = 0;
+    if (x1 >= w) x1 = w - 1;
+    if (y1 >= h) y1 = h - 1;
+    for (int j = y0; j <= y1; j++) {
+        RmTile_4C2790* p = &rows[j][x0];
+        for (int i = x0; i <= x1; i++, p++) {
+            if (p->b6 == terr)
+                count++;
+        }
+    }
+    return count;
+}
+
+// 0x4C2A00 — scale helper: float(250 - a1*15) over three __stdcall args.
+MATCH_FUNC(0x4C2A00)
+float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
+{
+    int v = a1 * 3;
+    v *= 5;
+    int r = 0xfa - v;
+    return (float)r;
+}
+
 // 0x4C2A20 — scan the whole grid for cells whose terrain and elevation bytes
 // equal the two arguments while the occupancy byte is zero, appending each
 // cell node to head; then propagate the head list through 4BF890.

@@ -10,6 +10,25 @@ extern void __cdecl sub_5F90B0(void* p);
 // 0x4CBD80 — tail-call forwarder to 0x4C5640.
 extern void sub_4C5640();
 
+// 0x4CBD40 — two-argument constructor wrapper installing vtable 0x623BA8.
+extern char g_vt_623BA8;
+class Tc4C5540 {
+public:
+    void Other_4C5540(int a1, int a2);
+};
+class Sc4CBD40 {
+public:
+    int vtable_00;
+    Sc4CBD40* Init_4CBD40(int a1, int a2);
+};
+MATCH_FUNC(0x4CBD40)
+Sc4CBD40* Sc4CBD40::Init_4CBD40(int a1, int a2)
+{
+    ((Tc4C5540*)this)->Other_4C5540(a1, a2);
+    *(void**)this = &g_vt_623BA8;
+    return this;
+}
+
 class Td4cbd80 {
 public:
     void Other_4cbd80();

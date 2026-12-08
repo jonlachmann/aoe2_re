@@ -1,7 +1,7 @@
 // T51E7F0Entry — the 0x1C-byte SLP shape object (RGE "TShape"): ctor body
 // 0x51E7F0, in-memory ctor 0x51E9E0, release 0x51EAE0, hit test 0x51EC30 with
 // the SLP pixel classifier 0x51ECE0, and draw 0x51EFF0. Moved out of
-// sim/free_sim.cpp (0x51EB90 frame rect still lives in ui/free_ui.cpp).
+// sim/free_sim.cpp; the 0x51EB90 frame rect moved in from ui/free_ui.cpp.
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -149,6 +149,28 @@ void T51E7F0Entry::M_51EAE0()
             M_51FA10(i);
         sub_5F90B0(field_08);
     }
+}
+
+// 0x51EB90 — four-output accessor over the 0x20-byte entry array at +0x10:
+// gate on the +0x14 flag and an inclusive 0..+0x18 index range, then fill the
+// four caller outputs from entry +0x10/+0x14/+0x18/+0x1C with the negated and
+// span-minus-one values; every miss zero-fills the outputs and returns false.
+MATCH_FUNC(0x51EB90)
+bool T51E7F0Entry::M_51EB90(int* a1, int* a2, int* a3, int* a4, int index)
+{
+    if (valid_14 != 0 && index >= 0 && index <= count_18)
+    {
+        *a1 = -rows_10[index].hotspot_x_18;
+        *a2 = -rows_10[index].hotspot_y_1c;
+        *a3 = rows_10[index].width_10 - rows_10[index].hotspot_x_18 - 1;
+        *a4 = rows_10[index].height_14 - rows_10[index].hotspot_y_1c - 1;
+        return true;
+    }
+    *a1 = 0;
+    *a2 = 0;
+    *a3 = 0;
+    *a4 = 0;
+    return false;
 }
 
 // 0x51EC30 — hit test: is (x, y) on an opaque pixel of frame `frame`? With

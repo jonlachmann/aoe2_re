@@ -7,18 +7,18 @@
 
 class C_vt621518 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_487950 [matched] — Source/ui/free_ui.cpp
+    virtual void slot_000();  // slot +0x000: sub_487950 [matched] — Source/ui/C_vt621518.cpp
     virtual void slot_001();  // slot +0x004: sub_434900 [lifted]
-    virtual void slot_002();  // slot +0x008: sub_487A30 [matched] — Source/ui/free_ui.cpp
+    virtual void slot_002();  // slot +0x008: sub_487A30 [matched] — Source/ui/C_vt621518.cpp
     virtual void slot_003();  // slot +0x00C: sub_5276E0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_004();  // slot +0x010: sub_5278A0 [lifted]
     virtual void slot_005();  // slot +0x014: sub_527940 [lifted]
     virtual void slot_006();  // slot +0x018: sub_527A10 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_007();  // slot +0x01C: sub_527A90 [wip] — Source/sim/C_vt627428.cpp
     virtual void slot_008();  // slot +0x020: sub_5294D0 [lifted]
-    virtual void slot_009();  // slot +0x024: sub_487C40 [matched] — Source/ui/free_ui.cpp
+    virtual void slot_009();  // slot +0x024: sub_487C40 [matched] — Source/ui/C_vt621518.cpp
     virtual void slot_010();  // slot +0x028: sub_529870 [matched] — Source/sim/C_vt627094.cpp
-    virtual void slot_011();  // slot +0x02C: sub_487BD0 [matched] — Source/ui/free_ui.cpp
+    virtual void slot_011();  // slot +0x02C: sub_487BD0 [matched] — Source/ui/C_vt621518.cpp
     virtual void slot_012();  // slot +0x030: sub_487BE0 [lifted]
     virtual void slot_013();  // slot +0x034: sub_529DB0 [lifted]
     virtual void slot_014();  // slot +0x038: sub_436D50 [matched] — Source/game/C_vt61E328.cpp

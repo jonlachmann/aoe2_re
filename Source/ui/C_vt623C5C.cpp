@@ -9,6 +9,24 @@ public:
     void ClearSel_4AD800();
 };
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td4ccaf0 {
+public:
+    void Other_4ccaf0();
+};
+class Sd4CCAD0 {
+public:
+    Sd4CCAD0* D_4CCAD0(int flags);
+};
+MATCH_FUNC(0x4CCAD0)
+Sd4CCAD0* Sd4CCAD0::D_4CCAD0(int flags)
+{
+    ((Td4ccaf0*)this)->Other_4ccaf0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x4CD0F0 — message dispatch: a1==1/18 clears the current player selection,
 // a1==2/3 pass -1,-1,-1,-1 to the +0xFC view (the byte-index switch table maps
 // 3 to the same view arm); then a2 selects one of the six +0x104..+0x118

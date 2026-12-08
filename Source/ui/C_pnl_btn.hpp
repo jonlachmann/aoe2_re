@@ -74,8 +74,8 @@ public:
     void M_4B0E30();
     void M_4B0E70();
 
-    void SetInt_4AF350(int v);    // bevel style (+0x2B8), body in ui/free_ui.cpp
-    void SetInt_4AF860(int v);    // +0x154, body in ui/free_ui.cpp
+    void SetInt_4AF350(int v);    // bevel style (+0x2B8)
+    void SetInt_4AF860(int v);    // +0x154
     void M_4AF8D0(short v);
     void M_4AF270();              // 0x4AF270 release per-state text lines and +0x208
     int M_4AF8F0(int v);

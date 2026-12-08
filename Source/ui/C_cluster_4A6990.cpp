@@ -8,6 +8,40 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4A6990();
 extern int g_6221bc[32];       // 0x6221BC bit-mask table indexed by category
 
+// 0x4A6930 — constructor of the S4A6990 list holder below (same +0x14/+0x24
+// = -1, +0x2C = 10 defaults as the 0x4A6990 reset), stamping a running id.
+extern int g_66f63c;
+// Both +0x30 stores survive in the original and the counter bump is
+// load/inc/store rather than `inc [mem]`: a volatile field_30 reproduces both
+// (dead-store elimination and the read-modify-write fold both stop at it).
+class S4A6930 {
+public:
+    int id_0;
+    int field_4[11];
+    volatile int field_30;
+    S4A6930* Init_4A6930();
+};
+MATCH_FUNC(0x4A6930)
+S4A6930* S4A6930::Init_4A6930()
+{
+    id_0 = g_66f63c;
+    field_4[0] = 0;
+    field_4[1] = 0;
+    field_4[2] = 0;
+    field_4[3] = 0;
+    field_4[4] = -1;
+    field_4[5] = 0;
+    field_4[6] = 0;
+    field_4[7] = 0;
+    field_4[8] = -1;
+    field_4[9] = 0;
+    field_4[10] = 10;
+    field_30 = 0;
+    field_30 = 0;
+    g_66f63c++;
+    return this;
+}
+
 // 0x4A6980 — tail-call forwarder to 0x4A6990 (moved from free_ui.cpp; the
 // target's owner is S4A6990 in this TU).
 MATCH_FUNC(0x4A6980)
@@ -81,6 +115,45 @@ void S4A6990::M_4A6990()
     field_14 = -1;
     field_24 = -1;
     field_2C = 10;
+}
+
+// Family at 0x4A69F0/0x4A6A10: a linked list with its head at +4. Both walk the
+// list; one reports the last node's +0x14 dword (default -1), the other the last
+// node's +0x10 dword (default this+0x10).
+class S4A69F0 {
+public:
+    char pad_00[4];
+    char* list_4;             // +0x04
+    char pad_08[0x10 - 0x08];
+    int field_10;             // +0x10
+    int field_14;             // +0x14
+
+    int M_4A69F0();
+    int M_4A6A10();
+};
+
+MATCH_FUNC(0x4A69F0)
+int S4A69F0::M_4A69F0()
+{
+    int r = -1;
+    char* p = list_4;
+    while (p != 0) {
+        r = *(int*)(p + 0x14);
+        p = *(char**)(p + 4);
+    }
+    return r;
+}
+
+MATCH_FUNC(0x4A6A10)
+int S4A69F0::M_4A6A10()
+{
+    char* p = list_4;
+    int r = field_10;
+    while (p != 0) {
+        r = *(int*)(p + 0x10);
+        p = *(char**)(p + 4);
+    }
+    return r;
 }
 
 // sub_4A6A30 (VA 0x4A6A30) - member: last node of the +4 list (0 when empty).
@@ -232,4 +305,26 @@ void S4A6990::M_4A6DD0()
     (*(T4A6World**)((char*)g_6645c4 + 0x41c))->M_5EAD90(field_10);
     field_10 = 0;
     field_14 = -1;
+}
+
+// 0x4A6E30/0x4A6E40 — static initializer of the zero float triple at
+// 0x66F630 (next to the 0x66F63C id counter used by 0x4A6930).
+extern int g_66f630;
+extern int g_66f634;
+extern int g_66f638;
+void sub_4A6E40();
+
+// 0x4A6E30 — tail-call forwarder to the three-global init.
+MATCH_FUNC(0x4A6E30)
+void sub_4A6E30()
+{
+    sub_4A6E40();
+}
+
+MATCH_FUNC(0x4A6E40)
+void Init_4A6E40()
+{
+    *(volatile float*)&g_66f630 = 0.0f;
+    *(volatile float*)&g_66f634 = 0.0f;
+    *(volatile float*)&g_66f638 = 0.0f;
 }

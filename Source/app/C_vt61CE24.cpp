@@ -1473,7 +1473,7 @@ float C_vt61CE24::SetZ_48D400(float z)
 }
 
 // 0x48D550 — after the update: mark this unit in the obstruction map
-// (g_66db74, matched as stdcall sub_49BCA0 in ui/free_ui.cpp) with 0x10 while
+// (g_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
 class T48D550Map {
@@ -2000,7 +2000,7 @@ void C_vt61CE24::Clear_48E4C0()
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_6645c4 +0x41C)
 #endif
-class S4A69F0 {                   // path at +0x108 (free_ui.cpp)
+class S4A69F0 {                   // path at +0x108 (ui/C_cluster_4A6990.cpp)
 public:
     int M_4A69F0();
     int M_4A6A10();

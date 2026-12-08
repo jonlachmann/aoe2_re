@@ -222,7 +222,7 @@ public:
     void M_4A07E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11, int a12, int a13);
     void M_4A0890(int a1, int a2, int a3, int a4);
-    void Hook_4A08C0(int a1);     // slot 8 body (set redraw), in ui/free_ui.cpp
+    void Hook_4A08C0(int a1);     // slot 8 body (set redraw)
     void M_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg);
     void Draw_4A0A50();           // slot 12 (draw) base body
     void M_4A0AB0(int* a1);
@@ -240,7 +240,7 @@ public:
     int MouseUp_4A19E0(int button, int x, int y, int ctrl, int shift);
     int Forward_4A1BE0(C_vt621F6C* who, int code, int id1, int id2);
     int CaptureMouse_4A1C70();
-    void Hook_4A1CD0();           // release capture, body in ui/free_ui.cpp
+    void Hook_4A1CD0();           // release capture
     void Focus_4A1E20(int on);    // slot +0xD0 base body (focus)
     int Contains_4A1D10(int x, int y);
     int M_4A1D50(int x, int y, void* rect); // unresolved callee at 0x4A1D50

@@ -62,3 +62,24 @@ void C_vt62B450::Make_59B8A0(int a1, unsigned char type, int a3, int a4, short i
     }
 #endif
 }
+
+// 0x59BB70 is the constructor of the next class in .rdata (vtable 0x62B4E8,
+// right after 0x62B450): kept with this TU (formerly sim/free_sim.cpp).
+// 0x59BB70 — two-argument constructor wrapper installing vtable 0x62B4E8.
+extern char g_vt_62B4E8;
+class Tc49A160 {
+public:
+    void Other_49A160(int a1, int a2);
+};
+class Sc59BB70 {
+public:
+    int vtable_00;
+    Sc59BB70* Init_59BB70(int a1, int a2);
+};
+MATCH_FUNC(0x59BB70)
+Sc59BB70* Sc59BB70::Init_59BB70(int a1, int a2)
+{
+    ((Tc49A160*)this)->Other_49A160(a1, a2);
+    *(void**)this = &g_vt_62B4E8;
+    return this;
+}

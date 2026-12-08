@@ -101,3 +101,22 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     M_4A1DD0(field_7f0);
 }
 #endif
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td4d3e70 {
+public:
+    void Other_4d3e70();
+};
+class Sd4D3E50 {
+public:
+    Sd4D3E50* D_4D3E50(int flags);
+};
+MATCH_FUNC(0x4D3E50)
+Sd4D3E50* Sd4D3E50::D_4D3E50(int flags)
+{
+    ((Td4d3e70*)this)->Other_4d3e70();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+

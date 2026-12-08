@@ -2558,6 +2558,81 @@ int C_scr_game::M_4E85F0()
     return 0;
 }
 
+// 0x4E8230 — two-level live-object predicate.
+class S4E8230 {
+public:
+    char pad_00[1152*4];
+    int* field_1200;              // self[1152]
+
+    char Check_4E8230(int a2);
+};
+
+MATCH_FUNC(0x4E8230)
+char S4E8230::Check_4E8230(int a2)
+{
+    int* v2 = this->field_1200;
+    int* v3 = *(int**)((char*)v2 + 76);
+    int* v4 = *(int**)((char*)v3 + 4 * a2);
+    int* v5 = *(int**)((char*)v4 + 168);
+    if (*(unsigned char*)((char*)v2 + 650) &&
+        *(float*)((char*)v5 + 28) > 0.0f)
+        return (char)1;
+    return (char)0;
+}
+
+class S4E8270 {
+public:
+    char pad_00[0x1200];
+    int* field_1200;
+    int Get_4E8270(int index);
+};
+MATCH_FUNC(0x4E8270)
+int S4E8270::Get_4E8270(int index)
+{
+    int* p = *(int**)((char*)field_1200 + 0x4c);
+    return *(short*)((char*)p[index] + 0x4f8);
+}
+
+class S4E8290 {
+public:
+    char pad_00[0x17f9];
+    unsigned char field_17f9;
+    unsigned char field_17fa;
+    void Set_4E8290(unsigned char a, unsigned char b);
+};
+
+MATCH_FUNC(0x4E8290)
+void S4E8290::Set_4E8290(unsigned char a, unsigned char b)
+{
+    field_17fa = a;
+    field_17f9 = b;
+}
+
+class S4EGetBulk {
+public:
+    int Get_4E8530();
+    int Get_4E8540();
+    int Get_4E8550();
+};
+
+MATCH_FUNC(0x4E8530)
+int S4EGetBulk::Get_4E8530()
+{
+    return *(int*)((char*)this + 0x1020);
+}
+
+MATCH_FUNC(0x4E8540)
+int S4EGetBulk::Get_4E8540()
+{
+    return *(int*)((char*)this + 0x1024);
+}
+
+MATCH_FUNC(0x4E8550)
+int S4EGetBulk::Get_4E8550()
+{
+    return *(int*)((char*)this + 0x101c);
+}
+
 // 0x4E8570 — propagate the current interface-set value (g_6645c4+0x1C8C) into
 // +0x1814 and the five interface button panels (btn_1074[26],[19],[22],[23],
 // [24], each V slot +0x14 = C_tpnl_btn::slot_005), then refresh the dispatch.
@@ -4142,6 +4217,17 @@ void C_scr_game::Flash_4E6480()
             b->M_4AF4D0(0, f1044, 8);
     }
 #endif
+}
+
+class S4ESetBulk {
+public:
+    void SetInt_4E8610(int v);
+};
+
+MATCH_FUNC(0x4E8610)
+void S4ESetBulk::SetInt_4E8610(int v)
+{
+    *(int*)((char*)this + 0x1818) = v;
 }
 
 // 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez

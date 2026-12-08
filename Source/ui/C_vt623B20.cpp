@@ -217,6 +217,14 @@ unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, i
 
 extern int __cdecl rand_5FCA45();
 
+// 0x4CB3A0 — scale helper: float(250 - a1*a4) over four __stdcall args.
+MATCH_FUNC(0x4CB3A0)
+float __stdcall Scale4_4CB3A0(int a1, int a2, int a3, int a4)
+{
+    int r = 0xfa - a1 * a4;
+    return (float)r;
+}
+
 // 0x4CB3C0 — rebuild the doubly linked 0x18-byte node chain over the +0x30
 // cell array: first->prev = head, first->next = first+1, head->next = first,
 // last->prev = last-1, last->next = 0, interior nodes link neighbours; then

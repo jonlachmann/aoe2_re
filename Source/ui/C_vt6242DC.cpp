@@ -30,6 +30,23 @@ extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strn
 extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // _strnicmp
 #endif
 
+class Td4d4480 {
+public:
+    void Other_4d4480();
+};
+class Sd4D4460 {
+public:
+    Sd4D4460* D_4D4460(int flags);
+};
+MATCH_FUNC(0x4D4460)
+Sd4D4460* Sd4D4460::D_4D4460(int flags)
+{
+    ((Td4d4480*)this)->Other_4d4480();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x4D4600 — refill the campaign drop-down with the "<dir>*.cpn" files (minus
 // the 4-char extension; the bare "cam" file is skipped), then restore the
 // focus chain (drop-down -> name box, screen -> drop-down, screen -> +0x810).

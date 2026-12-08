@@ -2,8 +2,7 @@
 // progress record (+0x100), the count_108/items_10c table of T462C10
 // campaign progress records, the shared campaign file table (+0x114, count
 // +0x110), and the two 0x84-byte game-setup slot blocks (+0x134/+0x138).
-// Ctors 0x463320 (load from fd) / 0x463AC0 (new), methods up to 0x464720
-// (0x4645A0/0x464610 are still matched under game/C_global_6645C4.cpp).
+// Ctors 0x463320 (load from fd) / 0x463AC0 (new), methods up to 0x464720.
 // Owned in the items_8 table of T464FD0 (the profile list at app +0x1C).
 #pragma once
 
@@ -74,8 +73,8 @@ public:
     void M_464530();
     char M_464550(int a1);
     int M_464580();
-    void Other_4645A0();          // read back the game setup (game/C_global_6645C4.cpp)
-    void Other_464610();          // apply the game setup (game/C_global_6645C4.cpp)
+    void Other_4645A0();          // read back the game setup (guest-only)
+    void Other_464610();          // apply the game setup (guest-only)
     void Other_4646D0();
     void M_464720();
 };

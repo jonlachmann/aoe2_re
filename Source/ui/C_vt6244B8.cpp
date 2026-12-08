@@ -217,6 +217,23 @@ public:
     void* field_82c;              // +0x82C
     void* field_830;              // +0x830
 };
+class Td4d5920 {
+public:
+    void Other_4d5920();
+};
+class Sd4D5890 {
+public:
+    Sd4D5890* D_4D5890(int flags);
+};
+MATCH_FUNC(0x4D5890)
+Sd4D5890* Sd4D5890::D_4D5890(int flags)
+{
+    ((Td4d5920*)this)->Other_4d5920();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D5920)
 C_vt6244B8_4D5920::~C_vt6244B8_4D5920()

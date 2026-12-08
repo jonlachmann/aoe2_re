@@ -2330,6 +2330,23 @@ public:
     T503E00Obj* field_828;        // +0x828
     T503E00Obj* field_82c;        // +0x82C
 };
+class Td503e00 {
+public:
+    void Other_503e00();
+};
+class Sd503880 {
+public:
+    Sd503880* D_503880(int flags);
+};
+MATCH_FUNC(0x503880)
+Sd503880* Sd503880::D_503880(int flags)
+{
+    ((Td503e00*)this)->Other_503e00();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x503E00)
 C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
@@ -2430,6 +2447,23 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
         }
         slot_11();
     }
+}
+
+// 0x5047D0 — two-argument thiscall on the pointer field at +0x83c.
+class T472CC0 {
+public:
+    void Other_472CC0(int a1, int a2);
+};
+class S5047D0 {
+public:
+    char pad_00[0x83c];
+    T472CC0* field_83c;           // +0x83c
+    void M_5047D0();
+};
+MATCH_FUNC(0x5047D0)
+void S5047D0::M_5047D0()
+{
+    this->field_83c->Other_472CC0(0, 0);
 }
 
 // 0x5047E0 — slot +0x7C (double click): the panel-base handler.

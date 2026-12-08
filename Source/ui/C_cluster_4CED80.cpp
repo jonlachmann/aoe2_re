@@ -1,5 +1,27 @@
 #include "C_cluster_4CED80.hpp"
 
+extern float g_61c584;
+class S4CED60 {
+public:
+    char* Ref_4CED60(int index);
+};
+MATCH_FUNC(0x4CED60)
+char* S4CED60::Ref_4CED60(int index)
+{
+    return (char*)this + 0xd + (index << 8);
+}
+
+class S4CED70 {
+public:
+    char pad_00[0x1010];
+    int Get_4CED70(int index);
+};
+MATCH_FUNC(0x4CED70)
+int S4CED70::Get_4CED70(int index)
+{
+    return *(int*)((char*)this + 0x1010 + index * 4);
+}
+
 MATCH_FUNC(0x4CED80)
 int C_cluster_4CED80::Get_4CED80(int index)
 {
@@ -28,6 +50,25 @@ int C_cluster_4CED80::Get_4CEDC0(int index)
     if (index < 0 || index >= 0x10)
         return 0;
     return *(int*)((char*)this + 0x19b0 + index * 4);
+}
+
+// sub_4CEDE0 (VA 0x4CEDE0, 0xD bytes) - member: tail-calls the object at +4
+// when present.
+class T595FC0 {
+public:
+    void Other_595FC0();
+};
+class S4CEDE0 {
+public:
+    void M_4CEDE0();
+};
+
+MATCH_FUNC(0x4CEDE0)
+void S4CEDE0::M_4CEDE0()
+{
+    char* a = *(char**)((char*)this + 4);
+    if (a != 0)
+        ((T595FC0*)a)->Other_595FC0();
 }
 
 MATCH_FUNC(0x5C1410)

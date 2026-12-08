@@ -555,6 +555,24 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 }
 #endif
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td4f6080 {
+public:
+    void Other_4f6080();
+};
+class Sd4F5A90 {
+public:
+    Sd4F5A90* D_4F5A90(int flags);
+};
+MATCH_FUNC(0x4F5A90)
+Sd4F5A90* Sd4F5A90::D_4F5A90(int flags)
+{
+    ((Td4f6080*)this)->Other_4f6080();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x4F9AE0 — slot 25 (+0x64): user/comm command handler of the setup screen
 // (COMM_* notifications 0x17A6..0x17D5). Logs every command and always
 // returns 1. Case bodies are in original body-address order; the out-param

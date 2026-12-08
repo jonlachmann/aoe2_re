@@ -11,7 +11,7 @@ class C_vt629458 {
 public:
     virtual void slot_000();  // slot +0x000: sub_54CD10 [matched] — Source/sim/C_vt629458.cpp
     virtual void slot_001();  // slot +0x004: sub_4097C0 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_002();  // slot +0x008: sub_409660 [matched] — Source/app/free_app.cpp
+    virtual void slot_002();  // slot +0x008: sub_409660 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_003();  // slot +0x00C: sub_409810 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_004();  // slot +0x010: sub_409880 [lifted]
     virtual void slot_005();  // slot +0x014: sub_53DA60 [matched] — Source/sim/C_vt62819C.cpp

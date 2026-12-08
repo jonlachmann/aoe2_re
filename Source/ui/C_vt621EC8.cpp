@@ -1,7 +1,7 @@
 // C_vt621EC8 — a doubly linked list of owned polymorphic objects (vtable
 // 0x621EC8): head +0x04, short count +0x08, iteration cursor +0x0C; nodes
 // {data, next, prev} from calloc. Init 0x499CA0 and Find 0x499E40 are
-// matched in free_ui.cpp (S499CA0 / S499E40 views).
+// matched below on the S499CA0 / S499E40 views.
 #include "Function.hpp"
 
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);  // calloc
@@ -33,6 +33,25 @@ public:
     void Remove_499DD0(TListItem* data, TListNode* node);
     void MoveAfter_49A0E0(TListItem* data, int index);
 };
+
+class S499CA0 {
+public:
+    void* vtbl_0;
+    int field_4;
+    unsigned short field_8;
+    int field_c;
+    S499CA0* Init_499CA0();
+};
+
+MATCH_FUNC(0x499CA0)
+S499CA0* S499CA0::Init_499CA0()
+{
+    vtbl_0 = (void*)0x621ec8;
+    field_4 = 0;
+    field_8 = 0;
+    field_c = 0;
+    return this;
+}
 
 // 0x499CC0 — destructor: delete every item, then free the node chain (the
 // original frees each node's successor, never the head node), count = 0.
@@ -127,6 +146,37 @@ void C_vt621EC8::Remove_499DD0(TListItem* data, TListNode* node)
         n->next_4->prev_8 = n->prev_8;
     sub_5F90B0(n);
     count_8--;
+}
+
+class S499E40Value {
+public:
+    char pad_00[4];
+    int field_4;
+};
+
+class S499E40Node {
+public:
+    S499E40Value* field_0;
+    S499E40Node* field_4;
+};
+
+class S499E40 {
+public:
+    char pad_00[4];
+    S499E40Node* field_4;
+    S499E40Value* Find_499E40(int key);
+};
+
+MATCH_FUNC(0x499E40)
+S499E40Value* S499E40::Find_499E40(int key)
+{
+    S499E40Node* n = field_4;
+    while (n != 0) {
+        if (n->field_0 != 0 && n->field_0->field_4 == key)
+            return n->field_0;
+        n = n->field_4;
+    }
+    return 0;
 }
 
 // 0x49A0E0 — move the item's node to just after the node at position index.

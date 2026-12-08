@@ -10,7 +10,7 @@
 
 class C_tpnl_obj_ {
 public:
-    virtual void slot_000();  // slot +0x000: sub_5A7780 [matched] — Source/sim/free_sim.cpp
+    virtual void slot_000();  // slot +0x000: sub_5A7780 [matched] — Source/sim/C_tpnl_obj.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_003();  // slot +0x00C: sub_4A0630 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -18,7 +18,7 @@ public:
     virtual void slot_005();  // slot +0x014: sub_4A07A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_006();  // slot +0x018: sub_4A07E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_007();  // slot +0x01C: sub_4A0890 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_008();  // slot +0x020: sub_4A08C0 [matched] — Source/ui/free_ui.cpp
+    virtual void slot_008();  // slot +0x020: sub_4A08C0 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -73,7 +73,7 @@ public:
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5ABE20 [wip] — Source/sim/C_tpnl_obj.cpp
     virtual void slot_062();  // slot +0x0F8: tpnl_obj::draw_item [lifted]
-    void method_000();  // sub_523AC0 [matched]: same object, connected by this-edge call sites — Source/sim/free_sim.cpp
+    void method_000();  // sub_523AC0 [matched]: same object, connected by this-edge call sites — Source/sim/C_tpnl_obj.cpp
     void method_001();  // tpnl_obj::draw_score [lifted]: same object, connected by this-edge call sites
     void method_002();  // sub_5A77A0 [lifted]: same object, connected by this-edge call sites
 };

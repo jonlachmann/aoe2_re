@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 4331 |
-| wip | 290 |
+| matched | 4332 |
+| wip | 289 |
 | verified | 9 |
 | lifted | 3007 |
 
@@ -597,7 +597,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Functions with no class evidence
 | Region | Functions | Matched | WIP | Left |
 |---|---|---|---|---|
-| app | 318 | 251 | 10 | 57 |
+| app | 318 | 252 | 9 | 57 |
 | crt | 646 | 61 | 0 | 585 |
 | engine-late | 309 | 153 | 18 | 138 |
 | game | 434 | 348 | 16 | 70 |

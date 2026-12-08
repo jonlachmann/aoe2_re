@@ -10,7 +10,7 @@
 
 class C_vt62C1E0 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_5B1170 [matched] — Source/sim/free_sim.cpp
+    virtual void slot_000();  // slot +0x000: sub_5B1170 [matched] — Source/sim/C_vt62C1E0.cpp
     virtual void slot_001();  // slot +0x004: sub_41CF70 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_002();  // slot +0x008: sub_5BB240 [matched] — Source/sim/C_vt62C1E0.cpp
     virtual void slot_003();  // slot +0x00C: sub_41BC00 [matched] — Source/app/C_vt61DF78.cpp
@@ -44,7 +44,7 @@ public:
     virtual void slot_031();  // slot +0x07C: sub_41D5D0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_032();  // slot +0x080: sub_41D6A0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_033();  // slot +0x084: sub_41D7F0 [matched] — Source/app/C_vt61DF78.cpp
-    virtual void slot_034();  // slot +0x088: sub_5B1EA0 [matched] — Source/sim/free_sim.cpp
+    virtual void slot_034();  // slot +0x088: sub_5B1EA0 [matched] — Source/sim/C_vt62C1E0.cpp
     virtual void slot_035();  // slot +0x08C: sub_41DAA0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_036();  // slot +0x090: sub_41DC10 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_037();  // slot +0x094: sub_41DC80 [matched] — Source/app/C_vt61DF78.cpp
@@ -111,15 +111,15 @@ public:
     void method_011();  // sub_421B40 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_012();  // sub_421B70 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_013();  // sub_421C20 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
-    void method_014();  // sub_421C70 [matched]: same object, connected by this-edge call sites — Source/game/free_game.cpp
-    void method_015();  // sub_421C90 [matched]: same object, connected by this-edge call sites — Source/game/free_game.cpp
+    void method_014();  // sub_421C70 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61DF78.cpp
+    void method_015();  // sub_421C90 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61DF78.cpp
     void method_016();  // sub_421CF0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_017();  // sub_421D00 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_018();  // sub_421D30 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_019();  // sub_421D40 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_020();  // sub_421D70 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_021();  // sub_421D90 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
-    void method_022();  // sub_421E60 [matched]: same object, connected by this-edge call sites — Source/game/free_game.cpp
+    void method_022();  // sub_421E60 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61DF78.cpp
     void method_023();  // sub_422320 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_024();  // sub_5B0EC0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_025();  // sub_5B44D0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp

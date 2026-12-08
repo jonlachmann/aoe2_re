@@ -282,6 +282,15 @@ int C_vt62C1E0::Get_5B4290()
     return 0;
 }
 
+// 0x62C1E0 accessors (the TRIBE game object).
+#include "sim/C_vt62C1E0.hpp"
+
+MATCH_FUNC(0x5B42E0)
+char* C_vt62C1E0::Get_5B42E0()
+{
+    return (char*)this + 0x17b0;
+}
+
 // 0x5B44D0 — load string id into a 256-byte buffer (slot +0x24), pass on to 0x5B4420.
 MATCH_FUNC(0x5B44D0)
 void C_vt62C1E0::M_5B44D0(int id, char* name, int a3, int a4)
@@ -289,6 +298,28 @@ void C_vt62C1E0::M_5B44D0(int id, char* name, int a3, int a4)
     char buf[0x100];
     slot09_41C920(id, buf, 0x100);
     M_5B4420(buf, name, a3, a4);
+}
+
+// 0x5B4520 — call the global object method with argument 1.
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+MATCH_FUNC(0x5B4520)
+void __cdecl sub_5B4520()
+{
+    g_66EA48.M_49F7C0(1);
+}
+
+#include "sim/C_vt62C1E0.hpp"
+
+MATCH_FUNC(0x5B4560)
+unsigned char C_vt62C1E0::Get_5B4560()
+{
+    return *(unsigned char*)((char*)this + 0x145c);
+}
+
+MATCH_FUNC(0x5B4580)
+unsigned char C_vt62C1E0::Get_5B4580()
+{
+    return *(unsigned char*)((char*)this + 0x145d);
 }
 
 // 0x5B57F0 — create the game world (vtable +0xC8) if there is none and load
@@ -469,16 +500,40 @@ char* C_vt62C1E0::Get_5BAEB0()
     return (char*)this + 0x1240;
 }
 
+MATCH_FUNC(0x5BAF10)
+int C_vt62C1E0::Get_5BAF10()
+{
+    return *(int*)((char*)this + 0x11dc);
+}
+
 MATCH_FUNC(0x5BAF20)
 void C_vt62C1E0::SetInt_5BAF20(int v)
 {
     *(int*)((char*)this + 0x11dc) = v;
 }
 
+MATCH_FUNC(0x5BAF30)
+int C_vt62C1E0::Get_5BAF30()
+{
+    return *(int*)((char*)this + 0x11e0);
+}
+
 MATCH_FUNC(0x5BAF40)
 void C_vt62C1E0::SetInt_5BAF40(int v)
 {
     *(int*)((char*)this + 0x11e0) = v;
+}
+
+MATCH_FUNC(0x5BAF50)
+int C_vt62C1E0::Get_5BAF50()
+{
+    return *(int*)((char*)this + 0x11e4);
+}
+
+MATCH_FUNC(0x5BAF60)
+int C_vt62C1E0::Get_5BAF60()
+{
+    return *(int*)((char*)this + 0x11e8);
 }
 
 MATCH_FUNC(0x5BAF70)
@@ -488,16 +543,59 @@ void C_vt62C1E0::Set_5BAF70(int a, int b)
     field_11E8 = b;
 }
 
+// Per-player accessors on the game object (callers pass ecx = g_6645c4;
+// owner C_vt62C1E0, a local-agent TU). Not the 0x62C47C tables object.
+class S5BAFA0 {
+public:
+    char pad_00[0x11e4];
+    int field_11e4;
+    int field_11e8;
+    unsigned char array_11ec[0xc];
+    int array_11f8[0xb];
+    unsigned char gap_1224;
+    unsigned char array_1225[0x4c8c - 0x1225];
+    int array_4c8c[(0x51d8 - 0x4c8c) / 4];
+    int array_51d8[(0x51e4 - 0x51d8) / 4];
+    int array_51e4[0x40];
+
+    void Set_5BAF70(int a, int b);
+    int GetId_5BAF90(int index);
+    int Get_5BAFF0(int index);
+    int Get_5BB030(int index);
+    int Get_5BAFC0(int index);
+    void SetByte_5BAFA0(int index, unsigned char v);
+    void SetInt_5BAFD0(int index, int v);
+    void SetByte2_5BB040(int index, unsigned char v);
+};
+
+MATCH_FUNC(0x5BAF90)
+int S5BAFA0::GetId_5BAF90(int index)
+{
+    return *(unsigned char*)((char*)this + 0x11ec + index);
+}
+
 MATCH_FUNC(0x5BAFA0)
 void C_vt62C1E0::SetByte_5BAFA0(int index, int v)
 {
     array_11EC[index] = v;
 }
 
+MATCH_FUNC(0x5BAFC0)
+int S5BAFA0::Get_5BAFC0(int index)
+{
+    return array_11f8[index];
+}
+
 MATCH_FUNC(0x5BAFD0)
 void C_vt62C1E0::SetInt_5BAFD0(int index, int v)
 {
     array_11F8[index] = v;
+}
+
+MATCH_FUNC(0x5BAFF0)
+int S5BAFA0::Get_5BAFF0(int index)
+{
+    return *(unsigned char*)((char*)this + 0x121c + index);
 }
 
 // 0x5BB000: reassigning the int parameter a3 gives the full-register copy.
@@ -512,10 +610,115 @@ int C_vt62C1E0::Set_5BB000(int a2, int a3)
     return a2;
 }
 
+MATCH_FUNC(0x5BB030)
+int S5BAFA0::Get_5BB030(int index)
+{
+    return *(unsigned char*)((char*)this + 0x1225 + index);
+}
+
 MATCH_FUNC(0x5BB040)
 void C_vt62C1E0::SetByte2_5BB040(int index, int v)
 {
     *((unsigned char*)this + 0x1225 + index) = v;
+}
+
+// sub_5BB060 (VA 0x5BB060) - member: pointer to entry index of a 31-byte
+// table starting at +0x10a8.
+class S5BB060 {
+public:
+    char* M_5BB060(int index);
+};
+
+MATCH_FUNC(0x5BB060)
+char* S5BB060::M_5BB060(int index)
+{
+    return (char*)this + 0x10a8 + index * 31;
+}
+
+class S5BB0D0 {
+public:
+    char pad_00[0x122e];
+    int Get_5BB0D0();
+};
+class S5BB0E0 {
+public:
+    char pad_00[0x122f];
+    int Get_5BB0E0();
+};
+class S5BB0F0 {
+public:
+    char pad_00[0x1230];
+    int Get_5BB0F0();
+};
+class S5BB100 {
+public:
+    char pad_00[0x1231];
+    int Get_5BB100();
+};
+class S5BB130 {
+public:
+    char pad_00[0x123c];
+    int Get_5BB130();
+};
+
+MATCH_FUNC(0x5BB0D0)
+int S5BB0D0::Get_5BB0D0()
+{
+    return *(unsigned char*)((char*)this + 0x122e);
+}
+
+MATCH_FUNC(0x5BB0E0)
+int S5BB0E0::Get_5BB0E0()
+{
+    return *(unsigned char*)((char*)this + 0x122f);
+}
+
+MATCH_FUNC(0x5BB0F0)
+int S5BB0F0::Get_5BB0F0()
+{
+    return *(unsigned char*)((char*)this + 0x1230);
+}
+
+MATCH_FUNC(0x5BB100)
+int S5BB100::Get_5BB100()
+{
+    return *(unsigned char*)((char*)this + 0x1231);
+}
+
+MATCH_FUNC(0x5BB110)
+int C_vt62C1E0::Get_5BB110()
+{
+    return *(int*)((char*)this + 0x1234);
+}
+
+MATCH_FUNC(0x5BB120)
+int C_vt62C1E0::Get_5BB120()
+{
+    return *(int*)((char*)this + 0x1238);
+}
+
+MATCH_FUNC(0x5BB130)
+int S5BB130::Get_5BB130()
+{
+    return *(unsigned char*)((char*)this + 0x123c);
+}
+
+MATCH_FUNC(0x5BB140)
+unsigned char C_vt62C1E0::Get_5BB140()
+{
+    return *(unsigned char*)((char*)this + 0x123d);
+}
+
+MATCH_FUNC(0x5BB150)
+unsigned char C_vt62C1E0::Get_5BB150()
+{
+    return *(unsigned char*)((char*)this + 0x123e);
+}
+
+MATCH_FUNC(0x5BB160)
+unsigned char C_vt62C1E0::Get_5BB160()
+{
+    return *(unsigned char*)((char*)this + 0x123f);
 }
 
 MATCH_FUNC(0x5BB170)
@@ -633,6 +836,14 @@ int C_vt62C1E0::M_5BC3A0(int civ)
     return civ * 20 + r - 19;
 }
 
+MATCH_FUNC(0x5BC460)
+void C_vt62C1E0::Clear_5BC460()
+{
+    int* p = (int*)((char*)this + 0x1ae5);
+    for (int i = 0; i < 0x5a; ++i)
+        p[i] = 0;
+}
+
 MATCH_FUNC(0x5BC4D0)
 void C_vt62C1E0::Set_5BC4D0(int a, int b, int c, int d)
 {
@@ -673,6 +884,50 @@ void C_vt62C1E0::M_5BC500()
         this->Set_5BC4D0((int)&g_65B488, g_65C928, (int)&g_65BED8, g_65C92C);
     else
         this->Set_5BC4D0((int)&g_659FE0, g_65B480, (int)&g_65AA30, g_65B484);
+}
+
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+#include "sim/C_vt62C1E0.hpp"
+
+MATCH_FUNC(0x5BC9B0)
+int C_vt62C1E0::Get_5BC9B0()
+{
+    return *(int*)((char*)this + 0x10a4);
+}
+
+class S5BSetBulk {
+public:
+    void SetInt_5B4530(int v);
+    void SetByte_5B4550(unsigned char v);
+    void SetByte_5B4570(unsigned char v);
+    void SetInt_5BAD60(int v);
+    void SetInt_5BAF20(int v);
+    void SetInt_5BAF40(int v);
+    void SetByte_5BB170(unsigned char v);
+    void SetByte_5BB180(unsigned char v);
+    void SetByte_5BB190(unsigned char v);
+    void SetByte_5BB1A0(unsigned char v);
+    void SetInt_5BB1B0(int v);
+    void SetInt_5BB1C0(int v);
+    void SetByte_5BB1D0(unsigned char v);
+    void SetByte_5BB1E0(unsigned char v);
+    void SetByte_5BB1F0(unsigned char v);
+    void SetByte_5BB200(unsigned char v);
+    void SetByte_5BB210(unsigned char v);
+    void SetInt_5BB220(int v);
+    void SetByte_5BC9F0(unsigned char v);
+};
+
+MATCH_FUNC(0x5BC9F0)
+void S5BSetBulk::SetByte_5BC9F0(unsigned char v)
+{
+    *(unsigned char*)((char*)this + 0x1ae4) = v;
+}
+
+MATCH_FUNC(0x5BCA00)
+unsigned char C_vt62C1E0::Get_5BCA00()
+{
+    return *(unsigned char*)((char*)this + 0x1ae4);
 }
 
 // A short vtable subobject reaching slot +0x50 (index 20) through [object].
@@ -853,7 +1108,7 @@ static int vt62_trap(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6)
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     return 0;
 }
-// 0x5B1170 is modelled in free_sim.cpp as Sd5B1170::D_5B1170(int flags).
+// 0x5B1170 is modelled below as Sd5B1170::D_5B1170(int flags).
 class Sd5B1170 {
 public:
     Sd5B1170* D_5B1170(int flags);
@@ -911,6 +1166,33 @@ extern "C" int Native_MenuIdleTicks(void* obj, int count)
 }
 #endif
 
+
+// 0x41B700 — copy a string while expanding each 0x41..0x5F byte through the
+// 0x64D3F4 word table until the destination count reaches the limit.
+extern int g_64d3f4[];
+MATCH_FUNC(0x41B700)
+int __cdecl sub_41B700(char* a1, char* a2, int a3)
+{
+    char* sp = a1;
+    char* dp = a2;
+    char c = *sp;
+    sp++;
+    int n = 0;
+    while (c != 0 && n < a3) {
+        if (c >= 'A' && c <= '_') {
+            int v = g_64d3f4[c];
+            *dp++ = (char)(v >> 8);
+            *dp++ = (char)v;
+            n += 2;
+        } else {
+            *dp++ = c;
+            n++;
+        }
+        c = *sp++;
+    }
+    *dp = 0;
+    return (int)dp;
+}
 
 // Raw 32-bit-layout field access: the guest object is described by its
 // 32-bit offsets, so these bodies address it by offset (the class's typed
@@ -1169,6 +1451,30 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
     return this;
 }
 
+#ifdef MATCHED_NATIVE
+extern void __cdecl sub_5F90B0(void* p);
+#else
+extern "C" void __cdecl sub_5F90B0(void* p);   // free (C linkage as declared below)
+#endif
+class Td5b1190 {
+public:
+    void Other_5b1190();
+};
+#ifndef MATCHED_NATIVE   // natively declared with the vtable replica above
+class Sd5B1170 {
+public:
+    Sd5B1170* D_5B1170(int flags);
+};
+#endif
+MATCH_FUNC(0x5B1170)
+Sd5B1170* Sd5B1170::D_5B1170(int flags)
+{
+    ((Td5b1190*)this)->Other_5b1190();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x5B1560 — unregister every dialog/screen panel from the 0x66EA48 panel
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
 // Guest-only (guest panel list); native keeps the lifted/stub resolution.
@@ -1377,6 +1683,26 @@ int C_vt62C1E0::M_5B17D0()
     slot86_4378C0();
     M_5B1CD0();
     return 1;
+}
+
+// 0x539A60's class (body in sim/C_vt627D48.cpp); the base's non-trivial
+// destructor keeps the `new` EH frame below.
+#include "sim/C_539A60.hpp"
+
+// 0x5B1CD0 — reset the +0x10A4 object: release the current one through its
+// vtable slot 0 (argument 1), then replace it with a freshly `new`ed 0x1C-byte
+// C_539A60(0,0) (the matched 0x627D48 constructor); the `new` EH frame is
+// reproduced because C_539A60 has a non-trivial base destructor.
+class T5B1CD0Field {
+public:
+    virtual void Vt_00(int a1);
+};
+MATCH_FUNC(0x5B1CD0)
+void C_vt62C1E0::M_5B1CD0()
+{
+    if (field_10A4 != 0)
+        ((T5B1CD0Field*)field_10A4)->Vt_00(1);
+    field_10A4 = new C_539A60(0, 0);
 }
 
 // 0x5B1D40 — vtable slot +0x78 override of 0x41D070: upper-cases the command
@@ -1915,6 +2241,14 @@ public:
 T5B1EB0Sound::T5B1EB0Sound(int a1, const char* a2, int a3)
 {
     ((C_cluster_520720*)this)->M_520720(a1, (int)(size_t)a2, a3);
+}
+
+// 0x5B1EA0 — nonzero test on the helper result.
+extern int __cdecl sub_41DA70();
+MATCH_FUNC(0x5B1EA0)
+int __cdecl sub_5B1EA0()
+{
+    return sub_41DA70() != 0;
 }
 
 #define SND_5B1EB0(slot, name, id) \
@@ -3486,6 +3820,79 @@ char C_vt62C1E0::Check_5BD3E0()
         return 0;
     return 1;
 }
+
+#pragma function(strcpy)
+#endif // !MATCHED_NATIVE (reopened below)
+
+// ---- 0x5BD400-0x5BD510: trig-table init on the 0x75FF58 object (formerly
+// sim/free_sim.cpp); natively built.
+#include <math.h>
+// 0x5BD400 — rebuild the radian and degree trigonometric lookup tables on the
+// 0x75FF58 object. The radian pass fills 4096 entries at +0x0000 (sin),
+// +0x4000 (cos), +0x8000 (tan) and +0xC000 (atan) from angle = i * 2*pi/4096;
+// tan is forced 0 at 1024/3072 and atan at 0/2048. The degree pass fills 360
+// entries at +0x10000/+0x105A0/+0x10B40/+0x111C0 from angle = i * pi/180; tan
+// is forced 0 at 90/270 and atan at 0/180. Returns this.
+class T5BD400 {
+public:
+    T5BD400* Other_5BD400();
+};
+MATCH_FUNC(0x5BD400)
+T5BD400* T5BD400::Other_5BD400()
+{
+    int i;
+    float* p;
+    for (i = 0, p = (float*)this + 0x2000; i < 4096; i++, p++)
+    {
+        double a = (double)i * 0.001533980788;
+        p[-0x2000] = (float)sin(a);
+        p[-0x1000] = (float)cos(a);
+        if (i == 1024 || i == 3072)
+            *p = 0.0f;
+        else
+            *p = (float)tan(a);
+        if (i == 0 || i == 2048)
+            p[0x1000] = 0.0f;
+        else
+            p[0x1000] = (float)atan(a);
+    }
+    p = (float*)this + 17104;
+    for (i = 0; i < 360; i++, p++)
+    {
+        double a = (double)i * 0.01745329252;
+        p[-720] = (float)sin(a);
+        p[-360] = (float)cos(a);
+        if (i == 90 || i == 270)
+            *p = 0.0f;
+        else
+            *p = (float)tan(a);
+        if (i == 0 || i == 180)
+            p[360] = 0.0f;
+        else
+            p[360] = (float)atan(a);
+    }
+    return this;
+}
+
+void sub_5BD510();
+
+
+MATCH_FUNC(0x5BD500)
+void sub_5BD500()
+{
+    sub_5BD510();
+}
+
+// 0x5BD510 — forward through the global object at 0x75FF58.
+extern char g_75FF58;
+MATCH_FUNC(0x5BD510)
+void __cdecl sub_5BD510()
+{
+    ((T5BD400*)&g_75FF58)->Other_5BD400();
+}
+
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)
 
 // 0x5C9B90 — scene helper: register 27 animation-name records through the
 // cdecl 0x4BE650(name, id, tag) writer. VC6 batches the three-argument pops

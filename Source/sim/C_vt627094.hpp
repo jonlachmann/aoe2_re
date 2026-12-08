@@ -302,4 +302,16 @@ public:
     float Dist_52B480(C_vt627094* o, float x, float y);
     float Dist_52B510(float x, float y, float z);
     void SetFacing_52C200(unsigned char facing);
+    int Load_526FD0(int fd, T627094Owner* o);
+    void Reid_527430();
+    bool M_52AD50();
+    int Box_52AD70(int* x0, int* y0, int* x1, int* y1);
+    char Hit_52B590(int ox, int oy, short x, short y, short r);
+    char HitRect_52B670(int ox, int oy, short l, short t, short r, short b);
+    void M_52B820(float x, float y, float z);
+    char Scatter_52B840(int zone);
+    char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class T52B9C0Obj* t,
+                      float ox, float oy, float w, float h);
+    struct T52BDA0Pos* M_52BDA0();
+    char M_52BE30(char z, int zone);
 };

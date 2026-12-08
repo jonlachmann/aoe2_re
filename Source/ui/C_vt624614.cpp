@@ -141,3 +141,38 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
         field_c24 = g_6645c4->field_90->M_521090((int)"stream\\credits.mp3", 0, 0, 1);
 }
 #endif
+
+class Td4d63f0 {
+public:
+    void Other_4d63f0();
+};
+class Sd4D63D0 {
+public:
+    Sd4D63D0* D_4D63D0(int flags);
+};
+MATCH_FUNC(0x4D63D0)
+Sd4D63D0* Sd4D63D0::D_4D63D0(int flags)
+{
+    ((Td4d63f0*)this)->Other_4d63f0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x4D64A0 — call cleanup helper and report success; five stacked arguments.
+class T4D6810 {
+public:
+    void Other_4D6810();
+};
+class S4D64A0 {
+public:
+    int M_4D64A0(int a1, int a2, int a3, int a4, int a5);
+};
+MATCH_FUNC(0x4D64A0)
+int S4D64A0::M_4D64A0(int a1, int a2, int a3, int a4, int a5)
+{
+    ((T4D6810*)this)->Other_4D6810();
+    return 1;
+}
+
+

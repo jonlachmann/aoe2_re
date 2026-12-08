@@ -17,7 +17,7 @@ extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
 
-// 0x4ACB60 owner node view (shared authoritative header; body in ui/free_ui.cpp).
+// 0x4ACB60 owner node view (shared authoritative header; body in ui/C_cluster_4ACA10.cpp).
 #include "ui/S4ACB60.hpp"
 // Fake vtable view for the +0x84 score subobject's slot +0xC stream hook.
 class S4ACC84VT {
@@ -1705,5 +1705,105 @@ void C_vt622368::M_5A47A0(short p, char v)
         M_4AD450(p, 0);
         break;
     }
+}
+
+// ---- 0x5A4800-0x5A5B50: small player methods (formerly sim/free_sim.cpp).
+#include "sim/C_cluster_520CE0.hpp"
+
+
+
+
+class S5A4800 {
+public:
+    char pad_00[0x16cf];
+    unsigned char array_16cf[0x40];
+    unsigned char array_16d8[0x40];
+    void SetA_5A4800(short index, unsigned char v);
+    void SetB_5A4820(short index, unsigned char v);
+};
+
+MATCH_FUNC(0x5A4800)
+void S5A4800::SetA_5A4800(short index, unsigned char v)
+{
+    ((unsigned char*)this)[0x16cf + index] = v;
+}
+
+MATCH_FUNC(0x5A4820)
+void S5A4800::SetB_5A4820(short index, unsigned char v)
+{
+    ((unsigned char*)this)[0x16d8 + index] = v;
+}
+
+class S5A4A60 {
+public:
+    int M_5A4A60(int a, int b, int c, int d, int e);
+};
+MATCH_FUNC(0x5A4A60)
+int S5A4A60::M_5A4A60(int a, int b, int c, int d, int e)
+{
+    return 1;
+}
+
+class S5A5490 {
+public:
+    char pad_00[0x1bae];
+    void Set_5A5490(int unused, int index);
+};
+MATCH_FUNC(0x5A5490)
+void S5A5490::Set_5A5490(int unused, int index)
+{
+    *(unsigned char*)((char*)this + 0x1bae + index) = 1;
+}
+
+// 0x5A5AD0 — sum signed floats from three word-tagged slots.
+class S5A5AD0 {
+public:
+    char pad_00[29*4];
+    int* records;                 // self[29]
+
+    double Sum_5A5AD0(int a2);
+};
+
+MATCH_FUNC(0x5A5AD0)
+double S5A5AD0::Sum_5A5AD0(int a2)
+{
+    float result = 0.0;
+    int* v3 = *(int**)((char*)this->records + 4 * a2);
+    if (v3) {
+        float* v4 = (float*)((char*)v3 + 120);
+        __int16* v5 = (__int16*)((char*)v3 + 114);
+        int v6 = 3;
+        do {
+            if (*v5 == 4)
+                result = result - *v4;
+            ++v5;
+            ++v4;
+            --v6;
+        } while (v6);
+    }
+    return result;
+}
+
+// 0x5A5B10/0x5A5B50 — player (ui/C_vt622368) start-view x/y: the position of
+// the first town centre (type 0x6D) in the +0x78 object list, else the stored
+// +0x170/+0x172 words.
+#include "ui/C_vt622368.hpp"
+
+MATCH_FUNC(0x5A5B10)
+int C_vt622368::ViewX_5A5B10()
+{
+    S622368Unit* u = list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+    if (u)
+        return (int)u->x_38;
+    return view_170;
+}
+
+MATCH_FUNC(0x5A5B50)
+int C_vt622368::ViewY_5A5B50()
+{
+    S622368Unit* u = list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+    if (u)
+        return (int)u->y_3c;
+    return view_172;
 }
 

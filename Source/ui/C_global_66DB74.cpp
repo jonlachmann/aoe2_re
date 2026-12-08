@@ -32,6 +32,28 @@ extern int g_66e3f4;
 extern int g_66e3f8;
 extern float g_61c59c;
 
+// 0x48BAC0/0x48BAD0 — this TU's static initializer: the (0, 1, 0) float
+// triple at 0x66E3E8 next to the scan globals.
+extern int g_66e3e8;
+extern int g_66e3ec;
+extern int g_66e3f0;
+void sub_48BAD0();
+
+// 0x48BAC0 — tail-call forwarder to the three-global init.
+MATCH_FUNC(0x48BAC0)
+void sub_48BAC0()
+{
+    sub_48BAD0();
+}
+
+MATCH_FUNC(0x48BAD0)
+void Init_48BAD0()
+{
+    *(volatile float*)&g_66e3e8 = 0.0f;
+    *(volatile float*)&g_66e3ec = 1.0f;
+    *(volatile float*)&g_66e3f0 = 0.0f;
+}
+
 // 0x48BAF0 — scan the map along p0->p1 for obj: reset the 25-slot hit list,
 // select either the caller's id list or obj's own id, set the radius from
 // scale * type+0x34, clamp both endpoints (x/+0, y/+8) to [0, size - eps),
@@ -86,6 +108,44 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
     g_66db74->Set_49C2F0(0, 0);
     if (draw == 1)
         g_66db74->Reset_49BCC0();
+}
+
+extern int g_66e3fc;
+MATCH_FUNC(0x48BD10)
+void Clear_48BD10()
+{
+    g_66e3fc = 0;
+}
+
+// 0x48BD20 — append the unit id (+0x04) to the 128-entry exclusion list
+// 0x66DFE4 (count 0x66E3FC); a type-0x50 unit also appends its four
+// +0x1C8 slot occupants. 0 when the list is (or becomes) full.
+struct S48BD20Unit {
+    char pad_00[4];
+    int id_4;                     // +0x04
+    char pad_08[0x4e - 8];
+    unsigned char type_4e;        // +0x4E
+    char pad_4f[0x1c8 - 0x4f];
+    S48BD20Unit* slots_1c8[4];    // +0x1C8
+};
+extern int g_66dfe4[128];
+MATCH_FUNC(0x48BD20)
+unsigned char __cdecl AddExclude_48BD20(S48BD20Unit* u)
+{
+    if (g_66e3fc >= 0x80 || !u)
+        return 0;
+    g_66dfe4[g_66e3fc++] = u->id_4;
+    if (u->type_4e != 0x50)
+        return 1;
+    for (int i = 0; i < 4; i++) {
+        S48BD20Unit* c = u->slots_1c8[i];
+        if (c) {
+            g_66dfe4[g_66e3fc++] = c->id_4;
+            if (g_66e3fc >= 0x80)
+                return 0;
+        }
+    }
+    return 1;
 }
 
 // 0x48BD90 — string-pull obj's path: for each middle point i draw and test

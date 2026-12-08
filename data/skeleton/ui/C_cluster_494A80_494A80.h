@@ -6,6 +6,6 @@
 
 class C_cluster_494A80 {
 public:
-    void method_000();  // sub_494A80 [matched] — Source/ui/free_ui.cpp
-    void method_001();  // sub_494BF0 [matched] — Source/ui/free_ui.cpp
+    void method_000();  // sub_494A80 [matched] — Source/ui/Path_496480.cpp
+    void method_001();  // sub_494BF0 [matched] — Source/ui/Path_496480.cpp
 };

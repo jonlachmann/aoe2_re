@@ -1,6 +1,6 @@
 // T51E7F0Entry — the 0x1C-byte SLP shape object (RGE "TShape"): built by
 // 0x51E7F0 (here both as the ctor and as the matched M_51E7F0 body in
-// ui/T51E7F0Entry.cpp), released by 0x51EAE0; 0x51EB90 frame rect (ui/free_ui.cpp),
+// ui/T51E7F0Entry.cpp), released by 0x51EAE0; 0x51EB90 frame rect,
 // 0x51EC30 hit test and 0x51EFF0 draw (ui/T51E7F0Entry.cpp). One shared
 // declaration for the panel picture/background/button-state/list shapes, the
 // mouse pointer and the sim-side users.

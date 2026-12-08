@@ -34,3 +34,27 @@ void Free_4EE210()
     }
     g_740690 = 1;
 }
+
+// 0x4EE2D0 — clear the +0x08/+0x0C keys of the global object when its +0x90
+// child exists: for each key, if 0x5217F0 accepts it release through 0x521720,
+// then always release through 0x521470. After releasing the first key set +0x08
+// to -1; after the second set +0x0C to -1 (both reuse one -1 register).
+MATCH_FUNC(0x4EE2D0)
+void sub_4EE2D0()
+{
+    C_vt62C1E0* g = g_6645c4;
+    C_cluster_520CE0* child = g->field_90;
+    int a = g->field_08;
+    int b = g->field_0C;
+    if (child != 0)
+    {
+        if (child->M_5217F0(a) != 0)
+            child->M_521720(a);
+        if (child->M_5217F0(b) != 0)
+            child->M_521720(b);
+        child->M_521470(a);
+        g_6645c4->field_08 = -1;
+        child->M_521470(b);
+        g_6645c4->field_0C = -1;
+    }
+}

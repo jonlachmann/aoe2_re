@@ -6,6 +6,83 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
+// ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
+// this panel; formerly in sim/free_sim.cpp).
+// 0x523A40 / 0x523AD0 unit-info panel view (vtable 0x626E04, 0x970 bytes).
+class S523A40 {
+public:
+    S523A40* Base_5A7420(int a1, int a2, int a3, int a4, int a5, int a6,
+                         int a7, int a8, int a9);
+    S523A40* Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
+                         int a7, int a8);
+    void* vtbl_00;
+    char pad_04[0x850 - 4];
+    int player_850;                 // +0x850
+    char pad_854[0x968 - 0x854];
+    int unit_968;                   // +0x968
+    int field_96c;                  // +0x96C player +0xA1 byte
+    void Set_523AD0(int unit, int player);
+};
+
+// 0x523A40 — unit-info panel ctor (vtable 0x626E04, 0x970 bytes): the
+// 0x5A7420 base with a 0 inserted as its 6th argument, then clear the
+// +0x968 unit and +0x96C byte copy.
+MATCH_FUNC(0x523A40)
+S523A40* S523A40::Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
+                              int a7, int a8)
+{
+    Base_5A7420(a1, a2, a3, a4, a5, 0, a6, a7, a8);
+    *(void**)this = (void*)0x626E04;
+    unit_968 = 0;
+    field_96c = 0;
+    return this;
+}
+
+// Scalar deleting destructor wrappers.
+extern void __cdecl sub_5F90B0(void* p);
+
+class Td523ac0 {
+public:
+    void Other_523ac0();
+};
+class Sd523AA0 {
+public:
+    Sd523AA0* D_523AA0(int flags);
+};
+MATCH_FUNC(0x523AA0)
+Sd523AA0* Sd523AA0::D_523AA0(int flags)
+{
+    ((Td523ac0*)this)->Other_523ac0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x523AC0 — install the vtable at 0x626E04 and forward to 0x5A77A0.
+extern void sub_5A77A0();
+class S523AC0 {
+public:
+    void M_523AC0();
+};
+MATCH_FUNC(0x523AC0)
+void S523AC0::M_523AC0()
+{
+    *(void**)this = (void*)0x626E04;
+    sub_5A77A0();
+}
+
+// 0x523AD0 — set the shown unit and its player (+0x96C = player +0xA1 byte).
+MATCH_FUNC(0x523AD0)
+void S523A40::Set_523AD0(int unit, int player)
+{
+    unit_968 = unit;
+    player_850 = player;
+    if (!player)
+        field_96c = 0;
+    else
+        field_96c = *(unsigned char*)(player + 0xa1);
+}
+
 // 0x524300 — call the idle bookkeeping helper 0x4A1CD0 on this, then (the
 // original keeps a dead read of the comm object's +0x1D8) return 1.
 // WIP: /O2 folds the dead +0x1D8 load away here (ours 16 vs 24 bytes);
@@ -20,6 +97,55 @@ int C_tpnl_obj::M_524300(int a1, int a2, int a3, int a4)
     (void)a1; (void)a2; (void)a3; (void)a4;
     ((S4A1CD0Fwd*)this)->M_4A1CD0();
     return (*(int*)((char*)*(int*)ADDR(0x6645c4) + 0x1d8), 1);
+}
+
+// 0x524320 — first matching word pair in a small tag list.
+class S524320 {
+public:
+    char pad_00[602*4];
+    int* field_968;               // self[602]
+
+    int Lookup_524320();
+};
+
+MATCH_FUNC(0x524320)
+int S524320::Lookup_524320()
+{
+    int* v1 = this->field_968;
+    if (!v1)
+        return 0;
+    if (*(unsigned char*)((char*)v1 + 4) != 70)
+        return 0;
+    __int16 v3 = *(__int16*)((char*)v1 + 290);
+    int count = v3;
+    int result = 0;
+    if (count > 0) {
+        __int16* v4 = *(__int16**)((char*)v1 + 292);
+        do {
+            if (*v4 == 3)
+                result = v4[1];
+            v4 += 2;
+            --count;
+        } while (count);
+    }
+    return result;
+}
+
+class Td5a77a0 {
+public:
+    void Other_5a77a0();
+};
+class Sd5A7780 {
+public:
+    Sd5A7780* D_5A7780(int flags);
+};
+MATCH_FUNC(0x5A7780)
+Sd5A7780* Sd5A7780::D_5A7780(int flags)
+{
+    ((Td5a77a0*)this)->Other_5a77a0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
 }
 
 // WIP: everything matches up to the unit (+0x854 type 0x50) section. There the
@@ -76,6 +202,14 @@ void C_tpnl_obj::M_5A7920(int a)
     b864 = (char)a;
     Refresh_5AB490();
     slot_08(1);
+}
+
+#include "sim/S5AGetBulk.hpp"
+
+MATCH_FUNC(0x5A7940)
+unsigned char S5AGetBulk::Get_5A7940()
+{
+    return *(unsigned char*)((char*)this + 0x864);
 }
 
 WIP_FUNC(0x5AAD10)

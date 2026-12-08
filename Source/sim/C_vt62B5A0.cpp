@@ -94,6 +94,18 @@ TB5Rec40E4* TB5View40E4::M_580920(int id)
     return 0;
 }
 
+// 0x580B20 — the dword at +0x3F8 (argument unused).
+class T4ED280Bulk {
+public:
+    int Get_580B20(int unused);
+};
+
+MATCH_FUNC(0x580B20)
+int T4ED280Bulk::Get_580B20(int unused)
+{
+    return *(int*)((char*)this + 0x3f8);
+}
+
 // 0x580B30 — look up a1 in the +0x564 table and, when its +0x04 key equals a2,
 // add a3 to the record counter at +0x0c.
 MATCH_FUNC(0x580B30)
@@ -1616,6 +1628,21 @@ void C_vt62B5A0::Costs_5A3600(short id, int tech, short* c0, short* c1, short* c
     }
 }
 
+class S5A3760 {
+public:
+    char pad_00[0x40];
+    void Add_5A3760(int index, float value);
+};
+MATCH_FUNC(0x5A3760)
+void S5A3760::Add_5A3760(int index, float value)
+{
+    unsigned idx = index & 0xff;
+    float* p = (float*)((char*)this + 0x40 + idx * 4);
+    float t = value;
+    t += *p;
+    *p = t;
+}
+
 // 0x5A3780 — accumulate that cost into the float totals at +0x40..+0x4C.
 MATCH_FUNC(0x5A3780)
 void C_vt62B5A0::AddCosts_5A3780(short id, int tech)
@@ -1629,6 +1656,19 @@ void C_vt62B5A0::AddCosts_5A3780(short id, int tech)
     f_44 += c1;
     f_48 += c2;
     f_4c += c3;
+}
+
+class S5A3810 {
+public:
+    char pad_00[0x40];
+    void Sub_5A3810(int index, float value);
+};
+MATCH_FUNC(0x5A3810)
+void S5A3810::Sub_5A3810(int index, float value)
+{
+    unsigned idx = index & 0xff;
+    float* p = (float*)((char*)this + 0x40 + idx * 4);
+    *p -= value;
 }
 
 // 0x5A3830 — subtract that cost from the float totals at +0x40..+0x4C.

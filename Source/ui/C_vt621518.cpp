@@ -1,6 +1,6 @@
 // C_vt621518 — vtable class 0x621518 (ui region), derived from the
 // C_vt61E328 object (0x434740 ctor). Deleting dtor 0x487950 and the slot
-// forwarders 0x487A30/0x487BD0/0x487C40 live in free_ui.cpp. Projectile
+// forwarders 0x487A30/0x487BD0/0x487C40 sit outside the native guard. Projectile
 // methods 0x487C50-0x488120 use the C_vt621518 view below.
 #include "Function.hpp"
 #include <string.h>
@@ -30,7 +30,28 @@ C_vt621518_4878C0::C_vt621518_4878C0(int a1, int a2, int a3, int a4, int a5, int
         Init_487A50(a1, a2, a3, a4, a5);
     f4e = 0x3c;
 }
+#endif // MATCHED_NATIVE
 
+// 0x487950 — deleting dtor: dtor 0x4879E0, free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class Td4879e0 {
+public:
+    void Other_4879e0();
+};
+class Sd487950 {
+public:
+    Sd487950* D_487950(int flags);
+};
+MATCH_FUNC(0x487950)
+Sd487950* Sd487950::D_487950(int flags)
+{
+    ((Td4879e0*)this)->Other_4879e0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
 class T487970Base {             // 0x4347F0 / 0x434860 (C_vt61E328 stream ctor / dtor)
 public:
     T487970Base(int a1, int a2, int a3);
@@ -67,7 +88,42 @@ C_vt621518_4879E0::~C_vt621518_4879E0()
 {
     Restore_488120();
 }
+#endif // MATCHED_NATIVE
 
+// 0x487A30 — two chained helper calls.
+class T407E30 {
+public:
+    void Other_407E30();
+};
+class S487A30 {
+public:
+    void M_487A30();
+};
+extern void __cdecl sub_488120();
+MATCH_FUNC(0x487A30)
+void S487A30::M_487A30()
+{
+    sub_488120();
+    ((T407E30*)this)->Other_407E30();
+}
+
+// 0x487BD0 — tail-call forwarder to 0x407FB0.
+extern void sub_407FB0();
+MATCH_FUNC(0x487BD0)
+void __cdecl sub_487BD0()
+{
+    sub_407FB0();
+}
+
+// 0x487C40 — tail-call forwarder to 0x435AD0.
+extern void sub_435AD0();
+MATCH_FUNC(0x487C40)
+void __cdecl sub_487C40()
+{
+    sub_435AD0();
+}
+
+#ifndef MATCHED_NATIVE
 // Views for the projectile methods (0x487C50-0x488120).
 class T621518Master {           // master object type (+0x08)
 public:

@@ -111,7 +111,7 @@ public:
     T4A2F90Shape* field_480;      // +0x480 background shape
     // fields beyond +0x484 (to at least +0x7E0, 0x4A2AC0) are not named yet
 
-    // Setup/teardown and loaders (bodies in ui/C_vt621F6C.cpp and ui/free_ui.cpp).
+    // Setup/teardown and loaders (bodies in ui/C_vt621F6C.cpp).
     int M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
                  int a6, int a7, int a8, int a9, int a10);
     void M_4A2AC0();

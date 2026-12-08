@@ -1,7 +1,7 @@
 // C_vt621ECC — growable pointer array (vtable 0x621ECC): items +0x04, count
 // +0x08, capacity +0x0C, grow step +0x10, locked flag +0x14. Each item keeps
 // a back-pointer to its slot at +0x58 (refreshed on swap-remove). The
-// per-item virtual call 0x49A670 is matched in free_ui.cpp (S49A670).
+// per-item virtual call 0x49A670 is matched below (S49A670 view).
 #include "Function.hpp"
 
 extern void* __cdecl sub_5F8F60(int n);                     // operator new / malloc
@@ -114,6 +114,62 @@ void C_vt621ECC::Save_49A610(int fd)
     for (int i = 0; i < count_8; i++)
         ((TArrSaver*)items_4[i])->Save_30(fd);
     sub_4BEBD0(fd, &end, 1);
+}
+
+// sub_49A670 (VA 0x49A670) - member: over the array at +4 (count +8), calls
+// virtual slot 0x2c on every element.
+class T49A670 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vt_8();
+    virtual bool Vt_9();
+    virtual void Vt_10();
+    virtual void Vat_2c();
+};
+class S49A670 {
+public:
+    char pad_00[4];
+    T49A670** arr_4;
+    int count_8;
+    void M_49A670();
+    void M_49A6A0();
+};
+
+MATCH_FUNC(0x49A670)
+void S49A670::M_49A670()
+{
+    for (int i = 0; i < count_8; i++)
+        arr_4[i]->Vat_2c();
+}
+
+// 0x49A6A0 — sweep the +4 array: elements whose slot +0x24 says done are
+// released through slot +0x08 (which removes them, so the index steps back);
+// every 91 elements redraw the mouse pointer (0x48B5B0).
+#include "ui/C_mouseptr.hpp"
+extern C_mouseptr* g_66db7c;
+MATCH_FUNC(0x49A6A0)
+void S49A670::M_49A6A0()
+{
+    int n = 0;
+    for (int i = 0; i < count_8; i++) {
+        T49A670* o = arr_4[i];
+        if (o->Vt_9()) {
+            o->Vt_2();
+            i--;
+        }
+        if (++n > 90) {
+            n = 0;
+            if (g_66db7c)
+                g_66db7c->DrawPrimary_48B5B0();
+        }
+    }
 }
 
 // 0x49A6F0 — like 0x49A920 for either of two types, skipping items the ref

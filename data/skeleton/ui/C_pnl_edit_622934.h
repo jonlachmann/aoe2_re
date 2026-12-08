@@ -72,8 +72,8 @@ public:
     virtual void slot_059();  // slot +0x0EC: sub_4B44F0 [lifted]
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     void method_000();  // sub_4B2E30 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_edit.cpp
-    void method_001();  // sub_4B2F30 [matched]: same object, connected by this-edge call sites — Source/ui/free_ui.cpp
-    void method_002();  // sub_4B3550 [matched]: same object, connected by this-edge call sites — Source/ui/free_ui.cpp
+    void method_001();  // sub_4B2F30 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_edit.cpp
+    void method_002();  // sub_4B3550 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_edit.cpp
     void method_003();  // sub_5ED9F4 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_edit.cpp
     void method_004();  // sub_5ED9FA [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_edit.cpp
 };

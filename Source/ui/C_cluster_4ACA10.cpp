@@ -1,5 +1,6 @@
 #include "C_vt622368.hpp"
 #include "C_cluster_4ACA10.hpp"
+#include "ui/S4ACB60.hpp"      // player owner-link view (4ACB60)
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include <string.h>
@@ -40,6 +41,31 @@ MATCH_FUNC(0x4ACB40)
 void C_vt622368::SetTab_4ACB40(unsigned char i)
 {
     field_158 = world_8c->tab_7c[i];
+}
+
+// 0x4ACB60 — owner link id: +0x158 entry's +0x04, or -1.
+MATCH_FUNC(0x4ACB60)
+int S4ACB60::Get_4ACB60()
+{
+    return field_158 != 0 ? field_158->field_4 : -1;
+}
+
+// 0x4AED50 — clear one of four dword slots by index (the player +0x50 float[4]).
+class S4AED50 {
+public:
+    char pad_00[20*4];
+    int slots[4];                 // self[20...]
+
+    unsigned Clear_4AED50(unsigned a2);
+};
+
+MATCH_FUNC(0x4AED50)
+unsigned S4AED50::Clear_4AED50(unsigned a2)
+{
+    unsigned result = a2;
+    if (a2 == 0 || a2 == 1 || a2 == 2 || a2 == 3)
+        this->slots[a2] = 0;
+    return result;
 }
 
 // 0x4AEE80 — advance the eased move: past the end (or with no time left)
@@ -129,4 +155,58 @@ S4AF060Vec* S4AF060Vec::Init_4AF060(int n)
     total_08 = 0;
     dirty_0c = 0;
     return this;
+}
+
+// 0x4AF0A0 — return the dword at +0x10 through the helper, or zero.
+// Slot accessors 0x4AF0A0/0x4AF0B0/0x4AF0D0 read the S4AF060Vec layout
+// (+0x04 count, +0x08 total, +0x10 data); 0x4AF0A0 frees data_10.
+extern int __cdecl sub_5F90B0(int a1);
+class S4AF0A0 {
+public:
+    char pad_00[0x10];
+    int field_10;
+
+    int M_4AF0A0();
+};
+#pragma optimize("s", on)
+MATCH_FUNC(0x4AF0A0)
+int S4AF0A0::M_4AF0A0()
+{
+    int result = field_10;
+    if (result)
+        result = sub_5F90B0(result);
+    return result;
+}
+#pragma optimize("", on)
+
+// sub_4AF0B0 (VA 0x4AF0B0) - member: writes field_10 and field_4 into the
+// two out pointers.
+class S4AF0B0 {
+public:
+    char pad_00[4];
+    int field_4;
+    char pad_08[0x10 - 0x08];
+    int field_10;
+    void M_4AF0B0(int* a, int* b);
+};
+
+MATCH_FUNC(0x4AF0B0)
+void S4AF0B0::M_4AF0B0(int* a, int* b)
+{
+    *a = field_10;
+    *b = field_4;
+}
+
+class S4AF0D0 {
+public:
+    char pad_00[8];
+    int field_8;
+    int Take_4AF0D0();
+};
+MATCH_FUNC(0x4AF0D0)
+int S4AF0D0::Take_4AF0D0()
+{
+    int v = *(int*)((char*)this + 8);
+    *(int*)((char*)this + 8) = 0;
+    return v;
 }

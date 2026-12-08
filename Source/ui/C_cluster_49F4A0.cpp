@@ -21,3 +21,19 @@ void __cdecl sub_49F4B0()
 {
     g_66EA48.Init_49F4E0();
 }
+
+extern void __cdecl sub_5FD62D(void* fn);   // atexit
+// 0x49F4C0 — register the thunk at 0x49F4D0 with the CRT callback helper.
+extern void sub_49F4D0();
+MATCH_FUNC(0x49F4C0)
+void __cdecl sub_49F4C0()
+{
+    sub_5FD62D((void*)&sub_49F4D0);
+}
+
+// 0x49F4D0 — destroy the panel system at 0x66EA48 (atexit thunk).
+MATCH_FUNC(0x49F4D0)
+void __cdecl sub_49F4D0()
+{
+    g_66EA48.Destroy_49F570();
+}

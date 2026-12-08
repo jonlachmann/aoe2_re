@@ -22,7 +22,6 @@ public:
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
-// 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
 extern void sub_474AB0();
 
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
@@ -112,6 +111,19 @@ Sd473CB0* Sd473CB0::D_473CB0(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x474250 — install the vtable at 0x620C7C and forward to 0x4778B0.
+extern void sub_4778B0();
+class S474250 {
+public:
+    void M_474250();
+};
+MATCH_FUNC(0x474250)
+void S474250::M_474250()
+{
+    *(void**)this = (void*)0x620C7C;
+    sub_4778B0();
 }
 
 MATCH_FUNC(0x474400)
@@ -238,6 +250,69 @@ void Sc4745D0::M_4745D0(int a1)
     sub_4BEBD0(a1, (char*)this + 0x100, 4);
     sub_4BEBD0(a1, (char*)this + 0x104, 4);
 }
+class Td474ab0 {
+public:
+    void Other_474ab0();
+};
+class Sd474820 {
+public:
+    Sd474820* D_474820(int flags);
+};
+MATCH_FUNC(0x474820)
+Sd474820* Sd474820::D_474820(int flags)
+{
+    ((Td474ab0*)this)->Other_474ab0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
+extern void sub_4791D0();
+class S474AB0 {
+public:
+    void M_474AB0();
+};
+MATCH_FUNC(0x474AB0)
+void S474AB0::M_474AB0()
+{
+    *(void**)this = (void*)0x620D6C;
+    sub_4791D0();
+}
+
+// 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
+class Ta479A30 {
+public:
+    void Other_479A30(int a1);
+};
+class Sb474CB0 {
+public:
+    void M_474CB0(int a1);
+};
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+MATCH_FUNC(0x474CB0)
+void Sb474CB0::M_474CB0(int a1)
+{
+    ((Ta479A30*)this)->Other_479A30(a1);
+    sub_4BEBD0(a1, (char*)this + 0xc4, 4);
+}
+
+// 0x474CE0 — helper call then three-argument call on the subobject at +0xc4.
+class Ta479B10 {
+public:
+    void Other_479B10(int a1);
+};
+class Sb474CE0 {
+public:
+    void M_474CE0(int a1);
+};
+MATCH_FUNC(0x474CE0)
+void Sb474CE0::M_474CE0(int a1)
+{
+    ((Ta479B10*)this)->Other_479B10(a1);
+    sub_4BEBD0(a1, (char*)this + 0xc4, 4);
+}
+
 MATCH_FUNC(0x474D70)
 Sd474D70* Sd474D70::D_474D70(int flags)
 {
@@ -246,6 +321,82 @@ Sd474D70* Sd474D70::D_474D70(int flags)
         sub_5F90B0(this);
     return this;
 }
+class Td4769a0 {
+public:
+    void Other_4769a0();
+};
+class Sd476750 {
+public:
+    Sd476750* D_476750(int flags);
+};
+MATCH_FUNC(0x476750)
+Sd476750* Sd476750::D_476750(int flags)
+{
+    ((Td4769a0*)this)->Other_4769a0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
+extern void sub_474AB0();
+class S4769A0 {
+public:
+    void M_4769A0();
+};
+MATCH_FUNC(0x4769A0)
+void S4769A0::M_4769A0()
+{
+    *(void**)this = (void*)0x620F40;
+    sub_474AB0();
+}
+
+// 0x476B00 — thiscall forwarder to 0x474C00.
+class T474C00 {
+public:
+    void Other_474C00(int a1);
+};
+class S476B00 {
+public:
+    void M_476B00(int a1);
+};
+MATCH_FUNC(0x476B00)
+void S476B00::M_476B00(int a1)
+{
+    ((T474C00*)this)->Other_474C00(a1);
+}
+
+// 0x476B10 — thiscall forwarder to 0x474CB0.
+class T474CB0 {
+public:
+    void Other_474CB0(int a1);
+};
+class S476B10 {
+public:
+    void M_476B10(int a1);
+};
+MATCH_FUNC(0x476B10)
+void S476B10::M_476B10(int a1)
+{
+    ((T474CB0*)this)->Other_474CB0(a1);
+}
+
+// 0x476B20 — thiscall forwarder to 0x474CE0.
+class T474CE0 {               // 0x474CE0 (Sb474CE0 slot)
+public:
+    void Other_474CE0(int a1);
+    void M_474CE0(int stream);
+};
+class S476B20 {
+public:
+    void M_476B20(int a1);
+};
+MATCH_FUNC(0x476B20)
+void S476B20::M_476B20(int a1)
+{
+    ((T474CE0*)this)->Other_474CE0(a1);
+}
+
 MATCH_FUNC(0x476B90)
 Sd476B90* Sd476B90::D_476B90(int flags)
 {
@@ -285,6 +436,23 @@ void Sb477C60::M_477C60(int a1)
 {
     ((Ta474CB0*)this)->Other_474CB0(a1);
     sub_4BEBD0(a1, (char*)this + 0xd0, 4);
+}
+
+class Td4791d0 {
+public:
+    void Other_4791d0();
+};
+class Sd477DD0 {
+public:
+    Sd477DD0* D_477DD0(int flags);
+};
+MATCH_FUNC(0x477DD0)
+Sd477DD0* Sd477DD0::D_477DD0(int flags)
+{
+    ((Td4791d0*)this)->Other_4791d0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
 }
 
 MATCH_FUNC(0x47A910)
@@ -371,11 +539,6 @@ int S47GetBulk::Get_47ADA0()
     return *(int*)((char*)this + 0xa8);
 }
 
-
-class T474CE0 {
-public:
-    void M_474CE0(int stream);
-};
 
 // 0x477C90 — vtable +0x14: serialize node ids (+0xC8/+0xCC at +0x72, or -1)
 // then the raw +0xD0..+0xF4 state block through cdecl 0x4BEBD0.

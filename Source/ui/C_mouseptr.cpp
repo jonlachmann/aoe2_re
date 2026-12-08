@@ -1,17 +1,44 @@
 #include "C_mouseptr.hpp"
 #include "matched_mem.h"
 
-// Row selectors 0x48B3C0/0x48B420 (matched in free_ui.cpp on an S48B3C0 view
-// of this object); declared here only so the calls bind to those symbols.
+// Row selectors 0x48B3C0/0x48B420 (bodies below on this S48B3C0 view of
+// the object).
+class T48B3C0Source {
+public:
+    char pad_00[0x10];
+    int* rows_10;                 // +0x10 row base
+};
 class S48B3C0 {
 public:
+    char pad_00[0x10];
+    int count_10;                 // +0x10 row count
+    char pad_14[0x64 - 0x14];
+    T48B3C0Source* source_64;     // +0x64
+    char pad_68[0x74 - 0x68];
+    int field_74;                 // +0x74
+    int field_78;                 // +0x78
+    int field_7c;                 // +0x7C
+    int field_80;                 // +0x80
+    char pad_84[0x94 - 0x84];
+    int field_94;                 // +0x94 selected row
+    int field_98;                 // +0x98 selected row (48B420)
+    char pad_9c[0xa4 - 0x9c];
+    int field_a4;                 // +0xA4
+    int field_a8;                 // +0xA8
+    int field_ac;                 // +0xAC
+    int field_b0;                 // +0xB0
+    int field_b4;                 // +0xB4
+    int field_b8;                 // +0xB8
+    int field_bc;                 // +0xBC
+    int field_c0;                 // +0xC0
     void M_48B3C0(int a1);
     void M_48B420(int a1);
 };
 
-// 0x48B530 reset helper (matched in free_ui.cpp on an S48B530 view).
+// 0x48B530 reset helper (body below on this S48B530 view).
 class S48B530 {
 public:
+    char pad_00[0xc4];
     void Init_48B530();
 };
 
@@ -166,6 +193,52 @@ int C_mouseptr::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, 
     ((S48B3C0*)this)->M_48B420(0);
     field_140 = 1;
     return 1;
+}
+
+// 0x48A840/0x48A850/0x48A860/0x48A890 — +0x144/+0x148 setters and getter,
+// +0x118 hot-rect store (local accessor views of this object).
+class S48SetBulk {
+public:
+    void SetInt_48A840(int v);
+    void SetInt_48A850(int v);
+    void SetByte_48E330(unsigned char v);
+};
+
+MATCH_FUNC(0x48A840)
+void S48SetBulk::SetInt_48A840(int v)
+{
+    *(int*)((char*)this + 0x144) = v;
+}
+
+MATCH_FUNC(0x48A850)
+void S48SetBulk::SetInt_48A850(int v)
+{
+    *(int*)((char*)this + 0x148) = v;
+}
+
+class S48GetBulk {
+public:
+    int Get_48A860();
+};
+
+MATCH_FUNC(0x48A860)
+int S48GetBulk::Get_48A860()
+{
+    return *(int*)((char*)this + 0x148);
+}
+
+class S48A890 {
+public:
+    char pad_00[0x118];
+    void Set_48A890(int a, int b, int c, int d);
+};
+MATCH_FUNC(0x48A890)
+void S48A890::Set_48A890(int a, int b, int c, int d)
+{
+    *(int*)((char*)this + 0x118) = a;
+    *(int*)((char*)this + 0x11c) = b;
+    *(int*)((char*)this + 0x120) = c;
+    *(int*)((char*)this + 0x124) = d;
 }
 
 // 0x48A8C0 — mouseptr::LoadCursors. Unless `keep` is set and the shape id is
@@ -483,6 +556,41 @@ void C_mouseptr::Erase_48B300()
     field_c4 = 0;
 }
 
+// 0x48B3C0 — select row a1 from the +0x64 source table's +0x10 stride-0x20
+// rows; copy four row values and the two differences into the +0x74..+0xB0
+// display fields.
+MATCH_FUNC(0x48B3C0)
+void S48B3C0::M_48B3C0(int a1)
+{
+    if (a1 < 0 || a1 >= count_10)
+        return;
+    field_94 = a1;
+    int* row = (int*)((char*)source_64->rows_10 + (a1 << 5));
+    field_74 = row[4];
+    field_78 = row[5];
+    field_a4 = row[7];
+    field_a8 = row[6];
+    field_b0 = field_74 - row[6];
+    field_ac = field_78 - row[7];
+}
+
+// 0x48B420 — same row selection as 48B3C0 but writes the alternate +0x7C/+0x80
+// and +0xB4/+0xB8 value pair plus the two differences at +0xC0/+0xBC.
+MATCH_FUNC(0x48B420)
+void S48B3C0::M_48B420(int a1)
+{
+    if (a1 < 0 || a1 >= count_10)
+        return;
+    field_98 = a1;
+    int* row = (int*)((char*)source_64->rows_10 + (a1 << 5));
+    field_7c = row[4];
+    field_80 = row[5];
+    field_b4 = row[7];
+    field_b8 = row[6];
+    field_c0 = field_7c - row[6];
+    field_bc = field_80 - row[7];
+}
+
 // 0x48B4F0 — enable the pointer; without a custom cursor (+0x00) fall back to
 // the arrow, unless +0x13C holds it off.
 extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
@@ -494,6 +602,14 @@ void C_mouseptr::Enable_48B4F0()
             SetCursor(LoadCursorA(0, (const char*)0x7f00));
         field_134 = 1;
     }
+}
+
+MATCH_FUNC(0x48B530)
+void S48B530::Init_48B530()
+{
+    int zero = 0;
+    *(int*)((char*)this + 0xc4) = zero;
+    *(int*)((char*)this + 0x138) = zero;
 }
 
 // 0x48B540 — centre the system cursor on the window (windowed) or screen.

@@ -5,7 +5,7 @@
 #include "ui/S4BD5E0.hpp"
 #include "ui/C_cluster_4BD5A0.hpp"
 class S4BCE40 { public: int Get_4BCE40(); };
-class S4A2100 { public: void SetE8_4A21B0(int a, int b); };      // ui/free_ui.cpp
+class S4A2100 { public: void SetE8_4A21B0(int a, int b); };      // ui/C_vt621F6C.cpp
 class S4BCE50 { public: int Get_4BCE50(); };                      // ui/free_ui.cpp
 class S4BD400 { public: int M_4BD400(int v); };                   // ui/free_ui.cpp
 class S4BCEA0 { public: void Set_4BCEA0(unsigned short v); };     // ui/free_ui.cpp
@@ -90,8 +90,25 @@ class S5C05A0 { public: int Get_5C05A0(); };
 class S5C06B0 { public: int Get_5C06B0(int index); };
 class S5BFBB0 { public: void Get_5BFBB0(int* out); };
 
+class Td507160 {
+public:
+    void Other_507160();
+};
+class Sd5061F0 {
+public:
+    Sd5061F0* D_5061F0(int flags);
+};
+MATCH_FUNC(0x5061F0)
+Sd5061F0* Sd5061F0::D_5061F0(int flags)
+{
+    ((Td507160*)this)->Other_507160();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // Scenario object at the editor world's +0x6C.
-class S4CE590 { public: void Set_4CE590(int index, int value); };   // ui/free_ui.cpp
+class S4CE590 { public: void Set_4CE590(int index, int value); };   // ui/S4CGetBulk.cpp
 class S4CEDA0 { public: int Get_4CEDA0(int index); };              // ui/C_cluster_4CED80.cpp
 #include "ui/C_cluster_4CED80.hpp"
 class T514Scn {
@@ -194,8 +211,8 @@ void C_scr_sed::M_506270(char* dst, int id, int len)
 // panel_ez text creator 0x4A4570 (returns the slot +0x128 result).
 class S4AF400 { public: void M_4AF400(int* group, short n); };           // ui/C_cluster_4AF360.cpp
 class S4AF720 { public: int M_4AF720(short state, int text); };          // ui/C_pnl_pic.cpp
-class S48SetBulk { public: void SetInt_48A850(int v); };                 // ui/free_ui.cpp
-class S4A1E50 { public: void M_4A1E50(int a1, short a2); };              // ui/free_ui.cpp
+class S48SetBulk { public: void SetInt_48A850(int v); };                 // ui/C_mouseptr.cpp
+class S4A1E50 { public: void M_4A1E50(int a1, short a2); };              // ui/C_vt621F6C.cpp
 class S4BB9E0 { public: void M_4BB9E0(int a1, int a2); };                // ui/free_ui.cpp
 class S4A4570 {
 public:

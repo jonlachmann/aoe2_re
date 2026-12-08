@@ -81,6 +81,193 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
     }
 }
 
+// 0x4BB990 — copy four dwords into +0x108, store the +0x118/+0x11C pair,
+// then drive 0x4BBD30 and vtable slot 0x20 with the constant one.
+class S4BB990 {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Dispatch_20(int a1);
+    char pad_04[0x108 - 0x04];
+    int field_108[4];             // +0x108..+0x118
+    int field_118;                // +0x118
+    int field_11c;                // +0x11C
+    void M_4BBD30(int a1);
+    void M_4BB930(int index);
+    void M_4BB990(int* a1, int a2, int a3);
+};
+
+// 0x4BB930 — look up the 12-byte app colour record a1 (10 when negative;
+// 0x41F6A0) and apply its first word to all four +0x108 colours and the
+// other two as the +0x118/+0x11C pair (0x4BB990); zeros when absent.
+struct T4BB930Rec {
+    int c0, c1, c2;
+};
+#ifndef MATCHED_NATIVE   // g_6645c4 is declared guest-only in this TU
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+MATCH_FUNC(0x4BB930)
+void S4BB990::M_4BB930(int index)
+{
+    int v[4];
+    T4BB930Rec* r;
+    if (index >= 0)
+        r = (T4BB930Rec*)g_6645c4->Entry_41F6A0(index);
+    else
+        r = (T4BB930Rec*)g_6645c4->Entry_41F6A0(10);
+    int a = 0, b = 0, c = 0;
+    if (r)
+    {
+        a = r->c0;
+        b = r->c1;
+        c = r->c2;
+    }
+    v[0] = a;
+    v[1] = a;
+    v[2] = a;
+    v[3] = a;
+    M_4BB990(v, b, c);
+}
+#endif
+
+MATCH_FUNC(0x4BB990)
+void S4BB990::M_4BB990(int* a1, int a2, int a3)
+{
+    int i;
+    for (i = 0; i < 4; i++)
+        field_108[i] = a1[i];
+    field_118 = a2;
+    field_11c = a3;
+    M_4BBD30(1);
+    Dispatch_20(1);
+}
+
+// 0x4BB9E0 — store two arguments then vtable call with constant one.
+struct VT4BB9E0 {
+    char pad_00[0x20];
+    void (__stdcall *slot_20)(int a1);
+};
+class S4BB9E0 {
+public:
+    char pad_00[0x120];
+    int field_120;                // +0x120
+    int field_124;                // +0x124
+    void M_4BB9E0(int a1, int a2);
+};
+MATCH_FUNC(0x4BB9E0)
+void S4BB9E0::M_4BB9E0(int a1, int a2)
+{
+    this->field_120 = a1;
+    this->field_124 = a2;
+    ((VT4BB9E0*)*(void**)this)->slot_20(1);
+}
+
+// Family at 0x4BBA00: two setters that store adjacent fields +0x128/+0x12c and
+// then call virtual slot 0x20 with 1.
+class S4BBA00 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vat_20(int v);
+
+    char pad_04[0x128 - 0x04];
+    int field_128;
+    int field_12c;
+    int field_130;
+    int field_134;
+    int field_138;
+    int field_13c;
+    char pad_140[0x164 - 0x140];
+    int field_164;
+    unsigned char field_168;
+
+    void M_4BBA00(int v);
+    void M_4BBA20(int v);
+    void M_4BBA40(int v);
+    void M_4BBA60(int v);
+    void M_4BBAC0(int a, unsigned char b);
+    void M_4BBA80(int a1, int a2);
+};
+
+MATCH_FUNC(0x4BBA00)
+void S4BBA00::M_4BBA00(int v)
+{
+    field_128 = v;
+    Vat_20(1);
+}
+
+MATCH_FUNC(0x4BBA20)
+void S4BBA00::M_4BBA20(int v)
+{
+    field_12c = v;
+    Vat_20(1);
+}
+
+MATCH_FUNC(0x4BBA40)
+void S4BBA00::M_4BBA40(int v)
+{
+    field_130 = v;
+    Vat_20(1);
+}
+
+MATCH_FUNC(0x4BBA60)
+void S4BBA00::M_4BBA60(int v)
+{
+    field_134 = v;
+    Vat_20(1);
+}
+
+// 0x4BBA80 — store two arguments then vtable call with constant one.
+struct VT4BBA80 {
+    char pad_00[0x20];
+    void (__stdcall *slot_20)(int a1);
+};
+MATCH_FUNC(0x4BBA80)
+void S4BBA00::M_4BBA80(int a1, int a2)
+{
+    field_138 = a1;
+    field_13c = a2;
+    ((VT4BBA80*)*(void**)this)->slot_20(1);
+}
+
+// 0x4BBAA0 — store two arguments then vtable call with constant one.
+struct VT4BBAA0 {
+    char pad_00[0x20];
+    void (__stdcall *slot_20)(int a1);
+};
+class S4BBAA0 {
+public:
+    char pad_00[0x140];
+    int field_140;                // +0x140
+    int field_144;                // +0x144
+    void M_4BBAA0(int a1, int a2);
+};
+MATCH_FUNC(0x4BBAA0)
+void S4BBAA0::M_4BBAA0(int a1, int a2)
+{
+    this->field_140 = a1;
+    this->field_144 = a2;
+    ((VT4BBAA0*)*(void**)this)->slot_20(1);
+}
+
+MATCH_FUNC(0x4BBAC0)
+void S4BBA00::M_4BBAC0(int a, unsigned char b)
+{
+    field_164 = a;
+    field_168 = b;
+}
+
 // 0x4BC170 — the rows-only draw (called directly from 0x457760): like
 // 0x4BC260 without the +0x6C gate, background and 0x4BC560 passes; DC marker
 // 0x653860.

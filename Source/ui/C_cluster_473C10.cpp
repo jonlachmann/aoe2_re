@@ -4,7 +4,7 @@
 // C_cluster_473C10. Each derived Load_ calls its base loader, then sets the
 // type byte (+4) and reads its own fields from fd via sub_4BE980; fields are
 // gated on the data version float g_6611fc. Type 20 = 0x4749E0, type 10 =
-// 0x4781E0 (free_ui.cpp S4781E0). Callers: load ctors 0x474D10 / 0x476D20 /
+// 0x4781E0 (S4781E0, below). Callers: load ctors 0x474D10 / 0x476D20 /
 // 0x597CE0.
 
 void __cdecl sub_4BE980(int fd, char* buf, int n);
@@ -1178,7 +1178,7 @@ S4781E0* S4781E0::Ctor_477DA0(S4781E0* src, int copy)
     return this;
 }
 
-// 0x477DF0 — type-10 load ctor (vtable 0x621200): Load_4781E0 (free_ui.cpp)
+// 0x477DF0 — type-10 load ctor (vtable 0x621200): Load_4781E0 (above)
 // when `load` is set.
 MATCH_FUNC(0x477DF0)
 S4781E0* S4781E0::Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load)
@@ -1286,6 +1286,159 @@ int S4781E0::Copy_477EA0(S4781E0* src)
     sub_499C40(&buf8, (char*)src->buf8);
 #endif
     return 1;
+}
+
+// 0x4781E0 — load the base object-type record (type byte 10) from fd.
+// Called by the vtable-0x621200 load ctor 0x477DF0 and the type-20 loader
+// 0x4749E0. Fields gated on the data version float g_6611fc; the two short
+// index arrays resolve through tbl2/tbl3 (negative index -> NULL).
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern float g_6611fc;
+#include "ui/S4781E0Entry.hpp"
+#include "ui/S4781E0.hpp"
+
+MATCH_FUNC(0x4781E0)
+int S4781E0::Load_4781E0(int fd, void** tbl2, void** tbl3)
+{
+#ifndef MATCHED_NATIVE
+    short len8;
+    short s3_0, s3_1, s3_2, s3_3;
+    short s2_0, s2_1, s2_2, s2_3;
+    short e;
+    short i;
+
+    type = 10;
+    sub_4BE980(fd, (char*)&len8, 2);
+    sub_4BE980(fd, (char*)&f10, 2);
+    sub_4BE980(fd, (char*)&fc, 2);
+    if (g_6611fc >= 10.34f)
+        sub_4BE980(fd, (char*)&fe, 2);
+    else
+        fe = -1;
+    sub_4BE980(fd, (char*)&f16, 2);
+    sub_4BE980(fd, (char*)&s2_0, 2);
+    sub_4BE980(fd, (char*)&s2_1, 2);
+    sub_4BE980(fd, (char*)&s2_2, 2);
+    sub_4BE980(fd, (char*)&s2_3, 2);
+    sub_4BE980(fd, (char*)&f28, 1);
+    sub_4BE980(fd, (char*)&f2a, 2);
+    sub_4BE980(fd, (char*)&f2c, 4);
+    sub_4BE980(fd, (char*)&f30, 1);
+    sub_4BE980(fd, (char*)&f34, 4);
+    sub_4BE980(fd, (char*)&f38, 4);
+    sub_4BE980(fd, (char*)&f3c, 4);
+    sub_4BE980(fd, (char*)&s3_2, 2);
+    sub_4BE980(fd, (char*)&s3_3, 2);
+    sub_4BE980(fd, (char*)&f50, 2);
+    sub_4BE980(fd, (char*)&f52, 1);
+    sub_4BE980(fd, (char*)&f53, 1);
+    sub_4BE980(fd, (char*)&f54, 2);
+    sub_4BE980(fd, (char*)&f56, 1);
+    sub_4BE980(fd, (char*)&f58, 2);
+    sub_4BE980(fd, (char*)&f5a, 1);
+    if (g_6611fc >= 11.48f)
+        sub_4BE980(fd, (char*)&f5b, 1);
+    else
+        f5b = 0;
+    sub_4BE980(fd, (char*)&f5c, 2);
+    sub_4BE980(fd, (char*)&f5e, 2);
+    sub_4BE980(fd, (char*)&f60, 2);
+    sub_4BE980(fd, (char*)&f62, 2);
+    sub_4BE980(fd, (char*)&f64, 4);
+    sub_4BE980(fd, (char*)&f68, 4);
+    sub_4BE980(fd, (char*)&f6c, 1);
+    sub_4BE980(fd, (char*)&f6d, 1);
+    sub_4BE980(fd, (char*)&f6e, 2);
+    sub_4BE980(fd, (char*)&f70, 1);
+    sub_4BE980(fd, (char*)&f84, 2);
+    sub_4BE980(fd, (char*)&f88, 4);
+    sub_4BE980(fd, (char*)&f93, 1);
+    sub_4BE980(fd, (char*)&f94, 1);
+    sub_4BE980(fd, (char*)&f95, 1);
+    sub_4BE980(fd, (char*)&f96, 1);
+    sub_4BE980(fd, (char*)&f97, 1);
+    sub_4BE980(fd, (char*)&f8c, 4);
+    sub_4BE980(fd, (char*)&f98, 1);
+    sub_4BE980(fd, (char*)&fa4, 4);
+    sub_4BE980(fd, (char*)&fa8, 4);
+    sub_4BE980(fd, (char*)&fac, 4);
+    sub_4BE980(fd, (char*)&fb0, 1);
+    sub_4BE980(fd, (char*)&fb1, 1);
+    sub_4BE980(fd, (char*)&fb2, 1);
+    sub_4BE980(fd, (char*)&fb3, 1);
+    if (g_6611fc >= 9.15f)
+        sub_4BE980(fd, (char*)&fa0, 1);
+    else
+        fa0 = 0;
+    if (g_6611fc >= 9.53f)
+        sub_4BE980(fd, (char*)&fa1, 1);
+    else
+        fa1 = 0;
+    if (g_6611fc >= 9.56f)
+        sub_4BE980(fd, (char*)&fa2, 1);
+    else
+        fa2 = 0;
+    if (g_6611fc >= 7.04f) {
+        sub_4BE980(fd, (char*)&fb4, 1);
+        sub_4BE980(fd, (char*)&fb5, 1);
+        sub_4BE980(fd, (char*)&fb8, 4);
+        sub_4BE980(fd, (char*)&fbc, 4);
+        sub_4BE980(fd, (char*)&fc0, 4);
+    } else {
+        fb4 = 0;
+        fb5 = 0;
+        fb8 = f34;
+        fbc = f38;
+        fc0 = f3c;
+    }
+    for (i = 0; i < 3; i++) {
+        sub_4BE980(fd, (char*)&f72[i], 2);
+        sub_4BE980(fd, (char*)&f78[i], 4);
+        sub_4BE980(fd, (char*)&f90[i], 1);
+    }
+    sub_4BE980(fd, (char*)&f9b, 1);
+    if (f9b > 0) {
+        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
+        for (i = 0; i < f9b; i++) {
+            sub_4BE980(fd, (char*)&e, 2);
+            sub_4BE980(fd, (char*)&f9c[i].b4, 2);
+            sub_4BE980(fd, (char*)&f9c[i].b5, 1);
+            f9c[i].ptr = e >= 0 ? tbl2[e] : 0;
+        }
+    } else {
+        f9c = 0;
+    }
+    sub_4BE980(fd, (char*)&s3_0, 2);
+    sub_4BE980(fd, (char*)&s3_1, 2);
+    sub_4BE980(fd, (char*)&f99, 1);
+    sub_4BE980(fd, (char*)&f9a, 1);
+    if (len8 > 0) {
+        buf8 = sub_5F8FF0(len8, 1);
+        sub_4BE980(fd, (char*)buf8, len8);
+    } else {
+        buf8 = 0;
+    }
+    if (g_6611fc >= 7.12f)
+        sub_4BE980(fd, (char*)&f12, 2);
+    else
+        f12 = f10;
+    if (g_6611fc >= 9.49f)
+        sub_4BE980(fd, (char*)&f14, 2);
+    else
+        f14 = f10;
+    f40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
+    f48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
+    f44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
+    f4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
+    f18 = s2_0 >= 0 ? tbl2[s2_0] : 0;
+    f1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
+    f20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
+    f24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 // 0x4791D0 — destructor body: free the +0x08 buffer and the +0x9C entry array.

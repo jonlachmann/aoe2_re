@@ -1,10 +1,9 @@
 // C_cluster_49B030 / C_cluster_49C1D0 — the obstruction manager ("ob manager",
 // log c:\aoeobmanager.txt gated on the LOGOBMANAGER command-line switch): a
 // per-tile occupancy word grid (+0x18/+0x1C) plus a hierarchical cell quadtree
-// (+0x8C..+0x1B8) of 12-byte cells. Same object as S49D460 in free_ui.cpp
-// (the 0x49C760/0x49CF60/0x49D460/0x49D7E0 pick/collect methods) and the
-// S49C100 / S49C2C0 setters there (0x49C1B0/0x49C2C0/0x49C2F0); those keep
-// their free_ui views for now. Ctor 0x49AFB0, dtor 0x49B030.
+// (+0x8C..+0x1B8) of 12-byte cells. Same object as the local S49D460 view
+// below (the 0x49C760/0x49CF60/0x49D460/0x49D7E0 pick/collect methods, still
+// on that view). Ctor 0x49AFB0, dtor 0x49B030.
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"            // game object g_6645c4
@@ -273,7 +272,7 @@ public:
     void Unlink_49C210(TObNode* p);
     void SetSkip_49C270(unsigned char on, int* skip, int count);
     char Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids);
-    char Any_49C760(int cell, unsigned int flags, int* ids, int nids);     // free_ui S49D460
+    char Any_49C760(int cell, unsigned int flags, int* ids, int nids);     // body on the S49D460 view
     char AnyPoint_49C960(int cell, unsigned int flags, int* ids, int nids);
     char AddHit_49D770(TObNode* it, TObPoint* p);
     char CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
@@ -324,7 +323,7 @@ void TObHelper::M_494570()
 }
 
 // NOTE: 0x494680 is already matched as Path_496480_Sys::Clear_494680 in
-// ui/free_ui.cpp; this 0xD8 helper view is the same object layout, so no
+// ui/Path_496480.cpp; this 0xD8 helper view is the same object layout, so no
 // duplicate body/marker is defined here. It is called from M_494570 below.
 
 MATCH_FUNC(0x49AFB0)
@@ -707,6 +706,18 @@ char C_cluster_49B030::Remove_49BBB0(TObUnit* u)
     return 1;
 }
 
+// 0x49BCA0 — stdcall: or the high flag bits into the +0x06 byte of the
+// object's +0x50 obstruction node (low nibble kept); returns the node.
+MATCH_FUNC(0x49BCA0)
+int __stdcall sub_49BCA0(int a1, char a2)
+{
+    int result = *(int*)(a1 + 80);
+    if (result)
+        *(unsigned char*)(result + 6) =
+            (unsigned char)(a2 | (*(unsigned char*)(result + 6) & 0xF));
+    return result;
+}
+
 // 0x49BCC0 — drop every marked tile node: toggle its tile's 0x80 bit back,
 // unlink it from its cell and free it.
 MATCH_FUNC(0x49BCC0)
@@ -920,7 +931,7 @@ void C_cluster_49B030::Set_49C2F0(unsigned char a, float b)
     margin_1EC = b;
 }
 
-// 0x49C310 — any-hit query (sibling of S49D460::Scan_49CF60 in free_ui):
+// 0x49C310 — any-hit query (sibling of S49D460::Scan_49CF60):
 // set the global pick rect, report blocked (1) when the margin-grown rect
 // leaves the map, else walk the containing cell up the levels and then
 // every overlapping cell of the finer levels; 1 at the first hit.
@@ -1027,6 +1038,412 @@ char C_cluster_49B030::Blocked_49C310(float x0, float y0, float x1, float y1, un
 #endif
 }
 
+class S49D460Owner {
+public:
+    int vt_0;
+};
+
+struct S49D460Item {
+    char pad_00[4];
+    unsigned char kind_04;        // +0x04
+    char pad_05;
+    unsigned char flags_06;       // +0x06
+    char pad_07;
+    S49D460Owner* owner_08;       // +0x08
+    char pad_0C[0x18 - 0xC];
+    int id_18;                    // +0x18
+    unsigned char ix_1C;          // +0x1C
+    unsigned char ix_1D;          // +0x1D
+    unsigned char ix_1E;          // +0x1E
+    unsigned char ix_1F;          // +0x1F
+    float v_20[4];                // +0x20
+    float box_30[4];              // +0x30 bounding box x0, y0, x1, y1
+};
+
+struct S49D460Cell {              // 12 bytes
+    S49D460Item** items_0;
+    int count_4;
+    int pad_8;
+};
+
+extern float g_66E810;
+extern float g_66E814;
+extern float g_66E818;
+extern float g_66E81C;
+extern float g_66E820;
+extern float g_66E824;
+extern float g_66E828;
+extern float g_66E82C;
+extern float g_66E830;
+extern float g_66E834;
+extern float g_66E838;
+extern float g_66E83C;
+
+struct S49D460Level {             // 20 bytes, array at S49D460+0x114
+    int pad_0;
+    int rowShift_4;               // +0x04
+    int shift_8;                  // +0x08
+    int pad_C;
+    int base_10;                  // +0x10 first cell index of this level
+};
+
+class S49D460 {
+public:
+    char pad_00[0x8];
+    int width_8;                  // +0x08
+    int height_C;                 // +0x0C
+    char pad_10[0x8C - 0x10];
+    int levelCount_8C;            // +0x8C
+    S49D460Cell* cells_90;        // +0x90
+    char pad_94[0x98 - 0x94];
+    int levelOf_98[0x1F];         // +0x98 level for (a ^ b) >> 3
+    S49D460Level levels_114[7];   // +0x114
+    char pad_1A0[0x1D0 - 0x1A0];
+    unsigned char useSkip_1D0;    // +0x1D0
+    char pad_1D1[3];
+    int skipCount_1D4;            // +0x1D4
+    int* skip_1D8;                // +0x1D8
+    int field_1DC;                // +0x1DC
+    int* field_1E0;               // +0x1E0
+    int field_1E4;                // +0x1E4
+    unsigned char flag_1E8;       // +0x1E8
+    unsigned char useIds_1E9;     // +0x1E9
+    unsigned char useMargin_1EA;  // +0x1EA
+    char pad_1EB;
+    float margin_1EC;             // +0x1EC
+    char pad_1F0[0x1FC - 0x1F0];
+    int filter_1FC;               // +0x1FC
+    char M_49DB10(S49D460Item* it);
+    char M_49E290(S49D460Item* it);
+    char M_49DEC0(S49D460Item* it);
+    char M_49E5A0(S49D460Item* it);
+    void Edge_49CB40(float x0, float y0, float x1, float y1, int* n, S49D460Item** out, int max);
+    char Any_49C760(int row, int a2, int* ids, int nids);
+    char Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, S49D460Item** out, int max, int filter, int* ids, int nids);
+    char Collect_49E8D0(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids);
+    char Collect_49D460(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids);
+    char AddHit_49D770(S49D460Item* it, struct S49D460Pt* p);
+    char Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it);
+};
+
+class S49D460Vt {
+public:
+    // slots +0x000..+0x2DC
+    virtual void V000(); virtual void V004(); virtual void V008(); virtual void V00C(); virtual void V010(); virtual void V014();
+    virtual void V018(); virtual void V01C(); virtual void V020(); virtual void V024(); virtual void V028(); virtual void V02C();
+    virtual void V030(); virtual void V034(); virtual void V038(); virtual void V03C(); virtual void V040(); virtual void V044();
+    virtual void V048(); virtual void V04C(); virtual void V050(); virtual void V054(); virtual void V058(); virtual void V05C();
+    virtual void V060(); virtual void V064(); virtual void V068(); virtual void V06C(); virtual void V070(); virtual void V074();
+    virtual void V078(); virtual void V07C(); virtual void V080(); virtual void V084(); virtual void V088(); virtual void V08C();
+    virtual void V090(); virtual void V094(); virtual void V098(); virtual void V09C(); virtual void V0A0(); virtual void V0A4();
+    virtual void V0A8(); virtual void V0AC(); virtual void V0B0(); virtual void V0B4(); virtual void V0B8(); virtual void V0BC();
+    virtual void V0C0(); virtual void V0C4(); virtual void V0C8(); virtual void V0CC(); virtual void V0D0(); virtual void V0D4();
+    virtual void V0D8(); virtual void V0DC(); virtual void V0E0(); virtual void V0E4(); virtual void V0E8(); virtual void V0EC();
+    virtual void V0F0(); virtual void V0F4(); virtual void V0F8(); virtual void V0FC(); virtual void V100(); virtual void V104();
+    virtual void V108(); virtual void V10C(); virtual void V110(); virtual void V114(); virtual void V118(); virtual void V11C();
+    virtual void V120(); virtual void V124(); virtual void V128(); virtual void V12C(); virtual void V130(); virtual void V134();
+    virtual void V138(); virtual void V13C(); virtual void V140(); virtual void V144(); virtual void V148(); virtual void V14C();
+    virtual void V150(); virtual void V154(); virtual void V158(); virtual void V15C(); virtual void V160(); virtual void V164();
+    virtual void V168(); virtual void V16C(); virtual void V170(); virtual void V174(); virtual void V178(); virtual void V17C();
+    virtual void V180(); virtual void V184(); virtual void V188(); virtual void V18C(); virtual void V190(); virtual void V194();
+    virtual void V198(); virtual void V19C(); virtual void V1A0(); virtual void V1A4(); virtual void V1A8(); virtual void V1AC();
+    virtual void V1B0(); virtual void V1B4(); virtual void V1B8(); virtual void V1BC(); virtual void V1C0(); virtual void V1C4();
+    virtual void V1C8(); virtual void V1CC(); virtual void V1D0(); virtual void V1D4(); virtual void V1D8(); virtual void V1DC();
+    virtual void V1E0(); virtual void V1E4(); virtual void V1E8(); virtual void V1EC(); virtual void V1F0(); virtual void V1F4();
+    virtual void V1F8(); virtual void V1FC(); virtual void V200(); virtual void V204(); virtual void V208(); virtual void V20C();
+    virtual void V210(); virtual void V214(); virtual void V218(); virtual void V21C(); virtual void V220(); virtual void V224();
+    virtual void V228(); virtual void V22C(); virtual void V230(); virtual void V234(); virtual void V238(); virtual void V23C();
+    virtual void V240(); virtual void V244(); virtual void V248(); virtual void V24C(); virtual void V250(); virtual void V254();
+    virtual void V258(); virtual void V25C(); virtual void V260(); virtual void V264(); virtual void V268(); virtual void V26C();
+    virtual void V270(); virtual void V274(); virtual void V278(); virtual void V27C(); virtual void V280(); virtual void V284();
+    virtual void V288(); virtual void V28C(); virtual void V290(); virtual void V294(); virtual void V298(); virtual void V29C();
+    virtual void V2A0(); virtual void V2A4(); virtual void V2A8(); virtual void V2AC(); virtual void V2B0(); virtual void V2B4();
+    virtual void V2B8(); virtual void V2BC(); virtual void V2C0(); virtual void V2C4(); virtual void V2C8(); virtual void V2CC();
+    virtual void V2D0(); virtual void V2D4(); virtual void V2D8(); virtual void V2DC();
+    virtual int Vt_2E0(int a);
+};
+
+// 0x49C760 — any-hit sibling of Collect_49D460: returns 1 at the first
+// selectable item of grid row `row` that overlaps the global pick rect.
+MATCH_FUNC(0x49C760)
+char S49D460::Any_49C760(int row, int a2, int* ids, int nids)
+{
+#ifndef MATCHED_NATIVE
+    S49D460Cell* cell = &this->cells_90[row];
+    for (int i = 0; i < cell->count_4; i++) {
+        S49D460Item* it = cell->items_0[i];
+        if (!(it->flags_06 & 1))
+            continue;
+        if (this->useIds_1E9 && (it->flags_06 & 0x10)) {
+            int k;
+            for (k = 0; k < nids; k++)
+                if (ids[k] == it->id_18)
+                    break;
+            if (k >= nids)
+                continue;
+        }
+        g_66E810 = it->v_20[it->ix_1E];
+        g_66E814 = it->v_20[it->ix_1C];
+        g_66E818 = it->v_20[it->ix_1F];
+        g_66E81C = it->v_20[it->ix_1D];
+        if (this->useMargin_1EA) {
+            g_66E810 += this->margin_1EC;
+            g_66E814 -= this->margin_1EC;
+            g_66E818 += this->margin_1EC;
+            g_66E81C -= this->margin_1EC;
+        }
+        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+            continue;
+        if (this->useSkip_1D0) {
+            int id = it->id_18;
+            int k;
+            for (k = 0; k < this->skipCount_1D4; k++)
+                if (this->skip_1D8[k] == id)
+                    break;
+            if (k < this->skipCount_1D4)
+                continue;
+        }
+        if (this->filter_1FC != -2 && it->owner_08 != 0 &&
+            ((S49D460Vt*)it->owner_08)->Vt_2E0(this->filter_1FC))
+            continue;
+        char ok;
+        unsigned char kind = it->kind_04;
+        if (kind == 2 || kind == 3)
+            ok = this->M_49DEC0(it);
+        else if (kind == 5)
+            ok = this->M_49E5A0(it);
+        else
+            continue;
+        if (ok)
+            return 1;
+    }
+    return 0;
+#else
+    (void)row; (void)a2; (void)ids; (void)nids;
+    return 0;
+#endif
+}
+
+// 0x49CF60 — grid pick: sets the global pick rect (0x66E820..0x66E83C) from
+// (x0,y0)-(x1,y1) (flags 0x20 = point query), walks the containing cell up
+// the levels, then every overlapping cell of the finer levels, collecting
+// hits into out[*n] via Collect_49D460 / Collect_49E8D0.
+// WIP: logic complete; register/stack-slot allocation differs (original has a
+// 0x10 frame with n/max/nids in edi/ebp/ebx, ours 0xc with iy0 enregistered).
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x49CF60)
+char S49D460::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, S49D460Item** out, int max, int filter, int* ids, int nids)
+{
+#ifndef MATCHED_NATIVE
+    this->filter_1FC = filter;
+    this->flag_1E8 = ((flags & 0x10) && this->field_1DC != 0 && this->field_1E4 > 0) ? 1 : 0;
+    this->useIds_1E9 = (flags >> 6) & 1;
+    *n = 0;
+    unsigned char point = (flags >> 5) & 1;
+    if (this->flag_1E8)
+        *this->field_1E0 = 0;
+    g_66E830 = x0;
+    g_66E834 = y0;
+    if (point) {
+        g_66E838 = x0;
+        g_66E83C = y0;
+        g_66E824 = x0;
+        g_66E820 = x0;
+        g_66E82C = y0;
+        g_66E828 = y0;
+    } else {
+        g_66E838 = x1;
+        g_66E83C = y1;
+        g_66E824 = (x0 < x1) ? x0 : x1;
+        g_66E820 = (x0 > x1) ? x0 : x1;
+        g_66E82C = (y0 < y1) ? y0 : y1;
+        g_66E828 = (y0 > y1) ? y0 : y1;
+    }
+    float lx, ly, hx, hy;
+    if (this->useMargin_1EA) {
+        lx = g_66E824 - this->margin_1EC;
+        ly = g_66E82C - this->margin_1EC;
+        hx = g_66E820 + this->margin_1EC;
+        hy = g_66E828 + this->margin_1EC;
+    } else {
+        lx = g_66E824;
+        ly = g_66E82C;
+        hx = g_66E820;
+        hy = g_66E828;
+    }
+    int ix0 = (int)lx;
+    int iy0 = (int)ly;
+    int ix1 = (int)hx;
+    int iy1 = (int)hy;
+    if (lx < 0.0f || ly < 0.0f || (float)this->width_8 < hx || (float)this->height_C < hy) {
+        this->Edge_49CB40(lx, ly, hx, hy, n, out, max);
+        if (*n >= max)
+            return 1;
+    }
+    if (ix0 < 0)
+        ix0 = 0;
+    if (iy0 < 0)
+        iy0 = 0;
+    if (ix1 > this->width_8)
+        ix1 = this->width_8;
+    if (iy1 > this->height_C)
+        iy1 = this->height_C;
+    int* ly_ = &this->levelOf_98[(iy1 ^ iy0) >> 3];
+    int* lx_ = &this->levelOf_98[(ix1 ^ ix0) >> 3];
+    int lv;
+    if (*lx_ < *ly_)
+        lv = *lx_;
+    else
+        lv = *ly_;
+    int sx = ix0 >> this->levels_114[lv].shift_8;
+    int sy = iy0 >> this->levels_114[lv].shift_8;
+    for (; lv >= 0; lv--) {
+        int cell = (sy << this->levels_114[lv].rowShift_4) + sx + this->levels_114[lv].base_10;
+        if (this->cells_90[cell].count_4 != 0) {
+            if (!point)
+                this->Collect_49D460(cell, iy0, n, out, max, ids, nids);
+            else
+                this->Collect_49E8D0(cell, iy0, n, out, max, ids, nids);
+            if (*n >= max)
+                return 1;
+        }
+        sx >>= 1;
+        sy >>= 1;
+    }
+    if (*lx_ < *ly_)
+        lv = *lx_;
+    else
+        lv = *ly_;
+    for (lv++; lv < this->levelCount_8C; lv++) {
+        S49D460Level* l = &this->levels_114[lv];
+        int x0s = ix0 >> l->shift_8;
+        int x1s = ix1 >> l->shift_8;
+        int y1s = iy1 >> l->shift_8;
+        for (int y = iy0 >> l->shift_8; y <= y1s; y++) {
+            for (int x = x0s; x <= x1s; x++) {
+                int cell = (y << l->rowShift_4) + l->base_10 + x;
+                if (this->cells_90[cell].count_4 != 0) {
+                    if (!point)
+                        this->Collect_49D460(cell, iy0, n, out, max, ids, nids);
+                    else
+                        this->Collect_49E8D0(cell, iy0, n, out, max, ids, nids);
+                    if (*n >= max)
+                        return 1;
+                }
+            }
+        }
+    }
+    return 0;
+#else
+    (void)x0; (void)y0; (void)x1; (void)y1; (void)flags; (void)n; (void)out;
+    (void)max; (void)filter; (void)ids; (void)nids;
+    return 0;
+#endif
+}
+
+// Collects the selectable items of grid row `row` whose rect overlaps the
+// global pick rect at 0x66E810..0x66E82C into out[*n] (up to max).
+MATCH_FUNC(0x49D460)
+char S49D460::Collect_49D460(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids)
+{
+#ifndef MATCHED_NATIVE
+    if (*n >= max)
+        return 0;
+    S49D460Cell* cell = &this->cells_90[row];
+    for (int i = 0; i < cell->count_4; i++) {
+        S49D460Item* it = cell->items_0[i];
+        if (!(it->flags_06 & 1))
+            continue;
+        if (this->useIds_1E9 && (it->flags_06 & 0x10)) {
+            int k;
+            for (k = 0; k < nids; k++)
+                if (ids[k] == it->id_18)
+                    break;
+            if (k >= nids)
+                continue;
+        }
+        g_66E810 = it->v_20[it->ix_1E];
+        g_66E814 = it->v_20[it->ix_1C];
+        g_66E818 = it->v_20[it->ix_1F];
+        g_66E81C = it->v_20[it->ix_1D];
+        if (this->useMargin_1EA) {
+            g_66E810 += this->margin_1EC;
+            g_66E814 -= this->margin_1EC;
+            g_66E818 += this->margin_1EC;
+            g_66E81C -= this->margin_1EC;
+        }
+        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+            continue;
+        if (this->useSkip_1D0) {
+            int id = it->id_18;
+            int k;
+            for (k = 0; k < this->skipCount_1D4; k++)
+                if (this->skip_1D8[k] == id)
+                    break;
+            if (k < this->skipCount_1D4)
+                continue;
+        }
+        if (this->filter_1FC != -2 && it->owner_08 != 0 &&
+            ((S49D460Vt*)it->owner_08)->Vt_2E0(this->filter_1FC))
+            continue;
+        char ok;
+        unsigned char kind = it->kind_04;
+        if (kind == 2 || kind == 3)
+            ok = this->M_49DB10(it);
+        else if (kind == 5)
+            ok = this->M_49E290(it);
+        else
+            continue;
+        if (ok) {
+            out[*n] = it;
+            (*n)++;
+            if (*n >= max)
+                return 1;
+        }
+    }
+    return 1;
+#else
+    (void)row; (void)a2; (void)n; (void)out; (void)max; (void)ids; (void)nids;
+    return 0;
+#endif
+}
+
+// 2-D point passed by value to the segment helpers below.
+struct S49D460Pt {
+    float x, y;
+    S49D460Pt() {}
+    S49D460Pt(float ax, float ay) { x = ax; y = ay; }
+};
+
+// Sedgewick ccw: +1 counter-clockwise, -1 clockwise, collinear cases by
+// projection. The same body exists as an inline copy (CcwInline) that VC6
+// expanded at the first two sites of Hit_49D7E0.
+#define S49D460_CCW_BODY \
+{ \
+    float dx1 = p1.x - p0.x; \
+    float dy1 = p1.y - p0.y; \
+    float dx2 = p2.x - p0.x; \
+    float dy2 = p2.y - p0.y; \
+    if (dx1 * dy2 > dy1 * dx2) \
+        return 1; \
+    if (dx1 * dy2 < dy1 * dx2) \
+        return -1; \
+    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f) \
+        return -1; \
+    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2) \
+        return 1; \
+    return 0; \
+}
+
+MATCH_FUNC(0x49D690)
+int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
+S49D460_CCW_BODY
+
+inline int CcwInline_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
+S49D460_CCW_BODY
+
+#undef S49D460_CCW_BODY
+
 // 0x49D770 — append (node, id, point) to the hit list while there is room.
 MATCH_FUNC(0x49D770)
 char C_cluster_49B030::AddHit_49D770(TObNode* it, TObPoint* p)
@@ -1041,7 +1458,275 @@ char C_cluster_49B030::AddHit_49D770(TObNode* it, TObPoint* p)
     return 1;
 }
 
-// 0x49E8D0 — point-query sibling of S49D460::Collect_49D460 (free_ui): every
+// Segment a1-a2 crosses segment b1-b2 (Sedgewick intersect).
+inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt b1)
+{
+    return CcwInline_49D690(a1, a2, b1) * CcwInline_49D690(a1, a2, b2) <= 0.0f &&
+           Ccw_49D690(b1, b2, a2) * Ccw_49D690(b1, b2, a1) <= 0.0f;
+}
+
+// Does segment (x1,y1)-(x2,y2) cross the pick line 0x66E830..0x66E83C? When
+// flag_1E8 is set, also records the crossing point of the item's line
+// (v_20[0..3]) with the pick line via AddHit_49D770.
+// WIP: everything but the crossing-point block matches; there the original
+// keeps ix/iy/dx/gdx/gdy in memory (dead arg slots) and only dy/t on the x87
+// stack, VC6 enregisters more of them here. b12: ix/iy are int-mov copies
+// (iy first) into the x1/y1 arg slots; a Pt struct copy reproduces the
+// memory copy but at new slots (51 lines); num/den temps, decl order, an
+// inline float/Pt helper didn't help.
+// w2: assigning ix/iy/dx/dy/gdx/gdy to the dead params x1/y1/x2/y2 instead of
+// locals compiles byte-identically to the locals version (no change).
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x49D7E0)
+char S49D460::Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    S49D460Pt p;
+    p.x = 0.0f;
+    p.y = 0.0f;
+    char hit = SegsCross_49D7E0(S49D460Pt(g_66E838, g_66E83C), S49D460Pt(g_66E830, g_66E834),
+                                S49D460Pt(x2, y2), S49D460Pt(x1, y1));
+    if (hit) {
+        if (this->flag_1E8) {
+            float iy = it->v_20[1];
+            float ix = it->v_20[0];
+            float dx = it->v_20[2] - ix;
+            float dy = it->v_20[3] - iy;
+            float gdx = g_66E838 - g_66E830;
+            float gdy = g_66E83C - g_66E834;
+            float t = ((g_66E834 - iy) * dx - (g_66E830 - ix) * dy) / (gdx * dy - gdy * dx);
+            p.x = gdx * t + g_66E830;
+            p.y = gdy * t + g_66E834;
+            this->AddHit_49D770(it, &p);
+        }
+    }
+    return hit;
+#else
+    (void)x1; (void)y1; (void)x2; (void)y2; (void)it;
+    return 0;
+#endif
+}
+// 0x49DB10 — does the pick line cross item `it`'s segment box (v_20 end
+// points, grown by margin_1EC when useMargin_1EA): the four box edges
+// through Hit_49D7E0 (all tested), else either pick end point inside the
+// normalised box.
+// WIP: only the min/max prologue differs: the original compares the end
+// points with both on the x87 stack (fcompp) and moves the picked value
+// through the FPU; plain ternaries give fcomp mem + integer moves. A
+// (double) cast on the right operand gives the fcompp (slots then shift);
+// inline min/max helpers were worse. Rest of the body matches.
+WIP_FUNC(0x49DB10)
+char S49D460::M_49DB10(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    char hit = 0;
+    float minx = it->v_20[0] < it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float maxx = it->v_20[0] > it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float miny = it->v_20[1] < it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    float maxy = it->v_20[1] > it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC, it))
+            hit = 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC, it))
+            hit = 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC,
+                       it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC, it))
+            hit = 1;
+        if (!Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC,
+                        it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC, it)) {
+            if (!hit) {
+                float x0 = minx - margin_1EC;
+                float y0 = miny - margin_1EC;
+                float x1 = maxx + margin_1EC;
+                float y1 = maxy + margin_1EC;
+                if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+                    (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    } else {
+        if (Hit_49D7E0(it->v_20[0], it->v_20[1], it->v_20[2], it->v_20[1], it))
+            hit = 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[1], it->v_20[2], it->v_20[3], it))
+            hit = 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[3], it->v_20[0], it->v_20[3], it))
+            hit = 1;
+        if (!Hit_49D7E0(it->v_20[0], it->v_20[3], it->v_20[0], it->v_20[1], it)) {
+            if (!hit) {
+                if ((g_66E830 >= minx && g_66E830 <= maxx && g_66E834 >= miny && g_66E834 <= maxy) ||
+                    (g_66E838 >= minx && g_66E838 <= maxx && g_66E83C >= miny && g_66E83C <= maxy))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    }
+    return hit;
+#else
+    (void)it;
+    return 0;
+#endif
+}
+
+// 0x49DEC0 — 0x49DB10 that stops at the first crossing edge.
+// WIP: same min/max prologue difference as 0x49DB10; it also makes VC6
+// load v_20[2] before margin_1EC in the three `margin + x1` sums.
+WIP_FUNC(0x49DEC0)
+char S49D460::M_49DEC0(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    float minx = it->v_20[0] < it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float maxx = it->v_20[0] > it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float miny = it->v_20[1] < it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    float maxy = it->v_20[1] > it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC,
+                       it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC,
+                       it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC, it))
+            return 1;
+        float x0 = minx - margin_1EC;
+        float y0 = miny - margin_1EC;
+        float x1 = maxx + margin_1EC;
+        float y1 = maxy + margin_1EC;
+        if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+            (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+            return 1;
+    } else {
+        if (Hit_49D7E0(it->v_20[0], it->v_20[1], it->v_20[2], it->v_20[1], it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[1], it->v_20[2], it->v_20[3], it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[3], it->v_20[0], it->v_20[3], it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[0], it->v_20[3], it->v_20[0], it->v_20[1], it))
+            return 1;
+        if ((g_66E830 >= minx && g_66E830 <= maxx && g_66E834 >= miny && g_66E834 <= maxy) ||
+            (g_66E838 >= minx && g_66E838 <= maxx && g_66E83C >= miny && g_66E83C <= maxy))
+            return 1;
+    }
+    return 0;
+#else
+    (void)it;
+    return 0;
+#endif
+}
+
+// 0x49E290 — does the pick line cross item `it`'s box (+0x30..+0x3C, grown
+// by margin_1EC when useMargin_1EA): its four edges through Hit_49D7E0
+// (all four tested), else either pick end point inside the box. The
+// inverted fourth test keeps the shared `hit = 1` tail at the end; the
+// end-point tests are one || (first success jumps past the second).
+MATCH_FUNC(0x49E290)
+char S49D460::M_49E290(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    char hit = 0;
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC, it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3], it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3],
+                       it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3], it))
+            hit = 1;
+        if (!Hit_49D7E0(it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3],
+                        it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC, it)) {
+            if (!hit) {
+                float x0 = it->box_30[0] - margin_1EC;
+                float y0 = it->box_30[1] - margin_1EC;
+                float x1 = it->box_30[2] + margin_1EC;
+                float y1 = margin_1EC + it->box_30[3];
+                if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+                    (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    } else {
+        if (Hit_49D7E0(it->box_30[0], it->box_30[1], it->box_30[2], it->box_30[1], it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[1], it->box_30[2], it->box_30[3], it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[3], it->box_30[0], it->box_30[3], it))
+            hit = 1;
+        if (!Hit_49D7E0(it->box_30[0], it->box_30[3], it->box_30[0], it->box_30[1], it)) {
+            if (!hit) {
+                if ((g_66E830 >= it->box_30[0] && g_66E830 <= it->box_30[2] &&
+                     g_66E834 >= it->box_30[1] && g_66E834 <= it->box_30[3]) ||
+                    (g_66E838 >= it->box_30[0] && g_66E838 <= it->box_30[2] &&
+                     g_66E83C >= it->box_30[1] && g_66E83C <= it->box_30[3]))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    }
+    return hit;
+#else
+    (void)it;
+    return 0;
+#endif
+}
+
+// 0x49E5A0 — 0x49E290 that stops at the first crossing edge.
+MATCH_FUNC(0x49E5A0)
+char S49D460::M_49E5A0(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3],
+                       it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3],
+                       it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC, it))
+            return 1;
+        float x0 = it->box_30[0] - margin_1EC;
+        float y0 = it->box_30[1] - margin_1EC;
+        float x1 = it->box_30[2] + margin_1EC;
+        float y1 = margin_1EC + it->box_30[3];
+        if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+            (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+            return 1;
+    } else {
+        if (Hit_49D7E0(it->box_30[0], it->box_30[1], it->box_30[2], it->box_30[1], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[1], it->box_30[2], it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[3], it->box_30[0], it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[0], it->box_30[3], it->box_30[0], it->box_30[1], it))
+            return 1;
+        if ((g_66E830 >= it->box_30[0] && g_66E830 <= it->box_30[2] &&
+             g_66E834 >= it->box_30[1] && g_66E834 <= it->box_30[3]) ||
+            (g_66E838 >= it->box_30[0] && g_66E838 <= it->box_30[2] &&
+             g_66E83C >= it->box_30[1] && g_66E83C <= it->box_30[3]))
+            return 1;
+    }
+    return 0;
+#else
+    (void)it;
+    return 0;
+#endif
+}
+
+// 0x49E8D0 — point-query sibling of S49D460::Collect_49D460: every
 // selectable node of the cell whose (margin-grown) box holds the global pick
 // rect goes into out[*n] (up to max), no shape test.
 MATCH_FUNC(0x49E8D0)

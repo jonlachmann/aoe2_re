@@ -2,6 +2,27 @@
 #include "matched_mem.h"
 #include "C_cluster_49F630.hpp"
 #include "C_cluster_4A3BB0.hpp"
+#include "ui/S4AGetBulk.hpp"
+#include "ui/S4ASetBulk.hpp"
+
+// 0x4A0250 — panel base deleting dtor: dtor 0x4A03B0, free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class Td4a03b0 {
+public:
+    void Other_4a03b0();
+};
+class Sd4A0250 {
+public:
+    Sd4A0250* D_4A0250(int flags);
+};
+MATCH_FUNC(0x4A0250)
+Sd4A0250* Sd4A0250::D_4A0250(int flags)
+{
+    ((Td4a03b0*)this)->Other_4a03b0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
 
 // 0x4A0270 — default constructor of the 0x621F6C base object. Zero every
 // scalar in the binary store order, set +0x38 = 2, +0x6C/+0x7C/+0x80/+0x88 = 1,
@@ -116,6 +137,114 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
         sub_5F90B0((void*)p->field_1c);
 }
 
+// 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
+// it is either end, relink its neighbours, clear the +0x3C owner slot when it
+// matches, then zero the node's own links.
+class T4A05D0Node {
+public:
+    int owner_00;                 // +0x00 owning registration
+    T4A05D0Node* prev_04;         // +0x04
+    T4A05D0Node* next_08;         // +0x08
+};
+class S4A05D0 {
+public:
+    char pad_00[0x3c];
+    int field_3c;                 // +0x3C active registration
+    char pad_40[0x58 - 0x40];
+    T4A05D0Node* field_58;        // +0x58 head
+    T4A05D0Node* field_5c;        // +0x5C tail
+    void M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3);
+    void M_4A05D0(T4A05D0Node* node);
+};
+
+// 0x4A0530 — link a node: append at the +0x5C tail when no anchor, otherwise
+// insert after/before the anchor by the mode, then fix head/tail when the new
+// node is either end.
+MATCH_FUNC(0x4A0530)
+void S4A05D0::M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3)
+{
+    if (a2 == 0)
+    {
+        if (field_58 == 0)
+        {
+            a1->prev_04 = 0;
+            a1->next_08 = 0;
+        }
+        else
+        {
+            T4A05D0Node* node = field_58;
+            while (node->next_08)
+                node = node->next_08;
+            node->next_08 = a1;
+            a1->prev_04 = node;
+            a1->next_08 = 0;
+        }
+    }
+    else if (a3 != 0)
+    {
+        a1->prev_04 = a2;
+        a1->next_08 = a2->next_08;
+        a2->next_08 = a1;
+        if (a1->next_08)
+            a1->next_08->prev_04 = a1;
+    }
+    else
+    {
+        a1->prev_04 = a2->prev_04;
+        a1->next_08 = a2;
+        a2->prev_04 = a1;
+        if (a1->prev_04)
+            a1->prev_04->next_08 = a1;
+    }
+    if (a1->prev_04 == 0)
+        field_58 = a1;
+    if (a1->next_08 == 0)
+        field_5c = a1;
+}
+
+MATCH_FUNC(0x4A05D0)
+void S4A05D0::M_4A05D0(T4A05D0Node* node)
+{
+    if (node == field_58)
+        field_58 = node->next_08;
+    if (node == field_5c)
+        field_5c = node->prev_04;
+    if (node->prev_04)
+        node->prev_04->next_08 = node->next_08;
+    if (node->next_08)
+        node->next_08->prev_04 = node->prev_04;
+    node->prev_04 = 0;
+    node->next_08 = 0;
+    if (field_3c == node->owner_00)
+        field_3c = 0;
+}
+
+// 0x4A08C0 — mode store at +0x38 with guarded 0x61C30C/0x61C278 replays only
+// when the +0x20 subtree and the +0x6C/+0x70 pair are all present.
+extern int (__stdcall *g_61c30c)(int a1);
+extern void (__stdcall *g_61c278)(int a1, int a2, int a3);
+#include "ui/C_vt621F6C.hpp"
+
+MATCH_FUNC(0x4A08C0)
+void C_vt621F6C::Hook_4A08C0(int a1)
+{
+    if (a1 == 1 && field_38 == 2)
+        return;
+    field_38 = a1;
+    if (a1 == 0)
+        return;
+    if (field_20 == 0)
+        return;
+    if (field_70 == 0)
+        return;
+    if (field_6c == 0)
+        return;
+    int* p = (int*)field_20;
+    if (g_61c30c(*(int*)((char*)p + 4)) == 0)
+        return;
+    g_61c278(*(int*)((char*)field_20 + 4), (int)((char*)this + 0x24), 0);
+}
+
 // 0x4A0A50 — panel base slot 12 (draw): clear the redraw state, then, when the
 // panel has a draw area and is visible and active, erase its rect: through
 // the parent's background slot (+0x3C with +0xF6 set, else +0x34) unless
@@ -134,6 +263,100 @@ void C_vt621F6C::Draw_4A0A50()
         return;
     }
     field_20->Fill_460180(field_24, field_f3);
+}
+
+// 0x4A1CD0 — if the +0x68 registration is set, detach it from the manager at
+// 0x66EA48 only when that manager reports this exact object, then clear it.
+extern void (*g_pfn_61c320)();
+#include "ui/C_TRIBE_Screen_Options.hpp"
+
+MATCH_FUNC(0x4A1CD0)
+void C_vt621F6C::Hook_4A1CD0()
+{
+    if (field_68 != 0)
+    {
+        if (((C_cluster_49F630*)0x66ea48)->Get_48F970() == (int)this)
+        {
+            ((C_cluster_49F630*)0x66ea48)->Set_5BE8D0(0);
+            g_pfn_61c320();
+        }
+        field_68 = 0;
+    }
+}
+
+// 0x4A1E50 — when the +0x40 subobject exists, forward through its 0x4A1EA0
+// method; otherwise map the masked a1 selector to the +0xE0 value.
+class T4A1EA0 {
+public:
+    void Other_4A1EA0(void* a1, int a2, short a3);
+};
+class S4A1E50 {
+public:
+    char pad_00[0x40];
+    void* field_40;               // +0x40 subobject
+    char pad_44[0xe0 - 0x44];
+    int field_e0;                 // +0xE0 mapped value
+    void M_4A1E50(int a1, short a2);
+};
+
+MATCH_FUNC(0x4A1E50)
+void S4A1E50::M_4A1E50(int a1, short a2)
+{
+    if (field_40)
+    {
+        ((T4A1EA0*)field_40)->Other_4A1EA0(this, a1, a2);
+        return;
+    }
+    int sel = a1 & 0xff;
+    switch (sel)
+    {
+    case 0:
+        field_e0 = a2;
+        break;
+    case 1:
+        field_e0 = 0;
+        break;
+    case 2:
+        field_e0 = 0;
+        break;
+    }
+}
+
+// 0x4A2060 — panel name pointer (+0x1C).
+class S4A2060 {
+public:
+    char pad_00[0x1c];
+    int Get_4A2060();
+};
+MATCH_FUNC(0x4A2060)
+int S4A2060::Get_4A2060()
+{
+    return *(int*)((char*)this + 0x1c);
+}
+
+MATCH_FUNC(0x4A21A0)
+int S4AGetBulk::Get_4A21A0()
+{
+    return *(int*)((char*)this + 0xe8);
+}
+
+class S4A2100 {
+public:
+    char pad_00[0xe8];
+    int field_e8;
+    int field_ec;
+    char pad_f0[0xf8 - 0xf0];
+    int field_f8;
+    int field_fc;
+    void SetE8_4A21B0(int a, int b);
+    void SetF8_4A3410(int a, int b);
+};
+
+MATCH_FUNC(0x4A21B0)
+void S4A2100::SetE8_4A21B0(int a, int b)
+{
+    field_e8 = a;
+    field_ec = b;
 }
 
 // 0x4B9F70 — C_pnl_txt constructor. Call the base ctor at 0x4A0270 (installing
@@ -301,6 +524,23 @@ C_vt622060_4A2370::C_vt622060_4A2370(char* a1)
     ((C_vt622060*)this)->M_4A2AC0();
 }
 
+class Td4a2c00 {
+public:
+    void Other_4a2c00();
+};
+class Sd4A23C0 {
+public:
+    Sd4A23C0* D_4A23C0(int flags);
+};
+MATCH_FUNC(0x4A23C0)
+Sd4A23C0* Sd4A23C0::D_4A23C0(int flags)
+{
+    ((Td4a2c00*)this)->Other_4a2c00();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x4A2C00 — release the 0x622060 object: reinstall the derived vtable word,
 // run the 0x4A2C70 teardown (which frees the +0x480/+0x478/+0x208.. owned
 // blocks) and let the base destructor at 0x4A03B0 finish. Carries the dtor
@@ -440,6 +680,116 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
     }
     ((T4A2D50Sys*)field_20->field_00)->flags_28 = saved;
 #endif
+}
+
+// 0x4A2F30 — thiscall forwarder to 0x4A0C10.
+class T4A0C10 {
+public:
+    void Other_4A0C10(int a1);
+};
+class S4A2F30 {
+public:
+    void M_4A2F30(int a1);
+};
+MATCH_FUNC(0x4A2F30)
+void S4A2F30::M_4A2F30(int a1)
+{
+    ((T4A0C10*)this)->Other_4A0C10(a1);
+}
+
+// 0x4A2F40 — two flag bytes at +0xF6/+0xF7: reset the +0x480 subobject on
+// the first flag, then drive vtable slot 0xFC from the second.
+class T4A2D50 {
+public:
+    void Other_4A2D50(int a1);
+};
+class S4A2F40 {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Vt_08();
+    virtual void Vt_09();
+    virtual void Vt_10();
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15();
+    virtual void Vt_16();
+    virtual void Vt_17();
+    virtual void Vt_18();
+    virtual void Vt_19();
+    virtual void Vt_20();
+    virtual void Vt_21();
+    virtual void Vt_22();
+    virtual void Vt_23();
+    virtual void Vt_24();
+    virtual void Vt_25();
+    virtual void Vt_26();
+    virtual void Vt_27();
+    virtual void Vt_28();
+    virtual void Vt_29();
+    virtual void Vt_30();
+    virtual void Vt_31();
+    virtual void Vt_32();
+    virtual void Vt_33();
+    virtual void Vt_34();
+    virtual void Vt_35();
+    virtual void Vt_36();
+    virtual void Vt_37();
+    virtual void Vt_38();
+    virtual void Vt_39();
+    virtual void Vt_40();
+    virtual void Vt_41();
+    virtual void Vt_42();
+    virtual void Vt_43();
+    virtual void Vt_44();
+    virtual void Vt_45();
+    virtual void Vt_46();
+    virtual void Vt_47();
+    virtual void Vt_48();
+    virtual void Vt_49();
+    virtual void Vt_50();
+    virtual void Vt_51();
+    virtual void Vt_52();
+    virtual void Vt_53();
+    virtual void Vt_54();
+    virtual void Vt_55();
+    virtual void Vt_56();
+    virtual void Vt_57();
+    virtual void Vt_58();
+    virtual void Vt_59();
+    virtual void Vt_60();
+    virtual void Vt_61();
+    virtual void Vt_62();
+    virtual void Dispatch_fc(int a1);
+    char pad_04[0xf6 - 0x04];
+    unsigned char field_f6;       // +0xF6
+    unsigned char field_f7;       // +0xF7
+    char pad_f8[0x480 - 0xf8];
+    int field_480;                // +0x480 subobject
+    void M_4A2F40();
+};
+
+MATCH_FUNC(0x4A2F40)
+void S4A2F40::M_4A2F40()
+{
+    if (field_f7)
+    {
+        if (field_480)
+            ((T4A2D50*)this)->Other_4A2D50(1);
+        field_f7 = 0;
+    }
+    if (field_f6)
+        Dispatch_fc(1);
+    else
+        Dispatch_fc(0);
 }
 
 // The parent panel: only its +0x18/+0x1C extent is read.
@@ -688,6 +1038,26 @@ int C_vt622060::M_4A3370(int a1, int a2, int a3, int a4, int a5)
     return MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
 
+// 0x4A33C0 — name setter at +0x100 (0x103-byte buffer terminated at +0x203)
+// and the +0x204 value; a null source clears the first byte.
+extern void __cdecl sub_5FCB40(void* dst, void* src, int n);
+
+MATCH_FUNC(0x4A33C0)
+void C_vt622060::M_4A33C0(char* a1, int a2)
+{
+    if (a1)
+    {
+        sub_5FCB40(name_100, a1, 0x103);
+        field_203 = 0;
+        field_204 = a2;
+    }
+    else
+    {
+        name_100[0] = 0;
+        field_204 = a2;
+    }
+}
+
 // 0x4A3430 — load the object's +0x208 entry. Release any old entry (0x51EAE0
 // then 0x5F90B0), seed the 0x104-byte name buffer, and, when a1 names a
 // non-empty entry containing "none", build "%s" or "%s.shp" and allocate a
@@ -765,6 +1135,21 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
     return *(int*)((char*)this + 0x20c) != 0;
 }
 
+// 0x4A3710 — record the two selector bytes and publish a counter from the
+// 0x61C040 allocator after notifying slot +0x10.
+extern int (__stdcall *g_61C040)(int a1);
+
+MATCH_FUNC(0x4A3710)
+void C_vt622060::M_4A3710(int a1, int a2)
+{
+    this->slot_04(a1);
+    field_468 = a1;
+    field_469 = a2;
+    field_478 = g_61C040(4);
+    field_474 = 1;
+    field_47C = 0;
+}
+
 // 0x4A3760 — rebuild the +0x210/+0x460 pair. Clear +0x210 through the
 // 0x66EA48 record remover, release a +0x460 object through its slot 0 with 1,
 // then when Delimiter != -1 (or a valid "none" string names it) build the
@@ -806,6 +1191,345 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
         return 1;
     }
     return 0;
+}
+
+// 0x4A38A0 — copy the name into +0x214, store the value at +0x318, return 1.
+MATCH_FUNC(0x4A38A0)
+int C_vt622060::M_4A38A0(char* a1, int a2)
+{
+    strcpy(name_214, a1);
+    field_318 = a2;
+    return 1;
+}
+
+MATCH_FUNC(0x4A38F0)
+void C_vt622060::SetInt_4A38F0(int v)
+{
+    field_320 = v;
+}
+
+MATCH_FUNC(0x4A3900)
+void C_vt622060::SetInt_4A3900(int v)
+{
+    field_324 = v;
+}
+
+MATCH_FUNC(0x4A3910)
+void C_vt622060::SetInt_4A3910(int v)
+{
+    field_31C = v;
+}
+
+MATCH_FUNC(0x4A3920)
+void C_vt622060::Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
+                            unsigned char d, unsigned char e, unsigned char f)
+{
+    field_328[0] = a;
+    field_328[1] = b;
+    field_328[2] = c;
+    field_328[3] = d;
+    field_328[4] = e;
+    field_328[5] = f;
+}
+
+MATCH_FUNC(0x4A3960)
+void C_vt622060::Set_4A3960(int a, int b)
+{
+    field_330 = a;
+    field_334 = b;
+}
+
+MATCH_FUNC(0x4A3980)
+void C_vt622060::Set_4A3980(int a, int b)
+{
+    field_338 = a;
+    field_33C = b;
+}
+
+MATCH_FUNC(0x4A39A0)
+void C_vt622060::Set_4A39A0(int a, int b)
+{
+    field_340 = a;
+    field_344 = b;
+}
+
+MATCH_FUNC(0x4A39C0)
+void C_vt622060::Set_4A39C0(int a, int b)
+{
+    field_348 = a;
+    field_34C = b;
+}
+
+MATCH_FUNC(0x4A39E0)
+void C_vt622060::SetInt_4A39E0(int v)
+{
+    field_350 = v;
+}
+
+// 0x4A39F0 — set the +0x354 name from a1 (strcpy intrinsic) and the +0x458
+// value from a2; a null name clears the first byte only.
+#pragma intrinsic(strcpy)
+
+MATCH_FUNC(0x4A39F0)
+void C_vt622060::M_4A39F0(char* a1, int a2)
+{
+    if (a1)
+    {
+        strcpy(name_354, a1);
+        field_458 = a2;
+        return;
+    }
+    name_354[0] = 0;
+    field_458 = a2;
+}
+#pragma function(strcpy)
+
+MATCH_FUNC(0x4A3CB0)
+char* S4AGetBulk::Get_4A3CB0()
+{
+    return (char*)this + 0x100;
+}
+
+MATCH_FUNC(0x4A3CC0)
+int S4AGetBulk::Get_4A3CC0()
+{
+    return *(int*)((char*)this + 0x204);
+}
+
+MATCH_FUNC(0x4A3CD0)
+int S4AGetBulk::Get_4A3CD0()
+{
+    return *(int*)((char*)this + 0x208);
+}
+
+MATCH_FUNC(0x4A3CE0)
+int S4AGetBulk::Get_4A3CE0()
+{
+    return *(int*)((char*)this + 0x210);
+}
+
+MATCH_FUNC(0x4A3CF0)
+void C_vt622060::Get_4A3CF0(int* a, int* b)
+{
+    *a = field_348;
+    *b = field_34C;
+}
+
+MATCH_FUNC(0x4A3D10)
+int S4AGetBulk::Get_4A3D10()
+{
+    return *(int*)((char*)this + 0x350);
+}
+
+MATCH_FUNC(0x4A3D20)
+char* S4AGetBulk::Get_4A3D20()
+{
+    return (char*)this + 0x354;
+}
+
+MATCH_FUNC(0x4A3D30)
+int S4AGetBulk::Get_4A3D30()
+{
+    return *(int*)((char*)this + 0x458);
+}
+
+// 0x4A55F0 — eight-argument virtual dispatch at slot 0x13C: reject a zero
+// result, otherwise push the +0x40 subobject's first dword and one into
+// a2's 0x4BA530 method and report success.
+class S4A55F0 {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Vt_08();
+    virtual void Vt_09();
+    virtual void Vt_10();
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15();
+    virtual void Vt_16();
+    virtual void Vt_17();
+    virtual void Vt_18();
+    virtual void Vt_19();
+    virtual void Vt_20();
+    virtual void Vt_21();
+    virtual void Vt_22();
+    virtual void Vt_23();
+    virtual void Vt_24();
+    virtual void Vt_25();
+    virtual void Vt_26();
+    virtual void Vt_27();
+    virtual void Vt_28();
+    virtual void Vt_29();
+    virtual void Vt_30();
+    virtual void Vt_31();
+    virtual void Vt_32();
+    virtual void Vt_33();
+    virtual void Vt_34();
+    virtual void Vt_35();
+    virtual void Vt_36();
+    virtual void Vt_37();
+    virtual void Vt_38();
+    virtual void Vt_39();
+    virtual void Vt_40();
+    virtual void Vt_41();
+    virtual void Vt_42();
+    virtual void Vt_43();
+    virtual void Vt_44();
+    virtual void Vt_45();
+    virtual void Vt_46();
+    virtual void Vt_47();
+    virtual void Vt_48();
+    virtual void Vt_49();
+    virtual void Vt_50();
+    virtual void Vt_51();
+    virtual void Vt_52();
+    virtual void Vt_53();
+    virtual void Vt_54();
+    virtual void Vt_55();
+    virtual void Vt_56();
+    virtual void Vt_57();
+    virtual void Vt_58();
+    virtual void Vt_59();
+    virtual void Vt_60();
+    virtual void Vt_61();
+    virtual void Vt_62();
+    virtual void Vt_63();
+    virtual void Vt_64();
+    virtual void Vt_65();
+    virtual void Vt_66();
+    virtual void Vt_67();
+    virtual void Vt_68();
+    virtual void Vt_69();
+    virtual void Vt_70();
+    virtual void Vt_71();
+    virtual void Vt_72();
+    virtual void Vt_73();
+    virtual void Vt_74();
+    virtual void Vt_75();
+    virtual void Vt_76();
+    virtual void Vt_77();
+    virtual void Vt_78();
+    virtual int Dispatch_13c(int a1, int a2, int a3, int a4, int a5,
+                            int a6, int a7, int a8);
+    int M_4A55F0(int a1, void* a2, void* a3);
+};
+
+class T4BA530_4A55F0 {
+public:
+    void Other_4BA530(int a1, int a2);
+};
+
+MATCH_FUNC(0x4A55F0)
+int S4A55F0::M_4A55F0(int a1, void* a2, void* a3)
+{
+    int sub = *(int*)((char*)a2 + 0x40);
+    if (Dispatch_13c(sub, a1, (int)a2, 0, 0, 0, (int)a3, 0) == 0)
+        return 0;
+    ((T4BA530_4A55F0*)a2)->Other_4BA530(*(int*)a1, 1);
+    return 1;
+}
+
+class T4A5C10 {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Vt_08(int a1);   // +0x20 palette/rect refresh
+    void* Other_4A5C10(int a2);
+};
+
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+// Helpers for 0x4A5C10; the palette/mixer subobjects are reached through the
+// object at +0x20 and the g_6645C4 app fields at +0x1E8/+0x34.
+class C_TribePopUpHelp {
+public:
+    void M_4A1E20(int v);
+};
+class T48A8C0Call {
+public:
+    int M_48A8C0(char* a2, int a3, int a4);
+};
+class T460180Call {
+public:
+    int M_460180(int* a2, int val);
+};
+class T45EF10Call {
+public:
+    void M_45EF10(long* a2);
+};
+class C_cluster_45F5C0 {
+public:
+    void M_45F5C0(void* a1);
+};
+// The panel system 0x66EA48 (ui/C_cluster_49F630.hpp) as 0x4A5C10 calls it:
+// 0x49FE60/0x49FE90 are void there, but 0x4A5C10 returns whatever they leave
+// in EAX, so this TU keeps an int-returning local view (native forwarding
+// aliases in host/matched_pe_aliases.cpp).
+class T4A5C10Panels {
+public:
+    int M_49FE60();
+    int M_49FE90();
+};
+
+// 0x4A5C10 — refresh the pop-up help state through 4A1E20, then when +0x78 is
+// set optionally reload the cursor set (g_6645C4+0x1E8 through 48A8C0 when the
+// +0x214 flag or +0x318 index permits), and repaint the +0x20 draw object: if
+// the palette at +0x210 (or g_6645C4+0x34 fallback) differs from the draw
+// object's current +0x08 palette, run 460180(rect), 45EF10(release), 45F5C0
+// (set palette) and vtable slot +0x20 with 2. Finally return the +0x46C result:
+// when set and +0x78 is set the 49FE90 manager call, otherwise 49FE60; zero
+// leaves 0. The +0x20 draw pointer is re-read through self at every use (a
+// cached local makes VC6 pin it in EBX).
+MATCH_FUNC(0x4A5C10)
+void* T4A5C10::Other_4A5C10(int a2)
+{
+    char* self = (char*)this;
+    ((C_TribePopUpHelp*)this)->M_4A1E20(a2);
+    if (*(int*)(self + 0x78) != 0)
+    {
+        if (*(unsigned char*)(self + 0x214) != 0
+            || *(int*)(self + 0x318) >= 0)
+        {
+            int v3 = *(int*)((char*)g_6645c4 + 0x1e8);
+            if (v3 != 0)
+                ((T48A8C0Call*)(size_t)v3)->M_48A8C0(
+                    (char*)(self + 0x214), *(int*)(self + 0x318), 0);
+        }
+        if (*(int**)(self + 0x20) != 0 && **(int**)(self + 0x20) != 0)
+        {
+            void* v5 = *(void**)(self + 0x210);
+            if (v5 == 0)
+                v5 = *(void**)((char*)g_6645c4 + 0x34);
+            if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
+            {
+                (*(T460180Call**)(self + 0x20))->M_460180(0, 0);
+                ((T45EF10Call*)**(int**)(self + 0x20))->M_45EF10(0);
+                ((C_cluster_45F5C0*)**(int**)(self + 0x20))->M_45F5C0(v5);
+                ((T4A5C10*)this)->Vt_08(2);
+            }
+        }
+    }
+    void* result = *(void**)(self + 0x46c);
+    if (result != 0)
+    {
+        if (*(int*)(self + 0x78) != 0)
+            return (void*)(size_t)((T4A5C10Panels*)ADDR(0x66ea48))->M_49FE90();
+        return (void*)(size_t)((T4A5C10Panels*)ADDR(0x66ea48))->M_49FE60();
+    }
+    return result;
 }
 
 // Callees of 0x4A6290: the 0x6645C4 app (cursor set 0x41FA40, 0x41FAA0) and
@@ -894,6 +1618,48 @@ int C_vt622060::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
         }
     }
     return Forward_4A1BE0((C_vt621F6C*)a1, a2, a3, a4);
+}
+
+class S4ASetImmBulk {
+public:
+    void Set_4A64F0();
+    void Set_4A8310();
+};
+
+MATCH_FUNC(0x4A64F0)
+void S4ASetImmBulk::Set_4A64F0()
+{
+    *(int*)((char*)this + 0x494) = 0x0;
+}
+
+MATCH_FUNC(0x4A6500)
+void S4ASetBulk::SetInt_4A6500(int v)
+{
+    *(int*)((char*)this + 0x490) = v;
+}
+
+MATCH_FUNC(0x4A6510)
+void S4ASetBulk::SetInt_4A6510(int v)
+{
+    *(int*)((char*)this + 0x48c) = v;
+}
+
+// 0x4A6520 — append one triple into the three +0x498/+0x5B0/+0x6C8 tables.
+class Sc4A6520 {
+public:
+    char pad_00[0x494];
+    int field_494;                // +0x494 next index, cap 0x46
+    void M_4A6520(int a1, int a2, int a3);
+};
+MATCH_FUNC(0x4A6520)
+void Sc4A6520::M_4A6520(int a1, int a2, int a3)
+{
+    if (field_494 == 0x46)
+        return;
+    *(int*)((char*)this + field_494 * 4 + 0x498) = a1;
+    *(int*)((char*)this + field_494 * 4 + 0x5b0) = a2;
+    *(int*)((char*)this + field_494 * 4 + 0x6c8) = a3;
+    field_494++;
 }
 
 // Layout/vtables used by 0x4A6570: the +0x498 hot-spot panels (slot +0xCC hit
@@ -993,4 +1759,55 @@ int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
         }
     }
     return MouseMove_4A1830(a1, a2, a3, a4);
+}
+
+// pnl_txt setter view (bodies 0x4BBA00..0x4BBAC0 in ui/C_pnl_txt.cpp), kept
+// here for 0x4A66F0.
+class S4BBA00 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vat_20(int v);
+
+    char pad_04[0x128 - 0x04];
+    int field_128;
+    int field_12c;
+    int field_130;
+    int field_134;
+    int field_138;
+    int field_13c;
+    char pad_140[0x164 - 0x140];
+    int field_164;
+    unsigned char field_168;
+
+    void M_4BBA00(int v);
+    void M_4BBA20(int v);
+    void M_4BBA40(int v);
+    void M_4BBA60(int v);
+    void M_4BBAC0(int a, unsigned char b);
+    void M_4BBA80(int a1, int a2);
+};
+
+// 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
+class Sc4A66F0 {
+public:
+    char pad_00[0x330];
+    int field_330;                // +0x330
+    int field_334;                // +0x334
+    void M_4A66F0(S4BBA00* a1);
+};
+MATCH_FUNC(0x4A66F0)
+void Sc4A66F0::M_4A66F0(S4BBA00* a1)
+{
+    if (!a1)
+        return;
+    a1->M_4BBA80(field_330, field_334);
+    a1->M_4BBA40(2);
+    a1->M_4BBA60(2);
 }
