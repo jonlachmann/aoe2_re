@@ -24,5 +24,6 @@ public:
     void Set_41AF50(unsigned short v);
     void Shadow_41AF60(short facing, struct C_vt61DEB8_View* view);
     bool M_41AF90(int unused);
+    unsigned short Get_41AFA0(short a1);
     unsigned short Get_41B5F0();
 };

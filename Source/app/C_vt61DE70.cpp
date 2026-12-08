@@ -100,6 +100,16 @@ bool C_vt61DE70::M_41AF90(int unused)
     return true;
 }
 
+// 0x41AFA0 — read a short from the drawer's 0x525A40 lookup (0 without one).
+MATCH_FUNC(0x41AFA0)
+unsigned short C_vt61DE70::Get_41AFA0(short a1)
+{
+    short r = 0;
+    if (field_04)
+        ((C_vt61DEB8_Drawer*)field_04)->M_525A40(a1, 0, &r);
+    return r;
+}
+
 MATCH_FUNC(0x41B5F0)
 unsigned short C_vt61DE70::Get_41B5F0()
 {

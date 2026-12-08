@@ -51,11 +51,15 @@ public:
     void Dtor_494390();
     void M_494570();
     void M_494680();
+    void M_494750(int group);
     void* owner_00;                       // +0x00
     void* field_04;                       // +0x04
     int count_08;                         // +0x08
     Obs_496480** array_0c;                // +0x0C
-    char pad_10[0x88 - 0x10];
+    char pad_10[0x7c - 0x10];
+    void** array_7c;                       // +0x7C
+    int count_80;                          // +0x80
+    int field_84;                          // +0x84
     unsigned char byte_88;                // +0x88
     char pad_89[0x8c - 0x89];
     int field_8c;                         // +0x8C
@@ -327,6 +331,39 @@ void TObHelper::M_494570()
     field_8c = 0;
     field_90 = 0;
     M_494680();
+}
+
+// 0x494680 — WIP: 176 vs 201. Logic matches (the +0x80 elements are freed,
+// +0x84 grows to a positive power of two only when negative, that many
+// pointers are allocated, an old array is freed and both lists reset); the
+// one diff is the doubling loop after `field_84 = 1`: the original reloads
+// +0x84, tests, shifts/stores and `js`-loops; ours constant-folds it away
+// (alloc becomes a literal `push 4`). Tried a volatile field (VC6 rotates the
+// loop into a bottom-tested reload form, 224 bytes), a local cap copy, and a
+// pointer to the field; all still fold or rotate.
+WIP_FUNC(0x494680)
+void TObHelper::M_494680()
+{
+    M_494750(0);
+    M_494750(1);
+    for (int i = 0; i < count_80; i++)
+        sub_5F90B0(array_7c[i]);
+    if (field_84 < 0) {
+        field_84 = 1;
+        while (field_84 < 0)
+            field_84 = field_84 << 1;
+        void** p = (void**)sub_5F8F60(field_84 << 2);
+        if (!p)
+            return;
+        int n = count_80 > 0 ? 0 : count_80;
+        if (array_7c) {
+            for (int i = 0; i < n; i++)
+                p[i] = array_7c[i];
+            sub_5F90B0(array_7c);
+        }
+        array_7c = p;
+    }
+    count_80 = 0;
 }
 
 MATCH_FUNC(0x49AFB0)

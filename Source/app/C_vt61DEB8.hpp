@@ -34,6 +34,7 @@ public:
                      int a6, int a7, int a8);
     void Shadow_525880(short prev, short cur, short facing,
                        C_vt61DEB8_View* view, int a5, int a6);
+    void M_525A40(int a1, int a2, short* out);
 };
 
 class C_vt61DEB8 {
