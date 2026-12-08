@@ -2669,6 +2669,16 @@ named:
         CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->M_42D580(i);
     return M_5B9240() ? ok : 0;
 }
+// 0x5BD3E0 — true unless the +0x11D8 status is 2 or 3.
+MATCH_FUNC(0x5BD3E0)
+char C_vt62C1E0::Check_5BD3E0()
+{
+    int v = Get_5BAD50();
+    if (v >= 2 && v <= 3)
+        return 0;
+    return 1;
+}
+
 // 0x5C9B90 — scene helper: register 27 animation-name records through the
 // cdecl 0x4BE650(tag, id, name) writer. VC6 batches the three-argument pops
 // across groups of six calls (0x48) and the final three (0x24).

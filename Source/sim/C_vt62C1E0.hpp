@@ -72,6 +72,7 @@ public:
     void M_5BAEE0(char* src);     // inline strcpy into +0x1240
     void Wrap_5B5C50();
     int Get_5BAD50();
+    char Check_5BD3E0();
     void SetInt_5BAD60(int v);
     int Get_5BAD70();
     int Get_5BAEA0();
