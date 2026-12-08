@@ -217,6 +217,99 @@ void C_vt6239A8::M_4C8A60(int a1, int a2)
     *(int*)((char*)this + a1 * 4 + 0x2f2c0) = v;
 }
 
+// 0x4C8B20 — row-table record fill/update. On the first call (state +0x28864
+// zero) category 0x2b takes the next free row from +0x24D38 and seeds the
+// 0x3C-byte record fields (+0x23C34 row base) plus the +0x2F450 byte and the
+// +0xD02 row's first dword; afterwards a sparse switch on the category fills
+// one record field, the byte or the +0xD02 dword from the +0x2F97C/+0x2F7DC/
+// +0x2F7E0 values; invalid category/negative row log and return.
+// WIP: logic/offsets/switch decode; diff is only the original's constant-return
+// register and address-scale SIB: original pushes ebx and keeps `ok=1` in ebx
+// (`mov al,bl` at every arm, stores `ebx` into the 1-valued fields), reads the
+// arg at [esp+0xc] and scales idx via `lea esi,[idx*5]; lea eax,[idx+esi*2]`;
+// ours folds `1` (mov al,1) and `lea eax,[eax+eax*2]; lea eax,[eax+eax*4]`.
+// Tried an `int ok=1` local (still folded), `(char)ok`, literal paths; same.
+WIP_FUNC(0x4C8B20)
+char C_vt6239A8::M_4C8B20(S4C82Arg* a1)
+{
+    int ok = 1;
+    if (field_28864 == 0)
+    {
+        if (a1->field_68 != 0x2b)
+            return ok;
+        int row = *(int*)((char*)this + 0x24d38);
+        *(int*)((char*)this + 0x2f44c) = row;
+        *(int*)((char*)this + 0x24d38) = row + 1;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 8) =
+            *(int*)(*(int*)((char*)this + 0x2f97c) + 0x68);
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c) =
+            *(int*)((char*)this + 0x14);
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0xc) = ok;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x10) = 0;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x18) = 0x14;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x1c) = 0;
+        *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = 0;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x20) = 0;
+        *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x3c) = 0xff;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x28) = 0;
+        return ok;
+    }
+    if (*(int*)((char*)this + 0x2f44c) < 0)
+        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+    else
+    {
+        switch (a1->field_68)
+        {
+        case 0x13:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x14) =
+                *(int*)(*(int*)((char*)this + 0x2f97c) + 0x68);
+            break;
+        case 0x12:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c) =
+                -*(int*)((char*)this + 0x2f7dc);
+            break;
+        case 0x4a:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c) =
+                *(int*)((char*)this + 0x2f7dc);
+            break;
+        case 0x2d:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0xc) =
+                *(int*)((char*)this + 0x2f7dc);
+            break;
+        case 0x2e:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x10) =
+                *(int*)((char*)this + 0x2f7dc);
+            break;
+        case 0x49:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x18) =
+                *(int*)((char*)this + 0x2f7dc);
+            break;
+        case 0x4d:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x1c) = ok;
+            break;
+        case 0x4b:
+            *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = 2;
+            break;
+        case 0x4c:
+            *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = (char)ok;
+            break;
+        case 0x58:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x20) =
+                *(int*)((char*)this + 0x2f7dc);
+            *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x3c) =
+                *(int*)((char*)this + 0x2f7e0);
+            break;
+        case 0x59:
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x28) = ok;
+            break;
+        default:
+            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            break;
+        }
+    }
+    return ok;
+}
+
 // 0x4C94B0 — register one terrain-row sample: on the first call (state
 // +0x28864 zero) take the next free row from +0x23C30, seed 40 entries of
 // four tables with 1.0f/1/0/-1 and record the category at +0x2F650[row];
