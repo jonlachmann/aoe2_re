@@ -12,6 +12,45 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // through `O5AADObj*& ur = f854; u = ur;` fixes the whole phase except that one
 // load (reload instead of the eax copy). Catalog size 1809 is short: the body
 // runs to 0x5AB48D (aliases 0x5AB421/0x5AB483 are its tail).
+// 0x5A7870 — C_tpnl_obj slot: select the player object at +0x850, then
+// delegate to SetObj_5A78A0 with that player's current unit (or 0).
+MATCH_FUNC(0x5A7870)
+void C_tpnl_obj::M_5A7870(O5AADPlr* p)
+{
+#ifdef MATCHED_NATIVE
+    (void)p;
+#else
+    f850 = p;
+    if (p)
+        SetObj_5A78A0(p->f1a4);
+    else
+        SetObj_5A78A0(0);
+#endif
+}
+
+// WIP: only the final vptr reload register differs — original `mov eax,[esi]`
+// then `call [eax+0x20]`, ours picks edx. Tried inline field_40 re-read (fixed
+// the earlier edi phase), `this->slot_08(1)`, and permute.py (start 11 plateau).
+WIP_FUNC(0x5A78A0)
+void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
+{
+#ifdef MATCHED_NATIVE
+    (void)o;
+#else
+    f854 = o;
+    if (o)
+        f858 = o->f4;
+    else
+        f858 = -1;
+    b864 = 1;
+    if (g_O5AAD_6645C4->f1d8 != 7
+        && slot_51(((O5AADScr*)field_40)->f12d8, ((O5AADScr*)field_40)->f12dc))
+        ((O5AADScr*)field_40)->Redraw_4E00D0();
+    Refresh_5AB490();
+    slot_08(1);
+#endif
+}
+
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {
@@ -41,7 +80,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
 
     if ((f850 == 0 && f854 != 0) || (f850 != 0 && f850->f1a4 != f854)) {
         if (f850)
-            SetObj_5A78A0((int)f850->f1a4);
+            SetObj_5A78A0(f850->f1a4);
         else
             SetObj_5A78A0(0);
         return 0;

@@ -250,7 +250,7 @@ public:
     virtual void v_364();
     virtual void v_368();
     virtual void v_36c(short* a, short* b, short* c, int d, int e);
-    char pad_4[0x4];
+    int f4; // 0x4
     O5AADType* f8; // 0x8
     O5AADPlr* fc; // 0xc
     char pad_10[0x20];
@@ -383,7 +383,7 @@ public:
     int f84c; // 0x84c
     O5AADPlr* f850; // 0x850
     O5AADObj* f854; // 0x854
-    char pad_858[0x4];
+    int f858; // 0x858
     unsigned long f85c; // 0x85c
     unsigned long f860; // 0x860
     char b864; // 0x864
@@ -431,7 +431,8 @@ public:
     int f95c; // 0x95c
     float f960; // 0x960
     short w964; // 0x964
-    void SetObj_5A78A0(int o);
+    void M_5A7870(O5AADPlr* p);
+    void SetObj_5A78A0(O5AADObj* o);
     void Refresh_5AB490();
     int HandleIdle_5AAD10();
     int M_5AB7C0(int a1, int a2, int a3, int a4);
