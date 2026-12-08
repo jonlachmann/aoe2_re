@@ -86,6 +86,37 @@ void C_vt61D608::SetName_411540(int player, char* name)
         strcpy(this->name_50, (char*)ADDR(0x64d074));
 }
 
+extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
+extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
+extern "C" void __cdecl sub_5FD3A5(int* t);                    // time
+extern "C" void* __cdecl sub_5FD245(int* t);                   // localtime
+extern "C" char* __cdecl sub_5FD16F(void* tm);                 // asctime
+typedef void (__cdecl* FnLog411630_3)(C_vt61D608* m, char* fmt, char* a);
+typedef void (__cdecl* FnLog411630_2)(C_vt61D608* m, char* fmt);
+
+// 0x4115A0 — enable/disable the shared AI log file: open it with the two log
+// path/name strings and log the time string + default name, or close it.
+MATCH_FUNC(0x4115A0)
+void C_vt61D608::SetLog_4115A0(int a1)
+{
+    this->field_9c = a1;
+    if (a1 != 0) {
+        if (*(void**)ADDR(0x662be8) == 0) {
+            *(void**)ADDR(0x662be8) = sub_5FCE01((char*)ADDR(0x64d428), (char*)ADDR(0x64d438));
+            int t;
+            sub_5FD3A5(&t);
+            char* s = sub_5FD16F(sub_5FD245(&t));
+            ((FnLog411630_3)C_vt61D608::Log_411630)(this, (char*)ADDR(0x64d404), s);
+            ((FnLog411630_2)C_vt61D608::Log_411630)(this, (char*)ADDR(0x662be0));
+        }
+    } else {
+        if (*(void**)ADDR(0x662be8) != 0) {
+            sub_5FCD00(*(void**)ADDR(0x662be8));
+            *(void**)ADDR(0x662be8) = 0;
+        }
+    }
+}
+
 MATCH_FUNC(0x411630)
 void __cdecl C_vt61D608::Log_411630(C_vt61D608* m, char* fmt, ...)
 {

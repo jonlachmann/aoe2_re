@@ -38,5 +38,6 @@ public:
     C_vt61D608* Init_411450(char* name, int id, int player, int a4);
     int M_4111C0(int a1);
     void SetName_411540(int player, char* name);
+    void SetLog_4115A0(int a1);
     static void __cdecl Log_411630(C_vt61D608* m, char* fmt, ...);
 };
