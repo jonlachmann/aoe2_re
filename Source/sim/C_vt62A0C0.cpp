@@ -1,4 +1,62 @@
 #include "C_vt62A0C0.hpp"
+#include "C_cluster_411D20.hpp"
+
+#ifndef MATCHED_NATIVE
+class C_vt62A0C0_584C90 : public C_cluster_411D20 {
+public:
+    C_vt62A0C0_584C90(int a, int b);
+    virtual void vslot_00();
+};
+
+// 0x584C90 — C_vt62A0C0 constructor: 37-entry type table.
+MATCH_FUNC(0x584C90)
+C_vt62A0C0_584C90::C_vt62A0C0_584C90(int a, int b) : C_cluster_411D20(a, b)
+{
+    count_164 = 0x25;
+    types_160 = new int[0x25];
+    if (types_160) {
+        types_160[0] = 3;
+        types_160[1] = 7;
+        types_160[2] = 8;
+        types_160[3] = 9;
+        types_160[4] = 0xa;
+        types_160[5] = 0xf;
+        types_160[6] = 0x11;
+        types_160[7] = 0x12;
+        types_160[8] = 0x20;
+        types_160[9] = 0x21;
+        types_160[10] = 0x1b;
+        types_160[11] = 0x31;
+        types_160[12] = 0x27;
+        types_160[13] = 0x34;
+        types_160[14] = 0x3a;
+        types_160[15] = 0;
+        types_160[16] = 4;
+        types_160[17] = 0x1a;
+        types_160[18] = 0x18;
+        types_160[19] = 6;
+        types_160[20] = 0x23;
+        types_160[21] = 0x19;
+        types_160[22] = 0xc;
+        types_160[23] = 0x17;
+        types_160[24] = 0x24;
+        types_160[25] = 0x1c;
+        types_160[26] = 0x16;
+        types_160[27] = 0x2c;
+        types_160[28] = 0x2e;
+        types_160[29] = 0x2d;
+        types_160[30] = 0x2f;
+        types_160[31] = 0x32;
+        types_160[32] = 0x34;
+        types_160[33] = 0x37;
+        types_160[34] = 0x38;
+        types_160[35] = 0x39;
+        types_160[36] = 0x13;
+    }
+    f169 = 0;
+}
+#endif
+
 
 MATCH_FUNC(0x584F80)
 int __stdcall C_vt62A0C0::M_584F80(char* p)
@@ -57,8 +115,50 @@ public:
     void* ref_44;                 // +0x44
     void* ref_48;                 // +0x48
 
+    T589B70Rec* Init_589AF0(short id);
     void Load_589B70(int fd, void** tab_a, void** tab_b);
+    void LoadText_589D90(void* f, void** tab_a, void** tab_b);
+    void Save_589F20(int fd);
 };
+
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+
+// 0x589AF0 — record constructor: kind 1, id, everything else cleared (-1 ids).
+MATCH_FUNC(0x589AF0)
+T589B70Rec* T589B70Rec::Init_589AF0(short id)
+{
+    field_02 = id;
+    kind_00 = 1;
+    field_04 = 0;
+    field_06 = 0;
+    field_08 = 0;
+    field_0a = 0;
+    field_0e = -1;
+    field_14 = -1;
+    field_16 = -1;
+    field_18 = -1;
+    field_1a = -1;
+    field_1c = 0;
+    field_20 = 0;
+    field_24 = 0;
+    field_28 = 0;
+    field_2c = 0;
+    field_0c = 0;
+    field_0d = 0;
+    field_30 = 0;
+    field_32 = 0;
+    field_10 = 0;
+    field_11 = 0;
+    field_12 = 0;
+    ref_34 = 0;
+    ref_38 = 0;
+    ref_3c = 0;
+    ref_40 = 0;
+    ref_44 = 0;
+    ref_48 = 0;
+    return this;
+}
 
 // 0x589B70 — read the record from the cached file fd field by field (0x4BE980),
 // then six short ids resolved through tab_a (+0x34..+0x40) and tab_b
@@ -102,6 +202,77 @@ void T589B70Rec::Load_589B70(int fd, void** tab_a, void** tab_b)
     ref_44 = (id == -1) ? 0 : tab_b[id];
     sub_4BE980(fd, (char*)&id, 2);
     ref_48 = (id == -1) ? 0 : tab_b[id];
+}
+
+// 0x589D90 — text form of 0x589B70: one fscanf line ("%hd ... %f ...", 28
+// fields; byte fields go through short temps), then the six ids resolved.
+MATCH_FUNC(0x589D90)
+void T589B70Rec::LoadText_589D90(void* f, void** tab_a, void** tab_b)
+{
+    short b04, b0c, b0d, b28, b10, b11, b12;
+    short i0, i1, i2, i3, i4, i5;
+    fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %f %f %f %hd %f %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd",
+        &field_02, &b04, &field_06, &field_08,
+        &field_0a, &field_0e, &field_14, &field_16, &field_18, &field_1a,
+        &field_1c, &field_20, &field_24, &b28, &field_2c, &b0c, &b0d,
+        &field_30, &field_32, &b10, &b11, &b12,
+        &i0, &i1, &i2, &i3, &i4, &i5);
+    field_04 = (char)b04;
+    field_0c = (char)b0c;
+    field_0d = (char)b0d;
+    field_28 = (char)b28;
+    field_10 = (char)b10;
+    field_11 = (char)b11;
+    field_12 = (char)b12;
+    ref_34 = (i0 == -1) ? 0 : tab_a[i0];
+    ref_38 = (i1 == -1) ? 0 : tab_a[i1];
+    ref_3c = (i2 == -1) ? 0 : tab_a[i2];
+    ref_40 = (i3 == -1) ? 0 : tab_a[i3];
+    ref_44 = (i4 == -1) ? 0 : tab_b[i4];
+    ref_48 = (i5 == -1) ? 0 : tab_b[i5];
+}
+
+// 0x589F20 — write the record (0x4BEBD0) field by field in load order, then
+// the six refs as ids (+0x72 on the first four, +0x0C on the last two; -1 = null).
+MATCH_FUNC(0x589F20)
+void T589B70Rec::Save_589F20(int fd)
+{
+    short id;
+    sub_4BEBD0(fd, &kind_00, 2);
+    sub_4BEBD0(fd, &field_02, 2);
+    sub_4BEBD0(fd, &field_04, 1);
+    sub_4BEBD0(fd, &field_06, 2);
+    sub_4BEBD0(fd, &field_08, 2);
+    sub_4BEBD0(fd, &field_0a, 2);
+    sub_4BEBD0(fd, &field_0e, 2);
+    sub_4BEBD0(fd, &field_14, 2);
+    sub_4BEBD0(fd, &field_16, 2);
+    sub_4BEBD0(fd, &field_18, 2);
+    sub_4BEBD0(fd, &field_1a, 2);
+    sub_4BEBD0(fd, &field_1c, 4);
+    sub_4BEBD0(fd, &field_20, 4);
+    sub_4BEBD0(fd, &field_24, 4);
+    sub_4BEBD0(fd, &field_28, 1);
+    sub_4BEBD0(fd, &field_2c, 4);
+    sub_4BEBD0(fd, &field_0c, 1);
+    sub_4BEBD0(fd, &field_0d, 1);
+    sub_4BEBD0(fd, &field_30, 2);
+    sub_4BEBD0(fd, &field_32, 2);
+    sub_4BEBD0(fd, &field_10, 1);
+    sub_4BEBD0(fd, &field_11, 1);
+    sub_4BEBD0(fd, &field_12, 1);
+    id = (ref_34 == 0) ? -1 : *(short*)((char*)ref_34 + 0x72);
+    sub_4BEBD0(fd, &id, 2);
+    id = (ref_38 == 0) ? -1 : *(short*)((char*)ref_38 + 0x72);
+    sub_4BEBD0(fd, &id, 2);
+    id = (ref_3c == 0) ? -1 : *(short*)((char*)ref_3c + 0x72);
+    sub_4BEBD0(fd, &id, 2);
+    id = (ref_40 == 0) ? -1 : *(short*)((char*)ref_40 + 0x72);
+    sub_4BEBD0(fd, &id, 2);
+    id = (ref_44 == 0) ? -1 : *(short*)((char*)ref_44 + 0xc);
+    sub_4BEBD0(fd, &id, 2);
+    id = (ref_48 == 0) ? -1 : *(short*)((char*)ref_48 + 0xc);
+    sub_4BEBD0(fd, &id, 2);
 }
 
 MATCH_FUNC(0x585DC0)

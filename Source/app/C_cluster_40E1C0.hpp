@@ -1,15 +1,42 @@
 // C_cluster_40E1C0 — cluster anchored at 0x40E1C0 (app region).
-// This TU carries the single byte-verified bounded dword-table probe.
+// The rule-set runner: the same object as C_cluster_40F0C0 (app/
+// C_cluster_40F0C0.hpp, operators at +0x10, Fire_40E830); this view carries
+// the rule sets (+0x1C count, +0x20 16-byte entries) and the current-run
+// pointers (+0x28..+0x30).
 #pragma once
 
 #include "Function.hpp"
+#include "app/C_cluster_40F0C0.hpp"
+
+// 16-byte rule set (+0x20 array): +0 enabled, +0xA rule count, +0xC rules.
+struct C_cluster_40E1C0_Set {
+    int field_0;                  // +0x0 (0x40E6E0 tests it)
+    int field_4;                  // +0x4
+    short field_8;                // +0x8
+    short count_0a;               // +0xA
+    C_cluster_40F0C0_RuleNodes* rules_0c; // +0xC, 0x190-byte rules
+};
+
+// Result of 0x40E530: rules in the set, rules that fired.
+struct C_cluster_40E1C0_Result {
+    short total;
+    short fired;
+};
 
 class C_cluster_40E1C0 {
 public:
-    char pad_00[0x1C];
+    char pad_00[0xE];
+    short nops_0e;                // +0x0E operator count
+    C_cluster_40F0C0_Op* ops_10;  // +0x10
+    char pad_14[0x1C - 0x14];
     short count_1C;               // +0x1C
     char pad_1E[0x20 - 0x1E];
-    int* arr_20;                  // +0x20, stride 16 bytes
+    C_cluster_40E1C0_Set* arr_20; // +0x20, stride 16 bytes
+    int (*arr_24)[2];             // +0x24, stride 8 bytes
+    C_cluster_40F0C0_RuleNodes* cur_28; // +0x28 rule being fired
+    C_cluster_40E1C0_Set* cur_2c; // +0x2C set being run
+    int* cur_30;                  // +0x30
 
+    int M_40E530(int i, C_cluster_40E1C0_Result* out);
     int M_40E6E0(int i);
 };

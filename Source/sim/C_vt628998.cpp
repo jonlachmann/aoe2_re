@@ -1,4 +1,6 @@
 #include "C_vt628998.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"
 
 extern float g_6289F8;
 
@@ -26,6 +28,33 @@ public:
     int field_40;                 // +0x40
     Sc544D80* Init_544D80(int a1, int a2);
 };
+// 0x544CF0 — ctor from a saved game (file, unit): base action 0x4095A0,
+// vptr 0x628998, code 0x7B, then the 4-byte field +0x40.
+#ifndef MATCHED_NATIVE
+int __cdecl sub_4BE980(int file, void* buf, int len);
+class T628998Action {
+public:
+    T628998Action(int file, int unit, int a3);
+    ~T628998Action();
+    virtual void V0();
+    short code_04;                // +0x04
+    short pad_06;
+    char pad_08[0x40 - 0x08];
+    int f40;                      // +0x40
+};
+class C_vt628998_544CF0 : public T628998Action {
+public:
+    C_vt628998_544CF0(int file, int unit);
+};
+MATCH_FUNC(0x544CF0)
+C_vt628998_544CF0::C_vt628998_544CF0(int file, int unit)
+    : T628998Action(file, unit, 1)
+{
+    code_04 = 0x7b;
+    sub_4BE980(file, &f40, 4);
+}
+#endif
+
 MATCH_FUNC(0x544D60)
 Sd544D60* Sd544D60::D_544D60(int flags)
 {
@@ -43,6 +72,25 @@ Sc544D80* Sc544D80::Init_544D80(int a1, int a2)
     this->type_04 = 0x7b;
     return this;
 }
+
+// 0x544DB0 — dtor: in state 6 (world not in game state 0x29) finish the job
+// through 0x544FD0 first, then the base action dtor 0x409630.
+#ifndef MATCHED_NATIVE
+class C_vt628998_544DB0 : public T628998Action {
+public:
+    ~C_vt628998_544DB0();
+    unsigned char State() { return *((unsigned char*)this + 0xc); }
+};
+MATCH_FUNC(0x544DB0)
+C_vt628998_544DB0::~C_vt628998_544DB0()
+{
+    if (State() == 6) {
+        C_vt62D238* w = g_6645c4->field_41c;
+        if (!w->game_state_29)
+            ((C_vt628998*)this)->M_544FD0();
+    }
+}
+#endif
 
 MATCH_FUNC(0x544E70)
 void C_vt628998::M_544E70(unsigned char v)
@@ -65,4 +113,20 @@ int C_vt628998::M_544FD0()
     t += g_6289F8;
     c->field_4 = t;
     return 1;
+}
+
+// 0x545000 — progress in percent: 100 once done (state 1), else the share of
+// the job time (+0x2C) used so far.
+MATCH_FUNC(0x545000)
+void C_vt628998::Progress_545000(short* pct)
+{
+    if (field_0C == 1) {
+        *pct = 100;
+        return;
+    }
+    char* a = (char*)field_08;
+    char* b = *(char**)(a + 0xc);
+    char* c = *(char**)(b + 0xa8);
+    float t = *(float*)(c + 0xf8);
+    *pct = (short)((t - *(float*)&field_2C) / t * 100.0f);
 }

@@ -9,9 +9,13 @@
 struct M6213Tile {              // 0x1C bytes
     char pad_00[5];
     unsigned char terrain;      // +0x05
-    char pad_06[5];
-    unsigned char flags;        // +0x0B bit0 = borders a higher terrain
-    char pad_0c[4];
+    unsigned char elev;         // +0x06 elevation (0x47DA10)
+    unsigned char f07;          // +0x07 (0xCC = dirty, set by 0x47C740)
+    char pad_08[2];
+    unsigned char f0a;          // +0x0A
+    unsigned char flags;        // +0x0B bit0 = borders a higher terrain; 0x60 = link kind
+    unsigned char link_0c;      // +0x0C (dy index << 4) | dx index into 0x6530C0
+    char pad_0d[3];
     int f10;                    // +0x10
     char pad_14[8];
 };
@@ -42,14 +46,16 @@ struct M6213Player {
 struct M6213Type {
     char pad_00[4];
     unsigned char cls;          // +0x04
-    char pad_05[0x11];
+    char pad_05[0xb];
+    short f10;                  // +0x10 (0x4829F0 match key)
+    char pad_12[4];
     short id;                   // +0x16
     char pad_18[0x55];
     unsigned char kind;         // +0x6D
 };
 class M6213Unit {
 public:
-    virtual void v0();
+    virtual ~M6213Unit();       // slot 0: scalar deleting dtor
     virtual void v1();
     virtual void v2();
     virtual void Draw(int a, int b, int c, int d);  // +0x0C
@@ -58,17 +64,28 @@ public:
     M6213Player* owner;         // +0x0C
     char pad_10[0x26];
     char f36;                   // +0x36
-    char pad_37[0x75];
+    char pad_37;
+    float x_38;                 // +0x38
+    float y_3c;                 // +0x3C
+    char pad_40[8];
+    char f48;                   // +0x48
+    char pad_49[0x63];
     int fac;                    // +0xAC
     char pad_b0[0xac];
     int mask;                   // +0x15C
     char f160;                  // +0x160
     void DrawShadow_527AE0(int a, int b, int c);
 };
+struct M6213Sub8eec { void Save_5EC470(int fd); };
+struct M6213Sub8ef0 { void Save_5DE760(int fd); };
+// Zone map queried by 0x4829F0 (zone id of a tile).
+struct M6213Zone { unsigned char Get_52BDB0(int x, int y); };
 struct M6213List {
     char pad_00[0xd];
     unsigned char count;        // +0x0D
-    char pad_0e[6];
+    char pad_0e;
+    char busy_0f;               // +0x0F set while deleting items
+    char pad_10[4];
     M6213Unit** items;          // +0x14
 };
 
@@ -78,7 +95,7 @@ struct M6213Pool {
     int** blocks;               // +0x00 block pointers
     int pad_04;
     int* counts;                // +0x08 cells per block
-    int pad_0c;
+    int index_0c;               // +0x0C size class
     int nblocks;                // +0x10
     int cap;                    // +0x14 capacity of blocks/counts
     void** free_18;             // +0x18 free-cell list
@@ -91,22 +108,165 @@ struct M6213Pool {
     int f34, f38, allocs_3c, f40;  // +0x34..+0x40 (cleared by 0x4829D0)
 };
 
+// Pair set used by 0x47CDF0: element 0 holds {count, capacity}, pairs are
+// 1-based.
+// Object footprint extent around its root tile (signed tile deltas).
+struct M6213Ext {
+    signed char x0, y0, x1, y1;
+};
+
+struct M6213Pair {
+    int a;
+    int b;
+};
+
+class T51E7F0Entry;
+struct M6213ShapeHdr {
+    unsigned char enabled;      // +0x00
+    char pad_01;
+    char name1_02[13];          // +0x02 (text table name, 0x480430)
+    char name[13];              // +0x0F
+    int id_1c;                  // +0x1C resource id
+    T51E7F0Entry* shape_20;     // +0x20
+    int idx_24;                 // +0x24 sound, remapped through the caller's table
+};
+// Shape frame run: count a x b, ofs = running frame offset (0x480430).
+struct M6213Frames {
+    short a;
+    short b;
+    short ofs;
+};
+struct M6213TerrRec {
+    M6213ShapeHdr h;
+    int height_28;              // +0x28 (M6213Terrain::height)
+    int f2c;                    // +0x2C
+    unsigned char c30, c31, c32, c33, c34, c35, c36, c37; // +0x30..+0x37
+    short f38;                  // +0x38
+    short f3a;                  // +0x3A f40 / f3c (0 when f3c == 0)
+    float f3c;                  // +0x3C
+    float f40;                  // +0x40
+    short f44;                  // +0x44
+    short f46;                  // +0x46
+    int f48;                    // +0x48
+    char f4c;                   // +0x4C
+    char f4d;                   // +0x4D
+    M6213Frames fr_4e[19];      // +0x4E
+    short alias_c0;             // +0xC0 (M6213Terrain::alias)
+    short fc2;                  // +0xC2
+    short fc4;                  // +0xC4
+    short fc6[32];              // +0xC6
+    short objId_106[30];        // +0x106 terrain objects (0x480AD0)
+    short objDens_142[30];      // +0x142 density
+    char objPlace_17e[30];      // +0x17E placement flag
+    short nObj_19c;             // +0x19C
+    char pad_19e[2];
+};
+struct M6213BordRec {
+    M6213ShapeHdr h;
+    unsigned char c28, c29, c2a, c2b; // +0x28..+0x2B
+    short f2c;                  // +0x2C
+    short f2e;                  // +0x2E f34 / f30 (0 when f30 == 0)
+    float f30;                  // +0x30
+    float f34;                  // +0x34
+    short f38;                  // +0x38
+    short f3a;                  // +0x3A
+    int f3c;                    // +0x3C
+    char f40;                   // +0x40
+    char f41;                   // +0x41
+    M6213Frames fr_42[19][12];  // +0x42
+    char f59a;                  // +0x59A
+    char pad_59b;
+    short f59c;                 // +0x59C
+    short f59e;                 // +0x59E
+};
+
 class C_vt6213C0 {
 public:
-    char pad_00[8];
+    int vt_00;
+    M6213Tile* tiles_04;        // +0x04 tile block (rows point into it)
     int width;                  // +0x08
     int height;                 // +0x0C
-    char pad_10[0xb4 - 0x10];
-    M6213Terrain terr[42];      // +0xB4
-    char pad_44f4[0x8e8c - 0xb4 - 42 * 0x1a0];
+    char pad_10[0x8c - 0x10];
+    union {
+        struct {
+            M6213TerrRec trec[32];  // +0x8C terrain records
+            M6213BordRec brec[16];  // +0x348C border records
+        };
+        struct {
+            char pad_8c[0x28];
+            M6213Terrain terr[42];  // +0xB4 (terrain record +0x28 view)
+        };
+    };
     M6213Tile** rows;           // +0x8E8C
-    char pad_8e90[0x8f00 - 0x8e90];
+    char pad_8e90[0x8ea8 - 0x8e90];
+    short nTerr_8ea8;           // +0x8EA8 terrain table rows (0x480430)
+    short nBord_8eaa;           // +0x8EAA border table rows (0x480820)
+    char pad_8eac[0x8eb2 - 0x8eac];
+    short tileH_8eb2;           // +0x8EB2 (0x482270)
+    short tileW_8eb4;           // +0x8EB4
+    char pad_8eb6[0x8ecd - 0x8eb6];
+    char f8ecd;                 // +0x8ECD
+    char f8ece;                 // +0x8ECE
+    char pad_8ecf;
+    int nExt_8ed0;              // +0x8ED0 extents in use
+    int capExt_8ed4;            // +0x8ED4 capacity of ext_8ed8 / pairs_8edc
+    struct M6213Ext* ext_8ed8;  // +0x8ED8 1-based by tile +0x0C (kind 0x40)
+    struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
+    char pad_8ee0[8];
+    void* world_8ee8;           // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
+    struct M6213Sub8eec* sub_8eec; // +0x8EEC
+    struct M6213Sub8ef0* sub_8ef0; // +0x8EF0
+    char pad_8ef4[0x8efc - 0x8ef4];
+    int poolsInit_8efc;         // +0x8EFC pools built (0x4822E0)
     unsigned char* cls_8f00;    // +0x8F00 list length -> pool size class
-    char pad_8f04[0x8f24 - 0x8f04];
-    M6213Pool pools[1];         // +0x8F24 (count unknown)
+    int thr_8f04[4];            // +0x8F04 largest list length per size class
+    int grow_8f14[4];           // +0x8F14 cells per new block per class
+    M6213Pool pools[4];         // +0x8F24
+    int* res_9034;              // +0x9034 shape resource ids (+0x39C: 17 ids)
+    int preload_9038;           // +0x9038 low memory: preload the 17 shapes
+    void* cache_903c;           // +0x903C shape cache (cap_9040 x 8 bytes)
+    int cap_9040;               // +0x9040
+    int n_9044;                 // +0x9044
+    int tab_9048[17];           // +0x9048
+    int tab_908c[17];           // +0x908C
+    int tab_90d0[17];           // +0x90D0
+    T51E7F0Entry* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
 
+    C_vt6213C0* Load_47B730(int fd, int* remap, char loadTiles);
+    void Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v);
+    bool Place_47CB80(int x0, int y0, int x1, int y1);
+    bool Place_47C990(int x, int y, int x0, int y0, int x1, int y1);
+    bool Root_47CC40(int x, int y, int* ox, int* oy);
+    bool Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* oy1);
+    int AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1);
+    void AddPair_47D1C0(struct M6213Pair* list, int a, int b);
+    char Smooth_47DA10(int x0, int y0, int x1, int y1, unsigned char h);
+    void Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h);
+    void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h);
+    void GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char ter);
+    void SetTerrain_481AA0(void* world, int x, int y, unsigned char ter, int a, int b);
+    void Refresh_4817A0(int x0, int y0, int x1, int y1, int a, int b, int c);
+    void Load_47C120(int fd);
+    void Save_47D220(int fd);
+    bool Line_47EB50(int x0, int y0, int x1, int y1, int w, int v);   // slot +0x10
     bool M_47EED0(int a, int b, int c, int d);
+    bool Line_47EEE0(int x0, int y0, int x1, int y1, int w, int v);   // slot +0x20
+    void LoadTerrainShapes_480360(int* remap);
+    void LoadBorderShapes_480750(int* remap);
+    void Save_480180(int fd);
+    void LoadTerrains_480430(char* name, int* remap);
+    void LoadBorders_480820(char* name, int* remap);
+    void LoadTerrainObjects_480AD0(char* name);
     void Edge_482080(int x, int y);
+    void ToScreen_482270(short* sx, short* sy, float x, float y, float z, int ox, int oy);
+    void Clear_4825F0(M6213List* list);
+    void RemoveAt_482670(M6213List* list, int i);
+    M6213Unit* Nearest_4829F0(M6213List* list, int id, float x, float y, char checkOwner, char owner, struct M6213Zone* zone);
+    M6213Unit* Find_482B60(M6213List* list, int id);
+    void InitPools_4822E0();
+    void FreePools_482410();
+    void InitShapes_482D90(int* res);
+    void Reset_4829D0(M6213Pool* p);
     void Grow_4824B0(M6213Pool* p, int n);
     void AddBlock_482570(M6213Pool* p, int n);
     void Remove_482760(M6213List* list, M6213Unit* u);
@@ -114,5 +274,6 @@ public:
     void** Alloc_482920(int cls);
     void Free_4829B0(M6213Pool* p, void** cell);   // matched as stdcall sub_4829B0 (free_ui)
     void DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf* surf, unsigned char mode);
+    void CacheShape_483080(struct M6213CObj* o);
     void Touch_483470(M6213Tile* t);
 };

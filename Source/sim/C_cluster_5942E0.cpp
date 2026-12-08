@@ -1,5 +1,97 @@
 #include "C_cluster_5942E0.hpp"
 
+// 0x593BD0 — store a value into the row of table k (1..4, selected by the low
+// byte of a1) whose first dword equals the id; 1 on a hit, 0 otherwise. The
+// original also gates the stored value to 1..5.
+// WIP (352 vs 332): guard/switch logic now matches, but VC6 allocates value in
+// ebx (original ebp) and the switch selector in eax (original edx), and the
+// per-case loops keep the n=esi/i=eax/key=edi/base/p rotation instead of the
+// original edi/edx/ebx/esi. Register-allocation plateau.
+WIP_FUNC(0x593BD0)
+int C_cluster_5942E0::Set_593BD0(int k, int id, int value)
+{
+    int res = 0;
+    if (value >= 1 && value <= 5)
+    {
+    switch ((unsigned char)k)
+    {
+    case 1:
+    {
+        int n = count_0;
+        if (n > 0)
+        {
+            S595380Rec* p = arr_4;
+            for (int i = 0; i < n; i++)
+            {
+                if (p->field_0 == id)
+                {
+                    arr_4[i].f4 = value;
+                    return 1;
+                }
+                p++;
+            }
+        }
+        break;
+    }
+    case 2:
+    {
+        int n = count_8;
+        if (n > 0)
+        {
+            S5953D0Rec* p = arr_c;
+            for (int i = 0; i < n; i++)
+            {
+                if (p->field_0 == id)
+                {
+                    arr_c[i].f8 = value;
+                    return 1;
+                }
+                p++;
+            }
+        }
+        break;
+    }
+    case 3:
+    {
+        int n = count_10;
+        if (n > 0)
+        {
+            S595420* p = arr_14;
+            for (int i = 0; i < n; i++)
+            {
+                if (p->field_0 == id)
+                {
+                    arr_14[i].f8 = value;
+                    return 1;
+                }
+                p++;
+            }
+        }
+        break;
+    }
+    case 4:
+    {
+        int n = count_18;
+        if (n > 0)
+        {
+            S595470Rec* p = arr_1c;
+            for (int i = 0; i < n; i++)
+            {
+                if (p->field_0 == id)
+                {
+                    arr_1c[i].f4 = value;
+                    return 1;
+                }
+                p++;
+            }
+        }
+        break;
+    }
+    }
+    }
+    return res;
+}
+
 // 0x595380 — scan the 0x90-stride table at +0x04 (count byte +0x00) for the
 // entry whose first dword equals a1; return that entry or 0.
 // WIP: same register-rotation plateau as 595420 below.

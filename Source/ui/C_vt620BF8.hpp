@@ -16,6 +16,14 @@ public:
     int field_10;                 // +0x10
     char* field_14;                 // +0x14 flat buffer
     char** field_18;                 // +0x18 per-row pointer array
+    char pad_1C[0x24 - 0x1C];
+    unsigned char field_24;          // +0x24 decay ceiling (set by 0x473AA0)
 
     C_vt620BF8* Init_473410(int a1, int a2, int a3);
+    int Fill_473500(int value);
+    int FillRect_473710(int x1, int y1, int x2, int y2, char value);
+    void SetOrigin_41ADB0(int x, int y);   // COMDAT-folded with C_vt61DE70::M_41ADB0 (+0xC/+0x10)
+    int FillRectAt_473820(int x1, int y1, int x2, int y2, int value);   // rect relative to the +0xC/+0x10 origin
+    int Max_473AB0();                      // largest cell value
+    int Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount);
 };

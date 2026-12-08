@@ -12,6 +12,13 @@ struct C_vt621A28_Vec3 {
     float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
 };
 
+// Direction vector with a value ctor (0x492210 assigns temporaries).
+struct C_vt621A28_Dir {
+    float x, y, z;
+    C_vt621A28_Dir() {}
+    C_vt621A28_Dir(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+
 class C_vt621A28_Clock {
 public:
     float Get_5EB2F0();
@@ -19,6 +26,12 @@ public:
 struct C_vt621A28_Outer {
     char pad_00[0x8c];
     C_vt621A28_Clock* clock_8c;  // +0x8C
+};
+
+// Waypoint path owned at +0x108/+0x10C (dtor 0x4A6980).
+class C_vt621A28_Path {
+public:
+    ~C_vt621A28_Path();
 };
 
 class C_vt621A28;
@@ -37,7 +50,20 @@ public:
     C_vt621A28_Outer* outer_0c;     // +0x0C
     char pad_10[0xa4 - 0x10];
     float speed_a4;                 // +0xA4
-    char pad_a8[0x110 - 0xa8];
+    int f_a8, f_ac, f_b0, f_b4, f_b8, f_bc;   // +0xA8..+0xBC
+    char f_c0;                      // +0xC0
+    char pad_c1[3];
+    int f_c4, f_c8;                 // +0xC4/+0xC8
+    int f_cc, f_d0;                 // +0xCC/+0xD0
+    char f_d4, f_d5;                // +0xD4/+0xD5
+    char pad_d6[2];
+    int f_d8;                       // +0xD8
+    char pad_dc[8];
+    int f_e4, f_e8, f_ec;           // +0xE4..+0xEC
+    C_vt621A28_Dir dir_f0;          // +0xF0 (reset to 1,0,0)
+    C_vt621A28_Dir dir_fc;          // +0xFC (reset to 0,0,-1)
+    C_vt621A28_Path* path_108;      // +0x108
+    C_vt621A28_Path* path_10c;      // +0x10C
     C_vt621A28_Mover* mover_110;    // +0x110
     int pad_114;
     int arrived_118;                // +0x118
@@ -46,4 +72,5 @@ public:
 
     unsigned char Update_41A2C0();
     unsigned char Update_48D490();
+    void Reset_492210();
 };

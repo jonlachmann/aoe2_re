@@ -117,6 +117,380 @@ Sd4B4610* Sd4B4610::D_4B4610(int flags)
     return this;
 }
 
+// 0x4B4630 — pnl_inp destructor: reinstall the 0x622A28 vtable, free both text
+// buffers (+0x1C4/+0x1C8), clear the current-buffer pointer, re-enable the
+// mouse (+0x80 = 1), then the pnl_txt dtor 0x4BA100 (shadow base B4B4630).
+#ifndef MATCHED_NATIVE
+class B4B4630 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4B4630();                   // 0x4BA100
+    char pad_04[0x80 - 4];
+    int field_80;                 // +0x80 mouse enable
+    char pad_84[0x1c0 - 0x84];
+};
+class C_pnl_inp_4B4630 : public B4B4630 {
+public:
+    char* field_1c0;              // +0x1C0
+    char* field_1c4;              // +0x1C4
+    char* field_1c8;              // +0x1C8
+    virtual void vslot_00(int a1);
+    ~C_pnl_inp_4B4630();
+};
+MATCH_FUNC(0x4B4630)
+C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
+{
+    if (field_1c4)
+    {
+        sub_5F90B0(field_1c4);
+        field_1c4 = 0;
+    }
+    if (field_1c8)
+    {
+        sub_5F90B0(field_1c8);
+        field_1c8 = 0;
+    }
+    field_1c0 = 0;
+    field_80 = 1;
+}
+#endif
+
+#include "sim/C_cluster_520720.hpp"
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
+extern "C" __declspec(dllimport) int __stdcall IsClipboardFormatAvailable(unsigned int fmt);
+extern "C" __declspec(dllimport) int __stdcall OpenClipboard(void* hwnd);
+extern "C" __declspec(dllimport) void* __stdcall GetClipboardData(unsigned int fmt);
+extern "C" __declspec(dllimport) int __stdcall CloseClipboard();
+extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* h);
+extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* h);
+extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
+extern "C" char* __cdecl Mbsninc_5FD7A5(const char* p, unsigned int n);
+extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
+extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
+extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
+
+// 0x4B46C0 — set the input panel up: the pnl_txt setup 0x4BA310 (a1..a14, the
+// line count is 0 in mode 7, else maxlen), then record the a15 flag and mode,
+// stamp the edit time when +0x78 is set, keep the "full" sound only with a
+// maxlen, pick the mode-7 (3,1 + 0x4BBA20(1)) or default (0,5) text style,
+// allocate the two 2*maxlen+1 text buffers, apply a18 through slot +0x124,
+// record maxlen and refresh the line view (0x4B5690). 1 on success.
+MATCH_FUNC(0x4B46C0)
+int C_pnl_inp::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                            int a8, int a9, int a10, int a11, int a12, int a13, int a14,
+                            unsigned char a15, short maxlen, C_cluster_520720* sound,
+                            int a18, int mode)
+{
+    if (!M_4BA310(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14,
+                  mode == 7 ? 0 : maxlen, 0))
+        return 0;
+    field_1a8 = a15;
+    field_1bc = mode;
+    if (field_78)
+    {
+        field_1b4 = 1;
+        field_1b0 = timeGetTime();
+    }
+    if (maxlen)
+        field_1b8 = sound;
+    else
+        field_1b8 = 0;
+    if (field_1bc == 7)
+    {
+        M_4BB9E0(3, 1);
+        M_4BBA20(1);
+    }
+    else
+        M_4BB9E0(0, 5);
+    field_1c4 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
+    if (!field_1c4)
+        return 0;
+    field_1c8 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
+    if (!field_1c8)
+        return 0;
+    field_1c0 = field_1c4;
+    Vat_124(a18);
+    field_1ce = maxlen;
+    M_4B5690();
+    return 1;
+}
+
+// 0x4B5210 — insert one character at the caret: refuse (sound or MessageBeep,
+// 0) when full; otherwise rebuild the text into the other buffer as
+// prefix + ch + rest, advance length and caret, refresh the line view and
+// caret line (0x4B5690, 0x4B5810) and stamp the edit time. 1 on success.
+MATCH_FUNC(0x4B5210)
+int C_pnl_inp::InsertChar_4B5210(char ch)
+{
+    if (field_1cc >= field_1ce)
+    {
+        if (field_1b8)
+        {
+            field_1b8->Play_520A80(1);
+            return 0;
+        }
+        MessageBeep(0xffffffff);
+        return 0;
+    }
+    char* src;
+    char* dst = field_1c4;
+    if (field_1c0 == dst)
+    {
+        src = dst;
+        dst = field_1c8;
+    }
+    else
+        src = field_1c8;
+    field_1c0 = dst;
+    *dst = 0;
+    if (field_1d4 > 0)
+    {
+        Mbsnbcpy_5FF645(dst, src, field_1d4);
+        src = Mbsninc_5FD7A5(src, field_1d4);
+        dst = Mbsninc_5FD7A5(dst, field_1d4);
+    }
+    Mbsnbcpy_5FF645(dst, &ch, 1);
+    char* rest = Mbsinc_5FF5E6(dst);
+    Mbsnbcpy_5FF645(rest, src, field_1cc - field_1d4 + 1);
+    field_1cc++;
+    field_1d4++;
+    M_4B5690();
+    LineFromCaret_4B5810();
+    field_1b4 = 1;
+    field_1b0 = timeGetTime();
+    return 1;
+}
+
+// 0x4B5320 — delete the character at the caret (a CR/LF pair as one; a LF
+// preceded by CR also removes the CR and steps the caret back). 0 when the
+// caret is at the end.
+// WIP: register allocation only: the original keeps the old-buffer start
+// (src) in ebx and the moving pointer (s) in ebp, ours swaps them (one byte
+// longer through [ebp] addressing); reusing src/s for prev, declaration order
+// and an 8-round permute.py climb did not move it.
+WIP_FUNC(0x4B5320)
+int C_pnl_inp::DeleteChar_4B5320()
+{
+    if (field_1d4 >= field_1cc)
+        return 0;
+    int back = 0;
+    char* src;
+    char* dst = field_1c4;
+    if (field_1c0 == dst)
+    {
+        src = dst;
+        dst = field_1c8;
+    }
+    else
+        src = field_1c8;
+    field_1c0 = dst;
+    *dst = 0;
+    char* s = src;
+    char* d = dst;
+    if (field_1d4 > 0)
+    {
+        Mbsnbcpy_5FF645(dst, src, field_1d4);
+        s = Mbsninc_5FD7A5(src, field_1d4);
+        d = Mbsninc_5FD7A5(dst, field_1d4);
+    }
+    int n;
+    char* next;
+    if (*s == '\r')
+    {
+        next = Mbsinc_5FF5E6(s);
+        n = 1;
+        if (*next == '\n')
+        {
+            next = Mbsinc_5FF5E6(next);
+            n = 2;
+        }
+    }
+    else if (*s == '\n' && s > src)
+    {
+        char* prev = Mbsdec_5FF5FD(src, s);
+        if (*prev == '\r')
+        {
+            d = Mbsdec_5FF5FD(dst, d);
+            next = Mbsninc_5FD7A5(prev, 2);
+            n = 2;
+            back = 1;
+        }
+        else
+        {
+            next = Mbsninc_5FD7A5(prev, 2);
+            n = 1;
+        }
+    }
+    else
+    {
+        next = Mbsinc_5FF5E6(s);
+        n = 1;
+    }
+    Mbsnbcpy_5FF645(d, next, field_1cc - field_1d4 + 1);
+    if (back)
+        field_1d4--;
+    field_1cc -= n;
+    M_4B5690();
+    LineFromCaret_4B5810();
+    field_1b4 = 1;
+    field_1b0 = timeGetTime();
+    return 1;
+}
+
+// 0x4B54B0 — backspace: step the caret back and delete there (0x4B5320).
+MATCH_FUNC(0x4B54B0)
+int C_pnl_inp::Backspace_4B54B0()
+{
+    if (field_1d4 > 0)
+    {
+        field_1d4--;
+        return DeleteChar_4B5320();
+    }
+    return 0;
+}
+
+// 0x4B54D0 — paste CF_TEXT from the clipboard (at most 0xFFF bytes) at the
+// caret; refuse (sound or MessageBeep, 0) when it would not fit.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4B54D0)
+int C_pnl_inp::Paste_4B54D0()
+{
+    char buf[0x1000];
+    int len = 0;
+    buf[0] = 0;
+    if (!IsClipboardFormatAvailable(1))
+        return 0;
+    if (!OpenClipboard(field_20->hwnd_4))
+        return 0;
+    void* h = GetClipboardData(1);
+    if (h)
+    {
+        char* p = (char*)GlobalLock(h);
+        if (p)
+        {
+            len = Mbslen_5FF6C5(p);
+            if (len > 0xfff)
+                len = 0xfff;
+            memset(buf, 0, sizeof(buf));
+            Mbsnbcpy_5FF645(buf, p, len);
+            GlobalUnlock(h);
+        }
+    }
+    CloseClipboard();
+    if (field_1cc + len >= field_1ce)
+    {
+        if (field_1b8)
+        {
+            field_1b8->Play_520A80(1);
+            return 0;
+        }
+        MessageBeep(0xffffffff);
+        return 0;
+    }
+    char* src;
+    char* dst = field_1c4;
+    if (field_1c0 == dst)
+    {
+        src = dst;
+        dst = field_1c8;
+    }
+    else
+        src = field_1c8;
+    field_1c0 = dst;
+    *dst = 0;
+    Mbsnbcpy_5FF645(dst, src, field_1d4);
+    src = Mbsninc_5FD7A5(src, field_1d4);
+    dst = Mbsninc_5FD7A5(dst, field_1d4);
+    Mbsnbcpy_5FF645(dst, buf, len);
+    char* rest = Mbsninc_5FD7A5(dst, len);
+    Mbsnbcpy_5FF645(rest, src, field_1cc - field_1d4 + 1);
+    field_1cc += len;
+    field_1d4 += len;
+    M_4B5690();
+    LineFromCaret_4B5810();
+    field_1b4 = 1;
+    field_1b0 = timeGetTime();
+    return 1;
+}
+
+#pragma function(memset)
+
+// 0x4B56F0 — caret position from the caret line/column: sum the lengths of
+// the lines before +0x104, add the +0x106 column, step back over a line end's
+// LF and CR, then scroll the view (0x4BBF20 3/2) until the caret line is
+// between +0x100 and +0x102.
+MATCH_FUNC(0x4B56F0)
+void C_pnl_inp::CaretFromLine_4B56F0()
+{
+    T4BD4B0Node* n = field_f8;
+    field_1d4 = 0;
+    for (short i = 0; n && i < field_104s; i++)
+    {
+        field_1d4 += Mbslen_5FF6C5((char*)n->field_0);
+        n = n->next_24;
+    }
+    short col = field_106s;
+    field_1d4 += col;
+    short pos = field_1d4;
+    if (col > 0 && pos > 0 && field_1c0[pos - 1] == '\n')
+    {
+        field_1d4 = pos - 1;
+        field_106s = col - 1;
+    }
+    col = field_106s;
+    if (col > 0)
+    {
+        pos = field_1d4;
+        if (pos > 0 && field_1c0[pos - 1] == '\r')
+        {
+            field_1d4 = pos - 1;
+            field_106s = col - 1;
+        }
+    }
+    while (field_104s < field_100s)
+        M_4BBF20(3, 1, 1);
+    while (field_104s > field_102s)
+        M_4BBF20(2, 1, 1);
+}
+
+// 0x4B5810 — caret line/column from the caret position: walk the lines while
+// their running length stays within +0x1D4 (never past line +0xFC-1), the
+// rest is the column; step back over a LF and CR before the caret, then
+// scroll the view like 0x4B56F0.
+MATCH_FUNC(0x4B5810)
+void C_pnl_inp::LineFromCaret_4B5810()
+{
+    field_104s = 0;
+    field_106s = 0;
+    short total = 0;
+    T4BD4B0Node* n = field_f8;
+    while (n && field_104s != field_fc - 1)
+    {
+        short len = Mbslen_5FF6C5((char*)n->field_0);
+        if (len + total > field_1d4)
+            break;
+        total += len;
+        field_104s++;
+        n = n->next_24;
+    }
+    field_106s = field_1d4 - total;
+    if (field_106s > 0 && field_1d4 > 0 && field_1c0[field_1d4 - 1] == '\n')
+    {
+        field_1d4--;
+        field_106s--;
+    }
+    if (field_106s > 0 && field_1d4 > 0 && field_1c0[field_1d4 - 1] == '\r')
+    {
+        field_1d4--;
+        field_106s--;
+    }
+    while (field_104s < field_100s)
+        M_4BBF20(3, 1, 1);
+    while (field_104s > field_102s)
+        M_4BBF20(2, 1, 1);
+}
+
 MATCH_FUNC(0x4BA530)
 void S4BA530::M_4BA530(S5C07A0* a1, int a2)
 {
@@ -213,6 +587,21 @@ void C_pnl_inp::M_4BAF60(int a, int b, int c, int d)
     Vat_f4(a, b);
 }
 
+// 0x4BAF80 — append s at the cursor *out (_mbscat) and advance the cursor by
+// its character count (_mbslen / _mbsninc); a null s is ignored.
+extern int __cdecl sub_5FF6C5(char* s);                             // _mbslen
+extern char* __cdecl sub_5FF710(char* d, char* s);                  // _mbscat-like
+extern char* __cdecl sub_5FD7A5(char* a1, int a2);                  // _mbsninc
+MATCH_FUNC(0x4BAF80)
+void __cdecl Append_4BAF80(char** out, char* s)
+{
+    if (s)
+    {
+        sub_5FF710(*out, s);
+        *out = sub_5FD7A5(*out, sub_5FF6C5(s));
+    }
+}
+
 MATCH_FUNC(0x4BCE20)
 int C_pnl_inp::M_4BCE20(int a, int b, int c, int d)
 {
@@ -221,6 +610,16 @@ int C_pnl_inp::M_4BCE20(int a, int b, int c, int d)
     if (s)
         s->slot_49(this, 1, 0, 0);
     return 0;
+}
+
+// 0x4BA7C0 — string-table id variant of word_wrap_append (0x4BA810): fetch
+// string a1 into a 0x1000-byte stack buffer and append it with a2/a3.
+MATCH_FUNC(0x4BA7C0)
+int C_pnl_inp::M_4BA7C0(int a1, void* a2, int a3)
+{
+    char buffer[0x1000];
+    Other_4A2140(a1, buffer, 0x1000);
+    return Hook_4BA810(buffer, a2, a3);
 }
 
 // 0x4BADD0 — build a 0x1000-byte stack buffer, pass it through the 0x4A2140
@@ -329,6 +728,13 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
 // WIP: full body, same block structure; remaining diff is register allocation
 // (original keeps src in ebp, style in ebx, cur/head/this in memory; frame 0x1234 vs ours 0x1230).
+// Batch 28: the catalog size (496) stopped at 0x4BB1A0, which is this body's
+// tail (now data/not_functions.json; real size 2343 in size_overrides.json), so
+// the whole body is compared now: 975 diff lines. Original homes differ from
+// the prologue on: tech-path accumulators food/wood/stone/gold = esi/edx/ebx/edi
+// (stored to +0x28/+0x24/+0x38/+0x3C), obj-cost loop walks a pointer from
+// o+0x16E with a 3-count (food/wood in memory). permute --pragmas: best 794 ("a",on).
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4BAFB0)
 int C_pnl_inp::M_4BAFB0(char* src, char* dst, int id, int mode)
 {
@@ -674,6 +1080,9 @@ void C_pnl_inp::M_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
 // `pop edi` like the original; the only remaining diff is `this` in ebx
 // (ours) vs ebp (original). Tried: self alias, do/while, for, goto, hoisted
 // locals, typed chain locals, next/old temp orders -- none move the phase.
+// Bucket RA-CS (docs/wip_analysis.md): the original leaves ebx unused and puts
+// `this` in ebp, so it had one more register candidate that was coalesced away
+// (look for a missing copy/temp). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4BD5F0)
 void C_pnl_inp::M_4BD5F0()
 {
@@ -920,6 +1329,7 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
 // nn/tail->next variants; batch 12: swapped if/else arms, a `start` local
 // (ternary or if/else), explicit `goto copy`, else-inline free+return, and
 // `if (nn == 0)` / pos-before-tail store orders -- all 23+ diff lines.
+// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4BA6E0)
 int C_pnl_inp::M_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
@@ -1029,6 +1439,7 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 // stub it was, and nothing native calls M_4BC750.
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4BA810)
 int C_pnl_inp::Hook_4BA810(void* a1, void* a2, int a3)
 {
@@ -1274,6 +1685,7 @@ struct T4BC750Run {
 };
 struct R4BC750 { int l, t, r, b; };
 
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4BC750)
 void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
 {

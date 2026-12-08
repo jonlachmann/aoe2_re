@@ -136,3 +136,35 @@ void C_vt6230B0::slot03_4B9E00(int a1, int a2, int a3, int a4)
 {
     this->Hook_4B8910(a1, a2, a3, a4);
 }
+
+// 0x4B9E70 — setup of the 0x1D0-byte 0x6231A4 scroll panel (ctor 0x4B9E20,
+// created by C_vt622060::M_4A57B0): record the +0x1C8/+0x1CC pair from the
+// last two arguments, run the shared 0x4B88B0 initialiser with mode 1 and
+// zeros in the unused slots; on success store the +0x100/+0x104 pair from
+// a11/a12 and return 1. Named after the caller's view so its call binds here.
+class T4A57B0Scroll {
+public:
+    char pad_00[0x100];
+    int field_100;                // +0x100
+    int field_104;                // +0x104
+    char pad_108[0x1c8 - 0x108];
+    int field_1c8;                // +0x1C8
+    int field_1cc;                // +0x1CC
+    int Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h, int a7,
+                     int a8, int a9, int a10, int a11, int a12, int a13,
+                     int a14);
+};
+MATCH_FUNC(0x4B9E70)
+int T4A57B0Scroll::Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h,
+                                int a7, int a8, int a9, int a10, int a11,
+                                int a12, int a13, int a14)
+{
+    field_1c8 = a13;
+    field_1cc = a14;
+    if (((C_pnl_pic*)this)->M_4B88B0((int)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
+                                     a9, 0, a10, 1) == 0)
+        return 0;
+    field_100 = a11;
+    field_104 = a12;
+    return 1;
+}

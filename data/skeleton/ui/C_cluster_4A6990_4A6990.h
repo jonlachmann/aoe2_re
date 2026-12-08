@@ -6,9 +6,9 @@
 
 class C_cluster_4A6990 {
 public:
-    void method_000();  // sub_4A6990 [lifted]
-    void method_001();  // sub_4A6AC0 [lifted]
-    void method_002();  // sub_4A6B10 [lifted]
+    void method_000();  // sub_4A6990 [matched] — Source/ui/C_cluster_4A6990.cpp
+    void method_001();  // sub_4A6AC0 [matched] — Source/ui/C_cluster_4A6990.cpp
+    void method_002();  // sub_4A6B10 [matched] — Source/ui/C_cluster_4A6990.cpp
     void method_003();  // sub_4A6B70 [matched] — Source/ui/C_cluster_4A6990.cpp
-    void method_004();  // sub_4A6DD0 [lifted]
+    void method_004();  // sub_4A6DD0 [matched] — Source/ui/C_cluster_4A6990.cpp
 };

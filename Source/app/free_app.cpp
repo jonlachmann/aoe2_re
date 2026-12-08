@@ -985,6 +985,7 @@ void S4106F0::M_4106F0()
 class S411AF0 {
 public:
     void M_411AF0(int a, int b);
+    void M_411B10(int a, int b, int c);
     int M_411B40(int a, int b);
 };
 struct T411B40 { char pad_00[0x10]; unsigned int field_10; };
@@ -994,6 +995,14 @@ void S411AF0::M_411AF0(int a, int b)
 {
     int idx = b + a * 10;
     *(int*)((char*)this + idx * 4 - 0x28) = -1;
+}
+
+// 0x411B10 — stamp entry (b + 10*a) with the owner's +0x10 counter plus
+// c * 1000 (the table M_411B40 tests against).
+MATCH_FUNC(0x411B10)
+void S411AF0::M_411B10(int a, int b, int c)
+{
+    *(int*)((char*)this + (b + a * 10) * 4 - 0x28) = (*(T411B40**)this)->field_10 + c * 1000;
 }
 
 // 0x411B40 — entry (b + 10*a) of the same table: 0 if unset (-1), else
@@ -1295,6 +1304,32 @@ Sc405680* Sc405680::Init_405680(int a1, int a2)
     this->type_04 = 0xd;
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern float g_6611fc;
+// Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
+class BActApp {
+public:
+    BActApp(int fd, int a2, int a3);  // 0x4095A0
+    BActApp(void* unit, int a2);      // 0x409600
+    ~BActApp();
+    virtual void V0();
+};
+// 0x4056B0 — type-0xD action ctor: base 0x409600(unit, 1), target a2.
+class T_4056B0 : public BActApp {
+public:
+    short type_04;                // +0x04
+    T_4056B0(void* unit, int a2);
+    void Hook_409AD0(int t);
+};
+MATCH_FUNC(0x4056B0)
+T_4056B0::T_4056B0(void* unit, int a2) : BActApp(unit, 1)
+{
+    this->type_04 = 0xd;
+    Hook_409AD0(a2);
+}
+#endif
 
 // 0x408ED0 — three-argument constructor wrapper with type word 0xc.
 extern char g_vt_61D1D8;
@@ -1613,6 +1648,28 @@ Sc4029C0* Sc4029C0::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x406230 — type-0x15 action load ctor: +0x40 saved from data version 9.41
+// on, else 120.0. Only diff: the original gives the read branch its own EH
+// epilogue (same as 0x402D50).
+class T_406230 : public BActApp {
+public:
+    short type_04;                // +0x04
+    char pad_06[0x40 - 6];
+    float field_40;               // +0x40
+    T_406230(int fd, int a2);
+};
+WIP_FUNC(0x406230)
+T_406230::T_406230(int fd, int a2) : BActApp(fd, a2, 1)
+{
+    this->type_04 = 0x15;
+    if (g_6611fc >= 9.41f)
+        sub_4BE980(fd, (char*)&this->field_40, 4);
+    else
+        this->field_40 = 120.0f;
+}
+#endif
+
 // 0x4062D0 — two-argument constructor wrapper, fields +0x30 and +0x40.
 extern char g_vt_61CB58f;
 class Sc4062D0 {
@@ -1635,6 +1692,109 @@ Sc4062D0* Sc4062D0::Init_4062D0(int a1, int a2)
     this->field_40 = 120.0f;
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+struct M403DE0 {
+    char pad_00[0x84];
+    short field_84;               // +0x84
+    char pad_86[0x104 - 0x86];
+    float field_104;              // +0x104
+};
+struct P403DE0 { char pad_00[0xa8]; float* field_a8; };     // owner player
+struct O403DE0 {                  // target object
+    char pad_00[8];
+    struct { char pad_00[0x16]; short field_16; }* master_08;   // +0x08
+    char pad_0c[0x38 - 0x0c];
+    float field_38;               // +0x38
+    float field_3c;               // +0x3C
+    float field_40;               // +0x40
+};
+struct D403DE0 { char pad_00[0x16]; short field_16; char pad_18[4]; float field_1c; };
+struct U403DE0 { char pad_00[8]; M403DE0* master_08; P403DE0* owner_0c; };
+// 0x61C8E4 action (type 5) fields after the action base.
+#define T5_FIELDS \
+    short type_04;                /* +0x04 */ \
+    char pad_06[2]; \
+    U403DE0* unit_08;             /* +0x08 */ \
+    char pad_0c[0x20 - 0x0c]; \
+    float field_20;               /* +0x20 */ \
+    float field_24;               /* +0x24 */ \
+    float field_28;               /* +0x28 */ \
+    char pad_2c[0x30 - 0x2c]; \
+    D403DE0* field_30;            /* +0x30 */ \
+    char pad_34[0x40 - 0x34]; \
+    int field_40;                 /* +0x40 */ \
+    unsigned char field_44;       /* +0x44 */ \
+    unsigned char field_45;       /* +0x45 */ \
+    char pad_46[2]; \
+    float field_48;               /* +0x48 */ \
+    int field_4c;                 /* +0x4C */ \
+    unsigned char field_50;       /* +0x50 */ \
+    unsigned char field_51;       /* +0x51 */
+// 0x403CF0 — type-5 action load ctor; the +0x44..+0x51 state is saved from
+// data version 9.01 on.
+class T_403CF0 : public BActApp {
+public:
+    T5_FIELDS
+    T_403CF0(int fd, int a2);
+};
+MATCH_FUNC(0x403CF0)
+T_403CF0::T_403CF0(int fd, int a2) : BActApp(fd, a2, 1)
+{
+    this->type_04 = 5;
+    sub_4BE980(fd, (char*)&this->field_40, 4);
+    if (g_6611fc >= 9.01f)
+    {
+        sub_4BE980(fd, (char*)&this->field_44, 1);
+        sub_4BE980(fd, (char*)&this->field_45, 1);
+        sub_4BE980(fd, (char*)&this->field_48, 4);
+        sub_4BE980(fd, (char*)&this->field_4c, 4);
+        sub_4BE980(fd, (char*)&this->field_50, 1);
+        sub_4BE980(fd, (char*)&this->field_51, 1);
+    }
+}
+// 0x403DE0 — type-5 action ctor: data a2, target (its point and master
+// +0x16 id); master id 0x31 with data starts in state 4 with the computed
+// +0x48 rate.
+class T_403DE0 : public BActApp {
+public:
+    T5_FIELDS
+    T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target);
+    void Hook_409AD0(O403DE0* t);
+};
+MATCH_FUNC(0x403DE0)
+T_403DE0::T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target)
+    : BActApp(unit, 1), field_40(-1)
+{
+    this->type_04 = 5;
+    this->field_30 = a2;
+    Hook_409AD0(target);
+    if (target != 0)
+    {
+        this->field_20 = target->field_38;
+        this->field_24 = target->field_3c;
+        this->field_28 = target->field_40;
+        this->field_40 = target->master_08->field_16;
+    }
+    this->field_44 = 1;
+    this->field_45 = 0;
+    this->field_48 = 0;
+    this->field_4c = 0;
+    this->field_50 = 0;
+    this->field_51 = 0;
+    if (this->field_30 != 0 && this->field_40 == 0x31)
+    {
+        float f = 1.0f;
+        this->field_44 = 4;
+        this->field_45 = 0;
+        if (this->field_30->field_16 != -1)
+            f = this->unit_08->owner_0c->field_a8[this->field_30->field_16];
+        this->field_48 = (this->unit_08->master_08->field_84 * f) /
+                         (this->unit_08->master_08->field_104 * this->field_30->field_1c) * 0.25f;
+        this->field_4c = 0;
+    }
+}
+#endif
 
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C8E4f;
@@ -1897,6 +2057,74 @@ int C_vt61DF78::M_41EEE0(int a1, int a2, int a3)
 
 
 
+// 0x4116E0 / 0x411760 — 0x1C8-byte record the unit AI loads on the stack
+// (50 8-byte slots, two ids, a point, five ids, flags). Constructor: ids
+// and the point (ctor 0x4BD7C0) as member initialisers, then the defaults.
+#ifdef MATCHED_NATIVE
+void __cdecl sub_4BE980(int fd, char* buf, int n);   // read (VC6 decl above)
+#endif
+struct P4116E0 {
+    int x, y, z;
+    P4116E0(int a, int b, int c);   // 0x4BD7C0
+};
+struct R4116E0 {
+    int id_0;                     // +0
+    unsigned char b_4;            // +4
+    unsigned char b_5;            // +5
+    char pad_6[2];
+};
+class S4116E0_4116E0 {
+public:
+    R4116E0 recs_0[0x32];         // +0x000
+    int field_190;                // +0x190
+    int field_194;                // +0x194
+    P4116E0 pt_198;               // +0x198
+    int field_1a4[5];             // +0x1A4
+    unsigned char field_1b8;      // +0x1B8
+    char pad_1b9[3];
+    int field_1bc;                // +0x1BC
+    int field_1c0;                // +0x1C0
+    unsigned char field_1c4;      // +0x1C4
+
+    S4116E0_4116E0();
+    void Load_411760(int fd);
+};
+MATCH_FUNC(0x4116E0)
+S4116E0_4116E0::S4116E0_4116E0() : field_190(-1), field_194(-1), pt_198(0, 0, 0)
+{
+    field_1b8 = 0xfd;
+    field_1bc = -1;
+    field_1c0 = 0;
+    field_1c4 = 0;
+    for (int i = 0; i < 0x32; i++) {
+        recs_0[i].id_0 = -1;
+        recs_0[i].b_4 = 0xff;
+        recs_0[i].b_5 = 0xff;
+    }
+    for (int j = 0; j < 5; j++)
+        field_1a4[j] = -1;
+}
+
+// Load: the point's three words go through one local (the dead fd home).
+MATCH_FUNC(0x411760)
+void S4116E0_4116E0::Load_411760(int fd)
+{
+    int t;
+    sub_4BE980(fd, (char*)&field_190, 4);
+    sub_4BE980(fd, (char*)&field_194, 4);
+    sub_4BE980(fd, (char*)&t, 4);
+    pt_198.x = t;
+    sub_4BE980(fd, (char*)&t, 4);
+    pt_198.y = t;
+    sub_4BE980(fd, (char*)&t, 4);
+    pt_198.z = t;
+    sub_4BE980(fd, (char*)field_1a4, 0x14);
+    sub_4BE980(fd, (char*)&field_1b8, 1);
+    sub_4BE980(fd, (char*)recs_0, 0x190);
+    sub_4BE980(fd, (char*)&field_1bc, 4);
+    sub_4BE980(fd, (char*)&field_1c0, 4);
+}
+
 // 0x411A40 — initialise an 0x50-word slot table: the argument goes into the
 // first word and the remaining 80 slots are filled with -1.
 class S411A40 {
@@ -1904,6 +2132,8 @@ public:
     int field_0;                  // +0x00
     int array_4[0x50];            // +0x04..+0x143
     S411A40* Init_411A40(int v);
+    S411A40* Load_411A60(int fd, int owner);
+    int Save_411AB0(int fd);
 };
 MATCH_FUNC(0x411A40)
 S411A40* S411A40::Init_411A40(int v)
@@ -1912,6 +2142,32 @@ S411A40* S411A40::Init_411A40(int v)
     for (int i = 0; i < 0x50; i++)
         array_4[i] = -1;
     return this;
+}
+
+// 0x411A60 — load form of the slot table: owner into +0x00, then the 8x10
+// slots read one word at a time (2-D indexing gives the original's
+// spilled-this / counter-register shape).
+MATCH_FUNC(0x411A60)
+S411A40* S411A40::Load_411A60(int fd, int owner)
+{
+    field_0 = owner;
+    for (int i = 0; i < 8; i++)
+        for (int j = 0; j < 10; j++)
+            sub_4BE980(fd, (char*)&((int (*)[10])array_4)[i][j], 4);
+    return this;
+}
+
+// 0x411AB0 — save the 8x10 slots (owner word not written).
+MATCH_FUNC(0x411AB0)
+int S411A40::Save_411AB0(int fd)
+{
+    int* p = array_4;
+    for (int i = 0; i < 8; i++)
+        for (int j = 0; j < 10; j++) {
+            sub_4BEBD0(fd, p, 4);
+            p++;
+        }
+    return 1;
 }
 
 #pragma function(memset, strcpy)

@@ -7,5 +7,5 @@
 class C_cluster_52A710 {
 public:
     void method_000();  // sub_52A710 [lifted]
-    void method_001();  // sub_533A30 [lifted]
+    void method_001();  // sub_533A30 [matched] — Source/sim/C_vt627428.cpp
 };

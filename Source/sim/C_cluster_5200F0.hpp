@@ -67,7 +67,8 @@ public:
     TMixCtrl ctrl_1EC;            // +0x1EC MIXERCONTROLA (volume)
     TMixCtrlDetails det_280;      // +0x280 MIXERCONTROLDETAILS
     unsigned long value_298;      // +0x298 MIXERCONTROLDETAILS_UNSIGNED
-    char pad_29C[1948 - 0x29C];
+    class C_cluster_520720* queue_29C[0x100];   // +0x29C pending sounds (0x520470)
+    unsigned char queueArg_69C[0x100];         // +0x69C per-entry arg
     int field_79C;                // +1948
 
     int Hook_520170(int a1, int a2);    // DirectSound init at 0x520170

@@ -7,6 +7,6 @@
 class C_cluster_5942E0 {
 public:
     void method_000();  // sub_5942E0 [lifted]
-    void method_001();  // sub_595380 [lifted]
-    void method_002();  // sub_5953D0 [lifted]
+    void method_001();  // sub_595380 [wip] — Source/sim/C_cluster_5942E0.cpp
+    void method_002();  // sub_5953D0 [wip] — Source/sim/C_cluster_5942E0.cpp
 };

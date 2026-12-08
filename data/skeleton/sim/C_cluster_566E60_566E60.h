@@ -6,6 +6,6 @@
 
 class C_cluster_566E60 {
 public:
-    void method_000();  // sub_566E60 [lifted]
+    void method_000();  // sub_566E60 [wip] — Source/sim/C_cluster_55FA40.cpp
     void method_001();  // sub_567C80 [matched] — Source/sim/C_cluster_566E60.cpp
 };

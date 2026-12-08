@@ -76,6 +76,22 @@ C_vt61D608* C_vt61D608::Init_411450(char* name, int id, int player, int a4)
     return this;
 }
 
+// 0x4114F0 — AI module base teardown: reinstall the 0x61D608 vtable, close
+// the shared log file (0x662BE8) when this module opened it (+0x9C), clear
+// +0xA0 and reset the named subobject's vtable (0x411420).
+extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
+MATCH_FUNC(0x4114F0)
+void C_vt61D608::Dtor_4114F0()
+{
+    this->vtbl_00 = (void*)0x61d608;
+    if (this->field_9c != 0 && *(void**)ADDR(0x662be8) != 0) {
+        sub_5FCD00(*(void**)ADDR(0x662be8));
+        *(void**)ADDR(0x662be8) = 0;
+    }
+    this->field_a0 = 0;
+    this->named_04.SetVt_411420();
+}
+
 MATCH_FUNC(0x411540)
 void C_vt61D608::SetName_411540(int player, char* name)
 {
@@ -86,7 +102,6 @@ void C_vt61D608::SetName_411540(int player, char* name)
         strcpy(this->name_50, (char*)ADDR(0x64d074));
 }
 
-extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
 extern "C" void __cdecl sub_5FD3A5(int* t);                    // time
 extern "C" void* __cdecl sub_5FD245(int* t);                   // localtime

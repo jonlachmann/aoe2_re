@@ -300,12 +300,74 @@ int C_TRIBE_Screen_Options::Get_447500()
     return field_F8;
 }
 
+// 0x4A0B10 — slot +0x38: draw offset by (dx, dy) into the given rect: shift
+// +0x0C/+0x10, swap the +0x24 rect for *rect around the draw slot (+0x30),
+// then restore both.
+MATCH_FUNC(0x4A0B10)
+void C_vt621F6C::M_4A0B10(int dx, int dy, int* rect)
+{
+    field_0c += dx;
+    field_10 += dy;
+    TPanelRect saved = *(TPanelRect*)field_24;
+    *(TPanelRect*)field_24 = *(TPanelRect*)rect;
+    slot_12();
+    *(TPanelRect*)field_24 = saved;
+    field_0c -= dx;
+    field_10 -= dy;
+}
+
 MATCH_FUNC(0x4A0BB0)
 void C_vt621F6C::M_4A0BB0(int* rect)
 {
     field_f6 = 1;
     DrawBackground_34(rect);
     field_f6 = 0;
+}
+
+// 0x4A0BE0 — slot +0x40: the +0x38 offset draw with +0xF6 set.
+MATCH_FUNC(0x4A0BE0)
+void C_vt621F6C::M_4A0BE0(int dx, int dy, int* rect)
+{
+    field_f6 = 1;
+    slot_14(dx, dy, rect);
+    field_f6 = 0;
+}
+
+class T4A0C90Surface {
+public:
+    void M_45EF10(int* rect);
+};
+extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rect);
+
+// 0x4A0C90 — slot +0x44: for an active visible panel with a draw area,
+// present the +0x24 rect (0x45EF10 on the area's surface) and validate it
+// in the area's window.
+MATCH_FUNC(0x4A0C90)
+void C_vt621F6C::M_4A0C90()
+{
+#ifndef MATCHED_NATIVE
+    if (field_20 && field_70 && field_6c) {
+        ((T4A0C90Surface*)field_20->field_00)->M_45EF10(field_24);
+        ValidateRect(field_20->hwnd_4, field_24);
+    }
+#endif
+}
+
+// 0x4A15B0 — slot +0x5C (char): inactive (+0x78 clear) panels ignore it;
+// offer it to the children from the +0x5C tail back, else to slot +0xC0.
+// WIP: only the a4/a5 registers swap (original edi=a4, ebx=a5); for/while,
+// cached child, local copies in both orders and permute.py did not flip it.
+WIP_FUNC(0x4A15B0)
+int C_vt621F6C::Char_4A15B0(unsigned a4, int a5)
+{
+    if (!field_78)
+        return 0;
+    for (T4A2280Node* n = field_5c; n; n = n->field_4) {
+        int r = n->field_0->slot_23(a4, a5);
+        if (r)
+            return r;
+    }
+    return slot_48(a4, a5);
 }
 
 MATCH_FUNC(0x4A2040)
@@ -323,6 +385,22 @@ void C_vt621F6C::Get_4A22F0(int* out)
     out[1] = field_94;
     out[2] = field_98;
     out[3] = field_9c;
+}
+
+// 0x4A2320 — slot +0xF0: point query default: outside (slot +0xCC) gives 0;
+// inside clears *a3/*a4, sets *a6 = -1, empties a7 and returns 1.
+MATCH_FUNC(0x4A2320)
+int C_vt621F6C::M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
+                         char* a7, int a8)
+{
+    if (!slot_51(x, y))
+        return 0;
+    *a3 = 0;
+    *a4 = 0;
+    *a6 = -1;
+    if (a7)
+        *a7 = 0;
+    return 1;
 }
 
 // 0x4A2F90 — panel_ez::draw_background(alt). Open the draw cycle (slot +0x28),
@@ -489,6 +567,26 @@ void C_vt621F6C::M_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg)
     }
 }
 
+// 0x4A21D0 — slot +0xDC: help text at (x, y). An active panel containing
+// the point asks its children (tail first, slot +0xDC); otherwise its own
+// +0xE8 string (0x4A2180) is copied to *text and +0xEC stored to *id.
+MATCH_FUNC(0x4A21D0)
+unsigned char C_vt621F6C::HelpAt_4A21D0(char** text, int* id, int x, int y)
+{
+    if (field_6c && slot_51(x, y)) {
+        for (T4A2280Node* n = field_5c; n; n = n->field_4) {
+            if (n->field_0->slot_55(text, id, x, y))
+                return 1;
+        }
+        if (field_e8 >= 0) {
+            strcpy(*text, GetString_4A2180(field_e8));
+            *id = field_ec;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x4A2280)
 void C_vt621F6C::M_4A2280()
 {
@@ -498,6 +596,18 @@ void C_vt621F6C::M_4A2280()
         n->field_0->slot_56();
         n = n->field_8;
     }
+}
+
+// 0x4A22A0 — slot +0xE4: 1 when every child (head chain) answers slot +0xE4.
+MATCH_FUNC(0x4A22A0)
+int C_vt621F6C::AllOk_4A22A0()
+{
+    int ok = 1;
+    for (T4A2280Node* n = field_58; n; n = n->field_8) {
+        if (!n->field_0->slot_57())
+            ok = 0;
+    }
+    return ok;
 }
 
 MATCH_FUNC(0x4A22D0)
@@ -985,10 +1095,10 @@ public:
     virtual void slot_58();
     virtual void slot_59();
     virtual void slot_60();
-    virtual void slot_61();
+    virtual void SetText_61(int a1, int a2);                  // +0xF4
     virtual void slot_62();
     virtual void SetText_63(int a1, int a2);                  // +0xFC
-    virtual void slot_64();
+    virtual void SetText_64(int a1, int a2, int a3, int a4);  // +0x100
     virtual void slot_65();
     virtual void SetText_66(int a1, int a2, int a3);          // +0x108
     virtual void SetColors_67(int a1, int a2, int a3, int a4, int a5,
@@ -1002,6 +1112,7 @@ public:
     void M_4BBA80(int a1, int a2);
     void M_4BBA40(int a1);
     void M_4BBAA0(int a1, int a2);
+    void M_4BBF20(int a1, int a2, int a3);
     char pad_04[0xdc - 4];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x1a8 - 0xe0];
@@ -1175,6 +1286,148 @@ int C_vt622060::M_4A4600(int a1, T4A4600Txt** out, int a3, int x,
                 (*out)->SetText_66(a3, a12, a13);
             (*out)->M_4BBA80(field_348, field_34C);
             (*out)->M_4BBA40(field_350);
+            (*out)->M_4BBAA0(field_338, field_33C);
+            return 1;
+        }
+    }
+    field_dc = 1;
+    return 0;
+}
+
+// 0x4A44D0 — slot +0x114: create a text panel from string id `id`: load
+// it into a 0x200 buffer (0x4A2140) and forward to slot +0x11C (0x4A4600).
+MATCH_FUNC(0x4A44D0)
+int C_vt622060::M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6,
+                         int a7, int* a8, int a9, int a10, int a11, int a12,
+                         int a13)
+{
+#ifndef MATCHED_NATIVE
+    char buf[0x200];
+    Hook_4A2140(id, buf, 0x200);
+    return slot_71(a1, (int)out, (int)buf, a4, a5, a6, a7, a8, a9, a10, a11,
+                   a12, a13);
+#else
+    return 0;
+#endif
+}
+
+// 0x4A4890 — slot +0x118: like 0x4A4600 (text panel, four fonts from a9
+// with the largest +4/+8 metrics) but the text comes from the a3/a4 pair:
+// slot +0xF4(a3, a4) when a12 < 0, else +0x100(a3, a4, a12, a13); then
+// 0x4BBF20(6, 0, 1), the a10/a11 alignment and the +0x348/+0x350/+0x338
+// colours.
+MATCH_FUNC(0x4A4890)
+int C_vt622060::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
+                         int y, int w, int h, int* a9, int a10, int a11,
+                         int a12, int a13)
+{
+    int sx = field_14 * x / field_F8;
+    int sy = field_18 * y / field_FC;
+    int sw = field_14 * w / field_F8;
+    int sh = field_18 * h / field_FC;
+    int fonts[4];
+    *out = new T4A4600Txt;
+    if (*out != 0 && (*out)->field_dc == 0)
+    {
+        int m4 = 0;
+        int m8 = 0;
+        for (int i = 0; i < 4; i++)
+        {
+            T4A3DE0Color* f;
+            if (a9[i] >= 0)
+                f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(a9[i]);
+            else
+                f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(10);
+            if (f)
+            {
+                fonts[i] = f->c0;
+                if (m4 <= f->c1)
+                    m4 = f->c1;
+                if (m8 <= f->c2)
+                    m8 = f->c2;
+            }
+            else
+                fonts[i] = 0;
+        }
+        if ((*out)->Setup_4BA190(field_20, a1, sx, sy, sw, sh, fonts, m4, m8,
+                                 0, 0, 0, 0, 0, 0, 0))
+        {
+            if (a12 < 0)
+                (*out)->SetText_61(a3, a4);
+            else
+                (*out)->SetText_64(a3, a4, a12, a13);
+            (*out)->M_4BBF20(6, 0, 1);
+            if (a10)
+            {
+                if (a11)
+                    (*out)->M_4BB9E0(0, 0);
+                else
+                    (*out)->M_4BB9E0(3, 0);
+            }
+            else if (a11)
+                (*out)->M_4BB9E0(0, 1);
+            else
+                (*out)->M_4BB9E0(3, 1);
+            (*out)->M_4BBA80(field_348, field_34C);
+            (*out)->M_4BBA40(field_350);
+            (*out)->M_4BBAA0(field_338, field_33C);
+            return 1;
+        }
+    }
+    field_dc = 1;
+    return 0;
+}
+
+// 0x4A4AC0 — slot +0x124: 0x4A4890 with one font (a9) for all four slots
+// and the trailing -1/0 text pair.
+MATCH_FUNC(0x4A4AC0)
+int C_vt622060::M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y,
+                         int w, int h, int font, int a10, int a11)
+{
+    int block[4];
+    for (int i = 0; i < 4; i++)
+        block[i] = font;
+    return slot_70(a1, out, a3, a4, x, y, w, h, block, a10, a11, -1, 0);
+}
+
+// 0x1D8-byte text-derived panel created by 0x4A4B20 (ctor 0x4B4570).
+class T4A4B20Txt : public T4A4600Txt {
+public:
+    T4A4B20Txt();
+    int Setup_4B46C0(void* a1, int a2, int x, int y, int w, int h, int f0,
+                     int f1, int f2, int a10, int a11, int a12, int a13,
+                     int a14, int a15, int a16, int a17, int a18, int a19);
+    char pad_1a8[0x1d8 - 0x1a8];
+};
+
+// 0x4A4B20 — slot +0x12C: create the 0x1D8-byte panel with a scaled rect,
+// the font (10 when negative) triple, set it up through 0x4B46C0 with
+// a3/a4/a5, then the +0x328 bevel colours and +0x330..+0x33C pairs.
+MATCH_FUNC(0x4A4B20)
+int C_vt622060::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
+                         int x, int y, int w, int h, int font)
+{
+    int sx = field_14 * x / field_F8;
+    int sy = field_18 * y / field_FC;
+    int sw = field_14 * w / field_F8;
+    int sh = field_18 * h / field_FC;
+    *out = new T4A4B20Txt;
+    if (*out != 0 && (*out)->field_dc == 0)
+    {
+        T4A3DE0Color* f;
+        if (font >= 0)
+            f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(font);
+        else
+            f = (T4A3DE0Color*)g_6645c4->Entry_41F6A0(10);
+        if ((*out)->Setup_4B46C0(field_20, a1, sx, sy, sw, sh, f->c0, f->c1,
+                                 f->c2, 0, 0, 0, 1, 0xff, 0xff, a4, 0, a3,
+                                 a5))
+        {
+            if (field_320)
+                (*out)->SetColors_67(3, field_328[0], field_328[1],
+                                     field_328[2], field_328[3],
+                                     field_328[4], field_328[5]);
+            (*out)->M_4BBA80(field_330, field_334);
             (*out)->M_4BBAA0(field_338, field_33C);
             return 1;
         }
@@ -1702,6 +1955,107 @@ int C_vt622060::M_4A5640(int a1, T4A5640Scroll** out, int a3,
     return 1;
 }
 
+// 0x1D0-byte scroll panel created by 0x4A57B0 (ctor 0x4B9E20, setup 0x4B9E70).
+class T4A57B0Scroll : public T4A5480Scroll {
+public:
+    T4A57B0Scroll();
+    int Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h, int a7,
+                     int a8, int a9, int a10, int a11, int a12, int a13,
+                     int a14);
+    char pad_1c8[0x1d0 - 0x1c8];
+};
+
+// 0x4A57B0 — slot +0x148: 0x4A5640 for the 0x4B9E20 scroll panel.
+MATCH_FUNC(0x4A57B0)
+int C_vt622060::M_4A57B0(int a1, T4A57B0Scroll** out, int a3, int a4,
+                         int a5, int x, int y, int w, int h)
+{
+    int sx = field_14 * x / field_F8;
+    int sy = field_18 * y / field_FC;
+    int sw = field_14 * w / field_F8;
+    int sh = field_18 * h / field_FC;
+    *out = new T4A57B0Scroll;
+    if (*out == 0 || (*out)->field_dc != 0)
+        return 0;
+    if (!(*out)->Setup_4B9E70(field_20, a1, sx, sy, sw, sh, 0, 0, 0, a3, a4,
+                              a5, 1, 0))
+        return 0;
+    if (field_45C)
+        (*out)->M_4B8C30(field_45C, -1, 8, 10, 12);
+    if (field_320)
+        (*out)->M_4B8C70(3, field_328[0], field_328[1], field_328[2],
+                         field_328[3], field_328[4], field_328[5]);
+    return 1;
+}
+
+// 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
+class T4A5920Ctl {
+public:
+    T4A5920Ctl();
+    int Setup_4B8040(void* a1, int a2, int x, int y, int w, int h, int a7,
+                     int a8, int a9, int a10);
+    void M_4B8160(int a1, int a2);
+    void M_4B81A0(int a1, int a2);
+    void M_4B8440(int a1);
+    void M_4B84A0(int a1, int a2, int a3);
+    void M_4B84F0(T51E7F0Entry* pic);
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x244 - 0xe0];
+};
+
+// 0x4A5920 — slot +0x150: create the 0x244-byte control (setup a3/a4),
+// range a9..a10 step a11 (0x4B84A0) or a single value a9 (0x4B8440), the
+// +0x208 picture and the a12/a13 pair (0x4B81A0).
+MATCH_FUNC(0x4A5920)
+int C_vt622060::M_4A5920(int a1, T4A5920Ctl** out, int a3, int a4, int x,
+                         int y, int w, int h, int a9, int a10, int a11,
+                         int a12, int a13)
+{
+    int sx = field_14 * x / field_F8;
+    int sy = field_18 * y / field_FC;
+    int sw = field_14 * w / field_F8;
+    int sh = field_18 * h / field_FC;
+    *out = new T4A5920Ctl;
+    if (*out == 0 || (*out)->field_dc != 0)
+        return 0;
+    if (!(*out)->Setup_4B8040(field_20, a1, sx, sy, sw, sh, a3, a4, 0, 1))
+        return 0;
+    if (a10 > a9)
+        (*out)->M_4B84A0(a9, a10, a11);
+    else
+        (*out)->M_4B8440(a9);
+    (*out)->M_4B84F0(field_208);
+    (*out)->M_4B81A0(a12, a13);
+    return 1;
+}
+
+// 0x4A5A60 — slot +0x14C: 0x4A5920 with setup (0, -1) and the a3 value
+// set through 0x4B8160(a3, -1).
+MATCH_FUNC(0x4A5A60)
+int C_vt622060::M_4A5A60(int a1, T4A5920Ctl** out, int a3, int x, int y,
+                         int w, int h, int a8, int a9, int a10, int a11,
+                         int a12)
+{
+    int sx = field_14 * x / field_F8;
+    int sy = field_18 * y / field_FC;
+    int sw = field_14 * w / field_F8;
+    int sh = field_18 * h / field_FC;
+    *out = new T4A5920Ctl;
+    if (*out == 0 || (*out)->field_dc != 0)
+        return 0;
+    if (!(*out)->Setup_4B8040(field_20, a1, sx, sy, sw, sh, 0, -1, 0, 1))
+        return 0;
+    (*out)->M_4B8160(a3, -1);
+    if (a9 > a8)
+        (*out)->M_4B84A0(a8, a9, a10);
+    else
+        (*out)->M_4B8440(a8);
+    (*out)->M_4B84F0(field_208);
+    (*out)->M_4B81A0(a11, a12);
+    return 1;
+}
+
 // 0x4A5BB0 — slot +0x158: place a child at a rect given in the +0xF8/+0xFC
 // design resolution, scaled to this panel's size (+0x14/+0x18).
 MATCH_FUNC(0x4A5BB0)
@@ -1910,4 +2264,178 @@ void __stdcall sub_4A1FF0(C_vt621F6C** list, short n)
         C_vt621F6C* next = i == n - 1 ? list[0] : list[i + 1];
         list[i]->slot_53(prev, next);
     }
+}
+
+
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
+
+// Text child at +0x828 of the options screen (pnl_txt layout: +0x100/+0x104
+// shorts, +0x108 font; 0x4BCBC0 measures the text into a rect).
+class T503FE0Txt {
+public:
+    virtual void Delete_00(int flags);
+    char pad_04[0x100 - 4];
+    short field_100;              // +0x100
+    short pad_102;
+    short field_104;              // +0x104
+    short pad_106;
+    int field_108;                // +0x108 font
+    int GetFont() { return field_108; }
+    void M_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
+};
+class T503FE0Area {
+public:
+    void HLine_461370(int x, int y, int len, unsigned char color);
+};
+
+
+// 0x503E00 — options screen destructor: drop the 0x5047D0 hook, refresh the
+// "Game Screen" panel (0x4DA260), release the child panels (0x4A2120 on
+// +0x7EC/+0x7F4/+0x7FC[5]/+0x814), delete +0x828/+0x82C and the cleared
+// +0x818..+0x824/+0x7F0 objects, then the screen base dtor 0x4B9B50.
+// Written as an address-suffixed dtor view over a local vptr-carrying screen
+// base (like 0x4ED7C0) so the vtable and EH-state stores are compiler-emitted.
+class T503E00Obj {
+public:
+    virtual ~T503E00Obj();
+};
+class T503E00Game {
+public:
+    void M_4DA260();
+};
+class B503E00 {
+public:
+    virtual void vslot_00(int a1);
+    ~B503E00();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    void M_5047D0();
+    char pad_04[0x7ec - 4];
+};
+class C_TRIBE_Screen_Options_503E00 : public B503E00 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_TRIBE_Screen_Options_503E00();
+    T503E00Obj* field_7ec;        // +0x7EC
+    T503E00Obj* field_7f0;        // +0x7F0
+    T503E00Obj* field_7f4;        // +0x7F4
+    char pad_7f8[0x7fc - 0x7f8];
+    T503E00Obj* field_7fc[5];     // +0x7FC
+    char pad_810[0x814 - 0x810];
+    T503E00Obj* field_814;        // +0x814
+    T503E00Obj* field_818;        // +0x818
+    T503E00Obj* field_81c;        // +0x81C
+    T503E00Obj* field_820;        // +0x820
+    T503E00Obj* field_824;        // +0x824
+    T503E00Obj* field_828;        // +0x828
+    T503E00Obj* field_82c;        // +0x82C
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x503E00)
+C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
+{
+    M_5047D0();
+    T503E00Game* game = (T503E00Game*)g_66EA48.M_49F630("Game Screen");
+    if (game)
+        game->M_4DA260();
+    Destroy_4A2120(&field_7ec);
+    Destroy_4A2120(&field_7f4);
+    for (int i = 0; i < 5; i++)
+        Destroy_4A2120(&field_7fc[i]);
+    Destroy_4A2120(&field_814);
+    delete field_828;
+    delete field_82c;
+    if (field_818)
+    {
+        delete field_818;
+        field_818 = 0;
+    }
+    if (field_81c)
+    {
+        delete field_81c;
+        field_81c = 0;
+    }
+    if (field_820)
+    {
+        delete field_820;
+        field_820 = 0;
+    }
+    if (field_824)
+    {
+        delete field_824;
+        field_824 = 0;
+    }
+    if (field_7f0)
+    {
+        delete field_7f0;
+        field_7f0 = 0;
+    }
+}
+#endif
+
+// 0x503F40 — slot +0x4C (tick): re-activate the game object when its +0x200
+// flag is clear, blink the caret (+0x840 toggled every +0x848 ms, redraw
+// through slot +0x20) or hide it when blinking is off, then the base tick.
+MATCH_FUNC(0x503F40)
+int C_TRIBE_Screen_Options::Tick_503F40()
+{
+    if (g_6645c4->field_200 == 0)
+        g_6645c4->Hook_421EC0();
+    if (field_7e8)
+    {
+        if (timeGetTime() - field_844 >= field_848)
+        {
+            field_840 = field_840 == 0;
+            slot_08(1);
+            field_844 = timeGetTime();
+        }
+    }
+    else if (field_840)
+    {
+        field_840 = 0;
+        slot_08(1);
+    }
+    return M_4A1160();
+}
+
+// 0x503FE0 — slot +0x30 (draw): the base draw, then for a visible active
+// screen with blinking on and the caret shown: measure the +0x828 text
+// (0x4BCBC0 with its font selected) and draw a two-line 14-pixel caret under
+// its right end.
+MATCH_FUNC(0x503FE0)
+void C_TRIBE_Screen_Options::Draw_503FE0()
+{
+    int rect[4];
+    Draw_4B9B90();
+    if (field_20 && field_70 && field_6c && field_7e8 == 1 && field_840)
+    {
+        slot_10(0);
+        int dc = field_20->GetDC_45FE50(0x6553b0);
+        if (dc)
+        {
+            int old = SelectObject(dc, field_828->GetFont());
+            field_828->M_4BCBC0(dc, field_828->field_104 - field_828->field_100,
+                                field_828->field_104, rect, 0, 1);
+            SelectObject(dc, old);
+            field_20->ReleaseDC_45FEA0(0x6553b0);
+            if (field_20->Lock_45FD90(0x6553b0, 1))
+            {
+                int x = rect[2] - 6;
+                int y = rect[3] - 1;
+                ((T503FE0Area*)field_20)->HLine_461370(x, y, 14, field_840 ? 0xff : 0);
+                y++;
+                ((T503FE0Area*)field_20)->HLine_461370(x, y, 14, field_840 ? 0xff : 0);
+                field_20->Unlock_45FE10(0x6553b0);
+            }
+        }
+        slot_11();
+    }
+}
+
+// 0x5047E0 — slot +0x7C (double click): the panel-base handler.
+MATCH_FUNC(0x5047E0)
+int C_TRIBE_Screen_Options::DblClick_5047E0(int button, int x, int y,
+                                            int ctrl, int shift)
+{
+    return C_vt621F6C::slot_31(button, x, y, ctrl, shift);
 }

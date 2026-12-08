@@ -19,7 +19,7 @@ public:
     virtual void slot_65();
     virtual void slot_66();
     virtual void slot_67(int a1, int c0, int c1, int c2, int c3, int c4, int c5); // +0x10C (0x4BBC20)
-    virtual void slot_68();
+    virtual void slot_68(int v);                 // +0x110 (0x4B4600)
     virtual void slot_69(int dc, int a2, short row, int flag);   // +0x114 draw row (0x4BC750)
     virtual void slot_70();
     virtual void slot_71();
@@ -83,10 +83,15 @@ public:
     int field_1a4;                // +0x1A4
     // sizeof == 0x1A8 (operator new in 0x4A4600)
 
+    void DrawRows_4BC170();       // 0x4BC170 rows only (no background)
     void draw_4BC260();           // 0x4BC260 slot 12 override (pnl_txt::draw)
     void M_4BC360();              // 0x4BC360 draw background
     void M_4BC560();              // 0x4BC560 draw bevel/border
     void M_4BB9E0(int a1, int a2);
     void M_4BBBD0(int a1, unsigned char a2);
     void M_4BBA80(int color, int shadow);  // 0x4BBA80 set text colours
+    void M_4BBA40(int v);
+    int M_4BCE40();
+    int M_4BCE50();
+    int M_4BCE80();
 };

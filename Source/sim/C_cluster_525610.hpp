@@ -62,13 +62,23 @@ public:
     unsigned char field_74;       // +0x74
     unsigned char field_75;       // +0x75 (data version >= 10.72)
 
+    C_cluster_525610* Init_525010(short id);
     C_cluster_525610* Init_525080(int fd, T525Pal** pals, T525Pal** table);
+    C_cluster_525610* Init_525300(void* f, short id, T525Pal** pals);
+    void Save_525670(int fd);
     void Link_525610(C_cluster_525610** sprites);
     void Set_525870(int unused);
     void Sound_525880(short from, short to, short facing, class T525880Unit* u, int pan, int vol);
     bool Frame_525A40(int a1, int a2, int* frame);
     void Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char a7);
     int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9);
+    char Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area);
+    char Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char skip);
+    int Box_526060(int* x0, int* y0, int* x1, int* y1, int frame);
+    int Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy);
+    unsigned char MinType_526430();
+    char Hit_526470(short x, short y, int frame, int a4);
+    char Hit_526550(short x, short y, int frame, int a4);
     void* MakeSprite_526710(int a1, int a2);
     int Small_5267D0();
     void Age_526810(int now);

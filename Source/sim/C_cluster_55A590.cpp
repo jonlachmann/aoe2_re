@@ -26,3 +26,23 @@ void __cdecl sub_55A5A0()
 {
     ((T473410*)&g_7519F0)->Other_473410(0xff, 0xff, 0);
 }
+
+void __cdecl sub_55A5D0();
+// 0x55A5C0 — register the thunk at 0x55A5D0 with the CRT callback helper.
+extern void __cdecl sub_5FD62D(void* fn);
+MATCH_FUNC(0x55A5C0)
+void __cdecl sub_55A5C0()
+{
+    sub_5FD62D((void*)&sub_55A5D0);
+}
+
+// 0x55A5D0 — forward through the global object at 0x7519F0.
+class T4734D0 {
+public:
+    void Other_4734D0();
+};
+MATCH_FUNC(0x55A5D0)
+void __cdecl sub_55A5D0()
+{
+    ((T4734D0*)&g_7519F0)->Other_4734D0();
+}

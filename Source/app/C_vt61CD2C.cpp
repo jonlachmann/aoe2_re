@@ -43,6 +43,30 @@ public:
     int field_40;                 // +0x40
     Sc4073F0* Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6);
 };
+#ifndef MATCHED_NATIVE
+// 0x407360 — move-to-point action (type 1) load ctor: base 0x4095A0(fd, a2, 1)
+// and the +0x40 range.
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+class B407360 {
+public:
+    B407360(int fd, int a2, int a3);  // 0x4095A0
+    ~B407360();
+    virtual void V0();
+};
+class T_407360 : public B407360 {
+public:
+    short type_04;                // +0x04
+    char pad_06[0x40 - 6];
+    int field_40;                 // +0x40
+    T_407360(int fd, int a2);
+};
+MATCH_FUNC(0x407360)
+T_407360::T_407360(int fd, int a2) : B407360(fd, a2, 1)
+{
+    this->type_04 = 1;
+    sub_4BE980(fd, (char*)&this->field_40, 4);
+}
+#endif
 MATCH_FUNC(0x4073D0)
 Sd4073D0* Sd4073D0::D_4073D0(int flags)
 {
@@ -138,11 +162,45 @@ C_vt61CD2C_407510::~C_vt61CD2C_407510()
     unit_08->Stop_48F830();
 }
 
+// 0x407570 — slot +0x1C: arrived-check; close enough -> state 1, else 13 when
+// the unit cannot move (speed 0), otherwise 3.
+MATCH_FUNC(0x407570)
+void C_vt61CD2C::Arrive_407570(int a)
+{
+    if (unit_08->Dist_52B460(target_10) <= 0.01f)
+        SetState_4075D0(1);
+    else if (unit_08->Speed_118() == 0.0f)
+        SetState_4075D0(13);
+    else
+        SetState_4075D0(3);
+}
+
+// 0x4075D0 — slot +0x5C: set the action state and kick off its side effects.
+MATCH_FUNC(0x4075D0)
+void C_vt61CD2C::SetState_4075D0(int s)
+{
+    state_0c = (unsigned char)s;
+    switch (state_0c)
+    {
+    case 4:
+        unit_08->Do_040(field_38);
+        V_028();
+        break;
+    case 1:
+    case 13:
+    case 14:
+        if (flag_3c == 0)
+            unit_08->Do_040(unit_08->master_08->field_18);
+        break;
+    }
+}
+
 // 0x407650 — slot +0x28 update of the move action.
 // WIP: only diff is cases 1/13 (notify 0x1FA/0x1F9): original loads unit_08 into
 // esi and copies it to ecx; ours loads straight into ecx (2 bytes short).
 // Tried: direct Notify_170, local u (inside/outside the if), !flag_3c, inline
 // Fin(msg, ret) helper, Notify bodies with id temp / self pointer / nested inline.
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x407650)
 char C_vt61CD2C::Update_407650()
 {
@@ -164,7 +222,7 @@ char C_vt61CD2C::Update_407650()
         if (M_4079B0() == 1 && unit_08->Act_52BDA0() != 0 &&
             unit_08->Act_52BDA0()->Get_412BD0() != 0x2c7)
         {
-            SetState_5C(1);
+            SetState_4075D0(1);
             break;
         }
         {
@@ -202,9 +260,9 @@ char C_vt61CD2C::Update_407650()
             else
                 r = unit_08->Move_304(-1, x_20, y_24, z_28, range_40, a, c, b);
             if (r == 1)
-                SetState_5C(4);
+                SetState_4075D0(4);
             else
-                SetState_5C(13);
+                SetState_4075D0(13);
         }
         break;
     case 4:
@@ -218,12 +276,12 @@ char C_vt61CD2C::Update_407650()
                 if (f == 0)
                 {
                     unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1fc, 0, 0, 0);
-                    SetState_5C(3);
+                    SetState_4075D0(3);
                     break;
                 }
                 if (f == 1)
                 {
-                    SetState_5C(3);
+                    SetState_4075D0(3);
                     break;
                 }
             }
@@ -231,9 +289,9 @@ char C_vt61CD2C::Update_407650()
         {
             int r = unit_08->Check_2A4();
             if (r == 1)
-                SetState_5C(13);
+                SetState_4075D0(13);
             else if (r == 2)
-                SetState_5C(1);
+                SetState_4075D0(1);
         }
         break;
     case 1:

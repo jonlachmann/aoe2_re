@@ -21,6 +21,95 @@ Sd54C040* Sd54C040::D_54C040(int flags)
     return this;
 }
 
+// 0x54BF70 / 0x54C060 — ctors (saved game / unit, target, x, y, a5):
+// base action 0x4095A0 / 0x409600, vptr 0x629294, code 0x7D.
+// Kept after the 0x54C040 dtor: as the first function in the TU, 0x54BF70
+// gets its own EH epilogue in the >= 10.27 read branch (any emitted function
+// before it gives the original's shared exit).
+#ifndef MATCHED_NATIVE
+int __cdecl sub_4BE980(int file, void* buf, int len);
+extern float g_6611fc;                // data file version
+class T54C060Master { public: char pad_000[0x1fa]; short id_1fa; };
+class T54C060Type { public: char pad_000[0x134]; int f134; };
+class T54C060Player { public: char pad_00[0x74]; T54C060Type** types_74; };
+class T54C060Unit {
+public:
+    char pad_00[8];
+    T54C060Master* master_08;     // +0x08
+    T54C060Player* owner_0c;      // +0x0C
+};
+class T54BF70Action {
+public:
+    T54BF70Action(T54C060Unit* unit, int a2);
+    T54BF70Action(int file, int unit, int a3);
+    ~T54BF70Action();
+    virtual void V0();
+    void SetTarget_409AD0(void* obj);
+    short code_04;                // +0x04
+    short pad_06;
+    T54C060Unit* unit_08;         // +0x08
+    char pad_0c[0x20 - 0x0c];
+    int x_20;                     // +0x20
+    int y_24;                     // +0x24
+    char pad_28[4];
+    int f2c;                      // +0x2C
+    char pad_30[0x40 - 0x30];
+};
+class C_vt629294_54BF70 : public T54BF70Action {
+public:
+    C_vt629294_54BF70(int file, int unit);
+    int f40;                      // +0x40
+    unsigned char b44;            // +0x44
+    char pad_45[3];
+    int f48;                      // +0x48
+};
+class C_vt629294_54C060 : public T54BF70Action {
+public:
+    C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y, int a5);
+    int f40;                      // +0x40
+    unsigned char b44;            // +0x44
+    char pad_45[3];
+    int f48;                      // +0x48
+};
+MATCH_FUNC(0x54BF70)
+C_vt629294_54BF70::C_vt629294_54BF70(int file, int unit)
+    : T54BF70Action(file, unit, 1)
+{
+    code_04 = 0x7d;
+    sub_4BE980(file, &f40, 4);
+    sub_4BE980(file, &b44, 1);
+    if (g_6611fc >= 9.4f)
+        sub_4BE980(file, &f48, 4);
+    else
+        f48 = 0;
+    if (g_6611fc >= 10.27f)
+        sub_4BE980(file, &f2c, 4);
+    else
+        f2c = 0;
+}
+
+MATCH_FUNC(0x54C060)
+C_vt629294_54C060::C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y, int a5)
+    : T54BF70Action(unit, 1), f40(a5)
+{
+    code_04 = 0x7d;
+    b44 = 0;
+    SetTarget_409AD0(obj);
+    x_20 = x;
+    y_24 = y;
+    f48 = 0;
+    f2c = 0;
+    if (obj) {
+        short id = unit_08->master_08->id_1fa;
+        if (id != -1) {
+            T54C060Type* t = unit_08->owner_0c->types_74[id];
+            if (t)
+                f48 = t->f134;
+        }
+    }
+}
+#endif
+
 MATCH_FUNC(0x54C1F0)
 void C_vt629294::M_54C1F0(unsigned char v)
 {

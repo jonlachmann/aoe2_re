@@ -17,7 +17,18 @@ class C_cluster_423AC0;
 class C_cluster_437740;
 class S438120;
 class Sc439CB0;
+struct TCommGuid { int a, b, c, d; };   // 16-byte GUID passed by value (0x42F0B0)
 class S434530;
+class S424BC0;
+class S422D50;
+struct D429280;
+struct P429280;
+
+// 0xA50 dialog kept at +0x1650 (closed through 0x45C880 by 0x4254F0).
+class C_dlg_45C880 {
+public:
+    void M_45C880();
+};
 
 // 0x38-byte row, 0x1F6 of them under +0x1DD8.
 struct S42AF60Row {
@@ -38,18 +49,87 @@ struct R42AE50Row18 {
     char pad_14[0x18 - 0x14];
 };
 
+// 0xA0-byte per-player record, 10 of them under +0x2C74 (= save header +0x5C4).
+struct R2C74Rec {
+    int field_0;                  // +0x00 in use
+    int field_4;                  // +0x04 kind (1..4; 3/4 = computer)
+    int field_8;                  // +0x08 player
+    int field_c;                  // +0x0C 0x422210 value
+    char name_10[0x84];           // +0x10 player name
+    int field_94;                 // +0x94
+    int field_98;                 // +0x98
+    int field_9c;                 // +0x9C
+};
+
+// 0xE48-byte multiplayer save header kept at +0x26B0 (filled by 0x432470;
+// the comm object also reads its words through the flat +0x26B0.. fields).
+struct S26B0SaveHdr {
+    char pad_0[0x14];
+    int field_14;                 // +0x14 (= +0x26C4)
+    int field_18;                 // +0x18 (= +0x26C8) valid save
+    char text_1c[0x508 - 0x1c];   // +0x1C save name
+    char name_508[0x84];          // +0x508 own player name
+    int checksum_58c;             // +0x58C
+    int me_590;                   // +0x590
+    int field_594;                // +0x594
+    int field_598;                // +0x598
+    int array_59c[10];            // +0x59C per-player 0x664524 value (0x422D70)
+    R2C74Rec recs_5c4[10];        // +0x5C4 per-player records (= +0x2C74)
+    int field_c04;                // +0xC04
+    char text_c08[0xdfc - 0xc08]; // +0xC08
+    int field_dfc;                // +0xDFC
+    int field_e00;                // +0xE00
+    int field_e04;                // +0xE04
+    int field_e08;                // +0xE08
+    int field_e0c;                // +0xE0C
+    int field_e10;                // +0xE10
+    int field_e14;                // +0xE14
+    int field_e18;                // +0xE18
+    int field_e1c;                // +0xE1C
+    int field_e20;                // +0xE20
+    int field_e24;                // +0xE24
+    int field_e28;                // +0xE28
+    int field_e2c;                // +0xE2C
+    int field_e30;                // +0xE30
+    int field_e34;                // +0xE34
+    int field_e38;                // +0xE38
+    float field_e3c;              // +0xE3C
+    int field_e40;                // +0xE40
+    int field_e44;                // +0xE44
+};
+
+// 0x20C-byte received file block, 8 of them under +0x3658 (receive window).
+struct R3658Row {
+    char data_0[0x200];           // +0x000
+    unsigned int key_200;         // +0x200 file position
+    unsigned int size_204;        // +0x204 data size
+    unsigned char used_208;       // +0x208
+    char pad_209[0x20c - 0x209];
+};
+
 class C_global_66451C {
 public:
     char pad_00[0x4];
     GPTR(char) field_4;           // +0x04 host options block (0x42FAE0)
-    char pad_08[0x1c - 0x8];
+    char pad_08[0x18 - 0x8];
+    GPTR(S422D50) field_18;       // +0x18 0x664524 player table (0x42A630 -> 0x422D70)
     int field_1c;                 // +0x1C (0x42D5B0)
-    char pad_20[0x10c8 - 0x20];
+    char pad_20[0x24 - 0x20];
+    char buf_24[0xfc5 - 0x24];    // +0x24 receive buffer (0xFA0 bytes + NUL, 0x427200)
+    char text_fc5[0x10c8 - 0xfc5]; // +0xFC5 player label buffer (0x425530)
     unsigned int field_10c8;      // +0x10C8 turn (0x42F5F0)
     char pad_10cc[0x10e0 - 0x10cc];
     int field_10e0;               // +0x10E0 notify id (0x4316A0)
     int field_10e4;               // +0x10E4 (0x42F5F0)
-    char pad_10e8[0x12c8 - 0x10e8];
+    char pad_10e8[0x10f8 - 0x10e8];
+    char text_10f8[0x80];         // +0x10F8 own player name (0x432470)
+    char pad_1178[0x12a8 - 0x1178];
+    int field_12a8;               // +0x12A8 (0x4271C0)
+    char pad_12ac[0x12b8 - 0x12ac];
+    unsigned long field_12b8;     // +0x12B8 bytes received (0x427200)
+    char pad_12bc[0x12c0 - 0x12bc];
+    unsigned long field_12c0;     // +0x12C0 bytes sent (0x42B1C0)
+    char pad_12c4[0x12c8 - 0x12c4];
     GPTR(char) field_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
     GPTR(char) field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
     char pad_12d0[0x12d8 - 0x12d0];
@@ -61,34 +141,57 @@ public:
     int field_130c;               // +0x130C window handle (0x428470)
     char pad_1310[0x1318 - 0x1310];
     unsigned char guid_1318[0x10]; // +0x1318 GUID compared with +0x12FC/+0x12DC (0x42D0D0)
-    char pad_1328[0x1348 - 0x1328];
-    int arr_1348[20];             // +0x1348..+0x1398
-    int arr_1398[19];             // +0x1398..+0x13E4
+    char pad_1328[0x1334 - 0x1328];
+    int field_1334;               // +0x1334 messages received (0x427200)
+    char pad_1338[0x1344 - 0x1338];
+    unsigned long time_1344[1];   // +0x1344 per-player receive time, indexed by +0x10E0 (0x433320)
+    int arr_1348[19];             // +0x1348..+0x1394
+    unsigned long time_1394[10];  // +0x1394 per-player last ping time, [1..n] (0x427410/0x427490)
+    int arr_13bc[10];             // +0x13BC per-player flag (0x4262E0)
     int a_13e4[10];               // +0x13E4, cleared per slot by 0x42AE00
     int a_140c[10];               // +0x140C
     int a_1434[10];               // +0x1434
     char pad_145c[0x14b0 - 0x145c];
     int a_14b0[10];               // +0x14B0
-    char pad_14d8[0x15e8 - 0x14d8];
+    char pad_14d8[0x1528 - 0x14d8];
+    int field_1528;               // +0x1528 (0x4254F0)
+    unsigned long time_152c[20];  // +0x152C per-player last-heard time (0x431CE0)
+    int state_157c[20];           // +0x157C per-player route state, 0x42 waiting / 0x45 timed out (0x431CE0)
+    int field_15cc;               // +0x15CC (0x431CE0)
+    char pad_15d0[0x15e8 - 0x15d0];
     GPTR(C_cluster_437740) field_15e8; // +0x15E8 0x7D0 object (0x437100)
-    char pad_15ec[0x15f0 - 0x15ec];
+    GPTR(C_cluster_437740) field_15ec; // +0x15EC second record table (0x425490)
     GPTR(S434530) field_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
     char pad_15f4[0x15f8 - 0x15f4];
     GPTR(S438120) field_15f8;     // +0x15F8 0x1168 object (0x438120)
     GPTR(Sc439CB0) field_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
-    char pad_1600[0x160c - 0x1600];
+    char pad_1600[0x1604 - 0x1600];
+    GPTR(S424BC0) field_1604;     // +0x1604 0x8 error reporter (0x424BC0)
+    char pad_1608[0x160c - 0x1608];
     int field_160c;               // +0x160C log handle (0x4378C0)
     GPTR(C_cluster_423AC0) field_1610; // +0x1610 player settings (0x423AC0) [mD]
     unsigned int field_1614;      // +0x1614 world time of the last settings check (0x426420)
-    char pad_1618[0x17e4 - 0x1618];
+    char pad_1618[0x1650 - 0x1618];
+    GPTR(C_dlg_45C880) field_1650; // +0x1650 dialog (0x4254F0)
+    char pad_1654[0x17e4 - 0x1654];
     int field_17e4;               // +0x17E4 file handle (-1 = closed)
-    char pad_17e8[0x17f8 - 0x17e8];
-    int field_17f8;               // +0x17F8
-    char pad_17fc[0x1a50 - 0x17fc];
-    int field_1a50;               // +0x1A50
-    char pad_1a54[0x1a64 - 0x1a54];
-    int array_1a64[10];           // +0x1A64
-    char pad_1a8c[0x1adc - 0x1a8c];
+    unsigned int field_17e8;      // +0x17E8 size of the file being received (0x431760)
+    unsigned long time_17ec;      // +0x17EC last receive time (0x430060)
+    char pad_17f0[0x17f8 - 0x17f0];
+    int field_17f8;               // +0x17F8 receive position
+    char pad_17fc[0x1820 - 0x17fc];
+    int field_1820;               // +0x1820 last acknowledged position (0x430170)
+    char pad_1824[0x18c0 - 0x1824];
+    char text_18c0[0x104];        // +0x18C0 name of the file being sent (0x4317A0)
+    char pad_19c4[0x1a50 - 0x19c4];
+    int field_1a50;               // +0x1A50 send file handle
+    unsigned int field_1a54;      // +0x1A54 size of the file being sent (0x4317A0)
+    unsigned long time_1a58;      // +0x1A58 announce time (0x4312B0)
+    char pad_1a5c[0x1a60 - 0x1a5c];
+    int field_1a60;               // +0x1A60 send kind (1/2 clear the +0x267C slot, 0x430F40)
+    int array_1a64[10];           // +0x1A64 per-player send position
+    int array_1a8c[10];           // +0x1A8C per-player last acknowledged position (0x430F40)
+    int array_1ab4[10];           // +0x1AB4 per-player send state (4 idle, 5 announced, 6 done; 0x4317A0)
     int array_1adc[10];           // +0x1ADC
     int array_1b04[10];           // +0x1B04
     char pad_1b2c[0x1b7c - 0x1b2c];
@@ -99,9 +202,17 @@ public:
     char pad_1bb0[0x1bb4 - 0x1bb0];
     int field_1bb4;               // +0x1BB4
     int field_1bb8;               // +0x1BB8
-    char pad_1bbc[0x1c68 - 0x1bbc];
+    int field_1bbc;               // +0x1BBC receive error count (0x430060)
+    char pad_1bc0[0x1be8 - 0x1bc0];
+    int field_1be8;               // +0x1BE8 (0x431710)
+    int field_1bec;               // +0x1BEC (0x431710)
+    int array_1bf0[10];           // +0x1BF0 per-player value from '5'/'0' messages (0x432D70)
+    unsigned long time_1c18[10];  // +0x1C18 per-player send-done time (0x4317A0)
+    int array_1c40[10];           // +0x1C40 (0x430F40)
     int field_1c68;               // +0x1C68
-    char pad_1c6c[0x1dd8 - 0x1c6c];
+    char text_1c6c[0x1dcc - 0x1c6c]; // +0x1C6C file name announced by '5'/'2' messages (0x432D70)
+    unsigned char field_1dcc;     // +0x1DCC (0x427120)
+    char pad_1dcd[0x1dd8 - 0x1dcd];
     GPTR(S42AF60Row) rows_1DD8;   // +0x1DD8, 0x38-byte rows
     GPTR(R42AE50Row18) rows_1DDC; // +0x1DDC, 0x18-byte rows
     int a_1de0[10];               // +0x1DE0
@@ -112,38 +223,115 @@ public:
     int field_1e38;               // +0x1E38 (3 = state checked by 0x42D5B0)
     char pad_1e3c[0x1e44 - 0x1e3c];
     int array_1e44[10];           // +0x1E44
-    char pad_1e6c[0x1e74 - 0x1e6c];
+    char pad_1e6c[0x1e70 - 0x1e6c];
+    unsigned char field_1e70;     // +0x1E70 command turn offset (0x426620)
+    char pad_1e71[0x1e74 - 0x1e71];
     int array_1e74[10];           // +0x1E74 (0x42F130)
     char pad_1e9c[0x1fb4 - 0x1e9c];
     int array_1fb4[10];           // +0x1FB4 player-data state 0..6 (0x42F130)
-    char pad_1fdc[0x2008 - 0x1fdc];
+    unsigned char flags_1fdc[0x10]; // +0x1FDC per-slot byte, cleared by 0x429770 (settings block +0x1AC)
+    int field_1fec;               // +0x1FEC (0x432470)
+    int block_1ff0[5];            // +0x1FF0 passed to 0x438FA0 (0x432470)
+    unsigned short word_2004;     // +0x2004 last player slot (0x430F40)
+    unsigned short word_2006;     // +0x2006 first player slot (0x430F40)
     int field_2008;               // +0x2008
     char pad_200C[0x2010 - 0x200C];
     int field_2010;               // +0x2010 host options size (0x42FAE0)
-    char pad_2014[0x267C - 0x2014];
+    int array_2014[10];           // +0x2014 per-player id; [1] read by 0x4323F0
+    unsigned int array_203c[10];  // +0x203C per-player state (0x425570)
+    char pad_2064[0x206c - 0x2064];
+    GPTR(char) field_206c;        // +0x206C 0xA50 close-game dialog (0x431DA0)
+    char pad_2070[0x20f4 - 0x2070];
+    unsigned int field_20f4;      // +0x20F4 turn of the last save header (0x4322F0)
+    int field_20f8;               // +0x20F8 save checksum (0x4329C0)
+    char pad_20fc[0x267C - 0x20fc];
     int array_267C[10];           // +0x267C (0x432B30)
     int field_26a4;               // +0x26A4
-    char pad_26a8[0x2c44 - 0x26a8];
+    char pad_26a8[0x26b0 - 0x26a8];
+    int block_26b0[5];            // +0x26B0 S26B0SaveHdr start (passed to 0x432470 / the 0x66450C object)
+    int field_26c4;               // +0x26C4 (hdr +0x14)
+    int field_26c8;               // +0x26C8 valid save (hdr +0x18)
+    char text_26cc[0x2c3c - 0x26cc]; // +0x26CC save name (hdr +0x1C)
+    int field_2c3c;               // +0x2C3C checksum (hdr +0x58C)
+    char pad_2c40[0x2c44 - 0x2c40];
     int field_2c44;               // +0x2C44
-    char pad_2c48[0x352c - 0x2c48];
+    char pad_2c48[0x2c74 - 0x2c48];
+    R2C74Rec recs_2c74[10];       // +0x2C74..+0x32B4 (hdr +0x5C4; 0x432070)
+    char pad_32b4[0x34fc - 0x32b4];
+    unsigned long time_34fc[10];  // +0x34FC per-player game-message time (0x432D70)
+    char pad_3524[0x352c - 0x3524];
     int field_352c;               // +0x352C name marker
     char text_3530[0x100];        // +0x3530 copied name buffer
-    char pad_3630[0x4700 - 0x3630]; // 0x4308C0 clears bytes at +0x3860 + i*0x20C
+    int array_3630[10];           // +0x3630 per-player flag, [1..n] set by 0x429700
+    R3658Row rows_3658[8];        // +0x3658..+0x46B8 receive window (0x4309C0; 0x4308C0 clears used_208)
+    int field_46b8;               // +0x46B8 (0x431D60)
+    char pad_46bc[0x4700 - 0x46bc];
     int field_4700;               // +0x4700 game screen (app +0x149C) after a settings check (0x426420)
-    char pad_4704[0x47c4 - 0x4704];
+    char pad_4704[0x470c - 0x4704];
+    int field_470c;               // +0x470C drop received game messages (0x427200)
+    char pad_4710[0x4718 - 0x4710];
+    unsigned long field_4718;     // +0x4718 FastTX bytes sent (0x427550)
+    char pad_471c[0x4738 - 0x471c];
+    int array_4738[9];            // +0x4738 per-player dialog state, [1..8] (0x431DA0)
+    int field_475c;               // +0x475C (0x432BD0)
+    char pad_4760[0x4764 - 0x4760];
+    int field_4764;               // +0x4764 close-game dialog re-entry guard (0x431DA0)
+    char pad_4768[0x47c4 - 0x4768];
     // sizeof == 0x47C4 (operator new size of the 0x425750 object)
 
+    void M_425490();              // 0x425490
+    void M_4254F0();              // 0x4254F0
+    char* M_425530(int player);   // 0x425530 player label
+    char* M_425570(int player);   // 0x425570 player state string
     void M_425650(int a1);        // 0x425650
     void M_425680(int a1);        // 0x425680
     void M_4256A0(int a1);        // 0x4256A0
-    int M_4263E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
+    int M_4256C0();               // 0x4256C0 first/last player slot
+    void M_4262E0();              // 0x4262E0
+    int M_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
     int M_426420();               // 0x426420 settings check
+    int M_426600(int a1, int a2, int a3);          // 0x426600 -> 0x426620(a1, a2, 0, a3)
+    int M_426620(int a1, int a2, int a3, int a4);  // 0x426620 queue/send a command
+    long M_42BAF0(int a, int b, int p, int n, int c); // 0x42BAF0 send message
     void M_4266B0(int a1);        // 0x4266B0
     int M_426740(unsigned int t); // 0x426740
-    void M_427120();              // lifted callee at 0x427120
-    void M_427550(int a1, char* a2, int a3, int a4, int a5, int a6);
+    void M_426F10();              // 0x426F10
+    void M_427120();              // 0x427120 receive pump
+    void M_4271C0();              // 0x4271C0
+    void M_427200();              // 0x427200
+    void M_427410(int a1);        // 0x427410
+    void M_427600(unsigned long size, char* buf, int from, int to, int a5); // 0x427600 dispatch a message
+    void M_429A50(unsigned long size, char* buf, int a3, int to); // 0x429A50 system message
+    int M_427490(int player);     // 0x427490
+    void M_42AC10();              // 0x42AC10
+    void M_42A6A0(char* text);    // 0x42A6A0 chat/status message
+    void M_42B3F0();              // 0x42B3F0
+    int M_427550(int a1, char* a2, int a3, int a4, int a5, int a6); // 0x427550 FastTX
+    long M_427510(int from, int to, unsigned long flags, void* data, unsigned long size); // 0x427510 raw Send
+    void M_428AA0(int player, int turn); // 0x428AA0 set +0x13BC stop turn
+    void M_428AF0(int turn);      // 0x428AF0 CheckPlayerStopTurn
+    void M_428E80(P429280* p);    // 0x428E80 pack the +0x1E30 settings block
+    void M_429280(D429280* d, P429280* s); // 0x429280 unpack settings message
+    void M_429650();              // 0x429650 find own DirectPlay id
+    void M_429700();              // 0x429700 "I Dropped."
+    void M_429930(char* text);    // 0x429930 send chat '{'
+    void M_429A10(int player, char* msg); // 0x429A10 show chat
+    void M_42A630(int a1);        // 0x42A630
+    void M_42A6E0(int a1, char* flags, int a3); // 0x42A6E0
+    void M_42A930(short a, short b, int turn); // 0x42A930 message 0x53
+    void M_42A990();              // 0x42A990 send '5''8' three times
+    int M_42AAF0();               // 0x42AAF0 all players reached the turn
+    long M_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x42AB80 SendChecksum
+    int M_42AFB0(int id, void* data, unsigned int size, int key, int a5); // 0x42AFB0 store GTD block
+    int M_42B0B0(int id, void* data, unsigned int size, int* flags); // 0x42B0B0 queue GTD message
+    int M_42B1C0(int v, int player); // 0x42B1C0 send GTD ack 'A'
+    void M_42F0E0();              // 0x42F0E0
+    void M_433500(int player, int v); // 0x433500
+    void Nop_408650(int v);       // 0x408650 COMDAT-folded empty `ret 4`
     void M_428460(int a1);        // 0x428460
+    void M_429770(int slot, int id); // 0x429770 drop a player
     void M_428470(int a1, int a2);// 0x428470
+    void M_42FBD0(int dp, int a2); // 0x42FBD0
     void M_428C20(int a1, int a2);// 0x428C20
     void M_42AE00();              // 0x42AE00
     void M_42AE50();              // 0x42AE50
@@ -153,7 +341,7 @@ public:
     int M_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
     int M_42D490();               // 0x42D490 [mD]
     int M_42D0D0();               // 0x42D0D0 session status code 1..15
-    int M_42D210();               // 0x42D210 field_1e38 == 4 (S42D210 in free_game.cpp)
+    int M_42D210();               // 0x42D210 field_1e38 == 4
     int M_42D580(unsigned int player); // 0x42D580 player state (2 = human, 4 = ...)
     void M_42F540(int player, int* a2, int* civ, unsigned int* slot, int* ready,
                   int* color, int* team, int* a8, int* a9); // 0x42F540
@@ -168,9 +356,12 @@ public:
     void M_42E3D0(int v);         // 0x42E3D0
     void M_4266D0();              // 0x4266D0
     int M_42F680();               // 0x42F680 [mD]
+    void M_433320();              // 0x433320
     void M_433350();              // 0x433350 [mD]
     void M_42D5B0(unsigned int a1, int a2); // 0x42D5B0
     int M_42D610(unsigned int i); // 0x42D610
+    int M_42D650(unsigned int i); // 0x42D650
+    void M_430A70();              // 0x430A70
     void M_42DEC0(unsigned int a1, int a2, int a3, int a4); // 0x42DEC0
     void M_42F130(int a1, int a2);// 0x42F130
     void M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0
@@ -182,6 +373,18 @@ public:
     void Hook_4316A0();           // 0x4316A0
     void Other_431710();          // 0x431710
     int M_431740();               // 0x431740 field_17e4 != -1
+    void M_4254D0();              // 0x4254D0 +0x1528 defaults to 1
+    int Get_428AE0(int index);    // 0x428AE0 +0x13BC[index]
+    void SetGuid_42F0B0(struct TCommGuid r); // 0x42F0B0 +0x12DC
+    void M_42FD00(int a1);        // 0x42FD00 +0x15F8 forward (0x438EB0)
+    int Cmp_42F620();             // 0x42F620 +0x10C8 > 6
+    void Clear1E30_428C10();      // 0x428C10
+    void Clear_42C270();          // 0x42C270 nine dwords at +0x13C0
+    void M_42C290();              // 0x42C290 +0x12D4 = 0x42D0D0()
+    void Clear206C_431D90();      // 0x431D90
+    int Get_42FB70(int* out);     // 0x42FB70 host options block / size
+    int M_432040();               // 0x432040
+    int Get_4334F0(int index);    // 0x4334F0 +0x46BC[index]
     int M_431750();               // 0x431750 field_1a50 != -1
     int Get2C44_432060();
     int Get1E31_432100();
@@ -193,7 +396,42 @@ public:
     int Get352C_432CB0();
     void M_432CC0(char* name);    // 0x432CC0
     void M_432D30();              // 0x432D30
-    void M_4332E0(void* msg, int to); // 0x4332E0 send a game message (to -1 = all)
+    void M_432B70(char kind, int player); // 0x432B70
+    void M_432BD0();              // 0x432BD0 broadcast receive progress
+    int M_4332E0(void* msg, int to); // 0x4332E0 send a game message (to -1 = all)
+    void M_433520(int i, int v);  // 0x433520 PlayerOptions.SavedPos
+    void M_426F50(char* buf, char* name, int a3); // 0x426F50
+    void M_430060(void* msg, int from); // 0x430060 file-transfer data packet
+    void M_430170(int force);     // 0x430170 send the receive-window ACK
+    void M_4302F0(void* msg);     // 0x4302F0 write a received block
+    int M_4308E0(void* msg);      // 0x4308E0 queue a block in the receive window
+    void M_4309C0();              // 0x4309C0 flush in-order queued blocks
+    int M_430F40(char* msg, int from, int a3); // 0x430F40 file-transfer ACK (FILEACK_*)
+    int M_4312B0(int player, char* name, int kind); // 0x4312B0 FILESEND_ANNOUNCE
+    int M_431760();               // 0x431760 receive percentage (-1 = none)
+    void M_4317A0(int player, int a2); // 0x4317A0 send the next file packet
+    void M_431CE0();              // 0x431CE0 time out unrouted players
+    long M_431D60(char* msg);     // 0x431D60 send message 0x38
+    void M_431DA0(int a1, int a2, int player); // 0x431DA0 close game screens
+    int M_432070(int player);     // 0x432070
+    void M_432110(char* name);    // 0x432110
+    void M_4321B0();              // 0x4321B0 save the multiplayer game
+    void M_4322F0(char* name, int valid); // 0x4322F0 SaveMultiplayerGameHeader
+    int M_4323F0(char* p, int n); // 0x4323F0
+    int M_432470(S26B0SaveHdr* hdr); // 0x432470 fill the save header
+    void M_4329C0(int v);         // 0x4329C0 SetSaveChecksums
+    void M_4329F0(int a1, int a2);// 0x4329F0
+    int M_432A60(char* name, int a1); // 0x432A60
+    int M_432D70(void* a1, char* msg, int* from, unsigned long size); // 0x432D70 '5' game message
+    // Inlined slot search of 0x430F40: slot whose +0x1E44 id matches (0 = none).
+    int FindPlayer_430F40(int id)
+    {
+        if (id != 0)
+            for (int i = word_2006; i <= word_2004; ++i)
+                if (array_1e44[i] == id)
+                    return i;
+        return 0;
+    }
 };
 
 // The global 0x664520 holds this object (0x41DF9A: g_664520 = app+0x1B0).

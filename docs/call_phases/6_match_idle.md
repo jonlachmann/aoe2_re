@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 545 matched, 270 left to match (52 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 546 matched, 269 left to match (53 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (270)
+## Left to match (269)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@
 | 310 | `sub_5D0620` | 480 | WIP | 5_start_game_to_match | C_cluster_5C30C0::Check_5D0620 |
 | 312 | `sub_43DAD0` | 481 |  | 5_start_game_to_match |  |
 | 316 | `sub_59D370` | 360 |  | 5_start_game_to_match |  |
-| 317 | `sub_52E420` | 1680 |  | 5_start_game_to_match |  |
+| 317 | `sub_52E420` | 1680 | WIP | 5_start_game_to_match | C_vt627428::Vt_52E420 |
 | 323 | `sub_5D1D70` | 720 | WIP | 5_start_game_to_match | C_cluster_5C30C0::UpdateMost_5D1D70 |
 | 327 | `sub_412C30` | 2310 | WIP | 5_start_game_to_match | S412C30AI::Update_412C30 |
 | 335 | `sub_531380` | 240 |  | 5_start_game_to_match |  |
@@ -234,7 +234,6 @@
 | 807 | `sub_413810` | 12 |  | 5_start_game_to_match |  |
 | 810 | `sub_588090` | 34 |  | 5_start_game_to_match |  |
 | 811 | `sub_5841C0` | 8 |  | 5_start_game_to_match |  |
-| 815 | `sub_531B50` | 3 |  | 5_start_game_to_match |  |
 | 818 | `sub_4A7060` | 1 |  | 5_start_game_to_match |  |
 | 823 | `sub_567FC0` | 4 |  | 5_start_game_to_match |  |
 | 824 | `sub_567980` | 4 |  | 5_start_game_to_match |  |
@@ -277,7 +276,7 @@
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 | 879 | `sub_48BD90` | 1 |  | 5_start_game_to_match |  |
 
-## Matched (545)
+## Matched (546)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -807,6 +806,7 @@
 | 812 | `sub_416D20` | 13 | MATCH | 5_start_game_to_match | C_vt62A628::M_416D20 |
 | 813 | `sub_415760` | 13 | MATCH | 5_start_game_to_match | S413AI::F_415760_415760 |
 | 814 | `sub_436AF0` | 13 | MATCH | 5_start_game_to_match | C_vt61E328::M_436AF0 |
+| 815 | `sub_531B50` | 3 | MATCH | 5_start_game_to_match | C_vt627428::M_531B50 |
 | 816 | `sub_4174F0` | 5 | MATCH | 5_start_game_to_match | S413AI::F_4174F0_4174F0 |
 | 817 | `sub_4937A0` | 12 | MATCH | 5_start_game_to_match | S4937A0::Get_4937A0 |
 | 835 | `sub_5606A0` | 1 | MATCH | 5_start_game_to_match | sub_5606A0 |

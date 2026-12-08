@@ -142,16 +142,22 @@ public:
     char pad_37[0x38 - 0x37];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0x4e - 0x40];
+    char pad_40[0x48 - 0x40];
+    unsigned char hidden_48;      // +0x48
+    char pad_49[0x4e - 0x49];
     unsigned char kind_4e;        // +0x4E (0x19 = player-tinted marker)
     char pad_4f[0xc0 - 0x4f];
     int vis_mask_c0;              // +0xC0
     unsigned char kind_c4;        // +0xC4
     unsigned char color_c5;       // +0xC5
-    char pad_c6[0x1fc - 0xc6];
+    char pad_c6[0x1f0 - 0xc6];
+    int garrison_1f0;             // +0x1F0
+    char pad_1f4[0x1fc - 0x1f4];
     int target_1fc;               // +0x1FC
     float tx_200;                 // +0x200
     float ty_204;                 // +0x204
+    char pad_208[0x218 - 0x208];
+    float f218;                   // +0x218
 };
 
 struct DmList {
@@ -206,10 +212,13 @@ struct DmWorld {
     DmPlayer** players_4c;        // +0x4C
     char pad_50[0x94 - 0x50];
     short cur_player_94;          // +0x94
+    char pad_96[0x28a - 0x96];
+    unsigned char b28a;           // +0x28A
 };
 
 class DmArea {
 public:
+    void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
     int Lock_45FD90(const char* who, int flags);
     void Unlock_45FE10(const char* who);
     void SetPixel_460F20(int x, int y, unsigned char color);
@@ -262,6 +271,11 @@ struct DmCol {                    // 6 bytes
     short f4;
 };
 
+class DmParent {                  // game screen at panel +0x40
+public:
+    void M_4DA590(int v);
+};
+
 class C_diam_map {
 public:
     char pad_000[0x0c];
@@ -269,7 +283,12 @@ public:
     int org_y_10;                 // +0x10
     char pad_014[0x20 - 0x14];
     DmArea* area_20;              // +0x20
-    char pad_024[0xf8 - 0x24];
+    char pad_024[0x40 - 0x24];
+    DmParent* parent_40;          // +0x40
+    char pad_044[0x6c - 0x44];
+    int active_6c;                // +0x6C
+    int visible_70;               // +0x70
+    char pad_074[0xf8 - 0x74];
     DmWorld* world_f8;            // +0xF8
     DmPlayer* player_fc;          // +0xFC (viewing player)
     DmMap* map_100;               // +0x100
@@ -289,11 +308,33 @@ public:
     char pad_168[0x16c - 0x168];
     DmArea* area_16c;             // +0x16C
     int mode_170;                 // +0x170 map mode (0,1,2,3)
-    char pad_174[0x178 - 0x174];
+    unsigned char b_174;          // +0x174
+    char pad_175[3];
     unsigned long blink_time_178; // +0x178
     int blink_17c;                // +0x17C toggles every 333 ms
+    int f_180;                    // +0x180
+    int f_184;                    // +0x184
+    int f_188;                    // +0x188
+    unsigned char b_18c;          // +0x18C
+    unsigned char b_18d;          // +0x18D
+    unsigned char b_18e;          // +0x18E
+    unsigned char b_18f;          // +0x18F
+    char pad_190[0x1ac - 0x190];
+    int f_1ac;                    // +0x1AC
+    int ping_on_1b0[5];           // +0x1B0 map pings (flare/attack signals)
+    int pad_1c4[5];
+    unsigned long ping_time_1d8[5]; // +0x1D8
+    float ping_x_1ec[5];          // +0x1EC
+    float ping_y_200[5];          // +0x200
+    int ping_214[5];              // +0x214
+    void SetRedraw_4441E0(int v);
+    void Init_5DE810();
+    C_diam_map* Init_5C3170();
+    void Mark_4450E0(short x, short y, unsigned char color, short shape, DmObj* obj);
+    void SetRedraw_5C3210(int v);
+    void DrawPings_5C3420();
+    void Mark_5C40B0(short x, short y, unsigned char color, short shape, DmObj* obj);
     void M_5C3200();
-    void M_5C3420();
     void M_5C41F0(int x, int y, int color, int size);
     void DrawTile_5C42D0(short x, short y, int direct, unsigned char color);
     void M_5C47E0(DmObj* obj, unsigned char color, int c2, int c3);

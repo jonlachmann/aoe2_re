@@ -21,6 +21,161 @@ Sd410950* Sd410950::D_410950(int flags)
     return this;
 }
 
+// 0x410970 / 0x410B20 — load constructor and destructor. Under VC6 they are
+// written on local views with a real base (the AI module base 0x61D608:
+// ctor 0x411450, dtor 0x4114F0) and a real id-list member (inline ctor/dtor)
+// so the EH states (0 = base, 1 = list) and the compiler vptr stores come out.
+// The inlined Add() gives the id its own register (ebp) like the original.
+#ifndef MATCHED_NATIVE
+void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+class B410970 {
+public:
+    B410970(char* name, int id, int player, int a4);   // 0x411450
+    ~B410970();                                        // 0x4114F0
+    virtual void v00();
+    char pad_04[0xf0 - 4];
+};
+struct L410970 {
+    int* data;    // +0
+    int count;    // +4
+    int limit;    // +8
+    int cap;      // +C
+    L410970() { data = 0; count = 0; limit = 0; cap = 0; }
+    void Add(int id)
+    {
+        int found = 0;
+        for (int j = 0; j < count && j < cap; j++) {
+            if (data[j] == id) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found) {
+            if (count > cap - 1) {
+                int m = count + 1;
+                int nc;
+                if (m < cap)
+                    nc = m;
+                else
+                    nc = (cap + 32 > m) ? cap + 32 : m;
+                int* p = (int*)sub_5F8F60(nc * 4);
+                if (p) {
+                    for (int k = 0; k < cap && k < nc; k++)
+                        p[k] = data[k];
+                    sub_5F90B0(data);
+                    data = p;
+                    cap = nc;
+                }
+            }
+            data[count] = id;
+            count++;
+        }
+    }
+    ~L410970()
+    {
+        if (data) {
+            sub_5F90B0(data);
+            data = 0;
+        }
+        count = 0;
+        limit = 0;
+        cap = 0;
+    }
+};
+class C_vt61D5A8_410970 : public B410970 {
+public:
+    virtual void v00();
+    C_vt61D5A8_World* world_f0;   // +0xF0
+    L410970 ids;                  // +0xF4
+    C_vt61D5A8_410970(int player, C_vt61D5A8_World* w, int fd);
+};
+class C_vt61D5A8_410B20 : public B410970 {
+public:
+    virtual void v00();
+    C_vt61D5A8_World* world_f0;   // +0xF0
+    L410970 ids;                  // +0xF4
+    ~C_vt61D5A8_410B20();
+};
+
+MATCH_FUNC(0x410970)
+C_vt61D5A8_410970::C_vt61D5A8_410970(int player, C_vt61D5A8_World* w, int fd)
+    : B410970((char*)0x64d3c4, 0x3e8, player, 0), world_f0(w)
+{
+    int n;
+    sub_4BE980(fd, &n, 4);
+    for (int i = 0; i < n; i++) {
+        int id;
+        sub_4BE980(fd, &id, 4);
+        ids.Add(id);
+    }
+}
+
+MATCH_FUNC(0x410B20)
+C_vt61D5A8_410B20::~C_vt61D5A8_410B20()
+{
+    world_f0 = 0;
+}
+#endif
+
+// 0x410CC0 — add the object's id (+0x04) to the list unless it is already
+// there. Found flag + At() spelled out: the original re-reads count for the
+// store after the grow (an inlined At(count) keeps it in a register).
+MATCH_FUNC(0x410CC0)
+int C_vt61D5A8::M_410CC0(int obj)
+{
+    if (!obj)
+        return 0;
+    int id = ((C_vt61D5A8_Obj*)obj)->id_4;
+    int found = 0;
+    for (int i = 0; i < ids.count && i < ids.cap; i++) {
+        if (ids.data[i] == id) {
+            found = 1;
+            break;
+        }
+    }
+    if (!found) {
+        if (ids.count > ids.cap - 1) {
+            int n = ids.count + 1;
+            int nc;
+            if (n < ids.cap)
+                nc = n;
+            else
+                nc = (ids.cap + 32 > n) ? ids.cap + 32 : n;
+            int* p = (int*)sub_5F8F60(nc * 4);
+            if (p) {
+                for (int j = 0; j < ids.cap && j < nc; j++)
+                    p[j] = ids.data[j];
+                sub_5F90B0(ids.data);
+                ids.data = p;
+                ids.cap = nc;
+            }
+        }
+        ids.data[ids.count] = id;
+        ids.count++;
+    }
+    return 1;
+}
+
+// 0x410DA0 — remove an id from the list (searched over the capacity; the
+// tail is shifted down, count clamps at 0).
+MATCH_FUNC(0x410DA0)
+int C_vt61D5A8::M_410DA0(int id)
+{
+    int i;
+    for (i = 0; i < ids.cap; i++) {
+        if (ids.data[i] == id)
+            break;
+    }
+    if (i >= ids.cap)
+        return 0;
+    for (; i < ids.cap - 1; i++)
+        ids.data[i] = ids.data[i + 1];
+    ids.count--;
+    if (ids.count < 0)
+        ids.count = 0;
+    return 1;
+}
+
 // Counts the listed objects owned by `player`.
 MATCH_FUNC(0x410E10)
 int C_vt61D5A8::Count_410E10(int player)

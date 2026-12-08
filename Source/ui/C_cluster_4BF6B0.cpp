@@ -116,9 +116,10 @@ char C_cluster_4BF6B0::AddChild_4BF410(void* obj)
 }
 
 // 0x4BF450 — unlink the child GridLink whose +0 payload equals obj and free it.
-// WIP (57 bytes exact): only the pointer-walk register assignment is rotated —
-// original keeps cur in ecx and the link pointer in eax, ours the reverse.
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: loop-walk now exact (pp in eax, cur in ecx); only the first-branch
+// deref base differs — original `mov eax,[edx+4]` (through gone), ours
+// `mov eax,[eax+4]` (through n). Tried declaration/statement orders, same-type
+// and void/char casts, second local views; permute --climb 4 plateau.
 WIP_FUNC(0x4BF450)
 char C_cluster_4BF6B0::Remove_4BF450(void* obj)
 {
@@ -129,25 +130,23 @@ char C_cluster_4BF6B0::Remove_4BF450(void* obj)
         if (n->obj == (C_cluster_4BF6B0*)obj)
         {
             gone = n;
-            n = gone->next;
-            children = n;
+            children = gone->next;
         }
         else
         {
             GridLink4BF6B0** pp = &n->next;
-            GridLink4BF6B0* cur = n->next;
-            if (!cur)
+            if (!*pp)
                 return 0;
-            while (cur)
+            for (;;)
             {
-                if (cur->obj == (C_cluster_4BF6B0*)obj)
+                if ((*pp)->obj == (C_cluster_4BF6B0*)obj)
                 {
-                    gone = cur;
-                    cur = gone->next;
-                    *pp = cur;
+                    gone = *pp;
+                    *pp = gone->next;
                 }
                 pp = &(*pp)->next;
-                cur = *pp;
+                if (!*pp)
+                    break;
             }
         }
     }
@@ -350,6 +349,48 @@ char C_cluster_4BF6B0::M_4BF980(int a1, int a2, int a3, int a4, int a5)
     return r;
 }
 
+// 0x4C26C0 — validate a radius-r box of tiles around (x,y): every tile must
+// have terrain byte == arg3, elevation byte >= arg4 (unsigned), and arg3 must
+// not be 0xFF. Returns 1 when the whole box passes, 0 on the first miss. The
+// radius arg5 is masked with 0xFF before the bounds are computed.
+//
+// WIP: 192 vs 195 bytes, logic exact (tile indexing, masking, abs bounds).
+// Only register rotation differs: original y1 in ebx / x1 in ebp and tiles
+// loaded into eax before the loops; ours swaps that pair (y1 ebp / x1 ebx) and
+// keeps the cached tile-row table in ecx, which moves the clamp/loop offsets.
+// Tried declaring x1 before y1 (worse, 208) and reloading vs caching tiles.
+WIP_FUNC(0x4C26C0)
+char C_cluster_4BF6B0::M_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius)
+{
+    int r = radius & 0xff;
+    int x0 = x - r;
+    int y0 = y - r;
+    int y1 = y + r;
+    int x1 = x + r;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    MapTile4BF6B0** tr = tiles;
+    for (int yy = y0; yy <= y1; yy++)
+    {
+        for (int xi = x0; xi <= x1; xi++)
+        {
+            if (terrain == 0xff)
+                return 0;
+            if (tr[yy][xi].terrain != terrain)
+                return 0;
+            if (tr[yy][xi].elevation < elevation)
+                return 0;
+        }
+    }
+    return 1;
+}
+
 // 0x4C2A20 — scan the whole grid for cells whose terrain and elevation bytes
 // equal the two arguments while the occupancy byte is zero, appending each
 // cell node to head; then propagate the head list through 4BF890.
@@ -390,6 +431,55 @@ void C_cluster_4BF6B0::M_4C2AD0(int x, int y, int r)
     {
         if (x0 > x1)
             continue;
+        for (int xx = x0; xx <= x1; xx++)
+            Unlink_4BF810(&rows[yy][xx]);
+    }
+}
+
+extern int __cdecl rand_5FCA45();
+extern float g_61c584;   // 0.0f
+extern float g_61c588;   // 0.5f
+
+// 0x4BF890 — test helper: initialise 100 local nodes, twice insert nodes from
+// a1's +0x10 list at random local indices, then scan pairs of local nodes and
+// insert their +0x10 links after a1. Returns nothing (ret 4 proves one arg).
+// WIP: stack/layout + loop form (224 vs 234). Original frame 0x968, nodes base
+// [esp+0x18], this in ebx, node-pair scans via [esp+0x14] byte offset 0x18
+// stepping 0x30 to bound 0x978; ours frame 0x964, nodes base 0x14, this in
+// ebp, natural k+=2 loop. Tried the natural for-loop only.
+WIP_FUNC(0x4BF890)
+void C_cluster_4BF6B0::M_4BF890(GridNode4BF6B0* a1)
+{
+    GridNode4BF6B0 nodes[100];
+    for (int k = 0; k < 100; k++)
+        Set_4BF6B0((int*)&nodes[k]);
+    for (int pass = 2; pass != 0; pass--)
+    {
+        while (a1->next != 0)
+        {
+            int idx = rand_5FCA45() * 100 / 32767;
+            if (idx > 99)
+                idx = 99;
+            Insert_4BF7D0(&nodes[idx], a1->next);
+        }
+        for (int k = 1; k < 100; k += 2)
+        {
+            for (;;)
+            {
+                GridNode4BF6B0* n0 = nodes[k - 1].next;
+                if (n0 != 0)
+                    Insert_4BF7D0(a1, n0);
+                else if (nodes[k].next == 0)
+                    break;
+                GridNode4BF6B0* n1 = nodes[k].next;
+                if (n1 == 0)
+                    continue;
+                Insert_4BF7D0(a1, n1);
+            }
+        }
+    }
+}
+
 // 0x4C4100 — unlink the square around (a1,a2) with radius a3: clamp the lower
 // bounds to 0 and the upper bounds to width-1/height-1, then for each row walk
 // the cell nodes from x0..x1 through Unlink_4BF810, stepping a node 0x18.
@@ -415,5 +505,233 @@ void C_cluster_4BF6B0::M_4C4100(int a1, int a2, int a3)
         for (int xx = x0; xx <= x1; xx++)
             Unlink_4BF810(&rows[yy][xx]);
     }
+}
+
+// 0x4C3DB0 — clear the head node's links, choose the square around (a2,a3)
+// with radius a5 (a five-arg method; a4 is unused; negative coordinates fall
+// back to the whole grid), then chain every occupied cell in row/column order
+// through Insert_4BF7D0 onto the head node. Afterwards a random pass picks
+// (span_x*span_y)/4 cells and appends the occupied ones to the head.
+// WIP (464 vs 445): logic exact, only allocation/layout differs. Original:
+// head in edx (loaded before the frame adjustment and spilled to the a5 slot
+// [esp+0x34] as p), zero constant in ebx then reused as x0, a2 preloaded in
+// ebp (x1 home), a3 in ecx (y1 home); loop keeps p stack, count in esi, x0 in
+// ebx, x1 in ebp, row offset ecx, column x edx, cell offset eax. Ours puts
+// zero in ebp, a2 in ecx, a3 in ebx, head reloaded late into ebx, p in
+// [esp+0x18], count spilled to edx. Tried: ascending vs countdown outer loop,
+// natural rows[y][x] vs explicit byte offset, `p=head` before the loop setup,
+// chained head/first-zero assignments, head stores before vs after the square
+// computation; all keep the same rotation.
+WIP_FUNC(0x4C3DB0)
+void C_cluster_4BF6B0::M_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5)
+{
+    head->next = head->prev = 0;
+    int x0, y0, x1, y1;
+    if (a2 < 0 || a3 < 0 || a5 < 0)
+    {
+        x0 = y0 = 0;
+        x1 = width - 1;
+        y1 = height - 1;
+    }
+    else
+    {
+        x0 = a2 - a5;
+        y0 = a3 - a5;
+        x1 = a2 + a5;
+        y1 = a3 + a5;
+        if (x0 < 0)
+            x0 = 0;
+        if (y0 < 0)
+            y0 = 0;
+        if (x1 >= width)
+            x1 = width - 1;
+        if (y1 >= height)
+            y1 = height - 1;
+    }
+    GridNode4BF6B0* p = head;
+    int rowOff = y0 * 4;
+    int n = y1 - y0 + 1;
+    while (n != 0)
+    {
+        if (x0 > x1)
+        {
+            rowOff += 4;
+            n--;
+            continue;
+        }
+        int colOff = x0 * 0x18;
+        for (int xx = x0; xx <= x1; xx++)
+        {
+            if (((unsigned char*)(*(int*)((char*)pool_2c + rowOff)))[xx] != 0)
+            {
+                GridNode4BF6B0* cell =
+                    (GridNode4BF6B0*)((char*)*(GridNode4BF6B0**)((char*)rows + rowOff) + colOff);
+                Insert_4BF7D0(p, cell);
+                p = cell;
+            }
+            colOff += 0x18;
+        }
+        rowOff += 4;
+        n--;
+    }
+    int span_x = x1 - x0 - 1;
+    int span_y = y1 - y0 - 1;
+    if (span_x > 1 && span_y > 1)
+    {
+        int count = (span_x * span_y) / 4;
+        if (count > 0)
+        {
+            for (int i = count; i != 0; i--)
+            {
+                int rx = x0 + rand_5FCA45() * span_x / 32767;
+                int ry = y0 + rand_5FCA45() * span_y / 32767;
+                if (((unsigned char*)pool_2c[ry])[rx] != 0)
+                    Insert_4BF7D0(head, &rows[ry][rx]);
+            }
+        }
+    }
+}
+
+// 0x4C4C00 — walk the node list built by 0x4C3DB0: pop nodes, check the map
+// terrain against a1's +0x04, round the tile record's two float offsets
+// (adding 0.5 when fractional), call the tile's vtable slot 0x24, and on a
+// false result call a4's slot 0xA4 then decrement the budget.
+struct S4C4C00Target {
+    int index_00;                 // +0x00
+    int terrain_04;               // +0x04 signed desired terrain
+    char pad_08[4];
+    int count_0c;                 // +0x0C
+    int scale_10;                 // +0x10
+    char pad_14[4];
+    int size_18;                  // +0x18
+};
+
+class S4C4C00Tile {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual char V24(void* a1, float fa, float fb, int a4, int a5,
+        int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    char pad_04[0x34 - 4];
+    float f34;                    // +0x34
+    float f38;                    // +0x38
+};
+
+class S4C4C00Obj {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40();
+    virtual char VA4(int idx, float fa, float fb, int a3, int a4);
+    char pad_04[0x74 - 4];
+    S4C4C00Tile** tiles_74;       // +0x74 array indexed by a1->index_00
+};
+
+WIP_FUNC(0x4C4C00)
+void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
+{
+    S4C4C00Target* tgt = (S4C4C00Target*)a1;
+    GridNode4BF6B0 node;
+    Set_4BF6B0((int*)&node);
+
+    M_4C3DB0(&node, a2, a3, 0, tgt->size_18);
+
+    int budget = tgt->count_0c;
+    int scale = tgt->scale_10;
+    int r = rand_5FCA45();
+    int twice = scale * 2;
+    int prod = r * twice;
+    budget += prod / 32767 - scale;
+    if (budget < 1)
+        budget = 1;
+
+    int a, b, c;
+    if (Pop_4BF790(&node, &a, &b, &c))
+    {
+        S4C4C00Obj* obj = (S4C4C00Obj*)a4;
+        for (;;)
+        {
+            if (budget <= 0)
+                break;
+            char skip = 0;
+            if (tgt->terrain_04 >= 0)
+            {
+                if (tiles[b][a].terrain != tgt->terrain_04)
+                    skip = 1;
+            }
+            if (!skip)
+            {
+                float fa = (float)a;
+                float fb = (float)b;
+                S4C4C00Tile* tile = obj->tiles_74[tgt->index_00];
+                if (tile->f34 - (short)tile->f34 > g_61c584)
+                {
+                    float t = fa;
+                    t += g_61c588;
+                    fa = t;
+                }
+                if (tile->f38 - (short)tile->f38 > g_61c584)
+                {
+                    float t = fb;
+                    t += g_61c588;
+                    fb = t;
+                }
+                char ok = tile->V24(obj, fa, fb, 0, 0, 1, 1, 1, 0, 1, 0, 1);
+                if (!ok)
+                {
+                    obj->VA4(tgt->index_00, fa, fb, 0, 1);
+                    budget--;
+                }
+            }
+            if (!Pop_4BF790(&node, &a, &b, &c))
+                break;
+        }
+    }
+    M_4BF6E0(&node);
 }
 

@@ -8,5 +8,5 @@ class C_global_741F58 {
 public:
     void method_000();  // sub_54EF50 [lifted]
     void method_001();  // sub_54EF90 [lifted]
-    void method_002();  // sub_5566D0 [matched] — Source/sim/free_sim.cpp
+    void method_002();  // sub_5566D0 [matched] — Source/sim/C_cluster_456360.cpp
 };

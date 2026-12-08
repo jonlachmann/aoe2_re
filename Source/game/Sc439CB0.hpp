@@ -40,7 +40,14 @@ public:
 
     Sc439CB0* Init_439CB0(int a1);
     void SetInt_43A070(int v);
+    void Nop_43A080(int, int, int, int, int, int, int, int, int);
     void SetInt_43A090(int v);
     void SetInt_43A0A0(int v);
     void SetInt_43A0B0(int v);
+    void M_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
+                  int a6, int a7, int a8, int a9);
+    int Tick_439F40(unsigned now);
+    int Compare_43A0C0(int id, int turn);
+    int StateBits_43A1F0();
+    int SumPlayers_43A300();
 };

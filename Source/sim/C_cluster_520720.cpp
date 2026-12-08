@@ -33,6 +33,23 @@ void C_cluster_520720::Init_520750()
     field_18 = 0;
 }
 
+// 0x520770 — destroy: forward to the shared sound, else stop and release
+// this one; then reset the fields.
+MATCH_FUNC(0x520770)
+void C_cluster_520720::Destroy_520770()
+{
+    if (field_0) {
+        field_0->Destroy_520770();
+        Init_520750();
+        return;
+    }
+    if (field_4) {
+        Stop_520BA0();
+        Release_520A40();
+        Init_520750();
+    }
+}
+
 // 0x5207B0 — load the sound's 'wav ' resource (a2, else the +0x08 default id)
 // into a new static IDirectSoundBuffer at +0x1C: copy the 0x2C-byte RIFF
 // header, build a WAVEFORMATEX from it, create the buffer on the 0x7407E0
@@ -71,6 +88,7 @@ extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 extern void* __cdecl sub_5F8F80(int size);                // malloc
 extern void __cdecl sub_5F90B0(void* p);                  // free
 #pragma intrinsic(memcpy)
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5207B0)
 int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 {
@@ -159,6 +177,24 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 #endif
 }
 
+// 0x520A40 — release the buffer of the root shared sound.
+MATCH_FUNC(0x520A40)
+void C_cluster_520720::Release_520A40()
+{
+    C_cluster_520720* s = this;
+    while (s->field_0)
+        s = s->field_0;
+    if (s->field_4) {
+        s->Stop_520BA0();
+        if (s->field_1C) {
+            s->field_1C->lpVtbl->Release(s->field_1C);
+            s->field_1C = 0;
+        }
+        s->field_4 = 0;
+    }
+    s->field_5 = 0;
+}
+
 // 0x520A80 — play the sound (through the +0x00 shared sound if set): load it
 // on demand, skip if a1 == 0 and it is already playing, else stop/rewind and
 // Play (looping when +0x18); a lost buffer is reloaded and this sound's
@@ -201,6 +237,17 @@ int C_cluster_520720::Play_520A80(char a1)
     }
     return 1;
 #endif
+}
+
+// 0x520BA0 — stop the root shared sound's buffer.
+MATCH_FUNC(0x520BA0)
+void C_cluster_520720::Stop_520BA0()
+{
+    C_cluster_520720* s = this;
+    while (s->field_0)
+        s = s->field_0;
+    if (g_7407E0 && g_7407E0->flag_04 && s->field_4 && s->field_1C)
+        s->field_1C->lpVtbl->Stop(s->field_1C);
 }
 
 MATCH_FUNC(0x520BE0)

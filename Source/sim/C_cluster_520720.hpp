@@ -22,6 +22,7 @@ public:
     TDSoundBuf* field_1C;         // +0x1C IDirectSoundBuffer
 
     void Init_520750();
+    void Destroy_520770();
     int Load_5207B0(int a1, int a2, int a3);
     void Release_520A40();
     int Play_520A80(char a1);

@@ -459,6 +459,7 @@ public:
     virtual void m_D4(); virtual void m_D8(); virtual void m_DC();
     virtual int V_E0();   // +0xE0
 
+    S413AI* F_411F60_411F60(int flags);
     int F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11);
     int F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_413510_413510(S413Note* n);
@@ -496,6 +497,7 @@ public:
     void F_416DA0(int a1, int a2, float a3, float a4, float a5);
     int F_416DE0(int v);
     int F_4175B0();
+    void ResetTimer_416E60();
     void F_416E90_416E90(unsigned int t);
     void F_416EE0_416EE0();
     int F_4174F0_4174F0();
@@ -512,11 +514,11 @@ public:
     int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
     S413Obj* Lookup_419790(int id);
+    int F_414D30(float* out);
     bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
     bool F_419E80_419E80(S4199Rec* r);
     S4199Rec* F_419EE0();
     void F_419F20_419F20();
-    S413AI* F_411F60_411F60(int flags);
 
     S413Obj* unit_04;                // +0x04
     char pad_08[8];
@@ -548,7 +550,10 @@ public:
     S413Pos pos_ac[8];               // +0xac 8-entry position ring
     int ndist_12c;                   // +0x12c ring count
     unsigned long t_130;             // +0x130
-    char pad_134[0x10];
+    char pad_134[4];
+    unsigned int field_138;          // +0x138 timer (0x416E60)
+    unsigned int period_13c;         // +0x13c
+    char pad_140[4];
     int field_144;                   // +0x144
     int field_148;                   // +0x148
     char pad_14c[0x14];
@@ -573,6 +578,23 @@ public:
             if (arr_9c[i] == v) return 1;
         }
         return 0;
+    }
+    int At(int i) {
+        int n = i + 1;
+        if (i > max_a8 - 1) {
+            int size;
+            if (n < max_a8) size = n;
+            else size = max_a8 + 32 > n ? max_a8 + 32 : n;
+            int* p = (int*)sub_5F8F60(size * 4);
+            if (p != 0) {
+                for (int j = 0; j < max_a8 && j < size; j++)
+                    p[j] = arr_9c[j];
+                sub_5F90B0(arr_9c);
+                arr_9c = p;
+                max_a8 = size;
+            }
+        }
+        return *(int*)((char*)arr_9c + i * 4);
     }
 };
 
@@ -814,6 +836,38 @@ float S413AI::F_414AD0_414AD0()
     if (r < 1.0f)
         return 1.0f;
     return r;
+}
+
+// 0x414D30 — slot +0x38: walk the +0x9C id array (count +0xA0, cap +0xA8) with
+// the At(n) grow accessor; for each id ask the unit's owner world for the object,
+// compute Dist_52B460, and keep the first/nearest id by that distance. The out
+// pointer receives the best distance; the winner id is returned.
+// WIP: byte stream matches through prologue/epilogue; only two SIB operand-order
+// lines differ: 0x00b4 and 0x017b original `mov eax,[edx+ecx]` vs ours
+// `[ecx+edx]` (off=edx as base, arr=ecx as index). Tried At return spellings
+// arr_9c[i], *(arr_9c+i), i[arr_9c], *(i+arr_9c), byte-offset casts, int& return;
+// permute --climb 6 --pop 60 scored 17 no improvement.
+WIP_FUNC(0x414D30)
+int S413AI::F_414D30(float* out)
+{
+    int bestId = -1;
+    float best = 0;
+    for (int i = 0; i < num_a0; i++) {
+        int id = At(i);
+        S413Player* owner = unit_04->owner_0c;
+        S413World* world = owner->world_8c;
+        S413Obj* o = world->Get_5EA420(id);
+        if (o == 0)
+            continue;
+        float d = unit_04->Dist_52B460(o);
+        if (bestId != -1 && !(d < best))
+            continue;
+        bestId = At(i);
+        best = d;
+    }
+    if (out != 0)
+        *out = best;
+    return bestId;
 }
 
 // 0x414BD0 — slot +0x34 twin: reset the unit position, then scan g_77225C rows and
@@ -1168,6 +1222,9 @@ int S413AI::F_415760_415760(int a)
     return 1;
 }
 
+// 0x415D90 — slot +0x7C: ask the unit's +0x1A4 slot with (a1,a2,a3); when it
+// answers 1 arm the +0x30 order to 0x25D and pass (float a1, float a2, 1.0f)
+// through 0x416D50, else 0. a3==0 with a live (non -1) order fails early.
 MATCH_FUNC(0x415D90)
 int S413AI::F_415D90_415D90(int a1, int a2, int a3)
 {
@@ -1401,6 +1458,14 @@ int S413AI::F_416DE0(int v)
             return 1;
     }
     return 0;
+}
+
+// 0x416E60 — re-arm the +0x138 timer with a random delay in [3p/4, 5p/4)
+// of the +0x13C period.
+MATCH_FUNC(0x416E60)
+void S413AI::ResetTimer_416E60()
+{
+    field_138 = rand_5FCA45() % (period_13c >> 1) + (period_13c * 3 >> 2);
 }
 
 // Random delay in [3t/4, 5t/4) (t at least 1000) for the +0x188 timer.

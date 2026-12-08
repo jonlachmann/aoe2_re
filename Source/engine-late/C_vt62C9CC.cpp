@@ -9,8 +9,247 @@ public:
 class TTribeEntry : public TWorldEntry {
 public:
     TTribeEntry(int fd);                      // 0x59B870
+    TTribeEntry(void* src);                   // 0x59B830
     char pad_04[0x2c];                        // sizeof == 0x30
 };
+
+// Sub-objects the tribe world's load slots create.
+class TTribeMap {                                                                                   // 0x599220
+public:
+    TTribeMap(int fd, TWorldSound** sounds, int a3);
+    TTribeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);  // 0x599570
+    void M_480AD0(int a);
+    char pad_00[0xb980];
+};
+class TTribeSim { public: TTribeSim(C_TribeWorld* w, int a2); char pad_00[0x25c4]; };              // 0x58AA50
+class TTribe6C {                                                                                    // 0x5C0AA0
+public:
+    TTribe6C(int fd);
+    TTribe6C(int a1, int a2);     // 0x5C0BB0
+    char pad_00[0x61f8];
+};
+class TTribe58 { public: TTribe58(int fd); char pad_00[0xc]; };                                     // 0x595A90
+class T5C8FF0Obj {                                                                                  // 0x58F260
+public:
+    T5C8FF0Obj(int fd, C_TribeWorld* w);
+    T5C8FF0Obj(char* name);       // 0x58F65D
+    ~T5C8FF0Obj();                // 0x58FA2F
+    void Save_58FB0F(int fd);
+    char pad_00[0xc];
+};
+class T5C8FF0Obj29C {                                                                               // 0x591BC0
+public:
+    T5C8FF0Obj29C(int fd, int a2);
+    ~T5C8FF0Obj29C();             // 0x592960
+    void Save_593590(int fd);
+    char pad_00[0x2c];
+};
+class T5CA7E0Obj2A0 { public: ~T5CA7E0Obj2A0(); char pad_00[0x10]; };                              // dtor 0x499CC0
+class TGaiaPlayer {                                                                                 // 0x5A4350
+public:
+    TGaiaPlayer(C_TribeWorld* w, TWorldEntry* e, int id, char* name, int a5);
+    TGaiaPlayer(int fd, C_TribeWorld* w, short id);  // 0x5A40D0
+    char pad_00[0x1ed8];
+};
+class TTribePlayer {                                                                                // 0x59C600
+public:
+    TTribePlayer(C_TribeWorld* w, TWorldEntry* e, int id, char* name, char civ,
+                 int computer, int a7, int a8, int a9, int a10);
+    TTribePlayer(C_TribeWorld* w, TWorldEntry* e, short id, char* name, char civ,
+                 int computer, int a7, int a8, int a9, int a10);
+    TTribePlayer(int fd, C_TribeWorld* w, short id);  // 0x59BC60
+    char pad_00[0x1c34];
+};
+
+class T40E8D0 {
+public:
+    T40E8D0(int a1, int a2, int a3, int a4);
+    virtual ~T40E8D0();
+    void M_40E2B0();
+    char pad_04[0xf70];
+};
+class T55A110 {
+public:
+    T55A110(C_TribeWorld* w, T40E8D0* s);
+    ~T55A110();                   // 0x55A440
+};
+
+struct TWorldPlayerSetup {
+    char names[9][0x41];          // +0x000
+    char types[9];                // +0x249 (0 human, 4 computer)
+    char civs[9];                 // +0x252
+};
+// Tribe world default rates (rdata 0x62C984..0x62C9C8).
+extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
+// CRT, fixed-arity views (so VC6 can merge the stack pops).
+extern int __cdecl fprintf_5FD58E(void* f, const char* fmt);
+extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a);
+extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, char* s);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* c, int* d,
+                                 int* e, int* g, int* h);
+extern long __cdecl time_5FD3A5(long* t);
+extern void* __cdecl localtime_5FD245(long* t);
+extern char* __cdecl asctime_5FD16F(void* tm);
+void __cdecl sub_4BEBD0(int fd, char* buf, int n);
+#include <string.h>
+#include "sim/C_vt62C1E0.hpp"
+class TTribeLoadedPlayer {        // players_4c[i] after slot +0x38
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
+    virtual void Load_070(int fd); // +0x70
+};
+struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0x1050
+
+// 0x5C8790 — destructor: free the script, +0x1F4, +0x298, +0x29C and
+// +0x2A0 objects, then the base world destructor 0x5E2CF0.
+// The destructor symbol carries the address in its class name; the base
+// destructor 0x5E2CF0 comes from a local view of the base world.
+class TWorldBase5E2CF0 {
+public:
+    virtual void v00();
+    ~TWorldBase5E2CF0();          // 0x5E2CF0
+};
+class C_TribeWorld_5C8790 : public TWorldBase5E2CF0 {
+public:
+    ~C_TribeWorld_5C8790();
+};
+MATCH_FUNC(0x5C8790)
+C_TribeWorld_5C8790::~C_TribeWorld_5C8790()
+{
+#ifndef MATCHED_NATIVE
+    C_TribeWorld* w = (C_TribeWorld*)this;
+    if (w->script_1f8) {
+        delete w->script_1f8;
+        w->script_1f8 = 0;
+    }
+    if (w->script_1fc) {
+        delete w->script_1fc;
+        w->script_1fc = 0;
+    }
+    if (w->obj_1f4) {
+        delete w->obj_1f4;
+        w->obj_1f4 = 0;
+    }
+    if (w->obj_298) {
+        delete w->obj_298;
+        w->obj_298 = 0;
+    }
+    if (w->obj_29c) {
+        delete w->obj_29c;
+        w->obj_29c = 0;
+    }
+    if (w->obj_2a0) {
+        delete w->obj_2a0;
+        w->obj_2a0 = 0;
+    }
+#endif
+}
+
+// 0x5C88A0 — slot +0xB0: AI log header (date, players, scenario name or
+// map size / type / victory strings).
+MATCH_FUNC(0x5C88A0)
+void C_TribeWorld::WriteStatus_5C88A0(void* f, int full)
+{
+#ifndef MATCHED_NATIVE
+    char buf[256];
+    long t;
+    if (f && full == 1) {
+        fprintf_5FD58E(f, "\n\n\n*****************************************************\n");
+        time_5FD3A5(&t);
+        fprintf_5FD58E(f, "AI Log file for Game Started %s", asctime_5FD16F(localtime_5FD245(&t)));
+        fprintf_5FD58E(f, "Number Players:          %d\n", player_count_48 - 1);
+        char* scen = ((TTribe6CView*)obj_6c)->scenario_1050;
+        if (scen && strlen(scen)) {
+            fprintf_5FD58E(f, "Scenario:                %s\n", scen);
+            return;
+        }
+        g_6645c4->slot09_41C920(g_6645c4->Get_5BAD70() + 0x2973, buf, 0x100);
+        fprintf_5FD58E(f, "Map Size:                %s\n", buf);
+        g_6645c4->slot09_41C920(g_6645c4->Get_5BAEA0() + 0x296a, buf, 0x100);
+        fprintf_5FD58E(f, "Map Type:                %s\n", buf);
+        g_6645c4->slot09_41C920(g_6645c4->Get_5BAF50() + 0x28a6, buf, 0x100);
+        fprintf_5FD58E(f, "Victory Condition:       %s\n", buf);
+    }
+#endif
+}
+
+// 0x5C8A00 — slot +0x20: flag 1 entries are tribe entries (0x59B830);
+// the rest go to the base 0x5E3740.
+MATCH_FUNC(0x5C8A00)
+void C_TribeWorld::LoadEntry_5C8A00(short id, short flag, void* src)
+{
+#ifndef MATCHED_NATIVE
+    switch (flag)
+    {
+    case 1:
+        entries_54[id] = new TTribeEntry(src);
+        return;
+    }
+    C_vt62D238::LoadEntry_5E3740(id, flag, src);
+#endif
+}
+
+// 0x5C8A90 — slot +0x28: the map (0x599570), then its 0x480AD0.
+MATCH_FUNC(0x5C8A90)
+void C_TribeWorld::LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+#ifndef MATCHED_NATIVE
+    map_34 = (T5E5CF0Map*)new TTribeMap(a1, a2, a3, a4, a5, a6, a7, a8);
+    ((TTribeMap*)map_34)->M_480AD0(a9);
+#endif
+}
+
+// 0x5C8B90 — slot +0x00: init from a text file: base 0x5E3C00, the +0x1F4
+// object by name, the tribe defaults, seven ints, then tr_tree.txt.
+MATCH_FUNC(0x5C8B90)
+char C_TribeWorld::Init_5C8B90(void* f)
+{
+#ifndef MATCHED_NATIVE
+    char name[24];
+    C_vt62D238::Init_5E3C00(f);
+    fscanf_5FE1FC(f, "%s ", name);
+    obj_1f4 = new T5C8FF0Obj(name);
+    field_200 = 0;
+    field_204 = 0;
+    field_208 = 0;
+    field_20c = 0;
+    field_210 = 0;
+    field_214 = 0;
+    field_215 = 0;
+    rate_218[0] = g_62c984;
+    rate_218[1] = g_62c98c;
+    rate_218[2] = g_62c990;
+    rate_218[3] = g_62c988;
+    rate_218[4] = g_62c9bc;
+    rate_218[5] = g_62c9c0;
+    rate_218[6] = g_62c9c4;
+    rate_218[7] = g_62c9c8;
+    field_25c[0] = 2000;
+    field_25c[1] = 2000;
+    field_25c[2] = 2000;
+    field_25c[3] = 2000;
+    field_238[0] = 0;
+    field_238[1] = 0;
+    field_238[2] = 0;
+    field_238[3] = 0;
+    field_238[4] = 0;
+    field_238[5] = 0;
+    field_238[6] = 0;
+    field_238[7] = 0;
+    field_238[8] = 0;
+    fscanf_5FE1FC(f, "%d %d %d %d %d %d %d", &file_26c[0], &file_26c[1], &file_26c[2],
+                  &file_26c[3], &file_26c[4], &file_26c[5], &file_26c[6]);
+    LoadTree_5C8B30("tr_tree.txt");
+#endif
+    return 1;
+}
 
 // 0x5C8D40 — slot +0x30: entries with flag 1 are tribe entries (0x59B870,
 // then their slot +0x04 load with the sprite and sound tables); the rest go
@@ -29,6 +268,591 @@ char C_TribeWorld::LoadEntry_5C8D40(int fd, short id, char flag)
     return C_vt62D238::LoadEntry_030(fd, id, flag);
 }
 
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern int g_64d4c0;
+// Tribe world default rates (rdata 0x62C984..0x62C9C8).
+extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
+class T42D490 { public: int M_42D490(); };
+struct TTribeSimView { char pad_00[0x25c0]; T42D490* obj_25c0; };  // sim_68 +0x25C0
+
+// 0x5C8E00 — slot +0x4C: the map (0x599220) over the sound table.
+MATCH_FUNC(0x5C8E00)
+void C_TribeWorld::LoadMap_5C8E00(int fd, int a2)
+{
+#ifndef MATCHED_NATIVE
+    map_34 = (T5E5CF0Map*)new TTribeMap(fd, sounds_3c, 1);
+#endif
+}
+
+// 0x5C8E70 — slot +0x58: the 0x25C4-byte sim object (0x58AA50).
+MATCH_FUNC(0x5C8E70)
+void C_TribeWorld::LoadSim_5C8E70(int fd, int a2)
+{
+#ifndef MATCHED_NATIVE
+    sim_68 = (T5E5CF0Sim*)new TTribeSim(this, a2);
+#endif
+}
+
+// 0x5C8ED0 — slot +0x110: the +0x6C object (0x5C0BB0).
+MATCH_FUNC(0x5C8ED0)
+void C_TribeWorld::Load6C_5C8ED0(int a1, int a2)
+{
+#ifndef MATCHED_NATIVE
+    obj_6c = (T5E5CF0Obj6C*)new TTribe6C(a1, a2);
+#endif
+}
+
+// 0x5C8F30 — slot +0x10C: the +0x6C object (0x5C0AA0).
+MATCH_FUNC(0x5C8F30)
+void C_TribeWorld::Load6C_5C8F30(int fd)
+{
+#ifndef MATCHED_NATIVE
+    obj_6c = (T5E5CF0Obj6C*)new TTribe6C(fd);
+#endif
+}
+
+// 0x5C8F90 — slot +0x50: the +0x58 object (0x595A90).
+MATCH_FUNC(0x5C8F90)
+void C_TribeWorld::Load58_5C8F90(int fd)
+{
+#ifndef MATCHED_NATIVE
+    field_58 = (int)new TTribe58(fd);
+#endif
+}
+
+// 0x5C8FF0 — slot +0x5C: base load 0x5E43F0, the +0x1F4 object, seven
+// dwords from the file, the +0x29C object, then the tribe defaults.
+// WIP: only diff is the scheduling of the 9-byte memset (+0x28B): the
+// original sets up eax/edx early (as here) but sinks its three stores past
+// the +0x28A store into the epilogue pops. Tried memset at every position
+// (hc_order), &field_28a+1 form; the late form loses the early lea.
+#include <string.h>
+#pragma intrinsic(memset)
+WIP_FUNC(0x5C8FF0)
+void C_TribeWorld::Load_5C8FF0(int fd, int a2, int a3)
+{
+#ifndef MATCHED_NATIVE
+    C_vt62D238::Load_05c(fd, a2, a3);
+    obj_1f4 = new T5C8FF0Obj(fd, this);
+    sub_4BE980(fd, (char*)&file_26c[0], 4);
+    sub_4BE980(fd, (char*)&file_26c[1], 4);
+    sub_4BE980(fd, (char*)&file_26c[2], 4);
+    sub_4BE980(fd, (char*)&file_26c[3], 4);
+    sub_4BE980(fd, (char*)&file_26c[4], 4);
+    sub_4BE980(fd, (char*)&file_26c[5], 4);
+    sub_4BE980(fd, (char*)&file_26c[6], 4);
+    field_238[8] = 0;
+    obj_29c = new T5C8FF0Obj29C(fd, 0);
+    field_200 = 0;
+    field_204 = 0;
+    field_208 = 0;
+    field_20c = 0;
+    field_210 = 0;
+    field_214 = 0;
+    field_215 = 0;
+    rate_218[0] = g_62c984;
+    rate_218[1] = g_62c98c;
+    rate_218[2] = g_62c990;
+    rate_218[3] = g_62c988;
+    rate_218[4] = g_62c9bc;
+    rate_218[5] = g_62c9c0;
+    rate_218[6] = g_62c9c4;
+    rate_218[7] = g_62c9c8;
+    field_25c[0] = 2000;
+    field_25c[1] = 2000;
+    field_25c[2] = 2000;
+    field_25c[3] = 2000;
+    memset(flags_28b, 1, 9);
+    field_238[0] = 0;
+    field_238[1] = 0;
+    field_238[2] = 0;
+    field_238[3] = 0;
+    field_238[4] = 0;
+    field_238[5] = 0;
+    field_238[6] = 0;
+    field_238[7] = 0;
+    field_288 = 0;
+    field_289 = 0;
+    field_294 = 0;
+    field_295 = 0;
+    field_28a = 0;
+#endif
+}
+#pragma function(memset)
+
+// 0x5C9210 — slot +0xC4: forwards to the base load 0x5E4520.
+MATCH_FUNC(0x5C9210)
+char C_TribeWorld::Load_5C9210(char* dir, void* a, void* b)
+{
+    return C_vt62D238::Load_0c4(dir, a, b);
+}
+
+// 0x5C9230 — slot +0xF8: save: base 0x5E7060, the +0x1F4 object, the seven
+// file dwords, then the +0x29C object.
+MATCH_FUNC(0x5C9230)
+void C_TribeWorld::Save_5C9230(int fd)
+{
+#ifndef MATCHED_NATIVE
+    C_vt62D238::Save_5E7060(fd);
+    obj_1f4->Save_58FB0F(fd);
+    sub_4BEBD0(fd, (char*)&file_26c[0], 4);
+    sub_4BEBD0(fd, (char*)&file_26c[1], 4);
+    sub_4BEBD0(fd, (char*)&file_26c[2], 4);
+    sub_4BEBD0(fd, (char*)&file_26c[3], 4);
+    sub_4BEBD0(fd, (char*)&file_26c[4], 4);
+    sub_4BEBD0(fd, (char*)&file_26c[5], 4);
+    sub_4BEBD0(fd, (char*)&file_26c[6], 4);
+    obj_29c->Save_593590(fd);
+#endif
+}
+
+// 0x5C92D0 — slot +0x70: save: the world scripts (flag, 0x40EB90 /
+// 0x55A460), base save 0x5E6A70, the tribe block +0x200..+0x268, two game
+// option bytes, the +0x288 flags, the +0x298 object (0x5BFF00), the nine
+// +0x28B flags, then four game settings as dwords.
+class T5C92D0Script { public: void Save_40EB90(int fd); };
+class T5C92D0Script2 { public: void Save_55A460(int fd); };
+class T5C92D0Obj298 { public: void Save_5BFF00(int fd); };
+MATCH_FUNC(0x5C92D0)
+void C_TribeWorld::Save_5C92D0(int fd, int a2)
+{
+#ifndef MATCHED_NATIVE
+    int has = 0;
+    int v1;
+    int v2;
+    int v3;
+    int v4;
+    char b;
+    if (script_1f8)
+        has = 1;
+    sub_4BEBD0(fd, (char*)&has, 4);
+    if (has) {
+        ((T5C92D0Script*)script_1f8)->Save_40EB90(fd);
+        ((T5C92D0Script2*)script_1fc)->Save_55A460(fd);
+    }
+    C_vt62D238::Save_5E6A70(fd, a2);
+    sub_4BEBD0(fd, (char*)&field_200, 4);
+    sub_4BEBD0(fd, (char*)&field_204, 4);
+    sub_4BEBD0(fd, (char*)&field_208, 4);
+    sub_4BEBD0(fd, (char*)&field_20c, 1);
+    sub_4BEBD0(fd, (char*)&field_210, 4);
+    sub_4BEBD0(fd, (char*)&field_214, 1);
+    sub_4BEBD0(fd, (char*)&field_215, 1);
+    sub_4BEBD0(fd, (char*)&field_216, 1);
+    sub_4BEBD0(fd, (char*)&rate_218[0], 4);
+    sub_4BEBD0(fd, (char*)&rate_218[1], 4);
+    sub_4BEBD0(fd, (char*)&rate_218[2], 4);
+    sub_4BEBD0(fd, (char*)&rate_218[3], 4);
+    sub_4BEBD0(fd, (char*)&rate_218[4], 4);
+    sub_4BEBD0(fd, (char*)&rate_218[5], 4);
+    sub_4BEBD0(fd, (char*)&rate_218[6], 4);
+    sub_4BEBD0(fd, (char*)&rate_218[7], 4);
+    sub_4BEBD0(fd, (char*)&field_238[0], 4);
+    sub_4BEBD0(fd, (char*)&field_238[1], 4);
+    sub_4BEBD0(fd, (char*)&field_238[2], 4);
+    sub_4BEBD0(fd, (char*)&field_238[3], 4);
+    sub_4BEBD0(fd, (char*)&field_238[4], 4);
+    sub_4BEBD0(fd, (char*)&field_238[5], 4);
+    sub_4BEBD0(fd, (char*)&field_238[6], 4);
+    sub_4BEBD0(fd, (char*)&field_238[7], 4);
+    sub_4BEBD0(fd, (char*)&field_238[8], 4);
+    sub_4BEBD0(fd, (char*)&field_25c[0], 4);
+    sub_4BEBD0(fd, (char*)&field_25c[1], 4);
+    sub_4BEBD0(fd, (char*)&field_25c[2], 4);
+    sub_4BEBD0(fd, (char*)&field_25c[3], 4);
+    b = g_6645c4->Get_5BB140();
+    sub_4BEBD0(fd, &b, 1);
+    b = g_6645c4->Get_5BB150();
+    sub_4BEBD0(fd, &b, 1);
+    sub_4BEBD0(fd, &field_288, 1);
+    sub_4BEBD0(fd, &field_289, 1);
+    sub_4BEBD0(fd, &field_294, 1);
+    sub_4BEBD0(fd, &field_295, 1);
+    ((T5C92D0Obj298*)obj_298)->Save_5BFF00(fd);
+    for (int i = 0; i < 9; i++)
+        sub_4BEBD0(fd, &flags_28b[i], 1);
+    v1 = g_6645c4->Get_5BAD50();
+    sub_4BEBD0(fd, (char*)&v1, 4);
+    v2 = g_6645c4->Get9B1_421830();
+    sub_4BEBD0(fd, (char*)&v2, 4);
+    v3 = g_6645c4->Get_5BAD70();
+    sub_4BEBD0(fd, (char*)&v3, 4);
+    v4 = g_6645c4->Get_5BB160();
+    sub_4BEBD0(fd, (char*)&v4, 4);
+#endif
+}
+
+// 0x5C9620 — slot +0x38: load a player: types 1 and 3 are 0x59BC60
+// players, 2 is GAIA (0x5A40D0), the rest go to the base 0x5E4830; then
+// the player's slot +0x70 load.
+MATCH_FUNC(0x5C9620)
+void C_TribeWorld::LoadPlayer_5C9620(int fd, char type, short id)
+{
+#ifndef MATCHED_NATIVE
+    switch ((unsigned char)type)
+    {
+    case 1:
+    case 3:
+        players_4c[id] = (T5E5CF0Player*)new TTribePlayer(fd, this, id);
+        break;
+    case 2:
+        players_4c[id] = (T5E5CF0Player*)new TGaiaPlayer(fd, this, id);
+        break;
+    default:
+        C_vt62D238::LoadPlayer_5E4830(fd, type, id);
+        return;
+    }
+    ((TTribeLoadedPlayer*)players_4c[id])->Load_070(fd);
+#endif
+}
+
+// 0x5C9710 — slot +0x60: player 0 is GAIA (0x5A4350 over entry 0).
+MATCH_FUNC(0x5C9710)
+void C_TribeWorld::InitGaia_5C9710()
+{
+#ifndef MATCHED_NATIVE
+    players_4c[0] = (T5E5CF0Player*)new TGaiaPlayer(this, entries_54[0], 0, "GAIA", 0);
+#endif
+}
+
+// 0x5C9790 — slot +0x64: GAIA's civ (0x5C1A40 / 0x4CEDA0 on the +0x6C
+// object, index 8): copy each master object of the civ entry into player
+// 0's type table (clone when missing, else slot +0x04 copy keeping the
+// +0x56 / +0x14 fields and re-pointing the player's objects of that type
+// via their slot +0x60), then GAIA's 0x59FB00 by the civ value 1..4.
+class T5C9790Type {
+public:
+    virtual void v00();
+    virtual void Copy_004(T5C9790Type* src);
+    virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1c();
+    virtual T5C9790Type* Clone_020();
+    char pad_04[0x10];
+    short s_14;                 // +0x14
+    char pad_16[0x40];
+    char b_56;                  // +0x56
+};
+struct T5C9790TypeId { char pad_00[0x10]; short id_10; };
+class T5C9790Obj {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void SetType_060(T5C9790Type* t);
+    int f04;
+    T5C9790TypeId* type_08;     // +0x08
+};
+struct T5C9790List { int f00; T5C9790Obj** items_4; int count_8; };
+struct T5C9790Entry { char pad_00[0x18]; short count_18; char pad_1a[2]; T5C9790Type** types_1c; char pad_20[8]; char b_28; };
+class T5C9790Player {
+public:
+    char pad_00[0x74];
+    T5C9790Type** types_74;     // +0x74
+    T5C9790List* list_78;       // +0x78
+    char pad_7c[0x25];
+    char b_a1;                  // +0xA1
+    void M_59FB00(int a);
+};
+class T5C9790Civ { public: int M_5C1A40(int i); int M_4CEDA0(int i); };
+MATCH_FUNC(0x5C9790)
+char C_TribeWorld::InitGaia_5C9790()
+{
+#ifndef MATCHED_NATIVE
+    C_vt62D238::M_5E51F0();
+    if (!obj_6c)
+        return 0;
+    if (!players_4c[0])
+        return 0;
+    int civ = ((T5C9790Civ*)obj_6c)->M_5C1A40(8);
+    if (civ < 0)
+        return 1;
+    T5C9790Entry* e = (T5C9790Entry*)entries_54[((T5C9790Civ*)obj_6c)->M_4CEDA0(8)];
+    T5C9790Player* gaia = (T5C9790Player*)players_4c[0];
+    gaia->b_a1 = e->b_28;
+    int n = e->count_18;
+    for (int i = 0; i < n; i++) {
+        T5C9790Type* t = e->types_1c[i];
+        if (!t)
+            continue;
+        if (!gaia->types_74[i]) {
+            gaia->types_74[i] = t->Clone_020();
+        } else {
+            T5C9790List* l = gaia->list_78;
+            if (l) {
+                T5C9790Obj** it = l->items_4;
+                for (int k = l->count_8; k > 0; k--, it++) {
+                    if ((*it)->type_08->id_10 == i)
+                        (*it)->SetType_060(t);
+                }
+            }
+            char b = t->b_56;
+            short s = t->s_14;
+            gaia->types_74[i]->Copy_004(t);
+            t->b_56 = b;
+            t->s_14 = s;
+        }
+    }
+    switch (civ) {
+    case 1: ((T5C9790Player*)players_4c[0])->M_59FB00(0x19); return 1;
+    case 2: ((T5C9790Player*)players_4c[0])->M_59FB00(0x17); return 1;
+    case 3: ((T5C9790Player*)players_4c[0])->M_59FB00(0x18); return 1;
+    case 4: ((T5C9790Player*)players_4c[0])->M_59FB00(0x27); return 1;
+    }
+#endif
+    return 1;
+}
+
+// 0x5C9900 — slot +0x68: players 1.. from the setup block; human (0) and
+// computer (4) players are 0x59C600 objects, the first computer player in a
+// scripted game creates the world scripts (0x5C9A50) first.
+MATCH_FUNC(0x5C9900)
+void C_TribeWorld::InitPlayers_5C9900(TWorldPlayerSetup* setup)
+{
+#ifndef MATCHED_NATIVE
+    int scripts = 0;
+    for (int i = 1; i < player_count_48; i++) {
+        switch (setup->types[i - 1]) {
+        case 0:
+            players_4c[i] = (T5E5CF0Player*)new TTribePlayer(this, entries_54[setup->civs[i - 1]], i,
+                setup->names[i - 1], setup->civs[i - 1], 0, 1, 0, 0, 0);
+            break;
+        case 4:
+            if (!g_64d4c0) {
+                players_4c[i] = (T5E5CF0Player*)new TTribePlayer(this, entries_54[setup->civs[i - 1]], i,
+                    setup->names[i - 1], setup->civs[i - 1], 0, 1, 0, 0, 0);
+            } else {
+                if (!scripts && ((TTribeSimView*)sim_68)->obj_25c0->M_42D490()) {
+                    scripts = 1;
+                    InitScripts_5C9A50();
+                }
+                players_4c[i] = (T5E5CF0Player*)new TTribePlayer(this, entries_54[setup->civs[i - 1]], i,
+                    setup->names[i - 1], setup->civs[i - 1], 1, 1, 0, 0, 0);
+            }
+            break;
+        }
+    }
+#endif
+}
+
+// 0x5C9A50 — create the world's script objects (+0x1F8: 0x40E8D0 with
+// 2500/110/100/8; +0x1FC: 0x55A110 over it), run the 0x5575D0 / 0x54F640
+// setup passes on it, then its 0x40E2B0.
+void __cdecl sub_5575D0(C_TribeWorld* w, T40E8D0* s);
+void __cdecl sub_54F640(C_TribeWorld* w, T40E8D0* s);
+MATCH_FUNC(0x5C9A50)
+void C_TribeWorld::InitScripts_5C9A50()
+{
+#ifndef MATCHED_NATIVE
+    script_1f8 = new T40E8D0(0x9c4, 0x6e, 0x64, 8);
+    script_1fc = new T55A110(this, script_1f8);
+    sub_5575D0(this, script_1f8);
+    sub_54F640(this, script_1f8);
+    script_1f8->M_40E2B0();
+#endif
+}
+
+// 0x5C9E10 — clear the footprint of a new object of `type` for `player`
+// at (x, y): every object on the tiles within 4 of it whose footprint
+// (+0x34/+0x38 radii) overlaps the type's is removed (slot +0x70), or
+// taken off the tile list (0x482670) when `force` or game mode 7; objects
+// of the same type are kept, and unless the object's type has +0x53 set
+// only class 0xF objects at hit points <= 1 (and class 0x1B under type
+// classes 0x27 / 0x34) go.
+#include "sim/C_vt62C1E0.hpp"
+struct T5C9E10Type {
+    char pad_00[0x10];
+    short id_10;                // +0x10
+    char pad_12[4];
+    short cls_16;               // +0x16
+    char pad_18[0x1c];
+    float rx_34;                // +0x34
+    float ry_38;                // +0x38
+    char pad_3c[0x17];
+    char flag_53;               // +0x53
+};
+class T5C9E10Obj {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
+    virtual void Remove_070();  // +0x70
+    int f04;
+    T5C9E10Type* type_08;       // +0x08
+    char pad_0c[0x24];
+    float hp_30;                // +0x30
+    char pad_34[4];
+    float x_38;                 // +0x38
+    float y_3c;                 // +0x3C
+};
+struct T5C9E10Tile {            // 0x1C bytes (map tile)
+    char pad_00[0xd];
+    unsigned char count_0d;     // +0x0D
+    char pad_0e[6];
+    T5C9E10Obj** items_14;      // +0x14
+    char pad_18[4];
+};
+struct T5C9E10Map {
+    char pad_00[8];
+    int width;                  // +0x08
+    int height;                 // +0x0C
+    char pad_10[0x8e8c - 0x10];
+    T5C9E10Tile** rows;         // +0x8E8C
+    void RemoveAt_482670(T5C9E10Tile* t, int i);
+};
+struct T5C9E10Player { char pad_00[0x74]; T5C9E10Type** types_74; };
+MATCH_FUNC(0x5C9E10)
+void C_TribeWorld::ClearFootprint_5C9E10(short player, short type, float x, float y, char force)
+{
+#ifndef MATCHED_NATIVE
+    T5C9E10Type* t = ((T5C9E10Player**)players_4c)[player]->types_74[type];
+    if (!t)
+        return;
+    float rx = t->rx_34;
+    float ry = t->ry_38;
+    if (rx <= 0.0f && ry <= 0.0f)
+        return;
+    short x0 = (short)(x - 4.0f);
+    short y0 = (short)(y - 4.0f);
+    short x1 = (short)(x + 4.0f);
+    short y1 = (short)(y + 4.0f);
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= ((T5C9E10Map*)map_34)->width)
+        x1 = ((T5C9E10Map*)map_34)->width - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= ((T5C9E10Map*)map_34)->height)
+        y1 = ((T5C9E10Map*)map_34)->height - 1;
+    for (short yy = y0; yy <= y1; yy++) {
+        T5C9E10Tile* tile = &((T5C9E10Map*)map_34)->rows[yy][x0];
+        for (short xx = x0; xx <= x1; xx++, tile++) {
+            for (int i = 0; i < tile->count_0d; i++) {
+                T5C9E10Obj* o = tile->items_14[i];
+                T5C9E10Type* ot = o->type_08;
+                if (ot->id_10 == type)
+                    continue;
+                if (!ot->flag_53) {
+                    if ((t->cls_16 == 0x27 || t->cls_16 == 0x34) && ot->cls_16 == 0x1b) {
+                    } else {
+                        if (ot->cls_16 != 0xf)
+                            continue;
+                        if (o->hp_30 > 1.0f)
+                            continue;
+                    }
+                }
+                float orx = ot->rx_34;
+                float ory = ot->ry_38;
+                float dx = o->x_38 - x;
+                float dy = o->y_3c - y;
+                if (dy < 0.0f)
+                    dy = -dy;
+                if (dx < 0.0f)
+                    dx = -dx;
+                if (dx < orx + rx && ory + ry > dy) {
+                    if (!force && g_6645c4->field_1D8 != 7)
+                        o->Remove_070();
+                    else {
+                        ((T5C9E10Map*)map_34)->RemoveAt_482670(tile, i);
+                        i--;
+                    }
+                }
+            }
+        }
+    }
+#endif
+}
+
+// 0x5CA090 — slot +0x74: add player `id` (0x59C600 over the civ entry);
+// type 4 is a computer player.
+MATCH_FUNC(0x5CA090)
+void C_TribeWorld::AddPlayer_5CA090(short id, char civ, char type, int a4, char* name)
+{
+#ifndef MATCHED_NATIVE
+    if (type == 0)
+        players_4c[id] = (T5E5CF0Player*)new TTribePlayer(this, entries_54[(unsigned char)civ], id,
+            name, civ, 0, 1, 0, 0, 0);
+    else if (type == 4)
+        players_4c[id] = (T5E5CF0Player*)new TTribePlayer(this, entries_54[(unsigned char)civ], id,
+            name, civ, 1, 1, 0, 0, 0);
+    else
+        players_4c[id] = (T5E5CF0Player*)new TTribePlayer(this, entries_54[(unsigned char)civ], id,
+            name, civ, 0, 1, 0, 0, 0);
+#endif
+}
+
+// 0x5CA1C0 — slot +0xCC: free the world scripts, base shutdown 0x5E4660,
+// then the +0x298 object (dtor 0x5BFE70).
+MATCH_FUNC(0x5CA1C0)
+void C_TribeWorld::Shutdown_5CA1C0()
+{
+#ifndef MATCHED_NATIVE
+    if (script_1f8) {
+        delete script_1f8;
+        script_1f8 = 0;
+    }
+    if (script_1fc) {
+        delete script_1fc;
+        script_1fc = 0;
+    }
+    C_vt62D238::slot_0cc();
+    if (obj_298) {
+        delete obj_298;
+        obj_298 = 0;
+    }
+#endif
+}
+
+// 0x5CC840 — slot +0xEC: base start 0x5E5A00, clear the +0x288 flags, the
+// per-player attribute defaults (200/200/100/100, +0xE0 100), the world
+// scripts' 0x556D50 pass and each player's 0x5A19A0 when 0x48F970, then
+// the +0x298 object (0x5BFCC0) if missing.
+struct T5CC840Player {
+    char pad_00[0xa8];
+    float* attrs_a8;            // +0xA8
+    int M_48F970();
+    void M_5A19A0();
+};
+class TWorld298Obj { public: TWorld298Obj(C_TribeWorld* w); char pad_00[0x30]; };  // 0x5BFCC0
+void __cdecl sub_556D50(int a, int b, int c);
+MATCH_FUNC(0x5CC840)
+char C_TribeWorld::Start_5CC840(int a1, int a2)
+{
+#ifndef MATCHED_NATIVE
+    char r = C_vt62D238::Start_5E5A00(a1, a2);
+    field_288 = 0;
+    field_289 = 0;
+    field_294 = 0;
+    field_295 = 0;
+    field_28a = 0;
+    int i;
+    for (i = 1; i < player_count_48; i++) {
+        ((T5CC840Player**)players_4c)[i]->attrs_a8[0] = 200.0f;
+        ((T5CC840Player**)players_4c)[i]->attrs_a8[1] = 200.0f;
+        ((T5CC840Player**)players_4c)[i]->attrs_a8[3] = 100.0f;
+        ((T5CC840Player**)players_4c)[i]->attrs_a8[2] = 100.0f;
+        ((T5CC840Player**)players_4c)[i]->attrs_a8[0x38] = 100.0f;
+    }
+    if (script_1f8) {
+        sub_556D50(0, 0, 0);
+        for (i = 1; i < player_count_48; i++)
+            if (((T5CC840Player**)players_4c)[i]->M_48F970())
+                ((T5CC840Player**)players_4c)[i]->M_5A19A0();
+    }
+    if (!obj_298)
+        obj_298 = (TWorld298*)new TWorld298Obj(this);
+    return r;
+#else
+    return 0;
+#endif
+}
+
 // 0x5CE600 — slot +0xD0: base world update 0x5E5CF0, then the +0x298
 // object's 0x5BFF90 when game time advanced (+0xA8 > 0).
 MATCH_FUNC(0x5CE600)
@@ -41,6 +865,128 @@ char C_TribeWorld::Update_5CE600()
     return game_state_29;
 }
 
+
+// Map size index for the game object (0x5BAD80) from the map width.
+// 0x5CED00 — slot +0x80: base 0x5E7710, then the map size index.
+MATCH_FUNC(0x5CED00)
+char C_TribeWorld::Load_5CED00(int a1, int a2)
+{
+    char r = C_vt62D238::Load_5E7710(a1, a2);
+    switch (((T5C9E10Map*)map_34)->width) {
+    case 120: g_6645c4->M_5BAD80(0); break;
+    case 144: g_6645c4->M_5BAD80(1); break;
+    case 168: g_6645c4->M_5BAD80(2); break;
+    case 200: g_6645c4->M_5BAD80(3); break;
+    case 220: g_6645c4->M_5BAD80(4); break;
+    case 240:
+    case 255: g_6645c4->M_5BAD80(5); break;
+    default: g_6645c4->M_5BAD80(3); break;
+    }
+    return r;
+}
+
+// 0x5CEE60 — slot +0x7C: base 0x5E7A00, then the map size index.
+MATCH_FUNC(0x5CEE60)
+char C_TribeWorld::Load_5CEE60(int a1)
+{
+    char r = C_vt62D238::Load_5E7A00(a1);
+    switch (((T5C9E10Map*)map_34)->width) {
+    case 120: g_6645c4->M_5BAD80(0); break;
+    case 144: g_6645c4->M_5BAD80(1); break;
+    case 168: g_6645c4->M_5BAD80(2); break;
+    case 200: g_6645c4->M_5BAD80(3); break;
+    case 220: g_6645c4->M_5BAD80(4); break;
+    case 240:
+    case 255: g_6645c4->M_5BAD80(5); break;
+    default: g_6645c4->M_5BAD80(3); break;
+    }
+    return r;
+}
+
+// 0x5CEFB0 — slot +0xAC: base load 0x5E9D50, a fresh +0x298 object
+// (0x5BFD10 from the file), then for saves newer than 1.14..1.17 the
+// embedded AI scripts: each one is written out as data\load\<name>.per
+// (skipped in game mode 7), or skipped byte by byte when out of memory.
+class TWorld298Load { public: TWorld298Load(int fd, C_TribeWorld* w); char pad_00[0x30]; };  // 0x5BFD10
+extern int g_65e2a8, g_65e2a0, g_65e298, g_65e290;   // "1.14".."1.17" (compared as dwords)
+extern int g_7715e4;                                 // embedded script count
+void __cdecl sub_4BE860(int fd);
+extern void* __cdecl malloc_5F8F80(int n);
+extern void __cdecl free_5F90B0(void* p);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
+extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
+extern int __cdecl fwrite_5FFC19(void* p, int size, int n, void* f);
+extern int __cdecl fclose_5FCD00(void* f);
+MATCH_FUNC(0x5CEFB0)
+void C_TribeWorld::Load_5CEFB0(int fd, int a2, int ver)
+{
+#ifndef MATCHED_NATIVE
+    int has;
+    int x2;
+    char path[0x108];
+    char name[0x108];
+    char buf[0x18c];
+    C_vt62D238::Load_5E9D50(fd, a2, ver);
+    if (obj_298)
+        delete obj_298;
+    obj_298 = (TWorld298*)new TWorld298Load(fd, this);
+    if (ver == g_65e2a8 || ver == g_65e2a0 || ver == g_65e298 || ver == g_65e290)
+        goto done;
+    sub_4BE980(fd, (char*)&has, 4);
+    sub_4BE980(fd, (char*)&x2, 4);
+    if (x2)
+        sub_4BE980(fd, buf, 0x18c);
+    if (has) {
+        sub_4BE980(fd, (char*)&g_7715e4, 4);
+        for (int i = 0; i < g_7715e4; i++) {
+            int size;
+            char c;
+            int len;
+            sub_4BE980(fd, (char*)&len, 4);
+            sub_4BE980(fd, name, len);
+            sub_4BE980(fd, (char*)&size, 4);
+            if (size > 0) {
+                char* data = (char*)malloc_5F8F80(size);
+                if (data) {
+                    sub_4BE980(fd, data, size);
+                    if (g_6645c4->field_1D8 != 7) {
+                        sprintf_5FCE14(path, "data\\load\\%s.per", name);
+                        void* f = fopen_5FCE01(path, "wb");
+                        if (f) {
+                            fwrite_5FFC19(data, 1, size, f);
+                            fclose_5FCD00(f);
+                        }
+                    }
+                    free_5F90B0(data);
+                } else {
+                    for (; size; size--)
+                        sub_4BE980(fd, &c, 1);
+                }
+            }
+        }
+    }
+done:
+    sub_4BE860(fd);
+#endif
+}
+
+// 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
+// game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
+class T4DB790 { public: void M_4DB790(int a, int b); };
+MATCH_FUNC(0x5CF5D0)
+void C_TribeWorld::Timeout_5CF5D0()
+{
+    T4DB790* p = (T4DB790*)g_6645c4->field_149c;
+    if (p) {
+        p->M_4DB790(1, 0);
+        g_6645c4->M_41F8A0();
+    }
+    C_vt62D238::Timeout_5E6850();
+    if (p) {
+        p->M_4DB790(0, 0);
+        g_6645c4->M_41F8A0();
+    }
+}
 
 // sub_5E3100 (VA 0x5E3100, 20 bytes) - member: forwards the byte arg to the
 // pointer at +0x34 (a settings store). Null does nothing.

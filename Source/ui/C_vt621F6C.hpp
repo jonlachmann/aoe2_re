@@ -37,8 +37,12 @@ public:
     void Unlock_45FE10(const char* who);
     void Unlock_45FE10(int who);
     int GetDC_45FE50(int who);
+    int GetDC_45FE50(const char* who);
     void ReleaseDC_45FEA0(int who);
+    void ReleaseDC_45FEA0(const char* who);
     void Fill_460180(int* rect, int color);
+    void Blt_460880(TField20Obj* dst, int x, int y, int* rect, int trans);
+    void SetPixel_460F20(int x, int y, unsigned char color);
     void SetClipBounds_460740(int left, int top, int right, int bottom);
     void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
     void HLine_461370(int x, int y, int len, int color);
@@ -94,7 +98,7 @@ public:
     virtual void slot_11();                                          // +0x2C post-draw
     virtual void slot_12();                                          // +0x30 draw
     virtual void DrawBackground_34(int* rect);                       // +0x34
-    virtual void slot_14();
+    virtual void slot_14(int dx, int dy, int* rect);                 // +0x38 draw offset into rect (0x4A0B10)
     virtual void DrawBackground_3C(int* rect);                       // +0x3C
     virtual void slot_16();
     virtual void slot_17();
@@ -128,16 +132,16 @@ public:
     virtual int slot_45(int x, int y, int ctrl, int shift);          // +0xB4
     virtual void slot_46();
     virtual void slot_47();
-    virtual void slot_48();
+    virtual int slot_48(unsigned a4, int a5);                        // +0xC0 own char handler
     virtual int slot_49(C_vt621F6C* who, int code, int id1, int id2); // +0xC4 child notify
     virtual void slot_50();
     virtual int slot_51(int x, int y);                               // +0xCC point-in-panel test
     virtual void slot_52(int on);                                    // +0xD0 focus
     virtual void slot_53(C_vt621F6C* prev, C_vt621F6C* next);        // +0xD4 tab links
     virtual void slot54_4A1FF0(C_vt621F6C** list, short n);        // +0xD8 link a tab ring
-    virtual void slot_55();
+    virtual unsigned char slot_55(char** text, int* id, int x, int y); // +0xDC help text at point (0x4A21D0)
     virtual void slot_56();
-    virtual void slot_57();
+    virtual int slot_57();                                           // +0xE4 all children ok (0x4A22A0)
     virtual void slot_58();
     virtual void slot_59();
     virtual void slot_60();
@@ -222,10 +226,15 @@ public:
     void M_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg);
     void Draw_4A0A50();           // slot 12 (draw) base body
     void M_4A0AB0(int* a1);
+    void M_4A0B10(int dx, int dy, int* rect); // slot +0x38: draw offset into rect
     void M_4A0BB0(int* rect);       // draw background with +0xF6 set
+    void M_4A0BE0(int dx, int dy, int* rect); // slot +0x40: 0x4A0B10 with +0xF6 set
     void M_4A0C60();
+    void M_4A0C90();              // slot +0x44: present + ValidateRect the +0x24 rect
+    int M_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
     int M_4A1160();               // hold-repeat tick + child slot-19 scan (body in ui/C_pnl_pic.cpp)
     int Resize_4A11F0(int w, int h);
+    int Char_4A15B0(unsigned a4, int a5); // slot +0x5C (char)
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
     int MouseMove_4A1830(int x, int y, int ctrl, int shift);
     int MouseUp_4A19E0(int button, int x, int y, int ctrl, int shift);
@@ -241,9 +250,12 @@ public:
     void M_4A2070(char* a1);
     int Hook_4A2140(int a1, void* a2, int a3); // string lookup, unresolved callee at 0x4A2140
     char* GetString_4A2180(int id);
+    unsigned char HelpAt_4A21D0(char** text, int* id, int x, int y); // slot +0xDC
     void M_4A2280();
+    int AllOk_4A22A0();           // slot +0xE4
     void M_4A22D0();
     void Get_4A22F0(int* out);
+    int M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
 };
 
 class C_vt621F6C_4A0270 {

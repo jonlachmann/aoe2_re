@@ -26,11 +26,33 @@ public:
     char pad_0A[2];
     TListNode* cur_C;                     // +0x0C
 
+    void Dtor_499CC0();
     void DeleteAll_499D10();
+    void FreeNodes_499D50();
     TListNode* AddHead_499D90(TListItem* data);
     void Remove_499DD0(TListItem* data, TListNode* node);
     void MoveAfter_49A0E0(TListItem* data, int index);
 };
+
+// 0x499CC0 — destructor: delete every item, then free the node chain (the
+// original frees each node's successor, never the head node), count = 0.
+MATCH_FUNC(0x499CC0)
+void C_vt621EC8::Dtor_499CC0()
+{
+    vtbl_0 = (void*)0x621ec8;
+    TListNode* n = head_4;
+    while (n) {
+        TListNode* next = n->next_4;
+        delete n->data_0;
+        n = next;
+    }
+    while (head_4) {
+        TListNode* next = head_4->next_4;
+        sub_5F90B0(next);
+        head_4 = next;
+    }
+    count_8 = 0;
+}
 
 // 0x499D10 — delete every item (the nodes are not freed) and empty the list.
 MATCH_FUNC(0x499D10)
@@ -40,6 +62,21 @@ void C_vt621EC8::DeleteAll_499D10()
     while (n) {
         TListNode* next = n->next_4;
         delete n->data_0;
+        n = next;
+    }
+    head_4 = 0;
+    count_8 = 0;
+    cur_C = 0;
+}
+
+// 0x499D50 — free every node (the items are kept) and empty the list.
+MATCH_FUNC(0x499D50)
+void C_vt621EC8::FreeNodes_499D50()
+{
+    TListNode* n = head_4;
+    while (n) {
+        TListNode* next = n->next_4;
+        sub_5F90B0(n);
         n = next;
     }
     head_4 = 0;

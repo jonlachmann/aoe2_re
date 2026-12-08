@@ -103,7 +103,10 @@ public:
     int field_78;                  // +0x78
     char pad_7c[0x8c - 0x7c];      // +0x7C..+0x8C
     int field_8c;                  // +0x8C font
-    char pad_90[0x14c - 0x90];     // +0x90..+0x14C
+    char pad_90[0x140 - 0x90];     // +0x90..+0x140
+    int f140;                      // +0x140 (0x4E68A0 sets 0x13)
+    int f144;                      // +0x144 (0x4E68A0 stores the entry word)
+    char pad_148[0x14c - 0x148];
     int field_14c;                 // +0x14C
     char pad_150[0x158 - 0x150];   // +0x150..+0x158
     TPNL_BTN_PTR(C_tpnl_btn_shape) field_158;   // +0x158 picture shape

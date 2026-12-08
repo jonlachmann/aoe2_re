@@ -1,4 +1,5 @@
 #include "C_vt627428.hpp"
+#include "ui/C_vt6213C0.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt6289FC.hpp"
 #include <math.h>
@@ -183,7 +184,9 @@ public:
     VO531120(18) VO531120(19) VO531120(1a) VO531120(1b) VO531120(1c) VO531120(1d)
     virtual void Vt_78(short id, float v, int z);                   // +0x78
     VO531120(1f) VO531120(20) VO531120(21) VO531120(22) VO531120(23) VO531120(24) VO531120(25) VO531120(26)
-    VO531120(27) VO531120(28) VO531120(29) VO531120(2a) VO531120(2b) VO531120(2c) VO531120(2d) VO531120(2e)
+    VO531120(27) VO531120(28)
+    virtual void* Vt_A4(int a1, float x, float y, float z, int a5); // +0xA4
+    VO531120(2a) VO531120(2b) VO531120(2c) VO531120(2d) VO531120(2e)
     VO531120(2f) VO531120(30) VO531120(31) VO531120(32) VO531120(33) VO531120(34) VO531120(35) VO531120(36)
     VO531120(37) VO531120(38) VO531120(39) VO531120(3a) VO531120(3b) VO531120(3c) VO531120(3d) VO531120(3e)
     VO531120(3f) VO531120(40) VO531120(41) VO531120(42) VO531120(43)
@@ -191,7 +194,9 @@ public:
     virtual void Vt_114(void* unit, int a, int b, int c);           // +0x114
     int F_48F970();
     float M_5A5AD0(int id);
-    char pad_04[0x8c - 4];
+    char pad_04[0x70 - 0x04];
+    int f70;                   // +0x70
+    char pad_74[0x8c - 0x74];
     class Map531550* map_8c;   // +8C
     char pad_90[0x94 - 0x90];
     class Obs531120* obs_94;   // +94
@@ -549,7 +554,10 @@ public:
     short hp_2a;               // +2A
     char pad_2c[0x34 - 0x2c];
     float f34;                 // +0x34 radius
-    char pad_38[0x64 - 0x38];
+    float f38;                 // +0x38 radius
+    char pad_3c[0x44 - 0x3c];
+    float f44;                 // +0x44
+    char pad_48[0x64 - 0x48];
     float rx_64;               // +64
     float ry_68;               // +68
     char pad_6c[0x120 - 0x6c];
@@ -563,7 +571,8 @@ public:
     char pad_130[0x134 - 0x130];
     float field_134;           // +0x134
     float field_138;           // +0x138
-    char pad_13c[0x146 - 0x13c];
+    char pad_13c[0x144 - 0x13c];
+    short f144;                // +0x144
     short field_146;           // +0x146
     char pad_148[0x15c - 0x148];
     short w_15c;               // +0x15C
@@ -574,7 +583,12 @@ public:
     short w_184;               // +0x184
     char pad_186[0x198 - 0x186];
     unsigned char f198;        // +0x198 max count
-    char pad_199[0x1b0 - 0x199];
+    char pad_199[0x19c - 0x199];
+    float f19c;                // +0x19C
+    float f1a0;                // +0x1A0
+    char pad_1a4[0x1a8 - 0x1a4];
+    int f1a8;                  // +0x1A8
+    char pad_1ac[0x1b0 - 0x1ac];
     unsigned char f1b0;        // +0x1B0 stance/mode
     char pad_1b1[0x1bc - 0x1b1];
     int field_1bc;             // +0x1BC
@@ -593,6 +607,8 @@ public:
 };
 
 extern float g_61c598;  // 1.0f
+extern float g_61c588;  // 0.5f
+extern float g_61c950;
 extern float g_61d23c;  // distance threshold
 extern float g_623e70;
 extern float g_621494;
@@ -1043,7 +1059,128 @@ float C_vt627428::M_534700(C_vt627428* a1)
     return v;
 }
 
-// 0x534FB0 — vtable +0x340: scan the master's +0x124 four-byte records for
+// Helpers for 0x534940.
+struct S534940Gfx { char pad_00[0x3c]; float f3c; };
+class S534940Target {
+public:
+    char pad_00[8];
+    void* field_08;               // +0x08 graphic object
+    Owner531120* owner_0C;        // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float f_40;                   // +0x40
+};
+struct S534940Obj { char pad_00[0x44]; float f44; };
+
+extern float g_61cca0;
+extern float g_61c584;
+extern int __cdecl sub_5FCA45();       // rand
+extern int __cdecl sub_5FCA14(float v);
+
+// 0x534940 — vtable +0x338: stance upkeep for a target command. Random
+// wander increments, posture timer, and a per-unit summon loop.
+// WIP: 736 vs 719 bytes. Decoded structure now correct: initial gate on master
+// f10 (+0x10), 0xd/0x36 gates on class_16 (+0x16), 0x49/0x22f also on f10;
+// f19c/f1a0 random arm is `> g_61c584` (r=1 only when both <= 0); mb==0 jumps
+// past the n=k/changed block to the f144 gate; d reuses target's dead arg home
+// [e+4]; fail block shared at 0x53499e. Remaining diff is register allocation:
+// original caches target in ebp (early push ebp) and keeps this in esi, while
+// ours puts target in edi, this in esi, and saves ebp/ebx for late temporaries
+// (push ebx then mov ebp,[esp+0x20]); our frame also uses extra spill slots for
+// mb/tb/d. Tried master-no-cache and const target-local variants; both 736.
+WIP_FUNC(0x534940)
+bool C_vt627428::M_534940(S534940Target* target, int a2)
+{
+    int n = 0;
+    char changed = 0;
+    unsigned char tb;
+    int t, k, d;
+    S534940Target* const tg = target;
+    if (tg) {
+        if (((Master627428*)field_08)->f10 == 0x20f
+            || ((Master627428*)field_08)->f10 == 0x210
+            || ((Master627428*)field_08)->f10 == 0x2c2) {
+            if (field_48 == 2) {
+                ((Owner531120*)owner_0C)->Vt_A4(0x70, x_38, y_3c, field_40, 0);
+                ((Vt531120*)this)->V74();
+                goto fail;
+            }
+        }
+        if (((Master627428*)field_08)->f144 < 0) {
+            int v = ((Master627428*)field_08)->f1a8;
+            if (v < 0 || v >= ((Owner531120*)owner_0C)->f70)
+                return sub_434FB0(tg, a2);
+        }
+        unsigned char mb = ((Master627428*)field_08)->f198;
+        if (mb == 0) {
+            changed = 1;
+            goto gate;
+        }
+        t = sub_5FCA14(*(float*)&field_198);
+        tb = field_19C;
+        if (tb == 0)
+            changed = 1;
+        k = t;
+        if (k > (int)mb)
+            k = (int)mb;
+        d = k - (int)tb;
+        if (((Master627428*)field_08)->class_16 != 0xd) {
+            int r;
+            if (((Master627428*)field_08)->f19c > g_61c584
+                || ((Master627428*)field_08)->f1a0 > g_61c584)
+                r = sub_5FCA45() * 2 / 32767 + 1;
+            else
+                r = 1;
+            k = r;
+            if (k < d)
+                goto lower;
+        }
+        k = d;
+        field_19C = 0;
+        if (((Master627428*)field_08)->f10 == 0x49
+            || ((Master627428*)field_08)->f10 == 0x22f)
+            ((Vt531120*)this)->V170(field_04, field_04, 0x200, 0x258, -1, 0);
+        goto after_n;
+lower:
+        field_168 = 0.05f;
+        field_19C = (char)(field_19C + (char)k);
+after_n:
+        n = k;
+        if (changed) {
+            k--;
+            n = k;
+        }
+gate:
+        if (((Master627428*)field_08)->f144 >= 0 || n > 0) {
+            Owner531120* o = (Owner531120*)tg->owner_0C;
+            if (o->id_9c > 0) {
+                S534940Obj* ob = (S534940Obj*)o->Vt_A4(0x70, tg->x_38, tg->y_3c, tg->f_40, 0);
+                if (ob && ((Master627428*)field_08)->class_16 == 0x36)
+                    ob->f44 = ob->f44 + ob->f44;
+            }
+            if (n > 0) {
+                do {
+                    int r1 = sub_5FCA45();
+                    float fa = (float)((float)r1 * ((Master627428*)field_08)->f19c * g_61cca0
+                                       - ((Master627428*)field_08)->f19c * g_61c588);
+                    int r2 = sub_5FCA45();
+                    float fb = (float)((float)r2 * ((Master627428*)field_08)->f1a0 * g_61cca0
+                                       - ((Master627428*)field_08)->f1a0 * g_61c588);
+                    S534940Gfx* g = (S534940Gfx*)tg->field_08;
+                    float f3 = g->f3c * g_61c588 + tg->f_40;
+                    sub_534C10(tg->x_38, tg->y_3c, f3, a2, fa, fb, 0, tg);
+                    k--;
+                } while (k != 0);
+            }
+        }
+        if (changed && ((Master627428*)field_08)->f144 >= 0)
+            return sub_434FB0(tg, a2);
+    }
+fail:
+    return false;
+}
+
 // kind 4 and report the last one's +2 value as the out a, else the +0x120 byte;
 // the out b is the master's +0x15C word.
 // WIP plateau: a sits in edi (ours) vs esi (original), and the loop bound temp
@@ -1372,8 +1509,8 @@ class T408200Call { public: void M_408200(int a1, int a2, int a3, int a4); };
 class T48CE80Call { public: void Sync_48CE80(); };
 class T52ExploreCall {
 public:
-    int Explore_52AFE0(void* o, unsigned char area, int r, int d);
-    void Unexplore_52B110(void* o, unsigned char area, int r, int d);
+    int Explore_52AFE0(void* p, char area, int r, int d);
+    void Unexplore_52B110(void* p, char area, int r, int d);
 };
 struct T52F850Target {
     char pad_00[0x10];
@@ -1521,41 +1658,6 @@ void C_vt627428::M_532C60(unsigned char v)
         owner_0C->obs_94->M_436FC0(this);
     }
 }
-
-// 0x532EB0 — 0x627844 destructor: vtable store, refresh type pointer
-// (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
-// Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
-#ifndef MATCHED_NATIVE
-class T434860Call { public: void M_434860(); };
-#ifdef MATCHED_NATIVE
-class U_532EB0 {
-public:
-    char pad_00[0x1AC];
-    void M_537C90();
-    ~U_532EB0();
-};
-#else
-class B532EB0 {
-public:
-    virtual void v00();
-    ~B532EB0();
-};
-extern void sub_ThrowDummy();
-B532EB0::~B532EB0() { sub_ThrowDummy(); }
-class U_532EB0 : public B532EB0 {
-public:
-    char pad_04[0x1AC - 4];
-    void M_537C90();
-    ~U_532EB0();
-};
-#endif
-MATCH_FUNC(0x532EB0)
-U_532EB0::~U_532EB0()
-{
-    M_537C90();
-    sub_532F10((C_vt627428*)this, -1.0f);
-}
-#endif
 
 // 0x533A60 — refresh the field_08 type pointer (0x537C90) then forward to the
 // same object's 0x434BF0 with a1.
@@ -1917,19 +2019,20 @@ void C_vt627428::M_52DB00()
 // WIP: argument preloads — original keeps a3/a4 in ecx/edx; ours reorders
 // pushes because the tail call has 4 args. Tried: direct arg use, no locals.
 WIP_FUNC(0x52EA20)
-void C_vt627428::M_52EA20(int a1, void* o, int a3, int a4)
+void C_vt627428::M_52EA20(void* p, char area, int a3, int a4)
 {
     if (field_251) {
         Unit627428* u = (Unit627428*)field_08;
         float s = u->y_38 + u->x_34;
+        int v = (int)s;
         int x = 1;
-        if ((int)s & 1)
+        if (v & 1)
             x = a4;
         if (g_740960)
             x = 0;
-        ((T52ExploreCall*)this)->Explore_52AFE0(o, (unsigned char)a3, a4, x);
+        ((T52ExploreCall*)this)->Explore_52AFE0(p, area, a3, x);
     } else {
-        ((T52ExploreCall*)this)->Explore_52AFE0(o, 1, a3, a4);
+        ((T52ExploreCall*)this)->Explore_52AFE0(p, 1, a3, a4);
     }
 }
 
@@ -1937,21 +2040,440 @@ void C_vt627428::M_52EA20(int a1, void* o, int a3, int a4)
 // WIP: the field_251 test loads cl in ours (original al + separate test); the
 // x87 cast branch also differs in register order. Tried: cache flag in int.
 WIP_FUNC(0x52EA90)
-void C_vt627428::M_52EA90(int a1, void* o, int a3, int a4)
+void C_vt627428::M_52EA90(void* p, char area, int a3, int a4)
 {
     int x;
     if (field_251) {
         Unit627428* u = (Unit627428*)field_08;
         float s = u->y_38 + u->x_34;
-        x = 1;
         if ((int)s & 1)
             x = a4;
+        else
+            x = 1;
         if (g_740960)
             x = 0;
     } else {
         x = a4;
     }
-    ((T52ExploreCall*)this)->Unexplore_52B110(o, (unsigned char)a3, a4, x);
+    ((T52ExploreCall*)this)->Unexplore_52B110(p, area, a3, x);
+}
+
+// 0x532EB0 — 0x627844 destructor: vtable store, refresh type pointer
+// (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
+// Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
+class T434860Call { public: void M_434860(); };
+#ifdef MATCHED_NATIVE
+class U_532EB0 {
+public:
+    char pad_00[0x1AC];
+    void M_537C90();
+    ~U_532EB0();
+};
+#else
+class B532EB0 {
+public:
+    virtual void v00();
+    ~B532EB0();
+};
+extern void sub_ThrowDummy();
+B532EB0::~B532EB0() { sub_ThrowDummy(); }
+class U_532EB0 : public B532EB0 {
+public:
+    char pad_04[0x1AC - 4];
+    void M_537C90();
+    ~U_532EB0();
+};
+#endif
+MATCH_FUNC(0x532EB0)
+U_532EB0::~U_532EB0()
+{
+    M_537C90();
+    sub_532F10((C_vt627428*)this, -1.0f);
+}
+
+// ---- batch 18 (u1): 0x627428 / 0x627844 bodies ----
+extern "C" void* __cdecl sub_5F8FF0(int n, int size);    // calloc
+struct Pair627428 { short type; short amount; };
+class Own530AD0 {
+public:
+    char M_59F980(short idx, float value, int one);
+};
+
+// 0x530AD0 — add `amt` of resource `type` to the carried list at +0x1DC
+// (capacity +0x1E0, count +0x1E2, total +0x1E4, capped at 15).
+// WIP: only the copy loop's SIB operand order differs (original [eax+edx] =
+// index+base for the old-list loads, ours [edx+eax]). Tried: typed Pair* field,
+// (i + p)->x, byte-offset casts, short* i*2 indexing; all give [edx+eax].
+WIP_FUNC(0x530AD0)
+void C_vt627428::M_530AD0(short type, short amt)
+{
+    if (field_1E4 >= 15) {
+        g_6645c4->Notify_40(0x84, owner_0C->id_9c, type, 0, 0);
+        return;
+    }
+    if (field_1E4 + amt > 15)
+        amt = 15 - field_1E4;
+    if (!((Own530AD0*)owner_0C)->M_59F980(type, (float)amt, 1)) {
+        do {
+            if (amt <= 1)
+                return;
+            amt--;
+        } while (!((Own530AD0*)owner_0C)->M_59F980(type, (float)amt, 1));
+    }
+    owner_0C->Vt_78(0x50, owner_0C->M_5A5AD0(type) * amt, 0);
+    if (field_1E2 > 0 && ((Pair627428*)id_1DC)[field_1E2 - 1].type == type) {
+        ((Pair627428*)id_1DC)[field_1E2 - 1].amount += amt;
+        field_1E4 += amt;
+    } else {
+        if (field_1E2 == field_1E0) {
+            Pair627428* p = (Pair627428*)sub_5F8FF0(field_1E0 + 10, 4);
+            if (!p)
+                return;
+            if (id_1DC) {
+                for (short i = 0; i < field_1E0; i++) {
+                    p[i].type = ((Pair627428*)id_1DC)[i].type;
+                    p[i].amount = ((Pair627428*)id_1DC)[i].amount;
+                }
+                sub_5F90B0(id_1DC);
+            }
+            field_1E0 += 10;
+            id_1DC = (short*)p;
+        }
+        ((Pair627428*)id_1DC)[field_1E2].type = type;
+        ((Pair627428*)id_1DC)[field_1E2].amount = amt;
+        field_1E4 += amt;
+        field_1E2++;
+    }
+    field_1EC++;
+}
+
+// 0x531380 — what the unit is carrying: a gather action's resource, else
+// the first carried pair.
+class Obj531380 {
+public:
+    char pad_00[4];
+    short id_4;                // +4
+    int M_547130(short* b, short* c, int d, int e);
+};
+MATCH_FUNC(0x531380)
+int C_vt627428::M_531380(short* b, short* c)
+{
+    *b = -1;
+    *c = 0;
+    Obj531380* o = (Obj531380*)((T406170*)acts_1E8)->M_406170();
+    if (o && o->id_4 == 0x66) {
+        o->M_547130(b, c, 0, 0);
+        return 1;
+    }
+    if (field_1E2 > 0) {
+        *b = *id_1DC;
+        *c = 0;
+        return 1;
+    }
+    return 0;
+}
+
+// 0x531470 — change the terrain under the building now, or defer it to
+// +0x248 while the tile is hidden from the viewing player.
+// WIP: same size, only block order: the original places the shared
+// M_531550 call (reached by the early tests) before the +0x248 store; VC6
+// always emits the store first here. Tried: goto into the else-if block,
+// goto defer/change labels, if/else chains, early returns, fused conditions.
+struct Map531470 {
+    char pad_00[0x8ecd];
+    unsigned char f8ecd;       // +0x8ECD
+    unsigned char f8ece;       // +0x8ECE
+};
+struct World531470 { char pad_00[0x34]; Map531470* map_34; char pad_38[0x4c - 0x38]; class Player531470** players_4c; char pad_50[0x94 - 0x50]; short cur_94; };
+class Vis531470 { public: unsigned char M_5DDB50(int x, int y); };
+class Player531470 {
+public:
+    char pad_00[0x88];
+    Vis531470* vis_88;         // +0x88
+    World531470* world_8c;     // +0x8C
+};
+WIP_FUNC(0x531470)
+void C_vt627428::M_531470(char terrain)
+{
+    if (g_6645c4->field_1D8 == 7 && ((Master627428*)field_08)->f10 != 0x32)
+        return;
+    World531470* w = (World531470*)owner_0C->map_8c;
+    Player531470* p = w->players_4c[w->cur_94];
+    if (terrain == 8 && p != (Player531470*)owner_0C)
+        terrain = 0x1b;
+    unsigned char v;
+    Map531470* m;
+    unsigned char e;
+    if (p == (Player531470*)owner_0C || terrain == 1 || terrain == 0x1c || terrain == 0xe
+        || (v = p->vis_88->M_5DDB50((int)x_38, (int)y_3c)) == 0xf)
+        goto change;
+    m = p->world_8c->map_34;
+    e = m->f8ece;
+    if (m->f8ecd) {
+        if (!e) {
+            M_531550(terrain);
+            return;
+        }
+    } else if (!e && v == 0x80) {
+    change:
+        M_531550(terrain);
+        return;
+    }
+    field_248 = terrain;
+}
+
+// 0x531960 — call 0x52F320 on every kind-0x50 object with +0x21D set whose
+// footprint overlaps ours (tiles scanned with a 5-tile margin).
+struct Tile531960 {
+    char pad_00[0xd];
+    unsigned char count_d;     // +0x0D
+    char pad_0e[0x14 - 0xe];
+    C_vt627428** objs_14;      // +0x14
+    char pad_18[0x1c - 0x18];
+};
+struct Map531960 {
+    char pad_00[8];
+    int width_8;               // +8
+    int height_c;              // +C
+    char pad_10[0x8e8c - 0x10];
+    Tile531960** rows;         // +8E8C
+};
+MATCH_FUNC(0x531960)
+void C_vt627428::M_531960()
+{
+    Unit627428* m = (Unit627428*)field_08;
+    int x0 = (int)(x_38 - m->x_34) - 5;
+    int y0 = (int)(y_3c - m->y_38) - 5;
+    float fx = m->x_34;
+    fx += x_38;
+    int x1 = (int)fx + 5;
+    int y1 = (int)(m->y_38 + y_3c) + 5;
+    Map531960* map = (Map531960*)((World531550*)owner_0C->map_8c)->map_34;
+    int w = map->width_8;
+    int h = map->height_c;
+    Tile531960** rows = map->rows;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= w)
+        x1 = w - 1;
+    if (y1 >= h)
+        y1 = h - 1;
+    for (int y = y0; y <= y1; y++) {
+        for (int x = x0; x <= x1; x++) {
+            Tile531960* t = &rows[y][x];
+            for (int i = 0; i < t->count_d; i++) {
+                C_vt627428* u = t->objs_14[i];
+                Master627428* um = (Master627428*)u->field_08;
+                if (um->kind_4 == 0x50 && u->field_21D) {
+                    float dx = u->x_38 - x_38;
+                    float dy = u->y_3c - y_3c;
+                    if (dx < g_61C584)
+                        dx = -dx;
+                    if (dy < g_61C584)
+                        dy = -dy;
+                    float r = ((Unit627428*)field_08)->x_34;
+                    r += ((Unit627428*)um)->x_34;
+                    if (dx < r && dy < r)
+                        u->M_52F320();
+                }
+            }
+        }
+    }
+}
+
+// 0x532CD0 — 0x627844 constructor: base 0x434740(a1..a5, 0), defaults for
+// +0x170..+0x1A0, then Init 0x532FB0(a1..a5) when a6.
+// WIP: the original zeroes the +0x170 float triple through `lea ecx` and a
+// fresh `xor eax,eax` after the vptr store; ours folds it into ebx stores
+// (same issue as 0x52C930). Tried: plain stores, inline Vec ctor (default,
+// default args, chained), member-init with args, inline Set().
+#ifndef MATCHED_NATIVE
+class B532CD0 {
+public:
+    B532CD0(int a1, int a2, int a3, int a4, int a5, int a6);
+    ~B532CD0();
+    virtual void V00();
+    char pad_04[0x170 - 4];
+};
+struct Vec532CD0 {
+    float x, y, z;
+    Vec532CD0() { z = y = x = 0.0f; }
+};
+class U_532CD0 : public B532CD0 {
+public:
+    Vec532CD0 f170;            // +0x170
+    short f17c; char p17e[2];  // +0x17C
+    int f180;                  // +0x180
+    unsigned char f184; char p185[3];
+    int f188;                  // +0x188
+    float f18c, f190;          // +0x18C
+    unsigned char f194, f195; char p196[2];
+    int f198;                  // +0x198
+    unsigned char f19c, f19d; char p19e[2];
+    int f1a0;                  // +0x1A0
+    U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6);
+    int Init_532FB0(int a1, int a2, int a3, int a4, int a5);
+};
+WIP_FUNC(0x532CD0)
+U_532CD0::U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6)
+    : B532CD0(a1, a2, a3, a4, a5, 0)
+{
+    f18c = -1.0f;
+    f190 = -1.0f;
+    f17c = 0;
+    f180 = 0;
+    f184 = 0;
+    f188 = -1;
+    f194 = 0;
+    f195 = 0;
+    f198 = 0;
+    f19c = 0;
+    f19d = 0;
+    f1a0 = 0;
+    if (a6)
+        Init_532FB0(a1, a2, a3, a4, a5);
+}
+#endif
+
+// 0x532F10 — credit `f` to the owner's resource +0x94 or +0xA0 by the
+// object's class (+0x16 of its master).
+struct Res532F10 { char pad_00[0x94]; float f94; char pad_98[0xa0 - 0x98]; float fa0; };
+struct Own532F10 { char pad_00[0xa8]; Res532F10* res_a8; };
+MATCH_FUNC(0x532F10)
+void __cdecl sub_532F10(C_vt627428* u, float f)
+{
+    switch (((Master627428*)u->field_08)->class_16) {
+    case 2: case 4: case 19: case 20: case 21:
+        ((Own532F10*)u->owner_0C)->res_a8->f94 += f;
+        break;
+    case 0: case 6: case 12: case 13: case 22: case 23: case 24: case 26: case 28:
+    case 35: case 36: case 44: case 45: case 46: case 47: case 50: case 51: case 53:
+    case 54: case 55: case 56: case 57:
+        ((Own532F10*)u->owner_0C)->res_a8->fa0 += f;
+        break;
+    }
+}
+
+// 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
+// attached object of kind 0x46 through 0x5372E0 / 0x537290.
+struct Item537610 {
+    char pad_00[8];
+    Master627428* master_08;   // +0x08
+    void M_5372E0(int* acc, float v);
+    void M_537290(int* acc, float v);
+};
+struct List537610 { Item537610** arr; int count; };
+struct Master537610 { char pad_00[0x140]; float f140; };
+MATCH_FUNC(0x537610)
+void C_vt627428::M_537610()
+{
+    if (field_24 && ((Master537610*)field_08)->f140 > g_61C584) {
+        float v = M_5371A0();
+        if (v > g_61C584) {
+            for (int i = 0; i < ((List537610*)field_24)->count; i++) {
+                Item537610* it = ((List537610*)field_24)->arr[i];
+                if (it->master_08->kind_4 == 0x46)
+                    it->M_5372E0(&field_198, v);
+            }
+        }
+    }
+}
+
+MATCH_FUNC(0x537690)
+void C_vt627428::M_537690()
+{
+    if (field_24 && ((Master537610*)field_08)->f140 > g_61C584) {
+        float v = M_5371A0();
+        if (v > g_61C584) {
+            for (int i = 0; i < ((List537610*)field_24)->count; i++) {
+                Item537610* it = ((List537610*)field_24)->arr[i];
+                if (it->master_08->kind_4 == 0x46)
+                    it->M_537290(&field_198, v);
+            }
+        }
+    }
+}
+
+// 0x5370E0 — vtable +0x9C (0x627844): base 0x408050, then leave the
+// building we are garrisoned in when its owner is a1.
+class T408050Call { public: void M_408050(int a1, int a2); };
+MATCH_FUNC(0x5370E0)
+void C_vt627428::M_5370E0(int a1, int a2)
+{
+    ((T408050Call*)this)->M_408050(a1, a2);
+    if ((unsigned char)a2 && field_20 && field_20->owner_0C->id_9c == a1
+        && ((Master627428*)field_20->field_08)->kind_4 == 0x50) {
+        ((T530460Call*)field_20)->M_530460((AttachUnit627428*)this, -1.0f, -1.0f);
+        if (field_20) {
+            ((AttachUnit627428*)this)->VE4();
+            ((AttachUnit627428*)this)->V70();
+        }
+    }
+}
+
+// 0x537C50 — swap in a private copy of the master (+0x195; 0x537C90 undoes it).
+class MasterCopy537C50 {
+public:
+    virtual void Delete(int flags);
+    virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual MasterCopy537C50* Copy();                          // +0x20
+    char pad_04[0x10 - 4];
+    short f10;                 // +0x10
+};
+MATCH_FUNC(0x537C50)
+int C_vt627428::M_537C50()
+{
+    if (field_195)
+        return 1;
+    MasterCopy537C50* m = ((MasterCopy537C50*)field_08)->Copy();
+    if (!m)
+        return 0;
+    field_08 = m;
+    field_195 = 1;
+    return 1;
+}
+
+// 0x5308A0 — vtable +0x38: when footprint-active (+0x1C) and not cleared
+// (+0x1C4), clear the map cells in the master's radius footprint; run the
+// three-argument 0x436D50 move and, when the footprint guard still holds,
+// stamp and intern the same footprint around the unit tile, store the extent
+// and the 0x160/0x161 nearest-tile bytes, then return the move result.
+// WIP: logic complete, 368 vs 370; only register allocation/scheduling
+// differs (original saves ebx/ebp only inside the second guard and reserves
+// the result float in the push-ecx slot; ours frames 0xC bytes and hoists the
+// map pointer/ebx ahead of the guard). Moving the owner/map declarations
+// inside each guard made it worse (384). Tried: declarations inside guard,
+// direct expression bounds; both keep the hoist. Parked as a plateau.
+struct T5308World { char pad_00[0x34]; C_vt6213C0* map_34; };
+class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
+WIP_FUNC(0x5308A0)
+float C_vt627428::M_5308A0(float a1, float a2, float a3)
+{
+    Master627428* m = (Master627428*)field_08;
+    C_vt6213C0* map = ((T5308World*)owner_0C->map_8c)->map_34;
+    if (field_1c != 0 && field_1c4 == 0) {
+        map->Place_47CB80(
+            (int)(x_38 - m->f34),
+            (int)(y_3c - m->f38),
+            (int)(x_38 + m->f34 - g_61c950),
+            (int)(m->f38 + y_3c - g_61c950));
+    }
+    float r = ((T436D50Call*)this)->M_436D50(a1, a2, a3);
+    if (field_1c != 0 && field_1c4 == 0) {
+        int cx = (int)x_38;
+        int cy = (int)y_3c;
+        int x0 = (int)(x_38 - m->f34);
+        int y0 = (int)(y_3c - m->f38);
+        int x1 = (int)(x_38 + m->f34 - g_61c950);
+        int y1 = (int)(m->f38 + y_3c - g_61c950);
+        map->Place_47C990(cx, cy, x0, y0, x1, y1);
+        field_160 = (char)map->AddExtent_47CDF0(cx, cy, x0, y0, x1, y1);
+        field_161 = (char)((m->f38 + m->f34) * g_61c588 + g_61c588);
+    }
+    return r;
 }
 
 // 0x537F70 — vtable +0x324 (override of 0x408C40): for kinds 122/132/135 set
@@ -2017,4 +2539,3 @@ int C_vt627428::M_538560(float a1, float a2, float a3, int a4, int a5, int a6)
     }
     return ((T436370Call*)this)->M_436370(a1, a2, a3, a4, a5, a6);
 }
-

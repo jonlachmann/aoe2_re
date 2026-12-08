@@ -2,6 +2,24 @@
 #include "sim/C_vt62B5A0.hpp"
 
 
+// 0x595A90 — construct via helper then install vtable 0x62AF98.
+extern char g_vt_62AF98;
+class Tc462500 {
+public:
+    void Other_462500(int a1);
+};
+class Sc595A90 {
+public:
+    Sc595A90* Init_595A90(int a1);
+};
+MATCH_FUNC(0x595A90)
+Sc595A90* Sc595A90::Init_595A90(int a1)
+{
+    ((Tc462500*)this)->Other_462500(a1);
+    *(void**)this = &g_vt_62AF98;
+    return this;
+}
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 

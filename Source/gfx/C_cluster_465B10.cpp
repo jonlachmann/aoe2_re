@@ -1,0 +1,993 @@
+// C_cluster_465B10 — unit formation layout; see the header.
+#include "C_cluster_465B10.hpp"
+#include "matched_mem.h"
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
+extern unsigned g_620978;
+// Inline world accessor (the original evaluates the game pointer before the
+// GetObject argument).
+static inline C_vt62D238* World() { return g_6645c4->field_41c; }
+
+extern void __cdecl sub_5F90B0(void* p);
+
+// 0x465B10 — init: zero every field, vec_30 = (1, 0, 0).
+MATCH_FUNC(0x465B10)
+C_cluster_465B10* C_cluster_465B10::Init_465B10()
+{
+    int zero = 0;
+    *(int*)((char*)this) = zero;
+    *(int*)((char*)this + 4) = zero;
+    *(int*)((char*)this + 8) = zero;
+    *(int*)((char*)this + 0xc) = zero;
+    *(int*)((char*)this + 0x10) = zero;
+    *(int*)((char*)this + 0x14) = zero;
+    *(int*)((char*)this + 0x18) = zero;
+    *(int*)((char*)this + 0x1c) = zero;
+    *(int*)((char*)this + 0x20) = zero;
+    *(int*)((char*)this + 0x24) = zero;
+    *(int*)((char*)this + 0x28) = zero;
+    *(int*)((char*)this + 0x2c) = zero;
+    *(int*)((char*)this + 0x30) = 0x3f800000;
+    *(int*)((char*)this + 0x34) = zero;
+    *(int*)((char*)this + 0x38) = zero;
+    return this;
+}
+
+// 0x465B50 — free the slot array and the table array, zero the counters.
+MATCH_FUNC(0x465B50)
+void C_cluster_465B10::Clear_465B50()
+{
+    if (slots_0c) {
+        sub_5F90B0(slots_0c);
+        slots_0c = 0;
+    }
+    count_04 = 0;
+    cap_08 = 0;
+    cols_14 = 0;
+    rows_18 = 0;
+    if (tables_28) {
+        delete[] tables_28;
+        tables_28 = 0;
+    }
+    field_20 = 0;
+    field_24 = 0;
+}
+
+// 0x465BB0 — slot index of unit id, -1 when not in the layout.
+MATCH_FUNC(0x465BB0)
+int C_cluster_465B10::Find_465BB0(int id)
+{
+    for (int i = 0; i < count_04; i++)
+        if (slots_0c[i].id_00 == id)
+            return i;
+    return -1;
+}
+
+// 0x466430 — box formation (type 4): ranks 3..0 are placed as nested rings
+// (0x468CF0 into the 0x66D7E8 point table), each ring one spacing wider;
+// the grid is the box width, then the group is re-laid (0x4678E0).
+// WIP: logic complete; regs differ (orig g=ebx, rank node=ebp, ours swapped),
+// orig reloads g->spacing_118 for every use and pushes the 0x468CF0 spacing
+// arg via fld/fstp (ours CSEs it into an int temp, +4 frame bytes), and the
+// two 0x468CF0 calls are not tail-merged (800 vs 760 bytes). The goto form
+// gave g in memory / rank in ebp (worse). Real size 760 (size_overrides).
+extern Vector3 g_66d7e8[0x28];
+static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+WIP_FUNC(0x466430)
+int C_cluster_465B10::Box_466430(TFormGroup* g)
+{
+    if (!g || g->count_d0 <= 0)
+        return 0;
+    Vector3 lo;
+    Vector3 hi;
+    lo.y = 0.0f;
+    hi.y = 0.0f;
+    lo.z = lo.x = g->spacing_118 * -0.5f;
+    hi.z = hi.x = g->spacing_118 * 0.5f;
+    for (int k = 0; k < cap_08; k++)
+        slots_0c[k].field_40 = 0;
+    count_04 = 0;
+    for (int r = 3; r >= 0; r--) {
+        C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
+        if (!rk || rk->count_C <= 0)
+            continue;
+        if (count_04 + rk->count_C > cap_08 && !Grow_469340(count_04 + rk->count_C))
+            continue;
+        if (count_04 == 0) {
+            if (rk->count_C == 1) {
+                g_66d7e8[0].x = 0.0f;
+                g_66d7e8[0].y = 0.0f;
+                g_66d7e8[0].z = 0.0f;
+                lo.z = 0.0f;
+                lo.x = 0.0f;
+                hi.z = 0.0f;
+                hi.x = 0.0f;
+            } else {
+                lo.z = lo.x = g->spacing_118 * -0.5f;
+                hi.z = hi.x = g->spacing_118 * 0.5f;
+                Place_468CF0(g, rk->count_C, g_66d7e8, 0x28, &lo, &hi, g->spacing_118);
+            }
+        } else {
+            lo.x -= g->spacing_118;
+            lo.z -= g->spacing_118;
+            hi.x += g->spacing_118;
+            hi.z += g->spacing_118;
+            Place_468CF0(g, rk->count_C, g_66d7e8, 0x28, &lo, &hi, g->spacing_118);
+        }
+        for (int j = 0; j < rk->count_C; j++) {
+            int idx = count_04 + j;
+            slots_0c[idx].id_00 = -1;
+            slots_0c[idx].dir_04 = g_66d7e8[j];
+            VZero(slots_0c[idx].pos_10);
+            VZero(slots_0c[idx].pos_1c);
+            slots_0c[idx].field_28 = g_6645c4->field_41c->world_time_10;
+            slots_0c[idx].field_2c = 0;
+            slots_0c[idx].field_30 = 0;
+            slots_0c[idx].used_34 = 0;
+            slots_0c[idx].field_40 = 1;
+            slots_0c[idx].rank_38 = r;
+            slots_0c[idx].field_3c = -1;
+        }
+        count_04 += rk->count_C;
+    }
+    cols_14 = rows_18 = (int)(hi.x - lo.x);
+    field_24 = 0;
+    type_00 = 4;
+    field_2c = 1;
+    M_467760(0.0f);
+    M_4691A0(g);
+    int t = 0;
+    Layout_4678E0(g, &t, 0);
+    if (t == 0) {
+        Reset_4670E0();
+        Assign_467310(g);
+    }
+    return 1;
+}
+
+// 0x466730 — restore a saved layout (type 6): each record gives the slot's
+// unit, offset and position, then 0x4678E0 re-lays the group.
+MATCH_FUNC(0x466730)
+int C_cluster_465B10::Load_466730(TFormGroup* g, TFormSaved* L, int a3)
+{
+    if (!g || g->count_d0 <= 0 || !L)
+        return 0;
+    if (L->count_00 > cap_08 && !Grow_469340(L->count_00))
+        return 0;
+    for (int k = 0; k < cap_08; k++)
+        slots_0c[k].field_40 = 0;
+    count_04 = 0;
+    cols_14 = -1;
+    rows_18 = -1;
+    type_00 = 6;
+    field_24 = 0;
+    field_2c = 2;
+    TFormRec* recs = L->recs_08;
+    for (int i = 0; i < L->count_00; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(recs[i].id_00);
+        if (u) {
+            slots_0c[i].id_00 = recs[i].id_00;
+            slots_0c[i].dir_04 = recs[i].dir_18;
+            slots_0c[i].pos_10 = recs[i].pos_0c;
+            slots_0c[i].pos_1c = recs[i].pos_0c;
+            slots_0c[i].field_44 = 1;
+            slots_0c[i].field_28 = g_6645c4->field_41c->world_time_10;
+            slots_0c[i].field_2c = 0;
+            slots_0c[i].field_30 = recs[i].field_24;
+            slots_0c[i].used_34 = 1;
+            slots_0c[i].field_40 = 1;
+            slots_0c[i].rank_38 = sub_465770(u, 0);
+            slots_0c[i].field_3c = -1;
+        }
+    }
+    count_04 = L->count_00;
+    int t = 0;
+    Layout_4678E0(g, &t, 0);
+    return 1;
+}
+
+// 0x4668F0 — lay the group's units out as they stand: each slot takes the
+// unit's offset from the group centre and its two positions, then the
+// offsets are clamped to 5.0 (0x4676F0).
+MATCH_FUNC(0x4668F0)
+int C_cluster_465B10::Build_4668F0(TFormGroup* g)
+{
+    if (!g || g->count_d0 <= 0)
+        return 0;
+    if (g->count_d0 > cap_08 && !Grow_469340(g->count_d0))
+        return 0;
+    for (int k = 0; k < cap_08; k++)
+        slots_0c[k].field_40 = 0;
+    count_04 = 0;
+    cols_14 = -1;
+    rows_18 = -1;
+    type_00 = 0;
+    field_24 = 0;
+    field_2c = 3;
+    int* ids = g->ids_d8;
+    for (int i = 0; i < g->count_d0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids[i]);
+        if (u) {
+            slots_0c[i].id_00 = ids[i];
+            slots_0c[i].dir_04 = u->CopyE4_407CB0() - g->Center_04();
+            slots_0c[i].pos_10 = u->CopyE4_407CB0();
+            slots_0c[i].pos_1c = u->CopyE4_407CB0();
+            slots_0c[i].field_44 = 1;
+            slots_0c[i].field_28 = g_6645c4->field_41c->world_time_10;
+            slots_0c[i].field_2c = 0;
+            slots_0c[i].field_30 = 0;
+            slots_0c[i].used_34 = 1;
+            slots_0c[i].field_40 = 1;
+            slots_0c[i].rank_38 = sub_465770(u, 0);
+            slots_0c[i].field_3c = -1;
+        }
+    }
+    count_04 = g->count_d0;
+    Normalize_4676F0(5.0f);
+    if (g->field_f4 == 1)
+        g->flags_fc &= ~g_620978;
+    return 1;
+}
+// 0x466B00 — loose layout (type 5): the 0x4668F0 per-unit slots, then
+// 0x467760(0.5) before the 5.0 clamp (0x4676F0).
+MATCH_FUNC(0x466B00)
+int C_cluster_465B10::Loose_466B00(TFormGroup* g)
+{
+    if (!g || g->count_d0 <= 0)
+        return 0;
+    if (g->count_d0 > cap_08 && !Grow_469340(g->count_d0))
+        return 0;
+    for (int k = 0; k < cap_08; k++)
+        slots_0c[k].field_40 = 0;
+    count_04 = 0;
+    cols_14 = -1;
+    rows_18 = -1;
+    type_00 = 5;
+    field_24 = 0;
+    field_2c = 1;
+    int* ids = g->ids_d8;
+    for (int i = 0; i < g->count_d0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids[i]);
+        if (u) {
+            slots_0c[i].id_00 = ids[i];
+            slots_0c[i].dir_04 = u->CopyE4_407CB0() - g->Center_04();
+            slots_0c[i].pos_10 = u->CopyE4_407CB0();
+            slots_0c[i].pos_1c = u->CopyE4_407CB0();
+            slots_0c[i].field_44 = 1;
+            slots_0c[i].field_28 = g_6645c4->field_41c->world_time_10;
+            slots_0c[i].field_2c = 0;
+            slots_0c[i].field_30 = 0;
+            slots_0c[i].used_34 = 1;
+            slots_0c[i].field_40 = 1;
+            slots_0c[i].rank_38 = sub_465770(u, 0);
+            slots_0c[i].field_3c = -1;
+        }
+    }
+    count_04 = g->count_d0;
+    M_467760(0.5f);
+    Normalize_4676F0(5.0f);
+    return 1;
+}
+// 0x4670E0 — mark every slot free (id -1, unused).
+MATCH_FUNC(0x4670E0)
+void C_cluster_465B10::Reset_4670E0()
+{
+    for (int i = 0; i < cap_08; i++) {
+        slots_0c[i].id_00 = -1;
+        slots_0c[i].used_34 = 0;
+    }
+}
+
+// 0x467110 — give each grid slot a unit (0x46C1B0), filling every row from
+// its centre outwards; uneven grids go through 0x467310.
+extern int g_66d31c[50];
+#pragma intrinsic(memset)
+MATCH_FUNC(0x467110)
+void C_cluster_465B10::Assign_467110(TFormGroup* g, int* mode)
+{
+    if (!g || !mode)
+        return;
+    if (type_00 == 1 || type_00 == 4)
+        return;
+    if (*mode != 1)
+        return;
+    memset(g_66d31c, 0, sizeof(g_66d31c));
+    int n = 0;
+    if (total_10 % cols_14) {
+        Assign_467310(g);
+        return;
+    }
+    for (int r = 0; r < rows_18; r++) {
+        int c = cols_14;
+        int dir;
+        int idx;
+        if (c % 2 == 0) {
+            idx = c * r + c / 2 - 1;
+            dir = 1;
+        } else {
+            idx = c * r + c / 2;
+            dir = -1;
+        }
+        slots_0c[idx].id_00 = g->Pick_46C1B0(&slots_0c[idx].pos_1c, slots_0c[idx].rank_38,
+                                             slots_0c[idx].field_3c, g_66d31c, n);
+        int cnt = 0;
+        slots_0c[idx].used_34 = 1;
+        g_66d31c[n] = slots_0c[idx].id_00;
+        n++;
+        for (int k = 1; k < cols_14; k++) {
+            int j = idx + dir;
+            if (j > (r + 1) * cols_14 - 1)
+                break;
+            if (j < cols_14 * r)
+                break;
+            slots_0c[j].id_00 = g->Pick_46C1B0(&slots_0c[j].pos_1c, slots_0c[j].rank_38,
+                                               slots_0c[j].field_3c, g_66d31c, n);
+            slots_0c[j].used_34 = 1;
+            g_66d31c[n] = slots_0c[j].id_00;
+            n++;
+            dir = -dir;
+            if (++cnt >= 2) {
+                if (dir > 0)
+                    dir++;
+                else
+                    dir--;
+                cnt = 0;
+            }
+        }
+    }
+}
+#pragma function(memset)
+
+// 0x467310 — assign units to slots by nearest pick (0x46C1B0). Two trial
+// passes measure the summed ground distance with and without the first pick
+// fixed; the cheaper one decides how the final assignment pass seeds the
+// taken list (0x66D254).
+// WIP: only diff left is the two ground-distance squares: the original does
+// d.z^2 as `fld [d.z]; fld st(0); fmulp` (ours `fld; fmul [d.z]`). Tried z/x
+// operand orders, float/double Sq helpers, a dz local, inline Len2(x,z)/(v),
+// permute.py: no change.
+extern int g_66d254[50];
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+#pragma intrinsic(memset)
+WIP_FUNC(0x467310)
+void C_cluster_465B10::Assign_467310(TFormGroup* g)
+{
+    if (!g)
+        return;
+    memset(g_66d254, 0, sizeof(g_66d254));
+    float sumA = 0.0f;
+    float sumB = 0.0f;
+    int first = -1;
+    int cntA = 0;
+    int cntB = 0;
+    int n = 0;
+    int i;
+    for (i = 0; i < count_04; i++) {
+        if (!slots_0c[i].field_44 || !slots_0c[i].field_40)
+            continue;
+        int id = g->Pick_46C1B0(&slots_0c[i].pos_1c, slots_0c[i].rank_38,
+                                slots_0c[i].field_3c, g_66d254, n);
+        C_vt61CE24* u = World()->GetObject_5EA420(id);
+        if (id == -1 || !u)
+            continue;
+        Vector3 d;
+        d = slots_0c[i].pos_1c - u->CopyE4_407CB0();
+        g_66d254[n] = u->field_04;
+        n++;
+        sumA += (float)sqrt(d.x * d.x + d.z * d.z);
+        if (first == -1)
+            first = u->field_04;
+        cntA++;
+    }
+    int k = 1;
+    char once = 1;
+    for (i = 0; i < count_04; i++) {
+        if (!slots_0c[i].field_44 || !slots_0c[i].field_40)
+            continue;
+        int id = g->Pick_46C1B0(&slots_0c[i].pos_1c, slots_0c[i].rank_38,
+                                slots_0c[i].field_3c, g_66d254, k);
+        C_vt61CE24* u = World()->GetObject_5EA420(id);
+        if (id == -1 || !u)
+            continue;
+        Vector3 d;
+        d = slots_0c[i].pos_1c - u->CopyE4_407CB0();
+        sumB += (float)sqrt(d.x * d.x + d.z * d.z);
+        if (once == 1) {
+            once = 0;
+            g_66d254[0] = u->field_04;
+        } else {
+            g_66d254[k] = u->field_04;
+            k++;
+        }
+        cntB++;
+    }
+    if (sumA < sumB || cntB < cntA) {
+        k = 0;
+        for (i = 0; i < count_04; i++) {
+            if (!slots_0c[i].field_44 || !slots_0c[i].field_40)
+                continue;
+            slots_0c[i].id_00 = g->Pick_46C1B0(&slots_0c[i].pos_1c, slots_0c[i].rank_38,
+                                               slots_0c[i].field_3c, g_66d254, k);
+            if (slots_0c[i].id_00 == -1)
+                continue;
+            slots_0c[i].used_34 = 1;
+            g_66d254[k] = slots_0c[i].id_00;
+            k++;
+        }
+        return;
+    }
+    g_66d254[0] = first;
+    once = 1;
+    k = 1;
+    for (i = 0; i < count_04; i++) {
+        if (!slots_0c[i].field_44 || !slots_0c[i].field_40)
+            continue;
+        slots_0c[i].id_00 = g->Pick_46C1B0(&slots_0c[i].pos_1c, slots_0c[i].rank_38,
+                                           slots_0c[i].field_3c, g_66d254, k);
+        if (slots_0c[i].id_00 == -1)
+            continue;
+        slots_0c[i].used_34 = 1;
+        if (once == 1) {
+            once = 0;
+            g_66d254[0] = slots_0c[i].id_00;
+        } else {
+            g_66d254[k] = slots_0c[i].id_00;
+            k++;
+        }
+    }
+}
+#pragma function(memset)
+
+// 0x4676F0 — clamp every used slot's +0x04 vector to length `len`.
+MATCH_FUNC(0x4676F0)
+void C_cluster_465B10::Normalize_4676F0(float len)
+{
+    for (int i = 0; i < count_04; i++) {
+        TFormVec* v = &slots_0c[i].dir_04;
+        float z = v->z;
+        float y = v->y;
+        float x = v->x;
+        float m = (float)sqrt(x * x + y * y + z * z);
+        if (m > len) {
+            float f = len / m;
+            v->x *= f;
+            v->y *= f;
+            v->z *= f;
+        }
+    }
+}
+
+
+// 0x467760 — shift every slot's offset x so the largest one sits at -pad.
+MATCH_FUNC(0x467760)
+void C_cluster_465B10::M_467760(float pad)
+{
+    float m = 0.0f;
+    int i;
+    for (i = 0; i < count_04; i++) {
+        if (m < slots_0c[i].dir_04.x)
+            m = slots_0c[i].dir_04.x;
+    }
+    for (i = 0; i < count_04; i++)
+        slots_0c[i].dir_04.x -= m + pad;
+}
+
+// 0x4677C0 — refill dead or empty slots: each active slot whose unit is
+// gone (or below 1 hp) picks a new one (0x46C330), stealing it from any
+// other slot that held it; picks are collected in 0x66CF30.
+extern int g_66cf30[];
+extern int g_66d250;
+static inline float UnitHp(C_vt61CE24* u) { return *(float*)((char*)u + 0x30); }
+MATCH_FUNC(0x4677C0)
+void C_cluster_465B10::Refill_4677C0(TFormGroup* g)
+{
+    if (!g)
+        return;
+    g_66d250 = 0;
+    for (int i = 0; i < count_04; i++) {
+        if (slots_0c[i].field_40 == 0)
+            continue;
+        C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[i].id_00);
+        if (slots_0c[i].id_00 != -1 && u && !(UnitHp(u) < 1.0f))
+            continue;
+        int id = g->Pick_46C330(&slots_0c[i].pos_1c, slots_0c[i].rank_38, g_66cf30, g_66d250,
+                                this, slots_0c[i].field_30);
+        if (id == -1) {
+            slots_0c[i].id_00 = id;
+            slots_0c[i].used_34 = 0;
+            continue;
+        }
+        int j = Find_465BB0(id);
+        if (j != -1) {
+            slots_0c[j].id_00 = -1;
+            slots_0c[j].used_34 = 0;
+        }
+        slots_0c[i].id_00 = id;
+        slots_0c[i].used_34 = 1;
+        g_66cf30[g_66d250++] = slots_0c[i].id_00;
+    }
+}
+
+// 0x467D60 — place slot `idx` once: its offset (rotated by `rot` unless
+// mode is 2 or 3) is added to `center` for both positions, which are then
+// clamped into the map (0x4655B0).
+extern void __cdecl sub_4655B0(Vector3* p);
+MATCH_FUNC(0x467D60)
+int C_cluster_465B10::Place_467D60(int a1, Matrix3* rot, Vector3* center, int idx, int a5, int a6,
+                                   int mode)
+{
+    if (idx < 0 || idx >= count_04)
+        return 0;
+    if (slots_0c[idx].field_44 == 1)
+        return 1;
+    Vector3 off;
+    off.x = 0.0f;
+    off.y = 0.0f;
+    off.z = 0.0f;
+    if (mode == 2 || mode == 3)
+        off = slots_0c[idx].dir_04;
+    else
+        off = rot->Mul_487670(slots_0c[idx].dir_04);
+    slots_0c[idx].pos_10 = *center + off;
+    slots_0c[idx].pos_1c = *center + off;
+    slots_0c[idx].field_44 = 1;
+    slots_0c[idx].field_28 = g_6645c4->field_41c->world_time_10;
+    sub_4655B0(&slots_0c[idx].pos_10);
+    sub_4655B0(&slots_0c[idx].pos_1c);
+    return 1;
+}
+
+// 0x467EB0 — for each slot table, store the smallest 0x128 value (unit
+// range/speed) of the units it lists.
+MATCH_FUNC(0x467EB0)
+void C_cluster_465B10::MinRange_467EB0()
+{
+    for (int t = 0; t < field_24; t++) {
+        tables_28[t].min_0c = 3.4028235e38f;
+        for (int j = 0; j < tables_28[t].count; j++) {
+            C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[tables_28[t].Get_465920(j)].id_00);
+            if (u) {
+                float m = tables_28[t].min_0c;
+                if (u->F_474800() < m)
+                    tables_28[t].min_0c = u->F_474800();
+            }
+        }
+    }
+}
+
+// 0x467F70 — write the layout: header, every slot's fields, the grid
+// counters, the slot tables (0x4659D0) and the trailing vector.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x467F70)
+void C_cluster_465B10::Save_467F70(int fd)
+{
+    sub_4BEBD0(fd, this, 4);
+    sub_4BEBD0(fd, &count_04, 4);
+    int i;
+    for (i = 0; i < count_04; i++) {
+        sub_4BEBD0(fd, &slots_0c[i].id_00, 4);
+        sub_4BEBD0(fd, &slots_0c[i].dir_04, 12);
+        sub_4BEBD0(fd, &slots_0c[i].pos_1c, 12);
+        sub_4BEBD0(fd, &slots_0c[i].field_28, 4);
+        sub_4BEBD0(fd, &slots_0c[i].field_2c, 4);
+        sub_4BEBD0(fd, &slots_0c[i].field_30, 4);
+        sub_4BEBD0(fd, &slots_0c[i].pos_10, 12);
+        sub_4BEBD0(fd, &slots_0c[i].used_34, 4);
+        sub_4BEBD0(fd, &slots_0c[i].rank_38, 4);
+        sub_4BEBD0(fd, &slots_0c[i].field_40, 4);
+        sub_4BEBD0(fd, &slots_0c[i].field_3c, 4);
+    }
+    sub_4BEBD0(fd, &total_10, 4);
+    sub_4BEBD0(fd, &cols_14, 4);
+    sub_4BEBD0(fd, &rows_18, 4);
+    sub_4BEBD0(fd, &field_1c, 4);
+    sub_4BEBD0(fd, &field_20, 4);
+    for (i = 0; i < field_20; i++)
+        tables_28[i].Save_4659D0(fd);
+    sub_4BEBD0(fd, &field_2c, 4);
+    sub_4BEBD0(fd, &field_24, 4);
+    sub_4BEBD0(fd, &vec_30, 12);
+}
+
+// 0x468110 — read the layout back (0x467F70 format), with the fields that
+// older data versions (g_6611fc) lacked defaulted and the dropped ones
+// skipped; slot tables come from 0x465A20.
+extern int __cdecl sub_4BE980(int fd, void* buf, int n);
+extern float g_6611fc;                     // data file version
+MATCH_FUNC(0x468110)
+void C_cluster_465B10::Load_468110(int fd)
+{
+    int skipA;
+    int skipB;
+    int skipC;
+    int skipD;
+    Vector3 skipV;
+    sub_4BE980(fd, this, 4);
+    sub_4BE980(fd, &count_04, 4);
+    if (count_04 > 0) {
+        if (!Grow_469340(count_04))
+            return;
+        for (int i = 0; i < count_04; i++) {
+            sub_4BE980(fd, &slots_0c[i].id_00, 4);
+            sub_4BE980(fd, &slots_0c[i].dir_04, 12);
+            sub_4BE980(fd, &slots_0c[i].pos_1c, 12);
+            sub_4BE980(fd, &slots_0c[i].field_28, 4);
+            sub_4BE980(fd, &slots_0c[i].field_2c, 4);
+            sub_4BE980(fd, &slots_0c[i].field_30, 4);
+            if (g_6611fc >= 9.74f && g_6611fc <= 10.1f) {
+                sub_4BE980(fd, &skipA, 4);
+                sub_4BE980(fd, &skipA, 4);
+            }
+            if (g_6611fc >= 9.75f) {
+                if (g_6611fc < 10.11f) {
+                    sub_4BE980(fd, &skipB, 4);
+                    skipV.x = 0.0f;
+                    skipV.y = 0.0f;
+                    skipV.z = 0.0f;
+                    sub_4BE980(fd, &skipV, 12);
+                }
+                if (g_6611fc < 9.97f)
+                    sub_4BE980(fd, &skipC, 4);
+            }
+            if (g_6611fc >= 9.76f) {
+                sub_4BE980(fd, &slots_0c[i].pos_10, 12);
+            } else {
+                VZero(slots_0c[i].pos_10);
+            }
+            if (g_6611fc >= 9.78f)
+                sub_4BE980(fd, &slots_0c[i].used_34, 4);
+            else
+                slots_0c[i].used_34 = 0;
+            if (g_6611fc >= 9.86f) {
+                sub_4BE980(fd, &slots_0c[i].rank_38, 4);
+                sub_4BE980(fd, &slots_0c[i].field_40, 4);
+            } else {
+                slots_0c[i].rank_38 = -1;
+                slots_0c[i].field_40 = 0;
+            }
+            if (g_6611fc >= 9.97f && g_6611fc <= 10.1f)
+                sub_4BE980(fd, &skipD, 4);
+            if (g_6611fc >= 10.75f)
+                sub_4BE980(fd, &slots_0c[i].field_3c, 4);
+            else
+                slots_0c[i].field_3c = -1;
+        }
+    }
+    sub_4BE980(fd, &total_10, 4);
+    sub_4BE980(fd, &cols_14, 4);
+    sub_4BE980(fd, &rows_18, 4);
+    if (g_6611fc >= 9.81f)
+        sub_4BE980(fd, &field_1c, 4);
+    else
+        field_1c = 0;
+    if (g_6611fc >= 9.88f) {
+        int n;
+        sub_4BE980(fd, &n, 4);
+        if (n > 0) {
+            if (!Resize_4694B0(n))
+                return;
+            for (int j = 0; j < n; j++)
+                tables_28[j].Load_465A20(fd);
+        }
+    }
+    if (g_6611fc >= 9.96f) {
+        if (g_6611fc < 10.03f) {
+            int old;
+            sub_4BE980(fd, &old, 4);
+            field_2c = 0;
+        } else {
+            sub_4BE980(fd, &field_2c, 4);
+        }
+        sub_4BE980(fd, &field_24, 4);
+    } else {
+        field_2c = 0;
+        field_24 = rows_18;
+    }
+    if (g_6611fc == 10.13f) {
+        int old2;
+        sub_4BE980(fd, &old2, 4);
+    }
+    if (g_6611fc >= 10.58f)
+        sub_4BE980(fd, &vec_30, 12);
+}
+
+// 0x468530 — stamp +0x2C of every occupied slot.
+MATCH_FUNC(0x468530)
+void C_cluster_465B10::SetStamp_468530(int v)
+{
+    for (int i = 0; i < count_04; i++) {
+        if (slots_0c[i].id_00 != -1)
+            slots_0c[i].field_2c = v;
+    }
+}
+
+// 0x468CF0 — spread n points round the lo..hi square (x/z): fixed layouts
+// for 1..8, else walk the perimeter from (hi.x, lo.z) in steps of
+// perimeter/n, widening the square first when n * spacing exceeds it.
+// (The side-0 corner overflow is measured on z for the new x: original.)
+// WIP: logic and switch layout complete, arithmetic order matches. Left:
+// the original pushes ebx/esi/edi before the n-switch (every case pops
+// them), ours pushes ebx/edi only on the perimeter path, shifting every
+// [esp+x]; ours keeps `carry` in an x87 register (orig: memory, arg3 slot,
+// copied with an integer mov in side 2); the loop pointer is biased to
+// pts[i].z (orig pts[i-1].z). Tried pointer walk, Vector3 carry, default:
+// label, arm swaps, permute.py: no change.
+WIP_FUNC(0x468CF0)
+int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, Vector3* lo,
+                                    Vector3* hi, float spacing)
+{
+    if (n > max || !pts || n <= 0)
+        return 0;
+    float w = hi->x - lo->x;
+    float perim = w * 4.0f;
+    float fn = (float)n;
+    float step = perim / fn;
+    float need = fn * spacing;
+    if (need > perim) {
+        float h = (need * 0.25f - w) * 0.5f;
+        lo->x -= h;
+        lo->z -= h;
+        hi->x += h;
+        hi->z += h;
+        step = need / fn;
+    }
+    switch (n) {
+    case 1:
+        pts[0].x = hi->x;
+        pts[0].z = (lo->z + hi->z) * 0.5f;
+        return 1;
+    case 2:
+        pts[0].x = hi->x;
+        pts[0].z = (hi->z + lo->z) * 0.5f;
+        pts[1].x = lo->x;
+        pts[1].z = (hi->z + lo->z) * 0.5f;
+        return 1;
+    case 3:
+        pts[0].x = hi->x;
+        pts[0].z = lo->z;
+        pts[1].x = hi->x;
+        pts[1].z = hi->z;
+        pts[2].x = lo->x;
+        pts[2].z = (hi->z + lo->z) * 0.5f;
+        return 1;
+    case 4:
+        pts[0].x = hi->x;
+        pts[0].z = lo->z;
+        pts[1].x = hi->x;
+        pts[1].z = hi->z;
+        pts[2].x = lo->x;
+        pts[2].z = lo->z;
+        pts[3].x = lo->x;
+        pts[3].z = hi->z;
+        return 1;
+    case 5:
+        pts[0].x = hi->x;
+        pts[0].z = lo->z;
+        pts[1].x = hi->x;
+        pts[1].z = (hi->z + lo->z) * 0.5f;
+        pts[2].x = hi->x;
+        pts[2].z = hi->z;
+        pts[3].x = lo->x;
+        pts[3].z = lo->z;
+        pts[4].x = lo->x;
+        pts[4].z = hi->z;
+        return 1;
+    case 6:
+        pts[0].x = hi->x;
+        pts[0].z = lo->z;
+        pts[1].x = hi->x;
+        pts[1].z = (hi->z + lo->z) * 0.5f;
+        pts[2].x = hi->x;
+        pts[2].z = hi->z;
+        pts[3].x = lo->x;
+        pts[3].z = lo->z;
+        pts[4].x = lo->x;
+        pts[4].z = (hi->z + lo->z) * 0.5f;
+        pts[5].x = lo->x;
+        pts[5].z = hi->z;
+        return 1;
+    case 7:
+        pts[0].x = hi->x;
+        pts[0].z = lo->z;
+        pts[1].x = hi->x;
+        pts[1].z = (hi->z + lo->z) * 0.5f;
+        pts[2].x = hi->x;
+        pts[2].z = hi->z;
+        pts[3].x = (lo->x + hi->x) * 0.5f;
+        pts[3].z = lo->z;
+        pts[4].x = (lo->x + hi->x) * 0.5f;
+        pts[4].z = hi->z;
+        pts[5].x = lo->x;
+        pts[5].z = lo->z;
+        pts[6].x = lo->x;
+        pts[6].z = hi->z;
+        return 1;
+    case 8:
+        pts[0].x = hi->x;
+        pts[0].z = lo->z;
+        pts[1].x = hi->x;
+        pts[1].z = (hi->z + lo->z) * 0.5f;
+        pts[2].x = hi->x;
+        pts[2].z = hi->z;
+        pts[3].x = (lo->x + hi->x) * 0.5f;
+        pts[3].z = lo->z;
+        pts[4].x = (lo->x + hi->x) * 0.5f;
+        pts[4].z = hi->z;
+        pts[5].x = lo->x;
+        pts[5].z = lo->z;
+        pts[6].x = lo->x;
+        pts[6].z = (hi->z + lo->z) * 0.5f;
+        pts[7].x = lo->x;
+        pts[7].z = hi->z;
+        return 1;
+    }
+    pts[0].x = hi->x;
+    pts[0].z = lo->z;
+    int side = 0;
+    float carry = 0.0f;
+    for (int i = 1; i < n; i++) {
+        switch (side) {
+        case 0:
+            if (step + pts[i - 1].z >= hi->z) {
+                side = 1;
+                carry = hi->z - (step - (hi->z - pts[i - 1].z));
+                pts[i].x = carry;
+                pts[i].z = hi->z;
+            } else {
+                pts[i].x = hi->x;
+                pts[i].z = step + pts[i - 1].z;
+            }
+            break;
+        case 1: {
+            float x = pts[i - 1].x - step;
+            if (x <= lo->x) {
+                side = 2;
+                pts[i].z = hi->z - (step - (pts[i - 1].x - lo->x));
+                pts[i].x = lo->x;
+            } else {
+                pts[i].x = x;
+                pts[i].z = hi->z;
+            }
+            break;
+        }
+        case 2:
+            if (pts[i - 1].z - step <= lo->z) {
+                side = 3;
+                pts[i].x = carry;
+                pts[i].z = lo->z;
+            } else {
+                pts[i].x = lo->x;
+                pts[i].z = pts[i - 1].z - step;
+            }
+            break;
+        case 3: {
+            float x = pts[i - 1].x - step;
+            if (x <= lo->x) {
+                side = 4;
+                pts[i].x = hi->x;
+                pts[i].z = lo->z;
+            } else {
+                pts[i].x = x;
+                pts[i].z = lo->z;
+            }
+            break;
+        }
+        default:
+            pts[i] = pts[0];
+            break;
+        }
+    }
+    return 1;
+}
+
+// 0x4691A0 — group the slots by offset x (within 1e-7) into rows and build
+// one slot table per row (0x465AE0/0x465940/0x4659A0), growing the table
+// array first (0x4694B0).
+// WIP: one diff left: the found-row re-test after `break` is `cmp k,n; jl`
+// in the original, ours `cmp n,k; jg` (from `n > k`). Writing `k < n` /
+// `k >= n` fixes it but flips `&tables_28[t]` in the second loop to
+// `mov ecx,ebx; add ecx,tbl` (9 lines). Tried store orders, function-scope
+// t/j/k in every order, permute.py (x2): no combination fixes both.
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+WIP_FUNC(0x4691A0)
+int C_cluster_465B10::M_4691A0(TFormGroup* g)
+{
+    float keys[50];
+    int n;
+    int i;
+    int cnt[50];
+    int lists[50][50];
+    n = 0;
+    for (i = 0; i < count_04; i++) {
+        int k;
+        for (k = 0; k < n; k++) {
+            if (fabs(keys[k] - slots_0c[i].dir_04.x) < 0.0000001) {
+                lists[k][cnt[k]++] = i;
+                break;
+            }
+        }
+        if (n > k)
+            continue;
+        keys[n] = slots_0c[i].dir_04.x;
+        lists[n][0] = i;
+        cnt[n] = 1;
+        n++;
+    }
+    if (n > field_20 && !Resize_4694B0(n))
+        return 0;
+    field_24 = n;
+    for (int t = 0; t < field_24; t++) {
+        tables_28[t].Reset_465AE0();
+        tables_28[t].Init_465940(cnt[t], t);
+        for (int j = 0; j < cnt[t]; j++)
+            tables_28[t].Set_4659A0(j, lists[t][j]);
+    }
+    return 1;
+}
+
+// 0x469340 — grow the slot array to n records (fresh ones free), copying
+// the used slots over.
+MATCH_FUNC(0x469340)
+int C_cluster_465B10::Grow_469340(int n)
+{
+    if (n <= 0 || cap_08 >= n)
+        return 0;
+    TFormSlot* p = (TFormSlot*)operator new(n * sizeof(TFormSlot));
+    if (!p)
+        return 0;
+    int i;
+    for (i = 0; i <= n - 1; i++) {
+        p[i].id_00 = -1;
+        VZero(p[i].dir_04);
+        VZero(p[i].pos_10);
+        VZero(p[i].pos_1c);
+        p[i].field_28 = 0;
+        p[i].field_2c = 0;
+        p[i].field_30 = 0;
+        p[i].used_34 = 0;
+        p[i].rank_38 = -1;
+        p[i].field_3c = -1;
+        p[i].field_40 = 0;
+        p[i].field_44 = 0;
+    }
+    i = 0;
+    if (slots_0c) {
+        for (; i < count_04; i++) {
+            TFormSlot* s = &slots_0c[i];
+            p[i].id_00 = s->id_00;
+            p[i].dir_04 = s->dir_04;
+            p[i].pos_10 = s->pos_10;
+            p[i].pos_1c = s->pos_1c;
+            p[i].field_28 = s->field_28;
+            p[i].field_2c = s->field_2c;
+            p[i].field_30 = s->field_30;
+            p[i].used_34 = s->used_34;
+            p[i].rank_38 = s->rank_38;
+            p[i].field_3c = s->field_3c;
+            p[i].field_40 = s->field_40;
+        }
+        sub_5F90B0(slots_0c);
+    }
+    slots_0c = p;
+    cap_08 = n;
+    return 1;
+}
+
+// 0x4694B0 — grow the slot-table array to n tables.
+MATCH_FUNC(0x4694B0)
+int C_cluster_465B10::Resize_4694B0(int n)
+{
+    if (n <= 0 || field_20 >= n)
+        return 0;
+    TFormTable* t = new TFormTable[n];
+    if (!t)
+        return 0;
+    if (tables_28)
+        delete[] tables_28;
+    tables_28 = t;
+    field_20 = n;
+    return 1;
+}

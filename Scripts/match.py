@@ -135,6 +135,12 @@ def find_symbol(funcs, va):
         name = bare.split("@", 1)[0]
         if re.search(tag + r"(?![0-9A-F])", name, re.I):
             hits.append(n)
+    if len(hits) > 1:
+        # A dtor named after its address (T_4371D0) also tags the
+        # compiler-generated deleting dtors (??_E/??_G): prefer the real one.
+        real = [n for n in hits if not n.startswith(("??_E", "??_G"))]
+        if len(real) == 1:
+            return real[0]
     return hits[0] if len(hits) == 1 else (None if not hits else hits)
 
 
@@ -203,7 +209,8 @@ def check(cpp, catalog, diff):
 
 
 def load_catalog():
-    cat = {f["address"]: f for f in json.load(open(CATALOG))["functions"]}
+    skip = {int(a, 16) for a in json.load(open(os.path.join(ROOT, "data", "not_functions.json")))["fragments"]}
+    cat = {f["address"]: f for f in json.load(open(CATALOG))["functions"] if f["address"] not in skip}
     # data/size_overrides.json: {"0xADDR": real_size} for catalog entries that
     # stop short of the real body (measured from the asm, e.g. next real start)
     ov = os.path.join(ROOT, "data", "size_overrides.json")

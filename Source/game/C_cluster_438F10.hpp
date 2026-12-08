@@ -32,6 +32,25 @@ struct R438FD0Data {
     unsigned char field_10;       // +0x10
 };
 
+// 16-byte GUID compared field by field by 0x4396F0.
+struct G4396F0 {
+    unsigned long d1;             // +0x00
+    unsigned short d2;            // +0x04
+    unsigned short d3;            // +0x06
+    unsigned char d4[8];          // +0x08
+};
+
+// 0xE48-byte saved-game file header (read 0x439840, written 0x439620).
+struct R439840Hdr {
+    G4396F0 guid_0;               // +0x000 game GUID
+    int field_10;                 // +0x010 version (0x11)
+    int field_14;                 // +0x014
+    int field_18;                 // +0x018 valid flag (0x439780)
+    char name_1c[0x58c - 0x1c];   // +0x01C file name
+    int field_58c;                // +0x58C
+    char pad_590[0xe48 - 0x590];
+};
+
 class C_cluster_438F10 {
 public:
     char pad_00[0xE54];
@@ -43,4 +62,17 @@ public:
     void M_438FD0(char* dst, R438FD0Data* src);
     void Scan_439030();
     char* Dir_439610();
+    void GetName_4393A0(int i, char* out);
+    void Default_439410(R439840Hdr* h);
+    int FindGuid_439460(G4396F0* guid, int v, char* out);
+    int FindText_439530(char* text, int v, char* out);
+    int Save_439620(R439840Hdr* h, char* name);
+    int GuidEq_4396F0(G4396F0* a, G4396F0* b);
+    int FindValid_439780(G4396F0* guid, char* out);
+    int Load_439840(R439840Hdr* h, char* name);
+    int Load_439C90(R439840Hdr* h, char* name);
+    int FreeSlot_439980(char* out);
+    void Delete_439A70(char* name);
+    void DeleteTemp_439AE0(G4396F0* guid);
+    int SaveAuto_439BD0(R439840Hdr* h);
 };

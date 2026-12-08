@@ -122,6 +122,196 @@ bool Obs_496480::Overlaps_492DC0(Obs_496480* o)
     return 0;
 }
 
+// 0x492EC0 — append box b (with f == 1 a box with the same id rejects it).
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x492EC0)
+char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
+{
+    if (f == 1 && boxes) {
+        for (int i = 0; i < nBoxes; i++)
+            if (boxes[i].id == b->id)
+                return 0;
+    }
+    if (nBoxes >= capBoxes) {
+        capBoxes += 16;
+        Box_4954F0* nb = (Box_4954F0*)operator new(capBoxes * sizeof(Box_4954F0));
+        if (boxes) {
+            memcpy(nb, boxes, nBoxes * sizeof(Box_4954F0));
+            operator delete(boxes);
+        }
+        boxes = nb;
+    }
+    boxes[nBoxes] = *b;
+    nBoxes++;
+    return 1;
+}
+#pragma function(memcpy)
+
+// 0x492F80 — add n points to the polygon and rebuild it as their convex hull
+// (gift wrapping on a pseudo-angle, starting from the max-y/max-x point);
+// points within 1e-7 of an existing vertex are dropped. Scratch buffer
+// g_66e804 (capacity g_66e808) is shared by all obstacles.
+// WIP: logic and frame shape match; register allocation differs: the
+// original keeps the running count in ebp and never caches g_66e804 (reloads
+// it at every use), the end pointer spilled to p's slot; ours caches
+// g_66e804 in ebp and spills the count, which shifts every later block.
+// Tried: separate m vs reusing n, decl order, volatile buffer + locals.
+extern Pt2_496480* g_66e804;
+extern int g_66e808;
+static inline float Angle_492F80(float dy, float dx)
+{
+    float ax = dx;
+    *(int*)&ax &= 0x7fffffff;
+    float ay = dy;
+    *(int*)&ay &= 0x7fffffff;
+    float t = ay + ax;
+    float a;
+    if (t == 0.0f)
+        a = 0.0f;
+    else
+        a = dy / t;
+    if (*(int*)&dx & 0x80000000)
+        a = 2.0f - a;
+    else if (*(int*)&dy & 0x80000000)
+        a = a + 4.0f;
+    return a * 90.0f;
+}
+#pragma intrinsic(memcpy)
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Sweep 2: permute.py (bestD before bestA, bestAng == a2) 304 -> 292 diff
+// lines. Root: VC6 enregisters g_66e804 in ebp across the dedup loop and
+// spills the count; orig keeps the count in ebp and reloads the global after
+// each int store. A fresh count local instead of reusing n changes nothing.
+WIP_FUNC(0x492F80)
+void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
+{
+    int total = count + n;
+    if (g_66e808 < total) {
+        int c = total + 16;
+        if (g_66e804)
+            operator delete(g_66e804);
+        g_66e804 = (Pt2_496480*)operator new(c * sizeof(Pt2_496480));
+        g_66e808 = c;
+    }
+    memcpy(g_66e804, pts, count * sizeof(Pt2_496480));
+    Pt2_496480* end = &p[n - 1];
+    n = count;
+    for (Pt2_496480* q = p; q <= end; q++) {
+        int i;
+        for (i = 0; i < count; i++) {
+            float dx = q->x - g_66e804[i].x;
+            *(int*)&dx &= 0x7fffffff;
+            if (dx < 1e-7f) {
+                float dy = q->y - g_66e804[i].y;
+                *(int*)&dy &= 0x7fffffff;
+                if (dy < 1e-7f)
+                    break;
+            }
+        }
+        if (i == count) {
+            g_66e804[n].x = q->x;
+            g_66e804[n].y = q->y;
+            n++;
+        }
+    }
+    if (n > cap) {
+        if (pts)
+            operator delete(pts);
+        if (vals)
+            operator delete(vals);
+        int c = n + 16;
+        pts = (Pt2_496480*)operator new(c * sizeof(Pt2_496480));
+        vals = (int*)operator new(c * 4);
+        cap = c;
+    }
+    Pt2_496480 start = g_66e804[0];
+    int cur = 0;
+    int i = 0;
+    for (Pt2_496480* r = g_66e804; r <= &g_66e804[n - 1]; r++, i++) {
+        if (r->y >= start.y && (r->y > start.y || r->x > start.x)) {
+            start = *r;
+            cur = i;
+        }
+    }
+    float carry = 0.0f;
+    lo.x = hi.x = g_66e804[cur].x;
+    float bestA = 0.0f;
+    lo.y = hi.y = g_66e804[cur].y;
+    count = 0;
+    Pt2_496480* d = pts;
+    for (;;) {
+        *d = g_66e804[cur];
+        lo.x = lo.x < d->x ? lo.x : d->x;
+        lo.y = d->y > lo.y ? lo.y : d->y;
+        hi.x = hi.x > d->x ? hi.x : d->x;
+        hi.y = d->y < hi.y ? hi.y : d->y;
+        count++;
+        int last = n - 1;
+        if (cur < last)
+            g_66e804[cur] = g_66e804[n - 1];
+        if (last == 0)
+            return;
+        float bestAng = -1.0f;
+        float bestD = -1.0f;
+        int best = -1;
+        for (int k = 0; k < last; k++) {
+            float a = Angle_492F80(g_66e804[k].y - d->y, g_66e804[k].x - d->x);
+            float a2 = a + carry;
+            if (a2 > 360.0f)
+                a2 -= 360.0f;
+            if (a2 < bestAng)
+                continue;
+            if (a2 > bestAng) {
+                bestAng = a2;
+                float ex = d->x - g_66e804[k].x;
+                float ey = d->y - g_66e804[k].y;
+                best = k;
+                bestD = ey * ey + ex * ex;
+                bestA = a;
+            } else {
+                float ex = d->x - g_66e804[k].x;
+                float ey = d->y - g_66e804[k].y;
+                float dd = ey * ey + ex * ex;
+                if (dd > bestD) {
+                    best = k;
+                    bestD = dd;
+                    bestA = a;
+                }
+            }
+        }
+        if (best < 0)
+            return;
+        if (count > 1) {
+            float a2 = Angle_492F80(start.y - d->y, start.x - d->x) + carry;
+            if (a2 > 360.0f)
+                a2 -= 360.0f;
+            if (a2 > bestAng)
+                return;
+            if (bestAng == a2) {
+                float ex = d->x - start.x;
+                float ey = d->y - start.y;
+                if (ey * ey + ex * ex > bestD)
+                    return;
+            }
+        }
+        carry = 360.0f - bestA;
+        n = last;
+        d++;
+        cur = best;
+    }
+}
+#pragma function(memcpy)
+
+// 0x493460 — merge o into this: its boxes (deduplicated), then its points.
+MATCH_FUNC(0x493460)
+char Obs_496480::Merge_493460(Obs_496480* o)
+{
+    for (int i = 0; i < o->nBoxes; i++)
+        AddBox_492EC0(&o->boxes[i], 1);
+    AddPts_492F80(o->pts, o->count);
+    return 1;
+}
+
 // 0x4934B0 — point in polygon (even-odd crossing test).
 MATCH_FUNC(0x4934B0)
 bool Obs_496480::Contains_4934B0(float x, float y)
@@ -188,6 +378,21 @@ bool Obs_496480::Cross_493580(char ends, Pt2_496480* a, Pt2_496480* b, Pt2_49648
 }
 
 
+// 0x493710 — insert point p with value v at index `at` (0 = append).
+MATCH_FUNC(0x493710)
+void Obs_496480::Insert_493710(Pt2_496480* p, int at, int v)
+{
+    Reserve_4937C0(count + 1);
+    if (at == 0)
+        at = count - 1;
+    for (int i = count - 1; i > at; i--) {
+        pts[i] = pts[i - 1];
+        vals[i] = vals[i - 1];
+    }
+    pts[at] = *p;
+    vals[at] = v;
+}
+
 // 0x4937A0 — bounded pointer-table lookup by count field at +0.
 class S4937A0 {
 public:
@@ -220,6 +425,30 @@ int S4937A0::Get_4937A0(int a2)
     else
         return *(int*)((char*)this->table + 4 * a2);
 }
+
+// 0x4937C0 — set the point count to n, growing both arrays by 16 if needed.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4937C0)
+void Obs_496480::Reserve_4937C0(int n)
+{
+    count = n;
+    if (n > cap) {
+        cap += 16;
+        Pt2_496480* np = (Pt2_496480*)operator new(cap * sizeof(Pt2_496480));
+        int* nv = (int*)operator new(cap * 4);
+        if (pts) {
+            memcpy(np, pts, count * sizeof(Pt2_496480));
+            operator delete(pts);
+        }
+        pts = np;
+        if (vals) {
+            memcpy(nv, vals, count * 4);
+            operator delete(vals);
+        }
+        vals = nv;
+    }
+}
+#pragma function(memcpy)
 
 // 0x493860 — ray from p in direction dir (0 -y, 1 +y, 2 -x, 3 +x) to the
 // nearest box edge.
@@ -594,4 +823,15 @@ char Obs_496480::PolyRight_494150(Pt2_496480* p, Pt2_496480* out, int* edge)
         }
     }
     return found;
+}
+
+// 0x4942C0 — is p strictly inside any of the axis boxes?
+MATCH_FUNC(0x4942C0)
+char Obs_496480::InBox_4942C0(Pt2_496480* p)
+{
+    for (int i = 0; i < nBoxes; i++) {
+        if (p->x > boxes[i].x0 && p->x < boxes[i].x1 && p->y > boxes[i].y0 && p->y < boxes[i].y1)
+            return 1;
+    }
+    return 0;
 }

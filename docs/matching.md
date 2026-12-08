@@ -277,3 +277,64 @@ ctor/Init/explicit ctor/return &t), `433E50` (dword load then `shr al`), `4238D0
   the first function in its TU.
 - Not yet cracked: VC6 hoisting a zero register, `this` in ebx vs ebp, and the
   load order of two loop-invariant values. Each one's WIP comment lists what failed.
+
+### WIP root causes (WIP analysis, details in docs/wip_analysis.md)
+
+All 152 WIPs were bucketed. Register allocation accounts for 88 of them.
+Statement scheduling, block layout and constants held in registers make up
+most of the rest. These rules were measured, and 10 WIPs matched with them:
+
+- **Callee-saved registers go esi, edi, ebx, ebp, by weight.** Candidates are
+  sorted by use count (loop-weighted). Ties go to whichever is **defined
+  (assigned) first** in the source; declaration order and first-use order
+  don't count. To swap two roles, swap two independent definitions
+  (5DD0B0 `x_lo` before `x_hi`, 5DCEF0, 5EB770, 52C740, 437880), or change
+  a weight: re-read the field instead of caching a local (403BD0, 5C7AB0),
+  or use a temporary instead of a named local (56C560). An original that
+  leaves ebx free but uses ebp had an extra candidate that was coalesced
+  away.
+- **A comparison's left operand is evaluated first.** Flip `a > b` into
+  `b < a` to change the evaluation order (56C560). `0 < x` vs `x > 0` also
+  moves allocation (574CA0).
+- **Local arrays get frame slots in declaration order.** Permute the
+  declarations when only the array/struct `[esp+X]` slots are renumbered
+  (4FB500; 53D0E0 160→62 diff lines).
+- **A constant goes into a register at 3 dword uses or 2 byte uses** in a
+  region, compares included; calls don't reset the count. int, pointer and
+  float zeros share one register, so changing the type of a zero never
+  helps. Change the use count instead (4FB500: +0xD1C = 0 moved before the
+  two `= 8` stores).
+- **A float constant read from an rdata global may alias a float store**,
+  so VC6 won't hoist the load above the store. Write the literal (477AA0).
+- **Ruled out:** TU-wide flags (/Oa /Ow /Op /Os /Oy- /G6 /Ob0 /Ob2 /Oi-
+  /QIfdiv /Zi; /G5 = default), per-function `#pragma optimize`/`auto_inline`
+  across all WIPs (only 477AA0, via aliasing), identifier names, `register`.
+- **First step for any WIP:** `Scripts/permute.py <tu> 0xADDR --climb 8
+  --pop 60` mutates the body in the real TU (definition order, operand
+  order, cached locals, if/else arms) and prints a minimal diff.
+
+#### WIP sweep 2 additions (15 promoted; each rule fixed at least one WIP)
+- **Argument order follows locals** (4 WIPs: 583510, 583930, 52BDB0, 52BEA0): when the original
+  evaluates call arguments or an inlined accessor (`AtG(i)`) in a different order, move *all* of
+  them into locals declared in the original's load order. Partial extraction does not match.
+  `int entry = T[idx]; int n = w->field_5e; f(entry, n, &field_70);`
+- **Introduce named locals, then try every definition order** (484A30): `int x3 = x2+1; int y3 = y2+1;`
+  — only one order matches; it steers the spill schedule. permute.py does not add locals yet.
+- **Drop a named copy when the original keeps the value in a scratch reg** (480F50): re-read the
+  field everywhere; copies (`ret = id`) then stop propagating into the wrong register.
+- **Store-only ctors: write stores in field-offset order** before hc_order (4B6890).
+- **Loop entry `cmp n,1; jl`** => write the loop 1-based: `for (i = 1; i <= n; i++) a[i-1]` (45D630).
+- **Search-loop layout**: a `static inline` helper returning a found flag with the cursor by
+  reference, used as `if (!Find(n)) goto done;`, threads the not-found exit like the original (5D0620).
+- **Kept dead compare against 0** (`test al,al; jae` on unsigned): compare to a local `int lo = 0` (4817A0).
+- **Two loops swapping spill homes**: one function-scope counter shared by all loops (4817A0).
+- **Original reloads a field ours constant-folds**: put the use after a merge, e.g.
+  `node = 0; loop { node = f(); break; } if (!node) node = field;` and try both arm orders (483F00).
+- **Address of a local equals a param slot**: VC6 reused a dead/enregistered param's home — declare
+  a separate local, don't take the param's address (496040; found a real logic bug).
+- **Volatile first read** keeps a test+reload pair from being CSE'd (53E790; can misplace a later mov).
+- **Compare spelling moves layout**: `x >= 0` vs `x > -1` change loop rotation/spills (5C42D0).
+- **`__asm nop` swallows the rest of its line**: put it on its own line (522920).
+- **permute.py caveats**: re-check its best variant in the real TU (its score scale differs from
+  match.py's line count); `--types`/`--loose` often propose semantics-changing edits; it may move an
+  address-taken local's read across the call that fills it — reject those.

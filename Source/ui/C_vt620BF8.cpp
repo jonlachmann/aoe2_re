@@ -20,6 +20,13 @@ extern int Hook_5F8F60(int size);
 // cached rows local, unsigned casts, store-then-+=, a buffer local before the
 // memset and (unsigned char)/plain a3 memset args -- all give the same
 // 14-line miss or worse. Looks like a register-choice phase, not source shape.
+// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// w3 sweep: moving `field_c = 0;` after the memset (permute --loose) makes the
+// row loop byte-exact (mov edi,[esi+14h]; mov edx,ecx; add edx,edi) but then
+// the field_c store itself is in the wrong place (5 lines). So the loop form
+// is right and the miss is a statement-numbering effect of the early stores;
+// all 6 positions of the vptr store, `field_c = field_10 = 0`, size moves
+// don't reproduce it.
 WIP_FUNC(0x473410)
 C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
 {
@@ -66,4 +73,69 @@ Sd4734B0* Sd4734B0::D_4734B0(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x473500 — fill the whole width*count buffer with the low byte of value.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x473500)
+int C_vt620BF8::Fill_473500(int value)
+{
+    memset(field_14, value & 0xff, field_8 * field_4);
+    return 1;
+}
+#pragma function(memset)
+
+// 0x473710 — fill the world rectangle [x1..x2]x[y1..y2] (offset by +0xC/+0x10)
+// with value; 0 when either corner is outside the grid.
+MATCH_FUNC(0x473710)
+int C_vt620BF8::FillRect_473710(int x1, int y1, int x2, int y2, char value)
+{
+    x1 -= field_c;
+    x2 -= field_c;
+    y1 -= field_10;
+    y2 -= field_10;
+    if (x1 < 0 || y1 < 0 || x1 >= field_4 || y1 >= field_8 ||
+        x2 < 0 || y2 < 0 || x2 >= field_4 || y2 >= field_8)
+        return 0;
+    for (int y = y1; y <= y2; y++)
+        for (int x = x1; x <= x2; x++)
+            field_18[y][x] = value;
+    return 1;
+}
+
+// 0x4739A0 — clamp the world rectangle to the grid (the original clamps the
+// rows against the width too), then lower every cell below the +0x24 ceiling
+// by amount, saturating at 0.
+MATCH_FUNC(0x4739A0)
+int C_vt620BF8::Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount)
+{
+    x1 -= field_c;
+    x2 -= field_c;
+    y1 -= field_10;
+    y2 -= field_10;
+    if (x1 < 0)
+        x1 = 0;
+    else if (x1 >= field_4)
+        x1 = field_4 - 1;
+    if (y1 < 0)
+        y1 = 0;
+    else if (y1 >= field_4)
+        y1 = field_4 - 1;
+    if (x2 < 0)
+        x2 = 0;
+    else if (x2 >= field_4)
+        x2 = field_4 - 1;
+    if (y2 < 0)
+        y2 = 0;
+    else if (y2 >= field_4)
+        y2 = field_4 - 1;
+    for (int y = y1; y <= y2; y++) {
+        for (int x = x1; x <= x2; x++) {
+            if ((unsigned char)field_18[y][x] < field_24) {
+                int d = (unsigned char)field_18[y][x] - amount;
+                field_18[y][x] = (char)(d < 0 ? 0 : d);
+            }
+        }
+    }
+    return 1;
 }

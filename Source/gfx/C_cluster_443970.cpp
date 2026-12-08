@@ -18,6 +18,27 @@ int S4B9E20::M_4B9E20()
     return (int)this;
 }
 
+// 0x5C5330 — constructor of the 0x62C7CC main view (a C_vt62D080 game view):
+// base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.
+#ifndef MATCHED_NATIVE
+class C_vt62C7CC_Base {
+public:
+    C_vt62C7CC_Base();            // 0x5DEF00
+    ~C_vt62C7CC_Base();
+    virtual void vslot_00();
+};
+class C_vt62C7CC_Ctor_5C5330 : public C_vt62C7CC_Base {
+public:
+    C_vt62C7CC_Ctor_5C5330();
+};
+MATCH_FUNC(0x5C5330)
+C_vt62C7CC_Ctor_5C5330::C_vt62C7CC_Ctor_5C5330()
+{
+    *(int*)this = 0x62c7cc;
+    ((C_cluster_443970*)this)->M_5C53B0();
+}
+#endif
+
 MATCH_FUNC(0x5C53B0)
 void C_cluster_443970::M_5C53B0()
 {

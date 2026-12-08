@@ -56,6 +56,7 @@ public:
     void Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
                      unsigned char a, unsigned char b, unsigned char c, unsigned char d);
     int Argc_4107E0();
+    void Reset_410700();          // 0x410700 kind 2: drop the memoized result
     int Call_410710(int a, int b, int c, int d);
 };
 
@@ -69,7 +70,9 @@ struct C_cluster_40F0C0_Node {
 // A rule as Eval_40E710 walks it: the 0x10-byte header followed by its
 // parse nodes (the layout of this+0x44 / this+0x54).
 struct C_cluster_40F0C0_RuleNodes {
-    char hdr[0xc];
+    int field_0;                  // +0x0
+    int active_4;                 // +0x4 rule enabled (0x40E530 skips 0)
+    int field_8;                  // +0x8
     unsigned char lhs_end;        // +0xc condition nodes [0, lhs_end)
     unsigned char rhs_end;        // +0xd action nodes [lhs_end, rhs_end)
     short pad_e;

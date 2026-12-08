@@ -555,8 +555,10 @@ def write_ownership(classes):
 
 
 def main():
+    skip = {int(a, 16) for a in json.load(open(os.path.join(ROOT, "data", "not_functions.json")))["fragments"]}
     cat = {f["address"]: f for f in
-           json.load(open(CAT))["functions"] if f.get("entry_kind") == "start"}
+           json.load(open(CAT))["functions"]
+           if f.get("entry_kind") == "start" and f["address"] not in skip}
     scoped = scoped_names()
     strings = string_names()
     states, files = marker_states()

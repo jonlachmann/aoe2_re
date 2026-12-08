@@ -262,3 +262,13 @@ void C_vt61E948::M_440D40(char* a1, int a2)
     }
 }
 #pragma function(strcpy)
+
+// 0x440F70 — stdcall: the log-format table for flag (0x6514FC set / 0x6514E4
+// clear) passed to the 0x4378C0 logger by the probe members above.
+extern int g_6514FC;
+extern int g_6514E4;
+MATCH_FUNC(0x440F70)
+extern "C" int* __stdcall sub_440F70(int flag)
+{
+    return flag ? &g_6514FC : &g_6514E4;
+}

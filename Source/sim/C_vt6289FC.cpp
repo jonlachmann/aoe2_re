@@ -1,6 +1,24 @@
 #include "C_vt6289FC.hpp"
 
 
+// 0x545050 — construct via helper then install vtable 0x6289FC.
+extern char g_vt_6289FC;
+class Tc405790 {
+public:
+    void Other_405790(int a1);
+};
+class Sc545050 {
+public:
+    Sc545050* Init_545050(int a1);
+};
+MATCH_FUNC(0x545050)
+Sc545050* Sc545050::Init_545050(int a1)
+{
+    ((Tc405790*)this)->Other_405790(a1);
+    *(void**)this = &g_vt_6289FC;
+    return this;
+}
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 

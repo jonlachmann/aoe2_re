@@ -41,11 +41,18 @@ struct T627094Map {
     void M_47C740(int x0, int y0, int x1, int y1, int a);
 };
 
+class T627094Player;
 class T627094Proto {
 public:
-    char pad_00[0x34];
+    char pad_00[0x10];
+    int field_10;                 // +0x10 world time (0x52BCA0)
+    char pad_14[0x29 - 0x14];
+    unsigned char field_29;       // +0x29 game mode (0x52AA10)
+    char pad_2a[0x34 - 0x2a];
     struct T627094Map* field_34;  // +0x34
-    char pad_38[0x5e - 0x38];
+    char pad_38[0x4c - 0x38];
+    T627094Player** field_4c;     // +0x4c players (0x52AA10)
+    char pad_50[0x5e - 0x50];
     short field_5e;               // +0x5e
     int* field_60;                // +0x60
     char pad_64[0x94 - 0x64];
@@ -105,9 +112,9 @@ public:
     unsigned char field_a0;       // +0xa0 flags
     char pad_a1[0xb0 - 0xa1];
     char field_b0;                // +0xb0
-    char pad_b1;
+    unsigned char field_b1;       // +0xb1 visibility flag (0x52AA10)
     unsigned char field_b2;       // +0xb2
-    char pad_b3;
+    unsigned char field_b3;       // +0xb3
     unsigned char field_b4;       // +0xb4
 };
 
@@ -174,7 +181,8 @@ public:
     class T627094Cells* field_84; // +0x84
     T627094Vis* field_88;         // +0x88
     T627094Proto* field_8c;       // +0x8c
-    char pad_90[0x9c - 0x90];
+    class T627094Notify* field_90; // +0x90 (0x52AA10)
+    char pad_94[0x9c - 0x94];
     int field_9c;                 // +0x9c
     char pad_a0[0x158 - 0xa0];
     T627094Color* field_158;      // +0x158
@@ -269,6 +277,7 @@ public:
     int Other_52C190(int v);
 
     void M_52AA10();
+    void Log_52BCA0(char* fmt, ...);   // vtable +0x168 (variadic)
     char Sound_52BEA0();
     int HasGroup_52C040();
     void M_527620();

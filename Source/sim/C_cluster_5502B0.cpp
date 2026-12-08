@@ -94,3 +94,80 @@ int T5502B0List::M_550560(int key)
 #endif
     return 1;
 }
+
+// 0x550600 — a build order was placed/answered (kind -1..10): mark the
+// placement area in the AI stats (around the node at (x, y), or a 4x4 box),
+// update the +0x1030 list and reset the node with id `id`.
+#ifndef MATCHED_NATIVE
+class T550600List {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12();
+    virtual void M_4C(float x, float y, int a);       // +0x4C
+    virtual void s14(); virtual void s15();
+    virtual void M_58(float x, float y, int a);       // +0x58
+    T5502B0Node* M_40C8E0(float x, float y);
+};
+struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
+#endif
+// WIP: register allocation only. VC6 gives edi to `key` (4 uses) and spills
+// `build`; the original keeps build in edi and reads key from its arg slot.
+// Also the +0x58 vcall loads the vptr via ecx (original: [eax+0x1030]).
+// Tried: build==1 compare, mark=build, decl order, member-object/cast forms.
+WIP_FUNC(0x550600)
+int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, int a7)
+{
+#ifndef MATCHED_NATIVE
+    if (a7 != -1)
+        ai_5c0->M_56BC40(a7);
+    int build = 0;
+    int mark = 0;
+    char c = 2;
+    switch (kind) {
+    case -1:
+        mark = 1;
+        c = 0;
+        break;
+    case 1: break;
+    case 2: break;
+    case 3: break;
+    case 4: break;
+    case 5: break;
+    case 6: break;
+    case 7: break;
+    case 8:
+        build = 1;
+        mark = 1;
+        break;
+    case 10: break;
+    default:
+        mark = 1;
+        break;
+    }
+    if (ai_5c0->M_410F20(key) && build == 1) {
+        if (ai_5c0->M_56BC60(key) == 1) {
+            T5502B0Node* o = ((T550600List*)ai_5c0->list_1030)->M_40C8E0(x, y);
+            if (o)
+                ((T5502B0Stats*)ai_5c0->stats_40e4)->M_5754B0(key,
+                    o->X_40A0E0() - o->X_40A110() * 0.5f, o->Y_40A0F0() - o->Y_40A120() * 0.5f,
+                    o->X_40A110() * 0.5f + o->X_40A0E0(), o->Y_40A120() * 0.5f + o->Y_40A0F0());
+            else
+                ((T5502B0Stats*)ai_5c0->stats_40e4)->M_5754B0(key, x - 2.0f, y - 2.0f, x + 2.0f, y + 2.0f);
+        } else {
+            ((T550600Ai*)ai_5c0)->list_1030.M_58(x, y, 10);
+        }
+    }
+    ((T550600Ai*)ai_5c0)->list_1030.M_4C(x, y, mark);
+    T5502B0Node* n = M_40B480(id);
+    if (n) {
+        n->M_40A3A0(0);
+        ((T5502B0Info*)ai_5c0->info_1658)->M_5652C0(n->Type_48F970(), (int)x, (int)y, c);
+        if (n->Type_48F970() == 0x114)
+            ai_5c0->f4e14 = 0;
+    }
+#endif
+    return 1;
+}

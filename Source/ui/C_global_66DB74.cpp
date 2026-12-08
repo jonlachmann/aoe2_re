@@ -12,6 +12,8 @@ public:
     void Set_49C270(unsigned char a, int* b, int c);
     void Set_49C2C0(int* a, int* b, int c);
     void Set_49C2F0(unsigned char on, float v);
+    char Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags,
+                        int filter, int* ids, int nids);
     void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
                      S48BHit** hits, int max, int p9, int p10, int p11);
 };
@@ -84,4 +86,41 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
     g_66db74->Set_49C2F0(0, 0);
     if (draw == 1)
         g_66db74->Reset_49BCC0();
+}
+
+// 0x48BD90 — string-pull obj's path: for each middle point i draw and test
+// the segment (i-1) -> (i+1) against the obstruction map (obj's own id
+// skipped, radius type+0x34); a clear segment drops point i (0x4A7060), a
+// blocked one advances i.
+struct S48BPt { float x, y, z; };
+class S48BPath {
+public:
+    char pad_00[0xc];
+    int count_0c;                 // +0x0C
+    S48BPt GetAt_4A6EE0(int i);
+    void RemoveAt_4A7060(int i);
+};
+extern int g_66dfdc;
+MATCH_FUNC(0x48BD90)
+void Smooth_48BD90(S48BObj* obj, S48BPath* path)
+{
+    if (!obj || !path || path->count_0c <= 2)
+        return;
+    g_66dfdc = obj->f4;
+    g_66db74->Set_49C270(1, &g_66dfdc, 1);
+    g_66db74->Set_49C2F0(1, obj->type->f34);
+    int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->s6e]);
+    int i = 1;
+    while (i + 1 < path->count_0c) {
+        g_66db74->Line_49BF00(path->GetAt_4A6EE0(i - 1).x, path->GetAt_4A6EE0(i - 1).z,
+                              path->GetAt_4A6EE0(i + 1).x, path->GetAt_4A6EE0(i + 1).z, color);
+        if (g_66db74->Blocked_49C310(path->GetAt_4A6EE0(i - 1).x, path->GetAt_4A6EE0(i - 1).z,
+                                     path->GetAt_4A6EE0(i + 1).x, path->GetAt_4A6EE0(i + 1).z,
+                                     0x40, -2, 0, 0) == 1)
+            i++;
+        else
+            path->RemoveAt_4A7060(i);
+    }
+    g_66db74->Set_49C2F0(0, 0);
+    g_66db74->Reset_49BCC0();
 }

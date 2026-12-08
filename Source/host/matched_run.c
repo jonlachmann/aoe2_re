@@ -60,6 +60,7 @@ uint32_t matched_recomp_host_run(void)
     /* Matched bodies dereference guest VAs through ADDR; load and sync the
      * PE-backed guest image before any matched body can run. */
     const char* pe = getenv("AOE_BIN");
+    if (pe == 0 || !*pe) pe = "reference/AOE2.EXE";
     if (pe != 0 && LoadGuestImage(pe) == 0)
     {
         SyncGuestGlobals();

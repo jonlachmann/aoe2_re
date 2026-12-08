@@ -1,6 +1,52 @@
 #include "C_vt6280B4.hpp"
 
 
+// 0x53CC60 — three-argument constructor wrapper with type word 0x6B.
+#include "app/Tc4095A0.hpp"
+extern char g_vt_6280B4;
+class Sc53CC60 {
+public:
+    int vtable_00;                // +0
+    short type_04;                // +4
+    Sc53CC60* Init_53CC60(int a1, int a2);
+};
+MATCH_FUNC(0x53CC60)
+Sc53CC60* Sc53CC60::Init_53CC60(int a1, int a2)
+{
+    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    *(void**)this = &g_vt_6280B4;
+    this->type_04 = 0x6b;
+    return this;
+}
+
+// 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
+extern char g_vt_6280B4f;
+extern void __stdcall sub_409600(int a1, int a2);
+class Sc53CD00 {
+public:
+    int vtable_00;                // +0
+    short type_04;                // +4
+    char pad_06[0x1a];
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    int field_28;                 // +0x28
+    char pad_2c[4];
+    int field_30;                 // +0x30
+    Sc53CD00* Init_53CD00(int a1, int a2, int a3, int a4, int a5);
+};
+MATCH_FUNC(0x53CD00)
+Sc53CD00* Sc53CD00::Init_53CD00(int a1, int a2, int a3, int a4, int a5)
+{
+    sub_409600(a1, 1);
+    this->field_30 = a2;
+    *(void**)this = &g_vt_6280B4f;
+    this->type_04 = 0x6b;
+    this->field_20 = a3;
+    this->field_24 = a4;
+    this->field_28 = a5;
+    return this;
+}
+
 // 0x53CD40 — thiscall forwarder to 0x4098D0.
 class T4098D0 {
 public:
@@ -14,6 +60,27 @@ MATCH_FUNC(0x53CD40)
 void S53CD40::M_53CD40(int a1)
 {
     ((T4098D0*)this)->Other_4098D0(a1);
+}
+
+// 0x53CD50 — vtable +0x1C: on a set flag re-enter state 5 (target held),
+// 4 (a move position is set) or 6.
+MATCH_FUNC(0x53CD50)
+void C_vt6280B4::Activate_53CD50(unsigned char on)
+{
+    if (on)
+    {
+        if (target_10)
+        {
+            SetState_53CD90(5);
+            return;
+        }
+        if (x_20 != -1.0f && y_24 != -1.0f)
+        {
+            SetState_53CD90(4);
+            return;
+        }
+        SetState_53CD90(6);
+    }
 }
 
 // 0x53CD90 — vtable +0x5C: store the state byte, then 4 = queue a 0x44 move
@@ -128,4 +195,163 @@ unsigned char C_vt6280B4::Update_53CF70()
         return 1;
     }
     return 0;
+}
+
+// 0x53D0E0 — pick the enemy player to attack: tally the living, idle
+// (state 2) non-scenery objects of every player within 3 tiles; a unit 0x252
+// against a player with attribute 0x184 > 0 weighs +100 ("special"). Seeing
+// our own special object gives up. One candidate wins outright; else the
+// nearest (no specials) or the most numerous. Returns the player table entry.
+// WIP: control flow, fills and stack frame shape match; register allocation
+// differs (original keeps x0 in ebp and the map in ebx->[esp+0x28], `mov di,ax`
+// for the x ftol; ours puts the map in ebp, y1 in bx, slots shifted by 4).
+extern float g_628114;
+// Bucket RA-CS (docs/wip_analysis.md). `float dist[9]` declared before
+// `int cnt[9]` (applied) fixes the array slots: permute score 160->62. Still
+// RA-CS: orig computes y1 before x1, keeps cx in di (`mov di,ax`), x0 in ebp,
+// map in ebx; permute.py --climb 8 finds nothing further.
+WIP_FUNC(0x53D0E0)
+int C_vt6280B4::M_53D0E0()
+{
+    T6280B4Unit* u = unit_08;
+    short cx = (short)u->x_38;
+    short x0 = cx - 3;
+    short cy = (short)u->y_3c;
+    short y0 = cy - 3;
+    short y1 = cy + 3;
+    short x1 = cx + 3;
+    int me = u->player_0c->field_9c;
+    T6280B4World* w = u->player_0c->world_8c;
+    T6280B4Map* map = w->map_34;
+    int n = w->players_48;
+    float dist[9];
+    int cnt[9];
+    int i;
+    for (i = 0; i < n; i++) {
+        cnt[i] = 0;
+        dist[i] = 999.0f;
+    }
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= map->width_8)
+        x1 = map->width_8 - 1;
+    if (y1 >= map->height_c)
+        y1 = map->height_c - 1;
+    int own = 0;
+    int special = 0;
+    for (short y = y0; y <= y1; y++) {
+        for (short x = x0; x <= x1; x++) {
+            for (int k = 0; k < map->rows_8e8c[y][x].count_d; k++) {
+                T6280B4Unit* o = map->rows_8e8c[y][x].objs_14[k];
+                T6280B4Player* op = o->player_0c;
+                int id = op->field_9c;
+                if (id == 0)
+                    continue;
+                short c = o->proto_08->class_16;
+                if (c == 1 || c == 0x2a || c == 0xb || c == 0xe || c == 0x1e || c == 0x3a
+                    || c == 3 || c == 0x34 || c == 0x1b || c == 0x27 || c == 0x31 || c == 0x25)
+                    continue;
+                if (o->state_48 != 2)
+                    continue;
+                T6280B4Unit* self = unit_08;
+                int sp = 0;
+                if (self->proto_08->id_10 == 0x252 && op->res_a8->f184 > 0.0f)
+                    sp = 1;
+                if (id == me) {
+                    if (sp)
+                        return 0;
+                    own = 1;
+                }
+                cnt[id]++;
+                if (sp) {
+                    cnt[id] += 100;
+                    special = 1;
+                }
+                float d = o->Dist_52B460(self);
+                if (d < dist[id])
+                    dist[id] = d;
+            }
+        }
+    }
+    if (own && !special)
+        return 0;
+    int best = -1;
+    short found = 0;
+    for (i = 1; i < n; i++) {
+        if (cnt[i] > 0) {
+            found++;
+            best = i;
+        }
+    }
+    if (found == 0)
+        return 0;
+    if (found == 1) {
+        if (best > 0)
+            return unit_08->player_0c->world_8c->field_4c[best];
+        return 0;
+    }
+    if (found > 1) {
+        if (!special) {
+            float m = g_628114;
+            best = -1;
+            for (i = 1; i < n; i++) {
+                if (dist[i] < m) {
+                    m = dist[i];
+                    best = i;
+                }
+            }
+            if (best > 0)
+                return unit_08->player_0c->world_8c->field_4c[best];
+            return 0;
+        }
+        best = -1;
+        int most = 0;
+        for (i = 1; i < n; i++) {
+            if (cnt[i] > most) {
+                most = cnt[i];
+                best = i;
+            }
+        }
+        if (best > 0)
+            return unit_08->player_0c->world_8c->field_4c[best];
+    }
+    return 0;
+}
+
+// 0x53D750 — vtable +0x2C: drop a running action (clear the list, reset the
+// position, clear the target), then state 6.
+MATCH_FUNC(0x53D750)
+int C_vt6280B4::Reset_53D750()
+{
+    if (actions_34->Check_4060A0())
+    {
+        actions_34->Clear_4058C0();
+        x_20 = -1.0f;
+        y_24 = -1.0f;
+        z_28 = -1.0f;
+        slot_21(0);
+    }
+    SetState_53CD90(6);
+    return 1;
+}
+
+// 0x53D790 — vtable +0x30: attack a target object (state 5) or move to a
+// position (state 4).
+MATCH_FUNC(0x53D790)
+int C_vt6280B4::SetTarget_53D790(T6280B4Target* t, float x, float y, float z)
+{
+    if (t)
+    {
+        slot_21(0);
+        slot_21(t);
+        SetState_53CD90(5);
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetState_53CD90(4);
+    return 1;
 }

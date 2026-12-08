@@ -1,17 +1,38 @@
 // C_vt629AB0 — vtable class 0x629AB0 (skeleton: Source/skeleton/sim/
-// C_vt629AB0_629AB0.h). This TU carries the 11-byte vtable store plus thiscall
-// tail-jump into 0x4114F0 (method 0x56C4F0). The target is a placeholder until
-// its class TU carries the body.
+// C_vt629AB0_629AB0.h). AI module (id 0x3EF, name at 0x64D460) embedded at
+// AI player (C_vt6299CC) +0x3720; derived from the AI module base C_vt61D608.
 #pragma once
 
 #include "Function.hpp"
+#include "app/C_vt61D604.hpp"
 
 class T4114F0 {
 public:
     void Init_4114F0();
 };
 
-class C_vt629AB0 {
+// Resource amount list (module base layout): +0x0C values, +0x6C count.
+class Res629AB0 {
 public:
+    int Count_52BDA0();           // folded [this+0x6C] getter
+    int Get_4118C0(int i);        // value i, -1 out of range
+};
+
+struct Player629AB0 {
+    char pad_00[0xa8];
+    float* res_a8;                // +0xA8 resource amounts
+};
+struct Ai629AB0 {
+    char pad_00[0xf0];
+    Player629AB0* player_f0;      // +0xF0
+};
+
+class C_vt629AB0 : public C_vt61D608 {
+public:
+    Ai629AB0* ai_f0;              // +0xF0 owning AI player
+    int count_f4;                 // +0xF4 resource count
+
+    C_vt629AB0* Init_56C410(int a1, int a2, int count, int a4, int a5, int a6);
     void Init_56C4F0();
+    int CanAfford_56C560(Res629AB0* cost);
 };

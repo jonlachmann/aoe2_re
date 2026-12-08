@@ -74,6 +74,7 @@ struct TWaveFmt {
     unsigned short nBlockAlign, wBitsPerSample, cbSize;
 };
 #pragma intrinsic(memset)
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x520170)
 int C_cluster_5200F0::Hook_520170(int a1, int a2)
 {
@@ -156,6 +157,20 @@ int C_cluster_5200F0::Hook_520170(int a1, int a2)
     M_520510();
     return flag_04;
 #endif
+}
+
+// 0x520470 — queue a sound (and its byte arg) unless the queue is full or
+// sound is unavailable.
+MATCH_FUNC(0x520470)
+int C_cluster_5200F0::M_520470(C_cluster_520720* s, int a)
+{
+    if (field_79C != 0xff && !flag_05) {
+        queue_29C[field_79C] = s;
+        queueArg_69C[field_79C] = (unsigned char)a;
+        field_79C++;
+        return 1;
+    }
+    return 0;
 }
 
 // 0x520510 — find a mixer whose wave-out source line has a volume control:

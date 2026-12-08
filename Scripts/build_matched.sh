@@ -10,6 +10,7 @@
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd)
 B=$R/build/matched
+export AOE_BIN="${AOE_BIN:-$R/reference/AOE2.EXE}"
 CC=${CC:-clang++}
 mkdir -p "$B"
 

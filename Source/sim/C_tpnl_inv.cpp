@@ -1,5 +1,6 @@
 // C_tpnl_inv — in-game inventory/resource panel (tpnl_inv). Idle tick at 0x5A6F90.
 #include "Function.hpp"
+#include "ui/C_vt621F6C.hpp"    // TField20Obj draw area, C_vt621F6C parent panel
 
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
@@ -13,7 +14,9 @@ struct C_tpnl_inv_Res {
     float field_10;                // +0x10
     char pad_14[0x2c - 0x14];
     float field_2c;                // +0x2C
-    char pad_30[0xe0 - 0x30];
+    char pad_30[0x80 - 0x30];
+    float field_80;                // +0x80 (0x5A6B60)
+    char pad_84[0xe0 - 0x84];
     float field_e0;                // +0xE0
 };
 
@@ -28,11 +31,6 @@ struct C_tpnl_inv_App {
 };
 extern C_tpnl_inv_App* g_tpnl_inv_6645C4;
 
-struct C_tpnl_inv_Draw {
-    char pad_00[0x38];
-    void* hdc_38;                  // +0x38 cached DC
-};
-
 class C_tpnl_inv {
 public:
     virtual void v_000();
@@ -44,12 +42,26 @@ public:
     virtual void v_018();
     virtual void v_01c();
     virtual void v_020(int a);
+    virtual void v_024();
+    virtual void v_028(int a);                                 // +0x28 pre/post hook
+    virtual void v_02c();                                      // +0x2C post-draw
     char pad_04[0x0c - 0x04];
     int field_0c;                  // +0x0C x
     int field_10;                  // +0x10 y
     char pad_14[0x20 - 0x14];
-    C_tpnl_inv_Draw* field_20;     // +0x20 draw area
-    char pad_24[0xfc - 0x24];
+    TField20Obj* field_20;         // +0x20 draw area
+    int rect_24[4];                // +0x24 panel rect
+    char pad_34[0x38 - 0x34];
+    int field_38;                  // +0x38 redraw state
+    char pad_3c[0x40 - 0x3c];
+    C_vt621F6C* field_40;          // +0x40 parent panel
+    char pad_44[0x6c - 0x44];
+    int field_6c;                  // +0x6C active
+    int field_70;                  // +0x70 visible
+    char pad_74[0x8c - 0x74];
+    int field_8c;                  // +0x8C background mode
+    char pad_90[0xf8 - 0x90];
+    int field_f8;                  // +0xF8
     C_tpnl_inv_Player* field_fc;   // +0xFC
     float field_100;               // +0x100 cached resources
     float field_104;               // +0x104
@@ -60,17 +72,26 @@ public:
     float field_118;               // +0x118
     unsigned long field_11c;       // +0x11C last poll time
     unsigned long field_120;       // +0x120 poll interval
-    int field_124;                 // +0x124
+    int field_124;                 // +0x124 font handle
     int field_128;                 // +0x128 text colour (0x5A6E80)
     int field_12c;                 // +0x12C shadow colour (0x5A6E80)
-    char pad_130[0x138 - 0x130];
+    unsigned char row_on_130[7];   // +0x130..+0x136 row-draw flags (0x5A6B60)
+    char pad_137;
     unsigned long field_138;       // +0x138 last blink time
     char field_13c;                // +0x13C blink enabled
     char field_13d;                // +0x13D blink phase
+    char pad_13e[0x190 - 0x13e];
+    void* field_190;               // +0x190 row-draw object (0x51EFF0)
     void Base_4A1160();
     void Refresh_5A7100();
     void M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
+    void Draw_5A6B60();
     int HandleIdle_5A6F90();
+};
+
+class T5A6B60Obj190 {
+public:
+    void M_51EFF0(TField20Obj* draw, int y, int x, int a4, int a5);
 };
 
 #ifndef MATCHED_NATIVE
@@ -78,7 +99,113 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern void (__stdcall *g_61C07C)(void* dc, int color);            // SetTextColor
 extern void (__stdcall *g_61C078)(void* dc, int x, int y, const char* text, int len); // TextOutA
 extern int (__stdcall *g_61C384)(int* rect, int left, int top, int right, int bottom); // SetRect
+extern int (__stdcall *g_61C038)(void* dc, int obj);               // SelectObject
+extern int (__stdcall *g_61C074)(void* dc, int mode);              // SetBkMode
+extern int (__stdcall *g_61C090)(void* dc, int align);             // SetTextAlign
 #endif
+
+// 0x5A6B60 — tpnl_inv slot +0x30 draw: bail when the draw area, visible or
+// active state is missing; draw the parent background rect, pre-hook, then
+// with a dc draw the "draw" pass rows (five resource rows at x = xoff+0x4b /
+// +0x98 / +0xe5 / +0x132 / +0x17f, y = idx+4, with the +0xF8/0x500 mode
+// shifting idx to 6 and xoff to -2). Restore font/align/mode, release the dc,
+// then lock "draw2", walk the seven +0x130 row flags through the +0x190 object
+// drawing each active row at the shifted x, unlock and post-draw.
+// WIP (816 vs 763): logic/offsets/callees decode; only allocation differs - original
+// zero=ebx / xoff=ebp (ours zero=ebp / xoff=ebx), idx frame E0 vs E4 and temp E4 vs E0,
+// loop i=ebx not eax and switch arms follow that rotation. Tried decl orders/zero local.
+WIP_FUNC(0x5A6B60)
+void C_tpnl_inv::Draw_5A6B60()
+{
+#ifndef MATCHED_NATIVE
+    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+    {
+        field_38 = 0;
+        return;
+    }
+    if (field_40 != 0)
+        field_40->DrawBackground_34(rect_24);
+    if (field_fc == 0)
+    {
+        field_38 = 0;
+        return;
+    }
+    v_028(0);
+    int idx = 0;
+    int xoff = 0;
+    int a;
+    int oldFont;
+    int oldAlign;
+    if (field_f8 != 0 && field_40->M_5C07A0() == 0x500)
+    {
+        idx = 6;
+        xoff = -2;
+    }
+    if (field_20->GetDC_45FE50("tpnl_inv::draw") != 0)
+    {
+        g_61C074(field_20->field_38, field_8c);
+        oldFont = g_61C038(field_20->field_38, field_124);
+        oldAlign = g_61C090(field_20->field_38, 2);
+        g_61C074(field_20->field_38, 1);
+        M_5A6E80(1, xoff + 0x4b, idx + 4, 1,
+                 (int)field_fc->field_a8->field_04, 0);
+        M_5A6E80(0, xoff + 0x98, idx + 4, 1,
+                 (int)field_fc->field_a8->field_00, 0);
+        M_5A6E80(2, xoff + 0xe5, idx + 4, 1,
+                 (int)field_fc->field_a8->field_0c, 0);
+        M_5A6E80(3, xoff + 0x132, idx + 4, 1,
+                 (int)field_fc->field_a8->field_08, 0);
+        a = (int)(field_fc->field_a8->field_10 + field_fc->field_a8->field_2c);
+        if ((int)field_fc->field_a8->field_80 < a)
+            a = (int)field_fc->field_a8->field_80;
+        M_5A6E80(4, xoff + 0x17f, idx + 4, 2,
+                 (int)field_fc->field_a8->field_2c, a);
+        g_61C038(field_20->field_38, oldFont);
+        g_61C090(field_20->field_38, oldAlign);
+        g_61C074(field_20->field_38, 0);
+        field_20->ReleaseDC_45FEA0("tpnl_inv::draw");
+    }
+    if (field_20->Lock_45FD90("tpnl_inv::draw2", 1) != 0)
+    {
+        if (field_13c != 0 && field_13d != 0)
+        {
+            xoff += 0x98;
+            for (int i = 0; i < 7; i++)
+            {
+                if (row_on_130[i] != 0)
+                {
+                    T5A6B60Obj190* o = (T5A6B60Obj190*)field_190;
+                    if (o != 0)
+                    {
+                        xoff -= 0x43;
+                        switch (i)
+                        {
+                        case 0:
+                        case 1:
+                            o->M_51EFF0(field_20, xoff + 0xe7, idx + 4, 0, 0);
+                            break;
+                        case 2:
+                            o->M_51EFF0(field_20, xoff, idx + 4, 0, 0);
+                            break;
+                        case 3:
+                            o->M_51EFF0(field_20, xoff - 0x4d, idx + 4, 0, 0);
+                            break;
+                        case 4:
+                            o->M_51EFF0(field_20, xoff + 0x9a, idx + 4, 0, 0);
+                            break;
+                        case 5:
+                            o->M_51EFF0(field_20, xoff + 0x4d, idx + 4, 0, 0);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        field_20->Unlock_45FE10("tpnl_inv::draw2");
+    }
+    v_02c();
+#endif
+}
 
 // 0x5A6E80 — inventory-panel row text (5 resource rows at +0x140, 0x10 bytes
 // each): format a4 0 -> " ", 1 -> "%ld"(a5), else "%ld/%d"(a5,a6); draw the
@@ -97,10 +224,10 @@ void C_tpnl_inv::M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6)
         sub_5FCE14(buf, "%ld", a5);
     else
         sub_5FCE14(buf, "%ld/%d", a5, a6);
-    g_61C07C(field_20->hdc_38, field_12c);
-    g_61C078(field_20->hdc_38, a2 - 1, a3 + 1, buf, strlen(buf));
-    g_61C07C(field_20->hdc_38, field_128);
-    g_61C078(field_20->hdc_38, a2, a3, buf, strlen(buf));
+    g_61C07C(field_20->field_38, field_12c);
+    g_61C078(field_20->field_38, a2 - 1, a3 + 1, buf, strlen(buf));
+    g_61C07C(field_20->field_38, field_128);
+    g_61C078(field_20->field_38, a2, a3, buf, strlen(buf));
     g_61C384((int*)((char*)this + 0x140) + a1 * 4, a2 - 0x43, a3, a2 + 2, a3 + 0xf);
 #endif
 }

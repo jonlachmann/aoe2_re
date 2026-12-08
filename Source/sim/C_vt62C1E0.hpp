@@ -16,7 +16,12 @@
 // Subobject at [this+0x149c] used by 0x5B5C50.
 class T4DF8F0 {
 public:
+    char pad_0000[0x1064];
+    int field_1064;               // +0x1064 (0x5B4240)
+    int field_1068;               // +0x1068 (0x5B4290)
+
     void M_4DF8F0(char* a, char* b);
+    void M_4DF1A0(int old_state, int new_state);  // 0x5B2CC0 state change
 };
 
 class C_vt62C1E0 : public C_vt61DF78 {
@@ -42,9 +47,14 @@ public:
     char pad_1464[8];             // +0x1464..+0x146C
     int field_146c;               // +0x146C
     int field_1470;               // +0x1470 SendMessage poll stamp
-    char pad_1474[0x149C - 0x1474]; // +0x1474..+0x149C
+    char pad_1474[0x1494 - 0x1474]; // +0x1474..+0x1494
+    int field_1494;               // +0x1494 (0x5B9DF0 clears it)
+    char pad_1498[0x149C - 0x1498];
     void* field_149c;             // +0x149C
-    char pad_14a0[0x1ADC - 0x14a0]; // +0x14A0..+0x1ADC
+    char pad_14a0[0x17B0 - 0x14a0]; // +0x14A0..+0x17B0
+    char name_17B0[0x104];        // +0x17B0 (0x5B2EA0)
+    char name_18B4[0x104];        // +0x18B4 (0x5B2EE0)
+    char pad_19b8[0x1ADC - 0x19B8]; // +0x19B8..+0x1ADC
     unsigned char field_1ADC;     // +0x1ADC
     char pad_1ADD[0x1AE0 - 0x1ADD];
     int field_1AE0;               // +0x1AE0
@@ -70,6 +80,9 @@ public:
     void M_5B5AB0();             // 0x5B5AB0 timing-stats strings into +0x19B8/+0x430
     int M_5BB2D0();              // 0x5BB2D0 idle tick (vtable slot +0xD0)
     void M_5BAEE0(char* src);     // inline strcpy into +0x1240
+    void SetName_5B2EA0(char* s); // +0x17B0 (empty on null)
+    void SetName_5B2EE0(char* s); // +0x18B4 (empty on null)
+    int M_5B57F0();               // create + load the game world (+0x41C)
     void Wrap_5B5C50();
     int Get_5BAD50();
     char Check_5BD3E0();
@@ -113,25 +126,39 @@ public:
     void M_5B5740();
     void M_5B9DF0();
     void M_5B8800();
+    int M_5B5860(char* name, int a2);   // save the game to name (0x58BA90 sync-error dump)
     int Get_5B4540();
     unsigned char Get_5B4560();
     unsigned char Get_5B4580();
     unsigned char Get_5BCA00();
     int M_5BC550();
-    void M_5B9430();
+    int M_5B9430();              // returns 1 on success (0x5B7BC0 returns it)
+    void M_5B4520();             // 0x5B4520 g_66EA48.M_49F7C0(1)
+    void M_5BC9F0(int v);        // 0x5BC9F0
+    void M_5BA220();             // 0x5BA220 slot +0x4C: pack options+settings to +0x1B0
+    int M_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
     int M_5BC350(int a1);
     void M_5B5360();
     void M_5BC7C0();
     int GetId_5BAF90(int index);
     int Get_5BAFF0(int index);
     int Get_5BAFC0(int index);    // array_11F8[index]
-    void M_5B7BC0(int a1);
+    int M_5B7BC0(int a1);        // 0x5B7BC0 start a game (0 on failure)
     int Get_5BB030(int index);
     char* M_5BB060(int index);
     int M_5BC3A0(int civ);
     int M_5B9240();
     void M_5BAB10(int a1);
     void M_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
+    C_vt62D238* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)
+    void Set_5B2CC0(int a, int b); // 0x5B2CC0 slot +0x10 override
+    int Get_5B4240();            // 0x5B4240 slot +0x2C override
+    int Get_5B4290();            // 0x5B4290 slot +0x30 override
+    void M_5B4420(char* text, char* name, int a3, int a4);
+    void M_5B44D0(int id, char* name, int a3, int a4); // string id -> 0x5B4420
+    int Get_5BB0D0();
+    int Get_5BB0E0();
+    int Get_5BB130();
     // Accessors matched in sim/free_sim.cpp.
     void Clear_5BC460();          // zeroes 0x5A dwords from +0x1AE5
     void M_5B1CD0();              // replace the +0x10A4 object

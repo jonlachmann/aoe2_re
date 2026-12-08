@@ -61,6 +61,48 @@ void S472EF0::M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
     *(unsigned char*)(*(int*)(field_0c + a1 * 4) + off + 0xa) = (unsigned char)a6;
 }
 
+// 12-byte hotkey cell of the +0x0C row blocks.
+struct T472FB0Cell {
+    int value;                     // +0x00 key code
+    int id;                        // +0x04 string id (-1 = none)
+    unsigned char f8, f9, fa;      // +0x08 ctrl/alt/shift flags
+    char pad_0b;
+};
+
+// 0x472FB0 — index of the cell in row `row` with this key and flags, -1 if none.
+MATCH_FUNC(0x472FB0)
+int C_global_6645C4::Find_472FB0(int row, int value, unsigned char f8,
+                                 unsigned char f9, unsigned char fa)
+{
+    if (row >= 0 && row < field_8) {
+        int i;
+        for (i = 0; i < field_10[row]; i++) {
+            T472FB0Cell* c = &((T472FB0Cell*)field_c[row])[i];
+            if (c->value == value && c->f8 == f8 && c->f9 == f9 && c->fa == fa)
+                return i;
+        }
+    }
+    return -1;
+}
+
+// 0x473010 — copy the string of cell (row, col)'s id (0x6645C4 slot +0x24)
+// into out; an id < 0 clears out. Returns 1 only when a string was copied.
+MATCH_FUNC(0x473010)
+char C_global_6645C4::Name_473010(int row, int col, char* out)
+{
+    char buf[256] = "";
+    if (row >= 0 && row < field_8 && col >= 0 && col < field_10[row] && out != 0) {
+        int id = ((T472FB0Cell*)field_c[row])[col].id;
+        if (id >= 0) {
+            g_6645c4->slot09_41C920(id, buf, 0x100);
+            strcpy(out, buf);
+            return 1;
+        }
+        *out = 0;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x4731E0)
 int S4731E0::Get_4731E0(int a2)
 {
@@ -112,6 +154,23 @@ bool C_global_6645C4::M_473110(int i, int v)
         return true;
     }
     return false;
+}
+
+// 0x473140 — same as 0x473010 for the +0x18 row-id table.
+MATCH_FUNC(0x473140)
+char C_global_6645C4::Name_473140(int i, char* out)
+{
+    char buf[256] = "";
+    if (i >= 0 && i < field_4 && out != 0) {
+        int id = arr_18[i];
+        if (id >= 0) {
+            g_6645c4->slot09_41C920(id, buf, 0x100);
+            strcpy(out, buf);
+            return 1;
+        }
+        *out = 0;
+    }
+    return 0;
 }
 
 // 0x4732E0 — grow index a1 of the cluster to a2 entries. Fail only when the
@@ -174,6 +233,36 @@ bool C_global_6645C4::M_473200(int a1, int a2)
     return true;
 }
 #pragma function(memcpy)
+
+// 0x473390 — decode a packed key (bits 30/29/28 = flags, see 0x472E50) into
+// the static key record at 0x66DB60 and return it. Store order f8,f9,fa,
+// value,fb,id was found by brute force.
+MATCH_FUNC(0x473390)
+T473390Key* __stdcall C_global_6645C4::Decode_473390(int v)
+{
+    g_66db60.f8 = 0;
+    g_66db60.f9 = 0;
+    g_66db60.fa = 0;
+    g_66db60.value = v;
+    g_66db60.fb = 0;
+    g_66db60.id = -1;
+    if (v & 0x40000000) {
+        v &= ~0x40000000;
+        g_66db60.f8 = 1;
+        g_66db60.value = v;
+    }
+    if (v & 0x20000000) {
+        v &= ~0x20000000;
+        g_66db60.f9 = 1;
+        g_66db60.value = v;
+    }
+    if (v & 0x10000000) {
+        v &= ~0x10000000;
+        g_66db60.fa = 1;
+        g_66db60.value = v;
+    }
+    return &g_66db60;
+}
 
 // 0x539B00 — size the 14-row grid (0x4732B0 / 0x473200 per-row capacity),
 // set each row's id (0x4E20.., 0x473110), then fill it (0x53A1C0, 0x539C80).

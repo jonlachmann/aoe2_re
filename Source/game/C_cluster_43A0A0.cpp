@@ -2,9 +2,216 @@
 // "C_cluster_43A0A0" is the 0x7F4 Sc439CB0 object (0x425650 calls it and
 // 0x43A090 on the same +0x15FC pointer).
 #include "Sc439CB0.hpp"
+#include "matched_mem.h"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"
+#include "game/C_global_66451C.hpp"
+
+// Folded accessors (defined elsewhere under these names).
+class S48F970Get { public: int Get_48F970(); };     // 0x48F970 return +4
+class S5EA3D0 { public: bool M_5EA3D0(); };         // world map_34 flag
+class S5EA3F0 { public: bool M_5EA3F0(); };
+
+#define G439 ((C_vt62C1E0*)ADDR(g_6645c4))
+
+// 0x439F40 — periodic sync tick: once now passes the +0x08 deadline (advanced
+// by the +0x34 interval) gather the player totals and state bits and hand
+// them to 0x439D70 and the comm object's checksum sender (0x42AB80).
+// WIP: register roles only. The original keeps t (world time) in the stack
+// slot and gives ebp to n (0x43A300 result), reloading t into ebp for the
+// final pushes; ours keeps t in ebp throughout and spills n. The shared zero
+// register (ebx, later u) and frame now match. Tried: c/b/a order, u=0 at
+// the top, field_8 + field_34 order; permute.py --climb 6: no exact form.
+WIP_FUNC(0x439F40)
+int Sc439CB0::Tick_439F40(unsigned now)
+{
+    unsigned u = 0;
+    unsigned t = 0;
+    if (!field_24)
+        return 0;
+    C_vt62D238* w = G439->field_41c;
+    if (w)
+        t = w->world_time_10;
+    if (now < (unsigned)field_8)
+        return 0;
+    field_8 = field_8 + field_34;
+    int c = 0;
+    int b = 0;
+    int a = 0;
+    G439->SumPlayers_421DB0(&c, &b, &a);
+    int bits = StateBits_43A1F0();
+    int n = SumPlayers_43A300();
+    bits |= ((G439->Get9AE_421800() << 15) | n) << 16;
+    bits |= G439->Get9B4_421850() << 30;
+    w = G439->field_41c;
+    if (w)
+        u = w->field_8 + t;
+    M_439D70(((C_global_66451C*)field_0)->M_42D470(), t, now, field_28, u, c, b, a, bits);
+    ((C_global_66451C*)field_0)->M_42AB80(t, field_28, u, c, b, a, bits);
+    return 1;
+}
+
+// 0x43A070..0x43A0B0 — dword setters (+0x28, +0x0C, +0x10, +0x14) and the
+// empty nine-argument hook 0x43A080 (same shape as 0x439D70).
+MATCH_FUNC(0x43A070)
+void Sc439CB0::SetInt_43A070(int v)
+{
+    field_28 = v;
+}
+
+MATCH_FUNC(0x43A080)
+void Sc439CB0::Nop_43A080(int, int, int, int, int, int, int, int, int)
+{
+}
+
+MATCH_FUNC(0x43A090)
+void Sc439CB0::SetInt_43A090(int v)
+{
+    field_c = v;
+}
 
 MATCH_FUNC(0x43A0A0)
 void Sc439CB0::SetInt_43A0A0(int v)
 {
     field_10 = v;
+}
+
+MATCH_FUNC(0x43A0B0)
+void Sc439CB0::SetInt_43A0B0(int v)
+{
+    field_14 = v;
+}
+
+// 0x43A0C0 — find record (id, turn) in 1..0x36, then count the other
+// players' records for the same turn whose seven values agree / differ
+// (players in state 2 count as differing); true when the agreeing ones win.
+// WIP: the original keeps a third counter at [esp+0xC] that is zeroed and
+// read but never incremented (agree [+0x10], differ [+0x14]); as a scalar
+// VC6 folds it to 0, as int[3] or a struct the array lands above the spills
+// (or is folded), volatile breaks the loads. The inner loop also keeps its
+// count in memory and field_20 in eax (ours spills field_20). Park.
+WIP_FUNC(0x43A0C0)
+int Sc439CB0::Compare_43A0C0(int id, int turn)
+{
+    int n[3];   // same (never counted), agree, differ
+    n[1] = 0;
+    n[0] = 0;
+    n[2] = 0;
+    for (unsigned i = 1; i <= 0x36; i++)
+    {
+        if (recs_38[i].field_0 == id && recs_38[i].field_8 == turn)
+        {
+            int v4 = recs_38[i].field_4;
+            int vc = recs_38[i].field_c;
+            int v10 = recs_38[i].field_10;
+            int v14 = recs_38[i].field_14;
+            int v18 = recs_38[i].field_18;
+            int v1c = recs_38[i].field_1c;
+            int v20 = recs_38[i].field_20;
+            for (int j = 1; j < 0x37; j++)
+            {
+                if (recs_38[j].field_0 != id && recs_38[j].field_8 == turn)
+                {
+                    if (v4 == recs_38[j].field_4 && vc == recs_38[j].field_c
+                        && v10 == recs_38[j].field_10 && v14 == recs_38[j].field_14
+                        && v18 == recs_38[j].field_18 && v1c == recs_38[j].field_1c
+                        && v20 == recs_38[j].field_20)
+                        n[1]++;
+                    else
+                        n[2]++;
+                }
+            }
+            for (int p = 1; p <= 9; p++)
+            {
+                if (((C_global_66451C*)field_0)->M_42D580(p) == 2)
+                    n[2]++;
+            }
+            if (n[0] + n[1] < n[2] - 1)
+                return 0;
+            return n[1] > n[0];
+        }
+    }
+    return 0;
+}
+
+// 0x43A1F0 — two state bits per player slot 1..8 (bit pair 2*(p-1)):
+// skipped for empty slots and players whose 0x48F970 flag is set; the local
+// player (comm +0x10E0) reports the world map flags, a set +0x1095 byte
+// reports 2, others the game object's slot +0x6C/+0x70 flags.
+// WIP: mask on the stack and the shared tail match; register roles differ
+// (original p=edi, shift=ebp, map-flag temp in bl via `mov bl,al`; ours
+// p=ebp, shift=ebx, temp edi) and the g_6645c4 reload sits in the merged
+// tail. unsigned char temps (separate or one shared) spill it instead.
+// permute.py --climb 6: no improvement (27 lines).
+WIP_FUNC(0x43A1F0)
+int Sc439CB0::StateBits_43A1F0()
+{
+    int mask = 0;
+    int shift = 0;
+    int p = 1;
+    do
+    {
+        int idx = G439->Get_422210(p);
+        if (idx != 0)
+        {
+            if (idx > 0)
+            {
+                C_vt62D238* w = G439->field_41c;
+                if (idx < w->player_count_48 && w->players_4c[idx]
+                    && ((S48F970Get*)w->players_4c[idx])->Get_48F970())
+                    goto next;
+            }
+            int v;
+            if (p == ((C_global_66451C*)field_0)->field_10e0)
+            {
+                C_vt62D238* w = G439->field_41c;
+                int hi = (unsigned char)((S5EA3D0*)w)->M_5EA3D0() << 1;
+                v = (unsigned char)((S5EA3F0*)w)->M_5EA3F0() | hi;
+            }
+            else if (G439->array_1095[p])
+            {
+                mask |= 2 << shift;
+                goto next;
+            }
+            else
+            {
+                unsigned char hi = G439->slot_027();
+                v = (unsigned char)G439->slot_028() | (hi << 1);
+            }
+            mask |= v << shift;
+        }
+    next:
+        shift += 2;
+        p++;
+    } while (shift < 0x10);
+    return mask;
+}
+
+// 0x43A300 — sum the 0x422210 values of player slots 1..8, skipping empty
+// slots and players whose 0x48F970 flag is set; the local player (comm
+// +0x10E0) contributes the world's +0x94 instead.
+MATCH_FUNC(0x43A300)
+int Sc439CB0::SumPlayers_43A300()
+{
+    int sum = 0;
+    for (int p = 1; p < 9; p++)
+    {
+        int idx = G439->Get_422210(p);
+        if (idx == 0)
+            continue;
+        if (idx > 0)
+        {
+            C_vt62D238* w = G439->field_41c;
+            if (idx < w->player_count_48 && w->players_4c[idx]
+                && ((S48F970Get*)w->players_4c[idx])->Get_48F970())
+                continue;
+        }
+        int v;
+        if (p == ((C_global_66451C*)field_0)->field_10e0)
+            v = G439->field_41c->curr_player_94;
+        else
+            v = G439->Get_422210(p);
+        sum += v;
+    }
+    return sum;
 }

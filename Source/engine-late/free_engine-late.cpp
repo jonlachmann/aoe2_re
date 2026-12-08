@@ -2,46 +2,6 @@
 // Source/simple. Partial struct declarations travel with their bodies.
 #include "Function.hpp"
 
-MATCH_FUNC(0x5D0C60)
-int __stdcall sub_5D0C60(int a1)
-{
-    int result = *(int*)(a1 + 40);
-    if (result) {
-        if (*(unsigned char*)(result + 72) == 7) {
-            *(unsigned char*)(a1 + 46) = 2;
-            *(int*)(a1 + 40) = 0;
-        }
-    }
-    return result;
-}
-
-class S5D17B0Node {
-public:
-    char pad_00[0x30];
-    S5D17B0Node* field_30;
-};
-
-class S5D17B0 {
-public:
-    char pad_00[4];
-    S5D17B0Node* field_4;
-    S5D17B0Node* Index_5D17B0(int index);
-};
-
-MATCH_FUNC(0x5D17B0)
-S5D17B0Node* S5D17B0::Index_5D17B0(int index)
-{
-    int i = 0;
-    S5D17B0Node* p = field_4;
-    while (p != 0) {
-        if (i == index)
-            return p;
-        p = p->field_30;
-        ++i;
-    }
-    return 0;
-}
-
 class S5D17D0 {
 public:
     char pad_00[0x10];
@@ -54,39 +14,6 @@ bool S5D17D0::Check_5D17D0()
     if (this->field_10 == 2)
         return true;
     return false;
-}
-
-// 0x5D1F00 — last matching node value in a link chain.
-class S5D1F00 {
-public:
-    char pad_00[5*4];
-    int* head;                    // self[5]
-
-    int Find_5D1F00(char a2);
-};
-
-MATCH_FUNC(0x5D1F00)
-int S5D1F00::Find_5D1F00(char a2)
-{
-    int* v2 = this->head;
-    int result;
-    for (result = 0; v2; v2 = *(int**)((char*)v2 + 36)) {
-        if (*(unsigned char*)((char*)v2 + 2) == (unsigned char)a2)
-            result = *(int*)((char*)v2 + 24);
-    }
-    return result;
-}
-
-class S5D6120 {
-public:
-    char pad_00[0x122];
-    void Get_5D6120(unsigned short* a, unsigned short* b);
-};
-MATCH_FUNC(0x5D6120)
-void S5D6120::Get_5D6120(unsigned short* a, unsigned short* b)
-{
-    *a = *(unsigned short*)((char*)this + 0x122);
-    *b = *(unsigned short*)((char*)this + 0x124);
 }
 
 // 0x5D6B70 — view::view_function_terrain (C_cluster_5D3A00 view class; vtable
@@ -137,56 +64,6 @@ extern int g_772220;
 extern int __cdecl sub_5F90B0(int a1);
 extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void* __cdecl sub_5F8F80(int size);
-
-// 0x5D5050 — run one view function (10: terrain via 0x5D6B70, else 0x5D6140)
-// on `area` (default +0x20) under a draw_view lock. When drawing into the
-// cached back buffer (+0x338) the clip rect, start point and origin are shifted
-// to the buffer origin for the call and restored afterwards.
-MATCH_FUNC(0x5D5050)
-void V5D_View::Run_5D5050(unsigned char fn, V5D_DrawArea* area)
-{
-    V5D_Rect r;
-    if (area)
-        this->f100 = area;
-    else
-        this->f100 = this->f20;
-    if (this->f100 == (V5D_DrawArea*)this->f338) {
-        r.left = this->left;
-        r.top = this->top;
-        r.right = this->right;
-        r.bottom = this->bottom;
-        this->start_x -= r.left;
-        this->start_y -= r.top;
-        this->left -= r.left;
-        this->top -= r.top;
-        this->bottom -= r.top;
-        this->right -= r.left;
-        this->origin_x += r.left;
-        this->origin_y += r.top;
-        g_77221c = this->origin_x;
-        g_772220 = this->origin_y;
-    }
-    if (this->f100->Lock_45FD90("view::draw_view", 1)) {
-        if (fn == 10)
-            DrawTerrain_5D6B70(10, r);
-        else
-            Pick_5D6140(fn, 0, 0, 0, 0, 0, 0, 0, 0);
-        this->f100->Unlock_45FE10("view::draw_view");
-    }
-    if (this->f100 == (V5D_DrawArea*)this->f338) {
-        this->left += r.left;
-        this->top += r.top;
-        this->right += r.left;
-        this->bottom += r.top;
-        this->start_x += r.left;
-        this->start_y += r.top;
-        this->origin_x -= r.left;
-        this->origin_y -= r.top;
-        g_77221c = this->origin_x;
-        g_772220 = this->origin_y;
-    }
-    this->f100 = 0;
-}
 
 // 0x5D8280 — rebuild the per-row pixel pointer table (+0x340, +0x344 rows)
 // for the clip rect of the draw area (+0x20).
@@ -306,6 +183,7 @@ extern int g_772208;
 // shifts every stack slot and the dedupe loop. Case 0's bare int3 (`__asm int 3`)
 // forces the ebp frame; `if (!shp)` (not `!pic`) keeps tile out of ebx. The
 // four dead stores to one slot ([ebp-0x2c]) are only reproduced via a volatile.
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5D8B30)
 int V5D_View::DrawTerrain_5D8B30(V5D_Tile* tile, unsigned char terrain, int x, int y, int c, int r,
                                  unsigned char vis, int a8, int a9)
@@ -507,103 +385,6 @@ int V5D_View::DrawTerrain_5D8B30(V5D_Tile* tile, unsigned char terrain, int x, i
 #endif
 }
 
-// 0x5D9990 — screen box of tile (c, r): its tile-size index, left/top and
-// inclusive right/bottom. Outside the map: 0 / 0xFFFF and returns 0.
-MATCH_FUNC(0x5D9990)
-int V5D_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1)
-{
-#ifndef MATCHED_NATIVE
-    if (c < 0 || r < 0 || c >= this->map->width || r >= this->map->height) {
-        *idx = 0;
-        *x0 = 0xffff;
-        *y0 = 0xffff;
-        *x1 = *x0;
-        *y1 = *y0;
-        return 0;
-    }
-    V5D_Tile* t = &this->map->rows[r][c];
-    int i = *idx = t->height;
-    int x = *x0 = t->sx;
-    *x1 = this->map->elev[i].b + x - 1;
-    int y = *y0 = t->sy - this->tile_hh;
-    switch (i) {
-    case 1: case 5: case 7: case 9: case 13:
-        *y1 = this->tile_hh + y;
-        return 1;
-    case 0: case 3: case 4: case 11: case 12: case 15: case 16:
-        *y1 = this->tile_h + y;
-        return 1;
-    case 2: case 6: case 8: case 10: case 14:
-        *y1 = this->tile_hh + this->tile_h + y;
-        return 1;
-    default:
-        *y1 = y;
-        __asm int 3
-        return 1;
-    }
-#else
-    return 0;
-#endif
-}
-
-// 0x5DA280 — shape frame of terrain `terrain` at tile-size `h` for tile
-// (c, r): picks the variant from the terrain's c/r repeat pattern
-// (+0xC4/+0xC2). -1 when the terrain has no shape or no frames for `h`.
-MATCH_FUNC(0x5DA280)
-short V5D_View::Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r)
-{
-    V5D_Terrain* t = &this->map->terrain[terrain];
-    if (!t->pic)
-        return -1;
-    V5D_FrameSet* fs = &t->frames[h];
-    short n = fs->n;
-    if (!n)
-        return -1;
-    short k = 0;
-    if (n > 1) {
-        unsigned char rr = t->rep_r;
-        unsigned char rc = t->rep_c;
-        if (rr > 1 || rc > 1) {
-            unsigned char a = rr > 0 ? r % rr : 0;
-            unsigned char b = rc > 0 ? c % rc : 0;
-            k = a * rc + b;
-        }
-    }
-    if (k > n - 1)
-        k = 0;
-    return fs->mul * k + fs->add;
-}
-
-// 0x5DA370 — is screen point pt inside the tile drawn at (sx, sy)? Box test
-// against the tile size, then (with terrain 7 loaded) a pixel test on the
-// tile's cached image or terrain 7's frame for (tx, ty).
-MATCH_FUNC(0x5DA370)
-int V5D_View::Hit_5DA370(V5D_Tile* tile, short sx, short sy, short tx, short ty, int* pt)
-{
-    short h = tile ? tile->height : 0;
-    int x0 = sx;
-    if (pt[0] < x0 || pt[0] >= this->map->elev[h].b + x0)
-        return 0;
-    int y0 = sy;
-    if (pt[1] < y0 || pt[1] >= this->map->elev[h].c + y0)
-        return 0;
-    if (this->map->num_terrains > 7 && this->map->terrain[7].loaded) {
-        V5D_Pic* pic;
-        short frame;
-        if (tile && (pic = tile->pic) != 0)
-            frame = 0;
-        else {
-            pic = this->map->terrain[7].pic;
-            frame = Frame_5DA280(7, h, tx, ty);
-        }
-        if (pic && frame != -1) {
-            if (!pic->Hit_51EC30(pt[0] - x0, pt[1] - y0, frame, 0, 0, 0))
-                return 0;
-        }
-    }
-    return 1;
-}
-
 class S5DCC30 {
 public:
     char pad_00[0x2c];
@@ -630,113 +411,24 @@ void S5DE800::Set_5DE800(int v)
     g_77267c = v;
 }
 
-class S5ESetBulk {
+// 0x5DE810 — constructor body of the 0x62CEE8 minimap (between the RGE
+// diam_map 0x61E9CC and the game minimap 0x62C634): RGE init 0x443970,
+// install vtable 0x62CEE8, clear +0xC4.
+class S5DE810 {
 public:
-    void SetInt_5E5160(int v);
+    int vtbl_00;                  // +0x00
+    char pad_04[0xc4 - 4];
+    int field_c4;                 // +0xC4
+    void Init_443970();
+    S5DE810* Init_5DE810();
 };
-
-MATCH_FUNC(0x5E5160)
-void S5ESetBulk::SetInt_5E5160(int v)
+MATCH_FUNC(0x5DE810)
+S5DE810* S5DE810::Init_5DE810()
 {
-    *(int*)((char*)this + 0x24) = v;
-}
-
-// sub_5E68A0 (VA 0x5E68A0, 20 bytes) - member: compares the dword at +0xD0
-// with the argument and returns int 1/0.
-class S5E68A0 {
-public:
-    char pad_00[0xd0];
-    int field_d0;
-    int M_5E68A0(int v);
-};
-
-MATCH_FUNC(0x5E68A0)
-int S5E68A0::M_5E68A0(int v)
-{
-    return field_d0 == v;
-}
-class S5E68C0 {
-public:
-    char pad_00[0xd4];
-    int Get_5E68C0(int index);
-};
-
-MATCH_FUNC(0x5E68C0)
-int S5E68C0::Get_5E68C0(int index)
-{
-    return *(int*)((char*)this + 0xd4 + index * 4);
-}
-
-// 0x5EA290 — saturating subtraction against the count at self[70].
-class S5EA290 {
-public:
-    char pad_00[70*4];
-    unsigned count;               // self[70]
-
-    unsigned Sub_5EA290(unsigned a2);
-};
-
-MATCH_FUNC(0x5EA290)
-unsigned S5EA290::Sub_5EA290(unsigned a2)
-{
-    unsigned result = this->count;
-    if (result < a2) {
-        this->count = 0;
-        return result;
-    }
-    result -= a2;
-    this->count = result;
-    return result;
-}
-
-// sub_5EA3D0 (VA 0x5EA3D0, 0x11 bytes) - member: byte at [+0x34]->+0x8ecd, or true when
-// the +0x34 pointer is null.
-class S5EA3D0 {
-public:
-    bool M_5EA3D0();
-};
-
-MATCH_FUNC(0x5EA3D0)
-bool S5EA3D0::M_5EA3D0()
-{
-    char* p = *(char**)((char*)this + 0x34);
-    if (p == 0)
-        return true;
-    return *(bool*)(p + 0x8ecd);
-}
-
-// sub_5EA3F0 (VA 0x5EA3F0, 0x11 bytes) - member: byte at [+0x34]->+0x8ece, or false when
-// the +0x34 pointer is null.
-class S5EA3F0 {
-public:
-    bool M_5EA3F0();
-};
-
-MATCH_FUNC(0x5EA3F0)
-bool S5EA3F0::M_5EA3F0()
-{
-    char* p = *(char**)((char*)this + 0x34);
-    if (p == 0)
-        return false;
-    return *(bool*)(p + 0x8ece);
-}
-
-extern void* g_664534;
-extern float g_64d4bc;
-
-class S5EB2F0 {
-public:
-    char pad_00[0xa8];
-    float field_a8;
-    float Get_5EB2F0();
-};
-
-MATCH_FUNC(0x5EB2F0)
-float S5EB2F0::Get_5EB2F0()
-{
-    if (g_664534 == 0)
-        return field_a8;
-    return g_64d4bc;
+    Init_443970();
+    vtbl_00 = 0x62cee8;
+    field_c4 = 0;
+    return this;
 }
 
 MATCH_FUNC(0x5EC8EE)
@@ -750,29 +442,6 @@ int M_5ED915()
     return 0xad90;
 }
 
-extern unsigned char g_62ebf8;
-MATCH_FUNC(0x5EDCB0)
-bool Check_5EDCB0()
-{
-    return g_62ebf8 == 0xc;
-}
-
-// 0x5E4610 — store the argument then call the pointer field at +0x68.
-#include "game/T43A410.hpp"
-class S5E4610 {
-public:
-    char pad_00[0xc];
-    int field_0c;                 // +0xc
-    char pad_10[0x58];
-    T43A410* field_68;            // +0x68
-    void M_5E4610(int a1);
-};
-MATCH_FUNC(0x5E4610)
-void S5E4610::M_5E4610(int a1)
-{
-    this->field_0c = a1;
-    this->field_68->Other_43A410(a1);
-}
 
 // 0x5DCEF0 — per-layer occupant lists (rows = layers, columns = slots).
 struct OccEntry { int id; unsigned char b4, b5, b6, b7; };   // 8 bytes
@@ -865,11 +534,15 @@ void OccGrid::Free_5DCD10()
 // the cell, else the rounded Euclidean distance.
 // WIP: register allocation. The original keeps r in memory ([esp+0x10], also
 // the byte stored) and the g_661154 cursor in ebp; ours keeps r in a register.
-// Second pass: the original rebuilds the row index (y << 5) per row in edi
-// with `this` reloaded into ebx; ours strength-reduces to a 0x400 bound.
+// Second pass: written with a per-row index (i = y * 32, i++) and a cell
+// pointer it now has the original's shape (row index rebuilt per row, no
+// 0x400 bound); left: the original holds `this` in ebx through pass 1 (cursor
+// ebp, r in memory) and reuses ebx for the cell pointer in pass 2; ours has
+// this=ebp, r=ebx, cursor in memory (sweep 2: 75 -> 56 diff lines).
 // Tried: 2-D table type, index variables, r as int/uchar/char, explicit
 // table-pointer loop, block forms.
 #pragma intrinsic(memset)
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5DCDD0)
 void OccGrid::Reset_5DCDD0()
 {
@@ -895,18 +568,20 @@ void OccGrid::Reset_5DCDD0()
             }
         }
     }
-    for (int y = 0; y < 32; y++)
-        for (int x = 0; x < 32; x++)
-            if (dist_20[y * 32 + x] == 0xff)
-                dist_20[y * 32 + x] = (unsigned char)(sqrt((double)(x * x + y * y)) + 0.5);
+    for (int y = 0; y < 32; y++) {
+        int i = y * 32;
+        for (int x = 0; x < 32; x++, i++) {
+            unsigned char* p = &dist_20[i];
+            if (*p == 0xff)
+                *p = (unsigned char)(sqrt((double)(x * x + y * y)) + 0.5);
+        }
+    }
 }
 #pragma function(memset)
 
-// Remaining diff: register allocation only. The original keeps the changed
-// mask in edx and new_bits reloads in eax (ours: ebx/edx), which shifts the
-// grow/append/remove blocks. Tried: mask computed into old_bits in place,
-// col test first, operand orders, `&& changed` loop condition, break vs return.
-WIP_FUNC(0x5DCEF0)
+// Register roles follow statement order: `cur` before `last`, and the
+// `changed` shift before the `new_bits` shift (Scripts/permute.py).
+MATCH_FUNC(0x5DCEF0)
 void OccGrid::Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned char b7,
                             unsigned char b4, int col, unsigned old_bits, unsigned new_bits,
                             OccEntry** slots)
@@ -942,8 +617,8 @@ void OccGrid::Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned
                 cell->count++;
                 slots[row] = e;
             } else {
-                OccEntry* last = &cell->items[cell->count - 1];
                 OccEntry* cur = slots[row];
+                OccEntry* last = &cell->items[cell->count - 1];
                 if (last != cur) {
                     *cur = *last;
                     OccObj* o = (OccObj*)g_772274[cur->id];
@@ -954,8 +629,8 @@ void OccGrid::Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned
                 cell->count--;
             }
         }
-        new_bits >>= 1;
         changed >>= 1;
+        new_bits >>= 1;
     }
 }
 
@@ -972,11 +647,9 @@ public:
     int Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds);
 };
 
-// Remaining diff: the C prologue only (the asm block is identical). The
-// original zeroes with edx (count, the five 0x77224C counts) and keeps n/range
-// in eax, rows_00 in edi and row in esi; ours swaps eax/edx and esi/edi.
-// Tried: n < 1, count assigned late, zero loop, count as the zero source.
-WIP_FUNC(0x5DD0B0)
+// x_lo is computed before x_hi: that alone gives the original's prologue
+// registers (zero in edx, rows_00 in edi; Scripts/permute.py).
+MATCH_FUNC(0x5DD0B0)
 int OccGrid2::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds)
 {
 #ifndef MATCHED_NATIVE
@@ -1001,8 +674,8 @@ int OccGrid2::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, 
     g_77224c[2] = 0;
     g_77224c[3] = 0;
     g_77224c[4] = 0;
-    x_hi = x + range + 7;
     x_lo = x - range - 7;
+    x_hi = x + range + 7;
     y_lo = y - range - 7;
     y_hi = y + range + 7;
     __asm {
@@ -1422,6 +1095,7 @@ void VisGrid::Free_5DDA80()
 // `*p = c` store) for the v and t pointer bumps; ours loads t into edx before
 // the store. Tried: all p/v/t init orders, bump orders, `*p++`, while loop,
 // t as unsigned char* (+9), local declaration orders.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5DDD40)
 int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7)
 {
@@ -1547,6 +1221,7 @@ void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, in
 // Remaining diff: register allocation. The original keeps x0 in ecx and the
 // row in edx (ours swapped), reloading x0 after the explore calls. Tried:
 // loop on y0 directly, function-scope tx/ty, shared/else form, tile/other order.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5DE120)
 int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
 {
@@ -1650,6 +1325,7 @@ void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6,
 // edi (ours ebx), keeps x1 in ebp / w in edx for the clamps (ours edx/edi)
 // and keeps x0 in ecx through the row loop. Tried: looping on y0, count
 // declared late, t as a byte pointer to +9, pointer bump order.
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5DE450)
 int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
 {
@@ -1729,23 +1405,6 @@ VisBits* VisBits::Init_5DE630(int w, int h)
 // Scalar deleting destructor wrappers.
 extern int __cdecl sub_5F90B0(int a1);
 
-class Td5d2230 {
-public:
-    void Other_5d2230();
-};
-class Sd5D2210 {
-public:
-    Sd5D2210* D_5D2210(int flags);
-};
-MATCH_FUNC(0x5D2210)
-Sd5D2210* Sd5D2210::D_5D2210(int flags)
-{
-    ((Td5d2230*)this)->Other_5d2230();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
 class Td5c3200 {
 public:
     void Other_5c3200();
@@ -1763,65 +1422,24 @@ Sd5DE830* Sd5DE830::D_5DE830(int flags)
     return this;
 }
 
-class Td5defd0 {
+// 0x5DED00 — game minimap (vtable 0x62C634) slot 12: diam_map::draw 0x444370
+// timed into app stat 7.
+class Sd5DED00 {
 public:
-    void Other_5defd0();
+    void Draw_444370();
+    void Draw_5DED00();
 };
-class Sd5DEFB0 {
-public:
-    Sd5DEFB0* D_5DEFB0(int flags);
-};
-MATCH_FUNC(0x5DEFB0)
-Sd5DEFB0* Sd5DEFB0::D_5DEFB0(int flags)
-{
-    ((Td5defd0*)this)->Other_5defd0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
-// 0x5DF040 (main game view edge scroll) lives in C_vt62D080.cpp.
-
-// 0x5E0FC0 — main game view draw (vtable 0x62D080 slot +0x30): view::draw
-// (0x5D46C0) when a game and world are attached, else clear to the
-// background colour; records frame/draw timings in app stats 6 and 12.
-class E5E0_View {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual void BeginDraw_28(int a);
-    virtual void EndDraw_2c();
-    char pad_04[0x20 - 4];
-    V5D_Surface* area;            // +0x20
-    V5D_Rect rect;                // +0x24
-    char pad_34[0xf3 - 0x34];
-    unsigned char bg_color;       // +0xF3
-    char pad_f4[0x108 - 0xf4];
-    void* game;                   // +0x108
-    void* world;                  // +0x10C
-    void Draw_5D46C0();
-    void Draw_5E0FC0();
-};
-MATCH_FUNC(0x5E0FC0)
-void E5E0_View::Draw_5E0FC0()
+MATCH_FUNC(0x5DED00)
+void Sd5DED00::Draw_5DED00()
 {
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
-    int s0 = g_6645c4->M_41C8C0(11);
-    if (this->game && this->world)
-        Draw_5D46C0();
-    else {
-        BeginDraw_28(0);
-        this->area->Fill_460180(&this->rect, this->bg_color);
-        EndDraw_2c();
-    }
-    int d = g_6645c4->M_41C8C0(11) - s0;
-    g_6645c4->Add_41C800(6, timeGetTime() - d - t0);
-    g_6645c4->Inc_41C850();
-    g_6645c4->Add_41C800(12, d);
+    Draw_444370();
+    g_6645c4->Add_41C800(7, timeGetTime() - t0);
 #endif
 }
+
+// 0x5DF040 (main game view edge scroll) lives in C_vt62D080.cpp.
 
 // 0x5ECE26.. — function-pointer global thunks.
 extern void (__cdecl *g_61C3B0)();

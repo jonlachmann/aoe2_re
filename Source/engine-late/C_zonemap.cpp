@@ -11,6 +11,10 @@ class TZoneMap_5EB500 : public TZoneMapData {
 public:
     TZoneMap_5EB500(TZoneWorldMap* map, float* costs, int n);
 };
+class TZoneMap_5EB3A0 : public TZoneMapData {
+public:
+    TZoneMap_5EB3A0(int fd, TZoneWorldMap* map);
+};
 class TZoneMap_5EB690 : public TZoneMapData {
 public:
     ~TZoneMap_5EB690();
@@ -45,6 +49,42 @@ void TZoneMapData::Push_5EB360(TZoneNode** head, TZoneNode** tail, int a, int b)
     *tail = n;
     if (!*head)
         *head = n;
+}
+
+extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
+extern float g_6611fc;                        // data file version
+
+// 0x5EB3A0 — load a zone map from a saved game: the zone table, counts, grid
+// and cost table; from data version 11.0 also the zone count, else it is
+// counted (0x5EC1F0). Then rebuild the link tables (0x5EB8F0).
+MATCH_FUNC(0x5EB3A0)
+TZoneMap_5EB3A0::TZoneMap_5EB3A0(int fd, TZoneWorldMap* map)
+{
+    map_518 = map;
+    grid_404 = (unsigned char*)calloc_5F8FF0(map->height_c * map->width_8, 1);
+    rows_408 = (unsigned char**)calloc_5F8FF0(map_518->height_c, 4);
+    for (int i = 0; i < map_518->height_c; i++)
+        rows_408[i] = grid_404 + map_518->width_8 * i;
+    rge_read_4BE980(fd, zone_40c, 0xff);
+    rge_read_4BE980(fd, counts_0, 0x3fc);
+    rge_read_4BE980(fd, grid_404, map_518->height_c * map_518->width_8);
+    rge_read_4BE980(fd, &cost_count_514, 4);
+    if (cost_count_514 > 0) {
+        costs_510 = (float*)calloc_5F8FF0(cost_count_514, 4);
+        rge_read_4BE980(fd, costs_510, cost_count_514 * 4);
+    } else
+        costs_510 = 0;
+    if (g_6611fc > 11.0f) {
+        rge_read_4BE980(fd, &zone_count_51c, 4);
+        Compute_5EB8F0();
+    } else {
+        zone_count_51c = 0;
+        for (int z = 0; z < 255; z++)
+            if (Count_5EC1F0(z) > 0)
+                zone_count_51c++;
+        Compute_5EB8F0();
+    }
 }
 
 #pragma intrinsic(memset)
@@ -84,20 +124,31 @@ TZoneMap_5EB690::~TZoneMap_5EB690()
     operator delete(field_524);
 }
 
+// 0x5EB6E0 — save the zone table, counts, grid, cost table and zone count.
+MATCH_FUNC(0x5EB6E0)
+void TZoneMapData::Save_5EB6E0(int fd)
+{
+    sub_4BEBD0(fd, zone_40c, 0xff);
+    sub_4BEBD0(fd, counts_0, 0x3fc);
+    sub_4BEBD0(fd, grid_404, map_518->height_c * map_518->width_8);
+    sub_4BEBD0(fd, &cost_count_514, 4);
+    int n = cost_count_514;
+    if (n > 0)
+        sub_4BEBD0(fd, costs_510, n * 4);
+    sub_4BEBD0(fd, &zone_count_51c, 4);
+}
+
 // 0x5EB770 — relabel: every unlabelled tile seeds a flood fill (0x5EBD80)
 // with the next zone number (wrapping at 0xFF).
-// WIP: only two loop guards differ: the original tests the second outer loop
-// with `cmp eax, ebp` (ebp = zeroed counter) and its inner loop with
-// `test edx, edx`; ours swaps them (test / cmp edx, edi). Tried for-scoped vs
-// function-scoped counters, while loops, reversed compares (16 combos),
-// passable as int/uchar/bool, zone declared late, continue form.
-WIP_FUNC(0x5EB770)
+// The memset comes before `zone = 0` (definition order sets which counter
+// holds the zero register; Scripts/permute.py).
+MATCH_FUNC(0x5EB770)
 bool TZoneMapData::Refresh_5EB770()
 {
     int w = map_518->width_8;
     int h = map_518->height_c;
-    int zone = 0;
     memset(zone_40c, 0xff, 255);
+    int zone = 0;
     int i;
     int j;
     for (i = 0; i < w; i++)
@@ -131,6 +182,57 @@ char TZoneMapData::Get_5EB8B0(unsigned char a, unsigned char b)
         return 0;
     return field_520[zone_count_51c * a + b];
 }
+
+// 0x5EB8F0 — build the n x n zone tables: +0x520[a][b] = 1 when a tile of
+// zone a touches (8-neighbour, self included) a tile of zone b; +0x524 starts
+// at 0xFF and gets the via zone (0x5EBD00) for every unlinked pair. Both
+// bounds checks of a neighbour use the map width.
+// WIP: control flow/check order right, register allocation not: the original
+// keeps 0 in edx through the memsets (cmp-with-edx null/height tests), y and
+// y*4 as stack IVs (+0x10/+0x1C), x+1 at +0x14 and z in bl/+0x18. The x+1
+// loop form (orig `lea ecx,[edx-1]; cmp ecx,w`) is written out; check 2's row
+// is emitted as (y+1)-2 in the original. Needs a source shape that yields
+// those IVs (try permute.py / helper inline).
+#pragma intrinsic(memset)
+WIP_FUNC(0x5EB8F0)
+void TZoneMapData::Compute_5EB8F0()
+{
+    int n2 = zone_count_51c * zone_count_51c;
+    field_520 = (unsigned char*)operator new(n2);
+    field_524 = (unsigned char*)operator new(n2);
+    if (!field_520 || !field_524)
+        return;
+    memset(field_520, 0, n2);
+    memset(field_524, 0xff, n2);
+    int y;
+    int x;
+    for (y = 0; y < map_518->height_c; y++) {
+        for (x = 1; x - 1 < map_518->width_8; x++) {
+            unsigned char z = rows_408[y][x - 1];
+#define ZLINK(c, r) \
+            if ((c) < map_518->width_8 && (c) >= 0 && (r) < map_518->width_8 && (r) >= 0 && \
+                (int)z <= zone_count_51c) \
+                field_520[z * zone_count_51c + rows_408[r][c]] = 1;
+            ZLINK(x - 2, y - 1)
+            ZLINK(x - 1, y - 1)
+            ZLINK(x, y - 1)
+            ZLINK(x - 2, y)
+            ZLINK(x - 1, y)
+            ZLINK(x, y)
+            ZLINK(x - 2, y + 1)
+            ZLINK(x - 1, y + 1)
+            ZLINK(x, y + 1)
+#undef ZLINK
+        }
+    }
+    int a;
+    int b;
+    for (a = 0; a < zone_count_51c; a++)
+        for (b = 0; b < zone_count_51c; b++)
+            if (!Get_5EB8B0(a, b))
+                SetVia_5EBD00(a, b);
+}
+#pragma function(memset)
 
 // 0x5EBD00 — store in +0x524[a][b] the first i linked to both a and b
 // (0x5EB8B0); nothing when there is none or a/b is out of range.
@@ -216,6 +318,88 @@ unsigned char TZoneMapData::Get_5EC090(int byte_index, int row_index)
     return row[byte_index];
 }
 
+// 0x5EC1F0 — tiles in this zone (cached in +0x000 once counted).
+// WIP: one diff: the original compares `[eax + esi]` (row + i), ours `[esi + eax]`
+// (tried *(i + row), row[i] via local/inline helpers, operand flips, casts,
+// Scripts/permute.py --types).
+WIP_FUNC(0x5EC1F0)
+int TZoneMapData::Count_5EC1F0(unsigned char zone)
+{
+    int* c = &counts_0[zone];
+    int n = *c;
+    if (n <= 0) {
+        int w = map_518->width_8;
+        int h = map_518->height_c;
+        n = 0;
+        for (int i = 0; i < w; i++)
+            for (int j = 0; j < h; j++)
+                if (zone == rows_408[j][i])
+                    n++;
+        *c = n;
+    }
+    return n;
+}
+
+// 0x5EC270 — nearest tile (squared distance) within r of (x, y) whose
+// terrain (0x481740) is zone_a or zone_b; 1 and *out = {x, y} when found.
+// WIP: code identical, stack slots differ: the original has a 0x14 frame (this
+// +0x10, x1 +0x14, y1 +0x18, y0 +0x20) and keeps x - i in r's home; ours a 0xC
+// frame with y0/y1 in the r/x param homes (tried explicit dx/dy, decl orders,
+// function-scope i/j, cached map, permute.py).
+WIP_FUNC(0x5EC270)
+int TZoneMapData::Nearest_5EC270(int x, int y, int* out, int zone_a, int zone_b, int r)
+{
+    int x0 = x - r;
+    int y0 = y - r;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    int x1 = x + r;
+    int y1 = y + r;
+    if (x1 > map_518->width_8 - 1)
+        x1 = map_518->width_8 - 1;
+    if (y1 > map_518->height_c - 1)
+        y1 = map_518->height_c - 1;
+    int best = -1;
+    for (int i = x0; i <= x1; i++) {
+        for (int j = y0; j <= y1; j++) {
+            int t = map_518->Terrain_481740(i, j);
+            if (t == zone_a || t == zone_b) {
+                int d = (x - i) * (x - i) + (y - j) * (y - j);
+                if (best == -1 || best > d) {
+                    best = d;
+                    out[0] = i;
+                    out[1] = j;
+                }
+            }
+        }
+    }
+    if (best != -1)
+        return 1;
+    return 0;
+}
+
+class TZoneMapList_5EC380 : public TZoneMapList {
+public:
+    TZoneMapList_5EC380(int fd, TZoneWorldMap* map);
+};
+
+// 0x5EC380 — load a map list: the count, then each zone map (0x5EB3A0).
+MATCH_FUNC(0x5EC380)
+TZoneMapList_5EC380::TZoneMapList_5EC380(int fd, TZoneWorldMap* map)
+{
+    maps_0 = 0;
+    map_8 = map;
+    rge_read_4BE980(fd, &count_4, 4);
+    if (count_4 > 0) {
+        maps_0 = (TZoneMap**)calloc_5F8FF0(count_4, 4);
+        for (int i = 0; i < count_4; i++)
+            maps_0[i] = new TZoneMap(fd, map_8);
+    } else
+        maps_0 = 0;
+}
+
 // 0x5EC440 — initialise a map list: map_8 = v, maps_0/count_4 clear.
 MATCH_FUNC(0x5EC440)
 TZoneMapList* TZoneMapList::Init_5EC440(TZoneWorldMap* v)
@@ -231,6 +415,17 @@ MATCH_FUNC(0x5EC460)
 void TZoneMapList::Clear_5EC460()
 {
     Clear_5EC700();
+}
+
+// 0x5EC470 — save the count, then each zone map (0x5EB6E0).
+MATCH_FUNC(0x5EC470)
+void TZoneMapList::Save_5EC470(int fd)
+{
+    sub_4BEBD0(fd, &count_4, 4);
+    if (count_4 > 0) {
+        for (int i = 0; i < count_4; i++)
+            maps_0[i]->Save_5EB6E0(fd);
+    }
 }
 
 // 0x5EC4B0 — index of the zone map for this cost pattern (refreshed), or a

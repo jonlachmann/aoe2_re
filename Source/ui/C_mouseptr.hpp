@@ -33,11 +33,16 @@ struct TMPSurf { TMPSurfVtbl* lpVtbl; };
 // The +0x04 owner passed to Setup 0x48A6F0: first word is the draw system
 // (its +0x3C byte gates the cursor, +0x1C/+0x10 are copied), +0x3C a word.
 struct TMousePtrSysInner {
-    char pad_00[0x10];
+    char pad_00[4];
+    void* hwnd_4;                 // +0x04 main window
+    char pad_08[0x10 - 0x08];
     TDrawArea* field_10;          // +0x10 primary draw area
     char pad_14[0x1c - 0x14];
     TMPSurf* field_1c;            // +0x1C primary surface
-    char pad_20[0x3c - 0x20];
+    char pad_20[0x2c - 0x20];
+    int width_2c;                 // +0x2C screen width
+    int height_30;                // +0x30 screen height
+    char pad_34[0x3c - 0x34];
     unsigned char field_3c;       // +0x3C
     unsigned char field_3d;       // +0x3D windowed: map cursor to client
 };
@@ -93,12 +98,15 @@ public:
     int Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, int count);
 
     void Shutdown_48A5D0();
+    int Detach_48A610();
     int LoadCursors_48A8C0(char* name, int id, int keep);
     void FreeSurfaces_48AB10();
     int M_48AB80();
     int Track_48ACF0();
     void Draw_48B000(int force);
     void Erase_48B300();
+    void Enable_48B4F0();
+    void Center_48B540();
     void DrawPrimary_48B5B0();
     int MapError_48B8D0(long hr);
 };

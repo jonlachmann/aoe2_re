@@ -1,0 +1,308 @@
+// C_vt6205D0 — 190-slot unit class (kind byte +0x4E = 0x19) derived from the
+// sim base C_vt61DA40 (dtor 0x45D0F0 -> 0x41A150, init 0x41A210, update
+// 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
+// cell in the visibility bitmask map g_77227C[y][x].
+#include "Function.hpp"
+
+extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
+
+struct T6205D0LosOffsets {        // map +0x8EDC[radius - 1]
+    int count_00;
+    int pad_04;
+    struct { int dx, dy; } cell_08[1];
+};
+struct T6205D0Tile;
+class C_vt6205D0;
+struct T6205D0Map {
+    char pad_00[0x8e8c];
+    T6205D0Tile** rows_8e8c;      // +0x8E8C
+    char pad_8e90[0x8edc - 0x8e90];
+    T6205D0LosOffsets** los_8edc; // +0x8EDC
+};
+struct T6205D0Tile {              // 28 bytes
+    char pad_00[0x0d];
+    unsigned char obj_count_0d;   // +0x0D
+    char pad_0e[0x14 - 0x0e];
+    C_vt6205D0** objs_14;         // +0x14
+    char pad_18[0x1c - 0x18];
+};
+struct T6205D0World {
+    char pad_00[0x34];
+    T6205D0Map* map_34;           // +0x34
+};
+struct T6205D0Master {
+    char pad_00[0x18];
+    int sprite_18;                // +0x18
+};
+struct T6205D0Civ {
+    char pad_00[0x1c];
+    unsigned char color_1c;       // +0x1C
+};
+struct T6205D0Player {
+    char pad_00[0x74];
+    T6205D0Master** masters_74;   // +0x74
+    char pad_78[0x8c - 0x78];
+    T6205D0World* world_8c;       // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+    char pad_a0[0x124 - 0xa0];
+    int explored_124;             // +0x124
+    int allies_128;               // +0x128
+    int ally_masks_12c[9];        // +0x12C
+    char pad_150[0x158 - 0x150];
+    T6205D0Civ* civ_158;          // +0x158
+};
+struct T6205D0Type {
+    char pad_00[4];
+    unsigned char kind_04;        // +0x04
+    char pad_05[0x16 - 5];
+    short id_16;                  // +0x16
+    char pad_18[0x96 - 0x18];
+    unsigned char b_96;           // +0x96
+    char pad_97;
+    unsigned char b_98;           // +0x98
+    char pad_99[0x1f8 - 0x99];
+    short master_1f8;             // +0x1F8
+};
+class T6205D0Sprite {
+public:
+    int Take_41A6F0();
+    void Set_41A740(int v);
+    void M_41A690();
+    void M_41A760(int g, int a, int b, int c, short d);
+};
+struct T6205D0Target {
+    char pad_00[4];
+    int id_04;                    // +0x04
+    T6205D0Type* type_08;         // +0x08
+    T6205D0Player* owner_0c;      // +0x0C
+    int sprite_10;                // +0x10
+    char pad_14[4];
+    T6205D0Sprite* sprite_18;     // +0x18
+    char pad_1c[0x35 - 0x1c];
+    unsigned char color_35;       // +0x35
+    char pad_36[0x48 - 0x36];
+    unsigned char state_48;       // +0x48
+    char pad_49[0x15c - 0x49];
+    int vis_mask_15c;             // +0x15C
+    unsigned char b_160;          // +0x160
+    short M_52AE00();
+};
+
+class C_vt6205D0 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void Remove_70();     // +0x70
+
+    int id_04;                    // +0x04
+    char pad_08[4];
+    T6205D0Player* owner_0c;      // +0x0C
+    int sprite_10;                // +0x10
+    char pad_14[4];
+    T6205D0Sprite* sprite_18;     // +0x18
+    char pad_1c[0x35 - 0x1c];
+    unsigned char color_35;       // +0x35
+    char pad_36[0x38 - 0x36];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x48 - 0x40];
+    unsigned char state_48;       // +0x48
+    char pad_49[0x4e - 0x49];
+    unsigned char kind_4e;        // +0x4E
+    char pad_4f[0xa8 - 0x4f];
+    T6205D0Target* target_a8;     // +0xA8
+    T6205D0Civ* civ_ac;           // +0xAC
+    T6205D0Type* type_b0;         // +0xB0 target's type
+    int owner_b4;                 // +0xB4 target's owner id
+    int* vis_b8;                  // +0xB8 own cell in g_77227C
+    int seen_bc;                  // +0xBC last visibility seen
+    int mask_c0;                  // +0xC0 players that know of it
+    unsigned char b_c4;           // +0xC4
+    unsigned char color_c5;       // +0xC5
+    unsigned char radius_c6;      // +0xC6
+    unsigned char hidden_c7;      // +0xC7
+    int group_c8;                 // +0xC8
+
+    int Init_41A210(int a1, int a2, float x, float y, int a5);
+    char Update_41A2C0();
+    int Init_45D4B0(int a1, int a2, float x, float y, int a5);
+    char Update_45D630();
+    void Meet_45D880();
+    void SetColor_52ADE0(short v);
+    void Kill_52A990();
+};
+
+extern unsigned char g_7407cc;
+
+#ifndef MATCHED_NATIVE
+// 0x45CEA0 — constructor: base 0x419FA0(a1..a5, 0) (dtor 0x41A150), clear the
+// fields, with a6 the 0x45D4B0 init; copy the target's type/owner/group and
+// sprite (a kind-0x50 target's master sprite unless id 0x27), colour, civ.
+class C_vt6205D0_Base {
+public:
+    C_vt6205D0_Base(int a1, int a2, float a3, float a4, int a5, int a6);   // 0x419FA0
+    ~C_vt6205D0_Base();                                                    // 0x41A150
+    virtual void vslot_00();
+};
+class C_vt6205D0_Ctor_45CEA0 : public C_vt6205D0_Base {
+public:
+    C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a4, int a5, int a6, T6205D0Target* t);
+};
+MATCH_FUNC(0x45CEA0)
+C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a4, int a5, int a6, T6205D0Target* t)
+    : C_vt6205D0_Base(a1, a2, a3, a4, a5, 0)
+{
+    C_vt6205D0* self = (C_vt6205D0*)this;
+    *(int*)this = 0x6205d0;
+    self->target_a8 = 0;
+    self->civ_ac = 0;
+    self->type_b0 = 0;
+    self->owner_b4 = 0;
+    self->vis_b8 = 0;
+    self->seen_bc = 0;
+    self->mask_c0 = 0;
+    self->b_c4 = 0;
+    self->color_c5 = 0;
+    self->group_c8 = -1;
+    self->radius_c6 = 0;
+    self->hidden_c7 = 0;
+    if (a6)
+        self->Init_45D4B0(a1, a2, a3, a4, a5);
+    self->target_a8 = t;
+    if (t) {
+        self->type_b0 = t->type_08;
+        self->owner_b4 = t->owner_0c->id_9c;
+        self->group_c8 = t->id_04;
+        self->sprite_10 = t->sprite_10;
+        char master = 0;
+        if (t->type_08->kind_04 == 0x50 && t->type_08->id_16 != 0x27 && t->type_08->master_1f8 > -1) {
+            self->sprite_10 = t->owner_0c->masters_74[t->type_08->master_1f8]->sprite_18;
+            master = 1;
+        }
+        unsigned char saved = g_7407cc;
+        g_7407cc = 1;
+        if (self->target_a8->sprite_18 != 0 && master == 0)
+            self->sprite_18->Set_41A740(self->target_a8->sprite_18->Take_41A6F0());
+        else {
+            self->sprite_18->M_41A690();
+            if (self->sprite_10 != 0)
+                self->sprite_18->M_41A760(self->sprite_10, 0, 0, 0, 0);
+        }
+        g_7407cc = saved;
+        self->color_35 = self->target_a8->color_35;
+        self->SetColor_52ADE0(self->target_a8->M_52AE00());
+        T6205D0Target* tg = self->target_a8;
+        self->civ_ac = tg->owner_0c->civ_158;
+        self->b_c4 = tg->type_08->b_96;
+        if (self->b_c4 == 3)
+            self->color_c5 = tg->type_08->b_98;
+        else
+            self->color_c5 = tg->owner_0c->civ_158->color_1c;
+        if (self->type_b0->kind_04 >= 0x32)
+            self->radius_c6 = tg->b_160;
+        if (tg->state_48 >= 7) {
+            self->target_a8 = 0;
+            self->group_c8 = -1;
+        }
+    } else {
+        self->group_c8 = -1;
+        self->type_b0 = 0;
+        self->owner_b4 = 0;
+        self->Kill_52A990();
+    }
+    self->Meet_45D880();
+}
+#endif
+
+// 0x45D4B0 — init: base init, kind 0x19, bind the visibility cell.
+MATCH_FUNC(0x45D4B0)
+int C_vt6205D0::Init_45D4B0(int a1, int a2, float x, float y, int a5)
+{
+    Init_41A210(a1, a2, x, y, a5);
+    kind_4e = 0x19;
+    vis_b8 = &g_77227C[(int)y][(int)x];
+    seen_bc = 0;
+    mask_c0 = 0;
+    return 1;
+}
+
+// 0x45D630 — slot 9 (update): remove once hidden; when the set of players
+// seeing its surroundings changes, hide or remove it and tell allies.
+// Matched by re-reading the LOS table through radius_c6 (no cached offsets
+// pointer: frees a register) and a 1-based loop (`cmp count,1; jl` entry test).
+MATCH_FUNC(0x45D630)
+char C_vt6205D0::Update_45D630()
+{
+    char r = Update_41A2C0();
+    if (hidden_c7 && state_48 < 3) {
+        Remove_70();
+        return r;
+    }
+    if (target_a8) {
+        if (target_a8->state_48 >= 7) {
+            target_a8 = 0;
+            group_c8 = -1;
+        }
+    } else
+        group_c8 = -1;
+    unsigned char radius = radius_c6;
+    int own = *vis_b8;
+    int vis = own;
+    if (radius > 0) {
+        int x = (int)x_38;
+        int y = (int)y_3c;
+        for (int i = 1; i <= owner_0c->world_8c->map_34->los_8edc[radius_c6 - 1]->count_00; i++)
+            vis |= g_77227C[owner_0c->world_8c->map_34->los_8edc[radius_c6 - 1]->cell_08[i - 1].dy + y]
+                           [owner_0c->world_8c->map_34->los_8edc[radius_c6 - 1]->cell_08[i - 1].dx + x];
+    }
+    if (vis != seen_bc) {
+        int mask = owner_0c->explored_124;
+        if ((vis & mask) && state_48 < 3) {
+            if (radius_c6 > 0 && target_a8 && !(target_a8->vis_mask_15c & mask) && !(own & mask))
+                hidden_c7 = 1;
+            if (!hidden_c7)
+                Remove_70();
+        }
+        unsigned int bits = owner_0c->allies_128 & vis;
+        if (bits) {
+            int* m = owner_0c->ally_masks_12c;
+            do {
+                if ((bits & 1) == 1)
+                    mask_c0 |= *m;
+                m++;
+                bits >>= 1;
+            } while (bits);
+        }
+        seen_bc = vis;
+    }
+    return r;
+}
+
+// 0x45D880 — meet the other kind-0x19 objects of the same group on our tile:
+// same owner -> remove it; else both learn of each other's owner.
+MATCH_FUNC(0x45D880)
+void C_vt6205D0::Meet_45D880()
+{
+    T6205D0Tile* t = &owner_0c->world_8c->map_34->rows_8e8c[(int)y_3c][(int)x_38];
+    int count = t->obj_count_0d;
+    if (count == 0)
+        return;
+    for (int i = 0; i < count; i++) {
+        C_vt6205D0* o = t->objs_14[i];
+        if (o && o->kind_4e == 0x19 && o->id_04 != id_04 && o->group_c8 == group_c8
+            && o->state_48 == 2) {
+            if (o->owner_0c->id_9c == owner_0c->id_9c)
+                o->Remove_70();
+            else {
+                o->mask_c0 |= 1 << owner_0c->id_9c;
+                mask_c0 |= 1 << o->owner_0c->id_9c;
+            }
+        }
+    }
+}

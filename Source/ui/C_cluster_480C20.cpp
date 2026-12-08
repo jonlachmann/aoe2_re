@@ -13,6 +13,8 @@
 // stack temps, which also merges the two RemoveObj call sites into one tail
 // and moves every later stack slot.
 extern int __cdecl rand_5FCA45();
+extern bool ClipRect_5CFA40(short* x0, short* y0, short* x1, short* y1, int minx, int miny,
+                            int maxx, int maxy);
 class S480C20Obj;
 class S480C20Player;
 
@@ -50,7 +52,7 @@ public:
     virtual void v2c();
     virtual void v30();
     virtual void v34();
-    virtual void v38();
+    virtual float Seat_38(float x, float y, int z);
     virtual void v3c();
     virtual void v40();
     virtual void v44();
@@ -68,6 +70,9 @@ public:
     int f4;
     S480C20Master* master;      // +0x08
     S480C20Player* owner;       // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x;                    // +0x38
+    float y;                    // +0x3C
 };
 
 class S480C20Player {
@@ -79,9 +84,9 @@ public:
 struct S480C20Tile {            // 0x1C bytes
     short f0;                   // +0x00 (0x47C870 projected x+y coordinate)
     short f2;                   // +0x02 elevation-adjusted coordinate
-    unsigned char shade;        // +0x04 shade class (0x47C870)
+    unsigned char shade;        // +0x04 (0x481DA0)
     unsigned char terrain;      // +0x05
-    unsigned char elev;         // +0x06 elevation (0x47C870)
+    unsigned char elev;         // +0x06 0..8
     unsigned char pad_07[0xd - 7];
     unsigned char objCount;     // +0x0D
     unsigned char pad_0E[0x10 - 0xe];
@@ -112,7 +117,9 @@ struct S481AA0Player {
 };
 
 struct S481AA0World {
-    char pad_00[0x4c];
+    char pad_00[0x29];
+    unsigned char kind;         // +0x29
+    char pad_2a[0x4c - 0x2a];
     S481AA0Player** players;    // +0x4C
     char pad_50[0x94 - 0x50];
     short cur;                  // +0x94
@@ -131,22 +138,30 @@ public:
     char pad_00[8];
     int width;                  // +0x08
     int height;                 // +0x0C
-    char pad_08[0x8c - 0x10];
+    char pad_10[0x8c - 0x10];
     S480C20Terrain terrains[1];
     char pad[0x8e8c - 0x8c - 0x1a0];
     S480C20Tile** rows;         // +0x8E8C
-    char pad_8e90[0x8eb2 - 0x8e90];
+    char pad_8e90[0x8ea8 - 0x8e90];
+    short terrCount;            // +0x8EA8
+    char pad_8eaa[0x8eb2 - 0x8eaa];
     short f8eb2;                // +0x8EB2 y half-tile
     short f8eb4;                // +0x8EB4 x half-tile
     short f8eb6;                // +0x8EB6 elevation scale
     char pad_8eb8[0x8ee8 - 0x8eb8];
     S481AA0World* world;        // +0x8EE8
+    void Redraw_47C740(int x0, int y0, int x1, int y1, int flags);
+    int F_480F50(S481AA0Src* src, short y, short x, short only, int remove, int keepMin,
+                 int keepMax);
+    void F_481100(int v, S481AA0Src* src, short y, short x, int r, int mode);
+    void SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned char terr, int a5, int a6);
+    void Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h, short delta,
+                        char apply);
+    char Slope_481DA0(short x, short y);
     void Refresh_47C870(int x0, int y0, int x1, int y1);
     void M_47C850();
-    void Redraw_47C740(int x0, int y0, int x1, int y1, int flags);
-    int F_480F50(S481AA0Src* src, short y, short x, short old, int one, int a5, int a6);
-    void F_481100(int v, S481AA0Src* src, short y, short x, int r, int zero);
-    void SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned char terr, int a5, int a6);
+    void Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1, short y1,
+                      unsigned char terr, char replace, int remove);
     void Edge_482080(int x, int y);
     void Touch_483470(S480C20Tile* t);
     unsigned char TerrainAt_481740(short x, short y);
@@ -164,9 +179,9 @@ void S480C20Map::M_47C850()
 
 // 0x47C870 — clamp the four cell coordinates to the map extents, then project
 // every cell in the rectangle: +0 = (y+x)*half_x, +2 = (y-x)*half_y minus the
-// elevation term; shade classes 2/6/8/10/14/15/16 subtract one more elevation
-// step. The original assigns the clamped values back into the a1/a4 parameter
-// homes (re-read for each row), while a2/a3 stay in registers.
+// elevation term; shade classes 2/6/8/10/13/14/15/16 subtract one more
+// elevation step. The original assigns the clamped values back into the a1/a4
+// parameter homes (re-read for each row), while a2/a3 stay in registers.
 MATCH_FUNC(0x47C870)
 void S480C20Map::Refresh_47C870(int a1, int a2, int a3, int a4)
 {
@@ -215,15 +230,19 @@ void S480C20Map::Refresh_47C870(int a1, int a2, int a3, int a4)
 // index: case 0/1 reconvert x from its arg slot each pass, ours spills both
 // ints up front. Tried tile->objs[i], objs scoped in the if, inline Tile()
 // getters (short/int), rows[y] + x.
+// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Sweep 2: dropping the `id` local (re-read obj->master->id, as in 480F50)
+// plus permute.py's fx/fy init order: 158 -> 140 diff lines; still the
+// RemoveObj cross-jump and the objs pointer kept in [esp+10].
 WIP_FUNC(0x480C20)
 void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
-    (void)unused;
     float fx = 0.0f;
-    float fy = 0.0f;
+    (void)unused;
     short t = TerrainAt_481740(x, y);
     short cnt = terrains[t].unitCount;
+    float fy = 0.0f;
     if (cnt <= 0)
         return;
     S480C20Tile* tile = &rows[y][x];
@@ -232,8 +251,7 @@ void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
     if (n > 0) {
         for (int i = 0; i < n; i++) {
             S480C20Obj* obj = objs[i];
-            short id = obj->master->id;
-            if (obj->owner == pl && (id < keepMin || id > keepMax)) {
+            if (obj->owner == pl && (obj->master->id < keepMin || obj->master->id > keepMax)) {
                 if (only < 0) {
                     if (remove) {
                         RemoveObj_482670(tile, i);
@@ -245,7 +263,7 @@ void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
                 } else {
                     short k;
                     for (k = terrains[only].unitCount; k >= 0; k--) {
-                        if (terrains[only].unitId[k] == id)
+                        if (terrains[only].unitId[k] == obj->master->id)
                             break;
                     }
                     if (k >= 0) {
@@ -277,8 +295,8 @@ void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
                 fy = rand_5FCA45() * 3.0518509e-05f + y;
                 break;
             case 1:
-                fx = x + 0.5f;
                 fy = y + 0.5f;
+                fx = x + 0.5f;
                 break;
             }
             int ok;
@@ -294,6 +312,123 @@ void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
     }
 }
 
+// 0x480F50 — clear tile (x, y)'s units whose master id is outside
+// [keepMin, keepMax]: all of them when only < 0, else those that are units of
+// terrain `only` plus those that fail their placement check there. remove:
+// take them off the tile (0x482670) instead of Remove_70. Returns the last
+// examined master id (-1 none).
+// Matched: no `id` local -- the master id is re-read (CSE temp in ax/dx), the
+// result takes it, and the unit list is compared against the result.
+MATCH_FUNC(0x480F50)
+int S480C20Map::F_480F50(S481AA0Src* src, short y, short x, short only, int remove,
+                         int keepMin, int keepMax)
+{
+    (void)src;
+    short ret = -1;
+    TerrainAt_481740(x, y);
+    S480C20Tile* tile = &rows[y][x];
+    int n = tile->objCount;
+    S480C20Obj** objs = tile->objs;
+    if (n > 0) {
+        for (int i = 0; i < n; i++) {
+            S480C20Obj* obj = objs[i];
+            if (obj->master->id < keepMin || obj->master->id > keepMax) {
+                if (only < 0) {
+                    if (remove) {
+                        RemoveObj_482670(tile, i);
+                        i--;
+                        n--;
+                    } else {
+                        obj->Remove_70();
+                    }
+                } else {
+                    ret = obj->master->id;
+                    short k;
+                    for (k = terrains[only].unitCount; k >= 0; k--) {
+                        if (terrains[only].unitId[k] == ret)
+                            break;
+                    }
+                    if (k >= 0) {
+                        if (remove) {
+                            RemoveObj_482670(tile, i);
+                            i--;
+                            n--;
+                        } else {
+                            obj->Remove_70();
+                        }
+                    } else if (obj->master->CheckPlacement_24(obj->owner, obj->x, obj->y, 0, 0,
+                                                              1, 1, 1, 0, 0, 0, 0)) {
+                        if (remove) {
+                            RemoveObj_482670(tile, i);
+                            i--;
+                            n--;
+                        } else {
+                            objs[i]->Remove_70();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+
+// 0x481100 — spawn the units of tile (x, y)'s terrain for player v (the
+// source's first list word): mode 0 = every placement (density /1000, as in
+// 0x480C20), mode 1 = only the first one that passes its placement check.
+// WIP (720 vs 713): register allocation only. The original reloads v into
+// ebx inside the loop (after the -1 test) and the mode-0 calls read v from
+// its arg slot, so ebx is free for the int copy of d there; ours hoists v
+// into ebx for the whole loop and spills (int)d to the stack. Tried a
+// loop-local pl for the lookup/mode 1, short/int type, permute.py (no gain).
+WIP_FUNC(0x481100)
+void S480C20Map::F_481100(int v, S481AA0Src* src, short y, short x, int r, int mode)
+{
+    (void)src;
+    (void)r;
+    int t = TerrainAt_481740(x, y);
+    int cnt = terrains[t].unitCount;
+    for (int j = 0; j < cnt; j++) {
+        int type = terrains[t].unitId[j];
+        if (type == -1)
+            continue;
+        S480C20Player* pl = (S480C20Player*)v;
+        S480C20Master* m = pl->masters[type];
+        short d = terrains[t].density[j];
+        unsigned char c = terrains[t].central[j];
+        if (m == 0)
+            continue;
+        float fx, fy;
+        if (mode == 0) {
+            for (; d > 0; d -= 1000) {
+                if (c) {
+                    fx = x + 0.5f;
+                    fy = y + 0.5f;
+                } else {
+                    fx = rand_5FCA45() * 3.0518509e-05f + x;
+                    fy = rand_5FCA45() * 3.0518509e-05f + y;
+                }
+                if (d >= 1000 || rand_5FCA45() * 1000 / 32767 < d) {
+                    if (!m->CheckPlacement_24((S480C20Player*)v, fx, fy, 0, 0, 1, 0, 1, 0, 1, 0, 0))
+                        m->Create_1c((S480C20Player*)v, fx, fy, 0);
+                }
+            }
+        } else if (mode == 1) {
+            if (c) {
+                fx = x + 0.5f;
+                fy = y + 0.5f;
+            } else {
+                fx = rand_5FCA45() * 3.0518509e-05f + x;
+                fy = rand_5FCA45() * 3.0518509e-05f + y;
+            }
+            if (!m->CheckPlacement_24(pl, fx, fy, 0, 0, 1, 0, 1, 0, 1, 0, 0)) {
+                m->Create_1c(pl, fx, fy, 0);
+                return;
+            }
+        }
+    }
+}
+
 // 0x481740 — terrain id of tile (x, y); 0 when above 0x20 or disabled with no alias.
 MATCH_FUNC(0x481740)
 unsigned char S480C20Map::TerrainAt_481740(short x, short y)
@@ -304,6 +439,86 @@ unsigned char S480C20Map::TerrainAt_481740(short x, short y)
             return t;
     }
     return 0;
+}
+
+// 0x4817A0 — set (apply, delta 0: to h clamped to 0..8) or raise by delta
+// (clamped to 0..8) the elevation of the clipped tile rect; then for the rect
+// grown by one tile recompute each tile's slope byte (0x481DA0), re-seat its
+// objects (slot +0x38) and notify the current player's view; refresh and
+// redraw.
+// Matched: the clamp bounds are int locals (`int lo = 0; if (h < lo) h = lo;`
+// survives the front-end fold of unsigned < 0 as test al,al / jae; `int hi = 8`
+// keeps the reload), and x/y are function-scope so every loop shares one
+// spill home per counter.
+MATCH_FUNC(0x4817A0)
+void S480C20Map::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h,
+                                short delta, char apply)
+{
+    short x, y;
+    S481AA0Player* pl = 0;
+    if (world->players)
+        pl = world->players[world->cur];
+    if (!ClipRect_5CFA40(&x0, &y0, &x1, &y1, 0, 0, width - 1, height - 1))
+        return;
+    if (apply) {
+        if (delta != 0) {
+            for (y = y0; y <= y1; y++) {
+                for (x = x0; x <= x1; x++) {
+                    S480C20Tile* tile = &rows[y][x];
+                    if (tile->f10)
+                        Touch_483470(tile);
+                    int v = tile->elev + delta;
+                    int c = v;
+                    if (c < 0)
+                        c = 0;
+                    if (v > 8)
+                        c = 8;
+                    tile->elev = c;
+                }
+            }
+        } else {
+            int lo = 0;
+            if (h < lo)
+                h = lo;
+            int hi = 8;
+            if (h > hi)
+                h = hi;
+            for (y = y0; y <= y1; y++) {
+                for (x = x0; x <= x1; x++) {
+                    S480C20Tile* tile = &rows[y][x];
+                    if (tile->f10)
+                        Touch_483470(tile);
+                    tile->elev = h;
+                }
+            }
+        }
+    }
+    if (y0 > 0)
+        y0--;
+    if (y1 < height - 1)
+        y1++;
+    if (x0 > 0)
+        x0--;
+    if (x1 < width - 1)
+        x1++;
+    for (y = y0; y <= y1; y++) {
+        for (x = x0; x <= x1; x++) {
+            S480C20Tile* tile = &rows[y][x];
+            if (tile->f10)
+                Touch_483470(tile);
+            tile->shade = Slope_481DA0(x, y);
+            if (tile->objCount > 0) {
+                for (int i = 0; i < tile->objCount; i++) {
+                    S480C20Obj* o = tile->objs[i];
+                    o->Seat_38(o->x, o->y, 0);
+                }
+            }
+            if (world->kind != 3 && pl)
+                pl->fc0.Touch_4AEF90(x, y);
+        }
+    }
+    Refresh_47C870(x0, y0, x1, y1);
+    Redraw_47C740(x0, y0, x1, y1, 0);
 }
 
 // 0x481AA0 — change tile (x, y) to terrain terr; when the source has a unit
@@ -330,4 +545,57 @@ void S480C20Map::SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned c
         }
     }
     Edge_482080(x, y);
+}
+
+// 0x481BA0 — paint terrain terr over the clipped tile rect (x0, y0)-(x1, y1)
+// (when replace) and re-place each tile's units for player pl (0x480C20,
+// clearing those of the old terrain); then refresh the edge flags of the
+// rect grown by one tile and redraw it.
+// The original keeps the (short)terr copy in the high half of its dword
+// stack slot (`mov word ptr [esp+6], cx`); a plain short local is stored as a
+// dword at [esp+4]. The two-short struct reproduces the slot.
+MATCH_FUNC(0x481BA0)
+void S480C20Map::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
+                              short y1, unsigned char terr, char replace, int remove)
+{
+    struct { short lo; short hi; } tv;
+    tv.hi = terr;
+    if (tv.hi >= terrCount)
+        return;
+    if (!terrains[terr].enabled) {
+        if (terrains[terr].alias <= -1)
+            return;
+        if (terrains[terrains[terr].alias].enabled != 1)
+            return;
+    }
+    ClipRect_5CFA40(&x0, &y0, &x1, &y1, 0, 0, width - 1, height - 1);
+    if (replace || pl) {
+        for (short y = y0; y <= y1; y++) {
+            S480C20Tile* tile = &rows[y][x0];
+            for (short x = x0; x <= x1; x++, tile++) {
+                short old = tile->terrain;
+                if (old != tv.hi && replace)
+                    tile->terrain = terr;
+                if (pl)
+                    PlaceUnits_480C20(pl, a2, y, x, old, remove, -1, -1);
+            }
+        }
+    }
+    if (y0 > 0)
+        y0--;
+    if (y1 < height - 1)
+        y1++;
+    if (x0 > 0)
+        x0--;
+    if (x1 < width - 1)
+        x1++;
+    for (short yy = y0; yy <= y1; yy++) {
+        for (short xx = x0; xx <= x1; xx++) {
+            S480C20Tile* tile = &rows[yy][xx];
+            if (tile->f10)
+                Touch_483470(tile);
+            Edge_482080(xx, yy);
+        }
+    }
+    Redraw_47C740(x0, y0, x1, y1, 0);
 }

@@ -6,6 +6,6 @@
 
 class C_cluster_47C850 {
 public:
-    void method_000();  // sub_47C850 [matched] — Source/ui/C_cluster_47C850.cpp
-    void method_001();  // sub_47C870 [lifted]
+    void method_000();  // sub_47C850 [matched] — Source/ui/C_cluster_480C20.cpp
+    void method_001();  // sub_47C870 [matched] — Source/ui/C_cluster_480C20.cpp
 };

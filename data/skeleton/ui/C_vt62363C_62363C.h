@@ -9,7 +9,7 @@
 
 class C_vt62363C {
 public:
-    virtual void slot_000();  // slot +0x000: sub_4BF280 [matched] — Source/ui/C_vt62363C.cpp
+    virtual void slot_000();  // slot +0x000: sub_4BF280 [matched] — Source/ui/C_cluster_4BF6B0.cpp
     virtual void slot_001();  // slot +0x004: sub_4BF310 [lifted]
-    void method_000();  // sub_4BF2A0 [lifted]: same object, connected by this-edge call sites
+    void method_000();  // sub_4BF2A0 [matched]: same object, connected by this-edge call sites — Source/ui/C_cluster_4BF6B0.cpp
 };

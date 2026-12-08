@@ -6,5 +6,5 @@
 
 class C_global_772270 {
 public:
-    void method_000();  // sub_414BD0 [lifted]
+    void method_000();  // sub_414BD0 [matched] — Source/app/C_vt61D890.cpp
 };

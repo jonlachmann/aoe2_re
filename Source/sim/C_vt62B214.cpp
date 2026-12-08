@@ -1,5 +1,7 @@
 #include "C_vt62B214.hpp"
 
+extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
+
 // The skeleton's own free factory for this class: allocate 0xC and run the
 // base init 0x58A130 (vtable 0x62AA3C, +4/+8 cleared), then store the derived
 // literal vtable 0x62B214. No caller in the catalog, no `this` read => free
@@ -292,4 +294,14 @@ not_bld:
 #else
     return 0;
 #endif
+}
+
+// 0x5C3070 — slot 2 task lookup: a task whose +6 type word is 0x68 asks for
+// the base target lookup (returns 1); otherwise delegate to 0x58A5C0.
+MATCH_FUNC(0x5C3070)
+int C_vt62B214::M_5C3070(TlTask62B214* t)
+{
+    if (t->action_type == 0x68)
+        return 1;
+    return sub_58A5C0(t);
 }

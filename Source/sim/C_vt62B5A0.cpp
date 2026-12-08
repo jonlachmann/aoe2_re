@@ -269,7 +269,7 @@ void TB5Tech::M_590DF5(short a1, short a2, int a3)
 // cost slots via Costs_59088F and send their amount sum as 0x63. Then per
 // idx 0x65/0x66/0x67 feed the +0x1674 resource tracker with mode 0/1/2, and
 // for idx in 0x65..0x68, when field_04 is set and the game byte +0x9BE is
-// clear, send the four 0x5B..0x5E markers at 500.0. Reports 1 on success.
+// clear, send the four 0x5B..0x5E markers at 1000.0. Reports 1 on success.
 #pragma optimize("g", off)
 MATCH_FUNC(0x5904DD)
 char TB5Tech::M_5904DD(short idx)
@@ -825,6 +825,85 @@ void C_vt62B5A0::M_5A1CF0(int a1, int a2)
     if (view_1068) {
         view_1068->obj_1658.M_5603C0(a2);
         view_1068->obj_1658.M_569DD0(a1, a2);
+    }
+}
+
+WIP_FUNC(0x5A1D30)
+// 0x5A1D30 — WIP: ours 800 vs original 609; the original orders the guard chain inline and tail-merges a shared common block at 0x10b (reached by several je, passing esi=a3 to V_40) before the switch at 0x13d, while ours keeps an outer if(a3<=0x201) and constant-folds push 0x201; tried outer-if restructure + removing cached view/sink locals.
+void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    TB5Obj* o = world_8c->Get_5EA420(a1);
+    if (!(a3 == 0x20a || a3 == 0x72 || a3 == 0x73 || a3 == 0x74 || a3 == 0x75 ||
+          a3 == 0x6d || a3 == 0x6e || a3 == 0x6c || a3 == 0x88 || a3 == 0x68 ||
+          a3 == 0x20d)) {
+        if (!o || !o->Act_52BDA0())
+            return;
+    }
+    if (a3 <= 0x201) {
+        if (a3 == 0x201) {
+            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+            return;
+        }
+        if (a3 > 0x75) {
+            if (a3 == 0x88) {
+                ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+                return;
+            }
+            if (a3 != 0x1f9)
+                return;
+            if (a4 != 0x25d)
+                return;
+            S5A1D30Res* r = (S5A1D30Res*)((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_5800B0(a1);
+            if (!r || r->f48 != 0x69)
+                return;
+            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_57FCD0(r->f40);
+            return;
+        }
+        else if (a3 >= 0x72) {
+            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+            return;
+        }
+        else if (a3 == 0x68) {
+            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+            return;
+        }
+        else if (a3 <= 0x6b) {
+            return;
+        }
+        else if (a3 <= 0x6e) {
+            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+            return;
+        }
+        return;
+    }
+    switch (a3 - 0x202) {
+    case 0:
+        if (a4 == 0x25d || a4 == 0x26f) {
+            if (view_1068->obj_1658.M_55E710(a1, o->x_38, o->y_3c, &a5, &a4) == 1)
+                ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_57D3D0(a1, a5, a4);
+            else
+                ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_579600(a1);
+        }
+        return;
+    case 5:
+        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_583E60(a1);
+        return;
+    case 7: {
+        TB5Obj* r = world_8c->Get_5EA420(a4);
+        if (!r)
+            return;
+        int id = *(int*)(*(char**)((char*)r + 0xc) + 0x9c);
+        ((TB5View1348*)((char*)view_1068 + 0x1348))->M_40CD50(id, 0, 0xa);
+        return;
+    }
+    case 8:
+        view_1068->M_56BDF0(a1, a4, a5);
+        return;
+    case 0xb:
+        view_1068->obj_1658.M_5603C0(a4);
+        return;
+    default:
+        return;
     }
 }
 
@@ -1419,6 +1498,9 @@ garrison:
 
 // 0x5A3480 / 0x5A3500 — wrap base 0x4ACFC0 / 0x4AD150 with 0x537610 before
 // and 0x537690 after on every object of type 0x46/0x50 in the +0x78 list.
+// 0x5A3400 / 0x5A3480 / 0x5A3500 — wrap base 0x4ACE30 / 0x4ACFC0 / 0x4AD150 with
+// 0x537610 before and 0x537690 after on every object of type 0x46/0x50 in the
+// +0x78 list.
 MATCH_FUNC(0x5A3400)
 void C_vt62B5A0::M_5A3400(int a1, int a2, int a3, int a4)
 {
@@ -1464,6 +1546,7 @@ void C_vt62B5A0::M_5A3500(int a1, int a2, int a3, int a4)
             items[i]->M_537690();
 }
 
+// 0x5A3580 — wrap base 0x4AD2E0 with 0x537610 before and 0x537690 after.
 MATCH_FUNC(0x5A3580)
 void C_vt62B5A0::M_5A3580(int a1, int a2)
 {

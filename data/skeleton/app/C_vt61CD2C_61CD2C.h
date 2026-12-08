@@ -11,12 +11,12 @@ class C_vt61CD2C {
 public:
     virtual void slot_000();  // slot +0x000: sub_4073D0 [matched] — Source/app/C_vt61CD2C.cpp
     virtual void slot_001();  // slot +0x004: sub_4097C0 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_002();  // slot +0x008: sub_409660 [lifted]
+    virtual void slot_002();  // slot +0x008: sub_409660 [matched] — Source/app/free_app.cpp
     virtual void slot_003();  // slot +0x00C: sub_409810 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_004();  // slot +0x010: sub_409880 [lifted]
-    virtual void slot_005();  // slot +0x014: sub_53DA60 [matched] — Source/sim/free_sim.cpp
+    virtual void slot_005();  // slot +0x014: sub_53DA60 [matched] — Source/sim/C_vt62819C.cpp
     virtual void slot_006();  // slot +0x018: sub_409A00 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_007();  // slot +0x01C: sub_407570 [lifted]
+    virtual void slot_007();  // slot +0x01C: sub_407570 [matched] — Source/app/C_vt61CD2C.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [lifted]
     virtual void slot_009();  // slot +0x024: sub_409A40 [lifted]
     virtual void slot_010();  // slot +0x028: sub_407650 [wip] — Source/app/C_vt61CD2C.cpp
@@ -30,8 +30,8 @@ public:
     virtual void slot_018();  // slot +0x048: sub_409CC0 [lifted]
     virtual void slot_019();  // slot +0x04C: sub_409E20 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_020();  // slot +0x050: sub_409E40 [lifted]
-    virtual void slot_021();  // slot +0x054: sub_409AD0 [lifted]
+    virtual void slot_021();  // slot +0x054: sub_409AD0 [matched] — Source/app/C_vt61C62C.cpp
     virtual void slot_022();  // slot +0x058: sub_409B50 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_023();  // slot +0x05C: sub_4075D0 [lifted]
-    void method_000();  // sub_407510 [lifted]: same object, connected by this-edge call sites
+    virtual void slot_023();  // slot +0x05C: sub_4075D0 [matched] — Source/app/C_vt61CD2C.cpp
+    void method_000();  // sub_407510 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61CD2C.cpp
 };

@@ -22,7 +22,7 @@ public:
     virtual void slot_010();  // slot +0x028: sub_41AF60 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_011();  // slot +0x02C: sub_41AF90 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_012();  // slot +0x030: sub_547EE0 [matched] — Source/app/C_vt61DA40.cpp
-    virtual void slot_013();  // slot +0x034: sub_41AFA0 [lifted]
+    virtual void slot_013();  // slot +0x034: sub_41AFA0 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_014();  // slot +0x038: sub_41AFD0 [lifted]
     virtual void slot_015();  // slot +0x03C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     void method_000();  // sub_41ADA0 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61DE70.cpp

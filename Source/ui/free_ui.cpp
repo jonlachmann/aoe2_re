@@ -312,6 +312,7 @@ struct S492890Pt { float x, y; };
 // WIP: same arithmetic and order; the original keeps adx/ady/oy/ox in memory
 // (frame 0x14) and only bdy/bdx/na on the x87 stack, ours enregisters
 // oy/ox/ady (frame 0xc) and evaluates na after the den test.
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x492890)
 char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {
@@ -451,6 +452,33 @@ int __stdcall sub_49BCA0(int a1, char a2)
             (unsigned char)(a2 | (*(unsigned char*)(result + 6) & 0xF));
     return result;
 }
+
+// 0x4A9630 — line-length helper: sort the two coordinate pairs, derive the
+// smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
+// WIP first attempt.
+#pragma optimize("y", off)
+WIP_FUNC(0x4A9630)
+int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
+{
+    if (a3 < a1)
+    {
+        int t = a1;
+        a1 = a3;
+        a3 = t;
+    }
+    if (a4 < a2)
+    {
+        int t = a2;
+        a2 = a4;
+        a4 = t;
+    }
+    int dx = a3 - a1;
+    int dy = a4 - a2;
+    int smaller = dx < dy ? dx : dy;
+    int larger = dx < dy ? dy - dx : dx - dy;
+    return ((int*)(0x66f64c))[smaller & 0xff] + (larger << 4);
+}
+#pragma optimize("y", on)
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
 class S4A9F20 {
@@ -595,6 +623,37 @@ MATCH_FUNC(0x48BD10)
 void Clear_48BD10()
 {
     g_66e3fc = 0;
+}
+
+// 0x48BD20 — append the unit id (+0x04) to the 128-entry exclusion list
+// 0x66DFE4 (count 0x66E3FC); a type-0x50 unit also appends its four
+// +0x1C8 slot occupants. 0 when the list is (or becomes) full.
+struct S48BD20Unit {
+    char pad_00[4];
+    int id_4;                     // +0x04
+    char pad_08[0x4e - 8];
+    unsigned char type_4e;        // +0x4E
+    char pad_4f[0x1c8 - 0x4f];
+    S48BD20Unit* slots_1c8[4];    // +0x1C8
+};
+extern int g_66dfe4[128];
+MATCH_FUNC(0x48BD20)
+unsigned char __cdecl AddExclude_48BD20(S48BD20Unit* u)
+{
+    if (g_66e3fc >= 0x80 || !u)
+        return 0;
+    g_66dfe4[g_66e3fc++] = u->id_4;
+    if (u->type_4e != 0x50)
+        return 1;
+    for (int i = 0; i < 4; i++) {
+        S48BD20Unit* c = u->slots_1c8[i];
+        if (c) {
+            g_66dfe4[g_66e3fc++] = c->id_4;
+            if (g_66e3fc >= 0x80)
+                return 0;
+        }
+    }
+    return 1;
 }
 
 class S48B530 {
@@ -914,6 +973,7 @@ struct S49D460Item {
     unsigned char ix_1E;          // +0x1E
     unsigned char ix_1F;          // +0x1F
     float v_20[4];                // +0x20
+    float box_30[4];              // +0x30 bounding box x0, y0, x1, y1
 };
 
 struct S49D460Cell {              // 12 bytes
@@ -1086,6 +1146,7 @@ char S49D460::Any_49C760(int row, int a2, int* ids, int nids)
 // hits into out[*n] via Collect_49D460 / Collect_49E8D0.
 // WIP: logic complete; register/stack-slot allocation differs (original has a
 // 0x10 frame with n/max/nids in edi/ebp/ebx, ours 0xc with iy0 enregistered).
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x49CF60)
 char S49D460::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, S49D460Item** out, int max, int filter, int* ids, int nids)
 {
@@ -1315,6 +1376,9 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
 // (iy first) into the x1/y1 arg slots; a Pt struct copy reproduces the
 // memory copy but at new slots (51 lines); num/den temps, decl order, an
 // inline float/Pt helper didn't help.
+// w2: assigning ix/iy/dx/dy/gdx/gdy to the dead params x1/y1/x2/y2 instead of
+// locals compiles byte-identically to the locals version (no change).
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x49D7E0)
 char S49D460::Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it)
 {
@@ -1341,6 +1405,225 @@ char S49D460::Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it
     return hit;
 #else
     (void)x1; (void)y1; (void)x2; (void)y2; (void)it;
+    return 0;
+#endif
+}
+// 0x49DB10 — does the pick line cross item `it`'s segment box (v_20 end
+// points, grown by margin_1EC when useMargin_1EA): the four box edges
+// through Hit_49D7E0 (all tested), else either pick end point inside the
+// normalised box.
+// WIP: only the min/max prologue differs: the original compares the end
+// points with both on the x87 stack (fcompp) and moves the picked value
+// through the FPU; plain ternaries give fcomp mem + integer moves. A
+// (double) cast on the right operand gives the fcompp (slots then shift);
+// inline min/max helpers were worse. Rest of the body matches.
+WIP_FUNC(0x49DB10)
+char S49D460::M_49DB10(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    char hit = 0;
+    float minx = it->v_20[0] < it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float maxx = it->v_20[0] > it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float miny = it->v_20[1] < it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    float maxy = it->v_20[1] > it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC, it))
+            hit = 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC, it))
+            hit = 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC,
+                       it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC, it))
+            hit = 1;
+        if (!Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC,
+                        it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC, it)) {
+            if (!hit) {
+                float x0 = minx - margin_1EC;
+                float y0 = miny - margin_1EC;
+                float x1 = maxx + margin_1EC;
+                float y1 = maxy + margin_1EC;
+                if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+                    (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    } else {
+        if (Hit_49D7E0(it->v_20[0], it->v_20[1], it->v_20[2], it->v_20[1], it))
+            hit = 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[1], it->v_20[2], it->v_20[3], it))
+            hit = 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[3], it->v_20[0], it->v_20[3], it))
+            hit = 1;
+        if (!Hit_49D7E0(it->v_20[0], it->v_20[3], it->v_20[0], it->v_20[1], it)) {
+            if (!hit) {
+                if ((g_66E830 >= minx && g_66E830 <= maxx && g_66E834 >= miny && g_66E834 <= maxy) ||
+                    (g_66E838 >= minx && g_66E838 <= maxx && g_66E83C >= miny && g_66E83C <= maxy))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    }
+    return hit;
+#else
+    (void)it;
+    return 0;
+#endif
+}
+
+// 0x49DEC0 — 0x49DB10 that stops at the first crossing edge.
+// WIP: same min/max prologue difference as 0x49DB10; it also makes VC6
+// load v_20[2] before margin_1EC in the three `margin + x1` sums.
+WIP_FUNC(0x49DEC0)
+char S49D460::M_49DEC0(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    float minx = it->v_20[0] < it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float maxx = it->v_20[0] > it->v_20[2] ? it->v_20[0] : it->v_20[2];
+    float miny = it->v_20[1] < it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    float maxy = it->v_20[1] > it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC,
+                       margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC,
+                       it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC,
+                       it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC, it))
+            return 1;
+        float x0 = minx - margin_1EC;
+        float y0 = miny - margin_1EC;
+        float x1 = maxx + margin_1EC;
+        float y1 = maxy + margin_1EC;
+        if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+            (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+            return 1;
+    } else {
+        if (Hit_49D7E0(it->v_20[0], it->v_20[1], it->v_20[2], it->v_20[1], it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[1], it->v_20[2], it->v_20[3], it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[2], it->v_20[3], it->v_20[0], it->v_20[3], it))
+            return 1;
+        if (Hit_49D7E0(it->v_20[0], it->v_20[3], it->v_20[0], it->v_20[1], it))
+            return 1;
+        if ((g_66E830 >= minx && g_66E830 <= maxx && g_66E834 >= miny && g_66E834 <= maxy) ||
+            (g_66E838 >= minx && g_66E838 <= maxx && g_66E83C >= miny && g_66E83C <= maxy))
+            return 1;
+    }
+    return 0;
+#else
+    (void)it;
+    return 0;
+#endif
+}
+
+// 0x49E290 — does the pick line cross item `it`'s box (+0x30..+0x3C, grown
+// by margin_1EC when useMargin_1EA): its four edges through Hit_49D7E0
+// (all four tested), else either pick end point inside the box. The
+// inverted fourth test keeps the shared `hit = 1` tail at the end; the
+// end-point tests are one || (first success jumps past the second).
+MATCH_FUNC(0x49E290)
+char S49D460::M_49E290(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    char hit = 0;
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC, it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3], it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3],
+                       it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3], it))
+            hit = 1;
+        if (!Hit_49D7E0(it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3],
+                        it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC, it)) {
+            if (!hit) {
+                float x0 = it->box_30[0] - margin_1EC;
+                float y0 = it->box_30[1] - margin_1EC;
+                float x1 = it->box_30[2] + margin_1EC;
+                float y1 = margin_1EC + it->box_30[3];
+                if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+                    (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    } else {
+        if (Hit_49D7E0(it->box_30[0], it->box_30[1], it->box_30[2], it->box_30[1], it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[1], it->box_30[2], it->box_30[3], it))
+            hit = 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[3], it->box_30[0], it->box_30[3], it))
+            hit = 1;
+        if (!Hit_49D7E0(it->box_30[0], it->box_30[3], it->box_30[0], it->box_30[1], it)) {
+            if (!hit) {
+                if ((g_66E830 >= it->box_30[0] && g_66E830 <= it->box_30[2] &&
+                     g_66E834 >= it->box_30[1] && g_66E834 <= it->box_30[3]) ||
+                    (g_66E838 >= it->box_30[0] && g_66E838 <= it->box_30[2] &&
+                     g_66E83C >= it->box_30[1] && g_66E83C <= it->box_30[3]))
+                    return 1;
+            }
+        } else
+            hit = 1;
+    }
+    return hit;
+#else
+    (void)it;
+    return 0;
+#endif
+}
+
+// 0x49E5A0 — 0x49E290 that stops at the first crossing edge.
+MATCH_FUNC(0x49E5A0)
+char S49D460::M_49E5A0(S49D460Item* it)
+{
+#ifndef MATCHED_NATIVE
+    if (useMargin_1EA) {
+        if (Hit_49D7E0(it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC, it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, it->box_30[1] - margin_1EC,
+                       it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2] + margin_1EC, margin_1EC + it->box_30[3],
+                       it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[0] - margin_1EC, margin_1EC + it->box_30[3],
+                       it->box_30[0] - margin_1EC, it->box_30[1] - margin_1EC, it))
+            return 1;
+        float x0 = it->box_30[0] - margin_1EC;
+        float y0 = it->box_30[1] - margin_1EC;
+        float x1 = it->box_30[2] + margin_1EC;
+        float y1 = margin_1EC + it->box_30[3];
+        if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
+            (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+            return 1;
+    } else {
+        if (Hit_49D7E0(it->box_30[0], it->box_30[1], it->box_30[2], it->box_30[1], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[1], it->box_30[2], it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[2], it->box_30[3], it->box_30[0], it->box_30[3], it))
+            return 1;
+        if (Hit_49D7E0(it->box_30[0], it->box_30[3], it->box_30[0], it->box_30[1], it))
+            return 1;
+        if ((g_66E830 >= it->box_30[0] && g_66E830 <= it->box_30[2] &&
+             g_66E834 >= it->box_30[1] && g_66E834 <= it->box_30[3]) ||
+            (g_66E838 >= it->box_30[0] && g_66E838 <= it->box_30[2] &&
+             g_66E83C >= it->box_30[1] && g_66E83C <= it->box_30[3]))
+            return 1;
+    }
+    return 0;
+#else
+    (void)it;
     return 0;
 #endif
 }
@@ -1997,6 +2280,26 @@ void S487860::M_487860(int v)
     count_c++;
 }
 
+// 0x487880 — chained buffer node: free the buffer at +0, delete the next
+// node (+4) the same way, free this when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class S487880 {
+public:
+    void* buf;                    // +0x00
+    S487880* next;                // +0x04
+    S487880* D_487880(int flags);
+};
+MATCH_FUNC(0x487880)
+S487880* S487880::D_487880(int flags)
+{
+    sub_5F90B0(buf);
+    if (next)
+        next->D_487880(1);
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // sub_48D440 (VA 0x48D440) - member: stores three args at +0xac, +172, +176.
 class S48D440 {
 public:
@@ -2227,6 +2530,103 @@ void S4B6C30::M_4B6C30(int a, int b, int c)
     field_a = a;
     field_b = b;
     field_c = c;
+}
+
+// 0x244-byte picture/value control built by C_vt622060::M_4A5920/M_4A5A60
+// (ctor 0x4B7F20; the C_pnl_pic layout). Named after the caller's view in
+// ui/C_TRIBE_Screen_Options.cpp so those calls bind to these bodies.
+class T4A5920Shape {
+public:
+    char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
+};
+class T4A5920Ctl {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void SetPos_0C(int x, int y, int w, int h);   // +0x0C
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual int Redraw_20(int v);                          // +0x20
+    char pad_04[0x0c - 0x04];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    char pad_14[0x1fc - 0x14];
+    int field_1fc;                // +0x1FC resource id
+    int field_200;                // +0x200
+    int field_204;                // +0x204
+    int field_208;                // +0x208
+    int field_20c;                // +0x20C shape valid
+    void* field_210;              // +0x210
+    T4A5920Shape* field_214;      // +0x214 shape
+    int field_218;                // +0x218 current frame
+    int field_21c;                // +0x21C animate gate
+    int field_220;                // +0x220 first frame
+    int field_224;                // +0x224 last frame
+    int field_228;                // +0x228 frame interval
+    int field_22c;                // +0x22C last tick
+    char pad_230[0x23c - 0x230];
+    unsigned char field_23c;      // +0x23C
+    unsigned char field_23d;      // +0x23D
+    void M_4B83D0();              // release (C_pnl_pic)
+    void M_4B8160(int a1, int a2);
+    void M_4B81A0(int a1, int a2);
+    void M_4B8440(int a1);
+    void M_4B84A0(int a1, int a2, int a3);
+};
+extern int (__cdecl *g_61C3C8)();
+
+// 0x4B8160 — release the old picture and adopt the external shape a1 with
+// resource id a2 (owned-gate +0x208 clear), then redraw.
+MATCH_FUNC(0x4B8160)
+void T4A5920Ctl::M_4B8160(int a1, int a2)
+{
+    M_4B83D0();
+    field_20c = 1;
+    field_214 = (T4A5920Shape*)a1;
+    field_1fc = a2;
+    field_208 = 0;
+    Redraw_20(1);
+}
+
+// 0x4B81A0 — store the two +0x23C/+0x23D bytes, then redraw.
+MATCH_FUNC(0x4B81A0)
+void T4A5920Ctl::M_4B81A0(int a1, int a2)
+{
+    field_23c = (unsigned char)a1;
+    field_23d = (unsigned char)a2;
+    Redraw_20(1);
+}
+
+// 0x4B8440 — show frame a1; with a valid shape resize the control to the
+// frame size (0x51EB40) at its current position (slot +0x0C).
+MATCH_FUNC(0x4B8440)
+void T4A5920Ctl::M_4B8440(int a1)
+{
+    int w;
+    int h;
+    field_218 = a1;
+    if (field_200 && field_20c == 1 && field_214)
+    {
+        field_214->Size_51EB40(a1, &w, &h);
+        SetPos_0C(field_0c, field_10, w, h);
+    }
+}
+
+// 0x4B84A0 — animate frames a1..a2 every a3 ms starting at a1: redraw and
+// stamp the clock into +0x22C.
+MATCH_FUNC(0x4B84A0)
+void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
+{
+    field_220 = a1;
+    field_224 = a2;
+    field_218 = a1;
+    field_21c = 1;
+    field_228 = a3;
+    Redraw_20(1);
+    field_22c = g_61C3C8();
 }
 
 // sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
@@ -2547,8 +2947,13 @@ extern void __cdecl sub_5F90B0(void* p);
 extern int g_73fe44;
 extern char g_662be0[];
 extern int __cdecl rand_5FCA45();
+extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
+extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
 extern void __cdecl sub_4378C0(int a1, ...);
+extern void __cdecl sub_4378C0_2(int a1, char* a2);               // fixed arity
+extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
 
 class RmsParser_4C7900 {
 public:
@@ -2579,7 +2984,8 @@ public:
     int in_brace_28864;
     int if_state_28868[(0x289f8 - 0x28868) / 4];
     int if_depth_289f8;
-    char pad_289fc[0x2ef90 - 0x289fc];
+    char slot_str_289fc[100][0x104];   // 0x4C6E50 include-guard line slots
+    int slot_depth_2ef8c;              // bumped while parsing one line
     unsigned char random_depth_2ef90;
     char pad_2ef91[3];
     int random_pct_2ef94[(0x2f124 - 0x2ef94) / 4];
@@ -2599,8 +3005,8 @@ public:
     RmsCmd_4C7900* arg_cmd_2f97c[4];
 
     void sub_4C6DE0(int a, char* s);
-    void sub_4C6E50(char* s, int a);
-    char sub_4C70C0(int tok, char* out);
+    int sub_4C6E50(char* s, char a);
+    bool sub_4C70C0(int tok, char* out);
     char sub_4C70E0(char* tok, RmsCmd_4C7900** out);
     char sub_4C7190(int tok, int* out);
     char sub_4C7220(int tok, char* out);
@@ -2644,16 +3050,89 @@ void RmsParser_4C7900::sub_4C6DE0(int a, char* s)
     }
 }
 
+// 0x4C6E50 — entry guard for parsing one RMS line: bump the +0x2EF8C include
+// depth, scan the 0x104-byte slot strings at +0x289FC for the same line (log and
+// bail on hit), else format/tokenize the line, resolve labels into commands,
+// parse each command through 0x4C7900, then copy the line into the current slot
+// and drop the depth. Returns the decremented depth.
+// WIP (640 vs 619): loop/strcmp/strcpy/sprintf/token/command shapes match; left
+// are optimizer layout: original tail-merges the identical found-line and
+// no-token log call suffixes into one block at 0x242 (each branch pushes only
+// value+format then jumps), and the loop token call/branch block sits at the end
+// instead of inline. Tried structured else with explicit `goto out`; VC6 here
+// emits both log calls separately (registers differ: eax/ecx vs ecx/edx).
+#pragma intrinsic(strcmp)
+WIP_FUNC(0x4C6E50)
+int RmsParser_4C7900::sub_4C6E50(char* s, char a)
+{
+    bool found = false;
+    RmsCmd_4C7900* cmd;
+    char line[0x104];
+    char temp[0x104];
+    char* tok;
+    char* slot;
+
+    slot_depth_2ef8c++;
+    for (int i = 0; i < slot_depth_2ef8c; i++)
+    {
+        char* p = slot_str_289fc[i];
+        if (found)
+            break;
+        if (strcmp(p, s) == 0)
+            found = true;
+    }
+    if (found)
+    {
+        sub_4378C0_3(g_73fe44, (char*)0x653c8c, s);
+        goto out;
+    }
+    if (a != 0)
+        sub_5FCE14_3(line, (char*)0x64d2b8, s);
+    else
+        sub_5FCE14_4(line, (char*)0x64d6a4,
+            (char*)(*(int*)((char*)g_6645c4 + 0x24) + 0x187b), s);
+    sub_5FCE14_3(temp, (char*)0x64d2b8, s);
+    tok = (char*)sub_5FCE01(line, (char*)0x64d2b4);
+    slot = slot_str_289fc[slot_depth_2ef8c];
+    strcpy(slot, s);
+    if (tok == 0)
+    {
+        sub_4378C0_3(g_73fe44, (char*)0x653c04, s);
+        goto out;
+    }
+    sub_4378C0_2(g_73fe44, (char*)0x662be0);
+    sub_4378C0_3(g_73fe44, (char*)0x653c70, s);
+    sub_4378C0_2(g_73fe44, (char*)0x662be0);
+    cmd = 0;
+    while (sub_4C70E0(tok, &cmd))
+    {
+        if (cmd != 0)
+            Parse_4C7900((int)tok, cmd);
+    }
+    sub_5FCD00((int)tok);
+    if (remark_depth_28860 > 0)
+    {
+        sub_4378C0_2(g_73fe44, (char*)0x653c44);
+        remark_depth_28860 = 0;
+    }
+    sub_4378C0_2(g_73fe44, (char*)0x662be0);
+    sub_4378C0_3(g_73fe44, (char*)0x653c28, temp);
+    sub_4378C0_2(g_73fe44, (char*)0x662be0);
+out:
+    return --slot_depth_2ef8c;
+}
+#pragma function(strcmp)
+
 // 0x4C70C0 — format a token through the "%s" helper (0x64D2B8) and report
 // whether the CRT-wrapped formatter succeeded (result != -1).
 // WIP (48 vs 32): body and call sequence match; VC6 materialises the bool
 // through dl (xor edx,edx; setne dl; mov al/eax,dl) while the original does
-// a direct `setne al`. Tried char/bool/int returns and a ternary; all keep the
-// dl temp. The helper 5FE1FC wraps 601C7F (vsprintf: buffer, fmt, va).
+// a direct `setne al`. Tried char/bool/unsigned char returns, a negated ternary;
+// all keep the dl temp. The helper 5FE1FC wraps 601C7F (vsprintf: buffer, fmt, va).
 WIP_FUNC(0x4C70C0)
-char RmsParser_4C7900::sub_4C70C0(int tok, char* out)
+bool RmsParser_4C7900::sub_4C70C0(int tok, char* out)
 {
-    return (char)(sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) != -1);
+    return sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) != -1;
 }
 
 // 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,
@@ -3200,7 +3679,6 @@ void sub_4872F0()
 {
     sub_487300();
 }
-
 
 // 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
 // non-null, notify the 0x61C2F4 callback with kind 0x282 and count
@@ -3790,77 +4268,8 @@ void S4F2370::M_4F2370()
     ((T4A22A0*)this)->Other_4A22A0();
 }
 
-// 0x4B27DF — two-argument vtable call through slot +0xd4 on this.
-// WIP, probably not matchable standalone: 0x4B27DF is not a real function
-// start but the tail of 0x4B27C0 (jump target after `test ecx,ecx; je` on
-// [esi+0xf8]); the original loads the vtable into edx because eax still holds
-// sub_4A2040's return value there. Standalone VC6 always picks eax. Only
-// diff: mov edx/eax,[ecx] + call [edx/eax+0xd4]. Its bytes are now covered
-// by the matched 0x4B27C0 (C_vt622744::M_4B27C0 in C_pnl_lst.cpp, whose tail
-// past the catalog size is this entry); this stub stays WIP as a placeholder.
-class S4B27DF {
-public:
-    virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
-    virtual void V17();
-    virtual void V18();
-    virtual void V19();
-    virtual void V20();
-    virtual void V21();
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
-    virtual void V25();
-    virtual void V26();
-    virtual void V27();
-    virtual void V28();
-    virtual void V29();
-    virtual void V30();
-    virtual void V31();
-    virtual void V32();
-    virtual void V33();
-    virtual void V34();
-    virtual void V35();
-    virtual void V36();
-    virtual void V37();
-    virtual void V38();
-    virtual void V39();
-    virtual void V40();
-    virtual void V41();
-    virtual void V42();
-    virtual void V43();
-    virtual void V44();
-    virtual void V45();
-    virtual void V46();
-    virtual void V47();
-    virtual void V48();
-    virtual void V49();
-    virtual void V50();
-    virtual void V51();
-    virtual void V52();
-    virtual void V53(int, int);
-    void M_4B27DF(int a1, int a2);
-};
-WIP_FUNC(0x4B27DF)
-void S4B27DF::M_4B27DF(int a1, int a2)
-{
-    V53(0, 0);
-}
+// 0x4B27DF is not a function: the catalog entry is the `if (f8) f8->V53(0,0)`
+// tail of the matched 0x4B27C0 (C_pnl_lst.cpp), so it has no entry here.
 
 class Td474ab0 {
 public:
@@ -5617,8 +6026,40 @@ public:
     int field_118;                // +0x118
     int field_11c;                // +0x11C
     void M_4BBD30(int a1);
+    void M_4BB930(int index);
     void M_4BB990(int* a1, int a2, int a3);
 };
+
+// 0x4BB930 — look up the 12-byte app colour record a1 (10 when negative;
+// 0x41F6A0) and apply its first word to all four +0x108 colours and the
+// other two as the +0x118/+0x11C pair (0x4BB990); zeros when absent.
+struct T4BB930Rec {
+    int c0, c1, c2;
+};
+#ifndef MATCHED_NATIVE   // g_6645c4 is declared guest-only in this TU
+MATCH_FUNC(0x4BB930)
+void S4BB990::M_4BB930(int index)
+{
+    int v[4];
+    T4BB930Rec* r;
+    if (index >= 0)
+        r = (T4BB930Rec*)g_6645c4->Entry_41F6A0(index);
+    else
+        r = (T4BB930Rec*)g_6645c4->Entry_41F6A0(10);
+    int a = 0, b = 0, c = 0;
+    if (r)
+    {
+        a = r->c0;
+        b = r->c1;
+        c = r->c2;
+    }
+    v[0] = a;
+    v[1] = a;
+    v[2] = a;
+    v[3] = a;
+    M_4BB990(v, b, c);
+}
+#endif
 
 MATCH_FUNC(0x4BB990)
 void S4BB990::M_4BB990(int* a1, int a2, int a3)
@@ -7115,6 +7556,28 @@ Obs_496480* Obs_496480::Init_4929C0()
     return this;
 }
 
+// 0x492A30 — obstacle polygon dtor: free the boxes, points and values; the
+// last live obstacle also frees the shared g_66e804 scratch buffer.
+extern Pt2_496480* g_66e804;
+extern int g_66e808;
+MATCH_FUNC(0x492A30)
+void Obs_496480::Dtor_492A30()
+{
+    if (boxes)
+        operator delete(boxes);
+    if (pts)
+        operator delete(pts);
+    if (vals)
+        operator delete(vals);
+    if (--g_66e800 == 0) {
+        if (g_66e804) {
+            operator delete(g_66e804);
+            g_66e804 = 0;
+        }
+        g_66e808 = 0;
+    }
+}
+
 class Node_496480 {
 public:
     float x;            // +0x00
@@ -7146,6 +7609,8 @@ public:
     Obj_496480* obj;    // +0x08
     char pad0c[0x18 - 0x0c];
     int id;             // +0x18
+    unsigned char idx[4];   // +0x1c box corner indices into v
+    float v[4];         // +0x20
 };
 
 class Map_496480 {
@@ -7179,9 +7644,7 @@ public:
             Node_496480** nb = (Node_496480**)operator new(cap * 4);
             if (nb == 0)
                 return;
-            int m = count;
-            if (n < m)
-                m = n;
+            int m = (n < count) ? n : count;  // ternary: setg/dec/and for n == 0 (0x494680)
             if (data != 0) {
                 for (int i = 0; i < m; i++)
                     nb[i] = data[i];
@@ -7251,12 +7714,15 @@ public:
 
 class TileMap_4954F0 {
 public:
-    char pad0[0x8e8c];
+    char pad0[8];
+    int w;                  // +0x08
+    int h;                  // +0x0c
+    char pad10[0x8e8c - 0x10];
     Tile_4954F0** rows;     // +0x8e8c
     bool Link_47CC40(int x, int y, int* ox, int* oy);
 };
-class World_4954F0 { public: char pad0[0x34]; TileMap_4954F0* map; };
-class App_4954F0 { public: char pad0[0x41c]; World_4954F0* world; };
+class World_4954F0 { public: char pad0[0x34]; TileMap_4954F0* map; Unit_4954F0* Get_5EA420(int id); };
+class App_4954F0 { public: char pad0[0x41c]; World_4954F0* world; World_4954F0* World() { return world; } };
 extern App_4954F0* g_app_4954F0;  // 0x6645C4
 extern float g_61c588;
 
@@ -7264,7 +7730,7 @@ class Path_496480_Sys {  // owner unknown (pathing object: map at +0, obstacles 
 public:
     Map_496480* map;        // +0x00
     int nObs;               // +0x04
-    int pad08;
+    int capObs;             // +0x08
     Obs_496480** obs;       // +0x0c
     int maxIter;            // +0x10
     union {
@@ -7278,8 +7744,8 @@ public:
     NodeVec_4954F0 pool;        // +0x7c free nodes
     char f88;               // +0x88
     char pad89[3];
-    int f8c;                // +0x8c
-    int pad90;
+    int f8c;                // +0x8c ignore-list count
+    int f90;                // +0x90 ignore-list capacity
     int* f94;               // +0x94 ids already blocked
     char pad98[0xa4 - 0x98];
     int nHits;              // +0xa4
@@ -7300,9 +7766,16 @@ public:
     bool Check_494DE0(float x, float y);
     void Clear_494D00(int n);
     bool Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, int p11, int p12);
+    void Clear_494680();
     void Prep_494750(int a);
     void Step_494970(int a);
+    void Ignore_494A80(char on, int* ids, int n, int mask);
+    void AddIgnore_494BF0(int id);
+    void ReserveObs_494C80(int n);
+    Obs_496480* NewObs_495A40(int* idx);
     void Prep_494E40(int p7, float r, int p10, int p11, int p12);
+    void Ring_495100(float r);
+    char Grow_495260(int unused, int mask, float r, int p10, int p11, int p12);
     void Block_4954F0(int x, int y, int x0, int y0, int x1, int y1, float r, int mask, int* idx, int a9, int* list, int cnt);
     void BlockIf_4956A0(int x, int y, float r);
     void BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9, int* list, int cnt);
@@ -7312,7 +7785,7 @@ public:
     void Reset_497D40();
     void Reset_497D60();
     void Remove_495F80(int a, Node_496480* n);
-    bool Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* pt, int* obs, int* vert);
+    bool Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* out, int* obs, int* vert);
     bool Expand_495260(int a, int p7, float r, int p10, int p11, int p12);
     void Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, int p11, int p12);
 
@@ -7332,6 +7805,131 @@ public:
     int Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                     Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode);
 };
+
+// 0x494680 — release both searches' nodes to the pool, then delete every
+// pooled node and empty the pool.
+MATCH_FUNC(0x494680)
+void Path_496480_Sys::Clear_494680()
+{
+    Prep_494750(0);
+    Prep_494750(1);
+    for (int i = 0; i < pool.count; i++)
+        operator delete(pool.data[i]);
+    pool.SetCount(0);
+}
+
+// 0x494750 — return search a's nodes to the pool: the open list, then the
+// closed array (appended with one inline memcpy = rep movsd), and empty both.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x494750)
+void Path_496480_Sys::Prep_494750(int a)
+{
+    for (Node_496480* n = open[a].lnext; n; n = n->lnext) {
+        int c = pool.count;
+        pool.SetCount(c + 1);
+        pool.data[c] = n;
+    }
+    open[a].lnext = 0;
+    int k = closed[a].count;
+    if (k) {
+        int c = pool.count;
+        pool.SetCount(c + k);
+        memcpy(&pool.data[c], closed[a].data, k * 4);
+        closed[a].SetCount(0);
+    }
+}
+#pragma function(memcpy)
+
+// 0x494970 — move open list a onto closed list a, then clear every closed
+// node's obstacle/vertex tags.
+MATCH_FUNC(0x494970)
+void Path_496480_Sys::Step_494970(int a)
+{
+    for (Node_496480* n = open[a].lnext; n; n = n->lnext) {
+        int c = closed[a].count;
+        closed[a].SetCount(c + 1);
+        closed[a].data[c] = n;
+    }
+    open[a].lnext = 0;
+    for (int i = 0; i < closed[a].count; i++) {
+        closed[a].data[i]->f1c = -1;
+        closed[a].data[i]->f20 = -1;
+    }
+}
+
+// 0x494A80 — set up the "ignore" list (+0x8C/+0x94): with `on` the n unit
+// ids, plus the key of each 1x1 tile-centred unit's tile whose flag row has
+// a bit outside `mask` (low byte).
+extern "C" double __cdecl fmod(double, double);
+extern "C" double __cdecl floor(double);
+#pragma intrinsic(fmod)
+MATCH_FUNC(0x494A80)
+void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
+{
+    if (ids == 0)
+        on = 0;
+    if (n <= 0)
+        on = 0;
+    f88 = on;
+    mask ^= 0xff;
+    f8c = 0;
+    if (on) {
+        for (int i = 0; i < n; i++)
+            AddIgnore_494BF0(ids[i]);
+        for (int j = 0; j < n; j++) {
+            Unit_4954F0* u = g_app_4954F0->World()->Get_5EA420(ids[j]);
+            if (u && u->info && u->info->rx == 0.5f && u->info->ry == 0.5f) {
+                if ((float)fmod(u->x, 1.0) == g_61c588 && (float)fmod(u->y, 1.0) == g_61c588) {
+                    int x = (int)floor(u->x);
+                    int y = (int)floor(u->y);
+                    if (map->rows[y][x] & mask)
+                        AddIgnore_494BF0(((x | 0xfffc0000) << 8) | y);
+                }
+            }
+        }
+    }
+}
+#pragma function(fmod)
+
+// 0x494BF0 — append id to the ignore list (grows by 16).
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x494BF0)
+void Path_496480_Sys::AddIgnore_494BF0(int id)
+{
+    if (f8c == f90) {
+        f90 += 16;
+        int* nb = (int*)operator new(f90 * 4);
+        if (f94) {
+            memcpy(nb, f94, f8c * 4);
+            operator delete(f94);
+        }
+        f94 = nb;
+    }
+    f94[f8c] = id;
+    f8c++;
+}
+#pragma function(memcpy)
+
+// 0x494C80 — grow the obstacle table to at least n (by 16 minimum), zeroed.
+#pragma intrinsic(memset, memcpy)
+MATCH_FUNC(0x494C80)
+void Path_496480_Sys::ReserveObs_494C80(int n)
+{
+    if (n > capObs) {
+        if (n <= capObs + 16)
+            n = capObs + 16;
+        Obs_496480** nb = (Obs_496480**)operator new(n * 4);
+        memset(nb, 0, n * 4);
+        if (obs) {
+            if (nObs > 0)
+                memcpy(nb, obs, nObs * 4);
+            operator delete(obs);
+        }
+        obs = nb;
+        capObs = n;
+    }
+}
+#pragma function(memset, memcpy)
 
 // 0x494D00 — size the hit list for n entries (0 frees it).
 #pragma intrinsic(memcpy)
@@ -7387,33 +7985,112 @@ void Path_496480_Sys::Remove_495F80(int a, Node_496480* n)
     closed[a].data[c] = n;
 }
 
-// 0x496040 — nearest crossing of the segment n..g with any obstacle: g is
-// pulled in to the hit, the obstacle/edge go to *obs/*vert (the edge index
-// lives in pt's argument slot; pt itself is never read).
-// WIP: logic and frame match; register choice differs (original: this in
-// ebp, g in ebx, n in edi; ours: this in ebx, n in ebp, g in edi). Tried a
-// local Obs*, best/found order, field-wise *g copy.
-WIP_FUNC(0x496040)
-bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* pt, int* obs, int* vert)
+// 0x496040 — nearest crossing of the segment n..g with any obstacle: the hit
+// point goes to *out, the obstacle/edge to *obs/*vert. `out` is cached in a
+// register, so VC6 reuses its dead argument slot for the `edge` local (that
+// is why &edge looked like &pt; the old reconstruction wrote *g, not *out).
+MATCH_FUNC(0x496040)
+bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* out, int* obs, int* vert)
 {
     float best = 3.4028235e38f;
     bool found = 0;
     for (int i = 0; i < nObs; i++) {
         Pt2_496480 p;
-        if (!this->obs[i]->Cross_493580(a, (Pt2_496480*)n, g, &p, (int*)&pt))
+        int edge;
+        if (!this->obs[i]->Cross_493580(a, (Pt2_496480*)n, g, &p, &edge))
             continue;
         float dx = p.x - n->x;
         float dy = p.y - n->y;
         found = 1;
         float d = dx * dx + dy * dy;
         if (d < best) {
-            *g = p;
+            *out = p;
             *obs = i;
             best = d;
-            *vert = (int)pt;
+            *vert = edge;
         }
     }
     return found;
+}
+
+static inline void SetPt3_496100(Pt3_496480* q, float x, float y, float z)
+{
+    q->x = x;
+    q->z = z;
+    q->y = y;
+}
+
+// 0x496100 — try a straight path s..g: clear (or only blocked by the target
+// `id`) appends s, g. Else, if a single box is in the way, try the two
+// detours past its centre (perpendicular, half-size + r, times sqrt 2):
+// s..via and via..g both clear appends s, via, g. Returns 1 on success.
+MATCH_FUNC(0x496100)
+bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, int p11, int p12)
+{
+    map->Line_49BF00(s->x, s->y, g->x, g->y, p7);
+    map->Scan_49CF60(s->x, s->y, g->x, g->y, 0x40, &nHits, hits, maxHits, p10, p11, p12);
+    if (nHits == 0 || (nHits == 1 && id >= 0 && hits[0]->id == id)) {
+        Pt3_496480 q;
+        SetPt3_496100(&q, s->x, 0.0f, s->y);
+        path->Append_4A6FF0(&q);
+        SetPt3_496100(&q, g->x, 0.0f, g->y);
+        path->Append_4A6FF0(&q);
+        return 1;
+    }
+    int which = -1;
+    if (nHits == 1)
+        which = 0;
+    if (nHits == 2 && id == -1) {
+        if (hits[0]->id == -1)
+            which = 1;
+        else if (hits[1]->id == -1)
+            which = 0;
+    }
+    if (which >= 0) {
+        Hit_496480* h = hits[which];
+        float x0 = h->v[h->idx[0]];
+        float x1 = h->v[h->idx[2]];
+        Pt2_496480 c;
+        c.x = (x1 + x0) * 0.5f;
+        c.y = (h->v[h->idx[3]] + h->v[h->idx[1]]) * 0.5f;
+        float dx = s->x - g->x;
+        float dy = s->y - g->y;
+        float inv = 1.0f / (float)sqrt(dy * dy + dx * dx);
+        Pt2_496480 t;
+        float ny = dx * inv;
+        float nx = -(inv * dy);
+        float d = ((x1 - x0) * 0.5f + r) * 1.4142135f;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                t.x = d * nx + c.x;
+                t.y = d * ny + c.y;
+            } else {
+                t.x = c.x - d * nx;
+                t.y = c.y - d * ny;
+            }
+            if (!Check_494DE0(t.x, t.y))
+                continue;
+            map->Line_49BF00(s->x, s->y, t.x, t.y, p7);
+            map->Scan_49CF60(s->x, s->y, t.x, t.y, 0x40, &nHits, hits, maxHits, p10, p11, p12);
+            if (nHits != 0)
+                continue;
+            map->Line_49BF00(t.x, t.y, g->x, g->y, p7);
+            map->Scan_49CF60(t.x, t.y, g->x, g->y, 0x40, &nHits, hits, maxHits, p10, p11, p12);
+            if (nHits == 0 || (nHits == 1 && id >= 0 && hits[0]->id == id)) {
+                Pt3_496480 q;
+                SetPt3_496100(&q, s->x, 0.0f, s->y);
+                path->Append_4A6FF0(&q);
+                q.x = t.x;
+                q.y = 0.0f;
+                q.z = t.y;
+                path->Append_4A6FF0(&q);
+                SetPt3_496100(&q, g->x, 0.0f, g->y);
+                path->Append_4A6FF0(&q);
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 static inline void SetPt3_497C80(Pt3_496480* q, float x, float y, float z)
@@ -7443,6 +8120,133 @@ void Path_496480_Sys::Build_497C80(Path_496480* path, Node_496480* n, int p7, in
         SetPt3_497C80(&q, m->x, 0.0f, m->y);   // path points are (x, 0, y)
         path->Append_4A6FF0(&q);
     }
+}
+
+// 0x494E40 — build the obstacles inside the search bounds (+0xB0..+0xBC,
+// clamped to the map): each row's runs of blocked tiles become one box
+// (grown by r) whose tiles are then blocked into that obstacle; every free
+// tile still gets its units blocked; then the 2-tile ring around (0x495100).
+MATCH_FUNC(0x494E40)
+void Path_496480_Sys::Prep_494E40(int mask, float r, int p10, int p11, int p12)
+{
+    mask ^= 0xff;
+    b0 = b0 < 0 ? 0 : b0;
+    nObs = 0;
+    b4 = b4 < 0 ? 0 : b4;
+    int w = g_app_4954F0->World()->map->w - 1;
+    b8 = w < b8 ? w : b8;
+    int h = g_app_4954F0->World()->map->h - 1;
+    bc = h < bc ? h : bc;
+    for (int y = b4; y <= bc; y++) {
+        int run = -1;
+        int x;
+        for (x = b0; x <= b8; x++) {
+            int f = map->rows[y][x];
+            if ((mask & f) == 0 && ((f & 0x4000) == 0 || (f & 0x3f00) == 0x500)) {
+                if (run >= 0) {
+                    Pt2_496480 hi;
+                    Pt2_496480 lo;
+                    lo.x = run - r;
+                    lo.y = y - r;
+                    hi.x = x + r;
+                    hi.y = (y + 1) + r;
+                    int k = FindObs_495880(&lo.x, &hi.x);
+                    for (int i = run; i < x; i++)
+                        Block_4954F0(i, y, b0, b4, b8, bc, r, mask, &k, p10, (int*)p11, p12);
+                    run = -1;
+                }
+                Block_4954F0(x, y, b0, b4, b8, bc, r, mask, 0, p10, (int*)p11, p12);
+            } else if (run < 0)
+                run = x;
+        }
+        if (run >= 0) {
+            Pt2_496480 hi;
+            Pt2_496480 lo;
+            lo.x = run - r;
+            lo.y = y - r;
+            hi.x = x + r;
+            hi.y = (y + 1) + r;
+            int k = FindObs_495880(&lo.x, &hi.x);
+            for (int i = run; i < x; i++)
+                Block_4954F0(i, y, b0, b4, b8, bc, r, mask, &k, p10, (int*)p11, p12);
+        }
+    }
+    Ring_495100(r);
+}
+
+// 0x495100 — block the units on the tiles of the 2-tile ring around the
+// search bounds (class-6 tiles only, see 0x4956A0).
+MATCH_FUNC(0x495100)
+void Path_496480_Sys::Ring_495100(float r)
+{
+    int x0 = b0 - 2;
+    int x1 = b8 + 2;
+    int y0 = b4 - 2;
+    int y1 = bc + 2;
+    x0 = x0 < 0 ? 0 : x0;
+    y0 = y0 < 0 ? 0 : y0;
+    TileMap_4954F0* m = g_app_4954F0->World()->map;
+    if (m->w - 1 < x1)
+        x1 = m->w - 1;
+    if (m->h - 1 < y1)
+        y1 = m->h - 1;
+    int x;
+    int y;
+    for (y = y0; y <= y1; y++) {
+        for (x = x0; x < b0; x++)
+            BlockIf_4956A0(x, y, r);
+        for (x = b8 + 1; x <= x1; x++)
+            BlockIf_4956A0(x, y, r);
+    }
+    for (y = y0; y < b4; y++)
+        for (x = b0; x <= b8; x++)
+            BlockIf_4956A0(x, y, r);
+    for (y = bc + 1; y <= y1; y++)
+        for (x = b0; x <= b8; x++)
+            BlockIf_4956A0(x, y, r);
+}
+
+// 0x495260 — grow the search bounds by 2 tiles (clamped to the map) when the
+// grown area is at most 100 tiles: block the tiles of the new margin, store
+// the new bounds, then block the ring around them (0x495100). The x loop
+// variables are separate locals (one per y-loop scope): fixes the stack slots.
+MATCH_FUNC(0x495260)
+char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, int p11, int p12)
+{
+    int x0 = b0 - 2;
+    int x1 = b8 + 2;
+    int y0 = b4 - 2;
+    int y1 = bc + 2;
+    x0 = x0 < 0 ? 0 : x0;
+    y0 = y0 < 0 ? 0 : y0;
+    TileMap_4954F0* m = g_app_4954F0->World()->map;
+    if (m->w - 1 < x1)
+        x1 = m->w - 1;
+    if (m->h - 1 < y1)
+        y1 = m->h - 1;
+    if ((y1 - y0) * (x1 - x0) > 100)
+        return 0;
+    mask ^= 0xff;
+    int y;
+    for (y = y0; y <= y1; y++) {
+        int x;
+        for (x = x0; x < b0; x++)
+            Block_4954F0(x, y, x0, y0, x1, y1, r, mask, 0, p10, (int*)p11, p12);
+        for (x = b8 + 1; x <= x1; x++)
+            Block_4954F0(x, y, x0, y0, x1, y1, r, mask, 0, p10, (int*)p11, p12);
+    }
+    for (y = y0; y < b4; y++)
+        for (int x = b0; x <= b8; x++)
+            Block_4954F0(x, y, x0, y0, x1, y1, r, mask, 0, p10, (int*)p11, p12);
+    for (y = bc + 1; y <= y1; y++)
+        for (int x = b0; x <= b8; x++)
+            Block_4954F0(x, y, x0, y0, x1, y1, r, mask, 0, p10, (int*)p11, p12);
+    b0 = x0;
+    b8 = x1;
+    b4 = y0;
+    bc = y1;
+    Ring_495100(r);
+    return 1;
 }
 
 // 0x4954F0 — block tile (x,y) for a unit of half-size r: if the tile's flag
@@ -7536,6 +8340,116 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
     }
 }
 
+// 0x495880 — the obstacle for the box lo..hi: the first one it overlaps
+// (partly: its outside corners are added; edge-only: all four) grows to
+// cover it and then swallows every other obstacle it now overlaps (they are
+// parked past nObs for reuse); a box inside one changes nothing; else a new
+// obstacle is made from the box. Returns the obstacle index.
+// WIP: body matches; block layout differs: the original emits the r == 0
+// latch as `inc; cmp; jge NEW; jmp top` with the new-obstacle tail placed
+// last (shared `return found`), ours puts NEW right after the loop. Also
+// found/m init stores swapped. Tried while/for(;;)+inner NEW, goto, switch.
+// w2: a goto form (loop only dispatches r to one:/two:/hit: labels placed
+// after it, NEW last behind `goto newobs`) still gets NEW right after the
+// loop. Declaring m before found fixed the init-store swap (applied).
+// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x495880)
+int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
+{
+    Pt2_496480* lo = (Pt2_496480*)plo;
+    Pt2_496480* hi = (Pt2_496480*)phi;
+    Obs_496480* m = 0;
+    int found = -1;
+    for (int i = 0; i < nObs; i++) {
+        unsigned char in[4];
+        int r = obs[i]->Classify_492B30(lo, hi, in);
+        Pt2_496480 q[4];
+        if (r == 1) {
+            m = obs[i];
+            q[0].x = lo->x;
+            q[0].y = lo->y;
+            q[1].x = hi->x;
+            q[1].y = lo->y;
+            q[2].x = hi->x;
+            q[2].y = hi->y;
+            q[3].x = lo->x;
+            q[3].y = hi->y;
+            m->AddPts_492F80(q, 4);
+        } else if (r == 2) {
+            m = obs[i];
+            int k = 0;
+            for (int c = 0; c < 4; c++) {
+                if (in[c]) {
+                    switch (c) {
+                    case 0:
+                        q[k].x = lo->x;
+                        q[k].y = lo->y;
+                        break;
+                    case 1:
+                        q[k].x = hi->x;
+                        q[k].y = lo->y;
+                        break;
+                    case 2:
+                        q[k].x = hi->x;
+                        q[k].y = hi->y;
+                        break;
+                    case 3:
+                        q[k].x = lo->x;
+                        q[k].y = hi->y;
+                        break;
+                    }
+                    k++;
+                }
+            }
+            m->AddPts_492F80(q, k);
+        } else if (r == 0)
+            continue;
+        found = i;
+        if (m) {
+            int j;
+            do {
+                for (j = 0; j < nObs; j++) {
+                    Obs_496480* o = obs[j];
+                    if (o != m && o && o->Overlaps_492DC0(m)) {
+                        m->Merge_493460(o);
+                        obs[j] = obs[nObs - 1];
+                        obs[nObs - 1] = o;
+                        int last = nObs - 1;
+                        if (found == last)
+                            found = j;
+                        nObs = last;
+                        j = -1;
+                        break;
+                    }
+                }
+            } while (j != nObs);
+        }
+        return found;
+    }
+    NewObs_495A40(&found)->SetBox_492AA0(lo, hi);
+    return found;
+}
+
+// 0x495A40 — take the next obstacle slot (reusing a parked one, else a new
+// 0x2C-byte polygon); its index goes to *idx.
+struct ObsNew_495A40 : Obs_496480 {
+#ifdef MATCHED_NATIVE
+    ObsNew_495A40() { Init_4929C0(); }
+#else
+    ObsNew_495A40();    // 0x4929C0
+#endif
+};
+MATCH_FUNC(0x495A40)
+Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
+{
+    ReserveObs_494C80(nObs + 1);
+    *idx = nObs;
+    if (obs[*idx] == 0)
+        obs[*idx] = new ObsNew_495A40;
+    nObs++;
+    return obs[*idx];
+}
+
 static inline float Abs_495AD0(float v)
 {
     *(int*)&v &= 0x7fffffff;
@@ -7550,6 +8464,9 @@ static inline float Abs_495AD0(float v)
 // (ebp) before `obs` (ebx); ours loads obs first. b12 tried: while/reverse/
 // pointer loops, cached count, nested ifs, operand order, `int v = vert` /
 // `int o = obsI` copies -- swapping the compares swaps the registers too.
+// Bucket RA-CS (docs/wip_analysis.md): only the hoisting order of the two
+// w2: obsI == m->f1c / vert == m->f20 flips, nested if, `int vv = vert`: no change.
+// loop-invariant args differs. Scripts/permute.py: no exact form.
 WIP_FUNC(0x495AD0)
 Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
 {
@@ -7683,6 +8600,7 @@ inline float D2N_496480(Node_496480* p, Pt2_496480* g)
     float dy = p->y - g->y;
     return dx * dx + dy * dy;
 }
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)

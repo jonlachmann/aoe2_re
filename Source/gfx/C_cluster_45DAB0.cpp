@@ -4,14 +4,25 @@
 // entry (swap-with-last); 0x45DB50 diffs masks and notifies newly-set players.
 #include "Function.hpp"
 
+class TrkType45DB {
+public:
+    int pad_00;
+    unsigned char kind_04;
+};
+class TrkGame45DB;
 class TrkObj45DB {
 public:
     int pad_00;
     int id_04;
-    char pad_08[0x38 - 0x08];
+    TrkType45DB* type_08;
+    TrkGame45DB* player_0c;
+    char pad_10[0x38 - 0x10];
     float x_38;
     float y_3c;
     float z_40;
+    char pad_44[0x15c - 0x44];
+    unsigned int mask_15c;
+    unsigned char seen_160;
 };
 class TrkView45DB {
 public:
@@ -54,15 +65,82 @@ public:
 class C_cluster_45DAB0 {
 public:
     TrkGame45DB* game_00;
-    int pad_04;
+    int cap_04;
     int count_08;
     TrkObj45DB** objs_0c;
     unsigned int** masks_10;
     unsigned int* prev_14;
     int* ids_18;
-    void Remove_45DAB0(TrkObj45DB* o);
+    C_cluster_45DAB0* Init_45D960(TrkGame45DB* g, int cap);
+    int Add_45DA00(TrkObj45DB* o, unsigned int* mask);
+    int Remove_45DAB0(TrkObj45DB* o);
+    void Grow_45DCB0(int by);
     void Update_45DB50();
 };
+
+extern void* __cdecl calloc_5F8FF0(int n, int size);
+
+// 0x45D960 — init: four calloc'd arrays of cap entries, owner player, count 0.
+MATCH_FUNC(0x45D960)
+C_cluster_45DAB0* C_cluster_45DAB0::Init_45D960(TrkGame45DB* g, int cap)
+{
+    objs_0c = (TrkObj45DB**)calloc_5F8FF0(cap, 4);
+    masks_10 = (unsigned int**)calloc_5F8FF0(cap, 4);
+    prev_14 = (unsigned int*)calloc_5F8FF0(cap, 4);
+    ids_18 = (int*)calloc_5F8FF0(cap, 4);
+    cap_04 = cap;
+    game_00 = g;
+    count_08 = 0;
+    return this;
+}
+
+// 0x45DA00 — track o (only when owned by this player, not yet tracked); the
+// watched mask is the given pointer, or o+0x15C for kind>=50 objects with +0x160 set.
+MATCH_FUNC(0x45DA00)
+int C_cluster_45DAB0::Add_45DA00(TrkObj45DB* o, unsigned int* mask)
+{
+    if (count_08 >= cap_04)
+        Grow_45DCB0(30);
+    if (o->player_0c->player_9c != game_00->player_9c)
+        return 0;
+    if (count_08 > 0)
+        for (int i = 0; i < count_08; i++)
+            if (objs_0c[i] == o)
+                return 0;
+    objs_0c[count_08] = o;
+    masks_10[count_08] = mask;
+    prev_14[count_08] = *mask;
+    ids_18[count_08] = o->id_04;
+    if (o->type_08->kind_04 >= 50 && o->seen_160 > 0)
+        masks_10[count_08] = &o->mask_15c;
+    count_08++;
+    return 1;
+}
+
+// 0x45DAB0 — untrack o: swap the last entry into its slot, clear the tail.
+MATCH_FUNC(0x45DAB0)
+int C_cluster_45DAB0::Remove_45DAB0(TrkObj45DB* o)
+{
+    if (count_08 <= 0)
+        return 0;
+    for (int i = 0; i < count_08; i++) {
+        if (objs_0c[i] == o) {
+            count_08--;
+            if (i < count_08) {
+                objs_0c[i] = objs_0c[count_08];
+                masks_10[i] = masks_10[count_08];
+                prev_14[i] = prev_14[count_08];
+                ids_18[i] = ids_18[count_08];
+            }
+            objs_0c[count_08] = 0;
+            masks_10[count_08] = 0;
+            prev_14[count_08] = 0;
+            ids_18[count_08] = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 // 0x45DB50 — for each entry whose mask changed: if the object still resolves by
 // id, notify every player bit (from bit 1, skipping the local player at

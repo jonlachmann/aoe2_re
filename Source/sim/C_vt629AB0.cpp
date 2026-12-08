@@ -1,4 +1,5 @@
 #include "C_vt629AB0.hpp"
+#include "matched_mem.h"
 
 
 // Scalar deleting destructor wrappers.
@@ -12,6 +13,18 @@ class Sd56C450 {
 public:
     Sd56C450* D_56C450(int flags);
 };
+// 0x56C410 — constructor: module base (name 0x64D460, id 0x3EF), no AI
+// player yet, count resources.
+MATCH_FUNC(0x56C410)
+C_vt629AB0* C_vt629AB0::Init_56C410(int a1, int a2, int count, int a4, int a5, int a6)
+{
+    this->Init_411450((char*)ADDR(0x64d460), 0x3ef, a2, a1);
+    this->ai_f0 = 0;
+    this->count_f4 = count;
+    this->vtbl_00 = (void*)0x629ab0;
+    return this;
+}
+
 MATCH_FUNC(0x56C450)
 Sd56C450* Sd56C450::D_56C450(int flags)
 {
@@ -26,4 +39,22 @@ void C_vt629AB0::Init_56C4F0()
 {
     *(int*)((char*)this) = 0x629ab0;
     ((T4114F0*)this)->Init_4114F0();
+}
+
+// 0x56C560 — 1 if cost has one entry per resource and the AI player's
+// resource stock covers every entry.
+// The stock chain is the left operand (evaluated before the call, as in the
+// original) and no `res` local: `this` then outweighs it for ebx.
+MATCH_FUNC(0x56C560)
+int C_vt629AB0::CanAfford_56C560(Res629AB0* cost)
+{
+    if (!cost)
+        return 0;
+    if (this->count_f4 != cost->Count_52BDA0())
+        return 0;
+    for (int i = 0; i < cost->Count_52BDA0(); i++) {
+        if (this->ai_f0->player_f0->res_a8[i] < cost->Get_4118C0(i))
+            return 0;
+    }
+    return 1;
 }

@@ -1,8 +1,105 @@
 #include "C_cluster_483790.hpp"
+#include "ui/C_vt622368.hpp"   // player (view centre 0x5A5B10/0x5A5B50)
 #include <math.h>
 
 typedef C_cluster_483790_Node Node483790;
 typedef C_cluster_483790_Cell Cell483790;
+
+// 0x4834F0 — constructor: keep the world and its tile rows, copy the n
+// per-terrain costs, size the four quadtree levels (8x8-tile top cells, grids
+// rounded up to 8) and build the whole map. The column loop runs over the
+// level height (square maps only), as in the original.
+// WIP (432 vs 429): register choice in the level loop only. The original
+// keeps the level width in ebp and spills the column counter j to the dead
+// n slot; ours keeps j in ebp and spills the width. Tried for/while j loops,
+// reusing n as j, function-scope i/j, >>3<<3 rounding, levelH[i] bound.
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x4834F0)
+C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_cluster_483790_World* w, float* costs, int n)
+{
+    world = w;
+    rows = w->map->rows;
+    open.next = 0;
+    *(int*)((char*)this + 0x54) = 0;
+    freeNodes = 0;
+    terrainCount = n;
+    if (n > 0) {
+        terrainCost = (float*)operator new(n * 4);
+        memcpy(terrainCost, costs, terrainCount * 4);
+    } else {
+        terrainCost = 0;
+    }
+    pad_04 = 8;
+    width = world->map->width;
+    height = world->map->height;
+    maxX = width - 1;
+    maxY = height - 1;
+    int w8 = (width + 7) / 8 * 8;
+    int h8 = (height + 7) / 8 * 8;
+    if (w8 > 0 && h8 > 0) {
+        levels = (C_cluster_483790_Cell***)operator new(0x10);
+        for (int i = 0; i < 4; i++) {
+            levelW[i] = w8;
+            levelH[i] = h8;
+            levelMaxX[i] = w8 - 1;
+            levelMaxY[i] = h8 - 1;
+            levels[i] = (C_cluster_483790_Cell**)operator new(w8 * 4);
+            for (int j = 0; j < h8; j++)
+                levels[i][j] = (C_cluster_483790_Cell*)operator new(h8 * 2);
+            w8 >>= 1;
+            h8 >>= 1;
+        }
+    } else {
+        levels = 0;
+    }
+    Rebuild_483790();
+    Update_4838A0(0, 0, width, height);
+    return this;
+}
+
+// 0x4836A0 — destructor body: free the cost table, the level grids and the
+// node free list.
+MATCH_FUNC(0x4836A0)
+void C_cluster_483790::Dtor_4836A0()
+{
+    if (terrainCost)
+        operator delete(terrainCost);
+    if (levels) {
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < levelW[i]; j++)
+                operator delete(levels[i][j]);
+            operator delete(levels[i]);
+        }
+        operator delete(levels);
+    }
+    while (freeNodes) {
+        C_cluster_483790_Node* nx = freeNodes->next;
+        operator delete(freeNodes);
+        freeNodes = nx;
+    }
+}
+
+// 0x483740 — 1 unless the n costs equal the stored table (a different count
+// also returns 1).
+MATCH_FUNC(0x483740)
+unsigned char C_cluster_483790::Same_483740(float* costs, int n)
+{
+    if (terrainCount == n) {
+        for (int i = 0; i < terrainCount; i++)
+            if (terrainCost[i] != costs[i])
+                return 0;
+    }
+    return 1;
+}
+
+// 0x483790 — rebuild every top-level cell.
+MATCH_FUNC(0x483790)
+void C_cluster_483790::Rebuild_483790()
+{
+    for (int x = levelMaxX[3]; x >= 0; x--)
+        for (int y = levelMaxY[3]; y >= 0; y--)
+            Build_4837C0(3, x, y);
+}
 
 // 0x4837C0 — rebuild cell (level, x, y) from its four children; 1 when all
 // four quadrants are covered. Level-0 cells outside the grid count as covered.
@@ -31,6 +128,283 @@ unsigned char C_cluster_483790::Build_4837C0(unsigned char level, int x, int y)
     return 0;
 }
 
+// 0x4838A0 — normalise and grow the dirty rectangle by one tile, clamp it to
+// the map, store it as the search box and refresh the covering top cells.
+MATCH_FUNC(0x4838A0)
+void C_cluster_483790::Update_4838A0(int a, int b, int c, int d)
+{
+    int t;
+    if (c < a) {
+        t = a;
+        a = c;
+        c = t;
+    }
+    if (d < b) {
+        t = b;
+        b = d;
+        d = t;
+    }
+    a--;
+    b--;
+    c++;
+    d++;
+    if (a < 0)
+        a = 0;
+    if (b < 0)
+        b = 0;
+    if (c >= width)
+        c = maxX;
+    if (d >= height)
+        d = maxY;
+    minYb = b;
+    minXb = a;
+    maxXb = c;
+    unsigned char outA = 0;
+    maxYb = d;
+    int x0 = a >> 3;
+    int y0 = b >> 3;
+    unsigned char outB = 0;
+    int x1 = c >> 3;
+    int y1 = d >> 3;
+    for (int x = x0; x <= x1; x++)
+        for (int y = y0; y <= y1; y++)
+            Update_483970(3, x, y, &outA, &outB);
+}
+
+// 0x483F00 — find a path from (sx, sy) to (gx, gy) for a unit of radius
+// r1 + r2: block the nblk 16-byte extra obstacles, mark the goal area, search
+// from the deepest covered level, then walk the node chain back, emitting
+// waypoints into path (front insertion) wherever the straight line breaks.
+// Returns 1 = reached, 2 = nearest node only, 3 = no node, 0 = off the map.
+// Matched: node = 0 before the level loop, the search inside the loop, then
+// `if (!node) { node = best; ... }` -- jump threading duplicates that tail after
+// the best = 0 constant was already resolved, so +0x8C is reloaded.
+MATCH_FUNC(0x483F00)
+char C_cluster_483790::FindPath_483F00(C_cluster_483790_Path* path, float sx, float sy,
+                                       float gx, float gy, float r1, float r2, int unused,
+                                       int nblk, int* blk)
+{
+    C_cluster_483790_Pt pt;
+    pt.x = 0;
+    pt.y = 0;
+    pt.z = 0;
+    int isx = (int)sx;
+    int isy = (int)sy;
+    int igx = (int)gx;
+    int igy = (int)gy;
+    int i;
+    for (i = 0; i < nblk; i++)
+        Block_484290(blk[i * 4], blk[i * 4 + 1], blk[i * 4 + 2], blk[i * 4 + 3], 1);
+    if (isx < 0 || isx >= width || isy < 0 || isy >= height ||
+        igx < 0 || igx >= width || igy < 0 || igy >= height)
+        return 0;
+    Mark_484880(gx, gy, r1, r2, 1);
+    best = 0;
+    Node483790* node;
+    char result;
+    int lv;
+    int x;
+    int y;
+    node = 0;
+    for (lv = 3; lv >= 0; lv--) {
+        x = isx >> lv;
+        y = isy >> lv;
+        if (lv == 0 || (levels[lv][x][y].mask & 0x20)) {
+            node = Search_484430(lv, x, y, isx, isy);
+            break;
+        }
+    }
+    if (!node) {
+        node = best;
+        result = 2;
+    } else {
+        result = 1;
+    }
+    path->count_0c = 0;
+    if (node) {
+        int px;
+        int py;
+        int qx;
+        int qy;
+        lastX = igx;
+        lastY = igy;
+        if (result == 1) {
+            if (levels[0][igx][igy].a != 0) {
+                pt.x = gx;
+                pt.z = gy;
+                path->PushFront_4A6F50(pt);
+            }
+        } else {
+            Closest_4854A0(node, &px, &py, igx, igy);
+            pt.x = px + 0.5f;
+            pt.z = py + 0.5f;
+            path->PushFront_4A6F50(pt);
+        }
+        Corner_4851C0(node, &px, &py);
+        do {
+            if (!node->parent || !node->parent->parent ||
+                !Corner_4851C0(node->parent->parent, &qx, &qy)) {
+                qx = isx;
+                qy = isy;
+            }
+            if (Line_484E70(node, &px, &py, qx, qy, lastX, lastY)) {
+                pt.x = px + 0.5f;
+                pt.z = py + 0.5f;
+                path->PushFront_4A6F50(pt);
+                lastX = px;
+                lastY = py;
+            }
+            node = node->parent;
+        } while (node);
+        pt.x = sx;
+        pt.z = sy;
+        path->PushFront_4A6F50(pt);
+    } else {
+        result = 3;
+    }
+    Mark_484880(gx, gy, r1, r2, 0);
+    while (open.next) {
+        Node483790* nx = open.next->next;
+        open.next->cell->a &= 0xf;
+        Insert_484D80(Spare(), open.next, 1);
+        open.next = nx;
+    }
+    while (closed.next) {
+        Node483790* nx = closed.next->next;
+        closed.next->cell->a &= 0xf;
+        Insert_484D80(Spare(), closed.next, 1);
+        closed.next = nx;
+    }
+    for (i = 0; i < nblk; i++)
+        Block_484290(blk[i * 4], blk[i * 4 + 1], blk[i * 4 + 2], blk[i * 4 + 3], 0);
+    return result;
+}
+
+// 0x484290 — set (set) or clear the search-box blocker over the tile rect
+// (x0, y0)-(x1, y1) (ordered and clamped to the map), marking every top
+// level 8x8 cell it touches through 0x484350.
+MATCH_FUNC(0x484290)
+void C_cluster_483790::Block_484290(int x0, int y0, int x1, int y1, char set)
+{
+    int t;
+    if (x1 < x0) {
+        t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (y1 < y0) {
+        t = y0;
+        y0 = y1;
+        y1 = t;
+    }
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = maxX;
+    if (y1 >= height)
+        y1 = maxY;
+    minXb = x0;
+    maxXb = x1;
+    minYb = y0;
+    maxYb = y1;
+    int sy = y0 >> 3;
+    int ex = x1 >> 3;
+    int x = x0 >> 3;
+    int ey = y1 >> 3;
+    for (; x <= ex; x++)
+        for (int y = sy; y <= ey; y++)
+            BlockCell_484350(3, x, y, set);
+}
+
+// 0x484350 — mark (set) / unmark bit 0x20 of every covered cell under
+// (level, x, y) that lies in the search box; recurses into the four
+// quadrants of uncovered cells (the last one as a loop: tail call).
+MATCH_FUNC(0x484350)
+void C_cluster_483790::BlockCell_484350(int level, int x, int y, char set)
+{
+    Cell483790* c = &levels[level][x][y];
+    if (!(c->mask & 0x20)) {
+        if (level > 0) {
+            level--;
+            x <<= 1;
+            y <<= 1;
+            BlockCell_484350(level, x, y, set);
+            BlockCell_484350(level, x + 1, y, set);
+            BlockCell_484350(level, x + 1, y + 1, set);
+            BlockCell_484350(level, x, y + 1, set);
+        }
+        return;
+    }
+    if (x < minXb >> level || x > maxXb >> level || y < minYb >> level || y > maxYb >> level)
+        return;
+    if (set) {
+        if (!(c->a & 0x20))
+            c->a += 0x20;
+    } else if (c->a & 0x20) {
+        c->a -= 0x20;
+    }
+}
+
+// 0x484430 — best-first search from cell (level, x, y) (centre cx, cy)
+// towards the goal: open the start node, then pop nodes off the open list
+// onto the closed list and expand each unvisited one through its open sides
+// (mask bits 2/4/1/8 = -x/+x/-y/+y). Tracks the node nearest the goal in
+// +0x8C/+0x90; returns the goal node, or 0.
+MATCH_FUNC(0x484430)
+Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int cy)
+{
+    if (levels[level][x][y].a == 0)
+        return 0;
+    int dx = goalX - cx;
+    int dy = goalY - cy;
+    Node483790* n = NewNode_484DE0(x, y, level, 0.0f, (float)sqrt((double)(dy * dy + dx * dx)),
+                                   0, 0, cx, cy);
+    Node483790* r = 0;
+    Insert_484D80(&open, n, 0);
+    if (n->cell->mask & 0x10)
+        return n;
+    n->cell->a += 0x10;
+    bestDist = 999999.0f;
+    best = 0;
+    while ((n = open.next) != 0) {
+        Cell483790* c = n->cell;
+        unsigned char m = c->a;
+        open.next = n->next;
+        Insert_484D80(&closed, n, 1);
+        if (m & 0x20)
+            continue;
+        c->a += 0x20;
+        float d = n->dist - n->travelled;
+        if (d < bestDist) {
+            bestDist = d;
+            best = n;
+        }
+        if (m & 2) {
+            r = Expand_4845F0(n->level, n->x - 1, n->y, n->travelled, n, 4);
+            if (r)
+                break;
+        }
+        if (m & 4) {
+            r = Expand_4845F0(n->level, n->x + 1, n->y, n->travelled, n, 2);
+            if (r)
+                break;
+        }
+        if (m & 1) {
+            r = Expand_4845F0(n->level, n->x, n->y - 1, n->travelled, n, 8);
+            if (r)
+                break;
+        }
+        if (m & 8) {
+            r = Expand_4845F0(n->level, n->x, n->y + 1, n->travelled, n, 1);
+            if (r)
+                break;
+        }
+    }
+    return r;
+}
+
 // 0x4845F0 — expand quadtree cell (level, x, y) from node src in direction dir:
 // open a search node on a fully covered cell, descend into split cells, else
 // climb to the parent. Returns the node when its cell is a goal cell.
@@ -39,6 +413,11 @@ unsigned char C_cluster_483790::Build_4837C0(unsigned char level, int x, int y)
 // spilled into the parent slot, 0xC frame); ours puts cy in ebx, spills `half`
 // and reloads dir. Tried: check before c, no `a` local, half inline/swapped,
 // ternary as ||/flag var, a copy of src.
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form;
+// #pragma optimize("p", on) halves the diff (263->154), so check x87 precision first.
+// Sweep 2: permute.py (flipped level>0 arms, dy-first, d2 between x2/y2)
+// 263 -> 175 diff lines; remaining: the d1/d2 imul/fsqrt schedule and dir
+// in ebx vs cl.
 WIP_FUNC(0x4845F0)
 Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                                             Node483790* src, unsigned char dir)
@@ -55,13 +434,13 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
         if (c->mask & 0x20) {
             if (!(a & 0x20)) {
                 int cx, cy;
-                if (level > 0) {
+                if (!(level > 0)) {
+                    cx = x;
+                    cy = y;
+                } else {
                     int half = 1 << (level - 1);
                     cx = (x << level) + half;
                     cy = (y << level) + half;
-                } else {
-                    cx = x;
-                    cy = y;
                 }
 
                 unsigned char flag = 0;
@@ -71,10 +450,10 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                 if (p != 0 && src->flag == 0
                     && ((dir == 2 || dir == 4) ? (src->dir == 1 || src->dir == 8)
                                                : (src->dir == 2 || src->dir == 4))) {
+                    dy = p->cy - cy;
                     flag = 1;
                     dx = p->cx - cx;
                     rr = p->travelled * 1.1f;
-                    dy = p->cy - cy;
                 } else {
                     dx = src->cx - cx;
                     rr = r;
@@ -94,10 +473,10 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                     return n;
             }
         } else if (c->mask & 0x40) {
-            int x2 = x << 1;
-            int y2 = y << 1;
             Node483790* n;
+            int x2 = x << 1;
             unsigned char d2 = dir & 2;
+            int y2 = y << 1;
             if (d2 || (dir & 1)) {
                 n = Expand_4845F0(level - 1, x2, y2, r, src, dir);
                 if (n) return n;
@@ -166,11 +545,9 @@ void C_cluster_483790::Mark_484880(float x, float y, float r1, float r2, char se
 }
 
 // 0x484A30 — recursive helper for Mark_484880; returns the number of cells changed.
-// WIP (432 vs 425): the original computes x2+1 and y2+1 before the first call
-// and parks x2+1/y2/y2+1 in the dead x/y/level arg slots; ours computes x2+1
-// lazily at the second call. Tried explicit x3/y3 locals (worse), x <<= 1 on
-// the params, one summed expression, x*2 / x+x / x<<1, level-- .
-WIP_FUNC(0x484A30)
+// Matched by defining x2, y2, x2+1, y2+1 as named locals before nl (the
+// definition order sets the dead-arg-slot spill schedule).
+MATCH_FUNC(0x484A30)
 int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float py,
                                       float r, float maxd, char set)
 {
@@ -192,13 +569,15 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
             }
         }
     } else if (level > 0) {
-        int nl = level - 1;
         int x2 = x << 1;
         int y2 = y << 1;
+        int x3 = x2 + 1;
+        int y3 = y2 + 1;
+        int nl = level - 1;
         cnt = MarkCell_484A30(nl, x2, y2, px, py, r, maxd, set);
-        cnt += MarkCell_484A30(nl, x2 + 1, y2, px, py, r, maxd, set);
-        cnt += MarkCell_484A30(nl, x2, y2 + 1, px, py, r, maxd, set);
-        cnt += MarkCell_484A30(nl, x2 + 1, y2 + 1, px, py, r, maxd, set);
+        cnt += MarkCell_484A30(nl, x3, y2, px, py, r, maxd, set);
+        cnt += MarkCell_484A30(nl, x2, y3, px, py, r, maxd, set);
+        cnt += MarkCell_484A30(nl, x3, y3, px, py, r, maxd, set);
     }
     return cnt;
 }
@@ -209,6 +588,7 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // edx, i in edi, y1 in ebx and spills a dead size+y0 temp into the level slot;
 // ours swaps eax/edx and ebx/edi. Tried y0-first order, x/y <<= level on the
 // params, `<` bounds, a yEnd temp, inline 1<<level.
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
                                       float r, float maxd)
@@ -300,6 +680,583 @@ Node483790* C_cluster_483790::NewNode_484DE0(int x, int y, int level, float trav
     return n;
 }
 
+// 0x484E70 — crossing tile of the segment (lx, ly)-(qx, qy) with the edge
+// shared by node n and its parent (the smaller cell's edge by n's
+// direction), slid along that edge to the nearest tile whose top-level cell
+// has the direction bit set; -1 when none. Returns 0 when n has no parent.
+MATCH_FUNC(0x484E70)
+char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int qy, int lx, int ly)
+{
+    Node483790* par = n->parent;
+    if (!par)
+        return 0;
+    int rx = -1;
+    int ry = -1;
+    unsigned char dir = n->dir;
+    int X;
+    int Y;
+    int lvl;
+    if (n->level <= par->level) {
+        X = n->x;
+        Y = n->y;
+        lvl = n->level;
+    } else {
+        X = par->x;
+        Y = par->y;
+        lvl = par->level;
+    }
+    int dx = qx - lx;
+    int dy = qy - ly;
+    int x0, x1, y0, y1, d, i, dist;
+    if (dir == 1 || dir == 8) {
+        x0 = X << lvl;
+        x1 = ((X + 1) << lvl) - 1;
+        y0 = n->y << n->level;
+        y1 = ((n->y + 1) << n->level) - 1;
+        if (x1 > maxX)
+            x1 = maxX;
+        if (y1 > maxY)
+            y1 = maxY;
+        d = 0;
+        if (dir == 1) {
+            Y = y0;
+            if (Y <= ly)
+                d = Y - ly;
+        } else {
+            Y = y1;
+            if (Y >= ly)
+                d = Y - ly;
+        }
+        if (d != 0 && dy != 0)
+            rx = d * dx / dy + lx;
+        else
+            rx = lx;
+    } else {
+        x0 = n->x << n->level;
+        x1 = ((n->x + 1) << n->level) - 1;
+        y0 = Y << lvl;
+        y1 = ((Y + 1) << lvl) - 1;
+        d = 0;
+        if (dir == 2) {
+            X = x0;
+            if (X <= lx)
+                d = X - lx;
+        } else {
+            X = x1;
+            if (X >= lx)
+                d = X - lx;
+        }
+        if (d != 0 && dx != 0)
+            ry = d * dy / dx + ly;
+        else
+            ry = ly;
+    }
+    if (dir == 1 || dir == 8) {
+        X = -1;
+        if (rx <= x0) {
+            for (i = x0; i <= x1; i++) {
+                if (levels[0][i][Y].a & dir) {
+                    X = i;
+                    break;
+                }
+            }
+        } else if (rx >= x1) {
+            for (i = x1; i >= x0; i--) {
+                if (levels[0][i][Y].a & dir) {
+                    X = i;
+                    break;
+                }
+            }
+        } else {
+            dist = 99999;
+            for (i = rx; i <= x1; i++) {
+                if (levels[0][i][Y].a & dir) {
+                    X = i;
+                    dist = i - rx;
+                    break;
+                }
+            }
+            for (i = rx; i >= x0 && dist > 0; i--, dist--) {
+                if (levels[0][i][Y].a & dir) {
+                    X = i;
+                    break;
+                }
+            }
+        }
+    } else {
+        Y = -1;
+        if (ry <= y0) {
+            for (i = y0; i <= y1; i++) {
+                if (levels[0][X][i].a & dir) {
+                    Y = i;
+                    break;
+                }
+            }
+        } else if (ry >= y1) {
+            for (i = y1; i >= y0; i--) {
+                if (levels[0][X][i].a & dir) {
+                    Y = i;
+                    break;
+                }
+            }
+        } else {
+            dist = 99999;
+            for (i = ry; i <= y1; i++) {
+                if (levels[0][X][i].a & dir) {
+                    Y = i;
+                    dist = i - ry;
+                    break;
+                }
+            }
+            for (i = ry; i >= y0 && dist > 0; i--, dist--) {
+                if (levels[0][X][i].a & dir) {
+                    Y = i;
+                    break;
+                }
+            }
+        }
+    }
+    *px = X;
+    *py = Y;
+    return 1;
+}
+
+// 0x4851C0 — exit point of node n toward its parent: the middle of the
+// shared edge of the smaller cell (by n's direction), then slid to the
+// nearest tile on that edge whose top-level cell has the direction bit set
+// (the y scan's second loop indexes the column by *py, as in the original);
+// clamped to the map.
+// WIP (720 vs 726): register/stack allocation from the start. The original
+// zeroes all four range locals ([esp+14..20]) with eax, keeps dir in a byte
+// of n's arg slot and x/y in edx/ebp; ours zeroes with ebx, keeps one range
+// local in ebp and n in esi. Tried reordering the local declarations.
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Sweep 2: permute.py (re-read n->parent in the level pick, flipped arms)
+// 372 -> 299; enumerating the dir/x0/x1/y0/y1 init order does not move the
+// zero register (orig eax for the four stores, ours ebp/ebx).
+WIP_FUNC(0x4851C0)
+char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
+{
+    Node483790* par = n->parent;
+    if (!par)
+        return 0;
+    int x0 = 0;
+    unsigned char dir;
+    dir = n->dir;
+    int y0 = 0;
+    int y1 = 0;
+    int lvl;
+    int x;
+    int x1 = 0;
+    int y;
+    if (!(n->level <= n->parent->level)) {
+        y = n->parent->y;
+        lvl = n->parent->level;
+        x = n->parent->x;
+    } else {
+        x = n->x;
+        y = n->y;
+        lvl = n->level;
+    }
+    if (dir == 1) {
+        *px = x << lvl;
+        if (lvl > 0) {
+            x0 = *px;
+            x1 = x0 + (1 << lvl) - 1;
+            *px = (1 << (lvl - 1)) + x0;
+        }
+        *py = n->y << n->level;
+    } else if (dir == 8) {
+        *px = x << lvl;
+        if (lvl > 0) {
+            x0 = *px;
+            x1 = x0 + (1 << lvl) - 1;
+            *px = (1 << (lvl - 1)) + x0;
+        }
+        *py = ((n->y + 1) << n->level) - 1;
+    } else if (dir == 2) {
+        *py = y << lvl;
+        if (lvl > 0) {
+            y0 = *py;
+            y1 = y0 + (1 << lvl) - 1;
+            *py = (1 << (lvl - 1)) + y0;
+        }
+        *px = n->x << n->level;
+    } else if (dir == 4) {
+        *py = y << lvl;
+        if (lvl > 0) {
+            y0 = *py;
+            y1 = y0 + (1 << lvl) - 1;
+            *py = (1 << (lvl - 1)) + y0;
+        }
+        *px = ((n->x + 1) << n->level) - 1;
+    }
+    if (lvl > 0) {
+        if (dir == 1 || dir == 8) {
+            int best = *px;
+            int dist = 99999;
+            int i;
+            for (i = *px; i <= x1; i++) {
+                if (levels[0][i][*py].a & dir) {
+                    best = i;
+                    dist = i - *px;
+                    break;
+                }
+            }
+            for (i = *px; i >= x0 && dist > 0; i--, dist--) {
+                if (levels[0][i][*py].a & dir) {
+                    best = i;
+                    break;
+                }
+            }
+            *px = best;
+        } else {
+            int best = *py;
+            int dist = 99999;
+            int i;
+            for (i = *py; i <= y1; i++) {
+                if (levels[0][*px][i].a & dir) {
+                    best = i;
+                    dist = i - *py;
+                    break;
+                }
+            }
+            for (i = *py; i >= y0 && dist > 0; i--, dist--) {
+                if (levels[0][*py][i].a & dir) {
+                    best = i;
+                    break;
+                }
+            }
+            *py = best;
+        }
+    }
+    if (*px > maxX)
+        *px = maxX;
+    if (*py > maxY)
+        *py = maxY;
+    return 1;
+}
+
+// 0x4854A0 — descend from node n to level 0 towards the goal (gx, gy): at
+// each level pick the child quadrant with the smallest 0x4855D0 distance
+// (blocked children skipped) and return that tile in *px / *py.
+MATCH_FUNC(0x4854A0)
+void C_cluster_483790::Closest_4854A0(Node483790* n, int* px, int* py, int gx, int gy)
+{
+    int level = n->level;
+    if (level == 0) {
+        *px = n->x;
+        *py = n->y;
+        return;
+    }
+    int x = n->x;
+    int y = n->y;
+    for (int i = 0; i < level; i++) {
+        int lv = level - i - 1;
+        int sx = gx >> lv;
+        int sy = gy >> lv;
+        int d[4];
+        x <<= 1;
+        y <<= 1;
+        d[0] = Dist_4855D0(sx, sy, lv, x, y);
+        d[1] = Dist_4855D0(sx, sy, lv, x, y + 1);
+        d[2] = Dist_4855D0(sx, sy, lv, x + 1, y);
+        d[3] = Dist_4855D0(sx, sy, lv, x + 1, y + 1);
+        int best = -1;
+        int min = 99999;
+        for (int i = 0; i < 4; i++) {
+            if (d[i] >= 0 && min > d[i]) {
+                best = i;
+                min = d[i];
+            }
+        }
+        switch (best) {
+        case 1:
+            y = y + 1;
+            break;
+        case 2:
+            x = x + 1;
+            break;
+        case 3:
+            x = x + 1;
+            y = y + 1;
+            break;
+        }
+    }
+    *px = x;
+    *py = y;
+}
+
+// 0x4855D0 — Manhattan distance past (cx, cy) to (x, y) (negative parts
+// clamped to 0), or -1 when cell (level, cx, cy) is fully blocked or empty.
+MATCH_FUNC(0x4855D0)
+int C_cluster_483790::Dist_4855D0(int x, int y, int level, int cx, int cy)
+{
+    int dx = x - cx;
+    int dy = y - cy;
+    if (dx < 0)
+        dx = 0;
+    if (dy < 0)
+        dy = 0;
+    int d = dx + dy;
+    Cell483790* c = &levels[level][cx][cy];
+    if ((c->mask & 0xf) == 0xf || c->a == 0)
+        d = -1;
+    return d;
+}
+
+// 0x485620 — per-player wall analysis: allocate the two width x height byte
+// maps (+0x11C scratch, +0x120 blocker bits), flood the four sides of each
+// player's view box (r1 inner / r2 outer radius, 0x485C00) marking bit
+// 1 << (player - 1), run the passes 0x486210 / 0x4866B0 (and 0x486BC0 when
+// flag), collect the per-player results (8 bytes each, 0x4858E0), free the
+// maps and return the result array. The row clears are the inline memset.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x485620)
+C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag)
+{
+    int i;
+    mark = (unsigned char**)operator new(width * 4);
+    for (i = 0; i < width; i++) {
+        mark[i] = (unsigned char*)operator new(height);
+        memset(mark[i], 0, height);
+    }
+    block = (unsigned char**)operator new(width * 4);
+    for (i = 0; i < width; i++) {
+        block[i] = (unsigned char*)operator new(height);
+        memset(block[i], 0, height);
+    }
+    for (int p = 1; p < world->nplayers; p++) {
+        unsigned char bit = 1 << (p - 1);
+        int cx = world->players[p]->ViewX_5A5B10();
+        int cy = world->players[p]->ViewY_5A5B50();
+        Flood_485C00(cx - r2, cy - r2, cx - r1, cy + r2, p, 2, bit);
+        Flood_485C00(cx + r1, cy - r2, cx + r2, cy + r2, p, 4, bit);
+        Flood_485C00(cx - r2, cy - r2, cx + r2, cy - r1, p, 1, bit);
+        Flood_485C00(cx - r2, cy + r1, cx + r2, cy + r2, p, 8, bit);
+    }
+    Pass_486210(flag);
+    Pass_4866B0(flag);
+    if (flag)
+        Pass_486BC0();
+    C_cluster_483790_Res* res =
+        (C_cluster_483790_Res*)operator new(world->nplayers * sizeof(C_cluster_483790_Res));
+    for (i = 0; i < world->nplayers; i++) {
+        res[i].a = 0;
+        res[i].b = 0;
+    }
+    Collect_4858E0(res);
+    for (i = 0; i < width; i++)
+        operator delete(mark[i]);
+    operator delete(mark);
+    for (i = 0; i < width; i++)
+        operator delete(block[i]);
+    operator delete(block);
+    return res;
+}
+#pragma function(memset)
+
+#ifndef MATCHED_NATIVE
+// 0x4858E0 — collect the wall runs: mark every tile unvisited (+0x11C = 1),
+// then for each unvisited tile and each blocker bit p set on it pick a run
+// direction (+x, +x+y, +y or +x-y: a neighbour with exactly that bit and the
+// same occupied state), walk it while the bit stays set and the occupied
+// state holds (marking visited, recording the end tile), and push the run
+// node (0x1C bytes) onto player p+1's list. The y loop is bounded by the
+// width (square maps), as in the original.
+// WIP (800 vs 799): the original walks the result slot as a separate byte
+// offset IV (8..0x48, res re-read from its arg slot at each push) next to
+// the p counter, and keeps b in al ([esp+12]) for the &1 test; ours folds
+// res into a pointer IV and copies b to dl. The run walk and the direction
+// pick match. Tried p = 1..8 with res[p], permute.py (114 -> 98 lines).
+struct C_cluster_483790_Run {    // 0x1C bytes
+    int count;                   // +0x00
+    unsigned char occ;           // +0x04
+    int x;                       // +0x08
+    int y;                       // +0x0C
+    int ex;                      // +0x10
+    int ey;                      // +0x14
+    C_cluster_483790_Run* next;  // +0x18
+};
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(memset)
+WIP_FUNC(0x4858E0)
+void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
+{
+    int i;
+    for (i = 0; i < width; i++)
+        memset(mark[i], 1, height);
+    for (int x = 0; x < width; x++) {
+        for (int y = 0; y < width; y++) {
+            if (!mark[x][y])
+                continue;
+            unsigned char b = block[x][y];
+            if (!b)
+                continue;
+            for (int p = 0; p < 8; p++) {
+                if ((b & 1) == 1) {
+                    int cx = x;
+                    int cy = y;
+                    unsigned char dirs = 0;
+                    unsigned char occ = levels[0][x][y].a != 0;
+                    unsigned char bit = (b & 1) << p;
+                    if (x < maxX && block[x + 1][y] == bit && occ == (levels[0][x + 1][y].a != 0))
+                        dirs = 4;
+                    else if (x < maxX && y < maxY && block[x + 1][y + 1] == bit &&
+                             occ == (levels[0][x + 1][y + 1].a != 0))
+                        dirs = 0xc;
+                    else if (y < maxY && block[x][y + 1] == bit && occ == (levels[0][x][y + 1].a != 0))
+                        dirs = 8;
+                    else if (y > 0 && x < maxX && block[x + 1][y - 1] == bit &&
+                             occ == (levels[0][x + 1][y - 1].a != 0))
+                        dirs = 5;
+                    C_cluster_483790_Run* r = (C_cluster_483790_Run*)operator new(0x1c);
+                    r->x = x;
+                    r->y = y;
+                    r->count = 0;
+                    r->occ = occ;
+                    while ((block[cx][cy] & bit) == bit) {
+                        if (occ != (levels[0][cx][cy].a != 0))
+                            break;
+                        mark[cx][cy] = 0;
+                        char moved = 0;
+                        r->count++;
+                        r->ex = cx;
+                        r->ey = cy;
+                        if ((dirs & 4) && cx < maxX) {
+                            cx++;
+                            moved = 1;
+                        }
+                        if ((dirs & 8) && cy < maxY) {
+                            cy++;
+                            moved = 1;
+                        }
+                        if ((dirs & 2) && cx > 0) {
+                            cx--;
+                            moved = 1;
+                        }
+                        if ((dirs & 1) && cy > 0) {
+                            cy--;
+                            moved = 1;
+                        }
+                        if (!moved)
+                            break;
+                    }
+                    r->next = (C_cluster_483790_Run*)res[p + 1].b;
+                    res[p + 1].b = (int)r;
+                    res[p + 1].a++;
+                }
+                b >>= 1;
+            }
+        }
+    }
+}
+#pragma function(memset)
+#endif
+
+// 0x485C00 — flood search across the tile box (x0, y0)-(x1, y1) (y1 is
+// clamped to maxX, as in the original) from the edge given by dir (1/2/4/8):
+// expand the 8 neighbours (0x485F50) until a node reaches the opposite edge,
+// then OR mask into the blocker map along its parent chain; finally return
+// every queued node to the free list. The explicit `if (!n) goto done` loop
+// gives the original's `je done; jmp top` bottom test.
+MATCH_FUNC(0x485C00)
+void C_cluster_483790::Flood_485C00(int x0, int y0, int x1, int y1, int unused,
+                                    unsigned char dir, unsigned char mask)
+{
+    (void)unused;
+    if (x0 >= width || x1 < 0 || y0 >= height || y1 <= 0)
+        return;
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 > maxX)
+        x1 = maxX;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 > maxX)
+        y1 = maxX;
+    maxXb = x1;
+    maxYb = y1;
+    minXb = x0;
+    minYb = y0;
+    int sx = 0;
+    int sy = 0;
+    switch (dir) {
+    case 2:
+        sx = x1;
+        sy = y0;
+        break;
+    case 1:
+        sx = x0;
+        sy = y1;
+        break;
+    case 4:
+    case 8:
+        sx = x0;
+        sy = y0;
+        break;
+    }
+    Node483790* p;
+    Node483790* n = NewNode_484DE0(sx, sy, 0, 0, 0, 0, 0, 0, 0);
+    n->cell->a += 0x10;
+    Insert_484D80(&open, n, 0);
+    n = open.next;
+    if (!n)
+        goto done;
+    for (;;) {
+        switch (dir) {
+        case 2:
+            if (n->y == y1)
+                goto found;
+            break;
+        case 4:
+            if (n->y == y1)
+                goto found;
+            break;
+        case 1:
+            if (n->x == x1)
+                goto found;
+            break;
+        case 8:
+            if (n->x == x1)
+                goto found;
+            break;
+        }
+        open.next = n->next;
+        Insert_484D80(&closed, n, 1);
+        Expand_485F50(n->x + 1, n->y + 1, n, dir, 1);
+        Expand_485F50(n->x - 1, n->y + 1, n, dir, 1);
+        Expand_485F50(n->x + 1, n->y - 1, n, dir, 1);
+        Expand_485F50(n->x - 1, n->y - 1, n, dir, 1);
+        Expand_485F50(n->x + 1, n->y, n, dir, 0);
+        Expand_485F50(n->x - 1, n->y, n, dir, 0);
+        Expand_485F50(n->x, n->y + 1, n, dir, 0);
+        Expand_485F50(n->x, n->y - 1, n, dir, 0);
+        n = open.next;
+        if (!n)
+            goto done;
+    }
+found:
+    for (p = open.next; p; p = p->parent) {
+        if (!(block[p->x][p->y] & mask))
+            block[p->x][p->y] += mask;
+    }
+done:
+    while (open.next) {
+        Node483790* nx = open.next->next;
+        open.next->cell->a -= 0x10;
+        Insert_484D80(Spare(), open.next, 1);
+        open.next = nx;
+    }
+    while (closed.next) {
+        Node483790* nx = closed.next->next;
+        closed.next->cell->a -= 0x10;
+        Insert_484D80(Spare(), closed.next, 1);
+        closed.next = nx;
+    }
+}
+#endif
+
 // 0x485ED0 — 1 when tile (x, y) holds an object whose master type is 8 or 0x20.
 MATCH_FUNC(0x485ED0)
 char C_cluster_483790::HasWallOrGate_485ED0(int x, int y)
@@ -325,3 +1282,173 @@ char C_cluster_483790::Passable_4861C0(int x, int y)
         return 1;
     return 0;
 }
+
+// 0x486210 — per-player reachability: clear +0x11C, then breadth-first from
+// each player's view centre mark bit 1 << (player - 1) on every tile reached
+// through passable tiles (flag) or through the top-level cell's side bits
+// (!flag), queuing tiles without that blocker bit; finally keep in +0x120
+// only the blocker bits of reached tiles.
+// WIP (1200 vs 1171): the original computes y + 1 once at the top of the
+// queue loop (spilled to [esp+1c]) and forms x - 1 / x + 1 / y - 1 with lea
+// before the mark test (reused as the Passable/NewNode argument); ours
+// folds them into the addressing modes. First draft, not iterated further.
+#pragma intrinsic(memset)
+WIP_FUNC(0x486210)
+void C_cluster_483790::Pass_486210(char flag)
+{
+    int i;
+    for (i = 0; i < width; i++)
+        memset(mark[i], 0, height);
+    for (int p = 1; p < world->nplayers; p++) {
+        unsigned char bit = 1 << (p - 1);
+        int cx = world->players[p]->ViewX_5A5B10();
+        int cy = world->players[p]->ViewY_5A5B50();
+        Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
+        mark[cx][cy] += bit;
+        while (open.next) {
+            Node483790* n = open.next;
+            int x = n->x;
+            int y = n->y;
+            unsigned char a = n->cell->a;
+            open.next = n->next;
+            Insert_484D80(Spare(), n, 1);
+            if (flag) {
+                if (x > 0 && !(mark[x - 1][y] & bit) && Passable_4861C0(x - 1, y)) {
+                    mark[x - 1][y] += bit;
+                    if (!(block[x - 1][y] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x - 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+                if (x < maxX && !(mark[x + 1][y] & bit) && Passable_4861C0(x + 1, y)) {
+                    mark[x + 1][y] += bit;
+                    if (!(block[x + 1][y] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x + 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+                if (y > 0 && !(mark[x][y - 1] & bit) && Passable_4861C0(x, y - 1)) {
+                    mark[x][y - 1] += bit;
+                    if (!(block[x][y - 1] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x, y - 1, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+                if (y < maxY && !(mark[x][y + 1] & bit) && Passable_4861C0(x, y + 1)) {
+                    mark[x][y + 1] += bit;
+                    if (!(block[x][y + 1] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x, y + 1, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+            } else {
+                if (x > 0 && !(mark[x - 1][y] & bit) && (a & 2)) {
+                    mark[x - 1][y] += bit;
+                    if (!(block[x - 1][y] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x - 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+                if (x < maxX && !(mark[x + 1][y] & bit) && (a & 4)) {
+                    mark[x + 1][y] += bit;
+                    if (!(block[x + 1][y] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x + 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+                if (y > 0 && !(mark[x][y - 1] & bit) && (a & 1)) {
+                    mark[x][y - 1] += bit;
+                    if (!(block[x][y - 1] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x, y - 1, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+                if (y < maxY && !(mark[x][y + 1] & bit) && (a & 8)) {
+                    mark[x][y + 1] += bit;
+                    if (!(block[x][y + 1] & bit))
+                        Insert_484D80(&open, NewNode_484DE0(x, y + 1, 0, 0, 0, 0, 0, 0, 0), 1);
+                }
+            }
+        }
+    }
+    for (i = 0; i < width; i++)
+        for (int j = 0; j < height; j++)
+            block[i][j] &= mark[i][j];
+}
+#pragma function(memset)
+
+// Player view for the diplomacy slot +0x1C (0 = allied/self with player q).
+class T4866B0Player {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6();
+    virtual int Enemy_1C(int q);   // +0x1C
+};
+
+static inline void Visit4866B0(C_cluster_483790* self, int nx, int ny, unsigned char bits)
+{
+    if ((self->mark[nx][ny] & bits) != bits) {
+        self->mark[nx][ny] |= bits;
+        if (!(self->block[nx][ny] & bits))
+            self->Insert_484D80(&self->open, self->NewNode_484DE0(nx, ny, 0, 0, 0, 0, 0, 0, 0), 1);
+    }
+}
+
+// 0x4866B0 — allied reachability: like 0x486210, but each player's flood
+// carries the mask of players it is not hostile to (slot +0x1C == 0), skips
+// tiles already holding that whole mask, and ORs it in. Neighbour visits go
+// through an inline helper (the original materialises x-1 etc. in ecx).
+// WIP (57 lines): only stack slots differ: the original spills the CSE'd
+// &mark[nx][ny] to [esp+14] below the player counter ([esp+18]) and y+1
+// ([esp+1c]); ours puts the spill last ([esp+1c]), plus one load-order
+// swap in the !flag y-1 visit. Tried function-scope p/y1, i as the player
+// counter, a pointer local / reference / value copy in the helper (those
+// enregister and lose the lea), a macro/textual expansion, int bits,
+// permute --climb 4.
+#pragma intrinsic(memset)
+WIP_FUNC(0x4866B0)
+void C_cluster_483790::Pass_4866B0(char flag)
+{
+    int i;
+    for (i = 0; i < width; i++)
+        memset(mark[i], 0, height);
+    for (int p = 1; p < world->nplayers; p++) {
+        unsigned char bits = 0;
+        for (int q = 1; q < world->nplayers; q++) {
+            if (!((T4866B0Player*)world->players[p])->Enemy_1C(q))
+                bits += 1 << (q - 1);
+        }
+        int cx = world->players[p]->ViewX_5A5B10();
+        int cy = world->players[p]->ViewY_5A5B50();
+        if ((mark[cx][cy] & bits) != bits) {
+            Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
+            mark[cx][cy] |= bits;
+        }
+        while (open.next) {
+            Node483790* n = open.next;
+            int y = n->y;
+            int x = n->x;
+            int y1 = y + 1;
+            unsigned char a = n->cell->a;
+            open.next = n->next;
+            Insert_484D80(Spare(), n, 1);
+            if (flag) {
+                if (x > 0 && Passable_4861C0(x - 1, y)) {
+                    Visit4866B0(this, x - 1, y, bits);
+                }
+                if (x < maxX && Passable_4861C0(x + 1, y)) {
+                    Visit4866B0(this, x + 1, y, bits);
+                }
+                if (y > 0 && Passable_4861C0(x, y - 1)) {
+                    Visit4866B0(this, x, y - 1, bits);
+                }
+                if (y < maxY && Passable_4861C0(x, y1)) {
+                    Visit4866B0(this, x, y1, bits);
+                }
+            } else {
+                if (x > 0 && (a & 2)) {
+                    Visit4866B0(this, x - 1, y, bits);
+                }
+                if (x < maxX && (a & 4)) {
+                    Visit4866B0(this, x + 1, y, bits);
+                }
+                if (y > 0 && (a & 1)) {
+                    Visit4866B0(this, x, y - 1, bits);
+                }
+                if (y < maxY && (a & 8)) {
+                    Visit4866B0(this, x, y1, bits);
+                }
+            }
+        }
+    }
+    for (i = 0; i < width; i++)
+        for (int j = 0; j < height; j++)
+            block[i][j] &= mark[i][j];
+}
+#pragma function(memset)

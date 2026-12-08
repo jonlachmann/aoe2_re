@@ -6,6 +6,6 @@
 
 class C_cluster_49A240 {
 public:
-    void method_000();  // sub_49A240 [lifted]
-    void method_001();  // sub_49AC40 [lifted]
+    void method_000();  // sub_49A240 [matched] — Source/ui/C_cluster_49A240.cpp
+    void method_001();  // sub_49AC40 [matched] — Source/ui/C_cluster_49A240.cpp
 };

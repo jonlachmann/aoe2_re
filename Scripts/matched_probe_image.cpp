@@ -26,6 +26,7 @@ static int checkEqual(const char* label, char* sym, unsigned va)
 int main()
 {
     const char* pe = getenv("AOE_BIN");
+    if (pe == 0 || !*pe) pe = "reference/AOE2.EXE";
     int failures = 0;
 
     if (pe == 0 || LoadGuestImage(pe) != 0)

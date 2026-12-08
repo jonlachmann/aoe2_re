@@ -294,6 +294,77 @@ void S47A910::M_47A910(unsigned char v)
         *(unsigned char*)((char*)this + 0x5a) = v;
 }
 
+struct S47A930Grid {
+    char pad_00[8];
+    int f8;                       // +0x08
+    int fc;                       // +0x0C
+};
+struct S47A930Arg {
+    char pad_00[0x34];
+    S47A930Grid* grid_34;         // +0x34
+};
+extern float g_62128c;
+extern float g_61c588;
+extern float g_61c598;
+
+// 0x47A930 — clamp the passed x/y floats into the tile bounds derived from the
+// arg's grid ints, then quantise them to tile centres when the radius is
+// integral (the +0x34/+0x38 radii). Returns 1.
+// WIP: logic and every instruction shape now match at 432 vs 425 bytes. Only two
+// diffs remain: the dy local sits at [esp+0x1c] while the original has dy at
+// [esp+0x18] and bound_y at [esp+0x1c] (frameslot swap); and in the flag block
+// ours keeps the radius on x87 after the ftol cast (`fld st(0)` then `fsubr st(1)`)
+// while the original reloads it from `[esi+0x34]` after `fild r`. Tried short/int
+// cast locals, negated-delta locals, and reordered declarations; both 432.
+WIP_FUNC(0x47A930)
+char C_vt621110::M_47A930(float* px, float* py, S47A930Arg* arg, char flag)
+{
+    float dx = *px - radius_x_34;
+    S47A930Grid* q = *(S47A930Grid**)((char*)arg + 0x34);
+    float dy = *py - radius_y_38;
+    float top_x = *px + radius_x_34;
+    float top_y = radius_y_38 + *py;
+    float bound_x = (float)q->f8 - g_62128c;
+    float bound_y = (float)q->fc - g_62128c;
+    if (dx < g_61c584) {
+        float nd = -dx;
+        top_x += nd;
+        *px += nd;
+    }
+    if (dy < g_61c584) {
+        float nd = -dy;
+        top_y += nd;
+        *py += nd;
+    }
+    if (top_x >= bound_x)
+        *px += bound_x - top_x;
+    if (top_y >= bound_y)
+        *py += bound_y - top_y;
+    if (flag) {
+        short r = (short)radius_x_34;
+        if (radius_x_34 - (float)r == g_61c584) {
+            short r2 = (short)*px;
+            float v = (float)r2;
+            if (*px - v > g_61c588)
+                v += g_61c598;
+            *px = v;
+        } else {
+            *px = (float)((short)*px) + g_61c588;
+        }
+        short ry = (short)radius_y_38;
+        if (radius_y_38 - (float)ry == g_61c584) {
+            short r2 = (short)*py;
+            float v = (float)r2;
+            if (*py - v > g_61c588)
+                v += g_61c598;
+            *py = v;
+        } else {
+            *py = (float)((short)*py) + g_61c588;
+        }
+    }
+    return 1;
+}
+
 MATCH_FUNC(0x47ADA0)
 int S47GetBulk::Get_47ADA0()
 {

@@ -56,4 +56,5 @@ public:
 
     void M_544E70(unsigned char v);
     int M_544FD0();
+    void Progress_545000(short* pct);   // 0x545000
 };

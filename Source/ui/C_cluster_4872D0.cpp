@@ -15,12 +15,56 @@ public:
     int count;                  // +0x04
     S4873F0World* world;        // +0x08
 
+    void Clear_487300();
+    C_cluster_483790* Get_487370(S4873F0Unit* u);
     C_cluster_483790* Find_4873A0(int a, int b);
     void Add_4873F0(S4873F0Unit* u);
     void Add_487420(int a, int b);
     void Update_487510(int a, int b, int c, int d);
     static void Notify_487550(C_cluster_4872D0* self, int a, int b, int c, int d);
 };
+
+// 0x487300 — destroy every quadtree, free the array and unhook the map
+// update callback.
+MATCH_FUNC(0x487300)
+void C_cluster_4872D0::Clear_487300()
+{
+    if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            C_cluster_483790* q = items[i];
+            if (q) {
+                q->Dtor_4836A0();
+                operator delete(q);
+            }
+        }
+        operator delete(items);
+        items = 0;
+    }
+    if (g_66db74)
+        g_66db74->Set_49C1B0((void*)Notify_487550, 0);
+    count = 0;
+}
+
+// 0x487370 — the quadtree for a unit's terrain-cost table (0 if none).
+MATCH_FUNC(0x487370)
+C_cluster_483790* C_cluster_4872D0::Get_487370(S4873F0Unit* u)
+{
+    if (!u)
+        return 0;
+    return Find_4873A0(world->tbl_60[u->kind_6e], world->n_5e);
+}
+
+// 0x4873A0 — the quadtree built for cost table a (b entries), or 0.
+MATCH_FUNC(0x4873A0)
+C_cluster_483790* C_cluster_4872D0::Find_4873A0(int a, int b)
+{
+    if (a && b > 0) {
+        for (int i = 0; i < count; i++)
+            if (items[i]->Same_483740((float*)a, b) == 1)
+                return items[i];
+    }
+    return 0;
+}
 
 MATCH_FUNC(0x4873F0)
 void C_cluster_4872D0::Add_4873F0(S4873F0Unit* u)

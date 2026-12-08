@@ -207,6 +207,52 @@ C_vt61E328_434740::C_vt61E328_434740(int a1, int a2, int a3, int a4, int a5, int
     if (a6)
         Init_434970(a1, a2, a3, a4, a5);
 }
+
+// 0x4347F0 — stream ctor: base (0x407D50) then the 0x61E328 vptr; a3 != 0
+// loads the rest (0x4349F0).
+class T4347F0Base {
+public:
+    T4347F0Base(int a1, int a2, int a3);
+    ~T4347F0Base();
+    virtual void slot_000();
+};
+class C_vt61E328_4347F0 : public T4347F0Base {
+public:
+    C_vt61E328_4347F0(int a1, int a2, int a3);
+    int Load_4349F0(int a1, int a2);
+};
+MATCH_FUNC(0x4347F0)
+C_vt61E328_4347F0::C_vt61E328_4347F0(int a1, int a2, int a3)
+    : T4347F0Base(a1, a2, 0)
+{
+    if (a3)
+        Load_4349F0(a1, a2);
+}
+
+// 0x434860 — dtor: move the attached sprites off the visibility map
+// (0x5DCEF0, old mask vis_15c -> 0), then the base dtor (0x407DC0).
+class C_vt61E328_434860 : public T4347F0Base {
+public:
+    int field_04;                 // +0x04, object id
+    T435AD0Type* field_08;        // +0x08
+    T435AD0Owner* owner_0c;       // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x138 - 0x40];
+    S436D50Spr* field_138[9];     // +0x138
+    unsigned int vis_15c;         // +0x15C
+    unsigned char radius_160;     // +0x160
+    unsigned char field_161;      // +0x161
+    ~C_vt61E328_434860();
+};
+MATCH_FUNC(0x434860)
+C_vt61E328_434860::~C_vt61E328_434860()
+{
+    if (field_04 >= 0)
+        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           field_08->w_16, vis_15c, 0, field_138);
+}
 #endif
 
 MATCH_FUNC(0x434970)

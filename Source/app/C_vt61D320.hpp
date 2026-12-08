@@ -23,6 +23,7 @@ public:
     int field_68;                 // +0x68
 
     void SetVt_40A0C0();
+    C_vt61D320* Init_409F50();      // 0x409F50 default ctor
     C_vt61D320* Init_409FD0(int a1, int a2, int a3, char* name, float x, float y,
                             float z, int a8, int a9, int a10);
 };

@@ -19,7 +19,7 @@ public:
     virtual void slot_67();  // slot +0x10C
     virtual void slot_68();  // slot +0x110
     virtual void slot_69();  // slot +0x114
-    virtual void slot_70();  // slot +0x118
+    virtual int slot_70(int index, int text, int a3, int a4, int a5);  // slot +0x118 insert line
     virtual unsigned char* slot_71(int a1);  // slot +0x11C
     virtual void slot_72();  // slot +0x120
 
@@ -29,7 +29,9 @@ public:
     short field_100;              // +0x100
     short field_102;              // +0x102
     short field_104;              // +0x104
-    char pad_106[0x150 - 0x106];  // +0x106..+0x150
+    char pad_106[0x11c - 0x106];  // +0x106..+0x11C
+    int field_11c;                // +0x11C line height (0x4D6C00)
+    char pad_120[0x150 - 0x120];  // +0x120..+0x150
     short field_150;              // +0x150
     char pad_152[0x154 - 0x152];  // +0x152..+0x154
     int field_154;                // +0x154
@@ -46,7 +48,9 @@ public:
     char pad_169[0x16c - 0x169];  // +0x169..+0x16C
     int field_16c;                // +0x16C
     unsigned char field_170;      // +0x170
-    char pad_171[0x188 - 0x171];  // +0x171..+0x188
+    char pad_171[0x174 - 0x171];  // +0x171..+0x174
+    int field_174;                // +0x174 bulk-add (no redraw) flag
+    char pad_178[0x188 - 0x178];  // +0x178..+0x188
     int field_188;                // +0x188
     unsigned char field_18c;      // +0x18C
     unsigned char field_18d;      // +0x18D
@@ -63,7 +67,7 @@ public:
     int field_1b0;                // +0x1B0 tick interval
     int field_1b4;                // +0x1B4 one-shot mode
     int field_1b8;                // +0x1B8 one-shot gate
-    char pad_1bc[0x1c0 - 0x1bc];  // +0x1BC..+0x1C0
+    int field_1bc;                // +0x1BC draw the selection highlight
     int field_1c0;                // +0x1C0
     char pad_1c4[0x40];           // +0x1C4..
 
@@ -85,6 +89,8 @@ public:
     int Hook_4BA5C0(int a1, int a2); // unresolved callee at 0x4BA5C0
 
     void M_4B5690();
+    void DrawHighlight_4B6560();
+    void M_4BCBC0(int dc, short line, short row, int* rect, int a5, int a6);
     int M_4B6090(int a1, int a2, int a3, int a4);
     int M_4BC0B0(int a1, int a2, int a3, int a4);
     void M_4BBF20(int a1, short a2, int a3);
@@ -114,4 +120,13 @@ public:
     __int16 M_4B5E30(int a2, int a3);
     int M_4D6A50(int a1);
     int M_4BCF50(int a2);
+    void M_4BD5E0();              // clear (used by 0x4D47E0/0x4D4710)
+    int M_4BCE40();               // line count
+    int M_4BCFB0(int text, int a2, int a3);   // append line
+    int M_4BD2B0(int index, int text, int a3, int a4);  // replace line
+    int M_4BD310(int index);      // remove line
+    void M_4BD710(int row, int a1, int a2, int a3, int a4);  // line colours
+    int M_4BD430(char* text);     // find line by text (-1 if absent)
+    int M_4BD400(int value);      // find line by value
+    int M_4BD5A0();               // selected line's value
 };

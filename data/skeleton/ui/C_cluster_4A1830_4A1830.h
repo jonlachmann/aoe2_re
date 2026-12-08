@@ -7,5 +7,5 @@
 class C_cluster_4A1830 {
 public:
     void method_000();  // sub_4A1830 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    void method_001();  // sub_4B1870 [lifted]
+    void method_001();  // sub_4B1870 [matched] — Source/ui/C_pnl_lst.cpp
 };

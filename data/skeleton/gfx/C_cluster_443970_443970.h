@@ -6,7 +6,7 @@
 
 class C_cluster_443970 {
 public:
-    void method_000();  // sub_443970 [lifted]
+    void method_000();  // sub_443970 [matched] — Source/gfx/C_diam_map_rge.cpp
     void method_001();  // sub_45A510 [lifted]
     void method_002();  // sub_4A0270 [matched] — Source/ui/C_vt621F6C.cpp
     void method_003();  // sub_4AF0E0 [matched] — Source/ui/C_pnl_btn.cpp
@@ -15,7 +15,7 @@ public:
     void method_006();  // sub_4B2D50 [matched] — Source/ui/C_pnl_edit.cpp
     void method_007();  // sub_4B4570 [lifted]
     void method_008();  // sub_4B5950 [matched] — Source/gfx/C_cluster_443970.cpp
-    void method_009();  // sub_4B6890 [lifted]
+    void method_009();  // sub_4B6890 [matched] — Source/ui/C_pnl_msg.cpp
     void method_010();  // sub_4B7F20 [matched] — Source/ui/C_pnl_pic.cpp
     void method_011();  // sub_4B8730 [matched] — Source/ui/C_pnl_scbr.cpp
     void method_012();  // sub_4B9D20 [matched] — Source/ui/C_vt6230B0.cpp
@@ -29,10 +29,10 @@ public:
     void method_020();  // sub_5AC0F0 [matched] — Source/sim/C_tpnl_per.cpp
     void method_021();  // sub_5AC2E0 [lifted]
     void method_022();  // sub_5AD270 [lifted]
-    void method_023();  // sub_5C3170 [lifted]
-    void method_024();  // sub_5C5330 [lifted]
+    void method_023();  // sub_5C3170 [matched] — Source/sim/C_diam_map.cpp
+    void method_024();  // sub_5C5330 [matched] — Source/gfx/C_cluster_443970.cpp
     void method_025();  // sub_5C53B0 [matched] — Source/gfx/C_cluster_443970.cpp
-    void method_026();  // sub_5D1F50 [lifted]
-    void method_027();  // sub_5DE810 [lifted]
-    void method_028();  // sub_5DEF00 [lifted]
+    void method_026();  // sub_5D1F50 [wip] — Source/engine-late/C_view.cpp
+    void method_027();  // sub_5DE810 [matched] — Source/engine-late/free_engine-late.cpp
+    void method_028();  // sub_5DEF00 [matched] — Source/engine-late/C_vt62D080.cpp
 };

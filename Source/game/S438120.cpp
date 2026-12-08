@@ -5,6 +5,7 @@
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, int);
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
 extern int __cdecl sub_5FCE14_2(char* dst, char* fmt);
+extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, int);
 extern int __cdecl sub_5FCE14_5(char* dst, char* fmt, int, int, int);
 extern int __cdecl sub_5FCE14_6(char* dst, char* fmt, int, int, int, int);
 extern void __cdecl sub_4378C0_8(int, int, char*, int, int, int, int, int);
@@ -18,6 +19,7 @@ class S4BEF50 {
 public:
     char pad_00[0x2bc];           // out-of-line ctor object (0x4BEF50)
     S4BEF50();
+    void Dtor_4BEFB0();
     int M_4BF020();
     void M_4BF040();
     void M_4BF110();
@@ -82,6 +84,73 @@ S438120* S438120::Init_438120(int a1)
     field_104 = new S4BEF50;
     field_100 = new S4BEF50;
     return this;
+}
+
+extern "C" void sub_5F90B0(void* p);   // operator delete
+
+// 0x4382B0 — destructor body: destroy and free the two 0x4BEF50 panels.
+MATCH_FUNC(0x4382B0)
+void S438120::Destroy_4382B0()
+{
+    S4BEF50* p = field_104;
+    if (p)
+    {
+        p->Dtor_4BEFB0();
+        sub_5F90B0(p);
+    }
+    p = field_100;
+    if (p)
+    {
+        p->Dtor_4BEFB0();
+        sub_5F90B0(p);
+    }
+}
+
+class T4270D0 {
+public:
+    int M_4270D0();
+};
+
+// 0x4382F0 — build the settings summary at +0x564: the per-player
+// +0x1BC, +0x144 and +0x1E4 values for accepted players 1..8, then +0x11C,
+// +0x12C and the comm object's 0x4270D0 value, each formatted through the
+// +0xD64 scratch buffer and appended.
+MATCH_FUNC(0x4382F0)
+char* S438120::Summary_4382F0()
+{
+    int i;
+    text_564[0] = 0;
+    for (i = 1; i < 9; i++)
+    {
+        if (g_664520->M_42D610(i))
+        {
+            sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), arr_1bc[i]);
+            strcat(text_564, tmp_d64);
+        }
+    }
+    for (i = 1; i < 9; i++)
+    {
+        if (g_664520->M_42D610(i))
+        {
+            sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), arr_144[i]);
+            strcat(text_564, tmp_d64);
+        }
+    }
+    for (i = 1; i < 9; i++)
+    {
+        if (g_664520->M_42D610(i))
+        {
+            sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), arr_1e4[i]);
+            strcat(text_564, tmp_d64);
+        }
+    }
+    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), field_11c);
+    strcat(text_564, tmp_d64);
+    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), field_12c);
+    strcat(text_564, tmp_d64);
+    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x64d2b8), ((T4270D0*)g_664520)->M_4270D0());
+    strcat(text_564, tmp_d64);
+    return text_564;
 }
 
 // 0x438620 — store the +0x118 dword setter.

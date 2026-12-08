@@ -105,6 +105,28 @@ void C_cluster_51FB60::Play_51FF10(int mode, int pan, int volume, short civ, sho
 #endif
 }
 
+// 0x520030 — pick an item by weighted random (no civ / player filter);
+// 0 when the chosen item has no wave.
+MATCH_FUNC(0x520030)
+TSoundItem51F* C_cluster_51FB60::Pick_520030()
+{
+#ifndef MATCHED_NATIVE
+    short n = count_02;
+    if (n <= 0)
+        return 0;
+    int r = g_6645c4->field_41c->random_seed_90 * 100 / 0x7fff;
+    for (int i = 0; i < n; i++) {
+        r -= items_04[i].prob_14;
+        if (r <= 0) {
+            if (items_04[i].wave_1c)
+                return &items_04[i];
+            break;
+        }
+    }
+#endif
+    return 0;
+}
+
 // 0x5200A0 — stop every item wave that is still playing.
 MATCH_FUNC(0x5200A0)
 void C_cluster_51FB60::Stop_5200A0()

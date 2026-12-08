@@ -6,7 +6,7 @@
 
 class C_cluster_527A10 {
 public:
-    void method_000();  // sub_527A10 [lifted]
+    void method_000();  // sub_527A10 [matched] — Source/sim/C_vt627428.cpp
     void method_001();  // stat_obj::draw_frame_3d_square_front [lifted]
     void method_002();  // sub_528BB0 [lifted]
 };

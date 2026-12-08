@@ -1,4 +1,37 @@
 #include "C_diam_map.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+
+// 0x5C3170 — constructor body of the game minimap (vtable 0x62C634): base
+// init 0x5DE810, clear the mode/blink state (+0x1AC = -1) and the 5 pings.
+MATCH_FUNC(0x5C3170)
+C_diam_map* C_diam_map::Init_5C3170()
+{
+    Init_5DE810();
+#ifndef MATCHED_NATIVE
+    *(int*)this = 0x62c634;
+#endif
+    blink_time_178 = 0;
+    blink_17c = 0;
+    mode_170 = 0;
+    f_180 = 0;
+    b_174 = 0;
+    f_1ac = -1;
+    b_18d = 0;
+    b_18e = 0;
+    b_18f = 0;
+    f_184 = 0;
+    f_188 = 0;
+    b_18c = 0;
+    for (int i = 0; i < 5; i++) {
+        ping_on_1b0[i] = 0;
+        ping_time_1d8[i] = 0;
+        pad_1c4[i] = 0;
+        ping_x_1ec[i] = 0;
+        ping_y_200[i] = 0;
+        ping_214[i] = 0;
+    }
+    return this;
+}
 
 MATCH_FUNC(0x5C3200)
 void C_diam_map::M_5C3200()
@@ -8,7 +41,68 @@ void C_diam_map::M_5C3200()
 
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-extern unsigned char g_65DD05;    // minimap palette bytes
+#endif
+
+// 0x5C3210 — slot 8 (set redraw): the RGE body, then the game screen's
+// minimap redraw hook while the game runs (mode 4/5).
+MATCH_FUNC(0x5C3210)
+void C_diam_map::SetRedraw_5C3210(int v)
+{
+    SetRedraw_4441E0(v);
+    if (v && visible_70 && active_6c) {
+        int mode = g_6645c4->field_1D8;
+        if (mode == 4 || mode == 5)
+            parent_40->M_4DA590(v);
+    }
+}
+
+// 0x5C3420 — draw the five map pings as shrinking frames (700 ms .. 2.4 s).
+MATCH_FUNC(0x5C3420)
+void C_diam_map::DrawPings_5C3420()
+{
+#ifndef MATCHED_NATIVE
+    for (int i = 0; i < 5; i++) {
+        if (ping_on_1b0[i] == 0)
+            continue;
+        int x = (int)ping_x_1ec[i];
+        int y = (int)ping_y_200[i];
+        DmRow* l = &rows_130[width_134 - x + y - 1];
+        short m = (x < y) ? x : y;
+        short v;
+        if (l->step_20 < 1.0f)
+            v = (short)(m * l->step_20);
+        else
+            v = (short)(m * l->scale_18);
+        short span = l->line_00;
+        short sx = cols_12c[span].x_02 + (short)org_x_0c + v;
+        short sy = top_138 + (short)org_y_10 + span;
+        unsigned long dt = timeGetTime() - ping_time_1d8[i];
+        if (dt < 700) {
+            area_20->FrameRect_461130(sx - 16, sy - 16, sx + 16, sy + 16, 0x47);
+            area_20->FrameRect_461130(sx - 15, sy - 15, sx + 15, sy + 15, 0x47);
+        } else if (dt < 1000) {
+            area_20->FrameRect_461130(sx - 11, sy - 11, sx + 11, sy + 11, 0x46);
+            area_20->FrameRect_461130(sx - 10, sy - 10, sx + 10, sy + 10, 0x46);
+        } else if (dt < 1300) {
+            area_20->FrameRect_461130(sx - 8, sy - 8, sx + 8, sy + 8, 0x45);
+            area_20->FrameRect_461130(sx - 7, sy - 7, sx + 7, sy + 7, 0x45);
+        } else if (dt < 1600) {
+            area_20->FrameRect_461130(sx - 6, sy - 6, sx + 6, sy + 6, 0x44);
+            area_20->FrameRect_461130(sx - 5, sy - 5, sx + 5, sy + 5, 0x44);
+        } else if (dt < 1900) {
+            area_20->FrameRect_461130(sx - 4, sy - 4, sx + 4, sy + 4, 0x43);
+            area_20->FrameRect_461130(sx - 3, sy - 3, sx + 3, sy + 3, 0x43);
+        } else if (dt < 2400) {
+            area_20->FrameRect_461130(sx - 2, sy - 2, sx + 2, sy + 2, 0x42);
+            area_20->FrameRect_461130(sx - 1, sy - 1, sx + 1, sy + 1, 0x42);
+        }
+    }
+#endif
+}
+
+#ifndef MATCHED_NATIVE
+extern unsigned char g_65DD04;    // minimap palette bytes
+extern unsigned char g_65DD05;
 extern unsigned char g_65DD06;
 extern unsigned char g_65DD15;
 extern unsigned char g_65DD16;
@@ -100,7 +194,7 @@ void C_diam_map::DrawObjects_5C3730()
         }
     }
 
-    M_5C3420();
+    DrawPings_5C3420();
     pass_160 = 2;
     short p;
     for (p = 1; p <= world_f8->num_players_48; p++) {
@@ -279,6 +373,40 @@ void C_diam_map::DrawObjects_5C3730()
 #endif
 }
 
+// 0x5C40B0 — slot 65: object marker. Hidden flare objects (kind 0x50 with
+// +0x218 == 0) of non-allied owners are skipped; pass 4/100 picks the blink
+// colour; kind 0x114 and loaded 0x68 objects use shape 4.
+MATCH_FUNC(0x5C40B0)
+void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape, DmObj* obj)
+{
+#ifndef MATCHED_NATIVE
+    if (obj->hidden_48 == 0 && obj->master_08->kind_04 == 0x50 && obj->f218 == 0.0f) {
+        if (!obj->owner_0c->V1C(((DmPlayer*)g_6645c4->M_41F840())->team_9c))
+            return;
+        if (!((DmPlayer*)g_6645c4->M_41F840())->V1C(obj->owner_0c->team_9c))
+            return;
+    }
+    if (pass_160 == 4) {
+        if (blink_17c)
+            color = world_f8->players_4c[obj->owner_0c->team_9c]->color_158->color_1c;
+        else
+            color = g_65DD04;
+    } else if (pass_160 == 100) {
+        if (blink_17c)
+            color = g_65DD05;
+        else
+            color = g_65DD06;
+    }
+    short id = obj->master_08->id_10;
+    short sh = 4;
+    if (id != 0x114)
+        sh = shape;
+    if (world_f8->b28a && id == 0x68 && obj->garrison_1f0 > 0)
+        sh = 4;
+    Mark_4450E0(x, y, color, sh, obj);
+#endif
+}
+
 #ifndef MATCHED_NATIVE
 extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 #endif
@@ -287,10 +415,14 @@ extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 // by elevation shape (or the passed colour), let a kind-4 object on any of the
 // 3x3 neighbours override it, then plot count_14 x lines_14c pixels. direct != 0
 // plots at the screen origin (+0x0C/+0x10) into area_20 with color_15c instead.
-// WIP: all but one spill differs. In the 3x3 loop the original reloads ty
-// (`mov edx,[esp+0x3c]`) at the top of the inner tx loop (entered via jmp) and
-// again after it; VC6 here reloads it once in the inner latch. Tried: while form,
-// continue-guard, split ifs, row-pointer temp, short k, map_100 re-read.
+// Bucket RA-SPILL (docs/wip_analysis.md). With `tx > -1` the original reloads
+// ty (`mov edx,[esp+0x3c]`) at the top of the inner tx loop (entered via jmp)
+// and again after it; ours reloads once in the latch. permute.py --types found
+// that `tx >= 0` (same test for a short) gives exactly that loop layout and
+// spill; the only remaining difference is the test itself: the original has
+// `cmp bp,-1 / jle`, `>= 0` gives `test bp,bp / jl`. Changing either the tx or
+// the ty test to `>= 0` fixes the layout; every `> -1` spelling tried
+// (-1 < tx, !(tx <= -1), (int)/(short) casts, split ifs, continue) does not.
 WIP_FUNC(0x5C42D0)
 void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char color)
 {
@@ -337,7 +469,7 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
         for (short ty = y - 1; ty < y + 2; ty++) {
             if (ty > -1 && ty < height_136) {
                 for (short tx = x - 1; tx < x + 2; tx++) {
-                    if (tx > -1 && tx < width_134) {
+                    if (tx >= 0 && tx < width_134) {
                         DmTile* t = &rows[ty][tx];
                         for (int k = 0; k < t->obj_count_0d; k++) {
                             DmObj* o = t->objs_14[k];
@@ -433,10 +565,13 @@ int S5CGetBulk::Get_5C47D0()
 // 0x5C4880 — draw one object on the minimap: fog test against the viewing
 // player's masks (+0x120 visible, +0x124 explored), colour by marker/owner, then
 // plot through the vtable slot +0x104 (size 1 or 2) depending on the kind.
-// WIP: ~structure complete. The original keeps py in edx (reloaded after each
-// call) and the viewing player in ebx, and reloads map_100 for the 2nd 0x8ECE
-// test; VC6 here caches map_100 in ebx and keeps py on the stack, so the three
-// Plot_104 tails (case 1, case 0 last arm, case 2/3) are not cross-jumped.
+// Bucket RA-SPILL (docs/wip_analysis.md). permute.py --types found the start:
+// pl defined before py plus an int allvis put pl in ebx, drop the map_100
+// cache and restore the three Plot_104 cross-jumps (189 -> 68 diff lines).
+// Remaining: the original loads player_fc after the second ftol (ours
+// before it), keeps allvis as a byte in the obj arg slot [esp+0x1C] and py
+// at [esp+0x14] (ours int allvis at 0x14, py at 0x1C). A byte allvis gets
+// re-read from map_100 instead of kept; py-first order caches map_100 again.
 WIP_FUNC(0x5C4880)
 void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag)
 {
@@ -445,13 +580,13 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
     if (!obj->sprite_1c)
         return;
     short px = (short)(int)obj->x_38;
-    short py = (short)(int)obj->y_3c;
     DmPlayer* pl = player_fc;
+    short py = (short)(int)obj->y_3c;
     unsigned char vis;
     if (!pl->fog_88) {
         vis = 0xf;
     } else {
-        unsigned char allvis = map_100->all_visible_8ecd;
+        int allvis = map_100->all_visible_8ecd;
         if (allvis && !map_100->explored_8ece) {
             vis = 0xf;
         } else {

@@ -1,0 +1,76 @@
+// C_vt629C38 — tactical AI unit group (0x258 bytes; ctor 0x56F9C0, dtor 0x56FAF0).
+// Groups form a circular doubly-linked list through +0x38/+0x3C whose sentinel
+// is embedded in the tactical AI module (C_vt629C5C +0xA1C).
+#pragma once
+
+#include "Function.hpp"
+#include "guest_ptr.hpp"
+
+class C_vt629C5C;
+class C_vt629C5C_Owner;
+
+// Bit set over a dword with the 32-entry mask table at 0x629BB8.
+class C_vt629C38_Flags {
+public:
+    unsigned int bits;            // +0x0
+    void Clear_577000(int bit);
+    int Test_578230(unsigned int bit);
+};
+
+class C_vt629C38 {
+public:
+    int vtbl_00;                  // +0x00 0x629C38
+    char pad_04[0x38 - 0x04];     // +0x04 embedded object (0x4A6E60)
+    GPTR(C_vt629C38) next_38;     // +0x38
+    GPTR(C_vt629C38) prev_3c;     // +0x3C
+    int id_40;                    // +0x40
+    int f44;                      // +0x44
+    int type_48;                  // +0x48
+    int f4c;                      // +0x4C
+    int units_50[40];             // +0x50
+    int count_f0;                 // +0xF0
+    int f_f4;                     // +0xF4
+    int sub_f8;                   // +0xF8 task
+    int f_fc;                     // +0xFC
+    int f100;                     // +0x100
+    float f104;                   // +0x104 target tile x
+    float f108;                   // +0x108 target tile y
+    float f10c;                   // +0x10C target tile z
+    int f110;                     // +0x110
+    float x_114;                  // +0x114
+    float y_118;                  // +0x118
+    float z_11c;                  // +0x11C
+    int f120;                     // +0x120
+    int f124;                     // +0x124
+    int f128;                     // +0x128
+    int f12c;                     // +0x12C
+    int time_130;                 // +0x130
+    char b134;                    // +0x134
+    char pad_135[3];
+    int f138;                     // +0x138
+    int f13c[20];                 // +0x13C
+    int f18c;                     // +0x18C
+    int time_190;                 // +0x190
+    int f194;                     // +0x194
+    int f198;                     // +0x198
+    int f19c;                     // +0x19C
+    C_vt629C38_Flags flags_1a0;   // +0x1A0
+    int f1a4[40];                 // +0x1A4
+    int f244;                     // +0x244
+    int f248;                     // +0x248
+    int f24c;                     // +0x24C
+    int f250;                     // +0x250
+    int f254;                     // +0x254
+
+    C_vt629C38();                 // 0x56F9C0
+
+    int AddUnit_570790(int id);
+    int Remove_5707E0(int id);
+    void Update_570150(C_vt629C5C* ai);
+    int Has_570A70(int id);
+    int NthUnit_570AA0(int n);
+    void Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force);
+    int Check_571540(C_vt629C5C* ai, C_vt629C5C_Owner* player);
+    int Get_5716A0(int i);
+    int Add_5716C0(int id);
+};

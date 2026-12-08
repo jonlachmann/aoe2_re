@@ -1,6 +1,19 @@
 #include "C_vt61D380.hpp"
 #include "C_vt61D320.hpp"
 
+// 0x40B4F0 — default constructor: base 0x409F50, vtable 0x61D380, links zero.
+MATCH_FUNC(0x40B4F0)
+C_vt61D380* C_vt61D380::Init_40B4F0()
+{
+    this->Init_409F50();
+    this->vtbl_00 = (void*)0x61d380;
+    this->next_6c = 0;
+    this->prev_70 = 0;
+    this->field_74 = 0;
+    this->field_78 = 0;
+    this->field_7c = 0;
+    return this;
+}
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);

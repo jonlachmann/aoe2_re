@@ -10,6 +10,8 @@
 #include "Function.hpp"
 #include "sim/C_cluster_522D20.hpp"
 
+struct T5234B0Shape;          // shape outline view (0x5234B0)
+
 // Span node of a row list (0x10 bytes, from the 0x522D90 record pool).
 struct T5230F0Span {
     T5230F0Span* next_0;          // +0x00
@@ -40,6 +42,8 @@ public:
     void SetRect_522FF0(int l, int t, int r, int b);    // 0x522FF0
     void Begin_523060();                                // 0x523060
     void ClipSpan_5230F0(int x0, int x1, int y);        // 0x5230F0
+    void AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mirror); // 0x5234B0
+    void AddLine_5235A0(int x0, int y0, int x1, int y1); // 0x5235A0
     void AddRuns_523700(unsigned char* p, int dx, int dy);   // 0x523700
     void EraseRuns_523750(unsigned char* p, int dx, int dy); // 0x523750
     void M_5237A0(int x0, int x1, int y);               // 0x5237A0

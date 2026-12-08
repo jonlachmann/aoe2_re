@@ -8,9 +8,31 @@
 class T464FD0 {
 public:
     int index_0;              // +0x00 current item (-1 = none)
-    char pad_04[0x08 - 0x04];
-    char** items_8;           // +0x08 item pointers
+    int count_4;              // +0x04 item count
+    char** items_8;           // +0x08 item pointers (0x140-byte records, 0x463320)
+    int count_c;              // +0x0C campaign file count
+    char** tables_10;         // +0x10 campaign files (0x20c-byte, ctor 0x422460)
+    char name_14[0x104];      // +0x14 list file name
+    int field_118;            // +0x118 next record id
 
+    void Free_464980();
+    void Save_464A30(char* name);
+    void Scan_464AF0();
+    char Add_464CA0(char* name);
+    char M_464DB0(int a1);
+    char M_464DE0(int a1, int a2);
+    int Names_464E10(char*** out, int* sel);
+    int Tables_464E80(char*** out, int* sel);
+    int M_464F00(int a1, int* sel);
+    int M_464F50();
+    int M_464F70();
+    int M_464F90();
+    void M_464FB0(int v);
     char* Other_464FD0();
     int M_464FF0();
+    void M_465010();
+    char M_465040(int a1);
+    int M_465070();
+    void Remove_465090(int idx);
+    void Apply_465140();
 };

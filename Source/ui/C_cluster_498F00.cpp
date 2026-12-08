@@ -2,6 +2,9 @@
 // its first argument (0x1C, 0x113, 0x3B9) and drives the +0x240/+0x24C/
 // +0x260/+0x264/+0x270 state block.
 #include "Function.hpp"
+#include "ui/S498DC0.hpp"
+#include <string.h>
+extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
 
 class C_cluster_498F00 {
 public:
@@ -82,3 +85,47 @@ int C_cluster_498F00::M_4998B0(int a1, int a2, int a3, int a4)
     return 0;
 }
 
+
+// 0x499A60 — report the player state: mode byte, then (when a track is
+// set up) its range fields, name, and the MCI_STATUS position.
+struct S499A60Status {
+    int callback;
+    int ret;
+    int item;
+    int track;
+};
+MATCH_FUNC(0x499A60)
+int S498DC0::M_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7)
+{
+    S499A60Status st;
+    *mode = field_104;
+    *a2 = 0;
+    *a3 = 0;
+    *a4 = 0;
+    *name = 0;
+    *a6 = 0;
+    *a7 = 0;
+    if (field_114 == 0)
+        return 0;
+    if (field_128 != 0) {
+        *a2 = field_230;
+        *a3 = field_234;
+        *a4 = field_244;
+        strcpy(name, &field_129);
+        *a6 = field_240;
+        *a7 = 0;
+        switch ((unsigned char)field_104) {
+        case 2:
+            st.item = 2;
+            if (mciSendCommandA(field_118, 0x814, 0x102, (int)&st) == 0)
+                *a7 = st.ret;
+            break;
+        case 1:
+            st.item = 2;
+            if (mciSendCommandA(field_118, 0x814, 0x102, (int)&st) == 0)
+                *a7 = st.ret;
+            break;
+        }
+    }
+    return 1;
+}

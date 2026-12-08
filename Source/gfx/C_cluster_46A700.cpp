@@ -9,3 +9,202 @@ S46A260* S46A260::Init_46A260()
     sub_4.self_4 = &sub_4;
     return this;
 }
+
+// 0x46A280 — free every rank group of the circular list, then the sentinel.
+extern void __cdecl sub_5F90B0(void* p);
+class S46A260_46A280 {
+public:
+    int field_0;                  // +0x00
+    C_cluster_469D80 sub_4;       // +0x04 sentinel (its dtor clears it)
+
+    ~S46A260_46A280();
+};
+MATCH_FUNC(0x46A280)
+S46A260_46A280::~S46A260_46A280()
+{
+    C_cluster_469D80* p = sub_4.self_0;
+    while (p != &sub_4) {
+        C_cluster_469D80* next = p->self_0;
+        delete p;
+        p = next;
+    }
+    field_0 = 0;
+}
+
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+static inline C_vt62D238* World() { return g_6645c4->field_41c; }
+extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
+extern void* __cdecl sub_5F8F60(int n);                    // operator new
+
+// 0x46A300 — add unit id to the group for its rank against targetId,
+// creating and appending a new group when none exists yet.
+MATCH_FUNC(0x46A300)
+int S46A260::Add_46A300(int id, int targetId)
+{
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (!u)
+        return 0;
+    int rank = sub_465770(u, World()->GetObject_5EA420(targetId));
+    if (rank == -1)
+        return 0;
+    C_cluster_469D80* g = Find_46A500(rank);
+    if (g)
+        return g->Add_469CE0(id);
+    C_cluster_469D80* mem = (C_cluster_469D80*)sub_5F8F60(0x1b8);
+    C_cluster_469D80* n = mem ? mem->Init_469C60() : 0;
+    if (!n)
+        return 0;
+    n->Add_469CE0(id);
+    n->self_0 = &sub_4;
+    n->self_4 = sub_4.self_4;
+    sub_4.self_4->self_0 = n;
+    sub_4.self_4 = n;
+    field_0++;
+    n->field_8 = rank;
+    return 1;
+}
+
+// 0x46A3D0 — remove unit id from its rank group (all groups when the unit
+// is gone).
+MATCH_FUNC(0x46A3D0)
+int S46A260::Remove_46A3D0(int a1, int id)
+{
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (!u) {
+        for (C_cluster_469D80* p = sub_4.self_0; p != &sub_4; p = p->self_0) {
+            if (p->Remove_469D80(a1, id) == 1)
+                return 1;
+        }
+    } else {
+        int rank = sub_465770(u, 0);
+        if (rank != -1) {
+            C_cluster_469D80* g = Find_46A500(rank);
+            if (g)
+                return g->Remove_469D80(a1, id);
+        }
+    }
+    return 0;
+}
+
+// 0x46A460 — unlink and free every empty group.
+MATCH_FUNC(0x46A460)
+void S46A260::Prune_46A460()
+{
+    C_cluster_469D80* p = sub_4.self_0;
+    while (p != &sub_4) {
+        if (p->count_C > 0) {
+            p = p->self_0;
+        } else {
+            C_cluster_469D80* next = p->self_0;
+            p->self_4->self_0 = next;
+            p->self_0->self_4 = p->self_4;
+            delete p;
+            field_0--;
+            p = next;
+        }
+    }
+}
+
+MATCH_FUNC(0x46A4B0)
+C_cluster_469D80* S46A260::GroupOf_46A4B0(int id)
+{
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (!u)
+        return 0;
+    int rank = sub_465770(u, 0);
+    if (rank == -1)
+        return 0;
+    return Find_46A500(rank);
+}
+
+// 0x46A500 — group whose +8 rank equals rank (circular sentinel list).
+MATCH_FUNC(0x46A500)
+C_cluster_469D80* S46A260::Find_46A500(int rank)
+{
+    C_cluster_469D80* p = sub_4.self_0;
+    for (; p != &sub_4; p = p->self_0) {
+        if (p->field_8 == rank)
+            return p;
+    }
+    return 0;
+}
+
+// 0x46A520 — group with the largest +0x1C radius (skipping +0x18 == 1
+// groups unless all).
+MATCH_FUNC(0x46A520)
+C_cluster_469D80* S46A260::Best_46A520(int all)
+{
+    float best = -1.0f;
+    C_cluster_469D80* res = 0;
+    for (C_cluster_469D80* p = sub_4.self_0; p != &sub_4; p = p->self_0) {
+        if (p->field_18 == 1 && !all)
+            continue;
+        if (p->Radius() > best) {
+            best = *(float*)&p->field_1C;
+            res = p;
+        }
+    }
+    return res;
+}
+
+MATCH_FUNC(0x46A570)
+void S46A260::Update_46A570()
+{
+    for (C_cluster_469D80* p = sub_4.self_0; p != &sub_4; p = p->self_0)
+        p->Update_469E90();
+}
+
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x46A590)
+void S46A260::Save_46A590(int fd)
+{
+    sub_4BEBD0(fd, this, 4);
+    for (C_cluster_469D80* p = sub_4.self_0; p != &sub_4; p = p->self_0)
+        p->Save_469F30(fd);
+}
+
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern float g_6611fc;                     // data file version
+MATCH_FUNC(0x46A5D0)
+void S46A260::Load_46A5D0(int fd)
+{
+    if (g_6611fc >= 9.88f) {
+        sub_4BE980(fd, this, 4);
+        for (int i = 0; i < field_0; i++) {
+            C_cluster_469D80* mem = (C_cluster_469D80*)sub_5F8F60(0x1b8);
+            if (!mem)
+                return;
+            C_cluster_469D80* n = mem->Init_469C60();
+            if (!n)
+                return;
+            n->self_0 = &sub_4;
+            n->self_4 = sub_4.self_4;
+            sub_4.self_4->self_0 = n;
+            sub_4.self_4 = n;
+            n->Load_469FE0(fd);
+        }
+    }
+}
+
+MATCH_FUNC(0x46A650)
+void S46A650::Save_46A650(int fd)
+{
+    sub_4BEBD0(fd, &target_00, 4);
+    sub_4BEBD0(fd, &field_04, 4);
+    sub_4BEBD0(fd, pos_08, 12);
+    sub_4BEBD0(fd, &range_14, 4);
+    sub_4BEBD0(fd, &field_18, 4);
+}
+
+MATCH_FUNC(0x46A6A0)
+void S46A650::Load_46A6A0(int fd)
+{
+    sub_4BE980(fd, &target_00, 4);
+    sub_4BE980(fd, &field_04, 4);
+    sub_4BE980(fd, pos_08, 12);
+    if (g_6611fc >= 9.94f) {
+        sub_4BE980(fd, &range_14, 4);
+        sub_4BE980(fd, &field_18, 4);
+    }
+}

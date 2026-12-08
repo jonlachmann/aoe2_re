@@ -10,7 +10,7 @@ public:
     void method_001();  // sub_553380 [lifted]
     void method_002();  // sub_5546D0 [lifted]
     void method_003();  // sub_554770 [lifted]
-    void method_004();  // sub_5562E0 [lifted]
-    void method_005();  // sub_5565C0 [lifted]
-    void method_006();  // sub_556C40 [lifted]
+    void method_004();  // sub_5562E0 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_005();  // sub_5565C0 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_006();  // sub_556C40 [matched] — Source/sim/C_cluster_456360.cpp
 };

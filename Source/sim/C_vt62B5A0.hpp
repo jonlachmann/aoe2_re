@@ -55,6 +55,7 @@ public:
     char pad_1c[0x38 - 0x1c];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
+    void* Act_52BDA0();
     void M_52F5D0(float v);
     void M_537610();
     void M_537690();
@@ -98,6 +99,7 @@ public:
     TB5World68* f_68;             // +0x68
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
     void M_5EA9D0();
+    TB5Obj* Get_5EA420(int id);
 };
 // The +0x44-byte tech-record write view used by the output-table setters is
 // C_cluster_58F260_Rec (Source/sim/C_cluster_58F260.hpp); no duplicate view.
@@ -139,6 +141,17 @@ public:
 };
 
 class TB5List104 { public: void M_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
+class TB5Obj1658 {
+public:
+    void M_55EB20(int a1, int a2);
+    void M_5603C0(int a1);
+    void M_569DD0(int a1, int a2);
+    void M_408650(int a1);
+    // 0x55E710 — append a cmd; the two trailing pointers are out/param refs.
+    int M_55E710(int a1, float a2, float a3, int* p4, int* p5);
+};
+// Result object from the view's +0x40E4 command sink (fields +0x40/+0x48).
+struct S5A1D30Res { char pad_00[0x40]; int f40; char pad_44[4]; int f48; };
 // 0x18-byte strategic-number record at +0x564 of the stat holder.
 struct TB5Rec40E4 {
     int id_00;      // +0x00
@@ -154,6 +167,11 @@ public:
     V40(8) V40(9) V40(a) V40(b) V40(c) V40(d) V40(e) V40(f)
 #undef V40
     virtual void V_40(int a1, int a2, int a3, int a4, int a5, int a6); // +0x40
+    void* M_5800B0(int a1);
+    void M_57FCD0(int v);
+    void M_57D3D0(int a1, int a2, int a3);
+    void M_579600(int a1);
+    void M_583E60(int a1);
     int Get_579640(int index);
     int M_580180(int a1);
     void M_580B30(int a1, int a2, int a3);
@@ -161,7 +179,7 @@ public:
     TB5Rec40E4 rec_564[0x32];   // +0x564
     TB5Rec40E4* M_580920(int id);
 };
-class TB5Obj1658 { public: void M_55EB20(int a1, int a2); void M_5603C0(int a1); void M_569DD0(int a1, int a2); void M_408650(int a1); };
+class TB5View1348 { public: void M_40CD50(int a1, int a2, int a3); };
 class TB5View {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -175,6 +193,7 @@ public:
     char pad_105[0x1658 - 0x105];
     TB5Obj1658 obj_1658;          // +0x1658
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object
+    int M_56BDF0(int a1, int a2, int a3);
     int M_56BE30(int a1, int a2, int a3, int a4, int a5);
 };
 class TB5Obj84 {
@@ -255,6 +274,7 @@ public:
     void M_5A1370(int a1, int a2);
     int M_5A1CD0(int a);
     void M_5A1CF0(int a1, int a2);
+    void M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6);
     void M_5A1270(int a1, int a2, int a3, int a4);
     void M_5A12C0(int a, int b, int c, int d);
     void M_5A12D0(int a1, int a2, int a3);

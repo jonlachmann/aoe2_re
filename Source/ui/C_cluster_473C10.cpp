@@ -139,6 +139,9 @@ public:
 
     int Copy_474F00(TMasterCombatObj* src);
     int Load_4750D0(int fd, void** tbl2, void** tbl3);
+    void Dtor_475980();
+    void Add_475E70(float v, int id);       // slot +0x0C
+    void Mul_476090(float v, int id);       // slot +0x10
 };
 
 // Type 60 (vtable 0x621028).
@@ -154,6 +157,7 @@ public:
 
     int Copy_476D20(TMasterMissileObj* src);
     int Load_476D90(int fd, void** tbl2, void** tbl3);
+    TMasterMissileObj* Clone_477040();
 };
 
 #ifndef MATCHED_NATIVE
@@ -210,6 +214,10 @@ public:
     TMasterCopy25_4766F0(void* src, int copy);
     char body_[0xc8];      // the type-25 master record size
 };
+class TMasterLoad25_476770 : public TMasterLoadBase20 {
+public:
+    TMasterLoad25_476770(int fd, void** tbl2, void** tbl3, int load);
+};
 class TMasterCopy30_477240 : public TMasterCopyBase20 {
 public:
     TMasterCopy30_477240(void* src, int copy);
@@ -237,6 +245,7 @@ public:
 class TMasterCopy60_476B30 : public TMasterCopyBase50 {
 public:
     TMasterCopy60_476B30(void* src, int copy);
+    char body_[0x178];     // 0x477040 allocates 0x178 bytes
 };
 class TMasterLoad60_476BB0 : public TMasterLoadBase50 {
 public:
@@ -554,6 +563,178 @@ int TMasterCombatObj::Load_4750D0(int fd, void** tbl2, void** tbl3)
 }
 
 #ifndef MATCHED_NATIVE
+// 0x475980 — type-50 dtor body (vtable 0x620E50): free the two attack arrays,
+// then run the type-40 dtor body 0x474250.
+class TMasterDtorCalls {
+public:
+    void Dtor40_474250();
+};
+MATCH_FUNC(0x475980)
+void TMasterCombatObj::Dtor_475980()
+{
+    *(int*)this = 0x620e50;
+    if (f12c) {
+        sub_5F90B0(f12c);
+        f12c = 0;
+    }
+    if (f124) {
+        sub_5F90B0(f124);
+        f124 = 0;
+    }
+    ((TMasterDtorCalls*)this)->Dtor40_474250();
+}
+
+// 0x475E70 — type-50 slot +0x0C: add v to the attribute selected by the low
+// byte of id (6 +0xD0, 10 +0x140, 11 +0x146, 12 +0x134, 15 +0x120, 16 +0x144,
+// 18 sets +0x130, 20 +0x158, 22 +0x138); ids 8/9 add the low byte of (int)v to
+// the attack/armour entry whose class is the next byte. Other ids go to the
+// type-40 slot 0x474550.
+class TMasterAttrCalls {
+public:
+    void Add40_474550(float v, int id);
+    void Mul40_474590(float v, int id);
+};
+MATCH_FUNC(0x475E70)
+void TMasterCombatObj::Add_475E70(float v, int id)
+{
+    switch ((unsigned char)id) {
+    case 8: {
+        int iv = (int)v;
+        unsigned short cls = (iv >> 8) & 0xff;
+        if (f124) {
+            for (unsigned short i = 0; i < f122; i++) {
+                if (f124[i].a == cls) {
+                    f124[i].b += iv & 0xff;
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    case 9: {
+        int iv = (int)v;
+        unsigned short cls = (iv >> 8) & 0xff;
+        if (f12c) {
+            for (unsigned short i = 0; i < f128; i++) {
+                if (f12c[i].a == cls) {
+                    f12c[i].b += iv & 0xff;
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    case 6:
+        *(float*)&fd0 += v;
+        return;
+    case 10:
+        f140 += v;
+        return;
+    case 11:
+        f146 += (short)(int)v;
+        return;
+    case 12:
+        f134 += v;
+        return;
+    case 15:
+        f120 += (unsigned char)(int)v;
+        return;
+    case 16:
+        f144 += (short)(int)v;
+        return;
+    case 18:
+        f130 = (short)(int)v;
+        return;
+    case 20:
+        *(float*)&f158 += v;
+        return;
+    case 22:
+        f138 += v;
+        return;
+    default:
+        ((TMasterAttrCalls*)this)->Add40_474550(v, id);
+        return;
+    }
+}
+
+// 0x476090 — type-50 slot +0x10: the multiply counterpart of 0x475E70
+// (integer fields rounded with +0.5; ids 8/9 scale the entry by the low byte
+// of (int)v in percent). Other ids go to the type-40 slot 0x474590.
+// The float temps pct/fb give the original's fild + fmulp (no fimul) and its
+// shared tail between cases 8 and 9.
+MATCH_FUNC(0x476090)
+void TMasterCombatObj::Mul_476090(float v, int id)
+{
+    int iv;
+    unsigned short i;
+    switch ((unsigned char)id) {
+    case 8: {
+        iv = (int)v;
+        unsigned short cls = (iv >> 8) & 0xff;
+        if (f124) {
+            for (i = 0; i < f122; i++) {
+                if (f124[i].a == cls) {
+                    short* p = &f124[i].b;
+                    float pct = (iv & 0xff) * 0.01f;
+                    float fb = *p;
+                    *p = (short)(pct * fb + 0.5f);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    case 9: {
+        iv = (int)v;
+        unsigned short cls = (iv >> 8) & 0xff;
+        if (f12c) {
+            for (i = 0; i < f128; i++) {
+                if (f12c[i].a == cls) {
+                    short* p = &f12c[i].b;
+                    float pct = (iv & 0xff) * 0.01f;
+                    float fb = *p;
+                    *p = (short)(pct * fb + 0.5f);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    case 6:
+        *(float*)&fd0 *= v;
+        return;
+    case 10:
+        f140 *= v;
+        return;
+    case 11:
+        f146 = (short)(f146 * v + 0.5f);
+        return;
+    case 12:
+        f134 *= v;
+        return;
+    case 15:
+        f120 = (unsigned char)(f120 * v + 0.5f);
+        return;
+    case 16:
+        f144 = (short)(f144 * v + 0.5f);
+        return;
+    case 18:
+        f130 = (short)(f130 * v + 0.5f);
+        return;
+    case 20:
+        *(float*)&f158 *= v;
+        return;
+    case 22:
+        f138 *= v;
+        return;
+    default:
+        ((TMasterAttrCalls*)this)->Mul40_474590(v, id);
+        return;
+    }
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x4766F0 — type-25 copy ctor (vtable 0x620F40).
 MATCH_FUNC(0x4766F0)
 TMasterCopy25_4766F0::TMasterCopy25_4766F0(void* src, int copy) : TMasterCopyBase20(src)
@@ -561,6 +742,16 @@ TMasterCopy25_4766F0::TMasterCopy25_4766F0(void* src, int copy) : TMasterCopyBas
     *(int*)this = 0x620f40;
     if (copy)
         ((TMasterDoppObj*)this)->Copy_4768E0((TMasterDoppObj*)src);
+}
+
+// 0x476770 — type-25 load ctor (vtable 0x620F40).
+MATCH_FUNC(0x476770)
+TMasterLoad25_476770::TMasterLoad25_476770(int fd, void** tbl2, void** tbl3, int load)
+    : TMasterLoadBase20(fd, tbl2, tbl3)
+{
+    *(int*)this = 0x620f40;
+    if (load)
+        ((TMasterDoppObj*)this)->Load_476900(fd, tbl2, tbl3);
 }
 #endif
 
@@ -583,6 +774,7 @@ int TMasterDoppObj::Load_476900(int fd, void** tbl2, void** tbl3)
     return 1;
 }
 
+#ifndef MATCHED_NATIVE
 // 0x4769B0 / 0x476A90 — type-25 master record factory and clone.
 // The returned pool object is a vtable-0x6205D0 unit; slot +0x2EC (index 187)
 // takes the type record, world, x, y, a5 and the target as stack args.
@@ -815,7 +1007,6 @@ void* TMasterDoppObj::Clone_476A90()
 }
 #endif
 
-#ifndef MATCHED_NATIVE
 // 0x476B30 — type-60 copy ctor (vtable 0x621028).
 MATCH_FUNC(0x476B30)
 TMasterCopy60_476B30::TMasterCopy60_476B30(void* src, int copy) : TMasterCopyBase50(src)
@@ -864,6 +1055,17 @@ int TMasterMissileObj::Load_476D90(int fd, void** tbl2, void** tbl3)
     sub_4BE980(fd, &f170, 1);
     sub_4BE980(fd, (char*)&f174, 4);
     return 1;
+}
+
+// 0x477040 — clone: new 0x178-byte type-60 record copied from this.
+MATCH_FUNC(0x477040)
+TMasterMissileObj* TMasterMissileObj::Clone_477040()
+{
+#ifndef MATCHED_NATIVE
+    return (TMasterMissileObj*)new TMasterCopy60_476B30(this, 1);
+#else
+    return 0;
+#endif
 }
 
 #ifndef MATCHED_NATIVE

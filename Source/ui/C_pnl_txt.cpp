@@ -81,6 +81,42 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
     }
 }
 
+// 0x4BC170 — the rows-only draw (called directly from 0x457760): like
+// 0x4BC260 without the +0x6C gate, background and 0x4BC560 passes; DC marker
+// 0x653860.
+MATCH_FUNC(0x4BC170)
+void C_pnl_txt::DrawRows_4BC170()
+{
+    int i = 0;
+    field_38 = 0;
+    if (field_20 == 0)
+        return;
+    if (field_70 == 0)
+        return;
+    slot_10(i);
+    int dc = field_20->GetDC_45FE50(0x653860);
+    if (dc != 0)
+    {
+        cv_61c06c(dc, field_8c);
+        int saved = cv_61C038((void*)dc, field_108);
+        cv_61C074(dc, 1);
+        short bx = field_100;
+        while (bx <= field_102)
+        {
+            if ((field_74 != 0 && field_78 != 0) || field_68 != 0)
+                slot_69(dc, i, bx, 1);
+            else
+                slot_69(dc, i, bx, 0);
+            bx++;
+            i++;
+        }
+        cv_61C038((void*)dc, saved);
+        cv_61c06c(dc, 0);
+        field_20->ReleaseDC_45FEA0(0x653860);
+    }
+    slot_11();
+}
+
 // 0x4BC260 — slot 12 (pnl_txt::draw). Zero the +0x38 result; return when the
 // +0x20 surface, +0x70 or +0x6C gates are clear. Otherwise run slot 10 and the
 // +0x4BC360 background, take the surface DC (0x653874 marker), and when the DC

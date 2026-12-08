@@ -40,11 +40,15 @@ public:
     int field_988;                // +0x988
     int field_98c;                // +0x98C
 
+    void M_437410();              // 0x437410
     int Resize_437210(unsigned n);
     int MarkRecord_437740(unsigned index);
     void M_437490(int key);
-    int M_437520(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x437520
+    int M_437520(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x437520
     int M_437760(int* a1);        // 0x437760
     int M_4377C0(unsigned int t, int* a2); // 0x4377C0
+    unsigned char M_437880(int a1); // 0x437880
     C_cluster_437740* Init_437100(int a1);
+    void Free_4371A0();           // 0x4371A0 delete[] records
+    int Tally_4376D0(int row);    // 0x4376D0 quarter of a +0x8FC tally row
 };

@@ -9,13 +9,13 @@
 
 class C_vt6299CC {
 public:
-    virtual void slot_000();  // slot +0x000: sub_56AC10 [matched] — Source/sim/free_sim.cpp
+    virtual void slot_000();  // slot +0x000: sub_56AC10 [matched] — Source/sim/C_vt6299CC.cpp
     virtual void slot_001();  // slot +0x004: sub_411590 [matched] — Source/app/C_vt61D328.cpp
     virtual void slot_002();  // slot +0x008: sub_56B080 [lifted]
     virtual void slot_003();  // slot +0x00C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_004();  // slot +0x010: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_005();  // slot +0x014: sub_40A390 [matched] — Source/app/C_vt61D328.cpp
-    virtual void slot_006();  // slot +0x018: sub_4115A0 [lifted]
+    virtual void slot_006();  // slot +0x018: sub_4115A0 [matched] — Source/app/C_vt61D604.cpp
     virtual void slot_007();  // slot +0x01C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_008();  // slot +0x020: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_009();  // slot +0x024: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp

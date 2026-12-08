@@ -1,5 +1,25 @@
 #include "C_vt61D320.hpp"
+#include <string.h>
 
+// 0x409F50 — default constructor: ids -1, point/ints zero, empty name.
+extern char g_662be0[];
+MATCH_FUNC(0x409F50)
+C_vt61D320* C_vt61D320::Init_409F50()
+{
+    this->field_04 = -1;
+    this->field_08 = -1;
+    this->field_0c = -1;
+    this->field_50 = 0;
+    this->field_54 = 0;
+    this->field_58 = 0;
+    this->field_5c = 0;
+    this->field_60 = 0;
+    this->field_64 = 0;
+    this->field_68 = 0;
+    this->vtbl_00 = (void*)0x61d320;
+    strcpy(this->name_10, g_662be0);
+    return this;
+}
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);

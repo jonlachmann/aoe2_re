@@ -6,6 +6,6 @@
 
 class C_cluster_408200 {
 public:
-    void method_000();  // sub_408200 [lifted]
-    void method_001();  // sub_537B30 [lifted]
+    void method_000();  // sub_408200 [matched] — Source/app/C_vt61CE24.cpp
+    void method_001();  // sub_537B30 [matched] — Source/sim/C_vt627428.cpp
 };

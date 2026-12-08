@@ -29,5 +29,10 @@ public:
     int Update_56B130(int arg);     // vtable slot +0x30
     int Add_56BB10(int obj);
     int Remove_56BB50(int obj);
+    void Wrap_56BC40(int arg);
     void Refresh_56BCD0();
+    class Unit56C0A0* Pick_56C0A0(int type);
+    int Index_56C2B0(int type);
+    void SetSlot_56C3B0(class Unit56C0A0* obj);
+    class Unit56C0A0* Slot_56C3E0(int k);
 };

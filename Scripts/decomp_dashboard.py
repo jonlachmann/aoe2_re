@@ -59,7 +59,10 @@ CLASS_PREFIX = [
 def load_catalog():
     cat = json.load(open(os.path.join(DATA, "disasm32_catalog.json")))
     out = {}
+    skip = {int(a, 16) for a in json.load(open(os.path.join(DATA, "not_functions.json")))["fragments"]}
     for f in cat["functions"]:
+        if f["address"] in skip:
+            continue
         out[f["address"]] = {"name": f["name"], "size": f["size"],
                              "calls_to": f.get("calls_to", []),
                              "is_thunk": f.get("is_thunk", False)}

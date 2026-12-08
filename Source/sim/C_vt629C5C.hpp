@@ -1,0 +1,391 @@
+// C_vt629C5C — tactical AI module (vtable 0x629C5C, 17 slots; ctor 0x571760,
+// dtor 0x573360; the AI +0x40E4 object). Base AI module init 0x4119E0
+// (C_vt61D328 layout). +0xF4 is the owning AI player (world/info at +0xF0);
+// +0x1A8 starts the 239 strategic-number values (0x579640 reads them by index);
+// +0xA1C is the sentinel of the unit-group list (C_vt629C38).
+// Shared by sim/C_vt629C5C.cpp, sim/C_vt629C38.cpp and sim/C_cluster_580060.cpp.
+#pragma once
+
+#include "Function.hpp"
+#include "guest_ptr.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "sim/C_vt629C38.hpp"
+
+typedef C_vt629C38 T629C5CGroup;
+
+class C_vt629C5C_Ratio {
+public:
+    float Ratio_5DDCF0();
+};
+// World map (+0x34) and unit commander (+0x68) of the game world.
+class T629C5CMap { public: char M_481740(int x, int y); };
+class T629C5CCmd {
+public:
+    void Order_58E4A0(C_vt61CE24** objs, int n, int kind, int a, C_vt61CE24* target, float x, float y, int b);
+    void Order_58E5E0(C_vt61CE24** objs, int n, float x, float y, int kind, int target);
+};
+// World clock reached through info +0x8C.
+class C_vt629C5C_Clock {
+public:
+    char pad_00[0x10];
+    unsigned int time_10;         // +0x10
+    char pad_14[0x34 - 0x14];
+    T629C5CMap* map_34;           // +0x34
+    char pad_38[0x68 - 0x38];
+    T629C5CCmd* cmd_68;           // +0x68
+    // This is the game world: 0x5EA420 looks an object up by id.
+    C_vt61CE24* GetObject_5EA420(int id);
+};
+// Unit type (object +0x08) id.
+struct T629C5CType { char pad_00[0x16]; short id_16; };
+class C_vt629C5C_Obj;
+// The player's world/info object (+0xF0).
+class C_vt629C5C_World {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    // +0x30: queue an order (id, group, kind, target, obj, x, y, z, range, flag, 0, arg)
+    virtual void Order_30(int id, int a, int kind, int target, int obj, float x, float y,
+                          float z, float range, int b, int c, int d);
+    virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void Notify_40(C_vt61CE24* o, C_vt629C5C_Obj* s, float x, float y);  // +0x40
+    virtual void Mark_44(int id, void* tile, int flag);  // +0x44 (0x580640)
+
+    char pad_04[0x88 - 0x04];
+    GPTR(C_vt629C5C_Ratio) ratio_88; // +0x88
+    GPTR(C_vt629C5C_Clock) clock_8c; // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+};
+class C_vt629C5C_Obj {
+public:
+    char pad_00[0x38];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    float Dist_52B510(float x, float y, float z);
+    float Dist_52B460(C_vt61CE24* o);
+    char pad_44[0x4c - 0x44];
+    short res_4c;                 // +0x4C carried resource type
+};
+// Owner +0x3720 resource-amount block; +0x5278 retasker.
+class T629C5CRes { public: int Amount_56C520(int res); };
+// Owner +0x1348 diplomacy AI module (C_vt61D460).
+class T629C5CDiplo { public: void Set_40CE70(int p, int kind, int v); };
+class T629C5CRetask { public: char Can_59EF50(C_vt629C5C_Obj* o); char Retask_59F000(int id, int res); };
+// A site record returned by 0x568DA0 (id, tile x/y/z bytes at +8..+A).
+struct T629C5CSite {
+    int id_0;                     // +0x0
+    int f4;                       // +0x4
+    unsigned char x_8;            // +0x8
+    unsigned char y_9;            // +0x9
+    unsigned char z_a;            // +0xA
+};
+// The AI player's +0x1658 object (C_cluster_55FA40).
+class C_vt629C5C_Sites {
+public:
+    int Count_55F0E0(int a, int b);
+    T629C5CSite* Find_568DA0(int id, T629C5CGroup* g, unsigned int time, int* found, int a,
+                             int b, int* ok);
+    int IsSet_55EAD0(int x, int y);
+    void Clear_55EB20(int x, int y);
+    int Width_55F910();
+    int Height_55F940();
+    int Place_565B80(int id, int* xy);
+    C_vt629C5C_Obj* Site_566C80(C_vt61CE24* o);
+    int M_5605B0(C_vt61CE24* o);
+    int Clamp_564E20(int* pt);
+    int Radius_564E80(int kind);
+    int Pick_56A0A0(void* u);     // best target id for unit u, < 0 none
+};
+void* __cdecl sub_5F8F60(int);
+extern void __cdecl sub_5F90B0(void* p);
+
+// Growable int vector (data, count, limit, cap); At() grows through 0x440A20.
+struct T629C5CList {
+    GPTR(int) data;               // +0x0
+    int count;                    // +0x4
+    int limit;                    // +0x8
+    int cap;                      // +0xC
+    int Resize_440A20(int n);
+    int Contains_567FC0(const int& v);
+    int Remove_578760(int v);     // RemoveValue, 1 if found
+    // Append v unless 0x567FC0 finds it; grows through 0x440A20.
+    int AddUniqueC(int v)
+    {
+        if (Contains_567FC0(v) == 1)
+            return 0;
+        if (count > cap - 1)
+            Resize_440A20(count + 1);
+        data[count] = v;
+        count++;
+        return 1;
+    }
+    // At() with Grow inlined (0x581070, 0x581F10).
+    int& AtG(int i)
+    {
+        if (i > cap - 1)
+            Grow(i + 1);
+        return data[i];
+    }
+    int& At(int i)
+    {
+        if (i > cap - 1)
+            Resize_440A20(i + 1);
+        return data[i];
+    }
+    int Contains(int v)
+    {
+        for (int k = 0; k < count && k < cap; k++)
+            if (data[k] == v) return 1;
+        return 0;
+    }
+    void Grow(int n)
+    {
+#ifndef MATCHED_NATIVE
+        int nc;
+        if (n < cap)
+            nc = n;
+        else
+            nc = (cap + 32 > n) ? cap + 32 : n;
+        int* p = (int*)sub_5F8F60(nc * 4);
+        if (!p) return;
+        for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
+        sub_5F90B0(data);
+        data = p;
+        cap = nc;
+#endif
+    }
+    // Remove the first v (search bounded by cap); count floors at 0.
+    void RemoveValue(int v)
+    {
+        int k;
+        for (k = 0; k < cap; k++)
+            if (data[k] == v) break;
+        if (k < cap) {
+            for (; k < cap - 1; k++)
+                data[k] = data[k + 1];
+            if (--count < 0)
+                count = 0;
+        }
+    }
+    // AddUnique growing through 0x440A20 instead of the inline Grow.
+    void AddUniqueR(int v)
+    {
+        if (Contains(v)) return;
+        if (count > cap - 1) Resize_440A20(count + 1);
+        data[count] = v;
+        count++;
+    }
+    void AddUnique(int v)
+    {
+        if (Contains(v)) return;
+        if (count > cap - 1) Grow(count + 1);
+        data[count] = v;
+        count++;
+    }
+};
+
+// Owning AI player (C_vt61D5A8 layout).
+class C_vt629C5C_Owner {
+public:
+    char pad_00[0xf0];
+    GPTR(C_vt629C5C_World) info_f0; // +0xF0
+    char pad_f4[0x1348 - 0xf4];
+    T629C5CDiplo diplo_1348;      // +0x1348 diplomacy AI (C_vt61D460)
+    char pad_1349[0x1658 - 0x1349];
+    C_vt629C5C_Sites sites_1658;  // +0x1658
+    char pad_1659[0x1990 - 0x1659];
+    T629C5CList list_1990;        // +0x1990 building ids
+    char pad_19a0[0x36bc - 0x19a0];
+    int f36bc;                    // +0x36BC (0x582250: >0 enables retargeting)
+    char pad_36c0[0x36c8 - 0x36c0];
+    T629C5CList list_36c8;        // +0x36C8 (0x582D30)
+    T629C5CList list_36d8;        // +0x36D8 enemy unit ids
+    char pad_36e8[0x3720 - 0x36e8];
+    T629C5CRes res_3720;          // +0x3720
+    char pad_3721[0x5278 - 0x3721];
+    GPTR(T629C5CRetask) retask_5278; // +0x5278
+    C_vt629C5C_Obj* Get_410F20(int id);
+    C_vt629C5C_Obj* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
+                                int g2, int unused, int b48, int f44);
+};
+
+// A unit's +0x6C action (C_vt61D5A8 accessors).
+class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); };
+// Get_410F20's result seen as a unit (vtable calls; 0x581510/0x580950).
+class T629C5CUnit : public C_vt61CE24 {
+public:
+    T629C5CAction* Get_52BDA0();
+    float Dist_52B510(float x, float y, float z);
+    char M_52BDB0(int x, int y);
+    char M_52BEA0();
+    float Dist_52B460(C_vt61CE24* o);
+};
+// The world unit group returned by 0x5EB0F0.
+class T629C5CWorldGroup { public: int M_46E810(int a); };
+// A tracked-unit record (50 at +0x564, count +0xA14; 0x580950/0x580A20).
+struct T629C5CRec {
+    int id;                       // +0x00
+    int f4;                       // +0x04
+    int f8;                       // +0x08
+    int fc;                       // +0x0C
+    int f10;                      // +0x10
+    int time_14;                  // +0x14 timeGetTime() when added
+};
+
+
+class C_vt629C5C {
+public:
+    int vtbl_00;                  // +0x00 0x629C5C
+    char pad_04[0xf4 - 0x04];
+    GPTR(C_vt629C5C_Owner) player_f4; // +0xF4
+    T629C5CList list_f8;          // +0xF8
+    T629C5CList list_108;         // +0x108
+    T629C5CList list_118;         // +0x118 candidate unit ids
+    T629C5CList list_128;         // +0x128 unit ids (0x580290)
+    T629C5CList list_138;         // +0x138 unit ids
+    T629C5CList list_148;         // +0x148
+    T629C5CList list_158;         // +0x158
+    T629C5CList list_168;         // +0x168 gatherer unit ids
+    T629C5CList list_178;         // +0x178
+    char pad_188[0x198 - 0x188];
+    T629C5CList list_198;         // +0x198 unit ids
+    char pad_1a8[0x230 - 0x1a8];
+    int f230;                     // +0x230 sn[34]
+    char pad_234[0x2d0 - 0x234];
+    int f2d0;                     // +0x2D0 sn[74] retarget radius
+    char pad_2d4[0x2d8 - 0x2d4];
+    int f2d8;                     // +0x2D8 sn[76]
+    char pad_2dc[0x3c0 - 0x2dc];
+    int f3c0;                     // +0x3C0 sn[134]
+    char pad_3c4[0x444 - 0x3c4];
+    int f444;                     // +0x444 sn[167]
+    char pad_448[0x4b8 - 0x448];
+    int f4b8;                     // +0x4B8 sn[196]
+    int f4bc;                     // +0x4BC sn[197] seconds
+    char pad_4c0[0x508 - 0x4c0];
+    int f508;                     // +0x508 sn[216]
+    char pad_50c[0x530 - 0x50c];
+    int f530;                     // +0x530 sn[226]
+    char pad_534[0x564 - 0x534];
+    T629C5CRec recs_564[50];      // +0x564 tracked (gatherer) units
+    int recCount_a14;             // +0xA14
+    int fa18;                     // +0xA18
+    T629C5CGroup groups_a1c;      // +0xA1C list sentinel (next +0xA54, prev +0xA58)
+    int next_group_id_c74;        // +0xC74
+    int group_count_c78;          // +0xC78
+    char pad_c7c[0xc98 - 0xc7c];
+    T629C5CList list_c98;         // +0xC98
+    char pad_ca8[0xcb8 - 0xca8];
+    T629C5CList list_cb8;         // +0xCB8
+    T629C5CList list_cc8;         // +0xCC8
+    char pad_cd8[0xce8 - 0xcd8];
+    int fce8[8];                  // +0xCE8 per-kind counts (tracked record +0x04)
+    int fd08;                     // +0xD08
+    char pad_d0c[0xea4 - 0xd0c];
+    int fea4;                     // +0xEA4 group id to resume at (0x576B40)
+    int fea8;                     // +0xEA8 group id to resume at (-1 none)
+    char pad_eac[0xec4 - 0xeac];
+    unsigned int time_ec4;        // +0xEC4 0x580BF0 throttle
+    int fec8;                     // +0xEC8
+    char pad_ecc[0x1054 - 0xecc];
+    T629C5CList list_1054;        // +0x1054 tracked object ids
+    char pad_1064[0x1074 - 0x1064];
+    int f1074;                    // +0x1074
+    float x_1078;                 // +0x1078
+    float z_107c;                 // +0x107C
+    float y_1080;                 // +0x1080
+    int phase_1084;               // +0x1084 0x582250 phase (1 units, 2 groups, 3 list +0xF8)
+    int idx_1088;                 // +0x1088 0x582250 resume index
+    int retargeted_108c;          // +0x108C 0x582250 retarget count
+    unsigned int time_1090;       // +0x1090
+    unsigned int time_1094;       // +0x1094
+    unsigned int time_1098;       // +0x1098 0x583E60 throttle
+    unsigned int time_109c;       // +0x109C 0x583DD0 throttle
+
+    int& Sn(int i) { return ((int*)((char*)this + 0x1a8))[i]; } // strategic number i
+
+    void Log_4378C0();            // folded empty debug hook
+    void Refresh_573CC0();
+    void Plan_575F30();
+    void Update_576B40(unsigned int start, unsigned int budget);
+    void Update_576DB0(unsigned int start, unsigned int budget);
+    void Task_577020(T629C5CGroup* g);
+    void Task_577200(T629C5CGroup* g);
+    void Task_5774F0(T629C5CGroup* g);
+    void Nop_408650(T629C5CGroup* g);  // COMDAT-folded empty body
+    void Task_577890(T629C5CGroup* g);
+    void Task_577A90(T629C5CGroup* g);
+    void Task_577B30(T629C5CGroup* g);
+    void Retask_577C00(T629C5CGroup* g);
+    void Task_577C90(T629C5CGroup* g);
+    void Task_577F10(T629C5CGroup* g, int start);
+    void Task_5782D0(T629C5CGroup* g, int start);
+    void Task_578600(T629C5CGroup* g);
+    void Gatherers_5767F0();
+    void Scan_577D20();
+    void Scan_577E20();
+    void Recall_578260(T629C5CGroup* g, int unused);
+    int Order_57BE80(int id, int target);
+    int Order_57BF20(int id, int target, float x, float y, float z, float range, int arg);
+    int Nearest_57B7B0(int* pt);
+    void Mark_57D2A0(int id, int flag);
+    void Mark_57D3D0(int id, float x, float y);
+    int Send_57D520(int id, float x, float y, int flag);
+    void Drop_575C20(int id);
+    void Prune_579070();
+    void Forget_57DD40(int id);
+    void Regroup_57DE40();
+    int Percent_57DE20(float d);
+    int M_5795E0();               // SumGroupUnits_580140(0x65)
+    void Step_57BAC0();
+    int Get_579640(int i);        // sn value (body in sim/free_sim.cpp, S579640)
+    T629C5CGroup* NewGroup_57FC20(int numbered);
+    void Disband_57FCD0(int id);
+    int RemoveUnit_580060(int unit);
+    T629C5CGroup* FindGroup_5800B0(int unit);
+    int CountGroups_5800F0(int type, int sub);
+    int SumGroupUnits_580140(int type);
+    T629C5CGroup* Find_57FDA0(int a, int type, int b, int c);
+    T629C5CGroup* Near_57FE10(int type, int owner, int maxd, int* pt, int side);
+    int M_5801A0();
+    int Gather_580240(T629C5CGroup* g);
+    void Paint_580290(class C_vt620BF8* map);
+    void M_580680(int id);
+    T629C5CRec* FindRec_580920(int id);
+    T629C5CRec* AddRec_580950(int id);
+    void Assign_57E250();
+    int Collect_57E4E0();
+    int Collect_57F7A0();
+    int Locate_5806B0(int id, int* xy); // xy[0], xy[1] tile position
+    int RemoveRec_580A20(int id);
+    int M_580BA0();
+    bool M_581510(int id);
+    void Rebalance_581070();
+    void M_581F10();
+    int Order_57BED0(int id, float x, float y, float range, int flag);
+    int Order_57D850(int id, float x, float y, int target, int owner, int a, int b, int c, int d, int e);
+    int CountTraders_583510(int* out);
+    void Garrison_583930();
+    void Mark_580640(int id, char x, char y);
+    int Retaskable_580B60(int id);
+    int M_580DD0(int unused, int p, int b, int c);
+    int CountNear_581020(C_vt61CE24* target);
+    int CountPending_581250();
+    char Usable_5812A0(C_vt61CE24* o);
+    int Near_582160(int i, C_vt61CE24* target);
+    char Retarget_582250(unsigned int start, unsigned int budget);
+    void M_580BF0(int a, int b, int c);
+    void Send_580E70(int unused, int max, int tid);
+    char Retarget_582730(class T582730Unit* u);
+    int Cost_582960(short type);
+    void Retarget_582D30();
+    int CountOn_583290(int target);
+    int CountOn_5833D0(int target);
+    void Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat);
+    void Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range, float dist);
+    void M_583DD0(int id);
+    void M_583E60(int id);
+};

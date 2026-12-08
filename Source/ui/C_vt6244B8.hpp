@@ -1,0 +1,54 @@
+// C_vt6244B8 — the "Campaign Selection Screen" (vtable 0x6244B8, 87 slots,
+// panel_ez-derived; ctor 0x4D53F0, dtor 0x4D5920, deleting dtor 0x4D5890 in
+// ui/free_ui.cpp). A player-name list (+0x7FC) and a campaign list (+0x818)
+// from the app's +0x1C profile object, a difficulty drop-down (+0x824) and
+// the OK/Cancel buttons. Fields are added at their offsets as bodies match.
+#pragma once
+#include "ui/C_vt622060.hpp"
+#include "ui/C_pnl_lst.hpp"
+#include "ui/C_vt6258F8.hpp"       // C_vt622744 drop-down list
+
+// The app's +0x1C player-profile object as used by this screen.
+class T6244B8Prof {
+public:
+    void M_464DB0(int idx);       // select player
+    void M_464DE0(int idx, int a2); // select campaign
+    int M_464E80(char*** names, int* sel);   // player names
+    int M_464F00(char*** names, int* sel);   // campaign names
+    // Inline wrappers: clearing *names inside them places the zero store
+    // after both argument pushes, as in the original.
+    int GetPlayers(char*** names, int* sel)
+    {
+        *names = 0;
+        return M_464E80(names, sel);
+    }
+    int GetCampaigns(char*** names, int* sel)
+    {
+        *names = 0;
+        return M_464F00(names, sel);
+    }
+};
+
+class C_vt6244B8 : public C_vt622060 {
+public:
+    char pad_484[0x7e4 - 0x484];
+    C_vt621F6C* field_7e4;        // +0x7E4 title
+    int field_7e8, field_7ec, field_7f0, field_7f4; // +0x7E8 player list rect
+    C_vt621F6C* field_7f8;        // +0x7F8 player list label
+    C_pnl_lst* field_7fc;         // +0x7FC player list
+    C_vt621F6C* field_800;        // +0x800 its scroll bar
+    int field_804, field_808, field_80c, field_810; // +0x804 campaign list rect
+    C_vt621F6C* field_814;        // +0x814 campaign list label
+    C_pnl_lst* field_818;         // +0x818 campaign list
+    C_vt621F6C* field_81c;        // +0x81C its scroll bar
+    C_vt621F6C* field_820;        // +0x820 difficulty label
+    C_vt622744* field_824;        // +0x824 difficulty drop-down
+    C_vt621F6C* field_828;        // +0x828 OK button
+    C_vt621F6C* field_82c;        // +0x82C cancel button
+    C_vt621F6C* field_830;        // +0x830 extra button
+    int field_834;                // +0x834 built
+
+    void FillPlayers_4D5C20();
+    void FillCampaigns_4D5D40();
+    void Start_4D5E00();
+};

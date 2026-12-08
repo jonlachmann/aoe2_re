@@ -108,6 +108,29 @@ void C_mouseptr::Shutdown_48A5D0()
     g_66db7c = 0;
 }
 
+// 0x48A610 — detach from the draw system: refused while already detached
+// (+0x13C) or when the cursor is drawn without +0x140; otherwise reset
+// (0x48B530), drop the owner and surface pointers and mark detached.
+MATCH_FUNC(0x48A610)
+int C_mouseptr::Detach_48A610()
+{
+    if (field_13c)
+        return 0;
+    if (!field_0)
+        return 1;
+    if (!field_140)
+        return 0;
+    ((S48B530*)this)->Init_48B530();
+    sys_4 = 0;
+    field_128 = 0;
+    field_12c = 0;
+    field_130 = 0;
+    field_c = 0;
+    field_134 = 0;
+    field_13c = 1;
+    return 1;
+}
+
 // 0x48A6F0 — mouseptr setup: publish this as 0x66DB7C, store enable/owner;
 // disabled -> 1. Fails when the owner's draw system byte +0x3C is 1, hides
 // the Win32 cursor, builds the "%s.slp" shape entry, checks 1..19 surfaces
@@ -458,6 +481,40 @@ void C_mouseptr::Erase_48B300()
     }
     InvalidateRect(sys_4->hwnd_4, &rect_108, 0);
     field_c4 = 0;
+}
+
+// 0x48B4F0 — enable the pointer; without a custom cursor (+0x00) fall back to
+// the arrow, unless +0x13C holds it off.
+extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
+MATCH_FUNC(0x48B4F0)
+void C_mouseptr::Enable_48B4F0()
+{
+    if (field_13c == 0) {
+        if (field_0 == 0)
+            SetCursor(LoadCursorA(0, (const char*)0x7f00));
+        field_134 = 1;
+    }
+}
+
+// 0x48B540 — centre the system cursor on the window (windowed) or screen.
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TMousePtrRect* r);
+extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
+MATCH_FUNC(0x48B540)
+void C_mouseptr::Center_48B540()
+{
+    TMousePtrSysInner* in = sys_4->inner_0;
+    int x;
+    int y;
+    if (in->field_3d == 1) {
+        TMousePtrRect r;
+        GetWindowRect(in->hwnd_4, &r);
+        x = (r.right - r.left) / 2 + r.left;
+        y = (r.bottom - r.top) / 2 + r.top;
+    } else {
+        x = in->width_2c / 2;
+        y = in->height_30 / 2;
+    }
+    SetCursorPos(x, y);
 }
 
 // 0x48B5B0 — draw the cursor straight onto the primary surface (+0x130) in

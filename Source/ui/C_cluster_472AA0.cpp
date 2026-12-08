@@ -85,3 +85,91 @@ void C_cluster_472AA0::M_472B00()
     field_18 = 0;
     field_4 = 0;
 }
+
+// 0x472C10 — read the hotkey table from an open rge file: a version dword
+// (ignored), the row count, then per row its cell count and 12-byte cells.
+// `count` lands in the dead fd home (edi holds fd).
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x472C10)
+char C_cluster_472AA0::Load_472C10(int fd)
+{
+    int version;
+    int count;
+    int n;
+    if (fd >= 0) {
+        sub_4BE980(fd, &version, 4);
+        sub_4BE980(fd, &count, 4);
+        M_473200(count - 1, 0);
+        M_4732B0(count);
+        for (int i = 0; i < count; i++) {
+            sub_4BE980(fd, &n, 4);
+            M_4732E0(i, n);
+            if (n > 0)
+                sub_4BE980(fd, field_C[i], n * 12);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+// 0x472CC0 — write "<prefix><name>.hki" (default prefix 0x662BE0) through
+// 0x4BE7E0(path, 0x8301, 0x180) and 0x472D40. First argument unused.
+MATCH_FUNC(0x472CC0)
+char C_cluster_472AA0::Save_472CC0(int unused, char* prefix)
+{
+    char path[256];
+    char* name = field_14;
+    if (name == 0)
+        return 0;
+    if (prefix == 0)
+        prefix = (char*)ADDR(0x662be0);
+    sub_5FCE14(path, (char*)ADDR(0x652d60), prefix, name);
+    int h = sub_4BE7E0(path, 0x8301, 0x180);
+    if (h >= 0) {
+        Save_472D40(h);
+        sub_4BE860(h);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x472D40 — mirror of 0x472C10: version 1.0f, row count, per-row cells.
+MATCH_FUNC(0x472D40)
+char C_cluster_472AA0::Save_472D40(int fd)
+{
+    int count = field_8;
+    float version = 1.0f;
+    if (fd >= 0) {
+        sub_4BEBD0(fd, &version, 4);
+        sub_4BEBD0(fd, &count, 4);
+        for (int i = 0; i < count; i++) {
+            sub_4BEBD0(fd, &field_10[i], 4);
+            if (field_10[i] > 0)
+                sub_4BEBD0(fd, field_C[i], field_10[i] * 12);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+// 0x472DE0 — destructor body (0x472AF0): free every row block, the row and
+// count tables, the name buffer and the id table.
+MATCH_FUNC(0x472DE0)
+void C_cluster_472AA0::Free_472DE0()
+{
+    if (field_C) {
+        for (int i = 0; i < field_8; i++)
+            if (field_C[i])
+                sub_5F90B0(field_C[i]);
+        sub_5F90B0(field_C);
+    }
+    if (field_10)
+        sub_5F90B0(field_10);
+    if (field_14)
+        sub_5F90B0(field_14);
+    if (field_18)
+        sub_5F90B0(field_18);
+}

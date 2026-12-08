@@ -304,12 +304,12 @@ int C_vt62B308::M_59A0C0(S59A0Rect r, int a5, int a6)
 // whether that pointer entry is non-negative.
 // WIP: only the first pair's load/lea registers differ — original has
 // eax=a1, edx=a2, lea [edx+eax*4]; ours has eax=a2, edx=a1, lea [eax+edx*4].
-// Both operand orders of the source expression give ours' swap.
+// Tried `a2+a1*4`, `a1*4+a2`, split `int i=a1; int j=a2; i=i*4+j`, and
+// `i=a1*4; i+=a2;` — all give ours' swap (register-only plateau).
 WIP_FUNC(0x59A080)
 bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
 {
-    int i;
-    i = a1 * 4;
+    int i = a1 * 4;
     i += a2;
     i = a3 + i * 4;
     i = a4 + i * 4;
@@ -399,6 +399,12 @@ int C_vt62B308::M_59A3B0(int dir)
 // 0x59A9B0 — re-seat the tile pair when it changed; validates the +8/+0xC
 // bounds, snaps a partial neighbour back to its old tile when the modulo
 // remainder is out of range, then drives the 0x59A3D0/0x59A3B0 slot pair.
+// WIP: logic/offsets/callees decode; 400 vs 434 bytes. The gap is epilogue
+// duplication: the original keeps a separate `pop edi/esi/ebp; mov al,1; pop
+// ebx; ret` epilogue at 0x45 (inherited-true), 0xf0 (unchanged), 0x12a
+// (oldx==-1) and 0x1a0 (tail), while ours cross-jumps the inherited-true,
+// unchanged and final success exits into one shared 0x187 epilogue (~11 bytes
+// x3). Tried explicit returns vs goto fail; VC6 keeps ours' merge.
 class S59A3B0 {
 public:
     int Wrap_59A3B0(int value);
@@ -526,6 +532,21 @@ bool C_vt62B308::M_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
     }
     ((C_vt6213C0*)this)->Line_47EEE0(a1, a2, a3, a4, a5, a6);
     return 1;
+}
+
+MATCH_FUNC(0x59ABF0)
+char __stdcall sub_59ABF0(char a1)
+{
+    if (a1 == 1)
+        return a1;
+    if (a1 == 22)
+        return 1;
+    if (a1 == 4)
+        return 1;
+    if (a1 == 23)
+        return 1;
+    char result = (a1 == 26);
+    return result;
 }
 
 // 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and

@@ -30,6 +30,7 @@ public:
     int M_40A310();
     int M_40A330();
     int M_40B630();
+    int M_40B640();
     void M_40A3A0(int v);
     void M_40A3B0(int v);
     void M_40A3C0(int v);
@@ -39,11 +40,14 @@ public:
     int Id_47DA00();
     int Type_48F970();
     void SetUnit_5BFB20(int id);
+    void M_40B650(int v);
+    void M_40B670();
+    void M_43A090(int v);
     char pad_00[0x6c];
     T5502B0Node* next_6c;         // +0x6C
 };
 #define V5502B0(n) virtual void v5502b0_##n();
-class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void M_55FF90(int v, int a); };
+class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void M_55FF90(int v, int a); void M_5652C0(int type, int x, int y, char c); class T551330Node* M_55F200(int a, float x, float y, int b, int c); };
 class T5502B0Diplo {
 public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
@@ -51,7 +55,7 @@ public:
     char pad_04[0x9c - 4];
     int id_9c;                                    // +0x9C
 };
-class T5502B0Stats { public: void M_582B90(int v); };
+class T5502B0Stats { public: void M_582B90(int v); void M_5754B0(int key, float x0, float y0, float x1, float y1); };
 // The AI player as seen from the lists.
 struct T5502B0Ai {
     char pad_00[0xf0];
@@ -59,9 +63,12 @@ struct T5502B0Ai {
     char pad_f4[0x1030 - 0xf4];
     char list_1030[0x1658 - 0x1030];              // +0x1030 T6296A0List
     char info_1658[0x40e4 - 0x1658];              // +0x1658 info (C_cluster_55FA40)
-    char stats_40e4[0x4e18 - 0x40e4];             // +0x40E4
+    char stats_40e4[0x4e14 - 0x40e4];             // +0x40E4
+    int f4e14;                                    // +0x4E14
     int f4e18;                                    // +0x4E18 type 0x114 placed
     int M_410F20(int key);
+    void M_56BC40(int v);
+    int M_56BC60(int v);
 };
 class T5502B0Player {
 public:
@@ -76,17 +83,30 @@ public:
     char pad_00[0xf0];
     int f_f0;                     // +0xF0
     T5502B0Node sentinel_f4;      // +0xF4 (head = +0x160)
-    char pad_164[0x2fc - 0x164];
+    char pad_164[0x174 - 0x164];
+    int count_174;                // +0x174 second list: count
+    T5502B0Node sentinel_178;     // +0x178 second list (head = +0x1E4)
+    class T551330Node* tail_1e8;  // +0x1E8 second list tail (sentinel prev)
+    char pad_1ec[0x2fc - 0x1ec];
     float f2fc;                   // +0x2FC
     float f300;                   // +0x300
     char pad_304[4];
     int f308;                     // +0x308
     int f30c;                     // +0x30C
-    char pad_310[4];
+    int f310;                     // +0x310 last error
     T5502B0Ai* ai_314;            // +0x314
     int M_5509A0(T5502B0Node* u);
     void Line_550B60(class T550B60Obj* o, int x0, int y0, int x1, int y1, int* out);
     void M_5513B0(T5502B0Unit* u, int a);
+    class T551330Node* M_551330(int a);
+    T5502B0Node* M_40C8E0(float x, float y);
+    T5502B0Node* M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5);
+    T5502B0Node* Lower_551450(T5502B0Node* a, T5502B0Node* b);
+};
+// A node with its back link (+0x70), as linked into the +0x178 list.
+class T551330Node : public T5502B0Node {
+public:
+    T5502B0Node* prev_70;         // +0x70
 };
 class T5502B0List {
 public:
@@ -104,4 +124,6 @@ public:
     int M_5502B0(T5502B0Unit* u, int flag);
     int M_550380(T5502B0Unit* u, int key);
     int M_550560(int key);
+    T5502B0Node* M_40B480(int id);
+    int M_550600(int kind, int key, int a3, float x, float y, int id, int a7);
 };

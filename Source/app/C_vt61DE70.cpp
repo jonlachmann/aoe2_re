@@ -21,18 +21,22 @@ class G41AC60 { public: void M_525880(int a1, int a2, int a3, int a4, int a5, in
 // WIP: original keeps `gfx` in eax and copies it to edi only inside the
 // frame branch (mov edi,eax after the flag test); ours holds it in edi from
 // entry (tried param vs local, field_04 reads, short temp).
+// Sweep 2: permuter --loose --types no gain; g from field_04 (in branch and/or
+// condition), cached flags byte, inline Gfx helpers (Multi/Rand), member
+// inline taking g, else-first form: VC6 still coalesces gfx and g in edi.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x41AC60)
 C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow)
 {
+    C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)gfx;
     *(int*)this = 0x61de70;
     *((unsigned char*)this + 8) = 1;
-    field_04 = gfx;
+    field_04 = (int)g;
     field_0C = 0;
     field_10 = 0;
     field_14 = 0;
     field_16 = 0;
-    if (((C_vt61DEB8_Gfx*)gfx)->flags & 4) {
-        C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)gfx;
+    if (g->flags & 4) {
         field_14 = (unsigned short)(rand_5FCA45() * g->frames / 0x7fff);
         if ((short)field_14 >= g->frames)
             field_14 = g->frames - 1;

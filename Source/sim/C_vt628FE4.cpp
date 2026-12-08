@@ -1,0 +1,193 @@
+// C_vt628FE4 — see C_vt628FE4.hpp.
+#include "C_vt628FE4.hpp"
+
+// 0x5492A0 / 0x549350 — ctors (saved game / unit, target, target object):
+// base action 0x4095A0 / 0x409600, vptr 0x628FE4, code 0x95; tell the unit's
+// sound object 0x2DC/0x278.
+#ifndef MATCHED_NATIVE
+class T5492A0Sound {
+public:
+    void M_412BE0(int id);
+    void M_412BF0(int id);
+};
+class T5492A0Unit {
+public:
+    T5492A0Sound* Get_52BDA0();
+};
+class T5492A0Obj {
+public:
+    char pad_00[0x38];
+    int x_38;                     // +0x38
+    int y_3c;                     // +0x3C
+    int z_40;                     // +0x40
+};
+class T5492A0Action {
+public:
+    T5492A0Action(T5492A0Unit* unit, int a2);
+    T5492A0Action(int file, int unit, int a3);
+    ~T5492A0Action();
+    virtual void V0();
+    void SetTarget_409AD0(T5492A0Obj* obj);
+    short code_04;                // +0x04
+    short pad_06;
+    T5492A0Unit* unit_08;         // +0x08
+    char pad_0c[0x20 - 0x0c];
+    int x_20;                     // +0x20
+    int y_24;                     // +0x24
+    int z_28;                     // +0x28
+    char pad_2c[4];
+    int target_30;                // +0x30
+};
+class C_vt628FE4_5492A0 : public T5492A0Action {
+public:
+    C_vt628FE4_5492A0(int file, int unit);
+};
+MATCH_FUNC(0x5492A0)
+C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, int unit)
+    : T5492A0Action(file, unit, 1)
+{
+    code_04 = 0x95;
+    if (unit_08->Get_52BDA0()) {
+        unit_08->Get_52BDA0()->M_412BE0(0x2dc);
+        unit_08->Get_52BDA0()->M_412BF0(0x278);
+    }
+}
+
+#endif
+
+// Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class Td549400 {
+public:
+    void Other_549400();
+};
+class Sd549330 {
+public:
+    Sd549330* D_549330(int flags);
+};
+MATCH_FUNC(0x549330)
+Sd549330* Sd549330::D_549330(int flags)
+{
+    ((Td549400*)this)->Other_549400();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+
+class C_vt628FE4_549350 : public T5492A0Action {
+public:
+    C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* obj);
+};
+MATCH_FUNC(0x549350)
+C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* obj)
+    : T5492A0Action(unit, 1)
+{
+    target_30 = target;
+    code_04 = 0x95;
+    SetTarget_409AD0(obj);
+    if (obj) {
+        x_20 = obj->x_38;
+        y_24 = obj->y_3c;
+        z_28 = obj->z_40;
+    }
+    if (unit_08->Get_52BDA0()) {
+        unit_08->Get_52BDA0()->M_412BE0(0x2dc);
+        unit_08->Get_52BDA0()->M_412BF0(0x278);
+    }
+}
+#endif
+
+// 0x54A7B0 — scan the visible tiles within the unit type's range (+0x2C)
+// for objects of type 0x252 and try to claim each (0x54A8F0).
+MATCH_FUNC(0x54A7B0)
+void C_vt628FE4::Scan_54A7B0()
+{
+    T628FE4Obj* u = unit_08;
+    T628FE4Master* m = u->master_08;
+    int x0 = (int)(u->x_38 - m->range_2c);
+    int x1 = (int)(m->range_2c + u->x_38);
+    int y0 = (int)(u->y_3c - m->range_2c);
+    int y1 = (int)(m->range_2c + u->y_3c);
+    T628FE4Map* map = u->owner_0c->world_8c->map_34;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= map->w_08)
+        x1 = map->w_08 - 1;
+    if (y1 >= map->h_0c)
+        y1 = map->h_0c - 1;
+    for (int x = x0; x <= x1; x++) {
+        for (int y = y0; y <= y1; y++) {
+            if (unit_08->owner_0c->vis_88->Get_5DDB50(x, y) == 0xf) {
+                T628FE4Tile* t = &map->rows_8e8c[y][x];
+                for (int i = 0; i < t->count_0d; i++) {
+                    if (t->objs_14[i]->master_08->id_10 == 0x252)
+                        Take_54A8F0(t->objs_14[i]);
+                }
+            }
+        }
+    }
+}
+
+// 0x54A8F0 — claim object o unless one of its owner's type-0x46 objects
+// (other than 0x252) stands in range; human owners then pick a drop site.
+MATCH_FUNC(0x54A8F0)
+void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
+{
+    T628FE4Master* m = unit_08->master_08;
+    int x0 = (int)(o->x_38 - m->range_2c);
+    int x1 = (int)(m->range_2c + o->x_38);
+    int y0 = (int)(o->y_3c - m->range_2c);
+    int y1 = (int)(m->range_2c + o->y_3c);
+    T628FE4Map* map = unit_08->owner_0c->world_8c->map_34;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= map->w_08)
+        x1 = map->w_08 - 1;
+    if (y1 >= map->h_0c)
+        y1 = map->h_0c - 1;
+    if (o->owner_0c->f9c) {
+        for (int x = x0; x <= x1; x++) {
+            for (int y = y0; y <= y1; y++) {
+                if (o->owner_0c->vis_88->Get_5DDB50(x, y) == 0xf) {
+                    T628FE4Tile* t = &map->rows_8e8c[y][x];
+                    int n = t->count_0d;
+                    for (int i = 0; i < n; i++) {
+                        T628FE4Obj* p = t->objs_14[i];
+                        if (p->master_08->type_04 == 0x46 && p->owner_0c == o->owner_0c
+                            && p->master_08->id_10 != 0x252)
+                            return;
+                    }
+                }
+            }
+        }
+    }
+    o->SetOwner_4C(unit_08->owner_0c);
+    if (!unit_08->owner_0c->IsHuman_48F970())
+        return;
+    if (!target_14) {
+        T628FE4Obj* u = unit_08;
+        int id = -1;
+        switch (u->res_4c) {
+        case 2:
+        case 3:
+        case 56:
+            id = 0x248;
+            break;
+        case 1:
+            id = 0x232;
+            break;
+        case 0:
+            id = 0x44;
+            break;
+        }
+        SetTarget2_58(u->owner_0c->objects_78->Find_49A6F0(0x6d, id, u->x_38, u->y_3c, 1, 2, 0));
+    }
+    if (target_14)
+        o->Notify_A8(target_14, target_14->x_38, target_14->y_3c, target_14->z_40);
+}

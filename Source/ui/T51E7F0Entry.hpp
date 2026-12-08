@@ -10,6 +10,7 @@
 
 class TDrawArea;
 class TField20Obj;
+struct TShapeSrc51E9E0;   // 0x51E9E0 source image (sim/free_sim.cpp)
 
 // One 0x20-byte shape frame row of the +0x10 table (row 0 is the file header).
 struct TShapeRow {
@@ -38,6 +39,7 @@ public:
     T51E7F0Entry(char* name, int id);   // 0x51E7F0
     ~T51E7F0Entry();                    // 0x51EAE0
     T51E7F0Entry* M_51E7F0(char* name, int id);
+    T51E7F0Entry* Build_51E9E0(TShapeSrc51E9E0* src);
     void M_51EAE0();
     bool M_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
     char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);

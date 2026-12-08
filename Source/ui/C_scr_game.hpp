@@ -12,15 +12,51 @@
 // Views of the objects 0x4DB890 (per-frame game-screen tick) touches.
 #define VS4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 
+struct SRec1224;
+
 struct SGPlayer {
-    char pad_00[0xa2];
+    char pad_00[0x74];
+    void** objs_74;               // +0x74 object pointer array indexed by entry word
+    struct SGObjList* list_78;    // +0x78 owned objects (0x4E0A40)
+    char pad_7c[0x9c - 0x7c];
+    int f9c;                      // +0x9C interface loaded
+    char pad_a0;
+    unsigned char civ_a1;         // +0xA1 interface style (1..3)
     char type_a2;                 // +0xA2
     char pad_a3[0xa8 - 0xa3];
     struct { char pad[0x18]; float f18; }* attr_a8; // +0xA8
-    char pad_ac[0x1a4 - 0xac];
+    char pad_ac[0x155 - 0xac];
+    unsigned char b155;           // +0x155 interface set
+    char pad_156[0x1a4 - 0x156];
     int id_1a4;                   // +0x1A4
     char pad_1a8[0x24c - 0x1a8];
     int val_24c;                  // +0x24C
+    void Select_4AD970(int id);   // 0x4AD970
+    int Count_5A4E00(int a, int b); // 0x5A4E00
+    void M_59E910(struct SRec1224** list, short* count, int a); // 0x59E910
+};
+
+// Records at this->f1224 (stride 0x28) used by 0x4E68A0.
+struct SRec1224 {
+    char pad_00[4];
+    short idx_4;                  // +0x4 index into SGPlayer::objs_74
+    short f6;                     // +0x6
+    char pad_08[0x28 - 0x08];
+};
+
+// Objects fetched through SGPlayer::objs_74 by 0x4E68A0.
+struct SEntry68A0 {
+    char pad_00[0xc];
+    short f_c;                    // +0xC
+    short f_e;                    // +0xE
+    char pad_10[0x97 - 0x10];
+    unsigned char type_97;        // +0x97
+    char pad_98[0xac - 0x98];
+    int f_ac;                     // +0xAC
+    char pad_b0[0x182 - 0xb0];
+    unsigned char id_182;         // +0x182
+    char pad_183[0x1c2 - 0x183];
+    short f1c2;                   // +0x1C2
 };
 
 struct SGOpts { char pad[0x8a8]; int f8a8; };
@@ -50,11 +86,40 @@ struct SGPoint { int x; int y; };
 #include "game/C_cluster_423AC0.hpp"   // its +0x1610 object (SGPly2 view merged)
 #include "game/S438120.hpp"            // its +0x15F8 object (SGTbl view merged)
 
-class SGObj { public: char pad[0x98]; int f98; char pad_9c[0xa2 - 0x9c]; char state_a2; };
+class SGObj { public: char M_4AD440(int index); char pad[0x98]; int f98; char pad_9c[0xa2 - 0x9c]; char state_a2;
+    char pad_a3[0x154 - 0xa3]; char b154; char pad_155[0xa1c - 0x155]; short sa1c; char pad_a1e[0x166c - 0xa1e]; float f166c; float f1670; };
 struct SGGameData { char pad[0x8ea8]; short count_8ea8; char pad_8eaa[0x8ecd - 0x8eaa]; unsigned char b8ecd; unsigned char b8ece; };
 class SGCiv { public: char* Name_520030(); };
 // Player records at SGGameData+0 (stride 0x1A0), used by 0x4E1E10.
 struct SGPlyRec { char pad[0x8c]; char active_8c; char pad_8d[0xb0 - 0x8d]; SGCiv* civ_b0; char pad_b4[0xd9 - 0xb4]; unsigned char terr_d9; char pad_da[0x1a0 - 0xda]; };
+
+class SGObjMgr {
+public:
+    void Select_58E080(void* obj);
+    void SetSpeed_58DF50(float speed);
+    void M_43A720();
+    void M_58E590(void* obj, int id, short n);
+    void M_58E990(int obj);
+};
+class SGCmdMap {
+public:
+    void M_5247B0(int a, int x, int y, int z);
+    void M_5247E0(int a, int on);
+};
+// The player's selected object as 0x4DF6B0 reads it.
+struct SGSelMaster { char pad[4]; char type_4; };
+struct SGSelObj {
+    void* vptr;
+    int f4;                       // +0x04
+    SGSelMaster* master_8;        // +0x08
+    void* owner_c;                // +0x0C
+    char pad_10[0x1fc - 0x10];
+    int f1fc;                     // +0x1FC
+    int f200;                     // +0x200
+    int f204;                     // +0x204
+    int f208;                     // +0x208
+    int f20c;                     // +0x20C
+};
 
 class SGGame {
 public:
@@ -64,14 +129,24 @@ public:
     void M_5CD6B0();
     char pad_04[0x18 - 4];
     unsigned f18;                 // +0x18
-    char pad_1c[0x34 - 0x1c];
+    char pad_1c[0x24 - 0x1c];
+    float speed_24;               // +0x24 game speed (0x4E3140)
+    char pad_28[0x34 - 0x28];
     SGGameData* data_34;          // +0x34
     char pad_38[0x48 - 0x38];
     short count_48;               // +0x48
     char pad_4a[0x4c - 0x4a];
     SGObj** objs_4c;          // +0x4C
-    char pad_50[0x94 - 0x50];
+    char pad_50[0x68 - 0x50];
+    class SGObjMgr* mgr_68;       // +0x68 (0x4E2CD0, 0x4E3140)
+    char pad_6c[0x70 - 0x6c];
+    class SGCmdMap* cmd_70;       // +0x70 (0x4DF6B0)
+    char pad_74[0x94 - 0x74];
     short cur_94;                 // +0x94
+    char pad_96[0x200 - 0x96];
+    int f200;                     // +0x200 (0x4E0110)
+    char pad_204[0x214 - 0x204];
+    char f214;                    // +0x214 map shown
 };
 
 class SGPnl {
@@ -102,6 +177,20 @@ public:
     void M_4B2AD0();
     void M_4B2910(int a, int b);
     int M_4B28B0(int a);
+    void M_5D40C0(void* p);
+    void M_4441C0(void* p);
+    void M_5A70E0(void* p);
+    void M_5A7870(void* p);
+    void M_5A6AA0(int color, int a);
+    void M_4BBA80(int color, int a);
+    void M_4AF800(int index, int color, int a3);
+    int Mode_5C47D0();
+    void M_5AC660(int kind, int id);
+    void M_4B6F80(int a, char* text, int id, int flags, int r, int g, int b, int c, int d, int e, int f);
+    void M_5C47C0(int v);
+    void M_5C53B0();
+    void M_5A7920(int a);
+    unsigned char Get_5A7940();
     char pad_04[0x38 - 4];
     int f38;                      // +0x38
     char pad_3c[0xf8 - 0x3c];
@@ -117,6 +206,18 @@ extern int g_6542C4;
 extern int g_740684;
 extern int g_6645B4;
 extern const char g_6543C4[];       // "lost.wav" (same literal; see 0x4DB890)
+
+// The +0x10A4 string-table object of the game object (0x539A60 class).
+class SGNameTbl {
+public:
+    int Map_53B3D0(int id);
+    int Map_53A960(int id);
+    int Map_53AE30(int id);
+};
+class SGNameGame {
+public:
+    char* Name_5BCAD0(int id, int a, int b, int c);
+};
 
 class SGHelpMap {
 public:
@@ -144,31 +245,40 @@ struct SGDrawNode { SGDrawPnl* obj; void* prev; SGDrawNode* next; };
 
 // Game screen (vtable 0x624914, ptr at app+0x149C). The vptr lives in pad_00.
 class SGOvPanel_4DA4B0;
+class SGUnit_4E7A80;
 class C_scr_game {
 public:
     void M_4A1DD0(SGPnl* p);
+    void ShowGroup_4DA590(int v);
     void Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg);
     void M_4E4080();
     void M_4E0110();
     void M_4E40D0();
-    void M_4E6680();
-    void M_4E68A0();
-    void M_4E6A90();
-    void M_4E6BA0();
-    void M_4E6C30();
-    void M_4E6C10();
-    void M_4DFF50(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
-    void ResetButtons_4DF9A0();
-    void ShowButtons_4DFA20();
-    void M_4E7C60(int mode);
-    void M_4E8570();
-    void M_4E4CE0();
-    void M_4E8180();
+    void SetPlayer_4DF230(int unused, int id);
+    void M_4DF1A0(int a, int b);
+    void Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
+                    unsigned char d, unsigned char e, unsigned char f);
     void M_4DF6B0();
+    void M_4E00D0();
+    void M_4E8180();
+    void M_4E4CE0();
     int M_4E85F0();
     void M_4E2C00();
     void M_4DF830();
+    void ResetButtons_4DF9A0();
+    void ShowButtons_4DFA20();
+    void M_4E7840();
+    void M_4E7930();
+    SGUnit_4E7A80* M_4E7A80(int id);
+    void M_4E7B90(int v, int which);
+    char M_4E7C10(int v, int which);
+    void M_4E7C60(int mode);
+    SGUnit_4E7A80* M_4E7CA0(int id);
+    void M_4E7E40(int cmd);
     void M_4E1800();
+    void M_4E03B0();
+    void M_4E1060();
+    void M_4E0A40();
     int Draw_4DB5A0();
     void Tick_4DB890();
     int HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp);
@@ -181,7 +291,8 @@ public:
     void GetHelpInfo_4E2370(int x, int y);
     int GetString_4A2140(int id, char* buf, int len);
     char* GetString_4A2180(int id);
-    void TypeName_4DFCC0(int id, int type, char* out);
+    int TypeName_4DFCC0(int id, int type, char* out);
+    int SetButton_4DFDB0(C_tpnl_btn* btn, int a2, int type, int a4, char* text, int id);
     void M_4E45B0();
     void Flash_4E6480();
     void M_4E6430();
@@ -191,6 +302,58 @@ public:
     void M_4E3020();
     void M_4E4140();
     void Layout_4E45C0(int show, int width, int height);
+    void M_4E29E0();
+    void M_4E2A50(int id);
+    void M_4E2CD0();
+    void M_4E2D80();
+    void M_4E2E60();
+    void M_4E2F40();
+    void M_4E2F90();
+    void M_4E3070();
+    void M_4E30C0();
+    void M_4E3140(int faster);
+    void M_4E32D0();
+    void M_4E3310(int id);
+    void M_4E3360();
+    void M_4E33B0();
+    void M_4E3F10();
+    void M_4E63F0(char a);
+    void M_4E3400();
+    void M_4E3470();
+    void Map_4E34C0(int show, int mode);
+    void M_4E35D0();
+    void SetMapMode_4E3620(int mode);
+    void M_4E3650(int a, int b);
+    void M_4E3740();
+    void M_4E3760();
+    void M_4E37F0();
+    void M_4E3960(int a);
+    void M_4E39D0(int id);
+    void M_4E3AB0(int idx);
+    void M_4E3D00(int id, short n);
+    void M_4E4030();
+    void M_4E41A0();
+    void M_4E4230();
+    void M_4E4280(int a);
+    void M_4E42B0();
+    void M_4E4330();
+    void M_4E43A0();
+    void M_4E4490();
+    void M_4E5E40(int cmd, int arg);
+    void M_4E5F60(int a);
+    void M_4E6280();
+    void M_4E6340();
+    void M_4DF960(int a, char* text, int c, int d);
+    int M_4DFA70(char* out, void* rec, int type, int id);
+    short M_4DFC90(unsigned char id);
+    void M_4E68A0();
+    void M_4E6680();
+    void M_4E6A90();
+    void M_4E6BA0();
+    void M_4E6C30();
+    void M_4E6C10();
+    void M_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    void M_4E8570();
 
     char pad_00[0x14];
     int w_14;                     // +0x14
@@ -210,15 +373,21 @@ public:
     int f78;                      // +0x78
     char pad_7c[0x84 - 0x7c];
     int drawing_84;               // +0x84
-    char pad_88[0x830 - 0x88];
+    char pad_88[0x82c - 0x88];
+    int mode_82c;                 // +0x82C map mode (0x4E34C0)
     int arr_830[250];             // +0x830 reset table (1000 bytes)
     int field_c18;                // +0xC18
     int arr_c1c[250];             // +0xC1C reset table (1000 bytes)
     int field_1004;               // +0x1004
     T51E7F0Entry* shape_1008;     // +0x1008 background shape (0x4E1AC0)
-    char pad_100c[0x101c - 0x100c];
+    T51E7F0Entry* shape_100c;     // +0x100C
+    char pad_1010[0x1014 - 0x1010];
+    T51E7F0Entry* shape_1014;     // +0x1014
+    T51E7F0Entry* shape_1018;     // +0x1018
     int f101c;                    // +0x101C
-    char pad_1020[0x1044 - 0x1020];
+    char pad_1020[0x1028 - 0x1020];
+    int arr_1028[6];              // +0x1028 (0x4E68A0 button index table)
+    int f1040;                    // +0x1040 button background shape
     int f1044;                    // +0x1044 (0x4E6480 button value)
     char pad_1048[0x1050 - 0x1048];
     T51E7F0Entry* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
@@ -245,7 +414,8 @@ public:
     char pad_112c[0x1130 - 0x112c];
     SGPnl* pnl_1130;          // +0x1130
     SGPnl* pnl_1134;          // +0x1134
-    char pad_1138[0x1164 - 0x1138];
+    char pad_1138[0x113c - 0x1138];
+    SGPnl* pnl_113c[10];      // +0x113C player score rows (0x4E0110)
     SGPnl* pnl_1164;
     SGPnl* pnl_1168;
     SGPnl* pnl_116c;
@@ -255,8 +425,11 @@ public:
     char pad_117c[0x11a4 - 0x117c];
     SGPnl* pnl_11a4;          // +0x11A4 (0x4DF830 age/attr label)
     SGPnl* pnl_11a8;          // +0x11A8
-    char pad_11ac[0x11e8 - 0x11ac];
-    int f11e8;                    // +0x11E8
+    SGPnl* pnl_11ac;          // +0x11AC (0x4E30C0)
+    union {
+        SGPnl* rows_11b0[15];     // +0x11B0 unit-count rows, filled from [14] down (0x4E0A40)
+        struct { char pad_11b0[0x11e8 - 0x11b0]; int f11e8; };  // +0x11E8
+    };
     char pad_11ec[0x11f4 - 0x11ec];
     SGPnl* pnl_11f4[3];       // +0x11F4
     SGGame* game_1200;        // +0x1200
@@ -266,7 +439,11 @@ public:
     unsigned last_1210;           // +0x1210
     int player_1214;              // +0x1214
     short val_1218;               // +0x1218
-    char pad_121a[0x12c8 - 0x121a];
+    char pad_121a[0x1224 - 0x121a];
+    SRec1224* f1224;              // +0x1224 record list (0x4E68A0)
+    char pad_1228[0x122c - 0x1228];
+    short count_122c;             // +0x122C
+    char pad_122e[0x12c8 - 0x122e];
     unsigned interval_12c8;       // +0x12C8 terrain-music check interval
     unsigned last_12cc;           // +0x12CC
     int playing_12d0;             // +0x12D0
@@ -285,7 +462,8 @@ public:
     int help_1304;                // +0x1304
     char help_text_1308[0x400];   // +0x1308
     int f1708;                    // +0x1708
-    char pad_170c[0x1714 - 0x170c];
+    int civ_170c;                 // +0x170C interface style in use
+    int width_1710;               // +0x1710 screen width it was built for
     unsigned time_1714;           // +0x1714
     int pending_1718;             // +0x1718
     char pad_171c[0x1720 - 0x171c];
@@ -293,7 +471,8 @@ public:
     unsigned last_1724;           // +0x1724
     char pad_1728[0x1730 - 0x1728];
     int f1730;                    // +0x1730
-    char pad_1734[0x1794 - 0x1734];
+    int mapmode_1734;             // +0x1734 (0x4E34C0)
+    char pad_1738[0x1794 - 0x1738];
     int f1794;                    // +0x1794
     unsigned interval_1798;       // +0x1798
     unsigned last_179c;           // +0x179C
@@ -301,12 +480,17 @@ public:
     int over_17a4;                // +0x17A4
     int won_17a8;                 // +0x17A8
     SGSound* sound_17ac;      // +0x17AC
-    char pad_17b0[0x17b8 - 0x17b0];
+    unsigned time_17b0;           // +0x17B0 last speed change (0x4E3140)
+    unsigned time_17b4;           // +0x17B4 last 0x4E3850 run
     char f17b8;                   // +0x17B8 (0x4DB730: run 0x4E6430)
-    char pad_17b9[0x17c0 - 0x17b9];
+    char pad_17b9[0x17bc - 0x17b9];
+    unsigned f17bc;               // +0x17BC last 0x4E6430 toggle
     unsigned flash_17c0;          // +0x17C0 last button flash (0x4E6480)
     int f17c4;                    // +0x17C4
-    char pad_17c8[0x1804 - 0x17c8];
+    char pad_17c8[0x17ec - 0x17c8];
+    int f17ec;                    // +0x17EC last idle villager id (0x4E7A80)
+    int f17f0;                    // +0x17F0 last idle military id (0x4E7CA0)
+    char pad_17f4[0x1804 - 0x17f4];
     int track_1804;               // +0x1804 terrain music track id
     char pad_1808[0x1814 - 0x1808];
     int f1814;                    // +0x1814

@@ -1,4 +1,7 @@
 #include "C_vt6213C0.hpp"
+#include "ui/T51E7F0Entry.hpp"
+#include "matched_mem.h"
+#include <math.h>
 
 
 // 0x47F770 — report two fields of a member object when present.
@@ -12,6 +15,57 @@ public:
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
+
+extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern int g_66db74;
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+
+// 0x47B730 — load constructor: read the 0x9158-byte map block from fd, then
+// reset the runtime pointers (+0x8E8C rows etc.), take the world from the
+// game object, clear the obstruction map global, load the terrain and border
+// shapes (ids remapped through remap), the tiles when loadTiles, and clear
+// the four 17-entry tables at +0x9048.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x47B730)
+C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
+{
+    *(int*)this = 0x6213c0;
+    *(int*)((char*)this + 0x8eec) = 0;
+    sub_4BE980(fd, (char*)this, 0x9158);
+    *(void**)((char*)this + 0x8ee8) = g_6645c4->field_41c;
+    *(int*)((char*)this + 0x4) = 0;
+    *(int*)((char*)this + 0x8ec4) = 0;
+    rows = 0;
+    *(int*)((char*)this + 0x8ef8) = 0;
+    *(int*)((char*)this + 0x8ec8) = 0;
+    *(int*)((char*)this + 0x8ee0) = 0;
+    g_66db74 = 0;
+    *(int*)((char*)this + 0x8efc) = 0;
+    cls_8f00 = 0;
+    LoadTerrainShapes_480360(remap);
+    LoadBorderShapes_480750(remap);
+    *(int*)((char*)this + 0x8ed0) = 0;
+    *(int*)((char*)this + 0x8ed4) = 0;
+    *(int*)((char*)this + 0x8ed8) = 0;
+    *(int*)((char*)this + 0x8edc) = 0;
+    if (loadTiles)
+        Load_47C120(fd);
+    *(int*)((char*)this + 0x903c) = 0;
+    *(int*)((char*)this + 0x9040) = 0;
+    *(int*)((char*)this + 0x9044) = 0;
+    *(int*)((char*)this + 0x9038) = 0;
+    int* t = (int*)((char*)this + 0x9048);
+    for (int i = 0; i < 0x11; i++) {
+        t[0x33] = 0;
+        t[0] = 0;
+        t[0x11] = 0;
+        t[0x22] = 0;
+        t++;
+    }
+    *(int*)((char*)this + 0x9034) = 0;
+    return this;
+}
+#endif
 
 class Td47bc70 {
 public:
@@ -30,6 +84,648 @@ Sd47B820* Sd47B820::D_47B820(int flags)
     return this;
 }
 
+// 0x47C740 — mark every tile in the (normalised, clamped) rectangle dirty
+// (+0x07 = 0xCC) and store v at +0x0A; nothing when it misses the map.
+MATCH_FUNC(0x47C740)
+void C_vt6213C0::Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v)
+{
+    int t;
+    if (x0 > x1) {
+        t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (y0 > y1) {
+        t = y0;
+        y0 = y1;
+        y1 = t;
+    }
+    if (x1 < 0 || y1 < 0 || x0 >= width || y0 >= height)
+        return;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    for (int y = y0; y <= y1; y++) {
+        M6213Tile* p = &rows[y][x0];
+        for (int x = x0; x <= x1; x++) {
+            p->f07 = 0xcc;
+            p->f0a = v;
+            p++;
+        }
+    }
+}
+
+// 0x47C990 — stamp an object footprint [x0..x1]x[y0..y1] (clamped) rooted
+// at (x, y): the root tile gets kind 0x40 and the extent index from
+// 0x47CDF0, every other tile kind 0x20 with its (dy, dx) step back towards
+// the root packed through the 0x653108 / 0x6530C0 tables. False when the
+// root lies outside the rectangle or the rectangle misses the map.
+#ifndef MATCHED_NATIVE
+extern int g_6530c0[16];
+extern signed char g_653108[];
+MATCH_FUNC(0x47C990)
+bool C_vt6213C0::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
+{
+    int t;
+    if (x0 > x1) {
+        t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (y0 > y1) {
+        t = y0;
+        y0 = y1;
+        y1 = t;
+    }
+    if (x < x0 || x > x1 || y < y0 || y > y1)
+        return false;
+    if (x0 >= width || y0 >= height || x1 < 0 || y1 < 0)
+        return false;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    for (int yy = y0; yy <= y1; yy++) {
+        M6213Tile* tile = &rows[yy][x0];
+        int dy = yy - y;
+        if (dy < -8)
+            dy = -8;
+        else if (dy > 7)
+            dy = 7;
+        unsigned char hi = g_653108[dy] << 4;
+        if (g_6530c0[hi >> 4] != dy)
+            __asm int 3
+        for (int xx = x0; xx <= x1; xx++, tile++) {
+            int dx = xx - x;
+            if (dx < -8)
+                dx = -8;
+            else if (dx > 7)
+                dx = 7;
+            unsigned char lo = g_653108[dx];
+            if (g_6530c0[lo] != dx)
+                __asm int 3
+            if (yy == y && xx == x) {
+                tile->link_0c = AddExtent_47CDF0(x, y, x0, y0, x1, y1);
+                tile->flags = (tile->flags & 0xdf) | 0x40;
+            } else {
+                tile->flags = (tile->flags & 0xbf) | 0x20;
+                tile->link_0c = lo | hi;
+            }
+        }
+    }
+    return true;
+}
+#endif
+
+// 0x47CC40 — follow the tile links (+0x0B kind 0x20, steps from +0x0C via
+// the 0x6530C0 table) from (x, y) back to the owning tile; true with its
+// position, false off the map. A bad link breaks into the debugger.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x47CC40)
+bool C_vt6213C0::Root_47CC40(int x, int y, int* ox, int* oy)
+{
+    *ox = x;
+    *oy = y;
+    while (x >= 0 && x < width && y >= 0 && y < height) {
+        M6213Tile* t = &rows[y][x];
+        unsigned char c = t->flags & 0x60;
+        if (c == 0x40 || c == 0) {
+            *ox = x;
+            *oy = y;
+            return true;
+        }
+        int dx;
+        int dy;
+        if (c == 0x20) {
+            dx = g_6530c0[t->link_0c & 0xf];
+            dy = g_6530c0[t->link_0c >> 4];
+        } else {
+            dx = 0;
+            dy = 0;
+            __asm int 3
+        }
+        x -= dx;
+        y -= dy;
+        if (dx == 0 && dy == 0) {
+            __asm int 3
+            return false;
+        }
+    }
+    return false;
+}
+#endif
+
+// 0x47CCF0 — like 0x47CC40, but return the footprint rectangle of the
+// object rooted at the found tile (extent table +0x8ED8); false off the map
+// or on a tile without one.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x47CCF0)
+bool C_vt6213C0::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* oy1)
+{
+    *ox0 = x;
+    *oy0 = y;
+    *ox1 = x;
+    *oy1 = y;
+    while (x >= 0 && x < width && y >= 0 && y < height) {
+        M6213Tile* t = &rows[y][x];
+        unsigned char c = t->flags & 0x60;
+        if (c == 0x40) {
+            int idx = t->link_0c;
+            if (idx == 0)
+                return false;
+            M6213Ext e = ext_8ed8[idx - 1];
+            *ox0 = x - e.x0;
+            *oy0 = y - e.y0;
+            *ox1 = e.x1 + x;
+            *oy1 = e.y1 + y;
+            return true;
+        }
+        if (c == 0)
+            return false;
+        int dx;
+        int dy;
+        if (c == 0x20) {
+            dx = g_6530c0[t->link_0c & 0xf];
+            dy = g_6530c0[t->link_0c >> 4];
+        } else {
+            dx = 0;
+            dy = 0;
+            __asm int 3
+        }
+        x -= dx;
+        y -= dy;
+        if (dx == 0 && dy == 0) {
+            __asm int 3
+            return false;
+        }
+    }
+    return false;
+}
+#endif
+
+// 0x47CDF0 — intern the footprint extent of an object rooted at (x, y)
+// over [x0..x1]x[y0..y1] in the extent table (+0x8ED8, grown by 8) and
+// return its 1-based index; a new extent also gets its edge-tile pair set
+// (+0x8EDC: the corners, then every second tile along the edges). 0 when
+// the rectangle misses the map or is a single tile.
+// WIP: only the grow loop differs: the original borrows edi (np, spilled
+// to [esp+0x24]) as the copy temp, ours borrows ebx (x, reloaded from its
+// arg slot). Tried: struct vs int copies, if/else arm order, split np
+// declaration, a copy of x, store order after the loop, permute (no gain).
+WIP_FUNC(0x47CDF0)
+int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
+{
+    int nx = 0;
+    int ny = 0;
+    int cnt = 0;
+    int t;
+    if (x0 > x1) {
+        t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (y0 > y1) {
+        t = y0;
+        y0 = y1;
+        y1 = t;
+    }
+    if (x0 >= width || y0 >= height || x1 < 0 || y1 < 0)
+        return 0;
+    if (x0 == x1 && y0 == y1)
+        return 0;
+    M6213Ext e;
+    e.x0 = x - x0;
+    e.y0 = y - y0;
+    e.x1 = x1 - x;
+    e.y1 = y1 - y;
+    int i;
+    if (capExt_8ed4 > 0) {
+        for (i = 0; i < nExt_8ed0; i++)
+            if (*(int*)&ext_8ed8[i] == *(int*)&e)
+                return i + 1;
+    }
+    if (nExt_8ed0 >= capExt_8ed4 || capExt_8ed4 == 0) {
+        int cap = capExt_8ed4 + 8;
+        M6213Ext* ne = (M6213Ext*)operator new(cap * 4);
+        M6213Pair** np = (M6213Pair**)operator new(cap * 4);
+        for (i = 0; i < cap; i++) {
+            if (i < nExt_8ed0) {
+                *(int*)&ne[i] = *(int*)&ext_8ed8[i];
+                np[i] = pairs_8edc[i];
+            } else {
+                *(int*)&ne[i] = 0;
+                np[i] = 0;
+            }
+        }
+        if (ext_8ed8)
+            sub_5F90B0(ext_8ed8);
+        ext_8ed8 = ne;
+        if (pairs_8edc)
+            sub_5F90B0(pairs_8edc);
+        pairs_8edc = np;
+        capExt_8ed4 = cap;
+    }
+    ext_8ed8[nExt_8ed0] = e;
+    int w = x1 - x0 + 1;
+    if (w == 1)
+        nx = 1;
+    else if (w == 2)
+        nx = 2;
+    else if (w > 2)
+        nx = (w + 1) >> 1;
+    int h = y1 - y0 + 1;
+    if (h == 1) {
+        ny = 1;
+        cnt = nx;
+    } else if (h == 2) {
+        ny = 2;
+        cnt = nx * 2;
+    } else if (h > 2) {
+        ny = (h + 1) >> 1;
+        cnt = (ny + nx) * 2 - 4;
+    }
+    pairs_8edc[nExt_8ed0] = (M6213Pair*)operator new((cnt + 2) * 8);
+    M6213Pair* list = pairs_8edc[nExt_8ed0];
+    list[0].b = cnt + 1;
+    list[0].a = 0;
+    int dy0 = y0 - y;
+    int dx0 = x0 - x;
+    AddPair_47D1C0(list, dx0, dy0);
+    int dx1 = x1 - x;
+    AddPair_47D1C0(list, dx1, dy0);
+    int dy1 = y1 - y;
+    AddPair_47D1C0(list, dx0, dy1);
+    AddPair_47D1C0(list, dx1, dy1);
+    if (nx > 2) {
+        for (i = 1; i <= nx - 2; i++) {
+            AddPair_47D1C0(list, x0 + i * 2 - x, dy0);
+            if (ny > 1)
+                AddPair_47D1C0(list, x1 - i * 2 - x, dy1);
+        }
+    }
+    if (ny > 2) {
+        for (i = 1; i <= ny - 2; i++) {
+            AddPair_47D1C0(list, dx0, y0 + i * 2 - y);
+            if (nx > 1)
+                AddPair_47D1C0(list, dx1, y1 - i * 2 - y);
+        }
+    }
+    return ++nExt_8ed0;
+}
+
+// 0x47D1C0 — add the non-zero pair (a, b) to list unless it is full or
+// already holds it.
+MATCH_FUNC(0x47D1C0)
+void C_vt6213C0::AddPair_47D1C0(M6213Pair* list, int a, int b)
+{
+    if (a == 0 && b == 0)
+        return;
+    if (!list)
+        return;
+    int n = list[0].a;
+    if (n >= list[0].b)
+        return;
+    for (int k = 1; k <= n; k++)
+        if (list[k].a == a && list[k].b == b)
+            return;
+    n++;
+    list[n].a = a;
+    list[n].b = b;
+    list[0].a = n;
+}
+
+// 0x47DA10 — one elevation smoothing pass over [x0..x1]x[y0..y1] grown by
+// one tile: a tile below `h` rises by one when a neighbour (8-connected)
+// is higher than that, a tile above it drops by one when a neighbour is
+// lower. True when any tile changed.
+MATCH_FUNC(0x47DA10)
+char C_vt6213C0::Smooth_47DA10(int x0, int y0, int x1, int y1, unsigned char h)
+{
+    short w = (short)width;
+    short ul = -1 - w;
+    short ur = 1 - w;
+    short up = -w;
+    char changed = 0;
+    if (x0 > 0)
+        x0--;
+    if (y0 > 0)
+        y0--;
+    if (x1 < width - 1)
+        x1++;
+    if (y1 < height - 1)
+        y1++;
+    for (int y = y0; y <= y1; y++) {
+        M6213Tile* t = &rows[y][x0];
+        for (int x = x0; x <= x1; t++, x++) {
+            short e = t->elev;
+            char c = 0;
+            if (e < h) {
+                e++;
+                if (y > 0 && t[up].elev > e) c = 1;
+                if (y < height - 1 && t[w].elev > e) c = 1;
+                if (x > 0 && t[-1].elev > e) c = 1;
+                if (x < width - 1 && t[1].elev > e) c = 1;
+                if (y > 0) {
+                    if (x > 0 && t[ul].elev > e) c = 1;
+                    if (x < width - 1 && t[ur].elev > e) c = 1;
+                }
+                if (y < height - 1) {
+                    if (x > 0 && t[(short)(w - 1)].elev > e) c = 1;
+                    if (x < width - 1 && t[(short)(w + 1)].elev > e) c = 1;
+                }
+            } else if (e > h) {
+                e--;
+                if (y > 0 && t[up].elev < e) c = 1;
+                if (y < height - 1 && t[w].elev < e) c = 1;
+                if (x > 0 && t[-1].elev < e) c = 1;
+                if (x < width - 1 && t[1].elev < e) c = 1;
+                if (y > 0) {
+                    if (x > 0 && t[ul].elev < e) c = 1;
+                    if (x < width - 1 && t[ur].elev < e) c = 1;
+                }
+                if (y < height - 1) {
+                    if (x > 0 && t[(short)(w - 1)].elev < e) c = 1;
+                    if (x < width - 1 && t[(short)(w + 1)].elev < e) c = 1;
+                }
+            } else
+                continue;
+            if (c) {
+                t->elev = (unsigned char)e;
+                changed = 1;
+            }
+        }
+    }
+    return changed;
+}
+
+// 0x47DD60 — remove one-tile elevation pinches: repeatedly grow the
+// rectangle by one and, for every tile with higher neighbours on two
+// opposite sides (N+S or W+E), raise it by one when below `h`, else level
+// every higher neighbour down to it; until a pass changes nothing.
+// WIP: register roles only: the original keeps `this` in ebx (spilled to
+// [esp+0x18]) and coalesces flag n with the zero register ebp; here `this`
+// is in ebp and the zero in edi. Tried the flag zeroing order (original:
+// nw ne est se s sw wst n), the f-flag form of 0x47E0D0, permute.
+WIP_FUNC(0x47DD60)
+void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
+{
+    short w = (short)width;
+    short ul = -1 - w;
+    short up = -w;
+    short ur = 1 - w;
+    char changed;
+    do {
+        changed = 0;
+        if (x0 > 0)
+            x0--;
+        if (y0 > 0)
+            y0--;
+        if (x1 < width - 1)
+            x1++;
+        if (y1 < height - 1)
+            y1++;
+        for (int y = y0; y <= y1; y++) {
+            M6213Tile* t = &rows[y][x0];
+            for (int x = x0; x <= x1; t++, x++) {
+                short e = t->elev;
+                short n, s, wst, est, nw, ne, sw, se;
+                nw = 0;
+                ne = 0;
+                est = 0;
+                se = 0;
+                s = 0;
+                sw = 0;
+                wst = 0;
+                n = 0;
+                if (y > 0 && t[up].elev > e) n = 1;
+                if (y < height - 1 && t[w].elev > e) s = 1;
+                if (x > 0 && t[-1].elev > e) wst = 1;
+                if (x < width - 1 && t[1].elev > e) est = 1;
+                if (y > 0) {
+                    if (x > 0 && t[ul].elev > e) nw = 1;
+                    if (x < width - 1 && t[ur].elev > e) ne = 1;
+                }
+                if (y < height - 1) {
+                    if (x > 0 && t[(short)(w - 1)].elev > e) sw = 1;
+                    if (x < width - 1 && t[(short)(w + 1)].elev > e) se = 1;
+                }
+                char f = 0;
+                if (n && s)
+                    f = 1;
+                if (est && wst)
+                    f = 1;
+                if (f) {
+                    if (e >= h) {
+                        if (nw) t[ul].elev = (unsigned char)e;
+                        if (n) t[up].elev = (unsigned char)e;
+                        if (ne) t[ur].elev = (unsigned char)e;
+                        if (est) t[1].elev = (unsigned char)e;
+                        if (se) t[(short)(w + 1)].elev = (unsigned char)e;
+                        if (s) t[w].elev = (unsigned char)e;
+                        if (sw) t[(short)(w - 1)].elev = (unsigned char)e;
+                        if (wst) t[-1].elev = (unsigned char)e;
+                    } else
+                        t->elev = (unsigned char)(e + 1);
+                    changed = 1;
+                }
+            }
+        }
+    } while (changed);
+}
+
+// 0x47E0D0 — settle the elevation inside [x0..x1]x[y0..y1]: repeatedly grow
+// it by two, remove pinches (0x47DD60), raise/level tiles whose higher
+// diagonal neighbours are not joined along an edge, until neither that nor
+// a smoothing pass (0x47DA10) changes anything; then refresh the area.
+// WIP: three scheduling diffs: the `changed = 0` store lands after the four
+// param stores (original: between them and the first test), the `this`
+// reload before the row loop, and the w+-1 indices use inc/dec edx where
+// the original builds them with lea eax,[edx+-1]. Tried four placements of
+// `changed = 0`, (short)(1 + w), permute.
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x47E0D0)
+void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
+{
+    short w = (short)width;
+    short ul = -1 - w;
+    short up = -w;
+    short ur = 1 - w;
+    char changed;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    do {
+        changed = 0;
+        x0 -= 2;
+        y0 -= 2;
+        x1 += 2;
+        y1 += 2;
+        changed = 0;
+        if (x0 < 0)
+            x0 = 0;
+        if (y0 < 0)
+            y0 = 0;
+        if (x1 >= width)
+            x1 = width - 1;
+        if (y1 >= height)
+            y1 = height - 1;
+        Pinch_47DD60(x0, y0, x1, y1, h);
+        for (int y = y0; y <= y1; y++) {
+            M6213Tile* t = &rows[y][x0];
+            for (int x = x0; x <= x1; t++, x++) {
+                short e = t->elev;
+                short n, s, wst, est, nw, ne, sw, se;
+                n = 0;
+                ne = 0;
+                est = 0;
+                se = 0;
+                s = 0;
+                sw = 0;
+                wst = 0;
+                nw = 0;
+                if (y > 0 && t[up].elev > e) n = 1;
+                if (y < height - 1 && t[w].elev > e) s = 1;
+                if (x > 0 && t[-1].elev > e) wst = 1;
+                if (x < width - 1 && t[1].elev > e) est = 1;
+                if (y > 0) {
+                    if (x > 0 && t[ul].elev > e) nw = 1;
+                    if (x < width - 1 && t[ur].elev > e) ne = 1;
+                }
+                if (y < height - 1) {
+                    if (x > 0 && t[(short)(w - 1)].elev > e) sw = 1;
+                    if (x < width - 1 && t[(short)(w + 1)].elev > e) se = 1;
+                }
+                char f = 0;
+                if (nw && ((ne && !n) || (est && !ne) || (sw && !wst) || (s && !sw) || (se && !s && !est)))
+                    f = 1;
+                if (ne && !f && ((se && !est) || (s && !se) || (nw && !n) || (wst && !nw) || (sw && !wst && !s)))
+                    f = 1;
+                if (se && !f && ((sw && !s) || (wst && !sw) || (ne && !est) || (n && !ne) || (nw && !n && !wst)))
+                    f = 1;
+                if (sw && !f && ((nw && !wst) || (n && !nw) || (se && !s) || (est && !se) || (ne && !est && !n)))
+                    f = 1;
+                if (f) {
+                    if (e >= h) {
+                        if (nw) t[ul].elev = (unsigned char)e;
+                        if (n) t[up].elev = (unsigned char)e;
+                        if (ne) t[ur].elev = (unsigned char)e;
+                        if (est) t[1].elev = (unsigned char)e;
+                        if (se) t[(short)(w + 1)].elev = (unsigned char)e;
+                        if (s) t[w].elev = (unsigned char)e;
+                        if (sw) t[(short)(w - 1)].elev = (unsigned char)e;
+                        if (wst) t[-1].elev = (unsigned char)e;
+                    } else
+                        t->elev = (unsigned char)(e + 1);
+                    changed = 1;
+                }
+            }
+        }
+    } while (Smooth_47DA10(x0, y0, x1, y1, h) || changed);
+    Refresh_4817A0(x0, y0, x1, y1, 0, 0, 0);
+}
+
+// 0x47E630 — grow terrain `ter` over [x0..x1]x[y0..y1] (grown by one per
+// round): pass 0 converts tiles with `ter` on two opposite sides, pass 1
+// also tiles where a diagonal `ter` neighbour is not joined along an edge
+// (0x481AA0 sets the terrain); until a round changes nothing.
+// WIP: register roles: the original never gives `this` a callee-saved
+// register (ecx, spilled to [esp+0x24]; ebx/ebp/esi/edi pushed after the
+// first clamps) and holds nw/sw/wst in ebx/edi/ebp; ours keeps `this` in
+// edi. Logic and block layout follow the original.
+WIP_FUNC(0x47E630)
+void C_vt6213C0::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char ter)
+{
+    short w = (short)width;
+    short ul = -1 - w;
+    short up = -w;
+    short ur = 1 - w;
+    char changed;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    do {
+        changed = 0;
+        if (x0 > 0)
+            x0--;
+        if (y0 > 0)
+            y0--;
+        if (x1 < width - 1)
+            x1++;
+        if (y1 < height - 1)
+            y1++;
+        for (int pass = 0; pass < 2; pass++) {
+            for (int y = y0; y <= y1; y++) {
+                M6213Tile* t = &rows[y][x0];
+                for (int x = x0; x <= x1; t++, x++) {
+                    if (t->terrain == ter)
+                        continue;
+                    short n, s, wst, est, nw, ne, sw, se;
+                    nw = 0;
+                    n = 0;
+                    ne = 0;
+                    est = 0;
+                    se = 0;
+                    s = 0;
+                    sw = 0;
+                    wst = 0;
+                    if (y > 0 && t[up].terrain == ter) n = 1;
+                    if (y < height - 1 && t[w].terrain == ter) s = 1;
+                    if (x > 0 && t[-1].terrain == ter) wst = 1;
+                    if (x < width - 1 && t[1].terrain == ter) est = 1;
+                    if (pass == 1) {
+                        if (y > 0) {
+                            if (x > 0 && t[ul].terrain == ter) nw = 1;
+                            if (x < width - 1 && t[ur].terrain == ter) ne = 1;
+                        }
+                        if (y < height - 1) {
+                            if (x > 0 && t[(short)(w - 1)].terrain == ter) sw = 1;
+                            if (x < width - 1 && t[(short)(w + 1)].terrain == ter) se = 1;
+                        }
+                    }
+                    char f = 0;
+                    if (pass == 0) {
+                        if ((n && s) || (est && wst))
+                            f = 1;
+                    } else {
+                        if (nw && ((ne && !n) || (est && !ne) || (sw && !wst) || (s && !sw) || (se && !s && !est)))
+                            f = 1;
+                        if (ne && !f && ((nw && !n) || (wst && !nw) || (se && !est) || (s && !se) || (sw && !wst && !s)))
+                            f = 1;
+                        if (se && !f && ((ne && !est) || (n && !ne) || (sw && !s) || (wst && !sw) || (nw && !wst && !n)))
+                            f = 1;
+                        if (sw && !f && ((nw && !wst) || (n && !nw) || (se && !s) || (est && !se) || (ne && !est && !n)))
+                            f = 1;
+                    }
+                    if (f) {
+                        SetTerrain_481AA0(world_8ee8, x, y, ter, 0, 0);
+                        changed = 1;
+                    }
+                }
+            }
+        }
+    } while (changed);
+}
+#endif
+
 MATCH_FUNC(0x47F770)
 char S47F770::Get_47F770(int* a2, int* a3)
 {
@@ -42,11 +738,334 @@ char S47F770::Get_47F770(int* a2, int* a3)
     return 0;
 }
 
+#ifndef MATCHED_NATIVE
+// Guest vtable 0x6213C0 view (the class itself has no C++ vptr).
+class C_vt6213C0_Vt {
+public:
+    virtual void s00();
+    virtual void s01();
+    virtual void s02();
+    virtual bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
+    virtual void s04();
+    virtual void s05();
+    virtual void s06();
+    virtual bool Plot_47EED0(int x, int y, int w, int v);    // slot +0x1C
+};
+
+// 0x47EB50 (slot +0x10) — clip the end points to the map, then step along
+// the line in unit increments and apply the slot +0x0C brush (half width)
+// at every step and at the exact end point.
+MATCH_FUNC(0x47EB50)
+bool C_vt6213C0::Line_47EB50(int x0, int y0, int x1, int y1, int w, int v)
+{
+    w >>= 1;
+    if (x0 < 0) x0 = 0;
+    if (x1 >= width) x1 = width - 1;
+    if (y0 < 0) y0 = 0;
+    if (y1 >= height) y1 = height - 1;
+    double dx = x1 - x0;
+    double dy = y1 - y0;
+    int n = (int)sqrt(dx * dx + dy * dy);
+    dx /= n;
+    dy /= n;
+    double x = x0;
+    double y = y0;
+    ((C_vt6213C0_Vt*)this)->Brush_47EAC0(x0, y0, w, v);
+    for (int i = 0; i < n; i++) {
+        x += dx;
+        y += dy;
+        ((C_vt6213C0_Vt*)this)->Brush_47EAC0((int)x, (int)y, w, v);
+    }
+    if (x1 != x || y1 != y)
+        ((C_vt6213C0_Vt*)this)->Brush_47EAC0(x1, y1, w, v);
+    return true;
+}
+#endif
+
 MATCH_FUNC(0x47EED0)
 bool C_vt6213C0::M_47EED0(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return false;
+}
+
+#ifndef MATCHED_NATIVE
+// 0x47EEE0 (slot +0x20) — 0x47EB50 with the slot +0x1C operation at full w.
+MATCH_FUNC(0x47EEE0)
+bool C_vt6213C0::Line_47EEE0(int x0, int y0, int x1, int y1, int w, int v)
+{
+    if (x0 < 0) x0 = 0;
+    if (x1 >= width) x1 = width - 1;
+    if (y0 < 0) y0 = 0;
+    if (y1 >= height) y1 = height - 1;
+    double dx = x1 - x0;
+    double dy = y1 - y0;
+    int n = (int)sqrt(dx * dx + dy * dy);
+    dx /= n;
+    dy /= n;
+    double x = x0;
+    double y = y0;
+    ((C_vt6213C0_Vt*)this)->Plot_47EED0(x0, y0, w, v);
+    for (int i = 0; i < n; i++) {
+        x += dx;
+        y += dy;
+        ((C_vt6213C0_Vt*)this)->Plot_47EED0((int)x, (int)y, w, v);
+    }
+    if (x1 != x || y1 != y)
+        ((C_vt6213C0_Vt*)this)->Plot_47EED0(x1, y1, w, v);
+    return true;
+}
+#endif
+
+// 0x480180 — save: width, height, the +0x8EEC object, the two flag bytes,
+// then the tiles: terrain + elevation bytes per tile (data version >= 7.0),
+// else the raw 0x1C-byte tile block; then 0x47D220 and the +0x8EF0 object.
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern float g_6611fc;
+MATCH_FUNC(0x480180)
+void C_vt6213C0::Save_480180(int fd)
+{
+    sub_4BEBD0(fd, &width, 4);
+    sub_4BEBD0(fd, &height, 4);
+    sub_8eec->Save_5EC470(fd);
+    sub_4BEBD0(fd, &f8ecd, 1);
+    sub_4BEBD0(fd, &f8ece, 1);
+    if (g_6611fc >= 7.0f) {
+        for (int y = 0; y < height; y++) {
+            M6213Tile* t = rows[y];
+            for (int x = 0; x < width; x++) {
+                char b = t->terrain;
+                sub_4BEBD0(fd, &b, 1);
+                b = t->elev;
+                sub_4BEBD0(fd, &b, 1);
+                t++;
+            }
+        }
+    } else {
+        sub_4BEBD0(fd, tiles_04, height * width * 0x1c);
+    }
+    Save_47D220(fd);
+    sub_8ef0->Save_5DE760(fd);
+}
+
+extern void __cdecl sub_499BC0(char** dst, char* a, char* b);
+
+// 0x480360 — load the shape of every enabled terrain (name + ".slp"),
+// disabling the terrain when it fails; remap its sound index.
+// Indexed through the typed member array (a cast pointer or a record
+// pointer moves the loop anchor).
+MATCH_FUNC(0x480360)
+void C_vt6213C0::LoadTerrainShapes_480360(int* remap)
+{
+    char* name = 0;
+    for (int i = 31; i >= 0; i--) {
+        if (trec[i].h.enabled) {
+            sub_499BC0(&name, trec[i].h.name, (char*)ADDR(0x653158));
+            trec[i].h.shape_20 = new T51E7F0Entry(name, trec[i].h.id_1c);
+            if (!trec[i].h.shape_20->valid_14)
+                trec[i].h.enabled = 0;
+            if (trec[i].h.idx_24 >= 0)
+                trec[i].h.idx_24 = remap[trec[i].h.idx_24];
+            else
+                trec[i].h.idx_24 = 0;
+        }
+    }
+    if (name)
+        sub_5F90B0(name);
+}
+
+// 0x480430 — read the terrain table (text: a row count, then per row the
+// terrain index, two names, ids, colours, frame counts and flags, 19 frame
+// runs and the per-terrain pairs) into the terrain records; every record is
+// disabled first. fclose runs even when fopen failed (original).
+extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                    // fclose
+extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
+typedef int (__cdecl* M6213Scan1)(void* f, char* fmt, short* a);
+extern char __cdecl sub_499BA0(unsigned char* a1);
+typedef int (__cdecl* M6213Scan2)(void* f, char* fmt, short* a, short* b);
+typedef int (__cdecl* M6213Scan23)(void* f, char* fmt, short*, char*, char*, int*, int*, int*,
+                                   short*, short*, short*, short*, short*, short*, short*,
+                                   float*, float*, short*, short*, short*, short*, short*,
+                                   short*, short*, short*);
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x480430)
+void C_vt6213C0::LoadTerrains_480430(char* name, int* remap)
+{
+    short idx;
+    char s1[16];
+    char s2[16];
+    int id, h, f2c;
+    short u7, a8, a9, a10, snd, a12, a13;
+    float f14, f15;
+    short a16, a17, a18, a19, a20, a21, a22, cnt;
+    short val;
+    for (int i = 31; i >= 0; i--)
+        trec[i].h.enabled = 0;
+    void* f = sub_5FCE01(name, (char*)ADDR(0x64d2b4));
+    if (f) {
+        ((M6213Scan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &nTerr_8ea8);
+        for (short n = nTerr_8ea8 - 1; n >= 0; n--) {
+            short sum = 0;
+            if (((M6213Scan23)sub_5FE1FC)(f, (char*)ADDR(0x653160), &idx, s1, s2, &id, &h, &f2c,
+                                          &u7, &a8, &a9, &a10, &snd, &a12, &a13, &f14, &f15,
+                                          &a16, &a17, &a18, &a19, &a20, &a21, &a22, &cnt) != -1
+                && idx < 32 && idx >= 0) {
+                M6213TerrRec* r = &trec[idx];
+                for (int j = 0; j < 19; j++) {
+                    ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &r->fr_4e[j].a, &r->fr_4e[j].b);
+                    r->fr_4e[j].ofs = sum;
+                    sum += r->fr_4e[j].a * r->fr_4e[j].b;
+                }
+                for (short k = 0; k < cnt; k++) {
+                    ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &idx, &val);
+                    r->fc6[idx] = val;
+                }
+                r->height_28 = h;
+                r->f2c = f2c;
+                r->h.idx_24 = snd >= 0 ? remap[snd] : 0;
+                r->c32 = (unsigned char)a10;
+                r->c31 = (unsigned char)a8;
+                r->c30 = (unsigned char)a9;
+                r->c33 = (unsigned char)a19;
+                r->c34 = (unsigned char)a20;
+                r->c36 = (unsigned char)a21;
+                r->c35 = (unsigned char)a22;
+                sub_499BA0((unsigned char*)s1);
+                strcpy(r->h.name1_02, s1);
+                strcpy(r->h.name, s2);
+                r->h.id_1c = id;
+                r->f48 = 0;
+                r->h.enabled = 1;
+                r->fc2 = a17;
+                r->fc4 = a18;
+                r->c37 = (unsigned char)a12;
+                r->f38 = a13;
+                r->f3a = f14 == 0.0f ? 0 : (int)(f15 / f14);
+                r->f3c = f14;
+                r->f40 = f15;
+                r->f44 = 0;
+                r->f46 = 0;
+                r->f4c = 0;
+                r->f4d = 0;
+                r->alias_c0 = a16;
+            }
+        }
+    }
+    sub_5FCD00(f);
+}
+#pragma function(strcpy)
+
+// 0x480750 — the same for the 16 border records.
+MATCH_FUNC(0x480750)
+void C_vt6213C0::LoadBorderShapes_480750(int* remap)
+{
+    char* name = 0;
+    for (int i = 15; i >= 0; i--) {
+        if (brec[i].h.enabled) {
+            sub_499BC0(&name, brec[i].h.name, (char*)ADDR(0x653158));
+            brec[i].h.shape_20 = new T51E7F0Entry(name, brec[i].h.id_1c);
+            if (!brec[i].h.shape_20->valid_14)
+                brec[i].h.enabled = 0;
+            if (brec[i].h.idx_24 >= 0)
+                brec[i].h.idx_24 = remap[brec[i].h.idx_24];
+            else
+                brec[i].h.idx_24 = 0;
+        }
+    }
+    if (name)
+        sub_5F90B0(name);
+}
+
+
+// 0x480820 — the same for the 16 border records (19 x 12 frame runs).
+typedef int (__cdecl* M6213Scan16)(void* f, char* fmt, short*, char*, char*, int*, short*, short*,
+                                   short*, short*, short*, short*, short*, float*, float*,
+                                   short*, short*, short*);
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x480820)
+void C_vt6213C0::LoadBorders_480820(char* name, int* remap)
+{
+    short idx;
+    char s1[16];
+    char s2[16];
+    int id;
+    short u5, a6, a7, a8, snd, a10, a11;
+    float f12, f13;
+    short a14, a15, a16;
+    for (int i = 15; i >= 0; i--)
+        brec[i].h.enabled = 0;
+    void* f = sub_5FCE01(name, (char*)ADDR(0x64d2b4));
+    if (f) {
+        ((M6213Scan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &nBord_8eaa);
+        for (short n = nBord_8eaa - 1; n >= 0; n--) {
+            short sum = 0;
+            if (((M6213Scan16)sub_5FE1FC)(f, (char*)ADDR(0x6531b8), &idx, s1, s2, &id, &u5, &a6,
+                                          &a7, &a8, &snd, &a10, &a11, &f12, &f13,
+                                          &a14, &a15, &a16) != -1
+                && idx < 16 && idx >= 0) {
+                M6213BordRec* r = &brec[idx];
+                for (short j = 0; j < 19; j++) {
+                    M6213Frames* fr = r->fr_42[j];
+                    for (short k = 0; k < 12; k++) {
+                        ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &fr->a, &fr->b);
+                        fr->ofs = sum;
+                        sum += fr->b * fr->a;
+                        fr++;
+                    }
+                }
+                r->h.idx_24 = snd >= 0 ? remap[snd] : 0;
+                r->c2a = (unsigned char)a8;
+                r->c29 = (unsigned char)a6;
+                r->c28 = (unsigned char)a7;
+                sub_499BA0((unsigned char*)s1);
+                strcpy(r->h.name1_02, s1);
+                strcpy(r->h.name, s2);
+                r->h.id_1c = id;
+                r->h.enabled = 1;
+                r->c2b = (unsigned char)a10;
+                r->f2c = a11;
+                r->f2e = f12 == 0.0f ? 0 : (int)(f13 / f12);
+                r->f30 = f12;
+                r->f34 = f13;
+                r->f38 = 0;
+                r->f3a = 0;
+                r->f3c = 0;
+                r->f40 = 0;
+                r->f41 = 0;
+                r->f59a = (char)a14;
+                r->f59c = a15;
+                r->f59e = a16;
+            }
+        }
+    }
+    sub_5FCD00(f);
+}
+#pragma function(strcpy)
+
+// 0x480AD0 — read the terrain object table (text: a count, then lines of
+// terrain, object id, density, placement) into the enabled terrain records
+// (at most 30 each). fclose runs even when fopen failed (original).
+typedef int (__cdecl* M6213Scan4)(void* f, char* fmt, short* a, short* b, short* c, short* d);
+MATCH_FUNC(0x480AD0)
+void C_vt6213C0::LoadTerrainObjects_480AD0(char* name)
+{
+    void* f = sub_5FCE01(name, (char*)ADDR(0x64d2b4));
+    short n;
+    short ter, obj, dens, place;
+    if (f) {
+        ((M6213Scan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &n);
+        while (((M6213Scan4)sub_5FE1FC)(f, (char*)ADDR(0x6531f4), &ter, &obj, &dens, &place) != -1) {
+            if (trec[ter].h.enabled && trec[ter].nObj_19c < 30) {
+                n = trec[ter].nObj_19c;
+                trec[ter].objId_106[n] = obj;
+                trec[ter].objDens_142[n] = dens;
+                trec[ter].objPlace_17e[n] = (char)place;
+                trec[ter].nObj_19c++;
+            }
+        }
+    }
+    sub_5FCD00(f);
 }
 
 extern int g_74079c;
@@ -85,10 +1104,85 @@ void C_vt6213C0::Edge_482080(int x, int y)
     else t->flags &= ~1;
 }
 
+// 0x482270 — tile (x, y, z) to screen: sx = (x + y) * half-width + ox,
+// sy = (y + 1 - x - z) * half-height - half-height + oy.
+MATCH_FUNC(0x482270)
+void C_vt6213C0::ToScreen_482270(short* sx, short* sy, float x, float y, float z, int ox, int oy)
+{
+    *sx = (short)((int)((x + y) * tileW_8eb4) + ox);
+    *sy = (short)((int)((y + 1.0f - x - z) * tileH_8eb2) - tileH_8eb2 + oy);
+}
+
 // Object-list block pool (size classes at +0x8F24, class table at +0x8F00).
 // The pool helpers ignore `this`; callers still pass the map in ecx.
 extern "C" void* __cdecl sub_5F8F60(unsigned int n);   // operator new
 #ifndef MATCHED_NATIVE
+
+// 0x4822E0 — build the object-list pools: size-class thresholds 2/4/12/250
+// and block growth (map area / 8, / 32, 32, 16), the length -> class table
+// (+0x8F00, 251 bytes) and the four pools with their first block.
+MATCH_FUNC(0x4822E0)
+void C_vt6213C0::InitPools_4822E0()
+{
+    int area = height * width;
+    thr_8f04[0] = 2;
+    thr_8f04[1] = 4;
+    grow_8f14[0] = area / 8;
+    thr_8f04[2] = 0xc;
+    grow_8f14[2] = 0x20;
+    grow_8f14[1] = area / 32;
+    thr_8f04[3] = 0xfa;
+    grow_8f14[3] = 0x10;
+    cls_8f00 = (unsigned char*)operator new(0xfb);
+    int k;
+    int c;
+    for (c = 0, k = 0; c <= 0xfa; c++) {
+        if (c > thr_8f04[k])
+            k++;
+        cls_8f00[c] = (unsigned char)k;
+    }
+    for (int i = 0; i < 4; i++) {
+        pools[i].blocks = 0;
+        pools[i].counts = 0;
+        pools[i].index_0c = i;
+        pools[i].cap = 8;
+        pools[i].nblocks = 0;
+        pools[i].free_18 = 0;
+        pools[i].cur = -1;
+        pools[i].idx = -1;
+        pools[i].total = 0;
+        pools[i].avail = 0;
+        pools[i].grow = grow_8f14[i];
+        pools[i].size_30 = thr_8f04[i];
+        Reset_4829D0(&pools[i]);
+        Grow_4824B0(&pools[i], 8);
+        AddBlock_482570(&pools[i], grow_8f14[i]);
+    }
+    poolsInit_8efc = 1;
+}
+
+// 0x482410 — free every pool block, the block/count arrays and the class
+// table.
+MATCH_FUNC(0x482410)
+void C_vt6213C0::FreePools_482410()
+{
+    if (poolsInit_8efc == 0)
+        return;
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < pools[i].nblocks; j++)
+            if (pools[i].blocks[j])
+                sub_5F90B0(pools[i].blocks[j]);
+        if (pools[i].blocks)
+            sub_5F90B0(pools[i].blocks);
+        if (pools[i].counts)
+            sub_5F90B0(pools[i].counts);
+        pools[i].blocks = 0;
+        pools[i].counts = 0;
+    }
+    sub_5F90B0(cls_8f00);
+    cls_8f00 = 0;
+    poolsInit_8efc = 0;
+}
 
 // 0x4824B0 — grow pool p's block/count arrays to n entries (no-op when they
 // already hold more), carrying the old entries over.
@@ -136,6 +1230,58 @@ void C_vt6213C0::AddBlock_482570(M6213Pool* p, int n)
     }
 }
 
+// 0x4825F0 — delete every object of a tile's list (busy flag +0x0F set
+// meanwhile) and return its cells to the pool.
+MATCH_FUNC(0x4825F0)
+void C_vt6213C0::Clear_4825F0(M6213List* list)
+{
+    int n = list->count;
+    M6213Unit** items = list->items;
+    int cls = cls_8f00[n];
+    if (n == 0)
+        return;
+    list->busy_0f = 1;
+    for (int i = 0; i < n; i++)
+        delete items[i];
+    Free_4829B0(&pools[cls], (void**)items);
+    list->items = 0;
+    list->count = 0;
+    list->busy_0f = 0;
+}
+
+// 0x482670 — delete the object at index i of a tile's list; the last one
+// fills the hole and the list moves to the next smaller size class when its
+// length crosses a class boundary (as 0x482760).
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x482670)
+void C_vt6213C0::RemoveAt_482670(M6213List* list, int i)
+{
+    int n = list->count;
+    M6213Unit** items = list->items;
+    int cls = cls_8f00[n];
+    if (n > 0 && i < n) {
+        list->busy_0f = 1;
+        delete items[i];
+        n--;
+        list->busy_0f = 0;
+        if (i < n)
+            items[i] = items[n];
+        if (n == 0) {
+            Free_4829B0(&pools[cls], (void**)items);
+            list->count = (unsigned char)n;
+            return;
+        }
+        if (cls_8f00[n] != cls_8f00[n + 1]) {
+            M6213Unit** nw = (M6213Unit**)Alloc_482920(cls - 1);
+            memcpy(nw, items, n * 4);
+            Free_4829B0(&pools[cls], (void**)items);
+            list->items = nw;
+        }
+        list->count = (unsigned char)n;
+    }
+}
+#pragma function(memcpy)
+
 // 0x482760 — remove u from a tile's object list; moves the list to the
 // next smaller size class when its length crosses a class boundary.
 // WIP: one byte short. The original loads the class-table bytes as
@@ -143,6 +1289,7 @@ void C_vt6213C0::AddBlock_482570(M6213Pool* p, int n)
 // and loads [eax]/[eax+1]. Tried t[n]/t[n+1] via a local, &t[n] pointer,
 // unsigned char n, int temporaries, m = n-1 with t[m]/t[n], if/else join.
 #pragma intrinsic(memcpy)
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x482760)
 void C_vt6213C0::Remove_482760(M6213List* list, M6213Unit* u)
 {
@@ -231,7 +1378,113 @@ void** C_vt6213C0::Alloc_482920(int cls)
     }
     return c;
 }
+
+// 0x4829F0 — the object of a tile's list with type +0x10 == id (and owner
+// byte +0x48 == owner when checkOwner) nearest to (x, y), restricted to the
+// zone of (x, y) when zone is given; the first match when x or y is -1.
+MATCH_FUNC(0x4829F0)
+M6213Unit* C_vt6213C0::Nearest_4829F0(M6213List* list, int id, float x, float y, char checkOwner, char owner, M6213Zone* zone)
+{
+    int z;
+    if (x > -1.0f && y > -1.0f && zone)
+        z = zone->Get_52BDB0((int)x, (int)y);
+    else
+        z = -1;
+    M6213Unit* best = 0;
+    float bd = -1.0f;
+    for (int i = 0; i < list->count; i++) {
+        M6213Unit* u = list->items[i];
+        if (u->type->f10 != id)
+            continue;
+        if (checkOwner && u->f48 != owner)
+            continue;
+        if (x == -1.0f || y == -1.0f)
+            return u;
+        if (z > -1 && zone->Get_52BDB0((int)u->x_38, (int)u->y_3c) != z)
+            continue;
+        float dx = x - u->x_38;
+        float dy = y - u->y_3c;
+        float d = dx * dx + dy * dy;
+        if (bd == -1.0f || bd > d) {
+            bd = d;
+            best = u;
+        }
+    }
+    return best;
+}
+
+// 0x482B60 — first object of a tile's list whose type id (+0x16) is id
+// (this unused).
+MATCH_FUNC(0x482B60)
+M6213Unit* C_vt6213C0::Find_482B60(M6213List* list, int id)
+{
+    for (int i = 0; i < list->count; i++)
+        if (list->items[i]->type->id == id)
+            return list->items[i];
+    return 0;
+}
 #endif
+
+// 0x482D90 — size the shape cache by physical memory: up to 34 MB preload
+// the 17 shapes (+0x9114, ids at res+0x39C), otherwise allocate a zeroed
+// cache of 400 / 1200 / 2500 entries (over 34 / 40 / 64 MB).
+// WIP: register naming only: the original loads the preload id via edx/ecx
+// (ours ecx/edx) and the cache size in edx (ours eax). Tried arg/index
+// order, 8 * cap, a cache local.
+extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(void* ms);
+struct M6213MemStatus {
+    unsigned long dwLength;
+    unsigned long dwMemoryLoad;
+    unsigned long dwTotalPhys;
+    unsigned long dwAvailPhys;
+    unsigned long dwTotalPageFile;
+    unsigned long dwAvailPageFile;
+    unsigned long dwTotalVirtual;
+    unsigned long dwAvailVirtual;
+};
+class M6213Shape {
+public:
+    M6213Shape(int res);        // 0x51E9E0 (T51E7F0Entry resource ctor)
+    char body_[0x1c];
+};
+#pragma intrinsic(memset)
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x482D90)
+void C_vt6213C0::InitShapes_482D90(int* res)
+{
+    M6213MemStatus ms;
+    res_9034 = res;
+    GlobalMemoryStatus(&ms);
+    for (int i = 0; i < 17; i++) {
+        tab_9048[i] = 0;
+        tab_908c[i] = 0;
+        tab_90d0[i] = 0;
+    }
+    int cap = 400;
+    preload_9038 = 0;
+    cap_9040 = cap;
+    int mb = (ms.dwTotalPhys + 0xdbba0) >> 20;
+    if (mb <= 0x22) {
+        cap_9040 = 0;
+        preload_9038 = 1;
+    } else {
+        if (mb > 0x28)
+            cap = mb <= 0x40 ? 1200 : 2500;
+        cap_9040 = cap;
+    }
+    n_9044 = 0;
+    if (preload_9038) {
+        cache_903c = 0;
+        for (int k = 0; k < 17; k++)
+            shapes_9114[k] = (T51E7F0Entry*)new M6213Shape(res_9034[0xe7 + k]);
+    } else {
+        cache_903c = operator new(cap_9040 * 8);
+        memset(cache_903c, 0, cap_9040 * 8);
+        for (int k = 0; k < 17; k++)
+            shapes_9114[k] = 0;
+    }
+}
+#pragma function(memset)
 
 // 0x482BB0 — draw one tile's object list (this unused). mode 15 = plain,
 // 0 = with highlight surface prep, 0x80 = also draw fogged objects.
@@ -286,3 +1539,178 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
         }
     }
 }
+
+// Shape cache (+0x9034..+0x9158): per kind (17) a list of nodes (head
+// +0x9048, tail +0x908C) whose object holds a loaded shape, and a free list
+// (+0x90D0) whose nodes keep a spare shape in their first word.
+struct M6213CObj {
+    short x;                    // +0x00
+    short y;                    // +0x02
+    unsigned char kind;         // +0x04 shape slot 0..16
+    char pad_05[0xb];
+    T51E7F0Entry* shape;        // +0x10
+};
+struct M6213CNode {
+    void* p;                    // +0x00 M6213CObj* (in use) / spare shape (free list)
+    M6213CNode* next;           // +0x04
+};
+// The +0x9034 object (view): scroll origin and the shape resource ids.
+class M6213View {
+public:
+    char pad_00[0xf8];
+    int x_f8;                   // +0xF8
+    int y_fc;                   // +0xFC
+    char pad_100[0x39c - 0x100];
+    int res_39c[17];            // +0x39C
+    int W_5C07A0();
+    int H_5C05A0();
+};
+
+// 0x483080 — give object o a shape of its kind: the preloaded one, a spare
+// from the free list, a new one while the cache has room, else steal one
+// from an off-screen object (own kind first, then a spare of another kind,
+// then any other kind's off-screen object, shrinking the window each round).
+// WIP: register roles: the original keeps o in esi only in the top half
+// (reloaded from its arg slot below), the null constant in ebx there and
+// x0 in ebx through the search loops, and reloads +0x9034 twice for the
+// window; ours keeps o in ebx throughout and x0..y1 on the stack. Tried
+// break/goto exits, the view load order, permute.
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x483080)
+void C_vt6213C0::CacheShape_483080(M6213CObj* o)
+{
+    int k = o->kind;
+    if (preload_9038) {
+        o->shape = shapes_9114[k];
+        return;
+    }
+    M6213CNode* n = (M6213CNode*)tab_90d0[k];
+    if (n) {
+        tab_90d0[k] = (int)n->next;
+        o->shape = (T51E7F0Entry*)n->p;
+        n->p = o;
+        n->next = 0;
+        if (!tab_9048[k]) {
+            tab_9048[k] = (int)n;
+            tab_908c[k] = (int)n;
+        } else {
+            ((M6213CNode*)tab_908c[k])->next = n;
+            tab_908c[k] = (int)n;
+        }
+        return;
+    }
+    if (n_9044 < cap_9040) {
+        o->shape = (T51E7F0Entry*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
+        n = &((M6213CNode*)cache_903c)[n_9044];
+        n->p = o;
+        n->next = 0;
+        if (!tab_9048[k])
+            tab_9048[k] = (int)n;
+        else
+            ((M6213CNode*)tab_908c[k])->next = n;
+        tab_908c[k] = (int)n;
+        n_9044++;
+        return;
+    }
+    int x0 = ((M6213View*)res_9034)->x_f8 - 0xc0;
+    int y0 = ((M6213View*)res_9034)->y_fc - 0x60;
+    M6213View* v = (M6213View*)res_9034;
+    int x1 = v->W_5C07A0() + v->x_f8 + 0x60;
+    int y1 = v->H_5C05A0() + ((M6213View*)res_9034)->y_fc + 0x30;
+    for (n = (M6213CNode*)tab_9048[k]; n; n = n->next) {
+        M6213CObj* q = (M6213CObj*)n->p;
+        if (q->x < x0 || q->x > x1 || q->y < y0 || q->y > y1)
+            goto steal;
+    }
+    int i;
+    for (i = 0; i < 17; i++) {
+        if (i != k && tab_90d0[i])
+            goto spare;
+    }
+    M6213CNode* prev;
+    for (;;) {
+        for (i = 0; i < 17; i++) {
+            if (i == k)
+                continue;
+            prev = 0;
+            for (n = (M6213CNode*)tab_9048[i]; n; prev = n, n = n->next) {
+                M6213CObj* q = (M6213CObj*)n->p;
+                if (q->x < x0 || q->x > x1 || q->y < y0 || q->y > y1)
+                    goto evict;
+            }
+        }
+        x0 += 0x60;
+        x1 -= 0x60;
+        y0 += 0x30;
+        y1 -= 0x30;
+    }
+steal:
+    o->shape = ((M6213CObj*)n->p)->shape;
+    ((M6213CObj*)n->p)->shape = 0;
+    n->p = o;
+    return;
+spare:
+    n = (M6213CNode*)tab_90d0[i];
+    tab_90d0[i] = (int)n->next;
+    delete (T51E7F0Entry*)n->p;
+    o->shape = (T51E7F0Entry*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
+    n->p = o;
+    n->next = 0;
+    if (!tab_9048[k]) {
+        tab_9048[k] = (int)n;
+        tab_908c[k] = (int)n;
+    } else {
+        ((M6213CNode*)tab_908c[k])->next = n;
+        tab_908c[k] = (int)n;
+    }
+    return;
+evict:
+    delete ((M6213CObj*)n->p)->shape;
+    ((M6213CObj*)n->p)->shape = 0;
+    if (!prev)
+        tab_9048[i] = (int)n->next;
+    else
+        prev->next = n->next;
+    if ((M6213CNode*)tab_908c[i] == n)
+        tab_908c[i] = (int)prev;
+    o->shape = (T51E7F0Entry*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
+    n->p = o;
+    n->next = 0;
+    if (!tab_9048[k])
+        tab_9048[k] = (int)n;
+    else
+        ((M6213CNode*)tab_908c[k])->next = n;
+    tab_908c[k] = (int)n;
+}
+#endif
+
+// 0x483470 — release object o's cached shape: move its node from the kind's
+// in-use list to the free list (the node keeps the shape). int 3 when the
+// node is missing.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x483470)
+void C_vt6213C0::Touch_483470(M6213Tile* t)
+{
+    M6213CObj* o = (M6213CObj*)t;
+    int k = o->kind;
+    if (!o->shape)
+        return;
+    M6213CNode* prev = 0;
+    M6213CNode* n;
+    for (n = (M6213CNode*)tab_9048[k]; n; prev = n, n = n->next)
+        if (n->p == o)
+            break;
+    if (!n)
+        __asm int 3
+    n->p = o->shape;
+    o->shape = 0;
+    if (!prev)
+        tab_9048[k] = (int)n->next;
+    else
+        prev->next = n->next;
+    if ((M6213CNode*)tab_908c[k] == n)
+        tab_908c[k] = (int)prev;
+    n->next = (M6213CNode*)tab_90d0[k];
+    tab_90d0[k] = (int)n;
+}
+#endif

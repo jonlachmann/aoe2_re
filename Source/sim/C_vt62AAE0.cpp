@@ -110,6 +110,205 @@ void C_vt62AAE0::M_58AAA0(void* c)
 
 #endif
 
+// 0x58AD40 — execute command 0x64 (research/train at a building): charge the
+// player, clear the object's pending flag, start the order through slot
+// +0x36C unless busy; otherwise tell the player (slot +0x16C) it failed.
+#define VD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
+    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define VD100(p) VD10(p##0) VD10(p##1) VD10(p##2) VD10(p##3) VD10(p##4) VD10(p##5) VD10(p##6) VD10(p##7) VD10(p##8) VD10(p##9)
+
+class T58AD40Action { public: void M_412BF0(int v); void M_416DA0(int target, int a, float x, float y, float z); };
+class T58AD40Ai;
+class T58AD40Unit;
+struct T58AD40Tech { char pad_00[0x5a]; char on_5a; char pad_5b[0x180 - 0x5b]; short w180; };
+struct T58AD40Type { char pad_00[4]; char kind_4; char pad_5[0x10 - 5]; short w10; };
+class T58AD40Ai { public: void M_56C3B0(T58AD40Unit* u); };
+class T58AD40Owner {
+public:
+    VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f) VD10(g) VD10(h) VD10(i)
+    virtual void v5a();
+    virtual void M_16C(int a, int b, int c, int d);   // +0x16C
+    char pad_04[0x74 - 4];
+    T58AD40Tech** techs_74;       // +0x74
+    char pad_78[0x1068 - 0x78];
+    T58AD40Ai* ai_1068;           // +0x1068
+};
+class T58AD40Unit {
+public:
+    VD100(a) VD100(b) VD10(c0)
+    virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223();
+    virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
+    virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
+    char pad_04[8 - 4];
+    T58AD40Type* type_8;          // +0x08
+    T58AD40Owner* owner_c;        // +0x0C
+    char pad_10[0x48 - 0x10];
+    char state_48;                // +0x48
+    char pad_49[0x220 - 0x49];
+    int f220;                     // +0x220
+    void M_530AD0(short a, int b);
+    T58AD40Action* Get_52BDA0();
+};
+class T58AD40Player { public: void M_5A3830(short a, int b); };
+MATCH_FUNC(0x58AD40)
+void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
+{
+#ifndef MATCHED_NATIVE
+    M_43E480(c->id, -1, -1.0f, -1.0f);
+    ((T58AD40Player*)(T62AAE0Player*)world_4->players_4c[c->player])->M_5A3830(c->a, 0);
+    T58AD40Unit* o = (T58AD40Unit*)world_4->Get_5EA420(c->id);
+    if (o) {
+        o->f220 = 0;
+        T58AD40Tech* t = o->owner_c->techs_74[c->a];
+        T58AD40Type* ty = o->type_8;
+        if (ty->kind_4 == 0x50 && o->state_48 == 2 && t && t->on_5a && t->w180 == ty->w10) {
+            short a1, a2, a3;
+            o->Order_36C(&a1, &a2, &a3, 0, 0);
+            if (a1 != 0x67 && a1 != 0x66 && a1 != 0x7b && a1 != 0x7c && a1 != 0x7d) {
+                o->M_530AD0(c->a, 1);
+                if (o->Get_52BDA0()) {
+                    o->Get_52BDA0()->M_412BF0(0x26c);
+                    o->Get_52BDA0()->M_416DA0(c->b, -1, -1.0f, -1.0f, -1.0f);
+                }
+                if (o->owner_c->ai_1068)
+                    o->owner_c->ai_1068->M_56C3B0(o);
+                return;
+            }
+        }
+    }
+    T58AD40Owner* p = (T58AD40Owner*)(T62AAE0Player*)world_4->players_4c[c->player];
+    if (p)
+        p->M_16C(0, c->a, c->id, c->b);
+#endif
+}
+
+// 0x58B050 — execute command 0x66 (build/order with a unit list): charge the
+// player, check a usable unit, then queue (slot +0x160) or place the
+// building (tech slots +0x24/+0x68) and send the units to it (slot +0xA0).
+// Remaining diff: scheduling of the b->b21c store vs the 0x43E710 pushes and
+// the final loop's count copy register (ecx vs edx). Tried bid/flag locals,
+// &ids[0], pointer-walk loop; an uid=501(jonlachmann) gid=20(staff) groups=20(staff),102(access_bpf),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),98(_lpadmin),33(_appstore),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae),701(com.apple.sharepoint.group.1) local in the last loop fixed its body.
+class T58B050Obj {
+public:
+    VD10(a) VD10(b) VD10(c) VD10(d)
+    virtual void Do_A0(T58B050Obj* b, int x, int y, int z);   // +0xA0
+    int id_4;                     // +0x04
+    char pad_08[0x21c - 8];
+    char b21c;                    // +0x21C
+    int M_52C040();
+    void M_52C120();
+};
+class T58B050Player;
+class T58B050Tech {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20();
+    virtual unsigned char Can_24(T58B050Player* p, int x, int y, int* out, int a, int b, int c, int d, int e, int f, int g, int h);
+    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
+    virtual void v64();
+    virtual T58B050Obj* Make_68(T58B050Player* p, int x, int y, int z, int w);   // +0x68
+    char pad_04[0x10 - 4];
+    short w10;                    // +0x10
+    char pad_12[0x5a - 0x12];
+    char b5a;                     // +0x5A
+    char pad_5b[0x1f8 - 0x5b];
+    short w1f8;                   // +0x1F8
+};
+class T58B050Player {
+public:
+    VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f) VD10(g) VD10(h)
+    virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
+    virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c();
+    virtual void Queue_160(int a, int b, int c, int d, int e, int f, int g);   // +0x160
+    char pad_04[0x74 - 4];
+    T58B050Tech** techs_74;       // +0x74
+    char pad_78[0x3aa - 0x78];
+    short w3aa;                   // +0x3AA
+    char pad_3ac[0x7aa - 0x3ac];
+    short w7aa;                   // +0x7AA
+    int M_48F970();
+    char M_59F980(short type, float f, int a);
+    void M_5A3830(short a, int b);
+};
+// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x58B050)
+void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
+{
+#ifndef MATCHED_NATIVE
+    if (c->player > 0)
+        ((T58B050Player*)(T62AAE0Player*)world_4->players_4c[c->player])->M_5A3830(c->a4, 0);
+    int count = c->count;
+    T58B050Player* p = (T58B050Player*)(T62AAE0Player*)world_4->players_4c[c->player];
+    if (!p)
+        return;
+    if (c->a4 == -1)
+        return;
+    T58B050Tech* t = p->techs_74[c->a4];
+    if (!t)
+        return;
+    if (p->M_48F970() && c->ids[0] == -1) {
+        count = 0;
+    } else if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            T58B050Obj* o = Find_43A700(c->ids[i]);
+            if (o && !o->M_52C040())
+                goto found;
+        }
+        return;
+    }
+found:
+    if (t->w1f8 != -1) {
+        t = p->techs_74[t->w1f8];
+        if (!t)
+            return;
+    }
+    if ((t->w10 == 0x26d || t->w10 == 0x6d) && !t->b5a && (p->w7aa > 0 || p->w3aa > 0)) {
+        if (count <= 0)
+            return;
+        T58B050Obj* o = Find_43A700(c->ids[0]);
+        if (!o)
+            return;
+        p->Queue_160(-1, -1, c->a4, c->a5, c->a6, c->a7, o->id_4);
+        return;
+    }
+    int loc;
+    unsigned char ok = t->Can_24(p, c->a5, c->a6, &loc, 1, 1, 1, 1, 1, 1, 0, 0);
+    if (ok) {
+        if (count <= 0)
+            return;
+        T58B050Obj* o = Find_43A700(c->ids[0]);
+        if (!o)
+            return;
+        p->Queue_160(ok, loc, c->a4, c->a5, c->a6, c->a7, o->id_4);
+        return;
+    }
+    if (!p->M_59F980(t->w10, 1.0f, 0)) {
+        if (count <= 0)
+            return;
+        T58B050Obj* o = Find_43A700(c->ids[0]);
+        if (!o)
+            return;
+        p->Queue_160(0, loc, c->a4, c->a5, c->a6, c->a7, o->id_4);
+        return;
+    }
+    T58B050Obj* b = t->Make_68(p, c->a5, c->a6, 0, c->a7);
+    if (b) {
+        b->b21c = c->b14;
+        M_43E710(c->ids, count, b->id_4, -1.0f, -1.0f);
+    }
+    for (int k = 0; k < count; k++) {
+        int id = c->ids[k];
+        T58B050Obj* o = Find_43A700(id);
+        if (o && !o->M_52C040()) {
+            o->M_52C120();
+            o->Do_A0(b, c->a5, c->a6, 0);
+        }
+    }
+#endif
+}
+
 // 0x58BA90 — execute command 0x67 (misc, sub-kind at +1): 0 diplomacy
 // stance (float +8 -> 4/3/2) with notify 8, 1 game speed, 2 player slot
 // +0x78, 4 set the game's +0x9DC, 5 player 0x4AD420 (+0x16C6 table), 6
@@ -254,4 +453,68 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
     }
 done:;
 #endif
+}
+
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
+
+// 0x58D8D0 — command 0x64 (player, object id, a, b); on submit charge the
+// player's costs and flag the object (+0x220).
+MATCH_FUNC(0x58D8D0)
+void C_vt62AAE0::M_58D8D0(int player, int id, int a, int b)
+{
+    if (id < 0)
+        return;
+    T62AAE0Cmd64* p = (T62AAE0Cmd64*)sub_5F8FF0(1, 0x10);
+    if (!p)
+        return;
+    p->b = b;
+    p->id = id;
+    p->player = (char)player;
+    p->kind = 0x64;
+    p->a = (short)a;
+    if (Submit_43D4A0(p, 0x10, player)) {
+        world_4->players_4c[player]->AddCosts_5A3780(a, 0);
+        T62AAE0Obj* o = world_4->Get_5EA420(id);
+        if (o)
+            o->f220 = 1;
+    }
+}
+
+// 0x58DB40 — command 0x66 carrying count object ids.
+MATCH_FUNC(0x58DB40)
+void C_vt62AAE0::M_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
+{
+    if (!ids || count < 1)
+        return;
+    int size = count * 4 + 0x18;
+    T62AAE0Cmd66* p = (T62AAE0Cmd66*)sub_5F8FF0(1, size);
+    int* dst = p->ids;
+    if (!p)
+        return;
+    for (int i = 0; i < count; i++)
+        dst[i] = ids[i];
+    p->count = (char)count;
+    p->a5 = a5;
+    p->kind = 0x66;
+    p->a4 = (short)a4;
+    p->a6 = a6;
+    p->a7 = a7;
+    p->player = (char)player;
+    if (Submit_43D4A0(p, size, player))
+        world_4->players_4c[player]->AddCosts_5A3780(a4, 0);
+}
+
+// 0x58E030 — command 0x67 sub-kind 0x0B.
+MATCH_FUNC(0x58E030)
+void C_vt62AAE0::M_58E030(short a, unsigned char b, short c)
+{
+    T62AAE0Cmd67* p = (T62AAE0Cmd67*)sub_5F8FF0(1, 0x10);
+    if (!p)
+        return;
+    p->kind = 0x67;
+    p->sub = 0xb;
+    p->a = a;
+    p->b = b;
+    p->c = c;
+    Submit_43D4A0(p, 0x10, a);
 }

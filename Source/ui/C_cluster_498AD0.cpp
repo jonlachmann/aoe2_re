@@ -80,3 +80,17 @@ void S498DC0::M_498AD0()
         return;
     }
 }
+
+// 0x498D80 — close the mixer (+0x280) when the +0x27C open flag is set.
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(int hmx);
+MATCH_FUNC(0x498D80)
+void S498DC0::M_498D80()
+{
+    if (field_27c == 0)
+        return;
+    if (field_280 != 0) {
+        mixerClose(field_280);
+        field_280 = 0;
+    }
+    field_27c = 0;
+}

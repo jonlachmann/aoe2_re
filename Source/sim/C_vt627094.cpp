@@ -648,7 +648,9 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
 // Remaining diff: the original hoists `fld [this+0x40]` above the case-1
 // `dec eax` (default and case 1 share it); ours loads after. Tried: case
 // order swapped, explicit default return, per-case returns, a cached
-// local, if/else chain, inverted compare, ternary.
+// local, if/else chain, inverted compare, ternary; sweep 2: all 36 orders of
+// {case 0, case 1, default: return} with break/return bodies.
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x52A340)
 float C_vt627094::SetZ_52A340(float z)
 {
@@ -699,6 +701,69 @@ void C_vt627094::Kill_52A990()
         Other_52C190(0);
         SetState_52AC50(7);
     }
+}
+
+// 0x52AA10 — vtable +0x68 (also run by the destructor): for a unit type that
+// reveals or is tracked (+0xB1/+0xB2), walk the players whose bit is set in
+// the tile's visibility word (0x77227C rows; high half seen, low half
+// explored): notify each one's visibility object (+0x164, 0x5DD6E0) and, for
+// +0xB2 == 1 on an unexplored bit, its +0x74 handler slot +0x64. +0xB2 == 2
+// finally reports to the owner's +0x90 object (0x45DAB0).
+// Remaining diff: register roles in the loop. The original keeps hi in ebp
+// (copied to eax for the bit test) and lo cached in ebx (spilled to the stack
+// around the +0x64 call, whose float pushes reuse ebx); ours keeps hi in ebx
+// and lo only in memory, pushing through ebp. Declaring hi before lo is
+// needed for the test/jbe guard. Tried: lo first, lo = v; lo &= 0xffff,
+// char/uchar bit tests, (lo & 1) == 0.
+class T627094PlayerVis { public: int M_5DD6E0(int id, int kind); };
+class T627094Handler {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
+    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18();
+    virtual void V64(T627094Player* p, float x, float y, float z, C_vt627094* o);  // +0x64
+};
+struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
+class T627094Player {
+public:
+    char pad_00[0x74];
+    T627094PlayerSub* field_74;   // +0x74
+    char pad_78[0x164 - 0x78];
+    T627094PlayerVis* field_164;  // +0x164
+};
+class T627094Notify { public: void M_45DAB0(C_vt627094* o); };
+extern unsigned int* g_77227c[];
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x52AA10)
+void C_vt627094::M_52AA10()
+{
+    int res[9];
+    if (field_04 < 0 || !field_0c || !field_08)
+        return;
+    unsigned char mode = field_0c->field_8c->field_29;
+    if (mode != 0 && mode != 3)
+        return;
+    if (!field_08->field_b2 && !field_08->field_b1)
+        return;
+    unsigned int v = g_77227c[(int)field_3c][(int)field_38];
+    unsigned int hi = v >> 16;
+    unsigned int lo = v & 0xffff;
+    for (int i = 0; hi > 0; i++, lo >>= 1, hi >>= 1) {
+        if ((char)(hi & 1) == 1) {
+            if (field_08->field_b1)
+                res[i] = field_0c->field_8c->field_4c[i]->field_164->M_5DD6E0(field_04, field_08->field_b3);
+            if (field_08->field_b2 == 1 && !(lo & 1) && i > 0) {
+                T627094Player* p = field_0c->field_8c->field_4c[i];
+                p->field_74->field_3cc->V64(p, field_38, field_3c, field_40, this);
+            }
+        }
+    }
+    if (field_08->field_b2 == 2)
+        field_0c->field_90->M_45DAB0(this);
 }
 
 // 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility
@@ -771,6 +836,10 @@ int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 // Batch 12 also tried (no change): the exact 0x52AFE0 shape (x0..y1 temps,
 // early return), int return with `return vis->...` (callees int), locals
 // declared at top, an o copy, me via if. Note 0x52AFE0 itself uses o=ebp.
+// Sweep 2 (no change): vis defined earlier (after if (o) / before r), me
+// before vis, early returns, a proto local for me, o->field_88 re-read in
+// one or both calls (both: area moves into bl, worse).
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x52B110)
 void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
 {
@@ -859,28 +928,64 @@ float C_vt627094::Dist_52B510(float x, float y, float z)
     return d;
 }
 
+// 0x52BCA0 — vtable +0x168: variadic unit debug log (cdecl, this on the
+// stack). When logging is on (0x664560) and the unit's player passes the
+// filter (0x64D4D4, -1 = all), append to c:\aoeunit.txt (opened on first use
+// with a world-time header).
+#ifndef MATCHED_NATIVE
+typedef int (__cdecl* Fn627094Vsprintf)(char* buf, char* fmt, void* args);
+typedef int (__cdecl* Fn627094Printf3)(void* f, const char* fmt, int a);
+typedef int (__cdecl* Fn627094Printf5)(void* f, const char* fmt, int a, int b, char* c);
+extern "C" int __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
+extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
+extern "C" void* __cdecl sub_5FCE01(const char* name, const char* mode);
+extern int g_664560;
+extern int g_64d4d4;
+extern void* g_7408e4;
+#endif
+MATCH_FUNC(0x52BCA0)
+void C_vt627094::Log_52BCA0(char* fmt, ...)
+{
+#ifndef MATCHED_NATIVE
+    char buf[0x400];
+    if (!g_664560)
+        return;
+    if (g_64d4d4 != -1 && g_64d4d4 != field_04)
+        return;
+    if (!g_7408e4) {
+        g_7408e4 = sub_5FCE01("c:\\aoeunit.txt", "w");
+        if (!g_7408e4)
+            return;
+        ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "WORLD TIME: %ld\n", field_0c->field_8c->field_10);
+    }
+    sub_5FD11E(buf, fmt, (char*)&fmt + 4);
+    if (strlen(buf) != 0 && field_0c && field_0c->field_8c)
+        ((Fn627094Printf5)sub_5FD58E)(g_7408e4, "UNIT #%5d (U=%ld): %s\n", field_04, field_0c->field_8c->field_10, buf);
+    else
+        ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "UNIT #%5d\n", field_04);
+#endif
+}
+
 // 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
 // created on first use and cached in field_70.
-// Remaining diff: register choice; the original keeps a/b in ebx/edi and
-// &field_70 in esi (pushed late, inside the create branch) and computes the
-// table entry before loading +0x5e. Tried: nested if, split guards, !e
-// form, a cached `int* id`, entry/proto locals.
 class T627094SoundEntry { public: char M_5EC090(int a, int b); };
 class T627094Sounds {
 public:
     T627094SoundEntry* M_5EC5D0(int entry, int n, int* out);
     T627094SoundEntry* M_5EC6E0(int id);
 };
-WIP_FUNC(0x52BDB0)
+// Matched with both table args in locals (entry, then n): evaluation order.
+MATCH_FUNC(0x52BDB0)
 char C_vt627094::Sound_52BDB0(int a, int b)
 {
     if (a < 0 || b < 0)
         return 0;
     T627094SoundEntry* e;
-    if (field_70 == -1)
-        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(
-            field_0c->field_8c->field_60[field_08->field_6e], field_0c->field_8c->field_5e, &field_70);
-    else
+    if (field_70 == -1) {
+        int entry = field_0c->field_8c->field_60[field_08->field_6e];
+        int n = field_0c->field_8c->field_5e;
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &field_70);
+    } else
         e = field_0c->field_8c->field_34->field_8eec->M_5EC6E0(field_70);
     if (e)
         return e->M_5EC090(a, b);
@@ -888,16 +993,15 @@ char C_vt627094::Sound_52BDB0(int a, int b)
 }
 
 // 0x52BEA0 — 0x52BDB0 at the object's own tile position.
-// Remaining diff: same as 0x52BDB0: the original holds &field_70 in edi from
-// entry and loads the +0x6e table entry before +0x5e. Tried: int* id local,
-// proto/unit locals, entry/table locals, short index, ternary.
-WIP_FUNC(0x52BEA0)
+// Matched with both table args in locals (entry, then n): evaluation order.
+MATCH_FUNC(0x52BEA0)
 char C_vt627094::Sound_52BEA0()
 {
     T627094SoundEntry* e;
     if (field_70 == -1) {
         int entry = field_0c->field_8c->field_60[field_08->field_6e];
-        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, field_0c->field_8c->field_5e, &field_70);
+        int n = field_0c->field_8c->field_5e;
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &field_70);
     } else
         e = field_0c->field_8c->field_34->field_8eec->M_5EC6E0(field_70);
     if (e)

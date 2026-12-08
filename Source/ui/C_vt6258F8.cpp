@@ -273,6 +273,7 @@ public:
     int field_db8;                // +0xDB8
 };
 
+// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {
@@ -1061,10 +1062,10 @@ void C_vt6258F8::slot87_4FAB10()
 
 // 0x4FB500 — reload the scenario/player table when the scenario changed and
 // rebuild the +0xA1C summary text lines.
-// WIP: only diff is in the no-scenario block: VC6 CSEs the constant 8 into ebx
-// for the 4B2AD0 loop + ba8/d20 stores (orig: literal edi=8, then eax=8).
-// Tried unsigned/short/pointer loops, chained store, loop-var value.
-WIP_FUNC(0x4FB500)
+// The local buffers are declared path, line, text (stack layout follows
+// declaration order) and +0xD1C = 0 is stored before the two `= 8` stores;
+// then the 8 is no longer CSE'd into ebx (Scripts/permute.py).
+MATCH_FUNC(0x4FB500)
 void C_vt6258F8::M_4FB500()
 {
 #ifndef MATCHED_NATIVE
@@ -1077,11 +1078,11 @@ void C_vt6258F8::M_4FB500()
     int forced = 0;
     if (field_d9c)
         forced = 1;
-    field_d9c = 0;
-    T6258Msg msg;
-    char text[0x208];
-    char line[0x208];
     char path[0x104];
+    field_d9c = 0;
+    char line[0x208];
+    char text[0x208];
+    T6258Msg msg;
     char big[0x208];
     if (g_6645c4->Get928_421760()) {
         if (field_cc0 || strcmp(g_6645c4->Ptr9A9_4217A0(), name_bc0))
@@ -1153,9 +1154,9 @@ reload:
             g_664520->M_432D30();
             for (int c = 0; c < 8; c++)
                 field_9e0[c]->M_4B2AD0();
+            field_d1c = 0;
             field_ba8 = 8;
             field_d20 = 8;
-            field_d1c = 0;
             int p;
             for (p = 0; p < 8; p++) {
                 field_d38[p] = p + 1;
@@ -2021,6 +2022,9 @@ void C_vt6258F8::slot92_4FE3B0(int a1)
 // [edi+ebx+0x27f6]. Tried s.flags[i], *(i+f), i[f], ptr local, (f-0x27f6)[id],
 // flags at +1 indexed i-1 / id-0x27f7, inline Flag/IsSet/Offer helpers, an id
 // local or id loop (those drop the hoist: frame 0x15C), continue-guard.
+// w2: i + 0x27f6 arg, i < 14, 1 == flag, 15 >= i, ++i, (flags-0x27f6)[id]:
+// no change (i < 14 / i < 16 slightly worse).
+// Bucket SIB (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4FF020)
 void C_vt6258F8::slot88_4FF020()
 {

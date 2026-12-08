@@ -35,10 +35,9 @@ Alternate: roughly 4 matching cycles, then 1 structuring cycle. Commit after eac
 that passes the checks below. Never stop just because a list is empty: go to the next
 priority level.
 
-## Setup (every shell)
-```
-export AOE_BIN=$PWD/game/empires2.exe     # the default path does not exist
-```
+## Setup
+No env needed: every script defaults to `reference/AOE2.EXE` (a git-ignored local
+symlink to `game/empires2.exe`). Set `AOE_BIN` only to point at another exe.
 Python is `./venv/bin/python`. The game exe and data are local only: never commit
 binaries, game data, extracted assets, or logs.
 

@@ -98,7 +98,10 @@ public:
     void M_4061C0(int v);
     void Clear_406220(char* p);
     void Init_4057D0();
+    void Load_4057F0(int fd);
+    void Save_405880(int fd);
     void Clear_4058C0();
+    void Append_405F50(int a1);
     void Hook_405FD0();           // unresolved callee at 0x405FD0
     int Get_4060F0();
     int M_406110(int a1, int a2, int a3, int a4);

@@ -4,15 +4,16 @@
 // at +0x20, set +0x24 = -1, then run the same-family init 592AF0(a1) when a1
 // is non-negative; returns this.
 // WIP: original stores a2 via ecx before xor eax and reloads a1 into ecx
-// (`push ecx;mov [0x20],ecx;xor eax;mov ecx,[esp+8]`); ours hoists an
-// `mov eax,[esp+8]` (a2) and stores it before the xor. Tried int-zero local,
-// direct literals: both keep the early eax load.
+// (`push ecx;mov ecx,[esp+0xc];xor eax;mov [0x20],ecx;mov ecx,[esp+8]`).
+// A volatile a2 read forces the load after the push and in ecx, but VC6 still
+// emits the +4 zero store before the a2 store (original puts it after the cmp).
+// Tried source orders and int-zero locals.
 WIP_FUNC(0x591BC0)
 C_cluster_591BC0* C_cluster_591BC0::Init_591BC0(int a1, int a2)
 {
     int z = 0;
-    field_20 = a2;
     field_4 = z;
+    field_20 = *(volatile int*)&a2;
     field_0c = z;
     field_14 = z;
     field_1c = z;

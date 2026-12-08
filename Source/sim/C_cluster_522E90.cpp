@@ -2,6 +2,17 @@
 
 #pragma intrinsic(memset)
 
+#include "sim/S522E10Node.hpp"
+#include "sim/S522E10.hpp"
+MATCH_FUNC(0x522E10)
+void S522E10::Add_522E10(S522E10Node* node)
+{
+    node->next_0 = head_10;
+    node->prev_4 = 0;
+    head_10 = node;
+    ++count_20;
+}
+
 // 0x522E30 — return the span chain first..last (to the end when last is 0)
 // to the +0x10 free list; counts the nodes into +0x20 and returns the count.
 MATCH_FUNC(0x522E30)
@@ -281,6 +292,117 @@ void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
         tail = tail->next_0;
         ((S522E10*)this)->Add_522E10((S522E10Node*)s);
         field_4c[y]--;
+    }
+}
+
+// 0x5234B0 — add a shape's outline rows at (dx, dy): each row of the shape's
+// {left, right} short pairs (data +0x04 at byte offset off) whose left has
+// no 0x8000 flag adds the 4-aligned column run [dx+left, dx+w-1-right]
+// (mirrored: [dx+right, dx+w-1-left]); rows outside the y clip are skipped.
+struct T5234B0Shape {
+    int pad_00;
+    char* data_04;                // +0x04 row outline table
+    char pad_08[0x10 - 8];
+    int w_10;                     // +0x10 width
+    int h_14;                     // +0x14 height
+};
+MATCH_FUNC(0x5234B0)
+void C_cluster_522EB0::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mirror)
+{
+    if (!s)
+        return;
+    short* p = (short*)(s->data_04 + off);
+    int right = s->w_10 + dx - 1;
+    int y;
+    if (!mirror) {
+        for (y = dy; y < s->h_14 + dy; y++) {
+            short l = *p++;
+            short r = *p++;
+            if (y >= field_60 && y <= field_64 && !(l & 0x8000))
+                ClipSpan_5230F0((l + dx) & ~3, (right - r) | 3, y);
+        }
+    } else {
+        for (y = dy; y < s->h_14 + dy; y++) {
+            short l = *p++;
+            short r = *p++;
+            if (y >= field_60 && y <= field_64 && !(l & 0x8000))
+                ClipSpan_5230F0((r + dx) & ~3, (right - l) | 3, y);
+        }
+    }
+}
+
+// 0x5235A0 — add the 4-aligned cells of the line (x0,y0)-(x1,y1): vertical
+// and horizontal lines directly, otherwise Bresenham, one run per row
+// (x-major) or one cell per row (y-major).
+// WIP (register allocation, ~104 diff lines): control flow and blocks match;
+// the original keeps y0/y1 in different registers per branch (vertical: esi/
+// ebp, general: ecx/esi) and `this` in edx for the horizontal call, ours
+// hoists y0/y1 into esi/edi for the whole body. Tried: per-branch top/bot
+// copies, swapping the params in place, permute.py --climb 8 (no gain).
+WIP_FUNC(0x5235A0)
+void C_cluster_522EB0::AddLine_5235A0(int x0, int y0, int x1, int y1)
+{
+    if (x0 == x1) {
+        if (y0 > y1) {
+            int t = y0;
+            y0 = y1;
+            y1 = t;
+        }
+        for (int y = y0; y <= y1; y++)
+            ClipSpan_5230F0(x0 & ~3, x0 | 3, y);
+        return;
+    }
+    if (y0 == y1) {
+        ClipSpan_5230F0(x0 & ~3, x1 | 3, y0);
+        return;
+    }
+    if (x1 < x0) {
+        int t = y0;
+        y0 = y1;
+        y1 = t;
+        t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    int dx = x1 - x0 + 1;
+    int y = y0;
+    int step;
+    int dy;
+    if (y0 < y1) {
+        step = 1;
+        dy = y1 - y0 + 1;
+    } else {
+        step = -1;
+        dy = y0 - y1 + 1;
+    }
+    if (dx >= dy) {
+        int err = 0;
+        int start = x0;
+        int x;
+        for (x = x0; x < x1; x++) {
+            err += dy;
+            if (err >= dx) {
+                ClipSpan_5230F0(start & ~3, x | 3, y);
+                y += step;
+                err -= dx;
+                start = x + 1;
+            }
+        }
+        ClipSpan_5230F0(start & ~3, x | 3, y);
+    } else {
+        int x = x0;
+        int err = 0;
+        for (;;) {
+            ClipSpan_5230F0(x & ~3, x | 3, y);
+            if (y == y1)
+                break;
+            err += dx;
+            if (err >= dy) {
+                x++;
+                err -= dy;
+            }
+            y += step;
+        }
     }
 }
 

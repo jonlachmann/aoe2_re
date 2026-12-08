@@ -54,4 +54,31 @@ class C_TribeWorld : public C_vt62D238 {
 public:
     char LoadEntry_5C8D40(int fd, short id, char flag); // slot +0x30
     char Update_5CE600();                                // slot +0xD0
+    void LoadMap_5C8E00(int fd, int a2);                 // slot +0x4C
+    void LoadSim_5C8E70(int fd, int a2);                 // slot +0x58
+    void Load6C_5C8F30(int fd);                          // slot +0x10C
+    void Load58_5C8F90(int fd);                          // slot +0x50
+    void Load_5C8FF0(int fd, int a2, int a3);            // slot +0x5C
+    char Load_5C9210(char* dir, void* a, void* b);       // slot +0xC4
+    void InitGaia_5C9710();                              // slot +0x60
+    void InitPlayers_5C9900(struct TWorldPlayerSetup* setup); // slot +0x68
+    void InitScripts_5C9A50();
+    void ClearFootprint_5C9E10(short player, short type, float x, float y, char force);
+    void Shutdown_5CA1C0();                              // slot +0xCC
+    void WriteStatus_5C88A0(void* f, int full);          // slot +0xB0
+    void LoadEntry_5C8A00(short id, short flag, void* src); // slot +0x20
+    void LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9); // slot +0x28
+    void LoadTree_5C8B30(char* name);                    // 0x5C8B30
+    char Init_5C8B90(void* f);                           // slot +0x00
+    void Load6C_5C8ED0(int a1, int a2);                  // slot +0x110
+    void Save_5C9230(int fd);                            // slot +0xF8
+    void LoadPlayer_5C9620(int fd, char type, short id); // slot +0x38
+    void AddPlayer_5CA090(short id, char civ, char type, int a4, char* name); // slot +0x74
+    char Load_5CED00(int a1, int a2);                    // slot +0x80
+    char Load_5CEE60(int a1);                            // slot +0x7C
+    void Timeout_5CF5D0();                               // slot +0xD4
+    char InitGaia_5C9790();                              // slot +0x64
+    char Start_5CC840(int a1, int a2);                   // slot +0xEC
+    void Load_5CEFB0(int fd, int a2, int ver);           // slot +0xAC
+    void Save_5C92D0(int fd, int a2);                    // slot +0x70
 };

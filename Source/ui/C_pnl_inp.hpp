@@ -9,6 +9,7 @@
 #include "ui/C_vt621F6C.hpp"
 
 class C_pnl_inp;
+class C_cluster_520720;         // sim/C_cluster_520720.hpp (sound)
 
 // Indexed node chain reached from C_pnl_inp::field_f8 (0x4BD4B0). Each node
 // holds the result at +0x00 and the successor at +0x24.
@@ -60,12 +61,25 @@ public:
     virtual void slot_070();
     virtual char* Vat_11c(int row);   // slot +0x11C (index 71): row text (0x4BCBC0)
     virtual void Vat_120();       // slot +0x120 (index 72)
+    virtual void Vat_124(int v);  // slot +0x124 (index 73, 0x4B5190)
 
     T4BD4B0Node* field_f8;        // +0xF8 head of the indexed node chain
     short field_fc;               // +0xFC capacity
     char pad_fe[0x100 - 0xfe];    // +0xFE..+0x100
-    char* field_100;              // +0x100 text buffer
-    int field_104;                // +0x104 text length
+    union {
+        char* field_100;          // +0x100 text buffer (pnl_edit-region view)
+        struct {
+            short field_100s;     // +0x100 first visible line (pnl_txt view)
+            short field_102s;     // +0x102 last visible line
+        };
+    };
+    union {
+        int field_104;            // +0x104 text length (pnl_edit-region view)
+        struct {
+            short field_104s;     // +0x104 caret line (pnl_txt view)
+            short field_106s;     // +0x106 caret column
+        };
+    };
     char pad_108[0x148 - 0x108];  // +0x108..+0x148
     T4BBCE0Sub* field_148;        // +0x148 subobject dispatched by 0x4BBCE0
     int field_14c;                // +0x14C gate
@@ -85,7 +99,21 @@ public:
     int field_194;                // +0x194
     int field_198;                // +0x198
     int field_19c;                // +0x19C
-    char pad_1a0[0x202 - 0x1a0];  // +0x1A0..+0x202
+    char pad_1a0[0x1a8 - 0x1a0];  // +0x1A0..+0x1A8
+    unsigned char field_1a8;      // +0x1A8 input setup flag (0x4B46C0 a15)
+    char pad_1a9[0x1b0 - 0x1a9];
+    int field_1b0;                // +0x1B0 time of the last edit (timeGetTime)
+    int field_1b4;                // +0x1B4 edited since the last check
+    C_cluster_520720* field_1b8;  // +0x1B8 "full" sound (else MessageBeep)
+    int field_1bc;                // +0x1BC input mode (7 = no length limit)
+    char* field_1c0;              // +0x1C0 current text buffer (+0x1C4 or +0x1C8)
+    char* field_1c4;              // +0x1C4 text buffer A
+    char* field_1c8;              // +0x1C8 text buffer B
+    short field_1cc;              // +0x1CC text length
+    short field_1ce;              // +0x1CE maximum length
+    char pad_1d0[0x1d4 - 0x1d0];
+    short field_1d4;              // +0x1D4 caret position
+    char pad_1d6[0x202 - 0x1d6];  // +0x1D6..+0x202
     short field_202;              // +0x202 row index
 
     void Other_4A2140(int a1, char* a2, int a3);
@@ -93,6 +121,7 @@ public:
     void M_4BBCE0(int a1);
     void M_4BA410(int a1, int a2, int a3, int a4);
     void M_4BA5C0(char* a1, char* a2);
+    int M_4BA7C0(int a1, void* a2, int a3);        // string-id word_wrap_append
     int Hook_4BA810(void* a1, void* a2, int a3);   // pnl_txt::word_wrap_append
     int M_4BA580(char* p);        // DBCS class of *p (body: free_ui sub_4BA580; original loads ecx)
     int M_4BA6E0(char* text, char* s, int n, int a2, int offset);
@@ -115,4 +144,21 @@ public:
     int M_4B0BA0(int x, int y);
     int M_4B36D0(int a2);
     int M_4BD030(int index, char* text, char* text2, int a4, int a5);   // slot +0x118: insert row
+    int Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                     int a8, int a9, int a10, int a11, int a12, int a13, int a14,
+                     unsigned char a15, short maxlen, C_cluster_520720* sound,
+                     int a18, int mode);
+    int InsertChar_4B5210(char ch);
+    int DeleteChar_4B5320();
+    int Backspace_4B54B0();
+    int Paste_4B54D0();
+    void CaretFromLine_4B56F0();
+    void LineFromCaret_4B5810();
+    void M_4B5690();
+    int M_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                 int a8, int a9, int a10, int a11, int a12, int a13,
+                 int a14, int a15, int a16);
+    void M_4BB9E0(int a1, int a2);
+    void M_4BBA20(int a1);
+    void M_4BBF20(int a1, short a2, int a3);
 };

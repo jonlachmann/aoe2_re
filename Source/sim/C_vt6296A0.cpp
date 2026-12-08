@@ -26,6 +26,20 @@ class Sd550930 {
 public:
     Sd550930* D_550930(int flags);
 };
+// 0x550950 — constructor (second form): base 0x40B7D0(a1, a2), clear +0x314, vtable.
+class T40B7D0 {
+public:
+    T40B7D0* Init_40B7D0(int a1, int a2);
+};
+MATCH_FUNC(0x550950)
+C_vt6296A0* C_vt6296A0::Init_550950(int a1, int a2)
+{
+    ((T40B7D0*)this)->Init_40B7D0(a1, a2);
+    *(int*)((char*)this + 0x314) = 0;
+    *(int*)((char*)this) = 0x6296a0;
+    return this;
+}
+
 MATCH_FUNC(0x550930)
 Sd550930* Sd550930::D_550930(int flags)
 {
@@ -59,6 +73,17 @@ public:
     char pad_74[0x80 - 0x74];
 };
 #endif
+class S55SetBulk {
+public:
+    void SetInt_550990(int v);
+    void SetInt_55D910(int v);
+};
+MATCH_FUNC(0x550990)
+void S55SetBulk::SetInt_550990(int v)
+{
+    *(int*)((char*)this + 0x314) = v;
+}
+
 MATCH_FUNC(0x5509A0)
 int T6296A0List::M_5509A0(T5502B0Node* u)
 {
@@ -130,6 +155,189 @@ void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int
 #endif
 }
 
+// 0x550C70 — pick a build spot for node `u`: walls (0x2D) go straight to the
+// +0x178 list; the listed types and the no-plan case ask the AI info
+// (0x561340). Otherwise copy the planned nodes of u's type (or -1) at u's tile
+// whose footprint is free (zone 0x52BDB0, unit slot +0x134) into a temporary
+// list, pick the lowest 0x40B640 (type 0x48: by a margin of 5), place it
+// (0x40C8E0) and return a copy.
+// WIP: only diff is a register swap: original this=ebp (spilled to [esp+0x30],
+// loop x shares ebp) and u=ebx (loop y1 shares ebx); ours swaps them (this
+// spill at [esp+0x24], obj at [esp+0x30]). Tried: permute.py (6x60, no gain),
+// decl order/scope of obj/zone/n/tmp/x/y/count/best, operand order of x1/y1,
+// extra uses of u/this in the loop (no flip).
+#ifndef MATCHED_NATIVE
+class T550C70Item {
+public:
+    T550C70Item();                       // 0x40B4F0
+    T550C70Item(T5502B0Node* n);         // 0x40B5A0
+    virtual ~T550C70Item();              // 0x40B5E0
+    void M_5BE8D0(int type);
+    char pad_04[0x6c - 4];
+    T550C70Item* next_6c;                // +0x6C
+    T550C70Item* prev_70;                // +0x70
+    char pad_74[0x80 - 0x74];
+};
+class T550C70Zone {
+public:
+    char Zone_52BEA0();
+    char ZoneAt_52BDB0(int x, int y);
+};
+#define V550C70(n) virtual void v550c70_##n();
+class T550C70Unit {
+public:
+    V550C70(00) V550C70(01) V550C70(02) V550C70(03) V550C70(04) V550C70(05) V550C70(06) V550C70(07)
+    V550C70(08) V550C70(09) V550C70(0a) V550C70(0b) V550C70(0c) V550C70(0d) V550C70(0e) V550C70(0f)
+    V550C70(10) V550C70(11) V550C70(12) V550C70(13) V550C70(14) V550C70(15) V550C70(16) V550C70(17)
+    V550C70(18) V550C70(19) V550C70(1a) V550C70(1b) V550C70(1c) V550C70(1d) V550C70(1e) V550C70(1f)
+    V550C70(20) V550C70(21) V550C70(22) V550C70(23) V550C70(24) V550C70(25) V550C70(26) V550C70(27)
+    V550C70(28) V550C70(29) V550C70(2a) V550C70(2b) V550C70(2c) V550C70(2d) V550C70(2e) V550C70(2f)
+    V550C70(30) V550C70(31) V550C70(32) V550C70(33) V550C70(34) V550C70(35) V550C70(36) V550C70(37)
+    V550C70(38) V550C70(39) V550C70(3a) V550C70(3b) V550C70(3c) V550C70(3d) V550C70(3e) V550C70(3f)
+    V550C70(40) V550C70(41) V550C70(42) V550C70(43) V550C70(44) V550C70(45) V550C70(46) V550C70(47)
+    V550C70(48) V550C70(49) V550C70(4a) V550C70(4b) V550C70(4c)
+    virtual int CanPlace_134(float x, float y);  // +0x134
+};
+class T550C70Ai {
+public:
+    T550C70Unit* Find_410F40(int, int, int, int, int, int, int, int, int, int);
+    T550C70Zone* Get_410F20(int key);
+};
+class T550C70Info {
+public:
+    T5502B0Node* Place_561340(T5502B0Node* u, int a2, int a3, int a4, int a5, int a6, int a7,
+                              int a8, int a9, int a10, int a11);
+};
+#endif
+WIP_FUNC(0x550C70)
+T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5)
+{
+#ifndef MATCHED_NATIVE
+    if (f2fc > 0.0 && f300 > 0.0 && f308 > f2fc && f30c > f300) {
+        if (u->Type_48F970() == 0x2d) {
+            T551330Node* n = M_551330((int)u);
+            if (n)
+                return (T5502B0Node*)new T550C70Item(n);
+            return 0;
+        }
+        if (u->Type_48F970() == 0x232 || u->Type_48F970() == 0x248 || u->Type_48F970() == 0x44
+            || u->Type_48F970() == 0x4f || u->Type_48F970() == 0xea || u->Type_48F970() == 0xeb
+            || u->Type_48F970() == 0xec || u->Type_48F970() == 0x48 || u->Type_48F970() == 0x75
+            || u->Type_48F970() == 0x9b || g_664558 == 1 || !f_f0)
+            return ((T550C70Info*)ai_314->info_1658)->Place_561340(u, a2, -1, 0, 0, -1, -1, -1, -1, a3, a4);
+        T550C70Unit* obj = ((T550C70Ai*)ai_314)->Find_410F40(-1, -1, 4, -1, -1, -1, -1, -1, -1, -1);
+        if (!obj)
+            return 0;
+        T550C70Zone* zone = ((T550C70Ai*)ai_314)->Get_410F20(a2);
+        char z = 0;
+        if (zone)
+            z = zone->Zone_52BEA0();
+        T550C70Item tmp;
+        tmp.next_6c = &tmp;
+        tmp.prev_70 = &tmp;
+        int count = 0;
+        int best = -1;
+        for (T5502B0Node* n = sentinel_f4.next_6c; n != &sentinel_f4; n = n->next_6c) {
+            if (!n)
+                break;
+            if (n->Type_48F970() != u->Type_48F970() && n->Type_48F970() != -1)
+                continue;
+            if (n->X_40A110() != u->X_40A110())
+                continue;
+            if (n->Y_40A120() != u->Y_40A120())
+                continue;
+            if (n->M_40B630() == 1)
+                continue;
+            if (n->M_40A310() == 1)
+                continue;
+            int x0 = (int)(n->X_40A0E0() - n->X_40A110());
+            int y0 = (int)(n->Y_40A0F0() - n->Y_40A120());
+            int x1 = (int)n->X_40A110() + x0;
+            int y1 = (int)n->Y_40A120() + y0;
+            if (x0 < 0 || y0 < 0 || x1 >= f308 || y1 >= f30c)
+                continue;
+            for (int x = x0; x < x1; x++) {
+                for (int y = y0; y < y1; y++) {
+                    if (zone && zone->ZoneAt_52BDB0(x, y) != z)
+                        goto next;
+                    if (!obj->CanPlace_134((float)x + 0.5f, (float)y + 0.5f))
+                        goto next;
+                }
+            }
+            {
+                T550C70Item* c = new T550C70Item(n);
+                c->next_6c = &tmp;
+                c->prev_70 = tmp.prev_70;
+                tmp.prev_70->next_6c = c;
+                tmp.prev_70 = c;
+                count++;
+                if (best == -1 || best > n->M_40B640())
+                    best = n->M_40B640();
+            }
+        next:;
+        }
+        if (best >= 2 || best == -1) {
+            T5502B0Node* r = ((T550C70Info*)ai_314->info_1658)->Place_561340(u, a2, -1, 0, 0, -1, -1, -1, -1, a3, a4);
+            if (r)
+                return r;
+        }
+        if (!count) {
+            f310 = 5;
+            return 0;
+        }
+        T550C70Item* pick = tmp.next_6c;
+        T550C70Item* it = pick->next_6c;
+        if (u->Type_48F970() == 0x48) {
+            for (; it != &tmp && it; it = it->next_6c) {
+                if (((T5502B0Node*)pick)->M_40B640() > ((T5502B0Node*)it)->M_40B640() + 5)
+                    pick = it;
+            }
+        } else {
+            for (; it != &tmp && it; it = it->next_6c)
+                pick = (T550C70Item*)Lower_551450((T5502B0Node*)pick, (T5502B0Node*)it);
+        }
+        T5502B0Node* placed = M_40C8E0(((T5502B0Node*)pick)->X_40A0E0(), ((T5502B0Node*)pick)->Y_40A0F0());
+        placed->M_40B650(1);
+        placed->M_40B670();
+        placed->M_43A090(u->Id_47DA00());
+        f310 = 0;
+        T550C70Item* res = new T550C70Item(placed);
+        res->M_5BE8D0(u->Type_48F970());
+        for (T550C70Item* d = tmp.next_6c; d != &tmp && d; ) {
+            T550C70Item* nx = d->next_6c;
+            delete d;
+            d = nx;
+        }
+        return (T5502B0Node*)res;
+    }
+    return ((T550C70Info*)ai_314->info_1658)->Place_561340(u, a2, -1, 0, 0, -1, -1, -1, -1, a3, a4);
+#else
+    return 0;
+#endif
+}
+
+// 0x551330 — create a node for `a` over the area (+0x2FC, +0x300) and append
+// it to the +0x178 list; +0x310 = 5 when the info object refused.
+MATCH_FUNC(0x551330)
+T551330Node* T6296A0List::M_551330(int a)
+{
+#ifndef MATCHED_NATIVE
+    T551330Node* n = ((T5502B0Info*)ai_314->info_1658)->M_55F200(a, f2fc, f300, 1, 2);
+    if (n) {
+        n->next_6c = &sentinel_178;
+        T551330Node* t = tail_1e8;
+        n->prev_70 = t;
+        t->next_6c = n;
+        tail_1e8 = n;
+        count_174++;
+        f310 = 0;
+        return n;
+    }
+    f310 = 5;
+#endif
+    return 0;
+}
+
 // 0x5513B0 — a unit was placed: notify the first node of its type at its
 // tile (0x40B660) and record the placement in the AI info (0x565100).
 MATCH_FUNC(0x5513B0)
@@ -144,4 +352,13 @@ void T6296A0List::M_5513B0(T5502B0Unit* u, int a)
     }
     ((T5502B0Info*)ai_314->info_1658)->M_565100(u->type_8->id_10, (int)u->x_38, (int)u->y_3c, 1);
 #endif
+}
+
+// 0x551450 — the node with the lower 0x40B640 value (b on a tie).
+MATCH_FUNC(0x551450)
+T5502B0Node* T6296A0List::Lower_551450(T5502B0Node* a, T5502B0Node* b)
+{
+    if (a->M_40B640() > b->M_40B640())
+        return b;
+    return a;
 }

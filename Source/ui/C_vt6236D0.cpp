@@ -64,6 +64,107 @@ char C_vt6236D0::M_4C0330()
     return 1;
 }
 
+// 0x4C0380 — rebuild the grid occupancy/list from the map terrain. Divides
+// width/height into 3x3 bands; a band whose nine tiles share one elevation and
+// contain no special terrain increments the +0x2C row cell and pushes it into
+// the +0x4FC head list, otherwise it merges through 4C09F0 (when a special
+// terrain was seen) and clears the cell. The +0x54 99-entry source-triple table
+// is merged next, then isolated occupied cells are cleared/unlinked.
+//
+// WIP: frame/local layout + loop peeling. Original frame 0x24 with locals at
+// +0x3 special byte, +0x4 x, +0x8 y, +0xC w3, +0x10 xoff, +0x14 yoff,
+// +0x18 h3, +0x1C elevation byte temp, +0x20 rowcnt; elevation stays in ecx and
+// ok in dl. Drive: band ptr in edi, tile ptr in esi, cell-index x reloaded from
+// +0x4. Original peels the first x iteration (separate duplicated prefix at
+// 0x0091-0x00A4, backedge 0x052A jumps to 0x007B `xor edi,edi` then 0x007D),
+// while ours is 0x20 frame / 688 bytes and keeps band in esi/xoff at +0xC.
+// permute --pragmas best score 165; climb tried declarations/type swaps.
+WIP_FUNC(0x4C0380)
+void C_vt6236D0::M_4C0380()
+{
+    int w3 = width / 3;
+    int h3 = height / 3;
+    ClearLinks_4BF840();
+    Set_4BF6B0((int*)((char*)this + 0x4fc));
+    memset(pool_28, 0x01010101, width * height);
+    for (int y = 0; y < h3; y++)
+    {
+        for (int x = 0; x < w3; x++)
+        {
+            int elev = -1;
+            char ok = 1;
+            char special = 0;
+            MapTile4BF6B0** band = tiles + y * 3;
+            for (int ry = 0; ry < 3; ry++)
+            {
+                MapTile4BF6B0* row = band[ry];
+                MapTile4BF6B0* t = row + x * 3;
+                for (int rx = 0; rx < 3; rx++, t++)
+                {
+                    int terrain = t->terrain;
+                    if (terrain == 1 || terrain == 0x16 || terrain == 0x17
+                        || terrain == 4)
+                    {
+                        ok = 0;
+                        special = 1;
+                    }
+                    else
+                    {
+                        int e = t->elevation;
+                        if (elev < 0)
+                            elev = e;
+                        else if (elev != e)
+                            ok = 0;
+                    }
+                }
+            }
+            int* cells = (int*)((int*)pool_2c)[y];
+            if (ok)
+            {
+                char* c = (char*)cells + x;
+                if (*c != 0)
+                {
+                    *c = *c + 1;
+                    Push_4BF700((GridNode4BF6B0*)((char*)this + 0x4fc),
+                                x, y, 0, 0);
+                }
+            }
+            else
+            {
+                if (special)
+                    M_4C09F0(x, y, f4c);
+                *(char*)((char*)cells + x) = 0;
+            }
+        }
+    }
+    for (int i = 0; i < count_4f8; i++)
+    {
+        int a = src_54[i].a / 3;
+        int b = src_54[i].b / 3;
+        int c = src_54[i].c / 3;
+        M_4C09F0(a, b, c + 2);
+    }
+    for (int y2 = 0; y2 < h3; y2++)
+    {
+        int* cells2 = (int*)((int*)pool_2c)[y2];
+        for (int x2 = 0; x2 < w3; x2++)
+        {
+            if (*(char*)((char*)cells2 + x2) == 0)
+                continue;
+            if (y2 > 0 && *(char*)((int*)((int*)pool_2c)[y2 - 1] + x2) != 0)
+                continue;
+            if (x2 > 0 && *(char*)((char*)cells2 + x2 - 1) != 0)
+                continue;
+            if (y2 < h3 - 1 && *(char*)((int*)((int*)pool_2c)[y2 + 1] + x2) != 0)
+                continue;
+            if (x2 < w3 - 1 && *(char*)((char*)cells2 + x2 + 1) != 0)
+                continue;
+            *(char*)((char*)cells2 + x2) = 0;
+            Unlink_4BF810(rows[y2] + x2);
+        }
+    }
+    M_4BF890((GridNode4BF6B0*)((char*)this + 0x4fc));
+}
 #pragma function(memset)
 
 // 0x4C09F0 — clear and unlink the occupied cells inside the square around
@@ -120,6 +221,61 @@ void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
         yoff += 4;
         count--;
     }
+}
+
+// 0x4C0910 — step one tile along direction dir%3 (0:-y, 1:+x, 2:+y, 3:-x)
+// inside the width/3 x height/3 band; return 1 when the stepped cell's byte at
+// pool_2c[y][x] equals terr, storing the new x/y, else 0.
+WIP_FUNC(0x4C0910)
+char C_vt6236D0::M_4C0910(int dir, int* px, int* py, int terr)
+{
+    int y = *py;
+    int x = *px;
+    int d = dir;
+    char* row;
+    unsigned char cell;
+    if (d > 3)
+    {
+        unsigned q = (unsigned)(d - 1) / 3;
+        d += q * -3;
+    }
+    if (d < 0)
+    {
+        unsigned q = (unsigned)(2 - d) / 3;
+        d += q * 3;
+    }
+    switch (d)
+    {
+    case 0:
+        if (y <= 0)
+            goto fail;
+        y--;
+        break;
+    case 1:
+        if (x >= width / 3 - 1)
+            goto fail;
+        x++;
+        break;
+    case 2:
+        if (y >= height / 3 - 1)
+            goto fail;
+        y++;
+        break;
+    case 3:
+        if (x <= 0)
+            goto fail;
+        x--;
+        break;
+    }
+    row = *(char**)((char*)pool_2c + y * 4);
+    cell = row[x];
+    if (cell != terr)
+        goto fail;
+    *px = x;
+    *py = y;
+    return 1;
+fail:
+    return 0;
 }
 
 // 0x4C25B0 — vtable-0x623804 constructor: base init 4BF1C0(a1,a2,1), copy the

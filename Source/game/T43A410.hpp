@@ -1,6 +1,6 @@
-// T43A410 — neutral name for the receiver of the dword setter at 0x43A410
-// (+0x25C0). Its only known caller is 0x5E4610 (through a +0x68 pointer); the
-// owning class is not identified yet.
+// T43A410 — view of the RGE command object (vtable 0x61E8A0, the world's
+// +0x68 sim; TCommand61E8A0 in game/C_vt61E8A0.cpp, which defines 0x43A410):
+// the dword setter of its +0x25C0 comm pointer, called from 0x5E4610.
 #pragma once
 
 #include "Function.hpp"

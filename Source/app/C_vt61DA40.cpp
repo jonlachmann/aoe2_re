@@ -246,6 +246,15 @@ unsigned char C_vt61DA40_Upd::Update_41A2C0()
 #endif
 }
 
+// 0x41A3F0 — vtable +0xCC: forward to the base slot body 0x52B400.
+MATCH_FUNC(0x41A3F0)
+void C_vt61DA40::M_41A3F0(int a, int b, int c)
+{
+#ifndef MATCHED_NATIVE
+    Base_52B400(a, b, c);
+#endif
+}
+
 MATCH_FUNC(0x474810)
 float C_vt61DA40::Get_474810()
 {

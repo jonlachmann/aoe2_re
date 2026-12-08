@@ -10,9 +10,13 @@ public:
     int field_0;                  // +0x00
     int field_4;                  // +0x04
     int field_8;                  // +0x08
-    char pad_c[0x14 - 0xc];
-    unsigned char field_14;       // +0x14
-    char pad_15[0x420 - 0x15];
+    int field_c;                  // +0x0C countdown (0x424560)
+    int field_10;                 // +0x10 countdown reload
+    unsigned char field_14;       // +0x14 sequence byte
+    char pad_15[0x18 - 0x15];
+    int field_18;                 // +0x18 sequence bytes enabled
+    int field_1c;                 // +0x1C log file handle (0x424200)
+    char buf_20[0x400];           // +0x20 log line buffer
     char text_420[0x104];         // +0x420 (copied by 0x426420)
     int field_524;                // +0x524
     int field_528;                // +0x528 (0x4F0A50 game screen, via g_664520+0x1610)
@@ -23,8 +27,17 @@ public:
     int field_53c;                // +0x53C
     int field_540;                // +0x540 0..3 mode
     int field_544;                // +0x544
+    int field_548;                // +0x548
 
     void M_4241B0();
+    int M_424320();
+    int M_424350();
+    int M_424560(unsigned a1, unsigned a2, unsigned a3);
+    int M_424620(int* a1, int* a2, int* a3); // 0x424620
+    int M_424720();
+    int M_424850(int dt); // 0x424850
+    int M_424A60(int a1, int a2, int a3); // 0x424A60
+    int M_424AF0(int* a1, int* a2, int* a3); // 0x424AF0
     int M_424430(int* a1, int* a2, int* a3); // 0x424430
     int M_4243A0(int a1, int a2, unsigned int a3); // 0x4243A0
     void M_4242F0();

@@ -9,7 +9,9 @@
 struct ScoreItem5C30C0 {
     unsigned char type;           // +0x00 category 0..6
     unsigned char disabled;       // +0x01
-    char pad_02[6];
+    unsigned char tag_2;          // +0x02 (0x5D17E0 arg 1)
+    char pad_03;
+    int tag_4;                    // +0x04 (0x5D17E0 arg 2, zero-extended)
     int attr;                     // +0x08 player attribute index
     int attr2;                    // +0x0C second attribute index
     int divisor;                  // +0x10 (category 4: best other player's value)
@@ -21,27 +23,88 @@ struct ScoreItem5C30C0 {
 };
 
 struct ScoreWorld5C30C0;
+struct ScorePlayer5C30C0;
+class C_cluster_5C30C0;
 
-// Node of the +0x04 list walked by 0x5D0760.
+// Unit master (type record) fields the victory checks read.
+struct ScoreMaster5C30C0 {
+    char pad_00[0x12];
+    short id;                     // +0x12 unit type id
+    char pad_14[0x34 - 0x14];
+    float radius_x;               // +0x34
+    float radius_y;               // +0x38
+};
+
+// Game object fields the victory checks read.
+struct ScoreObj5C30C0 {
+    char pad_00[8];
+    ScoreMaster5C30C0* master;    // +0x08
+    ScorePlayer5C30C0* owner;     // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x;                      // +0x38
+    float y;                      // +0x3C
+    char pad_40[0x48 - 0x40];
+    unsigned char state;          // +0x48 2 = alive, 3+ = dying/dead, 7 = gone
+};
+
+// Player object list (+0x78).
+struct ScoreObjList5C30C0 {
+    char pad_00[4];
+    ScoreObj5C30C0** objs;        // +0x04
+    int count;                    // +0x08
+};
+
+// +0x88 exploration counter (0x5DDCF0: explored / total).
+struct ScoreExplore5C30C0 {
+    float Ratio_5DDCF0();
+};
+
+// Victory-condition node of the +0x04 list (0x5D0820 switch on type).
 struct ScoreNode5C30C0 {
-    char pad_00[0x24];
-    int attr_24;                  // +0x24
-    int attr_28;                  // +0x28
+    unsigned char type;           // +0x00 condition kind 0..12 (0x5D0820)
+    char pad_01[3];
+    int obj_type;                 // +0x04 unit type id
+    ScorePlayer5C30C0* player;    // +0x08 target player (0 = any)
+    float x0;                     // +0x0C area
+    float y0;                     // +0x10
+    float x1;                     // +0x14
+    float y1;                     // +0x18
+    int amount_1c;                // +0x1C count / attribute index
+    int amount_20;                // +0x20 count / threshold
+    union {
+        int attr_24;              // +0x24
+        ScoreObj5C30C0* obj_24;
+    };
+    union {
+        int attr_28;              // +0x28
+        ScoreObj5C30C0* obj_28;
+    };
     unsigned char group_2c;       // +0x2C group id (0x5D0620)
-    char pad_2d;
-    unsigned char kind_2e;        // +0x2E 1..3 (0x5D0620/0x5D0700)
+    unsigned char allied_2d;      // +0x2D allies count towards it
+    unsigned char kind_2e;        // +0x2E 0 open, 1 failed, 2 met, 3 n/a (0x5D0620/0x5D0700)
     unsigned char mark_2f;        // +0x2F visited flag (0x5D0620)
     ScoreNode5C30C0* next_30;     // +0x30
 };
 
 // Player fields the score code reads.
 struct ScorePlayer5C30C0 {
-    char pad_00[0x8C];
+    char pad_00[0x78];
+    ScoreObjList5C30C0* objects;  // +0x78
+    char pad_7c[0x84 - 0x7c];
+    C_cluster_5C30C0* score;      // +0x84
+    ScoreExplore5C30C0* explore;  // +0x88
     ScoreWorld5C30C0* world;      // +0x8C
     char pad_90[0x9C - 0x90];
     int id;                       // +0x9C
-    char pad_a0[0xA8 - 0xA0];
+    char pad_a0[0xA2 - 0xA0];
+    unsigned char state_a2;       // +0xA2 2 = resigned/defeated
+    char pad_a3;
+    int num_attributes;           // +0xA4
     float* attributes;            // +0xA8
+    char pad_ac[0xd4 - 0xac];
+    unsigned char* diplomacy;     // +0xD4 stance to each player (0 = ally)
+    char pad_d8[0x154 - 0xd8];
+    unsigned char allied_victory; // +0x154
 };
 
 struct ScoreWorld5C30C0 {
@@ -71,6 +134,23 @@ public:
     void Notify_5D0760(int attr);
     void Update_5D1540(ScoreNode5C30C0* n);
     void Update_5D07A0(ScoreItem5C30C0* it);
+    void Destroy_5D08E0(ScoreNode5C30C0* n);
+    void Count_5D09A0(ScoreNode5C30C0* n);
+    void CountArea_5D0AC0(ScoreNode5C30C0* n);
+    void Lost_5D0C80(ScoreNode5C30C0* n);
+    void NoneLeft_5D0D60(ScoreNode5C30C0* n);
+    void Defeated_5D0E60(ScoreNode5C30C0* n);
+    void InArea_5D0E90(ScoreNode5C30C0* n);
+    void Near_5D0F00(ScoreNode5C30C0* n);
+    void Attr_5D0FD0(ScoreNode5C30C0* n);
+    void Explored_5D1080(ScoreNode5C30C0* n);
+    void Score_5D1170(ScoreNode5C30C0* n);
+    ScoreNode5C30C0* Node_5D17B0(int index);
+    ScoreItem5C30C0* NewItem_5D17E0(unsigned char tag2, unsigned char tag4);
+    bool AddCat0_5D1880(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points);
+    bool AddCat7_5D18D0(unsigned char tag4, unsigned char tag2, int attr, int attr2, int divisor, int points);
+    bool AddCat3_5D1930(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points);
+    bool AddCat4_5D1980(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points);
     void UpdateAttr_5D19D0(ScoreItem5C30C0* it);
     void UpdateDiff_5D1A30(ScoreItem5C30C0* it);
     void UpdateCat1_5D1AC0(ScoreItem5C30C0* it);
@@ -78,4 +158,8 @@ public:
     void UpdateCat3_5D1C80(ScoreItem5C30C0* it);
     void UpdateMost_5D1D70(ScoreItem5C30C0* it);
     void UpdateRatio_5D1E60(ScoreItem5C30C0* it);
+    int Sum_5D1ED0(unsigned char tag);
+    int Last_5D1F00(char a2);
+    int Best_5D1F20(unsigned char tag);
+    int Get_4A2060();             // +0x1C total (ui/free_ui.cpp)
 };

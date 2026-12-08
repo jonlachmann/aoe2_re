@@ -15,7 +15,7 @@ public:
     virtual void slot_003();  // slot +0x00C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_004();  // slot +0x010: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_005();  // slot +0x014: sub_40A390 [matched] — Source/app/C_vt61D328.cpp
-    virtual void slot_006();  // slot +0x018: sub_4115A0 [lifted]
+    virtual void slot_006();  // slot +0x018: sub_4115A0 [matched] — Source/app/C_vt61D604.cpp
     virtual void slot_007();  // slot +0x01C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_008();  // slot +0x020: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_009();  // slot +0x024: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp

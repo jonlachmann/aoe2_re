@@ -1,5 +1,6 @@
 #include "sim/C_cluster_524360.hpp"
 #include "engine-late/C_vt62D238.hpp"
+#include "sim/C_cluster_525610.hpp"
 #include <string.h>
 
 // Guest-allocated (world +0x10C object): bodies are guest-only.
@@ -35,6 +36,20 @@ struct T5243D0Block {
     T5243D0Node nodes[100];       // +0x0000
     T524Node* next_1a90;          // +0x1A90 previous block
 };
+// 0x5243A0 — free every node block on the +0x00 chain.
+extern void __cdecl sub_5F90B0(void* p);                  // free
+MATCH_FUNC(0x5243A0)
+void C_cluster_524360::FreeBlocks_5243A0()
+{
+#ifndef MATCHED_NATIVE
+    while (field_00) {
+        T5243D0Block* b = (T5243D0Block*)field_00;
+        field_00 = b->next_1a90;
+        sub_5F90B0(b);
+    }
+#endif
+}
+
 MATCH_FUNC(0x5243D0)
 void C_cluster_524360::Grow_5243D0()
 {
@@ -46,6 +61,95 @@ void C_cluster_524360::Grow_5243D0()
     for (int i = 0; i < 100; i++) {
         ((T5243D0Block*)field_00)->nodes[i].link_30 = field_04;
         field_04 = (T524Node*)&((T5243D0Block*)field_00)->nodes[i];
+    }
+#endif
+}
+
+// 0x5246F0 — unlink a listed entry from its owner chain and its bucket, move
+// it from the live list (+0x08) to the free list (+0x04).
+MATCH_FUNC(0x5246F0)
+void C_cluster_524360::Remove_5246F0(T524Node* n)
+{
+#ifndef MATCHED_NATIVE
+    if (n && (n->flags_40 & 4) == 4) {
+        T524Node** pp = &n->owner_2c->list_18;
+        n->flags_40 = 0;
+        while (*pp) {
+            if (*pp == n) {
+                *pp = (*pp)->chain_3c;
+                break;
+            }
+            pp = &(*pp)->chain_3c;
+        }
+        n->owner_2c = 0;
+        if (n->slot_18 >= 0) {
+            pp = &slots_0c[n->slot_18];
+            while (*pp) {
+                if (*pp == n) {
+                    *pp = (*pp)->next_38;
+                    break;
+                }
+                pp = &(*pp)->next_38;
+            }
+        }
+        if (n->link_30)
+            n->link_30->prev_34 = n->prev_34;
+        if (n->prev_34)
+            n->prev_34->link_30 = n->link_30;
+        else
+            field_08 = n->link_30;
+        n->link_30 = field_04;
+        n->prev_34 = 0;
+        if (field_04)
+            field_04->prev_34 = n;
+        field_04 = n;
+        n->owner_2c = 0;
+    }
+#endif
+}
+
+MATCH_FUNC(0x5247E0)
+int __stdcall sub_5247E0(int a1, int a2)
+{
+    int result = a1;
+    if (a1) {
+        unsigned char* p = (unsigned char*)(a1 + 64);
+        if (a2)
+            *p &= 0xEF;
+        else
+            *p |= 0x10;
+    }
+    return result;
+}
+
+// 0x524810 — draw an owner chain of entries at (x, y): the frame comes from
+// the elapsed (world or real) time over the frame period, wrapped when looping.
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+void __cdecl sub_619860(int color);
+extern int g_7407a0;
+MATCH_FUNC(0x524810)
+void C_cluster_524360::Draw_524810(T524Node* n, int x, int y, TDrawArea* area, unsigned char vis)
+{
+#ifndef MATCHED_NATIVE
+    for (; n; n = n->chain_3c) {
+        if ((vis == 0xf || (n->flags_40 & 2)) && !(n->flags_40 & 0x10)) {
+            int sx = n->x_00 + x;
+            int sy = n->field_04 + y;
+            int frame = 0;
+            if (n->period_14 > 0) {
+                if (n->flags_40 & 0x20)
+                    frame = (timeGetTime() - n->time_08) / n->period_14;
+                else
+                    frame = (world_100->world_time_10 - n->time_08) / n->period_14;
+                if (n->flags_40 & 1)
+                    frame = frame % n->sprite_28->count_5e;
+            }
+            if (frame < n->sprite_28->count_5e) {
+                sub_619860(0x10);
+                g_7407a0 = sy;
+                n->sprite_28->Draw_525D20(n->field_0c, frame, sx, sy, sx, sy, 0, area, 0);
+            }
+        }
     }
 #endif
 }
@@ -85,6 +189,77 @@ void C_cluster_524360::Clear_5249A0()
     while (field_08)
         Remove_5246F0(field_08);
     memset(slots_0c, 0, sizeof(slots_0c));
+#endif
+}
+
+// 0x5249E0 — save: the bucket clock, the live entry count, then each live
+// entry's time, frame, count, sprite id, position, +0x24 and flags.
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);   // write
+MATCH_FUNC(0x5249E0)
+void C_cluster_524360::Save_5249E0(int fd)
+{
+#ifndef MATCHED_NATIVE
+    T524Node* n = field_08;
+    int count = 0;
+    while (n) {
+        count++;
+        n = n->link_30;
+    }
+    n = field_08;
+    sub_4BEBD0(fd, &time_104, 4);
+    sub_4BEBD0(fd, &count, 4);
+    for (; n; n = n->link_30) {
+        sub_4BEBD0(fd, &n->time_08, 4);
+        sub_4BEBD0(fd, &n->field_0c, 4);
+        sub_4BEBD0(fd, &n->count_10, 4);
+        sub_4BEBD0(fd, &n->sprite_28->field_72, 2);
+        sub_4BEBD0(fd, &n->x_1c, 4);
+        sub_4BEBD0(fd, &n->y_20, 4);
+        sub_4BEBD0(fd, &n->field_24, 4);
+        sub_4BEBD0(fd, &n->flags_40, 1);
+    }
+#endif
+}
+
+// 0x524AB0 — load what 0x5249E0 saved, re-adding each entry (the flags byte
+// exists from data version 9.57 on; real-time entries are rebased).
+void __cdecl sub_4BE980(int fd, void* p, int n);           // read
+extern float g_6611fc;                                      // data file version
+MATCH_FUNC(0x524AB0)
+void C_cluster_524360::Load_524AB0(int fd)
+{
+#ifndef MATCHED_NATIVE
+    int count = 0;
+    unsigned char flags = 0;
+    sub_4BE980(fd, &time_104, 4);
+    sub_4BE980(fd, &count, 4);
+    for (; count > 0; count--) {
+        unsigned t;
+        int frame, left;
+        short id;
+        float x, y;
+        int z;
+        sub_4BE980(fd, &t, 4);
+        sub_4BE980(fd, &frame, 4);
+        sub_4BE980(fd, &left, 4);
+        sub_4BE980(fd, &id, 2);
+        sub_4BE980(fd, &x, 4);
+        sub_4BE980(fd, &y, 4);
+        sub_4BE980(fd, &z, 4);
+        if (g_6611fc >= 9.57f)
+            sub_4BE980(fd, &flags, 1);
+        if (flags & 0x20) {
+            t = timeGetTime();
+            if (world_100->world_time_10 > t) {
+                t = t - (world_100->world_time_10 - t);
+                if ((int)t < 0)
+                    t = 0;
+            }
+        }
+        Add_524420((C_cluster_525610*)world_100->sprites_44[id], x, y, z, frame, flags, -1);
+        field_08->time_08 = t;
+        field_08->count_10 = left;
+    }
 #endif
 }
 

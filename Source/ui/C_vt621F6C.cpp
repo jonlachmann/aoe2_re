@@ -403,6 +403,7 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 // (orig: sys in edx then `mov eax,edx`; ours: sys in eax), which also moves the
 // sprintf/M_51EB90/M_45FB60/Draw_51EFF0 argument preloads. Tried: sys local,
 // s2 copy, volatile field, `x = x & 1`, all 24 orders of x0/y0/x1/y1 (no effect).
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4A2D50)
 void C_vt622060::SetupShadowArea_4A2D50(int force)
 {

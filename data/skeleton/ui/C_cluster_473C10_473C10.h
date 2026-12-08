@@ -24,5 +24,5 @@ public:
     void method_015();  // sub_596320 [matched] — Source/sim/C_vt62B0A8.cpp
     void method_016();  // sub_5979C0 [matched] — Source/sim/C_vt62B198.cpp
     void method_017();  // sub_597BB0 [matched] — Source/sim/free_sim.cpp
-    void method_018();  // sub_598F10 [lifted]
+    void method_018();  // sub_598F10 [matched] — Source/sim/C_vt62B224.cpp
 };

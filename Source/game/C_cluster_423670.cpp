@@ -2,6 +2,107 @@
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
+#include <string.h>
+
+// 0x423740 — clear the two name strings at +0x00 / +0x20; returns this.
+extern char g_662BE0[];
+class S423740 {
+public:
+    char name_00[0x20];           // +0x00
+    char name_20[0x80];           // +0x20
+    S423740* Init_423740();
+};
+
+MATCH_FUNC(0x423740)
+S423740* S423740::Init_423740()
+{
+    strcpy(name_00, g_662BE0);
+    strcpy(name_20, g_662BE0);
+    return this;
+}
+
+// 0x423830 — resolve the host name at +0x194 (gethostbyname thunk 0x6087F2)
+// and copy each alias into the 160-byte records at +0x220 (+0x20 each);
+// clears *out, returns the record count (+0x21C).
+struct S423830Hostent {
+    char* h_name;
+    char** h_aliases;
+};
+extern "C" S423830Hostent* __stdcall sub_6087F2(const char* name);
+class S423830 {
+public:
+    char pad_00[0x194];
+    char host_194[0x21c - 0x194]; // +0x194
+    int count_21c;                // +0x21C
+    char* base_220;               // +0x220 160-byte records
+    int Resolve_423830(char* out);
+};
+
+MATCH_FUNC(0x423830)
+int S423830::Resolve_423830(char* out)
+{
+    char* name = host_194;
+    if (!name)
+        return 0;
+    S423830Hostent* h = sub_6087F2(name);
+    if (!h)
+        return 0;
+    *out = 0;
+    char** p = h->h_aliases;
+    count_21c = 0;
+    while (*p) {
+        strcpy(base_220 + count_21c * 160 + 0x20, *p);
+        count_21c++;
+        p++;
+    }
+    return count_21c;
+}
+
+// 0x423930 — same lookup, but list the host's IPv4 addresses: each dotted
+// quad is appended to *out and copied into the 160-byte records at +0x220;
+// returns the address count (+0x218).
+struct S423930Hostent {
+    char* h_name;
+    char** h_aliases;
+    short h_addrtype;
+    short h_length;
+    unsigned char** h_addr_list;
+};
+typedef int (__cdecl* Sprintf4_423930)(char* buf, const char* fmt, int a, int b, int c, int d);
+extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+class S423930 {
+public:
+    char pad_00[0x194];
+    char host_194[0x218 - 0x194]; // +0x194
+    int count_218;                // +0x218
+    int count_21c;                // +0x21C
+    char* base_220;               // +0x220 160-byte records
+    int Resolve_423930(char* out);
+};
+
+MATCH_FUNC(0x423930)
+int S423930::Resolve_423930(char* out)
+{
+    char buf[28];
+    char* name = host_194;
+    if (!name)
+        return 0;
+    S423930Hostent* h = (S423930Hostent*)sub_6087F2(name);
+    if (!h)
+        return 0;
+    *out = 0;
+    unsigned char** p = h->h_addr_list;
+    count_218 = 0;
+    while (*p) {
+        unsigned char* a = *p;
+        ((Sprintf4_423930)sub_5FCE14)(buf, "%d.%d.%d.%d\n", a[0], a[1], a[2], a[3]);
+        strcat(out, buf);
+        strcpy(base_220 + count_218 * 160, buf);
+        count_218++;
+        p++;
+    }
+    return count_218;
+}
 
 
 // sub_4238D0 (VA 0x4238D0) - member: pointer to entry index (160-byte stride)
@@ -15,6 +116,7 @@ public:
     char* base_220;               // 160-byte entries
     char* Entry(unsigned i) { return base_220 + 160 * i; }
     char* M_4238D0(unsigned a2);
+    void* Get_423900(unsigned int a1);
 };
 
 // The original recomputes the entry address for the return (inline getter
@@ -25,4 +127,18 @@ char* S4238D0::M_4238D0(unsigned a2)
     if (Entry(a2) == 0 || a2 > count_218)
         return &g_64DB20;
     return Entry(a2);
+}
+
+// 0x423900 — record a1 against the +0x21C count; out of range or null
+// returns the global 0x64DB20.
+MATCH_FUNC(0x423900)
+void* S4238D0::Get_423900(unsigned int a1)
+{
+    if (a1 > *(unsigned int*)((char*)this + 0x21c))
+        return (void*)&g_64DB20;
+    char* base = this->base_220;
+    void* p = (void*)(base + (int)(a1 * 160 + 0x20));
+    if (p != 0)
+        return p;
+    return (void*)&g_64DB20;
 }

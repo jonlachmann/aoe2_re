@@ -10,14 +10,14 @@
 class C_vt62B308 {
 public:
     virtual void slot_000();  // slot +0x000: sub_599550 [matched] — Source/sim/C_vt62B308.cpp
-    virtual void slot_001();  // slot +0x004: sub_599820 [lifted]
-    virtual void slot_002();  // slot +0x008: sub_599880 [lifted]
-    virtual void slot_003();  // slot +0x00C: sub_5998F0 [lifted]
-    virtual void slot_004();  // slot +0x010: sub_5999F0 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_599820 [matched] — Source/sim/C_vt62B308.cpp
+    virtual void slot_002();  // slot +0x008: sub_599880 [matched] — Source/sim/C_vt62B308.cpp
+    virtual void slot_003();  // slot +0x00C: sub_5998F0 [matched] — Source/sim/C_vt62B308.cpp
+    virtual void slot_004();  // slot +0x010: sub_5999F0 [matched] — Source/sim/C_vt62B308.cpp
     virtual void slot_005();  // slot +0x014: sub_47ECA0 [lifted]
     virtual void slot_006();  // slot +0x018: sub_599A80 [lifted]
-    virtual void slot_007();  // slot +0x01C: sub_59A9B0 [lifted]
-    virtual void slot_008();  // slot +0x020: sub_59AB70 [lifted]
+    virtual void slot_007();  // slot +0x01C: sub_59A9B0 [wip] — Source/sim/C_vt62B308.cpp
+    virtual void slot_008();  // slot +0x020: sub_59AB70 [matched] — Source/sim/C_vt62B308.cpp
     virtual void slot_009();  // slot +0x024: sub_47F030 [lifted]
     virtual void slot_010();  // slot +0x028: sub_599B40 [lifted]
     virtual void slot_011();  // slot +0x02C: sub_5995D0 [lifted]

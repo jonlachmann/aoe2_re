@@ -45,9 +45,12 @@ public:
     int field_23c;
     int field_240;                // +0x240
     int arr_244[10][20];          // +0x244
-    // +0x564..+0x1168 not reconstructed (operator new size 0x1168)
+    char text_564[0xd64 - 0x564]; // +0x564 settings summary (0x4382F0)
+    char tmp_d64[0x1168 - 0xd64]; // +0xD64 sprintf scratch (0x4382F0)
 
     S438120* Init_438120(int a1);
+    void Destroy_4382B0();
+    char* Summary_4382F0();
     void M_438550(unsigned int player, int a2, int a3);
     void M_438590(unsigned int player, unsigned int a2);
     void M_4385F0(int a1, int a2, int a3);

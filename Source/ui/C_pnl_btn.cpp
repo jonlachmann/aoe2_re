@@ -852,3 +852,17 @@ void C_pnl_btn::M_4B0E30()
         slot_08(1);
     }
 }
+
+// 0x4B0E70 — force-cancel: like 0x4B0E30 but always unpresses (no +0x148
+// latched-state check) before the redraw.
+MATCH_FUNC(0x4B0E70)
+void C_pnl_btn::M_4B0E70()
+{
+    Hook_4A1CD0();
+    field_2c4 = 0;
+    if (field_204 != 0)
+    {
+        field_204 = 0;
+        slot_08(1);
+    }
+}

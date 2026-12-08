@@ -6,6 +6,6 @@
 
 class C_cluster_469D80 {
 public:
-    void method_000();  // sub_469D80 [lifted]
+    void method_000();  // sub_469D80 [matched] — Source/gfx/C_cluster_469D80.cpp
     void method_001();  // sub_469DE0 [matched] — Source/gfx/C_cluster_469D80.cpp
 };

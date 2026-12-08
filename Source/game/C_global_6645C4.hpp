@@ -4,6 +4,14 @@
 
 #include "Function.hpp"
 
+// 0x66DB60 — static decoded-key record returned by 0x473390.
+struct T473390Key {
+    int value;                    // +0x00 key code without flag bits
+    int id;                       // +0x04 always -1
+    unsigned char f8, f9, fa, fb; // +0x08 flags from bits 30/29/28
+};
+extern T473390Key g_66db60;
+
 class C_global_6645C4 {
 public:
     char pad_00[4];
@@ -27,6 +35,11 @@ public:
     char pad_158[0x2cc - 0x158];
     int field_2cc;                // +0x2CC
 
+    int Find_472FB0(int row, int value, unsigned char f8, unsigned char f9,
+                    unsigned char fa);
+    char Name_473010(int row, int col, char* out);
+    char Name_473140(int i, char* out);
+    static T473390Key* __stdcall Decode_473390(int v);
     bool M_473110(int i, int v);
     bool M_4732E0(int a1, int a2);
     bool M_473200(int a1, int a2);

@@ -69,4 +69,6 @@ public:
     void Face_52C470(const V3_52C470& dir, int unused);
     float Get_52C610();
     bool M_547EE0();
+    void M_41A3F0(int a, int b, int c);
+    void Base_52B400(int a, int b, int c);   // 0x52B400, C_vt627094 slot +0xCC
 };

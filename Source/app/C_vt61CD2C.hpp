@@ -28,11 +28,12 @@ public:
     char pad_44[4];
     unsigned char state_48;      // +0x48
 };
+class T4075D0Master { public: char pad_00[0x18]; int field_18; };
 class T407650Unit {
 public:
     virtual void U_000(); virtual void U_004(); virtual void U_008(); virtual void U_00C(); virtual void U_010(); virtual void U_014();
     virtual void U_018(); virtual void U_01C(); virtual void U_020(); virtual void U_024(); virtual void U_028(); virtual void U_02C();
-    virtual void U_030(); virtual void U_034(); virtual void U_038(); virtual void U_03C(); virtual void U_040(); virtual void U_044();
+    virtual void U_030(); virtual void U_034(); virtual void U_038(); virtual void U_03C(); virtual void Do_040(int a); virtual void U_044();
     virtual void U_048(); virtual void U_04C(); virtual void U_050(); virtual void U_054(); virtual void U_058(); virtual void U_05C();
     virtual void U_060(); virtual void U_064(); virtual void U_068(); virtual void U_06C(); virtual void U_070(); virtual void U_074();
     virtual void U_078(); virtual void U_07C(); virtual void U_080(); virtual void U_084(); virtual void U_088(); virtual void U_08C();
@@ -41,7 +42,7 @@ public:
     virtual void U_0C0(); virtual void U_0C4(); virtual void U_0C8(); virtual void U_0CC(); virtual void U_0D0(); virtual void U_0D4();
     virtual void U_0D8(); virtual void U_0DC(); virtual void U_0E0(); virtual void U_0E4(); virtual void U_0E8(); virtual void U_0EC();
     virtual void U_0F0(); virtual void U_0F4(); virtual void U_0F8(); virtual void U_0FC(); virtual void U_100(); virtual void U_104();
-    virtual void U_108(); virtual void U_10C(); virtual void U_110(); virtual void U_114(); virtual void U_118(); virtual void U_11C();
+    virtual void U_108(); virtual void U_10C(); virtual void U_110(); virtual void U_114(); virtual float Speed_118(); virtual void U_11C();
     virtual void U_120(); virtual void U_124(); virtual void U_128(); virtual void U_12C(); virtual void U_130(); virtual void U_134();
     virtual void U_138(); virtual void U_13C(); virtual void U_140(); virtual void U_144(); virtual void U_148(); virtual void U_14C();
     virtual void U_150(); virtual void U_154(); virtual void U_158(); virtual void U_15C(); virtual void U_160(); virtual void U_164();
@@ -64,20 +65,21 @@ public:
     virtual void U_2E8(); virtual void U_2EC(); virtual void U_2F0(); virtual void U_2F4(); virtual void U_2F8(); virtual void U_2FC();
     virtual void U_300(); virtual int Move_304(int id, float x, float y, float z, float r, int a, int c, int b);
     int id_04;                   // +0x04
-    char pad_08[4];
+    T4075D0Master* master_08;    // +0x08
     T407650Player* owner_0c;     // +0x0c
     char pad_10[0x28];
     float x_38, y_3c, z_40;      // +0x38
     T407650AI* Act_52BDA0();
+    float Dist_52B460(T407650Obj* t);
     void Notify(int a, int b, int c, int d) { Notify_170(id_04, id_04, a, b, c, d); }
 };
 
 class C_vt61CD2C {
 public:
     virtual void V_000(); virtual void V_004(); virtual void V_008(); virtual void V_00C(); virtual void V_010(); virtual void V_014();
-    virtual void V_018(); virtual void V_01C(); virtual void V_020(); virtual void V_024(); virtual void V_028(); virtual void V_02C();
+    virtual void V_018(); virtual void Arrive_407570(int a); virtual void V_020(); virtual void V_024(); virtual void V_028(); virtual void V_02C();
     virtual void V_030(); virtual void V_034(); virtual void V_038(); virtual void V_03C(); virtual void V_040(); virtual void V_044();
-    virtual void V_048(); virtual void V_04C(); virtual void V_050(); virtual void V_54(int a); virtual void V_58(int a); virtual void SetState_5C(int s);
+    virtual void V_048(); virtual void V_04C(); virtual void V_050(); virtual void V_54(int a); virtual void V_58(int a); virtual void SetState_4075D0(int s);
     char Update_407650();
     int M_4079B0();               // body: C_vt61CE24::M_4079B0 (same object)
 
@@ -90,7 +92,8 @@ public:
     int target_18;               // +0x18
     int target_1c;               // +0x1c
     float x_20, y_24, z_28;      // +0x20
-    char pad_2c[0x10];
+    char pad_2c[0xc];
+    int field_38;                // +0x38
     char flag_3c;                // +0x3c
     char flag_3d;                // +0x3d
     char pad_3e[2];

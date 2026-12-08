@@ -23,7 +23,7 @@ public:
 // C_vt622744 authoritative class lives in ui/C_vt6258F8.hpp now: its row
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
-
+#include "ui/C_pnl_scbr.hpp"
 
 // 0x4B1310 — C_vt622744 destructor (vtable 0x622744): release the +0xFC/+0x100/
 // +0x104/+0xF8 child objects through the member-shaped 4A2120 (passed the field's
@@ -202,6 +202,66 @@ int C_vt622744::M_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     ((T4B1390Scb*)field_104)->slot_05(0);
     M_4B1E60(1);
     return 1;
+}
+
+// 0x4B1710 — redraw the drop-down's children while it is attached, visible and
+// active: show the scroll bar only when the list has more rows (0x4BCE40) than
+// fit (0x4BCE50), force a full redraw on all four children, then draw the text
+// panel (slot +0x30), the button (0x4AFAA0), the list (slot +0x30) and the
+// scroll bar (0x4B9470).
+MATCH_FUNC(0x4B1710)
+void C_vt622744::M_4B1710()
+{
+    if (field_20 && field_70 && field_6c)
+    {
+        int fit = ((C_pnl_txt*)field_100)->M_4BCE50();
+        if (((C_pnl_txt*)field_100)->M_4BCE40() > fit)
+            ((C_vt621F6C*)field_104)->slot_05(1);
+        else
+            ((C_vt621F6C*)field_104)->slot_05(0);
+        ((C_vt621F6C*)field_f8)->field_38 = 1;
+        ((C_vt621F6C*)field_fc)->field_38 = 1;
+        ((C_vt621F6C*)field_100)->field_38 = 1;
+        ((C_vt621F6C*)field_104)->field_38 = 1;
+        ((C_vt621F6C*)field_f8)->slot_12();
+        ((C_pnl_btn*)field_fc)->M_4AFAA0();
+        ((C_vt621F6C*)field_100)->slot_12();
+        ((C_pnl_scbr*)field_104)->M_4B9470();
+    }
+}
+
+// 0x4B17C0 — mouse-down override: make this the parent's current child; while
+// the list is dropped open (+0x108 == 2) a click outside the list and scroll bar
+// closes it (0x4B1E60(1)) and re-selects the current row. Otherwise the base
+// 0x4A16C0 handles it.
+MATCH_FUNC(0x4B17C0)
+int C_vt622744::MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift)
+{
+    if (field_74 && field_40)
+        ((C_vt621F6C*)field_40)->SetCurrChild_4A1DD0((C_vt621F6C*)this);
+    if (field_108 == 2)
+    {
+        int in_list = ((C_vt621F6C*)field_100)->slot_51(x, y);
+        int in_scb;
+        if (field_104)
+            in_scb = ((C_vt621F6C*)field_104)->slot_51(x, y);
+        else
+            in_scb = 0;
+        if (!in_list && !in_scb)
+        {
+            M_4B1E60(1);
+            M_4B2810(field_10c);
+            return 1;
+        }
+    }
+    return ((C_vt621F6C*)this)->MouseDown_4A16C0(button, x, y, ctrl, shift);
+}
+
+// 0x4B1870 — mouse-move override: forwards to the base 0x4A1830.
+MATCH_FUNC(0x4B1870)
+int C_vt622744::MouseMove_4B1870(int x, int y, int ctrl, int shift)
+{
+    return ((C_vt621F6C*)this)->MouseMove_4A1830(x, y, ctrl, shift);
 }
 
 // 0x4B1A20 — slot 3 (resize): run the base 0x4A0630, then re-lay the list
@@ -524,6 +584,9 @@ struct T4B1E60Area {
 // original the other way round (tried a separate h, reusing vis/over for
 // the compare, hoisted declarations; `CE50() < CE40()` swaps the registers
 // but flips the compare to cmp ebp,eax/jge).
+// w2: all operand orders / splits of cw, reusing h for h2, a fresh local for
+// the CE50 result, dead `h = h2`, a separate c40 local: all byte-identical.
+// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4B1E60)
 void C_vt622744::M_4B1E60(int v)
 {
@@ -781,6 +844,15 @@ void C_vt622744::M_4B2740(int a1)
     }
 }
 
+// 0x4B27A0 — the list's 0x4BCE80 value, or 0 when there is no list.
+MATCH_FUNC(0x4B27A0)
+int C_vt622744::M_4B27A0()
+{
+    if (field_100 != 0)
+        return ((C_pnl_txt*)field_100)->M_4BCE80();
+    return 0;
+}
+
 // 0x4B2860 — pass the capture arg to the +0x100 owner's 0x4BCED0 path, then
 // when the +0xF8 chain exists dispatch owner 0x4BD490 and pass the result + 0
 // to the chain's slot +0xFC.
@@ -863,6 +935,36 @@ void C_vt622744::M_4B2AD0()
     M_4B2810(0);
 }
 
+// 0x4B2AF0 — switch the drop-down's highlight mode (+0x148): when on, hide the
+// button and give the text panel the +0x155 bevel colour, mode 1, the +0x160/
+// +0x164 colours, the +0x16C value and the full text+button width; when off,
+// show the button and restore the +0x14C mode, +0x158/+0x15C colours, +0x168
+// value and the text width.
+MATCH_FUNC(0x4B2AF0)
+void C_vt622744::M_4B2AF0(int v)
+{
+    if (v == (int)field_148)
+        return;
+    field_148 = (void*)v;
+    if (v)
+    {
+        ((C_vt621F6C*)field_fc)->slot_05(0);
+        ((C_pnl_txt*)field_f8)->M_4BBBD0(1, field_150[5]);
+        ((C_pnl_txt*)field_f8)->slot_68(1);
+        ((C_pnl_txt*)field_f8)->M_4BBA80(field_160, field_164);
+        ((C_pnl_txt*)field_f8)->M_4BBA40(field_16c);
+        ((C_pnl_txt*)field_f8)->slot_07(0, 0, field_110 + field_118 + 1, field_114);
+    }
+    else
+    {
+        ((C_vt621F6C*)field_fc)->slot_05(1);
+        ((C_pnl_txt*)field_f8)->slot_68(field_14c);
+        ((C_pnl_txt*)field_f8)->M_4BBA80(field_158, field_15c);
+        ((C_pnl_txt*)field_f8)->M_4BBA40(field_168);
+        ((C_pnl_txt*)field_f8)->slot_07(0, 0, field_110, field_114);
+    }
+}
+
 MATCH_FUNC(0x4B2A90)
 int C_vt622744::M_4B2A90()
 {
@@ -873,6 +975,67 @@ MATCH_FUNC(0x4B2A50)
 char* C_vt622744::M_4B2A50()
 {
     return field_100 ? (char*)((C_pnl_lst*)field_100)->M_4BD490() : 0;
+}
+
+// 0x4B6560 — pnl_lst::draw_highlight: when enabled (+0x1BC) and the current
+// row (+0x104) is visible (+0x100..+0x102), measure its rect through 0x4BCBC0
+// on a DC, then lock the draw area and frame the row (inset by +0x198
+// horizontally, grown by +0x19C vertically) in the +0x188 style with the
+// +0x18C..+0x191 colours, the pnl_txt border styles inverted (sunken).
+// WIP: every instruction matches except the callee-saved pushes: the original
+// pushes ebp/edi only after the three early-out tests (they return through
+// pop esi), ours saves them in the prologue. Early-return, combined-test and
+// nested-if shapes, rect scope/type and the pragma sweep did not move them.
+WIP_FUNC(0x4B6560)
+void C_pnl_lst::DrawHighlight_4B6560()
+{
+    int rect[4];
+    if (!field_1bc || field_104 < field_100 || field_104 > field_102)
+        return;
+    int dc = field_20->GetDC_45FE50(0x653734);
+    if (dc)
+    {
+        M_4BCBC0(dc, field_104 - field_100, field_104, rect, 0, 0);
+        field_20->ReleaseDC_45FEA0(0x653734);
+        if (field_20->Lock_45FD90(0x653734, 1))
+        {
+            int x0 = field_0c + field_198;
+            int x1 = field_14 - field_198 + field_0c - 1;
+            int y0 = rect[1] - field_19c;
+            int y1 = field_19c + rect[3];
+            switch (field_188)
+            {
+            case 0:
+            case 1:
+                field_20->FrameRect_461130(x0, y0, x1, y1, 0xff);
+                field_20->Unlock_45FE10(0x653734);
+                return;
+            case 5:
+                field_20->Bevel2_461590(x0, y0, x1, y1, field_191, field_18c);
+                field_20->Unlock_45FE10(0x653734);
+                return;
+            case 6:
+                field_20->Bevel3_461640(x0, y0, x1, y1, field_191, field_190, field_18d, field_18c);
+                field_20->Unlock_45FE10(0x653734);
+                return;
+            case 7:
+                field_20->Bevel6_461760(x0, y0, x1, y1, field_191, field_190, field_18f, field_18e, field_18d, field_18c);
+                break;
+            case 2:
+                field_20->Bevel2_461590(x0, y0, x1, y1, field_18c, field_191);
+                field_20->Unlock_45FE10(0x653734);
+                return;
+            case 3:
+                field_20->Bevel3_461640(x0, y0, x1, y1, field_18c, field_18d, field_190, field_191);
+                field_20->Unlock_45FE10(0x653734);
+                return;
+            case 4:
+                field_20->Bevel6_461760(x0, y0, x1, y1, field_18c, field_18d, field_18e, field_18f, field_190, field_191);
+                break;
+            }
+        }
+    }
+    field_20->Unlock_45FE10(0x653734);
 }
 
 MATCH_FUNC(0x4B6840)
@@ -894,6 +1057,28 @@ void C_pnl_lst::M_4BCEB0(short v)
     field_104 = v;
     Other_4BBD30(1);
 }
+
+// 0x4BCED0 — select the first line whose text (node +0x00) equals a1 (inline
+// strcmp; the +0x104 selection stays when none does), then refresh (0x4BBD30).
+extern "C" int __cdecl strcmp(const char* a, const char* b);
+#pragma intrinsic(strcmp)
+MATCH_FUNC(0x4BCED0)
+void C_pnl_lst::M_4BCED0(int a1)
+{
+    int sel = field_104;
+    int i = 0;
+    for (int n = field_f8; n; n = *(int*)(n + 0x24), i++)
+    {
+        if (strcmp(*(char**)n, (char*)a1) == 0)
+        {
+            sel = i;
+            break;
+        }
+    }
+    field_104 = (short)sel;
+    Other_4BBD30(1);
+}
+#pragma function(strcmp)
 
 // 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
 MATCH_FUNC(0x4BCE80)
@@ -1577,4 +1762,125 @@ int C_pnl_lst::M_4BCF50(int a2)
         }
     }
     return -1;
+}
+
+// One 0x28-byte line node of the +0xF8 chain.
+struct TLstNode {
+    char* text_00;                // +0x00 owned text
+    char* text_04;                // +0x04 owned second text
+    int value_08;                 // +0x08
+    int field_0c;                 // +0x0C
+    unsigned char colored_10;     // +0x10 own colours set
+    char pad_11[3];
+    int color_14;                 // +0x14..+0x20 colours
+    int color_18;
+    int color_1c;
+    int color_20;
+    TLstNode* next_24;            // +0x24
+};
+
+// 0x4BCFB0 — append a line: slot +0x118 at index +0xFC (the line count).
+MATCH_FUNC(0x4BCFB0)
+int C_pnl_lst::M_4BCFB0(int text, int a2, int a3)
+{
+    return slot_70(field_fc, text, a2, a3, 0);
+}
+
+// 0x4BD2B0 — replace line index: insert the new line there (slot +0x118, with
+// the +0x174 bulk flag cleared for the call) and remove the old one now at
+// index + 1; the flag is restored either way.
+MATCH_FUNC(0x4BD2B0)
+int C_pnl_lst::M_4BD2B0(int index, int text, int a3, int a4)
+{
+    int saved = field_174;
+    field_174 = 0;
+    if (slot_70(index, text, a3, a4, 0) == 0)
+    {
+        field_174 = saved;
+        return 0;
+    }
+    M_4BD310(index + 1);
+    field_174 = saved;
+    return 1;
+}
+
+// 0x4BD310 — unlink and free line index (both texts and the node), shrink
+// the +0xFC count, clamp the +0x104 selection, refresh and redraw.
+MATCH_FUNC(0x4BD310)
+int C_pnl_lst::M_4BD310(int index)
+{
+    TLstNode* n;
+    if (index < 0 || index > field_fc - 1)
+        return 0;
+    if (index == 0)
+    {
+        n = (TLstNode*)field_f8;
+        field_f8 = (int)n->next_24;
+    }
+    else
+    {
+        TLstNode* p = (TLstNode*)field_f8;
+        int i = 0;
+        while (1)
+        {
+            if (i == index - 1)
+                break;
+            i++;
+            p = p->next_24;
+        }
+        n = p->next_24;
+        p->next_24 = n->next_24;
+    }
+    if (n == 0)
+        return 0;
+    if (n->text_00)
+        sub_5F90B0(n->text_00);
+    if (n->text_04)
+        sub_5F90B0(n->text_04);
+    sub_5F90B0(n);
+    field_fc--;
+    if (field_fc == 0)
+        field_104 = field_fc;
+    else if (field_104 >= field_fc)
+        field_104 = field_fc - 1;
+    Other_4BBD30(1);
+    slot_08(1);
+    return 1;
+}
+
+// 0x4BD430 — index of the first line whose text equals text, or -1.
+#pragma intrinsic(strcmp)
+MATCH_FUNC(0x4BD430)
+int C_pnl_lst::M_4BD430(char* text)
+{
+    int i = 0;
+    for (TLstNode* n = (TLstNode*)field_f8; n; n = n->next_24, i++)
+    {
+        if (strcmp(n->text_00, text) == 0)
+            return i;
+    }
+    return -1;
+}
+#pragma function(strcmp)
+
+// 0x4BD710 — give line row its own four colours (+0x10 flag), then redraw.
+MATCH_FUNC(0x4BD710)
+void C_pnl_lst::M_4BD710(int row, int a1, int a2, int a3, int a4)
+{
+    TLstNode* n = (TLstNode*)field_f8;
+    int i = 0;
+    for (; n; n = n->next_24, i++)
+    {
+        if (i == row)
+            break;
+    }
+    if (n)
+    {
+        n->colored_10 = 1;
+        n->color_14 = a1;
+        n->color_18 = a2;
+        n->color_1c = a3;
+        n->color_20 = a4;
+        slot_08(1);
+    }
 }

@@ -1,4 +1,5 @@
 #include "C_vt62D238.hpp"
+#include "game/T43A410.hpp"   // sim (+0x68) setter 0x43A410
 
 
 extern void __cdecl sub_5F90B0(void* p);
@@ -21,6 +22,138 @@ Sd5E2CD0* Sd5E2CD0::D_5E2CD0(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x5E2CF0 — base world destructor: free the sub-objects (+0x70, +0x74,
+// the sim), shut down (0x5E4660), the +0x1E4 object, effects, the seven
+// lists, entries, +0x58, the map, sprites, sounds, tables, colors, id
+// tables, the AI log file, paths and the +0x18C objects; then the embedded
+// path ring at +0x19C (0x4A6ED0). Views give each delete its real dtor.
+class TDel5243A0 { public: ~TDel5243A0(); };   // +0x70
+class TDel4872F0 { public: ~TDel4872F0(); };   // +0x74
+class TDel4378C0 { public: ~TDel4378C0(); };   // +0x1E4
+class TDel499CC0 { public: ~TDel499CC0(); };   // +0xF8.. lists
+class TDel5255B0 { public: ~TDel5255B0(); };   // sprites
+class TDel51FCB0 { public: ~TDel51FCB0(); };   // sounds
+class TDel58A150 { public: ~TDel58A150(); };   // +0x18C objects
+class TDelV0 { public: virtual ~TDelV0(); };   // scalar deleting dtor in slot 0
+class TDelV2 { public: virtual void v00(); virtual void v04(); virtual ~TDelV2(); }; // slot 2
+class TWorldPathRing { public: ~TWorldPathRing(); char pad_00[0x34]; };  // 0x4A6ED0
+class TWorld_5E2CF0 {
+public:
+    virtual void v00();
+    ~TWorld_5E2CF0();
+    char pad_004[0x198];
+    TWorldPathRing paths_19c;                 // +0x19C
+};
+extern void* g_7726bc;
+extern int g_772274;
+extern int __cdecl fclose_5FCD00(void* f);
+MATCH_FUNC(0x5E2CF0)
+TWorld_5E2CF0::~TWorld_5E2CF0()
+{
+#ifndef MATCHED_NATIVE
+    C_vt62D238* w = (C_vt62D238*)this;
+    int i;
+    if (w->obj_70) {
+        delete (TDel5243A0*)w->obj_70;
+        w->obj_70 = 0;
+    }
+    if (w->obj_74) {
+        delete (TDel4872F0*)w->obj_74;
+        w->obj_74 = 0;
+    }
+    if (w->sim_68) {
+        delete (TDelV2*)w->sim_68;
+        w->sim_68 = 0;
+    }
+    w->Shutdown_5E4660();
+    if (w->obj_1e4) {
+        delete (TDel4378C0*)w->obj_1e4;
+        w->obj_1e4 = 0;
+    }
+    w->ClearEffects_5EAF10();
+    if (w->effects_1d8) {
+        delete (TDelV0*)w->effects_1d8;
+        w->effects_1d8 = 0;
+    }
+    delete (TDel499CC0*)w->lists_f8[0];
+    delete (TDel499CC0*)w->lists_f8[1];
+    delete (TDel499CC0*)w->lists_f8[2];
+    delete (TDel499CC0*)w->lists_f8[3];
+    delete (TDel499CC0*)w->lists_f8[4];
+    delete (TDel499CC0*)w->lists_f8[5];
+    delete (TDel499CC0*)w->lists_f8[6];
+    if (w->entries_54) {
+        for (i = 0; i < w->entry_count_50; i++) {
+            if (w->entries_54[i]) {
+                delete (TDelV0*)w->entries_54[i];
+                w->entries_54[i] = 0;
+            }
+        }
+        sub_5F90B0(w->entries_54);
+        w->entries_54 = 0;
+    }
+    if (w->field_58) {
+        delete (TDelV0*)w->field_58;
+        w->field_58 = 0;
+    }
+    if (w->map_34) {
+        delete (TDelV0*)w->map_34;
+        w->map_34 = 0;
+    }
+    if (w->sprites_44) {
+        for (i = 0; i < w->sprite_count_40; i++)
+            delete (TDel5255B0*)w->sprites_44[i];
+        sub_5F90B0(w->sprites_44);
+        w->sprites_44 = 0;
+    }
+    if (w->sounds_3c) {
+        for (i = 0; i < w->sound_count_38; i++)
+            delete (TDel51FCB0*)w->sounds_3c[i];
+        sub_5F90B0(w->sounds_3c);
+        w->sounds_3c = 0;
+    }
+    if (w->tbl_60) {
+        for (i = 0; i < w->tbl_rows_5c; i++) {
+            if (w->tbl_60[i]) {
+                sub_5F90B0(w->tbl_60[i]);
+                sub_5F90B0(w->tbl_64[i]);
+            }
+        }
+        sub_5F90B0(w->tbl_60);
+        sub_5F90B0(w->tbl_64);
+        w->tbl_60 = 0;
+        w->tbl_64 = 0;
+    }
+    if (w->colors_7c) {
+        for (i = 0; i < w->color_count_78; i++)
+            delete (TDelV0*)w->colors_7c[i];
+        sub_5F90B0(w->colors_7c);
+        w->colors_7c = 0;
+    }
+    if (w->ids_ac) {
+        sub_5F90B0(w->ids_ac);
+        w->ids_ac = 0;
+        g_772274 = 0;
+    }
+    if (w->neg_ids_b8) {
+        sub_5F90B0(w->neg_ids_b8);
+        w->neg_ids_b8 = 0;
+    }
+    if (g_7726bc) {
+        fclose_5FCD00(g_7726bc);
+        g_7726bc = 0;
+    }
+    w->ClearPaths_5EADE0();
+    if (w->objs_18c) {
+        for (i = 0; i < w->obj_count_190; i++)
+            delete (TDel58A150*)w->objs_18c[i];
+        sub_5F90B0(w->objs_18c);
+        w->objs_18c = 0;
+        w->obj_count_190 = 0;
+    }
+#endif
 }
 
 // 0x5E3090 — reset the clocks, turn state and per-player times.
@@ -86,6 +219,7 @@ struct T5E5CF0Game {
     T5E5CF0Comm* comm_1610;      // +0x1610
 };
 
+struct TWorldTileObj;
 struct T5E5CF0Map {
     virtual void slot_000();
     virtual void slot_004();
@@ -99,6 +233,8 @@ struct T5E5CF0Map {
     virtual void slot_024();
     virtual void slot_028();
     virtual void Generate_02c(int w, int h, char* info, int seed); // +0x2C (0x5E5B30)
+    virtual void slot_030();
+    virtual void Save_034(int fd);                                 // +0x34 (0x5E7060)
 
     int field_4;                 // +0x0004
     int width_8;                 // +0x0008
@@ -107,11 +243,18 @@ struct T5E5CF0Map {
     struct TWorldTile** rows_8e8c; // +0x8E8C tile rows (0x1C-byte tiles)
     char pad_8e90[0x8eb4 - 0x8e90];
     short tile_size_8eb4;        // +0x8EB4
+
+    TWorldTileObj* FindTileObj_599E60(int a1, int a2);
+    void M_482410();
+    void M_47C270(int w, int h);
+    void Save_480180(int fd);
+    void M_47C6B0(char type, int a2);
 };
 
 class T5E5CF0Path {
 public:
     int M_426740(unsigned world_time);
+    int M_42D440();
     void M_4266B0(unsigned seed);
 };
 
@@ -119,15 +262,39 @@ class T5E5CF0Sim {
 public:
     void M_43E480(int a, int b, float c, float d);
     void M_43A720();
-    void M_43A440();
     void M_43DAD0();
+    void M_43A420();
+    void Save_43A450(int fd);
+    void M_43A440();
 
     char pad_0000[0x25c0];
     T5E5CF0Path* path_25c0;      // +0x25C0
 };
 
-class T5E5CF0Obj6C { public: void M_4CEDE0(); };
-class T5E5CF0Obj70 { public: void M_5248F0(); };
+class T5E5CF0Obj6C { public: virtual void v00(); virtual ~T5E5CF0Obj6C(); virtual void v08(); virtual void Save_00c(int fd);
+    void M_4CEDE0(); char M_4CF6F0(); };
+class T5E5CF0Obj70 { public: void M_5248F0(); void M_5249A0(); void Save_5249E0(int fd); };
+class T5E5CF0Obj74 { public: void M_487300(); };
+class TWorldPath {
+public:
+    TWorldPath(int id);                       // 0x4A6E60
+    ~TWorldPath();                            // 0x4A6ED0
+    void Save_4A7370(int fd);                 // 0x4A7370
+    TWorldPath* next_00;                      // +0x00
+    TWorldPath* prev_04;                      // +0x04
+    int id_08;                                // +0x08
+    char pad_0c[0x10];
+    unsigned time_1c;                         // +0x1C
+    char pad_20[0x14];
+};
+class TWorldList {
+public:
+    void Remove_499DD0(int v, int a2);        // 0x499DD0
+    void Add_499D90(int v);                   // 0x499D90
+    void Clear_499D10();                      // 0x499D10
+    int field_0;
+    int* head_4;                              // +0x04, node value at +0
+};
 class T5E5CF0Obj80 { public: void M_49A6A0(); };
 class T5E5CF0Obj90 { public: void M_45DB50(); };
 class T5E5CF0Obj94 { public: void M_437030(); };
@@ -138,7 +305,7 @@ class T5E5CF0Obj7DB { public: void M_48B5B0(); };
 
 class T5E5CF0Player {
 public:
-    virtual void slot_000();
+    virtual ~T5E5CF0Player();
     virtual void slot_004();
     virtual void slot_008();
     virtual void slot_00c();
@@ -166,14 +333,14 @@ public:
     virtual void slot_064();
     virtual void slot_068();
     virtual void slot_06c();
-    virtual void slot_070();
+    virtual void Load_070(int fd);
     virtual void slot_074();
     virtual void slot_078();
     virtual void Update_07c();
     virtual void slot_080();
-    virtual void slot_084();
-    virtual void slot_088();
-    virtual void slot_08c();
+    virtual void Save_084(int fd);
+    virtual void Save_088(int fd);
+    virtual void Save_08c(int fd);
     virtual void slot_090();
     virtual void slot_094();
     virtual void slot_098();
@@ -221,6 +388,12 @@ public:
     void M_4ACA30(int x, int y, int a3);
     void M_4ACB40(char color);   // 0x4ACB40
     void M_4AE920();             // 0x4AE920
+    void M_4ACB10();             // 0x4ACB10
+    void M_4AE910();             // 0x4AE910
+    void M_4ACB80();             // 0x4ACB80
+    void M_4ACBA0();             // 0x4ACBA0
+    unsigned char State_4ACD30(); // 0x4ACD30 0 playing, 1 won, 2 lost
+    char IsAlly_4AD440(int index); // 0x4AD440
 
     char pad_004[0x38];
     int field_3c;                // +0x3C
@@ -236,7 +409,9 @@ public:
     char won_a2;                 // +0xA2
     char pad_0a3[0x9];
     T5E5CF0ObjAC obj_ac;         // +0xAC
-    char pad_0ad[0xbb];
+    char pad_0ad[0x154 - 0xad];
+    unsigned char field_154;     // +0x154 (0x5E68E0)
+    char pad_155[0x168 - 0x155];
     int view_x_168;              // +0x168
     int view_y_16c;              // +0x16C
 };
@@ -283,9 +458,12 @@ public:
     virtual void slot_094();
     virtual void slot_098();
     virtual void slot_09c();
-    virtual void slot_0a0();
-    virtual void slot_0a4();
+    virtual void Save_0a0(int fd);
+    virtual void Load_0a4(int fd);
     virtual int Done_0a8();
+
+    T5E5CF0Effect();                         // 0x46A700
+    void SetId_46AE40(int id);               // 0x46AE40
 
     void M_46B080();
     void M_46B230(int id);
@@ -307,6 +485,7 @@ public:
     int id_count_e8;             // +0xE8
     char pad_0ec[0x8];
     int field_f4;                // +0xF4
+    char pad_0f8[0x484 - 0xf8];  // sizeof 0x484 (0x5EB120)
 };
 
 class T5E5CF0Path1C { public: char* M_464FD0(); };
@@ -329,6 +508,7 @@ extern T5E5CF0Obj7DB* g_66db7c;
 
 // ---- world loaders / helpers (0x5E3E70..0x5E5CB0) ----
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern void __cdecl free_5F90B0(void* p);
 typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
@@ -339,22 +519,181 @@ class TWorldColor;
 class TWorldSound {
 public:
     TWorldSound(int fd, int a2);              // 0x51FB60
+    TWorldSound(void* f, short id);           // 0x51FA70
     void Play_51FEB0(unsigned now);           // 0x51FEB0
     void Init_5200A0();                       // 0x5200A0
+    void Save_51FD20(int fd);                 // 0x51FD20
     char pad_00[0x10];                        // sizeof == 0x10
 };
 class TWorldSprite {
 public:
     TWorldSprite(int fd, TWorldSound** sounds, TWorldColor** colors); // 0x525080
     void Link_525610(TWorldSprite** sprites); // 0x525610
+    void Save_525670(int fd);                 // 0x525670
     void Tick_526810(unsigned now);           // 0x526810
     char pad_00[0x78];                        // sizeof == 0x78
 };
 class TWorldColor {
 public:
     TWorldColor(int fd);                      // 0x423260
+    void Save_4235F0(int fd);                 // 0x4235F0
     char pad_00[0x38];                        // sizeof == 0x38
 };
+
+// ---- text-file loaders (0x5E30D0..0x5E3280) ----
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a, short* b);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s1, char* s2, char* s3, char* s4,
+    char* s5, char* s6, char* s7, char* s8, char* s9, char* s10, char* s11, char* s12, char* s13,
+    char* s14, char* s15, char* s16, char* s17, short* h1, short* h2, short* h3);
+
+// 0x5E30D0 — slot +0x108: when `on`, (re)initialise every sound (0x5200A0).
+MATCH_FUNC(0x5E30D0)
+void C_vt62D238::InitSounds_5E30D0(char on)
+{
+    if (on)
+        for (int i = 0; i < sound_count_38; i++)
+            sounds_3c[i]->Init_5200A0();
+}
+
+// 0x5E3140 — slot +0x14: sounds from a text file ("%hd %hd" count / lines,
+// then "%hd" index + the 0x51FA70 sound per line).
+MATCH_FUNC(0x5E3140)
+char C_vt62D238::LoadSoundsText_5E3140(char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f) {
+        short n;
+        if (fscanf_5FE1FC(f, "%hd %hd", &sound_count_38, &n) != -1) {
+            sounds_3c = (TWorldSound**)calloc_5F8FF0(sound_count_38, 4);
+            for (short i = 0; i < n; i++) {
+                short id;
+                if (fscanf_5FE1FC(f, "%hd", &id) != -1)
+                    sounds_3c[id] = new TWorldSound(f, id);
+            }
+        } else {
+            sound_count_38 = 0;
+            sounds_3c = 0;
+        }
+        fclose_5FCD00(f);
+    }
+    return 1;
+}
+
+// 0x5E3280 — slot +0x04: the +0x60/+0x64 tables from a text file (row
+// count / width, then per row its index, column count and per column the
+// "%f" +0x60 value and the four "%d" +0x64 record ints, +4 first).
+MATCH_FUNC(0x5E3280)
+char C_vt62D238::LoadTablesText_5E3280(char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f) {
+        if (fscanf_5FE1FC(f, "%hd %hd", &tbl_rows_5c, &tbl_cols_5e) != -1) {
+            tbl_60 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
+            tbl_64 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
+            for (short i = 0; i < tbl_rows_5c; i++) {
+                short row;
+                short n;
+                if (fscanf_5FE1FC(f, "%hd %hd", &row, &n) != -1) {
+                    tbl_60[row] = (int*)calloc_5F8FF0(tbl_cols_5e, 4);
+                    tbl_64[row] = (int*)calloc_5F8FF0(tbl_cols_5e, 16);
+                    for (short j = 0; j < n; j++) {
+                        short col;
+                        fscanf_5FE1FC(f, "%hd", &col);
+                        fscanf_5FE1FC(f, "%f", &tbl_60[row][col]);
+                        fscanf_5FE1FC(f, "%d", &tbl_64[row][col * 4 + 1]);
+                        fscanf_5FE1FC(f, "%d", &tbl_64[row][col * 4]);
+                        fscanf_5FE1FC(f, "%d", &tbl_64[row][col * 4 + 2]);
+                        fscanf_5FE1FC(f, "%d", &tbl_64[row][col * 4 + 3]);
+                    }
+                }
+            }
+        } else {
+            tbl_rows_5c = 0;
+            tbl_60 = 0;
+            tbl_64 = 0;
+        }
+        fclose_5FCD00(f);
+    }
+    return 1;
+}
+
+// Base-world sub-objects the load slots create (sizes from operator new).
+class TWorldEntry {
+public:
+    TWorldEntry(void* src);                   // 0x497DA0
+    TWorldEntry(int fd);                      // 0x497E90
+    virtual void slot_000();
+    virtual void Load_004(int fd, TWorldSprite** sprites, TWorldSound** sounds);
+    virtual void slot_008();
+    virtual void slot_00c();
+    virtual void slot_010();
+    virtual void Save_014(int fd);
+    char pad_04[0x2c];                        // sizeof == 0x30
+};
+class TWorldMapNew {
+public:
+    TWorldMapNew(int fd, TWorldSound** sounds, int a3);                                // 0x47B730
+    TWorldMapNew(char* a1, char* a3, char* a4, short a5, short a6, short a7,
+                 TWorldSound** sounds);                                                // 0x47B840
+    void M_480AD0(char* name);
+    char pad_00[0x9158];
+};
+
+// 0x5E3740 — slot +0x20: flag 0 entries are base entries (0x497DA0).
+MATCH_FUNC(0x5E3740)
+void C_vt62D238::LoadEntry_5E3740(short id, short flag, void* src)
+{
+    if (flag == 0)
+        entries_54[id] = new TWorldEntry(src);
+}
+
+// 0x5E3B50 — slot +0x28: the map (0x47B840; a2 is unused), then its 0x480AD0.
+MATCH_FUNC(0x5E3B50)
+void C_vt62D238::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
+                                TWorldSound** sounds, char* a9)
+{
+    map_34 = (T5E5CF0Map*)new TWorldMapNew(a1, a3, a4, a5, a6, a7, sounds);
+    ((TWorldMapNew*)map_34)->M_480AD0(a9);
+}
+
+// 0x5E3C00 — slot +0x00: init from a text file: seventeen names and three
+// shorts, then the text loaders (slots +0x04..+0x24), the map (+0x28) and
+// slot +0x2C.
+MATCH_FUNC(0x5E3C00)
+char C_vt62D238::Init_5E3C00(void* f)
+{
+    char s1[24], s2[24], s3[24], s4[24], s5[24], s6[24], s7[24], s8[24], s9[24];
+    char s10[24], s11[24], s12[24], s13[24], s14[24], s15[24], s16[24], s17[24];
+    short h1, h2, h3;
+    fscanf_5FE1FC(f, "%s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %hd %hd %hd",
+                  s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17,
+                  &h1, &h2, &h3);
+    LoadTables_004(s1);
+    Load_018(s2);
+    LoadSounds_014(s3);
+    Load_01c(s8);
+    Load_008(s9);
+    Load_00c(s10);
+    Load_010(s11);
+    Load_024(s12);
+    LoadMap_028(s4, s5, s6, s7, h1, h2, h3, sounds_3c, s13);
+    Load_02c(s14, s15, s16, s17);
+    return 1;
+}
+
+// 0x5E3DE0 — slot +0x30: flag 0 entries are base entries (0x497E90), then
+// their slot +0x04 load with the sprite and sound tables.
+MATCH_FUNC(0x5E3DE0)
+char C_vt62D238::LoadEntry_5E3DE0(int fd, short id, char flag)
+{
+    if (flag == 0) {
+        entries_54[id] = new TWorldEntry(fd);
+        entries_54[id]->Load_004(fd, sprites_44, sounds_3c);
+    }
+    return 1;
+}
 
 // 0x5E3E70 — slot +0x34: reads the entry count (+0x50), allocates the
 // +0x54 table and loads each entry through slot +0x30 with its flag byte.
@@ -445,12 +784,128 @@ void C_vt62D238::LoadSprites_5E4110(int fd)
     }
 }
 
+class TWorld6CNew {                           // 0x19F4-byte +0x6C object
+public:
+    TWorld6CNew(void* w);                     // 0x4CD4D0
+    TWorld6CNew(int a1, int a2);              // 0x4CD5C0
+    char pad_00[0x19f4];
+};
+class TWorld58New { public: TWorld58New(int fd); char pad_00[0xc]; };          // 0x462500
+class TWorldSimNew { public: TWorldSimNew(C_vt62D238* w, int a2); char pad_00[0x25c4]; }; // 0x43A380
+class T58A130 {
+public:
+    T58A130();                                // 0x58A130
+    virtual void v00();
+    void Load_58A160(int fd, TWorldSprite** sprites, TWorldSound** sounds);
+    void Save_58A2B0(int fd);
+    char pad_04[0x8];                         // sizeof == 0xC
+};
+class TWorld18C : public T58A130 {            // vtable 0x62B214
+public:
+    virtual void v00();
+};
+
+// 0x5E41F0 — slot +0x110: the +0x6C object (0x4CD5C0).
+MATCH_FUNC(0x5E41F0)
+void C_vt62D238::Init6C_5E41F0(int a1, int a2)
+{
+    obj_6c = (T5E5CF0Obj6C*)new TWorld6CNew(a1, a2);
+}
+
+// 0x5E4250 — slot +0x10C: the +0x6C object (0x4CD4D0).
+MATCH_FUNC(0x5E4250)
+void C_vt62D238::Init6C_5E4250(void* w)
+{
+    obj_6c = (T5E5CF0Obj6C*)new TWorld6CNew(w);
+}
+
+// 0x5E42B0 — slot +0x4C: the map (0x47B730) over the sound table.
+MATCH_FUNC(0x5E42B0)
+void C_vt62D238::LoadMap_5E42B0(int fd, int a2)
+{
+    map_34 = (T5E5CF0Map*)new TWorldMapNew(fd, sounds_3c, 1);
+}
+
+// 0x5E4320 — slot +0x50: the +0x58 object (0x462500).
+MATCH_FUNC(0x5E4320)
+void C_vt62D238::Load58_5E4320(int fd)
+{
+    field_58 = (int)new TWorld58New(fd);
+}
+
+// 0x5E4390 — slot +0x58: the 0x25C4-byte sim object (0x43A380).
+MATCH_FUNC(0x5E4390)
+void C_vt62D238::LoadSim_5E4390(int fd, int a2)
+{
+    sim_68 = (T5E5CF0Sim*)new TWorldSimNew(this, a2);
+}
+
+// 0x5E43F0 — slot +0x5C: load the world body: tables, colors, sounds,
+// sprites, map, +0x58, the +0x18C objects (0x58A160 each present one),
+// then slot +0x54 and the sim (slot +0x58) with the game object a3.
+MATCH_FUNC(0x5E43F0)
+void C_vt62D238::Load_5E43F0(int fd, int a2, int a3)
+{
+    game_0c = (T5E5CF0Game*)a3;
+    Load_040(fd);
+    LoadColors_03c(fd);
+    LoadSounds_044(fd, a2);
+    LoadSprites_048(fd);
+    LoadMap_04c(fd, a2);
+    Load58_050(fd);
+    rge_read_4BE980(fd, &obj_count_190, 4);
+    objs_18c = (TWorld18C**)calloc_5F8FF0(obj_count_190, 4);
+    for (int i = 0; i < obj_count_190; i++) {
+        char flag;
+        rge_read_4BE980(fd, &flag, 1);
+        if (flag) {
+            objs_18c[i] = new TWorld18C;
+            objs_18c[i]->Load_58A160(fd, sprites_44, sounds_3c);
+        }
+    }
+    Load_054(fd);
+    LoadSim_058(fd, a3);
+}
+
+// 0x5E4520 — slot +0xC4: open the world file, check "VER 5.7", then the
+// slot +0x5C load.
+extern int __cdecl rge_open_4BE760(char* name, int mode);
+extern void __cdecl rge_close_4BE860(int fd);
+MATCH_FUNC(0x5E4520)
+char C_vt62D238::Load_5E4520(char* dir, int a, int b)
+{
+    field_a4 = a;
+    field_80 = 0;
+    int fd = rge_open_4BE760(dir, 0x8000);
+    if (fd != -1) {
+        char ver[8];
+        rge_read_4BE980(fd, ver, 8);
+        if (strcmp(ver, "VER 5.7")) {
+            rge_close_4BE860(fd);
+        } else {
+            Load_05c(fd, a, b);
+            rge_close_4BE860(fd);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // 0x5E45E0 — slot +0xC8: initialise every sound.
 MATCH_FUNC(0x5E45E0)
 void C_vt62D238::SoundsInit_5E45E0()
 {
     for (int i = 0; i < sound_count_38; i++)
         sounds_3c[i]->Init_5200A0();
+}
+
+// 0x5E4610 — set the game object (+0x0C) and hand it to the sim (+0x68,
+// 0x43A410).
+MATCH_FUNC(0x5E4610)
+void C_vt62D238::SetGame_5E4610(int a1)
+{
+    *(int*)&this->game_0c = a1;
+    ((T43A410*)this->sim_68)->Other_43A410(a1);
 }
 
 // 0x5E4630 — call 0x4AE920 on every present player.
@@ -464,11 +919,136 @@ void C_vt62D238::PlayersInit_5E4630()
     }
 }
 
+// World setup block (slot +0xEC start, +0x68 players, +0xBC colors).
 struct TWorldScen {
-    char pad_000[0x25c];
+    char names[9][0x41];                      // +0x000
+    char types[9];                            // +0x249 (0xFF = none)
+    char civs[9];                             // +0x252
+    char pad_25b;
     short player_color_25c[28];               // +0x25C, player i uses [i-1]
-    short color_count_294;                    // +0x294
+    short color_count_294;                    // +0x294 player count (without gaia)
+    short pad_296;
+    int scen_298;                             // +0x298 scenario to load (slot +0x80)
+    char* map_29c;                            // +0x29C
+    short pad_2a0;
+    short width_2a2;                          // +0x2A2
+    short height_2a4;                         // +0x2A4
 };
+
+// 0x5E4660 — slot +0xCC: shut the world down: reset state, clear the seven
+// lists and id tables, init sounds, free the +0x6C object and the players,
+// clear the clocks, then reset +0x70, the map and the sim object.
+MATCH_FUNC(0x5E4660)
+void C_vt62D238::Shutdown_5E4660()
+{
+    int i;
+    g_7726b8 = 0;
+    game_state_29 = 2;
+    game_over_2a = 0;
+    if (obj_74)
+        obj_74->M_487300();
+    field_8 = 0;
+    lists_f8[0]->Clear_499D10();
+    lists_f8[1]->Clear_499D10();
+    lists_f8[2]->Clear_499D10();
+    lists_f8[3]->Clear_499D10();
+    lists_f8[4]->Clear_499D10();
+    lists_f8[5]->Clear_499D10();
+    lists_f8[6]->Clear_499D10();
+    field_c4 = -1;
+    field_c8 = -1;
+    field_cc = -1;
+    field_194 = -1;
+    field_84 = -2;
+    field_80 = 0;
+    field_198 = 0;
+    for (i = 0; i < id_count_b4; i++)
+        ids_ac[i] = 0;
+    for (i = 0; i < neg_id_count_c0; i++)
+        neg_ids_b8[i] = 0;
+    SoundsInit_0c8();
+    if (obj_6c) {
+        delete obj_6c;
+        obj_6c = 0;
+    }
+    if (player_count_48 > 0 && players_4c) {
+        for (i = 0; i < player_count_48; i++) {
+            if (players_4c[i])
+                players_4c[i]->M_4ACB10();
+        }
+    }
+    if (player_count_48 > 0 && players_4c) {
+        for (i = 0; i < player_count_48; i++) {
+            if (players_4c[i]) {
+                delete players_4c[i];
+                players_4c[i] = 0;
+            }
+        }
+        player_count_48 = 0;
+        free_5F90B0(players_4c);
+        players_4c = 0;
+    }
+    field_80 = 0;
+    sound_cycle_2c = 0;
+    sprite_cycle_30 = 0;
+    turn_player_d0 = 0;
+    for (i = 0; i < 9; i++)
+        player_time_d4[i] = 0;
+    world_time_10 = 0;
+    if (obj_70)
+        obj_70->M_5249A0();
+    if (map_34)
+        map_34->M_482410();
+    if (sim_68) {
+        sim_68->M_43A420();
+        sim_68->M_43A440();
+    }
+}
+
+class TWorldPlayerNew {                       // 0x102C-byte base player
+public:
+    TWorldPlayerNew(int fd, C_vt62D238* w, short id);                  // 0x4A9FD0
+    TWorldPlayerNew(C_vt62D238* w, TWorldEntry* e, short id, char* name, char civ,
+                    int a6);                                           // 0x4AA600
+    char pad_00[0x102c];
+};
+
+// 0x5E4830 — slot +0x38: type 0 players are base players (0x4A9FD0),
+// then the player's slot +0x70 load.
+MATCH_FUNC(0x5E4830)
+void C_vt62D238::LoadPlayer_5E4830(int fd, char type, short id)
+{
+    if (type == 0) {
+        players_4c[id] = (T5E5CF0Player*)new TWorldPlayerNew(fd, this, id);
+        players_4c[id]->Load_070(fd);
+    }
+}
+
+// 0x5E5160 — set the game speed (+0x24, stored as raw dword).
+MATCH_FUNC(0x5E5160)
+void C_vt62D238::SetSpeed_5E5160(int v)
+{
+    *(int*)&this->game_speed_24 = v;
+}
+
+// 0x5E5170 — slot +0x60: player 0 is GAIA (0x4AA600 over entry 0).
+MATCH_FUNC(0x5E5170)
+void C_vt62D238::InitGaia_5E5170()
+{
+    players_4c[0] = (T5E5CF0Player*)new TWorldPlayerNew(this, entries_54[0], 0, "GAIA", 0, 1);
+}
+
+// 0x5E5200 — slot +0x68: players 1..n from the setup block (skipping type
+// 0xFF slots): name, civ entry and civ.
+MATCH_FUNC(0x5E5200)
+void C_vt62D238::InitPlayers_5E5200(TWorldScen* setup)
+{
+    for (short i = 1; i < player_count_48; i++) {
+        if (setup->types[i - 1] != -1)
+            players_4c[i] = (T5E5CF0Player*)new TWorldPlayerNew(this, entries_54[setup->civs[i - 1]], i,
+                                                                setup->names[i - 1], setup->civs[i - 1], 1);
+    }
+}
 
 // 0x5E52C0 — slot +0xBC: give players 1..n their scenario colors (first
 // come first served, at most +0x294 of them), the rest the lowest free
@@ -509,6 +1089,51 @@ void C_vt62D238::AssignColors_5E52C0(TWorldScen* scen)
     free_5F90B0(used);
     free_5F90B0(done);
     players_4c[0]->M_4ACB40(6);
+}
+
+// 0x5E5A00 — slot +0xEC: start a new world from a setup block: shut down,
+// seed the RNG (a2, or the sim's path seed when 0), size the map, create
+// the players, reset the clocks, then load the scenario (slot +0x80) or
+// assign colors and slot +0x10C; on success 0x4AE910 on every player.
+// (The if/else seed store gives the original's mov edx,eax copy.)
+MATCH_FUNC(0x5E5A00)
+char C_vt62D238::Start_5E5A00(int a1, int a2)
+{
+    TWorldScen* setup = (TWorldScen*)a1;
+    g_7726b8 = 0;
+    game_state_29 = 3;
+    slot_0cc();
+    curr_player_94 = 0;
+    if (a2)
+        random_seed_90 = a2;
+    else
+        random_seed_90 = sim_68->path_25c0->M_42D440();
+    srand_5FCA3B(random_seed_90);
+    map_34->M_47C270(setup->width_2a2, setup->height_2a4);
+    map_34->M_47C6B0(*setup->map_29c, 1);
+    players_4c = (T5E5CF0Player**)calloc_5F8FF0(4, player_count_48 = setup->color_count_294 + 1);
+    InitGaia_060();
+    InitPlayers_068(setup);
+    world_time_10 = 0;
+    old_world_time_14 = 0;
+    world_time_delta_18 = 0;
+    last_tick_20 = 0;
+    game_speed_24 = 1.5f;
+    resync_28 = 0;
+    delta_sec_a8 = 0;
+    char r;
+    if (setup->scen_298) {
+        r = Load_080(setup->scen_298, setup);
+    } else {
+        slot_0bc(setup);
+        slot_10c(this);
+        r = 1;
+    }
+    if (r) {
+        for (int i = 0; i < player_count_48; i++)
+            players_4c[i]->M_4AE910();
+    }
+    return r;
 }
 
 // 0x5E5B30 — slot +0x6C: world init after load — assign colors (slot +0xBC),
@@ -944,6 +1569,240 @@ char C_vt62D238::Update_5E5CF0()
     return game_state_29;
 }
 
+// 0x5E6850 — slot +0xD4: timeout: save the game to the +0x120 name
+// (slot +0xF0) inside the game object's 0x41F730 bracket, then re-arm the
+// timer at 300 s.
+MATCH_FUNC(0x5E6850)
+void C_vt62D238::Timeout_5E6850()
+{
+    g_6645c4->Hook_41F730(1, 0);
+    Save_0f0(pad_120, 0, 0);
+    timeout_188 = 300000;
+    g_6645c4->Hook_41F730(0, 0);
+}
+
+// 0x5E68A0 / 0x5E68C0 — is it player id's turn (+0xD0); player id's clock
+// (+0xD4[id]).
+MATCH_FUNC(0x5E68A0)
+int C_vt62D238::IsTurn_5E68A0(int v)
+{
+    return turn_player_d0 == v;
+}
+
+MATCH_FUNC(0x5E68C0)
+int C_vt62D238::PlayerTime_5E68C0(int index)
+{
+    return *(int*)((char*)this + 0xd4 + index * 4);
+}
+
+// 0x5E68E0 — settle the game state: any winner ends the game for everyone
+// (0x4ACBA0); otherwise, when the victory check is on (+0x6C), the game is
+// over (0x4ACB80, +0x2A) once nobody plays or the remaining players are all
+// allied with someone who lost. A pending +0xC4 request then runs 0x41CF10.
+MATCH_FUNC(0x5E68E0)
+char C_vt62D238::CheckGameOver_5E68E0()
+{
+    int i;
+    int playing = 0;
+    int won = 0;
+    int lost = 0;
+    int last = 0;
+    int allied = 0;
+    for (i = 1; i < player_count_48; i++) {
+        switch (players_4c[i]->State_4ACD30()) {
+        case 0:
+            playing++;
+            if (last > 0 && allied) {
+                if (!players_4c[i]->field_154 || players_4c[last]->IsAlly_4AD440(i)
+                    || players_4c[i]->IsAlly_4AD440(last))
+                    allied = -1;
+            } else {
+                last = i;
+                allied = 1;
+            }
+            break;
+        case 1:
+            won++;
+            break;
+        case 2:
+            lost++;
+            break;
+        }
+    }
+    if (won > 0) {
+        game_state_29 = 1;
+        for (i = 1; i < player_count_48; i++)
+            players_4c[i]->M_4ACBA0();
+    } else if (obj_6c->M_4CF6F0()) {
+        if ((lost > 0 && allied > 0) || playing == 0) {
+            game_state_29 = 1;
+            for (i = 1; i < player_count_48; i++)
+                players_4c[i]->M_4ACB80();
+            game_over_2a = 1;
+        }
+    }
+    if (game_state_29 == 1 && field_c4 >= 0) {
+        if (g_6645c4->M_41CF10(field_c4, field_c8, field_cc)) {
+            if (players_4c[curr_player_94]->won_a2 == 1) {
+                g_6645c4->M_41CF60();
+                return game_state_29;
+            }
+        } else
+            field_c4 = -1;
+    }
+    return game_state_29;
+}
+
+// 0x5E6A70 — slot +0x70: save the world state: clocks, speed, RNG seed
+// (a fresh rand() reseeded after), turn/player state, the map (0x480180),
+// the time when a2, +0x70, the 0x274C marker, players (slots +0x84/+0x88,
+// then +0x8C), +0x6C (slot +0x0C), per-player game settings and names,
+// the sim object, the paths and the effects (data version 11.5).
+// (Loop-scoped v/state/len/b put len and v in the dead param homes.)
+#include <string.h>
+#include "game/C_global_66451C.hpp"
+extern float g_6611fc;                        // data file version
+class T5E6A70Game { public: void M_5BCAA0(int* a, char* b, char* c); };
+MATCH_FUNC(0x5E6A70)
+void C_vt62D238::Save_5E6A70(int fd, int a2)
+{
+    int seed = rand_5FCA45();
+    g_6611fc = 11.5f;
+    sub_4BEBD0(fd, &last_tick_20, 4);
+    sub_4BEBD0(fd, &world_time_10, 4);
+    sub_4BEBD0(fd, &old_world_time_14, 4);
+    sub_4BEBD0(fd, &world_time_delta_18, 4);
+    sub_4BEBD0(fd, &delta_sec_a8, 4);
+    sub_4BEBD0(fd, &field_1c, 4);
+    sub_4BEBD0(fd, &game_speed_24, 4);
+    sub_4BEBD0(fd, &resync_28, 1);
+    sub_4BEBD0(fd, &field_80, 4);
+    sub_4BEBD0(fd, &field_84, 4);
+    sub_4BEBD0(fd, &seed, 4);
+    sub_4BEBD0(fd, &random_seed_90, 4);
+    sub_4BEBD0(fd, &curr_player_94, 2);
+    sub_4BEBD0(fd, &player_count_48, 2);
+    sub_4BEBD0(fd, &game_state_29, 1);
+    srand_5FCA3B(seed);
+    if (g_6645c4->Get9D4_421780())
+        field_c4++;
+    sub_4BEBD0(fd, &field_c4, 4);
+    sub_4BEBD0(fd, &field_c8, 4);
+    sub_4BEBD0(fd, &field_cc, 4);
+    int opt;
+    char opt_b;
+    char opt_c;
+    ((T5E6A70Game*)g_6645c4)->M_5BCAA0(&opt, &opt_b, &opt_c);
+    sub_4BEBD0(fd, &opt, 4);
+    sub_4BEBD0(fd, &opt_b, 1);
+    sub_4BEBD0(fd, &opt_c, 1);
+    if (g_6645c4->Get9D4_421780())
+        field_c4--;
+    sub_4BEBD0(fd, &turn_player_d0, 4);
+    int i;
+    for (i = 0; i < 9; i++)
+        sub_4BEBD0(fd, &player_time_d4[i], 4);
+    map_34->Save_480180(fd);
+    unsigned now = timeGetTime();
+    if (a2)
+        sub_4BEBD0(fd, &now, 4);
+    obj_70->Save_5249E0(fd);
+    int magic = 0x274c;
+    sub_4BEBD0(fd, &magic, 4);
+    for (i = 0; i < player_count_48; i++) {
+        players_4c[i]->Save_084(fd);
+        players_4c[i]->Save_088(fd);
+    }
+    for (i = 0; i < player_count_48; i++)
+        players_4c[i]->Save_08c(fd);
+    obj_6c->Save_00c(fd);
+    if (field_194 == -1)
+        field_194 = g_6645c4->Get9BE_4219E0();
+    sub_4BEBD0(fd, &field_194, 4);
+    sub_4BEBD0(fd, &field_198, 4);
+    for (i = 0; i < 9; i++) {
+        int v = g_6645c4->Get_422210(i);
+        int state = g_664520->M_42D580(i);
+        char* name = (char*)g_664520->M_42DB70(i);
+        int len = 0;
+        if (name)
+            len = strlen(name);
+        sub_4BEBD0(fd, &v, 4);
+        sub_4BEBD0(fd, &state, 4);
+        sub_4BEBD0(fd, &len, 4);
+        if (len > 0)
+            sub_4BEBD0(fd, name, len);
+    }
+    for (i = 0; i < 9; i++) {
+        int b = g_6645c4->array_1095[i];
+        sub_4BEBD0(fd, &b, 4);
+    }
+    int v2 = g_6645c4->Get9B3_4219F0();
+    sub_4BEBD0(fd, &v2, 4);
+    sim_68->Save_43A450(fd);
+    sub_4BEBD0(fd, &path_count_1d0, 4);
+    for (TWorldPath* p = path_head_19c; p != (TWorldPath*)&path_head_19c; p = p->next_00)
+        p->Save_4A7370(fd);
+    SaveEffects_5EAE40(fd);
+}
+
+// 0x5E7060 — slot +0xF8: save the world body: version, the +0x60/+0x64
+// tables, colors, sounds, sprites, the map (slot +0x34), +0x58 (slot +0x04),
+// the +0x18C objects with presence flags, then each entry (slot +0x14).
+class T5E7060Obj58 { public: virtual void v00(); virtual void Save_004(int fd); };
+MATCH_FUNC(0x5E7060)
+void C_vt62D238::Save_5E7060(int fd)
+{
+    int i;
+    sub_4BEBD0(fd, (char*)"VER 5.7", 8);
+    sub_4BEBD0(fd, &tbl_rows_5c, 2);
+    sub_4BEBD0(fd, &tbl_cols_5e, 2);
+    if (tbl_rows_5c > 0 && tbl_cols_5e > 0)
+    {
+        sub_4BEBD0(fd, tbl_60, tbl_rows_5c * 4);
+        sub_4BEBD0(fd, tbl_64, tbl_rows_5c * 4);
+        for (i = 0; i < tbl_rows_5c; i++)
+        {
+            if (tbl_60[i])
+            {
+                sub_4BEBD0(fd, tbl_60[i], tbl_cols_5e * 4);
+                sub_4BEBD0(fd, tbl_64[i], tbl_cols_5e * 16);
+            }
+        }
+    }
+    sub_4BEBD0(fd, &color_count_78, 2);
+    for (i = 0; i < color_count_78; i++)
+        colors_7c[i]->Save_4235F0(fd);
+    sub_4BEBD0(fd, &sound_count_38, 2);
+    for (i = 0; i < sound_count_38; i++)
+        sounds_3c[i]->Save_51FD20(fd);
+    sub_4BEBD0(fd, &sprite_count_40, 2);
+    sub_4BEBD0(fd, sprites_44, sprite_count_40 * 4);
+    for (i = 0; i < sprite_count_40; i++)
+    {
+        if (sprites_44[i])
+            sprites_44[i]->Save_525670(fd);
+    }
+    map_34->Save_034(fd);
+    ((T5E7060Obj58*)field_58)->Save_004(fd);
+    sub_4BEBD0(fd, &obj_count_190, 4);
+    for (i = 0; i < obj_count_190; i++)
+    {
+        char flag;
+        if (objs_18c[i]) {
+            flag = 1;
+            sub_4BEBD0(fd, &flag, 1);
+            objs_18c[i]->Save_58A2B0(fd);
+        } else {
+            flag = 0;
+            sub_4BEBD0(fd, &flag, 1);
+        }
+    }
+    sub_4BEBD0(fd, &entry_count_50, 2);
+    for (i = 0; i < entry_count_50; i++)
+        entries_54[i]->Save_014(fd);
+}
+
 // 0x5EA1F0 — pick the player whose byte +0xA0 equals id: the first one when
 // +0x11C is -1, else the next one after +0x11C (wrapping).
 MATCH_FUNC(0x5EA1F0)
@@ -987,6 +1846,88 @@ struct TWorldTile {                           // 0x1C bytes
     char pad_18[4];
 };
 
+// 0x599E60 — first object on the (a1,a2) cell whose type id is in the
+// 0x108..0x111 range; 0 when the cell is out of bounds or empty.
+struct S599Type { char pad_00[0x10]; short id_10; };
+struct S599Obj {
+    char pad_00[4];
+    int id_4;
+    S599Type* type_8;                         // +0x08
+};
+// WIP: 352 vs 359 — logic and 4-tile scan order correct; only register/frame-slot
+// allocation differs (orig row=edx/col=esi/rows-base=ecx/base0=ebp, row1->[esp+0x10],
+// col1->[esp+0x18]; ours row=eax/col=edx/base0 spilled [esp+0x18], col1->[esp+0x1c]).
+WIP_FUNC(0x599E60)
+TWorldTileObj* T5E5CF0Map::FindTileObj_599E60(int a1, int a2)
+{
+    int row = a1 * 3 + 1;
+    int col = a2 * 3 + 1;
+    int row1 = row + 1;
+    if (row1 > width_8)
+        return 0;
+    int col1 = col + 1;
+    if (col1 > height_c)
+        return 0;
+    TWorldTile** rr = rows_8e8c;
+    TWorldTile* base0 = rr[col];
+    int n = base0[row].count_d;
+    if (n > 0) {
+        S599Obj** list = (S599Obj**)base0[row].objs_14;
+        for (int i = 0; i < n; i++) {
+            S599Obj* o = list[i];
+            short id = o->type_8->id_10;
+            if (id >= 0x108 && id <= 0x111)
+                return (TWorldTileObj*)o;
+        }
+    }
+    n = rr[col1][row].count_d;
+    if (n > 0) {
+        S599Obj** list = (S599Obj**)rr[col1][row].objs_14;
+        for (int i = 0; i < n; i++) {
+            S599Obj* o = list[i];
+            short id = o->type_8->id_10;
+            if (id >= 0x108 && id <= 0x111)
+                return (TWorldTileObj*)o;
+        }
+    }
+    n = base0[row1].count_d;
+    if (n > 0) {
+        S599Obj** list = (S599Obj**)base0[row1].objs_14;
+        for (int i = 0; i < n; i++) {
+            S599Obj* o = list[i];
+            short id = o->type_8->id_10;
+            if (id >= 0x108 && id <= 0x111)
+                return (TWorldTileObj*)o;
+        }
+    }
+    n = rr[col1][row1].count_d;
+    if (n > 0) {
+        S599Obj** list = (S599Obj**)rr[col1][row1].objs_14;
+        for (int i = 0; i < n; i++) {
+            S599Obj* o = list[i];
+            short id = o->type_8->id_10;
+            if (id >= 0x108 && id <= 0x111)
+                return (TWorldTileObj*)o;
+        }
+    }
+    return 0;
+}
+
+// 0x5EA290 — subtract a2 from the +0x118 ms counter, saturating at 0;
+// returns the old value when it saturates, else the new one.
+MATCH_FUNC(0x5EA290)
+unsigned C_vt62D238::SubMs_5EA290(unsigned a2)
+{
+    unsigned result = (unsigned)this->scaled_ms_118;
+    if (result < a2) {
+        this->scaled_ms_118 = 0;
+        return result;
+    }
+    result -= a2;
+    this->scaled_ms_118 = result;
+    return result;
+}
+
 // 0x5EA2C0 — id of the first object of master type `type` on tile (x, y),
 // filtered by owner (flag: only `player`'s / only others'); *count gets the
 // tile's object count. -1 when none.
@@ -1014,6 +1955,26 @@ int C_vt62D238::FindObj_5EA2C0(int player, int type, int x, int y, int* count, i
     }
     *count = 0;
     return -1;
+}
+
+// 0x5EA3D0 / 0x5EA3F0 — map flags +0x8ECD (all visible; true without a
+// map) and +0x8ECE (explored; false without a map).
+MATCH_FUNC(0x5EA3D0)
+bool C_vt62D238::AllVisible_5EA3D0()
+{
+    char* p = (char*)this->map_34;
+    if (p == 0)
+        return true;
+    return *(bool*)(p + 0x8ecd);
+}
+
+MATCH_FUNC(0x5EA3F0)
+bool C_vt62D238::Explored_5EA3F0()
+{
+    char* p = (char*)this->map_34;
+    if (p == 0)
+        return false;
+    return *(bool*)(p + 0x8ece);
 }
 
 // 0x5EA6E0 — slot +0x118: clear an id slot; negative ids index +0xB8
@@ -1052,12 +2013,24 @@ int C_vt62D238::MapNotify_5EA740()
     return 1;
 }
 
-class TWorldList {
-public:
-    void Remove_499DD0(int v, int a2);        // 0x499DD0
-    int field_0;
-    int* head_4;                              // +0x04, node value at +0
-};
+
+// 0x5EA770 — push a value onto list 10/20/30/40/50/60/25 (+0xF8..+0x110);
+// 0 for any other list id.
+MATCH_FUNC(0x5EA770)
+char C_vt62D238::PushList_5EA770(int which, int v)
+{
+    switch ((unsigned char)which)
+    {
+    case 10: lists_f8[0]->Add_499D90(v); return 1;
+    case 20: lists_f8[1]->Add_499D90(v); return 1;
+    case 30: lists_f8[2]->Add_499D90(v); return 1;
+    case 40: lists_f8[3]->Add_499D90(v); return 1;
+    case 50: lists_f8[4]->Add_499D90(v); return 1;
+    case 60: lists_f8[5]->Add_499D90(v); return 1;
+    case 25: lists_f8[6]->Add_499D90(v); return 1;
+    }
+    return 0;
+}
 
 // 0x5EA880 — pop the head value of list 10/20/25/30/40/50/60 (+0xF8..+0x110);
 // cases in body-address order (25 last).
@@ -1100,16 +2073,89 @@ int C_vt62D238::PopList_5EA880(int which)
     return v;
 }
 
-class TWorldPath {
+// 0x5EA9D0 — rebuild the players' alliance masks: each player is its own
+// ally; "ally with all" players (+0x150) pair with every player both sides
+// are neutral to; attribute 183 nonzero allies everyone; then players reached
+// through a mutual ally go into +0x128 / +0x12C. Finally refresh the game's
+// +0x2C and +0x30 objects (slot +0x20 with 2).
+#include "ui/C_vt622368.hpp"
+class T5EA9D0Obj {
 public:
-    TWorldPath(int id);                       // 0x4A6E60
-    ~TWorldPath();                            // 0x4A6ED0
-    TWorldPath* next_00;                      // +0x00
-    TWorldPath* prev_04;                      // +0x04
-    char pad_08[0x14];
-    unsigned time_1c;                         // +0x1C
-    char pad_20[0x14];
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual void Refresh_20(int what);
 };
+#define PL(i) ((C_vt622368*)players_4c[i])
+MATCH_FUNC(0x5EA9D0)
+void C_vt62D238::UpdateAllies_5EA9D0()
+{
+    int i, j, k;
+    for (i = 0; i < player_count_48; i++) {
+        PL(i)->mask_120 = 0;
+        PL(i)->mask_124 = 0;
+        PL(i)->mask_128 = 0;
+        for (k = 0; k < 9; k++)
+            PL(i)->via_12c[k] = 0;
+        int* sh = PL(i)->shared_fc;
+        for (j = 0; j < 9; j++) {
+            if (j == i) {
+                sh[j] = 1;
+                PL(i)->mask_124 = 1 << i;
+                PL(i)->mask_120 = 1 << (i + 16);
+            } else
+                sh[j] = 0;
+        }
+    }
+    for (i = 1; i < player_count_48; i++) {
+        if (PL(i)->ally_all_150 == 1) {
+            for (j = 1; j < player_count_48; j++) {
+                if (j != i && !PL(i)->diplomacy[j] && !PL(j)->diplomacy[i]) {
+                    PL(i)->shared_fc[j] = 1;
+                    PL(i)->mask_124 |= 1 << j;
+                    PL(i)->mask_120 |= 1 << (j + 16);
+                }
+            }
+        }
+        if (PL(i)->attrs[183] != 0.0f) {
+            for (j = 1; j < player_count_48; j++) {
+                PL(i)->mask_124 |= 1 << j;
+                PL(i)->mask_120 |= 1 << (j + 16);
+            }
+        }
+    }
+    for (i = 0; i < player_count_48; i++) {
+        for (j = 1; j < player_count_48; j++) {
+            if (j != i && PL(i)->shared_fc[j] == 0) {
+                for (k = 1; k < player_count_48; k++) {
+                    if (PL(i)->shared_fc[k] == 0 && PL(k)->shared_fc[j] == 1 && PL(k)->shared_fc[i] == 1) {
+                        PL(i)->mask_128 |= 1 << j;
+                        PL(i)->via_12c[j] |= 1 << k;
+                    }
+                }
+            }
+        }
+    }
+    T5EA9D0Obj* o = (T5EA9D0Obj*)g_6645c4->slot_011();
+    if (o)
+        o->Refresh_20(2);
+    o = (T5EA9D0Obj*)g_6645c4->slot_012();
+    if (o)
+        o->Refresh_20(2);
+}
+#undef PL
+
+
+// 0x5EACB0 — the path with this id in the +0x19C ring, or 0.
+MATCH_FUNC(0x5EACB0)
+TWorldPath* C_vt62D238::FindPath_5EACB0(int id)
+{
+    if (id != -1) {
+        for (TWorldPath* p = path_head_19c; p != (TWorldPath*)&path_head_19c; p = p->next_00)
+            if (p->id_08 == id)
+                return p;
+    }
+    return 0;
+}
 
 // 0x5EACE0 — append a new path (id +0x1D4) to the ring at +0x19C.
 MATCH_FUNC(0x5EACE0)
@@ -1156,6 +2202,34 @@ void C_vt62D238::ClearPaths_5EADE0()
     next_path_id_1d4 = 1;
 }
 
+// 0x5EAE40 — save the effect count / next id, then each effect (slot +0xA0).
+MATCH_FUNC(0x5EAE40)
+void C_vt62D238::SaveEffects_5EAE40(int fd)
+{
+    sub_4BEBD0(fd, &effect_count_1dc, 4);
+    sub_4BEBD0(fd, &field_1e0, 4);
+    for (T5E5CF0Effect* e = effects_1d8->next_bc; e != effects_1d8; e = e->next_bc)
+        e->Save_0a0(fd);
+}
+
+extern float g_6611fc;                        // data file version
+
+// 0x5EAEA0 — from data version 9.64: load the effect count / next id, then
+// that many new effects (0x5EB120, slot +0xA4).
+MATCH_FUNC(0x5EAEA0)
+void C_vt62D238::LoadEffects_5EAEA0(int fd)
+{
+    if (g_6611fc >= 9.64f) {
+        rge_read_4BE980(fd, &effect_count_1dc, 4);
+        rge_read_4BE980(fd, &field_1e0, 4);
+        for (int i = 0; i < effect_count_1dc; i++) {
+            T5E5CF0Effect* e = NewEffect_5EB120(0);
+            if (e)
+                e->Load_0a4(fd);
+        }
+    }
+}
+
 MATCH_FUNC(0x5EAF10)
 void C_vt62D238::ClearEffects_5EAF10()
 {
@@ -1181,6 +2255,8 @@ extern float g_61cda0;
 // WIP: one diff left: the original squares d.z with `fld [d.z]; fld st(0); fmulp`,
 // ours `fld [d.z]; fmul [d.z]` (tried pow, sq() inline, temps, double casts,
 // d at function scope, copy-init, operand orders).
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form; the
+// 3.0f literal and z*z-first orders don't help either.
 WIP_FUNC(0x5EAF70)
 void C_vt62D238::UpdateViews_5EAF70()
 {
@@ -1218,4 +2294,52 @@ T5E5CF0Effect* C_vt62D238::FindEffect_5EB0F0(int id)
                 return e;
     }
     return 0;
+}
+
+// 0x5EB120 — allocate an effect (0x46A700) at the tail of the +0x1D8 list;
+// with assign == 1 give it the next id (0x46AE40) and count it.
+MATCH_FUNC(0x5EB120)
+T5E5CF0Effect* C_vt62D238::NewEffect_5EB120(int assign)
+{
+    T5E5CF0Effect* e = new T5E5CF0Effect;
+    if (e == 0)
+        return 0;
+    e->next_bc = effects_1d8;
+    e->prev_c0 = effects_1d8->prev_c0;
+    effects_1d8->prev_c0->next_bc = e;
+    effects_1d8->prev_c0 = e;
+    if (assign == 1) {
+        e->SetId_46AE40(field_1e0);
+        effect_count_1dc++;
+        field_1e0++;
+    }
+    return e;
+}
+
+// 0x5EB210 — unlink and delete the effect with this id; 1 when found.
+MATCH_FUNC(0x5EB210)
+int C_vt62D238::DeleteEffect_5EB210(int id)
+{
+    for (T5E5CF0Effect* e = effects_1d8->next_bc; e != effects_1d8; e = e->next_bc) {
+        if (e->field_c4 == id) {
+            effect_count_1dc--;
+            e->next_bc->prev_c0 = e->prev_c0;
+            e->prev_c0->next_bc = e->next_bc;
+            delete e;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x5EB2F0 — frame time in seconds: +0xA8, or the fixed 0x64D4BC step while
+// 0x664534 is set.
+extern void* g_664534;
+extern float g_64d4bc;
+MATCH_FUNC(0x5EB2F0)
+float C_vt62D238::DeltaSec_5EB2F0()
+{
+    if (g_664534 == 0)
+        return delta_sec_a8;
+    return g_64d4bc;
 }

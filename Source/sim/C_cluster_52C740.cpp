@@ -40,18 +40,20 @@ C_cluster_52C740* C_cluster_52C740::Init_52C6B0(int n)
 }
 
 // 0x52C740 — bucket of `key`: sum of its whole dwords plus the zero-padded
-// tail dword, mod the bucket count. WIP: original keeps the dword count in
-// edx and copies it to esi as the loop counter (edx = loaded dword); ours
-// counts down edx directly (2 bytes short). Tried up/down counters, int*
-// walker, indexed q[i], union tail, shared i for the tail copy.
-WIP_FUNC(0x52C740)
+// tail dword, mod the bucket count. The pointer bump goes before the add
+// (found by Scripts/permute.py; with `sum += v` first VC6 counts down edx).
+MATCH_FUNC(0x52C740)
 int C_cluster_52C740::Hash_52C740(const char* key)
 {
-    int n = strlen(key) >> 2;
+    unsigned len = 0;
+    while (key[len] != 0)
+        len++;
+    int n = len >> 2;
     unsigned sum = 0;
-    for (int i = 0; i < n; i++) {
-        sum += *(const int*)key;
+    for (int i = n; i > 0; i--) {
+        int v = *(const int*)key;
         key += 4;
+        sum += v;
     }
     int tail = 0;
     char* p = (char*)&tail;

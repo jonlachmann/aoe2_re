@@ -7,8 +7,8 @@
 class C_cluster_49D7E0 {
 public:
     void method_000();  // sub_49D7E0 [wip] — Source/ui/free_ui.cpp
-    void method_001();  // sub_49DB10 [lifted]
-    void method_002();  // sub_49DEC0 [lifted]
-    void method_003();  // sub_49E290 [lifted]
-    void method_004();  // sub_49E5A0 [lifted]
+    void method_001();  // sub_49DB10 [wip] — Source/ui/free_ui.cpp
+    void method_002();  // sub_49DEC0 [wip] — Source/ui/free_ui.cpp
+    void method_003();  // sub_49E290 [matched] — Source/ui/free_ui.cpp
+    void method_004();  // sub_49E5A0 [matched] — Source/ui/free_ui.cpp
 };

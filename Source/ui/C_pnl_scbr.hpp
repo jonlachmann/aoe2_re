@@ -6,6 +6,8 @@
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
 
+class T51E7F0Entry;
+
 class C_pnl_scbr : public C_vt621F6C {
 public:
     int field_f8;      // +0xF8
@@ -13,8 +15,8 @@ public:
     int field_100;     // +0x100
     int field_104;     // +0x104
     int field_108;     // +0x108
-    int field_10c;     // +0x10C
-    int field_110;     // +0x110
+    T51E7F0Entry* field_10c;  // +0x10C arrow/thumb shape
+    int field_110;     // +0x110 background frame (-1 = none)
     int field_114;     // +0x114
     int field_118;     // +0x118
     int field_11c;     // +0x11C
@@ -50,4 +52,8 @@ public:
     C_pnl_scbr* Init_4B8730();
     void M_4B93B0(int a1, int a2);       // unresolved callee at 0x4B93B0
     int M_4B8CC0();                      // slot 19 override
+    void M_4B9470();                     // draw
+    void M_4B9780(int a, int b, int* rect);  // unresolved callee (bevel)
+    void M_4B99C0();                     // background frame
+    void M_4B9A20(int id, int pressed, int* rect);  // arrow/thumb frame
 };

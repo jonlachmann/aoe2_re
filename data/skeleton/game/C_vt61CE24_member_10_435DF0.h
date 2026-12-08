@@ -6,5 +6,5 @@
 
 class C_vt61CE24_member_10 {
 public:
-    void method_000();  // sub_435DF0 [lifted]
+    void method_000();  // sub_435DF0 [matched] — Source/game/C_vt61E328.cpp
 };

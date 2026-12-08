@@ -30,7 +30,7 @@ public:
 // Record returned by 0x41CB00 (defined where it is used, sim/C_vt62C1E0.cpp).
 class T41CB00Saved;
 // Object returned by 0x41F840 (current player); +0xA2 is its type byte.
-class T41F840Player { public: char pad_00[0xa2]; unsigned char field_a2; };
+class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0xa2 - 0x74]; unsigned char field_a2; char pad_a3[0x1a4 - 0xa3]; int field_1a4; };
 
 // 32-byte per-slot timing record at +0x554 + 32*slot (0x41C800 accumulates,
 // 0x41C860 writes +0x14, 0x41C880/0x41C8A0/0x41C8C0 read).
@@ -61,7 +61,7 @@ public:
     virtual char* slot09_41C920(int id, char* buf, int len);  // +0x24
     virtual void slot_010(int a, int b, int e, int c, int d);
     virtual void* slot_011();               // +0x2C sound player object
-    virtual void slot_012();
+    virtual void* slot_012();               // +0x30 (0x5EA9D0: object, slot +0x20 refresh)
     virtual void slot_013();
     virtual void slot_014();
     virtual void slot_015();
@@ -76,8 +76,8 @@ public:
     virtual int slot24_41E2D0();
     virtual void slot_025();
     virtual void slot_026();
-    virtual void slot_027();
-    virtual void slot_028();
+    virtual bool slot_027();                // +0x6C (base 0x407B30, folded bool)
+    virtual bool slot_028();                // +0x70 (base 0x407BE0, folded bool)
     virtual int slot29_41BC80();
     virtual int slot30_41D070();
     virtual int slot31_41D5D0();
@@ -103,7 +103,7 @@ public:
     virtual void slot_047();
     virtual void slot_048();
     virtual void slot_049();
-    virtual void slot_050();
+    virtual C_vt62D238* slot50_NewWorld();  // +0xC8 create the game world (0x5B57F0)
     virtual int slot_051(void* msg);
     virtual int slot_052();
     virtual int slot53_4205E0(int hwnd, int msg, int wParam, int lParam);
@@ -146,7 +146,9 @@ public:
     char pad_05[0x08 - 0x05];
     int field_08;                 // +0x08 sound id (0x4EDC70/0x4EE210)
     int field_0C;                 // +0x0C sound id
-    char pad_10[0x1C - 0x10];
+    int field_10;                 // +0x10 victory music stream (-1 = not loaded; 0x4D3970)
+    int field_14;                 // +0x14 defeat music stream (-1 = not loaded)
+    char pad_18[0x1C - 0x18];
     void* field_1C;               // +0x1C player-profile object (0x41CE50 family)
     char pad_20[0x24 - 0x20];
     int field_24;                 // +0x24 parent/config object (a char*; kept int so the
@@ -194,7 +196,10 @@ public:
     C_vt62D238* field_41c;        // +0x41C game world
     int field_420;                // +0x420 redraw-pending flag (0x422420)
     short field_424;              // +0x424
-    char pad_426[0x430 - 0x426];
+    short field_426;              // +0x426 (0x4E2A50)
+    unsigned char field_428;      // +0x428 (0x4E2A50)
+    char pad_429[0x42e - 0x429];
+    short field_42E;              // +0x42E editor brush size (0x5D5AB0)
     char text_430[0x100];         // +0x430
     int field_530;                // +0x530 (0x41C7A0 clears +0x530..+0x550)
     int field_534;                // +0x534 counter (0x41C840)
@@ -206,7 +211,8 @@ public:
     int field_54C;                // +0x54C
     int field_550;                // +0x550
     TAppStat41C800 stats_554[30]; // +0x554 per-slot timing stats (0x41C800..0x41C8C0)
-    char pad_914[0x924 - 0x914];
+    int field_914;                // +0x914 (0x4E30C0 toggle)
+    char pad_918[0x924 - 0x918];
     // +0x924..+0x9D4: the 0xB0-byte options block (memset by 0x41B760, handed
     // to the +0x1B0 subobject by 0x4213D0).
     float field_924;              // +0x924
@@ -278,6 +284,7 @@ public:
     void ClearCA_421D40();
     void ConditionC9_421D70(unsigned char v);
     void ConditionCA_421D90(unsigned char v);
+    unsigned char SumPlayers_421DB0(int* a1, int* a2, int* a3);
     void Hook_421E60();
     void Hook_421EC0();
     void M_41F980(int a);         // 0x41F980 (+0x74/+0x1F8 mouse-state toggle)
@@ -341,6 +348,7 @@ public:
     int M_41CE50();
     int M_41CE60();
     void M_41CE70(int v);
+    char M_41CF10(int a1, int a2, int a3);
     void M_41CF60();
     int M_41EEE0(int a1, int a2, int a3);
     int M_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6);
@@ -377,6 +385,7 @@ public:
     int Get_422210(int index);
     void Set_422220(int index, int v);
     void Clear_422240(int index);
+    void SetBound_422260(int index, int v);
     void Mark_422420();           // 0x422420 (game/free_game.cpp)
 
     bool M_4208B0(int a, int b, int c, int d);
@@ -401,6 +410,7 @@ public:
     bool M_420CF0(int a, int b, int c, int d);
     void SetText_4213B0();
     void Wrap_4213D0();
+    void M_4215B0(int a1);        // 0x4215B0 read the +0x924 options back into a 0xB0 block
     char* ClearGlobal_421A40();
     void M_5E2CC0(int a, int b);
     void M_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,

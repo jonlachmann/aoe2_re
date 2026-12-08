@@ -10,5 +10,5 @@ public:
     void method_001();  // sub_494320 [lifted]
     void method_002();  // sub_494390 [lifted]
     void method_003();  // sub_494400 [lifted]
-    void method_004();  // sub_494570 [lifted]
+    void method_004();  // sub_494570 [wip] — Source/ui/C_cluster_49B030.cpp
 };

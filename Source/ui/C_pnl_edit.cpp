@@ -248,6 +248,11 @@ void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)
 // locals in that order fixes the load order, but VC6 still coalesces the
 // border with the call-surviving copy (also tried v12 = field_160 re-read,
 // direct-field bodies, early return in style 7).
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Sweep 2: direct field_160 reads + a `b` copy before the call + return in the
+// style-7 arm (33 -> 23 diff lines): the 0x12C/0x90 loads and compare now
+// match; left: VC6 still loads +0x160 into edi inside the arm (orig: eax
+// before the branch, copied to edi at the call) and the non-7 arm schedule.
 WIP_FUNC(0x4B3580)
 int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
 {
@@ -262,30 +267,21 @@ int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
         MoveWindow(field_f8, field_0c + field_160, field_10 + field_160,
                    field_14 - field_160 * 2 - 1, field_18 - field_160 * 2 - 1, repaint);
     }
-    int result = field_160;
     int v8 = field_90;
     if (field_12c == 7)
     {
-        int v10 = v8 + result + 1;
-        int v11 = result + field_94;
-        field_138 = v10;
-        field_13c = v11;
-        int v12 = result;
-        int v13 = field_98 - result - GetSystemMetrics(21) - 1;
-        result = field_9c - v12;
-        field_140 = v13;
-        field_144 = result;
+        field_138 = v8 + field_160 + 1;
+        field_13c = field_160 + field_94;
+        int b = field_160;
+        field_140 = field_98 - b - GetSystemMetrics(21) - 1;
+        field_144 = field_9c - b;
+        return field_144;
     }
-    else
-    {
-        int v14 = v8 + result + 8;
-        int v15 = result + field_94;
-        field_138 = v14;
-        field_13c = v15;
-        field_140 = field_98 - result;
-        field_144 = field_9c - result;
-    }
-    return result;
+    field_138 = v8 + field_160 + 8;
+    field_13c = field_160 + field_94;
+    field_140 = field_98 - field_160;
+    field_144 = field_9c - field_160;
+    return field_160;
 }
 
 MATCH_FUNC(0x4B2F60)
@@ -389,8 +385,8 @@ int C_pnl_edit::M_4B3860(int a1, int a2, unsigned int a3, int a4)
 // 0x4B3220 and hides the cursor, mouse buttons are re-sent to the 0x66EA48
 // manager's current target (slot +0x48) in owner coordinates.
 // The catalog splits this function at 0x4B3C30 (0x4B3C30..0x4B3DAE is its
-// tail), so match.py compares only the first 736 bytes; the whole 1118-byte
-// body was checked against the original separately and is identical.
+// tail); data/size_overrides.json gives match.py the whole 1118-byte body, so
+// the 0x4B3C30 catalog entry is covered here.
 // Guest-only: the callees (0x4A1C10 as thiscall, 0x4B3220, 0x4B3DB0) and the
 // USER32 slots are not in the native link, and nothing native calls it.
 #ifndef MATCHED_NATIVE
@@ -531,5 +527,128 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }
     return r;
+}
+#endif  // MATCHED_NATIVE
+
+#ifndef MATCHED_NATIVE  // guest-only like 0x4B3950 (USER32 imports, 0x73E34C)
+// 0x4B3DB0 — WM_CHAR filter for the edit control (returns 1 to let the key
+// through, 0 to swallow it). The second byte of a refused DBCS lead byte
+// (flag 0x73E34C) is swallowed silently; Tab is swallowed, Enter only passes
+// in the multi-line style 7, Backspace always passes. Otherwise refresh the
+// text copy (0x4B3220) and refuse (MessageBeep) when the buffer is full (one
+// byte short for a DBCS lead byte). Then filter by the +0x12C style: 1..3
+// numeric (digits, a leading '-' unless style 3, '.' only in style 1), 4..5
+// file name ('.' only in style 4; no \ : / " * ? > < |), 6 path (':' only
+// as the second character; no / " * ? > < |), 8 a number 0..10. Every
+// refusal beeps.
+// WIP: semantics and layout are right (case order = body order, 8 first); VC6
+// cross-jumps the style-3 '-' refusal into the shared "jne accept; beep" tail of
+// the 4/5/6 lists, and loads the accept value 1 into eax for the "+0x12C == 1"
+// and "+0x104 == 1" compares (original: cmp mem,1 into one shared accept
+// block). Break/goto-reject variants moved the merging elsewhere.
+extern int g_73E34C;
+extern "C" __declspec(dllimport) int __stdcall IsDBCSLeadByte(unsigned char c);
+extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
+extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
+extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
+extern char s_10_653700[];                                  // "10"
+WIP_FUNC(0x4B3DB0)
+int C_pnl_edit::M_4B3DB0(int ch)
+{
+    if (g_73E34C)
+    {
+        g_73E34C = 0;
+        return 0;
+    }
+    if (ch == 9)
+        return 0;
+    if (ch == 13)
+    {
+        if (field_12c != 7)
+            return 0;
+    }
+    else if (ch == 8)
+        return 1;
+    M_4B3220();
+    if (!field_150 && field_104 >= field_fc - 1)
+    {
+        MessageBeep(0xffffffff);
+        return 0;
+    }
+    if (!field_150 && field_104 >= field_fc - 2 && IsDBCSLeadByte(ch))
+    {
+        g_73E34C = 1;
+        MessageBeep(0xffffffff);
+        return 0;
+    }
+    switch (field_12c)
+    {
+    case 8:
+        if (field_104 < 2 && ch >= '0' && ch <= '9')
+            return 1;
+        if (field_104 != 2 || ch != '0')
+            break;
+        if (Mbscmp_5FF55F(s_10_653700, (char*)field_100) == 0)
+            return 1;
+        MessageBeep(0xffffffff);
+        return 0;
+    case 1:
+    case 2:
+    case 3:
+        M_4B3220();
+        if (ch >= '0' && ch <= '9')
+            return 1;
+        if (ch == '-')
+        {
+            if (*(char*)field_100 != 0)
+                break;
+            if (field_12c != 3)
+                return 1;
+            MessageBeep(0xffffffff);
+            return 0;
+        }
+        if (ch != '.')
+            break;
+        if (!Mbschr_5FF4EC((char*)field_100, ch))
+            break;
+        if (field_12c == 1)
+            return 1;
+        MessageBeep(0xffffffff);
+        return 0;
+    case 4:
+    case 5:
+        M_4B3220();
+        if (ch == '.')
+        {
+            if (field_12c != 4)
+                break;
+            if (!Mbschr_5FF4EC((char*)field_100, ch))
+                return 1;
+            MessageBeep(0xffffffff);
+            return 0;
+        }
+        if (ch == '\\' || ch == ':' || ch == '/' || ch == '"' || ch == '*' ||
+            ch == '?' || ch == '>' || ch == '<' || ch == '|')
+            break;
+        return 1;
+    case 6:
+        M_4B3220();
+        if (ch == ':')
+        {
+            if (field_104 != 1)
+                break;
+            return 1;
+        }
+        if (ch == '/' || ch == '"' || ch == '*' || ch == '?' || ch == '>' ||
+            ch == '<' || ch == '|')
+            break;
+        return 1;
+    case 7:
+        return 1;
+    default:
+        return 1;
+    }
+    MessageBeep(0xffffffff);
+    return 0;
 }
 #endif  // MATCHED_NATIVE

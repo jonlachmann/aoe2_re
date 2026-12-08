@@ -35,6 +35,7 @@ public:
                   int a5, int a6, int a7);
     void M_4B1E60(int v);
     int M_4B2710();
+    void M_4B2730(int v);         // 0x4B2730 -> 0x4B2810
     void M_4B2740(int a1);
     void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);   // slot +0xD4 override
     void M_4B2810(int v);         // select by value
@@ -52,6 +53,8 @@ public:
     int M_4B26F0();
     void M_4B27F0(int v);
     void M_4B2AF0(int v);
+    void M_4B1710();
+    int M_4B27A0();
     int M_4B29D0(int a);
     int M_4B29F0();
     int M_4B2AB0(int a);

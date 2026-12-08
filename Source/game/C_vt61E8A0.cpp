@@ -2,6 +2,9 @@
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
+#include <stdlib.h>
+#include "sim/C_vt62C1E0.hpp"
+#include "game/C_cluster_423AC0.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -15,6 +18,46 @@ class Sd43A3D0 {
 public:
     Sd43A3D0* D_43A3D0(int flags);
 };
+// 0x43A380 — constructor (vtable 0x61E8A0): world (+0x04) and comm object
+// (+0x25C0), no last command, cleared state (0x43A420) and order batch
+// (0x43A440), no cached target (+0x14/+0x18 = -1).
+class T43A420Self { public: int Init_43A420(); };
+class T43A440Self { public: void Set_43A440(); };
+extern char g_vt_61E8A0;
+class TCmd43A380 {
+public:
+    void* vtbl;                   // +0x00
+    int world_04;                 // +0x04
+    int last_08;                  // +0x08
+    int last_size_0c;             // +0x0C
+    int last_time_10;             // +0x10
+    int target_14;                // +0x14
+    int target_18;                // +0x18
+    int time_1c;                  // +0x1C
+    int time_20;                  // +0x20
+    int field_24;                 // +0x24
+    char pad_28[0x25c0 - 0x28];
+    int comm_25c0;                // +0x25C0
+    TCmd43A380* Init_43A380(int world, int comm);
+};
+MATCH_FUNC(0x43A380)
+TCmd43A380* TCmd43A380::Init_43A380(int world, int comm)
+{
+    world_04 = world;
+    comm_25c0 = comm;
+    vtbl = &g_vt_61E8A0;
+    last_08 = 0;
+    last_size_0c = 0;
+    ((T43A420Self*)this)->Init_43A420();
+    ((T43A440Self*)this)->Set_43A440();
+    time_1c = 0;
+    target_14 = -1;
+    target_18 = -1;
+    time_20 = 0;
+    field_24 = 0;
+    return this;
+}
+
 MATCH_FUNC(0x43A3D0)
 Sd43A3D0* Sd43A3D0::D_43A3D0(int flags)
 {
@@ -23,3 +66,1607 @@ Sd43A3D0* Sd43A3D0::D_43A3D0(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x43A410 — set the comm object pointer (+0x25C0, TCommand61E8A0::comm_25c0).
+#include "game/T43A410.hpp"
+MATCH_FUNC(0x43A410)
+void T43A410::Other_43A410(int v)
+{
+    field_25c0 = v;
+}
+
+// 0x43A420 — clear +0x28/+0x2C and the 9 per-player bytes at +0xD0. The tail
+// clear is an inlined memset intrinsic (own zero register, not CSE'd with
+// the +0x28/+0x2C zero).
+struct T43A420Tail {
+    int field_0;
+    int field_4;
+    unsigned char field_8;
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x43A420)
+int T43A420Self::Init_43A420()
+{
+    *(unsigned short*)((char*)this + 0x28) = 0;
+    *(int*)((char*)this + 0x2c) = 0;
+    T43A420Tail* t = (T43A420Tail*)((char*)this + 0xd0);
+    return (int)memset(t, 0, 9);
+}
+#pragma function(memset)
+
+// 0x43A440 — empty the order batch (+0x25BC = 0).
+MATCH_FUNC(0x43A440)
+void T43A440Self::Set_43A440()
+{
+    *(int*)((char*)this + 0x25bc) = 0x0;
+}
+
+// The RGE command object (vtable 0x61E8A0): queues outgoing player commands,
+// suppresses repeats within 500 ms and batches identical unit orders.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#endif
+extern void* __cdecl sub_5F8FF0(unsigned int num, int size);   // calloc
+extern int g_665638;              // batch flush in progress
+
+struct TCmdBatchEntry {           // 0x28 bytes, queued unit order
+    unsigned char kind_00;        // +0x00
+    unsigned char count_01;       // +0x01 units in the order
+    unsigned char b02;            // +0x02 submit flag
+    unsigned char b03;            // +0x03
+    int unit_04;                  // +0x04
+    short w08;                    // +0x08
+    unsigned char b0a;            // +0x0A
+    char pad_0b;
+    int i0c;                      // +0x0C
+    unsigned char b10;            // +0x10
+    char pad_11[3];
+    float f14;                    // +0x14
+    float f18;                    // +0x18
+    float f1c;                    // +0x1C
+    float f20;                    // +0x20
+    unsigned char b24;            // +0x24
+    unsigned char b25;            // +0x25
+    char pad_26[2];
+};
+
+class TCmdComm {                  // the comm object at +0x25C0
+public:
+    void Send_426600(unsigned char* cmd, int size, int flag);
+    int M_426420();               // next received command (0 = none)
+    char pad_00[0x1610];
+    C_cluster_423AC0* settings_1610; // +0x1610 player settings
+};
+
+class TCmdPlayer;
+struct TCmdObjOwner {             // owning player
+    virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
+    virtual void V_10(); virtual void V_14(); virtual void V_18(); virtual void V_1C();
+    virtual void V_20(); virtual void V_24(); virtual void V_28(); virtual void V_2C();
+    virtual void V_30(); virtual void V_34(); virtual void V_38(); virtual void V_3C();
+    virtual void V_40(); virtual void V_44();
+    virtual void Waypoint_48(int unit, unsigned char* pt, int n);  // +0x48
+    char pad_04[0x9c - 0x4];
+    int id_9c;                    // +0x9C
+};
+struct TCmdObjType {              // master object type (+0x08)
+    char pad_00[0x4];
+    unsigned char kind_04;        // +0x04 (>= 0x1E: combat type)
+    char pad_05[0x16 - 0x5];
+    short id_16;                  // +0x16
+    char pad_18[0x2c - 0x18];
+    float f2c;                    // +0x2C
+    char pad_30[0xc4 - 0x30];
+    float speed_c4;               // +0xC4
+};
+class C_vt62A628_588330 {         // unit action object (0x52BDA0); app/C_vt62A628.cpp
+public:
+    virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
+    virtual void Order_10(int owner, int order, int target, int towner, float x,
+                          float y, float z, float range, int a9, int a10, int a11);
+    void M_4174A0(char a1);
+    int Get_412BD0();             // folded getter: current order
+    char pad_04[0x190 - 0x4];
+    unsigned char b190;           // +0x190
+};
+struct TCmdObj {
+    virtual void V_000();
+    virtual void V_004();
+    virtual void V_008();
+    virtual void V_00C();
+    virtual void V_010();
+    virtual void V_014();
+    virtual void V_018();
+    virtual void V_01C();
+    virtual void V_020();
+    virtual void V_024();
+    virtual void V_028();
+    virtual void V_02C();
+    virtual void V_030();
+    virtual void V_034();
+    virtual void V_038();
+    virtual void V_03C();
+    virtual void V_040();
+    virtual void V_044();
+    virtual void V_048();
+    virtual void V_04C();
+    virtual void V_050();
+    virtual void V_054();
+    virtual void V_058();
+    virtual void V_05C();
+    virtual void V_060();
+    virtual void V_064();
+    virtual void V_068();
+    virtual void V_06C();
+    virtual void V_070();
+    virtual void V_074();
+    virtual void V_078();
+    virtual void V_07C();
+    virtual void V_080();
+    virtual void V_084();
+    virtual void V_088();
+    virtual void V_08C();
+    virtual void V_090();
+    virtual void V_094();
+    virtual void V_098();
+    virtual void V_09C();
+    virtual void V_0A0();
+    virtual void V_0A4();
+    virtual void V_0A8();
+    virtual void Move_0AC(void* target, int a2, int a3, int a4);
+    virtual void V_0B0();
+    virtual void V_0B4();
+    virtual void V_0B8();
+    virtual void V_0BC();
+    virtual void V_0C0();
+    virtual void V_0C4();
+    virtual void V_0C8();
+    virtual void V_0CC();
+    virtual void V_0D0();
+    virtual void V_0D4();
+    virtual void V_0D8();
+    virtual void V_0DC();
+    virtual void V_0E0();
+    virtual void V_0E4();
+    virtual void V_0E8();
+    virtual void V_0EC();
+    virtual void V_0F0();
+    virtual void V_0F4();
+    virtual void V_0F8();
+    virtual void V_0FC();
+    virtual void V_100();
+    virtual void V_104();
+    virtual void V_108();
+    virtual void V_10C();
+    virtual void V_110();
+    virtual void V_114();
+    virtual void V_118();
+    virtual void V_11C();
+    virtual void V_120();
+    virtual void V_124();
+    virtual float GetF_128();
+    virtual void V_12C(); virtual void V_130(); virtual void V_134(); virtual void V_138();
+    virtual void V_13C(); virtual void V_140(); virtual void V_144();
+    virtual void SetF_148(int v);
+    virtual void V_14C(); virtual void V_150(); virtual void V_154(); virtual void V_158();
+    virtual void V_15C(); virtual void V_160(); virtual void V_164(); virtual void V_168();
+    virtual void V_16C(); virtual void V_170(); virtual void V_174(); virtual void V_178();
+    virtual void V_17C(); virtual void V_180(); virtual void V_184(); virtual void V_188();
+    virtual void V_18C(); virtual void V_190(); virtual void V_194(); virtual void V_198();
+    virtual void V_19C(); virtual void V_1A0(); virtual void V_1A4(); virtual void V_1A8();
+    virtual void V_1AC(); virtual void V_1B0(); virtual void V_1B4(); virtual void V_1B8();
+    virtual void V_1BC(); virtual void V_1C0(); virtual void V_1C4(); virtual void V_1C8();
+    virtual void V_1CC(); virtual void V_1D0(); virtual void V_1D4(); virtual void V_1D8();
+    virtual void V_1DC(); virtual void V_1E0(); virtual void V_1E4(); virtual void V_1E8();
+    virtual void V_1EC(); virtual void V_1F0(); virtual void V_1F4(); virtual void V_1F8();
+    virtual void V_1FC(); virtual void V_200(); virtual void V_204(); virtual void V_208();
+    virtual void V_20C(); virtual void V_210(); virtual void V_214(); virtual void V_218();
+    virtual void V_21C(); virtual void V_220(); virtual void V_224(); virtual void V_228();
+    virtual void V_22C(); virtual void V_230(); virtual void V_234(); virtual void V_238();
+    virtual void V_23C(); virtual void V_240(); virtual void V_244(); virtual void V_248();
+    virtual void V_24C(); virtual void V_250(); virtual void V_254();
+    virtual void Release_258();       // +0x258
+    void M_52C120();
+    void Link_52C080(int id);
+    C_vt62A628_588330* Act_52BDA0();
+    int id_04;                    // +0x04
+    TCmdObjType* type_08;         // +0x08
+    TCmdObjOwner* owner_0c;       // +0x0C
+    char pad_10[0x36 - 0x10];
+    unsigned char b36;            // +0x36
+    char pad_37;
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad_44[0x78 - 0x44];
+    int group_78;                 // +0x78 unit group id (-1 = none)
+};
+class TCmdGroup {                 // unit group (world 0x5EB0F0)
+public:
+    virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
+    virtual void V_10(); virtual void V_14(); virtual void V_18(); virtual void V_1C();
+    virtual void V_20(); virtual void V_24(); virtual void V_28(); virtual void V_2C();
+    virtual void V_30(); virtual void V_34(); virtual void V_38(); virtual void V_3C();
+    virtual void V_40(); virtual void V_44(); virtual void V_48(); virtual void V_4C();
+    virtual void V_50(); virtual void V_54(); virtual void V_58(); virtual void V_5C();
+    virtual void V_60(); virtual void V_64(); virtual void V_68(); virtual void V_6C();
+    virtual void V_70(); virtual void V_74(); virtual void V_78(); virtual void V_7C();
+    virtual void V_80(); virtual void V_84(); virtual void V_88(); virtual void V_8C();
+    virtual void V_90();
+    virtual int Reset_94(int a);
+    void Add_46BCE0(int id, int a2);
+    void M_46CE10(int a);
+    void M_46D390();
+    void Order_46DCE0(void* target, int a2, int a3);
+    void Link_46B1B0(int* ids, int n);
+    void Remove_46BE70(int id);
+    void M_46E290();
+    char pad_04[0xc4 - 0x4];
+    int id_c4;                    // +0xC4
+    int field_c8;                 // +0xC8
+    int count_d0_pad;             // +0xCC
+    int count_d0;                 // +0xD0
+    char pad_d4[0xe0 - 0xd4];
+    int stamp_e0;                 // +0xE0
+    char pad_e4[0xf4 - 0xe4];
+    int field_f4;                 // +0xF4
+    void M_46AE50(int mode);
+    void M_46C910(int a);
+    void M_46E1B0(float x, float y);
+    void M_46E470();
+    void M_46E620(float a);
+};
+class T43B200Grouper {            // unit grouping helper at 0x665660
+public:
+    int field_00;                 // +0x00
+    int count_04;                 // +0x04 units
+    char pad_08[0xa8 - 0x8];
+    int groups_a8;                // +0xA8 groups
+    int Unit_43EBB0(int i);
+    int Count_43EC00(int g);
+    int* Ids_43EC20(int g);
+    void Build_43ECC0(int* ids, int n, void* target, int a4, int a5, int a6);
+    // Same callee with the two point arguments as floats (0x43CEC0 passes -1.0f).
+    void Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6);
+};
+extern T43B200Grouper g_665660;
+struct T6670AC {                  // touched groups of the last group order
+    int count;                    // 0x6670AC (max 40)
+    int ids[40];                  // 0x6670B0
+};
+extern T6670AC g_6670ac;
+extern int g_669554;              // group order stamp
+class TCmdPlayer {                // player object (selection / view)
+public:
+    virtual void V_000();
+    virtual void V_004();
+    virtual void V_008();
+    virtual void V_00C();
+    virtual void V_010();
+    virtual void V_014();
+    virtual void V_018();
+    virtual void V_01C();
+    virtual void V_020();
+    virtual void V_024();
+    virtual void V_028();
+    virtual void V_02C();
+    virtual void V_030();
+    virtual void Order_34(int a1, int unit, int order, int target, int a5,
+                          float f14, float f18, float f1c, float f20,
+                          int a10, int a11, int a12);
+    virtual void V_038(); virtual void V_03C(); virtual void V_040(); virtual void V_044();
+    virtual void V_048(); virtual void V_04C(); virtual void V_050(); virtual void V_054();
+    virtual void V_058(); virtual void V_05C(); virtual void V_060(); virtual void V_064();
+    virtual void V_068(); virtual void V_06C(); virtual void V_070(); virtual void V_074();
+    virtual void Slot_078(short a1, int a2, int a3);  // +0x78
+    char pad_04[0x24 - 0x4];
+    int f24;                      // +0x24
+    int f28;                      // +0x28
+    int f2c;                      // +0x2C
+    int f30;                      // +0x30
+    int f34;                      // +0x34
+    float f38;                    // +0x38
+    int f3c;                      // +0x3C
+    char pad_40[0x168 - 0x40];
+    // Inline setter (0x43D210): the argument loads happen before the stores.
+    void Set_24(int a, int b, int c, int d, float f, int e)
+    {
+        f24 = a; f38 = f; f28 = b; f2c = c; f30 = d; f3c = e;
+    }
+    float view_x_168;             // +0x168
+    float view_y_16c;             // +0x16C
+    void ClearSel_4AD800();
+    void AddSel_4AD5A0(TCmdObj* o, int flag);
+    void Scroll_4AED80(float x, float y);
+    void Jump_4ACA30(float x, float y, int a3);
+};
+class TCmdWorld {                 // the game world at +0x04
+public:
+    TCmdObj* Get_5EA420(int id);
+    int FindGroup_5EB290(int* ids, int n);
+    TCmdGroup* Group_5EB0F0(int id);
+    TCmdGroup* NewGroup_5EB120(int a);
+    int DeleteEffect_5EB210(int id);
+    char pad_00[0x48];
+    short nplayers_48;            // +0x48
+    char pad_4a[2];
+    TCmdPlayer** players_4c;      // +0x4C
+    char pad_50[0x94 - 0x50];
+    short player_94;              // +0x94 local player
+};
+class TCmdSnd {
+public:
+    void Play_5E2760(int id, float x, float y, int a4, int a5, int a6);
+    void Ping_5D3AA0(int id, int a2, int a3, int a4);
+};
+
+struct TCmd02 {                   // kind 2 command: header + unit ids
+    unsigned char kind_00;        // +0x00 = 2
+    char pad_01[3];
+    int a_04;                     // +0x04
+    unsigned char count_08;       // +0x08
+    char pad_09[3];
+    int a_0c;                     // +0x0C
+    int a_10;                     // +0x10
+    int ids_14[1];                // +0x14
+};
+
+class TCommand61E8A0 {
+public:
+    virtual void V_00();
+    virtual void V_04();
+    virtual void V_08();
+    virtual void Handle_0C(int cmd);  // 0x43A750
+    TCmdWorld* world_04;          // +0x04
+    unsigned char* last_08;       // +0x08 last command sent
+    int last_size_0c;             // +0x0C
+    int last_time_10;             // +0x10
+    int target_14;                // +0x14 last targeted object id
+    int target_18;                // +0x18 its secondary id
+    unsigned long time_1c;        // +0x1C last re-target time
+    unsigned long time_20;        // +0x20 last target time
+    unsigned long time_24;        // +0x24 last repeated-order re-target time
+    short w_28;                   // +0x28 (saved, 2 bytes)
+    char pad_2a[2];
+    int i_2c;                     // +0x2C (saved; read from version 11.39)
+    int a_30[40];                 // +0x30
+    unsigned char b_d0[9];        // +0xD0 per player
+    char pad_d9[3];
+    int a_dc[9][40];              // +0xDC per player
+    TCmdBatchEntry batch_67c[(0x25bc - 0x67c) / 0x28]; // +0x67C
+    int batch_count_25bc;         // +0x25BC
+    TCmdComm* comm_25c0;          // +0x25C0
+
+    bool Same_43D310(unsigned char* cmd);
+    bool Same_43D3B0(unsigned char* cmd);
+    bool Same_43D400(unsigned char* cmd);
+    bool IsRepeat_43D450(unsigned char* cmd, int size);
+    int Submit_43D4A0(unsigned char* cmd, int size, int flag);
+    void Flush_43DAD0();
+    void* Get_43A700(int id);
+    void Target_43E480(int id, int id2, float x, float y);
+    void Target_43E710(int* ids, int count, int a3, float x, float y);
+    void Exec_43BDF0(TCmdBatchEntry* cmd);
+    void Group_43B200(TCmd02* cmd);
+    void Poll_43A720();
+    void Cmd_43B150(unsigned char* cmd);
+    void Cmd_43BCA0(unsigned char* cmd);
+    void Cmd_43BF40(struct TCmdOrder* cmd);
+    void Cmd_43C410(unsigned char* cmd);
+    void Cmd_43C6E0(unsigned char* cmd);
+    void Cmd_43C7E0(unsigned char* cmd);
+    void Cmd_43C8C0(unsigned char* cmd);
+    void Cmd_43CE30(struct TCmdPoint* cmd);
+    void Cmd_43CEC0(unsigned char* cmd);
+    void Save_43A450(int fd);
+    void Load_43A4E0(int fd);
+    void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int a6, int a7);
+    void Cmd_43D180(unsigned char* cmd);
+    void Cmd_43D1C0(unsigned char* cmd);
+    void Cmd_43D1F0(unsigned char* cmd);
+    void Cmd_43D210(struct TCmdPlayerSet* cmd);
+    void Cmd_43D2A0(unsigned char* cmd);
+    void Cmd_43D2D0(unsigned char* cmd);
+    void Send01_43D620(TCmdObj** units, short n);
+    void Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4, int a5);
+    void Send04_43D950(short a1, short a2, int a3, int a4, int a5);
+    void Send05_43D9A0(int a1, unsigned char a2, int a3);
+    void Send0B_43DC40(int a1, unsigned char a2, unsigned char a3);
+    void Send0C_43DC80(int a1, int a2, unsigned char* pts, int n);
+    void Send1F_43DDF0(int* ids, short n, short m, unsigned char* a, unsigned char* b, int flag);
+    void Send12_43DEC0(TCmdObj** units, short n, unsigned char a3);
+    void Send13_43DF60(TCmdObj** units, short n, TCmdObj* target);
+    void Send14_43E010(TCmdObj** units, short n, TCmdObj* target);
+    void Send15_43E0C0(TCmdObj** units, short n, unsigned char k, int* a, int* b);
+    void Send16_43E1A0(TCmdObj** units, short n, int a3, int a4);
+    void Send17_43E240(TCmdObj** units, short n, unsigned char a3, int a4);
+    void Send18_43E2E0(unsigned char a1, int a2);
+    void Queue_43DA20(unsigned char flag, unsigned char a2, int unit, int a4, int a5,
+                      unsigned char a6, float f14, float f18, float f1c, float f20,
+                      unsigned char a11, unsigned char a12, unsigned char a13);
+};
+
+
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);    // read
+extern float g_6611fc;                                       // save-file version
+
+// 0x43A450 — write the +0x28..+0x67C block (short, int, 40 ints, then per
+// player a byte and 40 ints).
+MATCH_FUNC(0x43A450)
+void TCommand61E8A0::Save_43A450(int fd)
+{
+    sub_4BEBD0(fd, &w_28, 2);
+    sub_4BEBD0(fd, &i_2c, 4);
+    int i;
+    for (i = 0; i < 40; i++)
+        sub_4BEBD0(fd, &a_30[i], 4);
+    for (int p = 0; p < 9; p++)
+    {
+        sub_4BEBD0(fd, &b_d0[p], 1);
+        for (i = 0; i < 40; i++)
+            sub_4BEBD0(fd, &a_dc[p][i], 4);
+    }
+}
+
+// 0x43A4E0 — read the block written by 0x43A450 (+0x2C only from save
+// version 11.39 on).
+MATCH_FUNC(0x43A4E0)
+void TCommand61E8A0::Load_43A4E0(int fd)
+{
+    sub_4BE980(fd, &w_28, 2);
+    if (g_6611fc >= 11.39f)
+        sub_4BE980(fd, &i_2c, 4);
+    int i;
+    for (i = 0; i < 40; i++)
+        sub_4BE980(fd, &a_30[i], 4);
+    for (int p = 0; p < 9; p++)
+    {
+        sub_4BE980(fd, &b_d0[p], 1);
+        for (i = 0; i < 40; i++)
+            sub_4BE980(fd, &a_dc[p][i], 4);
+    }
+}
+// 0x43A700 — world object by id (-1 = none).
+MATCH_FUNC(0x43A700)
+void* TCommand61E8A0::Get_43A700(int id)
+{
+    if (id == -1)
+        return 0;
+    return world_04->Get_5EA420(id);
+}
+
+// 0x43A720 — hand every received command to slot +0x0C.
+MATCH_FUNC(0x43A720)
+void TCommand61E8A0::Poll_43A720()
+{
+    if (comm_25c0 == 0)
+        return;
+    int cmd;
+    while ((cmd = comm_25c0->M_426420()) != 0)
+        Handle_0C(cmd);
+}
+
+class C_scr_game { public: void M_4DF6B0(); };       // game screen (g +0x149C)
+
+// 0x43D180 — delete the world unit group *(cmd+4); refresh the game screen
+// for the local player (cmd[1]).
+MATCH_FUNC(0x43D180)
+void TCommand61E8A0::Cmd_43D180(unsigned char* cmd)
+{
+    world_04->DeleteEffect_5EB210(*(int*)(cmd + 4));
+    if ((short)cmd[1] == world_04->player_94 && g_6645c4->field_149c)
+        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+}
+
+// 0x43D1C0 — group *(cmd+4) takes the angle *(cmd+8) degrees (0x46E620).
+MATCH_FUNC(0x43D1C0)
+void TCommand61E8A0::Cmd_43D1C0(unsigned char* cmd)
+{
+    TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
+    if (g)
+        g->M_46E620((float)*(int*)(cmd + 8) * 0.017453292f);
+}
+
+// 0x43D1F0 — group *(cmd+4): 0x46E470.
+MATCH_FUNC(0x43D1F0)
+void TCommand61E8A0::Cmd_43D1F0(unsigned char* cmd)
+{
+    TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
+    if (g)
+        g->M_46E470();
+}
+
+struct TCmdPlayerSet {            // player settings command (0x43D210)
+    unsigned char kind_00;
+    unsigned char player_01;      // +0x01
+    char pad_02[2];
+    int a_04;                     // +0x04 -> player +0x24
+    int a_08;                     // +0x08 -> player +0x28
+    int a_0c;                     // +0x0C -> player +0x2C
+    int a_10;                     // +0x10 -> player +0x30
+    float f_14;                   // +0x14 -> player +0x38
+    unsigned char b_18;           // +0x18 -> player +0x3C
+};
+
+// 0x43D210 — copy the command's values into player cmd[1] (inline setter);
+// refresh the game screen for the local player.
+MATCH_FUNC(0x43D210)
+void TCommand61E8A0::Cmd_43D210(TCmdPlayerSet* cmd)
+{
+    if ((short)cmd->player_01 >= world_04->nplayers_48)
+        return;
+    world_04->players_4c[cmd->player_01]->Set_24(cmd->a_04, cmd->a_08, cmd->a_0c,
+        cmd->a_10, cmd->f_14, cmd->b_18);
+    if ((short)cmd->player_01 == world_04->player_94 && g_6645c4->field_149c)
+        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+}
+
+// 0x43D2A0 — player cmd[1] +0x34 = *(cmd+4).
+MATCH_FUNC(0x43D2A0)
+void TCommand61E8A0::Cmd_43D2A0(unsigned char* cmd)
+{
+    if ((short)cmd[1] < world_04->nplayers_48)
+        world_04->players_4c[cmd[1]]->f34 = *(int*)(cmd + 4);
+}
+
+// 0x43D2D0 — group *(cmd+4) of player cmd[1]: 0x46C910(*(cmd+8)).
+MATCH_FUNC(0x43D2D0)
+void TCommand61E8A0::Cmd_43D2D0(unsigned char* cmd)
+{
+    TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
+    if (g && g->field_c8 == cmd[1])
+        g->M_46C910(*(int*)(cmd + 8));
+}
+
+// Command layout compared by 0x43D310 (kinds 0/2/3: target, count, point, ids).
+struct TCmdSame {
+    unsigned char kind_00;
+    char pad_01[3];
+    int a_04;
+    unsigned char count_08;
+    char pad_09[3];
+    float x_0c;
+    float y_10;
+    int ids_14[1];
+};
+
+// 0x43D310 — cmd equals the last command: same count, point (as shorts),
+// target and id list.
+MATCH_FUNC(0x43D310)
+bool TCommand61E8A0::Same_43D310(unsigned char* cmd)
+{
+    TCmdSame* last = (TCmdSame*)last_08;
+    TCmdSame* c = (TCmdSame*)cmd;
+    int n = c->count_08;
+    int* a = c->ids_14;
+    int* b = last->ids_14;
+    if (n == last->count_08
+        && (short)last->x_0c == (short)c->x_0c
+        && (short)last->y_10 == (short)c->y_10
+        && last->a_04 == c->a_04) {
+        for (int i = 0; i < n; i++) {
+            if (a[i] != b[i])
+                return false;
+        }
+        return true;
+    }
+    return false;
+}
+
+// 0x43D400 — compare cmd with the last command by kind (each case written
+// out separately; merged case labels swap eax/edx).
+MATCH_FUNC(0x43D400)
+bool TCommand61E8A0::Same_43D400(unsigned char* cmd)
+{
+    switch (*cmd) {
+    case 0:
+        if (Same_43D310(cmd))
+            return true;
+        break;
+    case 1:
+        if (Same_43D3B0(cmd))
+            return true;
+        break;
+    case 2:
+        if (Same_43D310(cmd))
+            return true;
+        break;
+    case 3:
+        if (Same_43D310(cmd))
+            return true;
+        break;
+    }
+    return false;
+}
+
+// 0x43D450 — true when cmd repeats the last command (same kind and size,
+// equal payload) within 500 ms.
+MATCH_FUNC(0x43D450)
+bool TCommand61E8A0::IsRepeat_43D450(unsigned char* cmd, int size)
+{
+#ifndef MATCHED_NATIVE
+    if (last_08 && last_size_0c == size && *last_08 == *cmd
+        && (int)(timeGetTime() - last_time_10) < 500)
+        return Same_43D400(cmd);
+#endif
+    return false;
+}
+
+// 0x43D4A0 — flush the order batch, send cmd unless it repeats the last one,
+// and keep it as the new last command. Returns 1 when sent.
+MATCH_FUNC(0x43D4A0)
+int TCommand61E8A0::Submit_43D4A0(unsigned char* cmd, int size, int flag)
+{
+#ifndef MATCHED_NATIVE
+    Flush_43DAD0();
+    int sent = !IsRepeat_43D450(cmd, size);
+    if (sent)
+        comm_25c0->Send_426600(cmd, size, flag);
+    if (last_08)
+        sub_5F90B0(last_08);
+    last_08 = cmd;
+    last_size_0c = size;
+    last_time_10 = timeGetTime();
+    return sent;
+#else
+    return 0;
+#endif
+}
+
+// 0x43D620 — send a kind-1 (release) command for the n units.
+MATCH_FUNC(0x43D620)
+void TCommand61E8A0::Send01_43D620(TCmdObj** units, short n)
+{
+    int size = n * 4 + 2;
+    if (units == 0 || n < 1)
+        return;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 2);
+    if (c == 0)
+        return;
+    for (int i = 0; i < n; i++) {
+        if (units[i])
+            dst[i] = units[i]->id_04;
+        else
+            dst[i] = -1;
+    }
+    c[0] = 1;
+    c[1] = (unsigned char)n;
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43D6D0 — send a kind-2 command for the n units on target.
+MATCH_FUNC(0x43D6D0)
+void TCommand61E8A0::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+{
+    int size = n * 4 + 0x14;
+    if (units == 0 || n < 1)
+        return;
+    TCmd02* c = (TCmd02*)sub_5F8FF0(1, size);
+    int* dst = c->ids_14;
+    if (c == 0)
+        return;
+    for (int i = 0; i < n; i++) {
+        if (units[i])
+            dst[i] = units[i]->id_04;
+        else
+            dst[i] = -1;
+    }
+    if (target)
+        c->a_04 = target->id_04;
+    else
+        c->a_04 = -1;
+    c->kind_00 = 2;
+    c->count_08 = (unsigned char)n;
+    c->a_0c = a4;
+    c->a_10 = a5;
+    Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43B150 — release command: cmd[1] unit ids from cmd+2. A list that is
+// exactly one existing world group releases the group (0x46E290); otherwise
+// each unit leaves its group and is released (slots +0xB0, +0x258).
+MATCH_FUNC(0x43B150)
+void TCommand61E8A0::Cmd_43B150(unsigned char* cmd)
+{
+    int* ids = (int*)(cmd + 2);
+    int n = cmd[1];
+    if (n > 1)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(world_04->FindGroup_5EB290(ids, n));
+        if (g && g->count_d0 == n)
+        {
+            g->M_46E290();
+            return;
+        }
+    }
+    for (int i = 0; i < n; i++)
+    {
+        TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
+        if (o)
+        {
+            if (o->group_78 != -1)
+            {
+                TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+                if (g)
+                    g->Remove_46BE70(o->id_04);
+            }
+            o->M_52C120();
+            o->V_0B0();
+            o->Release_258();
+        }
+    }
+}
+
+// 0x43B200 — execute a kind-2 group order: target the list, split it into
+// groups (0x665660), reuse or create a world unit group per split, hand each
+// the order (0x46DCE0), cross-link the touched groups, then link and order
+// every grouped unit individually.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x43B200)
+void TCommand61E8A0::Group_43B200(TCmd02* cmd)
+{
+    int n = cmd->count_08;
+    int* ids = cmd->ids_14;
+    void* target = Get_43A700(cmd->a_04);
+    Target_43E710(ids, n, cmd->a_04, -1.0f, -1.0f);
+    g_6670ac.count = 0;
+    g_665660.Build_43ECC0(ids, n, target, cmd->a_0c, cmd->a_10, 0);
+    int i;
+    for (i = 0; i < g_665660.groups_a8; i++)
+    {
+        int* gids = g_665660.Ids_43EC20(i);
+        int gcnt = g_665660.Count_43EC00(i);
+        if (gids == 0 || gcnt <= 0)
+            continue;
+        TCmdGroup* g;
+        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        if (gid == -1 || (g = world_04->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt)
+            g = world_04->NewGroup_5EB120(1);
+        if (g == 0)
+            continue;
+        if (g->Reset_94(1) == 1)
+        {
+            g->field_c8 = g_665660.field_00;
+            for (int k = 0; k < gcnt; k++)
+                g->Add_46BCE0(gids[k], -1);
+            g->M_46CE10(0);
+            g->M_46D390();
+        }
+        if (g_6670ac.count < 40)
+        {
+            g_6670ac.ids[g_6670ac.count] = g->id_c4;
+            g_6670ac.count++;
+        }
+        g->stamp_e0 = g_669554;
+        g->Order_46DCE0(target, cmd->a_0c, cmd->a_10);
+    }
+    for (i = 0; i < g_6670ac.count; i++)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        if (g)
+            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+    }
+    g_669554++;
+    for (int j = 0; j < g_665660.count_04; j++)
+    {
+        TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(j));
+        if (u == 0)
+            continue;
+        if (u->group_78 != -1)
+        {
+            TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+            if (g)
+                g->Remove_46BE70(u->id_04);
+        }
+        u->M_52C120();
+        u->SetF_148(1);
+        for (int k = 0; k < g_665660.count_04; k++)
+        {
+            if (k != j)
+                u->Link_52C080(g_665660.Unit_43EBB0(k));
+        }
+        u->Move_0AC(target, cmd->a_0c, cmd->a_10, 0);
+    }
+}
+#endif
+
+// 0x43BDF0 — execute a (possibly merged) kind-10 unit order: for every unit,
+// refresh the +0x20 value for orders 0x2BC/0x2D9, re-target (orders
+// 0x2C1/0x2C2 at most once a minute), then hand it to the issuing player's
+// slot +0x34.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x43BDF0)
+void TCommand61E8A0::Exec_43BDF0(TCmdBatchEntry* cmd)
+{
+    int n = cmd->count_01;
+    int* ids = 0;
+    if (n > 1)
+        ids = (int*)(cmd + 1);
+    for (int i = 0; i < n; i++)
+    {
+        int id;
+        if (n == 1)
+            id = cmd->unit_04;
+        else
+            id = ids[i];
+        TCmdObj* o = world_04->Get_5EA420(id);
+        if (o == 0)
+            continue;
+        if (cmd->w08 == 0x2bc || cmd->w08 == 0x2d9)
+            cmd->f20 = o->GetF_128();
+        if (cmd->w08 != 0x2c1 && cmd->w08 != 0x2c2)
+            Target_43E480(cmd->unit_04, cmd->i0c, -1.0f, -1.0f);
+        else
+        {
+            unsigned long now = timeGetTime();
+            if (now - time_24 > 60000)
+            {
+                Target_43E480(cmd->unit_04, cmd->i0c, -1.0f, -1.0f);
+                time_24 = now;
+            }
+        }
+        o->M_52C120();
+        world_04->players_4c[cmd->b02]->Order_34(cmd->b03, cmd->unit_04, cmd->w08, cmd->i0c,
+            cmd->b10, cmd->f14, cmd->f18, cmd->f1c, cmd->f20, cmd->b24, cmd->b25, cmd->b0a);
+    }
+}
+class S48F970Get { public: int Get_48F970(); };     // 0x48F970 return +4
+
+// 0x43BCA0 — player command: forwarded to the player's slot +0x78 when the
+// player's 0x48F970 flag or the game's +0x9AE/+0x9B4 option is set.
+MATCH_FUNC(0x43BCA0)
+void TCommand61E8A0::Cmd_43BCA0(unsigned char* cmd)
+{
+    if (((S48F970Get*)world_04->players_4c[cmd[1]])->Get_48F970()
+        || g_6645c4->Get9AE_421800() || g_6645c4->Get9B4_421850())
+        world_04->players_4c[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
+}
+
+struct TCmdOrder {                // unit order command (0x43BF40)
+    unsigned char kind_00;        // +0x00
+    unsigned char player_01;      // +0x01
+    unsigned char b02;            // +0x02
+    unsigned char count_03;       // +0x03
+    short order_04;               // +0x04
+    unsigned char b06;            // +0x06
+    char pad_07;
+    int target_08;                // +0x08
+    unsigned char b0c;            // +0x0C
+    char pad_0d[3];
+    float x_10;                   // +0x10 (-1 = unit's own)
+    float y_14;                   // +0x14
+    float z_18;                   // +0x18
+    float f1c;                    // +0x1C
+    unsigned char b20;            // +0x20
+    unsigned char b21;            // +0x21
+    char pad_22[2];
+    int ids_24[1];                // +0x24
+};
+
+// 0x43BF40 — order every listed unit: retarget (0x43E710), then hand each
+// unit the order with its own position for any coordinate given as -1.
+MATCH_FUNC(0x43BF40)
+void TCommand61E8A0::Cmd_43BF40(TCmdOrder* cmd)
+{
+    int n = cmd->count_03;
+    int* ids = cmd->ids_24;
+    Target_43E710(ids, n, cmd->target_08, -1.0f, -1.0f);
+    for (int i = 0; i < n; i++)
+    {
+        TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
+        if (o)
+        {
+            float x, y, z;
+            if (cmd->x_10 != -1.0f)
+                x = cmd->x_10;
+            else
+                x = o->x_38;
+            if (cmd->y_14 != -1.0f)
+                y = cmd->y_14;
+            else
+                y = o->y_3c;
+            if (cmd->z_18 != -1.0f)
+                z = cmd->z_18;
+            else
+                z = o->z_40;
+            o->M_52C120();
+            world_04->players_4c[cmd->player_01]->Order_34(cmd->b02, o->id_04, cmd->order_04,
+                cmd->target_08, cmd->b0c, x, y, z, cmd->f1c, cmd->b20, cmd->b21, cmd->b06);
+        }
+    }
+}
+
+// 0x43C410 — waypoint group order: regroup the cmd[1] units at cmd+3
+// (0x665660) into world unit groups, give each group the cmd[2] tile points
+// (x bytes then y bytes after the ids, centred +0.5) through 0x46E1B0,
+// cross-link the touched groups, then hand every combat unit with a speed
+// the points through its owner's slot +0x48.
+// WIP: all but the last inner loop match. There the original reloads m
+// (mov ebx,[esp+0x10]), forms xs-ys through eax and stores pt[2] = 0 before
+// the pushes; ours reuses eax for m, subtracts directly and sinks the zero
+// store. Tried: pt as struct, `&& m > 0` in the if; permute.py: no change.
+WIP_FUNC(0x43C410)
+void TCommand61E8A0::Cmd_43C410(unsigned char* cmd)
+{
+    int n = cmd[1];
+    int m = cmd[2];
+    unsigned char* xs = cmd + 3 + n * 4;
+    unsigned char* ys = cmd + 3 + n * 4 + m;
+    g_6670ac.count = 0;
+    g_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
+    for (int i = 0; i < g_665660.groups_a8; i++)
+    {
+        int* gids = g_665660.Ids_43EC20(i);
+        int gcnt = g_665660.Count_43EC00(i);
+        if (gids == 0 || gcnt <= 0)
+            continue;
+        TCmdGroup* g;
+        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        if (gid == -1 || (g = world_04->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt)
+            g = world_04->NewGroup_5EB120(1);
+        if (g == 0)
+            continue;
+        if (g->Reset_94(1) == 1)
+        {
+            g->field_c8 = g_665660.field_00;
+            for (int k = 0; k < gcnt; k++)
+                g->Add_46BCE0(gids[k], -1);
+            g->M_46CE10(0);
+            g->M_46D390();
+        }
+        if (g_6670ac.count < 40)
+        {
+            g_6670ac.ids[g_6670ac.count] = g->id_c4;
+            g_6670ac.count++;
+        }
+        g->stamp_e0 = g_669554;
+        for (int j = 0; j < m; j++)
+            g->M_46E1B0((float)xs[j] + 0.5f, (float)ys[j] + 0.5f);
+    }
+    for (int l = 0; l < g_6670ac.count; l++)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[l]);
+        if (g)
+            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+    }
+    g_669554++;
+    for (int u = 0; u < g_665660.count_04; u++)
+    {
+        TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(u));
+        if (o == 0)
+            continue;
+        if (o->group_78 != -1)
+        {
+            TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+            if (g)
+                g->Remove_46BE70(o->id_04);
+        }
+        if (o->type_08->kind_04 >= 0x1e && o->type_08->speed_c4 > 0.0f)
+        {
+            for (int k = 0; k < m; k++)
+            {
+                unsigned char pt[3];
+                pt[0] = xs[k];
+                pt[1] = ys[k];
+                pt[2] = 0;
+                o->owner_0c->Waypoint_48(o->id_04, pt, 1);
+            }
+        }
+    }
+}
+
+// 0x43C6E0 — stance command: cmd[2] stance for the cmd[1] units at cmd+3;
+// a whole world group (+0xF4 == 1) takes it through 0x46AE50, and every unit
+// with an action object through 0x4174A0 (stances 1/2 skip type ids 0x33 and
+// 0x36). Refreshes the game screen when a selected local unit changed.
+MATCH_FUNC(0x43C6E0)
+void TCommand61E8A0::Cmd_43C6E0(unsigned char* cmd)
+{
+    int n = cmd[1];
+    int* ids = (int*)(cmd + 3);
+    if (n > 1)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(world_04->FindGroup_5EB290(ids, n));
+        if (g && g->field_f4 == 1)
+            g->M_46AE50(cmd[2]);
+    }
+    int changed = 0;
+    for (int i = 0; i < n; i++)
+    {
+        TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
+        if (o && o->Act_52BDA0())
+        {
+            if ((cmd[2] == 2 || cmd[2] == 1)
+                && (o->type_08->id_16 == 0x36 || o->type_08->id_16 == 0x33))
+                continue;
+            o->Act_52BDA0()->M_4174A0(cmd[2]);
+            if (o->owner_0c->id_9c == world_04->player_94 && o->b36)
+                changed = 1;
+        }
+    }
+    if (changed && g_6645c4->field_149c)
+        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+}
+
+// 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
+// the object *(cmd+4), dropping their world groups first.
+MATCH_FUNC(0x43C7E0)
+void TCommand61E8A0::Cmd_43C7E0(unsigned char* cmd)
+{
+    TCmdObj* t = world_04->Get_5EA420(*(int*)(cmd + 4));
+    int n = cmd[1];
+    int* ids = (int*)(cmd + 8);
+    for (int i = 0; i < n; i++)
+    {
+        TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
+        if (o)
+        {
+            world_04->DeleteEffect_5EB210(o->group_78);
+            if (o->Act_52BDA0())
+                o->Act_52BDA0()->b190 = 2;
+            if (o->Act_52BDA0())
+                o->Act_52BDA0()->Order_10(o->owner_0c->id_9c, 0x2bd, *(int*)(cmd + 4),
+                    t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40, 2.5f, 1, 0, 100);
+        }
+    }
+}
+
+// 0x43C8C0 — as 0x43C7E0 with order 0x2C8 and half the unit type's +0x2C
+// as the range.
+MATCH_FUNC(0x43C8C0)
+void TCommand61E8A0::Cmd_43C8C0(unsigned char* cmd)
+{
+    TCmdObj* t = world_04->Get_5EA420(*(int*)(cmd + 4));
+    int n = cmd[1];
+    int* ids = (int*)(cmd + 8);
+    for (int i = 0; i < n; i++)
+    {
+        TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
+        if (o)
+        {
+            world_04->DeleteEffect_5EB210(o->group_78);
+            if (o->Act_52BDA0())
+                o->Act_52BDA0()->b190 = 2;
+            if (o->Act_52BDA0())
+                o->Act_52BDA0()->Order_10(o->owner_0c->id_9c, 0x2c8, *(int*)(cmd + 4),
+                    t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40,
+                    o->type_08->f2c * 0.5f, 1, 0, 100);
+        }
+    }
+}
+
+struct TCmdPoint {                // point order command (0x43CE30)
+    unsigned char kind_00;        // +0x00
+    unsigned char count_01;       // +0x01
+    char pad_02[2];
+    float x_04;                   // +0x04
+    float y_08;                   // +0x08
+    int ids_0c[1];                // +0x0C
+};
+
+// 0x43CE30 — order the listed units with an action object to the point
+// (x, y) at their own z (order 0x2DA, range 7).
+MATCH_FUNC(0x43CE30)
+void TCommand61E8A0::Cmd_43CE30(TCmdPoint* cmd)
+{
+    int n = cmd->count_01;
+    int* ids = cmd->ids_0c;
+    for (int i = 0; i < n; i++)
+    {
+        TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
+        if (o && o->Act_52BDA0())
+            o->Act_52BDA0()->Order_10(o->owner_0c->id_9c, 0x2da, -1, -1,
+                cmd->x_04, cmd->y_08, o->z_40, 7.0f, 1, 0, 100);
+    }
+}
+
+// 0x43CEC0 — stop command: release the listed units whose action object is
+// on order 0x2BD/0x2C8, regroup the list (0x665660) into world unit groups,
+// releasing those units again for a fresh group, hand each group *(cmd+4)
+// (0x46C910), cross-link the touched groups and refresh the game screen for
+// the local player (cmd[2]).
+// WIP: esi/edi swapped for the first loop (original ids walk in edi, set as
+// `mov edi,cmd; ...; add edi,8`, object in esi with a late `push esi`; ours
+// ids in esi, object in edi). Rest matches modulo that. Tried: ids before n,
+// pointer walk vs index, function-scope object; permute.py: 34 lines left.
+WIP_FUNC(0x43CEC0)
+void TCommand61E8A0::Cmd_43CEC0(unsigned char* cmd)
+{
+    int n = cmd[1];
+    int* ids = (int*)(cmd + 8);
+    if (ids == 0 || 0 >= n)
+        return;
+    int i;
+    for (i = 0; i < n; i++, ids++)
+    {
+        TCmdObj* o = (TCmdObj*)Get_43A700(*ids);
+        if (o && o->Act_52BDA0())
+        {
+            int ord = o->Act_52BDA0()->Get_412BD0();
+            if (ord == 0x2bd || ord == 0x2c8)
+            {
+                o->M_52C120();
+                o->V_0B0();
+                o->Release_258();
+            }
+        }
+    }
+    g_6670ac.count = 0;
+    g_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
+    for (i = 0; i < g_665660.groups_a8; i++)
+    {
+        int* gids = g_665660.Ids_43EC20(i);
+        int gcnt = g_665660.Count_43EC00(i);
+        if (gids == 0 || gcnt <= 0)
+            continue;
+        TCmdGroup* g;
+        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        if (gid == -1 || (g = world_04->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt)
+            g = world_04->NewGroup_5EB120(1);
+        if (g == 0)
+            continue;
+        if (g->Reset_94(1) == 1)
+        {
+            g->field_c8 = g_665660.field_00;
+            for (int k = 0; k < gcnt; k++)
+            {
+                g->Add_46BCE0(gids[k], -1);
+                TCmdObj* o = world_04->Get_5EA420(gids[i]);   // sic: outer index
+                if (o && o->Act_52BDA0())
+                {
+                    int ord = o->Act_52BDA0()->Get_412BD0();
+                    if (ord == 0x2bd || ord == 0x2c8)
+                    {
+                        o->M_52C120();
+                        o->V_0B0();
+                        o->Release_258();
+                    }
+                }
+            }
+            g->M_46CE10(0);
+            g->M_46D390();
+        }
+        if (g_6670ac.count < 40)
+        {
+            g_6670ac.ids[g_6670ac.count] = g->id_c4;
+            g_6670ac.count++;
+        }
+        g->stamp_e0 = g_669554;
+        g->M_46C910(*(int*)(cmd + 4));
+    }
+    for (i = 0; i < g_6670ac.count; i++)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        if (g)
+            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+    }
+    g_669554++;
+    if ((short)cmd[2] == world_04->player_94 && g_6645c4->field_149c)
+        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+}
+#endif
+
+// 0x43D7B0 — kind 2 command over a list of unit ids.
+MATCH_FUNC(0x43D7B0)
+void TCommand61E8A0::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int a6, int a7)
+{
+    if (ids == 0 || count < 1)
+        return;
+    int size = count * 4 + 0x14;
+    TCmd02* c = (TCmd02*)sub_5F8FF0(1, size);
+    int* dst = c->ids_14;
+    if (c == 0)
+        return;
+    for (int i = 0; i < count; i++)
+        dst[i] = ids[i];
+    c->kind_00 = 2;
+    c->a_04 = a4;
+    c->count_08 = (unsigned char)count;
+    c->a_0c = a6;
+    c->a_10 = a7;
+    Submit_43D4A0((unsigned char*)c, size, flag);
+}
+
+// 0x43DA20 — queue a unit order (kind 10) in the batch (max 200); orders
+// 0x2BC/0x2D9 drop the +0x20 value.
+MATCH_FUNC(0x43DA20)
+void TCommand61E8A0::Queue_43DA20(unsigned char flag, unsigned char a2, int unit, int a4, int a5,
+                                  unsigned char a6, float f14, float f18, float f1c, float f20,
+                                  unsigned char a11, unsigned char a12, unsigned char a13)
+{
+    if (batch_count_25bc == 200)
+        return;
+    TCmdBatchEntry* e = &batch_67c[batch_count_25bc];
+    e->kind_00 = 10;
+    e->count_01 = 1;
+    e->b02 = flag;
+    e->b03 = a2;
+    e->unit_04 = unit;
+    e->w08 = (short)a4;
+    e->b0a = a13;
+    e->i0c = a5;
+    e->b10 = a6;
+    e->f14 = f14;
+    e->f18 = f18;
+    e->f1c = f1c;
+    e->f20 = f20;
+    e->b24 = a11;
+    e->b25 = a12;
+    if (a4 == 0x2bc || a4 == 0x2d9)
+        e->f20 = 0;
+    batch_count_25bc++;
+}
+
+// 0x43DAD0 — send the queued unit orders, merging runs of identical orders
+// into one command carrying all their unit ids.
+MATCH_FUNC(0x43DAD0)
+void TCommand61E8A0::Flush_43DAD0()
+{
+    int ids[200];
+    if (batch_count_25bc == 0 || g_665638)
+        return;
+    g_665638 = 1;
+    int n = 0;
+    for (int i = 0; i < batch_count_25bc; i++) {
+        TCmdBatchEntry* e = &batch_67c[i];
+        ids[n++] = e->unit_04;
+        if (i < batch_count_25bc - 1 && e->b03 == e[1].b03 && e->w08 == e[1].w08
+            && e->b0a == e[1].b0a && e->i0c == e[1].i0c && e->b10 == e[1].b10
+            && e->f14 == e[1].f14 && e->f18 == e[1].f18 && e->f1c == e[1].f1c
+            && e->f20 == e[1].f20 && e->b24 == e[1].b24 && e->b25 == e[1].b25)
+            continue;
+        int size = 0x28;
+        if (n > 1)
+            size = n * 4 + 0x28;
+        TCmdBatchEntry* c = (TCmdBatchEntry*)sub_5F8FF0(1, size);
+        *c = *e;
+        c->count_01 = (unsigned char)n;
+        if (n > 1) {
+            int* dst = (int*)(c + 1);
+            for (int j = 0; j < n; j++)
+                dst[j] = ids[j];
+        }
+        Submit_43D4A0((unsigned char*)c, size, c->b02);
+        n = 0;
+    }
+    batch_count_25bc = 0;
+    g_665638 = 0;
+}
+
+struct TCmd04 {
+    unsigned char kind_00;
+    char pad_01;
+    short w_02;
+    unsigned char b_04;
+    char pad_05[3];
+    int a_08;
+    int a_0c;
+    int a_10;
+};
+
+// 0x43D950 — send a kind-4 command.
+MATCH_FUNC(0x43D950)
+void TCommand61E8A0::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
+{
+    TCmd04* c = (TCmd04*)sub_5F8FF0(1, 0x14);
+    c->kind_00 = 4;
+    c->w_02 = a1;
+    c->b_04 = (unsigned char)a2;
+    c->a_08 = a3;
+    c->a_0c = a4;
+    c->a_10 = a5;
+    Submit_43D4A0((unsigned char*)c, 0x14, a2);
+}
+
+// 0x43D9A0 — send a kind-5 command.
+MATCH_FUNC(0x43D9A0)
+void TCommand61E8A0::Send05_43D9A0(int a1, unsigned char a2, int a3)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    c[0] = 5;
+    c[1] = (unsigned char)a1;
+    c[2] = a2;
+    *(int*)(c + 4) = a3;
+    Submit_43D4A0(c, 8, a1);
+}
+
+// 0x43DC40 — send a kind-0xB command.
+MATCH_FUNC(0x43DC40)
+void TCommand61E8A0::Send0B_43DC40(int a1, unsigned char a2, unsigned char a3)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 4);
+    c[0] = 0xb;
+    c[1] = (unsigned char)a1;
+    c[2] = a2;
+    c[3] = a3;
+    Submit_43D4A0(c, 4, a1);
+}
+
+struct TCmdPt3 { unsigned char x, y, z; };
+struct TCmd0C {
+    unsigned char kind_00;
+    unsigned char b_01;
+    char pad_02[2];
+    int a_04;
+    unsigned char n_08;
+    TCmdPt3 pts_09[5];
+};
+
+// 0x43DC80 — send a kind-0xC (waypoints) command with n 3-byte points.
+MATCH_FUNC(0x43DC80)
+void TCommand61E8A0::Send0C_43DC80(int a1, int a2, unsigned char* pts, int n)
+{
+    TCmd0C* c = (TCmd0C*)sub_5F8FF0(1, 0x18);
+    c->kind_00 = 0xc;
+    c->b_01 = (unsigned char)a1;
+    c->a_04 = a2;
+    c->n_08 = (unsigned char)n;
+    for (int i = 0; i < n; i++) {
+        c->pts_09[i].x = pts[i * 3];
+        c->pts_09[i].y = pts[i * 3 + 1];
+        c->pts_09[i].z = pts[i * 3 + 2];
+    }
+    Submit_43D4A0((unsigned char*)c, 0x18, a1);
+}
+
+// 0x43DDF0 — send a kind-0x1F command: n ids, then two m-byte arrays.
+MATCH_FUNC(0x43DDF0)
+void TCommand61E8A0::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
+                                   unsigned char* b, int flag)
+{
+    int size = (m + n * 2) * 2 + 3;
+    if (ids == 0 || n < 1)
+        return;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 3);
+    unsigned char* pa = c + n * 4 + 3;
+    unsigned char* pb = c + m + n * 4 + 3;
+    if (c == 0)
+        return;
+    int i;
+    for (i = 0; i < n; i++)
+        dst[i] = ids[i];
+    for (i = 0; i < m; i++) {
+        pa[i] = a[i];
+        pb[i] = b[i];
+    }
+    c[0] = 0x1f;
+    c[1] = (unsigned char)n;
+    c[2] = (unsigned char)m;
+    Submit_43D4A0(c, size, flag);
+}
+
+// 0x43DEC0 — send a kind-0x12 command for the n units.
+MATCH_FUNC(0x43DEC0)
+void TCommand61E8A0::Send12_43DEC0(TCmdObj** units, short n, unsigned char a3)
+{
+    if (units == 0 || n < 1)
+        return;
+    int size = n * 4 + 3;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 3);
+    if (c == 0)
+        return;
+    for (int i = 0; i < n; i++)
+        dst[i] = units[i] ? units[i]->id_04 : -1;
+    c[0] = 0x12;
+    c[1] = (unsigned char)n;
+    c[2] = a3;
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43DF60 — send a kind-0x13 command for the n units on target.
+MATCH_FUNC(0x43DF60)
+void TCommand61E8A0::Send13_43DF60(TCmdObj** units, short n, TCmdObj* target)
+{
+    if (units == 0 || n < 1 || target == 0)
+        return;
+    int size = n * 4 + 8;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 8);
+    if (c == 0)
+        return;
+    for (int i = 0; i < n; i++)
+        dst[i] = units[i] ? units[i]->id_04 : -1;
+    c[0] = 0x13;
+    c[1] = (unsigned char)n;
+    *(int*)(c + 4) = target->id_04;
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43E010 — send a kind-0x14 command for the n units on target.
+MATCH_FUNC(0x43E010)
+void TCommand61E8A0::Send14_43E010(TCmdObj** units, short n, TCmdObj* target)
+{
+    if (units == 0 || n < 1 || target == 0)
+        return;
+    int size = n * 4 + 8;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 8);
+    if (c == 0)
+        return;
+    for (int i = 0; i < n; i++)
+        dst[i] = units[i] ? units[i]->id_04 : -1;
+    c[0] = 0x14;
+    c[1] = (unsigned char)n;
+    *(int*)(c + 4) = target->id_04;
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43E0C0 — send a kind-0x15 command for the n units with k (a, b) pairs.
+MATCH_FUNC(0x43E0C0)
+void TCommand61E8A0::Send15_43E0C0(TCmdObj** units, short n, unsigned char k, int* a, int* b)
+{
+    if (units == 0 || n < 1 || k == 0)
+        return;
+    int size = n * 4 + 0x54;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 0x54);
+    if (c == 0)
+        return;
+    int i;
+    for (i = 0; i < n; i++)
+        dst[i] = units[i] ? units[i]->id_04 : -1;
+    c[0] = 0x15;
+    c[1] = (unsigned char)n;
+    c[2] = k;
+    for (i = 0; i < k; i++) {
+        ((int*)(c + 4))[i] = a[i];
+        ((int*)(c + 0x2c))[i] = b[i];
+    }
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43E1A0 — send a kind-0x16 command for the n units.
+MATCH_FUNC(0x43E1A0)
+void TCommand61E8A0::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
+{
+    if (units == 0 || n < 1)
+        return;
+    int size = n * 4 + 0xc;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 0xc);
+    if (c == 0)
+        return;
+    for (int i = 0; i < n; i++)
+        dst[i] = units[i] ? units[i]->id_04 : -1;
+    c[0] = 0x16;
+    c[1] = (unsigned char)n;
+    *(int*)(c + 4) = a3;
+    *(int*)(c + 8) = a4;
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43E240 — send a kind-0x17 command for the n units.
+MATCH_FUNC(0x43E240)
+void TCommand61E8A0::Send17_43E240(TCmdObj** units, short n, unsigned char a3, int a4)
+{
+    if (units == 0 || n < 1)
+        return;
+    int size = n * 4 + 8;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    int* dst = (int*)(c + 8);
+    if (c == 0)
+        return;
+    for (int i = 0; i < n; i++)
+        dst[i] = units[i] ? units[i]->id_04 : -1;
+    c[0] = 0x17;
+    c[1] = (unsigned char)n;
+    c[2] = a3;
+    *(int*)(c + 4) = a4;
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+}
+
+// 0x43E2E0 — send a kind-0x18 command.
+MATCH_FUNC(0x43E2E0)
+void TCommand61E8A0::Send18_43E2E0(unsigned char a1, int a2)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    if (c == 0)
+        return;
+    c[0] = 0x18;
+    c[1] = a1;
+    *(int*)(c + 4) = a2;
+    Submit_43D4A0(c, 8, a1);
+}
+
+// 0x43E710 — target callback: forward the first id of a non-empty list.
+MATCH_FUNC(0x43E710)
+void TCommand61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
+{
+    if (count > 0)
+        Target_43E480(ids[0], a3, x, y);
+}
+
+// 0x43E480 — target an object: (-1,-1) re-targets the cached one at most every
+// 2.5 s; another target within 400 ms only counts for the settings' player.
+// Selects it for the local player, plays the target cue (sound 0xB91 at x,y
+// or a minimap ping on id2) and scrolls the view there when it is off-centre.
+// WIP: register allocation only — the second +0x534 check loads comm before
+// world (edx/ecx/eax), and the x/y copies + final pushes use eax/ecx/edx where
+// ours shifts by one register. Tried operand order, settings/comm/world locals,
+// reassigning ps, early-return scroll form, abs on locals, x/y copy order.
+#ifndef MATCHED_NATIVE
+// Sweep 2: permuter --loose --types no gain; flipped / cached-settings forms
+// of the second +0x534 check: no change.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x43E480)
+void TCommand61E8A0::Target_43E480(int id, int id2, float x, float y)
+{
+    C_cluster_423AC0* ps = comm_25c0->settings_1610;
+    if (ps->field_4 <= 0 || ps->field_528 == 0)
+        return;
+    int changed;
+    if (id == -1 && id2 == -1)
+    {
+        id = target_14;
+        if (id == -1)
+            return;
+        id2 = -1;
+        if (target_18 != -1)
+        {
+            target_18 = -1;
+            changed = 1;
+        }
+        else
+            changed = 0;
+        if (timeGetTime() - time_1c < 2500)
+            return;
+        time_1c = timeGetTime();
+    }
+    else
+    {
+        if (id != target_14 && timeGetTime() - time_20 < 400
+            && comm_25c0->settings_1610->field_534 != world_04->player_94)
+            return;
+        time_20 = timeGetTime();
+        if (id != -1)
+        {
+            changed = id != target_14;
+            target_14 = id;
+        }
+        else
+            changed = 0;
+        target_18 = id2;
+    }
+    if (id < 0)
+        return;
+    TCmdObj* o = world_04->Get_5EA420(id);
+    if (o == 0)
+        return;
+    if (o->owner_0c->id_9c != world_04->player_94)
+        return;
+    TCmdPlayer* p = world_04->players_4c[world_04->player_94];
+    p->ClearSel_4AD800();
+    p->AddSel_4AD5A0(o, changed);
+    if (x >= 0.0f && y >= 0.0f)
+    {
+        TCmdSnd* snd = (TCmdSnd*)g_6645c4->slot_011();
+        if (snd)
+            snd->Play_5E2760(0xb91, x, y, 0, -1, 1);
+    }
+    else if (id2 > -1)
+    {
+        TCmdSnd* snd = (TCmdSnd*)g_6645c4->slot_011();
+        if (snd)
+            snd->Ping_5D3AA0(id2, 0x5dc, 2, 2);
+    }
+    if (comm_25c0->settings_1610->field_534 == world_04->player_94)
+        return;
+    if (x < 0.0f || y < 0.0f)
+    {
+        if (id2 > -1 && world_04->Get_5EA420(id2) != 0)
+            o = world_04->Get_5EA420(id2);
+        y = o->y_3c;
+        x = o->x_38;
+    }
+    int dx = abs((int)(p->view_x_168 - x));
+    int dy = abs((int)(p->view_y_16c - y));
+    if (dx > 14 || dy > 14)
+        p->Jump_4ACA30(x, y, 1);
+    else if (dx > 2 || dy > 2)
+        p->Scroll_4AED80(x, y);
+}
+#endif

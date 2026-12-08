@@ -24,6 +24,7 @@ public:
     int field_c;                  // +0x0C
     int array_10[10];             // +0x10
     S426070* Init_426070();
+    void Free_426090();
 };
 MATCH_FUNC(0x426070)
 S426070* S426070::Init_426070()
@@ -37,111 +38,22 @@ S426070* S426070::Init_426070()
     return this;
 }
 
-class S4228E0 {
-public:
-    S4228E0* Ref_4228E0();
-};
-MATCH_FUNC(0x4228E0)
-S4228E0* S4228E0::Ref_4228E0()
+// 0x426090 — S426070 destructor (vector dtor of the +0x1DD8 rows): free the
+// +0x08 block and clear the row.
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x426090)
+void S426070::Free_426090()
 {
-    return (S4228E0*)((char*)this + 4);
-}
-
-MATCH_FUNC(0x439610)
-int* Ref_439610()
-{
-    return (int*)((char*)*(int**)(((char*)ADDR(g_6645c4)) + 0x24) + 0xc3f);
-}
-
-class S43A080 {
-public:
-    void M_43A080(int, int, int, int, int, int, int, int, int);
-};
-
-MATCH_FUNC(0x43A080)
-void S43A080::M_43A080(int, int, int, int, int, int, int, int, int)
-{
-}
-
-class S42D210 {
-public:
-    char pad_00[0x1e38];
-    int field_1e38;
-    bool Check_42D210();
-};
-MATCH_FUNC(0x42D210)
-bool S42D210::Check_42D210()
-{
-    return field_1e38 == 4;
-}
-
-class S431740 {
-public:
-    char pad_00[0x17e4];
-    int field_17e4;
-    bool Check_431740();
-};
-MATCH_FUNC(0x431740)
-bool S431740::Check_431740()
-{
-    return field_17e4 != -1;
-}
-
-class S431750 {
-public:
-    char pad_00[0x1a50];
-    int field_1a50;
-    bool Check_431750();
-};
-MATCH_FUNC(0x431750)
-bool S431750::Check_431750()
-{
-    return field_1a50 != -1;
-}
-
-// 0x42DB70 — select an indexed record, with a special zero-length case.
-class S42DB70Table {
-public:
-    char pad_00[0x10e0];
-    int special_index;           // 0x10e0
-    char pad_10e4[0x10f8 - 0x10e4];
-    void* special_record;        // 0x10f8
-    char pad_10fc[0x12c8 - 0x10fc];
-    int records;                 // 0x12c8, stride 0x80
-    char pad_12cc[0x12d8 - 0x12cc];
-    unsigned short count;        // 0x12d8
-
-    int Record_42DB70(unsigned index);
-};
-
-MATCH_FUNC(0x42DB70)
-int S42DB70Table::Record_42DB70(unsigned index)
-{
-    if (index > *(unsigned short*)((char*)this + 0x12d8))
-        return 0;
-    if (index == *(int*)((char*)this + 0x10e0))
-        return (int)((char*)this + 0x10f8);
-    return (int)(*(int*)((char*)this + 0x12c8) + (index << 7));
-}
-
-// 0x433E70 — report an object's two fields through out params when live.
-class S433E70 {
-public:
-    char pad_00[0x14];
-    int* field_14;                // 0x14
-    unsigned char field_18;       // 0x18
-
-    char Get_433E70(int* a2, int* a3);
-};
-
-MATCH_FUNC(0x433E70)
-char S433E70::Get_433E70(int* a2, int* a3)
-{
-    if (!this->field_18)
-        return 0;
-    *a2 = *(int*)((char*)*(int*)((char*)this->field_14 + 0xc) + 8);
-    *a3 = *(int*)((char*)*(int*)((char*)this->field_14 + 0xc) + 0xc);
-    return 1;
+#ifndef MATCHED_NATIVE
+    field_0 = 0;
+    if (field_8)
+        sub_5F90B0((void*)field_8);
+    field_8 = 0;
+    field_4 = 0;
+    field_c = 0;
+    for (int i = 0; i < 10; ++i)
+        array_10[i] = 0;
+#endif
 }
 
 // 0x437970 — record array indexed by dword stride 24.
@@ -163,64 +75,39 @@ int* S437970::Get_437970(int a2)
         return (int*)((char*)this + 4 * 24 * a2);
 }
 
-// 0x4385F0 — lazy three-field initialisation guarded by the fourth.
-class S4385F0 {
+// 0x437990/0x4379E0/0x437A70 — the same 0x60-byte row table (rows 0..+0x2580).
+struct G4379E0 { int d0, d1, d2, d3; };
+struct R437990Row {
+    char name_0[0x50];            // +0x00
+    G4379E0* guid_50;             // +0x50
+    char pad_54[0x5c - 0x54];
+    int field_5c;                 // +0x5C
+};
+class S437990 {
 public:
-    char pad_00[72*4];
-    int field_120;                // self[72]
-    char pad_124[80*4 - 72*4 - 4];
-    int field_140;                // self[80]
-
-    int Init_4385F0(int a2, int a3, int a4);
+    R437990Row rows[100];         // +0x0000
+    int field_2580;               // +0x2580 last row
+    int SetName_437990(int i, char* name);
+    G4379E0 GetGuid_4379E0(int i);
+    int Get5C_437A70(int i);
 };
 
-MATCH_FUNC(0x4385F0)
-int S4385F0::Init_4385F0(int a2, int a3, int a4)
+MATCH_FUNC(0x437990)
+int S437990::SetName_437990(int i, char* name)
 {
-    int result = this->field_140;
-    if (!result) {
-        this->field_120 = a2;
-        result = a4;
-        *(int*)((char*)this + 76 * 4) = a3;
-        this->field_140 = a4;
-    }
-    return result;
-}
-
-// 0x438840 — append into a 20-stride ring, wrapping the count at 20.
-class S438840 {
-public:
-    char pad_00[144*4];
-    unsigned count;               // self[144]
-    int values[20][20];           // self[145...]
-
-    void Append_438840(int a2, int a3);
-};
-
-MATCH_FUNC(0x438840)
-void S438840::Append_438840(int a2, int a3)
-{
-    values[a2][count] = a3;
-    if (++count >= 20)
-        count = 0;
-}
-
-// 0x4388F0 — 1-based table read for indices 1..9.
-class S4388F0 {
-public:
-    char pad_00[81*4];
-    int values[10];               // self[81...]
-
-    int Get_4388F0(unsigned a2);
-};
-
-MATCH_FUNC(0x4388F0)
-int S4388F0::Get_4388F0(unsigned a2)
-{
-    if (a2 >= 1 && a2 <= 9)
-        return this->values[a2];
-    else
+    if (i < 0 || i > field_2580)
         return 0;
+    strcpy(rows[i].name_0, name);
+    return 1;
+}
+
+// Out-of-range rows fall back to row 0.
+MATCH_FUNC(0x4379E0)
+G4379E0 S437990::GetGuid_4379E0(int i)
+{
+    if (i >= 0 && i <= field_2580)
+        return *rows[i].guid_50;
+    return *rows[0].guid_50;
 }
 
 // 0x439D40 — clear 55 records of nine dwords, return the end pointer.
@@ -354,21 +241,6 @@ int S437960::Inc_437960()
     int value = field_2580;
     ++value;
     field_2580 = value;
-    return value;
-}
-
-class S438690 {
-public:
-    char pad_00[0x210];
-    int field_210;
-    int Inc_438690();
-};
-MATCH_FUNC(0x438690)
-int S438690::Inc_438690()
-{
-    int value = field_210;
-    ++value;
-    field_210 = value;
     return value;
 }
 
@@ -591,6 +463,17 @@ void C_vt61DF78::Clear_422240(int index)
     array_A10[index] = -1;
 }
 
+// 0x422260 — raise/seed the bound: store v when the slot exceeds it or is
+// unset (<0). The range check is the original's always-true `>= 0 || < 9`.
+MATCH_FUNC(0x422260)
+void C_vt61DF78::SetBound_422260(int index, int v)
+{
+    if (array_A10[index] > v || array_A10[index] < 0) {
+        if (index >= 0 || index < 9)
+            array_A10[index] = v;
+    }
+}
+
 MATCH_FUNC(0x422210)
 int C_vt61DF78::Get_422210(int index)
 {
@@ -763,6 +646,7 @@ public:
     int field_c;
     int field_10;
     S4260C0* Clear_4260C0();
+    void Free_4260E0();
 };
 
 MATCH_FUNC(0x4260C0)
@@ -776,18 +660,22 @@ S4260C0* S4260C0::Clear_4260C0()
     return this;
 }
 
-class S42C270 {
-public:
-    char pad_00[0x13c0];
-    void Clear_42C270();
-};
-
-MATCH_FUNC(0x42C270)
-void S42C270::Clear_42C270()
+// 0x4260E0 — S4260C0 destructor (vector dtor of the +0x1DDC rows): free the
+// +0x00 block and clear the row.
+MATCH_FUNC(0x4260E0)
+void S4260C0::Free_4260E0()
 {
-    for (int i = 0; i < 9; ++i)
-        ((int*)this)[(0x13c0 / 4) + i] = 0;
+#ifndef MATCHED_NATIVE
+    if (field_0)
+        sub_5F90B0((void*)field_0);
+    field_0 = 0;
+    field_4 = 0;
+    field_8 = 0;
+    field_c = 0;
+    field_10 = 0;
+#endif
 }
+
 #include "game/T4ED280Global.hpp"
 
 MATCH_FUNC(0x422E10)
@@ -917,21 +805,9 @@ void __cdecl FadePalette_422FF0(S461CA0* area, int target, float duration, char 
     }
 }
 
-class S42SetImmBulk {
-public:
-    void Set_428C10();
-};
-
-MATCH_FUNC(0x428C10)
-void S42SetImmBulk::Set_428C10()
-{
-    *(unsigned char*)((char*)this + 0x1e30) = 0x0;
-}
-
 class S42SetBulk {
 public:
     void SetInt_422D40(int v);
-    void SetInt_42E3D0(int v);
 };
 
 MATCH_FUNC(0x422D40)
@@ -940,57 +816,8 @@ void S42SetBulk::SetInt_422D40(int v)
     *(int*)((char*)this + 0x0) = v;
 }
 
-MATCH_FUNC(0x42E3D0)
-void S42SetBulk::SetInt_42E3D0(int v)
-{
-    *(int*)((char*)this + 0x130c) = v;
-}
-
-class S430000 {
-public:
-    char pad_00[4];
-    int field_4;
-    char pad_08[0x10c8 - 0x08];
-    unsigned int field_10c8;
-    char pad_10cc[0x2010 - 0x10cc];
-    int field_2010;
-    char pad_2014[0x267c - 0x2014];
-    int array_267c[0x40];
-
-    int Cmp_42F620();
-    int Get_42FB70(int* out);
-    void Set_432B30(int index, int v);
-};
-
-MATCH_FUNC(0x42F620)
-int S430000::Cmp_42F620()
-{
-    return field_10c8 > 6;
-}
-
-MATCH_FUNC(0x42FB70)
-int S430000::Get_42FB70(int* out)
-{
-    *out = field_2010;
-    return field_4;
-}
-
 #include "game/C_global_66451C.hpp"   // comm object (was S432Accessors)
 
-MATCH_FUNC(0x432060)
-int C_global_66451C::Get2C44_432060() { return field_2c44; }
-
-MATCH_FUNC(0x432100)
-int C_global_66451C::Get1E31_432100() { return field_1e31; }
-
-MATCH_FUNC(0x4329B0)
-void C_global_66451C::Set1C68_4329B0(int v) { field_1c68 = v; }
-
-MATCH_FUNC(0x432B50)
-int C_global_66451C::Get26A4_432B50() { return field_26a4; }
-
-MATCH_FUNC(0x432CB0)
-int C_global_66451C::Get352C_432CB0() { return field_352c; }
 #pragma intrinsic(strcpy)
 
 // Family 0x437A40/0x437AA0: a table of 96-byte entries from +0x50 with two dword
@@ -1026,67 +853,17 @@ void S437A40::M_437AA0(int i, int v)
         entries[i].field_c = v;
 }
 
-class S437CA0 {
-public:
-    char pad_00[0x204];
-    int Get_437CA0(int index);
-    int Get_437CC0(int index);
-    char* Get_437CE0(int index);
-};
-
-MATCH_FUNC(0x437CA0)
-int S437CA0::Get_437CA0(int index)
+MATCH_FUNC(0x437A70)
+int S437990::Get5C_437A70(int i)
 {
-    return *(int*)((char*)this + 0x204 + index * 616);
+    if (i >= 0 && i <= field_2580)
+        return rows[i].field_5c;
+    return 0;
 }
-
-MATCH_FUNC(0x437CC0)
-int S437CA0::Get_437CC0(int index)
-{
-    return *(int*)((char*)this + 0x208 + index * 616);
-}
-
-MATCH_FUNC(0x437CE0)
-char* S437CA0::Get_437CE0(int index)
-{
-    return (char*)this + 0x22c + index * 616;
-}
-
-class S43A420Tail {
-public:
-    int field_0;
-    int field_4;
-    unsigned char field_8;
-};
-
-class S43A420 {
-public:
-    char pad_00[0x28];
-    unsigned short field_28;
-    int field_2c;
-    char pad_30[0xd0 - 0x30];
-    S43A420Tail tail_d0;
-    int Init_43A420();
-};
-
-// The tail clear is an inlined memset intrinsic (own zero register, not CSE'd
-// with the field_28/2c zero); the TU otherwise forces the memset call.
-#pragma intrinsic(memset)
-MATCH_FUNC(0x43A420)
-int S43A420::Init_43A420()
-{
-    field_28 = 0;
-    field_2c = 0;
-    S43A420Tail* t = &tail_d0;
-    return (int)memset(t, 0, 9);
-}
-#pragma function(memset)
 
 class S43GetBulk {
 public:
     int Get_437950();
-    int Get_438630();
-    int Get_438680();
 };
 
 MATCH_FUNC(0x437950)
@@ -1095,36 +872,10 @@ int S43GetBulk::Get_437950()
     return *(int*)((char*)this + 0x2580);
 }
 
-MATCH_FUNC(0x438630)
-int S43GetBulk::Get_438630()
-{
-    return *(int*)((char*)this + 0x238);
-}
-
-MATCH_FUNC(0x438680)
-int S43GetBulk::Get_438680()
-{
-    return *(int*)((char*)this + 0x124);
-}
-
 class S43SetImmBulk {
 public:
-    void Set_431D90();
-    void Set_43A440();
     void Set_43F9B0();
 };
-
-MATCH_FUNC(0x431D90)
-void S43SetImmBulk::Set_431D90()
-{
-    *(int*)((char*)this + 0x206c) = 0x0;
-}
-
-MATCH_FUNC(0x43A440)
-void S43SetImmBulk::Set_43A440()
-{
-    *(int*)((char*)this + 0x25bc) = 0x0;
-}
 
 MATCH_FUNC(0x43F9B0)
 void S43SetImmBulk::Set_43F9B0()
@@ -1134,61 +885,6 @@ void S43SetImmBulk::Set_43F9B0()
 
 #include "game/S438120.hpp"
 #include "game/Sc439CB0.hpp"
-#include "game/T43A410.hpp"
-
-MATCH_FUNC(0x43A070)
-void Sc439CB0::SetInt_43A070(int v)
-{
-    field_28 = v;
-}
-
-MATCH_FUNC(0x43A090)
-void Sc439CB0::SetInt_43A090(int v)
-{
-    field_c = v;
-}
-
-MATCH_FUNC(0x43A0B0)
-void Sc439CB0::SetInt_43A0B0(int v)
-{
-    field_14 = v;
-}
-
-MATCH_FUNC(0x43A410)
-void T43A410::Other_43A410(int v)
-{
-    field_25c0 = v;
-}
-class S428AE0 {
-public:
-    char pad_00[0x13bc];
-    int Get_428AE0(int index);
-};
-class S431CD0 {
-public:
-    char pad_00[0x1bf0];
-    int Get_431CD0(int index);
-};
-class S4334F0 {
-public:
-    char pad_00[0x46bc];
-    int Get_4334F0(int index);
-};
-MATCH_FUNC(0x428AE0)
-int S428AE0::Get_428AE0(int index)
-{
-    return *(int*)((char*)this + 0x13bc + index * 4);
-}
-MATCH_FUNC(0x431CD0)
-int S431CD0::Get_431CD0(int index)
-{
-    return *(int*)((char*)this + 0x1bf0 + index * 4);
-}
-MATCH_FUNC(0x4334F0)
-int S4334F0::Get_4334F0(int index)
-{
-    return *(int*)((char*)this + 0x46bc + index * 4);
-}
 
 // sub_421860 (VA 0x421860, 0x11 bytes) - member: low bit of the byte at
 // 0x9b5 + index.
@@ -1285,6 +981,26 @@ void S422DD0::M_422DD0()
         ((T58A9A0*)a)->Other_58A9A0();
 }
 
+// 0x422DE0 — forward the arg to the chat object at +0x128 (0x58A9D0); 1 when absent.
+class T58A9D0 {
+public:
+    int Other_58A9D0(int a);
+};
+class S422DE0 {
+public:
+    char pad_00[0x128];
+    T58A9D0* field_128;           // +0x128
+    int M_422DE0(int a);
+};
+
+MATCH_FUNC(0x422DE0)
+int S422DE0::M_422DE0(int a)
+{
+    if (field_128)
+        return field_128->Other_58A9D0(a);
+    return 1;
+}
+
 // sub_423810 (VA 0x423810) - member: fills 0x80 bytes at +0x194 (stdcall
 // helper 0x6087EC) and returns that buffer pointer.
 extern "C" void __stdcall sub_6087EC(char* buf, int len);
@@ -1301,35 +1017,6 @@ char* S423810::M_423810()
     return p;
 }
 
-// sub_4254D0 (VA 0x4254D0, 0x15 bytes) - member: field_1528 defaults to 1.
-class S4254D0 {
-public:
-    void M_4254D0();
-};
-
-MATCH_FUNC(0x4254D0)
-void S4254D0::M_4254D0()
-{
-    if (*(int*)((char*)this + 0x1528) == 0)
-        *(int*)((char*)this + 0x1528) = 1;
-}
-
-// sub_42C290 (VA 0x42C290, 0x10 bytes) - member: field_12d4 <- result of the
-// method at 0x42D0D0 (called on this).
-class S42C290 {
-public:
-    int Method_42D0D0();
-    char pad_00[0x12d4];
-    int field_12d4;           // +0x12d4
-
-    void M_42C290();
-};
-
-MATCH_FUNC(0x42C290)
-void S42C290::M_42C290()
-{
-    field_12d4 = Method_42D0D0();
-}
 #include "game/S42D490.hpp"
 
 MATCH_FUNC(0x42D490)
@@ -1340,55 +1027,6 @@ int S42D490::M_42D490()
     return 1;
 }
 
-// sub_42DBB0 (VA 0x42DBB0, 0xC bytes) - member: tail-calls the object at +0x15f0.
-class T4337C0 {
-public:
-    void Other_4337C0();
-};
-class S42DBB0 {
-public:
-    void M_42DBB0();
-};
-
-MATCH_FUNC(0x42DBB0)
-void S42DBB0::M_42DBB0()
-{
-    ((T4337C0*)*(char**)((char*)this + 0x15f0))->Other_4337C0();
-}
-
-// The four "int" args are one 16-byte struct passed by value; the body is a
-// struct assignment (`add ecx, 0x12dc` then [ecx], [ecx+4], ...).
-struct S42F0B0Rect {
-    int a, b, c, d;
-};
-
-class S42F0B0 {
-public:
-    char pad_00[0x12dc];
-    S42F0B0Rect rect_12dc;
-    void Set_42F0B0(S42F0B0Rect r);
-};
-
-MATCH_FUNC(0x42F0B0)
-void S42F0B0::Set_42F0B0(S42F0B0Rect r)
-{
-    rect_12dc = r;
-}
-
-// sub_432040 (VA 0x432040, 0x14 bytes) - member: 0 when field_10e8 is set,
-// otherwise field_10e4.
-class S432040 {
-public:
-    int M_432040();
-};
-
-MATCH_FUNC(0x432040)
-int S432040::M_432040()
-{
-    if (*(int*)((char*)this + 0x10e8) != 0)
-        return 0;
-    return *(int*)((char*)this + 0x10e4);
-}
 #include "game/S4320E0.hpp"
 
 MATCH_FUNC(0x4320E0)
@@ -1396,26 +1034,6 @@ void S4320E0::M_4320E0(unsigned char v)
 {
     if (*(int*)((char*)this + 0x1c) != 0)
         *(unsigned char*)((char*)this + 0x1e31) = v;
-}
-
-class S433E50 {
-public:
-    char pad_00[0x14];
-    char* field_14;
-    unsigned char field_18;
-    unsigned char GetBit_433E50();
-};
-
-MATCH_FUNC(0x433E50)
-unsigned char S433E50::GetBit_433E50()
-{
-    if (field_18 == 0)
-        return 0;
-    int w = *(int*)(field_14 + 4);
-    unsigned char v = (unsigned char)w;
-    v = v >> 1;
-    v = v & 1;
-    return v;
 }
 
 // sub_435830 (VA 0x435830, 0xF bytes) - member: copies the float at
@@ -1451,38 +1069,6 @@ int S43EBD0::M_43EBD0(int v)
     arr_8[count_4] = v;
     count_4++;
     return 1;
-}
-
-// Comm-object members that forward an int arg to a field-owned object.
-extern "C" int cv_ui_425680;
-MATCH_FUNC(0x425680)
-void C_global_66451C::M_425680(int a1)
-{
-#ifdef MATCHED_NATIVE
-    ++cv_ui_425680;
-    ((Sc439CB0*)cv_s47_15fc)->SetInt_43A0B0(a1);
-#else
-    field_15fc->SetInt_43A0B0(a1);
-#endif
-}
-
-extern "C" void* cv_s47_15f8;
-extern "C" int cv_ui_4256a0;
-MATCH_FUNC(0x4256A0)
-void C_global_66451C::M_4256A0(int a1)
-{
-#ifdef MATCHED_NATIVE
-    ++cv_ui_4256a0;
-    ((S438120*)cv_s47_15f8)->SetInt_438620(a1);
-#else
-    field_15f8->SetInt_438620(a1);
-#endif
-}
-
-MATCH_FUNC(0x4266B0)
-void C_global_66451C::M_4266B0(int a1)
-{
-    field_15fc->SetInt_43A0B0(a1);
 }
 
 extern void __cdecl sub_4378C0(int a1, ...);
@@ -1599,6 +1185,7 @@ public:
 // Remaining diff: temp-register rotation from the first statement on
 // (orig reuses eax for the 0x149C load and does not sink the 0x4700 store),
 // a [ecx+eax] vs [eax+ecx] operand order, and the new() temp slot.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x426740)
 int S426740::M_426740(unsigned int arg)
 {
@@ -1765,24 +1352,6 @@ int S426740::M_426740(unsigned int arg)
 }
 
 // 0x438EB0 takes its arg through a member-call ABI at the field-owned object.
-class T438EB0 {
-public:
-    void Other_438EB0(int a1);
-};
-
-class S42FD00 {
-public:
-    char pad_00[0x15f8];
-    T438EB0* field_15f8;
-
-    void M_42FD00(int a1);
-};
-MATCH_FUNC(0x42FD00)
-void S42FD00::M_42FD00(int a1)
-{
-    field_15f8->Other_438EB0(a1);
-}
-
 // 0x421A50 — tail-forward through the pointer at +0x1c.
 class T464AF0 {
 public:
@@ -1793,19 +1362,6 @@ MATCH_FUNC(0x421A50)
 int C_vt61DF78::M_421A50()
 {
     return ((T464AF0*)field_1C)->Other_464AF0();
-}
-
-// 0x437BF0 — call a two-argument app helper with the global and a constant.
-extern void __cdecl sub_4378C0(int a1, ...);
-
-class S437BF0 {
-public:
-    void M_437BF0();
-};
-MATCH_FUNC(0x437BF0)
-void S437BF0::M_437BF0()
-{
-    sub_4378C0(g_669558, 0x650EE0);
 }
 
 // 0x43EB40 — forward through the global object at 0x665660.
@@ -1844,27 +1400,6 @@ void __cdecl sub_43EB30()
 {
     sub_43EB40();
     sub_43EB50();
-}
-
-// 0x434530 — when the +0x178 marker is set, log (+0xC, 8, 0x650DC8) and
-// copy the 0x56 dwords at +0x20 into the caller buffer; return 1, else 0.
-class S434530 {
-public:
-    char pad_00[0xc];
-    int field_0c;                 // +0x0C
-    char pad_10[0x20 - 0x10];
-    int array_20[0x56];           // +0x20..+0x178
-    int field_178;                // +0x178 marker
-    int M_434530(int* out);
-};
-MATCH_FUNC(0x434530)
-int S434530::M_434530(int* out)
-{
-    if (field_178 == 0)
-        return 0;
-    sub_4378C0(field_0c, 8, 0x650dc8);
-    memcpy(out, array_20, 0x158);
-    return 1;
 }
 
 // 0x421CB0 — tail-call through the vtable slot at +0xc8 of the field at +0x41c.
@@ -2087,43 +1622,6 @@ void C_vt61DF78::M_421C90(int a1)
         ((Tc5E3120*)this->field_41c)->Other_5E3120(a1);
 }
 
-// 0x423900 — 160-byte record index with a fallback object.
-extern char g_64db20;
-class Sc423900 {
-public:
-    char pad_00[0x21c];
-    unsigned int field_21c;       // +0x21C
-    int field_220;                // +0x220
-    void* Get_423900(unsigned int a1);
-};
-MATCH_FUNC(0x423900)
-void* Sc423900::Get_423900(unsigned int a1)
-{
-    if (a1 > this->field_21c)
-        return (void*)&g_64db20;
-    int base = this->field_220;
-    void* p = (void*)(base + (int)(a1 * 160 + 0x20));
-    if (p != 0)
-        return p;
-    return (void*)&g_64db20;
-}
-
-// 0x425650 — two one-argument stores through the +0x15fc subobject.
-extern "C" void* cv_s47_15fc;
-extern "C" int cv_ui_425650;
-MATCH_FUNC(0x425650)
-void C_global_66451C::M_425650(int a1)
-{
-#ifdef MATCHED_NATIVE
-    ++cv_ui_425650;
-    ((Sc439CB0*)cv_s47_15fc)->SetInt_43A0A0(a1);
-    ((Sc439CB0*)cv_s47_15fc)->SetInt_43A090(a1);
-#else
-    this->field_15fc->SetInt_43A0A0(a1);
-    this->field_15fc->SetInt_43A090(a1);
-#endif
-}
-
 // 0x422180 — compare a trimmed +0x518 string of the basegame object with a1.
 extern int (__stdcall *g_61C2D8)(char* a1);
 extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
@@ -2138,73 +1636,6 @@ bool C_vt61DF78::M_422180(int a1)
     if (sub_5FCC80(buf, a1))
         return 1;
     return 0;
-}
-
-// 0x439410 — clear the ten 0xA0-stride records and the four head fields.
-// The four head fields are cleared by an inlined memset intrinsic: its own
-// zero register (ecx after the call) instead of a zero kept in edi across it.
-extern void __cdecl Hook_5FCE14_439410(void* a1, int a2);
-struct R439410 {
-    int field_0;
-    char pad_04[0xa0 - 4];
-};
-class T439410 {
-public:
-    int field_0;                  // +0x00
-    int field_4;                  // +0x04
-    int field_8;                  // +0x08
-    int field_c;                  // +0x0C
-    int field_10;                 // +0x10
-    int field_14;                 // +0x14
-    int field_18;                 // +0x18
-    char name_1c[0x5c4 - 0x1c];   // +0x1C
-    R439410 recs[10];             // +0x5C4
-};
-#pragma intrinsic(memset)
-MATCH_FUNC(0x439410)
-void __stdcall sub_439410(T439410* a1)
-{
-    a1->field_10 = 0x11;
-    a1->field_14 = 0;
-    a1->field_18 = 0;
-    for (int i = 0; i < 10; i++)
-        a1->recs[i].field_0 = 0;
-    Hook_5FCE14_439410(a1->name_1c, 0x662be0);
-    memset(a1, 0, 16);
-}
-#pragma function(memset)
-
-// 0x42D1D0 — broadcast one clock value into two 0x50-byte parallel arrays at
-// +0x1348/+0x1398 for indices 1..the word count at +0x12D8.
-extern int (__cdecl *g_61C3C8)();
-
-MATCH_FUNC(0x42D1D0)
-void C_global_66451C::M_42D1D0()
-{
-    int v = g_61C3C8();
-    for (int i = 1; i <= count_12d8; i++)
-    {
-        arr_1348[i - 1] = v;
-        arr_1398[i - 1] = v;
-    }
-}
-
-// 0x42AE00 — reset the five +0x13E4 record fields for every count slot, after
-// the two-argument 0x4378C0 screen helper.
-// Real int-array fields indexed by an unsigned counter; the manual pointer walk
-// scheduled the `xor edi,edi` zero-extend too early.
-MATCH_FUNC(0x42AE00)
-void C_global_66451C::M_42AE00()
-{
-    sub_4378C0(g_669558, 0x64f114);
-    for (unsigned int i = 0; i <= count_12d8; i++)
-    {
-        a_1de0[i] = 0;
-        a_13e4[i] = 0;
-        a_140c[i] = 0;
-        a_1434[i] = 0;
-        a_14b0[i] = 0;
-    }
 }
 
 // 0x43E740 — base-constructor call, own 0x61E8C0 vtable, then zero the nine
@@ -2329,6 +1760,39 @@ S4378D0* S4378D0::M_4378D0()
     return this;
 }
 #pragma function(strcpy)
+
+// 0x437AD0 — DirectPlayEnumerateA (0x5ECE50) callback registered above:
+// append the provider (name, GUID pointer) as the next 0x60-byte row, probe
+// it with DirectPlayCreate (0x5ECE4A) into a local that VC6 homes in the
+// dead context slot, record whether that worked at +0x5C (releasing the
+// probe object), then advance the row count.
+class IUnknown437AD0 {
+public:
+    virtual long __stdcall QueryInterface(void*, void**);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+};
+extern int __stdcall sub_5ECE4A(void* guid, IUnknown437AD0** out, void* outer);
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x437AD0)
+int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx)
+{
+    IUnknown437AD0* dp;
+    int n = ((S43GetBulk*)ctx)->Get_437950();
+    ((S437990*)ctx)->SetName_437990(n, name);
+    ((S437A40*)ctx)->M_437A40(n, (int)guid);
+    if (sub_5ECE4A(guid, &dp, 0) == 0)
+    {
+        ((S437A40*)ctx)->M_437AA0(n, 1);
+        dp->Release();
+        ((S437960*)ctx)->Inc_437960();
+        return 1;
+    }
+    ((S437A40*)ctx)->M_437AA0(n, 0);
+    ((S437960*)ctx)->Inc_437960();
+    return 1;
+}
+#endif
 
 
 // ---------------------------------------------------------------------------
@@ -2825,60 +2289,3 @@ void sub_430A70()
 }
 
 
-// 0x42DEC0 — four-argument player-slot reset: reject a1 outside [1, +0x12D8],
-// zero the per-player array slots at the 0x1DD0..0x203C block, seed +0x2014
-// with 0xE and +0x1E44 with a2, zero the +0x15D0..+0x15E4 counters, then run
-// the +0x15E8 object's matched M_437490(a1) and log through the empty 0x4378C0
-// variadic helper with the 0x64F860 format.
-MATCH_FUNC(0x42DEC0)
-void C_global_66451C::M_42DEC0(unsigned int a1, int a2, int a3, int a4)
-{
-    if (a1 < 1)
-        return;
-    if (a1 > count_12d8)
-        return;
-    *(int*)((char*)this + a1 * 4 + 0x1e74) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1e9c) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1ec4) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1eec) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1f14) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1f3c) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1f64) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1f8c) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1d70) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x2014) = 0xe;
-    *(char*)((char*)this + a1 + 0x1fdc) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x203c) = 0;
-    *(int*)((char*)this + a1 * 4 + 0x1fb4) = 0;
-    array_1e44[a1] = a2;
-    a_1de0[a1] = 0;
-    *(int*)((char*)this + 0x15d0) = 0;
-    *(int*)((char*)this + 0x15d4) = 0;
-    *(int*)((char*)this + 0x15d8) = 0;
-    *(int*)((char*)this + 0x15dc) = 0;
-    *(int*)((char*)this + 0x15e0) = 0;
-    *(int*)((char*)this + 0x15e4) = 0;
-    field_15e8->M_437490((int)a1);
-    sub_4378C0(g_669558, 0x64f860, (int)a1, a2, a3, a4);
-}
-
-// 0x42D5B0 — set entry a1 of the +0x1FB4 table to a2 when a1 is 1..+0x12D8,
-// then reconfigure through 0x42F130(a1, 1), post 0x17AE through 0x428460, and,
-// when +0x1C is non-zero and +0x1E38 is 3, mark +0x1E30 and run 0x428C20(0, 1).
-MATCH_FUNC(0x42D5B0)
-void C_global_66451C::M_42D5B0(unsigned int a1, int a2)
-{
-    if (a1 < 1)
-        return;
-    if (a1 > count_12d8)
-        return;
-    *(int*)((char*)this + a1 * 4 + 0x1fb4) = a2;
-    M_42F130(a1, 1);
-    this->M_428460(0x17ae);
-    if (field_1c == 0)
-        return;
-    if (field_1e38 != 3)
-        return;
-    field_1e30 = 1;
-    this->M_428C20(0, 1);
-}

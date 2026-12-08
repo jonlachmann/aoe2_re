@@ -38,6 +38,8 @@ public:
     TPalMap4233E0* Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
                                PalEntry422FF0* src);
     TPalMap4233E0* Init_423260(int fd);
+    TPalMap4233E0* Init_423380(void* f, int type);
+    void Save_4235F0(int fd);
 };
 void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
                           int percent, int a5, int a6);
@@ -92,6 +94,26 @@ Sd423360* Sd423360::D_423360(int flags)
     ((Td4235c0*)this)->Other_4235c0();
     if (flags & 1)
         sub_5F90B0(this);
+    return this;
+}
+// 0x423380 — ctor from a text line: type into +0x04, then the eight dwords
+// +0x0C..+0x28 via fscanf("%d %d %d %d %d %d %d %d"). Clears +0x08, +0x2C..+0x37.
+typedef int (__cdecl *Fscanf8Fn_423380)(void* f, const char* fmt, int* a, int* b, int* c,
+                                        int* d, int* e, int* g, int* h, int* k);
+MATCH_FUNC(0x423380)
+TPalMap4233E0* TPalMap4233E0::Init_423380(void* f, int type)
+{
+    *(int*)this = 0x61e15c;
+    field_04 = type;
+    ((Fscanf8Fn_423380)sub_5FE1FC)(f, "%d %d %d %d %d %d %d %d", &f_0C, &f_10, &f_14, &f_18,
+                                   &f_1C, &f_20, &f_24, &f_28);
+    map_08 = 0;
+    f_2C = 0;
+    f_30 = 0;
+    b34 = 0;
+    b35 = 0;
+    b36 = 0;
+    b37 = 0;
     return this;
 }
 MATCH_FUNC(0x4233E0)
@@ -185,4 +207,20 @@ void Td4235c0::Other_4235c0()
         sub_5F90B0(p);
         field_08 = 0;
     }
+}
+
+// 0x4235F0 — write the nine dwords +0x04, +0x0C..+0x28 (rge_write 0x4BEBD0).
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x4235F0)
+void TPalMap4233E0::Save_4235F0(int fd)
+{
+    sub_4BEBD0(fd, &field_04, 4);
+    sub_4BEBD0(fd, &f_0C, 4);
+    sub_4BEBD0(fd, &f_10, 4);
+    sub_4BEBD0(fd, &f_14, 4);
+    sub_4BEBD0(fd, &f_18, 4);
+    sub_4BEBD0(fd, &f_1C, 4);
+    sub_4BEBD0(fd, &f_20, 4);
+    sub_4BEBD0(fd, &f_24, 4);
+    sub_4BEBD0(fd, &f_28, 4);
 }

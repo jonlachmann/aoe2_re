@@ -17,7 +17,7 @@ public:
     int field_110;                // +0x110 ctor arg 3
     int field_114;                // +0x114 gate
     int field_118;                // +0x118 opened audio-device handle
-    char pad_11c[0x128 - 0x11c];
+    int field_11c[3];             // +0x11C MCI play parms (callback, from, to)
     char field_128;               // +0x128
     char field_129;               // +0x129
     char pad_12a[0x230 - 0x12a];
@@ -30,7 +30,7 @@ public:
     int field_25c, field_260, field_264, field_268;  // +0x25C..+0x268
     int field_26c;                // +0x26C (2000 at init)
     int field_270;                // +0x270
-    char pad_274[4];
+    int field_274;                // +0x274 fade level (0..-10000)
     int field_278;                // +0x278
     int field_27c;                // +0x27C case-1/2 gate
     int field_280;                // +0x280 HMIXER (callback first argument)
@@ -64,6 +64,15 @@ public:
     int M_498BF0();
     void M_498AD0();
     void M_498D80();
+    int M_498F80(char* name, int a2, int a3);
+    int M_4990E0(int a1, int a2, char* name, int a4, int a5);
+    int M_499510();
+    int M_4995B0();
+    void M_499690();
+    void M_499720();
+    void M_499760();
+    void M_499850();
+    int M_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7);
     int M_4988E0();
     int M_498DC0(char a1);
     void M_498E00(int a1, int a2);

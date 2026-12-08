@@ -4,6 +4,43 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);   // read n bytes from fd
 void* __cdecl sub_5F8FF0(int n, int size);            // calloc
 extern float g_6611fc;                                // data file version
 
+// 0x525010 — default constructor: empty record with sprite id `id`.
+MATCH_FUNC(0x525010)
+C_cluster_525610* C_cluster_525610::Init_525010(short id)
+{
+    table_18 = 0;
+    field_72 = id;
+    field_20 = 0;
+    field_24 = 0;
+    name_48[0] = 0;
+    name_00[0] = 0;
+    field_10 = 0;
+    count_5e = 0;
+    count_60 = 0;
+    field_2a = 0;
+    field_2e = 0;
+    field_30 = 0;
+    field_32 = 0;
+    field_34 = 0;
+    field_64 = 0;
+    field_68 = 0;
+    field_6c = 0;
+    count_36 = 0;
+    field_14 = 0;
+    entry_1c = 0;
+    pal_3c = 0;
+    field_74 = 0;
+    field_28 = 0;
+    field_29 = 0;
+    field_2c = 0;
+    field_40 = 0;
+    field_70 = 0;
+    data_38 = 0;
+    ents_44 = 0;
+    field_75 = 0;
+    return this;
+}
+
 // 0x525080 — load the record from the data file (constructor body; the caller
 // does new(0x78)). The +0x75 byte exists from data version 10.72 on.
 MATCH_FUNC(0x525080)
@@ -63,6 +100,107 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, T525Pal** pals, T525Pal*
     return this;
 }
 
+// 0x525300 — load the record from a text definition (constructor body):
+// the field line, the delta list (" %hd %hd %hd %hd" each) and, for records
+// with cue sounds, "%hd %hd %hd" facing/frame/sound lines (up to 3 per facing).
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
+MATCH_FUNC(0x525300)
+C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, T525Pal** pals)
+{
+    short mir, type, layer, flag2, flag4, sel, flag1, flag8, cnt_sound, sound;
+    short pal_idx, ncues;
+    short prev = -1;
+    short n = 0;
+    field_72 = id;
+    table_18 = 0;
+    field_20 = 0;
+    field_24 = 0;
+    if (fscanf_5FE1FC(f, " %s %s %d %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %f %f %f %hd %hd %hd %hd",
+            name_48, name_00, &field_10, &count_5e, &count_60, &mir, &type, &layer, &field_2a,
+            &flag4, &sel, &flag1, &flag2, &flag8, &field_2e, &field_30, &field_32, &field_34,
+            &field_64, &field_68, &field_6c, &sound, &count_36, &pal_idx, &ncues) == -1)
+        return this;
+    field_14 = 0;
+    entry_1c = 0;
+    pal_3c = (pal_idx >= 0) ? pals[pal_idx] : 0;
+    if (mir > 0)
+        field_74 = (count_60 >> 2) + (count_60 >> 1);
+    else
+        field_74 = 0;
+    field_28 = (unsigned char)type;
+    field_29 = (unsigned char)layer;
+    field_2c = (unsigned char)sel;
+    field_75 = (unsigned char)sound;
+    field_40 = ncues > 0;
+    field_70 = flag1 > 0;
+    if (flag2)
+        field_70 += 2;
+    if (flag4)
+        field_70 += 4;
+    if (flag8)
+        field_70 += 8;
+    if (count_36 > 0) {
+        data_38 = sub_5F8FF0(count_36, 0x10);
+        for (short i = 0; i < count_36; i++) {
+            fscanf_5FE1FC(f, " %hd %hd %hd %hd", &((T525Delta*)data_38)[i].id_00, &((T525Delta*)data_38)[i].x_08,
+                &((T525Delta*)data_38)[i].y_0a, &((T525Delta*)data_38)[i].frame_0c);
+        }
+    } else {
+        data_38 = 0;
+    }
+    if (field_40) {
+    ents_44 = (T525Ent*)sub_5F8FF0(count_60, 0x14);
+    for (short i = 0; i < count_60; i++) {
+        for (int j = 0; j < 3; j++)
+            ents_44[i].val[j] = -1;
+    }
+    for (short k = 0; k < ncues; k++) {
+        short facing, frame, snd;
+        if (fscanf_5FE1FC(f, "%hd %hd %hd", &facing, &frame, &snd) == -1)
+            continue;
+        if (prev == facing) {
+            n++;
+        } else {
+            n = 0;
+            prev = facing;
+        }
+        if (facing >= 0 && facing < count_60 && n < 3) {
+            ents_44[facing].pal[n] = pals[snd];
+            ents_44[facing].val[n] = frame;
+        }
+    }
+    } else {
+        ents_44 = 0;
+    }
+    return this;
+}
+
+// 0x5255B0 — destructor: free the loaded shape, the cue table and the
+// delta list.
+void __cdecl sub_5F90B0(char* p);                        // free
+class TSpriteRec_5255B0 : public C_cluster_525610 {
+public:
+    ~TSpriteRec_5255B0();
+};
+MATCH_FUNC(0x5255B0)
+TSpriteRec_5255B0::~TSpriteRec_5255B0()
+{
+    if (entry_1c && field_14) {
+        delete entry_1c;
+        field_14 = 0;
+    }
+    entry_1c = 0;
+    if (ents_44) {
+        sub_5F90B0((char*)ents_44);
+        ents_44 = 0;
+    }
+    if (data_38) {
+        sub_5F90B0((char*)data_38);
+        data_38 = 0;
+    }
+    table_18 = 0;
+}
+
 // 0x525610 — resolve the delta list's sprite indices against the loaded
 // sprite table (-1 = this record), then reset the lazy shape.
 MATCH_FUNC(0x525610)
@@ -78,6 +216,56 @@ void C_cluster_525610::Link_525610(C_cluster_525610** sprites)
         }
     }
     Set_525870((int)sprites);
+}
+
+// 0x525670 — save the record (the layout 0x525080 loads): palette refs are
+// written as their +0x0C ids (-1 none).
+void __cdecl sub_4BEBD0(int fd, void* p, int n);     // write n bytes to fd
+MATCH_FUNC(0x525670)
+void C_cluster_525610::Save_525670(int fd)
+{
+    int idx = -1;
+    if (pal_3c)
+        idx = *(short*)&pal_3c->color_c;
+    sub_4BEBD0(fd, name_48, 0x15);
+    sub_4BEBD0(fd, name_00, 0xd);
+    sub_4BEBD0(fd, &field_10, 4);
+    sub_4BEBD0(fd, &field_14, 1);
+    sub_4BEBD0(fd, &field_28, 1);
+    sub_4BEBD0(fd, &field_29, 1);
+    sub_4BEBD0(fd, &field_2a, 2);
+    sub_4BEBD0(fd, &field_2c, 1);
+    sub_4BEBD0(fd, &field_2e, 2);
+    sub_4BEBD0(fd, &field_30, 2);
+    sub_4BEBD0(fd, &field_32, 2);
+    sub_4BEBD0(fd, &field_34, 2);
+    sub_4BEBD0(fd, &count_36, 2);
+    sub_4BEBD0(fd, &idx, 2);
+    sub_4BEBD0(fd, &field_40, 1);
+    sub_4BEBD0(fd, &count_5e, 2);
+    sub_4BEBD0(fd, &count_60, 2);
+    sub_4BEBD0(fd, &field_64, 4);
+    sub_4BEBD0(fd, &field_68, 4);
+    sub_4BEBD0(fd, &field_6c, 4);
+    sub_4BEBD0(fd, &field_70, 1);
+    sub_4BEBD0(fd, &field_72, 2);
+    sub_4BEBD0(fd, &field_74, 1);
+    sub_4BEBD0(fd, &field_75, 1);
+    if (data_38)
+        sub_4BEBD0(fd, data_38, count_36 * 16);
+    if (field_40) {
+        for (int i = 0; i < count_60; i++) {
+            for (int j = 0; j < 3; j++) {
+                int k;
+                if (ents_44[i].pal[j])
+                    k = *(short*)&ents_44[i].pal[j]->color_c;
+                else
+                    k = -1;
+                sub_4BEBD0(fd, &ents_44[i].val[j], 2);
+                sub_4BEBD0(fd, &k, 2);
+            }
+        }
+    }
 }
 
 MATCH_FUNC(0x525870)
@@ -236,6 +424,9 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
 // Batch 12 tried (no change): no n temp, inverted early-return form, i outside
 // + return i, short frame_0c temp, pointer/char-offset forms of d, short i,
 // void* p temp for data_38, nested ifs, do-while loop.
+// Sweep 2: permute.py --types --loose best 35 -> 29 (count_36 >= 1, re-read
+// d->sprite_04, short sf), not exact and not kept.
+// Bucket CONST (docs/wip_analysis.md).
 WIP_FUNC(0x525D20)
 int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9)
 {
@@ -262,6 +453,193 @@ int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int
         return 1;
     }
 }
+
+// 0x525E50 — draw only the type-0x14 parts (children with +0x29 == 20, or
+// this record). The delta-list path returns the loop count (one shared i).
+MATCH_FUNC(0x525E50)
+char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area)
+{
+    int i;
+    if (frame >= count_60)
+        frame = 0;
+    if (count_36 > 0 && data_38 != 0) {
+        for (i = 0; i < count_36; i++) {
+            C_cluster_525610* c = ((T525Delta*)data_38)[i].sprite_04;
+            T525Delta* d = &((T525Delta*)data_38)[i];
+            if (c->field_29 == 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
+                c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
+        }
+    } else {
+        if (field_29 == 0x14)
+            Draw_525B00(frame, a2, x, y, pal, area, 0);
+        i = 1;
+    }
+    return i;
+}
+
+
+// 0x525F50 — draw the parts below type 0x14 except type `skip`.
+// WIP (5 lines): only the address operand order differs, [edx+ecx] vs ours
+// [ecx+edx] for data_38[i]; tried c/d order, i[p], p+i, a t temp.
+WIP_FUNC(0x525F50)
+char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char skip)
+{
+    int i;
+    if (frame >= count_60)
+        frame = 0;
+    if (count_36 > 0 && data_38 != 0) {
+        for (i = 0; i < count_36; i++) {
+            C_cluster_525610* c = ((T525Delta*)data_38)[i].sprite_04;
+            T525Delta* d = &((T525Delta*)data_38)[i];
+            if (c->field_29 != skip && c->field_29 < 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
+                c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
+        }
+    } else {
+        if (field_29 != skip && field_29 < 0x14)
+            Draw_525B00(frame, a2, x, y, pal, area, 0);
+        i = 1;
+    }
+    return i;
+}
+
+
+// 0x526350 — grow the (minx, miny, maxx, maxy) box by this record's frame
+// box at (ox, oy), mirrored when the facing maps to a flipped frame.
+// WIP (20 lines): mirrored branch only; original negs x0 in ecx then copies
+// to esi, ours negs in esi. Add order l,y0,r,y1 fixed the rest; tried swap
+// temp, ternaries, inverted test, in-place x0/x1.
+WIP_FUNC(0x526350)
+int C_cluster_525610::Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy)
+{
+    int frame;
+    if (a2 >= count_5e)
+        a2 = 0;
+    int mir = Frame_525A40(a1, a2, &frame);
+    int x0, y0, x1, y1;
+    if (!Box_526060(&x0, &y0, &x1, &y1, frame))
+        return 0;
+    int l, r;
+    if (mir) {
+        r = -x0;
+        l = -x1;
+    } else {
+        r = x1;
+        l = x0;
+    }
+    l += ox;
+    y0 += oy;
+    r += ox;
+    y1 += oy;
+    if (l < *minx)
+        *minx = l;
+    if (y0 < *miny)
+        *miny = y0;
+    if (r > *maxx)
+        *maxx = r;
+    if (y1 > *maxy)
+        *maxy = y1;
+    return 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x526430 — lowest +0x29 type over the delta children (20 if none), or
+// this record's type without a delta list.
+MATCH_FUNC(0x526430)
+unsigned char C_cluster_525610::MinType_526430()
+{
+    if (count_36 == 0)
+        return field_29;
+    unsigned char m = 0x14;
+    for (short i = 0; i < count_36; i++) {
+        unsigned char t = ((T525Delta*)data_38)[i].sprite_04->field_29;
+        if (t < m)
+            m = t;
+    }
+    return m;
+}
+
+
+
+
+// 0x526470 — hit test (x, y): inside the +0x2E..+0x34 box when one is set,
+// else the delta children (offset, frame rescaled) or this record (0x526550).
+MATCH_FUNC(0x526470)
+char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
+{
+    if (field_2e != 0 || field_32 != 0) {
+        if (field_30 != 0 || field_34 != 0) {
+            if (x >= field_2e && x <= field_32 && y >= field_30 && y <= field_34)
+                return 1;
+        }
+    }
+    if (count_36 > 0 && data_38 != 0) {
+        for (int i = 0; i < count_36; i++) {
+            C_cluster_525610* c = ((T525Delta*)data_38)[i].sprite_04;
+            T525Delta* d = &((T525Delta*)data_38)[i];
+            int sf = c->count_60 * frame / count_60;
+            if (c->Hit_526550(x - d->x_08, y - d->y_0a, sf, a4))
+                return 1;
+        }
+        return 0;
+    }
+    return Hit_526550(x, y, frame, a4);
+}
+
+
+
+
+
 
 // 0x526710 — new the sprite player for this record: the animated one
 // (0x2C bytes, 0x41B020) when +0x70 bit0 is set, else the static one (0x18

@@ -11,7 +11,13 @@ public:
     void Init_40AAA0();
 };
 
+class T40A480 {
+public:
+    void Ctor_40A480(int a1, int a2);
+};
+
 class C_vt6295D8 {
 public:
+    C_vt6295D8* Ctor_54FD40(int a1, int a2);
     void Init_54FE50();
 };

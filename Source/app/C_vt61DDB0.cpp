@@ -71,6 +71,9 @@ void S41A740::M_41A740(int a1)
 // the search and emits the insert-position loop unrotated (jmp back) with the
 // bump-count block after it; ours rotates it (tried for/while/goto/inline
 // find helper shapes).
+// Sweep 2: permuter --loose --types no gain; `for (n = *link; ...)` second
+// loop, break-in-body loops, `goto found` with the bump after the insert: no.
+// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x41A760)
 void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5)
 {

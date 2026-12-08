@@ -7,14 +7,22 @@
 class C_cluster_472AA0 {
 public:
     char pad_00[4];
-    int field_4;                  // +0x04
-    int field_8;                  // +0x08
-    int field_C;                  // +0x0C
-    int field_10;                 // +0x10
+    int field_4;                  // +0x04 command-name count
+    int field_8;                  // +0x08 hotkey row count
+    int** field_C;                // +0x0C row block table (12-byte cells)
+    int* field_10;                // +0x10 per-row cell counts
     char* field_14;               // +0x14 player-name buffer
-    int field_18;                 // +0x18
+    int* field_18;                // +0x18 command-name id table
 
     char Hook_472B20(int a1, int a2);   // load player HKI data into +0x14
     void M_472B00();
     C_cluster_472AA0* Init_472AA0(int a1, int a2);
+    char Load_472C10(int fd);
+    char Save_472CC0(int unused, char* prefix);
+    char Save_472D40(int fd);
+    void Free_472DE0();
+    // grid helpers matched in game/C_global_6645C4.cpp (same object)
+    bool M_473200(int a1, int a2);
+    void M_4732B0(int a1);
+    bool M_4732E0(int a1, int a2);
 };

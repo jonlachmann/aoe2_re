@@ -6,8 +6,8 @@
 
 class C_cluster_4BE650 {
 public:
-    void method_000();  // sub_4BE650 [lifted]
+    void method_000();  // sub_4BE650 [matched] — Source/ui/free_ui.cpp
     void method_001();  // sub_556D50 [lifted]
-    void method_002();  // sub_5C9B90 [lifted]
-    void method_003();  // sub_5C9DC0 [lifted]
+    void method_002();  // sub_5C9B90 [matched] — Source/sim/C_vt62C1E0.cpp
+    void method_003();  // sub_5C9DC0 [matched] — Source/sim/C_vt62C1E0.cpp
 };

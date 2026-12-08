@@ -1,5 +1,7 @@
 #include "C_cluster_520CE0.hpp"
 #include "sim/C_cluster_5207B0.hpp"
+#include "sim/C_cluster_5200F0.hpp"
+#include <string.h>
 #pragma intrinsic(memset)
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
@@ -17,6 +19,78 @@ typedef int (__cdecl *Sprintf3)(char*, char*, char*);
 typedef int (__cdecl *Sprintf4)(char*, char*, char*, char*);
 typedef int (__cdecl *Sprintf5)(char*, char*, char*, char*, char*);
 
+extern "C" int cv_ui_520cc0;
+extern "C" int cv_ui_520dd0;
+extern "C" int cv_ui_520e10;
+extern "C" int cv_ui_520e50;
+extern "C" int cv_ui_520e90;
+extern "C" int cv_ui_520ed0;
+
+// 0x520CC0 — sound manager constructor: store a1/a2, then full reset. Written
+// as a this-returning method so the address suffix names it (header also
+// declares the real ctor for `new` in 0x41E070).
+MATCH_FUNC(0x520CC0)
+C_cluster_520CE0* C_cluster_520CE0::Init_520CC0(int a1, int a2)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_520cc0;
+#endif
+    field_c = a1;
+    field_4 = a2;
+    M_520D20();
+    return this;
+}
+
+MATCH_FUNC(0x520DD0)
+void C_cluster_520CE0::CopyName_520DD0(char* a1)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_520dd0;
+#endif
+    if (a1)
+        strcpy(name_84, a1);
+}
+
+MATCH_FUNC(0x520E10)
+void C_cluster_520CE0::CopyName_520E10(char* a1)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_520e10;
+#endif
+    if (a1)
+        strcpy(name_188, a1);
+}
+
+MATCH_FUNC(0x520E50)
+void C_cluster_520CE0::CopyName_520E50(char* a1)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_520e50;
+#endif
+    if (a1)
+        strcpy(name_28c, a1);
+}
+
+MATCH_FUNC(0x520E90)
+void C_cluster_520CE0::CopyName_520E90(char* a1)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_520e90;
+#endif
+    if (a1)
+        strcpy(name_390, a1);
+}
+
+MATCH_FUNC(0x520ED0)
+void C_cluster_520CE0::CopyName_520ED0(char* a1)
+{
+#ifdef MATCHED_NATIVE
+    ++cv_ui_520ed0;
+#endif
+    if (a1)
+        strcpy(name_494, a1);
+}
+
 extern "C" int cv_ui_520f50;
 extern "C" int cv_ui_521090;
 
@@ -33,6 +107,40 @@ MATCH_FUNC(0x520F60)
 int C_cluster_520CE0::M_520F60()
 {
     return field_59c++;
+}
+
+// 0x520FB0 — list the playing sounds: for each +0x7C record whose buffer
+// reports playing/looping, copy its name into names (0x104 stride) and its
+// streamed position into pos; stops after max entries. Returns the count.
+// WIP (38 diff lines): the early `return 0` is laid out at the end (orig: inline
+// right after the test, before the late ebx/esi/edi pushes) and the param copies
+// (out, dst) are stored before the loop-entry test instead of after it.
+// Tried: n local vs field_7c retest, decl placement, copies inside the loop,
+// for-loop form, compare spellings, permute.py --pragmas (no exact form).
+WIP_FUNC(0x520FB0)
+int C_cluster_520CE0::M_520FB0(int max, char* names, int* pos)
+{
+    if (!field_7c || max < 0)
+        return 0;
+    int count = 0;
+    unsigned long status = 0;
+    int* out = pos;
+    char* dst = names;
+    T5210D0Node* n = field_7c;
+    while (n) {
+        T5210D0Node* next = n->next_4;
+        if (n->rec_8 && n->rec_8->dsbuf_258
+            && ((TDSoundBuf*)n->rec_8->dsbuf_258)->lpVtbl->GetStatus((TDSoundBuf*)n->rec_8->dsbuf_258, &status) == 0
+            && (status & 5)) {
+            strcpy(dst, n->rec_8->name_8);
+            dst += 0x104;
+            *out++ = n->rec_8->pos_21c;
+            if (++count >= max)
+                break;
+        }
+        n = next;
+    }
+    return count;
 }
 
 MATCH_FUNC(0x521090)
@@ -206,6 +314,10 @@ void C_cluster_520CE0::M_5214E0()
 // (batch 12): one shared tail after if/else, goto into the first branch's
 // tail, an ok flag, early returns, inverted Find_5219E0 test: VC6 always puts
 // the 5A0 path inline before the tail.
+// Sweep 2: goto-into-tail placed after the 5A4 return (both label orders), a
+// trailing `success:` label, if/else-if, `while` for the 5A0 test, early
+// `field_0 != 0` return: all keep the 5A0 path inline before the tail.
+// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x521470)
 int C_cluster_520CE0::M_521470(int a1)
 {
@@ -255,10 +367,13 @@ int C_cluster_520CE0::Find_5219E0(int a2)
 }
 
 
-extern int __stdcall sub_5EDA60(int* a1);                          // mp3 decoder open
-extern void __stdcall sub_5F08B0(void* a1);
-extern void __stdcall sub_5EDCC0(int a1, void* a2);
-extern int __stdcall sub_5EE200(int a1, int a2, int a3);
+extern int __cdecl sub_5FDADE(int fd, void* buf, int n);           // _read
+extern int __cdecl sub_5FDFB5(int fd, int off, int origin);        // _lseek
+extern int __cdecl sub_5FFF63(int fd);
+extern void __stdcall sub_5F0880(int a1);
+extern void __stdcall sub_5EE620(int dec);
+extern int __stdcall sub_5EF7A0(int dec, void* buf);
+extern void __stdcall sub_5F0810(int a1, void* a2, int a3);
 
 // IDirectSound at +0x70: slot 3 (+0x0C) is CreateSoundBuffer.
 struct T522920DSVtbl {
@@ -269,19 +384,452 @@ struct T522920DS {
     T522920DSVtbl* vt;
 };
 
+// mp3 decoder handle (+0x29C) as seen by 0x5221D0 / 0x522640.
+struct T522Mp3Info {
+    char pad_00[8];
+    unsigned long frame_8;        // +0x08 decoded frame bytes
+    int bytes_c;                  // +0x0C bytes per sample
+    int stereo_10;                // +0x10
+    unsigned long rate_14;        // +0x14
+};
+struct T522Mp3In { char pad_00[0x14]; int h_14; };
+struct T522Mp3Dec {
+    int pad_00;
+    T522Mp3In* in_4;              // +0x04 input stream
+    char pad_08[0x14 - 8];
+    T522Mp3Info* info_14;         // +0x14
+};
+struct T5223E0Hdr {
+    char riff_0[4];
+    unsigned long riffSize_4;
+    char wave_8[4];
+    char fmt_c[4];
+    unsigned long fmtSize_10;
+    unsigned short tag_14;
+    unsigned short channels_16;
+    unsigned long rate_18;
+    unsigned long avg_1c;
+    unsigned short align_20;
+    unsigned short bits_22;
+    char data_24[4];
+    unsigned long dataSize_28;
+};
+extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);           // _open
+extern int __cdecl sub_5FDA2B(int a1);                             // _close
+extern int __cdecl sub_5FDFA4(int fd);                             // _tell
+extern int __cdecl sub_5FF7F0(const char* a, const char* b, int n); // strncmp
+extern int __stdcall sub_5EDA60(int* a1);
+extern void __stdcall sub_5F08B0(void* a1);
+extern void __stdcall sub_5EDCC0(int a1, void* a2);
+extern int __stdcall sub_5EE200(int a1, int a2, int a3);
+extern int __stdcall sub_5EE380(int dec);
+extern void __stdcall sub_5F0190(int dec);
+extern void __stdcall sub_5EE2F0(int dec);
+
+#ifdef MATCHED_NATIVE
+#define TRACE_NOP_5221D0
+#define TRACE_INT3_5221D0 ;
+#else
+#define TRACE_NOP_5221D0 __asm nop
+#define TRACE_INT3_5221D0 __asm int 3
+#endif
+#pragma intrinsic(memcpy)
+
+// 0x521DC0 — refill streaming half 0 (+0x280/+0x288) of rec's buffer: lock
+// it, pre-fill silence (0x522190), then unless the lock came up short or the
+// data already ended, decode mp3 frames (0x5221D0) or read the next wav data;
+// hitting the end records it in +0x22C/+0x230/+0x240. 1 when refilled.
+// WIP (bucket LAYOUT): the short-lock unlock+return-0 block is placed at the
+// end (orig: inline, the lock failure jumps into its epilogue), and the first
+// partial-read block is register-allocated differently so the second one is
+// not cross-jumped into it (orig shares the _read call). Tried: lock-wrapped
+// if/else forms, `size > n`, single-`left` form (merges both B blocks but not
+// the layout), permute.py --pragmas (best "s" 145 vs 186).
+WIP_FUNC(0x521DC0)
+int C_cluster_520CE0::M_521DC0(T5210D0Rec* rec)
+{
+    void* p;
+    unsigned long n;
+    if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half0Off_280, rec->half0Size_288, &p, &n, 0, 0, 0) != 0)
+        return 0;
+    M_522190(rec, p, n);
+    if (n < (unsigned long)rec->half0Size_288 || rec->eof_22c) {
+        ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+        return 0;
+    }
+    if (rec->mp3_298) {
+        M_5221D0(rec, p, n, 1);
+    } else if (rec->read_228 == 0) {
+        if (rec->dataSize_224 < rec->half0Size_288) {
+            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+            rec->eof_22c = 1;
+            rec->eofHalf_230 = 1;
+            rec->endPos_240 = rec->half0Off_280 + r;
+        } else {
+            int r = sub_5FDADE(rec->fh_214, p, rec->half0Size_288);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+        }
+    } else if (rec->dataSize_224 - rec->read_228 < rec->half0Size_288) {
+            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224 - rec->read_228);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+            rec->eof_22c = 1;
+            rec->eofHalf_230 = 1;
+            rec->endPos_240 = rec->half0Off_280 + r;
+    } else {
+            int r = sub_5FDADE(rec->fh_214, p, rec->half0Size_288);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+    }
+    ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+    return 1;
+}
+
+// 0x521F30 — the same refill for streaming half 1 (+0x28C/+0x294).
+// WIP: same two layout misses as 0x521DC0 (shared source shape).
+WIP_FUNC(0x521F30)
+int C_cluster_520CE0::M_521F30(T5210D0Rec* rec)
+{
+    void* p;
+    unsigned long n;
+    if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half1Off_28c, rec->half1Size_294, &p, &n, 0, 0, 0) != 0)
+        return 0;
+    M_522190(rec, p, n);
+    if (n < (unsigned long)rec->half1Size_294 || rec->eof_22c) {
+        ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+        return 0;
+    }
+    if (rec->mp3_298) {
+        M_5221D0(rec, p, n, 2);
+    } else if (rec->read_228 == 0) {
+        if (rec->dataSize_224 < rec->half1Size_294) {
+            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+            rec->eof_22c = 1;
+            rec->eofHalf_230 = 2;
+            rec->endPos_240 = rec->half1Off_28c + r;
+        } else {
+            int r = sub_5FDADE(rec->fh_214, p, rec->half1Size_294);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+        }
+    } else if (rec->dataSize_224 - rec->read_228 < rec->half1Size_294) {
+            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224 - rec->read_228);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+            rec->eof_22c = 1;
+            rec->eofHalf_230 = 2;
+            rec->endPos_240 = rec->half1Off_28c + r;
+    } else {
+            int r = sub_5FDADE(rec->fh_214, p, rec->half1Size_294);
+            if (r < 0)
+                r = 0;
+            rec->read_228 += r;
+    }
+    ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+    return 1;
+}
+
+// 0x5220B0 — rewind rec (not for flag-1 records): seek the file back to the
+// data start (mp3: to 0, reset the decoder and clear its work buffers),
+// then clear the streamed count and end flag.
+MATCH_FUNC(0x5220B0)
+int C_cluster_520CE0::M_5220B0(T5210D0Rec* rec)
+{
+    if (!rec)
+        return 0;
+    if (rec->field_4 & 1)
+        return 0;
+    if (rec->mp3_298) {
+        if (sub_5FDFB5(rec->fh_214, 0, 0) == -1)
+            return 0;
+        if (rec->dec_29c)
+            sub_5F0880(*(int*)(*(int*)(rec->dec_29c + 4) + 0x14));
+        if (rec->buf_2cc)
+            memset(rec->buf_2cc, 0, 0x1000);
+        if (rec->buf_2cc)
+            memset(rec->buf_2d0, 0, 0x1200);
+        sub_5EE620(rec->dec_29c);
+    } else {
+        if (sub_5FDFB5(rec->fh_214, rec->dataStart_220, 0) == -1)
+            return 0;
+    }
+    rec->read_228 = 0;
+    rec->eof_22c = 0;
+    return 1;
+}
+
+// 0x522190 — fill n bytes at p with silence for rec's format (0x80 for
+// 8-bit samples, else 0).
+MATCH_FUNC(0x522190)
+int C_cluster_520CE0::M_522190(T5210D0Rec* rec, void* p, unsigned long n)
+{
+    if (!rec)
+        return 0;
+    if (rec->bits_26a == 8)
+        memset(p, 0x80, n);
+    else
+        memset(p, 0, n);
+    return 1;
+}
+
+// 0x5221D0 — decode mp3 frames into a locked buffer half: until +0x2DC
+// frames are done, read the next 0x1000 file bytes (0x522370) into the
+// decoder and decode frames (0x5223C0) into p while it reports ok/need-more
+// (0, -600); -0x202 hits a debug break. End of file records the end in
+// +0x22C/+0x230/+0x240 (half 1 or 2) and returns 0; a missing decoder
+// stream returns 0; otherwise 1.
+MATCH_FUNC(0x5221D0)
+int C_cluster_520CE0::M_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half)
+{
+    if (!rec)
+        return 0;
+    if (!p)
+        return 0;
+    char* dst = (char*)p;
+    int done = 0;
+    int written = 0;
+    while (done < rec->frames_2dc) {
+        int r = M_522370(rec);
+        if (r <= 0) {
+            rec->eof_22c = 1;
+            if (half == 1) {
+                rec->eofHalf_230 = 1;
+                rec->endPos_240 = rec->half0Off_280 + written;
+                return 0;
+            }
+            rec->eofHalf_230 = 2;
+            rec->endPos_240 = rec->half1Off_28c + written;
+            return 0;
+        }
+        T522Mp3Dec* d = (T522Mp3Dec*)rec->dec_29c;
+        if (!d || !d->in_4 || !d->in_4->h_14 || !rec->buf_2cc)
+            return 0;
+        sub_5F0810(d->in_4->h_14, rec->buf_2cc, r);
+        int rc = 0;
+        while ((rc == 0 || rc == -600) && done < rec->frames_2dc) {
+            rc = M_5223C0(rec, rec->buf_2d0);
+            if (rc == 0 || rc == -600) {
+                memcpy(dst, rec->buf_2d0, ((T522Mp3Dec*)rec->dec_29c)->info_14->frame_8);
+                written += ((T522Mp3Dec*)rec->dec_29c)->info_14->frame_8;
+                dst += ((T522Mp3Dec*)rec->dec_29c)->info_14->frame_8;
+                done++;
+            }
+            if (rc == -0x202)
+                TRACE_INT3_5221D0
+        }
+        TRACE_NOP_5221D0
+    }
+    return 1;
+}
+
+// 0x522370 — read the next 0x1000 bytes of rec's file into +0x2CC, adding
+// them to +0x21C; at end of file run 0x5FFF63 on the handle. Bytes read.
+MATCH_FUNC(0x522370)
+int C_cluster_520CE0::M_522370(T5210D0Rec* rec)
+{
+    int r = sub_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
+    if (r != -1) {
+        rec->pos_21c += r;
+        if (r != 0)
+            return r;
+        sub_5FFF63(rec->fh_214);
+    }
+    return 0;
+}
+
+// 0x5223C0 — decode the next frame of rec's mp3 into buf.
+MATCH_FUNC(0x5223C0)
+int C_cluster_520CE0::M_5223C0(T5210D0Rec* rec, void* buf)
+{
+    return sub_5EF7A0(rec->dec_29c, buf);
+}
+
+
+// 0x5223E0 — open a wav record: _open the path into +0x214 and read the
+// 0x2C-byte RIFF header (an open failure falls through with the header
+// unread: original bug), require "RIFF" and PCM, skip a "fact" chunk before
+// "data", copy the WAVEFORMATEX to +0x25C, size the buffer to +0x78 seconds
+// (even), CreateSoundBuffer on +0x70, then record the data start/size and
+// split the buffer into the two streaming halves.
+// WIP (19 diff lines): only the three "fact"-skip _read calls rotate their
+// scratch registers by one (orig fh/addr in edx/ecx, ecx/eax, eax/edx; ours
+// start at ecx/eax). Tried: inverted fact test, permute.py --climb 6 (no gain).
+WIP_FUNC(0x5223E0)
+int C_cluster_520CE0::M_5223E0(T5210D0Rec* rec)
+{
+    T5223E0Hdr hdr;
+    rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
+    if (rec->fh_214 != -1 && sub_5FDADE(rec->fh_214, &hdr, 0x2c) <= 0) {
+        sub_5FDA2B(rec->fh_214);
+        return 0;
+    }
+    if (sub_5FF7F0(hdr.riff_0, "RIFF", 4) != 0 || hdr.tag_14 != 1)
+        goto fail;
+    if (sub_5FF7F0(hdr.data_24, "data", 4) != 0) {
+        if (sub_5FF7F0(hdr.data_24, "fact", 4) != 0)
+            goto fail;
+        sub_5FDADE(rec->fh_214, &hdr.dataSize_28, 4);
+        sub_5FDADE(rec->fh_214, hdr.data_24, 4);
+        sub_5FDADE(rec->fh_214, &hdr.dataSize_28, 4);
+    }
+    rec->tag_25c = hdr.tag_14;
+    rec->channels_25e = hdr.channels_16;
+    rec->rate_260 = hdr.rate_18;
+    rec->avg_264 = hdr.avg_1c;
+    rec->align_268 = hdr.align_20;
+    rec->bits_26a = hdr.bits_22;
+    rec->cbSize_26c = 0;
+    rec->flags_248 = 0x10108;
+    rec->desc_244 = 0x14;
+    rec->bufBytes_24c = field_78 * hdr.avg_1c;
+    rec->wfx_254 = &rec->tag_25c;
+    rec->reserved_250 = 0;
+    while (rec->bufBytes_24c & 1)
+        rec->bufBytes_24c++;
+    if (((T522920DS*)field_70)->vt->CreateSoundBuffer((T522920DS*)field_70, &rec->desc_244, &rec->dsbuf_258, 0) != 0)
+        return 0;
+    rec->dataStart_220 = sub_5FDFA4(rec->fh_214);
+    rec->dataSize_224 = hdr.dataSize_28;
+    rec->bufSize_234 = rec->bufBytes_24c;
+    rec->field_278 = rec->bufBytes_24c;
+    rec->field_27c = rec->bufBytes_24c;
+    rec->field_23c = 0;
+    rec->endPos_240 = 0;
+    rec->field_270 = 0;
+    rec->half0Off_280 = 0;
+    rec->read_228 = 0;
+    rec->halfSize_238 = rec->bufBytes_24c >> 1;
+    rec->field_274 = rec->bufBytes_24c >> 1;
+    rec->half0End_284 = (rec->bufBytes_24c >> 1) - 1;
+    rec->half0Size_288 = rec->bufBytes_24c >> 1;
+    rec->half1Off_28c = rec->bufBytes_24c >> 1;
+    rec->half1End_290 = rec->bufBytes_24c - 1;
+    rec->half1Size_294 = rec->bufBytes_24c >> 1;
+    return 1;
+fail:
+    sub_5FDA2B(rec->fh_214);
+    return 0;
+}
+
+// 0x522640 — prime an mp3 record: open the decoder on +0x29C, read its info
+// block, seek and probe it, feed the first 0x1000 file bytes and decode one
+// frame; derive the WAVEFORMATEX (16-bit-style from the stream info), size
+// the buffer to +0x78 seconds rounded to an even frame count, split it into
+// the two streaming halves (frames per half at +0x2DC/+0x2E0), rewind the
+// file and reset/close the probe decoder. 0 on any decoder failure.
+MATCH_FUNC(0x522640)
+int C_cluster_520CE0::M_522640(T5210D0Rec* rec)
+{
+    if (!rec)
+        return 0;
+    if (sub_5EDA60(&rec->dec_29c) != 0)
+        return 0;
+    sub_5F08B0(rec->info_2a0);
+    sub_5EDCC0(rec->dec_29c, rec->info_2a0);
+    if (rec->dec_29c == 0) {
+        sub_5F0190(0);
+        return 0;
+    }
+    if (sub_5EE200(rec->dec_29c, 0, -1) != 0) {
+        sub_5F0190(rec->dec_29c);
+        return 0;
+    }
+    if (sub_5EE380(rec->dec_29c) != 0) {
+        sub_5F0190(rec->dec_29c);
+        return 0;
+    }
+    int r = sub_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
+    if (r <= 0) {
+        sub_5F0190(rec->dec_29c);
+        return 0;
+    }
+    sub_5F0810(((T522Mp3Dec*)rec->dec_29c)->in_4->h_14, rec->buf_2cc, r);
+    if (sub_5EF7A0(rec->dec_29c, rec->buf_2d0) == 0)
+        rec->rate_260 = 0;
+    rec->tag_25c = 1;
+    rec->channels_25e = (((T522Mp3Dec*)rec->dec_29c)->info_14->stereo_10 != 0) + 1;
+    rec->rate_260 = ((T522Mp3Dec*)rec->dec_29c)->info_14->rate_14;
+    T522Mp3Dec* d = (T522Mp3Dec*)rec->dec_29c;
+    rec->bits_26a = (unsigned short)((short)d->info_14->bytes_c << 3);
+    rec->avg_264 = d->info_14->bytes_c * rec->rate_260 * rec->channels_25e;
+    rec->cbSize_26c = 0;
+    rec->align_268 = (unsigned short)((int)(rec->bits_26a * rec->channels_25e) / 8);
+    rec->desc_244 = 0x14;
+    rec->flags_248 = 0x10108;
+    rec->bufBytes_24c = field_78 * rec->avg_264;
+    rec->reserved_250 = 0;
+    rec->wfx_254 = &rec->tag_25c;
+    int q = rec->bufBytes_24c / d->info_14->frame_8;
+    while (q % 2 != 0)
+        q++;
+    rec->bufBytes_24c = d->info_14->frame_8 * q;
+    rec->dataStart_220 = 0;
+    rec->dataSize_224 = 0;
+    rec->bufSize_234 = rec->bufBytes_24c;
+    rec->field_23c = 0;
+    rec->endPos_240 = 0;
+    rec->field_270 = 0;
+    rec->field_278 = rec->bufBytes_24c;
+    rec->field_27c = rec->bufBytes_24c;
+    rec->half0Off_280 = 0;
+    rec->halfSize_238 = rec->bufBytes_24c >> 1;
+    rec->field_274 = rec->bufBytes_24c >> 1;
+    rec->half0End_284 = (rec->bufBytes_24c >> 1) - 1;
+    rec->half0Size_288 = rec->bufBytes_24c >> 1;
+    rec->half1Off_28c = rec->bufBytes_24c >> 1;
+    rec->half1End_290 = rec->bufBytes_24c - 1;
+    rec->half1Size_294 = rec->bufBytes_24c >> 1;
+    rec->read_228 = 0;
+    rec->frame_2d4 = d->info_14->frame_8;
+    rec->frameCount_2d8 = q;
+    rec->frames_2dc = (rec->bufBytes_24c >> 1) / d->info_14->frame_8;
+    rec->frames_2e0 = (rec->bufBytes_24c >> 1) / d->info_14->frame_8;
+    sub_5FDFB5(rec->fh_214, 0, 0);
+    sub_5F0880(((T522Mp3Dec*)rec->dec_29c)->in_4->h_14);
+    sub_5EE620(rec->dec_29c);
+    sub_5EE2F0(rec->dec_29c);
+    sub_5F0190(rec->dec_29c);
+    return 1;
+}
+
+extern int __stdcall sub_5EDA60(int* a1);                          // mp3 decoder open
+extern void __stdcall sub_5F08B0(void* a1);
+extern void __stdcall sub_5EDCC0(int a1, void* a2);
+extern int __stdcall sub_5EE200(int a1, int a2, int a3);
+
+
+// A trace macro in the original compiled to a lone `nop` per switch case.
+#ifdef MATCHED_NATIVE
+#define TRACE_NOP_522920
+#else
+#define TRACE_NOP_522920 __asm nop
+#endif
+
 // 0x522920 — open an mp3 record: _open(path, _O_BINARY) into +0x214, allocate
 // and clear the 0x1000/0x1200 work buffers, prime it through 0x522640, open
 // the decoder on +0x29C (0x5EDA60), read its info block (0x5F08B0/0x5EDCC0)
 // and seek (0x5EE200); either failure frees both buffers. Then set the
 // DSBUFFERDESC flags 0x10188 and CreateSoundBuffer(+0x244, +0x258); 1 on
 // success, 0 for every HRESULT failure.
-// PROBABLY NOT IN PLAIN C++: every error case (and default) of the switch is a
-// lone `nop` before its own epilogue, and the function has an ebp frame with
-// `this` spilled to [ebp-4]; both come from an `__asm nop` per case (a trace
-// macro). With `__asm nop` in each case and in default this exact body is
-// byte-exact (verified, break or return 0 alike); the plain C++ stand-in
-// below drops the nops/frame and folds the cases.
-WIP_FUNC(0x522920)
+// Every error case (and default) of the switch is a lone `nop` before its own
+// epilogue, and the function has an ebp frame with `this` spilled to
+// [ebp-4]: both come from an `__asm nop` per case (a trace macro in the
+// original), reproduced by TRACE_NOP_522920 (empty under MATCHED_NATIVE).
+// `__asm nop` without braces runs to end of line, so `break` must be on the
+// next line.
+MATCH_FUNC(0x522920)
 int C_cluster_520CE0::M_522920(T5210D0Rec* rec)
 {
     rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
@@ -322,39 +870,56 @@ int C_cluster_520CE0::M_522920(T5210D0Rec* rec)
     switch (hr)
     {
         case 0x80004002:          // case order = original body order
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x80004001:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x80004005:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x80040110:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x8007000E:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x8878001E:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x8878000A:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x80070057:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x88780032:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x88780082:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x88780064:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x88780096:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x88780078:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x887800A0:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x88780046:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
         case 0x887800AA:
-            break;           // original: __asm nop
+            TRACE_NOP_522920
+            break;
     default:
-        break;               // original: __asm nop
+        TRACE_NOP_522920
+        break;
     }
     return 0;
 }
@@ -556,7 +1121,7 @@ void C_cluster_520CE0::M_520D20()
 }
 #pragma function(memset)
 
-extern void __stdcall sub_5EE380(int a1);
+extern int __stdcall sub_5EE380(int a1);
 
 // 0x5215F0 — one-argument activation of a found entry. Gate on +0x00; resolve
 // Find_5219B0 then Find_5219E0; the first hit (t) drives its +0x4C subobject's
@@ -605,7 +1170,7 @@ int C_cluster_520CE0::M_5215F0(int a1)
             *(T5217F0Sub**)(obj + 0x258), field_5ac);
         (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_34(
             *(T5217F0Sub**)(obj + 0x258), *(int*)(obj + 0x280));
-        M_521DC0(obj);
+        M_521DC0((T5210D0Rec*)obj);
         *(int*)(obj + 0x23c) = *(int*)(obj + 0x28c);
         (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_30(
             *(T5217F0Sub**)(obj + 0x258), 0, 0, 1);

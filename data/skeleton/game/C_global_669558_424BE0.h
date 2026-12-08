@@ -15,7 +15,7 @@ public:
     void method_006();  // sub_42D280 [lifted]
     void method_007();  // sub_42D320 [lifted]
     void method_008();  // sub_433800 [lifted]
-    void method_009();  // sub_437C40 [lifted]
-    void method_010();  // sub_438EB0 [lifted]
+    void method_009();  // sub_437C40 [matched] — Source/ui/C_vt6251E4.cpp
+    void method_010();  // sub_438EB0 [matched] — Source/game/C_cluster_438ED0.cpp
     void method_011();  // sub_439CB0 [matched] — Source/game/C_global_669558.cpp
 };

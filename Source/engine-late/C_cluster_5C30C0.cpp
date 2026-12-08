@@ -19,12 +19,19 @@ C_cluster_5C30C0* C_cluster_5C30C0::Init_5D0370(ScorePlayer5C30C0* owner)
 // 0x5D0620 — group the +0x04 nodes by +0x2C and settle +0x10: 1 when every
 // group holds a kind-1 node, 2 when a group without one has kind-2 nodes and
 // all its nodes are kind 2 or 3 (the kind-3 count runs across groups).
-// WIP: one branch differs: the original's unmarked-node search loops back
-// with `n = next; if (!n) goto done; jmp <mark test>` (4 bytes longer); ours
-// jumps back to the loop's top `n` test. Tried for+break+if(!n) (adds a found-
-// path check and drops the dead inner guard), &&-condition search, rotated
-// while/for(;;)/goto loops (rotate the outer loop), deref before the check.
-WIP_FUNC(0x5D0620)
+// The unmarked-node search is an inline helper returning a found flag (n by
+// reference): VC6 rotates its loop, threads the `return 0` exit straight to
+// `done`, and keeps the (dead) `n == 0` check after groups++ because it
+// can't prove n non-null on the `return 1` path. Written inline as a goto/for
+// search the loop stays unrotated.
+static inline int FindUnmarked_5D0620(ScoreNode5C30C0*& n)
+{
+    for (; n; n = n->next_30)
+        if (!n->mark_2f)
+            return 1;
+    return 0;
+}
+MATCH_FUNC(0x5D0620)
 void C_cluster_5C30C0::Check_5D0620()
 {
     int k3 = 0;
@@ -39,11 +46,9 @@ void C_cluster_5C30C0::Check_5D0620()
         n = n->next_30;
     } while (n);
     for (;;) {
-        for (n = head_4; n; n = n->next_30)
-            if (!n->mark_2f)
-                goto found;
-        goto done;
-    found:
+        n = head_4;
+        if (!FindUnmarked_5D0620(n))
+            goto done;
         unsigned int grp = n->group_2c;
         groups++;
         if (n == 0)
@@ -131,6 +136,465 @@ void C_cluster_5C30C0::Update_5D07A0(ScoreItem5C30C0* it)
     }
 }
 
+// 0x5D08E0..0x5D1170 — victory-condition handlers dispatched by the vslot-1
+// switch 0x5D0820 on the node type; each settles node->kind_2e.
+
+// 0x5D08E0 — object condition: the target object (+0x28) must end up owned by
+// this player (or an allied-victory ally); it fails once the object dies.
+MATCH_FUNC(0x5D08E0)
+void C_cluster_5C30C0::Destroy_5D08E0(ScoreNode5C30C0* n)
+{
+    ScoreObj5C30C0* o = n->obj_28;
+    if (o == 0)
+        return;
+    if (o->state > 2) {
+        n->obj_28 = 0;
+        if (n->kind_2e == 0)
+            n->kind_2e = 1;
+        return;
+    }
+    if (n->kind_2e == 0) {
+        if (o->owner == owner_C
+            || (n->allied_2d && owner_C->allied_victory
+                && owner_C->diplomacy[o->owner->id] == 0
+                && o->owner->diplomacy[owner_C->id] == 0
+                && o->owner->allied_victory))
+            n->kind_2e = 2;
+    } else if (n->kind_2e == 2) {
+        if (o->owner != owner_C
+            && (!n->allied_2d || owner_C->diplomacy[o->owner->id] != 0))
+            n->kind_2e = 0;
+    }
+}
+
+// 0x5D09A0 — own at least +0x1C live units of type +0x04 (allies count when
+// +0x2D and allied victory are set).
+MATCH_FUNC(0x5D09A0)
+void C_cluster_5C30C0::Count_5D09A0(ScoreNode5C30C0* n)
+{
+    ScorePlayer5C30C0* me = owner_C;
+    int cnt = 0;
+    ScoreObjList5C30C0* l = me->objects;
+    ScoreObj5C30C0** objs = l->objs;
+    int count = l->count;
+    int j;
+    for (j = 0; j < count; j++) {
+        ScoreObj5C30C0* o = objs[j];
+        if (o->master->id == n->obj_type && o->state == 2)
+            cnt++;
+    }
+    if (n->allied_2d && me->allied_victory) {
+        ScoreWorld5C30C0* w = me->world;
+        ScorePlayer5C30C0** pl = w->players;
+        int np = w->num_players;
+        for (int i = 1; i < np; i++) {
+            if (me->diplomacy[i] == 0) {
+                ScorePlayer5C30C0* p = pl[i];
+                if (p->diplomacy[me->id] == 0 && i != me->id && p->allied_victory) {
+                    l = p->objects;
+                    objs = l->objs;
+                    count = l->count;
+                    for (j = 0; j < count; j++) {
+                        ScoreObj5C30C0* o = objs[j];
+                        if (o->master->id == n->obj_type && o->state == 2)
+                            cnt++;
+                    }
+                }
+            }
+        }
+    }
+    if (cnt >= n->amount_1c)
+        n->kind_2e = 2;
+    else
+        n->kind_2e = 0;
+}
+
+// 0x5D0AC0 — as 0x5D09A0, counting only units inside the +0x0C..+0x18 area.
+MATCH_FUNC(0x5D0AC0)
+void C_cluster_5C30C0::CountArea_5D0AC0(ScoreNode5C30C0* n)
+{
+    int cnt = 0;
+    ScorePlayer5C30C0* me = owner_C;
+    ScoreObjList5C30C0* l = me->objects;
+    ScoreObj5C30C0** objs = l->objs;
+    int count = l->count;
+    int j;
+    for (j = 0; j < count; j++) {
+        ScoreObj5C30C0* o = objs[j];
+        if (o->master->id == n->obj_type && o->state == 2
+            && o->x >= n->x0 && o->x <= n->x1 && o->y >= n->y0 && o->y <= n->y1)
+            cnt++;
+    }
+    if (n->allied_2d && me->allied_victory) {
+        ScoreWorld5C30C0* w = me->world;
+        ScorePlayer5C30C0** pl = w->players;
+        int np = w->num_players;
+        for (int i = 1; i < np; i++) {
+            if (me->diplomacy[i] == 0) {
+                ScorePlayer5C30C0* p = pl[i];
+                if (p->diplomacy[me->id] == 0 && i != me->id && p->allied_victory) {
+                    l = p->objects;
+                    objs = l->objs;
+                    count = l->count;
+                    for (j = 0; j < count; j++) {
+                        ScoreObj5C30C0* o = objs[j];
+                        if (o->master->id == n->obj_type && o->state == 2
+                            && o->x >= n->x0 && o->x <= n->x1 && o->y >= n->y0 && o->y <= n->y1)
+                            cnt++;
+                    }
+                }
+            }
+        }
+    }
+    if (cnt >= n->amount_1c)
+        n->kind_2e = 2;
+    else
+        n->kind_2e = 0;
+}
+
+// 0x5D0C60 — stdcall: when the node's +0x28 object is gone (state 7), mark
+// the node met (+0x2E = 2) and drop the object.
+MATCH_FUNC(0x5D0C60)
+int __stdcall sub_5D0C60(int a1)
+{
+    int result = *(int*)(a1 + 40);
+    if (result) {
+        if (*(unsigned char*)(result + 72) == 7) {
+            *(unsigned char*)(a1 + 46) = 2;
+            *(int*)(a1 + 40) = 0;
+        }
+    }
+    return result;
+}
+
+// 0x5D0C80 — count destroyed (state 7) units of type +0x04 of the target
+// player, or of every enemy, into +0x20 until it reaches +0x1C.
+MATCH_FUNC(0x5D0C80)
+void C_cluster_5C30C0::Lost_5D0C80(ScoreNode5C30C0* n)
+{
+    if (n->kind_2e)
+        return;
+    ScoreObjList5C30C0* l;
+    ScoreObj5C30C0** objs;
+    int count;
+    int j;
+    if (n->player) {
+        l = n->player->objects;
+        objs = l->objs;
+        count = l->count;
+        for (j = 0; j < count; j++) {
+            ScoreObj5C30C0* o = objs[j];
+            if (o->master->id == n->obj_type && o->state == 7)
+                n->amount_20++;
+        }
+    } else {
+        ScorePlayer5C30C0** pl = owner_C->world->players;
+        for (int i = 0; i < owner_C->world->num_players; i++) {
+            if (owner_C->diplomacy[i]) {
+                l = pl[i]->objects;
+                objs = l->objs;
+                count = l->count;
+                for (j = 0; j < count; j++) {
+                    ScoreObj5C30C0* o = objs[j];
+                    if (o->master->id == n->obj_type && o->state == 7)
+                        n->amount_20++;
+                }
+            }
+        }
+    }
+    if (n->amount_20 >= n->amount_1c)
+        n->kind_2e = 2;
+}
+
+// 0x5D0D60 — no unit of type +0x04 left with the target player (or any enemy).
+MATCH_FUNC(0x5D0D60)
+void C_cluster_5C30C0::NoneLeft_5D0D60(ScoreNode5C30C0* n)
+{
+    ScoreObjList5C30C0* l;
+    ScoreObj5C30C0** objs;
+    int count;
+    int j;
+    if (n->player) {
+        l = n->player->objects;
+        objs = l->objs;
+        count = l->count;
+        for (j = 0; j < count; j++) {
+            if (objs[j]->master->id == n->obj_type) {
+                n->kind_2e = 0;
+                return;
+            }
+        }
+        n->kind_2e = 2;
+        return;
+    }
+    ScorePlayer5C30C0* me = owner_C;
+    ScoreWorld5C30C0* w = me->world;
+    ScorePlayer5C30C0** pl = w->players;
+    int np = w->num_players;
+    for (int i = 0; i < np; i++) {
+        if (me->diplomacy[i] != 0 && i != me->id) {
+            l = pl[i]->objects;
+            objs = l->objs;
+            count = l->count;
+            for (j = 0; j < count; j++) {
+                if (objs[j]->master->id == n->obj_type) {
+                    n->kind_2e = 0;
+                    return;
+                }
+            }
+        }
+    }
+    n->kind_2e = 2;
+}
+
+// 0x5D0E60 — the target player is defeated (+0xA2 == 2).
+MATCH_FUNC(0x5D0E60)
+void C_cluster_5C30C0::Defeated_5D0E60(ScoreNode5C30C0* n)
+{
+    ScorePlayer5C30C0* p = n->player;
+    if (p) {
+        if (p->state_a2 != 2)
+            n->kind_2e = 0;
+        else
+            n->kind_2e = 2;
+    }
+}
+
+// 0x5D0E90 — object +0x24 inside the +0x0C..+0x18 area.
+MATCH_FUNC(0x5D0E90)
+void C_cluster_5C30C0::InArea_5D0E90(ScoreNode5C30C0* n)
+{
+    ScoreObj5C30C0* o = n->obj_24;
+    if (o != 0) {
+        if (o->state >= 3) {
+            if (n->kind_2e == 0)
+                n->kind_2e = 1;
+            n->obj_24 = 0;
+            return;
+        }
+        if (o->x >= n->x0 && o->x <= n->x1 && o->y >= n->y0 && o->y <= n->y1)
+            n->kind_2e = 2;
+        else
+            n->kind_2e = 0;
+        return;
+    }
+    n->kind_2e = 3;
+}
+
+// 0x5D0F00 — objects +0x24 and +0x28 within touching distance.
+MATCH_FUNC(0x5D0F00)
+void C_cluster_5C30C0::Near_5D0F00(ScoreNode5C30C0* n)
+{
+    ScoreObj5C30C0* a = n->obj_24;
+    ScoreObj5C30C0* b;
+    if (a == 0 || (b = n->obj_28) == 0) {
+        n->kind_2e = 3;
+        return;
+    }
+    if (a->state >= 3 || b->state >= 3) {
+        n->obj_24 = 0;
+        n->obj_28 = 0;
+        if (n->kind_2e == 0)
+            n->kind_2e = 1;
+        return;
+    }
+    float dx = a->x - b->x;
+    float dy = a->y - b->y;
+    if (dx < 0.0f)
+        dx = -dx;
+    if (dy < 0.0f)
+        dy = -dy;
+    if (dx <= a->master->radius_x + b->master->radius_x + 1.0f
+        && dy <= a->master->radius_y + b->master->radius_y + 1.0f)
+        n->kind_2e = 2;
+    else
+        n->kind_2e = 0;
+}
+
+// 0x5D0FD0 — attribute +0x1C (summed over allied-victory allies) reaches +0x20.
+MATCH_FUNC(0x5D0FD0)
+void C_cluster_5C30C0::Attr_5D0FD0(ScoreNode5C30C0* n)
+{
+    ScorePlayer5C30C0* me = owner_C;
+    if (me == 0)
+        return;
+    float v = me->attributes[n->amount_1c];
+    if (n->allied_2d && me->allied_victory) {
+        ScorePlayer5C30C0** pl = me->world->players;
+        for (int i = me->world->num_players - 1; i >= 0; i--) {
+            if (me->diplomacy[i] == 0 && pl[i]->diplomacy[me->id] == 0
+                && i != me->id && pl[i]->allied_victory)
+                v += pl[i]->attributes[n->amount_1c];
+        }
+    }
+    if (v >= (float)n->amount_20)
+        n->kind_2e = 2;
+    else
+        n->kind_2e = 0;
+}
+
+// 0x5D1080 — explored percentage (this player or an allied-victory ally)
+// reaches +0x20.
+MATCH_FUNC(0x5D1080)
+void C_cluster_5C30C0::Explored_5D1080(ScoreNode5C30C0* n)
+{
+    if (n->kind_2e)
+        return;
+    if (owner_C == 0)
+        return;
+    if (n->allied_2d && owner_C->allied_victory) {
+        ScorePlayer5C30C0** pl = owner_C->world->players;
+        for (int i = owner_C->world->num_players - 1; i >= 0; i--) {
+            if ((owner_C->diplomacy[i] == 0 && pl[i]->diplomacy[owner_C->id] == 0
+                 && pl[i]->allied_victory)
+                || i == owner_C->id) {
+                if (pl[i]->explore->Ratio_5DDCF0() * 100.0f >= (float)n->amount_20) {
+                    n->kind_2e = 2;
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    if (owner_C->explore->Ratio_5DDCF0() * 100.0f >= (float)n->amount_20)
+        n->kind_2e = 2;
+}
+
+// 0x5D1170 — score (averaged over allied-victory allies) reaches +0x20.
+MATCH_FUNC(0x5D1170)
+void C_cluster_5C30C0::Score_5D1170(ScoreNode5C30C0* n)
+{
+    if (owner_C == 0)
+        return;
+    int total = field_1C;
+    int cnt = 1;
+    if (n->allied_2d && owner_C->allied_victory) {
+        ScorePlayer5C30C0** pl = owner_C->world->players;
+        for (int i = owner_C->world->num_players - 1; i >= 0; i--) {
+            if (owner_C->diplomacy[i] == 0 && pl[i]->diplomacy[owner_C->id] == 0
+                && i != owner_C->id && pl[i]->allied_victory) {
+                total += pl[i]->score->Get_4A2060();
+                cnt++;
+            }
+        }
+    }
+    if (total / cnt >= n->amount_20)
+        n->kind_2e = 2;
+    else
+        n->kind_2e = 0;
+}
+
+// 0x5D17B0 — node `index` of the +0x04 condition list, 0 past the end.
+MATCH_FUNC(0x5D17B0)
+ScoreNode5C30C0* C_cluster_5C30C0::Node_5D17B0(int index)
+{
+    int i = 0;
+    ScoreNode5C30C0* p = head_4;
+    while (p != 0) {
+        if (i == index)
+            return p;
+        p = p->next_30;
+        ++i;
+    }
+    return 0;
+}
+
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
+
+// 0x5D17E0 — allocate a blank score item and push it on the +0x14 list.
+MATCH_FUNC(0x5D17E0)
+ScoreItem5C30C0* C_cluster_5C30C0::NewItem_5D17E0(unsigned char tag2, unsigned char tag4)
+{
+#ifdef MATCHED_NATIVE
+    return 0;   // the +0x14 list keeps guest pointers in an int field
+#else
+    ScoreItem5C30C0* it = (ScoreItem5C30C0*)sub_5F8FF0(1, 0x28);
+    if (it) {
+        it->disabled = 0;
+        it->attr = -1;
+        it->attr2 = -1;
+        it->divisor = 0;
+        it->type = 0xff;
+        it->points = 0;
+        it->value = 0;
+        it->best = 0;
+        it->best2 = 0;
+        it->next_24 = (ScoreItem5C30C0*)field_14;
+        it->tag_2 = tag2;
+        it->tag_4 = tag4;
+        field_14 = (int)it;
+        field_18++;
+    }
+    return it;
+#endif
+}
+
+MATCH_FUNC(0x5D1880)
+bool C_cluster_5C30C0::AddCat0_5D1880(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points)
+{
+    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+        ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
+        if (it) {
+            it->type = 0;
+            it->attr = attr;
+            it->divisor = divisor;
+            it->points = points;
+            return true;
+        }
+    }
+    return false;
+}
+
+MATCH_FUNC(0x5D18D0)
+bool C_cluster_5C30C0::AddCat7_5D18D0(unsigned char tag4, unsigned char tag2, int attr, int attr2, int divisor, int points)
+{
+    if (owner_C && attr >= 0 && attr < owner_C->num_attributes
+        && attr2 >= 0 && attr2 < owner_C->num_attributes) {
+        ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
+        if (it) {
+            it->type = 7;
+            it->attr = attr;
+            it->attr2 = attr2;
+            it->divisor = divisor;
+            it->points = points;
+            return true;
+        }
+    }
+    return false;
+}
+
+MATCH_FUNC(0x5D1930)
+bool C_cluster_5C30C0::AddCat3_5D1930(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points)
+{
+    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+        ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
+        if (it) {
+            it->type = 3;
+            it->attr = attr;
+            it->divisor = divisor;
+            it->points = points;
+            return true;
+        }
+    }
+    return false;
+}
+
+MATCH_FUNC(0x5D1980)
+bool C_cluster_5C30C0::AddCat4_5D1980(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points)
+{
+    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+        ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
+        if (it) {
+            it->type = 4;
+            it->attr = attr;
+            it->divisor = divisor;
+            it->points = points;
+            return true;
+        }
+    }
+    return false;
+}
+
 MATCH_FUNC(0x5D19D0)
 void C_cluster_5C30C0::UpdateAttr_5D19D0(ScoreItem5C30C0* it)
 {
@@ -170,6 +634,9 @@ void C_cluster_5C30C0::UpdateDiff_5D1A30(ScoreItem5C30C0* it)
 // WIP: only diff is the register for the hoisted attr*4 offset in the loop
 // (original reloads it into edx before the fild, ours into eax after);
 // tried p/q/attrs locals, continue, short i, explicit byte offset, operand orders.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Sweep 2: permute --loose --types stays at 9; inline accessor helpers,
+// reversed compare, char*/int offset forms and owner_C->world reloads don't move it.
 WIP_FUNC(0x5D1D70)
 void C_cluster_5C30C0::UpdateMost_5D1D70(ScoreItem5C30C0* it)
 {
@@ -214,4 +681,39 @@ void C_cluster_5C30C0::UpdateRatio_5D1E60(ScoreItem5C30C0* it)
             it->value = s;
         }
     }
+}
+
+// 0x5D1ED0 — sum of the item values with tag +0x04 (0xFF = all).
+MATCH_FUNC(0x5D1ED0)
+int C_cluster_5C30C0::Sum_5D1ED0(unsigned char tag)
+{
+    int sum = 0;
+    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)field_14; it; it = it->next_24)
+        if (it->tag_4 == tag || tag == 0xff)
+            sum += it->value;
+    return sum;
+}
+
+// 0x5D1F00 — value of the last item with tag +0x02.
+MATCH_FUNC(0x5D1F00)
+int C_cluster_5C30C0::Last_5D1F00(char a2)
+{
+    int* v2 = (int*)this->field_14;
+    int result;
+    for (result = 0; v2; v2 = *(int**)((char*)v2 + 36)) {
+        if (*(unsigned char*)((char*)v2 + 2) == (unsigned char)a2)
+            result = *(int*)((char*)v2 + 24);
+    }
+    return result;
+}
+
+// 0x5D1F20 — best value of the last item with tag +0x02.
+MATCH_FUNC(0x5D1F20)
+int C_cluster_5C30C0::Best_5D1F20(unsigned char tag)
+{
+    int r = 0;
+    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)field_14; it; it = it->next_24)
+        if (it->tag_2 == tag)
+            r = (int)it->best;
+    return r;
 }

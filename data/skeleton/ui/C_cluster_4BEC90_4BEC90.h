@@ -6,11 +6,11 @@
 
 class C_cluster_4BEC90 {
 public:
-    void method_000();  // sub_4BEC90 [lifted]
-    void method_001();  // sub_4BECC0 [lifted]
-    void method_002();  // sub_4BECF0 [lifted]
-    void method_003();  // sub_4BED20 [lifted]
-    void method_004();  // sub_4BED50 [lifted]
-    void method_005();  // sub_4BEE10 [lifted]
-    void method_006();  // sub_4BEE60 [lifted]
+    void method_000();  // sub_4BEC90 [matched] — Source/ui/C_cluster_4BEC90.cpp
+    void method_001();  // sub_4BECC0 [matched] — Source/ui/C_cluster_4BEC90.cpp
+    void method_002();  // sub_4BECF0 [matched] — Source/ui/C_cluster_4BEC90.cpp
+    void method_003();  // sub_4BED20 [matched] — Source/ui/C_cluster_4BEC90.cpp
+    void method_004();  // sub_4BED50 [matched] — Source/ui/C_cluster_4BEC90.cpp
+    void method_005();  // sub_4BEE10 [matched] — Source/ui/C_cluster_4BEC90.cpp
+    void method_006();  // sub_4BEE60 [matched] — Source/ui/C_cluster_4BEC90.cpp
 };

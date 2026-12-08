@@ -415,6 +415,65 @@ void C_vt61DF78::Wrap_4213D0()
         ((T42FAE0*)field_1B0)->M_42FAE0((char*)&field_924, 0xb0);
 }
 
+// 0x4215B0 — read the game options (+0x924 block) back into a 0xB0-byte
+// record (the caller passes it as an int) through the getters.
+struct T4215B0Opts {
+    float f00;                    // +0x00
+    unsigned char b04;            // +0x04
+    char name_05[0x80];           // +0x05
+    unsigned char b85;            // +0x85
+    unsigned char b86;
+    unsigned char b87;
+    unsigned char b88;
+    unsigned char b89;
+    unsigned char b8a;
+    unsigned char b8b;
+    unsigned char b8c;
+    unsigned char b8d;
+    unsigned char b8e;
+    unsigned char b8f;
+    unsigned char b90;            // +0x90
+    unsigned char b91[9];         // +0x91
+    unsigned char b9a;            // +0x9A
+    unsigned char b9b;            // +0x9B
+    unsigned char b9c[9];         // +0x9C
+    unsigned char ba5;            // +0xA5
+    unsigned char ba6;            // +0xA6
+    char pad_a7;
+    float fa8;                    // +0xA8
+    unsigned char bac;            // +0xAC
+};
+MATCH_FUNC(0x4215B0)
+void C_vt61DF78::M_4215B0(int a1)
+{
+    T4215B0Opts* s = (T4215B0Opts*)a1;
+    s->f00 = Get924_421750();
+    s->b04 = Get928_421760();
+    strcpy(s->name_05, Ptr9A9_4217A0());
+    s->b85 = Get9A9_4217B0();
+    s->b86 = Get9AA_4217C0();
+    s->b87 = Get9AB_4217D0();
+    s->b88 = Get9AC_4217E0();
+    s->b89 = Get9AD_4217F0();
+    s->b8a = Get9AE_421800();
+    s->b8c = Get9B0_421810();
+    s->bac = Get9D0_421820();
+    s->b8d = Get9B1_421830();
+    s->b8e = Get9B2_421840();
+    s->b8f = Get9B3_4219F0();
+    s->b90 = Get9B4_421850();
+    s->b9a = Get9BE_4219E0();
+    s->b8b = Get9AF_421A30();
+    s->b9b = Get9BF_421740();
+    s->fa8 = Get9CC_421D20();
+    s->ba5 = GetC9_421D50();
+    s->ba6 = GetCA_421D60();
+    for (int i = 0; i < 9; i++) {
+        s->b91[i] = GetIndexed9B5_4219D0(i);
+        s->b9c[i] = GetIndexed9C0_421A00(i);
+    }
+}
+
 MATCH_FUNC(0x421A40)
 char* C_vt61DF78::ClearGlobal_421A40()
 {

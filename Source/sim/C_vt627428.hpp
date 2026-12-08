@@ -21,6 +21,7 @@ public:
 };
 
 class C_vt61CE24;
+class S534940Target;
 
 class C_vt627428 {
 public:
@@ -31,7 +32,8 @@ public:
     void* field_10;               // +0x10 target object
     char pad_14[0x18 - 0x14];
     void* field_18;               // +0x18 sprite/animation object
-    char pad_1c[0x24 - 0x1c];
+    int field_1c;                  // +0x1C footprint active
+    C_vt627428* field_20;         // +0x20 garrison building
     void* field_24;               // +0x24, generic subobject pointer
     char pad_28[0x30 - 0x28];
     float hp_30;                  // +0x30
@@ -56,7 +58,11 @@ public:
     int field_114;                // +0x114 resource-lookup result
     char pad_118[0x130 - 0x118];
     class Acts531120* acts_130;   // +0x130
-    char pad_134[0x16C - 0x134];
+    char pad_134[0x160 - 0x134];
+    char field_160;               // +0x160
+    char field_161;               // +0x161
+    char pad_162[0x168 - 0x162];
+    float field_168;              // +0x168
     char field_16C;               // +0x16C
     char pad_16D[3];
     float field_170;              // +0x170
@@ -84,18 +90,18 @@ public:
     char pad_1AC[0x1BC - 0x1AC];
     class T406170* field_1BC;     // +0x1BC
     int field_1C0;                // +0x1C0
-    char pad_1C4[0x1C8 - 0x1C4];
+    int field_1c4;                // +0x1C4 footprint blocked
     int* table[4];                // +0x1C8
     char pad_1D8[0x1DC - 0x1D8];
     short* id_1DC;                // +0x1DC
-    char pad_1E0[2];
+    short field_1E0;              // +0x1E0 carried-list capacity
     short field_1E2;              // +0x1E2
-    char pad_1E4[2];
+    short field_1E4;              // +0x1E4 carried total
     char field_1E6;               // +0x1E6
     char pad_1E7;
     class Acts531120* acts_1E8;   // +0x1E8
-    char pad_1EC;
-    char field_1ED;               // +0x1ED
+    unsigned char field_1EC;      // +0x1EC carried-list change count
+    char field_1ED;              // +0x1ED
     short field_1EE;              // +0x1EE
     int field_1F0;                // +0x1F0
     int field_1F4;                // +0x1F4
@@ -134,6 +140,9 @@ public:
     void M_52C190(unsigned char v);
     void M_532C60(unsigned char v);
     char M_52F5D0(float amt);
+    bool M_534940(S534940Target* target, int a2);
+    bool sub_434FB0(S534940Target* target, int a2);
+    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, int zero, S534940Target* target);
     void M_52F510();
     int Vt_52F700(short* a, short* b, short* c, char* d, int e);
     int M_531B50(int a1);
@@ -147,9 +156,6 @@ public:
     void M_537CD0(int a1);
     void M_537710(int a1);
     void M_537150();
-    void M_530360(C_vt627428* a1);
-    void M_5303E0(C_vt627428* a1);
-    void M_5306A0();
     int M_531740();
     void M_531BC0(int a1);
     void M_5339E0(int a1, char a2);
@@ -166,6 +172,9 @@ public:
     void M_535020(short* a, short* b);
     void M_533FC0();
     float M_531400(C_vt627428* a1);
+    void M_530360(C_vt627428* a1);
+    void M_5303E0(C_vt627428* a1);
+    void M_5306A0();
     char M_52DBA0(float a1);
     void M_52F840();
     void M_52DB00();
@@ -173,8 +182,8 @@ public:
     void Vt_52EFF0(float v, char id);
     void Vt_52F850(int a1);
     void Vt_52F7F0(void* src);
-    void M_52EA20(int a1, void* o, int a3, int a4);
-    void M_52EA90(int a1, void* o, int a3, int a4);
+    void M_52EA20(void* p, char area, int a3, int a4);
+    void M_52EA90(void* p, char area, int a3, int a4);
     void M_531550(char terrain);
     void M_531720();
     void Vt_5317D0(int a1, int a2, int a3, int a4);
@@ -188,6 +197,15 @@ public:
     class T545050* Vt_533510();
 
     float Sub_48E2D0();
+    void M_530AD0(short type, short amt);
+    void M_531470(char terrain);
+    void M_52F320();
+    void M_537610();
+    void M_537690();
+    float M_5371A0();
+    void M_5370E0(int a1, int a2);
+    int M_537C50();
+    float M_5308A0(float a1, float a2, float a3);
     int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
     void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
 };

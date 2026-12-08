@@ -5,7 +5,14 @@
 
 #include "Function.hpp"
 
+// AI strategic-number table (0xEF ints after the vtable), embedded at +0x368
+// of the C_vt629B74 AI module.
 class C_vt629B70 {
 public:
+    void* vtbl_00;                // +0x00
+    int sn_04[0xef];              // +0x04
+
+    C_vt629B70* Init_56C630();
     void SetVt_56CB50();
+    int Check_56CB60(int a, int code);
 };

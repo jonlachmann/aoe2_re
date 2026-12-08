@@ -56,6 +56,210 @@ void Init_4654D0()
     *(volatile float*)&g_66d4b8 = 0.0f;
 }
 
+// 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
+// categories 0/1/2 (and an empty list) report 2.
+struct S4654F0Rec {
+    char pad_000[0x190];
+    unsigned char cat_190;        // +0x190
+};
+class S4654F0Unit {
+public:
+    S4654F0Rec* Get_52BDA0();
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4654F0)
+int __cdecl sub_4654F0(S4654F0Unit** units, int n)
+{
+    int counts[9];
+    if (!units || n < 1)
+        return 2;
+    memset(counts, 0, sizeof(counts));
+    for (int i = 0; i < n; i++) {
+        S4654F0Unit* u = units[i];
+        if (u && u->Get_52BDA0()) {
+            unsigned char c = u->Get_52BDA0()->cat_190;
+            if (c < 9)
+                counts[c]++;
+        }
+    }
+    int best = 0;
+    for (int k = 1; k < 9; k++)
+        if (counts[k] > counts[best])
+            best = k;
+    if (best == -1 || best == 0 || best == 2 || best == 1)
+        return 2;
+    return best;
+}
+#pragma function(memset)
+
+// 0x4655B0 — clamp a world point (x at +0, y at +8) into the game map
+// (y is clamped against the map width too, as in the original).
+struct S4655B0Map {
+    char pad_00[8];
+    int width_8;                  // +0x08
+    int height_c;                 // +0x0C
+};
+struct S4655B0World {
+    char pad_00[0x34];
+    S4655B0Map* map_34;           // +0x34
+};
+struct S4655B0Game {
+    char pad_000[0x41c];
+    S4655B0World* world_41c;      // +0x41C game world
+};
+class C_vt62C1E0;
+extern C_vt62C1E0* g_6645c4;
+MATCH_FUNC(0x4655B0)
+void __cdecl sub_4655B0(float* p)
+{
+    S4655B0Map* m = ((S4655B0Game*)g_6645c4)->world_41c->map_34;
+    if (!m)
+        return;
+    if (p[0] < 0.0f)
+        p[0] = 0.0f;
+    if (p[2] < 0.0f)
+        p[2] = 0.0f;
+    if ((float)m->width_8 <= p[0])
+        p[0] = (float)m->width_8 - 0.1f;
+    if ((float)m->height_c <= p[2])
+        p[2] = (float)m->width_8 - 0.1f;
+}
+
+// 0x465630 — split `n` into a near-square grid: *cols from floor(sqrt(n)),
+// *rows = ceil(n / cols), then shrink cols while cols > rows / 2.
+extern "C" double __cdecl floor(double);
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+MATCH_FUNC(0x465630)
+void __cdecl sub_465630(int n, int* cols, int* rows)
+{
+    int r = (int)floor(sqrt((double)n));
+    if (r <= 0)
+        r = 1;
+    *cols = n / r;
+    if (*cols <= 0)
+        *cols = 1;
+    *rows = n / *cols;
+    if (n % *cols > 0)
+        (*rows)++;
+    while (*cols > *rows / 2) {
+        (*cols)--;
+        if (*cols <= 0) {
+            *cols = 1;
+            *rows = n;
+            return;
+        }
+        *rows = n / *cols;
+        if (n % *cols > 0)
+            (*rows)++;
+    }
+}
+
+// 0x4656D0 — 0x465630 with the two outputs swapped.
+MATCH_FUNC(0x4656D0)
+void __cdecl sub_4656D0(int n, int* rows, int* cols)
+{
+    int r = (int)floor(sqrt((double)n));
+    if (r <= 0)
+        r = 1;
+    *cols = n / r;
+    if (*cols <= 0)
+        *cols = 1;
+    *rows = n / *cols;
+    if (n % *cols > 0)
+        (*rows)++;
+    while (*cols > *rows / 2) {
+        (*cols)--;
+        if (*cols <= 0) {
+            *cols = 1;
+            *rows = n;
+            return;
+        }
+        *rows = n / *cols;
+        if (n % *cols > 0)
+            (*rows)++;
+    }
+}
+
+// 0x465770 — formation rank of a unit by its type class (+0x16): 3 front,
+// 2/1 middle, 0 rear, -1 none; type-70 units with +0x1B1 go front, and
+// class-13 ids 0x23/0x1A6/0x224 against a target with +0x4E == 0x50 go rear.
+// Case groups are in this order so the bodies land like the original's.
+struct S465770Type {
+    char pad_00[4];
+    char kind_4;                  // +0x04
+    char pad_05[0x10 - 0x05];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short class_16;               // +0x16
+    char pad_18[0x34 - 0x18];
+    float f_34;                   // +0x34
+    char pad_38[0x1b1 - 0x38];
+    unsigned char b_1b1;          // +0x1B1
+};
+class S465770Sub {
+public:
+    int Get_48F970();
+};
+struct S465770Unit {
+    char pad_00[8];
+    S465770Type* type_8;          // +0x08
+    S465770Sub* sub_c;            // +0x0C
+};
+struct S465770Target {
+    char pad_00[0x4e];
+    char b_4e;                    // +0x4E
+};
+MATCH_FUNC(0x465770)
+int __cdecl sub_465770(void* unit, void* target)
+{
+    S465770Unit* u = (S465770Unit*)unit;
+    S465770Target* t = (S465770Target*)target;
+    if (!u)
+        return -1;
+    S465770Type* ty = u->type_8;
+    if (ty->kind_4 == 0x46 && ty->b_1b1 > 0)
+        return 3;
+    if (t && ty->class_16 == 0xd && !u->sub_c->Get_48F970()) {
+        short id = u->type_8->id_10;
+        if ((id == 0x23 || id == 0x1a6 || id == 0x224) && t->b_4e == 0x50)
+            return 0;
+    }
+    switch (u->type_8->class_16) {
+    case 6: case 25: case 28: case 45: case 46: case 50: case 56:
+        return 1;
+    case 12: case 24: case 35: case 47: case 57:
+        return 0;
+    case 0: case 23: case 26: case 36: case 44: case 55:
+        return 2;
+    case 1: case 4: case 13: case 17: case 18: case 19: case 43: case 51:
+    case 54: case 58: case 59:
+        return 3;
+    }
+    return -1;
+}
+
+// 0x465860 — a unit type's +0x34 speed, x1.25 for the fast classes and the
+// class-13 ids 0x23/0x1A6/0x224; 0.5 without a unit.
+MATCH_FUNC(0x465860)
+float __cdecl sub_465860(S465770Unit* u)
+{
+    if (!u)
+        return 0.5f;
+    S465770Type* ty = u->type_8;
+    short c = ty->class_16;
+    switch (c) {
+    case 12: case 24: case 35: case 36: case 47: case 57:
+        return ty->f_34 * 1.25f;
+    }
+    if (c == 0xd) {
+        short id = ty->id_10;
+        if (id == 0x23 || id == 0x1a6 || id == 0x224)
+            return ty->f_34 * 1.25f;
+    }
+    return ty->f_34;
+}
+
 class S45AE80 {
 public:
     char pad_00[0x150];
@@ -90,6 +294,19 @@ void M_440750()
 MATCH_FUNC(0x446D10)
 void M_446D10()
 {
+}
+
+// 0x446E70 — release a GlobalAlloc'd block from its locked pointer.
+extern "C" __declspec(dllimport) void* __stdcall GlobalHandle(const void* p);
+extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* h);
+extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* h);
+MATCH_FUNC(0x446E70)
+void __cdecl FreeGlobal_446E70(void* p)
+{
+#ifndef MATCHED_NATIVE
+    GlobalUnlock(GlobalHandle(p));
+    GlobalFree(GlobalHandle(p));
+#endif
 }
 
 MATCH_FUNC(0x446050)
@@ -239,28 +456,6 @@ void* sub_4461F0(char* name, int id, int remap)
     return hpal;
 }
 
-// 0x4567F0 — scan a positive-dword array, append at the first non-positive.
-class S4567F0 {
-public:
-    char pad_00[528*4];
-    int values[0x100];            // self[528...]
-
-    int Add_4567F0(int a2);
-};
-
-MATCH_FUNC(0x4567F0)
-int S4567F0::Add_4567F0(int a2)
-{
-    int i;
-    for (i = 0; i < 50; i++) {
-        if (this->values[i] <= 0) {
-            this->values[i] = a2;
-            break;
-        }
-    }
-    return i;
-}
-
 // 0x45AB10 — two derived dimensions computed from the same base field.
 class S45AB10 {
 public:
@@ -276,88 +471,6 @@ int* S45AB10::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
     *a5 = a4 * (a2 + 30) + 2 * this->field_198 + 30;
     int* result = a6;
     *a6 = a3 + 2 * this->field_198 + 8;
-    return result;
-}
-
-// 0x465920 — bounded pointer-table lookup, -1 for invalid/missing.
-class S465920 {
-public:
-    int count;                    // self[0]
-    int field_04;
-    int* table;                   // self[2]
-
-    int Get_465920(int a2);
-};
-
-MATCH_FUNC(0x465920)
-int S465920::Get_465920(int a2)
-{
-    int v2;
-    if (a2 >= 0 && a2 < this->count && (v2 = (int)this->table) != 0)
-        return *(int*)(v2 + 4 * a2);
-    else
-        return -1;
-}
-
-// 0x46A500 — search a circular sentinel list for the node at key offset 8.
-class S46A500 {
-public:
-    char pad_00[4];
-    int* head;                    // self[1], sentinel node pointer
-    int sentinel_next;            // self+1's first dword (same address as head)
-
-    int* Find_46A500(int a2);
-};
-
-MATCH_FUNC(0x46A500)
-int* S46A500::Find_46A500(int a2)
-{
-    int* result = this->head;
-    int* v3 = (int*)this + 1;
-    for (; result != v3; result = (int*)*result) {
-        if (result[2] == a2)
-            return result;
-    }
-    return 0;
-}
-
-// 0x46C730 — clear the record flag at index 0..n, stride 48.
-class S46C730 {
-public:
-    char pad_00[55*4];
-    int* records;                 // self[55]
-
-    int Clear_46C730(int a2);
-};
-
-MATCH_FUNC(0x46C730)
-int S46C730::Clear_46C730(int a2)
-{
-    int result = a2;
-    if (a2 != -1) {
-        result = 48 * a2;
-        *(int*)((char*)this->records + 48 * a2 + 28) = 0;
-    }
-    return result;
-}
-
-// 0x46C750 — increment the record counter at index, stride 48.
-class S46C750 {
-public:
-    char pad_00[55*4];
-    int* records;                 // self[55]
-
-    int* Count_46C750(int a2);
-};
-
-MATCH_FUNC(0x46C750)
-int* S46C750::Count_46C750(int a2)
-{
-    int* result = (int*)a2;
-    if (a2 != -1) {
-        result = (int*)((char*)this->records + 48 * a2 + 28);
-        ++*result;
-    }
     return result;
 }
 
@@ -378,69 +491,6 @@ bool S464D90::Set_464D90(int value)
     return false;
 }
 
-class S465B10 {
-public:
-    S465B10* Init_465B10();
-};
-MATCH_FUNC(0x465B10)
-S465B10* S465B10::Init_465B10()
-{
-    int zero = 0;
-    *(int*)((char*)this) = zero;
-    *(int*)((char*)this + 4) = zero;
-    *(int*)((char*)this + 8) = zero;
-    *(int*)((char*)this + 0xc) = zero;
-    *(int*)((char*)this + 0x10) = zero;
-    *(int*)((char*)this + 0x14) = zero;
-    *(int*)((char*)this + 0x18) = zero;
-    *(int*)((char*)this + 0x1c) = zero;
-    *(int*)((char*)this + 0x20) = zero;
-    *(int*)((char*)this + 0x24) = zero;
-    *(int*)((char*)this + 0x28) = zero;
-    *(int*)((char*)this + 0x2c) = zero;
-    *(int*)((char*)this + 0x30) = 0x3f800000;
-    *(int*)((char*)this + 0x34) = zero;
-    *(int*)((char*)this + 0x38) = zero;
-    return this;
-}
-
-class S469570 {
-public:
-    S469570* Init_469570();
-};
-MATCH_FUNC(0x469570)
-S469570* S469570::Init_469570()
-{
-    int zero = 0;
-    *(int*)((char*)this) = zero;
-    char* p = (char*)this + 4;
-    *(int*)p = zero;
-    *(int*)(p + 4) = zero;
-    *(int*)(p + 8) = zero;
-    *(int*)(p + 0xc) = zero;
-    *(int*)(p + 0x10) = zero;
-    *(int*)(p + 0x14) = zero;
-    *(int*)(p + 0x18) = zero;
-    *(int*)(p + 0x1c) = zero;
-    *(int*)(p + 0x20) = zero;
-    *(int*)(p + 0x24) = zero;
-    *(int*)(p + 0x28) = zero;
-    *(int*)(p + 0x2c) = zero;
-    *(void**)(p + 0x30) = p;
-    *(void**)(p + 0x34) = p;
-    *(int*)((char*)this + 0x3c) = zero;
-    *(int*)((char*)this + 0x40) = zero;
-    *(void**)((char*)this + 0x34) = p;
-    *(void**)((char*)this + 0x38) = p;
-    return this;
-}
-
-MATCH_FUNC(0x443960)
-int M_443960()
-{
-    return 0x3817c;
-}
-
 class S44GetBulk {
 public:
     int Get_440730();
@@ -453,39 +503,6 @@ MATCH_FUNC(0x440730)
 int S44GetBulk::Get_440730()
 {
     return *(int*)((char*)this + 0xf0);
-}
-
-// Family 0x456790/0x4567C0: two arrays of 96 dwords at +0x908 and +0xb60. Each
-// method finds the first slot that is <= 0 and writes the arg there.
-class S456790 {
-public:
-    char pad_00[0x908];
-    int arr_908[96];          // +0x908
-    char pad_a88[0xb60 - 0xa88];
-    int arr_b60[96];          // +0xb60
-
-    void M_456790(int v);
-    void M_4567C0(int v);
-};
-
-MATCH_FUNC(0x456790)
-void S456790::M_456790(int v)
-{
-    for (int i = 0; i < 0x96; i++)
-        if (arr_b60[i] <= 0) {
-            arr_b60[i] = v;
-            return;
-        }
-}
-
-MATCH_FUNC(0x4567C0)
-void S456790::M_4567C0(int v)
-{
-    for (int i = 0; i < 0x96; i++)
-        if (arr_908[i] <= 0) {
-            arr_908[i] = v;
-            return;
-        }
 }
 
 class S45SetBulk {
@@ -551,6 +568,7 @@ int S46GetBulk::Get_463260()
 // sub_4BE980 = read(fd, buf, size), cdecl.
 extern int __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern void __cdecl sub_499C40(int* slot, char* src);
 extern int g_652a54;   // "1.04"
 extern int g_652a5c;   // "1.03"
 extern int g_652a64;   // "1.02"
@@ -567,13 +585,19 @@ public:
     int field_118;              // +0x118
 
     T462C10(int fd, int a2, int a3);
+    T462C10(class T422860Table* t);
+    T462C10* Init_462E00(class T422860Table* t);
+    void Free_462F00();
+    void Save_462F30(int fd);
     int Get_463260();
     char M_463130(int a1, int a2);
+    bool M_463180(char* a1);
     int M_4631D0(int a1, int a2);
     void M_463270();
     char M_4632D0(int a1);
     int M_463300();
-    int M_462FD0(int a1, int a2);
+    void M_462FD0(int a1, int a2);
+    T462C10* Init_462C10(int fd, int a2, int a3);
     void M_4642A0(char* src);
 };
 
@@ -582,7 +606,162 @@ class T422860Table {
 public:
     char* M_422960(int index);
     int M_422860(int index);
+    char* Name_4228E0();          // this + 4
+    int Count_5AC760();
 };
+
+// 0x462C10 — read a campaign progress record from fd (name, selection,
+// count, cursor, two dwords, then count flag bytes) and bind it to the
+// matching scenario table in list[0..n): when the table's scenario count
+// differs, the flag array is cut down (never grown) and the cursor and
+// selection are clamped.
+extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+#pragma intrinsic(strcmp, memcpy)
+MATCH_FUNC(0x462C10)
+T462C10* T462C10::Init_462C10(int fd, int a2, int a3)
+{
+#ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
+    T422860Table** list = (T422860Table**)a2;
+    sub_4BE980(fd, name_00, 0xff);
+    sub_4BE980(fd, &field_100, 4);
+    sub_4BE980(fd, &field_104, 4);
+    sub_4BE980(fd, &field_10c, 4);
+    sub_4BE980(fd, &field_114, 4);
+    sub_4BE980(fd, &field_118, 4);
+    if (field_104 > 0) {
+        flags_108 = (char*)sub_5F8FF0(field_104, 1);
+        sub_4BE980(fd, flags_108, field_104);
+    } else
+        flags_108 = 0;
+    field_110 = 0;
+    for (int i = 0; i < a3; i++) {
+        if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
+            field_110 = (int)list[i];
+            if (field_104 != ((T422860Table*)field_110)->Count_5AC760()) {
+                if (field_104 > ((T422860Table*)field_110)->Count_5AC760()) {
+                    char* nb = (char*)sub_5F8FF0(((T422860Table*)field_110)->Count_5AC760(), 1);
+                    if (field_104 < ((T422860Table*)field_110)->Count_5AC760())
+                        memcpy(nb, flags_108, field_104);
+                    else
+                        memcpy(nb, flags_108, ((T422860Table*)field_110)->Count_5AC760());
+                    sub_5F90B0(flags_108);
+                    flags_108 = nb;
+                }
+                field_104 = ((T422860Table*)field_110)->Count_5AC760();
+                if (field_10c >= field_104)
+                    field_10c = field_104 - 1;
+                if (field_100 > field_10c)
+                    field_100 = field_10c;
+            }
+        }
+    }
+#endif
+    return this;
+}
+#ifdef MATCHED_NATIVE
+T462C10::T462C10(int fd, int a2, int a3)
+{
+    Init_462C10(fd, a2, a3);
+}
+#endif
+
+// 0x462E00 — fresh record for scenario table t (or an empty one when t is
+// 0): name from the table, every scenario flag clear except the first (2).
+extern char g_662be0[];
+MATCH_FUNC(0x462E00)
+T462C10* T462C10::Init_462E00(T422860Table* t)
+{
+#ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
+    if (t != 0) {
+        field_110 = (int)t;
+        strcpy(name_00, t->Name_4228E0());
+        field_104 = ((T422860Table*)field_110)->Count_5AC760();
+        if (field_104 > 0) {
+            field_114 = 1;
+            field_100 = 0;
+            field_118 = 0;
+            field_10c = 0;
+            flags_108 = (char*)sub_5F8FF0(field_104, 1);
+            flags_108[0] = 2;
+            return this;
+        }
+        field_100 = -1;
+        field_10c = -1;
+        flags_108 = 0;
+        return this;
+    }
+    field_110 = 0;
+    strcpy(name_00, g_662be0);
+    field_100 = 0;
+    field_10c = 0;
+    field_104 = 0;
+    flags_108 = 0;
+#endif
+    return this;
+}
+#pragma function(strcmp, memcpy)
+
+// 0x462F00 — release the flag array (destructor body).
+MATCH_FUNC(0x462F00)
+void T462C10::Free_462F00()
+{
+    if (flags_108) {
+        sub_5F90B0(flags_108);
+        flags_108 = 0;
+    }
+}
+
+// 0x462F30 — log and write the record to fd (the 0x462C10 layout).
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
+typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
+extern int g_669558;
+MATCH_FUNC(0x462F30)
+void T462C10::Save_462F30(int fd)
+{
+    ((Fn4378C0_4)sub_4378C0)(g_669558, (int)"  (PIF)Saving campaign - (%d) %s",
+                             field_10c, (int)name_00);
+    sub_4BEBD0(fd, name_00, 0xff);
+    sub_4BEBD0(fd, &field_100, 4);
+    sub_4BEBD0(fd, &field_104, 4);
+    sub_4BEBD0(fd, &field_10c, 4);
+    sub_4BEBD0(fd, &field_114, 4);
+    sub_4BEBD0(fd, &field_118, 4);
+    if (field_104 > 0)
+        sub_4BEBD0(fd, flags_108, field_104);
+}
+
+// 0x462FD0 — rebind to the matching scenario table in list[0..n) and resize
+// the flag array to its scenario count, clamping cursor and selection.
+#pragma intrinsic(strcmp, memcpy)
+MATCH_FUNC(0x462FD0)
+void T462C10::M_462FD0(int a1, int a2)
+{
+#ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
+    T422860Table** list = (T422860Table**)a1;
+    field_110 = 0;
+    for (int i = 0; i < a2; i++) {
+        if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
+            field_110 = (int)list[i];
+            if (field_104 != ((T422860Table*)field_110)->Count_5AC760()) {
+                char* nb = (char*)sub_5F8FF0(((T422860Table*)field_110)->Count_5AC760(), 1);
+                if (field_104 < ((T422860Table*)field_110)->Count_5AC760())
+                    memcpy(nb, flags_108, field_104);
+                else
+                    memcpy(nb, flags_108, ((T422860Table*)field_110)->Count_5AC760());
+                sub_5F90B0(flags_108);
+                flags_108 = nb;
+            }
+            field_104 = ((T422860Table*)field_110)->Count_5AC760();
+            if (field_10c >= field_104)
+                field_10c = field_104 - 1;
+            if (field_100 > field_10c)
+                field_100 = field_10c;
+        }
+    }
+#endif
+}
+#pragma function(strcmp, memcpy)
 
 // 0x463130 — select index a1 into field_100 for this record when a1 is inside
 // [field_104) and, for the flagged form (a2 == 0), the flag byte is 1; the
@@ -612,6 +791,18 @@ char T462C10::M_463130(int a1, int a2)
     field_100 = a1;
     return 1;
 }
+
+// 0x463180 — true when this record's name_00 equals a1 (intrinsic strcmp;
+// the if/return form gives the bare `sete al` tail).
+#pragma intrinsic(strcmp)
+MATCH_FUNC(0x463180)
+bool T462C10::M_463180(char* a1)
+{
+    if (strcmp(name_00, a1) == 0)
+        return true;
+    return false;
+}
+#pragma function(strcmp)
 
 // 0x4631D0 — allocate the +0x10c+1 path-pointer table at the caller's out
 // pointer, fill entries 0..field_10c from the +0x110 string table, then report
@@ -724,7 +915,12 @@ public:
     char b_13e;                 // +0x13e
 
     T463320* Init_463320(int fd, int a2, int a3, int version);
+    T463320* Init_463AC0(char* name, int a2, int a3, int a4);
+    void Free_463D60();
+    void Save_463DF0(int fd);
     void M_464240(int a1, int a2);
+    char M_4642D0(int idx);
+    int M_464420();
 };
 
 MATCH_FUNC(0x463320)
@@ -870,6 +1066,170 @@ T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
     return this;
 }
 
+// 0x463AC0 — empty campaign record named `name`: no progress records and
+// both slot blocks at their defaults (as 0x463320 does for old files).
+extern void* __cdecl sub_5F8F60(int n);
+MATCH_FUNC(0x463AC0)
+T463320* T463320::Init_463AC0(char* name, int a2, int a3, int a4)
+{
+    strcpy(name_00, name);
+    field_100 = -1;
+    field_104 = -1;
+    count_108 = 0;
+    items_10c = 0;
+    field_110 = a4;
+    field_114 = a3;
+    field_118 = a2;
+    slot_134 = (T463320Slot*)sub_5F8F60(0x84);
+    slot_138 = (T463320Slot*)sub_5F8F60(0x84);
+    slot_134->field_00 = 1;
+    slot_134->field_04 = 0xd;
+    slot_134->field_08 = 0;
+    slot_134->field_0c = 1;
+    slot_134->field_10 = 1;
+    slot_134->field_14 = 0;
+    slot_134->field_18 = 0;
+    slot_134->b_5e = 1;
+    slot_134->b_5f = 0;
+    slot_134->b_60 = 0;
+    slot_134->b_61 = 0;
+    slot_134->field_64 = 0;
+    slot_134->field_68 = 0;
+    slot_134->b_6c = 0;
+    slot_134->b_6d = 0;
+    slot_134->b_6e = 0;
+    slot_134->b_6f = 0x4b;
+    slot_134->name_70[0] = 0;
+    for (int i = 0; i < 9; i++) {
+        slot_134->b_1c[i] = 0x1e;
+        slot_134->f_28[i] = 0x1e;
+        slot_134->b_4c[i] = i + 1;
+        slot_134->b_55[i] = 0;
+        flags_128[i] = 1;
+    }
+    b_13c = 0;
+    field_11c = 3;
+    field_120 = 3;
+    slot_138->field_00 = 1;
+    slot_138->field_04 = 0xd;
+    slot_138->field_08 = 0;
+    slot_138->field_0c = 1;
+    slot_138->field_10 = 1;
+    slot_138->field_14 = 0;
+    slot_138->field_18 = 0;
+    slot_138->b_5e = 1;
+    slot_138->b_5f = 0;
+    slot_138->b_60 = 0;
+    slot_138->b_61 = 0;
+    slot_138->field_64 = 0;
+    slot_138->field_68 = 0;
+    slot_138->b_6c = 0;
+    slot_138->b_6d = 0;
+    slot_138->b_6e = 0;
+    slot_138->b_6f = 0x4b;
+    slot_138->name_70[0] = 0;
+    for (int j = 0; j < 9; j++) {
+        slot_138->b_1c[j] = 0x1e;
+        slot_138->f_28[j] = 0x1e;
+        slot_138->b_4c[j] = j + 1;
+        slot_138->b_55[j] = 0;
+    }
+    field_124 = 3;
+    b_13d = 0;
+    b_13e = 0;
+    return this;
+}
+
+// 0x463D60 — release the progress records and both slot blocks.
+MATCH_FUNC(0x463D60)
+void T463320::Free_463D60()
+{
+    if (items_10c) {
+        for (int i = 0; i < count_108; i++) {
+            T462C10* p = items_10c[i];
+            if (p) {
+                p->Free_462F00();
+                sub_5F90B0(p);
+            }
+        }
+        sub_5F90B0(items_10c);
+        items_10c = 0;
+        count_108 = 0;
+    }
+    sub_5F90B0(slot_134);
+    sub_5F90B0(slot_138);
+}
+
+// 0x463DF0 — log and write the record to fd (the 0x463320 layout, newest
+// "1.04" form: progress records, both slot blocks and the trailing bytes).
+typedef void (__cdecl *Fn4378C0_3s)(int a1, int a2, char* a3);
+MATCH_FUNC(0x463DF0)
+void T463320::Save_463DF0(int fd)
+{
+    ((Fn4378C0_3s)sub_4378C0)(g_669558, 0x652a6c, name_00);
+    sub_4BEBD0(fd, name_00, 0xff);
+    sub_4BEBD0(fd, &field_118, 4);
+    sub_4BEBD0(fd, &field_100, 4);
+    sub_4BEBD0(fd, &count_108, 4);
+    for (int i = 0; i < count_108; i++)
+        items_10c[i]->Save_462F30(fd);
+    sub_4BEBD0(fd, &slot_134->field_00, 4);
+    sub_4BEBD0(fd, &slot_134->field_04, 4);
+    sub_4BEBD0(fd, &slot_134->field_08, 4);
+    sub_4BEBD0(fd, &slot_134->field_0c, 4);
+    sub_4BEBD0(fd, &slot_134->field_10, 4);
+    sub_4BEBD0(fd, &slot_134->field_14, 4);
+    sub_4BEBD0(fd, &slot_134->field_18, 4);
+    sub_4BEBD0(fd, &slot_134->b_5e, 1);
+    sub_4BEBD0(fd, &slot_134->b_5f, 1);
+    sub_4BEBD0(fd, &slot_134->b_60, 1);
+    sub_4BEBD0(fd, &slot_134->b_61, 1);
+    sub_4BEBD0(fd, &slot_134->field_64, 4);
+    sub_4BEBD0(fd, &slot_134->field_68, 4);
+    sub_4BEBD0(fd, &slot_134->b_6c, 1);
+    sub_4BEBD0(fd, &slot_134->b_6d, 1);
+    sub_4BEBD0(fd, &slot_134->b_6e, 1);
+    sub_4BEBD0(fd, &slot_134->b_6f, 1);
+    sub_4BEBD0(fd, slot_134->name_70, 0x14);
+    for (int j = 0; j < 9; j++) {
+        sub_4BEBD0(fd, &slot_134->b_1c[j], 1);
+        sub_4BEBD0(fd, &slot_134->f_28[j], 4);
+        sub_4BEBD0(fd, &slot_134->b_4c[j], 1);
+        sub_4BEBD0(fd, &slot_134->b_55[j], 1);
+        sub_4BEBD0(fd, &flags_128[j], 1);
+    }
+    sub_4BEBD0(fd, &field_11c, 4);
+    sub_4BEBD0(fd, &field_120, 4);
+    sub_4BEBD0(fd, &b_13c, 1);
+    sub_4BEBD0(fd, &slot_138->field_00, 4);
+    sub_4BEBD0(fd, &slot_138->field_04, 4);
+    sub_4BEBD0(fd, &slot_138->field_08, 4);
+    sub_4BEBD0(fd, &slot_138->field_0c, 4);
+    sub_4BEBD0(fd, &slot_138->field_10, 4);
+    sub_4BEBD0(fd, &slot_138->field_14, 4);
+    sub_4BEBD0(fd, &slot_138->field_18, 4);
+    sub_4BEBD0(fd, &slot_138->b_5e, 1);
+    sub_4BEBD0(fd, &slot_138->b_5f, 1);
+    sub_4BEBD0(fd, &slot_138->b_60, 1);
+    sub_4BEBD0(fd, &slot_138->b_61, 1);
+    sub_4BEBD0(fd, &slot_138->field_64, 4);
+    sub_4BEBD0(fd, &slot_138->field_68, 4);
+    sub_4BEBD0(fd, &slot_138->b_6c, 1);
+    sub_4BEBD0(fd, &slot_138->b_6d, 1);
+    sub_4BEBD0(fd, &slot_138->b_6e, 1);
+    sub_4BEBD0(fd, &slot_138->b_6f, 1);
+    sub_4BEBD0(fd, slot_138->name_70, 0x14);
+    for (int k = 0; k < 9; k++) {
+        sub_4BEBD0(fd, &slot_138->b_1c[k], 1);
+        sub_4BEBD0(fd, &slot_138->f_28[k], 4);
+        sub_4BEBD0(fd, &slot_138->b_4c[k], 1);
+        sub_4BEBD0(fd, &slot_138->b_55[k], 1);
+    }
+    sub_4BEBD0(fd, &field_124, 4);
+    sub_4BEBD0(fd, &b_13d, 1);
+    sub_4BEBD0(fd, &b_13e, 1);
+}
+
 // 0x464240 — store the two forwarded args at +0x110/+0x114 and pass them to
 // every record in the items table.
 MATCH_FUNC(0x464240)
@@ -891,6 +1251,50 @@ void T462C10::M_4642A0(char* src)
 }
 #pragma function(strcpy)
 
+// 0x4642D0 — select the progress record for campaign file `idx` of the
+// shared table (+0x114, count +0x110), appending a fresh one (0x462E00)
+// when none carries its name.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4642D0)
+char T463320::M_4642D0(int idx)
+{
+#ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
+    if (idx < 0 || idx >= field_110 || ((T422860Table**)field_114)[idx] == 0)
+        return 0;
+    for (int i = 0; i < count_108; i++) {
+        if (items_10c[i]->M_463180(((T422860Table**)field_114)[idx]->Name_4228E0())) {
+            field_100 = i;
+            return 1;
+        }
+    }
+    T462C10** nb = (T462C10**)sub_5F8FF0(count_108 + 1, 4);
+    if (items_10c)
+        memcpy(nb, items_10c, count_108 * 4);
+    sub_5F90B0(items_10c);
+    items_10c = nb;
+    items_10c[count_108] = new T462C10(((T422860Table**)field_114)[idx]);
+    field_100 = count_108;
+    count_108++;
+#endif
+    return 1;
+}
+#pragma function(memcpy)
+
+// 0x464420 — index in the shared campaign table of the selected progress
+// record's campaign, -1 when nothing matches.
+MATCH_FUNC(0x464420)
+int T463320::M_464420()
+{
+#ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
+    if (field_100 >= 0 && field_100 < count_108) {
+        for (int i = 0; i < field_110; i++)
+            if (items_10c[field_100]->M_463180(((T422860Table**)field_114)[i]->Name_4228E0()))
+                return i;
+    }
+#endif
+    return -1;
+}
+
 MATCH_FUNC(0x464290)
 int S46GetBulk::Get_464290()
 {
@@ -908,7 +1312,6 @@ public:
     void SetInt_46AA70(int v);
     void SetInt_46AA90(int v);
     void SetInt_46AB60(int v);
-    void SetInt_46AE40(int v);
 };
 
 MATCH_FUNC(0x464480)
@@ -917,11 +1320,6 @@ void S46SetBulk::SetInt_464480(int v)
     *(int*)((char*)this + 0x104) = v;
 }
 
-MATCH_FUNC(0x46AE40)
-void S46SetBulk::SetInt_46AE40(int v)
-{
-    *(int*)((char*)this + 0xc4) = v;
-}
 class S440720 {
 public:
     char pad_00[0x1c];
@@ -931,53 +1329,6 @@ MATCH_FUNC(0x440720)
 int S440720::Get_440720()
 {
     return *(int*)((char*)this + 0x1c);
-}
-
-// sub_440F70 (VA 0x440F70) - stdcall: returns one of two globals by flag.
-extern int g_6514FC;
-extern int g_6514E4;
-MATCH_FUNC(0x440F70)
-extern "C" int* __stdcall sub_440F70(int flag)
-{
-    return flag ? &g_6514FC : &g_6514E4;
-}
-
-// sub_4437F0 (VA 0x4437F0, 20 bytes) - cdecl: publish the arg as the global
-// pointer at 0x66A478 and stamp 0xABCD1234 at object offset +0x38178.
-int global_66A478;
-
-MATCH_FUNC(0x4437F0)
-void sub_4437F0(int v)
-{
-    global_66A478 = v;
-    *(int*)(v + 0x38178) = 0xABCD1234;
-}
-
-// sub_4441C0 (VA 0x4441C0) - member: stores the arg at +0xfc then calls the virtual
-// slot 0x20 with the constant 2.
-class S4441C0 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vat_20(int v);
-
-    char pad_04[0xfc - 4];
-    int field_0xfc;
-
-    void M_4441C0(int v);
-};
-
-MATCH_FUNC(0x4441C0)
-void S4441C0::M_4441C0(int v)
-{
-    field_0xfc = v;
-    Vat_20(2);
 }
 
 // sub_45AEF0 (VA 0x45AEF0) - member: forwards three args through virtual slot
@@ -1234,84 +1585,344 @@ T4647C0* T4647C0::Init_4647C0(char* name)
 }
 #pragma function(strcpy)
 
-// sub_465900 (VA 0x465900, 16 bytes) - member: zero four dwords at +0..+0xC
-// (a small object's clear/ctor). No calls.
-class S465900 {
+// ---- T464FD0 (profile list at app +0x1C): 0x464980..0x465070 ----
+// Records are T463320 (0x140 bytes), campaign files are 0x20c-byte objects
+// built by 0x422460 and released by the folded 0x462F00 body.
+class T464AF0Cpn {
 public:
-    int a_0;
-    int b_4;
-    int c_8;
-    int d_C;
-    S465900* M_465900();
+    char pad_000[0x20c];
+    T464AF0Cpn(char* fname);
 };
+class T464CA0Rec {
+public:
+    char pad_000[0x140];
+    T464CA0Rec(char* name, int id, char** tables, int count);
+};
+typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);
+extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
+extern void* __cdecl sub_5F8F60(int n);
+typedef int (__cdecl *Sprintf1_464AF0)(char* buf, const char* fmt, char* a);
+extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
+struct Find_464AF0 {
+    unsigned attrib;
+    int time_create;
+    int time_access;
+    int time_write;
+    unsigned size;
+    char name[260];
+};
+extern "C" int __cdecl _findfirst(const char* spec, Find_464AF0* fd);
+extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 
-MATCH_FUNC(0x465900)
-S465900* S465900::M_465900()
+// 0x464980 — save the list (when it has a file name) and release the
+// campaign files and the records.
+MATCH_FUNC(0x464980)
+void T464FD0::Free_464980()
 {
-    S465900* p = this;
-    int z = 0;
-    p->a_0 = z;
-    p->b_4 = z;
-    p->c_8 = z;
-    p->d_C = z;
-    return p;
+    if (name_14[0])
+        Save_464A30(name_14);
+    if (tables_10) {
+        for (int i = 0; i < count_c; i++) {
+            T462C10* p = (T462C10*)tables_10[i];
+            if (p) {
+                p->Free_462F00();
+                sub_5F90B0(p);
+            }
+        }
+        sub_5F90B0(tables_10);
+        tables_10 = 0;
+    }
+    if (items_8) {
+        for (int i = 0; i < count_4; i++) {
+            T463320* p = (T463320*)items_8[i];
+            if (p) {
+                p->Free_463D60();
+                sub_5F90B0(p);
+            }
+        }
+        sub_5F90B0(items_8);
+        items_8 = 0;
+    }
 }
 
-// sub_465BB0 (VA 0x465BB0) - member: index of the first 0x48-stride entry at
-// +0xc whose +0 dword equals the arg; -1 when the count at +4 is <= 0 or none.
-struct E465BB0 {
-    int field_0;
-    char pad_04[0x48 - 0x04];
-};
-class S465BB0 {
-public:
-    char pad_00[4];
-    int count_4;
-    char pad_08[0xc - 0x08];
-    E465BB0* arr_c;
-    int M_465BB0(int v);
-};
-
-MATCH_FUNC(0x465BB0)
-int S465BB0::M_465BB0(int v)
+// 0x464A30 — write the list file: "1.04" tag, next id, selection, count and
+// every record (0x463DF0).
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x464A30)
+void T464FD0::Save_464A30(char* name)
 {
-    for (int i = 0; i < count_4; i++)
-        if (arr_c[i].field_0 == v)
-            return i;
+    ((Fn4378C0_2)sub_4378C0)(g_669558, 0x652ad4);
+    strcpy(name_14, name);
+    int fd = sub_4BE7E0(name, 0x8309, 0x180);
+    if (fd != -1) {
+        sub_4BEBD0(fd, &g_652a54, 4);
+        sub_4BEBD0(fd, &field_118, 4);
+        sub_4BEBD0(fd, &index_0, 4);
+        sub_4BEBD0(fd, &count_4, 4);
+        if (count_4 > 0)
+            for (int i = 0; i < count_4; i++)
+                ((T463320*)items_8[i])->Save_463DF0(fd);
+        sub_4BE860(fd);
+    }
+}
+#pragma function(strcpy)
+
+// 0x464AF0 — rescan the campaign directory: count the matches, build one
+// campaign file object per match and rebind every record to the new list.
+MATCH_FUNC(0x464AF0)
+void T464FD0::Scan_464AF0()
+{
+#ifndef MATCHED_NATIVE   // game object path field is an int
+    if (tables_10) {
+        for (int i = 0; i < count_c; i++) {
+            T462C10* p = (T462C10*)tables_10[i];
+            if (p) {
+                p->Free_462F00();
+                sub_5F90B0(p);
+            }
+        }
+        sub_5F90B0(tables_10);
+        tables_10 = 0;
+    }
+    Find_464AF0 fdata;
+    char path[260];
+    ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, (const char*)ADDR(0x652af4),
+                                          (char*)g_6645c4->field_24 + 0xe49);
+    int h = _findfirst(path, &fdata);
+    count_c = 0;
+    if (h != -1) {
+        do {
+            count_c++;
+        } while (_findnext(h, &fdata) != -1);
+    }
+    if (count_c > 0) {
+        tables_10 = (char**)sub_5F8FF0(count_c, 4);
+        ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, (const char*)ADDR(0x652af4),
+                                              (char*)g_6645c4->field_24 + 0xe49);
+        h = _findfirst(path, &fdata);
+        if (h != -1) {
+            int i = 0;
+            for (;;) {
+                tables_10[i] = (char*)new T464AF0Cpn(fdata.name);
+                if (_findnext(h, &fdata) == -1)
+                    break;
+                i++;
+            }
+        }
+    } else
+        tables_10 = 0;
+    for (int j = 0; j < count_4; j++)
+        ((T463320*)items_8[j])->M_464240((int)tables_10, count_c);
+#endif
+}
+
+// 0x464CA0 — append a fresh record named `name` (next id, current campaign
+// files) and select it.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x464CA0)
+char T464FD0::Add_464CA0(char* name)
+{
+#ifndef MATCHED_NATIVE   // record ctor (0x463AC0) is guest-only
+    field_118++;
+    char** nb = (char**)sub_5F8FF0(count_4 + 1, 4);
+    memcpy(nb, items_8, count_4 * 4);
+    sub_5F90B0(items_8);
+    items_8 = nb;
+    items_8[count_4] = (char*)new T464CA0Rec(name, field_118, tables_10, count_c);
+    index_0 = count_4;
+    count_4++;
+#endif
+    return 1;
+}
+#pragma function(memcpy)
+
+MATCH_FUNC(0x464DB0)
+char T464FD0::M_464DB0(int a1)
+{
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        return ((T463320*)items_8[i])->M_4642D0(a1);
+    return 0;
+}
+
+MATCH_FUNC(0x464DE0)
+char T464FD0::M_464DE0(int a1, int a2)
+{
+    int i = index_0;
+    if (i >= 0 && i < count_4)
+        return ((S464490*)items_8[i])->M_4644C0(a1, a2);
+    return 0;
+}
+
+// 0x464E10 — copy every record name into a new string table at *out and
+// report the selection.
+MATCH_FUNC(0x464E10)
+int T464FD0::Names_464E10(char*** out, int* sel)
+{
+    if (count_4 > 0) {
+        *out = (char**)sub_5F8FF0(count_4, 4);
+        for (int i = 0; i < count_4; i++)
+            sub_499C40((int*)&(*out)[i], ((T43FAB0*)items_8[i])->Other_43FAB0());
+        *sel = index_0;
+    }
+    return count_4;
+}
+
+// 0x464E80 — copy every campaign file name into a new string table at *out
+// and report the selected record's campaign (0x464420).
+MATCH_FUNC(0x464E80)
+int T464FD0::Tables_464E80(char*** out, int* sel)
+{
+    if (count_c > 0) {
+        *out = (char**)sub_5F8FF0(count_c, 4);
+        for (int i = 0; i < count_c; i++)
+            sub_499C40((int*)&(*out)[i], ((T422860Table*)tables_10[i])->Name_4228E0());
+        int k = index_0;
+        if (k < count_4 && k >= 0)
+            *sel = ((T463320*)items_8[k])->M_464420();
+    }
+    return count_c;
+}
+
+MATCH_FUNC(0x464F00)
+int T464FD0::M_464F00(int a1, int* sel)
+{
+    int i = index_0;
+    if (i < count_4 && i >= 0) {
+        *sel = ((S464490*)items_8[i])->M_464490();
+        return ((S464490*)items_8[index_0])->M_464500(a1, (int)sel);
+    }
+    *sel = -1;
     return -1;
 }
 
-// sub_46CDF0 (VA 0x46CDF0, 0x11 bytes) - member getter: first dword of the
-// +0xf0 object, or -1 when null.
-class S46CDF0 {
-public:
-    int M_46CDF0();
-};
-
-MATCH_FUNC(0x46CDF0)
-int S46CDF0::M_46CDF0()
+MATCH_FUNC(0x464F50)
+int T464FD0::M_464F50()
 {
-    char* p = *(char**)((char*)this + 0xf0);
-    if (p != 0)
-        return *(int*)p;
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        return ((S464490*)items_8[i])->M_464490();
     return -1;
 }
 
-// Tail-jump forwarder (gfx region).
-void sub_469AB0();
-
-MATCH_FUNC(0x4695B0)
-void sub_4695B0()
+MATCH_FUNC(0x464F70)
+int T464FD0::M_464F70()
 {
-    sub_469AB0();
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        return ((T463320*)items_8[i])->M_464420();
+    return -1;
 }
 
-// 0x465910 — tail-call forwarder to 0x465AE0.
-extern void sub_465AE0();
-MATCH_FUNC(0x465910)
-void __cdecl sub_465910()
+MATCH_FUNC(0x464F90)
+int T464FD0::M_464F90()
 {
-    sub_465AE0();
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        return ((T422860Table*)items_8[i])->Count_5AC760();
+    return -1;
+}
+
+MATCH_FUNC(0x464FB0)
+void T464FD0::M_464FB0(int v)
+{
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        ((S46SetBulk*)items_8[i])->SetInt_464480(v);
+}
+
+MATCH_FUNC(0x465010)
+void T464FD0::M_465010()
+{
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        ((S464490*)items_8[i])->M_464530();
+    Save_464A30(name_14);
+}
+
+MATCH_FUNC(0x465040)
+char T464FD0::M_465040(int a1)
+{
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        return ((S464490*)items_8[i])->M_464550(a1);
+    return 0;
+}
+
+MATCH_FUNC(0x465070)
+int T464FD0::M_465070()
+{
+    int i = index_0;
+    if (i < count_4 && i >= 0)
+        return ((S464490*)items_8[i])->M_464580();
+    return -1;
+}
+
+// 0x465090 — delete record `idx` (0x463D60 + free), close the gap in +0x08
+// and pull the current index back when it pointed past the new end.
+MATCH_FUNC(0x465090)
+void T464FD0::Remove_465090(int idx)
+{
+    if (idx >= 0 && idx < count_4) {
+        T463320* it = (T463320*)items_8[idx];
+        if (it) {
+            it->Free_463D60();
+            sub_5F90B0(it);
+        }
+        for (int i = idx; i < count_4 - 1; i++)
+            items_8[i] = items_8[i + 1];
+        count_4--;
+        if (index_0 == count_4)
+            index_0 = count_4 - 1;
+    }
+}
+
+// 0x465140 — apply the current record's game settings (0x464720); with no
+// record, apply a default 0x84-byte settings block through the game object
+// (0x5BAB10) while keeping its two bytes 0x5BB140/0x5BB150.
+class T465140Rec {
+public:
+    void M_464720();
+};
+MATCH_FUNC(0x465140)
+void T464FD0::Apply_465140()
+{
+    ((Fn4378C0_4)sub_4378C0)((*(S4647C0App**)ADDR(0x664520))->f160c, 5, 0x652afc, index_0);
+    if (index_0 == -1) {
+        T463320Slot* s = (T463320Slot*)sub_5F8F60(0x84);
+        s->field_00 = 1;
+        s->field_04 = 0xd;
+        s->field_08 = 0;
+        s->field_0c = 1;
+        s->field_10 = 1;
+        s->field_14 = 0;
+        s->field_18 = 0;
+        s->b_5e = 1;
+        s->b_5f = 0;
+        s->b_60 = 0;
+        s->b_61 = 0;
+        s->field_64 = 0;
+        s->field_68 = 0;
+        s->b_6c = 0;
+        s->b_6d = 0;
+        s->b_6e = 0;
+        s->b_6f = 0x4b;
+        s->name_70[0] = 0;
+        for (int i = 0; i < 9; i++) {
+            s->b_1c[i] = 0x1e;
+            s->f_28[i] = 0x1e;
+            s->b_4c[i] = i + 1;
+            s->b_55[i] = 0;
+        }
+        unsigned char b1 = g_6645c4->Get_5BB140();
+        unsigned char b2 = g_6645c4->Get_5BB150();
+        g_6645c4->M_5BAB10((int)s);
+        g_6645c4->SetByte_5BB1E0(b1);
+        g_6645c4->SetByte_5BB1F0(b2);
+        sub_5F90B0(s);
+        return;
+    }
+    ((T465140Rec*)items_8[index_0])->M_464720();
 }
 
 // 0x465100 — dispatch through the array at +8 using the index at +0.
@@ -1370,57 +1981,7 @@ void S465120::M_465120()
     this->array_08[this->index_00]->Other_4646D0();
 }
 
-// 0x4457F0 — clear the field at +0x158 then forward.
-class S4457F0 {
-public:
-    char pad_00[0x158];
-    int field_158;                // +0x158
-    void M_4457F0();
-};
-class T4A1CD0 {
-public:
-    void Other_4A1CD0();
-};
-MATCH_FUNC(0x4457F0)
-void S4457F0::M_4457F0()
-{
-    this->field_158 = 0;
-    ((T4A1CD0*)this)->Other_4A1CD0();
-}
-
-// 0x4436B0 — set a global field to 0xffff then forward.
-extern char* g_66A478;
-class T4436B0 {
-public:
-    char pad_00[0x38128];
-    int field_38128;              // +0x38128
-};
-extern void __cdecl sub_4429B0();
-MATCH_FUNC(0x4436B0)
-void __cdecl sub_4436B0()
-{
-    (((T4436B0*)ADDR(g_66A478)))->field_38128 = 0xffff;
-    sub_4429B0();
-}
-
 // Scalar deleting destructor wrappers.
-
-class Td443a70 {
-public:
-    void Other_443a70();
-};
-class Sd443A50 {
-public:
-    Sd443A50* D_443A50(int flags);
-};
-MATCH_FUNC(0x443A50)
-Sd443A50* Sd443A50::D_443A50(int flags)
-{
-    ((Td443a70*)this)->Other_443a70();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 class Td45a5e0 {
 public:
@@ -1456,17 +2017,6 @@ Sd45D0F0* Sd45D0F0::D_45D0F0(int flags)
     return this;
 }
 
-// 0x4424D0 — four-byte element copy loop.
-MATCH_FUNC(0x4424D0)
-void sub_4424D0(int* dest, int* src, int count)
-{
-    while (count != 0)
-    {
-        *dest++ = *src++;
-        count--;
-    }
-}
-
 // 0x45B520 — conditional one-argument thiscall on the field at +0x188.
 class Tc4BD7A0 {
 public:
@@ -1486,32 +2036,125 @@ void Sc45B520::M_45B520(int a1)
 }
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
-// 0x461CA0 — reset the 0x100-byte buffer head/tail bytes, then forward it to
-// the 0x45F6F0 screen helper through the object stored at this->+0x00.
-class T45F6F0_461CA0 {
+
+#ifndef MATCHED_NATIVE
+// 0x440760 — stdcall combat estimate between two unit-id lists (called from
+// the AI at 0x581BA9): for each side, total hit points of the other side over
+// the summed damage rate (unit +0x120 attack value / target +0x11C, or 0.1*hp
+// when the attacker's AI +0xC0 check passes); FLT_MAX when nothing hits.
+// Local views: unit AI object (+0x6C via 0x52BDA0), unit, world lookup.
+class T440760AI {
 public:
-    void Other_45F6F0(int a1, int a2, char* a3);
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
+    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
+    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
+    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
+    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
+    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
+    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
+    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
+    virtual void s2D(); virtual void s2E(); virtual void s2F();
+    virtual int Check_C0(int player, int a2);   // +0xC0
 };
-class S461CA0 {
+class T440760Unit {
 public:
-    void* field_00;               // +0x00 object workspace
-    void M_461CA0(char* a1);
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
+    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
+    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
+    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
+    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
+    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
+    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
+    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
+    virtual void s2D(); virtual void s2E(); virtual void s2F(); virtual void s30(); virtual void
+    s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void
+    s3A(); virtual void s3B(); virtual void s3C(); virtual void s3D(); virtual void s3E();
+    virtual void s3F(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void
+    s43(); virtual void s44(); virtual void s45(); virtual void s46();
+    virtual float Get_11C();                    // +0x11C
+    virtual float Get_120(T440760Unit* other);  // +0x120
+    int field_04;                 // +0x04 owning player
+    char pad_08[0x30 - 0x08];
+    float field_30;               // +0x30 hit points
+    T440760AI* AI_52BDA0();       // 0x52BDA0: returns +0x6C
+};
+class T440760World {
+public:
+    T440760Unit* Find_5EA420(int id);
+};
+class T440760Game {
+public:
+    char pad_000[0x41C];
+    T440760World* world_41c;      // +0x41C
 };
 
-MATCH_FUNC(0x461CA0)
-void S461CA0::M_461CA0(char* a1)
+MATCH_FUNC(0x440760)
+void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, float* outB)
 {
-    a1[0] = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-    a1[3] = 0;
-    a1[0x3fc] = 0xff;
-    a1[0x3fd] = 0xff;
-    a1[0x3fe] = 0xff;
-    a1[0x3ff] = 0;
-    ((T45F6F0_461CA0*)field_00)->Other_45F6F0(0, 0x100, a1);
+    int i;
+    int j;
+    if (idsA == 0 || nA <= 0 || idsB == 0 || nB <= 0) {
+        *outB = 3.4028235e38f;
+        *outA = 3.4028235e38f;
+        return;
+    }
+    float sumA = 0.0f;
+    float hpB = 0.0f;
+    for (i = 0; i < nB; i++) {
+        T440760World* wi = ((T440760Game*)g_6645c4)->world_41c;
+        T440760Unit* b = wi->Find_5EA420(idsB[i]);
+        if (b == 0)
+            continue;
+        hpB += b->field_30;
+        for (j = 0; j < nA; j++) {
+            T440760World* wj = ((T440760Game*)g_6645c4)->world_41c;
+            T440760Unit* a = wj->Find_5EA420(idsA[j]);
+            if (a == 0 || a->AI_52BDA0() == 0)
+                continue;
+            float t = b->Get_120(a);
+            if (t <= 1e-7f) {
+                if (a->AI_52BDA0()->Check_C0(b->field_04, 0) == 1)
+                    sumA += b->field_30 * 0.1f;
+            } else
+                sumA += t / a->Get_11C();
+        }
+    }
+    if (sumA < 1e-7f)
+        *outA = 3.4028235e38f;
+    else
+        *outA = hpB / sumA;
+    float sumB = 0.0f;
+    float hpA = 0.0f;
+    for (i = 0; i < nA; i++) {
+        T440760World* wi = ((T440760Game*)g_6645c4)->world_41c;
+        T440760Unit* b = wi->Find_5EA420(idsA[i]);
+        if (b == 0)
+            continue;
+        hpA += b->field_30;
+        for (j = 0; j < nB; j++) {
+            T440760World* wj = ((T440760Game*)g_6645c4)->world_41c;
+            T440760Unit* a = wj->Find_5EA420(idsB[j]);
+            if (a == 0 || a->AI_52BDA0() == 0)
+                continue;
+            float t = b->Get_120(a);
+            if (t <= 1e-7f) {
+                if (a->AI_52BDA0()->Check_C0(b->field_04, 0) == 1)
+                    sumB += b->field_30 * 0.1f;
+            } else
+                sumB += t / a->Get_11C();
+        }
+    }
+    if (sumB < 1e-7f)
+        *outB = 3.4028235e38f;
+    else
+        *outB = hpA / sumB;
 }
-#include "gfx/T45EDE0Sub.hpp"
+#endif
 
 // 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
 // entries (or 32 more than now when n only just outgrows it), keeping the
@@ -1527,6 +2170,10 @@ public:
     int cap_0c;                   // +0x0C
     int Grow_440A20(int n);
 };
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// w3 sweep (all still c->edi, p->ebx; the store order follows the registers):
+// permute safe/--types/--loose, single-def `if (n < cap || (c = cap+32) <= n)
+// c = n;`, dead `p = 0`/`c = 0` initialisers, `p != 0` return, operator new.
 WIP_FUNC(0x440A20)
 int S440A20::Grow_440A20(int n)
 {
@@ -1553,69 +2200,3 @@ void __cdecl Hook_4378C0_2Arg(void* a1, int a2)
 {
     Hook_4378C0(a1, a2, 0);
 }
-
-// 0x45FB60 — five-argument node-registration member: store the container at
-// +0 and the fifth argument at +0xF0, copy the container's +0x04 value into
-// +0x04, lazily allocate a 0xC node through 0x5F8FF0(1,0xC) with
-// {this,0,0}, append it to the container's +0x14 singly linked list (setting
-// the new node's +4 to the previous tail), return 0 when the container's
-// +0x3C byte is 1 or the node allocation fails, otherwise run the matched
-// M_45FED0(a2,a3,a4) and return 1.
-class T45FB60Node {
-public:
-    int field_0;                  // +0x00 owner/back pointer
-    int field_4;                  // +0x04 previous tail
-    T45FB60Node* field_8;         // +0x08 next
-};
-class T45FB60Container {
-public:
-    char pad_00[0x14];
-    T45FB60Node* field_14;        // +0x14 list head
-    char pad_18[0x3c - 0x18];
-    unsigned char field_3c;       // +0x3C mode byte
-};
-class S_45FB60 {
-public:
-    void* field_00;               // +0x00 container
-    int field_04;                 // +0x04 container +0x04 copy
-    char pad_08[0xac - 0x08];
-    T45FB60Node* field_ac;        // +0xAC lazily built node
-    char pad_b0[0xf0 - 0xb0];
-    int field_f0;                 // +0xF0 fifth argument
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
-};
-MATCH_FUNC(0x45FB60)
-int S_45FB60::M_45FB60(int a1, int a2, int a3, int a4, int a5)
-{
-    field_00 = (void*)a1;
-    field_f0 = a5;
-    if (field_00 != 0)
-    {
-        field_04 = *(int*)((char*)field_00 + 4);
-        if (field_ac == 0)
-        {
-            void* p = sub_5F8FF0(1, 0xc);
-            field_ac = (T45FB60Node*)p;
-            if (p == 0)
-                return 0;
-            ((T45FB60Node*)p)->field_0 = (int)this;
-            *(int*)((char*)field_ac + 4) = 0;
-            *(int*)((char*)field_ac + 8) = 0;
-            if (((T45FB60Container*)field_00)->field_14 == 0)
-                ((T45FB60Container*)field_00)->field_14 = field_ac;
-            else
-            {
-                T45FB60Node* n = ((T45FB60Container*)field_00)->field_14;
-                while (n->field_8 != 0)
-                    n = n->field_8;
-                n->field_8 = field_ac;
-                *(int*)((char*)field_ac + 4) = (int)n;
-            }
-        }
-        if (((T45FB60Container*)field_00)->field_3c == 1)
-            return 0;
-    }
-    ((T45EDE0Sub*)this)->M_45FED0(a2, a3, a4);
-    return 1;
-}
-

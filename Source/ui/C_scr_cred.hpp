@@ -1,0 +1,11 @@
+// C_scr_cred — the credits scroll list (scr_cred, vtable 0x624770, 73 slots,
+// pnl_lst-derived; dtor 0x4D6A40, deleting dtor 0x4D6A20 in ui/free_ui.cpp,
+// draw 0x4D6B20 "scr_cred::draw"). It scrolls the 0x4D6120 credits screen's
+// lines; 0x4D6C00 draws one line with a drop shadow.
+#pragma once
+#include "ui/C_pnl_lst.hpp"
+
+class C_scr_cred : public C_pnl_lst {
+public:
+    void DrawLine_4D6C00(int dc, short line, short row, int color, int shadow);
+};

@@ -11,6 +11,348 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern struct ViewMousePtr* g_66db7c;
 
+// 0x5D1F50 — C_view constructor: panel-base ctor 0x4A0270 (EH-protected),
+// vtable 0x62CC3C, clear the view state (scroll mirrored to g_77221c/g_772220,
+// last cursor -9999.0f, rect -1 via 0x5D40F0), 8-entry +0x36C table
+// (calloc 8 x 0x14), clear the hit/level tables. Written as a real ctor whose
+// clears sit in an inline Mid ctor (so the EH state store lands late).
+#ifndef MATCHED_NATIVE
+extern int g_77221c;
+extern int g_772220;
+class C_view_CtorBase {
+public:
+    C_view_CtorBase();                // 0x4A0270
+    ~C_view_CtorBase();
+    int vtbl_00;
+};
+class C_view_CtorMid : public C_view_CtorBase {
+public:
+    C_view_CtorMid()
+    {
+        vtbl_00 = 0x62cc3c;
+        f_100 = 0;
+        f_104 = 0;
+        f_108 = 0;
+        f_10c = 0;
+        f_110 = 0;
+        f_114 = 0;
+        f_116 = 0;
+        f_11a = 0;
+        f_118 = 0;
+        f_11c = 0;
+        f_122 = 0;
+        f_124 = 0;
+        f_126 = 0;
+        f_128 = 0;
+        f_12a = 0;
+        f_12c = 0;
+        f_12e = 0;
+        f_130 = 0;
+        f_132 = 0;
+        f_134 = 0;
+        f_136 = 0;
+        f_138 = 0;
+        f_f8 = 0;
+        f_fc = 0;
+        g_77221c = f_f8;
+        g_772220 = f_fc;
+        f_13c = -9999.0f;
+        f_140 = -9999.0f;
+        f_144 = 0;
+        f_146 = 0;
+        f_338 = 0;
+        f_158 = -1;
+        f_15c = 0;
+        f_160 = 0;
+        f_164 = 0;
+        f_168 = 0;
+        f_16c = 0;
+        f_170 = -1;
+        f_174 = -1;
+        f_178 = 0;
+        f_17c = 0.0f;
+        f_180 = 0.0f;
+        f_184 = 0.0f;
+        f_188 = 0.0f;
+    }
+    char pad_4[0xf8 - 0x4];
+    int f_f8;               // +0xF8
+    int f_fc;               // +0xFC
+    int f_100;              // +0x100
+    int f_104;              // +0x104
+    int f_108;              // +0x108
+    int f_10c;              // +0x10C
+    int f_110;              // +0x110
+    short f_114;            // +0x114
+    short f_116;            // +0x116
+    short f_118;            // +0x118
+    short f_11a;            // +0x11A
+    short f_11c;            // +0x11C
+    char pad_11e[0x122 - 0x11e];
+    short f_122;            // +0x122
+    short f_124;            // +0x124
+    short f_126;            // +0x126
+    short f_128;            // +0x128
+    short f_12a;            // +0x12A
+    short f_12c;            // +0x12C
+    short f_12e;            // +0x12E
+    short f_130;            // +0x130
+    short f_132;            // +0x132
+    short f_134;            // +0x134
+    short f_136;            // +0x136
+    short f_138;            // +0x138
+    char pad_13a[0x13c - 0x13a];
+    float f_13c;            // +0x13C
+    float f_140;            // +0x140
+    unsigned char f_144;    // +0x144
+    char pad_145[0x146 - 0x145];
+    unsigned char f_146;    // +0x146
+    char pad_147[0x158 - 0x147];
+    short f_158;            // +0x158
+    char pad_15a[0x15c - 0x15a];
+    int f_15c;              // +0x15C
+    int f_160;              // +0x160
+    int f_164;              // +0x164
+    int f_168;              // +0x168
+    unsigned char f_16c;    // +0x16C
+    char pad_16d[0x170 - 0x16d];
+    int f_170;              // +0x170
+    int f_174;              // +0x174
+    int f_178;              // +0x178
+    float f_17c;             // +0x17C
+    float f_180;             // +0x180
+    float f_184;             // +0x184
+    float f_188;             // +0x188
+    int f_18c;              // +0x18C
+    int f_190;              // +0x190
+    int f_194;              // +0x194
+    int f_198;              // +0x198
+    int f_19c;              // +0x19C
+    char pad_1a0[0x2dc - 0x1a0];
+    int f_2dc;              // +0x2DC
+    int f_2e0;              // +0x2E0
+    int f_2e4;              // +0x2E4
+    int f_2e8;              // +0x2E8
+    int f_2ec;              // +0x2EC
+    int f_2f0;              // +0x2F0
+    int f_2f4;              // +0x2F4
+    char pad_2f8[0x2fc - 0x2f8];
+    int f_2fc;              // +0x2FC
+    int f_300;              // +0x300
+    int f_304;              // +0x304
+    char pad_308[0x310 - 0x308];
+    int f_310[5];          // +0x310
+    int f_324[5];          // +0x324
+    int f_338;              // +0x338
+    int f_33c;              // +0x33C
+    int f_340;              // +0x340
+    int f_344;              // +0x344
+    int f_348;              // +0x348
+    int f_34c;              // +0x34C
+    int f_350;              // +0x350
+    int f_354;              // +0x354
+    int f_358;              // +0x358
+    int f_35c;              // +0x35C
+    int f_360;              // +0x360
+    int f_364;              // +0x364
+    int f_368;              // +0x368
+    void* f_36c;            // +0x36C
+    int f_370;              // +0x370
+    int f_374;              // +0x374
+    int f_378[9];          // +0x378
+    int f_39c[17];          // +0x39C
+    int f_3e0[17];          // +0x3E0
+    int f_424[17];          // +0x424
+    int f_468[18];          // +0x468
+    int f_4b0[40];          // +0x4B0
+    char pad_550[0x8a4 - 0x550];
+    int f_8a4;              // +0x8A4
+    int f_8a8;              // +0x8A8
+    int f_8ac;              // +0x8AC
+
+};
+class C_view_Ctor_5D1F50 : public C_view_CtorMid {
+public:
+    C_view_Ctor_5D1F50();
+    void SetRect_5D40F0(int x0, int y0, int x1, int y1);
+};
+// WIP: 2 bytes. The four +0x17C..+0x188 zero stores use a second zero
+// register (xor edx,edx, scheduled after the +0xF8 reload) where ours reuses
+// ebx. Tried int/float types, 0.0f literals, an inline setter (1 or 4 args),
+// a member subobject with its own ctor, moving them to the derived body.
+// The Mid split fixes the EH state-store position; plain loops (not memset)
+// fix the rep stosd scheduling.
+// Bucket CONST (docs/wip_analysis.md): two zero registers mean two separately
+// defined zero values, not a typed zero. Scripts/permute.py: no exact form.
+// Sweep 2: an intrinsic `memset(&f_17c, 0, 16)` (with #pragma intrinsic) puts
+// `xor edx,edx` exactly where the original has it, but stores through
+// `lea ecx,[esi+0x17c]` instead of [esi+0x17c..]; 0.0 (double), chained
+// assignment, a float local and struct copies don't split the zero.
+WIP_FUNC(0x5D1F50)
+C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
+{
+    SetRect_5D40F0(-1, -1, -1, -1);
+    f_18c = 0;
+    f_190 = 0;
+    f_194 = 0;
+    f_33c = 0;
+    f_340 = 0;
+    f_344 = 0;
+    f_198 = 0;
+    f_19c = 0;
+    f_2e4 = 0;
+    f_2e8 = 0;
+    f_2dc = 0;
+    f_2e0 = 0;
+    f_2ec = 0;
+    f_2f0 = 0;
+    f_2f4 = 0;
+    f_2fc = 0;
+    f_300 = 0;
+    f_304 = 0;
+    f_348 = 0;
+    f_34c = 0;
+    for (int i = 0; i < 5; i++) {
+        f_310[i] = 0;
+        f_324[i] = 0;
+    }
+    f_350 = 0;
+    f_354 = (int)0x80000000;
+    f_358 = 0;
+    f_35c = 0;
+    f_360 = 0;
+    f_364 = 0;
+    f_368 = 0;
+    f_370 = 0;
+    f_374 = 8;
+    f_36c = calloc_5F8FF0(f_374, 0x14);
+    int k;
+    for (k = 0; k < (int)(sizeof(f_378) / 4); k++)
+        f_378[k] = 0;
+    for (k = 0; k < (int)(sizeof(f_39c) / 4); k++)
+        f_39c[k] = 0;
+    for (k = 0; k < (int)(sizeof(f_3e0) / 4); k++)
+        f_3e0[k] = 0;
+    for (k = 0; k < (int)(sizeof(f_424) / 4); k++)
+        f_424[k] = 0;
+    for (k = 0; k < (int)(sizeof(f_468) / 4); k++)
+        f_468[k] = 0;
+    for (k = 0; k < (int)(sizeof(f_4b0) / 4); k++)
+        f_4b0[k] = 0;
+    f_8a4 = 0;
+    f_8a8 = 0;
+    f_8ac = 0;
+}
+#endif
+
+// 0x5D2230 — C_view destructor (vtable 0x62CC3C): release the water shape,
+// 0x5D3CC0, the +0x160 pen, unpublish the remap tables and free the loaded
+// tables (0x5D2FB0), then the clip spans, span/edge tables, overlays, hit
+// pools and the +0x36C table; reset the mouse pointer clip, 0x5DB200, and the
+// panel-base cleanup 0x4A03B0 (called explicitly, then again as the automatic
+// base dtor). Shadow classes give the automatic vptr store + EH frame.
+extern void __cdecl sub_5F90B0(void* p);
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
+extern int g_772238;
+extern unsigned char** g_771600;
+class C_view_DtorBase {
+public:
+    virtual void Vt_00();
+    ~C_view_DtorBase();           // 0x4A03B0
+    void Other_4A03B0();          // 0x4A03B0 same body, named
+};
+class C_view_Dtor_5D2230 : public C_view_DtorBase {
+public:
+    char pad_04[0x160 - 4];
+    void* f160;                   // +0x160 pen
+    char pad_164[4];
+    T51E7F0Entry* f168;           // +0x168
+    char pad_16c[0x18c - 0x16c];
+    C_cluster_522EB0* f18c;       // +0x18C
+    C_cluster_522EB0* f190;       // +0x190
+    C_cluster_522EB0* f194;       // +0x194
+    void* f198;                   // +0x198
+    void* f19c;                   // +0x19C
+    char pad_1a0[0x2dc - 0x1a0];
+    void* f2dc;                   // +0x2DC
+    char pad_2e0[0x2f0 - 0x2e0];
+    void* f2f0;                   // +0x2F0
+    char pad_2f4[0x310 - 0x2f4];
+    void* hit_pool[5];            // +0x310
+    char pad_324[0x340 - 0x324];
+    void* f340;                   // +0x340
+    char pad_344[0x348 - 0x344];
+    ViewOverlay* f348;            // +0x348
+    ViewOverlay* f34c;            // +0x34C
+    char pad_350[0x36c - 0x350];
+    void* f36c;                   // +0x36C
+
+    ~C_view_Dtor_5D2230();
+    void Sub_5D2FB0();
+    void Sub_5D3CC0();
+    void Sub_5DB200();
+};
+
+// 0x5D2210 — scalar deleting destructor: dtor body 0x5D2230, then free.
+MATCH_FUNC(0x5D2210)
+C_view* C_view::Delete_5D2210(int flags)
+{
+    ((C_view_Dtor_5D2230*)this)->~C_view_Dtor_5D2230();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+MATCH_FUNC(0x5D2230)
+C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
+{
+    if (f168) {
+        delete f168;
+        f168 = 0;
+    }
+    Sub_5D3CC0();
+    if (f160) {
+        DeleteObject(f160);
+        f160 = 0;
+    }
+    g_772238 = 0;
+    g_771600 = 0;
+    Sub_5D2FB0();
+    if (f340)
+        sub_5F90B0(f340);
+    if (f18c)
+        delete f18c;
+    if (f190)
+        delete f190;
+    if (f194)
+        delete f194;
+    if (f198)
+        sub_5F90B0(f198);
+    if (f19c)
+        sub_5F90B0(f19c);
+    if (f2dc)
+        sub_5F90B0(f2dc);
+    if (f2f0)
+        sub_5F90B0(f2f0);
+    if (f348)
+        delete f348;
+    if (f34c)
+        delete f34c;
+    for (int i = 0; i < 5; i++)
+        if (hit_pool[i])
+            sub_5F90B0(hit_pool[i]);
+    if (g_66db7c) {
+        g_66db7c->M_48A840(0);
+        g_66db7c->M_48A850(0);
+    }
+    if (f36c)
+        sub_5F90B0(f36c);
+    Sub_5DB200();
+    Other_4A03B0();
+}
+#endif
+
 // 0x5D2410 — view setup: base panel setup (0x4A0460), clear the cursor/origin,
 // GDI objects, the water shape, tile spans (0x5D25C0), the per-level hit pools
 // and the rest (0x5D28D0). The "%s.shp" name is formatted but unused.
@@ -22,7 +364,7 @@ int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     int i;
 
     ((C_vt621F6C*)this)->M_4A0460(a1, a2, a3, a4, a5, a6, a7);
-    this->cursor = 0;
+    this->area_100 = 0;
     this->f104 = a8;
     this->start_x = 0;
     this->start_y = 0;
@@ -54,6 +396,273 @@ void C_view::Focus_5D2590(int on)
         g_66db7c->M_48A850(this->f78);
 }
 
+// 0x5D25C0 — load DATA\TILEEDGE.DAT (+0x198: 17 tables of 47 {rows, f4}
+// span pairs) and DATA\BLKEDGE.DAT (+0x19C: 17 x 47 dwords), turning their
+// file offsets into pointers; then the 256-entry +0x1B4 edge-shape index: a
+// side bit cancelled by an adjacent corner bit is invalid (-1 at first, then
+// the index of the shape with those bits cleared).
+extern int __cdecl sub_5FDCD4(char* path, int flags);
+extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
+extern int __cdecl sub_5FDFA4(int fh);
+extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
+extern int __cdecl sub_5FDA2B(int fh);
+#pragma intrinsic(memset)
+MATCH_FUNC(0x5D25C0)
+void C_view::Sub_5D25C0()
+{
+#ifndef MATCHED_NATIVE
+    int fh;
+    int len;
+    int base;
+    int i;
+    int k;
+    fh = sub_5FDCD4("DATA\\TILEEDGE.DAT", 0x8000);
+    if (fh != -1) {
+        sub_5FDFB5(fh, 0, 2);
+        len = sub_5FDFA4(fh);
+        spans = (ViewSpanSet**)calloc_5F8FF0(1, len);
+        sub_5FDFB5(fh, 0, 0);
+        sub_5FDADE(fh, spans, len);
+        sub_5FDA2B(fh);
+        base = (int)spans;
+        for (i = 0; i < 17; i++)
+            spans[i] = (ViewSpanSet*)((int)spans[i] + base);
+        for (i = 0; i < 17; i++) {
+            ViewSpanSet* s = spans[i];
+            for (k = 0; k < 47; k++) {
+                if (s[k].rows)
+                    s[k].rows = (ViewSpan*)((int)s[k].rows + base);
+                if (s[k].f4)
+                    s[k].f4 += base;
+            }
+        }
+    }
+    fh = sub_5FDCD4("DATA\\BLKEDGE.DAT", 0x8000);
+    if (fh != -1) {
+        sub_5FDFB5(fh, 0, 2);
+        len = sub_5FDFA4(fh);
+        blk_19c = (int**)calloc_5F8FF0(1, len);
+        sub_5FDFB5(fh, 0, 0);
+        sub_5FDADE(fh, blk_19c, len);
+        sub_5FDA2B(fh);
+        base = (int)blk_19c;
+        for (i = 0; i < 17; i++)
+            blk_19c[i] = (int*)((int)blk_19c[i] + base);
+        for (i = 0; i < 17; i++) {
+            int* b = blk_19c[i];
+            for (k = 0; k < 47; k++) {
+                if (b[k])
+                    b[k] += base;
+            }
+        }
+    }
+    memset(&span_set, 0xff, 256);
+    int n = 0;
+    for (i = 0; i < 256; i++) {
+        int ok = 1;
+        int s1 = (i & 1) == 1;
+        int s2 = (i & 2) == 2;
+        int s4 = (i & 4) == 4;
+        int s8 = (i & 8) == 8;
+        int s10 = (i & 0x10) == 0x10;
+        int s20 = (i & 0x20) == 0x20;
+        int s40 = (i & 0x40) == 0x40;
+        if ((i & 0x80) == 0x80 && (s1 || s8))
+            ok = 0;
+        if (s40 && (s4 || s8))
+            ok = 0;
+        if (s20 && (s2 || s4))
+            ok = 0;
+        if (s10 && (s1 || s2))
+            ok = 0;
+        if (ok)
+            (&span_set)[i] = n++;
+    }
+    for (i = 0; i < 256; i++) {
+        if ((&span_set)[i] == 0xff) {
+            int m1 = i & 1;
+            int m2 = i & 2;
+            int m4 = i & 4;
+            int m8 = i & 8;
+            int m10 = i & 0x10;
+            int m20 = i & 0x20;
+            int m40 = i & 0x40;
+            int m80 = i & 0x80;
+            if (m80) { m8 = 0; m1 = 0; }
+            if (m40) { m8 = 0; m4 = 0; }
+            if (m20) { m4 = 0; m2 = 0; }
+            if (m10) { m2 = 0; m1 = 0; }
+            (&span_set)[i] = (&span_set)[m80 | m40 | m20 | m10 | m8 | m4 | m2 | m1];
+        }
+    }
+#endif
+}
+#pragma function(memset)
+
+// 0x5D28D0 — load the terrain blend data files through a 0x4BEC90 reader:
+// VIEW_ICM (9 remap tables, published as g_771600), STEMPLET (17 templates,
+// offsets +0x14/+0x18 relocated), FilterMaps, LightMaps, PatternMasks,
+// blendomatic (4 modes: size, bit table, 31 optional tiles) and LoqMaps
+// (length-prefixed, 0 = none); then the diamond row widths, the edge tables
+// (0x5D2DA0) and the scratch tile image over template 0. Any read failure
+// stops loading.
+// WIP: one diff left: the STEMPLET +0x14/+0x18 fixup. The original does
+// load/add/store, load/add/store all in ecx; ours loads both first (edx, ecx).
+// Mixed int/char* views serialize it but put the first in edx. Tried struct
+// fields int/char*, int[2], char* offsets, inline Fix(), permute --types.
+// (Separate per-loop counters + the v/tmp row loop fixed the f=edi/i=ebp roles
+// and the 25-step down-counter.)
+#include "ui/C_cluster_4BEC90.hpp"
+struct ViewTemplate {
+    char pad_00[0x14];
+    int off_14;                   // +0x14 file offset, relocated to a pointer
+    int off_18;                   // +0x18
+};
+class ViewDatFile : public C_cluster_4BEC90 {
+public:
+    ~ViewDatFile();               // 0x4BECB0
+};
+class ViewTileImage : public T51E7F0Entry {
+public:
+    ViewTileImage(ViewTemplate* src);   // 0x51E9E0
+};
+extern int g_772238;
+extern unsigned char** g_771600;
+WIP_FUNC(0x5D28D0)
+void C_view::Sub_5D28D0()
+{
+#ifndef MATCHED_NATIVE
+    int i0, i1, i2, i3, i4, i5, i6, i7;
+    int len;
+    int tmp;
+    int v;
+    ViewDatFile* f = (ViewDatFile*)new C_cluster_4BEC90("DATA\\VIEW_ICM.DAT");
+    if (!f->Open_4BED50())
+        goto done;
+    for (i0 = 0; i0 < 9; i0++) {
+        icm_378[i0] = (unsigned char*)operator new(0x8000);
+        if (!f->Read_4BEEB0(icm_378[i0], 0x8000))
+            goto done;
+    }
+    f->Close_4BEE10();
+    if (!f->Reopen_4BED20("DATA\\STEMPLET.DAT"))
+        goto done;
+    for (i1 = 0; i1 < 17; i1++) {
+        if (!f->Read_4BEEB0(&len, 4))
+            goto done;
+        if (len == 0) {
+            templ_39c[i1] = 0;
+        } else {
+            templ_39c[i1] = (ViewTemplate*)operator new(len);
+            if (!f->Read_4BEEB0(templ_39c[i1], len))
+                goto done;
+            ViewTemplate* t = templ_39c[i1];
+            t->off_14 += (int)t;
+            t->off_18 += (int)t;
+        }
+    }
+    f->Close_4BEE10();
+    if (!f->Reopen_4BED20("DATA\\FilterMaps.dat"))
+        goto done;
+    for (i2 = 0; i2 < 17; i2++) {
+        if (!f->Read_4BEEB0(&len, 4))
+            goto done;
+        if (len == 0) {
+            filter_3e0[i2] = 0;
+        } else {
+            filter_3e0[i2] = operator new(len);
+            if (!f->Read_4BEEB0(filter_3e0[i2], len))
+                goto done;
+        }
+    }
+    f->Close_4BEE10();
+    if (!f->Reopen_4BED20("DATA\\LightMaps.dat"))
+        goto done;
+    for (i3 = 0; i3 < 18; i3++) {
+        if (!f->Read_4BEEB0(&len, 4))
+            goto done;
+        if (len == 0) {
+            light_468[i3] = 0;
+        } else {
+            light_468[i3] = operator new(len);
+            if (!f->Read_4BEEB0(light_468[i3], len))
+                goto done;
+        }
+    }
+    f->Close_4BEE10();
+    if (!f->Reopen_4BED20("DATA\\PatternMasks.dat"))
+        goto done;
+    for (i4 = 0; i4 < 40; i4++) {
+        if (!f->Read_4BEEB0(&len, 4))
+            goto done;
+        if (len == 0) {
+            pattern_4b0[i4] = 0;
+        } else {
+            pattern_4b0[i4] = operator new(len);
+            if (!f->Read_4BEEB0(pattern_4b0[i4], len))
+                goto done;
+        }
+    }
+    f->Close_4BEE10();
+    f->Reopen_4BED20("DATA\\blendomatic.dat");
+    if (!f->Read_4BEEB0(&tmp, 4))
+        goto done;
+    if (!f->Read_4BEEB0(&tmp, 4))
+        goto done;
+    for (i5 = 0; i5 < 4; i5++) {
+        int size;
+        if (!f->Read_4BEEB0(&size, 4))
+            goto done;
+        blends_550[i5].size = size;
+        for (tmp = 0; tmp < 31; tmp++) {
+            unsigned char used;
+            if (!f->Read_4BEEB0(&used, 1))
+                goto done;
+            blends_550[i5].used[tmp] = used != 0;
+            blends_550[i5].tiles[tmp] = 0;
+        }
+        blends_550[i5].bits = (int*)operator new(size * 4);
+        if (!f->Read_4BEEB0(blends_550[i5].bits, size * 4))
+            goto done;
+        for (tmp = 0; tmp < 31; tmp++) {
+            if (blends_550[i5].used[tmp]) {
+                blends_550[i5].tiles[tmp] = operator new(size);
+                if (!f->Read_4BEEB0(blends_550[i5].tiles[tmp], size))
+                    goto done;
+            }
+        }
+    }
+    f->Close_4BEE10();
+    f->Reopen_4BED20("DATA\\LoqMaps.dat");
+    for (i6 = 0; i6 < 17; i6++) {
+        if (!f->Read_4BEEB0(&len, 4))
+            goto done;
+        if (len == 0) {
+            loq_424[i6] = 0;
+        } else {
+            loq_424[i6] = operator new(len);
+            if (!f->Read_4BEEB0(loq_424[i6], len))
+                goto done;
+        }
+    }
+    f->Close_4BEE10();
+    tmp = -97;
+    v = 1;
+    for (i7 = 0; i7 < 25; i7++) {
+        row_w_7e0[i7] = v;
+        row_w_7e0[48 - i7] = v;
+        tmp += v * 2;
+        v += 4;
+    }
+    BuildEdges_5D2DA0();
+    tile_8ac = new ViewTileImage(templ_39c[0]);
+    g_772238 = 1;
+    g_771600 = icm_378;
+done:
+    delete f;
+#endif
+}
+
 // 0x5D2DA0 — build the 256-entry edge tables: bits 0..3 of i are the side
 // neighbours, bits 4..7 the corners (a corner clears its two sides). The
 // sides give shapes 0x13/0x12/0x10/0x11, the corner nibble one more shape;
@@ -63,6 +672,7 @@ void C_view::Focus_5D2590(int on)
 // clears (cmp al,bl / mov [..],bl, list fill via bl=0xFF); ours enregisters b0
 // in bl. Tried: char/bool/int flags, ~100 declaration orders, ternary/chained/
 // ==1 clear forms, list declared first/last (scratch brute force).
+// Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5D2DA0)
 void C_view::BuildEdges_5D2DA0()
 {
@@ -119,6 +729,505 @@ void C_view::BuildEdges_5D2DA0()
     }
 }
 
+// 0x5D2FB0 — free the tables loaded by 0x5D28D0 (remap, templates, filter,
+// light, pattern, blend tiles, edge tables, scratch tile, loq) and clear them.
+MATCH_FUNC(0x5D2FB0)
+void C_view::Free_5D2FB0()
+{
+    int i;
+    for (i = 0; i < 9; i++)
+        if (icm_378[i]) {
+            sub_5F90B0(icm_378[i]);
+            icm_378[i] = 0;
+        }
+    for (i = 0; i < 17; i++)
+        if (templ_39c[i]) {
+            sub_5F90B0(templ_39c[i]);
+            templ_39c[i] = 0;
+        }
+    for (i = 0; i < 17; i++)
+        if (filter_3e0[i]) {
+            sub_5F90B0(filter_3e0[i]);
+            filter_3e0[i] = 0;
+        }
+    for (i = 0; i < 18; i++)
+        if (light_468[i]) {
+            sub_5F90B0(light_468[i]);
+            light_468[i] = 0;
+        }
+    for (i = 0; i < 40; i++)
+        if (pattern_4b0[i]) {
+            sub_5F90B0(pattern_4b0[i]);
+            pattern_4b0[i] = 0;
+        }
+    for (i = 0; i < 4; i++) {
+        for (int j = 0; j < 31; j++)
+            if (blends_550[i].tiles[j]) {
+                sub_5F90B0(blends_550[i].tiles[j]);
+                blends_550[i].tiles[j] = 0;
+                blends_550[i].used[j] = 0;
+            }
+        if (blends_550[i].bits)
+            sub_5F90B0(blends_550[i].bits);
+        blends_550[i].bits = 0;
+    }
+    if (edge_mask_8a4) {
+        sub_5F90B0(edge_mask_8a4);
+        edge_mask_8a4 = 0;
+    }
+    if (edge_list_8a8) {
+        sub_5F90B0(edge_list_8a8);
+        edge_list_8a8 = 0;
+    }
+    map->M_483010();
+    if (tile_8ac) {
+        delete tile_8ac;
+        tile_8ac = 0;
+    }
+    for (i = 0; i < 17; i++)
+        if (loq_424[i]) {
+            sub_5F90B0(loq_424[i]);
+            loq_424[i] = 0;
+        }
+}
+
+// 0x5D3170 — blend two terrain tiles into dst frame df: per diamond row, take
+// tile b's pixel where the blend-mode bit mask (+0x550 mode .bits) shares a
+// bit with the edge-shape mask (+0x8A4[edge], low half shifted by shift),
+// else tile a's; rows are written as RLE copy runs ended by 0x0F.
+// WIP: logic matches; register allocation differs: the original keeps `this`
+// in edx and the dst/a/b shape pointers in their arg slots (reloaded every
+// row), ours gives dst a callee-saved register (ebx) and this ebp, shifting
+// every loop register. Tried a TShapeRow* local, compare/ternary forms;
+// Scripts/permute.py --climb 8: no improvement (86 lines).
+WIP_FUNC(0x5D3170)
+char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
+                          T51E7F0Entry* b, int bf, int edge, int mode, int shift)
+{
+    TShapeRow* fr = &dst->rows_10[df];
+    int* drow = (int*)((char*)dst->field_0c + fr->field_00);
+    int* arow = (int*)((char*)a->field_0c + a->rows_10[af].field_00);
+    int* brow = (int*)((char*)b->field_0c + b->rows_10[bf].field_00);
+    int* bits = blends_550[mode].bits;
+    int mask = edge_mask_8a4[edge];
+    if (shift > 0 && (mask & 0xffff))
+        mask = ((mask & 0xffff) << shift) | (mask & 0xffff0000);
+    int k = 0;
+    for (int y = 0; y < dst->rows_10[df].height_14; y++) {
+        unsigned char* out = (unsigned char*)dst->field_0c + drow[y];
+        unsigned char* pa = (unsigned char*)a->field_0c + arow[y];
+        unsigned char* pb = (unsigned char*)b->field_0c + brow[y];
+        int w = row_w_7e0[y];
+        if (w <= 0x3f) {
+            *out++ = (unsigned char)(w << 2);
+            pa++;
+            pb++;
+        } else {
+            pa += 2;
+            *out++ = (unsigned char)(((w >> 4) & 0xf0) | 2);
+            *out++ = (unsigned char)w;
+            pb += 2;
+        }
+        for (int x = 0; x < row_w_7e0[y]; x++) {
+            *out++ = (mask & bits[k++]) == 0 ? *pa : *pb;
+            pa++;
+            pb++;
+        }
+        *out = 0x0f;
+    }
+    return 1;
+}
+
+extern unsigned char g_771604[];
+extern int g_66bdb0[];
+extern int g_66c1b0[];
+extern unsigned char* g_772230;
+
+// 0x5D3630 — as 0x5D37E0, but each pixel averages its span of weighted tile
+// colours (RGB565 factors from the 0x66C1B0 table) before lighting.
+MATCH_FUNC(0x5D3630)
+char C_view::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
+                         unsigned char** list, int n)
+{
+#ifndef MATCHED_NATIVE
+    int idx = t->height;
+    map->Update_483080(t);
+    T51E7F0Entry* pic = t->pic;
+    char* data = (char*)pic->field_0c;
+    int* rowtab = (int*)(pic->rows_10->field_00 + data);
+    int rows = pic->rows_10->height_14;
+    void* filt = filter_3e0[idx];
+    unsigned char* rm;
+    unsigned char** icm;
+    void** light;
+    int cnt;
+    int span;
+    int off;
+    int r;
+    int g;
+    int b;
+    g_772230 = remap;
+    rm = remap;
+    icm = icm_378;
+    light = light_468;
+    __asm {
+        push esi
+        push edi
+        push ebx
+        mov edi, data
+        mov eax, rowtab
+        add edi, [eax]
+        mov esi, filt
+        add esi, 4
+    next_row:
+        mov eax, [esi]
+        and eax, 0xff
+        mov cnt, eax
+        add esi, 1
+        cmp eax, 0x3f
+        jle short_run
+        mov [edi + 1], al
+        shr eax, 8
+        and eax, 0xf0
+        or eax, 2
+        mov [edi], al
+        add edi, 2
+        jmp next_pixel
+    short_run:
+        shl eax, 2
+        mov [edi], al
+        inc edi
+    next_pixel:
+        mov eax, [esi]
+        mov ecx, [esi]
+        and eax, 0xfff0
+        and ecx, 0xf
+        shr eax, 4
+        add esi, 2
+        mov span, ecx
+        mov off, eax
+        xor edx, edx
+        mov r, edx
+        mov g, edx
+        mov b, edx
+    next_sum:
+        mov eax, [esi]
+        mov ebx, rm
+        shr eax, 9
+        xor edx, edx
+        and eax, 0x7fff
+        mov dl, [ebx + eax]
+        mov eax, g_66c1b0[edx*8]
+        mov ecx, g_66c1b0[edx*8 + 4]
+        mov edx, [esi]
+        and edx, 0x1ff
+        mul edx
+        mov ebx, eax
+        shr eax, 0x10
+        and ebx, 0xffff
+        add r, eax
+        add g, ebx
+        mov eax, [esi]
+        and eax, 0x1ff
+        mul ecx
+        add b, eax
+        add esi, 3
+        dec span
+        jne next_sum
+        mov eax, r
+        mov ecx, g
+        mov edx, b
+        and eax, 0xf800
+        and ecx, 0xf800
+        and edx, 0xf800
+        shr eax, 1
+        shr ecx, 6
+        shr edx, 0xb
+        or eax, ecx
+        or eax, edx
+        push eax
+        mov ebx, pattern
+        mov edx, off
+        mov al, [ebx + edx]
+        mov ecx, n
+        shr al, 2
+    next_mask:
+        sub ecx, 1
+        jb masks_done
+        mov ebx, list
+        mov ebx, [ebx + ecx*4]
+        mov ah, [ebx + edx]
+        shr ah, 1
+        jb next_mask
+        shr ah, 1
+        jb darken
+        cmp al, ah
+        jle next_mask
+        mov al, ah
+        jmp next_mask
+    darken:
+        cmp al, ah
+        jge next_mask
+        mov al, ah
+        jmp next_mask
+    masks_done:
+        and eax, 0x1f
+        mov ebx, light
+        mov ebx, [ebx + eax*4]
+        mov al, [ebx + edx]
+        mov edx, eax
+        pop eax
+        mov ebx, icm
+        mov ebx, [ebx + edx*4]
+        mov cl, [ebx + eax]
+        mov [edi], cl
+        inc edi
+        dec cnt
+        jne next_pixel
+        mov al, 0xf
+        mov [edi], al
+        inc edi
+        dec rows
+        jne next_row
+        pop ebx
+        pop edi
+        pop esi
+    }
+#endif
+    return 1;
+}
+
+// 0x5D37E0 — as 0x5D3930 over the FilterMap (+0x3E0[height]): each pixel takes
+// the tile colour remap[off] (palette index via 0x66BDB0) lit by the brightest
+// / darkest of the pattern and the n overlay masks (bit 0 skip, bit 1 darken),
+// through LightMaps (+0x468) and the VIEW_ICM remap (+0x378). Hand-written asm.
+MATCH_FUNC(0x5D37E0)
+char C_view::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
+                         unsigned char** list, int n)
+{
+#ifndef MATCHED_NATIVE
+    int idx = t->height;
+    map->Update_483080(t);
+    T51E7F0Entry* pic = t->pic;
+    char* data = (char*)pic->field_0c;
+    int* rowtab = (int*)(pic->rows_10->field_00 + data);
+    int rows = pic->rows_10->height_14;
+    void* filt = filter_3e0[idx];
+    unsigned char* rm;
+    unsigned char** icm;
+    void** light;
+    int cnt;
+    int off;
+    int span;
+    g_772230 = remap;
+    rm = remap;
+    icm = icm_378;
+    light = light_468;
+    __asm {
+        push esi
+        push edi
+        push ebx
+        mov edi, data
+        mov eax, rowtab
+        add edi, [eax]
+        mov esi, filt
+        add esi, 4
+    next_row:
+        mov eax, [esi]
+        and eax, 0xff
+        mov cnt, eax
+        add esi, 1
+        cmp eax, 0x3f
+        jle short_run
+        mov [edi + 1], al
+        shr eax, 8
+        and eax, 0xf0
+        or eax, 2
+        mov [edi], al
+        add edi, 2
+        jmp next_pixel
+    short_run:
+        shl eax, 2
+        mov [edi], al
+        inc edi
+    next_pixel:
+        mov eax, [esi]
+        mov ecx, [esi]
+        and eax, 0xfff0
+        and ecx, 0xf
+        shr eax, 4
+        add esi, 2
+        mov span, ecx
+        mov off, eax
+        mov eax, [esi]
+        lea edx, [ecx + ecx*2]
+        shr eax, 9
+        mov ebx, rm
+        and eax, 0x7fff
+        add esi, edx
+        mov cl, [ebx + eax]
+        and ecx, 0xff
+        mov eax, g_66bdb0[ecx*4]
+        push eax
+        mov ebx, pattern
+        mov edx, off
+        mov al, [ebx + edx]
+        mov ecx, n
+        shr al, 2
+    next_mask:
+        sub ecx, 1
+        jb masks_done
+        mov ebx, list
+        mov ebx, [ebx + ecx*4]
+        mov ah, [ebx + edx]
+        shr ah, 1
+        jb next_mask
+        shr ah, 1
+        jb darken
+        cmp al, ah
+        jle next_mask
+        mov al, ah
+        jmp next_mask
+    darken:
+        cmp al, ah
+        jge next_mask
+        mov al, ah
+        jmp next_mask
+    masks_done:
+        and eax, 0x1f
+        mov ebx, light
+        mov ebx, [ebx + eax*4]
+        mov al, [ebx + edx]
+        mov edx, eax
+        pop eax
+        mov ebx, icm
+        mov ebx, [ebx + edx*4]
+        mov cl, [ebx + eax]
+        mov [edi], cl
+        inc edi
+        dec cnt
+        jne next_pixel
+        mov al, 0xf
+        mov [edi], al
+        inc edi
+        dec rows
+        jne next_row
+        pop ebx
+        pop edi
+        pop esi
+    }
+#endif
+    return 1;
+}
+
+// 0x5D3930 — build the tile's cached image (+0x10, 0x483080) as an RLE copy
+// of the elevation LoqMap (+0x424[height]): each run's pixels are tile colours
+// (remap[offset]) lit through the 0x771604 table. remap is published as
+// g_772230. Hand-written asm in the original.
+MATCH_FUNC(0x5D3930)
+char C_view::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
+{
+#ifndef MATCHED_NATIVE
+    int idx = t->height;
+    map->Update_483080(t);
+    T51E7F0Entry* pic = t->pic;
+    char* data = (char*)pic->field_0c;
+    int* rowtab = (int*)(pic->rows_10->field_00 + data);
+    int rows = pic->rows_10->height_14;
+    void* loq = loq_424[idx];
+    unsigned char* rm;
+    int cnt;
+    g_772230 = remap;
+    rm = remap;
+    __asm {
+        push esi
+        push edi
+        push ebx
+        mov edi, data
+        mov eax, rowtab
+        add edi, [eax]
+        mov esi, loq
+        add esi, 4
+    next_row:
+        mov eax, [esi]
+        and eax, 0xff
+        mov cnt, eax
+        add esi, 4
+        cmp eax, 0x3f
+        jle short_run
+        mov [edi + 1], al
+        shr eax, 8
+        and eax, 0xf0
+        or eax, 2
+        mov [edi], al
+        add edi, 2
+        jmp run_pixels
+    short_run:
+        shl eax, 2
+        mov [edi], al
+        inc edi
+    run_pixels:
+        mov ebx, rm
+        xor ecx, ecx
+        xor edx, edx
+    next_pixel:
+        mov eax, [esi]
+        mov ch, [esi + 2]
+        and eax, 0xffff
+        add esi, 3
+        mov cl, [ebx + eax]
+        mov dl, g_771604[ecx]
+        mov [edi], dl
+        inc edi
+        dec cnt
+        jne next_pixel
+        mov al, 0xf
+        mov [edi], al
+        inc edi
+        dec rows
+        jne next_row
+        pop ebx
+        pop edi
+        pop esi
+    }
+#endif
+    return 1;
+}
+
+// 0x5D3AA0 — start a flash (selection blink) for object `id`: take the last
+// free record of the +0x36C table (stamped with timeGetTime) and, when `clear`
+// is set, rewind every running flash of that kind by one period.
+struct ViewFlash {                // 20 bytes, +0x36C table
+    int used;                     // +0x00
+    int id;                       // +0x04
+    int time;                     // +0x08 start (timeGetTime)
+    int ms;                       // +0x0C period
+    int kind;                     // +0x10
+};
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+MATCH_FUNC(0x5D3AA0)
+void C_view::Flash_5D3AA0(int id, int ms, int kind, int clear)
+{
+    int found = 0;
+    ViewFlash* slot = 0;
+    for (int i = 0; i < max_flash_374; i++) {
+        ViewFlash* f = &flash_36c[i];
+        if (f->used == 0) {
+            found = 1;
+            slot = f;
+        } else if (clear && f->kind == clear)
+            f->time -= f->ms;
+    }
+    if (found) {
+        slot->used = 1;
+        slot->id = id;
+        slot->time = timeGetTime();
+        slot->ms = ms;
+        slot->kind = kind;
+        num_flash_370++;
+    }
+}
+
 // 0x5D3B30 — slot +0x0C (set position/size): base body, recompute the tile
 // grid and the back buffer, rebuild the three clip spans, clip the pointer.
 MATCH_FUNC(0x5D3B30)
@@ -140,6 +1249,16 @@ void C_view::SetPos_5D3B30(int x, int y, int w, int h)
         g_66db7c->M_48A840(1);
     }
     ((ViewVt*)this)->SetRedraw_20(2);
+}
+
+// 0x5D3CC0 — destroy the cached back buffer (+0x338).
+MATCH_FUNC(0x5D3CC0)
+void C_view::FreeBack_5D3CC0()
+{
+    if (back) {
+        delete (TDrawArea*)back;
+        back = 0;
+    }
 }
 
 // 0x5D3CF0 — (re)create the "Terrain Buffer" back buffer at the panel size
@@ -297,6 +1416,145 @@ int C_view::GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort)
     return 1;
 }
 
+// 0x5D42B0 — queue the scroll blits for moving the view by (dx, dy): when the
+// old and new rects (`area`, `old`) don't overlap one blit copies the whole
+// rect, otherwise the area is cut into strips of |dy| rows (or |dx| columns,
+// whichever needs fewer) that 0x5D45E0 blits one per call. The clip origin
+// is latched in +0x300/+0x304.
+struct ViewScroll {               // 32 bytes, +0x2F0 table
+    ViewRect src;                 // +0x00 source rect (clip-relative)
+    ViewRect dst;                 // +0x10 destination (left/top used)
+};
+extern void* __cdecl calloc_5F8FF0(int n, int size);
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x5D42B0)
+void C_view::Sub_5D42B0(ViewRect* area, ViewRect* old, int dx, int dy)
+{
+    ViewRect r = *area;
+    int step_x = 0;
+    int step_y = 0;
+    int whole = 0;
+    int n;
+    if (dx == 0 && dy == 0)
+        return;
+    if (area->top > old->bottom || area->left > old->right || area->bottom < old->top ||
+        area->right < old->left) {
+        whole = 1;
+        n = 1;
+    } else {
+        int w = area->right - area->left + 1;
+        int h = area->bottom - area->top + 1;
+        int ady = dy < 0 ? -dy : dy;
+        int adx = dx < 0 ? -dx : dx;
+        int nx = 9999;
+        int ny = 9999;
+        if (dy)
+            ny = (ady + h - 1) / ady;
+        if (dx)
+            nx = (adx + w - 1) / adx;
+        if (ny < nx) {
+            n = ny;
+            step_y = dy;
+            if (dy < 0)
+                r.top = area->bottom + dy + 1;
+            else
+                r.bottom = area->top + dy - 1;
+        } else {
+            n = nx;
+            step_x = dx;
+            if (dx < 0)
+                r.left = area->right + dx + 1;
+            else
+                r.right = area->left + dx - 1;
+        }
+    }
+    if (n > max_scrolls_2f8) {
+        if (scrolls_2f0)
+            sub_5F90B0(scrolls_2f0);
+        scrolls_2f0 = 0;
+    }
+    if (!scrolls_2f0) {
+        scrolls_2f0 = (ViewScroll*)calloc_5F8FF0(n, sizeof(ViewScroll));
+        max_scrolls_2f8 = n;
+    }
+    if (whole) {
+        scrolls_2f0[0].src = *area;
+        scrolls_2f0[0].dst = *old;
+    } else {
+        for (int i = 0; i < n; i++) {
+            scrolls_2f0[i].src = r;
+            scrolls_2f0[i].dst.top = r.top - dy;
+            scrolls_2f0[i].dst.left = r.left - dx;
+            scrolls_2f0[i].dst.bottom = r.bottom - dy;
+            scrolls_2f0[i].dst.right = r.right - dx;
+            r.top += step_y;
+            r.bottom += step_y;
+            r.left += step_x;
+            r.right += step_x;
+            if (r.top < area->top)
+                r.top = area->top;
+            if (r.left < area->left)
+                r.left = area->left;
+            if (r.right > area->right)
+                r.right = area->right;
+            if (r.bottom > area->bottom)
+                r.bottom = area->bottom;
+        }
+    }
+    f2ec = 1;
+    num_scrolls_2f4 = n;
+    cur_scroll_2fc = -1;
+    scroll_ox_300 = clip_left;
+    scroll_oy_304 = clip_top;
+}
+
+// 0x5D45E0 — run the next queued scroll blit (0x5D42B0) on the render
+// area's DirectDraw surface (BltFast onto itself, DDBLTFAST_WAIT) unless
+// `force` is clear and the surface can't blit yet; clears +0x2EC after the
+// last strip.
+// WIP: 13 diff lines. The original keeps a dead store of the HRESULT in the
+// `force` arg home; only a volatile `hr` reproduces it (non-volatile: 42
+// lines), but then &rc lands in ebx (original ebp) and +0x2F4 is loaded after
+// the store (original before it). Tried: C++ virtual vs C-style lpVtbl,
+// function-scope hr, struct copies of the record, cached surface, comparison
+// order; Scripts/permute.py: no change.
+struct ViewSurface;
+struct ViewSurfaceVt {            // IDirectDrawSurface
+    void* s00[7];
+    long(__stdcall* BltFast)(ViewSurface* self, int x, int y, ViewSurface* src, ViewRect* rc,
+                             int flags);   // +0x1C
+    void* s20[5];
+    long(__stdcall* GetBltStatus)(ViewSurface* self, int flags);   // +0x34
+};
+struct ViewSurface {
+    ViewSurfaceVt* vt;
+};
+WIP_FUNC(0x5D45E0)
+void C_view::Sub_5D45E0(int force)
+{
+    if (!f2ec)
+        return;
+    if (!force && render_area->surf_3c->vt->GetBltStatus(render_area->surf_3c, 1))
+        return;
+    int i = ++cur_scroll_2fc;
+    if (scrolls_2f0 && i >= 0 && i < num_scrolls_2f4) {
+        ViewScroll* s = &scrolls_2f0[i];
+        ViewRect rc;
+        rc.top = s->src.top + scroll_oy_304;
+        rc.left = s->src.left + scroll_ox_300;
+        rc.bottom = s->src.bottom + scroll_oy_304 + 1;
+        rc.right = s->src.right + scroll_ox_300 + 1;
+        int x = s->dst.left + scroll_ox_300;
+        int y = s->dst.top + scroll_oy_304;
+        volatile long hr;
+        hr = render_area->surf_3c->vt->BltFast(render_area->surf_3c, x, y, render_area->surf_3c,
+                                                &rc, 0x10);
+        if (cur_scroll_2fc + 1 < num_scrolls_2f4)
+            return;
+    }
+    f2ec = 0;
+}
+
 extern int g_74079c;
 
 extern int g_77222c;
@@ -314,6 +1572,7 @@ extern ViewMousePtr* g_66db7c;
 // zero in edi (ours dx/dy in ax/dx), old_tx/old_sx in bx/esi (ours si/ebx), dst at
 // [esp+0x40] (ours 0x50). The scroll stores go through int* so pnl_wid/pnl_hgt are
 // re-read in the branches as in the original. Tail from the 460D40 call on matches.
+// Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5D46C0)
 void C_view::Draw_5D46C0()
 {
@@ -550,7 +1809,7 @@ void C_view::Draw_5D46C0()
         this->back->SetOrigin_460570(this->buf_x, this->buf_y);
         this->back->Fill_460360(&this->back->rect_28, 0);
     }
-    this->Sub_5D5050(10, this->back);
+    this->DrawView_5D5050(10, this->back);
     this->f146 = 1;
     ((ViewVt*)this)->EndDraw_2c();
     g_772228++;
@@ -572,6 +1831,11 @@ extern int g_772220;
 // start_ty -= b (memory RMWs). Tried, all still fold a+b: that statement order,
 // start_x before b, int a/b, half_w/half_h locals. Writing start_tx/ty through
 // a short* stops the fold but VC6 then uses imul-from-memory (worse).
+// Sweep 2: start_x computed before b is kept (49 -> 40 diff lines: the
+// half_w*a product and a's live range now match; only a+b fold and the
+// edi/ebx vs ebx/ebp roles remain). Hoisting `start_tx = centre_tx` below the
+// cols read drops its first store as in the original, but costs 9 lines.
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5D4DC0)
 void C_view::Sub_5D4DC0()
 {
@@ -608,11 +1872,88 @@ void C_view::Sub_5D4DC0()
     short a = this->cols / 2 + 2;
     this->start_tx -= a;
     this->start_ty -= a;
+    this->start_x = this->org_x - this->half_w * a * 2;
     short b = this->rows / 2 + 1;
     this->start_tx += b;
     this->start_ty -= b;
-    this->start_x = this->org_x - this->half_w * a * 2;
     this->start_y = this->org_y - this->half_h * b * 2;
+}
+
+// 0x5D5050 — run one view function (10: terrain via 0x5D6B70, else 0x5D6140)
+// on `area` (default +0x20) under a draw_view lock. When drawing into the
+// cached back buffer (+0x338) the clip rect, start point and origin are shifted
+// to the buffer origin for the call and restored afterwards.
+MATCH_FUNC(0x5D5050)
+void C_view::DrawView_5D5050(unsigned char fn, ViewDrawArea* area)
+{
+    ViewRect r;
+    if (area)
+        this->area_100 = area;
+    else
+        this->area_100 = this->render_area;
+    if (this->area_100 == this->back) {
+        r.left = this->clip_left;
+        r.top = this->clip_top;
+        r.right = this->clip_right;
+        r.bottom = this->clip_bottom;
+        this->start_x -= r.left;
+        this->start_y -= r.top;
+        this->clip_left -= r.left;
+        this->clip_top -= r.top;
+        this->clip_bottom -= r.top;
+        this->clip_right -= r.left;
+        this->scroll_x += r.left;
+        this->scroll_y += r.top;
+        g_77221c = this->scroll_x;
+        g_772220 = this->scroll_y;
+    }
+    if (this->area_100->Lock_45FD90("view::draw_view", 1)) {
+        if (fn == 10)
+            DrawTerrain_5D6B70(10, r);
+        else
+            Pick_5D6140(fn, 0, 0, 0, 0, 0, 0, 0, 0);
+        this->area_100->Unlock_45FE10("view::draw_view");
+    }
+    if (this->area_100 == this->back) {
+        this->clip_left += r.left;
+        this->clip_top += r.top;
+        this->clip_right += r.left;
+        this->clip_bottom += r.top;
+        this->start_x += r.left;
+        this->start_y += r.top;
+        this->scroll_x -= r.left;
+        this->scroll_y -= r.top;
+        g_77221c = this->scroll_x;
+        g_772220 = this->scroll_y;
+    }
+    this->area_100 = 0;
+}
+
+// 0x5D5AB0 — editor brush outline: reset the map rect (0x5D40F0), pick the tile
+// under the mouse (0x5D5BD0 mode 0x28) and, on a hit, set the rect to the
+// brush square around it (game screen 0x13: snapped to 3x3 cells, size 3;
+// otherwise the game object's +0x42E brush size).
+MATCH_FUNC(0x5D5AB0)
+void C_view::Sub_5D5AB0()
+{
+    TMousePt41F780 pt;
+    ViewPick pk;
+    SetRect_5D40F0(-1, -1, -1, -1);
+    g_6645c4->M_41F7F0(&pt);
+    if (pt.x >= clip_left && pt.x <= clip_right && pt.y >= clip_top && pt.y <= clip_bottom &&
+        Pick_5D5BD0(0x28, 0, pt.x, pt.y, &pk, 0) == 0x33) {
+        short size;
+        if (g_6645c4->field_1DC == 0x13) {
+            pk.x = (float)((int)(pk.x * 0.33333334f) * 3) + 1.0f;
+            pk.y = (float)((int)(pk.y * 0.33333334f) * 3) + 1.0f;
+            size = 3;
+        } else
+            size = g_6645c4->field_42E;
+        int x = (int)pk.x;
+        int y = (int)pk.y;
+        int h = size >> 1;
+        SetRect_5D40F0(x - h, y - h, x + h, y + h);
+    }
 }
 
 // 0x5D5BD0 — tile/object pick at screen (x, y) through the diamond walk
@@ -641,6 +1982,133 @@ char C_view::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, 
 }
 #pragma function(memset)
 
+// 0x5D5C70 — box select (x0, y0)-(x1, y1): collect candidates through view
+// slot +0x118 into the 0x771F08 hit list and add each live object (buildings
+// mapped to their +0x1C4 owner) to the player's selection (0x4AD680), first
+// clearing a selection of another owner/level. If nothing was added, fall
+// back to the best-scoring (slot +0xF8, +5 for own units) visible object near
+// the box centre (slot +0x114). Returns 1 when something got selected.
+// WIP: 57 diff lines, register/slot assignment only: the original keeps y0 in
+// edi through the first loop (ours y1) and x0/y0 in ebx/edi for the centre,
+// and puts best_score/count in the y0/x1 arg homes (ours y1/x1). Swapping
+// w/h, Scripts/permute.py: no change.
+struct ViewHitOut {               // 0x771F08 hit list entry (0x5D9B00)
+    int id;
+    short level;
+    short prio;
+    short s8;
+    short sa;
+};
+extern ViewHitOut g_771f08[64];
+#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
+WIP_FUNC(0x5D5C70)
+char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
+{
+    int any = 0;
+    int count = ((ViewVt*)this)->Collect_118(x0, y0, x1, y1, 10, 0x14, world->f9c, a1, 1);
+    int first = 1;
+    int i;
+    ViewObject* obj;
+    for (i = 0; i < count; i++) {
+        if (g_771f08[i].id == -1)
+            continue;
+        obj = f108->objs[g_771f08[i].id];
+        if (obj == 0 || obj->f48 >= 7)
+            continue;
+        if (obj->f8->f4 == 0x50 && obj->f1c4 != 0)
+            obj = (ViewObject*)obj->f1c4;
+        if (first) {
+            if (world->sel_1a4 != 0 &&
+                (world->sel_1a4->owner_0c != world || world->Level_4ADD10() != obj->f8->f95))
+                world->Unsel_4AD800();
+            first = 0;
+        }
+        if (!world->Sel_4AD680(obj, 0))
+            break;
+        any = 1;
+    }
+    if (any)
+        return 1;
+    int w = x1 - x0;
+    int h = y1 - y0;
+    int r = VIEW_MIN(VIEW_MIN(w, h), 50);
+    count = ((ViewVt*)this)->Collect_114(w / 2 + x0, h / 2 + y0, 10, 0x14, r, 4, 1);
+    if (count != 0) {
+        ViewObject* best = 0;
+        int best_score = 0;
+        for (i = 0; i < count; i++) {
+            if (g_771f08[i].id < 0)
+                continue;
+            obj = f108->objs[g_771f08[i].id];
+            if (obj == 0 || obj->f48 >= 7 || obj->f8->f95 < 2)
+                continue;
+            if (map->f8ecd == 0 && ((ViewVt*)this)->IsLocal_f4(obj) == 0 &&
+                world->vis->Get_5DDB50((int)obj->f38, (int)obj->f3c) != 0xf)
+                continue;
+            int s = ((ViewVt*)this)->Score_f8(obj, g_771f08[i].level);
+            if (obj->owner_0c == world)
+                s += 5;
+            if (s > best_score) {
+                best = obj;
+                best_score = s;
+            }
+        }
+        if (best != 0) {
+            if (best->f8->f4 == 0x50 && best->f1c4 != 0)
+                best = (ViewObject*)best->f1c4;
+            if (world->sel_1a4 != 0 &&
+                (world->sel_1a4->owner_0c != world || world->Level_4ADD10() != best->f8->f95))
+                world->Unsel_4AD800();
+            if (world->Sel_4AD680(best, 0))
+                return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x5D6000 — screen position of tile (tx, ty) relative to the scroll origin
+// (+0xF8/+0xFC), optionally lifted to the elevated surface (`elev`: half the
+// elevation step, minus a full step on slope shapes 3/5/6/11). Returns 0 off
+// the map.
+MATCH_FUNC(0x5D6000)
+int C_view::Screen_5D6000(short tx, short ty, short* out_x, short* out_y, int elev)
+{
+    if (out_x)
+        *out_x = 0;
+    if (out_y)
+        *out_y = 0;
+    if (tx < 0 || tx >= map->width || ty < 0 || ty >= map->height)
+        return 0;
+    ViewTile* t = &map->rows[ty][tx];
+    if (!t)
+        return 0;
+    int x = t->sx - scroll_x;
+    int y = map->tile_sizes[t->terrain].dy - scroll_y + t->sy;
+    if (elev) {
+        if (t->terrain)
+            y += elev_h / 2;
+        if (t->terrain == 6)
+            y -= elev_h;
+        if (t->terrain == 5)
+            y -= elev_h;
+        if (t->terrain == 3)
+            y -= elev_h;
+        if (t->terrain == 11)
+            y -= elev_h;
+    }
+    *out_x = x;
+    *out_y = y;
+    return 1;
+}
+
+// 0x5D6120 — visible tile columns/rows (+0x122/+0x124).
+MATCH_FUNC(0x5D6120)
+void C_view::GetSize_5D6120(unsigned short* a, unsigned short* b)
+{
+    *a = *(unsigned short*)&this->cols;
+    *b = *(unsigned short*)&this->rows;
+}
+
 // 0x5D6140 — walk the visible diamond (rows x cols of tiles from the view
 // origin at +0x132..+0x138) for pick/paint mode `mode` (+0x144): clears or
 // counts terrain flags (modes 0xA/0xB/0xE), runs the cursor hooks (0x15/0x1E..
@@ -651,6 +2119,7 @@ char C_view::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, 
 // after the visible-A call in the original (and its 0x28 edge reuses the shared
 // `vis = 0` block); VC6 here places it before the `vis != 0` test, 0x17 bytes
 // longer. Everything else (registers, frame, switches) is identical.
+// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5D6140)
 int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, int a4,
                         void** out_obj, float* out_x, float* out_y,
@@ -784,18 +2253,18 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
                 if (vis == 0xf || vis == 0x80) {
                     if (this->mode == 0x1e || this->mode == 0x1f || this->mode == 0x20 || this->mode == 0x15) {
                         if (this->mode == 0x1e) {
-                            this->cursor->fd0 = this->f190;
+                            this->area_100->fd0 = this->f190;
                             g_74079c = 1;
-                            this->cursor->fd0 = this->f18c;
+                            this->area_100->fd0 = this->f18c;
                             g_74079c = 0;
-                            this->cursor->fd0 = this->cursor->fcc;
+                            this->area_100->fd0 = this->area_100->fcc;
                         }
                         if (this->mode == 0x1f) {
-                            this->cursor->fd0 = this->f190;
+                            this->area_100->fd0 = this->f190;
                             g_74079c = 1;
-                            this->cursor->fd0 = this->f18c;
+                            this->area_100->fd0 = this->f18c;
                             g_74079c = 0;
-                            this->cursor->fd0 = this->cursor->fcc;
+                            this->area_100->fd0 = this->area_100->fcc;
                         }
                         if (this->mode == 0x20 || this->mode == 0x15)
                             g_74079c = 0;
@@ -832,7 +2301,7 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
                 }
             }
             if (this->mode == 0x28 || (this->mode == 0x2a && result == 0x32)) {
-                if (Hit_5DA370(tile, sx, tsy, tx, ty, pt)) {
+                if (Hit_5DA370(tile, sx, tsy, tx, ty, (int*)pt)) {
                     if (tile != 0) {
                         this->map->Sub_481410((short)(pt->x - sx), (short)(pt->y - tsy), tile, out_x, out_y);
                         *out_x += (float)tx;
@@ -893,6 +2362,64 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
     return result;
 }
 
+// 0x5D8650 — draw a draw-list outline node into `da` (0x460FC0 lines): 1 four-
+// point outline, 2 the two-colour hatched box (+0x3A/+0x3E enable the halves),
+// 4 a rectangle in g_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
+// polyline of +0x2D points (x[8] then y[8]). Twin of the clip-span pass 0x5D8340.
+extern unsigned char g_65e3c4;
+extern unsigned char g_65e3c7;
+extern int g_65e3c8;
+struct ViewOutline {              // outline view of a draw-list node
+    char pad_00[0x1c];
+    unsigned char color;          // +0x1C
+    char pad_1d[0x2c - 0x1d];
+    unsigned char kind;           // +0x2C
+    unsigned char count;          // +0x2D
+    char pad_2e[2];
+    short v[16];                  // +0x30 points
+};
+MATCH_FUNC(0x5D8650)
+void C_view::Outline_5D8650(ViewOutline* s, TDrawArea* da)
+{
+    unsigned char k = s->kind;
+    if (k == 1) {
+        da->Line_460FC0(s->v[0], s->v[1], s->v[2], s->v[3], s->color);
+        da->Line_460FC0(s->v[2], s->v[3], s->v[4], s->v[5], s->color);
+        da->Line_460FC0(s->v[4], s->v[5], s->v[6], s->v[7], s->color);
+        da->Line_460FC0(s->v[6], s->v[7], s->v[0], s->v[1], s->color);
+    } else if (k == 2) {
+        for (int y = s->v[1]; y <= s->v[3]; y++) {
+            if (s->v[5])
+                da->Line_460FC0(s->v[0], y, s->v[4], y, (unsigned char)g_65e3c8);
+            if (s->v[7])
+                da->Line_460FC0(s->v[6], y, s->v[2], y, g_65e3c7);
+        }
+    } else if (k == 4) {
+        da->Line_460FC0(s->v[0], s->v[1], s->v[2], s->v[1], g_65e3c4);
+        da->Line_460FC0(s->v[0], s->v[3], s->v[2], s->v[3], g_65e3c4);
+        da->Line_460FC0(s->v[0], s->v[1], s->v[0], s->v[3], g_65e3c4);
+        da->Line_460FC0(s->v[2], s->v[1], s->v[2], s->v[3], g_65e3c4);
+    } else if (k == 5) {
+        da->Line_460FC0(s->v[0], s->v[1], s->v[2], s->v[3], s->color);
+    } else if (k == 6) {
+        da->Line_460FC0(s->v[0], s->v[1], s->v[2], s->v[3], s->color);
+        da->Line_460FC0(s->v[2], s->v[3], s->v[4], s->v[5], s->color);
+        da->Line_460FC0(s->v[4], s->v[5], s->v[6], s->v[7], s->color);
+        da->Line_460FC0(s->v[6], s->v[7], s->v[8], s->v[9], s->color);
+        da->Line_460FC0(s->v[8], s->v[9], s->v[10], s->v[11], s->color);
+        da->Line_460FC0(s->v[10], s->v[11], s->v[12], s->v[13], s->color);
+        da->Line_460FC0(s->v[12], s->v[13], s->v[14], s->v[15], s->color);
+        da->Line_460FC0(s->v[14], s->v[15], s->v[0], s->v[1], s->color);
+    } else if (k == 7 || k == 8) {
+        int n = s->count;
+        int i;
+        for (i = 0; i < n; i++)
+            da->Line_460FC0(s->v[i], s->v[8 + i], s->v[i + 1], s->v[9 + i], s->color);
+        if (s->kind == 8)
+            da->Line_460FC0(s->v[n], s->v[8 + n], s->v[0], s->v[8], s->color);
+    }
+}
+
 // 0x5D8990 — fog/explored edge shape of tile (c, r): one bit per 8-neighbour
 // whose g_77227c[row][col] lacks `mask` (0x80 N/up row, 0x40 right, 0x20 down
 // row, 0x10 left, 8/4/2/1 diagonals); off-map neighbours count when `edge`.
@@ -930,6 +2457,55 @@ int C_view::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char edg
     return (&span_set)[r];
 #else
     return 0;
+#endif
+}
+
+// 0x5D9410 — draw one shape frame at (x, y). Flag 0x10: hotspot-adjusted
+// draw under the 0x28 tint; else optional 0x20 / 0x80 tints, then the +0x190
+// (lit) and +0x18C (fog) span passes; the tint is reset afterwards.
+// WIP: body is exact except the prologue: the original pushes ebp/esi/edi
+// before the null-shape je (ebx, ebp, esi, edi), ours sinks ebp/edi past it
+// (and saves esi first). Tried early return vs if-block, row local, pragmas,
+// permute --climb 6.
+extern "C" void __cdecl sub_619780(int a, int b, int c, int d);
+WIP_FUNC(0x5D9410)
+void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsigned char vis,
+                              unsigned char flags, int fog, int lit)
+{
+#ifndef MATCHED_NATIVE
+    if (shape) {
+    int dx = x - shape->rows_10[frame].hotspot_x_18;
+    int dy = y - shape->rows_10[frame].hotspot_y_1c;
+    if ((flags & 0x10) == 0x10) {
+        g_74079c = 1;
+        sub_619780(0xff00ff, 0x28002800, 0xff00ff00, 0x280028);
+        shape->Draw_51EFF0((TDrawArea*)area_100, dx, dy, frame, 0);
+    } else {
+        if ((flags & 0x20) == 0x20)
+            sub_619780(0xff00ff, 0x56005600, 0xff00ff00, 0x560056);
+        if ((flags & 0x80) == 0x80) {
+            int t = ((flags & 0xf) * 0x10001 << 12) + 0x4000400;
+            sub_619780(0xff00ff, t, 0xff00ff00, t);
+        }
+        if (map->f8ece && vis == 0x80)
+            g_74079c = 1;
+        if (lit) {
+            area_100->fd0 = f190;
+            g_74079c = 1;
+            shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
+            g_74079c = 0;
+        }
+        if (flags & 0xa0)
+            g_74079c = 1;
+        if (fog) {
+            area_100->fd0 = f18c;
+            shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
+        }
+        area_100->fd0 = area_100->fcc;
+    }
+    sub_619780(0xff00ff, 0, 0xff00ff00, 0);
+    g_74079c = 0;
+    }
 #endif
 }
 
@@ -1071,14 +2647,45 @@ int C_view::Tile_5D9680(int x, int y, int* out_c, int* out_r)
 
 extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px, int y, char flip,
                                    char a6);
-struct ViewHitOut {
-    int id;
-    short level;
-    short prio;
-    short s8;
-    short sa;
-};
-extern ViewHitOut g_771f08[64];
+
+// 0x5D9990 — screen box of tile (c, r): its tile-size index, left/top and
+// inclusive right/bottom. Outside the map: 0 / 0xFFFF and returns 0.
+MATCH_FUNC(0x5D9990)
+int C_view::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1)
+{
+#ifndef MATCHED_NATIVE
+    if (c < 0 || r < 0 || c >= this->map->width || r >= this->map->height) {
+        *idx = 0;
+        *x0 = 0xffff;
+        *y0 = 0xffff;
+        *x1 = *x0;
+        *y1 = *y0;
+        return 0;
+    }
+    ViewTile* t = &this->map->rows[r][c];
+    int i = *idx = t->terrain;
+    int x = *x0 = t->sx;
+    *x1 = this->map->tile_sizes[i].w + x - 1;
+    int y = *y0 = t->sy - this->half_h;
+    switch (i) {
+    case 1: case 5: case 7: case 9: case 13:
+        *y1 = this->half_h + y;
+        return 1;
+    case 0: case 3: case 4: case 11: case 12: case 15: case 16:
+        *y1 = this->tile_h + y;
+        return 1;
+    case 2: case 6: case 8: case 10: case 14:
+        *y1 = this->half_h + this->tile_h + y;
+        return 1;
+    default:
+        *y1 = y;
+        __asm int 3
+        return 1;
+    }
+#else
+    return 0;
+#endif
+}
 
 // 0x5D9B00 — collect the queued shapes under screen point (x, y) on draw
 // layers lo..hi (clamped to 0..40), within `slop` pixels. Each hit gets a
@@ -1094,6 +2701,7 @@ extern ViewHitOut g_771f08[64];
 // `x -= clip_left` above the clears fixes the loop but not the split.
 // Also tried (no change): chained `spare[k] = tail[k] = 0`, a `ViewHit* nil`
 // local for the pointer clears; a k-loop clear stays a loop (worse).
+// Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5D9B00)
 int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -1341,6 +2949,125 @@ int C_view::Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out)
 #endif
 }
 
+// 0x5DA280 — shape frame of terrain `terrain` at tile-size `h` for tile
+// (c, r): picks the variant from the terrain's c/r repeat pattern
+// (+0xC4/+0xC2). -1 when the terrain has no shape or no frames for `h`.
+MATCH_FUNC(0x5DA280)
+short C_view::Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r)
+{
+    ViewTerrain* t = &this->map->terrains[terrain];
+    if (!t->pic)
+        return -1;
+    ViewFrameSet* fs = &t->frames[h];
+    short n = fs->n;
+    if (!n)
+        return -1;
+    short k = 0;
+    if (n > 1) {
+        unsigned char rr = t->rep_r;
+        unsigned char rc = t->rep_c;
+        if (rr > 1 || rc > 1) {
+            unsigned char a = rr > 0 ? r % rr : 0;
+            unsigned char b = rc > 0 ? c % rc : 0;
+            k = a * rc + b;
+        }
+    }
+    if (k > n - 1)
+        k = 0;
+    return fs->mul * k + fs->add;
+}
+
+// 0x5DA370 — is screen point pt inside the tile drawn at (sx, sy)? Box test
+// against the tile size, then (with terrain 7 loaded) a pixel test on the
+// tile's cached image or terrain 7's frame for (tx, ty).
+MATCH_FUNC(0x5DA370)
+int C_view::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, int* pt)
+{
+    short h = tile ? tile->terrain : 0;
+    int x0 = sx;
+    if (pt[0] < x0 || pt[0] >= this->map->tile_sizes[h].w + x0)
+        return 0;
+    int y0 = sy;
+    if (pt[1] < y0 || pt[1] >= this->map->tile_sizes[h].h + y0)
+        return 0;
+    if (this->map->num_terrains > 7 && this->map->terrains[7].loaded) {
+        T51E7F0Entry* pic;
+        short frame;
+        if (tile && (pic = tile->pic) != 0)
+            frame = 0;
+        else {
+            pic = this->map->terrains[7].pic;
+            frame = Frame_5DA280(7, h, tx, ty);
+        }
+        if (pic && frame != -1) {
+            if (!pic->Hit_51EC30(pt[0] - x0, pt[1] - y0, frame, 0, 0, 0))
+                return 0;
+        }
+    }
+    return 1;
+}
+
+// 0x5DA460 — first pickable object on `tile` under point `pt` (tile origin
+// sx/sy): skips dying objects (+0x48 >= 7), unselectable ones when `flag`, and
+// those below the view's level (+0x145). Modes 0x2B/0x2C only take the
+// player's own units; 0x2C box-tests against `a4` (0x52B670) and adds each hit
+// to the selection (0x4AD680). Otherwise point-tests (0x52B590, 5 px slop) and
+// prefers own units, then higher level; `prev` wins when nothing came before
+// it. Writes the object's screen anchor (+0x28/+0x2A plus 0x52AD70's offset).
+// WIP: 12 diff lines, stack slots only: the original homes the 0x52AD70 outs
+// x0/y0/x1/y1 in sx-arg/frame/sy-arg/pt-arg and the loop index at [esp+0x1c];
+// VC6 here assigns them in the reverse order (index at [esp+0x18]).
+// Declaration order, function-scope outs, do/while; Scripts/permute.py: no change.
+WIP_FUNC(0x5DA460)
+ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
+                                ViewPoint* pt, int a4, short* out_x, short* out_y,
+                                ViewObject* prev, char flag)
+{
+    ViewObject* found = 0;
+    for (int i = 0; i < tile->num_objs; i++) {
+        ViewObject* o = tile->objs[i];
+        if (o->f48 >= 7)
+            continue;
+        if (flag && !o->f8->f6d)
+            continue;
+        if (o->f8->f95 < mode2)
+            continue;
+        if (mode == 0x2b || mode == 0x2c) {
+            if (o->owner_0c != world)
+                continue;
+            if (mode == 0x2c) {
+                if (!o->Hit_52B670(sx, sy, ((ViewPoint*)a4)->x, ((ViewPoint*)a4)->y, pt->x,
+                                   pt->y))
+                    continue;
+                if (!world->Sel_4AD680(o, 0))
+                    return found;
+                found = o;
+                continue;
+            }
+        }
+        if (!o->Hit_52B590(sx, sy, pt->x, pt->y, 5))
+            continue;
+        if (prev && o == prev) {
+            if (found)
+                return found;
+        } else if (found) {
+            if (o->owner_0c != world && found->owner_0c == world)
+                continue;
+            if (o->f8->f95 < found->f8->f95)
+                continue;
+        }
+        found = o;
+        int dx, dy, w, h;
+        if (!o->Bounds_52AD70(&dx, &dy, &w, &h)) {
+            dx = 0;
+            dy = 0;
+        }
+        *out_x = o->f28 + dx + sx;
+        *out_y = o->f2a + dy + sy;
+    }
+    return found;
+}
+
 // 0x5DB170 — slot +0xF0 hit query: nothing outside the panel (slot +0xCC);
 // otherwise report the hovered id pair (+0x354/+0x360) or none (0, 0, -1).
 MATCH_FUNC(0x5DB170)
@@ -1360,6 +3087,666 @@ int C_view::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7
     if (a7)
         *a7 = 0;
     return 1;
+}
+
+// 0x5DB200 — free the animation overlay list (+0x368).
+struct ViewAnimNode {
+    ViewAnimNode* next;           // +0x00
+};
+MATCH_FUNC(0x5DB200)
+void C_view::FreeAnims_5DB200()
+{
+    ViewAnimNode* p = anims_368;
+    while (p) {
+        ViewAnimNode* n = p->next;
+        sub_5F90B0(p);
+        p = n;
+    }
+    anims_368 = 0;
+}
+
+// 0x5DB240 — is object `id` in the last frame's draw list (+0x348, layer 6..40)
+// and, unless `any`, not hidden (flag bit 0)?
+MATCH_FUNC(0x5DB240)
+char C_view::Visible_5DB240(int id, char any)
+{
+    ViewHitObj* o = f348->Find_5DC9D0(id, 6, 0x28, 0);
+    if (!o)
+        return 0;
+    if (!any && (o->flags & 1))
+        return 0;
+    return 1;
+}
+
+// 0x5DB280..0x5DBDF0 (and 0x5DBF90..0x5DC270) — elevation shape lists for the
+// tile heights 1..16 (0x5D8B30): from the 8 neighbour heights `h` pick the
+// PatternMasks (+0x4B0 table) that shade the slope; `out`/`*n` get the masks.
+MATCH_FUNC(0x5DB280)
+void C_view::Elev_5DB280(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[1] == 0) + (h[5] == 0) + (h[4] == 0);
+    if (h[3]==0) {
+        out[*n] = pattern_4b0[18];
+        (*n)++;
+    }
+    if (c > 1) {
+        out[*n] = pattern_4b0[19];
+        (*n)++;
+    }
+    if (h[4] == 0 || h[4] == 2 || h[4] == 10 || h[4] == 6 || h[4] == 3 || h[4] == 11) {
+        out[*n] = pattern_4b0[8];
+        (*n)++;
+    } else if (h[0]==0) {
+        out[*n] = pattern_4b0[26];
+        (*n)++;
+    }
+    if (h[5] == 0 || h[5] == 4 || h[5] == 12 || h[5] == 8 || h[5] == 2 || h[5] == 10) {
+        out[*n] = pattern_4b0[7];
+        (*n)++;
+    } else if (h[2]==0) {
+        out[*n] = pattern_4b0[28];
+        (*n)++;
+    }
+    if (h[5]==13) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[6]==13) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[2]==0) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[4]==13) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[7]==13) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[0]==0) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DB400)
+void C_view::Elev_5DB400(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[3] == 0) + (h[7] == 0) + (h[6] == 0);
+    if (h[1]==0) {
+        out[*n] = pattern_4b0[16];
+        (*n)++;
+    }
+    if (c > 1) {
+        out[*n] = pattern_4b0[17];
+        (*n)++;
+    }
+    if (h[7] == 0 || h[7] == 1 || h[7] == 9 || h[7] == 5 || h[7] == 3 || h[7] == 11) {
+        out[*n] = pattern_4b0[10];
+        (*n)++;
+    } else if (h[0]==0) {
+        out[*n] = pattern_4b0[26];
+        (*n)++;
+    }
+    if (h[6] == 0 || h[6] == 1 || h[6] == 9 || h[6] == 7 || h[6] == 4 || h[6] == 12) {
+        out[*n] = pattern_4b0[5];
+        (*n)++;
+    } else if (h[2]==0) {
+        out[*n] = pattern_4b0[28];
+        (*n)++;
+    }
+    if (h[4]==14) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[7]==14) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[0]==0) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[6]==14) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[5]==14) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[2]==0) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DB580)
+void C_view::Elev_5DB580(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[2] == 0) + (h[6] == 0) + (h[5] == 0);
+    if (h[0]==0) {
+        out[*n] = pattern_4b0[12];
+        (*n)++;
+    }
+    if (c > 1) {
+        out[*n] = pattern_4b0[13];
+        (*n)++;
+    }
+    if (h[5] == 0 || h[5] == 4 || h[5] == 12 || h[5] == 8 || h[5] == 2 || h[5] == 10) {
+        out[*n] = pattern_4b0[7];
+        (*n)++;
+    } else if (h[1]==0) {
+        out[*n] = pattern_4b0[34];
+        (*n)++;
+    }
+    if (h[6] == 0 || h[6] == 1 || h[6] == 9 || h[6] == 7 || h[6] == 4 || h[6] == 12) {
+        out[*n] = pattern_4b0[5];
+        (*n)++;
+    } else if (h[3]==0) {
+        out[*n] = pattern_4b0[35];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DB680)
+void C_view::Elev_5DB680(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[0] == 0) + (h[7] == 0) + (h[4] == 0);
+    if (h[2]==0) {
+        out[*n] = pattern_4b0[14];
+        (*n)++;
+    }
+    if (c > 1) {
+        out[*n] = pattern_4b0[15];
+        (*n)++;
+    }
+    if (h[7] == 0 || h[7] == 1 || h[7] == 9 || h[7] == 5 || h[7] == 3 || h[7] == 11) {
+        out[*n] = pattern_4b0[10];
+        (*n)++;
+    } else if (h[3]==0) {
+        out[*n] = pattern_4b0[37];
+        (*n)++;
+    }
+    if (h[4] == 0 || h[4] == 2 || h[4] == 10 || h[4] == 6 || h[4] == 3 || h[4] == 11) {
+        out[*n] = pattern_4b0[8];
+        (*n)++;
+    } else if (h[1]==0) {
+        out[*n] = pattern_4b0[36];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DB780)
+void C_view::Elev_5DB780(int* h, void** out, int* n)
+{
+    *n = 0;
+    if (h[7] == 0 || h[7] == 8 || h[7] == 14 || h[7] == 15) {
+        out[*n] = pattern_4b0[6];
+        (*n)++;
+    } else {
+        if (h[0]==0) {
+            out[*n] = pattern_4b0[12];
+            (*n)++;
+        }
+        if (h[3]==0) {
+            out[*n] = pattern_4b0[35];
+            (*n)++;
+        }
+    }
+    if (h[5] == 0 || h[5] == 4 || h[5] == 12 || h[5] == 8 || h[5] == 2 || h[5] == 10) {
+        out[*n] = pattern_4b0[7];
+        (*n)++;
+    } else {
+        if (h[1] == 0 || h[1] == 2 || h[1] == 10) {
+            out[*n] = pattern_4b0[34];
+            (*n)++;
+        }
+        if (h[2] == 0 || h[2] == 4 || h[2] == 12) {
+            out[*n] = pattern_4b0[28];
+            (*n)++;
+        }
+    }
+    if ((h[3] == 1 || h[3] == 9) && (h[7] == 3 || h[7] == 11)) {
+        out[*n] = pattern_4b0[35];
+        (*n)++;
+    }
+    if ((h[7] == 1 || h[7] == 9) && (h[0] == 3 || h[0] == 11)) {
+        out[*n] = pattern_4b0[12];
+        (*n)++;
+    }
+    if (h[5]==13) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[6]==13) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[4]==1) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[4]==9) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[2]==0) {
+        out[*n] = pattern_4b0[28];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DB920)
+void C_view::Elev_5DB920(int* h, void** out, int* n)
+{
+    *n = 0;
+    if (h[4] == 0 || h[4] == 7 || h[4] == 13 || h[4] == 15) {
+        out[*n] = pattern_4b0[4];
+        (*n)++;
+    } else {
+        if (h[0]==0) {
+            out[*n] = pattern_4b0[12];
+            (*n)++;
+        }
+        if (h[1]==0) {
+            out[*n] = pattern_4b0[34];
+            (*n)++;
+        }
+    }
+    if (h[6] == 0 || h[6] == 4 || h[6] == 12 || h[6] == 7 || h[6] == 1 || h[6] == 9) {
+        out[*n] = pattern_4b0[5];
+        (*n)++;
+    } else {
+        if (h[3] == 0 || h[3] == 1 || h[3] == 9) {
+            out[*n] = pattern_4b0[35];
+            (*n)++;
+        }
+        if (h[2] == 0 || h[2] == 4 || h[2] == 12) {
+            out[*n] = pattern_4b0[28];
+            (*n)++;
+        }
+    }
+    if (h[7]==2) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[7]==10) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[0]==0) {
+        out[*n] = pattern_4b0[12];
+        (*n)++;
+    }
+    if (h[5]==14) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[2]==0) {
+        out[*n] = pattern_4b0[28];
+        (*n)++;
+    }
+    if (h[1]==0) {
+        out[*n] = pattern_4b0[34];
+        (*n)++;
+    }
+    if ((h[0] == 3 || h[0] == 11) && (h[4] == 2 || h[4] == 10)) {
+        out[*n] = pattern_4b0[12];
+        (*n)++;
+    }
+    if ((h[4] == 3 || h[4] == 11) && (h[1] == 2 || h[1] == 10)) {
+        out[*n] = pattern_4b0[34];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DBAD0)
+void C_view::Elev_5DBAD0(int* h, void** out, int* n)
+{
+    *n = 0;
+    if (h[4] == 0 || h[4] == 2 || h[4] == 10 || h[4] == 6 || h[4] == 3 || h[4] == 11) {
+        out[*n] = pattern_4b0[8];
+        (*n)++;
+    } else {
+        if (h[0] == 0 || h[0] == 3 || h[0] == 11) {
+            out[*n] = pattern_4b0[26];
+            (*n)++;
+        }
+        if (h[1] == 0 || h[1] == 2 || h[1] == 10) {
+            out[*n] = pattern_4b0[36];
+            (*n)++;
+        }
+    }
+    if (h[6] == 0 || h[6] == 14 || h[6] == 16 || h[6] == 6) {
+        out[*n] = pattern_4b0[9];
+        (*n)++;
+    } else {
+        if (h[2]==0) {
+            out[*n] = pattern_4b0[14];
+            (*n)++;
+        }
+        if (h[3]==0) {
+            out[*n] = pattern_4b0[37];
+            (*n)++;
+        }
+    }
+    if ((h[3] == 1 || h[3] == 9) && (h[6] == 4 || h[6] == 12)) {
+        out[*n] = pattern_4b0[37];
+        (*n)++;
+    }
+    if ((h[6] == 1 || h[6] == 9) && (h[2] == 4 || h[2] == 12)) {
+        out[*n] = pattern_4b0[14];
+        (*n)++;
+    }
+    if (h[5]==1) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[5]==9) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[0]==1) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[0]==9) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[4]==13) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DBC70)
+void C_view::Elev_5DBC70(int* h, void** out, int* n)
+{
+    *n = 0;
+    if (h[7] == 0 || h[7] == 1 || h[7] == 9 || h[7] == 5 || h[7] == 11 || h[7] == 3) {
+        out[*n] = pattern_4b0[10];
+        (*n)++;
+    } else {
+        if (h[0] == 0 || h[0] == 3 || h[0] == 11) {
+            out[*n] = pattern_4b0[26];
+            (*n)++;
+        }
+        if (h[3] == 0 || h[3] == 1 || h[3] == 9) {
+            out[*n] = pattern_4b0[37];
+            (*n)++;
+        }
+    }
+    if (h[5] == 0 || h[5] == 5 || h[5] == 13 || h[5] == 16) {
+        out[*n] = pattern_4b0[11];
+        (*n)++;
+    } else {
+        if (h[1]==0) {
+            out[*n] = pattern_4b0[36];
+            (*n)++;
+        }
+        if (h[2]==0) {
+            out[*n] = pattern_4b0[14];
+            (*n)++;
+        }
+    }
+    if ((h[2] == 4 || h[2] == 12) && (h[5] == 2 || h[5] == 10)) {
+        out[*n] = pattern_4b0[14];
+        (*n)++;
+    }
+    if ((h[5] == 4 || h[5] == 12) && (h[1] == 2 || h[1] == 10)) {
+        out[*n] = pattern_4b0[36];
+        (*n)++;
+    }
+    if (h[6]==2) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[6]==10) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[4]==14) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[0]==0) {
+        out[*n] = pattern_4b0[26];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DBDF0)
+void C_view::Elev_5DBDF0(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[3] == 0) + (h[7] == 0) + (h[6] == 0);
+    if (h[1]==0) {
+        out[*n] = pattern_4b0[30];
+        (*n)++;
+    }
+    if (c > 1) {
+        out[*n] = pattern_4b0[31];
+        (*n)++;
+    }
+    if (h[6] == 0 || h[6] == 6 || h[6] == 14 || h[6] == 16) {
+        out[*n] = pattern_4b0[9];
+        (*n)++;
+    }
+    if (h[7] == 0 || h[7] == 8 || h[6] == 14 || h[6] == 15) {
+        out[*n] = pattern_4b0[6];
+        (*n)++;
+    }
+    if (h[3]==1) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[3]==9) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[7]==1) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[7]==9) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[4]==1) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[4]==9) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[5]==1) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[5]==9) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[6]==1) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[6]==9) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DBF90)
+void C_view::Elev_5DBF90(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[1] == 0) + (h[5] == 0) + (h[4] == 0);
+    if (c > 1) {
+        out[*n] = pattern_4b0[33];
+        (*n)++;
+    }
+    if (h[3]==0) {
+        out[*n] = pattern_4b0[32];
+        (*n)++;
+    }
+    if (h[4]==0 || h[4]==15 || h[4]==13 || h[4]==7) {
+        out[*n] = pattern_4b0[4];
+        (*n)++;
+    }
+    if (h[5]==0 || h[5]==16 || h[5]==13 || h[5]==5) {
+        out[*n] = pattern_4b0[11];
+        (*n)++;
+    }
+    if (h[2]==0) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[0]==0) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[7]==2 || h[7]==10) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[4]==2 || h[4]==10) {
+        out[*n] = pattern_4b0[23];
+        (*n)++;
+    }
+    if (h[6]==2 || h[6]==10) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+    if (h[5]==2 || h[5]==10) {
+        out[*n] = pattern_4b0[20];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DC0F0)
+void C_view::Elev_5DC0F0(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[2] == 0) + (h[6] == 0) + (h[5] == 0);
+    if (h[0]==0) {
+        out[*n] = pattern_4b0[26];
+        (*n)++;
+    }
+    if (c > 1) {
+        out[*n] = pattern_4b0[27];
+        (*n)++;
+    }
+    if (h[0]==3 || h[0]==11 || h[0]==5 || h[0]==6) {
+        out[*n] = pattern_4b0[26];
+        (*n)++;
+    }
+    if (h[5]==0 || h[5]==16 || h[5]==13 || h[5]==5) {
+        out[*n] = pattern_4b0[11];
+        (*n)++;
+    } else {
+        if (h[1]==0) {
+            out[*n] = pattern_4b0[36];
+            (*n)++;
+        }
+        if (h[1]==2 || h[1]==10) {
+            out[*n] = pattern_4b0[36];
+            (*n)++;
+        }
+        if (h[5]==2 || h[5]==10) {
+            out[*n] = pattern_4b0[14];
+            (*n)++;
+        }
+    }
+    if (h[6]==0 || h[6]==16 || h[6]==14 || h[6]==6) {
+        out[*n] = pattern_4b0[9];
+        (*n)++;
+    } else {
+        if (h[3]==0) {
+            out[*n] = pattern_4b0[37];
+            (*n)++;
+        }
+        if (h[6]==1 || h[6]==9) {
+            out[*n] = pattern_4b0[14];
+            (*n)++;
+        }
+    }
+    if (h[4]==14) {
+        out[*n] = pattern_4b0[21];
+        (*n)++;
+    }
+    if (h[7]==13) {
+        out[*n] = pattern_4b0[26];
+        (*n)++;
+    }
+}
+
+MATCH_FUNC(0x5DC270)
+void C_view::Elev_5DC270(int* h, void** out, int* n)
+{
+    *n = 0;
+    int c = (h[0] == 0) + (h[7] == 0) + (h[4] == 0);
+    if (h[2]==0) {
+        out[*n] = pattern_4b0[28];
+        (*n)++;
+    }
+    if (c > 1) {
+        out[*n] = pattern_4b0[29];
+        (*n)++;
+    }
+    if (h[2]==4 || h[2]==12 || h[2]==7 || h[2]==8) {
+        out[*n] = pattern_4b0[28];
+        (*n)++;
+    }
+    if (h[4]==0 || h[4]==15 || h[4]==13 || h[4]==7) {
+        out[*n] = pattern_4b0[4];
+        (*n)++;
+    } else {
+        if (h[1]==0) {
+            out[*n] = pattern_4b0[34];
+            (*n)++;
+        }
+        if (h[1]==2 || h[1]==10) {
+            out[*n] = pattern_4b0[34];
+            (*n)++;
+        }
+        if (h[4]==2 || h[4]==10) {
+            out[*n] = pattern_4b0[12];
+            (*n)++;
+        }
+    }
+    if (h[7]==0 || h[7]==15 || h[7]==14 || h[7]==8) {
+        out[*n] = pattern_4b0[6];
+        (*n)++;
+    } else {
+        if (h[3]==0) {
+            out[*n] = pattern_4b0[35];
+            (*n)++;
+        }
+        if (h[7]==1 || h[7]==9) {
+            out[*n] = pattern_4b0[12];
+            (*n)++;
+        }
+    }
+    if (h[5]==14) {
+        out[*n] = pattern_4b0[22];
+        (*n)++;
+    }
+    if (h[6]==13) {
+        out[*n] = pattern_4b0[28];
+        (*n)++;
+    }
 }
 
 // 0x5E1A50 — object pick at screen (x, y) for modes 0x29/0x2A. 0x29: collect

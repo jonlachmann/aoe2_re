@@ -17,6 +17,7 @@ struct TZoneWorldMap {
     int height_c;                             // +0x0C
     char pad_0010[0x8e8c - 0x10];
     TZoneTile** rows_8e8c;                    // +0x8E8C
+    unsigned char Terrain_481740(int x, int y);  // 0x481740
 };
 
 // C_pool_487760 view with its inline destructor (block chain freed via the
@@ -81,6 +82,9 @@ public:
     void Fill_5EBD80(int x, int y, unsigned char passable, int zone);
     unsigned char Get_5EC090(int byte_index, int row_index);
     TZoneMap* Match_5EC030(float* costs, int n);
+    void Save_5EB6E0(int fd);
+    int Count_5EC1F0(unsigned char zone);
+    int Nearest_5EC270(int x, int y, int* out, int zone_a, int zone_b, int r);
 
     int counts_0[255];                        // +0x000
     char pad_3fc[8];
@@ -102,6 +106,7 @@ public:
 class TZoneMap : public TZoneMapData {
 public:
     TZoneMap(TZoneWorldMap* map, float* costs, int n);  // 0x5EB500
+    TZoneMap(int fd, TZoneWorldMap* map);              // 0x5EB3A0 load
     ~TZoneMap();                                       // 0x5EB690
 };
 
@@ -111,6 +116,7 @@ public:
     int count_4;                              // +0x04
     TZoneWorldMap* map_8;                     // +0x08
     TZoneMapList* Init_5EC440(TZoneWorldMap* v);
+    void Save_5EC470(int fd);
     void Clear_5EC460();
     int Add_5EC4B0(float* costs, int n);
     TZoneMap* Get_5EC5D0(float* costs, int n, int* index);

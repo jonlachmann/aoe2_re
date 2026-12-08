@@ -1,9 +1,8 @@
 // TDrawArea — the RGE draw area (a 0x208-byte surface object: a GDI DIB or a
 // DirectDraw surface plus its row-pointer table and clip rect). Methods are
-// defined in Source/gfx/draw_area.cpp (0x45F8E0..0x461C70); 0x45FB60 is
-// matched in free_gfx.cpp on an S_45FB60 view. This is the authoritative
-// layout: union of the draw_area.cpp, C_mouseptr, C_tpnl_btn, view::draw
-// (ViewDrawArea) and S_45FB60 views.
+// defined in Source/gfx/draw_area.cpp (0x45F8E0..0x462250). This is the
+// authoritative layout: union of the draw_area.cpp, C_mouseptr, C_tpnl_btn and
+// view::draw (ViewDrawArea) views.
 #pragma once
 
 struct DDObj;      // display/surface driver object (draw_area.cpp)
@@ -56,13 +55,14 @@ public:
     int field_F4;             // 0xF4  set after a surface restore
     int field_F8;             // 0xF8  row-rotation enable
     unsigned char field_FC;   // 0xFC  palette-bpp or flag byte
-    int field_100;            // 0x100
-    unsigned char field_104;  // 0x104
-    char pad_105[0x208 - 0x105];  // sizeof == 0x208 (operator new in 0x48AB80 / 0x45EAE0)
+    unsigned char*** field_100;  // 0x100  20 translucency tables [level][a][b] (0x461F00)
+    char field_104[0x208 - 0x104];  // 0x104  translucency table file name; sizeof == 0x208 (operator new in 0x48AB80 / 0x45EAE0)
 
     TDrawArea(char* name, int a2);  // 0x45F8E0 (body: Init_45F8E0)
     ~TDrawArea();                   // 0x45FA20
     TDrawArea* Init_45F8E0(char* name, int a2);
+    void Destroy_45FA20();          // body of ~TDrawArea
+    void FreeTables_4621F0();
     char Restore_45FC30();
     int M_45FB60(int a1, int a2, int a3, int a4, int a5);
     void SetSize_45FED0(int w, int h, int extra);
@@ -80,6 +80,7 @@ public:
     void ReleaseDC_45FEA0(int unused);
     void Set_461B40(int v);
     void CopyPalette_461C70(int* dest);
+    void SetPalette_461CA0(char* pal);
 
     void RotateRowPtrs_460570(int dx, int dy);
     void UpdatePitch_460620();
@@ -95,4 +96,15 @@ public:
     void Bevel4_461640(int x0, int y0, int x1, int y1, int c0, int c1, int c2, int c3);
     void Bevel6_461760(int x0, int y0, int x1, int y1, int c0, int c1,
                        int c2, int c3, int c4, int c5);
+    void Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color);
+    void Bevel2_461590(int x0, int y0, int x1, int y1, int c0, int c1);
+    void Bevel3_461900(int x0, int y0, int x1, int y1, int c0, int c1, int c2, int c3);
+    void Bevel5_4619E0(int x0, int y0, int x1, int y1, int c0, int c1,
+                       int c2, int c3, int c4, int c5);
+    void Snapshot_461CE0(char* fmt, int* counter);
+    void BuildTables_461F00();
+    void SaveTables_462090(char* name);
+    char LoadTables_462110(char* name);
+    void BlendBlt_462250(int x, int y, int* rect, TDrawArea* src, TDrawArea* src2,
+                         TDrawArea* tmp, int level);
 };

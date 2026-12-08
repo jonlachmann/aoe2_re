@@ -150,6 +150,83 @@ C_vt61CE24* C_vt61CE24::D_407D30(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
+// saved fields (0x407ED0) when a3 is set.
+class B407D50 {
+public:
+    B407D50(int fd, int a2, int a3);  // 0x48C0B0
+    ~B407D50();
+    virtual void V0();
+};
+class T_407D50 : public B407D50 {
+public:
+    T_407D50(int fd, int a2, int a3);
+    int Load_407ED0(int fd, int a2);
+};
+MATCH_FUNC(0x407D50)
+T_407D50::T_407D50(int fd, int a2, int a3) : B407D50(fd, a2, 0)
+{
+    if (a3)
+        Load_407ED0(fd, a2);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x407DC0 — unit destructor body: delete the +0x130 action list, then the
+// base 0x48C1F0. Real C++ dtor (EH state 0), named by class suffix.
+class L407DC0 {
+public:
+    virtual ~L407DC0();
+};
+class B407DC0 {
+public:
+    ~B407DC0();                   // 0x48C1F0
+    virtual void V0();
+};
+class T_407DC0 : public B407DC0 {
+public:
+    ~T_407DC0();
+    char pad_04[0x130 - 4];
+    L407DC0* list_130;            // +0x130
+};
+MATCH_FUNC(0x407DC0)
+T_407DC0::~T_407DC0()
+{
+    if (list_130) {
+        delete list_130;
+        list_130 = 0;
+    }
+}
+#endif
+
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern float g_6611fc;
+// 0x407ED0 — vtable +0x22C: load from a saved game: base 0x48C430, the +0x12C
+// byte, the +0x134 byte (data version >= 6.5), then a fresh action list.
+MATCH_FUNC(0x407ED0)
+int C_vt61CE24::Load_407ED0(int fd, int a2)
+{
+    Load_48C430(fd, a2);
+    byte_4e = 0x28;
+    sub_4BE980(fd, &byte_12c, 1);
+    if (g_6611fc >= 6.5f)
+        sub_4BE980(fd, &byte_134, 1);
+    else
+        byte_134 = 0;
+    field_130 = (T4058C0Target*)Make_407F50();
+    field_130->Load_4057F0(fd);
+    return 1;
+}
+
+// 0x407F50 — vtable +0x32C: build the unit's action list.
+MATCH_FUNC(0x407F50)
+void* C_vt61CE24::Make_407F50()
+{
+    return new T4058C0Target(this);
+}
+
 // 0x408770 — vtable +0x30C: look up object type id in the unit's owner list
 // (field_08 +0x474400); if the +0x130 list doesn't hold its class yet, add it
 // and hand the new entry to slot +0x318.
@@ -179,6 +256,23 @@ void C_vt61CE24::Attach_408770(short id)
     }
 }
 
+// 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
+// id itself as the class key.
+class T4087D0Types {
+public:
+    void* Find_474430(int id);
+};
+MATCH_FUNC(0x4087D0)
+void C_vt61CE24::M_4087D0(int a1)
+{
+    void* t = ((T4087D0Types*)field_08)->Find_474430(a1);
+    if (t && !field_130->Find_4060B0(a1)) {
+        T61CE24Action* e = field_130->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
+        if (e)
+            M_408850(e);
+    }
+}
+
 MATCH_FUNC(0x408830)
 void C_vt61CE24::M_408830(int a1)
 {
@@ -199,10 +293,80 @@ void C_vt61CE24::M_408880(int a1)
     if (a1 != 0)
         ((T405F50*)this->field_130)->Hook_405F50(a1);
 }
+// 0x4088A0 — vtable +0xB0: clear the +0x130 action list unless 0x4060F0 says
+// it is busy.
+MATCH_FUNC(0x4088A0)
+void C_vt61CE24::M_4088A0()
+{
+    if (!field_130->Get_4060F0())
+        field_130->Clear_4058C0();
+}
+
+// 0x408960 — vtable +0x4C: clear the actions, base 0x52A460, reset slot +0x318.
+MATCH_FUNC(0x408960)
+void C_vt61CE24::M_408960(int a1)
+{
+    M_4088A0();
+    Base_52A460(a1);
+    M_408850(0);
+}
+
+// 0x408990 — vtable +0x60: update the action list (slot +0x18), then 0x48E8F0.
+MATCH_FUNC(0x408990)
+void C_vt61CE24::M_408990(int a1)
+{
+    field_130->Update_18(a1);
+    M_48E8F0(a1);
+}
 MATCH_FUNC(0x4089C0)
 bool C_vt61CE24::M_4089C0()
 {
     return ((T4060A0*)this->field_130)->Other_4060A0() ? true : false;
+}
+
+// 0x4089E0 — vtable +0x1E4: the current action's type, -1 when none.
+MATCH_FUNC(0x4089E0)
+int C_vt61CE24::M_4089E0()
+{
+    T61CE24Action* e = field_130->Cur_406170();
+    if (!e)
+        return -1;
+    return e->type_04;
+}
+
+// 0x408A00 — vtable +0x164: is the unit idle? With a resolved target (+0x78)
+// its +0x33C must be -1; else the current action's state (+0x0C) is one of
+// 0/1/2/3/13/14, or it is a targetless type 107 action at time -1.
+struct T408A00Unit {
+    char pad_00[0x33c];
+    int field_33c;
+};
+class T408A00World {
+public:
+    T408A00Unit* Find_5EB0F0(int id);
+};
+struct T408A00Owner {
+    char pad_00[0x8c];
+    T408A00World* world_8c;
+};
+MATCH_FUNC(0x408A00)
+bool C_vt61CE24::M_408A00()
+{
+    if (field_78 != -1) {
+        T408A00Unit* u = ((T408A00Owner*)field_0C)->world_8c->Find_5EB0F0(field_78);
+        if (u)
+            return u->field_33c == -1 ? true : false;
+    }
+    T61CE24Action* e = field_130->Cur_406170();
+    if (e) {
+        int s = e->byte_0c;
+        if (s == 0 || s == 1 || s == 2 || s == 13 || s == 3 || s == 14)
+            return 1;
+        if (e->type_04 == 0x6b && !e->Target_4C() && e->Time_409DE0() == g_61c5a8)
+            return 1;
+        return 0;
+    }
+    return 1;
 }
 // 0x408A90 — vtable +0xD8: forward to slot +0x4C of the +0x130 list's current
 // entry, zero when there is none.
@@ -242,12 +406,76 @@ unsigned char C_vt61CE24::M_408B90()
     return 0;
 }
 
+// 0x408BD0 — vtable +0x20C: current action's state + type, 0 when none.
+MATCH_FUNC(0x408BD0)
+int C_vt61CE24::M_408BD0()
+{
+    int r = 0;
+    if (field_130) {
+        T61CE24Action* e = field_130->Cur_406170();
+        if (e)
+            r = e->byte_0c + e->type_04;
+    }
+    return r;
+}
+
+// 0x408C00 — vtable +0x244: current action's type, -1 when no list/action.
+MATCH_FUNC(0x408C00)
+int C_vt61CE24::M_408C00()
+{
+    if (!field_130)
+        return -1;
+    T61CE24Action* e = field_130->Cur_406170();
+    if (!e)
+        return -1;
+    return e->type_04;
+}
+
 MATCH_FUNC(0x408C20)
 int C_vt61CE24::M_408C20(int a1)
 {
     if (this->field_130)
         return ((Tc4060B0*)this->field_130)->Other_4060B0(a1);
     return 0;
+}
+
+// 0x408C40 — vtable +0x324: tell the unit AI (+0x6C) about an order of the
+// given kind (pair of AI codes per kind), toward a target unit or a point.
+MATCH_FUNC(0x408C40)
+void C_vt61CE24::M_408C40(int kind, C_vt61CE24* target, float x, float y, float z)
+{
+    if (!field_6C)
+        return;
+    int a = -1;
+    int b = -1;
+    switch (kind) {
+    case 9: b = 0x258; a = 0x2bc; break;
+    case 101: b = 0x25a; a = 0x2be; break;
+    case 3: b = 0x269; a = 0x2cd; break;
+    case 4: b = 0x25d; a = 0x2c1; break;
+    case 5: b = 0x261; a = 0x2c5; break;
+    case 1: b = 0x262; a = 0x2c6; break;
+    case 110: b = 0x265; a = 0x2c9; break;
+    case 12: b = 0x266; a = 0x2ca; break;
+    case 111: b = 0x267; a = 0x2cb; break;
+    case 104: b = 0x25c; a = 0x2c0; break;
+    case 105: b = 0x25b; a = 0x2bf; break;
+    case 106: b = 0x26a; a = 0x2ce; break;
+    }
+    field_6C->SetA_412BE0(a);
+    field_6C->SetB_412BF0(b);
+    if (target) {
+        field_6C->Set_416DA0(target->field_04, *(short*)((char*)target->field_08 + 0x16), x, y, z);
+        field_6C->Notify_4199C0(a, b, CopyE4_407CB0(), target->field_04, target->CopyE4_407CB0());
+    } else {
+        field_6C->Set_416DA0(-1, -1, x, y, z);
+        Vector3 p;
+        p.x = x;
+        p.y = z;              // sic: the original passes (x, z, y)
+        p.z = y;
+        field_6C->Notify_4199C0(a, b, CopyE4_407CB0(), -1, p);
+    }
+    field_6C->Flush_416ED0();
 }
 MATCH_FUNC(0x40B7B0)
 Sd40B7B0* Sd40B7B0::D_40B7B0(int flags)
@@ -380,19 +608,260 @@ int C_vt61CE24::M_407E80(int a1, int a2, int a3, int a4, int a5)
     C_vt61CE24::Init_48C330(a1, a2, a3, a4, a5);
     this->byte_4e = 0x28;
     this->byte_12c = 0;
-    this->field_130 = (T4058C0Target*)this->Vat_32C();
+    this->field_130 = (T4058C0Target*)this->Make_407F50();
     this->byte_134 = 0;
     return 1;
 }
 
 MATCH_FUNC(0x408060)
-void C_vt61CE24::M_408060(void* a1, int a2, int a3, int a4)
+void C_vt61CE24::M_408060(void* a1, float a2, float a3, float a4)
 {
     if (a1 != (void*)this)
     {
-        Vat_308(a1, a2, a3, a4, 0, -1);
+        Order_408370(a1, a2, a3, a4, 0, -1);
         this->byte_134++;
     }
+}
+
+#ifndef MATCHED_NATIVE
+// Actions queued by 0x408200 (both 0x44 bytes): 0x407460 move to an object,
+// 0x4073F0 move to a point.
+class N61CE24MoveObj {
+public:
+    N61CE24MoveObj(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4);
+    char pad_00[0x44];
+};
+class N61CE24MovePt {
+public:
+    N61CE24MovePt(C_vt61CE24* unit, float x, float y, float z, int a5, int a6);
+    char pad_00[0x44];
+};
+#endif
+
+// 0x408200 — vtable +0xA8: order a move to a target unit or a point. Returns
+// 1 when the action list already holds it; else queues a new move action,
+// notifies the unit AI and bumps the order counter.
+MATCH_FUNC(0x408200)
+char C_vt61CE24::M_408200(C_vt61CE24* target, float x, float y, float z)
+{
+#ifndef MATCHED_NATIVE
+    if (target != this) {
+        if (field_130->Find_406110(target, x, y, z))
+            return 1;
+        void* a;
+        if (target)
+            a = new N61CE24MoveObj(this, target, 0, 0);
+        else
+            a = new N61CE24MovePt(this, x, y, z, 0, 0);
+        if (field_6C) {
+            field_6C->SetA_412BE0(0x2c6);
+            field_6C->SetB_412BF0(0x262);
+            if (target)
+                field_6C->Set_416DA0(target->field_04, *(short*)((char*)target->field_08 + 0x16), x, y, z);
+            else
+                field_6C->Set_416DA0(-1, -1, x, y, z);
+        }
+        if (a)
+            M_408850(a);
+        byte_134++;
+    }
+#endif
+    return 0;
+}
+
+// 0x408330 — vtable +0xAC: 0x408060 with mode 1.
+MATCH_FUNC(0x408330)
+void C_vt61CE24::M_408330(void* a1, float a2, float a3, float a4)
+{
+    if (a1 != (void*)this)
+    {
+        Order_408370(a1, a2, a3, a4, 1, -1);
+        this->byte_134++;
+    }
+}
+
+// 0x408370 — vtable +0x308: order this unit at a target unit / point. Ask the
+// unit type's task maker (+0xF8 slot +0x04) for a task; when it has none (or
+// only type 7), try the owner's other unit types of the same class (+0x16,
+// +0x04, +0x10C) and switch to the first giving a different task. Then
+// retarget the current action, queue a new one for the task, or fall back to
+// a plain move (0x408200) when the type has a range (+0xC4).
+struct T408370Task { char pad_00[6]; short type_06; };
+class T408370Master;
+class T408370Maker {
+public:
+    virtual void s00();
+    virtual T408370Task* Make_04(C_vt61CE24* u, T408370Master* m, void* target,
+                                 float x, float y, float z, int a6, int zero);
+};
+class T408370Master {
+public:
+    char pad_00[4];
+    char b_04;                    // +0x04
+    char pad_05[0x16 - 5];
+    short id_16;                  // +0x16 class
+    char pad_18[0xc4 - 0x18];
+    float range_c4;               // +0xC4
+    char pad_c8[0xf8 - 0xc8];
+    T408370Maker* maker_f8;       // +0xF8
+    char pad_fc[0x10c - 0xfc];
+    char b_10c;                   // +0x10C
+};
+struct T408370Owner {
+    char pad_00[0x70];
+    int count_70;                 // +0x70
+    T408370Master** types_74;     // +0x74
+};
+MATCH_FUNC(0x408370)
+void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, int a6)
+{
+    C_vt61CE24* target = (C_vt61CE24*)a1;
+    if (target == this)
+        return;
+    T408370Task* task = ((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, target, a2, a3, a4, a6, 0);
+    if (!task || task->type_06 == 7) {
+        T408370Task* first = task;
+        if (((T408370Master*)field_08)->b_10c) {
+            for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
+                T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
+                if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
+                    && o->b_10c == ((T408370Master*)field_08)->b_10c) {
+                    task = o->maker_f8->Make_04(this, (T408370Master*)field_08, target, a2, a3, a4, a6, 0);
+                    if (task && (!first || first->type_06 != task->type_06)) {
+                        M_408010((int)o);
+                        break;
+                    }
+                }
+            }
+        }
+        if (!task)
+            task = first;
+    }
+    if (!task && (short)a6 != -1)
+        return;
+    void* cur = field_130->Get_4061B0();
+    int done = 0;
+    if (cur && task == cur) {
+        if (field_130->Can_406140(target, a2, a3, a4)) {
+            M_408C40(field_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
+            done = 1;
+        }
+    }
+    if (field_130->State_4060A0() == 1
+        && field_130->Cur_406170()->Target_4C() == target
+        && field_130->Cur_406170()->GetType_18() == 9
+        && field_130->Cur_406170()->Retarget_34(target, a2, a3, a4)) {
+        M_408C40(field_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
+        return;
+    }
+    if (done)
+        return;
+    if (task) {
+        T61CE24Action* a = field_130->Add_08(task, target, a2, a3, a4);
+        if (a) {
+            M_408C40(a->GetType_18(), target, a2, a3, a4);
+            M_408850(a);
+            return;
+        }
+    }
+    if (((T408370Master*)field_08)->range_c4 > g_61c584) {
+        M_408C40(1, target, a2, a3, a4);
+        M_408200(target, a2, a3, a4);
+    }
+}
+
+struct T4080A0Diplo {
+    char pad_00[0x70];
+    float f70;                    // +0x70
+};
+struct T4080A0Owner {
+    char pad_00[0xa8];
+    T4080A0Diplo* f_a8;           // +0xA8
+};
+struct T4080A0Task {
+    char pad_00[6];
+    short type_06;                // +0x06
+    char pad_08[0x24 - 8];
+    float f24;                    // +0x24
+};
+// 0x4080A0 — vtable +0xA4: task type this unit would get for a target/point
+// (trying the owner's other unit types of the same class), and its range.
+MATCH_FUNC(0x4080A0)
+int C_vt61CE24::M_4080A0(void* a1, float a2, float a3, float a4, float* a5)
+{
+    *a5 = 0;
+    if (a1 != (void*)this) {
+        T4080A0Task* task = (T4080A0Task*)((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0);
+        if (!task && ((T408370Master*)field_08)->b_10c) {
+            for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
+                T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
+                if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
+                    && o->b_10c == ((T408370Master*)field_08)->b_10c) {
+                    task = (T4080A0Task*)o->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0);
+                    if (task)
+                        break;
+                }
+            }
+        }
+        if (task) {
+            if (task->type_06 == 0x68) {
+                short c = ((T408370Master*)((C_vt61CE24*)a1)->field_08)->id_16;
+                if ((c == 3 || c == 0x34) && ((T4080A0Owner*)field_0C)->f_a8->f70 <= g_61c598) {
+                    *a5 = 1.0f;
+                    return task->type_06;
+                }
+                *a5 = F_474800();
+                return task->type_06;
+            }
+            *a5 = task->f24;
+            return task->type_06;
+        }
+    }
+    return -1;
+}
+
+// 0x408680 — vtable +0xC8: the unit type (this one or another of the owner's
+// types of the same class) that has a task for the target/point.
+MATCH_FUNC(0x408680)
+void* C_vt61CE24::M_408680(void* a1, float a2, float a3, float a4)
+{
+    if (a1 != (void*)this && ((T408370Master*)field_08)->b_10c) {
+        if (((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0))
+            return field_08;
+        if (((T408370Master*)field_08)->b_10c) {
+            for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
+                T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
+                if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
+                    && o->b_10c == ((T408370Master*)field_08)->b_10c) {
+                    if (o->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0))
+                        return o;
+                }
+            }
+        }
+    }
+    return field_08;
+}
+
+// 0x408AB0 — vtable +0x320: make a task for the target/point, switching to
+// another of the owner's unit types of the same class when this one has none.
+MATCH_FUNC(0x408AB0)
+void* C_vt61CE24::M_408AB0(void* a1, float a2, float a3, float a4, int a5)
+{
+    T408370Task* task = ((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, a5, 0);
+    if (!task && ((T408370Master*)field_08)->b_10c) {
+        for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
+            T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
+            if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
+                && o->b_10c == ((T408370Master*)field_08)->b_10c) {
+                task = o->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0);
+                if (task) {
+                    M_408010((int)o);
+                    break;
+                }
+            }
+        }
+    }
+    return task;
 }
 
 MATCH_FUNC(0x407E50)
@@ -655,6 +1124,10 @@ struct T48C330Gfx {
 extern "C" int __cdecl rand_5FCA45();
 extern double g_621d30;
 extern float g_62117c;
+// Sweep 2: permuter --types claims a better score for `g_61C584 > field_B8`
+// but the real TU is worse (fld/fcomp); n = g->field_60 or an inline
+// MultiFacing(g) predicate do not produce the eax->edx copy.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x48C330)
 int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
 {
@@ -690,6 +1163,21 @@ void C_vt61CE24::SetGraphic_48CAE0(void* p)
         SetGraphic_52A380(p);
         SyncFacing_48CE80();
     }
+}
+
+// 0x48CB20 — vtable +0xC4: base 0x529AB0; a resulting unit of type class
+// >= 30 gets this unit's +0xB8 through its slot +0xC0.
+struct T48CB20Proto {
+    char pad_00[4];
+    unsigned char type_04;
+};
+MATCH_FUNC(0x48CB20)
+void* C_vt61CE24::M_48CB20()
+{
+    C_vt61CE24* u = Base_529AB0();
+    if (u && ((T48CB20Proto*)u->field_08)->type_04 >= 30)
+        u->M_48D470(*(void**)&field_B8);
+    return u;
 }
 
 MATCH_FUNC(0x48CB90)
@@ -750,6 +1238,68 @@ float C_vt61CE24::Diff_48CBC0(C_vt61CE24* t, float x, float y)
     return a * n * g_621d48;
 }
 
+// 0x48CC70 — vtable +0x2F0: turn toward a unit / point. True when already
+// facing it (delta within [c5a4, c588]). With no turn rate (type +0xD0) snap
+// to it; else turn one facing step per rate interval of world time.
+// Remaining diff (x87 scheduling only): snap path, the original stores +0xB8
+// after the < 0 compare (fcom; fst) with no fxch; step path, it computes the
+// step once before the d < 0 branch (fsubr/fadd [+0xB8]) and hoists the
+// fld +0xB8 shared by the wrap arms. Tried: a double step local, a float
+// temp for the snap value, field = field + c / c + field forms.
+struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
+struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
+struct T48CC70World { char pad_00[0x10]; unsigned int time_10; };
+struct T48CC70Owner { char pad_00[0x8c]; T48CC70World* world_8c; };
+extern float g_61c588;
+extern float g_61c5a4;
+extern float g_61e158;
+extern double g_621d30;
+extern float g_62117c;
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x48CC70)
+bool C_vt61CE24::Turn_48CC70(C_vt61CE24* t, float x, float y)
+{
+    int n;
+    if (!field_10 || (n = ((T48CC70Gfx*)field_10)->field_60) < 8)
+        n = 8;
+    float d = Diff_48CBC0(t, x, y);
+    if (d <= 0.5f && d >= -0.5f)
+        return 1;
+    T48CC70Type* type = (T48CC70Type*)field_08;
+    if (type->rate_d0 == 0.0f) {
+        field_B8 += d * (6.2831853 / n);
+        if (field_B8 < 0.0f) {
+            field_B8 += 6.2831855f;
+            SyncFacing_48CE80();
+            return 1;
+        }
+        if (field_B8 > 6.2831855f) {
+            field_B8 -= 6.2831855f;
+            SyncFacing_48CE80();
+            return 1;
+        }
+        SyncFacing_48CE80();
+        return 1;
+    }
+    float now = (float)((T48CC70Owner*)field_0C)->world_8c->time_10 * 0.001f;
+    if (now - field_BC < type->rate_d0)
+        return 0;
+    if (d < 0.0f)
+        field_B8 -= 6.2831853 / n;
+    else
+        field_B8 += 6.2831853 / n;
+    if (field_B8 < 0.0f)
+        field_B8 += 6.2831855f;
+    else if (field_B8 > 6.2831855f)
+        field_B8 -= 6.2831855f;
+    SyncFacing_48CE80();
+    field_BC = now;
+    d = Diff_48CBC0(t, x, y);
+    if (d <= 0.5f && d >= -0.5f)
+        return 1;
+    return 0;
+}
+
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
 struct T48CE80Gfx {
@@ -793,6 +1343,7 @@ void C_vt61CE24::SyncFacing_48CE80()
 // rotated (eax/ecx/edx), costing one byte; statement-order and CSE variants
 // fix one or the other, not both. Also tried: (float)i, `float fn = n`, fn
 // declared before/between px/py/pz/i.
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x48CF00)
 float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
 {
@@ -925,7 +1476,22 @@ float C_vt61CE24::SetZ_48D400(float z)
 // (g_66db74, matched as stdcall sub_49BCA0 in ui/free_ui.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
-class T48D550Map { public: int Mark_49BCA0(C_vt61CE24* u, char v); };
+class T48D550Map {
+public:
+    int Mark_49BCA0(C_vt61CE24* u, char v);
+    int Color_49C070(void* p);                          // 0x48D580
+    void Set_49C270(unsigned char a, int* b, int c);    // 0x48D580
+    void Set_49C2F0(unsigned char on, float v);         // 0x48D580
+    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
+                     void** hits, int max, int p9, int p10, int p11);
+    char pad_00[8];
+    int w_08;                     // +0x08 map width
+    int h_0c;                     // +0x0C map height
+    char pad_10[0x1c - 0x10];
+    unsigned int** rows_1c;       // +0x1C per-tile visibility bits
+    char pad_20[0x1b8 - 0x20];
+    class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
+};
 extern T48D550Map* g_66db74;
 MATCH_FUNC(0x48D550)
 void C_vt61CE24::Post_48D550()
@@ -935,7 +1501,426 @@ void C_vt61CE24::Post_48D550()
     else
         g_66db74->Mark_49BCA0(this, 0);
 }
+
+// 0x48D580 — vtable +0x134: can this unit stand at (x, y)? The tile must be
+// on the map and visible to the owner; then scan the obstruction map with
+// the unit's radius (type +0x34), ignoring the unit itself.
+// Remaining diff: the original loads the colour index (type +0x6E) before the
+// owner chain +0x0C->+0x8C->+0x60; ours loads the chain first. Tried: a local
+// int/short index, *(i + tab), an inline Get(i) on the table holder, an inline
+// index getter on the type.
+// Sweep 2: caching the player (`pl`) gives the original's registers (index in
+// edx, chain in eax; 28 -> 24 diff lines) but VC6 then interleaves the two
+// load chains; idx-first locals, inline Get on the owner, idx[tab], byte-
+// offset forms and a cached type local do not separate them.
+struct T48D580Type {
+    char pad_00[0x34];
+    float radius_34;              // +0x34
+    char pad_38[0x6e - 0x38];
+    short color_6e;               // +0x6E
+};
+struct T48D580Tab {
+    char pad_00[0x60]; void** tab_60;
+    C_vt61CE24* Find_5EA420(int id);  // 0x5EA420 (0x48D820..0x48DA30)
+};
+struct T48D580Owner { char pad_00[0x8c]; T48D580Tab* f8c; };
+extern int g_66dfd4;
+extern int g_66e3f4;
+extern void* g_66e380[];
+// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x48D580)
+int C_vt61CE24::CanStand_48D580(float x, float y)
+{
+    int ix = (int)x;
+    int iy = (int)y;
+    if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
+        return 0;
+    T48D580Tab* pl = ((T48D580Owner*)field_0C)->f8c;
+    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)field_08)->color_6e]);
+    if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
+        return 0;
+    g_66db74->Set_49C2F0(1, ((T48D580Type*)field_08)->radius_34);
+    g_66dfd4 = field_04;
+    g_66db74->Set_49C270(1, &g_66dfd4, 1);
+    g_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_66db74->Set_49C2F0(0, 0);
+    return g_66e3f4 <= 0;
+}
+
+// 0x48D680 — vtable +0x130: 0x48D580 with a caller-supplied ignore list
+// (ids, n), else just the unit's owner.
+// Remaining diff: same as 0x48D580 (the original loads the colour index
+// before the owner chain); the rest matches.
+extern int g_66dfcc;
+WIP_FUNC(0x48D680)
+int C_vt61CE24::CanStand_48D680(float x, float y, int* ids, int n)
+{
+    int ix = (int)x;
+    int iy = (int)y;
+    if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
+        return 0;
+    T48D580Tab* pl = ((T48D580Owner*)field_0C)->f8c;
+    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)field_08)->color_6e]);
+    if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
+        return 0;
+    g_66db74->Set_49C2F0(1, ((T48D580Type*)field_08)->radius_34);
+    if (ids && n > 0) {
+        g_66db74->Set_49C270(1, ids, n);
+    } else {
+        g_66dfcc = field_04;
+        g_66db74->Set_49C270(1, &g_66dfcc, 1);
+    }
+    g_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_66db74->Set_49C2F0(0, 0);
+    return g_66e3f4 <= 0;
+}
 #endif
+
+// 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
+// point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
+extern int __cdecl Path_4A7900(C_vt61CE24* u, int a5, Vector3 from, Vector3 to,
+                               int a4, int a6, int a7, int a8, int one, int a9, int zero);
+MATCH_FUNC(0x48D790)
+int C_vt61CE24::Path_48D790(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+    Vector3 to;
+    to.x = (float)a1;
+    to.y = 0;
+    to.z = (float)a2;
+    return Path_4A7900(this, a5, vec_E4, to, a4, a6, a7, a8, 1, a9, 0);
+}
+
+#ifndef MATCHED_NATIVE
+struct TPt48DCD0 { float x, y, z; };
+struct T48D4MapDims { char pad_00[8]; int w_08; int h_0c; };
+struct T48DC00World { char pad_00[0x34]; T48D4MapDims* map_34; };
+struct T48DC00Owner { char pad_00[0x8c]; T48DC00World* world_8c; };
+// 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
+// position through the cdecl pathfinder 0x4A7900.
+MATCH_FUNC(0x48D820)
+int C_vt61CE24::Path_48D820(int id, int a2, int a3, int a4, int a5, int a6)
+{
+    if (id == -1)
+        return 0;
+    C_vt61CE24* u = ((T48D580Owner*)field_0C)->f8c->Find_5EA420(id);
+    if (!u)
+        return 0;
+    return Path_4A7900(this, id, vec_E4, u->CopyE4_407CB0(), a2, a3, a4, a5, 1, 0, a6);
+}
+
+// Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
+class T48D8D0Pts {
+public:
+    T48D8D0Pts(int id);           // 0x4A6E60
+    ~T48D8D0Pts();                // 0x4A6ED0
+    void Len_4A70C0();            // 0x4A70C0 computes +0x18
+    TPt48DCD0 GetAt_4A6EE0(int i);
+    char pad_00[0xc];
+    int count_0c;                 // +0x0C
+    char pad_10[0x18 - 0x10];
+    float len_18;                 // +0x18
+    char pad_1c[0x34 - 0x1c];
+};
+class T48D8D0Obst {
+public:
+    void Set_494A80(int a1, int* ids, int n, int c);
+    int Find_496480(float x0, float y0, float r, float x1, float y1, int id, int a2, int c,
+                    T48D8D0Pts* pts, int z0, int a10, int z1, int z2, int one);
+};
+struct T48D8D0Owner {
+    char pad_00[0x8c];
+    T48D580Tab* f8c;              // +0x8C
+    char pad_90[0x9c - 0x90];
+    int f9c;                      // +0x9C
+};
+extern int g_66dfc0;
+// 0x48D8D0 — vtable +0x1C4: can the unit reach object id (obstruction path
+// finder, ignoring the target)? Optionally returns the path length.
+// Remaining diff: only the length copy; the original moves +0x18 with
+// fld/fstp, ours with mov. Tried: inline float/double getter, *1.0f,
+// (float)(double) cast, pragma sweep (none closer).
+WIP_FUNC(0x48D8D0)
+int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
+{
+    C_vt61CE24* u = ((T48D580Owner*)field_0C)->f8c->Find_5EA420(id);
+    if (!u)
+        return 0;
+    T48D8D0Pts pts(-1);
+    g_66dfc0 = id;
+    int c = g_66db74->Color_49C070(((T48D580Owner*)field_0C)->f8c->tab_60[((T48D580Type*)field_08)->color_6e]);
+    g_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
+    int r = g_66db74->obst_1b8->Find_496480(field_38, field_3C, ((T48D580Type*)field_08)->radius_34,
+                                             u->field_38, u->field_3C, id, a2, c, &pts, 0,
+                                             ((T48D8D0Owner*)field_0C)->f9c, 0, 0, 1);
+    if (r != 0 && r != 1)
+        return 0;
+    if (out) {
+        pts.Len_4A70C0();
+        *out = pts.len_18;
+    }
+    return 1;
+}
+
+class T48DA30Zone {
+public:
+    unsigned char Get_5EC090(int x, int y);
+    int Check_5EC0B0(int x0, int y0, int x1, int y1, int a5, int a6);
+};
+class T48DA30Zones {
+public:
+    void Make_5EC5D0(void* p, int a2, int* out);
+    T48DA30Zone* Get_5EC6E0(int id);
+};
+struct T48DA30Map { char pad_00[0x8eec]; T48DA30Zones* zones_8eec; };
+struct T48DA30World {
+    char pad_00[0x34];
+    T48DA30Map* map_34;           // +0x34
+    char pad_38[0x5e - 0x38];
+    short f5e;                    // +0x5E
+    void** tab_60;                // +0x60
+    C_vt61CE24* Find_5EA420(int id);
+};
+struct T48DA30Owner { char pad_00[0x8c]; T48DA30World* world_8c; };
+struct T48DA30Out { int f0; int f4; };
+class T4A83B0Finder {
+public:
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, C_vt61CE24* u, int a6, int a7,
+                              int a8, int a9, int a10, void* pts, int a12);
+    void M_4A9A00(void* out);
+};
+extern T4A83B0Finder g_66FA50;
+// 0x48DA30 — vtable +0x1C8: pathfind (0x66FA50) to object id when both lie
+// in the same land zone (or the zones connect, 0x5EC0B0).
+// Remaining diff (31 lines): register choice only: the second zone-chain
+// reload after Make_5EC5D0, the Check_5EC0B0 arg loads and the a3/a6/&pts
+// loads before Find_4A83B0. Stack layout and order match (p0/p1 arrays and
+// the cached tab entry fixed those). permute.py --climb 8: no gain.
+WIP_FUNC(0x48DA30)
+int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
+{
+    int p0[2];
+    int p1[2];
+    C_vt61CE24* u = ((T48DA30Owner*)field_0C)->world_8c->Find_5EA420(id);
+    if (!u)
+        return 0;
+    int* zid = (int*)((char*)this + 0x70);
+    if (*zid == -1) {
+        T48DA30World* w = ((T48DA30Owner*)field_0C)->world_8c;
+        void* t = w->tab_60[((T48D580Type*)field_08)->color_6e];
+        w->map_34->zones_8eec->Make_5EC5D0(t, w->f5e, zid);
+    }
+    T48DA30Zone* z = ((T48DA30Owner*)field_0C)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
+    if (!z)
+        return 0;
+    int za = z->Get_5EC090((int)field_38, (int)field_3C);
+    if (z->Get_5EC090((int)u->field_38, (int)u->field_3C) != za) {
+        p0[0] = (int)field_38;
+        p0[1] = (int)field_3C;
+        p1[0] = (int)u->field_38;
+        p1[1] = (int)u->field_3C;
+        if (!z->Check_5EC0B0(p0[0], p0[1], p1[0], p1[1], a2, 0))
+            return 0;
+    }
+    T48D8D0Pts pts(-1);
+    ((T48DA30Out*)a6)->f4 = 0;
+    int r = g_66FA50.Find_4A83B0((int)field_38, (int)field_3C, (int)u->field_38, (int)u->field_3C,
+                                 this, a2, id, a3, a4, a5, &pts, 0);
+    if (a5 != -1)
+        g_66FA50.M_4A9A00(a6);
+    return r;
+}
+
+extern int g_73e28c;
+extern int g_73e290;
+extern int g_73e294;
+// 0x48DC00 — vtable +0x1CC: pathfind (0x66FA50) to tile (a1, a2) into the
+// point list a12, with the three 0x73E28C search globals set for the call.
+MATCH_FUNC(0x48DC00)
+int C_vt61CE24::Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12)
+{
+    if (a1 < 0 || a2 < 0)
+        return 0;
+    T48D4MapDims* m = ((T48DC00Owner*)field_0C)->world_8c->map_34;
+    if (a1 >= m->w_08 || a2 >= m->h_0c || !a12)
+        return 0;
+    g_73e28c = a7;
+    g_73e290 = a8;
+    g_73e294 = a9;
+    int r = g_66FA50.Find_4A83B0((int)field_38, (int)field_3C, a1, a2, this, a4, a5, a6, a10, a11, a12, 0);
+    g_73e28c = -1;
+    g_73e290 = -1;
+    g_73e294 = -1;
+    return r;
+}
+
+// 0x48DCD0 — vtable +0x1D0: walk the point list's segments (tile coords)
+// through slot +0x1DC; the first hit gives the tile centre in (x, y).
+MATCH_FUNC(0x48DCD0)
+int C_vt61CE24::Line_48DCD0(int a1, float* x, float* y, void* pts)
+{
+    T48D8D0Pts* p = (T48D8D0Pts*)pts;
+    if (!p || p->count_0c < 2)
+        return 0;
+    int p1[2];
+    int p0[2];
+    p0[0] = (int)p->GetAt_4A6EE0(0).x;
+    p0[1] = (int)p->GetAt_4A6EE0(0).y;
+    p1[0] = (int)p->GetAt_4A6EE0(1).x;
+    p1[1] = (int)p->GetAt_4A6EE0(1).y;
+    int i = 1;
+    while (i < p->count_0c) {
+        int out[2];
+        if (Line_48E120(p0, p1, out, a1, a1, 1) == 1) {
+            *x = (float)out[0] + 0.5f;
+            *y = (float)out[1] + 0.5f;
+            return 1;
+        }
+        p0[0] = p1[0];
+        p0[1] = p1[1];
+        i++;
+        if (i >= p->count_0c)
+            return 0;
+        p1[0] = (int)p->GetAt_4A6EE0(i).x;
+        p1[1] = (int)p->GetAt_4A6EE0(i).y;
+    }
+    *x = -1.0f;
+    *y = -1.0f;
+    return 0;
+}
+#endif
+
+// 0x48DE30 / 0x48DFC0 / 0x48E120 — walk the line from -> to in half-tile
+// steps through the standable test (slot +0x134).
+// 0x48DE30 — vtable +0x2FC: 1 once within range of `to` (or at the end),
+// 0 with the first blocked tile in out.
+MATCH_FUNC(0x48DE30)
+int C_vt61CE24::Line_48DE30(int* from, int* to, float range, int* out)
+{
+    int x0 = from[0];
+    int y0 = from[1];
+    float dx = (float)(to[0] - x0);
+    float dy = (float)(to[1] - y0);
+    if (dx == 0.0f && dy == 0.0f)
+        return 0;
+    int n;
+    if (fabs(dy) > fabs(dx))
+        n = abs((int)dy) * 2;
+    else
+        n = abs((int)dx) * 2;
+    float sx = dx / n;
+    float sy = dy / n;
+    int lx = -999;
+    int ly = -999;
+    float fx = (float)x0;
+    float fy = (float)y0;
+    for (int i = 0; i < n; i++) {
+        fx += sx;
+        fy += sy;
+        int ix = (int)fx;
+        int iy = (int)fy;
+        if (ix != lx || iy != ly) {
+            lx = ix;
+            ly = iy;
+            if (!CanStand_48D580(fx, fy)) {
+                out[0] = ix;
+                out[1] = iy;
+                return 0;
+            }
+            float ey = to[1] - fy;
+            float ex = to[0] - fx;
+            if ((float)sqrt(ex * ex + ey * ey) <= range)
+                return 1;
+        }
+    }
+    return 1;
+}
+
+// 0x48DFC0 — vtable +0x2F8: is the line (x0, y0) -> (x1, y1) standable up to
+// range from the end?
+MATCH_FUNC(0x48DFC0)
+int C_vt61CE24::Clear_48DFC0(int x0, int y0, int x1, int y1, float range)
+{
+    float dx = (float)(x1 - x0);
+    float dy = (float)(y1 - y0);
+    if (dx == 0.0f && dy == 0.0f)
+        return 0;
+    int n;
+    if (fabs(dy) > fabs(dx))
+        n = abs((int)dy) * 2;
+    else
+        n = abs((int)dx) * 2;
+    float sx = dx / n;
+    float sy = dy / n;
+    int lx = -999;
+    int ly = -999;
+    float fx = (float)x0;
+    float fy = (float)y0;
+    for (int i = 0; i < n; i++) {
+        fx += sx;
+        fy += sy;
+        int ix = (int)fx;
+        int iy = (int)fy;
+        if (ix != lx || iy != ly) {
+            lx = ix;
+            ly = iy;
+            if (!CanStand_48D580(fx, fy))
+                return 0;
+            float ey = y1 - fy;
+            float ex = x1 - fx;
+            if ((float)sqrt(ex * ex + ey * ey) <= range)
+                return 1;
+        }
+    }
+    return 1;
+}
+
+// 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
+// and (a6 == 1) is standable -> out, 1; else 0.
+class T48E120Map {
+public:
+    unsigned char Terrain_481740(int x, int y);
+};
+struct T48E120World { char pad_00[0x34]; T48E120Map* map_34; };
+struct T48E120Owner { char pad_00[0x8c]; T48E120World* world_8c; };
+MATCH_FUNC(0x48E120)
+int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6)
+{
+    int x0 = from[0];
+    int y0 = from[1];
+    float dx = (float)(to[0] - x0);
+    float dy = (float)(to[1] - y0);
+    if (dx == 0.0f && dy == 0.0f)
+        return 0;
+    int n;
+    if (fabs(dy) > fabs(dx))
+        n = abs((int)dy) * 2;
+    else
+        n = abs((int)dx) * 2;
+    float sx = dx / n;
+    float sy = dy / n;
+    int lx = -999;
+    int ly = -999;
+    float fx = (float)x0;
+    float fy = (float)y0;
+    T48E120Map* map = ((T48E120Owner*)field_0C)->world_8c->map_34;
+    for (int i = 0; i < n; i++) {
+        fx += sx;
+        fy += sy;
+        int ix = (int)fx;
+        int iy = (int)fy;
+        if (ix != lx || iy != ly) {
+            lx = ix;
+            ly = iy;
+            unsigned char t = map->Terrain_481740(ix, iy);
+            if ((t == a4 || t == a5) && a6 == 1 && CanStand_48D580(fx, fy) == 1) {
+                out[0] = ix;
+                out[1] = iy;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 MATCH_FUNC(0x48E2D0)
 double C_vt61CE24::Get_48E2D0()
@@ -972,6 +1957,30 @@ int C_vt61CE24::Get_48E340(int index)
         return (int)this->records + 12 * index;
 }
 
+// 0x48E370 — vtable +0x1EC: append a waypoint record (x, z, y order), growing
+// the array; coordinates too close to a tile edge are moved to the centre.
+MATCH_FUNC(0x48E370)
+int C_vt61CE24::AddRec_48E370(float x, float y, float z)
+{
+    if (count >= field_E0) {
+        if (field_E0 == 0 && !Grow_48E4F0(5))
+            return 0;
+        if (!Grow_48E4F0(field_E0 * 2))
+            return 0;
+    }
+    ((Vector3*)records)[count].x = x;
+    ((Vector3*)records)[count].y = z;
+    ((Vector3*)records)[count].z = y;
+    float fx = (float)floor(((Vector3*)records)[count].x);
+    float fz = (float)floor(((Vector3*)records)[count].z);
+    if (fabs(((Vector3*)records)[count].x - fx) < 1.0000000116860974e-07)
+        ((Vector3*)records)[count].x = fx + 0.5f;
+    if (fabs(((Vector3*)records)[count].z - fz) < 1.0000000116860974e-07)
+        ((Vector3*)records)[count].z = fz + 0.5f;
+    count++;
+    return 1;
+}
+
 // 0x48E4C0 — vtable +0x1F4: free the 12-byte record array.
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x48E4C0)
@@ -985,6 +1994,411 @@ void C_vt61CE24::Clear_48E4C0()
     field_E0 = 0;
 }
 
+// 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
+// given point) along the current path's point list (by id when not cached).
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"   // game world (g_6645c4 +0x41C)
+#endif
+class S4A69F0 {                   // path at +0x108 (free_ui.cpp)
+public:
+    int M_4A69F0();
+    int M_4A6A10();
+};
+class T48E6A0Pts {
+public:
+    float Dist_4A71D0(Vector3 p);
+};
+class T48E6A0World {
+public:
+    T48E6A0Pts* Find_5EACB0(int id);
+};
+// 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
+// list; *out gets the last path node's +0x18 value.
+struct T48E5C0Node {
+    char pad_00[4];
+    T48E5C0Node* next_04;         // +0x04
+    char pad_08[0x18 - 8];
+    int f18;                      // +0x18
+};
+#ifndef MATCHED_NATIVE
+class T48E5C0Pts {
+public:
+    void Copy_4A72F0(T48D8D0Pts* dst);
+};
+#endif
+MATCH_FUNC(0x48E5C0)
+void* C_vt61CE24::CopyPath_48E5C0(int* out)
+{
+#ifndef MATCHED_NATIVE
+    *out = 0;
+    if (!field_108)
+        return 0;
+    T48E5C0Pts* p = (T48E5C0Pts*)((S4A69F0*)field_108)->M_4A6A10();
+    if (!p) {
+        T48E6A0World* w = (T48E6A0World*)g_6645c4->field_41c;
+        p = (T48E5C0Pts*)w->Find_5EACB0(((S4A69F0*)field_108)->M_4A69F0());
+        if (!p)
+            return 0;
+    }
+    T48D8D0Pts* l = new T48D8D0Pts(-1);
+    if (!l)
+        return 0;
+    p->Copy_4A72F0(l);
+    T48E5C0Node* n = (T48E5C0Node*)field_108;
+    while (n->next_04)
+        n = n->next_04;
+    *out = n->f18;
+    return l;
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x48E6A0)
+float C_vt61CE24::PathDist_48E6A0()
+{
+#ifndef MATCHED_NATIVE
+    if (!field_108)
+        return g_61C584;
+    T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)field_108)->M_4A6A10();
+    if (!p) {
+        T48E6A0World* w = (T48E6A0World*)g_6645c4->field_41c;
+        p = w->Find_5EACB0(((S4A69F0*)field_108)->M_4A69F0());
+        if (!p)
+            return g_61C584;
+    }
+    return p->Dist_4A71D0(vec_E4);
+#else
+    return 0.0f;
+#endif
+}
+
+MATCH_FUNC(0x48E710)
+float C_vt61CE24::PathDist_48E710(float x, float y, float z)
+{
+#ifndef MATCHED_NATIVE
+    if (!field_108)
+        return g_61C584;
+    T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)field_108)->M_4A6A10();
+    if (!p) {
+        T48E6A0World* w = (T48E6A0World*)g_6645c4->field_41c;
+        p = w->Find_5EACB0(((S4A69F0*)field_108)->M_4A69F0());
+        if (!p)
+            return g_61C584;
+    }
+    return p->Dist_4A71D0(*(Vector3*)&x);
+#else
+    return 0.0f;
+#endif
+}
+
+// 0x48E790 — vtable +0x208: new point list with the path from the unit to
+// tile pt when both lie in the same land zone (or the zones connect).
+// Remaining diff: register choice only (zone-chain reload after Make_5EC5D0,
+// pt[0]/pt[1] loads vs ecx=z, Find_4A83B0 arg loads), same as 0x48DA30.
+// Tried: comparison form, no-local Make args; permute.py --climb 8: no gain.
+WIP_FUNC(0x48E790)
+void* C_vt61CE24::PathTo_48E790(int* pt, int a2, int a3)
+{
+#ifndef MATCHED_NATIVE
+    int* zid = (int*)((char*)this + 0x70);
+    if (*zid == -1) {
+        T48DA30World* w = ((T48DA30Owner*)field_0C)->world_8c;
+        void* t = w->tab_60[((T48D580Type*)field_08)->color_6e];
+        w->map_34->zones_8eec->Make_5EC5D0(t, w->f5e, zid);
+    }
+    T48DA30Zone* z = ((T48DA30Owner*)field_0C)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
+    int za = z->Get_5EC090((int)field_38, (int)field_3C);
+    if (z->Get_5EC090(pt[0], pt[1]) != za) {
+        int x0 = (int)field_38;
+        int y0 = (int)field_3C;
+        if (!z->Check_5EC0B0(x0, y0, pt[0], pt[1], a2, 0))
+            return 0;
+    }
+    T48D8D0Pts* l = new T48D8D0Pts(-1);
+    if (!l)
+        return 0;
+    g_66FA50.Find_4A83B0((int)field_38, (int)field_3C, pt[0], pt[1], this, a2, a3, 0, -1, -1, l, 0);
+    return l;
+#else
+    return 0;
+#endif
+}
+
+// 0x48E940 — vtable +0x80: turn by steps facing frames (at least 8 per turn).
+MATCH_FUNC(0x48E940)
+void C_vt61CE24::Turn_48E940(int steps)
+{
+    int n;
+    if (!field_10 || (n = ((T48F6A0Sub*)field_10)->f60) < 8)
+        n = 8;
+    float a = (float)(steps * 6.2831853 / n + field_B8);
+    if (a < 0.0f) {
+        do
+            a += 6.2831855f;
+        while (a < 0.0f);
+    }
+    while (a >= 6.2831853)
+        a -= 6.2831855f;
+    M_48D470(*(void**)&a);
+}
+
+// 0x48E9F0 — vtable +0x210: world time at the end of the path (sum over all
+// path nodes' point coordinates, plus +0x114).
+struct T48E9F0Node {
+    char pad_00[4];
+    T48E9F0Node* next_04;         // +0x04
+    char pad_08[0x10 - 8];
+    class T48E9F0Pts* pts_10;     // +0x10
+    int id_14;                    // +0x14
+};
+class T48E9F0Pts {
+public:
+    char pad_00[0xc];
+    int count_0c;                 // +0x0C
+    Vector3 GetAt_4A6EE0(int i);
+};
+class T48E9F0World {
+public:
+    T48E9F0Pts* Find_5EACB0(int id);
+};
+struct T48E9F0Owner { char pad_00[0x8c]; T48E9F0World* world_8c; };
+MATCH_FUNC(0x48E9F0)
+int C_vt61CE24::PathTime_48E9F0()
+{
+    if (!field_0C || !((T48E9F0Owner*)field_0C)->world_8c)
+        return 0;
+    float sum = 0.0f;
+    for (T48E9F0Node* n = (T48E9F0Node*)field_108; n; n = n->next_04) {
+        T48E9F0Pts* p = n->pts_10;
+        if (!p) {
+            p = ((T48E9F0Owner*)field_0C)->world_8c->Find_5EACB0(n->id_14);
+            if (!p)
+                continue;
+        }
+        for (int i = 0; i < p->count_0c; i++) {
+            sum += p->GetAt_4A6EE0(i).x;
+            sum += p->GetAt_4A6EE0(i).y;
+            sum += p->GetAt_4A6EE0(i).z;
+        }
+    }
+    return (int)((unsigned int)field_114 + sum);
+}
+
+// 0x48EAE0 — vtable +0x304: build the movement path. Create (or reset) the
+// path object at +0x108 and take a point list from the world pool. A pending
+// computed path at +0x10C (state 2) is copied over (prefixed with the unit's
+// position when it is far enough from the first point); otherwise the
+// waypoints at +0xD8 are used, ending at (x, y, z) when a8 == -1.
+// a6 / a7 == 1 set the list flags 0x6219A8 / 0x6219AC, else clear them.
+// Remaining diff: x87 CSE of d.z in both 2D-distance tests (original loads z
+// once and reuses it: fld z; ... fld st(1); fmul st(2) / fld st(0); fmulp),
+// plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
+// float dz local, field = g | field forms, volatile flags.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"   // game world (g_6645c4 +0x41C)
+struct T48EAE0Flags {
+    unsigned int v;
+    void Clr(unsigned int m) { v &= ~m; }
+    void Set(unsigned int m) { v |= m; }
+};
+class T48EAE0Pts {                // point list (TPtList_4A6E60)
+public:
+    char pad_00[0xc];
+    int count_0c;                 // +0x0C
+    char pad_10[0x1c - 0x10];
+    unsigned int time_1c;         // +0x1C
+    T48EAE0Flags flags_20;        // +0x20
+    char pad_24[0x2c - 0x24];
+    int f2c;                      // +0x2C
+    int f30;                      // +0x30
+    Vector3 GetAt_4A6EE0(int i);
+    int PushFront_4A6F50(const Vector3& p);
+    int Append_4A6FF0(const Vector3& p);
+    void M_4A7270(int a, int b);
+};
+class T48EAE0Path {               // 0x34 bytes
+public:
+    T48EAE0Path();                // 0x4A6930
+    char pad_00[4];
+    int f04;                      // +0x04
+    int f08;                      // +0x08
+    int mode_0c;                  // +0x0C
+    T48EAE0Pts* pts_10;           // +0x10
+    char pad_14[4];
+    int f18;                      // +0x18
+    int state_1c;                 // +0x1C
+    int f20;                      // +0x20
+    int f24;                      // +0x24
+    char pad_28[0x34 - 0x28];
+    void Reset_4A6990();
+    void Set_4A6AC0(T48EAE0Pts* p, int a5, int a1);
+    void Set_4A6B10(T48EAE0Pts* p);
+    void M_4A6B50(int a, int b);
+};
+extern unsigned int g_6219a8;
+extern unsigned int g_6219ac;
+#endif
+// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x48EAE0)
+int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8)
+{
+#ifndef MATCHED_NATIVE
+    if (!field_108) {
+        field_108 = new T48EAE0Path;
+        if (!field_108)
+            return 0;
+    } else {
+        ((T48EAE0Path*)field_108)->Reset_4A6990();
+    }
+    T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->field_41c->AddPath_5EACE0();
+    if (!p)
+        return 0;
+    p->time_1c = g_6645c4->field_41c->world_time_10;
+    if (field_10C && ((T48EAE0Path*)field_10C)->pts_10 && ((T48EAE0Path*)field_10C)->state_1c == 2) {
+        Vector3 d;
+        d = vec_E4 - ((T48EAE0Path*)field_10C)->pts_10->GetAt_4A6EE0(0);
+        float dz = d.z;
+        if ((float)sqrt(d.x * d.x + dz * dz) > 1.0000000e-7f)
+            p->PushFront_4A6F50(vec_E4);
+        for (int i = 0; i < ((T48EAE0Path*)field_10C)->pts_10->count_0c; i++)
+            p->Append_4A6FF0(((T48EAE0Path*)field_10C)->pts_10->GetAt_4A6EE0(i));
+        ((T48EAE0Path*)field_108)->mode_0c = ((T48EAE0Path*)field_10C)->mode_0c;
+        if (((T48EAE0Path*)field_10C)->mode_0c == 2) {
+            ((T48EAE0Path*)field_108)->Set_4A6AC0(p, a5, a1);
+        } else {
+            ((T48EAE0Path*)field_108)->Set_4A6B10(p);
+            ((T48EAE0Path*)field_108)->f20 = a5;
+            ((T48EAE0Path*)field_108)->f24 = a1;
+        }
+        p->M_4A7270(((T48EAE0Path*)field_10C)->pts_10->f30, ((T48EAE0Path*)field_10C)->pts_10->f2c);
+        if (((T48EAE0Path*)field_10C)->f04) {
+            ((T48EAE0Path*)field_108)->M_4A6B50(((T48EAE0Path*)field_10C)->f04, ((T48EAE0Path*)field_10C)->f08);
+            ((T48EAE0Path*)field_10C)->f04 = 0;
+        }
+        ((T48EAE0Path*)field_10C)->Reset_4A6990();
+        Set_407C90();
+    } else {
+        if (a8 == -1)
+            p->PushFront_4A6F50(vec_E4);
+        for (int i = 0; i < count; i++)
+            p->Append_4A6FF0(*(Vector3*)((char*)records + i * 12));
+        Set_407C90();
+        if (field_10C)
+            ((T48EAE0Path*)field_10C)->Reset_4A6990();
+        if (a8 == -1) {
+            Vector3 goal;
+            goal.x = x;
+            goal.y = z;           // sic: the original stores (x, z, y)
+            goal.z = y;
+            Vector3 d;
+            d = goal - p->GetAt_4A6EE0(p->count_0c - 1);
+            if ((float)sqrt(d.z * d.z + d.x * d.x) > 1.0000000e-7f)
+                p->Append_4A6FF0(goal);
+        }
+        ((T48EAE0Path*)field_108)->Set_4A6AC0(p, a5, a1);
+        ((T48EAE0Path*)field_108)->mode_0c = 2;
+        if (a8 != -1)
+            ((T48EAE0Path*)field_108)->f18 = a8;
+    }
+    if (a6 == 1)
+        p->flags_20.Set(g_6219a8);
+    else
+        p->flags_20.Clr(g_6219a8);
+    if (a7 == 1)
+        p->flags_20.Set(g_6219ac);
+    else
+        p->flags_20.Clr(g_6219ac);
+#endif
+    return 1;
+}
+
+// 0x48EEB0 — vtable +0x250: make pts the movement path (mode 0: plain list,
+// else waypoint path), dropping any pending path at +0x10C.
+MATCH_FUNC(0x48EEB0)
+int C_vt61CE24::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
+{
+#ifndef MATCHED_NATIVE
+    if (!pts)
+        return 0;
+    if (field_10C)
+        ((T48EAE0Path*)field_10C)->Reset_4A6990();
+    if (!field_108) {
+        field_108 = new T48EAE0Path;
+        if (!field_108)
+            return 0;
+    } else {
+        ((T48EAE0Path*)field_108)->Reset_4A6990();
+    }
+    ((T48EAE0Path*)field_108)->mode_0c = mode;
+    if (mode == 0) {
+        ((T48EAE0Path*)field_108)->Set_4A6B10((T48EAE0Pts*)pts);
+        ((T48EAE0Path*)field_108)->f20 = a3;
+        ((T48EAE0Path*)field_108)->f24 = a2;
+    } else {
+        ((T48EAE0Path*)field_108)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
+    }
+#endif
+    return 1;
+}
+
+// 0x48EFC0 — vtable +0x254: make pts the pending path at +0x10C; unless mode
+// is 2, also queue a two-point (first/last) path in front of it.
+// Remaining diff: register swap only (original: np/zero in edi, p in esi;
+// ours the reverse) plus count_0c loaded into eax for the < 2 test. Tried:
+// np declared late, combined mode/AddPath condition; permute.py --climb 8: no gain.
+WIP_FUNC(0x48EFC0)
+int C_vt61CE24::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
+{
+#ifndef MATCHED_NATIVE
+    T48EAE0Path* np = 0;
+    if (!pts || ((T48EAE0Pts*)pts)->count_0c < 2)
+        return 0;
+    if (!field_10C) {
+        field_10C = new T48EAE0Path;
+        if (!field_10C)
+            return 0;
+    } else {
+        ((T48EAE0Path*)field_10C)->Reset_4A6990();
+    }
+    if (mode != 2) {
+        T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->field_41c->AddPath_5EACE0();
+        if (p) {
+            p->PushFront_4A6F50(((T48EAE0Pts*)pts)->GetAt_4A6EE0(0));
+            p->Append_4A6FF0(((T48EAE0Pts*)pts)->GetAt_4A6EE0(((T48EAE0Pts*)pts)->count_0c - 1));
+            p->time_1c = g_6645c4->field_41c->world_time_10;
+            np = new T48EAE0Path;
+            if (np) {
+                np->mode_0c = 2;
+                np->Set_4A6B10(p);
+                np->f20 = a3;
+                np->f24 = a2;
+            } else {
+                g_6645c4->field_41c->RemovePath_5EAD90((class TWorldPath*)pts);
+            }
+        }
+    }
+    ((T48EAE0Path*)field_10C)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
+    ((T48EAE0Path*)field_10C)->mode_0c = mode;
+    if (np)
+        ((T48EAE0Path*)field_10C)->M_4A6B50((int)np, 1);
+#endif
+    return 1;
+}
+
+// 0x48F170 — vtable +0x258: stop (slot +0x290) and reset the path at +0x108.
+MATCH_FUNC(0x48F170)
+void C_vt61CE24::Halt_48F170()
+{
+    Stop_48F830();
+#ifndef MATCHED_NATIVE
+    if (field_108)
+        ((T48EAE0Path*)field_108)->Reset_4A6990();
+#endif
+}
+
 // 0x48F190 — vtable +0x25C: face along dir (base 0x52C470), keep it as the
 // forward vector and make the side vector up x dir, normalized.
 MATCH_FUNC(0x48F190)
@@ -994,6 +2408,63 @@ void C_vt61CE24::Face_48F190(Vector3* dir, Vector3* up)
     vec_F0 = *dir;
     vec_FC = up->Cross(*dir);
     vec_FC.Normalize();
+}
+
+// 0x48F230..0x48F3C0 — vtable +0x260..+0x26C: get/set the position and
+// velocity of the +0x110 movement record (allocated on the first non-zero).
+class T48F490Path {
+public:
+    float f[6];
+    T48F490Path();                // 0x4A68A0
+};
+MATCH_FUNC(0x48F230)
+Vector3 C_vt61CE24::PathPos_48F230()
+{
+    if (field_110)
+        return ((TPath492040*)field_110)->pos;
+    Vector3 v;
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 0.0f;
+    return v;
+}
+
+MATCH_FUNC(0x48F2A0)
+void C_vt61CE24::SetPathPos_48F2A0(Vector3* v)
+{
+    if (!field_110) {
+        if (v->Magnitude() == g_61C584)
+            return;
+        field_110 = new T48F490Path;
+        if (!field_110)
+            return;
+    }
+    ((TPath492040*)field_110)->pos = *v;
+}
+
+MATCH_FUNC(0x48F350)
+Vector3 C_vt61CE24::PathVel_48F350()
+{
+    if (field_110)
+        return ((TPath492040*)field_110)->vel;
+    Vector3 v;
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 0.0f;
+    return v;
+}
+
+MATCH_FUNC(0x48F3C0)
+void C_vt61CE24::SetPathVel_48F3C0(Vector3* v)
+{
+    if (!field_110) {
+        if (v->Magnitude() == g_61C584)
+            return;
+        field_110 = new T48F490Path;
+        if (!field_110)
+            return;
+    }
+    ((TPath492040*)field_110)->vel = *v;
 }
 
 MATCH_FUNC(0x48F470)
@@ -1006,11 +2477,6 @@ float C_vt61CE24::M_48F470()
 
 // 0x48F490 / 0x48F540 — vtable +0x274/+0x27C: store into the +0x110 movement
 // record (allocated on the first non-zero value).
-class T48F490Path {
-public:
-    float f[6];
-    T48F490Path();                // 0x4A68A0
-};
 MATCH_FUNC(0x48F490)
 void C_vt61CE24::SetPathZ_48F490(float a)
 {
@@ -1055,6 +2521,14 @@ void C_vt61CE24::Advance_48F5D0(float t)
         p += t * vec_F0;
         SetLocation_48CF00(p.x, p.z, p.y);
     }
+}
+
+// 0x48F660 — vtable +0x284: set the position (vec_E4 is x, z, y) and relocate.
+MATCH_FUNC(0x48F660)
+void C_vt61CE24::SetPos_48F660(Vector3* p)
+{
+    vec_E4 = *p;
+    SetLocation_48CF00(p->x, p->z, p->y);
 }
 
 // Rotate both direction vectors about the up axis, renormalize, and set the
@@ -1167,6 +2641,10 @@ double C_vt61CE24::Get_4919A0(int unused)
 // push edi) in the original; ours copies one dword at a time through esi.
 // Tried: named temp, const& temp, member-wise copy, reference to *out,
 // memcpy, explicit inline operator= on Vector3 (breaks 5 neighbours).
+// Sweep 2: permuter --loose --types no gain; a by-value temp fed to an inline
+// Set(out, x, y, z) gets the loads-then-stores order but VC6 then forwards the
+// temp into Normalize (worse).
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4919E0)
 int C_vt61CE24::Dir_4919E0(Vector3* a, Vector3* b, Vector3* out)
 {
@@ -1343,6 +2821,17 @@ Vector3 C_vt61CE24::Project_492040(Vector3* dir, float t)
     return r;
 }
 
+// 0x492180 — vtable +0x2C4: the path's point list has flag 0x6219A8 set.
+MATCH_FUNC(0x492180)
+int C_vt61CE24::PathFlag_492180()
+{
+#ifndef MATCHED_NATIVE
+    if (field_108 && ((T48EAE0Path*)field_108)->pts_10)
+        return 0u < (((T48EAE0Path*)field_108)->pts_10->flags_20.v & g_6219a8);
+#endif
+    return 0;
+}
+
 MATCH_FUNC(0x4921B0)
 int C_vt61CE24::UseCC_4921B0()
 {
@@ -1374,6 +2863,185 @@ int C_vt61CE24::M_4921F0()
         return 1;
     }
     return 0;
+}
+
+// 0x492350 — walk to the reachable tile next to the rectangle (x0,y0)-(x1,y1)
+// nearest the unit (0x4923D0), unless busy (slot +0xD4).
+MATCH_FUNC(0x492350)
+void C_vt61CE24::Goto_492350(int x0, int y0, int x1, int y1)
+{
+    int x = 0;
+    int y = 0;
+    if (M_48CB90())
+        return;
+    if (Near_4923D0(x0, y0, x1, y1, &x, &y))
+        M_408200(0, (float)x + 0.5f, (float)y + 0.5f, field_40);
+}
+
+// Distance from the unit to a point (0x52B510) and the map size behind the
+// owner (+0x0C -> +0x8C world -> +0x34 map).
+class T4923D0Unit {
+public:
+    float Dist_52B510(float x, float y, float z);
+};
+struct T4926B0Map { char pad_00[8]; int w_08; int h_0c; };
+struct T4926B0World { char pad_00[0x34]; T4926B0Map* map_34; };
+struct T4926B0Owner { char pad_00[0x8c]; T4926B0World* world_8c; };
+class T4926B0Proto {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20();
+    virtual char Blocked_24(int owner, float x, float y, float z, int a5, int a6, int a7,
+                            int a8, int a9, int a10, C_vt61CE24* u, int a12);
+};
+
+// 0x4923D0 — search the ring of tiles just outside (x0,y0)-(x1,y1): start on
+// the side nearest the unit, then walk two cursors around the ring, keeping
+// the reachable tile (0x4926B0) closest to the unit in (*outX, *outY).
+// The loop test reads cursor slot [2] (never written) in the original too.
+// WIP: semantics complete; diff is register allocation (orig: esi=x/edi=side
+// in phase 1, esi=s/ebp=x0 with 3/1/2 in ecx/edi/edx in the walk; ours swaps
+// them) plus the first switch: the original has no `cmp 3; ja` range check
+// (tried int/unsigned/&3/uchar side). pt[2][3] (y row first) fixes the cursor
+// stack slots; separate xs/ys arrays land swapped whatever the decl order.
+WIP_FUNC(0x4923D0)
+char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY)
+{
+    int ux = (int)field_38;
+    int uy = (int)field_3C;
+    char found;
+    float best;
+    int count;
+    int ty, tx;
+    int dirs[2];
+    int pt[2][3];   // pt[0] = y cursors, pt[1] = x cursors
+#define xs pt[1]
+#define ys pt[0]
+    xs[0] = 0;
+    ys[0] = 0;
+    found = 0;
+    best = 999.0f;
+    count = (y1 - y0) * 2 - x0 + x1 + 3;
+    int side = (ux - x0 > x1 - ux) ? 2 : 0;
+    switch (side) {
+    case 2:
+        ys[0] = uy;
+        xs[0] = x1 + 1;
+        break;
+    case 0:
+        ys[0] = uy;
+        xs[0] = x0 - 1;
+        break;
+    case 1:
+        xs[0] = ux;
+        ys[0] = y0 - 1;
+        break;
+    case 3:
+        xs[0] = ux;
+        ys[0] = y1 + 1;
+        break;
+    }
+    if (CanReach_4926B0(xs[0], ys[0])) {
+        *outX = xs[0];
+        *outY = ys[0];
+        best = ((T4923D0Unit*)this)->Dist_52B510((float)*outX + 0.5f, (float)ys[0] + 0.5f, 0);
+        found = 1;
+    }
+    xs[1] = xs[0];
+    ys[1] = ys[0];
+    if (side == 2 || side == 0) {
+        dirs[0] = 0;
+        dirs[1] = 1;
+    } else {
+        dirs[0] = 2;
+        dirs[1] = 3;
+    }
+    int s = 0;
+    do {
+        count--;
+        switch (dirs[s]) {
+        case 0:
+            if (ys[s] > y0)
+                ys[s]--;
+            else if (xs[s] <= x0) {
+                dirs[s] = 3;
+                xs[s]++;
+            } else {
+                dirs[s] = 2;
+                xs[s]--;
+            }
+            break;
+        case 1:
+            if (ys[s] < y1)
+                ys[s]++;
+            else if (xs[s] <= x0) {
+                dirs[s] = 3;
+                xs[s]++;
+            } else {
+                dirs[s] = 2;
+                xs[s]--;
+            }
+            break;
+        case 2:
+            if (xs[s] > x0)
+                xs[s]--;
+            else if (ys[s] <= y0) {
+                dirs[s] = 1;
+                ys[s]++;
+            } else {
+                dirs[s] = 0;
+                ys[s]--;
+            }
+            break;
+        case 3:
+            if (xs[s] < x1)
+                xs[s]++;
+            else if (ys[s] <= y0) {
+                dirs[s] = 1;
+                ys[s]++;
+            } else {
+                dirs[s] = 0;
+                ys[s]--;
+            }
+            break;
+        }
+        ty = ys[s];
+        tx = xs[s];
+        if (CanReach_4926B0(tx, ty)) {
+            float d = ((T4923D0Unit*)this)->Dist_52B510((float)tx + 0.5f, (float)ty + 0.5f, 0);
+            if (d < best) {
+                best = d;
+                *outX = tx;
+                *outY = ty;
+                found = 1;
+            }
+        }
+        s = s != 1;
+    } while (xs[0] != xs[2] && ys[0] != ys[2] && count > 0);
+#undef xs
+#undef ys
+    return found;
+}
+
+// 0x4926B0 — can the unit get to tile (x, y): the (buggy, always-false)
+// bounds tests, the proto's +0x24 blocked test, then the 0x4A7900 path.
+MATCH_FUNC(0x4926B0)
+char C_vt61CE24::CanReach_4926B0(int x, int y)
+{
+    if (x < 0 && x >= ((T4926B0Owner*)field_0C)->world_8c->map_34->w_08)
+        return 0;
+    if (y < 0 && y >= ((T4926B0Owner*)field_0C)->world_8c->map_34->h_0c)
+        return 0;
+    float fy = (float)y + 0.5f;
+    float fx = (float)x + 0.5f;
+    if (((T4926B0Proto*)field_08)->Blocked_24(field_0C, fx, fy, 0, 0, 0, 0, 0, 0, 1, this, 1))
+        return 0;
+    Vector3 to;
+    to.x = fx;
+    to.y = 0;
+    to.z = fy;
+    return (char)Path_4A7900(this, -1, vec_E4, to, 0, 0, -1, -1, 1, 0, 0);
 }
 
 MATCH_FUNC(0x52A440)
@@ -1733,6 +3401,22 @@ MATCH_FUNC(0x573F50)
 void S57SetBulk::SetInt_573F50(int v)
 {
     *(int*)((char*)this + 0xf4) = v;
+}
+
+// 0x5274A0 — vtable +0x234: allocate a growable pointer list (8, step 8).
+class T5274A0List {               // 0x14 bytes
+public:
+    T5274A0List(int n, int grow); // 0x49AD80
+    void** items_00;
+    int count_04;
+    int cap_08;
+    int grow_0c;
+    char flag_10;
+};
+MATCH_FUNC(0x5274A0)
+void* C_vt61CE24::Make_5274A0()
+{
+    return new T5274A0List(8, 8);
 }
 
 MATCH_FUNC(0x52AE20)

@@ -5,6 +5,48 @@
 
 #include "Function.hpp"
 
+#define T61C800_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
+#define T61C800_PAD16(p) T61C800_PAD4(p##0) T61C800_PAD4(p##1) T61C800_PAD4(p##2) T61C800_PAD4(p##3)
+
+class T61C800Master {             // unit +0x08
+public:
+    char pad_00[0x18];
+    int f18;                      // +0x18
+    char pad_1c[0xc8 - 0x1c];
+    int fc8;                      // +0xC8
+};
+class T61C800Sub;
+class T61C800Unit {
+public:
+    T61C800_PAD16(a)              // +0x00..+0x3C
+    virtual void M_40(int v);     // +0x40
+    T61C800_PAD16(b) T61C800_PAD16(c) T61C800_PAD16(d) T61C800_PAD16(e)
+    T61C800_PAD4(f) T61C800_PAD4(g)  // +0x44..+0x16C
+    virtual void h0(); virtual void h1(); virtual void h2();
+    virtual void M_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
+    int id_04;                    // +0x04
+    T61C800Master* master_08;     // +0x08
+    T61C800Sub* Get_52BDA0();
+};
+class T61C800Sub {
+public:
+    int Get_5BF820();
+};
+class T61C800Target { public: char pad_00[0x34]; int f34; };
+class T61C800Move {               // 0x44-byte move action, ctor 0x4073F0
+public:
+    T61C800Move(T61C800Unit* u, float x, float y, float z, int a5, int a6);
+    void M_409E10(int v);
+    char pad_00[0x44];
+};
+class T61C800List {               // C_vt61CAB4 view (action list at +0x34)
+public:
+    virtual void L_000(); virtual void L_004(); virtual void L_008(); virtual void L_00C();
+    virtual unsigned char State_10();
+    void Clear_4058C0();
+    void M_405F00(T61C800Move* a);
+};
+
 class C_vt61C800 {
 public:
     virtual void slot_00();
@@ -17,7 +59,7 @@ public:
     virtual void slot_07();
     virtual void slot_08();
     virtual void slot_09();
-    virtual void slot_10();
+    virtual char Update_28();                                       // slot +0x28 (0x403BD0)
     virtual void slot_11();
     virtual void slot_12();
     virtual int M_403C90(float unused, float a1, float a2, float a3);  // slot +0x34
@@ -28,14 +70,22 @@ public:
     virtual void slot_18();
     virtual void slot_19();
     virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void Vat_5C(int v);
+    virtual void M_54(int v);                                        // +0x54
+    virtual void M_58(int v);                                        // +0x58
+    virtual void Vat_5C(int v);                                      // +0x5C set state (0x403A40)
 
-    char pad_04[0x1c];            // +0x04..+0x20
+    int pad_04;
+    T61C800Unit* unit_08;         // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[0x20 - 0x0d];
     float field_20;               // +0x20
     float field_24;               // +0x24
     float field_28;               // +0x28
+    char pad_2c[4];
+    T61C800Target* target_30;     // +0x30
+    T61C800List* list_34;         // +0x34
 
     void M_403A20(int unused);
+    void SetState_403A40(unsigned char s);
+    char Update_403BD0();
 };

@@ -2,15 +2,36 @@
 // 0x625F80, 87 slots; skeleton: Source/skeleton/ui/C_TRIBE_Screen_Options_625F80.h.
 // A panel_ez screen: derives from C_vt622060 (ui/C_vt622060.hpp, panel_ez),
 // which derives from the panel base C_vt621F6C (ui/C_vt621F6C.hpp).
-// Declared here: only the COMDAT-folded tiny getters this TU carries (they are
-// shared with unrelated classes, see ui/C_TRIBE_Screen_Options.cpp).
+// Declared here: the COMDAT-folded tiny getters this TU carries (they are
+// shared with unrelated classes, see ui/C_TRIBE_Screen_Options.cpp) and the
+// options screen's own 0x503xxx slots/fields (dtor 0x503E00 is a local view
+// in the .cpp).
 #pragma once
 
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
 
+class T503FE0Txt;                 // pnl_txt-like child (0x4BCBC0), ui/C_TRIBE_Screen_Options.cpp
+
 class C_TRIBE_Screen_Options : public C_vt622060 {
 public:
+    // Own fields (ctor 0x5038A0, dtor 0x503E00); the panel_ez part ends
+    // below +0x7E4.
+    char pad_484[0x7e4 - 0x484];
+    int field_7e4;                // +0x7E4 mode (1: return to the 0x64E3BC screen)
+    unsigned char field_7e8;      // +0x7E8 caret blink enabled
+    char pad_7e9[0x828 - 0x7e9];
+    T503FE0Txt* field_828;        // +0x828 text panel with the caret
+    char pad_82c[0x840 - 0x82c];
+    int field_840;                // +0x840 caret visible
+    unsigned field_844;           // +0x844 last blink time
+    unsigned field_848;           // +0x848 blink interval
+
+    int Tick_503F40();            // slot +0x4C
+    void Draw_503FE0();           // slot +0x30
+    void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
+    int DblClick_5047E0(int button, int x, int y, int ctrl, int shift); // slot +0x7C
+
     int M_407C00(int a, int b);
     int M_407C10(int a, int b, int c, int d);
     void M_4237A0();

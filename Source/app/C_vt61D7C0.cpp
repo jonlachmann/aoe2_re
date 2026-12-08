@@ -30,6 +30,17 @@ Sd411BB0* Sd411BB0::D_411BB0(int flags)
     return this;
 }
 
+// 0x411BD0 — second Trade AI init: player in the first argument, the
+// base's unused fourth argument passed as 0 (second argument unused).
+MATCH_FUNC(0x411BD0)
+C_vt61D7C0* C_vt61D7C0::Init_411BD0(int player, int unused)
+{
+    this->Init_411450((char*)0x64d480, 0x3f2, player, 0);
+    this->field_f0 = 0;
+    this->vtbl_00 = (void*)0x61d7c0;
+    return this;
+}
+
 // 0x411C00 — derived teardown: install the Trade AI vtable, clear +0xF0,
 // tail into the base teardown 0x4114F0.
 MATCH_FUNC(0x411C00)

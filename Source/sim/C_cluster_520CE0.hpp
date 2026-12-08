@@ -15,19 +15,51 @@ struct T5210D0Rec {
     unsigned char field_210;      // +0x210 playing
     char pad_211[0x214 - 0x211];
     int fh_214;                   // +0x214 open file handle
-    char pad_218[0x244 - 0x218];
+    int field_218;                // +0x218
+    int pos_21c;                  // +0x21C bytes read so far (0x522370)
+    int dataStart_220;            // +0x220 file offset of the wav data (rewind 0x5220B0)
+    int dataSize_224;             // +0x224 wav data bytes
+    int read_228;                 // +0x228 data bytes streamed
+    int eof_22c;                  // +0x22C end of data reached
+    int eofHalf_230;              // +0x230 half (1/2) the end landed in
+    unsigned long bufSize_234;    // +0x234 whole buffer bytes
+    unsigned long halfSize_238;   // +0x238 half buffer bytes
+    int field_23c;                // +0x23C
+    int endPos_240;               // +0x240 buffer offset of the end
     int desc_244;                 // +0x244 DSBUFFERDESC (dwSize)
     int flags_248;                // +0x248 DSBUFFERDESC.dwFlags
-    char pad_24c[0x258 - 0x24c];
+    unsigned long bufBytes_24c;   // +0x24C DSBUFFERDESC.dwBufferBytes
+    int reserved_250;             // +0x250 DSBUFFERDESC.dwReserved
+    void* wfx_254;                // +0x254 DSBUFFERDESC.lpwfxFormat (= &tag_25c)
     void* dsbuf_258;              // +0x258 IDirectSoundBuffer*
-    char pad_25c[0x298 - 0x25c];
+    unsigned short tag_25c;       // +0x25C WAVEFORMATEX.wFormatTag
+    unsigned short channels_25e;  // +0x25E nChannels
+    unsigned long rate_260;       // +0x260 nSamplesPerSec
+    unsigned long avg_264;        // +0x264 nAvgBytesPerSec
+    unsigned short align_268;     // +0x268 nBlockAlign
+    unsigned short bits_26a;      // +0x26A wBitsPerSample
+    unsigned short cbSize_26c;    // +0x26C cbSize
+    char pad_26e[0x270 - 0x26e];
+    int field_270;                // +0x270
+    unsigned long field_274;      // +0x274 half buffer bytes
+    unsigned long field_278;      // +0x278 whole buffer bytes
+    unsigned long field_27c;      // +0x27C whole buffer bytes
+    int half0Off_280;             // +0x280 streaming half 0: buffer offset
+    unsigned long half0End_284;   // +0x284 streaming half 0: last byte
+    int half0Size_288;            // +0x288 streaming half 0: bytes
+    int half1Off_28c;             // +0x28C streaming half 1: buffer offset
+    unsigned long half1End_290;   // +0x290 streaming half 1: last byte
+    int half1Size_294;            // +0x294 streaming half 1: bytes
     unsigned char mp3_298;        // +0x298 name contains ".mp3"
     char pad_299[0x29c - 0x299];
     int dec_29c;                  // +0x29C mp3 decoder handle
     char info_2a0[0x2cc - 0x2a0]; // +0x2A0 decoder info block
     void* buf_2cc;                // +0x2CC 0x1000-byte buffer
     void* buf_2d0;                // +0x2D0 0x1200-byte buffer
-    char pad_2d4[0x2e4 - 0x2d4];
+    unsigned long frame_2d4;      // +0x2D4 decoded frame bytes
+    int frameCount_2d8;           // +0x2D8 frames in the buffer
+    int frames_2dc;               // +0x2DC mp3 frames per half (refill)
+    unsigned long frames_2e0;     // +0x2E0 same
 };
 
 // Doubly linked list node of the +0x7C sound list: {prev, next, record}.
@@ -82,6 +114,7 @@ public:
     void CopyName_520ED0(char* a1);           // 0x520ED0 -> name_494
     void SetInt_520F50(int v);                // 0x520F50 -> field_70
     int M_520F60();                           // 0x520F60 field_59c++
+    void M_520F10();                          // 0x520F10
     void M_520F70(int id, int v);             // 0x520F70
     int M_521090(int a1, int a2, int a3, int a4); // 0x521090
     int M_5210D0(char* name, int a2, int a3); // 0x5210D0
@@ -98,7 +131,14 @@ public:
     int M_521A10(int a1);
     int M_521AC0(int a1);
     void M_521BE0(int a1);
-    int M_521DC0(int a1);
+    int M_520FB0(int max, char* names, int* pos);
+    int M_521DC0(T5210D0Rec* rec);
+    int M_521F30(T5210D0Rec* rec);
+    int M_5220B0(T5210D0Rec* rec);
+    int M_522190(T5210D0Rec* rec, void* p, unsigned long n);
+    int M_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half);
+    int M_522370(T5210D0Rec* rec);
+    int M_5223C0(T5210D0Rec* rec, void* buf);
     int M_5223E0(T5210D0Rec* rec);
     int M_522640(T5210D0Rec* rec);
     int M_522920(T5210D0Rec* rec);

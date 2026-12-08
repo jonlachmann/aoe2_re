@@ -8,10 +8,34 @@
 struct T6280B4Proto {             // object +0x08 -> +0x08
     char pad_00[0x10];
     short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short class_16;               // +0x16
+};
+struct T6280B4Res {               // player +0xA8 attribute floats
+    char pad_00[0x184];
+    float f184;                   // +0x184
+};
+struct T6280B4Tile {              // 28-byte map tile
+    char pad_00[0xd];
+    unsigned char count_d;        // +0x0D objects on the tile
+    char pad_0e[0x14 - 0xe];
+    struct T6280B4Unit** objs_14; // +0x14
+    char pad_18[0x1c - 0x18];
+};
+struct T6280B4Map {               // world +0x34
+    char pad_00[8];
+    int width_8;                  // +0x08
+    int height_c;                 // +0x0C
+    char pad_10[0x8e8c - 0x10];
+    T6280B4Tile** rows_8e8c;      // +0x8E8C
 };
 struct T6280B4World {             // player +0x8C
-    char pad_00[0x4c];
-    int* field_4c;                // +0x4C
+    char pad_00[0x34];
+    T6280B4Map* map_34;           // +0x34
+    char pad_38[0x48 - 0x38];
+    short players_48;             // +0x48 player count
+    char pad_4a[2];
+    int* field_4c;                // +0x4C player table
     char pad_50[0xa8 - 0x50];
     float tick_a8;                // +0xA8 elapsed time
 };
@@ -20,11 +44,19 @@ struct T6280B4Player {            // object +0x08 -> +0x0C
     T6280B4World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int field_9c;                 // +0x9C
+    char pad_a0[0xa8 - 0xa0];
+    T6280B4Res* res_a8;           // +0xA8
 };
 struct T6280B4Unit {              // +0x08
     char pad_00[8];
     T6280B4Proto* proto_08;       // +0x08
     T6280B4Player* player_0c;     // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x48 - 0x40];
+    unsigned char state_48;       // +0x48
+    float Dist_52B460(T6280B4Unit* o);
 };
 struct T6280B4TargetProto {
     char pad_00[4];
@@ -123,12 +155,12 @@ public:
     virtual void slot_04();
     virtual void slot_05();
     virtual void slot_06();
-    virtual void slot_07();
+    virtual void Activate_53CD50(unsigned char on); // +0x1C
     virtual void slot_08();
     virtual void slot_09();
     virtual unsigned char Update_53CF70();        // +0x28
-    virtual void slot_11();
-    virtual void slot_12();
+    virtual int Reset_53D750();                   // +0x2C
+    virtual int SetTarget_53D790(T6280B4Target* t, float x, float y, float z); // +0x30
     virtual void slot_13();
     virtual void slot_14();
     virtual void slot_15();
@@ -137,7 +169,7 @@ public:
     virtual void slot_18();
     virtual void slot_19();
     virtual void slot_20();
-    virtual void slot_21(int a1);                 // +0x54: 0x409AD0
+    virtual void slot_21(T6280B4Target* t);       // +0x54: 0x409AD0 set target
     virtual void slot_22();
     virtual void SetState_53CD90(unsigned char s); // +0x5C
 

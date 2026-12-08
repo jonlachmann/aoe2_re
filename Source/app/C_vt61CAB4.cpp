@@ -10,6 +10,64 @@ void C_vt61CAB4::Init_4057D0()
     this->field_08 = 0;
 }
 
+// 0x4057F0 — load: clear, then append one object per saved nonzero type
+// word, each made by slot +0x04 (fd, type).
+extern void* __cdecl sub_5F8FF0(int a1, int a2);
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+class V4057F0 {
+public:
+    virtual void Vt_0();
+    virtual char* Make_4(int fd, short type);   // slot +0x04
+};
+class O405880 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Save_14(int fd);               // slot +0x14
+};
+// Loop shape: the original keeps the read at the loop top with two back-edge
+// jmps (this in edi, tail in ebx); VC6 rotates every for/while/goto form tried
+// into a bottom-tested loop (permute.py plateau 70).
+WIP_FUNC(0x4057F0)
+void C_vt61CAB4::Load_4057F0(int fd)
+{
+    N4061C0* tail;
+    short type;
+    if (this->field_08 != 0)
+        this->Clear_4058C0();
+    tail = 0;
+    for (;;)
+    {
+        sub_4BE980(fd, (char*)&type, 2);
+        if (type == 0)
+            break;
+        char* obj = ((V4057F0*)this)->Make_4(fd, type);
+        N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
+        node->obj_0 = obj;
+        node->next_4 = 0;
+        if (tail != 0)
+            tail->next_4 = node;
+        else
+            this->field_08 = node;
+        tail = node;
+    }
+}
+
+// 0x405880 — save: each object's slot +0x14, then a zero end word.
+MATCH_FUNC(0x405880)
+void C_vt61CAB4::Save_405880(int fd)
+{
+    short end;
+    for (N4061C0* node = this->field_08; node != 0; node = node->next_4)
+        ((O405880*)node->obj_0)->Save_14(fd);
+    end = 0;
+    sub_4BEBD0(fd, &end, 2);
+}
+
 MATCH_FUNC(0x4058C0)
 void C_vt61CAB4::Clear_4058C0()
 {
@@ -199,6 +257,36 @@ void C_vt61CAB4::M_405F00(int a1)
         this->field_08 = node;
         ((T4061C0*)a1)->Vt_7(1);
     }
+}
+
+// 0x405F50 — append an object at the list tail (destroy it instead once the
+// owner's +0x48 state is past 2), then notify it with slot +0x1C (1).
+MATCH_FUNC(0x405F50)
+void C_vt61CAB4::Append_405F50(int a1)
+{
+    if (*(unsigned char*)((char*)this->field_04 + 0x48) > 2)
+    {
+        if (a1 != 0)
+            ((T4061C0*)a1)->Vt_0(1);
+        return;
+    }
+    N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
+    node->next_4 = 0;
+    node->obj_0 = (char*)a1;
+    if (this->field_08 != 0)
+    {
+        for (N4061C0* p = this->field_08; p != 0; p = p->next_4)
+        {
+            if (p->next_4 == 0)
+            {
+                p->next_4 = node;
+                break;
+            }
+        }
+    }
+    else
+        this->field_08 = node;
+    ((T4061C0*)a1)->Vt_7(1);
 }
 
 MATCH_FUNC(0x405FD0)

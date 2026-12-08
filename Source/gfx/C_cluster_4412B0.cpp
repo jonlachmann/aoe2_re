@@ -1,7 +1,86 @@
 #include "C_cluster_4412B0.hpp"
+#include "C_cluster_441B40.hpp"
 
 extern "C" int F_441330(int a, int b);
 extern int g_6696f0;
+
+// Compressor module callees (free cdecl functions in the original).
+int sub_441120();
+int sub_441690(int flush);
+int sub_441940();
+void sub_441B40();
+void sub_441C40(int n, int* lens);
+void sub_441CE0(int n, int* lens, int maxbits, int* codes);
+void sub_441E00();
+void sub_441FD0(int n, int* freq, int* lens);
+void sub_442100(int* heap, int* freq, int n, int k);
+void sub_442190(int maxbits);
+void sub_442260();
+int sub_442600();
+int sub_442790();
+int sub_4429B0();
+int sub_4429E0();
+void sub_442D70(unsigned int pos);
+int sub_442F00();
+int sub_442F60();
+int sub_443290();
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x440F90)
+int sub_440F90(CompState* s, int a, int b, int c)
+{
+    g_66A478 = s;
+    if (s == 0 || s->magic != 0x12345678)
+        return 2;
+    g_66A478->f_3815C = a;
+    g_66A478->f_38160 = b;
+    g_66A478->f_38154 = g_66A478->f_3815C;
+    g_66A478->f_38158 = g_66A478->f_38160;
+    g_66A478->f_38140 = c;
+    g_66A48C = g_66A478->window;
+    g_66A99C = g_66A478->head;
+    g_6696EC = g_66A478->prev;
+    g_6696E8 = g_66A478->link;
+    g_669660 = g_66A478->f_38134;
+    g_66A514 = g_66A478->f_3812C;
+    g_66A9A0 = g_66A478->f_38130;
+    g_66A484 = g_66A478->f_38110;
+    g_6696f0 = g_66A478->f_38114;
+    g_66A47C = g_66A478->f_38118;
+    g_66A488 = g_66A478->f_38170;
+    g_66A480 = g_66A478->f_38174;
+    int r = sub_441120();
+    g_66A478->f_3812C = g_66A514;
+    g_66A478->f_38130 = g_66A9A0;
+    g_66A478->f_38110 = g_66A484;
+    g_66A478->f_38114 = g_6696f0;
+    g_66A478->f_38118 = g_66A47C;
+    g_66A478->f_38170 = g_66A488;
+    g_66A478->f_38174 = g_66A480;
+    return r;
+}
+
+MATCH_FUNC(0x441250)
+void sub_441250(unsigned char* dst, unsigned char* src, int n)
+{
+    if (n >= 16) {
+        unsigned int k = (unsigned int)n >> 4;
+        n -= k * 16;
+        do {
+            ((int*)dst)[0] = ((int*)src)[0];
+            ((int*)dst)[1] = ((int*)src)[1];
+            ((int*)dst)[2] = ((int*)src)[2];
+            ((int*)dst)[3] = ((int*)src)[3];
+            src += 16;
+            dst += 16;
+        } while (--k);
+    }
+    while (n) {
+        *dst++ = *src++;
+        n--;
+    }
+}
+#endif
 
 MATCH_FUNC(0x441300)
 int C_cluster_4412B0::Init_441300()
@@ -12,8 +91,679 @@ int C_cluster_4412B0::Init_441300()
     return 0;
 }
 
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x441520)
+void sub_441520(unsigned int pos, unsigned int n)
+{
+    int i0 = n - 2;
+    unsigned int i = i0 < 0 ? 0 : i0;
+    for (; i < n; i++) {
+        g_6696E8[pos + i] = 0xffff;
+        g_6696EC[pos + i] = 0xffff;
+    }
+    if ((int)n > 2) {
+        unsigned int h = g_66A48C[pos];
+        h = ((h & 0xff) << 5) ^ g_66A48C[pos + 1];
+        unsigned int end = pos + n - 2;
+        for (; pos < end; pos++) {
+            h = ((h & 0xff) << 5) ^ g_66A48C[pos + 2];
+            g_6696E8[pos] = (unsigned short)(h | 0x8000);
+            g_6696EC[pos] = g_66A99C[h];
+            if (g_6696EC[pos] != 0xffff)
+                g_6696E8[g_6696EC[pos]] = (unsigned short)pos;
+            g_66A99C[h] = (unsigned short)pos;
+        }
+    }
+}
+
+MATCH_FUNC(0x441600)
+int sub_441600()
+{
+    if (g_66A478->bitcnt != 32) {
+        g_66A478->nsym += 32 - g_66A478->bitcnt;
+        while (g_66A478->bitcnt != 0) {
+            *g_66A478->bitp <<= 1;
+            g_66A478->bitcnt--;
+        }
+        g_66A478->bitp++;
+        g_66A478->bitcnt = 32;
+    }
+    return sub_441690(1);
+}
+
+MATCH_FUNC(0x441690)
+int sub_441690(int flush)
+{
+    g_66A478->f_36718 = g_66A478->f_38120;
+    if (g_66A478->nsym != 0) {
+        if (F_441330(0, 1))
+            return 1;
+        if (g_66A478->f_38138 == 0) {
+            sub_441B40();
+            if (C_cluster_4412B0::Check_441DE0())
+                return 1;
+            if (sub_441940())
+                return 1;
+        } else if (g_66A478->f_38138 == 1) {
+            sub_441E00();
+            if (sub_442600())
+                return 1;
+            if (sub_441940())
+                return 1;
+        } else if (g_66A478->nsym < 0x80) {
+            g_66A47C = 1;
+            g_66A478->f_3811C = 0;
+            sub_441B40();
+            if (C_cluster_4412B0::Check_441DE0())
+                return 1;
+            if (sub_441940())
+                return 1;
+            unsigned int fixed = g_66A478->f_3811C;
+            g_66A478->f_3811C = 0;
+            sub_441E00();
+            if (sub_442600())
+                return 1;
+            if (sub_441940())
+                return 1;
+            unsigned int dyn = g_66A478->f_3811C;
+            g_66A47C = 0;
+            unsigned int stored = g_66A478->f_3671C * 8 + 0x22;
+            int pad = (g_6696f0 + 2) & 7;
+            if (pad)
+                stored += 8 - pad;
+            if (stored < fixed && stored < dyn) {
+                if (sub_442790())
+                    return 1;
+            } else if (fixed < dyn) {
+                sub_441B40();
+                if (C_cluster_4412B0::Check_441DE0())
+                    return 1;
+                if (sub_441940())
+                    return 1;
+            } else {
+                if (sub_442600())
+                    return 1;
+                if (sub_441940())
+                    return 1;
+            }
+        } else if (g_66A478->f_3671C >= 0x3999) {
+            sub_441E00();
+            if (sub_442600())
+                return 1;
+            if (sub_441940())
+                return 1;
+        } else {
+            g_66A47C = 1;
+            g_66A478->f_3811C = 0;
+            sub_441E00();
+            if (sub_442600())
+                return 1;
+            if (sub_441940())
+                return 1;
+            unsigned int dyn = g_66A478->f_3811C;
+            g_66A47C = 0;
+            unsigned int stored = g_66A478->f_3671C * 8 + 0x22;
+            int pad = (g_6696f0 + 2) & 7;
+            if (pad)
+                stored += 8 - pad;
+            if (stored < dyn) {
+                if (sub_442790())
+                    return 1;
+            } else {
+                if (sub_442600())
+                    return 1;
+                if (sub_441940())
+                    return 1;
+            }
+        }
+    }
+    g_66A478->bitp = g_66A478->bits;
+    g_66A478->bitcnt = 0x20;
+    g_66A478->outp = g_66A478->out;
+    g_66A478->nsym = 0;
+    g_66A478->f_3671C = 0;
+    g_66A478->f_36714 = g_66A478->f_36718;
+    if (flush) {
+        if (F_441330(1, 1))
+            return 1;
+        sub_441B40();
+        if (C_cluster_4412B0::Check_441DE0())
+            return 1;
+        if (sub_441940())
+            return 1;
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x441940)
+int sub_441940()
+{
+    unsigned int* bp;
+    unsigned char* p;
+    p = g_66A478->out;
+    int n;
+    int cnt;
+    cnt = 0;
+    unsigned int bits = 0;
+    bp = g_66A478->bits;
+    n = g_66A478->nsym;
+    for (; n > 0; n--) {
+        if (cnt == 0) {
+            cnt = 32;
+            bits = *bp++;
+        }
+        if (bits & 0x80000000) {
+            unsigned int len = p[0];
+            unsigned int dist = *(unsigned short*)(p + 1) - 1;
+            int c = g_651520[len];
+            if (F_441330(g_66A478->lcode[c], g_66A478->llen[c]))
+                return 1;
+            if (F_441330(g_651820[len] & len, g_651720[len]))
+                return 1;
+            if (dist < 0x200) {
+                int dc = g_651920[dist];
+                if (F_441330(g_66A478->dcode[dc], g_66A478->dlen[dc]))
+                    return 1;
+                if (F_441330(g_651D20[dist] & dist, g_651B20[dist]))
+                    return 1;
+            } else {
+                unsigned int d8 = dist >> 8;
+                int dc = g_651F20[d8];
+                if (F_441330(g_66A478->dcode[dc], g_66A478->dlen[dc]))
+                    return 1;
+                if (F_441330(g_652020[d8] & dist, g_651FA0[d8]))
+                    return 1;
+            }
+            p += 3;
+        } else {
+            unsigned char c = *p++;
+            if (F_441330(g_66A478->lcode[c], g_66A478->llen[c]))
+                return 1;
+        }
+        bits <<= 1;
+        cnt--;
+    }
+    return F_441330(g_66A478->lcode[256], g_66A478->llen[256]) != 0;
+}
+
+MATCH_FUNC(0x441CE0)
+void sub_441CE0(int n, int* lens, int maxbits, int* codes)
+{
+    int i;
+    int k;
+    if (g_669FF4 == 0)
+        return;
+    for (i = 0; i < n; i++)
+        codes[i] = 0;
+    k = 0;
+    for (i = 1; i <= maxbits; i++) {
+        int c = g_66A490[i];
+        for (int j = 0; j < c; j++)
+            g_6696F4[k + j] = i;
+        if (c > 0)
+            k += c;
+    }
+    int code = 0;
+    g_669664[1] = 0;
+    for (i = 2; i <= maxbits; i++) {
+        code = (code + g_66A490[i - 1]) << 1;
+        g_669664[i] = code;
+    }
+    for (i = 0; i < g_669FF4; i++)
+        lens[g_669B74[i]] = g_6696F4[i];
+    for (i = 0; i < n; i++) {
+        if (lens[i] != 0) {
+            unsigned int v = g_669664[lens[i]]++;
+            int r = 0;
+            for (int b = lens[i]; b > 0; b--) {
+                r = r + r | (v & 1);
+                v >>= 1;
+            }
+            codes[i] = r;
+        }
+    }
+}
+#endif
+
 MATCH_FUNC(0x441DE0)
-bool C_cluster_4412B0::Check_441DE0()
+int C_cluster_4412B0::Check_441DE0()
 {
     return F_441330(1, 2) != 0;
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x441E00)
+void sub_441E00()
+{
+    unsigned char* p;
+    int cnt;
+    unsigned int* bp;
+    unsigned int bits;
+    p = g_66A478->out;
+    cnt = 0;
+    bits = 0;
+    bp = g_66A478->bits;
+    C_cluster_441B40::Fill_441C20(g_66A478->lfreq, 0, 0x120);
+    C_cluster_441B40::Fill_441C20(g_66A478->dfreq, 0, 0x20);
+    for (int n = g_66A478->nsym; n > 0; n--) {
+        if (cnt == 0) {
+            cnt = 32;
+            bits = *bp++;
+        }
+        if (bits & 0x80000000) {
+            unsigned int dist = *(unsigned short*)(p + 1) - 1;
+            g_66A478->lfreq[g_651520[p[0]]]++;
+            if (dist < 0x200)
+                g_66A478->dfreq[g_651920[dist]]++;
+            else
+                g_66A478->dfreq[g_651F20[dist >> 8]]++;
+            p += 3;
+        } else {
+            g_66A478->lfreq[*p++]++;
+        }
+        bits <<= 1;
+        cnt--;
+    }
+    g_66A478->lfreq[256]++;
+    sub_441FD0(0x120, g_66A478->lfreq, g_66A478->llen);
+    sub_441C40(0x120, g_66A478->llen);
+    sub_442190(15);
+    sub_441CE0(0x120, g_66A478->llen, 15, g_66A478->lcode);
+    sub_441FD0(0x20, g_66A478->dfreq, g_66A478->dlen);
+    sub_441C40(0x20, g_66A478->dlen);
+    sub_442190(15);
+    sub_441CE0(0x20, g_66A478->dlen, 15, g_66A478->dcode);
+    sub_442260();
+}
+
+MATCH_FUNC(0x441FD0)
+void sub_441FD0(int n, int* freq, int* lens)
+{
+    int i;
+    for (i = 0; i < n; i++)
+        g_669FF8[i] = -1;
+    for (i = 0; i < n; i++)
+        lens[i] = 0;
+    int len = 1;
+    for (i = 0; i < n; i++) {
+        if (freq[i] != 0)
+            g_66A518[len++] = i;
+    }
+    len--;
+    if (len <= 1) {
+        if (len != 0)
+            lens[g_66A518[1]] = 1;
+        return;
+    }
+    i = len >> 1;
+    while (i)
+        sub_442100(g_66A518, freq, len, i--);
+    do {
+        int top = g_66A518[1];
+        g_66A518[1] = g_66A518[len--];
+        sub_442100(g_66A518, freq, len, 1);
+        int s = g_66A518[1];
+        int last;
+        freq[g_66A518[1]] += freq[top];
+        sub_442100(g_66A518, freq, len, 1);
+        do {
+            last = s;
+            lens[s]++;
+            s = g_669FF8[s];
+        } while (s != -1);
+        g_669FF8[last] = top;
+        do {
+            lens[top]++;
+            top = g_669FF8[top];
+        } while (top != -1);
+    } while (len != 1);
+}
+
+MATCH_FUNC(0x442100)
+void sub_442100(int* heap, int* freq, int n, int k)
+{
+    int v = heap[k];
+    int j = k * 2;
+    while (j <= n) {
+        if (j < n) {
+            int a = heap[j + 1];
+            int b = heap[j];
+            if (freq[b] > freq[a] || (freq[b] == freq[a] && b < a))
+                j++;
+        }
+        if (freq[v] < freq[heap[j]])
+            break;
+        if (freq[v] == freq[heap[j]] && v > heap[j])
+            break;
+        heap[k] = heap[j];
+        k = j;
+        j *= 2;
+    }
+    heap[k] = v;
+}
+
+// WIP: one line off: the inner `for (i = top; ...)` loop indexes/tests the
+// hoisted maxbits-1 copy (edi) where the original uses i (eax). Without the
+// `top` local the hoisted lea lands after `sub esi,eax`. Tried in-place total,
+// int/unsigned over, while/goto/split-search forms, j counter, permute.py.
+WIP_FUNC(0x442190)
+void sub_442190(int maxbits)
+{
+    int i;
+    if (g_669FF4 <= 1)
+        return;
+    for (i = maxbits + 1; i <= 32; i++)
+        g_66A490[maxbits] += g_66A490[i];
+    unsigned int total = 0;
+    for (i = maxbits; i > 0; i--)
+        total += (unsigned int)g_66A490[i] << (maxbits - i);
+    if (total == 1 << maxbits)
+        return;
+    int top = maxbits - 1;
+    unsigned int over = total - (1 << maxbits);
+    do {
+        g_66A490[maxbits]--;
+        for (i = top; i > 0; i--) {
+            if (g_66A490[i] != 0) {
+                g_66A490[i]--;
+                g_66A490[i + 1] += 2;
+                break;
+            }
+        }
+    } while (--over);
+}
+#endif
+
+// 0x4424D0 — dword copy loop.
+MATCH_FUNC(0x4424D0)
+void sub_4424D0(int* dest, int* src, int count)
+{
+    while (count != 0)
+    {
+        *dest++ = *src++;
+        count--;
+    }
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4424F0)
+int* sub_4424F0(int* p, int val, int count)
+{
+    if (count < 3) {
+        g_66A478->bfreq[val] += count;
+        while (count--)
+            *p++ = val;
+    } else {
+        g_66A478->bfreq[16]++;
+        *p++ = 16;
+        *p++ = count - 3;
+    }
+    return p;
+}
+
+MATCH_FUNC(0x442560)
+int* sub_442560(int* p, int count)
+{
+    if (count < 3) {
+        g_66A478->bfreq[0] += count;
+        while (count--)
+            *p++ = 0;
+    } else if (count <= 10) {
+        g_66A478->bfreq[17]++;
+        *p++ = 17;
+        *p++ = count - 3;
+    } else {
+        g_66A478->bfreq[18]++;
+        *p++ = 18;
+        *p++ = count - 11;
+    }
+    return p;
+}
+
+MATCH_FUNC(0x442960)
+int sub_442960(int pos)
+{
+    pos = (pos - g_66A478->f_38120) & 0x7fff;
+    g_66A478->f_38124 += pos;
+    g_66A478->f_38128 = g_66A478->f_38120 + pos + 0xefd;
+    return sub_4429B0();
+}
+
+MATCH_FUNC(0x4429B0)
+int sub_4429B0()
+{
+    if (g_66A478->f_3813C != 0) {
+        if (g_669660 < 4)
+            return sub_443290();
+        return sub_442F60();
+    }
+    return sub_4429E0();
+}
+
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+
+MATCH_FUNC(0x4429E0)
+int sub_4429E0()
+{
+    while (g_66A478->f_38124 != 0) {
+        if (g_66A478->f_38120 >= g_66A478->f_38128)
+            break;
+        if (g_6696EC[g_66A478->f_38120 & 0x7fff] == 0xffff) {
+            LIT_ALL
+            continue;
+        }
+        g_66A514 = 2;
+        sub_442D70(g_66A478->f_38120);
+        int len = g_66A514;
+        if (len == 2) {
+            LIT_ALL
+            continue;
+        }
+        unsigned int dist = g_66A9A0;
+        while (len < 0x80) {
+            unsigned int next = g_66A478->f_38120 + 1;
+            if (g_6696EC[next & 0x7fff] == 0xffff)
+                break;
+            sub_442D70(next);
+            if (g_66A514 > g_66A478->f_38124 - 1)
+                g_66A514 = g_66A478->f_38124 - 1;
+            if (g_66A514 <= len)
+                break;
+            dist = g_66A9A0;
+            len = g_66A514;
+            LIT_ALL
+        }
+        if (len > g_66A478->f_38124) {
+            len = g_66A478->f_38124;
+            if (len <= 2) {
+                LIT_ALL
+                continue;
+            }
+        }
+        int d = (g_66A478->f_38120 - dist) & 0x7fff;
+        if (len == 3 && d >= 0x4000) {
+            LIT_ALL
+            continue;
+        }
+        *g_66A478->outp = (unsigned char)(len - 3);
+        g_66A478->outp++;
+        *(unsigned short*)g_66A478->outp = (unsigned short)d;
+        g_66A478->outp += 2;
+        g_66A478->f_38120 += len;
+        g_66A478->f_38124 -= len;
+        g_66A478->f_3671C += len;
+        *g_66A478->bitp = (*g_66A478->bitp << 1) | 1;
+        g_66A478->bitcnt--;
+        if (g_66A478->bitcnt == 0) {
+            if (sub_442F00())
+                return 1;
+        }
+    }
+    g_66A478->f_38120 &= 0x7fff;
+    return 0;
+}
+
+MATCH_FUNC(0x442D70)
+void sub_442D70(unsigned int pos)
+{
+    unsigned int cur;
+    unsigned char* scan;
+    unsigned char* mend;
+    int chain;
+    unsigned short scan_end;
+    unsigned short scan_start;
+    cur = pos & 0x7fff;
+    scan = g_66A48C + pos;
+    chain = g_669660;
+    scan_end = *(unsigned short*)(g_66A48C + g_66A514 - 1 + pos);
+    scan_start = *(unsigned short*)(g_66A48C + pos);
+    mend = g_66A48C + g_66A514 - 1;
+    for (;;) {
+        for (;;) {
+            if (chain <= 0)
+                return;
+            chain--;
+            cur = g_6696EC[cur];
+            if (cur == 0xffff)
+                return;
+            if (*(unsigned short*)(mend + cur) == scan_end)
+                break;
+            chain--;
+            cur = g_6696EC[cur];
+            if (cur == 0xffff)
+                return;
+            if (*(unsigned short*)(mend + cur) == scan_end)
+                break;
+            chain--;
+            cur = g_6696EC[cur];
+            if (cur == 0xffff)
+                return;
+            if (*(unsigned short*)(mend + cur) == scan_end)
+                break;
+            chain--;
+            cur = g_6696EC[cur];
+            if (cur == 0xffff)
+                return;
+            if (*(unsigned short*)(mend + cur) == scan_end)
+                break;
+        }
+        unsigned short* mp = (unsigned short*)(g_66A48C + cur);
+        if (*mp != scan_start)
+            continue;
+        unsigned short* sp = (unsigned short*)scan;
+        int n;
+        for (n = 32; n > 0; n--) {
+            if (*++sp != *++mp) break;
+            if (*++sp != *++mp) break;
+            if (*++sp != *++mp) break;
+            if (*++sp != *++mp) break;
+        }
+        if (n == 0) {
+            g_66A9A0 = cur;
+            g_66A514 = 0x102;
+            return;
+        }
+        int len = (sp - (unsigned short*)scan) * 2 + (*(unsigned char*)sp == *(unsigned char*)mp);
+        if (len > g_66A514) {
+            g_66A9A0 = cur;
+            g_66A514 = len;
+            scan_end = *(unsigned short*)(g_66A48C + g_66A514 - 1 + pos);
+            mend = g_66A48C + g_66A514 - 1;
+        }
+    }
+}
+
+MATCH_FUNC(0x442F60)
+int sub_442F60()
+{
+    while (g_66A478->f_38124 != 0) {
+        if (g_66A478->f_38120 >= g_66A478->f_38128)
+            break;
+        if (g_6696EC[g_66A478->f_38120 & 0x7fff] == 0xffff) {
+            *g_66A478->outp = g_66A48C[g_66A478->f_38120];
+            LIT_BODY
+            BIT0
+            continue;
+        }
+        g_66A514 = 2;
+        sub_442D70(g_66A478->f_38120);
+        if (g_66A514 == 2) {
+            *g_66A478->outp = g_66A48C[g_66A478->f_38120];
+            LIT_BODY
+            BIT0
+            continue;
+        }
+        if (g_66A514 > g_66A478->f_38124) {
+            g_66A514 = g_66A478->f_38124;
+            if (g_66A514 <= 2) {
+                *g_66A478->outp = g_66A48C[g_66A478->f_38120];
+                LIT_BODY
+                BIT0
+                continue;
+            }
+        }
+        int dist = (g_66A478->f_38120 - g_66A9A0) & 0x7fff;
+        if (g_66A514 == 3 && dist >= 0x4000) {
+            *g_66A478->outp = g_66A48C[g_66A478->f_38120];
+            LIT_BODY
+            BIT0
+            continue;
+        }
+        *g_66A478->outp = (unsigned char)(g_66A514 - 3);
+        g_66A478->outp++;
+        *(unsigned short*)g_66A478->outp = (unsigned short)dist;
+        g_66A478->outp += 2;
+        g_66A478->f_38120 += g_66A514;
+        g_66A478->f_38124 -= g_66A514;
+        g_66A478->f_3671C += g_66A514;
+        *g_66A478->bitp = (*g_66A478->bitp << 1) | 1;
+        g_66A478->bitcnt--;
+        if (g_66A478->bitcnt == 0) {
+            if (sub_442F00())
+                return 1;
+        }
+    }
+    g_66A478->f_38120 &= 0x7fff;
+    return 0;
+}
+
+// 0x4436B0 — set the +0x38128 limit to 0xFFFF and run 0x4429B0.
+MATCH_FUNC(0x4436B0)
+void __cdecl sub_4436B0()
+{
+    g_66A478->f_38128 = 0xffff;
+    sub_4429B0();
+}
+
+// 0x4437F0 — publish state block v (g_66A478) and stamp its +0x38178 magic.
+MATCH_FUNC(0x4437F0)
+void sub_4437F0(int v)
+{
+    g_66A478 = (CompState*)v;
+    *(int*)(v + 0x38178) = 0xABCD1234;
+}
+#endif
+
+// 0x443960 — size of the compressor state block (sizeof(CompState)).
+MATCH_FUNC(0x443960)
+int M_443960()
+{
+    return 0x3817c;
 }

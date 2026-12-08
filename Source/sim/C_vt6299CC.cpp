@@ -18,6 +18,25 @@ void C_vt6299CC::Wrap_56ABF0(int arg)
     ((T567BD0*)((char*)this + 0x1658))->Get_567BD0(arg);
 }
 
+// Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class Td56afa0 {
+public:
+    void Other_56afa0();
+};
+class Sd56AC10 {
+public:
+    Sd56AC10* D_56AC10(int flags);
+};
+MATCH_FUNC(0x56AC10)
+Sd56AC10* Sd56AC10::D_56AC10(int flags)
+{
+    ((Td56afa0*)this)->Other_56afa0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x56B130 — vtable slot +0x30: periodic diplomacy/tribute update (initial
 // diplomacy log + resource presets once, tribute/alliance setup after 10000 ms,
 // timed alliance reset via +0x40E4 settings 0xD9/0x68).
@@ -190,6 +209,7 @@ public:
 // ebp from `i = 1` (ours stages 1 via eax and reloads [esp+14] at the loop top,
 // +8 bytes) and swaps eax/ecx/edx in the 7-call and loop tails. Loop forms,
 // separate counters, inline helpers and amount/switch variants don't move it.
+// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x56B130)
 int C_vt6299CC::Update_56B130(int arg)
 {
@@ -397,6 +417,17 @@ int C_vt6299CC::Remove_56BB50(int obj)
     return ((C_vt61D5A8*)this)->M_410DA0(obj);
 }
 
+class T579600 {
+public:
+    int Get_579600(int index);
+};
+// 0x56BC40 — forward to the +0x40E4 settings object (0x579600).
+MATCH_FUNC(0x56BC40)
+void C_vt6299CC::Wrap_56BC40(int arg)
+{
+    ((T579600*)((char*)this + 0x40e4))->Get_579600(arg);
+}
+
 // 0x56BCD0 — re-add every listed object to the +0x104 table; type 0x6D
 // objects also mark the +0x1030 map grid at their position.
 MATCH_FUNC(0x56BCD0)
@@ -414,4 +445,162 @@ void C_vt6299CC::Refresh_56BCD0()
             }
         }
     }
+}
+
+// 0x56C0A0..0x56C3E0 — the per-class "current target" slots at +0x52D4 (one
+// per key unit class, 0x56C2B0) and a round-robin pick among this player's
+// idle, unclaimed objects of a unit class.
+class Unit56C0A0 {
+public:
+    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
+    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
+    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
+    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
+    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
+    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
+    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
+    virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
+    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4();
+    virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
+    virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104();
+    virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
+    virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134();
+    virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
+    virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164();
+    virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c();
+    virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194();
+    virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac();
+    virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4();
+    virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc();
+    virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4();
+    virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c();
+    virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224();
+    virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c();
+    virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254();
+    virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c();
+    virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284();
+    virtual void v288(); virtual void v28c(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29c();
+    virtual void v2a0(); virtual void v2a4(); virtual void v2a8(); virtual void v2ac(); virtual void v2b0(); virtual void v2b4();
+    virtual void v2b8(); virtual void v2bc(); virtual void v2c0(); virtual void v2c4(); virtual void v2c8(); virtual void v2cc();
+    virtual void v2d0(); virtual void v2d4(); virtual void v2d8(); virtual void v2dc(); virtual void v2e0(); virtual void v2e4();
+    virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc();
+    virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314();
+    virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c();
+    virtual void v330(); virtual void v334(); virtual void v338(); virtual void v33c(); virtual void v340(); virtual void v344();
+    virtual void v348(); virtual void v34c(); virtual void v350(); virtual void v354(); virtual void v358(); virtual void v35c();
+    virtual void v360(); virtual void v364(); virtual void v368();
+    virtual int V36C(short* a, short* b, short* c, int d, int e);   // +0x36c
+
+    int id_4;                     // +0x04
+    struct Type56C0A0* type_8;    // +0x08
+    char pad_0c[0x48 - 0xc];
+    unsigned char f48;            // +0x48
+    char pad_49[0x220 - 0x49];
+    int f220;                     // +0x220
+
+    int Owner_52BDA0();
+    int Busy_531380(short* a, short* b);
+};
+struct Type56C0A0 {
+    char pad_00[4];
+    unsigned char f4;             // +0x04
+    char pad_05[0x10 - 5];
+    short f10;                    // +0x10
+};
+struct Table56C0A0 { Unit56C0A0* Get_5EA420(int id); };
+struct World56C0A0 {
+    char pad_00[0x8c];
+    Table56C0A0* objects_8c;      // +0x8c
+    char pad_90[0x2d0 - 0x90];
+    short counts_2d0[1];          // +0x2d0
+};
+class Ai56C0A0 {
+public:
+    char pad_00[0xf0];
+    World56C0A0* world_f0;        // +0xf0
+    C_vt61D5A8_List ids;          // +0xf4
+    char pad_104[0x52d4 - 0x104];
+    int slots_52d4[10];           // +0x52d4
+};
+
+// 0x56C0A0 — pick the next of up to 16 idle (state 2, kind 0x50, no task,
+// owned) objects of unit class type after the one in its slot.
+MATCH_FUNC(0x56C0A0)
+Unit56C0A0* C_vt6299CC::Pick_56C0A0(int type)
+{
+    Ai56C0A0* self = (Ai56C0A0*)this;
+    if (self->world_f0->counts_2d0[type] == 0)
+        return 0;
+    int n = 0;
+    Unit56C0A0* list[16];
+    for (int i = 0; i < self->ids.count; i++) {
+        Unit56C0A0* o = self->world_f0->objects_8c->Get_5EA420(self->ids.At(i));
+        if (o && o->type_8->f10 == type && o->f48 == 2 && o->type_8->f4 == 0x50 &&
+            o->f220 == 0 && o->Owner_52BDA0()) {
+            short a, b, c;
+            if (o->V36C(&a, &b, &c, 0, 0) && a == 0x67)
+                continue;
+            if (o->Busy_531380(&b, &c) == 0) {
+                list[n++] = o;
+                if (n >= 16)
+                    break;
+            }
+        }
+    }
+    if (n == 0)
+        return 0;
+    Unit56C0A0* cur = Slot_56C3E0(Index_56C2B0(type));
+    Unit56C0A0* r;
+    if (!cur) {
+        r = list[n - 1];
+    } else {
+        r = list[0];
+        int found = 0;
+        for (int j = 0; j < n; j++) {
+            Unit56C0A0* e = list[j];
+            if (found) {
+                r = e;
+                break;
+            }
+            if (e == cur)
+                found = 1;
+        }
+    }
+    return r;
+}
+
+// 0x56C2B0 — slot index of a key unit class (1..9), 0 if none.
+MATCH_FUNC(0x56C2B0)
+int C_vt6299CC::Index_56C2B0(int type)
+{
+    switch (type) {
+    case 0x57: return 1;
+    case 0xc: return 2;
+    case 0x52: return 3;
+    case 0x68: return 4;
+    case 0x2d: return 5;
+    case 0x54: return 6;
+    case 0x31: return 7;
+    case 0x65: return 8;
+    case 0x6d: return 9;
+    }
+    return 0;
+}
+
+// 0x56C3B0 — remember obj as the current object of its unit class.
+MATCH_FUNC(0x56C3B0)
+void C_vt6299CC::SetSlot_56C3B0(Unit56C0A0* o)
+{
+    ((Ai56C0A0*)this)->slots_52d4[Index_56C2B0(o->type_8->f10)] = o->id_4;
+}
+
+// 0x56C3E0 — the object in slot k, 0 if empty.
+MATCH_FUNC(0x56C3E0)
+Unit56C0A0* C_vt6299CC::Slot_56C3E0(int k)
+{
+    Ai56C0A0* self = (Ai56C0A0*)this;
+    int id = self->slots_52d4[k];
+    if (id == -1)
+        return 0;
+    return self->world_f0->objects_8c->Get_5EA420(id);
 }

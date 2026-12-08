@@ -9,23 +9,31 @@
 class C_vt62D238;
 
 // One wheel entry (removed by 0x5246F0).
+struct T524Owner;
 struct T524Node {
-    char pad_00[4];
-    int field_04;                 // +0x04 depth
-    char pad_08[0x0c - 8];
-    short field_0c;               // +0x0C facing
-    char pad_0e[0x10 - 0x0e];
+    int x_00;                     // +0x00 screen x offset
+    int field_04;                 // +0x04 depth / screen y offset
+    unsigned time_08;             // +0x08 start time
+    int field_0c;                 // +0x0C facing / frame
     int count_10;                 // +0x10 seconds left before expiry
-    char pad_14[0x18 - 0x14];
+    int period_14;                // +0x14 ms per frame (<=0: frame 0)
     int slot_18;                  // +0x18 bucket index (-1 none)
     float x_1c;                   // +0x1C map position
     float y_20;                   // +0x20
-    char pad_24[0x28 - 0x24];
+    int field_24;                 // +0x24
     class C_cluster_525610* sprite_28; // +0x28 sprite record (sounds)
-    char pad_2c[0x38 - 0x2c];
+    T524Owner* owner_2c;          // +0x2C owner (chain at its +0x18)
+    T524Node* link_30;            // +0x30 next on the live/free list
+    T524Node* prev_34;            // +0x34 previous on the live list
     T524Node* next_38;            // +0x38 bucket chain
-    char pad_3c[0x40 - 0x3c];
-    unsigned char flags_40;       // +0x40 (4 listed, 8 sound)
+    T524Node* chain_3c;           // +0x3C owner chain
+    unsigned char flags_40;       // +0x40 (1 loop, 2 visible, 4 listed, 8 sound, 0x10 hidden, 0x20 real time)
+};
+
+// Owner of a chain of entries (+0x18 head, linked through +0x3C).
+struct T524Owner {
+    char pad_00[0x18];
+    T524Node* list_18;            // +0x18
 };
 
 class C_cluster_524360 {
@@ -41,9 +49,14 @@ public:
                                   // sizeof == 0x10C
 
     C_cluster_524360* Init_524360(C_vt62D238* w);
+    void FreeBlocks_5243A0();
     void Grow_5243D0();           // 0x5243D0 add 100 free nodes
+    void Add_524420(class C_cluster_525610* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6);
     void Remove_5246F0(T524Node* n);
+    void Draw_524810(T524Node* n, int x, int y, class TDrawArea* area, unsigned char vis);
     void Tick_5248F0();
     void Clear_5249A0();
+    void Save_5249E0(int fd);
+    void Load_524AB0(int fd);
     void Play_524F30(T524Node* n);
 };

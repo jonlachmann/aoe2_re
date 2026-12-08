@@ -1,0 +1,391 @@
+#include "C_vt6244B8.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include "game/C_global_66451C.hpp"   // g_664520
+#include <string.h>
+
+extern "C" void __cdecl sub_5F90B0(void* p);                // free
+extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // _strnicmp
+
+#define PROF6244B8 ((T6244B8Prof*)g_6645c4->field_1C)
+
+// 0x4D53F0 — the campaign selection screen constructor ("Campaign Selection
+// Screen", vtable 0x6244B8). Written as the ctor of an address-suffixed view
+// over a local screen base (ctor 0x4B9B30 / dtor 0x4B9B50 = EH state 0), like
+// 0x4EB4B0. Builds the title, the player and campaign lists with scroll bars
+// and labels, the difficulty drop-down (0..4, default 3), the OK/Cancel and
+// the hidden extra button, links the tab ring and fills both lists.
+extern char g_vt_6244B8;
+class P4D53F0 {                   // created child panels (panel base slots)
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04();
+    virtual void slot_05(int active);                                   // +0x14
+    virtual void slot_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                         int a8, int a9, int a10, int a11, int a12, int a13); // +0x18
+    virtual void s07(); virtual void s08(); virtual void s09(); virtual void s10();
+    virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
+    virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
+    virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22();
+    virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
+    virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30();
+    virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34();
+    virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38();
+    virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42();
+    virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46();
+    virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50();
+    virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54();
+    virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58();
+    virtual void s59(); virtual void s60(); virtual void s61();
+    virtual void slot_62(int text);                                     // +0xF8
+    void M_4B2AD0();
+    int M_4B2940(int text, int value);
+    int M_4B2A10(int v);
+    void M_4B2810(int v);
+    char pad_04[0x174 - 4];
+    int field_174;                // +0x174 (list) bulk-add flag
+    char pad_178[0x2a8 - 0x178];
+    int field_2a8;                // +0x2A8 (button)
+    int field_2ac;
+    int field_2b0;
+    int field_2b4;
+};
+class TScr4D53F0 {
+public:
+    TScr4D53F0(char* name);       // 0x4B9B30
+    ~TScr4D53F0();                // 0x4B9B50
+    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    void SetupShadowArea_4A2D50(int force);
+    void SetF8_4A3410(int a, int b);
+    int M_4A4570(void* parent, P4D53F0** out, int id, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);
+    int M_4A5230(void* parent, P4D53F0** out, int x, int y, int w, int h, int font);
+    int M_4A55F0(P4D53F0** out, P4D53F0* list, int w);
+    int M_4A4ED0(void* parent, P4D53F0** out, int a3, int a4, int x, int y, int w,
+                 int h, int font);
+    int M_4A3D40(void* parent, P4D53F0** out, int id, int a4, int x, int y, int w,
+                 int h, int a9, int a10, int a11);
+    void M_4A1FF0(P4D53F0** list, int n);
+    void M_4A1DD0(P4D53F0* p);
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x7e4 - 0xe0];
+};
+class C_vt6244B8_4D53F0 : public TScr4D53F0 {
+public:
+    C_vt6244B8_4D53F0();
+    void M_4D58B0();
+    void FillPlayers_4D5C20();
+    void FillCampaigns_4D5D40();
+    P4D53F0* field_7e4;           // +0x7E4
+    int field_7e8, field_7ec, field_7f0, field_7f4;
+    P4D53F0* field_7f8;           // +0x7F8
+    P4D53F0* field_7fc;           // +0x7FC
+    P4D53F0* field_800;           // +0x800
+    int field_804, field_808, field_80c, field_810;
+    P4D53F0* field_814;           // +0x814
+    P4D53F0* field_818;           // +0x818
+    P4D53F0* field_81c;           // +0x81C
+    P4D53F0* field_820;           // +0x820
+    P4D53F0* field_824;           // +0x824
+    P4D53F0* field_828;           // +0x828
+    P4D53F0* field_82c;           // +0x82C
+    P4D53F0* field_830;           // +0x830
+    int field_834;                // +0x834
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D53F0)
+C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
+{
+    P4D53F0* tab[5];
+    int d;
+    int dd;
+    P4D53F0* b;
+
+    *(void**)this = &g_vt_6244B8;
+    g_6645c4->M_421A50();
+    M_4D58B0();
+    dd = g_6645c4->field_6c;
+    if (!M_4B9B60(dd, "scr2", 0xc384, 1))
+    {
+        field_dc = 1;
+        return;
+    }
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    SetupShadowArea_4A2D50(0);
+    SetF8_4A3410(0x280, 0x1e0);
+    if (!M_4A4570(this, &field_7e4, 0x2bcd, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
+        return;
+    field_7e8 = 0x46;
+    field_7ec = 0x46;
+    field_7f0 = 0x1f4;
+    field_7f4 = 0x82;
+    if (!M_4A5230(this, &field_7fc, field_7e8, field_7ec, field_7f0, field_7f4, 0xb))
+        return;
+    if (!M_4A55F0(&field_800, field_7fc, 0x14))
+        return;
+    if (!M_4A4570(this, &field_7f8, 0x2bce, field_7e8 + 2, field_7ec - 0x14, 0xc8, 0x14,
+                  4, 0, 0, 0))
+        return;
+    field_7fc->slot_62(0x2b5d);
+    field_804 = 0x46;
+    field_808 = field_7ec + field_7f4 + 0x1e;
+    field_80c = 0x1f4;
+    field_810 = 0x82;
+    if (!M_4A5230(this, &field_818, field_804, field_808, field_80c, field_810, 0xb))
+        return;
+    if (!M_4A55F0(&field_81c, field_818, 0x14))
+        return;
+    if (!M_4A4570(this, &field_814, 0x25fe, field_804 + 2, field_808 - 0x14, 0xc8, 0x14,
+                  4, 0, 0, 0))
+        return;
+    field_818->field_174 = 0;
+    if (!M_4A4570(this, &field_820, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
+        return;
+    if (!M_4A4ED0(this, &field_824, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
+        return;
+    field_824->M_4B2AD0();
+    field_824->M_4B2940(0x2bd4, 4);
+    field_824->M_4B2940(0x2bd3, 3);
+    field_824->M_4B2940(0x2bd2, 2);
+    field_824->M_4B2940(0x2bd1, 1);
+    field_824->M_4B2940(0x2bd0, 0);
+    d = g_6645c4->Get_422320();
+    if (d < 0 || d > 4)
+    {
+        d = 3;
+        g_6645c4->Set_422330(d);
+    }
+    g_6645c4->Set9BE_421C20(d);
+    field_824->M_4B2810(field_824->M_4B2A10(d));
+    if (!M_4A3D40(this, &field_828, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+        return;
+    if (!M_4A3D40(this, &field_82c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+        return;
+    b = field_82c;
+    b->field_2a8 = 0x1b;
+    b->field_2ac = 0;
+    b->field_2b0 = 0;
+    b->field_2b4 = 0;
+    if (!M_4A3D40(this, &field_830, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+        return;
+    field_830->slot_05(1);
+    field_830->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    tab[0] = field_7fc;
+    tab[1] = field_818;
+    tab[2] = field_824;
+    tab[3] = field_828;
+    tab[4] = field_82c;
+    M_4A1FF0(tab, 5);
+    M_4A1DD0(field_828);
+    FillPlayers_4D5C20();
+    FillCampaigns_4D5D40();
+    M_4A1DD0(field_7fc);
+    field_834 = 1;
+}
+#endif
+
+// 0x4D5920 — campaign selection screen destructor: release the child panels
+// (0x4A2120 on +0x7E4..+0x830), then the screen base dtor 0x4B9B50. Written
+// as an address-suffixed dtor view over a local vptr-carrying screen base
+// (like 0x503E00) so the vtable and EH-state stores are compiler-emitted.
+class B4D5920 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4D5920();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x7e4 - 4];
+};
+class C_vt6244B8_4D5920 : public B4D5920 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt6244B8_4D5920();
+    void* field_7e4;              // +0x7E4
+    int field_7e8[4];             // +0x7E8
+    void* field_7f8;              // +0x7F8
+    void* field_7fc;              // +0x7FC
+    void* field_800;              // +0x800
+    int field_804[4];             // +0x804
+    void* field_814;              // +0x814
+    void* field_818;              // +0x818
+    void* field_81c;              // +0x81C
+    void* field_820;              // +0x820
+    void* field_824;              // +0x824
+    void* field_828;              // +0x828
+    void* field_82c;              // +0x82C
+    void* field_830;              // +0x830
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D5920)
+C_vt6244B8_4D5920::~C_vt6244B8_4D5920()
+{
+    Destroy_4A2120(&field_7e4);
+    Destroy_4A2120(&field_7f8);
+    Destroy_4A2120(&field_7fc);
+    Destroy_4A2120(&field_800);
+    Destroy_4A2120(&field_814);
+    Destroy_4A2120(&field_818);
+    Destroy_4A2120(&field_81c);
+    Destroy_4A2120(&field_820);
+    Destroy_4A2120(&field_824);
+    Destroy_4A2120(&field_828);
+    Destroy_4A2120(&field_82c);
+    Destroy_4A2120(&field_830);
+}
+#endif
+
+// 0x4D5C20 — fill the player list from the profile's names (the bare "cam"
+// entry skipped) and select the current player.
+MATCH_FUNC(0x4D5C20)
+void C_vt6244B8::FillPlayers_4D5C20()
+{
+    char** names;
+    int sel;
+    int n;
+    int i;
+
+    field_7fc->M_4BD5E0();
+    n = PROF6244B8->GetPlayers(&names, &sel);
+    if (n != 0)
+    {
+        field_7fc->field_174 = 1;
+        for (i = 0; i < n; i++)
+        {
+            if (sub_5FF7F0(names[i], "cam", 3) != 0 || strlen(names[i]) != 4)
+                field_7fc->Other_4BCF90((int)names[i], i, 0);
+        }
+        field_7fc->M_4BCEB0(field_7fc->M_4BD400(sel));
+        for (i = 0; i < n; i++)
+            sub_5F90B0(names[i]);
+        sub_5F90B0(names);
+        if (field_7fc->M_4BD3E0() != -1)
+        {
+            T6244B8Prof* prof = PROF6244B8;
+            prof->M_464DB0(field_7fc->M_4BD5A0());
+        }
+    }
+}
+
+// 0x4D5D40 — fill the campaign list from the profile and select the current
+// campaign.
+MATCH_FUNC(0x4D5D40)
+void C_vt6244B8::FillCampaigns_4D5D40()
+{
+    char** names;
+    int sel;
+    int n;
+    int i;
+
+    field_818->M_4BD5E0();
+    n = PROF6244B8->GetCampaigns(&names, &sel);
+    if (n != 0)
+    {
+        for (i = 0; i < n; i++)
+            field_818->Other_4BCF90((int)names[i], i, 0);
+        field_818->M_4BCEB0(field_818->M_4BD400(sel));
+        for (i = 0; i < n; i++)
+            sub_5F90B0(names[i]);
+        sub_5F90B0(names);
+        field_818->Hook_4B60B0(7, 0, 1);
+    }
+}
+
+// Scenario header returned by the app's 0x41CB00 (player slot queries).
+class T4D5E00Saved {
+public:
+    virtual void s00();
+    virtual void Destroy_04(int flags);                       // +0x04
+    int M_4CED80(int slot);       // slot is the human player
+    int M_4CEDC0(int slot);       // slot is used
+};
+
+// 0x4D5E00 — start the selected campaign: select it in the profile, reset the
+// game options (difficulty from +0x824), load the scenario header and assign
+// the used slots in order (the human slot first), set the comm player kinds
+// and start the game (0x5B7BC0); message box on failure.
+MATCH_FUNC(0x4D5E00)
+void C_vt6244B8::Start_4D5E00()
+{
+    T4D5E00Saved* sc;
+    int count;
+    int i;
+    int human;
+    int humanCol;
+
+    if (field_818->M_4BD3E0() == -1)
+        return;
+    T6244B8Prof* prof = PROF6244B8;
+    prof->M_464DE0(field_818->M_4BD3E0(), 0);
+    g_6645c4->Set928_421A60(1);
+    g_6645c4->Set9D4_421AB0(1);
+    g_6645c4->Set9D8_421AC0(0);
+    g_6645c4->Set_5BAF70(0, 0);
+    g_6645c4->Set9BE_421C20(field_824->M_4B2A90());
+    g_6645c4->Set_422330(field_824->M_4B2A90());
+    g_6645c4->SetByte_5BB1E0(0);
+    g_6645c4->SetByte_5BB210(0);
+    g_6645c4->SetInt_5BAF20(1);
+    g_6645c4->SetInt_5BAF40(1);
+    g_6645c4->SetInt_5BAD60(0);
+    g_6645c4->Set9B1_421B70(1);
+    g_6645c4->Set9AE_421B40(1);
+    g_6645c4->SetByte_5BB190(0);
+    g_6645c4->SetByte_5BB180(0);
+    g_6645c4->SetByte_5BB170(1);
+    g_6645c4->SetByte_5BB1A0(0);
+    g_6645c4->SetInt_5BB1B0(0);
+    g_6645c4->SetInt_5BB1C0(0);
+    g_6645c4->SetByte_5BB1D0(0);
+    g_6645c4->SetByte_5BB200(0x4b);
+    human = -1;
+    humanCol = 0;
+    sc = (T4D5E00Saved*)g_6645c4->M_41CB00(0, 1);
+    if (!sc)
+    {
+        M_4A5CE0(0x9ca, 0, 0x1c2, 0x64, 1);
+        return;
+    }
+    count = 0;
+    for (i = 0; i < 9; i++)
+    {
+        if (sc->M_4CEDC0(i))
+        {
+            g_6645c4->SetInt_5BAFD0(count, i);
+            g_6645c4->Set_5BB000(count, i + 1);
+            g_6645c4->Set_421C30(count, 1);
+            count++;
+            if (human == -1 && sc->M_4CED80(i) == 1)
+            {
+                human = i;
+                humanCol = i + 1;
+            }
+        }
+    }
+    sc->Destroy_04(1);
+    if (count == 0)
+        return;
+    g_6645c4->Set9B3_421B90(count);
+    if (human != -1)
+    {
+        for (i = 1; i < count; i++)
+        {
+            if (g_6645c4->Get_5BAFC0(i) == human)
+            {
+                g_6645c4->SetInt_5BAFD0(i, g_6645c4->Get_5BAFC0(0));
+                g_6645c4->Set_5BB000(i, g_6645c4->Get_5BAFF0(0));
+                break;
+            }
+        }
+        g_6645c4->SetInt_5BAFD0(0, human);
+        g_6645c4->Set_5BB000(0, humanCol);
+    }
+    g_664520->M_42D5B0(1, 2);
+    for (i = 1; i < count; i++)
+        g_664520->M_42D5B0(i + 1, 4);
+    for (i = count; i < 9; i++)
+        g_664520->M_42D5B0(i + 1, 0);
+    if (!g_6645c4->M_5B7BC0(0))
+        M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
+}

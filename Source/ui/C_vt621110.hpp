@@ -9,6 +9,7 @@ struct S47A080Obj;
 struct S47A080Player;
 struct S4778C0Arg;
 struct S47ADB0Arg;
+struct S47A930Arg;
 class C_cluster_51FB60;
 class S4779C8 {
 public:
@@ -84,6 +85,7 @@ public:
     void Vt_477C00(float v, char id);
     void Vt_477C30(float v, char id);
     int Vt_477A40(float a, float b);
+    char M_47A930(float* px, float* py, S47A930Arg* arg, char flag);
     void Vt_477C90(int stream);
     void* Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4);
     void* Vt_477AE0();

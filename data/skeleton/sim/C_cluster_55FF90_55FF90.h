@@ -6,9 +6,9 @@
 
 class C_cluster_55FF90 {
 public:
-    void method_000();  // sub_55FF90 [lifted]
-    void method_001();  // sub_5603F0 [lifted]
-    void method_002();  // sub_560430 [lifted]
-    void method_003();  // sub_560520 [lifted]
+    void method_000();  // sub_55FF90 [matched] — Source/sim/C_cluster_55FA40.cpp
+    void method_001();  // sub_5603F0 [matched] — Source/sim/C_cluster_55FA40.cpp
+    void method_002();  // sub_560430 [matched] — Source/sim/C_cluster_55FA40.cpp
+    void method_003();  // sub_560520 [matched] — Source/sim/C_cluster_55FA40.cpp
     void method_004();  // sub_560590 [matched] — Source/sim/C_cluster_55FF90.cpp
 };

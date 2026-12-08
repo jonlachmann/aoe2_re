@@ -59,8 +59,9 @@ public:
                         int h, int font, int id);              // +0x10C (0x4A4010)
     virtual void slot_68();
     virtual void slot_69();
-    virtual void slot_70();
-    virtual void slot_71(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    virtual int slot_70(int a1, void* out, int a3, int a4, int x, int y, int w,
+                        int h, int* fonts, int a10, int a11, int a12, int a13); // +0x118 (0x4A4890)
+    virtual int slot_71(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int* a8, int a9, int a10, int a11, int c1, int c2);
     virtual int slot_72(C_vt621F6C* parent, void* out, int text, int x, int y,
                         int w, int h, int a8, int a9, int a10, int a11); // +0x120 (0x4A4570)
@@ -158,6 +159,20 @@ public:
                  int font, int id);
     int M_4A4600(int parent, T4A4600Txt** out, int text, int x, int y, int w,
                  int h, int* fonts, int a9, int a10, int a11, int a12, int a13);
+    int M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6, int a7,
+                 int* a8, int a9, int a10, int a11, int a12, int a13); // slot +0x114
+    int M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x, int y, int w,
+                 int h, int* fonts, int a10, int a11, int a12, int a13); // slot +0x118
+    int M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y, int w,
+                 int h, int font, int a10, int a11);  // slot +0x124
+    int M_4A4B20(int a1, class T4A4B20Txt** out, int a3, int a4, int a5,
+                 int x, int y, int w, int h, int font); // slot +0x12C
+    int M_4A57B0(int a1, class T4A57B0Scroll** out, int a3, int a4, int a5,
+                 int x, int y, int w, int h);         // slot +0x148
+    int M_4A5920(int a1, class T4A5920Ctl** out, int a3, int a4, int x, int y,
+                 int w, int h, int a9, int a10, int a11, int a12, int a13); // slot +0x150
+    int M_4A5A60(int a1, class T4A5920Ctl** out, int a3, int x, int y, int w,
+                 int h, int a8, int a9, int a10, int a11, int a12); // slot +0x14C
     int M_4A5230(int parent, T4A5230Lst** out, int x, int y, int w, int h,
                  int font);
     void LoadButtonShape_4A3A50(char* name, int id);
