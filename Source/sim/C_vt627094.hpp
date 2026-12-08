@@ -285,6 +285,7 @@ public:
     void UpdateDamage_529870();
     void Set_52C120();
     float SetLocation_529E50(float x, float y, float z);
+    void Detach_52AF90(C_vt627094* o);
     int Explore_52AFE0(T627094Owner* o, char area, int r, int d);
     void Unexplore_52B110(T627094Owner* o, char area, int r, int d);
     void M_52B400(int a, int b, int c);

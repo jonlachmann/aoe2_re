@@ -731,6 +731,15 @@ void C_vt627094::SetState_52AC50(unsigned char s)
         Other_52C190(0);
 }
 
+// 0x52AF90 — detach o from this object's +0x24 attached list and clear its
+// +0x20 owner link.
+MATCH_FUNC(0x52AF90)
+void C_vt627094::Detach_52AF90(C_vt627094* o)
+{
+    field_24->Remove_49AE60(o);
+    o->field_20 = 0;
+}
+
 MATCH_FUNC(0x52AFE0)
 int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 {
