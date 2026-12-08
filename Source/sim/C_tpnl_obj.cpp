@@ -68,6 +68,16 @@ void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 #endif
 }
 
+// 0x5A7920 — store the mode byte +0x864, refresh the object panel, then ask
+// the base panel to set redraw through slot_08 (+0x20 vtable) with 1.
+MATCH_FUNC(0x5A7920)
+void C_tpnl_obj::M_5A7920(int a)
+{
+    b864 = (char)a;
+    Refresh_5AB490();
+    slot_08(1);
+}
+
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {

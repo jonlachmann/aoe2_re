@@ -22,7 +22,11 @@ extern char* g_741F70;
 extern "C" int __cdecl sub_551480(int idx, void* cb);
 // WIP plateau: only block placement differs (original merged return-0 block sits
 // between the row-null test and the success arm; ours places it after success).
-// Tried ==0/!r/if-else/ternary/combined-OR/goto-ok; VC6 keeps ours layout.
+// Tried ==0/!r/if-else/ternary/combined-OR/goto-ok/succeeded-first; VC6 keeps ours
+// layout. Also tried: split range returns (gives correct `jne success` polarity but
+// no merge, 96 bytes), local ok/char/bool copies, nested positive-if, plain bool
+// return. Remaining diff: `jge/jl -> 0x3b` + `jne 0x3e` (orig) vs `-> 0x4b` +
+// `je 0x4b` with success first, zero tail last; only the shared zero block home.
 WIP_FUNC(0x554FC0)
 extern "C" int __cdecl sub_554FC0(int a1)
 {

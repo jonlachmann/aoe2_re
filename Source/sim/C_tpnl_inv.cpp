@@ -83,6 +83,8 @@ public:
     char pad_13e[0x190 - 0x13e];
     void* field_190;               // +0x190 row-draw object (0x51EFF0)
     void Base_4A1160();
+    void M_5A70E0(void* p);
+    void M_5A72E0(unsigned int a1, char a2);
     void Refresh_5A7100();
     void M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
     void Draw_5A6B60();
@@ -323,6 +325,16 @@ int C_tpnl_inv::HandleIdle_5A6F90()
 #endif
 }
 
+// 0x5A70E0 — set the tracked player at +0xFC, refresh the cached resource
+// values, then ask the base panel to redraw through v_020 (+0x20 vtable).
+MATCH_FUNC(0x5A70E0)
+void C_tpnl_inv::M_5A70E0(void* p)
+{
+    field_fc = (C_tpnl_inv_Player*)p;
+    Refresh_5A7100();
+    v_020(1);
+}
+
 // 0x5A7100 — refresh the cached resource values: re-read the player's +0xA8
 // resource record seven times (the binary keeps each reload, no cached base)
 // into +0x100..+0x118; no player clears the path.
@@ -338,4 +350,37 @@ void C_tpnl_inv::Refresh_5A7100()
     field_110 = field_fc->field_a8->field_e0;
     field_114 = field_fc->field_a8->field_2c;
     field_118 = field_fc->field_a8->field_10;
+}
+
+// 0x5A72E0 — toggle one of the seven +0x130 row flags: no-op when the byte
+// already matches; otherwise set the flag, recompute blink_13c (1 when the new
+// value is on or any other row is on, else 0) and ask redraw through v_020.
+// WIP: 112 vs 94 bytes; only register rotation/scheduling differs. Original keeps
+// idx in eax, loads a2 (`mov al,[esp+0xc]`) only after the lea of the flag address,
+// old byte in bl/dx=1; ours preloads a2 into dl and folds the store address into
+// `[eax+ecx+0x130]`. Tried: direct indexing, pointer local + red local, v0 char,
+// single shared call at end. Remaining: early a2 load + addr lea vs folded store.
+WIP_FUNC(0x5A72E0)
+void C_tpnl_inv::M_5A72E0(unsigned int a1, char a2)
+{
+    unsigned int i0 = a1 & 0xff;
+    unsigned char v0 = row_on_130[i0];
+    if (v0 == (unsigned char)a2)
+        return;
+    unsigned char* p = &row_on_130[i0];
+    *p = (unsigned char)a2;
+    int red = 1;
+    if (a2 != 0) {
+        field_13c = (char)red;
+        v_020(red);
+    } else {
+        field_13c = 0;
+        int i;
+        for (i = 0; i < 7; i++)
+            if (row_on_130[i] != 0)
+                break;
+        if (i < 7)
+            field_13c = (char)red;
+        v_020(red);
+    }
 }

@@ -434,6 +434,7 @@ public:
     void M_5A7870(O5AADPlr* p);
     int M_524300(int a1, int a2, int a3, int a4);  // 0x524300 call 4A1CD0, return 1
     void SetObj_5A78A0(O5AADObj* o);
+    void M_5A7920(int a);
     void Refresh_5AB490();
     int HandleIdle_5AAD10();
     int M_5AB7C0(int a1, int a2, int a3, int a4);
