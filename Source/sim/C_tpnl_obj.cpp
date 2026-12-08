@@ -1,9 +1,26 @@
 // C_tpnl_obj bodies, moved out of sim/free_sim.cpp (cycle 54).
 #include "C_tpnl_obj.hpp"
+#include "matched_mem.h"
 
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
+
+// 0x524300 — call the idle bookkeeping helper 0x4A1CD0 on this, then (the
+// original keeps a dead read of the comm object's +0x1D8) return 1.
+// WIP: /O2 folds the dead +0x1D8 load away here (ours 16 vs 24 bytes);
+// comma-expression/void forms still fold; needs a form that keeps the load.
+class S4A1CD0Fwd {
+public:
+    void M_4A1CD0();
+};
+WIP_FUNC(0x524300)
+int C_tpnl_obj::M_524300(int a1, int a2, int a3, int a4)
+{
+    (void)a1; (void)a2; (void)a3; (void)a4;
+    ((S4A1CD0Fwd*)this)->M_4A1CD0();
+    return (*(int*)((char*)*(int*)ADDR(0x6645c4) + 0x1d8), 1);
+}
 
 // WIP: everything matches up to the unit (+0x854 type 0x50) section. There the
 // original keeps `u = f854` as a separate variable (`mov edi,eax` after the

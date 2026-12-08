@@ -432,6 +432,7 @@ public:
     float f960; // 0x960
     short w964; // 0x964
     void M_5A7870(O5AADPlr* p);
+    int M_524300(int a1, int a2, int a3, int a4);  // 0x524300 call 4A1CD0, return 1
     void SetObj_5A78A0(O5AADObj* o);
     void Refresh_5AB490();
     int HandleIdle_5AAD10();
