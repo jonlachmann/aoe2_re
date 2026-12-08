@@ -4,6 +4,7 @@
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 class Td56c4f0 {
 public:
@@ -39,6 +40,14 @@ void C_vt629AB0::Init_56C4F0()
 {
     *(int*)((char*)this) = 0x629ab0;
     ((T4114F0*)this)->Init_4114F0();
+}
+
+// 0x56C500 — save the resource count +0xF4 as one 4-byte field and return 1.
+MATCH_FUNC(0x56C500)
+int C_vt629AB0::Save_56C500(int fd)
+{
+    sub_4BEBD0(fd, (char*)this + 0xf4, 4);
+    return 1;
 }
 
 // 0x56C560 — 1 if cost has one entry per resource and the AI player's

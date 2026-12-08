@@ -43,3 +43,15 @@ int C_vt625DA4::Set_503310(int a, int b, int c, int d, int e)
     *(int*)((char*)this + 0xafc) = 1;
     return 1;
 }
+
+// 0x501960 — forward the four args to the panel action handler 0x4A6360 on
+// the same `this` (ecx passes through; the callee pops the 0x10 args).
+class S4A6360Fwd {
+public:
+    int M_4A6360(int a1, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x501960)
+int C_vt625DA4::M_501960(int a1, int a2, int a3, int a4)
+{
+    return ((S4A6360Fwd*)this)->M_4A6360(a1, a2, a3, a4);
+}

@@ -12,4 +12,5 @@ public:
 
     int Set_501980(int a2, int a3, int a4, int a5, int a6);
     int Set_503310(int a, int b, int c, int d, int e);
+    int M_501960(int a1, int a2, int a3, int a4);  // 0x501960 forwards to 4A6360
 };

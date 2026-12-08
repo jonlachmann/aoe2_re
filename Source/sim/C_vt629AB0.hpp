@@ -34,5 +34,6 @@ public:
 
     C_vt629AB0* Init_56C410(int a1, int a2, int count, int a4, int a5, int a6);
     void Init_56C4F0();
+    int Save_56C500(int fd);            // 0x56C500 writes the +0xF4 resource count
     int CanAfford_56C560(Res629AB0* cost);
 };
