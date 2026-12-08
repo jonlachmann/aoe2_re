@@ -44,5 +44,5 @@ public:
     void method_035();  // sub_53BD10 [matched] — Source/game/C_global_6645C4.cpp
     void method_036();  // sub_54F0D0 [lifted]
     void method_037();  // sub_5B4AE0 [lifted]
-    void method_038();  // sub_5EA3A0 [matched] — Source/engine-late/C_view.cpp
+    void method_038();  // sub_5EA3A0 [matched] — Source/engine-late/C_vt62D238.cpp
 };

@@ -1,7 +1,7 @@
 // T51E7F0Entry — the 0x1C-byte SLP shape object (RGE "TShape"): built by
 // 0x51E7F0 (here both as the ctor and as the matched M_51E7F0 body in
-// sim/free_sim.cpp), released by 0x51EAE0; 0x51EB90 frame rect (ui/free_ui.cpp),
-// 0x51EC30 hit test and 0x51EFF0 draw (sim/free_sim.cpp). One shared
+// ui/T51E7F0Entry.cpp), released by 0x51EAE0; 0x51EB90 frame rect (ui/free_ui.cpp),
+// 0x51EC30 hit test and 0x51EFF0 draw (ui/T51E7F0Entry.cpp). One shared
 // declaration for the panel picture/background/button-state/list shapes, the
 // mouse pointer and the sim-side users.
 #pragma once
@@ -10,7 +10,7 @@
 
 class TDrawArea;
 class TField20Obj;
-struct TShapeSrc51E9E0;   // 0x51E9E0 source image (sim/free_sim.cpp)
+struct TShapeSrc51E9E0;   // 0x51E9E0 source image (ui/T51E7F0Entry.cpp)
 
 // One 0x20-byte shape frame row of the +0x10 table (row 0 is the file header).
 struct TShapeRow {

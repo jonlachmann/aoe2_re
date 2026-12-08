@@ -1,4 +1,4 @@
-// V5D_View — shared declaration (identical copies were in engine-late/C_cluster_5D3A00.cpp, engine-late/free_engine-late.cpp)
+// V5D_View — local view of the C_view (0x62CC3C) used only by 0x5D6B70 in engine-late/C_cluster_5D3A00.cpp (0x5D8280/0x5D8340/0x5D8B30 are ported C_view methods)
 #pragma once
 #include "engine-late/V5D_AnimNode.hpp"
 #include "engine-late/V5D_Clip.hpp"
@@ -116,15 +116,11 @@ public:
     void Tick_5D3A00();
     void Flush_5D45E0(int all);
     int Shape_5D8990(int c, int r, int w, int h, int mask, int kind);
-    int DrawTerrain_5D8B30(V5D_Tile* t, unsigned char terrain, int x, int y, int c, int r,
-                           unsigned char vis, int a8, int a9);
     void Redraw_5DB200();
     int Mouse_5D95E0(int* pt, int dx, int dy);
     int Tile_5D9680(int x, int y, int* a3, int* a4);
     char Pick_5E1A50(int a1, int a2, int x, int y, V5D_Pick* out, int a6, int a7);
     int Find_5DA140(V5D_List* l, int x, int y, int a4, int a5, int* out);
-    void Draw_5D8340(V5D_Node* n, V5D_Clip* clip);
-    void Post_5D8280();
     void Draw_5D8650(V5D_Node* n, V5D_DrawArea* da);
     void Blend_5D3170(V5D_Pic* dst, int a2, V5D_Pic* pa, int fa, V5D_Pic* pb, int fb, int bits, int bl, int ph);
     void Blend_5D3320(V5D_Pic* dst, int a2, V5D_Pic* pa, int fa, V5D_Pic* pb, int fb, int bits, int bl, int ph);

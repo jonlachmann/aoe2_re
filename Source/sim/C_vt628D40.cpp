@@ -92,3 +92,11 @@ int C_vt628D40::Value_547F20()
         return t->f40;
     return unit_08->master_08->f18;
 }
+
+// 0x548110 — set the +0x40 value (caller 0x5A5883 finds the unit's code-0x83
+// action through 0x406180, then stores it).
+MATCH_FUNC(0x548110)
+void C_vt628D40::SetInt_548110(int v)
+{
+    *(int*)((char*)this + 0x40) = v;
+}

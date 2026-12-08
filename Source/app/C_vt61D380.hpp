@@ -17,6 +17,13 @@ public:
     int field_7c;                 // +0x7C
 
     void Init_40B5E0();
+    int Get_40B630();               // +0x78
+    int Get_40B640();               // +0x7C
+    void SetInt_40B650(int v);      // +0x74
+    void SetInt_40B660(int v);      // +0x78
+    void Inc_40B670();              // ++(+0x7C)
+    void M_40B680();                // --(+0x7C), clamped at 0
+    void SetInt_40B6A0(int v);      // +0x7C
     C_vt61D380* Init_40B4F0();      // 0x40B4F0 default ctor
     C_vt61D380* Init_40B540(float x, float y, float z, int a4, int a5, int a6, int a7, char* name);
 };

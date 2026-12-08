@@ -107,6 +107,26 @@ public:
 };
 struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0x1050
 
+// 0x5C8770 — scalar deleting destructor of the tribe world (vtable 0x62C9CC):
+// run 0x5C8790, free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class Td5c8790 {
+public:
+    void Other_5c8790();
+};
+class Sd5C8770 {
+public:
+    Sd5C8770* D_5C8770(int flags);
+};
+MATCH_FUNC(0x5C8770)
+Sd5C8770* Sd5C8770::D_5C8770(int flags)
+{
+    ((Td5c8790*)this)->Other_5c8790();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x5C8790 — destructor: free the script, +0x1F4, +0x298, +0x29C and
 // +0x2A0 objects, then the base world destructor 0x5E2CF0.
 // The destructor symbol carries the address in its class name; the base
@@ -851,6 +871,265 @@ char C_TribeWorld::Start_5CC840(int a1, int a2)
 #else
     return 0;
 #endif
+}
+
+// 0x5CC990 — C_vt62C9CC slot +0xDC (world update): score-timer victory for
+// game type 2, then per-team relic/wonder countdowns (+0x204 / +0x208), then
+// the base world update 0x5E68E0.
+struct Fg5CCScore {
+    int Get_4A2060();
+};
+
+struct Fg5CCPlayer {
+    char pad_00[0x84];
+    Fg5CCScore* field_84;         // +0x84
+    char pad_88[0x9c - 0x88];
+    int field_9c;                 // +0x9C player id
+    char pad_a0[0xa2 - 0xa0];
+    char field_a2;                // +0xA2
+    char pad_a3[0xa8 - 0xa3];
+    float* field_a8;              // +0xA8 attribute table
+    char pad_ac[0x154 - 0xac];
+    char field_154;               // +0x154 alive
+    char pad_155[0x166c - 0x155];
+    float field_166c;             // +0x166C
+    float field_1670;             // +0x1670
+    void M_4ACBC0();
+    char M_4AD440(int index);
+};
+
+
+struct Fg5CCWorldBase {
+    char M_5E68E0();
+};
+
+struct Fg5CCWorld : Fg5CCWorldBase {
+    char pad_00[0x29];
+    char field_29;                // +0x29
+    char field_2a;                // +0x2A
+    char pad_2b[0x48 - 0x2b];
+    short field_48;               // +0x48 player count
+    char pad_4a[0x4c - 0x4a];
+    Fg5CCPlayer** field_4c;       // +0x4C players
+    char pad_50[0xa8 - 0x50];
+    float field_a8;               // +0xA8 tick length
+    char pad_ac[0x200 - 0xac];
+    int field_200;                // +0x200
+    int field_204;                // +0x204
+    int field_208;                // +0x208
+    char field_20c;               // +0x20C
+    char pad_20d[0x210 - 0x20d];
+    float field_210;              // +0x210
+    char pad_214[0x288 - 0x214];
+    char field_288;
+    char field_289;
+    char field_28a;
+    char pad_28b[0x294 - 0x28b];
+    char field_294;
+    char field_295;
+    char Update_5CC990();
+};
+
+MATCH_FUNC(0x5CC990)
+char Fg5CCWorld::Update_5CC990()
+{
+    int i;
+    int j;
+    int k;
+    int count;
+    int teamCount;
+    float v;
+    int sum;
+    int teamOf[9];
+    int counts[9];
+    Fg5CCPlayer* teams[9][9];
+
+    if (!field_29) {
+        if (field_200 == 2 && field_20c) {
+            if (field_210 < 1000.0f && !field_295) {
+                g_6645c4->Notify_40(0x8f, -1, 1000, 0, 0);
+                field_295 = 1;
+            }
+            if (field_210 < 500.0f && !field_294) {
+                g_6645c4->Notify_40(0x90, -1, 500, 0, 0);
+                field_294 = 1;
+            }
+            if (!(field_210 < 1.0f)) {
+                field_210 -= field_a8 + field_a8;
+                if (field_210 < 1.0f) {
+                    for (i = 0; i < 9; i++)
+                        teamOf[i] = -1;
+                    for (i = 1; i < field_48; i++) {
+                        teamOf[i] = field_4c[i]->field_84->Get_4A2060();
+                        count = 1;
+                        if (field_4c[i]->field_154) {
+                            for (j = 1; j < field_48; j++) {
+                                if (j != i && !field_4c[i]->M_4AD440(j) && !field_4c[j]->M_4AD440(i)
+                                    && field_4c[j]->field_154) {
+                                    teamOf[i] += field_4c[j]->field_84->Get_4A2060();
+                                    count++;
+                                }
+                            }
+                        }
+                        teamOf[i] /= count;
+                    }
+                    Fg5CCPlayer* best = 0;
+                    int bestScore = -1;
+                    for (i = 1; i < field_48; i++) {
+                        if (teamOf[i] > bestScore) {
+                            best = field_4c[i];
+                            bestScore = teamOf[i];
+                        }
+                    }
+                    if (best) {
+                        best->M_4ACBC0();
+                        field_2a = 0x67;
+                    }
+                }
+            }
+        }
+
+        if (field_204 > 0 || field_208 > 0) {
+            int n = field_48;
+            for (k = 0; k < n; k++) {
+                teamOf[k] = -1;
+                counts[k] = 0;
+            }
+            teamCount = 0;
+            for (i = 1; i < n; i++) {
+                if (teamOf[i] == -1) {
+                    teamOf[i] = teamCount;
+                    teams[teamCount][counts[teamCount]++] = field_4c[i];
+                    if (field_4c[i]->field_154) {
+                        for (j = 1; j < field_48; j++) {
+                            if (teamOf[j] == -1 && field_4c[j]->field_154 && !field_4c[i]->M_4AD440(j)
+                                && !field_4c[j]->M_4AD440(i)) {
+                                teamOf[j] = teamCount;
+                                teams[teamCount][counts[teamCount]++] = field_4c[j];
+                            }
+                        }
+                    }
+                    teamCount++;
+                }
+                n = field_48;
+            }
+
+            if (field_204 > 0 && teamCount > 0) {
+                for (i = 0; i < teamCount; i++) {
+                    sum = 0;
+                    count = counts[i];
+                    for (k = 0; k < count; k++) {
+                        if (!teams[i][k]->field_a2)
+                            sum += (int)teams[i][k]->field_a8[7];
+                    }
+                    if (sum == field_204) {
+                        Fg5CCPlayer* lead = teams[i][0];
+                        v = lead->field_1670;
+                        if (v == -1.0f) {
+                            for (k = 0; k < count; k++)
+                                teams[i][k]->field_a8[0xdc / 4] = 1.0f;
+                            if (field_200 == 0) {
+                                field_288 = 0;
+                                field_289 = 0;
+                                field_28a = 1;
+                                float t;
+                                switch (g_6645c4->Get_5BAD70()) {
+                                case 0:
+                                case 1:
+                                case 2:
+                                    t = 2000.0f;
+                                    break;
+                                case 4:
+                                    t = 3500.0f;
+                                    break;
+                                case 5:
+                                    t = 4000.0f;
+                                    break;
+                                default:
+                                    t = 3000.0f;
+                                    break;
+                                }
+                                for (k = 0; k < count; k++)
+                                    teams[i][k]->field_1670 = t;
+                                g_6645c4->Notify_40(0x72, lead->field_9c, (int)t, 0, 0);
+                            }
+                        } else if (!(v < 1.0f) && field_200 == 0) {
+                            field_28a = 1;
+                            v -= field_a8 + field_a8;
+                            for (k = 0; k < count; k++)
+                                teams[i][k]->field_1670 = v;
+                            if (v < 1000.0f && !field_289) {
+                                g_6645c4->Notify_40(0x8d, lead->field_9c, 1000, 0, 0);
+                                field_289 = 1;
+                            }
+                            if (v < 500.0f && !field_288) {
+                                g_6645c4->Notify_40(0x8e, lead->field_9c, 500, 0, 0);
+                                field_288 = 1;
+                            }
+                            if (v < 1.0f) {
+                                lead->M_4ACBC0();
+                                field_2a = 0x65;
+                            }
+                        }
+                    } else {
+                        Fg5CCPlayer* lead = teams[i][0];
+                        if (lead->field_1670 != -1.0f) {
+                            for (k = 0; k < count; k++)
+                                teams[i][k]->field_a8[0xdc / 4] = 0.0f;
+                            if (field_200 == 0) {
+                                for (k = 0; k < count; k++)
+                                    teams[i][k]->field_1670 = -1.0f;
+                                field_28a = 0;
+                                g_6645c4->Notify_40(0x73, lead->field_9c, 0, 0, 0);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (field_208 > 0 && teamCount > 0) {
+                for (i = 0; i < teamCount; i++) {
+                    sum = 0;
+                    count = counts[i];
+                    for (k = 0; k < count; k++)
+                        sum += (int)teams[i][k]->field_a8[0x38 / 4];
+                    if (sum == field_208) {
+                        Fg5CCPlayer* lead = teams[i][0];
+                        v = lead->field_166c;
+                        if (v == -1.0f) {
+                            for (k = 0; k < count; k++)
+                                teams[i][k]->field_a8[0xd8 / 4] = 1.0f;
+                            if (field_200 == 0) {
+                                for (k = 0; k < count; k++)
+                                    teams[i][k]->field_166c = 2000.0f;
+                                g_6645c4->Notify_40(0x74, lead->field_9c, 0, 0, 0);
+                            }
+                        } else if (!(v < 1.0f) && field_200 == 0) {
+                            v -= field_a8 + field_a8;
+                            for (k = 0; k < count; k++)
+                                teams[i][k]->field_166c = v;
+                            if (v < 1.0f) {
+                                lead->M_4ACBC0();
+                                field_2a = 0x66;
+                            }
+                        }
+                    } else {
+                        Fg5CCPlayer* lead = teams[i][0];
+                        if (lead->field_166c != -1.0f) {
+                            for (k = 0; k < count; k++)
+                                teams[i][k]->field_a8[0xd8 / 4] = 0.0f;
+                            if (field_200 == 0) {
+                                for (k = 0; k < count; k++)
+                                    teams[i][k]->field_166c = -1.0f;
+                                g_6645c4->Notify_40(0x75, lead->field_9c, 0, 0, 0);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return M_5E68E0();
 }
 
 // 0x5CE600 — slot +0xD0: base world update 0x5E5CF0, then the +0x298

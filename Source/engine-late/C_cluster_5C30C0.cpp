@@ -1,5 +1,39 @@
 #include "C_cluster_5C30C0.hpp"
 
+// 0x5C30C0 — construct via helper then install vtable 0x62C5A4.
+extern char g_vt_62C5A4;
+class Tc5D0370 {
+public:
+    void Other_5D0370(int a1);
+};
+// 0x5C3090 — 4-arg ctor: base 0x5CFFB0 then vtable 0x62C5A4.
+class Tc5CFFB0 {
+public:
+    void Other_5CFFB0(int a1, int a2, int a3, int a4);
+};
+class Sc5C3090 {
+public:
+    Sc5C3090* Init_5C3090(int a1, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x5C3090)
+Sc5C3090* Sc5C3090::Init_5C3090(int a1, int a2, int a3, int a4)
+{
+    ((Tc5CFFB0*)this)->Other_5CFFB0(a1, a2, a3, a4);
+    *(void**)this = &g_vt_62C5A4;
+    return this;
+}
+class Sc5C30C0 {
+public:
+    Sc5C30C0* Init_5C30C0(int a1);
+};
+MATCH_FUNC(0x5C30C0)
+Sc5C30C0* Sc5C30C0::Init_5C30C0(int a1)
+{
+    ((Tc5D0370*)this)->Other_5D0370(a1);
+    *(void**)this = &g_vt_62C5A4;
+    return this;
+}
+
 MATCH_FUNC(0x5D0370)
 C_cluster_5C30C0* C_cluster_5C30C0::Init_5D0370(ScorePlayer5C30C0* owner)
 {
@@ -500,6 +534,22 @@ ScoreNode5C30C0* C_cluster_5C30C0::Node_5D17B0(int index)
 }
 
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
+
+// 0x5D17D0 — state +0x10 == 2 (raw S5D17D0 view of this class; the PE alias
+// TU and ui callers use that name).
+class S5D17D0 {
+public:
+    char pad_00[0x10];
+    unsigned char field_10;
+    bool Check_5D17D0();
+};
+MATCH_FUNC(0x5D17D0)
+bool S5D17D0::Check_5D17D0()
+{
+    if (this->field_10 == 2)
+        return true;
+    return false;
+}
 
 // 0x5D17E0 — allocate a blank score item and push it on the +0x14 list.
 MATCH_FUNC(0x5D17E0)

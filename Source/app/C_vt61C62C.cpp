@@ -1,5 +1,51 @@
 #include "C_vt61C62C.hpp"
 
+// 0x402990 — three-argument constructor wrapper with type word 0xa.
+extern char g_vt_61C62C;
+#include "app/Tc4095A0.hpp"
+class Sc402990 {
+public:
+    int vtable_00;                // +0
+    short type_04;                // +4
+    Sc402990* Init_402990(int a1, int a2);
+};
+MATCH_FUNC(0x402990)
+Sc402990* Sc402990::Init_402990(int a1, int a2)
+{
+    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    *(void**)this = &g_vt_61C62C;
+    this->type_04 = 0xa;
+    return this;
+}
+
+// 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
+extern char g_vt_61C62Cf;
+extern void __stdcall sub_409600(int a1, int a2);
+class Sc4029C0 {
+public:
+    int vtable_00;                // +0
+    short type_04;                // +4
+    char pad_06[0x1a];
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    int field_28;                 // +0x28
+    char pad_2c[4];
+    int field_30;                 // +0x30
+    Sc4029C0* Init_4029C0(int a1, int a2, int a3, int a4, int a5);
+};
+MATCH_FUNC(0x4029C0)
+Sc4029C0* Sc4029C0::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
+{
+    sub_409600(a1, 1);
+    this->field_30 = a2;
+    *(void**)this = &g_vt_61C62Cf;
+    this->type_04 = 0xa;
+    this->field_20 = a3;
+    this->field_24 = a4;
+    this->field_28 = a5;
+    return this;
+}
+
 extern int __cdecl rand_5FCA45();
 
 // 0x402A00 — slot +0x1C: nothing when the flag is 0; otherwise drive the

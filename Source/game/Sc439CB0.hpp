@@ -39,6 +39,7 @@ public:
     // sizeof == 0x7F4 (operator new size at 0x425750)
 
     Sc439CB0* Init_439CB0(int a1);
+    int* Clear_439D40();
     void SetInt_43A070(int v);
     void Nop_43A080(int, int, int, int, int, int, int, int, int);
     void SetInt_43A090(int v);

@@ -17,5 +17,6 @@ public:
 
     void Init_4118B0();
     C_vt61D6C4* Init_411840(int n);
+    int Get_4118C0(int index);
     void Add_4118E0(int index, int v);
 };

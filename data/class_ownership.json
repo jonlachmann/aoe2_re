@@ -112,8 +112,8 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 7,
     "Source/app/C_vt61C62C.cpp": 3,
-    "Source/app/free_app.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1
+    "Source/app/free_app.cpp": 1,
+    "Source/sim/C_vt61C8E4.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
@@ -160,14 +160,11 @@
    "unowned_methods": 1,
    "primary_file": "Source/app/C_vt61CAB4.cpp",
    "owner_files": {
-    "Source/app/C_vt61CAB4.cpp": 6,
-    "Source/app/free_app.cpp": 1
+    "Source/app/C_vt61CAB4.cpp": 7
    },
-   "other_files": [
-    "Source/app/free_app.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_vt61CB58",
@@ -383,13 +380,13 @@
     "Source/app/C_vt61CE24.cpp": 6,
     "Source/app/C_vt61D328.cpp": 3,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -427,14 +424,14 @@
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D384.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 4,
+    "Source/engine-late/C_vt62D238.cpp": 4,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D384.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -454,13 +451,13 @@
     "Source/app/C_vt61CE24.cpp": 7,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 2,
+    "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -480,13 +477,13 @@
     "Source/app/C_vt61CE24.cpp": 7,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -540,13 +537,13 @@
     "Source/app/C_vt61CE24.cpp": 8,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -584,7 +581,7 @@
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D5A8.cpp": 3,
     "Source/app/C_vt61D604.cpp": 2,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 2
    },
@@ -592,7 +589,7 @@
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D5A8.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -630,13 +627,13 @@
     "Source/app/C_vt61CE24.cpp": 7,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -673,13 +670,13 @@
     "Source/app/C_vt61CE24.cpp": 8,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -699,13 +696,13 @@
     "Source/app/C_vt61CE24.cpp": 8,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -726,14 +723,14 @@
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
     "Source/app/C_vt61D7C0.cpp": 3,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
     "Source/app/C_vt61D7C0.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -754,14 +751,14 @@
     "Source/app/C_vt61D7C0.cpp": 1,
     "Source/app/C_vt61D890.cpp": 46,
     "Source/app/free_app.cpp": 1,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D7C0.cpp",
     "Source/app/free_app.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
@@ -881,17 +878,15 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 4,
     "Source/app/C_vt61D890.cpp": 1,
-    "Source/app/C_vt61DF78.cpp": 58,
-    "Source/app/free_app.cpp": 1,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/app/C_vt61DF78.cpp": 59,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 3
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D890.cpp",
-    "Source/app/free_app.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -928,8 +923,7 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 126,
     "Source/app/C_vt61DA40.cpp": 2,
-    "Source/game/C_vt61E328.cpp": 32,
-    "Source/game/free_game.cpp": 1,
+    "Source/game/C_vt61E328.cpp": 33,
     "Source/sim/C_vt627094.cpp": 11,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
@@ -941,7 +935,6 @@
    "other_files": [
     "Source/app/C_vt61DA40.cpp",
     "Source/game/C_vt61E328.cpp",
-    "Source/game/free_game.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -1993,7 +1986,7 @@
     "Source/app/C_vt61CE24.cpp": 10,
     "Source/app/C_vt61DA40.cpp": 1,
     "Source/app/C_vt61DF78.cpp": 4,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 2,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 3,
@@ -2004,7 +1997,7 @@
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
     "Source/app/C_vt61DF78.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_edit.cpp",
@@ -2186,10 +2179,11 @@
    "vtable": "0x622B50",
    "anchor": "0x4B59D0",
    "methods": 87,
-   "owned_methods": 74,
-   "unowned_methods": 13,
+   "owned_methods": 75,
+   "unowned_methods": 12,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
+    "Source/sim/C_tpnl_inv.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 38,
     "Source/ui/C_TribePopUpHelp.cpp": 3,
     "Source/ui/C_pnl_btn.cpp": 1,
@@ -2198,6 +2192,7 @@
     "Source/ui/free_ui.cpp": 4
    },
    "other_files": [
+    "Source/sim/C_tpnl_inv.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_inp.cpp",
@@ -2710,14 +2705,14 @@
    "vtable": "0x623F24",
    "anchor": "0x4D0AD0",
    "methods": 89,
-   "owned_methods": 74,
-   "unowned_methods": 15,
+   "owned_methods": 75,
+   "unowned_methods": 14,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/ui/C_TRIBE_Screen_Options.cpp": 64,
     "Source/ui/C_TribePopUpHelp.cpp": 2,
     "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_scr_ach.cpp": 2,
+    "Source/ui/C_scr_ach.cpp": 3,
     "Source/ui/free_ui.cpp": 5
    },
    "other_files": [
@@ -3194,15 +3189,15 @@
    "vtable": "0x625DA4",
    "anchor": "0x501100",
    "methods": 88,
-   "owned_methods": 78,
-   "unowned_methods": 10,
+   "owned_methods": 79,
+   "unowned_methods": 9,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/ui/C_TRIBE_Screen_Options.cpp": 67,
     "Source/ui/C_TribePopUpHelp.cpp": 2,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_lst.cpp": 1,
-    "Source/ui/C_vt625DA4.cpp": 3,
+    "Source/ui/C_vt625DA4.cpp": 4,
     "Source/ui/free_ui.cpp": 4
    },
    "other_files": [
@@ -3412,11 +3407,11 @@
    "vtable": "0x626E04",
    "anchor": "0x523AA0",
    "methods": 64,
-   "owned_methods": 56,
-   "unowned_methods": 8,
+   "owned_methods": 57,
+   "unowned_methods": 7,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
-    "Source/sim/C_tpnl_obj.cpp": 4,
+    "Source/sim/C_tpnl_obj.cpp": 5,
     "Source/sim/free_sim.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 43,
     "Source/ui/C_TribePopUpHelp.cpp": 6,
@@ -4238,14 +4233,14 @@
     "Source/app/C_vt61CE24.cpp": 6,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
+    "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/sim/C_vt6295D8.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt6295D8.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4266,14 +4261,14 @@
     "Source/app/C_vt61CE24.cpp": 6,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 4,
+    "Source/engine-late/C_vt62D238.cpp": 4,
     "Source/sim/C_vt6296A0.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt6296A0.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4294,13 +4289,13 @@
     "Source/app/C_vt61CE24.cpp": 7,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 2,
+    "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -4321,7 +4316,7 @@
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D5A8.cpp": 1,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 2,
+    "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/sim/C_vt6299CC.cpp": 7,
     "Source/ui/C_pnl_edit.cpp": 2
    },
@@ -4330,7 +4325,7 @@
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D5A8.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -4343,21 +4338,21 @@
    "vtable": "0x629AB0",
    "anchor": "0x56C450",
    "methods": 17,
-   "owned_methods": 16,
-   "unowned_methods": 1,
+   "owned_methods": 17,
+   "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 6,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 3,
-    "Source/sim/C_vt629AB0.cpp": 2,
+    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/sim/C_vt629AB0.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt629AB0.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4395,13 +4390,13 @@
     "Source/app/C_vt61CE24.cpp": 7,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 2,
+    "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -4438,13 +4433,13 @@
     "Source/app/C_vt61CE24.cpp": 7,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
-    "Source/engine-late/C_view.cpp": 2,
+    "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -4464,7 +4459,7 @@
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D7C0.cpp": 1,
     "Source/app/C_vt61D890.cpp": 43,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt629E10.cpp": 2,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
@@ -4472,7 +4467,7 @@
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D7C0.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt629E10.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4494,7 +4489,7 @@
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D7C0.cpp": 1,
     "Source/app/C_vt61D890.cpp": 43,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 2,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
@@ -4502,7 +4497,7 @@
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D7C0.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt629EF4.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4523,14 +4518,14 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D890.cpp": 43,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt629FD8.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt629FD8.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4551,14 +4546,14 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D890.cpp": 38,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt62A0C0.cpp": 3,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt62A0C0.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4604,14 +4599,14 @@
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D7C0.cpp": 1,
     "Source/app/C_vt61D890.cpp": 43,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D7C0.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -4632,7 +4627,7 @@
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D7C0.cpp": 1,
     "Source/app/C_vt61D890.cpp": 43,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt62A37C.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
@@ -4640,7 +4635,7 @@
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D7C0.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt62A37C.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4662,7 +4657,7 @@
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D7C0.cpp": 1,
     "Source/app/C_vt61D890.cpp": 41,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt62A460.cpp": 2,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
@@ -4670,7 +4665,7 @@
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D7C0.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt62A460.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4690,13 +4685,13 @@
    "primary_file": "Source/app/C_vt61D890.cpp",
    "owner_files": {
     "Source/app/C_vt61D890.cpp": 42,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 2,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt629EF4.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4719,7 +4714,7 @@
     "Source/app/C_vt61D7C0.cpp": 1,
     "Source/app/C_vt61D890.cpp": 42,
     "Source/app/C_vt62A628.cpp": 4,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
@@ -4727,7 +4722,7 @@
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D7C0.cpp",
     "Source/app/C_vt62A628.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -4747,13 +4742,13 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D890.cpp": 43,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -4773,13 +4768,13 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D890.cpp": 43,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -4799,14 +4794,14 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 2,
     "Source/app/C_vt61D890.cpp": 42,
-    "Source/engine-late/C_view.cpp": 2,
+    "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/sim/C_cluster_585FF0.cpp": 1,
     "Source/sim/C_vt62A0C0.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_cluster_585FF0.cpp",
     "Source/sim/C_vt62A0C0.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -4859,7 +4854,7 @@
    "unowned_methods": 10,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
-    "Source/sim/free_sim.cpp": 1,
+    "Source/sim/C_vt62AC80.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 66,
     "Source/ui/C_TribePopUpHelp.cpp": 4,
     "Source/ui/C_pnl_btn.cpp": 1,
@@ -4868,7 +4863,7 @@
     "Source/ui/free_ui.cpp": 5
    },
    "other_files": [
-    "Source/sim/free_sim.cpp",
+    "Source/sim/C_vt62AC80.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_pic.cpp",
@@ -4919,19 +4914,19 @@
    "vtable": "0x62B0A8",
    "anchor": "0x596190",
    "methods": 28,
-   "owned_methods": 21,
-   "unowned_methods": 7,
-   "primary_file": "Source/ui/C_vt621110.cpp",
+   "owned_methods": 22,
+   "unowned_methods": 6,
+   "primary_file": "Source/sim/C_vt62B0A8.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B0A8.cpp": 8,
+    "Source/sim/C_vt62B0A8.cpp": 9,
     "Source/sim/C_vt62B214.cpp": 1,
     "Source/ui/C_vt620C7C.cpp": 3,
     "Source/ui/C_vt621110.cpp": 9
    },
    "other_files": [
-    "Source/sim/C_vt62B0A8.cpp",
     "Source/sim/C_vt62B214.cpp",
-    "Source/ui/C_vt620C7C.cpp"
+    "Source/ui/C_vt620C7C.cpp",
+    "Source/ui/C_vt621110.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5381,7 +5376,7 @@
    "unowned_methods": 16,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
-    "Source/engine-late/free_engine-late.cpp": 2,
+    "Source/engine-late/C_vt62CEE8.cpp": 2,
     "Source/gfx/C_diam_map_rge.cpp": 3,
     "Source/sim/C_diam_map.cpp": 4,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
@@ -5390,7 +5385,7 @@
     "Source/ui/C_pnl_pic.cpp": 1
    },
    "other_files": [
-    "Source/engine-late/free_engine-late.cpp",
+    "Source/engine-late/C_vt62CEE8.cpp",
     "Source/gfx/C_diam_map_rge.cpp",
     "Source/sim/C_diam_map.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
@@ -5439,15 +5434,11 @@
    "unowned_methods": 25,
    "primary_file": "Source/engine-late/C_vt62C9CC.cpp",
    "owner_files": {
-    "Source/engine-late/C_view.cpp": 2,
-    "Source/engine-late/C_vt62C9CC.cpp": 31,
-    "Source/engine-late/C_vt62D238.cpp": 12,
-    "Source/sim/free_sim.cpp": 2
+    "Source/engine-late/C_vt62C9CC.cpp": 33,
+    "Source/engine-late/C_vt62D238.cpp": 14
    },
    "other_files": [
-    "Source/engine-late/C_view.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
-    "Source/sim/free_sim.cpp"
+    "Source/engine-late/C_vt62D238.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5480,7 +5471,8 @@
    "unowned_methods": 11,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
-    "Source/engine-late/C_view.cpp": 10,
+    "Source/engine-late/C_view.cpp": 9,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 44,
     "Source/ui/C_TribePopUpHelp.cpp": 5,
     "Source/ui/C_pnl_btn.cpp": 1,
@@ -5489,6 +5481,7 @@
    },
    "other_files": [
     "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_edit.cpp",
@@ -5508,7 +5501,7 @@
    "unowned_methods": 18,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
-    "Source/engine-late/free_engine-late.cpp": 2,
+    "Source/engine-late/C_vt62CEE8.cpp": 2,
     "Source/gfx/C_diam_map_rge.cpp": 5,
     "Source/sim/C_diam_map.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
@@ -5517,7 +5510,7 @@
     "Source/ui/C_pnl_pic.cpp": 1
    },
    "other_files": [
-    "Source/engine-late/free_engine-late.cpp",
+    "Source/engine-late/C_vt62CEE8.cpp",
     "Source/gfx/C_diam_map_rge.cpp",
     "Source/sim/C_diam_map.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
@@ -5538,8 +5531,9 @@
    "unowned_methods": 20,
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
-    "Source/engine-late/C_view.cpp": 6,
+    "Source/engine-late/C_view.cpp": 5,
     "Source/engine-late/C_vt62D080.cpp": 10,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 35,
     "Source/ui/C_TribePopUpHelp.cpp": 5,
     "Source/ui/C_pnl_btn.cpp": 1,
@@ -5548,6 +5542,7 @@
    "other_files": [
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_edit.cpp"
@@ -5567,13 +5562,11 @@
    "primary_file": "Source/engine-late/C_vt62D238.cpp",
    "owner_files": {
     "Source/app/C_vt61DF78.cpp": 1,
-    "Source/engine-late/C_view.cpp": 2,
     "Source/engine-late/C_vt62C9CC.cpp": 4,
-    "Source/engine-late/C_vt62D238.cpp": 36
+    "Source/engine-late/C_vt62D238.cpp": 38
    },
    "other_files": [
     "Source/app/C_vt61DF78.cpp",
-    "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62C9CC.cpp"
    ],
    "staged_files": [],
@@ -5661,14 +5654,11 @@
    "unowned_methods": 13,
    "primary_file": "Source/game/C_global_66451C.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 12,
-    "Source/game/free_game.cpp": 1
+    "Source/game/C_global_66451C.cpp": 13
    },
-   "other_files": [
-    "Source/game/free_game.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_global_664524",
@@ -5745,13 +5735,13 @@
    "unowned_methods": 24,
    "primary_file": "Source/game/C_global_6645C4.cpp",
    "owner_files": {
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/game/C_global_6645C4.cpp": 12,
     "Source/ui/C_scr_game.cpp": 1,
     "Source/ui/free_ui.cpp": 1
    },
    "other_files": [
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_scr_game.cpp",
     "Source/ui/free_ui.cpp"
    ],
@@ -6690,10 +6680,10 @@
    "methods": 5,
    "owned_methods": 2,
    "unowned_methods": 3,
-   "primary_file": "Source/game/free_game.cpp",
+   "primary_file": "Source/game/C_lobby_433550.cpp",
    "owner_files": {
     "Source/engine-late/C_cluster_42E3E0.cpp": 1,
-    "Source/game/free_game.cpp": 1
+    "Source/game/C_lobby_433550.cpp": 1
    },
    "other_files": [
     "Source/engine-late/C_cluster_42E3E0.cpp"
@@ -7014,9 +7004,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/free_game.cpp",
+   "primary_file": "Source/game/C_cluster_43EB70.cpp",
    "owner_files": {
-    "Source/game/free_game.cpp": 2
+    "Source/game/C_cluster_43EB70.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7100,8 +7090,8 @@
    "primary_file": "Source/gfx/C_cluster_443970.cpp",
    "owner_files": {
     "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/C_vt62CEE8.cpp": 1,
     "Source/engine-late/C_vt62D080.cpp": 1,
-    "Source/engine-late/free_engine-late.cpp": 1,
     "Source/gfx/C_cluster_443970.cpp": 4,
     "Source/gfx/C_diam_map_rge.cpp": 1,
     "Source/sim/C_diam_map.cpp": 1,
@@ -7118,8 +7108,8 @@
    },
    "other_files": [
     "Source/engine-late/C_view.cpp",
+    "Source/engine-late/C_vt62CEE8.cpp",
     "Source/engine-late/C_vt62D080.cpp",
-    "Source/engine-late/free_engine-late.cpp",
     "Source/gfx/C_diam_map_rge.cpp",
     "Source/sim/C_diam_map.cpp",
     "Source/sim/C_tpnl_btn.cpp",
@@ -9318,9 +9308,9 @@
    "methods": 4,
    "owned_methods": 2,
    "unowned_methods": 2,
-   "primary_file": "Source/sim/C_cluster_520120.cpp",
+   "primary_file": "Source/sim/C_cluster_5200F0.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_520120.cpp": 2
+    "Source/sim/C_cluster_5200F0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9337,14 +9327,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_cluster_5200F0.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_5200F0.cpp": 1,
-    "Source/sim/C_cluster_520170.cpp": 1
+    "Source/sim/C_cluster_5200F0.cpp": 2
    },
-   "other_files": [
-    "Source/sim/C_cluster_520170.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_520720",
@@ -10343,11 +10330,11 @@
    "vtable": null,
    "anchor": "0x5A70E0",
    "methods": 2,
-   "owned_methods": 1,
-   "unowned_methods": 1,
+   "owned_methods": 2,
+   "unowned_methods": 0,
    "primary_file": "Source/sim/C_tpnl_inv.cpp",
    "owner_files": {
-    "Source/sim/C_tpnl_inv.cpp": 1
+    "Source/sim/C_tpnl_inv.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -10377,10 +10364,12 @@
    "vtable": null,
    "anchor": "0x5A7920",
    "methods": 2,
-   "owned_methods": 0,
-   "unowned_methods": 2,
-   "primary_file": null,
-   "owner_files": {},
+   "owned_methods": 1,
+   "unowned_methods": 1,
+   "primary_file": "Source/sim/C_tpnl_obj.cpp",
+   "owner_files": {
+    "Source/sim/C_tpnl_obj.cpp": 1
+   },
    "other_files": [],
    "staged_files": [],
    "split": false
@@ -10490,16 +10479,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/free_sim.cpp",
+   "primary_file": "Source/engine-late/C_cluster_5C30C0.cpp",
    "owner_files": {
-    "Source/engine-late/C_cluster_5C30C0.cpp": 1,
-    "Source/sim/free_sim.cpp": 1
+    "Source/engine-late/C_cluster_5C30C0.cpp": 2
    },
-   "other_files": [
-    "Source/engine-late/C_cluster_5C30C0.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_5C3140",
@@ -10672,9 +10658,9 @@
    "methods": 2,
    "owned_methods": 1,
    "unowned_methods": 1,
-   "primary_file": "Source/engine-late/C_view.cpp",
+   "primary_file": "Source/engine-late/C_vt62D238.cpp",
    "owner_files": {
-    "Source/engine-late/C_view.cpp": 1
+    "Source/engine-late/C_vt62D238.cpp": 1
    },
    "other_files": [],
    "staged_files": [],

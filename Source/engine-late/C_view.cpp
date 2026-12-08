@@ -2362,13 +2362,7 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
     return result;
 }
 
-// 0x5D8650 — draw a draw-list outline node into `da` (0x460FC0 lines): 1 four-
-// point outline, 2 the two-colour hatched box (+0x3A/+0x3E enable the halves),
-// 4 a rectangle in g_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
-// polyline of +0x2D points (x[8] then y[8]). Twin of the clip-span pass 0x5D8340.
-extern unsigned char g_65e3c4;
-extern unsigned char g_65e3c7;
-extern int g_65e3c8;
+// Outline view of a draw-list node (0x5D8340 / 0x5D8650).
 struct ViewOutline {              // outline view of a draw-list node
     char pad_00[0x1c];
     unsigned char color;          // +0x1C
@@ -2378,6 +2372,108 @@ struct ViewOutline {              // outline view of a draw-list node
     char pad_2e[2];
     short v[16];                  // +0x30 points
 };
+
+// 0x5D8280 — rebuild the per-row pixel pointer table (+0x340, +0x344 rows)
+// for the clip rect of the draw area (+0x20).
+extern void* __cdecl sub_5F8F80(int size);
+MATCH_FUNC(0x5D8280)
+void C_view::Post_5D8280()
+{
+#ifndef MATCHED_NATIVE
+    if (this->f33c == this->render_area->bits_08
+        && this->num_rows_344 == this->clip_bottom - this->clip_top + 1)
+        return;
+    int n = this->clip_bottom - this->clip_top + 1;
+    if (n <= 0 || !this->render_area->bits_08)
+        return;
+    if (n != this->num_rows_344 || !this->rows_340) {
+        if (this->rows_340)
+            sub_5F90B0(this->rows_340);
+        this->rows_340 = (unsigned char**)sub_5F8F80(n * 4);
+        this->num_rows_344 = n;
+    }
+    for (int i = 0; i < n; i++)
+        this->rows_340[i] = this->render_area->rows[this->clip_top + i] + this->clip_left;
+#endif
+}
+
+// 0x5D8340 — add a draw-list node's dirty shape to the clip-span object:
+// kind (+0x2C) 1 quad outline, 2/3 filled rect (4-pixel aligned), 4 rect
+// outline, 5 line, 6 octagon, 7/8 open/closed polyline of +0x2D points.
+MATCH_FUNC(0x5D8340)
+void C_view::Dirty_5D8340(ViewOutline* s, C_cluster_522EB0* clip)
+{
+    unsigned char k = s->kind;
+    if (k == 1) {
+        clip->AddLine_5235A0(s->v[0], s->v[1], s->v[2], s->v[3]);
+        clip->AddLine_5235A0(s->v[2], s->v[3], s->v[4], s->v[5]);
+        clip->AddLine_5235A0(s->v[4], s->v[5], s->v[6], s->v[7]);
+        clip->AddLine_5235A0(s->v[6], s->v[7], s->v[0], s->v[1]);
+    } else if (k == 2 || k == 3) {
+        int l = s->v[0] & ~3;
+        int r = s->v[2] | 3;
+        int y0 = s->v[1];
+        int y1 = s->v[3];
+        if (y0 > y1) {
+            int t = y0;
+            y0 = y1;
+            y1 = t;
+        }
+        for (int y = y0; y <= y1; y++)
+            clip->ClipSpan_5230F0(l, r, y);
+    } else if (k == 4) {
+        int x0 = s->v[0];
+        int x1 = s->v[2];
+        if (x0 > x1) {
+            int t = x0;
+            x0 = x1;
+            x1 = t;
+        }
+        int l0 = x0 & ~3;
+        int r0 = x0 | 3;
+        int l1 = x1 & ~3;
+        int r1 = x1 | 3;
+        int y0 = s->v[1];
+        int y1 = s->v[3];
+        if (y0 > y1) {
+            int t = y0;
+            y0 = y1;
+            y1 = t;
+        }
+        clip->ClipSpan_5230F0(l0, r1, y0);
+        clip->ClipSpan_5230F0(l0, r1, y1);
+        for (int y = y0 + 1; y < y1; y++) {
+            clip->ClipSpan_5230F0(l0, r0, y);
+            clip->ClipSpan_5230F0(l1, r1, y);
+        }
+    } else if (k == 5) {
+        clip->AddLine_5235A0(s->v[0], s->v[1], s->v[2], s->v[3]);
+    } else if (k == 6) {
+        clip->AddLine_5235A0(s->v[0], s->v[1], s->v[2], s->v[3]);
+        clip->AddLine_5235A0(s->v[2], s->v[3], s->v[4], s->v[5]);
+        clip->AddLine_5235A0(s->v[4], s->v[5], s->v[6], s->v[7]);
+        clip->AddLine_5235A0(s->v[6], s->v[7], s->v[8], s->v[9]);
+        clip->AddLine_5235A0(s->v[8], s->v[9], s->v[10], s->v[11]);
+        clip->AddLine_5235A0(s->v[10], s->v[11], s->v[12], s->v[13]);
+        clip->AddLine_5235A0(s->v[12], s->v[13], s->v[14], s->v[15]);
+        clip->AddLine_5235A0(s->v[14], s->v[15], s->v[0], s->v[1]);
+    } else if (k == 7 || k == 8) {
+        int n = s->count;
+        int i;
+        for (i = 0; i < n; i++)
+            clip->AddLine_5235A0(s->v[i], s->v[8 + i], s->v[i + 1], s->v[9 + i]);
+        if (s->kind == 8)
+            clip->AddLine_5235A0(s->v[n], s->v[8 + n], s->v[0], s->v[8]);
+    }
+}
+
+// 0x5D8650 — draw a draw-list outline node into `da` (0x460FC0 lines): 1 four-
+// point outline, 2 the two-colour hatched box (+0x3A/+0x3E enable the halves),
+// 4 a rectangle in g_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
+// polyline of +0x2D points (x[8] then y[8]). Twin of the clip-span pass 0x5D8340.
+extern unsigned char g_65e3c4;
+extern unsigned char g_65e3c7;
+extern int g_65e3c8;
 MATCH_FUNC(0x5D8650)
 void C_view::Outline_5D8650(ViewOutline* s, TDrawArea* da)
 {
@@ -2455,6 +2551,227 @@ int C_view::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char edg
     if (x < w - 1 && y > 0 && !(g_77227c[y - 1][x + 1] & mask)) r |= 8;
     if (x < w - 1 && y < h - 1 && !(g_77227c[y + 1][x + 1] & mask)) r |= 4;
     return (&span_set)[r];
+#else
+    return 0;
+#endif
+}
+
+// 0x5D8B30 — draw one terrain tile: blends the neighbouring higher-priority
+// terrains into a cached tile image (+0x10), builds the elevation shape list
+// (switch on tile height, mode g_65e3c0), grid overlay, then blits (0x5D9410).
+struct ViewNb { int dx, dy, bit; };
+extern ViewNb g_65e4d8[8];
+extern int g_65e474[][5];
+extern int g_65e3c0;
+struct ViewHOff { int a, b; };
+extern ViewHOff g_65e3ec[];
+extern int g_772208;
+
+// WIP: logic/control flow follow the asm (2320 vs 2176 bytes); the rest is
+// register allocation. The original keeps `kind` in ebx across part 2 (spilled
+// to [ebp-0x1c] around the heights loop) and puts the heights-loop table pointer
+// in edx; VC6 here leaves kind in memory and gives ebx to loop temps, which
+// shifts every stack slot and the dedupe loop. Case 0's bare int3 (`__asm int 3`)
+// forces the ebp frame; `if (!shp)` (not `!pic`) keeps tile out of ebx. The
+// four dead stores to one slot ([ebp-0x2c]) are only reproduced via a volatile.
+// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x5D8B30)
+int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
+                               unsigned char vis, int a8, int a9)
+{
+#ifndef MATCHED_NATIVE
+    int list[10];
+    void* out[16];
+    int heights[8];
+    int k;
+    unsigned char flags = tile->ba;
+    int ret = 0;
+    T51E7F0Entry* shp = 0;
+    if ((tile->bb & 1) && !tile->pic) {
+        int t = tile->f5;
+        short alt = this->map->terrains[t].f14c;
+        if (alt != -1)
+            t = alt;
+        int prio = this->map->terrains[t].prio;
+        if (tile->terrain)
+            shp = this->tile_8ac;
+        else {
+            this->map->Update_483080((ViewElevTile*)tile);
+            shp = tile->pic;
+        }
+        int* pl = list;
+        int count = 0;
+        for (k = 0; k < 8; k++) {
+            int nx = g_65e4d8[k].dx + c;
+            int ny = g_65e4d8[k].dy + r;
+            if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
+                ViewTile* nt = &this->map->rows[ny][nx];
+                int nter = nt->f5;
+                heights[k] = nt->terrain;
+                short a = this->map->terrains[nter].f14c;
+                if (a != -1)
+                    nter = a;
+                if (nter != t) {
+                    int np = this->map->terrains[nter].prio;
+                    if (np >= prio) {
+                        int key = (np << 8) + nter;
+                        int m;
+                        for (m = 0; m < count; m++)
+                            if (list[m] == key)
+                                goto next;
+                        count++;
+                        *pl++ = key;
+                    }
+                }
+            } else
+                heights[k] = 0;
+        next:;
+        }
+        if (count < 1)
+            count = 2 - count;
+        int n;
+        for (n = 0; n < count; n++) {
+            int best = -1;
+            int bestv = 0x7fffffff;
+            int m;
+            for (m = 0; m < count; m++) {
+                if (list[m] < bestv) {
+                    bestv = list[m];
+                    best = m;
+                }
+            }
+            int* pb = &list[best];
+            int bits = 0;
+            int bt = *pb & 0xff;
+            for (k = 0; k < 8; k++) {
+                int nx = g_65e4d8[k].dx + c;
+                int ny = g_65e4d8[k].dy + r;
+                if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
+                    int nter = this->map->rows[ny][nx].f5;
+                    short a = this->map->terrains[nter].f14c;
+                    if (a != -1)
+                        nter = a;
+                    if (nter == bt)
+                        bits |= g_65e4d8[k].bit;
+                }
+            }
+            T51E7F0Entry* pa;
+            int fa;
+            if (n == 0) {
+                pa = this->map->terrains[t].pic;
+                fa = Frame_5DA280(t, 0, c, r);
+            } else {
+                fa = 0;
+                pa = shp;
+            }
+            T51E7F0Entry* pbp = this->map->terrains[bt].pic;
+            int fb = Frame_5DA280(bt, 0, c, r);
+            int bl = g_65e474[this->map->terrains[t].btype][this->map->terrains[bt].btype];
+            int found = 0;
+            unsigned char* p = ((unsigned char (*)[4])this->edge_list_8a8)[bits];
+            for (m = 0; m < 4; m++) {
+                if (p[m] == 0xff)
+                    break;
+                if (this->blends_550[bl].used[p[m]])
+                    found = 1;
+            }
+            if (found)
+                Blend_5D3320(shp, 0, pa, fa, pbp, fb, bits, bl, (c + r) & 3);
+            else
+                Blend_5D3170(shp, 0, pa, fa, pbp, fb, bits, bl, (c + r) & 3);
+            *pb = 0x7fffffff;
+        }
+    }
+
+    if (tile->terrain && !tile->pic) {
+        int kind = -1;
+        T51E7F0Entry* pic = shp;
+        int frame;
+        if (!shp) {
+            pic = this->map->terrains[terrain].pic;
+            frame = Frame_5DA280(terrain, 0, c, r);
+        } else
+            frame = 0;
+        unsigned char* data = (unsigned char*)pic->field_0c
+            + *(int*)((char*)pic->field_0c + pic->rows_10[frame].field_00);
+        int cnt = 0;
+        if (g_65e3c0 >= 2) {
+            if (tile->terrain) {
+                volatile int v;
+                v = g_65e3ec[tile->terrain].b + r;
+                v = g_65e3ec[tile->terrain].a + c;
+                v = r - g_65e3ec[tile->terrain].b;
+                v = c - g_65e3ec[tile->terrain].a;
+            }
+            for (k = 0; k < 8; k++) {
+                int nx = g_65e4d8[k].dx + c;
+                int ny = g_65e4d8[k].dy + r;
+                if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height)
+                    heights[k] = this->map->rows[ny][nx].terrain;
+                else
+                    heights[k] = -1;
+            }
+            switch (tile->terrain) {
+            case 0:
+                __asm int 3
+                break;
+            case 5: kind = 0; Elev_5DB780(heights, out, &cnt); break;
+            case 6: kind = 0; Elev_5DB920(heights, out, &cnt); break;
+            case 7: kind = 1; Elev_5DBAD0(heights, out, &cnt); break;
+            case 8: kind = 1; Elev_5DBC70(heights, out, &cnt); break;
+            case 1: case 9: kind = 2; Elev_5DB280(heights, out, &cnt); break;
+            case 2: case 10: kind = 2; Elev_5DB400(heights, out, &cnt); break;
+            case 3: case 11: kind = 0; Elev_5DB580(heights, out, &cnt); break;
+            case 4: case 12: kind = 1; Elev_5DB680(heights, out, &cnt); break;
+            case 13: kind = 3; Elev_5DBDF0(heights, out, &cnt); break;
+            case 14: kind = 3; Elev_5DBF90(heights, out, &cnt); break;
+            case 15: kind = 1; Elev_5DC0F0(heights, out, &cnt); break;
+            case 16: kind = 0; Elev_5DC270(heights, out, &cnt); break;
+            }
+            int i, j;
+            for (i = 0; i < cnt - 1; i++) {
+                for (j = i + 1; j < cnt; j++) {
+                    if (out[i] == out[j]) {
+                        if (j < cnt - 1)
+                            out[j] = out[cnt - 1];
+                        cnt--;
+                        j--;
+                    }
+                }
+            }
+        }
+        switch (g_65e3c0) {
+        case 0: Elev_5D3930((ViewElevTile*)tile, data, 1); break;
+        case 1: Elev_5D3930((ViewElevTile*)tile, data, 0); break;
+        case 2: Elev_5D37E0((ViewElevTile*)tile, data, (unsigned char*)this->pattern_4b0[kind], (unsigned char**)out, cnt); break;
+        case 3: Elev_5D3630((ViewElevTile*)tile, data, (unsigned char*)this->pattern_4b0[kind], (unsigned char**)out, cnt); break;
+        }
+    } else if (shp)
+        tile->pic = shp;
+
+    if (g_772208 > 0 && !(flags & 0xdf) && g_6645c4->field_1D8 == 7) {
+        if (c % g_772208 == 0)
+            flags |= 0x20;
+        if (r % g_772208 == 0)
+            flags |= 0x20;
+        if (!(flags & 0xa0) && (char)((c + r) & 1) == 1)
+            flags |= 0x81;
+    }
+
+    T51E7F0Entry* pic2 = tile->pic;
+    int frame2;
+    if (!pic2) {
+        pic2 = this->map->terrains[terrain].pic;
+        frame2 = Frame_5DA280(terrain, tile->terrain, c, r);
+    } else
+        frame2 = 0;
+    if (pic2 && frame2 != -1) {
+        DrawShape_5D9410(x, y, pic2, frame2, vis, flags, a8, a9);
+        ret = 1;
+    }
+    if (this->map->f9038)
+        tile->pic = 0;
+    return ret;
 #else
     return 0;
 #endif
@@ -3886,132 +4203,4 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
         this->Pick_5E1A50(0x29, level, x, y, out, sel, 1) == 0x34)
         return 0x34;
     return this->Pick_5D5BD0(0x28, level, x, y, out, sel);
-}
-
-// 0x5EA3A0 — +0x194 cached on first use (-1 = unset) from the game object's
-// +0x9BE (0x4219E0). Called through player->+0x8C.
-MATCH_FUNC(0x5EA3A0)
-int C_view::Get194_5EA3A0()
-{
-    if (f194 == -1)
-        f194 = g_6645c4->Get9BE_4219E0();
-    return f194;
-}
-
-MATCH_FUNC(0x5EA410)
-int C_view::M_5EA410(int unused)
-{
-    (void)unused;
-    return 0;
-}
-
-// 0x5EA420 — object registered under `id` (negs[-id] for negative ids,
-// objs[id] otherwise), or 0 when out of range.
-MATCH_FUNC(0x5EA420)
-ViewSlotObj* C_view::Get_5EA420(int id)
-{
-    if (id < 0) {
-        int n = -id;
-        if (n < max_negs)
-            return negs[n];
-    }
-    if (id > -1 && id < max_objs && objs)
-        return objs[id];
-    return 0;
-}
-
-// 0x5EA470 — hand out the next free non-negative id (skipping used slots),
-// or the fixed id while +0x8C is set.
-MATCH_FUNC(0x5EA470)
-int C_view::NextId_5EA470()
-{
-    if (!f8c) {
-        while (max_objs - 1 >= next_id && objs[next_id])
-            next_id++;
-        return next_id++;
-    }
-    return fixed_id;
-}
-
-// 0x5EA4D0 — hand out the next negative id (counting down), or the fixed id
-// while +0x8C is set (keeping the counter below it).
-MATCH_FUNC(0x5EA4D0)
-int C_view::NextNegId_5EA4D0()
-{
-    if (f8c) {
-        if (fixed_id >= next_neg_id)
-            return fixed_id;
-        return next_neg_id = fixed_id - 1, fixed_id;
-    }
-    return next_neg_id--;
-}
-
-// 0x5EA510 — vtable slot +0x114: register object `o` under its id (+0x04).
-// Ids >= 0 go to objs[id] (+0xAC, mirrored to g_772274), negative ids to
-// negs[-id] (+0xB8); each table grows to max(2*cap, 1.1*id) via new/copy/
-// zero-fill/delete. Replacing an existing id-slot with +0x8C set clears it and
-// calls the old object's 0x527430. Returns 0 only when the allocation fails.
-struct ViewSlotObj {
-    char pad_00[4];
-    int index;                    // +0x04
-    void Sub_527430();
-};
-extern void* __cdecl sub_5F8F60(int n);
-extern void __cdecl sub_5F90B0(void* p);
-extern ViewSlotObj** g_772274;
-MATCH_FUNC(0x5EA510)
-int C_view::Add_5EA510(ViewSlotObj* o)
-{
-#ifndef MATCHED_NATIVE
-    int idx = o->index;
-    if (idx >= 0) {
-        if (max_objs - 1 < idx) {
-            int n = max_objs * 2;
-            if (n < idx)
-                n = (int)(idx * 1.1f);
-            ViewSlotObj** p = (ViewSlotObj**)sub_5F8F60(n * 4);
-            if (!p)
-                return 0;
-            int i;
-            for (i = 0; i < max_objs; i++)
-                p[i] = objs[i];
-            for (; i < n; i++)
-                p[i] = 0;
-            sub_5F90B0(objs);
-            objs = p;
-            g_772274 = p;
-            max_objs = n;
-        }
-        ViewSlotObj* old = objs[o->index];
-        objs[o->index] = o;
-        num_objs++;
-        if (old && f8c) {
-            f8c = 0;
-            old->Sub_527430();
-        }
-    } else {
-        idx = -idx;
-        if (max_negs - 1 < idx) {
-            int n = max_negs * 2;
-            if (n < idx)
-                n = (int)(idx * 1.1f);
-            ViewSlotObj** p = (ViewSlotObj**)sub_5F8F60(n * 4);
-            if (!p)
-                return 0;
-            int i;
-            for (i = 0; i < max_negs; i++)
-                p[i] = negs[i];
-            for (; i < n; i++)
-                p[i] = 0;
-            sub_5F90B0(negs);
-            negs = p;
-            max_negs = n;
-        }
-        negs[idx] = o;
-        num_negs++;
-    }
-    return 1;
-#else
-    return 0;
-#endif
 }

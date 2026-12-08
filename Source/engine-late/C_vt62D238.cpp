@@ -1957,6 +1957,18 @@ int C_vt62D238::FindObj_5EA2C0(int player, int type, int x, int y, int* count, i
     return -1;
 }
 
+// 0x5EA3A0 — +0x194 cached on first use (-1 = unset) from the game object's
+// +0x9BE (0x4219E0). Moved from C_view.cpp (world method: field +0x194 is
+// reset to -1 by 0x5E4660).
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+MATCH_FUNC(0x5EA3A0)
+int C_vt62D238::Get194_5EA3A0()
+{
+    if (field_194 == -1)
+        field_194 = g_6645c4->Get9BE_4219E0();
+    return field_194;
+}
+
 // 0x5EA3D0 / 0x5EA3F0 — map flags +0x8ECD (all visible; true without a
 // map) and +0x8ECE (explored; false without a map).
 MATCH_FUNC(0x5EA3D0)
@@ -1975,6 +1987,122 @@ bool C_vt62D238::Explored_5EA3F0()
     if (p == 0)
         return false;
     return *(bool*)(p + 0x8ece);
+}
+
+MATCH_FUNC(0x5EA410)
+int C_vt62D238::M_5EA410(int unused)
+{
+    (void)unused;
+    return 0;
+}
+
+// 0x5EA420 — object registered under `id` (+0xB8[-id] for negative ids,
+// +0xAC[id] otherwise), or 0 when out of range.
+MATCH_FUNC(0x5EA420)
+C_vt61CE24* C_vt62D238::GetObject_5EA420(int id)
+{
+    if (id < 0) {
+        int n = -id;
+        if (n < neg_id_count_c0)
+            return (C_vt61CE24*)neg_ids_b8[n];
+    }
+    if (id > -1 && id < id_count_b4 && ids_ac)
+        return (C_vt61CE24*)ids_ac[id];
+    return 0;
+}
+
+// 0x5EA470 — hand out the next free non-negative id (skipping used slots),
+// or the fixed id while +0x8C is set.
+MATCH_FUNC(0x5EA470)
+int C_vt62D238::NextId_5EA470()
+{
+    if (!fixed_8c) {
+        while (id_count_b4 - 1 >= field_80 && ids_ac[field_80])
+            field_80++;
+        return field_80++;
+    }
+    return fixed_id_88;
+}
+
+// 0x5EA4D0 — hand out the next negative id (counting down), or the fixed id
+// while +0x8C is set (keeping the counter below it).
+MATCH_FUNC(0x5EA4D0)
+int C_vt62D238::NextNegId_5EA4D0()
+{
+    if (fixed_8c) {
+        if (fixed_id_88 >= field_84)
+            return fixed_id_88;
+        return field_84 = fixed_id_88 - 1, fixed_id_88;
+    }
+    return field_84--;
+}
+
+// 0x5EA510 — vtable slot +0x114: register object `o` under its id (+0x04).
+// Ids >= 0 go to +0xAC[id] (mirrored to g_772274), negative ids to
+// +0xB8[-id]; each table grows to max(2*cap, 1.1*id) via new/copy/
+// zero-fill/delete. Replacing an existing id-slot with +0x8C set clears it and
+// calls the old object's 0x527430. Returns 0 only when the allocation fails.
+struct TWorldSlotObj {
+    char pad_00[4];
+    int index;                    // +0x04
+    void Sub_527430();
+};
+extern void* __cdecl sub_5F8F60(int n);
+MATCH_FUNC(0x5EA510)
+int C_vt62D238::Add_5EA510(TWorldSlotObj* o)
+{
+#ifndef MATCHED_NATIVE
+    int idx = o->index;
+    if (idx >= 0) {
+        if (id_count_b4 - 1 < idx) {
+            int n = id_count_b4 * 2;
+            if (n < idx)
+                n = (int)(idx * 1.1f);
+            int* p = (int*)sub_5F8F60(n * 4);
+            if (!p)
+                return 0;
+            int i;
+            for (i = 0; i < id_count_b4; i++)
+                p[i] = ids_ac[i];
+            for (; i < n; i++)
+                p[i] = 0;
+            sub_5F90B0(ids_ac);
+            ids_ac = p;
+            g_772274 = (int)p;
+            id_count_b4 = n;
+        }
+        TWorldSlotObj* old = (TWorldSlotObj*)ids_ac[o->index];
+        ids_ac[o->index] = (int)o;
+        field_b0++;
+        if (old && fixed_8c) {
+            fixed_8c = 0;
+            old->Sub_527430();
+        }
+    } else {
+        idx = -idx;
+        if (neg_id_count_c0 - 1 < idx) {
+            int n = neg_id_count_c0 * 2;
+            if (n < idx)
+                n = (int)(idx * 1.1f);
+            int* p = (int*)sub_5F8F60(n * 4);
+            if (!p)
+                return 0;
+            int i;
+            for (i = 0; i < neg_id_count_c0; i++)
+                p[i] = neg_ids_b8[i];
+            for (; i < n; i++)
+                p[i] = 0;
+            sub_5F90B0(neg_ids_b8);
+            neg_ids_b8 = p;
+            neg_id_count_c0 = n;
+        }
+        neg_ids_b8[idx] = (int)o;
+        field_bc++;
+    }
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 // 0x5EA6E0 — slot +0x118: clear an id slot; negative ids index +0xB8

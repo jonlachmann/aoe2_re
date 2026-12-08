@@ -962,7 +962,7 @@ void sub_5A6830();  // size 51, calls 0, matched, module sim
 void sub_5A6870();  // size 37, calls 0, matched, module sim
 void sub_5A6AA0();  // size 30, calls 0, matched, module sim
 void sub_5A6E80();  // size 270, calls 1, matched, module sim
-void sub_5A72E0();  // size 94, calls 0, lifted, module sim
+void sub_5A72E0();  // size 94, calls 0, wip, module sim
 void sub_5A7940();  // size 7, calls 0, matched, module sim
 void tpnl_obj::draw_item();  // size 264, calls 3, lifted, module sim
 void tpnl_obj::draw_item();  // size 231, calls 3, lifted, module sim

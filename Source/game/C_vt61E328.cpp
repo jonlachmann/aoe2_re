@@ -208,6 +208,26 @@ C_vt61E328_434740::C_vt61E328_434740(int a1, int a2, int a3, int a4, int a5, int
         Init_434970(a1, a2, a3, a4, a5);
 }
 
+// 0x4347D0 — scalar deleting destructor: the 0x434860 dtor, then free when
+// flags & 1 (raw-offset Sd4347D0 view).
+extern void __cdecl sub_5F90B0(void* p);
+class Td434860 {
+public:
+    void Other_434860();
+};
+class Sd4347D0 {
+public:
+    Sd4347D0* D_4347D0(int flags);
+};
+MATCH_FUNC(0x4347D0)
+Sd4347D0* Sd4347D0::D_4347D0(int flags)
+{
+    ((Td434860*)this)->Other_434860();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x4347F0 — stream ctor: base (0x407D50) then the 0x61E328 vptr; a3 != 0
 // loads the rest (0x4349F0).
 class T4347F0Base {
@@ -365,6 +385,21 @@ unsigned char C_vt61E328::M_435810()
         return 0;
     else
         return 1;
+}
+
+// sub_435830 (VA 0x435830, 0xF bytes) - member: copies the float at
+// [+8]->+0x140 into this +0x168.
+class S435830 {
+public:
+    void M_435830();
+};
+
+MATCH_FUNC(0x435830)
+void S435830::M_435830()
+{
+    float* src = *(float**)((char*)this + 8);
+    float t = *(float*)((char*)src + 0x140);
+    *(float*)((char*)this + 0x168) = t;
 }
 
 MATCH_FUNC(0x4359B0)

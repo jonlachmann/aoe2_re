@@ -6,6 +6,6 @@
 
 class C_cluster_5A70E0 {
 public:
-    void method_000();  // sub_5A70E0 [lifted]
+    void method_000();  // sub_5A70E0 [matched] — Source/sim/C_tpnl_inv.cpp
     void method_001();  // sub_5A7100 [matched] — Source/sim/C_tpnl_inv.cpp
 };

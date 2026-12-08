@@ -171,3 +171,11 @@ int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, i
 #endif
     return 1;
 }
+
+// 0x5508F0 — the per-type count at +0x5C4 (rule-engine context 0x741F64
+// callers 0x5538CB / 0x553BAB).
+MATCH_FUNC(0x5508F0)
+int T5502B0List::Get_5508F0(int index)
+{
+    return *(int*)((char*)this + 0x5c4 + index * 4);
+}

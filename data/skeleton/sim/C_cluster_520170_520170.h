@@ -7,5 +7,5 @@
 class C_cluster_520170 {
 public:
     void method_000();  // sub_520170 [wip] — Source/sim/C_cluster_5200F0.cpp
-    void method_001();  // sub_5203C0 [matched] — Source/sim/C_cluster_520170.cpp
+    void method_001();  // sub_5203C0 [matched] — Source/sim/C_cluster_5200F0.cpp
 };

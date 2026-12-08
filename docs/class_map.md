@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 4324 |
-| wip | 288 |
+| matched | 4331 |
+| wip | 290 |
 | verified | 9 |
-| lifted | 3016 |
+| lifted | 3007 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -118,7 +118,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x622838` | `C_pnl_btn` | 63 | 0 | pnl_btn | 49 | 14 |
 | `0x622934` | `C_pnl_edit` | 61 | 5 | pnl_edit | 57 | 9 |
 | `0x622A28` | `C_pnl_inp` | 74 | 0 | pnl_inp | 59 | 15 |
-| `0x622B50` | `C_pnl_lst` | 73 | 14 | pnl_lst | 71 | 16 |
+| `0x622B50` | `C_pnl_lst` | 73 | 14 | pnl_lst | 72 | 15 |
 | `0x622C74` | `C_pnl_msg` | 62 | 1 | pnl_msg | 54 | 9 |
 | `0x622D6C` | `C_pnl_pic` | 61 | 0 | pnl_pic | 55 | 6 |
 | `0x622E60` | `C_pnl_scbr` | 61 | 1 | pnl_scbr | 53 | 9 |
@@ -141,7 +141,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x623C5C` | `C_vt623C5C` | 61 | 1 | — | 53 | 9 |
 | `0x623E50` | `C_vt623E50` | 3 | 1 | — | 4 | 0 |
 | `0x623E5C` | `C_vt623E5C` | 4 | 1 | — | 3 | 2 |
-| `0x623F24` | `C_scr_ach` | 87 | 2 | panel_ez, scr_ach | 73 | 16 |
+| `0x623F24` | `C_scr_ach` | 87 | 2 | panel_ez, scr_ach | 74 | 15 |
 | `0x624100` | `C_vt624100` | 87 | 1 | panel_ez | 79 | 9 |
 | `0x6242DC` | `C_vt6242DC` | 87 | 1 | panel_ez | 79 | 9 |
 | `0x6244B8` | `C_vt6244B8` | 87 | 0 | panel_ez | 79 | 8 |
@@ -159,7 +159,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6258F8` | `C_vt6258F8` | 93 | 0 | panel_ez | 83 | 10 |
 | `0x625A6C` | `C_vt625A6C` | 87 | 0 | panel_ez | 79 | 8 |
 | `0x625C48` | `C_vt625C48` | 87 | 1 | panel_ez | 80 | 8 |
-| `0x625DA4` | `C_vt625DA4` | 87 | 1 | panel_ez | 77 | 11 |
+| `0x625DA4` | `C_vt625DA4` | 87 | 1 | panel_ez | 78 | 10 |
 | `0x625F80` | `C_TRIBE_Screen_Options` | 87 | 3 | TRIBE_Screen_Options, panel_ez | 80 | 10 |
 | `0x62615C` | `C_vt62615C` | 87 | 1 | panel_ez | 80 | 8 |
 | `0x626338` | `C_scr_sed` | 87 | 2 | panel_ez, scr_sed | 75 | 14 |
@@ -201,7 +201,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6296A0` | `C_vt6296A0` | 23 | 1 | — | 17 | 7 |
 | `0x62983C` | `C_vt62983C` | 15 | 1 | — | 14 | 2 |
 | `0x6299CC` | `C_vt6299CC` | 23 | 3 | — | 19 | 7 |
-| `0x629AB0` | `C_vt629AB0` | 16 | 1 | — | 16 | 1 |
+| `0x629AB0` | `C_vt629AB0` | 16 | 1 | — | 17 | 0 |
 | `0x629B70` | `C_vt629B70` | 1 | 1 | — | 2 | 0 |
 | `0x629B74` | `C_vt629B74` | 16 | 1 | — | 14 | 3 |
 | `0x629C38` | `C_vt629C38` | 1 | 1 | — | 1 | 1 |
@@ -224,7 +224,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62AC80` | `C_vt62AC80` | 89 | 1 | panel_ez | 79 | 11 |
 | `0x62AF98` | `C_vt62AF98` | 3 | 1 | — | 3 | 1 |
 | `0x62B024` | `C_vt62B024` | 1 | 1 | — | 1 | 1 |
-| `0x62B0A8` | `C_vt62B0A8` | 27 | 1 | — | 20 | 8 |
+| `0x62B0A8` | `C_vt62B0A8` | 27 | 1 | — | 21 | 7 |
 | `0x62B198` | `C_vt62B198` | 26 | 1 | — | 20 | 7 |
 | `0x62B214` | `C_vt62B214` | 4 | 0 | — | 2 | 2 |
 | `0x62B224` | `C_vt62B224` | 25 | 1 | — | 17 | 9 |
@@ -514,9 +514,9 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_59E300` | this-edge component with no rooted object identity | 3 | 0 | 3 |
 | `C_cluster_5A4D90` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_5A5310` | this-edge component with no rooted object identity | 2 | 0 | 2 |
-| `C_cluster_5A70E0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
+| `C_cluster_5A70E0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5A7870` | this-edge component with no rooted object identity | 2 | 1 | 1 |
-| `C_cluster_5A7920` | this-edge component with no rooted object identity | 2 | 0 | 2 |
+| `C_cluster_5A7920` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_5B4420` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_5B4530` | this-edge component with no rooted object identity | 3 | 2 | 1 |
 | `C_cluster_5B4540` | this-edge component with no rooted object identity | 2 | 1 | 1 |
@@ -603,7 +603,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | game | 434 | 348 | 16 | 70 |
 | gfx | 394 | 253 | 13 | 128 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1252 | 775 | 57 | 420 |
+| sim | 1252 | 775 | 58 | 419 |
 | ui | 1188 | 760 | 66 | 362 |
 
 ## Skeleton tree

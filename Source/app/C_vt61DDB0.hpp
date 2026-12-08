@@ -57,6 +57,7 @@ public:
     N41AAC0* list_4;              // +0x04
     int field_8;                  // +0x08 owner (T52C130), handed to the draws
 
+    C_vt61DDB0* Init_41A420(int v);   // 0x41A420 ctor
     void Dtor_41A460();
     void Clear_41A690();
     void Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5);

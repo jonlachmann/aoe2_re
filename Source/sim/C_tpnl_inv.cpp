@@ -85,6 +85,7 @@ public:
     void Base_4A1160();
     void M_5A70E0(void* p);
     void M_5A72E0(unsigned int a1, char a2);
+    int M_5A73C0(int x, int y, int a3);
     void Refresh_5A7100();
     void M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
     void Draw_5A6B60();
@@ -383,4 +384,26 @@ void C_tpnl_inv::M_5A72E0(unsigned int a1, char a2)
             field_13c = (char)red;
         v_020(red);
     }
+}
+
+// 0x5A73C0 — hit-test the five 0x10-byte row rects at +0x140 (0..4) with the
+// rect test helper 0x4A1D50(x,y,rect); return i+0xA8C1 when a3 is set, i+0xA4D9
+// otherwise, and 0 when no row is hit.
+class S4A1D50Fwd {
+public:
+    int M_4A1D50(int x, int y, int* rect);
+};
+MATCH_FUNC(0x5A73C0)
+int C_tpnl_inv::M_5A73C0(int x, int y, int a3)
+{
+    int i = 0;
+    int* rect = (int*)((char*)this + 0x140);
+    for (; i < 5; i++, rect += 4) {
+        if (((S4A1D50Fwd*)this)->M_4A1D50(x, y, rect)) {
+            if (a3)
+                return i + 0xa8c1;
+            return i + 0xa4d9;
+        }
+    }
+    return 0;
 }

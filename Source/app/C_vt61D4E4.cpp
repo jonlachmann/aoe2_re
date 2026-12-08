@@ -108,3 +108,19 @@ Sd40EA00* Sd40EA00::D_40EA00(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x40EB90 — forward to the rule-table base 0x40DE50 (caller 0x5C92D0 runs it
+// on the world's +0x1F8 rule system).
+class T40DE50 {
+public:
+    int Other_40DE50(int a2);
+};
+class S40EB90 {
+public:
+    int M_40EB90(int a2);
+};
+MATCH_FUNC(0x40EB90)
+int S40EB90::M_40EB90(int a2)
+{
+    return ((T40DE50*)this)->Other_40DE50(a2);
+}

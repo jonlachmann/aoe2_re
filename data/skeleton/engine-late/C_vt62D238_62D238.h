@@ -74,11 +74,11 @@ public:
     virtual void slot_062();  // slot +0x0F8: sub_5E7060 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_063();  // slot +0x0FC: sub_5E7290 [lifted]
     virtual void slot_064();  // slot +0x100: sub_5E7330 [lifted]
-    virtual void slot_065();  // slot +0x104: sub_5EA410 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_065();  // slot +0x104: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_066();  // slot +0x108: sub_5E30D0 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_067();  // slot +0x10C: sub_5E4250 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_068();  // slot +0x110: sub_5E41F0 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_069();  // slot +0x114: sub_5EA510 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_069();  // slot +0x114: sub_5EA510 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_070();  // slot +0x118: sub_5EA6E0 [matched] — Source/engine-late/C_vt62D238.cpp
     void method_000();  // sub_5E2CF0 [matched]: same object, connected by this-edge call sites — Source/engine-late/C_vt62D238.cpp
 };

@@ -5,6 +5,8 @@
 #include "Function.hpp"
 
 class T51E7F0Entry;
+class C_cluster_522EB0;          // TClipSpan (sim/C_cluster_522EB0.hpp)
+struct ViewOutline;               // draw-list node outline view (C_view.cpp)
 
 // One map tile (28 bytes; row pointer table at map+0x8E8C).
 struct ViewTile {
@@ -16,7 +18,9 @@ struct ViewTile {
     unsigned char f7;             // +0x07
     char pad_08;
     unsigned char f9;             // +0x09
-    char pad_0a[3];
+    unsigned char ba;             // +0x0A draw flags (0x5D8B30)
+    unsigned char bb;             // +0x0B bit 0: blend pending
+    char pad_0c;
     unsigned char num_objs;       // +0x0D objects on this tile (0x5DA460)
     char pad_0e[0x10 - 0x0e];
     T51E7F0Entry* pic;            // +0x10 cached blended tile image (0x5DA370)
@@ -49,7 +53,10 @@ struct ViewTerrain {              // 0x1A0 bytes
     unsigned char loaded;         // +0x00 (map+0x8C)
     char pad_01[0x20 - 0x01];
     T51E7F0Entry* pic;            // +0x20 (map+0xAC) terrain shape
-    char pad_24[0x4c - 0x24];
+    char pad_24[0x28 - 0x24];
+    int prio;                     // +0x28 (map+0xB4) blend priority
+    int btype;                    // +0x2C (map+0xB8) blend type
+    char pad_30[0x4c - 0x30];
     unsigned char fd8;            // +0x4C (map+0xD8)
     unsigned char fd9;            // +0x4D (map+0xD9)
     ViewFrameSet frames[19];      // +0x4E by tile-size index (0x5DA280)
@@ -81,6 +88,8 @@ struct ViewMap {
     char pad_8eb8[0x8ecd - 0x8eb8];
     char f8ecd;                   // +0x8ECD
     char f8ece;                   // +0x8ECE
+    char pad_8ecf[0x9038 - 0x8ecf];
+    int f9038;                    // +0x9038 drop cached tile images after drawing
 
     void Sub_481410(short dx, short dy, ViewTile* tile, float* fx, float* fy);
     void M_47C740(int x0, int y0, int x1, int y1, int flags);
@@ -189,7 +198,8 @@ struct ViewDrawSys {
 struct ViewDrawArea {
     ViewDrawSys* sys;             // +0x00
     void* hwnd_04;                // +0x04
-    char pad_08[0x18 - 0x08];
+    int bits_08;                  // +0x08 surface bits (0x5D8280)
+    char pad_0c[0x18 - 0x0c];
     int width;                    // +0x18
     int height;                   // +0x1C
     char pad_20[0x28 - 0x20];
@@ -429,24 +439,12 @@ public:
     int f70;                      // +0x70 visible
     char pad_74[4];
     int f78;                      // +0x78
-    char pad_7c[0x80 - 0x7c];
-    int next_id;                  // +0x80 next free id >= 0 (0x5EA470)
-    int next_neg_id;              // +0x84 next negative id, counts down (0x5EA4D0)
-    int fixed_id;                 // +0x88 id handed out while +0x8C is set
-    unsigned char f8c;            // +0x8C (cleared by 0x5EA510 on replace)
-    char pad_8d[3];
+    char pad_7c[0x90 - 0x7c];
     int clip_left;                // +0x90
     int clip_top;                 // +0x94
     int clip_right;               // +0x98
     int clip_bottom;              // +0x9C
-    char pad_a0[0xac - 0xa0];
-    struct ViewSlotObj** objs;    // +0xAC objects by id >= 0 (mirrored to g_772274)
-    int num_objs;                 // +0xB0
-    int max_objs;                 // +0xB4
-    struct ViewSlotObj** negs;    // +0xB8 objects by -id
-    int num_negs;                 // +0xBC
-    int max_negs;                 // +0xC0
-    char pad_c4[0xf3 - 0xc4];
+    char pad_a0[0xf3 - 0xa0];
     unsigned char bg_color;       // +0xF3
     char pad_f4[4];
     int scroll_x;                 // +0xF8
@@ -517,7 +515,9 @@ public:
     ViewHit* hit_pool[5];         // +0x310 per-level hit pools (64 each, 1..4)
     int hit_used[5];              // +0x324
     ViewDrawArea* back;           // +0x338 cached back buffer
-    char pad_33c[0x348 - 0x33c];
+    int f33c;                     // +0x33C bits the row table was built for (never stored)
+    unsigned char** rows_340;     // +0x340 clip-rect row pointers (0x5D8280)
+    int num_rows_344;             // +0x344
     ViewOverlay* f348;            // +0x348
     ViewOverlay* f34c;            // +0x34C
     char pad_350[4];
@@ -582,6 +582,8 @@ public:
     void Sub_5D5AB0();
     char Select_5D5C70(int a1, int x0, int y0, int x1, int y1);
     int Screen_5D6000(short tx, short ty, short* sx, short* sy, int elev);
+    void Post_5D8280();
+    void Dirty_5D8340(ViewOutline* s, C_cluster_522EB0* clip);
     void Outline_5D8650(struct ViewOutline* s, class TDrawArea* da);
     void FreeAnims_5DB200();
     char Visible_5DB240(int id, char any);
@@ -605,6 +607,10 @@ public:
                     short* out_sx, short* out_sy);
     int Shape_5D8990(int c, int r, int w, int h, int mask, unsigned char edge);
     short Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r);
+    char Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
+                      T51E7F0Entry* b, int bf, int edge, int mode, int shift);
+    int DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
+                           unsigned char vis, int a8, int a9);
     int Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, int* pt);
     ViewObject* Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
                             ViewPoint* pt, int a4, short* a8, short* a9,
@@ -620,10 +626,5 @@ public:
                      ViewObject* sel, int any);
     char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
                      ViewObject* sel);
-    int Get194_5EA3A0();          // 0x5EA3A0 lazily cached g_6645c4 Get9BE
-    int M_5EA410(int unused);
-    struct ViewSlotObj* Get_5EA420(int id);
-    int NextId_5EA470();
-    int NextNegId_5EA4D0();
-    int Add_5EA510(struct ViewSlotObj* o);
+    // 0x5EA3A0..0x5EA510 (formerly filed here) are world methods: engine-late/C_vt62D238.cpp.
 };

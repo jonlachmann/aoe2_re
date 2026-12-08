@@ -126,4 +126,5 @@ public:
     int M_550560(int key);
     T5502B0Node* M_40B480(int id);
     int M_550600(int kind, int key, int a3, float x, float y, int id, int a7);
+    int Get_5508F0(int index);    // counts_5c4[index]
 };

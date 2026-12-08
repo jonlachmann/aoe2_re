@@ -108,6 +108,8 @@ public:
     int M_406140(int a1, int a2, int a3, int a4);
     int Find_4060B0(int a1);
     void* Get_406180(int a1);
+    int Get_406170();             // head node obj (current action)
+    int M_4061B0();               // current action +0x30
     void M_406060(int a1);
     void* M_406020();
     void M_405F00(int a1);

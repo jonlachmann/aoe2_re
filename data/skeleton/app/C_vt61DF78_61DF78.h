@@ -10,7 +10,7 @@
 
 class C_vt61DF78 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_41BC60 [matched] — Source/app/free_app.cpp
+    virtual void slot_000();  // slot +0x000: sub_41BC60 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_001();  // slot +0x004: sub_41CF70 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_002();  // slot +0x008: sub_41FAC0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_003();  // slot +0x00C: sub_41BC00 [matched] — Source/app/C_vt61DF78.cpp
@@ -36,7 +36,7 @@ public:
     virtual void slot_023();  // slot +0x05C: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_024();  // slot +0x060: sub_41E2D0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_025();  // slot +0x064: sub_41EE80 [lifted]
-    virtual void slot_026();  // slot +0x068: sub_5EA410 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_026();  // slot +0x068: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_027();  // slot +0x06C: sub_407B30 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_028();  // slot +0x070: sub_407BE0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_029();  // slot +0x074: sub_41BC80 [matched] — Source/app/C_vt61DF78.cpp

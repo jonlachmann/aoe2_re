@@ -21,6 +21,50 @@ public:
     void M_422D00();
 };
 
+// 0x422980 — initialize the S422D50-derived grid object: zero the two 10-entry
+// arrays, `new` a 0x198 name object through the matched 0x58A780 initializer
+// (argument is g_6645C4+0x80), store it at +0x128, set +0 to the caller's
+// context pointer, zero +0x120, clear the 51-entry +0x54 array, zero +0x124 and
+// run the matched 0x422D50(0..9, 0) seed loop. Returns this.
+class TG6645L {
+public:
+    char pad_00[0x80];
+    int field_80;
+    int Get_80() const { return field_80; }   // inline getter: needed for the arg register
+};
+class S422980Name {
+public:
+    char pad_00[0x198];
+    S422980Name(int a1);
+};
+class S422980 : public S422D50 {
+public:
+    int field_120;                // +0x120
+    int field_124;                // +0x124
+    void* field_128;              // +0x128
+    S422980* Init_422980(int a1);
+};
+// The 0x58A780 ctor argument must come through an inline const getter: a plain
+// ->field_80 read makes VC6 load it into edx instead of the original's ecx.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x422980)
+S422980* S422980::Init_422980(int a1)
+{
+    memset(arr_04, 0, sizeof(arr_04));
+    memset(arr_2c, 0, sizeof(arr_2c));
+    S422980Name* p = new S422980Name(((TG6645L*)g_6645c4)->Get_80());
+    *(int*)((char*)this) = a1;
+    field_128 = (void*)p;
+    field_120 = 0;
+    for (int i3 = 0; i3 < 51; i3++)
+        arr_54[i3] = 0;
+    field_124 = 0;
+    for (int i4 = 0; i4 <= 9; i4++)
+        M_422D50(i4, 0);
+    return this;
+}
+#pragma function(memset)
+
 // 0x422A40 — helper call then release the pointer field at +0x128.
 class Tr422D00 {
 public:
@@ -140,4 +184,96 @@ void Sr422D00::M_422D00()
         array_54[i] = 0;
     }
     field_124 = 0;
+}
+
+class S42SetBulk {
+public:
+    void SetInt_422D40(int v);
+};
+
+MATCH_FUNC(0x422D40)
+void S42SetBulk::SetInt_422D40(int v)
+{
+    *(int*)((char*)this + 0x0) = v;
+}
+
+MATCH_FUNC(0x422D50)
+void S422D50::M_422D50(int i, int v)
+{
+    if (i > 0 && i <= 9)
+        arr_04[i] = v;
+}
+
+MATCH_FUNC(0x422D70)
+int S422D50::M_422D70(int i)
+{
+    if (i >= 0 && i <= 9)
+        return arr_04[i];
+    return 0;
+}
+
+MATCH_FUNC(0x422D90)
+void S422D50::M_422D90(int i, int v)
+{
+    if (i > 0 && i <= 9)
+        arr_2c[i] = v;
+}
+
+MATCH_FUNC(0x422DB0)
+int S422D50::M_422DB0(int i)
+{
+    if (i >= 0 && i <= 9)
+        return arr_2c[i];
+    return 0;
+}
+
+// sub_422DD0 (VA 0x422DD0, 0xB bytes) - member: tail-calls the object at +0x128
+// when present, otherwise returns void.
+class T58A9A0 {
+public:
+    void Other_58A9A0();
+};
+class S422DD0 {
+public:
+    void M_422DD0();
+};
+
+MATCH_FUNC(0x422DD0)
+void S422DD0::M_422DD0()
+{
+    char* a = *(char**)((char*)this + 0x128);
+    if (a != 0)
+        ((T58A9A0*)a)->Other_58A9A0();
+}
+
+// 0x422DE0 — forward the arg to the chat object at +0x128 (0x58A9D0); 1 when absent.
+class T58A9D0 {
+public:
+    int Other_58A9D0(int a);
+};
+class S422DE0 {
+public:
+    char pad_00[0x128];
+    T58A9D0* field_128;           // +0x128
+    int M_422DE0(int a);
+};
+
+MATCH_FUNC(0x422DE0)
+int S422DE0::M_422DE0(int a)
+{
+    if (field_128)
+        return field_128->Other_58A9D0(a);
+    return 1;
+}
+
+MATCH_FUNC(0x422E00)
+int M_422E00()
+{
+    return 0x32;
+}
+
+MATCH_FUNC(0x422E10)
+int T4ED280Global::Get_422E10()
+{
+    return *(int*)((char*)this + 0x120);
 }

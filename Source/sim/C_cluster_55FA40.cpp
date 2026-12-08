@@ -39,11 +39,7 @@ int C_cluster_55FA40::Init_55D4E0()
 #pragma function(strcpy)
 #endif
 
-class S55SetBulk {
-public:
-    void SetInt_550990(int v);
-    void SetInt_55D910(int v);
-};
+#include "sim/S55SetBulk.hpp"
 
 MATCH_FUNC(0x55D910)
 void S55SetBulk::SetInt_55D910(int v)
@@ -1927,6 +1923,13 @@ int List55FA40::AddUnique_568000(int v)
     data[count] = v;
     count++;
     return 1;
+}
+
+// 0x569C70 — empty static helper of this TU (bare ret, no code/data refs;
+// follows the 0x569C40 static-table cleanup).
+MATCH_FUNC(0x569C70)
+void M_569C70()
+{
 }
 
 // 0x569DD0 — remember an attack: a ring node (+0x2094 sentinel) with the

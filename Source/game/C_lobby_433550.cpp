@@ -1,9 +1,10 @@
 // C_lobby_433550 — the DirectPlay lobby / Zone launch object (ctor 0x433550,
-// matched in free_game.cpp as T433550_433550; the comm object keeps it at
-// +0x15F0, see S434530). Bodies 0x4337C0..0x434640; the layout below is the
-// ctor's (T433550_433550) with the fields these bodies use.
+// matched below as T433550_433550, teardown 0x433750; the comm object keeps it
+// at +0x15F0, see S434530). Bodies 0x433550..0x434640; the C_lobby_433550 layout
+// is the ctor's (T433550_433550) with the fields these bodies use.
 #include "Function.hpp"
 #include "globals.hpp"
+#include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "game/C_global_66451C.hpp"
 
@@ -96,6 +97,116 @@ public:
     long RequestPresets_434570();
     long Send_434640(void* data, unsigned int len, G433550 guid);
 };
+
+#include <string.h>
+#pragma intrinsic(strcpy)   // T433550Opts inline ctor (0x433550)
+// 0x433550 — constructor of the object 0x433750 tears down: +0 = a1, +0xC = a2,
+// +0x1C = new 0x424BC0 node(a1), +0x17C = 1, the rest zeroed; the +0x20 block
+// (0x158 bytes) is an inline-constructed options record (two 0x01-filled byte
+// runs, an empty 260-byte name, defaults 2/2/3/100/0xE/1). Written as byte
+// loops: VC6 folds them into the same dword stores as the original, while
+// memset() would compute a lea'd destination for the second run.
+class T433550Node {
+public:
+    int field_0;
+    int field_4;
+    T433550Node(int v);           // 0x424BC0 (matched as S424BC0::Init_424BC0)
+};
+struct T433550Opts {
+    unsigned char f0[15];         // +0x00 all 1
+    unsigned char f_f, f_10, f_11;
+    char name[260];               // +0x12
+    unsigned char f116[16];       // +0x116 all 1
+    unsigned char f126, f127, f128, f129, f12a, f12b, f12c;
+    char pad_12d[3];
+    int f130;                     // +0x130 = 100
+    unsigned char f134, f135, f136, f137, f138, f139, f13a;
+    char pad_13b;
+    int f13c;
+    unsigned char f140, f141, f142, f143, f144, f145, f146, f147;
+    unsigned char f148, f149, f14a, f14b, f14c, f14d, f14e, f14f;
+    unsigned char f150, f151, f152, f153, f154, f155, f156, f157;
+    T433550Opts()
+    {
+        int i;
+        for (i = 0; i < 15; i++)
+            f0[i] = 1;
+        f_f = 0; f_10 = 0; f_11 = 0;
+        strcpy(name, (char*)ADDR(0x662be0));
+        for (i = 0; i < 16; i++)
+            f116[i] = 1;
+        f126 = 0; f127 = 2; f128 = 0; f157 = 3; f155 = 1; f156 = 0; f129 = 2;
+        f12a = 0; f12b = 0; f12c = 0; f130 = 100; f134 = 0; f135 = 1;
+        f136 = 0; f137 = 0; f138 = 0; f139 = 0; f13a = 0; f13c = 0;
+        f140 = 0; f141 = 0; f142 = 0; f143 = 0; f144 = 0; f147 = 0; f148 = 0; f145 = 0; f146 = 0;
+        f149 = 0; f14a = 0; f14b = 0; f14c = 0; f14d = 0; f14e = 0; f14f = 0xe;
+        f150 = 0; f151 = 1; f152 = 0; f153 = 1; f154 = 0;
+    }
+};
+class T433550_433550 {
+public:
+    int field_0;
+    int field_4;
+    int field_8;
+    int field_c;
+    int field_10;
+    int field_14;
+    unsigned char field_18;
+    char pad_19[3];
+    T433550Node* field_1c;        // +0x1C (released by 0x433750)
+    T433550Opts opts;             // +0x20
+    int field_178;
+    int field_17c;
+    int field_180;
+    int field_184;
+    int field_188;
+    T433550_433550(int a1, int a2);
+};
+MATCH_FUNC(0x433550)
+T433550_433550::T433550_433550(int a1, int a2)
+{
+    field_0 = a1;
+    field_1c = new T433550Node(a1);
+    field_10 = 0;
+    field_14 = 0;
+    field_4 = 0;
+    field_8 = 0;
+    field_18 = 0;
+    field_178 = 0;
+    field_c = a2;
+    field_188 = 0;
+    field_184 = 0;
+    field_180 = 0;
+    field_17c = 1;
+}
+
+// 0x433750 — helper call then release the pointer field at +0x1c.
+extern void __cdecl sub_5F90B0(void* p);
+class Tr433780 {
+public:
+    void Other_433780();
+};
+class Tr4378C0 {
+public:
+    void Other_4378C0();
+};
+class Sr433750 {
+public:
+    char pad_00[0x1c];
+    Tr4378C0* field_1c;           // +0x1c
+    void M_433750();
+};
+MATCH_FUNC(0x433750)
+void Sr433750::M_433750()
+{
+    ((Tr433780*)this)->Other_433780();
+    Tr4378C0* p = this->field_1c;
+    if (p) {
+        p->Other_4378C0();
+        sub_5F90B0(p);
+    }
+}
+#pragma function(strcpy)
 
 #ifndef MATCHED_NATIVE
 typedef void (__cdecl *Log3Fn_433550)(int h, int lvl, const char* fmt);

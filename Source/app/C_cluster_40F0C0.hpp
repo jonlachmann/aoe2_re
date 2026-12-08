@@ -53,6 +53,8 @@ public:
     int (*fn_10)(int a, int b, int c, int d); // +0x10 (cdecl: caller cleans args)
     unsigned char t_14, t_15, t_16, t_17; // +0x14..+0x17
 
+    C_cluster_40F0C0_Op* Init_410680();  // 0x410680 default ctor
+    void Clear_4106A0();          // 0x4106A0 drop fn_10
     void Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
                      unsigned char a, unsigned char b, unsigned char c, unsigned char d);
     int Argc_4107E0();
@@ -85,8 +87,12 @@ public:
     unsigned char argc_00;        // +0 (0..4)
     char pad_01[3];
     void (*fn_04)();              // +4 cdecl action, called with argc_00 args
-    char pad_08[0xc - 8];
+    unsigned char t_08, t_09, t_0a, t_0b; // +0x08..+0x0B
 
+    C_cluster_40F0C0_Op2* Init_409E60();  // 0x409E60 default ctor
+    void Clear_409E80();                  // 0x409E80 drop fn_04
+    void Init_409E90(unsigned char argc, int fn, unsigned char a,
+                     unsigned char b, unsigned char c, unsigned char d);
     void Call_409EC0(int a, int b, int c, int d);
     int Argc_409F40();
 };

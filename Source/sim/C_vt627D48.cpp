@@ -15,12 +15,7 @@ public:
     C_cluster_472AA0* Init_472AA0(int a1, int a2);
     char Hook_472B20(int a1, int a2);
 };
-class S472AA0Base {
-public:
-    char pad_00[0x1c];
-    S472AA0Base(int a1, int a2);
-    ~S472AA0Base();
-};
+#include "sim/C_539A60.hpp"
 S472AA0Base::~S472AA0Base()
 {
 }
@@ -28,11 +23,6 @@ S472AA0Base::S472AA0Base(int a1, int a2)
 {
     ((C_cluster_472AA0*)this)->Init_472AA0(a1, a2);
 }
-class C_539A60 : public S472AA0Base {
-public:
-    C_539A60(int a1, int a2);
-    void M_539B00(int a1);
-};
 MATCH_FUNC(0x539A60)
 C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 {

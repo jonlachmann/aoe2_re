@@ -1,4 +1,13 @@
 #include "C_cluster_438F10.hpp"
+
+// 0x438F00 — tail-call forwarder (this still in ecx) to the 0x438F10 teardown.
+extern void sub_438F10();
+MATCH_FUNC(0x438F00)
+void __cdecl sub_438F00()
+{
+    sub_438F10();
+}
+
 #include "matched_mem.h"
 
 extern void __cdecl Free_5F90B0(void* p);

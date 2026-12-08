@@ -19,7 +19,7 @@ public:
     void method_010();  // sub_42FD60 [matched] — Source/game/C_global_66451C.cpp
     void method_011();  // sub_4302F0 [lifted]
     void method_012();  // sub_4308C0 [matched] — Source/game/C_global_66451C.cpp
-    void method_013();  // sub_430A70 [matched] — Source/game/free_game.cpp
+    void method_013();  // sub_430A70 [matched] — Source/game/C_global_66451C.cpp
     void method_014();  // sub_430AF0 [lifted]
     void method_015();  // sub_430B20 [lifted]
     void method_016();  // sub_431680 [matched] — Source/game/C_global_66451C.cpp

@@ -129,3 +129,10 @@ int C_cluster_422460::GetNames_4228F0(char*** out)
         sub_499C40(&(*out)[i], entries_108[i].name_8);
     return count_104;
 }
+
+// 0x422960 — entry i's display name (entries_108[i].name_8).
+MATCH_FUNC(0x422960)
+char* C_cluster_422460::EntryName_422960(int index)
+{
+    return entries_108[index].name_8;
+}

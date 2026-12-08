@@ -138,7 +138,7 @@ int C_global_66451C::M_42B0B0(int id, void* data, unsigned int size, int* flags)
 }
 
 // 0x42B1C0 — send the guaranteed-delivery ACK 'A' {v} to `player`.
-class S424BC0 { public: void M_424C20(long hr, const char* where); };
+#include "game/C_cluster_424BC0.hpp"
 MATCH_FUNC(0x42B1C0)
 int C_global_66451C::M_42B1C0(int v, int player)
 {

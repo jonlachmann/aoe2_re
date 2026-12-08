@@ -139,6 +139,86 @@ int C_global_66451C::M_4256C0()
     return 1;
 }
 
+// 0x426070 — ten-dword clear constructor, returns this.
+class S426070 {
+public:
+    int field_0;                  // +0x00
+    int field_4;                  // +0x04
+    int field_8;                  // +0x08
+    int field_c;                  // +0x0C
+    int array_10[10];             // +0x10
+    S426070* Init_426070();
+    void Free_426090();
+};
+MATCH_FUNC(0x426070)
+S426070* S426070::Init_426070()
+{
+    field_0 = 0;
+    field_8 = 0;
+    field_4 = 0;
+    field_c = 0;
+    for (int i = 0; i < 10; ++i)
+        array_10[i] = 0;
+    return this;
+}
+
+// 0x426090 — S426070 destructor (vector dtor of the +0x1DD8 rows): free the
+// +0x08 block and clear the row.
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x426090)
+void S426070::Free_426090()
+{
+#ifndef MATCHED_NATIVE
+    field_0 = 0;
+    if (field_8)
+        sub_5F90B0((void*)field_8);
+    field_8 = 0;
+    field_4 = 0;
+    field_c = 0;
+    for (int i = 0; i < 10; ++i)
+        array_10[i] = 0;
+#endif
+}
+
+// 0x4260C0 — clear constructor of the 0x18-byte +0x1DDC rows (0x425750's vector).
+class S4260C0 {
+public:
+    int field_0;
+    int field_4;
+    int field_8;
+    int field_c;
+    int field_10;
+    S4260C0* Clear_4260C0();
+    void Free_4260E0();
+};
+
+MATCH_FUNC(0x4260C0)
+S4260C0* S4260C0::Clear_4260C0()
+{
+    field_0 = 0;
+    field_4 = 0;
+    field_8 = 0;
+    field_c = 0;
+    field_10 = 0;
+    return this;
+}
+
+// 0x4260E0 — S4260C0 destructor (vector dtor of the +0x1DDC rows): free the
+// +0x00 block and clear the row.
+MATCH_FUNC(0x4260E0)
+void S4260C0::Free_4260E0()
+{
+#ifndef MATCHED_NATIVE
+    if (field_0)
+        sub_5F90B0((void*)field_0);
+    field_0 = 0;
+    field_4 = 0;
+    field_8 = 0;
+    field_c = 0;
+    field_10 = 0;
+#endif
+}
+
 // 0x4262E0 — for every live slot whose DirectPlay name still resolves,
 // broadcast message 0x4B {slot, id, ?, turn}; slots without the +0x13BC flag
 // are dropped (0x429770) and logged.
@@ -266,7 +346,7 @@ int C_global_66451C::M_426420()
 extern int g_665348;              // DirectPlay local player id
 extern int g_665340;              // IDirectPlay interface
 #ifndef MATCHED_NATIVE
-class S424BC0 { public: void M_424C20(long hr, const char* where); };
+#include "game/C_cluster_424BC0.hpp"
 struct IDP427120 {
     virtual void __stdcall V00(); virtual void __stdcall V04(); virtual void __stdcall V08();
     virtual void __stdcall V0C(); virtual void __stdcall V10(); virtual void __stdcall V14();
@@ -327,6 +407,288 @@ void C_global_66451C::M_4266D0()
     field_26c4 = 1;
     field_26c8 = 0;
     ((T4266D0*)g_66450c)->M_439BD0(block_26b0);
+}
+
+#include "globals.hpp"
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+extern void __cdecl sub_4378C0(int a1, ...);
+typedef void (__cdecl *Log2Fn_426740)(int, int);
+typedef void (__cdecl *Log4Fn_426740)(int, int, int, int);
+typedef void (__cdecl *Log6Fn_426740)(int, int, int, int, int, int);
+
+class T426740Panel;
+class T426740Com {
+public:
+    T426740Com(T426740Panel* w, int a, int b, int c);
+    char pad_00[0xa50];
+    void M_45C100();
+    int M_45BEE0(unsigned int i);
+    int M_45C790();
+    int M_45C4E0();
+    void M_45C880();
+    int M_45C6E0(char* buf, int* n);
+};
+class T426740Q {
+public:
+    unsigned char M_438880();
+    unsigned char M_438C00();
+    void M_438550(unsigned int id, unsigned char a, unsigned char b);
+    int M_438680();
+    int M_438730(unsigned int t);
+    void M_438690();
+    void M_438820();
+    void M_438700();
+    void M_438C50(int* a, int* b, int c);
+    int M_438640();
+};
+class T426740Q2 { public: void M_439F40(unsigned int t); };
+class T426740Panel { public: void M_4DB790(int a, int b); };
+struct T426740Opt { char pad[0x29]; char byte_29; };
+extern unsigned long g_665354;
+extern unsigned long g_772a80;
+extern int g_75ff38;
+
+struct T426740Pkt { char type; int v; unsigned char a; unsigned char b; short pad; };
+
+class S426740 {
+public:
+    char pad_00[0x1c];
+    int field_1c;
+    char pad_20[0x10c8 - 0x20];
+    unsigned int field_10c8;      // turn
+    char pad_10cc[0x10e0 - 0x10cc];
+    unsigned int field_10e0;
+    int field_10e4;
+    int field_10e8;
+    unsigned int field_10ec;
+    char pad_10f0[0x12d0 - 0x10f0];
+    unsigned long field_12d0;
+    char pad_12d4[0x12d8 - 0x12d4];
+    unsigned short field_12d8;
+    char pad_12da[0x1344 - 0x12da];
+    unsigned long field_1344[1];
+    char pad_1348[0x15f8 - 0x1348];
+    T426740Q* field_15f8;
+    T426740Q2* field_15fc;
+    char pad_1600[0x160c - 0x1600];
+    int field_160c;
+    char pad_1610[0x1e38 - 0x1610];
+    int field_1e38;
+    char pad_1e3c[0x1e70 - 0x1e3c];
+    unsigned char field_1e70;
+    char pad_1e71[0x203c - 0x1e71];
+    unsigned int field_203c[1];
+    char pad_2040[0x206c - 0x2040];
+    T426740Com* field_206c;
+    unsigned long field_2070;
+    char pad_2074[0x20bc - 0x2074];
+    int field_20bc;
+    char pad_20c0[0x20f0 - 0x20c0];
+    unsigned long field_20f0;
+    unsigned int field_20f4;
+    int field_20f8;
+    char pad_20fc[0x26c8 - 0x20fc];
+    int field_26c8;
+    char field_26cc[0x46b8 - 0x26cc];
+    int field_46b8;
+    char pad_46bc[0x4700 - 0x46bc];
+    T426740Panel* field_4700;
+    char pad_4704[0x4760 - 0x4704];
+    int field_4760;
+    int field_4764;
+    unsigned int field_4768[20];
+    unsigned int field_47b8;
+    unsigned long field_47bc;
+    unsigned int field_47c0;
+
+    int M_42D6C0(int k);
+    void M_427120();
+    void M_433350();
+    void M_431CE0();
+    void M_42BAF0(int a, int b, void* p, int n, int c);
+    int M_42AAF0();
+    int M_42D610(unsigned int i);
+    void M_42F940(unsigned int i);
+    void M_427410(int a);
+    int M_42D470();
+    void M_4262E0();
+    void M_431F50(char* buf, int n);
+    void M_426F50(char* buf, int a, int b);
+    void M_432A60(char* buf, int a);
+    void M_4256A0(int a);
+    void M_428AF0(unsigned int t);
+    int M_426740(unsigned int arg);
+};
+
+// 0x426740 — per-turn multiplayer sync tick (catalog size 704 is wrong: the body
+// runs to 0x426F08, 1992 bytes; 0x426A00/0x426A22 are interior labels).
+// Remaining diff: temp-register rotation from the first statement on
+// (orig reuses eax for the 0x149C load and does not sink the 0x4700 store),
+// a [ecx+eax] vs [eax+ecx] operand order, and the new() temp slot.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+WIP_FUNC(0x426740)
+int S426740::M_426740(unsigned int arg)
+{
+#ifndef MATCHED_NATIVE
+    unsigned long now;
+    int flag = 0;
+    if (field_206c)
+        field_206c->M_45C100();
+    field_4700 = (T426740Panel*)g_6645c4->field_149c;
+    if (field_10e4 == 0)
+        return field_1e38 == 4 ? 0 : -1;
+    if (field_10e0 > field_12d8)
+        return 0;
+    now = timeGetTime();
+    if (now - g_665354 >= 5000) {
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(6));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(5));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(4));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(3));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(2));
+        ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(1));
+        g_665354 = now;
+    }
+    M_427120();
+    field_1344[field_10e0] = now;
+    if (field_10c8 < 6) {
+        field_2070 = 0;
+        field_46b8 = 0;
+        field_4760 = 0;
+    }
+    if (field_10c8 == 7 && field_4760 == 0) {
+        field_4760 = 1;
+        ((Log4Fn_426740)sub_4378C0)(field_160c, 6, 0x64e368, ++field_20f8);
+    }
+    M_433350();
+    M_431CE0();
+    int v = field_1e70 + field_10c8;
+    if (field_10e4 != 0 && field_1e38 != 3 && field_203c[field_10e0] != field_10c8) {
+        field_203c[field_10e0] = field_10c8;
+        T426740Pkt pkt;
+        if (field_10c8 > 6) {
+            pkt.a = field_15f8->M_438880();
+            pkt.b = field_15f8->M_438C00();
+            field_47c0 = 0;
+            for (int i = 0; i < 20; i++)
+                field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
+            field_47c0 = field_47c0 > 0 ? field_47c0 : 0;
+            field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
+            field_47c0 = (field_47c0 + 5) / 10;
+            pkt.a += (unsigned char)field_47c0;
+            if (field_20f4 == 0)
+                field_15f8->M_438550(field_10e0, pkt.b, pkt.a);
+        }
+        g_772a80 = timeGetTime();
+        pkt.type = 0x44;
+        pkt.v = v;
+        M_42BAF0(0, 0x44, &pkt, 12, 0);
+    }
+    field_15fc->M_439F40(field_10c8);
+    if (field_10e8 == 1 && arg >= field_10ec)
+        return 0;
+    if (field_15f8->M_438680() && field_10c8 > 6)
+        return field_15f8->M_438730(field_10c8);
+    if (field_47bc == 0)
+        field_47bc = timeGetTime();
+    unsigned long last = 0;
+    if (!M_42AAF0()) {
+        if (field_1e38 < 5)
+            return 0;
+        field_15f8->M_438690();
+        unsigned long now2 = timeGetTime();
+        for (unsigned int i = 1; i <= field_12d8; i++) {
+            if (M_42D610(i) && i != field_10e0) {
+                if (last <= field_1344[i])
+                    last = field_1344[i];
+                unsigned long d = now2 - field_1344[i];
+                if (d > 40000 && field_10c8 > 7)
+                    flag = 1;
+                if (field_10c8 <= 7 && d > 120000) {
+                    ((Log4Fn_426740)sub_4378C0)(g_669558, 0x64e3c8, field_10c8, d);
+                    if (field_1c)
+                        M_42F940(i);
+                }
+                if (field_206c && field_206c->M_45BEE0(i) && field_206c->M_45C790())
+                    M_42F940(i);
+            }
+        }
+        unsigned long t = field_12d0;
+        if (last > t)
+            t = last;
+        if (now2 - t > 40000) {
+            M_427410(1);
+            field_12d0 = timeGetTime();
+        }
+        field_15f8->M_438820();
+        if (field_2070 && !field_206c && field_10c8 > 7
+            && (now2 - field_2070 > 60000 || flag) && !g_75ff38) {
+            if (!g_6645c4->array_1095[M_42D470()] && g_6645c4->field_41c && !((T426740Opt*)g_6645c4->field_41c)->byte_29) {
+                T426740Panel* w = (T426740Panel*)g_6645c4->field_149c;
+                if (w && !field_4764) {
+                    field_4764 = 1;
+                    g_6645c4->M_5B1560(0);
+                    g_66EA48.M_49F770((const char*)0x64e3bc, 0);
+                    field_206c = new T426740Com(w, 1, 0, 0);
+                    field_4764 = 0;
+                }
+            }
+        }
+        return 0;
+    }
+    field_2070 = now;
+    if (field_206c) {
+        if (field_206c->M_45C4E0()) {
+            field_206c->M_45C880();
+            M_4262E0();
+        } else {
+            char buf[260];
+            if (!field_206c->M_45C6E0(buf, &flag))
+                return 0;
+            if (flag == 0)
+                flag = field_20f8 + field_10c8;
+            M_431F50(buf, flag);
+        }
+    }
+    if (field_1e38 != 5)
+        return 0;
+    field_15f8->M_438700();
+    int a = 0, b = 0;
+    if (field_1c)
+        field_15f8->M_438C50(&a, &b, 1);
+    field_20bc = 0;
+    field_10c8++;
+    field_4768[field_47b8] = timeGetTime() - field_47bc;
+    if (++field_47b8 > 19)
+        field_47b8 = 0;
+    field_47bc = 0;
+    if ((field_20f0 == 0 || now >= field_20f0) && field_10c8 > 7) {
+        if (field_20f0 && field_1c && !field_10e8 && g_6645c4->M_422180(0x64e3b0)
+            && !g_6645c4->M_41F840()->field_a2) {
+            if (field_26c8) {
+                M_432A60(field_26cc, 0);
+            } else {
+                char name[260];
+                M_426F50(name, 0, 1);
+                M_432A60(name, 0);
+            }
+        }
+        field_20f0 = now + 300000;
+    }
+    if (field_10c8 >= field_20f4 + 2 && field_20f4 > 0) {
+        if (field_4700)
+            field_4700->M_4DB790(0, 0);
+        field_20f4 = 0;
+        if (field_1c)
+            M_4256A0(1);
+    }
+    ((Log6Fn_426740)sub_4378C0)(g_669558, 0x64e384, field_10c8, arg, a, b);
+    M_428AF0(field_10c8);
+    return field_15f8->M_438640();
+#else
+    (void)arg;
+    return 0;
+#endif
 }
 
 // 0x426F10 — count a vote (+0x46B8, logged) and mark slots 1..8 of the
@@ -1208,6 +1570,17 @@ int C_global_66451C::M_42D210()
     return *(int*)((char*)this + 0x1e38) == 4;
 }
 
+// 0x42D490 — field_1c (+0x1C) when +0x10E4 is set, else 1 (raw-offset S42D490
+// view, shared with sim/C_vt62C1E0.cpp).
+#include "game/S42D490.hpp"
+MATCH_FUNC(0x42D490)
+int S42D490::M_42D490()
+{
+    if (*(int*)((char*)this + 0x10e4) != 0)
+        return *(int*)((char*)this + 0x1c);
+    return 1;
+}
+
 // 0x42D580 — player state of slot p (+0x1FB4), 0 outside 1..count_12d8.
 MATCH_FUNC(0x42D580)
 int C_global_66451C::M_42D580(unsigned int player)
@@ -1304,6 +1677,13 @@ MATCH_FUNC(0x42E3D0)
 void C_global_66451C::M_42E3D0(int v)
 {
     *(int*)((char*)this + 0x130c) = v;
+}
+
+extern int g_665340;
+MATCH_FUNC(0x42F0A0)
+int Get_42F0A0()
+{
+    return g_665340;
 }
 
 // 0x42F0B0 — store the 16-byte GUID (passed by value) at +0x12DC.
@@ -1694,6 +2074,43 @@ found:
         m.size_4 = rows_3658[i].size_204;
         M_4302F0(&m);
         rows_3658[i].used_208 = 0;
+    }
+}
+
+// 0x430A70 — guarded registry setup through the 0x66451C request object: the
+// first 0x4BE010(0, 0x64FD8C) request must succeed, the second is returned to
+// 0x5FCC80 as the string to compare against 0x64FD9C, then a third request is
+// closed through 0x5FCC68 and the four-argument 0x4BDFB0 update runs.
+class S4BE010 {
+public:
+    char pad_00[4];
+    void* field_04;                 // +0x04
+    void* field_08;                 // +0x08
+    void* field_10;                 // +0x10
+    void* M_4BE010(int a1, int a2);
+    void M_4BDFB0(int a1, int a2, int a3, int a4);
+};
+extern int g_66451c;
+extern int __cdecl sub_5FCC80(char* a1, int a2);
+extern int __cdecl sub_5FCC68(int a1);
+
+MATCH_FUNC(0x430A70)
+void sub_430A70()
+{
+    if (g_66451c != 0)
+    {
+        void* p = ((S4BE010*)g_66451c)->M_4BE010(0, 0x64fd8c);
+        if (p != 0)
+        {
+            int rc = sub_5FCC80((char*)((S4BE010*)g_66451c)->M_4BE010(0, 0x64fd8c),
+                                (int)0x64fd9c);
+            if (rc == 0)
+            {
+                void* r = ((S4BE010*)g_66451c)->M_4BE010(rc, 0x64fd8c);
+                sub_5FCC68((int)r);
+                ((S4BE010*)g_66451c)->M_4BDFB0(0, 0x64fd8c, 0x64fd9c, 2);
+            }
+        }
     }
 }
 
@@ -2140,6 +2557,16 @@ int C_global_66451C::M_432070(int player)
         }
     }
     return -1;
+}
+
+// 0x4320E0 — store the arg byte at +0x1E31 when field_1c is set (raw-offset
+// S4320E0 view, shared with sim/C_vt62C1E0.cpp).
+#include "game/S4320E0.hpp"
+MATCH_FUNC(0x4320E0)
+void S4320E0::M_4320E0(unsigned char v)
+{
+    if (*(int*)((char*)this + 0x1c) != 0)
+        *(unsigned char*)((char*)this + 0x1e31) = v;
 }
 
 MATCH_FUNC(0x432100)

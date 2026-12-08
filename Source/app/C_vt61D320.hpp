@@ -26,4 +26,16 @@ public:
     C_vt61D320* Init_409F50();      // 0x409F50 default ctor
     C_vt61D320* Init_409FD0(int a1, int a2, int a3, char* name, float x, float y,
                             float z, int a8, int a9, int a10);
+    char* Name_40A0D0();            // +0x10
+    float Get_40A0E0();             // +0x50
+    float Get_40A0F0();             // +0x54
+    float Get_40A100();             // +0x58
+    float Get_40A110();             // +0x5C
+    float Get_40A120();             // +0x60
+    float Get_40A130();             // +0x64
+    int Get_40A140();               // +0x68
+    void SetInt_40A150(int v);      // +0x50
+    void SetInt_40A160(int v);      // +0x54
+    void SetInt_40A170(int v);      // +0x58
+    void SetInt_40A180(int v);      // +0x68
 };

@@ -1,0 +1,69 @@
+// S538660 — AI resource-site tracker (0xCC bytes, no vtable): new'd by the
+// AI player at 0x59BE33 and kept at player +0x1674 (callers load
+// [player+0x1674] for 0x539870 / 0x539890 / 0x5398D0). +0x00 point array
+// (+0x10 count / +0x14 capacity, 0x539720), +0x04 head of a singly linked
+// list of 0x1C-byte site nodes (key byte +0x00, id +0x04, next +0x18;
+// appended by 0x5397F0), +0x08 owner (resource totals at +0xA8).
+// Methods 0x538660..0x539980.
+#pragma once
+
+#include "Function.hpp"
+
+struct Res538660 { float f[0x2b4 / 4]; };
+struct Own538660 { char pad_00[0xa8]; Res538660* res_a8; };
+struct Pt538660 { short x; short y; };
+class S538660 {
+public:
+    Pt538660* pts_00;             // +0x00
+    int f04;                      // +0x04
+    Own538660* owner_08;          // +0x08
+    int f0c;                      // +0x0C
+    int count_10;                 // +0x10
+    int cap_14;                   // +0x14
+    int f18;                      // +0x18
+    int f1c, f20, f24, f28;       // +0x1C
+    int f2c, f30, f34, f38;       // +0x2C
+    int f3c, f40;                 // +0x3C
+    char pad_44[8];
+    int f4c, f50, f54, f58;       // +0x4C
+    short w5c[8];                 // +0x5C
+    int d6c[8];                   // +0x6C
+    short w8c[8];                 // +0x8C
+    int d9c[8];                   // +0x9C
+    int fbc, fc0, fc4;            // +0xBC
+    short wc8, wca;               // +0xC8
+    S538660* Init_538660(Own538660* owner, int a2);
+    void M_538B50(int a2);
+    void Add_539720(char skip, float x, float y);
+};
+
+// Site-list views of the same object (+0x04 head, nodes linked at +0x18).
+class S539870Node {
+public:
+    unsigned char key_0;
+    char pad_01[0x18 - 0x01];
+    S539870Node* field_18;
+};
+
+class S539870 {
+public:
+    char pad_00[4];
+    S539870Node* field_4;
+    S539870Node* Find_539870(unsigned char key);
+};
+
+class S539890 {
+public:
+    char pad_00[4];
+    int* head;                    // self[1]
+
+    char Find_539890(int a2, int* a3);
+};
+
+class S5398D0 {
+public:
+    char pad_00[4];
+    int* head;                    // self[1]
+
+    char Find_5398D0(int a2, int* a3);
+};

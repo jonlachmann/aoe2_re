@@ -1,5 +1,24 @@
 #include "C_vt61CAB4.hpp"
 
+// 0x4057B0 — scalar deleting destructor (vtable 0x61CAB4 slot 0): run 0x4057D0, free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class Td4057d0 {
+public:
+    void Other_4057d0();
+};
+class Sd4057B0 {
+public:
+    Sd4057B0* D_4057B0(int flags);
+};
+MATCH_FUNC(0x4057B0)
+Sd4057B0* Sd4057B0::D_4057B0(int flags)
+{
+    ((Td4057d0*)this)->Other_4057d0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 extern char g_vt_61CAB4f;
 MATCH_FUNC(0x4057D0)
 void C_vt61CAB4::Init_4057D0()
@@ -54,6 +73,39 @@ void C_vt61CAB4::Load_4057F0(int fd)
         else
             this->field_08 = node;
         tail = node;
+    }
+}
+
+// sub_405860 (VA 0x405860) - member: walks the list at +8 and calls virtual
+// slot 0x10 on each node's object at +0.
+// (The unit's action list C_vt61CAB4; C_vt61CE24.hpp calls it through its
+// T4058C0Target view, which binds to this mangled name.)
+struct N405860 {
+    char* obj_0;
+    N405860* next_4;
+};
+class T405860 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vat_10();
+};
+class T4058C0Target {
+public:
+    char pad_00[8];
+    N405860* field_8;
+    void Clear_405860();
+};
+
+MATCH_FUNC(0x405860)
+void T4058C0Target::Clear_405860()
+{
+    N405860* n = field_8;
+    while (n != 0) {
+        ((T405860*)n->obj_0)->Vat_10();
+        n = n->next_4;
     }
 }
 
@@ -153,6 +205,21 @@ int C_vt61CAB4::M_406140(int a1, int a2, int a3, int a4)
     return 0;
 }
 
+// 0x4060A0 — the list is non-empty. Kept on its S4060A0 view (the native
+// alias in host/matched_pe_aliases.cpp binds to that name). `? true : false`
+// keeps the value in eax (mov/test/setne, no xor eax).
+class S4060A0 {
+public:
+    char pad_00[8];
+    int field_8;
+    bool Check_4060A0();
+};
+MATCH_FUNC(0x4060A0)
+bool S4060A0::Check_4060A0()
+{
+    return this->field_8 ? true : false;
+}
+
 MATCH_FUNC(0x4060B0)
 int C_vt61CAB4::Find_4060B0(int a1)
 {
@@ -178,6 +245,27 @@ void* C_vt61CAB4::Get_406180(int a1)
             return n->obj_0;
         n = n->next_4;
     }
+    return 0;
+}
+
+// 0x406170 — the head node's first dword (the current action), 0 if empty.
+MATCH_FUNC(0x406170)
+int C_vt61CAB4::Get_406170()
+{
+    int* v1 = (int*)this->field_08;
+    if (v1)
+        return *v1;
+    else
+        return 0;
+}
+
+// 0x4061B0 — the current action's +0x30 dword, 0 if the list is empty.
+MATCH_FUNC(0x4061B0)
+int C_vt61CAB4::M_4061B0()
+{
+    char* obj = *(char**)((char*)this + 8);
+    if (obj != 0)
+        return *(int*)(*(char**)obj + 0x30);
     return 0;
 }
 

@@ -53,6 +53,30 @@ int C_cluster_40F0C0::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
 #endif
 }
 
+// 0x410680 — default-construct one 24-byte operator descriptor (all zero).
+MATCH_FUNC(0x410680)
+C_cluster_40F0C0_Op* C_cluster_40F0C0_Op::Init_410680()
+{
+    int zero = 0;
+    *(int*)((char*)this) = zero;
+    *(int*)((char*)this + 4) = zero;
+    *(int*)((char*)this + 8) = zero;
+    *(unsigned char*)((char*)this + 0xc) = zero;
+    *(int*)((char*)this + 0x10) = zero;
+    *(unsigned char*)((char*)this + 0x14) = zero;
+    *(unsigned char*)((char*)this + 0x15) = zero;
+    *(unsigned char*)((char*)this + 0x16) = zero;
+    *(unsigned char*)((char*)this + 0x17) = zero;
+    return this;
+}
+
+// 0x4106A0 — drop the operator function.
+MATCH_FUNC(0x4106A0)
+void C_cluster_40F0C0_Op::Clear_4106A0()
+{
+    *(int*)((char*)this + 0x10) = 0x0;
+}
+
 // 0x4106B0 — fill one 24-byte operator descriptor.
 MATCH_FUNC(0x4106B0)
 void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
@@ -67,6 +91,36 @@ void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(in
     t_15 = b;
     t_16 = c;
     t_17 = d;
+}
+
+// 0x4106F0 — kind 3: refresh the +0x08 value through the +0x10 member
+// function pointer (caller 0x40E2B0 walks the +0x10 operator array). Kept on
+// its S4106F0 view: the original calls fn_10 as a thiscall member pointer.
+class S4106F0 {
+public:
+    int state_0;              // +0x00
+    char pad_04[0x08 - 0x04];
+    int field_8;              // +0x08
+    char pad_0C[0x10 - 0x0C];
+    int (S4106F0::*fn_10)();  // +0x10
+
+    void M_4106F0();
+};
+MATCH_FUNC(0x4106F0)
+void S4106F0::M_4106F0()
+{
+#ifndef MATCHED_NATIVE
+    if (state_0 == 3)
+        field_8 = (this->*fn_10)();
+#endif
+}
+
+// 0x410700 — kind 2: drop the memoized result.
+MATCH_FUNC(0x410700)
+void C_cluster_40F0C0_Op::Reset_410700()
+{
+    if (this->kind_00 == 2)
+        this->valid_04 = 0;
 }
 
 // 0x410710 — operator call. kind 1 dispatches through argc_0c (0..4 leading
@@ -102,6 +156,45 @@ int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
     }
 }
 
+// 0x4107E0 — the operator's argument count (+0x0C).
+MATCH_FUNC(0x4107E0)
+int C_cluster_40F0C0_Op::Argc_4107E0()
+{
+    return *(unsigned char*)((char*)this + 0xc);
+}
+
+// 0x409E60 / 0x409E80 / 0x409E90 — 12-byte action descriptor: default ctor,
+// drop the action, fill it (the rule-file loader 0x40E0B0 appends entries).
+MATCH_FUNC(0x409E60)
+C_cluster_40F0C0_Op2* C_cluster_40F0C0_Op2::Init_409E60()
+{
+    argc_00 = 0;
+    fn_04 = 0;
+    t_08 = 0;
+    t_09 = 0;
+    t_0a = 0;
+    t_0b = 0;
+    return this;
+}
+
+MATCH_FUNC(0x409E80)
+void C_cluster_40F0C0_Op2::Clear_409E80()
+{
+    *(int*)((char*)this + 0x4) = 0x0;
+}
+
+MATCH_FUNC(0x409E90)
+void C_cluster_40F0C0_Op2::Init_409E90(unsigned char a, int b, unsigned char c,
+                                       unsigned char d, unsigned char e, unsigned char f)
+{
+    *(unsigned char*)((char*)this) = a;
+    *(int*)((char*)this + 4) = b;
+    *(unsigned char*)((char*)this + 8) = c;
+    *(unsigned char*)((char*)this + 9) = d;
+    *(unsigned char*)((char*)this + 0xa) = e;
+    *(unsigned char*)((char*)this + 0xb) = f;
+}
+
 // Call a 12-byte action descriptor with its declared number of arguments.
 typedef void (__cdecl* Op2Fn1)(int);
 typedef void (__cdecl* Op2Fn2)(int, int);
@@ -127,6 +220,13 @@ void C_cluster_40F0C0_Op2::Call_409EC0(int a, int b, int c, int d)
         ((Op2Fn4)fn_04)(a, b, c, d);
         break;
     }
+}
+
+// 0x409F40 — the action descriptor's argument count (+0x00).
+MATCH_FUNC(0x409F40)
+int C_cluster_40F0C0_Op2::Argc_409F40()
+{
+    return *(unsigned char*)((char*)this + 0x0);
 }
 
 // Name registration helpers: insert {kind, id} under `name` and report
@@ -473,10 +573,25 @@ int C_cluster_40F0C0::Next_40F1F0()
 #endif
 }
 
+// 0x40F4A0 — no #load-if level open.
+MATCH_FUNC(0x40F4A0)
+int C_cluster_40F0C0::Empty_40F4A0()
+{
+    return field_EA4 == 0;
+}
+
 MATCH_FUNC(0x40F4B0)
 int C_cluster_40F0C0::Check_40F4B0()
 {
     return field_EA4 == 0x32;
+}
+
+// 0x40F4C0 — the innermost saved load flag (cond_stack[field_EA4 - 1]).
+MATCH_FUNC(0x40F4C0)
+int C_cluster_40F0C0::Top_40F4C0()
+{
+    int index = *(int*)((char*)this + 0xea4);
+    return *(int*)((char*)this + 0xea4 + index * 4);
 }
 
 // Nesting depth for a new rule/expression level (max 16).
@@ -1019,6 +1134,15 @@ void C_cluster_40F0C0::Pop_410390()
 #endif
 }
 
+// 0x410410 — #end-if: pop the saved load flag back into field_1E0.
+MATCH_FUNC(0x410410)
+void C_cluster_40F0C0::PopCond_410410()
+{
+    int i = field_EA4 - 1;
+    field_EA4 = i;
+    *(int*)((char*)this + 0x1e0) = cond_stack[i];
+}
+
 // Enter an #include level: save the current file's reader state.
 MATCH_FUNC(0x410430)
 void C_cluster_40F0C0::Push_410430()
@@ -1031,4 +1155,120 @@ void C_cluster_40F0C0::Push_410430()
     strcpy(inc[inc_depth].line, line);
     inc_depth++;
 #endif
+}
+
+// 0x410500 — #load-if: push field_1E0.
+MATCH_FUNC(0x410500)
+void C_cluster_40F0C0::PushCond_410500()
+{
+    cond_stack[field_EA4] = field_1E0;
+    field_EA4++;
+}
+
+// 0x410530 — reset the record behind the +0x3FC pointer (name, -1, flag, 0x19).
+MATCH_FUNC(0x410530)
+void C_cluster_40F0C0::Reset_410530()
+{
+#ifndef MATCHED_NATIVE
+    int* p1 = *(int**)((char*)this + 0x3fc);
+    *(unsigned char*)p1 = 0;
+    int* p2 = *(int**)((char*)this + 0x3fc);
+    *(int*)((char*)p2 + 0x104) = -1;
+    int* p3 = *(int**)((char*)this + 0x3fc);
+    *(unsigned char*)((char*)p3 + 0x108) = 0;
+    int* p4 = *(int**)((char*)this + 0x3fc);
+    *(int*)((char*)p4 + 0x188) = 0x19;
+#endif
+}
+
+// 0x411900 — construct the rule at +0x44 (header + 16 parse nodes; the
+// rule-engine ctor 0x40E8D0 runs it on this+0x44). Raw view.
+struct S411900Entry {
+    int field_0;
+    unsigned short field_4;
+    int field_8;
+    int field_c;
+    int field_10;
+    int field_14;
+};
+
+class S411900 {
+public:
+    int field_0;
+    int field_4;
+    unsigned short field_8;
+    unsigned short field_a;
+    unsigned char field_c;
+    unsigned char field_d;
+    S411900Entry entries_10[16];
+    S411900* Init_411900();
+};
+MATCH_FUNC(0x411900)
+S411900* S411900::Init_411900()
+{
+    field_0 = 0;
+    field_4 = 0;
+    field_8 = 0xffff;
+    field_a = 0xffff;
+    field_c = 0;
+    field_d = 0;
+    for (int i = 0; i < 16; i++) {
+        entries_10[i].field_0 = 0;
+        entries_10[i].field_4 = 0xffff;
+        entries_10[i].field_8 = 0;
+        entries_10[i].field_c = 0;
+        entries_10[i].field_10 = 0;
+        entries_10[i].field_14 = 0;
+    }
+    return this;
+}
+
+// 0x411940 — clear the rule at +0x44 (header + 16 parse nodes) and return
+// the end pointer. Kept on its table view (the rule header declares
+// Reset_411940 with a void return).
+struct S411940Entry {
+    short tag;                   // +0
+    int field_04;                // +4
+    int field_08;                // +8
+    int field_0c;                // +0c
+    int field_10;                // +10
+};
+
+class S411940Table {
+public:
+    int field_00;                // 0x00
+    int field_04;                // 0x04
+    short field_08;              // 0x08
+    short field_0a;              // 0x0a
+    unsigned char field_0c;      // 0x0c
+    unsigned char field_0d;      // 0x0d
+    char pad_0e[0x10 - 0x0e];
+    int lead_zero;              // 0x10, also the prior record's last field
+    S411940Entry entries[16];   // 0x14, stride 0x18
+
+    char* Init_411940();
+};
+
+MATCH_FUNC(0x411940)
+char* S411940Table::Init_411940()
+{
+    this->field_08 = -1;
+    this->field_00 = 0;
+    this->field_04 = 0;
+    this->field_0a = -1;
+    this->field_0c = 0;
+    this->field_0d = 0;
+    char* result = (char*)this + 0x14;
+    int count = 16;
+    do {
+        *(int*)(result - 4) = 0;
+        *(short*)result = -1;
+        *(int*)(result + 4) = 0;
+        *(int*)(result + 8) = 0;
+        *(int*)(result + 0xc) = 0;
+        *(int*)(result + 0x10) = 0;
+        result += 0x18;
+        --count;
+    } while (count);
+    return result;
 }

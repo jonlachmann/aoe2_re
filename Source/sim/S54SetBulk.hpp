@@ -3,7 +3,6 @@
 
 class S54SetBulk {
 public:
-    void SetInt_548110(int v);
     void SetByte_54ADD0(unsigned char v);
     void SetInt_54FE60(int v);
 };

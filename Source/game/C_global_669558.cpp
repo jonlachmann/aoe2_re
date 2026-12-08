@@ -66,3 +66,26 @@ Sc439CB0* Sc439CB0::Init_439CB0(int a1)
     field_34 = 0x28;
     return this;
 }
+
+// 0x439D40 — clear the 55 0x24-byte records (+0x38..+0x7F4); returns the end
+// pointer (written against raw dword offsets: records at self[14..]).
+MATCH_FUNC(0x439D40)
+int* Sc439CB0::Clear_439D40()
+{
+    int* result = ((int*)this) + 16;
+    int v2 = 55;
+    do {
+        *(result - 1) = 0;
+        *result = 0;
+        result[1] = 0;
+        result[2] = 0;
+        result[3] = 0;
+        result[4] = 0;
+        result[5] = 0;
+        result[6] = 0;
+        *(result - 2) = 0;
+        result += 9;
+        --v2;
+    } while (v2);
+    return result;
+}

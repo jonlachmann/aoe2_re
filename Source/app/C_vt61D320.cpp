@@ -66,3 +66,77 @@ void C_vt61D320::SetVt_40A0C0()
 {
     *(int*)((char*)this + 0x0) = 0x61d320;
 }
+
+// 0x40A0D0..0x40A180 — accessors: the +0x10 name, the +0x50..+0x64 floats
+// (read as floats, the +0x50/+0x54/+0x58 setters store ints) and +0x68.
+MATCH_FUNC(0x40A0D0)
+char* C_vt61D320::Name_40A0D0()
+{
+    return (char*)this + 0x10;
+}
+
+MATCH_FUNC(0x40A0E0)
+float C_vt61D320::Get_40A0E0()
+{
+    return *(float*)((char*)this + 0x50);
+}
+
+MATCH_FUNC(0x40A0F0)
+float C_vt61D320::Get_40A0F0()
+{
+    return *(float*)((char*)this + 0x54);
+}
+
+MATCH_FUNC(0x40A100)
+float C_vt61D320::Get_40A100()
+{
+    return *(float*)((char*)this + 0x58);
+}
+
+MATCH_FUNC(0x40A110)
+float C_vt61D320::Get_40A110()
+{
+    return *(float*)((char*)this + 0x5c);
+}
+
+MATCH_FUNC(0x40A120)
+float C_vt61D320::Get_40A120()
+{
+    return *(float*)((char*)this + 0x60);
+}
+
+MATCH_FUNC(0x40A130)
+float C_vt61D320::Get_40A130()
+{
+    return *(float*)((char*)this + 0x64);
+}
+
+MATCH_FUNC(0x40A140)
+int C_vt61D320::Get_40A140()
+{
+    return *(int*)((char*)this + 0x68);
+}
+
+MATCH_FUNC(0x40A150)
+void C_vt61D320::SetInt_40A150(int v)
+{
+    *(int*)((char*)this + 0x50) = v;
+}
+
+MATCH_FUNC(0x40A160)
+void C_vt61D320::SetInt_40A160(int v)
+{
+    *(int*)((char*)this + 0x54) = v;
+}
+
+MATCH_FUNC(0x40A170)
+void C_vt61D320::SetInt_40A170(int v)
+{
+    *(int*)((char*)this + 0x58) = v;
+}
+
+MATCH_FUNC(0x40A180)
+void C_vt61D320::SetInt_40A180(int v)
+{
+    *(int*)((char*)this + 0x68) = v;
+}

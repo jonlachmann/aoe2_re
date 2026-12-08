@@ -79,10 +79,7 @@ public:
 class C_cluster_5200F0 {
 public:
     C_cluster_5200F0* M_5200F0(int a1, int a2);
-};
-class S520400 {
-public:
-    int Get_520400();
+    int Get_520400();             // sim/C_cluster_5200F0.cpp
 };
 class S520410 {
 public:
@@ -1005,6 +1002,28 @@ int C_vt61DF78::slot31_41D5D0()
 #endif
 }
 
+// 0x41D670 — the static window procedure (0x41D5D0 stores it as the
+// class's WndProc): forward (hwnd, msg, wparam, lparam) to the app object's
+// vtable slot +0x08.
+typedef int (__stdcall* T41D670Fn)(void* obj, int a1, int a2, int a3, int a4);
+class T41D670Target {
+public:
+    char pad_00[8];
+    T41D670Fn slot_08;            // +0x08 dispatch slot
+};
+class T41D670Obj {
+public:
+    T41D670Target* field_0;       // +0x00 slot table
+};
+MATCH_FUNC(0x41D670)
+int __stdcall sub_41D670(int a1, int a2, int a3, int a4)
+{
+    T41D670Obj* p = ((T41D670Obj*)ADDR(g_6645c4));
+    if (p != 0)
+        return p->field_0->slot_08(p, a1, a2, a3, a4);
+    return 0;
+}
+
 // 0x41D6A0 (slot +0x080) — create the main window. It probes GetSystemMetrics
 // (0/1) into width/height, picks the extended style from the +0x24 config block
 // (0x2CA0000 sized to the configured 0x8E4/0x8E8 when the sizes differ, else
@@ -1604,7 +1623,7 @@ int C_vt61DF78::slot40_41E070()
 #ifdef MATCHED_NATIVE
             cv_s47_80 = s1;
 #endif
-            if (((S520400*)s1)->Get_520400() != 0)
+            if (((C_cluster_5200F0*)s1)->Get_520400() != 0)
             {
                 *(int*)&g_664518 = (int)(size_t)s1;
                 int r = ((S4BE080*)Regctx())->M_4BE080(
@@ -4290,4 +4309,302 @@ bool C_vt61DF78::M_4207F0(int a1, int a2, int a3, int a4)
         break;
     }
     return slot_071(a3, a4) != 0;
+}
+
+// ---- C_vt61DF78 members moved from app/free_app.cpp (address order) ----
+
+class Td41c330 {
+public:
+    void Other_41c330();
+};
+class Sd41BC60 {
+public:
+    Sd41BC60* D_41BC60(int flags);
+};
+MATCH_FUNC(0x41BC60)
+Sd41BC60* Sd41BC60::D_41BC60(int flags)
+{
+    ((Td41c330*)this)->Other_41c330();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x41C800 — per-slot 32-byte stats block, accumulate and update high-water.
+struct S41C800Stats {
+    char pad_00[0x554];
+    unsigned accumulated;        // 0x554
+    char pad_558[0x568 - 0x558];
+    unsigned last;               // 0x568
+    unsigned high_water;         // 0x56c
+};
+
+
+MATCH_FUNC(0x41C800)
+void* C_vt61DF78::Add_41C800(int index, unsigned value)
+{
+    S41C800Stats* result = (S41C800Stats*)((char*)this + 32 * index);
+    result->accumulated += value;
+    *(volatile unsigned*)&result->last = value;
+    if (value > result->high_water)
+        result->high_water = value;
+    return result;
+}
+
+// Family at 0x41C860: a table of 32-byte entries starting at +0x554. The
+// three dword getters and the setter all index the same entry array:
+//   entry+0x00 -> this+0x554 (M_41C8C0)
+//   entry+0x04 -> this+0x558 (M_41C880)
+//   entry+0x14 -> this+0x568 (M_41C8A0, written by M_41C860)
+struct Entry32_554 {
+    int field_0;              // +0x00
+    int field_4;              // +0x04
+    char pad_08[0x14 - 0x08];
+    int field_14;             // +0x14
+    char pad_18[0x20 - 0x18];
+};
+
+
+MATCH_FUNC(0x41C8C0)
+unsigned C_vt61DF78::M_41C8C0(int index)
+{
+    return stats_554[index].total_00;
+}
+
+MATCH_FUNC(0x41C880)
+unsigned C_vt61DF78::M_41C880(int index)
+{
+    return stats_554[index].field_04;
+}
+
+MATCH_FUNC(0x41C8A0)
+unsigned C_vt61DF78::M_41C8A0(int index)
+{
+    return stats_554[index].last_14;
+}
+
+MATCH_FUNC(0x41C860)
+void C_vt61DF78::M_41C860(int index, int value)
+{
+    stats_554[index].last_14 = value;
+}
+
+MATCH_FUNC(0x41C8E0)
+unsigned C_vt61DF78::Get_41C8E0()
+{
+    return *(unsigned*)((char*)this + 0x540);
+}
+
+MATCH_FUNC(0x41C840)
+void C_vt61DF78::Inc_41C840()
+{
+    ++field_534;
+}
+
+MATCH_FUNC(0x41C850)
+void C_vt61DF78::Inc_41C850()
+{
+    ++field_538;
+}
+
+// 0x41CF60 — tail-forward to the profile list at +0x1C (T464FD0::M_465010).
+MATCH_FUNC(0x41CF60)
+void C_vt61DF78::M_41CF60()
+{
+    ((T464FD0*)field_1C)->M_465010();
+}
+
+// 0x41EEE0 — dialog font options parser: read the first text field (0x100) via
+// vtable slot +0x24; when empty return 0. Read a 0xA byte field at a2+1 and
+// convert it through the matched 0x5FD067, read the 0xA field at a2+2, choose
+// the size 0x2BC when the text contains "B"/"b" else 0x190, set italic when it
+// contains "I"/"i", then run the 0x41EFE0 font setup with
+// (a1, firstfield, converted, size, a3, italic).
+extern int __cdecl sub_5FD067(char* a1);
+extern char* __cdecl sub_5FCC80(char* a1, char* a2);
+MATCH_FUNC(0x41EEE0)
+int C_vt61DF78::M_41EEE0(int a1, int a2, int a3)
+{
+    char field3[0xc];
+    char field2[0xc];
+    char field1[0x100];
+    slot09_41C920(a2, field1, 0x100);
+    if (field1[0] == 0)
+        return 0;
+    slot09_41C920(a2 + 1, field2, 0xa);
+    int converted = (int)sub_5FD067(field2);
+    slot09_41C920(a2 + 2, field3, 0xa);
+    int size = (sub_5FCC80(field3, (char*)ADDR(0x64d8e4)) != 0 ||
+                sub_5FCC80(field3, (char*)ADDR(0x64d8e0)) != 0) ? 0x2bc : 0x190;
+    int italic = (sub_5FCC80(field3, (char*)ADDR(0x64d8dc)) != 0 ||
+                  sub_5FCC80(field3, (char*)ADDR(0x64d8d8)) != 0) ? 1 : 0;
+    return M_41EFE0(a1, field1, converted, size, a3, italic);
+}
+
+// 0x41EFE0 — six-argument dialog font setup. Retrieve the dialog text into
+// buf[0x100] through vtable slot +0x24 (0x65,buf,0x100), convert its charset
+// byte via the matched 0x5FD067, build the 0x3C-byte LOGFONT-like font
+// (height = -g_61c1a4(a3,0x60,0x48); width/escapement/orientation 0; weight
+// a4; italic a6; underline 0; strikeout a5; charset the converted byte;
+// out/clip precision 0; quality/pitch 2; facename copied from a2), then pass
+// &font to g_61c03c.
+class T41EFE0Font {
+public:
+    int lfHeight;                 // +0x00
+    int lfWidth;                  // +0x04
+    int lfEscapement;             // +0x08
+    int lfOrientation;            // +0x0C
+    int lfWeight;                 // +0x10
+    unsigned char lfItalic;       // +0x14
+    unsigned char lfUnderline;    // +0x15
+    unsigned char lfStrikeOut;    // +0x16
+    unsigned char lfCharSet;      // +0x17
+    unsigned char lfOutPrecision; // +0x18
+    unsigned char lfClipPrecision;// +0x19
+    unsigned char lfQuality;      // +0x1A
+    unsigned char lfPitchAndFamily; // +0x1B
+    char lfFaceName[0x20];        // +0x1C
+};
+extern int __cdecl sub_5FD067(char* a1);
+extern int (__stdcall *g_61c1a4)(int a1, int a2, int a3);
+extern int (__stdcall *g_61c03c)(T41EFE0Font* a1);
+
+#pragma intrinsic(memset, strcpy)
+MATCH_FUNC(0x41EFE0)
+int C_vt61DF78::M_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6)
+{
+    T41EFE0Font font;
+    char buf[0x100];
+    slot09_41C920(0x65, buf, 0x100);
+    unsigned char charset = (unsigned char)sub_5FD067(buf);
+    memset(&font, 0, 0x3c);
+    font.lfHeight = -g_61c1a4(a3, 0x60, 0x48);
+    font.lfWidth = 0;
+    font.lfEscapement = 0;
+    font.lfOrientation = 0;
+    font.lfWeight = a4;
+    font.lfItalic = (unsigned char)a6;
+    font.lfUnderline = 0;
+    font.lfStrikeOut = (unsigned char)a5;
+    font.lfCharSet = charset;
+    font.lfOutPrecision = 0;
+    font.lfClipPrecision = 0;
+    font.lfQuality = 2;
+    font.lfPitchAndFamily = 2;
+    strcpy(font.lfFaceName, a2);
+    return g_61c03c(&font);
+}
+#pragma function(memset, strcpy)
+
+// sub_41F5F0 (VA 0x41F5F0, 0x11 bytes) - member: calls the global function
+// pointer 0x61C2F4 with (field_28, 0x10, 0, 0).
+extern void (__stdcall *g_61C2F4)(int, int, int, int);
+
+MATCH_FUNC(0x41F5F0)
+void C_vt61DF78::M_41F5F0()
+{
+    g_61C2F4(*(int*)((char*)this + 0x28), 0x10, 0, 0);
+}
+
+// 0x41F6A0 — 12-byte record table lookup.
+
+MATCH_FUNC(0x41F6A0)
+void* C_vt61DF78::Entry_41F6A0(int index)
+{
+    int v2 = *(int*)((char*)this + 0x20c);
+    if (!v2)
+        return 0;
+    return (void*)(v2 + 12 * index);
+}
+
+MATCH_FUNC(0x41F6C0)
+int C_vt61DF78::M_41F6C0(int index)
+{
+    int* p = *(int**)((char*)this + 0x7c);
+    if (p == 0) { return 0; }
+    return p[index];
+}
+
+// sub_41F6E0 (VA 0x41F6E0) - member getter over the int array at +0x8c, bounded
+// by the signed word count at +0x88; 0 when null/out of range.
+
+MATCH_FUNC(0x41F6E0)
+int C_vt61DF78::Hook_41F6E0(int i)
+{
+    if (field_8c == 0 || i < 0 || i >= field_88)
+        return 0;
+    return ((int*)field_8c)[i];
+}
+
+// 0x41F840 — validated short index into a record's pointer array.
+
+MATCH_FUNC(0x41F840)
+T41F840Player* C_vt61DF78::M_41F840()
+{
+    int v1 = *(int*)((char*)this + 0x41c);
+    if (v1) {
+        short count = *(short*)(v1 + 0x48);
+        if (count >= 1) {
+            short index = *(short*)(v1 + 0x94);
+            if (index < count && index >= 0)
+                return *(T41F840Player**)(*(int*)(v1 + 0x4c) + 4 * index);
+        }
+    }
+    return 0;
+}
+
+// 0x41F880 — search a fixed nine-entry integer slot set.
+
+MATCH_FUNC(0x41F880)
+int C_vt61DF78::Find_41F880(int value)
+{
+    for (int i = 0; i < 9; ++i) {
+        if (value == this->array_9E4[i])
+            return i;
+    }
+    return -1;
+}
+
+// 0x41F8A0 — pass the window handle at +0x28 to the global API slot.
+extern int (__stdcall *g_61C2CC)(void* hwnd);
+MATCH_FUNC(0x41F8A0)
+int C_vt61DF78::M_41F8A0()
+{
+    return g_61C2CC(*(void**)((char*)this + 0x28));
+}
+
+// 0x41F8B0 — one-shot latch: if +0x1F4 is unset, either run 0x48B4F0 on the
+// +0x1E8 object or publish +0x28/-0xC/+0x1FC through the two global calls,
+// then mark +0x1F4.
+class T41F8B0Obj48B4F0 {
+public:
+    void M_48B4F0();
+};
+extern void (__stdcall *g_61C284)(int a1);
+extern void (__stdcall *g_61C288)(int a1, int a2, int a3);
+
+MATCH_FUNC(0x41F8B0)
+void C_vt61DF78::M_41F8B0()
+{
+    if (field_1f4 != 0)
+        return;
+    if (field_74 != 0 && field_1f8 == 0)
+        ((T41F8B0Obj48B4F0*)field_1E8)->M_48B4F0();
+    else
+    {
+        g_61C284(field_1fc);
+        g_61C288((int)field_28, -0xc, field_1fc);
+    }
+    field_1f4 = 1;
+}
+
+// 0x41FAA0 — forward an int through the object at +0x1e8.
+class T48B3C0 {
+public:
+    int Other_48B3C0(int a1);
+};
+MATCH_FUNC(0x41FAA0)
+int C_vt61DF78::M_41FAA0(int a1)
+{
+    return ((T48B3C0*)field_1E8)->Other_48B3C0(a1);
 }

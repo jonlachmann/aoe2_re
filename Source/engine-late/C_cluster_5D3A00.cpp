@@ -89,6 +89,7 @@ struct V5D_Overlay {
 };
 extern V5D_Overlay* g_66db74;
 #include "engine-late/V5D_View.hpp"
+#include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported C_view methods
 
 MATCH_FUNC(0x5D6B70)
 int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int a5)
@@ -277,7 +278,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     tile->b9 = vis;
                     tile->be = (unsigned char)shape_b;
                     tile->ba &= 0xbf;
-                    DrawTerrain_5D8B30(tile, terrain, x, y, c, r, vis, drawA, drawB);
+                    ((C_view*)this)->DrawTerrain_5D8B30((ViewTile*)tile, terrain, x, y, c, r, vis, drawA, drawB);
                     g_77222c++;
                 }
             }
@@ -521,7 +522,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     if (!n->b2c)
                         this->f194->Span_5234B0(n->f20, (int)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
                     else
-                        Draw_5D8340(n, this->f194);
+                        ((C_view*)this)->Dirty_5D8340((ViewOutline*)n, (C_cluster_522EB0*)this->f194);
                 }
             }
             for (n = this->f348->f58[bi]; n; n = n->next) {
@@ -542,7 +543,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     if (!n->b2c)
                         this->f194->Span_5234B0(n->f20, (int)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
                     else
-                        Draw_5D8340(n, this->f194);
+                        ((C_view*)this)->Dirty_5D8340((ViewOutline*)n, (C_cluster_522EB0*)this->f194);
                 }
             }
         }
@@ -553,7 +554,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     this->right += dx;
     this->bottom += dy;
     this->f338->Blit_460BF0(this->f20, this->left, this->top, &this->f338->f28, this->f194->f3c);
-    Post_5D8280();
+    ((C_view*)this)->Post_5D8280();
     this->left -= dx;
     this->top -= dy;
     this->right -= dx;

@@ -7,6 +7,126 @@
 extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
                                  int percent, int a5, int a6);
 
+// 0x422E20/0x422FF0 — palette blend and timed fade helpers (0x4233E0 below
+// blends through 0x422E20).
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+class S461CA0 {
+public:
+    void M_461CA0(char* a1);
+};
+
+// 0x422E20 — blend each palette entry toward the `target` colour (passed as a
+// packed r,g,b,f dword) by `percent`: sort r/g/b descending, lightness =
+// (mid+min)*(255-max)/512 + max, new channel = from + (target*light/255 -
+// from) * percent / 100. Entries a5/a6 are copied unchanged.
+MATCH_FUNC(0x422E20)
+void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
+                          int percent, int a5, int a6)
+{
+    int c[3];
+    int i, j, k, t, lum;
+    for (i = 0; i < 256; i++)
+    {
+        if (i == a5 || i == a6)
+        {
+            out[i].r = from[i].r;
+            out[i].g = from[i].g;
+            out[i].b = from[i].b;
+            out[i].f = from[i].f;
+        }
+        else
+        {
+            c[0] = from[i].r;
+            c[1] = from[i].g;
+            c[2] = from[i].b;
+            for (k = 0; k < 2; k++)
+                for (j = 0; j < 2; j++)
+                    if (c[j] < c[j + 1])
+                    {
+                        t = c[j];
+                        c[j] = c[j + 1];
+                        c[j + 1] = t;
+                    }
+            lum = (c[1] + c[2]) * (255 - c[0]) / 512 + c[0];
+            out[i].r = from[i].r + ((((unsigned char*)&target)[0] * lum / 255 - from[i].r) * percent / 100);
+            out[i].g = from[i].g + ((((unsigned char*)&target)[1] * lum / 255 - from[i].g) * percent / 100);
+            out[i].b = from[i].b + ((((unsigned char*)&target)[2] * lum / 255 - from[i].b) * percent / 100);
+            out[i].f = from[i].f;
+        }
+    }
+}
+
+MATCH_FUNC(0x422FF0)
+void __cdecl FadePalette_422FF0(S461CA0* area, int target, float duration, char fade_in,
+                                PalEntry422FF0* src, int a5, int a6)
+{
+    char done = 0;
+    PalEntry422FF0 from[256];
+    PalEntry422FF0 out[256];
+    int i;
+
+    for (i = 0; i < 256; i++)
+    {
+        from[i].r = 0;
+        out[i].r = 0;
+        from[i].b = 0;
+        out[i].b = 0;
+        from[i].g = 0;
+        out[i].g = 0;
+        from[i].f = 0;
+        out[i].f = 0;
+    }
+    if (src == 0)
+    {
+        ((TDrawArea*)area)->CopyPalette_461C70((int*)from);
+    }
+    else
+    {
+        for (i = 0; i < 256; i++)
+        {
+            from[i].r = src[i].r;
+            from[i].b = src[i].b;
+            from[i].g = src[i].g;
+            from[i].f = src[i].f;
+        }
+    }
+
+    int start = timeGetTime();
+    float dur2 = duration * duration;
+    int percent;
+    float t;
+    if (fade_in == 1)
+    {
+        do
+        {
+            t = (float)(int)(timeGetTime() - start) * 0.001f;
+            if (duration <= 0.0 || t > duration || t < 0.0f ||
+                (percent = (int)(t * t / dur2 * 100.0f)) >= 100)
+            {
+                percent = 100;
+                done = 1;
+            }
+            Blend_422E20(from, out, target, percent, a5, a6);
+            area->M_461CA0((char*)out);
+        } while (!done);
+    }
+    else
+    {
+        do
+        {
+            t = duration - (float)(int)(timeGetTime() - start) * 0.001f;
+            if (duration <= 0.0 || t > duration || t < 0.0f ||
+                (percent = (int)(t * t / dur2 * 100.0f)) <= 0)
+            {
+                percent = 0;
+                done = 1;
+            }
+            Blend_422E20(from, out, target, percent, a5, a6);
+            area->M_461CA0((char*)out);
+        } while (!done);
+    }
+}
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 

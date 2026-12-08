@@ -28,6 +28,24 @@ public:
 
 #define VEC_TMP (*(C_cluster_5CFC50*)&g_7715f0)
 
+// 0x5CFAE0 — this TU's static initializer: zero the shared temp vector.
+extern int g_7715f4;
+extern int g_7715f8;
+void Init_5CFAF0();
+MATCH_FUNC(0x5CFAE0)
+void sub_5CFAE0()
+{
+    Init_5CFAF0();
+}
+
+MATCH_FUNC(0x5CFAF0)
+void Init_5CFAF0()
+{
+    *(volatile float*)&g_7715f0 = 0.0f;
+    *(volatile float*)&g_7715f4 = 0.0f;
+    *(volatile float*)&g_7715f8 = 0.0f;
+}
+
 // 0x5CFB60 — scalar * vector (cdecl free operator).
 MATCH_FUNC(0x5CFB60)
 C_cluster_5CFC50 Scale_5CFB60(float s, const C_cluster_5CFC50& v)

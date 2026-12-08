@@ -14,6 +14,16 @@ public:
     void M_41A740(int a1);
 };
 
+// 0x41A420 — ctor: vtable 0x61DDB0, empty list, owner v (caller 0x527500).
+MATCH_FUNC(0x41A420)
+C_vt61DDB0* C_vt61DDB0::Init_41A420(int v)
+{
+    *(int*)this = 0x61ddb0;
+    list_4 = 0;
+    field_8 = v;
+    return this;
+}
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 

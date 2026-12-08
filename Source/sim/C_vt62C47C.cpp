@@ -82,7 +82,7 @@ public:
     int f4ccc;                    // +0x4CCC 0/1 flag (0x5C1360 / 0x5C1390)
     char pad_4cd0[0x4cd8 - 0x4cd0];
     int f4cd8[16][20];            // +0x4CD8
-    char pad_51d8[0x51e4 - 0x51d8];
+    int f51d8[3];                 // +0x51D8 (0x5C1810)
     int f51e4[16];                // +0x51E4
     int f5224;                    // +0x5224 (0x5C13A0 / 0x5C13C0)
     int f5228;                    // +0x5228 (0x5C13D0 / 0x5C13E0)
@@ -106,6 +106,9 @@ public:
     int Get_5C1850(int p, int i);
     int Get_5C1890(int p, int i);
     int Get_5C18D0(int p, int i);
+    void Set_5C1610(int index, int v);
+    void Set_5C1810(int index, int v);
+    void Set_5C1830(int index, int v);
     void M_5C2100();
     void M_5C21F0(T5C2100Player* p);
     // raw-offset accessors (0x5C1360..0x5C1A40)
@@ -331,36 +334,11 @@ void S5CSetBulk::SetInt_5C1600(int v)
 }
 
 // 0x5C1610 / 0x5C1810 / 0x5C1830 — per-player setters on the +0x4C8C /
-// +0x51D8 / +0x51E4 tables (accessor view, same object as C_vt62C47C_Tables).
-class S5BAFA0 {
-public:
-    char pad_00[0x11e4];
-    int field_11e4;
-    int field_11e8;
-    unsigned char array_11ec[0xc];
-    int array_11f8[0xb];
-    unsigned char gap_1224;
-    unsigned char array_1225[0x4c8c - 0x1225];
-    int array_4c8c[(0x51d8 - 0x4c8c) / 4];
-    int array_51d8[(0x51e4 - 0x51d8) / 4];
-    int array_51e4[0x40];
-
-    void Set_5BAF70(int a, int b);
-    int GetId_5BAF90(int index);
-    int Get_5BAFF0(int index);
-    int Get_5BB030(int index);
-    int Get_5BAFC0(int index);
-    void SetByte_5BAFA0(int index, unsigned char v);
-    void SetInt_5BAFD0(int index, int v);
-    void SetByte2_5BB040(int index, unsigned char v);
-    void SetInt2_5C1610(int index, int v);
-    void SetInt3_5C1810(int index, int v);
-    void SetInt4_5C1830(int index, int v);
-};
+// +0x51D8 / +0x51E4 tables.
 MATCH_FUNC(0x5C1610)
-void S5BAFA0::SetInt2_5C1610(int index, int v)
+void C_vt62C47C_Tables::Set_5C1610(int index, int v)
 {
-    array_4c8c[index] = v;
+    f4c8c[index] = v;
 }
 
 // 0x5C1630..0x5C18D0 — append / clear / get on the three per-player id lists.
@@ -422,15 +400,15 @@ void C_vt62C47C_Tables::Clr_5C17C0(int p)
     }
 }
 MATCH_FUNC(0x5C1810)
-void S5BAFA0::SetInt3_5C1810(int index, int v)
+void C_vt62C47C_Tables::Set_5C1810(int index, int v)
 {
-    array_51d8[index] = v;
+    f51d8[index] = v;
 }
 
 MATCH_FUNC(0x5C1830)
-void S5BAFA0::SetInt4_5C1830(int index, int v)
+void C_vt62C47C_Tables::Set_5C1830(int index, int v)
 {
-    array_51e4[index] = v;
+    f51e4[index] = v;
 }
 
 MATCH_FUNC(0x5C1850)

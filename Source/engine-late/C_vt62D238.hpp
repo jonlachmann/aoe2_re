@@ -111,7 +111,12 @@ public:
     void ClearEffects_5EAF10();        // 0x5EAF10
     void UpdateViews_5EAF70();         // 0x5EAF70
     class T5E5CF0Effect* FindEffect_5EB0F0(int id);  // 0x5EB0F0
+    int Get194_5EA3A0();                             // 0x5EA3A0
+    int M_5EA410(int unused);                        // 0x5EA410
     class C_vt61CE24* GetObject_5EA420(int id);      // 0x5EA420
+    int NextId_5EA470();                             // 0x5EA470
+    int NextNegId_5EA4D0();                          // 0x5EA4D0
+    int Add_5EA510(struct TWorldSlotObj* o);         // 0x5EA510 (slot +0x114)
     char Update_5E5CF0();
     char CheckGameOver_5E68E0();      // 0x5E68E0
     void Load_5E3EE0(int fd);          // 0x5E3EE0 (slot +0x40)
@@ -187,9 +192,11 @@ public:
     short color_count_78;                     // +0x78
     short pad_07a;
     class TWorldColor** colors_7c;            // +0x7C
-    int field_80;                             // +0x80 (0x5E3090)
-    int field_84;                             // +0x84 (0x5E4660: -2)
-    char pad_088[0x8];
+    int field_80;                             // +0x80 next free id >= 0 (0x5EA470; 0x5E3090)
+    int field_84;                             // +0x84 next negative id, counts down (0x5EA4D0; 0x5E4660: -2)
+    int fixed_id_88;                          // +0x88 id handed out while +0x8C is set
+    unsigned char fixed_8c;                   // +0x8C (cleared by 0x5EA510 on replace)
+    char pad_08d[3];
     unsigned random_seed_90;                  // +0x90
     short curr_player_94;                     // +0x94
     short pad_096;
@@ -199,11 +206,11 @@ public:
     int field_a4;                             // +0xA4
     float delta_sec_a8;                       // +0xA8
     int* ids_ac;                              // +0xAC
-    int field_b0;                             // +0xB0
-    int id_count_b4;                          // +0xB4
+    int field_b0;                             // +0xB0 registered ids (0x5EA510)
+    int id_count_b4;                          // +0xB4 capacity of ids_ac
     int* neg_ids_b8;                          // +0xB8
-    int field_bc;                             // +0xBC
-    int neg_id_count_c0;                      // +0xC0
+    int field_bc;                             // +0xBC registered negative ids
+    int neg_id_count_c0;                      // +0xC0 capacity of neg_ids_b8
     int field_c4;                             // +0xC4 (0x5E68E0: -1 = none)
     int field_c8;                             // +0xC8
     int field_cc;                             // +0xCC
@@ -217,7 +224,7 @@ public:
     int timeout_188;                          // +0x188
     class TWorld18C** objs_18c;               // +0x18C (0x5E43F0)
     int obj_count_190;                        // +0x190
-    int field_194;                            // +0x194 (0x5E4660: -1)
+    int field_194;                            // +0x194 cached game +0x9BE (0x5EA3A0; 0x5E4660: -1)
     int field_198;                            // +0x198
     class TWorldPath* path_head_19c;          // +0x19C ring sentinel {next, prev}
     class TWorldPath* path_tail_1a0;          // +0x1A0

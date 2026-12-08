@@ -56,3 +56,49 @@ void C_vt61D380::Init_40B5E0()
     *(void**)((char*)this + 0x70) = 0;
     ((C_vt61D320*)this)->SetVt_40A0C0();
 }
+
+// 0x40B630..0x40B6A0 — accessors of the +0x74/+0x78/+0x7C fields (+0x7C is a
+// counter, 0x40B680 decrements it clamped at 0).
+MATCH_FUNC(0x40B630)
+int C_vt61D380::Get_40B630()
+{
+    return *(int*)((char*)this + 0x78);
+}
+
+MATCH_FUNC(0x40B640)
+int C_vt61D380::Get_40B640()
+{
+    return *(int*)((char*)this + 0x7c);
+}
+
+MATCH_FUNC(0x40B650)
+void C_vt61D380::SetInt_40B650(int v)
+{
+    *(int*)((char*)this + 0x74) = v;
+}
+
+MATCH_FUNC(0x40B660)
+void C_vt61D380::SetInt_40B660(int v)
+{
+    *(int*)((char*)this + 0x78) = v;
+}
+
+MATCH_FUNC(0x40B670)
+void C_vt61D380::Inc_40B670()
+{
+    ++field_7c;
+}
+
+MATCH_FUNC(0x40B680)
+void C_vt61D380::M_40B680()
+{
+    int* f = (int*)this;
+    if (--f[0x7c / 4] < 0)
+        f[0x7c / 4] = 0;
+}
+
+MATCH_FUNC(0x40B6A0)
+void C_vt61D380::SetInt_40B6A0(int v)
+{
+    *(int*)((char*)this + 0x7c) = v;
+}

@@ -29,4 +29,6 @@ public:
     int OpenEntry_422860(int index);
     char* Name_4228E0();
     int GetNames_4228F0(char*** out);
+    char* EntryName_422960(int index);
+    int Count_5AC760();           // folded +0x104 getter (sim S5AGetBulk::Get_5AC760)
 };

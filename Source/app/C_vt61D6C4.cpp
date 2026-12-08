@@ -55,6 +55,15 @@ void C_vt61D6C4::Init_4118B0()
     *(int*)((char*)this + 4) = 0;
 }
 
+// 0x4118C0 — the +0x0C value at index (bounded by the +0x6C count), else -1.
+MATCH_FUNC(0x4118C0)
+int C_vt61D6C4::Get_4118C0(int index)
+{
+    if (index < 0 || index >= count_6c)
+        return -1;
+    return value_0c[index];
+}
+
 MATCH_FUNC(0x4118E0)
 void C_vt61D6C4::Add_4118E0(int index, int v)
 {

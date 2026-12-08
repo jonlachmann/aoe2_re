@@ -21,6 +21,22 @@ S423740* S423740::Init_423740()
     return this;
 }
 
+// 0x423810 — fill the 0x80-byte host name at +0x194 (gethostname thunk
+// 0x6087EC) and return it; same object as 0x423830/0x423930.
+extern "C" void __stdcall sub_6087EC(char* buf, int len);
+class S423810 {
+public:
+    char* M_423810();
+};
+
+MATCH_FUNC(0x423810)
+char* S423810::M_423810()
+{
+    char* p = (char*)this + 0x194;
+    sub_6087EC(p, 0x80);
+    return p;
+}
+
 // 0x423830 — resolve the host name at +0x194 (gethostbyname thunk 0x6087F2)
 // and copy each alias into the 160-byte records at +0x220 (+0x20 each);
 // clears *out, returns the record count (+0x21C).

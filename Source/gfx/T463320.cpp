@@ -1,0 +1,464 @@
+// T463320 — player profile record (methods 0x463320..0x464580), moved out
+// of free_gfx.cpp. Layout and notes: gfx/T463320.hpp.
+#include "Function.hpp"
+#include "matched_mem.h"
+#include "gfx/T463320.hpp"
+
+// 0x463320 — record read from file handle fd: 0xff-byte name, three dwords,
+// count_108 sub-records (0x462C10, 0x11c bytes each), then two 0x84-byte
+// slot blocks. version is compared (as a dword) against the "1.02"/"1.03"/
+// "1.04" tags at 0x652A64/0x652A5C/0x652A54; older data gets defaults.
+// sub_4BE980 = read(fd, buf, size), cdecl.
+extern int __cdecl sub_4BE980(int fd, void* buf, int size);
+extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+extern void __cdecl sub_5F90B0(void* p);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
+extern int g_669558;
+extern int g_652a54;   // "1.04"
+extern int g_652a5c;   // "1.03"
+extern int g_652a64;   // "1.02"
+
+MATCH_FUNC(0x463320)
+T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
+{
+    field_110 = a3;
+    field_114 = a2;
+    field_104 = -1;
+    sub_4BE980(fd, name_00, 0xff);
+    sub_4BE980(fd, &field_118, 4);
+    sub_4BE980(fd, &field_100, 4);
+    sub_4BE980(fd, &count_108, 4);
+    if (count_108 > 0) {
+        items_10c = (T462C10**)sub_5F8FF0(count_108, 4);
+        for (int i = 0; i < count_108; i++)
+            items_10c[i] = new T462C10(fd, field_114, field_110);
+    } else {
+        items_10c = 0;
+    }
+    slot_134 = new T463320Slot;
+    slot_138 = new T463320Slot;
+    if (version == g_652a64 || version == g_652a5c || version == g_652a54) {
+        sub_4BE980(fd, &slot_134->field_00, 4);
+        sub_4BE980(fd, &slot_134->field_04, 4);
+        sub_4BE980(fd, &slot_134->field_08, 4);
+        sub_4BE980(fd, &slot_134->field_0c, 4);
+        sub_4BE980(fd, &slot_134->field_10, 4);
+        sub_4BE980(fd, &slot_134->field_14, 4);
+        sub_4BE980(fd, &slot_134->field_18, 4);
+        sub_4BE980(fd, &slot_134->b_5e, 1);
+        sub_4BE980(fd, &slot_134->b_5f, 1);
+        sub_4BE980(fd, &slot_134->b_60, 1);
+        sub_4BE980(fd, &slot_134->b_61, 1);
+        sub_4BE980(fd, &slot_134->field_64, 4);
+        sub_4BE980(fd, &slot_134->field_68, 4);
+        sub_4BE980(fd, &slot_134->b_6c, 1);
+        sub_4BE980(fd, &slot_134->b_6d, 1);
+        sub_4BE980(fd, &slot_134->b_6e, 1);
+        sub_4BE980(fd, &slot_134->b_6f, 1);
+        sub_4BE980(fd, slot_134->name_70, 0x14);
+        for (int i = 0; i < 9; i++) {
+            sub_4BE980(fd, &slot_134->b_1c[i], 1);
+            sub_4BE980(fd, &slot_134->f_28[i], 4);
+            sub_4BE980(fd, &slot_134->b_4c[i], 1);
+            sub_4BE980(fd, &slot_134->b_55[i], 1);
+            sub_4BE980(fd, &flags_128[i], 1);
+        }
+        sub_4BE980(fd, &field_11c, 4);
+        sub_4BE980(fd, &field_120, 4);
+        if (version == g_652a54)
+            sub_4BE980(fd, &b_13c, 1);
+        else
+            b_13d = 0;
+        sub_4BE980(fd, &slot_138->field_00, 4);
+        sub_4BE980(fd, &slot_138->field_04, 4);
+        sub_4BE980(fd, &slot_138->field_08, 4);
+        sub_4BE980(fd, &slot_138->field_0c, 4);
+        sub_4BE980(fd, &slot_138->field_10, 4);
+        sub_4BE980(fd, &slot_138->field_14, 4);
+        sub_4BE980(fd, &slot_138->field_18, 4);
+        sub_4BE980(fd, &slot_138->b_5e, 1);
+        sub_4BE980(fd, &slot_138->b_5f, 1);
+        sub_4BE980(fd, &slot_138->b_60, 1);
+        sub_4BE980(fd, &slot_138->b_61, 1);
+        sub_4BE980(fd, &slot_138->field_64, 4);
+        sub_4BE980(fd, &slot_138->field_68, 4);
+        sub_4BE980(fd, &slot_138->b_6c, 1);
+        sub_4BE980(fd, &slot_138->b_6d, 1);
+        sub_4BE980(fd, &slot_138->b_6e, 1);
+        sub_4BE980(fd, &slot_138->b_6f, 1);
+        sub_4BE980(fd, slot_138->name_70, 0x14);
+        for (int j = 0; j < 9; j++) {
+            sub_4BE980(fd, &slot_138->b_1c[j], 1);
+            sub_4BE980(fd, &slot_138->f_28[j], 4);
+            sub_4BE980(fd, &slot_138->b_4c[j], 1);
+            sub_4BE980(fd, &slot_138->b_55[j], 1);
+        }
+        if (version == g_652a5c || version == g_652a54)
+            sub_4BE980(fd, &field_124, 4);
+        else
+            field_124 = 3;
+        if (version == g_652a54) {
+            sub_4BE980(fd, &b_13d, 1);
+            sub_4BE980(fd, &b_13e, 1);
+        } else {
+            b_13d = 0;
+            b_13e = 0;
+        }
+    } else {
+        slot_134->field_00 = 1;
+        slot_134->field_04 = 0xd;
+        slot_134->field_08 = 0;
+        slot_134->field_0c = 1;
+        slot_134->field_10 = 1;
+        slot_134->field_14 = 0;
+        slot_134->field_18 = 0;
+        slot_134->b_5e = 1;
+        slot_134->b_5f = 0;
+        slot_134->b_60 = 0;
+        slot_134->b_61 = 0;
+        slot_134->field_64 = 0;
+        slot_134->field_68 = 0;
+        slot_134->b_6c = 0;
+        slot_134->b_6d = 0;
+        slot_134->b_6e = 0;
+        slot_134->b_6f = 0x4b;
+        slot_134->name_70[0] = 0;
+        for (int i = 0; i < 9; i++) {
+            slot_134->b_1c[i] = 0x1e;
+            slot_134->f_28[i] = 0x1e;
+            slot_134->b_4c[i] = i + 1;
+            slot_134->b_55[i] = 0;
+            flags_128[i] = 1;
+        }
+        field_11c = 3;
+        field_120 = 3;
+        slot_138->field_00 = 1;
+        slot_138->field_04 = 0xd;
+        slot_138->field_08 = 0;
+        slot_138->field_0c = 1;
+        slot_138->field_10 = 1;
+        slot_138->field_14 = 0;
+        slot_138->field_18 = 0;
+        slot_138->b_5e = 1;
+        slot_138->b_5f = 0;
+        slot_138->b_60 = 0;
+        slot_138->b_61 = 0;
+        slot_138->field_64 = 0;
+        slot_138->field_68 = 0;
+        slot_138->b_6c = 0;
+        slot_138->b_6d = 0;
+        slot_138->b_6e = 0;
+        slot_138->b_6f = 0x4b;
+        slot_138->name_70[0] = 0;
+        for (int j = 0; j < 9; j++) {
+            slot_138->b_1c[j] = 0x1e;
+            slot_138->f_28[j] = 0x1e;
+            slot_138->b_4c[j] = j + 1;
+            slot_138->b_55[j] = 0;
+        }
+        field_124 = 3;
+    }
+    return this;
+}
+
+// 0x463AC0 — empty campaign record named `name`: no progress records and
+// both slot blocks at their defaults (as 0x463320 does for old files).
+extern void* __cdecl sub_5F8F60(int n);
+MATCH_FUNC(0x463AC0)
+T463320* T463320::Init_463AC0(char* name, int a2, int a3, int a4)
+{
+    strcpy(name_00, name);
+    field_100 = -1;
+    field_104 = -1;
+    count_108 = 0;
+    items_10c = 0;
+    field_110 = a4;
+    field_114 = a3;
+    field_118 = a2;
+    slot_134 = (T463320Slot*)sub_5F8F60(0x84);
+    slot_138 = (T463320Slot*)sub_5F8F60(0x84);
+    slot_134->field_00 = 1;
+    slot_134->field_04 = 0xd;
+    slot_134->field_08 = 0;
+    slot_134->field_0c = 1;
+    slot_134->field_10 = 1;
+    slot_134->field_14 = 0;
+    slot_134->field_18 = 0;
+    slot_134->b_5e = 1;
+    slot_134->b_5f = 0;
+    slot_134->b_60 = 0;
+    slot_134->b_61 = 0;
+    slot_134->field_64 = 0;
+    slot_134->field_68 = 0;
+    slot_134->b_6c = 0;
+    slot_134->b_6d = 0;
+    slot_134->b_6e = 0;
+    slot_134->b_6f = 0x4b;
+    slot_134->name_70[0] = 0;
+    for (int i = 0; i < 9; i++) {
+        slot_134->b_1c[i] = 0x1e;
+        slot_134->f_28[i] = 0x1e;
+        slot_134->b_4c[i] = i + 1;
+        slot_134->b_55[i] = 0;
+        flags_128[i] = 1;
+    }
+    b_13c = 0;
+    field_11c = 3;
+    field_120 = 3;
+    slot_138->field_00 = 1;
+    slot_138->field_04 = 0xd;
+    slot_138->field_08 = 0;
+    slot_138->field_0c = 1;
+    slot_138->field_10 = 1;
+    slot_138->field_14 = 0;
+    slot_138->field_18 = 0;
+    slot_138->b_5e = 1;
+    slot_138->b_5f = 0;
+    slot_138->b_60 = 0;
+    slot_138->b_61 = 0;
+    slot_138->field_64 = 0;
+    slot_138->field_68 = 0;
+    slot_138->b_6c = 0;
+    slot_138->b_6d = 0;
+    slot_138->b_6e = 0;
+    slot_138->b_6f = 0x4b;
+    slot_138->name_70[0] = 0;
+    for (int j = 0; j < 9; j++) {
+        slot_138->b_1c[j] = 0x1e;
+        slot_138->f_28[j] = 0x1e;
+        slot_138->b_4c[j] = j + 1;
+        slot_138->b_55[j] = 0;
+    }
+    field_124 = 3;
+    b_13d = 0;
+    b_13e = 0;
+    return this;
+}
+
+// 0x463D60 — release the progress records and both slot blocks.
+MATCH_FUNC(0x463D60)
+void T463320::Free_463D60()
+{
+    if (items_10c) {
+        for (int i = 0; i < count_108; i++) {
+            T462C10* p = items_10c[i];
+            if (p) {
+                p->Free_462F00();
+                sub_5F90B0(p);
+            }
+        }
+        sub_5F90B0(items_10c);
+        items_10c = 0;
+        count_108 = 0;
+    }
+    sub_5F90B0(slot_134);
+    sub_5F90B0(slot_138);
+}
+
+// 0x463DF0 — log and write the record to fd (the 0x463320 layout, newest
+// "1.04" form: progress records, both slot blocks and the trailing bytes).
+typedef void (__cdecl *Fn4378C0_3s)(int a1, int a2, char* a3);
+MATCH_FUNC(0x463DF0)
+void T463320::Save_463DF0(int fd)
+{
+    ((Fn4378C0_3s)sub_4378C0)(g_669558, 0x652a6c, name_00);
+    sub_4BEBD0(fd, name_00, 0xff);
+    sub_4BEBD0(fd, &field_118, 4);
+    sub_4BEBD0(fd, &field_100, 4);
+    sub_4BEBD0(fd, &count_108, 4);
+    for (int i = 0; i < count_108; i++)
+        items_10c[i]->Save_462F30(fd);
+    sub_4BEBD0(fd, &slot_134->field_00, 4);
+    sub_4BEBD0(fd, &slot_134->field_04, 4);
+    sub_4BEBD0(fd, &slot_134->field_08, 4);
+    sub_4BEBD0(fd, &slot_134->field_0c, 4);
+    sub_4BEBD0(fd, &slot_134->field_10, 4);
+    sub_4BEBD0(fd, &slot_134->field_14, 4);
+    sub_4BEBD0(fd, &slot_134->field_18, 4);
+    sub_4BEBD0(fd, &slot_134->b_5e, 1);
+    sub_4BEBD0(fd, &slot_134->b_5f, 1);
+    sub_4BEBD0(fd, &slot_134->b_60, 1);
+    sub_4BEBD0(fd, &slot_134->b_61, 1);
+    sub_4BEBD0(fd, &slot_134->field_64, 4);
+    sub_4BEBD0(fd, &slot_134->field_68, 4);
+    sub_4BEBD0(fd, &slot_134->b_6c, 1);
+    sub_4BEBD0(fd, &slot_134->b_6d, 1);
+    sub_4BEBD0(fd, &slot_134->b_6e, 1);
+    sub_4BEBD0(fd, &slot_134->b_6f, 1);
+    sub_4BEBD0(fd, slot_134->name_70, 0x14);
+    for (int j = 0; j < 9; j++) {
+        sub_4BEBD0(fd, &slot_134->b_1c[j], 1);
+        sub_4BEBD0(fd, &slot_134->f_28[j], 4);
+        sub_4BEBD0(fd, &slot_134->b_4c[j], 1);
+        sub_4BEBD0(fd, &slot_134->b_55[j], 1);
+        sub_4BEBD0(fd, &flags_128[j], 1);
+    }
+    sub_4BEBD0(fd, &field_11c, 4);
+    sub_4BEBD0(fd, &field_120, 4);
+    sub_4BEBD0(fd, &b_13c, 1);
+    sub_4BEBD0(fd, &slot_138->field_00, 4);
+    sub_4BEBD0(fd, &slot_138->field_04, 4);
+    sub_4BEBD0(fd, &slot_138->field_08, 4);
+    sub_4BEBD0(fd, &slot_138->field_0c, 4);
+    sub_4BEBD0(fd, &slot_138->field_10, 4);
+    sub_4BEBD0(fd, &slot_138->field_14, 4);
+    sub_4BEBD0(fd, &slot_138->field_18, 4);
+    sub_4BEBD0(fd, &slot_138->b_5e, 1);
+    sub_4BEBD0(fd, &slot_138->b_5f, 1);
+    sub_4BEBD0(fd, &slot_138->b_60, 1);
+    sub_4BEBD0(fd, &slot_138->b_61, 1);
+    sub_4BEBD0(fd, &slot_138->field_64, 4);
+    sub_4BEBD0(fd, &slot_138->field_68, 4);
+    sub_4BEBD0(fd, &slot_138->b_6c, 1);
+    sub_4BEBD0(fd, &slot_138->b_6d, 1);
+    sub_4BEBD0(fd, &slot_138->b_6e, 1);
+    sub_4BEBD0(fd, &slot_138->b_6f, 1);
+    sub_4BEBD0(fd, slot_138->name_70, 0x14);
+    for (int k = 0; k < 9; k++) {
+        sub_4BEBD0(fd, &slot_138->b_1c[k], 1);
+        sub_4BEBD0(fd, &slot_138->f_28[k], 4);
+        sub_4BEBD0(fd, &slot_138->b_4c[k], 1);
+        sub_4BEBD0(fd, &slot_138->b_55[k], 1);
+    }
+    sub_4BEBD0(fd, &field_124, 4);
+    sub_4BEBD0(fd, &b_13d, 1);
+    sub_4BEBD0(fd, &b_13e, 1);
+}
+
+// 0x464240 — store the two forwarded args at +0x110/+0x114 and pass them to
+// every record in the items table.
+MATCH_FUNC(0x464240)
+void T463320::M_464240(int a1, int a2)
+{
+    field_110 = a2;
+    field_114 = a1;
+    for (int i = 0; i < count_108; i++)
+        items_10c[i]->M_462FD0(field_114, field_110);
+}
+
+MATCH_FUNC(0x464290)
+int T463320::Get_464290()
+{
+    return field_118;
+}
+
+// 0x4642A0 — copy the caller's string into this record's 0xff-byte name at
+// +0x00 with VC6's inline strcpy (scan + rep movsd/movsb).
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4642A0)
+void T463320::M_4642A0(char* src)
+{
+    strcpy(name_00, src);
+}
+#pragma function(strcpy)
+
+// 0x4642D0 — select the progress record for campaign file `idx` of the
+// shared table (+0x114, count +0x110), appending a fresh one (0x462E00)
+// when none carries its name.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x4642D0)
+char T463320::M_4642D0(int idx)
+{
+#ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
+    if (idx < 0 || idx >= field_110 || ((C_cluster_422460**)field_114)[idx] == 0)
+        return 0;
+    for (int i = 0; i < count_108; i++) {
+        if (items_10c[i]->M_463180(((C_cluster_422460**)field_114)[idx]->Name_4228E0())) {
+            field_100 = i;
+            return 1;
+        }
+    }
+    T462C10** nb = (T462C10**)sub_5F8FF0(count_108 + 1, 4);
+    if (items_10c)
+        memcpy(nb, items_10c, count_108 * 4);
+    sub_5F90B0(items_10c);
+    items_10c = nb;
+    items_10c[count_108] = new T462C10(((C_cluster_422460**)field_114)[idx]);
+    field_100 = count_108;
+    count_108++;
+#endif
+    return 1;
+}
+#pragma function(memcpy)
+
+// 0x464420 — index in the shared campaign table of the selected progress
+// record's campaign, -1 when nothing matches.
+MATCH_FUNC(0x464420)
+int T463320::M_464420()
+{
+#ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
+    if (field_100 >= 0 && field_100 < count_108) {
+        for (int i = 0; i < field_110; i++)
+            if (items_10c[field_100]->M_463180(((C_cluster_422460**)field_114)[i]->Name_4228E0()))
+                return i;
+    }
+#endif
+    return -1;
+}
+
+MATCH_FUNC(0x464480)
+void T463320::SetInt_464480(int v)
+{
+    field_104 = v;
+}
+
+// 0x464490..0x464580 — forwarders to the selected progress record
+// items_10c[field_100]; 0x464490/0x4644C0 also require a non-zero
+// campaign-table slot (+0x114)[field_100].
+MATCH_FUNC(0x464490)
+int T463320::M_464490()
+{
+    int i = field_100;
+    if (i <= -1)
+        return -1;
+    if (((int*)field_114)[i] == 0)
+        return -1;
+    return items_10c[i]->Get_463260();
+}
+
+MATCH_FUNC(0x4644C0)
+char T463320::M_4644C0(int a1, int a2)
+{
+    int i = field_100;
+    if (i > -1 && ((int*)field_114)[i] != 0)
+        return items_10c[i]->M_463130(a1, a2);
+    return 0;
+}
+
+MATCH_FUNC(0x464500)
+int T463320::M_464500(int a1, int a2)
+{
+    int i = field_100;
+    if (i > -1)
+        return items_10c[i]->M_4631D0(a1, a2);
+    return 0;
+}
+
+MATCH_FUNC(0x464530)
+void T463320::M_464530()
+{
+    int i = field_100;
+    if (i > -1)
+        items_10c[i]->M_463270();
+}
+
+MATCH_FUNC(0x464550)
+char T463320::M_464550(int a1)
+{
+    int i = field_100;
+    if (i > -1)
+        return items_10c[i]->M_4632D0(a1);
+    return 0;
+}
+
+// 0x464580 — tail-forward the selected record's 0x463300 string-table access,
+// or -1 when no index is selected.
+MATCH_FUNC(0x464580)
+int T463320::M_464580()
+{
+    int i = field_100;
+    if (i > -1)
+        return items_10c[i]->M_463300();
+    return -1;
+}

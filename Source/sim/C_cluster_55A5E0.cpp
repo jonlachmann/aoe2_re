@@ -34,10 +34,7 @@ void __cdecl sub_55A610()
     sub_5FD62D((void*)&sub_55A620);
 }
 
-class T4734D0 {
-public:
-    void Other_4734D0();
-};
+#include "sim/T4734D0.hpp"
 // 0x55A620 — forward through the global object at 0x7519C8.
 MATCH_FUNC(0x55A620)
 void __cdecl sub_55A620()

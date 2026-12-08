@@ -51,11 +51,8 @@ public:
 
 #include "gfx/TDrawArea.hpp"
 
-class S46GetBulk {
-public:
-    int Get_464290();
-    int Get_463260();
-};
+#include "gfx/T463320.hpp"   // T462C10 / T463320 (profile records)
+#include "gfx/T464FD0.hpp"   // profile list
 
 class S5D17D0 {
 public:
@@ -65,11 +62,6 @@ public:
 class S410890 {
 public:
     void M_410890();
-};
-
-class S464D90 {
-public:
-    bool Set_464D90(int);
 };
 
 class S4BD3E0 {
@@ -395,7 +387,7 @@ int T4BD6A0Registry::M_45FE50(int a1)
 { return ((TDrawArea*)this)->GetDC_45FE50(a1); }
 
 int T464290::Other_464290()
-{ return ((S46GetBulk*)this)->Get_464290(); }
+{ return ((T463320*)this)->Get_464290(); }
 
 void T4BD6A0Registry::M_45FEA0(int a1)
 { ((TDrawArea*)this)->ReleaseDC_45FEA0(a1); }
@@ -410,13 +402,13 @@ void Td410890::Other_410890()
 { ((S410890*)this)->M_410890(); }
 
 bool T464D90::Other_464D90(int a1)
-{ return ((S464D90*)this)->Set_464D90(a1); }
+{ return ((T464FD0*)this)->Set_464D90(a1); }
 
 int C4BD3E0::M_4BD3E0()
 { return ((S4BD3E0*)this)->M_4BD3E0(); }
 
 int T463260::Other_463260()
-{ return ((S46GetBulk*)this)->Get_463260(); }
+{ return ((T462C10*)this)->Get_463260(); }
 
 // Panel system 0x66EA48 (ui/C_cluster_49F630.hpp): folded accessors whose
 // matched bodies live under other class names, and 0x4A5C10's int-returning
