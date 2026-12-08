@@ -139,11 +139,27 @@ public:
 };
 
 class TB5List104 { public: void M_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
+// 0x18-byte strategic-number record at +0x564 of the stat holder.
+struct TB5Rec40E4 {
+    int id_00;      // +0x00
+    int key_04;     // +0x04
+    int pad_08;
+    int count_0c;   // +0x0c
+    int pad_10[2];
+};
 class TB5View40E4 {
 public:
+#define V40(n) virtual void V40_##n();
+    V40(0) V40(1) V40(2) V40(3) V40(4) V40(5) V40(6) V40(7)
+    V40(8) V40(9) V40(a) V40(b) V40(c) V40(d) V40(e) V40(f)
+#undef V40
+    virtual void V_40(int a1, int a2, int a3, int a4, int a5, int a6); // +0x40
     int Get_579640(int index);
     int M_580180(int a1);
     void M_580B30(int a1, int a2, int a3);
+    char pad_04[0x564 - 4];
+    TB5Rec40E4 rec_564[0x32];   // +0x564
+    TB5Rec40E4* M_580920(int id);
 };
 class TB5Obj1658 { public: void M_55EB20(int a1, int a2); void M_5603C0(int a1); void M_569DD0(int a1, int a2); void M_408650(int a1); };
 class TB5View {

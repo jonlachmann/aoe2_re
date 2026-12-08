@@ -82,6 +82,28 @@ public:
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(int a1, int a2);
 
+// 0x580920 — scan the +0x564 table of 0x18-byte strategic-number records for
+// the id at +0x00; 0x32 entries; return the record pointer or null.
+MATCH_FUNC(0x580920)
+TB5Rec40E4* TB5View40E4::M_580920(int id)
+{
+    for (int i = 0; i < 0x32; ++i) {
+        if (rec_564[i].id_00 == id)
+            return &rec_564[i];
+    }
+    return 0;
+}
+
+// 0x580B30 — look up a1 in the +0x564 table and, when its +0x04 key equals a2,
+// add a3 to the record counter at +0x0c.
+MATCH_FUNC(0x580B30)
+void TB5View40E4::M_580B30(int a1, int a2, int a3)
+{
+    TB5Rec40E4* r = M_580920(a1);
+    if (r != 0 && r->key_04 == a2)
+        r->count_0c += a3;
+}
+
 // 0x590381 — release the +0x00 output table through 5F90B0 and clear it.
 #pragma optimize("g", off)
 MATCH_FUNC(0x590381)
