@@ -223,6 +223,19 @@ void C_vt62B0A8::Init_596A60()
     ((C_vt62B198*)this)->Init_598350();
 }
 
+// 0x597210 — forward three args plus the constant 1 to 0x47A930 on the same
+// `this` (ecx passes through; the callee pops the four 4-byte args).
+class S47A930Fwd {
+public:
+    int M_47A930(int a1, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x597210)
+int C_vt62B0A8::M_597210(int a1, int a2, int a3, int a4)
+{
+    (void)a4;
+    return ((S47A930Fwd*)this)->M_47A930(a1, a2, a3, 1);
+}
+
 // 0x597230 — building-type (0x50) placement check override. Classes 0x33 /
 // 0x36 defer entirely to the creatable check 0x598B10; otherwise run it with
 // a reduced argument set, then scan tiles within 8 of (x, y) for an
