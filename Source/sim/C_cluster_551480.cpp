@@ -32,7 +32,9 @@ extern "C" int __cdecl sub_554FC0(int a1)
     if (a1 >= g->count_48 || a1 < 0)
         return 0;
     S554FC0Row* r = g->rows_4c[a1];
-    return r ? (int)(r->flag_a2 == 0) : 0;
+    if (!r)
+        return 0;
+    return (int)(r->flag_a2 == 0);
 }
 
 // sub_555010 (VA 0x555010) - cdecl: whether the dword at [global 0x741F68 +

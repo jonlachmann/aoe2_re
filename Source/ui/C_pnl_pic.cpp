@@ -360,15 +360,9 @@ void T4B83D0Obj210::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
         {
             char* r = (char*)field_00;
             if (*(int*)(r + 0x10) == 3)
-            {
-                char* d = (char*)(*(int*)r + (int)r + 0xc);
-                sub_446090(r, (void*)field_0c, d);
-            }
+                sub_446090(r, (void*)field_0c, (char*)(*(int*)r + (int)r + 0xc));
             else
-            {
-                char* d = (char*)(*(int*)r + *(int*)(r + 0x20) * 4 + (int)r);
-                sub_446090(r, (void*)field_0c, d);
-            }
+                sub_446090(r, (void*)field_0c, (char*)(*(int*)(r + 0x20) * 4 + *(int*)r + (int)r));
         }
         else
         {
