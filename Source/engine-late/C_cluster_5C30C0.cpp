@@ -535,16 +535,10 @@ ScoreNode5C30C0* C_cluster_5C30C0::Node_5D17B0(int index)
 
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 
-// 0x5D17D0 — state +0x10 == 2 (raw S5D17D0 view of this class; the PE alias
-// TU and ui callers use that name).
-class S5D17D0 {
-public:
-    char pad_00[0x10];
-    unsigned char field_10;
-    bool Check_5D17D0();
-};
+// 0x5D17D0 — state +0x10 == 2 (ui callers bind to it as S4ACC84::M_5D17D0;
+// the PE alias TU forwards that name here; formerly the S5D17D0 view).
 MATCH_FUNC(0x5D17D0)
-bool S5D17D0::Check_5D17D0()
+bool C_cluster_5C30C0::Check_5D17D0()
 {
     if (this->field_10 == 2)
         return true;

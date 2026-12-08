@@ -184,3 +184,21 @@ public:
     C_cluster_45DF20* Init_45DDB0();  // 0x45DDB0
     void M_45F8A0();                  // 0x45F8A0
 };
+
+// 0x45EDE0 view of the display device (same object as C_cluster_45DF20: +0x2C width, +0x30 height, +0x3C/+0x3D modes).
+#include "gfx/T45EDE0Sub.hpp"
+class S45EDE0 {
+public:
+    char pad_00[4];
+    void* field_04;                 // +0x04 pair source
+    char pad_08[0x0c - 0x08];
+    T45EDE0Sub* field_0c;           // +0x0C receiver
+    T45EDE0Sub* field_10;           // +0x10 optional receiver
+    char pad_14[0x2c - 0x14];
+    int field_2c;                   // +0x2C pair A
+    int field_30;                   // +0x30 pair B
+    char pad_34[0x3c - 0x34];       // +0x34..+0x3C
+    unsigned char field_3c;         // +0x3C mode
+    unsigned char field_3d;         // +0x3D mode
+    void M_45EDE0(int a1, int a2, int a3, int a4);
+};

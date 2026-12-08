@@ -2420,6 +2420,7 @@
   "state": "matched",
   "files": [
    "Source/app/C_vt61CAB4.cpp",
+   "Source/app/S4060A0.hpp",
    "data/autopilot/auto_4060a0.c"
   ],
   "ncalls_out": 0,
@@ -8392,7 +8393,8 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/C_vt61CE24.cpp"
+   "Source/app/C_vt61CE24.cpp",
+   "Source/app/S410840.hpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -8431,7 +8433,8 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/C_vt61D524.cpp"
+   "Source/app/C_vt61D524.cpp",
+   "Source/app/S410890.hpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -26631,6 +26634,7 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/S43FAB0.hpp",
    "Source/game/free_game.cpp"
   ],
   "ncalls_out": 0,
@@ -34704,7 +34708,8 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/C_cluster_462B50.cpp"
+   "Source/gfx/C_cluster_462B50.cpp",
+   "Source/gfx/C_cluster_462B50.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -47151,7 +47156,8 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/C_vt61CE24.cpp"
+   "Source/app/C_vt61CE24.cpp",
+   "Source/app/S48F970Get.hpp"
   ],
   "ncalls_out": 0,
   "imports": []

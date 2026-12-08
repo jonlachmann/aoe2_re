@@ -633,10 +633,7 @@ Sd45D0F0* Sd45D0F0::D_45D0F0(int flags)
 }
 
 // 0x45B520 — conditional one-argument thiscall on the field at +0x188.
-class Tc4BD7A0 {
-public:
-    void Other_4BD7A0(int a1);
-};
+#include "ui/Tc4BD7A0.hpp"
 class Sc45B520 {
 public:
     char pad_00[0x188];

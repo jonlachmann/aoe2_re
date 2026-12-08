@@ -25,3 +25,10 @@ public:
     char* Get_4CE6D0();
     void M_4CF700(char* s);
 };
+
+// 0x4CE590 indexed setter (body in ui/S4CGetBulk.cpp).
+class S4CE590 {
+public:
+    char pad_00[0x19b0];
+    void Set_4CE590(int index, int value);
+};

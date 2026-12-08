@@ -97,19 +97,7 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
 #endif
 
 // 0x4B1220 — thiscall forwarder to 0x4A5C10.
-class T4A5C10 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08(int a1);   // +0x20 palette/rect refresh
-    void* Other_4A5C10(int a2);
-};
+#include "ui/C_vt621F6C.hpp"
 class S4B1220 {
 public:
     void* M_4B1220(int a2);

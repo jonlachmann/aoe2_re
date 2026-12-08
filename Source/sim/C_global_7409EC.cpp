@@ -457,10 +457,7 @@ void __cdecl sub_54ED50(int id)
 
 // 0x54EF40 — global-object no-argument forwarder.
 extern char* g_7409F0;
-class T40E600 {
-public:
-    void Other_40E600();
-};
+#include "app/C_cluster_40E1C0.hpp"
 MATCH_FUNC(0x54EF40)
 void __cdecl sub_54EF40()
 {

@@ -87,4 +87,5 @@ public:
     void M_4B0EE0();
     int M_5C6880(int a, int b, int c, int d);
     int M_4B0AE0(int a1, int a2, int a3, int a4);
+    int M_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named C_pnl_inp::M_4B0BA0)
 };

@@ -42,20 +42,13 @@ public:
 extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4DA4A0 — thiscall forwarder to 0x4A08C0.
-class T4A08C0 {
-public:
-    void Other_4A08C0(int a1);
-};
+#include "ui/C_scr_game_views.hpp"   // T4A08C0 / T4364F0
 class S4DA4A0 {
 public:
     void M_4DA4A0(int a1);
 };
 
 // 0x4DC7B0 — thiscall forwarder to 0x4364F0 with two stacked arguments.
-class T4364F0 {
-public:
-    void Other_4364F0(int a1, int a2);
-};
 class S4DC7B0 {
 public:
     void M_4DC7B0(int a1, int a2);
@@ -2690,8 +2683,8 @@ void C_scr_game::M_4E1800()
 // where we load the area into ecx and the shape after them. Tried: TDrawArea
 // overload via win_20, shape/area locals, ternary for the +0x1050 y (worse).
 extern unsigned char g_6645D8;
-class C_cluster_47DA00 { public: int Get_47DA00(); };
-class S5C05A0 { public: int Get_5C05A0(); };
+#include "ui/C_cluster_47DA00.hpp"
+#include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
 #define PX_(p) ((C_cluster_47DA00*)(p))->Get_47DA00()
 #define PY_(p) ((C_cluster_49F630*)(p))->Get_49F620()
@@ -4232,7 +4225,7 @@ void S4ESetBulk::SetInt_4E8610(int v)
 
 // 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez
 // body 0x4B9BB0, then app 0x41F980(+0x78 ? 0 : 1).
-class S4B9BB0 { public: void M_4B9BB0(int a1); };
+#include "ui/C_vt622F54.hpp"
 MATCH_FUNC(0x514410)
 void C_scr_game::SetActive_514410(int a)
 {

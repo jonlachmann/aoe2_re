@@ -24,6 +24,16 @@ public:
     int Add_43EBD0(int v);
     int Count_43EC00(int g);
     int* Ids_43EC20(int g);
+    void Build_43ECC0(int* ids, int n, void* target, int a4, int a5, int a6);
+    // Same callee with the two point arguments as floats (0x43CEC0 passes -1.0f).
+    void Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6);
+};
+
+// Touched groups of the last group order (0x6670AC count, max 40; ids 0x6670B0),
+// filled next to the 0x665660 grouping by the group-order handlers.
+struct T6670AC {
+    int count;                    // 0x6670AC (max 40)
+    int ids[40];                  // 0x6670B0
 };
 
 void sub_43EB60();

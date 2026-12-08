@@ -31,11 +31,7 @@ int C_cluster_4CED80::Get_4CED80(int index)
 }
 
 
-class S4CEDA0 {
-public:
-    char pad_00[0x1970];
-    int Get_4CEDA0(int index);
-};
+// S4CEDA0: ui/C_cluster_4CED80.hpp
 MATCH_FUNC(0x4CEDA0)
 int S4CEDA0::Get_4CEDA0(int index)
 {

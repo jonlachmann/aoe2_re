@@ -1765,10 +1765,7 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
 #ifdef MATCHED_NATIVE
 // Native link: callers (C_cluster_45DF20, `new S_45FB60(name, 0)`) bind to the
 // PE constructor name; its body is TDrawArea::Init_45F8E0.
-class S_45FB60 {
-public:
-    S_45FB60(char* name, int a2);
-};
+#include "gfx/C_cluster_45DF20.hpp"   // S_45FB60
 S_45FB60::S_45FB60(char* name, int a2)
 {
     ((TDrawArea*)this)->Init_45F8E0(name, a2);

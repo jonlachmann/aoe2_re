@@ -208,12 +208,7 @@ int C_vt61CAB4::M_406140(int a1, int a2, int a3, int a4)
 // 0x4060A0 — the list is non-empty. Kept on its S4060A0 view (the native
 // alias in host/matched_pe_aliases.cpp binds to that name). `? true : false`
 // keeps the value in eax (mov/test/setne, no xor eax).
-class S4060A0 {
-public:
-    char pad_00[8];
-    int field_8;
-    bool Check_4060A0();
-};
+#include "app/S4060A0.hpp"
 MATCH_FUNC(0x4060A0)
 bool S4060A0::Check_4060A0()
 {

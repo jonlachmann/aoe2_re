@@ -272,17 +272,7 @@ void C_pnl_btn::slot03_4AF9D0(int a, int b, int c, int d)
 // 0x4AF2E0 — ten-argument initialiser: dispatch the seven-argument base setup
 // 0x4A0460, store the +0x150/+0x14C pair from a9/a7, run 0x4AF860 with a8, and
 // fill nine entries through 0x4AF4B0 with a10 and zero.
-class S4AF2E0 {
-public:
-    char pad_00[0x14c];
-    int field_14c;                  // +0x14C
-    int field_150;                  // +0x150
-    void M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_4AF860(int a1);
-    void M_4AF4B0(short a1, int a2, int a3);
-    int M_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                 int a8, int a9, int a10);
-};
+#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
 
 MATCH_FUNC(0x4AF2E0)
 int S4AF2E0::M_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
@@ -305,23 +295,6 @@ void C_pnl_btn::SetInt_4AF350(int v)
 
 // sub_4AF7D0 (VA 0x4AF7D0) - member: stores three args at +0x1f4/+0x1f44/+0x1f48 then calls
 // virtual slot 0x20 with 1.
-class S4AF7D0 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vat_20(int v);
-    char pad_04[0x1f4 - 0x04];
-    int f0;
-    int f1;
-    int f2;
-    void M_4AF7D0(int a, int b, int c);
-};
 
 MATCH_FUNC(0x4AF7D0)
 void S4AF7D0::M_4AF7D0(int a, int b, int c)

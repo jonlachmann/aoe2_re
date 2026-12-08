@@ -26,13 +26,7 @@ Sc405680* Sc405680::Init_405680(int a1, int a2)
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
-class BActApp {
-public:
-    BActApp(int fd, int a2, int a3);  // 0x4095A0
-    BActApp(void* unit, int a2);      // 0x409600
-    ~BActApp();
-    virtual void V0();
-};
+#include "app/BActApp.hpp"
 // 0x4056B0 — type-0xD action ctor: base 0x409600(unit, 1), target a2.
 class T_4056B0 : public BActApp {
 public:

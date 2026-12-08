@@ -2,13 +2,11 @@
 // Source/simple. Partial struct declarations travel with their bodies.
 #include "Function.hpp"
 
-class S5DCC30 {
-public:
-    char pad_00[0x2c];
-    void Init_5DCC30();
-};
+// 0x5DCC30 — clear the C_cluster_522D20 container's +0x2C..+0x38 counters
+// (called by its ctor 0x522C70 on itself; formerly the S5DCC30 view).
+#include "sim/C_cluster_522D20.hpp"
 MATCH_FUNC(0x5DCC30)
-void S5DCC30::Init_5DCC30()
+void C_cluster_522D20::M_5DCC30()
 {
     int zero = 0;
     *(int*)((char*)this + 0x2c) = zero;

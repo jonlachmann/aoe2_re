@@ -44,11 +44,7 @@ public:
 };
 
 // Base-class draw (pnl_btn::draw), called non-virtually.
-class C_pnl_btn {
-public:
-    void draw_4AFAC0();
-    int M_4B0BA0(int x, int y);
-};
+#include "ui/C_pnl_btn.hpp"
 
 // Game object g_6645c4: +0x149C focus panel; 0x41F840 returns the current
 // player record (+0x158 its color shape).

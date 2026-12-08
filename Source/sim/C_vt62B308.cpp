@@ -405,10 +405,6 @@ int C_vt62B308::M_59A3B0(int dir)
 // (oldx==-1) and 0x1a0 (tail), while ours cross-jumps the inherited-true,
 // unchanged and final success exits into one shared 0x187 epilogue (~11 bytes
 // x3). Tried explicit returns vs goto fail; VC6 keeps ours' merge.
-class S59A3B0 {
-public:
-    int Wrap_59A3B0(int value);
-};
 class T59A9Vt {
 public:
     virtual void Vt_0();
@@ -504,7 +500,7 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
     }
     t1 = M_59A3D0(oldx, *(int*)((char*)this + 0x9170), mode, 0,
                    *(int*)((char*)this + 0x917c));
-    t2 = ((S59A3B0*)this)->Wrap_59A3B0(mode);
+    t2 = M_59A3B0(mode);   // 0x59A3B0 (own method; S59A3B0 in free_sim is its folded twin)
     *(int*)((char*)this + 0x917c) = t2;
     *(int*)((char*)this + 0x916c) = qx;
     *(int*)((char*)this + 0x9170) = qy;

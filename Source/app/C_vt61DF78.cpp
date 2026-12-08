@@ -61,35 +61,16 @@ public:
     int M_425750(int hwnd, int cfg, int obj664524,
                  int b0, int b1, int b2, int b3);
 };
-class S423A70 {
-public:
-    S423A70* Init_423A70();
-};
-class S424BC0 {
-public:
-    S424BC0* Init_424BC0(int v);
-};
+#include "game/C_cluster_423AC0.hpp"
+#include "game/C_cluster_424BC0.hpp"   // S424BC0
 #include "game/C_global_66451C.hpp"   // comm object (+0x1B0)
 // 0x408650 is an empty ret-4 stub (COMDAT-folded; also C_vt61CE24 slot +0xB4);
 // here it is a method of the screen object, not a C_vt61CE24 view.
-class S408650Nop {
-public:
-    void M_408650(int unused);
-};
-class C_cluster_5200F0 {
-public:
-    C_cluster_5200F0* M_5200F0(int a1, int a2);
-    int Get_520400();             // sim/C_cluster_5200F0.cpp
-};
-class S520410 {
-public:
-    void M_520410(int a1, int a2);
-};
+#include "host/matched_pe_aliases.hpp"
+#include "sim/C_cluster_5200F0.hpp"
+// S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
-class S4BE010 {
-public:
-    void* M_4BE010(int a1, int a2);
-};
+#include "ui/C_cluster_4BDE90.hpp"   // S4BDE90/S4BDF50/S4BE010/S4BE080 registry-key views
 extern void __cdecl sub_520120();
 extern int __cdecl sub_5E4610(int a1);
 extern int __cdecl sub_42FD00(int a1);
@@ -109,14 +90,6 @@ extern "C" int Native_GlobalMemoryStatus(void* mem);
 int __cdecl sub_41F8B0();        // matched display helper
 
 
-class S4BE080 {
-public:
-    int M_4BE080(int a1, int a2);
-};
-class S4BDF50 {
-public:
-    int M_4BDF50(int a1, int a2, int a3);
-};
 extern int __cdecl sub_465270();
 extern int __cdecl sub_5FCA3B(unsigned int a1);
 extern char g_61c3c8[0x1000];    // timeGetTime
@@ -126,10 +99,7 @@ extern int g_664518;
 extern int g_664528;
 extern int g_65E3C0;
 
-class S462B50 {
-public:
-    S462B50* M_462B50();
-};
+#include "gfx/C_cluster_462B50.hpp"
 
 extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 extern int (__stdcall *g_61C2D8)(char* a1);
@@ -140,11 +110,8 @@ extern char* __cdecl sub_5FD7A5(char* a1, int a2);
 extern int __cdecl sub_5FD716(unsigned int a1);   // _ismbcspace-like: 0x41DC80 zero-extends the byte (xor/mov cl)
 extern char* __cdecl sub_5FD66E(char* a1, char* a2, int a3);
 
-// Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C).
-class S4BDE90 {
-public:
-    S4BDE90* M_4BDE90(int a1);
-};
+// Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):
+// S4BDE90 in ui/C_cluster_4BDE90.hpp (included above).
 
 extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void* hwnd, char* text);
 extern unsigned char g_6642f0;
@@ -163,14 +130,8 @@ char* C_vt61DF78::slot09_41C920(int id, char* buf, int len)
 // Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
 // -1 (M_41CE50) or 0 (M_41CE60); the arg-taking variant just forwards.
 #include "gfx/T464FD0.hpp"
-class T5BFBF0 {
-public:
-    int Other_5BFBF0();
-};
-class T464D90 {
-public:
-    void Other_464D90(int v);
-};
+// T5BFBF0: see host/matched_pe_aliases.hpp
+// T464D90: see host/matched_pe_aliases.hpp
 
 MATCH_FUNC(0x41CE50)
 int C_vt61DF78::M_41CE50()
@@ -631,10 +592,7 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8F60(int a1);
 
 // 0x421C70 — conditional one-argument thiscall on the field at +0x41c.
-class Tc5E3100 {
-public:
-    void Other_5E3100(int a1);
-};
+#include "engine-late/Tc5E3100.hpp"
 MATCH_FUNC(0x421C70)
 void C_vt61DF78::M_421C70(int a1)
 {
@@ -643,10 +601,7 @@ void C_vt61DF78::M_421C70(int a1)
 }
 
 // 0x421C90 — conditional one-argument thiscall on the field at +0x41c.
-class Tc5E3120 {
-public:
-    void Other_5E3120(int a1);
-};
+// Tc5E3120: see engine-late/Tc5E3100.hpp
 MATCH_FUNC(0x421C90)
 void C_vt61DF78::M_421C90(int a1)
 {
@@ -1551,7 +1506,7 @@ int C_vt61DF78::slot32_41D6A0()
 // M_460180(0,0), M_45EF10(0) and 0x66EA48->M_49FF20; returns 1. The native
 // build keeps the old success contract (the guest draw system is not built).
 #ifndef MATCHED_NATIVE
-class C_cluster_45DF20 { public: void M_45DF20(int a1); };
+#include "gfx/C_cluster_45DF20.hpp"
 class S45EA60 { public: void M_45EF10(int* a1); void Clear_45EA60(); };
 #include "gfx/TDrawArea.hpp"
 class S45DDB0 { public: S45DDB0* Init_45DDB0(); };
@@ -2339,14 +2294,8 @@ int C_vt61DF78::slot43_41E4A0()
 // ctor below forwards to it so the native bring-up builds real entries while
 // the original VC6 EH frame is preserved on `new`. 0x5207B0 (the entry cleanup)
 // is still lifted and gets a no-op stub.
-class C_cluster_520720 {
-public:
-    C_cluster_520720* M_520720(int a1, int a2, int a3);
-};
-class C_cluster_5207B0 {
-public:
-    void M_5207B0(int a1, int a2, int a3);
-};
+#include "sim/C_cluster_520720.hpp"
+#include "sim/C_cluster_5207B0.hpp"
 extern void __cdecl Hook_41E5D0Ctor(void* p, int a1, char* a2, int a3);
 class T41E5D0Entry {
 public:
@@ -2606,13 +2555,7 @@ int C_vt61DF78::slot41_41E760()
 // 0x420D10 — window child/scroll init. WIP success contract.
 // 0x45EDE0's owner object, shared with Source/gfx/free_gfx.cpp: only the two
 // pair fields and the four-argument method are needed by 0x420D10.
-class S45EDE0 {
-public:
-    char pad_00[0x2c];
-    int field_2c;                   // +0x2C pair A
-    int field_30;                   // +0x30 pair B
-    void M_45EDE0(int a1, int a2, int a3, int a4);
-};
+#include "gfx/C_cluster_45DF20.hpp"   // S45EDE0 (display device view)
 
 // 0x420D10 (slot +0x0FC) — the display-object update path: when arg3 is one it
 // returns immediately; otherwise it forwards the four arguments to the +0x68
@@ -3579,7 +3522,7 @@ int C_vt61DF78::slot29_41BC80()
 // the guest stats-table pointer and the 0x66EA48 accessor owner.
 extern int g_664550;                  // last accepted tick stamp (0xFA gate)
 class C_cluster_45F8A0 { public: void M_45F8A0(); };
-class C_pnl_btn { public: int M_5C6880(int a1, int a2, int a3, int a4); };
+#include "ui/C_pnl_btn.hpp"   // C_pnl_btn::M_5C6880
 
 // 0x420450 — periodic tick housekeeping. Return 0 when +0x2C or +0x28 is
 // clear. Otherwise, with +0x30 set, +0x1D8 not 1 and a +0x68 child, refresh
@@ -3995,7 +3938,7 @@ class C_vt62C1E0;   // sim/C_vt62C1E0.hpp (derives from C_vt61DF78)
 #ifdef MATCHED_NATIVE
 class S45EA60 { public: void Clear_45EA60(); };
 #endif
-class C_cluster_498F00 { public: int M_4998B0(int a1, int a2, int a3, int a4); };
+#include "ui/C_cluster_498F00.hpp"
 
 #ifdef MATCHED_NATIVE
 extern "C" int __stdcall DefWindowProcA(void* hwnd, unsigned msg, int wp, int lp);

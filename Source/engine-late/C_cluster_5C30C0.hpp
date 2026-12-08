@@ -129,6 +129,7 @@ public:
     int field_24;                 // +0x24
 
     C_cluster_5C30C0* Init_5D0370(ScorePlayer5C30C0* owner);
+    bool Check_5D17D0();          // 0x5D17D0 state +0x10 == 2 (ui S4ACC84 view calls it)
     void Check_5D0620();
     unsigned char Refresh_5D0700();
     void Notify_5D0760(int attr);

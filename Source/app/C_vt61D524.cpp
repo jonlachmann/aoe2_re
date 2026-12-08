@@ -6,18 +6,11 @@
 
 // 0x410890 — install the vtable at 0x61D524 and forward to 0x440B30.
 extern void sub_440B30();
-class S410890 {
-public:
-    void M_410890();
-};
+#include "app/S410890.hpp"
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td410890 {
-public:
-    void Other_410890();
-};
 class Sd410870 {
 public:
     Sd410870* D_410870(int flags);

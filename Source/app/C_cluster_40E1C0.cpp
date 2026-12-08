@@ -73,10 +73,7 @@ int C_cluster_40E1C0::M_40E530(int i, C_cluster_40E1C0_Result* out)
 
 // sub_40E600 (VA 0x40E600, 0x15 bytes) - member: when the +0x28 object
 // exists, clears its +4 dword and returns 1 (0 otherwise).
-class T40E600 {
-public:
-    int Other_40E600();
-};
+// T40E600: app/C_cluster_40E1C0.hpp
 
 MATCH_FUNC(0x40E600)
 int T40E600::Other_40E600()

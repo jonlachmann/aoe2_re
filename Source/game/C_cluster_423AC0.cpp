@@ -15,29 +15,7 @@ extern "C" void sub_5F90B0(void* p);
 // 0x423A70 — constructor of this 0x54C object (new'd into the comm object's
 // +0x1610 by 0x425750). Still the raw S423A70 view: app/C_vt61DF78.cpp and
 // free_game.cpp call it under that name.
-class S423A70 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    char pad_0c[0x14 - 0x0c];
-    unsigned char field_14;
-    char pad_15[0x1c - 0x15];
-    int field_1c;
-    char pad_20[0x420 - 0x20];
-    unsigned char field_420;
-    char pad_421[0x524 - 0x421];
-    int field_524;
-    int field_528;
-    int field_52c;
-    int field_530;
-    char pad_534[0x53c - 0x534];
-    int field_53c;
-    int field_540;
-    char pad_544[0x548 - 0x544];
-    int field_548;
-    S423A70* Init_423A70();
-};
+// S423A70: game/C_cluster_423AC0.hpp
 MATCH_FUNC(0x423A70)
 S423A70* S423A70::Init_423A70()
 {

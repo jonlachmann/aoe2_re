@@ -55,11 +55,7 @@ void S4CE570::Set_4CE570(int index, int value)
         *(int*)((char*)this + 0x1970 + index * 4) = value;
 }
 
-class S4CE590 {
-public:
-    char pad_00[0x19b0];
-    void Set_4CE590(int index, int value);
-};
+// S4CE590: ui/S4CGetBulk.hpp
 MATCH_FUNC(0x4CE590)
 void S4CE590::Set_4CE590(int index, int value)
 {

@@ -49,11 +49,7 @@ void C_cluster_4B8B20::M_4B8B20(int a1)
     slot_008(1);
 }
 
-class S4B8C30 {
-public:
-    char pad_00[0x10c];
-    void Set_4B8C30(int a, int b, int c, int d, int e);
-};
+// S4B8C30: ui/C_cluster_4B8B20.hpp
 MATCH_FUNC(0x4B8C30)
 void S4B8C30::Set_4B8C30(int a, int b, int c, int d, int e)
 {

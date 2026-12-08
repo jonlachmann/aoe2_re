@@ -60,15 +60,9 @@ S43F8B0* S43F8B0::Reset_43F8B0()
 }
 
 // 0x423A70 (C_cluster_423AC0.cpp) — 0x54C log/timer object ctor, called by 0x425750.
-class S423A70 {
-public:
-    S423A70* Init_423A70();
-};
+#include "game/C_cluster_423AC0.hpp"
 
-class S43FAB0 {
-public:
-    S43FAB0* Self_43FAB0();
-};
+#include "game/S43FAB0.hpp"
 MATCH_FUNC(0x43FAB0)
 S43FAB0* S43FAB0::Self_43FAB0()
 {

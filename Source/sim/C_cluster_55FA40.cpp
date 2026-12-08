@@ -1785,16 +1785,7 @@ public:
     int H_47DA00();
 };
 #endif
-class S567BC0 {
-public:
-    char pad_00[0x1ff4];
-    int Get_567BC0(int index);
-};
-class S567BD0 {
-public:
-    char pad_00[0x2014];
-    int Get_567BD0(int index);
-};
+#include "sim/S567BC0.hpp"   // S567BC0 / S567BD0
 class S567BE0 {
 public:
     char pad_00[0x2034];

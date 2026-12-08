@@ -110,3 +110,11 @@ public:
     void DrawPrimary_48B5B0();
     int MapError_48B8D0(long hr);
 };
+
+// 0x48A840/0x48A850/0x48E330 setter views (bodies in ui/C_mouseptr.cpp).
+class S48SetBulk {
+public:
+    void SetInt_48A840(int v);
+    void SetInt_48A850(int v);
+    void SetByte_48E330(unsigned char v);
+};

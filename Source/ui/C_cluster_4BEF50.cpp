@@ -8,22 +8,7 @@
 // clock copied to three +0x2A4/+0x2A8/+0x2AC slots, a 0x65-dword zeroed
 // +0x10C table, and three trailing zero slots; returns this.
 extern int (__cdecl *g_61C3C8)();
-class S4BEF50 {
-public:
-    char pad_00[0x100];           // 0x00..0x100
-    int field_100;                // +0x100 sentinel
-    int field_104;                // +0x104
-    char pad_108[0x10c - 0x108];  // +0x108..+0x10C
-    int table_10c[0x65];          // +0x10C..+0x2A0
-    int field_2a0;                // +0x2A0
-    int field_2a4;                // +0x2A4
-    int field_2a8;                // +0x2A8
-    int field_2ac;                // +0x2AC
-    int field_2b0;                // +0x2B0
-    int field_2b4;                // +0x2B4
-    int field_2b8;                // +0x2B8
-    S4BEF50* M_4BEF50();
-};
+#include "ui/S4BEF50.hpp"
 
 MATCH_FUNC(0x4BEF50)
 S4BEF50* S4BEF50::M_4BEF50()

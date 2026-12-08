@@ -5,14 +5,8 @@ extern int g_664524;
 extern void __cdecl sub_5F90B0(void* p);
 extern int __cdecl sub_5FF460(char* a1, char* a2);
 
-class S4AF400 {
-public:
-    void M_4AF400(int* a1, short a2);
-};
-class C_cluster_4AF870 {
-public:
-    int M_4AF870();
-};
+#include "ui/C_cluster_4AF360.hpp"
+#include "ui/C_cluster_4AF870.hpp"
 #include "app/C_vt61DF78.hpp"   // basegame object (0x6645C4)
 
 // 0x4ED280 — dispatch the object's +0x10C slot (this, &field_97c, 0x24E,

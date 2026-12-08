@@ -8,7 +8,7 @@
 #include "game/C_global_66451C.hpp"
 
 // Folded accessors (defined elsewhere under these names).
-class S48F970Get { public: int Get_48F970(); };     // 0x48F970 return +4
+#include "app/S48F970Get.hpp"   // 0x48F970 return +4
 class S5EA3D0 { public: bool M_5EA3D0(); };         // world map_34 flag
 class S5EA3F0 { public: bool M_5EA3F0(); };
 

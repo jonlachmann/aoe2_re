@@ -244,10 +244,7 @@ void C_vt62B198::Vt_598700(float v, int id)
 // the base load 0x476350 on the parent part, then stream the three 6-byte
 // entries at +0x16C, the word at +0x17E, the float at +0x194 and the byte at
 // +0x198 through cdecl 0x4BEBD0(a1, dst, size).
-class Ta476350 {
-public:
-    void Other_476350(int a1);
-};
+#include "ui/Ta476350.hpp"
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x598850)
 void C_vt62B198::Vt_598850(int a1)

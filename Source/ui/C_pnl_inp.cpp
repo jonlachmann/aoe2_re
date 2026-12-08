@@ -93,11 +93,7 @@ extern int (__stdcall *g_pfn_61c0d0)(char a1);
 // 0x4BD6A0 — look up the 0x6538D4 entry on the +0x20 registry, report through
 // the global +0x108 translation pair, run the same-object 0x4BCBC0 update with
 // six arguments, then drop the entry.
-class T4BD6A0Registry {
-public:
-    void* M_45FE50(int a1);
-    void M_45FEA0(int a1);
-};
+#include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
 class S4BD6A0 {
 public:
     char pad_00[0x20];
@@ -1186,9 +1182,8 @@ void C_pnl_inp::M_4B3160(char* a2)
 #include "ui/C_cluster_47DA00.hpp"
 // 0x49F620 is a linker-folded "return [this+0x10]" body: here it reads the
 // parent panel's +0x10 (y) word, not the 0x66EA48 panel system that owns the
-// name (C_cluster_49F630::Get_49F620). Local view; host/matched_pe_aliases.cpp
-// forwards it to the matched body.
-class TPnlInpParent49F620 { public: int Get_49F620(); };
+// name (C_cluster_49F630::Get_49F620). View TPnlInpParent49F620 in
+// ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern int (__stdcall *g_61C098)(void* a1);
@@ -1254,11 +1249,7 @@ void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
 }
 
 
-class C_cluster_4BAE20 {
-public:
-    void M_4BCF90(int a1, int a2, int a3);
-    void M_4BD000(int a, int b, int c, int d);
-};
+#include "ui/C_cluster_4BAE20.hpp"
 
 extern char* __cdecl sub_5FF4EC(char* a1, int a2);   // CRT strchr-like (exempt band)
 

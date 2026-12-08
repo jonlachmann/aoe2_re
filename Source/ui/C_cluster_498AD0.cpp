@@ -20,10 +20,7 @@ extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned 
 // zeroes the state, reads the "CDPath" registry value through the app's
 // +0x1D4 object, builds the +0x00 music path for the mode, then opens it
 // through 0x4988E0.
-class S4BE010 {                 // 0x4BE010 registry read (local view)
-public:
-    void* M_4BE010(int a1, int a2);
-};
+#include "ui/C_cluster_4BDE90.hpp"
 class T498700App {
 public:
     char pad_00[0x24];

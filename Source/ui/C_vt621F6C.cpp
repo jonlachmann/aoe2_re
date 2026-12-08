@@ -290,14 +290,7 @@ class T4A1EA0 {
 public:
     void Other_4A1EA0(void* a1, int a2, short a3);
 };
-class S4A1E50 {
-public:
-    char pad_00[0x40];
-    void* field_40;               // +0x40 subobject
-    char pad_44[0xe0 - 0x44];
-    int field_e0;                 // +0xE0 mapped value
-    void M_4A1E50(int a1, short a2);
-};
+// S4A1E50: ui/C_vt621F6C.hpp
 
 MATCH_FUNC(0x4A1E50)
 void S4A1E50::M_4A1E50(int a1, short a2)
@@ -323,11 +316,7 @@ void S4A1E50::M_4A1E50(int a1, short a2)
 }
 
 // 0x4A2060 — panel name pointer (+0x1C).
-class S4A2060 {
-public:
-    char pad_00[0x1c];
-    int Get_4A2060();
-};
+#include "ui/C_vt621F6C_views.hpp"   // S4A2060 / T4A5C10Panels
 MATCH_FUNC(0x4A2060)
 int S4A2060::Get_4A2060()
 {
@@ -340,17 +329,7 @@ int S4AGetBulk::Get_4A21A0()
     return *(int*)((char*)this + 0xe8);
 }
 
-class S4A2100 {
-public:
-    char pad_00[0xe8];
-    int field_e8;
-    int field_ec;
-    char pad_f0[0xf8 - 0xf0];
-    int field_f8;
-    int field_fc;
-    void SetE8_4A21B0(int a, int b);
-    void SetF8_4A3410(int a, int b);
-};
+// S4A2100: ui/C_vt621F6C.hpp
 
 MATCH_FUNC(0x4A21B0)
 void S4A2100::SetE8_4A21B0(int a, int b)
@@ -683,10 +662,7 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
 }
 
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
-class T4A0C10 {
-public:
-    void Other_4A0C10(int a1);
-};
+#include "ui/S4A0C10.hpp"   // T4A0C10
 class S4A2F30 {
 public:
     void M_4A2F30(int a1);
@@ -1437,27 +1413,12 @@ int S4A55F0::M_4A55F0(int a1, void* a2, void* a3)
     return 1;
 }
 
-class T4A5C10 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08(int a1);   // +0x20 palette/rect refresh
-    void* Other_4A5C10(int a2);
-};
+// T4A5C10: ui/C_vt621F6C.hpp
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 // Helpers for 0x4A5C10; the palette/mixer subobjects are reached through the
 // object at +0x20 and the g_6645C4 app fields at +0x1E8/+0x34.
-class C_TribePopUpHelp {
-public:
-    void M_4A1E20(int v);
-};
+#include "ui/C_TribePopUpHelp.hpp"
 class T48A8C0Call {
 public:
     int M_48A8C0(char* a2, int a3, int a4);
@@ -1470,19 +1431,11 @@ class T45EF10Call {
 public:
     void M_45EF10(long* a2);
 };
-class C_cluster_45F5C0 {
-public:
-    void M_45F5C0(void* a1);
-};
+#include "gfx/C_cluster_45F5C0.hpp"
 // The panel system 0x66EA48 (ui/C_cluster_49F630.hpp) as 0x4A5C10 calls it:
 // 0x49FE60/0x49FE90 are void there, but 0x4A5C10 returns whatever they leave
-// in EAX, so this TU keeps an int-returning local view (native forwarding
-// aliases in host/matched_pe_aliases.cpp).
-class T4A5C10Panels {
-public:
-    int M_49FE60();
-    int M_49FE90();
-};
+// in EAX, so this TU uses the int-returning view T4A5C10Panels
+// (ui/C_vt621F6C_views.hpp; native forwarding aliases in host/matched_pe_aliases.cpp).
 
 // 0x4A5C10 — refresh the pop-up help state through 4A1E20, then when +0x78 is
 // set optionally reload the cursor set (g_6645C4+0x1E8 through 48A8C0 when the
@@ -1763,36 +1716,7 @@ int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
 
 // pnl_txt setter view (bodies 0x4BBA00..0x4BBAC0 in ui/C_pnl_txt.cpp), kept
 // here for 0x4A66F0.
-class S4BBA00 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vat_20(int v);
-
-    char pad_04[0x128 - 0x04];
-    int field_128;
-    int field_12c;
-    int field_130;
-    int field_134;
-    int field_138;
-    int field_13c;
-    char pad_140[0x164 - 0x140];
-    int field_164;
-    unsigned char field_168;
-
-    void M_4BBA00(int v);
-    void M_4BBA20(int v);
-    void M_4BBA40(int v);
-    void M_4BBA60(int v);
-    void M_4BBAC0(int a, unsigned char b);
-    void M_4BBA80(int a1, int a2);
-};
+#include "ui/C_pnl_txt.hpp"
 
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
 class Sc4A66F0 {

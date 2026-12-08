@@ -2081,15 +2081,7 @@ found:
 // first 0x4BE010(0, 0x64FD8C) request must succeed, the second is returned to
 // 0x5FCC80 as the string to compare against 0x64FD9C, then a third request is
 // closed through 0x5FCC68 and the four-argument 0x4BDFB0 update runs.
-class S4BE010 {
-public:
-    char pad_00[4];
-    void* field_04;                 // +0x04
-    void* field_08;                 // +0x08
-    void* field_10;                 // +0x10
-    void* M_4BE010(int a1, int a2);
-    void M_4BDFB0(int a1, int a2, int a3, int a4);
-};
+#include "ui/C_cluster_4BDE90.hpp"
 extern int g_66451c;
 extern int __cdecl sub_5FCC80(char* a1, int a2);
 extern int __cdecl sub_5FCC68(int a1);

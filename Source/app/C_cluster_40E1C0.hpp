@@ -40,3 +40,9 @@ public:
     int M_40E530(int i, C_cluster_40E1C0_Result* out);
     int M_40E6E0(int i);
 };
+
+// 0x40E600 view (body in app/C_cluster_40E1C0.cpp; also called from sim/C_global_7409EC.cpp).
+class T40E600 {
+public:
+    int Other_40E600();
+};

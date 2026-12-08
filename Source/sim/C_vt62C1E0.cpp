@@ -23,11 +23,11 @@ extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "ui/S50GetBulk.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "sim/C_cluster_520CE0.hpp"
-class S4FFDE0 { public: void M_4FFDE0(int v); };
+#include "ui/S4FFDE0.hpp"   // S4FFDE0 / S4FFE00 (screen text forwarders)
 #include "game/S42D490.hpp"
-class C_cluster_42A9F0 { public: int Get_42D470(); };
+#include "game/C_cluster_42A9F0.hpp"
 // 0x48F970 (return +0x04) is COMDAT-folded; not a C_vt61CE24 view here.
-class S48F970Get { public: int Get_48F970(); };
+#include "app/S48F970Get.hpp"
 
 extern "C" void __stdcall Hook_5F8F60(int size);
 extern "C" void __stdcall Hook_433ED0(void* obj);
@@ -895,28 +895,7 @@ int C_vt62C1E0::Get_5BC9B0()
     return *(int*)((char*)this + 0x10a4);
 }
 
-class S5BSetBulk {
-public:
-    void SetInt_5B4530(int v);
-    void SetByte_5B4550(unsigned char v);
-    void SetByte_5B4570(unsigned char v);
-    void SetInt_5BAD60(int v);
-    void SetInt_5BAF20(int v);
-    void SetInt_5BAF40(int v);
-    void SetByte_5BB170(unsigned char v);
-    void SetByte_5BB180(unsigned char v);
-    void SetByte_5BB190(unsigned char v);
-    void SetByte_5BB1A0(unsigned char v);
-    void SetInt_5BB1B0(int v);
-    void SetInt_5BB1C0(int v);
-    void SetByte_5BB1D0(unsigned char v);
-    void SetByte_5BB1E0(unsigned char v);
-    void SetByte_5BB1F0(unsigned char v);
-    void SetByte_5BB200(unsigned char v);
-    void SetByte_5BB210(unsigned char v);
-    void SetInt_5BB220(int v);
-    void SetByte_5BC9F0(unsigned char v);
-};
+#include "sim/S5BSetBulk.hpp"
 
 MATCH_FUNC(0x5BC9F0)
 void S5BSetBulk::SetByte_5BC9F0(unsigned char v)
@@ -1212,9 +1191,8 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 
 // Callees of 0x41B760/0x5B0EC0/0x5B17D0 that are byte-verified members of
 // local classes in other TUs (same class names, so the symbols resolve).
-class S4BE080 { public: int M_4BE080(int a1, int a2); };          // free_ui
+#include "ui/C_cluster_4BDE90.hpp"
 #include "game/S4320E0.hpp"
-class S4FFE00 { public: void M_4FFE00(int v); };                  // free_ui
 // Unresolved callees (lifted only).
 class T4A5CE0 { public: void M_4A5CE0(int a1, int a2, int a3, int a4, int a5); };
 class T42DBC0 { public: int M_42DBC0(); };                        // [this+0x1B0] screen manager
@@ -2231,7 +2209,7 @@ C_vt62C1E0* C_vt62C1E0::NewApp(void* parent, int flag)
 // unreachable: slot 42 of the host vtable replica (s_vt62 above) stays
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-class C_cluster_520720 { public: C_cluster_520720* M_520720(int a1, int a2, int a3); };
+#include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
 class T5B1EB0Sound {
 public:
@@ -2939,7 +2917,7 @@ public:
     virtual unsigned char Start_E8(T5B88C0Setup* setup, int player); // +0xE8
 };
 class T5B88C0Cfg { public: char pad_00[0x1610]; class C_cluster_423AC0* field_1610; int M_42D440(); };
-class C_cluster_423AC0 { public: void M_423AC0(); };
+#include "game/C_cluster_423AC0.hpp"
 class T5B88C0Name { public: char* Other_464FD0(); };
 class T5B88C0Flag { public: char pad_00[5]; unsigned char field_5; };
 extern int g_664568, g_64d4c8, g_75ff4c;

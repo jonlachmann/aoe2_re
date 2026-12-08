@@ -316,24 +316,8 @@ public:
     void M_46E470();
     void M_46E620(float a);
 };
-class T43B200Grouper {            // unit grouping helper at 0x665660
-public:
-    int field_00;                 // +0x00
-    int count_04;                 // +0x04 units
-    char pad_08[0xa8 - 0x8];
-    int groups_a8;                // +0xA8 groups
-    int Unit_43EBB0(int i);
-    int Count_43EC00(int g);
-    int* Ids_43EC20(int g);
-    void Build_43ECC0(int* ids, int n, void* target, int a4, int a5, int a6);
-    // Same callee with the two point arguments as floats (0x43CEC0 passes -1.0f).
-    void Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6);
-};
-extern T43B200Grouper g_665660;
-struct T6670AC {                  // touched groups of the last group order
-    int count;                    // 0x6670AC (max 40)
-    int ids[40];                  // 0x6670B0
-};
+#include "game/C_cluster_43EB70.hpp"   // T43EB70 unit-grouping helper, T6670AC
+extern T43EB70 g_665660;          // unit grouping helper
 extern T6670AC g_6670ac;
 extern int g_669554;              // group order stamp
 class TCmdPlayer {                // player object (selection / view)
@@ -547,7 +531,7 @@ void TCommand61E8A0::Poll_43A720()
         Handle_0C(cmd);
 }
 
-class C_scr_game { public: void M_4DF6B0(); };       // game screen (g +0x149C)
+#include "ui/C_scr_game.hpp"
 
 // 0x43D180 — delete the world unit group *(cmd+4); refresh the game screen
 // for the local player (cmd[1]).
@@ -814,7 +798,7 @@ void TCommand61E8A0::Group_43B200(TCmd02* cmd)
     g_6670ac.count = 0;
     g_665660.Build_43ECC0(ids, n, target, cmd->a_0c, cmd->a_10, 0);
     int i;
-    for (i = 0; i < g_665660.groups_a8; i++)
+    for (i = 0; i < g_665660.field_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);
@@ -849,7 +833,7 @@ void TCommand61E8A0::Group_43B200(TCmd02* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    for (int j = 0; j < g_665660.count_04; j++)
+    for (int j = 0; j < g_665660.field_04; j++)
     {
         TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(j));
         if (u == 0)
@@ -862,7 +846,7 @@ void TCommand61E8A0::Group_43B200(TCmd02* cmd)
         }
         u->M_52C120();
         u->SetF_148(1);
-        for (int k = 0; k < g_665660.count_04; k++)
+        for (int k = 0; k < g_665660.field_04; k++)
         {
             if (k != j)
                 u->Link_52C080(g_665660.Unit_43EBB0(k));
@@ -912,7 +896,7 @@ void TCommand61E8A0::Exec_43BDF0(TCmdBatchEntry* cmd)
             cmd->b10, cmd->f14, cmd->f18, cmd->f1c, cmd->f20, cmd->b24, cmd->b25, cmd->b0a);
     }
 }
-class S48F970Get { public: int Get_48F970(); };     // 0x48F970 return +4
+#include "app/S48F970Get.hpp"   // 0x48F970 return +4
 
 // 0x43BCA0 — player command: forwarded to the player's slot +0x78 when the
 // player's 0x48F970 flag or the game's +0x9AE/+0x9B4 option is set.
@@ -996,7 +980,7 @@ void TCommand61E8A0::Cmd_43C410(unsigned char* cmd)
     unsigned char* ys = cmd + 3 + n * 4 + m;
     g_6670ac.count = 0;
     g_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
-    for (int i = 0; i < g_665660.groups_a8; i++)
+    for (int i = 0; i < g_665660.field_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);
@@ -1032,7 +1016,7 @@ void TCommand61E8A0::Cmd_43C410(unsigned char* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    for (int u = 0; u < g_665660.count_04; u++)
+    for (int u = 0; u < g_665660.field_04; u++)
     {
         TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(u));
         if (o == 0)
@@ -1195,7 +1179,7 @@ void TCommand61E8A0::Cmd_43CEC0(unsigned char* cmd)
     }
     g_6670ac.count = 0;
     g_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
-    for (i = 0; i < g_665660.groups_a8; i++)
+    for (i = 0; i < g_665660.field_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);

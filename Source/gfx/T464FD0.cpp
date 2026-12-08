@@ -17,10 +17,7 @@ extern int g_652a54;   // "1.04"
 extern int g_652a5c;   // "1.03"
 extern int g_652a64;   // "1.02"
 // 0x43FAB0 — the folded "return this" getter, used as a record's name.
-class T43FAB0 {
-public:
-    char* Other_43FAB0();
-};
+#include "game/S43FAB0.hpp"   // T43FAB0
 
 // 0x4647C0 — constructor body (returns this) of the record-table file: clear the header, copy the
 // file name to +0x14, open it (0x4BE760, 0x8000), read the version tag and

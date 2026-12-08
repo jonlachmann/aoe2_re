@@ -78,3 +78,23 @@ public:
     int Get_520400();                   // +0x04 flag
     C_cluster_5200F0* M_5200F0(int a1, int a2);
 };
+
+// 0x520410 view of C_cluster_5200F0 (same object: +0x124 gate, +0x250/+0x254 = ctrl_1EC lMinimum/lMaximum, +0x280 det_280, +0x298 value_298).
+class S520410 {
+public:
+    char pad_00[0x14];
+    int field_14;                   // +0x14 callback result
+    char pad_18[0x1c - 0x18];
+    int field_1c;                   // +0x1C optional replace
+    char pad_20[0x124 - 0x20];
+    void* field_124;                // +0x124 gate
+    int field_128;                  // +0x128 source slot
+    char pad_12c[0x250 - 0x12c];
+    int field_250;                  // +0x250 span start
+    int field_254;                  // +0x254 span end
+    char pad_258[0x280 - 0x258];
+    int field_280;                  // +0x280 buffer
+    char pad_284[0x298 - 0x284];
+    int field_298;                  // +0x298 scaled value
+    void M_520410(int a1, int a2);
+};

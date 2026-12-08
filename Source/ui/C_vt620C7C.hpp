@@ -16,3 +16,9 @@ public:
     void Vt_474740(int a1);
     void* Vt_474260();
 };
+
+// 0x47A910 view (body in ui/C_vt620C7C.cpp; also called from ui/C_vt622368.cpp).
+class S47A910 {
+public:
+    void M_47A910(unsigned char v);
+};

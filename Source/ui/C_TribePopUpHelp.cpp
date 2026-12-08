@@ -26,16 +26,7 @@ public:
     void M_460660(void* a1);
     void M_460180(void* a1, int a2);
 };
-class S4A0C10 {
-public:
-    char pad_00[0x20];
-    void* field_20;               // +0x20 subtree
-    char node_24[0x8c - 0x24];    // +0x24..+0x8C
-    int field_8c;                 // +0x8C size
-    char pad_90[0xf3 - 0x90];
-    unsigned char field_f3;       // +0xF3
-    void M_4A0C10(int a1);
-};
+#include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
 
 MATCH_FUNC(0x4A0C10)
 void S4A0C10::M_4A0C10(int a1)

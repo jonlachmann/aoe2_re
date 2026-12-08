@@ -479,3 +479,41 @@ class C_vt622060_4A2370 : public C_vt621F6C_4A00E0 {
 public:
     C_vt622060_4A2370(char* a1);
 };
+
+// S4A1E50 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).
+class S4A1E50 {
+public:
+    char pad_00[0x40];
+    void* field_40;               // +0x40 subobject
+    char pad_44[0xe0 - 0x44];
+    int field_e0;                 // +0xE0 mapped value
+    void M_4A1E50(int a1, short a2);
+};
+
+// S4A2100 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).
+class S4A2100 {
+public:
+    char pad_00[0xe8];
+    int field_e8;
+    int field_ec;
+    char pad_f0[0xf8 - 0xf0];
+    int field_f8;
+    int field_fc;
+    void SetE8_4A21B0(int a, int b);
+    void SetF8_4A3410(int a, int b);
+};
+
+// T4A5C10 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).
+class T4A5C10 {
+public:
+    virtual void Vt_00();
+    virtual void Vt_01();
+    virtual void Vt_02();
+    virtual void Vt_03();
+    virtual void Vt_04();
+    virtual void Vt_05();
+    virtual void Vt_06();
+    virtual void Vt_07();
+    virtual void Vt_08(int a1);   // +0x20 palette/rect refresh
+    void* Other_4A5C10(int a2);
+};

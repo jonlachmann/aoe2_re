@@ -19,3 +19,10 @@ public:
     int Set_5C1410(int value);
     int Get_5C1A00(int a2);
 };
+
+// 0x4CEDA0 indexed getter (body in ui/C_cluster_4CED80.cpp).
+class S4CEDA0 {
+public:
+    char pad_00[0x1970];
+    int Get_4CEDA0(int index);
+};

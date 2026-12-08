@@ -95,10 +95,7 @@ TB5Rec40E4* TB5View40E4::M_580920(int id)
 }
 
 // 0x580B20 — the dword at +0x3F8 (argument unused).
-class T4ED280Bulk {
-public:
-    int Get_580B20(int unused);
-};
+#include "ui/C_cluster_4ED280.hpp"
 
 MATCH_FUNC(0x580B20)
 int T4ED280Bulk::Get_580B20(int unused)

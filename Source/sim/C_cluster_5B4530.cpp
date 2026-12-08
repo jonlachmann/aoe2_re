@@ -12,10 +12,7 @@ void C_cluster_5B4530::SetByte_5B4550(unsigned char v)
     *(unsigned char*)((char*)this + 0x145c) = v;
 }
 
-class S5BSetBulk {
-public:
-    void SetByte_5B4570(unsigned char v);
-};
+#include "sim/S5BSetBulk.hpp"
 MATCH_FUNC(0x5B4570)
 void S5BSetBulk::SetByte_5B4570(unsigned char v)
 {

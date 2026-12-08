@@ -10,11 +10,7 @@
 // 0x539A60 — constructor of the 0x627D48 sim object: run the base 0x472AA0
 // initializer with the two arguments, install the derived vtable, hand
 // g_6645C4+0x41C to the 0x539B00 helper, then clear through 0x472B20(0,0).
-class C_cluster_472AA0 {
-public:
-    C_cluster_472AA0* Init_472AA0(int a1, int a2);
-    char Hook_472B20(int a1, int a2);
-};
+#include "ui/C_cluster_472AA0.hpp"
 #include "sim/C_539A60.hpp"
 S472AA0Base::~S472AA0Base()
 {

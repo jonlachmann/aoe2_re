@@ -220,36 +220,7 @@ struct T5E5CF0Game {
 };
 
 struct TWorldTileObj;
-struct T5E5CF0Map {
-    virtual void slot_000();
-    virtual void slot_004();
-    virtual void slot_008();
-    virtual void slot_00c();
-    virtual void slot_010();
-    virtual void slot_014();
-    virtual void slot_018();
-    virtual void slot_01c();
-    virtual void slot_020();
-    virtual void slot_024();
-    virtual void slot_028();
-    virtual void Generate_02c(int w, int h, char* info, int seed); // +0x2C (0x5E5B30)
-    virtual void slot_030();
-    virtual void Save_034(int fd);                                 // +0x34 (0x5E7060)
-
-    int field_4;                 // +0x0004
-    int width_8;                 // +0x0008
-    int height_c;                // +0x000C
-    char pad_0010[0x8e8c - 0x10];
-    struct TWorldTile** rows_8e8c; // +0x8E8C tile rows (0x1C-byte tiles)
-    char pad_8e90[0x8eb4 - 0x8e90];
-    short tile_size_8eb4;        // +0x8EB4
-
-    TWorldTileObj* FindTileObj_599E60(int a1, int a2);
-    void M_482410();
-    void M_47C270(int w, int h);
-    void Save_480180(int fd);
-    void M_47C6B0(char type, int a2);
-};
+#include "engine-late/T5E5CF0Map.hpp"
 
 class T5E5CF0Path {
 public:
@@ -620,18 +591,7 @@ char C_vt62D238::LoadTablesText_5E3280(char* name)
 }
 
 // Base-world sub-objects the load slots create (sizes from operator new).
-class TWorldEntry {
-public:
-    TWorldEntry(void* src);                   // 0x497DA0
-    TWorldEntry(int fd);                      // 0x497E90
-    virtual void slot_000();
-    virtual void Load_004(int fd, TWorldSprite** sprites, TWorldSound** sounds);
-    virtual void slot_008();
-    virtual void slot_00c();
-    virtual void slot_010();
-    virtual void Save_014(int fd);
-    char pad_04[0x2c];                        // sizeof == 0x30
-};
+#include "engine-late/TWorldEntry.hpp"
 class TWorldMapNew {
 public:
     TWorldMapNew(int fd, TWorldSound** sounds, int a3);                                // 0x47B730

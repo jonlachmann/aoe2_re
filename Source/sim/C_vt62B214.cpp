@@ -6,13 +6,7 @@ extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
 // base init 0x58A130 (vtable 0x62AA3C, +4/+8 cleared), then store the derived
 // literal vtable 0x62B214. No caller in the catalog, no `this` read => free
 // function; kept in the owning class TU, before 5C2370 in address order.
-class S58A130 {
-public:
-    int vtbl_0;
-    int field_4;
-    unsigned short field_8;
-    S58A130* Init_58A130();
-};
+#include "sim/C_vt62AA3C.hpp"   // S58A130
 class TBase598360 {
 public:
     int vtbl_0;

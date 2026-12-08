@@ -35,10 +35,7 @@ void C_vt61CE24::M_407B50(void* a1)
 
 // 0x410840 — install the vtable at 0x61D4E8 and forward to 0x4114F0.
 extern void sub_4114F0();
-class S410840 {
-public:
-    void M_410840();
-};
+#include "app/S410840.hpp"
 
 // 0x4119D0 — install the vtable at 0x61D6C8 and forward to 0x4114F0.
 class S4119D0 {
@@ -89,10 +86,6 @@ public:
     Sd40D4B0* D_40D4B0(int flags);
 };
 
-class Td410840 {
-public:
-    void Other_410840();
-};
 class Sd410820 {
 public:
     Sd410820* D_410820(int flags);
@@ -2000,11 +1993,7 @@ void C_vt61CE24::Clear_48E4C0()
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_6645c4 +0x41C)
 #endif
-class S4A69F0 {                   // path at +0x108 (ui/C_cluster_4A6990.cpp)
-public:
-    int M_4A69F0();
-    int M_4A6A10();
-};
+#include "ui/C_cluster_4A6990.hpp"
 class T48E6A0Pts {
 public:
     float Dist_4A71D0(Vector3 p);

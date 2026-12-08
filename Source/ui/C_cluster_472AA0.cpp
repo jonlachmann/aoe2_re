@@ -24,10 +24,7 @@ extern char __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern void __cdecl sub_499C40(void** a1, char* a2);
 extern int __cdecl sub_4BE760(int a1, int a2);
 extern int __cdecl sub_4BE860(int a1);
-class C_vt61C62C {
-public:
-    int M_409A10();
-};
+#include "app/C_vt61C62C.hpp"
 #include "gfx/T464FD0.hpp"
 class T472C10 {
 public:

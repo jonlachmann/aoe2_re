@@ -6,13 +6,7 @@
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
-class BActApp {
-public:
-    BActApp(int fd, int a2, int a3);  // 0x4095A0
-    BActApp(void* unit, int a2);      // 0x409600
-    ~BActApp();
-    virtual void V0();
-};
+#include "app/BActApp.hpp"
 #endif
 #ifndef MATCHED_NATIVE
 struct M403DE0 {

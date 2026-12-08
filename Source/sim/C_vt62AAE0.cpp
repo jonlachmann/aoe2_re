@@ -9,20 +9,7 @@
 // 0x58A780 — copy the 0x6645C4-derived name at +0x1776 into +0x113, then run
 // the two +0x58Axxx helpers and return this.
 #pragma intrinsic(strcpy)
-class S58A780 {
-public:
-    void* snd_00[4];              // +0x00 four sound objects (0x58A9D0)
-    char pad_10[0x113 - 0x10];
-    char name_113[0x81];          // +0x113 name buffer
-    int mute_194;                 // +0x194 (0x58A7F0 / 0x58A800)
-    int M_58A9D0(int a1);
-    void M_58A7F0(int a1);
-    S58A780* M_58A780(int a1);
-    int Chat_58A810(char* text, char cmd);
-    int Play_58A8B0(int n);
-    int Num_58A970(char* text);
-    void Free_58A9A0();
-};
+#include "sim/S58A780.hpp"   // S58A780 / S58SetBulk
 
 MATCH_FUNC(0x58A780)
 S58A780* S58A780::M_58A780(int a1)
@@ -43,21 +30,13 @@ void sub_58A7E0()
     sub_58A9A0();
 }
 
-class S58SetBulk {
-public:
-    void SetInt_58A7F0(int v);
-};
-
 MATCH_FUNC(0x58A7F0)
 void S58SetBulk::SetInt_58A7F0(int v)
 {
     *(int*)((char*)this + 0x194) = v;
 }
 
-class T4ED280Bulk {
-public:
-    int M_58A800();
-};
+#include "ui/C_cluster_4ED280.hpp"
 
 MATCH_FUNC(0x58A800)
 int T4ED280Bulk::M_58A800()
@@ -1025,23 +1004,8 @@ public:
     void Link_46B1B0(int* ids, int n);
     void Remove_46BE70(int id);
 };
-class T43B200Grouper {            // unit grouping helper at 0x665660
-public:
-    int field_00;                 // +0x00
-    int count_04;                 // +0x04 units
-    char pad_08[0xa8 - 0x8];
-    int groups_a8;                // +0xA8 groups
-    int Unit_43EBB0(int i);
-    int Count_43EC00(int g);
-    int* Ids_43EC20(int g);
-    void Build_43ECC0(int* ids, int n, void* target, int a4, int a5, int a6);
-    void Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6);
-};
-extern T43B200Grouper g_665660;
-struct T6670AC {                  // touched groups of the last group order
-    int count;                    // 0x6670AC (max 40)
-    int ids[40];                  // 0x6670B0
-};
+#include "game/C_cluster_43EB70.hpp"   // T43EB70 unit-grouping helper, T6670AC
+extern T43EB70 g_665660;          // unit grouping helper
 extern T6670AC g_6670ac;
 extern int g_669554;              // group order stamp
 class T62AAE0XAct548220 { public: T62AAE0XAct548220(T62AAE0XObj* o, int a); char pad[0x48]; };
@@ -1076,7 +1040,7 @@ go:
         g_6670ac.count = 0;
         g_665660.Build_43ECC0((int*)(c + 0x18), n, target, target->x_38, target->y_3c, 0);
         int i;
-        for (i = 0; i < g_665660.groups_a8; i++) {
+        for (i = 0; i < g_665660.field_A8; i++) {
             int* gids = g_665660.Ids_43EC20(i);
             int gcnt = g_665660.Count_43EC00(i);
             if (gids == 0 || gcnt <= 0)
@@ -1113,7 +1077,7 @@ go:
                 g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
         }
         g_669554++;
-        for (int j = 0; j < g_665660.count_04; j++) {
+        for (int j = 0; j < g_665660.field_04; j++) {
             T62AAE0XObj* u = world_4->Get_5EA420(g_665660.Unit_43EBB0(j));
             if (u == 0)
                 continue;

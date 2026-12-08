@@ -130,3 +130,48 @@ public:
     int M_4BD400(int value);      // find line by value
     int M_4BD5A0();               // selected line's value
 };
+
+// 0x4BCE40 view (body in ui/C_pnl_lst.cpp).
+class S4BCE40 {
+public:
+    char pad_00[0xfc];
+    int Get_4BCE40();
+};
+
+// 0x4BCE50 view (body in ui/C_pnl_lst.cpp).
+class S4BCE50 {
+public:
+    char pad_00[0xfe];
+    int Get_4BCE50();
+};
+
+// 0x4BCE90 view (body in ui/C_pnl_lst.cpp).
+class S4BCE90 {
+public:
+    char pad_00[0x102];
+    void Set_4BCE90(unsigned short v);
+};
+
+// 0x4BCEA0 view (body in ui/C_pnl_lst.cpp).
+class S4BCEA0 {
+public:
+    char pad_00[0x100];
+    void Set_4BCEA0(unsigned short v);
+};
+
+// S4BGetBulk - accessor views (bodies in ui/C_pnl_lst.cpp and ui/C_cluster_4B7720.cpp).
+class S4BGetBulk {
+public:
+    int Get_4B67E0();
+    int Get_4B7830();
+};
+
+// S4BSetBulk - accessor views (bodies in ui/C_pnl_lst.cpp and ui/C_cluster_4B7720.cpp).
+class S4BSetBulk {
+public:
+    void SetInt_4B4600(int v);
+    void SetInt_4B5A00(int v);
+    void SetInt_4B67D0(int v);
+    void SetInt_4B6880(int v);
+    void SetInt_4B7840(int v);
+};

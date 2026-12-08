@@ -133,12 +133,7 @@ public:
     void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);
 };
 // AI resource-site tracker created at 0x59BE33 and stored at player +0x1674.
-// Minimal view: the real class body (with Add_539720) lives in free_sim.cpp.
-class S538660 {
-public:
-    void Add_539720(char skip, float x, float y);
-    void M_5397F0(char mode, int a2, int a3, int a4);
-};
+#include "sim/S538660.hpp"
 
 class TB5List104 { public: void M_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
 class TB5Obj1658 {

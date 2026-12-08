@@ -14,10 +14,7 @@ public:
 
 // sub_47A910 (VA 0x47A910, 0x11 bytes) - member: stores the arg byte at +0x5a
 // only when the +0x5b flag byte is 0.
-class S47A910 {
-public:
-    void M_47A910(unsigned char v);
-};
+// S47A910: ui/C_vt620C7C.hpp
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
@@ -38,10 +35,7 @@ public:
     void M_476F60();
 };
 
-class Td474250 {
-public:
-    void Other_474250();
-};
+#include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 class Sd473CB0 {
 public:
     Sd473CB0* D_473CB0(int flags);
@@ -76,30 +70,15 @@ public:
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x4771A0 — helper call then three-argument call on the subobject at +0x16d.
-class Ta476350 {
-public:
-    void Other_476350(int a1);
-};
+#include "ui/Ta476350.hpp"
 class Sb4771A0 {
 public:
     void M_4771A0(int a1);
 };
 
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
-class Ta474CB0 {
-public:
-    void Other_474CB0(int a1);
-};
-class Sb477C60 {
-public:
-    void M_477C60(int a1);
-};
 
 // 0x4745D0 — helper then two subobject appends at +0x100 and +0x104.
-class Ta477C60 {
-public:
-    void Other_477C60(int a1);
-};
 class Sc4745D0 {
 public:
     void M_4745D0(int a1);
@@ -115,10 +94,6 @@ Sd473CB0* Sd473CB0::D_473CB0(int flags)
 
 // 0x474250 — install the vtable at 0x620C7C and forward to 0x4778B0.
 extern void sub_4778B0();
-class S474250 {
-public:
-    void M_474250();
-};
 MATCH_FUNC(0x474250)
 void S474250::M_474250()
 {
@@ -285,10 +260,6 @@ class Ta479A30 {
 public:
     void Other_479A30(int a1);
 };
-class Sb474CB0 {
-public:
-    void M_474CB0(int a1);
-};
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x474CB0)
 void Sb474CB0::M_474CB0(int a1)
@@ -301,10 +272,6 @@ void Sb474CB0::M_474CB0(int a1)
 class Ta479B10 {
 public:
     void Other_479B10(int a1);
-};
-class Sb474CE0 {
-public:
-    void M_474CE0(int a1);
 };
 MATCH_FUNC(0x474CE0)
 void Sb474CE0::M_474CE0(int a1)
@@ -367,10 +334,6 @@ void S476B00::M_476B00(int a1)
 }
 
 // 0x476B10 — thiscall forwarder to 0x474CB0.
-class T474CB0 {
-public:
-    void Other_474CB0(int a1);
-};
 class S476B10 {
 public:
     void M_476B10(int a1);
@@ -382,11 +345,6 @@ void S476B10::M_476B10(int a1)
 }
 
 // 0x476B20 — thiscall forwarder to 0x474CE0.
-class T474CE0 {               // 0x474CE0 (Sb474CE0 slot)
-public:
-    void Other_474CE0(int a1);
-    void M_474CE0(int stream);
-};
 class S476B20 {
 public:
     void M_476B20(int a1);

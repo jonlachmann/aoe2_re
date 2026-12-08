@@ -31,10 +31,7 @@ C_vt62A37C_586FC0::C_vt62A37C_586FC0(int a, int b) : C_cluster_411D20(a, b)
 #endif
 
 // 0x5872E0 — nested pointer call returning constant five.
-class T48F970 {
-public:
-    void Other_48F970();
-};
+#include "app/S48F970Get.hpp"   // T48F970
 class A5872E0 {
 public:
     char pad_00[0xc];

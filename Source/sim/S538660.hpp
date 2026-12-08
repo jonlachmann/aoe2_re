@@ -35,6 +35,7 @@ public:
     S538660* Init_538660(Own538660* owner, int a2);
     void M_538B50(int a2);
     void Add_539720(char skip, float x, float y);
+    void M_5397F0(char mode, int a2, int a3, int a4);   // 0x5397F0 append site node
 };
 
 // Site-list views of the same object (+0x04 head, nodes linked at +0x18).

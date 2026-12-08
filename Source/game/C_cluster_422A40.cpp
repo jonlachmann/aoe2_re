@@ -70,10 +70,7 @@ class Tr422D00 {
 public:
     void Other_422D00();
 };
-class Tr58A7E0 {
-public:
-    void Other_58A7E0();
-};
+#include "sim/S58A780.hpp"   // Tr58A7E0
 class Sr422A40 {
 public:
     char pad_00[0x128];

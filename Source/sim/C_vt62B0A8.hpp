@@ -9,10 +9,7 @@
 // Type-0x50 object-type record (built as T5961B0 by 0x59B8A0, 0x214 bytes).
 // The type-0x46 base part (+0x000..+0x1B7) is loaded by S7CE0::Load_597CE0
 // (body in Source/sim/free_sim.cpp).
-class S7CE0 {
-public:
-    int Load_597CE0(int fd, void** tbl2, void** tbl3);
-};
+#include "sim/S7CE0.hpp"
 
 class C_vt62B0A8 : public C_vt62B198 {
 public:

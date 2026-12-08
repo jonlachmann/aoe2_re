@@ -1229,13 +1229,7 @@ int S57GetBulk::Get_5795F0()
 }
 
 // 0x579640 — 239-entry bounded dword table.
-class S579640 {
-public:
-    char pad_00[106*4];
-    int values[239];              // self[106...]
-
-    int Get_579640(int a2);
-};
+#include "sim/S579640.hpp"
 
 MATCH_FUNC(0x579640)
 int S579640::Get_579640(int a2)

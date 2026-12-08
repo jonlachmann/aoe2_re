@@ -5,10 +5,7 @@
 #include <math.h>
 
 
-class T4BF1C0 {
-public:
-    void Init_4BF1C0(int a1, int a2, int a3);
-};
+#include "ui/T4BF1C0.hpp"
 struct S4C2900Rec {
     int x;                        // +0x00
     int y;                        // +0x04

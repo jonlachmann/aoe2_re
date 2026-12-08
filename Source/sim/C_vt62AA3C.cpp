@@ -1,17 +1,10 @@
 #include "C_vt62AA3C.hpp"
 
-// 0x58A130 — ctor: vptr 0x62AA3C, clear +4 / +8.
-class S58A130 {
-public:
-    void* vtbl_0;
-    int field_4;
-    unsigned short field_8;
-    S58A130* Init_58A130();
-};
+// 0x58A130 — ctor: vptr 0x62AA3C, clear +4 / +8 (S58A130 in C_vt62AA3C.hpp).
 MATCH_FUNC(0x58A130)
 S58A130* S58A130::Init_58A130()
 {
-    vtbl_0 = (void*)0x62aa3c;
+    vtbl_0 = 0x62aa3c;
     field_8 = 0;
     field_4 = 0;
     return this;

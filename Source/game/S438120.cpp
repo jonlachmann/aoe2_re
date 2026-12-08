@@ -15,17 +15,7 @@ extern "C" int __cdecl abs(int);
 
 // The +0x100/+0x104 objects are the 0x2BC UI-state panels (0x4BEF50); the
 // +0x2A4 field at that offset is refreshed by 0x4BF110.
-class S4BEF50 {
-public:
-    char pad_00[0x2bc];           // out-of-line ctor object (0x4BEF50)
-    S4BEF50();
-    void Dtor_4BEFB0();
-    int M_4BF020();
-    void M_4BF040();
-    void M_4BF110();
-    int M_4BF130(int a1);
-    int M_4BFD0(int a1);
-};
+#include "ui/S4BEF50.hpp"
 
 // The +0x108 field points at the comm object (C_global_66451C); 0x42AAF0 is its
 // pending-entry check.

@@ -6,63 +6,29 @@
 
 #include "Function.hpp"
 
-class S5BFBF0 {
-public:
-    int Get_5BFBF0();
-};
+#include "sim/T5BF470.hpp"           // S5BFBF0
+#include "sim/C_cluster_522D20.hpp"
 
-class C_cluster_522D20 {
-public:
-    void M_522D20(int);
-    void M_5DCC30();
-};
+#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
 
-class S4AF3E0 {
-public:
-    void M_4AF3E0(int,int);
-};
+#include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
 
-class S4B88A0 {
-public:
-    void M_4B88A0();
-};
+#include "ui/C_vt620C7C_views.hpp"
 
-class Sb474CB0 {
-public:
-    void M_474CB0(int);
-};
-
-class S5DCC30 {
-public:
-    void Init_5DCC30();
-};
 
 #include "ui/C_TRIBE_Screen_Options.hpp"
 
-class S4AF4B0 {
-public:
-    void Set_4AF4B0(short,int,int);
-};
 
-class S48B3C0 {
-public:
-    void M_48B3C0(int);
-};
+#include "ui/S48B3C0.hpp"
 
 #include "gfx/TDrawArea.hpp"
 
 #include "gfx/T463320.hpp"   // T462C10 / T463320 (profile records)
 #include "gfx/T464FD0.hpp"   // profile list
 
-class S5D17D0 {
-public:
-    bool Check_5D17D0();
-};
+#include "engine-late/C_cluster_5C30C0.hpp"
 
-class S410890 {
-public:
-    void M_410890();
-};
+#include "app/S410890.hpp"
 
 class S4BD3E0 {
 public:
@@ -80,85 +46,34 @@ public:
 };
 
 // Folded-body names used by other TUs (0x48F970 return +4, 0x408650 empty).
-class S48F970Get { public: int Get_48F970(); };
-class S408650Nop { public: void M_408650(int unused); };
+#include "app/S48F970Get.hpp"
+#include "host/matched_pe_aliases.hpp"
 
-class S4A0C10 {
-public:
-    void M_4A0C10(int);
-};
+#include "ui/S4A0C10.hpp"            // S4A0C10 / T4A0C10
 
-class S58SetBulk {
-public:
-    void SetInt_58A7F0(int);
-};
+#include "sim/S58A780.hpp"          // S58A780 / S58SetBulk
 
-class S474250 {
-public:
-    void M_474250();
-};
 
-class Sb477C60 {
-public:
-    void M_477C60(int);
-};
 
-class S579640 {
-public:
-    int Get_579640(int);
-};
+#include "sim/S579640.hpp"
 
-class S4AF7D0 {
-public:
-    void M_4AF7D0(int,int,int);
-};
 
-class S43FAB0 {
-public:
-    S43FAB0* Self_43FAB0();
-};
+#include "game/S43FAB0.hpp"          // S43FAB0 / T43FAB0
 
-class S4B9D70 {
-public:
-    void M_4B9D70();
-};
 
-class S567BD0 {
-public:
-    int Get_567BD0(int);
-};
+#include "sim/S567BC0.hpp"          // S567BC0 / S567BD0
 
 #include "ui/C_pnl_btn.hpp"
 
-class S567BC0 {
-public:
-    int Get_567BC0(int);
-};
 
-class S4A2060 {
-public:
-    int Get_4A2060();
-};
+#include "ui/C_vt621F6C_views.hpp"     // S4A2060 / T4A5C10Panels
 
-class S410840 {
-public:
-    void M_410840();
-};
+#include "app/S410840.hpp"
 
-class S4060A0 {
-public:
-    bool Check_4060A0();
-};
+#include "app/S4060A0.hpp"
 
-class S4BD400 {
-public:
-    int M_4BD400(int);
-};
+#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 
-class Sb474CE0 {
-public:
-    void M_474CE0(int);
-};
 
 void sub_58A7E0();
 int __stdcall sub_4A2140(int,char*,int);
@@ -169,37 +84,12 @@ void Init_48BAD0();
 void Free_4EE210();
 void Init_4654D0();
 
-class T5BFBF0 {
-public:
-    int Other_5BFBF0();
-};
 
-class S4AF3A0 {
-public:
-    void M_4AF3E0(int,int);
-    void M_4AF7D0(int,int,int);
-};
 
-class T4B88A0 {
-public:
-    void Other_4B88A0();
-};
 
-class T474CB0 {
-public:
-    void Other_474CB0(int);
-};
 
-class T4A1CD0_49F770 {
-public:
-    void Other_4A1CD0();
-};
+#include "ui/T4A1CD0_49F770.hpp"
 
-class S4AF2E0 {
-public:
-    void M_4AF4B0(short,int,int);
-    void M_4AF860(int);
-};
 
 class T4A1CD0 {
 public:
@@ -211,36 +101,18 @@ public:
     void Other_48B3C0(int);
 };
 
-class T4BD6A0Registry {
-public:
-    int M_45FE50(int);
-    void M_45FEA0(int);
-};
+#include "ui/C_pnl_inp_views.hpp"       // T4BD6A0Registry / TPnlInpParent49F620
 
 class T464290 {
 public:
     int Other_464290();
 };
 
-class S4ACC84 {
-public:
-    bool M_5D17D0();
-};
+#include "ui/S4ACC84.hpp"
 
-class Ta474CB0 {
-public:
-    void Other_474CB0(int);
-};
 
-class Td410890 {
-public:
-    void Other_410890();
-};
+// Td410890: see app/S410890.hpp
 
-class T464D90 {
-public:
-    bool Other_464D90(int);
-};
 
 class C4BD3E0 {
 public:
@@ -252,104 +124,36 @@ public:
     int Other_463260();
 };
 
-class T4A0C10 {
-public:
-    void Other_4A0C10(int);
-};
 
-class S58A780 {
-public:
-    void M_58A7F0(int);
-};
 
-class Td474250 {
-public:
-    void Other_474250();
-};
 
-class Ta477C60 {
-public:
-    void Other_477C60(int);
-};
 
-class T579640 {
-public:
-    int Get_579640(int);
-};
+#include "sim/C_vt6299CC.hpp"       // T579640 / T567BC0 / T567BD0
 
-class T43FAB0 {
-public:
-    S43FAB0* Other_43FAB0();
-};
 
-class T4B9D70 {
-public:
-    void Other_4B9D70();
-};
 
-class T48F970 {
-public:
-    int Other_48F970();
-};
 
-class T4364F0 {
-public:
-    int Other_4364F0(int,int);
-};
+#include "ui/C_scr_game_views.hpp"     // T4A08C0 / T4364F0
 
-class T567BD0 {
-public:
-    int Get_567BD0(int);
-};
 
-class T567BC0 {
-public:
-    int Get_567BC0(int);
-};
 
 #include "ui/C_cluster_49F630.hpp"
 
 // Linker-folded 0x49F620 body as called on a parent panel by ui/C_pnl_inp.cpp.
-class TPnlInpParent49F620 {
-public:
-    int Get_49F620();
-};
 
 
-class T4A08C0 {
-public:
-    void Other_4A08C0(int);
-};
 
-class Td410840 {
-public:
-    void Other_410840();
-};
+// Td410840: see app/S410840.hpp
 
 class T4060A0 {
 public:
     bool Other_4060A0();
 };
 
-class C_vt627428 {
-public:
-    double Sub_48E2D0();
-};
+#include "sim/C_vt627428.hpp"
 
-class Tc4BD400 {
-public:
-    int Other_4BD400(int);
-};
 
-class T474CE0 {
-public:
-    void Other_474CE0(int);
-};
 
-class Tr58A7E0 {
-public:
-    void Other_58A7E0();
-};
 
 class C_pnl_inp {
 public:
@@ -368,8 +172,6 @@ void T4B88A0::Other_4B88A0()
 void T474CB0::Other_474CB0(int a1)
 { ((Sb474CB0*)this)->M_474CB0(a1); }
 
-void C_cluster_522D20::M_5DCC30()   // base 0x522C70 calls it on the container
-{ ((S5DCC30*)this)->Init_5DCC30(); }
 
 void T4A1CD0_49F770::Other_4A1CD0()
 { ((C_TRIBE_Screen_Options*)this)->Hook_4A1CD0(); }
@@ -383,8 +185,8 @@ void T4A1CD0::Other_4A1CD0()
 void T48B3C0::Other_48B3C0(int a1)
 { ((S48B3C0*)this)->M_48B3C0(a1); }
 
-int T4BD6A0Registry::M_45FE50(int a1)
-{ return ((TDrawArea*)this)->GetDC_45FE50(a1); }
+void* T4BD6A0Registry::M_45FE50(int a1)
+{ return (void*)(size_t)(unsigned int)((TDrawArea*)this)->GetDC_45FE50(a1); }
 
 int T464290::Other_464290()
 { return ((T463320*)this)->Get_464290(); }
@@ -393,7 +195,7 @@ void T4BD6A0Registry::M_45FEA0(int a1)
 { ((TDrawArea*)this)->ReleaseDC_45FEA0(a1); }
 
 bool S4ACC84::M_5D17D0()
-{ return ((S5D17D0*)this)->Check_5D17D0(); }
+{ return ((C_cluster_5C30C0*)this)->Check_5D17D0(); }
 
 void Ta474CB0::Other_474CB0(int a1)
 { ((Sb474CB0*)this)->M_474CB0(a1); }
@@ -413,9 +215,8 @@ int T463260::Other_463260()
 // Panel system 0x66EA48 (ui/C_cluster_49F630.hpp): folded accessors whose
 // matched bodies live under other class names, and 0x4A5C10's int-returning
 // local view of 0x49FE60.
-class S47D9F0 { public: int Get_47D9F0(); };
-class C_cluster_47DA00 { public: int Get_47DA00(); };
-class T4A5C10Panels { public: int M_49FE60(); };
+#include "ui/S47D9F0.hpp"
+#include "ui/C_cluster_47DA00.hpp"
 
 int C_cluster_49F630::Get_48F970()
 { return ((C_vt61CE24*)this)->Get_48F970(); }
@@ -453,8 +254,8 @@ int T579640::Get_579640(int a1)
 void S4AF3A0::M_4AF7D0(int a1, int a2, int a3)
 { ((S4AF7D0*)this)->M_4AF7D0(a1, a2, a3); }
 
-S43FAB0* T43FAB0::Other_43FAB0()
-{ return ((S43FAB0*)this)->Self_43FAB0(); }
+char* T43FAB0::Other_43FAB0()
+{ return (char*)((S43FAB0*)this)->Self_43FAB0(); }
 
 void T4B9D70::Other_4B9D70()
 { ((S4B9D70*)this)->M_4B9D70(); }
@@ -489,7 +290,7 @@ void Td410840::Other_410840()
 bool T4060A0::Other_4060A0()
 { return ((S4060A0*)this)->Check_4060A0(); }
 
-double C_vt627428::Sub_48E2D0()
+float C_vt627428::Sub_48E2D0()
 { return ((C_vt61CE24*)this)->Get_48E2D0(); }
 
 int Tc4BD400::Other_4BD400(int a1)

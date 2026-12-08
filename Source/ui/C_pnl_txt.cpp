@@ -152,13 +152,7 @@ struct VT4BB9E0 {
     char pad_00[0x20];
     void (__stdcall *slot_20)(int a1);
 };
-class S4BB9E0 {
-public:
-    char pad_00[0x120];
-    int field_120;                // +0x120
-    int field_124;                // +0x124
-    void M_4BB9E0(int a1, int a2);
-};
+// S4BB9E0: ui/C_pnl_txt.hpp
 MATCH_FUNC(0x4BB9E0)
 void S4BB9E0::M_4BB9E0(int a1, int a2)
 {
@@ -169,36 +163,7 @@ void S4BB9E0::M_4BB9E0(int a1, int a2)
 
 // Family at 0x4BBA00: two setters that store adjacent fields +0x128/+0x12c and
 // then call virtual slot 0x20 with 1.
-class S4BBA00 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vat_20(int v);
-
-    char pad_04[0x128 - 0x04];
-    int field_128;
-    int field_12c;
-    int field_130;
-    int field_134;
-    int field_138;
-    int field_13c;
-    char pad_140[0x164 - 0x140];
-    int field_164;
-    unsigned char field_168;
-
-    void M_4BBA00(int v);
-    void M_4BBA20(int v);
-    void M_4BBA40(int v);
-    void M_4BBA60(int v);
-    void M_4BBAC0(int a, unsigned char b);
-    void M_4BBA80(int a1, int a2);
-};
+// S4BBA00: ui/C_pnl_txt.hpp
 
 MATCH_FUNC(0x4BBA00)
 void S4BBA00::M_4BBA00(int v)

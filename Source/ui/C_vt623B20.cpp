@@ -9,10 +9,7 @@ public:
     int M_5EC4B0(int* a1, int a2);
     int M_5EC6E0(int a1);
 };
-class S47E630 {
-public:
-    void M_47E630(int a1, int a2, int a3, int a4, int a5);
-};
+#include "ui/S47E630.hpp"
 
 
 // 0x4CB0E0 — RMS placement score at (x,y): 0 unless the elevation byte is in

@@ -1,17 +1,7 @@
 #include "C_vt62C9CC.hpp"
 
 // ---- C_TribeWorld (vtable 0x62C9CC) overrides of base-world slots ----
-class TWorldEntry {
-public:
-    virtual void slot_000();
-    virtual void Load_004(int fd, TWorldSprite** sprites, TWorldSound** sounds);
-};
-class TTribeEntry : public TWorldEntry {
-public:
-    TTribeEntry(int fd);                      // 0x59B870
-    TTribeEntry(void* src);                   // 0x59B830
-    char pad_04[0x2c];                        // sizeof == 0x30
-};
+#include "engine-late/TWorldEntry.hpp"   // TWorldEntry / TTribeEntry
 
 // Sub-objects the tribe world's load slots create.
 class TTribeMap {                                                                                   // 0x599220
@@ -1305,28 +1295,16 @@ public:
     void Other_47C1F0(int v);
 };
 
-class Tc5E3100 {
-public:
-    char pad_00[0x34];
-    void* field_34;
-    void Other_5E3100(int v);
-};
+#include "engine-late/Tc5E3100.hpp"
 
 // sub_5E3120 (VA 0x5E3120, 20 bytes) - member: forwards the arg to the pointer
 // at +0x34 (the companion of sub_5E3100, a different store slot).
-class Tc5E3120;
 class T47C200 {
 public:
     char pad_00[0x8ecd];
     void Other_47C200(int v);
 };
 
-class Tc5E3120 {
-public:
-    char pad_00[0x34];
-    void* field_34;
-    void Other_5E3120(int v);
-};
 
 // 0x5E7CB0 — two-argument thiscall on the pointer field at +0x34.
 class T47D8B0 {

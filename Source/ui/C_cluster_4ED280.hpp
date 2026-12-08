@@ -193,4 +193,5 @@ public:
 class T4ED280Bulk {
 public:
     int M_58A800();
+    int Get_580B20(int unused);   // 0x580B20 (sim/C_vt62B5A0.cpp)
 };

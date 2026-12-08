@@ -39,3 +39,10 @@ public:
     void M_4B8A80();              // unresolved callee at 0x4B8A80
     void M_4B8B20(int a1);
 };
+
+// 0x4B8C30 view (body in ui/C_cluster_4B8B20.cpp; also called from ui/C_pnl_lst.cpp).
+class S4B8C30 {
+public:
+    char pad_00[0x10c];
+    void Set_4B8C30(int a, int b, int c, int d, int e);
+};

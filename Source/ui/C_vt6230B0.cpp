@@ -94,14 +94,7 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void sub_4B9600();
 
 // 0x4B9D70 — install the vtable at 0x6230B0 and forward to 0x4B88A0.
-class T4B88A0 {
-public:
-    void Other_4B88A0();
-};
-class S4B9D70 {
-public:
-    void M_4B9D70();
-};
+#include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
 
 class Td4b9d70 {
 public:

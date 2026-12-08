@@ -9,15 +9,8 @@ extern int (__stdcall *g_61C3C8)();
 // C_vt622744 — the 0x622744 panel object whose rows are rewritten by the
 // 0x4F4Dxx loader. It shares the row geometry offsets with C_pnl_lst but keeps
 // a different +0x100/+0x168 layout (pointer and dword).
-class S4BBA00 {
-public:
-    void M_4BBA40(int v);
-    void M_4BBA80(int a1, int a2);
-};
-class S4B8C30 {
-public:
-    void Set_4B8C30(int a, int b, int c, int d, int e);
-};
+#include "ui/C_pnl_txt.hpp"
+#include "ui/C_cluster_4B8B20.hpp"
 #include "ui/S4BD5A0.hpp"
 #include "ui/S4BD5E0.hpp"
 // C_vt622744 authoritative class lives in ui/C_vt6258F8.hpp now: its row
@@ -843,11 +836,7 @@ int C_vt622744::M_4B2940(int a1, int a2)
     return 0;
 }
 
-class S4BCE40 {
-public:
-    char pad_00[0xfc];
-    int Get_4BCE40();
-};
+// S4BCE40: ui/C_pnl_lst.hpp
 // 0x4B26F0 / 0x4B29F0 / 0x4B2A50 — zero-argument forwarders through the
 // +0x100 child pointer, zero when the child is absent.
 class Sc4B26F0 {
@@ -1089,10 +1078,7 @@ int Sc4B29F0::M_4B29F0()
     return 0;
 }
 
-class Tc4BD400 {
-public:
-    int Other_4BD400(int a1);
-};
+#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 class Sc4B2A10 {
 public:
     char pad_00[0x100];
@@ -1192,14 +1178,7 @@ void C_pnl_lst::DrawHighlight_4B6560()
     field_20->Unlock_45FE10(0x653734);
 }
 
-class S4BSetBulk {
-public:
-    void SetInt_4B4600(int v);
-    void SetInt_4B5A00(int v);
-    void SetInt_4B67D0(int v);
-    void SetInt_4B6880(int v);
-    void SetInt_4B7840(int v);
-};
+// S4BSetBulk: ui/C_pnl_lst.hpp
 
 MATCH_FUNC(0x4B67D0)
 void S4BSetBulk::SetInt_4B67D0(int v)
@@ -1207,11 +1186,7 @@ void S4BSetBulk::SetInt_4B67D0(int v)
     *(int*)((char*)this + 0x1bc) = v;
 }
 
-class S4BGetBulk {
-public:
-    int Get_4B67E0();
-    int Get_4B7830();
-};
+// S4BGetBulk: ui/C_pnl_lst.hpp
 
 MATCH_FUNC(0x4B67E0)
 int S4BGetBulk::Get_4B67E0()
@@ -1231,11 +1206,7 @@ int S4BCE40::Get_4BCE40()
     return *(short*)((char*)this + 0xfc);
 }
 
-class S4BCE50 {
-public:
-    char pad_00[0xfe];
-    int Get_4BCE50();
-};
+// S4BCE50: ui/C_pnl_lst.hpp
 
 MATCH_FUNC(0x4BCE50)
 int S4BCE50::Get_4BCE50()
@@ -1250,22 +1221,14 @@ int C_pnl_lst::M_4BCE60()
     return field_104;
 }
 
-class S4BCE90 {
-public:
-    char pad_00[0x102];
-    void Set_4BCE90(unsigned short v);
-};
+// S4BCE90: ui/C_pnl_lst.hpp
 MATCH_FUNC(0x4BCE90)
 void S4BCE90::Set_4BCE90(unsigned short v)
 {
     *(unsigned short*)((char*)this + 0x102) = v;
 }
 
-class S4BCEA0 {
-public:
-    char pad_00[0x100];
-    void Set_4BCEA0(unsigned short v);
-};
+// S4BCEA0: ui/C_pnl_lst.hpp
 MATCH_FUNC(0x4BCEA0)
 void S4BCEA0::Set_4BCEA0(unsigned short v)
 {
@@ -1675,10 +1638,7 @@ int C_pnl_lst::Hook_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
 
 extern void __cdecl sub_5F90B0(void* p);
 
-class C_cluster_4B8B20 {
-public:
-    void M_4B8C10(int a1, int a2);
-};
+#include "ui/C_cluster_4B8B20.hpp"
 class T4BBDSlot {
 public:
     virtual void Vt_00();
@@ -2027,21 +1987,7 @@ public:
     S4BD7C0* Init_4BD7C0(int a, int b, int c);
 };
 
-class Tc4BD7A0 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vat_20(int v);
-    char pad_04[0x1a4 - 4];
-    int field_1a4;
-    void Other_4BD7A0(int v);
-};
+#include "ui/Tc4BD7A0.hpp"
 
 MATCH_FUNC(0x4BD7A0)
 void Tc4BD7A0::Other_4BD7A0(int v)
@@ -2179,12 +2125,6 @@ int C_pnl_lst::M_4BD310(int index)
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
-class S4BD400 {
-public:
-    char pad_00[0xf8];
-    char* list_f8;
-    int M_4BD400(int v);
-};
 
 MATCH_FUNC(0x4BD400)
 int S4BD400::M_4BD400(int v)

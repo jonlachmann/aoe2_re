@@ -3,37 +3,7 @@
 
 // Row selectors 0x48B3C0/0x48B420 (bodies below on this S48B3C0 view of
 // the object).
-class T48B3C0Source {
-public:
-    char pad_00[0x10];
-    int* rows_10;                 // +0x10 row base
-};
-class S48B3C0 {
-public:
-    char pad_00[0x10];
-    int count_10;                 // +0x10 row count
-    char pad_14[0x64 - 0x14];
-    T48B3C0Source* source_64;     // +0x64
-    char pad_68[0x74 - 0x68];
-    int field_74;                 // +0x74
-    int field_78;                 // +0x78
-    int field_7c;                 // +0x7C
-    int field_80;                 // +0x80
-    char pad_84[0x94 - 0x84];
-    int field_94;                 // +0x94 selected row
-    int field_98;                 // +0x98 selected row (48B420)
-    char pad_9c[0xa4 - 0x9c];
-    int field_a4;                 // +0xA4
-    int field_a8;                 // +0xA8
-    int field_ac;                 // +0xAC
-    int field_b0;                 // +0xB0
-    int field_b4;                 // +0xB4
-    int field_b8;                 // +0xB8
-    int field_bc;                 // +0xBC
-    int field_c0;                 // +0xC0
-    void M_48B3C0(int a1);
-    void M_48B420(int a1);
-};
+#include "ui/S48B3C0.hpp"   // T48B3C0Source / S48B3C0
 
 // 0x48B530 reset helper (body below on this S48B530 view).
 class S48B530 {
@@ -197,12 +167,7 @@ int C_mouseptr::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, 
 
 // 0x48A840/0x48A850/0x48A860/0x48A890 — +0x144/+0x148 setters and getter,
 // +0x118 hot-rect store (local accessor views of this object).
-class S48SetBulk {
-public:
-    void SetInt_48A840(int v);
-    void SetInt_48A850(int v);
-    void SetByte_48E330(unsigned char v);
-};
+// S48SetBulk: ui/C_mouseptr.hpp
 
 MATCH_FUNC(0x48A840)
 void S48SetBulk::SetInt_48A840(int v)

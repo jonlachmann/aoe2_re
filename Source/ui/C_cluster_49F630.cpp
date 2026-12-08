@@ -67,10 +67,7 @@ void C_cluster_49F630::M_49F730(int panel)
 
 // 0x49F770 — lookup through 0x49FA50, drop the +0x04 registration, clear the
 // +0x08/+0x0C pair, then hand the found slot value and a2 to 0x49FB00.
-class T4A1CD0_49F770 {
-public:
-    void Other_4A1CD0();
-};
+#include "ui/T4A1CD0_49F770.hpp"
 
 MATCH_FUNC(0x49F770)
 int C_cluster_49F630::M_49F770(const char* name, int a2)
@@ -129,10 +126,7 @@ int C_cluster_49F630::M_49F960(const char* name)
 // These PE-named forwarding methods bind their callers to the matched
 // S5BE940::SetIndex_5BE8D0 code instead of a host stub. They live in this TU
 // (not the owner) so the gate's per-object suffix lookup stays unambiguous.
-class S5BE940 {
-public:
-    void SetIndex_5BE8D0(int index);
-};
+#include "sim/S5BE940.hpp"
 class T49FB00Obj {
 public:
     virtual void Vt_00();
