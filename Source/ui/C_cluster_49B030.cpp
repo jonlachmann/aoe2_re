@@ -10,6 +10,7 @@
 #include "sim/C_vt62C1E0.hpp"            // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"    // game world (world_time_10)
 #include "C_cluster_49F3A0.hpp"          // authoritative TObPool / TObPoolNode
+#include "C_cluster_494560.hpp"          // TPtList_4A6E60 arrays at +0xC0/+0xC4
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -38,12 +39,39 @@ extern unsigned char g_653360[];          // terrain -> obstruction class
 // and its .cpp (ctor 0x49F250, dtor 0x49F2A0, alloc 0x49F410, free 0x49F480).
 
 // 0xD8-byte helper owned at +0x1B8 (ctor 0x494320(owner), dtor 0x494390).
+// 0x494570 clears the obstacle-pointer array and scratch allocations; the
+// +0xC0/+0xC4 arrays are TPtList_4A6E60 objects deleted via 0x5FCEE8 (0x34).
+class Obs_496480 { public: void Dtor_492A30(); };
+// 0x34-byte TPtList array element wrapper: the real destructor lets the
+// compiler emit the 0x5FCEE8 delete[] iterator call seen in 0x494570.
+class TPtListC0 : public TPtList_4A6E60 { public: ~TPtListC0(); };
 class TObHelper {
 public:
     TObHelper(void* owner);               // 0x494320
     void Dtor_494390();
-    char pad_00[0xD8];
+    void M_494570();
+    void M_494680();
+    void* owner_00;                       // +0x00
+    void* field_04;                       // +0x04
+    int count_08;                         // +0x08
+    Obs_496480** array_0c;                // +0x0C
+    char pad_10[0x88 - 0x10];
+    unsigned char byte_88;                // +0x88
+    char pad_89[0x8c - 0x89];
+    int field_8c;                         // +0x8C
+    int field_90;                         // +0x90
+    void* field_94;                       // +0x94
+    void* field_98;                       // +0x98
+    char pad_9c[0xa4 - 0x9c];
+    void* field_a4;                       // +0xA4
+    void* field_a8;                       // +0xA8
+    void* field_ac;                       // +0xAC
+    char pad_b0[0xc0 - 0xb0];
+    TPtListC0* array_c0;                  // +0xC0
+    TPtListC0* array_c4;                  // +0xC4
+    char pad_c8[0xd8 - 0xc8];
 };
+TPtListC0::~TPtListC0() { M_4A6ED0(); }
 
 // free_ui.cpp setter views of the same object.
 class S49C2C0 {
@@ -259,6 +287,48 @@ public:
 
 // 0x49AFB0 — constructor: filter -2, clear the scratch buffer pointers, reset,
 // and open c:\aoeobmanager.txt when LOGOBMANAGER is on the command line.
+// 0x494570 — WIP: ours 272 vs original 259; element loop, frees and zeros align
+// exactly; remaining diff is the two delete[] blocks: original pushes the dtor
+// pointer (reloc) and stores +0xC0/+0xC4 to zero BEFORE loading the next field,
+// ours pushes 0 and schedules the store after the next load (jump target 0x99
+// vs 0x9F). Derived TPtListC0 real-dtor wrapper did not change the pushed arg;
+// tried local element pointer (fixed the loop/ebp shape) and source reorder.
+WIP_FUNC(0x494570)
+void TObHelper::M_494570()
+{
+    int i = 0;
+    while (i < count_08) {
+        Obs_496480* p = array_0c[i];
+        if (p) {
+            p->Dtor_492A30();
+            sub_5F90B0(p);
+        }
+        i++;
+    }
+    field_04 = 0;
+    count_08 = 0;
+    if (array_0c)
+        sub_5F90B0(array_0c);
+    array_0c = 0;
+    if (field_ac)
+        sub_5F90B0(field_ac);
+    if (field_98)
+        sub_5F90B0(field_98);
+    if (array_c0)
+        delete[] array_c0;
+    array_c0 = 0;
+    if (array_c4)
+        delete[] array_c4;
+    array_c4 = 0;
+    if (field_94)
+        sub_5F90B0(field_94);
+    field_94 = 0;
+    byte_88 = 0;
+    field_8c = 0;
+    field_90 = 0;
+    M_494680();
+}
+
 MATCH_FUNC(0x49AFB0)
 C_cluster_49B030* C_cluster_49B030::Ctor_49AFB0()
 {
