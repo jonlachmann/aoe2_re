@@ -73,11 +73,6 @@ public:
 };
 TPtListC0::~TPtListC0() { M_4A6ED0(); }
 
-// free_ui.cpp setter views of the same object.
-class S49C2C0 {
-public:
-    void M_49C2C0(int a, int b, int c);
-};
 
 struct TObTile {                          // 28-byte map tile record
     char pad_00[5];
@@ -252,6 +247,7 @@ public:
     char MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask);
     int Mask_49C070(float* w);
     void Set_49C1B0(void* cb, void* ctx);      // 0x49C1B0 cb/ctx setters
+    void SetHits_49C2C0(TObHit* hits, int* count, int max); // 0x49C2C0 hit slots
     void Set_49C2F0(unsigned char a, float b); // 0x49C2F0 margin setters
     int CellOf4(int x0, int y0, int x1, int y1)
     {
@@ -381,7 +377,7 @@ void C_cluster_49B030::Reset_49B060()
     field_1CC = 0;
     helper_1B8 = 0;
     SetSkip_49C270(0, 0, 0);
-    ((S49C2C0*)this)->M_49C2C0(0, 0, 0);
+    SetHits_49C2C0(0, 0, 0);
     Set_49C2F0(0, 0);
     for (int i = 0; i < 8; i++) {
         if (bufA_28[i] == 0)
@@ -905,6 +901,15 @@ void C_cluster_49B030::SetSkip_49C270(unsigned char on, int* skip, int count)
         skip_1D8 = 0;
         skipCount_1D4 = 0;
     }
+}
+
+// 0x49C2C0 — store the hit-list pointer, its count slot and its capacity.
+MATCH_FUNC(0x49C2C0)
+void C_cluster_49B030::SetHits_49C2C0(TObHit* hits, int* count, int max)
+{
+    hits_1DC = hits;
+    hitCount_1E0 = count;
+    hitMax_1E4 = max;
 }
 
 // 0x49C2F0 — store the margin flag byte and the margin value.
