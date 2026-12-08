@@ -78,10 +78,6 @@ class S49C2C0 {
 public:
     void M_49C2C0(int a, int b, int c);
 };
-class S49C100 {
-public:
-    void Set_49C2F0(unsigned char a, int b);
-};
 
 struct TObTile {                          // 28-byte map tile record
     char pad_00[5];
@@ -255,6 +251,8 @@ public:
     void Mark_49BD80(int x, int y);
     char MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask);
     int Mask_49C070(float* w);
+    void Set_49C1B0(void* cb, void* ctx);      // 0x49C1B0 cb/ctx setters
+    void Set_49C2F0(unsigned char a, float b); // 0x49C2F0 margin setters
     int CellOf4(int x0, int y0, int x1, int y1)
     {
         int lv = levelOf_98[(x0 ^ x1) >> 3];
@@ -384,7 +382,7 @@ void C_cluster_49B030::Reset_49B060()
     helper_1B8 = 0;
     SetSkip_49C270(0, 0, 0);
     ((S49C2C0*)this)->M_49C2C0(0, 0, 0);
-    ((S49C100*)this)->Set_49C2F0(0, 0);
+    Set_49C2F0(0, 0);
     for (int i = 0; i < 8; i++) {
         if (bufA_28[i] == 0)
             bufA_28[i] = sub_5F8F60(0x4000);
@@ -863,6 +861,14 @@ char C_cluster_49B030::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u)
     return 1;
 }
 
+// 0x49C1B0 — store the obstruction callback pointer and its context.
+MATCH_FUNC(0x49C1B0)
+void C_cluster_49B030::Set_49C1B0(void* cb, void* ctx)
+{
+    cb_1F0 = (TObCallback)cb;
+    cbCtx_1F4 = (int)ctx;
+}
+
 // 0x49C210 — unlink a node from its cell (swap-with-last), drop the 0xED
 // count, and return it to the pool.
 MATCH_FUNC(0x49C210)
@@ -899,6 +905,14 @@ void C_cluster_49B030::SetSkip_49C270(unsigned char on, int* skip, int count)
         skip_1D8 = 0;
         skipCount_1D4 = 0;
     }
+}
+
+// 0x49C2F0 — store the margin flag byte and the margin value.
+MATCH_FUNC(0x49C2F0)
+void C_cluster_49B030::Set_49C2F0(unsigned char a, float b)
+{
+    useMargin_1EA = a;
+    margin_1EC = b;
 }
 
 // 0x49C310 — any-hit query (sibling of S49D460::Scan_49CF60 in free_ui):
