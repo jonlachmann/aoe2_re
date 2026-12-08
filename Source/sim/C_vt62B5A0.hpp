@@ -218,6 +218,8 @@ public:
     void Base_4AC310(short attr, float v, char flag);
     void Base_4ACFC0(int a1, int a2, int a3, int a4);
     void Base_4AD150(int a1, int a2, int a3, int a4);
+    void Base_4ACE30(int a1, int a2, int a3, int a4);
+    void Base_4AD2E0(int a1, int a2);
 
     TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
     void Tech_59FAD0(int a1, char flag);
@@ -246,8 +248,10 @@ public:
     void SetAttr_5A2410(short attr, float v);
     void AddAttr_5A2480(short attr, float v, char flag);
     int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);
+    void M_5A3400(int a1, int a2, int a3, int a4);
     void M_5A3480(int a1, int a2, int a3, int a4);
     void M_5A3500(int a1, int a2, int a3, int a4);
+    void M_5A3580(int a1, int a2);
     void Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3);
     void AddCosts_5A3780(short id, int tech);
     void SubCosts_5A3830(int id, int tech);

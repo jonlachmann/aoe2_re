@@ -1397,6 +1397,21 @@ garrison:
 
 // 0x5A3480 / 0x5A3500 — wrap base 0x4ACFC0 / 0x4AD150 with 0x537610 before
 // and 0x537690 after on every object of type 0x46/0x50 in the +0x78 list.
+MATCH_FUNC(0x5A3400)
+void C_vt62B5A0::M_5A3400(int a1, int a2, int a3, int a4)
+{
+    int n = list_78->count_08;
+    TB5Obj** items = list_78->items_04;
+    int i;
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537610();
+    Base_4ACE30(a1, a2, a3, a4);
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537690();
+}
+
 MATCH_FUNC(0x5A3480)
 void C_vt62B5A0::M_5A3480(int a1, int a2, int a3, int a4)
 {
@@ -1422,6 +1437,21 @@ void C_vt62B5A0::M_5A3500(int a1, int a2, int a3, int a4)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537610();
     Base_4AD150(a1, a2, a3, a4);
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537690();
+}
+
+MATCH_FUNC(0x5A3580)
+void C_vt62B5A0::M_5A3580(int a1, int a2)
+{
+    int n = list_78->count_08;
+    TB5Obj** items = list_78->items_04;
+    int i;
+    for (i = 0; i < n; i++)
+        if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
+            items[i]->M_537610();
+    Base_4AD2E0(a1, a2);
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
