@@ -1332,17 +1332,62 @@ Sc4039B0* Sc4039B0::Init_4039B0(int a1, int a2)
 
 // 0x409600 — base constructor: default fields, vtable, optional hook.
 extern char g_vt_61D2C0f;
+extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern float g_61c718;
+extern float g_6611fc;
+// Nested lookup behind the +0x08 unit: unit->field_08->field_f8->field_04[idx].
+class W409600C {
+public:
+    char pad_00[4];
+    int* field_04;                // +0x04
+};
+class W409600B {
+public:
+    char pad_00[0xf8];
+    W409600C* field_f8;           // +0xf8
+};
+class W409600 {
+public:
+    char pad_00[8];
+    W409600B* field_08;           // +0x08
+    int Get_529B60(short id);     // 0x529B60
+};
+// The +0x34 object built by virtual slot +0x0C (its load at 0x4057F0).
+class L409600 {
+public:
+    void Load_4057F0(int fd);     // 0x4057F0
+};
+// S409600 vtable: slot +0x0C returns the loader object.
+class VS409600 {
+public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual L409600* V3(int a2);
+};
 class S409600 {
 public:
     int vtable_00;                // +0
     short type_04;                // +4
-    char pad_06[0x12];
+    char pad_06[2];
+    W409600* field_08;            // +0x08
+    char byte_0c;                 // +0x0c
+    char pad_0d[3];
+    int field_10;                 // +0x10
+    int field_14;                 // +0x14
     int field_18;                 // +0x18
     int field_1c;                 // +0x1c
-    char pad_20[0x1d];
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    int field_28;                 // +0x28
+    int field_2c;                 // +0x2c
+    int field_30;                 // +0x30
+    L409600* field_34;            // +0x34
+    int field_38;                 // +0x38
+    char byte_3c;                 // +0x3c
     char byte_3d;                 // +0x3d
     void Hook_4097C0(int a1);     // unresolved callee at 0x4097C0
-    void Hook_409660(int a1, int a2);
+    int Hook_409660(int a1, int a2);
     S409600* Init_409600(int a1, int a2);
     S409600* Init_4095A0(int fd, int a2, int a3);
 };
@@ -1367,6 +1412,45 @@ S409600* S409600::Init_409600(int a1, int a2)
     if (a2 != 0)
         this->Hook_4097C0(a1);
     return this;
+}
+MATCH_FUNC(0x409660)
+int S409600::Hook_409660(int fd, int a2)
+{
+    short idx;
+    this->type_04 = 0;
+    this->field_08 = (W409600*)a2;
+    this->field_34 = ((VS409600*)this)->V3(a2);
+    sub_4BE980(fd, &this->byte_0c, 1);
+    sub_4BE980(fd, (char*)&a2, 4);
+    if (a2 == -1)
+        this->field_10 = 0;
+    else
+        this->field_10 = a2;
+    sub_4BE980(fd, (char*)&a2, 4);
+    if (a2 == -1)
+        this->field_14 = 0;
+    else
+        this->field_14 = a2;
+    sub_4BE980(fd, (char*)&this->field_18, 4);
+    sub_4BE980(fd, (char*)&this->field_1c, 4);
+    sub_4BE980(fd, (char*)&this->field_20, 4);
+    sub_4BE980(fd, (char*)&this->field_24, 4);
+    sub_4BE980(fd, (char*)&this->field_28, 4);
+    sub_4BE980(fd, (char*)&this->field_2c, 4);
+    if (g_6611fc >= g_61c718)
+        sub_4BE980(fd, &this->byte_3d, 1);
+    else
+        this->byte_3d = 0;
+    sub_4BE980(fd, (char*)&idx, 2);
+    if (idx == -1)
+        this->field_30 = 0;
+    else
+        this->field_30 = this->field_08->field_08->field_f8->field_04[idx];
+    sub_4BE980(fd, &this->byte_3c, 1);
+    this->field_34->Load_4057F0(fd);
+    sub_4BE980(fd, (char*)&idx, 2);
+    this->field_38 = this->field_08->Get_529B60(idx);
+    return 1;
 }
 
 extern void __stdcall sub_4098D0(void* a1);
