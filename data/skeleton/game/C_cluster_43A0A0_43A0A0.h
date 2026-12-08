@@ -7,8 +7,8 @@
 class C_cluster_43A0A0 {
 public:
     void method_000();  // sub_43A0A0 [matched] — Source/game/C_cluster_43A0A0.cpp
-    void method_001();  // sub_494320 [lifted]
-    void method_002();  // sub_494390 [lifted]
-    void method_003();  // sub_494400 [lifted]
-    void method_004();  // sub_494570 [wip] — Source/ui/C_cluster_49B030.cpp
+    void method_001();  // sub_494320 [matched] — Source/ui/C_cluster_49B030.cpp
+    void method_002();  // sub_494390 [matched] — Source/ui/C_cluster_49B030.cpp
+    void method_003();  // sub_494400 [matched] — Source/ui/C_cluster_49B030.cpp
+    void method_004();  // sub_494570 [matched] — Source/ui/C_cluster_49B030.cpp
 };

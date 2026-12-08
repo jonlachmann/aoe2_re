@@ -48,6 +48,22 @@ C_vt61D380* C_vt61D380::Init_40B540(float x, float y, float z, int a4, int a5, i
     return this;
 }
 
+// 0x40B5A0 — copy constructor: base copy 0x40A040, unlinked, +0x74..+0x7C
+// copied, vtable 0x61D380.
+class T40B5A0 { public: void Copy_40A040(C_vt61D380* src); };
+MATCH_FUNC(0x40B5A0)
+C_vt61D380* C_vt61D380::Copy_40B5A0(C_vt61D380* src)
+{
+    ((T40B5A0*)this)->Copy_40A040(src);
+    this->next_6c = 0;
+    this->prev_70 = 0;
+    this->field_74 = src->field_74;
+    this->field_78 = src->field_78;
+    this->field_7c = src->field_7c;
+    this->vtbl_00 = (void*)0x61d380;
+    return this;
+}
+
 MATCH_FUNC(0x40B5E0)
 void C_vt61D380::Init_40B5E0()
 {

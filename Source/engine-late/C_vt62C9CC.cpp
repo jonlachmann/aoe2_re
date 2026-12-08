@@ -97,6 +97,97 @@ public:
 };
 struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0x1050
 
+// 0x5C85D0 — tribe world constructor: base world ctor 0x5E28B0, vtable
+// 0x62C9CC, default rates (rdata 0x62C984..) and limits. Written as a
+// this-returning method on a raw-offset view (no EH frame in the original).
+// WIP (2 lines): the original materialises the constant 3 (edx) early, next
+// to the 6 (ecx), but stores +0x270/+0x280 after the +0x238 zeros; every
+// placement of the two 3-stores (exhaustive) and hc_order leave +0x270 and
+// +0x238[0] swapped. In source order with an intrinsic memset(a_28b,1,9) the
+// 3/edx and 0x01010101 hoisting match exactly, but VC6 then stores through
+// lea edx,[esi+0x28B] instead of [esi+0x28B..] (orig folds the address);
+// the 9-byte loop (VC6 unrolls it) folds the address but shifts the 3.
+#ifndef MATCHED_NATIVE
+class C_TribeWorld_5C85D0 {
+public:
+    void* vt_00;
+    int f_04;
+    int f_08;
+    char pad_0c[0x1f4 - 0xc];
+    int f_1f4, f_1f8, f_1fc, f_200, f_204, f_208;
+    unsigned char b_20c; char p_20d[3];
+    int f_210;
+    unsigned char b_214, b_215, b_216; char p_217;
+    float f_218, f_21c, f_220, f_224, f_228, f_22c, f_230, f_234;
+    int f_238[9];
+    int f_25c, f_260, f_264, f_268, f_26c, f_270, f_274, f_278, f_27c, f_280, f_284;
+    unsigned char b_288, b_289, b_28a;
+    unsigned char a_28b[9];
+    unsigned char b_294, b_295; char p_296[2];
+    int f_298, f_29c, f_2a0, f_2a4;
+    void Init_5E28B0();           // base world ctor
+    C_TribeWorld_5C85D0* Init_5C85D0();
+};
+WIP_FUNC(0x5C85D0)
+C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
+{
+    Init_5E28B0();
+    b_216 = 0xff;
+    vt_00 = (void*)0x62c9cc;
+    f_1f8 = 0;
+    f_1fc = 0;
+    f_1f4 = 0;
+    f_29c = 0;
+    f_200 = 0;
+    f_204 = 0;
+    f_208 = 0;
+    b_20c = 0;
+    f_210 = 0;
+    b_214 = 0;
+    b_215 = 0;
+    f_2a4 = 0;
+    f_08 = 0;
+    f_218 = g_62c984;
+    f_21c = g_62c98c;
+    f_220 = g_62c990;
+    f_224 = g_62c988;
+    f_228 = g_62c9bc;
+    f_22c = g_62c9c0;
+    f_230 = g_62c9c4;
+    f_234 = g_62c9c8;
+    f_270 = 3;
+    f_25c = 2000;
+    f_238[1] = 0;
+    f_260 = 2000;
+    f_264 = 2000;
+    f_268 = 2000;
+    f_238[2] = 0;
+    f_274 = 6;
+    f_284 = 6;
+    f_238[3] = 0;
+    f_238[4] = 0;
+    f_238[5] = 0;
+    f_238[6] = 0;
+    f_238[7] = 0;
+    f_238[8] = 0;
+    f_26c = 0x19;
+    f_238[0] = 0;
+    f_278 = 300;
+    f_27c = 600;
+    f_280 = 3;
+    b_288 = 0;
+    b_289 = 0;
+    b_294 = 0;
+    b_295 = 0;
+    b_28a = 0;
+    for (int i = 0; i < 9; i++)
+        a_28b[i] = 1;
+    f_2a0 = 0;
+    f_298 = 0;
+    return this;
+}
+#endif
+
 // 0x5C8770 — scalar deleting destructor of the tribe world (vtable 0x62C9CC):
 // run 0x5C8790, free when flags & 1.
 extern void __cdecl sub_5F90B0(void* p);
@@ -213,6 +304,16 @@ void C_TribeWorld::LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6
 #ifndef MATCHED_NATIVE
     map_34 = (T5E5CF0Map*)new TTribeMap(a1, a2, a3, a4, a5, a6, a7, a8);
     ((TTribeMap*)map_34)->M_480AD0(a9);
+#endif
+}
+
+// 0x5C8B30 — new the 0x2C-byte +0x29C object (ctor 0x592110(a1)).
+class T5C8B30Obj { public: T5C8B30Obj(int a1); char pad[0x2c]; };
+MATCH_FUNC(0x5C8B30)
+void C_TribeWorld::New29C_5C8B30(int a1)
+{
+#ifndef MATCHED_NATIVE
+    obj_29c = (T5C8FF0Obj29C*)new T5C8B30Obj(a1);
 #endif
 }
 
@@ -663,6 +764,26 @@ void C_TribeWorld::InitScripts_5C9A50()
     script_1f8->M_40E2B0();
 #endif
 }
+
+// 0x5C9B20 — fold a file into the +0x08 seed: xor of all its dwords.
+#ifndef MATCHED_NATIVE
+extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
+extern unsigned int __cdecl fread_5FFD23(void* p, int size, int n, void* f);
+extern int __cdecl fclose_5FCD00(void* f);
+MATCH_FUNC(0x5C9B20)
+void C_TribeWorld::Checksum_5C9B20(char* name)
+{
+    void* f = fopen_5FCE01(name, "rb");
+    if (f) {
+        unsigned sum = 0;
+        unsigned v = 0;
+        while (fread_5FFD23(&v, 4, 1, f) > 0)
+            sum ^= v;
+        fclose_5FCD00(f);
+        field_8 ^= sum;
+    }
+}
+#endif
 
 // 0x5C9E10 — clear the footprint of a new object of `type` for `player`
 // at (x, y): every object on the tiles within 4 of it whose footprint
@@ -1122,6 +1243,38 @@ char Fg5CCWorld::Update_5CC990()
     return M_5E68E0();
 }
 
+// 0x5CD1A0 — ask the sim object (+0x68) 0x58E1A0 for the current player.
+class T5CD1A0Sim { public: int M_58E1A0(short player, int a1); };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5CD1A0)
+int C_TribeWorld::SimQuery_5CD1A0(int a1)
+{
+    return ((T5CD1A0Sim*)sim_68)->M_58E1A0(curr_player_94, a1);
+}
+#endif
+
+// 0x5CE1C0 / 0x5CE640 — per-kind rate (+0x228..+0x234, -1 = none) and
+// limit (+0x25C..+0x268, 0 = none) for kinds 1, 0, 2 and 56.
+MATCH_FUNC(0x5CE1C0)
+void C_TribeWorld::GetRate_5CE1C0(unsigned char kind, float* out)
+{
+    switch (kind) {
+    case 1:
+        *out = rate_218[4];
+        return;
+    case 0:
+        *out = rate_218[5];
+        return;
+    case 2:
+        *out = rate_218[6];
+        return;
+    case 56:
+        *out = rate_218[7];
+        return;
+    }
+    *out = -1.0f;
+}
+
 // 0x5CE600 — slot +0xD0: base world update 0x5E5CF0, then the +0x298
 // object's 0x5BFF90 when game time advanced (+0xA8 > 0).
 MATCH_FUNC(0x5CE600)
@@ -1134,6 +1287,42 @@ char C_TribeWorld::Update_5CE600()
     return game_state_29;
 }
 
+
+MATCH_FUNC(0x5CE640)
+int C_TribeWorld::GetLimit_5CE640(unsigned char kind)
+{
+    switch (kind) {
+    case 1:
+        return field_25c[0];
+    case 0:
+        return field_25c[1];
+    case 2:
+        return field_25c[2];
+    case 56:
+        return field_25c[3];
+    }
+    return 0;
+}
+
+// 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
+// with +0x06 == a and +0x08 == b.
+#ifndef MATCHED_NATIVE
+class T5CE6E0Entry { public: char pad_00[6]; short a_6; short b_8; };
+class T5CE6E0List { public: char pad_00[4]; T5CE6E0Entry** items_4; short count_8; };
+class T5CE6E0Obj { public: char pad_00[0xf8]; T5CE6E0List* list_f8; };
+class T5CE6E0Player { public: char pad_00[0x74]; T5CE6E0Obj** objs_74; };
+MATCH_FUNC(0x5CE6E0)
+int C_TribeWorld::HasEntry_5CE6E0(int player, int index, unsigned char a, unsigned char b)
+{
+    T5CE6E0Obj* o = ((T5CE6E0Player*)players_4c[player])->objs_74[index];
+    for (int i = 0; i < o->list_f8->count_8; i++) {
+        T5CE6E0Entry* e = o->list_f8->items_4[i];
+        if (e->a_6 == a && e->b_8 == b)
+            return 1;
+    }
+    return 0;
+}
+#endif
 
 // Map size index for the game object (0x5BAD80) from the map width.
 // 0x5CED00 — slot +0x80: base 0x5E7710, then the map size index.

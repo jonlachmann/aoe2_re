@@ -208,3 +208,109 @@ void S46A650::Load_46A6A0(int fd)
         sub_4BE980(fd, &field_18, 4);
     }
 }
+
+#ifndef MATCHED_NATIVE
+// 0x46A700 — unit group (vtable 0x620A64) constructor: base 0x488160, then
+// the +0x130 path list (0x469570), the +0x174 rank groups (0x46A260), the
+// +0x340 saved formation (0x43F8B0), the +0x34C order record and the +0x370
+// self-linked node, vtable, self pointers at +0xBC/+0xC0, flags +0xFC from
+// the 0x620978 mask, and the +0x36C timer (0x472820).
+// Layout notes (measured): the original's lea placement needs +0x10C..+0x12C
+// and +0x368/+0x36C as inline-ctor subobjects, and the +0x174 ctor nothrow
+// (no EH state 1 store before it).
+extern unsigned g_620978;
+class B46A700_488160 {
+public:
+    B46A700_488160();
+    ~B46A700_488160();
+    char pad_00[0xbc];
+    void* self_bc;                // +0xBC
+    void* self_c0;                // +0xC0
+};
+class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[0x44]; };
+class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[0x1bc]; };
+class M46A700_340 { public: M46A700_340(); ~M46A700_340(); int a, b, c; };
+struct V46A700 {
+    float x, y, z;
+    V46A700() { x = 0; y = 0; z = 0; }
+};
+struct R46A700_34C {
+    int target_00;                // +0x00
+    int field_04;                 // +0x04
+    V46A700 pos_08;               // +0x08
+    R46A700_34C()
+    {
+        field_04 = -1;
+        target_00 = -1;
+        pos_08.x = 0;
+        pos_08.y = 0;
+        pos_08.z = 0;
+    }
+};
+struct G46A700_10C {
+    int f_10c, f_110, f_114, f_118, f_11c, f_120, f_124, f_128, f_12c;
+    G46A700_10C()
+    {
+        f_10c = 0; f_110 = 0; f_114 = 0; f_118 = 0; f_11c = 0;
+        f_120 = 0; f_124 = 0; f_128 = 0; f_12c = 0;
+    }
+};
+struct G46A700_368 { int a0, a1; G46A700_368() { a0 = 0; a1 = 0; } };
+struct N46A700_370 {
+    int field_00;
+    int field_04;
+    int field_08;
+    V46A700 pos_0c;
+    int field_18;
+    N46A700_370* next_1c;
+    N46A700_370* prev_20;
+    N46A700_370()
+    {
+        field_04 = -1;
+        field_00 = -1;
+        field_08 = 0;
+        pos_0c.x = 0;
+        pos_0c.y = 0;
+        pos_0c.z = 0;
+        field_18 = 0;
+        next_1c = this;
+        prev_20 = this;
+    }
+};
+class C_vt620A64_46A700 : public B46A700_488160 {
+public:
+    C_vt620A64_46A700();
+    void RandTimer_472820();
+    int f_c4, f_c8, f_cc, f_d0, f_d4, f_d8, f_dc, f_e0, f_e4, f_e8, f_ec, f_f0, f_f4, f_f8;
+    unsigned int f_fc;            // +0xFC flags
+    int f_100, f_104, f_108;
+    G46A700_10C g_10c;            // +0x10C
+    M46A700_130 m_130;            // +0x130 path list
+    M46A700_174 m_174;            // +0x174 rank groups
+    int f_330, f_334, f_338, f_33c;
+    M46A700_340 m_340;            // +0x340
+    R46A700_34C r_34c;            // +0x34C
+    int f_360, f_364;
+    G46A700_368 g_368;            // +0x368
+    N46A700_370 n_370;            // +0x370
+    int f_394, f_398, f_39c, f_3a0, f_3a4;
+    char pad_3a8[0x480 - 0x3a8];
+    int f_480;                    // +0x480
+};
+MATCH_FUNC(0x46A700)
+C_vt620A64_46A700::C_vt620A64_46A700()
+    : f_c4(-1), f_c8(-1), f_cc(-1), f_d0(0), f_d4(0), f_d8(0), f_dc(0), f_e0(-1),
+      f_e4(0), f_e8(0), f_ec(0), f_f0(0), f_f4(0), f_f8(0), f_fc(0), f_100(0), f_104(0),
+      f_108(0), f_330(0), f_334(0), f_338(0), f_33c(-1), f_360(0), f_364(0),
+      f_394(0), f_398(0), f_39c(0), f_3a0(0), f_3a4(0), f_480(0)
+{
+    *(int*)this = 0x620a64;
+    self_bc = this;
+    self_c0 = this;
+    f_fc = 0;
+    { unsigned int* p = &f_fc; *p |= g_620978; }
+    n_370.next_1c = &n_370;
+    n_370.prev_20 = &n_370;
+    RandTimer_472820();
+}
+#endif

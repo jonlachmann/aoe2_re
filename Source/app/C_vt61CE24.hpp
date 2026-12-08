@@ -21,6 +21,7 @@ public:
     Vector3 operator+(const Vector3& o) const;   // 0x5CFC00
     Vector3 operator-(const Vector3& o) const;   // 0x5CFC50
     Vector3 operator-() const;                    // 0x5CFCA0
+    Vector3 operator/(float s) const;             // 0x5CFBB0
     Vector3 Cross(const Vector3& o) const;        // 0x5CFCF0
     float Angle(const Vector3& o) const;          // 0x5CFF30 acos of the dot product
     friend Vector3 operator*(float s, const Vector3& v);  // 0x5CFB60 (cdecl)

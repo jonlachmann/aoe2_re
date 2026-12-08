@@ -30,30 +30,30 @@ public:
     virtual void slot_019();  // slot +0x04C: sub_4A1160 [matched] — Source/ui/C_pnl_pic.cpp
     virtual void slot_020();  // slot +0x050: sub_445660 [matched] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/C_TribePopUpHelp.cpp
-    virtual void slot_022();  // slot +0x058: sub_4A1500 [lifted]
+    virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_028();  // slot +0x070: sub_5DE850 [lifted]
+    virtual void slot_028();  // slot +0x070: sub_5DE850 [matched] — Source/engine-late/C_vt62CEE8.cpp
     virtual void slot_029();  // slot +0x074: sub_4A1830 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [lifted]
-    virtual void slot_032();  // slot +0x080: sub_4A1660 [lifted]
+    virtual void slot_032();  // slot +0x080: sub_4A1660 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_033();  // slot +0x084: sub_407C20 [matched] — Source/ui/C_TribePopUpHelp.cpp
-    virtual void slot_034();  // slot +0x088: sub_4A1600 [lifted]
+    virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_036();  // slot +0x090: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_037();  // slot +0x094: sub_5DE8A0 [lifted]
+    virtual void slot_037();  // slot +0x094: sub_5DE8A0 [matched] — Source/engine-late/C_vt62CEE8.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_039();  // slot +0x09C: sub_5DE970 [lifted]
-    virtual void slot_040();  // slot +0x0A0: sub_5C4B20 [lifted]
+    virtual void slot_039();  // slot +0x09C: sub_5DE970 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_040();  // slot +0x0A0: sub_5C4B20 [matched] — Source/sim/C_diam_map.cpp
     virtual void slot_041();  // slot +0x0A4: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_042();  // slot +0x0A8: sub_5DEB00 [lifted]
+    virtual void slot_042();  // slot +0x0A8: sub_5DEB00 [matched] — Source/engine-late/C_vt62CEE8.cpp
     virtual void slot_043();  // slot +0x0AC: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_044();  // slot +0x0B0: sub_5DE970 [lifted]
-    virtual void slot_045();  // slot +0x0B4: sub_5C4B90 [lifted]
+    virtual void slot_044();  // slot +0x0B0: sub_5DE970 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_045();  // slot +0x0B4: sub_5C4B90 [matched] — Source/sim/C_diam_map.cpp
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_047();  // slot +0x0BC: sub_407C40 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -75,7 +75,7 @@ public:
     virtual void slot_064();  // slot +0x100: sub_444F40 [lifted]
     virtual void slot_065();  // slot +0x104: sub_5C40B0 [matched] — Source/sim/C_diam_map.cpp
     virtual void slot_066();  // slot +0x108: sub_445270 [wip] — Source/gfx/C_diam_map_rge.cpp
-    virtual void slot_067();  // slot +0x10C: sub_5DED30 [lifted]
-    virtual void slot_068();  // slot +0x110: sub_5DEDC0 [lifted]
-    virtual void slot_069();  // slot +0x114: sub_5DEE60 [lifted]
+    virtual void slot_067();  // slot +0x10C: sub_5DED30 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_068();  // slot +0x110: sub_5DEDC0 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_069();  // slot +0x114: sub_5DEE60 [matched] — Source/engine-late/C_vt62CEE8.cpp
 };

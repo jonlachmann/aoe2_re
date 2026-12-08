@@ -121,26 +121,41 @@ struct Rec8_55FA40 {
     char b_6;              // +6
     char pad_7;
 };
+// 12-byte map-sector counter cell of the +0x1084 grid (0x5654B0).
+struct Cell55FA40 {
+    int f0;                   // +0
+    int own_4;                // +4 records of our kind
+    int own_8;                // +8 records of our player
+};
 // 0x18-byte record of the +0xF7C table (0x5663C0).
 struct RecF7C_55FA40 {
-    char pad_00[5];
+    int id_0;                 // +0
+    unsigned char b_4;        // +4
     unsigned char x0_5, y0_6; // +5
     unsigned char x1_7, y1_8; // +7
     unsigned char player_9;   // +9
     unsigned char kind_a;     // +A
-    char pad_0b[0x18 - 0xb];
+    char pad_0b;
+    short f_c;                // +C
+    unsigned char f_e;        // +E
+    char pad_0f;
+    unsigned int time_10;     // +10
+    int f14;                  // +14
 };
 // 0x18-byte record of the +0x114C arrays.
 struct Rec18_55FA40 {
     int id_0;              // +0
-    char pad_04[4];
+    unsigned char x_4;     // +4 tile x
+    unsigned char y_5;     // +5 tile y
+    char b_6;              // +6
+    char pad_7;
     int f8;                // +8 distance*2 (0x566E60)
     char b_c;              // +C
     char b_d;              // +D
     unsigned char f_e;     // +E truncated distance (0x566E60)
-    char pad_f;
+    unsigned char kind_f;  // +F record class (0x566500)
     int id_10;             // +10 (0x566E60)
-    char pad_14[4];
+    int f14;               // +14
 };
 // 0x2C-byte slot of the +0xF20 table.
 // 0x28-byte path entry of a slot (0x562620/0x562790).
@@ -181,6 +196,10 @@ struct Slot55FA40 {
     GPTR(Entry55FA40) entries_28; // +28
 };
 // The grid at +0x300 (byte cells, 0xFF = empty).
+class Map55E640 {
+public:
+    char Get_5DDB50(int x, int y);
+};
 class Grid55FA40 {
 public:
     int Get_473690(int x, int y);
@@ -215,7 +234,8 @@ public:
     virtual int Check_1c(int);
     int M_4AB180(int id);   // 0x4AB180 (player object, C_vt622368)
     int Active_48F970();
-    char pad_04[0x8c - 4];
+    char pad_04[0x88 - 4];
+    class Map55E640* map_88; // +88 terrain map (0x5DDB50)
     World55FA40* world_8c;  // +8C
     char pad_90[0x9c - 0x90];
     int id_9c;              // +9C
@@ -268,12 +288,14 @@ public:
     Slot55FA40 slots_f20[2];    // +F20 0x2C-byte slots (0x562520/0x562550; count unknown)
     int count_f78;              // +F78 entries in recs_f7c
     GPTR(RecF7C_55FA40) recs_f7c; // +F7C
-    char pad_f80[0x1144 - 0xf80];
+    char pad_f80[0x1084 - 0xf80];
+    Cell55FA40 cells_1084[4][4]; // +1084 4x4 map-sector counters (0x5654B0)
     int** lists_1144;           // +1144 per-index id arrays (0x566470)
     int* counts_1148;           // +1148 their lengths
     Rec18_55FA40* recs_114c[4]; // +114C 0x18-byte record arrays (0x567C90)
     int counts_115c[4];         // +115C their lengths
-    char pad_116c[0x11bc - 0x116c];
+    int caps_116c[4];           // +116C their capacities
+    char pad_117c[0x11bc - 0x117c];
     int best_11bc[4];           // +11BC best truncated distance per class
     int ids_11cc[4];            // +11CC matching record id per class
     char pad_11dc[0x120c - 0x11dc];
@@ -304,9 +326,14 @@ public:
 
     int Init_55D4E0();
     int IsSet_55EAD0(int x, int y);
+    void Mark_55E640(int x0, int y0, int x1, int y1);
     void Clear_55EB20(int x, int y);
     int Count_55F0E0(int b, int type);
     int Find_55F170(int id);
+    int Find_55F1B0(int id);
+    int Count_55F5E0(int v, class Grid55F5E0* grid);
+    int Nearest_55F700(int x, int y);
+    int Near_55F850(int x, int y, int v);
     int Add_55F9B0(void* obj);
     int Add_55FA40(int id, short type, short cls, int x, int y, int z, char player, int hp,
                    int a9, int a10, float a11, float a12, float a13);
@@ -332,6 +359,7 @@ public:
     Entry55FA40* Open_5628D0(int k);
     int Pick_562920(int k, int* idx, float* x, float* y, int take);
     Rec55FA40* Nearest_563200(int id);
+    void Add_562AD0(Obj55FA40* o);
     void Remove_562D50(int id);
     int Note_562F20(Obj55FA40* o);
     Rec55FA40* Find_55F970(int id);
@@ -342,12 +370,17 @@ public:
     int Dir_564EF0(int* a, int* b);
     int Category_564F60(int cls);
     int M_562F20(Obj55FA40* o);
-    void M_566500(Obj55FA40* o);
+    int M_566500(Obj55FA40* o);
     void Set_565100(int id, char b5, char b6, char kind);
     void Update_5652C0(int id, char b5, char b6, char kind);
     Rec8_55FA40* Find_565350(int id);
     int Has_565390(int id, char b5, char b6);
     int Within_5653E0(int id, unsigned char x, unsigned char y, int r);
+    int AddTile_565470(unsigned char b4, unsigned char x, unsigned char y, unsigned char player,
+                       unsigned char kind, short fc, unsigned char fe, unsigned int time, int f14);
+    int Add_5654B0(unsigned char b4, unsigned char x0, unsigned char y0, unsigned char x1,
+                   unsigned char y1, unsigned char player, unsigned char kind, short fc,
+                   unsigned char fe, unsigned int time, int f14);
     int Target_565B80(int id, int* out);
     int CountNear_565D70(int player, int x, int y, int r);
     int Paint_5662B0(int player, int x0, int y0);
@@ -358,6 +391,8 @@ public:
     void Collect_567070(float x, float z, float y, List55FA40* out);
     Rec55FA40* Pick_5671F0(int id);
     int Pick_5673D0();
+    int Group_5675E0(Obj55FA40* o);
+    void MarkZone_567EB0(int id);
     void Append_566470(int k, int v);
     float Nearest_566A50(Obj55FA40* o, int walls, int* id);
     void Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi);

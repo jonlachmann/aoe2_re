@@ -21,4 +21,10 @@ public:
     int field_c1c;                // +0xC1C
     int field_c20;                // +0xC20
     int field_c24;                // +0xC24 music stream (-1 = none)
+
+    void M_4B9B90();              // 0x4B9B90 screen draw
+    void Draw_4D6730();           // slot +0x30 draw
+    int Key_4D67B0(int key, int a2, int alt, int ctrl, int shift); // slot +0x58
+    int Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4);  // slot +0xC4
+    void Exit_4D6810();
 };

@@ -30,8 +30,23 @@ public:
     virtual void slot_19();
     virtual void slot_20();
     virtual void slot_21(int v);
+    virtual void slot_22();
+    virtual void slot_23();
+    virtual int slot_24(int id, int a);   // +0x60
+
+    struct Unit584F20* unit_04;   // +0x04
+    char pad_08[0x30 - 8];
+    int task_30;                  // +0x30
 
     static int __stdcall M_584F80(char* p);
     int M_589AE0(int unused);
     int M_585DC0();
+    int Handles_584EF0(int cls);          // slot 9
+    int Order_584F20(int id, int a2);     // slot 22
+    int Base_4157E0(int id, int a2);
+    int HandlesType_584FB0(int type);     // slot 10
+    int Group_584FE0(int cls);            // slot 47
+    int Take_585BB0(int id, int a2);      // slot 57
+    void SetTask_412BF0(int task);
+    void Note_416DA0(int id, int cls, float x, float y, float z);
 };

@@ -6,6 +6,9 @@
 
 #include "Function.hpp"
 #include "ui/T475980.hpp"
+#include "guest_ptr.hpp"
+
+struct SPair98 { short type; short val; };
 
 // Shared shapes for the creatable-object-type placement checks
 // (0x598B10 here, 0x597230 in C_vt62B0A8).
@@ -97,9 +100,45 @@ public:
     char pad40[0x64 - 0x40];
     float cx_64;            // +0x64
     float cy_68;            // +0x68
-    char pad6c[0x1b8 - 0x6c];
+    char pad6c[0x120 - 0x6c];
+    unsigned char f120;     // +0x120
+    char pad121;
+    short f122;             // +0x122 count of the (type, value) list
+    GPTR(SPair98) f124;     // +0x124 (type, value) list
+    char pad128[0x15c - 0x128];
+    short f15c;             // +0x15c
+    char pad15e[0x16c - 0x15e];
+    struct Ent6 { short type; short val; char on; char pad; };
+    Ent6 ent_16c[3];        // +0x16c three 6-byte combat entries
+    short f17e;             // +0x17e
+    short f180;             // +0x180
+    char f182;              // +0x182
+    char pad183;
+    short f184;             // +0x184
+    char pad186[2];
+    int f188;               // +0x188
+    int f18c;               // +0x18c
+    char f190;              // +0x190
+    char pad191[3];
+    float f194;             // +0x194
+    char f198;              // +0x198
+    char pad199[3];
+    int f19c;               // +0x19c
+    int f1a0;               // +0x1a0
+    int f1a4;               // +0x1a4
+    int f1a8;               // +0x1a8
+    int f1ac;               // +0x1ac
+    char f1b0;              // +0x1b0
+    char f1b1;              // +0x1b1
+    char pad1b2[2];
+    GPTR(char) f1b4;        // +0x1b4 (record with its id short at +0x72)
 
+    int Read_597FC0(void* f, int a2, int a3, int a4);
+    int Load_5981A0(int fd, void** tbl, int a3, int a4);
     void Init_598350();
+    void Copy_5983B0(C_vt62B198* src);
+    void Vt_5984D0(float v, int id);
+    void Save_5988C0(int fd);
     C_vt62B198* Clone_598AA0();
     void* Vt_598A20(int a1, int a2, int a3, int a4);
     void Vt_5985E0(float v, int id);

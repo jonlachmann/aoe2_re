@@ -6,6 +6,6 @@
 
 class C_cluster_54E580 {
 public:
-    void method_000();  // sub_54E580 [lifted]
+    void method_000();  // sub_54E580 [matched] — Source/sim/C_global_7409EC.cpp
     void method_001();  // sub_54E660 [matched] — Source/sim/C_cluster_54E580.cpp
 };

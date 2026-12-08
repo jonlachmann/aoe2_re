@@ -6,6 +6,6 @@
 
 class C_cluster_5DE730 {
 public:
-    void method_000();  // sub_5DE730 [lifted]
-    void method_001();  // sub_5DE7B0 [lifted]
+    void method_000();  // sub_5DE730 [matched] — Source/engine-late/C_visgrid.cpp
+    void method_001();  // sub_5DE7B0 [matched] — Source/engine-late/C_visgrid.cpp
 };

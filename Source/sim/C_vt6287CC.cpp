@@ -84,3 +84,40 @@ Sc542B00* Sc542B00::Init_542B00(int a1, int a2, int a3, int a4, int a5)
     this->field_28 = a5;
     return this;
 }
+
+// 0x542B40 — vtable +0x1C: no target -> code 3; a target of class 0x15 / 2 /
+// 0x14 / 0x16 / 0x35 keeps the code, anything else -> code 4.
+#include "sim/TActionView.hpp"
+class C_vt6287CC_542B40 : public TActView {
+public:
+    void M_542B40(char a);
+    int M_543160(TActUnit* t, float x, float y, float z);
+};
+MATCH_FUNC(0x542B40)
+void C_vt6287CC_542B40::M_542B40(char a)
+{
+    if (target_10) {
+        short c = target_10->master_08->class_16;
+        if (c != 0x15 && c != 2 && c != 0x14 && c != 0x16 && c != 0x35)
+            SetCode_5C(4);
+    } else
+        SetCode_5C(3);
+}
+
+// 0x543160 — vtable +0x34: follow target t (kept when already moving to it
+// in state 4/6/7): aim at its position, then vtable +0x1C(1).
+MATCH_FUNC(0x543160)
+int C_vt6287CC_542B40::M_543160(TActUnit* t, float x, float y, float z)
+{
+    if (t) {
+        if (t == target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+            return 1;
+        SetTarget_54(t);
+        x_20 = t->x_38;
+        y_24 = t->y_3c;
+        z_28 = t->z_40;
+        Slot_1C(1);
+        return 1;
+    }
+    return 0;
+}

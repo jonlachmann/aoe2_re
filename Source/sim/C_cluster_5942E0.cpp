@@ -92,22 +92,555 @@ int C_cluster_5942E0::Set_593BD0(int k, int id, int value)
     return res;
 }
 
+// 0x5942E0 — propagate availability: every 0x88 / 0x7C / 0x84 record one
+// of whose requirements (kind 0..3 = table, id) is already in state 3
+// becomes state 3 itself (+0x08, or +0x04 for the last table). Returns 1.
+MATCH_FUNC(0x5942E0)
+int C_cluster_5942E0::Update_5942E0()
+{
+    int i, j;
+    for (i = 0; i < count_8; i++) {
+        S5953D0Rec* r = &arr_c[i];
+        if (!r)
+            continue;
+        for (j = 0; j < r->nReq_28; j++) {
+            switch (r->reqKind_54[j]) {
+            case 0: {
+                S595380Rec* p = Find_595380(r->reqId_2c[j]);
+                if (p && p->f4 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            case 1: {
+                S5953D0Rec* p = Find_5953D0(r->reqId_2c[j]);
+                if (p && p->f8 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            case 2: {
+                S595420* p = Find_595420(r->reqId_2c[j]);
+                if (p && p->f8 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            case 3: {
+                S595470Rec* p = Find_595470(r->reqId_2c[j]);
+                if (p && p->f4 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            }
+        }
+    }
+    for (i = 0; i < count_10; i++) {
+        S595420* r = &arr_14[i];
+        if (!r)
+            continue;
+        for (j = 0; j < r->nReq_20; j++) {
+            switch (r->reqKind_4c[j]) {
+            case 0: {
+                S595380Rec* p = Find_595380(r->reqId_24[j]);
+                if (p && p->f4 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_20;
+                }
+                break;
+            }
+            case 1: {
+                S5953D0Rec* p = Find_5953D0(r->reqId_24[j]);
+                if (p && p->f8 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_20;
+                }
+                break;
+            }
+            case 2: {
+                S595420* p = Find_595420(r->reqId_24[j]);
+                if (p && p->f8 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_20;
+                }
+                break;
+            }
+            case 3: {
+                S595470Rec* p = Find_595470(r->reqId_24[j]);
+                if (p && p->f4 == 3) {
+                    r->f8 = 3;
+                    j = r->nReq_20;
+                }
+                break;
+            }
+            }
+        }
+    }
+    for (i = 0; i < count_18; i++) {
+        S595470Rec* r = &arr_1c[i];
+        if (!r)
+            continue;
+        for (j = 0; j < r->nReq_28; j++) {
+            switch (r->reqKind_54[j]) {
+            case 0: {
+                S595380Rec* p = Find_595380(r->reqId_2c[j]);
+                if (p && p->f4 == 3) {
+                    r->f4 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            case 1: {
+                S5953D0Rec* p = Find_5953D0(r->reqId_2c[j]);
+                if (p && p->f8 == 3) {
+                    r->f4 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            case 2: {
+                S595420* p = Find_595420(r->reqId_2c[j]);
+                if (p && p->f8 == 3) {
+                    r->f4 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            case 3: {
+                S595470Rec* p = Find_595470(r->reqId_2c[j]);
+                if (p && p->f4 == 3) {
+                    r->f4 = 3;
+                    j = r->nReq_28;
+                }
+                break;
+            }
+            }
+        }
+    }
+    return 1;
+}
+
+// 0x594060 — lay out the tech tree: for every 0x90 row run the 0x84, 0x7C,
+// flag and 0x88 link passes. Returns 1.
+MATCH_FUNC(0x594060)
+int C_cluster_5942E0::Layout_594060()
+{
+    for (int i = 0; i < count_0; i++)
+    {
+        S595380Rec* row = &arr_4[i];
+        Links_594790(row);
+        Links_594A60(row);
+        SetFlag_594E70((int)row);
+        Links_594E90(row);
+    }
+    return 1;
+}
+
+// 0x594790 — 0x84-table links of a 0x90 row: every root child gets depth 4
+// and a chain (0x594930), then every child is linked under the row (0x594820).
+MATCH_FUNC(0x594790)
+int C_cluster_5942E0::Links_594790(S595380Rec* row)
+{
+    if (row == 0)
+        return 0;
+    int i;
+    for (i = 0; i < row->count_1c; i++)
+    {
+        int id = row->list_20[i];
+        S595470Rec* r = Find_595470(id);
+        if (r)
+        {
+            *(int*)((char*)r + 8) = 4;
+            Root_594930(r);
+        }
+    }
+    for (i = 0; i < row->count_1c; i++)
+    {
+        int id = row->list_20[i];
+        S595470Rec* r = Find_595470(id);
+        if (r)
+            Link_594820(r, row);
+    }
+    return 1;
+}
+
+// 0x594820 — link a 0x84 record under row: 0 when one of its kind-3
+// requirements belongs to the same row with the same key and +0x0C; else mark
+// it (+0x80 = 1) and propagate depth 1 to its same-+0x0C children (0x594970).
+MATCH_FUNC(0x594820)
+int C_cluster_5942E0::Link_594820(S595470Rec* r, S595380Rec* row)
+{
+    if (r == 0)
+        return 0;
+    if (r->f80 >= 1)
+        return 1;
+    for (int i = 0; i < r->nReq_28; i++)
+    {
+        if (r->reqKind_54[i] == 3)
+        {
+            S595470Rec* q = Find_595470(r->reqId_2c[i]);
+            if (q && M_595500((S5953D0Rec*)q) == row->field_0)
+            {
+                if (M_595560(q) == M_595560(r) && q->fc == r->fc)
+                    return 0;
+            }
+        }
+    }
+    r->f80 = 1;
+    if (r->count_20)
+    {
+        for (int j = 0; j < r->count_20; j++)
+        {
+            int id = r->list_24[j];
+            S595470Rec* q = Find_595470(id);
+            if (q && q->fc == r->fc)
+                Mark_594970(q, row->field_0, 1);
+        }
+    }
+    return 1;
+}
+
+// 0x594930 — start a chain at an unplaced 0x84 record with the next depth.
+MATCH_FUNC(0x594930)
+int C_cluster_5942E0::Root_594930(S595470Rec* r)
+{
+    int result = (int)r;
+    if (!r)
+        return result;
+    if (r->f7c > 0)
+        return 0;
+    Chain_594A10(r, n_28 + 1);
+    n_28++;
+    return 1;
+}
+
+// 0x594970 — recursive depth mark of a 0x84 record whose key matches.
+MATCH_FUNC(0x594970)
+int C_cluster_5942E0::Mark_594970(S595470Rec* r, int key, int depth)
+{
+    if (r == 0)
+        return 0;
+    if (r->f80 >= 1)
+        return 0;
+    if (M_595500((S5953D0Rec*)r) != key)
+        return 0;
+    int d = depth + 1;
+    r->f80 = d;
+    if (r->count_20 <= 0)
+        return 1;
+    for (int i = 0; i < r->count_20; i++)
+    {
+        int id = r->list_24[i];
+        S595470Rec* q = Find_595470(id);
+        if (q)
+            Mark_594970(q, key, d);
+    }
+    return 1;
+}
+
+// 0x594A10 — give an unplaced 0x84 record the chain depth and follow its
+// single child.
+MATCH_FUNC(0x594A10)
+int C_cluster_5942E0::Chain_594A10(S595470Rec* r, int depth)
+{
+    int result = (int)r;
+    if (!r)
+        return result;
+    if (r->f7c > 0)
+        return 0;
+    r->f7c = depth;
+    if (r->count_20 == 1)
+    {
+        int id = r->list_24[0];
+        S595470Rec* c = Find_595470(id);
+        Chain_594A10(c, depth);
+    }
+    return 1;
+}
+
+// 0x594A60 — 0x7C-table links of a 0x90 row (kind 3 when +0x14 >= 0, else 2).
+MATCH_FUNC(0x594A60)
+int C_cluster_5942E0::Links_594A60(S595380Rec* row)
+{
+    if (row == 0)
+        return 0;
+    int i;
+    for (i = 0; i < row->count_14; i++)
+    {
+        int id = row->list_18[i];
+        S595420* r = Find_595420(id);
+        if (r)
+        {
+            if (r->f14 >= 0)
+                r->fc = 3;
+            else
+                r->fc = 2;
+            Root_594C00(r);
+        }
+    }
+    for (i = 0; i < row->count_14; i++)
+    {
+        int id = row->list_18[i];
+        S595420* r = Find_595420(id);
+        if (r)
+            Link_594B00(r, row);
+    }
+    return 1;
+}
+
+// 0x594B00 — 0x7C counterpart of 0x594820 (kind-2 requirements, +0x10 key).
+MATCH_FUNC(0x594B00)
+int C_cluster_5942E0::Link_594B00(S595420* r, S595380Rec* row)
+{
+    if (r == 0)
+        return 0;
+    if (r->f78 >= 1)
+        return 1;
+    for (int i = 0; i < r->nReq_20; i++)
+    {
+        if (r->reqKind_4c[i] == 2)
+        {
+            S595420* q = Find_595420(r->reqId_24[i]);
+            if (q && M_5954C0(q) == row->field_0)
+            {
+                if (M_595540(q) == M_595540(r) && q->f10 == r->f10)
+                    return 0;
+            }
+        }
+    }
+    r->f78 = 1;
+    if (r->count_18)
+    {
+        for (int j = 0; j < r->count_18; j++)
+        {
+            int id = r->list_1c[j];
+            S595420* q = Find_595420(id);
+            if (q->f10 == r->f10)
+                Mark_594C40(q, row->field_0, 1);
+        }
+    }
+    return 1;
+}
+
+// 0x594C00 — 0x7C counterpart of 0x594930.
+MATCH_FUNC(0x594C00)
+int C_cluster_5942E0::Root_594C00(S595420* r)
+{
+    int result = (int)r;
+    if (!r)
+        return result;
+    if (r->f74 > 0)
+        return 0;
+    Chain_594CD0(r, n_28 + 1);
+    n_28++;
+    return 1;
+}
+
+// 0x594C40 — 0x7C counterpart of 0x594970; the original walks on with the
+// found child itself (its loop tests the child's count).
+// WIP: only the count==0 exit differs: the original jumps to the shared
+// loop-exit epilogue, ours (early push ebp needs the two returns) gets its own.
+// One-return forms push ebp late; tried while/for/goto/else variants.
+WIP_FUNC(0x594C40)
+int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
+{
+    if (r == 0)
+        return 0;
+    if (r->f78 >= 1)
+        return 0;
+    if (M_5954C0(r) != key)
+        return 0;
+    int d = depth + 1;
+    r->f78 = d;
+    if (r->count_18 > 0)
+    {
+        int i = 0;
+        do
+        {
+            int id = r->list_1c[i];
+            r = Find_595420(id);
+            if (r)
+                Mark_594C40(r, key, d);
+            i++;
+        } while (r->count_18);
+        return 1;
+    }
+    return 1;
+}
+
+// 0x594CD0 — 0x7C counterpart of 0x594A10.
+MATCH_FUNC(0x594CD0)
+int C_cluster_5942E0::Chain_594CD0(S595420* r, int depth)
+{
+    int result = (int)r;
+    if (!r)
+        return result;
+    if (r->f74 > 0)
+        return 0;
+    r->f74 = depth;
+    if (r->count_18 == 1)
+    {
+        int id = r->list_1c[0];
+        S595420* c = Find_595420(id);
+        Chain_594CD0(c, depth);
+    }
+    return 1;
+}
+
+// 0x594D20 — per 0x90 row j, count the 0x7C and 0x84 children of t that
+// belong to it into t->b7d[j].
+MATCH_FUNC(0x594D20)
+int C_cluster_5942E0::Count_594D20(S5953D0Rec* t)
+{
+    if (t == 0)
+        return 0;
+    for (int j = 0; j < count_0; j++)
+    {
+        S595380Rec* row = &arr_4[j];
+        int a = 0;
+        int b = 0;
+        int i;
+        for (i = 0; i < t->count_18; i++)
+        {
+            int id = t->list_1c[i];
+            S595420* q = Find_595420(id);
+            if (q && M_5954C0(q) == row->field_0)
+                a++;
+        }
+        for (i = 0; i < t->count_20; i++)
+        {
+            int id = t->list_24[i];
+            S595470Rec* q = Find_595470(id);
+            if (q && M_595500((S5953D0Rec*)q) == row->field_0)
+                b++;
+        }
+        t->b7d[j] = a + b;
+    }
+    return 1;
+}
+
+// 0x594E10 — column of a 0x88 record: 6 for id 0x52, 6/7 (civ 11) for id
+// 0x2D, else the largest of its five +0x82 bytes.
+MATCH_FUNC(0x594E10)
+int C_cluster_5942E0::M_594E10(S5953D0Rec* rec)
+{
+    int best = 0;
+    if (rec == 0)
+        return -1;
+    if (rec->field_0 == 0x52)
+        return 6;
+    if (rec->field_0 == 0x2d)
+        return (civ_24 == 11) + 6;
+    for (int i = 0; i < 5; i++)
+    {
+        if (rec->b82[i] > best)
+            best = rec->b82[i];
+    }
+    return best;
+}
+
+// 0x594E90 — 0x88-table links of a 0x90 row: kind 6 for records without
+// prerequisites/children, else 5; count (0x594D20), link (0x594F20), place.
+MATCH_FUNC(0x594E90)
+int C_cluster_5942E0::Links_594E90(S595380Rec* row)
+{
+    if (row == 0)
+        return 0;
+    for (int i = 0; i < row->count_c; i++)
+    {
+        int id = row->list_10[i];
+        S5953D0Rec* t = Find_5953D0(id);
+        if (t)
+        {
+            if (t->count_18 > 0 || t->count_20 > 0 || t->count_10 > 0)
+                t->fc = 5;
+            else
+                t->fc = 6;
+            Count_594D20(t);
+            Link_594F20(t, row);
+            Place_595060(t);
+        }
+    }
+    return 1;
+}
+
+// 0x594F20 — link a 0x88 record under row unless one of its kind-1
+// requirements already belongs to it; then mark its prerequisites.
+MATCH_FUNC(0x594F20)
+int C_cluster_5942E0::Link_594F20(S5953D0Rec* t, S595380Rec* row)
+{
+    if (t == 0)
+        return 0;
+    if (t->b7c < 1)
+    {
+        for (int i = 0; i < t->nReq_28; i++)
+        {
+            if (t->reqKind_54[i] == 1)
+            {
+                S5953D0Rec* q = Find_5953D0(t->reqId_2c[i]);
+                if (q && M_595500(q) == row->field_0)
+                    return 0;
+            }
+        }
+        t->b7c = 1;
+        if (t->count_10)
+        {
+            for (int j = 0; j < t->count_10; j++)
+            {
+                int id = t->list_14[j];
+                S5953D0Rec* q = Find_5953D0(id);
+                Mark_594FC0(q, row->field_0, 1);
+            }
+        }
+    }
+    return 1;
+}
+
+// 0x594FC0 — recursive depth mark of a 0x88 record whose key matches.
+MATCH_FUNC(0x594FC0)
+int C_cluster_5942E0::Mark_594FC0(S5953D0Rec* t, int key, int depth)
+{
+    if (t == 0)
+        return 0;
+    if (t->b7c >= 1)
+        return 0;
+    if (M_595500(t) != key)
+        return 0;
+    t->b7c = (unsigned char)(depth + 1);
+    if (t->count_10 <= 0)
+        return 1;
+    for (int i = 0; i < t->count_10; i++)
+    {
+        int id = t->list_14[i];
+        S5953D0Rec* q = Find_5953D0(id);
+        if (q)
+            Mark_594FC0(q, key, depth + 1);
+    }
+    return 1;
+}
+
 // 0x595380 — scan the 0x90-stride table at +0x04 (count byte +0x00) for the
 // entry whose first dword equals a1; return that entry or 0.
-// WIP: same register-rotation plateau as 595420 below.
+// WIP: with the res/break shape everything matches except that the
+// original keeps the not-found result 0 in its own callee-saved register
+// (xor ebp,ebp ... mov eax,ebp; push/pop ebp) where VC6 here folds it into
+// eax. Tried early return &base[i], base/i locals.
 WIP_FUNC(0x595380)
 S595380Rec* C_cluster_5942E0::Find_595380(int a1)
 {
     S595380Rec* res = 0;
     int n = count_0;
-    int i = 0;
-    if (n > 0)
+    for (int i = 0; i < n; i++)
     {
-        S595380Rec* base = arr_4;
-        for (; i < n; i++)
+        if (arr_4[i].field_0 == a1)
         {
-            if (base[i].field_0 == a1)
-                return &base[i];
+            res = &arr_4[i];
+            break;
         }
     }
     return res;
@@ -174,6 +707,61 @@ S595420* C_cluster_5942E0::Find_595420(int a1)
         if (arr_14[i].field_0 == a1)
             return &arr_14[i];
         i++;
+    }
+    return res;
+}
+
+// 0x5954C0 — key of a 0x7C record: the id of its first kind-0 requirement,
+// -1 when none.
+MATCH_FUNC(0x5954C0)
+int C_cluster_5942E0::M_5954C0(S595420* rec)
+{
+    if (rec)
+    {
+        int n = rec->nReq_20;
+        for (int i = 0; i < n; i++)
+        {
+            if (rec->reqKind_4c[i] == 0)
+                return rec->reqId_24[i];
+        }
+    }
+    return -1;
+}
+
+// 0x595500 — key of a 0x88 (or 0x84) record: the id of its first kind-0
+// requirement, -1 when none.
+MATCH_FUNC(0x595500)
+int C_cluster_5942E0::M_595500(S5953D0Rec* rec)
+{
+    if (rec)
+    {
+        int n = rec->nReq_28;
+        for (int i = 0; i < n; i++)
+        {
+            if (rec->reqKind_54[i] == 0)
+                return rec->reqId_2c[i];
+        }
+    }
+    return -1;
+}
+
+// 0x595580 — id of the first kind-1 requirement of a 0x88 record, -1 when
+// none (or no record).
+MATCH_FUNC(0x595580)
+int C_cluster_5942E0::M_595580(S5953D0Rec* rec)
+{
+    int res = -1;
+    if (rec == 0)
+        return -1;
+    int i = 0;
+    int n = rec->nReq_28;
+    for (; i < n; i++)
+    {
+        if (rec->reqKind_54[i] == 1)
+        {
+            res = rec->reqId_2c[i];
+            break;
+        }
     }
     return res;
 }

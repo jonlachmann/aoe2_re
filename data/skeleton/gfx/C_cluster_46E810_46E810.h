@@ -6,6 +6,6 @@
 
 class C_cluster_46E810 {
 public:
-    void method_000();  // sub_46E810 [lifted]
+    void method_000();  // sub_46E810 [matched] — Source/gfx/C_vt620A64.cpp
     void method_001();  // sub_46FA60 [lifted]
 };

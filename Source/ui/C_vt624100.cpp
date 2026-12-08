@@ -1,6 +1,7 @@
 #include "C_vt624100.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
+#include "ui/C_cluster_49F630.hpp"
 
 // 0x4D3C60 — the aftermath screen constructor ("Aftermath Screen", vtable
 // 0x624100). Written as the ctor of an address-suffixed view over a local
@@ -118,5 +119,77 @@ Sd4D3E50* Sd4D3E50::D_4D3E50(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x4D3E70 — aftermath screen destructor: delete the four child panels
+// through their virtual deleting dtors, then the screen base dtor 0x4B9B50.
+class P4D3E70 {
+public:
+    virtual ~P4D3E70();
+};
+class B4D3E70 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4D3E70();                   // 0x4B9B50
+    char pad_04[0x7e4 - 4];
+};
+class C_vt624100_4D3E70 : public B4D3E70 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt624100_4D3E70();
+    P4D3E70* field_7e4;           // +0x7E4
+    P4D3E70* field_7e8;           // +0x7E8
+    P4D3E70* field_7ec;           // +0x7EC
+    P4D3E70* field_7f0;           // +0x7F0
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D3E70)
+C_vt624100_4D3E70::~C_vt624100_4D3E70()
+{
+    if (field_7e4)
+        delete field_7e4;
+    if (field_7e8)
+        delete field_7e8;
+    if (field_7ec)
+        delete field_7ec;
+    if (field_7f0)
+        delete field_7f0;
+}
+#endif
+
+// 0x4D3F00 — slot +0x4C (idle): make sure the app is active, then the
+// panel base tick 0x4A1160.
+class S4D3F00 {
+public:
+    int M_4A1160();
+    int M_4D3F00();
+};
+MATCH_FUNC(0x4D3F00)
+int S4D3F00::M_4D3F00()
+{
+    if (!g_6645c4->field_200)
+        g_6645c4->Hook_421EC0();
+    return M_4A1160();
+}
+
+// 0x4D3F30 — slot +0xC4 (child notify): the continue button returns to the
+// achievements screen and drops this one.
+class S4D3F30 {
+public:
+    int M_4A6360(void* who, int code, int a3, int a4);
+    int M_4D3F30(void* who, int code, int a3, int a4);
+    char pad_00[0x7f0];
+    void* field_7f0;              // +0x7F0 continue button
+};
+MATCH_FUNC(0x4D3F30)
+int S4D3F30::M_4D3F30(void* who, int code, int a3, int a4)
+{
+    if (code == 1 && who == field_7f0)
+    {
+        g_66EA48.M_49F770("Achievements Screen", 0);
+        g_66EA48.M_49F960("Aftermath Screen");
+        return 1;
+    }
+    return M_4A6360(who, code, a3, a4);
 }
 

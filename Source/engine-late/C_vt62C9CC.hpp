@@ -63,6 +63,12 @@ public:
     void InitGaia_5C9710();                              // slot +0x60
     void InitPlayers_5C9900(struct TWorldPlayerSetup* setup); // slot +0x68
     void InitScripts_5C9A50();
+    void New29C_5C8B30(int a1);                          // new the 0x2C +0x29C object (0x592110)
+    void Checksum_5C9B20(char* name);                    // xor the file's dwords into +0x08
+    int SimQuery_5CD1A0(int a1);                         // sim +0x68 0x58E1A0(current player, a1)
+    void GetRate_5CE1C0(unsigned char kind, float* out);
+    int GetLimit_5CE640(unsigned char kind);
+    int HasEntry_5CE6E0(int player, int index, unsigned char a, unsigned char b);
     void ClearFootprint_5C9E10(short player, short type, float x, float y, char force);
     void Shutdown_5CA1C0();                              // slot +0xCC
     void WriteStatus_5C88A0(void* f, int full);          // slot +0xB0

@@ -6,9 +6,9 @@
 
 class C_global_7409EC {
 public:
-    void method_000();  // sub_54E260 [lifted]
+    void method_000();  // sub_54E260 [matched] — Source/sim/C_global_7409EC.cpp
     void method_001();  // sub_54F050 [matched] — Source/sim/C_global_7409EC.cpp
-    void method_002();  // sub_54F100 [lifted]
-    void method_003();  // sub_54F180 [lifted]
-    void method_004();  // sub_54F380 [lifted]
+    void method_002();  // sub_54F100 [matched] — Source/sim/C_global_7409EC.cpp
+    void method_003();  // sub_54F180 [matched] — Source/sim/C_global_7409EC.cpp
+    void method_004();  // sub_54F380 [matched] — Source/sim/C_global_7409EC.cpp
 };

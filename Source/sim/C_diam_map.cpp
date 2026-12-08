@@ -654,3 +654,31 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
     }
 #endif
 }
+
+// 0x5C4B20 / 0x5C4B90 — mouse down on the map: in game modes 4..7 try the
+// map click (0x5C4C00, 1 = left / 0 = right), else the base handler.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C4B20)
+int C_diam_map::LeftDown_5C4B20(int a1, int a2, int a3, int a4)
+{
+    int mode = g_6645c4->field_1D8;
+    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
+        return 0;
+    int r = Click_5C4C00(1, a1, a2, a3, a4);
+    if (r)
+        return r;
+    return Base_5DE9E0(a1, a2, a3, a4);
+}
+
+MATCH_FUNC(0x5C4B90)
+int C_diam_map::RightDown_5C4B90(int a1, int a2, int a3, int a4)
+{
+    int mode = g_6645c4->field_1D8;
+    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
+        return 0;
+    int r = Click_5C4C00(0, a1, a2, a3, a4);
+    if (r)
+        return r;
+    return Base_5DEB80(a1, a2, a3, a4);
+}
+#endif

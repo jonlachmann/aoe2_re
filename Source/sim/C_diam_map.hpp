@@ -340,4 +340,9 @@ public:
     void M_5C47E0(DmObj* obj, unsigned char color, int c2, int c3);
     void DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag);
     void DrawObjects_5C3730();    // "diam_map::draw_objects"
+    int Click_5C4C00(int left, int a1, int a2, int a3, int a4); // 0x5C4C00
+    int Base_5DE9E0(int a1, int a2, int a3, int a4);   // base left-click
+    int Base_5DEB80(int a1, int a2, int a3, int a4);   // base right-click
+    int LeftDown_5C4B20(int a1, int a2, int a3, int a4);
+    int RightDown_5C4B90(int a1, int a2, int a3, int a4);
 };

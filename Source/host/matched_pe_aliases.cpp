@@ -323,3 +323,9 @@ void sub_4EE210()
 void sub_4654D0()
 { Init_4654D0(); }
 
+// 0x5EA410: linker-folded `xor eax,eax; ret 4`, called by 0x521870 on the
+// sound manager.
+#include "sim/C_cluster_520CE0.hpp"
+int C_cluster_520CE0::Stub_5EA410(int)
+{ return 0; }
+

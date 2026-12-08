@@ -51,7 +51,9 @@ public:
     C_cluster_524360* Init_524360(C_vt62D238* w);
     void FreeBlocks_5243A0();
     void Grow_5243D0();           // 0x5243D0 add 100 free nodes
-    void Add_524420(class C_cluster_525610* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6);
+    T524Node* Add_524420(class C_cluster_525610* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6);
+    T524Node* AddId_524690(int id, float x, float y, int a3, int a4, unsigned char flags, int a6);
+    void Place_524C10(T524Node* n); // 0x524C10 screen offset / owner chain
     void Remove_5246F0(T524Node* n);
     void Draw_524810(T524Node* n, int x, int y, class TDrawArea* area, unsigned char vis);
     void Tick_5248F0();

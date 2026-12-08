@@ -33,15 +33,23 @@ public:
     void Vt_599880(int p1, int p2, int p3, int p4);
     bool M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
     bool M_5998F0(int a1, int a2, int a3, int a4);
+    bool M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6);
+    bool Free_59AF30(int x, int y);
+    void Dry_59B020(int x0, int y0, int x1, int y1);
+    bool M_59B730(int x0, int y0, int x1, int y1, int a5);
+    bool M_59B780(int x0, int y0, int x1, int y1, char kind);
     bool M_59A080(int a1, int a2, int a3, int a4);
-    int M_59A0C0(S59A0Rect r, int a5, int a6);
+    int M_59A0C0(int x, int y, S59A0Rect r);
     void M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, float a9, int a10);
-    int* M_599FD0(int* out, S599FD0Item* item);
+    S59A0Rect M_599FD0(S599FD0Item* item);
     S599FD0Item* M_599E60(int a1, int a2);
     void M_59A240(int x, int y, int dir);
     int M_59A3B0(int dir);
+    void M_59A8C0(int x, int y);
     char M_59A9B0(int a1, int a2, int a3, int a4);
     int M_59A3D0(int a1, int a2, int a3, int a4, int a5);
     bool M_59AB70(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Generate_5995D0(int w, int h, char* name, int players);
+    void Shore_59AC20(int x0, int y0, int x1, int y1, int terrain);
 };

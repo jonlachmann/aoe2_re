@@ -7,4 +7,5 @@
 class C_vt62A1AC {
 public:
     int M_586070(int v);
+    int Keeps_588C00(int cls);      // slot 20
 };

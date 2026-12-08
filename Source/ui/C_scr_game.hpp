@@ -13,6 +13,7 @@
 #define VS4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 
 struct SRec1224;
+class SGOverlay_11A0 { public: void M_4CD0F0(int a1, int a2); };   // C_vt623C5C
 
 struct SGPlayer {
     char pad_00[0x74];
@@ -147,6 +148,7 @@ public:
     int f200;                     // +0x200 (0x4E0110)
     char pad_204[0x214 - 0x204];
     char f214;                    // +0x214 map shown
+    char f215;                    // +0x215 (0x4E84C0)
 };
 
 class SGPnl {
@@ -160,7 +162,7 @@ public:
     VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11) VS4(s12) virtual void sx3c();
     virtual void V_F4(int a);
     virtual void V_F8(int a);
-    virtual void sfc();
+    virtual void V_FC(char* text, int a);
     virtual void s100();
     virtual void V_104();
     virtual void V_108(char* text, int id, int flag);
@@ -190,10 +192,14 @@ public:
     void M_5C47C0(int v);
     void M_5C53B0();
     void M_5A7920(int a);
+    void M_5E2850();
+    char* M_4BD490();
     unsigned char Get_5A7940();
     char pad_04[0x38 - 4];
     int f38;                      // +0x38
-    char pad_3c[0xf8 - 0x3c];
+    char pad_3c[0x6c - 0x3c];
+    int f6c;                      // +0x6C active
+    char pad_70[0xf8 - 0x70];
     void* field_f8;               // +0xF8 child panel
     void* field_fc;               // +0xFC
     void* field_100;              // +0x100 row owner
@@ -256,6 +262,9 @@ public:
     void M_4E40D0();
     void SetPlayer_4DF230(int unused, int id);
     void M_4DF1A0(int a, int b);
+    void M_4E8560();
+    void M_4DF990();
+    void M_4E8020();
     void Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
                     unsigned char d, unsigned char e, unsigned char f);
     void M_4DF6B0();
@@ -280,8 +289,21 @@ public:
     void M_4E1060();
     void M_4E0A40();
     int Draw_4DB5A0();
+    void ShowPause_4DB790(int show, char* who);
+    void SetChatText_4DF8F0(int a1, char* text);
+    void SetStatus_4DF960(int a1, char* a2, int a3, int a4);
+    short Index_4DFC90(unsigned char c);
     void Tick_4DB890();
     int HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp);
+    int M_4A3370(char a1, int a2, int a3, int a4, int a5);
+    int Mouse_4DC330(char a1, int a2, int a3, int a4, int a5);
+    int MouseUp_4DC3A0(int button, int x, int y, int ctrl, int shift);
+    int Wheel_4DC3D0(int a1, int a2, int a3);
+    void ShowChat_4DC7D0();
+    void HideChat_4DC820();
+    void Sound_4DCB10(int a1, int a2);
+    void SetMessage_4DCB30(char* text, int a2, int secs, int idx);
+    void ClearMessage_4DCBD0(int idx);
     int M_4A0CD0(int hwnd, unsigned msg, unsigned wp, int lp);
     void M_4A5E50(int str, const char* name, int a, int b);
     void M_4E36B0();
@@ -293,6 +315,8 @@ public:
     char* GetString_4A2180(int id);
     int TypeName_4DFCC0(int id, int type, char* out);
     int SetButton_4DFDB0(C_tpnl_btn* btn, int a2, int type, int a4, char* text, int id);
+    short Button_4DFF50(int a1, short idx, int frame, int type, int id, int a6, int a7,
+                        int a8, int color, char* text, char* text2, int a12);
     void M_4E45B0();
     void Flash_4E6480();
     void M_4E6430();
@@ -300,6 +324,22 @@ public:
     void Draw_4E1AC0();
     void SetActive_514410(int a);
     void M_4E3020();
+    void M_4E6070(int mode);
+    void M_4E7EC0();
+    void TechTree_4E80B0();
+    void M_4E6520();
+    void M_4E65D0();
+    void M_4E84C0(char on);
+    int M_4E8510();
+    void M_4A6240();
+    void SetMode_4E3F50(char mode);
+    void M_4E6160(int a1);
+    void M_4E61F0();
+    void M_4E2A30();
+    void M_4E3440();
+    void M_4E3CD0();
+    int M_4E4510();
+    void M_4E4570();
     void M_4E4140();
     void Layout_4E45C0(int show, int width, int height);
     void M_4E29E0();
@@ -373,7 +413,9 @@ public:
     int f78;                      // +0x78
     char pad_7c[0x84 - 0x7c];
     int drawing_84;               // +0x84
-    char pad_88[0x82c - 0x88];
+    char pad_88[0x470 - 0x88];
+    unsigned char f470;           // +0x470 modal (0x4E2C00)
+    char pad_471[0x82c - 0x471];
     int mode_82c;                 // +0x82C map mode (0x4E34C0)
     int arr_830[250];             // +0x830 reset table (1000 bytes)
     int field_c18;                // +0xC18
@@ -414,7 +456,7 @@ public:
     char pad_112c[0x1130 - 0x112c];
     SGPnl* pnl_1130;          // +0x1130
     SGPnl* pnl_1134;          // +0x1134
-    char pad_1138[0x113c - 0x1138];
+    SGPnl* pnl_1138;          // +0x1138 (0x4E84C0)
     SGPnl* pnl_113c[10];      // +0x113C player score rows (0x4E0110)
     SGPnl* pnl_1164;
     SGPnl* pnl_1168;
@@ -422,7 +464,8 @@ public:
     SGPnl* pnl_1170;
     SGPnl* pnl_1174;
     SGPnl* pnl_1178;
-    char pad_117c[0x11a4 - 0x117c];
+    char pad_117c[0x11a0 - 0x117c];
+    SGOverlay_11A0* ovl_11a0;     // +0x11A0 (0x4DF1A0)
     SGPnl* pnl_11a4;          // +0x11A4 (0x4DF830 age/attr label)
     SGPnl* pnl_11a8;          // +0x11A8
     SGPnl* pnl_11ac;          // +0x11AC (0x4E30C0)

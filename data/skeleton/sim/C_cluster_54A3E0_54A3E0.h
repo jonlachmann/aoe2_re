@@ -6,7 +6,7 @@
 
 class C_cluster_54A3E0 {
 public:
-    void method_000();  // sub_54A3E0 [lifted]
+    void method_000();  // sub_54A3E0 [wip] — Source/sim/C_cluster_54A3E0.cpp
     void method_001();  // sub_54A430 [matched] — Source/sim/C_cluster_54A3E0.cpp
     void method_002();  // sub_54A450 [matched] — Source/sim/C_cluster_54A3E0.cpp
 };

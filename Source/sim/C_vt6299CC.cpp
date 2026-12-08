@@ -37,6 +37,66 @@ Sd56AC10* Sd56AC10::D_56AC10(int flags)
     return this;
 }
 
+// 0x56AFA0 — destructor: the nine member subsystems in reverse order, then
+// the 0x61D5A8 base (0x410B20). Written as an address-suffixed view so the
+// vptr and EH-state stores are compiler-emitted.
+#ifndef MATCHED_NATIVE
+class B56AFA0 {
+public:
+    virtual void v00();
+    ~B56AFA0();                    // 0x410B20
+    char pad_04[0x104 - 4];
+};
+struct M104_56AFA0 { ~M104_56AFA0(); char pad[0x1030 - 0x104]; };     // 0x54FE50
+struct M1030_56AFA0 { ~M1030_56AFA0(); char pad[0x1348 - 0x1030]; };  // 0x550980
+struct M1348_56AFA0 { ~M1348_56AFA0(); char pad[0x1498 - 0x1348]; };  // 0x40CBA0
+struct M1498_56AFA0 { ~M1498_56AFA0(); char pad[0x1658 - 0x1498]; };  // 0x40D640
+struct M1658_56AFA0 { ~M1658_56AFA0(); char pad[0x3720 - 0x1658]; };  // 0x55CD10
+struct M3720_56AFA0 { ~M3720_56AFA0(); char pad[0x3818 - 0x3720]; };  // 0x56C4F0
+struct M3818_56AFA0 { ~M3818_56AFA0(); char pad[0x40e4 - 0x3818]; };  // 0x56E4F0
+struct M40E4_56AFA0 { ~M40E4_56AFA0(); char pad[0x5184 - 0x40e4]; };  // 0x573360
+struct M5184_56AFA0 { ~M5184_56AFA0(); char pad[4]; };                // 0x411C00
+class C_vt6299CC_56AFA0 : public B56AFA0 {
+public:
+    virtual void v00();
+    ~C_vt6299CC_56AFA0();
+    M104_56AFA0 m104;
+    M1030_56AFA0 m1030;
+    M1348_56AFA0 m1348;
+    M1498_56AFA0 m1498;
+    M1658_56AFA0 m1658;
+    M3720_56AFA0 m3720;
+    M3818_56AFA0 m3818;
+    M40E4_56AFA0 m40e4;
+    M5184_56AFA0 m5184;
+};
+MATCH_FUNC(0x56AFA0)
+C_vt6299CC_56AFA0::~C_vt6299CC_56AFA0()
+{
+}
+#endif
+
+// 0x56B080 — vtable slot +0x08: forward to each member subsystem's slot +0x08,
+// then the base (0x408650, empty).
+class Sub56B080 { public: virtual void v00(); virtual void v04(); virtual void V08(int a); };
+class T408650 { public: void Nop_408650(int a); };
+MATCH_FUNC(0x56B080)
+void C_vt6299CC::Slot08_56B080(int a)
+{
+#ifndef MATCHED_NATIVE
+    ((Sub56B080*)((char*)this + 0x104))->V08(a);
+    ((Sub56B080*)((char*)this + 0x1030))->V08(a);
+    ((Sub56B080*)((char*)this + 0x1348))->V08(a);
+    ((Sub56B080*)((char*)this + 0x1498))->V08(a);
+    ((Sub56B080*)((char*)this + 0x1658))->V08(a);
+    ((Sub56B080*)((char*)this + 0x3720))->V08(a);
+    ((Sub56B080*)((char*)this + 0x3818))->V08(a);
+    ((Sub56B080*)((char*)this + 0x40e4))->V08(a);
+    ((Sub56B080*)((char*)this + 0x5184))->V08(a);
+    ((T408650*)this)->Nop_408650(a);
+#endif
+}
+
 // 0x56B130 — vtable slot +0x30: periodic diplomacy/tribute update (initial
 // diplomacy log + resource presets once, tribute/alliance setup after 10000 ms,
 // timed alliance reset via +0x40E4 settings 0xD9/0x68).
@@ -361,6 +421,53 @@ int C_vt6299CC::Update_56B130(int arg)
 #undef player_f0
 #undef FIELD
 
+// 0x56B990 — vtable slot +0x3C: save the base, every member subsystem (slot
+// +0x3C; the +0x1658 one directly, 0x55D920), the +0x5284 settings and the
+// ten +0x52D4 target slots.
+class Sub56B990 {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void V3C(int fd);     // +0x3C
+};
+class T410BA0 { public: void Save_410BA0(int fd); };
+class T55D920 { public: void Save_55D920(int fd); };
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+MATCH_FUNC(0x56B990)
+int C_vt6299CC::Save_56B990(int fd)
+{
+#ifndef MATCHED_NATIVE
+    ((T410BA0*)this)->Save_410BA0(fd);
+    ((Sub56B990*)((char*)this + 0x104))->V3C(fd);
+    ((Sub56B990*)((char*)this + 0x1030))->V3C(fd);
+    ((Sub56B990*)((char*)this + 0x1348))->V3C(fd);
+    ((Sub56B990*)((char*)this + 0x1498))->V3C(fd);
+    ((T55D920*)((char*)this + 0x1658))->Save_55D920(fd);
+    ((Sub56B990*)((char*)this + 0x3720))->V3C(fd);
+    ((Sub56B990*)((char*)this + 0x3818))->V3C(fd);
+    ((Sub56B990*)((char*)this + 0x40e4))->V3C(fd);
+    ((Sub56B990*)((char*)this + 0x5184))->V3C(fd);
+    sub_4BEBD0(fd, (char*)this + 0x5284, 4);
+    sub_4BEBD0(fd, (char*)this + 0x5288, 4);
+    sub_4BEBD0(fd, (char*)this + 0x528c, 4);
+    sub_4BEBD0(fd, (char*)this + 0x5290, 4);
+    sub_4BEBD0(fd, (char*)this + 0x5294, 4);
+    sub_4BEBD0(fd, (char*)this + 0x5298, 4);
+    sub_4BEBD0(fd, (char*)this + 0x529c, 4);
+    sub_4BEBD0(fd, (char*)this + 0x52a0, 4);
+    sub_4BEBD0(fd, (char*)this + 0x52a4, 4);
+    sub_4BEBD0(fd, (char*)this + 0x52a8, 4);
+    sub_4BEBD0(fd, (char*)this + 0x52ac, 4);
+    sub_4BEBD0(fd, (char*)this + 0x52b0, 0x24);
+    int* slots = (int*)((char*)this + 0x52d4);
+    for (int i = 0; i < 10; i++)
+        sub_4BEBD0(fd, &slots[i], 4);
+#endif
+    return 1;
+}
+
 // The 0x56BB10..0x56BCD0 bodies use the C_vt61D5A8 base (id list at +0xF4,
 // world at +0xF0, 0x410CC0/0x410DA0/0x410F20).
 #include "app/C_vt61D5A8.hpp"
@@ -417,6 +524,42 @@ int C_vt6299CC::Remove_56BB50(int obj)
     return ((C_vt61D5A8*)this)->M_410DA0(obj);
 }
 
+// 0x56BB90 — vtable slot +0x4C: AI group of a unit type (0x25A.. ids),
+// else the base 0x4111C0.
+class T4111C0 { public: int M_4111C0(int type); };
+MATCH_FUNC(0x56BB90)
+int C_vt6299CC::Group_56BB90(int type)
+{
+    switch (type) {
+    case 0x25a: case 0x25d: case 0x261: case 0x265: case 0x278:
+        return 4;
+    case 0x26b: case 0x26c:
+        return 3;
+    }
+    return ((T4111C0*)this)->M_4111C0(type);
+}
+
+// 0x56BC00 — vtable slot +0x50: is object id of the group slot +0x4C gives a?
+class V56BC00 {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48();
+    virtual int V4C(int a);       // +0x4C
+};
+MATCH_FUNC(0x56BC00)
+int C_vt6299CC::IsGroup_56BC00(int id, int a)
+{
+#ifndef MATCHED_NATIVE
+    C_vt61D5A8_Obj* o = ((C_vt61D5A8*)this)->Get_410F20(id);
+    if (o && o->type_8->f16 == ((V56BC00*)this)->V4C(a))
+        return 1;
+#endif
+    return 0;
+}
+
 class T579600 {
 public:
     int Get_579600(int index);
@@ -426,6 +569,21 @@ MATCH_FUNC(0x56BC40)
 void C_vt6299CC::Wrap_56BC40(int arg)
 {
     ((T579600*)((char*)this + 0x40e4))->Get_579600(arg);
+}
+
+// 0x56BC60 — whether object id exists and is not of a non-military class
+// (3, 5, 7, 8, 0xE-0x10, 0x1B, 0x1E-0x21).
+MATCH_FUNC(0x56BC60)
+int C_vt6299CC::IsMilitary_56BC60(int id)
+{
+    C_vt61D5A8_Obj* o = ((C_vt61D5A8*)this)->Get_410F20(id);
+    if (!o)
+        return 0;
+    short c = o->type_8->f16;
+    if (c == 3 || c == 0x1b || c == 0x1e || c == 0x1f || c == 5 || c == 0x21 || c == 7
+        || c == 8 || c == 0x20 || c == 0x10 || c == 0xe || c == 0xf)
+        return 0;
+    return 1;
 }
 
 // 0x56BCD0 — re-add every listed object to the +0x104 table; type 0x6D

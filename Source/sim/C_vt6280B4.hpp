@@ -161,7 +161,7 @@ public:
     virtual unsigned char Update_53CF70();        // +0x28
     virtual int Reset_53D750();                   // +0x2C
     virtual int SetTarget_53D790(T6280B4Target* t, float x, float y, float z); // +0x30
-    virtual void slot_13();
+    virtual int SetTarget_53D7F0(T6280B4Target* t, float x, float y, float z); // +0x34
     virtual void slot_14();
     virtual void slot_15();
     virtual void slot_16();

@@ -7,6 +7,6 @@
 class C_cluster_409F50 {
 public:
     void method_000();  // sub_409F50 [matched] — Source/app/C_vt61D320.cpp
-    void method_001();  // sub_40A190 [lifted]
+    void method_001();  // sub_40A190 [matched] — Source/app/C_vt61D324.cpp
     void method_002();  // sub_40B4F0 [matched] — Source/app/C_vt61D380.cpp
 };

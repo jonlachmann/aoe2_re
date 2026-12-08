@@ -105,11 +105,253 @@ TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, int a2, int a3, int load)
 }
 #endif
 
+#ifndef MATCHED_NATIVE
+// 0x597AB0 / 0x597B30 — type-70 text-read and table-load ctors (vtable
+// 0x62B198): type-50 ctor 0x474E00 / 0x474E80 with 0 as the EH base, the
+// literal vtable store, then the type-70 read 0x597FC0 / load 0x5981A0.
+class T70CtorCalls {
+public:
+    void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
+    void TblCtor50(int fd, void** tbl, int a3, int a4, int ld);
+    int Read_597FC0(void* f, int a2, int a3, int a4);
+    int Load_5981A0(int fd, void** tbl, int a3, int a4);
+};
+class TMasterReadBase50s {
+public:
+    TMasterReadBase50s(void* f, int a2, int a3, int a4) { ((T70CtorCalls*)this)->ReadCtor50(f, a2, a3, a4, 0); }
+    ~TMasterReadBase50s();
+};
+TMasterReadBase50s::~TMasterReadBase50s() {}
+class TMasterRead70_597AB0 : public TMasterReadBase50s {
+public:
+    TMasterRead70_597AB0(void* f, int a2, int a3, int a4, int rd);
+};
+MATCH_FUNC(0x597AB0)
+TMasterRead70_597AB0::TMasterRead70_597AB0(void* f, int a2, int a3, int a4, int rd)
+    : TMasterReadBase50s(f, a2, a3, a4)
+{
+    *(int*)this = 0x62b198;
+    if (rd)
+        ((T70CtorCalls*)this)->Read_597FC0(f, a2, a3, a4);
+}
+class TMasterTblBase50s {
+public:
+    TMasterTblBase50s(int fd, void** tbl, int a3, int a4) { ((T70CtorCalls*)this)->TblCtor50(fd, tbl, a3, a4, 0); }
+    ~TMasterTblBase50s();
+};
+TMasterTblBase50s::~TMasterTblBase50s() {}
+class TMasterTbl70_597B30 : public TMasterTblBase50s {
+public:
+    TMasterTbl70_597B30(int fd, void** tbl, int a3, int a4, int ld);
+};
+MATCH_FUNC(0x597B30)
+TMasterTbl70_597B30::TMasterTbl70_597B30(int fd, void** tbl, int a3, int a4, int ld)
+    : TMasterTblBase50s(fd, tbl, a3, a4)
+{
+    *(int*)this = 0x62b198;
+    if (ld)
+        ((T70CtorCalls*)this)->Load_5981A0(fd, tbl, a3, a4);
+}
+#endif
+
+// 0x597FC0 — text-read the type-70 combat block after the base read 0x475450,
+// then derive +0x184 / +0x15C as the largest type-3 / type-4 entry of the
+// base's (type, value) list at +0x124 (count +0x122).
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
+class T475450Calls {
+public:
+    int Read_475450(void* f, int a2, int a3, int a4);
+    int Load_475720(int fd, void** tbl, int a3, int a4);
+};
+MATCH_FUNC(0x597FC0)
+int C_vt62B198::Read_597FC0(void* f, int a2, int a3, int a4)
+{
+#ifndef MATCHED_NATIVE
+    short c182;
+    short c190;
+    int b1b0;
+    short flag;
+    short idx;
+    ((T475450Calls*)this)->Read_475450(f, a2, a3, a4);
+    type_4 = 0x46;
+    int i;
+    for (i = 0; i < 3; i++) {
+        fscanf_5FE1FC(f, "%hd %hd %hd", &ent_16c[i].type, &ent_16c[i].val, &a4);
+        ent_16c[i].on = (char)a4;
+    }
+    fscanf_5FE1FC(f, "%hd %hd %hd %f %f %hd %f %hd %f %f %f %d %d %d %d %d",
+                  &f17e, &f180, &c182, &f188, &f18c, &c190, &f194, &f198, &f19c, &f1a0,
+                  &f1a4, &f1a8, &f1ac, &b1b0, &flag, &idx);
+    if (flag == 1)
+        f1b1 = 1;
+    else
+        f1b1 = 0;
+    if (b1b0 < 0)
+        f1b0 = 0;
+    else
+        f1b0 = (char)b1b0;
+    f1b0 = 0;
+    f1b4 = idx >= 0 ? ((char**)a2)[idx] : 0;
+    f182 = (char)c182;
+    f190 = (char)c190;
+    f184 = -1;
+    if (f124) {
+        for (i = 0; i < f122; i++) {
+            if (f124[i].type == 3 && f124[i].val > f184)
+                f184 = f124[i].val;
+        }
+    }
+    if (f184 == -1)
+        f184 = f120;
+    f15c = 0;
+    if (f124) {
+        for (i = 0; i < f122; i++) {
+            if (f124[i].type == 4 && f124[i].val > f15c)
+                f15c = f124[i].val;
+        }
+    }
+    return 1;
+#else
+    return 1;
+#endif
+}
+
+// 0x5981A0 — table-load: base load 0x475720, then copy the combat block from
+// the template tbl[+0x12] when present, then read the entries, +0x17E, +0x194
+// and (version >= 11.49) the byte +0x198.
+extern float g_6611fc;
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+MATCH_FUNC(0x5981A0)
+int C_vt62B198::Load_5981A0(int fd, void** tbl, int a3, int a4)
+{
+    ((T475450Calls*)this)->Load_475720(fd, tbl, a3, a4);
+    C_vt62B198* src = (C_vt62B198*)tbl[*(short*)((char*)this + 0x12)];
+    type_4 = 0x46;
+    if (src) {
+        for (int i = 0; i < 3; i++)
+            ent_16c[i] = src->ent_16c[i];
+        f17e = src->f17e;
+        f180 = src->f180;
+        f182 = src->f182;
+        f184 = src->f184;
+        f188 = src->f188;
+        f18c = src->f18c;
+        f190 = src->f190;
+        f194 = src->f194;
+        f198 = src->f198;
+        f19c = src->f19c;
+        f1a0 = src->f1a0;
+        f1a4 = src->f1a4;
+        f1a8 = src->f1a8;
+        f1ac = src->f1ac;
+        f1b0 = src->f1b0;
+        f1b1 = src->f1b1;
+        f1b4 = src->f1b4;
+    }
+    for (int j = 0; j < 3; j++)
+        sub_4BE980(fd, (char*)&ent_16c[j], 6);
+    sub_4BE980(fd, (char*)&f17e, 2);
+    sub_4BE980(fd, (char*)&f194, 4);
+    if (g_6611fc >= 11.49f)
+        sub_4BE980(fd, &f198, 1);
+    return 1;
+}
+
 MATCH_FUNC(0x598350)
 void C_vt62B198::Init_598350()
 {
     *(int*)((char*)this) = 0x62b198;
     ((T475980*)this)->Init_475980();
+}
+
+// 0x5983B0 — copy the type-70 combat block from src after the base copy 0x475B10.
+class T475B10Calls {
+public:
+    void Update_475B10(void* src);
+};
+MATCH_FUNC(0x5983B0)
+void C_vt62B198::Copy_5983B0(C_vt62B198* src)
+{
+    ((T475B10Calls*)this)->Update_475B10(src);
+    for (int i = 0; i < 3; i++)
+        ent_16c[i] = src->ent_16c[i];
+    f17e = src->f17e;
+    f180 = src->f180;
+    f182 = src->f182;
+    f184 = src->f184;
+    f188 = src->f188;
+    f18c = src->f18c;
+    f190 = src->f190;
+    f194 = src->f194;
+    f198 = src->f198;
+    f19c = src->f19c;
+    f1a0 = src->f1a0;
+    f1a4 = src->f1a4;
+    f1a8 = src->f1a8;
+    f1ac = src->f1ac;
+    f1b0 = src->f1b0;
+    f1b1 = src->f1b1;
+    f1b4 = src->f1b4;
+}
+
+// 0x5984D0 — slot +0x08: set the combat entry/fields selected by the low byte
+// of the id (100..107), other ids forward to the base slot 0x475D00.
+class T475D00Calls {
+public:
+    void Set_475D00(float v, int id);
+};
+MATCH_FUNC(0x5984D0)
+void C_vt62B198::Vt_5984D0(float v, int id)
+{
+    short sel = 0;
+    switch (id & 0xff) {
+    case 100:
+    case 103:
+    case 104:
+    case 105:
+    case 106:
+        switch ((id & 0xff) - 100) {
+        case 0:
+            sel = -1;
+            break;
+        case 3:
+            sel = 0;
+            break;
+        case 4:
+            sel = 1;
+            break;
+        case 5:
+            sel = 3;
+            break;
+        case 6:
+            sel = 2;
+            break;
+        }
+        {
+            Ent6* p = ent_16c;
+            for (int i = 3; i != 0; i--) {
+                if (p->on) {
+                    if (sel == -1 || p->type == sel) {
+                        p->val = (short)v;
+                    }
+                }
+                p++;
+            }
+        }
+        return;
+    case 101:
+        f17e = (short)v;
+        return;
+    case 102:
+        f194 = v;
+        return;
+    case 107:
+        f198 = (char)v;
+        return;
+    default:
+        ((T475D00Calls*)this)->Set_475D00(v, id);
+        return;
+    }
 }
 
 // 0x5985E0 — slot +0x0C: apply a delta to the type's three 6-byte combat
@@ -258,6 +500,40 @@ void C_vt62B198::Vt_598850(int a1)
     sub_4BEBD0(a1, (char*)this + 0x17e, 2);
     sub_4BEBD0(a1, (char*)this + 0x194, 4);
     sub_4BEBD0(a1, (char*)this + 0x198, 1);
+}
+
+// 0x5988C0 — save the type-70 record after the base save 0x476450; the
+// pointer at +0x1B4 is written as its id (+0x72) or -1.
+class T476450Calls {
+public:
+    void Save_476450(int fd);
+};
+MATCH_FUNC(0x5988C0)
+void C_vt62B198::Save_5988C0(int fd)
+{
+    int id = -1;
+    if (f1b4)
+        id = *(short*)(f1b4 + 0x72);
+    ((T476450Calls*)this)->Save_476450(fd);
+    for (int i = 0; i < 3; i++)
+        sub_4BEBD0(fd, &ent_16c[i], 6);
+    sub_4BEBD0(fd, &f17e, 2);
+    sub_4BEBD0(fd, &f180, 2);
+    sub_4BEBD0(fd, &f182, 1);
+    sub_4BEBD0(fd, &f188, 4);
+    sub_4BEBD0(fd, &f18c, 4);
+    sub_4BEBD0(fd, &f190, 1);
+    sub_4BEBD0(fd, &f1b1, 1);
+    sub_4BEBD0(fd, &id, 4);
+    sub_4BEBD0(fd, &f194, 4);
+    sub_4BEBD0(fd, &f198, 1);
+    sub_4BEBD0(fd, &f19c, 4);
+    sub_4BEBD0(fd, &f1a0, 4);
+    sub_4BEBD0(fd, &f1a4, 4);
+    sub_4BEBD0(fd, &f1a8, 4);
+    sub_4BEBD0(fd, &f1ac, 4);
+    sub_4BEBD0(fd, &f1b0, 1);
+    sub_4BEBD0(fd, &f184, 2);
 }
 
 // 0x598B10 — creatable-type placement check at (x, y): run the base check

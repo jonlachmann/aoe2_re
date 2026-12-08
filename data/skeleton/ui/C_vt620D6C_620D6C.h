@@ -10,8 +10,8 @@
 class C_vt620D6C {
 public:
     virtual void slot_000();  // slot +0x000: sub_474820 [matched] — Source/ui/C_vt620C7C.cpp
-    virtual void slot_001();  // slot +0x004: sub_474C00 [lifted]
-    virtual void slot_002();  // slot +0x008: sub_474C20 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_474C00 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_002();  // slot +0x008: sub_474C20 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_003();  // slot +0x00C: sub_474C50 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_004();  // slot +0x010: sub_474C80 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_005();  // slot +0x014: sub_474CB0 [matched] — Source/ui/C_vt620C7C.cpp

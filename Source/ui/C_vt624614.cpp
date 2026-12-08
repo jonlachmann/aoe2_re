@@ -1,6 +1,7 @@
 #include "C_vt624614.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_cluster_520CE0.hpp"
+#include "ui/C_cluster_49F630.hpp"
 
 extern "C" void __cdecl sub_5F90B0(void* p);                  // free
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);     // calloc
@@ -159,6 +160,51 @@ Sd4D63D0* Sd4D63D0::D_4D63D0(int flags)
     return this;
 }
 
+// 0x4D63F0 — credits screen destructor: delete the seven shapes at +0xC00,
+// forget the background, delete the credits list, then the screen base dtor
+// 0x4B9B50. Written as an address-suffixed dtor view (like 0x4D5920).
+class P4D63F0 {
+public:
+    virtual ~P4D63F0();
+};
+class B4D63F0 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4D63F0();                   // 0x4B9B50
+    char pad_04[0x208 - 4];
+    T51E7F0Entry* field_208;      // +0x208
+    char pad_20c[0x7e4 - 0x20c];
+};
+class C_vt624614_4D63F0 : public B4D63F0 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt624614_4D63F0();
+    P4D63F0* field_7e4;           // +0x7E4
+    char pad_7e8[0xc00 - 0x7e8];
+    T51E7F0Entry* field_c00[7];   // +0xC00
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D63F0)
+C_vt624614_4D63F0::~C_vt624614_4D63F0()
+{
+    int i;
+    for (i = 0; i < 7; i++)
+    {
+        if (field_c00[i])
+        {
+            delete field_c00[i];
+            field_c00[i] = 0;
+        }
+    }
+    field_208 = 0;
+    if (field_7e4)
+    {
+        delete field_7e4;
+        field_7e4 = 0;
+    }
+}
+#endif
+
 // 0x4D64A0 — call cleanup helper and report success; five stacked arguments.
 class T4D6810 {
 public:
@@ -175,4 +221,96 @@ int S4D64A0::M_4D64A0(int a1, int a2, int a3, int a4, int a5)
     return 1;
 }
 
+// 0x4D6730 — slot +0x30 draw: in the fade state on a palette-switched draw
+// area just clear the panel rect; otherwise draw the three background frames
+// once (each as the screen picture), then the screen.
+struct T4D6730Dd {
+    char pad_00[0x3c];
+    unsigned char field_3c;       // +0x3C
+    unsigned char field_3d;       // +0x3D
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D6730)
+void C_vt624614::Draw_4D6730()
+{
+    if (field_7f8 == 4)
+    {
+        T4D6730Dd* dd = (T4D6730Dd*)field_20->field_00;
+        if (dd->field_3d == 2 || dd->field_3c == 1)
+        {
+            field_20->Fill_460180(field_24, 0);
+            return;
+        }
+    }
+    if (field_c1c)
+    {
+        int i;
+        for (i = 0; i < 3; i++)
+        {
+            field_208 = field_c00[i];
+            M_4B9B90();
+        }
+        field_208 = field_c00[0];
+        field_c1c = 0;
+    }
+    M_4B9B90();
+}
+#endif
 
+// 0x4D67B0 — slot +0x58 key: Enter or Escape leave the credits.
+MATCH_FUNC(0x4D67B0)
+int C_vt624614::Key_4D67B0(int key, int a2, int alt, int ctrl, int shift)
+{
+    if (key == 0xd || key == 0x1b)
+    {
+        Exit_4D6810();
+        return 1;
+    }
+    return 0;
+}
+
+// 0x4D67D0 — slot +0xC4 child notify: the credits list reports its end.
+MATCH_FUNC(0x4D67D0)
+int C_vt624614::Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4)
+{
+    if (who && who == field_7e4 && code == 1)
+    {
+        field_c20 = code;
+        return code;
+    }
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
+}
+
+// 0x4D6810 — leave the credits: stop the music, then return to the game
+// screen if one exists, else build the main menu (0x4EB4B0) and show it.
+class T4D6810Snd { public: void M_4995B0(); };
+class T4D6810Menu {
+public:
+    T4D6810Menu();                // 0x4EB4B0
+    char pad_00[0xd2c];
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D6810)
+void C_vt624614::Exit_4D6810()
+{
+    if (g_6645c4 && g_6645c4->field_90)
+        g_6645c4->field_90->M_521470(field_c24);
+    if (g_66EA48.M_49F630("Game Screen"))
+    {
+        g_6645c4->Hook_421E60();
+        if (g_6645c4->field_84)
+            ((T4D6810Snd*)g_6645c4->field_84)->M_4995B0();
+        if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
+            g_6645c4->Hook_41F730(0, 0);
+        g_66EA48.M_49F770("Blank Screen", 0);
+        g_6645c4->M_421F20();
+        g_66EA48.M_49F770("Game Screen", 0);
+    }
+    else
+    {
+        new T4D6810Menu;
+        g_66EA48.M_49F770("Main Menu", 0);
+    }
+    g_66EA48.M_49F960("Credits Screen");
+}
+#endif

@@ -157,6 +157,7 @@ public:
     int AddConst_40ECA0(const char* name, short id);
     int AddOp_40ECE0(const char* name, int kind, int argc, int fn);
     int AddAction_40ED40(const char* name, unsigned char a, int b);
+    int AddCtx_40ED90(short n);   // 0x40ED90 new rule context
     int Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), int a4);
     int Load_40EF50(const char* name);
     int AddOp_40E060(int kind, int argc, int fn);

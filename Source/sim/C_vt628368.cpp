@@ -71,6 +71,25 @@ Sc53F520* Sc53F520::Init_53F520(int a1, int a2, int a3, int a4, int a5)
     return this;
 }
 
+// 0x53F590 — dtor: release the engaged target (0x540730), then the base
+// action dtor 0x409630.
+#ifndef MATCHED_NATIVE
+class B53F590Action {
+public:
+    ~B53F590Action();             // 0x409630
+    virtual void V0();
+};
+class C_vt628368_53F590 : public B53F590Action {
+public:
+    ~C_vt628368_53F590();
+};
+MATCH_FUNC(0x53F590)
+C_vt628368_53F590::~C_vt628368_53F590()
+{
+    ((C_vt628368*)this)->Release_540730();
+}
+#endif
+
 // 0x540580 — re-acquire the remembered target id when idle, then chase:
 // 1 = in range, 3 = moving to the last seen spot, 4 = out of range, 5 = wait.
 #ifndef MATCHED_NATIVE

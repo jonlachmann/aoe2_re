@@ -93,7 +93,7 @@ public:
     char pad_40[0x44 - 0x40];
     T51FF10* field_44;            // +0x44
     T51FF10* field_48;            // +0x48
-    char pad_4c[0x50 - 0x4c];
+    T51FF10* field_4c;            // +0x4c hit sound (0x52B220)
     short field_50;               // +0x50 dead-unit id
     char pad_52[0x6e - 0x52];
     short field_6e;               // +0x6e sound table index
@@ -125,6 +125,8 @@ public:
     char pad_62[0x70 - 0x62];
     unsigned char field_70;       // +0x70
     void Draw_525D20(int a, int b, int c, int d, int e, int f, int g, int h, int i);
+    void Draw_525E50(int f, int a, int x, int y, struct T627094Color* c, int a1);
+    void Draw_525F50(int f, int a, int x, int y, struct T627094Color* c, int a1, int a4);
     int M_5267D0();
 };
 
@@ -132,7 +134,9 @@ class T627094Sprite {
 public:
     virtual void s00(); virtual void s01(); virtual void s02();
     virtual void Draw(short a, short b, short c, short d, short e, int f, int g); // +0x0c
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void Draw10(short f, short x, short y, struct T627094Color* c, int a1);         // +0x10
+    virtual void Draw14(short f, short x, short y, struct T627094Color* c, int a1, int a4); // +0x14
+    virtual void s06(); virtual void s07();
     virtual void SetFacing(short facing, int x, int y);                          // +0x20
     T627094Sprite(C_vt627094* o); // 0x41A420
     void M_41A690();
@@ -147,6 +151,7 @@ class T627094Vis {
 public:
     int Explore_5DDD40(int x, int y, int r, int d, int me, int id, void* p);
     int ExploreRect_5DE120(int x0, int y0, int x1, int y1, int me, int id, void* p);
+    void* Spans_5DDD00(int r, int square);                    // 0x5DDD00 span table
     void Unexplore_5DE000(int x, int y, int r, int d, int me, int id, void* p);
     void UnexploreRect_5DE320(int x0, int y0, int x1, int y1, int me, int id, void* p);
 };
@@ -194,7 +199,9 @@ public:
     virtual void v01();
     virtual void Destroy_526CA0();                             // +0x08
     virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v04(); virtual void v05();
+    virtual void DrawPost_18(int a1, short x, short y);        // +0x18
+    virtual void DrawPre_1C(int a1, short x, short y);         // +0x1c
     virtual void v08(); virtual void v09();
     virtual void V28();                                        // +0x28
     virtual void v0b(); virtual void v0c(); virtual void v0d();
@@ -208,7 +215,9 @@ public:
     virtual void V6C();                                        // +0x6c
     virtual void Kill_52A990();                                // +0x70
     virtual void v1d();
-    virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21();
+    virtual void v1e();
+    virtual float Sum_7C(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // +0x7c
+    virtual void v20(); virtual void v21();
     virtual void v22();
     virtual void SetAttr_52B350(float v, char add, char clamp); // +0x8c
     virtual void v24(); virtual void v25();
@@ -217,11 +226,17 @@ public:
     virtual void v2e(); virtual void v2f(); virtual void v30();
     virtual int Corpse_529AB0();                               // +0xc4
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void v36();
+    virtual char CanAttach_DC();                               // +0xdc
+    virtual void Attach_E0(C_vt627094* o, int a);              // +0xe0
     virtual void VE4();                                        // +0xe4
-    virtual void v3a(); virtual void v3b();
+    virtual void Attach_E8(C_vt627094* o);                     // +0xe8
+    virtual void v3b();
     virtual void VF0(T627094Owner* o, int a, int b, int c);    // +0xf0
     virtual void VF4(T627094Owner* o, int a, int b, int c);    // +0xf4
+    virtual void v3e(); virtual void v3f(); virtual void v40(); virtual void v41();
+    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+    virtual float Speed_118();                                 // +0x118 (0x48E2D0 in the unit)
 
     int field_04;                 // +0x04
     T627094Unit* field_08;        // +0x08
@@ -302,6 +317,8 @@ public:
     float Dist_52B480(C_vt627094* o, float x, float y);
     float Dist_52B510(float x, float y, float z);
     void SetFacing_52C200(unsigned char facing);
+    void SetType_52A7A0(T627094Unit* t);  // 0x52A7A0 change type
+    int IsMode_52C620(int mode);  // 0x52C620 movement-mode test (unit calls it)
     int Load_526FD0(int fd, T627094Owner* o);
     void Reid_527430();
     bool M_52AD50();
@@ -313,5 +330,28 @@ public:
     char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class T52B9C0Obj* t,
                       float ox, float oy, float w, float h);
     struct T52BDA0Pos* M_52BDA0();
+    void Draw_5278A0(int a1, short x, short y, int a4);  // vtable +0x10
+    void Draw_527940(int a1, short x, short y);  // vtable +0x14
+    char Heal_52B3A0(float v);          // vtable +0x94 add hit points
+    void Unplace_529DB0();              // vtable +0x34 take off the map
+    void ChangeOwner_52A460(T627094Owner* o);  // vtable +0x4c
+    void SetHp_52A5A0(float v, unsigned char mode);  // vtable +0x50
+    void Retype_52A8B0(T627094Unit* t); // vtable +0x60 switch type keeping the hp fraction
+    void Attach_52AE50(C_vt627094* o, char force);   // vtable +0xe0
+    void AddHp_52A680(float v, unsigned char mode);  // vtable +0x54
+    void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58
+    void Damage_52B220(int n, struct T52B2C0Pair* p, float scale, int a4, int a5, int a6); // vtable +0x78
+    char M_52C240(int* x, int* y);      // 0x52C240 hit-sound position
+    void M_529AF0();                    // vtable +0x2c post-load relink
+    void M_52A410(int g, int a);        // vtable +0x44 sprite 0x41A760
+    void M_52A9E0();                    // vtable +0x74
+    void Attach_52AF50(C_vt627094* o);  // vtable +0xe8
+    void* Spans_52AFB0();               // vtable +0xf8
+    float Sum_52B2C0(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // vtable +0x7c
+    void Turn_52B300(int d);            // vtable +0x80
+    void Tick_52B420(int a);            // vtable +0xd0
     char M_52BE30(char z, int zone);
+    int Sound_52BF20(int a, int b);
+    int Sound_52BFB0(int a, int b, int c, int d, int f, int g);
+    void Push_52C080(int v);
 };

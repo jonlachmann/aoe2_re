@@ -228,6 +228,71 @@ void C_vt62C1E0::Set_5B2CC0(int a, int b)
         ((T4DF8F0*)field_149c)->M_4DF1A0(old, field_1DC);
 }
 
+// 0x5B2D00 — slot +0x14 override: switch the viewed player. Recount the
+// player's type-0x50 units by their +0x1EE id into the seven +0x1C68 counters
+// (stamping +0x1C70 with timeGetTime), push the flags to the 0x75FC5C panel
+// (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
+class T5B2D00Master { public: char pad_00[4]; unsigned char type_4; };
+class T5B2D00Unit {
+public:
+    char pad_00[8];
+    T5B2D00Master* master_8;       // +0x08
+    char pad_0c[0x1ee - 0xc];
+    short id_1ee;                  // +0x1EE
+};
+class T5B2D00List { public: char pad_00[4]; T5B2D00Unit** items_4; int count_8; };
+class T5B2D00Player { public: char pad_00[0x78]; T5B2D00List* list_78; };
+class T5B2D00Panel { public: void M_5A72E0(int k, int on); };
+class T5B2D00Scr { public: void SetPlayer_4DF230(int old_id, int id); };
+extern T5B2D00Panel* g_75fc5c;
+MATCH_FUNC(0x5B2D00)
+void C_vt62C1E0::M_5B2D00(short player)
+{
+    if (field_41c == 0 || player >= field_41c->player_count_48)
+        return;
+    short old = field_41c->curr_player_94;
+    M_41F630(player);
+    int i;
+    for (i = 0; i < 7; i++) {
+        ((unsigned char*)this)[0x1c68 + i] = 0;
+        ((int*)((char*)this + 0x1c70))[i] = 0;
+    }
+    T5B2D00Player* p = ((T5B2D00Player**)field_41c->players_4c)[player];
+    if (p->list_78) {
+        for (int j = 0; j < p->list_78->count_8; j++) {
+            T5B2D00Unit* u = p->list_78->items_4[j];
+            if (u->master_8->type_4 == 0x50) {
+                int k;
+                switch (u->id_1ee) {
+                case 4: k = 0; break;
+                case 32: k = 1; break;
+                case 0: k = 2; break;
+                case 1: k = 3; break;
+                case 2: k = 4; break;
+                case 3: k = 5; break;
+                case 56: k = 6; break;
+                default: continue;
+                }
+                ((unsigned char*)this)[0x1c68 + k]++;
+                ((int*)((char*)this + 0x1c70))[k] = timeGetTime();
+            }
+        }
+    }
+    if (g_75fc5c) {
+        for (i = 0; i < 7; i++) {
+            if (((unsigned char*)this)[0x1c68 + i] > 0)
+                g_75fc5c->M_5A72E0(i, 1);
+            else
+                g_75fc5c->M_5A72E0(i, 0);
+        }
+    }
+    if (field_41c && field_149c)
+        ((T5B2D00Scr*)field_149c)->SetPlayer_4DF230(old, field_41c->curr_player_94);
+}
+#endif
+
 // 0x5B2EA0 / 0x5B2EE0 — copy a name into +0x17B0 / +0x18B4 (null = empty).
 MATCH_FUNC(0x5B2EA0)
 void C_vt62C1E0::SetName_5B2EA0(char* s)
@@ -291,6 +356,62 @@ char* C_vt62C1E0::Get_5B42E0()
     return (char*)this + 0x17b0;
 }
 
+// 0x5B42F0 / 0x5B4350 / 0x5B43B0 — slot +0x38 / +0x34 / +0x3C overrides: new
+// the tribe-specific objects (ctors 0x5C09E0, 0x5C0950, 0x5C0BB0(a, 0)).
+class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[0x1c]; };
+class C_New5C0950 { public: C_New5C0950(int a1); char pad[0x1c]; };
+class C_New5C0BB0 { public: C_New5C0BB0(int a1, int a2); char pad[0x61f8]; };
+MATCH_FUNC(0x5B42F0)
+void* C_vt62C1E0::New_5B42F0(int a1)
+{
+#ifndef MATCHED_NATIVE
+    return new C_New5C09E0(a1);
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x5B4350)
+void* C_vt62C1E0::New_5B4350(int a1)
+{
+#ifndef MATCHED_NATIVE
+    return new C_New5C0950(a1);
+#else
+    return 0;
+#endif
+}
+
+MATCH_FUNC(0x5B43B0)
+void* C_vt62C1E0::New_5B43B0(int a1)
+{
+#ifndef MATCHED_NATIVE
+    return new C_New5C0BB0(a1, 0);
+#else
+    return 0;
+#endif
+}
+
+// 0x5B4420 — show the "Status Screen" with text: reuse the registered one
+// (0x51D400) or create it (0x51CFE0, "scr2", 0xC384), then activate it.
+class T5B4420Screen {
+public:
+    T5B4420Screen(char* name, char* text, char* pic, int id, int a5);   // 0x51CFE0
+    void Set_51D400(char* text, int a2);
+    char pad_00[0x840];
+};
+MATCH_FUNC(0x5B4420)
+void C_vt62C1E0::M_5B4420(char* text, char* name, int a3, int a4)
+{
+    T5B4420Screen* s = (T5B4420Screen*)g_66EA48.M_49F630("Status Screen");
+    if (s) {
+        s->Set_51D400(text, a4);
+        M_41F8A0();
+    } else {
+        new T5B4420Screen("Status Screen", text, "scr2", 0xc384, a4);
+    }
+    g_66EA48.M_49F770("Status Screen", 0);
+}
+
 // 0x5B44D0 — load string id into a 256-byte buffer (slot +0x24), pass on to 0x5B4420.
 MATCH_FUNC(0x5B44D0)
 void C_vt62C1E0::M_5B44D0(int id, char* name, int a3, int a4)
@@ -321,6 +442,139 @@ unsigned char C_vt62C1E0::Get_5B4580()
 {
     return *(unsigned char*)((char*)this + 0x145d);
 }
+
+// 0x5B5360 — game over: leave the session (0x5BC8A0), clear the eight
+// player records, and for a won campaign scenario note whether it was the
+// last one (profile 0x464D90/0x464DB0/0x464F00). Then end the world
+// (+0xCC) and show the follow-up screen (0x5B50D0 id 1..4), or chain into
+// the +0x1254 next scenario ("%s.scn" through 0x5BA080).
+#ifndef MATCHED_NATIVE
+class T5B5360Prof {
+public:
+    char M_464D90(int campaign);
+    char M_464DB0(int scenario);
+    int M_464F00(char*** names, int* cur);
+};
+class T5B5360World : public C_vt62D238 {};
+class T5B5360Comm { public: int M_42DBB0(); };
+extern "C" void __cdecl sub_5F90B0(void* p);
+extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
+MATCH_FUNC(0x5B5360)
+void C_vt62C1E0::M_5B5360()
+{
+    char buf[260];
+    char** names;
+    int cur;
+    char won = 0;
+    char last = 0;
+    M_5BC8A0();
+    field_1D8 = 0;
+    for (int i = 0; i < 8; i++)
+        M_5BB080(i, 0);
+    if (Get9A9_4217B0() == 1 && field_41c != 0 && field_41c->field_c4 > -1
+        && ((T5B5360Prof*)field_1C)->M_464D90(field_41c->field_c8)
+        && ((T5B5360Prof*)field_1C)->M_464DB0(field_41c->field_c4)) {
+        won = 1;
+        if (M_41F840() != 0 && M_41F840()->field_a2 == 1) {
+            int n = ((T5B5360Prof*)field_1C)->M_464F00(&names, &cur);
+            for (int j = 0; j < n; j++)
+                sub_5F90B0(names[j]);
+            sub_5F90B0(names);
+            if (cur == n - 1)
+                last = 1;
+        }
+    }
+    if (field_41c != 0)
+        field_41c->slot_0cc();
+    if (Get9A9_4217B0() == 1) {
+        if (won) {
+            if (Get_5B4540() != 0) {
+                if (last) {
+                    if (M_5B50D0(3) == 0) {
+                        M_41F5F0();
+                        return;
+                    }
+                } else {
+                    if (M_5B50D0(4) == 0) {
+                        M_41F5F0();
+                        return;
+                    }
+                }
+            } else {
+                if (M_5B50D0(2) == 0) {
+                    M_41F5F0();
+                    return;
+                }
+            }
+        } else {
+            char* next = (char*)this + 0x1254;
+            if (*next != 0) {
+                M_5B1560(0);
+                field_149c = 0;
+                g_66EA48.M_49F960("Game Screen");
+                ((Fn5B5360Sprintf)sub_5FCE14)(buf, "%s.scn", next);
+                *next = 0;
+                if (M_5BA080(buf, 0)) {
+                    *next = 0;
+                    return;
+                }
+                if (M_5B50D0(1) == 0) {
+                    M_41F5F0();
+                    return;
+                }
+            } else {
+                if (M_5B50D0(1) == 0) {
+                    M_41F5F0();
+                    return;
+                }
+            }
+        }
+    } else {
+        if (((T5B5360Comm*)field_1B0)->M_42DBB0()) {
+            M_41F5F0();
+            return;
+        }
+        if (M_5B50D0(1) == 0) {
+            M_41F5F0();
+            return;
+        }
+    }
+cleanup:
+    M_5B1560(0);
+    field_149c = 0;
+    g_66EA48.M_49F960("Game Screen");
+    *((char*)this + 0x1254) = 0;
+}
+#endif
+
+// 0x5B5740 — show progress string 0x44D, drop the world, build a fresh one
+// (+0xC8) and test-load it by name (+0xC0 with cfg +0x1F8 / +0xF3), then
+// delete it again; 1 when the load worked.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5B5740)
+int C_vt62C1E0::M_5B5740()
+{
+    Hook_421E60();
+    M_5B44D0(0x44d, 0, -1, 0);
+    int ok = 0;
+    if (field_41c) {
+        field_41c->Destroy_0b4(1);
+        field_41c = 0;
+    }
+    field_41c = slot50_NewWorld();
+    if (field_41c) {
+        if (field_41c->Load_0c0((char*)field_24 + 0x1f8, (char*)field_24 + 0xf3))
+            ok = 1;
+        if (field_41c)
+            field_41c->Destroy_0b4(1);
+        field_41c = 0;
+    }
+    M_5B4520();
+    Hook_421EC0();
+    return ok;
+}
+#endif
 
 // 0x5B57F0 — create the game world (vtable +0xC8) if there is none and load
 // it from the config dir (+0x24 +0x1F8); a failed load deletes it again.
@@ -800,6 +1054,39 @@ unsigned char* C_vt62C1E0::Clear_5BB230()
     return &g_75fdc4;
 }
 
+// 0x5BC2E0 — slot +0x118 override: while a video plays (mode 1) Esc ends it
+// and Enter/Space end it too (0x5B4B10 flag 0 / 1); else pass (1).
+MATCH_FUNC(0x5BC2E0)
+int C_vt62C1E0::M_5BC2E0(int key, int a2, int a3, int a4, int a5)
+{
+    if (field_1D8 == 1) {
+        switch (key) {
+        case 0x1b:
+            Hook_5B4B10(0);
+            return 0;
+        case 0xd:
+        case 0x20:
+            Hook_5B4B10(1);
+            return 0;
+        }
+    }
+    return 1;
+}
+
+// 0x5BC320 — slot +0x13C override: with a +0x1B0 comm object, 0x5BC8A0 and
+// back to mode 0.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BC320)
+int C_vt62C1E0::M_5BC320()
+{
+    if (field_1B0 != 0) {
+        M_5BC8A0();
+        field_1D8 = 0;
+    }
+    return 1;
+}
+#endif
+
 // 0x5BC3A0 — pick a random unused name index for a civ: string
 // 0x111C + 20*civ holds the name count; the +0x1AE5 [civ][20] byte table
 // marks used ones (40 random tries, then the first free one).
@@ -844,6 +1131,27 @@ void C_vt62C1E0::Clear_5BC460()
         p[i] = 0;
 }
 
+// 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
+// end the video on a click, else chain to the saved +0x1468 WndProc.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
+extern "C" __declspec(dllimport) long __stdcall CallWindowProcA(void* prev, void* hwnd, unsigned msg, unsigned wp, long lp);
+MATCH_FUNC(0x5BC480)
+long C_vt62C1E0::M_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp)
+{
+    switch (msg) {
+    case 0x200:
+        SetCursor(0);
+        return 0;
+    case 0x201:
+    case 0x204:
+        Hook_5B4B10(1);
+        return 0;
+    }
+    return CallWindowProcA(field_1468, hwnd, msg, wp, lp);
+}
+#endif
+
 MATCH_FUNC(0x5BC4D0)
 void C_vt62C1E0::Set_5BC4D0(int a, int b, int c, int d)
 {
@@ -887,6 +1195,60 @@ void C_vt62C1E0::M_5BC500()
 }
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+// 0x5BC8A0 — leave a multiplayer game: in game modes 4..7 save the world when
+// the comm object asks (0x42DBB0 -> 0x5CD6B0), say goodbye (0x42A9F0), show
+// string 0x4C0 and pump the comm object (0x4271C0) until the world reaches
+// state 1, nobody is left (0x42AF40, checked every 500 ms) or 15 s pass;
+// then 0x425490 and 0x42D020(5). Without the +0x9AA flag only 0x425490.
+extern int g_75ff38;
+class T5BC8A0Comm {                   // [this+0x1B0] (game/C_global_66451C.hpp)
+public:
+    void M_425490();
+    void M_4271C0();
+    void M_42A9F0();
+    int Count_42AF40();
+    void M_42D020(int a1);
+    int M_42DBB0();
+};
+// WIP: only the pump loop differs: VC6 rotates our loop (duplicate world test
+// at the bottom); the original keeps one top test that every back edge jumps
+// to. Tried while / for(;;)+break / goto / do-while(1).
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x5BC8A0)
+void C_vt62C1E0::M_5BC8A0()
+{
+    g_75ff38 = 1;
+    if (Get9AA_4217C0() != 0) {
+        int mode = field_1D8;
+        if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
+            if (((T5BC8A0Comm*)field_1B0)->M_42DBB0() && field_41c)
+                field_41c->M_5CD6B0();
+            ((T5BC8A0Comm*)field_1B0)->M_42A9F0();
+            ((T5BC8A0Comm*)field_1B0)->M_4271C0();
+            Hook_421E60();
+            M_5B44D0(0x4c0, 0, -1, 0);
+            if (((T5BC8A0Comm*)field_1B0)->Count_42AF40() > 0) {
+                unsigned int start = timeGetTime();
+                unsigned int last = start;
+                while (field_41c && field_41c->game_state_29 != 1) {
+                    ((T5BC8A0Comm*)field_1B0)->M_4271C0();
+                    if (timeGetTime() - last >= 500) {
+                        if (!((T5BC8A0Comm*)field_1B0)->Count_42AF40())
+                            break;
+                        last = timeGetTime();
+                        if (last - start >= 15000)
+                            break;
+                    }
+                }
+            }
+            ((T5BC8A0Comm*)field_1B0)->M_425490();
+            ((T5BC8A0Comm*)field_1B0)->M_42D020(5);
+        }
+    } else
+        ((T5BC8A0Comm*)field_1B0)->M_425490();
+}
+#endif
+
 #include "sim/C_vt62C1E0.hpp"
 
 MATCH_FUNC(0x5BC9B0)
@@ -894,6 +1256,19 @@ int C_vt62C1E0::Get_5BC9B0()
 {
     return *(int*)((char*)this + 0x10a4);
 }
+
+// 0x5BC9C0 — slot +0x68 override: ask the slot +0x2C object (0x5DB240(a1, 0)).
+class T5BC9C0Obj { public: unsigned char M_5DB240(int a1, int a2); };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BC9C0)
+int C_vt62C1E0::M_5BC9C0(int a1)
+{
+    T5BC9C0Obj* p = (T5BC9C0Obj*)slot_011();
+    if (p)
+        return p->M_5DB240(a1, 0);
+    return 0;
+}
+#endif
 
 #include "sim/S5BSetBulk.hpp"
 
@@ -952,6 +1327,31 @@ void C_vt62C1E0::M_5BCA10(int a1, int a2)
             ((T5BCA10Sub*)o)->slot_020(a1, a2);
     }
 }
+
+// 0x5BCA60 / 0x5BCAA0 — set / read the +0x1458 / +0x145C / +0x145D triple
+// (the set also tells the +0x1C profile object the +0x145C value).
+class T5BCA60Prof { public: void M_464FB0(int v); };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BCA60)
+char C_vt62C1E0::Set_5BCA60(int a1, unsigned char a2, unsigned char a3)
+{
+    SetInt_5B4530(a1);
+    SetByte_5B4550(a2);
+    SetByte_5B4570(a3);
+    ((T5BCA60Prof*)field_1C)->M_464FB0(a2);
+    return 1;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BCAA0)
+void C_vt62C1E0::Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3)
+{
+    *a1 = Get_5B4540();
+    *a2 = Get_5B4560();
+    *a3 = Get_5B4580();
+}
+#endif
 
 // 0x5BB8A0 — 4-argument reset handler: forward the arguments to the base
 // 0x420BE0 init, then when the +0x1D8 state is 1 and the +0x1460 handle is
@@ -2055,6 +2455,23 @@ done:
 #endif
 }
 
+// 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
+// (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
+MATCH_FUNC(0x5BB840)
+int C_vt62C1E0::M_5BB840(int a1, int a2, int a3, int a4)
+{
+    int r = 1;
+    if (field_1D8 == 1) {
+        if (field_1460 != 0 && field_1480 == 0)
+            SendMessageA(field_1460, 0x476, 0, 0);
+    } else
+        r = M_420E40(a1, a2, a3, a4);
+    return r;
+}
+#endif
+
 // 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
 // constructor so VC6 emits the EH frame: the base subobject (inline ctor ->
 // 0x41B760, out-of-line non-trivial dtor) is "constructed" state 0. Member
@@ -2475,6 +2892,14 @@ fail:
 }
 #undef PANELS_5B4590
 #undef VIEW_5B4590
+
+// 0x5B4AE0 — the MCI video window's subclass proc: forward to the game
+// object's 0x5BC480.
+MATCH_FUNC(0x5B4AE0)
+extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, long lp)
+{
+    return g_6645c4->M_5BC480(hwnd, msg, wp, lp);
+}
 #endif // !MATCHED_NATIVE
 
 // 0x5B4B10 — end-of-video / next-screen dispatcher. Closes the MCI window at
@@ -2752,6 +3177,23 @@ int C_vt62C1E0::M_5B50D0(int a1)
 #undef PANELREM_5B50D0
 #endif // !MATCHED_NATIVE
 
+// 0x5B7B60 — slot +0x44 override: a message for the current player beeps
+// (0x4222C0 id 3) and goes to the game screen's chat box (0x4DF960) in the
+// 0x65E3C7 / 0x772224 colours.
+#ifndef MATCHED_NATIVE
+extern unsigned char g_65e3c7;
+extern unsigned char g_772224;
+class T5B7B60Scr { public: void M_4DF960(int a, char* text, unsigned char c, unsigned char d); };
+MATCH_FUNC(0x5B7B60)
+void C_vt62C1E0::M_5B7B60(int a1, int player)
+{
+    if (player == field_41c->curr_player_94 && field_149c != 0) {
+        M_4222C0(3, 0, 0);
+        ((T5B7B60Scr*)field_149c)->M_4DF960(1, slot08_41C900(a1), g_65e3c7, g_772224);
+    }
+}
+#endif
+
 // 0x5B7BC0 — start a game: pick the scr2/scr3 background (+ string base) from
 // option +0x9A9, stop sounds, show "Blank Screen", drop "Status Screen", run
 // the 0x5B4420 progress text, create the world (0x5B57F0) if needed and start
@@ -2807,6 +3249,242 @@ fail:
 #pragma function(strcpy)
 #endif // !MATCHED_NATIVE
 
+// 0x5B8260 — start a single-player scenario <name>.scn: reset the game
+// options (scenario mode, no cheats, speed 0x4B, ...), read the scenario's
+// player table (0x41CB00): each active slot gets the next player number,
+// its civ and default team; the first human slot is swapped into player 0.
+// Then the comm slots (1 = human, 2..n = computer, rest closed) and 0x5B7BC0.
+#ifndef MATCHED_NATIVE
+class T41CB00Saved {                // 0x41CB00 result
+public:
+    virtual void v00();
+    virtual void Delete(int flag);
+    char* Ref_4CED60(int index);
+    int Get_4CED80(int index);      // 1 = human slot
+    int Get_4CEDA0(int index);
+    int Get_4CEDC0(int index);      // slot active
+};
+class T5B8260Set { public: void M_423AC0(); };
+class T5B8260Cfg { public: char pad_00[0x1610]; T5B8260Set* field_1610; };
+class T5B8260Comm { public: void M_42D5B0(int slot, int type); };
+typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
+MATCH_FUNC(0x5B8260)
+int C_vt62C1E0::M_5B8260(char* name, int a2)
+{
+    char path[260];
+    g_75ff35 = 0;
+    if (g_664544 == 0 || g_75ff34 != 0)
+        Hook_421E60();
+    M_421AD0(1);
+    Set9D4_421AB0(0);
+    Set9D8_421AC0(0);
+    Set928_421A60(1);
+    M_421A80(name);
+    Set_5BAF70(0, 0);
+    SetInt_5BAD60(0);
+    Set9B1_421B70(1);
+    Set9AE_421B40(1);
+    SetByte_5BB190(0);
+    SetByte_5BB180(0);
+    SetByte_5BB170(1);
+    SetByte_5BB1A0(0);
+    SetInt_5BB1B0(0);
+    SetInt_5BB1C0(0);
+    SetByte_5BB1D0(0);
+    SetByte_5BB1E0(0);
+    SetByte_5BB1F0(0);
+    SetByte_5BB200(0x4b);
+    Set9BE_421C20(Get_422320());
+    SetByte_5BB210(0);
+    ((T5B8260Cfg*)g_664520)->field_1610->M_423AC0();
+    int n = 0;
+    int found = -1;
+    ((Fn5B8260Sprintf)sub_5FCE14)(path, "%s.scn", name);
+    T41CB00Saved* s = M_41CB00(path, 0);
+    if (s == 0) {
+        Hook_421EC0();
+        return 0;
+    }
+    int i;
+    for (i = 0; i < 9; i++) {
+        if (s->Get_4CEDC0(i)) {
+            SetInt_5BAFD0(n, i);
+            SetByte_5BAFA0(i, s->Get_4CEDA0(i));
+            Set_5BB000(i, i + 1);
+            Set_421C30(i, 1);
+            SetByte2_5BB040(i, 0);
+            M_5BB080(i, 0);
+            n++;
+            if (found == -1 && s->Get_4CED80(i) == 1)
+                found = i;
+        }
+    }
+    s->Delete(1);
+    if (n == 0) {
+        Hook_421EC0();
+        return 0;
+    }
+    Set9B3_421B90(n);
+    if (found != -1) {
+        for (i = 1; i < n; i++) {
+            if (Get_5BAFC0(i) == found) {
+                SetInt_5BAFD0(i, Get_5BAFC0(0));
+                break;
+            }
+        }
+        SetInt_5BAFD0(0, found);
+    }
+    ((T5B8260Comm*)field_1B0)->M_42D5B0(1, 2);
+    for (i = 2; i <= n; i++)
+        ((T5B8260Comm*)field_1B0)->M_42D5B0(i, 4);
+    for (i = n + 1; i <= 9; i++)
+        ((T5B8260Comm*)field_1B0)->M_42D5B0(i, 0);
+    return M_5B7BC0(a2);
+}
+
+// 0x5B84F0 — load a saved game: end a running game, blank screen, progress
+// strings 0x44D / 0x452, create the world (0x5B57F0) and load name through
+// world +0xE4 (mode 3 = restore with a2, else 6). Then the speed tick
+// (0x64D4C8), clear the three 9-byte chat tables, name the game after the
+// file (up to the '.') and start it (0x5B9240 unless a2, then 0x5B9430).
+// Any failure goes back to the screen that was current (or 0x5B4520).
+class T5B84F0Panel { public: char* M_4A2060(); };
+class T5B84F0Snd { public: char pad_00[5]; unsigned char busy_5; };
+extern int g_6539ac;
+extern int g_64d4c8;
+extern "C" char* __cdecl sub_5FF4EC(char* s, int c);   // strchr
+#pragma intrinsic(memset)
+#pragma intrinsic(strcpy)
+// WIP: 784 vs 777 bytes, only the tail merge of the two "back to the previous
+// screen" copies differs: VC6 makes the first copy jump into the last one
+// (the original merges the last into the first). Tried goto fail (moves the
+// block to the end), nested ifs, permute.py (no gain).
+WIP_FUNC(0x5B84F0)
+int C_vt62C1E0::M_5B84F0(char* name, int a2)
+{
+    char buf[260];
+    field_1C54 = 0;
+    T5B84F0Panel* prev = (T5B84F0Panel*)g_66EA48.Get_49F620();
+    Hook_421E60();
+    g_6645b0 = 0;
+    g_6645b4 = 0;
+    g_75ff35 = 0;
+    int mode = field_1D8;
+    if (mode == 4 || mode == 6 || mode == 5) {
+        field_1D8 = 0;
+        field_41c->slot_0cc();
+        field_149c = 0;
+        g_66EA48.M_49F960("Game Screen");
+        g_66EA48.M_49F960("Combat Comparison Run Screen");
+    }
+    g_66EA48.M_49F770("Blank Screen", 0);
+    g_66EA48.M_49F960("Status Screen");
+    M_5B44D0(0x44d, 0, -1, 0);
+    if (!M_5B57F0()) {
+        if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
+            g_66EA48.M_49F770(prev->M_4A2060(), 0);
+            g_66EA48.M_49F960("Status Screen");
+            Hook_421EC0();
+            return 0;
+        }
+        M_5B4520();
+        Hook_421EC0();
+        return 0;
+    }
+    M_5B44D0(0x452, 0, -1, 0);
+    ((T5B8260Cfg*)g_664520)->field_1610->M_423AC0();
+    if (field_80)
+        ((T5B84F0Snd*)field_80)->busy_5 = 1;
+    Set9D8_421AC0(1);
+    for (int i = 0; i < field_41c->player_count_48; i++)
+        Clear_422240(i);
+    unsigned char ok = field_41c->Load_0e4(name, a2 ? 3 : 6);
+    g_6539ac = 1;
+    if (field_80)
+        ((T5B84F0Snd*)field_80)->busy_5 = 0;
+    if (!ok) {
+        if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
+            g_66EA48.M_49F770(prev->M_4A2060(), 0);
+            g_66EA48.M_49F960("Status Screen");
+            Hook_421EC0();
+            return 0;
+        }
+        M_5B4520();
+        Hook_421EC0();
+        return 0;
+    }
+    Set9AE_421B40(1);
+    field_9DC = 0;
+    switch (Get1094_421A20()) {
+    case 1:
+        g_64d4c8 = 5000;
+        break;
+    case 2:
+        g_64d4c8 = 7500;
+        break;
+    default:
+        g_64d4c8 = 2500;
+        break;
+    }
+    memset(g_75fde0, 0, 9);
+    memset(g_75fdec, 0, 9);
+    memset(g_75fdf8, 0, 9);
+    strcpy(buf, name);
+    char* dot = sub_5FF4EC(buf, '.');
+    if (dot)
+        *dot = 0;
+    SetName_5B2EA0(buf);
+    SetName_5B2EE0(buf);
+    if (a2 == 0 && M_5B9240() == 0) {
+        if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
+            g_66EA48.M_49F770(prev->M_4A2060(), 0);
+            g_66EA48.M_49F960("Status Screen");
+            Hook_421EC0();
+            return 0;
+        }
+        M_5B4520();
+        Hook_421EC0();
+        return 0;
+    }
+    M_5B1560(0);
+    return M_5B9430();
+}
+#pragma function(memset)
+#pragma function(strcpy)
+#endif // !MATCHED_NATIVE
+
+// 0x5B8800 — quit the running game: stop the scenario sound, leave the
+// session (0x5BC8A0); with a +0x1254 next scenario chain into it (0x5B5360),
+// else from a game mode (3..6) restore the display and play the scenario's
+// closing video (+0x6C object +0x164C for a human player, else +0x172C).
+class T5B8800Snd { public: void M_499660(); };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5B8800)
+void C_vt62C1E0::M_5B8800()
+{
+    if (field_84)
+        ((T5B8800Snd*)field_84)->M_499660();
+    M_5BC8A0();
+    if (*((char*)this + 0x1254) != 0) {
+        M_5B5360();
+        return;
+    }
+    int mode = field_1D8;
+    if (mode == 4 || mode == 6 || mode == 5 || mode == 3) {
+        field_1D8 = 0;
+        if (field_41c != 0) {
+            M_421CB0();
+            g_66EA48.M_49F770("Blank Screen", 0);
+            M_421F40();
+            if (M_41F840()->field_a2 == 1)
+                M_5B4590(4, (char*)(*(int*)((char*)field_41c + 0x6c) + 0x164c));
+            else
+                M_5B4590(4, (char*)(*(int*)((char*)field_41c + 0x6c) + 0x172c));
+        }
+    }
+}
+#endif
+
 // 0x5B88C0 — game start: resets the per-player tables, fills the 0x3B0-byte
 // launch record (names, computer flags, civs, colours, teams) from the +0x1B0
 // player-slot manager / saved-game object, randomises "random" civs, hands
@@ -2836,13 +3514,6 @@ public:
     char* M_42DB70(int slot);
     void M_42E360(int slot, char* name);
     int Get_42D470();
-};
-class T41CB00Saved {                // 0x41CB00 result
-public:
-    virtual void v00();
-    virtual void Delete(int flag);
-    char* Ref_4CED60(int index);
-    int Get_4CEDA0(int index);
 };
 class T5B88C0Unit { public: void M_5DDC60(); };
 class T5B88C0Player { public: char pad_00[0x88]; T5B88C0Unit* field_88; int Get_48F970(); };
@@ -3246,6 +3917,91 @@ named:
 #undef WORLD_5B88C0
 #endif // !MATCHED_NATIVE
 
+#ifndef MATCHED_NATIVE
+// 0x5B9240 — timed save: when +0x9D0 is set, let the world flush (+0xD0)
+// with g_664530 forced, build "<name> - <date> <time>.mgl" from the local
+// date/time and save it (world +0xF0); on success write the history (world
+// +0xE4, mode 4 or 6) with +0x9D8 raised, else delete the file.
+// WIP: one register: before the +0xE4 call the original loads field_41c into
+// ecx (mov ecx,[esi+0x41c]; mov ebx,[ecx]), ours into eax. Tried a mode
+// local (worse), permute.py (19, no gain).
+extern "C" __declspec(dllimport) int __stdcall GetDateFormatA(unsigned long locale, unsigned long flags,
+    const void* date, const char* fmt, char* out, int len);
+extern "C" __declspec(dllimport) int __stdcall GetTimeFormatA(unsigned long locale, unsigned long flags,
+    const void* time, const char* fmt, char* out, int len);
+extern int g_664530;
+extern int g_64d4b8;
+extern char g_662be0[];
+extern "C" long __cdecl time_5FD3A5(long* t);
+extern "C" void* __cdecl localtime_5FD245(long* t);
+extern "C" int __cdecl remove_5FCC68(const char* path);
+class T5B9240World {
+public:
+    virtual void w00(); virtual void w04(); virtual void w08(); virtual void w0C();
+    virtual void w10(); virtual void w14(); virtual void w18(); virtual void w1C();
+    virtual void w20(); virtual void w24(); virtual void w28(); virtual void w2C();
+    virtual void w30(); virtual void w34(); virtual void w38(); virtual void w3C();
+    virtual void w40(); virtual void w44(); virtual void w48(); virtual void w4C();
+    virtual void w50(); virtual void w54(); virtual void w58(); virtual void w5C();
+    virtual void w60(); virtual void w64(); virtual void w68(); virtual void w6C();
+    virtual void w70(); virtual void w74(); virtual void w78(); virtual void w7C();
+    virtual void w80(); virtual void w84(); virtual void w88(); virtual void w8C();
+    virtual void w90(); virtual void w94(); virtual void w98(); virtual void w9C();
+    virtual void wA0(); virtual void wA4(); virtual void wA8(); virtual void wAC();
+    virtual void wB0(); virtual void wB4(); virtual void wB8(); virtual void wBC();
+    virtual void wC0(); virtual void wC4(); virtual void wC8(); virtual void wCC();
+    virtual void Flush_D0();                                     // +0xD0
+    virtual void wD4(); virtual void wD8(); virtual void wDC(); virtual void wE0();
+    virtual char History_E4(char* name, int mode);               // +0xE4
+    virtual void wE8(); virtual void wEC();
+    virtual char Save_F0(char* name, int quick, int a3);         // +0xF0
+};
+typedef int (__cdecl* FnSpr5B9240_2)(char* dst, const char* fmt);
+typedef int (__cdecl* FnSpr5B9240_4)(char* dst, const char* fmt, char* a, char* b);
+typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* b, char* c);
+WIP_FUNC(0x5B9240)
+int C_vt62C1E0::QuickSave_5B9240()
+{
+    long t;
+    char name[260];
+    char path[260];
+    char date[256];
+    char who[260];
+    char clock[256];
+    char stamp[1024];
+    if (Get9D0_421820()) {
+        int old = g_664530;
+        g_664530 = 1;
+        g_64d4b8 = 100;
+        ((T5B9240World*)field_41c)->Flush_D0();
+        g_664530 = old;
+        time_5FD3A5(&t);
+        localtime_5FD245(&t);
+        ((FnSpr5B9240_2)sub_5FCE14)(who, g_662be0);
+        GetDateFormatA(0x400, 0, 0, "dd'-'MMM'-'yyyy", date, 0x100);
+        GetTimeFormatA(0x400, 0, 0, "HH'`'mm'`'ss", clock, 0x100);
+        ((FnSpr5B9240_4)sub_5FCE14)(stamp, "%s %s", date, clock);
+        ((FnSpr5B9240_5)sub_5FCE14)(name, "%s - %s %s.mgl", slot08_41C900(0x2646), who, stamp);
+        ((FnSpr5B9240_4)sub_5FCE14)(path, "%s%s", (char*)field_24 + 0xb3a, name);
+        if (!((T5B9240World*)field_41c)->Save_F0(name, Get9D0_421820() != 0, 0))
+            goto fail;
+        int keep = Get9D8_421790();
+        Set9D8_421AC0(1);
+        if (!((T5B9240World*)field_41c)->History_E4(name, Get9D0_421820() ? 4 : 6)) {
+            Set9D8_421AC0(0);
+            goto fail;
+        }
+        Set9D8_421AC0(keep);
+        if (!Get9D0_421820())
+            remove_5FCC68(path);
+    }
+    return 1;
+fail:
+    remove_5FCC68(path);
+    return 0;
+}
+#endif
+
 // 0x5B9430 — enter the game screen: new the 0x181C game screen (0x4D70C0) into
 // +0x149C (a failed one is deleted and the world's +0xCC slot runs), show the
 // multiplayer wait screen unless the slot manager says not to, drop the
@@ -3484,6 +4240,51 @@ void C_vt62C1E0::M_5B9DF0()
 }
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0
+
+// 0x5BA080 — open the scenario editor on a file: blank screen, restore the
+// display, drop the old editor / main menu, new the 0xED4 editor screen
+// (0x505C60(name, a2)); a failed one (+0xDC) falls back to screen 0. Else stop
+// the scenario sound, show it, drop the editor dialogs and re-centre the mouse.
+extern unsigned char g_75ff35;
+class T5BA080Edit {
+public:
+    T5BA080Edit(char* name, int a2);   // 0x505C60
+    char pad_00[0xdc];
+    int field_dc;                      // +0xDC nonzero = construction failed
+    char pad_e0[0xed4 - 0xe0];
+};
+class T5BA080Snd { public: void M_499660(); };
+MATCH_FUNC(0x5BA080)
+int C_vt62C1E0::M_5BA080(char* name, int a2)
+{
+    Hook_421E60();
+    g_75ff35 = 0;
+    g_66EA48.M_49F770("Blank Screen", 0);
+    M_421F20();
+    g_66EA48.M_49F960("Scenario Editor Screen");
+    g_66EA48.M_49F960("Main Menu");
+    T5BA080Edit* ed = new T5BA080Edit(name, a2);
+    if (ed == 0 || ed->field_dc != 0) {
+        g_66EA48.M_49F960("Scenario Editor Screen");
+        g_66EA48.M_49F960("Status Screen");
+        Hook_421EC0();
+        if (M_5B50D0(0) == 0)
+            M_41F5F0();
+        return 0;
+    }
+    if (field_84) {
+        ((T5BA080Snd*)field_84)->M_499660();
+        field_1494 = 0;
+    }
+    g_66EA48.M_49F770("Scenario Editor Screen", 0);
+    g_66EA48.M_49F960("Scenario Editor Open");
+    g_66EA48.M_49F960("Scenario Editor Menu");
+    g_66EA48.M_49F960("Status Screen");
+    if (field_1E8 && field_30 && !IsIconic(field_28))
+        field_1E8->Center_48B540();
+    Hook_421EC0();
+    return 1;
+}
 #endif // !MATCHED_NATIVE
 
 // 0x5BA220 — pack the game options (0x4215B0) and settings (0x5BAC30) into a

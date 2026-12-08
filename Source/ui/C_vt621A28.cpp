@@ -8,9 +8,12 @@ public:
     V4(10) V4(11) V4(12) V4(13) V4(14) V4(15) V4(16) V4(17) V4(18) V4(19)
     V4(20) V4(21) V4(22) V4(23) V4(24) V4(25) V4(26) V4(27) V4(28) V4(29)
     V4(30) V4(31) V4(32) V4(33) V4(34) V4(35) V4(36) V4(37) V4(38) V4(39)
-#undef V4
     virtual void v_280();
     virtual void Notify_284(void* p);
+    V4(41) V4(42) V4(43) V4(44) V4(45) V4(46)
+    virtual void v_2e8(); virtual void v_2ec(); virtual void v_2f0();
+    virtual void Sync_2F4();
+#undef V4
 };
 
 
@@ -138,6 +141,20 @@ C_vt621A28_Dtor_48C1F0::~C_vt621A28_Dtor_48C1F0()
 }
 #endif
 
+// 0x48CB50 — slot +0x5C: the base 0x41A3E0, then clear the +0xAC/+0xB0/
+// +0xB4/+0xC4/+0xBC movement fields and resync through slot +0x2F4.
+MATCH_FUNC(0x48CB50)
+void C_vt621A28::Set_48CB50(int a1)
+{
+    Base_41A3E0(a1);
+    f_ac = 0;
+    f_b0 = 0;
+    f_b4 = 0;
+    f_c4 = 0;
+    f_bc = 0;
+    ((C_vt621A28_VT*)this)->Sync_2F4();
+}
+
 // 0x48D490 — slot +0x24 update: step the mover by the frame time, take its
 // speed, fire the arrival notification once, then the base update 0x41A2C0.
 MATCH_FUNC(0x48D490)
@@ -157,6 +174,44 @@ unsigned char C_vt621A28::Update_48D490()
         speed_a4 = 0;
     }
     return Update_41A2C0();
+}
+
+// 0x48E8F0 — master-type change: when the current sprite (+0x10) is the old
+// master's moving (+0xC8) or standing (+0xCC) sprite, switch to the new
+// master's one through slot +0x40; then the base 0x52A8B0.
+struct T48E8F0Master {
+    char pad_00[0xc8];
+    void* sprite_c8;              // +0xC8
+    void* sprite_cc;              // +0xCC
+};
+class T48E8F0 {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void SetSprite_40(void* s);
+    int id_04;                    // +0x04
+    T48E8F0Master* master_08;     // +0x08
+    int pad_0c;
+    void* sprite_10;              // +0x10
+    void Base_52A8B0(T48E8F0Master* m);
+    void Change_48E8F0(T48E8F0Master* m);
+};
+MATCH_FUNC(0x48E8F0)
+void T48E8F0::Change_48E8F0(T48E8F0Master* m)
+{
+    void* s;
+    if (sprite_10 == master_08->sprite_c8)
+        s = m->sprite_c8;
+    else if (sprite_10 == master_08->sprite_cc)
+        s = m->sprite_cc;
+    else
+        goto done;
+    if (s)
+        SetSprite_40(s);
+done:
+    Base_52A8B0(m);
 }
 
 // 0x492210 — reset the movement state: targets/flags cleared, vcall +0x1F4,

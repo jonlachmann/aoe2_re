@@ -114,6 +114,30 @@ void __cdecl sub_5C53A0()
     sub_5DEFD0();
 }
 
+// 0x5C53E0 — queue a map flare at (x, y): up to nine in +0x924 / +0x94C
+// (count +0x974), then the 0x5E2760 notification 0xB92.
+class C_vt62C7CC_53E0 {
+public:
+    char pad_000[0x924];
+    float x_924[10];              // +0x924
+    float y_94c[10];              // +0x94C
+    int count_974;                // +0x974
+    void M_5E2760(int code, float x, float y, int a, int b, int c);
+    void Flare_5C53E0(float x, float y);
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C53E0)
+void C_vt62C7CC_53E0::Flare_5C53E0(float x, float y)
+{
+    if (count_974 < 9) {
+        x_924[count_974] = x;
+        y_94c[count_974] = y;
+        count_974++;
+        M_5E2760(0xb92, x, y, 0, 0, 0);
+    }
+}
+#endif
+
 // 0x5C5520 — slot 37: in game modes 4..7 (and 0x41F660 clear), on screen 0x7C
 // clear the world selection (redraw) and run slot 63 code 9; then the
 // 0x62D080 base 0x5DF7F0.

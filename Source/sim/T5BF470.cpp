@@ -29,6 +29,133 @@ S5BEF30* S5BEF30::Init_5BEF30(int v)
     return this;
 }
 
+// Trigger condition / effect views (sim/S5BDBD0.hpp, sim/S5BE940.hpp) and
+// the trigger system owner (+0x3C).
+#include "sim/S5BFCC0.hpp"
+#include "sim/C_vt62C1E0.hpp"
+extern void __cdecl sub_5F90B0(void* p);                 // free
+class T5BF470Cond {                                        // S5BDBD0
+public:
+    void D_4378C0();                                       // folded empty dtor
+    unsigned char M_5BD640(int time, void* owner);         // evaluate (0 / 1 / 2)
+    char M_5BDC20(void* owner, int a2, int a3, int a4);    // valid
+    void Save_5BD600(int fd);
+};
+class T5BF470Eff {                                         // S5BE940
+public:
+    void D_5BDF70();                                       // free the strings
+    void M_5BE0A0(void* owner);                            // execute
+    char M_5BEC70(void* owner, int a2, int a3, int a4, int a5, int a6); // valid
+    void Adjust_5BEC40(int removed);
+    void Save_5BDFB0(int fd);
+};
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+#define OWNER_5BF470 ((S5BFCC0*)field_3c)
+#define COND_5BF470(i) ((T5BF470Cond*)(int*)array_18[i])
+#define EFF_5BF470(i) ((T5BF470Eff*)(int*)array_28[i])
+
+// 0x5BF270 — teardown: free the texts, remove every effect and condition and
+// free the arrays.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BF270)
+void T5BF470::M_5BF270()
+{
+    if (field_c)
+        sub_5F90B0((void*)field_c);
+    if (field_14)
+        sub_5F90B0((void*)field_14);
+    while (count_30 > 0)
+        Remove_5BF990(0);
+    if (field_34 > 0) {
+        sub_5F90B0((int*)array_28);
+        sub_5F90B0((void*)field_2c);
+    }
+    while (count_20 > 0)
+        Remove_5BF6D0(0);
+    if (field_24 > 0) {
+        sub_5F90B0((int*)array_18);
+        sub_5F90B0((void*)field_1c);
+    }
+}
+
+// 0x5BF300 — save: state, flags, text id, time, the two texts (length incl.
+// NUL), the effects and their order, the conditions and their order.
+MATCH_FUNC(0x5BF300)
+void T5BF470::Save_5BF300(int fd)
+{
+    sub_4BEBD0(fd, &field_0, 4);
+    sub_4BEBD0(fd, &field_4, 1);
+    sub_4BEBD0(fd, &field_10, 4);
+    sub_4BEBD0(fd, &field_5, 1);
+    sub_4BEBD0(fd, &field_8, 4);
+    sub_4BEBD0(fd, &field_38, 4);
+    int n;
+    if (field_c)
+        n = strlen((char*)field_c) + 1;
+    else
+        n = 0;
+    sub_4BEBD0(fd, &n, 4);
+    if (n > 0)
+        sub_4BEBD0(fd, (void*)field_c, n);
+    if (field_14)
+        n = strlen((char*)field_14) + 1;
+    else
+        n = 0;
+    sub_4BEBD0(fd, &n, 4);
+    if (n > 0)
+        sub_4BEBD0(fd, (void*)field_14, n);
+    sub_4BEBD0(fd, &count_30, 4);
+    int i;
+    for (i = 0; i < count_30; i++)
+        EFF_5BF470(i)->Save_5BDFB0(fd);
+    for (i = 0; i < count_30; i++)
+        sub_4BEBD0(fd, &((int*)field_2c)[i], 4);
+    sub_4BEBD0(fd, &count_20, 4);
+    for (i = 0; i < count_20; i++)
+        COND_5BF470(i)->Save_5BD600(fd);
+    for (i = 0; i < count_20; i++)
+        sub_4BEBD0(fd, &((int*)field_1c)[i], 4);
+}
+
+// 0x5BF470 — tick an armed trigger (state 1) by n: every condition must hold
+// (0x5BD640; 2 = failed for good -> state 3), then run every effect
+// (0x5BE0A0); a non-looping trigger goes to state 2. Objective state changes
+// post notification 0x8A once per tick (owner +0x04).
+MATCH_FUNC(0x5BF470)
+void T5BF470::M_5BF470(int n)
+{
+    if (field_0 != 1)
+        return;
+    field_38 += n;
+    int i;
+    for (i = 0; i < count_20; i++) {
+        int r = COND_5BF470(i)->M_5BD640(field_38, OWNER_5BF470->owner_00);
+        if (r == 0)
+            break;
+        if (r == 2) {
+            field_0 = 3;
+            if (field_5 && !OWNER_5BF470->flag_04) {
+                g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
+                OWNER_5BF470->flag_04 = 1;
+            }
+            break;
+        }
+    }
+    if (i == count_20) {
+        for (i = 0; i < count_30; i++)
+            EFF_5BF470(i)->M_5BE0A0(OWNER_5BF470->owner_00);
+        field_38 = 0;
+        if (!field_4) {
+            field_0 = 2;
+            if (field_5 && !OWNER_5BF470->flag_04) {
+                g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
+                OWNER_5BF470->flag_04 = 1;
+            }
+        }
+    }
+}
+#endif
+
 MATCH_FUNC(0x5BF6B0)
 int T5BF470::Get_5BF6B0(int index)
 {
@@ -36,6 +163,64 @@ int T5BF470::Get_5BF6B0(int index)
         return 0;
     return array_18[index];
 }
+
+// 0x5BF6D0 / 0x5BF990 — delete condition / effect index: free it, compact
+// the array and the order list, renumber the order entries.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BF6D0)
+bool T5BF470::Remove_5BF6D0(int index)
+{
+    if (index >= count_20 || index < 0)
+        return false;
+    T5BF470Cond* c = COND_5BF470(index);
+    if (c) {
+        c->D_4378C0();
+        sub_5F90B0(c);
+    }
+    int i;
+    for (i = index; i < count_20; i++)
+        array_18[i] = array_18[i + 1];
+    int pos = count_20;
+    for (i = 0; i < count_20; i++) {
+        if (((int*)field_1c)[i] == index) {
+            pos = i;
+            break;
+        }
+    }
+    for (i = pos; i < count_20; i++)
+        ((int*)field_1c)[i] = ((int*)field_1c)[i + 1];
+    count_20--;
+    for (i = 0; i < count_20; i++) {
+        if (((int*)field_1c)[i] >= index)
+            ((int*)field_1c)[i]--;
+    }
+    return true;
+}
+
+// 0x5BF790 / 0x5BFA60 — move a condition / effect order entry.
+MATCH_FUNC(0x5BF790)
+int T5BF470::Move_5BF790(int from, int to)
+{
+    if (from < 0 || from >= count_20 || to < 0 || to >= count_20)
+        return 0;
+    int i;
+    if (to < from) {
+        int v = ((int*)field_1c)[from];
+        for (i = from; i > to; i--)
+            ((int*)field_1c)[i] = ((int*)field_1c)[i - 1];
+        ((int*)field_1c)[to] = v;
+        return 1;
+    }
+    if (to > from) {
+        int v = ((int*)field_1c)[from];
+        for (i = from; i < to; i++)
+            ((int*)field_1c)[i] = ((int*)field_1c)[i + 1];
+        ((int*)field_1c)[to] = v;
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 MATCH_FUNC(0x5BF820)
 int T5BF470::Get_5BF820()
@@ -51,11 +236,68 @@ int T5BF470::Get_5BF970(int index)
     return array_28[index];
 }
 
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BF990)
+bool T5BF470::Remove_5BF990(int index)
+{
+    if (index >= count_30 || index < 0)
+        return false;
+    T5BF470Eff* e = EFF_5BF470(index);
+    if (e) {
+        e->D_5BDF70();
+        sub_5F90B0(e);
+    }
+    int i;
+    for (i = index; i < count_30; i++)
+        array_28[i] = array_28[i + 1];
+    int pos = count_30;
+    for (i = 0; i < count_30; i++) {
+        if (((int*)field_2c)[i] == index) {
+            pos = i;
+            break;
+        }
+    }
+    for (i = pos; i < count_30; i++)
+        ((int*)field_2c)[i] = ((int*)field_2c)[i + 1];
+    count_30--;
+    for (i = 0; i < count_30; i++) {
+        if (((int*)field_2c)[i] >= index)
+            ((int*)field_2c)[i]--;
+    }
+    return true;
+}
+#endif
+
 MATCH_FUNC(0x5BFA50)
 int T5BF470::Get_5BFA50()
 {
     return *(int*)((char*)this + 0x2c);
 }
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BFA60)
+int T5BF470::Move_5BFA60(int from, int to)
+{
+    if (from < 0 || from >= count_30 || to < 0 || to >= count_30)
+        return 0;
+    int i;
+    if (to < from) {
+        int v = ((int*)field_2c)[from];
+        for (i = from; i > to; i--)
+            ((int*)field_2c)[i] = ((int*)field_2c)[i - 1];
+        ((int*)field_2c)[to] = v;
+        return 1;
+    }
+    if (to > from) {
+        int v = ((int*)field_2c)[from];
+        for (i = from; i < to; i++)
+            ((int*)field_2c)[i] = ((int*)field_2c)[i + 1];
+        ((int*)field_2c)[to] = v;
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 // 0x5BFAF0 — assign the +0x14 name string (0x499C40).
 MATCH_FUNC(0x5BFAF0)
@@ -75,6 +317,29 @@ void T5BF470::SetInt_5BFB20(int v)
 {
     *(int*)((char*)this + 0x8) = v;
 }
+
+// 0x5BFB30 — description text (0x499C40 assign) and string id.
+MATCH_FUNC(0x5BFB30)
+void T5BF470::SetText_5BFB30(int text, int id)
+{
+    sub_499C40((char*)this + 0xc, text);
+    field_10 = id;
+}
+
+// 0x5BFB50 — set the state; an active objective trigger posts 0x8A once.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BFB50)
+void T5BF470::SetState_5BFB50(int state)
+{
+    if (field_0 != state) {
+        field_0 = state;
+        if (field_5 && !OWNER_5BF470->flag_04) {
+            g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
+            OWNER_5BF470->flag_04 = 1;
+        }
+    }
+}
+#endif
 
 MATCH_FUNC(0x5BFBA0)
 void T5BF470::SetByte_5BFBA0(unsigned char v)
@@ -113,3 +378,32 @@ char T5BF470::Get_5BFC00()
 {
     return *(char*)((char*)this + 0x4);
 }
+
+// 0x5BFC10 — a trigger was removed: fix the effects' trigger indices.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BFC10)
+void T5BF470::M_5BFC10(int removed)
+{
+    for (int i = 0; i < count_30; i++)
+        EFF_5BF470(i)->Adjust_5BEC40(removed);
+}
+
+// 0x5BFC40 — the trigger is complete: at least one condition or effect and
+// every one of them valid (0x5BEC70 / 0x5BDC20).
+MATCH_FUNC(0x5BFC40)
+char T5BF470::Check_5BFC40()
+{
+    if (count_30 == 0 && count_20 == 0)
+        return 0;
+    int i;
+    for (i = 0; i < count_30; i++) {
+        if (!EFF_5BF470(i)->M_5BEC70(OWNER_5BF470->owner_00, 0, 0, 0, 0, 0))
+            return 0;
+    }
+    for (i = 0; i < count_20; i++) {
+        if (!COND_5BF470(i)->M_5BDC20(OWNER_5BF470->owner_00, 0, 0, 0))
+            return 0;
+    }
+    return 1;
+}
+#endif

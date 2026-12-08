@@ -1,8 +1,8 @@
 # 1_boot_to_menu
 
-815 functions called (815 first seen in this phase): 601 matched, 14 left to match (14 of them WIP), 200 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+815 functions called (815 first seen in this phase): 602 matched, 13 left to match (13 of them WIP), 200 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (14)
+## Left to match (13)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -16,12 +16,11 @@
 | 606 | `sub_4BA810` | 18 | WIP | 1_boot_to_menu | C_pnl_inp::Hook_4BA810 |
 | 611 | `sub_4BA6E0` | 46 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BA6E0 |
 | 699 | `sub_4B3580` | 2 | WIP | 1_boot_to_menu | C_pnl_edit::M_4B3580 |
-| 741 | `sub_522920` | 2 | WIP | 1_boot_to_menu | C_cluster_520CE0::M_522920 |
 | 752 | `sub_4BC750` | 26 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BC750 |
 | 756 | `sub_4AFAC0` | 2 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
 | 766 | `sub_5A6030` | 18 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 
-## Matched (601)
+## Matched (602)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -112,18 +111,18 @@
 | 150 | `sub_41DC10` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::slot36_41DC10 |
 | 151 | `sub_4BDE90` | 1 | MATCH | 1_boot_to_menu | S4BDE90::M_4BDE90 |
 | 152 | `sub_41DC80` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::slot37_41DC80 |
-| 155 | `sub_440A90` | 2 | MATCH | 1_boot_to_menu | S440B40::M_440A90 |
-| 156 | `sub_440D00` | 2 | MATCH | 1_boot_to_menu | S440B40::M_440D00 |
+| 155 | `sub_440A90` | 2 | MATCH | 1_boot_to_menu | C_vt61E948::M_440A90 |
+| 156 | `sub_440D00` | 2 | MATCH | 1_boot_to_menu | C_vt61E948::M_440D00 |
 | 157 | `sub_440F70` | 11 | MATCH | 1_boot_to_menu | sub_440F70 |
 | 158 | `sub_4378C0` | 40 | MATCH | 1_boot_to_menu | C_pnl_edit::M_4378C0 |
-| 159 | `sub_440BC0` | 3 | MATCH | 1_boot_to_menu | S440B40::M_440BC0 |
-| 160 | `sub_440C00` | 2 | MATCH | 1_boot_to_menu | S440B40::M_440C00 |
-| 161 | `sub_440CC0` | 2 | MATCH | 1_boot_to_menu | S440B40::M_440CC0 |
-| 162 | `sub_440D40` | 2 | MATCH | 1_boot_to_menu | S440B40::M_440D40 |
-| 163 | `sub_440C40` | 3 | MATCH | 1_boot_to_menu | S440B40::M_440C40 |
+| 159 | `sub_440BC0` | 3 | MATCH | 1_boot_to_menu | C_vt61E948::M_440BC0 |
+| 160 | `sub_440C00` | 2 | MATCH | 1_boot_to_menu | C_vt61E948::M_440C00 |
+| 161 | `sub_440CC0` | 2 | MATCH | 1_boot_to_menu | C_vt61E948::M_440CC0 |
+| 162 | `sub_440D40` | 2 | MATCH | 1_boot_to_menu | C_vt61E948::M_440D40 |
+| 163 | `sub_440C40` | 3 | MATCH | 1_boot_to_menu | C_vt61E948::M_440C40 |
 | 166 | `sub_6033C4` | 6 | MATCH | 1_boot_to_menu | sub_6033C4 |
-| 173 | `sub_440B40` | 1 | MATCH | 1_boot_to_menu | S440B40::M_440B40 |
-| 174 | `sub_440B80` | 1 | MATCH | 1_boot_to_menu | S440B40::M_440B80 |
+| 173 | `sub_440B40` | 1 | MATCH | 1_boot_to_menu | C_vt61E948::M_440B40 |
+| 174 | `sub_440B80` | 1 | MATCH | 1_boot_to_menu | C_vt61E948::M_440B80 |
 | 175 | `sub_5BAD80` | 2 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BAD80 |
 | 176 | `sub_5BAEC0` | 1 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BAEC0 |
 | 177 | `sub_5BAD60` | 1 | MATCH | 1_boot_to_menu | C_vt62C1E0::SetInt_5BAD60 |
@@ -187,7 +186,7 @@
 | 241 | `sub_49FED0` | 1 | MATCH | 1_boot_to_menu | C_cluster_49F630::M_49FED0 |
 | 242 | `sub_41C900` | 2 | MATCH | 1_boot_to_menu | C_vt61DF78::M_41C900 |
 | 243 | `sub_41C920` | 239 | MATCH | 1_boot_to_menu | C_vt61DF78::slot09_41C920 |
-| 244 | `sub_45DDB0` | 1 | MATCH | 1_boot_to_menu | C_cluster_45F8A0::Init_45DDB0 |
+| 244 | `sub_45DDB0` | 1 | MATCH | 1_boot_to_menu | C_cluster_45DF20::Init_45DDB0 |
 | 245 | `sub_619780` | 1 | MATCH | 1_boot_to_menu | sub_619780 |
 | 246 | `sub_45DF20` | 2 | MATCH | 1_boot_to_menu | C_cluster_45DF20::M_45DF20 |
 | 247 | `sub_5ECE5C` | 2 | MATCH | 1_boot_to_menu | C_cluster_45DF20::M_5ECE5C |
@@ -197,12 +196,12 @@
 | 251 | `sub_45EDE0` | 2 | MATCH | 1_boot_to_menu | S45EDE0::M_45EDE0 |
 | 252 | `sub_45EAE0` | 1 | MATCH | 1_boot_to_menu | C_cluster_45DF20::M_45EAE0 |
 | 253 | `sub_45F8E0` | 23 | MATCH | 1_boot_to_menu | TDrawArea::Init_45F8E0 |
-| 254 | `sub_45FB60` | 23 | MATCH | 1_boot_to_menu | S_45FB60::M_45FB60 |
+| 254 | `sub_45FB60` | 23 | MATCH | 1_boot_to_menu | TDrawArea::M_45FB60 |
 | 255 | `sub_45FED0` | 25 | MATCH | 1_boot_to_menu | TDrawArea::SetSize_45FED0 |
 | 256 | `sub_460660` | 151 | MATCH | 1_boot_to_menu | TDrawArea::SetClipRect_460660 |
 | 258 | `sub_522EB0` | 48 | MATCH | 1_boot_to_menu | C_cluster_522EB0::C_cluster_522EB0 |
 | 259 | `sub_522C70` | 48 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522C70 |
-| 260 | `sub_5DCC30` | 48 | MATCH | 1_boot_to_menu | S5DCC30::Init_5DCC30 |
+| 260 | `sub_5DCC30` | 48 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_5DCC30 |
 | 261 | `sub_5DC590` | 48 | MATCH | 1_boot_to_menu | C_cluster_522D20::Hook_5DC590 |
 | 262 | `sub_522D20` | 48 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522D20 |
 | 263 | `sub_522FF0` | 199 | MATCH | 1_boot_to_menu | C_cluster_522EB0::SetRect_522FF0 |
@@ -251,7 +250,7 @@
 | 392 | `sub_5203C0` | 1 | MATCH | 1_boot_to_menu | C_cluster_520170::M_5203C0 |
 | 393 | `sub_5ECE56` | 1 | MATCH | 1_boot_to_menu | sub_5ECE56 |
 | 394 | `sub_520510` | 1 | MATCH | 1_boot_to_menu | C_cluster_5200F0::M_520510 |
-| 395 | `sub_520400` | 1 | MATCH | 1_boot_to_menu | S520400::Get_520400 |
+| 395 | `sub_520400` | 1 | MATCH | 1_boot_to_menu | C_cluster_5200F0::Get_520400 |
 | 396 | `sub_520410` | 1 | MATCH | 1_boot_to_menu | S520410::M_520410 |
 | 397 | `sub_41E2D0` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::slot24_41E2D0 |
 | 398 | `sub_498700` | 1 | MATCH | 1_boot_to_menu | S498DC0::Init_498700 |
@@ -308,8 +307,8 @@
 | 454 | `sub_439950` | 1 | MATCH | 1_boot_to_menu | C_cluster_438ED0::M_439950 |
 | 456 | `sub_438F10` | 1 | MATCH | 1_boot_to_menu | C_cluster_438F10::M_438F10 |
 | 457 | `sub_421730` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::GetB44_421730 |
-| 458 | `sub_439610` | 1 | MATCH | 1_boot_to_menu | Ref_439610 |
-| 459 | `sub_439410` | 1 | MATCH | 1_boot_to_menu | sub_439410 |
+| 458 | `sub_439610` | 1 | MATCH | 1_boot_to_menu | C_cluster_438F10::Dir_439610 |
+| 459 | `sub_439410` | 1 | MATCH | 1_boot_to_menu | C_cluster_438F10::Default_439410 |
 | 460 | `sub_425650` | 1 | MATCH | 1_boot_to_menu | C_global_66451C::M_425650 |
 | 461 | `sub_43A0A0` | 1 | MATCH | 1_boot_to_menu | Sc439CB0::SetInt_43A0A0 |
 | 462 | `sub_43A090` | 1 | MATCH | 1_boot_to_menu | Sc439CB0::SetInt_43A090 |
@@ -353,7 +352,7 @@
 | 506 | `sub_461C70` | 5 | MATCH | 1_boot_to_menu | TDrawArea::CopyPalette_461C70 |
 | 507 | `sub_422FF0` | 8 | MATCH | 1_boot_to_menu | FadePalette_422FF0 |
 | 508 | `sub_422E20` | 72771 | MATCH | 1_boot_to_menu | Blend_422E20 |
-| 509 | `sub_461CA0` | 72770 | MATCH | 1_boot_to_menu | S461CA0::M_461CA0 |
+| 509 | `sub_461CA0` | 72770 | MATCH | 1_boot_to_menu | TDrawArea::SetPalette_461CA0 |
 | 510 | `sub_45F6F0` | 72772 | MATCH | 1_boot_to_menu | C_cluster_45F5C0::Hook_45F6F0 |
 | 511 | `sub_4A5C10` | 5 | MATCH | 1_boot_to_menu | T4A5C10::Other_4A5C10 |
 | 512 | `sub_4A1E20` | 5 | MATCH | 1_boot_to_menu | C_TribePopUpHelp::M_4A1E20 |
@@ -375,7 +374,7 @@
 | 528 | `sub_41EB30` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::Init_41EB30 |
 | 529 | `sub_41F8B0` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::M_41F8B0 |
 | 530 | `sub_409A10` | 3 | MATCH | 1_boot_to_menu | C_vt61C62C::M_409A10 |
-| 531 | `sub_4647C0` | 1 | MATCH | 1_boot_to_menu | T4647C0::Init_4647C0 |
+| 531 | `sub_4647C0` | 1 | MATCH | 1_boot_to_menu | T464FD0::Init_4647C0 |
 | 532 | `sub_4BE760` | 3 | MATCH | 1_boot_to_menu | sub_4BE760 |
 | 533 | `sub_5FDFA4` | 1 | MATCH | 1_boot_to_menu | sub_5FDFA4 |
 | 534 | `sub_4BE980` | 131 | MATCH | 1_boot_to_menu | sub_4BE980 |
@@ -566,6 +565,7 @@
 | 738 | `sub_4EE210` | 1 | MATCH | 1_boot_to_menu | Free_4EE210 |
 | 739 | `sub_521090` | 2 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_521090 |
 | 740 | `sub_5210D0` | 2 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_5210D0 |
+| 741 | `sub_522920` | 2 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_522920 |
 | 742 | `sub_521780` | 1 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_521780 |
 | 743 | `sub_5219B0` | 4289666 | MATCH | 1_boot_to_menu | C_cluster_520CE0::Find_5219B0 |
 | 744 | `sub_5219E0` | 4289666 | MATCH | 1_boot_to_menu | C_cluster_520CE0::Find_5219E0 |
@@ -595,7 +595,7 @@
 | 781 | `sub_472B00` | 1 | MATCH | 1_boot_to_menu | C_cluster_472AA0::M_472B00 |
 | 782 | `sub_472B20` | 2 | MATCH | 1_boot_to_menu | C_cluster_472AA0::Hook_472B20 |
 | 783 | `sub_464FF0` | 2 | MATCH | 1_boot_to_menu | T464FD0::M_464FF0 |
-| 784 | `sub_464290` | 2 | MATCH | 1_boot_to_menu | S46GetBulk::Get_464290 |
+| 784 | `sub_464290` | 2 | MATCH | 1_boot_to_menu | T463320::Get_464290 |
 | 785 | `sub_499C40` | 2 | MATCH | 1_boot_to_menu |  |
 | 786 | `sub_539B00` | 1 | MATCH | 1_boot_to_menu | C_global_6645C4::M_539B00 |
 | 787 | `sub_4732B0` | 1 | MATCH | 1_boot_to_menu | C_global_6645C4::M_4732B0 |
@@ -609,11 +609,11 @@
 | 795 | `sub_472EF0` | 120 | MATCH | 1_boot_to_menu | S472EF0::M_472EF0 |
 | 796 | `sub_41C8F0` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::Get_41C8F0 |
 | 797 | `sub_41CF70` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::slot01_41CF70 |
-| 798 | `sub_42D210` | 2144833 | MATCH | 1_boot_to_menu | S42D210::Check_42D210 |
+| 798 | `sub_42D210` | 2144833 | MATCH | 1_boot_to_menu | C_global_66451C::M_42D210 |
 | 799 | `sub_415750` | 625 | MATCH | 1_boot_to_menu | C_vt61D890::M_415750 |
 | 800 | `sub_5BB2D0` | 2144832 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5BB2D0 |
 | 801 | `sub_420450` | 2144832 | MATCH | 1_boot_to_menu | C_vt61DF78::M_420450 |
-| 802 | `sub_45F8A0` | 125 | MATCH | 1_boot_to_menu | C_cluster_45F8A0::M_45F8A0 |
+| 802 | `sub_45F8A0` | 125 | MATCH | 1_boot_to_menu | C_cluster_45DF20::M_45F8A0 |
 | 803 | `sub_5214E0` | 2144832 | MATCH | 1_boot_to_menu | C_cluster_520CE0::M_5214E0 |
 | 804 | `sub_521580` | 2144832 | MATCH | 1_boot_to_menu | C_cluster_520CE0::Hook_521580 |
 | 805 | `sub_521500` | 2144832 | MATCH | 1_boot_to_menu | C_cluster_520CE0::Hook_521500 |

@@ -29,9 +29,14 @@ public:
     short field_100;              // +0x100
     short field_102;              // +0x102
     short field_104;              // +0x104
-    char pad_106[0x11c - 0x106];  // +0x106..+0x11C
+    char pad_106[0x108 - 0x106];  // +0x106..+0x108
+    int field_108;                // +0x108 font (0x4D6B20)
+    char pad_10c[0x11c - 0x10c];  // +0x10C..+0x11C
     int field_11c;                // +0x11C line height (0x4D6C00)
-    char pad_120[0x150 - 0x120];  // +0x120..+0x150
+    char pad_120[0x138 - 0x120];  // +0x120..+0x138
+    int field_138;                // +0x138 text colour (0x4D6B20)
+    int field_13c;                // +0x13C shadow colour
+    char pad_140[0x150 - 0x140];  // +0x140..+0x150
     short field_150;              // +0x150
     char pad_152[0x154 - 0x152];  // +0x152..+0x154
     int field_154;                // +0x154

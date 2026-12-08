@@ -58,6 +58,47 @@ C_vt62A0C0_584C90::C_vt62A0C0_584C90(int a, int b) : C_cluster_411D20(a, b)
 #endif
 
 
+// 0x584EF0 — slot 9: unit classes this expert handles (7-10, 0xF, 0x20).
+MATCH_FUNC(0x584EF0)
+int C_vt62A0C0::Handles_584EF0(int cls)
+{
+    if (cls == 7 || cls == 9 || cls == 0xa || cls == 0xf || cls == 8 || cls == 0x20)
+        return 1;
+    return 0;
+}
+
+// 0x584F20 — slot 22: order object id; classes 9/0xA/0xF through slot 24,
+// the rest through the base 0x4157E0.
+struct Type584F20 { char pad_00[0x16]; short f16; };
+struct Obj584F20 {
+    char pad_00[8];
+    Type584F20* type_8;           // +0x08
+    char pad_0c[0x38 - 0xc];
+    float x_38, y_3c, z_40;       // +0x38
+};
+struct Tbl584F20 { Obj584F20* Find_5EA420(int id); };
+struct Info584F20 { char pad_00[0x8c]; Tbl584F20* table_8c; };
+struct Unit584F20 {
+    char pad_00[0xc];
+    Info584F20* info_c;           // +0x0C
+    int M_537DE0(int id, int a2);
+};
+MATCH_FUNC(0x584F20)
+int C_vt62A0C0::Order_584F20(int id, int a2)
+{
+#ifndef MATCHED_NATIVE
+    Obj584F20* o = unit_04->info_c->table_8c->Find_5EA420(id);
+    if (!o)
+        return 0;
+    int c = o->type_8->f16;
+    if (c == 9 || c == 0xa || c == 0xf)
+        return slot_24(id, a2);
+    return Base_4157E0(id, a2);
+#else
+    return 0;
+#endif
+}
+
 MATCH_FUNC(0x584F80)
 int __stdcall C_vt62A0C0::M_584F80(char* p)
 {
@@ -68,6 +109,34 @@ int __stdcall C_vt62A0C0::M_584F80(char* p)
     if (id == 1 || id == 0x2a)
         return 0;
     return 1;
+}
+
+// 0x584FB0 — slot 10: unit types this expert handles (0x2C1, 0x2C5, 0x2C9).
+MATCH_FUNC(0x584FB0)
+int C_vt62A0C0::HandlesType_584FB0(int type)
+{
+    if (type == 0x2c1 || type == 0x2c5 || type == 0x2c9)
+        return 1;
+    return 0;
+}
+
+// 0x584FE0 — slot 47: group of a unit class, -1 if none.
+MATCH_FUNC(0x584FE0)
+int C_vt62A0C0::Group_584FE0(int cls)
+{
+    switch (cls) {
+    case 7:
+        return 1;
+    case 0x20:
+        return 4;
+    case 8:
+        return 3;
+    case 0xf:
+        return 0;
+    case 5: case 0x1f: case 0x21:
+        return 2;
+    }
+    return -1;
 }
 
 MATCH_FUNC(0x589AE0)
@@ -273,6 +342,26 @@ void T589B70Rec::Save_589F20(int fd)
     sub_4BEBD0(fd, &id, 2);
     id = (ref_48 == 0) ? -1 : *(short*)((char*)ref_48 + 0xc);
     sub_4BEBD0(fd, &id, 2);
+}
+
+// 0x585BB0 — slot 57: take over object id (unless the 0x278 task is already
+// set and a2 is 0): when the unit accepts it (0x537DE0), switch to task 0x278
+// and record the object's class and position (or -1 / origin if it is gone).
+MATCH_FUNC(0x585BB0)
+int C_vt62A0C0::Take_585BB0(int id, int a2)
+{
+#ifndef MATCHED_NATIVE
+    if ((a2 != 0 || task_30 != 0x278) && unit_04->M_537DE0(id, a2) == 1) {
+        Obj584F20* o = unit_04->info_c->table_8c->Find_5EA420(id);
+        SetTask_412BF0(0x278);
+        if (!o)
+            Note_416DA0(id, -1, 0.0f, 0.0f, 0.0f);
+        else
+            Note_416DA0(id, o->type_8->f16, o->x_38, o->y_3c, o->z_40);
+        return 1;
+    }
+#endif
+    return 0;
 }
 
 MATCH_FUNC(0x585DC0)

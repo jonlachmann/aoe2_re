@@ -6,5 +6,5 @@
 
 class C_cluster_4DF9A0_member_101C {
 public:
-    void method_000();  // sub_4E8020 [lifted]
+    void method_000();  // sub_4E8020 [matched] — Source/ui/C_scr_game.cpp
 };

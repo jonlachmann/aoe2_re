@@ -48,6 +48,9 @@ public:
     C_vt621F6C* field_830;        // +0x830 extra button
     int field_834;                // +0x834 built
 
+    void Reset_4D58B0();
+    int Idle_4D5A10();            // slot +0x4C
+    int Notify_4D5A70(C_vt621F6C* who, int code, int a3, int a4); // slot +0xC4
     void FillPlayers_4D5C20();
     void FillCampaigns_4D5D40();
     void Start_4D5E00();

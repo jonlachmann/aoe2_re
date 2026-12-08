@@ -274,6 +274,8 @@ public:
     void** Alloc_482920(int cls);
     void Free_4829B0(M6213Pool* p, void** cell);   // matched as stdcall sub_4829B0 (C_vt6213C0.cpp)
     void DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf* surf, unsigned char mode);
+    void Flush_482F10();          // 0x482F10 flush the shape cache
+    void FreeShapes_483010();     // 0x483010 flush + free cache / preloads
     void CacheShape_483080(struct M6213CObj* o);
     void Touch_483470(M6213Tile* t);
 };

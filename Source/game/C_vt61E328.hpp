@@ -227,7 +227,9 @@ public:
     char pad_14[0x1c - 0x14];
     int field_1c;                 // +0x1C
     void* field_20;               // +0x20
-    char pad_24[0x38 - 0x24];
+    char pad_24[0x30 - 0x24];
+    float hp_30;                  // +0x30 hit points (0x4355E0)
+    char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     int field_40;                 // +0x40
@@ -251,9 +253,13 @@ public:
     unsigned char field_16d;      // +0x16D
     unsigned char field_16e;      // +0x16E
     unsigned char field_16f;      // +0x16F
-    char pad_170[0x1c4 - 0x170];
+    char pad_170[0x178 - 0x170];
+    int field_178;                // +0x178 credited id for kind-0x3C attackers (0x4355E0)
+    char pad_17c[0x1c4 - 0x17c];
     C_vt61E328* field_1c4;        // +0x1C4
 
+    void Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a5, int a6); // 0x4355E0 (slot +0x78)
+    float Armor_4356F0(int n, struct S436B50Ent* atk, float mult, int a4, int a5);    // 0x4356F0
     void M_436220(int a, int b);
     int Init_407E80(int a1, int a2, int a3, int a4, int a5);
     int Init_434970(int a1, int a2, int a3, int a4, int a5);

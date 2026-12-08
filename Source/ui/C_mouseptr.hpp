@@ -99,12 +99,14 @@ public:
 
     void Shutdown_48A5D0();
     int Detach_48A610();
+    int Reattach_48A670(TMousePtrSys* sys);
     int LoadCursors_48A8C0(char* name, int id, int keep);
     void FreeSurfaces_48AB10();
     int M_48AB80();
     int Track_48ACF0();
     void Draw_48B000(int force);
     void Erase_48B300();
+    void Disable_48B490();
     void Enable_48B4F0();
     void Center_48B540();
     void DrawPrimary_48B5B0();

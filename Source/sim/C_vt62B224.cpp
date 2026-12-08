@@ -76,3 +76,81 @@ void C_vt62B224::M_598FA0()
 {
     ((T4791D0*)this)->Init_4791D0();
 }
+
+#ifndef MATCHED_NATIVE
+// 0x599030 — text-read ctor of vtable 0x62B224: type-10 read ctor 477E20
+// (f, a2, a3, a4, 0) as the EH base, the literal vtable store, then when rd
+// is set the type-10 read 4788C0 and +4=0xF.
+class TBase62B224Read {
+public:
+    TBase62B224Read(void* f, int a2, int a3, int a4)
+        { ((S4781E0*)this)->Ctor_477E20(f, a2, a3, a4, 0); }
+    ~TBase62B224Read();
+};
+TBase62B224Read::~TBase62B224Read() {}
+class TRead62B224_599030 : public TBase62B224Read {
+public:
+    TRead62B224_599030(void* f, int a2, int a3, int a4, int rd);
+};
+MATCH_FUNC(0x599030)
+TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
+    : TBase62B224Read(f, a2, a3, a4)
+{
+    *(int*)this = 0x62b224;
+    if (rd) {
+        ((S4781E0*)this)->Read_4788C0(f, a2, a3, a4);
+        *(char*)((char*)this + 4) = 0xf;
+    }
+}
+
+// 0x5990B0 — table-load ctor of vtable 0x62B224: type-10 table ctor 477E60
+// (fd, tbl, a3, a4, 0) as the EH base, the literal vtable store, then when ld
+// is set the type-10 table load 478DD0 and +4=0xF.
+class TBase62B224Tbl {
+public:
+    TBase62B224Tbl(int fd, void** tbl, int a3, int a4)
+        { ((S4781E0*)this)->Ctor_477E60(fd, tbl, a3, a4, 0); }
+    ~TBase62B224Tbl();
+};
+TBase62B224Tbl::~TBase62B224Tbl() {}
+class TTbl62B224_5990B0 : public TBase62B224Tbl {
+public:
+    TTbl62B224_5990B0(int fd, void** tbl, int a3, int a4, int ld);
+};
+MATCH_FUNC(0x5990B0)
+TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, int a3, int a4, int ld)
+    : TBase62B224Tbl(fd, tbl, a3, a4)
+{
+    *(int*)this = 0x62b224;
+    if (ld) {
+        ((S4781E0*)this)->Load_478DD0(fd, tbl, a3, a4);
+        *(char*)((char*)this + 4) = 0xf;
+    }
+}
+
+// 0x599130 — slot factory: allocate a guest 0xA4-byte object and run its
+// ctor 53CBC0(this, a1, a2, a3, a4, 1).
+class TNew599130 {
+public:
+    char pad_00[0xa4];
+    TNew599130(void* owner, int a1, int a2, int a3, int a4, int flag);
+};
+MATCH_FUNC(0x599130)
+void* C_vt62B224::Vt_599130(int a1, int a2, int a3, int a4)
+{
+    return new TNew599130(this, a1, a2, a3, a4, 1);
+}
+
+// 0x5991B0 — clone: allocate a guest 0xC4-byte copy and run the copy ctor
+// 598F10 with the copy flag set.
+class TCopy62B224 {
+public:
+    char pad_00[0xc4];
+    TCopy62B224(void* src, int copy);
+};
+MATCH_FUNC(0x5991B0)
+C_vt62B224* C_vt62B224::Clone_5991B0()
+{
+    return (C_vt62B224*)new TCopy62B224(this, 1);
+}
+#endif

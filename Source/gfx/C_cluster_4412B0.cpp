@@ -80,6 +80,19 @@ void sub_441250(unsigned char* dst, unsigned char* src, int n)
         n--;
     }
 }
+
+// 0x4412B0 — hand the pending output (+0x38164, length up to +0x38168) to
+// the +0x3816C writer; on success rewind the output cursor.
+typedef int(__cdecl* CompWriteFn)(int buf, int n);
+MATCH_FUNC(0x4412B0)
+int sub_4412B0()
+{
+    if (((CompWriteFn)g_66A478->f_3816C)(g_66A478->f_38164, g_66A478->f_38168 - g_66A480))
+        return 1;
+    g_66A488 = g_66A478->f_38164;
+    g_66A480 = g_66A478->f_38168;
+    return 0;
+}
 #endif
 
 MATCH_FUNC(0x441300)
@@ -92,6 +105,21 @@ int C_cluster_4412B0::Init_441300()
 }
 
 #ifndef MATCHED_NATIVE
+// 0x4414D0 — unlink the 0x1000 positions from pos on from the hash chains.
+MATCH_FUNC(0x4414D0)
+void sub_4414D0(unsigned int pos)
+{
+    for (unsigned int i = pos; i < pos + 0x1000; i++) {
+        unsigned int h = g_6696E8[i];
+        if (h & 0x8000) {
+            if (h != 0xffff)
+                g_66A99C[h & 0x7fff] = 0xffff;
+        } else {
+            g_6696EC[h] = 0xffff;
+        }
+    }
+}
+
 MATCH_FUNC(0x441520)
 void sub_441520(unsigned int pos, unsigned int n)
 {
@@ -520,6 +548,16 @@ int* sub_442560(int* p, int count)
     return p;
 }
 
+// 0x442600 — flush a stored block (0x441330(2, 2)), else 0x442630.
+int sub_442630();
+MATCH_FUNC(0x442600)
+int sub_442600()
+{
+    if (F_441330(2, 2))
+        return 1;
+    return sub_442630() != 0;
+}
+
 MATCH_FUNC(0x442960)
 int sub_442960(int pos)
 {
@@ -690,6 +728,19 @@ void sub_442D70(unsigned int pos)
     }
 }
 
+// 0x442F00 — advance to the next 32-bit output word; flush (0x441690(0))
+// once 0x3000 bits are pending.
+MATCH_FUNC(0x442F00)
+int sub_442F00()
+{
+    g_66A478->bitp++;
+    g_66A478->bitcnt = 32;
+    g_66A478->nsym += 32;
+    if (g_66A478->nsym == 0x3000)
+        return sub_441690(0);
+    return 0;
+}
+
 MATCH_FUNC(0x442F60)
 int sub_442F60()
 {
@@ -751,6 +802,16 @@ void __cdecl sub_4436B0()
     g_66A478->f_38128 = 0xffff;
     sub_4429B0();
 }
+
+// 0x4437C0 — fill n bytes at dst with c (inline memset).
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4437C0)
+void sub_4437C0(void* dst, int c, unsigned int n)
+{
+    if (n)
+        memset(dst, c, n);
+}
+#pragma function(memset)
 
 // 0x4437F0 — publish state block v (g_66A478) and stamp its +0x38178 magic.
 MATCH_FUNC(0x4437F0)

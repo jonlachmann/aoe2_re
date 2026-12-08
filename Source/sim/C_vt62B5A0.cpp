@@ -1,5 +1,7 @@
 #include "C_vt62B5A0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "game/C_global_66451C.hpp"
+#include "game/C_cluster_423AC0.hpp"
 
 class TGlobal66DB74 { public: void M_49B660(TB5Obj* o); void M_49BBB0(TB5Obj* o); };
 extern TGlobal66DB74* g_66db74;
@@ -567,10 +569,196 @@ Sd59C5E0* Sd59C5E0::D_59C5E0(int flags)
         sub_5F90B0(this);
     return this;
 }
+// 0x59D370 — per-tick player update: run whole 1.0 s steps of the
+// accumulated world time (resource tracker, score attribute +0x58, +0xB0
+// clamp, 9 timed slots, alert node countdown with sound/chat), then the
+// defeat test over the object list; afterwards the base update, the
+// current-player check and the end-of-turn view notification.
+class T59D370Self { public: virtual void V00(); virtual void Resign_04(int how); };
+class T59D370View { public: void M_5C3260(TB5Obj* o, int a2); };
+struct T59D370Main { char pad_00[0x1068]; T59D370View* view_1068; };
+class T59D370Chat { public: void M_422A80(int a1, char* text, int player, int a4); };
+class T59D370Mouse { public: void M_48B5B0(); };
+class T59D370ViewVt {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void EndTurn_30(int a);
+};
+extern T59D370Chat* g_664524;
+extern T59D370Mouse* g_66db7c;
+extern int __cdecl rand_5FCA45();
+extern void __cdecl srand_5FCA3B(int seed);
+extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
+MATCH_FUNC(0x59D370)
+void C_vt62B5A0::Update_59D370()
+{
+    char buf[400];
+    time_1064 += world_8c->step_a8;
+    while (time_1064 >= 1.0f) {
+        time_1064 -= 1.0f;
+        res_1674->M_538F90();
+        if (g_6645c4->Get_5BAD50() == 1)
+            attr_a8[0x58 / 4] = 100.0f;
+        else if (g_6645c4->Get_5BAD50() == 2)
+            attr_a8[0x58 / 4] = 100.0f;
+        else
+            attr_a8[0x58 / 4] = obj_88->M_5DDCF0() * 100.0f;
+        attr_a8[0xb0 / 4] = attr_a8[0x50 / 4] - (attr_a8[0x4c / 4] - attr_a8[0x2c / 4]);
+        if (attr_a8[0xb0 / 4] < 0.0f)
+            attr_a8[0xb0 / 4] = 0.0f;
+        int i;
+        for (i = 0; i < 9; i++) {
+            if (slots_16e4[i].flag_7c == 1
+                && world_8c->time_10 - slots_16e4[i].time_08 >= 240000)
+                M_5A4A60(i, slots_16e4[i].b_00, 6, 0, 0);
+        }
+        TB5Alert** pp = &alerts_105c;
+        while (*pp) {
+            if ((*pp)->flags_14 & 4) {
+                TB5Obj* o = world_8c->Get_5EA420((*pp)->id_00);
+                if (o) {
+                    if ((*pp)->flags_14 & 1)
+                        g_6645c4->M_4222C0(0x10, 0, 0);
+                    else if ((*pp)->flags_14 & 8)
+                        g_6645c4->M_4222C0(0x2f, 0, 0);
+                    else
+                        g_6645c4->M_4222C0(0xf, 0, 0);
+                    if (((T59D370Main*)g_6645c4->field_149c)->view_1068)
+                        ((T59D370Main*)g_6645c4->field_149c)->view_1068->M_5C3260(o, 1);
+                    if (g_6645c4->field_B48 && g_664524) {
+                        if ((*pp)->flags_14 & 8)
+                            sprintf_5FCE14(buf, g_6645c4->slot08_41C900(0x2912d));
+                        else
+                            sprintf_5FCE14(buf, g_6645c4->slot08_41C900(0x29128),
+                                           world_8c->players_4c[(*pp)->player_08]->name_98);
+                        g_664524->M_422A80(0, buf, (*pp)->player_08, 1);
+                    }
+                }
+                (*pp)->flags_14 -= 4;
+            }
+            (*pp)->count_04--;
+            if ((*pp)->count_04 < 0) {
+                TB5Alert* next = (*pp)->next_18;
+                sub_5F90B0(*pp);
+                *pp = next;
+            } else {
+                pp = &(*pp)->next_18;
+            }
+        }
+        if (id_9c > 0) {
+            TB5ObjList* l = list_78;
+            int n = l->count_08;
+            for (i = 0; i < n; i++) {
+                TB5Obj* o = l->items_04[i];
+                int cls = o->proto_08->class_16;
+                int id = o->proto_08->id_10;
+                if (!(cls == 0xb || cls == 0x1e || cls == 0x1b || cls == 0x34 || cls == 0x27
+                      || cls == 1 || cls == 0x2a || cls == 0x15 || cls == 0x14 || cls == 2
+                      || cls == 0x13 || cls == 0x31 || cls == 0x25 || cls == 0x3a || cls == 0xe
+                      || id == 0x46 || id == 0x67 || id == 0xd1 || id == 0x80 || id == 0x256
+                      || id == 0x248 || id == 0x44 || id == 0x232
+                      || (id >= 0x270 && id <= 0x272) || (id >= 0x2c8 && id <= 0x2cf))
+                    && o->b_48 == 2)
+                    goto found;
+                if ((cls == 0x33 || cls == 0x36) && !o->b_48)
+                    goto found;
+            }
+            goto lost;
+        found:
+            if (!g_6645c4->Get_5BB150() || w_634 != 0)
+                continue;
+        lost:
+            ((T59D370Self*)this)->Resign_04(2);
+            attr_a8[0xb4 / 4] = 0.0f;
+        }
+    }
+    Base_4AC440();
+    int seed = rand_5FCA45();
+    int cur = world_8c->player_11c;
+    if (cur == -1 || (cur == id_9c && (!view_1068 || b_a2)))
+        world_8c->M_5EA1F0(3);
+    if (view_1068 && g_664520->M_42D490() && g_664520->M_42F5F0() == 1
+        && g_664520->field_1610->field_4 <= 0 && !b_a2)
+        ((T59D370ViewVt*)view_1068)->EndTurn_30(0);
+    srand_5FCA3B(seed);
+    if (g_66db7c)
+        g_66db7c->M_48B5B0();
+}
 MATCH_FUNC(0x59D7F0)
 void __cdecl sub_59D7F0()
 {
     sub_4AC4B0();
+}
+
+// 0x59E300 — cost of master object id scaled by mult into three
+// (kind, amount) pairs (kind -1 = unused); optional name id. When the
+// player can afford it (0x59F7F0) amounts above the stock are capped and the
+// shortfall is moved onto the gold (3) entry.
+MATCH_FUNC(0x59E300)
+void C_vt62B5A0::GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
+                                short* k2, short* a2, float mult)
+{
+    short extra = 0;
+    short have;
+    *k0 = -1;
+    *a0 = 0;
+    *k1 = -1;
+    *a1 = 0;
+    *k2 = -1;
+    *a2 = 0;
+    char ok = CanAfford_59F7F0(id, 0, 1.0f, 0, 0, 0);
+    TB5Proto* m = masters_74[id];
+    if (!m || m->type_04 < 0x46)
+        return;
+    if (name)
+        *name = m->name_08;
+    *k0 = m->cost_16c[0].kind;
+    if (*k0 >= 0) {
+        *a0 = (short)(m->cost_16c[0].amount * mult);
+        if (*a0 > attr_a8[*k0] && ok) {
+            have = (short)attr_a8[*k0];
+            extra += *a0 - have;
+            *a0 = have;
+        }
+    }
+    *k1 = m->cost_16c[1].kind;
+    if (*k1 >= 0) {
+        *a1 = (short)(m->cost_16c[1].amount * mult);
+        if (*a1 > attr_a8[*k1] && ok) {
+            have = (short)attr_a8[*k1];
+            extra += *a1 - have;
+            *a1 = have;
+        }
+    }
+    *k2 = m->cost_16c[2].kind;
+    if (*k2 >= 0) {
+        *a2 = (short)(m->cost_16c[2].amount * mult);
+        if (*a2 > attr_a8[*k2] && ok) {
+            have = (short)attr_a8[*k2];
+            extra += *a2 - have;
+            *a2 = have;
+        }
+    }
+    if (extra > 0) {
+        if (*k0 == 3 || *k0 == -1) {
+            *k0 = 3;
+            *a0 += extra;
+        } else if (*k1 == 3 || *k1 == -1) {
+            *k1 = 3;
+            *a1 += extra;
+        } else if (*k2 == 3 || *k2 == -1) {
+            *k2 = 3;
+            *a2 = extra;
+        }
+    }
+    if (*a0 <= 0)
+        *k0 = -1;
+    if (*a1 <= 0)
+        *k1 = -1;
+    if (*a2 <= 0)
+        *k2 = -1;
 }
 
 // 0x59E600 — create an object (base 0x4AD4F0); for new placements also tell
@@ -605,6 +793,71 @@ TB5Obj* C_vt62B5A0::Make_59E600(int a1, int a2, int a3, int a4, int a5)
     return obj;
 }
 
+// 0x59F7F0 — can the player afford master object id (cost scaled by mult)?
+// Buildings with an upgrade use the upgraded type's cost. Kind 4 is the
+// population check (skipped with noPop): *why = 0x20 when housed out, 4 when
+// a house would help. Resources 0..3 optionally net of the +0x40 / +0x50
+// reservations; *why = the missing resource.
+// WIP: 1-byte diff: original re-reads type_04 for the == 0x50 test (cmp byte
+// [eax+4] twice), ours caches it in dl. Tried split ifs, a local, a second
+// struct view, masters_74[id] re-index, permute.py (no gain).
+WIP_FUNC(0x59F7F0)
+char C_vt62B5A0::CanAfford_59F7F0(short id, short* why, float mult, int noPop, int a5, int a6)
+{
+    if (why)
+        *why = -1;
+    TB5Proto* m = masters_74[id];
+    if (!m || m->type_04 < 0x46) {
+        if (why)
+            *why = -1;
+        return 0;
+    }
+    if (m->type_04 == 0x50 && m->upgrade_1f8 != -1 && masters_74[m->upgrade_1f8])
+        m = masters_74[m->upgrade_1f8];
+    for (int i = 0; i < 3; i++) {
+        int kind = m->cost_16c[i].kind;
+        if (kind < 0)
+            continue;
+        float need = m->cost_16c[i].amount * mult;
+        if (kind == 4) {
+            if (noPop)
+                continue;
+            if (!(attr_a8[0x2c / 4] < attr_a8[0x80 / 4])) {
+                if (why)
+                    *why = 0x20;
+                return 0;
+            }
+            float cap = attr_a8[0x10 / 4] + attr_a8[0x2c / 4];
+            float lim = attr_a8[0x80 / 4];
+            if (lim < cap)
+                cap = attr_a8[0x80 / 4];
+            if (attr_a8[0x140 / 4] + attr_a8[0x2c / 4] + need > cap) {
+                if (why) {
+                    if (attr_a8[0x2c / 4] + attr_a8[0x10 / 4] < attr_a8[0x80 / 4])
+                        *why = 4;
+                    else
+                        *why = 0x20;
+                }
+                return 0;
+            }
+        } else {
+            float have = attr_a8[kind];
+            if (kind == 0 || kind == 1 || kind == 2 || kind == 3) {
+                if (a5)
+                    have -= (&f_40)[kind];
+                if (a6)
+                    have -= f_50[kind];
+            }
+            if (have < need) {
+                if (why)
+                    *why = kind;
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
 // 0x59FAD0 — tech tree +0x102C: 0x591A3D when flag is set, else 0x5919A5.
 MATCH_FUNC(0x59FAD0)
 void C_vt62B5A0::Tech_59FAD0(int a1, char flag)
@@ -624,6 +877,98 @@ void C_vt62B5A0::Res_59FCF0()
         res_1674->Add_539720(0, 0, 0);
     else
         res_1674->Add_539720(0, (float)(short)attr[0x94 / 4], (float)(short)attr[0xa0 / 4]);
+}
+
+// 0x59FD70 — place the player's start: with no objects yet, drop a town
+// centre (0x6D, or 0x1BC when +0x148 is set) at a random free spot (5000
+// tries), centre the view on it, give it 10000 hp-units and scatter +0x150
+// villagers (0x53 / 0x125) within 3 tiles; with objects, centre on the
+// existing town centre. Player 1 in a scenario with a camera start uses it.
+class T59FD70Master {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18();
+    virtual TB5Obj* Make_1C(C_vt62B5A0* owner, float x, float y, int a4);
+    virtual void V20();
+    virtual char Blocked_24(C_vt62B5A0* owner, float x, float y, int a4, int a5,
+                            int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    char pad_04[0x34 - 4];
+    float sx_34;                  // +0x34
+    float sy_38;                  // +0x38
+};
+MATCH_FUNC(0x59FD70)
+void C_vt62B5A0::Start_59FD70()
+{
+    if (list_78->count_08 == 0) {
+        int idx = 0x6d;
+        if (!Get_48F970() && attr_a8[0x148 / 4] > 0.0f)
+            idx = 0x1bc;
+        T59FD70Master* m = (T59FD70Master*)masters_74[idx];
+        float hx = (m->sx_34 - (short)m->sx_34 > 0.0f) ? 0.5f : 0.0f;
+        float hy = (m->sy_38 - (short)m->sy_38 > 0.0f) ? 0.5f : 0.0f;
+        float y = (float)(rand_5FCA45() * (world_8c->map_34->h_0c - 30) / 32767 + 15) + hy;
+        float x = (float)(rand_5FCA45() * (world_8c->map_34->w_08 - 30) / 32767 + 15) + hx;
+        int tries;
+        for (tries = 1; tries < 5000; tries++) {
+            if (!m->Blocked_24(this, x, y, 0, 0, 1, 1, 1, 1, 1, 0, 0))
+                break;
+            y = (float)(rand_5FCA45() * (world_8c->map_34->h_0c - 30) / 32767 + 15) + hy;
+            x = (float)(rand_5FCA45() * (world_8c->map_34->w_08 - 30) / 32767 + 15) + hx;
+        }
+        if (tries < 5000) {
+            TB5Obj* tc = m->Make_1C(this, x, y, 0);
+            Base_4ACA10((int)x, (int)y);
+            Base_4ACA30(x, y, 0);
+            tc->M_52F5D0(10000.0f);
+            int n = (int)attr_a8[0x150 / 4];
+            for (int k = 0; k < n; k++) {
+                short type = 0x53;
+                if (rand_5FCA45() % 100 >= 50)
+                    type = 0x125;
+                float px, py;
+                do {
+                    int dy = rand_5FCA45() * 6 / 32767 - 3;
+                    int dx = rand_5FCA45() * 6 / 32767 - 3;
+                    py = rand_5FCA45() * 3.0518509e-05f + dy + y;
+                    px = rand_5FCA45() * 3.0518509e-05f + dx + x;
+                } while (py < 0.0f || world_8c->map_34->h_0c <= py
+                         || px < 0.0f || world_8c->map_34->w_08 <= px
+                         || ((T59FD70Master*)masters_74[type])->Blocked_24(this, px, py, 0, 0, 1, 1, 1, 1, 1, 0, 0));
+                ((T59FD70Master*)masters_74[type])->Make_1C(this, px, py, 0);
+            }
+        }
+    } else {
+        TB5Obj* o = list_78->Find_49A920(0x6d, 0, 0, 0, 0, 0);
+        if (!o) {
+            o = list_78->Find_49A920(0x1bc, 0, 0, 0, 0, 0);
+            if (!o)
+                o = list_78->items_04[0];
+        }
+        Base_4ACA10((int)o->x_38, (int)o->y_3c);
+        Base_4ACA30(o->x_38, o->y_3c, 0);
+    }
+    if (id_9c == 1 && g_6645c4->Get9A9_4217B0()
+        && (g_6645c4->Get928_421760() || g_6645c4->Get9D4_421780())) {
+        TB5Scen* sc = world_8c->scen_6c;
+        if (sc) {
+            int sx = sc->x_61f0;
+            if (sx != -1)
+                Base_4ACA30((float)sx, (float)sc->y_61f4, 0);
+        }
+    }
+}
+
+// 0x5A01F0 — add the (full-price) cost of master object id to a resource
+// accumulator (0x4118E0 per pair).
+class T5A01F0Out { public: void Add_4118E0(int kind, int amount); };
+MATCH_FUNC(0x5A01F0)
+void C_vt62B5A0::AddCost_5A01F0(short id, int a2, T5A01F0Out* out, int a4)
+{
+    short k0, a0, k1, a1, k2, a2_;
+    GetCost_59E300(id, 0, &k0, &a0, &k1, &a1, &k2, &a2_, 1.0f);
+    out->Add_4118E0(k0, a0);
+    out->Add_4118E0(k1, a1);
+    out->Add_4118E0(k2, a2_);
 }
 
 MATCH_FUNC(0x5A02C0)
@@ -814,6 +1159,125 @@ MATCH_FUNC(0x5A1370)
 void C_vt62B5A0::M_5A1370(int a1, int a2)
 {
     world_8c->f_68->M_58DE90((short)id_9c, (short)a1, (short)a2);
+}
+
+// 0x5A13A0 — set up the AI of this player (only with a +0x1068 AI view):
+// load the city plan (+0x1030 slot +0x40), reset the +0x1658 build lists,
+// load the rule set (+0x3818, 0x56F350) from the lobby name, the scenario
+// per-player name, "RandomGameSpecialized" or "RandomGame", set diplomacy
+// stances (+0x1348) toward every player, the difficulty (+0x1498) and an
+// optional scenario AI file. The RNG state is preserved around it.
+class T5A13A0Plan {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
+    virtual void Load_40(char* name, int w, int h, int a4, int a5, int a6);
+};
+class T5A13A0Build { public: void M_55F910(); void M_55F940(); void M_565670(char* file); };
+class T5A13A0Rules { public: void M_56F350(char* name, char* path, char* base); };
+class T5A13A0Dipl { public: void M_40CE70(int player, int kind, int value); void M_40CFB0(int player, int enemy); };
+class T5A13A0Diff { public: void M_40D690(int level); };
+class T5A13A0Ai { public: void M_56BCD0(); };
+class T5A13A0Game { public: int M_4219E0(); };
+class T5A13A0Self {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14();
+    virtual int IsAlly_18(int player);
+    virtual int IsNeutral_1C(int player);
+};
+extern char g_662be0[];
+typedef void (__cdecl* FnLog5A13A0_2)(void* m, const char* fmt);
+typedef void (__cdecl* FnLog5A13A0_3)(void* m, const char* fmt, char* a);
+typedef void (__cdecl* FnLog5A13A0_3i)(void* m, const char* fmt, int a);
+typedef int (__cdecl* FnSpr5A13A0_3)(char* buf, const char* fmt, char* a);
+typedef int (__cdecl* FnSpr5A13A0_4)(char* buf, const char* fmt, char* a, char* b);
+extern void __cdecl log_411630(void* m, const char* fmt, ...);
+MATCH_FUNC(0x5A13A0)
+void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
+{
+#ifndef MATCHED_NATIVE
+    char path[224];
+    char rname[224];
+    char sel[256];
+    char none[256];
+    char noplan[256];
+    char tmp[256];
+    int seed = rand_5FCA45();
+    if (view_1068) {
+        g_6645c4->slot09_41C920(0x2775, noplan, 256);
+        g_6645c4->slot09_41C920(0x277b, none, 256);
+        strcpy(tmp, g_662be0);
+        strcpy(sel, g_662be0);
+        if (plan) {
+            if (strcmp(plan, none) == 0) {
+                ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
+                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", world_8c->map_34->w_08, world_8c->map_34->h_0c, 0, 0, 0);
+            } else {
+                ((FnLog5A13A0_3)log_411630)(view_1068, "Loading city plan=%s.", plan);
+                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40(plan, world_8c->map_34->w_08, world_8c->map_34->h_0c, 0, 0, 0);
+            }
+        } else {
+            ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
+            ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", world_8c->map_34->w_08, world_8c->map_34->h_0c, 0, 0, 0);
+        }
+        ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_55F910();
+        ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_55F940();
+        strcpy(path, g_662be0);
+        strcpy(rname, g_662be0);
+        if (*g_6645c4->M_5BB060(id_9c - 1)) {
+            ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", g_6645c4->M_5BB060(id_9c - 1));
+            char* dir = (char*)g_6645c4->field_24 + 0x156c;
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", dir, g_6645c4->M_5BB060(id_9c - 1));
+            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(0, path, g_6645c4->M_5BB060(id_9c - 1));
+        } else if (rules && strcmp(rules, none) != 0) {
+            ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", rules);
+            TB5Scen* sc = ((TB5World*)g_6645c4->field_41c)->scen_6c;
+            if (sc) {
+                ((FnSpr5A13A0_3)sprintf_5FCE14)(rname, "%s", sc->aiNames_1398[id_9c]);
+                ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, rname);
+            }
+            if (strcmp(rname, g_662be0) != 0)
+                ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(rules, path, rname);
+        } else if (strcmp(sel, "RandomGameSpecialized") != 0) {
+            ((FnLog5A13A0_3)log_411630)(view_1068, "Loading random game selected rule set=%s.", sel);
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, "RandomGame");
+            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(sel, path, "RandomGame");
+        } else {
+            ((FnLog5A13A0_2)log_411630)(view_1068, "Rule set has been initialized with code-controlled options.");
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, "RandomGame");
+            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(0, path, "RandomGame");
+        }
+        ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", ((T5A13A0Game*)g_6645c4)->M_4219E0());
+        ((T5A13A0Ai*)view_1068)->M_56BCD0();
+        int i;
+        for (i = 1; i < world_8c->count_48; i++) {
+            if (i == id_9c) {
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0);
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x64);
+            } else if (((T5A13A0Self*)this)->IsAlly_18(i)) {
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0x4a);
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x18);
+            } else if (((T5A13A0Self*)this)->IsNeutral_1C(i)) {
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0x18);
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x4a);
+            }
+        }
+        for (i = 1; i < world_8c->count_48; i++) {
+            if (((T5A13A0Self*)this)->IsAlly_18(i) || ((T5A13A0Self*)this)->IsNeutral_1C(i))
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CFB0(i, 0);
+            else
+                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CFB0(i, 1);
+        }
+        ((T5A13A0Diff*)((char*)view_1068 + 0x1498))->M_40D690(a4);
+        char* file = world_8c->scen_6c->aiFile_1050;
+        if (file && strlen(file))
+            ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_565670(file);
+    }
+    srand_5FCA3B(seed);
+#endif
 }
 
 // 0x5A1CD0 — nonzero test on the +0x40E4 stat holder entry (0x580180); 0 when
@@ -1587,6 +2051,109 @@ int C_vt62B5A0::M_5A19A0()
 #else
     return 0;
 #endif
+}
+
+// 0x5A19C0 — player notification (vtable): codes 0x201/0x212 raise or
+// refresh an "under attack" alert node (+0x105C list, merged within 10
+// tiles of an existing node from the same attacker), 0x206/0x207/0x20C post
+// game notifications; then forward to the view slot +0x18C, with the RNG
+// state preserved around it.
+class T5A19C0Act { public: int Get_412C00(); };
+class T5A19C0Vt {
+public:
+#define V5A(n) virtual void V5A_##n();
+    V5A(00) V5A(01) V5A(02) V5A(03) V5A(04) V5A(05) V5A(06) V5A(07) V5A(08) V5A(09)
+    V5A(10) V5A(11) V5A(12) V5A(13) V5A(14) V5A(15) V5A(16) V5A(17) V5A(18) V5A(19)
+    V5A(20) V5A(21) V5A(22) V5A(23) V5A(24) V5A(25) V5A(26) V5A(27) V5A(28) V5A(29)
+    V5A(30) V5A(31) V5A(32) V5A(33) V5A(34) V5A(35) V5A(36) V5A(37) V5A(38) V5A(39)
+    V5A(40) V5A(41) V5A(42) V5A(43) V5A(44) V5A(45) V5A(46) V5A(47) V5A(48) V5A(49)
+    V5A(50) V5A(51) V5A(52) V5A(53) V5A(54) V5A(55) V5A(56) V5A(57) V5A(58) V5A(59)
+    V5A(60) V5A(61) V5A(62) V5A(63) V5A(64) V5A(65) V5A(66) V5A(67) V5A(68) V5A(69)
+    V5A(70) V5A(71) V5A(72) V5A(73) V5A(74) V5A(75) V5A(76) V5A(77) V5A(78) V5A(79)
+    V5A(80) V5A(81) V5A(82) V5A(83) V5A(84) V5A(85) V5A(86) V5A(87) V5A(88) V5A(89)
+    V5A(90) V5A(91) V5A(92) V5A(93) V5A(94) V5A(95) V5A(96) V5A(97) V5A(98)
+#undef V5A
+    virtual void Notify_18C(int a1, int a2, int code, int a4, int a5, int a6);
+};
+extern unsigned char g_664544;
+extern void* __cdecl new_5F8F60(int size);
+MATCH_FUNC(0x5A19C0)
+void C_vt62B5A0::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6)
+{
+    switch (code) {
+    case 0x201:
+    case 0x212:
+        if (id_9c == world_8c->curPlayer_94 && !g_664544) {
+            TB5Obj* target = world_8c->Get_5EA420(a1);
+            TB5Obj* attacker = world_8c->Get_5EA420(a4);
+            if (target && attacker && attacker->Act_52BDA0()
+                && ((T5A19C0Act*)attacker->Act_52BDA0())->Get_412C00() == a1
+                && attacker->proto_08->class_16 != 0x12 && attacker->proto_08->id_10 != 0x30) {
+                unsigned char kind;
+                if (attacker->proto_08->class_16 != 0xa) {
+                    switch (target->proto_08->class_16) {
+                    case 3: case 4: case 21: case 27: case 52:
+                        kind = 1;
+                        break;
+                    default:
+                        kind = 2;
+                        break;
+                    }
+                } else
+                    kind = 8;
+                float x = target->x_38;
+                float y = target->y_3c;
+                TB5Alert* n;
+                for (n = alerts_105c; n; n = n->next_18) {
+                    float dx = x - n->x_0c;
+                    float dy = y - n->y_10;
+                    if (dx < 0.0f)
+                        dx = -dx;
+                    if (dy < 0.0f)
+                        dy = -dy;
+                    if (dx < 10.0f && dy < 10.0f && n->player_08 == attacker->owner_0c->id_9c) {
+                        if ((kind & 1) && (n->flags_14 & 2)) {
+                            n->flags_14 = 5;
+                            n->count_04 = 0xf;
+                            n->x_0c = x;
+                            n->y_10 = y;
+                            n->player_08 = attacker->owner_0c->id_9c;
+                            n->id_00 = target->id_04;
+                        } else {
+                            n->count_04 = 0xf;
+                        }
+                        break;
+                    }
+                }
+                if (!n) {
+                    TB5Alert* p = (TB5Alert*)new_5F8F60(0x1c);
+                    p->flags_14 = kind + 4;
+                    p->count_04 = 0xf;
+                    p->x_0c = x;
+                    p->y_10 = y;
+                    p->player_08 = attacker->owner_0c->id_9c;
+                    p->id_00 = target->id_04;
+                    p->next_18 = alerts_105c;
+                    alerts_105c = p;
+                }
+            }
+        }
+        break;
+    case 0x20c:
+        if (a4 == 0x267)
+            g_6645c4->Notify_40(3, id_9c, 0, 0, 0);
+        break;
+    case 0x207:
+        g_6645c4->Notify_40(1, id_9c, 0, 0, 0);
+        break;
+    case 0x206:
+        g_6645c4->Notify_40(2, id_9c, 0, 0, 0);
+        break;
+    }
+    int seed = rand_5FCA45();
+    if (view_1068)
+        ((T5A19C0Vt*)this)->Notify_18C(a1, a2, code, a4, a5, a6);
+    srand_5FCA3B(seed);
 }
 
 // 0x5A3600 — add the cost of a tech (tech != 0, via 0x59088F) or of a master

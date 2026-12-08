@@ -5,6 +5,54 @@
 #include "C_cluster_520720.hpp"
 #include <math.h>
 
+// 0x56F9C0 — unit group ctor (view class with a real vptr; guest-only).
+// Diff: the original stores +0x244/+0x248/+0x24C before the six -1.0f
+// floats (ours after). Tried: floats as mem-inits, Vector3 members (default
+// and 3-arg inline ctors), body stores incl. +0x244..+0x250, chained
+// assignment, explicit vptr store + hc_order (best 19).
+#ifndef MATCHED_NATIVE
+extern unsigned int g_629bb8[32];
+class TPt_56F9C0 { public: TPt_56F9C0(int a); char pad[0x34]; };   // 0x4A6E60
+class TFl_56F9C0 { public: unsigned int bits; TFl_56F9C0() : bits(0) {} void Set(unsigned int m) { bits |= m; } };
+class C_vt629C38_56F9C0 {
+public:
+    virtual void v0();
+    TPt_56F9C0 pts_04;            // +0x04
+    int next_38, prev_3c;
+    int id_40, f44, type_48, f4c;
+    int units_50[40];
+    int count_f0, f_f4, sub_f8, f_fc, f100;
+    float f104, f108, f10c;
+    int f110;
+    float x_114, y_118, z_11c;
+    int f120, f124, f128, f12c, time_130;
+    char b134;
+    int f138;
+    int f13c[20];
+    int f18c, time_190, f194, f198, f19c;
+    TFl_56F9C0 flags_1a0;
+    int f1a4[40];
+    int f244, f248, f24c, f250, f254;
+    C_vt629C38_56F9C0();
+};
+WIP_FUNC(0x56F9C0)
+C_vt629C38_56F9C0::C_vt629C38_56F9C0()
+    : pts_04(-1), id_40(-1), f44(0), type_48(-1), f4c(-1), count_f0(0), f_f4(0), sub_f8(0),
+      f_fc(-1), f100(-1), f124(0), f128(-1), f12c(-1), time_130(0), b134(0), f138(0),
+      f18c(-1), time_190(0), f194(0), f198(0), f19c(0), f244(0), f248(0), f24c(0), f250(0)
+{
+    f104 = -1.0f; f108 = -1.0f; f10c = -1.0f; x_114 = -1.0f; y_118 = -1.0f; z_11c = -1.0f;
+    int i;
+    for (i = 0; i < 40; i++) {
+        units_50[i] = -1;
+        f1a4[i] = 0;
+    }
+    for (i = 0; i < 20; i++)
+        f13c[i] = -1;
+    flags_1a0.bits = 0;
+    flags_1a0.Set(g_629bb8[5]);
+}
+#endif
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -30,6 +78,156 @@ Sd56FAD0* Sd56FAD0::D_56FAD0(int flags)
 #include "sim/C_vt629C5C.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"
+
+// 0x570150 — per-tick group refresh: drop dead/foreign members, average the
+// member positions into +0x194, collect up to five targets the members are
+// attacking (600 = attack action) and, for attack groups (type 100/0x66),
+// send idle members after them; then prune the +0x13C target table.
+extern unsigned int g_629bb8[32];
+#ifndef MATCHED_NATIVE
+extern int g_75fad8[5];
+struct T570150Type { char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
+class T570150Owner {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual int Enemy_20(int player);   // +0x20
+    char pad_04[0x9c - 4];
+    int id_9c;                    // +0x9C
+    char pad_a0[2];
+    char b_a2;                    // +0xA2
+};
+class T570150Act {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48();
+    virtual int CanTarget_4c(class T570150U* t);    // +0x4C
+    virtual int CanType_50(int type);               // +0x50
+    int Target_412C00();
+    int Kind_5BF820();
+};
+class T570150Act2 : public T570150Act {
+public:
+    virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
+    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
+    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
+    virtual int CanAttack_c0(int id, int a);        // +0xC0
+};
+class T570150U {
+public:
+    int vtbl_00;
+    int id_4;                     // +0x04
+    T570150Type* type_8;          // +0x08
+    T570150Owner* owner_c;        // +0x0C
+    char pad_10[0x30 - 0x10];
+    float hp_30;                  // +0x30
+    char pad_34[2];
+    char b36;                     // +0x36
+    char pad_37;
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    T570150Act2* Act_52BDA0();
+    C_vt61CE24* U() { return (C_vt61CE24*)this; }
+};
+int __cdecl sub_4A7CC0(T570150U* a, T570150U* b, Vector3 pa, Vector3 pb, float range,
+                       int c, int d, int e, int f, int g, int h);
+#endif
+
+static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_629bb8[b]; }
+static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_629bb8[b]; }
+// The world getter must be an inline call: it fixes the load order of
+// g_6645c4 vs the id at every GetObject call.
+static inline C_vt62D238* W570150() { return g_6645c4->field_41c; }
+MATCH_FUNC(0x570150)
+void C_vt629C38::Update_570150(C_vt629C5C* ai)
+{
+#ifndef MATCHED_NATIVE
+    Vector3 sum;
+    int n;
+    int cnt;
+    int i;
+    int j;
+    Set570150(&flags_1a0, 0);
+    sum.x = 0.0f;
+    sum.y = 0.0f;
+    sum.z = 0.0f;
+    Clr570150(&flags_1a0, 1);
+    Clr570150(&flags_1a0, 2);
+    n = 0;
+    cnt = 0;
+    for (i = 0; i < count_f0; i++) {
+        T570150U* u = (T570150U*)W570150()->GetObject_5EA420(units_50[i]);
+        if (u && u->Act_52BDA0() && u->hp_30 > 0.0f
+            && u->owner_c->id_9c == ai->player_f4->info_f0->id_9c) {
+            sum += u->U()->CopyE4_407CB0();
+            n++;
+            if (u->b36 == 1)
+                flags_1a0.bits |= g_629bb8[2];
+            if (!ai->M_581510(u->id_4)) {
+                flags_1a0.bits &= ~g_629bb8[0];
+                f1a4[i] = g_6645c4->field_41c->world_time_10;
+                if (u->Act_52BDA0()->Target_412C00() != -1 && u->Act_52BDA0()->Kind_5BF820() == 600
+                    && cnt < 5) {
+                    for (j = 0; j < cnt; j++)
+                        if (g_75fad8[j] == u->Act_52BDA0()->Target_412C00())
+                            break;
+                    if (j >= cnt) {
+                        g_75fad8[cnt] = u->Act_52BDA0()->Target_412C00();
+                        cnt++;
+                    }
+                }
+            } else {
+                flags_1a0.bits &= ~g_629bb8[1];
+            }
+        } else {
+            Remove_570850(i);
+            i--;
+        }
+    }
+    *(Vector3*)&f194 = sum / (float)n;
+    unsigned int f = flags_1a0.bits;
+    if (!((f & g_629bb8[0]) > 0u))
+        time_130 = g_6645c4->field_41c->world_time_10;
+    if ((type_48 == 100 || type_48 == 0x66) && !((f & g_629bb8[1]) > 0u) && cnt > 0) {
+        for (i = 0; i < count_f0; i++) {
+            T570150U* u = (T570150U*)W570150()->GetObject_5EA420(units_50[i]);
+            if (u && u->Act_52BDA0() && ai->M_581510(u->id_4)
+                && g_6645c4->field_41c->world_time_10 - f1a4[i] >= 3000 && cnt > 0) {
+                for (j = 0; j < cnt; j++) {
+                    T570150U* t = (T570150U*)W570150()->GetObject_5EA420(g_75fad8[j]);
+                    if (t
+                        && (u->type_8->class_16 != 0x12 || u->Act_52BDA0()->CanAttack_c0(t->id_4, 0))
+                        && u->Act_52BDA0()->CanTarget_4c(t)
+                        && (!u->owner_c->Enemy_20(t->owner_c->id_9c) || u->Act_52BDA0()->CanType_50(t->type_8->id_10))
+                        && sub_4A7CC0(u, t, u->U()->CopyE4_407CB0(), t->U()->CopyE4_407CB0(),
+                                      u->U()->F_474800(), 0, -1, -1, 0, 0, 0))
+                        ai->Order_57D850(u->id_4, t->x_38, t->y_3c, t->id_4, t->owner_c->id_9c, 0, 0, -1, 0, 100);
+                }
+            }
+        }
+    }
+    int dropped = 0;
+    for (i = 0; i < f138; i++) {
+        T570150U* t = (T570150U*)W570150()->GetObject_5EA420(f13c[i]);
+        if (!t || ai->player_f4->info_f0->Rel_1c(t->owner_c->id_9c) == 1 || t->owner_c->b_a2 == 2) {
+            Drop_5716F0(f13c[i]);
+            i--;
+            dropped = 1;
+        }
+    }
+    if (dropped == 1) {
+        Reset_571620(1);
+        sub_f8 = 2;
+    }
+#endif
+}
 
 // 0x570790 — append a unit id (max 40) and stamp the group's update time.
 MATCH_FUNC(0x570790)

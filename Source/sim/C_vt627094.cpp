@@ -140,9 +140,12 @@ public:
     int count;                    // +0x04
     ~T627094List();               // 0x49ADC0
     void Remove_49AE60(C_vt627094* o);
+    void Add_49ADD0(C_vt627094* o);
 };
 class T627094Del { public: virtual ~T627094Del(); };
 extern float g_61c584;
+extern float g_61c598;              // 1.0f
+extern float g_61c588;              // 0.5f
 
 // 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
 // 0x52AA10 teardown, return carried attributes, delete the sprite, detach
@@ -424,6 +427,76 @@ done:
     g_772215 = 0;
 }
 
+// 0x5278A0 — vtable +0x10: draw pass through the sprite player (+0x14) or
+// the sprite record (0x525F50) at the screen offsets +0x2C/+0x2E.
+MATCH_FUNC(0x5278A0)
+void C_vt627094::Draw_5278A0(int a1, short x, short y, int a4)
+{
+    if (!field_1c || field_48 >= 7)
+        return;
+    if (field_18)
+    {
+        field_18->Draw14(field_35, field_2c + x, field_2e + y, field_0c->field_158, a1, a4);
+        return;
+    }
+    if (field_10)
+        field_10->Draw_525F50(field_35, 0, field_2c + x, field_2e + y, field_0c->field_158, a1, a4);
+}
+
+// 0x527940 — vtable +0x14: draw pass at +0x28/+0x2A, bracketed by vtable
+// +0x1C / +0x18 when selected (+0x36) or in game mode 3.
+MATCH_FUNC(0x527940)
+void C_vt627094::Draw_527940(int a1, short x, short y)
+{
+    if (!field_1c || field_48 >= 7)
+        return;
+    char hl;
+    if (!field_36 && g_6645c4->field_70 != 3)
+        hl = 0;
+    else
+    {
+        hl = 1;
+        DrawPre_1C(a1, x, y);
+    }
+    if (field_18)
+        field_18->Draw10(field_35, field_28 + x, field_2a + y, field_0c->field_158, a1);
+    else if (field_10)
+        field_10->Draw_525E50(field_35, 0, field_28 + x, field_2a + y, field_0c->field_158, a1);
+    if (hl)
+        DrawPost_18(a1, x, y);
+}
+
+// 0x527AE0 — draw the object's shadow/outline when enabled (0x7407AC) and
+// not on game screen 1: game modes 0/1 go to two empty (linker-folded
+// 0x409CB0) hooks, 2/3 to 0x527B60.
+extern int g_7407ac;
+class S527AE0Hooks {
+public:
+    void Hook0_409CB0(int area, short x, short y);
+    void Hook1_409CB0(int area, short x, short y);
+    void Draw_527B60(int area, short x, short y);
+};
+MATCH_FUNC(0x527AE0)
+void C_vt627094::M_527AE0(int area, short x, short y)
+{
+    if (!g_7407ac)
+        return;
+    if (g_6645c4->field_1DC == 1)
+        return;
+    switch ((unsigned char)g_6645c4->field_70) {
+    case 0:
+        ((S527AE0Hooks*)this)->Hook0_409CB0(area, x, y);
+        break;
+    case 1:
+        ((S527AE0Hooks*)this)->Hook1_409CB0(area, x, y);
+        break;
+    case 2:
+    case 3:
+        ((S527AE0Hooks*)this)->Draw_527B60(area, x, y);
+        break;
+    }
+}
+
 // 0x529640 — action update tick (vtable slot +0x24): replay pending owner
 // notifications, else advance the state machine in field_48.
 MATCH_FUNC(0x529640)
@@ -581,6 +654,24 @@ int C_vt627094::Corpse_529AB0()
     return 0;
 }
 
+// 0x529AF0 — vtable +0x2C: after load, re-run SetLocation and resolve the
+// saved +0x20 owner id (stored as id + 1) back to an object, re-attaching
+// through vtable +0xE0.
+class S529AF0Ids { public: C_vt627094* Get_529B40(int id); };
+MATCH_FUNC(0x529AF0)
+void C_vt627094::M_529AF0()
+{
+    SetLocation(field_38, field_3c, field_40);
+    int id = (int)field_20;
+    if (id)
+    {
+        field_20 = 0;
+        C_vt627094* o = ((S529AF0Ids*)this)->Get_529B40(id - 1);
+        if (o)
+            Attach_E0(o, 1);
+    }
+}
+
 // sub_529B40 (VA 0x529B40) - member: two-hop pointer: field_c -> +0x8c object,
 // called with the arg.
 class T5EA420 {
@@ -618,6 +709,28 @@ int S529B60::Get_529B60(__int16 a2)
             return *(int*)((char*)*(int*)((char*)v2 + 68) + 4 * a2);
     }
     return 0;
+}
+
+// 0x529DB0 — vtable +0x34: take the object off the map: obstruction and
+// +0x54 entries, the tile's object list, visibility (vtable +0xF4), position
+// reset to -1 and deselect.
+MATCH_FUNC(0x529DB0)
+void C_vt627094::Unplace_529DB0()
+{
+    if (!field_1c)
+        return;
+    if (field_08->field_3c > g_61c584)
+        g_66db74->M_49BBB0(this);
+    if (field_54)
+        g_66db74->M_49C1D0(this);
+    ((T627094World*)g_6645c4->field_41c)->field_34->Remove_482760(field_1c, this);
+    VF4(field_0c, 0, -1, 0);
+    field_1c = 0;
+    field_38 = -1.0f;
+    field_3c = -1.0f;
+    field_40 = -1.0f;
+    ((C_vt622368*)field_0c)->M_4AD860((S622368Item*)this);
+    field_37 = 0;
 }
 
 MATCH_FUNC(0x529E50)
@@ -790,6 +903,199 @@ void C_vt627094::SetGraphic_52A380(int g)
     }
 }
 
+// 0x52A410 — vtable +0x44: hand graphic g / a to the sprite at the current
+// facing.
+MATCH_FUNC(0x52A410)
+void C_vt627094::M_52A410(int g, int a)
+{
+    if (field_18)
+        field_18->M_41A760(g, a, 0, 0, field_35);
+}
+
+// 0x52A680 / 0x52A710 — vtable +0x54 / +0x58: add v to / scale by v either
+// the hit points (mode 0, kept whole) or the line of sight (mode 1, placed
+// and alive: drop and re-add visibility through vtable +0xF4 / +0xF0).
+// 0x52A460 — vtable +0x4C: give the object to owner o (when o has this
+// type): deselect, keep the hit-point fraction, move the visibility, the
+// owner registrations (+0x114 / +0x110) and the graphic over to o's version
+// of the type, then report it through vtable +0x170 (event 0x20B).
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+class T52A460Self {
+public:
+    T52A460_PAD10(a) T52A460_PAD10(b) T52A460_PAD10(c) T52A460_PAD10(d) T52A460_PAD10(e)
+    T52A460_PAD10(f) T52A460_PAD10(g) T52A460_PAD10(h) T52A460_PAD10(i)
+    virtual void j0(); virtual void j1();
+    virtual void Notify_170(int a, int b, int ev, int player, int c, int d);  // +0x170
+};
+static inline int PickGfx_52A460(int cur, T627094Unit* from, T627094Unit* to)
+{
+    if (cur == from->field_18)
+        return to->field_18;
+    if (cur == from->field_20)
+        return to->field_20;
+    if (cur == from->field_24)
+        return to->field_24;
+    return to->field_18;
+}
+// WIP (2 bytes short): the original loads field_08 into edx and copies it
+// to eax (`mov eax, edx`) for the graphic compares, with field_10 in ecx;
+// ours uses one register. Tried: direct field_08 reads, a u local, u read
+// before the field_58 store, this inline helper (no change).
+WIP_FUNC(0x52A460)
+void C_vt627094::ChangeOwner_52A460(T627094Owner* o)
+{
+    if (!o->field_74[field_08->field_10])
+        return;
+    if (field_36 & 1)
+        ((C_vt622368*)field_0c)->M_4AD860((S622368Item*)this);
+    float frac = field_30 / field_08->field_2a;
+    M_527680();
+    if (field_48 == 2)
+        VF4(field_0c, 0, -1, 0);
+    field_0c->V114(this, field_49, field_4a, field_58);
+    int r = o->V110(this, field_49, field_4a);
+    T627094Unit* u = field_08;
+    field_58 = r;
+    T627094Unit* t = (T627094Unit*)o->field_74[u->field_10];
+    int g = PickGfx_52A460((int)field_10, u, t);
+    if (g)
+        SetGraphic_52A380(g);
+    field_0c = o;
+    field_08 = t;
+    field_30 = t->field_2a * frac;
+    if (field_48 == 2)
+        VF0(o, 0, -1, 0);
+    M_5275B0();
+    ((T52A460Self*)this)->Notify_170(field_04, field_04, 0x20b, o->field_9c, 0, 0);
+}
+
+// 0x52A5A0 — vtable +0x50: set attribute mode to v: 0 = maximum hit points
+// (current hit points keep their fraction), 1 = line of sight (visibility
+// redone through vtable +0xF4 / +0xF0), 0x15 = the carried attribute amount
+// for a type whose attribute 0 is stored (flag 2) via the owner's +0x78.
+MATCH_FUNC(0x52A5A0)
+void C_vt627094::SetHp_52A5A0(float v, unsigned char mode)
+{
+    switch (mode) {
+    case 0x15:
+        if (field_08->field_90[0] == 2) {
+            short id = field_08->field_72[0];
+            if (id >= 0)
+                field_0c->V78(id, -field_08->field_78[0], 0);
+            field_0c->V78(field_08->field_72[0], v, 0);
+        }
+        break;
+    case 1:
+        if (field_1c && field_48 == 2) {
+            VF4(field_0c, 0, -1, 0);
+            VF0(field_0c, 0, (int)v, 0);
+        }
+        break;
+    case 0:
+        field_30 = (short)(v * field_30 / field_08->field_2a);
+        break;
+    }
+}
+
+MATCH_FUNC(0x52A680)
+void C_vt627094::AddHp_52A680(float v, unsigned char mode)
+{
+    switch (mode) {
+    case 1:
+        if (field_1c && field_48 == 2) {
+            VF4(field_0c, 0, -1, 0);
+            VF0(field_0c, 0, (int)(v + field_08->field_2c), 0);
+        }
+        break;
+    case 0: {
+        float m = (float)field_08->field_2a;
+        field_30 = (short)((m + v) * field_30 / m);
+        break;
+    }
+    }
+}
+
+MATCH_FUNC(0x52A710)
+void C_vt627094::MulHp_52A710(float v, unsigned char mode)
+{
+    switch (mode) {
+    case 1:
+        if (field_1c && field_48 == 2) {
+            VF4(field_0c, 0, -1, 0);
+            VF0(field_0c, 0, (int)(v * field_08->field_2c), 0);
+        }
+        break;
+    case 0:
+        { float t = field_30; t *= v; field_30 = (short)(t + 0.5f); }
+        break;
+    }
+}
+
+// 0x52A7A0 — change the object's type to t (alive states only): keep the
+// hit-point fraction, move the owner's per-type counts and the obstruction
+// entries over, switch to the new type's graphic.
+MATCH_FUNC(0x52A7A0)
+void C_vt627094::SetType_52A7A0(T627094Unit* t)
+{
+    if (field_48 > 2)
+        return;
+    M_527680();
+    float maxhp = field_08->field_2a;
+    float frac = field_30 / maxhp;
+    field_30 = maxhp;
+    if (field_48 == 2)
+        V28();
+    if (field_1c)
+        VF4(field_0c, 0, -1, 0);
+    ((C_vt622368*)field_0c)->Count_4AEA70(field_08->field_10, -1);
+    ((C_vt622368*)field_0c)->Count_4AEB80(field_08->field_10, -1);
+    g_66db74->M_49BBB0(this);
+    field_08 = t;
+    ((C_vt622368*)field_0c)->Count_4AEA70(t->field_10, 1);
+    ((C_vt622368*)field_0c)->Count_4AEB80(field_08->field_10, 1);
+    if (field_1c)
+        VF0(field_0c, 0, -1, 0);
+    g_66db74->M_49B660(this);
+    SetGraphic_52A380(t->field_18);
+    field_30 = t->field_2a * frac;
+    if (field_48 == 2)
+        V28();
+    M_527620();
+}
+
+// 0x52A8B0 — vtable +0x60: switch to type t: redo visibility for its line
+// of sight, keep the hit-point fraction, carry the standing/walking/dying
+// graphic over (vtable +0x40), and run vtable +0x28 under each type.
+MATCH_FUNC(0x52A8B0)
+void C_vt627094::Retype_52A8B0(T627094Unit* t)
+{
+    int g = 0;
+    if (field_1c && field_48 == 2) {
+        VF4(field_0c, 0, -1, 0);
+        VF0(field_0c, 0, (int)t->field_2c, 0);
+    }
+    float m = field_08->field_2a;
+    float frac = field_30 / m;
+    field_30 = m;
+    if (field_48 == 2)
+        V28();
+    if ((int)field_10 == field_08->field_18)
+        g = t->field_18;
+    else if ((int)field_10 == field_08->field_20)
+        g = t->field_20;
+    else if ((int)field_10 == field_08->field_24)
+        g = t->field_24;
+    field_30 = t->field_2a * frac;
+    if (g)
+        SetGraphic_52A380(g);
+    T627094Unit* old = field_08;
+    field_08 = t;
+    if (field_48 == 2)
+        V28();
+    field_08 = old;
+}
+
 // 0x52A990 — vtable +0x70: kill (detach, zero hit points, state 7).
 MATCH_FUNC(0x52A990)
 void C_vt627094::Kill_52A990()
@@ -803,6 +1109,16 @@ void C_vt627094::Kill_52A990()
         Other_52C190(0);
         SetState_52AC50(7);
     }
+}
+
+// 0x52A9E0 — vtable +0x74: deselect, stop, zero hit points.
+MATCH_FUNC(0x52A9E0)
+void C_vt627094::M_52A9E0()
+{
+    if (field_36 & 1)
+        ((C_vt622368*)field_0c)->M_4AD860((S622368Item*)this);
+    Other_52C190(0);
+    field_30 = 0;
 }
 
 // 0x52AA10 — vtable +0x68 (also run by the destructor): for a unit type that
@@ -925,6 +1241,68 @@ int C_vt627094::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
 #endif
 }
 
+// 0x52AE50 — vtable +0xE0: board o (unless o's vtable +0xDC refuses and not
+// forced): leave any current carrier, take this object off the map and the
+// obstruction lists, leave its group (vtable +0x258), then attach to o
+// (o's vtable +0xE8) and deselect.
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+class T52AE50Self {
+public:
+    T52AE50_PAD10(a) T52AE50_PAD10(b) T52AE50_PAD10(c) T52AE50_PAD10(d) T52AE50_PAD10(e)
+    T52AE50_PAD10(f) T52AE50_PAD10(g) T52AE50_PAD10(h) T52AE50_PAD10(i) T52AE50_PAD10(j)
+    T52AE50_PAD10(k) T52AE50_PAD10(l) T52AE50_PAD10(m) T52AE50_PAD10(n) T52AE50_PAD10(o)
+    virtual void LeaveGroup_258();                            // +0x258
+};
+MATCH_FUNC(0x52AE50)
+void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
+{
+    if (!force && !o->CanAttach_DC())
+        return;
+    if (field_20)
+        field_20->VE4();
+    if (field_1c) {
+        VF4(field_0c, 0, -1, 0);
+        ((T627094World*)g_6645c4->field_41c)->field_34->Remove_482760(field_1c, this);
+        field_1c = 0;
+    }
+    g_66db74->M_49BBB0(this);
+    if (field_54)
+        g_66db74->M_49C1D0(this);
+    if (field_78 != -1) {
+        T627094Group* g = ((T627094GroupWorld*)field_0c->field_8c)->M_5EB0F0(field_78);
+        if (g)
+            g->M_46BE70(field_04);
+        ((T52AE50Self*)this)->LeaveGroup_258();
+    }
+    o->Attach_E8(this);
+    if (field_36 & 1)
+        ((C_vt622368*)field_0c)->M_4AD860((S622368Item*)this);
+}
+
+// 0x52AF50 — vtable +0xE8: attach o to this object's +0x24 list (created on
+// first use through vtable +0x234), link it back and move it here.
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+class T52AF50Self {
+public:
+    T52AF50_PAD10(a) T52AF50_PAD10(b) T52AF50_PAD10(c) T52AF50_PAD10(d) T52AF50_PAD10(e)
+    T52AF50_PAD10(f) T52AF50_PAD10(g) T52AF50_PAD10(h) T52AF50_PAD10(i) T52AF50_PAD10(j)
+    T52AF50_PAD10(k) T52AF50_PAD10(l) T52AF50_PAD10(m) T52AF50_PAD10(n)
+    virtual void o0();
+    virtual T627094List* Make_234();                          // +0x234
+};
+MATCH_FUNC(0x52AF50)
+void C_vt627094::Attach_52AF50(C_vt627094* o)
+{
+    if (!field_24)
+        field_24 = ((T52AF50Self*)this)->Make_234();
+    field_24->Add_49ADD0(o);
+    o->field_20 = this;
+    o->field_38 = field_38;
+    o->field_3c = field_3c;
+}
+
 // 0x52AF90 — detach o from this object's +0x24 attached list and clear its
 // +0x20 owner link.
 MATCH_FUNC(0x52AF90)
@@ -932,6 +1310,18 @@ void C_vt627094::Detach_52AF90(C_vt627094* o)
 {
     field_24->Remove_49AE60(o);
     o->field_20 = 0;
+}
+
+// 0x52AFB0 — vtable +0xF8: the owner's visibility span table for this
+// type's line of sight.
+MATCH_FUNC(0x52AFB0)
+void* C_vt627094::Spans_52AFB0()
+{
+    T627094Owner* o = field_0c;
+    if (!o)
+        return 0;
+    int r = (int)field_08->field_2c;
+    return o->field_88->Spans_5DDD00(r, 0);
 }
 
 MATCH_FUNC(0x52AFE0)
@@ -990,6 +1380,56 @@ void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
     }
 }
 
+// 0x52B2C0 — vtable +0x7C: sum of scale * the second shorts of n pairs.
+struct T52B2C0Pair { short a; short b; };
+
+// 0x52B220 — vtable +0x78: take the vtable +0x7C damage; below one hit
+// point die (0x52C190(0)); play the type's +0x4C hit sound at the 0x52C240
+// position without disturbing the random sequence.
+MATCH_FUNC(0x52B220)
+void C_vt627094::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a5, int a6)
+{
+    field_30 = field_30 - Sum_7C(n, p, scale, a4, a5);
+    if (field_30 < g_61c598) {
+        field_30 = 0;
+        Other_52C190(0);
+    }
+    if (field_08->field_4c) {
+        int seed = rand_5FCA45();
+        int x;
+        int y;
+        if (M_52C240(&x, &y))
+            field_08->field_4c->Play_51FF10(1, x, y, -1, -1);
+        srand_5FCA3B(seed);
+    }
+}
+
+MATCH_FUNC(0x52B2C0)
+float C_vt627094::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
+{
+    float sum = g_61c584;
+    if (p && n > 0)
+    {
+        for (int i = 0; i < n; i++)
+            sum += p[i].b * scale;
+    }
+    return sum;
+}
+
+// 0x52B300 — vtable +0x80: turn by d facings, wrapped to the graphic's
+// +0x60 facing count.
+MATCH_FUNC(0x52B300)
+void C_vt627094::Turn_52B300(int d)
+{
+    int n = field_10->field_60;
+    int f = field_35 + d;
+    while (f < 0)
+        f += n;
+    while (f >= n)
+        f -= n;
+    SetFacing_52C200(f);
+}
+
 // 0x52B350 — vtable +0x8C: set or add to the carried attribute amount,
 // optionally capped at the type's +0x84.
 MATCH_FUNC(0x52B350)
@@ -1006,6 +1446,23 @@ void C_vt627094::SetAttr_52B350(float v, char add, char clamp)
     }
 }
 
+// 0x52B3A0 — vtable +0x94: add v hit points (damage never leaves less than
+// one), capped at the type's maximum; 1 when capped.
+MATCH_FUNC(0x52B3A0)
+char C_vt627094::Heal_52B3A0(float v)
+{
+    field_30 += v;
+    if (v < g_61c584 && field_30 < g_61c598)
+        field_30 = 1.0f;
+    float hp = field_08->field_2a;
+    if (hp <= field_30)
+    {
+        field_30 = hp;
+        return 1;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x52B400)
 void C_vt627094::M_52B400(int a, int b, int c)
 {
@@ -1013,6 +1470,21 @@ void C_vt627094::M_52B400(int a, int b, int c)
     if (field_4F < 0xfa)
         field_4F++;
     Other_52C190(0);
+}
+
+// 0x52B420 — vtable +0xD0: count the +0x4F timer down; at zero, restart
+// (0x52C190(1)) when alive with hit points left or in state 6.
+MATCH_FUNC(0x52B420)
+void C_vt627094::Tick_52B420(int a)
+{
+    (void)a;
+    if (field_4F > 0)
+        field_4F--;
+    if (field_4F == 0)
+    {
+        if ((field_48 == 2 && field_30 >= g_61c584) || field_48 == 6)
+            Other_52C190(1);
+    }
 }
 
 // Edge-to-edge distance to another object (footprint radii subtracted, each
@@ -1257,15 +1729,51 @@ char C_vt627094::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, T
 #endif
 }
 
+struct T52BC00Node {
+    int a_00;                     // +0x00
+    int b_04;                     // +0x04
+    int c_08;                     // +0x08
+    char d_0c;                    // +0x0C
+    T52BC00Node* next_10;         // +0x10
+};
 class S52BC00 {
 public:
+    T52BC00Node* head_00;         // +0x00
     S52BC00* Init_52BC00();
+    void Free_52BC10();
+    void Push_52BC40(int a, int b, int c, char d);
 };
 MATCH_FUNC(0x52BC00)
 S52BC00* S52BC00::Init_52BC00()
 {
     *(int*)((char*)this) = 0;
     return this;
+}
+
+// 0x52BC10 / 0x52BC40 — free / push onto the singly linked list at +0x00.
+MATCH_FUNC(0x52BC10)
+void S52BC00::Free_52BC10()
+{
+    while (head_00)
+    {
+        T52BC00Node* next = head_00->next_10;
+        sub_5F90B0(head_00);
+        head_00 = next;
+    }
+}
+
+extern void* __cdecl sub_5F8FF0(int n, int size);      // calloc
+MATCH_FUNC(0x52BC40)
+void S52BC00::Push_52BC40(int a, int b, int c, char d)
+{
+    T52BC00Node** head = (T52BC00Node**)this;
+    T52BC00Node* n = (T52BC00Node*)sub_5F8FF0(1, 0x14);
+    n->next_10 = *head;
+    n->a_00 = a;
+    n->b_04 = b;
+    n->c_08 = c;
+    n->d_0c = d;
+    *head = n;
 }
 
 // 0x52BCA0 — vtable +0x168: variadic unit debug log (cdecl, this on the
@@ -1315,7 +1823,8 @@ T52BDA0Pos* C_vt627094::M_52BDA0()
 
 // 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
 // created on first use and cached in field_70.
-class T627094SoundEntry { public: char M_5EC090(int a, int b); };
+class T627094SoundEntry { public: char M_5EC090(int a, int b); char M_5EB8B0(char z, int zone);
+    int M_5EC0F0(int a, int x, int y, int b, int c); int M_5EC270(int a, int b, int c, int d, int e, int f); };
 class T627094Sounds {
 public:
     T627094SoundEntry* M_5EC5D0(int entry, int n, int* out);
@@ -1339,6 +1848,23 @@ char C_vt627094::Sound_52BDB0(int a, int b)
     return 0;
 }
 
+// 0x52BE30 — the sound entry's 0x5EB8B0(z, zone) test (entry resolved as
+// in 0x52BDB0).
+MATCH_FUNC(0x52BE30)
+char C_vt627094::M_52BE30(char z, int zone)
+{
+    T627094SoundEntry* e;
+    if (field_70 == -1) {
+        int entry = field_0c->field_8c->field_60[field_08->field_6e];
+        int n = field_0c->field_8c->field_5e;
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &field_70);
+    } else
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC6E0(field_70);
+    if (e)
+        return e->M_5EB8B0(z, zone);
+    return 0;
+}
+
 // 0x52BEA0 — 0x52BDB0 at the object's own tile position.
 // Matched with both table args in locals (entry, then n): evaluation order.
 MATCH_FUNC(0x52BEA0)
@@ -1354,6 +1880,68 @@ char C_vt627094::Sound_52BEA0()
     if (e)
         return e->M_5EC090((int)field_38, (int)field_3c);
     return 0;
+}
+
+// 0x52BF20 / 0x52BFB0 — the sound entry's 0x5EC0F0 (at the object's tile)
+// and 0x5EC270 calls (entry resolved as in 0x52BDB0).
+MATCH_FUNC(0x52BF20)
+int C_vt627094::Sound_52BF20(int a, int b)
+{
+    int x = (int)field_38;
+    int y = (int)field_3c;
+    T627094SoundEntry* e;
+    if (field_70 == -1) {
+        int entry = field_0c->field_8c->field_60[field_08->field_6e];
+        int n = field_0c->field_8c->field_5e;
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &field_70);
+    } else
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC6E0(field_70);
+    if (e)
+        return e->M_5EC0F0(a, x, y, b, 0);
+    return 0;
+}
+
+MATCH_FUNC(0x52BFB0)
+int C_vt627094::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
+{
+    T627094SoundEntry* e;
+    if (field_70 == -1) {
+        int entry = field_0c->field_8c->field_60[field_08->field_6e];
+        int n = field_0c->field_8c->field_5e;
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &field_70);
+    } else
+        e = field_0c->field_8c->field_34->field_8eec->M_5EC6E0(field_70);
+    if (e)
+        return e->M_5EC270(a, b, c, d, f, g);
+    return 0;
+}
+
+// 0x52C080 — append v to the growable int list (+0x5C items, +0x60 count,
+// +0x64 capacity; first 24, then doubled, new slots -1).
+extern void* __cdecl sub_5F8F60(int size);     // operator new
+MATCH_FUNC(0x52C080)
+void C_vt627094::Push_52C080(int v)
+{
+    if (field_60 >= field_64) {
+        if (field_64 == 0)
+            field_64 = 0x18;
+        else
+            field_64 = field_60 * 2;
+        int* p = (int*)sub_5F8F60(field_64 * 4);
+        if (!p)
+            return;
+        if (field_5c) {
+            int i;
+            for (i = 0; i < field_60; i++)
+                p[i] = ((int*)field_5c)[i];
+            for (; i < field_64; i++)
+                p[i] = -1;
+            sub_5F90B0(field_5c);
+        }
+        field_5c = p;
+    }
+    ((int*)field_5c)[field_60] = v;
+    field_60++;
 }
 
 // 0x52C040 — 1 when the object's group (+0x78) exists and has +0xf4 set.
@@ -1389,4 +1977,24 @@ void C_vt627094::SetFacing_52C200(unsigned char facing)
         if (field_18)
             field_18->SetFacing(facing, (int)field_38, (int)field_3c);
     }
+}
+
+// 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),
+// 1 = the type has a non-zero 3D size (+0x34/+0x38/+0x3C all > 0), 3/4 always.
+MATCH_FUNC(0x52C620)
+int C_vt627094::IsMode_52C620(int mode)
+{
+    if (mode == 2) {
+        if (Speed_118() == 0.0f)
+            return 1;
+        return 0;
+    }
+    if (mode == 1) {
+        if (field_08->field_3c > 0.0f && field_08->field_34 > 0.0f && field_08->field_38 > 0.0f)
+            return 1;
+        return 0;
+    }
+    if (mode == 3 || mode == 4)
+        return 1;
+    return 0;
 }

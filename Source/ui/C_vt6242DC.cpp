@@ -1,5 +1,7 @@
 #include "C_vt6242DC.hpp"
 #include "sim/C_vt62C1E0.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_pnl_edit.hpp"
 #include <string.h>
 
 extern "C" void __cdecl sub_5F90B0(void* p);                // free
@@ -14,6 +16,7 @@ class T4D4A30Cpn {
 public:
     char pad_00[0x20c];
     T4D4A30Cpn(char* fname, char* title, int count, char** files, char** names); // 0x422560
+    T4D4A30Cpn(char* fname);                                                     // 0x422460 load
     ~T4D4A30Cpn();                                                               // 0x462F00
 };
 #ifndef MATCHED_NATIVE
@@ -28,6 +31,7 @@ extern "C" long __cdecl sub_5FEB15(const char* spec, T6242DCFind* fd);   // _fin
 extern "C" int __cdecl sub_5FEBDF(long h, T6242DCFind* fd);              // _findnext
 extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // _strnicmp
+extern "C" char* __cdecl sub_608925(char* s);                            // _strlwr
 #endif
 
 class Td4d4480 {
@@ -46,6 +50,84 @@ Sd4D4460* Sd4D4460::D_4D4460(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x4D4480 — campaign editor destructor: drop the cancel/load dialogs, delete
+// the child panels through their virtual deleting dtors, then the screen base
+// dtor 0x4B9B50. Written as an address-suffixed dtor view (like 0x4D5920).
+class P4D4480 {
+public:
+    virtual ~P4D4480();
+};
+class B4D4480 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4D4480();                   // 0x4B9B50
+    char pad_04[0x7e8 - 4];
+};
+class C_vt6242DC_4D4480 : public B4D4480 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt6242DC_4D4480();
+    P4D4480* field_7e8;           // +0x7E8
+    P4D4480* field_7ec;           // +0x7EC
+    P4D4480* field_7f0;           // +0x7F0
+    P4D4480* field_7f4;           // +0x7F4
+    P4D4480* field_7f8;           // +0x7F8
+    P4D4480* field_7fc;           // +0x7FC
+    P4D4480* field_800;           // +0x800
+    P4D4480* field_804;           // +0x804
+    P4D4480* field_808;           // +0x808
+    P4D4480* field_80c;           // +0x80C
+    P4D4480* field_810;           // +0x810
+    P4D4480* field_814;           // +0x814
+    P4D4480* field_818;           // +0x818
+    P4D4480* field_81c;           // +0x81C
+    P4D4480* field_820;           // +0x820
+    P4D4480* field_824;           // +0x824
+    P4D4480* field_828;           // +0x828
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D4480)
+C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
+{
+    g_66EA48.M_49F960("Cancel Dialog");
+    g_66EA48.M_49F960("Load Dialog");
+    if (field_7e8)
+        delete field_7e8;
+    if (field_7f0)
+        delete field_7f0;
+    if (field_7f4)
+        delete field_7f4;
+    if (field_7f8)
+        delete field_7f8;
+    if (field_800)
+        delete field_800;
+    if (field_7fc)
+        delete field_7fc;
+    if (field_804)
+        delete field_804;
+    if (field_7ec)
+        delete field_7ec;
+    if (field_808)
+        delete field_808;
+    if (field_828)
+        delete field_828;
+    if (field_810)
+        delete field_810;
+    if (field_814)
+        delete field_814;
+    if (field_80c)
+        delete field_80c;
+    if (field_818)
+        delete field_818;
+    if (field_81c)
+        delete field_81c;
+    if (field_820)
+        delete field_820;
+    if (field_824)
+        delete field_824;
+}
+#endif
 
 // 0x4D4600 — refill the campaign drop-down with the "<dir>*.cpn" files (minus
 // the 4-char extension; the bare "cam" file is skipped), then restore the
@@ -147,6 +229,42 @@ bool C_vt6242DC::CheckScenarios_4D4860()
         field_7f8->M_4BD310(field_7f8->M_4BD430((char*)field_7fc->slot_71(i)));
     return true;
 }
+
+// 0x4D48E0 — open the campaign named in the edit box: if "<dir><name>.cpn"
+// exists, load it (0x422460), refill the scenario lists and keep the campaign
+// list only if every scenario is available; the load object is deleted again.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D48E0)
+void C_vt6242DC::Open_4D48E0()
+{
+    char* fname = 0;
+    char* path = 0;
+    T6242DCFind fd;
+    bool ok;
+
+    if (M_4D5340())
+    {
+        sub_499BC0(&fname, field_808->GetText_4B32E0(), ".cpn");
+        sub_499BC0(&path, (char*)g_6645c4->field_24 + 0xe49, fname);
+        if (sub_5FEB15(path, &fd) != -1)
+        {
+            field_82c = (C_cluster_422460*)new T4D4A30Cpn(fname);
+            FillScenarios_4D4710();
+            LoadCampaign_4D47E0();
+            ok = CheckScenarios_4D4860();
+            delete (T4D4A30Cpn*)field_82c;
+            field_82c = 0;
+            if (ok)
+                goto done;
+        }
+        field_7fc->M_4BD5E0();
+done:
+        sub_5F90B0(fname);
+        sub_5F90B0(path);
+        field_7e4 = 0;
+    }
+}
+#endif
 
 // 0x4D4A30 — save: build "<name>.cpn" from the edit box and the campaign list
 // (display names + "<name>.scn" files), write it through the 0x422560 build
@@ -272,3 +390,145 @@ void C_vt6242DC::MoveDown_4D4E00()
         field_7e4 = 1;
     }
 }
+
+// 0x4D4EB0 — slot +0xC4 child notify: drop-down / list / button handling;
+// leaving or loading over a modified campaign first asks through the
+// "Cancel Dialog" / "Load Dialog" yes/no boxes, whose answers arrive here too.
+class T4D4EB0Who { public: char* Get_4A2060(); };
+class T4D4EB0Menu {
+public:
+    T4D4EB0Menu();                // 0x4EB4B0
+    char pad_00[0xd2c];
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D4EB0)
+int C_vt6242DC::Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4)
+{
+    char buf[300];
+    char fmt1[0x100];
+    char fmt2[0x100];
+
+    if (!who)
+        return M_4A6360((T4A6360Panel*)who, code, a3, a4);
+    {
+        if (who == field_828 && code == 2)
+        {
+            field_828->SetCurrChild_4A1DD0(field_808);
+            SetCurrChild_4A1DD0(field_828);
+        }
+        else if (code == 3)
+        {
+            if (who == field_7f8)
+                Add_4D4C60();
+            else if (who == field_7fc)
+                Remove_4D4CE0();
+        }
+        if (who == field_828 && code == 0)
+        {
+            if (field_7e4 > 0 && field_7fc->M_4BCE40() > 0)
+            {
+                if (!M_4D5340())
+                    return 1;
+                Hook_4A2140(0x2bc9, fmt1, 0x100);
+                sub_5FCE14(buf, fmt1, field_808->GetText_4B32E0());
+                M_4A6090(buf, "Load Dialog", 0x1c2, 0x64);
+            }
+            else
+            {
+                ((C_pnl_edit*)field_808)->M_4B3160(field_828->M_4B2A50());
+                Open_4D48E0();
+            }
+        }
+        else if (code == 1)
+        {
+            if (who == field_80c)
+            {
+                if (field_7e4 > 0 && field_7fc->M_4BCE40() > 0)
+                {
+                    if (!M_4D5340())
+                        return 1;
+                    Hook_4A2140(0x2bc9, fmt2, 0x100);
+                    sub_5FCE14(buf, fmt2, field_808->GetText_4B32E0());
+                    M_4A6090(buf, "Cancel Dialog", 0x1c2, 0x64);
+                }
+                else
+                {
+                    g_6645c4->Hook_421E60();
+                    if (!g_66EA48.M_49F630("Main Menu"))
+                        new T4D4EB0Menu;
+                    g_66EA48.M_49F770("Main Menu", 0);
+                    g_66EA48.M_49F960("Campaign Editor Screen");
+                    return 1;
+                }
+            }
+            else if (who == field_814)
+                Save_4D4A30();
+            else if (who == field_810)
+            {
+                g_6645c4->Hook_421E60();
+                if (!g_66EA48.M_49F630("Main Menu"))
+                    new T4D4EB0Menu;
+                g_66EA48.M_49F770("Main Menu", 0);
+                g_66EA48.M_49F960("Campaign Editor Screen");
+                return 1;
+            }
+            else if (who == field_818)
+                Add_4D4C60();
+            else if (who == field_81c)
+                Remove_4D4CE0();
+            else if (who == field_820)
+                MoveUp_4D4D60();
+            else if (who == field_824)
+                MoveDown_4D4E00();
+        }
+        if (((T4D4EB0Who*)who)->Get_4A2060() && !strcmp(((T4D4EB0Who*)who)->Get_4A2060(), "Cancel Dialog"))
+        {
+            g_66EA48.M_49F960("Cancel Dialog");
+            if (code == 0)
+                Save_4D4A30();
+            else if (code != 1)
+                goto out1;
+            g_6645c4->Hook_421E60();
+            if (!g_66EA48.M_49F630("Main Menu"))
+                new T4D4EB0Menu;
+            g_66EA48.M_49F770("Main Menu", 0);
+            g_66EA48.M_49F960("Campaign Editor Screen");
+out1:
+            return 1;
+        }
+        if (((T4D4EB0Who*)who)->Get_4A2060() && !strcmp(((T4D4EB0Who*)who)->Get_4A2060(), "Load Dialog"))
+        {
+            g_66EA48.M_49F960("Load Dialog");
+            if (code == 0)
+                Save_4D4A30();
+            else if (code != 1)
+                goto out2;
+            ((C_pnl_edit*)field_808)->M_4B3160(field_828->M_4B2A50());
+            Open_4D48E0();
+out2:
+            return 1;
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
+}
+#endif
+
+// 0x4D5340 — the campaign name may not be the reserved "cam" (any case);
+// complain with string 0x2BD7 and fail, else succeed (empty name fails
+// silently).
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D5340)
+int C_vt6242DC::M_4D5340()
+{
+    char buf[0x104];
+    char* t = field_808->GetText_4B32E0();
+    if (t && *t)
+    {
+        strcpy(buf, t);
+        if (strlen(buf) != 4 || (sub_608925(buf), sub_5FF7F0(buf, "cam", 3) != 0))
+            return 1;
+        M_4A5CE0(0x2bd7, 0, 0x1c2, 0x64, 1);
+    }
+    return 0;
+}
+#endif

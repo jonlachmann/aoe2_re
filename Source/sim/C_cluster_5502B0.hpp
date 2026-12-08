@@ -10,6 +10,7 @@
 #include "Function.hpp"
 
 struct T5502B0Type { char pad_00[0x10]; short id_10; };
+struct T5502B0UType { int f0; char kind_4; };
 // The unit object handed to the lists (type +0x08, tile position +0x38/+0x3C).
 struct T5502B0Unit {
     int f0;
@@ -52,7 +53,9 @@ class T5502B0Diplo {
 public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
     virtual int Ally_1c(int player);              // +0x1C
-    char pad_04[0x9c - 4];
+    char pad_04[0x74 - 4];
+    struct T5502B0UType** types_74;               // +0x74 unit types (kind byte +4)
+    char pad_78[0x9c - 0x78];
     int id_9c;                                    // +0x9C
 };
 class T5502B0Stats { public: void M_582B90(int v); void M_5754B0(int key, float x0, float y0, float x1, float y1); };
@@ -126,5 +129,7 @@ public:
     int M_550560(int key);
     T5502B0Node* M_40B480(int id);
     int M_550600(int kind, int key, int a3, float x, float y, int id, int a7);
+    int Add_550870(int type, int arg);
+    int M_40B1A0(T5502B0Diplo* p, int type, int a, int b, int c, int arg);
     int Get_5508F0(int index);    // counts_5c4[index]
 };

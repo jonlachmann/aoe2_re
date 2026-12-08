@@ -353,6 +353,35 @@ void C_vt621F6C::M_4A0C90()
 #endif
 }
 
+// 0x4A1500 — slot +0x58 (key): inactive panels ignore it; offer it to the
+// children (tail back), then slot +0xBC; an unhandled plain Tab moves the
+// parent's current child to the +0x60 (shift) / +0x64 tab neighbour.
+// WIP: register roles only (orig: this in ebp, alt/ctrl in edi/ebx, a4 read
+// from the stack until after the child loop; ours keeps a4 in ebp and this
+// spilled). Same family as 0x4A15B0. Tried a post-loop a4 copy.
+WIP_FUNC(0x4A1500)
+int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
+{
+    if (!field_78)
+        return 0;
+    for (T4A2280Node* n = field_5c; n; n = n->field_4) {
+        int r = n->field_0->slot_22(a4, a5, alt, ctrl, shift);
+        if (r)
+            return r;
+    }
+    int r = slot_47(a4, a5, alt, ctrl, shift);
+    if (r)
+        return r;
+    if (!alt && !ctrl && a4 == 9 && field_74 && field_40) {
+        C_vt621F6C* t = (C_vt621F6C*)(shift ? field_60 : field_64);
+        if (t) {
+            field_40->SetCurrChild_4A1DD0(t);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // 0x4A15B0 — slot +0x5C (char): inactive (+0x78 clear) panels ignore it;
 // offer it to the children from the +0x5C tail back, else to slot +0xC0.
 // WIP: only the a4/a5 registers swap (original edi=a4, ebx=a5); for/while,
@@ -368,6 +397,35 @@ int C_vt621F6C::Char_4A15B0(unsigned a4, int a5)
             return r;
     }
     return slot_48(a4, a5);
+}
+
+// 0x4A1600 — slot +0x88: inactive panels ignore it; offer it to the children
+// (tail back), else to slot +0x8C.
+MATCH_FUNC(0x4A1600)
+int C_vt621F6C::M_4A1600(unsigned msg, unsigned w, int l)
+{
+    if (!field_78)
+        return 0;
+    for (T4A2280Node* n = field_5c; n; n = n->field_4) {
+        int r = n->field_0->slot_34(msg, w, l);
+        if (r)
+            return r;
+    }
+    return slot_35(msg, w, l);
+}
+
+// 0x4A1660 — slot +0x80: same shape with child slot +0x80 / own +0x84.
+MATCH_FUNC(0x4A1660)
+int C_vt621F6C::M_4A1660(unsigned msg, unsigned w, int l)
+{
+    if (!field_78)
+        return 0;
+    for (T4A2280Node* n = field_5c; n; n = n->field_4) {
+        int r = n->field_0->slot_32(msg, w, l);
+        if (r)
+            return r;
+    }
+    return slot_33(msg, w, l);
 }
 
 MATCH_FUNC(0x4A2040)

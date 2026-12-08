@@ -20,29 +20,29 @@ public:
     void method_011();  // sub_4B0F00 [lifted]
     void method_012();  // sub_4C7620 [matched] — Source/ui/C_vt6239A8.cpp
     void method_013();  // sub_4CE5F0 [lifted]
-    void method_014();  // sub_4D3F00 [lifted]
-    void method_015();  // sub_4D58B0 [lifted]
+    void method_014();  // sub_4D3F00 [matched] — Source/ui/C_vt624100.cpp
+    void method_015();  // sub_4D58B0 [matched] — Source/ui/C_vt6244B8.cpp
     void method_016();  // sub_4DF830 [matched] — Source/ui/C_scr_game.cpp
-    void method_017();  // sub_4E2A30 [lifted]
-    void method_018();  // sub_4E3020 [lifted]
-    void method_019();  // sub_4E3440 [lifted]
-    void method_020();  // sub_4E3CD0 [lifted]
-    void method_021();  // sub_4E3F50 [lifted]
-    void method_022();  // sub_4E4140 [lifted]
-    void method_023();  // sub_4E4510 [lifted]
-    void method_024();  // sub_4E6070 [lifted]
-    void method_025();  // sub_4E6160 [lifted]
-    void method_026();  // sub_4E61F0 [lifted]
-    void method_027();  // sub_4E6520 [lifted]
-    void method_028();  // sub_4E65D0 [lifted]
-    void method_029();  // sub_4E8510 [lifted]
+    void method_017();  // sub_4E2A30 [matched] — Source/ui/C_scr_game.cpp
+    void method_018();  // sub_4E3020 [matched] — Source/ui/C_scr_game.cpp
+    void method_019();  // sub_4E3440 [matched] — Source/ui/C_scr_game.cpp
+    void method_020();  // sub_4E3CD0 [matched] — Source/ui/C_scr_game.cpp
+    void method_021();  // sub_4E3F50 [matched] — Source/ui/C_scr_game.cpp
+    void method_022();  // sub_4E4140 [matched] — Source/ui/C_scr_game.cpp
+    void method_023();  // sub_4E4510 [wip] — Source/ui/C_scr_game.cpp
+    void method_024();  // sub_4E6070 [matched] — Source/ui/C_scr_game.cpp
+    void method_025();  // sub_4E6160 [matched] — Source/ui/C_scr_game.cpp
+    void method_026();  // sub_4E61F0 [matched] — Source/ui/C_scr_game.cpp
+    void method_027();  // sub_4E6520 [matched] — Source/ui/C_scr_game.cpp
+    void method_028();  // sub_4E65D0 [matched] — Source/ui/C_scr_game.cpp
+    void method_029();  // sub_4E8510 [matched] — Source/ui/C_scr_game.cpp
     void method_030();  // sub_4E8880 [lifted]
     void method_031();  // sub_5199A0 [lifted]
     void method_032();  // sub_539B00 [matched] — Source/game/C_global_6645C4.cpp
     void method_033();  // sub_539C80 [matched] — Source/game/C_global_6645C4.cpp
     void method_034();  // sub_53A1C0 [matched] — Source/game/C_global_6645C4.cpp
     void method_035();  // sub_53BD10 [matched] — Source/game/C_global_6645C4.cpp
-    void method_036();  // sub_54F0D0 [lifted]
-    void method_037();  // sub_5B4AE0 [lifted]
+    void method_036();  // sub_54F0D0 [matched] — Source/sim/C_global_7409EC.cpp
+    void method_037();  // sub_5B4AE0 [matched] — Source/sim/C_vt62C1E0.cpp
     void method_038();  // sub_5EA3A0 [matched] — Source/engine-late/C_vt62D238.cpp
 };

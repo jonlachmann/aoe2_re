@@ -37,6 +37,24 @@ int TFormTable::Get_465920(int a2)
         return -1;
 }
 
+// 0x465940 — (re)build the table: n slots of -1, +4 = a2.
+extern void* __cdecl sub_5F8F60(int n);
+MATCH_FUNC(0x465940)
+int TFormTable::Init_465940(int n, int a2)
+{
+    if (n <= 0 || a2 < 0)
+        return 0;
+    Reset_465AE0();
+    table = (int*)sub_5F8F60(n * 4);
+    if (!table)
+        return 0;
+    for (int i = 0; i < n; i++)
+        table[i] = -1;
+    count = n;
+    field_04 = a2;
+    return 1;
+}
+
 // 0x4659A0 — bounded pointer-table store.
 MATCH_FUNC(0x4659A0)
 int TFormTable::Set_4659A0(int a2, int a3)
@@ -88,4 +106,18 @@ void TFormTable::Load_465A20(int fd)
         sub_4BE980(fd, &this->field_10, 4);
     else
         this->field_10 = 0;
+}
+
+// 0x465AE0 — free the table and clear count, +4 and +0x0C.
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x465AE0)
+void TFormTable::Reset_465AE0()
+{
+    if (table) {
+        sub_5F90B0(table);
+        table = 0;
+    }
+    count = 0;
+    field_04 = 0;
+    min_0c = 0;
 }

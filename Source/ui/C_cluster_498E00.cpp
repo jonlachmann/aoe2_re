@@ -64,6 +64,24 @@ void S498DC0::M_498E00(int a1, int a2)
     return;
 }
 
+// 0x498F00 — play CD track a1 alone: clear the name, set the range; fade in
+// through 0x499720 when fading is set up, else open/play through 0x4990E0.
+MATCH_FUNC(0x498F00)
+int S498DC0::M_498F00(int a1, int a2, int a3)
+{
+    field_129 = 0;
+    field_230 = a1;
+    field_234 = a1;
+    field_238 = 0;
+    field_23c = a3;
+    field_240 = a2;
+    if (field_128 != 0 && field_268 != 0 && (unsigned int)field_26c > 0) {
+        M_499720();
+        return 1;
+    }
+    return M_4990E0(a1, a1, 0, 0, a3);
+}
+
 // 0x498F80 — play the named track: copy the name to +0x129, set the range
 // fields; fade in through 0x499720 when fading is set up, else open/play it
 // through 0x4990E0. Not in mode 1.
@@ -83,6 +101,33 @@ int S498DC0::M_498F80(char* name, int a2, int a3)
         return 1;
     }
     return M_4990E0(0, 0, &field_129, 0, a3);
+}
+
+// 0x499020 — play track range [from, to] of the CD: clear the name, store the
+// range (clamped to the +0x248 track count), fade in through 0x499720 when
+// fading is set up, else open/play through 0x4990E0. 0 without tracks.
+MATCH_FUNC(0x499020)
+int S498DC0::M_499020(int from, int to, int a3, int a4, int a5)
+{
+    field_240 = a3;
+    field_129 = 0;
+    field_230 = from;
+    field_234 = to;
+    field_238 = a4;
+    field_23c = a5;
+    if (field_248 == 0)
+        return 0;
+    if (from > field_248)
+        field_230 = field_248;
+    if (to < field_230)
+        field_234 = field_230;
+    else if (to > field_248)
+        field_234 = field_248;
+    if (field_128 != 0 && field_268 != 0 && (unsigned int)field_26c > 0) {
+        M_499720();
+        return 1;
+    }
+    return M_4990E0(field_230, field_234, 0, a4, a5);
 }
 
 // 0x499510 — pause (MCI_PAUSE) the playing track; a pending fade only
@@ -138,6 +183,54 @@ int S498DC0::M_4995B0()
     return 1;
 }
 
+// 0x499660 — forget the current track and the fade, then stop (0x499690).
+MATCH_FUNC(0x499660)
+void S498DC0::M_499660()
+{
+    field_240 = 0;
+    field_230 = 0;
+    field_234 = 0;
+    field_129 = 0;
+    field_270 = 0;
+    M_499690();
+}
+
+// 0x499690 — stop (MCI_STOP) and, for CD audio, close (MCI_CLOSE) the playing
+// track; clears the playing/pause state.
+MATCH_FUNC(0x499690)
+int S498DC0::M_499690()
+{
+    if (field_128 != 0) {
+        switch ((unsigned char)field_104) {
+        case 2:
+            mciSendCommandA(field_118, 0x808, 2, 0);
+            field_128 = 0;
+            mciSendCommandA(field_118, 0x804, 2, 0);
+            field_118 = 0;
+            break;
+        case 1:
+            mciSendCommandA(field_118, 0x808, 2, 0);
+            field_128 = 0;
+            break;
+        }
+        field_128 = 0;
+        field_25c = 0;
+        field_260 = 0;
+    }
+    return 1;
+}
+
+// 0x499720 — start a fade: remember the current level and the start time.
+MATCH_FUNC(0x499720)
+void S498DC0::M_499720()
+{
+    if (field_270 == 0) {
+        field_274 = field_254;
+        field_278 = timeGetTime();
+        field_270 = 1;
+    }
+}
+
 // 0x499760 — fade tick: step the +0x274 level by the elapsed time over the
 // +0x26C fade length; past the floor, stop/restart the track (0x499690,
 // 0x499850), else apply the level through 0x498E00.
@@ -160,4 +253,51 @@ void S498DC0::M_499760()
     }
     M_498E00(level, 0);
     field_278 = timeGetTime();
+}
+
+// 0x499850 — end the fade: restore the published level, then replay the
+// remembered track range / name through 0x4990E0.
+MATCH_FUNC(0x499850)
+void S498DC0::M_499850()
+{
+    field_270 = 0;
+    M_498E00(field_254, 0);
+    if ((field_230 > 0 && field_234 > 0) || field_129 != 0)
+        M_4990E0(field_230, field_234, &field_129, field_238, field_23c);
+}
+
+// 0x4999B0 — track finished: CD audio (2/3) advances to the next track of
+// the range or, when looping (+0x240), replays the name / range; MIDI (1)
+// replays the range when looping. Nothing while fading.
+// WIP: logic matches; orig dispatches with a dec chain (xor eax,eax; mov al;
+// dec/je x3) and pushes esi only around the +0x244 compare; ours emits a
+// cmp/jbe tree and pushes esi in the prologue. Tried case 3/2 order, int cast.
+WIP_FUNC(0x4999B0)
+void S498DC0::M_4999B0()
+{
+    switch ((unsigned char)field_104) {
+    case 2:
+    case 3:
+        if (field_270 != 0)
+            return;
+        if (field_129 == 0 && field_244 < field_234) {
+            M_4990E0(field_244 + 1, field_244 + 1, 0, 0, 0);
+            return;
+        }
+        if (field_240 == 0)
+            return;
+        if (field_129 != 0) {
+            M_4990E0(0, 0, &field_129, 0, 0);
+            return;
+        }
+        M_4990E0(field_230, field_234, 0, 0, 0);
+        return;
+    case 1:
+        if (field_270 != 0)
+            return;
+        if (field_240 == 0)
+            return;
+        M_4990E0(field_230, field_234, 0, 0, 0);
+        return;
+    }
 }

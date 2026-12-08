@@ -31,7 +31,7 @@
 | 17 | `sub_4B5AB0` | 2898306 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4B5AB0 |
 | 18 | `sub_5A6680` | 8694918 | MATCH | 1_boot_to_menu | C_tpnl_btn::M_5A6680 |
 | 19 | `sub_4217C0` | 966102 | MATCH | 1_boot_to_menu | C_vt61DF78::Get9AA_4217C0 |
-| 20 | `sub_42D210` | 966102 | MATCH | 1_boot_to_menu | S42D210::Check_42D210 |
+| 20 | `sub_42D210` | 966102 | MATCH | 1_boot_to_menu | C_global_66451C::M_42D210 |
 | 21 | `sub_415750` | 120 | MATCH | 1_boot_to_menu | C_vt61D890::M_415750 |
 | 22 | `sub_41D670` | 120 | MATCH | 1_boot_to_menu | sub_41D670 |
 | 23 | `sub_5BB240` | 120 | MATCH | 1_boot_to_menu | sub_5BB240 |
@@ -41,7 +41,7 @@
 | 27 | `sub_4B0AE0` | 5040 | MATCH | 1_boot_to_menu | C_pnl_btn::M_4B0AE0 |
 | 28 | `sub_4364F0` | 2640 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4364F0 |
 | 29 | `sub_4B3860` | 120 | MATCH | 1_boot_to_menu | C_pnl_edit::M_4B3860 |
-| 30 | `sub_45F8A0` | 24 | MATCH | 1_boot_to_menu | C_cluster_45F8A0::M_45F8A0 |
+| 30 | `sub_45F8A0` | 24 | MATCH | 1_boot_to_menu | C_cluster_45DF20::M_45F8A0 |
 
 ## CRT / library (0)
 

@@ -56,6 +56,21 @@ S538660* S538660::Init_538660(Own538660* owner, int a2)
     return this;
 }
 
+// 0x5387B0 — free the point array and every site node.
+MATCH_FUNC(0x5387B0)
+void S538660::Free_5387B0()
+{
+#ifndef MATCHED_NATIVE
+    if (pts_00)
+        sub_5F90B0(pts_00);
+    while (f04) {
+        S539870Node* n = (S539870Node*)f04;
+        f04 = (int)n->field_18;
+        sub_5F90B0(n);
+    }
+#endif
+}
+
 // 0x539720 — append a point (grow by 60 when full); `skip` only counts it.
 #include <string.h>
 #pragma intrinsic(memcpy)
@@ -79,6 +94,19 @@ void S538660::Add_539720(char skip, float x, float y)
     count_10++;
 }
 #pragma function(memcpy)
+
+// 0x5397A0 — point i as floats (only checked when `raw`); 0 when out of range.
+MATCH_FUNC(0x5397A0)
+int S538660::Get_5397A0(char raw, int i, float* x, float* y)
+{
+    if (i >= count_10 || i < 0)
+        return 0;
+    if (!raw) {
+        *x = pts_00[i].x;
+        *y = pts_00[i].y;
+    }
+    return 1;
+}
 
 MATCH_FUNC(0x539870)
 S539870Node* S539870::Find_539870(unsigned char key)

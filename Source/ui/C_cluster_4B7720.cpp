@@ -52,6 +52,32 @@ void C_cluster_4B7720::Set_4B6F80(int state, char* text, int color, int shadow, 
 }
 #pragma function(memset)
 
+// 0x4B70F0 — hide the message: when shown, clear the shown flag and timer,
+// deactivate (slot +0x14) and redraw this panel and its parent (slot +0x20);
+// clear +0x370 and release a pending sound id through 0x521470 (then 0x4B7730).
+MATCH_FUNC(0x4B70F0)
+void C_cluster_4B7720::M_4B70F0()
+{
+    if (field_2fc)
+    {
+        field_2fc = 0;
+        field_300 = 0;
+        ((C_vt621F6C*)this)->slot_05(0);
+        ((C_vt621F6C*)this)->slot_08(1);
+        if (((C_vt621F6C*)this)->field_40)
+            ((C_vt621F6C*)this)->field_40->slot_08(1);
+    }
+    field_370 = 0;
+    if (field_384 != -1)
+    {
+        C_cluster_520CE0* o = g_6645c4->field_90;
+        if (o != 0)
+            o->M_521470(field_384);
+        field_384 = -1;
+        M_4B7730();
+    }
+}
+
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
 // active (+0x6C, +0x2FC) with no pending id and in state 1/3/4, fire 0x4B70F0
 // once the +0x300/+0x304 timer expires. With a pending id at +0x384, poll the

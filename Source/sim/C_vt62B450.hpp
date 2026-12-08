@@ -15,6 +15,7 @@ public:
 class T497E90 {
 public:
     void Init_497E90(int a1);
+    void Init_497DA0(int a1);
 };
 
 // Objects built by Make_59B8A0 (type 0x46 / 0x50 / 0x0F).
@@ -28,6 +29,8 @@ public:
     char pad_00[0x1c];
     TObj59B8A0** objs_1c;         // +0x1C
     void Init_59B890();
+    C_vt62B450* Init_59B830(int a1);
     C_vt62B450* Init_59B870(int a1);
     void Make_59B8A0(int a1, unsigned char type, int a3, int a4, short idx);
+    void Read_59BA00(int a1, unsigned char type, int a3, int a4, short idx);
 };

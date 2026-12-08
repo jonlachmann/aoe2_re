@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 459 matched, 16 left to match (15 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 460 matched, 15 left to match (14 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (16)
+## Left to match (15)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -19,11 +19,10 @@
 | 250 | `sub_4F4920` | 1 | WIP | 4_click_random_map | C_vt6258F8_4F4920::C_vt6258F8_4F4920 |
 | 364 | `sub_4A2D50` | 1 | WIP | 4_click_random_map | C_vt622060::SetupShadowArea_4A2D50 |
 | 442 | `sub_4B1E60` | 59 | WIP | 4_click_random_map | C_vt622744::M_4B1E60 |
-| 482 | `sub_4FB500` | 1 | WIP | 4_click_random_map | C_vt6258F8::M_4FB500 |
 | 534 | `sub_4FF020` | 1 | WIP | 4_click_random_map | C_vt6258F8::slot88_4FF020 |
 | 556 | `sub_460880` | 272 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
 
-## Matched (459)
+## Matched (460)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -86,7 +85,7 @@
 | 76 | `sub_4B5AB0` | 36605578 | MATCH | 1_boot_to_menu | C_pnl_lst::M_4B5AB0 |
 | 77 | `sub_5A6680` | 709344 | MATCH | 1_boot_to_menu | C_tpnl_btn::M_5A6680 |
 | 78 | `sub_4217C0` | 2157151 | MATCH | 1_boot_to_menu | C_vt61DF78::Get9AA_4217C0 |
-| 79 | `sub_42D210` | 1117953 | MATCH | 1_boot_to_menu | S42D210::Check_42D210 |
+| 79 | `sub_42D210` | 1117953 | MATCH | 1_boot_to_menu | C_global_66451C::M_42D210 |
 | 80 | `sub_4B0AE0` | 12026 | MATCH | 1_boot_to_menu | C_pnl_btn::M_4B0AE0 |
 | 81 | `sub_4B3860` | 14 | MATCH | 1_boot_to_menu | C_pnl_edit::M_4B3860 |
 | 82 | `sub_4208F0` | 4 | MATCH | 1_boot_to_menu | C_vt61DF78::M_4208F0 |
@@ -139,7 +138,7 @@
 | 201 | `sub_5B5AB0` | 1 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5B5AB0 |
 | 205 | `sub_6032E5` | 207 | MATCH | 1_boot_to_menu | sub_6032E5 |
 | 210 | `sub_4364F0` | 24848 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4364F0 |
-| 211 | `sub_45F8A0` | 59 | MATCH | 1_boot_to_menu | C_cluster_45F8A0::M_45F8A0 |
+| 211 | `sub_45F8A0` | 59 | MATCH | 1_boot_to_menu | C_cluster_45DF20::M_45F8A0 |
 | 212 | `sub_4A3370` | 1 | MATCH | 3_click_single_player | C_vt622060::M_4A3370 |
 | 213 | `sub_4A6290` | 1 | MATCH | 3_click_single_player | C_vt622060::M_4A6290 |
 | 214 | `sub_4A16C0` | 40 | MATCH | 3_click_single_player | C_vt621F6C::MouseDown_4A16C0 |
@@ -185,8 +184,8 @@
 | 260 | `sub_421770` | 5 | MATCH | 4_click_random_map | C_vt61DF78::IsZero928_421770 |
 | 261 | `sub_421B60` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::Set9D0_421B60 |
 | 262 | `sub_5FCA3B` | 1 | MATCH | 1_boot_to_menu | Set_5FCA3B |
-| 263 | `sub_465110` | 1 | MATCH | 4_click_random_map | S465110::M_465110 |
-| 264 | `sub_464610` | 1 | MATCH | 4_click_random_map | C_global_6645C4::Other_464610 |
+| 263 | `sub_465110` | 1 | MATCH | 4_click_random_map | T464FD0::M_465110 |
+| 264 | `sub_464610` | 1 | MATCH | 4_click_random_map | T463320::Other_464610 |
 | 265 | `sub_5BB140` | 4 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BB140 |
 | 266 | `sub_5BB150` | 4 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BB150 |
 | 267 | `sub_5BAB10` | 1 | MATCH | 4_click_random_map | C_vt62C1E0::M_5BAB10 |
@@ -264,12 +263,12 @@
 | 362 | `sub_4A3A50` | 1 | MATCH | 1_boot_to_menu | C_vt622060::LoadButtonShape_4A3A50 |
 | 363 | `sub_4A39F0` | 1 | MATCH | 1_boot_to_menu | C_vt622060::M_4A39F0 |
 | 365 | `sub_45F8E0` | 1 | MATCH | 1_boot_to_menu | TDrawArea::Init_45F8E0 |
-| 366 | `sub_45FB60` | 1 | MATCH | 1_boot_to_menu | S_45FB60::M_45FB60 |
+| 366 | `sub_45FB60` | 1 | MATCH | 1_boot_to_menu | TDrawArea::M_45FB60 |
 | 367 | `sub_45FED0` | 1 | MATCH | 1_boot_to_menu | TDrawArea::SetSize_45FED0 |
 | 368 | `sub_460490` | 2 | MATCH | 1_boot_to_menu | TDrawArea::BuildRowPtrs_460490 |
 | 369 | `sub_522EB0` | 2 | MATCH | 1_boot_to_menu | C_cluster_522EB0::C_cluster_522EB0 |
 | 370 | `sub_522C70` | 2 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522C70 |
-| 371 | `sub_5DCC30` | 2 | MATCH | 1_boot_to_menu | S5DCC30::Init_5DCC30 |
+| 371 | `sub_5DCC30` | 2 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_5DCC30 |
 | 372 | `sub_5DC590` | 2 | MATCH | 1_boot_to_menu | C_cluster_522D20::Hook_5DC590 |
 | 373 | `sub_522D20` | 2 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522D20 |
 | 376 | `sub_460180` | 6 | MATCH | 1_boot_to_menu | TDrawArea::Fill_460180 |
@@ -373,8 +372,9 @@
 | 479 | `sub_4A4010` | 4 | MATCH | 1_boot_to_menu | C_vt622060::M_4A4010 |
 | 480 | `sub_432C50` | 1 | MATCH | 4_click_random_map | C_global_66451C::M_432C50 |
 | 481 | `sub_4316A0` | 1 | MATCH | 4_click_random_map | C_global_66451C::Hook_4316A0 |
-| 483 | `sub_431750` | 1 | MATCH | 4_click_random_map | S431750::Check_431750 |
-| 484 | `sub_431740` | 1 | MATCH | 4_click_random_map | S431740::Check_431740 |
+| 482 | `sub_4FB500` | 1 | MATCH | 4_click_random_map | C_vt6258F8::M_4FB500 |
+| 483 | `sub_431750` | 1 | MATCH | 4_click_random_map | C_global_66451C::M_431750 |
+| 484 | `sub_431740` | 1 | MATCH | 4_click_random_map | C_global_66451C::M_431740 |
 | 485 | `sub_5BAD70` | 2 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BAD70 |
 | 486 | `sub_4A2180` | 13 | MATCH | 1_boot_to_menu | sub_4A2180 |
 | 487 | `sub_5BAEB0` | 1 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BAEB0 |
@@ -389,7 +389,7 @@
 | 496 | `sub_4FAB10` | 2 | MATCH | 4_click_random_map | C_vt6258F8::slot87_4FAB10 |
 | 497 | `sub_4219F0` | 9 | MATCH | 4_click_random_map | C_vt61DF78::Get9B3_4219F0 |
 | 498 | `sub_4B29F0` | 2 | MATCH | 4_click_random_map | Sc4B29F0::M_4B29F0 |
-| 499 | `sub_4BD3E0` | 2 | MATCH | 4_click_random_map | S4BD3E0::M_4BD3E0 |
+| 499 | `sub_4BD3E0` | 2 | MATCH | 4_click_random_map | C_pnl_lst::M_4BD3E0 |
 | 500 | `sub_4AF9F0` | 18 | MATCH | 4_click_random_map | S4AF9F0::Get_4AF9F0 |
 | 501 | `sub_4FA930` | 6 | MATCH | 4_click_random_map | C_vt6256F8::M_4FA930 |
 | 502 | `sub_5BAFF0` | 6 | MATCH | 4_click_random_map | S5BAFA0::Get_5BAFF0 |
@@ -405,7 +405,7 @@
 | 512 | `sub_4B2A10` | 20 | MATCH | 4_click_random_map | Sc4B2A10::M_4B2A10 |
 | 513 | `sub_4BD400` | 20 | MATCH | 4_click_random_map | S4BD400::M_4BD400 |
 | 514 | `sub_4B2A50` | 16 | MATCH | 4_click_random_map | C_vt622744::M_4B2A50 |
-| 515 | `sub_4BD490` | 16 | MATCH | 4_click_random_map | S4BD490::M_4BD490 |
+| 515 | `sub_4BD490` | 16 | MATCH | 4_click_random_map | C_pnl_lst::M_4BD490 |
 | 516 | `sub_5BAFC0` | 6 | MATCH | 4_click_random_map | S5BAFA0::Get_5BAFC0 |
 | 517 | `sub_4B26F0` | 6 | MATCH | 4_click_random_map | Sc4B26F0::M_4B26F0 |
 | 518 | `sub_4BCE40` | 6 | MATCH | 4_click_random_map | S4BCE40::Get_4BCE40 |
@@ -424,7 +424,7 @@
 | 531 | `sub_4B2A90` | 2 | MATCH | 4_click_random_map | C_vt622744::M_4B2A90 |
 | 532 | `sub_4BD5A0` | 2 | MATCH | 4_click_random_map | S4BD5A0::M_4BD5A0 |
 | 533 | `sub_4BD5B0` | 2 | MATCH | 4_click_random_map | C_cluster_4BD5A0::M_4BD5B0 |
-| 535 | `sub_434530` | 1 | MATCH | 4_click_random_map | S434530::M_434530 |
+| 535 | `sub_434530` | 1 | MATCH | 4_click_random_map | C_lobby_433550::Presets_434530 |
 | 536 | `sub_4FC490` | 1 | MATCH | 4_click_random_map | C_vt6258F8::M_4FC490 |
 | 537 | `sub_42D5B0` | 9 | MATCH | 4_click_random_map | C_global_66451C::M_42D5B0 |
 | 538 | `sub_42F130` | 8 | MATCH | 4_click_random_map | C_global_66451C::M_42F130 |
@@ -440,7 +440,7 @@
 | 548 | `sub_4A5C10` | 2 | MATCH | 1_boot_to_menu | T4A5C10::Other_4A5C10 |
 | 549 | `sub_422FF0` | 4 | MATCH | 1_boot_to_menu | FadePalette_422FF0 |
 | 550 | `sub_461C70` | 2 | MATCH | 1_boot_to_menu | TDrawArea::CopyPalette_461C70 |
-| 552 | `sub_461CA0` | 33195 | MATCH | 1_boot_to_menu | S461CA0::M_461CA0 |
+| 552 | `sub_461CA0` | 33195 | MATCH | 1_boot_to_menu | TDrawArea::SetPalette_461CA0 |
 | 553 | `sub_45F6F0` | 33196 | MATCH | 1_boot_to_menu | C_cluster_45F5C0::Hook_45F6F0 |
 | 554 | `sub_48A8C0` | 1 | MATCH | 1_boot_to_menu | C_mouseptr::LoadCursors_48A8C0 |
 | 555 | `sub_45F5C0` | 1 | MATCH | 1_boot_to_menu | C_cluster_45F5C0::M_45F5C0 |

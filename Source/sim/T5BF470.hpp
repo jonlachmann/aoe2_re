@@ -49,6 +49,14 @@ public:
     int Get_5BFBF0();                        // 0x5BFBF0 +0x00 kind
     char Get_5BFC00();                       // +0x04
     void M_5BFC10(int removed);              // 0x5BFC10 index fix-up
+    bool Remove_5BF6D0(int index);           // delete condition index
+    int Move_5BF790(int from, int to);       // condition order move
+    bool Remove_5BF990(int index);           // delete effect index
+    int Move_5BFA60(int from, int to);       // effect order move
+    void SetText_5BFB30(int text, int id);   // +0x0C text / +0x10 id
+    void SetState_5BFB50(int state);         // +0x00 (+ objectives notify)
+    char Check_5BFC40();                     // all conditions/effects valid
+    void Save_5BF300(int fd);                // 0x5BF300
     int Get_47D9F0();                        // 0x47D9F0 +0x08 time
 };
 

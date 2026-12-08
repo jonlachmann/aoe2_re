@@ -8,7 +8,7 @@ class C_cluster_4DF9A0 {
 public:
     void method_000();  // sub_4DF9A0 [matched] — Source/ui/C_scr_game.cpp
     void method_001();  // sub_4DFA20 [matched] — Source/ui/C_scr_game.cpp
-    void method_002();  // sub_4DFF50 [lifted]
+    void method_002();  // sub_4DFF50 [matched] — Source/ui/C_scr_game.cpp
     void method_003();  // sub_4E6A90 [matched] — Source/ui/C_scr_game.cpp
     void method_004();  // sub_4E6BA0 [matched] — Source/ui/C_scr_game.cpp
     void method_005();  // sub_4E6C10 [matched] — Source/ui/C_scr_game.cpp

@@ -328,6 +328,30 @@ int C_cluster_40F0C0::AddAction_40ED40(const char* name, unsigned char a, int b)
 #endif
 }
 
+// 0x40ED90 — add a rule context: claim a rule set (0x40E2E0) and give it a
+// 0xD3-bucket name table (0x52C6B0) at +0x3C[index].
+#ifndef MATCHED_NATIVE
+#include "app/C_cluster_40E1C0.hpp"
+class T40ED90Tab {
+public:
+    T40ED90Tab(int n);            // 0x52C6B0
+    int field_0;
+    int field_4;
+};
+#endif
+MATCH_FUNC(0x40ED90)
+int C_cluster_40F0C0::AddCtx_40ED90(short n)
+{
+#ifndef MATCHED_NATIVE
+    int r = ((C_cluster_40E1C0*)this)->AddSet_40E2E0(n);
+    if (r != -1)
+        symtabs[r] = (C_cluster_40F0C0_SymTab*)new T40ED90Tab(0xd3);
+    return r;
+#else
+    return -1;
+#endif
+}
+
 #pragma intrinsic(memset)
 // Parse a rule file: reset the parser state and include stack, load it.
 MATCH_FUNC(0x40EEA0)

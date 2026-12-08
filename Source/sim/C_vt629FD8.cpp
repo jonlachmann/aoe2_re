@@ -41,6 +41,108 @@ C_vt629FD8_584870::C_vt629FD8_584870(int a, int b) : C_cluster_411D20(a, b)
 }
 #endif
 
+// 0x5849E0 / 0x584A60 — slots 19 / 20: does this expert handle the object's
+// unit class / the given unit class?
+struct T5849E0Type { char pad_00[0x16]; short f16; };
+struct T5849E0Obj { char pad_00[8]; T5849E0Type* type_8; };
+class C_vt629FD8_Slots {
+public:
+    int Handles_5849E0(T5849E0Obj* o);
+    int Keeps_584A60(int cls);
+};
+MATCH_FUNC(0x5849E0)
+int C_vt629FD8_Slots::Handles_5849E0(T5849E0Obj* o)
+{
+    if (!o)
+        return 0;
+    switch (o->type_8->f16) {
+    case 0: case 4: case 6: case 9: case 0xc: case 0x17: case 0x18: case 0x19: case 0x1a:
+    case 0x1c: case 0x23: case 0x24: case 0x2c: case 0x2d: case 0x2e: case 0x2f: case 0x32:
+    case 0x38: case 0x39:
+        return 1;
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x584A60)
+int C_vt629FD8_Slots::Keeps_584A60(int cls)
+{
+    switch (cls) {
+    case 0xd: case 0x16: case 0x34: case 0x36: case 0x37:
+        return 0;
+    }
+    return 1;
+}
+
+// 0x584AC0 — slot 53: message handler. 0x1FC: attack the +0x34 target when
+// it is within the unit type's +0x2C range (3), else give up and pass the
+// message on; 0x1FA with +0xC 600: re-arm the 1 s timer and give up. Others
+// go to the base handler 0x417A40.
+// WIP: one register only — in the give-up tail the original loads a2 into eax
+// for the 0x417A40 call (ours ecx, pushed before `mov ecx, esi`). Tried V_1C
+// return types, a2/m/result locals, permute.py.
+#ifndef MATCHED_NATIVE
+struct Msg584AC0 { char pad_00[8]; int kind_8; int fc; };
+struct Type584AC0 { char pad_00[0x2c]; float range_2c; };
+struct Tbl584AC0 { void* Find_5EA420(int id); };
+struct Info584AC0 { char pad_00[0x8c]; Tbl584AC0* table_8c; };
+struct Unit584AC0 {
+    char pad_00[8];
+    Type584AC0* type_8;           // +0x08
+    Info584AC0* info_c;           // +0x0C
+    float Dist_52B460(void* o);
+};
+class C_vt629FD8_584AC0 {
+public:
+    virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
+    virtual void m_10(); virtual void m_14(); virtual void m_18();
+    virtual void V_1C(Msg584AC0* m);    // +0x1C
+    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C();
+    virtual void m_30(); virtual void m_34(); virtual void m_38(); virtual void m_3C();
+    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C();
+    virtual void m_50();
+    virtual void V_54(int a);           // +0x54
+    virtual void V_58(int id, int f);   // +0x58
+
+    Unit584AC0* unit_04;             // +0x04
+    char pad_08[0x34 - 8];
+    int target_34;                   // +0x34
+    char pad_38[0x13c - 0x38];
+    int period_13c;                  // +0x13C
+
+    void GiveUp_416D20();
+    void ResetTimer_416E60();
+    int Base_417A40(Msg584AC0* m, int a2);
+    int Notify_584AC0(Msg584AC0* m, int a2);
+};
+WIP_FUNC(0x584AC0)
+int C_vt629FD8_584AC0::Notify_584AC0(Msg584AC0* m, int a2)
+{
+    switch (m->kind_8) {
+    case 0x1fc: {
+        void* t = unit_04->info_c->table_8c->Find_5EA420(target_34);
+        if (t && unit_04->Dist_52B460(t) <= unit_04->type_8->range_2c) {
+            V_58(target_34, 1);
+            return 3;
+        }
+        GiveUp_416D20();
+        V_54(1);
+        V_1C(m);
+        return Base_417A40(m, a2);
+    }
+    case 0x1fa:
+        if (m->fc == 0x258) {
+            period_13c = 1000;
+            ResetTimer_416E60();
+            GiveUp_416D20();
+            V_54(1);
+        }
+        break;
+    }
+    return Base_417A40(m, a2);
+}
+#endif
+
 // 0x584B90 — slot 54: re-arm the 6 s timer, then pick a target of type 4
 // (any type when none) through slot +0x3C; the allowed range is the unit
 // type's +0x2C scaled by game mode (3: 1/2, 4 / fallback: 1/3;

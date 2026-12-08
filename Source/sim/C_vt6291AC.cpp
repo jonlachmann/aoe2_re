@@ -165,6 +165,49 @@ void C_vt6291AC::Init_54B1F0()
     ((T409630*)this)->Init_409630();
 }
 
+// 0x54B210 — vtable +0x14 save: base 0x4098D0, then +0x48 (1) / +0x4C /
+// +0x50 / +0x40 / +0x44.
+// 0x54B270 — vtable +0x1C: when a, code 4 (target) / 8 (+0x14 object) / 2;
+// else code 3.
+#include "sim/TActionView.hpp"
+#include "sim/Ta4098D0.hpp"
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+class C_vt6291AC_54B210 : public TActView {
+public:
+    int f40;                      // +0x40
+    int f44;                      // +0x44
+    unsigned char f48;            // +0x48
+    char pad_49[3];
+    int f4c;                      // +0x4C
+    int f50;                      // +0x50
+    void Save_54B210(int file);
+    void M_54B270(char a);
+};
+MATCH_FUNC(0x54B210)
+void C_vt6291AC_54B210::Save_54B210(int file)
+{
+    ((Ta4098D0*)this)->Other_4098D0(file);
+    sub_4BEBD0(file, &f48, 1);
+    sub_4BEBD0(file, &f4c, 4);
+    sub_4BEBD0(file, &f50, 4);
+    sub_4BEBD0(file, &f40, 4);
+    sub_4BEBD0(file, &f44, 4);
+}
+
+MATCH_FUNC(0x54B270)
+void C_vt6291AC_54B210::M_54B270(char a)
+{
+    if (a) {
+        if (target_10)
+            SetCode_5C(4);
+        else if (*(int*)((char*)this + 0x14))
+            SetCode_5C(8);
+        else
+            SetCode_5C(2);
+    } else
+        SetCode_5C(3);
+}
+
 // 0x54BDB0 — speed value with a zero-guarded fallback.
 class S54BDB0 {
 public:

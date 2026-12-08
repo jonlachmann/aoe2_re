@@ -192,6 +192,42 @@ int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
 }
 
 extern void __cdecl sub_5F90B0(void* p);
+// 0x4BE550 — extract a resource to a temp file: locate it through 0x4BE490,
+// build a temp name (GetTempPathA, falling back to 0x6539A8) with
+// GetTempFileNameA into `name`, fopen it into *out, write the record and
+// rewind; an allocated record is freed. Returns whether the file opened.
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTempPathA(unsigned long n, char* buf);
+extern "C" __declspec(dllimport) unsigned int __stdcall GetTempFileNameA(const char* path,
+    const char* prefix, unsigned int unique, char* name);
+extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
+extern int __cdecl sub_5FFC19(void* buf, int size, int count, void* f);
+extern int __cdecl sub_5FFB8D(void* f, int offset, int origin);
+MATCH_FUNC(0x4BE550)
+int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
+{
+    int flag;
+    int size;
+    char path[260];
+    *out = 0;
+    int p = sub_4BE490(tag, id, &flag, &size);
+    if (!p)
+        return p;
+    if (!GetTempPathA(0x104, path))
+        strcpy(path, (char*)ADDR(0x6539a8));
+    if (GetTempFileNameA(path, (char*)ADDR(0x6539a0), 0, name))
+    {
+        *out = sub_5FCE01(name, (char*)ADDR(0x65399c));
+        if (*out && size > 0)
+        {
+            sub_5FFC19((void*)p, size, 1, *out);
+            sub_5FFB8D(*out, 0, 0);
+        }
+    }
+    if (flag == 1)
+        sub_5F90B0((void*)p);
+    return *out != 0;
+}
+
 // 0x4BE650 — load one animation resource: locate the record through
 // 0x4BE490(tag,id,&tag,&id); if found, fopen the name (0x5FCE01), and when
 // id > 0 read id bytes into the record (0x5FFC19) and rewind (0x5FFB8D),

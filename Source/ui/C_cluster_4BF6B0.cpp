@@ -101,6 +101,62 @@ void C_cluster_4BF6B0::D_4BF2A0()
     height = 0;
 }
 
+// 0x4BF310 — run the child generators: insertion-sort the +0x08 child links
+// by each child's +0x24 priority (0x409DF0, ascending), log, then run every
+// child through its virtual slot +4 (pumping the comm object first); 0 as
+// soon as one fails.
+#include "game/C_global_66451C.hpp"   // g_664520
+class T4BF310Obj {
+public:
+    virtual void slot_00(int a1);
+    virtual char slot_04();
+    float Get_409DF0();
+};
+struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
+extern int g_669558;
+extern int __cdecl rand_5FCA45();
+extern void __cdecl sub_4378C0(int a1, ...);
+typedef void (__cdecl* Log3_4BF310)(int, char*, int);
+MATCH_FUNC(0x4BF310)
+char C_cluster_4BF6B0::Run_4BF310()
+{
+    T4BF310Link* sorted = 0;
+    T4BF310Link* n = (T4BF310Link*)children;
+    while (n)
+    {
+        T4BF310Link* next = n->next;
+        if (sorted && !(n->obj->Get_409DF0() < sorted->obj->Get_409DF0()))
+        {
+            for (T4BF310Link* p = sorted; p; p = p->next)
+            {
+                if (!p->next || n->obj->Get_409DF0() < p->next->obj->Get_409DF0())
+                {
+                    n->next = p->next;
+                    p->next = n;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            n->next = sorted;
+            sorted = n;
+        }
+        n = next;
+    }
+    children = (GridLink4BF6B0*)sorted;
+    ((Log3_4BF310)sub_4378C0)(g_669558, (char*)0x653a30, rand_5FCA45());
+    for (T4BF310Link* l = (T4BF310Link*)children; l; l = l->next)
+    {
+        if (g_664520)
+            g_664520->M_427120();
+        if (!l->obj->slot_04())
+            return 0;
+        ((Log3_4BF310)sub_4378C0)(g_669558, (char*)0x6539f4, rand_5FCA45());
+    }
+    return 1;
+}
+
 // 0x4BF410 — prepend a child object to the +0x08 GridLink list, returning
 // false for a null payload.
 MATCH_FUNC(0x4BF410)

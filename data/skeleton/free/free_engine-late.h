@@ -106,7 +106,7 @@ void sub_5DDB50();  // size 59, calls 0, matched, module engine-late
 void sub_5DDB90();  // size 205, calls 0, lifted, module engine-late
 void sub_5DDC60();  // size 139, calls 1, lifted, module engine-late
 void sub_5DDCF0();  // size 7, calls 0, matched, module engine-late
-void sub_5DDD00();  // size 50, calls 0, lifted, module engine-late
+void sub_5DDD00();  // size 50, calls 0, matched, module engine-late
 void sub_5DDD40();  // size 691, calls 5, wip, module engine-late
 void sub_5DE000();  // size 277, calls 0, matched, module engine-late
 void sub_5DE120();  // size 497, calls 1, wip, module engine-late
@@ -114,9 +114,9 @@ void sub_5DE320();  // size 289, calls 0, matched, module engine-late
 void sub_5DE450();  // size 473, calls 1, wip, module engine-late
 void sub_5DE630();  // size 88, calls 2, matched, module engine-late
 void sub_5DE690();  // size 158, calls 3, lifted, module engine-late
-void sub_5DE760();  // size 71, calls 1, lifted, module engine-late
+void sub_5DE760();  // size 71, calls 1, matched, module engine-late
 void sub_5DE800();  // size 12, calls 0, matched, module engine-late
-void sub_5DEFD0();  // size 79, calls 2, lifted, module engine-late
+void sub_5DEFD0();  // size 79, calls 2, matched, module engine-late
 void sub_5DF040();  // size 808, calls 5, matched, module engine-late
 void sub_5E2521();  // size 7, calls 0, lifted, module engine-late
 void sub_5E2690();  // size 119, calls 0, matched, module engine-late

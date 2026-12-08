@@ -77,6 +77,8 @@ public:
     int Reset_520130();
     int Get_520400();                   // +0x04 flag
     C_cluster_5200F0* M_5200F0(int a1, int a2);
+    void Shutdown_520370();             // release DirectSound at 0x520370
+    void MixerClose_5206D0();           // restore volume + close mixer at 0x5206D0
 };
 
 // 0x520410 view of C_cluster_5200F0 (same object: +0x124 gate, +0x250/+0x254 = ctrl_1EC lMinimum/lMaximum, +0x280 det_280, +0x298 value_298).

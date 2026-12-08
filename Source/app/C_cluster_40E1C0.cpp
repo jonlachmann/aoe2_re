@@ -38,6 +38,47 @@ int S40E2A0::M_40E2A0()
     return (int)*(short*)(p + 8);
 }
 
+// 0x40E2E0 — claim the first free rule set: n rules (new[] of 0x190-byte
+// rules, ctor 0x411900, empty dtor) and a 100-entry -1 short table at
+// +0x24[i]. Returns its index, -1 when all sets are in use.
+#ifndef MATCHED_NATIVE
+class R40E2E0 {
+public:
+    R40E2E0();                    // 0x411900
+    ~R40E2E0();                   // 0x4378C0 (empty, folded)
+    char body_[0x190];
+};
+struct T40E2E0Tbl {
+    short cap;                    // +0
+    short count;                  // +2
+    short* ids;                   // +4
+};
+#endif
+MATCH_FUNC(0x40E2E0)
+int C_cluster_40E1C0::AddSet_40E2E0(short n)
+{
+#ifndef MATCHED_NATIVE
+    for (int i = 0; i < count_1C; i++) {
+        if (arr_20[i].field_0 == 0) {
+            C_cluster_40E1C0_Set* s = &arr_20[i];
+            s->field_8 = n;
+            s->field_0 = 1;
+            s->field_4 = i;
+            s->count_0a = 0;
+            s->rules_0c = (C_cluster_40F0C0_RuleNodes*)new R40E2E0[n];
+            T40E2E0Tbl* t = &((T40E2E0Tbl*)arr_24)[i];
+            t->cap = 100;
+            t->count = 0;
+            t->ids = (short*)operator new(200);
+            for (int j = 0; j < 100; j++)
+                t->ids[j] = -1;
+            return s->field_4;
+        }
+    }
+#endif
+    return -1;
+}
+
 // 0x40E530 — run rule set i: select it (+0x2C/+0x30), reset the memoized
 // operators, fire every enabled rule (+0x28 = the rule being fired), report
 // {rule count, fired count} through out, then clear the current pointers.

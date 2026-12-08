@@ -86,6 +86,26 @@ Sc540D30* Sc540D30::Init_540D30(int a1, int a2, int a3, int a4, int a5)
     return this;
 }
 
+// 0x540D90 — vtable +0x14 save: base 0x4098D0, then the per-player flags.
+#ifndef MATCHED_NATIVE
+#include "sim/Ta4098D0.hpp"
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+class C_vt628528_540D90 {
+public:
+    char pad_00[8];
+    T540C10Unit* unit_08;         // +0x08
+    char pad_0c[0x40 - 0x0c];
+    char* seen_40;                // +0x40
+    void Save_540D90(int file);
+};
+MATCH_FUNC(0x540D90)
+void C_vt628528_540D90::Save_540D90(int file)
+{
+    ((Ta4098D0*)this)->Other_4098D0(file);
+    sub_4BEBD0(file, seen_40, unit_08->owner_0c->world_8c->players_48);
+}
+#endif
+
 MATCH_FUNC(0x540DD0)
 void C_vt628528::M_540DD0(unsigned char v)
 {

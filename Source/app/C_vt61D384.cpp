@@ -41,6 +41,11 @@ public:
     void Shift_40C530(int w, int h, float dx, float dy, float dz);
     void Clear_40C9D0();
     void Clear_40CA20();
+    void SetAt_40C720(C_vt61D380* key, int v);
+    void Dec_40C880(int a1, int a2, int n);
+    void Inc_40C8B0(int a1, int a2, int n);
+    N40C530* FindAt_40C980(float x, float y);
+    C_vt61D380* Find_40C8E0(int a1, int a2);
 };
 
 // Unlink `n` and insert it right after the first list's head.
@@ -93,6 +98,51 @@ void C_vt61D384::Shift_40C530(int w, int h, float dx, float dy, float dz)
         return;
     }
     Clear_40C9D0();
+}
+
+#ifndef MATCHED_NATIVE
+int SamePos_40B600(const C_vt61D380* a, const C_vt61D380* b);
+
+// 0x40C720 — slot: set +0x78 of the first-list node at key's position.
+MATCH_FUNC(0x40C720)
+void C_vt61D384::SetAt_40C720(C_vt61D380* key, int v)
+{
+    for (C_vt61D380* n = list_f4.next_6c; n != &list_f4 && n; n = n->next_6c) {
+        if (SamePos_40B600(n, key)) {
+            n->SetInt_40B660(v);
+            return;
+        }
+    }
+}
+
+// 0x40C880 / 0x40C8B0 — slots: count the 0x40C8E0 node's +0x7C down / up n times.
+MATCH_FUNC(0x40C880)
+void C_vt61D384::Dec_40C880(int a1, int a2, int n)
+{
+    C_vt61D380* p = Find_40C8E0(a1, a2);
+    if (p)
+        for (int i = n; i > 0; i--)
+            p->M_40B680();
+}
+
+MATCH_FUNC(0x40C8B0)
+void C_vt61D384::Inc_40C8B0(int a1, int a2, int n)
+{
+    C_vt61D380* p = Find_40C8E0(a1, a2);
+    if (p)
+        for (int i = n; i > 0; i--)
+            p->Inc_40B670();
+}
+#endif
+
+// 0x40C980 — second-list node at (x, y), else 0.
+MATCH_FUNC(0x40C980)
+N40C530* C_vt61D384::FindAt_40C980(float x, float y)
+{
+    for (N40C530* n = (N40C530*)list_178.next_6c; n != (N40C530*)&list_178 && n; n = n->next_6c)
+        if (n->GetX_40A0E0() == x && n->GetY_40A0F0() == y)
+            return n;
+    return 0;
 }
 
 // 0x40C9D0 / 0x40CA20 — drop every node of the first (sentinel at +0xF4) or

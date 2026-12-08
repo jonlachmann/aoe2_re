@@ -34,6 +34,50 @@ Sc5C30C0* Sc5C30C0::Init_5C30C0(int a1)
     return this;
 }
 
+// 0x5C30E0..0x5C3140 — C_vt62C5A4 (the tribe score object): node type 100
+// = "research a tech" (+0x20 tech id, met once the owner's tech tree +0x102C
+// reports state 3); other types go to the base switch 0x5D0820.
+class T5C3100Tech { public: short State_5903AB(short tech); };
+class C_vt62C5A4 : public C_cluster_5C30C0 {
+public:
+    void Check_5C30E0(ScoreNode5C30C0* n);
+    void Tech_5C3100(ScoreNode5C30C0* n);
+    bool AddTech_5C3140(unsigned char group, int tech);
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C30E0)
+void C_vt62C5A4::Check_5C30E0(ScoreNode5C30C0* n)
+{
+    if (n->type != 100)
+        Check_5D0820(n);
+    else
+        Tech_5C3100(n);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C3100)
+void C_vt62C5A4::Tech_5C3100(ScoreNode5C30C0* n)
+{
+    if (owner_C && !n->kind_2e) {
+        if ((*(T5C3100Tech**)((char*)owner_C + 0x102c))->State_5903AB((short)n->amount_20) == 3)
+            n->kind_2e = 2;
+    }
+}
+#endif
+
+MATCH_FUNC(0x5C3140)
+bool C_vt62C5A4::AddTech_5C3140(unsigned char group, int tech)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
+    if (n) {
+        n->type = 100;
+        n->amount_20 = tech;
+        return true;
+    }
+    return false;
+}
+
 MATCH_FUNC(0x5D0370)
 C_cluster_5C30C0* C_cluster_5C30C0::Init_5D0370(ScorePlayer5C30C0* owner)
 {
@@ -48,6 +92,21 @@ C_cluster_5C30C0* C_cluster_5C30C0::Init_5D0370(ScorePlayer5C30C0* owner)
     field_20 = 0;
     field_24 = -1;
     return this;
+}
+
+// 0x5D03A0 — reset: reinstall the vtable, free both lists, clear the state.
+MATCH_FUNC(0x5D03A0)
+void C_cluster_5C30C0::Reset_5D03A0()
+{
+    vtbl_0 = 0x62cbac;
+    while (head_4)
+        Update_5D1540(head_4);
+    while (field_14)
+        RemoveItem_5D1840((ScoreItem5C30C0*)field_14);
+    field_8 = 0;
+    field_18 = 0;
+    field_10 = 0;
+    owner_C = 0;
 }
 
 // 0x5D0620 — group the +0x04 nodes by +0x2C and settle +0x10: 1 when every
@@ -518,6 +577,234 @@ void C_cluster_5C30C0::Score_5D1170(ScoreNode5C30C0* n)
         n->kind_2e = 0;
 }
 
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
+
+// 0x5D1230 — allocate a blank condition node and push it on the +0x04 list.
+MATCH_FUNC(0x5D1230)
+ScoreNode5C30C0* C_cluster_5C30C0::NewNode_5D1230(unsigned char group, unsigned char allied)
+{
+    ScoreNode5C30C0* n = (ScoreNode5C30C0*)sub_5F8FF0(1, 0x34);
+    if (n) {
+        n->kind_2e = 0;
+        n->group_2c = group;
+        n->allied_2d = allied;
+        n->amount_20 = 0;
+        n->next_30 = head_4;
+        head_4 = n;
+        field_8++;
+    }
+    return n;
+}
+
+// 0x5D1270 — condition 0: destroy object `obj`.
+MATCH_FUNC(0x5D1270)
+bool C_cluster_5C30C0::AddDestroy_5D1270(unsigned char group, ScoreObj5C30C0* obj, unsigned char allied)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
+    if (n) {
+        n->type = 0;
+        n->obj_28 = obj;
+        n->player = obj->owner;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D12A0 — condition 1: own `count` units of type `obj_type`.
+MATCH_FUNC(0x5D12A0)
+bool C_cluster_5C30C0::AddCount_5D12A0(unsigned char group, int obj_type, int count, unsigned char allied)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
+    if (n) {
+        n->type = 1;
+        n->obj_type = obj_type;
+        n->amount_1c = count;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D12D0 — condition 8: `count` units of type `obj_type` inside an area.
+MATCH_FUNC(0x5D12D0)
+bool C_cluster_5C30C0::AddCountArea_5D12D0(unsigned char group, int obj_type, int count,
+    float x0, float y0, float x1, float y1, unsigned char allied)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
+    if (n) {
+        n->type = 8;
+        n->obj_type = obj_type;
+        n->amount_1c = count;
+        n->x0 = x0;
+        n->y0 = y0;
+        n->x1 = x1;
+        n->y1 = y1;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D1320 — condition 2: keep object `obj` alive.
+MATCH_FUNC(0x5D1320)
+bool C_cluster_5C30C0::AddKeep_5D1320(unsigned char group, ScoreObj5C30C0* obj)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
+    if (n) {
+        n->type = 2;
+        n->obj_28 = obj;
+        n->player = obj->owner;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D1350 — condition 3: player loses `count` units of type `obj_type`.
+MATCH_FUNC(0x5D1350)
+bool C_cluster_5C30C0::AddLost_5D1350(unsigned char group, int obj_type, int count, ScorePlayer5C30C0* player)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
+    if (n) {
+        n->type = 3;
+        n->obj_type = obj_type;
+        n->amount_1c = count;
+        n->player = player;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D1390 — condition 9: player has no units of type `obj_type` left.
+MATCH_FUNC(0x5D1390)
+bool C_cluster_5C30C0::AddNoneLeft_5D1390(unsigned char group, int obj_type, ScorePlayer5C30C0* player)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
+    if (n) {
+        n->type = 9;
+        n->obj_type = obj_type;
+        n->player = player;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D13C0 — condition 10: player defeated.
+MATCH_FUNC(0x5D13C0)
+bool C_cluster_5C30C0::AddDefeated_5D13C0(unsigned char group, ScorePlayer5C30C0* player)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
+    if (n) {
+        n->type = 10;
+        n->player = player;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D13F0 — condition 5: object `a` near object `b`.
+MATCH_FUNC(0x5D13F0)
+bool C_cluster_5C30C0::AddNear_5D13F0(unsigned char group, ScoreObj5C30C0* a, ScoreObj5C30C0* b)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
+    if (n) {
+        n->type = 5;
+        n->obj_24 = a;
+        n->obj_28 = b;
+        n->player = b->owner;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D1430 — condition 4: object `obj` inside an area.
+MATCH_FUNC(0x5D1430)
+bool C_cluster_5C30C0::AddInArea_5D1430(unsigned char group, ScoreObj5C30C0* obj,
+    float x0, float y0, float x1, float y1)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
+    if (n) {
+        n->type = 4;
+        n->obj_24 = obj;
+        n->x0 = x0;
+        n->y0 = y0;
+        n->x1 = x1;
+        n->y1 = y1;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D1470 — condition 6: attribute `attr` reaches `amount`.
+MATCH_FUNC(0x5D1470)
+bool C_cluster_5C30C0::AddAttr_5D1470(unsigned char group, int attr, int amount, unsigned char allied)
+{
+    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+        ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
+        if (n) {
+            n->type = 6;
+            n->amount_1c = attr;
+            n->amount_20 = amount;
+            return true;
+        }
+    }
+    return false;
+}
+
+// 0x5D14C0 — condition 7: explore `pct` percent of the map (clamped 1..100).
+MATCH_FUNC(0x5D14C0)
+bool C_cluster_5C30C0::AddExplored_5D14C0(unsigned char group, int pct, unsigned char allied)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
+    if (n) {
+        n->type = 7;
+        if (pct < 1)
+            pct = 1;
+        else if (pct > 100)
+            pct = 100;
+        n->amount_20 = pct;
+        return true;
+    }
+    return false;
+}
+
+// 0x5D1510 — condition 12: score reaches `amount`.
+MATCH_FUNC(0x5D1510)
+bool C_cluster_5C30C0::AddScore_5D1510(unsigned char group, int amount, unsigned char allied)
+{
+    ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
+    if (n) {
+        n->type = 12;
+        n->amount_20 = amount;
+        return true;
+    }
+    return false;
+}
+
+extern void __cdecl Free_5F90B0(void* p);
+
+// 0x5D1540 — unlink node n from the +0x04 list, free it, --count.
+MATCH_FUNC(0x5D1540)
+void C_cluster_5C30C0::Update_5D1540(ScoreNode5C30C0* n)
+{
+    ScoreNode5C30C0** link = &head_4;
+    ScoreNode5C30C0* p;
+    for (p = head_4; p; p = p->next_30) {
+        if (p == n) {
+            *link = p->next_30;
+            Free_5F90B0(p);
+            field_8--;
+            return;
+        }
+        link = &p->next_30;
+    }
+}
+
+// 0x5D1580 — remove every node of the +0x04 list.
+MATCH_FUNC(0x5D1580)
+void C_cluster_5C30C0::Clear_5D1580()
+{
+    while (head_4)
+        Update_5D1540(head_4);
+}
+
 // 0x5D17B0 — node `index` of the +0x04 condition list, 0 past the end.
 MATCH_FUNC(0x5D17B0)
 ScoreNode5C30C0* C_cluster_5C30C0::Node_5D17B0(int index)
@@ -570,6 +857,25 @@ ScoreItem5C30C0* C_cluster_5C30C0::NewItem_5D17E0(unsigned char tag2, unsigned c
         field_18++;
     }
     return it;
+#endif
+}
+
+// 0x5D1840 — unlink item `it` from the +0x14 list, free it, --count.
+MATCH_FUNC(0x5D1840)
+void C_cluster_5C30C0::RemoveItem_5D1840(ScoreItem5C30C0* it)
+{
+#ifndef MATCHED_NATIVE
+    ScoreItem5C30C0** link = (ScoreItem5C30C0**)&field_14;
+    ScoreItem5C30C0* p;
+    for (p = (ScoreItem5C30C0*)field_14; p; p = p->next_24) {
+        if (p == it) {
+            *link = p->next_24;
+            Free_5F90B0(p);
+            field_18--;
+            return;
+        }
+        link = &p->next_24;
+    }
 #endif
 }
 

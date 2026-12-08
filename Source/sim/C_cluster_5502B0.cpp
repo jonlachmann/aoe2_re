@@ -172,6 +172,24 @@ int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, i
     return 1;
 }
 
+// 0x550870 — queue one build of a building type (kind 0x50) unless one is
+// already pending.
+MATCH_FUNC(0x550870)
+int T5502B0List::Add_550870(int type, int arg)
+{
+#ifndef MATCHED_NATIVE
+    if (ai_5c0->diplo_f0->types_74[type]->kind_4 != 0x50)
+        return 0;
+    if (counts_5c4[type] > 0)
+        return 0;
+    count_f24++;
+    counts_5c4[type]++;
+    return M_40B1A0(ai_5c0->diplo_f0, type, 0, -1, 1, arg);
+#else
+    return 0;
+#endif
+}
+
 // 0x5508F0 — the per-type count at +0x5C4 (rule-engine context 0x741F64
 // callers 0x5538CB / 0x553BAB).
 MATCH_FUNC(0x5508F0)

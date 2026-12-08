@@ -23,6 +23,7 @@ public:
     T52C740Node** field_04;       // +0x04 buckets
 
     C_cluster_52C740* Init_52C6B0(int n);
+    void Free_52C6F0();
     int Hash_52C740(const char* key);
     T52C740Value* Find_52C7B0(const char* key, T52C740Value* v);
     T52C740Value* Get_52C8C0(const char* key, char kind);
@@ -37,6 +38,25 @@ C_cluster_52C740* C_cluster_52C740::Init_52C6B0(int n)
     for (int i = 0; i < (int)field_00; i++)
         field_04[i] = 0;
     return this;
+}
+
+// 0x52C6F0 — dtor: free every node and its key copy, then the buckets.
+extern void __cdecl sub_5F90B0(void* p);                  // free
+MATCH_FUNC(0x52C6F0)
+void C_cluster_52C740::Free_52C6F0()
+{
+    for (int i = 0; i < (int)field_00; i++)
+    {
+        T52C740Node* n = field_04[i];
+        while (n)
+        {
+            T52C740Node* next = n->next;
+            sub_5F90B0(n->key);
+            sub_5F90B0(n);
+            n = next;
+        }
+    }
+    sub_5F90B0(field_04);
 }
 
 // 0x52C740 — bucket of `key`: sum of its whole dwords plus the zero-padded

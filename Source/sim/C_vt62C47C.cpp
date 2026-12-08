@@ -4,6 +4,7 @@
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt61C9D4.hpp"
 #include <math.h>
 
 
@@ -61,6 +62,7 @@ public:
     short count_48;               // +0x48
     char pad_4a[2];
     T5C2100Player** players_4c;   // +0x4C
+    void* GetObject_5EA420(int id);
 };
 
 class C_vt62C47C_Tables {
@@ -93,6 +95,7 @@ public:
     int f5a30[16][30];            // +0x5A30
     int f61b0[16];                // +0x61B0
 
+    void* GetObject_5C20E0(int id);
     void Init_5C1270();
     void Clear_5C12F0();
     void Reset_5C1440();
@@ -120,6 +123,7 @@ public:
     void Set_5C1530(int index, int value);
     void Set_5C1550(int index, int value);
     void Set_5C1570(int index, int value);
+    void SetFlag_5C1590(int on);
     int Get_5C1910(int index);
     int Get_5C1930(int index);
     int Get_5C1950(int index);
@@ -301,6 +305,20 @@ void C_vt62C47C_Tables::Set_5C1570(int index, int value)
 {
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x1a00 + index * 24) = value;
+}
+
+// 0x5C1590 — set the +0x1B74 flag to 0/1 and mirror it into the +0x0C byte
+// (folded setter 0x54ADD0).
+MATCH_FUNC(0x5C1590)
+void C_vt62C47C_Tables::SetFlag_5C1590(int on)
+{
+    if (on) {
+        f1b74 = 1;
+        ((C_vt61C9D4*)this)->SetByte_54ADD0(1);
+    } else {
+        f1b74 = 0;
+        ((C_vt61C9D4*)this)->SetByte_54ADD0(0);
+    }
 }
 
 MATCH_FUNC(0x5C15C0)
@@ -516,6 +534,18 @@ int C_vt62C47C_Tables::Get_5C1A40(int index)
 {
     return *(int*)((char*)this + 0x51e4 + index * 4);
 }
+
+// 0x5C20E0 — world object by 1-based id (0 = none).
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C20E0)
+void* C_vt62C47C_Tables::GetObject_5C20E0(int id)
+{
+    void* r = 0;
+    if (id > 0)
+        r = world_08->GetObject_5EA420(id - 1);
+    return r;
+}
+#endif
 
 // 0x5C2100 — apply the +0x5270 lists to every player (tech 0x59FAD0, off).
 MATCH_FUNC(0x5C2100)

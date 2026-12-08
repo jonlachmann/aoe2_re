@@ -103,3 +103,24 @@ int S5477D0::Get_5477D0()
 {
     return *(int*)((char*)field_30 + 0x34);
 }
+
+// 0x5477E0 — vtable +0x30/+0x34: only class-0x2A targets: aim at t (code 4,
+// kept when already the target), otherwise code 0xD.
+#include "sim/TActionView.hpp"
+class C_vt628C60_5477E0 : public TActView {
+public:
+    int M_5477E0(TActUnit* t, float x, float y, float z);
+};
+MATCH_FUNC(0x5477E0)
+int C_vt628C60_5477E0::M_5477E0(TActUnit* t, float x, float y, float z)
+{
+    if (t && t->master_08->class_16 == 0x2a) {
+        if (t != target_10) {
+            SetTarget_54(t);
+            SetCode_5C(4);
+            return 1;
+        }
+    } else
+        SetCode_5C(0xd);
+    return 1;
+}

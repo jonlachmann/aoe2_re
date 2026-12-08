@@ -14,7 +14,11 @@ public:
 
 struct T595AE0Effect {           // 0xC bytes
     unsigned char type_00;       // +0x00
-    char pad_01[0x8 - 1];
+    char pad_01;
+    short a_02;                  // +0x02
+    short b_04;                  // +0x04
+    char c_06;                   // +0x06
+    char pad_07;
     float v_08;                  // +0x08
 };
 
@@ -31,4 +35,5 @@ public:
     int count_08;                // +0x08
     void M_595AD0();
     void M_595AE0(short id, C_vt62B5A0* p);
+    void M_595B60(short id, C_vt62B5A0* p);
 };

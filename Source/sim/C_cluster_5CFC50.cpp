@@ -18,11 +18,14 @@ public:
     float y;                      // +0x04
     float z;                      // +0x08
 
+    C_cluster_5CFC50 Mul_5CFB10(float s) const;
     C_cluster_5CFC50 Div_5CFBB0(float s) const;
     C_cluster_5CFC50 Add_5CFC00(const C_cluster_5CFC50& b) const;
     C_cluster_5CFC50 Sub_5CFC50(const C_cluster_5CFC50& b) const;
     C_cluster_5CFC50 Neg_5CFCA0() const;
     C_cluster_5CFC50 Cross_5CFCF0(const C_cluster_5CFC50& b) const;
+    float LineDist_5CFD50(const C_cluster_5CFC50& p, const C_cluster_5CFC50& d) const;
+    float SegDist_5CFDF0(const C_cluster_5CFC50& a, const C_cluster_5CFC50& b, int* inside) const;
     float Angle_5CFF30(const C_cluster_5CFC50& b) const;
 };
 
@@ -44,6 +47,16 @@ void Init_5CFAF0()
     *(volatile float*)&g_7715f0 = 0.0f;
     *(volatile float*)&g_7715f4 = 0.0f;
     *(volatile float*)&g_7715f8 = 0.0f;
+}
+
+// 0x5CFB10 — vector * scalar.
+MATCH_FUNC(0x5CFB10)
+C_cluster_5CFC50 C_cluster_5CFC50::Mul_5CFB10(float s) const
+{
+    VEC_TMP.x = s * x;
+    VEC_TMP.y = s * y;
+    VEC_TMP.z = s * z;
+    return VEC_TMP;
 }
 
 // 0x5CFB60 — scalar * vector (cdecl free operator).
@@ -104,6 +117,49 @@ C_cluster_5CFC50 C_cluster_5CFC50::Cross_5CFCF0(const C_cluster_5CFC50& b) const
     VEC_TMP.y = b.x * z - x * b.z;
     VEC_TMP.z = b.y * x - y * b.x;
     return VEC_TMP;
+}
+
+// 0x5CFD50 — distance from this point to the line through p along d:
+// |(this - p) x d| / |d|.
+MATCH_FUNC(0x5CFD50)
+float C_cluster_5CFC50::LineDist_5CFD50(const C_cluster_5CFC50& p, const C_cluster_5CFC50& d) const
+{
+    C_cluster_5CFC50 a;
+    a = Sub_5CFC50(p);
+    float dx = d.x;
+    float dy = d.y;
+    float dz = d.z;
+    float cx = a.y * dz - a.z * dy;
+    float cy = a.z * dx - a.x * dz;
+    float cz = a.x * dy - a.y * dx;
+    float r = (float)sqrt((cz * cz + cy * cy + cx * cx) / (dz * dz + dy * dy + dx * dx));
+    return r;
+}
+
+// 0x5CFDF0 — distance from this point to the line a..b; *inside = 1 when
+// the foot of the perpendicular lies between a and b.
+// WIP: 320 vs 317: the d / t frame slots and the dot-product term order
+// differ (tried declaration order, init vs assign, 4 term orders).
+WIP_FUNC(0x5CFDF0)
+float C_cluster_5CFC50::SegDist_5CFDF0(const C_cluster_5CFC50& a, const C_cluster_5CFC50& b, int* inside) const
+{
+    C_cluster_5CFC50 d;
+    d = b.Sub_5CFC50(a);
+    float r = LineDist_5CFD50(a, d);
+    C_cluster_5CFC50 t;
+    t = Sub_5CFC50(a);
+    if (d.z * t.z + d.y * t.y + t.x * d.x < 0.0f) {
+        *inside = 0;
+        return r;
+    }
+    t = Sub_5CFC50(b);
+    d = d.Neg_5CFCA0();
+    if (d.z * t.z + d.y * t.y + t.x * d.x < 0.0f) {
+        *inside = 0;
+        return r;
+    }
+    *inside = 1;
+    return r;
 }
 
 // 0x5CFF30 — angle between unit vectors: acos(dot) with clamps.

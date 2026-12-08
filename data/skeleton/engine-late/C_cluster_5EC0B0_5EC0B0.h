@@ -6,6 +6,6 @@
 
 class C_cluster_5EC0B0 {
 public:
-    void method_000();  // sub_5EC0B0 [lifted]
-    void method_001();  // sub_5EC0F0 [lifted]
+    void method_000();  // sub_5EC0B0 [wip] — Source/engine-late/C_zonemap.cpp
+    void method_001();  // sub_5EC0F0 [wip] — Source/engine-late/C_zonemap.cpp
 };

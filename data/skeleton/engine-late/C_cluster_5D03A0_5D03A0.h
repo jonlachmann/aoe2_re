@@ -6,8 +6,8 @@
 
 class C_cluster_5D03A0 {
 public:
-    void method_000();  // sub_5D03A0 [lifted]
-    void method_001();  // sub_5D1540 [lifted]
-    void method_002();  // sub_5D1580 [lifted]
-    void method_003();  // sub_5D1840 [lifted]
+    void method_000();  // sub_5D03A0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_001();  // sub_5D1540 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_002();  // sub_5D1580 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_003();  // sub_5D1840 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
 };

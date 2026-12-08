@@ -1627,6 +1627,69 @@ public:
     int H_5C05A0();
 };
 
+// 0x482F10 — flush the shape cache: free every spare shape on the free
+// lists and every cached object's shape, empty the lists and the cache.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x482F10)
+void C_vt6213C0::Flush_482F10()
+{
+    if (!cache_903c)
+        return;
+    int k;
+    for (k = 0; k < 17; k++) {
+        for (M6213CNode* n = (M6213CNode*)tab_90d0[k]; n; n = n->next) {
+            T51E7F0Entry* s = (T51E7F0Entry*)n->p;
+            if (s) {
+                s->M_51EAE0();
+                sub_5F90B0(s);
+            }
+            n->p = 0;
+        }
+    }
+    for (int i = 0; i < n_9044; i++) {
+        M6213CObj* o = (M6213CObj*)((M6213CNode*)cache_903c)[i].p;
+        if (o) {
+            T51E7F0Entry* s = o->shape;
+            if (s) {
+                s->M_51EAE0();
+                sub_5F90B0(s);
+            }
+            ((M6213CObj*)((M6213CNode*)cache_903c)[i].p)->shape = 0;
+        }
+    }
+    for (k = 0; k < 17; k++) {
+        tab_9048[k] = 0;
+        tab_908c[k] = 0;
+        tab_90d0[k] = 0;
+    }
+    memset(cache_903c, 0, cap_9040 * 8);
+    n_9044 = 0;
+}
+#pragma function(memset)
+
+// 0x483010 — free the shape cache: flush, release the cache block and the
+// 17 preloaded shapes.
+MATCH_FUNC(0x483010)
+void C_vt6213C0::FreeShapes_483010()
+{
+    Flush_482F10();
+    if (cache_903c) {
+        sub_5F90B0(cache_903c);
+        cache_903c = 0;
+    }
+    for (int k = 0; k < 17; k++) {
+        T51E7F0Entry* s = shapes_9114[k];
+        if (s) {
+            s->M_51EAE0();
+            sub_5F90B0(s);
+        }
+        shapes_9114[k] = 0;
+    }
+    cap_9040 = 0;
+    n_9044 = 0;
+    res_9034 = 0;
+}
+
 // 0x483080 — give object o a shape of its kind: the preloaded one, a spare
 // from the free list, a new one while the cache has room, else steal one
 // from an off-screen object (own kind first, then a spare of another kind,

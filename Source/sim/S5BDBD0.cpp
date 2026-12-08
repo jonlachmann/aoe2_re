@@ -3,6 +3,58 @@
 #include "Function.hpp"
 #include "sim/S5BDBD0.hpp"
 
+extern double g_65dcf8;                                   // scenario file version
+extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+
+// 0x5BD520 — ctor: field table, +0x08, no type, all 16 fields -1.
+MATCH_FUNC(0x5BD520)
+S5BDBD0* S5BDBD0::Init_5BD520(int** table, int a2)
+{
+    table_00 = table;
+    field_8 = a2;
+    field_4 = 0;
+    for (int i = 0; i < 0x10; ++i)
+        field_0c[i] = -1;
+    return this;
+}
+
+#ifndef MATCHED_NATIVE   // guest file I/O
+// 0x5BD550 — load ctor: the type, then 13 fields (version <= 1.0) or a
+// counted field block; missing fields stay -1.
+MATCH_FUNC(0x5BD550)
+S5BDBD0* S5BDBD0::Load_5BD550(int fd, int** table, int a3)
+{
+    table_00 = table;
+    field_8 = a3;
+    field_4 = 0;
+    for (int i = 0; i < 0x10; ++i)
+        field_0c[i] = -1;
+    sub_4BE980(fd, &field_4, 4);
+    if (g_65dcf8 <= 1.0) {
+        sub_4BE980(fd, field_0c, 0x34);
+        return this;
+    }
+    int n;
+    sub_4BE980(fd, &n, 4);
+    sub_4BE980(fd, field_0c, n * 4);
+    for (; n < 0x10; n++)
+        field_0c[n] = -1;
+    return this;
+}
+
+// 0x5BD600 — save: the type, the field count (16) and the fields.
+MATCH_FUNC(0x5BD600)
+void S5BDBD0::Save_5BD600(int fd)
+{
+    sub_4BEBD0(fd, &field_4, 4);
+    int n = 0x10;
+    sub_4BEBD0(fd, &n, 4);
+    sub_4BEBD0(fd, field_0c, 0x40);
+}
+
+#endif
+
 // 0x5BDBD0 — clear the type and set all 16 fields to -1.
 MATCH_FUNC(0x5BDBD0)
 void S5BDBD0::Init_5BDBD0()

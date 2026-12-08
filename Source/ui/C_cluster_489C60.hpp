@@ -33,6 +33,7 @@ public:
     char pad_7c[0x9c - 0x7c];
     float field_9c;               // +0x9C angle scale
 
+    Vector3 Advance_489C60(Vector3* p, Vector3* dir, float dt);
     int Dir_489CD0(Vector3* from, Vector3* to, Vector3* out);
     float Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clamp);
     int Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused);
@@ -42,4 +43,6 @@ public:
     void Move_489F50(float d);
     void Move_489FB0(float d);
     void Rotate_48A010(float angle);
+    void Save_48A110(int fd);
+    void Load_48A260(int fd);
 };

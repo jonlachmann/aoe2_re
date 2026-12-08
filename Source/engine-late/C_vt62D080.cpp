@@ -236,6 +236,27 @@ S5DEF00* S5DEF00::Delete_5DEFB0(int flags)
     return this;
 }
 
+// 0x5DEFD0 — main game view destructor: vtable 0x62D080, drop the marker
+// objects (0x5E2850), then the C_view base destructor 0x5D2230.
+#ifndef MATCHED_NATIVE
+class V5DEFD0_Base {
+public:
+    virtual void v0();
+    ~V5DEFD0_Base();
+};
+class S5DEF00_5DEFD0 : public V5DEFD0_Base {
+public:
+    virtual void v0();
+    ~S5DEF00_5DEFD0();
+    void ClearMarks_5E2850();
+};
+MATCH_FUNC(0x5DEFD0)
+S5DEF00_5DEFD0::~S5DEF00_5DEFD0()
+{
+    ClearMarks_5E2850();
+}
+#endif
+
 // Main game view (0x62D080) input/mouse slot overrides. One local view: slots
 // 8 (+0x20 set redraw), 63 (+0xFC 0x5E0F30), 64 (+0x100 0x5E0F80), 65 (+0x104).
 class E5DF_VWorld {
@@ -287,6 +308,8 @@ public:
     int Slot44_5E0C10(int a, int b, int c, int d);
     int Slot63_5E0F30(int a, int b, int c, int d, int e);
     int Slot64_5E0F80(int a, int b);
+    void M_5D40F0(int a, int b, int c, int d);
+    int Slot75_5E25D0(int a, int b, int c, int d, int e);
 };
 
 // 0x5DF750 — slot 30 (mouse up): the panel-base 0x4A19E0, timed into the app
@@ -470,6 +493,15 @@ void E5E0_View::Draw_5E0FC0()
     g_6645c4->Inc_41C850();
     g_6645c4->Add_41C800(12, d);
 #endif
+}
+
+// 0x5E25D0 — slot 75: reset the 0x5D40F0 selection box and redraw.
+MATCH_FUNC(0x5E25D0)
+int E5DF_SView::Slot75_5E25D0(int a, int b, int c, int d, int e)
+{
+    M_5D40F0(-1, -1, -1, -1);
+    SetRedraw(1);
+    return 0;
 }
 
 // Main game view (0x62D080) helpers 0x5E2690..0x5E2850: point clamp to the

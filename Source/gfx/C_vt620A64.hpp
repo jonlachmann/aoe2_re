@@ -8,6 +8,7 @@
 #include "Function.hpp"
 #include "crt/Three46.hpp"
 #include "C_cluster_46A700.hpp"   // S46A260 per-rank group list (+0x174)
+#include "C_cluster_469570.hpp"   // formation path list (+0x130)
 
 class C_cluster_465B10;           // formation layout (gfx/C_cluster_465B10.hpp)
 class C_vt61CE24;                 // unit
@@ -17,8 +18,13 @@ struct TUGRec;                    // 0x30-byte per-unit record (C_vt620A64.cpp)
 
 // +0x370 list node / sentinel: next pointer at +0x1C.
 struct TUGNode {
-    char pad_00[0x1c];
+    int type_00;                  // +0x00 (0x2712 = re-lay the formation)
+    int field_04;                 // +0x04
+    int arg_08;                   // +0x08
+    char pad_0c[0x18 - 0x0c];
+    unsigned time_18;             // +0x18 world time it fires
     TUGNode* next_1c;             // +0x1C
+    TUGNode* prev_20;             // +0x20
 };
 
 class C_vt620A64 {
@@ -53,7 +59,7 @@ public:
     virtual void slot_27();
     virtual void slot_28();
     virtual void slot_29();
-    virtual int Done_78();        // +0x78 0x488680
+    virtual int Done_488680();        // +0x78 0x488680
     virtual void slot_31();
     virtual void slot_32();
     virtual void slot_33();
@@ -61,21 +67,28 @@ public:
     virtual void slot_35();
     virtual void slot_36();
     virtual int Check_94(int a);  // +0x94 0x46AAD0
+    virtual void Set_98(int a, int b);  // +0x98
 
     float pos_04[3];              // +0x04 group position (Ref_46A900)
-    char pad_10[0x64 - 0x10];
+    char pad_10[0x34 - 0x10];
+    Three46 pos_34;               // +0x34 position (set with +0x04 by 0x46A910)
+    Three46 vec_40;               // +0x40
+    Three46 vec_4c;               // +0x4C
+    Three46 vec_58;               // +0x58
     Three46 field_64;             // +0x64
     Three46 field_70;             // +0x70
     char pad_7C[0x94 - 0x7C];
     float field_94;               // +0x94
     float field_98;               // +0x98
     float field_9C;               // +0x9C
-    char pad_A0[0xA8 - 0xA0];
+    float field_A0;               // +0xA0 (0x488640)
+    float field_A4;               // +0xA4 2pi / +0xA0
     struct TUGA8* field_A8;       // +0xA8 (+0x10 passed to the 0x43FAC0 planner)
     int field_AC;                 // +0xAC
     int field_B0;                 // +0xB0
     int field_B4;                 // +0xB4
-    char pad_B8[0xC4 - 0xB8];
+    C_vt61CE24* nearest_B8;       // +0xB8 member closest to +0x04 (0x472840)
+    char pad_BC[0xC4 - 0xBC];
     int id_C4;                    // +0xC4 world group id (0x46AE40, set by 0x5E5CF0)
     int field_C8;                 // +0xC8 passed to 0x4A7720 (path flags)
     int field_CC;                 // +0xCC stance (0x46AE50)
@@ -89,9 +102,12 @@ public:
     C_cluster_465B10* form_EC;    // +0xEC formation layout
     C_cluster_465B10* form_F0;    // +0xF0 formation layout (current)
     int field_F4;                 // +0xF4
-    char pad_F8[0xFC - 0xF8];
+    int field_F8;                 // +0xF8 stance in use (0x46C910)
     unsigned int flags_FC;        // +0xFC state bits (0x620960.. masks)
-    char pad_100[0x174 - 0x100];
+    char pad_100[0x10C - 0x100];
+    int field_10C;                // +0x10C (waypoint y, 0x46E1B0)
+    char pad_110[0x130 - 0x110];
+    C_cluster_469570 path_130;    // +0x130 formation path (0x44 bytes)
     S46A260 ranks_174;            // +0x174 per-rank groups (0x1BC bytes, ends at +0x330)
     Three46* arr_330;             // +0x330 12-byte entries
     int count_334;                // +0x334
@@ -102,16 +118,18 @@ public:
     int field_350;                // +0x350
     float pos_354[3];             // +0x354 target point
     float range_360;              // +0x360 order range
-    int field_364;                // +0x364
+    float field_364;              // +0x364 target footprint radius (0x46E6D0)
     char pad_368[0x36C - 0x368];
     unsigned int field_36C;       // +0x36C (sound/idle timer, rand()%750)
     TUGNode list_370;             // +0x370 list sentinel (next at +0x1C)
-    char pad_390[0x394 - 0x390];
     int count_394;                // +0x394
     char pad_398[0x3A0 - 0x398];
     float* vals_3A0;              // +0x3A0 per-unit floats (+inf = unset)
+    int count_3A4;                // +0x3A4
+    int ids_3A8[(0x480 - 0x3A8) / 4]; // +0x3A8 id list (0x46F770)
 
     C_vt620A64* Ref_46A900();
+    void SetPos_46A910(Three46 v);
     C_vt620A64* Ref_46A940();
     C_vt620A64* Ref_46A950();
     C_vt620A64* Ref_46A960();
@@ -135,19 +153,41 @@ public:
     float Get_46AAA0();
     float Get_46AAB0();
     float Get_46AAC0();
+    int Check_46AAD0(int bit);
+    void SetBit_46AB00(int bit, int on);
     void SetInt_46AB60(int v);
     void SetId_46AE40(int v);
     void SetStance_46AE50(int v);
     void Vote_46B080();
     int SetIds_46B1B0(int* ids, int n);
+    int Drop_46B230(int id);
+    int M_46BB90();
+    void M_46BBB0();
+    void M_488900();
+    int Has_46C0C0(int id);
+    int SlotIs3_46C0E0(int id);
+    int AllMovable_46C130();
+    int CanJoin_46C4B0(int id);
+    int RecId_46C530(int id);
+    int RecField8_46C690(int id);
+    Vector3 RecPos_46C6C0(int id);
     int Clear_46C730(int i);
     int* Count_46C750(int i);
     void M_46C910(int stance);
     void M_46C950();
+    void M_46C980(int stance);
     int FormType_46CDF0();
+    int AddWaypoint_46E1B0(float x, float z);
+    int Reset_46E290();
+    int Index_472440(int id);
+    void M_46AED0(int a1, int stance);
+    void M_472970(int a);
+    void FillInf_472A70();
+    void M_470D00();
+    void M_46BF90();
     int M_470DA0(int* done);
     int Step_470EA0(int* done);
-    void M_46DEF0(int a1, float x, float z, float r, int a5);
+    int M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5);
     void M_46E2D0(C_vt61CE24* t, float x, float z);
     int Attack_471A90(int* done);
     void Reset_471BE0();
@@ -160,10 +200,29 @@ public:
     int Grow_472470(int n);
     int Grow_472700(int n);
     void ClearList_4727D0();
-    void Remove_46BE70(int id);
+    int Remove_46BE70(int id);
     void Place_46C560(int id, int a2, int a3, Vector3 pos, int a5, int a6);
+    int M_46E620(int a);
+    int Order_46E6D0(int order, C_vt61CE24* target, float x, float z, float range);
+    int M_46E810(int mode);
+    struct TUG4887C0* M_4887C0();
+    int M_46E890();
     int M_46F770(int id);
+    void M_46FB80();
+    void SetFormation_46FDE0(TFormSaved* L);
+    void M_48A010(int a);
     void RandTimer_472820();
+    void Nearest_472840();
+    void Add_46BCE0(int id, int a);
+    int SetRadii_4885E0(float a, float b);
+    void SetPeriod_488640(float v);
+    void M_488710();
+    int Tick_488850(int a, int b);
+    int M_488930(int a, int b);
+    float Integrate_489EE0(float x, float rate, float dt, float* pos);
+    void RotA_489EF0(float a);
+    void RotC_489F50(float a);
+    void RotB_489FB0(float a);
     void M_4886F0();
     void M_488730();
     int M_488800();

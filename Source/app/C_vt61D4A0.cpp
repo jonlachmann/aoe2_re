@@ -20,6 +20,26 @@ C_vt61D4A0* C_vt61D4A0::Init_40D370(int a1, int a2)
     return this;
 }
 
+// 0x40D640 — destructor body: vtable 0x61D4A0, drop the player, then the AI
+// module base destructor 0x4114F0.
+MATCH_FUNC(0x40D640)
+void C_vt61D4A0::Dtor_40D640()
+{
+    this->vtbl_00 = (void*)0x61d4a0;
+    this->player_f0 = 0;
+    Dtor_4114F0();
+}
+
+// 0x40D660 — slot +0x3C: write the six emotion levels.
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+MATCH_FUNC(0x40D660)
+int C_vt61D4A0::Save_40D660(int fd)
+{
+    for (int i = 0; i < 6; i++)
+        sub_4BEBD0(fd, &this->level_f4[i], 4);
+    return 1;
+}
+
 MATCH_FUNC(0x40D690)
 void C_vt61D4A0::SetPersonality_40D690(int kind)
 {

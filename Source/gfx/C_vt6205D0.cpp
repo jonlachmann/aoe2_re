@@ -29,6 +29,8 @@ struct T6205D0Tile {              // 28 bytes
 struct T6205D0World {
     char pad_00[0x34];
     T6205D0Map* map_34;           // +0x34
+    char pad_38[0x4c - 0x38];
+    struct T6205D0Player** players_4c; // +0x4C
 };
 struct T6205D0Master {
     char pad_00[0x18];
@@ -39,7 +41,8 @@ struct T6205D0Civ {
     unsigned char color_1c;       // +0x1C
 };
 struct T6205D0Player {
-    char pad_00[0x74];
+    char pad_00[0x70];
+    int master_count_70;          // +0x70
     T6205D0Master** masters_74;   // +0x74
     char pad_78[0x8c - 0x78];
     T6205D0World* world_8c;       // +0x8C
@@ -132,7 +135,12 @@ public:
     int Init_41A210(int a1, int a2, float x, float y, int a5);
     char Update_41A2C0();
     int Init_45D4B0(int a1, int a2, float x, float y, int a5);
+    int Load_45D520(int a1, int a2);
+    void Relink_45D580();
     char Update_45D630();
+    int Load_41A280(int a1, int a2);
+    void M_529AF0();
+    T6205D0Target* Find_529B40(int id);
     void Meet_45D880();
     void SetColor_52ADE0(short v);
     void Kill_52A990();
@@ -231,6 +239,53 @@ int C_vt6205D0::Init_45D4B0(int a1, int a2, float x, float y, int a5)
     mask_c0 = 0;
     return 1;
 }
+
+// 0x45D520 — load: base load 0x41A280, kind 0x19, bind the visibility cell.
+MATCH_FUNC(0x45D520)
+int C_vt6205D0::Load_45D520(int a1, int a2)
+{
+    Load_41A280(a1, a2);
+    kind_4e = 0x19;
+    vis_b8 = &g_77227C[(int)y_3c][(int)x_38];
+    seen_bc = 0;
+    mask_c0 = 0;
+    return 1;
+}
+
+#ifndef MATCHED_NATIVE
+// 0x45D580 — after load: turn the saved target id (+0xA8; negative = player
+// -1 - id) and master index (+0xB0) back into pointers; remove itself when
+// the master is gone.
+MATCH_FUNC(0x45D580)
+void C_vt6205D0::Relink_45D580()
+{
+    M_529AF0();
+    int id = (int)target_a8;
+    if (id >= 0) {
+        T6205D0Target* t = Find_529B40(id);
+        target_a8 = t;
+        if (t) {
+            group_c8 = t->id_04;
+            civ_ac = t->owner_0c->civ_158;
+        }
+    } else {
+        int pl = -1 - (int)target_a8;
+        target_a8 = 0;
+        group_c8 = -1;
+        civ_ac = owner_0c->world_8c->players_4c[pl]->civ_158;
+    }
+    int m = (int)type_b0;
+    if (m >= 0) {
+        T6205D0Player* p = owner_0c->world_8c->players_4c[owner_b4];
+        if (m < p->master_count_70) {
+            type_b0 = (T6205D0Type*)p->masters_74[m];
+            return;
+        }
+    }
+    type_b0 = 0;
+    Remove_70();
+}
+#endif
 
 // 0x45D630 — slot 9 (update): remove once hidden; when the set of players
 // seeing its surroundings changes, hide or remove it and tell allies.

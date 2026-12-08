@@ -147,6 +147,35 @@ Sc5433C0* Sc5433C0::Init_5433C0(int a1, int a2, int a3, int a4, int a5)
     return this;
 }
 
+// 0x543420 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 / +0x4C
+// (2 bytes) / +0x50 / +0x54 / +0x48.
+#include "sim/TActionView.hpp"
+#include "sim/Ta4098D0.hpp"
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+class C_vt6288B8_543420 : public TActView {
+public:
+    int f40;                      // +0x40
+    int f44;                      // +0x44
+    int f48;                      // +0x48
+    short f4c;                    // +0x4C
+    short pad_4e;
+    int f50;                      // +0x50
+    int f54;                      // +0x54
+    void Save_543420(int file);
+    int M_544990();
+};
+MATCH_FUNC(0x543420)
+void C_vt6288B8_543420::Save_543420(int file)
+{
+    ((Ta4098D0*)this)->Other_4098D0(file);
+    sub_4BEBD0(file, &f40, 4);
+    sub_4BEBD0(file, &f44, 4);
+    sub_4BEBD0(file, &f4c, 2);
+    sub_4BEBD0(file, &f50, 4);
+    sub_4BEBD0(file, &f54, 4);
+    sub_4BEBD0(file, &f48, 4);
+}
+
 // 0x543480 — slot 7 (sub-action finished): keep the unit's task in step;
 // on success re-target a same-owner work object (state 8), else state 4/3.
 MATCH_FUNC(0x543480)
@@ -189,6 +218,18 @@ int C_vt6288B8::M_544960()
         && (int)unit_08->work_44 > 0 && t->f40)
         return t->f40;
     return t->f34;
+}
+
+// 0x544990 — vtable +0x2C: code 1 when the player's 0x48F970 is set, else 2.
+MATCH_FUNC(0x544990)
+int C_vt6288B8_543420::M_544990()
+{
+    if (!unit_08->player_0c->M_48F970()) {
+        SetCode_5C(2);
+        return 1;
+    }
+    SetCode_5C(1);
+    return 1;
 }
 
 // 0x544AB0 — slot 21 (set target): base 0x409AD0, then reset the counters.

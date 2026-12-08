@@ -75,6 +75,31 @@ void Sc547900::M_547900(int a1)
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }
 
+// 0x547930 — vtable +0x1C: put the unit on task 9 (unless 9 or 3), then
+// code 8 (with a +0x14 object) / 2 when a, else 3.
+#include "sim/TActionView.hpp"
+struct U547930 { char pad_00[0x44]; int f44; char pad_48[0x4c - 0x48]; short task_4c; };
+class C_vt628D40_547930 : public TActView {
+public:
+    void M_547930(char a);
+};
+MATCH_FUNC(0x547930)
+void C_vt628D40_547930::M_547930(char a)
+{
+    short t = ((U547930*)unit_08)->task_4c;
+    if (t != 9 && t != 3) {
+        ((U547930*)unit_08)->task_4c = 9;
+        ((U547930*)unit_08)->f44 = 0;
+    }
+    if (a) {
+        if (*(int*)((char*)this + 0x14))
+            SetCode_5C(8);
+        else
+            SetCode_5C(2);
+    } else
+        SetCode_5C(3);
+}
+
 MATCH_FUNC(0x547EF0)
 int C_vt628D40::Value_547EF0()
 {

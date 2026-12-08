@@ -25,9 +25,13 @@ public:
     C_pnl_lst* field_7fc;         // +0x7FC campaign scenarios list
     char pad_800[0x808 - 0x800];
     T6242DCEdit* field_808;       // +0x808 campaign name edit box
-    char pad_80c[0x810 - 0x80c];
-    C_vt621F6C* field_810;        // +0x810
-    char pad_814[0x828 - 0x814];
+    C_vt621F6C* field_80c;        // +0x80C cancel button
+    C_vt621F6C* field_810;        // +0x810 exit button
+    C_vt621F6C* field_814;        // +0x814 save button
+    C_vt621F6C* field_818;        // +0x818 add button
+    C_vt621F6C* field_81c;        // +0x81C remove button
+    C_vt621F6C* field_820;        // +0x820 move-up button
+    C_vt621F6C* field_824;        // +0x824 move-down button
     C_vt622744* field_828;        // +0x828 campaign drop-down
     C_cluster_422460* field_82c;  // +0x82C open campaign
 
@@ -35,10 +39,13 @@ public:
     void FillScenarios_4D4710();
     void LoadCampaign_4D47E0();
     bool CheckScenarios_4D4860();
+    void Open_4D48E0();
     void Save_4D4A30();
     void Add_4D4C60();
     void Remove_4D4CE0();
     void MoveUp_4D4D60();
     void MoveDown_4D4E00();
+    int Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4); // slot +0xC4
+    int M_4A6090(char* text, char* name, int w, int h);          // yes/no dialog
     int M_4D5340();
 };

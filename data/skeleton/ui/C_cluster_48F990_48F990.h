@@ -7,5 +7,5 @@
 class C_cluster_48F990 {
 public:
     void method_000();  // sub_48F990 [lifted]
-    void method_001();  // sub_52C620 [lifted]
+    void method_001();  // sub_52C620 [matched] — Source/sim/C_vt627094.cpp
 };

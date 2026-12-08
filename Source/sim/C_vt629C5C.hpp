@@ -31,10 +31,13 @@ public:
     unsigned int time_10;         // +0x10
     char pad_14[0x34 - 0x14];
     T629C5CMap* map_34;           // +0x34
-    char pad_38[0x68 - 0x38];
+    char pad_38[0x48 - 0x38];
+    short count_48;               // +0x48 player count
+    char pad_4a[0x68 - 0x4a];
     T629C5CCmd* cmd_68;           // +0x68
     // This is the game world: 0x5EA420 looks an object up by id.
     C_vt61CE24* GetObject_5EA420(int id);
+    int Difficulty_5EA3A0();
 };
 // Unit type (object +0x08) id.
 struct T629C5CType { char pad_00[0x16]; short id_16; };
@@ -43,7 +46,8 @@ class C_vt629C5C_Obj;
 class C_vt629C5C_World {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v10(); virtual void v14(); virtual void v18();
+    virtual int Rel_1c(int player);  // +0x1C diplomacy relation (1 = ally)
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     // +0x30: queue an order (id, group, kind, target, obj, x, y, z, range, flag, 0, arg)
     virtual void Order_30(int id, int a, int kind, int target, int obj, float x, float y,
@@ -71,8 +75,34 @@ public:
 };
 // Owner +0x3720 resource-amount block; +0x5278 retasker.
 class T629C5CRes { public: int Amount_56C520(int res); };
+// A build-list node (0x40A0xx accessors; slot 0 = deleting dtor).
+class T629C5CNode {
+public:
+    virtual void Delete_00(int flags);
+    float X_40A0E0();
+    float Y_40A0F0();
+    float Range_40A110();
+    void M_40A3A0(int v);
+    void M_40A3B0(int v);
+    int Id_47DA00();
+    int Type_48F970();
+};
+// Owner +0x104 / +0x1030 build lists (C_cluster_5502B0).
+class T629C5CBuild { public: T629C5CNode* Next_54FED0(int a); };
+class T629C5CBuild2 { public: T629C5CNode* Place_550C70(T629C5CNode* n, int id, void* out, unsigned int t, int a); };
 // Owner +0x1348 diplomacy AI module (C_vt61D460).
-class T629C5CDiplo { public: void Set_40CE70(int p, int kind, int v); };
+class T629C5CDiplo {
+public:
+    void Set_40CE70(int p, int kind, int v);
+    int Pick_40D030(int a, int b, int c, int d);
+    int Pick_40D160(int a, int b);
+    int M_40D230(int p);
+    int M_40D280(int p);
+    int M_40D2D0(int p);
+    int M_40CF70(int p);
+    int M_40CCC0(int p, int kind);
+    void Nop_408050(int p, int v);   // COMDAT-folded empty `ret 8`
+};
 class T629C5CRetask { public: char Can_59EF50(C_vt629C5C_Obj* o); char Retask_59F000(int id, int res); };
 // A site record returned by 0x568DA0 (id, tile x/y/z bytes at +8..+A).
 struct T629C5CSite {
@@ -98,6 +128,9 @@ public:
     int Clamp_564E20(int* pt);
     int Radius_564E80(int kind);
     int Pick_56A0A0(void* u);     // best target id for unit u, < 0 none
+    void Fail_565100(int type, int x, int y, int a);
+    void M_565B70(int v);
+    void Check_567C90();
 };
 void* __cdecl sub_5F8F60(int);
 extern void __cdecl sub_5F90B0(void* p);
@@ -109,6 +142,7 @@ struct T629C5CList {
     int limit;                    // +0x8
     int cap;                      // +0xC
     int Resize_440A20(int n);
+    void Clear() { count = 0; }
     int Contains_567FC0(const int& v);
     int Remove_578760(int v);     // RemoveValue, 1 if found
     // Append v unless 0x567FC0 finds it; grows through 0x440A20.
@@ -192,11 +226,17 @@ class C_vt629C5C_Owner {
 public:
     char pad_00[0xf0];
     GPTR(C_vt629C5C_World) info_f0; // +0xF0
-    char pad_f4[0x1348 - 0xf4];
+    char pad_f4[0x104 - 0xf4];
+    T629C5CBuild build_104;       // +0x104 build list (0x54FED0)
+    char pad_105[0x1030 - 0x105];
+    T629C5CBuild2 build_1030;     // +0x1030 placement list (0x550C70)
+    char pad_1031[0x1348 - 0x1031];
     T629C5CDiplo diplo_1348;      // +0x1348 diplomacy AI (C_vt61D460)
     char pad_1349[0x1658 - 0x1349];
     C_vt629C5C_Sites sites_1658;  // +0x1658
-    char pad_1659[0x1990 - 0x1659];
+    char pad_1659[0x174c - 0x1659];
+    int f174c;                    // +0x174C
+    char pad_1750[0x1990 - 0x1750];
     T629C5CList list_1990;        // +0x1990 building ids
     char pad_19a0[0x36bc - 0x19a0];
     int f36bc;                    // +0x36BC (0x582250: >0 enables retargeting)
@@ -276,15 +316,20 @@ public:
     T629C5CGroup groups_a1c;      // +0xA1C list sentinel (next +0xA54, prev +0xA58)
     int next_group_id_c74;        // +0xC74
     int group_count_c78;          // +0xC78
-    char pad_c7c[0xc98 - 0xc7c];
+    char pad_c7c[0xc8c - 0xc7c];
+    unsigned int time_c8c;        // +0xC8C 0x573760 throttle
+    char pad_c90[0xc98 - 0xc90];
     T629C5CList list_c98;         // +0xC98
-    char pad_ca8[0xcb8 - 0xca8];
+    T629C5CList list_ca8;         // +0xCA8
     T629C5CList list_cb8;         // +0xCB8
     T629C5CList list_cc8;         // +0xCC8
     char pad_cd8[0xce8 - 0xcd8];
     int fce8[8];                  // +0xCE8 per-kind counts (tracked record +0x04)
     int fd08;                     // +0xD08
-    char pad_d0c[0xea4 - 0xd0c];
+    char pad_d0c[0xd30 - 0xd0c];
+    int fd30;                     // +0xD30 type 0x114 placed
+    int fd34;                     // +0xD34
+    char fd38[0xea4 - 0xd38];     // +0xD38 (0x550C70 out)
     int fea4;                     // +0xEA4 group id to resume at (0x576B40)
     int fea8;                     // +0xEA8 group id to resume at (-1 none)
     char pad_eac[0xec4 - 0xeac];
@@ -292,7 +337,7 @@ public:
     int fec8;                     // +0xEC8
     char pad_ecc[0x1054 - 0xecc];
     T629C5CList list_1054;        // +0x1054 tracked object ids
-    char pad_1064[0x1074 - 0x1064];
+    T629C5CList list_1064;        // +0x1064
     int f1074;                    // +0x1074
     float x_1078;                 // +0x1078
     float z_107c;                 // +0x107C
@@ -308,6 +353,8 @@ public:
     int& Sn(int i) { return ((int*)((char*)this + 0x1a8))[i]; } // strategic number i
 
     void Log_4378C0();            // folded empty debug hook
+    int Update_573760(int unused);
+    int Update_574CA0();          // body: S574CA0 view in sim/C_vt629C5C.cpp
     void Refresh_573CC0();
     void Plan_575F30();
     void Update_576B40(unsigned int start, unsigned int budget);
@@ -330,10 +377,13 @@ public:
     void Recall_578260(T629C5CGroup* g, int unused);
     int Order_57BE80(int id, int target);
     int Order_57BF20(int id, int target, float x, float y, float z, float range, int arg);
+    int PickNear_57B420(int mode, int* pt, int flag);
+    int Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned int t);
     int Nearest_57B7B0(int* pt);
     void Mark_57D2A0(int id, int flag);
     void Mark_57D3D0(int id, float x, float y);
     int Send_57D520(int id, float x, float y, int flag);
+    void Add_575660(T629C5CUnit* u);
     void Drop_575C20(int id);
     void Prune_579070();
     void Forget_57DD40(int id);
@@ -342,6 +392,7 @@ public:
     int M_5795E0();               // SumGroupUnits_580140(0x65)
     void Step_57BAC0();
     int Get_579640(int i);        // sn value (body in sim/free_sim.cpp, S579640)
+    void SetSn_579660(int i, int v);
     T629C5CGroup* NewGroup_57FC20(int numbered);
     void Disband_57FCD0(int id);
     int RemoveUnit_580060(int unit);
@@ -363,6 +414,7 @@ public:
     int RemoveRec_580A20(int id);
     int M_580BA0();
     bool M_581510(int id);
+    int M_580AF0(int id);
     void Rebalance_581070();
     void M_581F10();
     int Order_57BED0(int id, float x, float y, float range, int flag);

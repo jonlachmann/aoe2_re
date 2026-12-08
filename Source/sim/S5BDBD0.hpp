@@ -11,9 +11,12 @@ class S5BDBD0 {
 public:
     int** table_00;             // +0x00 per-type field-used rows
     int field_4;                // +0x04 condition type
-    char pad_08[4];
+    int field_8;                // +0x08
     int field_0c[0x10];         // +0x0C condition fields
 
+    S5BDBD0* Init_5BD520(int** table, int a2);          // ctor
+    S5BDBD0* Load_5BD550(int fd, int** table, int a3);  // load ctor
+    void Save_5BD600(int fd);
     void Init_5BDBD0();
     char Set_5BDBF0(int a2, int a3);
 };

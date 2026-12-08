@@ -5,6 +5,19 @@ extern double g_61c590;           // |d| epsilon (1e-7f)
 // Copy a by-value vector into *d (gives the original's load-then-store copy).
 static inline void CopyV(Vector3* d, Vector3 s) { *d = s; }
 
+// 0x489C60 — p advanced along dir by (+0x6C + +0x78 * dt) * dt.
+// WIP: only the fmul is scheduled early (orig loads dir and &tmp before the
+// fmul by dt; ours right after the 0x489EE0 call). Tried inline/assignment
+// expression forms, double temp (pushes via fstp [esp]), dt reuse.
+WIP_FUNC(0x489C60)
+Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
+{
+    Vector3 r;
+    float s = (float)(MultiplyAdd_489EE0(field_6c, field_78, dt, (int)p) * dt);
+    r = *p + s * *dir;
+    return r;
+}
+
 // 0x489CD0 — flat unit direction from -> to (y dropped); same body as
 // C_vt61CE24 0x4919E0 minus its a == b branch.
 MATCH_FUNC(0x489CD0)
@@ -104,4 +117,99 @@ void C_cluster_489C60::Rotate_48A010(float angle)
         axis_58.Normalize();
         Changed_98(0, 1);
     }
+}
+
+// 0x48A110 — save the frame (+0x04..+0xB7): the two 0x30-byte vector blocks,
+// four 12-byte vectors, five floats, the +0xA8 order list (count, then each
+// node via 0x4A6BF0 from the tail) and +0xAC/+0xB0/+0xB4.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+struct T48A110Node {
+    char pad_00[4];
+    T48A110Node* next_04;         // +0x04
+    void Save_4A6BF0(int fd);
+};
+static inline T48A110Node* Nth48A110(T48A110Node* p, int k)
+{
+    for (; k > 0; k--)
+        p = p->next_04;
+    return p;
+}
+MATCH_FUNC(0x48A110)
+void C_cluster_489C60::Save_48A110(int fd)
+{
+    char* b = (char*)this;
+    sub_4BEBD0(fd, b + 0x04, 0x30);
+    sub_4BEBD0(fd, b + 0x34, 0x30);
+    sub_4BEBD0(fd, b + 0x64, 0xc);
+    sub_4BEBD0(fd, b + 0x70, 0xc);
+    sub_4BEBD0(fd, b + 0x7c, 0xc);
+    sub_4BEBD0(fd, b + 0x88, 0xc);
+    sub_4BEBD0(fd, b + 0x94, 4);
+    sub_4BEBD0(fd, b + 0x98, 4);
+    sub_4BEBD0(fd, b + 0x9c, 4);
+    sub_4BEBD0(fd, b + 0xa0, 4);
+    sub_4BEBD0(fd, b + 0xa4, 4);
+    int n = 0;
+    T48A110Node* p = *(T48A110Node**)(b + 0xa8);
+    while (p) {
+        p = p->next_04;
+        n++;
+    }
+    sub_4BEBD0(fd, &n, 4);
+    for (int i = 0; i < n; i++)
+        Nth48A110(*(T48A110Node**)(b + 0xa8), n - i - 1)->Save_4A6BF0(fd);
+    int v = *(int*)(b + 0xac);
+    sub_4BEBD0(fd, &v, 4);
+    sub_4BEBD0(fd, b + 0xb0, 4);
+    sub_4BEBD0(fd, b + 0xb4, 4);
+}
+
+// 0x48A260 — load counterpart of 0x48A110; the order list is rebuilt by
+// pushing each new node (ctor 0x4A6930, load 0x4A6C90) on the head; +0xB4
+// only from data version 10.6.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern float g_6611fc;
+class T48A260Node {
+public:
+    T48A260Node();                // 0x4A6930
+    void Load_4A6C90(int fd);
+    char pad_00[4];
+    T48A260Node* next_04;         // +0x04
+    char pad_08[0x34 - 0x08];
+};
+MATCH_FUNC(0x48A260)
+void C_cluster_489C60::Load_48A260(int fd)
+{
+    char* b = (char*)this;
+    sub_4BE980(fd, b + 0x04, 0x30);
+    sub_4BE980(fd, b + 0x34, 0x30);
+    sub_4BE980(fd, b + 0x64, 0xc);
+    sub_4BE980(fd, b + 0x70, 0xc);
+    sub_4BE980(fd, b + 0x7c, 0xc);
+    sub_4BE980(fd, b + 0x88, 0xc);
+    sub_4BE980(fd, b + 0x94, 4);
+    sub_4BE980(fd, b + 0x98, 4);
+    sub_4BE980(fd, b + 0x9c, 4);
+    sub_4BE980(fd, b + 0xa0, 4);
+    sub_4BE980(fd, b + 0xa4, 4);
+    int n;
+    T48A260Node* head = 0;
+    sub_4BE980(fd, &n, 4);
+    for (int i = 0; i < n; i++) {
+        T48A260Node* p = new T48A260Node;
+        if (!p)
+            break;
+        p->Load_4A6C90(fd);
+        p->next_04 = head;
+        head = p;
+    }
+    *(T48A260Node**)(b + 0xa8) = head;
+    int v;
+    sub_4BE980(fd, &v, 4);
+    *(int*)(b + 0xac) = v;
+    sub_4BE980(fd, b + 0xb0, 4);
+    if (g_6611fc >= 10.6f)
+        sub_4BE980(fd, b + 0xb4, 4);
+    else
+        *(int*)(b + 0xb4) = 0;
 }

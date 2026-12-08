@@ -3,6 +3,222 @@
 // This object is the AI player's +0x1658 sub-object (vtable 0x62983C, ctor
 // 0x55B520); 0x55A087 stores its address in the global 0x741F60.
 
+// 0x55A680 — map a unit type (or, for classes 4 / 0x27, the class) to its
+// column in the per-player tables (0x567B50); -1 if untracked.
+MATCH_FUNC(0x55A680)
+int __cdecl sub_55A680(short type, short cls)
+{
+    if (type == 0x53 || cls == 4)
+        return 101;
+    if (type == 0x1e7 || cls == 0x27)
+        return 10;
+    switch (type) {
+    case 0xc:
+        return 1;
+    case 0x4:
+        return 28;
+    case 0x6:
+        return 31;
+    case 0x5:
+        return 32;
+    case 0x7:
+        return 34;
+    case 0x8:
+        return 60;
+    case 0xb:
+        return 62;
+    case 0xd:
+        return 76;
+    case 0x11:
+        return 81;
+    case 0x52:
+        return 4;
+    case 0x2d:
+        return 6;
+    case 0x32:
+        return 7;
+    case 0x46:
+        return 12;
+    case 0x44:
+        return 16;
+    case 0x48:
+        return 19;
+    case 0x31:
+        return 20;
+    case 0x4f:
+        return 25;
+    case 0x27:
+        return 29;
+    case 0x18:
+        return 30;
+    case 0x4d:
+        return 36;
+    case 0x4b:
+        return 37;
+    case 0x4a:
+        return 38;
+    case 0x28:
+        return 43;
+    case 0x49:
+        return 44;
+    case 0x29:
+        return 58;
+    case 0x2e:
+        return 59;
+    case 0x19:
+        return 64;
+    case 0x15:
+        return 83;
+    case 0x23:
+        return 85;
+    case 0x24:
+        return 86;
+    case 0x26:
+        return 97;
+    case 0x54:
+        return 15;
+    case 0x57:
+        return 0;
+    case 0x67:
+        return 2;
+    case 0xec:
+        return 3;
+    case 0x68:
+        return 5;
+    case 0xc7:
+        return 8;
+    case 0x9b:
+        return 9;
+    case 0xea:
+        return 11;
+    case 0xeb:
+        return 13;
+    case 0x65:
+        return 21;
+    case 0x75:
+        return 22;
+    case 0x6d:
+        return 23;
+    case 0xd1:
+        return 24;
+    case 0x114:
+        return 26;
+    case 0x5d:
+        return 40;
+    case 0x119:
+        return 65;
+    case 0xef:
+        return 67;
+    case 0xe8:
+        return 68;
+    case 0x7d:
+        return 69;
+    case 0xfa:
+        return 80;
+    case 0x80:
+        return 84;
+    case 0x118:
+        return 89;
+    case 0x117:
+        return 91;
+    case 0x11a:
+        return 61;
+    case 0x166:
+        return 39;
+    case 0x1d9:
+        return 41;
+    case 0x2a: case 0x14b:
+        return 66;
+    case 0x123:
+        return 63;
+    case 0x1a4:
+        return 70;
+    case 0x1ba:
+        return 77;
+    case 0x1a6:
+        return 87;
+    case 0x149:
+        return 94;
+    case 0x11b:
+        return 95;
+    case 0x14a:
+        return 96;
+    case 0x1c0:
+        return 100;
+    case 0x1da:
+        return 33;
+    case 0x1e7:
+        return 10;
+    case 0x1ec:
+        return 27;
+    case 0x212:
+        return 50;
+    case 0x213:
+        return 55;
+    case 0x216:
+        return 57;
+    case 0x20f:
+        return 71;
+    case 0x215:
+        return 73;
+    case 0x214:
+        return 74;
+    case 0x211:
+        return 75;
+    case 0x21b:
+        return 78;
+    case 0x210:
+        return 79;
+    case 0x21e:
+        return 88;
+    case 0x232:
+        return 14;
+    case 0x248:
+        return 17;
+    case 0x256:
+        return 18;
+    case 0x237:
+        return 35;
+    case 0x2b4:
+        return 42;
+    case 0x2b6:
+        return 45;
+    case 0x229:
+        return 46;
+    case 0x22f:
+        return 47;
+    case 0x22b:
+        return 48;
+    case 0x22d:
+        return 49;
+    case 0x22c:
+        return 51;
+    case 0x231:
+        return 52;
+    case 0x230:
+        return 53;
+    case 0x22a:
+        return 54;
+    case 0x22e:
+        return 56;
+    case 0x2b3:
+        return 72;
+    case 0x221:
+        return 82;
+    case 0x226:
+        return 90;
+    case 0x24c:
+        return 92;
+    case 0x224:
+        return 93;
+    case 0x222:
+        return 98;
+    case 0x239:
+        return 99;
+    }
+    return -1;
+}
+
 // 0x55D4E0 — cache the map size (+0x2AC/+0x2B0) and build the AI file
 // name at +0x120C from the current player profile (or the default name).
 #ifndef MATCHED_NATIVE
@@ -45,6 +261,28 @@ MATCH_FUNC(0x55D910)
 void S55SetBulk::SetInt_55D910(int v)
 {
     *(int*)((char*)this + 0x100) = v;
+}
+
+// 0x55E640 — mark the clamped tile rectangle (x0,y0)-(x1,y1) as 2 in the
+// +0x300 grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
+MATCH_FUNC(0x55E640)
+void C_cluster_55FA40::Mark_55E640(int x0, int y0, int x1, int y1)
+{
+    int lo[2];
+    int hi[2];
+    lo[0] = x0;
+    lo[1] = y0;
+    Clamp_564E20(lo);
+    hi[0] = x1;
+    hi[1] = y1;
+    Clamp_564E20(hi);
+    Map55E640* map = player_100->f0f0->map_88;
+    for (int x = lo[0]; x <= hi[0]; x++) {
+        for (int y = lo[1]; y <= hi[1]; y++) {
+            if (grid_300.Get_473690(x, y) != 0xff && map->Get_5DDB50(x, y) != 0xf)
+                grid_300.Set_4736C0(x, y, 2);
+        }
+    }
 }
 
 MATCH_FUNC(0x55EAD0)
@@ -95,6 +333,106 @@ int C_cluster_55FA40::Find_55F170(int id)
     return r->value_4;
 #else
     return -1;
+#endif
+}
+
+// 0x55F1B0 — the build record (0x56C0A0) for entry id's +0x30 key of the
+// civ table (+0xF0 -> +0x8C -> +0x1F4); its +4 value or -1.
+struct Item55F1B0 { char pad_00[0x30]; short f30; char pad_32[0x44 - 0x32]; };
+struct Tab55F1B0 { Item55F1B0* items; };
+struct Civ55F1B0 { char pad_00[0x1f4]; Tab55F1B0* f1f4; };
+class Types55F1B0 { public: char pad_00[0x8c]; Civ55F1B0* f8c; };
+class Player55F1B0 { public: char pad_00[0xf0]; Types55F1B0* f0f0; Rec56C0A0* Find_56C0A0(int key); };
+MATCH_FUNC(0x55F1B0)
+int C_cluster_55FA40::Find_55F1B0(int id)
+{
+#ifndef MATCHED_NATIVE
+    Player55F1B0* p = (Player55F1B0*)player_100;
+    int key = p->f0f0->f8c->f1f4->items[id].f30;
+    Rec56C0A0* r = p->Find_56C0A0(key);
+    if (!r)
+        return -1;
+    return r->value_4;
+#else
+    return -1;
+#endif
+}
+
+#include "app/C_vt61D5A8.hpp"
+// 0x55F5E0 — how many listed (+0x338) class-0x2D objects stand on a grid cell
+// whose byte is v.
+class Grid55F5E0 { public: unsigned char Get_5EC090(int x, int y); };
+MATCH_FUNC(0x55F5E0)
+int C_cluster_55FA40::Count_55F5E0(int v, Grid55F5E0* grid)
+{
+#ifndef MATCHED_NATIVE
+    int n = 0;
+    for (int i = 0; i < list_338.count; i++) {
+        Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
+        if (o && o->type_8->f10 == 0x2d) {
+            unsigned char c = grid->Get_5EC090((int)o->x_38, (int)o->y_3c);
+            if (c == v)
+                n++;
+        }
+    }
+    return n;
+#else
+    return 0;
+#endif
+}
+
+// 0x55F700 — the smallest nonzero tile distance from (x, y) to a listed
+// (+0x338) class-0x2D object; -1 if none.
+MATCH_FUNC(0x55F700)
+int C_cluster_55FA40::Nearest_55F700(int x, int y)
+{
+#ifndef MATCHED_NATIVE
+    int best = -1;
+    for (int i = 0; i < list_338.count; i++) {
+        Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
+        if (o && o->type_8->f10 == 0x2d) {
+            int dx = x - (int)o->x_38;
+            int dy = y - (int)o->y_3c;
+            int d = (int)sqrt((double)(dx * dx + dy * dy));
+            if (d) {
+                if (best == -1 || best > d)
+                    best = d;
+            }
+        }
+    }
+    return best;
+#else
+    return -1;
+#endif
+}
+
+// 0x55F850 — whether one of the 8 tiles around (x, y) has terrain byte +5 == v.
+struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[0x1c - 6]; };
+struct Map55F850 { char pad_00[8]; int w_8; int h_c; char pad_10[0x8e8c - 0x10]; Tile55F850** rows_8e8c; };
+struct World55F850 { char pad_00[0x34]; Map55F850* map_34; };
+struct Ctx55F850 { char pad_00[0x8c]; World55F850* world_8c; };
+struct Player55F850 { char pad_00[0x5278]; Ctx55F850* ctx_5278; };
+MATCH_FUNC(0x55F850)
+int C_cluster_55FA40::Near_55F850(int x, int y, int v)
+{
+#ifndef MATCHED_NATIVE
+    Map55F850* m = ((Player55F850*)player_100)->ctx_5278->world_8c->map_34;
+    int cx = x;
+    int cy = y;
+    for (int i = 0; i < 8; i++) {
+        switch (i) {
+        case 0: cx = x - 1; cy = y - 1; break;
+        case 1: case 2: cx++; break;
+        case 3: case 4: cy++; break;
+        case 5: case 6: cx--; break;
+        case 7: cy--; break;
+        }
+        if (cx >= 0 && cy >= 0 && cx <= m->w_8 - 1 && cy <= m->h_c - 1 && m->rows_8e8c[cy][cx].b5 == v)
+            return 1;
+    }
+    return 0;
+#else
+    return 0;
 #endif
 }
 
@@ -852,6 +1190,41 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 #endif
 }
 
+// 0x562AD0 — take in an object: stamp its record with the owner, add the id
+// to +0x328 (and, when 0x5605B0 accepts it, to +0x338 with the 0x566E60
+// slot refresh for key unit types), then count it by unit type.
+MATCH_FUNC(0x562AD0)
+void C_cluster_55FA40::Add_562AD0(Obj55FA40* o)
+{
+    if (!o || o->id_4 < 0)
+        return;
+    Rec55FA40* r = Find_55F970(o->id_4);
+    if (r)
+        r->b_b = (unsigned char)o->info_c->f9c;
+    list_328.AddInline(o->id_4);
+    if (M_5605B0(o) == 1) {
+        list_338.AddInline(o->id_4);
+        short t = o->type_8->f10;
+        if (t == 0x6d) {
+            M_566E60(0);
+            M_566E60(1);
+            M_566E60(3);
+            M_566E60(2);
+        } else if (t == 0x248) {
+            M_566E60(3);
+            M_566E60(2);
+        } else if (t == 0x44 || t == 0x2d) {
+            M_566E60(0);
+        } else if (t == 0x232) {
+            M_566E60(1);
+        }
+        if (o->type_8->f10 == 0x32)
+            M_566500(o);
+        count_f00++;
+    }
+    counts_348[o->type_8->f10]++;
+}
+
 // 0x562D50 — forget an object id: drop it from both id lists, stamp its record
 // with the owner, refresh the 0x566E60 slots for key unit classes and update
 // the per-class counts.
@@ -1175,6 +1548,70 @@ int C_cluster_55FA40::Within_5653E0(int id, unsigned char x, unsigned char y, in
     return 0;
 }
 
+// 0x565470 — add a +0xF7C record for the single tile (x, y).
+MATCH_FUNC(0x565470)
+int C_cluster_55FA40::AddTile_565470(unsigned char b4, unsigned char x, unsigned char y,
+                                    unsigned char player, unsigned char kind, short fc,
+                                    unsigned char fe, unsigned int time, int f14)
+{
+    return Add_5654B0(b4, x, y, x, y, player, kind, fc, fe, time, f14);
+}
+
+// 0x5654B0 — count the record in the 4x4 map-sector grid at +0x1084 (own
+// kind or own player; the sector is computed from x0+x1 for both axes), then
+// store it in a free +0xF7C slot (or the one with the latest +0x10 time).
+// Returns the slot or -1.
+MATCH_FUNC(0x5654B0)
+int C_cluster_55FA40::Add_5654B0(unsigned char b4, unsigned char x0, unsigned char y0,
+                                unsigned char x1, unsigned char y1, unsigned char player,
+                                unsigned char kind, short fc, unsigned char fe,
+                                unsigned int time, int f14)
+{
+    int w = width_2ac;
+    if (w > 0) {
+        int h = height_2b0;
+        if (h > 0) {
+            int s = (x0 + x1) * 4;
+            int cx = s / w / 2;
+            int cy = s / h / 2;
+            if (cx > 4)
+                cx = 3;
+            if (cy > 4)
+                cy = 3;
+            int me = player_100->f0f0->id_9c;
+            if (kind == me)
+                cells_1084[cx][cy].own_4++;
+            else if (player == me)
+                cells_1084[cx][cy].own_8++;
+        }
+    }
+    int best = -1;
+    int i;
+    for (i = 0; i < count_f78; i++) {
+        if (recs_f7c[i].id_0 == -1) {
+            best = i;
+            break;
+        }
+        if (best == -1 || recs_f7c[best].time_10 < recs_f7c[i].time_10)
+            best = i;
+    }
+    if (best != -1) {
+        recs_f7c[best].id_0 = i;
+        recs_f7c[best].b_4 = b4;
+        recs_f7c[best].x0_5 = x0;
+        recs_f7c[best].y0_6 = y0;
+        recs_f7c[best].x1_7 = x1;
+        recs_f7c[best].y1_8 = y1;
+        recs_f7c[best].player_9 = player;
+        recs_f7c[best].kind_a = kind;
+        recs_f7c[best].f_c = fc;
+        recs_f7c[best].f_e = fe;
+        recs_f7c[best].time_10 = time;
+        recs_f7c[best].f14 = f14;
+    }
+    return best;
+}
+
 // 0x567A50 — clear the per-player tables and re-add every record not owned by
 // `player` (and, unless since == -1, seen at or after `since`).
 #include <string.h>
@@ -1359,6 +1796,127 @@ void C_cluster_55FA40::Append_566470(int k, int v)
         sub_5F90B0(lists_1144[k]);
     lists_1144[k] = p;
     counts_1148[k]++;
+}
+
+// 0x566500 — record a building of a tracked class (k: 0 other, 1 class 0xF,
+// 2 class 8, 3 class 0x20) in the +0x114C arrays (grown x2, from 100) with
+// its tile, the distance/id of the nearest usable drop site (0x566A50) and
+// the per-class best; a new record also flags +0x1324..+0x132C when it is
+// near the town center (sn[0x56]/sn[0x57]).
+// WIP: only the found-record path: orig keeps (int)d in edi and turns i into
+// i*24 in ebp; ours puts i*24 in edi and spills (int)d. Tried shared d/id/di
+// locals, di + di, inline Upd/Best helpers.
+WIP_FUNC(0x566500)
+int C_cluster_55FA40::M_566500(Obj55FA40* o)
+{
+#ifndef MATCHED_NATIVE
+    int k;
+    short cls = o->type_8->f16;
+    if (cls == 0xf)
+        k = 1;
+    else if (cls == 8)
+        k = 2;
+    else
+        k = (cls == 0x20) ? 3 : 0;
+    if (counts_115c[k] == caps_116c[k] || !recs_114c[k]) {
+        int nc;
+        if (!caps_116c[k])
+            nc = 100;
+        else
+            nc = caps_116c[k] * 2;
+        Rec18_55FA40* p = (Rec18_55FA40*)sub_5F8F60(nc * sizeof(Rec18_55FA40));
+        if (!p)
+            return 0;
+        int j = 0;
+        for (; recs_114c[k] && j < caps_116c[k]; j++) {
+            p[j].id_0 = recs_114c[k][j].id_0;
+            p[j].x_4 = recs_114c[k][j].x_4;
+            p[j].y_5 = recs_114c[k][j].y_5;
+            p[j].b_6 = recs_114c[k][j].b_6;
+            p[j].f8 = recs_114c[k][j].f8;
+            p[j].b_c = recs_114c[k][j].b_c;
+            p[j].b_d = recs_114c[k][j].b_d;
+            p[j].f_e = recs_114c[k][j].f_e;
+            p[j].kind_f = recs_114c[k][j].kind_f;
+            p[j].id_10 = recs_114c[k][j].id_10;
+            p[j].f14 = recs_114c[k][j].f14;
+        }
+        for (; j < nc; j++) {
+            p[j].id_0 = -1;
+            p[j].x_4 = 0;
+            p[j].y_5 = 0;
+            p[j].b_6 = 0;
+            p[j].f8 = 0xff;
+            p[j].b_c = 0;
+            p[j].b_d = 0;
+            p[j].f_e = 0xff;
+            p[j].kind_f = 0xff;
+            p[j].id_10 = -1;
+            p[j].f14 = -1;
+        }
+        if (recs_114c[k])
+            sub_5F90B0(recs_114c[k]);
+        recs_114c[k] = p;
+        caps_116c[k] = nc;
+    }
+    int i;
+    for (i = 0; i < counts_115c[k]; i++) {
+        if (recs_114c[k][i].id_0 == o->id_4) {
+            int id = -1;
+            float d = Nearest_566A50(o, 1, &id);
+            if (d > 255.0f)
+                d = 255.0f;
+            int di = (int)d;
+            recs_114c[k][i].f8 = di * 2;
+            recs_114c[k][i].id_10 = id;
+            recs_114c[k][i].f_e = (unsigned char)(int)d;
+            if (di < best_11bc[k] || best_11bc[k] == -1) {
+                best_11bc[k] = di;
+                ids_11cc[k] = recs_114c[k][i].id_0;
+            }
+            return 1;
+        }
+    }
+    recs_114c[k][counts_115c[k]].id_0 = o->id_4;
+    recs_114c[k][counts_115c[k]].x_4 = (unsigned char)(int)o->x_38;
+    recs_114c[k][counts_115c[k]].y_5 = (unsigned char)(int)o->y_3c;
+    recs_114c[k][counts_115c[k]].b_6 = 0;
+    recs_114c[k][counts_115c[k]].b_c = 0;
+    recs_114c[k][counts_115c[k]].b_d = 0;
+    recs_114c[k][counts_115c[k]].kind_f = (unsigned char)k;
+    int id = -1;
+    float d = Nearest_566A50(o, 1, &id);
+    if (d > 255.0f)
+        d = 255.0f;
+    recs_114c[k][counts_115c[k]].f_e = (unsigned char)(int)d;
+    recs_114c[k][counts_115c[k]].id_10 = id;
+    int di = (int)d;
+    recs_114c[k][counts_115c[k]].f8 = di * 2;
+    recs_114c[k][counts_115c[k]].f14 = -1;
+    if (di < best_11bc[k] || best_11bc[k] == -1) {
+        best_11bc[k] = di;
+        ids_11cc[k] = recs_114c[k][counts_115c[k]].id_0;
+    }
+    counts_115c[k]++;
+    Unit55FA40* tc = player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    switch (k) {
+    case 3:
+        if (!tc || ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)tc) < (float)player_100->attrs.Get_579640(0x56))
+            flag_1328 = 1;
+        break;
+    case 2:
+        if (!tc || ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)tc) < (float)player_100->attrs.Get_579640(0x56))
+            flag_132c = 1;
+        break;
+    case 0:
+        if (o->type_8->f16 == 7) {
+            if (!tc || ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)tc) < (float)player_100->attrs.Get_579640(0x57))
+                flag_1324 = 1;
+        }
+        break;
+    }
+#endif
+    return 1;
 }
 
 // 0x566A50 — distance to the nearest listed (+0x338) building that o's unit
@@ -1674,6 +2232,32 @@ int C_cluster_55FA40::Pick_5673D0()
 
 // 0x5676C0 — the object's footprint: [x-r, y-r] .. [x+r, y+r] for a radius r
 // truncated from the type's +0x34; an integral radius ends one tile earlier.
+// 0x5675E0 — map the object's unit class (+0x16) to an AI group index.
+MATCH_FUNC(0x5675E0)
+int C_cluster_55FA40::Group_5675E0(Obj55FA40* o)
+{
+    int c = o->type_8->f16;
+    if (c == 0x12 || c == 0x2b)
+        return 5;
+    if (c == 0x1c || c == 0x2e)
+        return 3;
+    if (c == 0xd || c == 0x36 || c == 0x37)
+        return 4;
+    if (c == 0xc || c == 0x39)
+        return 2;
+    if (c == 0x23 || c == 0x2f)
+        return 7;
+    if (c == 0x32)
+        return 0;
+    if (c == 6 || c == 0x2d || c == 0x38)
+        return 1;
+    if (c == 0 || c == 0x24 || c == 0x17 || c == 0x1a || c == 0x2c)
+        return 6;
+    if (c == 0x16 || c == 0x35)
+        return 8;
+    return -1;
+}
+
 MATCH_FUNC(0x5676C0)
 void C_cluster_55FA40::Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi)
 {
@@ -1894,6 +2478,35 @@ void C_cluster_55FA40::Check_567C90()
 }
 
 // 0x567FC0 — List55FA40: is v in the list? (by reference)
+// 0x567EB0 — mark every tile of object id's map zone as 2 in the +0x300
+// grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
+#ifndef MATCHED_NATIVE
+class Map567EB0 { public: int Width_47D9F0(); int Height_47DA00(); };
+inline Map567EB0* Map_567EB0() { return (Map567EB0*)World_567BF0()->map_34; }
+#endif
+// Register rotation only: the original loads g_6645c4->+0x41C into eax and
+// the +0x34 map through eax (ours ecx), which rotates every later reload of
+// the world chain. Tried inline getter / macro / struct view for the map,
+// permute.py (no gain).
+WIP_FUNC(0x567EB0)
+void C_cluster_55FA40::MarkZone_567EB0(int id)
+{
+#ifndef MATCHED_NATIVE
+    Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);
+    if (!o)
+        return;
+    char zone = o->Zone_52BEA0();
+    Map55E640* map = player_100->f0f0->map_88;
+    for (int x = 0; x < Map_567EB0()->Width_47D9F0(); x++) {
+        for (int y = 0; y < Map_567EB0()->Height_47DA00(); y++) {
+            if (o->ZoneAt_52BDB0(x, y) == zone && grid_300.Get_473690(x, y) != 0xff
+                && map->Get_5DDB50(x, y) != 0xf)
+                grid_300.Set_4736C0(x, y, 2);
+        }
+    }
+#endif
+}
+
 MATCH_FUNC(0x567FC0)
 int List55FA40::Contains_567FC0(const int& v)
 {
@@ -1914,6 +2527,76 @@ int List55FA40::AddUnique_568000(int v)
     data[count] = v;
     count++;
     return 1;
+}
+
+// 0x569BC0 — reset a 0x34-byte AI record: ids -1, bounds FLT_MAX, counters 0.
+struct S569BC0 {
+    int id_0;                     // +0
+    int id_4;                     // +4
+    int f8;                       // +8
+    int fc;                       // +C
+    float f10, f14, f18;          // +10
+    int f1c;                      // +1C
+    int f20, f24, f28, f2c, f30;  // +20
+    void Reset_569BC0();
+};
+MATCH_FUNC(0x569BC0)
+void S569BC0::Reset_569BC0()
+{
+    id_4 = -1;
+    id_0 = -1;
+    fc = 0;
+    f1c = 0;
+    f18 = 3.402823466e+38f;
+    f14 = 3.402823466e+38f;
+    f10 = 3.402823466e+38f;
+    f30 = 0;
+    f2c = 0;
+    f28 = 0;
+    f24 = 0;
+    f20 = 0;
+}
+
+// 0x569C00 — reset a map-sized influence record: three (FLT_MAX, -1) pairs,
+// the 0x3400-entry table and two counters.
+struct S569C00 {
+    float min_0, max_4;           // +0
+    float min_8, max_c;           // +8
+    float min_10, max_14;         // +10
+    int cells_18[0x3400];         // +18
+    int fd018;                    // +D018
+    char pad_d01c[0xe020 - 0xd01c];
+    int fe020;                    // +E020
+    void Reset_569C00();
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x569C00)
+void S569C00::Reset_569C00()
+{
+    min_8 = 3.402823466e+38f;
+    min_0 = 3.402823466e+38f;
+    min_10 = 3.402823466e+38f;
+    max_c = -1.0f;
+    max_4 = -1.0f;
+    max_14 = -1.0f;
+    memset(cells_18, 0, sizeof(cells_18));
+    fd018 = 0;
+    fe020 = 0;
+}
+#pragma function(memset)
+
+// 0x569C40 — free the static id list at 0x751A18 (atexit cleanup).
+extern List55FA40 g_751a18;
+MATCH_FUNC(0x569C40)
+void Free_569C40()
+{
+    if (g_751a18.data) {
+        sub_5F90B0(g_751a18.data);
+        g_751a18.data = 0;
+    }
+    g_751a18.count = 0;
+    g_751a18.limit = 0;
+    g_751a18.cap = 0;
 }
 
 // 0x569C70 — empty static helper of this TU (bare ret, no code/data refs;

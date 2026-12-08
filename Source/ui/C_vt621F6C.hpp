@@ -119,7 +119,7 @@ public:
     virtual int slot_32(unsigned msg, unsigned w, int l);            // +0x80 wheel
     virtual int slot_33(int a1, int a2, int a3);                     // +0x84
     virtual int slot_34(unsigned msg, unsigned w, int l);            // +0x88
-    virtual void slot_35();
+    virtual int slot_35(unsigned msg, unsigned w, int l);            // +0x8C
     virtual int slot_36(int x, int y, int ctrl, int shift);          // +0x90
     virtual int slot_37(int x, int y, int ctrl, int shift);          // +0x94
     virtual void slot_38(int a, int b, int c, int d);                // +0x98
@@ -131,7 +131,7 @@ public:
     virtual int slot_44(int x, int y, int ctrl, int shift);          // +0xB0
     virtual int slot_45(int x, int y, int ctrl, int shift);          // +0xB4
     virtual void slot_46();
-    virtual void slot_47();
+    virtual int slot_47(unsigned a4, int a5, int alt, int ctrl, int shift); // +0xBC own key handler
     virtual int slot_48(unsigned a4, int a5);                        // +0xC0 own char handler
     virtual int slot_49(C_vt621F6C* who, int code, int id1, int id2); // +0xC4 child notify
     virtual void slot_50();
@@ -234,7 +234,10 @@ public:
     int M_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
     int M_4A1160();               // hold-repeat tick + child slot-19 scan (body in ui/C_pnl_pic.cpp)
     int Resize_4A11F0(int w, int h);
+    int Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift); // slot +0x58
     int Char_4A15B0(unsigned a4, int a5); // slot +0x5C (char)
+    int M_4A1600(unsigned msg, unsigned w, int l); // slot +0x88
+    int M_4A1660(unsigned msg, unsigned w, int l); // slot +0x80
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
     int MouseMove_4A1830(int x, int y, int ctrl, int shift);
     int MouseUp_4A19E0(int button, int x, int y, int ctrl, int shift);

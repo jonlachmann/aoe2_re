@@ -37,6 +37,17 @@ void C_vt61CE24::M_407B50(void* a1)
 extern void sub_4114F0();
 #include "app/S410840.hpp"
 
+// 0x4107F0 / 0x411980 / 0x4119E0 — AI module ctors: base 0x411450 with the
+// module's name string and id (0x3ED / 0x3F0 / 0x3F1), then the derived vtable.
+#include "app/C_vt61D604.hpp"
+#include "matched_mem.h"
+class C_vt61D608Ctors : public C_vt61D608 {
+public:
+    C_vt61D608Ctors* Init_4107F0(int a4, int player);
+    C_vt61D608Ctors* Init_411980(int a4, int player);
+    C_vt61D608Ctors* Init_4119E0(int a4, int player);
+};
+
 // 0x4119D0 — install the vtable at 0x61D6C8 and forward to 0x4114F0.
 class S4119D0 {
 public:
@@ -506,6 +517,13 @@ Sd40D4B0* Sd40D4B0::D_40D4B0(int flags)
         sub_5F90B0(this);
     return this;
 }
+MATCH_FUNC(0x4107F0)
+C_vt61D608Ctors* C_vt61D608Ctors::Init_4107F0(int a4, int player)
+{
+    Init_411450((char*)ADDR(0x64d3bc), 0x3ed, player, a4);
+    vtbl_00 = (void*)0x61d4e8;
+    return this;
+}
 MATCH_FUNC(0x410820)
 Sd410820* Sd410820::D_410820(int flags)
 {
@@ -528,6 +546,13 @@ Sd411430* Sd411430::D_411430(int flags)
         sub_5F90B0(this);
     return this;
 }
+MATCH_FUNC(0x411980)
+C_vt61D608Ctors* C_vt61D608Ctors::Init_411980(int a4, int player)
+{
+    Init_411450((char*)ADDR(0x64d46c), 0x3f0, player, a4);
+    vtbl_00 = (void*)0x61d6c8;
+    return this;
+}
 MATCH_FUNC(0x4119B0)
 Sd4119B0* Sd4119B0::D_4119B0(int flags)
 {
@@ -541,6 +566,13 @@ void S4119D0::M_4119D0()
 {
     *(void**)this = (void*)0x61D6C8;
     sub_4114F0();
+}
+MATCH_FUNC(0x4119E0)
+C_vt61D608Ctors* C_vt61D608Ctors::Init_4119E0(int a4, int player)
+{
+    Init_411450((char*)ADDR(0x64d478), 0x3f1, player, a4);
+    vtbl_00 = (void*)0x61d704;
+    return this;
 }
 MATCH_FUNC(0x411A10)
 Sd411A10* Sd411A10::D_411A10(int flags)

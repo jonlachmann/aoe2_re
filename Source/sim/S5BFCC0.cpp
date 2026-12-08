@@ -23,6 +23,91 @@ S5BFCC0* S5BFCC0::Init_5BFCC0(T5BFCC0Owner* owner)
     return this;
 }
 
+// 0x5BFD10 — load ctor: version (+0x04 flag from 1.5), the triggers (new
+// 0x40 each, load ctor 0x5BEF80) and their display order (from 1.4, else
+// identity).
+extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
+class T5BEF80Trig {
+public:
+    T5BEF80Trig(int fd, S5BFCC0* owner);    // 0x5BEF80
+    char pad[0x40];
+};
+// WIP: 352 vs 342: VC6 registers the constant 0 in ebx for the whole body
+// (the original zeroes with eax and keeps &flag_04 in ebx); the rest follows.
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x5BFD10)
+S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
+{
+    items_10 = 0;
+    owner_00 = owner;
+    order_14 = 0;
+    count_18 = 0;
+    cap_1c = 0;
+    names_08 = 0;
+    names_0c = 0;
+    accum_20 = 0;
+    flag_04 = 0;
+    Init_5C0000();
+    sub_4BE980(fd, &g_65dcf8, 8);
+    if (g_65dcf8 >= 1.5)
+        sub_4BE980(fd, &flag_04, 1);
+    sub_4BE980(fd, &count_18, 4);
+    if (count_18 > 0) {
+        items_10 = (T5BF470**)operator new(count_18 * 4);
+        order_14 = (int*)operator new(count_18 * 4);
+    }
+    cap_1c = count_18;
+    int i;
+    for (i = 0; i < count_18; i++)
+        items_10[i] = (T5BF470*)new T5BEF80Trig(fd, this);
+    if (g_65dcf8 >= 1.4) {
+        for (i = 0; i < count_18; i++)
+            sub_4BE980(fd, &order_14[i], 4);
+    } else {
+        for (i = 0; i < count_18; i++)
+            order_14[i] = i;
+    }
+    return this;
+}
+#endif
+
+// 0x5BFE70 — free the two flag tables, remove every trigger, free the arrays.
+MATCH_FUNC(0x5BFE70)
+void S5BFCC0::Free_5BFE70()
+{
+    int i;
+    for (i = 0; i < 20; i++)
+        operator delete(names_08[i]);
+    operator delete(names_08);
+    for (i = 0; i < 24; i++)
+        operator delete(names_0c[i]);
+    operator delete(names_0c);
+    while (count_18 > 0)
+        Remove_5C06D0(0);
+    if (cap_1c > 0) {
+        operator delete(items_10);
+        operator delete(order_14);
+    }
+}
+
+// 0x5BFF00 — save: version 1.6, the +0x04 flag, the triggers and the order.
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BFF00)
+void S5BFCC0::Save_5BFF00(int fd)
+{
+    g_65dcf8 = 1.6;
+    sub_4BEBD0(fd, &g_65dcf8, 8);
+    sub_4BEBD0(fd, &flag_04, 1);
+    sub_4BEBD0(fd, &count_18, 4);
+    int i;
+    for (i = 0; i < count_18; i++)
+        items_10[i]->Save_5BF300(fd);
+    for (i = 0; i < count_18; i++)
+        sub_4BEBD0(fd, &order_14[i], 4);
+}
+#endif
+
 MATCH_FUNC(0x5BFF90)
 void S5BFCC0::Tick_5BFF90()
 {

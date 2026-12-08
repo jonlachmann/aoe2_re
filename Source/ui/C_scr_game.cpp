@@ -1313,6 +1313,38 @@ int C_scr_game::Update_4DB730()
 #endif
 }
 
+// 0x4DB790 — show (or hide) the paused line in the chat panel: "<paused>
+// (<who>)" when the game is paused, else text 0x2330.
+extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+MATCH_FUNC(0x4DB790)
+void C_scr_game::ShowPause_4DB790(int show, char* who)
+{
+    char buf[0x200];
+
+    if (show)
+    {
+        if (g_6645c4->Get9AA_4217C0())
+        {
+            if (who)
+                sub_5FCE14(buf, "%s (%s)", GetString_4A2180(0x232f), who);
+            else
+                sub_5FCE14(buf, "%s", GetString_4A2180(0x232f));
+            pnl_11a8->V_FC(buf, 0);
+        }
+        else
+            pnl_11a8->V_F8(0x2330);
+        pnl_11a8->V_14(1);
+        pnl_11a8->V_20(1);
+        view_1064->V_20(1);
+    }
+    else
+    {
+        pnl_11a8->V_14(0);
+        pnl_11a8->V_20(1);
+        view_1064->V_20(1);
+    }
+}
+
 // 0x4DB890 - per-frame game-screen tick (called from the app idle tick
 // 0x5BB2D0 via app+0x149C). Rate-limited by +0x1204/+0x1208; runs the world
 // update once (twice when g_6542C4 is set, the 0x42D470-indexed value is in
@@ -1556,6 +1588,129 @@ int C_scr_game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp)
 #endif
 }
 
+// 0x4DC330 — slot +0x48 input hook: a right click (kind 3) becomes the 0xFD
+// hotkey (key handler, then a WM_KEYUP 0xFD through the dispatcher).
+MATCH_FUNC(0x4DC330)
+int C_scr_game::Mouse_4DC330(char a1, int a2, int a3, int a4, int a5)
+{
+    if (a1 == 3)
+    {
+        ((C_vt621F6C*)this)->slot_22(0xfd, 0, 0, a4, a5);
+        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfd, 0);
+        return 1;
+    }
+    return M_4A3370(a1, a2, a3, a4, a5);
+}
+
+// 0x4DC3A0 — slot +0x78 mouse up: the panel base handler.
+MATCH_FUNC(0x4DC3A0)
+int C_scr_game::MouseUp_4DC3A0(int button, int x, int y, int ctrl, int shift)
+{
+    return ((C_vt621F6C*)this)->MouseUp_4A19E0(button, x, y, ctrl, shift);
+}
+
+// 0x4DC3D0 — slot +0x80 wheel: up / down become the 0xFC / 0xFB hotkeys.
+MATCH_FUNC(0x4DC3D0)
+int C_scr_game::Wheel_4DC3D0(int a1, int a2, int a3)
+{
+    if ((short)a2 == 0x20)
+    {
+        ((C_vt621F6C*)this)->slot_22(0xfc, 0, 0, 0, 0);
+        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfc, 0);
+        return 1;
+    }
+    if ((short)a2 == 0x40)
+    {
+        ((C_vt621F6C*)this)->slot_22(0xfb, 0, 0, 0, 0);
+        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfb, 0);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x4DC7D0 — show the chat line (+0x11A8) with text 0x2329 and redraw.
+MATCH_FUNC(0x4DC7D0)
+void C_scr_game::ShowChat_4DC7D0()
+{
+    pnl_11a8->V_F8(0x2329);
+    if (!pnl_11a8->f6c)
+    {
+        pnl_11a8->V_14(1);
+        pnl_11a8->V_20(1);
+    }
+    view_1064->V_20(1);
+}
+
+// 0x4DC820 — hide the chat line and redraw.
+MATCH_FUNC(0x4DC820)
+void C_scr_game::HideChat_4DC820()
+{
+    if (pnl_11a8->f6c)
+    {
+        pnl_11a8->V_14(0);
+        pnl_11a8->V_20(1);
+        view_1064->V_20(1);
+    }
+}
+
+// 0x4DCB10 — play sound a1 (volume a2) through the comm sound service.
+class T4DCB10Snd { public: void M_422A80(int a1, int a2, int a3, int a4); };
+extern T4DCB10Snd* g_664524;
+MATCH_FUNC(0x4DCB10)
+void C_scr_game::Sound_4DCB10(int a1, int a2)
+{
+    g_664524->M_422A80(0, a1, -1, a2);
+}
+
+// 0x4DCB30 — show `text` in message line idx (0..2), timed for `secs`
+// seconds when positive; an empty text clears the line.
+MATCH_FUNC(0x4DCB30)
+void C_scr_game::SetMessage_4DCB30(char* text, int a2, int secs, int idx)
+{
+    if (idx < 0 || idx > 2)
+        return;
+    if (text && *text)
+    {
+        if (secs > 0)
+            pnl_11f4[idx]->M_4B6C60(3, text, 0xff, 0, 0, 0, 0, secs * 1000, a2, 2);
+        else
+            pnl_11f4[idx]->M_4B6C60(0, text, 0xff, 0, 0, 0, 0, -1, a2, 2);
+    }
+    else
+        pnl_11f4[idx]->M_4B70F0();
+}
+
+// 0x4DCBD0 — clear message line idx (0..2).
+MATCH_FUNC(0x4DCBD0)
+void C_scr_game::ClearMessage_4DCBD0(int idx)
+{
+    if (idx >= 0 && idx <= 2)
+        pnl_11f4[idx]->M_4B70F0();
+}
+
+// 0x4DF1A0 — mode change (a = old, b = new): reset the tooltip state, clear
+// through 0x4E8560 when b is 0, forward to the +0x11A0 overlay; with the
+// command buttons built, drop a pending 3/4 sub-mode when leaving modes 7 or
+// 0x15, then rebuild through 0x4E8020 for modes 7/0x15/0x6F or 0x4DF990.
+MATCH_FUNC(0x4DF1A0)
+void C_scr_game::M_4DF1A0(int a, int b)
+{
+    M_4E00D0();
+    if (!b)
+        M_4E8560();
+    if (ovl_11a0)
+        ovl_11a0->M_4CD0F0(a, b);
+    if (btn_1074[0])
+    {
+        if ((a == 7 || a == 0x15) && (f17c4 == 3 || f17c4 == 4))
+            f17c4 = 1;
+        if (b != 7 && b != 0x15 && b != 0x6f)
+            M_4DF990();
+        else
+            M_4E8020();
+    }
+}
+
 // 0x4DF230 - attach the screen to the current player (id -1 detaches): hand
 // the player to the view/map/two panels; with a player run 0x4DF1A0,
 // 0x4DF6B0 and 0x4DF830, and when its interface style (+0xA1) or the
@@ -1740,6 +1895,22 @@ void C_scr_game::M_4DF830()
 #endif
 }
 
+// 0x4DF8F0 — set the +0x11AC text panel unless it already shows `text`.
+MATCH_FUNC(0x4DF8F0)
+void C_scr_game::SetChatText_4DF8F0(int a1, char* text)
+{
+    char* cur = pnl_11ac->M_4BD490();
+    if (!cur || strcmp(cur, text))
+        pnl_11ac->V_FC(text, 0);
+}
+
+// 0x4DF960 — set the +0x1164 status panel text (no timer).
+MATCH_FUNC(0x4DF960)
+void C_scr_game::SetStatus_4DF960(int a1, char* a2, int a3, int a4)
+{
+    pnl_1164->M_4B6C60(a1, a2, a3, a4, 0, 0, 0, -1, 0, -1);
+}
+
 // 0x4DF9A0 — reset the 15 command buttons: free the slot (+0x3F4), enable,
 // clear the picture/name, background shape = +0x1040, state 0.
 MATCH_FUNC(0x4DF9A0)
@@ -1775,6 +1946,17 @@ void C_scr_game::ShowButtons_4DFA20()
         else
             ((SGPnl*)btn_1074[i])->V_14(1);
     }
+}
+
+// 0x4DFC90 — index of a 1-based slot value within its 14-entry bank.
+MATCH_FUNC(0x4DFC90)
+short C_scr_game::Index_4DFC90(unsigned char c)
+{
+    if (c >= 1 && c <= 14)
+        return c - 1;
+    if (c >= 15 && c <= 28)
+        return c - 15;
+    return 0;
 }
 
 // 0x4DFCC0 - type/name text for a command id: with the +0x10A4 table loaded,
@@ -1886,6 +2068,71 @@ int C_scr_game::SetButton_4DFDB0(C_tpnl_btn* btn, int a2, int type, int a4, char
     btn->field_2b4 = b;
 #endif
     return 0;
+}
+
+// 0x4DFF50 — (re)configure command button idx: reset its state, apply the
+// +0x3F8/+0x2C8 value, and when type / id / frame changed rebuild it (shape
+// set by type range, SetButton_4DFDB0 text, frames, colour, help, redraw).
+MATCH_FUNC(0x4DFF50)
+short C_scr_game::Button_4DFF50(int a1, short idx, int frame, int type, int id, int a6, int a7,
+                                int a8, int color, char* text, char* text2, int a12)
+{
+    C_tpnl_btn* b = btn_1074[idx];
+    b->f140 = 0;
+    b->f144 = 0;
+    b->field_3f4 = 1;
+    if (b->field_3f8 != a12)
+        b->field_3f8 = a12;
+    if (b->field_2c8 != a12)
+        b->M_4AF980(a12);
+    b->Set_48A850(1);
+    if (b->Type_4AFA00() != type || b->Id_4AFA10() != id || b->field_17c[0] != (short)frame)
+    {
+        if (type >= 0x7f && type <= 0x82)
+            b->M_5A6700(1);
+        else if (type >= 0x83 && type <= 0x86)
+            b->M_5A6700(3);
+        else if (type >= 0x19 && type <= 0x1b)
+            b->M_5A6700(1);
+        else
+            b->M_5A6700(0);
+        b->M_4B0E30();
+        if (text2 == 0)
+            SetButton_4DFDB0(b, 0x66, type, id, text, a8);
+        else
+            SetButton_4DFDB0(b, 0x66, type, id, text2, a8);
+        b->M_4AF4D0(0, a1, frame);
+        b->M_4AF4B0(0, type, id);
+        b->M_4AF4B0(1, type, id);
+        b->field_2ec = color;
+        b->M_4A21B0(a6, a7);
+        if (type == 0x11)
+            b->SetFrame_5A6870(0x24);
+        else
+            b->SetFrame_5A6870(0x24);
+        ((C_vt621F6C*)b)->slot_05(1);
+        if (((C_vt621F6C*)b)->slot_51(tip_x_12d8, tip_y_12dc))
+            M_4E00D0();
+    }
+    return idx;
+}
+
+// 0x4E00D0 — reset the tooltip tracking: position -1/-1, timer and hovered
+// panel cleared, force the next tooltip check and invalidate the cached
+// help id/word.
+extern int g_740678;
+extern short g_6542c8;
+extern int g_6542cc;
+MATCH_FUNC(0x4E00D0)
+void C_scr_game::M_4E00D0()
+{
+    tip_x_12d8 = -1;
+    tip_y_12dc = -1;
+    tip_time_12e0 = 0;
+    help_obj_12e8 = 0;
+    g_740678 = 1;
+    g_6542c8 = -1;
+    g_6542cc = -1;
 }
 
 // 0x4E0110 — fill the ten +0x113C score rows: mode 2 shows row kind 3 only;
@@ -2518,6 +2765,77 @@ void C_scr_game::M_4E7E40(int cmd)
     }
 }
 
+// 0x4E8020 — free the 15 command buttons and show the base set (the extra
+// 0x1355 button in game state 0x6F).
+MATCH_FUNC(0x4E8020)
+void C_scr_game::M_4E8020()
+{
+    int i;
+    for (i = 0; i < 15; i++)
+        btn_1074[i]->field_3f4 = 0;
+    if (g_6645c4->field_1DC == 0x6f)
+        Button_4DFF50(f101c, 0, 0x2e, 0x98, 0, 0x1355, -1, 0, 0, 0, 0, 0);
+    Button_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
+    ShowButtons_4DFA20();
+}
+
+// 0x4E7EC0 — with a pending view target (+0x1BEC), centre the player's view
+// on +0x1BF0/+0x1BF4 and redraw.
+class T4E7EC0Player {
+public:
+    void SetPos_4ACA30(float x, float y, int force);
+    void Set_4ACA10(unsigned short a, unsigned short b);
+    char pad_00[0x1bec];
+    int f1bec;                    // +0x1BEC
+    float f1bf0;                  // +0x1BF0
+    float f1bf4;                  // +0x1BF4
+};
+MATCH_FUNC(0x4E7EC0)
+void C_scr_game::M_4E7EC0()
+{
+    if (((T4E7EC0Player*)g_6645c4->M_41F840())->f1bec)
+    {
+        ((T4E7EC0Player*)g_6645c4->M_41F840())->SetPos_4ACA30(
+            ((T4E7EC0Player*)g_6645c4->M_41F840())->f1bf0,
+            ((T4E7EC0Player*)g_6645c4->M_41F840())->f1bf4, 0);
+        ((T4E7EC0Player*)g_6645c4->M_41F840())->Set_4ACA10(
+            (unsigned short)(long)((T4E7EC0Player*)g_6645c4->M_41F840())->f1bf0,
+            (unsigned short)(long)((T4E7EC0Player*)g_6645c4->M_41F840())->f1bf4);
+        view_1064->V_20(1);
+    }
+}
+
+// 0x4E80B0 — open the one-button tech tree screen (0x44F1D0, 0x1D98 bytes);
+// on failure delete it again.
+class T4E80B0Tree {
+public:
+    T4E80B0Tree(C_scr_game* parent, void* player, int a3);   // 0x44F1D0
+    virtual void Destroy_00(int flags);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x1d98 - 0xe0];
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4E80B0)
+void C_scr_game::TechTree_4E80B0()
+{
+    int r = g_6645c4->Get9A9_4217B0();
+    if (r == 1)
+        g_6645c4->Hook_41F730(r, r);
+    T4E80B0Tree* t = new T4E80B0Tree(this, g_6645c4->M_41F840(), -1);
+    if (t)
+    {
+        if (!t->field_dc)
+        {
+            g_66EA48.M_49F770("One Button Tech Tree Screen", 0);
+            return;
+        }
+        g_6645c4->Hook_41F730(0, 0);
+        t->Destroy_00(1);
+    }
+}
+#endif
+
 // 0x4E8180 — tie the current player id into +0x1214, clear +0x17C4 when it is
 // zero, then dispatch on that current-id word. Byte table 0x4E821C maps kinds
 // 3/4/5/17/10/0; the other kinds fall to the shared default. Case bodies must
@@ -2599,6 +2917,28 @@ void S4E8290::Set_4E8290(unsigned char a, unsigned char b)
 {
     field_17fa = a;
     field_17f9 = b;
+}
+
+// 0x4E84C0 — set the +0x1138 panel mode and the game's +0x215 flag, refresh
+// the score rows and redraw.
+MATCH_FUNC(0x4E84C0)
+void C_scr_game::M_4E84C0(char on)
+{
+    if (on)
+        pnl_1138->M_5AC660(2, 0);
+    else
+        pnl_1138->M_5AC660(0, 0);
+    game_1200->f215 = on;
+    M_4E0110();
+    view_1064->V_20(1);
+}
+
+// 0x4E8510 — the +0x1028 table entry of the current player's +0xA1 index.
+class T4E8510Player { public: char pad_00[0xa1]; unsigned char field_a1; };
+MATCH_FUNC(0x4E8510)
+int C_scr_game::M_4E8510()
+{
+    return arr_1028[((T4E8510Player*)g_6645c4->M_41F840())->field_a1];
 }
 
 class S4EGetBulk {
@@ -3085,6 +3425,14 @@ void C_scr_game::M_4E29E0()
     }
 }
 
+// 0x4E2A30 — unless the 0x41F660 hook vetoes it, run 0x4E4CE0.
+MATCH_FUNC(0x4E2A30)
+void C_scr_game::M_4E2A30()
+{
+    if (!g_6645c4->Hook_41F660(0))
+        M_4E4CE0();
+}
+
 // 0x4E2A50 — research/build request `id` for the current player: when the
 // player can afford it (0x59F7F0), latch the id (+0x424/+0x426/+0x428 of the
 // game object), post string 0xC18/0xC17 and send command 0x15/7; otherwise
@@ -3132,6 +3480,76 @@ void C_scr_game::M_4E2A50(int id)
     g_6645c4->slot_010(0x67, 1, need, (int)buf, 0x200);
     pnl_1164->M_4B6C60(1, buf, 0x24, 0, 0, 0, 0, -1, 0, -1);
 #endif
+}
+
+// Current player (0x41F840) and its selected object, as used by 0x4E3F50 /
+// 0x4E6160 / 0x4E61F0.
+class T4E6160Obj {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    virtual void x2c(); virtual void x2d();
+    virtual void V_B8();          // +0xB8
+    char pad_04[0x78 - 4];
+    int field_78;                 // +0x78 id
+};
+class T4E6160Player {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    virtual void xb0();
+    virtual void V_B4(int a1, float x, float y);   // +0xB4
+    virtual void xb8(); virtual void xbc();
+    VS4(s12) VS4(s13)
+    virtual void V_E0(char mode); // +0xE0
+    virtual void xe4(); virtual void xe8(); virtual void xec();
+    virtual void xf0();
+    virtual void V_F4(int mode);  // +0xF4
+    virtual void xf8();
+    virtual void V_FC(int id, int a1);   // +0xFC
+    virtual void V_100(int id);          // +0x100
+    char pad_04[0x1a4 - 4];
+    T4E6160Obj* obj_1a4;          // +0x1A4 selected object
+    char pad_1a8[0x1be0 - 0x1a8];
+    float f1be0;                  // +0x1BE0
+    float f1be4;                  // +0x1BE4
+    char pad_1be8[0x1bf0 - 0x1be8];
+    float f1bf0;                  // +0x1BF0
+    float f1bf4;                  // +0x1BF4
+};
+
+// 0x4E2C00 — the menu / escape key: a modal screen closes through 0x4A6240;
+// otherwise (unless vetoed) leave the current game sub-screen, or toggle the
+// in-game menu state +0x17C4.
+MATCH_FUNC(0x4E2C00)
+void C_scr_game::M_4E2C00()
+{
+    if (f470)
+    {
+        M_4A6240();
+        return;
+    }
+    if (g_6645c4->Hook_41F660(0))
+        return;
+    int m = g_6645c4->field_1DC;
+    if (m)
+    {
+        view_1064->M_5E2850();
+        if (m != 0x6f && m == 0x15)
+        {
+            view_1064->V_104();
+            view_1064->M_5D40F0(-1, -1, -1, -1);
+        }
+        g_6645c4->slot_004(0, 0);
+        return;
+    }
+    int s = f17c4;
+    if (s != 3 && s != 4 && s != 5 && s != 0x11)
+    {
+        M_4E4080();
+        return;
+    }
+    f17c4 = 1;
+    pnl_1070->M_5A7920(1);
+    M_4E4CE0();
 }
 
 // 0x4E2CD0 — select the first of the current player's 40 tracked objects
@@ -3231,6 +3649,19 @@ void C_scr_game::M_4E2F90()
             g_6645c4->Hook_41F730(1, 1);
         new SGDlg_449290(this);
         M_4E63F0(0);
+    }
+}
+
+// 0x4E3020 — toggle the explored-map view (world +0x8ECE) when allowed and
+// redraw the view. (0x421C70/0x421C90 take a byte flag here.)
+class T4E3020App { public: void M_421C70(char v); void M_421C90(char v); };
+MATCH_FUNC(0x4E3020)
+void C_scr_game::M_4E3020()
+{
+    if (!g_6645c4->Get9AA_4217C0() && g_6645c4->Get9AE_421800())
+    {
+        ((T4E3020App*)g_6645c4)->M_421C90(game_1200->data_34->b8ece == 0);
+        view_1064->V_20(2);
     }
 }
 
@@ -3360,6 +3791,15 @@ void C_scr_game::M_4E3400()
         SGGame* w = (SGGame*)g_6645c4->field_41c;
         w->mgr_68->M_58E990(((SGPlayer*)g_6645c4->M_41F840())->id_1a4);
     }
+}
+
+// 0x4E3440 — unless vetoed, run the current player's 0x59F0A0.
+class T4E3440Player { public: void M_59F0A0(); };
+MATCH_FUNC(0x4E3440)
+void C_scr_game::M_4E3440()
+{
+    if (!g_6645c4->Hook_41F660(0))
+        ((T4E3440Player*)g_6645c4->M_41F840())->M_59F0A0();
 }
 
 // 0x4E3470 — like 0x4E29E0: string 0xBEC, command 0x68.
@@ -3662,6 +4102,31 @@ void C_scr_game::M_4E3AB0(int idx)
 #endif
 }
 
+// 0x4E3CD0 — unless vetoed, the current player's slot +0xC4.
+class T4E3CD0Player {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
+    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
+    virtual void s48();
+    virtual void V_C4();          // +0xC4
+};
+MATCH_FUNC(0x4E3CD0)
+void C_scr_game::M_4E3CD0()
+{
+    if (!g_6645c4->Hook_41F660(0))
+        ((T4E3CD0Player*)g_6645c4->M_41F840())->V_C4();
+}
+
 // 0x4E3D00 — train n (capped so the queue stays <= 15) of `id` at the
 // selected building (+0x1214, master type 0x50): full queue posts 0xC10;
 // otherwise try n, n-1, ... until affordable (0x59F7F0), posting the "cannot
@@ -3736,6 +4201,28 @@ void C_scr_game::M_4E3F10()
     }
 }
 
+// 0x4E3F50 — set the current player's mode (slot +0xE0) and light the
+// matching one of the four mode buttons (btn_1074[5..8]).
+MATCH_FUNC(0x4E3F50)
+void C_scr_game::SetMode_4E3F50(char mode)
+{
+    if (g_6645c4->Hook_41F660(0))
+        return;
+    ((T4E6160Player*)g_6645c4->M_41F840())->V_E0(mode);
+    ((SGPnl*)btn_1074[5])->V_F4(0);
+    ((SGPnl*)btn_1074[6])->V_F4(0);
+    ((SGPnl*)btn_1074[7])->V_F4(0);
+    ((SGPnl*)btn_1074[8])->V_F4(0);
+    if (mode == 0)
+        ((SGPnl*)btn_1074[5])->V_F4(1);
+    else if (mode == 1)
+        ((SGPnl*)btn_1074[6])->V_F4(1);
+    else if (mode == 2)
+        ((SGPnl*)btn_1074[7])->V_F4(1);
+    else if (mode == 3)
+        ((SGPnl*)btn_1074[8])->V_F4(1);
+}
+
 // 0x4E4030 — like 0x4E29E0: string 0xBED, command 0x69.
 MATCH_FUNC(0x4E4030)
 void C_scr_game::M_4E4030()
@@ -3771,6 +4258,19 @@ void C_scr_game::M_4E40D0()
         }
     }
 #endif
+}
+
+// 0x4E4140 — toggle the all-visible view (world +0x8ECD) when allowed and
+// redraw the view and the map.
+MATCH_FUNC(0x4E4140)
+void C_scr_game::M_4E4140()
+{
+    if (!g_6645c4->Get9AA_4217C0() && g_6645c4->Get9AE_421800())
+    {
+        ((T4E3020App*)g_6645c4)->M_421C70(game_1200->data_34->b8ecd == 0);
+        view_1064->V_20(2);
+        map_1068->V_20(2);
+    }
 }
 
 // 0x4E41A0 — like 0x4E3760: string 0xBE1, command 5.
@@ -3884,6 +4384,67 @@ void C_scr_game::M_4E4490()
             ((SGMgr_4E4490*)game_1200->mgr_68)->M_58E8B0(((SGPly_4E4490*)g_6645c4->M_41F840())->sel_1a4->id_4);
         }
     }
+}
+
+// 0x4E4510 — does the current player own a building (master type 0x28..0x50)
+// whose slot +0x164 test fails? Walks the 40-entry +0x1A8 object table.
+// WIP (loop layout only): the original ends the loop with `cmp i,40; jge
+// exit; jmp top` and places the return-1 block before the return-0 block;
+// VC6 rotates ours to `jl top`. Tried for/while/for(;;)/goto shapes, break vs
+// return 0 at the top test.
+class T4E4510Master { public: char pad_00[4]; unsigned char type_4; };
+class T4E4510Obj {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11)
+    VS4(s12) VS4(s13) VS4(s14) VS4(s15) VS4(s16) VS4(s17) VS4(s18) VS4(s19) VS4(s20) VS4(s21)
+    virtual void s160();
+    virtual char V_164();         // +0x164
+    char pad_04[8 - 4];
+    T4E4510Master* master_8;      // +0x08
+};
+class T4E4510Player {
+public:
+    char pad_00[0x1a8];
+    T4E4510Obj* obj_1a8[40];      // +0x1A8
+    char pad_248[0x24c - 0x248];
+    int count_24c;                // +0x24C
+};
+WIP_FUNC(0x4E4510)
+int C_scr_game::M_4E4510()
+{
+    T4E4510Player* p = (T4E4510Player*)g_6645c4->M_41F840();
+    int i;
+    int n;
+
+    i = 0;
+    n = 0;
+    for (; i < 40; i++)
+    {
+        if (n >= p->count_24c)
+            return 0;
+        T4E4510Obj* o = p->obj_1a8[i];
+        if (o)
+        {
+            unsigned char t = o->master_8->type_4;
+            if (t >= 0x28 && t <= 0x50 && !o->V_164())
+                return 1;
+            n++;
+        }
+    }
+    return 0;
+}
+
+// 0x4E4570 — delete the +0x17AC sound, then the panel base 0x4A2280.
+class T4E4570Base { public: void M_4A2280(); };
+MATCH_FUNC(0x4E4570)
+void C_scr_game::M_4E4570()
+{
+    if (sound_17ac)
+    {
+        delete sound_17ac;
+        sound_17ac = 0;
+    }
+    ((T4E4570Base*)this)->M_4A2280();
 }
 
 MATCH_FUNC(0x4E45B0)
@@ -4119,6 +4680,66 @@ void C_scr_game::M_4E5F60(int a)
     }
 }
 
+// 0x4E6160 / 0x4E61F0 — unless vetoed, stop the current player's selected
+// object (slot +0xB8) and send its id through player slot +0xFC / +0x100.
+// Written with direct casts: an inline player getter changes the register
+// choice for the +0xB8 call.
+MATCH_FUNC(0x4E6160)
+void C_scr_game::M_4E6160(int a1)
+{
+    if (g_6645c4->Hook_41F660(0))
+        return;
+    if (!((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4)
+        return;
+    if (((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4->field_78 == -1)
+        return;
+    ((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4->V_B8();
+    int id = ((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4->field_78;
+    ((T4E6160Player*)g_6645c4->M_41F840())->V_FC(id, a1);
+}
+
+MATCH_FUNC(0x4E61F0)
+void C_scr_game::M_4E61F0()
+{
+    if (g_6645c4->Hook_41F660(0))
+        return;
+    if (!((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4)
+        return;
+    if (((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4->field_78 == -1)
+        return;
+    ((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4->V_B8();
+    int id = ((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4->field_78;
+    ((T4E6160Player*)g_6645c4->M_41F840())->V_100(id);
+}
+
+// 0x4E6070 — unless vetoed: without a selected unit fall back to 0x4E2C00;
+// else set the player's stance (slot +0xF4) and light the matching one of
+// the four stance buttons (btn_1074[10..13]).
+MATCH_FUNC(0x4E6070)
+void C_scr_game::M_4E6070(int mode)
+{
+    if (g_6645c4->Hook_41F660(0))
+        return;
+    if (!player_1214)
+    {
+        M_4E2C00();
+        return;
+    }
+    ((T4E6160Player*)g_6645c4->M_41F840())->V_F4(mode);
+    ((SGPnl*)btn_1074[10])->V_F4(0);
+    ((SGPnl*)btn_1074[11])->V_F4(0);
+    ((SGPnl*)btn_1074[12])->V_F4(0);
+    ((SGPnl*)btn_1074[13])->V_F4(0);
+    if (mode == 4)
+        ((SGPnl*)btn_1074[11])->V_F4(1);
+    else if (mode == 7)
+        ((SGPnl*)btn_1074[12])->V_F4(1);
+    else if (mode == 8)
+        ((SGPnl*)btn_1074[13])->V_F4(1);
+    else
+        ((SGPnl*)btn_1074[10])->V_F4(1);
+}
+
 // 0x4E6280 — with a selection: pick a 0x36 (else 0x6D) target, order 0x58E4A0
 // mode 1.
 MATCH_FUNC(0x4E6280)
@@ -4210,6 +4831,38 @@ void C_scr_game::Flash_4E6480()
             b->M_4AF4D0(0, f1044, 8);
     }
 #endif
+}
+
+// 0x4E6520 / 0x4E65D0 — unless vetoed, with a selection, send the player's
+// pending move (+0x1BE0/+0x1BE4, resp. +0x1BF0/+0x1BF4) through slot +0xB4.
+MATCH_FUNC(0x4E6520)
+void C_scr_game::M_4E6520()
+{
+    if (g_6645c4->Hook_41F660(0))
+        return;
+    if (!((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4)
+        return;
+    int x = (int)((T4E6160Player*)g_6645c4->M_41F840())->f1be0;
+    int y = (int)((T4E6160Player*)g_6645c4->M_41F840())->f1be4;
+    if (x == 0 && y == 0)
+        return;
+    ((T4E6160Player*)g_6645c4->M_41F840())->V_B4(0, ((T4E6160Player*)g_6645c4->M_41F840())->f1be0,
+        ((T4E6160Player*)g_6645c4->M_41F840())->f1be4);
+}
+
+MATCH_FUNC(0x4E65D0)
+void C_scr_game::M_4E65D0()
+{
+    if (g_6645c4->Hook_41F660(0))
+        return;
+    if (!((T4E6160Player*)g_6645c4->M_41F840())->obj_1a4)
+        return;
+    int x = (int)((T4E6160Player*)g_6645c4->M_41F840())->f1bf0;
+    int y = (int)((T4E6160Player*)g_6645c4->M_41F840())->f1bf4;
+    if (x == 0 && y == 0)
+        return;
+    ((T4E6160Player*)g_6645c4->M_41F840())->V_B4(0, ((T4E6160Player*)g_6645c4->M_41F840())->f1bf0,
+        ((T4E6160Player*)g_6645c4->M_41F840())->f1bf4);
 }
 
 class S4ESetBulk {

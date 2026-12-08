@@ -6,6 +6,14 @@ C_vt620A64* C_vt620A64::Ref_46A900()
     return (C_vt620A64*)((char*)this + 4);
 }
 
+// 0x46A910 — set the +0x34 and +0x04 positions.
+MATCH_FUNC(0x46A910)
+void C_vt620A64::SetPos_46A910(Three46 v)
+{
+    pos_34 = v;
+    *(Three46*)pos_04 = pos_34;
+}
+
 MATCH_FUNC(0x46A940)
 C_vt620A64* C_vt620A64::Ref_46A940()
 {
@@ -144,6 +152,31 @@ float C_vt620A64::Get_46AAC0()
     return *(float*)((char*)this + 0x9c);
 }
 
+// 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
+extern unsigned int g_620958[32];
+MATCH_FUNC(0x46AAD0)
+int C_vt620A64::Check_46AAD0(int bit)
+{
+    if (bit >= 0 && bit < 32 && (field_AC & g_620958[bit]) > 0)
+        return 1;
+    return 0;
+}
+
+// 0x46AB00 — set (on == 1) or clear bit `bit` (0..31) of +0xAC via the
+// 0x620958 mask table.
+extern unsigned int g_620958[32];
+MATCH_FUNC(0x46AB00)
+void C_vt620A64::SetBit_46AB00(int bit, int on)
+{
+    if (on == 1) {
+        if (bit >= 0 && bit < 32)
+            field_AC |= g_620958[bit];
+    } else {
+        if (bit >= 0 && bit < 32)
+            field_AC &= ~g_620958[bit];
+    }
+}
+
 MATCH_FUNC(0x46AB60)
 void C_vt620A64::SetInt_46AB60(int v)
 {
@@ -180,8 +213,11 @@ public:
     int M_4886C0();
 };
 
+class TUGOrder;
 class Td488350 {
 public:
+    char pad_00[0xa8];
+    TUGOrder* a8;                 // +0xA8
     void Other_488350();
 };
 extern int __cdecl rand_5FCA45();
@@ -192,6 +228,30 @@ extern int __cdecl rand_5FCA45();
 #include "engine-late/C_vt62D238.hpp"
 static inline C_vt62D238* World() { return g_6645c4->field_41c; }
 extern void* __cdecl sub_5F8F60(int n);
+
+struct TUGVec {
+    float x, y, z;
+    TUGVec() { x = 0.0f; y = 0.0f; z = 0.0f; }
+};
+struct TUGRec {
+    int id_00;
+    int field_04;
+    int field_08;
+    TUGVec a_0c;
+    Vector3 b_18;
+    TUGVec c_24;
+    TUGRec() { Reset(); }
+    void Reset()
+    {
+        id_00 = 0;
+        field_04 = -1;
+        field_08 = -1;
+        a_0c.x = 0.0f; a_0c.y = 0.0f; a_0c.z = 0.0f;
+        b_18.x = 0.0f; b_18.y = 0.0f; b_18.z = 0.0f;
+        c_24.x = 0.0f; c_24.y = 0.0f; c_24.z = 0.0f;
+    }
+};
+
 
 
 // 0x46AE40 — set the group's world id (+0xC4); 0x5E5CF0 hands out ids.
@@ -269,6 +329,176 @@ int C_vt620A64::SetIds_46B1B0(int* ids, int n)
 }
 #pragma function(memcpy)
 
+// 0x46B230 — replace id in the +0xE4 list with -1.
+MATCH_FUNC(0x46B230)
+int C_vt620A64::Drop_46B230(int id)
+{
+    for (int i = 0; i < count_E4; i++) {
+        if (ids_E4[i] == id) {
+            ids_E4[i] = -1;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+class T48F970 { public: int M_48F970(); };
+MATCH_FUNC(0x46BB90)
+int C_vt620A64::M_46BB90()
+{
+    return ((T48F970*)g_6645c4->field_41c->players_4c[field_C8])->M_48F970();
+}
+
+#ifndef MATCHED_NATIVE
+// 0x46BBB0 — push the current waypoint onto the +0x130 path when slot
+// +0x94(0) holds, refresh (0x488900) and raise mask bit 1 of +0xFC once
+// slot +0x94(1) stops holding.
+MATCH_FUNC(0x46BBB0)
+void C_vt620A64::M_46BBB0()
+{
+    if (Check_94(0) == 1)
+        path_130.Push_469870((int)this, (Vector3*)&pos_34, (Vector3*)&vec_40,
+                             (Vector3*)&vec_4c, (Vector3*)&vec_58);
+    int r = Check_94(1);
+    M_488900();
+    if (r == 1 && !Check_94(1))
+        flags_FC |= g_620958[1];
+}
+#endif
+
+// 0x46BE70 — remove member id: clear the unit's +0x78 group link, close the
+// id / record gap, reset the last record, drop it from its rank group and
+// raise mask bit 1 of +0xFC.
+MATCH_FUNC(0x46BE70)
+int C_vt620A64::Remove_46BE70(int id)
+{
+    int i = Index_472440(id);
+    if (i == -1)
+        return 0;
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (u && u->field_78 == id_C4)
+        u->field_78 = -1;
+    for (int j = i; j < count_D0 - 1; j++) {
+        ids_D8[j] = ids_D8[j + 1];
+        recs_DC[j] = recs_DC[j + 1];
+    }
+    ids_D8[count_D0 - 1] = -1;
+    recs_DC[count_D0 - 1].Reset();
+    count_D0--;
+    ranks_174.Remove_46A3D0((int)this, id);
+    flags_FC |= g_620958[1];
+    return 1;
+}
+
+extern unsigned int g_62096c;
+// 0x46BF90 — disband: unlink every member (+0x78), stop the ones that may
+// rejoin (0x46C4B0), drop them from the rank groups, clear the id / record
+// arrays and raise mask bits 1 and 0x62096C of +0xFC.
+MATCH_FUNC(0x46BF90)
+void C_vt620A64::M_46BF90()
+{
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u && u->field_78 == id_C4) {
+            u->field_78 = -1;
+            if (u->Moving_48F7F0() == 1 && CanJoin_46C4B0(ids_D8[i]) == 1) {
+                u->Stop_48F830();
+                u->M_4921F0();
+            }
+        }
+        ranks_174.Remove_46A3D0((int)this, ids_D8[i]);
+        ids_D8[i] = -1;
+        recs_DC[i].Reset();
+    }
+    count_D0 = 0;
+    { unsigned* p = &flags_FC; *p |= g_620958[1]; }
+    flags_FC |= g_62096c;
+}
+
+MATCH_FUNC(0x46C0C0)
+int C_vt620A64::Has_46C0C0(int id)
+{
+    return Index_472440(id) != -1;
+}
+
+// 0x46C0E0 — the unit's formation slot has +0x2C == 3.
+MATCH_FUNC(0x46C0E0)
+int C_vt620A64::SlotIs3_46C0E0(int id)
+{
+    if (!form_F0)
+        return 0;
+    int i = form_F0->Find_465BB0(id);
+    if (i == -1)
+        return 0;
+    if (!form_F0->slots_0c)
+        return 0;
+    return form_F0->slots_0c[i].field_2c == 3;
+}
+
+// 0x46C130 — 0 when a member's master type is not one of 4, 0x3A, 0x15, 2,
+// 0x14, 0x16, 0x35.
+struct TUGMasterType {
+    char pad_00[0x16];
+    short type_16;                // +0x16
+};
+MATCH_FUNC(0x46C130)
+int C_vt620A64::AllMovable_46C130()
+{
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u) {
+            short t = ((TUGMasterType*)u->field_08)->type_16;
+            if (t != 4 && t != 0x3a && t != 0x15 && t != 2 && t != 0x14 && t != 0x16 && t != 0x35)
+                return 0;
+        }
+    }
+    return 1;
+}
+
+class T5BF820 { public: int Id_5BF820(); };
+MATCH_FUNC(0x46C4B0)
+int C_vt620A64::CanJoin_46C4B0(int id)
+{
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (!u)
+        return 0;
+    int k = u->M_408B90();
+    if (k != 0 && k != 1 && k != 2 && k != 0xd && k != 3 && k != 0xe)
+        return 0;
+    if (u->AI_52BDA0() && ((T5BF820*)u->AI_52BDA0())->Id_5BF820() != -1)
+        return 0;
+    return 1;
+}
+
+MATCH_FUNC(0x46C530)
+int C_vt620A64::RecId_46C530(int id)
+{
+    int i = Index_472440(id);
+    if (i == -1)
+        return 0;
+    return *(int*)((char*)recs_DC + 48 * i);
+}
+
+MATCH_FUNC(0x46C690)
+int C_vt620A64::RecField8_46C690(int id)
+{
+    int i = Index_472440(id);
+    if (i == -1)
+        return -1;
+    return *(int*)((char*)recs_DC + 48 * i + 8);
+}
+
+// 0x46C6C0 — the member's record +0x0C position (garbage when not a member).
+MATCH_FUNC(0x46C6C0)
+Vector3 C_vt620A64::RecPos_46C6C0(int id)
+{
+    Vector3 v;
+    int i = Index_472440(id);
+    if (i == -1)
+        return v;
+    return *(Vector3*)((char*)recs_DC + 48 * i + 12);
+}
+
 // 0x46C730 / 0x46C750 — clear / bump the +0x1C counter of the per-unit
 // 0x30-byte record `i` (+0xDC); -1 is ignored.
 MATCH_FUNC(0x46C730)
@@ -293,6 +523,28 @@ int* C_vt620A64::Count_46C750(int i)
     return result;
 }
 
+// 0x46C910 — adopt a stance (1/2 reset via 0x46C950).
+MATCH_FUNC(0x46C910)
+void C_vt620A64::M_46C910(int stance)
+{
+    if (stance == 2 || stance == 1) {
+        M_46C950();
+        return;
+    }
+    field_F8 = stance;
+    M_46C980(stance);
+    M_46AED0(1, stance);
+}
+
+MATCH_FUNC(0x46C950)
+void C_vt620A64::M_46C950()
+{
+    field_F4 = 0;
+    field_F8 = 0;
+    M_46C980(-1);
+    M_46AED0(1, field_F8);
+}
+
 // 0x46CDF0 — formation type of the current layout (+0xF0), -1 without one.
 MATCH_FUNC(0x46CDF0)
 int C_vt620A64::FormType_46CDF0()
@@ -303,29 +555,6 @@ int C_vt620A64::FormType_46CDF0()
     return -1;
 }
 #pragma function(memcpy)
-
-struct TUGVec {
-    float x, y, z;
-    TUGVec() { x = 0.0f; y = 0.0f; z = 0.0f; }
-};
-struct TUGRec {
-    int id_00;
-    int field_04;
-    int field_08;
-    TUGVec a_0c;
-    Vector3 b_18;
-    TUGVec c_24;
-    TUGRec() { Reset(); }
-    void Reset()
-    {
-        id_00 = 0;
-        field_04 = -1;
-        field_08 = -1;
-        a_0c.x = 0.0f; a_0c.y = 0.0f; a_0c.z = 0.0f;
-        b_18.x = 0.0f; b_18.y = 0.0f; b_18.z = 0.0f;
-        c_24.x = 0.0f; c_24.y = 0.0f; c_24.z = 0.0f;
-    }
-};
 
 extern unsigned int g_620960;
 extern unsigned int g_62096c;
@@ -428,6 +657,250 @@ extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, 
                               int a12, int a13);
 extern int g_66c9b8[2];
 
+// Inline point zero: its boundary sets the original's store schedule
+// (0x46E1B0, 0x46E620).
+struct TUGPoint {
+    float x, y, z;
+    void Zero() { x = 0; y = 0; z = 0; }
+    void Set(const Vector3& v) { x = v.x; y = v.y; z = v.z; }
+};
+
+// 0x46E1B0 — drop the target, reset the per-unit state and append the
+// waypoint (x, +0x10C, z) to the +0x330 list (growing it 5, then x2).
+struct TUGWay {
+    float x;
+    int y;
+    float z;
+};
+MATCH_FUNC(0x46E1B0)
+int C_vt620A64::AddWaypoint_46E1B0(float x, float z)
+{
+    field_350 = -1;
+    target_34C = -1;
+    ((TUGPoint*)pos_354)->Zero();
+    range_360 = 0;
+    field_364 = 0;
+    M_472970(-1);
+    FillInf_472A70();
+    if (count_334 >= cap_338 || cap_338 == 0) {
+        if (cap_338 == 0 && !Grow_472700(5))
+            return 0;
+        if (!Grow_472700(cap_338 * 2))
+            return 0;
+    }
+    ((TUGWay*)arr_330)[count_334].x = x;
+    ((TUGWay*)arr_330)[count_334].y = field_10C;
+    ((TUGWay*)arr_330)[count_334].z = z;
+    count_334++;
+    return 1;
+}
+
+MATCH_FUNC(0x46E290)
+int C_vt620A64::Reset_46E290()
+{
+    Reset_471BE0();
+    M_472970(-1);
+    FillInf_472A70();
+    if (!field_F4) {
+        M_470D00();
+        M_46BF90();
+    }
+    return 1;
+}
+
+// 0x46E620 — drop the current target (+0x34C block), reset the per-unit
+// state, clear the +0x130 path, run 0x48A010(a), raise mask bit 1 of +0xFC
+// and restamp the formation.
+MATCH_FUNC(0x46E620)
+int C_vt620A64::M_46E620(int a)
+{
+    if (!form_F0 || !field_F4)
+        return 0;
+    field_350 = -1;
+    target_34C = -1;
+    ((TUGPoint*)pos_354)->Zero();
+    range_360 = 0;
+    field_364 = 0;
+    M_472970(-1);
+    FillInf_472A70();
+    M_470D00();
+    path_130.Clear_469AB0();
+    M_48A010(a);
+    { unsigned* p = &flags_FC; *p |= g_620958[1]; }
+    form_F0->SetStamp_468530(0);
+    return 1;
+}
+
+// 0x46E6D0 — take a new order: drop the target, reset the per-unit state,
+// lay out via 0x46DEF0, then aim at the target (its position, range + 2
+// and its master's footprint radius) or at the point (x, z) with range.
+// +0x34C target block (S46A650 layout).
+struct TUGTarget {
+    int target_00;
+    int field_04;
+    Vector3 pos_08;
+    float range_14;
+    float field_18;
+    void Reset()
+    {
+        field_04 = -1;
+        target_00 = -1;
+        pos_08.x = 0;
+        pos_08.y = 0;
+        pos_08.z = 0;
+        range_14 = 0;
+        field_18 = 0;
+    }
+};
+struct TUGMasterSize {
+    char pad_00[0x34];
+    float size_34;                // +0x34
+    float size_38;                // +0x38
+};
+MATCH_FUNC(0x46E6D0)
+int C_vt620A64::Order_46E6D0(int order, C_vt61CE24* target, float x, float z, float range)
+{
+    field_350 = -1;
+    target_34C = -1;
+    ((TUGPoint*)pos_354)->Zero();
+    range_360 = 0;
+    field_364 = 0;
+    M_472970(-1);
+    FillInf_472A70();
+    if (!M_46DEF0(target, x, z, range, 0))
+        return 0;
+    if (!target) {
+        ((TUGTarget*)&target_34C)->Reset();
+        pos_354[0] = x;
+        pos_354[2] = z;
+        range_360 = range;
+    } else {
+        TUGTarget* o = (TUGTarget*)&target_34C;
+        o->target_00 = target->field_04;
+        o->field_04 = 1;
+        o->pos_08 = target->CopyE4_407CB0();
+        o->range_14 = range + 2.0f;
+        TUGMasterSize* m = (TUGMasterSize*)target->field_08;
+        float b = m->size_38;
+        float a = m->size_34;
+        field_364 = (float)sqrt(a * a + b * b);
+    }
+    field_33C = order;
+    return 1;
+}
+
+// 0x46E810 — the group counts as idle for `mode`.
+MATCH_FUNC(0x46E810)
+int C_vt620A64::M_46E810(int mode)
+{
+    if ((flags_FC & g_62096c) > 0)
+        return 1;
+    if (field_33C == 1 && M_46E890() == 1)
+        return 1;
+    if (Done_488680() == 1 || ((S4886C0*)this)->M_4886C0() == 1)
+        return 0;
+    int o = field_33C;
+    if (o != -1) {
+        if (mode == 0)
+            return 0;
+        if (mode == 1 && o != 9)
+            return 0;
+    }
+    return 1;
+}
+
+struct TUG4887C0 {
+    char pad_00[0x20];
+    unsigned flags_20;            // +0x20
+};
+MATCH_FUNC(0x46E890)
+int C_vt620A64::M_46E890()
+{
+    TUG4887C0* p = M_4887C0();
+    if (p && (g_620958[0] & p->flags_20) > 0)
+        return 1;
+    return 0;
+}
+
+MATCH_FUNC(0x46F770)
+int C_vt620A64::M_46F770(int id)
+{
+    for (int i = 0; i < count_3A4; i++) {
+        if (ids_3A8[i] == id)
+            return 1;
+    }
+    return 0;
+}
+
+// 0x46FB80 — fire every +0x370 node whose time has come (0x2712 re-lays
+// the formation via 0x46E620) and free it.
+MATCH_FUNC(0x46FB80)
+void C_vt620A64::M_46FB80()
+{
+    if (count_394 <= 0)
+        return;
+    unsigned now = World()->world_time_10;
+    TUGNode* n = list_370.next_1c;
+    while (n != &list_370) {
+        if (n->time_18 > now) {
+            n = n->next_1c;
+            continue;
+        }
+        TUGNode* next = n->next_1c;
+        if (n->type_00 == 0x2712)
+            M_46E620(n->arg_08);
+        count_394--;
+        n->next_1c->prev_20 = n->prev_20;
+        n->prev_20->next_1c = n->next_1c;
+        sub_5F90B0(n);
+        n = next;
+    }
+}
+
+// 0x470D00 — for every live member: unit slots +0xB0 and +0x258, then reset
+// its 0x30-byte record.
+MATCH_FUNC(0x470D00)
+void C_vt620A64::M_470D00()
+{
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u) {
+            u->M_4088A0();
+            u->Halt_48F170();
+            recs_DC[i].Reset();
+        }
+    }
+}
+
+#ifndef MATCHED_NATIVE
+// 0x46FDE0 — keep the current formation as the previous one (+0xEC, freeing
+// the old previous) and lay out a new one from the saved list L.
+MATCH_FUNC(0x46FDE0)
+void C_vt620A64::SetFormation_46FDE0(TFormSaved* L)
+{
+    if (!L)
+        return;
+    C_cluster_465B10* f = form_EC;
+    if (f) {
+        f->Clear_465B50();
+        sub_5F90B0(f);
+    }
+    form_EC = form_F0;
+    C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+    form_F0 = mem ? mem->Init_465B10() : 0;
+    if (!form_F0) {
+        f = form_EC;
+        if (f) {
+            f->Clear_465B50();
+            sub_5F90B0(f);
+        }
+        form_EC = 0;
+        return;
+    }
+    form_F0->Load_466730((TFormGroup*)this, L, (int)form_EC);
+}
+#endif
+
 // 0x470DA0 — idle/finish check: done when slot +0x94(1) reports done with
 // no +0xF4 pending order, or slot +0x78 reports done. Otherwise, unless +0xB4
 // is set or 0x4886C0 is busy, drop the order: re-lay the formation (0x472170
@@ -440,7 +913,7 @@ int C_vt620A64::M_470DA0(int* done)
         *done = 1;
         return 0;
     }
-    if (Done_78() == 1) {
+    if (Done_488680() == 1) {
         *done = 1;
         return 0;
     }
@@ -613,7 +1086,7 @@ int C_vt620A64::Step_470EA0(int* done)
             return 0;
         }
     }
-    if (Done_78() == 1)
+    if (Done_488680() == 1)
         *done = 1;
     else if (((S4886C0*)this)->M_4886C0() == 0)
         flags_FC |= g_620964;
@@ -648,7 +1121,7 @@ int C_vt620A64::Attack_471A90(int* done)
     C_vt61CE24* t = World()->GetObject_5EA420(target_34C);
     if (t != 0)
         best = ((T52B460Target*)t)->Method_52B510(*(int*)&pos_04[0], *(int*)&pos_04[2], 0);
-    if (Done_78() == 1 && (t == 0 || best > range_360)) {
+    if (Done_488680() == 1 && (t == 0 || best > range_360)) {
         *done = 1;
         return 0;
     }
@@ -670,6 +1143,21 @@ int C_vt620A64::Attack_471A90(int* done)
     unsigned* pf = &flags_FC;
     *pf &= ~g_620960;
     return field_F4 == 0;
+}
+
+// 0x471BE0 — slot +0x80, then clear the order/target block.
+MATCH_FUNC(0x471BE0)
+void C_vt620A64::Reset_471BE0()
+{
+    slot_32();
+    field_33C = -1;
+    field_350 = -1;
+    target_34C = -1;
+    pos_354[0] = 0;
+    pos_354[1] = 0;
+    pos_354[2] = 0;
+    range_360 = 0;
+    field_364 = 0;
 }
 
 // 0x471C30 — stop every unit of the +0xEC layout that the +0xF0 layout
@@ -861,6 +1349,17 @@ void C_vt620A64::M_472380(C_vt61CE24* target)
     }
 }
 
+// 0x472440 — index of member id, -1 when absent.
+MATCH_FUNC(0x472440)
+int C_vt620A64::Index_472440(int id)
+{
+    for (int i = 0; i < count_D0; i++) {
+        if (ids_D8[i] == id)
+            return i;
+    }
+    return -1;
+}
+
 // 0x472470 — grow the unit arrays (+0xD8 ids, +0xDC records, +0x3A0 floats)
 // to n entries. WIP: logic and the new[] ctor loop match; the two Reset loops
 // differ: orig keeps -1 in edx for +4/+8 in the copy-tail loop and bases the
@@ -964,35 +1463,65 @@ void C_vt620A64::RandTimer_472820()
     field_36C = (unsigned int)rand_5FCA45() % 750;
 }
 
-class Sd488330 {
-public:
-    Sd488330* D_488330(int flags);
+// 0x472840 — +0xB8 = the live member closest to the group centre +0x04.
+MATCH_FUNC(0x472840)
+void C_vt620A64::Nearest_472840()
+{
+    float best = 3.402823466e+38F;
+    nearest_B8 = 0;
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u) {
+            Vector3 d;
+            d = u->CopyE4_407CB0() - *(Vector3*)pos_04;
+            if (d.Magnitude() < best) {
+                nearest_B8 = u;
+                best = d.Magnitude();
+            }
+        }
+    }
+}
+
+// 0x472970 — collect the members whose master type is class 13 with id
+// 0x23/0x1A6/0x224 into g_66d4c0 (count g_66d4bc); unless the first one's
+// rank group state (+0x174, 0x46A4B0) vetoes it, run 0x46BE70 then
+// 0x46BCE0(id, a) on each.
+struct T472970Master {
+    char pad_00[0x10];
+    short id;                     // +0x10
+    char pad_12[4];
+    short cls;                    // +0x16
 };
-MATCH_FUNC(0x488330)
-Sd488330* Sd488330::D_488330(int flags)
+struct T472970Unit {
+    void* vt;
+    int id;                       // +0x04
+    T472970Master* master;        // +0x08
+};
+extern int g_66d4bc;
+MATCH_FUNC(0x472970)
+void C_vt620A64::M_472970(int a)
 {
-    ((Td488350*)this)->Other_488350();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
-MATCH_FUNC(0x4886C0)
-int S4886C0::M_4886C0()
-{    char* p = field_a8;
-    if (!p)
-        return 0;
-    int v = *(int*)(p + 0x1c);
-    if (v != 1 && v != 2)
-        return 0;
-    return 1;
-}
-
-MATCH_FUNC(0x4886F0)
-void C_vt620A64::M_4886F0()
-{
-    Vat_28(0);
-    Vat_4c(0);
+    int i;
+    g_66d4bc = 0;
+    for (i = 0; i < count_D0; i++) {
+        T472970Unit* u = (T472970Unit*)World()->GetObject_5EA420(ids_D8[i]);
+        if (u && u->master->cls == 13 &&
+            (u->master->id == 0x23 || u->master->id == 0x1a6 || u->master->id == 0x224))
+            g_66d4c0[g_66d4bc++] = u->id;
+    }
+    if (g_66d4bc == 0)
+        return;
+    C_cluster_469D80* e = ranks_174.GroupOf_46A4B0(g_66d4c0[0]);
+    if (e) {
+        if (e->field_8 == 0 && a != -1)
+            return;
+        if (e->field_8 == 3 && a == -1)
+            return;
+    }
+    for (i = 0; i < g_66d4bc; i++) {
+        Remove_46BE70(g_66d4c0[i]);
+        Add_46BCE0(g_66d4c0[i], a);
+    }
 }
 
 // Views of the +0xA8 order list (S4A6990 in ui/C_cluster_4A6990.cpp).
@@ -1018,6 +1547,90 @@ public:
     void M_4A6990();
     TUGOrderEnt* Cur_4A6A30();
 };
+
+class Sd488330 {
+public:
+    Sd488330* D_488330(int flags);
+};
+MATCH_FUNC(0x488330)
+Sd488330* Sd488330::D_488330(int flags)
+{
+    ((Td488350*)this)->Other_488350();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x488350 — vtable-0x6218FC destructor body: delete the +0xA8 order list.
+MATCH_FUNC(0x488350)
+void Td488350::Other_488350()
+{
+    TUGOrder* p = a8;
+    *(int*)this = 0x6218fc;
+    if (p)
+        delete p;
+}
+
+// 0x4885E0 — set the two radii (+0x94/+0x98) and the derived +0x9C
+// (2pi / (2pi * a / b)); 0 when either is zero.
+MATCH_FUNC(0x4885E0)
+int C_vt620A64::SetRadii_4885E0(float a, float b)
+{
+    if (a == 0.0f || b == 0.0f)
+        return 0;
+    field_94 = a;
+    field_98 = b;
+    field_9C = 6.2831855f / (a * 6.2831855f / b);
+    return 1;
+}
+
+// 0x488640 — +0xA0 = v, +0xA4 = 2pi / v (FLT_MAX when v is zero).
+MATCH_FUNC(0x488640)
+void C_vt620A64::SetPeriod_488640(float v)
+{
+    field_A0 = v;
+    if (v == 0.0f) {
+        field_A4 = 3.402823466e+38F;
+        return;
+    }
+    field_A4 = 6.2831855f / v;
+}
+
+// 0x488680 — slot +0x78: 1 while the +0x64 vector has a non-zero length.
+MATCH_FUNC(0x488680)
+int C_vt620A64::Done_488680()
+{
+    if (((Vector3*)&field_64)->Magnitude() > 0.0f)
+        return 1;
+    return 0;
+}
+
+MATCH_FUNC(0x4886C0)
+int S4886C0::M_4886C0()
+{    char* p = field_a8;
+    if (!p)
+        return 0;
+    int v = *(int*)(p + 0x1c);
+    if (v != 1 && v != 2)
+        return 0;
+    return 1;
+}
+
+MATCH_FUNC(0x4886F0)
+void C_vt620A64::M_4886F0()
+{
+    Vat_28(0);
+    Vat_4c(0);
+}
+
+// 0x488710 — slot +0x7C, then reset the head of the +0xA8 order list.
+MATCH_FUNC(0x488710)
+void C_vt620A64::M_488710()
+{
+    slot_31();
+    if (field_A8)
+        ((TUGOrder*)field_A8)->M_4A6990();
+}
 
 // 0x488730 — drop finished orders off the front of the +0xA8 list up to the
 // first kind-2 (or last) entry; a kind-2 head is re-armed (+0x18 = 1,
@@ -1052,6 +1665,22 @@ void C_vt620A64::M_488730()
     }
 }
 
+// 0x4887C0 — the current order's path: +0x10, else looked up by id +0x14.
+MATCH_FUNC(0x4887C0)
+TUG4887C0* C_vt620A64::M_4887C0()
+{
+    if (field_A8) {
+        TUGOrderEnt* e = ((TUGOrder*)field_A8)->Cur_4A6A30();
+        if (e) {
+            if (e->path_10)
+                return (TUG4887C0*)e->path_10;
+            if (e->path_id_14 != -1)
+                return (TUG4887C0*)World()->FindPath_5EACB0(e->path_id_14);
+        }
+    }
+    return 0;
+}
+
 // 0x488800 — the current order's path is finished: its step reached the last
 // node (path from +0x10, else looked up by id +0x14 in the world).
 MATCH_FUNC(0x488800)
@@ -1069,4 +1698,30 @@ int C_vt620A64::M_488800()
             return 0;
     }
     return e->step_18 >= ((TUGPathEnt*)path)->count_0c - 1;
+}
+
+// 0x488850 — per-tick motion: 0x488930, integrate the +0x6C rate by +0x78,
+// rotate by the three rates (+0x6C 0x489EF0, +0x64 0x489FB0, +0x68 0x489F50)
+// scaled by the frame time, then copy the 0x30-byte +0x34 block onto +0x04.
+struct TUG30 { int v[12]; };
+MATCH_FUNC(0x488850)
+int C_vt620A64::Tick_488850(int a, int b)
+{
+    M_488930(a, b);
+    *(float*)&field_64.c = Integrate_489EE0(*(float*)&field_64.c, *(float*)&field_70.c,
+                                            World()->DeltaSec_5EB2F0(), pos_04);
+    RotA_489EF0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.c);
+    RotB_489FB0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.a);
+    RotC_489F50(World()->DeltaSec_5EB2F0() * *(float*)&field_64.b);
+    *(TUG30*)pos_04 = *(TUG30*)&pos_34;
+    return 1;
+}
+
+// 0x488900 — slot +0x98(0, 0); when slot +0x94(1) reports 1, +0x98(1, 0).
+MATCH_FUNC(0x488900)
+void C_vt620A64::M_488900()
+{
+    Set_98(0, 0);
+    if (Check_94(1) == 1)
+        Set_98(1, 0);
 }

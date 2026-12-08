@@ -6,14 +6,14 @@
 
 class C_cluster_473D40 {
 public:
-    void method_000();  // sub_473D40 [lifted]
-    void method_001();  // sub_4748B0 [lifted]
-    void method_002();  // sub_474E00 [lifted]
-    void method_003();  // sub_4767E0 [lifted]
-    void method_004();  // sub_476C20 [lifted]
-    void method_005();  // sub_477380 [lifted]
-    void method_006();  // sub_477E20 [lifted]
-    void method_007();  // sub_596220 [lifted]
-    void method_008();  // sub_597AB0 [lifted]
-    void method_009();  // sub_599030 [lifted]
+    void method_000();  // sub_473D40 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_001();  // sub_4748B0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_002();  // sub_474E00 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_003();  // sub_4767E0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_004();  // sub_476C20 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_005();  // sub_477380 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_006();  // sub_477E20 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_007();  // sub_596220 [matched] — Source/sim/C_vt62B0A8.cpp
+    void method_008();  // sub_597AB0 [matched] — Source/sim/C_vt62B198.cpp
+    void method_009();  // sub_599030 [matched] — Source/sim/C_vt62B224.cpp
 };

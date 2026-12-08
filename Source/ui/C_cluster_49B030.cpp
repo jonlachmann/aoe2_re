@@ -70,7 +70,11 @@ public:
     TPtListC0* array_c4;                  // +0xC4
     char pad_c8[0xd8 - 0xc8];
 };
+#ifdef MATCHED_NATIVE
+// Under VC6 the dtor must stay undefined in this TU: a local definition made
+// the 0x494570 delete[] iterator push a null dtor.
 TPtListC0::~TPtListC0() { M_4A6ED0(); }
+#endif
 
 
 struct TObTile {                          // 28-byte map tile record
@@ -183,6 +187,7 @@ struct TObUnit {
     float y_3C;                           // +0x3C
     char pad_40[0x50 - 0x40];
     TObNode* node_50;                     // +0x50
+    TObNode* node_54;                     // +0x54 second node chain (0x49C1D0)
 };
 
 typedef void (__cdecl* TObCallback)(int ctx, int x0, int y0, int x1, int y1);
@@ -269,6 +274,7 @@ public:
     }
     char Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, TObUnit* u);
     char Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u);
+    char UnlinkAll_49C1D0(TObUnit* u);
     void Unlink_49C210(TObNode* p);
     void SetSkip_49C270(unsigned char on, int* skip, int count);
     char Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids);
@@ -278,15 +284,135 @@ public:
     char CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
 };
 
+#ifndef MATCHED_NATIVE
+// 0x494320 / 0x494390 / 0x494400 — the 0xD8-byte path-finder helper
+// (TObHelper, = Path_496480_Sys) constructor, destructor and reset. The
+// members with ctors/dtors are spelled out so VC6 emits the same EH states:
+// the two 0xC-byte S497D80 records at +0x64 (vector iterators 0x5FCE66 /
+// 0x5FCEE8) and the inline 0xC-byte node vector at +0x7C. One view class per
+// ctor/dtor (suffix naming), sharing TOBHELPER_FIELDS. The reset clears the
+// counters, ignore list, hit list and bounds (-1 at +0xB0..+0xBC), the two
+// open-list sentinel links, sets the iteration cap through the folded
+// +0x10 setter 0x43A0A0 and allocates the two TPtList[4] arrays at
+// +0xC0/+0xC4 (default-ctor closure 0x494560, dtor 0x4A6ED0).
+class TObRec64 {                  // S497D80: ctor 0x497D80, dtor 0x497D90
+public:
+    TObRec64();
+    ~TObRec64();
+    void* p_00;
+    int f_04;
+    int f_08;
+};
+class TObVecP7C {                 // inline-constructed 0xC-byte vector at +0x7C
+public:
+    void* p_00;
+    int f_04;
+    int f_08;
+    TObVecP7C() : p_00(0), f_04(0), f_08(0) {}
+    ~TObVecP7C() { if (p_00) sub_5F90B0(p_00); }
+};
+class TPtListArrC0 : public TPtList_4A6E60 {
+public:
+    TPtListArrC0(int a1 = -1) : TPtList_4A6E60(a1) {}
+    ~TPtListArrC0();
+};
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+class TObHelperData {
+public:
+    TOBHELPER_FIELDS
+    void Init_494400();
+    void SetInt_43A0A0(int v);
+};
+class TObHelper_494320 {
+public:
+    TOBHELPER_FIELDS
+    TObHelper_494320(void* owner);
+    void Init_494400();
+};
+class TObHelper_494390 {
+public:
+    TOBHELPER_FIELDS
+    ~TObHelper_494390();
+    void Init_494400();
+    void M_494570();
+};
+MATCH_FUNC(0x494320)
+TObHelper_494320::TObHelper_494320(void* owner)
+{
+    Init_494400();
+    owner_00 = owner;
+}
+
+MATCH_FUNC(0x494390)
+TObHelper_494390::~TObHelper_494390()
+{
+    M_494570();
+    Init_494400();
+}
+
+MATCH_FUNC(0x494400)
+void TObHelperData::Init_494400()
+{
+    f_04 = 0;
+    f_08 = 0;
+    f_0c = 0;
+    f_a4 = 0;
+    f_a8 = 0;
+    f_ac = 0;
+    f_9c = 0;
+    f_a0 = 0;
+    f_98 = 0;
+    f_88 = 0;
+    f_8c = 0;
+    f_90 = 0;
+    f_94 = 0;
+    f_b0 = -1;
+    f_b4 = -1;
+    f_b8 = -1;
+    f_bc = -1;
+    f_cc = 0;
+    f_c8 = 0;
+    f_d4 = 0;
+    f_d0 = 0;
+    f_1c = 0;
+    f_24 = 0;
+    f_20 = 0;
+    f_44 = 0;
+    f_4c = 0;
+    f_48 = 0;
+    SetInt_43A0A0(0x40);
+    c0 = new TPtListArrC0[4];
+    c4 = new TPtListArrC0[4];
+}
+#endif
+
 // 0x49AFB0 — constructor: filter -2, clear the scratch buffer pointers, reset,
 // and open c:\aoeobmanager.txt when LOGOBMANAGER is on the command line.
-// 0x494570 — WIP: ours 272 vs original 259; element loop, frees and zeros align
-// exactly; remaining diff is the two delete[] blocks: original pushes the dtor
-// pointer (reloc) and stores +0xC0/+0xC4 to zero BEFORE loading the next field,
-// ours pushes 0 and schedules the store after the next load (jump target 0x99
-// vs 0x9F). Derived TPtListC0 real-dtor wrapper did not change the pushed arg;
-// tried local element pointer (fixed the loop/ebp shape) and source reorder.
-WIP_FUNC(0x494570)
+// 0x494570 — release the obstacle polygons and scratch buffers: free every
+// +0x0C obstacle, the pointer array, +0xAC/+0x98, delete[] the two TPtList
+// arrays (zeroed inside their guards), free +0x94 and clear the ignore list
+// inside its guard, then reset through 0x494680. Matched once the zeroing
+// stores moved inside the guards and ~TPtListC0 stayed undefined in the TU.
+MATCH_FUNC(0x494570)
 void TObHelper::M_494570()
 {
     int i = 0;
@@ -307,18 +433,21 @@ void TObHelper::M_494570()
         sub_5F90B0(field_ac);
     if (field_98)
         sub_5F90B0(field_98);
-    if (array_c0)
+    if (array_c0) {
         delete[] array_c0;
-    array_c0 = 0;
-    if (array_c4)
+        array_c0 = 0;
+    }
+    if (array_c4) {
         delete[] array_c4;
-    array_c4 = 0;
-    if (field_94)
+        array_c4 = 0;
+    }
+    if (field_94) {
         sub_5F90B0(field_94);
-    field_94 = 0;
-    byte_88 = 0;
-    field_8c = 0;
-    field_90 = 0;
+        field_94 = 0;
+        byte_88 = 0;
+        field_8c = 0;
+        field_90 = 0;
+    }
     M_494680();
 }
 
@@ -876,6 +1005,24 @@ void C_cluster_49B030::Set_49C1B0(void* cb, void* ctx)
     cbCtx_1F4 = (int)ctx;
 }
 
+// 0x49C1D0 — unlink every node of the unit's +0x54 chain.
+MATCH_FUNC(0x49C1D0)
+char C_cluster_49B030::UnlinkAll_49C1D0(TObUnit* u)
+{
+    TObNode* p = u->node_54;
+    if (p) {
+        do {
+            TObNode* next = p->next_C;
+            Unlink_49C210(p);
+            p = next;
+        } while (p);
+        u->node_54 = p;
+        return 1;
+    }
+    u->node_54 = 0;
+    return 1;
+}
+
 // 0x49C210 — unlink a node from its cell (swap-with-last), drop the 0xED
 // count, and return it to the pool.
 MATCH_FUNC(0x49C210)
@@ -1222,6 +1369,25 @@ char S49D460::Any_49C760(int row, int a2, int* ids, int nids)
     (void)row; (void)a2; (void)ids; (void)nids;
     return 0;
 #endif
+}
+
+// 0x49CEE0 — intersection of the line (x1,y1)-(x2,y2) with the line
+// (x3,y3)-(x4,y4), written to *ox/*oy (no parallel check).
+// WIP: only the tail: orig reloads dx12/dy12 (fld mem; fmul st(1)) keeping t
+// to a final fstp st(0); ours copies t (fld st(0); fmul mem). Reusing x4/y4
+// for dx12/dy12 fixes the tail but breaks the denominator; operand/addition
+// orders tried.
+WIP_FUNC(0x49CEE0)
+void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
+                              float x3, float y3, float x4, float y4, float* ox, float* oy)
+{
+    float dx34 = x4 - x3;
+    float dy34 = y4 - y3;
+    float dx12 = x2 - x1;
+    float dy12 = y2 - y1;
+    float t = ((y1 - y3) * dx34 - (x1 - x3) * dy34) / (dx12 * dy34 - dy12 * dx34);
+    *ox = dx12 * t + x1;
+    *oy = dy12 * t + y1;
 }
 
 // 0x49CF60 — grid pick: sets the global pick rect (0x66E820..0x66E83C) from

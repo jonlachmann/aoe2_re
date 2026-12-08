@@ -87,7 +87,9 @@ public:
     char field_1A4;               // +0x1A4
     char pad_1A5[3];
     int field_1A8;                // +0x1A8
-    char pad_1AC[0x1BC - 0x1AC];
+    char pad_1AC[0x1B4 - 0x1AC];
+    char field_1B4;               // +0x1B4 (0x52F300)
+    char pad_1B5[0x1BC - 0x1B5];
     class T406170* field_1BC;     // +0x1BC
     int field_1C0;                // +0x1C0
     int field_1c4;                // +0x1C4 footprint blocked
@@ -117,7 +119,25 @@ public:
     unsigned char field_249;      // +0x249
     char pad_24A[0x251 - 0x24A];
     unsigned char field_251;      // +0x251
+    char pad_252[0x254 - 0x252];
+    int field_254;                // +0x254 (cleared by 0x52DB60)
 
+    int M_536CA0();
+    int M_537090(int a1);
+    void M_537290(float* acc, float v);
+    void M_5372E0(float* acc, float v);
+    void M_52DB60();
+    void M_52F300();
+    short M_52F7A0();
+    void M_531770();
+    char M_532C10(class T532C10Proto* p, float x, float y, float* ox, float* oy);
+    bool M_5353E0();
+    void M_535440(C_vt627428* o, int a2);
+    void M_535480();
+    bool Less_52AE20();
+    void Base_408030();
+    void Base_434BC0();
+    void Base_435A50(C_vt627428* o, int a2);
     void Vt_527A10(int a1, int a2, int a3);
     void Vt_527A90(int a1, int a2, int a3);
     int Get_52CB50();

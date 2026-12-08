@@ -1,6 +1,7 @@
 #include "C_vt6244B8.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"   // g_664520
+#include "ui/C_cluster_49F630.hpp"
 #include <string.h>
 
 extern "C" void __cdecl sub_5F90B0(void* p);                // free
@@ -234,6 +235,27 @@ Sd4D5890* Sd4D5890::D_4D5890(int flags)
     return this;
 }
 
+// 0x4D58B0 — forget the child panels (the ctor's failure path) and restore
+// the app's saved +0x9BE value.
+MATCH_FUNC(0x4D58B0)
+void C_vt6244B8::Reset_4D58B0()
+{
+    field_7e4 = 0;
+    field_7f8 = 0;
+    field_7fc = 0;
+    field_800 = 0;
+    field_814 = 0;
+    field_818 = 0;
+    field_81c = 0;
+    field_820 = 0;
+    field_824 = 0;
+    field_828 = 0;
+    field_82c = 0;
+    field_830 = 0;
+    field_834 = 0;
+    g_6645c4->Set9BE_421C20(g_6645c4->Get_422320());
+}
+
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D5920)
 C_vt6244B8_4D5920::~C_vt6244B8_4D5920()
@@ -250,6 +272,72 @@ C_vt6244B8_4D5920::~C_vt6244B8_4D5920()
     Destroy_4A2120(&field_828);
     Destroy_4A2120(&field_82c);
     Destroy_4A2120(&field_830);
+}
+#endif
+
+// 0x4D5A10 — slot +0x4C idle: fill both lists once (focus the player list),
+// keep the app active, then the panel base tick.
+MATCH_FUNC(0x4D5A10)
+int C_vt6244B8::Idle_4D5A10()
+{
+    if (!field_834)
+    {
+        FillPlayers_4D5C20();
+        FillCampaigns_4D5D40();
+        SetCurrChild_4A1DD0(field_7fc);
+        field_834 = 1;
+    }
+    if (field_834 && !g_6645c4->field_200)
+        g_6645c4->Hook_421EC0();
+    return M_4A1160();
+}
+
+// 0x4D5A70 — slot +0xC4 child notify: OK starts the campaign, Cancel builds
+// the main menu (0x4EB4B0), the extra button quits, a player pick refills the
+// campaigns and a campaign double click presses OK.
+class T4D5A70Menu {
+public:
+    T4D5A70Menu();                // 0x4EB4B0
+    char pad_00[0xd2c];
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D5A70)
+int C_vt6244B8::Notify_4D5A70(C_vt621F6C* who, int code, int a3, int a4)
+{
+    if (who && field_834)
+    {
+        if (who == field_828 && code == 1)
+        {
+            Start_4D5E00();
+            return 1;
+        }
+        if (who == field_82c && code == 1)
+        {
+            g_6645c4->Hook_421E60();
+            new T4D5A70Menu;
+            g_66EA48.M_49F770("Main Menu", 0);
+            g_66EA48.M_49F960("Campaign Selection Screen");
+            return 1;
+        }
+        if (who == field_830 && code == 1)
+        {
+            g_6645c4->M_41F5F0();
+            return 1;
+        }
+        if (who == field_7fc && code == 1)
+        {
+            T6244B8Prof* prof = PROF6244B8;
+            prof->M_464DB0(field_7fc->M_4BD5A0());
+            FillCampaigns_4D5D40();
+            return 1;
+        }
+        if (who == field_818 && code == 3)
+        {
+            slot_49(field_828, 1, 0, 0);
+            return 1;
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 #endif
 

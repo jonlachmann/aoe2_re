@@ -53,6 +53,7 @@ public:
     void M_4BF670(void* a1, void* a2, void* a3, void* a4);
     C_cluster_4BF6B0* D_4BF280(int flags);
     void D_4BF2A0();
+    char Run_4BF310();
     char AddChild_4BF410(void* obj);
     char Remove_4BF450(void* obj);
     void InitGrid_4BF4B0();

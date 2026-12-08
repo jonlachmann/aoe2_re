@@ -18,6 +18,29 @@ C_vt61D460* C_vt61D460::Init_40CA70(int a1, int a2)
     return this;
 }
 
+// 0x40CBA0 — destructor body: vtable 0x61D460, drop the player, then the AI
+// module base destructor 0x4114F0.
+MATCH_FUNC(0x40CBA0)
+void C_vt61D460::Dtor_40CBA0()
+{
+    this->vtbl_00 = (void*)0x61d460;
+    this->player_f0 = 0;
+    Dtor_4114F0();
+}
+
+// 0x40CC70 — slot +0x3C: write the ten +0xF4 / +0x11C / +0x144 entries.
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+MATCH_FUNC(0x40CC70)
+int C_vt61D460::Save_40CC70(int fd)
+{
+    for (int i = 0; i < 10; i++) {
+        sub_4BEBD0(fd, &this->field_f4[i], 4);
+        sub_4BEBD0(fd, &this->field_11c[i], 4);
+        sub_4BEBD0(fd, &this->field_144[i], 1);
+    }
+    return 1;
+}
+
 MATCH_FUNC(0x40CCC0)
 int C_vt61D460::Get_40CCC0(int p, int kind)
 {
@@ -122,6 +145,17 @@ int S40CFB0Indexed::Set_40CFB0(int index, unsigned char value)
     return result;
 }
 
+// 0x40CFE0 — 0x40D030 with the player's +0x48 values 0x7C, 0x80, 0xBC, 0xC3.
+// WIP: the original also spills the player pointer into a dead stack slot
+// (push ecx / mov [esp+0xc], eax); ours keeps it in esi only. Tried a copy
+// local, named arg locals, inline accessor/helper.
+WIP_FUNC(0x40CFE0)
+int C_vt61D460::M_40CFE0()
+{
+    T61D460Player* p = this->player_f0;
+    return M_40D030(p->V_48(0x7c), p->V_48(0x80), p->V_48(0xbc), p->V_48(0xc3));
+}
+
 MATCH_FUNC(0x40D030)
 int C_vt61D460::M_40D030(int a1, int a2, int a3, int a4)
 {
@@ -181,6 +215,19 @@ int C_vt61D460::M_40D160(int a1, int a2)
     return bestIdx;
 }
 
+// 0x40D230 — player p (1..count, not this player) has stance 3 in +0xD4.
+MATCH_FUNC(0x40D230)
+int C_vt61D460::M_40D230(int p)
+{
+    if (p > 0)
+    {
+        W61D460* w = this->player_f0->world_f0;
+        if (p <= w->scen_8c->count_48 && p != w->field_9c && w->field_d4[p] == 3)
+            return 1;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x40D280)
 int C_vt61D460::M_40D280(int p)
 {
@@ -201,5 +248,29 @@ int C_vt61D460::M_40D2D0(int p)
         return 1;
     if (p > 0 && p <= w->scen_8c->count_48 && w->field_d4[p] == 0)
         return 1;
+    return 0;
+}
+
+// 0x40D320 — player record p (1..count-1) answers its slot +0x1C for this
+// player's number.
+class V40D320Rec {
+public:
+    virtual void r_0(); virtual void r_1(); virtual void r_2(); virtual void r_3();
+    virtual void r_4(); virtual void r_5(); virtual void r_6();
+    virtual int V_1C(int player);  // +0x1C
+};
+MATCH_FUNC(0x40D320)
+int C_vt61D460::M_40D320(int p)
+{
+    if (p > 0)
+    {
+        W61D460* w = this->player_f0->world_f0;
+        if (p < w->scen_8c->count_48)
+        {
+            V40D320Rec* r = (V40D320Rec*)w->scen_8c->players_4c[p];
+            if (r && r->V_1C(w->field_9c))
+                return 1;
+        }
+    }
     return 0;
 }

@@ -54,6 +54,8 @@ public:
     int count_08;                 // +0x08
     T62094CTechTree* Init_462500(int fd);
     T62094CTechTree* Init_462670(char* name);
+    void Dtor_462850();
+    void Save_4628C0(int fd);
     void Apply_4629C0(short id, T4629C0Player* p);
     T4629C0Tech* Get_462B20(short id);
 };
@@ -169,6 +171,49 @@ T62094CTechTree* T62094CTechTree::Init_462670(char* name)
         techs_04 = 0;
     }
     return this;
+}
+
+// 0x462850 — destructor body: free every tech's effect list, then the tech
+// array.
+MATCH_FUNC(0x462850)
+void T62094CTechTree::Dtor_462850()
+{
+#ifndef MATCHED_NATIVE
+    *(int*)&vtbl = 0x62094c;
+#endif
+    for (short i = 0; i < count_08; i++) {
+        if (techs_04[i].effects_28)
+            sub_5F90B0(techs_04[i].effects_28);
+        techs_04[i].effects_28 = 0;
+    }
+    if (techs_04) {
+        sub_5F90B0(techs_04);
+        techs_04 = 0;
+    }
+    count_08 = 0;
+}
+
+// 0x4628C0 — write the tech count and each tech's name (sic: always tech
+// 0's, as 0x462500 reads it), effect count and effects.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x4628C0)
+void T62094CTechTree::Save_4628C0(int fd)
+{
+    sub_4BEBD0(fd, &count_08, 4);
+    for (int i = 0; i < count_08; i++) {
+        T4629C0Tech* base = techs_04;
+        sub_4BEBD0(fd, base->name_02, 0x1f);
+        T4629C0Tech* t = &base[i];
+        sub_4BEBD0(fd, &t->effect_count_24, 2);
+        for (int j = 0; j < t->effect_count_24; j++) {
+            T4629C0Effect* e = &t->effects_28[j];
+            sub_4BEBD0(fd, &e->type_00, 1);
+            sub_4BEBD0(fd, &e->a_02, 2);
+            sub_4BEBD0(fd, &e->b_04, 2);
+            sub_4BEBD0(fd, &e->c_06, 2);
+            sub_4BEBD0(fd, &e->v_08, 4);
+        }
+    }
 }
 
 // 0x4629C0 — apply every effect of tech id to player p.

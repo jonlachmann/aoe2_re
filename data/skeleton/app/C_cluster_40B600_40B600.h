@@ -7,6 +7,6 @@
 class C_cluster_40B600 {
 public:
     void method_000();  // sub_40B600 [matched] — Source/app/obj_misc.cpp
-    void method_001();  // sub_40C720 [lifted]
+    void method_001();  // sub_40C720 [matched] — Source/app/C_vt61D384.cpp
     void method_002();  // sub_40C770 [lifted]
 };

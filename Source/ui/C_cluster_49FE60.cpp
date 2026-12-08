@@ -22,6 +22,17 @@ void C_cluster_49F630::M_49FE60()
     }
 }
 
+// 0x49FE90 — give the +0xAC0 handle back through 0x5ED9D6 when held.
+MATCH_FUNC(0x49FE90)
+void C_cluster_49F630::M_49FE90()
+{
+    if (field_ac0 != 0 && field_ac4 == 0) {
+        sub_5ED9D6(g_664528, field_ac0);
+        field_ac0 = 0;
+        field_ac4 = 1;
+    }
+}
+
 MATCH_FUNC(0x5ED9D6)
 void T5ED9D6Thunk::M_5ED9D6()
 {

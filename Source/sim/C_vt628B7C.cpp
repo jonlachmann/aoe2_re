@@ -101,6 +101,27 @@ C_vt628B7C_546850::C_vt628B7C_546850(T546850Unit* unit, short type, int a3, char
 }
 #endif
 
+// 0x5469F0 — vtable +0x14 save: base 0x4098D0, then +0x40 (2) / +0x44 / +0x48.
+#include "sim/TActionView.hpp"
+#include "sim/Ta4098D0.hpp"
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+class C_vt628B7C_5469F0 : public TActView {
+public:
+    short f40;                    // +0x40
+    short pad_42;
+    int f44;                      // +0x44
+    int f48;                      // +0x48
+    void Save_5469F0(int file);
+};
+MATCH_FUNC(0x5469F0)
+void C_vt628B7C_5469F0::Save_5469F0(int file)
+{
+    ((Ta4098D0*)this)->Other_4098D0(file);
+    sub_4BEBD0(file, &f40, 2);
+    sub_4BEBD0(file, &f44, 4);
+    sub_4BEBD0(file, &f48, 4);
+}
+
 // 0x546A30 — slot 7 (sub-action finished): start making the type when it
 // exists and is affordable (state 6), else refund and stop (state 1).
 MATCH_FUNC(0x546A30)

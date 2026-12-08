@@ -83,6 +83,8 @@ public:
     unsigned char Get_5EC090(int byte_index, int row_index);
     TZoneMap* Match_5EC030(float* costs, int n);
     void Save_5EB6E0(int fd);
+    int FindAt_5EC0B0(int x, int y, int cx, int cy, float r, int* out);
+    int Find_5EC0F0(unsigned char zone, int x, int y, float r, int* out);
     int Count_5EC1F0(unsigned char zone);
     int Nearest_5EC270(int x, int y, int* out, int zone_a, int zone_b, int r);
 

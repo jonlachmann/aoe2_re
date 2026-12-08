@@ -643,6 +643,35 @@ char C_vt62D238::Init_5E3C00(void* f)
     return 1;
 }
 
+// 0x5E3D90 — slot +0xC0: init from the text file `name` (slot +0x00), then
+// slot +0xF4 with the same name. `dir` is unused.
+// Remaining diff: the original reloads `name` from its stack slot for both
+// uses; ours caches it in ebx (push/pop ebx, +7 bytes). Tried: early return,
+// permute.py --pragmas / --climb (no gain).
+class V5E3D90 {
+public:
+    virtual char Init_000(void* f);                  // +0x00
+#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10) V4(11) V4(12) V4(13) V4(14)
+#undef V4
+    virtual void Save_0f4(char* name);               // +0xF4 (0x5E7250)
+    virtual void Save_0f8(int fd);                   // +0xF8 (0x5E7060)
+    char Load_5E3D90(char* dir, char* name);
+    void Save_5E7250(char* name);
+};
+WIP_FUNC(0x5E3D90)
+char V5E3D90::Load_5E3D90(char* dir, char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f) {
+        Init_000(f);
+        fclose_5FCD00(f);
+        Save_0f4(name);
+        return 1;
+    }
+    return 0;
+}
+
 // 0x5E3DE0 — slot +0x30: flag 0 entries are base entries (0x497E90), then
 // their slot +0x04 load with the sprite and sound tables.
 MATCH_FUNC(0x5E3DE0)
@@ -1761,6 +1790,20 @@ void C_vt62D238::Save_5E7060(int fd)
     sub_4BEBD0(fd, &entry_count_50, 2);
     for (i = 0; i < entry_count_50; i++)
         entries_54[i]->Save_014(fd);
+}
+
+extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);   // _open
+extern void __cdecl sub_4BE860(int fd);                          // _close
+
+// 0x5E7250 — slot +0xF4: create `name` and write the world through slot +0xF8.
+MATCH_FUNC(0x5E7250)
+void V5E3D90::Save_5E7250(char* name)
+{
+    int fd = sub_4BE7E0(name, 0x8309, 0x180);
+    if (fd != -1) {
+        Save_0f8(fd);
+        sub_4BE860(fd);
+    }
 }
 
 // 0x5EA1F0 — pick the player whose byte +0xA0 equals id: the first one when

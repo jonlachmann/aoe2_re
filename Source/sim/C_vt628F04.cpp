@@ -208,6 +208,49 @@ void C_vt628F04::M_548840(unsigned char v)
         Vat_5C(3);
 }
 
+// 0x548FF0 — vtable +0x30: go to the point (x, y, z): drop the target, code 0xB.
+#include "sim/TActionView.hpp"
+class C_vt628F04_548FF0 : public TActView {
+public:
+    int M_548FF0(TActUnit* t, float x, float y, float z);
+};
+MATCH_FUNC(0x548FF0)
+int C_vt628F04_548FF0::M_548FF0(TActUnit* t, float x, float y, float z)
+{
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xb);
+    return 1;
+}
+
+// 0x549260 — vtable +0x54: on a new target release the tracked one (its
+// +0x194 count, +0x44 flag), then 0x409AD0.
+#include "sim/TActionView.hpp"
+struct O549260 { char pad_00[0x194]; unsigned char b194; };
+class C_vt628F04_549260 : public TActView {
+public:
+    int f40;                      // +0x40
+    int f44;                      // +0x44
+    O549260* Target_53E790();
+    void M_409AD0(TActUnit* t);
+    void SetTarget_549260(TActUnit* t);
+};
+MATCH_FUNC(0x549260)
+void C_vt628F04_549260::SetTarget_549260(TActUnit* t)
+{
+    if (t != target_10) {
+        if (f44) {
+            O549260* o = Target_53E790();
+            if (o)
+                o->b194--;
+            f44 = 0;
+        }
+    }
+    M_409AD0(t);
+}
+
 // 0x5490C0 — aim at the target: for docks/shore-type targets (class 20-22,
 // 2, 53) take a free spot next to it (FindSpot +0x1DC) unless another
 // unit of type 0x9C already works it, then send the target there.

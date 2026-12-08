@@ -106,6 +106,7 @@ public:
 
     C_cluster_520CE0(int a1, int a2);         // 0x520CC0 (for `new`; VC6 only)
     C_cluster_520CE0* Init_520CC0(int a1, int a2); // 0x520CC0 same body, named
+    void Teardown_520CE0();                   // 0x520CE0 dtor body
     void M_520D20();                          // 0x520D20 full reset
     void CopyName_520DD0(char* a1);           // 0x520DD0 -> name_84
     void CopyName_520E10(char* a1);           // 0x520E10 -> name_188
@@ -115,7 +116,7 @@ public:
     void SetInt_520F50(int v);                // 0x520F50 -> field_70
     int M_520F60();                           // 0x520F60 field_59c++
     void M_520F10();                          // 0x520F10
-    void M_520F70(int id, int v);             // 0x520F70
+    int M_520F70(int id, int v);              // 0x520F70 seek (1 = done)
     int M_521090(int a1, int a2, int a3, int a4); // 0x521090
     int M_5210D0(char* name, int a2, int a3); // 0x5210D0
     int M_521470(int a1);                     // 0x521470
@@ -126,11 +127,14 @@ public:
     int M_521720(int a1);                     // 0x521720
     int M_521780(int a1, int a2);             // 0x521780
     int M_5217F0(int a1);                     // 0x5217F0
+    void M_521870();                          // 0x521870 free the +0x7C list
+    void M_521970();                          // 0x521970 per-entry 0x521A10
+    int Stub_5EA410(int id);                  // 0x5EA410 folded `return 0` (ret 4)
     int Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
     int Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
     int M_521A10(int a1);
     int M_521AC0(int a1);
-    void M_521BE0(int a1);
+    int M_521BE0(int a1);                     // 0x521BE0 stream poll (rec)
     int M_520FB0(int max, char* names, int* pos);
     int M_521DC0(T5210D0Rec* rec);
     int M_521F30(T5210D0Rec* rec);

@@ -353,6 +353,8 @@ public:
     int M_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
     int M_42DB70(int player);     // 0x42DB70
     int M_42DBB0();               // 0x42DBB0
+    void M_42E2F0(char* name);    // 0x42E2F0 own name
+    void SetName_42E360(int id, char* name); // 0x42E360
     void M_42E3D0(int v);         // 0x42E3D0
     void M_4266D0();              // 0x4266D0
     int M_42F680();               // 0x42F680 [mD]

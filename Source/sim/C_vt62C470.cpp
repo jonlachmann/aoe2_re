@@ -30,6 +30,31 @@ class Sd5C09B0 {
 public:
     Sd5C09B0* D_5C09B0(int flags);
 };
+// 0x5C0950 — copy ctor from a master: base 0x4CD260(src), vptr 0x62C470,
+// +0x14 / +0x18 from the master's 0x5C21A0 / 0x4CF690.
+#ifndef MATCHED_NATIVE
+class T5C0950Src { public: int M_5C21A0(); int M_4CF690(); };
+class T4CD260Base {
+public:
+    T4CD260Base(T5C0950Src* src);
+    ~T4CD260Base();
+    virtual void V0();
+    char pad_04[0x14 - 4];
+};
+class C_vt62C470_5C0950 : public T4CD260Base {
+public:
+    C_vt62C470_5C0950(T5C0950Src* src);
+    int f14;                      // +0x14
+    int f18;                      // +0x18
+};
+MATCH_FUNC(0x5C0950)
+C_vt62C470_5C0950::C_vt62C470_5C0950(T5C0950Src* src) : T4CD260Base(src)
+{
+    f14 = src->M_5C21A0();
+    f18 = src->M_4CF690();
+}
+#endif
+
 MATCH_FUNC(0x5C09B0)
 Sd5C09B0* Sd5C09B0::D_5C09B0(int flags)
 {
@@ -78,3 +103,23 @@ int S5C0A60::M_5C0A60()
 {
     return ((T4CD410*)this)->Other_4CD410() + 8;
 }
+
+// 0x5C0A70 — save: base 0x4CD430(fd), then +0x14 / +0x18 (0x4BE950).
+#ifndef MATCHED_NATIVE
+extern void __cdecl sub_4BE950(int fd, void* buf, int n);
+class T4CD430Base { public: void Save_4CD430(int fd); };
+class C_vt62C470_5C0A70 : public T4CD430Base {
+public:
+    char pad_00[0x14];
+    int f14;                      // +0x14
+    int f18;                      // +0x18
+    void Save_5C0A70(int fd);
+};
+MATCH_FUNC(0x5C0A70)
+void C_vt62C470_5C0A70::Save_5C0A70(int fd)
+{
+    Save_4CD430(fd);
+    sub_4BE950(fd, &f14, 4);
+    sub_4BE950(fd, &f18, 4);
+}
+#endif

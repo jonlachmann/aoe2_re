@@ -12,13 +12,18 @@ struct S4C2900Rec {
     int radius;                   // +0x08
     int weight;                   // +0x0C
 };
+struct S4C2610Rec { int v[6]; };   // 0x18-byte placement record
+struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h); };
 class C_vt623804 : public C_cluster_4BF6B0 {
 public:
-    char pad_38[0x984 - 0x38];
+    S4C2610Rec rec_38[99];        // +0x38..+0x980
+    int count_980;                // +0x980 record count
     S4C2900Rec rec_984[99];       // +0x984..+0xFB4 (99 0x10-byte records)
     int count_fb4;                // +0xFB4 record count (object ends at 0xFB8)
     C_vt623804* Init_4C25B0(int a1, int a2, int a3);
     void M_4C2900();
+    char Gen_4C2610();
+    void Place_4C2B50(S4C2610Rec r);
 };
 
 extern int __cdecl sub_5FCA45();   // rand
@@ -309,6 +314,29 @@ Sd4C25F0* Sd4C25F0::D_4C25F0(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x4C2610 — generate: reset the node links; with records, clear the
+// elevation byte of every map tile, grade the occupancy grid (0x4C2900), then
+// place each of the +0x38 records (0x4C2B50, by value) and settle the whole
+// map's heights (0x47E0D0 with step 8). Returns 1.
+MATCH_FUNC(0x4C2610)
+char C_vt623804::Gen_4C2610()
+{
+    ClearLinks_4BF840();
+    if (count_980 > 0)
+    {
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+                tiles[y][x].elevation = 0;
+    }
+    M_4C2900();
+    for (int i = 0; i < count_980; i++)
+    {
+        Place_4C2B50(rec_38[i]);
+        ((S4C2610Map*)map)->Settle_47E0D0(0, 0, width - 1, height - 1, 8);
+    }
+    return 1;
 }
 
 // 0x4C2900 — clear the occupancy grid, then grade each cell from the 99

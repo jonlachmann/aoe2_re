@@ -6,24 +6,24 @@
 
 class C_cluster_520CE0 {
 public:
-    void method_000();  // sub_520CE0 [lifted]
-    void method_001();  // sub_520F10 [lifted]
-    void method_002();  // sub_520F70 [lifted]
+    void method_000();  // sub_520CE0 [matched] — Source/sim/C_cluster_520CE0.cpp
+    void method_001();  // sub_520F10 [matched] — Source/sim/C_cluster_520CE0.cpp
+    void method_002();  // sub_520F70 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_003();  // sub_521470 [wip] — Source/sim/C_cluster_520CE0.cpp
     void method_004();  // sub_5214E0 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_005();  // sub_521500 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_006();  // sub_521580 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_007();  // sub_5215F0 [matched] — Source/sim/C_cluster_520CE0.cpp
-    void method_008();  // sub_521720 [lifted]
+    void method_008();  // sub_521720 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_009();  // sub_521780 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_010();  // sub_5217F0 [matched] — Source/sim/C_cluster_520CE0.cpp
-    void method_011();  // sub_521870 [lifted]
-    void method_012();  // sub_521970 [lifted]
+    void method_011();  // sub_521870 [matched] — Source/sim/C_cluster_520CE0.cpp
+    void method_012();  // sub_521970 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_013();  // sub_5219B0 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_014();  // sub_5219E0 [matched] — Source/sim/C_cluster_520CE0.cpp
-    void method_015();  // sub_521A10 [lifted]
-    void method_016();  // sub_521AC0 [lifted]
-    void method_017();  // sub_521BE0 [lifted]
+    void method_015();  // sub_521A10 [matched] — Source/sim/C_cluster_520CE0.cpp
+    void method_016();  // sub_521AC0 [matched] — Source/sim/C_cluster_520CE0.cpp
+    void method_017();  // sub_521BE0 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_018();  // sub_522C30 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_019();  // sub_522C50 [matched] — Source/sim/C_cluster_520CE0.cpp
 };

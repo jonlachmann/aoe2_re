@@ -7,5 +7,5 @@
 class C_cluster_4A6240 {
 public:
     void method_000();  // sub_4A6240 [lifted]
-    void method_001();  // sub_4E2C00 [lifted]
+    void method_001();  // sub_4E2C00 [matched] — Source/ui/C_scr_game.cpp
 };

@@ -1,12 +1,12 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 546 matched, 269 left to match (53 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 702 matched, 113 left to match (74 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (269)
+## Left to match (113)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
-| 26 | `sub_5AAD10` | 660718 | WIP | 5_start_game_to_match | C_tpnl_obj_5AAD10::HandleIdle_5AAD10 |
+| 26 | `sub_5AAD10` | 660718 | WIP | 5_start_game_to_match | C_tpnl_obj::HandleIdle_5AAD10 |
 | 33 | `sub_5C7E60` | 660718 | WIP | 5_start_game_to_match | C_vt62C7CC_7E60::KeyScroll_5C7E60 |
 | 38 | `sub_4DB890` | 660718 | WIP | 5_start_game_to_match | C_scr_game::Tick_4DB890 |
 | 43 | `sub_426740` | 6007 | WIP | 5_start_game_to_match | S426740::M_426740 |
@@ -16,14 +16,10 @@
 | 81 | `sub_460740` | 12158 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
 | 94 | `sub_525D20` | 96112 | WIP | 5_start_game_to_match | C_cluster_525610::Draw_525D20 |
 | 117 | `sub_5D9B00` | 6007 | WIP | 5_start_game_to_match | C_view::Hits_5D9B00 |
-| 118 | `sub_5C7AB0` | 6007 | WIP | 5_start_game_to_match | C_vt62C7CC_7AB0::FindNear_5C7AB0 |
 | 120 | `sub_5D6140` | 6007 | WIP | 5_start_game_to_match | C_view::Pick_5D6140 |
 | 129 | `sub_5A2800` | 6007 | WIP | 5_start_game_to_match | C_vt62B5A0::GetHelp_5A2800 |
 | 142 | `sub_460EC0` | 6007 | WIP | 1_boot_to_menu | TDrawArea::SetMode_460EC0 |
-| 144 | `sub_433320` | 118 |  | 5_start_game_to_match |  |
-| 147 | `sub_43A720` | 120 |  | 5_start_game_to_match |  |
-| 149 | `sub_437760` | 121 |  | 5_start_game_to_match |  |
-| 151 | `sub_595FC0` | 120 |  | 5_start_game_to_match |  |
+| 151 | `sub_595FC0` | 120 | WIP | 5_start_game_to_match | S595DF0::Update_595FC0 |
 | 152 | `sub_5EAF70` | 120 | WIP | 5_start_game_to_match | C_vt62D238::UpdateViews_5EAF70 |
 | 188 | `sub_48CF00` | 2304 | WIP | 5_start_game_to_match | C_vt61CE24::SetLocation_48CF00 |
 | 194 | `sub_52A340` | 2304 | WIP | 5_start_game_to_match | C_vt627094::SetZ_52A340 |
@@ -31,252 +27,100 @@
 | 197 | `sub_48F990` | 2294 |  | 5_start_game_to_match |  |
 | 198 | `sub_52C620` | 9206 |  | 5_start_game_to_match |  |
 | 203 | `sub_4919E0` | 2302 | WIP | 5_start_game_to_match | C_vt61CE24::Dir_4919E0 |
-| 209 | `sub_48BD20` | 879 |  | 5_start_game_to_match |  |
 | 215 | `sub_49CF60` | 908 | WIP | 5_start_game_to_match | S49D460::Scan_49CF60 |
-| 244 | `sub_402A40` | 13 |  | 5_start_game_to_match |  |
-| 246 | `sub_537710` | 60 |  | 5_start_game_to_match |  |
 | 258 | `sub_41A760` | 42 | WIP | 5_start_game_to_match | C_vt61DDB0::Add_41A760 |
 | 266 | `sub_41AC60` | 42 | WIP | 5_start_game_to_match | C_vt61DE70::Ctor_41AC60 |
-| 270 | `sub_49E290` | 87 |  | 5_start_game_to_match |  |
 | 271 | `sub_49D7E0` | 855 | WIP | 5_start_game_to_match | S49D460::Hit_49D7E0 |
-| 275 | `sub_4A7240` | 188 |  | 5_start_game_to_match |  |
 | 277 | `sub_4915B0` | 94 |  | 5_start_game_to_match |  |
-| 279 | `sub_4A6990` | 57 |  | 5_start_game_to_match |  |
-| 280 | `sub_4A6DD0` | 94 |  | 5_start_game_to_match |  |
-| 283 | `sub_4A7690` | 51 |  | 5_start_game_to_match |  |
 | 291 | `sub_4A7720` | 24 |  | 5_start_game_to_match |  |
-| 292 | `sub_494A80` | 24 |  | 5_start_game_to_match |  |
-| 293 | `sub_494BF0` | 41 |  | 5_start_game_to_match |  |
 | 294 | `sub_496480` | 24 | WIP | 5_start_game_to_match | Path_496480_Sys::Find_496480 |
-| 299 | `sub_496100` | 24 |  | 5_start_game_to_match |  |
-| 302 | `sub_4A6FF0` | 51 |  | 5_start_game_to_match |  |
-| 303 | `sub_4A7580` | 76 |  | 5_start_game_to_match |  |
-| 304 | `sub_4A70C0` | 26 |  | 5_start_game_to_match |  |
-| 305 | `sub_4A6B10` | 24 |  | 5_start_game_to_match |  |
-| 310 | `sub_5D0620` | 480 | WIP | 5_start_game_to_match | C_cluster_5C30C0::Check_5D0620 |
-| 312 | `sub_43DAD0` | 481 |  | 5_start_game_to_match |  |
+| 303 | `sub_4A7580` | 76 | WIP | 5_start_game_to_match | TPtList_4A6E60::Reserve_4A7580 |
+| 304 | `sub_4A70C0` | 26 | WIP | 5_start_game_to_match | TPtList_4A6E60::M_4A70C0 |
 | 316 | `sub_59D370` | 360 |  | 5_start_game_to_match |  |
 | 317 | `sub_52E420` | 1680 | WIP | 5_start_game_to_match | C_vt627428::Vt_52E420 |
 | 323 | `sub_5D1D70` | 720 | WIP | 5_start_game_to_match | C_cluster_5C30C0::UpdateMost_5D1D70 |
 | 327 | `sub_412C30` | 2310 | WIP | 5_start_game_to_match | S412C30AI::Update_412C30 |
-| 335 | `sub_531380` | 240 |  | 5_start_game_to_match |  |
-| 336 | `sub_547130` | 240 |  | 5_start_game_to_match |  |
-| 337 | `sub_546BA0` | 240 |  | 5_start_game_to_match |  |
 | 340 | `sub_543ED0` | 480 |  | 5_start_game_to_match |  |
 | 341 | `sub_401930` | 4 |  | 5_start_game_to_match |  |
-| 343 | `sub_41B630` | 1 |  | 5_start_game_to_match |  |
-| 345 | `sub_534940` | 1 |  | 5_start_game_to_match |  |
+| 345 | `sub_534940` | 1 | WIP | 5_start_game_to_match | C_vt627428::M_534940 |
 | 346 | `sub_434FB0` | 1 |  | 5_start_game_to_match |  |
-| 347 | `sub_534E10` | 1 |  | 5_start_game_to_match |  |
-| 348 | `sub_4354E0` | 1 |  | 5_start_game_to_match |  |
-| 351 | `sub_4195E0` | 13 |  | 5_start_game_to_match |  |
-| 352 | `sub_534700` | 1 |  | 5_start_game_to_match |  |
+| 347 | `sub_534E10` | 1 | WIP | 5_start_game_to_match | C_vt627428::M_534E10 |
+| 348 | `sub_4354E0` | 1 | WIP | 5_start_game_to_match |  |
 | 353 | `sub_536450` | 1 |  | 5_start_game_to_match |  |
 | 354 | `sub_533FF0` | 1 |  | 5_start_game_to_match |  |
 | 355 | `sub_4355E0` | 1 |  | 5_start_game_to_match |  |
 | 356 | `sub_4356F0` | 1 |  | 5_start_game_to_match |  |
 | 357 | `sub_5A19C0` | 15 |  | 5_start_game_to_match |  |
-| 358 | `sub_5A1D30` | 13 |  | 5_start_game_to_match |  |
-| 360 | `sub_5A1CF0` | 1 |  | 5_start_game_to_match |  |
-| 361 | `sub_5603C0` | 9 |  | 5_start_game_to_match |  |
-| 363 | `sub_55FF90` | 36 |  | 5_start_game_to_match |  |
-| 364 | `sub_5603F0` | 63 |  | 5_start_game_to_match |  |
-| 365 | `sub_560430` | 135 |  | 5_start_game_to_match |  |
-| 367 | `sub_562F20` | 36 |  | 5_start_game_to_match |  |
+| 358 | `sub_5A1D30` | 13 | WIP | 5_start_game_to_match |  |
+| 367 | `sub_562F20` | 36 | WIP | 5_start_game_to_match | C_cluster_55FA40::Note_562F20 |
 | 372 | `sub_55FA40` | 5 |  | 5_start_game_to_match |  |
 | 374 | `sub_55A680` | 186 |  | 5_start_game_to_match |  |
-| 376 | `sub_569DD0` | 1 |  | 5_start_game_to_match |  |
 | 378 | `sub_534547` | 1 |  | 5_start_game_to_match |  |
-| 382 | `sub_575C20` | 1 |  | 5_start_game_to_match |  |
-| 383 | `sub_57DD40` | 1 |  | 5_start_game_to_match |  |
-| 384 | `sub_580A20` | 1 |  | 5_start_game_to_match |  |
-| 385 | `sub_580060` | 1 |  | 5_start_game_to_match |  |
-| 386 | `sub_5800B0` | 241 |  | 5_start_game_to_match |  |
-| 387 | `sub_570A70` | 241 |  | 5_start_game_to_match |  |
-| 390 | `sub_562D50` | 1 |  | 5_start_game_to_match |  |
-| 391 | `sub_55F970` | 1 |  | 5_start_game_to_match |  |
-| 393 | `sub_5605B0` | 1 |  | 5_start_game_to_match |  |
-| 394 | `sub_410DA0` | 1 |  | 5_start_game_to_match |  |
 | 405 | `sub_52B110` | 241 | WIP | 5_start_game_to_match | C_vt627094::Unexplore_52B110 |
-| 407 | `sub_532F10` | 2 |  | 5_start_game_to_match |  |
-| 408 | `sub_537C50` | 1 |  | 5_start_game_to_match |  |
 | 410 | `sub_5DDD40` | 240 | WIP | 5_start_game_to_match | VisGrid::Explore_5DDD40 |
-| 412 | `sub_47CC40` | 56 |  | 5_start_game_to_match |  |
-| 413 | `sub_47CCF0` | 2 |  | 5_start_game_to_match |  |
 | 414 | `sub_5DE450` | 2 | WIP | 5_start_game_to_match | VisGrid::ExploreNew_5DE450 |
-| 416 | `sub_5DCEF0` | 27 | WIP | 5_start_game_to_match | OccGrid::Update_5DCEF0 |
-| 418 | `sub_419790` | 210 |  | 5_start_game_to_match |  |
 | 419 | `sub_585060` | 1 |  | 5_start_game_to_match |  |
 | 420 | `sub_417A40` | 13 | WIP | 5_start_game_to_match | C_vt61D890::Notify_417A40 |
 | 424 | `sub_53E1C0` | 240 |  | 5_start_game_to_match |  |
-| 425 | `sub_53E790` | 240 |  | 5_start_game_to_match |  |
-| 427 | `sub_403BD0` | 240 |  | 5_start_game_to_match |  |
 | 433 | `sub_56B130` | 240 | WIP | 5_start_game_to_match | C_vt6299CC::Update_56B130 |
 | 434 | `sub_55D580` | 240 |  | 5_start_game_to_match |  |
-| 436 | `sub_56A3B0` | 240 |  | 5_start_game_to_match |  |
-| 439 | `sub_573CC0` | 240 |  | 5_start_game_to_match |  |
+| 439 | `sub_573CC0` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Refresh_573CC0 |
 | 440 | `sub_570150` | 240 |  | 5_start_game_to_match |  |
-| 441 | `sub_581510` | 240 |  | 5_start_game_to_match |  |
 | 445 | `sub_573760` | 240 |  | 5_start_game_to_match |  |
-| 446 | `sub_580680` | 240 |  | 5_start_game_to_match |  |
-| 455 | `sub_574CA0` | 240 | WIP | 5_start_game_to_match | S574CA0::Update_574CA0 |
-| 456 | `sub_57DE40` | 240 |  | 5_start_game_to_match |  |
-| 457 | `sub_5800F0` | 720 |  | 5_start_game_to_match |  |
-| 458 | `sub_57F7A0` | 240 |  | 5_start_game_to_match |  |
-| 460 | `sub_575F30` | 240 |  | 5_start_game_to_match |  |
-| 464 | `sub_580140` | 240 |  | 5_start_game_to_match |  |
+| 456 | `sub_57DE40` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Regroup_57DE40 |
+| 460 | `sub_575F30` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Plan_575F30 |
 | 470 | `sub_576120` | 240 | WIP | 5_start_game_to_match | S576120::Update_576120 |
-| 473 | `sub_57E250` | 240 |  | 5_start_game_to_match |  |
-| 474 | `sub_57E4E0` | 240 |  | 5_start_game_to_match |  |
-| 476 | `sub_576B40` | 240 |  | 5_start_game_to_match |  |
-| 477 | `sub_576DB0` | 240 |  | 5_start_game_to_match |  |
-| 478 | `sub_577000` | 240 |  | 5_start_game_to_match |  |
-| 479 | `sub_577C00` | 240 |  | 5_start_game_to_match |  |
-| 480 | `sub_582D30` | 240 |  | 5_start_game_to_match |  |
-| 481 | `sub_582250` | 240 |  | 5_start_game_to_match |  |
-| 482 | `sub_5767F0` | 240 |  | 5_start_game_to_match |  |
-| 484 | `sub_580BA0` | 720 |  | 5_start_game_to_match |  |
-| 485 | `sub_583510` | 240 |  | 5_start_game_to_match |  |
+| 474 | `sub_57E4E0` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Collect_57E4E0 |
+| 476 | `sub_576B40` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Update_576B40 |
+| 480 | `sub_582D30` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Retarget_582D30 |
+| 481 | `sub_582250` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Retarget_582250 |
+| 482 | `sub_5767F0` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Gatherers_5767F0 |
 | 488 | `sub_54FED0` | 240 |  | 5_start_game_to_match |  |
-| 491 | `sub_579070` | 240 |  | 5_start_game_to_match |  |
-| 493 | `sub_581070` | 240 |  | 5_start_game_to_match |  |
-| 494 | `sub_583930` | 240 |  | 5_start_game_to_match |  |
-| 495 | `sub_577D20` | 240 |  | 5_start_game_to_match |  |
-| 496 | `sub_577E20` | 240 |  | 5_start_game_to_match |  |
-| 497 | `sub_581F10` | 240 |  | 5_start_game_to_match |  |
-| 498 | `sub_562790` | 240 |  | 5_start_game_to_match |  |
-| 502 | `sub_47A080` | 669 | WIP | 5_start_game_to_match | C_vt620C7C::CheckPlacement_47A080 |
+| 497 | `sub_581F10` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::M_581F10 |
+| 502 | `sub_47A080` | 669 | WIP | 5_start_game_to_match | C_vt621110::CheckPlacement_47A080 |
 | 506 | `sub_482760` | 239 | WIP | 5_start_game_to_match | C_vt6213C0::Remove_482760 |
-| 515 | `sub_45D630` | 240 |  | 5_start_game_to_match |  |
-| 519 | `sub_5E68E0` | 120 |  | 5_start_game_to_match |  |
-| 520 | `sub_4ACD30` | 360 |  | 5_start_game_to_match |  |
-| 526 | `sub_5BFF90` | 120 |  | 5_start_game_to_match |  |
 | 530 | `sub_533B00` | 2 |  | 5_start_game_to_match |  |
 | 534 | `sub_5DE120` | 1 | WIP | 5_start_game_to_match | VisGrid::ExploreRect_5DE120 |
-| 540 | `sub_409AD0` | 30 |  | 5_start_game_to_match |  |
 | 549 | `sub_543560` | 6 |  | 5_start_game_to_match |  |
 | 552 | `sub_54494D` | 4 |  | 5_start_game_to_match |  |
-| 558 | `sub_41A3F0` | 2 |  | 5_start_game_to_match |  |
-| 562 | `sub_407570` | 14 |  | 5_start_game_to_match |  |
-| 563 | `sub_4075D0` | 44 |  | 5_start_game_to_match |  |
-| 566 | `sub_407510` | 19 |  | 5_start_game_to_match |  |
-| 572 | `sub_584B90` | 30 |  | 5_start_game_to_match |  |
-| 573 | `sub_416E60` | 30 |  | 5_start_game_to_match |  |
 | 575 | `sub_4135D0` | 158 | WIP | 5_start_game_to_match | S413AI::F_4135D0_4135D0 |
-| 577 | `sub_5DD0B0` | 128 | WIP | 5_start_game_to_match | OccGrid2::Gather_5DD0B0 |
-| 580 | `sub_494750` | 23 |  | 5_start_game_to_match |  |
-| 581 | `sub_494970` | 11 |  | 5_start_game_to_match |  |
-| 582 | `sub_494E40` | 9 |  | 5_start_game_to_match |  |
-| 585 | `sub_495880` | 77 |  | 5_start_game_to_match |  |
-| 586 | `sub_495A40` | 21 |  | 5_start_game_to_match |  |
-| 587 | `sub_494C80` | 21 |  | 5_start_game_to_match |  |
-| 589 | `sub_4937C0` | 36 |  | 5_start_game_to_match |  |
-| 590 | `sub_492EC0` | 96 |  | 5_start_game_to_match |  |
-| 593 | `sub_495100` | 11 |  | 5_start_game_to_match |  |
+| 585 | `sub_495880` | 77 | WIP | 5_start_game_to_match | Path_496480_Sys::FindObs_495880 |
 | 595 | `sub_495AD0` | 393 | WIP | 5_start_game_to_match | Path_496480_Sys::Add_495AD0 |
 | 598 | `sub_497620` | 14 |  | 5_start_game_to_match |  |
-| 599 | `sub_4942C0` | 126 |  | 5_start_game_to_match |  |
-| 615 | `sub_49E5A0` | 33 |  | 5_start_game_to_match |  |
-| 618 | `sub_493710` | 15 |  | 5_start_game_to_match |  |
-| 619 | `sub_496040` | 28 | WIP | 5_start_game_to_match | Path_496480_Sys::Walk_496040 |
 | 621 | `sub_492890` | 329 | WIP | 5_start_game_to_match | SegIsect_492890 |
-| 625 | `sub_48EAE0` | 12 |  | 5_start_game_to_match |  |
-| 627 | `sub_4A6AC0` | 13 |  | 5_start_game_to_match |  |
-| 638 | `sub_4A6B90` | 150 |  | 5_start_game_to_match |  |
-| 640 | `sub_49DB10` | 74 |  | 5_start_game_to_match |  |
-| 645 | `sub_48CC70` | 2 |  | 5_start_game_to_match |  |
-| 646 | `sub_48CBC0` | 2 |  | 5_start_game_to_match |  |
-| 648 | `sub_560520` | 97 |  | 5_start_game_to_match |  |
+| 625 | `sub_48EAE0` | 12 | WIP | 5_start_game_to_match | C_vt61CE24::SetPath_48EAE0 |
+| 640 | `sub_49DB10` | 74 | WIP | 5_start_game_to_match | S49D460::M_49DB10 |
+| 645 | `sub_48CC70` | 2 | WIP | 5_start_game_to_match | C_vt61CE24::Turn_48CC70 |
 | 649 | `sub_566500` | 35 |  | 5_start_game_to_match |  |
-| 650 | `sub_566A50` | 35 |  | 5_start_game_to_match |  |
-| 651 | `sub_52BEA0` | 37 | WIP | 5_start_game_to_match | C_vt627094::Sound_52BEA0 |
-| 654 | `sub_52BDB0` | 54 | WIP | 5_start_game_to_match | C_vt627094::Sound_52BDB0 |
-| 656 | `sub_5C3210` | 18 |  | 5_start_game_to_match |  |
-| 657 | `sub_4441E0` | 18 |  | 5_start_game_to_match |  |
-| 658 | `sub_4DA590` | 18 |  | 5_start_game_to_match |  |
-| 659 | `sub_5DED00` | 18 |  | 5_start_game_to_match |  |
-| 660 | `sub_444370` | 18 |  | 5_start_game_to_match | diam_map::draw |
-| 661 | `sub_444740` | 18 |  | 5_start_game_to_match | diam_map::draw_explored_tiles |
-| 662 | `sub_444690` | 18 |  | 5_start_game_to_match |  |
 | 663 | `sub_460880` | 18 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
-| 664 | `sub_444C90` | 18 |  | 5_start_game_to_match | diam_map::draw_selected_area |
 | 667 | `sub_5C4880` | 6210 | WIP | 5_start_game_to_match | C_diam_map::DrawObj_5C4880 |
-| 668 | `sub_5C3420` | 18 |  | 5_start_game_to_match |  |
-| 670 | `sub_5C40B0` | 144 |  | 5_start_game_to_match |  |
-| 671 | `sub_4450E0` | 144 |  | 5_start_game_to_match |  |
-| 674 | `sub_445270` | 18 |  | 5_start_game_to_match |  |
+| 674 | `sub_445270` | 18 | WIP | 5_start_game_to_match | C_diam_map_rge::DrawView_445270 |
 | 677 | `sub_5A6030` | 54 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 | 678 | `sub_4AFAC0` | 54 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
-| 706 | `sub_53D0E0` | 302 |  | 5_start_game_to_match |  |
-| 709 | `sub_4E1800` | 6 |  | 5_start_game_to_match |  |
-| 710 | `sub_584770` | 14 |  | 5_start_game_to_match |  |
-| 712 | `sub_538560` | 10 |  | 5_start_game_to_match |  |
-| 718 | `sub_584300` | 50 |  | 5_start_game_to_match |  |
-| 726 | `sub_492F80` | 57 |  | 5_start_game_to_match |  |
-| 728 | `sub_493460` | 1 |  | 5_start_game_to_match |  |
-| 729 | `sub_49DEC0` | 47 |  | 5_start_game_to_match |  |
+| 706 | `sub_53D0E0` | 302 | WIP | 5_start_game_to_match | C_vt6280B4::M_53D0E0 |
+| 726 | `sub_492F80` | 57 | WIP | 5_start_game_to_match | Obs_496480::AddPts_492F80 |
+| 729 | `sub_49DEC0` | 47 | WIP | 5_start_game_to_match | S49D460::M_49DEC0 |
 | 733 | `sub_56E5E0` | 12 |  | 5_start_game_to_match |  |
-| 735 | `sub_56CB60` | 444 |  | 5_start_game_to_match |  |
-| 737 | `sub_54FCF0` | 12 |  | 5_start_game_to_match |  |
-| 738 | `sub_40E530` | 12 |  | 5_start_game_to_match |  |
 | 746 | `sub_560E10` | 1188 | WIP | 5_start_game_to_match | C_cluster_55FA40::Map_560E10 |
-| 752 | `sub_5562E0` | 108 |  | 5_start_game_to_match |  |
-| 754 | `sub_556C40` | 60 |  | 5_start_game_to_match |  |
-| 758 | `sub_5612F0` | 204 |  | 5_start_game_to_match |  |
-| 763 | `sub_567B90` | 180 |  | 5_start_game_to_match |  |
-| 764 | `sub_567B50` | 180 |  | 5_start_game_to_match |  |
-| 770 | `sub_5565C0` | 60 |  | 5_start_game_to_match |  |
-| 784 | `sub_54F1A0` | 36 |  | 5_start_game_to_match |  |
-| 787 | `sub_554FC0` | 24 |  | 5_start_game_to_match |  |
+| 787 | `sub_554FC0` | 24 | WIP | 5_start_game_to_match | sub_554FC0 |
 | 788 | `sub_551480` | 12 |  | 5_start_game_to_match |  |
 | 792 | `sub_59F7F0` | 48 |  | 5_start_game_to_match |  |
 | 801 | `sub_538F90` | 27 |  | 5_start_game_to_match |  |
 | 807 | `sub_413810` | 12 |  | 5_start_game_to_match |  |
-| 810 | `sub_588090` | 34 |  | 5_start_game_to_match |  |
-| 811 | `sub_5841C0` | 8 |  | 5_start_game_to_match |  |
-| 818 | `sub_4A7060` | 1 |  | 5_start_game_to_match |  |
-| 823 | `sub_567FC0` | 4 |  | 5_start_game_to_match |  |
-| 824 | `sub_567980` | 4 |  | 5_start_game_to_match |  |
-| 825 | `sub_5845D0` | 3 |  | 5_start_game_to_match |  |
 | 826 | `sub_416100` | 2 |  | 5_start_game_to_match |  |
-| 827 | `sub_48D580` | 28 |  | 5_start_game_to_match |  |
-| 828 | `sub_495260` | 3 |  | 5_start_game_to_match |  |
-| 829 | `sub_403A40` | 2 |  | 5_start_game_to_match |  |
-| 830 | `sub_587DC0` | 1 |  | 5_start_game_to_match |  |
+| 827 | `sub_48D580` | 28 | WIP | 5_start_game_to_match | C_vt61CE24::CanStand_48D580 |
+| 829 | `sub_403A40` | 2 | WIP | 5_start_game_to_match | C_vt61C800::SetState_403A40 |
 | 831 | `sub_4153F0` | 1 |  | 5_start_game_to_match |  |
-| 832 | `sub_413510` | 1 |  | 5_start_game_to_match |  |
-| 833 | `sub_413540` | 1 |  | 5_start_game_to_match |  |
 | 834 | `sub_55E710` | 1 |  | 5_start_game_to_match |  |
-| 837 | `sub_48D790` | 1 |  | 5_start_game_to_match |  |
 | 838 | `sub_4A7900` | 1 |  | 5_start_game_to_match |  |
-| 839 | `sub_487370` | 2 |  | 5_start_game_to_match |  |
-| 840 | `sub_4873A0` | 2 |  | 5_start_game_to_match |  |
-| 841 | `sub_483740` | 2 |  | 5_start_game_to_match |  |
-| 842 | `sub_483F00` | 2 |  | 5_start_game_to_match |  |
-| 844 | `sub_484A30` | 20 | WIP | 5_start_game_to_match | C_cluster_483790::MarkCell_484A30 |
 | 845 | `sub_484BE0` | 12 | WIP | 5_start_game_to_match | C_cluster_483790::InRange_484BE0 |
-| 846 | `sub_484430` | 2 |  | 5_start_game_to_match |  |
-| 849 | `sub_4851C0` | 2 |  | 5_start_game_to_match |  |
-| 850 | `sub_484E70` | 3 |  | 5_start_game_to_match |  |
-| 851 | `sub_57D3D0` | 1 |  | 5_start_game_to_match |  |
-| 852 | `sub_5806B0` | 1 |  | 5_start_game_to_match |  |
-| 856 | `sub_57D520` | 1 |  | 5_start_game_to_match |  |
-| 858 | `sub_43DA20` | 1 |  | 5_start_game_to_match |  |
-| 859 | `sub_43D4A0` | 1 |  | 5_start_game_to_match |  |
-| 860 | `sub_43D450` | 1 |  | 5_start_game_to_match |  |
-| 861 | `sub_426600` | 1 |  | 5_start_game_to_match |  |
-| 862 | `sub_426620` | 1 |  | 5_start_game_to_match |  |
-| 863 | `sub_437880` | 1 |  | 5_start_game_to_match |  |
-| 865 | `sub_437520` | 1 |  | 5_start_game_to_match |  |
-| 867 | `sub_58AAA0` | 1 |  | 5_start_game_to_match |  |
+| 849 | `sub_4851C0` | 2 | WIP | 5_start_game_to_match | C_cluster_483790::Corner_4851C0 |
+| 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 868 | `sub_43A750` | 1 |  | 5_start_game_to_match |  |
-| 869 | `sub_43BDF0` | 1 |  | 5_start_game_to_match |  |
 | 872 | `sub_419350` | 1 |  | 5_start_game_to_match |  |
-| 874 | `sub_415D90` | 1 |  | 5_start_game_to_match |  |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
-| 879 | `sub_48BD90` | 1 |  | 5_start_game_to_match |  |
 
-## Matched (546)
+## Matched (702)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -292,7 +136,7 @@
 | 9 | `sub_4DB730` | 660718 | MATCH | 5_start_game_to_match | C_scr_game::Update_4DB730 |
 | 10 | `sub_4E1E10` | 660718 | MATCH | 5_start_game_to_match | C_scr_game::TerrainMusic_4E1E10 |
 | 11 | `sub_4E1FD0` | 660718 | MATCH | 5_start_game_to_match | C_scr_game::UpdateTip_4E1FD0 |
-| 12 | `sub_40B630` | 672732 | MATCH | 5_start_game_to_match | S40B630::Get_40B630 |
+| 12 | `sub_40B630` | 672732 | MATCH | 5_start_game_to_match | C_vt61D380::Get_40B630 |
 | 13 | `sub_47DA00` | 1327515 | MATCH | 1_boot_to_menu | C_cluster_47DA00::Get_47DA00 |
 | 14 | `sub_41F7F0` | 660718 | MATCH | 5_start_game_to_match | C_vt61DF78::M_41F7F0 |
 | 15 | `sub_4E2370` | 660718 | MATCH | 5_start_game_to_match | C_scr_game::GetHelpInfo_4E2370 |
@@ -316,7 +160,7 @@
 | 35 | `sub_472E50` | 5285744 | MATCH | 5_start_game_to_match | C_cluster_472E50::Get_472E50 |
 | 36 | `sub_4B7650` | 21803694 | MATCH | 5_start_game_to_match | C_cluster_4B7720::M_4B7650 |
 | 37 | `sub_5ACC70` | 7267898 | MATCH | 5_start_game_to_match | C_tpnl_tim::HandleIdle_5ACC70 |
-| 39 | `sub_42D210` | 660718 | MATCH | 1_boot_to_menu | S42D210::Check_42D210 |
+| 39 | `sub_42D210` | 660718 | MATCH | 1_boot_to_menu | C_global_66451C::M_42D210 |
 | 40 | `sub_5CE600` | 6007 | MATCH | 5_start_game_to_match | C_TribeWorld::Update_5CE600 |
 | 41 | `sub_5E5CF0` | 6007 | MATCH | 5_start_game_to_match | C_vt62D238::Update_5E5CF0 |
 | 45 | `sub_5E5C70` | 6007 | MATCH | 5_start_game_to_match | C_vt62D238::SyncA_5E5C70 |
@@ -357,7 +201,7 @@
 | 83 | `sub_5230F0` | 6234352 | MATCH | 1_boot_to_menu | C_cluster_522EB0::ClipSpan_5230F0 |
 | 84 | `sub_522D90` | 6234352 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522D90 |
 | 85 | `sub_48B5B0` | 79411 | MATCH | 5_start_game_to_match | C_mouseptr::DrawPrimary_48B5B0 |
-| 86 | `sub_5D5050` | 6007 | MATCH | 5_start_game_to_match | V5D_View::Run_5D5050 |
+| 86 | `sub_5D5050` | 6007 | MATCH | 5_start_game_to_match | C_view::DrawView_5D5050 |
 | 87 | `sub_45FD90` | 12104 | MATCH | 1_boot_to_menu | TDrawArea::Lock_45FD90 |
 | 88 | `sub_460620` | 12104 | MATCH | 1_boot_to_menu | TDrawArea::UpdatePitch_460620 |
 | 89 | `sub_5D6B70` | 6007 | MATCH | 5_start_game_to_match | V5D_View::DrawTerrain_5D6B70 |
@@ -382,37 +226,41 @@
 | 111 | `sub_48A860` | 6007 | MATCH | 5_start_game_to_match | S48GetBulk::Get_48A860 |
 | 112 | `sub_5D95E0` | 6007 | MATCH | 5_start_game_to_match | C_view::MouseIn_5D95E0 |
 | 113 | `sub_5D9680` | 6007 | MATCH | 5_start_game_to_match | C_view::Tile_5D9680 |
-| 114 | `sub_5D9990` | 12014 | MATCH | 5_start_game_to_match | V5D_View::Bounds_5D9990 |
+| 114 | `sub_5D9990` | 12014 | MATCH | 5_start_game_to_match | C_view::Bounds_5D9990 |
 | 115 | `sub_5E1A50` | 12014 | MATCH | 5_start_game_to_match | C_view::Pick_5E1A50 |
 | 116 | `sub_5C7A00` | 6007 | MATCH | 5_start_game_to_match | C_vt62C7CC_7A00::Hits_5C7A00 |
+| 118 | `sub_5C7AB0` | 6007 | MATCH | 5_start_game_to_match | C_vt62C7CC_7AB0::FindNear_5C7AB0 |
 | 119 | `sub_5D5BD0` | 6007 | MATCH | 5_start_game_to_match | C_view::Pick_5D5BD0 |
 | 121 | `sub_4AF0B0` | 6745 | MATCH | 5_start_game_to_match | S4AF0B0::M_4AF0B0 |
 | 122 | `sub_5DDB50` | 2019264 | MATCH | 5_start_game_to_match | V5DD_VisMap::Get_5DDB50 |
-| 123 | `sub_5DA370` | 2018352 | MATCH | 5_start_game_to_match | V5D_View::Hit_5DA370 |
+| 123 | `sub_5DA370` | 2018352 | MATCH | 5_start_game_to_match | C_view::Hit_5DA370 |
 | 124 | `sub_51EC30` | 12014 | MATCH | 3_click_single_player | T51E7F0Entry::Hit_51EC30 |
 | 125 | `sub_51ECE0` | 84098 | MATCH | 3_click_single_player | ShapeHit_51ECE0 |
-| 126 | `sub_5DA280` | 6007 | MATCH | 5_start_game_to_match | V5D_View::Frame_5DA280 |
+| 126 | `sub_5DA280` | 6007 | MATCH | 5_start_game_to_match | C_view::Frame_5DA280 |
 | 127 | `sub_481410` | 6007 | MATCH | 5_start_game_to_match | S481410Map::Project_481410 |
 | 128 | `sub_5DA140` | 6007 | MATCH | 5_start_game_to_match | C_view::Find_5DA140 |
 | 130 | `sub_48B420` | 6007 | MATCH | 1_boot_to_menu | S48B3C0::M_48B420 |
 | 131 | `sub_5239A0` | 6007 | MATCH | 5_start_game_to_match | C_cluster_522EB0::M_5239A0 |
-| 132 | `sub_5D8340` | 72084 | MATCH | 5_start_game_to_match | V5D_View::Draw_5D8340 |
+| 132 | `sub_5D8340` | 72084 | MATCH | 5_start_game_to_match | C_view::Dirty_5D8340 |
 | 133 | `sub_460BF0` | 6007 | MATCH | 5_start_game_to_match | TDrawArea::CopySpans_460BF0 |
-| 134 | `sub_5D8280` | 6007 | MATCH | 5_start_game_to_match | V5D_View::Post_5D8280 |
+| 134 | `sub_5D8280` | 6007 | MATCH | 5_start_game_to_match | C_view::Post_5D8280 |
 | 137 | `sub_45FE10` | 12104 | MATCH | 1_boot_to_menu | TDrawArea::Unlock_45FE10 |
 | 138 | `sub_4A0C60` | 6079 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A0C60 |
 | 139 | `sub_41C850` | 6007 | MATCH | 5_start_game_to_match | C_vt61DF78::Inc_41C850 |
 | 140 | `sub_48B000` | 6007 | MATCH | 5_start_game_to_match | C_mouseptr::Draw_48B000 |
 | 141 | `sub_48ACF0` | 6007 | MATCH | 5_start_game_to_match | C_mouseptr::Track_48ACF0 |
 | 143 | `sub_45EF10` | 6007 | MATCH | 1_boot_to_menu | C_cluster_45DF20::Present_45EF10 |
+| 144 | `sub_433320` | 118 | MATCH | 5_start_game_to_match | C_global_66451C::M_433320 |
 | 145 | `sub_5FCA3B` | 809 | MATCH | 1_boot_to_menu | Set_5FCA3B |
 | 146 | `sub_5248F0` | 120 | MATCH | 5_start_game_to_match | C_cluster_524360::Tick_5248F0 |
+| 147 | `sub_43A720` | 120 | MATCH | 5_start_game_to_match | TCommand61E8A0::Poll_43A720 |
 | 148 | `sub_426420` | 121 | MATCH | 5_start_game_to_match | C_global_66451C::M_426420 |
+| 149 | `sub_437760` | 121 | MATCH | 5_start_game_to_match | C_cluster_437740::M_437760 |
 | 150 | `sub_4CEDE0` | 120 | MATCH | 5_start_game_to_match | S4CEDE0::M_4CEDE0 |
-| 153 | `sub_43A440` | 480 | MATCH | 5_start_game_to_match | S43SetImmBulk::Set_43A440 |
+| 153 | `sub_43A440` | 480 | MATCH | 5_start_game_to_match | T43A440Self::Set_43A440 |
 | 154 | `sub_5A46A0` | 120 | MATCH | 5_start_game_to_match | C_vt62B750::Update_5A46A0 |
 | 155 | `sub_4AC440` | 480 | MATCH | 5_start_game_to_match | C_vt622368::M_4AC440 |
-| 156 | `sub_4AEE80` | 480 | MATCH | 5_start_game_to_match | C_cluster_4ACA10::Step_4AEE80 |
+| 156 | `sub_4AEE80` | 480 | MATCH | 5_start_game_to_match | C_vt622368::Step_4AEE80 |
 | 157 | `sub_49A6A0` | 960 | MATCH | 5_start_game_to_match | S49A670::M_49A6A0 |
 | 158 | `sub_48D490` | 28679 | MATCH | 5_start_game_to_match | C_vt621A28::Update_48D490 |
 | 159 | `sub_41A2C0` | 28919 | MATCH | 5_start_game_to_match | C_vt61DA40_Upd::Update_41A2C0 |
@@ -427,7 +275,7 @@
 | 168 | `sub_48D550` | 13559 | MATCH | 5_start_game_to_match | C_vt61CE24::Post_48D550 |
 | 169 | `sub_48F7F0` | 13582 | MATCH | 5_start_game_to_match | C_vt61CE24::Moving_48F7F0 |
 | 170 | `sub_49BCA0` | 13559 | MATCH | 5_start_game_to_match | sub_49BCA0 |
-| 171 | `sub_5E68A0` | 9240 | MATCH | 5_start_game_to_match | S5E68A0::M_5E68A0 |
+| 171 | `sub_5E68A0` | 9240 | MATCH | 5_start_game_to_match | C_vt62D238::IsTurn_5E68A0 |
 | 172 | `sub_405EB0` | 7598 | MATCH | 5_start_game_to_match | C_vt61CAB4::M_405EB0 |
 | 173 | `sub_53CF70` | 2640 | MATCH | 5_start_game_to_match | C_vt6280B4::Update_53CF70 |
 | 174 | `sub_4060A0` | 6537 | MATCH | 5_start_game_to_match | S4060A0::Check_4060A0 |
@@ -436,7 +284,7 @@
 | 177 | `sub_4060B0` | 3013 | MATCH | 5_start_game_to_match | C_vt61CAB4::Find_4060B0 |
 | 178 | `sub_545850` | 3013 | MATCH | 5_start_game_to_match | C_vt6289FC::Make_545850 |
 | 179 | `sub_405B70` | 3013 | MATCH | 5_start_game_to_match | C_vt61CAB4::Make_405B70 |
-| 180 | `sub_5EB2F0` | 7449 | MATCH | 5_start_game_to_match | S5EB2F0::Get_5EB2F0 |
+| 180 | `sub_5EB2F0` | 7449 | MATCH | 5_start_game_to_match | C_vt62D238::DeltaSec_5EB2F0 |
 | 181 | `sub_4A68C0` | 5155 | MATCH | 5_start_game_to_match | S4A68C0Mover::Step_4A68C0 |
 | 182 | `sub_407CB0` | 5409 | MATCH | 5_start_game_to_match | C_vt61CE24::CopyE4_407CB0 |
 | 183 | `sub_48F860` | 5155 | MATCH | 5_start_game_to_match | C_vt61CE24::Range_48F860 |
@@ -459,16 +307,17 @@
 | 206 | `sub_4919A0` | 4566 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_4919A0 |
 | 207 | `sub_491B50` | 2302 | MATCH | 5_start_game_to_match | C_vt61CE24::Classify_491B50 |
 | 208 | `sub_48BD10` | 874 | MATCH | 5_start_game_to_match | Clear_48BD10 |
+| 209 | `sub_48BD20` | 879 | MATCH | 5_start_game_to_match | AddExclude_48BD20 |
 | 210 | `sub_48BAF0` | 851 | MATCH | 5_start_game_to_match | Scan_48BAF0 |
-| 211 | `sub_49C2C0` | 851 | MATCH | 5_start_game_to_match | S49C2C0::M_49C2C0 |
+| 211 | `sub_49C2C0` | 851 | MATCH | 5_start_game_to_match | C_cluster_49B030::SetHits_49C2C0 |
 | 212 | `sub_49C270` | 880 | MATCH | 5_start_game_to_match | C_cluster_49B030::SetSkip_49C270 |
-| 213 | `sub_49C2F0` | 1760 | MATCH | 5_start_game_to_match | S49C100::Set_49C2F0 |
+| 213 | `sub_49C2F0` | 1760 | MATCH | 5_start_game_to_match | C_cluster_49B030::Set_49C2F0 |
 | 214 | `sub_49C070` | 904 | MATCH | 5_start_game_to_match | C_cluster_49B030::Mask_49C070 |
 | 216 | `sub_49D460` | 2561 | MATCH | 5_start_game_to_match | S49D460::Collect_49D460 |
 | 217 | `sub_4A6A10` | 2695 | MATCH | 5_start_game_to_match | S4A69F0::M_4A6A10 |
 | 218 | `sub_491AA0` | 2272 | MATCH | 5_start_game_to_match | C_vt61CE24::TurnAngle_491AA0 |
 | 219 | `sub_5CFF30` | 4540 | MATCH | 5_start_game_to_match | C_cluster_5CFC50::Angle_5CFF30 |
-| 220 | `sub_473C90` | 2272 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_473C90 |
+| 220 | `sub_473C90` | 2272 | MATCH | 5_start_game_to_match | C_vt621110::Get_473C90 |
 | 221 | `sub_5CFCF0` | 7086 | MATCH | 5_start_game_to_match | C_cluster_5CFC50::Cross_5CFCF0 |
 | 222 | `sub_48F6A0` | 2258 | MATCH | 5_start_game_to_match | C_vt61CE24::Rotate_48F6A0 |
 | 223 | `sub_4875B0` | 2258 | MATCH | 5_start_game_to_match | Matrix3::Rotation_4875B0 |
@@ -477,12 +326,14 @@
 | 226 | `sub_52C470` | 2258 | MATCH | 5_start_game_to_match | C_vt61DA40::Face_52C470 |
 | 236 | `sub_52C200` | 2301 | MATCH | 5_start_game_to_match | C_vt627094::SetFacing_52C200 |
 | 237 | `sub_491CF0` | 2272 | MATCH | 5_start_game_to_match | C_vt61CE24::UpdateSpeed_491CF0 |
-| 238 | `sub_4779A0` | 2272 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_4779A0 |
-| 239 | `sub_4779B0` | 2272 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_4779B0 |
+| 238 | `sub_4779A0` | 2272 | MATCH | 5_start_game_to_match | C_vt621110::Get_4779A0 |
+| 239 | `sub_4779B0` | 2272 | MATCH | 5_start_game_to_match | C_vt621110::Get_4779B0 |
 | 240 | `sub_491CA0` | 2268 | MATCH | 5_start_game_to_match | C_vt61CE24::Speed_491CA0 |
-| 241 | `sub_473C70` | 2268 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_473C70 |
-| 242 | `sub_473C80` | 2268 | MATCH | 5_start_game_to_match | C_vt620C7C::Get_473C80 |
+| 241 | `sub_473C70` | 2268 | MATCH | 5_start_game_to_match | C_vt621110::Get_473C70 |
+| 242 | `sub_473C80` | 2268 | MATCH | 5_start_game_to_match | C_vt621110::Get_473C80 |
 | 243 | `sub_402AF0` | 1440 | MATCH | 5_start_game_to_match | C_vt61C62C::Update_402AF0 |
+| 244 | `sub_402A40` | 13 | MATCH | 5_start_game_to_match | C_vt61C62C::M_402A40 |
+| 246 | `sub_537710` | 60 | MATCH | 5_start_game_to_match | C_vt627428::M_537710 |
 | 247 | `sub_48CAE0` | 43 | MATCH | 5_start_game_to_match | C_vt61CE24::SetGraphic_48CAE0 |
 | 248 | `sub_52A380` | 42 | MATCH | 5_start_game_to_match | C_vt627094::SetGraphic_52A380 |
 | 249 | `sub_41A820` | 42 | MATCH | 5_start_game_to_match | C_vt61DDB0::Remove_41A820 |
@@ -498,13 +349,18 @@
 | 267 | `sub_41ADB0` | 42 | MATCH | 5_start_game_to_match | C_vt61DE70::M_41ADB0 |
 | 268 | `sub_48CE80` | 43 | MATCH | 5_start_game_to_match | C_vt61CE24::SyncFacing_48CE80 |
 | 269 | `sub_41AAC0` | 77 | MATCH | 5_start_game_to_match | C_vt61DDB0::M_41AAC0 |
+| 270 | `sub_49E290` | 87 | MATCH | 5_start_game_to_match | S49D460::M_49E290 |
 | 272 | `sub_49D690` | 708 | MATCH | 5_start_game_to_match | Ccw_49D690 |
-| 273 | `sub_5EA420` | 31367 | MATCH | 5_start_game_to_match | C_view::Get_5EA420 |
+| 273 | `sub_5EA420` | 31367 | MATCH | 5_start_game_to_match | C_vt62D238::GetObject_5EA420 |
 | 274 | `sub_48BF10` | 193 | MATCH | 5_start_game_to_match | sub_48BF10 |
+| 275 | `sub_4A7240` | 188 | MATCH | 5_start_game_to_match | TPtList_4A6E60::M_4A7240 |
 | 276 | `sub_407CF0` | 56 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_407CF0 |
 | 278 | `sub_4A6980` | 33 | MATCH | 5_start_game_to_match | sub_4A6980 |
+| 279 | `sub_4A6990` | 57 | MATCH | 5_start_game_to_match | S4A6990::M_4A6990 |
+| 280 | `sub_4A6DD0` | 94 | MATCH | 5_start_game_to_match | S4A6990::M_4A6DD0 |
 | 281 | `sub_5EAD90` | 50 | MATCH | 5_start_game_to_match | C_vt62D238::RemovePath_5EAD90 |
-| 282 | `sub_4A6ED0` | 51 | MATCH | 5_start_game_to_match | sub_4A6ED0 |
+| 282 | `sub_4A6ED0` | 51 | MATCH | 5_start_game_to_match | TPtList_4A6E60::M_4A6ED0 |
+| 283 | `sub_4A7690` | 51 | MATCH | 5_start_game_to_match | TPtList_4A6E60::Clear_4A7690 |
 | 284 | `sub_4AB200` | 24 | MATCH | 5_start_game_to_match | C_vt622368::M_4AB200 |
 | 285 | `sub_4AB240` | 24 | MATCH | 5_start_game_to_match | S4AB240::Inc_4AB240 |
 | 286 | `sub_4A6A90` | 25 | MATCH | 5_start_game_to_match | S4A6A90::M_4A6A90 |
@@ -512,17 +368,24 @@
 | 288 | `sub_4A6930` | 29 | MATCH | 5_start_game_to_match | S4A6930::Init_4A6930 |
 | 289 | `sub_5EACE0` | 37 | MATCH | 5_start_game_to_match | C_vt62D238::AddPath_5EACE0 |
 | 290 | `sub_4A6E60` | 38 | MATCH | 5_start_game_to_match | TPtList_4A6E60::TPtList_4A6E60 |
-| 295 | `sub_494DA0` | 24 | MATCH | 5_start_game_to_match | S494DA0Body::Compute_494DA0 |
+| 292 | `sub_494A80` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Ignore_494A80 |
+| 293 | `sub_494BF0` | 41 | MATCH | 5_start_game_to_match | Path_496480_Sys::AddIgnore_494BF0 |
+| 295 | `sub_494DA0` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Radius_494DA0 |
 | 296 | `sub_494DE0` | 61 | MATCH | 5_start_game_to_match | Path_496480_Sys::Check_494DE0 |
 | 297 | `sub_494D00` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Clear_494D00 |
 | 298 | `sub_49BCC0` | 49 | MATCH | 5_start_game_to_match | C_cluster_49B030::ClearMarks_49BCC0 |
+| 299 | `sub_496100` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Direct_496100 |
 | 300 | `sub_49BF00` | 191 | MATCH | 5_start_game_to_match | C_cluster_49B030::MarkRect_49BF00 |
 | 301 | `sub_407B80` | 146 | MATCH | 5_start_game_to_match | C_vt61CE24::M_407B80 |
+| 302 | `sub_4A6FF0` | 51 | MATCH | 5_start_game_to_match | TPtList_4A6E60::Append_4A6FF0 |
+| 305 | `sub_4A6B10` | 24 | MATCH | 5_start_game_to_match | S4A6990::M_4A6B10 |
 | 306 | `sub_4A6B50` | 25 | MATCH | 5_start_game_to_match | S4A6B50::M_4A6B50 |
 | 307 | `sub_48F540` | 55 | MATCH | 5_start_game_to_match | C_vt61CE24::SetSpeed_48F540 |
 | 308 | `sub_4ADEF0` | 480 | MATCH | 5_start_game_to_match | C_vt622368::M_4ADEF0 |
 | 309 | `sub_5D0700` | 480 | MATCH | 5_start_game_to_match | C_cluster_5C30C0::Refresh_5D0700 |
+| 310 | `sub_5D0620` | 480 | MATCH | 5_start_game_to_match | C_cluster_5C30C0::Check_5D0620 |
 | 311 | `sub_5DD520` | 480 | MATCH | 5_start_game_to_match | V5DD_ObjLists::Scan_5DD520 |
+| 312 | `sub_43DAD0` | 481 | MATCH | 5_start_game_to_match | TCommand61E8A0::Flush_43DAD0 |
 | 313 | `sub_4AF020` | 498 | MATCH | 5_start_game_to_match | S4AF060Vec::Reset_4AF020 |
 | 314 | `sub_5A5190` | 360 | MATCH | 5_start_game_to_match | C_vt62B5A0::Inc_5A5190 |
 | 315 | `sub_4AAEE0` | 2815 | MATCH | 5_start_game_to_match | C_vt622368::IsSelf_4AAEE0 |
@@ -533,22 +396,33 @@
 | 322 | `sub_5D1E60` | 360 | MATCH | 5_start_game_to_match | C_cluster_5C30C0::UpdateRatio_5D1E60 |
 | 324 | `sub_5D1A30` | 360 | MATCH | 5_start_game_to_match | C_cluster_5C30C0::UpdateDiff_5D1A30 |
 | 325 | `sub_5A51E0` | 360 | MATCH | 5_start_game_to_match | C_vt62B5A0::Dec_5A51E0 |
-| 326 | `sub_5E68C0` | 2310 | MATCH | 5_start_game_to_match | S5E68C0::Get_5E68C0 |
+| 326 | `sub_5E68C0` | 2310 | MATCH | 5_start_game_to_match | C_vt62D238::PlayerTime_5E68C0 |
 | 328 | `sub_419190` | 2310 | MATCH | 5_start_game_to_match | S413AI::F_419190_419190 |
 | 329 | `sub_531B20` | 420 | MATCH | 5_start_game_to_match | C_vt627428::Vt_531B20 |
 | 330 | `sub_52BC80` | 6294 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_52BC80 |
 | 331 | `sub_419700` | 2311 | MATCH | 5_start_game_to_match | S413AI::F_419700_419700 |
 | 332 | `sub_418930` | 2040 | MATCH | 5_start_game_to_match | C_vt61D890::Order_418930 |
 | 333 | `sub_52F700` | 240 | MATCH | 5_start_game_to_match | C_vt627428::Vt_52F700 |
-| 334 | `sub_406170` | 2595 | MATCH | 5_start_game_to_match | S406170::Get_406170 |
-| 338 | `sub_5EA3A0` | 252 | MATCH | 5_start_game_to_match | C_view::Get194_5EA3A0 |
+| 334 | `sub_406170` | 2595 | MATCH | 5_start_game_to_match | C_vt61CAB4::Get_406170 |
+| 335 | `sub_531380` | 240 | MATCH | 5_start_game_to_match | C_vt627428::M_531380 |
+| 336 | `sub_547130` | 240 | MATCH | 5_start_game_to_match | C_vt628B7C::Progress_547130 |
+| 337 | `sub_546BA0` | 240 | MATCH | 5_start_game_to_match | C_vt628B7C::Update_546BA0 |
+| 338 | `sub_5EA3A0` | 252 | MATCH | 5_start_game_to_match | C_vt62D238::Get194_5EA3A0 |
 | 339 | `sub_589AE0` | 39 | MATCH | 5_start_game_to_match | C_vt62A0C0::M_589AE0 |
 | 342 | `sub_41AAF0` | 1 | MATCH | 5_start_game_to_match | C_vt61DDB0::M_41AAF0 |
+| 343 | `sub_41B630` | 1 | MATCH | 5_start_game_to_match | C_vt61DEB8::M_41B630 |
 | 344 | `sub_402850` | 1 | MATCH | 5_start_game_to_match | C_vt61C524::M_402850 |
 | 349 | `sub_435E30` | 30 | MATCH | 5_start_game_to_match | C_vt61E328::M_435E30 |
 | 350 | `sub_413450` | 19 | MATCH | 5_start_game_to_match | S413AI::F_413450_413450 |
-| 359 | `sub_52BDA0` | 37072 | MATCH | 5_start_game_to_match | S52BDA0::Get_52BDA0 |
+| 351 | `sub_4195E0` | 13 | MATCH | 5_start_game_to_match | S413AI::F_4195E0 |
+| 352 | `sub_534700` | 1 | MATCH | 5_start_game_to_match | C_vt627428::M_534700 |
+| 359 | `sub_52BDA0` | 37072 | MATCH | 5_start_game_to_match | C_vt627094::M_52BDA0 |
+| 360 | `sub_5A1CF0` | 1 | MATCH | 5_start_game_to_match | C_vt62B5A0::M_5A1CF0 |
+| 361 | `sub_5603C0` | 9 | MATCH | 5_start_game_to_match | C_cluster_55FA40::M_5603C0 |
 | 362 | `sub_410F20` | 3132 | MATCH | 5_start_game_to_match | C_vt61D5A8::Get_410F20 |
+| 363 | `sub_55FF90` | 36 | MATCH | 5_start_game_to_match | C_cluster_55FA40::M_55FF90 |
+| 364 | `sub_5603F0` | 63 | MATCH | 5_start_game_to_match | C_cluster_55FA40::IsType_5603F0 |
+| 365 | `sub_560430` | 135 | MATCH | 5_start_game_to_match | C_cluster_55FA40::IsType_560430 |
 | 366 | `sub_4AAEA0` | 55 | MATCH | 5_start_game_to_match | C_vt622368::IsEnemy_4AAEA0 |
 | 368 | `sub_55F9B0` | 5 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Add_55F9B0 |
 | 369 | `sub_436C50` | 551 | MATCH | 5_start_game_to_match | C_vt61E328::Get_436C50 |
@@ -556,13 +430,24 @@
 | 371 | `sub_436B50` | 1 | MATCH | 5_start_game_to_match | C_vt61E328::Sum_436B50 |
 | 373 | `sub_56A470` | 1961 | MATCH | 5_start_game_to_match | C_cluster_55FA40::M_56A470 |
 | 375 | `sub_52C6A0` | 5 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_52C6A0 |
+| 376 | `sub_569DD0` | 1 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Track_569DD0 |
 | 377 | `sub_535E90` | 1 | MATCH | 5_start_game_to_match | C_vt627428::Check_535E90 |
 | 379 | `sub_527680` | 2 | MATCH | 5_start_game_to_match | C_vt627094::M_527680 |
 | 380 | `sub_5A1020` | 1 | MATCH | 5_start_game_to_match | C_vt62B5A0::Remove_5A1020 |
 | 381 | `sub_56BB50` | 1 | MATCH | 5_start_game_to_match | C_vt6299CC::Remove_56BB50 |
+| 382 | `sub_575C20` | 1 | MATCH | 5_start_game_to_match | C_vt629C5C::Drop_575C20 |
+| 383 | `sub_57DD40` | 1 | MATCH | 5_start_game_to_match | C_vt629C5C::Forget_57DD40 |
+| 384 | `sub_580A20` | 1 | MATCH | 5_start_game_to_match | C_vt629C5C::RemoveRec_580A20 |
+| 385 | `sub_580060` | 1 | MATCH | 5_start_game_to_match | C_vt629C5C::RemoveUnit_580060 |
+| 386 | `sub_5800B0` | 241 | MATCH | 5_start_game_to_match | C_vt629C5C::FindGroup_5800B0 |
+| 387 | `sub_570A70` | 241 | MATCH | 5_start_game_to_match | C_vt629C38::Has_570A70 |
 | 388 | `sub_550560` | 1 | MATCH | 5_start_game_to_match | T5502B0List::M_550560 |
 | 389 | `sub_47D9F0` | 1 | MATCH | 3_click_single_player | S47D9F0::Get_47D9F0 |
+| 390 | `sub_562D50` | 1 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Remove_562D50 |
+| 391 | `sub_55F970` | 1 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Find_55F970 |
 | 392 | `sub_560680` | 1 | MATCH | 5_start_game_to_match | sub_560680 |
+| 393 | `sub_5605B0` | 1 | MATCH | 5_start_game_to_match | C_cluster_55FA40::M_5605B0 |
+| 394 | `sub_410DA0` | 1 | MATCH | 5_start_game_to_match | C_vt61D5A8::M_410DA0 |
 | 395 | `sub_4AE880` | 1 | MATCH | 5_start_game_to_match | C_vt622368::Removed_4AE880 |
 | 396 | `sub_4AEA70` | 2 | MATCH | 5_start_game_to_match | C_vt622368::Count_4AEA70 |
 | 397 | `sub_4AEB80` | 2 | MATCH | 5_start_game_to_match | C_vt622368::Count_4AEB80 |
@@ -572,27 +457,38 @@
 | 401 | `sub_5A0F60` | 1 | MATCH | 5_start_game_to_match | C_vt62B5A0::M_5A0F60 |
 | 402 | `sub_4AE810` | 1 | MATCH | 5_start_game_to_match | C_vt622368::Added_4AE810 |
 | 403 | `sub_49A260` | 1 | MATCH | 5_start_game_to_match | C_vt621ECC::Add_49A260 |
-| 404 | `sub_5EA510` | 1 | MATCH | 5_start_game_to_match | C_view::Add_5EA510 |
+| 404 | `sub_5EA510` | 1 | MATCH | 5_start_game_to_match | C_vt62D238::Add_5EA510 |
 | 406 | `sub_5DE000` | 241 | MATCH | 5_start_game_to_match | VisGrid::Unsee_5DE000 |
+| 407 | `sub_532F10` | 2 | MATCH | 5_start_game_to_match | sub_532F10 |
+| 408 | `sub_537C50` | 1 | MATCH | 5_start_game_to_match | C_vt627428::M_537C50 |
 | 409 | `sub_52AFE0` | 241 | MATCH | 5_start_game_to_match | C_vt627094::Explore_52AFE0 |
 | 411 | `sub_4AEF90` | 1005 | MATCH | 5_start_game_to_match | S4AF060Vec::Add_4AEF90 |
+| 412 | `sub_47CC40` | 56 | MATCH | 5_start_game_to_match | C_vt6213C0::Root_47CC40 |
+| 413 | `sub_47CCF0` | 2 | MATCH | 5_start_game_to_match | C_vt6213C0::Extent_47CCF0 |
 | 415 | `sub_5275B0` | 1 | MATCH | 5_start_game_to_match | C_vt627094::M_5275B0 |
+| 416 | `sub_5DCEF0` | 27 | MATCH | 5_start_game_to_match | OccGrid::Update_5DCEF0 |
 | 417 | `sub_4089C0` | 1890 | MATCH | 5_start_game_to_match | C_vt61CE24::M_4089C0 |
+| 418 | `sub_419790` | 210 | MATCH | 5_start_game_to_match | S418930AI::Lookup_419790 |
 | 421 | `sub_585DC0` | 270 | MATCH | 5_start_game_to_match | C_vt62A0C0::M_585DC0 |
 | 422 | `sub_52B460` | 665 | MATCH | 5_start_game_to_match | C_vt627094::Dist_52B460 |
 | 423 | `sub_52B480` | 665 | MATCH | 5_start_game_to_match | C_vt627094::Dist_52B480 |
+| 425 | `sub_53E790` | 240 | MATCH | 5_start_game_to_match | C_vt62819C_53E790::Target_53E790 |
 | 426 | `sub_52F5D0` | 240 | MATCH | 5_start_game_to_match | C_vt627428::M_52F5D0 |
+| 427 | `sub_403BD0` | 240 | MATCH | 5_start_game_to_match | C_vt61C800::Update_403BD0 |
 | 428 | `sub_41AA30` | 240 | MATCH | 5_start_game_to_match | C_vt61DDB0::Get_41AA30 |
 | 429 | `sub_41B5F0` | 240 | MATCH | 5_start_game_to_match | C_vt61DE70::Get_41B5F0 |
 | 430 | `sub_416E90` | 537 | MATCH | 5_start_game_to_match | S413AI::F_416E90_416E90 |
 | 431 | `sub_42D490` | 240 | MATCH | 5_start_game_to_match | S42D490::M_42D490 |
 | 432 | `sub_42F5F0` | 240 | MATCH | 5_start_game_to_match | C_global_66451C::M_42F5F0 |
 | 435 | `sub_4AF0D0` | 240 | MATCH | 5_start_game_to_match | S4AF0D0::Take_4AF0D0 |
+| 436 | `sub_56A3B0` | 240 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Refresh_56A3B0 |
 | 437 | `sub_410F40` | 750 | MATCH | 5_start_game_to_match | C_vt61D5A8::Find_410F40 |
 | 438 | `sub_579640` | 792 | MATCH | 5_start_game_to_match | S579640::Get_579640 |
+| 441 | `sub_581510` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::M_581510 |
 | 442 | `sub_408B90` | 1156 | MATCH | 5_start_game_to_match | C_vt61CE24::M_408B90 |
 | 443 | `sub_412C00` | 3599 | MATCH | 5_start_game_to_match | S412C00::Get_412C00 |
 | 444 | `sub_5CFBB0` | 240 | MATCH | 5_start_game_to_match | C_cluster_5CFC50::Div_5CFBB0 |
+| 446 | `sub_580680` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::M_580680 |
 | 447 | `sub_40D030` | 240 | MATCH | 5_start_game_to_match | C_vt61D460::M_40D030 |
 | 448 | `sub_40D2D0` | 720 | MATCH | 5_start_game_to_match | C_vt61D460::M_40D2D0 |
 | 449 | `sub_40D280` | 480 | MATCH | 5_start_game_to_match | C_vt61D460::M_40D280 |
@@ -601,27 +497,43 @@
 | 452 | `sub_40D160` | 240 | MATCH | 5_start_game_to_match | C_vt61D460::M_40D160 |
 | 453 | `sub_40CCC0` | 240 | MATCH | 5_start_game_to_match | C_vt61D460::Get_40CCC0 |
 | 454 | `sub_40CF70` | 240 | MATCH | 5_start_game_to_match | C_vt61D460::M_40CF70 |
+| 455 | `sub_574CA0` | 240 | MATCH | 5_start_game_to_match | S574CA0::Update_574CA0 |
+| 457 | `sub_5800F0` | 720 | MATCH | 5_start_game_to_match | C_vt629C5C::CountGroups_5800F0 |
+| 458 | `sub_57F7A0` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Collect_57F7A0 |
 | 461 | `sub_5DDCF0` | 987 | MATCH | 5_start_game_to_match | S5DDCF0::M_5DDCF0 |
 | 462 | `sub_55F0E0` | 240 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Count_55F0E0 |
 | 463 | `sub_5795E0` | 240 | MATCH | 5_start_game_to_match | sub_5795E0 |
+| 464 | `sub_580140` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::SumGroupUnits_580140 |
 | 465 | `sub_4378C0` | 240 | MATCH | 1_boot_to_menu | C_pnl_edit::M_4378C0 |
 | 466 | `sub_57BAC0` | 960 | MATCH | 5_start_game_to_match | S57BAC0::Step_57BAC0 |
-| 467 | `sub_5BF820` | 11882 | MATCH | 5_start_game_to_match | S5BF820::Get_5BF820 |
+| 467 | `sub_5BF820` | 11882 | MATCH | 5_start_game_to_match | T5BF470::Get_5BF820 |
 | 468 | `sub_408A90` | 960 | MATCH | 5_start_game_to_match | C_vt61CE24::M_408A90 |
 | 469 | `sub_409E20` | 960 | MATCH | 5_start_game_to_match | C_vt61C524::M_409E20 |
 | 471 | `sub_57C0D0` | 720 | MATCH | 5_start_game_to_match | S57BAC0::Try_57C0D0 |
 | 472 | `sub_412BD0` | 1497 | MATCH | 5_start_game_to_match | S412BD0::Get_412BD0 |
+| 473 | `sub_57E250` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Assign_57E250 |
 | 475 | `sub_4219E0` | 270 | MATCH | 4_click_random_map | C_vt61DF78::Get9BE_4219E0 |
+| 477 | `sub_576DB0` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Update_576DB0 |
+| 478 | `sub_577000` | 240 | MATCH | 5_start_game_to_match | C_vt629C38_Flags::Clear_577000 |
+| 479 | `sub_577C00` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Retask_577C00 |
 | 483 | `sub_57FE10` | 480 | MATCH | 5_start_game_to_match | S57BAC0::Near_57FE10 |
+| 484 | `sub_580BA0` | 720 | MATCH | 5_start_game_to_match | C_vt629C5C::M_580BA0 |
+| 485 | `sub_583510` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::CountTraders_583510 |
 | 486 | `sub_410E10` | 480 | MATCH | 5_start_game_to_match | C_vt61D5A8::Count_410E10 |
 | 487 | `sub_4111E0` | 480 | MATCH | 5_start_game_to_match | C_vt61D5A8::Best_4111E0 |
-| 489 | `sub_40A330` | 240 | MATCH | 5_start_game_to_match | S40GetBulk::Get_40A330 |
-| 490 | `sub_40A320` | 240 | MATCH | 5_start_game_to_match | S40GetBulk::Get_40A320 |
+| 489 | `sub_40A330` | 240 | MATCH | 5_start_game_to_match | C_vt61D324::Get_40A330 |
+| 490 | `sub_40A320` | 240 | MATCH | 5_start_game_to_match | C_vt61D324::Get_40A320 |
+| 491 | `sub_579070` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Prune_579070 |
 | 492 | `sub_407C70` | 720 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_407C70 |
+| 493 | `sub_581070` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Rebalance_581070 |
+| 494 | `sub_583930` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Garrison_583930 |
+| 495 | `sub_577D20` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Scan_577D20 |
+| 496 | `sub_577E20` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Scan_577E20 |
+| 498 | `sub_562790` | 240 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Step_562790 |
 | 499 | `sub_550B60` | 231 | MATCH | 5_start_game_to_match | T6296A0List::Line_550B60 |
 | 500 | `sub_597230` | 669 | MATCH | 5_start_game_to_match | C_vt62B0A8::Check_597230 |
 | 501 | `sub_598B10` | 669 | MATCH | 5_start_game_to_match | C_vt62B198::Check_598B10 |
-| 503 | `sub_5EA290` | 240 | MATCH | 5_start_game_to_match | S5EA290::Sub_5EA290 |
+| 503 | `sub_5EA290` | 240 | MATCH | 5_start_game_to_match | C_vt62D238::SubMs_5EA290 |
 | 504 | `sub_5EA1F0` | 240 | MATCH | 5_start_game_to_match | C_vt62D238::NextPlayer_5EA1F0 |
 | 505 | `sub_52B350` | 916 | MATCH | 5_start_game_to_match | C_vt627094::SetAttr_52B350 |
 | 507 | `sub_4829B0` | 213 | MATCH | 5_start_game_to_match | sub_4829B0 |
@@ -631,15 +543,19 @@
 | 511 | `sub_55EB20` | 1326 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Clear_55EB20 |
 | 512 | `sub_4736C0` | 1475 | MATCH | 5_start_game_to_match | Sc4736C0::Set_4736C0 |
 | 513 | `sub_48E300` | 458 | MATCH | 5_start_game_to_match | C_vt61CE24::M_48E300 |
-| 514 | `sub_437030` | 480 | MATCH | 5_start_game_to_match | S437030::Refresh_437030 |
+| 514 | `sub_437030` | 480 | MATCH | 5_start_game_to_match | C_cluster_436E30::Refresh_437030 |
+| 515 | `sub_45D630` | 240 | MATCH | 5_start_game_to_match | C_vt6205D0::Update_45D630 |
 | 516 | `sub_45DB50` | 480 | MATCH | 5_start_game_to_match | C_cluster_45DAB0::Update_45DB50 |
 | 517 | `sub_5CC990` | 120 | MATCH | 5_start_game_to_match | Fg5CCWorld::Update_5CC990 |
-| 518 | `sub_4AD440` | 1800 | MATCH | 5_start_game_to_match | C_cluster_4ACB80::M_4AD440 |
-| 521 | `sub_5D17D0` | 360 | MATCH | 5_start_game_to_match | S5D17D0::Check_5D17D0 |
+| 518 | `sub_4AD440` | 1800 | MATCH | 5_start_game_to_match | S4ACC60::M_4AD440 |
+| 519 | `sub_5E68E0` | 120 | MATCH | 5_start_game_to_match | C_vt62D238::CheckGameOver_5E68E0 |
+| 520 | `sub_4ACD30` | 360 | MATCH | 5_start_game_to_match | C_vt622368::State_4ACD30 |
+| 521 | `sub_5D17D0` | 360 | MATCH | 5_start_game_to_match | C_cluster_5C30C0::Check_5D17D0 |
 | 522 | `sub_4CF6F0` | 120 | MATCH | 5_start_game_to_match | S4CF6F0::Get_4CF6F0 |
 | 523 | `sub_4266B0` | 120 | MATCH | 5_start_game_to_match | C_global_66451C::M_4266B0 |
 | 524 | `sub_43A070` | 120 | MATCH | 5_start_game_to_match | Sc439CB0::SetInt_43A070 |
 | 525 | `sub_4217B0` | 120 | MATCH | 4_click_random_map | C_vt61DF78::Get9A9_4217B0 |
+| 526 | `sub_5BFF90` | 120 | MATCH | 5_start_game_to_match | S5BFCC0::Tick_5BFF90 |
 | 527 | `sub_415750` | 120 | MATCH | 1_boot_to_menu | C_vt61D890::M_415750 |
 | 528 | `sub_4364F0` | 1692 | MATCH | 1_boot_to_menu | C_TRIBE_Screen_Options::M_4364F0 |
 | 529 | `sub_5CFCA0` | 154 | MATCH | 5_start_game_to_match | C_cluster_5CFC50::Neg_5CFCA0 |
@@ -651,6 +567,7 @@
 | 537 | `sub_403DC0` | 2 | MATCH | 5_start_game_to_match | Sd403DC0::D_403DC0 |
 | 538 | `sub_540780` | 2 | MATCH | 5_start_game_to_match | C_cluster_403DC0::M_540780 |
 | 539 | `sub_409630` | 23 | MATCH | 5_start_game_to_match | C_vt61C524::Dtor_409630 |
+| 540 | `sub_409AD0` | 30 | MATCH | 5_start_game_to_match | C_vt61C62C::M_409AD0 |
 | 541 | `sub_409B50` | 23 | MATCH | 5_start_game_to_match | C_vt61C524::M_409B50 |
 | 542 | `sub_4057B0` | 23 | MATCH | 5_start_game_to_match | Sd4057B0::D_4057B0 |
 | 543 | `sub_4057D0` | 23 | MATCH | 5_start_game_to_match | C_vt61CAB4::Init_4057D0 |
@@ -666,28 +583,44 @@
 | 555 | `sub_4097C0` | 15 | MATCH | 5_start_game_to_match | C_vt61C524::M_4097C0 |
 | 556 | `sub_409810` | 15 | MATCH | 5_start_game_to_match | C_vt61C524::M_409810 |
 | 557 | `sub_405790` | 15 | MATCH | 5_start_game_to_match | C_cluster_405790::Init_405790 |
+| 558 | `sub_41A3F0` | 2 | MATCH | 5_start_game_to_match | C_vt61DA40::M_41A3F0 |
 | 559 | `sub_52B400` | 2 | MATCH | 5_start_game_to_match | C_vt627094::M_52B400 |
 | 560 | `sub_52C190` | 2 | MATCH | 5_start_game_to_match | C_vt627428::M_52C190 |
 | 561 | `sub_405F00` | 15 | MATCH | 5_start_game_to_match | C_vt61CAB4::M_405F00 |
+| 562 | `sub_407570` | 14 | MATCH | 5_start_game_to_match | C_vt61CD2C::Arrive_407570 |
+| 563 | `sub_4075D0` | 44 | MATCH | 5_start_game_to_match | C_vt61CD2C::SetState_4075D0 |
 | 564 | `sub_409E10` | 3 | MATCH | 5_start_game_to_match | S40SetBulk::SetByte_409E10 |
 | 565 | `sub_4073D0` | 19 | MATCH | 5_start_game_to_match | Sd4073D0::D_4073D0 |
+| 566 | `sub_407510` | 19 | MATCH | 5_start_game_to_match | C_vt61CD2C_407510::~C_vt61CD2C_407510 |
 | 567 | `sub_48F830` | 41 | MATCH | 5_start_game_to_match | C_vt61CE24::Stop_48F830 |
 | 568 | `sub_48F490` | 41 | MATCH | 5_start_game_to_match | C_vt61CE24::SetPathZ_48F490 |
 | 569 | `sub_52C120` | 42 | MATCH | 5_start_game_to_match | C_cluster_48F830::Set_52C120 |
 | 570 | `sub_4137C0` | 118 | MATCH | 5_start_game_to_match | S413AI::F_4137C0_4137C0 |
 | 571 | `sub_525880` | 104 | MATCH | 5_start_game_to_match | C_cluster_525610::Sound_525880 |
+| 572 | `sub_584B90` | 30 | MATCH | 5_start_game_to_match | C_vt629FD8::Update_584B90 |
+| 573 | `sub_416E60` | 30 | MATCH | 5_start_game_to_match | S413AI::ResetTimer_416E60 |
 | 574 | `sub_414F00` | 110 | MATCH | 5_start_game_to_match | S413AI::F_414F00_414F00 |
 | 576 | `sub_408BC0` | 128 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_408BC0 |
+| 577 | `sub_5DD0B0` | 128 | MATCH | 5_start_game_to_match | OccGrid2::Gather_5DD0B0 |
 | 578 | `sub_48F950` | 2 | MATCH | 5_start_game_to_match | C_vt61CE24::M_48F950 |
 | 579 | `sub_49E8D0` | 25 | MATCH | 5_start_game_to_match | C_cluster_49B030::CollectPoint_49E8D0 |
+| 580 | `sub_494750` | 23 | MATCH | 5_start_game_to_match | Path_496480_Sys::Prep_494750 |
+| 581 | `sub_494970` | 11 | MATCH | 5_start_game_to_match | Path_496480_Sys::Step_494970 |
+| 582 | `sub_494E40` | 9 | MATCH | 5_start_game_to_match | Path_496480_Sys::Prep_494E40 |
 | 583 | `sub_4954F0` | 596 | MATCH | 5_start_game_to_match | Path_496480_Sys::Block_4954F0 |
 | 584 | `sub_495700` | 620 | MATCH | 5_start_game_to_match | Path_496480_Sys::BlockTile_495700 |
+| 586 | `sub_495A40` | 21 | MATCH | 5_start_game_to_match | Path_496480_Sys::NewObs_495A40 |
+| 587 | `sub_494C80` | 21 | MATCH | 5_start_game_to_match | Path_496480_Sys::ReserveObs_494C80 |
 | 588 | `sub_492AA0` | 21 | MATCH | 5_start_game_to_match | Obs_496480::SetBox_492AA0 |
+| 589 | `sub_4937C0` | 36 | MATCH | 5_start_game_to_match | Obs_496480::Reserve_4937C0 |
+| 590 | `sub_492EC0` | 96 | MATCH | 5_start_game_to_match | Obs_496480::AddBox_492EC0 |
 | 591 | `sub_492B30` | 79 | MATCH | 5_start_game_to_match | Obs_496480::Classify_492B30 |
 | 592 | `sub_407B40` | 51 | MATCH | 5_start_game_to_match | C_vt61CE24::M_407B40 |
+| 593 | `sub_495100` | 11 | MATCH | 5_start_game_to_match | Path_496480_Sys::Ring_495100 |
 | 594 | `sub_4956A0` | 876 | MATCH | 5_start_game_to_match | Path_496480_Sys::BlockIf_4956A0 |
 | 596 | `sub_4934B0` | 268 | MATCH | 5_start_game_to_match | Obs_496480::Contains_4934B0 |
 | 597 | `sub_497D40` | 3 | MATCH | 5_start_game_to_match | Path_496480_Sys::Reset_497D40 |
+| 599 | `sub_4942C0` | 126 | MATCH | 5_start_game_to_match | Obs_496480::InBox_4942C0 |
 | 600 | `sub_495F80` | 177 | MATCH | 5_start_game_to_match | Path_496480_Sys::Remove_495F80 |
 | 601 | `sub_493860` | 314 | MATCH | 5_start_game_to_match | Obs_496480::Ray_493860 |
 | 602 | `sub_493910` | 79 | MATCH | 5_start_game_to_match | Obs_496480::RayDown_493910 |
@@ -703,50 +636,79 @@
 | 612 | `sub_49C310` | 144 | MATCH | 5_start_game_to_match | C_cluster_49B030::Blocked_49C310 |
 | 613 | `sub_49C760` | 269 | MATCH | 5_start_game_to_match | S49D460::Any_49C760 |
 | 614 | `sub_4A6F50` | 155 | MATCH | 5_start_game_to_match | TPtList_4A6E60::PushFront_4A6F50 |
+| 615 | `sub_49E5A0` | 33 | MATCH | 5_start_game_to_match | S49D460::M_49E5A0 |
 | 616 | `sub_497D60` | 9 | MATCH | 5_start_game_to_match | Path_496480_Sys::Reset_497D60 |
 | 617 | `sub_493780` | 9 | MATCH | 5_start_game_to_match | S493780::Reset_493780 |
+| 618 | `sub_493710` | 15 | MATCH | 5_start_game_to_match | Obs_496480::Insert_493710 |
+| 619 | `sub_496040` | 28 | MATCH | 5_start_game_to_match | Path_496480_Sys::Walk_496040 |
 | 620 | `sub_493580` | 56 | MATCH | 5_start_game_to_match | Obs_496480::Cross_493580 |
 | 622 | `sub_41AA60` | 18 | MATCH | 5_start_game_to_match | C_vt61DDB0::Get_41AA60 |
 | 623 | `sub_41B610` | 18 | MATCH | 5_start_game_to_match | C_vt61DEB8::Check_41B610 |
 | 624 | `sub_4079B0` | 14 | MATCH | 5_start_game_to_match | C_vt61CE24::M_4079B0 |
 | 626 | `sub_407C90` | 12 | MATCH | 5_start_game_to_match | C_vt61CE24::Set_407C90 |
+| 627 | `sub_4A6AC0` | 13 | MATCH | 5_start_game_to_match | S4A6990::M_4A6AC0 |
 | 628 | `sub_420FA0` | 6 | MATCH | 1_boot_to_menu | C_vt61DF78::M_420FA0 |
 | 629 | `sub_5B5AB0` | 6 | MATCH | 1_boot_to_menu | C_vt62C1E0::M_5B5AB0 |
 | 633 | `sub_6032E5` | 102 | MATCH | 1_boot_to_menu | sub_6032E5 |
+| 638 | `sub_4A6B90` | 150 | MATCH | 5_start_game_to_match | S4A6990::M_4A6B90 |
 | 639 | `sub_419810` | 35 | MATCH | 5_start_game_to_match | S419810::Check_419810 |
 | 641 | `sub_49D770` | 79 | MATCH | 5_start_game_to_match | C_cluster_49B030::AddHit_49D770 |
 | 642 | `sub_474800` | 50 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_474800 |
 | 643 | `sub_52C430` | 74 | MATCH | 5_start_game_to_match | C_vt61DA40::Copy_52C430 |
-| 644 | `sub_45F8A0` | 24 | MATCH | 1_boot_to_menu | C_cluster_45F8A0::M_45F8A0 |
+| 644 | `sub_45F8A0` | 24 | MATCH | 1_boot_to_menu | C_cluster_45DF20::M_45F8A0 |
+| 646 | `sub_48CBC0` | 2 | MATCH | 5_start_game_to_match | C_vt61CE24::Diff_48CBC0 |
 | 647 | `sub_416EE0` | 36 | MATCH | 5_start_game_to_match | S413AI::F_416EE0_416EE0 |
-| 652 | `sub_5EC6E0` | 64 | MATCH | 5_start_game_to_match | S5EC6E0::Get_5EC6E0 |
-| 653 | `sub_5EC090` | 91 | MATCH | 5_start_game_to_match | S5EC090::Get_5EC090 |
+| 648 | `sub_560520` | 97 | MATCH | 5_start_game_to_match | C_cluster_55FA40::IsType_560520 |
+| 650 | `sub_566A50` | 35 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Nearest_566A50 |
+| 651 | `sub_52BEA0` | 37 | MATCH | 5_start_game_to_match | C_vt627094::Sound_52BEA0 |
+| 652 | `sub_5EC6E0` | 64 | MATCH | 5_start_game_to_match | TZoneMapList::Get_5EC6E0 |
+| 653 | `sub_5EC090` | 91 | MATCH | 5_start_game_to_match | TZoneMapData::Get_5EC090 |
+| 654 | `sub_52BDB0` | 54 | MATCH | 5_start_game_to_match | C_vt627094::Sound_52BDB0 |
 | 655 | `sub_53CD90` | 604 | MATCH | 5_start_game_to_match | C_vt6280B4::SetState_53CD90 |
+| 656 | `sub_5C3210` | 18 | MATCH | 5_start_game_to_match | C_diam_map::SetRedraw_5C3210 |
+| 657 | `sub_4441E0` | 18 | MATCH | 5_start_game_to_match | C_diam_map_rge::SetRedraw_4441E0 |
+| 658 | `sub_4DA590` | 18 | MATCH | 5_start_game_to_match | C_scr_game::ShowGroup_4DA590 |
+| 659 | `sub_5DED00` | 18 | MATCH | 5_start_game_to_match | Sd5DED00::Draw_5DED00 |
+| 660 | `sub_444370` | 18 | MATCH | 5_start_game_to_match | C_diam_map_rge::Draw_444370 |
+| 661 | `sub_444740` | 18 | MATCH | 5_start_game_to_match | C_diam_map_rge::M_444740 |
+| 662 | `sub_444690` | 18 | MATCH | 5_start_game_to_match | C_diam_map_rge::M_444690 |
+| 664 | `sub_444C90` | 18 | MATCH | 5_start_game_to_match | C_diam_map_rge::DrawSelectedArea_444C90 |
 | 665 | `sub_5D4190` | 18 | MATCH | 5_start_game_to_match | C_view::GetRect_5D4190 |
 | 666 | `sub_5C3730` | 18 | MATCH | 5_start_game_to_match | C_diam_map::DrawObjects_5C3730 |
+| 668 | `sub_5C3420` | 18 | MATCH | 5_start_game_to_match | C_diam_map::DrawPings_5C3420 |
 | 669 | `sub_4AAF30` | 54 | MATCH | 5_start_game_to_match | C_vt622368::IsAlly_4AAF30 |
+| 670 | `sub_5C40B0` | 144 | MATCH | 5_start_game_to_match | C_diam_map::Mark_5C40B0 |
+| 671 | `sub_4450E0` | 144 | MATCH | 5_start_game_to_match | C_diam_map_rge::Mark_4450E0 |
 | 672 | `sub_461490` | 144 | MATCH | 1_boot_to_menu | TDrawArea::FillRect_461490 |
 | 675 | `sub_461370` | 36 | MATCH | 1_boot_to_menu | TDrawArea::HLine_461370 |
 | 676 | `sub_460F20` | 288 | MATCH | 5_start_game_to_match | TDrawArea::SetPixel_460F20 |
 | 679 | `sub_51EB90` | 54 | MATCH | 1_boot_to_menu | T51E7F0Entry::M_51EB90 |
 | 707 | `sub_5EC5D0` | 27 | MATCH | 5_start_game_to_match | TZoneMapList::Get_5EC5D0 |
 | 708 | `sub_5EC030` | 94 | MATCH | 5_start_game_to_match | TZoneMapData::Match_5EC030 |
+| 709 | `sub_4E1800` | 6 | MATCH | 5_start_game_to_match | C_scr_game::M_4E1800 |
+| 710 | `sub_584770` | 14 | MATCH | 5_start_game_to_match | C_vt629EF4::Update_584770 |
 | 711 | `sub_416090` | 8 | MATCH | 5_start_game_to_match | S413AI::F_416090_416090 |
+| 712 | `sub_538560` | 10 | MATCH | 5_start_game_to_match | C_vt627428::M_538560 |
 | 713 | `sub_436370` | 10 | MATCH | 5_start_game_to_match | C_vt61E328::M_436370 |
 | 714 | `sub_4073F0` | 12 | MATCH | 5_start_game_to_match | Sc4073F0::Init_4073F0 |
 | 715 | `sub_408850` | 11 | MATCH | 5_start_game_to_match | C_vt61CE24::M_408850 |
 | 716 | `sub_412BF0` | 11 | MATCH | 5_start_game_to_match | S412BE0::M_412BF0 |
 | 717 | `sub_416D50` | 11 | MATCH | 5_start_game_to_match | C_vt62A628::Set_416D50 |
+| 718 | `sub_584300` | 50 | MATCH | 5_start_game_to_match | C_vt629E10::Update_584300 |
 | 724 | `sub_49BD80` | 29 | MATCH | 5_start_game_to_match | C_cluster_49B030::Mark_49BD80 |
 | 725 | `sub_49F410` | 29 | MATCH | 5_start_game_to_match | TObPool::Alloc_49F410 |
 | 727 | `sub_492DC0` | 29 | MATCH | 5_start_game_to_match | Obs_496480::Overlaps_492DC0 |
+| 728 | `sub_493460` | 1 | MATCH | 5_start_game_to_match | Obs_496480::Merge_493460 |
 | 730 | `sub_49C210` | 29 | MATCH | 5_start_game_to_match | C_cluster_49B030::Unlink_49C210 |
-| 731 | `sub_49F480` | 29 | MATCH | 5_start_game_to_match | S49F480::Insert_49F480 |
+| 731 | `sub_49F480` | 29 | MATCH | 5_start_game_to_match | TObPool::Insert_49F480 |
 | 732 | `sub_4A68A0` | 4 | MATCH | 5_start_game_to_match | S4A68A0::Init_4A68A0 |
-| 734 | `sub_5D17B0` | 12 | MATCH | 5_start_game_to_match | S5D17B0::Index_5D17B0 |
+| 734 | `sub_5D17B0` | 12 | MATCH | 5_start_game_to_match | C_cluster_5C30C0::Node_5D17B0 |
+| 735 | `sub_56CB60` | 444 | MATCH | 5_start_game_to_match | C_vt629B70::Check_56CB60 |
 | 736 | `sub_55A060` | 12 | MATCH | 5_start_game_to_match | SetPlayer_55A060 |
+| 737 | `sub_54FCF0` | 12 | MATCH | 5_start_game_to_match | sub_54FCF0 |
+| 738 | `sub_40E530` | 12 | MATCH | 5_start_game_to_match | C_cluster_40E1C0::M_40E530 |
 | 739 | `sub_40E6E0` | 12 | MATCH | 5_start_game_to_match | C_cluster_40E1C0::M_40E6E0 |
-| 740 | `sub_410700` | 1320 | MATCH | 5_start_game_to_match | S410700::Clear_410700 |
+| 740 | `sub_410700` | 1320 | MATCH | 5_start_game_to_match | C_cluster_40F0C0_Op::Reset_410700 |
 | 741 | `sub_40E830` | 6948 | MATCH | 5_start_game_to_match | C_cluster_40F0C0::Fire_40E830 |
 | 742 | `sub_40E710` | 10602 | MATCH | 5_start_game_to_match | C_cluster_40F0C0::Eval_40E710 |
 | 743 | `sub_410710` | 9858 | MATCH | 5_start_game_to_match | C_cluster_40F0C0_Op::Call_410710 |
@@ -757,19 +719,25 @@
 | 749 | `sub_562EE0` | 4560 | MATCH | 5_start_game_to_match | S562EE0::Get_562EE0 |
 | 750 | `sub_554490` | 876 | MATCH | 5_start_game_to_match | Fact_554490 |
 | 751 | `sub_555F80` | 168 | MATCH | 5_start_game_to_match | Fact_555F80 |
+| 752 | `sub_5562E0` | 108 | MATCH | 5_start_game_to_match | Fact_5562E0 |
 | 753 | `sub_5795D0` | 108 | MATCH | 5_start_game_to_match | S57GetBulk::Get_5795D0 |
+| 754 | `sub_556C40` | 60 | MATCH | 5_start_game_to_match | Fact_556C40 |
 | 755 | `sub_5795F0` | 60 | MATCH | 5_start_game_to_match | S57GetBulk::Get_5795F0 |
 | 756 | `sub_5569A0` | 204 | MATCH | 5_start_game_to_match | Fact_5569A0 |
 | 757 | `sub_553D50` | 276 | MATCH | 5_start_game_to_match | Fact_553D50 |
+| 758 | `sub_5612F0` | 204 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Upgrade_5612F0 |
 | 759 | `sub_4AB180` | 624 | MATCH | 5_start_game_to_match | C_vt622368::M_4AB180 |
 | 760 | `sub_553540` | 498 | MATCH | 5_start_game_to_match | Fact_553540 |
 | 761 | `sub_5551A0` | 216 | MATCH | 5_start_game_to_match | Fact_5551A0 |
 | 762 | `sub_552AE0` | 168 | MATCH | 5_start_game_to_match | ForEachPlayer_552AE0 |
+| 763 | `sub_567B90` | 180 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Get_567B90 |
+| 764 | `sub_567B50` | 180 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Get_567B50 |
 | 765 | `sub_5566D0` | 552 | MATCH | 5_start_game_to_match | Get_5566D0 |
-| 766 | `sub_411B40` | 552 | MATCH | 5_start_game_to_match | S411AF0::M_411B40 |
+| 766 | `sub_411B40` | 552 | MATCH | 5_start_game_to_match | S411A40::M_411B40 |
 | 767 | `sub_554810` | 708 | MATCH | 5_start_game_to_match | Fact_554810 |
 | 768 | `sub_556650` | 24 | MATCH | 5_start_game_to_match | Fact_556650 |
 | 769 | `sub_551B90` | 72 | MATCH | 5_start_game_to_match | ForEachPlayer_551B90 |
+| 770 | `sub_5565C0` | 60 | MATCH | 5_start_game_to_match | Fact_5565C0 |
 | 771 | `sub_555690` | 432 | MATCH | 5_start_game_to_match | Fact_555690 |
 | 772 | `sub_552300` | 300 | MATCH | 5_start_game_to_match | ForEachPlayer_552300 |
 | 773 | `sub_554E90` | 168 | MATCH | 5_start_game_to_match | Fact_554E90 |
@@ -783,6 +751,7 @@
 | 781 | `sub_554CA0` | 12 | MATCH | 5_start_game_to_match | Fact_554CA0 |
 | 782 | `sub_5542E0` | 96 | MATCH | 5_start_game_to_match | Fact_5542E0 |
 | 783 | `sub_409EC0` | 36 | MATCH | 5_start_game_to_match | C_cluster_40F0C0_Op2::Call_409EC0 |
+| 784 | `sub_54F1A0` | 36 | MATCH | 5_start_game_to_match | sub_54F1A0 |
 | 785 | `sub_562F00` | 36 | MATCH | 5_start_game_to_match | S562F00::Set_562F00 |
 | 786 | `sub_556130` | 204 | MATCH | 5_start_game_to_match | Fact_556130 |
 | 789 | `sub_553C60` | 108 | MATCH | 5_start_game_to_match | Fact_553C60 |
@@ -792,7 +761,7 @@
 | 794 | `sub_556490` | 12 | MATCH | 5_start_game_to_match | Fact_556490 |
 | 795 | `sub_554D30` | 12 | MATCH | 5_start_game_to_match | Fact_554D30 |
 | 796 | `sub_5560A0` | 12 | MATCH | 5_start_game_to_match | Fact_5560A0 |
-| 797 | `sub_5508F0` | 12 | MATCH | 5_start_game_to_match | S5508F0::Get_5508F0 |
+| 797 | `sub_5508F0` | 12 | MATCH | 5_start_game_to_match | T5502B0List::Get_5508F0 |
 | 798 | `sub_556240` | 12 | MATCH | 5_start_game_to_match | Fact_556240 |
 | 799 | `sub_553B20` | 48 | MATCH | 5_start_game_to_match | Fact_553B20 |
 | 800 | `sub_556360` | 24 | MATCH | 5_start_game_to_match | Fact_556360 |
@@ -800,32 +769,63 @@
 | 803 | `sub_5BB150` | 27 | MATCH | 4_click_random_map | C_vt62C1E0::Get_5BB150 |
 | 804 | `sub_418880` | 7 | MATCH | 5_start_game_to_match | S418930AI::F_418880_418880 |
 | 805 | `sub_419120` | 41 | MATCH | 5_start_game_to_match | S413AI::F_419120_419120 |
-| 806 | `sub_5EA410` | 41 | MATCH | 5_start_game_to_match | C_view::M_5EA410 |
+| 806 | `sub_5EA410` | 41 | MATCH | 5_start_game_to_match | C_vt62D238::M_5EA410 |
 | 808 | `sub_414AD0` | 12 | MATCH | 5_start_game_to_match | S413AI::F_414AD0_414AD0 |
 | 809 | `sub_4175E0` | 12 | MATCH | 5_start_game_to_match | S413AI::F_4175E0_4175E0 |
+| 810 | `sub_588090` | 34 | MATCH | 5_start_game_to_match | C_vt62A544::Update_588090 |
+| 811 | `sub_5841C0` | 8 | MATCH | 5_start_game_to_match | C_vt629E10::Notify_5841C0 |
 | 812 | `sub_416D20` | 13 | MATCH | 5_start_game_to_match | C_vt62A628::M_416D20 |
 | 813 | `sub_415760` | 13 | MATCH | 5_start_game_to_match | S413AI::F_415760_415760 |
 | 814 | `sub_436AF0` | 13 | MATCH | 5_start_game_to_match | C_vt61E328::M_436AF0 |
 | 815 | `sub_531B50` | 3 | MATCH | 5_start_game_to_match | C_vt627428::M_531B50 |
 | 816 | `sub_4174F0` | 5 | MATCH | 5_start_game_to_match | S413AI::F_4174F0_4174F0 |
 | 817 | `sub_4937A0` | 12 | MATCH | 5_start_game_to_match | S4937A0::Get_4937A0 |
+| 818 | `sub_4A7060` | 1 | MATCH | 5_start_game_to_match | TPtList_4A6E60::M_4A7060 |
+| 823 | `sub_567FC0` | 4 | MATCH | 5_start_game_to_match | List55FA40::Contains_567FC0 |
+| 824 | `sub_567980` | 4 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Add_567980 |
+| 825 | `sub_5845D0` | 3 | MATCH | 5_start_game_to_match | C_vt629EF4::Notify_5845D0 |
+| 828 | `sub_495260` | 3 | MATCH | 5_start_game_to_match | Path_496480_Sys::Grow_495260 |
+| 830 | `sub_587DC0` | 1 | MATCH | 5_start_game_to_match | C_vt62A544::Notify_587DC0 |
+| 832 | `sub_413510` | 1 | MATCH | 5_start_game_to_match | S413AI::F_413510_413510 |
+| 833 | `sub_413540` | 1 | MATCH | 5_start_game_to_match | S413AI::F_413540_413540 |
 | 835 | `sub_5606A0` | 1 | MATCH | 5_start_game_to_match | sub_5606A0 |
 | 836 | `sub_473690` | 119 | MATCH | 5_start_game_to_match | Sc473690::Get_473690 |
+| 837 | `sub_48D790` | 1 | MATCH | 5_start_game_to_match | C_vt61CE24::Path_48D790 |
+| 839 | `sub_487370` | 2 | MATCH | 5_start_game_to_match | C_cluster_4872D0::Get_487370 |
+| 840 | `sub_4873A0` | 2 | MATCH | 5_start_game_to_match | C_cluster_4872D0::Find_4873A0 |
+| 841 | `sub_483740` | 2 | MATCH | 5_start_game_to_match | C_cluster_483790::Same_483740 |
+| 842 | `sub_483F00` | 2 | MATCH | 5_start_game_to_match | C_cluster_483790::FindPath_483F00 |
 | 843 | `sub_484880` | 4 | MATCH | 5_start_game_to_match | C_cluster_483790::Mark_484880 |
+| 844 | `sub_484A30` | 20 | MATCH | 5_start_game_to_match | C_cluster_483790::MarkCell_484A30 |
+| 846 | `sub_484430` | 2 | MATCH | 5_start_game_to_match | C_cluster_483790::Search_484430 |
 | 847 | `sub_484DE0` | 5 | MATCH | 5_start_game_to_match | C_cluster_483790::NewNode_484DE0 |
 | 848 | `sub_484D80` | 11 | MATCH | 5_start_game_to_match | C_cluster_483790::Insert_484D80 |
+| 850 | `sub_484E70` | 3 | MATCH | 5_start_game_to_match | C_cluster_483790::Line_484E70 |
+| 851 | `sub_57D3D0` | 1 | MATCH | 5_start_game_to_match | C_vt629C5C::Mark_57D3D0 |
 | 853 | `sub_55F910` | 24 | MATCH | 5_start_game_to_match | S55F910::Get_55F910 |
 | 854 | `sub_55F940` | 24 | MATCH | 5_start_game_to_match | S55F940::Get_55F940 |
 | 855 | `sub_55EAD0` | 24 | MATCH | 5_start_game_to_match | C_cluster_55FA40::IsSet_55EAD0 |
+| 856 | `sub_57D520` | 1 | MATCH | 5_start_game_to_match | C_vt629C5C::Send_57D520 |
 | 857 | `sub_4AAFD0` | 1 | MATCH | 5_start_game_to_match | C_vt622368::Forward_4AAFD0 |
+| 858 | `sub_43DA20` | 1 | MATCH | 5_start_game_to_match | TCommand61E8A0::Queue_43DA20 |
+| 859 | `sub_43D4A0` | 1 | MATCH | 5_start_game_to_match | TCommand61E8A0::Submit_43D4A0 |
+| 860 | `sub_43D450` | 1 | MATCH | 5_start_game_to_match | TCommand61E8A0::IsRepeat_43D450 |
+| 861 | `sub_426600` | 1 | MATCH | 5_start_game_to_match | C_global_66451C::M_426600 |
+| 862 | `sub_426620` | 1 | MATCH | 5_start_game_to_match | C_global_66451C::M_426620 |
+| 863 | `sub_437880` | 1 | MATCH | 5_start_game_to_match | C_cluster_437740::M_437880 |
 | 864 | `sub_4263E0` | 1 | MATCH | 5_start_game_to_match | C_global_66451C::M_4263E0 |
+| 865 | `sub_437520` | 1 | MATCH | 5_start_game_to_match | C_cluster_437740::M_437520 |
 | 866 | `sub_437740` | 1 | MATCH | 5_start_game_to_match | C_cluster_437740::MarkRecord_437740 |
+| 867 | `sub_58AAA0` | 1 | MATCH | 5_start_game_to_match | C_vt62AAE0::M_58AAA0 |
+| 869 | `sub_43BDF0` | 1 | MATCH | 5_start_game_to_match | TCommand61E8A0::Exec_43BDF0 |
 | 870 | `sub_4AB020` | 1 | MATCH | 5_start_game_to_match | C_vt622368::Forward_4AB020 |
 | 871 | `sub_413350` | 1 | MATCH | 5_start_game_to_match | S413AI::F_413350_413350 |
 | 873 | `sub_417690` | 1 | MATCH | 5_start_game_to_match | S413AI::F_417690_417690 |
+| 874 | `sub_415D90` | 1 | MATCH | 5_start_game_to_match | S413AI::F_415D90_415D90 |
 | 875 | `sub_436690` | 1 | MATCH | 5_start_game_to_match | C_vt61E328::M_436690 |
 | 876 | `sub_4039E0` | 1 | MATCH | 5_start_game_to_match | Sc4039E0::Init_4039E0 |
 | 877 | `sub_403A20` | 1 | MATCH | 5_start_game_to_match | C_vt61C800::M_403A20 |
+| 879 | `sub_48BD90` | 1 | MATCH | 5_start_game_to_match | Smooth_48BD90 |
 
 ## CRT / library (65)
 

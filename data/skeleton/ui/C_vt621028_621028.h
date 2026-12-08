@@ -10,12 +10,12 @@
 class C_vt621028 {
 public:
     virtual void slot_000();  // slot +0x000: sub_476B90 [matched] — Source/ui/C_vt620C7C.cpp
-    virtual void slot_001();  // slot +0x004: sub_4770B0 [lifted]
-    virtual void slot_002();  // slot +0x008: sub_477110 [lifted]
-    virtual void slot_003();  // slot +0x00C: sub_477140 [lifted]
-    virtual void slot_004();  // slot +0x010: sub_477170 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_4770B0 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_002();  // slot +0x008: sub_477110 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_003();  // slot +0x00C: sub_477140 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_004();  // slot +0x010: sub_477170 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_005();  // slot +0x014: sub_4771A0 [matched] — Source/ui/C_vt620C7C.cpp
-    virtual void slot_006();  // slot +0x018: sub_4771D0 [lifted]
+    virtual void slot_006();  // slot +0x018: sub_4771D0 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_007();  // slot +0x01C: sub_476F70 [lifted]
     virtual void slot_008();  // slot +0x020: sub_477040 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_009();  // slot +0x024: sub_47A080 [wip] — Source/ui/C_vt620C7C.cpp

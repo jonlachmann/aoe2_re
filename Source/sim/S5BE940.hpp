@@ -27,7 +27,8 @@ class S5BE940 {
 public:
     S5BEItem** array_0;
     int field_4;
-    char pad_08[0x1c - 0x08];
+    int field_8;                // +0x08
+    char pad_0c[0x1c - 0x0c];
     int field_1c;
     char pad_20[0x34 - 0x20];
     int field_34;
@@ -55,4 +56,14 @@ public:
     bool Get4_5BEB70(int* a, int* b, int* c, int* d);
     bool Get2_5BEBE0(int* a, int* b);
     void Adjust_5BEC40(int limit);
+    S5BE940* Init_5BDDB0(int** table, int a2);           // ctor
+    S5BE940* Load_5BDDF0(int fd, int** table, int a3);   // load ctor
+    void Free_5BDF70();                                   // dtor body
+    void Save_5BDFB0(int fd);
+    char AddUnit_5BEA60(int id);
+    void Reset_5BE880();
+    bool SetField_5BE8E0(int index, int v);
+    bool SetText_5BE9B0(char* s, int v);
+    bool SetText2_5BE9F0(char* s, int v);
+    void Clear_5BEA30();
 };

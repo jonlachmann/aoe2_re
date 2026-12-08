@@ -13,6 +13,33 @@ class Sd40A200 {
 public:
     Sd40A200* D_40A200(int flags);
 };
+
+// 0x40A190 — default constructor: base 0x409F50, zero the counters, -1 the
+// ids, vtable 0x61D324.
+MATCH_FUNC(0x40A190)
+C_vt61D324* C_vt61D324::Init_40A190()
+{
+    Init_409F50();
+    field_6c = 0;
+    field_70 = 0;
+    field_78 = 0;
+    field_7c = 0;
+    field_80 = 0;
+    field_84 = 0;
+    field_88 = 0;
+    field_9c = 0;
+    field_a0 = 0;
+    field_a8 = 0;
+    field_74 = -1;
+    field_ac = 0;
+    field_8c = -1;
+    field_90 = -1;
+    field_a4 = -1;
+    vtbl_00 = (void*)0x61d324;
+    field_94 = -1;
+    field_98 = -1;
+    return this;
+}
 MATCH_FUNC(0x40A200)
 Sd40A200* Sd40A200::D_40A200(int flags)
 {

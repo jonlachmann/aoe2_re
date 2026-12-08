@@ -12,7 +12,11 @@ class C_vt62B5A0;
 struct TB5Proto {                 // master object (unit type)
     char pad_00[4];
     unsigned char type_04;        // +0x04
-    char pad_05[0x16 - 5];
+    char pad_05[3];
+    int name_08;                  // +0x08
+    char pad_0c[0x10 - 0x0c];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
     char pad_18[0xb1 - 0x18];
     unsigned char b_b1;           // +0xB1
@@ -20,7 +24,8 @@ struct TB5Proto {                 // master object (unit type)
     unsigned char b_b3;           // +0xB3
     char pad_b4[0x16c - 0xb4];
     struct { short kind; short amount; short flag; } cost_16c[3];  // +0x16C
-    char pad_17e[0x1fa - 0x17e];
+    char pad_17e[0x1f8 - 0x17e];
+    short upgrade_1f8;            // +0x1F8 building that replaces it
     short field_1fa;              // +0x1FA
 };
 class TB5Sub {
@@ -48,13 +53,15 @@ public:
     virtual int Test_2E0(int a);  // +0x2E0
     int id_04;                    // +0x04
     TB5Proto* proto_08;           // +0x08
-    char pad_0c[0x10 - 0x0c];
+    C_vt62B5A0* owner_0c;         // +0x0C owning player
     int f_10;                     // +0x10
     char pad_14[0x18 - 0x14];
     TB5Sub* sub_18;               // +0x18
     char pad_1c[0x38 - 0x1c];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
+    char pad_40[0x48 - 0x40];
+    unsigned char b_48;           // +0x48
     void* Act_52BDA0();
     void M_52F5D0(float v);
     void M_537610();
@@ -67,13 +74,30 @@ public:
     TB5Node* head_04;             // +0x04
     void Remove_499DD0(TB5Obj* obj, int flag);
 };
-struct TB5ObjList { char pad_00[4]; TB5Obj** items_04; int count_08; };
+struct TB5ObjList {
+    char pad_00[4];
+    TB5Obj** items_04;            // +0x04
+    int count_08;                 // +0x08
+    TB5Obj* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+};
+struct TB5Map { char pad_00[8]; int w_08; int h_0c; };   // world +0x34
+struct TB5Scen {                  // world +0x6C scenario
+    char pad_00[0x1050];
+    char* aiFile_1050;            // +0x1050 AI script name
+    char pad_1054[0x1398 - 0x1054];
+    char* aiNames_1398[1];        // +0x1398 per-player rule set
+    char pad_139c[0x61f0 - 0x139c];
+    int x_61f0;                   // +0x61F0 camera start
+    int y_61f4;                   // +0x61F4
+};
 class TB5Visible { public: char M_5DDB50(int x, int y); };
 class TB5Explored { public: void M_5DD5F0(int id, int r); };
 struct TB5Player {
     char pad_00[0x88];
     TB5Visible* vis_88;           // +0x88
-    char pad_8c[0x164 - 0x8c];
+    char pad_8c[0x98 - 0x8c];
+    char* name_98;                // +0x98
+    char pad_9c[0x164 - 0x9c];
     TB5Explored* exp_164;         // +0x164
 };
 class TB5World68 {
@@ -89,14 +113,26 @@ public:
 };
 class TB5World {
 public:
-    char pad_00[0x29];
+    char pad_00[0x10];
+    unsigned int time_10;         // +0x10 game time (ms)
+    char pad_14[0x29 - 0x14];
     unsigned char b_29;           // +0x29
-    char pad_2a[0x48 - 0x2a];
+    char pad_2a[0x34 - 0x2a];
+    TB5Map* map_34;               // +0x34
+    char pad_38[0x48 - 0x38];
     short count_48;               // +0x48
     char pad_4a[2];
     TB5Player** players_4c;       // +0x4C
     char pad_50[0x68 - 0x50];
     TB5World68* f_68;             // +0x68
+    TB5Scen* scen_6c;             // +0x6C
+    char pad_70[0x94 - 0x70];
+    short curPlayer_94;           // +0x94 local player index
+    char pad_96[0xa8 - 0x96];
+    float step_a8;                // +0xA8 seconds per tick
+    char pad_ac[0x11c - 0xac];
+    int player_11c;               // +0x11C current player index
+    void M_5EA1F0(int id);
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
     void M_5EA9D0();
     TB5Obj* Get_5EA420(int id);
@@ -210,36 +246,78 @@ public:
     virtual void Notify_78(int id, float amount, int flag);  // +0x78
 };
 
+class TB5Obj88 { public: float M_5DDCF0(); };
+// 0x1C-byte alert node list at player +0x105C (0x59D370).
+struct TB5Alert {
+    int id_00;                    // +0x00 object id
+    int count_04;                 // +0x04 ticks left
+    int player_08;                // +0x08
+    float x_0c;                   // +0x0C
+    float y_10;                   // +0x10
+    unsigned char flags_14;       // +0x14
+    char pad_15[3];
+    TB5Alert* next_18;            // +0x18
+};
+// 0x80-byte slot at player +0x16E4 (9 entries, 0x59D370).
+struct TB5Slot {
+    char b_00;                    // +0x00
+    char pad_01[7];
+    unsigned int time_08;         // +0x08
+    char pad_0c[0x7c - 0x0c];
+    char flag_7c;                 // +0x7C
+    char pad_7d[3];
+};
+
 class C_vt62B5A0 {
 public:
     char pad_00[0x40];
     float f_40, f_44, f_48, f_4c; // +0x40
-    char pad_50[0x70 - 0x50];
+    float f_50[4];                // +0x50
+    char pad_60[0x70 - 0x60];
     int masterCount_70;           // +0x70
     TB5Proto** masters_74;        // +0x74
     TB5ObjList* list_78;          // +0x78
     char pad_7c[0x84 - 0x7c];
     TB5Obj84* obj_84;             // +0x84
-    char pad_88[0x8c - 0x88];
+    TB5Obj88* obj_88;             // +0x88
     TB5World* world_8c;           // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
-    char pad_a0[0xa8 - 0xa0];
+    char pad_a0[2];
+    char b_a2;                    // +0xA2
+    char pad_a3[0xa8 - 0xa3];
     float* attr_a8;               // +0xA8
     char pad_ac[0x150 - 0xac];
     int f_150;                    // +0x150
-    char pad_154[0x102c - 0x154];
+    char pad_154[0x634 - 0x154];
+    short w_634;                  // +0x634
+    char pad_636[0x102c - 0x636];
     TB5Tech* tech_102c;           // +0x102C
-    char pad_1030[0x1068 - 0x1030];
+    char pad_1030[0x105c - 0x1030];
+    TB5Alert* alerts_105c;        // +0x105C
+    char pad_1060[4];
+    float time_1064;              // +0x1064 accumulated tick time
     TB5View* view_1068;           // +0x1068
     char pad_106c[0x1674 - 0x106c];
     S538660* res_1674;            // +0x1674
-    char pad_1678[0x1bd8 - 0x1678];
+    char pad_1678[0x16e4 - 0x1678];
+    TB5Slot slots_16e4[9];        // +0x16E4
+    char pad_1b64[0x1bd8 - 0x1b64];
     TB5Set* set_1bd8;             // +0x1BD8
     char pad_1bdc[0x1c00 - 0x1bdc];
     TB5Set* set_1c00;             // +0x1C00
     int count_1c04;               // +0x1C04
 
+    void Update_59D370();
+    char CanAfford_59F7F0(short id, short* why, float mult, int noPop, int a5, int a6);
+    void Start_59FD70();
+    void AddCost_5A01F0(short id, int a2, class T5A01F0Out* out, int a4);
+    void InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5);
+    void Base_4ACA10(int x, int y);
+    void Base_4ACA30(float x, float y, int force);
+    void Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6);
+    void M_5A4A60(int idx, char b, int code, int a4, int a5);
+    void Base_4AC440();
     int Get_48F970();             // +0x04 (generic folded getter)
     int Base_4AE810(void* obj, int a2, int a3);   // base-class method (0x4AE810)
     TB5Obj* Base_4AD4F0(int a1, int a2, int a3, int a4, int a5);
@@ -251,6 +329,8 @@ public:
     void Base_4ACE30(int a1, int a2, int a3, int a4);
     void Base_4AD2E0(int a1, int a2);
 
+    void GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
+                        short* k2, short* a2, float mult);
     TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
     void Tech_59FAD0(int a1, char flag);
     void Res_59FCF0();

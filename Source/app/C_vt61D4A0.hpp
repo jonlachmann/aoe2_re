@@ -13,5 +13,7 @@ public:
     char name_10c[6][0x1e];       // +0x10C
 
     C_vt61D4A0* Init_40D370(int a1, int a2);
+    void Dtor_40D640();
+    int Save_40D660(int fd);
     void SetPersonality_40D690(int kind);
 };

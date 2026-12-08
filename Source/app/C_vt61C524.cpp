@@ -1237,6 +1237,63 @@ C_vt61CAB4* C_vt61C524::M_409810(int a1)
 #endif
 }
 
+// 0x409880 — slot +0x10: rebuild the +0x10 / +0x14 object pointers from the
+// ids loaded into them (unit 0x529B40), refresh their ids, and relink the
+// +0x34 list (0x405860).
+#ifndef MATCHED_NATIVE
+class R409880 { public: U61C524* Relink_529B40(int id); };
+class L409880 { public: void Relink_405860(); };
+MATCH_FUNC(0x409880)
+void C_vt61C524::Relink_409880()
+{
+    if (field_10) {
+        field_10 = (int)((R409880*)field_08)->Relink_529B40(field_10);
+        if (field_10)
+            field_18 = ((U61C524*)field_10)->id_04;
+    }
+    if (target_14) {
+        target_14 = ((R409880*)field_08)->Relink_529B40((int)target_14);
+        if (target_14)
+            target_id_1c = target_14->id_04;
+    }
+    if (field_34)
+        ((L409880*)field_34)->Relink_405860();
+}
+
+// 0x409A40 — slots +0x20/+0x24: drop the +0x10 / +0x14 objects once gone
+// (state >= 7) through slots +0x54 / +0x58.
+MATCH_FUNC(0x409A40)
+bool C_vt61C524::Check_409A40()
+{
+    if (field_10 && ((U61C524*)field_10)->state_48 >= 7)
+        M_402960(0);
+    if (target_14 && target_14->state_48 >= 7)
+        M_409B50(0);
+    return true;
+}
+
+// 0x409A80 — Check_409A40, then the +0x34 sub-action list's slot +0x10 while
+// it holds entries, else state == 1 (the ternary drops VC6's xor eax).
+class L409A80 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual bool Done_10();                     // +0x10
+    char pad_04[4];
+    int count_08;                 // +0x08
+};
+MATCH_FUNC(0x409A80)
+bool C_vt61C524::Check_409A80()
+{
+    if (field_10 && ((U61C524*)field_10)->state_48 >= 7)
+        M_402960(0);
+    if (target_14 && target_14->state_48 >= 7)
+        M_409B50(0);
+    if (((L409A80*)field_34)->count_08)
+        return ((L409A80*)field_34)->Done_10();
+    return state_0c == 1 ? true : false;
+}
+#endif
+
 MATCH_FUNC(0x409B50)
 void C_vt61C524::M_409B50(U61C524* t)
 {
@@ -1272,6 +1329,15 @@ U61C524* C_vt61C524::M_409E20()
 {
     if (this->field_18 >= 0)
         return this->field_08->owner_0c->world_8c->Get_5EA420(this->field_18);
+    return 0;
+}
+
+// 0x409E40 — slot +0x50: the +0x14 target looked up again by its id.
+MATCH_FUNC(0x409E40)
+U61C524* C_vt61C524::M_409E40()
+{
+    if (this->target_id_1c >= 0)
+        return this->field_08->owner_0c->world_8c->Get_5EA420(this->target_id_1c);
     return 0;
 }
 

@@ -66,12 +66,16 @@ public:
     void M_498D80();
     int M_498F80(char* name, int a2, int a3);
     int M_4990E0(int a1, int a2, char* name, int a4, int a5);
+    int M_499020(int from, int to, int a3, int a4, int a5);
     int M_499510();
     int M_4995B0();
-    void M_499690();
+    int M_498F00(int a1, int a2, int a3);
+    void M_499660();
+    int M_499690();
     void M_499720();
     void M_499760();
     void M_499850();
+    void M_4999B0();
     int M_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7);
     int M_4988E0();
     int M_498DC0(char a1);

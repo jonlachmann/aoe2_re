@@ -37,7 +37,9 @@ public:
     virtual void p_4(); virtual void p_5(); virtual void p_6(); virtual void p_7();
     virtual void p_8(); virtual void p_9(); virtual void p_10(); virtual void p_11();
     virtual void p_12(); virtual void p_13(); virtual void p_14(); virtual void p_15();
-    virtual void p_16(); virtual void p_17(); virtual void p_18(); virtual void p_19();
+    virtual void p_16(); virtual void p_17();
+    virtual int V_48(int id);      // +0x48
+    virtual void p_19();
     virtual void p_20(); virtual void p_21();
     virtual int V_58(int player);  // +0x58
     char pad_04[0xf0 - 4];
@@ -52,6 +54,10 @@ public:
     unsigned char field_144[10];  // +0x144
 
     C_vt61D460* Init_40CA70(int a1, int a2);
+    void Dtor_40CBA0();
+    int Save_40CC70(int fd);
+    int M_40CFE0();
+    int M_40D320(int p);
     int Get_40CCC0(int p, int kind);
     void Set_40CE70(int p, int kind, int v);
     int M_40CF70(int p);

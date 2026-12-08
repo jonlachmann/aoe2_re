@@ -537,6 +537,8 @@ public:
 class T406170 {
 public:
     Obj406170* M_406170();
+    void M_4060F0();
+    void M_4058C0();
 };
 
 // Master (unit type) view of field_08.
@@ -605,6 +607,28 @@ public:
     VS627428(15) VS627428(16) VS627428(17) VS627428(18)
     virtual void Vt_64(int a);                                      // +0x64
 };
+// Deeper vtable views: +0xEC..+0xF4 (garrison / visibility) and +0x37C.
+#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
+    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
+class Vt627428G {
+public:
+    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
+    VS627428(f0) VS627428(f1) VS627428(f2) VS627428(f3) VS627428(f4)
+    VS627428(f5) VS627428(f6) VS627428(f7) VS627428(f8)
+    virtual void Ungarrison_EC(C_vt627428* u);                      // +0xEC
+    virtual void Vis_F0(void* owner, int a, int b, int c);          // +0xF0
+    virtual void Unvis_F4(void* owner, int a, int b, int c);        // +0xF4
+};
+class Vt627428H {
+public:
+    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
+    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS10_627428(i) VS10_627428(j)
+    VS10_627428(k) VS10_627428(l) VS10_627428(m) VS10_627428(n) VS10_627428(o)
+    VS10_627428(p) VS10_627428(q) VS10_627428(r) VS10_627428(s) VS10_627428(t)
+    VS10_627428(u) VS10_627428(v)
+    VS627428(w0) VS627428(w1) VS627428(w2)
+    virtual void Die_37C();                                         // +0x37C
+};
 
 extern float g_61c598;  // 1.0f
 extern float g_61c588;  // 0.5f
@@ -615,6 +639,53 @@ extern float g_621494;
 extern float g_6277c0;
 extern float g_6277bc;
 extern void __cdecl sub_532F10(C_vt627428* u, float f);
+
+// 0x5353E0 — can take more: 0x52AE20 passes and, for a class-9 resource
+// holder that is not type 0x50, carried + amount stays below the cap (+0x30).
+MATCH_FUNC(0x5353E0)
+bool C_vt627428::M_5353E0()
+{
+    if (!Less_52AE20())
+        return 0;
+    if (field_4C == 9) {
+        Master627428* m = (Master627428*)field_08;
+        if (m->kind_4 != 0x50) {
+            int n = 0;
+            if (field_24)
+                n = *(int*)((char*)field_24 + 4);
+            int c = (int)(n + field_44);
+            unsigned char cap = *((unsigned char*)m + 0x30);
+            bool r = c < cap;
+            return r;
+        }
+    }
+    return 1;
+}
+
+// 0x535440 / 0x535480 — garrison into / out of +0x20: a type-0x50 holder
+// also gets the owner's visibility (vtable +0xF0 / +0xF4, kind 5).
+MATCH_FUNC(0x535440)
+void C_vt627428::M_535440(C_vt627428* o, int a2)
+{
+    Base_435A50(o, a2);
+    if (field_20 == o && ((Master627428*)o->field_08)->kind_4 == 0x50)
+        ((Vt627428G*)o)->Vis_F0(owner_0C, 0, 5, 0);
+}
+
+MATCH_FUNC(0x535480)
+void C_vt627428::M_535480()
+{
+    C_vt627428* g = field_20;
+    if (!g)
+        return;
+    ((Vt627428G*)g)->Ungarrison_EC(this);
+    if (field_20 == g)
+        return;
+    if (((Master627428*)g->field_08)->kind_4 == 0x50)
+        ((Vt627428G*)g)->Unvis_F4(owner_0C, 0, 5, 0);
+    if (field_20 != g)
+        field_180 = 0;
+}
 
 // 0x530360 — count a1: class-4 adds +0x1C0, kind-0x46 with +0x180 adds
 // +0x1F8, class-0x2A with the owner busy flag adds +0x1F0 and +1.0 to the
@@ -866,6 +937,16 @@ public:
     void Found_52F480();
     void Unfound_52F510();
 };
+// 0x52F300 — remember the facing (+0x34) in +0x1B4, flag +0x1A4, then 0x52F320.
+MATCH_FUNC(0x52F300)
+void C_vt627428::M_52F300()
+{
+    char f = field_34;
+    field_1A4 = 1;
+    field_1B4 = f;
+    M_52F320();
+}
+
 MATCH_FUNC(0x52F480)
 void C_vt627428_52F480::Found_52F480()
 {
@@ -1298,6 +1379,23 @@ int C_vt627428::M_531740()
     return v;
 }
 
+// 0x531770 — except for classes 0x32 / 0xC7 / 0x114: base 0x434BC0, then
+// advance the +0x1BC queue (0x4060F0 / 0x4058C0) or, when empty, 0x531050.
+MATCH_FUNC(0x531770)
+void C_vt627428::M_531770()
+{
+    short c = ((Master627428*)field_08)->f10;
+    if (c == 0x32 || c == 0xc7 || c == 0x114)
+        return;
+    Base_434BC0();
+    if (field_1BC->M_406170()) {
+        field_1BC->M_4060F0();
+        field_1BC->M_4058C0();
+        return;
+    }
+    M_531050();
+}
+
 MATCH_FUNC(0x5317D0)
 void C_vt627428::Vt_5317D0(int a1, int a2, int a3, int a4)
 {
@@ -1565,6 +1663,19 @@ void C_vt627428::Vt_52EFF0(float v, char id)
     field_35 = (char)(int)v;
 }
 
+// 0x52F7A0 — percent complete: 100 unless under construction (state 0)
+// with a nonzero build time (+0x17E).
+MATCH_FUNC(0x52F7A0)
+short C_vt627428::M_52F7A0()
+{
+    if (field_48)
+        return 100;
+    short t = ((Master627428*)field_08)->f17e;
+    if (!t)
+        return 100;
+    return (short)(field_218 / t * 100.0f);
+}
+
 // 0x52F7F0 — vtable +0x60: when the target matches the type's id set the
 // +0x40 slot, copy via 0x533A80, then bump 0x52F210 when +0x1C0 is set.
 MATCH_FUNC(0x52F7F0)
@@ -1643,6 +1754,25 @@ void C_vt627428::M_531F30(int a1, int a2, int a3)
         M_532C60(0);
 }
 
+// 0x532C10 — (x, y) is free for type p (its +0x24 blocked test): copy it out.
+class T532C10Proto {
+public:
+    VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4)
+    VS627428(a5) VS627428(a6) VS627428(a7) VS627428(a8)
+    virtual char Blocked_24(void* owner, float x, float y, int a4, int a5, int a6,
+                            int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
+};
+MATCH_FUNC(0x532C10)
+char C_vt627428::M_532C10(T532C10Proto* p, float x, float y, float* ox, float* oy)
+{
+    if (!p->Blocked_24(owner_0C, x, y, 0, 1, 1, 1, 0, 0, 1, 0, 0)) {
+        *ox = x;
+        *oy = y;
+        return 1;
+    }
+    return 0;
+}
+
 // 0x532C60 — set the +0x249 flag and notify the owner's list.
 MATCH_FUNC(0x532C60)
 void C_vt627428::M_532C60(unsigned char v)
@@ -1670,6 +1800,18 @@ void C_vt627428::M_533A60(int a1)
     ((T434BF0Call*)this)->M_434BF0(a1);
 }
 
+// 0x536CA0 — can the owner afford repairing the missing hit points (half
+// the type's cost scaled by the damaged fraction; owner 0x59F7F0)?
+class Own536CA0 { public: char M_59F7F0(short id, int a2, float n, int a4, int a5, int a6); };
+MATCH_FUNC(0x536CA0)
+int C_vt627428::M_536CA0()
+{
+    Master627428* m = (Master627428*)field_08;
+    float hp = m->hp_2a;
+    hp = (hp - hp_30) / hp;
+    return ((Own536CA0*)owner_0C)->M_59F7F0(m->f10, 0, hp * 0.5f, 0, 0, 0) != 0;
+}
+
 // 0x536FF0 — grouped id switch: 2->0, 1->1, 0x38->2, 3->3, 0->4, else -1.
 MATCH_FUNC(0x536FF0)
 int C_vt627428::M_536FF0(int a1)
@@ -1688,6 +1830,44 @@ int C_vt627428::M_536FF0(int a1)
     default:
         return -1;
     }
+}
+
+// 0x537090 — inverse of 0x536FF0: 0->2, 1->1, 2->0x38, 3->3, 4->0, else -1.
+MATCH_FUNC(0x537090)
+int C_vt627428::M_537090(int a1)
+{
+    switch (a1) {
+    case 0:
+        return 2;
+    case 1:
+        return 1;
+    case 2:
+        return 0x38;
+    case 3:
+        return 3;
+    case 4:
+        return 0;
+    default:
+        return -1;
+    }
+}
+
+// 0x537290 / 0x5372E0 — for gatherer classes (0, 0x2C, 4, 0x24) and v > 0,
+// add / subtract this object's 0x5371A0 rate divided by v into *acc.
+MATCH_FUNC(0x537290)
+void C_vt627428::M_537290(float* acc, float v)
+{
+    short c = ((Master627428*)field_08)->class_16;
+    if ((c == 0 || c == 0x2c || c == 4 || c == 0x24) && v > 0.0)
+        *acc += M_5371A0() / v;
+}
+
+MATCH_FUNC(0x5372E0)
+void C_vt627428::M_5372E0(float* acc, float v)
+{
+    short c = ((Master627428*)field_08)->class_16;
+    if ((c == 0 || c == 0x2c || c == 4 || c == 0x24) && v > g_61C584)
+        *acc -= M_5371A0() / v;
 }
 
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
@@ -2013,6 +2193,20 @@ void C_vt627428::M_52DB00()
         if (u[0x90 + i] >= 4 && *(short*)(u + 0x72 + i * 2) >= 0)
             owner_0C->Vt_78(*(short*)(u + 0x72 + i * 2), *(float*)(u + 0x78 + i * 4), 0);
     }
+}
+
+// 0x52DB60 — vtable +0x37C when alive, base 0x408030, then drop the
+// map-cell registration (owner +0x90, 0x45DAB0).
+MATCH_FUNC(0x52DB60)
+void C_vt627428::M_52DB60()
+{
+#ifndef MATCHED_NATIVE
+    if (field_48 == 2)
+        ((Vt627428H*)this)->Die_37C();
+    Base_408030();
+    ((Own52F480*)owner_0C)->map_90->M_45DAB0(this);
+    field_254 = 0;
+#endif
 }
 
 // 0x52EA20 — vtable +0xF0: reveal around this object.

@@ -131,6 +131,177 @@ int S524320::Lookup_524320()
     return result;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x5A7420 — constructor: panel base (0x4A0270), vtable 0x62BC64, keep the
+// config args, clear the object snapshot (no object id -1, poll 500 ms,
+// mode 1), the per-player counters and the 0x29 record flags; base setup
+// 0x4A0460(a1, a2) (failure sets +0xDC), then select player a9 and load the
+// four panel shapes (each dropped again when it did not load).
+#include "ui/T51E7F0Entry.hpp"
+class C_tpnl_obj_Base {
+public:
+    C_tpnl_obj_Base();            // 0x4A0270
+    ~C_tpnl_obj_Base();
+    virtual void vslot_00();
+    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC setup failed
+    char pad_e0[0xf8 - 0xe0];
+};
+class C_tpnl_obj_5A7420 : public C_tpnl_obj_Base {
+public:
+    C_tpnl_obj_5A7420(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, O5AADPlr* a9);
+    virtual void vslot_00();
+    void M_5A7870(O5AADPlr* p);
+    int field_f8;                 // +0xF8
+    int field_fc;                 // +0xFC
+    int field_100;                // +0x100
+    T51E7F0Entry* field_104;      // +0x104 "health.shp"
+    T51E7F0Entry* field_108;      // +0x108 "itemicon.shp"
+    int field_10c;                // +0x10C
+    int field_110;                // +0x110
+    int field_114;                // +0x114
+    T51E7F0Entry* field_118;      // +0x118 "sundial.shp"
+    T51E7F0Entry* field_11c;      // +0x11C "unithalo.shp"
+    S5ABD60Rec rec[0x29];         // +0x120
+    int f82c;                     // +0x82C
+    int f830;                     // +0x830
+    int f834;                     // +0x834
+    int f838[5];                  // +0x838
+    int f84c;                     // +0x84C
+    int f850;                     // +0x850
+    int f854;                     // +0x854
+    int f858;                     // +0x858
+    unsigned long f85c;           // +0x85C
+    unsigned long f860;           // +0x860
+    char b864;                    // +0x864
+    char pad_865[3];
+    int f868;                     // +0x868
+    char pad_86c[4];
+    short w870;                   // +0x870
+    char pad_872[2];
+    int f874;                     // +0x874
+    char b878;                    // +0x878
+    char pad_879[3];
+    int f87c;                     // +0x87C
+    char pad_880[0x88c - 0x880];
+    int f88c;                     // +0x88C
+    short w890, w892, w894;       // +0x890
+    char pad_896[2];
+    int f898;                     // +0x898
+    int f89c;                     // +0x89C
+    short w8a0, w8a2, w8a4;       // +0x8A0
+    char b8a6;                    // +0x8A6
+    char pad_8a7[0x90a - 0x8a7];
+    char b90a;                    // +0x90A
+    char pad_90b;
+    int f90c;                     // +0x90C
+    int f910;                     // +0x910
+    int f914;                     // +0x914
+    int f918;                     // +0x918
+    char b91c;                    // +0x91C
+    char pad_91d[3];
+    int f920;                     // +0x920
+    char pad_924[4];
+    char b928;                    // +0x928
+    char pad_929[3];
+    int f92c[9];                  // +0x92C
+    int f950;                     // +0x950
+    char b954, b955, b956;        // +0x954
+    char pad_957;
+    short w958;                   // +0x958
+    char pad_95a[2];
+    int f95c;                     // +0x95C
+    int f960;                     // +0x960
+    short w964;                   // +0x964
+};
+MATCH_FUNC(0x5A7420)
+C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, O5AADPlr* a9)
+{
+    int i;
+    field_f8 = a3;
+    field_fc = a4;
+    field_100 = a5;
+    field_104 = 0;
+    field_108 = 0;
+    field_10c = a7;
+    field_110 = a8;
+    field_114 = a6;
+    field_118 = 0;
+    field_11c = 0;
+    f850 = 0;
+    f854 = 0;
+    f858 = -1;
+    f85c = 0;
+    f860 = 500;
+    b864 = 1;
+    f868 = 0;
+    w870 = -1;
+    f874 = 0;
+    b878 = 0;
+    f87c = 0;
+    f88c = 0;
+    w890 = 0;
+    w892 = 0;
+    w894 = 0;
+    f898 = 0;
+    f89c = 0;
+    w8a0 = 0;
+    w8a2 = 0;
+    w8a4 = 0;
+    b8a6 = 0;
+    b90a = 0;
+    f90c = 0;
+    f910 = 0;
+    f914 = 0;
+    f918 = 0;
+    b91c = 0;
+    f920 = 0;
+    b928 = 0;
+    f950 = 0;
+    b954 = 0;
+    b955 = 0;
+    b956 = 0;
+    w958 = -1;
+    f95c = -1;
+    f960 = 0;
+    w964 = -1;
+    for (i = 0; i < 9; i++)
+        f92c[i] = 0;
+    for (i = 0; i < 0x29; i++)
+        rec[i].b28 = 0;
+    f82c = -1;
+    f830 = 0;
+    if (!M_4A0460(a1, a2, 0, 0, 0, 0, 0)) {
+        field_dc = 1;
+        return;
+    }
+    M_5A7870(a9);
+    field_104 = new T51E7F0Entry("health.shp", 0xc639);
+    if (field_104 && !field_104->valid_14) {
+        delete field_104;
+        field_104 = 0;
+    }
+    field_108 = new T51E7F0Entry("itemicon.shp", 0xc62b);
+    if (field_108 && !field_108->valid_14) {
+        delete field_108;
+        field_108 = 0;
+    }
+    field_118 = new T51E7F0Entry("sundial.shp", 0xc64c);
+    if (field_118 && !field_118->valid_14) {
+        delete field_118;
+        field_118 = 0;
+    }
+    field_11c = new T51E7F0Entry("unithalo.shp", 0xcf0b);
+    if (field_11c && !field_11c->valid_14) {
+        delete field_11c;
+        field_11c = 0;
+    }
+    f834 = 0;
+    f84c = 0;
+}
+#endif
+
 class Td5a77a0 {
 public:
     void Other_5a77a0();
@@ -402,6 +573,80 @@ tail:
     }
     return 0;
     }
+#endif
+}
+
+// 0x5AB490 — snapshot the shown object's state (owner, type, hp, attack,
+// armour, range, order, garrison, ...) into the panel so the idle tick can
+// detect changes; mode 2 instead caches every player's +0x84 counter.
+MATCH_FUNC(0x5AB490)
+void C_tpnl_obj::Refresh_5AB490()
+{
+#ifndef MATCHED_NATIVE
+    if (b864 == 2) {
+        for (int i = 1; i < 9; i++) {
+            int p = g_O5AAD_6645C4->Player_422210(i);
+            if (p > 0 && p < g_O5AAD_6645C4->f41c->w48)
+                f92c[p] = g_O5AAD_6645C4->f41c->f4c[p]->f84->Get_4A2060();
+        }
+        return;
+    }
+    if (!f854)
+        return;
+    short s1;
+    float r1;
+    b91c = f854->b37;
+    f868 = f854->f8;
+    w870 = f854->w4c;
+    f874 = f854->f44;
+    f88c = f854->f30;
+    w880 = f854->v_218();
+    f910 = f854->f8->f2c;
+    f920 = f854->fc;
+    if (f854->f8->b4 >= 0x46 && f854->f8->b4 != 0xf) {
+        b928 = f854->v_164();
+        f854->v_340(&w890, &s1);
+        f854->v_340(&w892, &s1);
+        f854->v_344(&w894, &s1);
+        f854->v_348(&f898, &r1);
+        f854->v_34c(&f89c, &r1);
+        if (f854->Order_52BDA0())
+            b954 = f854->Order_52BDA0()->b169;
+        else
+            b954 = 0;
+        if (f854->f8->b4 == 0x50) {
+            b955 = f854->b1b5;
+            b956 = f854->b1ec;
+            w958 = f854->w1ee;
+        }
+        f95c = f854->f78;
+        w964 = f854->f8->w16;
+    }
+    if (f854->f8->b4 >= 0x1e) {
+        b90a = f854->b35;
+        f90c = f854->fb8;
+    }
+    if (f854->f8->b4 == 0x50) {
+        O5AADObj* o = f854;
+        b878 = o->b48;
+        f87c = (float)o->Hp_52F7A0();
+        o->v_36c(&w8a0, &w8a2, &w8a4, 0, 0);
+        if (w8a0 != 0x67 && w8a0 != 0x66 && w8a0 != 0x7b && w8a0 != 0x7c && w8a0 != 0x7d
+            && o->Busy_531380(&w8a2, &w8a4))
+            w8a0 = 0x66;
+        O5AADPlr* pl = f850;
+        f914 = (int)pl->fa8->f2c;
+        f918 = (int)pl->fa8->f10;
+        if (f854->fc == pl && (f854->f8->w10 == 0x32 || f854->f8->w10 == 0xc7)) {
+            O5AADHit* h = o->f130->Get_406170();
+            if (h) {
+                float t = h->f2c;
+                t += f854->f44;
+                f950 = (int)(t + 0.5f);
+            }
+        }
+    }
+    f960 = f850->fa8->fc;
 #endif
 }
 

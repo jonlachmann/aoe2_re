@@ -355,3 +355,21 @@ int C_vt6280B4::SetTarget_53D790(T6280B4Target* t, float x, float y, float z)
     SetState_53CD90(4);
     return 1;
 }
+
+// 0x53D7F0 — vtable +0x34: as 0x53D790 without dropping the old target first.
+MATCH_FUNC(0x53D7F0)
+int C_vt6280B4::SetTarget_53D7F0(T6280B4Target* t, float x, float y, float z)
+{
+    if (t)
+    {
+        slot_21(t);
+        SetState_53CD90(5);
+        return 1;
+    }
+    slot_21(0);
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetState_53CD90(4);
+    return 1;
+}

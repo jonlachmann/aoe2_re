@@ -1672,6 +1672,27 @@ void C_global_66451C::M_42DEC0(unsigned int a1, int a2, int a3, int a4)
     sub_4378C0(g_669558, 0x64f860, (int)a1, a2, a3, a4);
 }
 
+// 0x42E2F0 — set our own player name: +0x10F8 and our +0x12C8 row.
+MATCH_FUNC(0x42E2F0)
+void C_global_66451C::M_42E2F0(char* name)
+{
+    strcpy(text_10f8, name);
+    strcpy(field_12c8 + field_10e0 * 0x80, name);
+}
+
+// 0x42E360 — set player id's name row (ours goes through 0x42E2F0; NULL ->
+// "NameIsNULL").
+MATCH_FUNC(0x42E360)
+void C_global_66451C::SetName_42E360(int id, char* name)
+{
+    if (id == field_10e0)
+        M_42E2F0(name);
+    else if (name == 0)
+        strcpy(field_12c8 + id * 0x80, "NameIsNULL");
+    else
+        strcpy(field_12c8 + id * 0x80, name);
+}
+
 // 0x42E3D0 — set the +0x130C window handle.
 MATCH_FUNC(0x42E3D0)
 void C_global_66451C::M_42E3D0(int v)

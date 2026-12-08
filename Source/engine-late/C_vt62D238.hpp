@@ -57,7 +57,7 @@ public:
     virtual void Destroy_0b4(int flag);     // +0xB4 deleting destructor (0x5B57F0)
     virtual void slot_0b8();
     virtual void slot_0bc(void* scen);
-    virtual void slot_0c0();
+    virtual char Load_0c0(char* dir, char* name);  // +0xC0 load by name (0x5B5740)
     virtual char Load_0c4(char* dir, void* a, void* b);  // +0xC4 load (0x5B57F0)
     virtual void SoundsInit_0c8();              // +0xC8 0x5E45E0
     virtual void slot_0cc();
@@ -66,7 +66,7 @@ public:
     virtual void slot_0d8();
     virtual void PostUpdate_0dc();
     virtual void slot_0e0();
-    virtual void slot_0e4();
+    virtual unsigned char Load_0e4(char* name, int mode);  // +0xE4 load a saved game (0x5B84F0)
     virtual void slot_0e8();
     virtual unsigned char Start_0ec(void* setup, int a2);  // +0xEC new world from a setup block (0x5E5A00)
     virtual char Save_0f0(char* path, int a2, int a3); // +0xF0 save game (0x4321B0)

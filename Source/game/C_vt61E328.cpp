@@ -14,7 +14,8 @@ public:
     char pad_00[0x34]; T435AD0Map* map_34;
     char pad_38[0x48 - 0x38]; short count_48; short pad_4a;
     T435AD0Player** players_4c;
-    char pad_50[0xa8 - 0x50]; float dt_a8;
+    char pad_50[0x60 - 0x50]; float** terrain_60; // +0x60 [row][terrain] damage factors
+    char pad_64[0xa8 - 0x64]; float dt_a8;
     int Has_5E68A0(int id);
     int Get_5E68C0(int id);
 };
@@ -24,16 +25,24 @@ struct T435AD0Type {
     char pad[4]; unsigned char kind_4; char pad5[0x10 - 5]; short w_10;
     char pad_12[0x16 - 0x12]; short w_16;
     int field_18;                 // +0x18
-    char pad_1c[0xc8 - 0x1c];
+    char pad_1c[0x2a - 0x1c];
+    short hp_2a;                  // +0x2A max hit points
+    char pad_2c[0x4c - 0x2c];
+    class T4355E0Snd* snd_4c;     // +0x4C damage sound
+    char pad_50[0xc8 - 0x50];
     int task_c8;                  // +0xC8
     int task_cc;                  // +0xCC
     char pad_d0[0x11c - 0xd0];
     int field_11c;                // +0x11C
-    char pad_120[0x128 - 0x120];
+    unsigned char armor_kind_120; // +0x120 default armor class
+    char pad_121;
+    short narmor_122;             // +0x122 armor entries
+    S436B50Ent* armor_124;        // +0x124 {class, amount}
     short count_128;              // +0x128
     short pad_12a;
     S436B50Ent* ents_12c;         // +0x12C
-    char pad_130[0x138 - 0x130];
+    short w_130;                  // +0x130 terrain modifier row (-1 none)
+    char pad_132[0x138 - 0x132];
     float f138;                   // +0x138
     char pad_13c[0x144 - 0x13c];
     short w_144;                  // +0x144
@@ -375,6 +384,102 @@ bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, fl
     T435AD0Type* g = (T435AD0Type*)field_08;
     target->V_78(g->count_128, (int)g->ents_12c, f * a6, owner_0c, arg2, 1);
     return true;
+}
+#endif
+
+// 0x4355E0 — vtable +0x78: take damage. Hit points drop by the slot +0x7C
+// amount; report it (slot +0x170, and to our owner's slot +0x11C when the
+// attacker belongs to someone else), notify the owner (+0x120) on death,
+// play the type's damage sound at the 0x52C240 spot.
+#ifndef MATCHED_NATIVE
+class T4355E0Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+class T4355E0Owner {
+public:
+#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10) V4(11) V4(12) V4(13)
+    V4(14) V4(15) V4(16)
+    virtual void v68(); virtual void v69(); virtual void v70();
+    virtual void V_11C(int id, int who, int msg, int from, int hp, int maxhp); // +0x11C
+    virtual void V_120(int id, int who);                                       // +0x120
+};
+class T4355E0Self {
+public:
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6)
+    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual float V_7C(int a1, int a2, float a3, void* a4, C_vt61E328* a5); // +0x7C
+#undef V4
+    char M_52C240(int* x, int* y);
+};
+MATCH_FUNC(0x4355E0)
+void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a5, int a6)
+{
+    hp_30 = hp_30 - ((T4355E0Self*)this)->V_7C(a1, a2, a3, a4, a5);
+    int who = -1;
+    if (a5) {
+        if (((T435AD0Type*)a5->field_08)->kind_4 == 0x3c)
+            who = a5->field_178;
+        else
+            who = a5->field_04;
+        V_170(who, field_04, 0x1f4, a5->field_04, (int)hp_30, ((T435AD0Type*)field_08)->hp_2a);
+        if (a5->owner_0c != owner_0c)
+            ((T4355E0Owner*)owner_0c)->V_11C(field_04, who, 0x212, a5->field_04, (int)hp_30,
+                                             ((T435AD0Type*)field_08)->hp_2a);
+    }
+    if (hp_30 < 1.0) {
+        hp_30 = 0;
+        ((T4355E0Owner*)owner_0c)->V_120(field_04, who);
+    }
+    if (((T435AD0Type*)field_08)->snd_4c) {
+        int x, y;
+        if (((T4355E0Self*)this)->M_52C240(&x, &y))
+            ((T435AD0Type*)field_08)->snd_4c->Play_51FF10(1, x, y, -1, -1);
+    }
+}
+#endif
+
+// 0x4356F0 — damage of n attack entries {class, amount} against this
+// object's armor (+0x124 list, default +0x120), scaled by the terrain factor
+// and mult; at least 1 when anything was passed.
+// WIP (1 line): the original loads n (ebp) after the `atk` test and the
+// dmg = 0 fld; VC6 here hoists it above both. Tried nested ifs, 0 < n /
+// n >= 1 / atk != 0, dmg defined first, cnt local, permute.py --climb 6.
+#ifndef MATCHED_NATIVE
+struct T4356F0Tile { char pad_00[5]; unsigned char terrain_5; };
+WIP_FUNC(0x4356F0)
+float C_vt61E328::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a5)
+{
+    T435AD0Type* t = (T435AD0Type*)field_08;
+    short row = t->w_130;
+    int narm = t->narmor_122;
+    S436B50Ent* arm = t->armor_124;
+    float terr = 1.0f;
+    if (row >= 0) {
+        T4356F0Tile* tile = (T4356F0Tile*)field_1c;
+        if (tile) {
+            terr = owner_0c->world_8c->terrain_60[row][tile->terrain_5];
+            if (terr == 0.0f)
+                terr = 1.0f;
+        }
+    }
+    float dmg = 0.0f;
+    if (atk && n > 0) {
+        int def = t->armor_kind_120;
+        for (int i = n; i; i--, atk++) {
+            int armor = def;
+            if (arm && narm > 0) {
+                for (int j = 0; j < narm; j++)
+                    if (arm[j].a == atk->a)
+                        armor = arm[j].v;
+            }
+            float fa = armor;
+            float d = (atk->v - fa) * terr * mult;
+            if (d > 0.0)
+                dmg += d;
+        }
+    }
+    if (n > 0 && dmg < 1.0f)
+        dmg = 1.0f;
+    return dmg;
 }
 #endif
 

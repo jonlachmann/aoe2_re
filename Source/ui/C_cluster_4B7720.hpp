@@ -23,7 +23,8 @@ public:
     int field_320;                 // +0x320 shadow colour
     char pad_324[0x334 - 0x324];
     int field_334;                 // +0x334 draw area (redraw through 0x4B7850)
-    char pad_338[0x374 - 0x338];
+    char pad_338[0x370 - 0x338];
+    int field_370;                 // +0x370 (cleared by 0x4B70F0)
     int field_374;                 // +0x374
     int field_378;                 // +0x378
     int field_37c;                 // +0x37C

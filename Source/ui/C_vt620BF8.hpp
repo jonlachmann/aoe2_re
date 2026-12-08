@@ -26,4 +26,9 @@ public:
     int FillRectAt_473820(int x1, int y1, int x2, int y2, int value);   // rect relative to the +0xC/+0x10 origin
     int Max_473AB0();                      // largest cell value
     int Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount);
+    void Dtor_4734D0();
+    void Save_473540(int fd);
+    void Load_4735E0(int fd);
+    int Raise_4737A0(int x, int y, unsigned char amount);
+    int Lower_473930(int x, int y, unsigned char amount);
 };

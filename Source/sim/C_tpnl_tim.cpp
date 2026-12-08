@@ -40,6 +40,84 @@ extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern void* __cdecl sub_5F8F60(int n);
 
+#ifndef MATCHED_NATIVE
+// 0x5AC2E0 — constructor: panel base (0x4A0270), vtable 0x62BEF0, font
+// record 0xB, white text, timer state cleared, the three -1 sentinels, then
+// the base setup 0x4A0460(a1, a2); a failed setup sets +0xDC.
+#include "sim/C_vt62C1E0.hpp"
+class C_tpnl_tim_Base {
+public:
+    C_tpnl_tim_Base();            // 0x4A0270
+    ~C_tpnl_tim_Base();
+    virtual void vslot_00();
+    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    char pad_04[0x80 - 4];
+    int field_80;                 // +0x80
+    char pad_84[0xdc - 0x84];
+    int field_dc;                 // +0xDC setup failed
+    char pad_e0[0xf8 - 0xe0];
+};
+struct T5AC2E0Rect {
+    int x, y, w, h;
+};
+class C_tpnl_tim_5AC2E0 : public C_tpnl_tim_Base {
+public:
+    C_tpnl_tim_5AC2E0(int a1, int a2);
+    virtual void vslot_00();
+    int field_f8;                 // +0xF8 font
+    int field_fc;                 // +0xFC color
+    int field_100;                // +0x100
+    int field_104;                // +0x104
+    int field_108;                // +0x108
+    int field_10c;                // +0x10C
+    int field_110;                // +0x110
+    int field_114;                // +0x114
+    int field_118;                // +0x118
+    int field_11c;                // +0x11C
+    int field_120;                // +0x120
+    int field_124;                // +0x124
+    int field_128;                // +0x128
+    char pad_12c[4];
+    int field_130;                // +0x130
+    int field_134;                // +0x134
+    int field_138;                // +0x138
+    char pad_13c[0x15c - 0x13c];
+    T5AC2E0Rect rect_15c;         // +0x15C
+    int field_16c;                // +0x16C
+    int field_170;                // +0x170
+    int field_174;                // +0x174
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x5AC2E0)
+C_tpnl_tim_5AC2E0::C_tpnl_tim_5AC2E0(int a1, int a2)
+{
+    field_80 = 0;
+    field_f8 = *(int*)g_6645c4->Entry_41F6A0(0xb);
+    field_fc = 0xffffff;
+    field_100 = 0;
+    field_104 = 0;
+    field_10c = 0;
+    field_108 = 0;
+    field_110 = 0;
+    memset(&rect_15c, 0, sizeof(rect_15c));
+    field_130 = -1;
+    field_170 = -1;
+    field_174 = -1;
+    field_114 = 0;
+    field_118 = 0;
+    field_11c = 0;
+    field_120 = 0;
+    field_124 = 0;
+    field_128 = 0;
+    field_138 = 0;
+    field_16c = 0;
+    field_134 = 0;
+    if (!M_4A0460(a1, a2, 0, 0, 0, 0, 0))
+        field_dc = 1;
+}
+#pragma function(memset)
+#endif
+
 class Td5ac410 {
 public:
     void Other_5ac410();

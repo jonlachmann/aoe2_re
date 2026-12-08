@@ -91,6 +91,27 @@ C_vt628A9C_5462A0::C_vt628A9C_5462A0(int unit, int type, int target)
 }
 #endif
 
+// 0x546720 — vtable +0x30/+0x34: only type-0x68 targets: aim at t (code 4),
+// otherwise code 0xD and 0.
+#include "sim/TActionView.hpp"
+class C_vt628A9C_546720 : public TActView {
+public:
+    int M_546720(TActUnit* t, float x, float y, float z);
+};
+MATCH_FUNC(0x546720)
+int C_vt628A9C_546720::M_546720(TActUnit* t, float x, float y, float z)
+{
+    if (t && t->master_08->id_10 == 0x68) {
+        if (t == target_10)
+            return 1;
+        SetTarget_54(t);
+        SetCode_5C(4);
+        return 1;
+    }
+    SetCode_5C(0xd);
+    return 0;
+}
+
 MATCH_FUNC(0x547370)
 void C_vt628A9C::M_547370(int unused)
 {

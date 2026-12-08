@@ -28,6 +28,9 @@ public:
     int next_2c;             // +0x2C next larger time (999999 = none)
     S5BFCC0* Init_5BFCC0(T5BFCC0Owner* owner);
     void Init_5C0000();
+    S5BFCC0* Load_5BFD10(int fd, T5BFCC0Owner* owner); // 0x5BFD10 load ctor
+    void Free_5BFE70();      // 0x5BFE70 dtor body
+    void Save_5BFF00(int fd);
     void Tick_5BFF90();
     T5BF470* Add_5C05B0();
     T5BF470* Get_5C06B0(int index);

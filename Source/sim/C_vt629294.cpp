@@ -110,6 +110,29 @@ C_vt629294_54C060::C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y,
 }
 #endif
 
+// 0x54C1A0 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) /
+// +0x48 / +0x2C.
+#include "sim/TActionView.hpp"
+#include "sim/Ta4098D0.hpp"
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+class C_vt629294_54C1A0 : public TActView {
+public:
+    int f40;                      // +0x40
+    unsigned char f44;            // +0x44
+    char pad_45[3];
+    int f48;                      // +0x48
+    void Save_54C1A0(int file);
+};
+MATCH_FUNC(0x54C1A0)
+void C_vt629294_54C1A0::Save_54C1A0(int file)
+{
+    ((Ta4098D0*)this)->Other_4098D0(file);
+    sub_4BEBD0(file, &f40, 4);
+    sub_4BEBD0(file, &f44, 1);
+    sub_4BEBD0(file, &f48, 4);
+    sub_4BEBD0(file, (char*)this + 0x2c, 4);
+}
+
 MATCH_FUNC(0x54C1F0)
 void C_vt629294::M_54C1F0(unsigned char v)
 {

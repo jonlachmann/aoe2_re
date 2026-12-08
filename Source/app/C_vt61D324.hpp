@@ -27,6 +27,7 @@ public:
     int field_a8;                 // +0xA8
     unsigned char field_ac;       // +0xAC
 
+    C_vt61D324* Init_40A190();   // 0x40A190 default ctor
     void Init_40A2F0();
     int Get_40A310();               // +0x74
     int Get_40A320();               // +0x80

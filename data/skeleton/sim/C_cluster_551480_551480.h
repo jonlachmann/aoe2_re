@@ -7,9 +7,9 @@
 class C_cluster_551480 {
 public:
     void method_000();  // sub_551480 [lifted]
-    void method_001();  // sub_554F20 [lifted]
-    void method_002();  // sub_554F70 [lifted]
-    void method_003();  // sub_554FC0 [wip] — Source/sim/C_cluster_551480.cpp
-    void method_004();  // sub_555030 [lifted]
-    void method_005();  // sub_555080 [lifted]
+    void method_001();  // sub_554F20 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_002();  // sub_554F70 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_003();  // sub_554FC0 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_004();  // sub_555030 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_005();  // sub_555080 [matched] — Source/sim/C_cluster_456360.cpp
 };

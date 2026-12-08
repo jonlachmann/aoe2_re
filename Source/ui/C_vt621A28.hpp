@@ -71,6 +71,8 @@ public:
     int count_128;                  // +0x128
 
     unsigned char Update_41A2C0();
+    void Base_41A3E0(int a1);       // C_vt61DA40 slot +0x5C
+    void Set_48CB50(int a1);        // slot +0x5C
     unsigned char Update_48D490();
     void Reset_492210();
 };

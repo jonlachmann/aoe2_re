@@ -92,6 +92,28 @@ C_vt628998_544DB0::~C_vt628998_544DB0()
 }
 #endif
 
+// 0x544E20 — vtable +0x1C: when a, pay the cost (player attribute 1) and go
+// to code 6, or code 0xD when it cannot be paid.
+#include "sim/TActionView.hpp"
+extern float g_6289f8;
+class C_vt628998_544E20 : public TActView {
+public:
+    void M_544E20(char a);
+};
+MATCH_FUNC(0x544E20)
+void C_vt628998_544E20::M_544E20(char a)
+{
+    if (!a)
+        return;
+    TActRes* r = unit_08->player_0c->res_a8;
+    if (r->f[1] < g_6289f8) {
+        SetCode_5C(0xd);
+        return;
+    }
+    r->f[1] = r->f[1] - g_6289f8;
+    SetCode_5C(6);
+}
+
 MATCH_FUNC(0x544E70)
 void C_vt628998::M_544E70(unsigned char v)
 {

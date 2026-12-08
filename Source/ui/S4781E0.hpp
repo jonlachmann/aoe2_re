@@ -90,9 +90,16 @@ public:
     int Load_4781E0(int fd, void** tbl2, void** tbl3);
     S4781E0* Ctor_477DA0(S4781E0* src, int copy);  // copy ctor (vtable 0x621200)
     S4781E0* Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load);  // load ctor (vtable 0x621200)
+    S4781E0* Ctor_477E20(void* f, int a2, int a3, int a4, int rd);     // text-read ctor
+    S4781E0* Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld);  // table-load ctor
+    int Read_4788C0(void* f, int a2, int a3, int a4);
+    int Load_478DD0(int fd, void** tbl, int a3, int a4);
     void Dtor_4791D0();
     void* Make_479210(void* world, int a2, int a3, int a4);
     void* Clone_4792E0();
     void Add_479830(float v, unsigned char attr);
     void Mul_479910(float v, unsigned char attr);
+    void Set_479760(float v, unsigned char attr);
+    void Update_479350(S4781E0* src);
+    void Save_479A30(int fd);
 };

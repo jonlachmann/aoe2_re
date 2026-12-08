@@ -57,7 +57,7 @@ public:
     virtual void slot_045();  // slot +0x0B4: sub_5E2CD0 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_046();  // slot +0x0B8: sub_5E53F0 [lifted]
     virtual void slot_047();  // slot +0x0BC: sub_5E52C0 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_048();  // slot +0x0C0: sub_5E3D90 [lifted]
+    virtual void slot_048();  // slot +0x0C0: sub_5E3D90 [wip] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_049();  // slot +0x0C4: sub_5E4520 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_050();  // slot +0x0C8: sub_5E45E0 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_051();  // slot +0x0CC: sub_5E4660 [matched] — Source/engine-late/C_vt62D238.cpp
@@ -70,7 +70,7 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_5E5450 [lifted]
     virtual void slot_059();  // slot +0x0EC: sub_5E5A00 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_060();  // slot +0x0F0: sub_5E6E50 [lifted]
-    virtual void slot_061();  // slot +0x0F4: sub_5E7250 [lifted]
+    virtual void slot_061();  // slot +0x0F4: sub_5E7250 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_062();  // slot +0x0F8: sub_5E7060 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_063();  // slot +0x0FC: sub_5E7290 [lifted]
     virtual void slot_064();  // slot +0x100: sub_5E7330 [lifted]

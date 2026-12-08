@@ -15,7 +15,7 @@ class O5AADType { public: char pad_0[4]; unsigned char b4; char pad_5[0xb]; shor
 class O5AADMap { public: unsigned char Terrain_5DDB50(int x, int y); };
 class O5AADWld { public: char pad_0[0x8ece]; char b8ece; };
 class O5AADGm { public: char pad_0[0x34]; O5AADWld* f34; };
-class O5AADAttr { public: char pad_0[0xc]; float fc; };
+class O5AADAttr { public: char pad_0[0xc]; float fc; float f10; char pad_14[0x2c - 0x14]; float f2c; };
 class O5AADObj;
 class O5AADPlr {
 public:
@@ -268,7 +268,9 @@ public:
     short w4c; // 0x4c
     char pad_4e[0x2a];
     int f78; // 0x78
-    char pad_7c[0xb4];
+    char pad_7c[0xb8 - 0x7c];
+    float fb8; // 0xb8
+    char pad_bc[0x130 - 0xbc];
     O5AADSub130* f130; // 0x130
     char pad_134[0x28];
     int f15c; // 0x15c
@@ -285,7 +287,7 @@ public:
 };
 class O5AADPc { public: int Get_4A2060(); };
 class O5AADPe { public: char pad_0[0x84]; O5AADPc* f84; };
-class O5AADWs { public: char pad_0[0x4c]; O5AADPe** f4c; };
+class O5AADWs { public: char pad_0[0x48]; short w48; char pad_4a[2]; O5AADPe** f4c; };
 class O5AADG {
 public:
     char pad_0[0x1d8];
@@ -413,7 +415,8 @@ public:
     char pad_90b[0x1];
     float f90c; // 0x90c
     float f910; // 0x910
-    char pad_914[0x8];
+    int f914; // 0x914
+    int f918; // 0x918
     char b91c; // 0x91c
     char pad_91d[0x3];
     O5AADPlr* f920; // 0x920

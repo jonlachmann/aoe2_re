@@ -6,6 +6,6 @@
 
 class C_cluster_4D48E0 {
 public:
-    void method_000();  // sub_4D48E0 [lifted]
-    void method_001();  // sub_4D5340 [lifted]
+    void method_000();  // sub_4D48E0 [matched] — Source/ui/C_vt6242DC.cpp
+    void method_001();  // sub_4D5340 [matched] — Source/ui/C_vt6242DC.cpp
 };

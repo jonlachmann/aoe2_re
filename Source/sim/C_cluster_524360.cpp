@@ -1,6 +1,8 @@
 #include "sim/C_cluster_524360.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/C_cluster_525610.hpp"
+#include "engine-late/T5E5CF0Map.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include <string.h>
 
 // Guest-allocated (world +0x10C object): bodies are guest-only.
@@ -63,6 +65,109 @@ void C_cluster_524360::Grow_5243D0()
         field_04 = (T524Node*)&((T5243D0Block*)field_00)->nodes[i];
     }
 #endif
+}
+
+// 0x524420 — add an entry for sprite at (x, y) (clamped to the map): take a
+// free node, stamp it, move it onto the live list, then file it in the bucket
+// `count` seconds ahead (count < 0: the sprite's own duration; flag 4 sprites
+// get a random start offset). Real-time (0x20) entries never expire.
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+static inline float SpritePeriod(C_cluster_525610* s) { return *(float*)&s->field_68; }
+MATCH_FUNC(0x524420)
+T524Node* C_cluster_524360::Add_524420(C_cluster_525610* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6)
+{
+#ifndef MATCHED_NATIVE
+    if (x < 0.0f)
+        x = 0;
+    else {
+        int w = world_100->map_34->width_8;
+        if (w <= x)
+            x = (float)(w - 1);
+    }
+    if (y < 0.0f)
+        y = 0;
+    else {
+        int h = world_100->map_34->height_c;
+        if (h <= y)
+            y = (float)(h - 1);
+    }
+    if (field_04 == 0)
+        Grow_5243D0();
+    T524Node* n = field_04;
+    n->flags_40 = flags | 4;
+    n->x_1c = x;
+    n->y_20 = y;
+    n->field_24 = a3;
+    if (n->flags_40 & 0x20)
+        n->time_08 = timeGetTime();
+    else
+        n->time_08 = world_100->world_time_10;
+    n->sprite_28 = sprite;
+    n->field_0c = a4;
+    n->count_10 = 0;
+    n->period_14 = (int)(SpritePeriod(sprite) * 1000.0f);
+    Place_524C10(n);
+    T524Node* next = n->link_30;
+    if (field_08)
+        field_08->prev_34 = n;
+    n->link_30 = field_08;
+    n->prev_34 = 0;
+    field_08 = n;
+    if (next)
+        next->prev_34 = 0;
+    field_04 = next;
+    int count;
+    if (a6 >= 0)
+        count = a6;
+    else
+        count = (int)(sprite->count_5e * SpritePeriod(sprite)) + 1;
+    if (sprite->field_70 & 4) {
+        float len = sprite->count_5e * SpritePeriod(sprite);
+        if (++field_108 > 100)
+            field_108 = 0;
+        int r = (int)g_6645c4->field_41c->random_seed_90 + field_108;
+        if (r > 0x7fff)
+            r = 0x7fff;
+        len = len * r * 3.0518509e-05f;
+        n->time_08 += (int)(len * -1000.0f);
+        if (count > 0) {
+            count -= (int)len;
+            if (count < 1)
+                count = 1;
+        }
+    }
+    if (count > 0 && !(flags & 0x20)) {
+        if (count > 60)
+            field_08->count_10 += count / 60;
+        int s = slot_fc + count;
+        if (s >= 60)
+            s -= 60;
+        n->next_38 = slots_0c[s];
+        slots_0c[s] = n;
+        n->slot_18 = s;
+        Play_524F30(n);
+        return n;
+    }
+    n->slot_18 = -1;
+    Play_524F30(n);
+    return n;
+#else
+    return 0;
+#endif
+}
+
+// 0x524690 — 0x524420 for world sprite `id` (0 when out of range / unset).
+MATCH_FUNC(0x524690)
+T524Node* C_cluster_524360::AddId_524690(int id, float x, float y, int a3, int a4, unsigned char flags, int a6)
+{
+#ifndef MATCHED_NATIVE
+    if (world_100 && id < world_100->sprite_count_40 && id >= 0) {
+        C_cluster_525610* s = (C_cluster_525610*)world_100->sprites_44[id];
+        if (s)
+            return Add_524420(s, x, y, a3, a4, flags, a6);
+    }
+#endif
+    return 0;
 }
 
 // 0x5246F0 — unlink a listed entry from its owner chain and its bucket, move

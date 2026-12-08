@@ -65,6 +65,9 @@ public:
     C_vt629C38();                 // 0x56F9C0
 
     int AddUnit_570790(int id);
+    int Remove_570850(int i);
+    void Drop_5716F0(int id);
+    void Reset_571620(int a);
     int Remove_5707E0(int id);
     void Update_570150(C_vt629C5C* ai);
     int Has_570A70(int id);

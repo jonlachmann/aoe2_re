@@ -492,6 +492,7 @@ public:
     VD10(c) VD10(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4();
     virtual void e5(); virtual void e6();
     virtual T62AAE0XObj* VA4(int type, float x, float y, float z, int a);   // +0xA4
+    void M_5A3760(int a, int b);
     T62AAE0XTech** pad_04[0x1c];
     T62AAE0XTech** techs_74;      // +0x74
     class T62AAE0XObst* obs_78;   // +0x78
@@ -624,8 +625,9 @@ public:
     char pad_04[0x149c - 4];
     T62AAE0XMap* map_149c;        // +0x149C
     int M_4222C0(int id, int a2, int a3);
+    int M_422210(int i);
 };
-class T62AAE0XCfg { public: int M_422DB0(int i); };
+class T62AAE0XCfg { public: int M_422DB0(int i); int M_422D70(int i); };
 #define g_6645c4X ((T62AAE0XGame*)g_6645c4)   // view of the game object (C_vt62C1E0.hpp)
 extern T62AAE0XCfg* g_664524;
 extern void __cdecl sub_5F90B0(void* p);
@@ -674,6 +676,9 @@ public:
     void M_58DE90(short a, short b, short c);
     void M_58DF00(short a, unsigned char b);
     void M_58DF50(int a);
+    void M_58DF90(short a);
+    void M_58DFD0(short a);
+    void M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e);
     void M_58E080(T62AAE0XObj* o);
     void M_58E0E0(T62AAE0XObj** objs, short n, int a, int b);
     void M_58E1A0(short a, short b);
@@ -681,6 +686,18 @@ public:
     void M_58E2E0(int a, int player, int b);
     void M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o);
     void M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c);
+    void M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e);
+    void M_58E590(T62AAE0XObj* o, short a, short b);
+    void M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d);
+    void M_58E6A0(int id);
+    void M_58E700(unsigned char player, unsigned char snd, int id, float x, float y);
+    void M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b);
+    void M_58E8B0(int id);
+    void M_58E910(unsigned char a, unsigned char b, int c);
+    void M_58E950(unsigned char a, unsigned char b, int c);
+    void M_58E990(T62AAE0XObj* o);
+    void M_58E9D0(T62AAE0XObj* o, char c);
+    void M_58EA20(T62AAE0XObj* o);
 };
 
 #define PB(o) (*(unsigned char*)(c + (o)))
@@ -1922,6 +1939,38 @@ void T62AAE0X::M_58DF50(int a)
     Submit_43D4A0(p, 0x10, 0);
 }
 
+// 0x58DF90 — command 0x67 sub-kind 4 for a.
+MATCH_FUNC(0x58DF90)
+void T62AAE0X::M_58DF90(short a)
+{
+    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    if (!p)
+        return;
+    p->a = a;
+    p->kind = 0x67;
+    p->sub = 4;
+    Submit_43D4A0(p, 0x10, 0);
+}
+
+// 0x58DFD0 — command 0x67 sub-kind 0x0A for player a; once sent, the
+// player's 0x5A3760(3, 0x62AADC).
+MATCH_FUNC(0x58DFD0)
+void T62AAE0X::M_58DFD0(short a)
+{
+    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    if (!p)
+        return;
+    p->kind = 0x67;
+    p->a = a;
+    p->sub = 0xa;
+#ifndef MATCHED_NATIVE
+    if (Submit_43D4A0(p, 0x10, a))
+        world_4->players_4c[a]->M_5A3760(3, g_62aadc);
+#else
+    Submit_43D4A0(p, 0x10, a);
+#endif
+}
+
 // 0x58E030 — command 0x67 sub-kind 0x0B.
 MATCH_FUNC(0x58E030)
 void C_vt62AAE0::M_58E030(short a, unsigned char b, short c)
@@ -1986,6 +2035,28 @@ void T62AAE0X::M_58E1A0(short a, short b)
     p->kind = 0x67;
     p->sub = 6;
     Submit_43D4A0(p, 0x10, a);
+}
+
+struct T62AAE0XC6C {              // 0x6C, 0x0C bytes
+    char kind;
+    unsigned char a;              // +0x01 player
+    unsigned char b;              // +0x02
+    unsigned char c;              // +0x03
+    int d;                        // +0x04
+    int e;                        // +0x08
+};
+// 0x58E1E0 — command 0x6C for player a (no allocation check).
+MATCH_FUNC(0x58E1E0)
+void T62AAE0X::M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
+{
+    T62AAE0XC6C* p = (T62AAE0XC6C*)sub_5F8FF0(1, 0xc);
+    p->a = a;
+    p->b = b;
+    p->c = c;
+    p->d = d;
+    p->kind = 0x6c;
+    p->e = e;
+    Submit_43D4A0(p, 0xc, a);
 }
 
 // 0x58E230 — command 0x6D for n objects.
@@ -2073,3 +2144,279 @@ void T62AAE0X::M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
     Submit_43D4A0(p, size, objs[0] ? objs[0]->owner_c->f9c : 0);
 }
 
+struct T62AAE0XC75 {              // 0x75, 0x18 + 4*n bytes
+    char kind; unsigned char count; char pad2[2];
+    int id;                       // +0x04
+    char a;                       // +0x08
+    char b;                       // +0x09
+    char pada[2];
+    int c;                        // +0x0C
+    int d;                        // +0x10
+    int e;                        // +0x14
+    int ids[1];                   // +0x18
+};
+// 0x58E4A0 — command 0x75: n objects, two flag bytes, target o (or -1) and
+// three ints.
+MATCH_FUNC(0x58E4A0)
+void T62AAE0X::M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e)
+{
+    int size = n * 4 + 0x18;
+    if (!objs || n < 1)
+        return;
+    T62AAE0XC75* p = (T62AAE0XC75*)sub_5F8FF0(1, size);
+    int* dst = p->ids;
+    if (!p)
+        return;
+    for (int i = 0; i < n; i++) {
+        if (objs[i])
+            dst[i] = objs[i]->id_4;
+        else
+            dst[i] = -1;
+    }
+    p->kind = 0x75;
+    p->a = a;
+    p->count = (unsigned char)n;
+    p->id = !o ? -1 : o->id_4;
+    p->b = b;
+    p->c = c;
+    p->d = d;
+    p->e = e;
+    Submit_43D4A0(p, size, objs[0] ? objs[0]->owner_c->f9c : 0);
+}
+
+struct T62AAE0XC77 {              // 0x77, 0x0C bytes
+    char kind; char pad1[3];
+    int id;                       // +0x04
+    short a;                      // +0x08
+    short b;                      // +0x0A
+};
+// 0x58E590 — command 0x77 for object o with two shorts.
+MATCH_FUNC(0x58E590)
+void T62AAE0X::M_58E590(T62AAE0XObj* o, short a, short b)
+{
+    T62AAE0XC77* p = (T62AAE0XC77*)sub_5F8FF0(1, 0xc);
+    if (!p)
+        return;
+    p->kind = 0x77;
+    p->id = o->id_4;
+    p->a = a;
+    p->b = b;
+    Submit_43D4A0(p, 0xc, o->owner_c->f9c);
+}
+
+struct T62AAE0XC6F {              // 0x6F, 0x14 + 4*n bytes
+    char kind; unsigned char count; char pad2[2];
+    int a;                        // +0x04
+    int b;                        // +0x08
+    char c;                       // +0x0C
+    char padd[3];
+    int d;                        // +0x10
+    int ids[1];                   // +0x14
+};
+// 0x58E5E0 — command 0x6F: n objects, two ints, a byte and an int.
+MATCH_FUNC(0x58E5E0)
+void T62AAE0X::M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
+{
+    if (!objs || n < 1)
+        return;
+    int size = n * 4 + 0x14;
+    T62AAE0XC6F* p = (T62AAE0XC6F*)sub_5F8FF0(1, size);
+    int* dst = p->ids;
+    if (!p)
+        return;
+    for (int i = 0; i < n; i++) {
+        if (objs[i])
+            dst[i] = objs[i]->id_4;
+        else
+            dst[i] = -1;
+    }
+    p->a = a;
+    p->b = b;
+    p->kind = 0x6f;
+    p->count = (unsigned char)n;
+    p->c = c;
+    p->d = d;
+    Submit_43D4A0(p, size, objs[0] ? objs[0]->owner_c->f9c : 0);
+}
+
+struct T62AAE0XC72 {              // 0x72 / 0x79 / 0x7E / 0x80, 0x08 bytes
+    char kind; char pad1[3];
+    int id;                       // +0x04
+};
+// 0x58E6A0 — command 0x72 for object id (sent as its owner, or player 0).
+MATCH_FUNC(0x58E6A0)
+void T62AAE0X::M_58E6A0(int id)
+{
+    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    if (!p)
+        return;
+    p->kind = 0x72;
+    p->id = id;
+    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    Submit_43D4A0(p, 8, o ? o->owner_c->f9c : 0);
+}
+
+// 0x58E700 — command 0x73: flare at object id / (x, y) for every player
+// slot (1..8) whose 0x422210 index is set and 0x664524 flags.
+// WIP: the original keeps id in ebx and spills `this` (ours the reverse) and
+// zeroes the flags through `lea eax, [esi+9]`. Tried a flags pointer local,
+// p->on + 1, Get(p->id), an id copy.
+#pragma intrinsic(memset)
+WIP_FUNC(0x58E700)
+void T62AAE0X::M_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
+{
+    T62AAE0XCmd73* p = (T62AAE0XCmd73*)sub_5F8FF0(1, 0x20);
+    if (!p)
+        return;
+    p->x = x;
+    p->y = y;
+    p->kind = 0x73;
+    p->id = id;
+    p->player = player;
+    p->snd = snd;
+    memset(&p->on[1], 0, 8);
+    for (int i = 1; i < 9; i++) {
+        int k = g_6645c4X->M_422210(i);
+        if (k > 0 && g_664524->M_422D70(i))
+            p->on[k] = 1;
+    }
+    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    Submit_43D4A0(p, 0x20, o ? o->owner_c->f9c : 0);
+}
+#pragma function(memset)
+
+struct T62AAE0XC78 {              // 0x78, 0x14 + 4*n bytes
+    char kind; unsigned char count; char pad2[2];
+    int id;                       // +0x04
+    short type;                   // +0x08 target's type id
+    short pada;
+    int a;                        // +0x0C
+    int b;                        // +0x10
+    int ids[1];                   // +0x14
+};
+// 0x58E7D0 — command 0x78: n objects and target id (with its type id).
+MATCH_FUNC(0x58E7D0)
+void T62AAE0X::M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
+{
+    int size = n * 4 + 0x14;
+    if (!objs || n < 1)
+        return;
+    T62AAE0XC78* p = (T62AAE0XC78*)sub_5F8FF0(1, size);
+    int* dst = p->ids;
+    if (!p)
+        return;
+    for (int i = 0; i < n; i++) {
+        if (objs[i])
+            dst[i] = objs[i]->id_4;
+        else
+            dst[i] = -1;
+    }
+    p->kind = 0x78;
+    p->count = (unsigned char)n;
+    p->id = id;
+    p->a = a;
+    p->b = b;
+    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    if (o)
+        p->type = o->type_8->id_10;
+    else
+        p->type = -1;
+    Submit_43D4A0(p, size, objs[0] ? objs[0]->owner_c->f9c : 0);
+}
+
+// 0x58E8B0 — command 0x79 for object id (sent as its owner, or player 0).
+MATCH_FUNC(0x58E8B0)
+void T62AAE0X::M_58E8B0(int id)
+{
+    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    if (!p)
+        return;
+    p->kind = 0x79;
+    p->id = id;
+    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    Submit_43D4A0(p, 8, o ? o->owner_c->f9c : 0);
+}
+
+struct T62AAE0XC7A {              // 0x7A / 0x7B, 0x08 bytes
+    char kind;
+    unsigned char a;              // +0x01 player
+    unsigned char b;              // +0x02
+    char pad3;
+    int c;                        // +0x04
+};
+// 0x58E910 — command 0x7A for player a.
+MATCH_FUNC(0x58E910)
+void T62AAE0X::M_58E910(unsigned char a, unsigned char b, int c)
+{
+    T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
+    if (!p)
+        return;
+    p->a = a;
+    p->b = b;
+    p->kind = 0x7a;
+    p->c = c;
+    Submit_43D4A0(p, 8, a);
+}
+
+// 0x58E950 — command 0x7B for player a.
+MATCH_FUNC(0x58E950)
+void T62AAE0X::M_58E950(unsigned char a, unsigned char b, int c)
+{
+    T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
+    if (!p)
+        return;
+    p->a = a;
+    p->b = b;
+    p->kind = 0x7b;
+    p->c = c;
+    Submit_43D4A0(p, 8, a);
+}
+
+// 0x58E990 — command 0x7E for object o.
+MATCH_FUNC(0x58E990)
+void T62AAE0X::M_58E990(T62AAE0XObj* o)
+{
+    if (!o)
+        return;
+    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    if (!p)
+        return;
+    p->kind = 0x7e;
+    p->id = o->id_4;
+    Submit_43D4A0(p, 8, o->owner_c->f9c);
+}
+
+struct T62AAE0XC7F {              // 0x7F, 0x0C bytes
+    char kind; char pad1[3];
+    int id;                       // +0x04
+    char c;                       // +0x08
+    char pad9[3];
+};
+// 0x58E9D0 — command 0x7F for object o with a byte.
+MATCH_FUNC(0x58E9D0)
+void T62AAE0X::M_58E9D0(T62AAE0XObj* o, char c)
+{
+    if (!o)
+        return;
+    T62AAE0XC7F* p = (T62AAE0XC7F*)sub_5F8FF0(1, 0xc);
+    if (!p)
+        return;
+    p->kind = 0x7f;
+    p->id = o->id_4;
+    p->c = c;
+    Submit_43D4A0(p, 0xc, o->owner_c->f9c);
+}
+
+// 0x58EA20 — command 0x80 for object o.
+MATCH_FUNC(0x58EA20)
+void T62AAE0X::M_58EA20(T62AAE0XObj* o)
+{
+    if (!o)
+        return;
+    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    if (!p)
+        return;
+    p->kind = 0x80;
+    p->id = o->id_4;
+    Submit_43D4A0(p, 8, o->owner_c->f9c);
+}

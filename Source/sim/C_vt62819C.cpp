@@ -177,6 +177,64 @@ void C_vt62819C_53D900::Slot_53DA90(char a1)
 }
 #endif
 
+// 0x53E6E0 / 0x53E700 — slots +0x30 / +0x34 (target t or point x, y, z).
+// +0x30 defers to the base (0x5C6880, returns 0). +0x34 follows a same-owner
+// target (code 4 unless already moving to it in state 4/6), otherwise goes
+// to the point (code 0xB).
+#ifndef MATCHED_NATIVE
+class C_vt62819C_53E6E0 {
+public:
+    DECL24(S)
+    int Base_5C6880(T53D900Unit* t, float x, float y, float z);
+    int Set_53E6E0(T53D900Unit* t, float x, float y, float z);
+};
+MATCH_FUNC(0x53E6E0)
+int C_vt62819C_53E6E0::Set_53E6E0(T53D900Unit* t, float x, float y, float z)
+{
+    return Base_5C6880(t, x, y, z);
+}
+
+class C_vt62819C_53E700 {
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
+    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
+    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
+    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
+    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
+    virtual void V20();
+    virtual void SetTarget_54(T53D900Unit* t);                 // +0x54
+    virtual void V22();
+    virtual void SetCode_5C(int code);                         // +0x5C
+    short code_04;                // +0x04
+    short pad_06;
+    T53D900Unit* unit_08;         // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T53D900Unit* target_10;       // +0x10
+    char pad_14[0x20 - 0x14];
+    float x_20, y_24, z_28;       // +0x20
+    int Set_53E700(T53D900Unit* t, float x, float y, float z);
+};
+MATCH_FUNC(0x53E700)
+int C_vt62819C_53E700::Set_53E700(T53D900Unit* t, float x, float y, float z)
+{
+    if (t && t->owner_0c->id_9c == unit_08->owner_0c->id_9c)
+    {
+        if (t == target_10 && (state_0c == 4 || state_0c == 6))
+            return 1;
+        SetTarget_54(t);
+        SetCode_5C(4);
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xb);
+    return 1;
+}
+#endif
+
 // 0x53E790 — the live target: re-resolve the id at +0x18 and return the
 // target (a kind-0x50 building with a parent at +0x1C4 yields the parent).
 // The original reads +0x10 twice (test, then reload into esi); VC6 would CSE

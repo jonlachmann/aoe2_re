@@ -41,6 +41,28 @@ C_cluster_520CE0* C_cluster_520CE0::Init_520CC0(int a1, int a2)
     return this;
 }
 
+// 0x520CE0 — sound manager teardown: free the +0x7C list, release the +0x80
+// entries, fclose +0x5B4, close the +0x5BC handle; the trailing +0x59C test
+// guards a trace nop.
+#ifdef MATCHED_NATIVE
+#define TRACE_NOP_520CE0 ;
+#else
+#define TRACE_NOP_520CE0 __asm nop
+#endif
+extern int __cdecl sub_5FCD00(void* f);                    // fclose
+MATCH_FUNC(0x520CE0)
+void C_cluster_520CE0::Teardown_520CE0()
+{
+    M_521870();
+    M_521970();
+    if (field_5b4)
+        sub_5FCD00((void*)field_5b4);
+    if (field_5bc)
+        M_522C50();
+    if (field_59c)
+        TRACE_NOP_520CE0
+}
+
 MATCH_FUNC(0x520DD0)
 void C_cluster_520CE0::CopyName_520DD0(char* a1)
 {
@@ -91,6 +113,21 @@ void C_cluster_520CE0::CopyName_520ED0(char* a1)
         strcpy(name_494, a1);
 }
 
+// 0x520F10 — stop everything: free the +0x7C list, release each +0x598 entry,
+// then clear the counters.
+MATCH_FUNC(0x520F10)
+void C_cluster_520CE0::M_520F10()
+{
+    M_521870();
+    M_521970();
+    field_59c = 0;
+    field_5b0 = 0;
+    field_5a4 = 0;
+    field_5a0 = 0;
+    field_598 = 0;
+    field_5a8 = 0;
+}
+
 extern "C" int cv_ui_520f50;
 extern "C" int cv_ui_521090;
 
@@ -107,6 +144,22 @@ MATCH_FUNC(0x520F60)
 int C_cluster_520CE0::M_520F60()
 {
     return field_59c++;
+}
+
+// 0x520F70 — seek a loaded sound's open file to offset v (v > 0).
+extern int __cdecl sub_5FDFB5(int fd, int off, int origin);        // _lseek
+MATCH_FUNC(0x520F70)
+int C_cluster_520CE0::M_520F70(int id, int v)
+{
+    T5210D0Rec* rec = (T5210D0Rec*)Find_5219E0(id);
+    if (!rec)
+        return 0;
+    if (!rec->fh_214)
+        return 0;
+    if (v <= 0)
+        return 0;
+    sub_5FDFB5(rec->fh_214, v, 0);
+    return 1;
 }
 
 // 0x520FB0 — list the playing sounds: for each +0x7C record whose buffer
@@ -342,6 +395,60 @@ int C_cluster_520CE0::M_521470(int a1)
     return 0;
 }
 
+extern void __stdcall sub_5EE620(int dec);
+extern void __stdcall sub_5EE2F0(int dec);
+extern void __stdcall sub_5F0190(int dec);
+
+// 0x521870 — free the +0x7C sound list: close each record's file, release its
+// DS buffer, tear down the mp3 decoder, then free record and node.
+MATCH_FUNC(0x521870)
+void C_cluster_520CE0::M_521870()
+{
+    T5210D0Node* n;
+    T5210D0Node* next;
+    if (field_7c) {
+        for (n = field_7c; n; n = next) {
+            next = n->next_4;
+            if (n->rec_8) {
+                if (n->rec_8->fh_214)
+                    sub_5FDA2B(n->rec_8->fh_214);
+                if (n->rec_8->dsbuf_258) {
+                    ((TDSoundBuf*)n->rec_8->dsbuf_258)->lpVtbl->Release((TDSoundBuf*)n->rec_8->dsbuf_258);
+                    n->rec_8->dsbuf_258 = 0;
+                }
+                if (n->rec_8->mp3_298) {
+                    if (n->rec_8->buf_2cc)
+                        Free_5F90B0(n->rec_8->buf_2cc);
+                    if (n->rec_8->buf_2d0)
+                        Free_5F90B0(n->rec_8->buf_2d0);
+                    sub_5EE620(n->rec_8->dec_29c);
+                    sub_5EE2F0(n->rec_8->dec_29c);
+                    sub_5F0190(n->rec_8->dec_29c);
+                    n->rec_8->dec_29c = 0;
+                }
+                Stub_5EA410(n->rec_8->id_0);
+                Free_5F90B0(n->rec_8);
+                n->rec_8 = 0;
+            }
+            Free_5F90B0(n);
+        }
+        field_7c = 0;
+    }
+}
+
+// 0x521970 — for each of the field_598 entries, look it up on the +0x80 chain
+// and hand its id to 0x521A10.
+MATCH_FUNC(0x521970)
+void C_cluster_520CE0::M_521970()
+{
+    int i;
+    for (i = 0; i < field_598; i++) {
+        int* e = (int*)Find_5219B0(i);
+        if (e)
+            M_521A10(*e);
+    }
+}
+
 MATCH_FUNC(0x5219B0)
 int C_cluster_520CE0::Find_5219B0(int a2)
 {
@@ -363,6 +470,199 @@ int C_cluster_520CE0::Find_5219E0(int a2)
             return *(int*)((char*)v2 + 8);
         v2 = *(int**)((char*)v2 + 4);
     }
+    return 0;
+}
+
+// +0x80 chain records: id at +0x00, DirectSound buffer at +0x4C.
+struct T521A10Rec {
+    int id_0;                     // +0x00
+    char pad_04[0x4c - 4];
+    TDSoundBuf* buf_4c;           // +0x4C
+};
+struct T521A10Node {
+    T521A10Node* prev_0;          // +0x00
+    T521A10Node* next_4;          // +0x04
+    T521A10Rec* rec_8;            // +0x08
+};
+
+// 0x521A10 — unlink the +0x80 entry with this id: stop and release its
+// buffer, then free record and node. 0 when not found.
+MATCH_FUNC(0x521A10)
+int C_cluster_520CE0::M_521A10(int a1)
+{
+    T521A10Node* head = (T521A10Node*)field_80;
+    T521A10Node* n = (T521A10Node*)field_80;   // second read: keeps n a copy of head
+    for (; n; n = n->next_4)
+        if (n->rec_8->id_0 == a1)
+            goto found;
+    return 0;
+found:
+    T521A10Node* prev = n->prev_0;
+    T521A10Node* next = n->next_4;
+    if (n == head)
+        field_80 = (int*)next;
+    if (prev)
+    {
+        if (next)
+            prev->next_4 = next;
+        else
+            prev->next_4 = 0;
+    }
+    if (next)
+        next->prev_0 = prev;
+    if (n)
+    {
+        n->rec_8->buf_4c->lpVtbl->Stop(n->rec_8->buf_4c);
+        n->rec_8->buf_4c->lpVtbl->Release(n->rec_8->buf_4c);
+        n->rec_8->buf_4c = 0;
+    }
+    Stub_5EA410(n->rec_8->id_0);
+    Free_5F90B0(n->rec_8);
+    n->rec_8 = 0;
+    Free_5F90B0(n);
+    return 1;
+}
+
+extern void __stdcall sub_5EE620(int dec);
+extern void __stdcall sub_5EE2F0(int dec);
+extern void __stdcall sub_5F0190(int dec);
+
+// 0x521AC0 — unlink the +0x7C sound with this id: close its file, release its
+// DS buffer, tear down the mp3 decoder, then free record and node.
+MATCH_FUNC(0x521AC0)
+int C_cluster_520CE0::M_521AC0(int a1)
+{
+    T5210D0Node* head = field_7c;
+    T5210D0Node* n;
+    if (!head)
+        return 0;
+    for (n = field_7c; n; n = n->next_4)
+        if (n->rec_8->id_0 == a1)
+            goto found;
+    return 0;
+found:
+    T5210D0Node* prev = n->prev_0;
+    T5210D0Node* next = n->next_4;
+    if (n == head)
+        field_7c = next;
+    if (prev)
+    {
+        if (next)
+            prev->next_4 = next;
+        else
+            prev->next_4 = 0;
+    }
+    if (next)
+        next->prev_0 = prev;
+    if (n->rec_8->fh_214)
+        sub_5FDA2B(n->rec_8->fh_214);
+    if (n->rec_8->dsbuf_258) {
+        ((TDSoundBuf*)n->rec_8->dsbuf_258)->lpVtbl->Release((TDSoundBuf*)n->rec_8->dsbuf_258);
+        n->rec_8->dsbuf_258 = 0;
+    }
+    if (n->rec_8->mp3_298) {
+        if (n->rec_8->buf_2cc)
+            Free_5F90B0(n->rec_8->buf_2cc);
+        if (n->rec_8->buf_2d0)
+            Free_5F90B0(n->rec_8->buf_2d0);
+        sub_5EE620(n->rec_8->dec_29c);
+        sub_5EE2F0(n->rec_8->dec_29c);
+        sub_5F0190(n->rec_8->dec_29c);
+        n->rec_8->dec_29c = 0;
+    }
+    Stub_5EA410(n->rec_8->id_0);
+    Free_5F90B0(n->rec_8);
+    n->rec_8 = 0;
+    Free_5F90B0(n);
+    return 1;
+}
+
+// IDirectSoundBuffer slot 4 (+0x10) GetCurrentPosition, +0x48 Stop.
+struct T521BE0BufVtbl {
+    char pad_00[0x10];
+    long (__stdcall *GetCurrentPosition)(void* self, unsigned long* play, unsigned long* write);
+    char pad_14[0x48 - 0x14];
+    long (__stdcall *Stop)(void* self);
+};
+struct T521BE0Buf { T521BE0BufVtbl* vt; };
+#ifdef MATCHED_NATIVE
+#define TRACE_NOP_521BE0
+#else
+#define TRACE_NOP_521BE0 __asm nop
+#endif
+
+// 0x521BE0 — streaming poll for rec: read the play cursor; when it crossed
+// into the other half, refill the half just played (0x521DC0 / 0x521F30) or,
+// once the data end was reached in that half and passed, stop and rewind
+// (0x5220B0). Remembers the cursor in +0x23C. Always 0.
+MATCH_FUNC(0x521BE0)
+int C_cluster_520CE0::M_521BE0(int a1)
+{
+    T5210D0Rec* rec = (T5210D0Rec*)a1;
+    unsigned long play = 0;
+    unsigned long write = 0;
+    T521BE0Buf* b = (T521BE0Buf*)rec->dsbuf_258;
+    if (b->vt->GetCurrentPosition(b, &play, &write) != 0)
+        return 0;
+    if (play > rec->half0End_284 && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c)
+    {
+        if (rec->eof_22c && rec->eofHalf_230 == 1)
+        {
+            if (play >= (unsigned long)rec->endPos_240)
+            {
+                ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+                M_5220B0(rec);
+            }
+        }
+        else
+            M_521DC0(rec);
+        field_5b8++;
+    }
+    if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c > rec->half0End_284)
+    {
+        if (rec->eof_22c && rec->eofHalf_230 == 2)
+        {
+            ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+            M_5220B0(rec);
+        }
+        else
+            M_521F30(rec);
+        field_5b8++;
+    }
+    if (play > rec->half0End_284 && (unsigned long)rec->field_23c > rec->half0End_284
+        && rec->eof_22c && rec->eofHalf_230 == 2 && play >= (unsigned long)rec->endPos_240)
+    {
+        ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+        M_5220B0(rec);
+    }
+    if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c
+        && rec->eof_22c && rec->eofHalf_230 == 1 && play >= (unsigned long)rec->endPos_240)
+    {
+        ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+        M_5220B0(rec);
+    }
+    if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c)
+    {
+        if ((unsigned long)rec->field_23c > play)
+        {
+            TRACE_NOP_521BE0
+        }
+        else
+        {
+            TRACE_NOP_521BE0
+        }
+    }
+    if (play > rec->half0End_284 && (unsigned long)rec->field_23c > rec->half0End_284)
+    {
+        if ((unsigned long)rec->field_23c > play)
+        {
+            TRACE_NOP_521BE0
+            rec->field_23c = play;
+            return 0;
+        }
+        TRACE_NOP_521BE0
+    }
+    rec->field_23c = play;
     return 0;
 }
 
@@ -1180,4 +1480,29 @@ int C_cluster_520CE0::M_5215F0(int a1)
         return 0;
 success:
     return 1;
+}
+
+// 0x521720 — stop one key: gate on +0x00; a +0x7C hit stops its +0x258
+// buffer, otherwise a +0x80 hit stops its +0x4C buffer. 1 when stopped.
+MATCH_FUNC(0x521720)
+int C_cluster_520CE0::M_521720(int a1)
+{
+    if (field_0 == 0)
+    {
+        int t = Find_5219B0(a1);
+        int obj = Find_5219E0(a1);
+        if (obj != 0)
+        {
+            TDSoundBuf* b = *(TDSoundBuf**)(obj + 0x258);
+            b->lpVtbl->Stop(b);
+            return 1;
+        }
+        if (t != 0)
+        {
+            TDSoundBuf* b = *(TDSoundBuf**)(t + 0x4c);
+            b->lpVtbl->Stop(b);
+            return 1;
+        }
+    }
+    return 0;
 }

@@ -128,6 +128,27 @@ int C_mouseptr::Detach_48A610()
     return 1;
 }
 
+// 0x48A670 — re-attach after 0x48A610: refused unless detached; when enabled
+// (and set up) take the new owner's surfaces and reload the cursors.
+MATCH_FUNC(0x48A670)
+int C_mouseptr::Reattach_48A670(TMousePtrSys* sys)
+{
+    if (!field_13c)
+        return 0;
+    if (field_0) {
+        if (!field_140)
+            return 0;
+        sys_4 = sys;
+        field_12c = sys->field_3c;
+        field_130 = sys->inner_0->field_1c;
+        field_c = sys->inner_0->field_10;
+        if (!LoadCursors_48A8C0(0, -1, 1))
+            return 0;
+        field_13c = 0;
+    }
+    return 1;
+}
+
 // 0x48A6F0 — mouseptr setup: publish this as 0x66DB7C, store enable/owner;
 // disabled -> 1. Fails when the owner's draw system byte +0x3C is 1, hides
 // the Win32 cursor, builds the "%s.slp" shape entry, checks 1..19 surfaces
@@ -190,6 +211,22 @@ MATCH_FUNC(0x48A860)
 int S48GetBulk::Get_48A860()
 {
     return *(int*)((char*)this + 0x148);
+}
+
+// 0x48A870 — both +0x144 and +0x148 set.
+class S48A870 {
+public:
+    char pad_00[0x144];
+    int field_144;                // +0x144
+    int field_148;                // +0x148
+    int Both_48A870();
+};
+MATCH_FUNC(0x48A870)
+int S48A870::Both_48A870()
+{
+    if (field_144 && field_148)
+        return 1;
+    return 0;
 }
 
 class S48A890 {
@@ -554,6 +591,27 @@ void S48B3C0::M_48B420(int a1)
     field_b8 = row[6];
     field_c0 = field_7c - row[6];
     field_bc = field_80 - row[7];
+}
+
+// 0x48B490 — disable the pointer (unless +0x13C holds it): erase it and
+// present the dirty rect through the draw system, hide the Win32 cursor,
+// clear +0x134 and reset the state (0x48B530).
+class T48B490Draw {
+public:
+    void Present_45EF10(TMousePtrRect* r);
+};
+MATCH_FUNC(0x48B490)
+void C_mouseptr::Disable_48B490()
+{
+    if (field_13c == 0) {
+        if (field_0 && field_138 && field_c4) {
+            Erase_48B300();
+            ((T48B490Draw*)sys_4->inner_0)->Present_45EF10(&rect_108);
+        }
+        SetCursor(0);
+        field_134 = 0;
+        ((S48B530*)this)->Init_48B530();
+    }
 }
 
 // 0x48B4F0 — enable the pointer; without a custom cursor (+0x00) fall back to

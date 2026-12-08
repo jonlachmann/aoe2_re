@@ -4,6 +4,79 @@
 #include "ui/C_cluster_4ACA10.hpp"
 
 
+#ifndef MATCHED_NATIVE
+// 0x599220 — constructor: map base (0x47B730 with fd/remap, no tiles),
+// vtable 0x62B308, optional 0x599820 world object, clear the four +0x916C
+// slots and the 256 +0x9180 transition entries, then register the 20
+// terrain-edge transitions (0x599DD0).
+class C_vt62B308_Base {
+public:
+    C_vt62B308_Base(int fd, int* remap, char loadTiles);   // 0x47B730
+    ~C_vt62B308_Base();
+    virtual void vslot_00();
+    char pad_04[0x916c - 4];
+};
+struct T599220Entry {
+    int tile[4];                  // +0x00
+    int dir[4];                   // +0x10
+    float f20;                    // +0x20
+    float f24;                    // +0x24
+};
+class C_vt62B308_599220 : public C_vt62B308_Base {
+public:
+    C_vt62B308_599220(int fd, int* remap, char world);
+    virtual void vslot_00();
+    void Vt_599820(int a1);
+    void M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, float a10);
+    int f916c[4];                 // +0x916C
+    char pad_917c[4];
+    T599220Entry tab_9180[0x100]; // +0x9180
+};
+MATCH_FUNC(0x599220)
+C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
+    : C_vt62B308_Base(fd, remap, 0)
+{
+    if (world)
+        Vt_599820(fd);
+    f916c[0] = -1;
+    f916c[1] = -1;
+    f916c[2] = -1;
+    f916c[3] = -1;
+    for (int i = 0; i < 0x100; i++) {
+        tab_9180[i].f20 = 0;
+        tab_9180[i].f24 = 0;
+        tab_9180[i].dir[0] = 0;
+        tab_9180[i].dir[1] = 0;
+        tab_9180[i].dir[2] = 0;
+        tab_9180[i].dir[3] = 0;
+        tab_9180[i].tile[0] = -1;
+        tab_9180[i].tile[1] = -1;
+        tab_9180[i].tile[2] = -1;
+        tab_9180[i].tile[3] = -1;
+    }
+    M_599DD0(1, 0, 0, 0, 0x108, 0x10, -1, -1, 1.5f, 1.5f);
+    M_599DD0(0, 1, 0, 0, 0x108, 0x12, -1, -1, 1.5f, 1.5f);
+    M_599DD0(0, 0, 1, 0, 0x108, 0x11, -1, -1, 1.5f, 1.5f);
+    M_599DD0(0, 0, 0, 1, 0x108, 0x13, -1, -1, 1.5f, 1.5f);
+    M_599DD0(-1, 0, 0, 0, 0x10a, 0x14, -1, -1, 1.5f, 1.5f);
+    M_599DD0(0, -1, 0, 0, 0x109, 0x16, -1, -1, 1.5f, 1.5f);
+    M_599DD0(0, 0, -1, 0, 0x10a, 0x15, -1, -1, 1.5f, 1.5f);
+    M_599DD0(0, 0, 0, -1, 0x109, 0x17, -1, -1, 1.5f, 1.5f);
+    M_599DD0(-1, 1, 0, 0, 0x10e, 0, -1, -1, 1.5f, 2.0f);
+    M_599DD0(0, -1, -1, 0, 0x110, 9, -1, -1, 1.0f, 2.0f);
+    M_599DD0(0, 0, 1, -1, 0x10c, 6, -1, -1, 1.0f, 1.5f);
+    M_599DD0(1, 0, 0, 1, 0x108, 3, -1, -1, 1.5f, 1.5f);
+    M_599DD0(1, -1, 0, 0, 0x10b, 0xc, -1, -1, 2.0f, 1.5f);
+    M_599DD0(0, 1, 1, 0, 0x108, 0xf, -1, -1, 1.5f, 1.5f);
+    M_599DD0(0, 0, -1, 1, 0x10d, 0xe, -1, -1, 1.5f, 1.0f);
+    M_599DD0(-1, 0, 0, -1, 0x10f, 0xd, -1, -1, 2.0f, 1.0f);
+    M_599DD0(1, 0, 1, 0, 0x108, 4, 0x108, 5, 1.5f, 1.5f);
+    M_599DD0(0, 1, 0, 1, 0x108, 1, 0x108, 2, 1.5f, 1.5f);
+    M_599DD0(-1, 0, -1, 0, 0x10a, 0xb, 0x10a, 0xa, 1.5f, 1.5f);
+    M_599DD0(0, -1, 0, -1, 0x109, 8, 0x109, 7, 1.5f, 1.5f);
+}
+#endif
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -36,6 +109,92 @@ void C_vt62B308::Init_5995B0()
     *(int*)((char*)this) = 0x62b308;
     ((T47BC70*)this)->Init_47BC70();
 }
+
+#ifndef MATCHED_NATIVE
+// 0x5995D0 — generate a random map from script name.rms: world mode 3 while
+// running, seed from the game (+0x48, -1 = rand()) recorded at +0x50 and
+// logged, base map setup 0x47C210 (w/h default to +0x08/+0x0C), then the
+// 0x2F98C-byte RMS generator (0x4CBD40, string id by map style 9..24) runs
+// with the player count optionally overridden.
+#include "sim/C_vt62C1E0.hpp"
+struct T5995D0World { char pad_00[0x29]; char mode_29; char pad_2a[0x48 - 0x2a]; short players_48; };
+struct T5995D0Game { char pad_00[0x48]; int seed_48; int pad_4c; int seed_50; };
+class T5995D0Rms {
+public:
+    T5995D0Rms(char* name, int id);   // 0x4CBD40
+    virtual ~T5995D0Rms();
+    virtual void Run_04();
+    char pad_04[0x2f98c - 4];
+};
+class T5995D0Self {
+public:
+    void M_47C210(int a1, T5995D0World* w, int a3, int width, int height);
+    char pad_00[8];
+    int w_08;                     // +0x08
+    int h_0c;                     // +0x0C
+    char pad_10[0x8ee8 - 0x10];
+    T5995D0World* world_8ee8;     // +0x8EE8
+};
+extern int g_669558;
+extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
+extern int __cdecl rand_5FCA45();
+extern void __cdecl srand_5FCA3B(int seed);
+extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
+typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
+MATCH_FUNC(0x5995D0)
+void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
+{
+    T5995D0Self* self = (T5995D0Self*)this;
+    char mode;
+    char buf[260];
+    mode = self->world_8ee8->mode_29;
+    self->world_8ee8->mode_29 = 3;
+    int seed = ((T5995D0Game*)g_6645c4)->seed_48;
+    if (seed == -1)
+        seed = rand_5FCA45();
+    ((T5995D0Game*)g_6645c4)->seed_50 = seed;
+    sub_4378C0(g_669558, "Random Map Seed = %d", seed);
+    if (w < 0)
+        w = self->w_08;
+    if (h < 0)
+        h = self->h_0c;
+    srand_5FCA3B(seed);
+    self->M_47C210(0, self->world_8ee8, 0, w, h);
+    srand_5FCA3B(seed);
+    ((FnSpr5995D0)sprintf_5FCE14)(buf, "%s.rms", name);
+    g_6645c4->M_5BAEE0(name);
+    int id = -1;
+    switch (g_6645c4->Get_5BAEA0()) {
+    case 9: id = 0xd3b9; break;
+    case 10: id = 0xd3ba; break;
+    case 11: id = 0xd3bb; break;
+    case 12: id = 0xd3bc; break;
+    case 13: id = 0xd3bd; break;
+    case 14: id = 0xd3be; break;
+    case 15: id = 0xd3bf; break;
+    case 16: id = 0xd3c0; break;
+    case 17: id = 0xd3c1; break;
+    case 18: id = 0xd3c2; break;
+    case 19: id = 0xd3c3; break;
+    case 20: id = 0xd3c4; break;
+    case 21: id = 0xd3c5; break;
+    case 22: id = 0xd3c9; break;
+    case 24: id = 0xd3c8; break;
+    case 23: id = 0xd3ca; break;
+    }
+    T5995D0Rms* r = new T5995D0Rms(buf, id);
+    int old = self->world_8ee8->players_48;
+    if (players > 0)
+        self->world_8ee8->players_48 = (short)players;
+    r->Run_04();
+    if (players > 0)
+        self->world_8ee8->players_48 = (short)old;
+    if (r)
+        delete r;
+    sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
+    self->world_8ee8->mode_29 = mode;
+}
+#endif
 
 // 0x5998F0 — draw the clamped a3-wide box around (a1,a2); the lit path uses
 // a2 as the tile id, the unlit path uses a4.
@@ -135,6 +294,52 @@ bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
     return true;
 }
 
+// 0x599A80 — the widened counterpart of 5999F0: base 0x47ED40 with all six
+// arguments, then grow both point pairs by the low byte of a6 plus a5, clear
+// the grown rect (0x59B020) and redraw it through 0x59B0E0.
+class T47ED40 {
+public:
+    void M_47ED40(int x0, int y0, int x1, int y1, int a5, unsigned char a6);
+    void M_59B020(int x0, int y0, int x1, int y1);
+};
+MATCH_FUNC(0x599A80)
+bool C_vt62B308::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
+{
+    ((T47ED40*)this)->M_47ED40(a1, a2, a3, a4, a5, a6);
+
+    if (a1 < a3)
+    {
+        a1 -= a6 + a5;
+        a3 += a6 + a5;
+    }
+    else
+    {
+        int t = a1;
+        a1 = a3 - a6 - a5;
+        a3 = a6 + t + a5;
+    }
+
+    if (a2 < a4)
+    {
+        a2 -= a6 + a5;
+        a4 += a6 + a5;
+    }
+    else
+    {
+        int t = a2;
+        a2 = a4 - a6 - a5;
+        a4 = a6 + t + a5;
+    }
+
+    a1 -= 2;
+    a2 -= 2;
+    a3 += 2;
+    a4 += 2;
+    ((T47ED40*)this)->M_59B020(a1, a2, a3, a4);
+    ((T59B0E0*)this)->M_59B0E0(a1, a2, a3, a4, 1, 0);
+    return true;
+}
+
 // 0x599DD0 — compute the +0x9180 table entry index from (a1..a4), then store
 // a5..a8, the float a9 at +0x91A0, a10 at +0x91A4, and a1..a4 at +0x9190..9C.
 MATCH_FUNC(0x599DD0)
@@ -162,12 +367,10 @@ void C_vt62B308::M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
 }
 
 // 0x599FD0 — find the +0x9180 entry whose stored pair (a5,a6) or (a7,a8)
-// matches the item's (word at [ptr+8]+0x10, byte at item+0x35) and copy that
-// entry's +0x9190 tuple to out. Zero out when no item or no hit.
-// WIP: the two zero-out exits use four distinct zero registers in the original
-// (xor ebp/ebx/edx/esi, out = ebp,ebx,edx,esi; no-hit = ebp,ebx,ecx,ecx) while
-// VC6 coalesces our literal/local zeros into one ebp and drops push ebx/esi.
-// Tried literal stores, four int locals, early-out branch: all coalesce.
+// matches the item's (word at [ptr+8]+0x10, byte at item+0x35) and return that
+// entry's +0x9190 tuple by value; all zero when no item or no hit. The four
+// distinct zero registers of the original are the enregistered fields of the
+// zeroed return struct.
 struct S599FD0Inner {
     char pad_0[0x10];
     short word_10;
@@ -182,60 +385,42 @@ struct S599FD0Item {
     float f_38;
     float f_3c;
 };
-WIP_FUNC(0x599FD0)
-int* C_vt62B308::M_599FD0(int* out, S599FD0Item* item)
+MATCH_FUNC(0x599FD0)
+S59A0Rect C_vt62B308::M_599FD0(S599FD0Item* item)
 {
+    S59A0Rect r;
+    r.f0 = 0;
+    r.f1 = 0;
+    r.f2 = 0;
+    r.f3 = 0;
     if (item == 0)
-    {
-        out[0] = 0;
-        out[1] = 0;
-        out[2] = 0;
-        out[3] = 0;
-        return out;
-    }
+        return r;
 
     int key = item->field_35;
     int w = item->ptr_8->word_10;
     int* p = (int*)((char*)this + 0x9184);
-    int i = 0;
-    for (;;)
+    int i;
+    for (i = 0; i < 0x100; i++, p += 10)
     {
         if (p[-1] == w && p[0] == key)
-            break;
+            return *(S59A0Rect*)((char*)this + i * 40 + 0x9190);
         if (p[1] == w && p[2] == key)
-            break;
-        if (++i >= 0x100)
-            break;
-        p = (int*)((char*)p + 0x28);
+            return *(S59A0Rect*)((char*)this + i * 40 + 0x9190);
     }
-    if (i >= 0x100)
-    {
-        out[0] = 0;
-        out[1] = 0;
-        out[2] = 0;
-        out[3] = 0;
-        return out;
-    }
-    int* src = (int*)((char*)this + i * 40 + 0x9190);
-    out[0] = src[0];
-    out[1] = src[1];
-    out[2] = src[2];
-    out[3] = src[3];
-    return out;
+    return r;
 }
 
-// 0x59A0C0 — look up the +0x9180 record for (a3..a6), compute the two
-// values from the record floats, choose the (a5,a6)/(a7,a8) pair (a7 when
-// random picks it), place it through the current player's +0xA4 slot,
-// enqueue the 2x3 footprint cells on the player's +0xC0 vector, stamp the
-// returned object's +0x35 byte and clear the footprint. 0 when out of range.
-// WIP: logic/offsets/callees decode; 400 vs 383 bytes. Only register/frame
-// allocation differs: original frame sub esp,0x14 with this in edi, a3 cached
-// in eax, x/y at [esp+0xc]/[esp+0x10], v1/v2 at [esp+0x18]/[esp+0x1c] and obj
-// reusing [esp+0x1c] after the late push ebp; ours sub esp,0xc with this in ebp
-// /[esp+0x28], a3/a4 in edx/ecx and f1 stored at [esp+0x20]. Tried if(x<0)
-// early-return, success-first `if(x>=0){...} return 0;` (both 400, success-first
-// rotates the arg preloads more) and locals/definition orders.
+// 0x59A0C0 — look up the +0x9180 record for rect, compute the two float
+// positions x*3 + f20 / y*3 + f24, choose the (a5,a6)/(a7,a8) pair (a7 when
+// random picks it), place it through player 0's +0xA4 slot, enqueue the 3x3
+// footprint cells on the current player's +0xC0 vector, stamp the returned
+// object's +0x35 byte and clear the footprint. 0 when out of range. The rect
+// is the LAST argument (callers sub esp,0x10 + copy before pushing y, x).
+// WIP (383/383 bytes): only the inner-loop start `b = v2 - 1` differs: the
+// original recomputes it from [esp+0x1c] each outer pass (lea esi,[edx-1]),
+// VC6 here hoists it into a spill slot (and rotates two scratch registers
+// after). Tried for/do-while/countdown/`v2 + d` inner loops, a = v1 + c local,
+// array/struct v1/v2, dead writes to v2.
 extern int __cdecl rand_5FCA45();
 struct S59A0PlayerVT {
 #define S59AVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
@@ -243,19 +428,19 @@ struct S59A0PlayerVT {
     S59AVT4(20) S59AVT4(24) S59AVT4(28) S59AVT4(32) S59AVT4(36)
 #undef S59AVT4
     virtual void p400();
-    virtual int V41(int id, int a, float b, int c, int d);  // +0xA4
+    virtual int V41(int id, float a, float b, int c, int d);  // +0xA4
 };
 WIP_FUNC(0x59A0C0)
-int C_vt62B308::M_59A0C0(S59A0Rect r, int a5, int a6)
+int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
 {
-    int i = r.f3 + r.f2 * 4;
-    i = a5 + i * 4;
-    i = a6 + i * 4 + 0x55;
+    int i = r.f0 * 4 + r.f1;
+    i = r.f2 + i * 4;
+    i = r.f3 + i * 4 + 0x55;
+
+    float f1 = (float)(ax * 3) + *(float*)((char*)this + (i * 5 + 0x1234) * 8);
     int j = i * 5;
     int* p = (int*)((char*)this + j * 8);
-
-    float f1 = (float)(r.f0 * 3) + *(float*)((char*)this + (i * 5 + 0x1234) * 8);
-    float f2 = (float)(r.f1 * 3) + *(float*)((char*)p + 0x91a4);
+    float f2 = (float)(ay * 3) + *(float*)((char*)p + 0x91a4);
 
     int x;
     int y;
@@ -269,35 +454,30 @@ int C_vt62B308::M_59A0C0(S59A0Rect r, int a5, int a6)
         x = *(int*)((char*)p + 0x9180);
         y = *(int*)((char*)p + 0x9184);
     }
-    if (x < 0)
-        return 0;
-
-    C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
-    S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
-
-    int obj = player->V41(x, r.f2, f2, 0, 0);
+    if (x >= 0)
+    {
+#define W59A0 ((C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8)
+    int obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
     int c = -1;
     int v2 = (int)f2;
     int v1 = (int)f1;
-    do
+    for (; c < 2; c++)
     {
-        int a = v1 + c;
         int b = v2 - 1;
-        int n = 3;
-        do
+        for (int n = 3; n != 0; n--)
         {
-            world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
-            player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
-            ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(a, b);
+            ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + 0xc0))->Add_4AEF90(v1 + c, b);
             b++;
-        } while (--n != 0);
-        c++;
-    } while (c < 2);
+        }
+    }
 
     if (obj != 0)
         *(unsigned char*)((char*)obj + 0x35) = (unsigned char)y;
-    world->ClearFootprint_5C9E10(0, x, f1, f2, 1);
+    W59A0->ClearFootprint_5C9E10(0, x, f1, f2, 1);
+#undef W59A0
     return obj;
+    }
+    return 0;
 }
 
 // 0x59A080 — index the +0x9EC8 table by (a1,a2,a3,a4) scaled 8 and return
@@ -320,18 +500,11 @@ bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
 
 // 0x59A240 — move-to step for direction dir (0 east,1 west,2 south,3 north):
 // bump/guard the cell coordinate against width/height, find the tile object at
-// (x,y), pull its +0x9190 tuple into rect, add a 3x3 footprint around the
-// object's float +0x38/+0x3c position to the current player's +0xC0 vector,
-// destroy the object through its slot 0, zero rect[opposite-dir] and rebuild
-// the footprint through 59A0C0(rect, x, y).
-// WIP: logic/offsets/call shape decode; 368 vs 346 bytes. The first four args
-// of 59A0C0 are one 4-int struct by value (callee arg homes +4..+0x10, a5/a6
-// +0x14/+0x18; caller sub esp,0x10 then copies). Remaining diff is scheduling:
-// original reserves the struct area (`sub esp,0x10`) and zeroes rect[k] BEFORE
-// pushing x/y; ours pushes x/y first, then subs, so rect[k] lands at 0x2c not
-// 0x24. Tried int[4] vs struct local, do-while vs for (both count-down ours) and
-// value-index cast.
-WIP_FUNC(0x59A240)
+// (x,y), assign its +0x9190 tuple (599FD0 returns it by value) to rect, add a
+// 3x3 footprint around the object's float +0x38/+0x3c position to the current
+// player's +0xC0 vector, destroy the object through its slot 0, zero
+// rect[opposite-dir] and rebuild the footprint through 59A0C0(x, y, rect).
+MATCH_FUNC(0x59A240)
 void C_vt62B308::M_59A240(int x, int y, int dir)
 {
     switch (dir)
@@ -359,13 +532,8 @@ void C_vt62B308::M_59A240(int x, int y, int dir)
     }
 
     S599FD0Item* found = M_599E60(x, y);
-    int out[4];
-    int* p = M_599FD0(out, found);
     S59A0Rect rect;
-    rect.f0 = p[0];
-    rect.f1 = p[1];
-    rect.f2 = p[2];
-    rect.f3 = p[3];
+    rect = M_599FD0(found);
     if (found == 0)
         return;
 
@@ -376,14 +544,14 @@ void C_vt62B308::M_59A240(int x, int y, int dir)
             C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
             ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
-                (int)found->f_38 + rect.f0, (int)found->f_3c + j);
+                (int)found->f_38 + i, (int)found->f_3c + j);
         }
     }
 
     found->D_00(1);
     int k = M_59A3B0(dir);
     ((int*)&rect)[k] = 0;
-    M_59A0C0(rect, x, y);
+    M_59A0C0(x, y, rect);
 }
 
 // 0x59A3B0 — return the opposite direction (dir + 2 modulo 4).
@@ -426,6 +594,35 @@ public:
 
     char M_59A9B0(int a1, int a2, int a3, int a4);
 };
+
+// 0x59A8C0 — look up the item at (x, y), run the 59A240 neighbour pass for
+// every set direction of its +0x9180 tuple, enqueue its 3x3 footprint on the
+// current player's +0xC0 vector and delete it.
+MATCH_FUNC(0x59A8C0)
+void C_vt62B308::M_59A8C0(int x, int y)
+{
+    S599FD0Item* found = M_599E60(x, y);
+    S59A0Rect rect = M_599FD0(found);
+    if (found == 0)
+        return;
+    rect = M_599FD0(found);
+    for (int k = 0; k < 4; k++)
+    {
+        if (((int*)&rect)[k])
+            M_59A240(x, y, k);
+    }
+    for (int i = -1; i < 2; i++)
+    {
+        for (int j = -1; j < 2; j++)
+        {
+            C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+            S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
+            ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
+                (int)found->f_38 + i, (int)found->f_3c + j);
+        }
+    }
+    found->D_00(1);
+}
 
 WIP_FUNC(0x59A9B0)
 char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
@@ -543,6 +740,207 @@ char __stdcall sub_59ABF0(char a1)
         return 1;
     char result = (a1 == 26);
     return result;
+}
+
+// 0x59AC20 — shore pass over the clamped rect: a terrain-2 tile with no
+// water (0x59ABF0) among its 8 neighbours becomes `terrain`; a non-water
+// tile with water among them becomes terrain 2 (0x481AA0).
+class T59AC20Map {
+public:
+    char IsWater_59ABF0(char t);
+};
+#define T59AC20(yy, xx) (map->rows[yy][xx].terrain)
+MATCH_FUNC(0x59AC20)
+void C_vt62B308::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
+{
+    C_vt6213C0* map = (C_vt6213C0*)this;
+    T59AC20Map* w = (T59AC20Map*)this;
+    int hmax = map->height - 1;
+    int wmax = map->width - 1;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= map->width)
+        x1 = wmax;
+    if (y1 >= map->height)
+        y1 = hmax;
+    for (int y = y0; y <= y1; y++) {
+        for (int x = x0; x <= x1; x++) {
+            char wet;
+            if (T59AC20(y, x) == 2) {
+                wet = 0;
+                if ((y > 0 && w->IsWater_59ABF0(T59AC20(y - 1, x)))
+                    || (y < hmax && w->IsWater_59ABF0(T59AC20(y + 1, x))))
+                    wet = 1;
+                if (x > 0) {
+                    if (w->IsWater_59ABF0(T59AC20(y, x - 1))
+                        || (y > 0 && w->IsWater_59ABF0(T59AC20(y - 1, x - 1)))
+                        || (y < hmax && w->IsWater_59ABF0(T59AC20(y + 1, x - 1))))
+                        wet = 1;
+                }
+                if (x < wmax) {
+                    if (w->IsWater_59ABF0(T59AC20(y, x + 1)))
+                        continue;
+                    if (y > 0 && w->IsWater_59ABF0(T59AC20(y - 1, x + 1)))
+                        continue;
+                    if (y < hmax && w->IsWater_59ABF0(T59AC20(y + 1, x + 1)))
+                        continue;
+                }
+                if (wet == 1)
+                    continue;
+                ((T481AA0*)this)->M_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
+            } else {
+                if (w->IsWater_59ABF0(T59AC20(y, x)))
+                    continue;
+                wet = 0;
+                if ((y > 0 && w->IsWater_59ABF0(T59AC20(y - 1, x)))
+                    || (y < hmax && w->IsWater_59ABF0(T59AC20(y + 1, x))))
+                    wet = 1;
+                if (x > 0) {
+                    if (w->IsWater_59ABF0(T59AC20(y, x - 1))
+                        || (y > 0 && w->IsWater_59ABF0(T59AC20(y - 1, x - 1)))
+                        || (y < hmax && w->IsWater_59ABF0(T59AC20(y + 1, x - 1))))
+                        wet = 1;
+                }
+                if (x < wmax) {
+                    if (w->IsWater_59ABF0(T59AC20(y, x + 1))
+                        || (y > 0 && w->IsWater_59ABF0(T59AC20(y - 1, x + 1)))
+                        || (y < hmax && w->IsWater_59ABF0(T59AC20(y + 1, x + 1))))
+                        goto shore;
+                }
+                if (wet != 1)
+                    continue;
+            shore:
+                ((T481AA0*)this)->M_481AA0(map->world_8ee8, x, y, 2, 0, 0);
+            }
+        }
+    }
+}
+#undef T59AC20
+
+// 0x59AF30 — true when none of the 8 neighbours of (x, y) has its +0x04 byte
+// set (the tile rows are contiguous, so the rows above/below are -/+width).
+struct T59AF30Tile {        // 0x1C bytes (M6213Tile)
+    char pad_00[4];
+    char f04;               // +0x04
+    char pad_05[0x1c - 5];
+};
+MATCH_FUNC(0x59AF30)
+bool C_vt62B308::Free_59AF30(int x, int y)
+{
+    C_vt6213C0* map = (C_vt6213C0*)this;
+    T59AF30Tile* t = ((T59AF30Tile**)map->rows)[y] + x;
+    if (x > 0 && t[-1].f04)
+        return false;
+    int w = map->width;
+    int wmax = w - 1;
+    if (x < wmax && t[1].f04)
+        return false;
+    if (y > 0) {
+        if (t[-w].f04)
+            return false;
+        if (x > 0 && t[-w - 1].f04)
+            return false;
+        if (x < wmax && t[1 - w].f04)
+            return false;
+    }
+    if (y < map->height - 1) {
+        if (t[w].f04)
+            return false;
+        if (x > 0 && t[w - 1].f04)
+            return false;
+        if (x < wmax && t[w + 1].f04)
+            return false;
+    }
+    return true;
+}
+
+// 0x59B020 — over the clamped rect, turn every water tile (0x59ABF0) whose
+// neighbours are not all free (0x59AF30) into terrain 0 (0x481AA0).
+MATCH_FUNC(0x59B020)
+void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
+{
+    C_vt6213C0* map = (C_vt6213C0*)this;
+    T59AC20Map* w = (T59AC20Map*)this;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
+    for (int y = y0; y <= y1; y++) {
+        for (int x = x0; x <= x1; x++) {
+            if (w->IsWater_59ABF0(map->rows[y][x].terrain) && !((T59AF30*)this)->M_59AF30(x, y))
+                ((T481AA0*)this)->M_481AA0(map->world_8ee8, x, y, 0, 0, 0);
+        }
+    }
+}
+
+// 0x59B730 — clamp the rect to the map and forward it with a5 to slot +0x44.
+struct S59B730VT {
+#define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
+    S59BVT4(0) S59BVT4(4) S59BVT4(8) S59BVT4(12)
+#undef S59BVT4
+    virtual void p160();
+    virtual void V44(int x0, int y0, int x1, int y1, int a5);  // +0x44
+};
+MATCH_FUNC(0x59B730)
+bool C_vt62B308::M_59B730(int x0, int y0, int x1, int y1, int a5)
+{
+    C_vt6213C0* map = (C_vt6213C0*)this;
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
+    ((S59B730VT*)this)->V44(x0, y0, x1, y1, a5);
+    return true;
+}
+
+// 0x59B780 — for every object of kind `kind` on the tiles of the rect, call
+// its slot +0x70.
+#ifndef MATCHED_NATIVE
+struct S59B780Type { char pad_00[4]; char kind_4; };
+struct S59B780Obj {
+#define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
+    S59BVT4(0) S59BVT4(4) S59BVT4(8) S59BVT4(12) S59BVT4(16) S59BVT4(20) S59BVT4(24)
+#undef S59BVT4
+    virtual void V70();     // +0x70
+    char pad_04[4];
+    S59B780Type* type_8;    // +0x08
+};
+struct S59B780Tile {        // 0x1C bytes
+    char pad_00[0xd];
+    unsigned char count_d;  // +0x0D
+    char pad_0e[6];
+    S59B780Obj** objs_14;   // +0x14
+    char pad_18[4];
+};
+#endif
+MATCH_FUNC(0x59B780)
+bool C_vt62B308::M_59B780(int x0, int y0, int x1, int y1, char kind)
+{
+#ifndef MATCHED_NATIVE
+    int n = 0;
+    for (int x = x0; x <= x1; x++) {
+        for (int y = y0; y <= y1; y++) {
+            S59B780Tile* t = &((S59B780Tile**)((C_vt6213C0*)this)->rows)[y][x];
+            for (int i = 0; i < t->count_d; i++) {
+                S59B780Obj* o = t->objs_14[i];
+                if (o->type_8->kind_4 == kind)
+                    o->V70();
+                n++;
+            }
+        }
+    }
+#endif
+    return true;
 }
 
 // 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and

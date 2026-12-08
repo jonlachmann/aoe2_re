@@ -13,6 +13,7 @@ public:
     void SetVt_4A8310();
     bool M_4A8320(int a1, int a2, int a3, int a4);
     C_vt6222D4* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
+    bool Blocked_4A9680(int x, int y, int* ids, int n);
 
     int vtbl_00;
     int field_04;

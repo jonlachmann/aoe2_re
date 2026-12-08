@@ -39,6 +39,30 @@ Sd53E850* Sd53E850::D_53E850(int flags)
     return this;
 }
 
+// 0x53E870 — ctor (unit, target): base action 0x409600(unit, 1), vptr
+// 0x628280, code 0x87, then target via 0x409AD0.
+#ifndef MATCHED_NATIVE
+class B53E870Action {
+public:
+    B53E870Action(void* unit, int a2);   // 0x409600
+    ~B53E870Action();                    // 0x409630
+    virtual void V0();
+    short code_04;                       // +0x04
+    void M_409AD0(void* t);
+};
+class C_vt628280_53E870 : public B53E870Action {
+public:
+    C_vt628280_53E870(void* unit, void* target);
+};
+MATCH_FUNC(0x53E870)
+C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
+    : B53E870Action(unit, 1)
+{
+    code_04 = 0x87;
+    M_409AD0(target);
+}
+#endif
+
 MATCH_FUNC(0x53E8D0)
 void C_vt628280::Init_53E8D0()
 {
@@ -89,6 +113,37 @@ int Sc53F040::M_53F040()
     if (r)
         return r;
     return ((Cb53F040*)((Bb53F040*)this->field_08)->field_08)->field_18;
+}
+
+// 0x53F070 — vtable +0x2C: report event 0x1F9/0x277 for a unit with an AI
+// (unit vtable +0x170), then code 1.
+#define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+class U53F070 {
+public:
+    V628280_10(a) V628280_10(b) V628280_10(c) V628280_10(d) V628280_10(e)
+    V628280_10(f) V628280_10(g) V628280_10(h) V628280_10(i)
+    virtual void j0(); virtual void j1();
+    virtual void Notify_170(int a, int b, int ev, int c, int d, int e);   // +0x170
+    int field_04;                 // +0x04
+    void* AI_52BDA0();
+};
+class C_vt628280_53F070 {
+public:
+    V628280_10(a) V628280_10(b)
+    virtual void c0(); virtual void c1(); virtual void c2();
+    virtual void SetCode_5C(int code);                        // +0x5C
+    int pad_04;
+    U53F070* unit_08;             // +0x08
+    int M_53F070();
+};
+MATCH_FUNC(0x53F070)
+int C_vt628280_53F070::M_53F070()
+{
+    if (unit_08->AI_52BDA0())
+        unit_08->Notify_170(unit_08->field_04, unit_08->field_04, 0x1f9, 0x277, 0, 0);
+    SetCode_5C(1);
+    return 1;
 }
 
 class S53F060 {

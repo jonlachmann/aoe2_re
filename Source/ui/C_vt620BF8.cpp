@@ -3,6 +3,9 @@
 #pragma intrinsic(memset)
 
 extern int Hook_5F8F60(int size);
+extern void __cdecl sub_5F90B0(void* p);
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BEBD0(int fd, char* buf, int n);
 
 // 0x473410 — constructor: store the row width and count, clear +0xC/+0x10,
 // allocate width*count bytes for +0x14, fill that buffer with the low byte of
@@ -75,6 +78,17 @@ Sd4734B0* Sd4734B0::D_4734B0(int flags)
     return this;
 }
 
+// 0x4734D0 — destructor body: free the flat buffer and the row pointers.
+MATCH_FUNC(0x4734D0)
+void C_vt620BF8::Dtor_4734D0()
+{
+    *(int*)this = 0x620bf8;
+    if (field_14)
+        sub_5F90B0(field_14);
+    if (field_18)
+        sub_5F90B0(field_18);
+}
+
 // 0x473500 — fill the whole width*count buffer with the low byte of value.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x473500)
@@ -84,6 +98,37 @@ int C_vt620BF8::Fill_473500(int value)
     return 1;
 }
 #pragma function(memset)
+
+// 0x473540 — save: the four header ints, the +0x24 ceiling, then every cell.
+MATCH_FUNC(0x473540)
+void C_vt620BF8::Save_473540(int fd)
+{
+    sub_4BEBD0(fd, (char*)&field_4, 4);
+    sub_4BEBD0(fd, (char*)&field_8, 4);
+    sub_4BEBD0(fd, (char*)&field_c, 4);
+    sub_4BEBD0(fd, (char*)&field_10, 4);
+    sub_4BEBD0(fd, (char*)&field_24, 1);
+    for (int y = 0; y < field_8; y++)
+        for (int x = 0; x < field_4; x++)
+            sub_4BEBD0(fd, field_18[y] + x, 1);
+}
+
+// 0x4735E0 — load: the counterpart of 0x473540 (cells read one byte at a time).
+MATCH_FUNC(0x4735E0)
+void C_vt620BF8::Load_4735E0(int fd)
+{
+    char c;
+    sub_4BE980(fd, (char*)&field_4, 4);
+    sub_4BE980(fd, (char*)&field_8, 4);
+    sub_4BE980(fd, (char*)&field_c, 4);
+    sub_4BE980(fd, (char*)&field_10, 4);
+    sub_4BE980(fd, (char*)&field_24, 1);
+    for (int y = 0; y < field_8; y++)
+        for (int x = 0; x < field_4; x++) {
+            sub_4BE980(fd, &c, 1);
+            field_18[y][x] = c;
+        }
+}
 
 // 0x473690 — index/row lookup on the +0x0c/+0x10/+0x18 fields.
 class Sc473690 {
@@ -144,6 +189,44 @@ int C_vt620BF8::FillRect_473710(int x1, int y1, int x2, int y2, char value)
     return 1;
 }
 
+// 0x4737A0 — raise one cell by amount, capped just below the +0x24 ceiling;
+// cells already at the ceiling stay. 0 when outside the grid.
+MATCH_FUNC(0x4737A0)
+int C_vt620BF8::Raise_4737A0(int x, int y, unsigned char amount)
+{
+    x -= field_c;
+    y -= field_10;
+    if (x < 0 || y < 0 || x >= field_4 || y >= field_8)
+        return 0;
+    unsigned char* p = (unsigned char*)field_18[y] + x;
+    if (*p >= field_24)
+        return 1;
+    int v = *p + amount;
+    if (v >= field_24) {
+        *p = field_24 - 1;
+        return 1;
+    }
+    *p = (unsigned char)v;
+    return 1;
+}
+
+// 0x473930 — lower one cell below the +0x24 ceiling by amount, saturating at
+// 0. 0 when outside the grid.
+MATCH_FUNC(0x473930)
+int C_vt620BF8::Lower_473930(int x, int y, unsigned char amount)
+{
+    x -= field_c;
+    y -= field_10;
+    if (x < 0 || y < 0 || x >= field_4 || y >= field_8)
+        return 0;
+    unsigned char* p = (unsigned char*)field_18[y] + x;
+    if (*p >= field_24)
+        return 1;
+    int d = *p - amount;
+    *p = (unsigned char)(d < 0 ? 0 : d);
+    return 1;
+}
+
 // 0x4739A0 — clamp the world rectangle to the grid (the original clamps the
 // rows against the width too), then lower every cell below the +0x24 ceiling
 // by amount, saturating at 0.
@@ -193,4 +276,18 @@ void S473AA0::Set_473AA0(unsigned char value)
 {
     if (value > 0)
         field_24 = value;
+}
+
+// 0x473AB0 — largest cell value over the whole width*count buffer.
+MATCH_FUNC(0x473AB0)
+int C_vt620BF8::Max_473AB0()
+{
+    int n = field_8 * field_4;
+    int best = (unsigned char)field_14[0];
+    for (int i = 0; i < n; i++) {
+        int v = (unsigned char)field_14[i];
+        if (v > best)
+            best = v;
+    }
+    return best;
 }

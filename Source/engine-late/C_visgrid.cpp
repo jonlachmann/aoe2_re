@@ -113,6 +113,7 @@ public:
     void Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, int a7);
     int ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
     void UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
+    VisSpan* Spans_5DDD00(int r, int square);
 };
 
 // 0x5DD890 — per-player counter grid (0xFF = never seen) and the player's
@@ -159,6 +160,19 @@ void VisGrid::Free_5DDA80()
     }
     player_08 = 0;
     map_0c = 0;
+}
+
+// 0x5DDD00 — span table for radius r (clamped 0..20): square or circle.
+MATCH_FUNC(0x5DDD00)
+VisSpan* VisGrid::Spans_5DDD00(int r, int square)
+{
+    if (r > 20)
+        r = 20;
+    else if (r < 0)
+        r = 0;
+    if (square)
+        return g_6611a8[r];
+    return g_661154[r];
 }
 
 // 0x5DDD40 — explore/see the tiles of span table r (circle or square) around
@@ -454,7 +468,9 @@ public:
     int h_4;                      // +0x04
     int* bits_8;                  // +0x08
     VisBits* Init_5DE630(int w, int h);
+    void Free_5DE730();
     void Clear_5DE7B0();
+    void Save_5DE760(int fd);
 };
 MATCH_FUNC(0x5DE630)
 VisBits* VisBits::Init_5DE630(int w, int h)
@@ -472,6 +488,40 @@ VisBits* VisBits::Init_5DE630(int w, int h)
     h_4 = 0;
     Clear_5DE7B0();
     return this;
+}
+
+// 0x5DE730 — teardown: no rows, rebuild (clear) the row table, free the bits.
+MATCH_FUNC(0x5DE730)
+void VisBits::Free_5DE730()
+{
+    h_4 = 0;
+    Clear_5DE7B0();
+    if (bits_8)
+        sub_5F90B0((void*)bits_8);
+}
+
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+
+// 0x5DE760 — write width, height and (when non-empty) the bit words to fd.
+MATCH_FUNC(0x5DE760)
+void VisBits::Save_5DE760(int fd)
+{
+    sub_4BEBD0(fd, &w_0, 4);
+    sub_4BEBD0(fd, &h_4, 4);
+    if (h_4 > 0 && w_0 > 0)
+        sub_4BEBD0(fd, bits_8, w_0 * h_4 * 4);
+}
+
+// 0x5DE7B0 — point g_77227c[y] at row y of the bits; zero the rest of the
+// 256-entry row table.
+MATCH_FUNC(0x5DE7B0)
+void VisBits::Clear_5DE7B0()
+{
+    int i;
+    for (i = 0; i < h_4; i++)
+        g_77227c[i] = bits_8 + w_0 * i;
+    for (i = h_4; i < 256; i++)
+        g_77227c[i] = 0;
 }
 
 class S5DE800 {

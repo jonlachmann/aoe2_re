@@ -55,3 +55,36 @@ Sc4062D0* Sc4062D0::Init_4062D0(int a1, int a2)
     this->field_40 = 120.0f;
     return this;
 }
+
+// 0x406300 — slot +0x1C: state 6, then switch the unit (+0x08, slot +0x88)
+// to the +0x30 object's +0x14 id when it differs from the unit's +0x4C.
+class V406300Obj { public: char pad_00[0x14]; short id_14; };
+class V406300Unit {
+public:
+#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7)
+    virtual void v32(); virtual void v33();
+    virtual void SetId_88(short id, int a2);    // +0x88
+    char pad_04[0x4c - 4];
+    short id_4c;                  // +0x4C
+};
+class V406300 {
+public:
+    V4(0) V4(1) V4(2) V4(3) V4(4)
+#undef V4
+    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void SetState(unsigned char st);    // +0x5C
+    char pad_04[4];
+    V406300Unit* unit_08;         // +0x08
+    char pad_0c[0x30 - 0xc];
+    V406300Obj* obj_30;           // +0x30
+    void Start_406300(char a1);
+};
+MATCH_FUNC(0x406300)
+void V406300::Start_406300(char a1)
+{
+    SetState(6);
+    short id = obj_30->id_14;
+    if (id >= 0 && unit_08->id_4c != id)
+        unit_08->SetId_88(id, 0);
+}

@@ -169,6 +169,29 @@ int C_cluster_5200F0::Hook_520170(int a1, int a2)
 #endif
 }
 
+// 0x520370 — close the mixer, then stop/release the primary buffer and the
+// IDirectSound when the ready flag is set.
+MATCH_FUNC(0x520370)
+void C_cluster_5200F0::Shutdown_520370()
+{
+    MixerClose_5206D0();
+    if (flag_04)
+    {
+        if (field_10)
+        {
+            field_10->lpVtbl->Stop(field_10);
+            field_10->lpVtbl->Release(field_10);
+            field_10 = 0;
+        }
+        if (field_0C)
+        {
+            field_0C->lpVtbl->Release(field_0C);
+            field_0C = 0;
+        }
+        flag_04 = 0;
+    }
+}
+
 // 0x5203C0 — guarded string copy into +0x20 (C_cluster_520170 view).
 MATCH_FUNC(0x5203C0)
 void C_cluster_520170::M_5203C0(char* src)
@@ -293,5 +316,28 @@ int C_cluster_5200F0::M_520510()
         field_128 = 0;
     }
     return 0;
+#endif
+}
+
+// 0x5206D0 — restore the saved +0x18 volume (0x520410), close the HMIXER and
+// clear the +0x124 gate.
+MATCH_FUNC(0x5206D0)
+void C_cluster_5200F0::MixerClose_5206D0()
+{
+#ifndef MATCHED_NATIVE
+    if (field_124)
+    {
+        if (field_18 != 1)
+        {
+            ((S520410*)this)->M_520410(field_18, 0);
+            field_18 = 1;
+        }
+        if (field_128)
+        {
+            mixerClose(field_128);
+            field_128 = 0;
+        }
+        field_124 = 0;
+    }
 #endif
 }

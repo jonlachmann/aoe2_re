@@ -35,6 +35,33 @@ Sd56C450* Sd56C450::D_56C450(int flags)
     return this;
 }
 
+// 0x56C470 — load constructor: module base (name "ResAI", id 0x3EF), no AI
+// player yet, read the resource count. Address-suffixed view so the EH frame
+// and vptr store are compiler-emitted.
+#ifndef MATCHED_NATIVE
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+class B56C470 {
+public:
+    virtual void v00();
+    B56C470(char* name, int id, int a, int b);   // 0x411450
+    ~B56C470();
+    char pad_04[0xf0 - 4];
+};
+class C_vt629AB0_56C470 : public B56C470 {
+public:
+    virtual void v00();
+    C_vt629AB0_56C470(int a1, int fd);
+    Ai629AB0* ai_f0;              // +0xF0
+    int count_f4;                 // +0xF4
+};
+MATCH_FUNC(0x56C470)
+C_vt629AB0_56C470::C_vt629AB0_56C470(int a1, int fd)
+    : B56C470("ResAI", 0x3ef, a1, 0), ai_f0(0)
+{
+    sub_4BE980(fd, &count_f4, 4);
+}
+#endif
+
 MATCH_FUNC(0x56C4F0)
 void C_vt629AB0::Init_56C4F0()
 {
@@ -48,6 +75,15 @@ int C_vt629AB0::Save_56C500(int fd)
 {
     sub_4BEBD0(fd, (char*)this + 0xf4, 4);
     return 1;
+}
+
+// 0x56C520 — the AI player's stock of resource i, -1 out of range.
+MATCH_FUNC(0x56C520)
+int C_vt629AB0::Stock_56C520(int i)
+{
+    if (i >= 0 && i < count_f4)
+        return (int)ai_f0->player_f0->res_a8[i];
+    return -1;
 }
 
 // 0x56C560 — 1 if cost has one entry per resource and the AI player's
@@ -66,4 +102,19 @@ int C_vt629AB0::CanAfford_56C560(Res629AB0* cost)
             return 0;
     }
     return 1;
+}
+
+// 0x56C5F0 — resource name for index 0..3.
+MATCH_FUNC(0x56C5F0)
+const char* C_vt629AB0::Name_56C5F0(int i)
+{
+    if (i == 0)
+        return "Food";
+    if (i == 1)
+        return "Wood";
+    if (i == 2)
+        return "Stone";
+    if (i == 3)
+        return "Gold";
+    return "Unknown";
 }

@@ -74,3 +74,37 @@ void C_vt62AF98::M_595AE0(short id, C_vt62B5A0* p)
     }
     ((T62094CTechTreeView*)this)->Apply_4629C0(id, p);
 }
+
+// 0x595B60 — apply the tech-tree effects of tech id to player p: type 0x67
+// sets a tech state (0x590DF5), 0x66 toggles a tech (0x59FAD0), 0x65 sets a
+// tech attribute (0x590D26).
+class T595B60Tree {
+public:
+    void M_590D26(short a1, short a2, short a3, char a4);
+    void M_590DF5(short a1, short a2, char a3);
+};
+MATCH_FUNC(0x595B60)
+void C_vt62AF98::M_595B60(short id, C_vt62B5A0* p)
+{
+    T595AE0Tech* t = &techs_04[id];
+    for (int i = 0; i < t->effect_count_24; i++)
+    {
+        T595AE0Effect* e = &t->effects_28[i];
+        switch (e->type_00)
+        {
+        case 0x67:
+            ((T595B60Tree*)p->tech_102c)->M_590DF5(e->a_02, (short)(int)e->v_08, e->c_06);
+            break;
+        case 0x66:
+        {
+            int v = (int)e->v_08;
+            if (v != -1)
+                p->Tech_59FAD0(v, 0);
+            break;
+        }
+        case 0x65:
+            ((T595B60Tree*)p->tech_102c)->M_590D26(e->a_02, e->b_04, (short)(int)e->v_08, e->c_06);
+            break;
+        }
+    }
+}

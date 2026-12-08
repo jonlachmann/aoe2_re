@@ -7,5 +7,5 @@
 class C_cluster_5CFC50 {
 public:
     void method_000();  // sub_5CFC50 [matched] — Source/sim/C_cluster_5CFC50.cpp
-    void method_001();  // sub_5CFD50 [lifted]
+    void method_001();  // sub_5CFD50 [matched] — Source/sim/C_cluster_5CFC50.cpp
 };

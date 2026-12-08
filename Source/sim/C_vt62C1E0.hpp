@@ -43,11 +43,14 @@ public:
     unsigned char array_11EC[0xC]; // +0x11EC
     int array_11F8[0xB];          // +0x11F8
     char pad_1224[0x1460 - 0x1224]; // +0x1224..+0x1460
-    void* field_1460;             // +0x1460
-    char pad_1464[8];             // +0x1464..+0x146C
+    void* field_1460;             // +0x1460 MCI video window
+    char pad_1464[4];             // +0x1464
+    void* field_1468;             // +0x1468 video window's previous WndProc (0x5BC480)
     int field_146c;               // +0x146C
     int field_1470;               // +0x1470 SendMessage poll stamp
-    char pad_1474[0x1494 - 0x1474]; // +0x1474..+0x1494
+    char pad_1474[0x1480 - 0x1474]; // +0x1474..+0x1480
+    int field_1480;               // +0x1480 (0x5BB840)
+    char pad_1484[0x1494 - 0x1484]; // +0x1484..+0x1494
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
     char pad_1498[0x149C - 0x1498];
     void* field_149c;             // +0x149C
@@ -123,7 +126,7 @@ public:
     int M_5B8260(char* name, int a2);
     int M_5BA080(char* name, int a2);
     int M_5B84F0(char* name, int a2);
-    void M_5B5740();
+    int M_5B5740();              // 0x5B5740 test-load the game world (1 = ok)
     void M_5B9DF0();
     void M_5B8800();
     int M_5B5860(char* name, int a2);   // save the game to name (0x58BA90 sync-error dump)
@@ -139,6 +142,7 @@ public:
     int M_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
     int M_5BC350(int a1);
     void M_5B5360();
+    void M_5B55A0();              // 0x5B55A0
     void M_5BC7C0();
     int GetId_5BAF90(int index);
     int Get_5BAFF0(int index);
@@ -155,6 +159,7 @@ public:
     int Get_5B4240();            // 0x5B4240 slot +0x2C override
     int Get_5B4290();            // 0x5B4290 slot +0x30 override
     void M_5B4420(char* text, char* name, int a3, int a4);
+    int QuickSave_5B9240();
     void M_5B44D0(int id, char* name, int a3, int a4); // string id -> 0x5B4420
     int Get_5BB0D0();
     int Get_5BB0E0();
@@ -175,6 +180,25 @@ public:
     unsigned char Get_5BB150();
     unsigned char Get_5BB160();
     int Get_5BC9B0();
+    // Batch 30 (h2): slot overrides 0x5B42F0.. and their callees.
+    void* New_5B42F0(int a1);     // slot +0x38: new 0x1C object (0x5C09E0)
+    void* New_5B4350(int a1);     // slot +0x34: new 0x1C object (0x5C0950)
+    void* New_5B43B0(int a1);     // slot +0x3C: new 0x61F8 object (0x5C0BB0)
+    void M_5B7B60(int a1, int player); // slot +0x44
+    int M_420E40(int a1, int a2, int a3, int a4); // base slot +0x104 body
+    int M_5BB840(int a1, int a2, int a3, int a4); // slot +0x104
+    int M_5BC2E0(int key, int a2, int a3, int a4, int a5); // slot +0x118
+    int M_5BC320();               // slot +0x13C
+    long M_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp); // video WndProc
+    void M_5BC8A0();
+    int M_5BC9C0(int a1);         // slot +0x68
+    void SetInt_5B4530(int v);    // +0x1458 (sim/C_cluster_5B4530.cpp)
+    void SetByte_5B4550(unsigned char v); // +0x145C
+    void SetByte_5B4570(unsigned char v); // +0x145D
+    char Set_5BCA60(int a1, unsigned char a2, unsigned char a3);
+    void Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3);
+    void M_41F630(short player);  // base: set the current player
+    void M_5B2D00(short player);  // slot +0x14: switch the viewed player
 };
 
 // The game/application object (0x6645C4).

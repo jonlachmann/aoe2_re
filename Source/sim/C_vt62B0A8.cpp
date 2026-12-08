@@ -92,6 +92,53 @@ TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, void** tbl2, void** tbl3, int
     if (load)
         ((C_vt62B0A8*)this)->Load_596480(a1, tbl2, tbl3);
 }
+
+// 0x596220 / 0x5962A0 — type-80 text-read and table-load ctors (vtable
+// 0x62B0A8): type-70 ctor 0x597AB0 / 0x597B30 with 0 as the EH base, the
+// literal vtable store, then the type-80 read 0x596720 / load 0x5968C0.
+class T80CtorCalls {
+public:
+    void ReadCtor70(void* f, int a2, int a3, int a4, int rd);
+    void TblCtor70(int fd, void** tbl, int a3, int a4, int ld);
+    int Read_596720(void* f, int a2, int a3, int a4);
+    int Load_5968C0(int fd, void** tbl, int a3, int a4);
+};
+class TMasterReadBase70 {
+public:
+    TMasterReadBase70(void* f, int a2, int a3, int a4) { ((T80CtorCalls*)this)->ReadCtor70(f, a2, a3, a4, 0); }
+    ~TMasterReadBase70();
+};
+TMasterReadBase70::~TMasterReadBase70() {}
+class TMasterRead80_596220 : public TMasterReadBase70 {
+public:
+    TMasterRead80_596220(void* f, int a2, int a3, int a4, int rd);
+};
+MATCH_FUNC(0x596220)
+TMasterRead80_596220::TMasterRead80_596220(void* f, int a2, int a3, int a4, int rd)
+    : TMasterReadBase70(f, a2, a3, a4)
+{
+    *(int*)this = 0x62b0a8;
+    if (rd)
+        ((T80CtorCalls*)this)->Read_596720(f, a2, a3, a4);
+}
+class TMasterTblBase70 {
+public:
+    TMasterTblBase70(int fd, void** tbl, int a3, int a4) { ((T80CtorCalls*)this)->TblCtor70(fd, tbl, a3, a4, 0); }
+    ~TMasterTblBase70();
+};
+TMasterTblBase70::~TMasterTblBase70() {}
+class TMasterTbl80_5962A0 : public TMasterTblBase70 {
+public:
+    TMasterTbl80_5962A0(int fd, void** tbl, int a3, int a4, int ld);
+};
+MATCH_FUNC(0x5962A0)
+TMasterTbl80_5962A0::TMasterTbl80_5962A0(int fd, void** tbl, int a3, int a4, int ld)
+    : TMasterTblBase70(fd, tbl, a3, a4)
+{
+    *(int*)this = 0x62b0a8;
+    if (ld)
+        ((T80CtorCalls*)this)->Load_5968C0(fd, tbl, a3, a4);
+}
 #endif
 
 MATCH_FUNC(0x596190)
@@ -102,6 +149,138 @@ Sd596190* Sd596190::D_596190(int flags)
         sub_5F90B0(this);
     return this;
 }
+// 0x596720 — text-read the type-80 fields after the type-70 read 0x597FC0;
+// the three object ids resolve through the tables a2/a3 (id > -1).
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
+MATCH_FUNC(0x596720)
+int C_vt62B0A8::Read_596720(void* f, int a2, int a3, int a4)
+{
+#ifndef MATCHED_NATIVE
+    short s1c0;
+    short s1c4;
+    short s1bc;
+    short s1ce;
+    short s1fc;
+    short s1b8;
+    short s200;
+    Read_597FC0(f, a2, a3, a4);
+    type_4 = 0x50;
+    fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %hd %hd %hd %hd",
+                  &s1bc, &s1c0, &f1c2, &s1c4, &f1c6, &f1c8, &f1ca, &f1cc, &s1ce);
+    int i;
+    for (i = 0; i < 4; i++)
+        fscanf_5FE1FC(f, "%hd %f %f", &f1d0[i], &f1d8[i], &f1e8[i]);
+    fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %f %f %hd",
+                  &f1f8, &f1fa, &s1fc, &s1b8, &s200, &f204, &f208, &f20c);
+    for (i = 0; i < 6; i++) {
+        fscanf_5FE1FC(f, "%hd", &a4);
+        f20e[i] = (char)a4;
+    }
+    f1c0 = (char)s1c0;
+    f1c4 = (char)s1c4;
+    f1fc = s1fc > -1 ? ((void**)a3)[s1fc] : 0;
+    f1bc = s1bc > -1 ? ((void**)a2)[s1bc] : 0;
+    f1b8 = s1b8 > -1 ? ((void**)a3)[s1b8] : 0;
+    f1ce = (char)s1ce;
+    f200 = (char)s200;
+    return 1;
+#else
+    return 1;
+#endif
+}
+
+// 0x5968C0 — table-load: type-70 load 0x5981A0, copy the type-80 fields from
+// the template tbl[+0x12] when present, then read the word at +0x1C2.
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+MATCH_FUNC(0x5968C0)
+int C_vt62B0A8::Load_5968C0(int fd, void** tbl, int a3, int a4)
+{
+    Load_5981A0(fd, tbl, a3, a4);
+    C_vt62B0A8* src = (C_vt62B0A8*)tbl[*(short*)((char*)this + 0x12)];
+    type_4 = 0x50;
+    if (src) {
+        f1bc = src->f1bc;
+        f1c0 = src->f1c0;
+        f1c2 = src->f1c2;
+        f1c4 = src->f1c4;
+        f1c6 = src->f1c6;
+        f1c8 = src->f1c8;
+        f1ca = src->f1ca;
+        f1cc = src->f1cc;
+        f1ce = src->f1ce;
+        for (int i = 0; i < 4; i++) {
+            f1d0[i] = src->f1d0[i];
+            f1d8[i] = src->f1d8[i];
+            f1e8[i] = src->f1e8[i];
+        }
+        f1f8 = src->f1f8;
+        f1fa = src->f1fa;
+        f1fc = src->f1fc;
+        f1b8 = src->f1b8;
+        f200 = src->f200;
+        f204 = src->f204;
+        f208 = src->f208;
+        f20c = src->f20c;
+        for (int j = 0; j < 6; j++)
+            f20e[j] = src->f20e[j];
+    }
+    sub_4BE980(fd, (char*)&f1c2, 2);
+    return 1;
+}
+
+// 0x596A70 — copy the type-80 fields from src after the type-70 copy 0x5983B0.
+MATCH_FUNC(0x596A70)
+void C_vt62B0A8::Copy_596A70(C_vt62B0A8* src)
+{
+    Copy_5983B0(src);
+    f1bc = src->f1bc;
+    f1b8 = src->f1b8;
+    f1c0 = src->f1c0;
+    f1c2 = src->f1c2;
+    f1c4 = src->f1c4;
+    f1c6 = src->f1c6;
+    f1c8 = src->f1c8;
+    f1ca = src->f1ca;
+    f1cc = src->f1cc;
+    f1ce = src->f1ce;
+    for (int i = 0; i < 4; i++) {
+        f1d0[i] = src->f1d0[i];
+        f1d8[i] = src->f1d8[i];
+        f1e8[i] = src->f1e8[i];
+    }
+    f1f8 = src->f1f8;
+    f1fa = src->f1fa;
+    f1fc = src->f1fc;
+    f200 = src->f200;
+    f204 = src->f204;
+    f208 = src->f208;
+    f20c = src->f20c;
+    for (int j = 0; j < 6; j++)
+        f20e[j] = src->f20e[j];
+}
+
+// 0x596BD0 — slot +0x08 (set): id 17 sets the word at +0x1C2, others go to
+// the type-70 set 0x5984D0.
+MATCH_FUNC(0x596BD0)
+void C_vt62B0A8::Vt_596BD0(float v, int id)
+{
+    if ((char)id != 17)
+        Vt_5984D0(v, id);
+    else
+        f1c2 = (short)v;
+}
+
+// 0x596C00 — slot +0x0C (add): id 17 adds to the word at +0x1C2, others go
+// to the type-70 add 0x5985E0.
+MATCH_FUNC(0x596C00)
+void C_vt62B0A8::Vt_596C00(float v, int id)
+{
+    if ((char)id != 17)
+        Vt_5985E0(v, id);
+    else
+        f1c2 += (short)v;
+}
+
 MATCH_FUNC(0x596C30)
 void S596C30::M_596C30(int a1, int a2)
 {
@@ -112,6 +291,46 @@ void Sb596C50::M_596C50(int a1)
 {
     ((Ta598850*)this)->Other_598850(a1);
     sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
+}
+
+// 0x596C80 — save the type-80 record after the type-70 save 0x5988C0; the
+// pointers at +0x1BC/+0x1B8/+0x1FC are written as their ids or -1.
+// WIP: only the frame slots of id1b8/id1fc are swapped (orig 0x18/0x14);
+// declaration order, if/else, short[2], shared loop counter, permute.py: no change.
+WIP_FUNC(0x596C80)
+void C_vt62B0A8::Save_596C80(int fd)
+{
+    Save_5988C0(fd);
+    short id1bc;
+    short id1b8;
+    short id1fc;
+    id1bc = f1bc ? *(short*)((char*)f1bc + 0x72) : -1;
+    id1b8 = f1b8 ? *(short*)((char*)f1b8 + 0xc) : -1;
+    id1fc = f1fc ? *(short*)((char*)f1fc + 0xc) : -1;
+    sub_4BEBD0(fd, &id1bc, 2);
+    sub_4BEBD0(fd, &f1c0, 1);
+    sub_4BEBD0(fd, &f1c2, 2);
+    sub_4BEBD0(fd, &f1c4, 1);
+    sub_4BEBD0(fd, &f1c6, 2);
+    sub_4BEBD0(fd, &f1c8, 2);
+    sub_4BEBD0(fd, &f1ca, 2);
+    sub_4BEBD0(fd, &f1cc, 2);
+    sub_4BEBD0(fd, &f1ce, 1);
+    for (int i = 0; i < 4; i++) {
+        sub_4BEBD0(fd, &f1d0[i], 2);
+        sub_4BEBD0(fd, &f1d8[i], 4);
+        sub_4BEBD0(fd, &f1e8[i], 4);
+    }
+    sub_4BEBD0(fd, &f1f8, 2);
+    sub_4BEBD0(fd, &f1fa, 2);
+    sub_4BEBD0(fd, &id1b8, 2);
+    sub_4BEBD0(fd, &id1fc, 2);
+    sub_4BEBD0(fd, &f200, 1);
+    sub_4BEBD0(fd, &f204, 4);
+    sub_4BEBD0(fd, &f208, 4);
+    sub_4BEBD0(fd, &f20c, 2);
+    for (int j = 0; j < 6; j++)
+        sub_4BEBD0(fd, &f20e[j], 1);
 }
 
 // 0x596320 — copy the type-80 (building) record from src after the type-70
@@ -365,3 +584,86 @@ C_vt62B0A8* C_vt62B0A8::Clone_596F50()
     return (C_vt62B0A8*)new TMasterCopy80_596130(this, 1);
 }
 #endif
+
+// 0x597680 — make room for a building of this type at (x, y): every object
+// overlapping the footprint (tiles within 8; not self/skip, not dead, no
+// allied completed walls/buildings, solid types only) is pushed out of it
+// (0x492350) unless it is the builder's own target; returns 6 when any
+// object was in the way, else 0.
+class T597680Obj {
+public:
+#define V5976(n) virtual void V5976_##n();
+    V5976(00) V5976(01) V5976(02) V5976(03) V5976(04) V5976(05) V5976(06) V5976(07)
+    V5976(08) V5976(09) V5976(0a) V5976(0b) V5976(0c) V5976(0d) V5976(0e) V5976(0f)
+    V5976(10) V5976(11) V5976(12) V5976(13) V5976(14) V5976(15) V5976(16) V5976(17)
+    V5976(18) V5976(19) V5976(1a) V5976(1b) V5976(1c) V5976(1d) V5976(1e) V5976(1f)
+    V5976(20) V5976(21) V5976(22) V5976(23) V5976(24) V5976(25) V5976(26) V5976(27)
+    V5976(28) V5976(29) V5976(2a) V5976(2b) V5976(2c) V5976(2d) V5976(2e) V5976(2f)
+    V5976(30) V5976(31) V5976(32) V5976(33) V5976(34) V5976(35)
+#undef V5976
+    virtual SObj98* Target_D8();                  // +0xD8
+    void Move_492350(int x0, int y0, int x1, int y1);
+};
+MATCH_FUNC(0x597680)
+char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, SObj98* self, SObj98* skip)
+{
+    SMap98* map = player->world_8c->map_34;
+    char hit = 0;
+    float w = rx_34;
+    float h = ry_38;
+    short x0 = (short)(x - 8.0f);
+    short y0 = (short)(y - 8.0f);
+    short x1 = (short)(x + 8.0f);
+    short y1 = (short)(y + 8.0f);
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= map->w_8)
+        x1 = map->w_8 - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= map->h_c)
+        y1 = map->h_c - 1;
+    for (short ty = y0; ty <= y1; ty++) {
+        STile98* tile = &map->rows_8e8c[ty][x0];
+        for (short tx = x0; tx <= x1; tile++, tx++) {
+            for (int i = 0; i < tile->count_d; i++) {
+                SObj98* obj = tile->objs_14[i];
+                if (obj == self || obj == skip)
+                    continue;
+                if (obj->state_48 >= 7)
+                    continue;
+                if (id_10 == 0x32 && obj->type_8->kind_4 >= 0x1e && obj->type_8->fc4 > 0.0f)
+                    continue;
+                if (obj->type_8->kind_4 == 0x50 && obj->f21d) {
+                    if (!player->V1C(obj->owner_c->id_9c))
+                        continue;
+                    if (!obj->owner_c->V1C(player->id_9c))
+                        continue;
+                }
+                SObjType98* t = obj->type_8;
+                if (t->f53 == 1)
+                    continue;
+                if (!(t->rx_34 > 0.0f) || !(t->ry_38 > 0.0f))
+                    continue;
+                if (!(t->rz_3c > 0.0f) && t->id_10 != 0x32 && t->id_10 != 0x3b)
+                    continue;
+                float dx = obj->x_38 - x;
+                float dy = obj->y_3c - y;
+                if (dy < 0.0f)
+                    dy = -dy;
+                if (dx < 0.0f)
+                    dx = -dx;
+                if (dx < w && dy < h) {
+                    if (((T597680Obj*)obj)->Target_D8() != self && obj->type_8->kind_4 >= 0x1e
+                        && obj->state_48 == 2)
+                        ((T597680Obj*)obj)->Move_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
+                                                        (int)(w + x + 1.0f), (int)(h + y + 1.0f));
+                    hit = 1;
+                }
+            }
+        }
+    }
+    if (hit)
+        return 6;
+    return 0;
+}

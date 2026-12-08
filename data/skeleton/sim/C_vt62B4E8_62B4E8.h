@@ -7,5 +7,5 @@
 
 class C_vt62B4E8 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_59BB90 [lifted]
+    virtual void slot_000();  // slot +0x000: sub_59BB90 [matched] — Source/sim/C_vt62B450.cpp
 };

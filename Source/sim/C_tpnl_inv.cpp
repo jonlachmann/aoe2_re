@@ -107,6 +107,90 @@ extern int (__stdcall *g_61C074)(void* dc, int mode);              // SetBkMode
 extern int (__stdcall *g_61C090)(void* dc, int align);             // SetTextAlign
 #endif
 
+#ifndef MATCHED_NATIVE
+// 0x5A68A0 — constructor: panel base (0x4A0270), vtable 0x62BAEC, publish
+// itself in g_75fc5c, clear the cached resources (poll every 500 ms, font
+// a3, white text), five empty row rects, base setup 0x4A0460(a1, a2) (failure
+// sets +0xDC), track player a4 and load "resico.shp" / "pocap.shp" (each
+// dropped again when it did not load).
+#include "ui/T51E7F0Entry.hpp"
+class C_tpnl_inv_Base {
+public:
+    C_tpnl_inv_Base();            // 0x4A0270
+    ~C_tpnl_inv_Base();
+    virtual void vslot_00();
+    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC setup failed
+    char pad_e0[0xf8 - 0xe0];
+};
+class C_tpnl_inv_5A68A0 : public C_tpnl_inv_Base {
+public:
+    C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player);
+    virtual void vslot_00();
+    void M_5A70E0(void* p);
+    T51E7F0Entry* field_f8;       // +0xF8 "resico.shp"
+    int field_fc;                 // +0xFC player
+    int field_100[7];             // +0x100 cached resources
+    unsigned long field_11c;      // +0x11C
+    unsigned long field_120;      // +0x120 poll interval
+    int field_124;                // +0x124 font
+    int field_128;                // +0x128 text colour
+    int field_12c;                // +0x12C shadow colour
+    unsigned char row_on_130[7];  // +0x130
+    char pad_137;
+    unsigned long field_138;      // +0x138
+    char field_13c;               // +0x13C
+    char field_13d;               // +0x13D
+    char pad_13e[2];
+    int rect_140[5][4];           // +0x140 row rects
+    T51E7F0Entry* field_190;      // +0x190 "pocap.shp"
+};
+extern C_tpnl_inv_5A68A0* g_75fc5c;
+MATCH_FUNC(0x5A68A0)
+C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
+{
+    g_75fc5c = this;
+    field_f8 = 0;
+    field_11c = 0;
+    field_120 = 500;
+    field_fc = 0;
+    field_100[0] = 0;
+    field_100[1] = 0;
+    field_100[2] = 0;
+    field_100[3] = 0;
+    field_100[4] = 0;
+    field_100[5] = 0;
+    field_100[6] = 0;
+    field_124 = font;
+    field_128 = 0xffffff;
+    field_12c = 0;
+    for (int j = 0; j < 7; j++)
+        row_on_130[j] = 0;
+    field_138 = 0;
+    field_13c = 0;
+    field_13d = 0;
+    field_190 = 0;
+    for (int i = 0; i < 5; i++)
+        g_61C384(rect_140[i], 0, 0, 0, 0);
+    if (!M_4A0460(a1, a2, 0, 0, 0, 0, 0)) {
+        field_dc = 1;
+        return;
+    }
+    M_5A70E0(player);
+    field_f8 = new T51E7F0Entry("resico.shp", 0xc648);
+    if (field_f8 && !field_f8->valid_14) {
+        delete field_f8;
+        field_f8 = 0;
+    }
+    field_190 = new T51E7F0Entry("pocap.shp", 0xcf0a);
+    if (field_190 && !field_190->valid_14) {
+        delete field_190;
+        field_190 = 0;
+    }
+}
+#endif
+
 // 0x5A6B60 — tpnl_inv slot +0x30 draw: bail when the draw area, visible or
 // active state is missing; draw the parent background rect, pre-hook, then
 // with a dc draw the "draw" pass rows (five resource rows at x = xoff+0x4b /

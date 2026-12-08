@@ -133,8 +133,25 @@ public:
     void Check_5D0620();
     unsigned char Refresh_5D0700();
     void Notify_5D0760(int attr);
-    void Update_5D1540(ScoreNode5C30C0* n);
+    ScoreNode5C30C0* NewNode_5D1230(unsigned char group, unsigned char allied);
+    bool AddDestroy_5D1270(unsigned char group, ScoreObj5C30C0* obj, unsigned char allied);
+    bool AddCount_5D12A0(unsigned char group, int obj_type, int count, unsigned char allied);
+    bool AddCountArea_5D12D0(unsigned char group, int obj_type, int count, float x0, float y0, float x1, float y1, unsigned char allied);
+    bool AddKeep_5D1320(unsigned char group, ScoreObj5C30C0* obj);
+    bool AddLost_5D1350(unsigned char group, int obj_type, int count, ScorePlayer5C30C0* player);
+    bool AddNoneLeft_5D1390(unsigned char group, int obj_type, ScorePlayer5C30C0* player);
+    bool AddDefeated_5D13C0(unsigned char group, ScorePlayer5C30C0* player);
+    bool AddNear_5D13F0(unsigned char group, ScoreObj5C30C0* a, ScoreObj5C30C0* b);
+    bool AddInArea_5D1430(unsigned char group, ScoreObj5C30C0* obj, float x0, float y0, float x1, float y1);
+    bool AddAttr_5D1470(unsigned char group, int attr, int amount, unsigned char allied);
+    bool AddExplored_5D14C0(unsigned char group, int pct, unsigned char allied);
+    bool AddScore_5D1510(unsigned char group, int amount, unsigned char allied);
+    void Reset_5D03A0();
+    void RemoveItem_5D1840(ScoreItem5C30C0* it);
+    void Update_5D1540(ScoreNode5C30C0* n); // 0x5D1540 unlink + free node
+    void Clear_5D1580();          // 0x5D1580 remove every node
     void Update_5D07A0(ScoreItem5C30C0* it);
+    void Check_5D0820(ScoreNode5C30C0* n);  // 0x5D0820 node-type switch (vslot 1)
     void Destroy_5D08E0(ScoreNode5C30C0* n);
     void Count_5D09A0(ScoreNode5C30C0* n);
     void CountArea_5D0AC0(ScoreNode5C30C0* n);

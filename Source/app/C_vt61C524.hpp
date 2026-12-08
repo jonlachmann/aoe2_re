@@ -308,7 +308,9 @@ public:
     int field_38;                 // +0x38
     int field_3c;                 // +0x3C
     int field_40;                 // +0x40
-    char pad_44[0x164 - 0x44];
+    char pad_44[0x48 - 0x44];
+    unsigned char state_48;       // +0x48 (7+ = gone)
+    char pad_49[0x164 - 0x49];
     int field_164;                // +0x164
     char pad_168[0x1c4 - 0x168];
     U61C524* field_1c4;           // +0x1C4
@@ -383,6 +385,10 @@ public:
     float field_64;               // +0x64
 
     void Hook_409AD0(int a1);     // unresolved callee at 0x409AD0
+    void Relink_409880();         // slot +0x10
+    bool Check_409A40();          // slots +0x20/+0x24
+    bool Check_409A80();          // slot +0x24 of 0x61C9D4 / 0x61D2C4
+    U61C524* M_409E40();          // slot +0x50
     unsigned short Get_409A00();
     bool M_409A20(int unused);
     bool M_409A30(int a, int b);

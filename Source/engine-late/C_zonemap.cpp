@@ -318,6 +318,58 @@ unsigned char TZoneMapData::Get_5EC090(int byte_index, int row_index)
     return row[byte_index];
 }
 
+#include <math.h>
+
+// 0x5EC0B0 — Find_5EC0F0 for the zone of tile (x, y).
+// WIP: one diff: the original spills the zone byte into x's home ([esp+4]),
+// ours into y's ([esp+8]). Tried row local, char, inline helper, `x = ...`.
+WIP_FUNC(0x5EC0B0)
+int TZoneMapData::FindAt_5EC0B0(int x, int y, int cx, int cy, float r, int* out)
+{
+    unsigned char zone = rows_408[y][x];
+    return Find_5EC0F0(zone, cx, cy, r, out);
+}
+
+// 0x5EC0F0 — first tile of `zone` within distance r of (x, y), scanning
+// columns then rows of the clamped bounding square; 1 and *out = {x, y}.
+// WIP: code identical, stack slots differ: the original has a 0x14 frame
+// (dx +0x10, fild temp +0x14, this +0x18, x1 +0x1C, y1 +0x20); ours a 0x10
+// frame with x1 in x's param home. Tried bound order, nested ifs,
+// permute.py --climb (no gain).
+WIP_FUNC(0x5EC0F0)
+int TZoneMapData::Find_5EC0F0(unsigned char zone, int x, int y, float r, int* out)
+{
+    int ri = (int)r;
+    int x0 = x - ri;
+    int y0 = y - ri;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    int x1 = ri + x;
+    int y1 = ri + y;
+    if (x1 > map_518->width_8 - 1)
+        x1 = map_518->width_8 - 1;
+    if (y1 > map_518->height_c - 1)
+        y1 = map_518->height_c - 1;
+    for (int i = x0; i <= x1; i++) {
+        int dx = x - i;
+        for (int j = y0; j <= y1; j++) {
+            int dy = y - j;
+            if ((float)sqrt((double)(dx * dx + dy * dy)) <= r) {
+                if (rows_408[j][i] == zone) {
+                    if (out) {
+                        out[0] = i;
+                        out[1] = j;
+                    }
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 // 0x5EC1F0 — tiles in this zone (cached in +0x000 once counted).
 // WIP: one diff: the original compares `[eax + esi]` (row + i), ours `[esi + eax]`
 // (tried *(i + row), row[i] via local/inline helpers, operand flips, casts,
