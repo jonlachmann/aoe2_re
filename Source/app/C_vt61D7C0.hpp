@@ -12,6 +12,7 @@ public:
     int field_f0;                 // +0xF0
 
     C_vt61D7C0* Init_411B70(int a1, int a2);
+    void Dtor_411C00();
     int M_411C20(int unused);
     static int __cdecl Classify_411C30(int id, int kind);
 };

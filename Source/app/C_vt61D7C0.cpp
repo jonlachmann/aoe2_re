@@ -30,6 +30,16 @@ Sd411BB0* Sd411BB0::D_411BB0(int flags)
     return this;
 }
 
+// 0x411C00 — derived teardown: install the Trade AI vtable, clear +0xF0,
+// tail into the base teardown 0x4114F0.
+MATCH_FUNC(0x411C00)
+void C_vt61D7C0::Dtor_411C00()
+{
+    vtbl_00 = (void*)0x61d7c0;
+    field_f0 = 0;
+    Dtor_4114F0();
+}
+
 MATCH_FUNC(0x411C20)
 int C_vt61D7C0::M_411C20(int unused)
 {
