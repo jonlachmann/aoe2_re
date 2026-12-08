@@ -31,6 +31,18 @@ public:
     virtual void slot_08(int a1);                               // +0x20
 };
 
+// 0x4D30C0 — forward four args to the shared screen input dispatcher 0x4A0CD0
+// on the same `this` (ecx passes through; the callee pops the 0x10 args).
+class S4A0CD0Fwd {
+public:
+    int M_4A0CD0(int a1, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x4D30C0)
+int C_scr_ach::M_4D30C0(int a1, int a2, int a3, int a4)
+{
+    return ((S4A0CD0Fwd*)this)->M_4A0CD0(a1, a2, a3, a4);
+}
+
 // 0x4D30E0 — reset the seven page tab labels to white, highlight the chosen
 // page's tab (1..7) and redraw.
 MATCH_FUNC(0x4D30E0)

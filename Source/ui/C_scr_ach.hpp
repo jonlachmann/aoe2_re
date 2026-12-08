@@ -21,6 +21,7 @@ public:
     void Sub_4A2280();
 
     void SelectPage_4D30E0(int page);
+    int M_4D30C0(int a1, int a2, int a3, int a4);  // 0x4D30C0 forwards to 4A0CD0
     void PlayMusic_4D3970();
     void GetColors_4D3B00(int index, int* color, int* shadow);
     void M_4D3C10();
