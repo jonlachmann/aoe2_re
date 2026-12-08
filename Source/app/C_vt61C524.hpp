@@ -314,6 +314,7 @@ public:
     U61C524* field_1c4;           // +0x1C4
 
     G61C524* Get_52BDA0();
+    int Zone_52BDB0(int x, int y);   // 0x52BDB0 zone byte at x,y
     void M_435830();
 };
 
@@ -343,6 +344,8 @@ public:
     virtual void M_402960(int a1);  // slot +0x54
     virtual void M_409B50(U61C524* t);  // slot +0x58
     virtual void SetState_4015F0(unsigned char st);   // slot +0x5C
+
+    int M_409560();
 
     unsigned short field_04;      // +0x04
     char pad_06[2];               // +0x06

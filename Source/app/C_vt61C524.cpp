@@ -334,6 +334,14 @@ void C_vt61C524::M_402850()
 
 class D61C524 { public: virtual void Delete(int flags); };
 
+MATCH_FUNC(0x409560)
+int C_vt61C524::M_409560()
+{
+    if (field_20 != -1.0f)
+        return field_08->Zone_52BDB0((int)field_20, (int)field_24) & 0xff;
+    return -1;
+}
+
 MATCH_FUNC(0x409630)
 void C_vt61C524::Dtor_409630()
 {
