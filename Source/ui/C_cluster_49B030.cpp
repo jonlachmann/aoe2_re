@@ -11,6 +11,7 @@
 #include "engine-late/C_vt62D238.hpp"    // game world (world_time_10)
 #include "C_cluster_49F3A0.hpp"          // authoritative TObPool / TObPoolNode
 #include "C_cluster_494560.hpp"          // TPtList_4A6E60 arrays at +0xC0/+0xC4
+#include "ui/Obs_496480.hpp"             // authoritative obstacle-polygon class
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -41,7 +42,6 @@ extern unsigned char g_653360[];          // terrain -> obstruction class
 // 0xD8-byte helper owned at +0x1B8 (ctor 0x494320(owner), dtor 0x494390).
 // 0x494570 clears the obstacle-pointer array and scratch allocations; the
 // +0xC0/+0xC4 arrays are TPtList_4A6E60 objects deleted via 0x5FCEE8 (0x34).
-class Obs_496480 { public: void Dtor_492A30(); };
 // 0x34-byte TPtList array element wrapper: the real destructor lets the
 // compiler emit the 0x5FCEE8 delete[] iterator call seen in 0x494570.
 class TPtListC0 : public TPtList_4A6E60 { public: ~TPtListC0(); };

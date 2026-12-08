@@ -8,6 +8,7 @@
 #include "ui/C_pnl_lst.hpp"
 #include "ui/S4ACB60.hpp"      // authoritative player owner-link view (4ACB60)
 #include "ui/S497D80.hpp"      // authoritative 0xC helper record (497D80/497D90)
+#include "ui/Obs_496480.hpp"   // authoritative obstacle-polygon class
 
 extern int g_66e3ec;
 extern int g_66e3f0;
@@ -7123,7 +7124,6 @@ extern "C" double __cdecl sqrt(double);
 extern float g_621e08;
 extern float g_621dd0;
 
-struct Pt2_496480 { float x; float y; };
 struct Pt3_496480 { float x; float y; float z; };
 
 class Path_496480 {
@@ -7137,30 +7137,6 @@ public:
     void Truncate_4A7060(int n);
 };
 
-struct Box_4954F0 { float x0; float y0; float x1; float y1; int id; };  // blocker rect + id
-
-class Obs_496480 {
-public:
-    int count;          // +0x00
-    Pt2_496480* pts;    // +0x04
-    int cap;            // +0x08 point capacity (16 at construction)
-    int* vals;          // +0x0c per-point values
-    int f10;            // +0x10
-    int f14;            // +0x14
-    int f18;            // +0x18
-    int f1c;            // +0x1c
-    int nBoxes;         // +0x20
-    int capBoxes;       // +0x24 (8 at construction)
-    Box_4954F0* boxes;  // +0x28
-    Obs_496480* Init_4929C0();
-    bool Contains_4934B0(float x, float y);
-    void Reset_493780();
-    int Find_4937A0(int v);
-    void Insert_493710(Pt2_496480* p, int at, int v);
-    void AddBox_492EC0(Box_4954F0* b, char f);
-    bool Cross_493580(char ends, Pt2_496480* a, Pt2_496480* b, Pt2_496480* out, int* edge);
-};
-
 // 0x4929C0 — obstacle polygon ctor (new'd 0x2C bytes by 0x495A40): 16
 // points + 16 values, 8 boxes; counts the live obstacles in g_66e800.
 extern int g_66e800;
@@ -7171,10 +7147,10 @@ Obs_496480* Obs_496480::Init_4929C0()
     cap = 0x10;
     pts = (Pt2_496480*)operator new(0x80);
     vals = (int*)operator new(cap * 4);
-    f1c = 0;
-    f18 = 0;
-    f14 = 0;
-    f10 = 0;
+    hi.y = 0;
+    hi.x = 0;
+    lo.y = 0;
+    lo.x = 0;
     nBoxes = 0;
     capBoxes = 8;
     boxes = (Box_4954F0*)operator new(0xa0);
