@@ -4,8 +4,8 @@ catalog, symbol strings, and call-site object identity in the lifted code.
 Regenerate when a vtable or name is recovered. Machine-readable forms:
 `data/function_map.json` and `data/class_map.json`.
 ## What is evidence-backed
-- 7588 real function starts (`entry_kind == start`; the catalog's other
-  11550 entries are interior/alias fragments).
+- 7587 real function starts (`entry_kind == start`; the catalog's other
+  11551 entries are interior/alias fragments).
 - 221 vtable classes recovered; 1887 distinct functions are
   virtual slots. This is real class membership (constructor writes the vtable).
 - 310 non-virtual classes inferred from call-site `ecx` identity:
@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 5385 |
-| wip | 335 |
-| verified | 3 |
-| lifted | 1865 |
+| matched | 5436 |
+| wip | 346 |
+| verified | 1 |
+| lifted | 1804 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -576,7 +576,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | gfx | 591 |
 | crt | 543 |
 | engine-late | 473 |
-| xaudio | 139 |
+| xaudio | 138 |
 | runtime-data | 20 |
 
 ## Module hint distribution (names/imports, else falls back to region)
@@ -589,7 +589,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | gfx | 585 |
 | crt | 543 |
 | engine-late | 473 |
-| xaudio | 139 |
+| xaudio | 138 |
 | runtime-data | 20 |
 | win | 3 |
 
@@ -604,7 +604,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | runtime-data | 20 | 5 | 0 | 15 |
 | sim | 1241 | 943 | 66 | 232 |
 | ui | 1171 | 884 | 75 | 212 |
-| xaudio | 139 | 63 | 3 | 73 |
+| xaudio | 138 | 114 | 14 | 10 |
 
 ## Skeleton tree
 `data/skeleton/` holds declarations only, generated from this map and

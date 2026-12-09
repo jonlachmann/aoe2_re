@@ -102,6 +102,21 @@ all match under VC5); its remaining WIPs are ordinary source-shape diffs.
 For another prebuilt lib, add a TOOLCHAINS row; a per-TU flag need (0x5F91F0 wants /G6)
 would also need a flags column there.
 
+VC5 lessons from the XAudio pass (batch 32):
+- Per-TU state flips pure scheduling ties: with no data dependence between loads (be32
+  byte assembly, 0x5F3A80/0x5F38D0), unrelated earlier `extern` declarations change the load
+  order. Fix: put such functions at the top of the TU (the only address-order break there).
+- Non-contiguous case runs get separate jump-table entries even with identical code:
+  `case 1: case 2: case 3: case 5:` reproduces two entries to one target (0x5F3CE0).
+- VC5 never unrolls: unrolled code in the original means unrolled source (0x5F1D20, 0x5F4850).
+- Read jump targets before blaming scheduling; several "schedule diffs" were semantics
+  (original infinite-loop bugs in 0x5EFC10/0x5F0110 are kept as written).
+- Local definition order steers allocation (0x5F34E0); in a function with an `__asm` block,
+  local frame-slot order follows the identifier names (0x5F4280).
+- Error strings aren't pooled: use distinct `static char[]`; a shared `return -102` after
+  the if/else gives the original's cross-jumping (0x5EE570, 0x5EF1F0).
+- `(cond ? 2 : 1) * K` gives `setne`/`inc`; write `f * 0.01f` and let VC5 negate constants.
+
 - `match.py --next` skips the band.
 - Mark a CRT function you wrote but can't match `LIBRARY_FUNC(0xADDR)`. match.py
   doesn't check it and doesn't count it as WIP.
