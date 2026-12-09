@@ -86,58 +86,6 @@ class S5EA410 {
 public:
     int M_5EA410(int);
 };
-MATCH_FUNC(0x5F0BE0)
-int M_5F0BE0()
-{
-    return 0;
-}
-
-MATCH_FUNC(0x5F0CB0)
-bool Check_5F0CB0(int* p)
-{
-    return *(int*)((char*)p + 8) == 0;
-}
-
-class S5F0CC0Node {
-public:
-    char pad_00[4];
-    int field_4;
-};
-
-
-
-class S5F0CC0 {
-public:
-    char pad_00[8];
-    void* field_8;
-    S5F0CC0Node* field_c;
-};
-
-MATCH_FUNC(0x5F0CC0)
-int Get_5F0CC0(S5F0CC0* obj)
-{
-    if (obj->field_8 != 0)
-        return 0;
-    return obj->field_c->field_4;
-}
-
-class S5F3200 {
-public:
-    char pad_00[0xc];
-    int field_c;
-    int field_10;
-    int field_14;
-    int field_18;
-};
-
-MATCH_FUNC(0x5F3200)
-void Set_5F3200(S5F3200* obj)
-{
-    int v = obj->field_c;
-    obj->field_18 = 0;
-    obj->field_10 = v;
-    obj->field_14 = v;
-}
 #include "crt/Three46.hpp"
 
 class S46A980 {
@@ -154,14 +102,6 @@ public:
     void Copy_46AA20(Three46* src);
 };
 
-MATCH_FUNC(0x5F3FB0)
-void Build_5F3FB0(int* out, int a, int b)
-{
-    out[0] = a;
-    out[1] = a + b;
-    out[3] = a;
-    out[2] = a;
-}
 
 // 0x5F9100 — returns -1 (_HEAPEMPTY; sits next to the HeapWalk-based
 // _heapwalk at 0x5F9110). WIP: original is `mov eax,-1` (6 bytes); VC6 SP5
@@ -407,13 +347,6 @@ void sub_600E93()
     sub_600DEC();
 }
 
-// 0x5F38C0 — cdecl forwarder to 0x5F46A0 with one argument.
-extern int __cdecl sub_5F46A0(int a1);
-MATCH_FUNC(0x5F38C0)
-int __cdecl sub_5F38C0(int a1)
-{
-    return sub_5F46A0(a1);
-}
 
 // 0x5F91F0 — mask the helper result to a multiple of four.
 // WIP: matches byte-exact when compiled with /G6 (original `and eax,-4`, P6

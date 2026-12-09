@@ -1,9 +1,10 @@
 // xaudio — the XAudio MP3 decoder library ("XAUDIO", 0x5EDA00..), used by the
 // music player (sim/C_cluster_520CE0.cpp: 0x5EDA60 open, 0x5EDCC0 add module).
 // Layouts are local views of the decoder object and its private block.
-// Prebuilt third-party lib (~0x5EDA00-0x5F7FFF), NOT built with the game's VC6 SP3:
-// its objects carry no Rich @comp.id (likely VC5/VC4.x). Bodies VC6 can't reproduce
-// (return value loaded before the pops, pops never merged) are LIBRARY_FUNC.
+// Prebuilt third-party lib (~0x5EDA00-0x5F7FFF) built with VC5, not the game's VC6
+// SP3: its objects carry no Rich @comp.id, and VC5 reproduces its epilogues (return
+// value loaded before the pops, pops never merged). match.py compiles this directory
+// with refs/vc5 (TOOLCHAINS); keep it plain C-style code.
 #include "Function.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -127,10 +128,10 @@ void __cdecl XaReset_5EDA00(void* dec)
 // 0x5EDA60 — create a decoder: the 0x3C object, its five sub-blocks and the
 // 0x4EE0 private block with the default input/output method tables. -100 when
 // an allocation fails, -104 when the 0x5EDCB0 check fails.
-// WIP: only the epilogue differs: the original runs neg/sbb/and/add and then
+// Under VC6 (matches under VC5): only the epilogue differs: the original runs neg/sbb/and/add and then
 // pops edi/esi, ours interleaves the pops into the select (tried ?:, if/return,
 // a result local, an inline helper, goto-fail error paths).
-LIBRARY_FUNC(0x5EDA60)
+MATCH_FUNC(0x5EDA60)
 int __stdcall XaOpen_5EDA60(void** out_)
 {
 #ifndef MATCHED_NATIVE
@@ -238,10 +239,10 @@ static char s_err4[] = "internal error";
 // 0x5EDCC0 — register a codec module: every method must be set (else report
 // through the +0x20 error callback and return -102); the copy goes on the
 // private +0x4E90 list with the next id, counted in *+0x0C. Returns its id.
-// WIP: the original saves edi in the prologue (all exits pop edi/esi); ours
+// Under VC6 (matches under VC5): the original saves edi in the prologue (all exits pop edi/esi); ours
 // pushes edi only around the 0x2C-byte struct copy (rep movsd), which shifts
 // every block (tried struct assignment and intrinsic memcpy).
-LIBRARY_FUNC(0x5EDCC0)
+MATCH_FUNC(0x5EDCC0)
 int __stdcall XaAddModule_5EDCC0(void* dec_, void* info_)
 {
 #ifndef MATCHED_NATIVE
@@ -315,9 +316,23 @@ extern void __cdecl sub_5F31D0(void* p);
 extern int __cdecl sub_5EE570(XaDecoder* d, int a);
 extern int __cdecl sub_5EF1F0(XaDecoder* d, int a);
 
-// WIP: the xaudio lib never defers stack pops: the original has add esp,4
+// 0x5EE460 — clear the decoder's position block.
+MATCH_FUNC(0x5EE460)
+void Clear_5EE460(int* p)
+{
+    int zero = 0;
+    p[0] = zero;
+    p[1] = zero;
+    *(int*)((char*)p + 0x2c) = zero;
+    *(int*)((char*)p + 0x28) = zero;
+    *(int*)((char*)p + 0x24) = zero;
+    *(int*)((char*)p + 0x20) = zero;
+    p[2] = zero;
+}
+
+// Under VC6 (matches under VC5): the xaudio lib never defers stack pops: the original has add esp,4
 // after every call, VC6 merges them into one add esp,0x10 (see 0x5F0D70).
-LIBRARY_FUNC(0x5EE520)
+MATCH_FUNC(0x5EE520)
 void __cdecl XaDecReset_5EE520(XaDecoder* d)
 {
     XaBitResClear_5F0CE0((struct XaBitRes*)d->priv_38->f0);
@@ -344,9 +359,9 @@ int __stdcall XaInputClose_5EE620(XaDecoder* d)
     return ((XaInFn1)d->priv_38->input_4e08->fn_14[1])(d->priv_38->input_4e08);
 }
 
-// WIP: only the pop esi of the n > 0 return is scheduled differently (original
+// Under VC6 (matches under VC5): only the pop esi of the n > 0 return is scheduled differently (original
 // pops last, ours first: xaudio-lib codegen, see 0x5F0810).
-LIBRARY_FUNC(0x5EE6A0)
+MATCH_FUNC(0x5EE6A0)
 int __stdcall XaInputRead_5EE6A0(XaDecoder* d, int a, int b)
 {
     if (sub_5EE570(d, 1))
@@ -439,8 +454,8 @@ void __cdecl XaScaleStep_5EFAA0(XaScale* s, unsigned flags)
     s->f8 *= 2;
 }
 
-// WIP: the original keeps the node in ecx and shares the final store; ours keeps it in eax and tail-duplicates the store (tried a head local, assignment-in-condition, double reads).
-LIBRARY_FUNC(0x5EFE20)
+// Under VC6 (matches under VC5): the original keeps the node in ecx and shares the final store; ours keeps it in eax and tail-duplicates the store (tried a head local, assignment-in-condition, double reads).
+MATCH_FUNC(0x5EFE20)
 void __cdecl XaListPush_5EFE20(XaDecoder* d, XaListNode* n)
 {
     n->prev_c = 0;
@@ -705,8 +720,8 @@ extern int __cdecl sub_5F0C80(XaMemIn* o, unsigned pos);
 extern bool Check_5F0CB0(int* p);
 extern int Get_5F0CC0(void* obj);
 
-// WIP: xaudio-lib codegen: the original sets eax=-101 before the three pops; VC6 SP5/SP3 sinks it between them (tried if/else, result local, /TC, /G3-/G6, /Ox, /O1, pragmas).
-LIBRARY_FUNC(0x5F0810)
+// Under VC6 (matches under VC5): xaudio-lib codegen: the original sets eax=-101 before the three pops; VC6 SP5/SP3 sinks it between them (tried if/else, result local, /TC, /G3-/G6, /Ox, /O1, pragmas).
+MATCH_FUNC(0x5F0810)
 int __stdcall XaMemWrite_5F0810(XaMemIn* o, void* buf, int n)
 {
     if (o->type_8 != 1)
@@ -756,8 +771,8 @@ int __cdecl XaMemProbe_5F0910(const char* name)
     return sscanf(name, "%lx@%lx", &size, &addr) == 2 ? 0 : -1;
 }
 
-// WIP: only the default -101 return differs: the original sets eax before the pops (xaudio-lib codegen, see 0x5F0810); memcpy of the literals matches.
-LIBRARY_FUNC(0x5F0950)
+// Under VC6 (matches under VC5): only the default -101 return differs: the original sets eax before the pops (xaudio-lib codegen, see 0x5F0810); memcpy of the literals matches.
+MATCH_FUNC(0x5F0950)
 int __cdecl XaMemDesc_5F0950(XaModuleDesc* d, unsigned flags)
 {
     if (flags & 1) {
@@ -786,7 +801,7 @@ int __cdecl XaMemDesc_5F0950(XaModuleDesc* d, unsigned flags)
 }
 
 // WIP: the -100/-102 returns set eax before the pops in the original (xaudio-lib codegen, see 0x5F0810); also our final malloc test becomes neg/sbb select and sscanf targets are not the dead param slots.
-LIBRARY_FUNC(0x5F0AA0)
+WIP_FUNC(0x5F0AA0)
 int __cdecl XaMemOpen_5F0AA0(XaMemIn** out, const char* name, int a, int b)
 {
     XaMemIn* o = (XaMemIn*)sub_5F8F80(0x10);
@@ -842,8 +857,14 @@ int __cdecl XaMemRewind_5F0BB0(XaMemIn* o)
     return 0;
 }
 
-// WIP: the xor/-103/-514 returns set eax before the pops in the original (xaudio-lib codegen, see 0x5F0810); `lea [eax+edi]` operand order also differs.
-LIBRARY_FUNC(0x5F0BF0)
+MATCH_FUNC(0x5F0BE0)
+int M_5F0BE0()
+{
+    return 0;
+}
+
+// Under VC6 (matches under VC5): the xor/-103/-514 returns set eax before the pops in the original (xaudio-lib codegen, see 0x5F0810); `lea [eax+edi]` operand order also differs.
+MATCH_FUNC(0x5F0BF0)
 int __cdecl XaMemRead_5F0BF0(XaMemIn* o, void* buf, int n)
 {
     switch (o->type_8) {
@@ -890,8 +911,34 @@ struct XaBitRes {
     int f1c[2];
 };
 
-// WIP: only the store's SIB order differs ([edx+eax-4] original vs ours [eax+edx-4]); tried a[i], *(i+a), byte-offset loops, do-while, cached pointer.
-LIBRARY_FUNC(0x5F0CE0)
+MATCH_FUNC(0x5F0CB0)
+bool Check_5F0CB0(int* p)
+{
+    return *(int*)((char*)p + 8) == 0;
+}
+
+class S5F0CC0Node {
+public:
+    char pad_00[4];
+    int field_4;
+};
+class S5F0CC0 {
+public:
+    char pad_00[8];
+    void* field_8;
+    S5F0CC0Node* field_c;
+};
+
+MATCH_FUNC(0x5F0CC0)
+int Get_5F0CC0(S5F0CC0* obj)
+{
+    if (obj->field_8 != 0)
+        return 0;
+    return obj->field_c->field_4;
+}
+
+// Under VC6 (matches under VC5): only the store's SIB order differs ([edx+eax-4] original vs ours [eax+edx-4]); tried a[i], *(i+a), byte-offset loops, do-while, cached pointer.
+MATCH_FUNC(0x5F0CE0)
 void __cdecl XaBitResClear_5F0CE0(XaBitRes* r)
 {
     int i;
@@ -922,8 +969,8 @@ void __cdecl XaHybridClear_5F0D30(XaHybrid* h)
         }
 }
 
-// WIP: the original pops after each of the two failure-path frees (add esp,4 twice); VC6 merges them into add esp,8.
-LIBRARY_FUNC(0x5F0D70)
+// Under VC6 (matches under VC5): the original pops after each of the two failure-path frees (add esp,4 twice); VC6 merges them into add esp,8.
+MATCH_FUNC(0x5F0D70)
 XaBitRes* __cdecl XaBitResNew_5F0D70()
 {
     XaBitRes* r = (XaBitRes*)sub_5F8F80(0x24);
@@ -1029,8 +1076,8 @@ void __cdecl XaWinMul_5F3130(XaWin* w)
         w->a_c[i] = w->b_10[i] * w->a_c[i];
 }
 
-// WIP: the original pops after each malloc (add esp,4 twice); VC6 merges them (xaudio lib never defers pops, see 0x5EE520).
-LIBRARY_FUNC(0x5F3160)
+// Under VC6 (matches under VC5): the original pops after each malloc (add esp,4 twice); VC6 merges them (xaudio lib never defers pops, see 0x5EE520).
+MATCH_FUNC(0x5F3160)
 int __cdecl XaBitsInit_5F3160(XaBits* b, XaDecoder* d)
 {
     b->dec_0 = d;
@@ -1063,6 +1110,24 @@ void __cdecl XaBitsReset_5F31D0(XaBits* b)
     b->f24 = 0;
 }
 
+class S5F3200 {
+public:
+    char pad_00[0xc];
+    int field_c;
+    int field_10;
+    int field_14;
+    int field_18;
+};
+
+MATCH_FUNC(0x5F3200)
+void Set_5F3200(S5F3200* obj)
+{
+    int v = obj->field_c;
+    obj->field_18 = 0;
+    obj->field_10 = v;
+    obj->field_14 = v;
+}
+
 MATCH_FUNC(0x5F3220)
 void __cdecl XaBitsFree_5F3220(XaBits* b)
 {
@@ -1086,8 +1151,16 @@ void __cdecl XaBitsSkip_5F3290(XaBits* b, int n)
     }
 }
 
-// WIP: only the byte-load order differs (original p[1], p[2], p[0]; ours p[1], p[0], p[2]).
-LIBRARY_FUNC(0x5F3A80)
+// 0x5F38C0 — cdecl forwarder to 0x5F46A0 with one argument.
+extern int __cdecl sub_5F46A0(int a1);
+MATCH_FUNC(0x5F38C0)
+int __cdecl sub_5F38C0(int a1)
+{
+    return sub_5F46A0(a1);
+}
+
+// Matches under VC5 once the helpers above it are in the TU (per-TU state).
+MATCH_FUNC(0x5F3A80)
 unsigned __cdecl XaBe32_5F3A80(const unsigned char* p)
 {
     return ((((p[0] << 8) | p[1]) << 8 | p[2]) << 8) | p[3];
@@ -1103,8 +1176,17 @@ void __cdecl XaHeaderInfo_5F3E20(XaHeader* h, XaFrameInfo* o)
     o->rate_10 = g_630fa0[h->id_0][h->rate_10];
 }
 
-// WIP: the original pushes edi/esi only in the wrap-around path (late push) and keeps base in edi; ours computes end - wr - base in esi/edx.
-LIBRARY_FUNC(0x5F3FF0)
+MATCH_FUNC(0x5F3FB0)
+void Build_5F3FB0(int* out, int a, int b)
+{
+    out[0] = a;
+    out[1] = a + b;
+    out[3] = a;
+    out[2] = a;
+}
+
+// Under VC6 (matches under VC5): the original pushes edi/esi only in the wrap-around path (late push) and keeps base in edi; ours computes end - wr - base in esi/edx.
+MATCH_FUNC(0x5F3FF0)
 int __cdecl XaRingFree_5F3FF0(XaRing* r)
 {
     if (r->wr_8 < r->rd_c)
@@ -1113,7 +1195,7 @@ int __cdecl XaRingFree_5F3FF0(XaRing* r)
 }
 
 // WIP: register roles: original rd in esi, wr in ecx, late `push edi` in the wrap path; ours rd edx, wr esi and the short path first.
-LIBRARY_FUNC(0x5F4100)
+WIP_FUNC(0x5F4100)
 int __cdecl XaRingUsed_5F4100(XaRing* r)
 {
     if (r->rd_c > r->wr_8)
@@ -1121,8 +1203,8 @@ int __cdecl XaRingUsed_5F4100(XaRing* r)
     return r->wr_8 - r->rd_c;
 }
 
-// WIP: the original pops after each call (add esp,4 twice); VC6 merges them (see 0x5EE520).
-LIBRARY_FUNC(0x5F46A0)
+// Under VC6 (matches under VC5): the original pops after each call (add esp,4 twice); VC6 merges them (see 0x5EE520).
+MATCH_FUNC(0x5F46A0)
 void __cdecl XaL3Clear_5F46A0(XaL3* s)
 {
     XaHybridClear_5F0D30(&s->ch[0].h);
@@ -1137,8 +1219,8 @@ int __cdecl XaSideInfoSize_5F4730(XaHeader* h)
     return h->mode_1c == 3 ? 9 : 17;
 }
 
-// WIP: the original pushes esi at entry; VC6 pushes it late inside the mode==1 branch.
-LIBRARY_FUNC(0x5F47D0)
+// Under VC6 (matches under VC5): the original pushes esi at entry; VC6 pushes it late inside the mode==1 branch.
+MATCH_FUNC(0x5F47D0)
 void __cdecl XaL3Mode_5F47D0(XaL3* s)
 {
     if (s->hdr.id_0 == 1)
@@ -1171,7 +1253,7 @@ int __cdecl XaL3Scale_5F5080(int a, XaL3* s, int c, int e)
 }
 
 // WIP: the original walks two pointers (eax/ecx, counter edx, this in esi); VC6 turns the second into a difference index [ecx+eax] (tried indices, pointers, down counter).
-LIBRARY_FUNC(0x5F6D60)
+WIP_FUNC(0x5F6D60)
 void __cdecl XaL3MidSide_5F6D60(XaL3* s)
 {
     float* a = (float*)s->ch[0].h.a;

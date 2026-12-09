@@ -50,6 +50,22 @@ VC6 = os.environ.get("VC6_ROOT", os.path.join(ROOT, "refs", "gta2_re_compile_too
 # without it VC6 drops the frame and the new/delete dance loses its unwind
 # bookkeeping. The plain-C leaves in obj_misc.cpp are unaffected.
 CFLAGS = ["/nologo", "/c", "/O2", "/Gy", "/GX", "/W3", "/I", "Source"]
+# Per-directory toolchains (Source-relative prefix -> (root, bin, include)); everything
+# else uses VC6. XAudio is a prebuilt VC5 lib: no Rich @comp.id, and VC5 reproduces its
+# epilogues (return value before the pops, unmerged pops) that VC6 can't (docs/matching.md).
+VC5 = os.environ.get("VC5_ROOT", os.path.join(ROOT, "refs", "vc5"))
+TOOLCHAINS = [("Source/lib/xaudio/", VC5, "BIN", "INCLUDE")]
+
+
+def toolchain(reldir):
+    """(cl.exe, wine PATH dirs, INCLUDE dir) for a TU directory relative to ROOT."""
+    for prefix, root, bindir, inc in TOOLCHAINS:
+        if (reldir + "/").startswith(prefix):
+            b = os.path.join(root, bindir)
+            return os.path.join(b, "CL.EXE"), [b], os.path.join(root, inc)
+    return (os.path.join(VC6, "VC98", "Bin", "CL.EXE"),
+            [os.path.join(VC6, "Common", "MSDev98", "Bin"), os.path.join(VC6, "VC98", "Bin")],
+            os.path.join(VC6, "VC98", "Include"))
 # CRT/runtime band (docs/matching_plan.md): library code, not picked by --next (docs/matching.md).
 CRT_LO, CRT_HI = 0x5F0000, 0x61C000  # libc + THIS_COD (hand-written Inflate32 asm)
 MARKER = re.compile(r"\b(MATCH|WIP)_FUNC\(\s*0x([0-9A-Fa-f]+)\s*\)")
@@ -66,18 +82,18 @@ def compile_tus(cpps):
     by_dir = {}
     for c in cpps:
         by_dir.setdefault(os.path.dirname(os.path.relpath(c, ROOT)), []).append(c)
-    env = dict(os.environ, WINEDEBUG="-all",
-               WINEPATH=f"{winpath(VC6 + '/Common/MSDev98/Bin')};{winpath(VC6 + '/VC98/Bin')}",
-               INCLUDE=winpath(VC6 + "/VC98/Include"))
     ok = True
     for d, files in by_dir.items():
+        cl, path, inc = toolchain(d)
+        env = dict(os.environ, WINEDEBUG="-all",
+                   WINEPATH=";".join(winpath(p) for p in path), INCLUDE=winpath(inc))
         od = os.path.join(OUT, d)
         os.makedirs(od, exist_ok=True)
         for f in files:                          # a failed compile must not leave a stale obj
             obj = os.path.join(od, os.path.splitext(os.path.basename(f))[0] + ".obj")
             if os.path.exists(obj):
                 os.remove(obj)
-        r = subprocess.run(["wine", os.path.join(VC6, "VC98", "Bin", "CL.EXE"), *CFLAGS,
+        r = subprocess.run(["wine", cl, *CFLAGS,
                             "/Fo" + winpath(od) + "\\", *[winpath(f) for f in files]],
                            cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
         for line in r.stdout.splitlines():

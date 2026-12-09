@@ -169346,10 +169346,8 @@
   "size": 3,
   "is_thunk": false,
   "module": "crt",
-  "state": "matched",
-  "files": [
-   "Source/crt/free_crt.cpp"
-  ],
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -169383,10 +169381,8 @@
   "size": 15,
   "is_thunk": false,
   "module": "crt",
-  "state": "matched",
-  "files": [
-   "Source/crt/free_crt.cpp"
-  ],
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -169396,10 +169392,8 @@
   "size": 21,
   "is_thunk": false,
   "module": "crt",
-  "state": "matched",
-  "files": [
-   "Source/crt/free_crt.cpp"
-  ],
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -169565,9 +169559,8 @@
   "size": 21,
   "is_thunk": false,
   "module": "crt",
-  "state": "matched",
+  "state": "verified",
   "files": [
-   "Source/crt/free_crt.cpp",
    "data/autopilot/auto_5f3200.c"
   ],
   "ncalls_out": 0,
@@ -169680,10 +169673,8 @@
   "size": 14,
   "is_thunk": false,
   "module": "crt",
-  "state": "matched",
-  "files": [
-   "Source/crt/free_crt.cpp"
-  ],
+  "state": "lifted",
+  "files": [],
   "ncalls_out": 0,
   "imports": []
  },
@@ -169902,9 +169893,8 @@
   "size": 26,
   "is_thunk": false,
   "module": "crt",
-  "state": "matched",
+  "state": "verified",
   "files": [
-   "Source/crt/free_crt.cpp",
    "data/autopilot/auto_5f3fb0.c"
   ],
   "ncalls_out": 0,

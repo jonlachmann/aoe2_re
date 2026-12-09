@@ -11067,11 +11067,11 @@
    "vtable": null,
    "anchor": "0x5EE380",
    "methods": 5,
-   "owned_methods": 1,
-   "unowned_methods": 4,
+   "owned_methods": 2,
+   "unowned_methods": 3,
    "primary_file": "Source/lib/xaudio/xaudio.cpp",
    "owner_files": {
-    "Source/lib/xaudio/xaudio.cpp": 1
+    "Source/lib/xaudio/xaudio.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

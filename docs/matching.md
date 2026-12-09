@@ -88,13 +88,19 @@ code generator (`mov eax,-1` where VC6 SP5 always emits `or eax,-1`;
 **Toolchains, from the exe's Rich header:** game code = VC6 **SP3** (Utc12 build 8447,
 297 C++ objects); the CRT = VC6 RTM (8168) + MASM 6.13; 35 objects carry no @comp.id
 (pre-VC6 or non-MS compiler). Our match toolchain (refs/gta2_re_compile_tools) is
-C2 12.00.8799 / CL 8804 (SP5-era), so a few EH/epilogue WIPs may be SP3-vs-SP5 differences.
+C2 12.00.8799 / CL 8804 (SP5-era); refs/vc6sp3 (c2 8447) was tried repo-wide and changes
+nothing useful (see the Toolchain notes), so remaining WIPs are source-shape problems.
 
 **XAudio** (`Source/lib/xaudio/`, ~`0x5EDA00–0x5F7FFF`) is a prebuilt third-party MP3 lib
-from that no-@comp.id group (0x90 padding + 16-byte alignment = an MS compiler, likely
-VC5/VC4.x). VC6 reproduces its simple bodies but not its epilogues (return value loaded
-before the pops, pops never merged across calls): mark those `LIBRARY_FUNC`, don't iterate.
-Some xaudio helpers still sit in crt/free_crt.cpp and engine-late (0x5EE460, 0x5F0BE0..0x5F3FB0).
+from that no-@comp.id group, built with **VC5** (cl 11.00). VC6 can't reproduce its epilogues
+(return value loaded before the pops, pops never merged across calls); VC5 does. match.py's
+`TOOLCHAINS` table compiles `Source/lib/xaudio/` with `refs/vc5` (override: `VC5_ROOT`);
+VC5 RTM and SP3 (11.00.7303) give identical output there. Measured 2026-12-09: VC5 kept all
+41 VC6-era matches and matched 14 of the 18 bodies VC6 couldn't. Put every xaudio-range
+body in that directory (the helpers once in crt/free_crt.cpp and engine-late moved there and
+all match under VC5); its remaining WIPs are ordinary source-shape diffs.
+For another prebuilt lib, add a TOOLCHAINS row; a per-TU flag need (0x5F91F0 wants /G6)
+would also need a flags column there.
 
 - `match.py --next` skips the band.
 - Mark a CRT function you wrote but can't match `LIBRARY_FUNC(0xADDR)`. match.py
@@ -162,6 +168,8 @@ scheduling). AoE2-specific findings go below:
   `VC6_ROOT=refs/vc6sp3` gave byte-identical output for every function in draw_area.cpp,
   including the two register-rotation WIPs. Don't spend a recompile on the rich-header
   version unless a near miss has no other explanation.
+  Full-repo re-run with `VC6_ROOT=refs/vc6sp3` (2026-12-09, 5376 MATCH / 332 WIP): no WIP
+  flipped; one MATCH broke (0x4647C0, +4 bytes) and one WIP grew (0x470EA0). SP5 stays the default.
 - **A register-rotation phase can be intrinsic to a function body, not the neighbours.**
   `SetClipBounds_460740` (310/310 bytes) and `FillRect_461490` differ only in which free
   register VC6 picks for argument preloads/first temporaries (e.g. original first temp in

@@ -80563,8 +80563,8 @@
    {
     "address": "0x5EE6A0",
     "name": "sub_5EE6A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/lib/xaudio/xaudio.cpp"
    },
    {
     "address": "0x5EE700",
