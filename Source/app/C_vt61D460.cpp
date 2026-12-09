@@ -18,6 +18,38 @@ C_vt61D460* C_vt61D460::Init_40CA70(int a1, int a2)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x40CAF0 — load ctor: AI module base (name, 0x3EB, player), then the ten
+// +0xF4 / +0x11C / +0x144 entries from the save file.
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
+class B40CAF0 {
+public:
+    B40CAF0(char* name, int id, int player, int a4);   // 0x411450
+    ~B40CAF0();                                        // 0x4114F0
+    void* vtbl_00;                // +0x00
+    char pad_04[0xf0 - 4];
+};
+class T_40CAF0 : public B40CAF0 {
+public:
+    void* player_f0;              // +0xF0
+    int field_f4[10];             // +0xF4
+    int field_11c[10];            // +0x11C
+    unsigned char field_144[10];  // +0x144
+    T_40CAF0(int player, int fd);
+};
+MATCH_FUNC(0x40CAF0)
+T_40CAF0::T_40CAF0(int player, int fd) : B40CAF0((char*)0x64d2ec, 0x3eb, player, 0)
+{
+    this->player_f0 = 0;
+    this->vtbl_00 = (void*)0x61d460;
+    for (int i = 0; i < 10; i++) {
+        sub_4BE980(fd, &this->field_f4[i], 4);
+        sub_4BE980(fd, &this->field_11c[i], 4);
+        sub_4BE980(fd, &this->field_144[i], 1);
+    }
+}
+#endif
+
 // 0x40CBA0 — destructor body: vtable 0x61D460, drop the player, then the AI
 // module base destructor 0x4114F0.
 MATCH_FUNC(0x40CBA0)
@@ -26,6 +58,22 @@ void C_vt61D460::Dtor_40CBA0()
     this->vtbl_00 = (void*)0x61d460;
     this->player_f0 = 0;
     Dtor_4114F0();
+}
+
+// 0x40CBD0 — for every other player: start (kind 0) or end (kind 2) the
+// relation when the 0x40D2D0 / 0x40D320 tests disagree.
+MATCH_FUNC(0x40CBD0)
+int C_vt61D460::M_40CBD0(int a1)
+{
+    for (int i = 1; i < COUNT_61D460; i++) {
+        if (i == this->player_f0->world_f0->field_9c)
+            continue;
+        if (M_40D2D0(i) && !M_40D320(i))
+            Add_40CD50(i, 0, 1);
+        if (!M_40D2D0(i) && M_40D320(i))
+            Add_40CD50(i, 2, 1);
+    }
+    return 1;
 }
 
 // 0x40CC70 — slot +0x3C: write the ten +0xF4 / +0x11C / +0x144 entries.
@@ -68,6 +116,54 @@ int C_vt61D460::Get_40CCC0(int p, int kind)
         }
     }
     return -1;
+}
+
+// 0x40CD50 — 0x40CE70 with v added to the current entry.
+MATCH_FUNC(0x40CD50)
+void C_vt61D460::Add_40CD50(int p, int kind, int d)
+{
+    if (p > 0 && p < COUNT_61D460)
+    {
+        switch (kind)
+        {
+        case 2: {
+            int v = this->field_11c[p] += d;
+            if (this->field_144[p] != 0)
+            {
+                if (v < 0)
+                    this->field_11c[p] = 0;
+                else if (v > 100)
+                    this->field_11c[p] = 100;
+            }
+            else
+            {
+                if (v < 0)
+                    this->field_11c[p] = 0;
+                else if (v > 0x30)
+                    this->field_11c[p] = 0x30;
+            }
+            break;
+        }
+        case 0: {
+            int v = this->field_f4[p] += d;
+            if (this->field_144[p] != 0)
+            {
+                if (v < 0)
+                    this->field_f4[p] = 0;
+                else if (v > 100)
+                    this->field_f4[p] = 100;
+            }
+            else
+            {
+                if (v < 0x32)
+                    this->field_f4[p] = 0x32;
+                else if (v > 100)
+                    this->field_f4[p] = 100;
+            }
+            break;
+        }
+        }
+    }
 }
 
 MATCH_FUNC(0x40CE70)

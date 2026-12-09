@@ -184,6 +184,115 @@ void Sc403F50::M_403F50(void* a1)
     sub_4BEBD0((int)a1, &this->field_51, 1);
 }
 
+#ifndef MATCHED_NATIVE
+// Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.
+struct M403FC0 {                  // master record
+    char pad_00[4];
+    unsigned char type_04;        // +0x04
+    char pad_05[0x10 - 5];
+    short id_10;                  // +0x10
+    char pad_12[0x108 - 0x12];
+    short field_108;              // +0x108
+    short field_10a;              // +0x10A
+};
+class U403FC0 {                   // unit / target object
+public:
+    virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
+    virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
+    virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
+    virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
+    virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19();
+    virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();
+    virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
+    virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31();
+    virtual void u32(); virtual void u33();
+    virtual void V_88(short id, int a2);   // +0x88
+    int field_04;                 // +0x04
+    M403FC0* master_08;           // +0x08
+    int owner_0c;                 // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    float field_44;               // +0x44 carried amount
+    short field_48;
+    short field_4a;
+    short field_4c;               // +0x4C
+    unsigned char pad_4e;
+    unsigned char field_4f;       // +0x4F
+    char pad_50[0x1c4 - 0x50];
+    U403FC0* field_1c4;           // +0x1C4
+};
+struct D403FC0 { char pad_00[0x14]; short field_14; };
+class A403FC0 {
+public:
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+    virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
+    virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
+    virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19();
+    virtual void a20();
+    virtual void V_54(U403FC0* t);        // +0x54
+    virtual void V_58(U403FC0* t);        // +0x58
+    virtual void V_5C(unsigned char st);  // +0x5C
+    short type_04;                /* +0x04 */
+    char pad_06[2];
+    U403FC0* unit_08;             // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    U403FC0* target_10;           // +0x10
+    U403FC0* field_14;            // +0x14
+    char pad_18[0x20 - 0x18];
+    float field_20;               // +0x20
+    float field_24;               // +0x24
+    float field_28;               // +0x28
+    int field_2c;                 // +0x2C
+    D403FC0* field_30;            // +0x30
+    char pad_34[0x40 - 0x34];
+    int field_40;                 // +0x40
+
+    void M_403FC0(char a1);
+    int M_405440(U403FC0* t, float x, float y, float z);
+    int M_405510(U403FC0* t, float x, float y, float z);
+};
+// 0x403FC0 — (re)start: match the unit's carried type to the data, then
+// return the load to the target's drop site or go idle/search.
+MATCH_FUNC(0x403FC0)
+void A403FC0::M_403FC0(char a1)
+{
+    if (unit_08->field_4c != field_30->field_14)
+        unit_08->V_88(field_30->field_14, 0);
+    if (field_40 == 0x31 && target_10 && target_10->field_4f > 1) {
+        V_54(0);
+        V_5C(1);
+        return;
+    }
+    if (a1) {
+        U403FC0* t = target_10;
+        if (t) {
+            U403FC0* t2 = t;
+            if (t->master_08->type_04 == 0x50 && t->field_1c4)
+                t2 = t->field_1c4;
+            U403FC0* u = unit_08;
+            if (t->owner_0c == u->owner_0c &&
+                (t2->master_08->id_10 == u->master_08->field_108 ||
+                 t2->master_08->id_10 == u->master_08->field_10a) &&
+                u->field_44 > 0.0f) {
+                V_58(t);
+                V_54(0);
+                field_20 = -1.0f;
+                field_24 = -1.0f;
+                field_28 = -1.0f;
+                V_5C(8);
+            } else
+                V_5C(4);
+        } else
+            V_5C(3);
+    } else
+        V_5C(3);
+}
+#endif
+
 // 0x4053A0 / 0x4053F0 — the work-rate pickers called from the 0x4040D0
 // slot (ecx = this): the target record's alternate value while the unit
 // carries its resource, else the default (cf. C_vt628D40 0x547EF0/0x547F20).
@@ -274,6 +383,92 @@ int Sc4053F0::M_4053F0()
     }
     return ((T4053F0Inner*)*(int*)((char*)this->field_08 + 8))->field_18;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x405440 — new target: a drop site of the carried type takes the load
+// (state 8), anything else moves to the point (state 0xF).
+MATCH_FUNC(0x405440)
+int A403FC0::M_405440(U403FC0* t, float x, float y, float z)
+{
+    U403FC0* t2 = t;
+    if (t) {
+        if (t->master_08->type_04 == 0x50 && t->field_1c4)
+            t2 = t->field_1c4;
+        U403FC0* u = unit_08;
+        if (t->owner_0c == u->owner_0c &&
+            (t2->master_08->id_10 == u->master_08->field_108 ||
+             t2->master_08->id_10 == u->master_08->field_10a) &&
+            u->field_44 > 0.0f) {
+            if (t == field_14 && state_0c == 8)
+                return 1;
+            V_54(0);
+            field_20 = -1.0f;
+            field_24 = -1.0f;
+            field_28 = -1.0f;
+            V_58(t);
+            V_5C(8);
+            return 1;
+        }
+    }
+    field_20 = x;
+    field_24 = y;
+    field_28 = z;
+    V_54(0);
+    V_5C(0xf);
+    return 1;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x405510 — new work target: keep a running gather, refuse an occupied
+// 0x31 source, take a drop site (state 8), else approach it (state 4).
+MATCH_FUNC(0x405510)
+int A403FC0::M_405510(U403FC0* t, float x, float y, float z)
+{
+    if (t) {
+        if (t == target_10) {
+            unsigned char st = state_0c;
+            if (st == 4 || st == 6 || st == 7 || st == 0xb || st == 0xf)
+                return 1;
+        }
+        if (t != target_10 && t->master_08->id_10 == 0x31 && t->field_4f > 0) {
+            V_54(0);
+            V_5C(1);
+            return 1;
+        }
+        U403FC0* t2 = t;
+        if (t->master_08->type_04 == 0x50 && t->field_1c4)
+            t2 = t->field_1c4;
+        U403FC0* u = unit_08;
+        if (t->owner_0c == u->owner_0c &&
+            (t2->master_08->id_10 == u->master_08->field_108 ||
+             t2->master_08->id_10 == u->master_08->field_10a) &&
+            u->field_44 > 0.0f) {
+            field_2c = 0;
+            V_54(0);
+            field_20 = -1.0f;
+            field_24 = -1.0f;
+            field_28 = -1.0f;
+            V_58(t);
+            V_5C(8);
+            return 1;
+        }
+        V_54(t);
+        field_20 = t->x_38;
+        field_24 = t->y_3c;
+        field_28 = t->z_40;
+        V_58(0);
+        V_5C(4);
+        return 1;
+    }
+    field_20 = x;
+    field_24 = y;
+    field_28 = z;
+    V_54(0);
+    V_5C(0xf);
+    return 1;
+}
+#endif
 
 MATCH_FUNC(0x54BE10)
 int C_vt61C8E4::M_54BE10()

@@ -22,7 +22,7 @@ public:
     virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_015();  // slot +0x03C: sub_410BA0 [lifted]
+    virtual void slot_015();  // slot +0x03C: sub_410BA0 [matched] — Source/app/C_vt61D5A8.cpp
     virtual void slot_016();  // slot +0x040: sub_410CC0 [matched] — Source/app/C_vt61D5A8.cpp
     virtual void slot_017();  // slot +0x044: sub_410DA0 [matched] — Source/app/C_vt61D5A8.cpp
     virtual void slot_018();  // slot +0x048: sub_407C60 [matched] — Source/app/C_vt61CE24.cpp

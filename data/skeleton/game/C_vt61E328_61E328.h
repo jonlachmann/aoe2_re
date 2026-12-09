@@ -8,7 +8,7 @@
 class C_vt61E328 {
 public:
     virtual void slot_000();  // slot +0x000: sub_4347D0 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_001();  // slot +0x004: sub_434900 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_434900 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_002();  // slot +0x008: sub_407E30 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_003();  // slot +0x00C: sub_5276E0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_004();  // slot +0x010: sub_5278A0 [matched] — Source/sim/C_vt627094.cpp
@@ -19,7 +19,7 @@ public:
     virtual void slot_009();  // slot +0x024: sub_435AD0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_010();  // slot +0x028: sub_529870 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_011();  // slot +0x02C: sub_407FB0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_012();  // slot +0x030: sub_434B20 [lifted]
+    virtual void slot_012();  // slot +0x030: sub_434B20 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_013();  // slot +0x034: sub_529DB0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_014();  // slot +0x038: sub_436D50 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_015();  // slot +0x03C: sub_48D400 [matched] — Source/app/C_vt61CE24.cpp
@@ -100,20 +100,20 @@ public:
     virtual void slot_090();  // slot +0x168: sub_52BCA0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_091();  // slot +0x16C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_092();  // slot +0x170: sub_435E30 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_093();  // slot +0x174: sub_4360A0 [lifted]
-    virtual void slot_094();  // slot +0x178: sub_435EB0 [lifted]
+    virtual void slot_093();  // slot +0x174: sub_4360A0 [matched] — Source/game/C_vt61E328.cpp
+    virtual void slot_094();  // slot +0x178: sub_435EB0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_095();  // slot +0x17C: sub_436370 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_096();  // slot +0x180: sub_436240 [lifted]
+    virtual void slot_096();  // slot +0x180: sub_436240 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_097();  // slot +0x184: sub_436220 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_098();  // slot +0x188: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_099();  // slot +0x18C: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_100();  // slot +0x190: sub_436500 [lifted]
+    virtual void slot_100();  // slot +0x190: sub_436500 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_101();  // slot +0x194: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_102();  // slot +0x198: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_103();  // slot +0x19C: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_104();  // slot +0x1A0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_105();  // slot +0x1A4: sub_436690 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_106();  // slot +0x1A8: sub_4367C0 [lifted]
+    virtual void slot_106();  // slot +0x1A8: sub_4367C0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_107();  // slot +0x1AC: sub_4369F0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_108();  // slot +0x1B0: sub_436900 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_109();  // slot +0x1B4: sub_436AF0 [matched] — Source/game/C_vt61E328.cpp
@@ -146,7 +146,7 @@ public:
     virtual void slot_136();  // slot +0x220: sub_407B40 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_137();  // slot +0x224: sub_407B40 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_138();  // slot +0x228: sub_41A0A0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_139();  // slot +0x22C: sub_4349F0 [lifted]
+    virtual void slot_139();  // slot +0x22C: sub_4349F0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_140();  // slot +0x230: sub_526E10 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_141();  // slot +0x234: sub_5274A0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_142();  // slot +0x238: sub_527500 [matched] — Source/sim/C_vt627094.cpp
@@ -215,8 +215,8 @@ public:
     virtual void slot_205();  // slot +0x334: sub_435170 [lifted]
     virtual void slot_206();  // slot +0x338: sub_434FB0 [lifted]
     virtual void slot_207();  // slot +0x33C: sub_4354E0 [wip] — Source/game/C_vt61E328.cpp
-    virtual void slot_208();  // slot +0x340: sub_435840 [lifted]
-    virtual void slot_209();  // slot +0x344: sub_435900 [lifted]
+    virtual void slot_208();  // slot +0x340: sub_435840 [matched] — Source/game/C_vt61E328.cpp
+    virtual void slot_209();  // slot +0x344: sub_435900 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_210();  // slot +0x348: sub_4359B0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_211();  // slot +0x34C: sub_4359E0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_212();  // slot +0x350: sub_436BE0 [matched] — Source/game/C_vt61E328.cpp

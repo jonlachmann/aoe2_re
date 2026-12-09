@@ -63,6 +63,36 @@ void C_global_66451C::M_42AE50()
     }
 }
 
+// 0x42AEE0 — drop every stored +0x1DDC block whose key matches the player's
+// +0x1E44 entry: free the head pointer and clear the row.
+MATCH_FUNC(0x42AEE0)
+void C_global_66451C::M_42AEE0(int player)
+{
+    for (unsigned int i = 0; i <= 501; i++)
+    {
+        if (rows_1DDC[i].field_c == array_1e44[player])
+        {
+            R42AE50Row18* e = rows_1DDC + i;
+            if (e->field_0 != 0)
+                Free_5F90B0((void*)e->field_0);
+            e->field_0 = 0;
+            e->field_4 = 0;
+            e->field_8 = 0;
+            e->field_c = 0;
+            e->field_10 = 0;
+        }
+    }
+}
+
+// 0x42AF90 — forget player `player`: clear its row slots (0x42AF60) and its
+// stored blocks (0x42AEE0).
+MATCH_FUNC(0x42AF90)
+void C_global_66451C::M_42AF90(int player)
+{
+    M_42AF60(player);
+    M_42AEE0(player);
+}
+
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern "C" void* __cdecl sub_5F8F60(unsigned int n);

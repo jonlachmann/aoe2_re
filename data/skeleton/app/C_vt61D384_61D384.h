@@ -24,15 +24,15 @@ public:
     virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_015();  // slot +0x03C: sub_40BD60 [lifted]
-    virtual void slot_016();  // slot +0x040: sub_40C240 [lifted]
+    virtual void slot_015();  // slot +0x03C: sub_40BD60 [matched] — Source/app/C_vt61D384.cpp
+    virtual void slot_016();  // slot +0x040: sub_40C240 [matched] — Source/app/C_vt61D384.cpp
     virtual void slot_017();  // slot +0x044: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_018();  // slot +0x048: sub_40C720 [matched] — Source/app/C_vt61D384.cpp
     virtual void slot_019();  // slot +0x04C: sub_40C7F0 [matched] — Source/app/C_vt61D384.cpp
     virtual void slot_020();  // slot +0x050: sub_40C770 [matched] — Source/app/C_vt61D384.cpp
     virtual void slot_021();  // slot +0x054: sub_40C880 [matched] — Source/app/C_vt61D384.cpp
     virtual void slot_022();  // slot +0x058: sub_40C8B0 [matched] — Source/app/C_vt61D384.cpp
-    void method_000();  // sub_40BCE0 [lifted]: same object, connected by this-edge call sites
+    void method_000();  // sub_40BCE0 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D384.cpp
     void method_001();  // sub_40C9D0 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D384.cpp
     void method_002();  // sub_40CA20 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D384.cpp
 };

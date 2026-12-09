@@ -3,7 +3,7 @@
 
 Names come from MATCH_FUNC/WIP_FUNC sites in Source/ and docs/symbol_map.md.
 Functions replaced by strong host overrides never enter RECOMP_ENTER and so
-never appear. CRT-band and THIS_COD asm functions (0x5F0000-0x61C000) and LIBRARY_FUNC sites
+never appear. CRT-band and THIS_COD asm functions (0x5F8EE0-0x61C000) and LIBRARY_FUNC sites
 are library code (docs/matching.md): listed apart, not counted as left to match.
   ./venv/bin/python Scripts/phase_report.py build/boot/phases.tsv
 """
@@ -23,7 +23,7 @@ for f in (R / "Source").rglob("*.cpp"):
 for m in re.finditer(r"`([\w:]+)` \| `sub_([0-9A-F]+)`", (R / "docs/symbol_map.md").read_text()):
     names.setdefault(int(m.group(2), 16), m.group(1))
 
-lib = lambda va: status.get(va) == "LIBRARY" or 0x5F0000 <= va < 0x61C000
+lib = lambda va: status.get(va) == "LIBRARY" or 0x5F8EE0 <= va < 0x61C000
 
 phases = {}
 for line in open(sys.argv[1]):

@@ -109,6 +109,69 @@ Sd40EA00* Sd40EA00::D_40EA00(int flags)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x40EA20 / 0x40EAC0 — load ctor (rule-table base 0x40DA00(fd)) and dtor of
+// the rule system: per-context symbol tables at +0x3C (count at +0x1C).
+class B40EA20 {
+public:
+    B40EA20(int fd);              // 0x40DA00
+    ~B40EA20();                   // 0x40DD20
+    virtual void V0();
+    char pad_04[0x1c - 4];
+    short count_1c;               // +0x1C
+    char pad_1e[0x34 - 0x1e];
+};
+#define T40EA20_FIELDS \
+    S40E8D0Tab syms;              /* +0x34 */ \
+    S40E8D0Tab** symtabs;         /* +0x3C */ \
+    int depth;                    /* +0x40 */ \
+    S40E8D0Rule rule;             /* +0x44 */ \
+    char pad_54[0x2e8 - 0x54]; \
+    char* tokp;                   /* +0x2E8 */ \
+    void* file;                   /* +0x2EC */ \
+    char line[0x100];             /* +0x2F0 */ \
+    char* cur;                    /* +0x3F0 */ \
+    const char* name_3f4;         /* +0x3F4 */ \
+    int line_no;                  /* +0x3F8 */ \
+    int field_3FC;                /* +0x3FC */ \
+    char pad_400[0xf70 - 0x400]; \
+    void* fn_F70;                 /* +0xF70 */
+class T_40EA20 : public B40EA20 {
+public:
+    T40EA20_FIELDS
+    T_40EA20(int fd);
+};
+MATCH_FUNC(0x40EA20)
+T_40EA20::T_40EA20(int fd) : B40EA20(fd), syms(0x3f5)
+{
+    symtabs = (S40E8D0Tab**)operator new(count_1c * 4);
+    for (int i = 0; i < count_1c; i++)
+        symtabs[i] = 0;
+}
+class T_40EAC0 : public B40EA20 {
+public:
+    T40EA20_FIELDS
+    ~T_40EAC0();
+};
+MATCH_FUNC(0x40EAC0)
+T_40EAC0::~T_40EAC0()
+{
+    for (int i = 0; i < count_1c; i++) {
+        S40E8D0Tab* t = symtabs[i];
+        if (t)
+            delete t;
+    }
+    if (symtabs)
+        operator delete(symtabs);
+    tokp = 0;
+    file = 0;
+    cur = 0;
+    name_3f4 = 0;
+    field_3FC = 0;
+    fn_F70 = 0;
+}
+#endif
+
 // 0x40EB90 — forward to the rule-table base 0x40DE50 (caller 0x5C92D0 runs it
 // on the world's +0x1F8 rule system).
 class T40DE50 {

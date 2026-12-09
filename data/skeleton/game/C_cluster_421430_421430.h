@@ -6,6 +6,6 @@
 
 class C_cluster_421430 {
 public:
-    void method_000();  // sub_421430 [lifted]
+    void method_000();  // sub_421430 [matched] — Source/app/C_vt61DF78.cpp
     void method_001();  // sub_421A70 [matched] — Source/game/C_cluster_421430.cpp
 };

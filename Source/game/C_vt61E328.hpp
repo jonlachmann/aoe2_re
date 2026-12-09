@@ -37,7 +37,7 @@ public:
     virtual void slot_020();
     virtual void slot_021();
     virtual void slot_022();
-    virtual void slot_023();
+    virtual void V_5C(int a);     // +0x5C
     virtual void slot_024();
     virtual void slot_025();
     virtual void slot_026();
@@ -214,7 +214,7 @@ public:
     virtual void slot_197();
     virtual void V_318(void* task); // +0x318
     virtual void slot_199();
-    virtual void slot_200();
+    virtual int V_320(C_vt61E328* t, float x, float y, float z, int a5); // +0x320
     virtual void slot_201();
     virtual void slot_202();
     virtual void slot_203();
@@ -263,6 +263,19 @@ public:
     void M_436220(int a, int b);
     int Init_407E80(int a1, int a2, int a3, int a4, int a5);
     int Init_434970(int a1, int a2, int a3, int a4, int a5);
+    void Init_434900(int a1, int a2, int a3, int a4, int a5); // 0x434900
+    int Init_407E50(int a1, int a2, int a3, int a4, int a5);
+    void Save_434B20(int fd);     // 0x434B20
+    int Load_4349F0(int fd, int a2); // 0x4349F0
+    int Load_407ED0(int fd, int a2);
+    int M_436240(int id, int a2, int a3); // 0x436240 attack
+    int M_4360A0(float x, float y, float z, int a4); // 0x4360A0 move
+    int M_4367C0(int id, int a2); // 0x4367C0
+    int M_436500(int id, int a2); // 0x436500
+    int M_435EB0(int id, int a2); // 0x435EB0
+    void Save_407FD0(int fd);
+    void Attack_435840(short* a, short* b); // 0x435840
+    void Armor_435900(short* a, short* b);  // 0x435900
     void M_4088A0();
     void M_434BC0();
     void M_408010(int a);

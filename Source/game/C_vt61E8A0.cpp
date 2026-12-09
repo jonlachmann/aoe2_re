@@ -12,6 +12,11 @@ extern void __cdecl sub_5F90B0(void* p);
 
 class Td43a3f0 {
 public:
+    void* vtbl;                   // +0x00
+    int world_04;                 // +0x04
+    void* last_08;                // +0x08
+    char pad_0c[0x25c0 - 0x0c];
+    int comm_25c0;                // +0x25C0
     void Other_43a3f0();
 };
 class Sd43A3D0 {
@@ -65,6 +70,19 @@ Sd43A3D0* Sd43A3D0::D_43A3D0(int flags)
     if (flags & 1)
         sub_5F90B0(this);
     return this;
+}
+
+// 0x43A3F0 — destructor body: drop the world and comm pointers, free the
+// last command.
+extern char g_vt_61E8A0;
+MATCH_FUNC(0x43A3F0)
+void Td43a3f0::Other_43a3f0()
+{
+    vtbl = &g_vt_61E8A0;
+    world_04 = 0;
+    comm_25c0 = 0;
+    if (last_08)
+        sub_5F90B0(last_08);
 }
 
 // 0x43A410 — set the comm object pointer (+0x25C0, TCommand61E8A0::comm_25c0).
@@ -134,6 +152,7 @@ class TCmdComm {                  // the comm object at +0x25C0
 public:
     void Send_426600(unsigned char* cmd, int size, int flag);
     int M_426420();               // next received command (0 = none)
+    int Get_42D470();             // own player id
     char pad_00[0x1610];
     C_cluster_423AC0* settings_1610; // +0x1610 player settings
 };
@@ -437,6 +456,13 @@ public:
     void Cmd_43BCA0(unsigned char* cmd);
     void Cmd_43BF40(struct TCmdOrder* cmd);
     void Cmd_43C410(unsigned char* cmd);
+    void Cmd_43C050(unsigned char* cmd);
+    int Remember_43A580(TCmdObj** units, short n, unsigned char* count);
+    void Send00_43D500(TCmdObj** units, short n, TCmdObj* target, int a4, int a5);
+    void Send03_43D830(TCmdObj** units, short n, TCmdObj* target, int a4, int a5);
+    void Send10_43DCF0(TCmdObj** units, short n, unsigned char a3, unsigned char a4);
+    void Cmd_43C160(unsigned char* cmd);
+    int* Ids_43A660(unsigned char p, unsigned char* count, unsigned char* base, int off);
     void Cmd_43C6E0(unsigned char* cmd);
     void Cmd_43C7E0(unsigned char* cmd);
     void Cmd_43C8C0(unsigned char* cmd);
@@ -455,6 +481,9 @@ public:
     void Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4, int a5);
     void Send04_43D950(short a1, short a2, int a3, int a4, int a5);
     void Send05_43D9A0(int a1, unsigned char a2, int a3);
+    void Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4);
+    void Cmd_43BC60(unsigned char* cmd);
+    void Cmd_43BD10(unsigned char* cmd);
     void Send0B_43DC40(int a1, unsigned char a2, unsigned char a3);
     void Send0C_43DC80(int a1, int a2, unsigned char* pts, int n);
     void Send1F_43DDF0(int* ids, short n, short m, unsigned char* a, unsigned char* b, int flag);
@@ -517,6 +546,63 @@ void TCommand61E8A0::Load_43A4E0(int fd)
             sub_4BE980(fd, &a_dc[p][i], 4);
     }
 }
+// 0x43A580 — selection memory for unit commands: when the selection repeats
+// the remembered one (+0x28 count, +0x30 ids, +0x2C sent) the ids are left
+// out (*count = 0xFF, 0 bytes); else remember it. Returns the id bytes.
+#include "app/S48F970Get.hpp"
+MATCH_FUNC(0x43A580)
+int TCommand61E8A0::Remember_43A580(TCmdObj** units, short n, unsigned char* count)
+{
+    int i;
+    if (*count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970()) {
+        *count = (unsigned char)n;
+        return n * 4;
+    }
+    if (w_28 > 0 && i_2c) {
+        if (n == w_28) {
+            for (i = 0; i < n; i++) {
+                int id = -1;
+                if (units[i])
+                    id = units[i]->id_04;
+                if (id != a_30[i])
+                    goto store;
+            }
+            *count = 0xff;
+            return 0;
+        }
+    }
+store:
+    w_28 = n;
+    i_2c = 0;
+    for (i = 0; i < n; i++) {
+        int id = -1;
+        if (units[i])
+            id = units[i]->id_04;
+        a_30[i] = id;
+    }
+    *count = (unsigned char)n;
+    return n * 4;
+}
+
+// 0x43A660 — per-player unit list memory: count 0xFF recalls the list kept
+// for player p (+0xD0 count, +0xDC ids); otherwise store the list at
+// base+off and return it.
+MATCH_FUNC(0x43A660)
+int* TCommand61E8A0::Ids_43A660(unsigned char p, unsigned char* count, unsigned char* base, int off)
+{
+    if (p == 0 || p >= 9)
+        return (int*)(base + off);
+    if (*count == 0xff) {
+        *count = b_d0[p];
+        return a_dc[p];
+    }
+    b_d0[p] = *count;
+    int* src = (int*)(base + off);
+    for (int i = 0; i < *count; i++)
+        a_dc[p][i] = src[i];
+    return src;
+}
+
 // 0x43A700 — world object by id (-1 = none).
 MATCH_FUNC(0x43A700)
 void* TCommand61E8A0::Get_43A700(int id)
@@ -644,6 +730,23 @@ bool TCommand61E8A0::Same_43D310(unsigned char* cmd)
     return false;
 }
 
+// 0x43D3B0 — kind-1 cmd equals the last command: same count (+1) and ids
+// (+2, unaligned).
+MATCH_FUNC(0x43D3B0)
+bool TCommand61E8A0::Same_43D3B0(unsigned char* cmd)
+{
+    int n = cmd[1];
+    int* a = (int*)(cmd + 2);
+    int* b = (int*)(last_08 + 2);
+    if (n != last_08[1])
+        return false;
+    for (int i = 0; i < n; i++) {
+        if (a[i] != b[i])
+            return false;
+    }
+    return true;
+}
+
 // 0x43D400 — compare cmd with the last command by kind (each case written
 // out separately; merged case labels swap eax/edx).
 MATCH_FUNC(0x43D400)
@@ -702,6 +805,54 @@ int TCommand61E8A0::Submit_43D4A0(unsigned char* cmd, int size, int flag)
 #else
     return 0;
 #endif
+}
+
+// 0x43D500 — send a kind-0 (unit order on target) command; the ids are
+// left out when 0x43A580 says the selection repeats.
+struct TCmd00 {
+    unsigned char kind_00;        // +0x00
+    unsigned char own_01;         // +0x01
+    char pad_02[2];
+    int a_04;                     // +0x04 target
+    unsigned char count_08;       // +0x08
+    char pad_09[3];
+    int a_0c;                     // +0x0C
+    int a_10;                     // +0x10
+    int ids_14[1];                // +0x14
+};
+MATCH_FUNC(0x43D500)
+void TCommand61E8A0::Send00_43D500(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+{
+    unsigned char count = (unsigned char)n;
+    int bytes = Remember_43A580(units, n, &count);
+    int size = bytes + 0x14;
+    if (units == 0 || n < 1)
+        return;
+    TCmd00* c = (TCmd00*)sub_5F8FF0(1, size);
+    if (c == 0)
+        return;
+    if (bytes > 0) {
+        int* dst = c->ids_14;
+        for (int i = 0; i < n; i++) {
+            if (units[i])
+                dst[i] = units[i]->id_04;
+            else
+                dst[i] = -1;
+        }
+    }
+    if (target)
+        c->a_04 = target->id_04;
+    else
+        c->a_04 = -1;
+    c->kind_00 = 0;
+    c->own_01 = (unsigned char)comm_25c0->Get_42D470();
+    if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
+        c->own_01 = 0;
+    c->count_08 = count;
+    c->a_0c = a4;
+    c->a_10 = a5;
+    if (Submit_43D4A0((unsigned char*)c, size, target ? target->owner_0c->id_9c : 0))
+        i_2c = 1;
 }
 
 // 0x43D620 — send a kind-1 (release) command for the n units.
@@ -906,12 +1057,75 @@ void TCommand61E8A0::Exec_43BDF0(TCmdBatchEntry* cmd)
 
 // 0x43BCA0 — player command: forwarded to the player's slot +0x78 when the
 // player's 0x48F970 flag or the game's +0x9AE/+0x9B4 option is set.
+// 0x43BC60 — player cmd[4] runs its slot +0xA4 with the command's fields.
+#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
+class TPl43BC60 {
+public:
+    V4_43BC60(0) V4_43BC60(1) V4_43BC60(2) V4_43BC60(3) V4_43BC60(4) V4_43BC60(5) V4_43BC60(6)
+    V4_43BC60(7) V4_43BC60(8) V4_43BC60(9)
+    virtual void V_A0();
+    virtual void Slot_A4(int a1, int a2, int a3, int a4, int a5);  // +0xA4
+};
+struct TCmd43BC60 {
+    unsigned char kind_00;
+    char pad_01;
+    short w_02;
+    unsigned char player_04;
+    char pad_05[3];
+    int a_08;
+    int a_0c;
+    int a_10;
+};
+MATCH_FUNC(0x43BC60)
+void TCommand61E8A0::Cmd_43BC60(unsigned char* cmd)
+{
+    TCmd43BC60* c = (TCmd43BC60*)cmd;
+    ((TPl43BC60*)world_04->players_4c[c->player_04])->Slot_A4(c->w_02, c->a_08, c->a_0c, c->a_10, 1);
+}
+
 MATCH_FUNC(0x43BCA0)
 void TCommand61E8A0::Cmd_43BCA0(unsigned char* cmd)
 {
     if (((S48F970Get*)world_04->players_4c[cmd[1]])->Get_48F970()
         || g_6645c4->Get9AE_421800() || g_6645c4->Get9B4_421850())
         world_04->players_4c[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
+}
+
+// 0x43BD10 — tribute: when player cmd[1] has amount *(cmd+4) of resource
+// cmd[3], move it to player cmd[2], notify the game (slot +0x40) and log it
+// on the receiver (slot +0x11C).
+class TPl43BD10 {
+public:
+    V4_43BC60(0) V4_43BC60(1) V4_43BC60(2) V4_43BC60(3) V4_43BC60(4) V4_43BC60(5) V4_43BC60(6)
+    virtual void V_70();
+    virtual void V_74();
+    virtual void Add_78(short res, float amount, int a3);  // +0x78
+    virtual void V_7C();
+    V4_43BC60(8) V4_43BC60(9) V4_43BC60(10) V4_43BC60(11) V4_43BC60(12) V4_43BC60(13)
+    V4_43BC60(14) V4_43BC60(15) V4_43BC60(16)
+    virtual void V_110(); virtual void V_114(); virtual void V_118();
+    virtual void Notify_11C(int from, int to, int id, int res, int amount, int a6);  // +0x11C
+    char pad_04[0xa8 - 4];
+    float* attr_a8;               // +0xA8 resources
+};
+struct TCmd43BD10 {
+    unsigned char kind_00;
+    unsigned char from_01;
+    unsigned char to_02;
+    unsigned char res_03;
+    float amount_04;
+};
+MATCH_FUNC(0x43BD10)
+void TCommand61E8A0::Cmd_43BD10(unsigned char* cmd)
+{
+    TCmd43BD10* c = (TCmd43BD10*)cmd;
+    TPl43BD10* from = (TPl43BD10*)world_04->players_4c[c->from_01];
+    if (from->attr_a8[c->res_03] >= c->amount_04) {
+        from->Add_78(c->res_03, -c->amount_04, 0);
+        ((TPl43BD10*)world_04->players_4c[c->to_02])->Add_78(c->res_03, c->amount_04, 0);
+        g_6645c4->Notify_40(7, c->from_01, c->to_02, c->res_03, (int)c->amount_04);
+        ((TPl43BD10*)world_04->players_4c[c->to_02])->Notify_11C(c->from_01, c->to_02, 0x20a, c->res_03, (int)c->amount_04, 0);
+    }
 }
 
 struct TCmdOrder {                // unit order command (0x43BF40)
@@ -966,6 +1180,56 @@ void TCommand61E8A0::Cmd_43BF40(TCmdOrder* cmd)
                 cmd->target_08, cmd->b0c, x, y, z, cmd->f1c, cmd->b20, cmd->b21, cmd->b06);
         }
     }
+}
+
+// 0x43C050 — player cmd[2] is ready: on the host (0x4217C0) the own player
+// re-enables (0x421C70/0x421C90) and refreshes the two views; when every
+// player of team cmd[1] is ready, the team's player runs slot +0x08 with
+// cmd[3], else the game is notified (9).
+class TView43C050 { public: virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void Refresh_20(int a); };
+class TPl43C050 { public: virtual void V00(); virtual void V04(); virtual void Slot_08(int a); };
+MATCH_FUNC(0x43C050)
+void TCommand61E8A0::Cmd_43C050(unsigned char* cmd)
+{
+    g_6645c4->array_1095[cmd[2]] = 1;
+    if (g_6645c4->Get9AA_4217C0() && cmd[2] == g_6645c4->M_422440()) {
+        g_6645c4->M_421C70(1);
+        g_6645c4->M_421C90(0);
+        TView43C050* v = (TView43C050*)g_6645c4->slot_011();
+        if (v)
+            v->Refresh_20(2);
+        v = (TView43C050*)g_6645c4->slot_012();
+        if (v)
+            v->Refresh_20(2);
+    }
+    int total = 0;
+    int ready = 0;
+    for (int i = 1; i < 9; i++) {
+        if (g_6645c4->Get_422210(i) == cmd[1]) {
+            total++;
+            if (g_6645c4->array_1095[i])
+                ready++;
+        }
+    }
+    if (total == ready)
+        ((TPl43C050*)world_04->players_4c[cmd[1]])->Slot_08(cmd[3]);
+    else
+        g_6645c4->Notify_40(9, cmd[1], cmd[3], cmd[2], 0);
+}
+
+// 0x43C160 — when unit *(cmd+4) exists, player cmd[1] runs slot +0x48 with
+// it, the cmd[8]-byte payload at cmd+9.
+class TPl43C160 { public: virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void V20();
+    virtual void V24(); virtual void V28(); virtual void V2C(); virtual void V30(); virtual void V34();
+    virtual void V38(); virtual void V3C(); virtual void V40(); virtual void V44();
+    virtual void Slot_48(int id, unsigned char* data, int n); };
+MATCH_FUNC(0x43C160)
+void TCommand61E8A0::Cmd_43C160(unsigned char* cmd)
+{
+    if (world_04->Get_5EA420(*(int*)(cmd + 4)))
+        ((TPl43C160*)world_04->players_4c[cmd[1]])->Slot_48(*(int*)(cmd + 4), cmd + 9, cmd[8]);
 }
 
 // 0x43C410 — waypoint group order: regroup the cmd[1] units at cmd+3
@@ -1325,6 +1589,42 @@ void TCommand61E8A0::Flush_43DAD0()
     g_665638 = 0;
 }
 
+// 0x43D830 — send a kind-3 command (as 0x43D500, flag from the first unit).
+MATCH_FUNC(0x43D830)
+void TCommand61E8A0::Send03_43D830(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+{
+    if (units == 0 || n < 1)
+        return;
+    unsigned char count = (unsigned char)n;
+    int bytes = Remember_43A580(units, n, &count);
+    int size = bytes + 0x14;
+    TCmd00* c = (TCmd00*)sub_5F8FF0(1, size);
+    if (c == 0)
+        return;
+    if (bytes > 0) {
+        int* dst = c->ids_14;
+        for (int i = 0; i < n; i++) {
+            if (units[i])
+                dst[i] = units[i]->id_04;
+            else
+                dst[i] = -1;
+        }
+    }
+    if (target)
+        c->a_04 = target->id_04;
+    else
+        c->a_04 = -1;
+    c->kind_00 = 3;
+    c->own_01 = (unsigned char)comm_25c0->Get_42D470();
+    if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
+        c->own_01 = 0;
+    c->count_08 = count;
+    c->a_0c = a4;
+    c->a_10 = a5;
+    if (Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->id_9c : 0))
+        i_2c = 1;
+}
+
 struct TCmd04 {
     unsigned char kind_00;
     char pad_01;
@@ -1359,6 +1659,19 @@ void TCommand61E8A0::Send05_43D9A0(int a1, unsigned char a2, int a3)
     c[1] = (unsigned char)a1;
     c[2] = a2;
     *(int*)(c + 4) = a3;
+    Submit_43D4A0(c, 8, a1);
+}
+
+// 0x43D9E0 — send a kind-7 command.
+MATCH_FUNC(0x43D9E0)
+void TCommand61E8A0::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    c[0] = 7;
+    c[1] = (unsigned char)a1;
+    c[2] = a2;
+    c[3] = a3;
+    *(int*)(c + 4) = a4;
     Submit_43D4A0(c, 8, a1);
 }
 
@@ -1399,6 +1712,47 @@ void TCommand61E8A0::Send0C_43DC80(int a1, int a2, unsigned char* pts, int n)
         c->pts_09[i].z = pts[i * 3 + 2];
     }
     Submit_43D4A0((unsigned char*)c, 0x18, a1);
+}
+
+// 0x43DCF0 — send a kind-0x10 command: 5-byte header, then the ids
+// (left out when 0x43A580 says the selection repeats).
+struct TCmd10 {
+    unsigned char kind_00;
+    unsigned char own_01;
+    unsigned char count_02;
+    unsigned char a_03;
+    unsigned char a_04;
+    int ids_05[1];
+};
+MATCH_FUNC(0x43DCF0)
+void TCommand61E8A0::Send10_43DCF0(TCmdObj** units, short n, unsigned char a3, unsigned char a4)
+{
+    unsigned char count = (unsigned char)n;
+    int bytes = Remember_43A580(units, n, &count);
+    int size = bytes + 5;
+    if (units == 0 || n < 1)
+        return;
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    if (c == 0)
+        return;
+    if (bytes > 0) {
+        int* dst = (int*)(c + 5);
+        for (int i = 0; i < n; i++) {
+            if (units[i])
+                dst[i] = units[i]->id_04;
+            else
+                dst[i] = -1;
+        }
+    }
+    c[0] = 0x10;
+    c[1] = (unsigned char)comm_25c0->Get_42D470();
+    if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
+        c[1] = 0;
+    c[2] = count;
+    c[3] = a3;
+    c[4] = a4;
+    if (Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0))
+        i_2c = 1;
 }
 
 // 0x43DDF0 — send a kind-0x1F command: n ids, then two m-byte arrays.

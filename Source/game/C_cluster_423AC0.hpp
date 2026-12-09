@@ -43,6 +43,8 @@ public:
     void M_4242F0();
     void M_423AC0();
     int M_423AE0();               // 0x423AE0 write the file header
+    int M_423D70();               // 0x423D70 read the file header
+    int M_424240(char* name);     // 0x424240 open for playback
     void M_4240E0();
     int M_424110(char* name);
 };

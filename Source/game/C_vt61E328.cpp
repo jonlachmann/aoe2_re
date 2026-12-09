@@ -18,8 +18,10 @@ public:
     char pad_64[0xa8 - 0x64]; float dt_a8;
     int Has_5E68A0(int id);
     int Get_5E68C0(int id);
+    class C_vt61E328* Get_5EA420(int id);
 };
-struct T435AD0Owner { char pad[0x8c]; T435AD0World* world_8c; char pad90[0x9c - 0x90]; int id_9c; };
+struct T435EB0Tech { char pad[0x14c]; int a_14c; char pad_150[0x494 - 0x150]; int a_494; };
+struct T435AD0Owner { char pad[0x74]; T435EB0Tech* tech_74; char pad_78[0x8c - 0x78]; T435AD0World* world_8c; char pad90[0x9c - 0x90]; int id_9c; };
 struct S436B50Ent { short a; short v; };
 struct T435AD0Type {
     char pad[4]; unsigned char kind_4; char pad5[0x10 - 5]; short w_10;
@@ -32,7 +34,9 @@ struct T435AD0Type {
     char pad_50[0xc8 - 0x50];
     int task_c8;                  // +0xC8
     int task_cc;                  // +0xCC
-    char pad_d0[0x11c - 0xd0];
+    char pad_d0[0x10c - 0xd0];
+    unsigned char b_10c;          // +0x10C
+    char pad_10d[0x11c - 0x10d];
     int field_11c;                // +0x11C
     unsigned char armor_kind_120; // +0x120 default armor class
     char pad_121;
@@ -42,11 +46,18 @@ struct T435AD0Type {
     short pad_12a;
     S436B50Ent* ents_12c;         // +0x12C
     short w_130;                  // +0x130 terrain modifier row (-1 none)
-    char pad_132[0x138 - 0x132];
+    char pad_132[0x134 - 0x132];
+    float f134;                   // +0x134
     float f138;                   // +0x138
     char pad_13c[0x144 - 0x13c];
     short w_144;                  // +0x144
     short w_146;                  // +0x146
+    char pad_148[0x14a - 0x148];
+    short w_14a;                  // +0x14A
+    char pad_14c[0x158 - 0x14c];
+    float f158;                   // +0x158
+    short w_15c;                  // +0x15C
+    short w_15e;                  // +0x15E
 };
 class T435AD0Obj6c {
 public:
@@ -284,6 +295,25 @@ C_vt61E328_434860::~C_vt61E328_434860()
 }
 #endif
 
+// 0x434900 — init variant (base 0x407E50): clear the sprite slots and the
+// visibility state.
+MATCH_FUNC(0x434900)
+void C_vt61E328::Init_434900(int a1, int a2, int a3, int a4, int a5)
+{
+#ifndef MATCHED_NATIVE
+    for (int i = 0; i < 9; i++)
+        field_138[i] = 0;
+    radius_160 = 0;
+    vis_15c = 0;
+    field_161 = 0;
+    field_16d = 0;
+    field_16e = 0;
+    field_16f = 0;
+    Init_407E50(a1, a2, a3, a4, a5);
+    field_168 = 0;
+#endif
+}
+
 MATCH_FUNC(0x434970)
 int C_vt61E328::Init_434970(int a1, int a2, int a3, int a4, int a5)
 {
@@ -301,6 +331,61 @@ int C_vt61E328::Init_434970(int a1, int a2, int a3, int a4, int a5)
     field_4e = 0x32;
     field_168 = 0;
     field_16c = 0;
+#endif
+    return 1;
+}
+
+// 0x434B20 — save: base record (0x407FD0), then the +0x16D.. state.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+MATCH_FUNC(0x434B20)
+void C_vt61E328::Save_434B20(int fd)
+{
+#ifndef MATCHED_NATIVE
+    Save_407FD0(fd);
+    sub_4BEBD0(fd, &field_16d, 1);
+    sub_4BEBD0(fd, &field_16e, 1);
+    sub_4BEBD0(fd, &field_16f, 1);
+    sub_4BEBD0(fd, &field_168, 4);
+    sub_4BEBD0(fd, &field_16c, 1);
+    sub_4BEBD0(fd, &radius_160, 1);
+    sub_4BEBD0(fd, &field_161, 1);
+    sub_4BEBD0(fd, &field_164, 4);
+#endif
+}
+
+// 0x4349F0 — load (base 0x407ED0): clear the sprite slots and visibility,
+// then read the +0x16D.. state by save version.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern float g_6611fc;                                       // save-file version
+MATCH_FUNC(0x4349F0)
+int C_vt61E328::Load_4349F0(int fd, int a2)
+{
+#ifndef MATCHED_NATIVE
+    for (int i = 0; i < 9; i++)
+        field_138[i] = 0;
+    radius_160 = 0;
+    vis_15c = 0;
+    field_161 = 0;
+    Load_407ED0(fd, a2);
+    field_4e = 0x32;
+    if (g_6611fc >= 9.05f) {
+        sub_4BE980(fd, &field_16d, 1);
+        sub_4BE980(fd, &field_16e, 1);
+        sub_4BE980(fd, &field_16f, 1);
+    } else {
+        field_16d = 0;
+        field_16e = 0;
+        field_16f = 0;
+    }
+    sub_4BE980(fd, &field_168, 4);
+    if (g_6611fc >= 2.01f)
+        sub_4BE980(fd, &field_16c, 1);
+    if (g_6611fc >= 9.09f) {
+        sub_4BE980(fd, &radius_160, 1);
+        sub_4BE980(fd, &field_161, 1);
+    }
+    if (g_6611fc >= 10.02f)
+        sub_4BE980(fd, &field_164, 4);
 #endif
     return 1;
 }
@@ -507,6 +592,57 @@ void S435830::M_435830()
     *(float*)((char*)this + 0x168) = t;
 }
 
+// 0x435840 — best attack amount: the highest class-4 entry, else the highest
+// of the default class and every entry; *b = the type's +0x15C.
+#define TY_435840 ((T435AD0Type*)field_08)
+MATCH_FUNC(0x435840)
+void C_vt61E328::Attack_435840(short* a, short* b)
+{
+    int i;
+    *a = -1;
+    if (TY_435840->armor_124) {
+        for (i = 0; i < TY_435840->narmor_122; i++) {
+            if (TY_435840->armor_124[i].a == 4 && TY_435840->armor_124[i].v > *a)
+                *a = TY_435840->armor_124[i].v;
+        }
+    }
+    if (*a == -1) {
+        *a = TY_435840->armor_kind_120;
+        if (TY_435840->armor_124) {
+            for (i = 0; i < TY_435840->narmor_122; i++) {
+                if (TY_435840->armor_124[i].v > *a)
+                    *a = TY_435840->armor_124[i].v;
+            }
+        }
+    }
+    *b = TY_435840->w_15c;
+}
+
+// 0x435900 — best armor amount: the highest class-4/3 entry, else the
+// highest entry; *b = the type's +0x15E.
+MATCH_FUNC(0x435900)
+void C_vt61E328::Armor_435900(short* a, short* b)
+{
+    int i;
+    *a = 0;
+    if (TY_435840->ents_12c) {
+        for (i = 0; i < TY_435840->count_128; i++) {
+            if ((TY_435840->ents_12c[i].a == 4 || TY_435840->ents_12c[i].a == 3)
+                && TY_435840->ents_12c[i].v > *a)
+                *a = TY_435840->ents_12c[i].v;
+        }
+    }
+    if (*a == 0) {
+        if (TY_435840->ents_12c) {
+            for (i = 0; i < TY_435840->count_128; i++) {
+                if (TY_435840->ents_12c[i].v > *a)
+                    *a = TY_435840->ents_12c[i].v;
+            }
+        }
+    }
+    *b = TY_435840->w_15e;
+}
+
 MATCH_FUNC(0x4359B0)
 void C_vt61E328::M_4359B0(int* a, int* b)
 {
@@ -643,6 +779,117 @@ void C_vt61E328::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
     }
 }
 
+// 0x435EB0 — attack unit `id` with a missile task (0x401170, 0x68 bytes);
+// a running kind-9 task on it is redirected. Kind-4 units first pick their
+// projectile (slot +0x5C) from the owner's tech table.
+class T401170Task {
+public:
+    T401170Task(C_vt61E328* o, C_vt61E328* target, int a, int b, int c,
+                float r, float r2, short w, short w2);
+    ~T401170Task();
+    char body[0x68];
+};
+MATCH_FUNC(0x435EB0)
+int C_vt61E328::M_435EB0(int id, int a2)
+{
+#ifndef MATCHED_NATIVE
+    C_vt61E328* target = owner_0c->world_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && field_130->M_4060A0() == 1 &&
+        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        (field_130->M_406170()->Kind_18() == 9 || field_130->M_406170()->Kind_18() == 7))
+        return 1;
+    if (field_130->M_4060A0() == 1 &&
+        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->Kind_18() == 9) {
+        field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    if (((T435AD0Type*)field_08)->w_16 == 4) {
+        int p;
+        if (((T435AD0Type*)field_08)->b_10c == 1) {
+            p = owner_0c->tech_74->a_14c;
+            if (p)
+                V_5C(p);
+        } else {
+            p = owner_0c->tech_74->a_494;
+            if (p)
+                V_5C(p);
+        }
+    }
+    T401170Task* task = new T401170Task(this, target, 0, 0, 0,
+        ((T435AD0Type*)field_08)->f134, ((T435AD0Type*)field_08)->f158,
+        ((T435AD0Type*)field_08)->w_144, ((T435AD0Type*)field_08)->w_14a);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+#endif
+    return 1;
+}
+
+// 0x4360A0 — move to (x, y, z) (task 0x4012F0, 0x68 bytes) unless the
+// current task already goes there as kind 9/7 (a4 = 0 only); 1 when queued.
+// The original compares all three coordinates against 0x409DE0.
+class T4012F0Task {
+public:
+    T4012F0Task(C_vt61E328* o, float x, float y, float z, int a, int b, int c,
+                float r, float r2, short w, short w2);
+    ~T4012F0Task();
+    char body[0x68];
+};
+MATCH_FUNC(0x4360A0)
+int C_vt61E328::M_4360A0(float x, float y, float z, int a4)
+{
+#ifndef MATCHED_NATIVE
+    if (!a4 && field_130->M_4060A0() == 1 &&
+        field_130->M_406170()->Get_409DE0() == x &&
+        field_130->M_406170()->Get_409DE0() == y &&
+        field_130->M_406170()->Get_409DE0() == z &&
+        (field_130->M_406170()->Kind_18() == 9 || field_130->M_406170()->Kind_18() == 7))
+        return 1;
+    T4012F0Task* task = new T4012F0Task(this, x, y, z, 0, 0, 0,
+        ((T435AD0Type*)field_08)->f134, ((T435AD0Type*)field_08)->f158,
+        ((T435AD0Type*)field_08)->w_144, ((T435AD0Type*)field_08)->w_14a);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+#endif
+    return 1;
+}
+
+// 0x436240 — attack unit `id` (task 0x407460, 0x44 bytes) unless that is
+// already the current kind-1 task (a3 = 0 only); 1 when queued.
+class T407460Task {
+public:
+    T407460Task(C_vt61E328* o, C_vt61E328* target, int a, int t);
+    ~T407460Task();
+    char body[0x44];
+};
+MATCH_FUNC(0x436240)
+int C_vt61E328::M_436240(int id, int a2, int a3)
+{
+#ifndef MATCHED_NATIVE
+    C_vt61E328* target = owner_0c->world_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a3 && field_130->M_4060A0() == 1 &&
+        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->Kind_18() == 1)
+        return 1;
+    T435AD0Type* ty = (T435AD0Type*)field_08;
+    int t = ty->task_cc ? ty->task_cc : ty->task_c8;
+    T407460Task* task = new T407460Task(this, target, a2, t);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+#endif
+    return 1;
+}
+
 MATCH_FUNC(0x436370)
 int C_vt61E328::M_436370(float a1, float a2, float a3, int a4, int a5, int a6)
 {
@@ -673,6 +920,41 @@ int C_vt61E328::M_436370(float a1, float a2, float a3, int a4, int a5, int a6)
     return 1;
 }
 
+// 0x436500 — gather from unit `id` (task 0x403DE0, 0x54 bytes, with the
+// object from slot +0x320); a running kind-5 task is just redirected.
+class T403DE0Task {
+public:
+    T403DE0Task(C_vt61E328* o, int r, C_vt61E328* target);
+    ~T403DE0Task();
+    char body[0x54];
+};
+MATCH_FUNC(0x436500)
+int C_vt61E328::M_436500(int id, int a2)
+{
+#ifndef MATCHED_NATIVE
+    C_vt61E328* target = owner_0c->world_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && field_130->M_4060A0() == 1 &&
+        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->Kind_18() == 5)
+        return 1;
+    if (field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 5) {
+        field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    int r = V_320(target, target->x_38, target->y_3c, *(float*)&target->field_40, -1);
+    if (!r)
+        return 0;
+    T403DE0Task* task = new T403DE0Task(this, r, target);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+#endif
+    return 1;
+}
+
 MATCH_FUNC(0x436690)
 int C_vt61E328::M_436690(int a1, int a2, int a3)
 {
@@ -684,6 +966,37 @@ int C_vt61E328::M_436690(int a1, int a2, int a3)
         return 1;
     }
     T4039E0Task* task = new T4039E0Task(this, 0, (float)a1, (float)a2, field_40);
+    if (!task)
+        return 0;
+    field_130->M_4058C0();
+    V_318(task);
+#endif
+    return 1;
+}
+
+// 0x4367C0 — use unit `id` (task 0x402E10, 0x44 bytes, with the object
+// from slot +0x320) unless that is the current kind-3 task (a2 = 0 only).
+class T402E10Task {
+public:
+    T402E10Task(C_vt61E328* o, int r, C_vt61E328* target);
+    ~T402E10Task();
+    char body[0x44];
+};
+MATCH_FUNC(0x4367C0)
+int C_vt61E328::M_4367C0(int id, int a2)
+{
+#ifndef MATCHED_NATIVE
+    C_vt61E328* target = owner_0c->world_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && field_130->M_4060A0() == 1 &&
+        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->Kind_18() == 3)
+        return 1;
+    int r = V_320(target, target->x_38, target->y_3c, *(float*)&target->field_40, -1);
+    if (!r)
+        return 0;
+    T402E10Task* task = new T402E10Task(this, r, target);
     if (!task)
         return 0;
     field_130->M_4058C0();

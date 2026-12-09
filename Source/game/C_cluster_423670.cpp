@@ -4,6 +4,42 @@
 #include "matched_mem.h"
 #include <string.h>
 
+#ifndef MATCHED_NATIVE
+// 0x423670 — ctor: store the owner, reset, WSAStartup(1.1) (thunk 0x6087E0),
+// allocate the eight 160-byte records (ctor 0x423740, dtor 0x4237A0), read the
+// local host name and list its addresses and aliases into a scratch buffer.
+extern "C" int __stdcall sub_6087E0(int ver, void* data);
+struct R423670 { char d[0xa0]; R423670(); ~R423670(); };
+class S423670 {
+public:
+    int field_00;                 // +0x00
+    char wsa_04[0x214 - 4];       // +0x04 WSADATA
+    int wsa_214;                  // +0x214
+    char pad_218[0x220 - 0x218];
+    R423670* recs_220;            // +0x220
+    S423670* Ctor_423670(int owner);
+    void Reset_423A30();
+    char* M_423810();
+    int Resolve_423830(char* out);
+    int Resolve_423930(char* out);
+};
+MATCH_FUNC(0x423670)
+S423670* S423670::Ctor_423670(int owner)
+{
+    field_00 = owner;
+    Reset_423A30();
+    sub_6087E0(0x101, wsa_04);
+    recs_220 = new R423670[8];
+    wsa_214 = 1;
+    M_423810();
+    char* buf = (char*)operator new(0xff);
+    Resolve_423930(buf);
+    Resolve_423830(buf);
+    operator delete(buf);
+    return this;
+}
+#endif
+
 // 0x423740 — clear the two name strings at +0x00 / +0x20; returns this.
 extern char g_662BE0[];
 class S423740 {

@@ -441,7 +441,7 @@ public:
     virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
     virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
     virtual void u_120(); virtual void u_124(); virtual float V_128();   // +0x128
-    virtual void u_12C(); virtual void u_130(); virtual void u_134(); virtual void u_138();
+    virtual void u_12C(); virtual void u_130(); virtual int V_134(float x, float y); virtual void u_138();
     virtual float V_13C();   // +0x13C
     virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C();
     virtual float V_160();   // +0x160
@@ -577,7 +577,9 @@ public:
     void F_412BF0(int v);
     void F_416D20();
     void F_416D50(int id, float x, float y, float z);
-    void F_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
+    int F_416100(float x, float y, float z, int a4);
+    int Target_4159D0(int a1, int order);
+    int F_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
     int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
     S413Obj* Lookup_419790(int id);
@@ -594,7 +596,7 @@ public:
     S413Obj* unit_04;                // +0x04
     char pad_08[8];
     int num_10;                      // +0x10
-    char pad_14[4];
+    int cap_14;                      // +0x14
     S413Ord* list_18;                // +0x18
     int num_1c;                      // +0x1c
     int cap_20;                      // +0x20
@@ -1454,26 +1456,25 @@ int S413AI::F_415920(int a1, int a2)
 // then arm 0x25C and set the target via 0x416DA0: a1 at the world object's
 // +0x38/+0x3C/+0x40 with its master type when the lookup hits, else a1 with
 // -1/no position. Returns 1; 0 on a failed gate.
-// WIP: 160 vs 150 bytes. Logic/offsets/calls decode; only the callee-saved
-// edi save differs: original defers `push edi` to the success block entry
-// (0x2e, no edi pop on the fail path), ours saves edi at the prologue (0x06)
-// and pops it in the shared fail epilogue, which also renumbers the arg home
-// ([esp+0xc] vs [esp+0x10]) and moves test/mov esi,ecx. Tried && gate form,
-// declaration/assignment split, if(o!=0)/else, zero/nonzero arm orders.
-WIP_FUNC(0x4159D0)
+// The success block is an inline helper (Target_4159D0): that boundary gives
+// the original's late `push edi` (saved only on the success path).
+MATCH_FUNC(0x4159D0)
+inline int S413AI::Target_4159D0(int a1, int order)
+{
+    S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
+    F_412BF0(order);
+    if (o == 0) {
+        F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
+        return 1;
+    }
+    F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+    return 1;
+}
 int S413AI::F_4159D0(int a1, int a2)
 {
     if (a2 != 0 || field_30 != 0x25c) {
-        if (unit_04->V_194(a1, a2) == 1) {
-            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
-            F_412BF0(0x25c);
-            if (o == 0) {
-                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
-                return 1;
-            }
-            F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
-            return 1;
-        }
+        if (unit_04->V_194(a1, a2) == 1)
+            return Target_4159D0(a1, 0x25c);
     }
     return 0;
 }
@@ -1481,25 +1482,13 @@ int S413AI::F_4159D0(int a1, int a2)
 // 0x415A70 — gate on a2 and arm 0x25b; require unit slot +0x90(a1,a2)==1, then
 // target a1 at the world object with the object's type/x/y/z, return 1; 0 on a
 // failed gate. Same shape as the 4159D0 family.
-// WIP: 160 vs 150 bytes; same late-edi plateau as 4159D0: original pushes edi
-// only at the success-block entry (0x2e) and has no edi pop on the failed gates;
-// ours saves edi at the prologue (0x06) and pops it in the shared fail epilogue.
-// Everything else (offsets, calls, arg homes) matches. Tried &&-gate form and
-// if/else arms: unchanged.
-WIP_FUNC(0x415A70)
+// Matched with the same inline Target_4159D0 helper as 0x4159D0.
+MATCH_FUNC(0x415A70)
 int S413AI::F_415A70(int a1, int a2)
 {
     if (a2 != 0 || field_30 != 0x25b) {
-        if (unit_04->V_90(a1, a2) == 1) {
-            S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(a1);
-            F_412BF0(0x25b);
-            if (o == 0) {
-                F_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
-                return 1;
-            }
-            F_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
-            return 1;
-        }
+        if (unit_04->V_90(a1, a2) == 1)
+            return Target_4159D0(a1, 0x25b);
     }
     return 0;
 }
@@ -1722,17 +1711,60 @@ int S413AI::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
     return 0;
 }
 
+// 0x416100 — move to (x, y, z): clamp the point to the map, try up to five
+// random nudges (+-0..3 tiles) until the unit's slot +0x134 accepts it, then
+// order slot +0x17C and remember it (0x262, 0x416D50).
+struct M416100 { char pad_00[8]; int w_08; int h_0c; };
+struct W416100 { char pad_00[0x34]; M416100* map_34; };
+struct P416100 { char pad_00[0x8c]; W416100* world_8c; };
+MATCH_FUNC(0x416100)
+int S413AI::F_416100(float x, float y, float z, int a4)
+{
+    if (a4 == 0 && field_30 != -1)
+        return 0;
+    if (x < 0.0f)
+        x = 0.0f;
+    else if (x >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08)
+        x = ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08 - 1.0f;
+    if (y < 0.0f)
+        y = 0.0f;
+    else if (y >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c)
+        y = ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c - 1.0f;
+    for (int i = 0; i < 5; i++) {
+        if (unit_04->V_134(x, y) == 1)
+            break;
+        if (rand_5FCA45() % 2)
+            x += rand_5FCA45() % 4;
+        else
+            x -= rand_5FCA45() % 4;
+        if (rand_5FCA45() % 2)
+            y += rand_5FCA45() % 4;
+        else
+            y -= rand_5FCA45() % 4;
+        if (x < 0.0f)
+            x = 0.0f;
+        else if (x >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08)
+            x = ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08 - 1.0f;
+        if (y < 0.0f)
+            y = 0.0f;
+        else if (y >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c)
+            y = ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c - 1.0f;
+    }
+    if (unit_04->V_17C(x, y, z, 0, a4, 0) == 1) {
+        F_412BF0(0x262);
+        F_416D50(-1, x, y, z);
+        return 1;
+    }
+    return 0;
+}
+
 // 0x416AC0 — gate on a3 and a live order; fail early when the world lookup for
 // a1 misses. Arm 0x264, target a1 at the object's +0x38/+0x3C/+0x40, store
 // a2 into +0x48 range, and when the unit distance to the object differs from
 // that range ask this's +0x90 slot (target_34, range, 1). Returns 1/0.
-// WIP: 160 vs 159 bytes. Logic/offsets/calls decode; the only diff is the
-// +0x48 range operand: original stores a2, calls 52B460, then reloads
-// `range_48` (`mov eax,[esi+0x48]; mov [esp+0x18],eax`) and fcompares it,
-// while ours copies a2 into eax before the call (`mov eax,edx; mov
-// [esp+0x1c],eax`) and reuses it, shifting the jne target by one. Tried `>`
-// vs `!=`, field-pointer re-read, and swapping the operand order.
-WIP_FUNC(0x416AC0)
+// The range is re-read into a local after the distance call (the original
+// reloads +0x48 into the dead a3 slot for the compare and the call).
+MATCH_FUNC(0x416AC0)
 int S413AI::F_416AC0(int a1, float a2, int a3)
 {
     if (a3 == 0 && field_30 != -1)
@@ -1743,8 +1775,10 @@ int S413AI::F_416AC0(int a1, float a2, int a3)
     F_412BF0(0x264);
     F_416D50(a1, o->x_38, o->y_3c, o->z_40);
     range_48 = a2;
-    if (unit_04->Dist_52B460(o) > range_48)
-        V_90(target_34, range_48, 1);
+    float d = unit_04->Dist_52B460(o);
+    float r = range_48;
+    if (d > r)
+        V_90(target_34, r, 1);
     return 1;
 }
 
@@ -3095,6 +3129,70 @@ void S413AI::F_419310(S413Ord* o, int a2)
 {
     F_419350(o->f_0, o->type_4, o->id_c, o->f_10, o->x_14, o->y_18, o->z_1c,
              o->r_20, a2, o->f_8);
+}
+
+// 0x419350 — add an order record (front when a9 and the list isn't empty,
+// shifting every record up one; else append), doubling the +0x18 vector
+// when it is full.
+MATCH_FUNC(0x419350)
+int S413AI::F_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10)
+{
+    int i;
+    if (cap_14 == num_10) {
+        S413Ord* p = (S413Ord*)sub_5F8F60(cap_14 * 2 * 0x24);
+        if (!p)
+            return 0;
+        for (i = 0; i < num_10; i++) {
+            p[i].f_0 = list_18[i].f_0;
+            p[i].type_4 = list_18[i].type_4;
+            p[i].f_8 = list_18[i].f_8;
+            p[i].id_c = list_18[i].id_c;
+            p[i].f_10 = list_18[i].f_10;
+            *(int*)&p[i].x_14 = *(int*)&list_18[i].x_14;
+            *(int*)&p[i].y_18 = *(int*)&list_18[i].y_18;
+            *(int*)&p[i].z_1c = *(int*)&list_18[i].z_1c;
+            *(int*)&p[i].r_20 = *(int*)&list_18[i].r_20;
+        }
+        if (list_18)
+            sub_5F90B0(list_18);
+        list_18 = p;
+        cap_14 *= 2;
+    }
+    if (a9 && num_10) {
+        for (i = 0; i < num_10; i++) {
+            list_18[i + 1].f_0 = list_18[i].f_0;
+            list_18[i + 1].type_4 = list_18[i].type_4;
+            list_18[i + 1].f_8 = list_18[i].f_8;
+            list_18[i + 1].id_c = list_18[i].id_c;
+            list_18[i + 1].f_10 = list_18[i].f_10;
+            *(int*)&list_18[i + 1].x_14 = *(int*)&list_18[i].x_14;
+            *(int*)&list_18[i + 1].y_18 = *(int*)&list_18[i].y_18;
+            *(int*)&list_18[i + 1].z_1c = *(int*)&list_18[i].z_1c;
+            *(int*)&list_18[i + 1].r_20 = *(int*)&list_18[i].r_20;
+        }
+        list_18[0].f_0 = a1;
+        list_18[0].type_4 = a2;
+        list_18[0].f_8 = a10;
+        list_18[0].id_c = a3;
+        list_18[0].f_10 = a4;
+        list_18[0].x_14 = a5;
+        list_18[0].y_18 = a6;
+        list_18[0].z_1c = a7;
+        list_18[0].r_20 = a8;
+        num_10++;
+        return 1;
+    }
+    list_18[num_10].f_0 = a1;
+    list_18[num_10].type_4 = a2;
+    list_18[num_10].f_8 = a10;
+    list_18[num_10].id_c = a3;
+    list_18[num_10].f_10 = a4;
+    list_18[num_10].x_14 = a5;
+    list_18[num_10].y_18 = a6;
+    list_18[num_10].z_1c = a7;
+    list_18[num_10].r_20 = a8;
+    num_10++;
+    return 1;
 }
 
 // 0x4195B0 — unpack a note record into the 0x4195E0 append.

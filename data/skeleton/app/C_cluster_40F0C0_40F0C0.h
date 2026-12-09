@@ -6,7 +6,7 @@
 
 class C_cluster_40F0C0 {
 public:
-    void method_000();  // sub_40F0C0 [lifted]
+    void method_000();  // sub_40F0C0 [matched] — Source/app/C_cluster_40F0C0.cpp
     void method_001();  // sub_40F170 [matched] — Source/app/C_cluster_40F0C0.cpp
     void method_002();  // sub_40F1B0 [matched] — Source/app/C_cluster_40F0C0.cpp
     void method_003();  // sub_40F1F0 [matched] — Source/app/C_cluster_40F0C0.cpp
@@ -17,5 +17,5 @@ public:
     void method_008();  // sub_40F8D0 [matched] — Source/app/C_cluster_40F0C0.cpp
     void method_009();  // sub_40FCD0 [matched] — Source/app/C_cluster_40F0C0.cpp
     void method_010();  // sub_4101D0 [matched] — Source/app/C_cluster_40F0C0.cpp
-    void method_011();  // sub_410570 [lifted]
+    void method_011();  // sub_410570 [matched] — Source/app/C_cluster_40F0C0.cpp
 };

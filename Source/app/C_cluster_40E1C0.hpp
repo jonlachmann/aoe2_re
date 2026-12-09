@@ -37,7 +37,9 @@ public:
     C_cluster_40E1C0_Set* cur_2c; // +0x2C set being run
     int* cur_30;                  // +0x30
 
-    int AddSet_40E2E0(short n);   // 0x40E2E0 claim a free rule set
+    int AddId_40E1C0(int i);      // 0x40E1C0
+    int AddSet_40E2E0(short n);
+    int Reset_40E400(int i);      // 0x40E400   // 0x40E2E0 claim a free rule set
     int M_40E530(int i, C_cluster_40E1C0_Result* out);
     int M_40E6E0(int i);
     int Disable_40E620(int idx);  // 0x40E620

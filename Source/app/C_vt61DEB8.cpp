@@ -62,6 +62,45 @@ Sd41B170* Sd41B170::D_41B170(int flags)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x41B190 — load ctor: base sprite 0x41AD20(fd, a2), then the animation state.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+class B41B190 {
+public:
+    B41B190(int fd, int a2);      // 0x41AD20
+    ~B41B190();                   // 0x41ADA0
+    void* vtbl_00;                // +0x00
+    int field_04;                 // +0x04
+    unsigned char field_08;       // +0x08
+    char pad_09[0x18 - 9];
+};
+class T_41B190 : public B41B190 {
+public:
+    float rate_18;                // +0x18
+    float accum_1c;               // +0x1c
+    short field_20;               // +0x20
+    unsigned char field_22;       // +0x22
+    char field_23;                // +0x23
+    unsigned char field_24;       // +0x24
+    char pad_25[3];
+    float speed_28;               // +0x28
+    T_41B190(int fd, int a2);
+};
+MATCH_FUNC(0x41B190)
+T_41B190::T_41B190(int fd, int a2) : B41B190(fd, a2)
+{
+    vtbl_00 = (void*)0x61deb8;
+    field_08 = 2;
+    sub_4BE980(fd, &rate_18, 4);
+    sub_4BE980(fd, &accum_1c, 4);
+    sub_4BE980(fd, &field_20, 2);
+    sub_4BE980(fd, &field_22, 1);
+    sub_4BE980(fd, &field_23, 1);
+    sub_4BE980(fd, &field_24, 1);
+    sub_4BE980(fd, &speed_28, 4);
+}
+#endif
+
 MATCH_FUNC(0x41B240)
 void C_vt61DEB8::Init_41B240()
 {

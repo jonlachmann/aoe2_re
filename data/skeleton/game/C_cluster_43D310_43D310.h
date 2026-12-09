@@ -7,6 +7,6 @@
 class C_cluster_43D310 {
 public:
     void method_000();  // sub_43D310 [matched] — Source/game/C_vt61E8A0.cpp
-    void method_001();  // sub_43D3B0 [lifted]
+    void method_001();  // sub_43D3B0 [matched] — Source/game/C_vt61E8A0.cpp
     void method_002();  // sub_43D400 [matched] — Source/game/C_vt61E8A0.cpp
 };

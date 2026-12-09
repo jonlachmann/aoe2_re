@@ -127,6 +127,165 @@ T_40AAA0::~T_40AAA0()
 }
 #endif
 
+// 0x40AB40 — save: next id, the four names, +0x5AC, then the build list
+// (count, and per entry its name and every field through its getters).
+#ifndef MATCHED_NATIVE
+#include "C_vt61D324.hpp"
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+class N40AB40 : public C_vt61D324 {
+public:
+    int field_b0;                 // +0xB0
+    int Get_48F970();
+    int Get_47D9F0();
+    int Get_47DA00();
+    int Get_47ADA0();
+    int Get_40A390();
+};
+class T40AB40 {
+public:
+    char pad_00[0xf0];
+    N40AB40 list_f0;              // +0xF0 (links at +0x15C/+0x160)
+    int field_1a4;                // +0x1A4
+    char name_1a8[0x101];         // +0x1A8
+    char name_2a9[0x101];         // +0x2A9
+    char name_3aa[0x101];         // +0x3AA
+    char name_4ab[0x101];         // +0x4AB
+    int field_5ac;                // +0x5AC
+    int Save_40AB40(int fd);
+};
+MATCH_FUNC(0x40AB40)
+int T40AB40::Save_40AB40(int fd)
+{
+    char buf[0x104];
+    int iv;
+    int jv;
+    int n;
+    N40AB40* p;
+    sub_4BEBD0(fd, &field_1a4, 4);
+    strcpy(buf, name_1a8);
+    iv = strlen(buf);
+    sub_4BEBD0(fd, &iv, 4);
+    sub_4BEBD0(fd, buf, strlen(buf));
+    strcpy(buf, name_2a9);
+    iv = strlen(buf);
+    sub_4BEBD0(fd, &iv, 4);
+    sub_4BEBD0(fd, buf, strlen(buf));
+    strcpy(buf, name_3aa);
+    iv = strlen(buf);
+    sub_4BEBD0(fd, &iv, 4);
+    sub_4BEBD0(fd, buf, strlen(buf));
+    strcpy(buf, name_4ab);
+    iv = strlen(buf);
+    sub_4BEBD0(fd, &iv, 4);
+    sub_4BEBD0(fd, buf, strlen(buf));
+    sub_4BEBD0(fd, &field_5ac, 4);
+    n = 0;
+    for (p = (N40AB40*)list_f0.field_6c; p != &list_f0; p = (N40AB40*)p->field_6c)
+        n++;
+    sub_4BEBD0(fd, &n, 4);
+    for (p = (N40AB40*)list_f0.field_6c; p != &list_f0 && p; p = (N40AB40*)p->field_6c) {
+        float fv;
+        unsigned char cv;
+        strcpy(buf, p->Name_40A0D0());
+        iv = strlen(buf);
+        sub_4BEBD0(fd, &iv, 4);
+        sub_4BEBD0(fd, buf, strlen(buf));
+        iv = p->Get_48F970();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_47D9F0();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_47DA00();
+        sub_4BEBD0(fd, &iv, 4);
+        fv = p->Get_40A0E0();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = p->Get_40A0F0();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = p->Get_40A100();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = p->Get_40A110();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = p->Get_40A120();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = p->Get_40A130();
+        sub_4BEBD0(fd, &fv, 4);
+        jv = p->Get_40A140();
+        sub_4BEBD0(fd, &jv, 4);
+        iv = p->Get_40A310();
+        sub_4BEBD0(fd, &iv, 4);
+        jv = p->Get_40A320();
+        sub_4BEBD0(fd, &jv, 4);
+        jv = p->Get_40A330();
+        sub_4BEBD0(fd, &jv, 4);
+        iv = p->Get_40A340();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_40A350();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_40A360();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_40A370(1);
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_40A370(2);
+        sub_4BEBD0(fd, &iv, 4);
+        jv = p->Get_40A390();
+        sub_4BEBD0(fd, &jv, 4);
+        iv = p->Get_40A400();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_40A430();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = p->Get_47ADA0();
+        sub_4BEBD0(fd, &iv, 4);
+        cv = p->Get_40A460();
+        sub_4BEBD0(fd, &cv, 1);
+        jv = p->field_b0;
+        sub_4BEBD0(fd, &jv, 4);
+    }
+    return 1;
+}
+#endif
+
+// 0x40B060 — log the plan name and every build-list entry (two formats by
+// its +0x84 flag).
+#ifndef MATCHED_NATIVE
+#include "C_vt61D324.hpp"
+class N40B060 : public C_vt61D324 {
+public:
+    int Get_48F970();
+    int Get_47D9F0();
+    int Get_47DA00();
+    int Get_47ADA0();
+};
+class T40B060 {
+public:
+    char pad_00[0xf0];
+    N40B060 list_f0;              // +0xF0 (links at +0x15C/+0x160)
+    char pad_19d[0x1a8 - 0xf0 - sizeof(N40B060)];
+    char name_1a8[0x101];         // +0x1A8
+    void Dump_40B060();
+};
+extern "C" void __cdecl Log_40B060(T40B060* m, char* fmt, ...);   // 0x411630
+typedef void (__cdecl* FnLog3_40B060)(T40B060* m, char* fmt, char* a);
+typedef void (__cdecl* FnLog15_40B060)(T40B060* m, char* fmt, int a1, char* a2, int a3,
+                                       int a4, int a5, int a6, int a7, int a8, int a9,
+                                       int a10, int a11, int a12, int a13);
+MATCH_FUNC(0x40B060)
+void T40B060::Dump_40B060()
+{
+    ((FnLog3_40B060)Log_40B060)(this, (char*)0x64d214, name_1a8);
+    for (N40B060* n = (N40B060*)list_f0.field_6c; n != &list_f0 && n; n = (N40B060*)n->field_6c) {
+        if (n->Get_40A330() == 1)
+            ((FnLog15_40B060)Log_40B060)(this, (char*)0x64d194, n->Get_48F970(), n->Name_40A0D0(),
+                n->Get_47D9F0(), n->Get_40A310(), n->Get_47DA00(), n->Get_40A320(),
+                n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
+                n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
+        else
+            ((FnLog15_40B060)Log_40B060)(this, (char*)0x64d114, n->Get_48F970(), n->Name_40A0D0(),
+                n->Get_47D9F0(), n->Get_40A310(), n->Get_47DA00(), n->Get_40A320(),
+                n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
+                n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
+    }
+}
+#endif
+
 // 0x40B1A0 — append a build-list entry (new 0x40A220 node, id = +0x1A4++):
 // kind 6 gets the fixed name and a 3x3 footprint, otherwise the object
 // type's name and twice its radii; reset its counters and link it at the

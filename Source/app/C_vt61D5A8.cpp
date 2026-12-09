@@ -137,6 +137,20 @@ C_vt61D5A8_410B20::~C_vt61D5A8_410B20()
 }
 #endif
 
+// 0x410BA0 — save: id count, then every id (read through the growing At()).
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+MATCH_FUNC(0x410BA0)
+int C_vt61D5A8::Save_410BA0(int fd)
+{
+    int v = ids.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (int i = 0; i < ids.count; i++) {
+        v = ids.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    return 1;
+}
+
 // 0x410CC0 — add the object's id (+0x04) to the list unless it is already
 // there. Found flag + At() spelled out: the original re-reads count for the
 // store after the grow (an inlined At(count) keeps it in a register).

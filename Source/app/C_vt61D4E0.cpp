@@ -91,6 +91,9 @@ public:
     int AddEntry_40E060(int a1, int a2, int a3);
     int AddEntry_40E0B0(unsigned char a1, int a2);
     int AddItem_40E100(int g, int link, I61D4E0* src);
+    C_vt61D4E0* Load_40DA00(int fd);
+    void Dtor_40DD20();
+    int Save_40DE50(int fd);
     void M_40E2B0();
 };
 
@@ -131,6 +134,145 @@ C_vt61D4E0* C_vt61D4E0::Init_40D830(short a1, short a2, short a3, short a4)
     }
 #endif
     return this;
+}
+
+// 0x40DA00 — load ctor: the string table, both entry arrays (empty), the
+// groups with their items and the link tables (unused tail slots -1).
+#ifndef MATCHED_NATIVE
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+class R40DA00 {
+public:
+    R40DA00();                    // 0x411900
+    ~R40DA00();                   // 0x4378C0 (empty, folded)
+    char body_[0x190];
+};
+#endif
+MATCH_FUNC(0x40DA00)
+C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
+{
+#ifndef MATCHED_NATIVE
+    int i;
+    this->vtbl_00 = (void*)0x61d4e0;
+    sub_4BE980(fd, &this->cap_04, 8);
+    this->strings_08 = (char**)operator new(this->cap_04 * 4);
+    for (i = 0; i < this->count_06; i++) {
+        int len;
+        sub_4BE980(fd, &len, 4);
+        this->strings_08[i] = (char*)sub_5F8F80(len + 1);
+        sub_4BE980(fd, this->strings_08[i], len);
+        this->strings_08[i][len] = 0;
+    }
+    sub_4BE980(fd, &this->cap_0c, 2);
+    this->count_0e = 0;
+    this->entries_10 = new E61D4E0_24[this->cap_0c];
+    sub_4BE980(fd, &this->cap_14, 2);
+    this->count_16 = 0;
+    this->entries_18 = new E61D4E0_12[this->cap_14];
+    sub_4BE980(fd, &this->groups_1c, 2);
+    this->groups_20 = (G61D4E0*)operator new(this->groups_1c * 16);
+    for (i = 0; i < this->groups_1c; i++) {
+        G61D4E0* g = &this->groups_20[i];
+        sub_4BE980(fd, g, 0x10);
+        if (g->field_00 == 0)
+            g->items_0c = 0;
+        else {
+            g->items_0c = (I61D4E0*)new R40DA00[g->cap_08];
+            for (int j = 0; j < g->count_0a; j++)
+                sub_4BE980(fd, &g->items_0c[j], 0x190);
+        }
+    }
+    this->links_24 = (L61D4E0*)operator new(this->groups_1c * 8);
+    for (i = 0; i < this->groups_1c; i++) {
+        L61D4E0* l = &this->links_24[i];
+        sub_4BE980(fd, l, 8);
+        if (this->groups_20[i].field_00 == 0)
+            l->links_04 = 0;
+        else {
+            l->links_04 = (short*)operator new(l->field_00 * 2);
+            sub_4BE980(fd, l->links_04, l->field_02 * 2);
+            for (int j = l->field_02; j < l->field_00; j++)
+                l->links_04[j] = -1;
+        }
+    }
+    this->field_28 = 0;
+    this->field_2c = 0;
+    this->field_30 = 0;
+#endif
+    return this;
+}
+
+// 0x40DD20 — destructor body: free the strings, both entry arrays, every
+// used group's items and link table, then the group tables.
+#ifndef MATCHED_NATIVE
+class R40DD20 {
+public:
+    ~R40DD20();                   // 0x4378C0 (empty, folded)
+    char body_[0x190];
+};
+#endif
+MATCH_FUNC(0x40DD20)
+void C_vt61D4E0::Dtor_40DD20()
+{
+#ifndef MATCHED_NATIVE
+    int i;
+    this->vtbl_00 = (void*)0x61d4e0;
+    for (i = 0; i < this->count_06; i++)
+        operator delete(this->strings_08[i]);
+    if (this->strings_08)
+        operator delete(this->strings_08);
+    if (this->entries_10)
+        delete[] this->entries_10;
+    if (this->entries_18)
+        delete[] this->entries_18;
+    for (i = 0; i < this->groups_1c; i++) {
+        G61D4E0* g = &this->groups_20[i];
+        if (g->field_00 && g->items_0c)
+            delete[] (R40DD20*)g->items_0c;
+    }
+    for (i = 0; i < this->groups_1c; i++) {
+        if (this->groups_20[i].field_00 && this->links_24[i].links_04)
+            operator delete(this->links_24[i].links_04);
+    }
+    if (this->links_24)
+        operator delete(this->links_24);
+    if (this->groups_20)
+        operator delete(this->groups_20);
+    this->field_28 = 0;
+    this->field_2c = 0;
+    this->field_30 = 0;
+#endif
+}
+
+// 0x40DE50 — save: the string table (length-prefixed), the array caps, then
+// every group record with its items and every link table of a used group.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+MATCH_FUNC(0x40DE50)
+int C_vt61D4E0::Save_40DE50(int fd)
+{
+    int i;
+    sub_4BEBD0(fd, &this->cap_04, 8);
+    for (i = 0; i < this->count_06; i++) {
+        int len = strlen(this->strings_08[i]);
+        sub_4BEBD0(fd, &len, 4);
+        sub_4BEBD0(fd, this->strings_08[i], len);
+    }
+    sub_4BEBD0(fd, &this->cap_0c, 2);
+    sub_4BEBD0(fd, &this->cap_14, 2);
+    sub_4BEBD0(fd, &this->groups_1c, 2);
+    for (i = 0; i < this->groups_1c; i++) {
+        G61D4E0* g = &this->groups_20[i];
+        sub_4BEBD0(fd, g, 0x10);
+        if (g->field_00 && g->items_0c)
+            for (int j = 0; j < g->count_0a; j++)
+                sub_4BEBD0(fd, &g->items_0c[j], 0x190);
+    }
+    for (i = 0; i < this->groups_1c; i++) {
+        L61D4E0* l = &this->links_24[i];
+        sub_4BEBD0(fd, l, 8);
+        if (this->groups_20[i].field_00 && l->links_04)
+            sub_4BEBD0(fd, l->links_04, l->field_02 * 2);
+    }
+    return 1;
 }
 
 MATCH_FUNC(0x40DFE0)

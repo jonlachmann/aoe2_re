@@ -6,7 +6,7 @@
 
 class C_global_6645C4 {
 public:
-    void method_000();  // sub_43C050 [lifted]
+    void method_000();  // sub_43C050 [matched] — Source/game/C_vt61E8A0.cpp
     void method_001();  // sub_4645A0 [matched] — Source/gfx/T463320.cpp
     void method_002();  // sub_464610 [matched] — Source/gfx/T463320.cpp
     void method_003();  // sub_4646D0 [lifted]

@@ -127,6 +127,88 @@ char* C_vt61DF78::slot09_41C920(int id, char* buf, int len)
     return buf;
 }
 
+// 0x41C970 — message text: kind 2 is a string id, kind 1 maps an error code
+// (1..23) to its string id; unknown ones leave an empty buffer.
+class C_vt61DF78_41C970 : public C_vt61DF78 { public: char* M_41C970(int kind, int id, int a3, char* buf, int len); };
+MATCH_FUNC(0x41C970)
+char* C_vt61DF78_41C970::M_41C970(int kind, int id, int a3, char* buf, int len)
+{
+    buf[0] = 0;
+    switch (kind) {
+    case 2:
+        return slot09_41C920(id, buf, len);
+    case 1:
+        switch (id) {
+        case 1: case 2: case 4: case 5: case 6: case 14: case 15:
+            return slot09_41C920(0x7d2, buf, len);
+        case 3:
+            return slot09_41C920(0x7e0, buf, len);
+        case 7: case 8: case 11: case 13: case 17:
+            return slot09_41C920(0x7d3, buf, len);
+        case 19:
+            return slot09_41C920(0x7db, buf, len);
+        case 9: case 16:
+            return slot09_41C920(0x7d5, buf, len);
+        case 10: case 12:
+            return slot09_41C920(0x7d4, buf, len);
+        case 18:
+            return slot09_41C920(0x7dc, buf, len);
+        case 20:
+            return slot09_41C920(0x7dd, buf, len);
+        case 21:
+            return slot09_41C920(0x7de, buf, len);
+        case 22:
+            return slot09_41C920(0x7df, buf, len);
+        case 23:
+            return slot09_41C920(0x7e1, buf, len);
+        }
+        break;
+    }
+    buf[len - 1] = 0;
+    return buf;
+}
+
+#ifndef MATCHED_NATIVE
+// 0x41CC10 — build an object from a saved file: name under the game
+// directory (config +0xD44), or (a2) from the profile list's current entry;
+// skip the version dword and let slot +0x38 read the rest.
+extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // sprintf
+extern int __cdecl sub_4BE760(char* path, int mode);
+extern void __cdecl sub_4BE920(int fd, void* buf, int n);
+extern void __cdecl sub_4BE860(int fd);
+class T41CC10List { public: int M_465070(); };
+class V41CC10 {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13();
+    virtual void* Load_38(int fd);
+};
+class C_vt61DF78_41CC10 : public C_vt61DF78 { public: void* M_41CC10(char* name, int a2); };
+MATCH_FUNC(0x41CC10)
+void* C_vt61DF78_41CC10::M_41CC10(char* name, int a2)
+{
+    int ver;
+    char path[300];
+    int fd;
+    sub_5FCE14(path, (char*)0x64d6a4, (char*)field_24 + 0xd44, name);
+    if (a2)
+        fd = ((T41CC10List*)field_1C)->M_465070();
+    else {
+        if (!name)
+            return 0;
+        fd = sub_4BE760(path, 0x8000);
+    }
+    if (fd == -1)
+        return 0;
+    sub_4BE920(fd, &ver, 4);
+    void* r = ((V41CC10*)this)->Load_38(fd);
+    sub_4BE860(fd);
+    return r;
+}
+#endif
+
 #ifndef MATCHED_NATIVE
 // 0x41CCC0 — save through a temporary object from slot +0x34 (world +0x6C):
 // its slot +0x08 writes to fd and it is deleted; without one write a 0 dword.
@@ -425,6 +507,93 @@ void C_vt61DF78::Init_41EB30()
 }
 
 #ifndef MATCHED_NATIVE
+// 0x41EB60 — shut the game objects down: the 0x664524 object, the panel
+// system, the world's sounds (0x51FDD0(0)), the +0x8C sound table, slot
+// +0x64, the +0x90 sound manager (its 5-entry name list first), the five
+// sound ids, and the +0x80 screen (registry value saved, then deleted).
+class T41EB60Obj { public: void M_422DD0(); };
+class T41EB60Pnl { public: void M_49FFD0(); };
+class T41EB60Snd { public: void M_51FDD0(int a); };
+struct W41EB60 {
+    char pad_00[0x38];
+    short count_38;               // +0x38
+    T41EB60Snd** sounds_3c;       // +0x3C
+};
+class T41EB60Ent { public: ~T41EB60Ent(); };           // 0x520740
+class T41EB60Mgr {
+public:
+    ~T41EB60Mgr();                                      // 0x520CE0
+    int M_520FB0(int max, char (*names)[0x104], int* vals);
+};
+class T41EB60Scr { public: ~T41EB60Scr(); int Get_4A2060(); };   // 0x520120
+class T41EB60Reg { public: void M_4BDF50(int a, const char* s, int v); };
+extern T41EB60Obj* g_664524_41EB60;   // 0x664524
+class C_vt61DF78_41EB60 : public C_vt61DF78 {
+public:
+    void ResetSounds()
+    {
+        int* p = &field_08;
+        p[0] = -1;
+        p[1] = -1;
+        p[2] = -1;
+        p[3] = -1;
+        p[4] = -1;
+    }
+    void M_41EB60();
+};
+MATCH_FUNC(0x41EB60)
+void C_vt61DF78_41EB60::M_41EB60()
+{
+    if (g_664524_41EB60)
+        g_664524_41EB60->M_422DD0();
+    ((T41EB60Pnl*)ADDR(0x66ea48))->M_49FFD0();
+    W41EB60* w = (W41EB60*)field_41c;
+    if (w && w->sounds_3c) {
+        for (int i = 0; i < ((W41EB60*)field_41c)->count_38; i++) {
+            T41EB60Snd* s = ((W41EB60*)field_41c)->sounds_3c[i];
+            if (s)
+                s->M_51FDD0(0);
+        }
+    }
+    if (field_8c) {
+        for (int j = 0; j < field_88; j++) {
+            T41EB60Ent* e = ((T41EB60Ent**)field_8c)[j];
+            if (e)
+                delete e;
+        }
+        operator delete((void*)field_8c);
+        field_8c = 0;
+    }
+    slot_025();
+    if (field_90) {
+        char (*names)[0x104] = (char (*)[0x104])((char*)this + 0xb50);
+        int* vals = (int*)((char*)this + 0x1064);
+        for (int k = 0; k < 5; k++) {
+            vals[k] = 0;
+            names[k][0] = 0;
+        }
+        if (((T41EB60Mgr*)field_90)->M_520FB0(5, names, vals)) {
+            __asm nop
+        }
+        T41EB60Mgr* m = (T41EB60Mgr*)field_90;
+        if (m)
+            delete m;
+        field_90 = 0;
+    }
+    ResetSounds();
+    if (field_80) {
+        ((T41EB60Reg*)field_1D4)->M_4BDF50(1, (const char*)0x64d844,
+                                           -((T41EB60Scr*)field_80)->Get_4A2060());
+        T41EB60Scr* scr = (T41EB60Scr*)field_80;
+        if (scr)
+            delete scr;
+        field_80 = 0;
+        g_664518 = 0;
+    }
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x41ECF0 — build the +0x80 screen once: slots +0xA0 and +0xA8 (fail ->
 // 0), hand it to every world sound (0x51FDD0), refresh the panel system
 // (0x4A0000), give it to the 0x664524 object (0x422DE0), then slot +0xC4.
@@ -689,6 +858,52 @@ struct T4215B0Opts {
     float fa8;                    // +0xA8
     unsigned char bac;            // +0xAC
 };
+#ifndef MATCHED_NATIVE
+// 0x421430 — apply a 0xB0 options record (inverse of 0x4215B0). The setters
+// take their byte as an int here (callers zero-extend), so a local view.
+class C_vt61DF78_421430 : public C_vt61DF78 {
+public:
+    void M_421430(int a1);
+    void Set928_421A60(int v);
+    void M_421B10(int a, int b, int c);
+    void Set9AE_421B40(int v);
+    void Set9B0_421B50(int v);
+    void Set9D0_421B60(int v);
+    void Set9B1_421B70(int v);
+    void Set9B2_421B80(int v);
+    void Clear9B4_421BA0(int v);
+    void Set9BF_421710(int v);
+};
+MATCH_FUNC(0x421430)
+void C_vt61DF78_421430::M_421430(int a1)
+{
+    T4215B0Opts* s = (T4215B0Opts*)a1;
+    Set924Raw_421A70(*(int*)&s->f00);
+    Set928_421A60(s->b04);
+    M_421A80(s->name_05);
+    M_421AD0(s->b85);
+    M_421AF0(s->b86);
+    M_421B10(s->b87, s->b88, s->b89);
+    Set9AE_421B40(s->b8a);
+    Set9B0_421B50(s->b8c);
+    Set9D0_421B60(s->bac);
+    Set9B1_421B70(s->b8d);
+    Set9B2_421B80(s->b8e);
+    Set9B3_421B90(s->b8f);
+    Clear9B4_421BA0(s->b90);
+    Set9BE_421C20(s->b9a);
+    Set_421C60(s->b8b);
+    Set9BF_421710(s->b9b);
+    Set9CC_421CD0(*(int*)&s->fa8);
+    if (s->ba5) SetC9_421CF0(); else ClearC9_421D30();
+    if (s->ba6) SetCA_421D00(); else ClearCA_421D40();
+    for (int i = 0; i < 9; i++) {
+        Set_421C00(i, s->b91[i]);
+        Set_421C30(i, s->b9c[i]);
+    }
+}
+#endif
+
 MATCH_FUNC(0x4215B0)
 void C_vt61DF78::M_4215B0(int a1)
 {
@@ -2957,6 +3172,7 @@ public:
 class C_vt61DF78_420DB0 : public C_vt61DF78 {
 public:
     int M_420DB0(int a1, int a2, int a3, int a4);
+    int M_420E40(int hwnd, int a2, int a3, int a4);
     int M_420F20(int a1, int a2, int a3, int a4);
     int M_420F60(int a1, int a2, int a3, int a4);
 };
@@ -2976,6 +3192,44 @@ int C_vt61DF78_420DB0::M_420DB0(int a1, int a2, int a3, int a4)
         else
             slot_065(a1, a2, a3, a4);
     }
+    return 1;
+}
+
+// 0x420E40 — palette message: a plain device forwards to 0x45EE80 after an
+// InvalidateRect; else realize the current panel's (or the +0x34) palette on
+// the window DC, repaint when it changed, then forward to the device.
+class T420E40Dev {
+public:
+    char pad_00[0x3c];
+    unsigned char b3c;            // +0x3C
+    unsigned char b3d;            // +0x3D
+    int M_45EE80(int hwnd, int a2, int a3, int a4);
+};
+class T420E40Panel { public: void* Pal_4A3CE0(); };
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
+extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
+extern "C" __declspec(dllimport) unsigned __stdcall RealizePalette(void* dc);
+MATCH_FUNC(0x420E40)
+int C_vt61DF78_420DB0::M_420E40(int hwnd, int a2, int a3, int a4)
+{
+    T420E40Dev* d = (T420E40Dev*)field_68;
+    if (d && d->b3c != 1 && d->b3d != 1) {
+        InvalidateRect((void*)hwnd, 0, 0);
+        return ((T420E40Dev*)field_68)->M_45EE80(hwnd, a2, a3, a4);
+    }
+    void* dc = GetDC((void*)hwnd);
+    T420E40Panel* p = (T420E40Panel*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620();
+    if (p) {
+        if (p->Pal_4A3CE0())
+            SelectPalette(dc, p->Pal_4A3CE0(), 0);
+    } else if (field_34)
+        SelectPalette(dc, (void*)field_34, 0);
+    unsigned n = RealizePalette(dc);
+    ReleaseDC((void*)hwnd, dc);
+    if (n)
+        InvalidateRect((void*)hwnd, 0, 0);
+    if (field_68)
+        return ((T420E40Dev*)field_68)->M_45EE80(hwnd, a2, a3, a4);
     return 1;
 }
 
@@ -4090,6 +4344,74 @@ int C_vt61DF78::slot53_4205E0(int hwnd, int msg, int wParam, int lParam)
 #endif
     return 1;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4206A0 — key message: latch the key, repeat count and the Ctrl/Alt/Shift
+// states; Alt+Alt/Space/F10 on our window is eaten while not minimized
+// (option +0x894); Esc on the named top panel returns to the capture panel
+// and resets the comm object's screens; then slot +0x118 handles the key.
+extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
+extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
+extern int g_664304_4206A0;       // 0x664304 key
+extern int g_664300_4206A0;       // 0x664300 repeat count
+extern int g_6642fc_4206A0;       // 0x6642FC Ctrl down
+extern int g_6642f8_4206A0;       // 0x6642F8 Alt down
+extern int g_6642f4_4206A0;       // 0x6642F4 Shift down
+class T4206A0Comm { public: void M_42D020(int a); void M_428460(int a); };
+class V4206A0 {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
+    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
+    virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();
+    virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55();
+    virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59();
+    virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
+    virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67();
+    virtual void s68(); virtual void s69();
+    virtual int Key_118(int key, int count, int ctrl, int alt, int shift);   // +0x118
+};
+class C_vt61DF78_4206A0 : public C_vt61DF78 { public: int M_4206A0(int hwnd, int msg, int wParam, int lParam); };
+MATCH_FUNC(0x4206A0)
+int C_vt61DF78_4206A0::M_4206A0(int hwnd, int msg, int wParam, int lParam)
+{
+    if (!field_2C)
+        return 1;
+    g_664304_4206A0 = wParam;
+    g_664300_4206A0 = lParam & 0xffff;
+    g_6642fc_4206A0 = GetKeyState(0x11) < 0;
+    g_6642f8_4206A0 = GetKeyState(0x12) < 0;
+    g_6642f4_4206A0 = GetKeyState(0x10) < 0;
+    if (hwnd == (int)field_28 && msg == 0x104 &&
+        (g_664304_4206A0 == 0x12 || g_664304_4206A0 == 0x20 || g_664304_4206A0 == 0x79) &&
+        *(int*)(field_24 + 0x894) && !IsIconic(field_28))
+        return 0;
+    if (g_664304_4206A0 == 0x1b) {
+        int p = g_66EA48.M_49F630((const char*)0x64d90c);
+        if (g_66EA48.Get_49F620() == p) {
+            g_66EA48.M_49F7C0(1);
+            if (field_1B0) {
+                ((T4206A0Comm*)field_1B0)->M_42D020(5);
+                ((T4206A0Comm*)field_1B0)->M_428460(0x17ac);
+                ((T4206A0Comm*)field_1B0)->M_428460(0x17b3);
+            }
+        }
+    }
+    if (((V4206A0*)this)->Key_118(g_664304_4206A0, g_664300_4206A0, g_6642fc_4206A0,
+                                  g_6642f8_4206A0, g_6642f4_4206A0))
+        return 1;
+    return 0;
+}
+#endif
 
 // 0x4208F0 — WM_PAINT/frame body (returns BOOL, four ignored-ish args; a1 is
 // the hwnd for the final InvalidateRect). State 1 only validates. Otherwise

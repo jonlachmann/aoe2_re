@@ -352,6 +352,31 @@ int C_cluster_40F0C0::AddCtx_40ED90(short n)
 #endif
 }
 
+// 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
+// replace its name table with a fresh 0xD3-bucket one.
+#ifndef MATCHED_NATIVE
+class T40EE00Tab {
+public:
+    T40EE00Tab(int n);            // 0x52C6B0
+    ~T40EE00Tab();                // 0x52C6F0
+    int field_0;
+    int field_4;
+};
+#endif
+MATCH_FUNC(0x40EE00)
+int C_cluster_40F0C0::ResetCtx_40EE00(int idx)
+{
+#ifndef MATCHED_NATIVE
+    if (!((C_cluster_40E1C0*)this)->Reset_40E400(idx))
+        return 0;
+    T40EE00Tab* t = (T40EE00Tab*)symtabs[idx];
+    if (t)
+        delete t;
+    symtabs[idx] = (C_cluster_40F0C0_SymTab*)new T40EE00Tab(0xd3);
+#endif
+    return 1;
+}
+
 #pragma intrinsic(memset)
 // Parse a rule file: reset the parser state and include stack, load it.
 MATCH_FUNC(0x40EEA0)
@@ -428,6 +453,28 @@ int C_cluster_40F0C0::Load_40EF50(const char* name)
     return 1;
 #else
     return 0;
+#endif
+}
+
+// 0x40F0C0 — id of `name` in the current context's table, else a new id
+// slot (0x40E1C0) registered there as a kind-4 entry; -1 when full.
+MATCH_FUNC(0x40F0C0)
+short C_cluster_40F0C0::Intern_40F0C0(const char* name)
+{
+#ifndef MATCHED_NATIVE
+    C_cluster_40F0C0_Sym* s = symtabs[field_1D8]->Find_52C8C0(name, 4);
+    if (s)
+        return s->id;
+    int id = ((C_cluster_40E1C0*)this)->AddId_40E1C0(field_1D8);
+    if (id != -1) {
+        C_cluster_40F0C0_SymVal v;
+        v.kind = 4;
+        v.id = id;
+        symtabs[field_1D8]->Insert_52C7B0(name, &v);
+    }
+    return id;
+#else
+    return -1;
 #endif
 }
 
@@ -1202,6 +1249,46 @@ void C_cluster_40F0C0::Reset_410530()
     *(unsigned char*)((char*)p3 + 0x108) = 0;
     int* p4 = *(int**)((char*)this + 0x3fc);
     *(int*)((char*)p4 + 0x188) = 0x19;
+#endif
+}
+
+// 0x410570 — fill the error record behind +0x3FC: file name, line (-1 for
+// codes 1 and 18), message and code (unknown codes become 0x16).
+struct E410570 {
+    char file[0x104];             // +0x000
+    int line_104;                 // +0x104
+    char msg[0x80];               // +0x108
+    int code_188;                 // +0x188
+};
+MATCH_FUNC(0x410570)
+void C_cluster_40F0C0::Error_410570(int code, const char* msg)
+{
+#ifndef MATCHED_NATIVE
+    if (field_3FC == 0)
+        return;
+    if (name_3f4)
+        strcpy(((E410570*)field_3FC)->file, name_3f4);
+    else
+        strcpy(((E410570*)field_3FC)->file, (char*)0x662be0);
+    switch (code) {
+    case 0: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
+    case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
+    case 19: case 20: case 21: case 23: case 24: case 26:
+        ((E410570*)field_3FC)->line_104 = line_no;
+        break;
+    case 1: case 18:
+        ((E410570*)field_3FC)->line_104 = -1;
+        break;
+    default:
+        code = 0x16;
+        ((E410570*)field_3FC)->line_104 = -1;
+        break;
+    }
+    if (msg)
+        strcpy(((E410570*)field_3FC)->msg, msg);
+    else
+        strcpy(((E410570*)field_3FC)->msg, (char*)0x662be0);
+    ((E410570*)field_3FC)->code_188 = code;
 #endif
 }
 

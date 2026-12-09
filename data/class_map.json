@@ -394,8 +394,8 @@
    {
     "address": "0x403250",
     "name": "sub_403250",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/app/C_vt61C524.cpp"
    },
    {
     "address": "0x409A10",
@@ -698,8 +698,8 @@
    {
     "address": "0x403FC0",
     "name": "sub_403FC0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt61C8E4.cpp"
    },
    {
     "address": "0x409A40",
@@ -728,14 +728,14 @@
    {
     "address": "0x405440",
     "name": "sub_405440",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt61C8E4.cpp"
    },
    {
     "address": "0x405510",
     "name": "sub_405510",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt61C8E4.cpp"
    },
    {
     "address": "0x409A20",
@@ -976,8 +976,8 @@
    {
     "address": "0x4058E0",
     "name": "sub_4058E0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61CAB4.cpp"
    },
    {
     "address": "0x405B70",
@@ -1091,8 +1091,8 @@
    {
     "address": "0x406380",
     "name": "sub_406380",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61CB58.cpp"
    },
    {
     "address": "0x409A10",
@@ -2823,8 +2823,8 @@
    {
     "address": "0x4090D0",
     "name": "sub_4090D0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D1D8.cpp"
    },
    {
     "address": "0x54BE10",
@@ -2907,8 +2907,8 @@
    {
     "address": "0x4093F0",
     "name": "sub_4093F0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D1D8.cpp"
    }
   ],
   "extra_methods": []
@@ -3227,14 +3227,14 @@
    {
     "address": "0x40AB40",
     "name": "sub_40AB40",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D328.cpp"
    },
    {
     "address": "0x40B060",
     "name": "sub_40B060",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D328.cpp"
    },
    {
     "address": "0x40B3E0",
@@ -3390,14 +3390,14 @@
    {
     "address": "0x40BD60",
     "name": "sub_40BD60",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D384.cpp"
    },
    {
     "address": "0x40C240",
     "name": "sub_40C240",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D384.cpp"
    },
    {
     "address": "0x5EA410",
@@ -3440,8 +3440,8 @@
    {
     "address": "0x40BCE0",
     "name": "sub_40BCE0",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/app/C_vt61D384.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -3545,8 +3545,8 @@
    {
     "address": "0x40CBD0",
     "name": "sub_40CBD0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D460.cpp"
    },
    {
     "address": "0x408650",
@@ -3715,8 +3715,8 @@
    {
     "address": "0x40DD20",
     "name": "sub_40DD20",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/app/C_vt61D4E0.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -3742,8 +3742,8 @@
    {
     "address": "0x40EAC0",
     "name": "sub_40EAC0",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/app/C_vt61D4E4.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -3989,8 +3989,8 @@
    {
     "address": "0x410BA0",
     "name": "sub_410BA0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D5A8.cpp"
    },
    {
     "address": "0x410CC0",
@@ -4702,13 +4702,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -4774,8 +4774,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -4792,7 +4792,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -6453,8 +6453,8 @@
    {
     "address": "0x41C970",
     "name": "sub_41C970",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x407B40",
@@ -6669,8 +6669,8 @@
    {
     "address": "0x41EB60",
     "name": "sub_41EB60",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x41ECF0",
@@ -6723,8 +6723,8 @@
    {
     "address": "0x4206A0",
     "name": "sub_4206A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x4207F0",
@@ -6783,8 +6783,8 @@
    {
     "address": "0x420E40",
     "name": "sub_420E40",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x420F20",
@@ -6983,8 +6983,8 @@
    {
     "address": "0x434900",
     "name": "sub_434900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x407E30",
@@ -7049,8 +7049,8 @@
    {
     "address": "0x434B20",
     "name": "sub_434B20",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x529DB0",
@@ -7535,14 +7535,14 @@
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x435EB0",
     "name": "sub_435EB0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x436370",
@@ -7553,8 +7553,8 @@
    {
     "address": "0x436240",
     "name": "sub_436240",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x436220",
@@ -7577,8 +7577,8 @@
    {
     "address": "0x436500",
     "name": "sub_436500",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x407C00",
@@ -7613,8 +7613,8 @@
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4369F0",
@@ -7811,8 +7811,8 @@
    {
     "address": "0x4349F0",
     "name": "sub_4349F0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x526E10",
@@ -8225,14 +8225,14 @@
    {
     "address": "0x435840",
     "name": "sub_435840",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x435900",
     "name": "sub_435900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4359B0",
@@ -8274,14 +8274,14 @@
    {
     "address": "0x43BC60",
     "name": "sub_43BC60",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43BD10",
     "name": "sub_43BD10",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43A3D0",
@@ -8298,16 +8298,16 @@
    {
     "address": "0x43D9E0",
     "name": "sub_43D9E0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    }
   ],
   "extra_methods": [
    {
     "address": "0x43A3F0",
     "name": "sub_43A3F0",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -19832,8 +19832,8 @@
    {
     "address": "0x434900",
     "name": "sub_434900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x487A30",
@@ -20384,14 +20384,14 @@
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x435EB0",
     "name": "sub_435EB0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x436370",
@@ -20402,8 +20402,8 @@
    {
     "address": "0x436240",
     "name": "sub_436240",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x436220",
@@ -20426,8 +20426,8 @@
    {
     "address": "0x436500",
     "name": "sub_436500",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x407C00",
@@ -20462,8 +20462,8 @@
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4369F0",
@@ -21074,14 +21074,14 @@
    {
     "address": "0x435840",
     "name": "sub_435840",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x435900",
     "name": "sub_435900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4359B0",
@@ -47500,8 +47500,8 @@
    {
     "address": "0x434900",
     "name": "sub_434900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x52D170",
@@ -48052,8 +48052,8 @@
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x5382B0",
@@ -48070,8 +48070,8 @@
    {
     "address": "0x436240",
     "name": "sub_436240",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x538470",
@@ -48094,8 +48094,8 @@
    {
     "address": "0x436500",
     "name": "sub_436500",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x535660",
@@ -48130,8 +48130,8 @@
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4369F0",
@@ -48748,8 +48748,8 @@
    {
     "address": "0x435900",
     "name": "sub_435900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4359B0",
@@ -48898,8 +48898,8 @@
    {
     "address": "0x434900",
     "name": "sub_434900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x407E30",
@@ -49450,8 +49450,8 @@
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x5382B0",
@@ -49468,8 +49468,8 @@
    {
     "address": "0x436240",
     "name": "sub_436240",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x538470",
@@ -49492,8 +49492,8 @@
    {
     "address": "0x436500",
     "name": "sub_436500",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x535660",
@@ -49528,8 +49528,8 @@
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4369F0",
@@ -50146,8 +50146,8 @@
    {
     "address": "0x435900",
     "name": "sub_435900",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E328.cpp"
    },
    {
     "address": "0x4359B0",
@@ -52907,8 +52907,8 @@
    {
     "address": "0x405440",
     "name": "sub_405440",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt61C8E4.cpp"
    },
    {
     "address": "0x5449D0",
@@ -55285,8 +55285,8 @@
    {
     "address": "0x40B060",
     "name": "sub_40B060",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D328.cpp"
    },
    {
     "address": "0x40B3E0",
@@ -55408,14 +55408,14 @@
    {
     "address": "0x40BD60",
     "name": "sub_40BD60",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D384.cpp"
    },
    {
     "address": "0x40C240",
     "name": "sub_40C240",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D384.cpp"
    },
    {
     "address": "0x5EA410",
@@ -56342,13 +56342,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -56414,8 +56414,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -56432,7 +56432,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -56697,13 +56697,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -56769,8 +56769,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -56787,7 +56787,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -57052,13 +57052,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -57124,8 +57124,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -57142,7 +57142,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -57415,13 +57415,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -57487,8 +57487,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -57505,7 +57505,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -57782,13 +57782,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -57854,8 +57854,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -57872,7 +57872,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -58149,13 +58149,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -58221,8 +58221,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -58239,7 +58239,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -58504,13 +58504,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -58576,8 +58576,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -58594,7 +58594,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -58859,13 +58859,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -58931,8 +58931,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -58949,7 +58949,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -59214,13 +59214,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -59286,8 +59286,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -59304,7 +59304,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -59569,13 +59569,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -59641,8 +59641,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -59659,7 +59659,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -59939,13 +59939,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -60011,8 +60011,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -60029,7 +60029,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -60294,13 +60294,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -60366,8 +60366,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -60384,7 +60384,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -60655,13 +60655,13 @@
    {
     "address": "0x4159D0",
     "name": "sub_4159D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x415A70",
     "name": "sub_415A70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -60727,8 +60727,8 @@
    {
     "address": "0x416100",
     "name": "sub_416100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    },
    {
     "address": "0x416360",
@@ -60745,7 +60745,7 @@
    {
     "address": "0x416AC0",
     "name": "sub_416AC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61D890.cpp"
    },
    {
@@ -60891,14 +60891,14 @@
    {
     "address": "0x43BC60",
     "name": "sub_43BC60",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43BD10",
     "name": "sub_43BD10",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x58AA70",
@@ -60915,8 +60915,8 @@
    {
     "address": "0x43D9E0",
     "name": "sub_43D9E0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x58BF30",
@@ -66251,8 +66251,8 @@
    {
     "address": "0x41EB60",
     "name": "sub_41EB60",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x41ECF0",
@@ -66305,8 +66305,8 @@
    {
     "address": "0x4206A0",
     "name": "sub_4206A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x4207F0",
@@ -70525,8 +70525,8 @@
    {
     "address": "0x426110",
     "name": "sub_426110",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/game/C_global_66451C.cpp"
    },
    {
     "address": "0x427120",
@@ -70549,8 +70549,8 @@
    {
     "address": "0x42F820",
     "name": "sub_42F820",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_global_66451C.cpp"
    },
    {
     "address": "0x42F8E0",
@@ -70675,8 +70675,8 @@
    {
     "address": "0x433350",
     "name": "sub_433350",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_global_66451C.cpp"
    }
   ],
   "extra_methods": []
@@ -70793,8 +70793,8 @@
    {
     "address": "0x43C050",
     "name": "sub_43C050",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x4645A0",
@@ -71889,14 +71889,14 @@
    {
     "address": "0x40E1C0",
     "name": "sub_40E1C0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_cluster_40E1C0.cpp"
    },
    {
     "address": "0x40E400",
     "name": "sub_40E400",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_cluster_40E1C0.cpp"
    },
    {
     "address": "0x40E530",
@@ -71913,8 +71913,8 @@
    {
     "address": "0x40EE00",
     "name": "sub_40EE00",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_cluster_40F0C0.cpp"
    }
   ],
   "extra_methods": []
@@ -71985,8 +71985,8 @@
    {
     "address": "0x40F0C0",
     "name": "sub_40F0C0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_cluster_40F0C0.cpp"
    },
    {
     "address": "0x40F170",
@@ -72051,8 +72051,8 @@
    {
     "address": "0x410570",
     "name": "sub_410570",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_cluster_40F0C0.cpp"
    }
   ],
   "extra_methods": []
@@ -72321,8 +72321,8 @@
    {
     "address": "0x419350",
     "name": "sub_419350",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61D890.cpp"
    }
   ],
   "extra_methods": []
@@ -72393,8 +72393,8 @@
    {
     "address": "0x41CC10",
     "name": "sub_41CC10",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x4221E0",
@@ -72445,8 +72445,8 @@
    {
     "address": "0x421430",
     "name": "sub_421430",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61DF78.cpp"
    },
    {
     "address": "0x421A70",
@@ -72549,8 +72549,8 @@
    {
     "address": "0x423670",
     "name": "sub_423670",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_cluster_423670.cpp"
    },
    {
     "address": "0x4237B0",
@@ -72587,14 +72587,14 @@
    {
     "address": "0x423AE0",
     "name": "sub_423AE0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_cluster_423AC0.cpp"
    },
    {
     "address": "0x423D70",
     "name": "sub_423D70",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_cluster_423AC0.cpp"
    },
    {
     "address": "0x4240E0",
@@ -72617,8 +72617,8 @@
    {
     "address": "0x424240",
     "name": "sub_424240",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_cluster_423AC0.cpp"
    },
    {
     "address": "0x4242F0",
@@ -72695,14 +72695,14 @@
    {
     "address": "0x42A6A0",
     "name": "sub_42A6A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_global_66451C.cpp"
    },
    {
     "address": "0x42A6E0",
     "name": "sub_42A6E0",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/game/C_global_66451C.cpp"
    }
   ],
   "extra_methods": []
@@ -72759,8 +72759,8 @@
    {
     "address": "0x42AEE0",
     "name": "sub_42AEE0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_cluster_42AEE0.cpp"
    },
    {
     "address": "0x42AF60",
@@ -72771,8 +72771,8 @@
    {
     "address": "0x42AF90",
     "name": "sub_42AF90",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_cluster_42AEE0.cpp"
    }
   ],
   "extra_methods": []
@@ -72861,8 +72861,8 @@
    {
     "address": "0x42E650",
     "name": "sub_42E650",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_global_66451C.cpp"
    },
    {
     "address": "0x5ECE4A",
@@ -73261,26 +73261,26 @@
    {
     "address": "0x43A580",
     "name": "sub_43A580",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43D500",
     "name": "sub_43D500",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43D830",
     "name": "sub_43D830",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43DCF0",
     "name": "sub_43DCF0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    }
   ],
   "extra_methods": []
@@ -73299,8 +73299,8 @@
    {
     "address": "0x43A660",
     "name": "sub_43A660",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43AB50",
@@ -73343,8 +73343,8 @@
    {
     "address": "0x43D3B0",
     "name": "sub_43D3B0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43D400",
@@ -80539,8 +80539,8 @@
    {
     "address": "0x43C160",
     "name": "sub_43C160",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    }
   ],
   "extra_methods": []

@@ -165,6 +165,118 @@ void V408F90::SetState_408F90(unsigned char st)
 }
 #endif
 
+#ifndef MATCHED_NATIVE
+// 0x4090D0 — slot: per-state update. 11/4 poll the +0x34 move list (done ->
+// state 2 / 6), 6 checks the reached point (zone, terrain 1/0x16/0x17 or slot
+// +0x60 with 0x52B840) and notifies the owner 0x206/0x207, 13 notifies 0x1F9.
+#define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
+    virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
+class L4090D0 {
+public:
+    virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3();
+    virtual unsigned char Poll_10();      // +0x10
+};
+class Map4090D0 { public: char M_481740(int x, int y); };
+struct W4090D0 { char pad_00[0x34]; Map4090D0* map_34; };
+class O4090D0 {
+public:
+    V8(o, 0) V8(o, 1) V8(o, 2) V8(o, 3) V8(o, 4) V8(o, 5) V8(o, 6) V8(o, 7)
+    virtual void o9_0(); virtual void o9_1(); virtual void o9_2(); virtual void o9_3();
+    virtual void o9_4(); virtual void o9_5(); virtual void o9_6();
+    virtual void Notify_11C(int a, int b, int msg, int c, int d, int e);   // +0x11C
+    char pad_04[0x8c - 4];
+    W4090D0* world_8c;            // +0x8C
+};
+struct G4090D0 { int field_0; int count_4; };
+class U4090D0 {
+public:
+    V8(u, 0) V8(u, 1) V8(u, 2) V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6) V8(u, 7)
+    V8(u, 8) V8(u, 9) V8(u, 10)
+    virtual void ub_0(); virtual void ub_1(); virtual void ub_2(); virtual void ub_3();
+    virtual void Notify_170(int a, int b, int msg, int c, int d, int e);   // +0x170
+    int id_04;                    // +0x04
+    char pad_08[4];
+    O4090D0* owner_0c;            // +0x0C
+    char pad_10[0x24 - 0x10];
+    G4090D0* field_24;            // +0x24
+    char M_52B840(int zone);
+    int M_52BF20(int zone, float r);
+};
+#undef V8
+class A4090D0 {
+public:
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+    virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
+    virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
+    virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19();
+    virtual void a20(); virtual void a21(); virtual void a22();
+    virtual void SetState(unsigned char st);    // +0x5C
+    virtual int V_60();                         // +0x60
+    char pad_04[4];
+    U4090D0* unit_08;             // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[0x20 - 0xd];
+    float x_20;                   // +0x20
+    float y_24;                   // +0x24
+    char pad_28[0x34 - 0x28];
+    L4090D0* list_34;             // +0x34
+    int M_409560();
+    char Update_4090D0();
+};
+MATCH_FUNC(0x4090D0)
+char A4090D0::Update_4090D0()
+{
+    switch (state_0c) {
+    case 11: {
+        unsigned char r = list_34->Poll_10();
+        if (r > 0 && r <= 5)
+            SetState(2);
+        break;
+    }
+    case 4: {
+        unsigned char r = list_34->Poll_10();
+        if (r > 0 && r <= 5) {
+            SetState(6);
+            return 0;
+        }
+        break;
+    }
+    case 6: {
+        int zone = M_409560();
+        if (zone == -1 || unit_08->M_52BF20(zone, 2.0f)) {
+            if (unit_08->field_24 && unit_08->field_24->count_4 > 0) {
+                if (V_60()) {
+                    if (unit_08->M_52B840(M_409560())) {
+                        if (unit_08->field_24 && unit_08->field_24->count_4 > 0)
+                            unit_08->owner_0c->Notify_11C(unit_08->id_04, unit_08->id_04, 0x206, 0x266, 0, 0);
+                    } else
+                        unit_08->owner_0c->Notify_11C(unit_08->id_04, unit_08->id_04, 0x207, 0x266, 0, 0);
+                } else {
+                    Map4090D0* map = unit_08->owner_0c->world_8c->map_34;
+                    if (x_20 == -1.0f ||
+                        (map->M_481740((int)x_20, (int)y_24) != 1 &&
+                         map->M_481740((int)x_20, (int)y_24) != 0x16 &&
+                         map->M_481740((int)x_20, (int)y_24) != 0x17))
+                        unit_08->owner_0c->Notify_11C(unit_08->id_04, unit_08->id_04, 0x207, 0x266, 0, 0);
+                }
+            }
+        } else
+            unit_08->owner_0c->Notify_11C(unit_08->id_04, unit_08->id_04, 0x207, 0x266, 0, 0);
+        SetState(2);
+        return 0;
+    }
+    case 1:
+        return 1;
+    case 13:
+        unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x266, 0, 0);
+        SetState(2);
+        return 3;
+    }
+    return 0;
+}
+#endif
+
 // 0x4092B0 — slot +0x30: new target point, clear +0x1C, state 0xB.
 MATCH_FUNC(0x4092B0)
 int V61D1D8::SetPoint_4092B0(int a1, float x, float y, float z)
@@ -204,3 +316,79 @@ int V61D1D8::MoveTo_4092E0(void* unit, float x, float y, float z)
         SetState(4);
     return 1;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4093F0 — slot: is the target reached? (no-target object done; else any
+// tile in the unit's footprint grown by 2.0 lies in the target zone, or with
+// no zone is terrain 2 or 4).
+struct MapT4093F0 {
+    char pad_00[8];
+    int w_08;                     // +0x08
+    int h_0c;                     // +0x0C
+    char M_481740(int x, int y);
+};
+struct W4093F0 { char pad_00[0x34]; MapT4093F0* map_34; };
+struct O4093F0 { char pad_00[0x8c]; W4093F0* world_8c; };
+struct M4093F0 { char pad_00[0x34]; float size_34; float size_38; };
+class U4093F0 {
+public:
+    char pad_00[8];
+    M4093F0* master_08;           // +0x08
+    O4093F0* owner_0c;            // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    unsigned char Zone_52BDB0(int x, int y);
+};
+struct T4093F0 { char pad_00[0xe]; short field_0e; };
+class A4093F0 {
+public:
+    char pad_00[8];
+    U4093F0* unit_08;             // +0x08
+    char pad_0c[0x20 - 0xc];
+    float x_20;                   // +0x20
+    float y_24;                   // +0x24
+    char pad_28[0x30 - 0x28];
+    T4093F0* obj_30;              // +0x30
+    int M_409560();
+    int Reached_4093F0();
+};
+MATCH_FUNC(0x4093F0)
+int A4093F0::Reached_4093F0()
+{
+    if (obj_30 && obj_30->field_0e == -1)
+        return 1;
+    U4093F0* u = unit_08;
+    M4093F0* m = u->master_08;
+    int x0 = (int)(u->x_38 - m->size_34 - 2.0f);
+    int y0 = (int)(u->y_3c - m->size_38 - 2.0f);
+    int x1 = (int)(m->size_34 + u->x_38 + 2.0f);
+    int y1 = (int)(u->y_3c + m->size_38 + 2.0f);
+    MapT4093F0* map = u->owner_0c->world_8c->map_34;
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= map->w_08)
+        x1 = map->w_08 - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= map->h_0c)
+        y1 = map->h_0c - 1;
+    int zone = M_409560();
+    if (x_20 != -1.0f)
+        zone = unit_08->Zone_52BDB0((int)x_20, (int)y_24);
+    for (int y = y0; y <= y1; y++) {
+        for (int x = x0; x <= x1; x++) {
+            if (zone != -1) {
+                if (unit_08->Zone_52BDB0(x, y) == zone)
+                    return 1;
+            } else {
+                if (map->M_481740(x, y) == 2)
+                    return 1;
+                if (map->M_481740(x, y) == 4)
+                    return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif

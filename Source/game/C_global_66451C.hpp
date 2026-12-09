@@ -123,7 +123,9 @@ public:
     int field_10e4;               // +0x10E4 (0x42F5F0)
     char pad_10e8[0x10f8 - 0x10e8];
     char text_10f8[0x80];         // +0x10F8 own player name (0x432470)
-    char pad_1178[0x12a8 - 0x1178];
+    char pad_1178[0x127c - 0x1178];
+    int field_127c;               // +0x127C current player count (0x42F6E0)
+    char pad_1280[0x12a8 - 0x1280];
     int field_12a8;               // +0x12A8 (0x4271C0)
     char pad_12ac[0x12b8 - 0x12ac];
     unsigned long field_12b8;     // +0x12B8 bytes received (0x427200)
@@ -132,7 +134,8 @@ public:
     char pad_12c4[0x12c8 - 0x12c4];
     GPTR(char) field_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
     GPTR(char) field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
-    char pad_12d0[0x12d8 - 0x12d0];
+    char pad_12d0[0x12d4 - 0x12d0];
+    int field_12d4;               // +0x12D4 session status (0x42D020)
     unsigned short count_12d8;    // +0x12D8 player/slot count
     char pad_12da[0x12dc - 0x12da];
     unsigned char guid_12dc[0x10]; // +0x12DC GUID (0x42D0D0)
@@ -158,7 +161,7 @@ public:
     unsigned long time_152c[20];  // +0x152C per-player last-heard time (0x431CE0)
     int state_157c[20];           // +0x157C per-player route state, 0x42 waiting / 0x45 timed out (0x431CE0)
     int field_15cc;               // +0x15CC (0x431CE0)
-    char pad_15d0[0x15e8 - 0x15d0];
+    unsigned long caps_15d0[6];   // +0x15D0 player caps (0x42EFD0)
     GPTR(C_cluster_437740) field_15e8; // +0x15E8 0x7D0 object (0x437100)
     GPTR(C_cluster_437740) field_15ec; // +0x15EC second record table (0x425490)
     GPTR(S434530) field_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
@@ -212,7 +215,8 @@ public:
     int field_1c68;               // +0x1C68
     char text_1c6c[0x1dcc - 0x1c6c]; // +0x1C6C file name announced by '5'/'2' messages (0x432D70)
     unsigned char field_1dcc;     // +0x1DCC (0x427120)
-    char pad_1dcd[0x1dd8 - 0x1dcd];
+    char pad_1dcd[0x1dd4 - 0x1dcd];
+    int field_1dd4;               // +0x1DD4 pending rows (0x42B300)
     GPTR(S42AF60Row) rows_1DD8;   // +0x1DD8, 0x38-byte rows
     GPTR(R42AE50Row18) rows_1DDC; // +0x1DDC, 0x18-byte rows
     int a_1de0[10];               // +0x1DE0
@@ -239,7 +243,8 @@ public:
     int field_2010;               // +0x2010 host options size (0x42FAE0)
     int array_2014[10];           // +0x2014 per-player id; [1] read by 0x4323F0
     unsigned int array_203c[10];  // +0x203C per-player state (0x425570)
-    char pad_2064[0x206c - 0x2064];
+    char pad_2064[0x2068 - 0x2064];
+    int field_2068;               // +0x2068 COM initialised (0x426110)
     GPTR(char) field_206c;        // +0x206C 0xA50 close-game dialog (0x431DA0)
     char pad_2070[0x20f4 - 0x2070];
     unsigned int field_20f4;      // +0x20F4 turn of the last save header (0x4322F0)
@@ -257,7 +262,8 @@ public:
     int field_2c44;               // +0x2C44
     char pad_2c48[0x2c74 - 0x2c48];
     R2C74Rec recs_2c74[10];       // +0x2C74..+0x32B4 (hdr +0x5C4; 0x432070)
-    char pad_32b4[0x34fc - 0x32b4];
+    char pad_32b4[0x34f8 - 0x32b4];
+    unsigned long field_34f8;     // +0x34F8 last progress broadcast (0x433350)
     unsigned long time_34fc[10];  // +0x34FC per-player game-message time (0x432D70)
     char pad_3524[0x352c - 0x3524];
     int field_352c;               // +0x352C name marker
@@ -317,7 +323,7 @@ public:
     void M_429930(char* text);    // 0x429930 send chat '{'
     void M_429A10(int player, char* msg); // 0x429A10 show chat
     void M_42A630(int a1);        // 0x42A630
-    void M_42A6E0(int a1, char* flags, int a3); // 0x42A6E0
+    long M_42A6E0(unsigned int from, char* flags, char* text); // 0x42A6E0 chat
     void M_42A930(short a, short b, int turn); // 0x42A930 message 0x53
     void M_42A990();              // 0x42A990 send '5''8' three times
     int M_42AAF0();               // 0x42AAF0 all players reached the turn
@@ -333,6 +339,20 @@ public:
     void M_428470(int a1, int a2);// 0x428470
     long M_42FBD0(int dp, int a2); // 0x42FBD0
     long M_42F7A0();              // 0x42F7A0 query DirectPlay caps
+    void M_426110();              // 0x426110 teardown
+    void M_42BF00();              // 0x42BF00
+    long M_42F820();              // 0x42F820 close session
+    long M_42F6E0();              // 0x42F6E0 session desc
+    int M_42B9C0(int id, int p);  // 0x42B9C0
+    void M_42E120(char* s, char* name, int* num, char* rest); // 0x42E120
+    long M_42EFD0();              // 0x42EFD0
+    int M_42FC30(void* data, unsigned int len); // 0x42FC30
+    int M_42F940(unsigned int p); // 0x42F940 kick
+    int M_42B300();               // 0x42B300
+    void M_42DFB0(char* name, void* guid, int n); // 0x42DFB0
+    int M_433350();               // 0x433350 comm tick
+    long M_42E730(int a1, int a2, int a3); // 0x42E730 host a session
+    void M_431960();              // 0x431960 file transfer tick
     int M_42F8E0();               // 0x42F8E0 release the DirectPlay object
     long M_42FA40();              // 0x42FA40 destroy our player
     void M_428C20(int a1, int a2);// 0x428C20
@@ -340,6 +360,8 @@ public:
     void M_42AE50();              // 0x42AE50
     int Count_42AF40();           // 0x42AF40
     void M_42AF60(int arg);       // 0x42AF60
+    void M_42AEE0(int player);    // 0x42AEE0
+    void M_42AF90(int player);    // 0x42AF90
     void M_42D1D0();              // 0x42D1D0
     int M_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
     int M_42D490();               // 0x42D490 [mD]
@@ -362,7 +384,6 @@ public:
     void M_4266D0();              // 0x4266D0
     int M_42F680();               // 0x42F680 [mD]
     void M_433320();              // 0x433320
-    void M_433350();              // 0x433350 [mD]
     void M_42D5B0(unsigned int a1, int a2); // 0x42D5B0
     int M_42D610(unsigned int i); // 0x42D610
     int M_42B280(int id, int player);   // 0x42B280 drop GTD rows of id
@@ -377,12 +398,13 @@ public:
     void M_42D3F0(int seed);      // 0x42D3F0
     int M_42D440();               // 0x42D440 random seed
     int M_42D690(unsigned int i); // 0x42D690
-    void M_42F940(unsigned int i);// 0x42F940
     void M_42DE50();              // 0x42DE50 initialize the player list
     void M_42E2C0(char* name);    // 0x42E2C0
     void M_42EC50(int host, int a2); // 0x42EC50
     void M_42E3E0(int a1);        // 0x42E3E0 host a session
-    void M_42E650();              // 0x42E650 join a session
+    long M_42E650();              // 0x42E650 create DirectPlay
+    int M_42EB70();               // 0x42EB70 create own player
+    int M_42E1E0(char* name, char* given); // 0x42E1E0 session name
     int M_430890(int* out);       // 0x430890 first free +0x3860 record
     void M_430AF0(char* name);    // 0x430AF0
     void M_432430();              // 0x432430
@@ -411,7 +433,10 @@ public:
     int Cmp_42F620();             // 0x42F620 +0x10C8 > 6
     void Clear1E30_428C10();      // 0x428C10
     void Clear_42C270();          // 0x42C270 nine dwords at +0x13C0
-    void M_42C290();              // 0x42C290 +0x12D4 = 0x42D0D0()
+    int M_42C290();               // 0x42C290 +0x12D4 = 0x42D0D0()
+    int M_42C2A0();               // 0x42C2A0 unlink one level
+    void M_42D020(int level);     // 0x42D020
+    char* M_42D4B0();             // 0x42D4B0
     void Clear206C_431D90();      // 0x431D90
     int Get_42FB70(int* out);     // 0x42FB70 host options block / size
     int M_432040();               // 0x432040

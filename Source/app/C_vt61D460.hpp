@@ -66,4 +66,6 @@ public:
     int M_40D230(int p);
     int M_40D280(int p);
     int M_40D2D0(int p);
+    int M_40CBD0(int a1);
+    void Add_40CD50(int p, int kind, int d);
 };

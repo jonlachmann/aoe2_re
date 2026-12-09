@@ -88,3 +88,91 @@ void V406300::Start_406300(char a1)
     if (id >= 0 && unit_08->id_4c != id)
         unit_08->SetId_88(id, 0);
 }
+
+// 0x406380 — slot: state 1 is done; state 6 works the target at the unit's
+// rate (player +0x8C rate * master +0x104 * data +0x1C) and counts the gained
+// amount off +0x2C; an exhausted job with an empty unit calls unit slot +0x74.
+struct P406380 { char pad_00[0xa8]; float rate_a8; };
+class O406380 {
+public:
+    virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3();
+    virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7();
+    virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11();
+    virtual void o12(); virtual void o13(); virtual void o14(); virtual void o15();
+    virtual void o16(); virtual void o17(); virtual void o18(); virtual void o19();
+    virtual void o20(); virtual void o21(); virtual void o22(); virtual void o23();
+    virtual void o24(); virtual void o25(); virtual void o26(); virtual void o27();
+    virtual void o28(); virtual void o29();
+    virtual void V_78(short id, float amount, int a3);   // +0x78
+    char pad_04[0x8c - 4];
+    P406380* field_8c;            // +0x8C
+};
+struct M406380 { char pad_00[0x104]; float field_104; };
+class U406380 {
+public:
+    virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
+    virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
+    virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
+    virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
+    virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19();
+    virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();
+    virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
+    virtual void u28();
+    virtual void V_74();                                 // +0x74
+    virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33();
+    virtual void u34();
+    virtual void V_8C(float amount, int a2, int a3);     // +0x8C
+    int field_04;                 // +0x04
+    M406380* master_08;           // +0x08
+    O406380* owner_0c;            // +0x0C
+    char pad_10[0x44 - 0x10];
+    float field_44;               // +0x44
+};
+struct D406380 {
+    char pad_00[0x14];
+    short field_14;               // +0x14
+    char pad_16[0x1c - 0x16];
+    float field_1c;               // +0x1C
+    char pad_20[0x30 - 0x20];
+    short field_30;               // +0x30
+};
+class A406380 {
+public:
+    char pad_00[8];
+    U406380* unit_08;             // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[0x2c - 0xd];
+    float field_2c;               // +0x2C
+    D406380* field_30;            // +0x30
+    char pad_34[0x40 - 0x34];
+    float field_40;               // +0x40
+    char Update_406380();
+};
+MATCH_FUNC(0x406380)
+char A406380::Update_406380()
+{
+    switch (state_0c) {
+    case 1:
+        return 1;
+    case 6:
+        if (field_2c <= 0.0 && field_40 > 0.0) {
+            if (unit_08->field_44 > 0.0)
+                break;
+            unit_08->V_74();
+            return 0;
+        }
+        {
+            U406380* u = unit_08;
+            D406380* d = field_30;
+            float rate = u->owner_0c->field_8c->rate_a8 * u->master_08->field_104 * d->field_1c;
+            float before = u->field_44;
+            if (d->field_30 != 0)
+                u->owner_0c->V_78(d->field_14, rate, 0);
+            else
+                u->V_8C(rate, 1, 1);
+            field_2c -= unit_08->field_44 - before;
+        }
+        break;
+    }
+    return 0;
+}

@@ -30,7 +30,7 @@ public:
     C_vt61D380 list_f4;           // +0xF4 sentinel (links at +0x160/+0x164)
     int count_174;                // +0x174 second build-list length
     C_vt61D380 list_178;          // +0x178 second sentinel (links +0x1E4/+0x1E8)
-    char pad_1f8[0x2fc - 0x1f8];
+    char name_1f8[0x104];         // +0x1F8
     float off_2fc;                // +0x2FC
     float off_300;                // +0x300
     float off_304;                // +0x304
@@ -48,10 +48,15 @@ public:
     C_vt61D380* Find_40C8E0(int a1, int a2);
     int Take_40C770(C_vt61D380* key, int flag);
     int TakeAt_40C7F0(float x, float y, int flag);
+    int Save_40BD60(int fd);
+    int Load_40C240(char* name, int w, int h, float dx, float dy, float dz);
 };
 
 // Folded 4-byte getter / setter of +0x0C as the build-list bodies call them.
 class N40C770 { public: int Get_47DA00(); void Set_43A090(int v); };
+// Folded getters the save/load bodies call on build-list nodes.
+class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int Get_47DA00(); int Get_40A310(); };
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 
 // Unlink `n` and insert it right after the first list's head.
 MATCH_FUNC(0x40B370)
@@ -289,5 +294,189 @@ T_40B6B0::T_40B6B0(int a1, int a2)
     list_f4.next_6c = &list_f4;
     list_f4.prev_70 = &list_f4;
     strcpy(name_1f8, (char*)ADDR(0x662be0));
+}
+
+// 0x40BCE0 — dtor: drop both build lists, then the sentinels and the base.
+class B40BCE0 {
+public:
+    virtual void V0();
+    ~B40BCE0();                   // 0x4114F0
+    char pad_04[0xf0 - 4];
+};
+class T_40BCE0 : public B40BCE0 {
+public:
+    int field_f0;                 // +0xF0
+    N40B6B0 list_f4;              // +0xF4
+    int field_174;                // +0x174
+    N40B6B0 list_178;             // +0x178
+
+    ~T_40BCE0();
+    void Clear_40C9D0();
+    void Clear_40CA20();
+};
+MATCH_FUNC(0x40BCE0)
+T_40BCE0::~T_40BCE0()
+{
+    if (field_f0 > 0)
+        Clear_40C9D0();
+    Clear_40CA20();
+}
+
+// 0x40BD60 — save: count, name, origin/size, then both build lists node by node.
+MATCH_FUNC(0x40BD60)
+int C_vt61D384::Save_40BD60(int fd)
+{
+    char buf[0x104];
+    int iv;
+    int jv;
+    C_vt61D380* n;
+    sub_4BEBD0(fd, &count_f0, 4);
+    strcpy(buf, name_1f8);
+    iv = strlen(buf);
+    sub_4BEBD0(fd, &iv, 4);
+    sub_4BEBD0(fd, buf, strlen(buf));
+    sub_4BEBD0(fd, &off_2fc, 4);
+    sub_4BEBD0(fd, &off_300, 4);
+    sub_4BEBD0(fd, &off_304, 4);
+    sub_4BEBD0(fd, &width_308, 4);
+    sub_4BEBD0(fd, &height_30c, 4);
+    for (n = list_f4.next_6c; n != &list_f4 && n; n = n->next_6c) {
+        float fv;
+        strcpy(buf, n->Name_40A0D0());
+        iv = strlen(buf);
+        sub_4BEBD0(fd, &iv, 4);
+        sub_4BEBD0(fd, buf, iv);
+        iv = ((N40BD60*)n)->Get_48F970();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = ((N40BD60*)n)->Get_47D9F0();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = ((N40BD60*)n)->Get_47DA00();
+        sub_4BEBD0(fd, &iv, 4);
+        fv = n->Get_40A0E0();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A0F0();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A100();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A110();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A120();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A130();
+        sub_4BEBD0(fd, &fv, 4);
+        jv = n->Get_40A140();
+        sub_4BEBD0(fd, &jv, 4);
+        jv = ((N40BD60*)n)->Get_40A310();
+        sub_4BEBD0(fd, &jv, 4);
+        jv = n->Get_40B630();
+        sub_4BEBD0(fd, &jv, 4);
+        iv = n->Get_40B640();
+        sub_4BEBD0(fd, &iv, 4);
+    }
+    sub_4BEBD0(fd, &count_174, 4);
+    for (n = list_178.next_6c; n != &list_178 && n; n = n->next_6c) {
+        float fv;
+        strcpy(buf, n->Name_40A0D0());
+        iv = strlen(buf);
+        sub_4BEBD0(fd, &iv, 4);
+        sub_4BEBD0(fd, buf, iv);
+        iv = ((N40BD60*)n)->Get_48F970();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = ((N40BD60*)n)->Get_47D9F0();
+        sub_4BEBD0(fd, &iv, 4);
+        iv = ((N40BD60*)n)->Get_47DA00();
+        sub_4BEBD0(fd, &iv, 4);
+        fv = n->Get_40A0E0();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A0F0();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A100();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A110();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A120();
+        sub_4BEBD0(fd, &fv, 4);
+        fv = n->Get_40A130();
+        sub_4BEBD0(fd, &fv, 4);
+        jv = n->Get_40A140();
+        sub_4BEBD0(fd, &jv, 4);
+        jv = ((N40BD60*)n)->Get_40A310();
+        sub_4BEBD0(fd, &jv, 4);
+        jv = n->Get_40B630();
+        sub_4BEBD0(fd, &jv, 4);
+        iv = n->Get_40B640();
+        sub_4BEBD0(fd, &iv, 4);
+    }
+    return 1;
+}
+
+// 0x40C240 — load a construction plan text file: reset origin/size, drop both
+// lists, then add one first-list node per "%f %f %f %f %f %f %d %s" line that
+// isn't a "//" comment and isn't at a known position; .tmp plans get deleted.
+class N40C240 {
+public:
+    N40C240(float x, float y, float z, float a4, float a5, float a6, int a7, char* name);   // 0x40B540
+    char pad_00[0x80];
+};
+typedef void (__cdecl* FnLog_40C240)(C_vt61D384* m, char* fmt, char* a);
+typedef void (__cdecl* FnLog2_40C240)(C_vt61D384* m, char* fmt);
+extern "C" void __cdecl Log_40C240(C_vt61D384* m, char* fmt, ...);   // 0x411630
+extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);       // strncpy
+extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a);     // sprintf
+extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);          // fopen
+extern "C" char* __cdecl sub_5FCD8A(char* buf, int n, void* f);       // fgets
+extern "C" int __cdecl sub_5FCD56(char* s, char* fmt, ...);           // sscanf
+typedef int (__cdecl* FnScan2_40C240)(char* s, char* fmt, char* a, char* b);
+typedef int (__cdecl* FnScan8_40C240)(char* s, char* fmt, float* a, float* b, float* c,
+                                      float* d, float* e, float* f, int* g, char* h);
+extern "C" int __cdecl sub_5FCD00(void* f);                           // fclose
+extern "C" char* __cdecl sub_5FCC80(char* s, char* sub);              // strstr
+extern "C" int __cdecl sub_5FCC68(char* path);                        // remove
+MATCH_FUNC(0x40C240)
+int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float dz)
+{
+    Shift_40C530(w, h, dx, dy, dz);
+    if (count_f0 > 0)
+        Clear_40C9D0();
+    Clear_40CA20();
+    sub_5FCB40(name_1f8, name, 0x3f);
+    if (strcmp(name_1f8, (char*)0x64d2e4) != 0 && name_1f8[0] != 0) {
+        char c2, c1;
+        float y, x, z;
+        int d;
+        float a4, a5, a6;
+        char nm[64];
+        char line[0x100];
+        ((FnLog_40C240)Log_40C240)(this, (char*)0x64d2bc, name);
+        sub_5FCE14(line, (char*)0x64d2b8, name_1f8);
+        void* f = sub_5FCE01(line, (char*)0x64d2b4);
+        if (f == 0)
+            return 0;
+        while (sub_5FCD8A(line, 0x100, f)) {
+            ((FnScan2_40C240)sub_5FCD56)(line, (char*)0x64d2ac, &c1, &c2);
+            if (c1 == '/' && c2 == '/')
+                continue;
+            ((FnScan8_40C240)sub_5FCD56)(line, (char*)0x64d290, &x, &y, &z, &a4, &a5, &a6, &d, nm);
+            x += off_2fc;
+            y += off_300;
+            z += off_304;
+            if (Find_40C8E0(*(int*)&x, *(int*)&y) == 0) {
+                C_vt61D380* p = (C_vt61D380*)new N40C240(x, y, z, a4, a5, a6, d, nm);
+                p->next_6c = &list_f4;
+                p->prev_70 = list_f4.prev_70;
+                p->prev_70->next_6c = p;
+                list_f4.prev_70 = p;
+                count_f0++;
+            }
+        }
+        sub_5FCD00(f);
+        if (sub_5FCC80(name_1f8, (char*)0x64d288))
+            sub_5FCC68(name_1f8);
+    } else {
+        if (name_1f8[0] == 0)
+            strcpy(name_1f8, (char*)0x64d280);
+        ((FnLog2_40C240)Log_40C240)(this, (char*)0x64d258);
+    }
+    return 1;
 }
 #endif

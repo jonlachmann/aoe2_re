@@ -113,6 +113,7 @@ public:
     C_vt61D5A8_World* world_f0;   // +0xf0
     C_vt61D5A8_List ids;          // +0xf4
 
+    int Save_410BA0(int fd);      // 0x410BA0
     int Count_410E10(int player);
     C_vt61D5A8_Obj* Get_410F20(int id);
     int M_410CC0(int a);          // 0x410CC0

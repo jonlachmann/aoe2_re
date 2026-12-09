@@ -127,6 +127,52 @@ void C_vt61CAB4::Clear_4058C0()
         this->Hook_405FD0();
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4058E0 — slot +0x04: load one action of the saved type (each class's
+// (fd, owner) load ctor), 0 for unknown types.
+#define LOADCLS(n, sz) class L##n { public: L##n(int fd, int owner); char pad_[sz]; };
+LOADCLS(407360, 0x44)   // type 1
+LOADCLS(4039B0, 0x40)   // type 4
+LOADCLS(403CF0, 0x54)   // type 5
+LOADCLS(406460, 0x60)   // type 8
+LOADCLS(401000, 0x68)   // type 9
+LOADCLS(402990, 0x40)   // type 10
+LOADCLS(405680, 0x40)   // type 13
+LOADCLS(406230, 0x44)   // type 0x15
+#undef LOADCLS
+class F4058E0 {
+public:
+    void* vtbl_00;
+    int owner_04;                 // +0x04
+    char* Make_4058E0(int fd, short type);
+};
+MATCH_FUNC(0x4058E0)
+char* F4058E0::Make_4058E0(int fd, short type)
+{
+    switch (type) {
+    case 9:
+        return (char*)new L401000(fd, owner_04);
+    case 10:
+        return (char*)new L402990(fd, owner_04);
+    case 4:
+        return (char*)new L4039B0(fd, owner_04);
+    case 5:
+        return (char*)new L403CF0(fd, owner_04);
+    case 8:
+        return (char*)new L406460(fd, owner_04);
+    case 1:
+        return (char*)new L407360(fd, owner_04);
+    case 0x15:
+        return (char*)new L406230(fd, owner_04);
+    case 13:
+        return (char*)new L405680(fd, owner_04);
+    case 2:
+        return 0;
+    }
+    return 0;
+}
+#endif
+
 #define G ((TGame405B70*)this->field_04)
 // Base object factory; 0x545850 Make_545850 falls back here.
 MATCH_FUNC(0x405B70)

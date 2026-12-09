@@ -24,8 +24,8 @@ public:
     virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_015();  // slot +0x03C: sub_40AB40 [lifted]
-    virtual void slot_016();  // slot +0x040: sub_40B060 [lifted]
+    virtual void slot_015();  // slot +0x03C: sub_40AB40 [matched] — Source/app/C_vt61D328.cpp
+    virtual void slot_016();  // slot +0x040: sub_40B060 [matched] — Source/app/C_vt61D328.cpp
     virtual void slot_017();  // slot +0x044: sub_40B3E0 [matched] — Source/app/C_vt61D328.cpp
     void method_000();  // sub_40AAA0 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D328.cpp
     void method_001();  // sub_40B440 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D328.cpp

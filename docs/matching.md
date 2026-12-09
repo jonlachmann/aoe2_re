@@ -372,3 +372,22 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
 - **permute.py caveats**: re-check its best variant in the real TU (its score scale differs from
   match.py's line count); `--types`/`--loose` often propose semantics-changing edits; it may move an
   address-taken local's read across the call that fills it — reject those.
+
+### Lessons from batch 33 (app + game module sweep)
+- **Frame-slot ties in save functions**: slot order follows use counts; block-scope one of two tied
+  locals (a `float fv` declared inside each loop) to lower its count (40BD60).
+- **Cross-jumped tails come from structured code**: repeat the same call in each if/else arm and VC6
+  tail-merges like the original; goto-based shared tails don't (4090D0). Likewise two arms each doing
+  `p = A/B; if (p) f(p);` beat a ternary plus one call (435EB0).
+- **Late `push edi` on one path**: put the success block in an inline helper (4159D0, 415A70).
+- **Indexed-pointer stores block hoisting**: `int* p = &field_08; p[0..4] = -1;` keeps a later field
+  load below them (41EB60). Conversely `arr[field] = x` forces a reload of `field` for a later
+  `arr2[field]`; a constant index lets VC6 fold it (42E730).
+- **Read a field into a local after a call** to reproduce the original's reload (416AC0).
+- **EH ctors**: callees must have C++ linkage (`extern "C"` dropped 40CAF0's frame); load-ctor dtors match
+  with a local base class with a virtual method, so the compiler stores the vptr itself.
+- **Equal-pointer compares follow source order**: `int p = Find(); if (Get() == p)` (4206A0).
+- **`t = a ? a : b`** gives `mov ecx,[a]; test; mov edi,ecx; jne`; `t = a; if (!t) t = b;` doesn't (436240).
+- **Increment-before-store copy loops**: `while ((c = s[i]) != ',') { i++; buf[n++] = c; }` (42E120).
+- **Loop rotation**: `int cur = n; while (cur > lim) { cur = f(); ... }` tests `n` on entry, `cur` at the bottom (42D020).
+- Comm-object row loops to 0x6D98/0x2EF8 are `unsigned i <= 501` (502 rows).

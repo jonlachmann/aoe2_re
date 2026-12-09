@@ -45,6 +45,185 @@ void C_cluster_423AC0::M_423AC0()
     field_524 = 0;
 }
 
+// 0x423AE0 — write the recording header: patch the old tail offset, then
+// version, the +0x524 flag, the player, a game value, the +0x18 byte and the
+// sizes of the two scenario files (0; -1 on a short write).
+struct FindData_423AE0 {
+    int attrs;                    // +0x00
+    int times[6];                 // +0x04
+    unsigned size_hi;             // +0x1C
+    unsigned size_lo;             // +0x20
+    char rest[0x140 - 0x24];
+};
+extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, FindData_423AE0* data);
+extern "C" __declspec(dllimport) int __stdcall FindClose(void* h);
+extern char g_61E1E0[];
+extern char* g_772778;
+extern char g_64DB34[];
+MATCH_FUNC(0x423AE0)
+int C_cluster_423AC0::M_423AE0()
+{
+    int player;
+    int value;
+    FindData_423AE0 fd;
+    int zero;
+    sub_5FDFB5(field_8, 0, 2);
+    int pos = sub_5FDFA4(field_8);
+    sub_5FDFB5(field_8, 0, 0);
+    zero = 0;
+    sub_5FE04F(field_8, &zero, 4);
+    field_544 = pos;
+    sub_5FDFB5(field_8, pos, 0);
+    if (sub_5FE04F(field_8, g_61E1E0, 4) <= 0) {
+        M_4241B0();
+        return -1;
+    }
+    field_524 = g_6645c4->Get9AA_4217C0() != 0;
+    if (sub_5FE04F(field_8, &field_524, 4) <= 0) {
+        M_4241B0();
+        return -1;
+    }
+    C_vt62D238* w = g_6645c4->field_41c;
+    player = w ? w->curr_player_94 : 0;
+    field_534 = player;
+    if (sub_5FE04F(field_8, &player, 4) <= 0) {
+        M_4241B0();
+        return -1;
+    }
+    value = g_6645c4->Get_5BAD50();
+    if (sub_5FE04F(field_8, &value, 4) <= 0) {
+        M_4241B0();
+        return -1;
+    }
+    field_14 = 0;
+    field_18 = (unsigned char)g_6645c4->M_422180((int)g_64DB34);
+    if (sub_5FE04F(field_8, &field_18, 4) <= 0)
+        return -1;
+    field_c = 500;
+    field_10 = 500;
+    void* h = FindFirstFileA(g_772778, &fd);
+    if (h != (void*)-1) {
+        if (sub_5FE04F(field_8, &fd.size_lo, 4) <= 0) {
+            FindClose(h);
+            return -1;
+        }
+        if (sub_5FE04F(field_8, &fd.size_hi, 4) <= 0) {
+            FindClose(h);
+            return -1;
+        }
+        FindClose(h);
+    }
+    char* name = (char*)g_6645c4->field_24 + 0x1f8;
+    void* h2 = FindFirstFileA(name, &fd);
+    if (h2 != (void*)-1) {
+        if (sub_5FE04F(field_8, &fd.size_lo, 4) <= 0) {
+            FindClose(h2);
+            return -1;
+        }
+        if (sub_5FE04F(field_8, &fd.size_hi, 4) <= 0) {
+            FindClose(h2);
+            return -1;
+        }
+        FindClose(h2);
+    }
+    return 1;
+}
+
+// 0x423D70 — read the recording header back (inverse of 0x423AE0); 5 when
+// a scenario file's size differs and 0x422180 does not accept it, -1 on a
+// short read, else 1.
+extern char g_64DB60[];
+extern char g_64DB50[];
+extern char g_64DB40[];
+MATCH_FUNC(0x423D70)
+int C_cluster_423AC0::M_423D70()
+{
+    int tail;
+    int mode;
+    int player;
+    FindData_423AE0 saved;
+    FindData_423AE0 fd;
+    int changed = 0;
+    field_538 = 0;
+    sub_5FDFB5(field_8, 0, 0);
+    tail = 0;
+    sub_5FDADE(field_8, &tail, 4);
+    if (tail == 0)
+        return -1;
+    sub_5FDFB5(field_8, tail, 0);
+    if (sub_5FDADE(field_8, &field_10, 4) <= 0)
+        return -1;
+    if (sub_5FDADE(field_8, &field_524, 4) <= 0)
+        return -1;
+    if (g_6645c4->M_422180((int)g_64DB60))
+        field_538 = 1;
+    if (sub_5FDADE(field_8, &player, 4) <= 0) {
+        M_4241B0();
+        return -1;
+    }
+    field_534 = player;
+    if (sub_5FDADE(field_8, &mode, 4) <= 0) {
+        M_4241B0();
+        return -1;
+    }
+    field_540 = mode;
+    field_14 = 0;
+    if (sub_5FDADE(field_8, &field_18, 4) <= 0)
+        return -1;
+    void* h = FindFirstFileA(g_772778, &fd);
+    if (h != (void*)-1) {
+        if (sub_5FDADE(field_8, &saved.size_lo, 4) <= 0) {
+            FindClose(h);
+            return -1;
+        }
+        if (fd.size_lo != saved.size_lo)
+            changed = 1;
+        if (sub_5FDADE(field_8, &saved.size_hi, 4) <= 0) {
+            FindClose(h);
+            return -1;
+        }
+        if (fd.size_hi != saved.size_hi)
+            changed = 1;
+        FindClose(h);
+        if (changed && !g_6645c4->M_422180((int)g_64DB50))
+            return 5;
+    }
+    char* name = (char*)g_6645c4->field_24 + 0x1f8;
+    h = FindFirstFileA(name, &fd);
+    if (h != (void*)-1) {
+        if (sub_5FDADE(field_8, &saved.size_lo, 4) <= 0) {
+            FindClose(h);
+            return -1;
+        }
+        if (fd.size_lo != saved.size_lo)
+            changed = 1;
+        if (sub_5FDADE(field_8, &saved.size_hi, 4) <= 0) {
+            FindClose(h);
+            return -1;
+        }
+        if (fd.size_hi != saved.size_hi)
+            changed = 1;
+        FindClose(h);
+        if (changed && !g_6645c4->M_422180((int)g_64DB50))
+            return 5;
+    }
+    field_c = field_10;
+    if (field_524 == 2) {
+        field_524 = 1;
+        if (!g_6645c4->M_422180((int)g_64DB40))
+            field_538 = 1;
+        if (sub_5FDADE(field_8, &field_c, 4) <= 0)
+            return -1;
+    } else if (field_524 == 3) {
+        field_524 = 0;
+        if (!g_6645c4->M_422180((int)g_64DB40))
+            field_538 = 1;
+        if (sub_5FDADE(field_8, &field_c, 4) <= 0)
+            return -1;
+    }
+    return 1;
+}
+
 // 0x4240E0 — close both streams and the +0x1C log file.
 MATCH_FUNC(0x4240E0)
 void C_cluster_423AC0::M_4240E0()
@@ -106,6 +285,35 @@ void __cdecl Log_424200(C_cluster_423AC0* s, const char* fmt, ...)
         sub_5FE04F(s->field_1c, s->buf_20, n);
         sub_5FE314(s->field_1c);
     }
+}
+
+// 0x424240 — open `name` for playback (O_RDONLY|O_BINARY), read the header
+// (0x423D70), keep the name at +0x420, enter mode 2 and log it.
+extern char g_64DB6C[];
+MATCH_FUNC(0x424240)
+int C_cluster_423AC0::M_424240(char* name)
+{
+    if (field_0 > 0 || field_4 > 0)
+    {
+        this->M_4241B0();
+        this->M_4242F0();
+    }
+    field_8 = sub_5FDCD4(name, 0x8000, 0x180);
+    if (field_8 == -1)
+    {
+        this->M_4242F0();
+        return -1;
+    }
+    int r = this->M_423D70();
+    if (r != 1)
+    {
+        this->M_4242F0();
+        return r;
+    }
+    strcpy(text_420, name);
+    field_4 = 2;
+    Log_424200(this, g_64DB6C);
+    return 1;
 }
 
 MATCH_FUNC(0x4242F0)

@@ -35,8 +35,8 @@ public:
     virtual void slot_023();  // slot +0x05C: sub_415870 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_024();  // slot +0x060: sub_415920 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_025();  // slot +0x064: sub_415B10 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_026();  // slot +0x068: sub_4159D0 [wip] — Source/app/C_vt61D890.cpp
-    virtual void slot_027();  // slot +0x06C: sub_415A70 [wip] — Source/app/C_vt61D890.cpp
+    virtual void slot_026();  // slot +0x068: sub_4159D0 [matched] — Source/app/C_vt61D890.cpp
+    virtual void slot_027();  // slot +0x06C: sub_415A70 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_028();  // slot +0x070: sub_415BB0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_029();  // slot +0x074: sub_415C50 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_030();  // slot +0x078: sub_415CF0 [matched] — Source/app/C_vt61D890.cpp
@@ -47,10 +47,10 @@ public:
     virtual void slot_035();  // slot +0x08C: sub_416090 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_036();  // slot +0x090: sub_416000 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_037();  // slot +0x094: sub_415F70 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_038();  // slot +0x098: sub_416100 [lifted]
+    virtual void slot_038();  // slot +0x098: sub_416100 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_039();  // slot +0x09C: sub_416360 [lifted]
     virtual void slot_040();  // slot +0x0A0: sub_416610 [lifted]
-    virtual void slot_041();  // slot +0x0A4: sub_416AC0 [wip] — Source/app/C_vt61D890.cpp
+    virtual void slot_041();  // slot +0x0A4: sub_416AC0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_042();  // slot +0x0A8: sub_416B60 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_043();  // slot +0x0AC: sub_416BE0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_044();  // slot +0x0B0: sub_416C40 [matched] — Source/app/C_vt61D890.cpp

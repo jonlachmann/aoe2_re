@@ -508,6 +508,161 @@ void T_402EC0::M_402EC0(char a1)
 }
 #endif
 #ifndef MATCHED_NATIVE
+// 0x403250 — type-3 action update: drop a vanished/finished/hostile target
+// (state 0xB), then per state: 11 waits for the approach, 4 checks range and
+// completes through 0x403490, 2 counts the +0x2C delay down, 13 notifies.
+// WIP: only block placement differs: VC6 merges the inner case-3 and the
+// out-of-range "SetState(2); return 0" tails into the later copy (after case
+// 1/2); the original keeps case 3's copy and jumps back to it. goto, if/else
+// polarity and permute.py (68) don't move it.
+class Wd403250 { public: char pad_00[0xa8]; float rate_a8; void* Get_5EA420(int id); };
+class Ow403250 {
+public:
+    virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3();
+    virtual void o4(); virtual void o5(); virtual void o6();
+    virtual int V_1C(int player);         // +0x1C
+    char pad_04[0x8c - 4];
+    Wd403250* world_8c;           // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+};
+struct M403250 { char pad_00[0x30]; unsigned char field_30; };
+struct G403250 { int field_0; int count_4; };
+class Tg403250 {
+public:
+    char pad_00[8];
+    M403250* master_08;           // +0x08
+    Ow403250* owner_0c;           // +0x0C
+    char pad_10[0x24 - 0x10];
+    G403250* field_24;            // +0x24
+    char pad_28[0x48 - 0x28];
+    unsigned char field_48;       // +0x48
+    char M_52AD50();
+};
+#define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
+    virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
+class Un403250 {
+public:
+    V8(u, 0) V8(u, 1) V8(u, 2) V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6) V8(u, 7)
+    V8(u, 8) V8(u, 9) V8(u, 10)
+    virtual void ub_0(); virtual void ub_1(); virtual void ub_2(); virtual void ub_3();
+    virtual void Notify_170(int a, int b, int msg, int c, int d, int e);   // +0x170
+    int id_04;                    // +0x04
+    char pad_08[4];
+    Ow403250* owner_0c;           // +0x0C
+    float Dist_52B460(Tg403250* t);
+};
+#undef V8
+class L403250 {
+public:
+    virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3();
+    virtual unsigned char Poll_10();      // +0x10
+};
+struct D403250 { char pad_00[0x24]; float range_24; };
+class A403250 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20();
+    virtual void V_54(int a);                    // +0x54
+    virtual void V_58(Tg403250* t);              // +0x58
+    virtual void SetState_5C(unsigned char st);  // +0x5C
+    char pad_04[4];
+    Un403250* unit_08;            // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    Tg403250* target_10;          // +0x10
+    char pad_14[0x18 - 0x14];
+    int target_id_18;             // +0x18
+    int field_1c;                 // +0x1C
+    char pad_20[0x2c - 0x20];
+    float delay_2c;               // +0x2C
+    D403250* field_30;            // +0x30
+    L403250* list_34;             // +0x34
+    char pad_38[0x40 - 0x38];
+    int field_40;                 // +0x40
+    int M_403490();
+    char Update_403250();
+};
+WIP_FUNC(0x403250)
+char A403250::Update_403250()
+{
+    if ((target_id_18 != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(target_id_18)) ||
+        (target_10 && target_10->field_48 >= 3) ||
+        (target_10 && !unit_08->owner_0c->V_1C(target_10->owner_0c->id_9c) &&
+         target_10->owner_0c->id_9c != 0)) {
+        V_54(0);
+        SetState_5C(0xb);
+    }
+    if (field_1c != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(field_1c))
+        V_58(0);
+    if (target_10 && target_10->field_24 &&
+        target_10->master_08->field_30 <= target_10->field_24->count_4) {
+        V_54(0);
+        SetState_5C(0xb);
+    }
+    switch (state_0c) {
+    case 11: {
+        unsigned char r = list_34->Poll_10();
+        if (r > 0 && r <= 3) {
+            SetState_5C(1);
+            return 0;
+        }
+        break;
+    }
+    case 4:
+        if (target_10 && !target_10->M_52AD50()) {
+            switch (list_34->Poll_10()) {
+            case 4:
+            case 5:
+                V_54(0);
+                SetState_5C(0xb);
+                break;
+            case 3:
+                if (field_40 == 1) {
+                    field_40 = 0;
+                    SetState_5C(4);
+                    return 0;
+                }
+                SetState_5C(2);
+                return 0;
+            case 1:
+            case 2:
+                if (unit_08->Dist_52B460(target_10) <= field_30->range_24) {
+                    if (M_403490()) {
+                        SetState_5C(1);
+                        return 0;
+                    }
+                    SetState_5C(2);
+                    return 0;
+                }
+                SetState_5C(2);
+                return 0;
+            }
+        } else {
+            V_54(0);
+            SetState_5C(0xb);
+        }
+        break;
+    case 2:
+        delay_2c -= unit_08->owner_0c->world_8c->rate_a8;
+        if (delay_2c > 0.0f)
+            break;
+        SetState_5C(4);
+        return 0;
+    case 1:
+        return 1;
+    case 13:
+        unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x269, 0, 0);
+        return 3;
+    }
+    return 0;
+}
+#endif
+#ifndef MATCHED_NATIVE
 // 0x403490 — type-3 action (gather/attack-object) completion step: a
 // villager carrying a stockpile resource drops its rounded load on the owner,
 // a depleted 0x50 target ends the action (message 0xBEB), otherwise the
