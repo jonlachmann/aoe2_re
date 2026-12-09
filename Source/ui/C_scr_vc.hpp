@@ -21,4 +21,5 @@ public:
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
     void Draw_51E5D0();                                          // slot +0x30
     int Notify_51E690(C_vt621F6C* who, int code, int a3, int a4); // slot +0xC4
+    C_scr_vc* D_51E500(int flags);   // 0x51E500 scalar deleting dtor
 };

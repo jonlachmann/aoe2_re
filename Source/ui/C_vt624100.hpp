@@ -13,4 +13,5 @@ public:
     C_vt621F6C* field_7e8;        // +0x7E8 aftermath text
     C_vt621F6C* field_7ec;        // +0x7EC its scroll bar
     C_vt621F6C* field_7f0;        // +0x7F0 continue button
+    C_vt624100* D_4D3E50(int flags);   // 0x4D3E50 scalar deleting dtor
 };

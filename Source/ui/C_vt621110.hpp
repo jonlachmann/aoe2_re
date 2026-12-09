@@ -96,4 +96,5 @@ public:
                                char check_visible, char check_terrain, int unused6,
                                char use_alt_radius, char ignore_height, char check_objects,
                                S47A080Obj* skip, int unused11);
+    C_vt621110* D_4772D0(int flags);   // 0x4772D0 scalar deleting dtor (slot 0)
 };

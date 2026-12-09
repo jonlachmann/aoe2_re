@@ -4,14 +4,6 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td56cb50 {
-public:
-    void Other_56cb50();
-};
-class Sd56CB30 {
-public:
-    Sd56CB30* D_56CB30(int flags);
-};
 // 0x56C630 — constructor: every strategic number -1, then the defaults.
 MATCH_FUNC(0x56C630)
 C_vt629B70* C_vt629B70::Init_56C630()
@@ -204,9 +196,9 @@ C_vt629B70* C_vt629B70::Init_56C630()
 }
 
 MATCH_FUNC(0x56CB30)
-Sd56CB30* Sd56CB30::D_56CB30(int flags)
+C_vt629B70* C_vt629B70::D_56CB30(int flags)
 {
-    ((Td56cb50*)this)->Other_56cb50();
+    SetVt_56CB50();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

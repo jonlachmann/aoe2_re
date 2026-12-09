@@ -435,6 +435,7 @@ public:
     float Get50_4AECC0(int i);
     int ViewX_5A5B10();           // body in sim/free_sim.cpp
     int ViewY_5A5B50();
+    C_vt622368* D_4AA5E0(int flags);   // 0x4AA5E0 scalar deleting dtor
 };
 
 // Own-vtable view for the slot calls (no real vptr in the layout).

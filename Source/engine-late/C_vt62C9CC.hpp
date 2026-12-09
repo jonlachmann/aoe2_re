@@ -41,6 +41,9 @@ public:
     char Get_5E68D0();
     void M_5E4380(int arg);
     void M_5E3BE0(int a, int b, int c, int d);
+    C_vt62C9CC* D_5C8770(int flags);   // 0x5C8770 scalar deleting dtor
+    int Set_5CF950(int x, int y);
+    int Get_5CF980(int index);
 };
 
 // The real 0x62C9CC class is the derived (tribe) game world: its vtable

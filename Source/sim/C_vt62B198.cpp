@@ -59,18 +59,10 @@ void* C_vt62B198::Vt_598A20(int a1, int a2, int a3, int a4)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td598350 {
-public:
-    void Other_598350();
-};
-class Sd597A20 {
-public:
-    Sd597A20* D_597A20(int flags);
-};
 MATCH_FUNC(0x597A20)
-Sd597A20* Sd597A20::D_597A20(int flags)
+C_vt62B198* C_vt62B198::D_597A20(int flags)
 {
-    ((Td598350*)this)->Other_598350();
+    Init_598350();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

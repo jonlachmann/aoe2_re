@@ -11,12 +11,8 @@ class Td4a03b0 {
 public:
     void Other_4a03b0();
 };
-class Sd4A0250 {
-public:
-    Sd4A0250* D_4A0250(int flags);
-};
 MATCH_FUNC(0x4A0250)
-Sd4A0250* Sd4A0250::D_4A0250(int flags)
+C_vt621F6C* C_vt621F6C::D_4A0250(int flags)
 {
     ((Td4a03b0*)this)->Other_4a03b0();
     if (flags & 1)
@@ -507,12 +503,8 @@ class Td4a2c00 {
 public:
     void Other_4a2c00();
 };
-class Sd4A23C0 {
-public:
-    Sd4A23C0* D_4A23C0(int flags);
-};
 MATCH_FUNC(0x4A23C0)
-Sd4A23C0* Sd4A23C0::D_4A23C0(int flags)
+C_vt622060* C_vt622060::D_4A23C0(int flags)
 {
     ((Td4a2c00*)this)->Other_4a2c00();
     if (flags & 1)

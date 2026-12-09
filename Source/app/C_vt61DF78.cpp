@@ -129,9 +129,8 @@ char* C_vt61DF78::slot09_41C920(int id, char* buf, int len)
 
 // 0x41C970 — message text: kind 2 is a string id, kind 1 maps an error code
 // (1..23) to its string id; unknown ones leave an empty buffer.
-class C_vt61DF78_41C970 : public C_vt61DF78 { public: char* M_41C970(int kind, int id, int a3, char* buf, int len); };
 MATCH_FUNC(0x41C970)
-char* C_vt61DF78_41C970::M_41C970(int kind, int id, int a3, char* buf, int len)
+char* C_vt61DF78::M_41C970(int kind, int id, int a3, char* buf, int len)
 {
     buf[0] = 0;
     switch (kind) {
@@ -185,9 +184,8 @@ public:
     virtual void s12(); virtual void s13();
     virtual void* Load_38(int fd);
 };
-class C_vt61DF78_41CC10 : public C_vt61DF78 { public: void* M_41CC10(char* name, int a2); };
 MATCH_FUNC(0x41CC10)
-void* C_vt61DF78_41CC10::M_41CC10(char* name, int a2)
+void* C_vt61DF78::M_41CC10(char* name, int a2)
 {
     int ver;
     char path[300];
@@ -220,9 +218,8 @@ public:
     virtual void Save_08(int fd);
 };
 struct W41CCC0 { char pad_00[0x6c]; int field_6c; };
-class C_vt61DF78_41CCC0 : public C_vt61DF78 { public: void Save_41CCC0(int fd); };
 MATCH_FUNC(0x41CCC0)
-void C_vt61DF78_41CCC0::Save_41CCC0(int fd)
+void C_vt61DF78::Save_41CCC0(int fd)
 {
     T41CCC0Obj* o = (T41CCC0Obj*)slot_013(((W41CCC0*)field_41c)->field_6c);
     if (o)
@@ -242,24 +239,18 @@ void C_vt61DF78_41CCC0::Save_41CCC0(int fd)
 class T4CD320 { public: char pad_00[0x14]; T4CD320(int a1); };
 class T4CD260 { public: char pad_00[0x14]; T4CD260(int a1); };
 class T4CD5C0 { public: char pad_00[0x19f4]; T4CD5C0(int a1, int a2); };
-class F41CD20 {
-public:
-    T4CD320* Make_41CD20(int a1);
-    T4CD260* Make_41CD80(int a1);
-    T4CD5C0* Make_41CDE0(int a1);
-};
 MATCH_FUNC(0x41CD20)
-T4CD320* F41CD20::Make_41CD20(int a1)
+T4CD320* C_vt61DF78::Make_41CD20(int a1)
 {
     return new T4CD320(a1);
 }
 MATCH_FUNC(0x41CD80)
-T4CD260* F41CD20::Make_41CD80(int a1)
+T4CD260* C_vt61DF78::Make_41CD80(int a1)
 {
     return new T4CD260(a1);
 }
 MATCH_FUNC(0x41CDE0)
-T4CD5C0* F41CD20::Make_41CDE0(int a1)
+T4CD5C0* C_vt61DF78::Make_41CDE0(int a1)
 {
     return new T4CD5C0(a1, 0);
 }
@@ -297,14 +288,8 @@ void C_vt61DF78::M_41CE70(int v)
 // 0x41CE90 / 0x41CED0 / 0x41CF10 — more +0x1C profile-list wrappers: set the
 // name of profile a1 (restoring the current index), read the three indices,
 // and select a1/a2/a3 in turn (all three must succeed).
-class C_vt61DF78_41CE90 : public C_vt61DF78 {
-public:
-    void M_41CE90(int idx, char* name);
-    void M_41CED0(int* a, int* b, int* c);
-    char M_41CF10(int a1, int a2, int a3);
-};
 MATCH_FUNC(0x41CE90)
-void C_vt61DF78_41CE90::M_41CE90(int idx, char* name)
+void C_vt61DF78::M_41CE90(int idx, char* name)
 {
     if (field_1C)
     {
@@ -315,14 +300,14 @@ void C_vt61DF78_41CE90::M_41CE90(int idx, char* name)
     }
 }
 MATCH_FUNC(0x41CED0)
-void C_vt61DF78_41CE90::M_41CED0(int* a, int* b, int* c)
+void C_vt61DF78::M_41CED0(int* a, int* b, int* c)
 {
     *a = ((T464FD0*)field_1C)->M_464F70();
     *b = ((T5BFBF0*)field_1C)->Other_5BFBF0();
     *c = ((T464FD0*)field_1C)->M_464F50();
 }
 MATCH_FUNC(0x41CF10)
-char C_vt61DF78_41CE90::M_41CF10(int a1, int a2, int a3)
+char C_vt61DF78::M_41CF10(int a1, int a2, int a3)
 {
     if (((T464FD0*)field_1C)->M_464DB0(a1) && ((T464FD0*)field_1C)->Set_464D90(a2) &&
         ((T464FD0*)field_1C)->M_464DE0(a3, 1))
@@ -528,21 +513,8 @@ public:
 class T41EB60Scr { public: ~T41EB60Scr(); int Get_4A2060(); };   // 0x520120
 class T41EB60Reg { public: void M_4BDF50(int a, const char* s, int v); };
 extern T41EB60Obj* g_664524_41EB60;   // 0x664524
-class C_vt61DF78_41EB60 : public C_vt61DF78 {
-public:
-    void ResetSounds()
-    {
-        int* p = &field_08;
-        p[0] = -1;
-        p[1] = -1;
-        p[2] = -1;
-        p[3] = -1;
-        p[4] = -1;
-    }
-    void M_41EB60();
-};
 MATCH_FUNC(0x41EB60)
-void C_vt61DF78_41EB60::M_41EB60()
+void C_vt61DF78::M_41EB60()
 {
     if (g_664524_41EB60)
         g_664524_41EB60->M_422DD0();
@@ -604,15 +576,8 @@ struct W41ECF0 {
     TS41ECF0** sounds_3c;         // +0x3C
 };
 class T422DE0 { public: void M_422DE0(void* screen); };
-class C_vt61DF78_41ECF0 : public C_vt61DF78 {
-public:
-    int M_41ECF0();
-    void M_41ED90();
-    int M_41EDE0();
-    void M_41EE80();
-};
 MATCH_FUNC(0x41ECF0)
-int C_vt61DF78_41ECF0::M_41ECF0()
+int C_vt61DF78::M_41ECF0()
 {
     if (field_80 == 0)
     {
@@ -657,7 +622,7 @@ struct T41ED90Fields {
 class TReg41EE80 { public: void M_4BDF50(int a, const char* s, int v); };
 #define F41ED90 ((T41ED90Fields*)this)
 MATCH_FUNC(0x41ED90)
-void C_vt61DF78_41ECF0::M_41ED90()
+void C_vt61DF78::M_41ED90()
 {
     if (field_84)
     {
@@ -669,7 +634,7 @@ void C_vt61DF78_41ECF0::M_41ED90()
 }
 
 MATCH_FUNC(0x41EDE0)
-int C_vt61DF78_41ECF0::M_41EDE0()
+int C_vt61DF78::M_41EDE0()
 {
     if (!field_84)
         return 1;
@@ -684,7 +649,7 @@ int C_vt61DF78_41ECF0::M_41EDE0()
 }
 
 MATCH_FUNC(0x41EE80)
-void C_vt61DF78_41ECF0::M_41EE80()
+void C_vt61DF78::M_41EE80()
 {
     if (field_84)
     {
@@ -699,9 +664,8 @@ void C_vt61DF78_41ECF0::M_41EE80()
 
 // 0x41F590 — factory: `new` the 0x1F4-byte 0x5E28B0 object.
 class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
-class F41F590 { public: T5E28B0* Make_41F590(); };
 MATCH_FUNC(0x41F590)
-T5E28B0* F41F590::Make_41F590()
+T5E28B0* C_vt61DF78::Make_41F590()
 {
     return new T5E28B0();
 }
@@ -726,9 +690,8 @@ struct W41F630 {
     char pad_4a[0x94 - 0x4a];
     short cur_94;                 // +0x94
 };
-class C_vt61DF78_41F630 : public C_vt61DF78 { public: void M_41F630(short p); };
 MATCH_FUNC(0x41F630)
-void C_vt61DF78_41F630::M_41F630(short p)
+void C_vt61DF78::M_41F630(short p)
 {
     if (field_41c && p < ((W41F630*)field_41c)->count_48)
     {
@@ -741,9 +704,8 @@ void C_vt61DF78_41F630::M_41F630(short p)
 // byte.
 class T42D2E0 { public: void M_42D2E0(); };
 struct W41F710 { char pad_00[0x28]; unsigned char b28; };
-class C_vt61DF78_41F710 : public C_vt61DF78 { public: void M_41F710(); };
 MATCH_FUNC(0x41F710)
-void C_vt61DF78_41F710::M_41F710()
+void C_vt61DF78::M_41F710()
 {
     ((T42D2E0*)field_1B0)->M_42D2E0();
     if (field_41c)
@@ -779,9 +741,8 @@ typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
     unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 #define U421320(o) (*(unsigned*)((char*)this + (o)))
-class C_vt61DF78_421320 : public C_vt61DF78 { public: void M_421320(); };
 MATCH_FUNC(0x421320)
-void C_vt61DF78_421320::M_421320()
+void C_vt61DF78::M_421320()
 {
     unsigned n = field_530;
     if (!n)
@@ -812,13 +773,8 @@ void C_vt61DF78::Wrap_4213D0()
 // 0x4213F0 — fetch the 0xB0-byte options record from the +0x1B0 screen
 // (0x42FB70) and apply it (0x421430) when the size matches.
 class T42FB70 { public: int M_42FB70(int* size); };
-class C_vt61DF78_4213F0 : public C_vt61DF78 {
-public:
-    void M_4213F0();
-    void M_421430(int rec);
-};
 MATCH_FUNC(0x4213F0)
-void C_vt61DF78_4213F0::M_4213F0()
+void C_vt61DF78::M_4213F0()
 {
     if (field_1B0)
     {
@@ -861,6 +817,7 @@ struct T4215B0Opts {
 #ifndef MATCHED_NATIVE
 // 0x421430 — apply a 0xB0 options record (inverse of 0x4215B0). The setters
 // take their byte as an int here (callers zero-extend), so a local view.
+// local view kept: setter param widths differ from the C_vt61DF78 declarations.
 class C_vt61DF78_421430 : public C_vt61DF78 {
 public:
     void M_421430(int a1);
@@ -1318,15 +1275,10 @@ bool C_vt61DF78::M_422180(int a1)
 // 0x4221E0 — build the temporary 0x41CC10(a1, 0) object, read its +0x0C
 // value and delete it (0 when none was built).
 class T4221E0Obj { public: virtual void Delete(int flags); char pad_04[8]; int field_0c; };
-class C_vt61DF78_4221E0 : public C_vt61DF78 {
-public:
-    T4221E0Obj* M_41CC10(int a1, int a2);
-    int M_4221E0(int a1);
-};
 MATCH_FUNC(0x4221E0)
-int C_vt61DF78_4221E0::M_4221E0(int a1)
+int C_vt61DF78::M_4221E0(char* name)
 {
-    T4221E0Obj* o = M_41CC10(a1, 0);
+    T4221E0Obj* o = (T4221E0Obj*)M_41CC10(name, 0);
     if (!o)
         return 0;
     int v = o->field_0c;
@@ -2462,12 +2414,8 @@ int C_vt61DF78::slot39_41DE50()
 // 0x664520), then rebuild through slot +0x9C.
 class T438ED0_41E000 { public: ~T438ED0_41E000(); };     // 0x438F00
 class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
-class AppView41E000 : public AppView {
-public:
-    void M_41E000();
-};
 MATCH_FUNC(0x41E000)
-void AppView41E000::M_41E000()
+void C_vt61DF78::M_41E000()
 {
     T438ED0_41E000* g = *(T438ED0_41E000**)ADDR(0x66450c);
     if (g)
@@ -2475,14 +2423,14 @@ void AppView41E000::M_41E000()
         delete g;
         *(T438ED0_41E000**)ADDR(0x66450c) = 0;
     }
-    T425750_41E000* s = (T425750_41E000*)screen_1b0;
+    T425750_41E000* s = (T425750_41E000*)field_1B0;
     if (s)
     {
         delete s;
-        screen_1b0 = 0;
+        field_1B0 = 0;
         *(int*)ADDR(0x664520) = 0;
     }
-    v39();
+    slot39_41DE50();
 }
 #endif
 
@@ -3169,15 +3117,8 @@ public:
     void M_45EE50(int a1, int a2, int a3, int a4);
     void M_45F6F0(int a1, int a2, char* a3);
 };
-class C_vt61DF78_420DB0 : public C_vt61DF78 {
-public:
-    int M_420DB0(int a1, int a2, int a3, int a4);
-    int M_420E40(int hwnd, int a2, int a3, int a4);
-    int M_420F20(int a1, int a2, int a3, int a4);
-    int M_420F60(int a1, int a2, int a3, int a4);
-};
 MATCH_FUNC(0x420DB0)
-int C_vt61DF78_420DB0::M_420DB0(int a1, int a2, int a3, int a4)
+int C_vt61DF78::M_420DB0(int a1, int a2, int a3, int a4)
 {
     if (field_68)
         ((T420DB0Dev*)field_68)->M_45EE50(a1, a2, a3, a4);
@@ -3210,7 +3151,7 @@ extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* 
 extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
 extern "C" __declspec(dllimport) unsigned __stdcall RealizePalette(void* dc);
 MATCH_FUNC(0x420E40)
-int C_vt61DF78_420DB0::M_420E40(int hwnd, int a2, int a3, int a4)
+int C_vt61DF78::M_420E40(int hwnd, int a2, int a3, int a4)
 {
     T420E40Dev* d = (T420E40Dev*)field_68;
     if (d && d->b3c != 1 && d->b3d != 1) {
@@ -3238,7 +3179,7 @@ int C_vt61DF78_420DB0::M_420E40(int hwnd, int a2, int a3, int a4)
 class T420F20Area { public: void M_460180(int a1, int a2); };
 class T420F20Dev { public: void M_45EF10(int* a1); };
 MATCH_FUNC(0x420F20)
-int C_vt61DF78_420DB0::M_420F20(int a1, int a2, int a3, int a4)
+int C_vt61DF78::M_420F20(int a1, int a2, int a3, int a4)
 {
     if (!slot_079())
         return 0;
@@ -3255,7 +3196,7 @@ int C_vt61DF78_420DB0::M_420F20(int a1, int a2, int a3, int a4)
 extern "C" __declspec(dllimport) int __stdcall KillTimer(void* hwnd, unsigned int id);
 extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int code);
 MATCH_FUNC(0x420F60)
-int C_vt61DF78_420DB0::M_420F60(int a1, int a2, int a3, int a4)
+int C_vt61DF78::M_420F60(int a1, int a2, int a3, int a4)
 {
     field_2C = 0;
     if (*(int*)((char*)this + 0x64))
@@ -4277,13 +4218,9 @@ void C_vt61DF78::M_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, i
 // 0x420590 — mouse-wheel handler stub: every branch on the wheel delta and the
 // MK_* key bits is an `__asm nop` (the inline asm also forces the ebp frame);
 // returns 1 when inactive, else leaves eax as is.
-class C_vt61DF78_420590 : public C_vt61DF78 {
-public:
-    int Wheel_420590(int hwnd, int msg, unsigned int wParam, int lParam);
-};
 #pragma warning(disable: 4035)
 MATCH_FUNC(0x420590)
-int C_vt61DF78_420590::Wheel_420590(int hwnd, int msg, unsigned int wParam, int lParam)
+int C_vt61DF78::Wheel_420590(int hwnd, int msg, unsigned int wParam, int lParam)
 {
     if (!field_2C)
         return 1;
@@ -4380,9 +4317,8 @@ public:
     virtual void s68(); virtual void s69();
     virtual int Key_118(int key, int count, int ctrl, int alt, int shift);   // +0x118
 };
-class C_vt61DF78_4206A0 : public C_vt61DF78 { public: int M_4206A0(int hwnd, int msg, int wParam, int lParam); };
 MATCH_FUNC(0x4206A0)
-int C_vt61DF78_4206A0::M_4206A0(int hwnd, int msg, int wParam, int lParam)
+int C_vt61DF78::M_4206A0(int hwnd, int msg, int wParam, int lParam)
 {
     if (!field_2C)
         return 1;
@@ -5469,12 +5405,8 @@ class Td41c330 {
 public:
     void Other_41c330();
 };
-class Sd41BC60 {
-public:
-    Sd41BC60* D_41BC60(int flags);
-};
 MATCH_FUNC(0x41BC60)
-Sd41BC60* Sd41BC60::D_41BC60(int flags)
+C_vt61DF78* C_vt61DF78::D_41BC60(int flags)
 {
     ((Td41c330*)this)->Other_41c330();
     if (flags & 1)

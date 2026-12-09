@@ -3,6 +3,7 @@
 // player bitmask, +0x14 last-seen mask, +0x18 object ids. 0x45DAB0 removes an
 // entry (swap-with-last); 0x45DB50 diffs masks and notifies newly-set players.
 #include "Function.hpp"
+#include "C_cluster_45DAB0.hpp"
 
 class TrkType45DB {
 public:
@@ -62,21 +63,6 @@ public:
     int player_9c;
 };
 
-class C_cluster_45DAB0 {
-public:
-    TrkGame45DB* game_00;
-    int cap_04;
-    int count_08;
-    TrkObj45DB** objs_0c;
-    unsigned int** masks_10;
-    unsigned int* prev_14;
-    int* ids_18;
-    C_cluster_45DAB0* Init_45D960(TrkGame45DB* g, int cap);
-    int Add_45DA00(TrkObj45DB* o, unsigned int* mask);
-    int Remove_45DAB0(TrkObj45DB* o);
-    void Grow_45DCB0(int by);
-    void Update_45DB50();
-};
 
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 

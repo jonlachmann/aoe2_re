@@ -14,12 +14,8 @@ class Td4d0af0 {
 public:
     void Other_4d0af0();
 };
-class Sd4D0AD0 {
-public:
-    Sd4D0AD0* D_4D0AD0(int flags);
-};
 MATCH_FUNC(0x4D0AD0)
-Sd4D0AD0* Sd4D0AD0::D_4D0AD0(int flags)
+C_scr_ach* C_scr_ach::D_4D0AD0(int flags)
 {
     ((Td4d0af0*)this)->Other_4d0af0();
     if (flags & 1)

@@ -8,10 +8,6 @@ class Td548720 {
 public:
     void Other_548720();
 };
-class Sd548620 {
-public:
-    Sd548620* D_548620(int flags);
-};
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
@@ -130,7 +126,7 @@ C_vt628F04_5485A0::C_vt628F04_5485A0(int file, int unit, int load)
 }
 #endif
 MATCH_FUNC(0x548620)
-Sd548620* Sd548620::D_548620(int flags)
+C_vt628F04* C_vt628F04::D_548620(int flags)
 {
     ((Td548720*)this)->Other_548720();
     if (flags & 1)

@@ -5,14 +5,6 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td41ada0 {
-public:
-    void Other_41ada0();
-};
-class Sd41AD00 {
-public:
-    Sd41AD00* D_41AD00(int flags);
-};
 // 0x41AC60 — constructor: vtable, graphic, a random start frame for
 // graphics flagged 4 (rand() * frames / 0x7FFF, clamped to the last frame),
 // and with `shadow` the graphic's 0x525880 setup at (a2, a3).
@@ -69,9 +61,9 @@ C_vt61DE70* C_vt61DE70::Load_41AD20(int fd, int* gfx_table)
 }
 
 MATCH_FUNC(0x41AD00)
-Sd41AD00* Sd41AD00::D_41AD00(int flags)
+C_vt61DE70* C_vt61DE70::D_41AD00(int flags)
 {
-    ((Td41ada0*)this)->Other_41ada0();
+    Init_41ADA0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

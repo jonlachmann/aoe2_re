@@ -1,18 +1,229 @@
-// C_vt61D890 — vtable class 0x61D890 (skeleton: Source/skeleton/app/
-// C_vt61D890_61D890.h holds all slots and lifted methods).
-// This TU carries the 3 byte-verified methods; only the +0x04 pointer is used.
+// C_vt61D890 — unit AI (vtable 0x61D890, size 0x1A0; skeleton: Source/skeleton/app/
+// C_vt61D890_61D890.h holds all slots and lifted methods). The layout and slot
+// signatures come from the former TU-local view S413AI; WIP bodies 0x412C30,
+// 0x417A40 and 0x418930 still read this object through their own views
+// (S412C30AI / S417A40AI / S418930AI in app/C_vt61D890.cpp).
 #pragma once
 
 #include "Function.hpp"
+#include "sim/S4199Rec.hpp"   // S4199Vec / S4199Rec (+0x60 memory ring)
+
+class S413Obj;                // unit (C_vt61CE24 view, app/C_vt61D890.cpp)
+struct S413Note;              // notify record (0x18 bytes)
+struct S413Ord;               // order record (0x24 bytes)
+struct S413Ent { int a; unsigned int t; };
+struct S413Pos { float x, y; char pad_08[8]; };
+class TPtList_4A6E60;         // ui/C_cluster_494560.hpp
+
+void* __cdecl sub_5F8F60(int);
+extern void __cdecl sub_5F90B0(void* p);
 
 class C_vt61D890 {
 public:
-    char pad_00[4];
-    int* field_04;                // +0x04
 
-    int Get_412BC0();
+    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14();
+    virtual int V_18(int caller, int recip, int type, int p1, int p2, int p3);   // +0x18
+    virtual void V_1C(S413Note* n);   // +0x1C
+    virtual void V_20(float x, float y, int f);   // +0x20
+    virtual void m_24();
+    virtual int V_28(int a);   // +0x28
+    virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
+    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
+    virtual void m_40(); virtual void m_44(); virtual void __cdecl F_4197C0_4197C0(char* fmt, int val);   // +0x48
+    virtual int V_4C(S413Obj* o);   // +0x4C
+    virtual int V_50(int type);   // +0x50
+    virtual void V_54(int f);   // +0x54
+    virtual int V_58(int id, int f);   // +0x58
+    virtual int V_5C(int id);   // +0x5C
+    virtual int V_60(int id, int f);   // +0x60
+    virtual int V_64(int id, int f);   // +0x64
+    virtual int V_68(int id, int f);   // +0x68
+    virtual int V_6C(int id, int f);   // +0x6C
+    virtual int V_70(int id, int f);   // +0x70
+    virtual int V_74(int id, int f);   // +0x74
+    virtual void m_78();
+    virtual int V_7C(int x, int y, int f);   // +0x7C
+    virtual int V_80(int id, int f);   // +0x80
+    virtual int V_84(int f, float x, float y);   // +0x84
+    virtual int V_88(float x, float y, float z, int f);   // +0x88
+    virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
+    virtual int V_90(int id, float range, int a);   // +0x90
+    virtual void m_94(); virtual void m_98(); virtual void m_9C();
+    virtual int V_A0(int a, int b);   // +0xA0
+    virtual int V_A4(int id, float r, int f);   // +0xA4
+    virtual int V_A8(int id, float r, int f);   // +0xA8
+    virtual int V_AC(float x, float y, float r, int f);   // +0xAC
+    virtual int V_B0(int id, int x, int y, int f);   // +0xB0
+    virtual int V_B4(int x, int y, int f);   // +0xB4
+    virtual void m_B8(); virtual void m_BC(); virtual void m_C0(); virtual void m_C4(); virtual void m_C8(); virtual void m_CC();
+    virtual int V_D0(S413Ord* o, int i);   // +0xD0
+    virtual void m_D4(); virtual void m_D8(); virtual void m_DC();
+    virtual int V_E0();   // +0xE0
+
+    C_vt61D890* F_411F60_411F60(int flags);
+    int F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11);
+    int F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6);
+    void F_413510_413510(S413Note* n);
+    int F_413540_413540(int caller, int recip, int type, int p1, int p2, int p3);
+    void F_4135D0_4135D0(float x, float y, char f);
+    int F_4137C0_4137C0(int a);
+    int F_413790_413790(int a);
+    float F_414AD0_414AD0();
+    int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
+    int F_4156B0_4156B0(int a1, int a2);
+    int F_415700_415700(int a1, int a2);
+    int F_415760_415760(int a);
+    char* F_417560_417560(int a1);
+    int F_415D90_415D90(int a1, int a2, int a3);
+    int F_415E00(int a1, int a2);
+    int F_415E60(float a1, float a2, float a3, int a4);
+    int F_415ED0(int a1, int a2, int a3);
+    int F_415F70(int a1, int a2);
+    int F_416000(int a1, int a2, int a3);
+    int F_4157E0(int a1, int a2);
+    int F_415870(int a1);
+    int F_415920(int a1, int a2);
+    int F_4159D0(int a1, int a2);
+    int F_415A70(int a1, int a2);
+    int F_415B10(int a1, int a2);
+    int F_415BB0(int a1, int a2);
+    int F_415C50(int a1, int a2);
+    int F_415CF0(int a1, int a2);
+    int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
+    int F_416AC0(int a1, float a2, int a3);
+    int F_416B60(int a1, float a2, int a3);
+    int F_416BE0(float a1, float a2, float a3, int a4);
+    int F_416C40(int a1, int a2, int a3, int a4);
+    int F_416CB0(int a1, int a2, int a3);
+    void F_416DA0(int a1, int a2, float a3, float a4, float a5);
+    int F_416DE0(int v);
+    int F_4175B0();
+    void ResetTimer_416E60();
+    void F_416E90_416E90(unsigned int t);
+    void F_416EE0_416EE0();
+    int F_4174F0_4174F0();
+    int F_4175E0_4175E0(int id);
+    int F_417690_417690(S413Ord* o, int idx);
+    int F_417220(int a1);
+    void F_413580(S413Note* n);
+    void F_417040(int player, int* ids, int* count, int max);
+    int F_419200(int a, int t);
+    int F_419820();
+    int F_419850();
+    int F_419960();
+    void F_419980();
+    int F_419120_419120();
+    void F_419190_419190();
+    void F_419700_419700(unsigned long t);
+    void M_412BF0(int v);   // 0x412BF0 save +0x30 into +0x54, set +0x30
+    void F_416D20();
+    void F_416D50(int id, float x, float y, float z);
+    int F_416100(float x, float y, float z, int a4);
+    int Target_4159D0(int a1, int order);
+    int F_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
+    int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void F_419700(unsigned long t);
+    S413Obj* Lookup_419790(int id);
+    int F_414D30(float* out);
+    bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
+    bool F_419E80_419E80(S4199Rec* r);
+    S4199Rec* F_419EE0();
+    void F_419F20_419F20();
+    void F_419310(S413Ord* o, int a2);
+    int F_4195B0(S413Note* n);
+    bool F_419EB0(S4199Rec* r);
+    int F_419F60();
+
+    // 0x412BC0..0x412C20 accessors (were views S412BD0/S412BE0/S412C00/S412C10/S412C20)
+    int Get_412BC0();             // unit +0x0C
+    int Get_412BD0();             // +0x28
+    void M_412BE0(int v);         // save +0x28 into +0x50, set +0x28
+    int Get_412C00();             // +0x34
+    int Get_412C10();             // +0x38
+    int Get_412C20();             // +0x5C
     int M_415750(int unused);
     int Notify_417A40(struct S417A40Notify* n, unsigned long time);   // processNotify; body uses S417A40AI (view of this)
     int Order_418930();          // slot +0xDC; body uses S418930AI (view of this)
+    bool Check_419810();          // +0x180 path list present
     int M_5A4790(int unused);
+
+
+    S413Obj* unit_04;                // +0x04
+    char pad_08[8];
+    int num_10;                      // +0x10
+    int cap_14;                      // +0x14
+    S413Ord* list_18;                // +0x18
+    int num_1c;                      // +0x1c
+    int cap_20;                      // +0x20
+    S413Note* list_24;               // +0x24
+    int order_28;                    // +0x28
+    int field_2c;                    // +0x2c
+    int field_30;                    // +0x30
+    int target_34;                   // +0x34
+    int field_38;                    // +0x38
+    float tx_3c, ty_40, tz_44;       // +0x3c
+    float range_48;                  // +0x48
+    int field_4c;                    // +0x4c
+    int field_50;                    // +0x50
+    int field_54;                    // +0x54
+    int field_58;                    // +0x58 saved target
+    int field_5c;                    // +0x5c saved sub-target
+    S4199Rec ring_60;                // +0x60 sentinel
+    int nring_94;                    // +0x94
+    char pad_98[4];
+    int* arr_9c;                     // +0x9c
+    int num_a0;                      // +0xa0
+    char pad_a4[4];
+    int max_a8;                      // +0xa8
+    S413Pos pos_ac[8];               // +0xac 8-entry position ring
+    int ndist_12c;                   // +0x12c ring count
+    unsigned long t_130;             // +0x130
+    char pad_134[4];
+    unsigned int field_138;          // +0x138 timer (0x416E60)
+    unsigned int period_13c;         // +0x13c
+    int field_140;                   // +0x140
+    int field_144;                   // +0x144
+    int field_148;                   // +0x148
+    char pad_14c[0x14];
+    int* cols_160;                   // +0x160
+    int ncols_164;                   // +0x164
+    char mode_168;                   // +0x168
+    char mode_169;                   // +0x169
+    char pad_16a[2];
+    float hx_16c, hy_170;            // +0x16c
+    float timer_174;                 // +0x174
+    char flag_178;                   // +0x178
+    char pad_179[7];
+    TPtList_4A6E60* path_180;        // +0x180
+    int field_184;                   // +0x184
+    unsigned int field_188;          // +0x188
+    char pad_18c[8];
+    int nent_194;                    // +0x194
+    int cap_198;                     // +0x198
+    S413Ent* ent_19c;                // +0x19c
+
+    int Contains(int v) {
+        for (int i = 0; i < num_a0; i++) {
+            if (i >= max_a8) return 0;
+            if (arr_9c[i] == v) return 1;
+        }
+        return 0;
+    }
+    int At(int i) {
+        int n = i + 1;
+        if (i > max_a8 - 1) {
+            int size;
+            if (n < max_a8) size = n;
+            else size = max_a8 + 32 > n ? max_a8 + 32 : n;
+            int* p = (int*)sub_5F8F60(size * 4);
+            if (p != 0) {
+                for (int j = 0; j < max_a8 && j < size; j++)
+                    p[j] = arr_9c[j];
+                sub_5F90B0(arr_9c);
+                arr_9c = p;
+                max_a8 = size;
+            }
+        }
+        return *(int*)((char*)arr_9c + i * 4);
+    }
 };

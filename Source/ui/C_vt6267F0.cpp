@@ -28,12 +28,8 @@ class Td51c810 {
 public:
     void Other_51c810();
 };
-class Sd51C770 {
-public:
-    Sd51C770* D_51C770(int flags);
-};
 MATCH_FUNC(0x51C770)
-Sd51C770* Sd51C770::D_51C770(int flags)
+C_vt6267F0* C_vt6267F0::D_51C770(int flags)
 {
     ((Td51c810*)this)->Other_51c810();
     if (flags & 1)

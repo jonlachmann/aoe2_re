@@ -235,12 +235,8 @@ class Td434860 {
 public:
     void Other_434860();
 };
-class Sd4347D0 {
-public:
-    Sd4347D0* D_4347D0(int flags);
-};
 MATCH_FUNC(0x4347D0)
-Sd4347D0* Sd4347D0::D_4347D0(int flags)
+C_vt61E328* C_vt61E328::D_4347D0(int flags)
 {
     ((Td434860*)this)->Other_434860();
     if (flags & 1)
@@ -579,13 +575,9 @@ unsigned char C_vt61E328::M_435810()
 
 // sub_435830 (VA 0x435830, 0xF bytes) - member: copies the float at
 // [+8]->+0x140 into this +0x168.
-class S435830 {
-public:
-    void M_435830();
-};
 
 MATCH_FUNC(0x435830)
-void S435830::M_435830()
+void C_vt61E328::M_435830()
 {
     float* src = *(float**)((char*)this + 8);
     float t = *(float*)((char*)src + 0x140);

@@ -12,10 +12,6 @@ class Td544db0 {
 public:
     void Other_544db0();
 };
-class Sd544D60 {
-public:
-    Sd544D60* D_544D60(int flags);
-};
 extern void __stdcall sub_409600(int a1, int a2);
 
 // 0x544D80 — two-argument constructor wrapper, field +0x40.
@@ -56,7 +52,7 @@ C_vt628998_544CF0::C_vt628998_544CF0(int file, int unit)
 #endif
 
 MATCH_FUNC(0x544D60)
-Sd544D60* Sd544D60::D_544D60(int flags)
+C_vt628998* C_vt628998::D_544D60(int flags)
 {
     ((Td544db0*)this)->Other_544db0();
     if (flags & 1)

@@ -11,10 +11,6 @@ class Td546350 {
 public:
     void Other_546350();
 };
-class Sd546280 {
-public:
-    Sd546280* D_546280(int flags);
-};
 
 // 0x5461F0 / 0x5462A0 — ctors (saved game / unit, type, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628A9C, code 0x88; tell the unit's sound
@@ -62,7 +58,7 @@ C_vt628A9C_5461F0::C_vt628A9C_5461F0(int file, int unit)
 #endif
 
 MATCH_FUNC(0x546280)
-Sd546280* Sd546280::D_546280(int flags)
+C_vt628A9C* C_vt628A9C::D_546280(int flags)
 {
     ((Td546350*)this)->Other_546350();
     if (flags & 1)

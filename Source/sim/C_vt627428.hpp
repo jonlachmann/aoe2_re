@@ -237,4 +237,5 @@ public:
     float M_5308A0(float a1, float a2, float a3);
     int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
     void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
+    C_vt627428* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
 };

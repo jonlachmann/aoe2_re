@@ -14,4 +14,5 @@ public:
 class C_vt62694C {
 public:
     void M_51E050();
+    C_vt62694C* D_51D120(int flags);   // 0x51D120 scalar deleting dtor
 };

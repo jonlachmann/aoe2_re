@@ -5,14 +5,6 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td40a2f0 {
-public:
-    void Other_40a2f0();
-};
-class Sd40A200 {
-public:
-    Sd40A200* D_40A200(int flags);
-};
 
 // 0x40A190 — default constructor: base 0x409F50, zero the counters, -1 the
 // ids, vtable 0x61D324.
@@ -41,9 +33,9 @@ C_vt61D324* C_vt61D324::Init_40A190()
     return this;
 }
 MATCH_FUNC(0x40A200)
-Sd40A200* Sd40A200::D_40A200(int flags)
+C_vt61D324* C_vt61D324::D_40A200(int flags)
 {
-    ((Td40a2f0*)this)->Other_40a2f0();
+    Init_40A2F0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

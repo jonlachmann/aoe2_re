@@ -3,6 +3,7 @@
 // {data, next, prev} from calloc. Init 0x499CA0 and Find 0x499E40 are
 // matched below on the S499CA0 / S499E40 views.
 #include "Function.hpp"
+#include "C_vt621EC8.hpp"
 
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);  // calloc
 extern void __cdecl sub_5F90B0(void* p);                    // free
@@ -18,21 +19,6 @@ struct TListNode {
     TListNode* prev_8;                    // +0x08
 };
 
-class C_vt621EC8 {
-public:
-    void* vtbl_0;                         // +0x00
-    TListNode* head_4;                    // +0x04
-    short count_8;                        // +0x08
-    char pad_0A[2];
-    TListNode* cur_C;                     // +0x0C
-
-    void Dtor_499CC0();
-    void DeleteAll_499D10();
-    void FreeNodes_499D50();
-    TListNode* AddHead_499D90(TListItem* data);
-    void Remove_499DD0(TListItem* data, TListNode* node);
-    void MoveAfter_49A0E0(TListItem* data, int index);
-};
 
 class S499CA0 {
 public:

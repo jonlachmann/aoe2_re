@@ -1,6 +1,7 @@
 // C_vt61CC40 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt61CC40.hpp"
 #include "matched_mem.h"
 
 
@@ -10,10 +11,6 @@ extern void __cdecl sub_5F90B0(void* p);
 class Td406600 {
 public:
     void Other_406600();
-};
-class Sd406530 {
-public:
-    Sd406530* D_406530(int flags);
 };
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
@@ -120,7 +117,7 @@ T_406460::T_406460(int fd, int a2) : BActCC40(fd, a2, 1)
 }
 #endif
 MATCH_FUNC(0x406530)
-Sd406530* Sd406530::D_406530(int flags)
+C_vt61CC40* C_vt61CC40::D_406530(int flags)
 {
     ((Td406600*)this)->Other_406600();
     if (flags & 1)

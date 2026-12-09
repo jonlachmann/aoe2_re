@@ -30,4 +30,5 @@ public:
     void Update_5A46A0();                                  // 0x5A46A0
     void Added_5A46E0(S622368Ent* e, int a2, int a3);      // 0x5A46E0
     void Removed_5A4750(S622368Ent* e, int a2, int a3, int a4); // 0x5A4750
+    C_vt62B750* D_5A4330(int flags);   // 0x5A4330 scalar deleting dtor
 };

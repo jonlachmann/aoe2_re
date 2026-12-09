@@ -35,18 +35,10 @@ C_tpnl_per_5AC0F0::C_tpnl_per_5AC0F0(int a1, int a2, int a3, int a4, int a5, int
         field_f8 = 0;
 }
 
-class Td5ac1b0 {
-public:
-    void Other_5ac1b0();
-};
-class Sd5AC190 {
-public:
-    Sd5AC190* D_5AC190(int flags);
-};
 MATCH_FUNC(0x5AC190)
-Sd5AC190* Sd5AC190::D_5AC190(int flags)
+C_tpnl_per* C_tpnl_per::D_5AC190(int flags)
 {
-    ((Td5ac1b0*)this)->Other_5ac1b0();
+    M_5AC1B0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

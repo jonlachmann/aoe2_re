@@ -1,24 +1,17 @@
 // C_vt61D4E0 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt61D4E0.hpp"
 #include "matched_mem.h"
 
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td40dd20 {
-public:
-    void Other_40dd20();
-};
-class Sd40D9E0 {
-public:
-    Sd40D9E0* D_40D9E0(int flags);
-};
 MATCH_FUNC(0x40D9E0)
-Sd40D9E0* Sd40D9E0::D_40D9E0(int flags)
+C_vt61D4E0* C_vt61D4E0::D_40D9E0(int flags)
 {
-    ((Td40dd20*)this)->Other_40dd20();
+    Dtor_40DD20();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -66,36 +59,6 @@ struct L61D4E0 {
     short* links_04;              // +0x04
 };
 
-class C_vt61D4E0 {
-public:
-    void* vtbl_00;                // +0x00
-    short cap_04;                 // +0x04
-    short count_06;               // +0x06
-    char** strings_08;            // +0x08
-    short cap_0c;                 // +0x0C
-    short count_0e;               // +0x0E
-    E61D4E0_24* entries_10;       // +0x10
-    short cap_14;                 // +0x14
-    short count_16;               // +0x16
-    E61D4E0_12* entries_18;       // +0x18
-    short groups_1c;              // +0x1C
-    short pad_1e;
-    G61D4E0* groups_20;           // +0x20
-    L61D4E0* links_24;            // +0x24
-    int field_28;                 // +0x28
-    int field_2c;                 // +0x2C
-    int field_30;                 // +0x30
-
-    C_vt61D4E0* Init_40D830(short a1, short a2, short a3, short a4);
-    int AddString_40DFE0(char* s);
-    int AddEntry_40E060(int a1, int a2, int a3);
-    int AddEntry_40E0B0(unsigned char a1, int a2);
-    int AddItem_40E100(int g, int link, I61D4E0* src);
-    C_vt61D4E0* Load_40DA00(int fd);
-    void Dtor_40DD20();
-    int Save_40DE50(int fd);
-    void M_40E2B0();
-};
 
 MATCH_FUNC(0x40D830)
 C_vt61D4E0* C_vt61D4E0::Init_40D830(short a1, short a2, short a3, short a4)

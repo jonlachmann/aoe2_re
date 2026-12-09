@@ -8,4 +8,5 @@
 class C_vt61ECBC {
 public:
     static void __cdecl M_447C00();
+    C_vt61ECBC* D_447BE0(int flags);   // 0x447BE0 scalar deleting dtor
 };

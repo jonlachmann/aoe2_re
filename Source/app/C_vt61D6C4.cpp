@@ -4,18 +4,10 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td4118b0 {
-public:
-    void Other_4118b0();
-};
-class Sd411820 {
-public:
-    Sd411820* D_411820(int flags);
-};
 MATCH_FUNC(0x411820)
-Sd411820* Sd411820::D_411820(int flags)
+C_vt61D6C4* C_vt61D6C4::D_411820(int flags)
 {
-    ((Td4118b0*)this)->Other_4118b0();
+    Init_4118B0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

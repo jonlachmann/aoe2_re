@@ -39,4 +39,5 @@ public:
     void SetInt_40A160(int v);      // +0x54
     void SetInt_40A170(int v);      // +0x58
     void SetInt_40A180(int v);      // +0x68
+    C_vt61D320* D_409FB0(int flags);   // 0x409FB0 scalar deleting dtor
 };

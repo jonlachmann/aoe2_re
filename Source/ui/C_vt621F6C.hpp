@@ -261,6 +261,7 @@ public:
     void M_4A22D0();
     void Get_4A22F0(int* out);
     int M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
+    C_vt621F6C* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
 };
 
 class C_vt621F6C_4A0270 {

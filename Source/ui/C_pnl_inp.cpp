@@ -57,10 +57,6 @@ class Td4b4630 {
 public:
     void Other_4b4630();
 };
-class Sd4B4610 {
-public:
-    Sd4B4610* D_4B4610(int flags);
-};
 
 // 0x4BA530 — bind an optional source at +0x148 and its value at +0x14C; when
 // the source exists, cache its result at +0x180 and notify slot +0x0C.
@@ -105,7 +101,7 @@ public:
 };
 extern int (__stdcall *g_61C038)(void* a1, int a2);
 MATCH_FUNC(0x4B4610)
-Sd4B4610* Sd4B4610::D_4B4610(int flags)
+C_pnl_inp* C_pnl_inp::D_4B4610(int flags)
 {
     ((Td4b4630*)this)->Other_4b4630();
     if (flags & 1)

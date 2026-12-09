@@ -296,12 +296,8 @@ class Td52cf70 {
 public:
     void Other_52cf70();
 };
-class Sd52CB70 {
-public:
-    Sd52CB70* D_52CB70(int flags);
-};
 MATCH_FUNC(0x52CB70)
-Sd52CB70* Sd52CB70::D_52CB70(int flags)
+C_vt627428* C_vt627428::D_52CB70(int flags)
 {
     ((Td52cf70*)this)->Other_52cf70();
     if (flags & 1)

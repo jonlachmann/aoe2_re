@@ -68,4 +68,5 @@ public:
     int M_40D2D0(int p);
     int M_40CBD0(int a1);
     void Add_40CD50(int p, int kind, int d);
+    C_vt61D460* D_40CAD0(int flags);   // 0x40CAD0 scalar deleting dtor (slot 0)
 };

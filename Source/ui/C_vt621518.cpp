@@ -3,6 +3,7 @@
 // forwarders 0x487A30/0x487BD0/0x487C40 sit outside the native guard. Projectile
 // methods 0x487C50-0x488120 use the C_vt621518 view below.
 #include "Function.hpp"
+#include "C_vt621518.hpp"
 #include <string.h>
 
 #ifndef MATCHED_NATIVE
@@ -44,12 +45,8 @@ class Td4879e0 {
 public:
     void Other_4879e0();
 };
-class Sd487950 {
-public:
-    Sd487950* D_487950(int flags);
-};
 MATCH_FUNC(0x487950)
-Sd487950* Sd487950::D_487950(int flags)
+C_vt621518* C_vt621518::D_487950(int flags)
 {
     ((Td4879e0*)this)->Other_4879e0();
     if (flags & 1)
@@ -289,55 +286,6 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 void Scan_48BAF0(C_vt621518* obj, float* p0, float* p1, int* list, int count, char draw, float scale);
 
-class C_vt621518 {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13();
-    virtual float Height_38(float x, float y, float z);               // +0x38
-    virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
-    virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22();
-    virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
-    virtual void s27(); virtual void s28();
-    virtual void Remove_74();                                          // +0x74
-
-    int id_04;                    // +0x04
-    T621518Master* master_08;     // +0x08
-    T621518Owner* owner_0c;       // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    char pad_44[0xac - 0x44];
-    float vx_ac;                  // +0xAC
-    float vy_b0;                  // +0xB0
-    float vz_b4;                  // +0xB4
-    char pad_b8[0xc0 - 0xb8];
-    unsigned char field_c0;       // +0xC0
-    char pad_c1[0x130 - 0xc1];
-    T621518Queue* queue_130;      // +0x130
-    char pad_134[0x164 - 0x134];
-    int field_164;                // +0x164
-    char pad_168[0x170 - 0x168];
-    int field_170;                // +0x170
-    unsigned char field_174;      // +0x174
-    char pad_175[0x178 - 0x175];
-    int target_178;               // +0x178
-    unsigned char own_master_17c; // +0x17C
-
-    float X() { return x_38; }
-    float Y() { return y_3c; }
-    float Z() { return z_40; }
-    void M_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4);
-    void M_487D10(C_vt621518* a1, float x, float y, float z, int a5, int a6, int a7);
-    int M_487DE0();
-    T621518List* M_487E90(float x, float y, float z);
-    float M_488000(int a);
-    float Base_48D400(int a);
-    int M_488030(C_vt621518* src);
-    void M_488120();
-};
 
 // 0x487C50 — queue a 0x406550 target task at a2's position; record a3/a4
 // and the target id (a1, or -1).

@@ -15,18 +15,10 @@ C_vt62B450* C_vt62B450::Init_59B830(int a1)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td59b890 {
-public:
-    void Other_59b890();
-};
-class Sd59B850 {
-public:
-    Sd59B850* D_59B850(int flags);
-};
 MATCH_FUNC(0x59B850)
-Sd59B850* Sd59B850::D_59B850(int flags)
+C_vt62B450* C_vt62B450::D_59B850(int flags)
 {
-    ((Td59b890*)this)->Other_59b890();
+    Init_59B890();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

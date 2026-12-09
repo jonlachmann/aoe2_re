@@ -226,4 +226,5 @@ public:
     void M_4886F0();
     void M_488730();
     int M_488800();
+    C_vt620A64* D_46AB70(int flags);   // 0x46AB70 scalar deleting dtor
 };

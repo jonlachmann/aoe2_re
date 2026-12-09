@@ -222,12 +222,8 @@ class Td4d5920 {
 public:
     void Other_4d5920();
 };
-class Sd4D5890 {
-public:
-    Sd4D5890* D_4D5890(int flags);
-};
 MATCH_FUNC(0x4D5890)
-Sd4D5890* Sd4D5890::D_4D5890(int flags)
+C_vt6244B8* C_vt6244B8::D_4D5890(int flags)
 {
     ((Td4d5920*)this)->Other_4d5920();
     if (flags & 1)

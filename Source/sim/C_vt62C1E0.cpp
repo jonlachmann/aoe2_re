@@ -1538,15 +1538,11 @@ static int vt62_trap(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6)
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     return 0;
 }
-// 0x5B1170 is modelled below as Sd5B1170::D_5B1170(int flags).
-class Sd5B1170 {
-public:
-    Sd5B1170* D_5B1170(int flags);
-};
+// 0x5B1170 is modelled below as C_vt62C1E0::D_5B1170(int flags).
 static void* vt62_slot00(void* obj, int flags)
 {
     ++g_cvt_slot00_hits;
-    return (void*)((Sd5B1170*)obj)->D_5B1170(flags);
+    return (void*)((C_vt62C1E0*)obj)->D_5B1170(flags);
 }
 static int vt62_slot04(void* obj)
 {
@@ -1889,14 +1885,8 @@ class Td5b1190 {
 public:
     void Other_5b1190();
 };
-#ifndef MATCHED_NATIVE   // natively declared with the vtable replica above
-class Sd5B1170 {
-public:
-    Sd5B1170* D_5B1170(int flags);
-};
-#endif
 MATCH_FUNC(0x5B1170)
-Sd5B1170* Sd5B1170::D_5B1170(int flags)
+C_vt62C1E0* C_vt62C1E0::D_5B1170(int flags)
 {
     ((Td5b1190*)this)->Other_5b1190();
     if (flags & 1)

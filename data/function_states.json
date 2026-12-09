@@ -22118,7 +22118,8 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_lobby_433550.cpp"
+   "Source/game/C_lobby_433550.cpp",
+   "Source/game/C_lobby_433550.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -33401,7 +33402,8 @@
   "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/gfx/C_cluster_45DAB0.cpp"
+   "Source/gfx/C_cluster_45DAB0.cpp",
+   "Source/gfx/C_cluster_45DAB0.hpp"
   ],
   "ncalls_out": 0,
   "imports": []

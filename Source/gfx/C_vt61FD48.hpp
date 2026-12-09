@@ -34,4 +34,5 @@ public:
     void Apply_44EB40();
     void Draw_44EBB0();
     int M_44ECF0(int a1, int x, int y, int a4, int a5);
+    C_vt61FD48* D_44E2D0(int flags);   // 0x44E2D0 scalar deleting dtor (slot 0)
 };

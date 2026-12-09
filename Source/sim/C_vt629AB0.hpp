@@ -38,4 +38,5 @@ public:
     int Stock_56C520(int i);
     int CanAfford_56C560(Res629AB0* cost);
     const char* Name_56C5F0(int i);
+    C_vt629AB0* D_56C450(int flags);   // 0x56C450 scalar deleting dtor
 };

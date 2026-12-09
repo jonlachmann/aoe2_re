@@ -3,6 +3,7 @@
 // through the +0x7E4 text object, called by the game object with string ids)
 // sit in the same address run before the next screen's 0x5001F0.
 #include "Function.hpp"
+#include "C_vt625A6C.hpp"
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -10,12 +11,8 @@ class Td4ffd70 {
 public:
     void Other_4ffd70();
 };
-class Sd4FFD50 {
-public:
-    Sd4FFD50* D_4FFD50(int flags);
-};
 MATCH_FUNC(0x4FFD50)
-Sd4FFD50* Sd4FFD50::D_4FFD50(int flags)
+C_vt625A6C* C_vt625A6C::D_4FFD50(int flags)
 {
     ((Td4ffd70*)this)->Other_4ffd70();
     if (flags & 1)

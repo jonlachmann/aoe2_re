@@ -1,9 +1,9 @@
-// C_vt622F54 TU views: S4B9BB0 (0x4B9BB0 palette redraw; +0x20 draw area, +0x78 active, +0x210 HPALETTE).
+// C_vt622F54 — panel_ez screen, vtable 0x622F54 (was view S4B9BB0; 0x4B9BB0 palette redraw; +0x20 draw area, +0x78 active, +0x210 HPALETTE).
 #pragma once
 
 class T4B9BB0Area;   // ui/C_vt622F54.cpp
 
-class S4B9BB0 {
+class C_vt622F54 {
 public:
     virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
     virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
@@ -20,4 +20,5 @@ public:
     void* field_210;              // +0x210 palette (HPALETTE)
     void Other_4A5C10(int a1);
     void M_4B9BB0(int a1);
+    C_vt622F54* D_4B9B10(int flags);   // 0x4B9B10 scalar deleting dtor (slot 0)
 };

@@ -303,12 +303,8 @@ class Td4c99c0 {
 public:
     void Other_4c99c0();
 };
-class Sd4C25F0 {
-public:
-    Sd4C25F0* D_4C25F0(int flags);
-};
 MATCH_FUNC(0x4C25F0)
-Sd4C25F0* Sd4C25F0::D_4C25F0(int flags)
+C_vt6236D0* C_vt6236D0::D_4C25F0(int flags)
 {
     ((Td4c99c0*)this)->Other_4c99c0();
     if (flags & 1)

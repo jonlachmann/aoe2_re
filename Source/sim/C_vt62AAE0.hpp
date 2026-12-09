@@ -79,4 +79,5 @@ public:
     void M_58D8D0(int player, int id, int a, int b);
     void M_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7);
     void M_58E030(short a, unsigned char b, short c);
+    C_vt62AAE0* D_58AA70(int flags);   // 0x58AA70 scalar deleting dtor
 };

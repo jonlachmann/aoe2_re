@@ -3,15 +3,13 @@
 // at +0x15F0, see S434530). Bodies 0x433550..0x434640; the C_lobby_433550 layout
 // is the ctor's (T433550_433550) with the fields these bodies use.
 #include "Function.hpp"
+#include "C_lobby_433550.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "game/C_global_66451C.hpp"
 
 // 16-byte GUID copied by value.
-struct G433550 {
-    int d0, d1, d2, d3;
-};
 
 // IDirectPlayLobby at +0x08 (slot +0x24 = ReceiveLobbyMessage, +0x2C = SendLobbyMessage).
 class I433550Lobby {
@@ -46,58 +44,6 @@ public:
     void M_5BB930(int restore);
 };
 
-class C_lobby_433550 {
-public:
-    int field_0;                  // +0x00
-    int field_4;                  // +0x04
-    I433550Lobby* field_8;        // +0x08 IDirectPlayLobby
-    int field_c;                  // +0x0C log handle
-    int field_10;                 // +0x10
-    int* field_14;                // +0x14 connection settings
-    unsigned char field_18;       // +0x18 launched from a lobby
-    char pad_19[3];
-    T433550Rep* field_1c;         // +0x1C error reporter
-    // +0x20..+0x178: Zone AgePresetData (0x158 bytes, copied by 0x433ED0).
-    unsigned char civ_avail_20[15]; // +0x20 m_bCivAvail
-    unsigned char lock_civ_2f;    // +0x2F m_bLockCivAvail
-    unsigned char field_30;       // +0x30 m_bGameType (4/5 = restore)
-    unsigned char lock_type_31;   // +0x31 m_bLockGameType
-    char game_file_32[0x136 - 0x32]; // +0x32 m_sGameFilename
-    unsigned char map_avail_136[16]; // +0x136 m_bMapTypeAvail
-    unsigned char lock_map_146;   // +0x146 m_bLockMapTypeAvail
-    unsigned char map_size_147;   // +0x147 m_bMapSize
-    unsigned char lock_size_148;  // +0x148 m_bLockMapSize
-    unsigned char difficulty_149; // +0x149 m_bDifficulty
-    unsigned char lock_diff_14a;  // +0x14A m_bLockDifficulty
-    unsigned char resources_14b;  // +0x14B m_bResources
-    unsigned char lock_res_14c;   // +0x14C m_bLockResources
-    char pad_14d[0x150 - 0x14d];
-    int population_150;           // +0x150 m_dPopulation
-    unsigned char lock_pop_154;   // +0x154 m_bLockPopulation
-    unsigned char speed_155;      // +0x155 m_bGamespeed
-    unsigned char lock_speed_156; // +0x156 m_bLockGamespeed
-    char pad_157[0x175 - 0x157];
-    unsigned char bonuses_175;    // +0x175 m_bTeamBonuses
-    unsigned char lock_bonus_176; // +0x176 m_bLockTeamBonuses
-    char pad_177[0x178 - 0x177];
-    int field_178;                // +0x178
-    int field_17c;                // +0x17C
-    int field_180;                // +0x180 launched
-    int field_184;                // +0x184 presets retrieved
-    int field_188;                // +0x188 player id set
-    int field_18c;                // +0x18C
-
-    int Status_4337C0();
-    unsigned char Flag_433E50();
-    char Get_433E70(int* a2, int* a3);
-    int Presets_434530(int* out);
-    char GetSettings_433EA0(void* out);
-    int Receive_433ED0();
-    void Satisfy_434460(int what);
-    long RequestPresets_434570();
-    long Send_434640(void* data, unsigned int len, G433550 guid);
-    void Release_433780();
-};
 
 #include <string.h>
 #pragma intrinsic(strcpy)   // T433550Opts inline ctor (0x433550)

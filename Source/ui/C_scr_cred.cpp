@@ -13,12 +13,8 @@ class Td4d6a40 {
 public:
     void Other_4d6a40();
 };
-class Sd4D6A20 {
-public:
-    Sd4D6A20* D_4D6A20(int flags);
-};
 MATCH_FUNC(0x4D6A20)
-Sd4D6A20* Sd4D6A20::D_4D6A20(int flags)
+C_scr_cred* C_scr_cred::D_4D6A20(int flags)
 {
     ((Td4d6a40*)this)->Other_4d6a40();
     if (flags & 1)

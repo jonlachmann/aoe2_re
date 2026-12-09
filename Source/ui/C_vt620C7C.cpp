@@ -36,10 +36,6 @@ public:
 };
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
-class Sd473CB0 {
-public:
-    Sd473CB0* D_473CB0(int flags);
-};
 
 class Td475980 {
 public:
@@ -63,10 +59,6 @@ class Td4778b0 {
 public:
     void Other_4778b0();
 };
-class Sd4772D0 {
-public:
-    Sd4772D0* D_4772D0(int flags);
-};
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x4771A0 — helper call then three-argument call on the subobject at +0x16d.
@@ -84,7 +76,7 @@ public:
     void M_4745D0(int a1);
 };
 MATCH_FUNC(0x473CB0)
-Sd473CB0* Sd473CB0::D_473CB0(int flags)
+C_vt620C7C* C_vt620C7C::D_473CB0(int flags)
 {
     ((Td474250*)this)->Other_474250();
     if (flags & 1)
@@ -376,7 +368,7 @@ void Sb4771A0::M_4771A0(int a1)
     sub_4BEBD0(a1, (char*)this + 0x16d, 1);
 }
 MATCH_FUNC(0x4772D0)
-Sd4772D0* Sd4772D0::D_4772D0(int flags)
+C_vt621110* C_vt621110::D_4772D0(int flags)
 {
     ((Td4778b0*)this)->Other_4778b0();
     if (flags & 1)

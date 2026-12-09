@@ -599,12 +599,8 @@ class Td4b7ff0 {
 public:
     void Other_4b7ff0();
 };
-class Sd4B7FD0 {
-public:
-    Sd4B7FD0* D_4B7FD0(int flags);
-};
 MATCH_FUNC(0x4B7FD0)
-Sd4B7FD0* Sd4B7FD0::D_4B7FD0(int flags)
+C_pnl_pic* C_pnl_pic::D_4B7FD0(int flags)
 {
     ((Td4b7ff0*)this)->Other_4b7ff0();
     if (flags & 1)

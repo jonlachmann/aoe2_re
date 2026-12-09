@@ -195,12 +195,8 @@ class Td5c8790 {
 public:
     void Other_5c8790();
 };
-class Sd5C8770 {
-public:
-    Sd5C8770* D_5C8770(int flags);
-};
 MATCH_FUNC(0x5C8770)
-Sd5C8770* Sd5C8770::D_5C8770(int flags)
+C_vt62C9CC* C_vt62C9CC::D_5C8770(int flags)
 {
     ((Td5c8790*)this)->Other_5c8790();
     if (flags & 1)
@@ -1472,13 +1468,8 @@ int C_TribeWorld::Score_5CF6E0(short id)
 }
 
 // ---- 0x5CF950/0x5CF980: per-player byte table at +0x28A (formerly sim/free_sim.cpp).
-class S5CF950 {
-public:
-    char pad_00[0x28a];
-    int Set_5CF950(int x, int y);
-};
 MATCH_FUNC(0x5CF950)
-int S5CF950::Set_5CF950(int x, int y)
+int C_vt62C9CC::Set_5CF950(int x, int y)
 {
     if (x < 1 || x >= 9 || y < 1 || y > 5)
         return 0;
@@ -1486,13 +1477,8 @@ int S5CF950::Set_5CF950(int x, int y)
     return 1;
 }
 
-class S5CF980 {
-public:
-    char pad_00[0x28a];
-    int Get_5CF980(int index);
-};
 MATCH_FUNC(0x5CF980)
-int S5CF980::Get_5CF980(int index)
+int C_vt62C9CC::Get_5CF980(int index)
 {
     if (index < 1 || index >= 9)
         return -1;

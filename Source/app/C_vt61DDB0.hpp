@@ -95,4 +95,5 @@ public:
     char M_41AB80(int a1, int a2, int a3, int a4, int id, int a6);
     unsigned char Min_41ABD0();
     char M_41AC30(int id);
+    C_vt61DDB0* D_41A440(int flags);   // 0x41A440 scalar deleting dtor
 };

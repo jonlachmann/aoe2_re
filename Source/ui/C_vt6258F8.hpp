@@ -92,6 +92,7 @@ public:
     int field_164;                // +0x164
     int field_168;                // +0x168
     int field_16c;                // +0x16C
+    C_vt622744* D_4B12F0(int flags);   // 0x4B12F0 scalar deleting dtor (slot 0)
 };
 
 
@@ -309,4 +310,5 @@ public:
     void M_4FC7D0();              // create the option labels/drop-downs
     void M_4FD4A0();              // fill the drop-downs from the game settings
     void M_4FE070();
+    C_vt6258F8* D_4F5A90(int flags);   // 0x4F5A90 scalar deleting dtor
 };

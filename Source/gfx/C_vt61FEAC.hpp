@@ -12,4 +12,5 @@ public:
     C_vt621F6C* field_804;        // +0x804
 
     int M_44F170(int a1, int x, int y, int a4, int a5);
+    C_vt61FEAC* D_44EF00(int flags);   // 0x44EF00 scalar deleting dtor (slot 0)
 };

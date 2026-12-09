@@ -18,14 +18,6 @@ public:
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td596a60 {
-public:
-    void Other_596a60();
-};
-class Sd596190 {
-public:
-    Sd596190* D_596190(int flags);
-};
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
@@ -142,9 +134,9 @@ TMasterTbl80_5962A0::TMasterTbl80_5962A0(int fd, void** tbl, int a3, int a4, int
 #endif
 
 MATCH_FUNC(0x596190)
-Sd596190* Sd596190::D_596190(int flags)
+C_vt62B0A8* C_vt62B0A8::D_596190(int flags)
 {
-    ((Td596a60*)this)->Other_596a60();
+    Init_596A60();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

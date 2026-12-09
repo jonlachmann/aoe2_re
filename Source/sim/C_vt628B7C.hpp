@@ -88,4 +88,5 @@ public:
     int Cancel_547080();
     char Make_546FF0(int* out);
     void Progress_547130(short* type, short* pct, int a3, int a4);
+    C_vt628B7C* D_546830(int flags);   // 0x546830 scalar deleting dtor
 };

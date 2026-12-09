@@ -34,27 +34,15 @@ public:
     int Get_4AFA10();
 };
 
-class Td4af270 {
-public:
-    void Other_4af270();
-};
-class Sd4AF250 {
-public:
-    Sd4AF250* D_4AF250(int flags);
-};
 
 class Td4b2c40 {
 public:
     void Other_4b2c40();
 };
-class Sd4B2C20 {
-public:
-    Sd4B2C20* D_4B2C20(int flags);
-};
 MATCH_FUNC(0x4AF250)
-Sd4AF250* Sd4AF250::D_4AF250(int flags)
+C_pnl_btn* C_pnl_btn::D_4AF250(int flags)
 {
-    ((Td4af270*)this)->Other_4af270();
+    M_4AF270();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -91,7 +79,7 @@ int S4AFA10::Get_4AFA10()
     return *(int*)((char*)this + 0x11c + index * 4);
 }
 MATCH_FUNC(0x4B2C20)
-Sd4B2C20* Sd4B2C20::D_4B2C20(int flags)
+C_pnl_btn* C_pnl_btn::D_4B2C20(int flags)
 {
     ((Td4b2c40*)this)->Other_4b2c40();
     if (flags & 1)

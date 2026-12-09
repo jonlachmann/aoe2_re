@@ -24,12 +24,8 @@ class Td56afa0 {
 public:
     void Other_56afa0();
 };
-class Sd56AC10 {
-public:
-    Sd56AC10* D_56AC10(int flags);
-};
 MATCH_FUNC(0x56AC10)
-Sd56AC10* Sd56AC10::D_56AC10(int flags)
+C_vt6299CC* C_vt6299CC::D_56AC10(int flags)
 {
     ((Td56afa0*)this)->Other_56afa0();
     if (flags & 1)

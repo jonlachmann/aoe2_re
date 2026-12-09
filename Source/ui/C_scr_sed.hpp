@@ -403,4 +403,5 @@ public:
     void M_516540(int sel);
     void M_516600(int value);   // 0x516600 (not reconstructed)
     void M_5168A0();
+    C_scr_sed* D_5061F0(int flags);   // 0x5061F0 scalar deleting dtor
 };

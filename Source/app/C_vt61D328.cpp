@@ -8,10 +8,6 @@ class Td40aaa0 {
 public:
     void Other_40aaa0();
 };
-class Sd40A5C0 {
-public:
-    Sd40A5C0* D_40A5C0(int flags);
-};
 #ifndef MATCHED_NATIVE
 // 0x40A480 — "Build AI" module constructor (vtable 0x61D328, id 0x3E9): AI
 // module base 0x411450, an empty build list (sentinel node at +0xF0, ctor
@@ -72,7 +68,7 @@ T_40A480::T_40A480(int a1, int a2)
 #endif
 
 MATCH_FUNC(0x40A5C0)
-Sd40A5C0* Sd40A5C0::D_40A5C0(int flags)
+C_vt61D328* C_vt61D328::D_40A5C0(int flags)
 {
     ((Td40aaa0*)this)->Other_40aaa0();
     if (flags & 1)

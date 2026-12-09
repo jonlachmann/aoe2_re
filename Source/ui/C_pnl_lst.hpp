@@ -144,6 +144,7 @@ public:
     void Focus_4B67F0(int on);    // slot +0xD0
     int Char_4B5F60(int ch, int count); // slot +0x5C
     void Draw_4B6330();           // slot +0x30
+    C_pnl_lst* D_4B59D0(int flags);   // 0x4B59D0 scalar deleting dtor
 };
 
 // 0x4BCE40 view (body in ui/C_pnl_lst.cpp).

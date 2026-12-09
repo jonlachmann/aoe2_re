@@ -31,4 +31,5 @@ public:
     void Load_4735E0(int fd);
     int Raise_4737A0(int x, int y, unsigned char amount);
     int Lower_473930(int x, int y, unsigned char amount);
+    C_vt620BF8* D_4734B0(int flags);   // 0x4734B0 scalar deleting dtor
 };

@@ -1,6 +1,8 @@
 // free_gfx — gfx-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "app/C_vt61DA40.hpp"
+#include "ui/C_TribePopUpHelp.hpp"
 #include "Function.hpp"
 #include "matched_mem.h"
 
@@ -602,12 +604,8 @@ class Td45a5e0 {
 public:
     void Other_45a5e0();
 };
-class Sd45A5C0 {
-public:
-    Sd45A5C0* D_45A5C0(int flags);
-};
 MATCH_FUNC(0x45A5C0)
-Sd45A5C0* Sd45A5C0::D_45A5C0(int flags)
+C_TribePopUpHelp* C_TribePopUpHelp::D_45A5C0(int flags)
 {
     ((Td45a5e0*)this)->Other_45a5e0();
     if (flags & 1)
@@ -619,12 +617,8 @@ class Td41a150 {
 public:
     void Other_41a150();
 };
-class Sd45D0F0 {
-public:
-    Sd45D0F0* D_45D0F0(int flags);
-};
 MATCH_FUNC(0x45D0F0)
-Sd45D0F0* Sd45D0F0::D_45D0F0(int flags)
+C_vt61DA40* C_vt61DA40::D_45D0F0(int flags)
 {
     ((Td41a150*)this)->Other_41a150();
     if (flags & 1)

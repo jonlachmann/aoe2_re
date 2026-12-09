@@ -3,6 +3,7 @@
 // whose ctor 0x5C3170 calls 0x5DE810 as its base init). Ctor body 0x5DE810,
 // deleting dtor 0x5DE830, slot 12 draw 0x5DED00 (inherited by 0x62C634).
 // Bodies moved out of free_engine-late.cpp under their raw views.
+#include "sim/C_diam_map.hpp"
 #include "Function.hpp"
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
@@ -37,12 +38,8 @@ class Td5c3200 {
 public:
     void Other_5c3200();
 };
-class Sd5DE830 {
-public:
-    Sd5DE830* D_5DE830(int flags);
-};
 MATCH_FUNC(0x5DE830)
-Sd5DE830* Sd5DE830::D_5DE830(int flags)
+C_diam_map* C_diam_map::D_5DE830(int flags)
 {
     ((Td5c3200*)this)->Other_5c3200();
     if (flags & 1)

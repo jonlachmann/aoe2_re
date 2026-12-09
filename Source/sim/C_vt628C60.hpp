@@ -3,3 +3,8 @@
 #pragma once
 
 #include "Function.hpp"
+
+class C_vt628C60 {
+public:
+    C_vt628C60* D_547220(int flags);   // 0x547220 scalar deleting dtor (slot 0)
+};

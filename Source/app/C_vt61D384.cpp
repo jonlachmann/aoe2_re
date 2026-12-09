@@ -2,6 +2,7 @@
 // 0x411450 plus two build lists whose sentinels are C_vt61D380 nodes
 // (+0xF4 and +0x178).
 #include "Function.hpp"
+#include "C_vt61D384.hpp"
 #include "C_vt61D380.hpp"
 #include "matched_mem.h"
 #include <string.h>
@@ -23,34 +24,6 @@ public:
     N40C530* prev_70;             // +0x70
 };
 
-class C_vt61D384 {
-public:
-    char pad_00[0xf0];
-    int count_f0;                 // +0xF0 build-list length
-    C_vt61D380 list_f4;           // +0xF4 sentinel (links at +0x160/+0x164)
-    int count_174;                // +0x174 second build-list length
-    C_vt61D380 list_178;          // +0x178 second sentinel (links +0x1E4/+0x1E8)
-    char name_1f8[0x104];         // +0x1F8
-    float off_2fc;                // +0x2FC
-    float off_300;                // +0x300
-    float off_304;                // +0x304
-    int width_308;                // +0x308
-    int height_30c;               // +0x30C
-
-    void MoveToFront_40B370(C_vt61D380* n);
-    void Shift_40C530(int w, int h, float dx, float dy, float dz);
-    void Clear_40C9D0();
-    void Clear_40CA20();
-    void SetAt_40C720(C_vt61D380* key, int v);
-    void Dec_40C880(int a1, int a2, int n);
-    void Inc_40C8B0(int a1, int a2, int n);
-    N40C530* FindAt_40C980(float x, float y);
-    C_vt61D380* Find_40C8E0(int a1, int a2);
-    int Take_40C770(C_vt61D380* key, int flag);
-    int TakeAt_40C7F0(float x, float y, int flag);
-    int Save_40BD60(int fd);
-    int Load_40C240(char* name, int w, int h, float dx, float dy, float dz);
-};
 
 // Folded 4-byte getter / setter of +0x0C as the build-list bodies call them.
 class N40C770 { public: int Get_47DA00(); void Set_43A090(int v); };

@@ -34,18 +34,10 @@ C_vt61D604* C_vt61D604::Init_4113A0(char* name, int id)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td411420 {
-public:
-    void Other_411420();
-};
-class Sd411400 {
-public:
-    Sd411400* D_411400(int flags);
-};
 MATCH_FUNC(0x411400)
-Sd411400* Sd411400::D_411400(int flags)
+C_vt61D604* C_vt61D604::D_411400(int flags)
 {
-    ((Td411420*)this)->Other_411420();
+    SetVt_411420();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

@@ -3,6 +3,7 @@
 // the 0x487300 clear.
 // 0x487420 registers 0x487550 as a callback on g_66db74 so map updates reach
 // every quadtree through 0x487510.
+#include "C_cluster_4872D0.hpp"
 #include "C_cluster_483790.hpp"
 
 struct S4873F0Unit { char pad[0x6e]; short kind_6e; };
@@ -10,20 +11,6 @@ struct S4873F0World { char pad[0x5e]; short n_5e; int* tbl_60; };
 class S4873F0Sink { public: void Set_49C1B0(void* cb, void* ctx); };
 extern S4873F0Sink* g_66db74;
 
-class C_cluster_4872D0 {
-public:
-    C_cluster_483790** items;   // +0x00
-    int count;                  // +0x04
-    S4873F0World* world;        // +0x08
-
-    void Clear_487300();
-    C_cluster_483790* Get_487370(S4873F0Unit* u);
-    C_cluster_483790* Find_4873A0(int a, int b);
-    void Add_4873F0(S4873F0Unit* u);
-    void Add_487420(int a, int b);
-    void Update_487510(int a, int b, int c, int d);
-    static void Notify_487550(C_cluster_4872D0* self, int a, int b, int c, int d);
-};
 
 // 0x4872D0 — ctor: empty array for the given world (+0x08).
 class S4872D0 {

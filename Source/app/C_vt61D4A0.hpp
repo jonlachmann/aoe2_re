@@ -16,4 +16,5 @@ public:
     void Dtor_40D640();
     int Save_40D660(int fd);
     void SetPersonality_40D690(int kind);
+    C_vt61D4A0* D_40D4B0(int flags);   // 0x40D4B0 scalar deleting dtor (slot 0)
 };

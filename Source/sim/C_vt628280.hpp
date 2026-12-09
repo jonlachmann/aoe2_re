@@ -10,4 +10,5 @@
 class C_vt628280 {
 public:
     void Init_53E8D0();
+    C_vt628280* D_53E850(int flags);   // 0x53E850 scalar deleting dtor
 };

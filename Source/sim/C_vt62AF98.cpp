@@ -29,18 +29,10 @@ public:
     void Apply_4629C0(short id, C_vt62B5A0* p);
 };
 
-class Td595ad0 {
-public:
-    void Other_595ad0();
-};
-class Sd595AB0 {
-public:
-    Sd595AB0* D_595AB0(int flags);
-};
 MATCH_FUNC(0x595AB0)
-Sd595AB0* Sd595AB0::D_595AB0(int flags)
+C_vt62AF98* C_vt62AF98::D_595AB0(int flags)
 {
-    ((Td595ad0*)this)->Other_595ad0();
+    M_595AD0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

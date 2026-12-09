@@ -11,23 +11,15 @@ class Tc5CFFB0 {
 public:
     void Other_5CFFB0(int a1, int a2, int a3, int a4);
 };
-class Sc5C3090 {
-public:
-    Sc5C3090* Init_5C3090(int a1, int a2, int a3, int a4);
-};
 MATCH_FUNC(0x5C3090)
-Sc5C3090* Sc5C3090::Init_5C3090(int a1, int a2, int a3, int a4)
+C_cluster_5C30C0* C_cluster_5C30C0::Init_5C3090(int a1, int a2, int a3, int a4)
 {
     ((Tc5CFFB0*)this)->Other_5CFFB0(a1, a2, a3, a4);
     *(void**)this = &g_vt_62C5A4;
     return this;
 }
-class Sc5C30C0 {
-public:
-    Sc5C30C0* Init_5C30C0(int a1);
-};
 MATCH_FUNC(0x5C30C0)
-Sc5C30C0* Sc5C30C0::Init_5C30C0(int a1)
+C_cluster_5C30C0* C_cluster_5C30C0::Init_5C30C0(int a1)
 {
     ((Tc5D0370*)this)->Other_5D0370(a1);
     *(void**)this = &g_vt_62C5A4;

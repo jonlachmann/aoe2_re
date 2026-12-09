@@ -391,3 +391,15 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
 - **Increment-before-store copy loops**: `while ((c = s[i]) != ',') { i++; buf[n++] = c; }` (42E120).
 - **Loop rotation**: `int cur = n; while (cur > lim) { cur = f(); ... }` tests `n` on entry, `cur` at the bottom (42D020).
 - Comm-object row loops to 0x6D98/0x2EF8 are `unsigned i <= 501` (502 rows).
+
+### Structure lessons (S6: TU-local views -> owner headers)
+- Folding a method onto its real class didn't change VC6 output in any of 456 folds: adding the decl to a
+  header class (with or without vptr), returning `Owner*`, replacing a Td cast with a direct non-inline call,
+  same-width char*/int param swaps, moving an inline helper into the header. /O2 inlines only `inline`.
+- Cheapest big win: promote a whole TU-local class into its owner header, with its by-value deps
+  (structs, typedefs, inline helpers); forward-declare pointer-only types.
+- function_map `class` is unreliable for shared base slots (0x409CC0 sits in 34 vtables): take the slot
+  class with the greatest anchor <= the address; if that isn't the file's class, don't guess.
+- Method-only views are always safe to fold; views with fields only when all their methods are MATCH
+  (the byte check then catches offset mismatches).
+- Address-named ctor/dtor views (`T_xxx`) stay: match.py needs the address in the name.

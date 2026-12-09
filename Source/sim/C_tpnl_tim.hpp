@@ -111,4 +111,5 @@ public:
     int HandleIdle_5ACC70();
     void Refresh_5AC630();
     void SetPlayer_5AC660(int mode, int index);
+    C_tpnl_tim* D_5AC3F0(int flags);   // 0x5AC3F0 scalar deleting dtor
 };

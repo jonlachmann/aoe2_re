@@ -51,4 +51,6 @@ public:
     C_cluster_437740* Init_437100(int a1);
     void Free_4371A0();           // 0x4371A0 delete[] records
     int Tally_4376D0(int row);    // 0x4376D0 quarter of a +0x8FC tally row
+    C_cluster_437740* Init_4373F0();
+    void Get_437710(int* a, int* b, int* c);
 };

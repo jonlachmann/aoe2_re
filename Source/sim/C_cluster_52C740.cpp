@@ -1,6 +1,7 @@
 // C_cluster_52C740 — string-keyed chained hash table (no vtable): +0x00 bucket
 // count, +0x04 bucket array. A node is {next, malloc'd key copy, 4-byte value}.
 #include "Function.hpp"
+#include "C_cluster_52C740.hpp"
 #include <string.h>
 
 extern void* __cdecl sub_5F8F80(int size);                // malloc
@@ -17,17 +18,6 @@ struct T52C740Node {
     T52C740Value value;           // +0x08
 };
 
-class C_cluster_52C740 {
-public:
-    unsigned int field_00;        // +0x00 bucket count
-    T52C740Node** field_04;       // +0x04 buckets
-
-    C_cluster_52C740* Init_52C6B0(int n);
-    void Free_52C6F0();
-    int Hash_52C740(const char* key);
-    T52C740Value* Find_52C7B0(const char* key, T52C740Value* v);
-    T52C740Value* Get_52C8C0(const char* key, char kind);
-};
 
 // 0x52C6B0 — ctor: n empty buckets.
 MATCH_FUNC(0x52C6B0)

@@ -1,5 +1,6 @@
 // C_tpnl_inv — in-game inventory/resource panel (tpnl_inv). Idle tick at 0x5A6F90.
 #include "Function.hpp"
+#include "C_tpnl_inv.hpp"
 #include "ui/C_vt621F6C.hpp"    // TField20Obj draw area, C_vt621F6C parent panel
 
 #ifndef MATCHED_NATIVE
@@ -31,66 +32,6 @@ struct C_tpnl_inv_App {
 };
 extern C_tpnl_inv_App* g_tpnl_inv_6645C4;
 
-class C_tpnl_inv {
-public:
-    virtual void v_000();
-    virtual void v_004();
-    virtual void v_008();
-    virtual void v_00c();
-    virtual void v_010();
-    virtual void v_014();
-    virtual void v_018();
-    virtual void v_01c();
-    virtual void v_020(int a);
-    virtual void v_024();
-    virtual void v_028(int a);                                 // +0x28 pre/post hook
-    virtual void v_02c();                                      // +0x2C post-draw
-    char pad_04[0x0c - 0x04];
-    int field_0c;                  // +0x0C x
-    int field_10;                  // +0x10 y
-    char pad_14[0x20 - 0x14];
-    TField20Obj* field_20;         // +0x20 draw area
-    int rect_24[4];                // +0x24 panel rect
-    char pad_34[0x38 - 0x34];
-    int field_38;                  // +0x38 redraw state
-    char pad_3c[0x40 - 0x3c];
-    C_vt621F6C* field_40;          // +0x40 parent panel
-    char pad_44[0x6c - 0x44];
-    int field_6c;                  // +0x6C active
-    int field_70;                  // +0x70 visible
-    char pad_74[0x8c - 0x74];
-    int field_8c;                  // +0x8C background mode
-    char pad_90[0xf8 - 0x90];
-    int field_f8;                  // +0xF8
-    C_tpnl_inv_Player* field_fc;   // +0xFC
-    float field_100;               // +0x100 cached resources
-    float field_104;               // +0x104
-    float field_108;               // +0x108
-    float field_10c;               // +0x10C
-    float field_110;               // +0x110
-    float field_114;               // +0x114
-    float field_118;               // +0x118
-    unsigned long field_11c;       // +0x11C last poll time
-    unsigned long field_120;       // +0x120 poll interval
-    int field_124;                 // +0x124 font handle
-    int field_128;                 // +0x128 text colour (0x5A6E80)
-    int field_12c;                 // +0x12C shadow colour (0x5A6E80)
-    unsigned char row_on_130[7];   // +0x130..+0x136 row-draw flags (0x5A6B60)
-    char pad_137;
-    unsigned long field_138;       // +0x138 last blink time
-    char field_13c;                // +0x13C blink enabled
-    char field_13d;                // +0x13D blink phase
-    char pad_13e[0x190 - 0x13e];
-    void* field_190;               // +0x190 row-draw object (0x51EFF0)
-    void Base_4A1160();
-    void M_5A70E0(void* p);
-    void M_5A72E0(unsigned int a1, char a2);
-    int M_5A73C0(int x, int y, int a3);
-    void Refresh_5A7100();
-    void M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
-    void Draw_5A6B60();
-    int HandleIdle_5A6F90();
-};
 
 class T5A6B60Obj190 {
 public:
@@ -327,10 +268,6 @@ class Td5a6ac0 {
 public:
     void Other_5a6ac0();
 };
-class Sd5A6A80 {
-public:
-    Sd5A6A80* D_5A6A80(int flags);
-};
 
 // 0x5A6AA0 — store two arguments then vtable call with constant one.
 struct VT5A6AA0 {
@@ -345,7 +282,7 @@ public:
     void M_5A6AA0(int a1, int a2);
 };
 MATCH_FUNC(0x5A6A80)
-Sd5A6A80* Sd5A6A80::D_5A6A80(int flags)
+C_tpnl_inv* C_tpnl_inv::D_5A6A80(int flags)
 {
     ((Td5a6ac0*)this)->Other_5a6ac0();
     if (flags & 1)

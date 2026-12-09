@@ -538,4 +538,5 @@ public:
     char pad_1808[0x1814 - 0x1808];
     int f1814;                    // +0x1814
     int f1818;                    // +0x1818
+    C_scr_game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
 };

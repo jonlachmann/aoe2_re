@@ -54,4 +54,5 @@ public:
     void FillPlayers_4D5C20();
     void FillCampaigns_4D5D40();
     void Start_4D5E00();
+    C_vt6244B8* D_4D5890(int flags);   // 0x4D5890 scalar deleting dtor
 };

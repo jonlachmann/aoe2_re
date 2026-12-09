@@ -32,4 +32,5 @@ public:
     int field_120;                // +0x120
 
     void M_4CD0F0(int a1, int a2);
+    C_vt623C5C* D_4CCAD0(int flags);   // 0x4CCAD0 scalar deleting dtor
 };

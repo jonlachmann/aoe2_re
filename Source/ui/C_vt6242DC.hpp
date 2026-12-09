@@ -48,4 +48,5 @@ public:
     int Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4); // slot +0xC4
     int M_4A6090(char* text, char* name, int w, int h);          // yes/no dialog
     int M_4D5340();
+    C_vt6242DC* D_4D4460(int flags);   // 0x4D4460 scalar deleting dtor
 };

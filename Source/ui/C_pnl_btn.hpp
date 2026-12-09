@@ -101,4 +101,6 @@ public:
     int M_5C6880(int a, int b, int c, int d);
     int M_4B0AE0(int a1, int a2, int a3, int a4);
     int M_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named C_pnl_inp::M_4B0BA0)
+    C_pnl_btn* D_4AF250(int flags);   // 0x4AF250 scalar deleting dtor
+    C_pnl_btn* D_4B2C20(int flags);   // 0x4B2C20 scalar deleting dtor
 };

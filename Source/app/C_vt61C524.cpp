@@ -1,57 +1,21 @@
+#include "C_vt61D2C0.hpp"
+#include "C_vt61C71C.hpp"
 #include "C_vt61C524.hpp"
 
-class S409DF0 {
-public:
-    char pad_00[0x24];
-    float Get_409DF0();
-};
-class S409E00 {
-public:
-    char pad_00[0x28];
-    float Get_409E00();
-};
 
 // 0x4013E0 — install the vtable at 0x61C524 and forward to 0x409630.
 extern void sub_409630();
-class S4013E0 {
-public:
-    void M_4013E0();
-};
 
 // 0x402EB0 — install the vtable at 0x61C71C and forward to 0x409630.
-class S402EB0 {
-public:
-    void M_402EB0();
-};
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td4013e0 {
-public:
-    void Other_4013e0();
-};
-class Sd401150 {
-public:
-    Sd401150* D_401150(int flags);
-};
 
-class Td402eb0 {
-public:
-    void Other_402eb0();
-};
-class Sd402DF0 {
-public:
-    Sd402DF0* D_402DF0(int flags);
-};
 
 class Td409630 {
 public:
     void Other_409630();
-};
-class Sd4095E0 {
-public:
-    Sd4095E0* D_4095E0(int flags);
 };
 
 // --- 0x406330: mode write + node/data derived value pair.
@@ -202,9 +166,9 @@ T_4012F0::T_4012F0(U61C524* unit, float x, float y, float z, int a5, int a6, int
 }
 #endif
 MATCH_FUNC(0x401150)
-Sd401150* Sd401150::D_401150(int flags)
+C_vt61C524* C_vt61C524::D_401150(int flags)
 {
-    ((Td4013e0*)this)->Other_4013e0();
+    M_4013E0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -314,7 +278,7 @@ T_401170::T_401170(U61C524* unit, U61C524* target, int a3, int a4, int a5, float
 #endif
 
 MATCH_FUNC(0x4013E0)
-void S4013E0::M_4013E0()
+void C_vt61C524::M_4013E0()
 {
     *(void**)this = (void*)0x61C524;
     sub_409630();
@@ -421,15 +385,15 @@ T_402E10::T_402E10(U61C524* unit, int a2, U61C524* target) : BAct(unit, 1), fiel
 }
 #endif
 MATCH_FUNC(0x402DF0)
-Sd402DF0* Sd402DF0::D_402DF0(int flags)
+C_vt61C71C* C_vt61C71C::D_402DF0(int flags)
 {
-    ((Td402eb0*)this)->Other_402eb0();
+    M_402EB0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x402EB0)
-void S402EB0::M_402EB0()
+void C_vt61C71C::M_402EB0()
 {
     *(void**)this = (void*)0x61C71C;
     sub_409630();
@@ -1204,7 +1168,7 @@ void Sc406330::M_406330(char a1)
     }
 }
 MATCH_FUNC(0x4095E0)
-Sd4095E0* Sd4095E0::D_4095E0(int flags)
+C_vt61D2C0* C_vt61D2C0::D_4095E0(int flags)
 {
     ((Td409630*)this)->Other_409630();
     if (flags & 1)
@@ -1213,26 +1177,21 @@ Sd4095E0* Sd4095E0::D_4095E0(int flags)
 }
 
 // 0x409DE0 (formerly app/free_app.cpp).
-class S409DE0 {
-public:
-    char pad_00[0x20];
-    float Get_409DE0();
-};
 
 MATCH_FUNC(0x409DE0)
-float S409DE0::Get_409DE0()
+float C_vt61C524::Get_409DE0()
 {
     return *(float*)((char*)this + 0x20);
 }
 
 MATCH_FUNC(0x409DF0)
-float S409DF0::Get_409DF0()
+float C_vt61C524::Get_409DF0()
 {
     return *(float*)((char*)this + 0x24);
 }
 
 MATCH_FUNC(0x409E00)
-float S409E00::Get_409E00()
+float C_vt61C524::Get_409E00()
 {
     return *(float*)((char*)this + 0x28);
 }
@@ -1419,12 +1378,8 @@ struct E_402890 {
     char pad_00[0x34];
     int f34, f38, f3c, f40;       // +0x34..+0x40
 };
-class T_402890 : public C_vt61C524 {
-public:
-    void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
-};
 MATCH_FUNC(0x402890)
-void T_402890::Remap_402890(M61C524* m, E_402890* from, E_402890* to)
+void C_vt61C524::Remap_402890(M61C524* m, E_402890* from, E_402890* to)
 {
     if (field_40)
     {
@@ -1808,14 +1763,8 @@ void T_409BD0::M_409BD0(O_409BD0* o)
 
 // 0x409CC0 — action state name (state +0x0C) into buf.
 #include <string.h>
-class T_409CC0 {
-public:
-    char pad_00[0xc];
-    unsigned char state_0c;       // +0x0C
-    void StateName_409CC0(char* buf);
-};
 MATCH_FUNC(0x409CC0)
-void T_409CC0::StateName_409CC0(char* buf)
+void C_vt61C524::StateName_409CC0(char* buf)
 {
     switch (state_0c)
     {

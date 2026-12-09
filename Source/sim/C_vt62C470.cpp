@@ -1,6 +1,7 @@
 // C_vt62C470 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt62C470.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -25,10 +26,6 @@ extern void __cdecl sub_5F90B0(void* p);
 class Td5c09d0 {
 public:
     void Other_5c09d0();
-};
-class Sd5C09B0 {
-public:
-    Sd5C09B0* D_5C09B0(int flags);
 };
 // 0x5C0950 — copy ctor from a master: base 0x4CD260(src), vptr 0x62C470,
 // +0x14 / +0x18 from the master's 0x5C21A0 / 0x4CF690.
@@ -56,7 +53,7 @@ C_vt62C470_5C0950::C_vt62C470_5C0950(T5C0950Src* src) : T4CD260Base(src)
 #endif
 
 MATCH_FUNC(0x5C09B0)
-Sd5C09B0* Sd5C09B0::D_5C09B0(int flags)
+C_vt62C470* C_vt62C470::D_5C09B0(int flags)
 {
     ((Td5c09d0*)this)->Other_5c09d0();
     if (flags & 1)

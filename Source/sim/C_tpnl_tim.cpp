@@ -122,12 +122,8 @@ class Td5ac410 {
 public:
     void Other_5ac410();
 };
-class Sd5AC3F0 {
-public:
-    Sd5AC3F0* D_5AC3F0(int flags);
-};
 MATCH_FUNC(0x5AC3F0)
-Sd5AC3F0* Sd5AC3F0::D_5AC3F0(int flags)
+C_tpnl_tim* C_tpnl_tim::D_5AC3F0(int flags)
 {
     ((Td5ac410*)this)->Other_5ac410();
     if (flags & 1)

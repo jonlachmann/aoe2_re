@@ -61,4 +61,5 @@ public:
     void M_4B8B20(int pos);              // 0x4B8B20 set position, place the thumb
     void DrawAll_4B9600();
     void M_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1);
+    C_pnl_scbr* D_4B8880(int flags);   // 0x4B8880 scalar deleting dtor
 };

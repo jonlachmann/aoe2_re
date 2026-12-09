@@ -48,4 +48,5 @@ public:
     void PlayMusic_4D3970();
     void GetColors_4D3B00(int index, int* color, int* shadow);
     void M_4D3C10();
+    C_scr_ach* D_4D0AD0(int flags);   // 0x4D0AD0 scalar deleting dtor
 };

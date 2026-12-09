@@ -1,3 +1,11 @@
+#include "sim/C_vt629C5C.hpp"
+#include "sim/C_vt629B74.hpp"
+#include "app/C_vt61D4A0.hpp"
+#include "app/C_vt61D460.hpp"
+#include "app/C_vt61D384.hpp"
+#include "sim/C_vt627D4C.hpp"
+#include "C_vt61D704.hpp"
+#include "C_vt61D6C8.hpp"
 #include "C_vt61CE24.hpp"
 #include "globals.hpp"
 
@@ -49,16 +57,8 @@ public:
 };
 
 // 0x4119D0 — install the vtable at 0x61D6C8 and forward to 0x4114F0.
-class S4119D0 {
-public:
-    void M_4119D0();
-};
 
 // 0x411A30 — install the vtable at 0x61D704 and forward to 0x4114F0.
-class S411A30 {
-public:
-    void M_411A30();
-};
 
 // 0x4089C0 — boolean test on the helper result through the pointer at +0x130.
 class T4060A0 {
@@ -74,27 +74,15 @@ class Td40bce0 {
 public:
     void Other_40bce0();
 };
-class Sd40B7B0 {
-public:
-    Sd40B7B0* D_40B7B0(int flags);
-};
 
 class Td40cba0 {
 public:
     void Other_40cba0();
 };
-class Sd40CAD0 {
-public:
-    Sd40CAD0* D_40CAD0(int flags);
-};
 
 class Td40d640 {
 public:
     void Other_40d640();
-};
-class Sd40D4B0 {
-public:
-    Sd40D4B0* D_40D4B0(int flags);
 };
 
 class Sd410820 {
@@ -106,27 +94,15 @@ class Td4114f0 {
 public:
     void Other_4114f0();
 };
-class Sd411430 {
-public:
-    Sd411430* D_411430(int flags);
-};
 
 class Td4119d0 {
 public:
     void Other_4119d0();
 };
-class Sd4119B0 {
-public:
-    Sd4119B0* D_4119B0(int flags);
-};
 
 class Td411a30 {
 public:
     void Other_411a30();
-};
-class Sd411A10 {
-public:
-    Sd411A10* D_411A10(int flags);
 };
 
 // 0x408C20 — one-argument call on the field at +0x130, zero when null.
@@ -482,7 +458,7 @@ void C_vt61CE24::M_408C40(int kind, C_vt61CE24* target, float x, float y, float 
     field_6C->Flush_416ED0();
 }
 MATCH_FUNC(0x40B7B0)
-Sd40B7B0* Sd40B7B0::D_40B7B0(int flags)
+C_vt61D384* C_vt61D384::D_40B7B0(int flags)
 {
     ((Td40bce0*)this)->Other_40bce0();
     if (flags & 1)
@@ -496,7 +472,7 @@ char* S40GetBulk::Get_40C520()
     return (char*)this + 0x1f8;
 }
 MATCH_FUNC(0x40CAD0)
-Sd40CAD0* Sd40CAD0::D_40CAD0(int flags)
+C_vt61D460* C_vt61D460::D_40CAD0(int flags)
 {
     ((Td40cba0*)this)->Other_40cba0();
     if (flags & 1)
@@ -510,7 +486,7 @@ void S40SetBulk::SetInt_40CBC0(int v)
     *(int*)((char*)this + 0xf0) = v;
 }
 MATCH_FUNC(0x40D4B0)
-Sd40D4B0* Sd40D4B0::D_40D4B0(int flags)
+C_vt61D4A0* C_vt61D4A0::D_40D4B0(int flags)
 {
     ((Td40d640*)this)->Other_40d640();
     if (flags & 1)
@@ -539,7 +515,7 @@ void S410840::M_410840()
     sub_4114F0();
 }
 MATCH_FUNC(0x411430)
-Sd411430* Sd411430::D_411430(int flags)
+C_vt61D608* C_vt61D608::D_411430(int flags)
 {
     ((Td4114f0*)this)->Other_4114f0();
     if (flags & 1)
@@ -554,7 +530,7 @@ C_vt61D608Ctors* C_vt61D608Ctors::Init_411980(int a4, int player)
     return this;
 }
 MATCH_FUNC(0x4119B0)
-Sd4119B0* Sd4119B0::D_4119B0(int flags)
+C_vt61D6C8* C_vt61D6C8::D_4119B0(int flags)
 {
     ((Td4119d0*)this)->Other_4119d0();
     if (flags & 1)
@@ -562,7 +538,7 @@ Sd4119B0* Sd4119B0::D_4119B0(int flags)
     return this;
 }
 MATCH_FUNC(0x4119D0)
-void S4119D0::M_4119D0()
+void C_vt61D6C8::M_4119D0()
 {
     *(void**)this = (void*)0x61D6C8;
     sub_4114F0();
@@ -575,7 +551,7 @@ C_vt61D608Ctors* C_vt61D608Ctors::Init_4119E0(int a4, int player)
     return this;
 }
 MATCH_FUNC(0x411A10)
-Sd411A10* Sd411A10::D_411A10(int flags)
+C_vt61D704* C_vt61D704::D_411A10(int flags)
 {
     ((Td411a30*)this)->Other_411a30();
     if (flags & 1)
@@ -583,7 +559,7 @@ Sd411A10* Sd411A10::D_411A10(int flags)
     return this;
 }
 MATCH_FUNC(0x411A30)
-void S411A30::M_411A30()
+void C_vt61D704::M_411A30()
 {
     *(void**)this = (void*)0x61D704;
     sub_4114F0();
@@ -3107,10 +3083,6 @@ class T52AC50 {
 public:
     void Other_52AC50(int a1);
 };
-class S53CC50 {
-public:
-    void M_53CC50(int a1);
-};
 
 class Td532eb0 {
 public:
@@ -3268,18 +3240,10 @@ class Td56e4f0 {
 public:
     void Other_56e4f0();
 };
-class Sd56E010 {
-public:
-    Sd56E010* D_56E010(int flags);
-};
 
 class Td573360 {
 public:
     void Other_573360();
-};
-class Sd571B50 {
-public:
-    Sd571B50* D_571B50(int flags);
 };
 
 MATCH_FUNC(0x52ADE0)
@@ -3389,7 +3353,7 @@ void __cdecl sub_538140()
     sub_48CB20();
 }
 MATCH_FUNC(0x53CC50)
-void S53CC50::M_53CC50(int a1)
+void C_vt627D4C::M_53CC50(int a1)
 {
     ((T52AC50*)this)->Other_52AC50(a1);
 }
@@ -3402,7 +3366,7 @@ Sd55B500* Sd55B500::D_55B500(int flags)
     return this;
 }
 MATCH_FUNC(0x56E010)
-Sd56E010* Sd56E010::D_56E010(int flags)
+C_vt629B74* C_vt629B74::D_56E010(int flags)
 {
     ((Td56e4f0*)this)->Other_56e4f0();
     if (flags & 1)
@@ -3410,7 +3374,7 @@ Sd56E010* Sd56E010::D_56E010(int flags)
     return this;
 }
 MATCH_FUNC(0x571B50)
-Sd571B50* Sd571B50::D_571B50(int flags)
+C_vt629C5C* C_vt629C5C::D_571B50(int flags)
 {
     ((Td573360*)this)->Other_573360();
     if (flags & 1)

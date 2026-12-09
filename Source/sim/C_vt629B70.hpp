@@ -15,4 +15,5 @@ public:
     C_vt629B70* Init_56C630();
     void SetVt_56CB50();
     int Check_56CB60(int a, int code);
+    C_vt629B70* D_56CB30(int flags);   // 0x56CB30 scalar deleting dtor
 };

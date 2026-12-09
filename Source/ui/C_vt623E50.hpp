@@ -17,4 +17,5 @@ public:
     int M_4CD410();
     void M_4CD3E0();              // vptr reset + +0x10 release
     void Copy_4CD430(void* writer);
+    C_vt623E50* D_4CD300(int flags);   // 0x4CD300 scalar deleting dtor
 };

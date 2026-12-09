@@ -34,4 +34,5 @@ public:
     virtual void Vat_5C(int v);
 
     void M_547370(int unused);
+    C_vt628A9C* D_546280(int flags);   // 0x546280 scalar deleting dtor
 };

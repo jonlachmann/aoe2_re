@@ -53,4 +53,5 @@ public:
     unsigned char b44;            // +0x44
     void Percent_548550(short* pct);
     char Update_548490();
+    C_vt628E24* D_548200(int flags);   // 0x548200 scalar deleting dtor
 };

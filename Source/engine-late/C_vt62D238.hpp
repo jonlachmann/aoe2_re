@@ -274,4 +274,5 @@ public:
     struct TWorld298 { char pad_00[4]; char flag_4; ~TWorld298(); void M_5BFF90(); }* obj_298; // +0x298 (0x4E6480 reads +4; 0x5CE600 calls 0x5BFF90; dtor 0x5BFE70)
     class T5C8FF0Obj29C* obj_29c;             // +0x29C (0x5C8FF0: 0x2C-byte object, 0x591BC0)
     class T5CA7E0Obj2A0* obj_2a0;             // +0x2A0 (0x5CA7E0: 0x10-byte object, 0x499CA0)
+    C_vt62D238* D_5E2CD0(int flags);   // 0x5E2CD0 scalar deleting dtor
 };

@@ -52,12 +52,8 @@ class Td4f37c0 {
 public:
     void Other_4f37c0();
 };
-class Sd4F3440 {
-public:
-    Sd4F3440* D_4F3440(int flags);
-};
 MATCH_FUNC(0x4F3440)
-Sd4F3440* Sd4F3440::D_4F3440(int flags)
+C_vt6256F8* C_vt6256F8::D_4F3440(int flags)
 {
     ((Td4f37c0*)this)->Other_4f37c0();
     if (flags & 1)

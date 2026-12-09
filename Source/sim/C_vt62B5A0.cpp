@@ -557,12 +557,8 @@ class Td59cbe0 {
 public:
     void Other_59cbe0();
 };
-class Sd59C5E0 {
-public:
-    Sd59C5E0* D_59C5E0(int flags);
-};
 MATCH_FUNC(0x59C5E0)
-Sd59C5E0* Sd59C5E0::D_59C5E0(int flags)
+C_vt62B5A0* C_vt62B5A0::D_59C5E0(int flags)
 {
     ((Td59cbe0*)this)->Other_59cbe0();
     if (flags & 1)

@@ -16,4 +16,5 @@ public:
     void Init_550980();
     C_vt6296A0* Init_550900(int a1, int a2);
     C_vt6296A0* Init_550950(int a1, int a2);
+    C_vt6296A0* D_550930(int flags);   // 0x550930 scalar deleting dtor
 };

@@ -180,4 +180,6 @@ public:
     int Last_5D1F00(char a2);
     int Best_5D1F20(unsigned char tag);
     int Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
+    C_cluster_5C30C0* Init_5C3090(int a1, int a2, int a3, int a4);
+    C_cluster_5C30C0* Init_5C30C0(int a1);
 };

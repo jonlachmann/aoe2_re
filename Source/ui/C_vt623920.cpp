@@ -94,12 +94,8 @@ class Td4c3b60 {
 public:
     void Other_4c3b60();
 };
-class Sd4C3B40 {
-public:
-    Sd4C3B40* D_4C3B40(int flags);
-};
 MATCH_FUNC(0x4C3B40)
-Sd4C3B40* Sd4C3B40::D_4C3B40(int flags)
+C_vt623920* C_vt623920::D_4C3B40(int flags)
 {
     ((Td4c3b60*)this)->Other_4c3b60();
     if (flags & 1)

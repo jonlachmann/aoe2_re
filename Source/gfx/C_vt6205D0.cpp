@@ -3,6 +3,7 @@
 // 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
 // cell in the visibility bitmask map g_77227C[y][x].
 #include "Function.hpp"
+#include "C_vt6205D0.hpp"
 
 extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 
@@ -92,59 +93,6 @@ struct T6205D0Target {
     short M_52AE00();
 };
 
-class C_vt6205D0 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void Remove_70();     // +0x70
-
-    int id_04;                    // +0x04
-    char pad_08[4];
-    T6205D0Player* owner_0c;      // +0x0C
-    int sprite_10;                // +0x10
-    char pad_14[4];
-    T6205D0Sprite* sprite_18;     // +0x18
-    char pad_1c[0x35 - 0x1c];
-    unsigned char color_35;       // +0x35
-    char pad_36[0x38 - 0x36];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    char pad_40[0x48 - 0x40];
-    unsigned char state_48;       // +0x48
-    char pad_49[0x4e - 0x49];
-    unsigned char kind_4e;        // +0x4E
-    char pad_4f[0xa8 - 0x4f];
-    T6205D0Target* target_a8;     // +0xA8
-    T6205D0Civ* civ_ac;           // +0xAC
-    T6205D0Type* type_b0;         // +0xB0 target's type
-    int owner_b4;                 // +0xB4 target's owner id
-    int* vis_b8;                  // +0xB8 own cell in g_77227C
-    int seen_bc;                  // +0xBC last visibility seen
-    int mask_c0;                  // +0xC0 players that know of it
-    unsigned char b_c4;           // +0xC4
-    unsigned char color_c5;       // +0xC5
-    unsigned char radius_c6;      // +0xC6
-    unsigned char hidden_c7;      // +0xC7
-    int group_c8;                 // +0xC8
-
-    int Init_41A210(int a1, int a2, float x, float y, int a5);
-    char Update_41A2C0();
-    int Init_45D4B0(int a1, int a2, float x, float y, int a5);
-    int Load_45D520(int a1, int a2);
-    void Relink_45D580();
-    char Update_45D630();
-    int Load_41A280(int a1, int a2);
-    void M_529AF0();
-    T6205D0Target* Find_529B40(int id);
-    void Meet_45D880();
-    void SetColor_52ADE0(short v);
-    void Kill_52A990();
-};
 
 extern unsigned char g_7407cc;
 

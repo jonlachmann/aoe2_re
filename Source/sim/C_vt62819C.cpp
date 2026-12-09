@@ -2,6 +2,7 @@
 // dtor, the two ctors, the +0x40 save hook, slot +0x1C, the live-target
 // getter and slot +0x54 (0x53D8E0..0x53E7E0).
 #include "Function.hpp"
+#include "C_vt62819C.hpp"
 #include "globals.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
@@ -41,12 +42,8 @@ class Td53d9f0 {
 public:
     void Other_53d9f0();
 };
-class Sd53D8E0 {
-public:
-    Sd53D8E0* D_53D8E0(int flags);
-};
 MATCH_FUNC(0x53D8E0)
-Sd53D8E0* Sd53D8E0::D_53D8E0(int flags)
+C_vt62819C* C_vt62819C::D_53D8E0(int flags)
 {
     ((Td53d9f0*)this)->Other_53d9f0();
     if (flags & 1)

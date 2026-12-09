@@ -27,4 +27,5 @@ public:
     int Key_4D67B0(int key, int a2, int alt, int ctrl, int shift); // slot +0x58
     int Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4);  // slot +0xC4
     void Exit_4D6810();
+    C_vt624614* D_4D63D0(int flags);   // 0x4D63D0 scalar deleting dtor
 };

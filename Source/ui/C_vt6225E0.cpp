@@ -7,6 +7,7 @@
 //   object), +0x7F0/+0x7F4/+0x7F8 (default 11), +0x7FC.
 // Guest-only: the ctor/dtor carry the guest layout (vptr shadow bases).
 #include "Function.hpp"
+#include "C_vt6225E0.hpp"
 #include "ui/C_vt621F6C.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
@@ -68,12 +69,8 @@ class Td4b11a0 {
 public:
     void Other_4b11a0();
 };
-class Sd4B0F80 {
-public:
-    Sd4B0F80* D_4B0F80(int flags);
-};
 MATCH_FUNC(0x4B0F80)
-Sd4B0F80* Sd4B0F80::D_4B0F80(int flags)
+C_vt6225E0* C_vt6225E0::D_4B0F80(int flags)
 {
     ((Td4b11a0*)this)->Other_4b11a0();
     if (flags & 1)

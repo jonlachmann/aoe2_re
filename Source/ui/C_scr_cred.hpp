@@ -10,4 +10,5 @@ public:
     int Idle_4D6A90();            // slot +0x4C scroll tick
     void Draw_4D6B20();           // slot +0x30 "scr_cred::draw"
     void DrawLine_4D6C00(int dc, short line, short row, int color, int shadow);
+    C_scr_cred* D_4D6A20(int flags);   // 0x4D6A20 scalar deleting dtor
 };

@@ -121,4 +121,5 @@ public:
     C_vt61D5A8_Obj* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
     C_vt61D5A8_Obj* Best_4111E0(int t16, int t10, int all);
+    C_vt61D5A8* D_410950(int flags);   // 0x410950 scalar deleting dtor
 };

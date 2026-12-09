@@ -115,4 +115,5 @@ public:
     int M_54A470(T628FE4Obj* o, float x, float y, float z);
     int M_54A5A0(T628FE4Obj* o, float x, float y, float z);
     void Stop_54A720(int force);
+    C_vt628FE4* D_549330(int flags);   // 0x549330 scalar deleting dtor
 };

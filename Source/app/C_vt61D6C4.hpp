@@ -19,4 +19,5 @@ public:
     C_vt61D6C4* Init_411840(int n);
     int Get_4118C0(int index);
     void Add_4118E0(int index, int v);
+    C_vt61D6C4* D_411820(int flags);   // 0x411820 scalar deleting dtor
 };

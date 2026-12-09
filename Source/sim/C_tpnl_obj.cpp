@@ -45,12 +45,8 @@ class Td523ac0 {
 public:
     void Other_523ac0();
 };
-class Sd523AA0 {
-public:
-    Sd523AA0* D_523AA0(int flags);
-};
 MATCH_FUNC(0x523AA0)
-Sd523AA0* Sd523AA0::D_523AA0(int flags)
+C_tpnl_obj* C_tpnl_obj::D_523AA0(int flags)
 {
     ((Td523ac0*)this)->Other_523ac0();
     if (flags & 1)
@@ -306,12 +302,8 @@ class Td5a77a0 {
 public:
     void Other_5a77a0();
 };
-class Sd5A7780 {
-public:
-    Sd5A7780* D_5A7780(int flags);
-};
 MATCH_FUNC(0x5A7780)
-Sd5A7780* Sd5A7780::D_5A7780(int flags)
+C_tpnl_obj* C_tpnl_obj::D_5A7780(int flags)
 {
     ((Td5a77a0*)this)->Other_5a77a0();
     if (flags & 1)

@@ -11,4 +11,5 @@
 class C_vt6291AC {
 public:
     void Init_54B1F0();
+    C_vt6291AC* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
 };

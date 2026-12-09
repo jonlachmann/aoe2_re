@@ -55,4 +55,5 @@ public:
     int M_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                  short maxlen, char* text, int style, int a11);
     int M_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry
+    C_pnl_edit* D_4B2E10(int flags);   // 0x4B2E10 scalar deleting dtor
 };

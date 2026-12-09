@@ -100,12 +100,8 @@ class Td4b9d70 {
 public:
     void Other_4b9d70();
 };
-class Sd4B9D50 {
-public:
-    Sd4B9D50* D_4B9D50(int flags);
-};
 MATCH_FUNC(0x4B9D50)
-Sd4B9D50* Sd4B9D50::D_4B9D50(int flags)
+C_vt6230B0* C_vt6230B0::D_4B9D50(int flags)
 {
     ((Td4b9d70*)this)->Other_4b9d70();
     if (flags & 1)

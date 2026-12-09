@@ -117,4 +117,5 @@ public:
     char M_405EB0();
     void M_4061F0(int a1, int a2, int a3);
     TObj405B70* Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5);
+    C_vt61CAB4* D_4057B0(int flags);   // 0x4057B0 scalar deleting dtor
 };

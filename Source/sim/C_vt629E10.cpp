@@ -1,5 +1,5 @@
 // C_vt629E10 — AI expert-family class (vtable 0x629E10): a unit AI (base
-// vtable 0x61D890, S413AI in app/C_vt61D890.cpp) whose slots 53/54 are
+// vtable 0x61D890, app/C_vt61D890.hpp) whose slots 53/54 are
 // overridden here. VC6-only view of the AI object; the unit at +0x04 is the
 // authoritative C_vt61CE24.
 #include "C_cluster_411D20.hpp"

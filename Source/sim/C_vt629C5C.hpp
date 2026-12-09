@@ -457,4 +457,5 @@ public:
     void Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range, float dist);
     void M_583DD0(int id);
     void M_583E60(int id);
+    C_vt629C5C* D_571B50(int flags);   // 0x571B50 scalar deleting dtor (slot 0)
 };

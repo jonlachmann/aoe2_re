@@ -1,6 +1,7 @@
 // C_vt62B024 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt62B024.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -27,12 +28,8 @@ class Td595e20 {
 public:
     void Other_595e20();
 };
-class Sd595DD0 {
-public:
-    Sd595DD0* D_595DD0(int flags);
-};
 MATCH_FUNC(0x595DD0)
-Sd595DD0* Sd595DD0::D_595DD0(int flags)
+C_vt62B024* C_vt62B024::D_595DD0(int flags)
 {
     ((Td595e20*)this)->Other_595e20();
     if (flags & 1)

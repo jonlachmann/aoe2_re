@@ -345,4 +345,5 @@ public:
     int Base_5DEB80(int a1, int a2, int a3, int a4);   // base right-click
     int LeftDown_5C4B20(int a1, int a2, int a3, int a4);
     int RightDown_5C4B90(int a1, int a2, int a3, int a4);
+    C_diam_map* D_5DE830(int flags);   // 0x5DE830 scalar deleting dtor (slot 0)
 };

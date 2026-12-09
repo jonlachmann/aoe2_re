@@ -92,12 +92,8 @@ class Td507160 {
 public:
     void Other_507160();
 };
-class Sd5061F0 {
-public:
-    Sd5061F0* D_5061F0(int flags);
-};
 MATCH_FUNC(0x5061F0)
-Sd5061F0* Sd5061F0::D_5061F0(int flags)
+C_scr_sed* C_scr_sed::D_5061F0(int flags)
 {
     ((Td507160*)this)->Other_507160();
     if (flags & 1)

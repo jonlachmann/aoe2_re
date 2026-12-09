@@ -354,4 +354,5 @@ public:
     int Sound_52BF20(int a, int b);
     int Sound_52BFB0(int a, int b, int c, int d, int f, int g);
     void Push_52C080(int v);
+    C_vt627094* D_526900(int flags);   // 0x526900 scalar deleting dtor
 };

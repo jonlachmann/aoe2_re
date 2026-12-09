@@ -69,12 +69,8 @@ class Td4b88a0 {
 public:
     void Other_4b88a0();
 };
-class Sd4B8880 {
-public:
-    Sd4B8880* D_4B8880(int flags);
-};
 MATCH_FUNC(0x4B8880)
-Sd4B8880* Sd4B8880::D_4B8880(int flags)
+C_pnl_scbr* C_pnl_scbr::D_4B8880(int flags)
 {
     ((Td4b88a0*)this)->Other_4b88a0();
     if (flags & 1)

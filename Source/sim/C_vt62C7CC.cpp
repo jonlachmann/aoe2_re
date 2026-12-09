@@ -1,6 +1,7 @@
 // C_vt62C7CC — main game view (vtable 0x62C7CC, derives the 0x62D080 game
 // view): scalar deleting dtor, dtor and slot overrides 0x5C5380..0x5C84F0.
 #include "Function.hpp"
+#include "C_vt62C7CC.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
@@ -14,12 +15,8 @@ class Td5c53a0 {
 public:
     void Other_5c53a0();
 };
-class Sd5C5380 {
-public:
-    Sd5C5380* D_5C5380(int flags);
-};
 MATCH_FUNC(0x5C5380)
-Sd5C5380* Sd5C5380::D_5C5380(int flags)
+C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
 {
     ((Td5c53a0*)this)->Other_5c53a0();
     if (flags & 1)

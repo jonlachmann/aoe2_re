@@ -21,18 +21,10 @@ C_vt6295D8* C_vt6295D8::Ctor_54FD40(int a1, int a2)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td54fe50 {
-public:
-    void Other_54fe50();
-};
-class Sd54FD90 {
-public:
-    Sd54FD90* D_54FD90(int flags);
-};
 MATCH_FUNC(0x54FD90)
-Sd54FD90* Sd54FD90::D_54FD90(int flags)
+C_vt6295D8* C_vt6295D8::D_54FD90(int flags)
 {
-    ((Td54fe50*)this)->Other_54fe50();
+    Init_54FE50();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

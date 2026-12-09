@@ -65,4 +65,5 @@ public:
     void Focus_503320(int on);    // slot +0xD0
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
     void M_4B9BB0(int on);        // base slot +0xD0 (0x4B9BB0)
+    C_vt625DA4* D_501100(int flags);   // 0x501100 scalar deleting dtor
 };

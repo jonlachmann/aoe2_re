@@ -16,4 +16,5 @@ public:
     void M_598FA0();
     void* Vt_599130(int a1, int a2, int a3, int a4);
     C_vt62B224* Clone_5991B0();
+    C_vt62B224* D_598F80(int flags);   // 0x598F80 scalar deleting dtor
 };

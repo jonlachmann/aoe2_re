@@ -446,6 +446,8 @@ public:
     int M_5AB860(int a1, int a2, int a3, int a4);
     int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
     int M_5ABEA0(int a1, int a2, int a3, int* a4);
+    C_tpnl_obj* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
+    C_tpnl_obj* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
 };
 #ifndef MATCHED_NATIVE
 extern O5AADG* g_O5AAD_6645C4;   // 0x6645C4

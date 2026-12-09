@@ -72,10 +72,6 @@ public:
     ~C_vt6239A8_4C5640();
     void sub_4C78B0(RmsCmd9A8** pp);
 };
-class Sd4C5620 {
-public:
-    Sd4C5620* D_4C5620(int flags);
-};
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4C5540)
@@ -111,7 +107,7 @@ C_vt6239A8_4C5540::C_vt6239A8_4C5540(char* s, int v)
 #pragma function(strcpy)
 
 MATCH_FUNC(0x4C5620)
-Sd4C5620* Sd4C5620::D_4C5620(int flags)
+C_vt6239A8* C_vt6239A8::D_4C5620(int flags)
 {
     ((C_vt6239A8_4C5640*)this)->~C_vt6239A8_4C5640();
     if (flags & 1)

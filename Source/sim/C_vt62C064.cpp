@@ -2,6 +2,7 @@
 // the record helpers 0x5B0800..0x5B08F0, moved out of free_sim.cpp. Layout and
 // notes: sim/C_vt62C064.hpp.
 #include "Function.hpp"
+#include "C_vt62C064.hpp"
 #include "sim/C_vt62C064.hpp"
 
 // ---- 0x5AD410-0x5AED60: methods of the screen itself (formerly sim/free_sim.cpp).
@@ -10,12 +11,8 @@ class Td5ad430 {
 public:
     void Other_5ad430();
 };
-class Sd5AD410 {
-public:
-    Sd5AD410* D_5AD410(int flags);
-};
 MATCH_FUNC(0x5AD410)
-Sd5AD410* Sd5AD410::D_5AD410(int flags)
+C_vt62C064* C_vt62C064::D_5AD410(int flags)
 {
     ((Td5ad430*)this)->Other_5ad430();
     if (flags & 1)

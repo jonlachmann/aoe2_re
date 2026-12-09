@@ -8,12 +8,8 @@ class Td501790 {
 public:
     void Other_501790();
 };
-class Sd501100 {
-public:
-    Sd501100* D_501100(int flags);
-};
 MATCH_FUNC(0x501100)
-Sd501100* Sd501100::D_501100(int flags)
+C_vt625DA4* C_vt625DA4::D_501100(int flags)
 {
     ((Td501790*)this)->Other_501790();
     if (flags & 1)

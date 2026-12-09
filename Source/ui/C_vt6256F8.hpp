@@ -160,4 +160,5 @@ public:
     void M_4FA930(int index, int flag);
     void M_4FA9E0(int index, int flag);
     void M_4FAA80(int index, int flag);
+    C_vt6256F8* D_4F3440(int flags);   // 0x4F3440 scalar deleting dtor
 };

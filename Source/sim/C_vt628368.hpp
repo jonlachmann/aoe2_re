@@ -74,4 +74,5 @@ public:
     int Update_540580();
     int Engage_540700();
     void Release_540730();
+    C_vt628368* D_53F450(int flags);   // 0x53F450 scalar deleting dtor
 };

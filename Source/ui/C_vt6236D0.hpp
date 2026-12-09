@@ -36,4 +36,5 @@ public:
     void M_4C0630();
     char M_4C0910(int dir, int* px, int* py, int terr);
     char M_4C0330();
+    C_vt6236D0* D_4C25F0(int flags);   // 0x4C25F0 scalar deleting dtor
 };

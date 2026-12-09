@@ -1,6 +1,7 @@
 // C_vt623AE4 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt623AE4.hpp"
 #include "matched_mem.h"
 
 
@@ -24,10 +25,6 @@ class Td4c9ff0 {
 public:
     void Other_4c9ff0();
 };
-class Sd4C9FD0 {
-public:
-    Sd4C9FD0* D_4C9FD0(int flags);
-};
 
 // 0x4CA000 — construct via helper then install vtable 0x623AE4.
 extern char g_vt_623AE4;
@@ -40,7 +37,7 @@ public:
     Sc4CA000* Init_4CA000(int a1);
 };
 MATCH_FUNC(0x4C9FD0)
-Sd4C9FD0* Sd4C9FD0::D_4C9FD0(int flags)
+C_vt623AE4* C_vt623AE4::D_4C9FD0(int flags)
 {
     ((Td4c9ff0*)this)->Other_4c9ff0();
     if (flags & 1)

@@ -278,4 +278,5 @@ public:
     void FreeShapes_483010();     // 0x483010 flush + free cache / preloads
     void CacheShape_483080(struct M6213CObj* o);
     void Touch_483470(M6213Tile* t);
+    C_vt6213C0* D_47B820(int flags);   // 0x47B820 scalar deleting dtor
 };

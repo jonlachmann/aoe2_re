@@ -66,12 +66,8 @@ class Td546900 {
 public:
     void Other_546900();
 };
-class Sd546830 {
-public:
-    Sd546830* D_546830(int flags);
-};
 MATCH_FUNC(0x546830)
-Sd546830* Sd546830::D_546830(int flags)
+C_vt628B7C* C_vt628B7C::D_546830(int flags)
 {
     ((Td546900*)this)->Other_546900();
     if (flags & 1)

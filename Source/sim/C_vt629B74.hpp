@@ -69,4 +69,5 @@ public:
     int SetNames_56F350(char* name, int setFile, char* file);
     int Load_56F3B0();
     void Refresh_56F470(int arg);
+    C_vt629B74* D_56E010(int flags);   // 0x56E010 scalar deleting dtor (slot 0)
 };

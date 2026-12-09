@@ -444,4 +444,5 @@ public:
     void Inc_5A5190(int a1);
     void Dec_5A51E0(int a1);
     void M_5A5C20(int a1, int a2);
+    C_vt62B5A0* D_59C5E0(int flags);   // 0x59C5E0 scalar deleting dtor
 };

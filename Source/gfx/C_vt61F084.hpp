@@ -18,4 +18,5 @@ public:
 
     void M_4A2F40();              // panel_ez draw
     void Draw_44B330();
+    C_vt61F084* D_44A240(int flags);   // 0x44A240 scalar deleting dtor (slot 0)
 };

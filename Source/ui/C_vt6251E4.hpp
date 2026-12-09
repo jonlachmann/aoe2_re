@@ -189,4 +189,5 @@ public:
     void M_4EFD70(int mode);
     void M_4F22F0(T6251Ctl* ctl, int a2);
     void M_4F0D70();
+    C_vt6251E4* D_4ECE70(int flags);   // 0x4ECE70 scalar deleting dtor
 };

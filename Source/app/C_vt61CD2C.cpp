@@ -19,10 +19,6 @@ public:
     T407650Unit* unit_08;         // +0x08
     ~C_vt61CD2C_407510();
 };
-class Sd4073D0 {
-public:
-    Sd4073D0* D_4073D0(int flags);
-};
 extern void __stdcall sub_409600(int a1, int a2);
 
 // 0x4073F0 — six-argument constructor wrapper with a field-default branch.
@@ -68,7 +64,7 @@ T_407360::T_407360(int fd, int a2) : B407360(fd, a2, 1)
 }
 #endif
 MATCH_FUNC(0x4073D0)
-Sd4073D0* Sd4073D0::D_4073D0(int flags)
+C_vt61CD2C* C_vt61CD2C::D_4073D0(int flags)
 {
     ((C_vt61CD2C_407510*)this)->~C_vt61CD2C_407510();
     if (flags & 1)

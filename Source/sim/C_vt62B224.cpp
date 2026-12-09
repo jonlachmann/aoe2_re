@@ -54,18 +54,10 @@ TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, void** tbl2, void** tbl3, int loa
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td598fa0 {
-public:
-    void Other_598fa0();
-};
-class Sd598F80 {
-public:
-    Sd598F80* D_598F80(int flags);
-};
 MATCH_FUNC(0x598F80)
-Sd598F80* Sd598F80::D_598F80(int flags)
+C_vt62B224* C_vt62B224::D_598F80(int flags)
 {
-    ((Td598fa0*)this)->Other_598fa0();
+    M_598FA0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

@@ -171,4 +171,5 @@ public:
 
     void M_4A1E20(int v);
     int M_4A1440();
+    C_TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)
 };

@@ -29,12 +29,8 @@ class Td4bdb20 {
 public:
     void Other_4bdb20();
 };
-class Sd4BD990 {
-public:
-    Sd4BD990* D_4BD990(int flags);
-};
 MATCH_FUNC(0x4BD990)
-Sd4BD990* Sd4BD990::D_4BD990(int flags)
+C_vt6234C8* C_vt6234C8::D_4BD990(int flags)
 {
     ((Td4bdb20*)this)->Other_4bdb20();
     if (flags & 1)

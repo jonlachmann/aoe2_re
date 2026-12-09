@@ -5,6 +5,7 @@
 // address run; 0x4B9B90/0x4B9BA0/0x4B9BB0 are slots that many later screens
 // inherit (0x4B9BB0 is slot 52, the fading set-active override).
 #include "Function.hpp"
+#include "C_vt622F54.hpp"
 #include "ui/C_vt622060.hpp"   // panel_ez C_vt622060 (0x4B9B60 forwards to M_4A23E0)
 
 extern void __cdecl sub_5F90B0(void* p);
@@ -13,12 +14,8 @@ class Td4b9b50 {
 public:
     void Other_4b9b50();
 };
-class Sd4B9B10 {
-public:
-    Sd4B9B10* D_4B9B10(int flags);
-};
 MATCH_FUNC(0x4B9B10)
-Sd4B9B10* Sd4B9B10::D_4B9B10(int flags)
+C_vt622F54* C_vt622F54::D_4B9B10(int flags)
 {
     ((Td4b9b50*)this)->Other_4b9b50();
     if (flags & 1)
@@ -128,11 +125,10 @@ public:
 };
 extern void __cdecl sub_422FF0(T4B9BB0Area* area, T4B9BB0Rgb c, float f, int mode, void* pal, int a6, int a7);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, void* out);
-class S4B9BB0;
-extern S4B9BB0* g_73E350;
-#include "ui/C_vt622F54.hpp"
+class C_vt622F54;
+extern C_vt622F54* g_73E350;
 MATCH_FUNC(0x4B9BB0)
-void S4B9BB0::M_4B9BB0(int a1)
+void C_vt622F54::M_4B9BB0(int a1)
 {
     int old78;
     bool notFocus;

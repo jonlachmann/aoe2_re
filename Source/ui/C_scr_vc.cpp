@@ -11,12 +11,8 @@ class Td51e520 {
 public:
     void Other_51e520();
 };
-class Sd51E500 {
-public:
-    Sd51E500* D_51E500(int flags);
-};
 MATCH_FUNC(0x51E500)
-Sd51E500* Sd51E500::D_51E500(int flags)
+C_scr_vc* C_scr_vc::D_51E500(int flags)
 {
     ((Td51e520*)this)->Other_51e520();
     if (flags & 1)

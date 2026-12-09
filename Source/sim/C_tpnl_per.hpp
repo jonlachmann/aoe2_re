@@ -10,4 +10,5 @@
 class C_tpnl_per {
 public:
     void M_5AC1B0();
+    C_tpnl_per* D_5AC190(int flags);   // 0x5AC190 scalar deleting dtor
 };

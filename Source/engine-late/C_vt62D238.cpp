@@ -11,12 +11,8 @@ class Td5e2cf0 {
 public:
     void Other_5e2cf0();
 };
-class Sd5E2CD0 {
-public:
-    Sd5E2CD0* D_5E2CD0(int flags);
-};
 MATCH_FUNC(0x5E2CD0)
-Sd5E2CD0* Sd5E2CD0::D_5E2CD0(int flags)
+C_vt62D238* C_vt62D238::D_5E2CD0(int flags)
 {
     ((Td5e2cf0*)this)->Other_5e2cf0();
     if (flags & 1)

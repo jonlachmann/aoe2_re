@@ -6,18 +6,10 @@
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BE950(void* writer, void* data, int size);
 
-class Td4cd3e0 {
-public:
-    void Other_4cd3e0();
-};
-class Sd4CD300 {
-public:
-    Sd4CD300* D_4CD300(int flags);
-};
 MATCH_FUNC(0x4CD300)
-Sd4CD300* Sd4CD300::D_4CD300(int flags)
+C_vt623E50* C_vt623E50::D_4CD300(int flags)
 {
-    ((Td4cd3e0*)this)->Other_4cd3e0();
+    M_4CD3E0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

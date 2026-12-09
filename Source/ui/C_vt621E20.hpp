@@ -36,4 +36,5 @@ public:
     void Load_498630(int fd);
     void Make2_498350(int a1, unsigned char type, int a3, int a4, int idx);
     void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
+    C_vt621E20* D_497E70(int flags);   // 0x497E70 scalar deleting dtor
 };

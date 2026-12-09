@@ -75,4 +75,5 @@ public:
     void Set_48CB50(int a1);        // slot +0x5C
     unsigned char Update_48D490();
     void Reset_492210();
+    C_vt621A28* D_48C090(int flags);   // 0x48C090 scalar deleting dtor
 };

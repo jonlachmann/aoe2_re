@@ -1,6 +1,7 @@
 // C_vt61D524 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt61D524.hpp"
 #include "matched_mem.h"
 
 
@@ -11,10 +12,6 @@ extern void sub_440B30();
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Sd410870 {
-public:
-    Sd410870* D_410870(int flags);
-};
 // 0x410850 — base init (0x440A90), then this class's vtable and an empty
 // message buffer at +0xCEC.
 class B410850 { public: void Init_440A90(); };
@@ -33,7 +30,7 @@ S410850* S410850::Init_410850()
 }
 
 MATCH_FUNC(0x410870)
-Sd410870* Sd410870::D_410870(int flags)
+C_vt61D524* C_vt61D524::D_410870(int flags)
 {
     ((Td410890*)this)->Other_410890();
     if (flags & 1)

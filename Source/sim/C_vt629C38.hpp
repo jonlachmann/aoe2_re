@@ -79,4 +79,5 @@ public:
     int Check_571540(C_vt629C5C* ai, C_vt629C5C_Owner* player);
     int Get_5716A0(int i);
     int Add_5716C0(int id);
+    C_vt629C38* D_56FAD0(int flags);   // 0x56FAD0 scalar deleting dtor
 };

@@ -36,4 +36,5 @@ public:
     int field_10;                 // +0x10
 
     void M_548840(unsigned char v);
+    C_vt628F04* D_548620(int flags);   // 0x548620 scalar deleting dtor
 };

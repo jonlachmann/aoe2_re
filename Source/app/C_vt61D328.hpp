@@ -13,4 +13,5 @@ public:
 
     int Get_411590();
     int Get_40A390();
+    C_vt61D328* D_40A5C0(int flags);   // 0x40A5C0 scalar deleting dtor
 };

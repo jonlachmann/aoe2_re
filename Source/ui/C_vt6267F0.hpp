@@ -46,4 +46,5 @@ public:
     void Focus_51CFC0(int on);                           // slot +0xD0
     int M_4364F0(unsigned a4, int a5);   // COMDAT-folded base handler (0x4364F0)
     void M_4B9BB0(int on);               // base slot +0xD0 (0x4B9BB0)
+    C_vt6267F0* D_51C770(int flags);   // 0x51C770 scalar deleting dtor
 };

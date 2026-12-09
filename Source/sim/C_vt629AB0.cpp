@@ -6,14 +6,6 @@
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
-class Td56c4f0 {
-public:
-    void Other_56c4f0();
-};
-class Sd56C450 {
-public:
-    Sd56C450* D_56C450(int flags);
-};
 // 0x56C410 — constructor: module base (name 0x64D460, id 0x3EF), no AI
 // player yet, count resources.
 MATCH_FUNC(0x56C410)
@@ -27,9 +19,9 @@ C_vt629AB0* C_vt629AB0::Init_56C410(int a1, int a2, int count, int a4, int a5, i
 }
 
 MATCH_FUNC(0x56C450)
-Sd56C450* Sd56C450::D_56C450(int flags)
+C_vt629AB0* C_vt629AB0::D_56C450(int flags)
 {
-    ((Td56c4f0*)this)->Other_56c4f0();
+    Init_56C4F0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

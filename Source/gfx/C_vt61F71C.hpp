@@ -18,4 +18,5 @@ public:
 
     int M_44CB40(void* who, int code, int a3, int a4);
     int M_4A6360(void* who, int code, int a3, int a4);
+    C_vt61F71C* D_44C7D0(int flags);   // 0x44C7D0 scalar deleting dtor (slot 0)
 };

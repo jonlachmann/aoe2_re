@@ -5,6 +5,7 @@
 // below (the 0x49C760/0x49CF60/0x49D460/0x49D7E0 pick/collect methods, still
 // on that view). Ctor 0x49AFB0, dtor 0x49B030.
 #include "Function.hpp"
+#include "C_cluster_49B030.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"            // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"    // game world (world_time_10)
@@ -129,19 +130,8 @@ struct TObCell {                          // 12 bytes
     int count_4;
     int cap_8;
 };
-struct TObLevel {                         // 20 bytes, array at +0x118
-    int idx_0;
-    int shift_4;
-    int size_8;
-    int base_C;
-    TObCell* cells_10;
-};
 
-static inline int ObMin(int a, int b) { return a < b ? a : b; }
 
-struct TObRect {                          // integer tile rect (inclusive)
-    int x0, y0, x1, y1;
-};
 
 // The unit's filter hook (vtable slot +0x2E0), seen through a slot-only view.
 #define OB_V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
@@ -190,99 +180,7 @@ struct TObUnit {
     TObNode* node_54;                     // +0x54 second node chain (0x49C1D0)
 };
 
-typedef void (__cdecl* TObCallback)(int ctx, int x0, int y0, int x1, int y1);
 
-class C_cluster_49B030 {
-public:
-    unsigned char inited_0;               // +0x00
-    char pad_01[3];
-    TObWorld* world_4;                    // +0x04
-    int width_8;                          // +0x08
-    int height_C;                         // +0x0C
-    float fwidth_10;                      // +0x10
-    float fheight_14;                     // +0x14
-    int* tiles_18;                        // +0x18
-    int** rows_1C;                        // +0x1C
-    int field_20;                         // +0x20
-    int field_24;                         // +0x24 count of kind-0xED nodes
-    void* bufA_28[8];                     // +0x28
-    void* bufB_48[8];                     // +0x48
-    int count_68[8];                      // +0x68
-    int field_88;                         // +0x88
-    int levelCount_8C;                    // +0x8C
-    TObCell* cells_90;                    // +0x90
-    int cellCount_94;                     // +0x94
-    int levelOf_98[32];                   // +0x98
-    TObLevel levels_118[8];               // +0x118
-    TObHelper* helper_1B8;                // +0x1B8
-    int field_1BC;                        // +0x1BC
-    void* log_1C0;                        // +0x1C0
-    TObPool* pool_1C4;                    // +0x1C4
-    void* field_1C8;                      // +0x1C8
-    int field_1CC;                        // +0x1CC
-    unsigned char useSkip_1D0;            // +0x1D0
-    char pad_1D1[3];
-    int skipCount_1D4;                    // +0x1D4
-    int* skip_1D8;                        // +0x1D8
-    TObHit* hits_1DC;                     // +0x1DC hit list
-    int* hitCount_1E0;                    // +0x1E0
-    int hitMax_1E4;                       // +0x1E4
-    unsigned char flag_1E8;               // +0x1E8
-    unsigned char useIds_1E9;             // +0x1E9
-    unsigned char useMargin_1EA;          // +0x1EA
-    char pad_1EB;
-    float margin_1EC;                     // +0x1EC
-    TObCallback cb_1F0;                   // +0x1F0
-    int cbCtx_1F4;                        // +0x1F4
-    TObNode* marked_1F8;                  // +0x1F8 list of marked tiles
-    int filter_1FC;                       // +0x1FC
-    TObPoolNode* spare_200[4];            // +0x200
-
-    C_cluster_49B030* Ctor_49AFB0();
-    void Dtor_49B030();
-    void Reset_49B060();
-    char Init_49B1D0(TObWorld* w);
-    char Free_49B4D0();
-    char Terrain_49B5E0();
-    char Add_49B660(TObUnit* u);
-    char Remove_49BBB0(TObUnit* u);
-    void ClearMarks_49BCC0();
-    void Mark_49BD80(int x, int y);
-    char MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask);
-    int Mask_49C070(float* w);
-    void Set_49C1B0(void* cb, void* ctx);      // 0x49C1B0 cb/ctx setters
-    void SetHits_49C2C0(TObHit* hits, int* count, int max); // 0x49C2C0 hit slots
-    void Set_49C2F0(unsigned char a, float b); // 0x49C2F0 margin setters
-    int CellOf4(int x0, int y0, int x1, int y1)
-    {
-        int lv = levelOf_98[(x0 ^ x1) >> 3];
-        int lvy = levelOf_98[(y0 ^ y1) >> 3];
-        if (lvy < lv)
-            lv = lvy;
-        return ((y0 >> levels_118[lv].shift_4) << levels_118[lv].idx_0)
-             + (x0 >> levels_118[lv].shift_4) + levels_118[lv].base_C;
-    }
-    // quadtree cell of a tile rect: the deepest level whose cell holds it
-    int CellOf(const TObRect& r)
-    {
-        int lv = levelOf_98[(r.x0 ^ r.x1) >> 3];
-        int lvy = levelOf_98[(r.y0 ^ r.y1) >> 3];
-        if (lvy < lv)
-            lv = lvy;
-        return ((r.y0 >> levels_118[lv].shift_4) << levels_118[lv].idx_0)
-             + (r.x0 >> levels_118[lv].shift_4) + levels_118[lv].base_C;
-    }
-    char Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, TObUnit* u);
-    char Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u);
-    char UnlinkAll_49C1D0(TObUnit* u);
-    void Unlink_49C210(TObNode* p);
-    void SetSkip_49C270(unsigned char on, int* skip, int count);
-    char Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids);
-    char Any_49C760(int cell, unsigned int flags, int* ids, int nids);     // body on the S49D460 view
-    char AnyPoint_49C960(int cell, unsigned int flags, int* ids, int nids);
-    char AddHit_49D770(TObNode* it, TObPoint* p);
-    char CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
-};
 
 #ifndef MATCHED_NATIVE
 // 0x494320 / 0x494390 / 0x494400 — the 0xD8-byte path-finder helper

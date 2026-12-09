@@ -1,6 +1,7 @@
 // C_vt61E15C — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt61E15C.hpp"
 #include "matched_mem.h"
 #include "game/PalEntry422FF0.hpp"
 #include "gfx/TDrawArea.hpp"
@@ -137,10 +138,6 @@ public:
     void* field_08;               // +0x08 palette map
     void Other_4235c0();
 };
-class Sd423360 {
-public:
-    Sd423360* D_423360(int flags);
-};
 
 // 0x4233E0 — ctor of the vtable-0x61E15C colour-remap object (dtor 0x423360):
 // take the palette from `src` (or the draw area via 0x461C70), blend it toward
@@ -209,7 +206,7 @@ TPalMap4233E0* TPalMap4233E0::Init_423260(int fd)
     return this;
 }
 MATCH_FUNC(0x423360)
-Sd423360* Sd423360::D_423360(int flags)
+C_vt61E15C* C_vt61E15C::D_423360(int flags)
 {
     ((Td4235c0*)this)->Other_4235c0();
     if (flags & 1)

@@ -1,6 +1,7 @@
 // C_vt629374 — vtable class 0x629374 (unit action, code 0x86). This TU carries
 // the two constructors and the 0x54C720 scalar deleting dtor.
 #include "Function.hpp"
+#include "C_vt629374.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #endif
@@ -56,12 +57,8 @@ class Td54c7d0 {
 public:
     void Other_54c7d0();
 };
-class Sd54C720 {
-public:
-    Sd54C720* D_54C720(int flags);
-};
 MATCH_FUNC(0x54C720)
-Sd54C720* Sd54C720::D_54C720(int flags)
+C_vt629374* C_vt629374::D_54C720(int flags)
 {
     ((Td54c7d0*)this)->Other_54c7d0();
     if (flags & 1)

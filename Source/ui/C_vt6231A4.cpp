@@ -2,6 +2,7 @@
 // 0x4B9E40 (slot 0) and dtor body 0x4B9E60 (reinstalls the vtable, then the
 // base dtor 0x4B9D70 in ui/C_vt6230B0.cpp's run).
 #include "Function.hpp"
+#include "C_vt6231A4.hpp"
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -9,12 +10,8 @@ class Td4b9e60 {
 public:
     void Other_4b9e60();
 };
-class Sd4B9E40 {
-public:
-    Sd4B9E40* D_4B9E40(int flags);
-};
 MATCH_FUNC(0x4B9E40)
-Sd4B9E40* Sd4B9E40::D_4B9E40(int flags)
+C_vt6231A4* C_vt6231A4::D_4B9E40(int flags)
 {
     ((Td4b9e60*)this)->Other_4b9e60();
     if (flags & 1)

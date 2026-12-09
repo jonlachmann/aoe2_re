@@ -113,12 +113,8 @@ class Td48c1f0 {
 public:
     void Other_48c1f0();
 };
-class Sd48C090 {
-public:
-    Sd48C090* D_48C090(int flags);
-};
 MATCH_FUNC(0x48C090)
-Sd48C090* Sd48C090::D_48C090(int flags)
+C_vt621A28* C_vt621A28::D_48C090(int flags)
 {
     ((Td48c1f0*)this)->Other_48c1f0();
     if (flags & 1)

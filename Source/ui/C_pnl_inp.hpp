@@ -171,4 +171,5 @@ public:
     int Char_4B48B0(int ch, short count); // slot +0x5C
     void Draw_4B5040();           // slot +0x30
     char* M_4BD490();             // 0x4BD490 slot +0x11C on the caret line
+    C_pnl_inp* D_4B4610(int flags);   // 0x4B4610 scalar deleting dtor
 };

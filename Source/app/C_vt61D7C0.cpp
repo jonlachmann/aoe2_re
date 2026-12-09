@@ -4,14 +4,6 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td411c00 {
-public:
-    void Other_411c00();
-};
-class Sd411BB0 {
-public:
-    Sd411BB0* D_411BB0(int flags);
-};
 MATCH_FUNC(0x411B70)
 C_vt61D7C0* C_vt61D7C0::Init_411B70(int a1, int a2)
 {
@@ -22,9 +14,9 @@ C_vt61D7C0* C_vt61D7C0::Init_411B70(int a1, int a2)
 }
 
 MATCH_FUNC(0x411BB0)
-Sd411BB0* Sd411BB0::D_411BB0(int flags)
+C_vt61D7C0* C_vt61D7C0::D_411BB0(int flags)
 {
-    ((Td411c00*)this)->Other_411c00();
+    Dtor_411C00();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

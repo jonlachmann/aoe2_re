@@ -18,14 +18,6 @@ C_vt6296A0* C_vt6296A0::Init_550900(int a1, int a2)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td550980 {
-public:
-    void Other_550980();
-};
-class Sd550930 {
-public:
-    Sd550930* D_550930(int flags);
-};
 // 0x550950 — constructor (second form): base 0x40B7D0(a1, a2), clear +0x314, vtable.
 class T40B7D0 {
 public:
@@ -41,9 +33,9 @@ C_vt6296A0* C_vt6296A0::Init_550950(int a1, int a2)
 }
 
 MATCH_FUNC(0x550930)
-Sd550930* Sd550930::D_550930(int flags)
+C_vt6296A0* C_vt6296A0::D_550930(int flags)
 {
-    ((Td550980*)this)->Other_550980();
+    Init_550980();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

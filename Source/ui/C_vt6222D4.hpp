@@ -33,4 +33,5 @@ public:
     int field_ce840;
     int field_ce844;
     int field_ce848;
+    C_vt6222D4* D_4A82F0(int flags);   // 0x4A82F0 scalar deleting dtor
 };

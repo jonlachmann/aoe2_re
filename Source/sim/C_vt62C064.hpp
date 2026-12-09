@@ -33,3 +33,8 @@ public:
     int field_10;
     S5B08F0* Fill_5B08F0();
 };
+
+class C_vt62C064 {
+public:
+    C_vt62C064* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
+};

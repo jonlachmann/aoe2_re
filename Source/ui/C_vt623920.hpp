@@ -92,4 +92,5 @@ public:
     void M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6);
     void M_4C4460(S4C3Row* row);
     void M_4C41A0(S4C3Row* row, int a3);
+    C_vt623920* D_4C3B40(int flags);   // 0x4C3B40 scalar deleting dtor
 };

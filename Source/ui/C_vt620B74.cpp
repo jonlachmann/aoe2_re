@@ -1,6 +1,7 @@
 // C_vt620B74 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt620B74.hpp"
 #include "matched_mem.h"
 
 
@@ -20,12 +21,8 @@ class Td472af0 {
 public:
     void Other_472af0();
 };
-class Sd472AD0 {
-public:
-    Sd472AD0* D_472AD0(int flags);
-};
 MATCH_FUNC(0x472AD0)
-Sd472AD0* Sd472AD0::D_472AD0(int flags)
+C_vt620B74* C_vt620B74::D_472AD0(int flags)
 {
     ((Td472af0*)this)->Other_472af0();
     if (flags & 1)

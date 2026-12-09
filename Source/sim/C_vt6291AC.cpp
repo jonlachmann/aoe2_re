@@ -4,14 +4,6 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td54b1f0 {
-public:
-    void Other_54b1f0();
-};
-class Sd54B0D0 {
-public:
-    Sd54B0D0* D_54B0D0(int flags);
-};
 extern void __stdcall sub_409600(int a1, int a2);
 
 // 0x54B1A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
@@ -105,9 +97,9 @@ C_vt6291AC_54AFE0::C_vt6291AC_54AFE0(int file, int unit)
 }
 #endif
 MATCH_FUNC(0x54B0D0)
-Sd54B0D0* Sd54B0D0::D_54B0D0(int flags)
+C_vt6291AC* C_vt6291AC::D_54B0D0(int flags)
 {
-    ((Td54b1f0*)this)->Other_54b1f0();
+    Init_54B1F0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

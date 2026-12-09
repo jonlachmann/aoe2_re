@@ -36,4 +36,5 @@ public:
     void M_595AD0();
     void M_595AE0(short id, C_vt62B5A0* p);
     void M_595B60(short id, C_vt62B5A0* p);
+    C_vt62AF98* D_595AB0(int flags);   // 0x595AB0 scalar deleting dtor
 };

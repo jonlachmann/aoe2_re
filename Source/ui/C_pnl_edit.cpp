@@ -12,10 +12,6 @@ class Td4b2e30 {
 public:
     void Other_4b2e30();
 };
-class Sd4B2E10 {
-public:
-    Sd4B2E10* D_4B2E10(int flags);
-};
 
 // 0x4B3740 — store two arguments then vtable call with constant one.
 struct VT4B3740 {
@@ -30,7 +26,7 @@ public:
     void M_4B3740(int a1, int a2);
 };
 MATCH_FUNC(0x4B2E10)
-Sd4B2E10* Sd4B2E10::D_4B2E10(int flags)
+C_pnl_edit* C_pnl_edit::D_4B2E10(int flags)
 {
     ((Td4b2e30*)this)->Other_4b2e30();
     if (flags & 1)

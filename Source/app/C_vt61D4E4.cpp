@@ -1,6 +1,7 @@
 // C_vt61D4E4 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt61D4E4.hpp"
 #include "matched_mem.h"
 
 
@@ -10,10 +11,6 @@ extern void __cdecl sub_5F90B0(void* p);
 class Td40eac0 {
 public:
     void Other_40eac0();
-};
-class Sd40EA00 {
-public:
-    Sd40EA00* D_40EA00(int flags);
 };
 #ifndef MATCHED_NATIVE
 // 0x40E8D0 — rule-system constructor (vtable 0x61D4E4): rule-table base
@@ -101,7 +98,7 @@ T_40E8D0::T_40E8D0(short a1, short a2, short a3, short a4)
 #endif
 
 MATCH_FUNC(0x40EA00)
-Sd40EA00* Sd40EA00::D_40EA00(int flags)
+C_vt61D4E4* C_vt61D4E4::D_40EA00(int flags)
 {
     ((Td40eac0*)this)->Other_40eac0();
     if (flags & 1)
@@ -178,12 +175,8 @@ class T40DE50 {
 public:
     int Other_40DE50(int a2);
 };
-class S40EB90 {
-public:
-    int M_40EB90(int a2);
-};
 MATCH_FUNC(0x40EB90)
-int S40EB90::M_40EB90(int a2)
+int C_vt61D4E4::M_40EB90(int a2)
 {
     return ((T40DE50*)this)->Other_40DE50(a2);
 }

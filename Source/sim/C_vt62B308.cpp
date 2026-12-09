@@ -81,18 +81,10 @@ C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td5995b0 {
-public:
-    void Other_5995b0();
-};
-class Sd599550 {
-public:
-    Sd599550* D_599550(int flags);
-};
 MATCH_FUNC(0x599550)
-Sd599550* Sd599550::D_599550(int flags)
+C_vt62B308* C_vt62B308::D_599550(int flags)
 {
-    ((Td5995b0*)this)->Other_5995b0();
+    Init_5995B0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

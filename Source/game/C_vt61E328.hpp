@@ -314,4 +314,6 @@ public:
     float Get_436B40();
     float Get_436C50();
     float Get_436C60();
+    C_vt61E328* D_4347D0(int flags);   // 0x4347D0 scalar deleting dtor
+    void M_435830();
 };

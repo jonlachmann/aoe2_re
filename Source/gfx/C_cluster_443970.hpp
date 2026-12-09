@@ -38,4 +38,5 @@ public:
     void Hook_4B9F70();
     C_cluster_443970* M_4B5950();
     void M_5C53B0();
+    int M_4B9E20();
 };

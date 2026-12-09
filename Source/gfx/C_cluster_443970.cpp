@@ -6,12 +6,8 @@ class T4B9D20 {
 public:
     void Other_4B9D20();
 };
-class S4B9E20 {
-public:
-    int M_4B9E20();
-};
 MATCH_FUNC(0x4B9E20)
-int S4B9E20::M_4B9E20()
+int C_cluster_443970::M_4B9E20()
 {
     ((T4B9D20*)this)->Other_4B9D20();
     *(void**)this = (void*)0x6231A4;

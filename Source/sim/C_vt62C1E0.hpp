@@ -203,6 +203,7 @@ public:
     void Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3);
     void M_41F630(short player);  // base: set the current player
     void M_5B2D00(short player);  // slot +0x14: switch the viewed player
+    C_vt62C1E0* D_5B1170(int flags);   // 0x5B1170 scalar deleting dtor
 };
 
 // The game/application object (0x6645C4).

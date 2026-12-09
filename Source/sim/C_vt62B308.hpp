@@ -52,4 +52,5 @@ public:
     bool M_59AB70(int a1, int a2, int a3, int a4, int a5, int a6);
     void Generate_5995D0(int w, int h, char* name, int players);
     void Shore_59AC20(int x0, int y0, int x1, int y1, int terrain);
+    C_vt62B308* D_599550(int flags);   // 0x599550 scalar deleting dtor
 };

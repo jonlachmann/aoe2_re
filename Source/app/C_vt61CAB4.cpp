@@ -2,18 +2,10 @@
 
 // 0x4057B0 — scalar deleting destructor (vtable 0x61CAB4 slot 0): run 0x4057D0, free when flags & 1.
 extern void __cdecl sub_5F90B0(void* p);
-class Td4057d0 {
-public:
-    void Other_4057d0();
-};
-class Sd4057B0 {
-public:
-    Sd4057B0* D_4057B0(int flags);
-};
 MATCH_FUNC(0x4057B0)
-Sd4057B0* Sd4057B0::D_4057B0(int flags)
+C_vt61CAB4* C_vt61CAB4::D_4057B0(int flags)
 {
-    ((Td4057d0*)this)->Other_4057d0();
+    Init_4057D0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

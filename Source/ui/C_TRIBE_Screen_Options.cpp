@@ -1,3 +1,9 @@
+#include "gfx/C_TribeTechHelpScreen.hpp"
+#include "gfx/C_vt61FEAC.hpp"
+#include "gfx/C_vt61FD48.hpp"
+#include "gfx/C_vt61F71C.hpp"
+#include "gfx/C_vt61F268.hpp"
+#include "gfx/C_vt61F084.hpp"
 #include "C_TRIBE_Screen_Options.hpp"
 #include "matched_mem.h"
 #include "ui/C_pnl_lst.hpp"
@@ -44,18 +50,10 @@ class Td44a260 {
 public:
     void Other_44a260();
 };
-class Sd44A240 {
-public:
-    Sd44A240* D_44A240(int flags);
-};
 
 class Td44b470 {
 public:
     void Other_44b470();
-};
-class Sd44B3E0 {
-public:
-    Sd44B3E0* D_44B3E0(int flags);
 };
 
 class Td44c170 {
@@ -70,10 +68,6 @@ public:
 class Td44c7f0 {
 public:
     void Other_44c7f0();
-};
-class Sd44C7D0 {
-public:
-    Sd44C7D0* D_44C7D0(int flags);
 };
 
 class Td44cf00 {
@@ -98,27 +92,15 @@ class Td44e2f0 {
 public:
     void Other_44e2f0();
 };
-class Sd44E2D0 {
-public:
-    Sd44E2D0* D_44E2D0(int flags);
-};
 
 class Td44ef20 {
 public:
     void Other_44ef20();
 };
-class Sd44EF00 {
-public:
-    Sd44EF00* D_44EF00(int flags);
-};
 
 class Td4511a0 {
 public:
     void Other_4511a0();
-};
-class Sd451180 {
-public:
-    Sd451180* D_451180(int flags);
 };
 
 class Td45c8b0 {
@@ -146,7 +128,7 @@ Sd448940* Sd448940::D_448940(int flags)
     return this;
 }
 MATCH_FUNC(0x44A240)
-Sd44A240* Sd44A240::D_44A240(int flags)
+C_vt61F084* C_vt61F084::D_44A240(int flags)
 {
     ((Td44a260*)this)->Other_44a260();
     if (flags & 1)
@@ -154,7 +136,7 @@ Sd44A240* Sd44A240::D_44A240(int flags)
     return this;
 }
 MATCH_FUNC(0x44B3E0)
-Sd44B3E0* Sd44B3E0::D_44B3E0(int flags)
+C_vt61F268* C_vt61F268::D_44B3E0(int flags)
 {
     ((Td44b470*)this)->Other_44b470();
     if (flags & 1)
@@ -170,7 +152,7 @@ Sd44C150* Sd44C150::D_44C150(int flags)
     return this;
 }
 MATCH_FUNC(0x44C7D0)
-Sd44C7D0* Sd44C7D0::D_44C7D0(int flags)
+C_vt61F71C* C_vt61F71C::D_44C7D0(int flags)
 {
     ((Td44c7f0*)this)->Other_44c7f0();
     if (flags & 1)
@@ -200,7 +182,7 @@ Sd44D3A0* Sd44D3A0::D_44D3A0(int flags)
     return this;
 }
 MATCH_FUNC(0x44E2D0)
-Sd44E2D0* Sd44E2D0::D_44E2D0(int flags)
+C_vt61FD48* C_vt61FD48::D_44E2D0(int flags)
 {
     ((Td44e2f0*)this)->Other_44e2f0();
     if (flags & 1)
@@ -208,7 +190,7 @@ Sd44E2D0* Sd44E2D0::D_44E2D0(int flags)
     return this;
 }
 MATCH_FUNC(0x44EF00)
-Sd44EF00* Sd44EF00::D_44EF00(int flags)
+C_vt61FEAC* C_vt61FEAC::D_44EF00(int flags)
 {
     ((Td44ef20*)this)->Other_44ef20();
     if (flags & 1)
@@ -216,7 +198,7 @@ Sd44EF00* Sd44EF00::D_44EF00(int flags)
     return this;
 }
 MATCH_FUNC(0x451180)
-Sd451180* Sd451180::D_451180(int flags)
+C_TribeTechHelpScreen* C_TribeTechHelpScreen::D_451180(int flags)
 {
     ((Td4511a0*)this)->Other_4511a0();
     if (flags & 1)
@@ -2522,12 +2504,8 @@ class Td503e00 {
 public:
     void Other_503e00();
 };
-class Sd503880 {
-public:
-    Sd503880* D_503880(int flags);
-};
 MATCH_FUNC(0x503880)
-Sd503880* Sd503880::D_503880(int flags)
+C_TRIBE_Screen_Options* C_TRIBE_Screen_Options::D_503880(int flags)
 {
     ((Td503e00*)this)->Other_503e00();
     if (flags & 1)

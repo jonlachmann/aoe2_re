@@ -47,6 +47,10 @@ struct TAppStat41C800 {
 // Mouse point unpacked from a WM_* lParam by 0x41F780.
 struct TMousePt41F780 { int x; int y; };
 
+class T4CD260;   // TU-local view in app/C_vt61DF78.cpp
+class T4CD320;   // TU-local view in app/C_vt61DF78.cpp
+class T4CD5C0;   // TU-local view in app/C_vt61DF78.cpp
+class T5E28B0;   // TU-local view in app/C_vt61DF78.cpp
 class C_vt61DF78 {
 public:
     virtual void slot_000();
@@ -94,6 +98,17 @@ public:
     virtual int slot42_41E5D0();
     virtual int slot43_41E4A0();
     virtual int slot44_41EA60();
+    void M_41E000();              // 0x41E000 tear down 0x66450C / +0x1B0, rebuild via slot 39
+    void M_41EB60();              // 0x41EB60
+    void ResetSounds()            // +0x08..+0x18 = -1 (inlined into 0x41EB60)
+    {
+        int* p = &field_08;
+        p[0] = -1;
+        p[1] = -1;
+        p[2] = -1;
+        p[3] = -1;
+        p[4] = -1;
+    }
     int M_41F3A0();
     int M_420450();
     int M_41F200();
@@ -418,4 +433,28 @@ public:
     void M_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,
                   int* ctrl, int* shift);
     int M_4222C0(int id, int a2, int a3);
+    C_vt61DF78* D_41BC60(int flags);   // 0x41BC60 scalar deleting dtor
+    void M_41CE90(int idx, char* name);
+    void M_41CED0(int* a, int* b, int* c);
+    int M_41ECF0();
+    void M_41ED90();
+    int M_41EDE0();
+    void M_41EE80();
+    void M_4213F0();
+    void M_421430(int rec);
+    int M_420DB0(int a1, int a2, int a3, int a4);
+    int M_420E40(int hwnd, int a2, int a3, int a4);
+    int M_420F20(int a1, int a2, int a3, int a4);
+    int M_420F60(int a1, int a2, int a3, int a4);
+    int Wheel_420590(int hwnd, int msg, unsigned int wParam, int lParam);
+    char* M_41C970(int kind, int id, int a3, char* buf, int len);
+    void* M_41CC10(char* name, int a2);
+    void Save_41CCC0(int fd);
+    T4CD320* Make_41CD20(int a1);
+    T4CD260* Make_41CD80(int a1);
+    T4CD5C0* Make_41CDE0(int a1);
+    T5E28B0* Make_41F590();
+    void M_41F630(short p);
+    void M_421320();
+    int M_4206A0(int hwnd, int msg, int wParam, int lParam);
 };

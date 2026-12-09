@@ -71,4 +71,5 @@ public:
     bool M_547EE0();
     void M_41A3F0(int a, int b, int c);
     void Base_52B400(int a, int b, int c);   // 0x52B400, C_vt627094 slot +0xCC
+    C_vt61DA40* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
 };

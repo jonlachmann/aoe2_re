@@ -22,18 +22,10 @@ Sc53E820* Sc53E820::Init_53E820(int a1, int a2)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td53e8d0 {
-public:
-    void Other_53e8d0();
-};
-class Sd53E850 {
-public:
-    Sd53E850* D_53E850(int flags);
-};
 MATCH_FUNC(0x53E850)
-Sd53E850* Sd53E850::D_53E850(int flags)
+C_vt628280* C_vt628280::D_53E850(int flags)
 {
-    ((Td53e8d0*)this)->Other_53e8d0();
+    Init_53E8D0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

@@ -320,6 +320,7 @@ public:
     void M_435830();
 };
 
+struct E_402890;   // TU-local view in app/C_vt61C524.cpp
 class C_vt61C524 {
 public:
     virtual void Vt_0();
@@ -396,4 +397,11 @@ public:
     void Dtor_409630();
     int M_402230(int* out);
     void M_402850();
+    C_vt61C524* D_401150(int flags);   // 0x401150 scalar deleting dtor
+    void M_4013E0();
+    float Get_409DE0();
+    float Get_409DF0();
+    float Get_409E00();
+    void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
+    void StateName_409CC0(char* buf);
 };

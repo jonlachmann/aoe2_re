@@ -49,4 +49,5 @@ public:
     int Get_4474F0();
     int Get_447500();
     int M_5C6890(int a, int b, int c, int d, int e);
+    C_TRIBE_Screen_Options* D_503880(int flags);   // 0x503880 scalar deleting dtor
 };

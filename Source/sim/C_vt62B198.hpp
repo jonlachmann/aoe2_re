@@ -146,4 +146,5 @@ public:
     void Vt_598850(int a1);
     char Check_598B10(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, SObj98* skip, char mode);
+    C_vt62B198* D_597A20(int flags);   // 0x597A20 scalar deleting dtor
 };

@@ -72,12 +72,8 @@ class Td47bc70 {
 public:
     void Other_47bc70();
 };
-class Sd47B820 {
-public:
-    Sd47B820* D_47B820(int flags);
-};
 MATCH_FUNC(0x47B820)
-Sd47B820* Sd47B820::D_47B820(int flags)
+C_vt6213C0* C_vt6213C0::D_47B820(int flags)
 {
     ((Td47bc70*)this)->Other_47bc70();
     if (flags & 1)

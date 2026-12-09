@@ -61,18 +61,10 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td4734d0 {
-public:
-    void Other_4734d0();
-};
-class Sd4734B0 {
-public:
-    Sd4734B0* D_4734B0(int flags);
-};
 MATCH_FUNC(0x4734B0)
-Sd4734B0* Sd4734B0::D_4734B0(int flags)
+C_vt620BF8* C_vt620BF8::D_4734B0(int flags)
 {
-    ((Td4734d0*)this)->Other_4734d0();
+    Dtor_4734D0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

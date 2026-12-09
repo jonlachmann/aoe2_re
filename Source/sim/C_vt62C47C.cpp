@@ -1,6 +1,7 @@
 // C_vt62C47C — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_vt62C47C.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
@@ -18,12 +19,8 @@ class Td5c0ba0 {
 public:
     void Other_5c0ba0();
 };
-class Sd5C0B80 {
-public:
-    Sd5C0B80* D_5C0B80(int flags);
-};
 MATCH_FUNC(0x5C0B80)
-Sd5C0B80* Sd5C0B80::D_5C0B80(int flags)
+C_vt62C47C* C_vt62C47C::D_5C0B80(int flags)
 {
     ((Td5c0ba0*)this)->Other_5c0ba0();
     if (flags & 1)

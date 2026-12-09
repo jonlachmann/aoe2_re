@@ -7,23 +7,15 @@ extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 extern float g_6611fc;
 
-class Td497f40 {
-public:
-    void Other_497f40();
-};
-class Sd497E70 {
-public:
-    Sd497E70* D_497E70(int flags);
-};
 // Object view for the slot-0 deleting destructor.
 class S497F40Obj {
 public:
     virtual void Delete_00(int flags);
 };
 MATCH_FUNC(0x497E70)
-Sd497E70* Sd497E70::D_497E70(int flags)
+C_vt621E20* C_vt621E20::D_497E70(int flags)
 {
-    ((Td497f40*)this)->Other_497f40();
+    Clear_497F40();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

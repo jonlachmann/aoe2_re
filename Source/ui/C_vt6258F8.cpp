@@ -560,12 +560,8 @@ class Td4f6080 {
 public:
     void Other_4f6080();
 };
-class Sd4F5A90 {
-public:
-    Sd4F5A90* D_4F5A90(int flags);
-};
 MATCH_FUNC(0x4F5A90)
-Sd4F5A90* Sd4F5A90::D_4F5A90(int flags)
+C_vt6258F8* C_vt6258F8::D_4F5A90(int flags)
 {
     ((Td4f6080*)this)->Other_4f6080();
     if (flags & 1)

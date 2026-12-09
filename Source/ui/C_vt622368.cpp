@@ -165,12 +165,8 @@ class Td4aab20 {
 public:
     void Other_4aab20();
 };
-class Sd4AA5E0 {
-public:
-    Sd4AA5E0* D_4AA5E0(int flags);
-};
 MATCH_FUNC(0x4AA5E0)
-Sd4AA5E0* Sd4AA5E0::D_4AA5E0(int flags)
+C_vt622368* C_vt622368::D_4AA5E0(int flags)
 {
     ((Td4aab20*)this)->Other_4aab20();
     if (flags & 1)

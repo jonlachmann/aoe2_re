@@ -68,12 +68,8 @@ class Td53f590 {
 public:
     void Other_53f590();
 };
-class Sd53F450 {
-public:
-    Sd53F450* D_53F450(int flags);
-};
 MATCH_FUNC(0x53F450)
-Sd53F450* Sd53F450::D_53F450(int flags)
+C_vt628368* C_vt628368::D_53F450(int flags)
 {
     ((Td53f590*)this)->Other_53f590();
     if (flags & 1)

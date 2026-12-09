@@ -24,18 +24,10 @@ C_vt61D320* C_vt61D320::Init_409F50()
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td40a0c0 {
-public:
-    void Other_40a0c0();
-};
-class Sd409FB0 {
-public:
-    Sd409FB0* D_409FB0(int flags);
-};
 MATCH_FUNC(0x409FB0)
-Sd409FB0* Sd409FB0::D_409FB0(int flags)
+C_vt61D320* C_vt61D320::D_409FB0(int flags)
 {
-    ((Td40a0c0*)this)->Other_40a0c0();
+    SetVt_40A0C0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

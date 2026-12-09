@@ -16,4 +16,5 @@ public:
     void Dtor_411C00();
     int M_411C20(int unused);
     static int __cdecl Classify_411C30(int id, int kind);
+    C_vt61D7C0* D_411BB0(int flags);   // 0x411BB0 scalar deleting dtor
 };

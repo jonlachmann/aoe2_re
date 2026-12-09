@@ -45,18 +45,10 @@ C_vt61DEB8* C_vt61DEB8::Ctor_41B020(int gfx, int a2, int a3)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td41b240 {
-public:
-    void Other_41b240();
-};
-class Sd41B170 {
-public:
-    Sd41B170* D_41B170(int flags);
-};
 MATCH_FUNC(0x41B170)
-Sd41B170* Sd41B170::D_41B170(int flags)
+C_vt61DEB8* C_vt61DEB8::D_41B170(int flags)
 {
-    ((Td41b240*)this)->Other_41b240();
+    Init_41B240();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

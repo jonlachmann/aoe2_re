@@ -14,6 +14,7 @@ public:
 
     void SetVt_411420();
     C_vt61D604* Init_4113A0(char* name, int id);
+    C_vt61D604* D_411400(int flags);   // 0x411400 scalar deleting dtor
 };
 
 // AI module base (vtable 0x61D608, "Diplomacy AI" etc. derive from it): the
@@ -41,4 +42,5 @@ public:
     void SetName_411540(int player, char* name);
     void SetLog_4115A0(int a1);
     static void __cdecl Log_411630(C_vt61D608* m, char* fmt, ...);
+    C_vt61D608* D_411430(int flags);   // 0x411430 scalar deleting dtor (slot 0)
 };

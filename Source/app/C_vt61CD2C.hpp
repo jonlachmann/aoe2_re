@@ -98,4 +98,5 @@ public:
     char flag_3d;                // +0x3d
     char pad_3e[2];
     float range_40;              // +0x40
+    C_vt61CD2C* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
 };

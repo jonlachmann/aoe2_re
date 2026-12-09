@@ -19,10 +19,6 @@ class Td440b30 {
 public:
     void Other_440b30();
 };
-class Sd440B10 {
-public:
-    Sd440B10* D_440B10(int flags);
-};
 
 // 0x440A90 — constructor body of the 0xCEC logging/device object (vtable
 // 0x61E948). It clears the +0x04/+0x10/+0x1C/+0x20/+0x24/+0x28/+0x2C scalars and
@@ -58,7 +54,7 @@ C_vt61E948* C_vt61E948::M_440A90()
 
 // 0x440B10 — scalar deleting destructor of the vtable-0x61E948 class.
 MATCH_FUNC(0x440B10)
-Sd440B10* Sd440B10::D_440B10(int flags)
+C_vt61E948* C_vt61E948::D_440B10(int flags)
 {
     ((Td440b30*)this)->Other_440b30();
     if (flags & 1)

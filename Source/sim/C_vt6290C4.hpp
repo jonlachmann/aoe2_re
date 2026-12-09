@@ -100,4 +100,5 @@ public:
     void Start_54AD30(char ok);
     char Update_54ADE0();
     int Cancel_54AF10();
+    C_vt6290C4* D_54ABC0(int flags);   // 0x54ABC0 scalar deleting dtor
 };

@@ -221,4 +221,5 @@ public:
     TObj545850* Load_5450A0(int file, short type);
     int Purge_546180();
     TObj545850 *Make_545850(TKey545850 *a1, int a2, int a3, int a4, int a5);
+    C_vt6289FC* D_545070(int flags);   // 0x545070 scalar deleting dtor
 };

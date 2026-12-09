@@ -5,18 +5,9 @@ extern int g_66536c;              // 0x66536C last taken message buffer
 extern void __cdecl Hook_4378C0_V(int a1, ...);
 
 
-class S437710 {
-public:
-    char pad_00[0x980];
-    void Get_437710(int* a, int* b, int* c);
-};
 
-class S4373F0 {
-public:
-    S4373F0* Init_4373F0();
-};
 MATCH_FUNC(0x4373F0)
-S4373F0* S4373F0::Init_4373F0()
+C_cluster_437740* C_cluster_437740::Init_4373F0()
 {
     int zero = 0;
     *(int*)((char*)this) = zero;
@@ -92,7 +83,7 @@ int C_cluster_437740::Tally_4376D0(int row)
 }
 
 MATCH_FUNC(0x437710)
-void S437710::Get_437710(int* a, int* b, int* c)
+void C_cluster_437740::Get_437710(int* a, int* b, int* c)
 {
     *a = *(int*)((char*)this + 0x980);
     *b = *(int*)((char*)this + 0x984);

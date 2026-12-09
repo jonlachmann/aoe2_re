@@ -74,4 +74,5 @@ public:
     short Get_41B670(short a1);
     char M_41B6A0(int a1, int a2, int a3, int a4, int a5);
     void Move_41B6E0();
+    C_vt61DEB8* D_41B170(int flags);   // 0x41B170 scalar deleting dtor
 };

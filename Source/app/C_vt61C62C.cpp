@@ -164,12 +164,8 @@ class Td540780 {
 public:
     void Other_540780();
 };
-class Sd403DC0 {
-public:
-    Sd403DC0* D_403DC0(int flags);
-};
 MATCH_FUNC(0x403DC0)
-Sd403DC0* Sd403DC0::D_403DC0(int flags)
+C_vt61C62C* C_vt61C62C::D_403DC0(int flags)
 {
     ((Td540780*)this)->Other_540780();
     if (flags & 1)

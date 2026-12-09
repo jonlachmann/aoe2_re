@@ -22,18 +22,10 @@ Sc545050* Sc545050::Init_545050(int a1)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td545090 {
-public:
-    void Other_545090();
-};
-class Sd545070 {
-public:
-    Sd545070* D_545070(int flags);
-};
 MATCH_FUNC(0x545070)
-Sd545070* Sd545070::D_545070(int flags)
+C_vt6289FC* C_vt6289FC::D_545070(int flags)
 {
-    ((Td545090*)this)->Other_545090();
+    M_545090();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

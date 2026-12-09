@@ -9,10 +9,6 @@ class Td54cde0 {
 public:
     void Other_54cde0();
 };
-class Sd54CD10 {
-public:
-    Sd54CD10* D_54CD10(int flags);
-};
 // 0x54CC60 / 0x54CD30 — ctors (saved game / unit): base action 0x4095A0 /
 // 0x409600, vptr 0x629458, code 0x78; +0x40 range (default by difficulty).
 #ifndef MATCHED_NATIVE
@@ -65,7 +61,7 @@ C_vt629458_54CC60::C_vt629458_54CC60(int file, int unit)
 #endif
 
 MATCH_FUNC(0x54CD10)
-Sd54CD10* Sd54CD10::D_54CD10(int flags)
+C_vt629458* C_vt629458::D_54CD10(int flags)
 {
     ((Td54cde0*)this)->Other_54cde0();
     if (flags & 1)

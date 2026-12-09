@@ -8,12 +8,8 @@ class Td410b20 {
 public:
     void Other_410b20();
 };
-class Sd410950 {
-public:
-    Sd410950* D_410950(int flags);
-};
 MATCH_FUNC(0x410950)
-Sd410950* Sd410950::D_410950(int flags)
+C_vt61D5A8* C_vt61D5A8::D_410950(int flags)
 {
     ((Td410b20*)this)->Other_410b20();
     if (flags & 1)

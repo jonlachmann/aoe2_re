@@ -34,4 +34,5 @@ public:
     void M_440D00(int a1);
     void M_440D40(char* a1, int a2);
     void M_440C40();
+    C_vt61E948* D_440B10(int flags);   // 0x440B10 scalar deleting dtor
 };

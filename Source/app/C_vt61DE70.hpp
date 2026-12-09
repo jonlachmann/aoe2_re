@@ -31,4 +31,5 @@ public:
     bool M_41AF90(int unused);
     unsigned short Get_41AFA0(short a1);
     unsigned short Get_41B5F0();
+    C_vt61DE70* D_41AD00(int flags);   // 0x41AD00 scalar deleting dtor
 };

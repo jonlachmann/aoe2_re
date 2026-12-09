@@ -14,12 +14,8 @@ class Td4ba100 {
 public:
     void Other_4ba100();
 };
-class Sd4BA0E0 {
-public:
-    Sd4BA0E0* D_4BA0E0(int flags);
-};
 MATCH_FUNC(0x4BA0E0)
-Sd4BA0E0* Sd4BA0E0::D_4BA0E0(int flags)
+C_pnl_txt* C_pnl_txt::D_4BA0E0(int flags)
 {
     ((Td4ba100*)this)->Other_4ba100();
     if (flags & 1)

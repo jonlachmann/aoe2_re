@@ -1180,12 +1180,8 @@ class Td4d9b10 {
 public:
     void Other_4d9b10();
 };
-class Sd4D9AF0 {
-public:
-    Sd4D9AF0* D_4D9AF0(int flags);
-};
 MATCH_FUNC(0x4D9AF0)
-Sd4D9AF0* Sd4D9AF0::D_4D9AF0(int flags)
+C_scr_game* C_scr_game::D_4D9AF0(int flags)
 {
     ((Td4d9b10*)this)->Other_4d9b10();
     if (flags & 1)
@@ -4883,7 +4879,7 @@ MATCH_FUNC(0x514410)
 void C_scr_game::SetActive_514410(int a)
 {
 #ifndef MATCHED_NATIVE
-    ((S4B9BB0*)this)->M_4B9BB0(a);
+    ((C_vt622F54*)this)->M_4B9BB0(a);
     if (f78)
         g_6645c4->M_41F980(0);
     else

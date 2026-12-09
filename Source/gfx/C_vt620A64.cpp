@@ -1,3 +1,4 @@
+#include "ui/C_vt6218FC.hpp"
 #include "C_vt620A64.hpp"
 
 MATCH_FUNC(0x46A900)
@@ -192,12 +193,8 @@ class Td46ab90 {
 public:
     void Other_46ab90();
 };
-class Sd46AB70 {
-public:
-    Sd46AB70* D_46AB70(int flags);
-};
 MATCH_FUNC(0x46AB70)
-Sd46AB70* Sd46AB70::D_46AB70(int flags)
+C_vt620A64* C_vt620A64::D_46AB70(int flags)
 {
     ((Td46ab90*)this)->Other_46ab90();
     if (flags & 1)
@@ -1548,12 +1545,8 @@ public:
     TUGOrderEnt* Cur_4A6A30();
 };
 
-class Sd488330 {
-public:
-    Sd488330* D_488330(int flags);
-};
 MATCH_FUNC(0x488330)
-Sd488330* Sd488330::D_488330(int flags)
+C_vt6218FC* C_vt6218FC::D_488330(int flags)
 {
     ((Td488350*)this)->Other_488350();
     if (flags & 1)
