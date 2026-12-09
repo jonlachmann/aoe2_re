@@ -6,6 +6,6 @@
 
 class C_cluster_419310 {
 public:
-    void method_000();  // sub_419310 [lifted]
+    void method_000();  // sub_419310 [matched] — Source/app/C_vt61D890.cpp
     void method_001();  // sub_419350 [lifted]
 };

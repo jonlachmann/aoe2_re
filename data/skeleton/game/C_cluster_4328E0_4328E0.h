@@ -6,6 +6,6 @@
 
 class C_cluster_4328E0 {
 public:
-    void method_000();  // sub_4328E0 [lifted]
+    void method_000();  // sub_4328E0 [matched] — Source/game/C_global_66451C.cpp
     void method_001();  // sub_432B60 [matched] — Source/game/C_cluster_4328E0.cpp
 };

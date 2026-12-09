@@ -43,12 +43,15 @@ public:
 
 class C_vt628368 {
 public:
-    T628368_PAD4(v0) T628368_PAD4(v1) T628368_PAD4(v2)
+    T628368_PAD4(v0)
+    virtual void v10(); virtual void v14(); virtual void v18();
+    virtual void Slot_1C(int a);  // +0x1C
+    T628368_PAD4(v2)
     virtual void v30();
     virtual void Attack_34(T628368Obj* o, float x, float y, float z);   // +0x34
     virtual void v38(); virtual void v3c();
     T628368_PAD4(v4) virtual void v50();
-    virtual void M_54(int v);     // +0x54
+    virtual void M_54(T628368Obj* t);     // +0x54 set target
     virtual void v58();
     virtual void Vat_5C(int v);   // +0x5C set state
 
@@ -67,6 +70,7 @@ public:
     float seen_x_54, seen_y_58;   // +0x54
     int target_id_5c;             // +0x5C
 
+    int Target_540510(T628368Obj* o, float x, float y, float z);
     int Update_540580();
     int Engage_540700();
     void Release_540730();

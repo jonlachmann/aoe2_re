@@ -12,6 +12,7 @@
 class C_vt62B308_Base {
 public:
     C_vt62B308_Base(int fd, int* remap, char loadTiles);   // 0x47B730
+    C_vt62B308_Base(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // 0x47B840
     ~C_vt62B308_Base();
     virtual void vslot_00();
     char pad_04[0x916c - 4];
@@ -96,6 +97,21 @@ Sd599550* Sd599550::D_599550(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x599570 — constructor (8 args): map base 0x47B840 without a2, then
+// vtable 0x62B308.
+#ifndef MATCHED_NATIVE
+class C_vt62B308_599570 : public C_vt62B308_Base {
+public:
+    C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+    virtual void vslot_00();
+};
+MATCH_FUNC(0x599570)
+C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+    : C_vt62B308_Base(a1, a3, a4, a5, a6, a7, a8)
+{
+}
+#endif
 
 MATCH_FUNC(0x5995C0)
 void C_vt62B308::M_5995C0()

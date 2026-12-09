@@ -46,7 +46,12 @@ public:
     void Inc_40C8B0(int a1, int a2, int n);
     N40C530* FindAt_40C980(float x, float y);
     C_vt61D380* Find_40C8E0(int a1, int a2);
+    int Take_40C770(C_vt61D380* key, int flag);
+    int TakeAt_40C7F0(float x, float y, int flag);
 };
+
+// Folded 4-byte getter / setter of +0x0C as the build-list bodies call them.
+class N40C770 { public: int Get_47DA00(); void Set_43A090(int v); };
 
 // Unlink `n` and insert it right after the first list's head.
 MATCH_FUNC(0x40B370)
@@ -115,6 +120,43 @@ void C_vt61D384::SetAt_40C720(C_vt61D380* key, int v)
     }
 }
 
+// 0x40C770 / 0x40C7F0 — take the first-list node matching key (or at x,y):
+// clear its +0x74/+0x78, return its +0x0C value after setting it to -1, and
+// count +0x7C down when flag == 1; -1 when none matches.
+MATCH_FUNC(0x40C770)
+int C_vt61D384::Take_40C770(C_vt61D380* key, int flag)
+{
+    for (C_vt61D380* n = list_f4.next_6c; n != &list_f4 && n; n = n->next_6c) {
+        if (SamePos_40B600(n, key)) {
+            n->SetInt_40B650(0);
+            n->SetInt_40B660(0);
+            int r = ((N40C770*)n)->Get_47DA00();
+            ((N40C770*)n)->Set_43A090(-1);
+            if (flag == 1)
+                n->M_40B680();
+            return r;
+        }
+    }
+    return -1;
+}
+
+MATCH_FUNC(0x40C7F0)
+int C_vt61D384::TakeAt_40C7F0(float x, float y, int flag)
+{
+    for (C_vt61D380* n = list_f4.next_6c; n != &list_f4 && n; n = n->next_6c) {
+        if (n->Get_40A0E0() == x && n->Get_40A0F0() == y) {
+            n->SetInt_40B650(0);
+            n->SetInt_40B660(0);
+            int r = ((N40C770*)n)->Get_47DA00();
+            ((N40C770*)n)->Set_43A090(-1);
+            if (flag == 1)
+                n->M_40B680();
+            return r;
+        }
+    }
+    return -1;
+}
+
 // 0x40C880 / 0x40C8B0 — slots: count the 0x40C8E0 node's +0x7C down / up n times.
 MATCH_FUNC(0x40C880)
 void C_vt61D384::Dec_40C880(int a1, int a2, int n)
@@ -132,6 +174,21 @@ void C_vt61D384::Inc_40C8B0(int a1, int a2, int n)
     if (p)
         for (int i = n; i > 0; i--)
             p->Inc_40B670();
+}
+
+// 0x40C8E0 — node at (x, y) (float bits passed as ints) in the first list,
+// else in the second; 0 when none.
+MATCH_FUNC(0x40C8E0)
+C_vt61D380* C_vt61D384::Find_40C8E0(int a1, int a2)
+{
+    C_vt61D380* n;
+    for (n = list_f4.next_6c; n != &list_f4 && n; n = n->next_6c)
+        if (n->Get_40A0E0() == *(float*)&a1 && n->Get_40A0F0() == *(float*)&a2)
+            return n;
+    for (n = list_178.next_6c; n != &list_178 && n; n = n->next_6c)
+        if (n->Get_40A0E0() == *(float*)&a1 && n->Get_40A0F0() == *(float*)&a2)
+            return n;
+    return 0;
 }
 #endif
 

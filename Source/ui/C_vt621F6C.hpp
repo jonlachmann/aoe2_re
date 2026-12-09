@@ -46,7 +46,9 @@ public:
     void SetClipBounds_460740(int left, int top, int right, int bottom);
     void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
     void HLine_461370(int x, int y, int len, int color);
+    void HLine_461370(int x, int y, int len, unsigned char color);
     void VLine_461400(int x, int y, int len, int color);
+    void VLine_461400(int x, int y, int len, unsigned char color);
     void FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color);
     void Bevel2_461590(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1);
     void Bevel3_461640(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,

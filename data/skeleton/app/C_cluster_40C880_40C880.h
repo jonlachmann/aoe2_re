@@ -8,5 +8,5 @@ class C_cluster_40C880 {
 public:
     void method_000();  // sub_40C880 [matched] — Source/app/C_vt61D384.cpp
     void method_001();  // sub_40C8B0 [matched] — Source/app/C_vt61D384.cpp
-    void method_002();  // sub_40C8E0 [lifted]
+    void method_002();  // sub_40C8E0 [matched] — Source/app/C_vt61D384.cpp
 };

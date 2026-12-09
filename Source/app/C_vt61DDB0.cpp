@@ -52,6 +52,44 @@ void C_vt61DDB0::Dtor_41A460()
     field_8 = 0;
 }
 
+// 0x41A480 — load: read a flag byte and hand it to slot +0x30 until that
+// returns 0, then reverse the list (records were prepended).
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x41A480)
+void C_vt61DDB0::Load_41A480(int fd, int a2)
+{
+    char flag;
+    do
+        sub_4BE980(fd, &flag, 1);
+    while (((V41A480*)this)->Load_30(fd, flag, a2));
+    N41AAC0* prev = 0;
+    while (list_4)
+    {
+        N41AAC0* next = list_4->next_8;
+        list_4->next_8 = prev;
+        prev = list_4;
+        list_4 = next;
+    }
+    list_4 = prev;
+}
+
+// 0x41A630 — save: each sprite (slot +0x08) with its group/flags/count bytes,
+// then a 0 terminator byte.
+MATCH_FUNC(0x41A630)
+void C_vt61DDB0::Save_41A630(int fd)
+{
+    char end = 0;
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+    {
+        n->obj_0->Save_08(fd);
+        sub_4BEBD0(fd, &n->group_4, 1);
+        sub_4BEBD0(fd, &n->flags_5, 1);
+        sub_4BEBD0(fd, &n->count_6, 1);
+    }
+    sub_4BEBD0(fd, &end, 1);
+}
+
 MATCH_FUNC(0x41A690)
 void C_vt61DDB0::Clear_41A690()
 {
@@ -66,6 +104,21 @@ void C_vt61DDB0::Clear_41A690()
         n = next;
     }
     list_4 = 0;
+}
+
+// 0x41A6F0 — re-add every sprite of the list into a fresh list (0x41A760),
+// keep the old list and return the rebuilt one.
+MATCH_FUNC(0x41A6F0)
+N41AAC0* C_vt61DDB0::Rebuild_41A6F0()
+{
+    N41AAC0* old = list_4;
+    list_4 = 0;
+    for (N41AAC0* n = old; n; n = n->next_8)
+        Add_41A760((G41A760*)n->obj_0->id_04, n->group_4, n->obj_0->x_0c,
+                   n->obj_0->y_10, 0);
+    N41AAC0* r = list_4;
+    list_4 = old;
+    return r;
 }
 
 MATCH_FUNC(0x41A740)
@@ -180,6 +233,20 @@ void C_vt61DDB0::Draw_41A910(short facing, short x, short y, short a4, short a5,
     }
 }
 
+MATCH_FUNC(0x41A9A0)
+void C_vt61DDB0::M_41A9A0(int a1, short x, short y, int a4, int a5)
+{
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+        n->obj_0->Vt_14(a1, x, y, a4, a5, field_8);
+}
+
+MATCH_FUNC(0x41A9F0)
+void C_vt61DDB0::M_41A9F0(int a1, short x, short y, int a4, int a5, char a6)
+{
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+        n->obj_0->Vt_18(a1, x, y, a4, a5, a6);
+}
+
 MATCH_FUNC(0x41AA30)
 short C_vt61DDB0::Get_41AA30(int id)
 {
@@ -220,5 +287,58 @@ char C_vt61DDB0::M_41AAF0(int id, int v)
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
             return n->obj_0->M_2C(v);
+    return 0;
+}
+
+MATCH_FUNC(0x41AB20)
+bool C_vt61DDB0::Done_41AB20(int id)
+{
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+        if (n->obj_0->id_04 == id)
+            return n->obj_0->Done_30();
+    return 0;
+}
+
+MATCH_FUNC(0x41AB50)
+short C_vt61DDB0::Get_41AB50(int id, int v)
+{
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+        if (n->obj_0->id_04 == id)
+            return n->obj_0->Get_34(v);
+    return 0;
+}
+
+MATCH_FUNC(0x41AB80)
+char C_vt61DDB0::M_41AB80(int a1, int a2, int a3, int a4, int id, int a6)
+{
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+        if (n->obj_0->id_04 == id)
+            return n->obj_0->M_38(a1, a2, a3, a4, a6);
+    return 0;
+}
+
+// 0x41ABD0 — smallest 0x41B000 value over the sprites (20 when empty).
+MATCH_FUNC(0x41ABD0)
+unsigned char C_vt61DDB0::Min_41ABD0()
+{
+    unsigned char m = 0x14;
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+    {
+        unsigned char v = n->obj_0->M_41B000();
+        if (v < m)
+            m = v;
+    }
+    return m;
+}
+
+MATCH_FUNC(0x41AC30)
+char C_vt61DDB0::M_41AC30(int id)
+{
+    for (N41AAC0* n = list_4; n; n = n->next_8)
+        if (n->obj_0->id_04 == id)
+        {
+            n->obj_0->Set_24(0);
+            return 1;
+        }
     return 0;
 }

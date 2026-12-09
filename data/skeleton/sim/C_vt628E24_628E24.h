@@ -19,15 +19,15 @@ public:
     virtual void slot_007();  // slot +0x01C: sub_540DD0 [matched] — Source/sim/C_vt628528.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_010();  // slot +0x028: sub_548490 [lifted]
+    virtual void slot_010();  // slot +0x028: sub_548490 [matched] — Source/sim/C_vt628E24.cpp
     virtual void slot_011();  // slot +0x02C: sub_4015E0 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_012();  // slot +0x030: sub_5C6880 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_013();  // slot +0x034: sub_5C6880 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_014();  // slot +0x038: sub_409A20 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_015();  // slot +0x03C: sub_409A30 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_016();  // slot +0x040: sub_409BD0 [lifted]
+    virtual void slot_016();  // slot +0x040: sub_409BD0 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_017();  // slot +0x044: sub_409CB0 [matched] — Source/app/C_vt61C62C.cpp
-    virtual void slot_018();  // slot +0x048: sub_409CC0 [lifted]
+    virtual void slot_018();  // slot +0x048: sub_409CC0 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_019();  // slot +0x04C: sub_409E20 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_020();  // slot +0x050: sub_409E40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_021();  // slot +0x054: sub_409AD0 [matched] — Source/app/C_vt61C62C.cpp

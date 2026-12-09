@@ -82,9 +82,11 @@ public:
     short* rect;                  // +0x78
 
     TDrawList5DC* Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Free_5DC4C0();
     void Prep_5DC550(int a, int b);
     TDrawNode5DC* Alloc_5DC620();
     void SetClip_5DC6A0(int l, int t, int r, int b);
+    TDrawNode5DC* Find_5DC9D0(int id, int lo, int hi, int b);
     void Clear_5DCBB0();
     void Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y, int flags, int color,
                     int a8, int a9, int a10, void* shape, int frame);
@@ -125,6 +127,28 @@ TDrawList5DC* TDrawList5DC::Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, 
     M_522D20(a1);
     rect = 0;
     return this;
+}
+
+// 0x5DC4C0 — free the record pool, its two arrays, the buckets, the
+// per-layer arrays and the +0x6C list.
+MATCH_FUNC(0x5DC4C0)
+void TDrawList5DC::Free_5DC4C0()
+{
+    for (int i = 0; i < field_8; i++)
+        if (field_0[i] != 0)
+            Free_5F90B0((void*)field_0[i]);
+    if (field_0 != 0)
+        Free_5F90B0(field_0);
+    if (field_4 != 0)
+        Free_5F90B0(field_4);
+    if (buckets != 0)
+        Free_5F90B0(buckets);
+    if (arr_5c != 0)
+        Free_5F90B0(arr_5c);
+    if (arr_60 != 0)
+        Free_5F90B0(arr_60);
+    if (list != 0)
+        Free_5F90B0(list);
 }
 
 // 0x5DC550 — set the visible layer range: order the pair, clamp to
@@ -304,6 +328,29 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y
         list[count] = n;
         count++;
     }
+}
+
+// 0x5DC9D0 — find the node with +0x08 == id and +0x2C byte == b in the
+// per-layer lists of layers [lo, hi] (ordered, clamped to [0, nlayers]).
+MATCH_FUNC(0x5DC9D0)
+TDrawNode5DC* TDrawList5DC::Find_5DC9D0(int id, int lo, int hi, int b)
+{
+    if (lo > hi) {
+        int t = lo;
+        lo = hi;
+        hi = t;
+    }
+    if (lo < 0)
+        lo = 0;
+    if (hi > nlayers)
+        hi = nlayers;
+    if (lo > nlayers || hi < 0)
+        return 0;
+    for (int i = lo; i <= hi; i++)
+        for (TDrawNode5DC* n = (TDrawNode5DC*)arr_5c[i]; n != 0; n = (TDrawNode5DC*)n->f4)
+            if (n->f8 == id && (unsigned char)n->b2c == b)
+                return n;
+    return 0;
 }
 
 // 0x5DCBB0 — clear the buckets and per-layer arrays, rewind the record

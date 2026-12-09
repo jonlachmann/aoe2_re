@@ -133,6 +133,37 @@ void* __stdcall sub_4B3120(int a1, int a2, int a3, int a4)
     return 0;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4B3220 — pull the window text into the +0x100 buffer (at most +0xFC
+// chars; an overlong text is written back truncated with a beep) and keep the
+// selection length at +0x150.
+extern int (__stdcall *g_61C280)(void* hwnd, int buf, int n);
+extern void (__stdcall *g_61C318)(int a1, char* a2);
+extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
+extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
+MATCH_FUNC(0x4B3220)
+void C_pnl_edit::M_4B3220()
+{
+    int end;
+    int start;
+    if (field_f8)
+    {
+        g_61C280(field_f8, field_100, field_fc + 1);
+        field_104 = strlen((char*)field_100);
+        ((char*)field_100)[field_fc - 1] = 0;
+        if (field_104 > field_fc - 1)
+        {
+            g_61C318((int)field_f8, (char*)field_100);
+            MessageBeep(0xffffffff);
+        }
+        start = 0;
+        end = 0;
+        g_61C2F4_e(field_f8, 0xb0, &start, &end);
+        field_150 = end - start;
+    }
+}
+#endif
+
 MATCH_FUNC(0x4B32F0)
 void C_pnl_edit::M_4B32F0(int a1)
 {
@@ -240,6 +271,63 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long 
 extern "C" __declspec(dllimport) int __stdcall MoveWindow(void* hwnd, int x, int y, int w,
     int h, int repaint);
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
+
+// 0x4B4400 — copy the window text (0x4B3220) into out (n bytes, cleared)
+// without leading and trailing (multi-byte) spaces; returns out.
+// WIP: all but the trailing-space loop matches: the original keeps the loop
+// top-tested ("*q = 0; if (q == out)" header, jne back to it), VC6 here
+// rotates it and duplicates the header after the call. for(;;)/break,
+// do-while, goto and while+duplicated-store shapes, a 5-round permute climb
+// and the pragma sweep all leave the same 18-line diff.
+extern "C" int __cdecl Ismbcspace_5FD716(unsigned int c);
+extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
+extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
+extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
+#pragma intrinsic(memset, strcpy)
+WIP_FUNC(0x4B4400)
+char* C_pnl_edit::GetTrimmed_4B4400(char* out, int n)
+{
+    char buf[256];
+    M_4B3220();
+    memset(buf, 0, sizeof(buf));
+    strcpy(buf, (char*)field_100);
+    memset(out, 0, n);
+    char* p = buf;
+    char* q = out;
+    while (Ismbcspace_5FD716((unsigned char)*p))
+        p = Mbsinc_5FF5E6(p);
+    while (*p)
+    {
+        Mbsnbcpy_5FF645(q, p, 1);
+        q = Mbsinc_5FF5E6(q);
+        p = Mbsinc_5FF5E6(p);
+    }
+    *q = 0;
+    while (q != out)
+    {
+        q = Mbsdec_5FF5FD(out, q);
+        if (!Ismbcspace_5FD716((unsigned char)*q))
+            break;
+        *q = 0;
+    }
+    return out;
+}
+#pragma function(memset, strcpy)
+
+// 0x4B44F0 — give the edit window the keyboard focus when this panel has it.
+extern "C" __declspec(dllimport) void* __stdcall GetFocus(void);
+extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
+MATCH_FUNC(0x4B44F0)
+void C_pnl_edit::SyncFocus_4B44F0()
+{
+    if (field_f8 && field_78)
+    {
+        void* h = GetFocus();
+        void* w = field_f8;
+        if (h != w)
+            SetFocus(w);
+    }
+}
 
 MATCH_FUNC(0x4B4520)
 void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)

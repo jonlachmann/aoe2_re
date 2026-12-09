@@ -51,7 +51,7 @@ public:
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20();
     virtual void SetTarget_54(TActUnit* t);                   // +0x54
-    virtual void s22();
+    virtual void SetTarget2_58(TActUnit* t);                  // +0x58
     virtual void SetCode_5C(int code);                        // +0x5C
     short code_04;                // +0x04
     short pad_06;
@@ -59,7 +59,8 @@ public:
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
     TActUnit* target_10;          // +0x10
-    char pad_14[0x20 - 0x14];
+    TActUnit* target2_14;         // +0x14 (slot +0x58)
+    char pad_18[0x20 - 0x18];
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28

@@ -151,6 +151,25 @@ T_406550::T_406550(UCC40* unit, int a2, int a3, float x, float y, float z)
     this->field_5c = 0;
 }
 #endif
+
+#ifndef MATCHED_NATIVE
+// 0x406600 — destructor: delete the +0x5C object (0x52BC10 dtor), then the
+// action base dtor 0x409630.
+class B406600 { public: ~B406600(); virtual void V0(); };   // 0x409630
+class P406600 { public: ~P406600(); };                      // 0x52BC10
+class T_406600 : public B406600 {
+public:
+    char pad_04[0x5c - 4];
+    P406600* field_5c;            // +0x5C
+    ~T_406600();
+};
+MATCH_FUNC(0x406600)
+T_406600::~T_406600()
+{
+    if (field_5c)
+        delete field_5c;
+}
+#endif
 MATCH_FUNC(0x406670)
 void Sc406670::M_406670(bool a1)
 {

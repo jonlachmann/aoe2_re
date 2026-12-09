@@ -8,7 +8,7 @@ class C_cluster_4A2140 {
 public:
     void method_000();  // sub_4A2140 [matched] — Source/ui/C_cluster_4A2140.cpp
     void method_001();  // sub_4A2180 [matched] — Source/ui/C_cluster_4A2140.cpp
-    void method_002();  // sub_506270 [wip] — Source/ui/C_scr_sed.cpp
+    void method_002();  // sub_506270 [matched] — Source/ui/C_scr_sed.cpp
     void method_003();  // sub_5A5D90 [matched] — Source/sim/C_tpnl_btn.cpp
     void method_004();  // sub_5A5DD0 [matched] — Source/sim/C_tpnl_btn.cpp
 };

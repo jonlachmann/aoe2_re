@@ -143,3 +143,26 @@ char C_cluster_4BEC90::Read_4BEEB0(void* buf, int n)
     }
     return 0;
 }
+
+// 0x4BEF00 — does the file `path` exist (FindFirstFileA into the 0x73FCD8
+// find-data block, then FindClose)? A miss runs the empty debug hook 0x4378C0.
+extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, void* data);
+extern "C" __declspec(dllimport) int __stdcall FindClose(void* h);
+extern void __cdecl sub_4378C0(int a1, ...);
+typedef void (__cdecl *Log0_4BEF00)();
+extern char g_73fcd8[];
+MATCH_FUNC(0x4BEF00)
+char __cdecl sub_4BEF00(char* path)
+{
+    char ok = 0;
+    if (path == 0)
+        return 0;
+    if (*path == 0)
+        return 0;
+    void* h = FindFirstFileA(path, g_73fcd8);
+    if (h != (void*)-1 && FindClose(h))
+        ok = 1;
+    else
+        ((Log0_4BEF00)sub_4378C0)();
+    return ok;
+}

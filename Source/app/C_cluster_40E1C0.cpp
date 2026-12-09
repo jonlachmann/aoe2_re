@@ -126,6 +126,43 @@ int T40E600::Other_40E600()
     return 1;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x40E620 / 0x40E680 — disable / enable the chain of rules (next index at
+// +0xA) listed at entry idx of the current set's id table (+0x30).
+// WIP (both): only the SIB operand order of the two rule accesses differs
+// (original [offset+rules], ours [rules+offset]); tried r + p, char/int
+// arithmetic in both orders and the header RuleNodes type.
+struct R40E620 { int field_0; int active_4; short field_8; short next_0a; char rest_[0x190 - 0xc]; };
+WIP_FUNC(0x40E620)
+int C_cluster_40E1C0::Disable_40E620(int idx)
+{
+    T40E2E0Tbl* t = (T40E2E0Tbl*)cur_30;
+    if (!t || idx < 0 || idx >= t->count)
+        return 0;
+    int r = t->ids[idx];
+    while (r != -1)
+    {
+        ((R40E620*)cur_2c->rules_0c)[r].active_4 = 0;
+        r = ((R40E620*)cur_2c->rules_0c)[r].next_0a;
+    }
+    return 1;
+}
+WIP_FUNC(0x40E680)
+int C_cluster_40E1C0::Enable_40E680(int idx)
+{
+    T40E2E0Tbl* t = (T40E2E0Tbl*)cur_30;
+    if (!t || idx < 0 || idx >= t->count)
+        return 0;
+    int r = t->ids[idx];
+    while (r != -1)
+    {
+        ((R40E620*)cur_2c->rules_0c)[r].active_4 = 1;
+        r = ((R40E620*)cur_2c->rules_0c)[r].next_0a;
+    }
+    return 1;
+}
+#endif
+
 MATCH_FUNC(0x40E6E0)
 int C_cluster_40E1C0::M_40E6E0(int i)
 {

@@ -6,6 +6,6 @@
 
 class C_cluster_4B9780 {
 public:
-    void method_000();  // sub_4B9780 [lifted]
-    void method_001();  // sub_4B97B0 [lifted]
+    void method_000();  // sub_4B9780 [matched] — Source/ui/C_pnl_scbr.cpp
+    void method_001();  // sub_4B97B0 [matched] — Source/ui/C_pnl_scbr.cpp
 };

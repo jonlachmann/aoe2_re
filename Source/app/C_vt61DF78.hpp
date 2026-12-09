@@ -62,7 +62,7 @@ public:
     virtual void slot_010(int a, int b, int e, int c, int d);
     virtual void* slot_011();               // +0x2C sound player object
     virtual void* slot_012();               // +0x30 (0x5EA9D0: object, slot +0x20 refresh)
-    virtual void slot_013();
+    virtual void* slot_013(int a1);         // +0x34 object factory (0x41CCC0)
     virtual void slot_014();
     virtual void slot_015();
     virtual void Notify_40(int msg, int player, int a, int b, int c);  // +0x40
@@ -118,7 +118,7 @@ public:
     virtual void slot_062();
     virtual int slot63_420D10(int a1, int a2, int a3, int a4);
     virtual void slot_064();
-    virtual void slot_065();
+    virtual void slot_065(int a1, int a2, int a3, int a4);   // +0x104
     virtual void slot_066();
     virtual void slot_067();
     virtual void slot_068();
@@ -132,7 +132,7 @@ public:
     virtual int Vat_130();
     virtual int Vat_134();
     virtual void slot_078();
-    virtual void slot_079();
+    virtual int slot_079();                 // +0x13C
     virtual void slot_080();
     virtual void slot_081();
     virtual void slot_082();
@@ -198,7 +198,9 @@ public:
     short field_424;              // +0x424
     short field_426;              // +0x426 (0x4E2A50)
     unsigned char field_428;      // +0x428 (0x4E2A50)
-    char pad_429[0x42e - 0x429];
+    char pad_429;
+    short field_42A;              // +0x42A editor terrain selection
+    short field_42C;              // +0x42C editor elevation selection
     short field_42E;              // +0x42E editor brush size (0x5D5AB0)
     char text_430[0x100];         // +0x430
     int field_530;                // +0x530 (0x41C7A0 clears +0x530..+0x550)

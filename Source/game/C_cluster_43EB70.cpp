@@ -99,3 +99,17 @@ int* T43EB70::Ids_43EC20(int g)
     else
         return ids_14C[g];
 }
+
+// 0x43EC50 — append a group row of n (<= 40) ids while there is room; 1 on
+// success.
+MATCH_FUNC(0x43EC50)
+int T43EB70::AddGroup_43EC50(int* ids, int n)
+{
+    if (field_A8 >= 0x28 || n > 0x28)
+        return 0;
+    for (int i = 0; i < n; i++)
+        ids_14C[field_A8][i] = *ids++;
+    counts_AC[field_A8] = n;
+    field_A8++;
+    return 1;
+}

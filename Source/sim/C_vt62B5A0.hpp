@@ -18,11 +18,19 @@ struct TB5Proto {                 // master object (unit type)
     short id_10;                  // +0x10
     char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
-    char pad_18[0xb1 - 0x18];
+    char pad_18[0x2a - 0x18];
+    short hp_2a;                  // +0x2A max hit points
+    char pad_2c[0x3c - 0x2c];
+    float f3c;                    // +0x3C (0x5A52C0)
+    char pad_40[0x5a - 0x40];
+    unsigned char b_5a;           // +0x5A (0x59ED30)
+    char pad_5b[0xb1 - 0x5b];
     unsigned char b_b1;           // +0xB1
     char pad_b2;
     unsigned char b_b3;           // +0xB3
-    char pad_b4[0x16c - 0xb4];
+    char pad_b4[0x10c - 0xb4];
+    unsigned char b_10c;          // +0x10C (0x59ED30)
+    char pad_10d[0x16c - 0x10d];
     struct { short kind; short amount; short flag; } cost_16c[3];  // +0x16C
     char pad_17e[0x1f8 - 0x17e];
     short upgrade_1f8;            // +0x1F8 building that replaces it
@@ -38,9 +46,13 @@ class TB5Obj {                    // game object
 public:
 #define VB5(n) virtual void Vb5_##n();
     VB5(00) VB5(01) VB5(02) VB5(03) VB5(04) VB5(05) VB5(06) VB5(07) VB5(08) VB5(09) VB5(0a) VB5(0b) VB5(0c) VB5(0d) VB5(0e) VB5(0f)
-    VB5(10) VB5(11) VB5(12) VB5(13) VB5(14) VB5(15) VB5(16) VB5(17) VB5(18) VB5(19) VB5(1a) VB5(1b) VB5(1c) VB5(1d) VB5(1e) VB5(1f)
+    VB5(10) VB5(11) VB5(12) VB5(13) VB5(14) VB5(15) VB5(16)
+    virtual void SetType_5C(TB5Proto* p);   // +0x5C
+    VB5(18) VB5(19) VB5(1a) VB5(1b) VB5(1c) VB5(1d) VB5(1e) VB5(1f)
     VB5(20) VB5(21) VB5(22) VB5(23) VB5(24) VB5(25) VB5(26) VB5(27) VB5(28) VB5(29) VB5(2a) VB5(2b) VB5(2c) VB5(2d) VB5(2e) VB5(2f)
-    VB5(30) VB5(31) VB5(32) VB5(33) VB5(34) VB5(35) VB5(36) VB5(37) VB5(38) VB5(39) VB5(3a) VB5(3b) VB5(3c) VB5(3d) VB5(3e) VB5(3f)
+    VB5(30) VB5(31)
+    virtual void* Find_C8(int a, int b, int c, int d);   // +0xC8
+    VB5(33) VB5(34) VB5(35) VB5(36) VB5(37) VB5(38) VB5(39) VB5(3a) VB5(3b) VB5(3c) VB5(3d) VB5(3e) VB5(3f)
     VB5(40) VB5(41) VB5(42) VB5(43) VB5(44) VB5(45) VB5(46) VB5(47) VB5(48) VB5(49) VB5(4a) VB5(4b) VB5(4c) VB5(4d) VB5(4e) VB5(4f)
     VB5(50) VB5(51) VB5(52) VB5(53) VB5(54) VB5(55) VB5(56) VB5(57) VB5(58) VB5(59) VB5(5a) VB5(5b) VB5(5c) VB5(5d) VB5(5e) VB5(5f)
     VB5(60) VB5(61) VB5(62) VB5(63) VB5(64) VB5(65) VB5(66) VB5(67) VB5(68) VB5(69) VB5(6a) VB5(6b) VB5(6c) VB5(6d) VB5(6e) VB5(6f)
@@ -48,7 +60,9 @@ public:
     VB5(80) VB5(81) VB5(82) VB5(83) VB5(84) VB5(85) VB5(86) VB5(87) VB5(88) VB5(89) VB5(8a) VB5(8b) VB5(8c) VB5(8d) VB5(8e) VB5(8f)
     VB5(90) VB5(91) VB5(92) VB5(93) VB5(94) VB5(95) VB5(96) VB5(97) VB5(98) VB5(99) VB5(9a) VB5(9b) VB5(9c) VB5(9d) VB5(9e) VB5(9f)
     VB5(a0) VB5(a1) VB5(a2) VB5(a3) VB5(a4) VB5(a5) VB5(a6) VB5(a7) VB5(a8) VB5(a9) VB5(aa) VB5(ab) VB5(ac) VB5(ad) VB5(ae) VB5(af)
-    VB5(b0) VB5(b1) VB5(b2) VB5(b3) VB5(b4) VB5(b5) VB5(b6) VB5(b7)
+    VB5(b0) VB5(b1) VB5(b2) VB5(b3) VB5(b4) VB5(b5)
+    virtual int Kind_2D8();       // +0x2D8
+    VB5(b7)
 #undef VB5
     virtual int Test_2E0(int a);  // +0x2E0
     int id_04;                    // +0x04
@@ -57,12 +71,20 @@ public:
     int f_10;                     // +0x10
     char pad_14[0x18 - 0x14];
     TB5Sub* sub_18;               // +0x18
-    char pad_1c[0x38 - 0x1c];
+    char pad_1c[0x30 - 0x1c];
+    float hp_30;                  // +0x30 hit points
+    char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0x48 - 0x40];
+    char pad_40[0x44 - 0x40];
+    float f44;                    // +0x44
     unsigned char b_48;           // +0x48
+    char pad_49[0x4c - 0x49];
+    short civ_4c;                 // +0x4C
+    char pad_4e[0x114 - 0x4e];
+    int time_114;                 // +0x114 (0x5A5340)
     void* Act_52BDA0();
+    int M_531D80(int* buf, int* count, int max, int* other);
     void M_52F5D0(float v);
     void M_537610();
     void M_537690();
@@ -110,6 +132,19 @@ public:
     void M_58D9D0(int id, int a2, int a1, int a3);
     void M_58DE90(short id, short a1, short a2);
     void M_58DD40(int id, void* obj, int n, int a2, int a3, int a4, int a5, int a6, int a7);
+    void M_58D950(TB5Obj* o, int a);
+    void M_58E080(TB5Obj* o);
+    void M_58E0E0(TB5Obj** objs, short n, int a, int b);
+    void M_58E230(TB5Obj** objs, short n, int a);
+    void M_58E2E0(int a, int player, int b);
+    void M_58E330(TB5Obj** objs, short n, TB5Obj* o);
+    void M_58E3E0(TB5Obj** objs, short n, TB5Obj* o, char c);
+    void M_58DA50(TB5Obj** objs, short n, short id, float x, float y, int a);
+    void M_58DBF0(TB5Obj** objs, short n, short id, int a2, int a3, int a4, int a5);
+    void M_58E4A0(TB5Obj** objs, short n, int a, int b, int c, float x, float y, int d);
+    void M_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
+    void M_58E910(char player, unsigned char a, int obj);
+    void M_58E950(char player, unsigned char a, int obj);
 };
 class TB5World {
 public:
@@ -162,6 +197,7 @@ public:
     char M_59181A(short idx);
     void M_591A3D(short a);
     void M_5919A5(short a);
+    void M_5918FC(short a);
     int M_591AD5(short idx);
     int M_591B0E(short idx);
     int M_591B47(short idx);
@@ -230,6 +266,7 @@ public:
 class TB5Obj84 {
 public:
     TB5Obj84(void* owner);        // 0x5C30C0
+    TB5Obj84(void* owner, int a1, int a2, int a3);   // 0x5C3090
     char pad[0x28];
 };
 
@@ -287,9 +324,13 @@ public:
     char b_a2;                    // +0xA2
     char pad_a3[0xa8 - 0xa3];
     float* attr_a8;               // +0xA8
-    char pad_ac[0x150 - 0xac];
+    char pad_ac[0xd4 - 0xac];
+    unsigned char* rel_d4;        // +0xD4 diplomacy relation per player
+    char pad_d8[0x150 - 0xd8];
     int f_150;                    // +0x150
-    char pad_154[0x634 - 0x154];
+    char pad_154[0x1a4 - 0x154];
+    TB5Obj* obj_1a4;              // +0x1A4 (0x59EF10)
+    char pad_1a8[0x634 - 0x1a8];
     short w_634;                  // +0x634
     char pad_636[0x102c - 0x636];
     TB5Tech* tech_102c;           // +0x102C
@@ -300,7 +341,9 @@ public:
     TB5View* view_1068;           // +0x1068
     char pad_106c[0x1674 - 0x106c];
     S538660* res_1674;            // +0x1674
-    char pad_1678[0x16e4 - 0x1678];
+    char pad_1678[0x16c6 - 0x1678];
+    unsigned char stance_16c6[9]; // +0x16C6 per-player stance (0x59DAC0)
+    char pad_16cf[0x16e4 - 0x16cf];
     TB5Slot slots_16e4[9];        // +0x16E4
     char pad_1b64[0x1bd8 - 0x1b64];
     TB5Set* set_1bd8;             // +0x1BD8
@@ -309,6 +352,36 @@ public:
     int count_1c04;               // +0x1C04
 
     void Update_59D370();
+    void Base_408650(int fd);     // folded empty base save
+    void Base_4AB660(int a1, int a2, int a3);
+    void Save_59D800(int fd);
+    void M_59DAC0(int a1, int a2, int a3);
+    int TotalCost_5A0270(short id);
+    void New84_5A2340(int a1, int a2, int a3);
+    int M_5A5270(int id);
+    char M_5A52C0(TB5Obj* o);
+    char M_5A5310(TB5Obj* o);
+    void M_5A5340(TB5Obj* o);
+    char Build_59EC80(TB5Obj* o, int a2, int a3);
+    char Cmd_59ED30(short id, float x, float y, int a4);
+    char Cmd_59EE50(short id, int a2, int a3, int a4, int a5);
+    char Base_4AE130(TB5Obj* o, int a2, int a3);
+    char Cmd_59EF10(int a);
+    char Cmd_59EF50(TB5Obj* o);
+    char Cmd_59EF90(int a);
+    char Cmd_59F000(int a, int b);
+    char Cmd_59F030(int a, int b);
+    char Cmd_59F0A0();
+    char Cmd_59F250(int a1, int a2, float a3, int a4);
+    char Repair_59F2A0(TB5Obj* t);
+    char Cmd_59F400(int a);
+    char Cmd_59F490(int a1, int a2);
+    char Cmd_59F500(TB5Obj* t);
+    char Cmd_59F6B0(unsigned char a);
+    char Cmd_59F750(unsigned char a);
+    void AddCost_59FA00(short id);
+    int M_59FA90(int a1, int a2);
+    void Age_59FB00(int a);
     char CanAfford_59F7F0(short id, short* why, float mult, int noPop, int a5, int a6);
     void Start_59FD70();
     void AddCost_5A01F0(short id, int a2, class T5A01F0Out* out, int a4);
@@ -331,6 +404,7 @@ public:
 
     void GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
                         short* k2, short* a2, float mult);
+    TB5Obj* NextOfType_59E570(short type, TB5Obj* after);
     TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
     void Tech_59FAD0(int a1, char flag);
     void Res_59FCF0();

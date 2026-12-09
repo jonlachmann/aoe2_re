@@ -229,6 +229,28 @@ void C_cluster_5C30C0::Update_5D07A0(ScoreItem5C30C0* it)
     }
 }
 
+// 0x5D0820 — vslot 1: settle one condition node by its type (cases in
+// the original's body order; type 11 has no handler).
+int __stdcall sub_5D0C60(int a1);
+MATCH_FUNC(0x5D0820)
+void C_cluster_5C30C0::Check_5D0820(ScoreNode5C30C0* n)
+{
+    switch (n->type) {
+    case 0: Destroy_5D08E0(n); return;
+    case 1: Count_5D09A0(n); return;
+    case 8: CountArea_5D0AC0(n); return;
+    case 2: sub_5D0C60((int)n); return;
+    case 3: Lost_5D0C80(n); return;
+    case 9: NoneLeft_5D0D60(n); return;
+    case 10: Defeated_5D0E60(n); return;
+    case 4: InArea_5D0E90(n); return;
+    case 5: Near_5D0F00(n); return;
+    case 6: Attr_5D0FD0(n); return;
+    case 7: Explored_5D1080(n); return;
+    case 12: Score_5D1170(n); return;
+    }
+}
+
 // 0x5D08E0..0x5D1170 — victory-condition handlers dispatched by the vslot-1
 // switch 0x5D0820 on the node type; each settles node->kind_2e.
 

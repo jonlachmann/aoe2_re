@@ -40,6 +40,8 @@ public:
     int AddSet_40E2E0(short n);   // 0x40E2E0 claim a free rule set
     int M_40E530(int i, C_cluster_40E1C0_Result* out);
     int M_40E6E0(int i);
+    int Disable_40E620(int idx);  // 0x40E620
+    int Enable_40E680(int idx);   // 0x40E680
 };
 
 // 0x40E600 view (body in app/C_cluster_40E1C0.cpp; also called from sim/C_global_7409EC.cpp).

@@ -517,11 +517,24 @@ struct E5E2Type {
     char pad_00[0x72];
     short id_72;                  // +0x72
 };
+struct E5E2Kind {
+    char pad_00[4];
+    unsigned char kind_4;         // +0x04
+    int Name_40A430();            // 0x40A430
+    int Value_47ADA0();           // 0x47ADA0
+};
 struct E5E2Obj {
-    char pad_00[0x28];
+    char pad_00[4];
+    int id_4;                     // +0x04
+    E5E2Kind* kind_8;             // +0x08
+    char pad_0c[0x28 - 0xc];
     E5E2Type* type_28;            // +0x28
-    char pad_2c[0x40 - 0x2c];
+    char pad_2c[0x38 - 0x2c];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
     unsigned char flags_40;       // +0x40
+    char pad_41[0x1c4 - 0x41];
+    E5E2Obj* ref_1c4;             // +0x1C4
 };
 class E5E2Mgr {
 public:
@@ -539,11 +552,45 @@ struct E5E2Entry {                // 0x14 bytes
     int fc;                       // +0x0C
     int f10;                      // +0x10
 };
+struct E5E2Pick {                 // 0x14 bytes (0x5E1A50)
+    float x;                      // +0x00
+    float y;                      // +0x04
+    short sx;                     // +0x08
+    short sy;                     // +0x0A
+    E5E2Obj* obj;                 // +0x0C
+    int f10;                      // +0x10
+};
+class E5E2Player {
+public:
+#define E5E2V(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); \
+    virtual void v##n##d(); virtual void v##n##e(); virtual void v##n##f();
+    E5E2V(0) E5E2V(1) E5E2V(2) E5E2V(3) E5E2V(4) E5E2V(5) E5E2V(6)
+#undef E5E2V
+    virtual char Mouse_a8(short* a, short* b, int c, int d, int e, int f, int g, int h); // +0xA8
+    virtual void v43();
+    virtual void v44();
+    virtual unsigned char Cmd_b4(E5E2Obj* o, float x, float y);  // +0xB4
+    virtual unsigned char Cmd_b8(E5E2Obj* o, float x, float y);  // +0xB8
+};
+// The view's own vtable (slots +0x20 redraw, +0x130 object at a point).
+class E5E2VT {
+public:
+#define E5E2V(n) virtual void w##n##a(); virtual void w##n##b(); virtual void w##n##c(); \
+    virtual void w##n##d();
+    E5E2V(0) E5E2V(1)
+    virtual void Redraw_20(int on);                                   // +0x20
+    virtual void w9(); virtual void w10(); virtual void w11();
+    E5E2V(3) E5E2V(4) E5E2V(5) E5E2V(6) E5E2V(7) E5E2V(8) E5E2V(9) E5E2V(10)
+    E5E2V(11) E5E2V(12) E5E2V(13) E5E2V(14) E5E2V(15) E5E2V(16) E5E2V(17) E5E2V(18)
+#undef E5E2V
+    virtual E5E2Obj* Find_130(int x, int y, int* out, int a4, int a5, int a6, int a7,
+                              int a8);                                // +0x130
+};
 class E5E2_View {
 public:
     char pad_00[0x108];
     E5E2Table* table_108;         // +0x108
-    char pad_10c[4];
+    E5E2Player* player_10c;       // +0x10C
     E5E2Map* map_110;             // +0x110
     char pad_114[0x36c - 0x114];
     E5E2Entry* table_36c;         // +0x36C
@@ -558,6 +605,15 @@ public:
     void Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear);
     void ClearMarks_5E2850();
     void M_5C5500();
+    char Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, E5E2Pick* out,
+                     E5E2Obj* sel, int any);
+    void Mark_5E2760(int id, float x, float y, char flags, int a5, int clear);
+    int Cmd_5E2370(int x, int y);
+    int Cmd_5E2450(int x, int y, int a3);
+    char Tip_5E25F0(char** text, int* value, int x, int y);
+    char* Text_4A2180(int id);
+    char Tip_4A21D0(char** text, int* value, int x, int y);
+    void Flash_5D3AA0(int id, int ms, int kind, int clear);
 };
 
 // 0x5C5500 — clear the view's live markers, then run the game object's
@@ -639,3 +695,85 @@ void E5E2_View::ClearMarks_5E2850()
     }
     mark_next_920 = 0;
 }
+
+// 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
+// unless the pick hit the 0x32 class; a successful command drops marker
+// 0xB91 there. Then game slot 4. (Only with 0x6542C0 and a mouse position.)
+#ifndef MATCHED_NATIVE
+extern int g_6542c0;
+MATCH_FUNC(0x5E2370)
+int E5E2_View::Cmd_5E2370(int x, int y)
+{
+    ClearMarks_5E2850();
+    short mx[2];
+    short my[2];
+    E5E2Pick pick;
+    if (g_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
+        int r = 0;
+        if (Pick_5E1A50(0x2a, 1, x, y, &pick, 0, 1) != 0x32) {
+            Clamp_5E2690(&pick.x);
+            r = player_10c->Cmd_b4(pick.obj, pick.x, pick.y);
+            if (r)
+                Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+        }
+        g_6645c4->slot_004(0, 0);
+        return r;
+    }
+    return 0;
+}
+
+// 0x5E2450 — player command +0xB8 on the object under the point (view slot
+// +0x130; flashes it, or its +0x1C4 owner for kind 0x50), else at the picked
+// map point when the pick hits class 0x33 (marker 0xB91, view redraw). Then
+// game slot 4.
+MATCH_FUNC(0x5E2450)
+int E5E2_View::Cmd_5E2450(int x, int y, int a3)
+{
+    ClearMarks_5E2850();
+    short mx[2];
+    short my[2];
+    int out;
+    E5E2Pick pick;
+    if (g_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
+        E5E2Obj* o = ((E5E2VT*)this)->Find_130(x, y, &out, -1, 0, 0, 0, a3);
+        if (o) {
+            int r = player_10c->Cmd_b8(o, o->x_38, o->y_3c);
+            if (r) {
+                int id = o->id_4;
+                if (o->kind_8->kind_4 == 0x50 && o->ref_1c4)
+                    id = o->ref_1c4->id_4;
+                Flash_5D3AA0(id, 0x5dc, 2, 2);
+            }
+            g_6645c4->slot_004(0, 0);
+            return r;
+        }
+        if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+            Clamp_5E2690(&pick.x);
+            int r = player_10c->Cmd_b8(0, pick.x, pick.y);
+            if (r)
+                Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+            ((E5E2VT*)this)->Redraw_20(1);
+            g_6645c4->slot_004(0, 0);
+            return r;
+        }
+        g_6645c4->slot_004(0, 0);
+    }
+    return 0;
+}
+
+// 0x5E25F0 — tooltip: an object picked in mode 0x29 (class 0x34) gives its
+// kind's name string (copied to *text) and value; otherwise the base 0x4A21D0.
+extern "C" char* __cdecl strcpy(char*, const char*);
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x5E25F0)
+char E5E2_View::Tip_5E25F0(char** text, int* value, int x, int y)
+{
+    E5E2Pick pick;
+    if (Pick_5E1A50(0x29, 2, x, y, &pick, 0, 1) == 0x34) {
+        strcpy(*text, Text_4A2180(pick.obj->kind_8->Name_40A430()));
+        *value = pick.obj->kind_8->Value_47ADA0();
+        return 1;
+    }
+    return Tip_4A21D0(text, value, x, y);
+}
+#endif

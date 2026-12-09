@@ -53,5 +53,6 @@ public:
     void M_539C80();
     void M_53A1C0(int unused);
     void M_53BD10(int a, int b);
+    int M_53B9E0(int* row, int key, int a3, int ctrl, int shift); // clear the hotkey already using key
     // 0x4645A0 / 0x464610 are T463320 methods (gfx/T463320.cpp).
 };

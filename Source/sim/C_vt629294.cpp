@@ -1,4 +1,9 @@
 #include "C_vt629294.hpp"
+#ifndef MATCHED_NATIVE
+#include "../app/C_vt61CE24.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#endif
 
 
 // Scalar deleting destructor wrappers.
@@ -105,6 +110,32 @@ C_vt629294_54C060::C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y,
             T54C060Type* t = unit_08->owner_0c->types_74[id];
             if (t)
                 f48 = t->f134;
+        }
+    }
+}
+
+// 0x54C110 — dtor: in a running game, hand a still-pending object type
+// (unit master +0x1FA) back to the unit (slot +0x5C), then the base action
+// dtor 0x409630.
+class C_vt629294_54C110 : public T54BF70Action {
+public:
+    ~C_vt629294_54C110();
+    int f40;                      // +0x40
+    unsigned char b44;            // +0x44
+};
+MATCH_FUNC(0x54C110)
+C_vt629294_54C110::~C_vt629294_54C110()
+{
+    C_vt62D238* w = g_6645c4->field_41c;
+    if (!w->game_state_29 && b44 == 1) {
+        T54C060Unit* u = unit_08;
+        short id = u->master_08->id_1fa;
+        if (id != -1) {
+            T54C060Type* t = u->owner_0c->types_74[id];
+            if (t) {
+                b44 = 0;
+                ((C_vt61CE24*)u)->M_408010((int)t);
+            }
         }
     }
 }

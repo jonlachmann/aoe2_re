@@ -331,7 +331,10 @@ public:
     void M_428460(int a1);        // 0x428460
     void M_429770(int slot, int id); // 0x429770 drop a player
     void M_428470(int a1, int a2);// 0x428470
-    void M_42FBD0(int dp, int a2); // 0x42FBD0
+    long M_42FBD0(int dp, int a2); // 0x42FBD0
+    long M_42F7A0();              // 0x42F7A0 query DirectPlay caps
+    int M_42F8E0();               // 0x42F8E0 release the DirectPlay object
+    long M_42FA40();              // 0x42FA40 destroy our player
     void M_428C20(int a1, int a2);// 0x428C20
     void M_42AE00();              // 0x42AE00
     void M_42AE50();              // 0x42AE50
@@ -362,6 +365,32 @@ public:
     void M_433350();              // 0x433350 [mD]
     void M_42D5B0(unsigned int a1, int a2); // 0x42D5B0
     int M_42D610(unsigned int i); // 0x42D610
+    int M_42B280(int id, int player);   // 0x42B280 drop GTD rows of id
+    unsigned char M_42BA80(int seq);    // 0x42BA80 commands per turn
+    void M_42D220();              // 0x42D220
+    void M_42D260(int a1);        // 0x42D260 state 5, post 0x17A3
+    void M_42D280(int a1);        // 0x42D280 state 4, post 0x17A2
+    void M_42D2A0(int a1);        // 0x42D2A0 send 0x50/0x55
+    int M_42D2E0();               // 0x42D2E0
+    void M_42D320(int a1);        // 0x42D320
+    void M_42D380(int a1);        // 0x42D380
+    void M_42D3F0(int seed);      // 0x42D3F0
+    int M_42D440();               // 0x42D440 random seed
+    int M_42D690(unsigned int i); // 0x42D690
+    void M_42F940(unsigned int i);// 0x42F940
+    void M_42DE50();              // 0x42DE50 initialize the player list
+    void M_42E2C0(char* name);    // 0x42E2C0
+    void M_42EC50(int host, int a2); // 0x42EC50
+    void M_42E3E0(int a1);        // 0x42E3E0 host a session
+    void M_42E650();              // 0x42E650 join a session
+    int M_430890(int* out);       // 0x430890 first free +0x3860 record
+    void M_430AF0(char* name);    // 0x430AF0
+    void M_432430();              // 0x432430
+    void Trace_427080(int ser, int from, int exec_turn, unsigned char cmd,
+                      unsigned char seq);  // 0x427080
+    char* Stats_4270D0();         // 0x4270D0
+    void M_4328E0(int flag);      // 0x4328E0
+    void M_432970(int a1, int* out); // 0x432970
     int M_42D650(unsigned int i); // 0x42D650
     void M_430A70();              // 0x430A70
     void M_42DEC0(unsigned int a1, int a2, int a3, int a4); // 0x42DEC0

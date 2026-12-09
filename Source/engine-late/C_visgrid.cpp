@@ -56,7 +56,8 @@ extern int* g_77227c[];           // 0x77227C per-row visibility bit words
 struct VisTile { char pad_00[9]; unsigned char b9; char pad_0a[0x1c - 0xa]; };  // 28 bytes
 class VisExplore {
 public:
-    char pad_00[0x10];
+    char pad_00[0xc];
+    int dirty_c;                  // +0x0C (0x5DDC60)
     void Mark_4AEF90(int x, int y);
 };
 class VisPlayer {
@@ -108,6 +109,8 @@ public:
     int and_30;                   // +0x30
     VisGrid* Init_5DD890(VisMap* map, VisPlayer* player);
     void Free_5DDA80();
+    void Save_5DDAC0(int fd);
+    void ExploreAll_5DDC60();
     int Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7);
     int ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6);
     void Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, int a7);
@@ -160,6 +163,38 @@ void VisGrid::Free_5DDA80()
     }
     player_08 = 0;
     map_0c = 0;
+}
+
+// 0x5DDAC0 — save: the grid size, the explored count (save version >= 6.7),
+// the player id (2 bytes) and the counter grid.
+extern float g_6611fc;
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+MATCH_FUNC(0x5DDAC0)
+void VisGrid::Save_5DDAC0(int fd)
+{
+    sub_4BEBD0(fd, &w_14, 4);
+    sub_4BEBD0(fd, &h_18, 4);
+    if (g_6611fc >= 6.7f)
+        sub_4BEBD0(fd, &explored_1c, 4);
+    sub_4BEBD0(fd, &player_08->id_9c, 2);
+    if (w_14 > 0 && h_18 > 0)
+        sub_4BEBD0(fd, grid_10, h_18 * w_14);
+}
+
+// 0x5DDC60 — explore every never-seen tile (0xFF counter): reset it, count
+// it, set the explored bit and notify the player's explore tracker.
+MATCH_FUNC(0x5DDC60)
+void VisGrid::ExploreAll_5DDC60()
+{
+    for (int y = 0; y < h_18; y++)
+        for (int x = 0; x < w_14; x++)
+            if (rows_00[y][x] == 0xff) {
+                rows_00[y][x] = 0;
+                explored_1c++;
+                g_77227c[y][x] |= or_2c;
+                player_08->explore_ac.Mark_4AEF90(x, y);
+            }
+    player_08->explore_ac.dirty_c = 1;
 }
 
 // 0x5DDD00 — span table for radius r (clamped 0..20): square or circle.
@@ -468,6 +503,7 @@ public:
     int h_4;                      // +0x04
     int* bits_8;                  // +0x08
     VisBits* Init_5DE630(int w, int h);
+    void Load_5DE690(int fd);
     void Free_5DE730();
     void Clear_5DE7B0();
     void Save_5DE760(int fd);
@@ -488,6 +524,30 @@ VisBits* VisBits::Init_5DE630(int w, int h)
     h_4 = 0;
     Clear_5DE7B0();
     return this;
+}
+
+// 0x5DE690 — load: width, height and the bit words (reallocated when the
+// size changed); an empty size clears the block.
+extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
+MATCH_FUNC(0x5DE690)
+void VisBits::Load_5DE690(int fd)
+{
+    int ow = w_0;
+    int oh = h_4;
+    sub_4BE980(fd, &w_0, 4);
+    sub_4BE980(fd, &h_4, 4);
+    if (h_4 > 0 && w_0 > 0) {
+        if (ow != w_0 || oh != h_4) {
+            if (bits_8)
+                sub_5F90B0((void*)bits_8);
+            bits_8 = (int*)sub_5F8FF0(h_4 * w_0, 4);
+        }
+        sub_4BE980(fd, bits_8, h_4 * w_0 * 4);
+        return;
+    }
+    h_4 = 0;
+    bits_8 = 0;
+    w_0 = 0;
 }
 
 // 0x5DE730 — teardown: no rows, rebuild (clear) the row table, free the bits.

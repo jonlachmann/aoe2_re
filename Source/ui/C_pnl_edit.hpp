@@ -47,6 +47,8 @@ public:
     int M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam);   // edit subclass proc
     int M_4A1C10(int wparam, unsigned int lparam, int* pt, int* a4, int* a5);
     void M_4B3220();
+    char* GetTrimmed_4B4400(char* out, int n);
+    void SyncFocus_4B44F0();
     int M_4B3DB0(int ch);
     C_pnl_edit* M_4B2D50();
     void M_4B3160(char* text);    // set text 0x4B3160

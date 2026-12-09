@@ -55,6 +55,7 @@ public:
     T524Node* AddId_524690(int id, float x, float y, int a3, int a4, unsigned char flags, int a6);
     void Place_524C10(T524Node* n); // 0x524C10 screen offset / owner chain
     void Remove_5246F0(T524Node* n);
+    void Move_5247B0(T524Node* n, float x, float y, int a3);
     void Draw_524810(T524Node* n, int x, int y, class TDrawArea* area, unsigned char vis);
     void Tick_5248F0();
     void Clear_5249A0();

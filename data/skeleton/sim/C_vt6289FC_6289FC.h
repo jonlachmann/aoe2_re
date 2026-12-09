@@ -10,7 +10,7 @@
 class C_vt6289FC {
 public:
     virtual void slot_000();  // slot +0x000: sub_545070 [matched] — Source/sim/C_vt6289FC.cpp
-    virtual void slot_001();  // slot +0x004: sub_5450A0 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_5450A0 [matched] — Source/sim/C_vt6289FC.cpp
     virtual void slot_002();  // slot +0x008: sub_545850 [matched] — Source/sim/C_vt6289FC.cpp
     virtual void slot_003();  // slot +0x00C: sub_405E60 [matched] — Source/app/C_vt61CAB4.cpp
     virtual void slot_004();  // slot +0x010: sub_405EB0 [matched] — Source/app/C_vt61CAB4.cpp

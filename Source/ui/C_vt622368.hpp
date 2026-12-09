@@ -24,7 +24,18 @@ public:
 // record; item vtable +0x0C/+0x10/+0x54/+0x58 are the per-type notifiers.
 struct S622368Obj;
 class S622368Owner;
-struct S622368Rec { char pad_00[0x10]; short id_10; char pad_12[0x2c - 0x12]; float r_2C; };
+struct S622368Rec {
+    char pad_00[0x10];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short f16;                    // +0x16
+    char pad_18[0x2c - 0x18];
+    float r_2C;                   // +0x2C
+    char pad_30[0x95 - 0x30];
+    unsigned char b95;            // +0x95
+    char pad_96;
+    unsigned char b97;            // +0x97 class
+};
 struct S622368Ent {
     char pad_00[4];
     int id_4;                     // +0x04
@@ -99,6 +110,7 @@ public:
     int M_49A260(void* obj);
     int M_49A310(void* obj, int a);
     void M_49A6A0();
+    void M_49A670();
     void M_49A610(int stream);
     S622368Unit* Find_49A920(int type, float a, float b, int c, int d, int e);
 };
@@ -248,7 +260,8 @@ public:
     int field_10;                 // +0x10
     char pad_14[0x20 - 0x14];
     char b20;                     // +0x20
-    char pad_21[0x50 - 0x21];
+    char pad_21[0x40 - 0x21];
+    float field_40[4];            // +0x40
     float field_50[4];            // +0x50
     float field_60[4];            // +0x60
     int obj_count;                // +0x70
@@ -403,6 +416,23 @@ public:
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
     void M_5A47A0(short p, char v);
+    void M_4AC140(int a1);
+    void M_4AD800();
+    int Queue_4AD5A0(S622368Item* o, int restart);
+    int M_4AD680(S622368Item* o, int restart); // 0x4AD680 queue one object
+    int QueueGroup_4ADAD0(char c);
+    void SetPct_4AECF0(int i, int v);
+    void ScrollTo_4AED80(float x, float y);
+    int HasId_4ADB70(short id);
+    int HasId16_4ADBC0(short id);
+    int HasClass_4ADC10(unsigned char c);
+    int Has_4ADC60(S622368Item* o);
+    unsigned char CommonClass_4ADCB0();
+    unsigned char MinB95_4ADD10();
+    void M_4ACB10();
+    void M_4ADF60();
+    float Get40_4AEC90(int i);
+    float Get50_4AECC0(int i);
     int ViewX_5A5B10();           // body in sim/free_sim.cpp
     int ViewY_5A5B50();
 };

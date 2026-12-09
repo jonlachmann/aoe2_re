@@ -646,6 +646,25 @@ void C_vt629C5C::M_581F10()
     }
 }
 
+// 0x582100 — free every node of the +0xF30 list (sentinel embedded in the
+// module; links +0x11C / +0x120).
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x582100)
+void C_vt629C5C::FreeNodes_582100()
+{
+#ifndef MATCHED_NATIVE
+    T629C5CNodeF30* next;
+    for (T629C5CNodeF30* n = nodes_f30.next_11c; n != &nodes_f30; n = next) {
+        if (!n)
+            break;
+        n->prev_120->next_11c = n->next_11c;
+        n->next_11c->prev_120 = n->prev_120;
+        next = n->next_11c;
+        sub_5F90B0(n);
+    }
+#endif
+}
+
 // 0x582160 — tracked record i is idle (+0x04 0/-1), its unit's action target
 // is not a dead (state 2) class-0x30 object, the unit is not in list +0xCC8,
 // and it is within 10 tiles of target.
@@ -922,6 +941,53 @@ int C_vt629C5C::Cost_582960(short type)
     case 0x248: return 50;
     }
     return -1;
+}
+
+// 0x582B90 — re-assign the tracked gatherers of the resource slots the
+// dropsite type of o serves (0x6D town center: all four; 0x44 mill: food;
+// 0x232 lumber camp: wood; 0x248 mining camp: stone + gold).
+MATCH_FUNC(0x582B90)
+void C_vt629C5C::Dropsite_582B90(C_vt61CE24* o)
+{
+#ifndef MATCHED_NATIVE
+    if (o) {
+        switch (((T582160Type*)o->field_08)->class_10) {
+        case 0x6d:
+            Reassign_582C10(2);
+            Reassign_582C10(3);
+            Reassign_582C10(1);
+        case 0x44:
+            Reassign_582C10(0);
+            break;
+        case 0x232:
+            Reassign_582C10(1);
+            break;
+        case 0x248:
+            Reassign_582C10(2);
+            Reassign_582C10(3);
+            break;
+        }
+    }
+#endif
+}
+
+// 0x582C10 — every tracked record of resource slot `slot` whose unit is
+// alive (state <= 2) and not busy with actions 0x258 / 0x25A / 0x26A goes
+// through 0x582CE0.
+MATCH_FUNC(0x582C10)
+void C_vt629C5C::Reassign_582C10(int slot)
+{
+#ifndef MATCHED_NATIVE
+    int tried[4];
+    for (int i = 0; i < recCount_a14; i++) {
+        if (recs_564[i].f4 == slot) {
+            T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(recs_564[i].id);
+            if (u && u->Get_52BDA0() && u->state_48 <= 2 && u->Get_52BDA0()->Id_5BF820() != 0x258
+                && u->Get_52BDA0()->Id_5BF820() != 0x25a && u->Get_52BDA0()->Id_5BF820() != 0x26a)
+                Keep_582CE0(&recs_564[i], tried, timeGetTime());
+        }
+    }
+#endif
 }
 
 // 0x582D30 — with a monastery-class object (0x6D) present: send busy

@@ -18,7 +18,7 @@ public:
     virtual void slot_66();  // slot +0x108
     virtual void slot_67();  // slot +0x10C
     virtual void slot_68();  // slot +0x110
-    virtual void slot_69();  // slot +0x114
+    virtual void slot_69(int dc, int a2, short row, int flag);  // slot +0x114 draw row
     virtual int slot_70(int index, int text, int a3, int a4, int a5);  // slot +0x118 insert line
     virtual unsigned char* slot_71(int a1);  // slot +0x11C
     virtual void slot_72();  // slot +0x120
@@ -74,7 +74,10 @@ public:
     int field_1b8;                // +0x1B8 one-shot gate
     int field_1bc;                // +0x1BC draw the selection highlight
     int field_1c0;                // +0x1C0
-    char pad_1c4[0x40];           // +0x1C4..
+    unsigned char field_1c4;      // +0x1C4 separator colour
+    char pad_1c5[0x1c8 - 0x1c5];
+    int field_1c8;                // +0x1C8 always highlight the selection
+    char pad_1cc[0x38];           // +0x1CC..
 
     int Other_4BBD30(int v);
     void M_4BBC20(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -134,6 +137,13 @@ public:
     int M_4BD430(char* text);     // find line by text (-1 if absent)
     int M_4BD400(int value);      // find line by value
     int M_4BD5A0();               // selected line's value
+    int MouseMove_4B5C40(int x, int y, int ctrl, int shift); // slot +0x74
+    int MouseUp_4B5D10(int x, int y, int ctrl, int shift);   // slot +0x78 tail
+    int DblClick_4B5D60(int x, int y, int ctrl, int shift);
+    int Key_4B5E60(unsigned key, int a2, int alt, int ctrl, int shift); // slot +0xBC
+    void Focus_4B67F0(int on);    // slot +0xD0
+    int Char_4B5F60(int ch, int count); // slot +0x5C
+    void Draw_4B6330();           // slot +0x30
 };
 
 // 0x4BCE40 view (body in ui/C_pnl_lst.cpp).

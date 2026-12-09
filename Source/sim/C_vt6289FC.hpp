@@ -218,6 +218,7 @@ public:
     int field_4;  // +0x04
     TNode546180* list_8;  // +0x08
     void M_545090();
+    TObj545850* Load_5450A0(int file, short type);
     int Purge_546180();
     TObj545850 *Make_545850(TKey545850 *a1, int a2, int a3, int a4, int a5);
 };

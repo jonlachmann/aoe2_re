@@ -1,16 +1,68 @@
-// C_vt625DA4 — vtable class 0x625DA4 (skeleton: Source/skeleton/ui/
-// C_vt625DA4_625DA4.h holds all slots and lifted methods).
-// This TU carries the 2 byte-verified methods; both set the same +0xAFC flag.
+// C_vt625DA4 — the multimedia screen (vtable 0x625DA4; skeleton:
+// data/skeleton/ui/C_vt625DA4_625DA4.h). panel_ez-derived; ctor 0x501120
+// (0xB90 bytes, one arg), dtor 0x501790, field reset 0x5018A0. Plays a
+// "Multimedia"/"Custom" sequence; +0xAFC is the done flag.
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt622060.hpp"
 
-class C_vt625DA4 {
+class T51E7F0Entry;
+class TDrawArea;
+class C_cluster_520720;
+
+// +0xB2C list node: { data, next }; data +4 kind (4 = custom screen), +0x28 arg.
+struct T501EB0Data {
+    int field_00;
+    int field_04;                 // +0x04 kind
+    char pad_08[0x28 - 0x08];
+    int field_28;                 // +0x28 ctor argument
+};
+struct T501EB0Node {
+    T501EB0Data* field_00;        // +0x00
+    T501EB0Node* field_04;        // +0x04 next
+};
+
+class C_vt625DA4 : public C_vt622060 {
 public:
-    char pad_00[0xAFC];
-    int field_AFC;                // +0xAFC
+    char pad_484[0xaf4 - 0x484];
+    unsigned field_af4;           // +0xAF4 elapsed / start time
+    unsigned field_af8;           // +0xAF8 elapsed time
+    int field_AFC;                // +0xAFC done
+    int field_b00;                // +0xB00 timer running
+    int field_b04;                // +0xB04 end on sound end (default 1)
+    unsigned field_b08;           // +0xB08 duration (default 5000)
+    int field_b0c;                // +0xB0C first tick
+    char pad_b10[0xb20 - 0xb10];
+    int field_b20;                // +0xB20
+    C_cluster_520720* field_b24;  // +0xB24 sound
+    T51E7F0Entry* field_b28;      // +0xB28 shape
+    T501EB0Node* field_b2c;       // +0xB2C sequence list
+    int field_b30;                // +0xB30
+    T51E7F0Entry* field_b34;      // +0xB34 shape
+    int field_b38[10];            // +0xB38
+    int field_b60[4];             // +0xB60 (-1)
+    char pad_b70[0xb78 - 0xb70];
+    TDrawArea* field_b78;         // +0xB78
+    TDrawArea* field_b7c;         // +0xB7C
+    TDrawArea* field_b80;         // +0xB80
+    C_vt621F6C* field_b84;        // +0xB84 custom multimedia screen
+    int field_b88;                // +0xB88 custom screen created
+    int field_b8c;                // +0xB8C
 
     int Set_501980(int a2, int a3, int a4, int a5, int a6);
     int Set_503310(int a, int b, int c, int d, int e);
     int M_501960(int a1, int a2, int a3, int a4);  // 0x501960 forwards to 4A6360
+    void Reset_5018A0();
+    int Tick_5019A0();            // slot +0x4C
+    void Draw_501AC0();           // slot +0x30
+    void M_501AF0();
+    void M_501B10();
+    void M_501EB0();
+    void M_501F70();
+    void M_502BA0();
+    void Timer_5032B0();
+    void Focus_503320(int on);    // slot +0xD0
+    void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
+    void M_4B9BB0(int on);        // base slot +0xD0 (0x4B9BB0)
 };

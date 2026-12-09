@@ -6,8 +6,8 @@
 
 class C_cluster_4A6040 {
 public:
-    void method_000();  // sub_4A6040 [lifted]
-    void method_001();  // sub_50D6D0 [lifted]
-    void method_002();  // sub_513DB0 [lifted]
+    void method_000();  // sub_4A6040 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    void method_001();  // sub_50D6D0 [matched] — Source/ui/C_scr_sed.cpp
+    void method_002();  // sub_513DB0 [matched] — Source/ui/C_scr_sed.cpp
     void method_003();  // sub_514400 [matched] — Source/ui/C_cluster_4A6040.cpp
 };

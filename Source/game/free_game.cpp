@@ -59,6 +59,82 @@ S43F8B0* S43F8B0::Reset_43F8B0()
     return this;
 }
 
+extern void __cdecl sub_5F90B0(void* p);
+struct V43F8C0 { int x, y, z; V43F8C0() { x = 0; y = 0; z = 0; } };
+struct R43F8C0 {
+    int a_00, b_04, c_08;         // +0x00..+0x08 (-1 = unset)
+    V43F8C0 v_0c;                 // +0x0C
+    V43F8C0 v_18;                 // +0x18
+    int d_24;                     // +0x24
+    R43F8C0() : a_00(-1), b_04(-1), c_08(-1), d_24(0) {}
+    void Set(int a, int b, int c, V43F8C0 v1, V43F8C0 v2, int d)
+    { a_00 = a; b_04 = b; c_08 = c; v_0c = v1; v_18 = v2; d_24 = d; }
+};
+class S43F8C0 {
+public:
+    int count_00;                 // +0x00
+    int cap_04;                   // +0x04
+    R43F8C0* data_08;             // +0x08
+    void Clear_43F8C0();
+    int Add_43F8F0(int a, int b, int c, int d, V43F8C0* v1, V43F8C0* v2);
+    int Has_43F9C0(int id);
+    int Reserve_43F9F0(int n);
+};
+// 0x43F8C0..0x43F9F0 — the 0x28-byte record vector (count +0, capacity +4,
+// records +8; ctor 0x43F8B0): clear, append (growing 5, then doubling),
+// id lookup and reserve.
+MATCH_FUNC(0x43F8C0)
+void S43F8C0::Clear_43F8C0()
+{
+    if (data_08)
+    {
+        sub_5F90B0(data_08);
+        data_08 = 0;
+    }
+    count_00 = 0;
+    cap_04 = 0;
+}
+MATCH_FUNC(0x43F8F0)
+int S43F8C0::Add_43F8F0(int a, int b, int c, int d, V43F8C0* v1, V43F8C0* v2)
+{
+    if (count_00 >= cap_04)
+    {
+        if (cap_04 == 0 && !Reserve_43F9F0(5))
+            return 0;
+        if (!Reserve_43F9F0(cap_04 * 2))
+            return 0;
+    }
+    data_08[count_00].Set(a, b, c, *v1, *v2, d);
+    count_00++;
+    return 1;
+}
+MATCH_FUNC(0x43F9C0)
+int S43F8C0::Has_43F9C0(int id)
+{
+    for (int i = 0; i < count_00; i++)
+        if (data_08[i].a_00 == id || data_08[i].b_04 == id)
+            return 1;
+    return 0;
+}
+MATCH_FUNC(0x43F9F0)
+int S43F8C0::Reserve_43F9F0(int n)
+{
+    if (n <= 0 || cap_04 >= n)
+        return 0;
+    R43F8C0* p = new R43F8C0[n];
+    if (!p)
+        return 0;
+    if (data_08)
+    {
+        for (int i = 0; i < count_00; i++)
+            p[i] = data_08[i];
+        sub_5F90B0(data_08);
+    }
+    cap_04 = n;
+    data_08 = p;
+    return 1;
+}
+
 // 0x423A70 (C_cluster_423AC0.cpp) — 0x54C log/timer object ctor, called by 0x425750.
 #include "game/C_cluster_423AC0.hpp"
 

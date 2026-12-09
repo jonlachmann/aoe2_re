@@ -56,4 +56,9 @@ public:
     void M_4B9780(int a, int b, int* rect);  // unresolved callee (bevel)
     void M_4B99C0();                     // background frame
     void M_4B9A20(int id, int pressed, int* rect);  // arrow/thumb frame
+    int MouseDown_4B8E20(int x, int y, int ctrl, int shift);
+    int MouseUp_4B9360(int x, int y, int ctrl, int shift);
+    void M_4B8B20(int pos);              // 0x4B8B20 set position, place the thumb
+    void DrawAll_4B9600();
+    void M_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1);
 };

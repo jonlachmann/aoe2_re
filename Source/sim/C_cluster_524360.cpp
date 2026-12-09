@@ -213,6 +213,18 @@ void C_cluster_524360::Remove_5246F0(T524Node* n)
 #endif
 }
 
+// 0x5247B0 — move an entry to (x, y) and re-place it (0x524C10).
+MATCH_FUNC(0x5247B0)
+void C_cluster_524360::Move_5247B0(T524Node* n, float x, float y, int a3)
+{
+    if (n) {
+        n->x_1c = x;
+        n->y_20 = y;
+        n->field_24 = a3;
+        Place_524C10(n);
+    }
+}
+
 MATCH_FUNC(0x5247E0)
 int __stdcall sub_5247E0(int a1, int a2)
 {

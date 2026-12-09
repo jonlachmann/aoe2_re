@@ -143,6 +143,13 @@ public:
     void Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h); // slot +0x158
     void M_4A5CE0(int text, int a2, int a3, int a4, int a5);   // message box by string id
     void M_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
+    int M_4A5E50(int text, char* name, int w, int h);          // yes/no box by string id
+    int M_4A5EA0(char* text, char* name, int w, int h);        // yes/no box
+    int M_4A5F70(char* text, int a2, char* name, int w, int h);
+    int M_4A6040(int text, char* name, int w, int h);          // yes/no/cancel by string id
+    int M_4A6090(char* text, char* name, int w, int h);        // yes/no/cancel box
+    void BusyOn_4A61E0();
+    void BusyOff_4A6240();
     void M_4A4570(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
     void M_4A3D40(int a1, int a2, int a3, int a4, int a5, int a6, int a7,

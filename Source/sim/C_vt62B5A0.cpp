@@ -692,6 +692,43 @@ void __cdecl sub_59D7F0()
     sub_4AC4B0();
 }
 
+// 0x59D800 — save: base (0x408650, folded empty) then six attributes.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x59D800)
+void C_vt62B5A0::Save_59D800(int fd)
+{
+    Base_408650(fd);
+    sub_4BEBD0(fd, &attr_a8[0], 4);
+    sub_4BEBD0(fd, &attr_a8[1], 4);
+    sub_4BEBD0(fd, &attr_a8[3], 4);
+    sub_4BEBD0(fd, &attr_a8[2], 4);
+    sub_4BEBD0(fd, &attr_a8[56], 4);
+    sub_4BEBD0(fd, &attr_a8[9], 4);
+}
+
+// 0x59DAC0 — base 0x4AB660, then map every other player's diplomacy
+// relation (+0xD4) onto the +0x16C6 stance bytes (0 -> 4, 1 -> 3, 3 -> 2).
+MATCH_FUNC(0x59DAC0)
+void C_vt62B5A0::M_59DAC0(int a1, int a2, int a3)
+{
+    Base_4AB660(a1, a2, a3);
+    for (int i = 1; i < world_8c->count_48; i++) {
+        if (i != id_9c) {
+            switch (rel_d4[i]) {
+            case 3:
+                stance_16c6[i] = 2;
+                break;
+            case 1:
+                stance_16c6[i] = 3;
+                break;
+            case 0:
+                stance_16c6[i] = 4;
+                break;
+            }
+        }
+    }
+}
+
 // 0x59E300 — cost of master object id scaled by mult into three
 // (kind, amount) pairs (kind -1 = unused); optional name id. When the
 // player can afford it (0x59F7F0) amounts above the stock are capped and the
@@ -761,6 +798,34 @@ void C_vt62B5A0::GetCost_59E300(short id, int* name, short* k0, short* a0, short
         *k2 = -1;
 }
 
+// 0x59E570 — next object of master type `type` after `after` in the
+// object list (+0x48 <= 2); else the first one with +0x48 == 2.
+MATCH_FUNC(0x59E570)
+TB5Obj* C_vt62B5A0::NextOfType_59E570(short type, TB5Obj* after)
+{
+    TB5Obj** items = list_78->items_04;
+    int n = list_78->count_08;
+    int i;
+    if (after) {
+        int found = 0;
+        for (i = 0; i < n; i++) {
+            TB5Obj* o = items[i];
+            if (found) {
+                if (o->proto_08->id_10 == type && o->b_48 <= 2)
+                    return o;
+            } else if (o == after) {
+                found = 1;
+            }
+        }
+    }
+    for (i = 0; i < n; i++) {
+        TB5Obj* o = items[i];
+        if (o && o->proto_08->id_10 == type && o->b_48 == 2)
+            return o;
+    }
+    return 0;
+}
+
 // 0x59E600 — create an object (base 0x4AD4F0); for new placements also tell
 // the world (0x5C9E10) and give buildings (type 0x50) 10000 of +0x38 via
 // 0x52F5D0; in game mode 7 notify the +0x18 owner of classes 5/0x21/0x1F.
@@ -791,6 +856,389 @@ TB5Obj* C_vt62B5A0::Make_59E600(int a1, int a2, int a3, int a4, int a5)
         }
     }
     return obj;
+}
+
+// ---- command senders 0x59EF10..0x59F250: queue a world command (+0x8C +0x68).
+// Local views: the player's selection getter (vtable +0xA8) and the command
+// object's slot +0x18.
+#ifndef MATCHED_NATIVE
+class T59EF90Vt {
+public:
+#define V59E(n) virtual void V59E_##n();
+    V59E(00) V59E(01) V59E(02) V59E(03) V59E(04) V59E(05) V59E(06) V59E(07) V59E(08) V59E(09) V59E(0a) V59E(0b) V59E(0c) V59E(0d) V59E(0e) V59E(0f)
+    V59E(10) V59E(11) V59E(12) V59E(13) V59E(14) V59E(15) V59E(16) V59E(17) V59E(18) V59E(19) V59E(1a) V59E(1b) V59E(1c) V59E(1d) V59E(1e) V59E(1f)
+    V59E(20) V59E(21) V59E(22) V59E(23) V59E(24) V59E(25) V59E(26) V59E(27) V59E(28) V59E(29)
+#undef V59E
+    virtual char Select_A8(TB5Obj*** objs, int* n, int a, int b, int c, int d, int e, int f);   // +0xA8
+};
+class T59F250Cmd {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14();
+    virtual void Cmd_18(int player, int a1, int a2, float a3, int a4);   // +0x18
+};
+#endif
+
+// 0x59EC80 — build command for object o: types 0x165 / 0x116 queue master
+// object 0x32 / 0xC7 at o (0x59ED30) when affordable, else notify 0x7E;
+// anything else goes to the base (0x4AE130).
+MATCH_FUNC(0x59EC80)
+char C_vt62B5A0::Build_59EC80(TB5Obj* o, int a2, int a3)
+{
+    short tid;
+    if (o && ((tid = o->proto_08->id_10) == 0x165 || tid == 0x116)) {
+        short t = tid == 0x165 ? 0x32 : 0xc7;
+        short why;
+        if (CanAfford_59F7F0(t, &why, 1.0f, 0, 0, 0))
+            return Cmd_59ED30(t, o->x_38, o->y_3c, 0);
+        g_6645c4->Notify_40(0x7e, id_9c, o->id_04, 0, 0);
+        return 0;
+    }
+    return Base_4AE130(o, a2, a3);
+}
+
+// 0x59ED30 — queue master object id (0x58DA50) for the selection; 0xC7 uses
+// selection kind 0x15, the rest kind 4 plus the slot +0x30 hook of type 0xD4
+// (leader type +0x10C == 2) or 0x76.
+#ifndef MATCHED_NATIVE
+class T59ED30Proto { public: virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void V20();
+    virtual void V24(); virtual void V28(); virtual void V2C(); virtual void Hook_30(C_vt62B5A0* p); };
+#endif
+MATCH_FUNC(0x59ED30)
+char C_vt62B5A0::Cmd_59ED30(short id, float x, float y, int a4)
+{
+#ifndef MATCHED_NATIVE
+    TB5Proto* p = masters_74[id];
+    if (p && (p->b_5a || id == 0x26d)) {
+        TB5Obj** objs;
+        int n;
+        if (id == 0xc7) {
+            if (((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, 0x15, -1, -1, 0, 0)) {
+                world_8c->f_68->M_58DA50(objs, n, id, x, y, a4);
+                return 1;
+            }
+        } else if (((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, 4, -1, -1, 0, 0)) {
+            if (objs[0]->proto_08->b_10c == 2)
+                ((T59ED30Proto*)masters_74[0xd4])->Hook_30(this);
+            else
+                ((T59ED30Proto*)masters_74[0x76])->Hook_30(this);
+            world_8c->f_68->M_58DA50(objs, n, id, x, y, a4);
+            return 1;
+        }
+    }
+#endif
+    return 0;
+}
+
+// 0x59EE50 — queue master object id (0x58DBF0) for the selection (kind 4)
+// with the same slot +0x30 hook.
+MATCH_FUNC(0x59EE50)
+char C_vt62B5A0::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
+{
+#ifndef MATCHED_NATIVE
+    TB5Proto* p = masters_74[id];
+    if (!p || !p->b_5a)
+        return 0;
+    TB5Obj** objs;
+    int n;
+    if (!((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, 4, -1, -1, 0, 0))
+        return 0;
+    if (objs[0]->proto_08->b_10c == 2)
+        ((T59ED30Proto*)masters_74[0xd4])->Hook_30(this);
+    else
+        ((T59ED30Proto*)masters_74[0x76])->Hook_30(this);
+    world_8c->f_68->M_58DBF0(objs, n, id, a2, a3, a4, a5);
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+// 0x59EF10 — command 0x65 for the +0x1A4 object when it is a building.
+MATCH_FUNC(0x59EF10)
+char C_vt62B5A0::Cmd_59EF10(int a)
+{
+    TB5Obj* o = obj_1a4;
+    if (o && o->proto_08->type_04 == 0x50) {
+        world_8c->f_68->M_58D950(o, a);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x59EF50 — command 0x6A for one of our own buildings / type-0x46 objects.
+MATCH_FUNC(0x59EF50)
+char C_vt62B5A0::Cmd_59EF50(TB5Obj* o)
+{
+    if (o && o->owner_0c == this) {
+        unsigned char t = o->proto_08->type_04;
+        if (t == 0x50 || t == 0x46) {
+            world_8c->f_68->M_58E080(o);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x59EF90 — command for the current selection (kind 5).
+MATCH_FUNC(0x59EF90)
+char C_vt62B5A0::Cmd_59EF90(int a)
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    int n;
+    if (((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, -1, -1, 5, 0, 0)) {
+        objs[0]->Vb5_2e();
+        world_8c->f_68->M_58E230(objs, n, a);
+        return 1;
+    }
+#endif
+    return 0;
+}
+
+// 0x59F000 — command 0x?? (a, player, b).
+MATCH_FUNC(0x59F000)
+char C_vt62B5A0::Cmd_59F000(int a, int b)
+{
+    world_8c->f_68->M_58E2E0(a, id_9c, b);
+    return 1;
+}
+
+// 0x59F030 — command for the current selection (kind 4).
+MATCH_FUNC(0x59F030)
+char C_vt62B5A0::Cmd_59F030(int a, int b)
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    int n;
+    if (((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, -1, -1, 4, 0, 0)) {
+        objs[0]->Vb5_2e();
+        world_8c->f_68->M_58E0E0(objs, n, a, b);
+        return 1;
+    }
+#endif
+    return 0;
+}
+
+// 0x59F0A0 — command 6 for the selection; the first live (+0x44 > 0)
+// member that is a class-0x15 type, or a class-4 unit whose civ (+0x4C)
+// selects one of the per-civ types, gets its type's slot +0x30(this) hook.
+MATCH_FUNC(0x59F0A0)
+char C_vt62B5A0::Cmd_59F0A0()
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    short n;
+    if (((T59EF90Vt*)this)->Select_A8(&objs, (int*)&n, 4, -1, -1, -1, 0, 0)) {
+    TB5Proto* t = 0;
+    for (int i = 0; i < n; i++) {
+        if (t)
+            break;
+        TB5Obj* o = objs[i];
+        if (o->f44 > 0.0f) {
+            TB5Proto* p = o->proto_08;
+            if (p->class_16 == 0x15) {
+                t = p;
+            } else if (p->class_16 == 4) {
+                int b = p->b_10c == 1;
+                switch (o->civ_4c) {
+                case 0:
+                    t = masters_74[b ? 0x250 : 0x24e];
+                    break;
+                case 0x10:
+                    t = masters_74[b ? 0x78 : 0x162];
+                    break;
+                case 1:
+                    t = masters_74[b ? 0x7b : 0xda];
+                    break;
+                case 2:
+                    t = masters_74[b ? 0x7c : 0xdc];
+                    break;
+                case 3:
+                    t = masters_74[b ? 0x243 : 0x245];
+                    break;
+                case 0xf:
+                    t = masters_74[b ? 0x7a : 0xd8];
+                    break;
+                case 0x11:
+                    t = masters_74[b ? 0x38 : 0x39];
+                    break;
+                }
+            }
+        }
+    }
+    if (t)
+        ((T59ED30Proto*)t)->Hook_30(this);
+    world_8c->f_68->M_58E4A0(objs, n, 6, 0, 0, -1.0f, -1.0f, -1);
+    return 1;
+    }
+#endif
+    return 0;
+}
+
+// 0x59F250 — command slot +0x18 (player, a1, a2, a3, a4) unless a2 is -1 or a3 is 0.
+MATCH_FUNC(0x59F250)
+char C_vt62B5A0::Cmd_59F250(int a1, int a2, float a3, int a4)
+{
+    if (a2 == -1 || a3 == 0.0f)
+        return 0;
+#ifndef MATCHED_NATIVE
+    ((T59F250Cmd*)world_8c->f_68)->Cmd_18(id_9c, a1, a2, a3, a4);
+#endif
+    return 1;
+}
+
+// 0x59F2A0 — repair command: our / allied / gaia damaged buildings (type
+// 0x50), or mutually allied damaged objects of the repairable classes, with
+// +0x48 < 3; the selection leader's slot +0xC8 result gets slot +0x30(this),
+// then command 0x58E330.
+#ifndef MATCHED_NATIVE
+class T59F2A0Vt {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18();
+    virtual int Ally_1C(int player);   // +0x1C
+};
+class T59F400Res { public: virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void V20();
+    virtual void V24(); virtual void V28(); virtual void V2C(); virtual void Bind_30(C_vt62B5A0* p); };
+#endif
+static inline int Hurt59F2A0(TB5Obj* t) { return (float)t->proto_08->hp_2a > t->hp_30; }
+MATCH_FUNC(0x59F2A0)
+char C_vt62B5A0::Repair_59F2A0(TB5Obj* t)
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    int n;
+    if (((t->owner_0c == this || ((T59F2A0Vt*)this)->Ally_1C(t->owner_0c->id_9c)
+          || t->owner_0c->id_9c == 0)
+         && t->proto_08->type_04 == 0x50 && Hurt59F2A0(t) && t->b_48 < 3)
+        || ((t->owner_0c == this
+             || (((T59F2A0Vt*)this)->Ally_1C(t->owner_0c->id_9c)
+                 && ((T59F2A0Vt*)t->owner_0c)->Ally_1C(id_9c)))
+            && (t->proto_08->class_16 == 0x14 || t->proto_08->class_16 == 0x15
+                || t->proto_08->class_16 == 0x16 || t->proto_08->class_16 == 2
+                || t->proto_08->class_16 == 0x35 || t->proto_08->class_16 == 0xd
+                || t->proto_08->class_16 == 0x33 || t->proto_08->class_16 == 0x36
+                || t->proto_08->class_16 == 0x37)
+            && Hurt59F2A0(t) && t->b_48 < 3)) {
+        if (((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, 4, -1, -1, 0, 0)) {
+            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
+            if (r)
+                r->Bind_30(this);
+            world_8c->f_68->M_58E330(objs, n, t);
+            return 1;
+        }
+    }
+#endif
+    return 0;
+}
+
+// 0x59F400 — selection command (kind -1): the leader's slot +0xC8 result
+// gets slot +0x30(this); then command 0x58E4A0 (type 5).
+MATCH_FUNC(0x59F400)
+char C_vt62B5A0::Cmd_59F400(int a)
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    int n;
+    if (((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, -1, -1, -1, 0, 0)) {
+        T59F400Res* r = (T59F400Res*)objs[0]->Find_C8(a, 0, 0, 0);
+        if (r)
+            r->Bind_30(this);
+        world_8c->f_68->M_58E4A0(objs, n, 5, 0, a, -1.0f, -1.0f, -1);
+        return 1;
+    }
+#endif
+    return 0;
+}
+
+// 0x59F490 — selection command (kind 7) 0x58E5E0.
+MATCH_FUNC(0x59F490)
+char C_vt62B5A0::Cmd_59F490(int a1, int a2)
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    int n;
+    if (((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, -1, -1, 7, 0, 0)) {
+        objs[0]->Vb5_2e();
+        world_8c->f_68->M_58E5E0(objs, n, a1, a2, 0, -1);
+        return 1;
+    }
+#endif
+    return 0;
+}
+
+// 0x59F500 — attack-building command (needs the +0x1A4 object and attribute
+// 0x52 > 0): enemy buildings with +0x48 < 3 above ~half health use mode 1;
+// a class-0x39 +0x1A4 object against enemy class-4 objects uses mode 2.
+MATCH_FUNC(0x59F500)
+char C_vt62B5A0::Cmd_59F500(TB5Obj* t)
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    int n;
+    if (obj_1a4 && attr_a8[0x52] > 0.0f) {
+        if (t->owner_0c != this && !((T59F2A0Vt*)this)->Ally_1C(t->owner_0c->id_9c)
+            && t->proto_08->type_04 == 0x50 && t->b_48 < 3
+            && t->hp_30 / t->proto_08->hp_2a >= 0.5045f) {
+            if (!((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, 0x39, -1, 4, 0, 0))
+                return 0;
+            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
+            if (r)
+                r->Bind_30(this);
+            world_8c->f_68->M_58E3E0(objs, n, t, 1);
+            return 1;
+        }
+        if (obj_1a4->proto_08->class_16 == 0x39 && t->owner_0c != this
+            && !((T59F2A0Vt*)this)->Ally_1C(t->owner_0c->id_9c)
+            && t->proto_08->class_16 == 4 && t->b_48 < 3) {
+            if (!((T59EF90Vt*)this)->Select_A8(&objs, &n, 4, 0x39, -1, -1, 0, 0))
+                return 0;
+            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
+            if (r)
+                r->Bind_30(this);
+            world_8c->f_68->M_58E3E0(objs, n, t, 2);
+            return 1;
+        }
+    }
+#endif
+    return 0;
+}
+
+// 0x59F6B0 / 0x59F750 — commands 0x58E910 / 0x58E950 for kinds 0, 1, 2 and
+// 0x38 with the +0x1A4 object's id (-1 none).
+// WIP (both): the original dispatches through a byte-indexed jump table (2
+// entries: body, default); ours emits compares. Tried 75 case groupings/orders,
+// an explicit `case 3: return 0` (gives the table but a 3rd entry), `case 3:
+// default:`, switch on (a & 0xff), break + common tail.
+WIP_FUNC(0x59F6B0)
+char C_vt62B5A0::Cmd_59F6B0(unsigned char a)
+{
+    switch (a) {
+    case 0:
+    case 1:
+    case 2:
+    case 0x38:
+        world_8c->f_68->M_58E910((char)id_9c, a, obj_1a4 ? obj_1a4->id_04 : -1);
+        return 1;
+    }
+    return 0;
+}
+
+WIP_FUNC(0x59F750)
+char C_vt62B5A0::Cmd_59F750(unsigned char a)
+{
+    switch (a) {
+    case 0:
+    case 1:
+    case 2:
+    case 0x38:
+        world_8c->f_68->M_58E950((char)id_9c, a, obj_1a4 ? obj_1a4->id_04 : -1);
+        return 1;
+    }
+    return 0;
 }
 
 // 0x59F7F0 — can the player afford master object id (cost scaled by mult)?
@@ -856,6 +1304,73 @@ char C_vt62B5A0::CanAfford_59F7F0(short id, short* why, float mult, int noPop, i
         }
     }
     return 1;
+}
+
+// 0x59FA00 — add master object id's flagged cost entries (types >= 0x46) to
+// the attributes.
+MATCH_FUNC(0x59FA00)
+void C_vt62B5A0::AddCost_59FA00(short id)
+{
+    TB5Proto* p = masters_74[id];
+    if (p->type_04 >= 0x46) {
+        for (int i = 0; i < 3; i++) {
+            if (p->cost_16c[i].kind >= 0 && (char)p->cost_16c[i].flag)
+                attr_a8[p->cost_16c[i].kind] += p->cost_16c[i].amount;
+        }
+    }
+}
+
+// 0x59FA90 — attribute 3 (net of the +0x4C / +0x5C reservations when asked)
+// is at least 400.
+MATCH_FUNC(0x59FA90)
+int C_vt62B5A0::M_59FA90(int a1, int a2)
+{
+    float v = attr_a8[3];
+    if (a1)
+        v -= f_4c;
+    if (a2)
+        v -= f_50[3];
+    if (v < 400.0f)
+        return 0;
+    return 1;
+}
+
+// 0x59FB00 — age advance a (0x17..0x19, 0x27, 0x3A): apply the previous
+// stages first (recursively), then push the age attributes into the tech
+// tree (0x5919A5 / 0x5918FC / 0x591A3D / 0x5904DD); always clears attr 99.
+MATCH_FUNC(0x59FB00)
+void C_vt62B5A0::Age_59FB00(int a)
+{
+    switch (a) {
+    case 0x3a:
+        tech_102c->M_5904DD((short)attr_a8[58]);
+        break;
+    case 0x19:
+        tech_102c->M_5919A5((short)attr_a8[25]);
+        tech_102c->M_5918FC((short)attr_a8[58]);
+        tech_102c->M_591A3D((short)attr_a8[25]);
+        tech_102c->M_5904DD((short)attr_a8[25]);
+        break;
+    case 0x17:
+        Age_59FB00(0x19);
+        tech_102c->M_5919A5((short)attr_a8[23]);
+        tech_102c->M_5918FC((short)attr_a8[25]);
+        tech_102c->M_591A3D((short)attr_a8[23]);
+        tech_102c->M_5904DD((short)attr_a8[23]);
+        break;
+    case 0x18:
+        Age_59FB00(0x17);
+        tech_102c->M_5919A5((short)attr_a8[24]);
+        tech_102c->M_5918FC((short)attr_a8[23]);
+        tech_102c->M_591A3D((short)attr_a8[24]);
+        tech_102c->M_5904DD((short)attr_a8[24]);
+        break;
+    case 0x27:
+        Age_59FB00(0x18);
+        tech_102c->M_5918FC((short)attr_a8[24]);
+        break;
+    }
+    attr_a8[99] = 0.0f;
 }
 
 // 0x59FAD0 — tech tree +0x102C: 0x591A3D when flag is set, else 0x5919A5.
@@ -971,6 +1486,15 @@ void C_vt62B5A0::AddCost_5A01F0(short id, int a2, T5A01F0Out* out, int a4)
     out->Add_4118E0(k2, a2_);
 }
 
+// 0x5A0270 — total cost (sum of the three amounts) of master object id.
+MATCH_FUNC(0x5A0270)
+int C_vt62B5A0::TotalCost_5A0270(short id)
+{
+    short k0, a0, k1, a1, k2, a2;
+    GetCost_59E300(id, 0, &k0, &a0, &k1, &a1, &k2, &a2, 1.0f);
+    return a0 + a1 + a2;
+}
+
 MATCH_FUNC(0x5A02C0)
 int S5A02C0::Check_5A02C0(int index)
 {
@@ -993,6 +1517,24 @@ int C_vt62B5A0::M_5A0EB0(int a)
     if (view_1068)
         return ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(a);
     return -1;
+}
+
+// 0x5A0EE0 — printf-style log through the +0x1068 view (0x411630).
+extern void __cdecl log_411630(void* m, const char* fmt, ...);
+#ifndef MATCHED_NATIVE
+extern "C" int __cdecl vsprintf_5FD11E(char* buf, const char* fmt, char* args);
+typedef void (__cdecl *FnLog5A0EE0)(void* m, char* s);
+#endif
+MATCH_FUNC(0x5A0EE0)
+void __cdecl Log_5A0EE0(C_vt62B5A0* p, const char* fmt, ...)
+{
+#ifndef MATCHED_NATIVE
+    char buf[1024];
+    if (p->view_1068) {
+        vsprintf_5FD11E(buf, fmt, (char*)(&fmt + 1));
+        ((FnLog5A0EE0)log_411630)(p->view_1068, buf);
+    }
+#endif
 }
 
 // 0x5A0F30 — forward five command args to the +0x1068 view entry 0x56BE30;
@@ -1387,6 +1929,13 @@ void C_vt62B5A0::M_5A2310(int a1, int a2, int a3)
 {
     if (view_1068)
         ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_580B30(a1, a2, a3);
+}
+
+// 0x5A2340 — replace the +0x84 object (0x5C3090 ctor).
+MATCH_FUNC(0x5A2340)
+void C_vt62B5A0::New84_5A2340(int a1, int a2, int a3)
+{
+    obj_84 = new TB5Obj84(this, a1, a2, a3);
 }
 
 MATCH_FUNC(0x5A23B0)
@@ -2268,6 +2817,68 @@ void C_vt62B5A0::Dec_5A51E0(int a1)
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
             g_66db74->M_49B660(n->obj_00);
+}
+
+// 0x5A5270 — run 0x5A52C0 on object id unless its slot +0x2D8 says 1.
+MATCH_FUNC(0x5A5270)
+int C_vt62B5A0::M_5A5270(int id)
+{
+    TB5Obj* o = world_8c->Get_5EA420(id);
+    if (id >= 0 && o && o->Kind_2D8() != 1) {
+        M_5A52C0(o);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x5A52C0 — 0x5A5340 for an object whose type +0x3C is at least 1 and whose
+// slot +0x2D8 is not 1.
+MATCH_FUNC(0x5A52C0)
+char C_vt62B5A0::M_5A52C0(TB5Obj* o)
+{
+    if (o->proto_08->f3c < 1.0f)
+        return 0;
+    if (o->Kind_2D8() == 1)
+        return 0;
+    M_5A5340(o);
+    return 1;
+}
+
+// 0x5A5310 — 0x5A5340 for an object whose type +0x3C is not positive.
+MATCH_FUNC(0x5A5310)
+char C_vt62B5A0::M_5A5310(TB5Obj* o)
+{
+    if (o->proto_08->f3c > 0.0f)
+        return 0;
+    M_5A5340(o);
+    return 1;
+}
+
+// 0x5A5340 — upgrade an object to its +0x1FA type (slot +0x5C); live
+// objects (+0x3C > 0) then refresh (slot +0x74) the up to 25 objects 0x531D80
+// lists and stamp +0x114 with the world time.
+extern int g_75fbec[25];
+MATCH_FUNC(0x5A5340)
+void C_vt62B5A0::M_5A5340(TB5Obj* o)
+{
+    short t;
+    if (o && (t = o->proto_08->field_1fa) != -1) {
+        TB5Proto* np = o->owner_0c->masters_74[t];
+        if (np) {
+            o->SetType_5C(np);
+            if (o->proto_08->f3c > 0.0f) {
+                int n;
+                int m;
+                o->M_531D80(g_75fbec, &n, 0x19, &m);
+                for (int i = 0; i < n; i++) {
+                    TB5Obj* c = world_8c->Get_5EA420(g_75fbec[i]);
+                    if (c)
+                        c->Vb5_1d();
+                }
+                o->time_114 = ((TB5World*)g_6645c4->field_41c)->time_10;
+            }
+        }
+    }
 }
 
 MATCH_FUNC(0x5A5C20)

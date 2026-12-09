@@ -19,6 +19,33 @@ Sc53CC60* Sc53CC60::Init_53CC60(int a1, int a2)
     return this;
 }
 
+// 0x53CC90 — ctor (unit, type, target): base action 0x409600(unit, 1),
+// vptr 0x6280B4, code 0x6B, then aim at the target (0x409AD0).
+#ifndef MATCHED_NATIVE
+class T53CC90Action {
+public:
+    T53CC90Action(int unit, int a2);
+    ~T53CC90Action();
+    virtual void V0();
+    void Hook_409AD0(int target);
+    short code_04;                // +0x04
+    char pad_06[0x30 - 0x06];
+    int type_30;                  // +0x30
+};
+class C_vt6280B4_53CC90 : public T53CC90Action {
+public:
+    C_vt6280B4_53CC90(int unit, int type, int target);
+};
+MATCH_FUNC(0x53CC90)
+C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, int type, int target)
+    : T53CC90Action(unit, 1)
+{
+    type_30 = type;
+    code_04 = 0x6b;
+    Hook_409AD0(target);
+}
+#endif
+
 // 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6280B4f;
 extern void __stdcall sub_409600(int a1, int a2);

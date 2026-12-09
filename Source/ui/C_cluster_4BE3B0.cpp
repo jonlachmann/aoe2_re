@@ -95,6 +95,37 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
 }
 
 
+// 0x4BE300 — unregister the DRS archive `name`: unlink its node from the
+// 0x73FACC list, free a loaded (non-mapped) record, close the file handle,
+// unmap a mapped view and free the node.
+extern void __cdecl sub_5F90B0(void* p);
+extern int __cdecl sub_5FDA2B(int a1);                                // _close
+extern "C" __declspec(dllimport) int __stdcall UnmapViewOfFile(const void* p);
+MATCH_FUNC(0x4BE300)
+void __cdecl sub_4BE300(char* name)
+{
+    T4BE3B0Node* prev = 0;
+    for (T4BE3B0Node* n = g_73facc; n; n = n->next_c)
+    {
+        if (strcmp(name, n->name_10) == 0)
+        {
+            if (n->field_0 == 0)
+                sub_5F90B0(n->field_8);
+            if (prev)
+                prev->next_c = n->next_c;
+            else
+                g_73facc = n->next_c;
+            if (n->field_4 != -1)
+                sub_5FDA2B(n->field_4);
+            if (n->field_0)
+                UnmapViewOfFile((void*)n->field_0);
+            sub_5F90B0(n);
+            return;
+        }
+        prev = n;
+    }
+}
+
 // 0x4BE3B0 — walk the 0x73FACC node list and search each node's inline record
 // entry table for a1 then each entry's record-relative sub-array for a2.
 // Outputs start at -1/0; a hit writes node keys and sub-entry fields and
@@ -269,6 +300,34 @@ int __cdecl sub_4BE6D0(int a1, int a2)
     return 0;
 }
 
+// 0x4BE700 — attach an already-open handle (fd, size) to the 0x73FE18 read
+// cache: mode 2, a fresh 0x10000-byte buffer, zeroed counters. Returns fd.
+extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
+extern unsigned char g_73fe30;
+extern int g_73fe28;
+extern int g_73fe34;
+extern int g_73fe2c;
+extern int g_73fe38;
+extern int g_73fe24;
+extern int g_73fe1c;
+extern int g_73fe3c;
+MATCH_FUNC(0x4BE700)
+int __cdecl sub_4BE700(int fd, int size)
+{
+    if (fd < 0)
+        return fd;
+    g_73fe30 = 2;
+    g_73fe28 = 0;
+    void* h = sub_5F8FF0(0x10000, 1);
+    g_73fe34 = (int)h;
+    g_73fe2c = (int)h;
+    g_73fe38 = 0;
+    g_73fe24 = 0;
+    g_73fe1c = fd;
+    g_73fe3c = size;
+    return fd;
+}
+
 // 0x4BE760 — allocate the +0x73FE18..+0x73FE3C global table: reserve a1/a2
 // bytes, install the two 0x10000-byte blocks, zero the counters and return the
 // allocation size (also on failure).
@@ -289,6 +348,30 @@ MATCH_FUNC(0x4BE760)
 int __cdecl sub_4BE760(int a1, int a2)
 {
     int r = sub_5FDCD4(a1, a2);
+    if (r < 0)
+        return r;
+    g_73fe30 = 2;
+    g_73fe28 = 0;
+    void* h = sub_5F8FF0(0x10000, 1);
+    g_73fe34 = (int)h;
+    g_73fe2c = (int)h;
+    g_73fe38 = 0;
+    g_73fe24 = 0;
+    g_73fe1c = r;
+    sub_5FDFB5(r, 0, 2);
+    int v = sub_5FDFA4(r);
+    g_73fe3c = v;
+    g_73fe18 = 0;
+    sub_5FDFB5(r, 0, 0);
+    return r;
+}
+
+// 0x4BE7E0 — 0x4BE760 with the three-argument _open (path, flags, mode).
+extern int __cdecl sub_5FDCD4(int a1, int a2, int a3);
+MATCH_FUNC(0x4BE7E0)
+int __cdecl sub_4BE7E0(int a1, int a2, int a3)
+{
+    int r = sub_5FDCD4(a1, a2, a3);
     if (r < 0)
         return r;
     g_73fe30 = 2;

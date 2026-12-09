@@ -153,6 +153,43 @@ void C_vt628E24_548400::SetCode_548440(unsigned char c)
     }
 }
 
+// 0x548490 — vtable +0x28 update: state 6 accumulates progress (instant
+// with the cheat flag) and, once the type's time is reached, stops (state 1)
+// and turns the unit into the type's +0x1FA successor.
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+MATCH_FUNC(0x548490)
+char C_vt628E24::Update_548490()
+{
+    switch (state_0c) {
+    case 6: {
+        float rate;
+        if (g_6645c4->field_9DC)
+            rate = 1000.0f;
+        else
+            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->rate_104;
+        progress_2c += rate;
+        if (progress_2c >= unit_08->master_08->time_17e) {
+            SetState_5C(1);
+            T628E24Unit* u = unit_08;
+            short id = u->master_08->next_1fa;
+            if (id != -1) {
+                void* t = u->owner_0c->types_74[id];
+                if (t) {
+                    b44 = 2;
+                    u->Morph_5C(t);
+                }
+            }
+            return 1;
+        }
+        break;
+    }
+    case 1:
+    case 13:
+        return 1;
+    }
+    return 0;
+}
+
 // 0x548550 — progress in percent (100 when state 1).
 MATCH_FUNC(0x548550)
 void C_vt628E24::Percent_548550(short* pct)

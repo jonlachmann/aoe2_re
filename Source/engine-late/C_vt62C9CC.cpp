@@ -1446,6 +1446,31 @@ void C_TribeWorld::Timeout_5CF5D0()
     }
 }
 
+// 0x5CF6E0 — score total of player `id`: the +0x84 score object's 0x1F and
+// 0x50 bests (the 0 and 1 queries are made and dropped); -1 without one.
+struct Fg5CFScore {
+    int Best_5D1F20(unsigned char tag);
+};
+struct Fg5CFPlayer {
+    char pad_00[0x84];
+    Fg5CFScore* score_84;         // +0x84
+};
+MATCH_FUNC(0x5CF6E0)
+int C_TribeWorld::Score_5CF6E0(short id)
+{
+    Fg5CFPlayer* p = 0;
+    if (id > 0 && id < player_count_48)
+        p = (Fg5CFPlayer*)players_4c[id];
+    if (p == 0)
+        return -1;
+    if (p->score_84 == 0)
+        return -1;
+    p->score_84->Best_5D1F20(0);
+    int a = p->score_84->Best_5D1F20(0x1f);
+    p->score_84->Best_5D1F20(1);
+    return p->score_84->Best_5D1F20(0x50) + a;
+}
+
 // ---- 0x5CF950/0x5CF980: per-player byte table at +0x28A (formerly sim/free_sim.cpp).
 class S5CF950 {
 public:

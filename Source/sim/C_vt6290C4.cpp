@@ -73,6 +73,32 @@ Sc54ABE0* Sc54ABE0::Init_54ABE0(int a1, int a2, int a3)
     return this;
 }
 
+// 0x54AC20 — dtor: an unfinished research in a running game is cancelled
+// in the tech tree (0x5910EE), reported (0x65) and refunded (owner slot
+// +0x178); cancel sound; base action dtor 0x409630.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"
+class C_vt6290C4_54AC20 : public T54AB40Action {
+public:
+    ~C_vt6290C4_54AC20();
+};
+MATCH_FUNC(0x54AC20)
+C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
+{
+    C_vt6290C4* self = (C_vt6290C4*)this;
+    if (self->state_0c != 1) {
+        C_vt62D238* w = g_6645c4->field_41c;
+        if (!w->game_state_29) {
+            self->unit_08->owner_0c->tech_102c->Cancel_5910EE(self->type_40, 1);
+            g_6645c4->Notify_40(0x65, self->unit_08->owner_0c->id_9c, self->type_40, 0, 0);
+            self->unit_08->owner_0c->Done_178(self->type_40, self->unit_08->id_04, -1, self->f44);
+            self->unit_08->Sound_170(self->unit_08->id_04, self->unit_08->id_04, 0x1f9, 0x26c, 0, 0);
+        }
+    }
+}
+#endif
+
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 // 0x54AD00 — helper then appends at +0x40 (size 2) and +0x44 (size 4).
@@ -87,6 +113,74 @@ void Sc54AD00::M_54AD00(int a1)
     sub_4BEBD0(a1, (char*)this + 0x40, 2);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }
+
+#ifndef MATCHED_NATIVE
+// 0x54AD30 — vtable +0x1C: start researching (state 6) when the tech tree
+// accepts it, else refund through owner slot +0x178 and stop (state 1).
+MATCH_FUNC(0x54AD30)
+void C_vt6290C4::Start_54AD30(char ok)
+{
+    if (ok && type_40 >= 0) {
+        short cost;
+        if (unit_08->owner_0c->tech_102c->Start_590E73(type_40, 1, &cost, unit_08->master_08->id_10) == 1) {
+            SetState_5C(6);
+            return;
+        }
+        unit_08->owner_0c->Done_178(cost, type_40, unit_08->id_04, f44);
+        unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x26c, 0, 0);
+        SetState_5C(1);
+    }
+}
+
+// 0x54ADE0 — vtable +0x28 update: state 6 advances the research (difficulty-
+// scaled for human players, instant with the cheat flag); when it completes,
+// stop, report (0x64) and finish through owner slot +0x17C.
+MATCH_FUNC(0x54ADE0)
+char C_vt6290C4::Update_54ADE0()
+{
+    switch (state_0c) {
+    case 1:
+        return 1;
+    case 6: {
+        float rate;
+        if (g_6645c4->field_9DC)
+            rate = 1000.0f;
+        else {
+            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->rate_104;
+            if (unit_08->owner_0c->IsHuman_48F970()) {
+                int d = unit_08->owner_0c->world_8c->Difficulty_5EA3A0();
+                if (d == 3)
+                    rate *= 0.75f;
+                else if (d == 4)
+                    rate *= 0.5f;
+            }
+        }
+        if (!unit_08->owner_0c->tech_102c->Research_590793(type_40, rate)) {
+            SetState_5C(1);
+            g_6645c4->Notify_40(0x64, unit_08->owner_0c->id_9c, type_40, unit_08->id_04, 0);
+            unit_08->owner_0c->Done_17C(type_40, unit_08->id_04, f44);
+            unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x1fa, 0x26c, 0, 0);
+            return 1;
+        }
+        break;
+    }
+    }
+    return 0;
+}
+
+// 0x54AF10 — cancel the research: stop, cancel in the tech tree, report
+// (0x65), refund (owner slot +0x178), cancel sound.
+MATCH_FUNC(0x54AF10)
+int C_vt6290C4::Cancel_54AF10()
+{
+    SetState_5C(1);
+    unit_08->owner_0c->tech_102c->Cancel_5910EE(type_40, 1);
+    g_6645c4->Notify_40(0x65, unit_08->owner_0c->id_9c, type_40, 0, 0);
+    unit_08->owner_0c->Done_178(type_40, unit_08->id_04, -1, f44);
+    unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x26c, 0, 0);
+    return 1;
+}
+#endif
 
 // 0x54AFA0 — report the tech being researched and its progress in percent
 // (100 in state 1).

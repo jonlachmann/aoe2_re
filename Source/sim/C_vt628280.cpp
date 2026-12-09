@@ -70,6 +70,58 @@ void C_vt628280::Init_53E8D0()
     ((T409630*)this)->Init_409630();
 }
 
+// 0x53E8E0 / 0x53F0B0 / 0x53F150 — slot overrides of the 0x628280 action
+// (code 0x87): go to a type-0x6D drop site (code 8) of the unit's own
+// player when the unit carries resource 0x39, else work / move.
+#include "sim/TActionView.hpp"
+class T628280Sound;
+class T5492Snd { public: T628280Sound* Get_52BDA0(); };
+class U628280 : public TActUnit {
+public:
+    short res_4c;                 // +0x4C
+    char pad_4e[0x1c4 - 0x4e];
+    U628280* f1c4;                // +0x1C4 (transport of a kind-0x50 unit)
+};
+class T628280Sound {
+public:
+    void M_412BE0(int id);
+    void M_412BF0(int id);
+};
+class C_vt628280_53E8E0 : public TActView {
+public:
+    void M_53E8E0(char ok);
+    int M_53F0B0(U628280* o, float x, float y, float z);
+    int M_53F150(U628280* o, float x, float y, float z);
+    void M_53F200();
+};
+MATCH_FUNC(0x53E8E0)
+void C_vt628280_53E8E0::M_53E8E0(char ok)
+{
+    if (ok) {
+        if (!target_10) {
+            SetCode_5C(0xd);
+            return;
+        }
+        if (((T5492Snd*)unit_08)->Get_52BDA0()) {
+            ((T5492Snd*)unit_08)->Get_52BDA0()->M_412BE0(0x2db);
+            ((T5492Snd*)unit_08)->Get_52BDA0()->M_412BF0(0x277);
+        }
+        U628280* o = (U628280*)target_10;
+        U628280* p = o;
+        if (o->master_08->kind_04 == 0x50 && o->f1c4)
+            p = o->f1c4;
+        U628280* u = (U628280*)unit_08;
+        if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
+            SetTarget2_58(o);
+            SetTarget_54(0);
+            SetCode_5C(8);
+            return;
+        }
+        M_53F200();
+        SetCode_5C(4);
+    }
+}
+
 // 0x53F020 — helper test then nested field at +0xc8.
 class Th409A10 {
 public:
@@ -157,4 +209,53 @@ int S53F060::Get_53F060()
 {
     int* p = *(int**)((char*)field_8 + 8);
     return *(int*)((char*)p + 0x11c);
+}
+
+// 0x53F0B0 — vtable +0x30 (new target while carrying): drop at o (code 8)
+// or move to the point (code 0xB).
+MATCH_FUNC(0x53F0B0)
+int C_vt628280_53E8E0::M_53F0B0(U628280* o, float x, float y, float z)
+{
+    U628280* p = o;
+    if (o) {
+        if (o->master_08->kind_04 == 0x50 && o->f1c4)
+            p = o->f1c4;
+        U628280* u = (U628280*)unit_08;
+        if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
+            SetTarget_54(0);
+            SetTarget2_58(o);
+            SetCode_5C(8);
+            return 1;
+        }
+    }
+    SetTarget_54(0);
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetCode_5C(0xb);
+    return 1;
+}
+
+// 0x53F150 — vtable +0x34: as 0x53F0B0 but keeps a current target and
+// reports failure (0) instead of moving.
+MATCH_FUNC(0x53F150)
+int C_vt628280_53E8E0::M_53F150(U628280* o, float x, float y, float z)
+{
+    if (o) {
+        if (o == (U628280*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+            return 1;
+        if (o == (U628280*)target2_14 && state_0c == 8)
+            return 1;
+        U628280* p = o;
+        if (o->master_08->kind_04 == 0x50 && o->f1c4)
+            p = o->f1c4;
+        U628280* u = (U628280*)unit_08;
+        if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
+            SetTarget_54(0);
+            SetTarget2_58(o);
+            SetCode_5C(8);
+            return 1;
+        }
+    }
+    return 0;
 }

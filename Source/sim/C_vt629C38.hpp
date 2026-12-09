@@ -14,7 +14,7 @@ class C_vt629C38_Flags {
 public:
     unsigned int bits;            // +0x0
     void Clear_577000(int bit);
-    int Test_578230(unsigned int bit);
+    int Test_578230(int bit);
 };
 
 class C_vt629C38 {
@@ -51,9 +51,9 @@ public:
     int f13c[20];                 // +0x13C
     int f18c;                     // +0x18C
     int time_190;                 // +0x190
-    int f194;                     // +0x194
-    int f198;                     // +0x198
-    int f19c;                     // +0x19C
+    float f194;                   // +0x194 member centre (0x570150)
+    float f198;                   // +0x198
+    float f19c;                   // +0x19C
     C_vt629C38_Flags flags_1a0;   // +0x1A0
     int f1a4[40];                 // +0x1A4
     int f244;                     // +0x244
@@ -67,7 +67,10 @@ public:
     int AddUnit_570790(int id);
     int Remove_570850(int i);
     void Drop_5716F0(int id);
-    void Reset_571620(int a);
+    void Reset_571620(char a);
+    const char* TypeName_570710();
+    const char* TaskName_570AF0();
+    int Split_5708B0(C_vt629C5C* ai);
     int Remove_5707E0(int id);
     void Update_570150(C_vt629C5C* ai);
     int Has_570A70(int id);

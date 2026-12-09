@@ -9,7 +9,7 @@ public:
     char pad_00[0x100];           // 0x00..0x100
     int field_100;                // +0x100 sentinel
     int field_104;                // +0x104
-    char pad_108[0x10c - 0x108];  // +0x108..+0x10C
+    int field_108;                // +0x108 last frame time (ms)
     int table_10c[0x65];          // +0x10C..+0x2A0
     int field_2a0;                // +0x2A0
     int field_2a4;                // +0x2A4
@@ -24,8 +24,9 @@ public:
     S4BEF50* M_4BEF50();          // 0x4BEF50 body, named
     void Dtor_4BEFB0();           // 0x4BEFB0
     int M_4BF020();
-    void M_4BF040();
+    int M_4BF040();               // 0x4BF040 frame tick
     void M_4BF110();
     int M_4BF130(int a1);
     int M_4BFD0(int a1);
+    int Avg_4BEFD0(int n);        // 0x4BEFD0
 };

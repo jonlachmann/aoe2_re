@@ -80,7 +80,8 @@ public:
             short field_106s;     // +0x106 caret column
         };
     };
-    char pad_108[0x148 - 0x108];  // +0x108..+0x148
+    int field_108;                // +0x108 font
+    char pad_10c[0x148 - 0x10c];  // +0x10C..+0x148
     T4BBCE0Sub* field_148;        // +0x148 subobject dispatched by 0x4BBCE0
     int field_14c;                // +0x14C gate
     int field_150;                // +0x150 text flag
@@ -101,7 +102,8 @@ public:
     int field_19c;                // +0x19C
     char pad_1a0[0x1a8 - 0x1a0];  // +0x1A0..+0x1A8
     unsigned char field_1a8;      // +0x1A8 input setup flag (0x4B46C0 a15)
-    char pad_1a9[0x1b0 - 0x1a9];
+    char pad_1a9[0x1ac - 0x1a9];
+    unsigned int field_1ac;       // +0x1AC caret blink interval (ms)
     int field_1b0;                // +0x1B0 time of the last edit (timeGetTime)
     int field_1b4;                // +0x1B4 edited since the last check
     C_cluster_520720* field_1b8;  // +0x1B8 "full" sound (else MessageBeep)
@@ -127,7 +129,7 @@ public:
     int M_4BA6E0(char* text, char* s, int n, int a2, int offset);
     void M_4BC750(int dc, int a2, short row, unsigned char flag);   // slot +0x114 draw row
     char* M_4BD560(int index);    // body: free_ui S4BD560::M_4BD560
-    void M_4BCBC0(int dc, int a2, short row, void* rect, int a5, int a6);
+    void M_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6);
     void M_4BADD0(int a1);
     char* M_4BD4B0(int index);
     void M_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5, unsigned char flag);
@@ -161,4 +163,12 @@ public:
     void M_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
     void M_4BBF20(int a1, short a2, int a3);
+    void Focus_4B4820(int on);    // slot +0xD0
+    int Tick_4B4850();            // slot +0x4C
+    void SetText_4B5190(char* text); // slot +0x124
+    int Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2); // slot +0xC4
+    int Wheel_4BD760(unsigned msg, unsigned w, int l); // slot +0x80
+    int Char_4B48B0(int ch, short count); // slot +0x5C
+    void Draw_4B5040();           // slot +0x30
+    char* M_4BD490();             // 0x4BD490 slot +0x11C on the caret line
 };

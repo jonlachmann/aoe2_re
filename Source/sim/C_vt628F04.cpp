@@ -225,6 +225,35 @@ int C_vt628F04_548FF0::M_548FF0(TActUnit* t, float x, float y, float z)
     return 1;
 }
 
+// 0x549030 — vtable +0x30: work object t (aim 0x5490C0, code 4) or go to
+// the point (code 0xB).
+class C_vt628F04_549030 : public TActView {
+public:
+    int M_549030(TActUnit* t, float x, float y, float z);
+    void Aim_5490C0();
+};
+MATCH_FUNC(0x549030)
+int C_vt628F04_549030::M_549030(TActUnit* t, float x, float y, float z)
+{
+    if (t) {
+        if (t == target_10 && (state_0c == 4 || state_0c == 6))
+            return 1;
+        SetTarget_54(t);
+        x_20 = t->x_38;
+        y_24 = t->y_3c;
+        z_28 = t->z_40;
+        Aim_5490C0();
+        SetCode_5C(4);
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xb);
+    return 1;
+}
+
 // 0x549260 — vtable +0x54: on a new target release the tracked one (its
 // +0x194 count, +0x44 flag), then 0x409AD0.
 #include "sim/TActionView.hpp"

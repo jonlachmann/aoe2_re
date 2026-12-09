@@ -45,6 +45,47 @@ void C_cluster_423AC0::M_423AC0()
     field_524 = 0;
 }
 
+// 0x4240E0 — close both streams and the +0x1C log file.
+MATCH_FUNC(0x4240E0)
+void C_cluster_423AC0::M_4240E0()
+{
+    this->M_4241B0();
+    this->M_4242F0();
+    if (field_1c != -1)
+    {
+        sub_5FDA2B(field_1c);
+        field_1c = -1;
+    }
+}
+
+// 0x424110 — open `name` for recording (O_WRONLY|O_CREAT... 0x8001, 0x180)
+// after closing any open stream, write the header (0x423AE0), keep the name
+// at +0x420 and enter mode 2; 0 on failure.
+extern "C" int sub_5FDCD4(const char* name, int flags, int mode);
+MATCH_FUNC(0x424110)
+int C_cluster_423AC0::M_424110(char* name)
+{
+    if (field_0 > 0 || field_4 > 0)
+    {
+        this->M_4241B0();
+        this->M_4242F0();
+    }
+    field_8 = sub_5FDCD4(name, 0x8001, 0x180);
+    if (field_8 == -1)
+    {
+        this->M_4241B0();
+        return 0;
+    }
+    if (!this->M_423AE0())
+    {
+        this->M_4241B0();
+        return 0;
+    }
+    strcpy(text_420, name);
+    field_0 = 2;
+    return 1;
+}
+
 MATCH_FUNC(0x4241B0)
 void C_cluster_423AC0::M_4241B0()
 {

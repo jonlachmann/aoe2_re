@@ -22,7 +22,7 @@ public:
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_012();  // slot +0x030: pnl_lst::draw [lifted]
+    virtual void slot_012();  // slot +0x030: pnl_lst::draw [matched] — Source/ui/C_pnl_lst.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -49,20 +49,20 @@ public:
     virtual void slot_036();  // slot +0x090: sub_4B5BA0 [matched] — Source/ui/C_pnl_lst.cpp
     virtual void slot_037();  // slot +0x094: sub_4B5C10 [matched] — Source/ui/C_pnl_lst.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_039();  // slot +0x09C: sub_4B5C40 [lifted]
-    virtual void slot_040();  // slot +0x0A0: sub_4B5D10 [lifted]
-    virtual void slot_041();  // slot +0x0A4: sub_4B5D60 [lifted]
+    virtual void slot_039();  // slot +0x09C: sub_4B5C40 [matched] — Source/ui/C_pnl_lst.cpp
+    virtual void slot_040();  // slot +0x0A0: sub_4B5D10 [matched] — Source/ui/C_pnl_lst.cpp
+    virtual void slot_041();  // slot +0x0A4: sub_4B5D60 [matched] — Source/ui/C_pnl_lst.cpp
     virtual void slot_042();  // slot +0x0A8: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_043();  // slot +0x0AC: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_044();  // slot +0x0B0: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_045();  // slot +0x0B4: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_047();  // slot +0x0BC: sub_4B5E60 [lifted]
-    virtual void slot_048();  // slot +0x0C0: sub_4B5F60 [lifted]
+    virtual void slot_047();  // slot +0x0BC: sub_4B5E60 [matched] — Source/ui/C_pnl_lst.cpp
+    virtual void slot_048();  // slot +0x0C0: sub_4B5F60 [matched] — Source/ui/C_pnl_lst.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4B6090 [matched] — Source/ui/C_pnl_lst.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_052();  // slot +0x0D0: sub_4B67F0 [lifted]
+    virtual void slot_052();  // slot +0x0D0: sub_4B67F0 [matched] — Source/ui/C_pnl_lst.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -93,7 +93,7 @@ public:
     void method_007();  // sub_4D6A50 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
     void method_008();  // sub_4A1C70 [matched]: same object, connected by this-edge call sites — Source/ui/C_TRIBE_Screen_Options.cpp
     void method_009();  // sub_4A1D50 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
-    void method_010();  // sub_4B93B0 [lifted]: same object, connected by this-edge call sites
+    void method_010();  // sub_4B93B0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_scbr.cpp
     void method_011();  // sub_5A73C0 [matched]: same object, connected by this-edge call sites — Source/sim/C_tpnl_inv.cpp
     void method_012();  // sub_4B59F0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
     void method_013();  // sub_4B5DD0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp

@@ -42,6 +42,9 @@ public:
     int M_4243A0(int a1, int a2, unsigned int a3); // 0x4243A0
     void M_4242F0();
     void M_423AC0();
+    int M_423AE0();               // 0x423AE0 write the file header
+    void M_4240E0();
+    int M_424110(char* name);
 };
 
 // 0x423A70 ctor view of the same 0x54C object as C_cluster_423AC0 (callers in app/C_vt61DF78.cpp and game/free_game.cpp use this name).

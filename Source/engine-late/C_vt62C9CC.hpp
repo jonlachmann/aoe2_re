@@ -83,6 +83,7 @@ public:
     char Load_5CED00(int a1, int a2);                    // slot +0x80
     char Load_5CEE60(int a1);                            // slot +0x7C
     void Timeout_5CF5D0();                               // slot +0xD4
+    int Score_5CF6E0(short id);                          // 0x5CF6E0
     char InitGaia_5C9790();                              // slot +0x64
     char Start_5CC840(int a1, int a2);                   // slot +0xEC
     void Load_5CEFB0(int fd, int a2, int ver);           // slot +0xAC

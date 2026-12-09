@@ -148,7 +148,9 @@ struct ViewObject {
     char pad_10[0x28 - 0x10];
     short f28;                    // +0x28 screen offset x (0x5DA460)
     short f2a;                    // +0x2A
-    char pad_2c[0x38 - 0x2c];
+    char pad_2c[0x36 - 0x2c];
+    unsigned char flags_36;       // +0x36 flash bits (0x5D3A00)
+    char pad_37;
     float f38;                    // +0x38
     float f3c;                    // +0x3C
     char pad_40[0x48 - 0x40];
@@ -572,6 +574,7 @@ public:
     int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort);
     int Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8);  // slot +0xF0
     void Draw_5D46C0();
+    void FlashTick_5D3A00();
     void Flash_5D3AA0(int id, int ms, int kind, int clear);
     void FreeBack_5D3CC0();
     void Sub_5D42B0(ViewRect* dst, ViewRect* src, int dx, int dy);

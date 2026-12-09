@@ -15,8 +15,9 @@ public:
     virtual void slot_000();
     virtual void Load_004(int fd, TWorldSprite** sprites, TWorldSound** sounds);
     virtual void slot_008();
-    virtual void slot_00c();
-    virtual void slot_010();
+    virtual void SetCount_00c(short n);       // +0x0C (0x5E39C0)
+    virtual void LoadText_010(void* f, short a, TWorldSprite** sprites, TWorldSound** sounds,
+                              short b);       // +0x10 (0x5E39C0)
     virtual void Save_014(int fd);
     char pad_04[0x2c];                        // sizeof == 0x30
 };

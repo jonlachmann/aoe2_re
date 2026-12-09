@@ -1,5 +1,7 @@
 #include "C_TRIBE_Screen_Options.hpp"
 #include "matched_mem.h"
+#include "ui/C_pnl_lst.hpp"
+#include "game/C_global_6645C4.hpp"
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
@@ -2123,6 +2125,134 @@ void C_vt622060::Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h)
                    w * field_14 / field_F8, h * field_18 / field_FC);
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4A5CE0..0x4A6160 — the message-box family: look the message up by
+// string id (0x4A2140, 0x200 bytes) or take it as text, create the named
+// dialog screen (0x814 bytes, ctor 0x44C790; default names "OKDialog",
+// "YesNoDialog", "YesNoCancelDialog") and set it up (0x44C870) with this
+// screen's button shape (+0x354/+0x458), the a3/a4 size, the button set
+// (0 = OK, 2 = yes/no, 4 = yes/no/cancel) and the message.
+class T4A5D40Dlg {
+public:
+    T4A5D40Dlg(char* name);       // 0x44C790
+    int Setup_44C870(C_vt622060* parent, char* shape, int shapeId, int a4, int a5,
+                     int buttons, char* text, int w, int h, int a10);
+    char pad_00[0x814];
+};
+class T4A6160Dlg {
+public:
+    T4A6160Dlg(C_vt622060* parent, int a1, char* name, int a3, int a4, int a5); // 0x44B400
+    char pad_00[0x914];
+};
+MATCH_FUNC(0x4A5CE0)
+void C_vt622060::M_4A5CE0(int text, int a2, int a3, int a4, int a5)
+{
+    char buf[0x200];
+    Hook_4A2140(text, buf, 0x200);
+    M_4A5D40(buf, a2, a3, a4, a5);
+}
+
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4A5D40)
+void C_vt622060::M_4A5D40(char* text, int a2, int a3, int a4, int a5)
+{
+    char name[0x100];
+    if (a2 && *(char*)a2)
+        strcpy(name, (char*)a2);
+    else
+        strcpy(name, "OKDialog");
+    if (g_66EA48.M_49F630(name))
+        g_66EA48.M_49F960(name);
+    T4A5D40Dlg* d = new T4A5D40Dlg(name);
+    d->Setup_44C870(this, name_354, field_458, a3, a4, 0, text, 0x78, 0x1e, a5);
+}
+#pragma function(strcpy)
+
+MATCH_FUNC(0x4A5E50)
+int C_vt622060::M_4A5E50(int text, char* name, int w, int h)
+{
+    char buf[0x200];
+    Hook_4A2140(text, buf, 0x200);
+    return M_4A5EA0(buf, name, w, h);
+}
+
+MATCH_FUNC(0x4A5EA0)
+int C_vt622060::M_4A5EA0(char* text, char* name, int w, int h)
+{
+    T4A5D40Dlg* d;
+    if (name && *name)
+        d = new T4A5D40Dlg(name);
+    else
+        d = new T4A5D40Dlg("YesNoDialog");
+    return d->Setup_44C870(this, name_354, field_458, w, h, 2, text, 0x78, 0x1e, 1);
+}
+
+MATCH_FUNC(0x4A5F70)
+int C_vt622060::M_4A5F70(char* text, int a2, char* name, int w, int h)
+{
+    T4A5D40Dlg* d;
+    if (name && *name)
+        d = new T4A5D40Dlg(name);
+    else
+        d = new T4A5D40Dlg("YesNoDialog");
+    return d->Setup_44C870(this, name_354, field_458, w, h, 2, text, 0x78, 0x1e, 1);
+}
+
+MATCH_FUNC(0x4A6040)
+int C_vt622060::M_4A6040(int text, char* name, int w, int h)
+{
+    char buf[0x200];
+    Hook_4A2140(text, buf, 0x200);
+    return M_4A6090(buf, name, w, h);
+}
+
+MATCH_FUNC(0x4A6090)
+int C_vt622060::M_4A6090(char* text, char* name, int w, int h)
+{
+    T4A5D40Dlg* d;
+    if (name && *name)
+        d = new T4A5D40Dlg(name);
+    else
+        d = new T4A5D40Dlg("YesNoCancelDialog");
+    return d->Setup_44C870(this, name_354, field_458, w, h, 4, text, 0x78, 0x1e, 1);
+}
+
+MATCH_FUNC(0x4A6160)
+void C_vt622060::M_4A6160(int a1, char* a2, int a3, int a4, int a5)
+{
+    if (a2 && *a2)
+        new T4A6160Dlg(this, a1, a2, a3, a4, a5);
+}
+
+// 0x4A61E0 / 0x4A6240 — busy cursor on/off: flag +0x470, load the wait
+// (IDC_WAIT) or arrow cursor into the game, cursor set 6/0, and save/restore
+// the mouse pointer's +0x144 setting in +0x488.
+class T4A61E0Ptr {
+public:
+    int Get_48A860();
+    void SetInt_48A850(int v);
+};
+extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
+MATCH_FUNC(0x4A61E0)
+void C_vt622060::BusyOn_4A61E0()
+{
+    *((unsigned char*)this + 0x470) = 1;
+    g_6645c4->M_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
+    g_6645c4->M_41FAA0(6);
+    *(int*)((char*)this + 0x488) = ((T4A61E0Ptr*)g_6645c4->field_1E8)->Get_48A860();
+    ((T4A61E0Ptr*)g_6645c4->field_1E8)->SetInt_48A850(0);
+}
+
+MATCH_FUNC(0x4A6240)
+void C_vt622060::BusyOff_4A6240()
+{
+    *((unsigned char*)this + 0x470) = 0;
+    g_6645c4->M_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+    g_6645c4->M_41FAA0(0);
+    ((T4A61E0Ptr*)g_6645c4->field_1E8)->SetInt_48A850(*(int*)((char*)this + 0x488));
+}
+#endif  // MATCHED_NATIVE
+
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" int __cdecl abs(int v);
@@ -2531,3 +2661,138 @@ int C_TRIBE_Screen_Options::DblClick_5047E0(int button, int x, int y,
 {
     return C_vt621F6C::slot_31(button, x, y, ctrl, shift);
 }
+
+// 0x504810 — slot +0x70 (mouse down): while waiting for a key (+0x7E8) a
+// middle click (3) is bound as hotkey 0xFD; stop waiting, redraw, base handler.
+MATCH_FUNC(0x504810)
+int C_TRIBE_Screen_Options::MouseDown_504810(int button, int x, int y,
+                                             int ctrl, int shift)
+{
+    if (field_7e8 && (char)button == 3)
+        Bind_5049E0(0xfd, 0, 0, ctrl, shift);
+    field_7e8 = 0;
+    slot_08(1);
+    return M_4A3370(button, x, y, ctrl, shift);
+}
+
+// 0x504870 — slot +0x88: inactive -> 0; waiting for a key -> slot +0x8C,
+// else the panel-base handler.
+MATCH_FUNC(0x504870)
+int C_TRIBE_Screen_Options::Msg_504870(unsigned msg, unsigned w, int l)
+{
+    if (!field_78)
+        return 0;
+    if (!field_7e8)
+        return M_4A1600(msg, w, l);
+    return slot_35(msg, w, l);
+}
+
+// 0x5048C0 — slot +0x8C: while waiting for a key, mouse buttons 4/5
+// (0x20/0x40) bind as hotkeys 0xFC/0xFB.
+MATCH_FUNC(0x5048C0)
+int C_TRIBE_Screen_Options::Msg_5048C0(unsigned msg, unsigned w, int l)
+{
+    if (field_7e8)
+    {
+        if ((short)w == 0x20)
+        {
+            Bind_5049E0(0xfc, 0, 0, 0, 0);
+            return 1;
+        }
+        if ((short)w == 0x40)
+        {
+            Bind_5049E0(0xfb, 0, 0, 0, 0);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x504920 — slot +0x80: inactive -> 0; waiting for a key -> slot +0x84,
+// else the panel-base handler.
+MATCH_FUNC(0x504920)
+int C_TRIBE_Screen_Options::Msg_504920(unsigned msg, unsigned w, int l)
+{
+    if (!field_78)
+        return 0;
+    if (!field_7e8)
+        return M_4A1660(msg, w, l);
+    return slot_33(msg, w, l);
+}
+
+#ifdef MATCHED_NATIVE
+#define TRACE_NOP_504970
+#else
+#define TRACE_NOP_504970 __asm nop
+#endif
+// 0x504970 — slot +0x84 (wheel): while waiting for a key, wheel up/down bind
+// as hotkeys 0xFF/0xFE with the MK_CONTROL/MK_SHIFT bits of the wparam.
+MATCH_FUNC(0x504970)
+int C_TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
+{
+    if (field_7e8)
+    {
+        short delta = (short)(w >> 16);
+        if (delta > 0)
+        {
+            Bind_5049E0(0xff, 0, 0, (short)w & 8, (short)w & 4);
+            return 1;
+        }
+        if (delta < 0)
+        {
+            Bind_5049E0(0xfe, 0, 0, (short)w & 8, (short)w & 4);
+            return 1;
+        }
+        TRACE_NOP_504970
+    }
+    return 0;
+}
+
+// 0x5049E0 — bind the key to the selected hotkey line: clear the hotkey
+// that already uses it (and blank its line), store it, rewrite the selected
+// line with the key name, stop waiting and redraw.
+// WIP: 45 diff lines. Original keeps `col` (sel & 0xFF) memory-only (computed
+// in eax) with spill slots line=+4, col=+8; ours computes col via edi and
+// swaps the two slots. Tried hit[3]/hit[2] arrays, sel reuse as line,
+// in-place row/col, declaration order, permute.py.
+#ifndef MATCHED_NATIVE#pragma intrinsic(strcpy)
+#define Lst5049E0(p) ((C_pnl_lst*)(p))
+WIP_FUNC(0x5049E0)
+void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
+                                         int shift)
+{
+    char buf[256] = "";
+    if (field_7e8)
+    {
+        int hrow;
+        int line;
+        int row = Lst5049E0(field_828)->M_4BD5A0();
+        int col = row & 0xff;
+        row >>= 16;
+        hrow = row;
+        int r = field_83c->M_53B9E0(&hrow, key, a3, ctrl, shift);
+        if (r != -1)
+        {
+            int v = (r & 0xff) | (hrow << 16);
+            line = Lst5049E0(field_828)->M_4BD400(v);
+            field_83c->M_472EF0(hrow, r, 0, 0, 0, 0, -1);
+            if (line != -1)
+                Lst5049E0(field_828)->M_4BD2B0(
+                    line, (int)Lst5049E0(field_828)->slot_71(line),
+                    (int)"???", v);
+            if (field_830)
+                field_830->slot_05(1);
+        }
+        field_83c->M_472EF0(row, col, key, ctrl, a3, shift, -1);
+        g_6645c4->Hook_421E60();
+        strcpy(buf, g_6645c4->Name_5BCAD0(key, ctrl, a3, shift));
+        Lst5049E0(field_828)->M_4BD2B0(Lst5049E0(field_828)->M_4BD3E0(),
+                                       Lst5049E0(field_828)->M_4BD490(),
+                                       (int)buf,
+                                       Lst5049E0(field_828)->M_4BD5A0());
+        field_7e8 = 0;
+        slot_08(1);
+    }
+}
+#pragma function(strcpy)
+#endif

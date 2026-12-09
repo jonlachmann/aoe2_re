@@ -137,10 +137,14 @@ public:
     int M_5BC550();
     int M_5B9430();              // returns 1 on success (0x5B7BC0 returns it)
     void M_5B4520();             // 0x5B4520 g_66EA48.M_49F7C0(1)
+    char* Name_5BCAD0(int id, int a, int b, int c); // hotkey name text
     void M_5BC9F0(int v);        // 0x5BC9F0
     void M_5BA220();             // 0x5BA220 slot +0x4C: pack options+settings to +0x1B0
     int M_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
     int M_5BC350(int a1);
+    char* Title_5BC350();         // 0x5BC350 (takes no argument)
+    char* Title_5B5C70(int i);    // 0x5B5C70
+    char* Name_5B5CB0(int i);     // 0x5B5CB0
     void M_5B5360();
     void M_5B55A0();              // 0x5B55A0
     void M_5BC7C0();

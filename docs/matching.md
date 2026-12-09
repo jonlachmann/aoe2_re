@@ -85,6 +85,17 @@ code: don't spend matching effort on it. gta2_re does the same: its
 code generator (`mov eax,-1` where VC6 SP5 always emits `or eax,-1`;
 `/G6`-only `and eax,-4`; foreign push scheduling), so some of it can't match.
 
+**Toolchains, from the exe's Rich header:** game code = VC6 **SP3** (Utc12 build 8447,
+297 C++ objects); the CRT = VC6 RTM (8168) + MASM 6.13; 35 objects carry no @comp.id
+(pre-VC6 or non-MS compiler). Our match toolchain (refs/gta2_re_compile_tools) is
+C2 12.00.8799 / CL 8804 (SP5-era), so a few EH/epilogue WIPs may be SP3-vs-SP5 differences.
+
+**XAudio** (`Source/lib/xaudio/`, ~`0x5EDA00–0x5F7FFF`) is a prebuilt third-party MP3 lib
+from that no-@comp.id group (0x90 padding + 16-byte alignment = an MS compiler, likely
+VC5/VC4.x). VC6 reproduces its simple bodies but not its epilogues (return value loaded
+before the pops, pops never merged across calls): mark those `LIBRARY_FUNC`, don't iterate.
+Some xaudio helpers still sit in crt/free_crt.cpp and engine-late (0x5EE460, 0x5F0BE0..0x5F3FB0).
+
 - `match.py --next` skips the band.
 - Mark a CRT function you wrote but can't match `LIBRARY_FUNC(0xADDR)`. match.py
   doesn't check it and doesn't count it as WIP.

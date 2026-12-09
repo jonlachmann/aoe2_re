@@ -249,3 +249,65 @@ int S54BDE0::Get_54BDE0()
     }
     return *(int*)((char*)*(int*)((char*)v1 + 8) + 24);
 }
+
+// 0x54BE20 / 0x54BEB0 — vtable +0x30 / +0x34: a drop site of the unit's
+// player whose type matches the unit type's +0x108 (code 8 via slot +0x58);
+// else move to the point (code 0xB) / work a live (state 2) object (code 4).
+class U6291ACMaster { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
+class U6291ACObj {
+public:
+    char pad_00[8];
+    U6291ACMaster* master_08;     // +0x08
+    void* player_0c;              // +0x0C
+    char pad_10[0x48 - 0x10];
+    unsigned char state_48;       // +0x48
+};
+class C_vt6291AC_54BE20 : public TActView {
+public:
+    int M_54BE20(U6291ACObj* o, float x, float y, float z);
+    int M_54BEB0(U6291ACObj* o, float x, float y, float z);
+};
+MATCH_FUNC(0x54BE20)
+int C_vt6291AC_54BE20::M_54BE20(U6291ACObj* o, float x, float y, float z)
+{
+    if (o) {
+        U6291ACObj* u = (U6291ACObj*)unit_08;
+        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
+            if (o == (U6291ACObj*)target2_14 && state_0c == 8)
+                return 1;
+            SetTarget2_58((TActUnit*)o);
+            SetCode_5C(8);
+            return 1;
+        }
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xb);
+    return 1;
+}
+
+MATCH_FUNC(0x54BEB0)
+int C_vt6291AC_54BE20::M_54BEB0(U6291ACObj* o, float x, float y, float z)
+{
+    if (o && o->state_48 == 2) {
+        if (o == (U6291ACObj*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+            return 1;
+        U6291ACObj* u = (U6291ACObj*)unit_08;
+        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
+            SetTarget2_58((TActUnit*)o);
+            SetCode_5C(8);
+            return 1;
+        }
+        SetTarget_54((TActUnit*)o);
+        SetCode_5C(4);
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xb);
+    return 1;
+}

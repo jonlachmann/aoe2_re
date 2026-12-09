@@ -115,6 +115,7 @@ struct T629C5CSite {
 // The AI player's +0x1658 object (C_cluster_55FA40).
 class C_vt629C5C_Sites {
 public:
+    int Nearest_569F40(float x, float y);
     int Count_55F0E0(int a, int b);
     T629C5CSite* Find_568DA0(int id, T629C5CGroup* g, unsigned int time, int* found, int a,
                              int b, int* ok);
@@ -276,6 +277,12 @@ struct T629C5CRec {
 };
 
 
+// A 0x124-byte node of the +0xF30 list (links +0x11C / +0x120).
+struct T629C5CNodeF30 {
+    char pad_00[0x11c];
+    GPTR(T629C5CNodeF30) next_11c; // +0x11C
+    GPTR(T629C5CNodeF30) prev_120; // +0x120
+};
 class C_vt629C5C {
 public:
     int vtbl_00;                  // +0x00 0x629C5C
@@ -326,7 +333,8 @@ public:
     char pad_cd8[0xce8 - 0xcd8];
     int fce8[8];                  // +0xCE8 per-kind counts (tracked record +0x04)
     int fd08;                     // +0xD08
-    char pad_d0c[0xd30 - 0xd0c];
+    int step_d0c;                 // +0xD0C update step (0x573680 names it)
+    char pad_d10[0xd30 - 0xd10];
     int fd30;                     // +0xD30 type 0x114 placed
     int fd34;                     // +0xD34
     char fd38[0xea4 - 0xd38];     // +0xD38 (0x550C70 out)
@@ -335,7 +343,8 @@ public:
     char pad_eac[0xec4 - 0xeac];
     unsigned int time_ec4;        // +0xEC4 0x580BF0 throttle
     int fec8;                     // +0xEC8
-    char pad_ecc[0x1054 - 0xecc];
+    char pad_ecc[0xf30 - 0xecc];
+    T629C5CNodeF30 nodes_f30;     // +0xF30 list sentinel (0x582100)
     T629C5CList list_1054;        // +0x1054 tracked object ids
     T629C5CList list_1064;        // +0x1064
     int f1074;                    // +0x1074
@@ -376,6 +385,8 @@ public:
     void Scan_577E20();
     void Recall_578260(T629C5CGroup* g, int unused);
     int Order_57BE80(int id, int target);
+    void Detask_579600(int id);
+    int HasAction_57BA60(int id, int kind);
     int Order_57BF20(int id, int target, float x, float y, float z, float range, int arg);
     int PickNear_57B420(int mode, int* pt, int flag);
     int Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned int t);
@@ -394,7 +405,13 @@ public:
     int Get_579640(int i);        // sn value (body in sim/free_sim.cpp, S579640)
     void SetSn_579660(int i, int v);
     T629C5CGroup* NewGroup_57FC20(int numbered);
-    void Disband_57FCD0(int id);
+    int Disband_57FCD0(int id);
+    void FreeNodes_582100();
+    void Dropsite_582B90(C_vt61CE24* o);
+    void Reassign_582C10(int slot);
+    char Keep_582CE0(T629C5CRec* e, int* tried, unsigned long t0);  // body: S57BAC0 view
+    int DisbandType_57FD30(int type);
+    const char* StepName_573680();
     int RemoveUnit_580060(int unit);
     T629C5CGroup* FindGroup_5800B0(int unit);
     int CountGroups_5800F0(int type, int sub);

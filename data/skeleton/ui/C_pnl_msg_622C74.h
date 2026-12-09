@@ -60,7 +60,7 @@ public:
     virtual void slot_047();  // slot +0x0BC: sub_407C40 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4A1BE0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_050();  // slot +0x0C8: sub_4B75E0 [lifted]
+    virtual void slot_050();  // slot +0x0C8: sub_4B75E0 [matched] — Source/ui/C_pnl_msg.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_052();  // slot +0x0D0: sub_4A1E20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -71,6 +71,6 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_4B7EE0 [lifted]
-    void method_000();  // sub_4B69C0 [lifted]: same object, connected by this-edge call sites
+    virtual void slot_061();  // slot +0x0F4: sub_4B7EE0 [matched] — Source/ui/C_pnl_msg.cpp
+    void method_000();  // sub_4B69C0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_msg.cpp
 };

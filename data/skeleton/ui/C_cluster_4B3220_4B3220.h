@@ -6,7 +6,7 @@
 
 class C_cluster_4B3220 {
 public:
-    void method_000();  // sub_4B3220 [lifted]
+    void method_000();  // sub_4B3220 [matched] — Source/ui/C_pnl_edit.cpp
     void method_001();  // sub_4B32E0 [matched] — Source/ui/C_cluster_4B3220.cpp
-    void method_002();  // sub_4B4400 [lifted]
+    void method_002();  // sub_4B4400 [wip] — Source/ui/C_pnl_edit.cpp
 };

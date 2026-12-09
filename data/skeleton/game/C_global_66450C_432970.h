@@ -6,5 +6,5 @@
 
 class C_global_66450C {
 public:
-    void method_000();  // sub_432970 [lifted]
+    void method_000();  // sub_432970 [matched] — Source/game/C_global_66451C.cpp
 };

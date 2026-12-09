@@ -8,7 +8,7 @@ class C_cluster_5EE380 {
 public:
     void method_000();  // sub_5EE380 [lifted]
     void method_001();  // sub_5EE570 [lifted]
-    void method_002();  // sub_5EE620 [lifted]
+    void method_002();  // sub_5EE620 [matched] — Source/lib/xaudio/xaudio.cpp
     void method_003();  // sub_5EE6A0 [lifted]
     void method_004();  // sub_5EE700 [lifted]
 };

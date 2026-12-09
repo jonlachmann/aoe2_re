@@ -88,6 +88,62 @@ void S4B88A0::M_4B88A0()
     ((T4A03B0*)this)->Other_4A03B0();
 }
 
+// 0x4B8E20 — mouse down: capture, hit-test the up/down arrows (step 0/1),
+// the thumb (remember the grab offset along the orientation axis) and the
+// page areas before/after it (page 2/3); on a hit, focus the target panel,
+// record the point and arm the auto-repeat.
+MATCH_FUNC(0x4B8E20)
+int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
+{
+    CaptureMouse_4A1C70();
+    if (M_4A1D50(x, y, obj_168))
+    {
+        field_148 = 1;
+        field_14c = 1;
+        M_4B93B0(0, 0);
+    }
+    else if (M_4A1D50(x, y, obj_178))
+    {
+        field_148 = 2;
+        field_14c = 1;
+        M_4B93B0(1, 0);
+    }
+    else if (M_4A1D50(x, y, obj_188))
+    {
+        field_148 = 3;
+        if (field_1b8 == 1)
+            field_144 = x - field_138;
+        else
+            field_134 = y - field_128;
+    }
+    else if (M_4A1D50(x, y, obj_198))
+    {
+        field_148 = 4;
+        field_14c = 1;
+        M_4B93B0(2, 0);
+    }
+    else if (M_4A1D50(x, y, obj_1a8))
+    {
+        field_148 = 5;
+        field_14c = 1;
+        M_4B93B0(3, 0);
+    }
+    else
+        field_148 = 0;
+    if (field_148)
+    {
+        C_vt621F6C* target = (C_vt621F6C*)field_f8;
+        if (target && target->field_74 && target->field_40)
+            target->field_40->SetCurrChild_4A1DD0(target);
+        field_150 = x;
+        field_154 = y;
+        field_158 = 1;
+        field_15c = g_61C3C8();
+        slot_08(1);
+    }
+    return 0;
+}
+
 // 0x4B8CC0 — slot +0x4C scrollbar tick dispatcher. Read the +0x158 mode:
 // mode 1 jumps to the one-shot handler at the end; any other mode but 2
 // returns 0. In mode 2, bail when +0x14C is clear, then compare the tick delta
@@ -193,6 +249,158 @@ void C_pnl_scbr::M_4B9470()
             field_20->Unlock_45FE10(0x6537d0);
         }
         slot_11();
+    }
+}
+
+// 0x4B9360 — mouse up: tell the parent the final position (code 5), drop
+// capture, clear the pressed part and auto-repeat, redraw.
+MATCH_FUNC(0x4B9360)
+int C_pnl_scbr::MouseUp_4B9360(int x, int y, int ctrl, int shift)
+{
+    if (field_40)
+        field_40->slot_49(this, 5, field_108, 0);
+    Hook_4A1CD0();
+    field_148 = 0;
+    field_158 = 0;
+    field_14c = 0;
+    slot_08(1);
+    return 0;
+}
+
+// 0x4B93B0 — scroll: forward to the target panel (+0xF8) when there is one;
+// else step (0/1 by +0x100, 2/3 by the page +0x104) or jump (4) the position,
+// clamp it to 0..+0xFC-1 and on change move the thumb (0x4B8B20) and notify
+// the parent (code 4).
+MATCH_FUNC(0x4B93B0)
+void C_pnl_scbr::M_4B93B0(int a1, int a2)
+{
+    if (field_f8)
+    {
+        ((C_vt621F6C*)field_f8)->slot_49(this, a1, a2, 0);
+        return;
+    }
+    int v = field_108;
+    switch (a1)
+    {
+    case 0:
+        v -= field_100;
+        break;
+    case 1:
+        v += field_100;
+        break;
+    case 2:
+        v -= field_104;
+        break;
+    case 3:
+        v += field_104;
+        break;
+    case 4:
+        v = a2;
+        break;
+    default:
+        return;
+    }
+    if (v < 0)
+        v = 0;
+    else if (v > field_fc - 1)
+        v = field_fc - 1;
+    if (v != field_108)
+    {
+        M_4B8B20(v);
+        if (field_40)
+            field_40->slot_49(this, 4, v, 0);
+    }
+}
+
+// 0x4B9600 — the unconditional draw: let the parent repaint the panel rect,
+// then the same frame/arrow/thumb passes as 0x4B9470.
+MATCH_FUNC(0x4B9600)
+void C_pnl_scbr::DrawAll_4B9600()
+{
+    if (field_40)
+        field_40->DrawBackground_3C(field_24);
+    slot_10(0);
+    if (field_20->Lock_45FD90(0x6537d0, 1))
+    {
+        M_4B99C0();
+        M_4B9780(0, 1, &field_90);
+        if (R168[1] != R168[3] && R168[0] != R168[2])
+        {
+            M_4B9A20(field_114, (field_148 == 1 && field_14c) ? 1 : 0, R168);
+            M_4B9780(1, (field_148 == 1 && field_14c) ? 1 : 0, R168);
+        }
+        if (R178[1] != R178[3] && R178[0] != R178[2])
+        {
+            M_4B9A20(field_118, (field_148 == 2 && field_14c) ? 1 : 0, R178);
+            M_4B9780(1, (field_148 == 2 && field_14c) ? 1 : 0, R178);
+        }
+        M_4B9A20(field_11c, 0, R188);
+        M_4B9780(1, 0, R188);
+        field_20->Unlock_45FE10(0x6537d0);
+    }
+    slot_11();
+}
+
+// 0x4B9780 — bevel a rect: 0x4B97B0 with its four corners.
+MATCH_FUNC(0x4B9780)
+void C_pnl_scbr::M_4B9780(int a, int b, int* rect)
+{
+    M_4B97B0(a, b, rect[0], rect[1], rect[2], rect[3]);
+}
+
+// 0x4B97B0 — bevel (x0,y0)-(x1,y1) in the +0x1BC style: 1 = plain frame
+// (inner/outer when a), 2..4 = two/three/six-colour bevels from the
+// +0x1C0..+0x1C5 colours, reversed when pressed.
+MATCH_FUNC(0x4B97B0)
+void C_pnl_scbr::M_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1)
+{
+    if (x0 == x1 || y0 == y1)
+        return;
+    if (pressed)
+    {
+        switch (field_1bc)
+        {
+        case 1:
+            if (a)
+                field_20->FrameRect_461130(x0 + 1, y0 + 1, x1, y1, 0xff);
+            else
+                field_20->FrameRect_461130(x0, y0, x1 - 1, y1, 0xff);
+            return;
+        case 2:
+            field_20->Bevel2_461590(x0, y0, x1, y1, field_1c5, field_1c0);
+            return;
+        case 3:
+            field_20->Bevel3_461640(x0, y0, x1, y1, field_1c5, field_1c4, field_1c1, field_1c0);
+            return;
+        case 4:
+            field_20->Bevel6_461760(x0, y0, x1, y1, field_1c5, field_1c4, field_1c3,
+                                    field_1c2, field_1c1, field_1c0);
+            return;
+        }
+        return;
+    }
+    switch (field_1bc)
+    {
+    case 1:
+        if (a)
+        {
+            field_20->VLine_461400(x1, y0 + 1, y1 - y0, 0);
+            field_20->HLine_461370(x0 + 1, y0, x1 - x0, 0);
+            field_20->FrameRect_461130(x0, y0, x1 - 1, y0 - 1, 0xff);
+        }
+        else
+            field_20->FrameRect_461130(x0, y0, x1 - 1, y1, 0);
+        return;
+    case 2:
+        field_20->Bevel2_461590(x0, y0, x1, y1, field_1c0, field_1c5);
+        return;
+    case 3:
+        field_20->Bevel3_461640(x0, y0, x1, y1, field_1c0, field_1c1, field_1c4, field_1c5);
+        return;
+    case 4:
+        field_20->Bevel6_461760(x0, y0, x1, y1, field_1c0, field_1c1, field_1c2,
+                                field_1c3, field_1c4, field_1c5);
+        return;
     }
 }
 

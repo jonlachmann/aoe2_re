@@ -38,14 +38,14 @@ public:
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_028();  // slot +0x070: sub_504810 [lifted]
+    virtual void slot_028();  // slot +0x070: sub_504810 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_029();  // slot +0x074: sub_4A6570 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_031();  // slot +0x07C: sub_5047E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_032();  // slot +0x080: sub_504920 [lifted]
-    virtual void slot_033();  // slot +0x084: sub_504970 [lifted]
-    virtual void slot_034();  // slot +0x088: sub_504870 [lifted]
-    virtual void slot_035();  // slot +0x08C: sub_5048C0 [lifted]
+    virtual void slot_032();  // slot +0x080: sub_504920 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_033();  // slot +0x084: sub_504970 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_034();  // slot +0x088: sub_504870 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_035();  // slot +0x08C: sub_5048C0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_036();  // slot +0x090: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_037();  // slot +0x094: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -99,5 +99,5 @@ public:
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     void method_000();  // sub_503E00 [matched]: same object, connected by this-edge call sites — Source/ui/C_TRIBE_Screen_Options.cpp
     void method_001();  // sub_5047D0 [matched]: same object, connected by this-edge call sites — Source/ui/C_TRIBE_Screen_Options.cpp
-    void method_002();  // sub_5049E0 [lifted]: same object, connected by this-edge call sites
+    void method_002();  // sub_5049E0 [wip]: same object, connected by this-edge call sites — Source/ui/C_TRIBE_Screen_Options.cpp
 };

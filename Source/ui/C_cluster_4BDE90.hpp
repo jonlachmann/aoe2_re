@@ -10,6 +10,14 @@ public:
     S4BDE90* M_4BDE90(int a1);
 };
 
+class S4BDF10 {
+public:
+    int field_00;                   // +0x00 HKLM key
+    int field_04;                   // +0x04 HKCU key
+    int field_08;                   // +0x08 HKLM read-only key
+    void Close_4BDF10();
+};
+
 class S4BDF50 {
 public:
     void* field_00;               // +0x00 buffer for the zero mode
@@ -24,7 +32,7 @@ public:
     void* field_08;                 // +0x08 object
     void* field_10;                 // +0x10 object
     void* M_4BE010(int a1, int a2);
-    void M_4BDFB0(int a1, int a2, int a3, int a4);   // 0x4BDFB0 update (called from game/C_global_66451C.cpp)
+    int M_4BDFB0(int a1, int a2, int a3, int a4);    // 0x4BDFB0 write a string value (called from game/C_global_66451C.cpp)
 };
 
 class S4BE080 {

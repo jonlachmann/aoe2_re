@@ -1,4 +1,7 @@
 #include "C_vt628A9C.hpp"
+#ifndef MATCHED_NATIVE
+#include "../app/C_vt61CE24.hpp"
+#endif
 
 
 // Scalar deleting destructor wrappers.
@@ -87,6 +90,75 @@ C_vt628A9C_5462A0::C_vt628A9C_5462A0(int unit, int type, int target)
     if (unit_08->Get_52BDA0()) {
         unit_08->Get_52BDA0()->M_412BE0(0x2db);
         unit_08->Get_52BDA0()->M_412BF0(0x277);
+    }
+}
+
+// 0x546350 — dtor: stop the unit's work sound (unit slot +0x170), then the
+// base action dtor 0x409630.
+class C_vt628A9C_546350 : public T5461F0Action {
+public:
+    ~C_vt628A9C_546350();
+};
+MATCH_FUNC(0x546350)
+C_vt628A9C_546350::~C_vt628A9C_546350()
+{
+    if (unit_08->Get_52BDA0()) {
+        C_vt61CE24* u = (C_vt61CE24*)unit_08;
+        u->M_407BF0(u->field_04, u->field_04, 0x1fa, 0x277, 0, 0);
+    }
+}
+#endif
+
+// 0x5463D0 — vtable +0x5C: store the state; state 4 queues a 0x44 move-to-
+// object action (ctor 0x407460) on the +0x34 list when the target is type 0x68,
+// else state 0xD.
+#ifndef MATCHED_NATIVE
+class T5463D0List { public: void Clear_4058C0(); void M_405F00(void* a); };
+class T5463D0Master { public: char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
+class T5463D0Obj { public: char pad_00[8]; T5463D0Master* master_08; };
+class T5463D0Move {
+public:
+    T5463D0Move(T5463D0Obj* unit, T5463D0Obj* target, int a3, int a4);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x44];
+};
+class C_vt628A9C_5463D0 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22();
+    virtual void SetState_5C(unsigned char s);                  // +0x5C
+    short code_04;                // +0x04
+    short pad_06;
+    T5463D0Obj* unit_08;          // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T5463D0Obj* target_10;        // +0x10
+    char pad_14[0x34 - 0x14];
+    T5463D0List* actions_34;      // +0x34
+    int Get_5477D0();
+    void SetState_5463D0(unsigned char s);
+};
+MATCH_FUNC(0x5463D0)
+void C_vt628A9C_5463D0::SetState_5463D0(unsigned char s)
+{
+    actions_34->Clear_4058C0();
+    state_0c = s;
+    if (s == 4) {
+        if (target_10 && target_10->master_08->id_10 == 0x68) {
+            T5463D0Move* a = new T5463D0Move(unit_08, target_10, 0, Get_5477D0());
+            if (!a) {
+                SetState_5C(0xd);
+                return;
+            }
+            a->SetByte_409E10(1);
+            actions_34->M_405F00(a);
+            return;
+        }
+        SetState_5C(0xd);
     }
 }
 #endif

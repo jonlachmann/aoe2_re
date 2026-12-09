@@ -20,14 +20,14 @@ public:
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_012();  // slot +0x030: pnl_inp::draw [lifted]
+    virtual void slot_012();  // slot +0x030: pnl_inp::draw [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_016();  // slot +0x040: sub_4A0BE0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_017();  // slot +0x044: sub_4A0C90 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_018();  // slot +0x048: sub_4A0CD0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_019();  // slot +0x04C: sub_4B4850 [lifted]
+    virtual void slot_019();  // slot +0x04C: sub_4B4850 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -41,7 +41,7 @@ public:
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [lifted]
     virtual void slot_032();  // slot +0x080: sub_4A1660 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_033();  // slot +0x084: sub_4BD760 [lifted]
+    virtual void slot_033();  // slot +0x084: sub_4BD760 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_036();  // slot +0x090: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -56,11 +56,11 @@ public:
     virtual void slot_045();  // slot +0x0B4: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_047();  // slot +0x0BC: sub_4B4B00 [lifted]
-    virtual void slot_048();  // slot +0x0C0: sub_4B48B0 [lifted]
-    virtual void slot_049();  // slot +0x0C4: sub_4BC0B0 [lifted]
+    virtual void slot_048();  // slot +0x0C0: sub_4B48B0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_049();  // slot +0x0C4: sub_4BC0B0 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_052();  // slot +0x0D0: sub_4B4820 [lifted]
+    virtual void slot_052();  // slot +0x0D0: sub_4B4820 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -81,5 +81,5 @@ public:
     virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_072();  // slot +0x120: sub_4BD5F0 [wip] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_073();  // slot +0x124: sub_4B5190 [lifted]
+    virtual void slot_073();  // slot +0x124: sub_4B5190 [matched] — Source/ui/C_pnl_inp.cpp
 };

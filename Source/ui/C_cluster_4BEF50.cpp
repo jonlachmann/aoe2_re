@@ -43,6 +43,101 @@ void S4BEFB0::M_4BEFB0()
         sub_5FCD00v(this->field_2b0);
 }
 
+// 0x4BEFD0 — the mean of the last n (1..100) frame times in the +0x10C ring
+// (cursor +0x2A0), kept at +0x2B8.
+MATCH_FUNC(0x4BEFD0)
+int S4BEF50::Avg_4BEFD0(int n)
+{
+    unsigned int sum = 0;
+    if (n < 1 || n > 100)
+        return 0;
+    int k = field_2a0;
+    for (int i = 0; i < n; i++)
+    {
+        k--;
+        if (k <= 0)
+            k = 100;
+        sum += table_10c[k];
+    }
+    return field_2b8 = sum / n;
+}
+
+// 0x4BF040 — frame tick: the ms since the last tick into +0x108 and the
+// ring, min/max at +0x100/+0x104, logged to the +0x2B0 file when open.
+// WIP: the original keeps `now` in eax (now-prev computed in edx), copies the
+// incremented cursor (inc edx; mov eax,edx) and reloads +0x108 for the ring
+// store; ours CSEs both. [-1]/pointer table views and a 5-round permute
+// climb did not move it.
+extern int (__cdecl *g_61C3C8)();
+extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
+typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, int c);
+class T4BF040Game {
+public:
+    int M_4382F0();
+};
+class T4BF040Comm {
+public:
+    char pad_00[0x15f8];
+    T4BF040Game* field_15f8;      // +0x15F8
+};
+extern T4BF040Comm* g_664520;
+WIP_FUNC(0x4BF040)
+int S4BEF50::M_4BF040()
+{
+    int now = g_61C3C8();
+    int prev = field_2a4;
+    if (prev == now)
+        return 0;
+    field_2a4 = now;
+    field_108 = now - prev;
+    if (++field_2a0 > 100)
+        field_2a0 = 0;
+    table_10c[field_2a0] = field_108;
+    field_100 = (unsigned)field_108 < (unsigned)field_100 ? field_108 : field_100;
+    field_104 = (unsigned)field_108 > (unsigned)field_104 ? field_108 : field_104;
+    if (field_2b0)
+        ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)field_2b0, "%d\t%d\t%d\n", field_108,
+                                              field_2b8, g_664520->field_15f8->M_4382F0());
+    return field_108;
+}
+
+// 0x4BF130 — format "min avg max n" of the last n frame times into this
+// object's text buffer (+0x00) and return it.
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+typedef int (__cdecl *Sprintf4_4BF130)(char* dst, const char* fmt, int a, int b, int c, int d);
+MATCH_FUNC(0x4BF130)
+int S4BEF50::M_4BF130(int n)
+{
+    unsigned int lo = 0;
+    unsigned int hi = 0;
+    unsigned int avg = 0;
+    unsigned int sum = 0;
+    unsigned int mn;
+    unsigned int mx = 0;
+    mn = 999999;
+    if (n >= 1 && n <= 100)
+    {
+        int k = field_2a0;
+        for (int i = 0; i < n; i++)
+        {
+            k--;
+            if (k <= 0)
+                k = 100;
+            unsigned int v = table_10c[k];
+            sum += v;
+            if (v < mn)
+                mn = v;
+            if (v > mx)
+                mx = v;
+        }
+        hi = mx;
+        avg = sum / n;
+        lo = mn;
+    }
+    ((Sprintf4_4BF130)sub_5FCE14)((char*)this, "%d %d %d %d", lo, avg, hi, n);
+    return (int)this;
+}
+
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
 class S4BF020 {
@@ -71,7 +166,3 @@ void S4BF110::M_4BF110()
 {
     *(int*)((char*)this + 0x2a4) = g_61C3C8();
 }
-
-
-
-

@@ -6,6 +6,6 @@
 
 class C_cluster_582B90 {
 public:
-    void method_000();  // sub_582B90 [lifted]
-    void method_001();  // sub_582C10 [lifted]
+    void method_000();  // sub_582B90 [matched] — Source/sim/C_cluster_580060.cpp
+    void method_001();  // sub_582C10 [matched] — Source/sim/C_cluster_580060.cpp
 };

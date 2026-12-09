@@ -10,6 +10,34 @@
 extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
+// 0x573680 — name of the current update step (+0xD0C).
+MATCH_FUNC(0x573680)
+const char* C_vt629C5C::StepName_573680()
+{
+    switch (step_d0c) {
+    case 0: return "Setup SolGroups";
+    case 1: return "Eval CivDist";
+    case 2: return "Task Civs";
+    case 3: return "Setup BoatGroups";
+    case 4: return "Fill BoatGroups";
+    case 5: return "Task Boats";
+    case 6: return "Fill SolGroups";
+    case 7: return "Task IdleSol";
+    case 8: return "Task ActSol";
+    case 9: return "Check For Enemy Things In My Town";
+    case 10: return "Forward Builders";
+    case 11: return "Help Build";
+    case 12: return "Repair";
+    case 13: return "New Builds";
+    case 14: return "Open Builds";
+    case 15: return "Open Tasks";
+    case 16: return "Relic Gathering";
+    case 17: return "Gather Defense Units";
+    case 18: return "Buildlist Updating";
+    default: return "Invalid";
+    }
+}
+
 // 0x573760 — per-tick diplomacy step: every sn[99] minutes move sn[16]/
 // sn[26] by sn[93]/sn[94] (clamped to 0, sn[16] <= sn[26]); pick the target
 // (0x40D030) and the ally-to-be (0x40D160) players into +0xC98/+0xCA8 and
@@ -1071,6 +1099,62 @@ void C_vt629C38_Flags::Clear_577000(int bit)
         bits &= ~g_629bb8[bit];
 }
 
+// Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
+struct T577A90Type { char pad_00[0x16]; short class_16; };   // +0x16 unit class
+struct T577A90Obj { int vtbl_00; int id_4; T577A90Type* type_8; };
+static inline C_vt62D238* W577A90() { return g_6645c4->field_41c; }
+static inline C_vt61CE24* Obj577A90(int id) { return W577A90()->GetObject_5EA420(id); }
+
+// 0x577A90 — task 0x13: a member of class 0x2B moves the group to task
+// 0x14; otherwise disband once the +0xFC target is gone or has no +0x20.
+static inline int Has2B_577B30(C_vt629C5C* ai, T629C5CGroup* g)
+{
+    for (int i = 0; i < g->count_f0; i++) {
+        T577A90Obj* o = (T577A90Obj*)ai->player_f4->Get_410F20(g->units_50[i]);
+        if (o && o->type_8->class_16 == 0x2b)
+            return 1;
+    }
+    return 0;
+}
+MATCH_FUNC(0x577A90)
+void C_vt629C5C::Task_577A90(T629C5CGroup* g)
+{
+#ifndef MATCHED_NATIVE
+    if (g && g->sub_f8 == 0x13) {
+        if (Has2B_577B30(this, g)) {
+            g->sub_f8 = 0x14;
+            return;
+        }
+        C_vt61CE24* t = Obj577A90(g->f_fc);
+        if (!t || t->field_20)
+            Disband_57FCD0(g->id_40);
+    }
+#endif
+}
+
+// 0x577B30 — task 0x14: with a class-0x2B member, target the site nearest
+// the leader (task 0x10); without one, disband.
+MATCH_FUNC(0x577B30)
+void C_vt629C5C::Task_577B30(T629C5CGroup* g)
+{
+#ifndef MATCHED_NATIVE
+    if (g && g->sub_f8 == 0x14) {
+        if (!Has2B_577B30(this, g)) {
+            Disband_57FCD0(g->id_40);
+            return;
+        }
+        C_vt629C5C_Obj* l = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+        if (l) {
+            T577A90Obj* s = (T577A90Obj*)player_f4->Get_410F20(player_f4->sites_1658.Nearest_569F40(l->x_38, l->y_3c));
+            if (s) {
+                g->f_fc = s->id_4;
+                g->Task_570BF0(this, player_f4, 0x10, 1);
+            }
+        }
+    }
+#endif
+}
+
 // 0x577C00 — re-issue task 6 to a group whose bit-0 flag is set once the
 // strategic-number delay (sn[76], seconds) has passed since its last task.
 MATCH_FUNC(0x577C00)
@@ -1081,6 +1165,21 @@ void C_vt629C5C::Retask_577C00(T629C5CGroup* g)
             g->sub_f8 = 6;
             g->Task_570BF0(this, player_f4, 6, 1);
             g->time_130 = g_6645c4->field_41c->world_time_10;
+        }
+    }
+}
+
+// 0x577C90 — task 0x12: back to idle after 0.5 s once flag 0 is set, or
+// after 15 s regardless; clears flag 5.
+MATCH_FUNC(0x577C90)
+void C_vt629C5C::Task_577C90(T629C5CGroup* g)
+{
+    if (g && g->sub_f8 == 0x12) {
+        unsigned int dt = player_f4->info_f0->clock_8c->time_10 - g->f250;
+        if (((g->flags_1a0.bits & g_629bb8[0]) > 0u && dt > 500) || dt > 15000) {
+            g->sub_f8 = 1;
+            g->Task_570BF0(this, player_f4, 1, 1);
+            g->flags_1a0.bits &= ~g_629bb8[5];
         }
     }
 }
@@ -1171,6 +1270,15 @@ void C_vt629C5C::Scan_577E20()
 #endif
 }
 
+// 0x578230 — is bit (0..31) set?
+MATCH_FUNC(0x578230)
+int C_vt629C38_Flags::Test_578230(int bit)
+{
+    if (bit >= 0 && bit < 0x20 && (bits & g_629bb8[bit]) > 0u)
+        return 1;
+    return 0;
+}
+
 // 0x578260 — send a type 0x65/0x67 group back to task 6.
 MATCH_FUNC(0x578260)
 void C_vt629C5C::Recall_578260(T629C5CGroup* g, int unused)
@@ -1185,6 +1293,24 @@ void C_vt629C5C::Recall_578260(T629C5CGroup* g, int unused)
         g->f44 = 1;
         g->Task_570BF0(this, player_f4, 6, 1);
     }
+}
+
+// 0x578760 — remove the first v (searching the whole capacity), closing the gap.
+MATCH_FUNC(0x578760)
+int T629C5CList::Remove_578760(int v)
+{
+    int i;
+    for (i = 0; i < cap; i++)
+        if (data[i] == v)
+            break;
+    if (i >= cap)
+        return 0;
+    for (; i < cap - 1; i++)
+        data[i] = data[i + 1];
+    count--;
+    if (count < 0)
+        count = 0;
+    return 1;
 }
 
 // Local views for 0x57B7B0.
@@ -1339,6 +1465,20 @@ MATCH_FUNC(0x5795F0)
 int S57GetBulk::Get_5795F0()
 {
     return *(int*)((char*)this + 0x14c);
+}
+
+// 0x579600 — take a unit off its task: forget it and order it idle (0x64).
+extern "C" void __cdecl sub_411630(void* self, const char* fmt, ...);
+typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
+MATCH_FUNC(0x579600)
+void C_vt629C5C::Detask_579600(int id)
+{
+    if (id == -1) {
+        ((FnLog579600)sub_411630)(this, "ERROR DETASKING Unit #%d!", id);
+        return;
+    }
+    Forget_57DD40(id);
+    Order_57BE80(id, 100);
 }
 
 // 0x579640 — 239-entry bounded dword table.
@@ -1543,6 +1683,17 @@ int C_vt629C5C::Nearest_57B7B0(int* pt)
 #endif
 }
 
+// 0x57BA60 — is unit id's current action of the given kind?
+struct T57BA60Retask { char pad_00[0x8c]; C_vt629C5C_Clock* objects_8c; };
+MATCH_FUNC(0x57BA60)
+int C_vt629C5C::HasAction_57BA60(int id, int kind)
+{
+    T629C5CUnit* o = (T629C5CUnit*)((T57BA60Retask*)(T629C5CRetask*)player_f4->retask_5278)->objects_8c->GetObject_5EA420(id);
+    if (o && o->Get_52BDA0() && o->Get_52BDA0()->Id_5BF820() == kind)
+        return 1;
+    return 0;
+}
+
 // Same object as S576120 / S574CA0 (Update_576120 calls Step_57BAC0 and
 // Try_57C0D0 on its this). Kept as its own struct so the shared S576120 layout is
 // not disturbed. ents[] at +0x564 is a table of (unit id, slot 0..3, ...);
@@ -1632,7 +1783,7 @@ public:
     int Try_57C0D0(int id, unsigned long t0);
     int Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* tried);
     S57BAC0Node* Near_57FE10(int type, int owner, int maxd, S57BAC0Pt* pt, int side);
-    bool Keep_582CE0(S57BAC0Ent* e, int* tried, unsigned long t0);
+    char Keep_582CE0(S57BAC0Ent* e, int* tried, unsigned long t0);
 };
 
 MATCH_FUNC(0x57BAC0)
@@ -1704,6 +1855,15 @@ int C_vt629C5C::Order_57BE80(int id, int target)
 {
     C_vt629C5C_World* w = player_f4->info_f0;
     w->Order_30(w->id_9c, id, 0x2c2, -1, -1, -1.0f, -1.0f, -1.0f, -1.0f, 1, 0, target);
+    return 1;
+}
+
+// 0x57BED0 — queue order 0x2C6 (move to x,y) for one unit.
+MATCH_FUNC(0x57BED0)
+int C_vt629C5C::Order_57BED0(int id, float x, float y, float range, int flag)
+{
+    C_vt629C5C_World* w = player_f4->info_f0;
+    w->Order_30(w->id_9c, id, 0x2c6, -1, -1, x, y, 1.0f, range, 1, 0, flag);
     return 1;
 }
 
@@ -2233,6 +2393,67 @@ T629C5CGroup* C_vt629C5C::NewGroup_57FC20(int numbered)
 #endif
 }
 
+// Group deletion goes through the group's virtual deleting destructor (slot 0).
+class T57FCD0Del { public: virtual void Delete(int flags); };
+
+// 0x57FCD0 — unlink and delete the group with this id.
+MATCH_FUNC(0x57FCD0)
+int C_vt629C5C::Disband_57FCD0(int id)
+{
+#ifndef MATCHED_NATIVE
+    for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        if (g->id_40 == id) {
+            g->prev_3c->next_38 = g->next_38;
+            g->next_38->prev_3c = g->prev_3c;
+            if (g)
+                ((T57FCD0Del*)g)->Delete(1);
+            group_count_c78--;
+            return 1;
+        }
+    }
+#endif
+    return 0;
+}
+
+// 0x57FD30 — unlink and delete every group of a type (-1 = all).
+MATCH_FUNC(0x57FD30)
+int C_vt629C5C::DisbandType_57FD30(int type)
+{
+#ifndef MATCHED_NATIVE
+    for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        if (g->type_48 == type || type == -1) {
+            g->prev_3c->next_38 = g->next_38;
+            g->next_38->prev_3c = g->prev_3c;
+            T629C5CGroup* p = g->prev_3c;
+            ((T57FCD0Del*)g)->Delete(1);
+            group_count_c78--;
+            g = p;
+        }
+    }
+#endif
+    return 1;
+}
+
+// 0x57FDA0 — first group matching id/type/task/subtask (-1 = any).
+MATCH_FUNC(0x57FDA0)
+T629C5CGroup* C_vt629C5C::Find_57FDA0(int a, int type, int b, int c)
+{
+#ifndef MATCHED_NATIVE
+    for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        if ((a == -1 || g->id_40 == a) && (type == -1 || g->type_48 == type)
+            && (b == -1 || g->sub_f8 == b) && (c == -1 || g->f_fc == c))
+            return g;
+    }
+#endif
+    return 0;
+}
+
 static inline void SetGroupTarget(T629C5CGroup* g, float x, float y, float z)
 {
     g->x_114 = x;
@@ -2287,4 +2508,19 @@ int C_vt629C5C::Gather_580240(T629C5CGroup* g)
         return 0;
     SetGroupTarget(g, o->x_38, o->y_3c, o->z_40);
     return 1;
+}
+
+// 0x582CE0 — mark e's slot tried and re-assign it (0x57CCA0); on failure
+// clear the entry's slot/counts.
+MATCH_FUNC(0x582CE0)
+char S57BAC0::Keep_582CE0(S57BAC0Ent* e, int* tried, unsigned long t0)
+{
+    tried[e->slot] = 1;
+    int r = Assign_57CCA0(e->id, e->slot, 0, t0, 0);
+    if (r == 1)
+        return (char)r;
+    e->slot = -1;
+    e->f8 = -1;
+    e->fc = -1;
+    return 0;
 }

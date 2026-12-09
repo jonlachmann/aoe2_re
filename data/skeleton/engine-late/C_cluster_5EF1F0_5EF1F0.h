@@ -7,6 +7,6 @@
 class C_cluster_5EF1F0 {
 public:
     void method_000();  // sub_5EF1F0 [lifted]
-    void method_001();  // sub_5EF2A0 [lifted]
-    void method_002();  // sub_5EF330 [lifted]
+    void method_001();  // sub_5EF2A0 [matched] — Source/lib/xaudio/xaudio.cpp
+    void method_002();  // sub_5EF330 [matched] — Source/lib/xaudio/xaudio.cpp
 };

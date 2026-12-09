@@ -1194,9 +1194,13 @@ char C_view::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
     return 1;
 }
 
-// 0x5D3AA0 — start a flash (selection blink) for object `id`: take the last
-// free record of the +0x36C table (stamped with timeGetTime) and, when `clear`
-// is set, rewind every running flash of that kind by one period.
+// 0x5D3A00 — advance the running flashes: a record whose object is gone or
+// whose period ran out ends (clearing its bit); otherwise its bit blinks
+// with bit 8 of the elapsed time.
+// WIP: layout matches; only register roles differ (original: object in edx,
+// elapsed in edi with `test edi,0x100` and `or byte [edx+0x36]`; ours swaps
+// them, giving `test dh,1` and byte load/op/store). permute.py (5x40) and
+// d/o definition-order variants found nothing.
 struct ViewFlash {                // 20 bytes, +0x36C table
     int used;                     // +0x00
     int id;                       // +0x04
@@ -1205,6 +1209,37 @@ struct ViewFlash {                // 20 bytes, +0x36C table
     int kind;                     // +0x10
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+WIP_FUNC(0x5D3A00)
+void C_view::FlashTick_5D3A00()
+{
+    unsigned long now = timeGetTime();
+    for (int i = 0; i < max_flash_374; i++) {
+        ViewFlash* f = &flash_36c[i];
+        if (f->used) {
+            ViewObject* o = 0;
+            if (f->id >= 0)
+                o = f108->objs[f->id];
+            if (o == 0) {
+                f->used = 0;
+                num_flash_370--;
+            } else {
+                unsigned long d = now - f->time;
+                if (d > (unsigned long)f->ms) {
+                    f->used = 0;
+                    num_flash_370--;
+                } else if ((d & 0x100) == 0) {
+                    o->flags_36 |= f->kind;
+                    continue;
+                }
+                o->flags_36 &= ~f->kind;
+            }
+        }
+    }
+}
+
+// 0x5D3AA0 — start a flash (selection blink) for object `id`: take the last
+// free record of the +0x36C table (stamped with timeGetTime) and, when `clear`
+// is set, rewind every running flash of that kind by one period.
 MATCH_FUNC(0x5D3AA0)
 void C_view::Flash_5D3AA0(int id, int ms, int kind, int clear)
 {

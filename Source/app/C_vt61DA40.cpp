@@ -110,6 +110,49 @@ S41A0D0Triple C_vt61DA40::M_41A110()
     return t;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
+// vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
+class B41A160 {
+public:
+    B41A160(int fd, int a2, int a3);   // 0x526920
+    ~B41A160();
+    virtual void V0();
+};
+class T_41A160 : public B41A160 {
+public:
+    T_41A160(int fd, int a2, int a3);
+    int Load_41A280(int fd, int a2);
+};
+MATCH_FUNC(0x41A160)
+T_41A160::T_41A160(int fd, int a2, int a3)
+    : B41A160(fd, a2, 0)
+{
+    if (a3)
+        Load_41A280(fd, a2);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x41A1D0 — copy-ctor style init: base 0x526B00(a1..a5), clear +0xA4, then
+// 0x52C190(0).
+class C_vt61DA40_Init2 {
+public:
+    char pad_00[0xa4];
+    int field_a4;                 // +0xA4
+    void Base_526B00(int a1, int a2, int a3, int a4, int a5);
+    void Other_52C190(int v);
+    void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
+};
+MATCH_FUNC(0x41A1D0)
+void C_vt61DA40_Init2::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
+{
+    Base_526B00(a1, a2, a3, a4, a5);
+    field_a4 = 0;
+    Other_52C190(0);
+}
+#endif
+
 // 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
 // create the sprite (slot +0x238) and reset the graphic (slot +0x40) when
 // there is none yet. View with the two dispatched slots.
@@ -161,6 +204,28 @@ int C_vt61DA40_Init::Init_41A210(int a1, int a2, int a3, int a4, int a5)
 #endif
     return 1;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+class C_vt61DA40_Load {
+public:
+    char pad_00[0x4e];
+    unsigned char field_4e;       // +0x4E
+    char pad_4f[0xa4 - 0x4f];
+    int field_a4;                 // +0xA4
+    void Base_526FD0(int fd, int a2);
+    int Load_41A280(int fd, int a2);
+};
+MATCH_FUNC(0x41A280)
+int C_vt61DA40_Load::Load_41A280(int fd, int a2)
+{
+    Base_526FD0(fd, a2);
+    field_4e = 0x14;
+    sub_4BE980(fd, &field_a4, 4);
+    return 1;
+}
+#endif
 
 // 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
 // state 3/4 transitions and the random retarget between owner ids +0x18/+0x1C.

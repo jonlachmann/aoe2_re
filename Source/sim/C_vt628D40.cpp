@@ -118,6 +118,76 @@ int C_vt628D40::Value_547F20()
     return unit_08->master_08->f18;
 }
 
+// 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's
+// player whose type matches the unit type's +0x108 (code 8 via slot +0x58),
+// else move to the point (code 0xB inside the map border) / work it (4).
+class U628D40Map { public: char pad_00[8]; int w_08; int h_0c; };
+class U628D40World { public: char pad_00[0x34]; U628D40Map* map_34; };
+class U628D40Player { public: char pad_00[0x8c]; U628D40World* world_8c; };
+class U628D40Master { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
+class U628D40Obj {
+public:
+    char pad_00[8];
+    U628D40Master* master_08;     // +0x08
+    U628D40Player* player_0c;     // +0x0C
+};
+class C_vt628D40_547F60 : public TActView {
+public:
+    int M_547F60(U628D40Obj* o, float x, float y, float z);
+    int M_548060(U628D40Obj* o, float x, float y, float z);
+};
+MATCH_FUNC(0x547F60)
+int C_vt628D40_547F60::M_547F60(U628D40Obj* o, float x, float y, float z)
+{
+    if (o) {
+        U628D40Obj* u = (U628D40Obj*)unit_08;
+        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
+            if (o == (U628D40Obj*)target2_14 && state_0c == 8)
+                return 1;
+            SetTarget2_58((TActUnit*)o);
+            SetCode_5C(8);
+            return 1;
+        }
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    if (x > 2.0f && y > 2.0f) {
+        U628D40Map* m = ((U628D40Obj*)unit_08)->player_0c->world_8c->map_34;
+        if (m->w_08 - 2.0f > x && m->h_0c - 2.0f > y) {
+            SetCode_5C(0xb);
+            return 1;
+        }
+    }
+    SetCode_5C(4);
+    return 1;
+}
+
+MATCH_FUNC(0x548060)
+int C_vt628D40_547F60::M_548060(U628D40Obj* o, float x, float y, float z)
+{
+    if (o) {
+        if (o == (U628D40Obj*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+            return 1;
+        U628D40Obj* u = (U628D40Obj*)unit_08;
+        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
+            SetTarget2_58((TActUnit*)o);
+            SetCode_5C(8);
+            return 1;
+        }
+        SetTarget_54((TActUnit*)o);
+        SetCode_5C(4);
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xb);
+    return 1;
+}
+
 // 0x548110 — set the +0x40 value (caller 0x5A5883 finds the unit's code-0x83
 // action through 0x406180, then stores it).
 MATCH_FUNC(0x548110)

@@ -7,5 +7,5 @@
 class C_cluster_4A4CE0 {
 public:
     void method_000();  // sub_4A4CE0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    void method_001();  // sub_506450 [lifted]
+    void method_001();  // sub_506450 [matched] — Source/ui/C_scr_sed.cpp
 };

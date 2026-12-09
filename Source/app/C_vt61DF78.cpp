@@ -127,6 +127,62 @@ char* C_vt61DF78::slot09_41C920(int id, char* buf, int len)
     return buf;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x41CCC0 — save through a temporary object from slot +0x34 (world +0x6C):
+// its slot +0x08 writes to fd and it is deleted; without one write a 0 dword.
+extern void __cdecl sub_4BE950(int fd, void* buf, int n);
+class T41CCC0Obj {
+public:
+    virtual void Delete(int flags);
+    virtual void v1();
+    virtual void Save_08(int fd);
+};
+struct W41CCC0 { char pad_00[0x6c]; int field_6c; };
+class C_vt61DF78_41CCC0 : public C_vt61DF78 { public: void Save_41CCC0(int fd); };
+MATCH_FUNC(0x41CCC0)
+void C_vt61DF78_41CCC0::Save_41CCC0(int fd)
+{
+    T41CCC0Obj* o = (T41CCC0Obj*)slot_013(((W41CCC0*)field_41c)->field_6c);
+    if (o)
+    {
+        o->Save_08(fd);
+        o->Delete(1);
+        return;
+    }
+    int zero = 0;
+    sub_4BE950(fd, &zero, 4);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x41CD20 / 0x41CD80 / 0x41CDE0 — factory slots: `new` the 0x14-byte
+// 0x4CD320 / 0x4CD260 objects and the 0x19F4-byte 0x4CD5C0 object from a1.
+class T4CD320 { public: char pad_00[0x14]; T4CD320(int a1); };
+class T4CD260 { public: char pad_00[0x14]; T4CD260(int a1); };
+class T4CD5C0 { public: char pad_00[0x19f4]; T4CD5C0(int a1, int a2); };
+class F41CD20 {
+public:
+    T4CD320* Make_41CD20(int a1);
+    T4CD260* Make_41CD80(int a1);
+    T4CD5C0* Make_41CDE0(int a1);
+};
+MATCH_FUNC(0x41CD20)
+T4CD320* F41CD20::Make_41CD20(int a1)
+{
+    return new T4CD320(a1);
+}
+MATCH_FUNC(0x41CD80)
+T4CD260* F41CD20::Make_41CD80(int a1)
+{
+    return new T4CD260(a1);
+}
+MATCH_FUNC(0x41CDE0)
+T4CD5C0* F41CD20::Make_41CDE0(int a1)
+{
+    return new T4CD5C0(a1, 0);
+}
+#endif
+
 // Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
 // -1 (M_41CE50) or 0 (M_41CE60); the arg-taking variant just forwards.
 #include "gfx/T464FD0.hpp"
@@ -154,6 +210,42 @@ void C_vt61DF78::M_41CE70(int v)
 {
     if (field_1C != 0)
         ((T464D90*)field_1C)->Other_464D90(v);
+}
+
+// 0x41CE90 / 0x41CED0 / 0x41CF10 — more +0x1C profile-list wrappers: set the
+// name of profile a1 (restoring the current index), read the three indices,
+// and select a1/a2/a3 in turn (all three must succeed).
+class C_vt61DF78_41CE90 : public C_vt61DF78 {
+public:
+    void M_41CE90(int idx, char* name);
+    void M_41CED0(int* a, int* b, int* c);
+    char M_41CF10(int a1, int a2, int a3);
+};
+MATCH_FUNC(0x41CE90)
+void C_vt61DF78_41CE90::M_41CE90(int idx, char* name)
+{
+    if (field_1C)
+    {
+        int old = ((T5BFBF0*)field_1C)->Other_5BFBF0();
+        ((T464FD0*)field_1C)->Set_464D90(idx);
+        ((T464FD0*)field_1C)->M_464D70(name);
+        ((T464FD0*)field_1C)->Set_464D90(old);
+    }
+}
+MATCH_FUNC(0x41CED0)
+void C_vt61DF78_41CE90::M_41CED0(int* a, int* b, int* c)
+{
+    *a = ((T464FD0*)field_1C)->M_464F70();
+    *b = ((T5BFBF0*)field_1C)->Other_5BFBF0();
+    *c = ((T464FD0*)field_1C)->M_464F50();
+}
+MATCH_FUNC(0x41CF10)
+char C_vt61DF78_41CE90::M_41CF10(int a1, int a2, int a3)
+{
+    if (((T464FD0*)field_1C)->M_464DB0(a1) && ((T464FD0*)field_1C)->Set_464D90(a2) &&
+        ((T464FD0*)field_1C)->M_464DE0(a3, 1))
+        return 1;
+    return 0;
 }
 
 MATCH_FUNC(0x41DA70)
@@ -332,12 +424,163 @@ void C_vt61DF78::Init_41EB30()
     *(int*)((char*)this + 0x5e4) = one;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x41ECF0 — build the +0x80 screen once: slots +0xA0 and +0xA8 (fail ->
+// 0), hand it to every world sound (0x51FDD0), refresh the panel system
+// (0x4A0000), give it to the 0x664524 object (0x422DE0), then slot +0xC4.
+class TS41ECF0 { public: void M_51FDD0(void* screen); };
+struct W41ECF0 {
+    char pad_00[0x38];
+    short sound_count_38;         // +0x38
+    TS41ECF0** sounds_3c;         // +0x3C
+};
+class T422DE0 { public: void M_422DE0(void* screen); };
+class C_vt61DF78_41ECF0 : public C_vt61DF78 {
+public:
+    int M_41ECF0();
+    void M_41ED90();
+    int M_41EDE0();
+    void M_41EE80();
+};
+MATCH_FUNC(0x41ECF0)
+int C_vt61DF78_41ECF0::M_41ECF0()
+{
+    if (field_80 == 0)
+    {
+        if (!slot40_41E070())
+            return 0;
+        if (!slot42_41E5D0())
+            return 0;
+        if (field_41c)
+        {
+            for (int i = 0; i < ((W41ECF0*)field_41c)->sound_count_38; i++)
+                ((W41ECF0*)field_41c)->sounds_3c[i]->M_51FDD0(field_80);
+        }
+        g_66EA48.Slot01_4A0000();
+        T422DE0* o = *(T422DE0**)ADDR(0x664524);
+        if (o)
+            o->M_422DE0(field_80);
+        slot_049();
+    }
+    return 1;
+}
+
+// 0x41ED90 / 0x41EDE0 / 0x41EE80 — the +0x84 sound gate: read back its
+// settings into +0x94..+0x1AC, apply them, and shut it down (saving the
+// volume to the registry under 0x64D85C).
+class T41ED90Gate {
+public:
+    char pad_00[0x254];
+    int volume_254;               // +0x254
+    void M_499A60(int* a, int* b, int* c, int* d, char* e, int* f, int* g);
+    void M_499660();
+    void M_498F00(int a, int b, int c);
+    void M_499020(int a, int b, int c, int d, int e);
+    void M_498F80(char* a, int b, int c);
+    ~T41ED90Gate();               // 0x4988D0
+};
+struct T41ED90Fields {
+    char pad_00[0x94];
+    int f94, f98, f9c, fa0;       // +0x94..+0xA0
+    char name_a4[0x1a8 - 0xa4];   // +0xA4
+    int f1a8, f1ac;               // +0x1A8, +0x1AC
+};
+class TReg41EE80 { public: void M_4BDF50(int a, const char* s, int v); };
+#define F41ED90 ((T41ED90Fields*)this)
+MATCH_FUNC(0x41ED90)
+void C_vt61DF78_41ECF0::M_41ED90()
+{
+    if (field_84)
+    {
+        ((T41ED90Gate*)field_84)->M_499A60(&F41ED90->f94, &F41ED90->f98,
+            &F41ED90->f9c, &F41ED90->fa0, F41ED90->name_a4, &F41ED90->f1a8,
+            &F41ED90->f1ac);
+        ((T41ED90Gate*)field_84)->M_499660();
+    }
+}
+
+MATCH_FUNC(0x41EDE0)
+int C_vt61DF78_41ECF0::M_41EDE0()
+{
+    if (!field_84)
+        return 1;
+    if (F41ED90->f98 && F41ED90->f98 == F41ED90->f9c)
+        ((T41ED90Gate*)field_84)->M_498F00(F41ED90->f98, F41ED90->f1a8, F41ED90->f1ac);
+    else if (F41ED90->f98 && F41ED90->f9c)
+        ((T41ED90Gate*)field_84)->M_499020(F41ED90->f98, F41ED90->f9c,
+            F41ED90->f1a8, F41ED90->fa0, F41ED90->f1ac);
+    else if (F41ED90->name_a4[0])
+        ((T41ED90Gate*)field_84)->M_498F80(F41ED90->name_a4, F41ED90->f1a8, F41ED90->f1ac);
+    return 1;
+}
+
+MATCH_FUNC(0x41EE80)
+void C_vt61DF78_41ECF0::M_41EE80()
+{
+    if (field_84)
+    {
+        slot_048();
+        ((TReg41EE80*)field_1D4)->M_4BDF50(1, (const char*)ADDR(0x64d85c),
+            -((T41ED90Gate*)field_84)->volume_254);
+        delete (T41ED90Gate*)field_84;
+        field_84 = 0;
+    }
+}
+#undef F41ED90
+
+// 0x41F590 — factory: `new` the 0x1F4-byte 0x5E28B0 object.
+class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
+class F41F590 { public: T5E28B0* Make_41F590(); };
+MATCH_FUNC(0x41F590)
+T5E28B0* F41F590::Make_41F590()
+{
+    return new T5E28B0();
+}
+#endif
+
 MATCH_FUNC(0x41F610)
 void C_vt61DF78::Set_41F610(int a, int b)
 {
     field_1DC = a;
     field_1E0 = b;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x41F630 — select world player a1 (when in range): +0x94, then the map's
+// 0x47C800 refresh.
+class T47C800_41F630 { public: void M_47C800(); };
+struct W41F630 {
+    char pad_00[0x34];
+    T47C800_41F630* map_34;       // +0x34
+    char pad_38[0x48 - 0x38];
+    short count_48;               // +0x48
+    char pad_4a[0x94 - 0x4a];
+    short cur_94;                 // +0x94
+};
+class C_vt61DF78_41F630 : public C_vt61DF78 { public: void M_41F630(short p); };
+MATCH_FUNC(0x41F630)
+void C_vt61DF78_41F630::M_41F630(short p)
+{
+    if (field_41c && p < ((W41F630*)field_41c)->count_48)
+    {
+        ((W41F630*)field_41c)->cur_94 = p;
+        ((W41F630*)field_41c)->map_34->M_47C800();
+    }
+}
+
+// 0x41F710 — notify the +0x1B0 screen (0x42D2E0) and flag the world's +0x28
+// byte.
+class T42D2E0 { public: void M_42D2E0(); };
+struct W41F710 { char pad_00[0x28]; unsigned char b28; };
+class C_vt61DF78_41F710 : public C_vt61DF78 { public: void M_41F710(); };
+MATCH_FUNC(0x41F710)
+void C_vt61DF78_41F710::M_41F710()
+{
+    ((T42D2E0*)field_1B0)->M_42D2E0();
+    if (field_41c)
+        ((W41F710*)field_41c)->b28 = 1;
+}
+#endif
 
 MATCH_FUNC(0x4208D0)
 bool C_vt61DF78::M_4208D0(int a, int b, int c, int d)
@@ -360,6 +603,29 @@ bool C_vt61DF78::M_420CF0(int a, int b, int c, int d)
     return Vat_134();
 }
 
+#ifndef MATCHED_NATIVE
+// 0x421320 — format the per-frame timing averages (+0x548.. totals divided
+// by the +0x530 frame count, at least 1) into the +0x430 text.
+typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
+    unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
+extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
+#define U421320(o) (*(unsigned*)((char*)this + (o)))
+class C_vt61DF78_421320 : public C_vt61DF78 { public: void M_421320(); };
+MATCH_FUNC(0x421320)
+void C_vt61DF78_421320::M_421320()
+{
+    unsigned n = field_530;
+    if (!n)
+        n = 1;
+    ((Sprintf421320)sub_5FCE14_sprintf)(text_430, (const char*)ADDR(0x64d9ac),
+        U421320(0x548), U421320(0x598) / n, U421320(0x618) / n,
+        U421320(0x638) / n, U421320(0x5b8) / n, U421320(0x578) / n,
+        U421320(0x698) / n, U421320(0x6f8) / n, U421320(0x5d8) / n,
+        U421320(0x558) / n);
+}
+#undef U421320
+#endif
+
 MATCH_FUNC(0x4213B0)
 void C_vt61DF78::SetText_4213B0()
 {
@@ -372,6 +638,28 @@ void C_vt61DF78::Wrap_4213D0()
     if (field_1B0)
         ((T42FAE0*)field_1B0)->M_42FAE0((char*)&field_924, 0xb0);
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4213F0 — fetch the 0xB0-byte options record from the +0x1B0 screen
+// (0x42FB70) and apply it (0x421430) when the size matches.
+class T42FB70 { public: int M_42FB70(int* size); };
+class C_vt61DF78_4213F0 : public C_vt61DF78 {
+public:
+    void M_4213F0();
+    void M_421430(int rec);
+};
+MATCH_FUNC(0x4213F0)
+void C_vt61DF78_4213F0::M_4213F0()
+{
+    if (field_1B0)
+    {
+        int size = 0;
+        int r = ((T42FB70*)field_1B0)->M_42FB70(&size);
+        if (r && size == 0xb0)
+            M_421430(r);
+    }
+}
+#endif
 
 // 0x4215B0 — read the game options (+0x924 block) back into a 0xB0-byte
 // record (the caller passes it as an int) through the getters.
@@ -810,6 +1098,27 @@ bool C_vt61DF78::M_422180(int a1)
         return 1;
     return 0;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4221E0 — build the temporary 0x41CC10(a1, 0) object, read its +0x0C
+// value and delete it (0 when none was built).
+class T4221E0Obj { public: virtual void Delete(int flags); char pad_04[8]; int field_0c; };
+class C_vt61DF78_4221E0 : public C_vt61DF78 {
+public:
+    T4221E0Obj* M_41CC10(int a1, int a2);
+    int M_4221E0(int a1);
+};
+MATCH_FUNC(0x4221E0)
+int C_vt61DF78_4221E0::M_4221E0(int a1)
+{
+    T4221E0Obj* o = M_41CC10(a1, 0);
+    if (!o)
+        return 0;
+    int v = o->field_0c;
+    o->Delete(1);
+    return v;
+}
+#endif
 
 MATCH_FUNC(0x422210)
 int C_vt61DF78::Get_422210(int index)
@@ -1932,6 +2241,36 @@ int C_vt61DF78::slot39_41DE50()
 #endif
 }
 
+#ifndef MATCHED_NATIVE
+// 0x41E000 — tear down what 0x41DE50 built: delete the 0x66450C object
+// (0x438F00 dtor) and the +0x1B0 screen (0x426110 dtor, also clearing
+// 0x664520), then rebuild through slot +0x9C.
+class T438ED0_41E000 { public: ~T438ED0_41E000(); };     // 0x438F00
+class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
+class AppView41E000 : public AppView {
+public:
+    void M_41E000();
+};
+MATCH_FUNC(0x41E000)
+void AppView41E000::M_41E000()
+{
+    T438ED0_41E000* g = *(T438ED0_41E000**)ADDR(0x66450c);
+    if (g)
+    {
+        delete g;
+        *(T438ED0_41E000**)ADDR(0x66450c) = 0;
+    }
+    T425750_41E000* s = (T425750_41E000*)screen_1b0;
+    if (s)
+    {
+        delete s;
+        screen_1b0 = 0;
+        *(int*)ADDR(0x664520) = 0;
+    }
+    v39();
+}
+#endif
+
 // 0x41E070 (slot +0xA0) — when config +0x8A8 is set, `new` the 0x7B0 screen
 // (0x5200F0(hwnd, config+0xF4E)) into +0x80; if its 0x520400 gate fails it is
 // deleted (0x520120 dtor + free), +0x80 cleared and the slot returns 1 at once.
@@ -2599,6 +2938,79 @@ int C_vt61DF78::slot63_420D10(int a1, int a2, int a3, int a4)
 #endif
     return 1;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x420DB0 — activation change (a1 old, a3 new): tell the +0x68 device
+// (0x45EE50); on a real change either re-dispatch through slot +0x104 (device
+// flags +0x3C/+0x3D set, or no device) or, outside game mode 1, reload the
+// device palette +0xB8 (0x45F6F0(0, 0x100, ...)).
+class T420DB0Dev {
+public:
+    char pad_00[0x3c];
+    unsigned char b3c;            // +0x3C
+    unsigned char b3d;            // +0x3D
+    char pad_3e[0xb8 - 0x3e];
+    char pal_b8[4];               // +0xB8
+    void M_45EE50(int a1, int a2, int a3, int a4);
+    void M_45F6F0(int a1, int a2, char* a3);
+};
+class C_vt61DF78_420DB0 : public C_vt61DF78 {
+public:
+    int M_420DB0(int a1, int a2, int a3, int a4);
+    int M_420F20(int a1, int a2, int a3, int a4);
+    int M_420F60(int a1, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x420DB0)
+int C_vt61DF78_420DB0::M_420DB0(int a1, int a2, int a3, int a4)
+{
+    if (field_68)
+        ((T420DB0Dev*)field_68)->M_45EE50(a1, a2, a3, a4);
+    if (a3 != a1)
+    {
+        T420DB0Dev* d = (T420DB0Dev*)field_68;
+        if (d->b3c != 1 && d->b3d != 1 && d)
+        {
+            if (field_1D8 != 1)
+                d->M_45F6F0(0, 0x100, d->pal_b8);
+        }
+        else
+            slot_065(a1, a2, a3, a4);
+    }
+    return 1;
+}
+
+// 0x420F20 — after slot +0x13C succeeds, refresh the +0x6C draw area
+// (0x460180(0, 0)) and the +0x68 device (0x45EF10(0)).
+class T420F20Area { public: void M_460180(int a1, int a2); };
+class T420F20Dev { public: void M_45EF10(int* a1); };
+MATCH_FUNC(0x420F20)
+int C_vt61DF78_420DB0::M_420F20(int a1, int a2, int a3, int a4)
+{
+    if (!slot_079())
+        return 0;
+    if (field_6c && field_68)
+    {
+        ((T420F20Area*)field_6c)->M_460180(0, 0);
+        ((T420F20Dev*)field_68)->M_45EF10(0);
+    }
+    return 1;
+}
+
+// 0x420F60 — WM_DESTROY: inactive, kill timer 1 when +0x64 is set, drop the
+// window handle and post the quit message.
+extern "C" __declspec(dllimport) int __stdcall KillTimer(void* hwnd, unsigned int id);
+extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int code);
+MATCH_FUNC(0x420F60)
+int C_vt61DF78_420DB0::M_420F60(int a1, int a2, int a3, int a4)
+{
+    field_2C = 0;
+    if (*(int*)((char*)this + 0x64))
+        KillTimer(field_28, 1);
+    field_28 = 0;
+    PostQuitMessage(0);
+    return 1;
+}
+#endif
 
 // 0x422340's 0x208 screen/state object: the ctor at 0x45F8E0 and the two
 // member calls at 0x45FB60/0x45FA20 are still lifted, so this TU models the
@@ -3606,6 +4018,41 @@ void C_vt61DF78::M_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, i
     *ctrl = keys & 8;
     *shift = keys & 4;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x420590 — mouse-wheel handler stub: every branch on the wheel delta and the
+// MK_* key bits is an `__asm nop` (the inline asm also forces the ebp frame);
+// returns 1 when inactive, else leaves eax as is.
+class C_vt61DF78_420590 : public C_vt61DF78 {
+public:
+    int Wheel_420590(int hwnd, int msg, unsigned int wParam, int lParam);
+};
+#pragma warning(disable: 4035)
+MATCH_FUNC(0x420590)
+int C_vt61DF78_420590::Wheel_420590(int hwnd, int msg, unsigned int wParam, int lParam)
+{
+    if (!field_2C)
+        return 1;
+    short delta = (short)(wParam >> 16);
+    if (delta > 0)
+        __asm nop
+    else if (delta < 0)
+        __asm nop
+    else
+        __asm nop
+    if (wParam & 8)
+        __asm nop
+    if (wParam & 1)
+        __asm nop
+    if (wParam & 0x10)
+        __asm nop
+    if (wParam & 2)
+        __asm nop
+    if (wParam & 4)
+        __asm nop
+}
+#pragma warning(default: 4035)
+#endif
 
 // 0x4205E0 (slot +0xD4) — mouse-move handler: with +0x2C set, poke the +0x1E8
 // cursor object (0x48B5B0 when 0x48A870 reports it active, else 0x48B000(0))

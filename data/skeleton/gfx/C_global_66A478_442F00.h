@@ -7,5 +7,5 @@
 class C_global_66A478 {
 public:
     void method_000();  // sub_442F00 [matched] — Source/gfx/C_cluster_4412B0.cpp
-    void method_001();  // sub_443810 [lifted]
+    void method_001();  // sub_443810 [matched] — Source/gfx/C_cluster_4412B0.cpp
 };

@@ -16,7 +16,7 @@ public:
     virtual char LoadSounds_014(char* name);    // +0x14 0x5E3140
     virtual void Load_018(char* name);          // +0x18
     virtual void Load_01c(char* name);          // +0x1C
-    virtual void slot_020();
+    virtual void LoadEntry_020(short id, short flag, void* src); // +0x20 0x5E3740
     virtual void Load_024(char* name);          // +0x24
     virtual void LoadMap_028(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
                              class TWorldSound** sounds, char* a9); // +0x28 0x5E3B50
@@ -73,7 +73,7 @@ public:
     virtual void slot_0f4();
     virtual void slot_0f8();
     virtual void slot_0fc();
-    virtual void slot_100();
+    virtual void Save_100(int fd, char* name); // +0x100
     virtual void slot_104();
     virtual void slot_108(int on);            // +0x108 0x5E30D0 (0x4207F0)
     virtual void slot_10c(void* world);       // +0x10C 0x5E4250
@@ -126,6 +126,15 @@ public:
     void SoundsInit_5E45E0();          // 0x5E45E0 (slot +0xC8)
     void PlayersInit_5E4630();         // 0x5E4630
     void AssignColors_5E52C0(struct TWorldScen* scen); // 0x5E52C0 (slot +0xBC)
+    void DefaultColors_5E53F0();   // 0x5E53F0
+    char LoadColorsText_5E3470(char* name);  // 0x5E3470
+    char LoadSpritesText_5E35B0(char* name); // 0x5E35B0
+    char LoadEntriesText_5E37B0(char* name); // 0x5E37B0
+    char LoadObjsText_5E3880(char* name);  // 0x5E3880
+    char LoadEntryText_5E39C0(char* name); // 0x5E39C0
+    void LoadTech_5E3AF0(char* name);  // 0x5E3AF0
+    char SaveFile_5E7290(char* name); // 0x5E7290
+    void AddPlayer_5E7C20(short id, char a2, char type, char civ, char* name); // 0x5E7C20 (slot +0x74)
     char Init_5E5B30(struct TWorldScen* scen); // 0x5E5B30 (slot +0x6C)
     int MapNotify_5EA740();            // 0x5EA740
     int ClearId_5EA6E0(int id);        // 0x5EA6E0 (slot +0x118)

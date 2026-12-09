@@ -53,7 +53,11 @@ public:
     T628FE4_P4(a0) T628FE4_P4(a1) T628FE4_P4(a2) T628FE4_P4(a3)
     virtual void ax0(); virtual void ax1(); virtual void ax2();
     virtual void SetOwner_4C(T628FE4Player* p);      // +0x4C
-    T628FE4_P4(b0) T628FE4_P4(b1) T628FE4_P4(b2) T628FE4_P4(b3) T628FE4_P4(b4)
+    T628FE4_P4(b0) T628FE4_P4(b1) T628FE4_P4(b2)
+    virtual void b3_0(); virtual void b3_1();
+    virtual void Set_88(int a, int b);                // +0x88
+    virtual void b3_3();
+    T628FE4_P4(b4)
     virtual void bx0(); virtual void bx1();
     virtual void Notify_A8(T628FE4Obj* o, float x, float y, float z); // +0xA8
     int id_04;
@@ -63,18 +67,52 @@ public:
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x4c - 0x44];
+    float f44;                    // +0x44
+    char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
+    char pad_4e[0x170 - 0x4e];
+    short carry_170[5];           // +0x170 (indexed by 0x536FF0)
+    short Group_536FF0(int res);  // 0x536FF0 (C_vt627428)
+    int DropId() {
+        int id = -1;
+        switch (res_4c) {
+        case 2:
+        case 3:
+        case 56:
+            id = 0x248;
+            break;
+        case 1:
+            id = 0x232;
+            break;
+        case 0:
+            id = 0x44;
+            break;
+        }
+        return id;
+    }
 };
 class C_vt628FE4 {
 public:
     T628FE4_P4(v0) T628FE4_P4(v1) T628FE4_P4(v2) T628FE4_P4(v3) T628FE4_P4(v4)
-    virtual void v50(); virtual void v54();
+    virtual void v50();
+    virtual void SetTarget_54(T628FE4Obj* o);        // +0x54
     virtual void SetTarget2_58(T628FE4Obj* o);       // +0x58
+    virtual void SetCode_5C(int code);               // +0x5C
     int pad_04;
     T628FE4Obj* unit_08;          // +0x08
-    char pad_0c[0x14 - 0x0c];
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T628FE4Obj* target_10;        // +0x10
     T628FE4Obj* target_14;        // +0x14
+    char pad_18[0x20 - 0x18];
+    float x_20;                   // +0x20
+    float y_24;                   // +0x24
+    float z_28;                   // +0x28
+    int f2c;                      // +0x2C
     void Scan_54A7B0();           // claim nearby 0x252 objects
     void Take_54A8F0(T628FE4Obj* o);
+    void M_549480(char ok);
+    int M_54A470(T628FE4Obj* o, float x, float y, float z);
+    int M_54A5A0(T628FE4Obj* o, float x, float y, float z);
+    void Stop_54A720(int force);
 };

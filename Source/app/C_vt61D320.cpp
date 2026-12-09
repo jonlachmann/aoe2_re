@@ -61,6 +61,25 @@ C_vt61D320* C_vt61D320::Init_409FD0(int a1, int a2, int a3, char* name, float x,
     return this;
 }
 
+// 0x40A040 — copy constructor.
+MATCH_FUNC(0x40A040)
+C_vt61D320* C_vt61D320::Copy_40A040(C_vt61D320* src)
+{
+    this->field_04 = src->field_04;
+    this->field_08 = src->field_08;
+    this->field_0c = src->field_0c;
+    this->field_50 = src->field_50;
+    this->field_54 = src->field_54;
+    this->field_58 = src->field_58;
+    this->field_5c = src->field_5c;
+    this->field_60 = src->field_60;
+    this->field_64 = src->field_64;
+    this->field_68 = src->field_68;
+    this->vtbl_00 = (void*)0x61d320;
+    strcpy(this->name_10, src->name_10);
+    return this;
+}
+
 MATCH_FUNC(0x40A0C0)
 void C_vt61D320::SetVt_40A0C0()
 {

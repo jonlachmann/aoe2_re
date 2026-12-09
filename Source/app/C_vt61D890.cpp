@@ -586,6 +586,10 @@ public:
     bool F_419E80_419E80(S4199Rec* r);
     S4199Rec* F_419EE0();
     void F_419F20_419F20();
+    void F_419310(S413Ord* o, int a2);
+    int F_4195B0(S413Note* n);
+    bool F_419EB0(S4199Rec* r);
+    int F_419F60();
 
     S413Obj* unit_04;                // +0x04
     char pad_08[8];
@@ -3085,6 +3089,21 @@ int S413AI::F_419200(int a, int t)
     return 1;
 }
 
+// 0x419310 — unpack an order record into the 0x419350 call.
+MATCH_FUNC(0x419310)
+void S413AI::F_419310(S413Ord* o, int a2)
+{
+    F_419350(o->f_0, o->type_4, o->id_c, o->f_10, o->x_14, o->y_18, o->z_1c,
+             o->r_20, a2, o->f_8);
+}
+
+// 0x4195B0 — unpack a note record into the 0x4195E0 append.
+MATCH_FUNC(0x4195B0)
+int S413AI::F_4195B0(S413Note* n)
+{
+    return F_4195E0(n->caller_0, n->recip_4, n->type_8, n->p1_c, n->p2_10, n->p3_14);
+}
+
 // 0x4195E0 — grow/append the +0x24 S413Note vector: when count == capacity,
 // allocate cap*2 records, copy the live ones, free the old array and double the
 // capacity; then write the six distinct arguments into a record and count++.
@@ -3275,6 +3294,33 @@ bool S413AI::F_419E80_419E80(S4199Rec* r)
     return true;
 }
 
+// Insert a record at the ring's head.
+MATCH_FUNC(0x419EB0)
+bool S413AI::F_419EB0(S4199Rec* r)
+{
+    r->prev_2c = &ring_60;
+    r->next_30 = ring_60.next_30;
+    r->next_30->prev_2c = r;
+    ring_60.next_30 = r;
+    nring_94++;
+    return true;
+}
+
+// Unlink and return the head record (0 when the ring is empty).
+MATCH_FUNC(0x419EE0)
+S4199Rec* S413AI::F_419EE0()
+{
+    S4199Rec* p = ring_60.next_30;
+    if (p == &ring_60)
+        return 0;
+    p->next_30->prev_2c = p->prev_2c;
+    p->prev_2c->next_30 = p->next_30;
+    p->prev_2c = p;
+    p->next_30 = p;
+    nring_94--;
+    return p;
+}
+
 // 0x419F20 — clear the event ring: walk sentinel.prev_2c to the sentinel freeing
 // every node through its stored +0x2C link, then reset the head/tail links and count.
 MATCH_FUNC(0x419F20)
@@ -3290,6 +3336,17 @@ void S413AI::F_419F20_419F20()
     ring_60.prev_2c = sent;
     ring_60.next_30 = sent;
     nring_94 = 0;
+}
+
+// 0x419F60 — the +0x0C value of the first order record (+0x18, +0x10 count)
+// that has one and belongs to this unit; -1 when none.
+MATCH_FUNC(0x419F60)
+int S413AI::F_419F60()
+{
+    for (int i = 0; i < num_10; i++)
+        if (list_18[i].id_c >= 0 && list_18[i].f_0 == unit_04->id_04)
+            return list_18[i].id_c;
+    return -1;
 }
 
 MATCH_FUNC(0x5A4790)

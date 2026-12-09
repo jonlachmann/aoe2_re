@@ -165,6 +165,10 @@ extern "C" char* __cdecl Mbsninc_5FD7A5(const char* p, unsigned int n);
 extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
 extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
 extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
+extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
+extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
+extern char s_10_653700[];                                  // "10"
+#include "ui/C_pnl_txt.hpp"
 
 // 0x4B46C0 — set the input panel up: the pnl_txt setup 0x4BA310 (a1..a14, the
 // line count is 0 in mode 7, else maxlen), then record the a15 flag and mode,
@@ -210,6 +214,195 @@ int C_pnl_inp::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int 
     field_1ce = maxlen;
     M_4B5690();
     return 1;
+}
+
+// 0x4B4820 — focus (slot +0xD0): base focus, then restart the caret blink.
+MATCH_FUNC(0x4B4820)
+void C_pnl_inp::Focus_4B4820(int on)
+{
+    Focus_4A1E20(on);
+    if (field_78)
+    {
+        field_1b4 = 1;
+        field_1b0 = timeGetTime();
+    }
+}
+
+// 0x4B4850 — tick: toggle the caret every +0x1AC ms while focused, then the
+// base hold-repeat tick 0x4A1160.
+MATCH_FUNC(0x4B4850)
+int C_pnl_inp::Tick_4B4850()
+{
+    if (field_78)
+    {
+        if (timeGetTime() - field_1b0 >= field_1ac)
+        {
+            field_1b4 = field_1b4 == 0;
+            slot_08(1);
+            field_1b0 = timeGetTime();
+        }
+    }
+    return M_4A1160();
+}
+
+// 0x4B48B0 — char input (slot +0x5C): ignore control characters; insert the
+// character `count` times (at least once), filtered per input mode: 8 = two
+// digits or "10", 1..3 = numbers (sign unless 3, a '.' only in mode 1), 4/5 =
+// file names (a single '.' in mode 4), 6 = paths (':' as the second char).
+// A refused character plays the "full" sound (else MessageBeep).
+MATCH_FUNC(0x4B48B0)
+int C_pnl_inp::Char_4B48B0(int ch, short count)
+{
+    if (ch == 8 || ch == 9 || ch == 10 || ch == 13 || ch == 27 || ch < 27)
+        return 1;
+    if (count == 0)
+        count = 1;
+    short i = 0;
+    if (count <= 0)
+        return 1;
+    for (;;)
+    {
+        switch (field_1bc)
+        {
+        case 8:
+            if (Mbslen_5FF6C5(M_4BD490()) < 2 && ch >= '0' && ch <= '9')
+                break;
+            if (Mbslen_5FF6C5(M_4BD490()) != 2 || ch != '0')
+                goto reject;
+            if (Mbscmp_5FF55F(s_10_653700, M_4BD490()) != 0)
+                goto reject;
+            break;
+        case 1:
+        case 2:
+        case 3:
+            if (ch >= '0' && ch <= '9')
+                break;
+            if (ch == '-')
+            {
+                if (*field_1c0 != 0 || field_1bc == 3)
+                    goto reject;
+                break;
+            }
+            if (ch != '.')
+                goto reject;
+            if (Mbschr_5FF4EC(field_1c0, ch) == 0 || field_1bc != 1)
+                goto reject;
+            break;
+        case 4:
+        case 5:
+            if (ch == '.')
+            {
+                if (field_1bc != 4 || Mbschr_5FF4EC(field_1c0, ch) != 0)
+                    goto reject;
+                break;
+            }
+            if (ch == '\\' || ch == ':' || ch == '/' || ch == '"' || ch == '*' ||
+                ch == '?' || ch == '>' || ch == '<' || ch == '|')
+                goto reject;
+            break;
+        case 6:
+            if (ch == ':')
+            {
+                if (field_1cc != 1)
+                    goto reject6;
+                break;
+            }
+            if (ch == '/' || ch == '"' || ch == '*' || ch == '?' || ch == '>' ||
+                ch == '<' || ch == '|')
+                goto reject6;
+            break;
+        }
+        if (!InsertChar_4B5210(ch))
+            return 1;
+        i++;
+        if (i >= count)
+            return 1;
+        continue;
+    reject:
+        if (field_1b8)
+        {
+            field_1b8->Play_520A80(1);
+            return 1;
+        }
+        MessageBeep(0xffffffff);
+        return 1;
+    reject6:
+        if (field_1b8)
+        {
+            field_1b8->Play_520A80(1);
+            return 1;
+        }
+        MessageBeep(0xffffffff);
+        return 1;
+    }
+    return 1;
+}
+
+// 0x4B5190 — set text (slot +0x124): copy (or clear) into the current
+// buffer, reset length/caret/view, put the caret at the end unless mode 7,
+// refresh the line view.
+#pragma function(strcpy)
+MATCH_FUNC(0x4B5190)
+void C_pnl_inp::SetText_4B5190(char* text)
+{
+    if (field_1c0)
+    {
+        if (text == 0)
+            *field_1c0 = 0;
+        else
+            strcpy(field_1c0, text);
+        short len = Mbslen_5FF6C5(field_1c0);
+        field_1cc = len;
+        field_1d4 = 0;
+        field_104s = 0;
+        field_106s = 0;
+        if (field_1bc != 7 && len > 0)
+        {
+            field_1d4 = len;
+            field_106s = len;
+        }
+        M_4B5690();
+    }
+}
+#pragma intrinsic(strcpy)
+
+// 0x4B5040 — draw (slot +0x30): pnl_txt draw, then the blinking caret: when
+// focused, blink-on and the caret line visible, measure the line up to the
+// caret (0x4BCBC0, font +0x108) and draw a two-pixel vertical bar in the
+// +0x1A8 colour.
+MATCH_FUNC(0x4B5040)
+void C_pnl_inp::Draw_4B5040()
+{
+    int w;
+    int rect[4];
+    ((C_pnl_txt*)this)->draw_4BC260();
+    if (field_20 && field_70 && field_6c && field_78 && field_1b4
+        && field_104s >= field_100s && field_104s <= field_102s)
+    {
+        slot_10(0);
+        int dc = field_20->GetDC_45FE50(0x653714);
+        if (dc)
+        {
+            int (__stdcall *fn)(void*, int) = g_61C038;
+            int old = fn((void*)dc, (int)&field_108);
+            M_4BCBC0(dc, field_104s - field_100s, field_104s, rect, (int)&w, 0);
+            fn((void*)dc, old);
+            field_20->ReleaseDC_45FEA0(0x653714);
+            if (field_20->Lock_45FD90(0x653714, 1))
+            {
+                int x = rect[0] + w;
+                int y = rect[1];
+                int len = rect[3] - y + 1;
+                if (x < field_98)
+                {
+                    field_20->VLine_461400(x, y, len, field_1a8);
+                    field_20->VLine_461400(x + 1, y, len, field_1a8);
+                }
+                field_20->Unlock_45FE10(0x653714);
+            }
+        }
+        slot_11();
+    }
 }
 
 // 0x4B5210 — insert one character at the caret: refuse (sound or MessageBeep,
@@ -550,6 +743,35 @@ void C_pnl_inp::M_4BBCE0(int a1)
     }
 }
 
+// 0x4BC0B0 — child notify (slot +0xC4): messages from the +0x148 scrollbar
+// scroll the view (codes 0..3 step, 4 jumps to id1); else 0x4A1BE0.
+MATCH_FUNC(0x4BC0B0)
+int C_pnl_inp::Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2)
+{
+    if (field_148 != 0 && who == (C_vt621F6C*)field_148)
+    {
+        switch (code)
+        {
+        case 0:
+            M_4BBF20(3, 0, 1);
+            return 1;
+        case 1:
+            M_4BBF20(2, 0, 1);
+            return 1;
+        case 2:
+            M_4BBF20(5, 0, 1);
+            return 1;
+        case 3:
+            M_4BBF20(4, 0, 1);
+            return 1;
+        case 4:
+            M_4BBF20(1, id1, 0);
+            return 1;
+        }
+    }
+    return Forward_4A1BE0(who, code, id1, id2);
+}
+
 MATCH_FUNC(0x4BD4B0)
 char* C_pnl_inp::M_4BD4B0(int index)
 {
@@ -716,6 +938,10 @@ struct T4BAFB0Player {
 extern "C" int __cdecl Mbscmp_5FF828(const char* a, const char* b);
 extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
 extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
+extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
+extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
+extern char s_10_653700[];                                  // "10"
+#include "ui/C_pnl_txt.hpp"
 extern "C" char* __cdecl Mbsncat_5FD66E(char* dst, const char* src, unsigned int n);
 extern "C" long __cdecl Ftol_5FCA14_inp(float v);
 extern void __cdecl Append_4BAF80(char** out, char* s);
@@ -1107,6 +1333,24 @@ void C_pnl_inp::M_4BD5F0()
     field_fc = 0;
     Hook_4BBD30(1);
     slot_08(1);
+}
+
+// 0x4BD760 — mouse wheel (slot +0x80): scroll the view up/down by one step.
+MATCH_FUNC(0x4BD760)
+int C_pnl_inp::Wheel_4BD760(unsigned msg, unsigned w, int l)
+{
+    short delta = (short)(unsigned short)(w >> 16);
+    if (delta > 0)
+    {
+        M_4BBF20(3, 0, 1);
+        return 1;
+    }
+    if (delta < 0)
+    {
+        M_4BBF20(2, 0, 1);
+        return 1;
+    }
+    return 0;
 }
 
 // 0x4BBC20 — store the first argument at +0x188, the six byte arguments at
@@ -1839,7 +2083,7 @@ void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
 // The unused second _mbslen result is kept as a local (the original calls it).
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4BCBC0)
-void C_pnl_inp::M_4BCBC0(int dc, int a2, short row, void* rect, int a5, int a6)
+void C_pnl_inp::M_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6)
 {
     int mode;
     char* str;

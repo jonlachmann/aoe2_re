@@ -12,3 +12,23 @@ S424BC0* S424BC0::Init_424BC0(int v)
     field_4 = 0;
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x424BE0 — post WM_USER (msg, param) to the window and log it.
+extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* hwnd, unsigned int msg, unsigned int wp, long lp);
+extern void __cdecl sub_4378C0(int a1, ...);
+extern int g_669558;
+typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);
+class S424BE0 {
+public:
+    void* hwnd_0;                 // +0x00
+    void Post_424BE0(int msg, int param);
+};
+MATCH_FUNC(0x424BE0)
+void S424BE0::Post_424BE0(int msg, int param)
+{
+    PostMessageA(hwnd_0, 0x400, msg, param);
+    ((Log4Fn_424BE0)sub_4378C0)(g_669558,
+        "COMM: Send msg to window WM_USER  Msg=%d  Param=%d ", msg, param);
+}
+#endif

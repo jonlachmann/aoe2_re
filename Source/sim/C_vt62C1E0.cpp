@@ -636,6 +636,39 @@ void C_vt62C1E0::Wrap_5B5C50()
             (char*)this + 0x430, (char*)this + 0x19b8);
 }
 
+// 0x5B5C70 — the name string of entry `i` of the world's +0x1F4 table
+// (0x58FF79 gives its string id); 0 without a world or table.
+#include "sim/C_cluster_58F260.hpp"
+MATCH_FUNC(0x5B5C70)
+char* C_vt62C1E0::Title_5B5C70(int i)
+{
+    if (field_41c != 0 && field_41c->obj_1f4 != 0)
+        return slot08_41C900(((C_cluster_58F260*)field_41c->obj_1f4)->M_58FF79((short)i));
+    return 0;
+}
+
+// 0x5B5CB0 — the name string of the current player's +0x74 entry `i`
+// (its +0x0C short is the string id); 0 when out of range.
+struct T5B5CB0Entry {
+    char pad_00[0xc];
+    short name_c;                 // +0x0C
+};
+struct T5B5CB0Player {
+    char pad_00[0x70];
+    int count_70;                 // +0x70
+    T5B5CB0Entry** entries_74;    // +0x74
+};
+MATCH_FUNC(0x5B5CB0)
+char* C_vt62C1E0::Name_5B5CB0(int i)
+{
+    if (field_41c != 0 && field_41c->curr_player_94 != 0) {
+        T5B5CB0Player* p = (T5B5CB0Player*)field_41c->players_4c[field_41c->curr_player_94];
+        if (i < p->count_70 && i > -1 && p->entries_74 != 0)
+            return slot08_41C900(p->entries_74[i]->name_c);
+    }
+    return 0;
+}
+
 // 0x5BAB10 — apply a game-settings block (the caller passes it as an int) to
 // the game object through its setters: the leading scalars and name string,
 // the nine per-player byte/int/byte/byte rows, then the trailing option bytes.
@@ -1086,6 +1119,24 @@ int C_vt62C1E0::M_5BC320()
     return 1;
 }
 #endif
+
+// 0x5BC350 — string 0x47E (current player resigned, +0xA2 == 1) or 0x47F
+// into the shared 0x75FCC4 buffer.
+extern char g_75fcc4[0x100];
+struct T5BC350Player {
+    char pad_00[0xa2];
+    char state_a2;                // +0xA2
+};
+MATCH_FUNC(0x5BC350)
+char* C_vt62C1E0::Title_5BC350()
+{
+    if (((T5BC350Player*)field_41c->players_4c[field_41c->curr_player_94])->state_a2 == 1) {
+        slot09_41C920(0x47e, g_75fcc4, 0x100);
+        return g_75fcc4;
+    }
+    slot09_41C920(0x47f, g_75fcc4, 0x100);
+    return g_75fcc4;
+}
 
 // 0x5BC3A0 — pick a random unused name index for a civ: string
 // 0x111C + 20*civ holds the name count; the +0x1AE5 [civ][20] byte table

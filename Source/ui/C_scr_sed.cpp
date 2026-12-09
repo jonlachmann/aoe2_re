@@ -105,6 +105,27 @@ Sd5061F0* Sd5061F0::D_5061F0(int flags)
     return this;
 }
 
+// 0x506210 — point the map view (+0x908) and the minimap (+0x90C) at the
+// editor world and the current player.
+class T506210Map {
+public:
+    void SetWorld_5D4000(struct T514World* w);
+    void SetPlayer_5D40C0(T41F840Player* p);
+};
+class T506210Mini {
+public:
+    void SetWorld_443D90(struct T514World* w);
+    void SetPlayer_4441C0(T41F840Player* p);
+};
+MATCH_FUNC(0x506210)
+void C_scr_sed::M_506210()
+{
+    ((T506210Map*)field_908)->SetWorld_5D4000(field_eb4);
+    ((T506210Map*)field_908)->SetPlayer_5D40C0(g_6645c4->M_41F840());
+    ((T506210Mini*)field_90c)->SetWorld_443D90(field_eb4);
+    ((T506210Mini*)field_90c)->SetPlayer_4441C0(g_6645c4->M_41F840());
+}
+
 // Scenario object at the editor world's +0x6C.
 #include "ui/S4CGetBulk.hpp"
 #include "ui/C_cluster_4CED80.hpp"
@@ -196,11 +217,11 @@ class TSedTrigList { public: TSedTrig* Get_5C06B0(int i); void Del_5C06D0(int i)
 struct T514World { char pad_00[0x34]; TSedMap* map_34; char pad_38[0x48 - 0x38]; short player_count_48; char pad_4a[2]; class T5E5CF0Player** players_4c; short entry_count_50; char pad_52[0x6c - 0x52]; T514Scn* scn_6c;
                    char pad_70[0x298 - 0x70]; TSedTrigList* trig_298; };
 // 0x506270 — fetch display string `id` into `dst` (`len` bytes); forwards to
-// the stdcall 0x4A2140 body with (id,dst,len), ignoring its success flag.
-WIP_FUNC(0x506270)
+// the panel string lookup 0x4A2140 (thiscall, this passes through).
+MATCH_FUNC(0x506270)
 void C_scr_sed::M_506270(char* dst, int id, int len)
 {
-    sub_4A2140(id, dst, len);
+    Hook_4A2140(id, dst, len);
 }
 
 // Control helpers used by 0x50E2C0 (bodies elsewhere): radio grouping and
@@ -226,6 +247,108 @@ public:
     void Set_523AD0(T516Unit* unit, T5E5CF0Player* p);
     char pad_f8[0x970 - 0xf8];
 };
+
+// 0x506290..0x507100 — control factories: create one control on `parent`
+// into *out through the panel_ez creators, set it up (mode 1, hidden);
+// 0 on failure.
+class T506290Ez {
+public:
+    int M_4A4570(C_vt621F6C* parent, void* out, int text, int x, int y, int w,
+                 int h, int font, int a9, int a10, int a11);
+    int M_4A4830(C_vt621F6C* parent, void* out, const char* text, int x, int y,
+                 int w, int h, int font, int a9, int a10, int a11);
+    int M_4A4CE0(C_vt621F6C* parent, void* out, const char* text, int max,
+                 int a5, int x, int y, int w, int h, int font, int a11,
+                 int a12, int a13);
+    int M_4A5230(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
+                 int font);
+    int M_4A55F0(void* scroll, C_vt621F6C* list, int a3);
+    int CreateButton_4A3DE0(C_vt621F6C* parent, void* out, const char* text,
+                            int text2, int x, int y, int w, int h, int style,
+                            int font, int id);
+};
+class T506290Ctl : public C_vt621F6C {
+public:
+    void M_4A1E50(int a1, short a2);
+    void M_4AF510(int a1, int text2);
+    void M_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
+    void M_4BD5E0();
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x506290)
+int C_scr_sed::M_506290(C_vt621F6C* parent, void* out, int text, int a4)
+{
+    char buf[0x78];
+    Hook_4A2140(text, buf, 0x78);
+    return M_5062E0(parent, out, buf, 0, 0, 0);
+}
+#endif
+
+MATCH_FUNC(0x5062E0)
+int C_scr_sed::M_5062E0(C_vt621F6C* parent, void* out, const char* text,
+                         int a4, int a5, int a6)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->CreateButton_4A3DE0(parent, out, text, a4, 0, 0, 0, 0, 0xa, 1, 0))
+        return 0;
+    if (a5)
+        (*o)->M_4AF510(2, a5);
+    if (a6)
+        (*o)->M_4AF510(3, a6);
+    (*o)->M_4A1E50(1, 0);
+    (*o)->slot_05(0);
+    if (field_320)
+        (*o)->M_4AF930(3, field_328[0], field_328[1], field_328[2],
+                       field_328[3], field_328[4], field_328[5]);
+    return 1;
+}
+
+MATCH_FUNC(0x5063B0)
+int C_scr_sed::M_5063B0(C_vt621F6C* parent, void* out, int text)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->M_4A4570(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->slot_05(0);
+    return 1;
+}
+
+MATCH_FUNC(0x506400)
+int C_scr_sed::M_506400(C_vt621F6C* parent, void* out, const char* text)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->M_4A4830(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->slot_05(0);
+    return 1;
+}
+
+MATCH_FUNC(0x506450)
+int C_scr_sed::M_506450(C_vt621F6C* parent, void* out, const char* text,
+                         int max, int a5, int a6, int a7)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->M_4A4CE0(parent, out, text, max, a5, 0, 0, 0, 0, 0xa, a6, a7, 1))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->slot_05(0);
+    return 1;
+}
+
+// 0x507100 — list factory: create the list, hide and clear it, attach the
+// scroll bar (0x4A55F0, 0x14).
+MATCH_FUNC(0x507100)
+int C_scr_sed::M_507100(C_vt621F6C* parent, void* out, void* scroll)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->M_4A5230(parent, out, 0, 0, 0, 0, 0xa))
+        return 0;
+    (*o)->slot_05(0);
+    (*o)->M_4BD5E0();
+    return ((T506290Ez*)this)->M_4A55F0(scroll, *o, 0x14) != 0;
+}
 
 // Control view used by slot_49: the panel_ez control methods the editor
 // calls on its buttons, labels, edit boxes, drop-downs and lists.
@@ -281,6 +404,441 @@ extern "C" int __cdecl sub_5FD067(const char* s);                // atoi
 extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix); // _itoa
 extern int __cdecl sub_5FCA45();                                  // rand
 #endif
+
+// 0x509000 — pick the editor cursor: a gate-type (0x50, id 0x1B) object
+// selected in the current player's +0x74 table gets cursor 0x15, else the
+// game's default cursor (+0x1E0) as mode 8.
+struct T509000Obj {
+    char pad_00[4];
+    unsigned char type_4;         // +0x04
+    char pad_05[0x16 - 5];
+    short id_16;                  // +0x16
+};
+struct T509000Player {
+    char pad_00[0x74];
+    T509000Obj** objs_74;         // +0x74
+};
+MATCH_FUNC(0x509000)
+void C_scr_sed::M_509000()
+{
+    int t = g_6645c4->field_424;
+    if (t != -1)
+    {
+        T509000Obj* o = ((T509000Player*)field_eb4->players_4c[field_8f8])->objs_74[t];
+        if (o && o->type_4 == 0x50 && o->id_16 == 0x1b)
+        {
+            g_6645c4->slot_004(0x15, 0);
+            return;
+        }
+    }
+    g_6645c4->slot_004(8, g_6645c4->field_1E0);
+}
+
+// 0x509060 — switch the map-generation mode (1..3): hide the old mode's
+// controls, show the new one's (when `show`), mark its button, redraw.
+MATCH_FUNC(0x509060)
+void C_scr_sed::M_509060(int mode, int show)
+{
+    for (int pass = 0; pass < 2; pass++)
+    {
+        int m;
+        int on;
+        if (pass == 0)
+        {
+            m = field_8dc;
+            on = 0;
+        }
+        else
+        {
+            if (!mode)
+                return;
+            if (!show)
+                break;
+            m = mode;
+            on = 1;
+        }
+        switch (m)
+        {
+        case 3:
+            field_96c->slot_05(on);
+            field_970->slot_05(on);
+            field_974->slot_05(on);
+            field_978->slot_05(on);
+            field_97c->slot_05(on);
+            field_980->slot_05(on);
+            if (on)
+                field_914->SetCurrChild_4A1DD0(field_980);
+            break;
+        case 2:
+            field_96c->slot_05(on);
+            field_970->slot_05(on);
+            field_974->slot_05(on);
+            field_978->slot_05(on);
+            field_984->slot_05(on);
+            field_988->slot_05(on);
+            break;
+        case 1:
+            field_96c->slot_05(on);
+            field_970->slot_05(on);
+            field_964->slot_05(on);
+            field_968->slot_05(on);
+            break;
+        }
+    }
+    field_8dc = mode;
+    field_948[mode - 1]->M_4AF870();
+    field_914->slot_08(1);
+}
+
+// 0x5091B0 — switch the "units" tab sub-mode (3..5): hide the old mode's
+// controls, show the new one's (when `show`), mark its button, redraw.
+MATCH_FUNC(0x5091B0)
+void C_scr_sed::M_5091B0(int mode, int show)
+{
+    for (int pass = 0; pass < 2; pass++)
+    {
+        int m;
+        int on;
+        int i;
+        if (pass == 0)
+        {
+            m = field_8e0;
+            on = 0;
+        }
+        else
+        {
+            if (!mode)
+                return;
+            if (!show)
+                break;
+            m = mode;
+            on = 1;
+        }
+        switch (m)
+        {
+        case 5:
+            for (i = 0; i < 3; i++)
+                (&field_b48)[i]->slot_05(on);
+            for (i = 0; i < 2; i++)
+            {
+                field_b54[i]->slot_05(on);
+                (&field_b68)[i]->slot_05(on);
+            }
+            field_90c->slot_05(on);
+            field_b60->slot_05(on);
+            field_b70->slot_05(on);
+            field_b74->slot_05(on);
+            field_b7c->slot_05(on);
+            field_b80->slot_05(on);
+            field_b84->slot_05(on);
+            if (on == 1)
+                field_914->SetCurrChild_4A1DD0(field_b80);
+            break;
+        case 4:
+            field_bb8->slot_05(on);
+            field_bbc->slot_05(on);
+            break;
+        case 3:
+            field_bb0->slot_05(on);
+            field_bb4->slot_05(on);
+            break;
+        }
+    }
+    field_8e0 = mode;
+    field_b9c[mode - 1]->M_4AF870();
+    field_908->slot_08(2);
+    field_914->slot_08(1);
+}
+
+// 0x509320 — brush size button i (1..5): mark it and set the game's brush
+// size 1/3/5/7/9 (2 otherwise).
+MATCH_FUNC(0x509320)
+void C_scr_sed::M_509320(int i)
+{
+    if (i)
+    {
+        field_8e4 = i;
+        field_998[i - 1]->M_4AF870();
+        int sz;
+        switch (field_8e4)
+        {
+        case 1:
+            sz = 1;
+            break;
+        case 2:
+            sz = 3;
+            break;
+        case 3:
+            sz = 5;
+            break;
+        case 4:
+            sz = 7;
+            break;
+        case 5:
+            sz = 9;
+            break;
+        default:
+            sz = 2;
+        }
+        g_6645c4->field_42E = sz;
+    }
+}
+
+// 0x509930 — select terrain v: store it in the game (+0x42A) and select its
+// line in the +0x9F0 list.
+MATCH_FUNC(0x509930)
+void C_scr_sed::M_509930(short v)
+{
+    g_6645c4->field_42A = v;
+    field_9f0->Hook_4B60B0(1, field_9f0->M_4BD400(v), 1);
+}
+
+// 0x509970 — select elevation line v: store it in the game (+0x42C), select
+// it in the +0x9F0 list.
+MATCH_FUNC(0x509970)
+void C_scr_sed::M_509970(int v)
+{
+    g_6645c4->field_42C = v;
+    field_9f0->Hook_4B60B0(1, v, 1);
+}
+
+// 0x509F50 — forward (player, v) to the scenario's 0x4CE590 setter.
+class T509F50Scn {
+public:
+    void M_4CE590(int player, int v);
+};
+MATCH_FUNC(0x509F50)
+void C_scr_sed::M_509F50(short player, int v)
+{
+    ((T509F50Scn*)field_eb4->scn_6c)->M_4CE590(player, v);
+}
+
+// 0x509F70 — switch the edited player: keep the view position (+0x168..)
+// of the old current player, make `player` current (game slot +0x14), give
+// it that view, point the map views at it, select it in +0xAA4 and rebuild
+// the unit list.
+class T509F70Game {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08();
+    virtual void s0c(); virtual void s10();
+    virtual void SetPlayer_14(int player);
+};
+class T509F70Player {
+public:
+    char pad_00[0x168];
+    float x_168;                  // +0x168
+    float y_16c;                  // +0x16C
+    short a_170;                  // +0x170
+    short b_172;                  // +0x172
+    void SetPos_4ACA30(float x, float y, int force);
+    void Set_4ACA10(short a, short b);
+};
+MATCH_FUNC(0x509F70)
+void C_scr_sed::M_509F70(int player)
+{
+    T509F70Player* p = (T509F70Player*)g_6645c4->M_41F840();
+    float x = p->x_168;
+    float y = p->y_16c;
+    short a = p->a_170;
+    short b = p->b_172;
+    ((T509F70Game*)g_6645c4)->SetPlayer_14(player);
+    field_8f8 = player;
+    T509F70Player* np = (T509F70Player*)g_6645c4->M_41F840();
+    np->SetPos_4ACA30(x, y, 0);
+    np->Set_4ACA10(a, b);
+    ((T506210Map*)field_908)->SetPlayer_5D40C0((T41F840Player*)np);
+    ((T506210Mini*)field_90c)->SetPlayer_4441C0((T41F840Player*)np);
+    field_aa4->M_4B2730((short)player);
+    field_ad0->M_4BD5E0();
+    if (field_ad8)
+    {
+        sub_5F90B0(field_ad8);
+        field_ad8 = 0;
+    }
+    if (np)
+        M_5152D0();
+}
+
+// 0x50A060 — pick unit record `sel` of the +0xAD8 table as the brush unit
+// (game +0x424) with a random frame (+0x426) of its master's frame count;
+// -1 clears it. Selects the line in +0xAD0.
+// WIP: record load SIB order [esi+eax] (ours [eax+esi]); the master pointer
+// stays in ecx with a `mov edx,ecx` copy and +0x60 is compared in memory
+// (ours loads it into di once); rand()*n operand order. Tried (sel + tbl),
+// n * rand(), re-reading u->master_18.
+struct T50A060Master {
+    char pad_00[0x5e];
+    short frames_5e;              // +0x5E
+    short frames_60;              // +0x60
+    char pad_62[0x70 - 0x62];
+    unsigned char flags_70;       // +0x70
+};
+struct T50A060Unit { char pad_00[0x18]; T50A060Master* master_18; };
+struct T50A060Player { char pad_00[0x70]; int count_70; T50A060Unit** units_74; };
+struct T50A060World {
+    char pad_00[0x4c];
+    T50A060Player** players_4c;   // +0x4C
+    char pad_50[0x94 - 0x50];
+    short cur_94;                 // +0x94
+};
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x50A060)
+void C_scr_sed::M_50A060(short sel)
+{
+    if (sel == -1)
+    {
+        C_vt62C1E0* g = g_6645c4;
+        g->field_424 = sel;
+        g->field_428 = 0;
+        g->field_426 = 0;
+    }
+    else
+    {
+        short v = 0;
+        short id = (sel + field_ad8)->id_64;
+        if (id >= 0)
+        {
+            T50A060World* w = (T50A060World*)field_eb4;
+            T50A060Player* p = w->players_4c[w->cur_94];
+            if (id < p->count_70)
+            {
+                T50A060Unit* u = p->units_74[id];
+                if (u && u->master_18 && (u->master_18->flags_70 & 4))
+                {
+                    T50A060Master* m = u->master_18;
+                    short n;
+                    if (m->frames_60 == 1)
+                    {
+                        n = m->frames_5e;
+                        v = n * sub_5FCA45() / 0x7fff;
+                        if (v >= n)
+                            v = n - 1;
+                    }
+                    else
+                    {
+                        n = m->frames_60;
+                        v = n * sub_5FCA45() / 0x7fff;
+                        if (v >= n)
+                            v = n - 1;
+                    }
+                }
+            }
+        }
+        C_vt62C1E0* g = g_6645c4;
+        g->field_428 = 0;
+        g->field_424 = (sel + field_ad8)->id_64;
+        g->field_426 = v;
+    }
+    field_ad0->Hook_4B60B0(1, sel, 1);
+}
+#endif
+
+extern unsigned (__cdecl *g_61C3C8)();   // timeGetTime
+// 0x50A190 — show/hide the +0xBC0 edit box, redraw the editor panel.
+MATCH_FUNC(0x50A190)
+void C_scr_sed::M_50A190(int a1, int on)
+{
+    field_bc0->slot_05(on);
+    field_914->slot_08(1);
+}
+
+// 0x50A1C0 — slot +0x50 (resize): base resize, re-layout (0x511830), base
+// resize again.
+MATCH_FUNC(0x50A1C0)
+int C_scr_sed::Resize_50A1C0(int w, int h)
+{
+    Resize_4A11F0(w, h);
+    M_511830();
+    Resize_4A11F0(w, h);
+    return 0;
+}
+
+// 0x50A1F0 — slot +0x4C (tick): in the editor (mode 7) follow the current
+// player's +0x1A4 object, periodically redraw +0x908/+0x90C; base tick.
+MATCH_FUNC(0x50A1F0)
+int C_scr_sed::Tick_50A1F0()
+{
+    if (g_6645c4->field_1D8 == 7)
+    {
+        int obj = g_6645c4->M_41F840()->field_1a4;
+        if (obj != (int)field_b24)
+        {
+            field_b24 = (struct TSed515120*)obj;
+            M_515120();
+            M_515F00();
+        }
+        unsigned now = g_61C3C8();
+        if (field_ebc - now >= field_eb8 && !g_66EA48.Get_47DA00())
+        {
+            field_908->slot_08(1);
+            if (field_ec4 - now >= field_ec0)
+            {
+                field_90c->slot_08(1);
+                field_ec4 = now;
+            }
+        }
+    }
+    return M_4A1160();
+}
+
+// 0x50A2A0 — mouse move: show the help string of the active child under the
+// cursor (editor screen children first, then the +0x914 panel's) in +0x910.
+class T50A2A0Panel : public C_vt621F6C {
+public:
+    int GetId_4A21A0();
+};
+class T50A2A0Txt : public C_vt621F6C {
+public:
+    void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
+};
+MATCH_FUNC(0x50A2A0)
+int C_scr_sed::Mouse_50A2A0(int x, int y, int a3, int a4)
+{
+    int found = 0;
+    field_910->slot_05(0);
+    T4A2280Node* n = field_58;
+    if (n)
+    {
+        for (; n; n = n->field_8)
+        {
+            if (n->field_0->field_6c == 1 && n->field_0->slot_51(x, y) == 1)
+            {
+                int id = ((T50A2A0Panel*)n->field_0)->GetId_4A21A0();
+                if (id >= 0)
+                {
+                    char* text = GetString_4A2180(id);
+                    if (text)
+                    {
+                        found = 1;
+                        ((T50A2A0Txt*)field_910)->M_4B6C60(0, text, 0xff, 0, 0, 0, 0, -1, 0, -1);
+                        field_910->slot_05(1);
+                    }
+                }
+            }
+        }
+        if (found == 1)
+            goto done;
+    }
+    for (n = field_914->field_58; n; n = n->field_8)
+    {
+        if (n->field_0->field_6c == 1 && n->field_0->slot_51(x, y) == 1)
+        {
+            int id = ((T50A2A0Panel*)n->field_0)->GetId_4A21A0();
+            if (id >= 0)
+            {
+                char* text = GetString_4A2180(id);
+                if (text)
+                {
+                    ((T50A2A0Txt*)field_910)->M_4B6C60(0, text, 0xff, 0, 0, 0, 0, -1, 0, -1);
+                    field_910->slot_05(1);
+                }
+            }
+        }
+    }
+done:
+    field_910->slot_08(2);
+    return M_4A6570(x, y, a3, a4);
+}
 
 // 0x50A8A0 — child notify of the editor screen (vtable +0xC4): map-view picks
 // (codes 0x10, 0x11, 0x19, 0x1A, 0), the tab buttons, then the controls of the
@@ -1488,6 +2046,106 @@ done:
 #endif
 }
 
+// 0x50D610 — reset the current player's view state (0x4AD800, 0x4ADF40).
+class T50D610Player {
+public:
+    void M_4AD800();
+    void M_4ADF40();
+};
+MATCH_FUNC(0x50D610)
+void C_scr_sed::M_50D610()
+{
+    ((T50D610Player*)g_6645c4->M_41F840())->M_4AD800();
+    ((T50D610Player*)g_6645c4->M_41F840())->M_4ADF40();
+}
+
+// 0x50D640 — open the 0x824-byte dialog (ctor 0x44D1B0 on this screen);
+// one that failed to build (+0xDC) is deleted again: returns 0, else 1.
+class T50D640Dlg {
+public:
+    T50D640Dlg(C_scr_sed* parent);    // 0x44D1B0
+    virtual void Delete_00(int flags);
+    char pad_04[0xdc - 4];
+    int field_dc;                     // +0xDC error
+    char pad_e0[0x824 - 0xe0];
+};
+MATCH_FUNC(0x50D640)
+int C_scr_sed::M_50D640()
+{
+    T50D640Dlg* d = new T50D640Dlg(this);
+    if (d && d->field_dc)
+    {
+        d->Delete_00(1);
+        return 0;
+    }
+    return 1;
+}
+
+// 0x50D6D0 — "new scenario": with unsaved changes ask through the
+// "NewSaveDialog", else start the new scenario directly.
+MATCH_FUNC(0x50D6D0)
+void C_scr_sed::New_50D6D0()
+{
+    if (Modified_514400())
+        M_4A6040(0x2447, "NewSaveDialog", 0x1c2, 0x64);
+    else
+        g_6645c4->M_5BA080(0, 0);
+}
+
+// 0x50DB40 — store player's diplomacy row (ally / neutral / enemy toggles
+// -> 0/1/3) and the allied-victory check into the scenario and the player.
+class T50DB40Scn {
+public:
+    void SetDip_5C14A0(int player, int other, int state);
+    int GetDip_5C14E0(int player, int other);
+    void SetAllied_5C1610(int player, int v);
+    int GetAllied_5C1A20(int player);
+};
+class T50DB40Player {
+public:
+    void SetAllied_4AD420(int v);
+};
+MATCH_FUNC(0x50DB40)
+void C_scr_sed::M_50DB40(int player)
+{
+    if (player >= 0)
+    {
+        for (int i = 0; i < 8; i++)
+        {
+            if (SEDCTL(field_ccc[i][0])->Get_4AF9F0() == 1)
+                ((T50DB40Scn*)field_eb4->scn_6c)->SetDip_5C14A0(player, i, 0);
+            else if (SEDCTL(field_ccc[i][1])->Get_4AF9F0() == 1)
+                ((T50DB40Scn*)field_eb4->scn_6c)->SetDip_5C14A0(player, i, 1);
+            else if (SEDCTL(field_ccc[i][2])->Get_4AF9F0() == 1)
+                ((T50DB40Scn*)field_eb4->scn_6c)->SetDip_5C14A0(player, i, 3);
+        }
+        int v = SEDCTL(field_d2c[player])->Get_4AF9F0();
+        ((T50DB40Scn*)field_eb4->scn_6c)->SetAllied_5C1610(player, v);
+        ((T50DB40Player*)field_eb4->players_4c[player + 1])->SetAllied_4AD420(v);
+    }
+}
+
+// 0x50DC00 — show player's diplomacy row and allied-victory check.
+MATCH_FUNC(0x50DC00)
+void C_scr_sed::M_50DC00(int player)
+{
+    if (player >= 0)
+    {
+        for (int i = 0; i < 8; i++)
+        {
+            int d = ((T50DB40Scn*)field_eb4->scn_6c)->GetDip_5C14E0(player, i);
+            if (d == 0)
+                SEDCTL(field_ccc[i][0])->M_4AF870();
+            else if (d == 1)
+                SEDCTL(field_ccc[i][1])->M_4AF870();
+            else if (d == 3)
+                SEDCTL(field_ccc[i][2])->M_4AF870();
+            SEDCTL(field_d2c[i])->SetState_F4(0);
+        }
+        SEDCTL(field_d2c[player])->SetState_F4(((T50DB40Scn*)field_eb4->scn_6c)->GetAllied_5C1A20(player));
+    }
+}
+
 // 0x50E2C0 — build every editor control (map, terrain, players, units,
 // diplomacy, victory, triggers ... tabs) on the +0x914 child panel, set their
 // help texts and radio groups, the tab rings and the unit-button shapes; any
@@ -2497,6 +3155,43 @@ void C_scr_sed::M_513790()
     field_e44->M_4B2810(field_8f8);
 }
 
+// 0x513970 / 0x513A00 — check / toggle button factories (0x4A4010 /
+// 0x4A4270, font 1): mode 1, hidden, bevel colours when enabled.
+class T513970Ez {
+public:
+    int M_4A4010(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
+                 int font, int id);
+    int M_4A4270(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
+                 int font, int id);
+};
+MATCH_FUNC(0x513970)
+int C_scr_sed::M_513970(C_vt621F6C* parent, void* out)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T513970Ez*)this)->M_4A4010(parent, out, 0, 0, 0, 0, 1, 0))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->slot_05(0);
+    if (field_320)
+        (*o)->M_4AF930(3, field_328[0], field_328[1], field_328[2],
+                       field_328[3], field_328[4], field_328[5]);
+    return 1;
+}
+
+MATCH_FUNC(0x513A00)
+int C_scr_sed::M_513A00(C_vt621F6C* parent, void* out)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T513970Ez*)this)->M_4A4270(parent, out, 0, 0, 0, 0, 1, 0))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->slot_05(0);
+    if (field_320)
+        (*o)->M_4AF930(3, field_328[0], field_328[1], field_328[2],
+                       field_328[3], field_328[4], field_328[5]);
+    return 1;
+}
+
 // 0x513A90 — (re)build the editor's world: create it if missing, fill the
 // 0x8D0-byte setup block (8 players, default names 0x2865.., cycling civs)
 // for world slot +0xEC, then set every player's civ/age (from the scenario
@@ -2620,6 +3315,26 @@ int C_scr_sed::Setup_513A90(int load, int unused, int mode, int w, int h, int pr
 #endif
 }
 
+// 0x513DB0 — "open scenario": with unsaved changes ask through the
+// "OpenSaveDialog", else build the open dialog (0x800 bytes, ctor 0x51BB40)
+// and show "Scenario Editor Open".
+class T513DB0Open {
+public:
+    T513DB0Open();                // 0x51BB40
+    char pad_00[0x800];
+};
+MATCH_FUNC(0x513DB0)
+void C_scr_sed::Open_513DB0()
+{
+    if (Modified_514400())
+    {
+        M_4A6040(0x2447, "OpenSaveDialog", 0x1c2, 0x64);
+        return;
+    }
+    new T513DB0Open;
+    g_66EA48.M_49F770("Scenario Editor Open", 0);
+}
+
 // 0x513E50 — leave the editor: store the edited player, ask to save when
 // dirty, else reopen the editor screen (or fall back to the main menu).
 MATCH_FUNC(0x513E50)
@@ -2639,6 +3354,41 @@ void C_scr_sed::Quit_513E50()
         return;
     }
     g_66EA48.M_49F960("Scenario Editor Screen");
+}
+
+// 0x514260 — the scenario file name; an empty one becomes "default%d.scn".
+class T514260Game {
+public:
+    int M_409A10();
+};
+class T514260Scn {
+public:
+    char* Name_4CE680();
+    void SetName_4CE380(char* name);
+};
+#ifndef MATCHED_NATIVE
+typedef int (__cdecl *Sprintf1_514260)(char* dst, const char* fmt, int a);
+MATCH_FUNC(0x514260)
+char* C_scr_sed::Name_514260()
+{
+    char buf[0x104];
+    char* n = ((T514260Scn*)field_eb4->scn_6c)->Name_4CE680();
+    if (!n || !*n)
+    {
+        ((Sprintf1_514260)sub_5FCE14)(buf, "default%d.scn",
+                                      ((T514260Game*)g_6645c4)->M_409A10());
+        ((T514260Scn*)field_eb4->scn_6c)->SetName_4CE380(buf);
+    }
+    return ((T514260Scn*)field_eb4->scn_6c)->Name_4CE680();
+}
+#endif
+
+// 0x5142D0 — make sure the scenario has a name, then 0x513EE0(0, 0).
+MATCH_FUNC(0x5142D0)
+void C_scr_sed::M_5142D0()
+{
+    Name_514260();
+    M_513EE0(0, 0);
 }
 
 // 0x514450 — show/hide the map-setup controls; on show with the +0xA28
@@ -3288,4 +4038,425 @@ void C_scr_sed::M_5168A0()
     for (i = 0; i < 24; i++)
         field_de4->M_4B2940(i + 0x2936, i);
     field_de4->M_4B2810(0);
+}
+
+// 0x5168E0 — fill the +0xDDC drop-down with the 20 condition names
+// (0x2904..) and select the first.
+MATCH_FUNC(0x5168E0)
+void C_scr_sed::M_5168E0()
+{
+    int i;
+    field_ddc->M_4B2AD0();
+    for (i = 0; i < 20; i++)
+        field_ddc->M_4B2940(i + 0x2904, i);
+    field_ddc->M_4B2810(0);
+}
+
+// 0x516DB0 / 0x516E20 — show trigger c's condition (effect) b in the editor
+// controls and select a in the +0xDDC (+0xDE4) drop-down; 0 without the
+// trigger list or the trigger.
+static inline T514World* W516DB0() { return (T514World*)g_6645c4->field_41c; }
+MATCH_FUNC(0x516DB0)
+int C_scr_sed::M_516DB0(int a, int b, int c)
+{
+    M_516920();
+    if (!W516DB0()->trig_298)
+        return 0;
+    TSedTrig* t = W516DB0()->trig_298->Get_5C06B0(c);
+    if (!t)
+        return 0;
+    TSedTrig* e = t->Cond_5BF6B0(b);
+    if (e)
+    {
+        M_516EA0(e);
+        field_ddc->M_4B28B0(a);
+    }
+    return 1;
+}
+
+MATCH_FUNC(0x516E20)
+int C_scr_sed::M_516E20(int a, int b, int c)
+{
+    M_516920();
+    if (!W516DB0()->trig_298)
+        return 0;
+    TSedTrig* t = W516DB0()->trig_298->Get_5C06B0(c);
+    if (!t)
+        return 0;
+    TSedTrig* e = t->Eff_5BF970(b);
+    if (e)
+    {
+        M_517440(e);
+        field_de4->M_4B28B0(a);
+        t->Count_460650();
+        t->Count_460650();
+    }
+    return 1;
+}
+
+// 0x518110 — add a trigger named "<Trigger> <n>" (string 0x29EF); returns
+// its index, -1 without the trigger list.
+class T518110Trig {
+public:
+    void SetName_5BFAF0(char* name);
+    void M_5BFB10(int v);
+    void M_5BFB20(int v);
+    void M_5BFB30(char* text, int v);
+    void M_5BFB50(int v);
+    void M_5BFBA0(int v);
+};
+class T518110Trigs {
+public:
+    T518110Trig* Add_5C05B0();
+    int Count_5C05A0();
+    T518110Trig* Get_5C06B0(int i);
+};
+static inline T514World* W518110() { return (T514World*)g_6645c4->field_41c; }
+#ifndef MATCHED_NATIVE
+typedef int (__cdecl *Sprintf2_518110)(char* dst, const char* fmt, char* a, char* b);
+MATCH_FUNC(0x518110)
+int C_scr_sed::M_518110()
+{
+    char num[16];
+    char fmt[128];
+    char name[256];
+    if (!W518110()->trig_298)
+        return -1;
+    T518110Trig* t = ((T518110Trigs*)W518110()->trig_298)->Add_5C05B0();
+    int n = ((T518110Trigs*)W518110()->trig_298)->Count_5C05A0() - 1;
+    Hook_4A2140(0x29ef, fmt, 0x80);
+    sub_6087FE(n, num, 10);
+    ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
+    t->SetName_5BFAF0(name);
+    return n;
+}
+
+// 0x518850 — store the trigger controls into trigger t (name, description
+// edit boxes, state/loop/objective toggles); 0 without the trigger.
+MATCH_FUNC(0x518850)
+int C_scr_sed::M_518850(int t)
+{
+    if (!W518110()->trig_298)
+        return 0;
+    T518110Trig* tr = ((T518110Trigs*)W518110()->trig_298)->Get_5C06B0(t);
+    if (!tr)
+        return 0;
+    tr->M_5BFB30(SEDCTL(field_d98)->Get_4B32E0(), sub_5FD067(SEDCTL(field_da0)->Get_4B32E0()));
+    tr->SetName_5BFAF0(SEDCTL(field_da8)->Get_4B32E0());
+    tr->M_5BFB20(sub_5FD067(SEDCTL(field_dc4)->Get_4B32E0()));
+    if (!SEDCTL(field_db0[0])->Get_4AF9F0())
+        tr->M_5BFB50(0);
+    else
+        tr->M_5BFB50(1);
+    if (!SEDCTL(field_dbc[0])->Get_4AF9F0())
+        tr->M_5BFBA0(0);
+    else
+        tr->M_5BFBA0(1);
+    if (!SEDCTL(field_dd0[0])->Get_4AF9F0())
+        tr->M_5BFB10(0);
+    else
+        tr->M_5BFB10(1);
+    return 1;
+}
+#endif
+
+// 0x518730 — delete line sel (condition or effect) of trigger t and refresh
+// the +0xD6C list around it; 0 on a bad trigger/line.
+// WIP: the original pushes the `sel > 0 ? sel - 1 : 0` / `sel > nc ? sel - 1
+// : nc` index in each arm (dec ebx; push ebx | push 0) before loading +0xD6C;
+// ours computes it into eax (lea/xor). if/else with two calls is not merged;
+// that variant also swaps this/tr (esi/edi).
+class T518730Trig {
+public:
+    int Count_460650();           // condition count
+    int Count_5BF820();           // effect count
+    unsigned char DelCond_5BF6D0(int i);
+    unsigned char DelEff_5BF990(int i);
+    int MoveCond_5BF790(int from, int to);
+    int MoveEff_5BFA60(int from, int to);
+};
+class T518730Trigs {
+public:
+    int Count_5C05A0();
+    T518730Trig* Get_5C06B0(int i);
+};
+WIP_FUNC(0x518730)
+int C_scr_sed::M_518730(int t, int sel)
+{
+    if (!W518110()->trig_298)
+        return 0;
+    if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
+    {
+        T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
+        if (!tr)
+            return 0;
+        if (sel < 0)
+            return 0;
+        int nc = tr->Count_460650();
+        tr->Count_5BF820();
+        int v = SEDCTL(field_d6c)->M_4BD5B0(sel);
+        if (v < 0)
+            return 0;
+        if (sel <= nc - 1)
+        {
+            if (tr->DelCond_5BF6D0(v) == 1)
+            {
+                M_5181C0(t, 2, SEDCTL(field_d6c)->M_4BD5B0(sel > 0 ? --sel : 0));
+                return 1;
+            }
+        }
+        else if (tr->DelEff_5BF990(v) == 1)
+        {
+            M_5181C0(t, 1, SEDCTL(field_d6c)->M_4BD5B0(sel > nc ? --sel : nc));
+        }
+    }
+    return 1;
+}
+
+// 0x519230 — show line sel (condition or effect) of trigger t in the editor
+// controls; a pending area pick (+0x8D4 == 3) is stored first.
+MATCH_FUNC(0x519230)
+int C_scr_sed::M_519230(int t, int sel)
+{
+    int x0, y0, x1, y1;
+    if (!W518110()->trig_298)
+        return 0;
+    T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
+    if (!tr)
+        return 0;
+    if (sel < 0)
+        return 0;
+    if (field_8d4 == 3)
+    {
+        SEDCTL(field_908)->GetRect_5D4190(&x0, &y0, &x1, &y1, 1);
+        field_81c = x0;
+        field_820 = y0;
+        field_824 = x1;
+        field_828 = y1;
+        field_8d4 = 0;
+    }
+    int nc = tr->Count_460650();
+    int ne = tr->Count_5BF820();
+    int v = SEDCTL(field_d6c)->M_4BD5B0(sel);
+    if (v < 0)
+        return 0;
+    if (ne + nc <= 0)
+        return 0;
+    if (sel < nc)
+        M_518950(((TSedTrig*)tr)->Cond_5BF6B0(v));
+    else
+        M_518C20(((TSedTrig*)tr)->Eff_5BF970(v));
+    return 1;
+}
+
+// 0x519380 — clear the picked units (+0x838[25] = -1, count 0).
+MATCH_FUNC(0x519380)
+void C_scr_sed::M_519380()
+{
+    for (int i = 0; i < 25; i++)
+        field_838[i] = -1;
+    field_834 = 0;
+}
+
+// 0x5193A0 / 0x519420 — fill the +0xD90 (+0xE44) player drop-down: optional
+// "none" (0x2776), one line per player of the +0xA2C count (0x2865..), then
+// select the current player.
+MATCH_FUNC(0x5193A0)
+void C_scr_sed::M_5193A0(int none)
+{
+    field_d90->M_4B2AD0();
+    if (none == 1)
+        field_d90->M_4B2940(0x2776, 0);
+    int n = field_a2c->M_4B29F0() + 1;
+    for (int i = 0; i < n; i++)
+        field_d90->M_4B2940(i + 0x2865, i + 1);
+    field_d90->M_4B2810(field_8f8);
+}
+
+MATCH_FUNC(0x519420)
+void C_scr_sed::M_519420(int none)
+{
+    field_e44->M_4B2AD0();
+    if (none == 1)
+        field_e44->M_4B2940(0x2776, 0);
+    int n = field_a2c->M_4B29F0() + 1;
+    for (int i = 0; i < n; i++)
+        field_e44->M_4B2940(i + 0x2865, i + 1);
+    field_e44->M_4B2810(field_8f8);
+}
+
+// 0x5194A0 / 0x5195E0 — move the selected condition/effect line of the
+// selected trigger up (down) one place and refresh the list.
+MATCH_FUNC(0x5194A0)
+int C_scr_sed::M_5194A0()
+{
+    int t;
+    if (!W518110()->trig_298)
+        return 0;
+    if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
+    {
+        t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->M_4BD3E0());
+        T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
+        if (!tr)
+            return 0;
+        int sel = field_d6c->M_4BD3E0();
+        if (sel < 0)
+            return 0;
+        int nc = tr->Count_460650();
+        if (tr->Count_5BF820() + nc <= 0)
+            return 0;
+        if (sel <= nc - 1)
+        {
+            if (sel == 0)
+                return 1;
+            if (!tr->MoveCond_5BF790(sel, sel - 1))
+                return 0;
+        }
+        else
+        {
+            int e = sel - nc;
+            if (e == 0)
+                return 1;
+            if (!tr->MoveEff_5BFA60(e, e - 1))
+                return 0;
+        }
+        sel--;
+        M_5181C0(t, sel, -1);
+        field_d6c->M_4BCEB0(sel);
+        field_8a8 = field_d6c->M_4BD3E0();
+        field_d6c->slot_08(2);
+    }
+    return 1;
+}
+
+// WIP (0x5195E0): only esi/edi swapped - original sel=esi, this=edi; ours
+// the reverse (tried inlining e, permute.py).
+WIP_FUNC(0x5195E0)
+int C_scr_sed::M_5195E0()
+{
+    int t;
+    if (!W518110()->trig_298)
+        return 0;
+    if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
+    {
+        t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->M_4BD3E0());
+        T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
+        if (!tr)
+            return 0;
+        int sel = field_d6c->M_4BD3E0();
+        if (sel < 0)
+            return 0;
+        int nc = tr->Count_460650();
+        int ne = tr->Count_5BF820();
+        if (ne + nc <= 0)
+            return 0;
+        if (sel <= nc - 1)
+        {
+            if (sel == nc - 1)
+                return 1;
+            if (!tr->MoveCond_5BF790(sel, sel + 1))
+                return 0;
+        }
+        else
+        {
+            if (sel - nc == ne - 1)
+                return 1;
+            if (!tr->MoveEff_5BFA60(sel - nc, sel - nc + 1))
+                return 0;
+        }
+        sel++;
+        M_5181C0(t, sel, -1);
+        field_d6c->M_4BCEB0(sel);
+        field_8a8 = field_d6c->M_4BD3E0();
+        field_d6c->slot_08(2);
+    }
+    return 1;
+}
+
+// 0x519720 / 0x5197D0 — move the selected trigger up (down) one place and
+// refresh the trigger controls; 0 without the trigger list or on failure.
+class T519720Trigs {
+public:
+    int Count_5C05A0();
+    int Move_5C07B0(int from, int to);
+};
+static inline T514World* W519720() { return (T514World*)g_6645c4->field_41c; }
+MATCH_FUNC(0x519720)
+int C_scr_sed::M_519720()
+{
+    if (!W519720()->trig_298)
+        return 0;
+    if (((T519720Trigs*)W519720()->trig_298)->Count_5C05A0() > 0)
+    {
+        int sel = field_d4c->M_4BD3E0();
+        if (sel < 0)
+            return 0;
+        if (sel != 0)
+        {
+            int v = SEDCTL(field_d4c)->M_4BD5B0(sel);
+            if (!((T519720Trigs*)W519720()->trig_298)->Move_5C07B0(sel, sel - 1))
+                return 0;
+            M_518850(v);
+            M_5162E0(v);
+            M_516600(v);
+            field_8a4 = field_d4c->M_4BD3E0();
+        }
+    }
+    return 1;
+}
+
+MATCH_FUNC(0x5197D0)
+int C_scr_sed::M_5197D0()
+{
+    if (!W519720()->trig_298)
+        return 0;
+    int n = ((T519720Trigs*)W519720()->trig_298)->Count_5C05A0();
+    if (n > 0)
+    {
+        int sel = field_d4c->M_4BD3E0();
+        if (sel < 0)
+            return 0;
+        if (sel != n - 1)
+        {
+            int v = SEDCTL(field_d4c)->M_4BD5B0(sel);
+            if (!((T519720Trigs*)W519720()->trig_298)->Move_5C07B0(sel, sel + 1))
+                return 0;
+            M_518850(v);
+            M_5162E0(v);
+            M_516600(v);
+            field_8a4 = field_d4c->M_4BD3E0();
+        }
+    }
+    return 1;
+}
+
+// 0x519890 — fill the +0xE24 unit drop-down: rebuild the +0x89C record
+// table for the current player (line 0 = string 0x2775, id -1) and add
+// every record.
+MATCH_FUNC(0x519890)
+int C_scr_sed::M_519890()
+{
+    field_e24->M_4B2AD0();
+    T41F840Player* p = g_6645c4->M_41F840();
+    if (!p)
+        return 0;
+    if (p->field_70 < 1)
+        return 0;
+    if (field_89c)
+    {
+        sub_5F90B0(field_89c);
+        field_89c = 0;
+    }
+    field_8a0 = M_5154F0((T5E5CF0Player*)p, field_8f4) + 1;
+    field_89c = 0;
+    field_89c = (TSedRec*)sub_5F8FF0(field_8a0, 0x66);
+    if (!field_89c)
+        return 0;
+    field_89c->id_64 = -1;
+    M_506270(field_89c->name, 0x2775, 0x14);
+    if (!M_515780(field_89c, field_8a0, p, field_8f4))
+        return 0;
+    for (int i = 0; i < field_8a0; i++)
+        field_e24->M_4B2910(field_89c[i].name, field_89c[i].id_64);
+    return 1;
 }

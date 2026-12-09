@@ -7,6 +7,6 @@
 class C_cluster_423670 {
 public:
     void method_000();  // sub_423670 [lifted]
-    void method_001();  // sub_4237B0 [lifted]
-    void method_002();  // sub_423A30 [lifted]
+    void method_001();  // sub_4237B0 [matched] — Source/game/C_cluster_423670.cpp
+    void method_002();  // sub_423A30 [matched] — Source/game/C_cluster_423670.cpp
 };

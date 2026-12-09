@@ -499,6 +499,8 @@ public:
 class TWorldSprite {
 public:
     TWorldSprite(int fd, TWorldSound** sounds, TWorldColor** colors); // 0x525080
+    TWorldSprite(short id);                   // 0x525010
+    TWorldSprite(void* f, short id, TWorldSound** sounds); // 0x525300
     void Link_525610(TWorldSprite** sprites); // 0x525610
     void Save_525670(int fd);                 // 0x525670
     void Tick_526810(unsigned now);           // 0x526810
@@ -507,6 +509,7 @@ public:
 class TWorldColor {
 public:
     TWorldColor(int fd);                      // 0x423260
+    TWorldColor(void* f, int id);             // 0x423380
     void Save_4235F0(int fd);                 // 0x4235F0
     char pad_00[0x38];                        // sizeof == 0x38
 };
@@ -515,6 +518,7 @@ public:
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a, short* b);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s1, char* s2, char* s3, char* s4,
     char* s5, char* s6, char* s7, char* s8, char* s9, char* s10, char* s11, char* s12, char* s13,
     char* s14, char* s15, char* s16, char* s17, short* h1, short* h2, short* h3);
@@ -601,12 +605,172 @@ public:
     char pad_00[0x9158];
 };
 
+// 0x5E3470 — the colors from a text file ("%hd %hd" count / lines, then
+// "%hd" index + the 0x423380 color per line).
+MATCH_FUNC(0x5E3470)
+char C_vt62D238::LoadColorsText_5E3470(char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f) {
+        short n;
+        if (fscanf_5FE1FC(f, "%hd %hd", &color_count_78, &n) != -1) {
+            colors_7c = (TWorldColor**)calloc_5F8FF0(color_count_78, 4);
+            for (short i = 0; i < n; i++) {
+                short id;
+                if (fscanf_5FE1FC(f, "%hd", &id) != -1)
+                    colors_7c[id] = new TWorldColor(f, id);
+            }
+        } else {
+            color_count_78 = 0;
+            colors_7c = 0;
+        }
+        fclose_5FCD00(f);
+    }
+    return 1;
+}
+
+// 0x5E35B0 — the sprites from a text file (as 0x5E3470 with the 0x525300
+// sprite per line); every index left empty gets a blank 0x525010 sprite.
+MATCH_FUNC(0x5E35B0)
+char C_vt62D238::LoadSpritesText_5E35B0(char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f) {
+        short n;
+        if (fscanf_5FE1FC(f, "%hd %hd", &sprite_count_40, &n) != -1) {
+            sprites_44 = (TWorldSprite**)calloc_5F8FF0(sprite_count_40, 4);
+            short i;
+            for (i = 0; i < n; i++) {
+                short id;
+                if (fscanf_5FE1FC(f, "%hd", &id) != -1)
+                    sprites_44[id] = new TWorldSprite(f, id, sounds_3c);
+            }
+            for (short j = 0; j < n; j++)
+                if (sprites_44[j] == 0)
+                    sprites_44[j] = new TWorldSprite(j);
+        } else {
+            sprite_count_40 = 0;
+            sprites_44 = 0;
+        }
+        fclose_5FCD00(f);
+    }
+    return 1;
+}
+
+// 0x5E37B0 — the entries from a text file ("%hd %hd" count / lines, then
+// "%hd %hd" index and flag, loaded by slot +0x20).
+MATCH_FUNC(0x5E37B0)
+char C_vt62D238::LoadEntriesText_5E37B0(char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f) {
+        short n;
+        if (fscanf_5FE1FC(f, "%hd %hd", &entry_count_50, &n) != -1) {
+            entries_54 = (TWorldEntry**)calloc_5F8FF0(entry_count_50, 4);
+            for (short i = 0; i < n; i++) {
+                short id;
+                short flag;
+                if (fscanf_5FE1FC(f, "%hd %hd", &id, &flag) != -1)
+                    LoadEntry_020(id, flag, f);
+            }
+        } else {
+            entry_count_50 = 0;
+            entries_54 = 0;
+        }
+        fclose_5FCD00(f);
+    }
+    return 1;
+}
+
 // 0x5E3740 — slot +0x20: flag 0 entries are base entries (0x497DA0).
 MATCH_FUNC(0x5E3740)
 void C_vt62D238::LoadEntry_5E3740(short id, short flag, void* src)
 {
     if (flag == 0)
         entries_54[id] = new TWorldEntry(src);
+}
+
+class T58A130 {
+public:
+    T58A130();                                // 0x58A130
+    virtual void v00();
+    void Load_58A160(int fd, TWorldSprite** sprites, TWorldSound** sounds);
+    void LoadText_58A200(void* f, TWorldSprite** sprites, TWorldSound** sounds);
+    void Save_58A2B0(int fd);
+    char pad_04[0x8];                         // sizeof == 0xC
+};
+class TWorld18C : public T58A130 {            // vtable 0x62B214
+public:
+    virtual void v00();
+};
+
+// 0x5E3880 — the +0x18C objects from a text file: "%d" table size, "%d"
+// line count, then per line "%d %d" (index, unused) and the 0x58A200 load.
+// The file is not closed.
+MATCH_FUNC(0x5E3880)
+char C_vt62D238::LoadObjsText_5E3880(char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f && fscanf_5FE1FC(f, "%d", &obj_count_190) != -1) {
+        objs_18c = (TWorld18C**)calloc_5F8FF0(obj_count_190, 4);
+        int n = 0;
+        if (fscanf_5FE1FC(f, "%d", &n) != -1) {
+            for (int i = 0; i < n; i++) {
+                int id;
+                int x;
+                if (fscanf_5FE1FC(f, "%d %d", &id, &x) != -1) {
+                    objs_18c[id] = new TWorld18C;
+                    objs_18c[id]->LoadText_58A200(f, sprites_44, sounds_3c);
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+// 0x5E39C0 — per-entry data from a text file: "%hd" entry count, then per
+// entry its index, the value for slot +0x0C, a line count and per line two
+// "%hd %hd" values handed to slot +0x10.
+MATCH_FUNC(0x5E39C0)
+char C_vt62D238::LoadEntryText_5E39C0(char* name)
+{
+    void* f = fopen_5FCE01(name, "r");
+    if (f) {
+        short n;
+        short v;
+        short b;
+        short a;
+        if (fscanf_5FE1FC(f, "%hd", &n) != -1) {
+            for (short i = 0; i < n; i++) {
+                short id;
+                if (fscanf_5FE1FC(f, "%hd", &id) != -1) {
+                    fscanf_5FE1FC(f, "%hd", &v);
+                    entries_54[id]->SetCount_00c(v);
+                    fscanf_5FE1FC(f, "%hd", &v);
+                    for (short j = 0; j < v; j++) {
+                        if (fscanf_5FE1FC(f, "%hd %hd", &a, &b) != -1)
+                            entries_54[id]->LoadText_010(f, a, sprites_44, sounds_3c, b);
+                    }
+                }
+            }
+        }
+        fclose_5FCD00(f);
+    }
+    return 1;
+}
+
+// 0x5E3AF0 — +0x58 = the tech tree read from `name` (0x462670, 0xC bytes).
+class TWorldTechNew {
+public:
+    TWorldTechNew(char* name);    // 0x462670
+    char pad_00[0xc];
+};
+MATCH_FUNC(0x5E3AF0)
+void C_vt62D238::LoadTech_5E3AF0(char* name)
+{
+#ifndef MATCHED_NATIVE
+    field_58 = (int)new TWorldTechNew(name);
+#endif
 }
 
 // 0x5E3B50 — slot +0x28: the map (0x47B840; a2 is unused), then its 0x480AD0.
@@ -781,18 +945,6 @@ public:
 };
 class TWorld58New { public: TWorld58New(int fd); char pad_00[0xc]; };          // 0x462500
 class TWorldSimNew { public: TWorldSimNew(C_vt62D238* w, int a2); char pad_00[0x25c4]; }; // 0x43A380
-class T58A130 {
-public:
-    T58A130();                                // 0x58A130
-    virtual void v00();
-    void Load_58A160(int fd, TWorldSprite** sprites, TWorldSound** sounds);
-    void Save_58A2B0(int fd);
-    char pad_04[0x8];                         // sizeof == 0xC
-};
-class TWorld18C : public T58A130 {            // vtable 0x62B214
-public:
-    virtual void v00();
-};
 
 // 0x5E41F0 — slot +0x110: the +0x6C object (0x4CD5C0).
 MATCH_FUNC(0x5E41F0)
@@ -1077,6 +1229,25 @@ void C_vt62D238::AssignColors_5E52C0(TWorldScen* scen)
     }
     free_5F90B0(used);
     free_5F90B0(done);
+    players_4c[0]->M_4ACB40(6);
+}
+
+// 0x5E53F0 — give players 1..n the lowest free colors in turn; player 0
+// (gaia) gets color 6.
+MATCH_FUNC(0x5E53F0)
+void C_vt62D238::DefaultColors_5E53F0()
+{
+    int next = -1;
+    char* used = (char*)calloc_5F8FF0(color_count_78, 1);
+    for (int i = 1; i < player_count_48; i++)
+    {
+        do
+            next++;
+        while (used[next] == 1);
+        players_4c[i]->M_4ACB40((char)next);
+        used[next] = 1;
+    }
+    free_5F90B0(used);
     players_4c[0]->M_4ACB40(6);
 }
 
@@ -1804,6 +1975,39 @@ void V5E3D90::Save_5E7250(char* name)
         Save_0f8(fd);
         sub_4BE860(fd);
     }
+}
+
+// 0x5E7290 — write the world to <save dir><name> through slot +0x100; an
+// I/O error (0x73FE40) deletes the file again. 1 on success.
+extern int g_73fe40;
+extern void __cdecl sub_5FCC68(char* s);                         // remove
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
+MATCH_FUNC(0x5E7290)
+char C_vt62D238::SaveFile_5E7290(char* name)
+{
+    char path[300];
+    sprintf_5FCE14(path, "%s%s", (char*)(g_6645c4->field_24 + 0xd44), name);
+    int fd = sub_4BE7E0(path, 0x8301, 0x180);
+    if (fd != -1) {
+        Save_100(fd, name);
+        sub_4BE860(fd);
+        if (g_73fe40 != 0) {
+            sub_5FCC68(path);
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+// 0x5E7C20 — slot +0x74: type 0 adds base player `id` (0x4AA600 over the
+// civ entry).
+MATCH_FUNC(0x5E7C20)
+void C_vt62D238::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* name)
+{
+    if (type == 0)
+        players_4c[id] = (T5E5CF0Player*)new TWorldPlayerNew(this, entries_54[(unsigned char)civ], id,
+                                                            name, civ, 1);
 }
 
 // 0x5EA1F0 — pick the player whose byte +0xA0 equals id: the first one when

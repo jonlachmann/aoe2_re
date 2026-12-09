@@ -8,5 +8,5 @@ class C_cluster_577200 {
 public:
     void method_000();  // sub_577200 [lifted]
     void method_001();  // sub_5774F0 [lifted]
-    void method_002();  // sub_57FDA0 [lifted]
+    void method_002();  // sub_57FDA0 [matched] — Source/sim/C_vt629C5C.cpp
 };

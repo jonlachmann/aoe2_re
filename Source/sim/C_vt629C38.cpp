@@ -229,6 +229,25 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
 #endif
 }
 
+// 0x570710 — group type name (types 100..109).
+MATCH_FUNC(0x570710)
+const char* C_vt629C38::TypeName_570710()
+{
+    switch (type_48) {
+    case 100: return "LandAttack";
+    case 101: return "LandExplore";
+    case 102: return "BoatAttack";
+    case 103: return "BoatExplore";
+    case 104: return "BoatTransport";
+    case 105: return "BoatFish";
+    case 106: return "BoatTrade";
+    case 107: return "ForwardBuilder";
+    case 108: return "Monk";
+    case 109: return "LandTrade";
+    default: return "Unknown";
+    }
+}
+
 // 0x570790 — append a unit id (max 40) and stamp the group's update time.
 MATCH_FUNC(0x570790)
 int C_vt629C38::AddUnit_570790(int id)
@@ -238,6 +257,90 @@ int C_vt629C38::AddUnit_570790(int id)
     units_50[count_f0] = id;
     count_f0++;
     time_190 = g_6645c4->field_41c->world_time_10;
+    return 1;
+}
+
+// 0x5707E0 — remove a unit id, closing the gap.
+MATCH_FUNC(0x5707E0)
+int C_vt629C38::Remove_5707E0(int id)
+{
+    for (int i = 0; i < count_f0; i++) {
+        if (units_50[i] == id) {
+            int j;
+            for (j = i; j < count_f0 - 1; j++)
+                units_50[j] = units_50[j + 1];
+            units_50[j] = -1;
+            count_f0--;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x570850 — remove the unit at index i, closing the gap.
+MATCH_FUNC(0x570850)
+int C_vt629C38::Remove_570850(int i)
+{
+    if (i < 0 || i >= 40)
+        return 0;
+    for (; i < count_f0 - 1; i++)
+        units_50[i] = units_50[i + 1];
+    units_50[i] = -1;
+    count_f0--;
+    return 1;
+}
+
+// 0x5708B0 — split off the members whose +0x20 is clear: fewer than three
+// just leave the group, otherwise they move into a new group of this type.
+MATCH_FUNC(0x5708B0)
+int C_vt629C38::Split_5708B0(C_vt629C5C* ai)
+{
+    if (!ai)
+        return 0;
+    int n = 0;
+    int i;
+    C_vt61CE24* u;
+    for (i = 0; i < count_f0; i++) {
+        u = W570150()->GetObject_5EA420(units_50[i]);
+        if (u && !u->field_20)
+            n++;
+    }
+    if (!n)
+        return 1;
+    if (n < 3) {
+        for (i = 0; i < count_f0; i++) {
+            u = W570150()->GetObject_5EA420(units_50[i]);
+            if (u && !u->field_20) {
+                Remove_570850(i);
+                i--;
+            }
+        }
+        return 1;
+    }
+    C_vt629C38* g = ai->NewGroup_57FC20(1);
+    for (i = 0; i < count_f0; i++) {
+        u = W570150()->GetObject_5EA420(units_50[i]);
+        if (u && !u->field_20) {
+            Remove_570850(i);
+            ai->Order_57BE80(u->field_04, 100);
+            if (g)
+                g->AddUnit_570790(u->field_04);
+            i--;
+        }
+    }
+    if (g) {
+        if (g->count_f0 > 0) {
+            g->type_48 = type_48;
+            g->sub_f8 = 1;
+            g->f_fc = -1;
+            g->f100 = -1;
+            g->f44 = 0;
+            g->flags_1a0 = flags_1a0;
+            g->f_f4 = g->count_f0;
+            return 1;
+        }
+        ai->Disband_57FCD0(g->id_40);
+    }
     return 1;
 }
 
@@ -267,6 +370,36 @@ int C_vt629C38::NthUnit_570AA0(int n)
     return -1;
 }
 
+// 0x570AF0 — group task name (tasks 0..21; body order puts 21 before 20).
+MATCH_FUNC(0x570AF0)
+const char* C_vt629C38::TaskName_570AF0()
+{
+    switch (sub_f8) {
+    case 0: return "NoAction";
+    case 1: return "Idle";
+    case 2: return "Attack";
+    case 3: return "Follow";
+    case 4: return "Patrol";
+    case 5: return "Exterminate";
+    case 6: return "Explore";
+    case 7: return "Gather";
+    case 8: return "Fish";
+    case 9: return "Trade";
+    case 10: return "Transport";
+    case 11: return "WaitingForTransport";
+    case 12: return "TightGather";
+    case 13: return "EnteringTransport";
+    case 14: return "BeingTransported";
+    case 15: return "Stop";
+    case 16: return "Garrison";
+    case 18: return "RandomMove";
+    case 19: return "GetRelic";
+    case 21: return "TryToGetRelic";
+    case 20: return "ReturnRelic";
+    default: return "Unknown";
+    }
+}
+
 // 0x571540 — 0 when any member stands farther from the group target than the
 // strategic-number range (sn[23] for type 0x6C, sn[41] otherwise).
 MATCH_FUNC(0x571540)
@@ -292,6 +425,26 @@ int C_vt629C38::Check_571540(C_vt629C5C* ai, C_vt629C5C_Owner* player)
     return 1;
 }
 
+// The centre copy goes through float args (fld/fstp, not dword moves).
+static inline void Target571620(C_vt629C38* g, float x, float y, float z) { g->x_114 = x; g->y_118 = y; g->z_11c = z; }
+// 0x571620 — reset the task to idle; with a == 1 retarget to the member centre.
+// Store order found with hc_order.py.
+MATCH_FUNC(0x571620)
+void C_vt629C38::Reset_571620(char a)
+{
+    f_fc = -1;
+    f100 = -1;
+    f44 = 0;
+    f104 = -1.0f;
+    f108 = -1.0f;
+    sub_f8 = 1;
+    f10c = -1.0f;
+    f138 = 0;
+    if (a == 1) {
+        Target571620(this, f194, f19c, f198);
+    }
+}
+
 // 0x5716A0 — entry i of the 20-entry +0x13C table (-1 out of range).
 MATCH_FUNC(0x5716A0)
 int C_vt629C38::Get_5716A0(int i)
@@ -312,4 +465,20 @@ int C_vt629C38::Add_5716C0(int id)
         return 1;
     }
     return 0;
+}
+
+// 0x5716F0 — remove an id from the +0x13C table, closing the gap.
+MATCH_FUNC(0x5716F0)
+void C_vt629C38::Drop_5716F0(int id)
+{
+    for (int i = 0; i < f138; i++) {
+        if (f13c[i] == id) {
+            int j;
+            for (j = i; j < f138 - 1; j++)
+                f13c[j] = f13c[j + 1];
+            f13c[j] = -1;
+            f138--;
+            return;
+        }
+    }
 }

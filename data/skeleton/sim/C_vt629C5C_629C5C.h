@@ -27,6 +27,6 @@ public:
     virtual void slot_015();  // slot +0x03C: sub_573F60 [lifted]
     virtual void slot_016();  // slot +0x040: sub_579AF0 [lifted]
     void method_000();  // sub_573360 [lifted]: same object, connected by this-edge call sites
-    void method_001();  // sub_57FD30 [lifted]: same object, connected by this-edge call sites
-    void method_002();  // sub_582100 [lifted]: same object, connected by this-edge call sites
+    void method_001();  // sub_57FD30 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt629C5C.cpp
+    void method_002();  // sub_582100 [matched]: same object, connected by this-edge call sites — Source/sim/C_cluster_580060.cpp
 };

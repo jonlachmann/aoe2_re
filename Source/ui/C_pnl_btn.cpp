@@ -1,5 +1,7 @@
 #include "C_pnl_btn.hpp"
 #include "C_vt621F6C.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_cluster_47DA00.hpp"
 
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 extern short (__stdcall *g_61C2C0)(int a1);
@@ -261,6 +263,42 @@ C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
     int v = a1;
     field_00 = 0x622838;
     field_2d4 = v;
+}
+
+// 0x4B2C50 — mouse move of the 0x622838 button (the scrollbar arrow): while
+// held (+0x68), dragging onto the +0x2D4 owner's +0x100 panel releases this
+// button and presses that panel; onto the +0x104 panel, it presses the +0x100
+// panel at its right edge. Otherwise the base mouse-move 0x4A1830.
+class C_pnl_btn_4B2C50Owner {
+public:
+    char pad_00[0x100];
+    C_vt621F6C* field_100;        // +0x100
+    C_vt621F6C* field_104;        // +0x104
+};
+class C_pnl_btn_4B2C50 : public C_pnl_btn {
+public:
+    C_pnl_btn_4B2C50Owner* field_2d4; // +0x2D4
+    int M_4B2C50(int x, int y, int ctrl, int shift);
+};
+MATCH_FUNC(0x4B2C50)
+int C_pnl_btn_4B2C50::M_4B2C50(int x, int y, int ctrl, int shift)
+{
+    if (field_68 != 0)
+    {
+        if (field_2d4->field_100->slot_51(x, y))
+        {
+            slot_30(1, x, y, ctrl, shift);
+            return field_2d4->field_100->slot_28(1, x, y, ctrl, shift);
+        }
+        if (field_2d4->field_104->slot_51(x, y))
+        {
+            slot_30(1, x, y, ctrl, shift);
+            x = field_2d4->field_100->M_5C07A0();
+            x = x + ((C_cluster_47DA00*)field_2d4->field_100)->Get_47DA00() - 1;
+            return field_2d4->field_100->slot_28(1, x, y, ctrl, shift);
+        }
+    }
+    return MouseMove_4A1830(x, y, ctrl, shift);
 }
 
 MATCH_FUNC(0x4AF9D0)
@@ -773,6 +811,15 @@ int C_pnl_btn::M_4B0390(int a1, int a2, int a3, int a4, int a5)
     return MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
 
+// 0x4B03F0 — tell the parent (code 7) with the current state's notify ids.
+MATCH_FUNC(0x4B03F0)
+int C_pnl_btn::M_4B03F0(int a1, int a2, int a3, int a4)
+{
+    if (field_40 != 0)
+        return field_40->slot_49(this, 7, field_f8[field_202], field_11c[field_202]);
+    return 0;
+}
+
 struct S520A80 {
     int M_520C40();
     void M_520BA0();
@@ -803,6 +850,29 @@ int C_pnl_btn::M_4B0430(int a1, int a2, int a3, int a4)
     return 1;
 }
 
+// 0x4B04D0 — drag over a pressed button: track whether the point is inside
+// (slot +0xCC), redraw on change and notify the parent (2 in, 3 out).
+MATCH_FUNC(0x4B04D0)
+int C_pnl_btn::M_4B04D0(int x, int y, int a3, int a4)
+{
+    int in = slot_51(x, y) != 0;
+    if (field_204 != in)
+    {
+        field_204 = in;
+        if (in)
+            field_210 = timeGetTime();
+        slot_08(1);
+        if (field_204 != 0)
+        {
+            if (field_40 != 0)
+                field_40->slot_49(this, 2, field_f8[field_202], field_11c[field_202]);
+        }
+        else if (field_40 != 0)
+            field_40->slot_49(this, 3, field_f8[field_202], field_11c[field_202]);
+    }
+    return 1;
+}
+
 // 0x4B0590 — release: drop capture; when pressed, unpress (unless sticky
 // state 2), redraw, poke the window and fire 0x4B0C30; a sticky button in
 // sub-state 1 re-presses.
@@ -826,6 +896,151 @@ int C_pnl_btn::M_4B0590(int a1, int a2, int a3, int a4)
         slot_08(1);
     }
     return 1;
+}
+
+// 0x4B0620 — right-press: like 0x4B0430 but gated on +0x2D0, notify code 5.
+MATCH_FUNC(0x4B0620)
+int C_pnl_btn::M_4B0620(int a1, int a2, int a3, int a4)
+{
+    if (field_2c8 == 0 && field_2d0 != 0)
+    {
+        if (field_154 != 0)
+        {
+            if (((S520A80*)field_154)->M_520C40())
+                ((S520A80*)field_154)->M_520BA0();
+            ((S520A80*)field_154)->M_520A80(1);
+        }
+        CaptureMouse_4A1C70();
+        field_204 = 1;
+        field_210 = timeGetTime();
+        slot_08(1);
+        if (field_40 != 0)
+            field_40->slot_49(this, 5, field_f8[field_202], field_11c[field_202]);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x4B06D0 — right-drag: 0x4B04D0 with notify codes 5 (in) / 6 (out).
+MATCH_FUNC(0x4B06D0)
+int C_pnl_btn::M_4B06D0(int x, int y, int a3, int a4)
+{
+    int in = slot_51(x, y) != 0;
+    if (field_204 != in)
+    {
+        field_204 = in;
+        if (in)
+            field_210 = timeGetTime();
+        slot_08(1);
+        if (field_204 != 0)
+        {
+            if (field_40 != 0)
+                field_40->slot_49(this, 5, field_f8[field_202], field_11c[field_202]);
+        }
+        else if (field_40 != 0)
+            field_40->slot_49(this, 6, field_f8[field_202], field_11c[field_202]);
+    }
+    return 1;
+}
+
+// 0x4B0790 — right-release: 0x4B0590 firing 0x4B0D30.
+MATCH_FUNC(0x4B0790)
+int C_pnl_btn::M_4B0790(int a1, int a2, int a3, int a4)
+{
+    Hook_4A1CD0();
+    if (field_204 != 0)
+    {
+        if (field_148 != 2)
+            field_204 = 0;
+        slot_08(1);
+        int* sub = (int*)field_20;
+        g_61C2F4(sub[1], 0xF, 0, 0);
+        Hook_4B0D30(a4);
+        return 1;
+    }
+    if (field_148 == 2 && field_202 == 1)
+    {
+        field_204 = 1;
+        slot_08(1);
+    }
+    return 1;
+}
+
+// 0x4B0820 — hotkey: a key matching +0x2A8 with the +0x2B4/+0x2B0/+0x2AC
+// modifiers presses the button (focus to it, sound, notify 2); else 0x4A1500.
+MATCH_FUNC(0x4B0820)
+int C_pnl_btn::M_4B0820(int a1, int a2, int a3, int a4, int a5)
+{
+    if (field_6c != 0 && field_2c8 == 0 && a3 == field_2b4 && a4 == field_2b0
+        && field_2a8 != 0 && a1 == field_2a8 && field_2c4 == 0
+        && (a5 == field_2ac || (a5 != 0 && (field_140 != 0 || field_144 != 0))))
+    {
+        if (field_74 != 0 && field_40 != 0 && field_78 == 0)
+            field_40->SetCurrChild_4A1DD0(this);
+        if (field_154 != 0)
+        {
+            if (((S520A80*)field_154)->M_520C40())
+                ((S520A80*)field_154)->M_520BA0();
+            ((S520A80*)field_154)->M_520A80(1);
+        }
+        field_2c4 = a1;
+        field_204 = 1;
+        field_210 = timeGetTime();
+        slot_08(1);
+        if (field_40 != 0)
+            field_40->slot_49(this, 2, field_f8[field_202], field_11c[field_202]);
+        return 1;
+    }
+    return Key_4A1500(a1, a2, a3, a4, a5);
+}
+
+// 0x4B0970 — own key handler: Down/Up move focus to the +0x64/+0x60 tab
+// neighbour; Enter/Space press the button.
+MATCH_FUNC(0x4B0970)
+int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
+{
+    C_vt621F6C* next;
+    if (field_2c4 != 0)
+        return 0;
+    switch (key)
+    {
+    case 0x28:
+        if (alt == 0 && ctrl == 0 && field_74 != 0 && field_40 != 0)
+        {
+            next = (C_vt621F6C*)field_64;
+            if (next != 0)
+                field_40->SetCurrChild_4A1DD0(next);
+        }
+        return 1;
+    case 0x26:
+        if (alt == 0 && ctrl == 0 && field_74 != 0 && field_40 != 0)
+        {
+            next = (C_vt621F6C*)field_60;
+            if (next != 0)
+                field_40->SetCurrChild_4A1DD0(next);
+        }
+        return 1;
+    case 0xD:
+    case 0x20:
+        if (field_2c8 != 0)
+            return 0;
+        if (alt != 0 || ctrl != 0)
+            return 0;
+        if (field_154 != 0)
+        {
+            if (((S520A80*)field_154)->M_520C40())
+                ((S520A80*)field_154)->M_520BA0();
+            ((S520A80*)field_154)->M_520A80(1);
+        }
+        field_2c4 = key;
+        field_204 = 1;
+        field_210 = timeGetTime();
+        slot_08(1);
+        if (field_40 != 0)
+            field_40->slot_49(this, 2, field_f8[field_202], field_11c[field_202]);
+        return 1;
+    }
+    return 0;
 }
 
 MATCH_FUNC(0x4B0EE0)
@@ -923,6 +1138,46 @@ void C_pnl_btn::Hook_4B0C30(int a1)
     }
 }
 
+// 0x4B0D30 — right-fire: step a multi-state button back (wrapping), toggle a
+// two-state one, notify the parent (6, plus 4 when +0x150 is 1) or post
+// WM_COMMAND when the current state has ids.
+MATCH_FUNC(0x4B0D30)
+void C_pnl_btn::Hook_4B0D30(int a1)
+{
+    int id1;
+    int id2;
+    if (field_148 == 3)
+    {
+        short s = field_202;
+        if (s <= 0)
+            SetState_F4(field_200 - 1);
+        else
+            SetState_F4(s - 1);
+    }
+    else if (field_148 == 2)
+        M_4AF870();
+    if (a1 != 0 && ((id1 = field_140) != 0 || field_144 != 0))
+        id2 = field_144;
+    else
+    {
+        id1 = field_f8[field_202];
+        id2 = field_11c[field_202];
+    }
+    if (field_40 != 0)
+        field_40->slot_49(this, 6, id1, id2);
+    if (field_150 == 1)
+    {
+        if (field_40 != 0)
+            field_40->slot_49(this, 4, id1, id2);
+        return;
+    }
+    if (field_f8[field_202] != 0 || field_11c[field_202] != 0)
+    {
+        int* sub = (int*)field_20;
+        g_61C2F4(sub[1], 0x111, id1, id2);
+    }
+}
+
 // 0x4B0E30 — cancel: drop capture, clear +0x2C4, unpress and redraw.
 MATCH_FUNC(0x4B0E30)
 void C_pnl_btn::M_4B0E30()
@@ -949,4 +1204,13 @@ void C_pnl_btn::M_4B0E70()
         field_204 = 0;
         slot_08(1);
     }
+}
+
+// 0x4B0F00 — resolve the +0x2CC sound id into the +0x154 sound object.
+MATCH_FUNC(0x4B0F00)
+int C_pnl_btn::M_4B0F00()
+{
+    if (field_2cc != -1)
+        field_154 = g_6645c4->Hook_41F6E0(field_2cc);
+    return 1;
 }

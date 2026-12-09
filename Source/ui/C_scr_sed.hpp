@@ -14,6 +14,7 @@
 // 0x66-byte name/id record of the +0xAD8 table (0x5152D0).
 struct TSedRec { char name[100]; short id_64; };
 
+class TSedTrig;
 class C_scr_sed : public C_vt622060 {
 public:
     char pad_484[0x7ec - 0x484];
@@ -27,7 +28,10 @@ public:
     int field_81c, field_820, field_824, field_828; // +0x81C picked area
     int field_82c, field_830;     // +0x82C picked point
     int field_834;                // +0x834 picked unit count
-    int field_838[27];            // +0x838 picked unit ids
+    int field_838[25];            // +0x838 picked unit ids
+    TSedRec* field_89c;           // +0x89C unit drop-down records
+    short field_8a0;              // +0x8A0 their count
+    short pad_8a2;
     int field_8a4;                // +0x8A4 trigger list selection
     int field_8a8;                // +0x8A8 condition/effect list selection
     int field_8ac;                // +0x8AC effect drop-down value
@@ -37,7 +41,8 @@ public:
     int field_8d4;                // +0x8D4 map pick mode
     int field_8d8;                // +0x8D8 current tab (1..10)
     int field_8dc;                // +0x8DC map generation mode
-    char pad_8e0[0x8e8 - 0x8e0];
+    int field_8e0;                // +0x8E0
+    int field_8e4;                // +0x8E4 brush size button (1..5)
     int field_8e8;                // +0x8E8 list mode
     int field_8ec;                // +0x8EC unit list kind
     int field_8f0;                // +0x8F0 record filter mode
@@ -49,7 +54,8 @@ public:
     unsigned char field_901;      // +0x901 mark edits as unsaved
     char pad_902[0x908 - 0x902];
     C_vt621F6C* field_908;        // +0x908
-    char pad_90c[0x914 - 0x90c];
+    C_vt621F6C* field_90c;        // +0x90C
+    C_vt621F6C* field_910;        // +0x910 help text
     C_vt621F6C* field_914;        // +0x914 parent panel of the editor controls
     C_pnl_btn* field_918[10];     // +0x918 buttons
     C_pnl_btn* field_940;         // +0x940 button
@@ -299,6 +305,10 @@ public:
     C_vt621F6C* field_eac;        // +0xEAC label
     C_vt622744* field_eb0;        // +0xEB0 drop-down
     struct T514World* field_eb4;  // +0xEB4
+    unsigned field_eb8;           // +0xEB8 +0x908 redraw interval
+    unsigned field_ebc;           // +0xEBC
+    unsigned field_ec0;           // +0xEC0 +0x90C redraw interval
+    unsigned field_ec4;           // +0xEC4 last +0x90C redraw
 
     void M_4A6040(int str, const char* name, int w, int h); // panel_ez popup
     int FillFiles_5135E0(C_vt622744* list, const char* dir,
@@ -308,6 +318,7 @@ public:
     void M_513790();
     int Setup_513A90(int load, int unused, int mode, int w, int h, int progress);
     void M_5099A0(short a, int b, int c); // 0x5099A0 (not reconstructed)
+    void Open_513DB0();
     void Quit_513E50();
     void SetVisible_514450(int on);
     int SetCiv_5145C0(int player, int civ);
@@ -331,6 +342,11 @@ public:
                  int a5, int a6, int a7);                             // edit box
     int M_5064B0(C_vt621F6C* parent, void* out);                    // drop-down
     int M_507100(C_vt621F6C* parent, void* out, void* scroll);      // list
+    void M_50A190(int a1, int on);
+    int Resize_50A1C0(int w, int h);                                 // slot +0x50
+    int Tick_50A1F0();                                               // slot +0x4C
+    int Mouse_50A2A0(int x, int y, int a3, int a4);
+    void M_511830();
     int Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override
     // Tab/button handlers called by Notify_50A8A0 (bodies not reconstructed).
     void M_408650(int type);      // 0x408650 (empty, folded)
@@ -338,32 +354,46 @@ public:
     void M_506210();
     void M_507F10(int tab);
     void M_509000();
-    void M_509060(int i, int a);
-    void M_5091B0(int i, int a);
+    void M_509060(int mode, int show);
+    void M_5091B0(int mode, int show);
     void M_509320(int i);
     void M_5093F0(int i, int a);
-    void M_509930(int v);
+    void M_509930(short v);
     void M_509970(int v);
+    void M_509F50(short player, int v);
     void M_509F70(int v);
-    void M_50A060(int v);
-    void M_50D640();
+    void M_50A060(short sel);
+    int M_50D640();
     void M_50DB40(int player);
     void M_50DC00(int sel);
     void M_513EE0(int a, int b);
     void M_514980(int kind, int sel);
-    void M_516DB0(int a, int b, int c);
-    void M_516E20(int a, int b, int c);
+    int M_516DB0(int a, int b, int c);
+    int M_516E20(int a, int b, int c);
+    void M_516920();
+    void M_516EA0(TSedTrig* e);
+    void M_517440(TSedTrig* e);
+    char* Name_514260();
+    void M_5142D0();
+    void M_5193A0(int none);
+    void M_519420(int none);
     int M_518110();
-    void M_518730(int a, int b);
-    void M_518850(int t);
+    int M_518730(int t, int sel);
+    int M_518850(int t);
     void M_5181C0(int t, int kind, int v);
-    void M_519230(int t, int v);
+    int M_519230(int t, int sel);
+    void M_518950(TSedTrig* c);
+    void M_518C20(TSedTrig* e);
     void M_519380();
-    void M_5194A0();
-    void M_5195E0();
-    void M_519720();
-    void M_5197D0();
-    void M_519890();
+    int M_5194A0();
+    int M_5195E0();
+    int M_519720();
+    int M_5197D0();
+    void M_50D610();
+    void New_50D6D0();
+    unsigned char Modified_514400();
+    void M_5168E0();
+    int M_519890();
     void Setup_50E2C0();                                             // 0x50E2C0 build controls
     int M_513970(C_vt621F6C* parent, void* out);                    // check button
     int M_513A00(C_vt621F6C* parent, void* out);                    // toggle button

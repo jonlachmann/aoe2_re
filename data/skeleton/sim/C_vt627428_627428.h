@@ -46,7 +46,7 @@ public:
     virtual void slot_034();  // slot +0x088: sub_52B330 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_035();  // slot +0x08C: sub_52B350 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_036();  // slot +0x090: sub_5357F0 [lifted]
-    virtual void slot_037();  // slot +0x094: sub_52DBA0 [wip] — Source/sim/C_vt627428.cpp
+    virtual void slot_037();  // slot +0x094: sub_52DBA0 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_038();  // slot +0x098: sub_536CA0 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_039();  // slot +0x09C: sub_5306F0 [wip] — Source/sim/C_vt627428.cpp
     virtual void slot_040();  // slot +0x0A0: sub_408060 [matched] — Source/app/C_vt61CE24.cpp

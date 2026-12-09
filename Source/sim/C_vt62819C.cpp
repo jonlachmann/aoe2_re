@@ -5,6 +5,36 @@
 #include "globals.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
+// 0x53D850 — ctor from a saved game (file, unit): base action 0x4095A0,
+// vptr 0x62819C, code 0x65; +0x40 is read from 10.47 saves on, else 0.
+#ifndef MATCHED_NATIVE
+int __cdecl sub_4BE980(int file, void* buf, int len);
+extern float g_6611fc;                // data file version
+class T53D850Action {
+public:
+    T53D850Action(int file, int unit, int a3);
+    ~T53D850Action();
+    virtual void V0();
+    short code_04;                // +0x04
+    char pad_06[0x40 - 0x06];
+};
+class C_vt62819C_53D850 : public T53D850Action {
+public:
+    C_vt62819C_53D850(int file, int unit);
+    int f40;                      // +0x40
+};
+MATCH_FUNC(0x53D850)
+C_vt62819C_53D850::C_vt62819C_53D850(int file, int unit)
+    : T53D850Action(file, unit, 1)
+{
+    code_04 = 0x65;
+    if (g_6611fc >= 10.47f)
+        sub_4BE980(file, &f40, 4);
+    else
+        f40 = 0;
+}
+#endif
+
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 extern void __cdecl sub_5F90B0(void* p);
 class Td53d9f0 {
@@ -142,6 +172,27 @@ Sc53D9A0* Sc53D9A0::Init_53D9A0(int a1, int a2, int a3, int a4, int a5)
     this->field_40 = 0;
     return this;
 }
+
+// 0x53D9F0 — dtor: release the claim on the live target (its +0x194
+// count, +0x40 flag), then the base action dtor 0x409630.
+#ifndef MATCHED_NATIVE
+struct O53D9F0 { char pad_00[0x194]; unsigned char b194; };
+class C_vt62819C_53D9F0 : public B53D900Action {
+public:
+    ~C_vt62819C_53D9F0();
+    O53D9F0* Target_53E790();
+};
+MATCH_FUNC(0x53D9F0)
+C_vt62819C_53D9F0::~C_vt62819C_53D9F0()
+{
+    if (f40) {
+        O53D9F0* o = Target_53E790();
+        if (o)
+            o->b194--;
+        f40 = 0;
+    }
+}
+#endif
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40
 // (save hook; the identical body is shared by the vtables of several

@@ -267,6 +267,62 @@ end:
     return b_a2;
 }
 
+// 0x4AC140 — slot +0x12C (new score object) with (a1, 0, 1), then refresh
+// the three object lists (0x49A670).
+MATCH_FUNC(0x4AC140)
+void C_vt622368::M_4AC140(int a1)
+{
+    ((C_vt622368_VT*)this)->slot_075(a1, 0, 1);
+    list_78->M_49A670();
+    list_7c->M_49A670();
+    list_80->M_49A670();
+}
+
+// 0x4ACB10 — call slot +0x70 on every object of the +0x78 list.
+MATCH_FUNC(0x4ACB10)
+void C_vt622368::M_4ACB10()
+{
+    for (int i = 0; i < list_78->count; i++)
+        ((S622368ObjVT2*)list_78->items[i])->V70();
+}
+
+// 0x4ADF60 — clear the +0x37 flag of each live building-queue entry.
+MATCH_FUNC(0x4ADF60)
+void C_vt622368::M_4ADF60()
+{
+    int i = 0;
+    int n = 0;
+    for (; i < 40; i++)
+    {
+        if (n >= field_24c)
+            return;
+        char* e = (char*)field_1a8[i];
+        if (e)
+        {
+            n++;
+            e[0x37] = 0;
+        }
+    }
+}
+
+// 0x4AEC90 / 0x4AECC0 — the +0x40 / +0x50 per-resource floats (0..3), else 0.
+extern float g_61c584;  // 0.0f
+MATCH_FUNC(0x4AEC90)
+float C_vt622368::Get40_4AEC90(int i)
+{
+    if (i == 0 || i == 1 || i == 2 || i == 3)
+        return field_40[i];
+    return g_61c584;
+}
+
+MATCH_FUNC(0x4AECC0)
+float C_vt622368::Get50_4AECC0(int i)
+{
+    if (i == 0 || i == 1 || i == 2 || i == 3)
+        return field_50[i];
+    return g_61c584;
+}
+
 MATCH_FUNC(0x4ADF90)
 int __stdcall C_vt622368::M_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                    int* p6, int* p7)
@@ -421,6 +477,149 @@ void C_vt622368::M_4AD530()
         field_250[i] = 0;
 }
 
+// Queue-side view of a unit (0x4AD5A0/0x4AD680): +0x36 queued flags, +0x37
+// group byte, +0x48 state, +0x78 formation key, 0x52C040 "can group".
+class T51FF10Snd {
+public:
+    void Play_51FF10(int mode, int pan, int volume, short civ, short player);
+};
+struct S622368QRec {
+    char pad_00[0x40];
+    T51FF10Snd* snd_40;           // +0x40 selection sound
+};
+struct S622368QOwner {
+    char pad_00[0x9c];
+    int player_id;                // +0x9C
+    char pad_a0;
+    unsigned char b_a1;           // +0xA1
+    char pad_a2[0x155 - 0xa2];
+    unsigned char b155;           // +0x155
+};
+class S622368QUnit {
+public:
+    char pad_00[8];
+    S622368QRec* rec_8;           // +0x08
+    S622368QOwner* owner_c;       // +0x0C
+    char pad_10[0x36 - 0x10];
+    unsigned char b36;            // +0x36 queued flags
+    unsigned char b37;            // +0x37 group
+    char pad_38[0x48 - 0x38];
+    unsigned char b48;            // +0x48 state
+    char pad_49[0x78 - 0x49];
+    int f78;                      // +0x78 formation key
+    int M_52C040();
+};
+extern int g_772248;
+extern int g_65e578;
+
+// 0x4AD5A0 — queue o (0x4AD680) and, for our own unit, everything idle of
+// the same group (when > 10) or formation; o becomes the current entry.
+MATCH_FUNC(0x4AD5A0)
+int C_vt622368::Queue_4AD5A0(S622368Item* item, int restart)
+{
+    S622368QUnit* o = (S622368QUnit*)item;
+    if (!o)
+        return 0;
+    if (o->b36 & 1)
+        return 1;
+    if (!M_4AD680(item, restart))
+        return 0;
+    if ((C_vt622368*)o->owner_c != this)
+        return 1;
+    unsigned char grp = o->b37;
+    int key = -1;
+    if (o->M_52C040())
+        key = o->f78;
+    if (grp > 10 || key != -1) {
+        for (int i = 0; i < list_78->count; i++) {
+            S622368QUnit* p = (S622368QUnit*)list_78->items[i];
+            if (p == o || (p->b36 & 1) || p->b48 > 2)
+                continue;
+            if ((grp && p->b37 == grp) || (key != -1 && p->f78 == key)) {
+                if (!M_4AD680((S622368Item*)p, 0))
+                    break;
+            }
+        }
+    }
+    field_1a4 = (int)o;
+    return 1;
+}
+
+// 0x4AD680 — append o to the building queue (max 40) as the current entry,
+// playing its selection sound when restarting; a queued-but-pending (+0x36
+// bit 8) unit is only re-armed. Units sharing o's formation key follow it.
+MATCH_FUNC(0x4AD680)
+int C_vt622368::M_4AD680(S622368Item* item, int restart)
+{
+    S622368QUnit* o = (S622368QUnit*)item;
+    if (o) {
+        g_65e578 = -1;
+        g_772248 = 0;
+        if (o->b36 & 1) {
+            if (o->b36 & 8) {
+                o->b36 = 1;
+                if (restart && o->b48 <= 2 && o->rec_8->snd_40) {
+                    S622368QOwner* own = o->owner_c;
+                    if ((C_vt622368*)own == this || own->player_id == 0)
+                        o->rec_8->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+                }
+            }
+            return 1;
+        }
+        if (field_24c < 40) {
+            field_1a8[field_24c] = (int)o;
+            field_1a4 = (int)o;
+            field_24c++;
+            o->b36 = 1;
+            if (restart && o->b48 <= 2 && o->rec_8->snd_40) {
+                S622368QOwner* own = o->owner_c;
+                if ((C_vt622368*)own == this || own->player_id == 0)
+                    o->rec_8->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+            }
+            if (o->M_52C040()) {
+                int key = o->f78;
+                if (key != -1) {
+                    for (int i = 0; i < list_78->count; i++) {
+                        if (field_24c >= 40)
+                            break;
+                        S622368QUnit* p = (S622368QUnit*)list_78->items[i];
+                        if (p && p != o && !(p->b36 & 1) && p->M_52C040() && p->f78 == key) {
+                            field_1a8[field_24c] = (int)p;
+                            field_24c++;
+                            p->b36 = 1;
+                        }
+                    }
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x4AD800 — empty the building queue: clear each live entry's +0x36 flag
+// and its slot, then the counts.
+MATCH_FUNC(0x4AD800)
+void C_vt622368::M_4AD800()
+{
+    if (field_24c <= 0)
+        return;
+    short j = 0;
+    field_1a4 = 0;
+    short i = 0;
+    for (; j < 40; j++) {
+        if (i >= field_24c)
+            break;
+        int* p = &field_1a8[j];
+        if (*p) {
+            ((char*)ADDR(*p))[0x36] = 0;
+            i++;
+            *p = 0;
+        }
+    }
+    field_24c = 0;
+}
+
 // 0x4AD860 — locate the +0x1A8 slot that holds `o` among the first field_24c
 // non-null slots (scanning at most 40) and re-init it through 0x4AD8B0.
 MATCH_FUNC(0x4AD860)
@@ -453,6 +652,212 @@ void C_vt622368::M_4AD860(S622368Item* o)
 // slot pointer in esi (saving ebx for the a8 byte), ours swaps ebx/ebp; the
 // a4/a5/a6 byte filters want `movzx` from the stack but ours emits mov cx+dl;
 // the seen/found [esp] homes are swapped too. permute --climb 6 plateau 101.
+// 0x4AD8B0 — drop queue slot i: clear the entry's +0x36 flag, close the gap
+// (shift the later slots down), and when it was the +0x1A4 current entry
+// make the nearest live slot at or below i current.
+extern int g_65e578;
+MATCH_FUNC(0x4AD8B0)
+void C_vt622368::M_4AD8B0(short i)
+{
+    int e = field_1a8[i];
+    if (e == 0)
+        return;
+    g_65e578 = 0;
+    ((char*)ADDR(field_1a8[i]))[0x36] = 0;
+    field_1a8[i] = 0;
+    field_24c--;
+    short j = i;
+    for (; j < field_24c; j++)
+        field_1a8[j] = field_1a8[j + 1];
+    field_1a8[j] = 0;
+    if (field_1a4 == e) {
+        field_1a4 = 0;
+        for (short k = i; k >= 0; k--) {
+            if (field_1a8[k]) {
+                field_1a4 = field_1a8[k];
+                return;
+            }
+        }
+    }
+}
+
+// 0x4ADB70/0x4ADBC0/0x4ADC10/0x4ADC60 — is there a queued entry whose type
+// record has id +0x10 / +0x16 / class byte +0x97, or that is `o` itself?
+MATCH_FUNC(0x4ADB70)
+int C_vt622368::HasId_4ADB70(short id)
+{
+    short j = 0, n = 0;
+    for (; j < 40; j++) {
+        if (n >= field_24c)
+            break;
+        S622368Ent* s = (S622368Ent*)ADDR(field_1a8[j]);
+        if (s) {
+            n++;
+            if (s->rec_8->id_10 == id)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x4ADBC0)
+int C_vt622368::HasId16_4ADBC0(short id)
+{
+    short j = 0, n = 0;
+    for (; j < 40; j++) {
+        if (n >= field_24c)
+            break;
+        S622368Ent* s = (S622368Ent*)ADDR(field_1a8[j]);
+        if (s) {
+            n++;
+            if (s->rec_8->f16 == id)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x4ADC10)
+int C_vt622368::HasClass_4ADC10(unsigned char c)
+{
+    short j = 0, n = 0;
+    for (; j < 40; j++) {
+        if (n >= field_24c)
+            break;
+        S622368Ent* s = (S622368Ent*)ADDR(field_1a8[j]);
+        if (s) {
+            if (s->rec_8->b97 == c)
+                return 1;
+            n++;
+        }
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x4ADC60)
+int C_vt622368::Has_4ADC60(S622368Item* o)
+{
+    short j = 0, n = 0;
+    for (; j < 40; j++) {
+        if (n >= field_24c)
+            break;
+        S622368Item* s = (S622368Item*)ADDR(field_1a8[j]);
+        if (s) {
+            if (s == o)
+                return 1;
+            n++;
+        }
+    }
+    return 0;
+}
+
+// 0x4ADCB0 — the class byte (+0x97) shared by every queued entry, else 0.
+MATCH_FUNC(0x4ADCB0)
+unsigned char C_vt622368::CommonClass_4ADCB0()
+{
+    unsigned char v = 0;
+    short j = 0, n = 0;
+    for (; j < 40; j++) {
+        if (n >= field_24c)
+            break;
+        S622368Ent* s = (S622368Ent*)ADDR(field_1a8[j]);
+        if (s) {
+            if (n != 0 && s->rec_8->b97 != v)
+                return 0;
+            v = s->rec_8->b97;
+            n++;
+        }
+    }
+    return v;
+}
+
+// 0x4ADD10 — the smallest +0x95 byte among the queued entries (0 if none).
+MATCH_FUNC(0x4ADD10)
+unsigned char C_vt622368::MinB95_4ADD10()
+{
+    unsigned char m = 0xff;
+    short j = 0, n = 0;
+    for (; j < 40; j++) {
+        if (n >= field_24c)
+            break;
+        S622368Ent* s = (S622368Ent*)ADDR(field_1a8[j]);
+        if (s) {
+            if (s->rec_8->b95 < m)
+                m = s->rec_8->b95;
+            n++;
+        }
+    }
+    return (m == 0xff) ? (unsigned char)0 : m;
+}
+
+// 0x4ADAD0 — queue every +0x78 object whose +0x37 group byte is c: the
+// first one restarts the queue (unless the current entry is ours with the
+// same +0x95 rank) through 0x4AD680(o, 1), the rest append (0x4AD680(o, 0)).
+// 1 when something was queued.
+MATCH_FUNC(0x4ADAD0)
+int C_vt622368::QueueGroup_4ADAD0(char c)
+{
+    int first = 1;
+    for (int i = 0; i < list_78->count; i++) {
+        S622368Ent* o = (S622368Ent*)list_78->items[i];
+        if (((char*)o)[0x37] != c)
+            continue;
+        if (first) {
+            S622368Ent* cur = (S622368Ent*)field_1a4;
+            if (cur) {
+                if ((C_vt622368*)cur->owner_c != this || MinB95_4ADD10() != o->rec_8->b95)
+                    M_4AD800();
+            }
+            if (!M_4AD680((S622368Item*)o, 1))
+                break;
+            first = 0;
+        } else if (!M_4AD680((S622368Item*)o, 0))
+            return 1;
+    }
+    if (!first)
+        return 1;
+    return 0;
+}
+
+// 0x4AECF0 — set the +0x60 percentage (0..100, stored * 0.01) of resource
+// i (0..3).
+MATCH_FUNC(0x4AECF0)
+void C_vt622368::SetPct_4AECF0(int i, int v)
+{
+    if (i == 0 || i == 1 || i == 2 || i == 3) {
+        if (v < 0)
+            v = 0;
+        else if (v > 100)
+            v = 100;
+        field_60[i] = v * 0.01f;
+    }
+}
+
+// 0x4AED80 — start a view scroll from the current point (+0x168/+0x16C) to
+// (x, y) clamped to the map: start, end, delta, distance, elapsed = 0.
+extern "C" double __cdecl sqrt(double v);
+#pragma intrinsic(sqrt)
+MATCH_FUNC(0x4AED80)
+void C_vt622368::ScrollTo_4AED80(float x, float y)
+{
+    field_184 = field_168;
+    field_188 = field_16c;
+    field_17c = x;
+    if (x < 0.0f)
+        field_17c = 0;
+    if ((float)world_8c->map_34->w_08 <= field_17c)
+        field_17c = (float)world_8c->map_34->w_08 - 1.0f;
+    field_180 = y;
+    if (y < 0.0f)
+        field_180 = 0;
+    if ((float)world_8c->map_34->h_0c <= field_180)
+        field_180 = (float)world_8c->map_34->h_0c - 1.0f;
+    field_190 = 0;
+    float dx = field_174 = field_17c - field_168;
+    float dy = field_178 = field_180 - field_16c;
+    field_18c = (float)sqrt(dx * dx + dy * dy);
+}
+
 WIP_FUNC(0x4ADD70)
 bool C_vt622368::M_4ADD70(int* outArr, short* outCount, short a3, short a4,
                           short a5, short a6, char a7, char a8)

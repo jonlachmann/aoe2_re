@@ -7,5 +7,5 @@
 class C_cluster_5E1A50 {
 public:
     void method_000();  // sub_5E1A50 [matched] — Source/engine-late/C_view.cpp
-    void method_001();  // sub_5E25F0 [lifted]
+    void method_001();  // sub_5E25F0 [matched] — Source/engine-late/C_vt62D080.cpp
 };

@@ -1,5 +1,8 @@
 // C_vt628FE4 — see C_vt628FE4.hpp.
 #include "C_vt628FE4.hpp"
+#ifndef MATCHED_NATIVE
+#include "../app/C_vt61CE24.hpp"
+#endif
 
 // 0x5492A0 / 0x549350 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628FE4, code 0x95; tell the unit's
@@ -97,7 +100,179 @@ C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* 
         unit_08->Get_52BDA0()->M_412BF0(0x278);
     }
 }
+
+// 0x549400 — dtor: drop the carried load (0x54A720), stop the unit's work
+// sound, then the base action dtor 0x409630.
+class C_vt628FE4_549400 : public T5492A0Action {
+public:
+    ~C_vt628FE4_549400();
+};
+MATCH_FUNC(0x549400)
+C_vt628FE4_549400::~C_vt628FE4_549400()
+{
+    ((C_vt628FE4*)this)->Stop_54A720(1);
+    if (unit_08->Get_52BDA0()) {
+        T628FE4Obj* u = (T628FE4Obj*)unit_08;
+        ((C_vt61CE24*)u)->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x278, 0, 0);
+    }
+}
 #endif
+
+// 0x549480 — arrived: hand the load to the drop site target (+0x10) when it
+// belongs to the unit's player and accepts the resource.
+// WIP: register roles only — the original keeps the drop-site id (DropId)
+// in ecx and the unit in ebp; ours swaps them (tried inline member/static
+// switch, switch returns, no unit local, int tid compare, permuter).
+WIP_FUNC(0x549480)
+void C_vt628FE4::M_549480(char ok)
+{
+    Stop_54A720(0);
+    if (ok) {
+        T628FE4Obj* t = target_10;
+        if (t) {
+            int id = unit_08->DropId();
+            if (t->owner_0c == unit_08->owner_0c) {
+                int tid = t->master_08->id_10;
+                if ((tid == 0x6d || tid == id) && unit_08->f44 > 0.0f) {
+                    SetTarget2_58(t);
+                    SetTarget_54(0);
+                    x_20 = -1.0f;
+                    y_24 = -1.0f;
+                    z_28 = -1.0f;
+                    SetCode_5C(8);
+                    return;
+                }
+            }
+            SetCode_5C(4);
+            return;
+        }
+        SetCode_5C(3);
+        return;
+    }
+    SetCode_5C(3);
+}
+
+// 0x54A470 — new drop site: go to it (code 8) when it accepts the load,
+// else move to the point (code 0xF).
+// WIP: register roles only — the original keeps the drop-site id (DropId)
+// in ecx and the unit in ebp; ours swaps them (tried inline member/static
+// switch, switch returns, no unit local, int tid compare, permuter).
+WIP_FUNC(0x54A470)
+int C_vt628FE4::M_54A470(T628FE4Obj* o, float x, float y, float z)
+{
+    int id = -1;
+    switch (unit_08->res_4c) {
+    case 2:
+    case 3:
+    case 56:
+        id = 0x248;
+        break;
+    case 1:
+        id = 0x232;
+        break;
+    case 0:
+        id = 0x44;
+        break;
+    }
+    T628FE4Obj* u = unit_08;
+    int tid;
+    if (o && o->owner_0c == u->owner_0c
+        && ((tid = o->master_08->id_10) == 0x6d || tid == id) && u->f44 > 0.0f) {
+        if (o != target_14 || state_0c != 8) {
+            SetTarget_54(0);
+            x_20 = -1.0f;
+            y_24 = -1.0f;
+            z_28 = -1.0f;
+            SetTarget2_58(o);
+            SetCode_5C(8);
+        }
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xf);
+    return 1;
+}
+
+// 0x54A5A0 — new target: a drop site (code 8), another work object
+// (code 4), or a point (code 0xF).
+// WIP: register roles only — the original keeps the drop-site id (DropId)
+// in ecx and the unit in ebp; ours swaps them (tried inline member/static
+// switch, switch returns, no unit local, int tid compare, permuter).
+WIP_FUNC(0x54A5A0)
+int C_vt628FE4::M_54A5A0(T628FE4Obj* o, float x, float y, float z)
+{
+    if (o) {
+        if (o == target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+            return 1;
+        T628FE4Obj* u = unit_08;
+        int id = u->DropId();
+        if (o->owner_0c == u->owner_0c) {
+            int tid = o->master_08->id_10;
+            if (tid == 0x6d || tid == id) {
+            f2c = 0;
+            SetTarget_54(0);
+            x_20 = -1.0f;
+            y_24 = -1.0f;
+            z_28 = -1.0f;
+            SetTarget2_58(o);
+            SetCode_5C(8);
+            return 1;
+            }
+        }
+        SetTarget_54(o);
+        x_20 = o->x_38;
+        y_24 = o->y_3c;
+        z_28 = o->z_40;
+        SetTarget2_58(0);
+        Stop_54A720(0);
+        SetCode_5C(4);
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    SetTarget_54(0);
+    SetCode_5C(0xf);
+    return 1;
+}
+
+// 0x54A720 — drop the carried resource (unit slot 0x88) unless the unit
+// still works the target's matching resource.
+// WIP: tail merging only — the original shares the f44<=0 drop call with the
+// generic drop at the end (reloading +0x08 there); ours (this shape) keeps them
+// apart. The same source shape in 0x5429A0's TU merges (see C_vt6286E8.cpp).
+WIP_FUNC(0x54A720)
+void C_vt628FE4::Stop_54A720(int force)
+{
+    T628FE4Obj* u = unit_08;
+    if (!(u->f44 > 0.0f)) {
+        u->Set_88(-1, 0);
+        return;
+    }
+    short r = u->res_4c;
+    if (r == 0x39)
+        return;
+    if (!force) {
+        T628FE4Obj* t = target_10;
+        if (t) {
+            if (t->res_4c == 0xc) {
+                short i = t->Group_536FF0(r);
+                if (i != -1) {
+                    if (t->carry_170[i] > 0)
+                        return;
+                    unit_08->Set_88(-1, 0);
+                    return;
+                }
+            } else if (r == t->res_4c) {
+                return;
+            }
+        }
+    }
+    unit_08->Set_88(-1, 0);
+}
 
 // 0x54A7B0 — scan the visible tiles within the unit type's range (+0x2C)
 // for objects of type 0x252 and try to claim each (0x54A8F0).

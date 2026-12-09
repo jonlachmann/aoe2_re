@@ -1,4 +1,5 @@
 #include "C_pnl_lst.hpp"
+#include "ui/C_pnl_txt.hpp"
 #include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -1117,6 +1118,77 @@ char* C_vt622744::M_4B2A50()
     return field_100 ? (char*)((C_pnl_lst*)field_100)->M_4BD490() : 0;
 }
 
+// 0x4B6330 — draw (slot +0x30): background (0x4BC360), the visible rows
+// (slot +0x114, highlighted when focused/held/+0x1C8 and the row is the
+// selection), then a two-pixel separator (colour +0x1C4) under every empty
+// row when +0x1C0 is set, the border (0x4BC560) and the selection frame.
+extern void (__stdcall *cv_61c06c)(int a1, int a2);
+extern int (__stdcall *cv_61C038)(void* a1, int a2);
+extern void (__stdcall *cv_61C074)(int a1, int a2);
+MATCH_FUNC(0x4B6330)
+void C_pnl_lst::Draw_4B6330()
+{
+    int i = 0;
+    field_38 = 0;
+    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+        return;
+    ((C_pnl_txt*)this)->M_4BC360();
+    slot_10(i);
+    int dc = field_20->GetDC_45FE50(0x653724);
+    if (dc != 0)
+    {
+        cv_61c06c(dc, field_8c);
+        int saved = cv_61C038((void*)dc, field_108);
+        cv_61C074(dc, 1);
+        short bx = field_100;
+        while (bx <= field_102)
+        {
+            if ((field_78 != 0 || field_68 != 0 || field_1c8 != 0)
+                && field_100 + (short)i == field_104)
+                slot_69(dc, i, bx, 1);
+            else
+                slot_69(dc, i, bx, 0);
+            bx++;
+            i++;
+        }
+        cv_61C038((void*)dc, saved);
+        cv_61c06c(dc, 0);
+        field_20->ReleaseDC_45FEA0(0x653724);
+    }
+    if (field_1c0 != 0)
+    {
+        int locked = 0;
+        short row = field_100;
+        short n = 0;
+        for (; row <= field_102; row++, n++)
+        {
+            if (*slot_71(row) != 0)
+                continue;
+            if (!locked)
+            {
+                if (!field_20->Lock_45FD90(0x653724, 1))
+                    goto done;
+                locked = 1;
+            }
+            int h = *(int*)&field_158;
+            if (field_19c > 0)
+                h += field_19c * 2 - 1;
+            int x = field_0c + 4;
+            int y = n * h + field_198 + h / 2 + field_10 + field_19c - 4;
+            int len = field_14 - 8;
+            field_20->HLine_461370(x, y, len, field_1c4);
+            y++;
+            field_20->HLine_461370(x, y, len, field_1c4);
+        }
+        if (locked)
+            field_20->Unlock_45FE10(0x653724);
+    }
+done:
+    ((C_pnl_txt*)this)->M_4BC560();
+    DrawHighlight_4B6560();
+    slot_11();
+}
+
 // 0x4B6560 — pnl_lst::draw_highlight: when enabled (+0x1BC) and the current
 // row (+0x104) is visible (+0x100..+0x102), measure its rect through 0x4BCBC0
 // on a DC, then lock the draw area and frame the row (inset by +0x198
@@ -1192,6 +1264,16 @@ MATCH_FUNC(0x4B67E0)
 int S4BGetBulk::Get_4B67E0()
 {
     return *(int*)((char*)this + 0x1bc);
+}
+
+// 0x4B67F0 — focus (slot +0xD0): base focus, then tell the parent (code 1)
+// the selected row when focused.
+MATCH_FUNC(0x4B67F0)
+void C_pnl_lst::Focus_4B67F0(int on)
+{
+    Focus_4A1E20(on);
+    if (field_78 != 0 && field_40 != 0 && field_104 > -1 && field_104 < field_fc)
+        field_40->slot_49(this, 1, field_104, 0);
 }
 
 MATCH_FUNC(0x4B6840)
@@ -1826,6 +1908,72 @@ int C_pnl_lst::M_4B5B60(int a1, int a2, int a3)
     return 0;
 }
 
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+// 0x4B5C40 — mouse move while held: inside the list select the row under the
+// point; above/below it arm the auto-scroll one-shot (+0x1B4 up / +0x1B8
+// down) with the tick base backdated by +0x1B0.
+MATCH_FUNC(0x4B5C40)
+int C_pnl_lst::MouseMove_4B5C40(int x, int y, int ctrl, int shift)
+{
+    if (y >= field_10 && y < field_18 + field_10)
+    {
+        field_1b4 = 0;
+        field_1b8 = 0;
+        M_4B5E30(x, y);
+        return 1;
+    }
+    if (y < field_10)
+    {
+        field_1b8 = 0;
+        if (field_1b4 == 0)
+        {
+            field_1b4 = 1;
+            field_1ac = timeGetTime() - field_1b0;
+        }
+        return 1;
+    }
+    if (y > field_18 + field_10 - 1)
+    {
+        field_1b4 = 0;
+        if (field_1b8 == 0)
+        {
+            field_1b8 = 1;
+            field_1ac = timeGetTime() - field_1b0;
+        }
+        return 1;
+    }
+    field_1b4 = 0;
+    field_1b8 = 0;
+    return 1;
+}
+
+// 0x4B5D10 — mouse up: release capture, stop auto-scroll, notify the parent
+// (code 2) with the selected row.
+MATCH_FUNC(0x4B5D10)
+int C_pnl_lst::MouseUp_4B5D10(int x, int y, int ctrl, int shift)
+{
+    Hook_4A1CD0();
+    field_1b4 = 0;
+    field_1b8 = 0;
+    if (field_40 != 0 && field_104 > -1 && field_104 < field_fc)
+        field_40->slot_49(this, 2, field_104, 1);
+    return 1;
+}
+
+// 0x4B5D60 — double click: select the row under the point; when it was
+// already selected, notify the parent (code 3).
+MATCH_FUNC(0x4B5D60)
+int C_pnl_lst::DblClick_4B5D60(int x, int y, int ctrl, int shift)
+{
+    short row = M_4B5DD0(x, y);
+    if (row == -1)
+        return 0;
+    M_4B5E30(x, y);
+    if (field_104 == row && field_40 != 0 && field_104 > -1 && field_104 < field_fc)
+        field_40->slot_49(this, 3, field_104, 0);
+    return 1;
+}
+
 // 0x4B5DD0 — compute the visible row from the third stack argument. The stride
 // at +0x158 is enlarged by 2*(+0x19C)-1 when the +0x19C mode is set; the
 // quotient of (a3 - +0x198 - +0x10 - +0x19C) by that stride is added to the
@@ -1858,6 +2006,93 @@ __int16 C_pnl_lst::M_4B5E30(int a2, int a3)
     if (result != -1)
         result = Hook_4B60B0(1, result, 1);
     return result;
+}
+
+// 0x4B5E60 — key handler: arrows/Page/Home/End move the selection through
+// 0x4B60B0 (notify code 2 on change); Enter notifies code 3.
+MATCH_FUNC(0x4B5E60)
+int C_pnl_lst::Key_4B5E60(unsigned key, int a2, int alt, int ctrl, int shift)
+{
+    short old = field_104;
+    switch (key)
+    {
+    case 0x28:
+        Hook_4B60B0(2, 0, 1);
+        break;
+    case 0x26:
+        Hook_4B60B0(3, 0, 1);
+        break;
+    case 0x22:
+        Hook_4B60B0(4, 0, 1);
+        break;
+    case 0x21:
+        Hook_4B60B0(5, 0, 1);
+        break;
+    case 0x24:
+        Hook_4B60B0(6, 0, 1);
+        break;
+    case 0x23:
+        Hook_4B60B0(7, 0, 1);
+        break;
+    case 0xD:
+        if (field_40 != 0 && old > -1 && old < field_fc)
+            field_40->slot_49(this, 3, old, 0);
+        return 1;
+    default:
+        return 0;
+    }
+    if (field_104 != old)
+        field_40->slot_49(this, 2, field_104, 2);
+    return 1;
+}
+
+// 0x4B5F60 — char (slot +0x5C): type-ahead. Find the next line after the
+// selection (else the first one before it) whose text starts with the
+// character (case-insensitive), scroll it into view unless visible or the
+// caret line already starts with it, and select it.
+extern "C" int __cdecl toupper(int c);
+MATCH_FUNC(0x4B5F60)
+int C_pnl_lst::Char_4B5F60(int ch, int count)
+{
+    int up = toupper(ch);
+    int i = 0;
+    int n;
+    for (n = field_f8; n; n = *(int*)(n + 0x24), i++)
+    {
+        if (i > field_104 && toupper(**(char**)n) == up)
+        {
+            if (i < field_100 || i > field_102)
+            {
+                char* p = (char*)M_4BD490();
+                if (p == 0 || toupper(*p) != up)
+                    M_4BBF20(1, i, 1);
+            }
+            Hook_4B60B0(1, i, 1);
+            return 1;
+        }
+    }
+    if (field_104 <= 0)
+        return 0;
+    i = 0;
+    for (n = field_f8; n; )
+    {
+        if (toupper(**(char**)n) == up)
+        {
+            if (i < field_100 || i > field_102)
+            {
+                char* p = (char*)M_4BD490();
+                if (p == 0 || toupper(*p) != up)
+                    M_4BBF20(1, i, 1);
+            }
+            Hook_4B60B0(1, i, 1);
+            return 1;
+        }
+        i++;
+        if (i >= field_104)
+            return 0;
+        n = *(int*)(n + 0x24);
+    }
+    return 0;
 }
 
 // 0x4B6090 — four-argument forwarder to the row/scroll dispatcher 4BC0B0.

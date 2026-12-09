@@ -21,3 +21,38 @@ Sd51BE20* Sd51BE20::D_51BE20(int flags)
     return this;
 }
 
+
+// 0x51BE40 — dtor: release the child panels (0x4A2120), then the screen base
+// dtor 0x4B9B50 (address-suffixed dtor view, like 0x503E00).
+
+class B51BE40 {
+public:
+    virtual void vslot_00(int a1);
+    ~B51BE40();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x7e4 - 4];
+};
+class C_vt626614_51BE40 : public B51BE40 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt626614_51BE40();
+    void* f_7e4;                  // +0x7E4
+    char pad_7e8[0x7ec - 0x7e8];
+    void* f_7ec;                  // +0x7EC
+    void* f_7f0;                  // +0x7F0
+    void* f_7f4;                  // +0x7F4
+    void* f_7f8;                  // +0x7F8
+    void* f_7fc;                  // +0x7FC
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x51BE40)
+C_vt626614_51BE40::~C_vt626614_51BE40()
+{
+    Destroy_4A2120(&f_7e4);
+    Destroy_4A2120(&f_7ec);
+    Destroy_4A2120(&f_7f0);
+    Destroy_4A2120(&f_7f4);
+    Destroy_4A2120(&f_7f8);
+    Destroy_4A2120(&f_7fc);
+}
+#endif

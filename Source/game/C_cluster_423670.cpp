@@ -21,6 +21,34 @@ S423740* S423740::Init_423740()
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4237B0 — teardown: reset (0x423A30), WSACleanup (thunk 0x6087E6) when
+// +0x214 says Winsock was started, delete[] the 160-byte records at +0x220
+// (their empty dtor is the folded 0x4237A0) and clear +0x00.
+extern "C" void __stdcall sub_6087E6();
+struct R4237B0 { char pad_00[0xa0]; ~R4237B0() {} };
+class S4237B0 {
+public:
+    int field_00;                 // +0x00
+    char pad_04[0x214 - 4];
+    int wsa_214;                  // +0x214
+    char pad_218[0x220 - 0x218];
+    R4237B0* recs_220;            // +0x220
+    void Reset_423A30();
+    void Dtor_4237B0();
+};
+MATCH_FUNC(0x4237B0)
+void S4237B0::Dtor_4237B0()
+{
+    Reset_423A30();
+    if (wsa_214)
+        sub_6087E6();
+    if (recs_220)
+        delete[] recs_220;
+    field_00 = 0;
+}
+#endif
+
 // 0x423810 — fill the 0x80-byte host name at +0x194 (gethostname thunk
 // 0x6087EC) and return it; same object as 0x423830/0x423930.
 extern "C" void __stdcall sub_6087EC(char* buf, int len);
@@ -157,4 +185,21 @@ void* S4238D0::Get_423900(unsigned int a1)
     if (p != 0)
         return p;
     return (void*)&g_64DB20;
+}
+
+// 0x423A30 — reset: clear the +0x194 host name and both record counts.
+class S423A30 {
+public:
+    char pad_00[0x194];
+    char host_194[0x218 - 0x194]; // +0x194
+    int count_218;                // +0x218
+    int count_21c;                // +0x21C
+    void Reset_423A30();
+};
+MATCH_FUNC(0x423A30)
+void S423A30::Reset_423A30()
+{
+    strcpy(host_194, g_662BE0);
+    count_21c = 0;
+    count_218 = 0;
 }

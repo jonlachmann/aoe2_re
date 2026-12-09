@@ -12,6 +12,7 @@
 #include "ui/C_vt622060.hpp"
 
 class T503FE0Txt;                 // pnl_txt-like child (0x4BCBC0), ui/C_TRIBE_Screen_Options.cpp
+class C_global_6645C4;            // hotkey table, game/C_global_6645C4.hpp
 
 class C_TRIBE_Screen_Options : public C_vt622060 {
 public:
@@ -22,7 +23,10 @@ public:
     unsigned char field_7e8;      // +0x7E8 caret blink enabled
     char pad_7e9[0x828 - 0x7e9];
     T503FE0Txt* field_828;        // +0x828 text panel with the caret
-    char pad_82c[0x840 - 0x82c];
+    char pad_82c[0x830 - 0x82c];
+    C_vt621F6C* field_830;        // +0x830 panel re-activated after a rebind
+    char pad_834[0x83c - 0x834];
+    C_global_6645C4* field_83c;   // +0x83C hotkey table (0x53B9E0, 0x472EF0)
     int field_840;                // +0x840 caret visible
     unsigned field_844;           // +0x844 last blink time
     unsigned field_848;           // +0x848 blink interval
@@ -31,6 +35,12 @@ public:
     void Draw_503FE0();           // slot +0x30
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
     int DblClick_5047E0(int button, int x, int y, int ctrl, int shift); // slot +0x7C
+    int MouseDown_504810(int button, int x, int y, int ctrl, int shift); // slot +0x70
+    int Msg_504870(unsigned msg, unsigned w, int l);  // slot +0x88
+    int Msg_5048C0(unsigned msg, unsigned w, int l);  // slot +0x8C
+    int Msg_504920(unsigned msg, unsigned w, int l);  // slot +0x80
+    int Wheel_504970(unsigned msg, unsigned w, int l); // slot +0x84
+    void Bind_5049E0(int key, int a2, int a3, int ctrl, int shift); // rebind the selected hotkey
 
     int M_407C00(int a, int b);
     int M_407C10(int a, int b, int c, int d);

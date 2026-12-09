@@ -70,6 +70,8 @@ public:
     int field_390;                // +0x390
     int field_394;                // +0x394
     void M_4B6AA0(int a1, int a2, int a3, int a4);
+    void GetRect_4B75E0(int* out);
+    void SetText_4B7EE0(int a1, int a2, int a3);
 };
 
 // 0x4B6890 — constructor: panel base, keep a1/a2/a3 at +0x308/+0x30C/+0x310,
@@ -130,6 +132,66 @@ Sd4B69A0* Sd4B69A0::D_4B69A0(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4B69C0 — destructor body: release the +0x330 GDI object and the +0x334
+// draw area, stop the +0x384 sound on the game's sound manager, free the
+// +0x38C chain (next link at +0x240), then the panel-base destructor.
+class S4B69C0Sound {
+public:
+    int M_521470(int a1);
+};
+class S4B69C0Game {
+public:
+    char pad_00[0x90];
+    S4B69C0Sound* field_90;       // +0x90 sound manager
+};
+extern S4B69C0Game* g_6645c4;
+class S4B69C0Draw {
+public:
+    void Destroy_45FA20();
+};
+extern int (__stdcall *g_61C098)(void* a1);
+class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
+public:
+    ~C_pnl_msg_4B69C0();
+    char pad_f8[0x330 - 0xf8];
+    int field_330;                // +0x330 GDI object
+    int field_334;                // +0x334 draw area
+    char pad_338[0x384 - 0x338];
+    int field_384;                // +0x384 sound id (-1 = none)
+    char pad_388[4];
+    int field_38c;                // +0x38C chain head
+};
+MATCH_FUNC(0x4B69C0)
+C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
+{
+    if (field_330 != 0)
+    {
+        g_61C098((void*)field_330);
+        field_330 = 0;
+    }
+    S4B69C0Draw* d = (S4B69C0Draw*)field_334;
+    if (d != 0)
+    {
+        d->Destroy_45FA20();
+        sub_5F90B0(d);
+        field_334 = 0;
+    }
+    if (field_384 != -1)
+    {
+        if (g_6645c4->field_90)
+            g_6645c4->field_90->M_521470(field_384);
+        field_384 = -1;
+    }
+    while (field_38c != 0)
+    {
+        int n = field_38c;
+        field_38c = *(int*)(n + 0x240);
+        sub_5F90B0((void*)n);
+    }
+}
+#endif
 
 #ifndef MATCHED_NATIVE
 
@@ -224,3 +286,34 @@ void S4B6C30::M_4B6C30(int a, int b, int c)
     field_c = c;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4B75E0 — the visible text rect: the +0x358 one when the +0x334 draw area
+// exists and the panel is drawable with text (+0x2FC), else the +0x90 rect.
+struct S4B75E0Rect {
+    int l, t, r, b;
+};
+MATCH_FUNC(0x4B75E0)
+void C_pnl_msg_4B6890::GetRect_4B75E0(int* out)
+{
+    if (field_334 && field_20 && *(int*)((char*)this + 0x70) && *(int*)((char*)this + 0x6c)
+        && field_2fc)
+        *(S4B75E0Rect*)out = *(S4B75E0Rect*)((char*)this + 0x358);
+    else
+        *(S4B75E0Rect*)out = *(S4B75E0Rect*)((char*)this + 0x90);
+}
+
+// 0x4B7EE0 — set the message (a1) with its two parameters; on change mark
+// dirty (+0xF7) and redraw (slot +0x20).
+MATCH_FUNC(0x4B7EE0)
+void C_pnl_msg_4B6890::SetText_4B7EE0(int a1, int a2, int a3)
+{
+    if (field_308 != a1)
+    {
+        field_308 = a1;
+        field_30c = a2;
+        field_310 = a3;
+        field_f7 = 1;
+        ((S4B6AAVT*)this)->V20(1);
+    }
+}
+#endif

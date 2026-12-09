@@ -6,6 +6,7 @@
 extern int __cdecl sub_5F90B0(int a1);
 extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void* __cdecl sub_5F8F80(int size);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 
 // 0x5DD520 / 0x5DD5F0 — per-player visible-object lists: walk the tiles of a
@@ -67,6 +68,8 @@ public:
     V5DD_Player* player_c;        // +0x0C
     int enabled_10;               // +0x10
     V5DD_ObjLists* Init_5DD260(V5DD_Player* player, int n);
+    void Free_5DD430();
+    void Save_5DD490(int fd);
     void Scan_5DD520(V5DD_PtSrc* src);
     void Add_5DD5F0(int id, int cls);
     int Remove_5DD6E0(int id, int cls);
@@ -93,6 +96,37 @@ V5DD_ObjLists* V5DD_ObjLists::Init_5DD260(V5DD_Player* player, int n)
     }
     player_c = player;
     return this;
+}
+
+// 0x5DD430 — free the per-class lists and the three arrays.
+MATCH_FUNC(0x5DD430)
+void V5DD_ObjLists::Free_5DD430()
+{
+    for (int i = 0; i < enabled_10; i++)
+        if (lists_0[i] != 0)
+            sub_5F90B0(lists_0[i]);
+    if (lists_0 != 0)
+        sub_5F90B0(lists_0);
+    if (cap_4 != 0)
+        sub_5F90B0(cap_4);
+    if (count_8 != 0)
+        sub_5F90B0(count_8);
+}
+
+// 0x5DD490 — save: the class count, each class's capacity and count, then
+// the live entries of every non-empty list.
+MATCH_FUNC(0x5DD490)
+void V5DD_ObjLists::Save_5DD490(int fd)
+{
+    int i;
+    sub_4BEBD0(fd, &enabled_10, 4);
+    for (i = 0; i < enabled_10; i++) {
+        sub_4BEBD0(fd, &cap_4[i], 4);
+        sub_4BEBD0(fd, &count_8[i], 4);
+    }
+    for (i = 0; i < enabled_10; i++)
+        if (count_8[i] > 0)
+            sub_4BEBD0(fd, lists_0[i], count_8[i] * 8);
 }
 
 MATCH_FUNC(0x5DD520)

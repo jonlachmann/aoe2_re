@@ -11,21 +11,36 @@ class T41AAC0 {
 public:
     virtual void Delete_0(int flags);          // +0x00 scalar deleting dtor
     virtual void Init_04(int a, int b);        // +0x04
-    virtual void Vt_2();
+    virtual void Save_08(int fd);              // +0x08
     virtual void Update_0C(float dt, float speed);  // +0x0C
     virtual void Draw_10(short facing, int x, int y, int a4, int a5, int a6,
                          int a7, int view);    // +0x10
-    virtual void Vt_5();
-    virtual void Vt_6();
+    virtual void Vt_14(int a1, int x, int y, int a4, int a5, int view);  // +0x14
+    virtual void Vt_18(int a1, int x, int y, int a4, int a5, char a6);  // +0x18
     virtual short Get_1C();                    // +0x1C
     virtual char Get_20();                     // +0x20
     virtual void Set_24(int v);                // +0x24
     virtual void Vat_28(int a, int b);         // +0x28
     virtual char M_2C(int v);                  // +0x2C
     virtual bool Done_30();                    // +0x30
+    virtual short Get_34(int v);               // +0x34
+    virtual char M_38(int a1, int a2, int a3, int a4, int a5);  // +0x38
     int M_41B010();                            // 0x41B010 (app/free_app.cpp)
+    unsigned char M_41B000();                  // 0x41B000 (app/free_app.cpp)
 
     int id_04;                    // +0x04 graphic pointer, used as the lookup key
+    char pad_08[4];
+    int x_0c;                     // +0x0C draw offset x
+    int y_10;                     // +0x10 draw offset y
+};
+
+// 0x41A480: the list's own slot +0x30 loads one sprite record.
+class V41A480 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual char Load_30(int fd, char flag, int a2);   // +0x30
 };
 
 struct N41AAC0 {
@@ -59,7 +74,10 @@ public:
 
     C_vt61DDB0* Init_41A420(int v);   // 0x41A420 ctor
     void Dtor_41A460();
+    void Load_41A480(int fd, int a2);
+    void Save_41A630(int fd);
     void Clear_41A690();
+    N41AAC0* Rebuild_41A6F0();
     void Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5);
     void Remove_41A820(int id);
     void Update_41A890(float dt, float speed);
@@ -69,5 +87,12 @@ public:
     char Get_41AA60(int id);
     void Set_41AA90(int id, int v);
     void M_41AAC0(int arg, int unused1, int unused2);
+    void M_41A9A0(int a1, short x, short y, int a4, int a5);
+    void M_41A9F0(int a1, short x, short y, int a4, int a5, char a6);
     char M_41AAF0(int id, int v);
+    bool Done_41AB20(int id);
+    short Get_41AB50(int id, int v);
+    char M_41AB80(int a1, int a2, int a3, int a4, int id, int a6);
+    unsigned char Min_41ABD0();
+    char M_41AC30(int id);
 };

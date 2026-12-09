@@ -47,6 +47,27 @@ C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shado
     return this;
 }
 
+// 0x41AD20 — load ctor: vtable, kind 1, the graphic by saved id from the
+// table (-1 = none), then the draw offset, frame and owner-only flag.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+MATCH_FUNC(0x41AD20)
+C_vt61DE70* C_vt61DE70::Load_41AD20(int fd, int* gfx_table)
+{
+    short id;
+    *(int*)this = 0x61de70;
+    *((unsigned char*)this + 8) = 1;
+    sub_4BE980(fd, &id, 2);
+    if (id >= 0)
+        field_04 = gfx_table[id];
+    else
+        field_04 = 0;
+    sub_4BE980(fd, &field_0C, 4);
+    sub_4BE980(fd, &field_10, 4);
+    sub_4BE980(fd, &field_14, 2);
+    sub_4BE980(fd, &field_16, 1);
+    return this;
+}
+
 MATCH_FUNC(0x41AD00)
 Sd41AD00* Sd41AD00::D_41AD00(int flags)
 {
@@ -71,6 +92,26 @@ void C_vt61DE70::M_41ADB0(int a, int b)
     f[0x10 / 4] = b;
 }
 
+// 0x41ADD0 — save: kind byte, the graphic's id (+0x72, -1 without one), the
+// draw offset, frame and owner-only flag.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+struct G41ADD0 { char pad_00[0x72]; short id_72; };
+MATCH_FUNC(0x41ADD0)
+void C_vt61DE70::Save_41ADD0(int fd)
+{
+    short id;
+    if (field_04)
+        id = ((G41ADD0*)field_04)->id_72;
+    else
+        id = -1;
+    sub_4BEBD0(fd, pad_08, 1);
+    sub_4BEBD0(fd, &id, 2);
+    sub_4BEBD0(fd, &field_0C, 4);
+    sub_4BEBD0(fd, &field_10, 4);
+    sub_4BEBD0(fd, &field_14, 2);
+    sub_4BEBD0(fd, &field_16, 1);
+}
+
 MATCH_FUNC(0x41AE50)
 void C_vt61DE70::Draw_41AE50(short facing, int x, int y, int a4, int a5,
                              int a6, int a7, C_vt61DEB8_View* view)
@@ -82,6 +123,22 @@ void C_vt61DE70::Draw_41AE50(short facing, int x, int y, int a4, int a5,
     } else if (field_04)
         ((C_vt61DEB8_Drawer*)field_04)->Draw_525D20(facing, (short)field_14,
             field_0C + x, field_10 + y, a4, a5, a6, a7, 0);
+}
+
+MATCH_FUNC(0x41AED0)
+void C_vt61DE70::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
+{
+    (void)view;
+    if (field_04)
+        ((C_vt61DEB8_Drawer*)field_04)->M_525E50(a1, (short)field_14, field_0C + x,
+            field_10 + y, a4, a5);
+}
+
+MATCH_FUNC(0x41AF10)
+void C_vt61DE70::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
+{
+    if (field_04)
+        ((C_vt61DEB8_Drawer*)field_04)->M_525F50(a1, (short)field_14, a2, a3, a4, a5, a6);
 }
 
 MATCH_FUNC(0x41AF50)
@@ -112,6 +169,14 @@ unsigned short C_vt61DE70::Get_41AFA0(short a1)
     if (field_04)
         ((C_vt61DEB8_Drawer*)field_04)->M_525A40(a1, 0, &r);
     return r;
+}
+
+MATCH_FUNC(0x41AFD0)
+char C_vt61DE70::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
+{
+    if (!field_04)
+        return 0;
+    return ((C_vt61DEB8_Drawer*)field_04)->M_526160(a1, a2, a3, a4, a5, 0);
 }
 
 MATCH_FUNC(0x41B5F0)

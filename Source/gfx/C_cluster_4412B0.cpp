@@ -820,6 +820,52 @@ void sub_4437F0(int v)
     g_66A478 = (CompState*)v;
     *(int*)(v + 0x38178) = 0xABCD1234;
 }
+
+// 0x443810 — compressor init: publish the state block, clamp the level to
+// 1..1500, store the parameters, reset the tables (0x4438E0) and stamp it.
+void sub_4438E0();
+MATCH_FUNC(0x443810)
+int sub_443810(int v, int level, int a3, int a4, int a5, int a6, int a7)
+{
+    g_66A478 = (CompState*)v;
+    if (level >= 1)
+    {
+        if (level > 0x5dc)
+            level = 0x5dc;
+    }
+    else
+        level = 1;
+    g_66A478->f_38134 = level;
+    g_66A478->f_38138 = a3;
+    g_66A478->f_3813C = a4;
+    g_66A478->f_38164 = a5;
+    g_66A478->f_38168 = a6;
+    g_66A478->f_38170 = g_66A478->f_38164;
+    g_66A478->f_38174 = g_66A478->f_38168;
+    g_66A478->f_3816C = a7;
+    g_66A478->f_38150 = 0x1000;
+    sub_4438E0();
+    g_66A478->magic = 0x12345678;
+    return 0;
+}
+
+// 0x4438E0 — reset the hash chains (prev/link, then head) to 0xFFFF and the
+// bit/output cursors.
+MATCH_FUNC(0x4438E0)
+void sub_4438E0()
+{
+    int i;
+    for (i = 0; i < 0x8000; i++)
+    {
+        g_66A478->link[i] = 0xffff;
+        g_66A478->prev[i] = 0xffff;
+    }
+    for (i = 0; i < 0x2000; i++)
+        g_66A478->head[i] = 0xffff;
+    g_66A478->bitp = g_66A478->bits;
+    g_66A478->bitcnt = 0x20;
+    g_66A478->outp = g_66A478->out;
+}
 #endif
 
 // 0x443960 — size of the compressor state block (sizeof(CompState)).

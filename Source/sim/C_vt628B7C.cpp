@@ -101,6 +101,33 @@ C_vt628B7C_546850::C_vt628B7C_546850(T546850Unit* unit, short type, int a3, char
 }
 #endif
 
+// 0x546900 — dtor: an unfinished make (state 6/10) in a running game gives
+// back the type's count and attribute 0x51 (and its reservation when it
+// was not prepaid); stop the work sound; base action dtor 0x409630.
+#ifndef MATCHED_NATIVE
+#include "engine-late/C_vt62D238.hpp"
+class C_vt628B7C_546900 : public T546850Action {
+public:
+    ~C_vt628B7C_546900();
+};
+MATCH_FUNC(0x546900)
+C_vt628B7C_546900::~C_vt628B7C_546900()
+{
+    C_vt628B7C* self = (C_vt628B7C*)this;
+    if (self->state_0c == 6 || self->state_0c == 10) {
+        C_vt62D238* w = g_6645c4->field_41c;
+        if (!w->game_state_29) {
+        self->unit_08->owner_0c->Count_4AEA70(self->type_40, -1);
+        self->unit_08->owner_0c->AddAttr_78(0x51, -self->unit_08->owner_0c->Attr_5A5AD0(self->type_40, 0));
+        if (!self->paid_3c)
+            self->unit_08->owner_0c->Release_59FA00(self->type_40);
+        }
+    }
+    if (self->unit_08->Get_52BDA0())
+        self->unit_08->M_170(self->unit_08->id_04, self->unit_08->id_04, 0x1fa, 0x26b, 0, 0);
+}
+#endif
+
 // 0x5469F0 — vtable +0x14 save: base 0x4098D0, then +0x40 (2) / +0x44 / +0x48.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
@@ -202,6 +229,57 @@ char C_vt628B7C::Update_546BA0()
     }
     }
     return 0;
+}
+
+// 0x546FF0 — place the made object: type 0x53 becomes 0x125 half of the
+// time; find a spot next to the unit (0x532030), then create it there
+// (type slot +0x1C) and return the new object in *out.
+extern int __cdecl sub_5FCA45();
+class T546FF0Type {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06();
+    virtual int Make_1C(T628B7CPlayer* owner, float x, float y, int z);   // +0x1C
+};
+class T546FF0Unit {
+public:
+    char pad_00[0x0c];
+    T628B7CPlayer* owner_0c;      // +0x0C
+    char pad_10[0x40 - 0x10];
+    int z_40;                     // +0x40
+    char Spot_532030(T546FF0Type* t, float* x, float* y);
+};
+MATCH_FUNC(0x546FF0)
+char C_vt628B7C::Make_546FF0(int* out)
+{
+    int id = type_40;
+    if (id == 0x53 && sub_5FCA45() % 100 >= 50)
+        id = 0x125;
+    T546FF0Type* t = (T546FF0Type*)unit_08->owner_0c->types_74[id];
+    float x = -1.0f;
+    float y = -1.0f;
+    if (((T546FF0Unit*)unit_08)->Spot_532030(t, &x, &y)) {
+        T546FF0Unit* u = (T546FF0Unit*)unit_08;
+        *out = t->Make_1C(u->owner_0c, x, y, u->z_40);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x547080 — cancel: give back the type's count and attribute 0x51, stop
+// (state 1), release the reservation unless prepaid, notify the game (0x67)
+// and play the cancel sound.
+MATCH_FUNC(0x547080)
+int C_vt628B7C::Cancel_547080()
+{
+    unit_08->owner_0c->Count_4AEA70(type_40, -1);
+    unit_08->owner_0c->AddAttr_78(0x51, -unit_08->owner_0c->Attr_5A5AD0(type_40, 0));
+    Vat_5C(1);
+    if (!paid_3c)
+        unit_08->owner_0c->Release_59FA00(type_40);
+    g_6645c4->Notify_40(0x67, unit_08->owner_0c->id_9c, type_40, 0, 0);
+    unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x26b, 0, 0);
+    return 1;
 }
 
 // 0x547130 — report the type being made and its progress in percent (100

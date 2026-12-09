@@ -36,10 +36,13 @@ public:
     T628B7CType** types_74;       // +0x74
     char pad_78[0x8c - 0x78];
     T628B7CWorld* world_8c;       // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C player id
     int IsHuman_48F970();
     void Count_4AEA70(int id, int delta);
     char CanMake_59F980(short id, float n, int a3);
     float Attr_5A5AD0(int id, int a2);
+    void Release_59FA00(short id);
 };
 class T628B7CUnit {
 public:
@@ -55,6 +58,7 @@ public:
     T628B7CPlayer* owner_0c;      // +0x0C
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48
+    void* Get_52BDA0();
 };
 
 class C_vt628B7C {
@@ -81,5 +85,7 @@ public:
     void SetState_546B40(unsigned char s);
     char Update_546BA0();
     char Finish_546CC0();
+    int Cancel_547080();
+    char Make_546FF0(int* out);
     void Progress_547130(short* type, short* pct, int a3, int a4);
 };

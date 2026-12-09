@@ -320,6 +320,54 @@ void S4013E0::M_4013E0()
     sub_409630();
 }
 #ifndef MATCHED_NATIVE
+// 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
+// (+0x72) of the three master-object references (-1 when unset).
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+class Ta4098D0_4013F0 { public: void Other_4098D0(int a1); };
+struct Id72_4013F0 { char pad[0x72]; short id_72; };
+class T_4013F0 {
+public:
+    char pad_00[0x40];
+    Id72_4013F0* field_40;        // +0x40
+    Id72_4013F0* field_44;        // +0x44
+    Id72_4013F0* field_48;        // +0x48
+    int field_4c;                 // +0x4C
+    int field_50;                 // +0x50
+    short field_54;               // +0x54
+    short field_56;               // +0x56
+    unsigned char field_58;       // +0x58
+    unsigned char field_59;       // +0x59
+    unsigned char field_5a;       // +0x5A
+    char pad_5b;
+    float field_5c;               // +0x5C
+    float field_60;               // +0x60
+    float field_64;               // +0x64
+    void Save_4013F0(int fd);
+};
+MATCH_FUNC(0x4013F0)
+void T_4013F0::Save_4013F0(int fd)
+{
+    short id;
+    ((Ta4098D0_4013F0*)this)->Other_4098D0(fd);
+    sub_4BEBD0(fd, &field_4c, 4);
+    sub_4BEBD0(fd, &field_50, 4);
+    sub_4BEBD0(fd, &field_54, 2);
+    sub_4BEBD0(fd, &field_56, 2);
+    sub_4BEBD0(fd, &field_58, 1);
+    sub_4BEBD0(fd, &field_59, 1);
+    sub_4BEBD0(fd, &field_5a, 1);
+    if (field_40) id = field_40->id_72; else id = -1;
+    sub_4BEBD0(fd, &id, 2);
+    if (field_44) id = field_44->id_72; else id = -1;
+    sub_4BEBD0(fd, &id, 2);
+    if (field_48) id = field_48->id_72; else id = -1;
+    sub_4BEBD0(fd, &id, 2);
+    sub_4BEBD0(fd, &field_5c, 4);
+    sub_4BEBD0(fd, &field_60, 4);
+    sub_4BEBD0(fd, &field_64, 4);
+}
+#endif
+#ifndef MATCHED_NATIVE
 // 0x61C71C action (type 3): +0x30 parameter, +0x40 flag (1 by default).
 #define T3_FIELDS \
     short type_04;                /* +0x04 */ \
@@ -386,6 +434,79 @@ void S402EB0::M_402EB0()
     *(void**)this = (void*)0x61C71C;
     sub_409630();
 }
+#ifndef MATCHED_NATIVE
+// 0x402EC0 — type-3 action slot +0x1C: a busy actor (+0x20) fails (0xD); no
+// target, or a target whose slot +0xDC refuses, moves on (state 4); else post
+// 0xBF9 (type-80 target) / 0xBFA for the owner's player and enter state 0xB.
+struct M402EC0 { char pad_00[4]; unsigned char type_04; };
+struct P402EC0 { char pad_00[0x9c]; int id_9c; };
+class T402EC0Tgt {
+public:
+    virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
+    virtual void t4(); virtual void t5(); virtual void t6(); virtual void t7();
+    virtual void t8(); virtual void t9(); virtual void t10(); virtual void t11();
+    virtual void t12(); virtual void t13(); virtual void t14(); virtual void t15();
+    virtual void t16(); virtual void t17(); virtual void t18(); virtual void t19();
+    virtual void t20(); virtual void t21(); virtual void t22(); virtual void t23();
+    virtual void t24(); virtual void t25(); virtual void t26(); virtual void t27();
+    virtual void t28(); virtual void t29(); virtual void t30(); virtual void t31();
+    virtual void t32(); virtual void t33(); virtual void t34(); virtual void t35();
+    virtual void t36(); virtual void t37(); virtual void t38(); virtual void t39();
+    virtual void t40(); virtual void t41(); virtual void t42(); virtual void t43();
+    virtual void t44(); virtual void t45(); virtual void t46(); virtual void t47();
+    virtual void t48(); virtual void t49(); virtual void t50(); virtual void t51();
+    virtual void t52(); virtual void t53(); virtual void t54();
+    virtual char V_DC();          // +0xDC
+    int id_04;
+    M402EC0* master_08;           // +0x08
+};
+struct U402EC0 { char pad_00[0xc]; P402EC0* owner_0c; char pad_10[0x20 - 0x10]; int field_20; };
+class G402EC0 {
+public:
+    virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3();
+    virtual void g4(); virtual void g5(); virtual void g6(); virtual void g7();
+    virtual void g8(); virtual void g9(); virtual void g10(); virtual void g11();
+    virtual void g12(); virtual void g13(); virtual void g14(); virtual void g15();
+    virtual void g16();
+    virtual void V_44(int msg, int player);   // +0x44
+};
+class G403490;
+extern G403490* g_6645c4;   // game object (view type as at 0x403490)
+class T_402EC0 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void SetState_5C(unsigned char st);  // +0x5C
+    char pad_04[4];
+    U402EC0* unit_08;             // +0x08
+    char pad_0c[4];
+    T402EC0Tgt* target_10;        // +0x10
+    void M_402EC0(char a1);
+};
+MATCH_FUNC(0x402EC0)
+void T_402EC0::M_402EC0(char a1)
+{
+    if (unit_08->field_20)
+    {
+        SetState_5C(0xd);
+        return;
+    }
+    if (target_10 == 0 || target_10->V_DC())
+    {
+        SetState_5C(4);
+        return;
+    }
+    if (target_10->master_08->type_04 == 0x50)
+        ((G402EC0*)g_6645c4)->V_44(0xbf9, unit_08->owner_0c->id_9c);
+    else
+        ((G402EC0*)g_6645c4)->V_44(0xbfa, unit_08->owner_0c->id_9c);
+    SetState_5C(0xb);
+}
+#endif
 #ifndef MATCHED_NATIVE
 // 0x403490 — type-3 action (gather/attack-object) completion step: a
 // villager carrying a stockpile resource drops its rounded load on the owner,
@@ -1038,6 +1159,91 @@ void C_vt61C524::M_401500(char a1)
         SetState_4015F0(0xd);
 }
 
+#ifndef MATCHED_NATIVE
+// 0x402110 — retarget to unit t (a type-80 unit's +0x1C4 holder replaces it
+// when the actor has +0x138 range): accept if already moving to it, else when
+// in work range (0x52BDA0 slot +0xC8) or within the +0x4C range (+0.5 when
+// slot +0x128 <= 0.1): set the target, store its point, state 4.
+struct M_402110v {
+    char pad_00[4];
+    unsigned char type_04;        // +0x04
+    char pad_05[0x138 - 5];
+    float field_138;              // +0x138
+};
+class U_402110 {
+public:
+    virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
+    virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
+    virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
+    virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
+    virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19();
+    virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();
+    virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
+    virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31();
+    virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35();
+    virtual void u36(); virtual void u37(); virtual void u38(); virtual void u39();
+    virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43();
+    virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47();
+    virtual void u48(); virtual void u49(); virtual void u50(); virtual void u51();
+    virtual void u52(); virtual void u53(); virtual void u54(); virtual void u55();
+    virtual void u56(); virtual void u57(); virtual void u58(); virtual void u59();
+    virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63();
+    virtual void u64(); virtual void u65(); virtual void u66(); virtual void u67();
+    virtual void u68(); virtual void u69();
+    virtual float V_118();        // +0x118
+    virtual void u71(); virtual void u72(); virtual void u73();
+    virtual float V_128();        // +0x128
+    int id_04;                    // +0x04
+    M_402110v* master_08;         // +0x08
+    char pad_0c[0x38 - 0xc];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad_44[0x1c4 - 0x44];
+    U_402110* field_1c4;          // +0x1C4
+    G61C524* Get_52BDA0();
+    float Dist_52B460(U_402110* t);
+};
+class T_402110 : public C_vt61C524 {
+public:
+    U_402110* U() { return (U_402110*)field_08; }
+    int Retarget_402110(U_402110* t, int a2, int a3, int a4);
+};
+MATCH_FUNC(0x402110)
+int T_402110::Retarget_402110(U_402110* t, int a2, int a3, int a4)
+{
+    if (t != 0)
+    {
+        if (U()->master_08->field_138 > 0.0f && t->master_08->type_04 == 0x50 && t->field_1c4)
+            t = t->field_1c4;
+        if (t == (U_402110*)field_10)
+        {
+            if (state_0c == 4 || state_0c == 5 || state_0c == 11 || state_0c == 6 || state_0c == 7)
+                return 1;
+        }
+        if (U()->V_118() != 0.0f && U()->Get_52BDA0()->V_C8(t->id_04))
+            goto set;
+        {
+        float d = U()->Dist_52B460(t);
+        float r = *(float*)&field_4c;
+        if (U()->V_128() <= 0.1f)
+            r += 0.5f;
+        if (d <= r)
+            goto set;
+        }
+    }
+    return 0;
+set:
+    field_5a = 0;
+    M_402960((int)t);
+    *(float*)&field_5c = t->x_38;
+    *(float*)&field_60 = t->y_3c;
+    *(float*)&field_64 = t->z_40;
+    SetState_4015F0(4);
+    return 1;
+}
+#endif
+
 MATCH_FUNC(0x402850)
 void C_vt61C524::M_402850()
 {
@@ -1049,6 +1255,47 @@ void C_vt61C524::M_402850()
     }
     this->field_08->V_334(this->field_20, this->field_24, this->field_28, this->field_08);
     this->field_58 = 0;
+}
+
+// 0x402890 — master-object upgrade: remap the +0x40/+0x44/+0x48 references
+// from the old task entry to the new one, else from the actor's current
+// master defaults (+0xC8/+0x11C/+0x18) to the new master's.
+struct E_402890 {
+    char pad_00[0x34];
+    int f34, f38, f3c, f40;       // +0x34..+0x40
+};
+class T_402890 : public C_vt61C524 {
+public:
+    void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
+};
+MATCH_FUNC(0x402890)
+void T_402890::Remap_402890(M61C524* m, E_402890* from, E_402890* to)
+{
+    if (field_40)
+    {
+        if (from && to && field_40 == from->f34)
+            field_40 = to->f34;
+        else if (field_40 == field_08->master_08->field_c8)
+            field_40 = m->field_c8;
+    }
+    if (field_44)
+    {
+        if (from && to && field_44 == from->f38)
+            field_44 = to->f38;
+        else if (from && to && field_44 == from->f3c)
+            field_44 = to->f3c;
+        else if (field_44 == field_08->master_08->field_11c)
+            field_44 = m->field_11c;
+    }
+    if (field_48)
+    {
+        if (from && to && field_48 == from->f38)
+            field_48 = to->f38;
+        else if (from && to && field_48 == from->f3c)
+            field_48 = to->f3c;
+        else if (field_48 == field_08->master_08->field_18)
+            field_48 = m->field_18;
+    }
 }
 
 class D61C524 { public: virtual void Delete(int flags); };
@@ -1313,6 +1560,127 @@ void C_vt61C524::M_409B50(U61C524* t)
             return;
         }
         this->target_id_1c = -1;
+    }
+}
+
+#ifndef MATCHED_NATIVE
+// 0x409BD0 — re-target the +0x30 entry: find the entry with the same +0x06 id
+// in the object's +0xF8 list (searching backwards), restart the actor's 0x40
+// slot with the matching +0x34..+0x40 value, notify via slot +0x44 and the
+// +0x34 list's slot +0x1C, and store the new entry; no list clears both.
+struct E_409BD0 {
+    char pad_00[6];
+    short id_06;                  // +0x06
+    char pad_08[0x34 - 8];
+    int f34, f38, f3c, f40;       // +0x34..+0x40
+    int Match(int d)
+    {
+        if (d == f34) return f34;
+        if (d == f38) return f38;
+        if (d == f3c) return f3c;
+        if (d == f40) return f40;
+        return 0;
+    }
+};
+struct L_409BD0 {
+    char pad_00[4];
+    E_409BD0** items_04;          // +0x04
+    short count_08;               // +0x08
+};
+struct O_409BD0 {
+    char pad_00[0xf8];
+    L_409BD0* list_f8;            // +0xF8
+};
+class U_409BD0 {
+public:
+    virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
+    virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
+    virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
+    virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
+    virtual void V_40(int v);
+    char pad_04[0x10 - 4];
+    int field_10;                 // +0x10
+};
+class Q_409BD0 {
+public:
+    virtual void q0(); virtual void q1(); virtual void q2(); virtual void q3();
+    virtual void q4(); virtual void q5(); virtual void q6();
+    virtual void V_1C(O_409BD0* o, E_409BD0* from, E_409BD0* to);
+};
+class T_409BD0 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16();
+    virtual void V_44(O_409BD0* o, E_409BD0* from, E_409BD0* to);
+    char pad_04[8 - 4];
+    U_409BD0* unit_08;            // +0x08
+    char pad_0c[0x30 - 0xc];
+    E_409BD0* field_30;           // +0x30
+    Q_409BD0* field_34;           // +0x34
+    void M_409BD0(O_409BD0* o);
+};
+MATCH_FUNC(0x409BD0)
+void T_409BD0::M_409BD0(O_409BD0* o)
+{
+    if (field_30 != 0 && o->list_f8 != 0)
+    {
+        E_409BD0** items = o->list_f8->items_04;
+        int i;
+        for (i = o->list_f8->count_08 - 1; i >= 0; i--)
+        {
+            if (items[i]->id_06 == field_30->id_06)
+                break;
+        }
+        if (i < 0)
+            return;
+        E_409BD0* e = items[i];
+        U_409BD0* u = unit_08;
+        int v = e->Match(u->field_10);
+        if (v)
+            u->V_40(v);
+        V_44(o, field_30, items[i]);
+        field_34->V_1C(o, field_30, items[i]);
+        field_30 = items[i];
+        return;
+    }
+    V_44(o, 0, 0);
+    field_34->V_1C(o, 0, 0);
+}
+#endif
+
+// 0x409CC0 — action state name (state +0x0C) into buf.
+#include <string.h>
+class T_409CC0 {
+public:
+    char pad_00[0xc];
+    unsigned char state_0c;       // +0x0C
+    void StateName_409CC0(char* buf);
+};
+MATCH_FUNC(0x409CC0)
+void T_409CC0::StateName_409CC0(char* buf)
+{
+    switch (state_0c)
+    {
+    case 0: strcpy(buf, "None"); break;
+    case 1: strcpy(buf, "Done"); break;
+    case 2: strcpy(buf, "Wait"); break;
+    case 3: strcpy(buf, "Search"); break;
+    case 4: strcpy(buf, "Goto"); break;
+    case 5: strcpy(buf, "Goto2"); break;
+    case 6: strcpy(buf, "Work"); break;
+    case 7: strcpy(buf, "Work2"); break;
+    case 8: strcpy(buf, "Return"); break;
+    case 9: strcpy(buf, "Turn"); break;
+    case 10: strcpy(buf, "Delay"); break;
+    case 11: strcpy(buf, "Move"); break;
+    case 12: strcpy(buf, "Attack"); break;
+    case 13: strcpy(buf, "Failed"); break;
+    case 14: strcpy(buf, "Invalidated"); break;
+    case 15: strcpy(buf, "MoveNoSearch"); break;
+    default: strcpy(buf, "Unknown"); break;
     }
 }
 

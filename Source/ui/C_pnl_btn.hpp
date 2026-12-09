@@ -49,12 +49,16 @@ public:
     int field_280[9];             // +0x280 highlight shadow colour
     int field_2a4;                // +0x2A4
     int field_2a8;                // +0x2A8
-    char pad_2ac[0x2b8 - 0x2ac];
+    int field_2ac;                // +0x2AC hotkey modifier (shift)
+    int field_2b0;                // +0x2B0 hotkey modifier (ctrl)
+    int field_2b4;                // +0x2B4 hotkey modifier (alt)
     int field_2b8;                // +0x2B8 bevel style 1..4
     unsigned char field_2bc[6];   // +0x2BC bevel colours
     char pad_2c2[0x2c4 - 0x2c2];
     int field_2c4;                // +0x2C4 active message object
     int field_2c8;                // +0x2C8
+    int field_2cc;                // +0x2CC sound id (-1 = none)
+    unsigned char field_2d0;      // +0x2D0 keyboard-press enable
 
     void slot03_4AF9D0(int a, int b, int c, int d); // slot 3 override
     void M_4AF7D0(int a1, int a2, int a3);
@@ -72,6 +76,15 @@ public:
     int M_4B0430(int a1, int a2, int a3, int a4);
     int M_4B0590(int a1, int a2, int a3, int a4);
     void M_4B0E30();
+    int M_4B03F0(int a1, int a2, int a3, int a4);
+    int M_4B04D0(int x, int y, int a3, int a4);
+    int M_4B0620(int a1, int a2, int a3, int a4);
+    int M_4B06D0(int x, int y, int a3, int a4);
+    int M_4B0790(int a1, int a2, int a3, int a4);
+    int M_4B0820(int a1, int a2, int a3, int a4, int a5);
+    int Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift);
+    void Hook_4B0D30(int a1);
+    int M_4B0F00();
     void M_4B0E70();
 
     void SetInt_4AF350(int v);    // bevel style (+0x2B8)

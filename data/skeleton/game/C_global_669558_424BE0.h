@@ -6,15 +6,15 @@
 
 class C_global_669558 {
 public:
-    void method_000();  // sub_424BE0 [lifted]
-    void method_001();  // sub_427080 [lifted]
+    void method_000();  // sub_424BE0 [matched] — Source/game/C_cluster_424BC0.cpp
+    void method_001();  // sub_427080 [matched] — Source/game/C_global_66451C.cpp
     void method_002();  // sub_428460 [matched] — Source/game/C_global_669558.cpp
     void method_003();  // sub_428470 [matched] — Source/game/C_global_669558.cpp
-    void method_004();  // sub_42BA80 [lifted]
-    void method_005();  // sub_42D260 [lifted]
-    void method_006();  // sub_42D280 [lifted]
-    void method_007();  // sub_42D320 [lifted]
-    void method_008();  // sub_433800 [lifted]
+    void method_004();  // sub_42BA80 [wip] — Source/game/C_global_66451C.cpp
+    void method_005();  // sub_42D260 [matched] — Source/game/C_global_66451C.cpp
+    void method_006();  // sub_42D280 [matched] — Source/game/C_global_66451C.cpp
+    void method_007();  // sub_42D320 [matched] — Source/game/C_global_66451C.cpp
+    void method_008();  // sub_433800 [matched] — Source/game/C_lobby_433550.cpp
     void method_009();  // sub_437C40 [matched] — Source/ui/C_vt6251E4.cpp
     void method_010();  // sub_438EB0 [matched] — Source/game/C_cluster_438ED0.cpp
     void method_011();  // sub_439CB0 [matched] — Source/game/C_global_669558.cpp

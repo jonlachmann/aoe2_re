@@ -465,6 +465,12 @@ public:
     void Send16_43E1A0(TCmdObj** units, short n, int a3, int a4);
     void Send17_43E240(TCmdObj** units, short n, unsigned char a3, int a4);
     void Send18_43E2E0(unsigned char a1, int a2);
+    void Send19_43E320(unsigned char a1, int a2, int a3);
+    void Send1A_43E360(unsigned char a1, int a2);
+    void Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5, int a6,
+                       unsigned char a7);
+    void Send1D_43E400(unsigned char a1, int a2);
+    void Send1E_43E440(unsigned char a1, int a2, int a3);
     void Queue_43DA20(unsigned char flag, unsigned char a2, int unit, int a4, int a5,
                       unsigned char a6, float f14, float f18, float f1c, float f20,
                       unsigned char a11, unsigned char a12, unsigned char a13);
@@ -1554,6 +1560,73 @@ void TCommand61E8A0::Send18_43E2E0(unsigned char a1, int a2)
     c[1] = a1;
     *(int*)(c + 4) = a2;
     Submit_43D4A0(c, 8, a1);
+}
+
+// 0x43E320 / 0x43E360 / 0x43E3A0 / 0x43E400 / 0x43E440 — player commands
+// 0x19, 0x1A, 0x1C, 0x1D and 0x1E (player byte at +1, dword arguments from
+// +4; 0x1C carries a trailing byte at +0x18).
+MATCH_FUNC(0x43E320)
+void TCommand61E8A0::Send19_43E320(unsigned char a1, int a2, int a3)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0xc);
+    if (c == 0)
+        return;
+    c[0] = 0x19;
+    c[1] = a1;
+    *(int*)(c + 4) = a2;
+    *(int*)(c + 8) = a3;
+    Submit_43D4A0(c, 0xc, a1);
+}
+MATCH_FUNC(0x43E360)
+void TCommand61E8A0::Send1A_43E360(unsigned char a1, int a2)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    if (c == 0)
+        return;
+    c[0] = 0x1a;
+    c[1] = a1;
+    *(int*)(c + 4) = a2;
+    Submit_43D4A0(c, 8, a1);
+}
+MATCH_FUNC(0x43E3A0)
+void TCommand61E8A0::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5,
+                                   int a6, unsigned char a7)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0x1c);
+    if (c == 0)
+        return;
+    c[0] = 0x1c;
+    c[1] = a1;
+    *(int*)(c + 4) = a2;
+    *(int*)(c + 8) = a3;
+    *(int*)(c + 0xc) = a4;
+    *(int*)(c + 0x10) = a5;
+    *(int*)(c + 0x14) = a6;
+    c[0x18] = a7;
+    Submit_43D4A0(c, 0x1c, a1);
+}
+MATCH_FUNC(0x43E400)
+void TCommand61E8A0::Send1D_43E400(unsigned char a1, int a2)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    if (c == 0)
+        return;
+    c[0] = 0x1d;
+    c[1] = a1;
+    *(int*)(c + 4) = a2;
+    Submit_43D4A0(c, 8, a1);
+}
+MATCH_FUNC(0x43E440)
+void TCommand61E8A0::Send1E_43E440(unsigned char a1, int a2, int a3)
+{
+    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0xc);
+    if (c == 0)
+        return;
+    c[0] = 0x1e;
+    c[1] = a1;
+    *(int*)(c + 4) = a2;
+    *(int*)(c + 8) = a3;
+    Submit_43D4A0(c, 0xc, a1);
 }
 
 // 0x43E710 — target callback: forward the first id of a non-empty list.

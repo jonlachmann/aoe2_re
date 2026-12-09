@@ -35,6 +35,9 @@ public:
     void Shadow_525880(short prev, short cur, short facing,
                        C_vt61DEB8_View* view, int a5, int a6);
     void M_525A40(int a1, int a2, short* out);
+    void M_525E50(int a1, int frame, int x, int y, int a4, int a5);
+    void M_525F50(int a1, int frame, int a2, int a3, int a4, int a5, char a6);
+    char M_526160(int a1, int a2, int a3, int a4, int a5, int a6);
 };
 
 class C_vt61DEB8 {
@@ -59,12 +62,16 @@ public:
 
     C_vt61DEB8* Ctor_41B020(int gfx, int a2, int a3);
     void Init_41B240();
+    void Save_41B250(int fd);
     void Update_41B2C0(float dt, float speed);
     void Draw_41B4D0(short facing, int x, int y, int a4, int a5, int a6,
                      int a7, C_vt61DEB8_View* view);
+    void M_41B580(short a1, int x, int y, int a4, int a5, C_vt61DEB8_View* view);
     void M_41B600(short v);
     bool Check_41B610();
     int M_41B630(short p);
     char Get_41B660();
+    short Get_41B670(short a1);
+    char M_41B6A0(int a1, int a2, int a3, int a4, int a5);
     void Move_41B6E0();
 };

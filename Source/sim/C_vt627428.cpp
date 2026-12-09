@@ -512,6 +512,26 @@ float C_vt627428::M_537D90()
     return Sub_48E2D0();
 }
 
+// 0x530A20 — start researching: queue a 0x48 research action (ctor
+// 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
+class T530A20List { public: void Clear_4058C0(); void M_405F00(void* a); };
+class T530A20Act {
+public:
+    T530A20Act(C_vt627428* unit, int tech, int a3);
+    char pad_00[0x48];
+};
+MATCH_FUNC(0x530A20)
+char C_vt627428::Research_530A20(int tech, int a2)
+{
+    T530A20Act* a = new T530A20Act(this, tech, a2);
+    if (a) {
+        ((T530A20List*)field_1BC)->Clear_4058C0();
+        ((T530A20List*)field_1BC)->M_405F00(a);
+        return 1;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x530AC0)
 void C_vt627428::M_530AC0()
 {
@@ -1800,6 +1820,58 @@ void C_vt627428::M_533A60(int a1)
     ((T434BF0Call*)this)->M_434BF0(a1);
 }
 
+// 0x536B20 / 0x536BE0 — repair by amount (base 0x52B3A0) for building /
+// ship classes only when the owner (0x536B20) or the payer (0x536BE0) can
+// pay for the hit points actually restored (half the cost per full hp);
+// 2 = cannot afford. 0x536B20 scales the amount by hp / build time.
+struct M536B20 {
+    char pad_00[0x10];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short class_16;               // +0x16
+    char pad_18[0x2a - 0x18];
+    short hp_2a;                  // +0x2A
+    char pad_2c[0x17e - 0x2c];
+    short time_17e;               // +0x17E
+};
+class Own536B20 { public: char CanMake_59F980(short id, float n, int a3); };
+class B52B3A0 { public: char Repair_52B3A0(float amount); };
+MATCH_FUNC(0x536B20)
+char C_vt627428::Repair_536B20(float amount)
+{
+    M536B20* m = (M536B20*)field_08;
+    short c = m->class_16;
+    if (c == 0x14 || c == 0x15 || c == 0x16 || c == 2 || c == 0x35) {
+        int hp = m->hp_2a;
+        float fhp = (float)hp;
+        amount = fhp * amount / m->time_17e;
+        if (amount + hp_30 > fhp)
+            amount = fhp - hp_30;
+        if (((Own536B20*)owner_0C)->CanMake_59F980(m->id_10, amount / (hp + hp), 1))
+            return ((B52B3A0*)this)->Repair_52B3A0(amount);
+        return 2;
+    }
+    return ((B52B3A0*)this)->Repair_52B3A0(amount);
+}
+
+MATCH_FUNC(0x536BE0)
+char C_vt627428::Repair_536BE0(float amount, Own536B20* payer, int a3)
+{
+    M536B20* m = (M536B20*)field_08;
+    short c = m->class_16;
+    if (c == 0x14 || c == 0x15 || c == 0x16 || c == 2 || c == 0x35 || c == 0xd || c == 0x33
+        || c == 0x36 || c == 0x37) {
+        int hp = m->hp_2a;
+        float fhp = (float)hp;
+        if (amount + hp_30 > fhp)
+            amount = fhp - hp_30;
+        if (payer->CanMake_59F980(m->id_10, amount / (hp + hp), 1))
+            return ((B52B3A0*)this)->Repair_52B3A0(amount);
+        return 2;
+    }
+    return ((B52B3A0*)this)->Repair_52B3A0(amount);
+}
+
 // 0x536CA0 — can the owner afford repairing the missing hit points (half
 // the type's cost scaled by the damaged fraction; owner 0x59F7F0)?
 class Own536CA0 { public: char M_59F7F0(short id, int a2, float n, int a4, int a5, int a6); };
@@ -2025,6 +2097,26 @@ void C_vt627428::M_537C90()
 #endif
 }
 
+// 0x5377F0 — kind-3 units guard a target: queue a 0x40 guard action (ctor
+// 0x540790) as the only entry of the +0x130 list.
+class T5377F0Acts { public: void Clear_4058C0(); void M_405F00(void* a); };
+class T5377F0Act {
+public:
+    T5377F0Act(C_vt627428* unit, void* target);
+    char pad_00[0x40];
+};
+struct M5377F0 { char pad_00[0x1b0]; unsigned char kind_1b0; };
+MATCH_FUNC(0x5377F0)
+char C_vt627428::Guard_5377F0(void* target)
+{
+    if (((M5377F0*)field_08)->kind_1b0 == 3 && target) {
+        T5377F0Act* a = new T5377F0Act(this, target);
+        ((T5377F0Acts*)acts_130)->Clear_4058C0();
+        ((T5377F0Acts*)acts_130)->M_405F00(a);
+    }
+    return 0;
+}
+
 // 0x537CD0 — clear the acts list, allocate a 0x44 act (0x54C740) with
 // (this, a1), and register it through the acts list's 0x405F00.
 class T537CD0Acts {
@@ -2044,6 +2136,95 @@ void C_vt627428::M_537CD0(int a1)
     T54C740* n = new T54C740(this, a1);
     if (n)
         ((T537CD0Acts*)acts_130)->M_405F00((int)n);
+}
+
+// 0x538150 / 0x538200 — alert: remember the current target (slot +0xD8,
+// else the AI's 0x419F60 object) or the unit's own position at +0x188..
+// +0x190 under priority +0x184; resume: go back to it (slot +0x308).
+class T538150Obj { public: char pad_00[4]; int id_04; char pad_08[0x38 - 8]; float x_38, y_3c; };
+class T538150World { public: T538150Obj* Get_5EA420(int id); };
+class T538150Own { public: char pad_00[0x8c]; T538150World* world_8c; };
+class T538150AI { public: int M_419F60(); };
+class V538150 {
+public:
+    virtual void a000(); virtual void a001(); virtual void a002(); virtual void a003(); virtual void a004(); virtual void a005();
+    virtual void a006(); virtual void a007(); virtual void a008(); virtual void a009(); virtual void a010(); virtual void a011();
+    virtual void a012(); virtual void a013(); virtual void a014(); virtual void a015(); virtual void a016(); virtual void a017();
+    virtual void a018(); virtual void a019(); virtual void a020(); virtual void a021(); virtual void a022(); virtual void a023();
+    virtual void a024(); virtual void a025(); virtual void a026(); virtual void a027(); virtual void a028(); virtual void a029();
+    virtual void a030(); virtual void a031(); virtual void a032(); virtual void a033(); virtual void a034(); virtual void a035();
+    virtual void a036(); virtual void a037(); virtual void a038(); virtual void a039(); virtual void a040(); virtual void a041();
+    virtual void a042(); virtual void a043(); virtual void a044(); virtual void a045(); virtual void a046(); virtual void a047();
+    virtual void a048(); virtual void a049(); virtual void a050(); virtual void a051(); virtual void a052(); virtual void a053();
+    virtual T538150Obj* Target_D8();                             // +0xD8
+    virtual void b055(); virtual void b056(); virtual void b057(); virtual void b058(); virtual void b059(); virtual void b060();
+    virtual void b061(); virtual void b062(); virtual void b063(); virtual void b064(); virtual void b065(); virtual void b066();
+    virtual void b067(); virtual void b068(); virtual void b069(); virtual void b070(); virtual void b071(); virtual void b072();
+    virtual void b073(); virtual void b074(); virtual void b075(); virtual void b076(); virtual void b077(); virtual void b078();
+    virtual void b079(); virtual void b080(); virtual void b081(); virtual void b082(); virtual void b083(); virtual void b084();
+    virtual void b085(); virtual void b086(); virtual void b087(); virtual void b088(); virtual void b089(); virtual void b090();
+    virtual void b091(); virtual void b092(); virtual void b093(); virtual void b094(); virtual void b095(); virtual void b096();
+    virtual void b097(); virtual void b098(); virtual void b099(); virtual void b100(); virtual void b101(); virtual void b102();
+    virtual void b103(); virtual void b104(); virtual void b105(); virtual void b106(); virtual void b107(); virtual void b108();
+    virtual void b109(); virtual void b110(); virtual void b111(); virtual void b112(); virtual void b113(); virtual void b114();
+    virtual void b115(); virtual void b116(); virtual void b117(); virtual void b118(); virtual void b119(); virtual void b120();
+    virtual void b121(); virtual void b122(); virtual void b123(); virtual void b124(); virtual void b125(); virtual void b126();
+    virtual void b127(); virtual void b128(); virtual void b129(); virtual void b130(); virtual void b131(); virtual void b132();
+    virtual void b133(); virtual void b134(); virtual void b135(); virtual void b136(); virtual void b137(); virtual void b138();
+    virtual void b139(); virtual void b140(); virtual void b141(); virtual void b142(); virtual void b143(); virtual void b144();
+    virtual void b145(); virtual void b146(); virtual void b147(); virtual void b148(); virtual void b149(); virtual void b150();
+    virtual void b151(); virtual void b152(); virtual void b153(); virtual void b154(); virtual void b155(); virtual void b156();
+    virtual void b157(); virtual void b158(); virtual void b159(); virtual void b160(); virtual void b161(); virtual void b162();
+    virtual void b163(); virtual void b164(); virtual void b165(); virtual void b166(); virtual void b167(); virtual void b168();
+    virtual void b169(); virtual void b170(); virtual void b171(); virtual void b172(); virtual void b173(); virtual void b174();
+    virtual void b175(); virtual void b176(); virtual void b177(); virtual void b178(); virtual void b179(); virtual void b180();
+    virtual void b181(); virtual void b182(); virtual void b183(); virtual void b184(); virtual void b185(); virtual void b186();
+    virtual void b187(); virtual void b188(); virtual void b189(); virtual void b190(); virtual void b191(); virtual void b192();
+    virtual void b193();
+    virtual void Goto_308(T538150Obj* t, float x, float y, int a4, int a5, int a6); // +0x308
+    T538150AI* AI_52BDA0();
+};
+MATCH_FUNC(0x538150)
+char C_vt627428::Alert_538150(unsigned char prio)
+{
+    if (field_184) {
+        if (prio > (unsigned char)field_184)
+            field_184 = prio;
+        return 0;
+    }
+    field_184 = prio;
+    T538150Obj* t = ((V538150*)this)->Target_D8();
+    if (!t && (!((V538150*)this)->AI_52BDA0()
+            || !(t = ((T538150Own*)owner_0C)->world_8c->Get_5EA420(((V538150*)this)->AI_52BDA0()->M_419F60())))) {
+        field_188 = -1;
+        field_18C = x_38;
+        field_190 = y_3c;
+        return 1;
+    }
+    field_188 = t->id_04;
+    field_18C = t->x_38;
+    field_190 = t->y_3c;
+    return 1;
+}
+
+MATCH_FUNC(0x538200)
+void C_vt627428::Resume_538200()
+{
+    if (field_184) {
+        int id = field_188;
+        field_184 = 0;
+        if (id >= 0) {
+            T538150Obj* t = ((T538150Own*)owner_0C)->world_8c->Get_5EA420(id);
+            ((V538150*)this)->Goto_308(t, field_18C, field_190, 0, 1, -1);
+            return;
+        }
+        float x = field_18C;
+        if (x > -1.0f) {
+            float y = field_190;
+            if (y > -1.0f)
+                ((V538150*)this)->Goto_308(0, x, y, 0, 1, -1);
+        }
+    }
 }
 
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
@@ -2154,20 +2335,16 @@ public:
 };
 class T536B20Call { public: char M_536B20(float amt); };
 
-WIP_FUNC(0x52DBA0)
+MATCH_FUNC(0x52DBA0)
 char C_vt627428::M_52DBA0(float a1)
 {
     Master627428* m = (Master627428*)field_08;
-    short n = m->hp_2a;
-    short e = m->f17e;
-    a1 = (float)n * a1 / (float)e;
-    float t = a1 + hp_30;
-    if (t > (float)n) {
-        t -= hp_30;
-        a1 = t;
-    }
-    short idx = m->f10;
-    if (((T59F980Owner*)owner_0C)->M_59F980(idx, a1 / (float)(n * 2), 0))
+    int hp = m->hp_2a;
+    float fhp = (float)hp;
+    a1 = fhp * a1 / m->f17e;
+    if (a1 + hp_30 > fhp)
+        a1 = fhp - hp_30;
+    if (((T59F980Owner*)owner_0C)->M_59F980(m->f10, a1 / (hp + hp), 0))
         return ((T536B20Call*)this)->M_536B20(a1);
     return 2;
 }
@@ -2588,6 +2765,83 @@ void C_vt627428::M_537690()
             }
         }
     }
+}
+
+// 0x533A80 / 0x537510 / 0x537590 — buildings with a looping work sound
+// (type +0x1B4) and attached workers (+0x24 list): a type change swaps the
+// running sound and drops the class-0x2F AI hook (then base 0x435DF0);
+// attaching / detaching a kind-0x46 worker adds / removes its share of the
+// work rate (+0x198) and starts / stops the sound with the first / last one.
+class M533A80 {
+public:
+    char pad_00[0x16];
+    short class_16;               // +0x16
+    char pad_18[0x194 - 0x18];
+    int rate_194;                 // +0x194
+    char pad_198[0x1b4 - 0x198];
+    int sound_1b4;                // +0x1B4
+};
+class Spr533A80 {
+public:
+    void Stop_41A820(int id);
+    void Play_41A760(int id, int a2, int a3, int a4, int a5);
+};
+struct List533A80 { void* arr; int count; };
+class AI533A80 { public: void M_4174A0(int a1); };
+class B435DF0 { public: void SetType_435DF0(M533A80* t); };
+class Item537510Master { public: char pad_00[4]; unsigned char kind_04; };
+class Item537510 {
+public:
+    char pad_00[8];
+    Item537510Master* master_08;  // +0x08
+    void M_537290(int* acc, float v);
+    void M_5372E0(int* acc, float v);
+};
+class B52AF50 { public: void Attach_52AF50(Item537510* o); void Detach_52AF90(Item537510* o); };
+MATCH_FUNC(0x533A80)
+void C_vt627428::SetType_533A80(M533A80* t)
+{
+    int snd = ((M533A80*)field_08)->sound_1b4;
+    if (snd && field_24 && ((List533A80*)field_24)->count > 0) {
+        ((Spr533A80*)field_18)->Stop_41A820(snd);
+        void* old = field_08;
+        field_08 = t;
+        ((Spr533A80*)field_18)->Play_41A760(((M533A80*)field_08)->sound_1b4, 0x5a, 0, 0, 0);
+        field_08 = old;
+    }
+    if (((M533A80*)field_08)->class_16 == 0x2f && t->class_16 != 0x2f && field_6C)
+        ((AI533A80*)field_6C)->M_4174A0(0);
+    ((B435DF0*)this)->SetType_435DF0(t);
+}
+
+MATCH_FUNC(0x537510)
+void C_vt627428::Attach_537510(Item537510* o)
+{
+    if (o->master_08->kind_04 == 0x46) {
+        float v = M_5371A0();
+        o->M_537290(&field_198, v);
+    }
+    ((B52AF50*)this)->Attach_52AF50(o);
+    int snd = ((M533A80*)field_08)->sound_1b4;
+    if (snd && field_24 && ((List533A80*)field_24)->count == 1) {
+        ((Spr533A80*)field_18)->Stop_41A820(snd);
+        ((Spr533A80*)field_18)->Play_41A760(((M533A80*)field_08)->sound_1b4, 0x5a, 0, 0, 0);
+    }
+}
+
+MATCH_FUNC(0x537590)
+void C_vt627428::Detach_537590(Item537510* o)
+{
+    if (o->master_08->kind_04 == 0x46) {
+        float v = M_5371A0();
+        o->M_5372E0(&field_198, v);
+    }
+    int snd = ((M533A80*)field_08)->sound_1b4;
+    if (snd && field_24 && ((List533A80*)field_24)->count == 1)
+        ((Spr533A80*)field_18)->Stop_41A820(snd);
+    ((B52AF50*)this)->Detach_52AF90(o);
+    if (!field_24 || !((List533A80*)field_24)->count)
+        field_198 = ((M533A80*)field_08)->rate_194;
 }
 
 // 0x5370E0 — vtable +0x9C (0x627844): base 0x408050, then leave the

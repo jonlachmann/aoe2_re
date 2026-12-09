@@ -16,6 +16,7 @@ public:
     short field_e;
     float field_10;
     S595DF0* Init_595DF0(S595DF0* owner);
+    void Dtor_595E20();
     void Update_595FC0();
 };
 
@@ -48,6 +49,27 @@ S595DF0* S595DF0::Init_595DF0(S595DF0* owner)
     field_e = 0;
     field_10 = -1.0f;
     return this;
+}
+
+
+// 0x595E20 — destructor body: free the +0x08 chain (next at +0x2C) and
+// reset the fields.
+struct S595E20Node { char pad_00[0x2c]; int next_2c; };
+MATCH_FUNC(0x595E20)
+void S595DF0::Dtor_595E20()
+{
+#ifndef MATCHED_NATIVE
+    vtbl_0 = 0x62b024;
+    while (field_8) {
+        int next = ((S595E20Node*)field_8)->next_2c;
+        sub_5F90B0((void*)field_8);
+        field_8 = next;
+    }
+    field_e = 0;
+    field_10 = -1.0f;
+    owner_4 = 0;
+    field_c = 0;
+#endif
 }
 
 // 0x595FC0 — advance every record of the +0x08 chain whose start time lies

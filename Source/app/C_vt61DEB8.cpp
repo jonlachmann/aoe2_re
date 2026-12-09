@@ -69,6 +69,21 @@ void C_vt61DEB8::Init_41B240()
     ((C_vt61DE70*)this)->Init_41ADA0();
 }
 
+// 0x41B250 — save: the base sprite (0x41ADD0), then the animation state.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x41B250)
+void C_vt61DEB8::Save_41B250(int fd)
+{
+    ((C_vt61DE70*)this)->Save_41ADD0(fd);
+    sub_4BEBD0(fd, &rate_18, 4);
+    sub_4BEBD0(fd, &accum_1c, 4);
+    sub_4BEBD0(fd, &field_20, 2);
+    sub_4BEBD0(fd, &field_22, 1);
+    sub_4BEBD0(fd, &field_23, 1);
+    sub_4BEBD0(fd, &field_24, 1);
+    sub_4BEBD0(fd, &speed_28, 4);
+}
+
 // Advance the animation by dt at the given speed; sets field_22 when the frame
 // changed and field_23 when it ran past the last frame.
 MATCH_FUNC(0x41B2C0)
@@ -150,6 +165,23 @@ void C_vt61DEB8::Draw_41B4D0(short facing, int x, int y, int a4, int a5,
     }
 }
 
+// 0x41B580 — slot +0x14: the 0x525E50 draw at the offset, then the shadow
+// redraw once after a frame change.
+MATCH_FUNC(0x41B580)
+void C_vt61DEB8::M_41B580(short a1, int x, int y, int a4, int a5,
+                          C_vt61DEB8_View* view)
+{
+    if (!field_04)
+        return;
+    ((C_vt61DEB8_Drawer*)field_04)->M_525E50(a1, field_14, x_0c + x, y_10 + y,
+                                             a4, a5);
+    if (field_22) {
+        ((C_vt61DEB8_Drawer*)field_04)->Shadow_525880(field_20, field_14, a1,
+                                                     view, 0, 0);
+        field_22 = 0;
+    }
+}
+
 MATCH_FUNC(0x41B600)
 void C_vt61DEB8::M_41B600(short v)
 {
@@ -181,6 +213,23 @@ MATCH_FUNC(0x41B660)
 char C_vt61DEB8::Get_41B660()
 {
     return *(char*)((char*)this + 0x23);
+}
+
+MATCH_FUNC(0x41B670)
+short C_vt61DEB8::Get_41B670(short a1)
+{
+    short r = 0;
+    if (field_04)
+        ((C_vt61DEB8_Drawer*)field_04)->M_525A40(a1, field_14, &r);
+    return r;
+}
+
+MATCH_FUNC(0x41B6A0)
+char C_vt61DEB8::M_41B6A0(int a1, int a2, int a3, int a4, int a5)
+{
+    if (!field_04)
+        return 0;
+    return ((C_vt61DEB8_Drawer*)field_04)->M_526160(a1, a2, a3, a4, a5, field_14);
 }
 
 MATCH_FUNC(0x41B6E0)

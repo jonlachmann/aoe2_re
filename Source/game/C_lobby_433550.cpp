@@ -96,6 +96,7 @@ public:
     void Satisfy_434460(int what);
     long RequestPresets_434570();
     long Send_434640(void* data, unsigned int len, G433550 guid);
+    void Release_433780();
 };
 
 #include <string.h>
@@ -206,6 +207,34 @@ void Sr433750::M_433750()
         sub_5F90B0(p);
     }
 }
+
+#ifndef MATCHED_NATIVE
+// 0x433780 — drop the connection settings (+0x14), release the lobby
+// interface (reporting the result) and clear the lobby state.
+class ILobby433780 {
+public:
+    virtual long __stdcall QueryInterface(void* iid, void** out);
+    virtual long __stdcall AddRef();
+    virtual long __stdcall Release();
+};
+MATCH_FUNC(0x433780)
+void C_lobby_433550::Release_433780()
+{
+    if (field_14)
+    {
+        sub_5F90B0(field_14);
+        field_14 = 0;
+    }
+    if (field_8)
+    {
+        long hr = ((ILobby433780*)field_8)->Release();
+        field_1c->M_424C20(hr, "Release");
+        field_8 = 0;
+    }
+    field_18 = 0;
+    field_10 = 0;
+}
+#endif
 #pragma function(strcpy)
 
 #ifndef MATCHED_NATIVE
@@ -226,6 +255,23 @@ int C_lobby_433550::Status_4337C0()
     ((Log4Fn_433550)sub_4378C0)(field_c, 8, "LOBBY GAME LAUNCH STATUS = %d", field_18);
     ((Log3iFn_433550)sub_4378C0)(g_669558, "LOBBY GAME LAUNCH STATUS = %d", field_18);
     return field_18;
+}
+
+// 0x433800 — DirectPlay EnumPlayers callback: trace the player id, name and
+// local/remote flags; keep enumerating.
+struct DPName433800 { int size; int flags; char* short_8; char* long_c; };
+MATCH_FUNC(0x433800)
+int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
+                                unsigned int flags, void* ctx)
+{
+    ((Log3iFn_433550)sub_4378C0)(g_669558, "ENUMPLAYER: DPID = %ld", dpid);
+    ((Log3iFn_433550)sub_4378C0)(g_669558, "ENUMPLAYER: NAME = %s", (int)name->short_8);
+    ((Log2Fn_433550)sub_4378C0)(g_669558, "+++ Enumeration not done");
+    if (flags & 0x10)
+        ((Log2Fn_433550)sub_4378C0)(g_669558, "Remote Player");
+    if (flags & 8)
+        ((Log2Fn_433550)sub_4378C0)(g_669558, "Local Player");
+    return 1;
 }
 
 // 0x433E50 — when lobbied, bit 1 of the connection settings' +0x04 flags.

@@ -305,3 +305,48 @@ char C_vt61CD2C::Update_407650()
     }
     return 0;
 }
+
+// 0x407A00 — master-object upgrade: remap the +0x38 action reference from the
+// actor's current master (+0x18/+0xC8/+0x11C) to the new one, else from the
+// old task entry (+0x34..+0x3C) to the new entry.
+struct M407A00 {
+    char pad_00[0x18];
+    int f18;                      // +0x18
+    char pad_1c[0xc8 - 0x1c];
+    int fc8;                      // +0xC8
+    char pad_cc[0x11c - 0xcc];
+    int f11c;                     // +0x11C
+};
+struct E407A00 { char pad_00[0x34]; int f34, f38, f3c; };
+struct U407A00 { char pad_00[8]; M407A00* master_08; };
+class T_407A00 {
+public:
+    char pad_00[8];
+    U407A00* unit_08;             // +0x08
+    char pad_0c[0x38 - 0xc];
+    int field_38;                 // +0x38
+    void Remap_407A00(M407A00* m, E407A00* from, E407A00* to);
+};
+MATCH_FUNC(0x407A00)
+void T_407A00::Remap_407A00(M407A00* m, E407A00* from, E407A00* to)
+{
+    if (field_38)
+    {
+        M407A00* cur = unit_08->master_08;
+        if (field_38 == cur->f18)
+            field_38 = m->f18;
+        else if (field_38 == cur->fc8)
+            field_38 = m->fc8;
+        else if (field_38 == cur->f11c)
+            field_38 = m->f11c;
+        else if (from && to)
+        {
+            if (field_38 == from->f34)
+                field_38 = to->f34;
+            else if (field_38 == from->f38)
+                field_38 = to->f38;
+            else if (field_38 == from->f3c)
+                field_38 = to->f3c;
+        }
+    }
+}

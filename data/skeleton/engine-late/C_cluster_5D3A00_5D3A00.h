@@ -6,6 +6,6 @@
 
 class C_cluster_5D3A00 {
 public:
-    void method_000();  // sub_5D3A00 [lifted]
+    void method_000();  // sub_5D3A00 [wip] — Source/engine-late/C_view.cpp
     void method_001();  // view::view_function_terrain [matched] — Source/engine-late/C_cluster_5D3A00.cpp
 };
