@@ -1,6 +1,7 @@
 // C_cluster_437410 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_437410.hpp"
 #include "matched_mem.h"
 
 
@@ -18,15 +19,6 @@ public:
     char pad_08[0x14 - 0x08];
     unsigned int field_14;          // +0x14
 };
-class S437420 {
-public:
-    char pad_00[4];
-    unsigned int field_04;          // +0x04 entry count
-    char pad_08[0x114 - 0x08];
-    T437420Entry* field_114;        // +0x114 table base
-    void M_437740(unsigned int a1);
-    int M_437420(unsigned int a1, unsigned int a2);
-};
 MATCH_FUNC(0x437410)
 int __cdecl sub_437410()
 {
@@ -34,7 +26,7 @@ int __cdecl sub_437410()
 }
 
 MATCH_FUNC(0x437420)
-int S437420::M_437420(unsigned int a1, unsigned int a2)
+int C_cluster_437410::M_437420(unsigned int a1, unsigned int a2)
 {
     int n = 0;
     for (unsigned int i = 0; i <= field_04; i++)

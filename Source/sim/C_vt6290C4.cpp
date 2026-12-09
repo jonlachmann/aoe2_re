@@ -48,24 +48,14 @@ C_vt6290C4* C_vt6290C4::D_54ABC0(int flags)
 extern void __stdcall sub_409600(int a1, int a2);
 // 0x54ABE0 — three-argument constructor wrapper, word +0x40, dword +0x44.
 extern char g_vt_6290C4f;
-class Sc54ABE0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x3a];
-    short word_40;                // +0x40
-    char pad_42[2];
-    int field_44;                 // +0x44
-    Sc54ABE0* Init_54ABE0(int a1, int a2, int a3);
-};
 MATCH_FUNC(0x54ABE0)
-Sc54ABE0* Sc54ABE0::Init_54ABE0(int a1, int a2, int a3)
+C_vt6290C4* C_vt6290C4::Init_54ABE0(int a1, int a2, int a3)
 {
     sub_409600(a1, 1);
-    this->field_44 = a3;
+    this->f44 = a3;
     *(void**)this = &g_vt_6290C4f;
     this->type_04 = 0x67;
-    this->word_40 = a2;
+    this->type_40 = a2;
     return this;
 }
 
@@ -98,12 +88,8 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 // 0x54AD00 — helper then appends at +0x40 (size 2) and +0x44 (size 4).
-class Sc54AD00 {
-public:
-    void M_54AD00(int a1);
-};
 MATCH_FUNC(0x54AD00)
-void Sc54AD00::M_54AD00(int a1)
+void C_vt6290C4::M_54AD00(int a1)
 {
     ((Ta4098D0*)this)->Other_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 2);

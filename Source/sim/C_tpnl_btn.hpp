@@ -137,7 +137,7 @@ public:
     char pad_2d5[0x2d8 - 0x2d5];   // +0x2D5
     int field_2d8;                 // +0x2D8 count mode
     int field_2dc;                 // +0x2DC count
-    char pad_2e0[0x2e4 - 0x2e0];   // +0x2E0
+    int field_2e0;                 // +0x2E0 total (0x5A6720)
     unsigned char field_2e4;       // +0x2E4 (100 = plain pnl_btn draw)
     char pad_2e5[0x2e8 - 0x2e5];   // +0x2E5
     TPNL_BTN_PTR(C_tpnl_btn_shape) field_2e8;   // +0x2E8 background shape
@@ -184,4 +184,5 @@ public:
     void M_4AF4D0(int index, int a, int b);
     void M_4B0E30();
     void M_5A6700(int v);
+    void M_5A6720(int count, int total);
 };

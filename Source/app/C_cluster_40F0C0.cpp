@@ -1345,6 +1345,8 @@ struct S411940Entry {
     int field_10;                // +10
 };
 
+
+// local view kept: not the C_cluster_40F0C0 object (separate record; owner class unknown)
 class S411940Table {
 public:
     int field_00;                // 0x00
@@ -1359,7 +1361,6 @@ public:
 
     char* Init_411940();
 };
-
 MATCH_FUNC(0x411940)
 char* S411940Table::Init_411940()
 {

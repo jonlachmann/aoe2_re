@@ -70,6 +70,9 @@ public:
     void Checksum_5C9B20(char* name);                    // xor the file's dwords into +0x08
     int SimQuery_5CD1A0(int a1);                         // sim +0x68 0x58E1A0(current player, a1)
     void GetRate_5CE1C0(unsigned char kind, float* out);
+    void RateUp_5CE280(unsigned char kind);
+    void RateDown_5CE3F0(unsigned char kind);
+    int Step_5CE560(int n, float t, float* t_out, float* step_out);
     int GetLimit_5CE640(unsigned char kind);
     int HasEntry_5CE6E0(int player, int index, unsigned char a, unsigned char b);
     void ClearFootprint_5C9E10(short player, short type, float x, float y, char force);
@@ -85,8 +88,12 @@ public:
     void AddPlayer_5CA090(short id, char civ, char type, int a4, char* name); // slot +0x74
     char Load_5CED00(int a1, int a2);                    // slot +0x80
     char Load_5CEE60(int a1);                            // slot +0x7C
+    void SaveExplore_5CF1F0(char* name);
     void Timeout_5CF5D0();                               // slot +0xD4
     int Score_5CF6E0(short id);                          // 0x5CF6E0
+    class T5C8FF0Obj29C* Copy29C_5CF620(int id);
+    int TeamLeader_5CF750(short id);
+    void AutoTeams_5CF810();
     char InitGaia_5C9790();                              // slot +0x64
     char Start_5CC840(int a1, int a2);                   // slot +0xEC
     void Load_5CEFB0(int fd, int a2, int ver);           // slot +0xAC

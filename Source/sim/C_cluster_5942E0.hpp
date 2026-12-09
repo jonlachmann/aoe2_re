@@ -74,7 +74,10 @@ struct S595470Rec {            // 0x84-byte row (search 0x595470)
     int f4;                         // +0x04 (0x593BD0 case 4)
     char pad_08[4];
     int fc;                         // +0x0C
-    char pad_10[0x20 - 0x10];
+    char pad_10[4];
+    int* list_14;                   // +0x14 (freed by 0x592960)
+    char pad_18[4];
+    int* list_1c;                   // +0x1C (freed by 0x592960)
     unsigned char count_20;         // +0x20 child ids
     char pad_21[3];
     int* list_24;                   // +0x24
@@ -116,6 +119,10 @@ public:
     int Set_593BD0(int k, int id, int value);
     int Update_5942E0();
     int Layout_594060();
+    void Free_592960();
+    void Clear_5945E0();
+    void SetAll_5946C0(int v, int keep);
+    int Count_595A20();
     int Links_594790(S595380Rec* row);
     int Link_594820(S595470Rec* r, S595380Rec* row);
     int Root_594930(S595470Rec* r);

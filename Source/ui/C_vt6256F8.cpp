@@ -61,6 +61,29 @@ C_vt6256F8* C_vt6256F8::D_4F3440(int flags)
     return this;
 }
 
+// 0x4F37C0 — destructor: release the eight +0xDBC controls (0x4A2120), then
+// the setup-screen base dtor 0x4F6080 (shadow base for the compiler-emitted
+// vptr store and EH frame).
+class SdBase4F37C0 {             // local view kept: real base dtor (0x4F6080) for the EH frame
+public:
+    virtual void Vt_00();
+    ~SdBase4F37C0();
+    char pad_04[0xdbc - 4];
+};
+class C_vt6256F8_4F37C0 : public SdBase4F37C0 {
+public:
+    void* f_dbc[8];               // +0xDBC
+    virtual void Vt_00();
+    ~C_vt6256F8_4F37C0();
+    void Destroy_4A2120(void* slot);
+};
+MATCH_FUNC(0x4F37C0)
+C_vt6256F8_4F37C0::~C_vt6256F8_4F37C0()
+{
+    for (int i = 0; i < 8; i++)
+        Destroy_4A2120(&f_dbc[i]);
+}
+
 // 0x4F5AB0 — reset the setup screen's state (slot 89, shared by the 0x6256F8
 // and 0x6258F8 vtables): clear the control/value fields, then reset the game
 // object's settings and the eight player slots (multiplayer: colours, teams,

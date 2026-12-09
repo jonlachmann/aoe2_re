@@ -9,3 +9,8 @@ public:
     char src_108[1];              // +0x108 embedded source name
     S462B50* M_462B50();
 };
+
+class C_cluster_462B50 {
+public:
+    int Other_462BA0();
+};

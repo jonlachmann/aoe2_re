@@ -8,6 +8,7 @@ extern TGlobal66DB74* g_66db74;
 extern float g_61d990;          // 0.0f
 extern float g_61c584;          // x87 scale threshold
 extern double g_61c690;         // tech-tree output clamp threshold
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // Types used by 0x5A0F60.
 struct T5A0F60Proto {
@@ -63,22 +64,12 @@ public:
     unsigned char field_5a;
 };
 
-class S5A02C0 {
-public:
-    char pad_00[0x74];
-    S5A02C0Row** array_74;
-    int Check_5A02C0(int index);
-};
 
 // 0x59D7F0 — tail-call forwarder to 0x4AC4B0.
 extern void sub_4AC4B0();
 
 // 0x5A10E0 — thiscall wrapper around the cdecl helper at 0x55A0D0.
 extern void __cdecl sub_55A0D0(int a1);
-class S5A10E0 {
-public:
-    void M_5A10E0(int a1);
-};
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -172,6 +163,55 @@ char TB5Tech::M_590445(short idx)
 }
 #pragma optimize("g", on)
 
+// 0x5900E6 — load ctor: read the entry count and the 0x10-byte entries
+// (version-dependent: float/short +0x00, the three +0x06 slots, +0x0C);
+// with a3's low byte set, restart every in-progress (status 3) entry
+// through 0x5904DD, then refresh 0x591290.
+#pragma optimize("", off)
+MATCH_FUNC(0x5900E6)
+TB5Tech* TB5Tech::Load_5900E6(int fd, C_cluster_58F260* src, void* player, int flag)
+{
+#ifndef MATCHED_NATIVE
+    short i;
+    int j;
+    int k;
+    sub_4BE980(fd, (char*)&count_04, 2);
+    src_08 = src;
+    field_0c = (C_vt62B5A0*)player;
+    table_00 = 0;
+    if (count_04 > 0) {
+        table_00 = sub_5F8FF0(0x10, count_04);
+        for (i = 0; i < count_04; i++) {
+            if (g_6611fc <= 7.03f)
+                sub_4BE980(fd, (char*)table_00 + (i << 4), 2);
+            else
+                sub_4BE980(fd, (char*)table_00 + (i << 4), 4);
+            sub_4BE980(fd, (char*)table_00 + (i << 4) + 4, 2);
+            if (g_6611fc >= 10.09f) {
+                for (j = 0; j < 3; j++)
+                    sub_4BE980(fd, (char*)&((short*)((char*)table_00 + (i << 4)))[j + 3], 2);
+            } else {
+                for (k = 0; k < 3; k++)
+                    ((short*)((char*)table_00 + (i << 4)))[k + 3] = 0;
+            }
+            if (g_6611fc >= 10.45f)
+                sub_4BE980(fd, (char*)table_00 + (i << 4) + 0xc, 2);
+        }
+        if ((flag & 0xff) != 0) {
+            for (i = 0; i < count_04; i++) {
+                if (((short*)((char*)table_00 + (i << 4)))[2] == 3) {
+                    ((short*)((char*)table_00 + (i << 4)))[2] = 1;
+                    M_5904DD(i);
+                }
+            }
+            M_591290();
+        }
+    }
+#endif
+    return this;
+}
+#pragma optimize("", on)
+
 // 0x59030F — initialize the tech table: adopt the source table at +0x08, the
 // world/player object at +0x0C, copy its short count, allocate count*0x10
 // output entries at +0, and run the refresh 0x591290 when a3's low byte is set.
@@ -225,37 +265,32 @@ void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
 // [field_0c+0xA8]->[0x158] (only when above g_61c584) and compare
 // outputFloat[idx] against slot6 + scale: 1 when it is smaller, else clear
 // through M_5904DD and report 0. Bad idx or status != 2 reports 0.
-// WIP: 250 vs 252 — only frame/register homes differ: original saves `push esi`
-// and at the final slot read loads the spilled `this` into esi then `esi=[esi]`,
-// while ours uses ecx/edx and no esi; slots ours this -0x10, slot -8, scale -4,
-// x -0xC vs original this -0xC, slot -0x14, scale -8, x -4 (same evaluation
-// order scale then x then slot, and fcomp `slot+scale > tableFloat` => je).
-// Tried declaration orders, a top-level/paired `void* p=table_00` pointer, a
-// `float* fp` compare-operand view, and flipped compare; all stayed layout-only.
-#pragma optimize("g", off)
-WIP_FUNC(0x590793)
+// Built without optimisation ("" off): the /Od stack slots follow the
+// local names' hash buckets, and the compare's left operand loads first.
+#pragma optimize("", off)
+MATCH_FUNC(0x590793)
 char TB5Tech::M_590793(short idx, float v)
 {
-    int slot;
-    float scale, x;
+    float mul;   // /Od slots follow the name hash: mul [ebp-8], x [ebp-4]
+    float x;
     if (idx < 0 || idx >= count_04)
         return 0;
     if (((short*)((char*)table_00 + (idx << 4)))[2] == 2)
     {
         *(float*)((char*)table_00 + (idx << 4)) += v;
-        scale = (float)src_08->recs_0[idx].w26;
+        mul = (float)src_08->recs_0[idx].w26;
         x = *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x158);
         if (x > g_61c584)
-            scale *= x;
-        slot = ((short*)((char*)table_00 + (idx << 4)))[6];
-        if ((float)slot + scale > *(float*)((char*)table_00 + (idx << 4)))
-            return 1;
-        M_5904DD(idx);
-        return 0;
+            mul *= x;
+        if (!(*(float*)((char*)table_00 + (idx << 4)) < (float)((short*)((char*)table_00 + (idx << 4)))[6] + mul)) {
+            M_5904DD(idx);
+            return 0;
+        }
+        return 1;
     }
     return 0;
 }
-#pragma optimize("g", on)
+#pragma optimize("", on)
 
 // 0x590DF5 — set the research output entry slot at +0xC for index a1: when the
 // a3 low byte is set write a2, else write a2 minus the record's +0x26 short.
@@ -272,6 +307,17 @@ void TB5Tech::M_590DF5(short a1, short a2, int a3)
         ((short*)((char*)table_00 + (a1 << 4)))[6] = a2 - rec->w26;
 }
 #pragma optimize("g", on)
+
+// 0x59049C — clear every entry's status; reports 1.
+#pragma optimize("", off)
+MATCH_FUNC(0x59049C)
+char TB5Tech::Clear_59049C()
+{
+    for (int i = 0; i < count_04; i++)
+        ((short*)((char*)table_00 + (i << 4)))[2] = 0;
+    return 1;
+}
+#pragma optimize("", on)
 
 // 0x5904DD — begin research on entry idx. Guard range; require the table
 // status in (-1,3) then set it to 3; forward to the record sink
@@ -335,117 +381,347 @@ char TB5Tech::M_5904DD(short idx)
 }
 #pragma optimize("g", on)
 
-// 0x591290 — research progress sweep over the entry table: per entry, read the
-// +0x04 status twice (>=2 or <=-1 fall to the shared tail which adds to `total`
-// only for status 2); a record with w12 > 0 is rejected (status -1) unless its
-// w12 matches the world byte at [field_0c+0x155], Get_5BB100() is live and w14
-// is zero; the skip path at i==0x198 rejects when Get_5BB150() is live or
-// Get_5BB140() is zero; otherwise total++, count found attribute slots (>= 0,
-// table[v].status == 3) and clear/downgrade the entry status by found vs w10,
-// else compare w26+slot3 against the entry float (set status 1, or call
-// M_5904DD and total--). Done: dead `restart` label kept by the opt-off region;
-// with total==0 clamp the world float at [field_0c+0xA8]->[0x9C] to 1.0 when it
-// equals g_61c690. Always reports 1 (char).
-// WIP: 821 vs 771 — logic/layout close; the original merges the two identical
-// `status=-1; continue` bodies into ONE shared block at 0x59135F after both the
-// mismatch and the Get_5BB100/w14 checks (mismatch jne to it, Get path falls
-// into it; same for the skip guard's setneg at 0x5913AB), while ours emits two
-// inline blocks (mismatch at 0x00ad, Get at 0x00e7). Tried flat `goto` labels
-// (VC6 islands every forward goto to a label scheduled at function end),
-// nested if, if/else, and dual identical-if bodies (no tail merge). Stack slots
-// also differ: ours this -0x24/total -0xc/recs -0x4/restart -8/i -0x10 vs
-// original -0x20/-8/-0x1c/-4/-0x18 (alloc order; sum both at -0x24). Restart
-// read is ours `movsx byte [ebp-8]` vs original `mov eax,[ebp-4]; and eax,0xff`.
-#pragma optimize("g", off)
-WIP_FUNC(0x591290)
+// 0x59088F — the three (kind, amount) cost pairs of tech id: each flagged
+// record slot gives its kind (+0x16) and, for a valid kind, its amount
+// (+0x1C plus the entry's +0x06 slot) scaled by the player attribute 0x55
+// (0 for ids 0x65..0x67; id 0x198 multiplies it by 0x5A5B90 clamped to
+// 1..150). Pairs with no positive amount get kind -1.
+#pragma optimize("", off)
+MATCH_FUNC(0x59088F)
+void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2)
+{
+    int n;   // /Od slots follow the name hash: n -0xC, f -8, r -4
+    float f;
+    C_cluster_58F260_Rec* r;
+    f = field_0c->attr_a8[0x55];
+    if (id >= 0x65 && id <= 0x67)
+        f = 0;
+    if (id == 0x198) {
+        n = field_0c->M_5A5B90();
+        if (n < 1)
+            n = 1;
+        if (n > 0x96)
+            n = 0x96;
+        if (f <= g_61c584)
+            f = 1.0f;
+        f = n * f;
+    }
+    *k0 = -1;
+    *a0 = 0;
+    *k1 = -1;
+    *a1 = 0;
+    *k2 = -1;
+    *a2 = 0;
+    if (id < 0 || id >= count_04)
+        return;
+    r = &src_08->recs_0[id];
+    if (r->a22[0]) {
+        *k0 = r->a16[0];
+        if (*k0 >= 0) {
+            *a0 = r->a1c[0] + ((short*)((char*)table_00 + (id << 4)))[3];
+            if (f > g_61c584)
+                *a0 = (short)(*a0 * f);
+        }
+    }
+    if (r->a22[1]) {
+        *k1 = r->a16[1];
+        if (*k1 >= 0) {
+            *a1 = r->a1c[1] + ((short*)((char*)table_00 + (id << 4)))[4];
+            if (f > g_61c584)
+                *a1 = (short)(*a1 * f);
+        }
+    }
+    if (r->a22[2]) {
+        *k2 = r->a16[2];
+        if (*k2 >= 0) {
+            *a2 = r->a1c[2] + ((short*)((char*)table_00 + (id << 4)))[5];
+            if (f > g_61c584)
+                *a2 = (short)(*a2 * f);
+        }
+    }
+    if (*a0 <= 0)
+        *k0 = -1;
+    if (*a1 <= 0)
+        *k1 = -1;
+    if (*a2 <= 0)
+        *k2 = -1;
+}
+#pragma optimize("", on)
+
+// 0x590AFF — whether the player can afford tech id (status 1 only): each
+// flagged cost (scaled as in 0x59088F) against the player attribute,
+// resources 0..3 optionally minus the 0x4AEC90 / 0x4AECC0 reservations; the
+// first short kind goes to *miss (-1 when the tech is unavailable).
+class T590AFFPlayer { public: float Get40_4AEC90(int i); float Get50_4AECC0(int i); };
+#pragma optimize("", off)
+MATCH_FUNC(0x590AFF)
+int TB5Tech::CanAfford_590AFF(short id, short* miss, int sub40, int sub50)
+{
+    // /Od slots follow the name hash buckets (avail, n, kk, ratio, k, pr, price).
+    float avail;
+    int n;
+    int kk;
+    float ratio;
+    int k;
+    C_cluster_58F260_Rec* pr;
+    float price;
+    ratio = field_0c->attr_a8[0x55];
+    if (id < 0 || id >= count_04) {
+        if (miss)
+            *miss = -1;
+        return 0;
+    }
+    pr = &src_08->recs_0[id];
+    if (id >= 0x65 && id <= 0x67)
+        ratio = 0;
+    if (id == 0x198) {
+        n = field_0c->M_5A5B90();
+        if (n < 1)
+            n = 1;
+        if (n > 0x96)
+            n = 0x96;
+        if (ratio <= g_61c584)
+            ratio = 1.0f;
+        ratio = n * ratio;
+    }
+    if (((short*)((char*)table_00 + (id << 4)))[2] == 1) {
+        for (kk = 0; kk < 3; kk++) {
+            k = pr->a16[kk];
+            if (k >= 0 && pr->a22[kk]) {
+                price = (float)(pr->a1c[kk] + ((short*)((char*)table_00 + (id << 4)))[kk + 3]);
+                if (ratio > g_61c584)
+                    price = (short)(ratio * price);
+                avail = field_0c->attr_a8[k];
+                if (k == 0 || k == 1 || k == 2 || k == 3) {
+                    if (sub40)
+                        avail = avail - ((T590AFFPlayer*)field_0c)->Get40_4AEC90(k);
+                    if (sub50)
+                        avail = avail - ((T590AFFPlayer*)field_0c)->Get50_4AECC0(k);
+                }
+                if (avail < price) {
+                    if (miss)
+                        *miss = (short)k;
+                    return 0;
+                }
+            }
+        }
+        return 1;
+    }
+    if (miss)
+        *miss = -1;
+    return 0;
+}
+#pragma optimize("", on)
+
+// 0x590E73 — start researching tech id: civ filter (+0x30 vs civ, -1 = any),
+// then 0x590AFF; with pay set, deduct each scaled cost from its resource
+// (a shortfall is taken from resource 3 and the resource zeroed) and mark the
+// entry in progress (2). *miss gets the missing kind, -1 when unavailable.
+#pragma optimize("", off)
+MATCH_FUNC(0x590E73)
+char TB5Tech::Start_590E73(short id, int pay, short* miss, int civ)
+{
+    // /Od slots follow the name hash buckets (n, kk, ratio, k, pr, price).
+    int n;
+    int kk;
+    float ratio;
+    int k;
+    C_cluster_58F260_Rec* pr;
+    float price;
+    ratio = field_0c->attr_a8[0x55];
+    if (id < 0 || id >= count_04) {
+        if (miss)
+            *miss = -1;
+        return 0;
+    }
+    pr = &src_08->recs_0[id];
+    if (civ > -1 && pr->w30 > -1 && pr->w30 != civ)
+        return 0;
+    if (id >= 0x65 && id <= 0x67)
+        ratio = 0;
+    if (id == 0x198) {
+        n = field_0c->M_5A5B90();
+        if (n < 1)
+            n = 1;
+        if (n > 0x96)
+            n = 0x96;
+        if (ratio <= g_61c584)
+            ratio = 1.0f;
+        ratio = n * ratio;
+    }
+    if (CanAfford_590AFF(id, miss, 0, 0)) {
+        if ((pay & 0xff) != 0) {
+            for (kk = 0; kk < 3; kk++) {
+                k = pr->a16[kk];
+                if (k >= 0 && pr->a22[kk]) {
+                    price = (float)(pr->a1c[kk] + ((short*)((char*)table_00 + (id << 4)))[kk + 3]);
+                    if (ratio > g_61c584)
+                        price = (short)(ratio * price);
+                    if (field_0c->attr_a8[k] < price) {
+                        field_0c->attr_a8[3] = field_0c->attr_a8[3] - (price - field_0c->attr_a8[k]);
+                        field_0c->attr_a8[k] = 0;
+                    } else {
+                        field_0c->attr_a8[k] = field_0c->attr_a8[k] - price;
+                    }
+                }
+            }
+            ((short*)((char*)table_00 + (id << 4)))[2] = 2;
+        }
+        return 1;
+    }
+    if (miss)
+        *miss = -1;
+    return 0;
+}
+#pragma optimize("", on)
+
+// 0x5910EE — cancel the in-progress (2) tech id: with refund set, give the
+// scaled costs back; status 1, progress 0. Reports 1, else 0.
+#pragma optimize("", off)
+MATCH_FUNC(0x5910EE)
+char TB5Tech::Refund_5910EE(short id, int refund)
+{
+    short kk;
+    float ratio;
+    C_cluster_58F260_Rec* pr;
+    float price;
+    if (id < 0 || id >= count_04)
+        return 0;
+    pr = &src_08->recs_0[id];
+    ratio = field_0c->attr_a8[0x55];
+    if (id >= 0x65 && id <= 0x67)
+        ratio = 0;
+    if (((short*)((char*)table_00 + (id << 4)))[2] == 2) {
+        if ((refund & 0xff) != 0) {
+            for (kk = 0; kk < 3; kk++) {
+                if (pr->a16[kk] >= 0 && pr->a22[kk]) {
+                    price = (float)(pr->a1c[kk] + ((short*)((char*)table_00 + (id << 4)))[kk + 3]);
+                    if (ratio > g_61c584)
+                        price = (short)(ratio * price);
+                    field_0c->attr_a8[pr->a16[kk]] = price + field_0c->attr_a8[pr->a16[kk]];
+                }
+            }
+        }
+        ((short*)((char*)table_00 + (id << 4)))[2] = 1;
+        *(int*)((char*)table_00 + (id << 4)) = 0;
+        return 1;
+    }
+    return 0;
+}
+#pragma optimize("", on)
+
+// 0x591290 — research progress sweep over the entry table (repeated while
+// `flag` is set): available entries (status 0/1) are rejected (-1) when their
+// civ (+0x12) doesn't match [field_0c+0x155] or 0x5BB100 is live without
+// +0x14, and entry 0x198 when 0x5BB150 or 0x5BB140 is live; otherwise count
+// them, count the prerequisite slots (+0x04) whose entry is researched
+// (status 3): too few drop the status to 0, else when w26 + slot3 exceeds the
+// entry float the status becomes at least 1, otherwise research completes
+// (0x5904DD). Status 2 entries count too. With none counted, the player
+// attribute 0x27 resets to 1.0 when it equals g_61c690. Reports 1.
+// Built without optimisation: /Od stack slots follow the local names' hash
+// buckets (file, id, kk, num, cnt2, total, flag).
+#pragma optimize("", off)
+MATCH_FUNC(0x591290)
 char TB5Tech::M_591290()
 {
-    short total = 0;
-    C_cluster_58F260_Rec* recs = src_08->recs_0;
-    char restart;
-    short i;
-restart:
-    restart = 0;
-    i = 0;
-    for (; i < count_04; i++)
-    {
-        if (((short*)((char*)table_00 + (i << 4)))[2] < 2 &&
-            ((short*)((char*)table_00 + (i << 4)))[2] > -1)
-        {
-            if (recs[i].w12 > 0 &&
-                recs[i].w12 != ((unsigned char*)field_0c)[0x155])
-            {
-                ((short*)((char*)table_00 + (i << 4)))[2] = -1;
-                continue;
-            }
-            if (g_6645c4->Get_5BB100() != 0 && recs[i].w14 == 0)
-            {
-                ((short*)((char*)table_00 + (i << 4)))[2] = -1;
-                continue;
-            }
-            if (i == 0x198)
-            {
-                if (g_6645c4->Get_5BB150() != 0)
-                {
-                    ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+    C_cluster_58F260_Rec* file;
+    short id;
+    short kk;
+    unsigned char num;
+    short cnt2;
+    short total;
+    unsigned char flag;
+    total = 0;
+    file = src_08->recs_0;
+    do {
+        flag = 0;
+        for (id = 0; id < count_04; id++) {
+            if (((short*)((char*)table_00 + (id << 4)))[2] < 2 && ((short*)((char*)table_00 + (id << 4)))[2] > -1) {
+                if (file[id].w12 > 0 && (file[id].w12 != ((unsigned char*)field_0c)[0x155]
+                                         || (g_6645c4->Get_5BB100() && file[id].w14 == 0))) {
+                    ((short*)((char*)table_00 + (id << 4)))[2] = -1;
                     continue;
                 }
-                if (g_6645c4->Get_5BB140() != 0)
-                {
-                    ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+                if (id == 0x198 && (g_6645c4->Get_5BB150() || g_6645c4->Get_5BB140())) {
+                    ((short*)((char*)table_00 + (id << 4)))[2] = -1;
                     continue;
                 }
-            }
-            total++;
-            {
-                char found = 0;
-                short nfound = 0;
-                for (short k = 0; k < 6; k++)
-                {
-                    if (recs[i].attr_4[k] < 0)
-                        continue;
-                    nfound++;
-                    if (((short*)((char*)table_00 +
-                                  (recs[i].attr_4[k] << 4)))[2] == 3)
-                        found++;
-                }
-                if ((unsigned char)found < recs[i].w10)
-                {
-                    if (((short*)((char*)table_00 + (i << 4)))[2] > 0)
-                        ((short*)((char*)table_00 + (i << 4)))[2] = 0;
-                }
-                else
-                {
-                    int sum = recs[i].w26 +
-                              ((short*)((char*)table_00 + (i << 4)))[6];
-                    if ((float)sum > *(float*)((char*)table_00 + (i << 4)))
-                    {
-                        if (((short*)((char*)table_00 + (i << 4)))[2] < 1)
-                            ((short*)((char*)table_00 + (i << 4)))[2] = 1;
+                total++;
+                num = 0;
+                cnt2 = 0;
+                for (kk = 0; kk < 6; kk++) {
+                    if (file[id].attr_4[kk] >= 0) {
+                        cnt2++;
+                        if (((short*)((char*)table_00 + (file[id].attr_4[kk] << 4)))[2] == 3)
+                            num++;
                     }
-                    else
-                    {
-                        M_5904DD(i);
+                }
+                if (num >= file[id].w10) {
+                    if ((float)(file[id].w26 + ((short*)((char*)table_00 + (id << 4)))[6]) <= *(float*)((char*)table_00 + (id << 4))) {
+                        M_5904DD(id);
                         total--;
+                    } else {
+                        if (((short*)((char*)table_00 + (id << 4)))[2] < 1)
+                            ((short*)((char*)table_00 + (id << 4)))[2] = 1;
                     }
+                } else {
+                    if (((short*)((char*)table_00 + (id << 4)))[2] > 0)
+                        ((short*)((char*)table_00 + (id << 4)))[2] = 0;
                 }
+            } else {
+                if (((short*)((char*)table_00 + (id << 4)))[2] == 2)
+                    total++;
             }
-            continue;
         }
-        if (((short*)((char*)table_00 + (i << 4)))[2] == 2)
-            total++;
-    }
-    if (restart)
-        goto restart;
-    if (total == 0)
-    {
-        if (*(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x9c)
-            == g_61c690)
-            *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x9c) = 1.0f;
+    } while (flag);
+    if (total == 0) {
+        if (field_0c->attr_a8[0x27] == g_61c690)
+            field_0c->attr_a8[0x27] = 1.0f;
     }
     return 1;
 }
-#pragma optimize("g", on)
+#pragma optimize("", on)
+
+// 0x591594 — write the entry table (count, then per entry the float,
+// status, the three +0x06 slots and +0x0C).
+#pragma optimize("", off)
+MATCH_FUNC(0x591594)
+void TB5Tech::Save_591594(int fd)
+{
+    short i;
+    int j;
+    sub_4BEBD0(fd, &count_04, 2);
+    for (i = 0; i < count_04; i++) {
+        sub_4BEBD0(fd, (char*)table_00 + (i << 4), 4);
+        sub_4BEBD0(fd, (char*)table_00 + (i << 4) + 4, 2);
+        for (j = 0; j < 3; j++)
+            sub_4BEBD0(fd, &((short*)((char*)table_00 + (i << 4)))[j + 3], 2);
+        sub_4BEBD0(fd, (char*)table_00 + (i << 4) + 0xc, 2);
+    }
+}
+#pragma optimize("", on)
+
+// 0x59167D — research percentage of idx: in progress (2) = progress * 100 /
+// (w26 + slot3) when positive, researched (3) = 100, else 0.
+#pragma optimize("", off)
+MATCH_FUNC(0x59167D)
+short TB5Tech::Pct_59167D(short idx)
+{
+    short r;
+    if (idx < 0 || idx >= count_04)
+        return 0;
+    if (((short*)((char*)table_00 + (idx << 4)))[2] == 2
+        && src_08->recs_0[idx].w26 + ((short*)((char*)table_00 + (idx << 4)))[6] > 0)
+        r = (short)(*(float*)((char*)table_00 + (idx << 4)) * 100.0f
+                    / (src_08->recs_0[idx].w26 + ((short*)((char*)table_00 + (idx << 4)))[6]));
+    else if (((short*)((char*)table_00 + (idx << 4)))[2] == 3)
+        r = 100;
+    else
+        r = 0;
+    return r;
+}
+#pragma optimize("", on)
 
 // 0x591761 / 0x59179E / 0x5917DC / 0x59181A — return record idx's +0x00 name
 // pointer / +0x32 short / +0x34 short / +0x2E byte; out-of-range reports the
@@ -480,6 +756,47 @@ char TB5Tech::M_59181A(short idx)
     return src_08->recs_0[idx].b2e;
 }
 #pragma optimize("g", on)
+
+// 0x591855 — grant tech idx with its prerequisites: recurse into every
+// prerequisite slot (+0x04) that is available but not researched, then
+// complete idx (0x5904DD).
+#pragma optimize("", off)
+MATCH_FUNC(0x591855)
+void TB5Tech::Grant_591855(short idx)
+{
+    int j;
+    int p;
+    if (idx < 0 || idx >= count_04)
+        return;
+    for (j = 0; j < 6; j++) {
+        p = src_08->recs_0[idx].attr_4[j];
+        if (p >= 0 && ((short*)((char*)table_00 + (p << 4)))[2] < 3 && ((short*)((char*)table_00 + (p << 4)))[2] >= 0)
+            Grant_591855((short)p);
+    }
+    M_5904DD(idx);
+}
+#pragma optimize("", on)
+
+// 0x5918FC — complete tech a, then grant every tech (but 0x198) that lists a
+// as a prerequisite. Reports 1, 0 for a bad index.
+#pragma optimize("", off)
+MATCH_FUNC(0x5918FC)
+char TB5Tech::M_5918FC(short a)
+{
+    int j;
+    int i;
+    if (a < 0 || a >= count_04)
+        return 0;
+    M_5904DD(a);
+    for (i = 0; i < count_04; i++) {
+        for (j = 0; j < 6; j++) {
+            if (src_08->recs_0[i].attr_4[j] == a && i != 0x198)
+                Grant_591855((short)i);
+        }
+    }
+    return 1;
+}
+#pragma optimize("", on)
 
 // 0x5919A5 — clear (to -1) every table status slot differing from 3 for a1<0
 // entries; for a valid index clear only when the status is not 3.
@@ -565,6 +882,116 @@ C_vt62B5A0* C_vt62B5A0::D_59C5E0(int flags)
         sub_5F90B0(this);
     return this;
 }
+#ifndef MATCHED_NATIVE
+// 0x59CBE0 — destructor body: free the tech tree (+0x102C, dtor 0x590381),
+// the +0x16C0 object (dtor 0x592960), the AI (+0x1068, virtual), the
+// resource tracker (+0x1674, dtor 0x5387B0), the two +0x1BD8/+0x1C00 lists
+// (cleared by 0x499D50 first, dtor 0x499CC0) and the +0x105C chain, then the
+// base player dtor 0x4AAB20.
+class T59CBE0Tech { public: ~T59CBE0Tech(); };      // 0x590381
+class T59CBE0Obj16C0 { public: ~T59CBE0Obj16C0(); };   // 0x592960
+class T59CBE0Ai { public: virtual ~T59CBE0Ai(); };
+class T59CBE0Res { public: ~T59CBE0Res(); };        // 0x5387B0
+class T59CBE0List { public: ~T59CBE0List(); void Clear_499D50(); };   // 0x499CC0
+struct T59CBE0Node { char pad_00[0x18]; T59CBE0Node* next_18; };
+class B59CBE0 {
+public:
+    virtual ~B59CBE0();           // 0x4AAB20
+    char pad_04[0x102c - 4];
+};
+class C_vt62B5A0_59CBE0 : public B59CBE0 {
+public:
+    T59CBE0Tech* tech_102c;       // +0x102C
+    char pad_1030[0x105c - 0x1030];
+    T59CBE0Node* chain_105c;      // +0x105C
+    char pad_1060[0x1068 - 0x1060];
+    T59CBE0Ai* ai_1068;           // +0x1068
+    char pad_106c[0x1674 - 0x106c];
+    T59CBE0Res* res_1674;         // +0x1674
+    char pad_1678[0x16c0 - 0x1678];
+    T59CBE0Obj16C0* obj_16c0;     // +0x16C0
+    char pad_16c4[0x1bd8 - 0x16c4];
+    T59CBE0List* list_1bd8;       // +0x1BD8
+    char pad_1bdc[0x1c00 - 0x1bdc];
+    T59CBE0List* list_1c00;       // +0x1C00
+    ~C_vt62B5A0_59CBE0();
+};
+MATCH_FUNC(0x59CBE0)
+C_vt62B5A0_59CBE0::~C_vt62B5A0_59CBE0()
+{
+    if (tech_102c) {
+        delete tech_102c;
+        tech_102c = 0;
+    }
+    if (obj_16c0) {
+        delete obj_16c0;
+        obj_16c0 = 0;
+    }
+    if (ai_1068) {
+        delete ai_1068;
+        ai_1068 = 0;
+    }
+    if (res_1674) {
+        delete res_1674;
+        res_1674 = 0;
+    }
+    if (list_1bd8) {
+        list_1bd8->Clear_499D50();
+        delete list_1bd8;
+        list_1bd8 = 0;
+    }
+    if (list_1c00) {
+        list_1c00->Clear_499D50();
+        delete list_1c00;
+        list_1c00 = 0;
+    }
+    while (chain_105c) {
+        T59CBE0Node* next = chain_105c->next_18;
+        delete chain_105c;
+        chain_105c = next;
+    }
+}
+#endif
+
+// 0x59CD30 — create an object of master id at (x, y, z) through the
+// master's slot +0x1C (ids reserved for scenario/terrain objects give 0):
+// state >= 7 finishes it (slot +0x70), 3..6 slot +0x74, else sets its hit
+// points (slot +0xC0 for types > 0x1E, the +0x35 byte otherwise); a type
+// 0x50 in state 2 also gets 0x52F5D0(10000).
+class T59CD30Proto {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18();
+    virtual TB5Obj* Make_1C(C_vt62B5A0* p, float x, float y, float z);   // +0x1C
+    unsigned char type_04;        // +0x04
+};
+MATCH_FUNC(0x59CD30)
+TB5Obj* C_vt62B5A0::Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp)
+{
+    TB5Obj* o;
+    switch (id) {
+    case 0x50: case 0x51: case 0x180: case 0x1e1: case 0x1e2: case 0x1e3:
+    case 0x263: case 0x264: case 0x265: case 0x266: case 0x267: case 0x268:
+    case 0x26a: case 0x26b: case 0x26c: case 0x297: case 0x298: case 0x29f: case 0x2a0:
+        return 0;
+    }
+    o = 0;
+    if (masters_74[id]) {
+        o = ((T59CD30Proto*)masters_74[id])->Make_1C(this, x, y, z);
+        if (state >= 7)
+            o->Built_70();
+        else if (state > 2)
+            o->Vb5_1d();
+        else if (o->proto_08->type_04 > 0x1e)
+            o->SetHp_C0(hp);
+        else
+            o->b_35 = (unsigned char)hp;
+        if (((T59CD30Proto*)masters_74[id])->type_04 == 0x50 && state == 2)
+            o->M_52F5D0(10000.0f);
+    }
+    return o;
+}
+
 // 0x59D370 — per-tick player update: run whole 1.0 s steps of the
 // accumulated world time (resource tracker, score attribute +0x58, +0xB0
 // clamp, 9 timed slots, alert node countdown with sound/chat), then the
@@ -703,6 +1130,181 @@ void C_vt62B5A0::Save_59D800(int fd)
 }
 
 // 0x59DAC0 — base 0x4AB660, then map every other player's diplomacy
+// 0x59D890 — load: the base player load 0x4AB2C0, the version-dependent
+// stock attributes, then a new tech tree (read from fd up to version 1.03,
+// else built fresh and the civ bonuses / tech links / scenario tech state
+// applied), refreshed through 0x591290.
+#include "sim/C_cluster_593D30.hpp"
+class T59D890Tech {
+public:
+    T59D890Tech(int fd, void* src, void* player, int flag);   // 0x5900E6
+    T59D890Tech(void* src, void* player, int flag);           // 0x59030F
+    ~T59D890Tech();                                            // 0x590381
+    char pad_00[0x10];
+};
+class T59D890Civ { public: void M_595B60(short civ, C_vt62B5A0* p); };
+class T59D890Scen { public: int M_5C1A30(int a); void M_5C21F0(C_vt62B5A0* p); };
+struct T59D890World {
+    char pad_00[0x58];
+    T59D890Civ* civ_58;           // +0x58
+    char pad_5c[0x6c - 0x5c];
+    T59D890Scen* scen_6c;         // +0x6C
+    char pad_70[0x1f4 - 0x70];
+    void* techsrc_1f4;            // +0x1F4
+};
+MATCH_FUNC(0x59D890)
+void C_vt62B5A0::Load_59D890(int fd, int a2, float ver)
+{
+#ifndef MATCHED_NATIVE
+    Base_4AB2C0(fd, a2, ver);
+    if (tech_102c)
+        delete (T59D890Tech*)tech_102c;
+    if (ver > 1.06) {
+        sub_4BE980(fd, (char*)attr_a8, 4);
+        sub_4BE980(fd, (char*)(attr_a8 + 1), 4);
+        sub_4BE980(fd, (char*)(attr_a8 + 3), 4);
+        sub_4BE980(fd, (char*)(attr_a8 + 2), 4);
+    }
+    if (ver > 1.12) {
+        sub_4BE980(fd, (char*)(attr_a8 + 0x38), 4);
+        sub_4BE980(fd, (char*)(attr_a8 + 9), 4);
+    }
+    attr_a8[0x1e] = 0;
+    attr_a8[0x15] = 0;
+    if (ver <= 1.03) {
+        tech_102c = (TB5Tech*)new T59D890Tech(fd, ((T59D890World*)world_8c)->techsrc_1f4, this, 0);
+    } else {
+        tech_102c = (TB5Tech*)new T59D890Tech(((T59D890World*)world_8c)->techsrc_1f4, this, 0);
+        if (f_15c >= 0 && !g_6645c4->Get_5BB100() && !((T59D890World*)world_8c)->scen_6c->M_5C1A30(2))
+            ((T59D890World*)world_8c)->civ_58->M_595B60((short)f_15c, this);
+        obj_16c0->M_593D30((S593D30Arg*)this);
+        if (g_6645c4->field_1DC != 7)
+            ((T59D890World*)world_8c)->scen_6c->M_5C21F0(this);
+    }
+    tech_102c->M_591290();
+#endif
+}
+
+// 0x59DB40 — load the player's objects: the master table (count, pointers,
+// then each present master through 0x59DF30), the +0x88 / +0x164 helpers,
+// the three object lists (+0x78/+0x7C/+0x80, sized by gaia or not) and the
+// +0x1C00 set of finished buildings with a +0x1FA link. Files from version
+// 10.55 carry a marker byte (g_75fc58) between the sections.
+extern char g_75fc58;
+class T59DB40Obj88 { public: T59DB40Obj88(int fd, TB5World* w); char pad_00[0x38]; };     // 0x5DD960
+class T59DB40Obj164 { public: T59DB40Obj164(int fd, C_vt62B5A0* p); char pad_00[0x14]; };  // 0x5DD310
+class T59DB40List {
+public:
+    T59DB40List(int size, int grow);   // 0x59BB70
+    void Load_49A1A0(int fd, TB5World* w);
+    char pad_00[0x18];
+};
+#define B5_MARK(fd) if (g_6611fc >= 10.55f) sub_4BE980(fd, &g_75fc58, 1)
+MATCH_FUNC(0x59DB40)
+void C_vt62B5A0::LoadObjs_59DB40(int fd)
+{
+#ifndef MATCHED_NATIVE
+    int kind;
+    B5_MARK(fd);
+    if (g_6611fc >= 9.28f) {
+        sub_4BE980(fd, (char*)&masterCount_70, 4);
+    } else {
+        short n;
+        sub_4BE980(fd, (char*)&n, 2);
+        masterCount_70 = n;
+    }
+    if (!id_9c)
+        ((unsigned char*)this)[0x155] = 0;
+    if (masterCount_70 > 0) {
+        masters_74 = (TB5Proto**)sub_5F8FF0(masterCount_70, 4);
+        sub_4BE980(fd, (char*)masters_74, masterCount_70 * 4);
+        B5_MARK(fd);
+        for (short i = 0; i < masterCount_70; i++) {
+            if (masters_74[i]) {
+                B5_MARK(fd);
+                sub_4BE980(fd, (char*)&kind, 1);
+                LoadMaster_59DF30(fd, i, kind, world_8c->f_44, world_8c->f_3c);
+                B5_MARK(fd);
+            }
+        }
+    } else {
+        masters_74 = 0;
+    }
+    B5_MARK(fd);
+    obj_88 = (TB5Obj88*)new T59DB40Obj88(fd, world_8c);
+    obj_164 = new T59DB40Obj164(fd, this);
+    B5_MARK(fd);
+    list_78 = (TB5ObjList*)new T59DB40List(0x800, 0x200);
+    if (!id_9c)
+        list_7c = (TB5ObjList*)new T59DB40List(0x4000, 0x2000);
+    else
+        list_7c = (TB5ObjList*)new T59DB40List(0x40, 0x80);
+    list_80 = (TB5ObjList*)new T59DB40List(0x200, 0x200);
+    ((T59DB40List*)list_78)->Load_49A1A0(fd, world_8c);
+    B5_MARK(fd);
+    ((T59DB40List*)list_7c)->Load_49A1A0(fd, world_8c);
+    B5_MARK(fd);
+    ((T59DB40List*)list_80)->Load_49A1A0(fd, world_8c);
+    for (int k = 0; k < list_78->count_08; k++) {
+        TB5Obj* o = list_78->items_04[k];
+        if (o->proto_08->type_04 == 0x50 && o->proto_08->field_1fa >= 0)
+            set_1c00->Add_499D90(o);
+    }
+    B5_MARK(fd);
+#endif
+}
+#undef B5_MARK
+
+// 0x59DF30 — load master i of the given kind: buildings (0x50), living
+// units (0x46) and doppelgangers (0xF) get their tribe master class (from
+// 10.8 with the civ's sound/graphics set world +0x54[civ]->+0x1C), the rest
+// go to the base loader 0x4ABBD0.
+// WIP: EH states and bodies right; the original gives the 0x46 case its own
+// null/store epilogues (the pre-10.8 0x46 case jumps into them) where VC6
+// shares ours; tried return/break shapes and case orders.
+class T59DF30Civ { public: char pad_00[0x1c]; int set_1c; };
+struct T59DF30World { char pad_00[0x54]; T59DF30Civ** civs_54; };
+class T59DF30Bldg { public: T59DF30Bldg(int fd, int set, int a, int b, int f); T59DF30Bldg(int fd, int a, int b, int f); char pad_00[0x214]; };   // 0x5962A0 / 0x5961B0
+class T59DF30Unit { public: T59DF30Unit(int fd, int set, int a, int b, int f); T59DF30Unit(int fd, int a, int b, int f); char pad_00[0x1b8]; };   // 0x597B30 / 0x597A40
+class T59DF30Dopp { public: T59DF30Dopp(int fd, int set, int a, int b, int f); T59DF30Dopp(int fd, int a, int b, int f); char pad_00[0xc4]; };    // 0x5990B0 / 0x598FB0
+WIP_FUNC(0x59DF30)
+void C_vt62B5A0::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
+{
+#ifndef MATCHED_NATIVE
+    if (g_6611fc >= 10.8f) {
+        switch (kind) {
+        case 0x46:
+            masters_74[i] = (TB5Proto*)new T59DF30Unit(fd, ((T59DF30World*)world_8c)->civs_54[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
+            return;
+        case 0x50:
+            masters_74[i] = (TB5Proto*)new T59DF30Bldg(fd, ((T59DF30World*)world_8c)->civs_54[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
+            return;
+        case 0xf:
+            masters_74[i] = (TB5Proto*)new T59DF30Dopp(fd, ((T59DF30World*)world_8c)->civs_54[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
+            return;
+        default:
+            Base_4ABBD0(fd, i, kind, a, b);
+            return;
+        }
+    } else {
+        switch (kind) {
+        case 0x46:
+            masters_74[i] = (TB5Proto*)new T59DF30Unit(fd, a, b, 1);
+            return;
+        case 0x50:
+            masters_74[i] = (TB5Proto*)new T59DF30Bldg(fd, a, b, 1);
+            return;
+        case 0xf:
+            masters_74[i] = (TB5Proto*)new T59DF30Dopp(fd, a, b, 1);
+            return;
+        default:
+            Base_4ABBD0(fd, i, kind, a, b);
+            return;
+        }
+    }
+#endif
+}
+
 // relation (+0xD4) onto the +0x16C6 stance bytes (0 -> 4, 1 -> 3, 3 -> 2).
 MATCH_FUNC(0x59DAC0)
 void C_vt62B5A0::M_59DAC0(int a1, int a2, int a3)
@@ -728,6 +1330,40 @@ void C_vt62B5A0::M_59DAC0(int a1, int a2, int a3)
 // 0x59E300 — cost of master object id scaled by mult into three
 // (kind, amount) pairs (kind -1 = unused); optional name id. When the
 // player can afford it (0x59F7F0) amounts above the stock are capped and the
+// 0x59E1F0 — set the player state; on resigning (state 2) hand all six
+// stock resources (0..3, 9, 0x38) and the transferable objects (+0x97 >= 2,
+// slot +0x4C) to the heir player +0x1BAC.
+MATCH_FUNC(0x59E1F0)
+void C_vt62B5A0::SetState_59E1F0(char st)
+{
+    char old = b_a2;
+    Base_4AACE0(st);
+    if (b_a2 == 2 && old != 2) {
+        M_5A5890();
+        if (ally_1bac > 0 && !world_8c->b_29) {
+            C_vt62B5A0* heir = (C_vt62B5A0*)world_8c->players_4c[ally_1bac];
+            for (int k = 0; k < 6; k++) {
+                int r = 0;
+                switch (k) {
+                case 0: r = 0; break;
+                case 1: r = 1; break;
+                case 2: r = 2; break;
+                case 3: r = 3; break;
+                case 4: r = 9; break;
+                case 5: r = 0x38; break;
+                }
+                heir->attr_a8[r] = attr_a8[r] + heir->attr_a8[r];
+                attr_a8[r] = 0;
+            }
+            TB5Obj** objs = list_78->items_04;
+            for (int i = 0; i < list_78->count_08; i++) {
+                if (objs[i]->proto_08->b_97 >= 2)
+                    objs[i]->Give_4C(heir);
+            }
+        }
+    }
+}
+
 // shortfall is moved onto the gold (3) entry.
 MATCH_FUNC(0x59E300)
 void C_vt62B5A0::GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
@@ -1492,15 +2128,15 @@ int C_vt62B5A0::TotalCost_5A0270(short id)
 }
 
 MATCH_FUNC(0x5A02C0)
-int S5A02C0::Check_5A02C0(int index)
+int C_vt62B5A0::Check_5A02C0(int index)
 {
-    S5A02C0Row* row = array_74[index];
+    S5A02C0Row* row = (*(S5A02C0Row ***)&masters_74)[index];
     if ((row != 0 && row->field_5a != 0) || index == 0x6d)
         return 1;
     return 0;
 }
 MATCH_FUNC(0x5A10E0)
-void S5A10E0::M_5A10E0(int a1)
+void C_vt62B5A0::M_5A10E0(int a1)
 {
     sub_55A0D0(a1);
 }
@@ -2737,13 +3373,8 @@ void C_vt62B5A0::Costs_5A3600(short id, int tech, short* c0, short* c1, short* c
     }
 }
 
-class S5A3760 {
-public:
-    char pad_00[0x40];
-    void Add_5A3760(int index, float value);
-};
 MATCH_FUNC(0x5A3760)
-void S5A3760::Add_5A3760(int index, float value)
+void C_vt62B5A0::Add_5A3760(int index, float value)
 {
     unsigned idx = index & 0xff;
     float* p = (float*)((char*)this + 0x40 + idx * 4);
@@ -2767,13 +3398,8 @@ void C_vt62B5A0::AddCosts_5A3780(short id, int tech)
     f_4c += c3;
 }
 
-class S5A3810 {
-public:
-    char pad_00[0x40];
-    void Sub_5A3810(int index, float value);
-};
 MATCH_FUNC(0x5A3810)
-void S5A3810::Sub_5A3810(int index, float value)
+void C_vt62B5A0::Sub_5A3810(int index, float value)
 {
     unsigned idx = index & 0xff;
     float* p = (float*)((char*)this + 0x40 + idx * 4);
@@ -2813,6 +3439,35 @@ void C_vt62B5A0::Dec_5A51E0(int a1)
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
             g_66db74->M_49B660(n->obj_00);
+}
+
+// 0x5A4D40 — whether resource res, optionally minus the +0x40 / +0x50
+// reservations, is at least 100.
+MATCH_FUNC(0x5A4D40)
+int C_vt62B5A0::Has_5A4D40(unsigned char res, int sub40, int sub50)
+{
+    float v = attr_a8[res];
+    if (sub40)
+        v -= (&f_40)[res];
+    if (sub50)
+        v -= f_50[res];
+    int r = 0;
+    if (!(v < 100.0f))
+        r = 1;
+    return r;
+}
+
+// 0x5A5230 — run 0x5A5310 on object id (when the id is valid and live): 1,
+// else 0.
+MATCH_FUNC(0x5A5230)
+int C_vt62B5A0::M_5A5230(int id)
+{
+    TB5Obj* o = world_8c->Get_5EA420(id);
+    if (id >= 0 && o) {
+        M_5A5310(o);
+        return 1;
+    }
+    return 0;
 }
 
 // 0x5A5270 — run 0x5A52C0 on object id unless its slot +0x2D8 says 1.

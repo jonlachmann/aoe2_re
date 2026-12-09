@@ -7,7 +7,7 @@
 class C_cluster_443970 {
 public:
     void method_000();  // sub_443970 [matched] — Source/gfx/C_diam_map_rge.cpp
-    void method_001();  // sub_45A510 [lifted]
+    void method_001();  // sub_45A510 [matched] — Source/ui/C_TribePopUpHelp.cpp
     void method_002();  // sub_4A0270 [matched] — Source/ui/C_vt621F6C.cpp
     void method_003();  // sub_4AF0E0 [matched] — Source/ui/C_pnl_btn.cpp
     void method_004();  // sub_4B1230 [matched] — Source/ui/C_pnl_lst.cpp
@@ -22,7 +22,7 @@ public:
     void method_013();  // sub_4B9E20 [matched] — Source/gfx/C_cluster_443970.cpp
     void method_014();  // sub_4B9F70 [matched] — Source/ui/C_vt621F6C.cpp
     void method_015();  // sub_4CC540 [lifted]
-    void method_016();  // sub_4D6930 [lifted]
+    void method_016();  // sub_4D6930 [matched] — Source/ui/C_scr_cred.cpp
     void method_017();  // sub_5A5C50 [matched] — Source/sim/C_tpnl_btn.cpp
     void method_018();  // sub_5A68A0 [matched] — Source/sim/C_tpnl_inv.cpp
     void method_019();  // sub_5A7420 [matched] — Source/sim/C_tpnl_obj.cpp

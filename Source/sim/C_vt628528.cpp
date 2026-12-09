@@ -90,19 +90,11 @@ Sc540D30* Sc540D30::Init_540D30(int a1, int a2, int a3, int a4, int a5)
 #ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-class C_vt628528_540D90 {
-public:
-    char pad_00[8];
-    T540C10Unit* unit_08;         // +0x08
-    char pad_0c[0x40 - 0x0c];
-    char* seen_40;                // +0x40
-    void Save_540D90(int file);
-};
 MATCH_FUNC(0x540D90)
-void C_vt628528_540D90::Save_540D90(int file)
+void C_vt628528::Save_540D90(int file)
 {
     ((Ta4098D0*)this)->Other_4098D0(file);
-    sub_4BEBD0(file, seen_40, unit_08->owner_0c->world_8c->players_48);
+    sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&unit_08)->owner_0c->world_8c->players_48);
 }
 #endif
 
@@ -156,7 +148,7 @@ struct T540E70Map {
     char pad_10[0x8e8c - 0x10];
     T540E70Tile** rows_8e8c;      // +0x8E8C
 };
-struct T540E70World { char pad_00[0x34]; T540E70Map* map_34; };
+struct T540E70World { char pad_00[0x34]; T540E70Map* map_34; char pad_38[0xa8 - 0x38]; float tick_a8; };
 class T540E70Master { public: char pad_00[0x34]; float rx_34, ry_38; };
 class T628528Unit {
 public:
@@ -166,6 +158,27 @@ public:
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
 };
+// 0x540E10 — vtable update: state 1 done; state 6 reveals then goes to 10;
+// state 10 counts +0x2C down by the world tick and returns to 6 at zero.
+MATCH_FUNC(0x540E10)
+char C_vt628528::Update_540E10()
+{
+    switch (field_0C) {
+    case 1:
+        return 1;
+    case 6:
+        Reveal_540E70();
+        Vat_5c(10);
+        break;
+    case 10:
+        field_2C -= unit_08->owner_0c->world_8c->tick_a8;
+        if (field_2C <= 0.0)
+            Vat_5c(6);
+        break;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x540E70)
 void C_vt628528::Reveal_540E70()
 {

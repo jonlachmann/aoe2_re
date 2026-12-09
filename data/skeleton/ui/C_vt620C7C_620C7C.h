@@ -13,8 +13,8 @@ public:
     virtual void slot_003();  // slot +0x00C: sub_474550 [matched] — Source/ui/C_vt620C7C.cpp
     virtual void slot_004();  // slot +0x010: sub_474590 [matched] — Source/ui/C_vt620C7C.cpp
     virtual void slot_005();  // slot +0x014: sub_4745D0 [matched] — Source/ui/C_cluster_473C10.cpp
-    virtual void slot_006();  // slot +0x018: sub_474610 [lifted]
-    virtual void slot_007();  // slot +0x01C: sub_4742C0 [lifted]
+    virtual void slot_006();  // slot +0x018: sub_474610 [matched] — Source/ui/C_vt620C7C.cpp
+    virtual void slot_007();  // slot +0x01C: sub_4742C0 [matched] — Source/ui/C_vt620C7C.cpp
     virtual void slot_008();  // slot +0x020: sub_474390 [matched] — Source/ui/C_cluster_473C10.cpp
     virtual void slot_009();  // slot +0x024: sub_47A080 [wip] — Source/ui/C_vt620C7C.cpp
     virtual void slot_010();  // slot +0x028: sub_47A930 [wip] — Source/ui/C_vt620C7C.cpp

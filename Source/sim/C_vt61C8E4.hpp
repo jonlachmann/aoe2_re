@@ -8,6 +8,15 @@
 
 class C_vt61C8E4 {
 public:
+    char pad_4[0x3c];
+    int field_40;                 // +0x40
+    char field_44;                // +0x44
+    char field_45;                // +0x45
+    char pad_46[0x2];
+    int field_48;                 // +0x48
+    int field_4c;                 // +0x4C
+    char field_50;                // +0x50
+    char field_51;                // +0x51
     virtual void Vt_0();
     virtual void Vt_1();
     virtual void Vt_2();
@@ -34,4 +43,5 @@ public:
     virtual void Vat_5C(int v);
 
     int M_54BE10();
+    void M_403F50(void* a1);
 };

@@ -59,7 +59,9 @@ struct T6205D0Player {
 struct T6205D0Type {
     char pad_00[4];
     unsigned char kind_04;        // +0x04
-    char pad_05[0x16 - 5];
+    char pad_05[0x10 - 5];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
     short id_16;                  // +0x16
     char pad_18[0x96 - 0x18];
     unsigned char b_96;           // +0x96
@@ -173,6 +175,87 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         self->Kill_52A990();
     }
     self->Meet_45D880();
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x45D110 — load constructor: base load ctor 0x41A160(fd, a2, 0), clear the
+// fields, with a3 the 0x45D520 load; then read the saved target id, the
+// colour bytes, type, owner, and (data 7.06 / 9.09 on) the mask and radius.
+class C_vt6205D0_LBase {
+public:
+    C_vt6205D0_LBase(int fd, int a2, int a3);   // 0x41A160
+    ~C_vt6205D0_LBase();                         // 0x41A150
+    virtual void vslot_00();
+};
+class C_vt6205D0_Ctor_45D110 : public C_vt6205D0_LBase {
+public:
+    C_vt6205D0_Ctor_45D110(int fd, int a2, int a3);
+};
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern float g_6611fc;
+MATCH_FUNC(0x45D110)
+C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
+    : C_vt6205D0_LBase(fd, a2, 0)
+{
+    C_vt6205D0* self = (C_vt6205D0*)this;
+    *(int*)this = 0x6205d0;
+    self->target_a8 = 0;
+    self->civ_ac = 0;
+    self->type_b0 = 0;
+    self->owner_b4 = 0;
+    self->vis_b8 = 0;
+    self->seen_bc = 0;
+    self->mask_c0 = 0;
+    self->b_c4 = 0;
+    self->color_c5 = 0;
+    self->group_c8 = -1;
+    self->radius_c6 = 0;
+    self->hidden_c7 = 0;
+    if (a3)
+        self->Load_45D520(fd, a2);
+    int v;
+    sub_4BE980(fd, &v, 4);
+    self->target_a8 = (T6205D0Target*)v;
+    self->group_c8 = -1;
+    sub_4BE980(fd, &self->b_c4, 1);
+    sub_4BE980(fd, &self->color_c5, 4);
+    sub_4BE980(fd, &v, 4);
+    self->type_b0 = (T6205D0Type*)v;
+    sub_4BE980(fd, &self->owner_b4, 4);
+    if (g_6611fc >= 7.06f)
+        sub_4BE980(fd, &self->mask_c0, 4);
+    if (g_6611fc >= 9.09f)
+        sub_4BE980(fd, &self->radius_c6, 1);
+}
+#endif
+
+// 0x45D7A0 — save: base save 0x41A3B0, the target id (or -1 - owner when
+// gone), colour bytes, type id, owner, (7.06+) mask and the radius.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern float g_6611fc;
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45D7A0)
+void C_vt6205D0::Save_45D7A0(int fd)
+{
+    int v;
+    Save_41A3B0(fd);
+    if (target_a8)
+        v = target_a8->id_04;
+    else
+        v = -1 - owner_b4;
+    sub_4BEBD0(fd, &v, 4);
+    sub_4BEBD0(fd, &b_c4, 1);
+    sub_4BEBD0(fd, &color_c5, 4);
+    if (type_b0)
+        v = type_b0->id_10;
+    else
+        v = -1;
+    sub_4BEBD0(fd, &v, 4);
+    sub_4BEBD0(fd, &owner_b4, 4);
+    if (g_6611fc >= 7.06f)
+        sub_4BEBD0(fd, &mask_c0, 4);
+    sub_4BEBD0(fd, &radius_c6, 1);
 }
 #endif
 

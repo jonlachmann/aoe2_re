@@ -1,6 +1,8 @@
+#include "C_vt61CB58.hpp"
 #include "C_vt61D2C0.hpp"
 #include "C_vt61C71C.hpp"
 #include "C_vt61C524.hpp"
+#include "C_vt61CAB4.hpp"
 
 
 // 0x4013E0 — install the vtable at 0x61C524 and forward to 0x409630.
@@ -28,18 +30,6 @@ class T406330Data {
 public:
     char pad_00[0xc];
     void* field_0c;               // +0x0C
-};
-class Sc406330 {
-public:
-    char pad_00[8];
-    T406330Data* field_08;        // +0x08
-    char field_0c;                // +0x0C
-    char pad_0d[0x2c - 0x0d];
-    int field_2c;                 // +0x2C
-    T406330Node* field_30;        // +0x30
-    char pad_34[0x40 - 0x34];
-    int field_40;                 // +0x40
-    void M_406330(char a1);
 };
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, char* buf, int n);
@@ -289,27 +279,8 @@ void C_vt61C524::M_4013E0()
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 class Ta4098D0_4013F0 { public: void Other_4098D0(int a1); };
 struct Id72_4013F0 { char pad[0x72]; short id_72; };
-class T_4013F0 {
-public:
-    char pad_00[0x40];
-    Id72_4013F0* field_40;        // +0x40
-    Id72_4013F0* field_44;        // +0x44
-    Id72_4013F0* field_48;        // +0x48
-    int field_4c;                 // +0x4C
-    int field_50;                 // +0x50
-    short field_54;               // +0x54
-    short field_56;               // +0x56
-    unsigned char field_58;       // +0x58
-    unsigned char field_59;       // +0x59
-    unsigned char field_5a;       // +0x5A
-    char pad_5b;
-    float field_5c;               // +0x5C
-    float field_60;               // +0x60
-    float field_64;               // +0x64
-    void Save_4013F0(int fd);
-};
 MATCH_FUNC(0x4013F0)
-void T_4013F0::Save_4013F0(int fd)
+void C_vt61C524::Save_4013F0(int fd)
 {
     short id;
     ((Ta4098D0_4013F0*)this)->Other_4098D0(fd);
@@ -320,11 +291,11 @@ void T_4013F0::Save_4013F0(int fd)
     sub_4BEBD0(fd, &field_58, 1);
     sub_4BEBD0(fd, &field_59, 1);
     sub_4BEBD0(fd, &field_5a, 1);
-    if (field_40) id = field_40->id_72; else id = -1;
+    if ((*(Id72_4013F0 **)&field_40)) id = (*(Id72_4013F0 **)&field_40)->id_72; else id = -1;
     sub_4BEBD0(fd, &id, 2);
-    if (field_44) id = field_44->id_72; else id = -1;
+    if ((*(Id72_4013F0 **)&field_44)) id = (*(Id72_4013F0 **)&field_44)->id_72; else id = -1;
     sub_4BEBD0(fd, &id, 2);
-    if (field_48) id = field_48->id_72; else id = -1;
+    if ((*(Id72_4013F0 **)&field_48)) id = (*(Id72_4013F0 **)&field_48)->id_72; else id = -1;
     sub_4BEBD0(fd, &id, 2);
     sub_4BEBD0(fd, &field_5c, 4);
     sub_4BEBD0(fd, &field_60, 4);
@@ -471,6 +442,92 @@ void T_402EC0::M_402EC0(char a1)
     SetState_5C(0xb);
 }
 #endif
+// 0x402F50 — type-3 action state change: 11 queues a move to the target
+// point; 4 posts 0xBF9/0xBFA for a refused target, completes in range through
+// 0x403490, else queues a move (to a type-80 target, or to the 0x403740
+// point and tells the target where to meet); 2/1/13/14 restart the actor's
+// 0x40 slot (2 also sets the +0x2C delay).
+MATCH_FUNC(0x402F50)
+void C_vt61C71C::SetState_402F50(unsigned char st)
+{
+#ifndef MATCHED_NATIVE
+    list_34->Clear_4058C0();
+    state_0c = st;
+    switch (st)
+    {
+    case 11:
+    {
+        M_403740(&field_20, &field_24);
+        N4073F0* a = new N4073F0(unit_08, field_20, field_24, field_28, 0, field_30->field_34);
+        if (a == 0)
+        {
+            SetState_402F50(0xd);
+            return;
+        }
+        list_34->M_405F00((int)a);
+        a->SetByte_409E10(1);
+        a->field_3d = 2;
+        return;
+    }
+    case 4:
+    {
+        int is50 = 0;
+        if (target_10 != 0 && target_10->master_08->type_04 == 0x50)
+            is50 = 1;
+        if (target_10 != 0 && !target_10->V_DC())
+        {
+            if (is50)
+                ((G402EC0*)g_6645c4)->V_44(0xbf9, unit_08->owner_0c->id_9c);
+            else
+                ((G402EC0*)g_6645c4)->V_44(0xbfa, unit_08->owner_0c->id_9c);
+            SetState_402F50(0xb);
+            return;
+        }
+        if (target_10 != 0 && unit_08->Dist_52B460(target_10) <= field_30->range_24 && M_403490())
+        {
+            SetState_402F50(1);
+            return;
+        }
+        int r = 0;
+        N4073F0* a;
+        if (is50)
+            a = (N4073F0*)new N407460(unit_08, (int)target_10, *(int*)&field_30->range_24, field_30->field_34);
+        else
+        {
+            r = M_403740(&field_20, &field_24);
+            a = new N4073F0(unit_08, field_20, field_24, field_28, 0, field_30->field_34);
+        }
+        if (a == 0)
+        {
+            SetState_402F50(0xd);
+            return;
+        }
+        list_34->M_405F00((int)a);
+        a->SetByte_409E10(1);
+        a->field_3d = 2;
+        if (!is50 && target_10 != 0)
+        {
+            if (r == 1)
+                target_10->V_17C(*(int*)&field_20, *(int*)&field_24, target_10->field_40, 0, 1, 0);
+            else if (r == 2)
+                target_10->V_17C(*(int*)&unit_08->field_38, *(int*)&unit_08->field_3c, target_10->field_40, 0, 1, 0);
+        }
+        return;
+    }
+    case 2:
+        field_2c = 1.0f;
+        unit_08->V_40(unit_08->master_08->field_18);
+        return;
+    case 1:
+    case 13:
+    case 14:
+        if (list_34 != 0)
+            list_34->Clear_4058C0();
+        unit_08->V_40(unit_08->master_08->field_18);
+        return;
+    }
+#endif
+}
 #ifndef MATCHED_NATIVE
 // 0x403250 — type-3 action update: drop a vanished/finished/hostile target
 // (state 0xB), then per state: 11 waits for the approach, 4 checks range and
@@ -1153,7 +1210,7 @@ tail:
 }
 #endif
 MATCH_FUNC(0x406330)
-void Sc406330::M_406330(char a1)
+void C_vt61CB58::M_406330(char a1)
 {
     this->field_0c = a1;
     if (a1 == 6)
@@ -1617,6 +1674,37 @@ void C_vt61C524::Relink_409880()
         ((L409880*)field_34)->Relink_405860();
 }
 
+// 0x4098D0 — base action save (vtable +0x14): type, state, the ids of the
+// +0x10/+0x14 objects (-1 when unset), the stored point/parameters, the +0x30
+// record id, the sub-action list (0x405880) and the +0x38 master id.
+struct Id02_4098D0 { char pad[2]; short id_02; };
+struct Id72_4098D0 { char pad[0x72]; short id_72; };
+MATCH_FUNC(0x4098D0)
+void C_vt61C524::Save_4098D0(int fd)
+{
+    int id;
+    short sid;
+    sub_4BEBD0(fd, &field_04, 2);
+    sub_4BEBD0(fd, &state_0c, 1);
+    if (field_10 == 0) id = -1; else id = ((U61C524*)field_10)->id_04;
+    sub_4BEBD0(fd, &id, 4);
+    if (target_14 == 0) id = -1; else id = target_14->id_04;
+    sub_4BEBD0(fd, &id, 4);
+    sub_4BEBD0(fd, &field_18, 4);
+    sub_4BEBD0(fd, &target_id_1c, 4);
+    sub_4BEBD0(fd, &field_20, 4);
+    sub_4BEBD0(fd, &field_24, 4);
+    sub_4BEBD0(fd, &field_28, 4);
+    sub_4BEBD0(fd, &field_2c, 4);
+    sub_4BEBD0(fd, &field_3d, 1);
+    if (field_30 == 0) sid = -1; else sid = ((Id02_4098D0*)field_30)->id_02;
+    sub_4BEBD0(fd, &sid, 2);
+    sub_4BEBD0(fd, &field_3c, 1);
+    field_34->Save_405880(fd);
+    if (field_38 == 0) sid = -1; else sid = ((Id72_4098D0*)field_38)->id_72;
+    sub_4BEBD0(fd, &sid, 2);
+}
+
 // 0x409A40 — slots +0x20/+0x24: drop the +0x10 / +0x14 objects once gone
 // (state >= 7) through slots +0x54 / +0x58.
 MATCH_FUNC(0x409A40)
@@ -1814,21 +1902,6 @@ U61C524* C_vt61C524::M_409E40()
 }
 
 #ifndef MATCHED_NATIVE
-// Actions the move-to action queues on its +0x34 list (0x4073F0 move to a
-// point, 0x407460 move to an object); both are 0x44 bytes.
-class N4073F0 {
-public:
-    N4073F0(U61C524* unit, float x, float y, float z, int a5, int a6);
-    void SetByte_409E10(unsigned char v);
-    char pad_00[0x3d];
-    unsigned char field_3d;       // +0x3D
-    char pad_3e[0x44 - 0x3e];
-};
-class N407460 {
-public:
-    N407460(U61C524* unit, int target, int a3, int a4);
-    char pad_00[0x44];
-};
 class Q4015F0 { public: void Clear_4058C0(); void M_405F00(int a); };
 #endif
 

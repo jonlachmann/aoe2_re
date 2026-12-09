@@ -34,4 +34,5 @@ public:
     void Make_59B8A0(int a1, unsigned char type, int a3, int a4, short idx);
     void Read_59BA00(int a1, unsigned char type, int a3, int a4, short idx);
     C_vt62B450* D_59B850(int flags);   // 0x59B850 scalar deleting dtor
+    C_vt62B450* Init_59BB70(int a1, int a2);
 };

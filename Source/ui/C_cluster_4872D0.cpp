@@ -1,5 +1,5 @@
 // C_cluster_4872D0 — a growable array of C_cluster_483790 quadtrees, one per
-// (a, b) key; 0x4872D0 (ctor) is on the S4872D0 view, 0x4872F0 forwards to
+// (a, b) key; 0x4872D0 (ctor) is on the C_cluster_4872D0 view, 0x4872F0 forwards to
 // the 0x487300 clear.
 // 0x487420 registers 0x487550 as a callback on g_66db74 so map updates reach
 // every quadtree through 0x487510.
@@ -13,20 +13,13 @@ extern S4873F0Sink* g_66db74;
 
 
 // 0x4872D0 — ctor: empty array for the given world (+0x08).
-class S4872D0 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    S4872D0* Init_4872D0(int v);
-};
 
 MATCH_FUNC(0x4872D0)
-S4872D0* S4872D0::Init_4872D0(int v)
+C_cluster_4872D0* C_cluster_4872D0::Init_4872D0(int v)
 {
-    field_0 = 0;
-    field_4 = 0;
-    field_8 = v;
+    (*(int*)&items) = 0;
+    count = 0;
+    (*(int*)&world) = v;
     return this;
 }
 

@@ -1,6 +1,7 @@
 // C_cluster_422A40 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_422A40.hpp"
 #include "matched_mem.h"
 #include "game/S422D50.hpp"
 #include "game/T4ED280Global.hpp"
@@ -12,14 +13,6 @@
 extern void __cdecl sub_5F90B0(void* p);
 
 // 0x422D00 — release the 51 pointer slots at +0x54, then clear +0x124.
-class Sr422D00 {
-public:
-    char pad_00[0x54];
-    void* array_54[0x33];         // +0x54..+0x11F
-    char pad_120[0x124 - 0x120];
-    int field_124;                // +0x124
-    void M_422D00();
-};
 
 // 0x422980 — initialize the S422D50-derived grid object: zero the two 10-entry
 // arrays, `new` a 0x198 name object through the matched 0x58A780 initializer
@@ -71,15 +64,9 @@ public:
     void Other_422D00();
 };
 #include "sim/S58A780.hpp"   // Tr58A7E0
-class Sr422A40 {
-public:
-    char pad_00[0x128];
-    Tr58A7E0* field_128;          // +0x128
-    void M_422A40();
-};
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x422A40)
-void Sr422A40::M_422A40()
+void C_cluster_422A40::M_422A40()
 {
     ((Tr422D00*)this)->Other_422D00();
     Tr58A7E0* p = this->field_128;
@@ -172,7 +159,7 @@ int S422D50::M_422CE0(int i)
     return 0;
 }
 MATCH_FUNC(0x422D00)
-void Sr422D00::M_422D00()
+void C_cluster_422A40::M_422D00()
 {
     for (int i = 0; i < 0x33; ++i) {
         void* p = array_54[i];

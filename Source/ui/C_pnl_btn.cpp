@@ -9,30 +9,8 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T4A03B0.hpp"
 
 
-class S4AF930 {
-public:
-    char pad_00[0x2b8];
-    void Set_4AF930(int a, unsigned char b, unsigned char c,
-                    unsigned char d, unsigned char e, unsigned char f,
-                    unsigned char g);
-};
-class S4AF9F0 {
-public:
-    char pad_00[0x202];
-    int Get_4AF9F0();
-};
 
-class S4AFA00 {
-public:
-    char pad_00[0x202];
-    int Get_4AFA00();
-};
 
-class S4AFA10 {
-public:
-    char pad_00[0x202];
-    int Get_4AFA10();
-};
 
 
 class Td4b2c40 {
@@ -48,7 +26,7 @@ C_pnl_btn* C_pnl_btn::D_4AF250(int flags)
     return this;
 }
 MATCH_FUNC(0x4AF930)
-void S4AF930::Set_4AF930(int a, unsigned char b, unsigned char c,
+void C_pnl_btn::Set_4AF930(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
@@ -62,18 +40,18 @@ void S4AF930::Set_4AF930(int a, unsigned char b, unsigned char c,
 }
 
 MATCH_FUNC(0x4AF9F0)
-int S4AF9F0::Get_4AF9F0()
+int C_pnl_btn::Get_4AF9F0()
 {
     return *(short*)((char*)this + 0x202);
 }
 MATCH_FUNC(0x4AFA00)
-int S4AFA00::Get_4AFA00()
+int C_pnl_btn::Get_4AFA00()
 {
     int index = *(short*)((char*)this + 0x202);
     return *(int*)((char*)this + 0xf8 + index * 4);
 }
 MATCH_FUNC(0x4AFA10)
-int S4AFA10::Get_4AFA10()
+int C_pnl_btn::Get_4AFA10()
 {
     int index = *(short*)((char*)this + 0x202);
     return *(int*)((char*)this + 0x11c + index * 4);

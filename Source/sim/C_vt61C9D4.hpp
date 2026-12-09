@@ -8,6 +8,9 @@
 class C_vt61C9D4 {
 public:
     unsigned char field_C;        // +0x0C
+    char pad_1[0x3];
+    short type_04;                // +4
 
     void SetByte_54ADD0(unsigned char v);
+    C_vt61C9D4* Init_405680(int a1, int a2);
 };

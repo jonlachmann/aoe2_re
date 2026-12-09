@@ -7,7 +7,7 @@
 
 class C_vt6234C8 {
 public:
-    virtual void slot_00();
+    virtual void slot_00(int flags);   // +0x00 scalar deleting dtor (0x4BD990)
     virtual void slot_01();
     virtual void slot_02();
     virtual void slot_03();
@@ -96,7 +96,7 @@ public:
     virtual void slot_86();
     virtual void slot_87();
     virtual void slot_88();
-    virtual void slot_89();
+    virtual int slot_89();          // +0x164 selected entry id
     virtual void slot_90();
     virtual int slot_91();          // +0x16C
     char pad_04[0xdc - 0x04];
@@ -108,6 +108,7 @@ public:
     char* field_824;              // +0x824 0x66-byte name records
     char** field_828;             // +0x828 copied names
 
+    C_vt6234C8(char* title);      // 0x4BD970 ctor (0x82C bytes)
     int M_4BD9B0(int a1, int a2, int a3, int a4, int a5);
     void M_4BDDE0();
     void M_4BDE00();

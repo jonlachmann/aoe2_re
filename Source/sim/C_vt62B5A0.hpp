@@ -24,7 +24,9 @@ struct TB5Proto {                 // master object (unit type)
     float f3c;                    // +0x3C (0x5A52C0)
     char pad_40[0x5a - 0x40];
     unsigned char b_5a;           // +0x5A (0x59ED30)
-    char pad_5b[0xb1 - 0x5b];
+    char pad_5b[0x97 - 0x5b];
+    unsigned char b_97;           // +0x97 (0x59E1F0)
+    char pad_98[0xb1 - 0x98];
     unsigned char b_b1;           // +0xB1
     char pad_b2;
     unsigned char b_b3;           // +0xB3
@@ -46,11 +48,16 @@ class TB5Obj {                    // game object
 public:
 #define VB5(n) virtual void Vb5_##n();
     VB5(00) VB5(01) VB5(02) VB5(03) VB5(04) VB5(05) VB5(06) VB5(07) VB5(08) VB5(09) VB5(0a) VB5(0b) VB5(0c) VB5(0d) VB5(0e) VB5(0f)
-    VB5(10) VB5(11) VB5(12) VB5(13) VB5(14) VB5(15) VB5(16)
+    VB5(10) VB5(11) VB5(12)
+    virtual void Give_4C(C_vt62B5A0* p);   // +0x4C (0x59E1F0)
+    VB5(14) VB5(15) VB5(16)
     virtual void SetType_5C(TB5Proto* p);   // +0x5C
-    VB5(18) VB5(19) VB5(1a) VB5(1b) VB5(1c) VB5(1d) VB5(1e) VB5(1f)
+    VB5(18) VB5(19) VB5(1a) VB5(1b)
+    virtual void Built_70();      // +0x70 (0x59CD30)
+    VB5(1d) VB5(1e) VB5(1f)
     VB5(20) VB5(21) VB5(22) VB5(23) VB5(24) VB5(25) VB5(26) VB5(27) VB5(28) VB5(29) VB5(2a) VB5(2b) VB5(2c) VB5(2d) VB5(2e) VB5(2f)
-    VB5(30) VB5(31)
+    virtual void SetHp_C0(float hp);   // +0xC0 (0x59CD30)
+    VB5(31)
     virtual void* Find_C8(int a, int b, int c, int d);   // +0xC8
     VB5(33) VB5(34) VB5(35) VB5(36) VB5(37) VB5(38) VB5(39) VB5(3a) VB5(3b) VB5(3c) VB5(3d) VB5(3e) VB5(3f)
     VB5(40) VB5(41) VB5(42) VB5(43) VB5(44) VB5(45) VB5(46) VB5(47) VB5(48) VB5(49) VB5(4a) VB5(4b) VB5(4c) VB5(4d) VB5(4e) VB5(4f)
@@ -73,7 +80,9 @@ public:
     TB5Sub* sub_18;               // +0x18
     char pad_1c[0x30 - 0x1c];
     float hp_30;                  // +0x30 hit points
-    char pad_34[0x38 - 0x34];
+    char pad_34[1];
+    unsigned char b_35;           // +0x35 (0x59CD30)
+    char pad_36[0x38 - 0x36];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     char pad_40[0x44 - 0x40];
@@ -95,6 +104,7 @@ public:
     char pad_00[4];
     TB5Node* head_04;             // +0x04
     void Remove_499DD0(TB5Obj* obj, int flag);
+    void Add_499D90(TB5Obj* obj);
 };
 struct TB5ObjList {
     char pad_00[4];
@@ -154,7 +164,10 @@ public:
     unsigned char b_29;           // +0x29
     char pad_2a[0x34 - 0x2a];
     TB5Map* map_34;               // +0x34
-    char pad_38[0x48 - 0x38];
+    char pad_38[4];
+    int f_3c;                     // +0x3C
+    char pad_40[4];
+    int f_44;                     // +0x44
     short count_48;               // +0x48
     char pad_4a[2];
     TB5Player** players_4c;       // +0x4C
@@ -185,10 +198,12 @@ public:
     short M_5903AB(short idx);
     char M_5903E6(short idx);
     char M_590445(short idx);
+    TB5Tech* Load_5900E6(int fd, C_cluster_58F260* src, void* player, int flag);
     TB5Tech* Init_59030F(C_cluster_58F260* a1, void* a2, int a3);
     void M_590D26(short a1, short a2, short a3, int a4);
     void M_590DF5(short a1, short a2, int a3);
     char M_590793(short idx, float v);
+    char Clear_59049C();
     char M_5904DD(short idx);
     char M_591290();
     char* M_591761(short idx);
@@ -197,11 +212,17 @@ public:
     char M_59181A(short idx);
     void M_591A3D(short a);
     void M_5919A5(short a);
-    void M_5918FC(short a);
+    char M_5918FC(short a);
+    char Start_590E73(short id, int pay, short* miss, int civ);
+    char Refund_5910EE(short id, int refund);
+    void Save_591594(int fd);
+    short Pct_59167D(short idx);
+    void Grant_591855(short idx);
     int M_591AD5(short idx);
     int M_591B0E(short idx);
     int M_591B47(short idx);
     int M_591B80(short idx);
+    int CanAfford_590AFF(short id, short* miss, int sub40, int sub50);
     void Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1, short* k2, short* a2);
 };
 // AI resource-site tracker created at 0x59BE33 and stored at player +0x1674.
@@ -314,7 +335,8 @@ public:
     int masterCount_70;           // +0x70
     TB5Proto** masters_74;        // +0x74
     TB5ObjList* list_78;          // +0x78
-    char pad_7c[0x84 - 0x7c];
+    TB5ObjList* list_7c;          // +0x7C
+    TB5ObjList* list_80;          // +0x80
     TB5Obj84* obj_84;             // +0x84
     TB5Obj88* obj_88;             // +0x88
     TB5World* world_8c;           // +0x8C
@@ -328,7 +350,11 @@ public:
     unsigned char* rel_d4;        // +0xD4 diplomacy relation per player
     char pad_d8[0x150 - 0xd8];
     int f_150;                    // +0x150
-    char pad_154[0x1a4 - 0x154];
+    char pad_154[0x15c - 0x154];
+    int f_15c;                    // +0x15C civ bonus id (0x59D890)
+    char pad_160[4];
+    void* obj_164;                // +0x164
+    char pad_168[0x1a4 - 0x168];
     TB5Obj* obj_1a4;              // +0x1A4 (0x59EF10)
     char pad_1a8[0x634 - 0x1a8];
     short w_634;                  // +0x634
@@ -341,11 +367,15 @@ public:
     TB5View* view_1068;           // +0x1068
     char pad_106c[0x1674 - 0x106c];
     S538660* res_1674;            // +0x1674
-    char pad_1678[0x16c6 - 0x1678];
+    char pad_1678[0x16c0 - 0x1678];
+    class C_cluster_593D30* obj_16c0;   // +0x16C0 tech-tree link tables
+    char pad_16c4[0x16c6 - 0x16c4];
     unsigned char stance_16c6[9]; // +0x16C6 per-player stance (0x59DAC0)
     char pad_16cf[0x16e4 - 0x16cf];
     TB5Slot slots_16e4[9];        // +0x16E4
-    char pad_1b64[0x1bd8 - 0x1b64];
+    char pad_1b64[0x1bac - 0x1b64];
+    short ally_1bac;              // +0x1BAC resign heir
+    char pad_1bae[0x1bd8 - 0x1bae];
     TB5Set* set_1bd8;             // +0x1BD8
     char pad_1bdc[0x1c00 - 0x1bdc];
     TB5Set* set_1c00;             // +0x1C00
@@ -361,6 +391,8 @@ public:
     int M_5A5270(int id);
     char M_5A52C0(TB5Obj* o);
     char M_5A5310(TB5Obj* o);
+    int M_5A5230(int id);
+    int Has_5A4D40(unsigned char res, int sub40, int sub50);
     void M_5A5340(TB5Obj* o);
     char Build_59EC80(TB5Obj* o, int a2, int a3);
     char Cmd_59ED30(short id, float x, float y, int a4);
@@ -445,4 +477,18 @@ public:
     void Dec_5A51E0(int a1);
     void M_5A5C20(int a1, int a2);
     C_vt62B5A0* D_59C5E0(int flags);   // 0x59C5E0 scalar deleting dtor
+    void M_5A10E0(int a1);
+    void Add_5A3760(int index, float value);
+    void Sub_5A3810(int index, float value);
+    int Check_5A02C0(int index);
+    int M_5A5B90();
+    void Base_4AACE0(char st);
+    void M_5A5890();
+    void SetState_59E1F0(char st);
+    void Base_4AB2C0(int fd, int a2, float ver);
+    void Load_59D890(int fd, int a2, float ver);
+    void LoadObjs_59DB40(int fd);
+    void LoadMaster_59DF30(int fd, short i, char kind, int a, int b);
+    void Base_4ABBD0(int fd, short i, char kind, int a, int b);
+    TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
 };

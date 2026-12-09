@@ -1,5 +1,7 @@
 #include "C_diam_map.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "game/C_vt61E8A0.hpp"
+#include "ui/C_vt622368.hpp"
 
 // 0x5C3170 — constructor body of the game minimap (vtable 0x62C634): base
 // init 0x5DE810, clear the mode/blink state (+0x1AC = -1) and the 5 pings.
@@ -56,6 +58,46 @@ void C_diam_map::SetRedraw_5C3210(int v)
     }
 }
 
+// 0x5C3260 — add a map ping for an object (attack/flare signal): optionally
+// re-target the command issuer, refresh the active ping if it is the same
+// object, else write the next slot of the 5-entry ring (+0x18D).
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C3260)
+void C_diam_map::AddPing_5C3260(DmObj* obj, int notify)
+{
+    if (!obj)
+        return;
+    if (notify)
+        world_f8->cmd_68->Target_43E480(obj->id_04, -1, -1.0f, -1.0f);
+    if (f_1ac != -1 && ping_on_1b0[f_1ac] == 1 && pad_1c4[f_1ac] == obj->id_04) {
+        ping_time_1d8[f_1ac] = timeGetTime();
+        ping_x_1ec[f_1ac] = obj->x_38;
+        ping_x_194 = ping_x_1ec[f_1ac];
+        ping_y_200[f_1ac] = obj->y_3c;
+        ping_y_198 = ping_y_200[f_1ac];
+        ping_214[f_1ac] = *(int*)&obj->z_40;
+        ping_19c = ping_214[f_1ac];
+        b_18e = (unsigned char)f_1ac;
+        return;
+    }
+    ping_x_1ec[b_18d] = obj->x_38;
+    ping_x_194 = ping_x_1ec[b_18d];
+    ping_y_200[b_18d] = obj->y_3c;
+    ping_y_198 = ping_y_200[b_18d];
+    ping_214[b_18d] = *(int*)&obj->z_40;
+    ping_19c = ping_214[b_18d];
+    ping_time_1d8[b_18d] = timeGetTime();
+    pad_1c4[b_18d] = obj->id_04;
+    ping_on_1b0[b_18d] = 1;
+    b_18e = b_18d;
+    f_1ac = b_18d;
+    if (++b_18d >= 5) {
+        b_18f = 1;
+        b_18d = 0;
+    }
+}
+#endif
+
 // 0x5C3420 — draw the five map pings as shrinking frames (700 ms .. 2.4 s).
 MATCH_FUNC(0x5C3420)
 void C_diam_map::DrawPings_5C3420()
@@ -99,6 +141,35 @@ void C_diam_map::DrawPings_5C3420()
     }
 #endif
 }
+
+// 0x5C3660 — jump the view to the current ping and step back through the ring.
+// Only diff: the original saves edi in the prologue; ours shrink-wraps the
+// push/pop into the jump block (tried goto/if forms, reusing i, permute.py).
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x5C3660)
+void C_diam_map::JumpPing_5C3660()
+{
+    unsigned int i = b_18e;
+    if (!ping_on_1b0[i]) {
+        if (f_1ac == -1)
+            return;
+        b_18e = (unsigned char)f_1ac;
+        i = (unsigned char)f_1ac;
+    }
+    if (ping_on_1b0[i]) {
+        ((C_vt622368*)g_6645c4->M_41F840())->SetPos_4ACA30(ping_x_1ec[i], ping_y_200[i], 0);
+        i = b_18e;
+        ((C_vt622368*)g_6645c4->M_41F840())->Set_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
+    }
+    b_18e--;
+    if (b_18e > 0x7f) {
+        if (b_18f)
+            b_18e = 4;
+        else
+            b_18e = (unsigned char)f_1ac;
+    }
+}
+#endif
 
 #ifndef MATCHED_NATIVE
 extern unsigned char g_65DD04;    // minimap palette bytes
@@ -423,6 +494,26 @@ extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 // `cmp bp,-1 / jle`, `>= 0` gives `test bp,bp / jl`. Changing either the tx or
 // the ty test to `>= 0` fixes the layout; every `> -1` spelling tried
 // (-1 < tx, !(tx <= -1), (int)/(short) casts, split ifs, continue) does not.
+// 0x5C41F0 — draw an X marker (two diagonals) at map tile (x, y).
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C41F0)
+void C_diam_map::M_5C41F0(short sx16, short sy16, int color, short size)
+{
+    DmRow* l = &rows_130[width_134 - sx16 + sy16 - 1];
+    short m = (sx16 < sy16) ? sx16 : sy16;
+    short v;
+    if (l->step_20 < 1.0f)
+        v = (short)(m * l->step_20);
+    else
+        v = (short)(m * l->scale_18);
+    short span = l->line_00;
+    short sx = cols_12c[span].x_02 + (short)org_x_0c + v;
+    short sy = top_138 + (short)org_y_10 + span;
+    area_20->Line_4611D0((short)(sx - size), (short)(sy - size), (short)(sx + size), (short)(sy + size), color);
+    area_20->Line_4611D0((short)(sx + size), (short)(sy - size), (short)(sx - size), (short)(sy + size), color);
+}
+#endif
+
 WIP_FUNC(0x5C42D0)
 void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char color)
 {
@@ -562,6 +653,36 @@ int S5CGetBulk::Get_5C47D0()
     return *(int*)((char*)this + 0x170);
 }
 
+// 0x5C47E0 — draw a gatherer-type object: blinking colour (c3) while it works
+// action 700, or when its group record is kind 9.
+MATCH_FUNC(0x5C47E0)
+void C_diam_map::M_5C47E0(DmObj* obj, unsigned char color, int c2, int c3)
+{
+    DmAct* act = obj->Act_52BDA0();
+    if (act) {
+        int a = act->Get_412BD0();
+        if (a != -1 && a == 700) {
+            if (blink_17c)
+                DrawObj_5C4880(obj, c3, c3, 0);
+            else
+                DrawObj_5C4880(obj, color, color, 0);
+            return;
+        }
+    } else if (obj->group_78 != -1) {
+        DmGroup* g = obj->owner_0c->world_8c->Find_5EB0F0(obj->group_78);
+        if (g) {
+            if (g->kind_33c != 9)
+                return;
+            if (blink_17c)
+                DrawObj_5C4880(obj, c3, c3, 0);
+            else
+                DrawObj_5C4880(obj, color, color, 0);
+            return;
+        }
+    }
+    DrawObj_5C4880(obj, color, color, 0);
+}
+
 // 0x5C4880 — draw one object on the minimap: fog test against the viewing
 // player's masks (+0x120 visible, +0x124 explored), colour by marker/owner, then
 // plot through the vtable slot +0x104 (size 1 or 2) depending on the kind.
@@ -682,3 +803,13 @@ int C_diam_map::RightDown_5C4B90(int a1, int a2, int a3, int a4)
     return Base_5DEB80(a1, a2, a3, a4);
 }
 #endif
+
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x5DE830)
+C_diam_map* C_diam_map::D_5DE830(int flags)
+{
+    M_5C3200();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}

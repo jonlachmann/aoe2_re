@@ -33,8 +33,11 @@ public:
     virtual void Vt_22();
     virtual void Vat_5C(int v);
 
-    char pad_04[0x10 - 0x04];
+    short type_04;                // +4
+    char pad_6[0xa];
     int field_10;                 // +0x10
 
     void M_540800(unsigned char unused);
+    void M_53CD40(int a1);
+    C_vt628448* Init_540750(int a1, int a2);
 };

@@ -10,10 +10,6 @@ extern void __cdecl sub_5F90B0(void* p);
 
 // 0x472AF0 — install the vtable at 0x620B74 and forward to 0x472DE0.
 extern void sub_472DE0();
-class S472AF0 {
-public:
-    void M_472AF0();
-};
 
 // Scalar deleting destructor wrappers.
 
@@ -30,7 +26,7 @@ C_vt620B74* C_vt620B74::D_472AD0(int flags)
     return this;
 }
 MATCH_FUNC(0x472AF0)
-void S472AF0::M_472AF0()
+void C_vt620B74::M_472AF0()
 {
     *(void**)this = (void*)0x620B74;
     sub_472DE0();

@@ -434,6 +434,8 @@ public:
     int f95c; // 0x95c
     float f960; // 0x960
     short w964; // 0x964
+    char pad_966[0x2];
+    int* field_968;               // self[602]
     void M_5A7870(O5AADPlr* p);
     int M_524300(int a1, int a2, int a3, int a4);  // 0x524300 call 4A1CD0, return 1
     void SetObj_5A78A0(O5AADObj* o);
@@ -448,6 +450,8 @@ public:
     int M_5ABEA0(int a1, int a2, int a3, int* a4);
     C_tpnl_obj* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
     C_tpnl_obj* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
+    void M_523AC0();
+    int Lookup_524320();
 };
 #ifndef MATCHED_NATIVE
 extern O5AADG* g_O5AAD_6645C4;   // 0x6645C4

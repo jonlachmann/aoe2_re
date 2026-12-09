@@ -363,13 +363,14 @@ struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; in
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class S413Obj;
 class S413Grp { public: int F_46E810(int a); int F_46C770(int id, int b); void F_46FA60(int id, int a, int caller, int b, int c); char pad_00[0xf4]; int field_f4; };
-class S413World { public: int F_5EA3A0(); S413Obj* Get_5EA420(int id); S413Grp* Get_5EB0F0(int id); char pad_00[0x10]; int time_10; };
+struct S413MapDim { char pad_00[8]; int w_8; int h_c; };
+class S413World { public: int F_5EA3A0(); S413Obj* Get_5EA420(int id); S413Grp* Get_5EB0F0(int id); char pad_00[0x10]; int time_10; char pad_14[0x34 - 0x14]; S413MapDim* map_34; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
 #include "sim/S4199Rec.hpp"
 extern int __cdecl Classify_411C30(int id, int kind);
 class S413Player {
 public:
-    virtual void q_0(); virtual void q_4(); virtual void q_8(); virtual void q_C(); virtual void q_10(); virtual void q_14(); virtual void q_18(); virtual void q_1C();
+    virtual void q_0(); virtual void q_4(); virtual void q_8(); virtual void q_C(); virtual void q_10(); virtual void q_14(); virtual void q_18(); virtual int V_1C(int player);
     virtual void q_20(); virtual void q_24(); virtual void q_28(); virtual void q_2C(); virtual void q_30(); virtual void q_34(); virtual void q_38(); virtual void q_3C();
     virtual void q_40(); virtual void q_44(); virtual void q_48(); virtual void q_4C(); virtual void q_50(); virtual void q_54(); virtual void q_58(); virtual void q_5C();
     virtual void q_60(); virtual void q_64(); virtual void q_68(); virtual void q_6C(); virtual void q_70(); virtual void q_74(); virtual void q_78(); virtual void q_7C();
@@ -381,13 +382,16 @@ public:
     virtual void Notify_11C(int a, int b, int type, int p1, int p2, int p3);   // +0x11C
 
     int F_48F970();
-    char pad_04[0x88];
+    char pad_04[0x84];
+    int field_88;                    // +0x88
     S413World* world_8c;             // +0x8c
     char pad_90[0xc];
     int id_9c;                       // +0x9c
     char pad_a0[0x38];
     int field_d8;                    // +0xd8
-    char pad_dc[0x1020 - 0xdc];
+    char pad_dc[0x164 - 0xdc];
+    void* map_164;                   // +0x164 tile-object map (0x5DD750)
+    char pad_168[0x1020 - 0x168];
     int field_1020;                  // +0x1020
     int field_1024;                  // +0x1024
 };
@@ -416,15 +420,18 @@ public:
     virtual int V_1A0(int a1, int a2); virtual int V_1A4(int a, int b, int c); virtual int V_1A8(int a, int b); virtual int V_1AC(int a1, int a2, int a3, float a4); virtual int V_1B0(float a1, float a2, float a3, int a4);
     virtual void V_1B4();   // +0x1B4
     virtual void u_1B8();
-    virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
-    virtual void u_1C0(); virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
-    virtual void u_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void V_1EC(float x, float y, float z); virtual void V_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual TPtList_4A6E60* V_1FC(int* out);   // +0x1EC/+0x1F0/+0x1FC
+    virtual int V_1BC(int id, float r, int a, int b, int c, char d);   // +0x1BC
+    virtual int V_1C0(struct S4153Vec pos, float r, int a, int b, int c, int d, int e);   // +0x1C0
+    virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
+    virtual char V_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void V_1EC(float x, float y, float z); virtual void V_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual TPtList_4A6E60* V_1FC(int* out);   // +0x1EC/+0x1F0/+0x1FC
     virtual void u_200(); virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
     virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238(); virtual void u_23C();
     virtual void u_240();
     virtual int V_244();   // +0x244
 
     void* Act_52BDA0();
+    unsigned char Zone_52BEA0();
+    unsigned char Zone_52BDB0(int x, int y);
     float Dist_52B460(S413Obj* o);
     float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
@@ -1099,6 +1106,182 @@ int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, i
     return bestId;
 }
 
+// 0x415160 — search the tile-object map around the unit (or around object
+// `id` when it shares the unit's zone) for up to 30 candidates of class a1,
+// phases 0..3 widening the search; the first the unit accepts (slot +0x1BC)
+// is returned with its distance byte in *out, else -1.
+// WIP: register roles swapped (orig edi=this/ebx=cur, ours ebx=this/edi=cur),
+// orig spills o to a slot, and keeps the inner k<30 test on loop entry (VC6
+// drops it here: tried while/do/goto forms).
+struct S415Rec { int id_0; unsigned char dist_4; };
+class S415Map { public: S415Rec* Find_5DD750(int x, int y, int zone, int kind, int* ids, int n); };
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x415160)
+int C_vt61D890::F_415160(int kind, int id, int maxv, int* out)
+{
+    int ids[100];
+    int phase = 2;
+    S413Obj* cur = unit_04;
+    S413Obj* t = unit_04->owner_0c->world_8c->Get_5EA420(id);
+    if (id != -1 && t != 0 && t->Zone_52BEA0() == unit_04->Zone_52BEA0())
+    {
+        cur = t;
+        phase = 0;
+    }
+    if (maxv == -1)
+    {
+        if (phase == 0)
+            phase = 1;
+        else if (phase == 2)
+            phase = 3;
+    }
+    int n = 0;
+    int k = 0;
+    char again = 0;
+    while (phase <= 3 && n < 100 && k < 30)
+    {
+    next:
+        {
+            if (k >= 30)
+                goto done;
+            S415Rec* r = ((S415Map*)unit_04->owner_0c->map_164)->Find_5DD750(
+                (int)cur->x_38, (int)cur->y_3c, cur->Zone_52BEA0(), kind, ids, n);
+            if (r == 0)
+                goto done;
+            S413Obj* o = Lookup_419790(r->id_0);
+            if (o == 0)
+            {
+                ids[n] = r->id_0;
+                n++;
+            }
+            else
+            {
+                if (unit_04 == cur && r->dist_4 > unit_04->master_08->f_2c + 5.0f)
+                    goto done;
+                if (t == cur && r->dist_4 > t->master_08->f_2c + 10.0f)
+                    goto done;
+                if (unit_04->state_48 >= 2 &&
+                    (maxv == -1 || (phase != 0 && phase != 2) || o->field_4f < maxv))
+                {
+                    if (unit_04->V_1BC(r->id_0, 0, 0, -1, -1, again) == 1)
+                    {
+                        if (out != 0)
+                            *out = r->dist_4;
+                        return r->id_0;
+                    }
+                    again = 1;
+                }
+                ids[n] = r->id_0;
+                n++;
+                k++;
+            }
+        }
+        if (n < 100)
+            goto next;
+    done:
+        if (phase == 0)
+            phase = 1;
+        else if (phase == 1)
+        {
+            cur = unit_04;
+            phase = (maxv == -1) ? 3 : 2;
+        }
+        else if (phase == 2)
+            phase = 3;
+        else if (phase == 3)
+            phase = 4;
+    }
+    return -1;
+}
+#endif
+
+// 0x4153F0 — pick an explore tile: scan the box (unit radius + 3, or 7
+// around the +0x3C target for order 0x2DA) for unexplored, same-zone,
+// passable tiles (optionally not yet visited), nearest to the unit (plus the
+// target), with a random 0..2 slack; move there (unit slot +0x1C0).
+// WIP: frame slots rotated (orig best 0x20 / x 0x24 / y 0x28; ours 0x24/0x28/0x20)
+// and the target-distance block keeps a = x - tx in ebx (orig spills it to x's slot).
+struct S4153Vec { int x, y, z; };
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x4153F0)
+int C_vt61D890::F_4153F0(int* outx, int* outy, int checkVisited)
+{
+    if (order_28 != 0x2c1 || *(int*)&tx_3c == (int)0xbf800000 || *(int*)&ty_40 == (int)0xbf800000)
+    {
+    S413Obj* u = unit_04;
+    int best = -1;
+    int ux = (int)u->x_38;
+    int uy = (int)u->y_3c;
+    int r = (int)u->master_08->f_2c + 3;
+    float fr = (float)r;
+    int x0 = (int)(u->x_38 - fr);
+    int x1 = (int)(u->x_38 + fr);
+    int y0 = (int)(u->y_3c - fr);
+    int y1 = (int)(u->y_3c + fr);
+    if (order_28 == 0x2da)
+    {
+        int tx = (int)tx_3c;
+        x0 = tx - 7;
+        x1 = tx + 7;
+        int ty = (int)ty_40;
+        y0 = ty - 7;
+        y1 = ty + 7;
+    }
+    S413Player* pl = u->owner_0c;
+    S413MapDim* map = pl->world_8c->map_34;
+    int f88 = pl->field_88;
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 > map->w_8 - 1)
+        x1 = map->w_8 - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 > map->h_c - 1)
+        y1 = map->h_c - 1;
+    int slack = rand_5FCA45() % 3;
+    unsigned char zone = unit_04->Zone_52BEA0();
+    for (int y = y0; y <= y1; y++)
+    {
+        for (int x = x0; x <= x1; x++)
+        {
+            if (F_416E20(f88, x, y))
+                continue;
+            if (zone != unit_04->Zone_52BDB0(x, y))
+                continue;
+            if (!unit_04->V_134((float)x, (float)y))
+                continue;
+            if (checkVisited && F_415700_415700(x, y))
+                continue;
+            int d = (x - ux) * (x - ux) + (y - uy) * (y - uy);
+            if (*(int*)&tx_3c != (int)0xbf800000)
+            {
+                int tx = (int)tx_3c;
+                int a = x - tx;
+                int b = y - (int)ty_40;
+                d = a * a + d + b * b;
+            }
+            if (best == -1 || slack + best > d)
+            {
+                best = d;
+                *outx = x;
+                *outy = y;
+            }
+        }
+    }
+    if (best != -1)
+    {
+        S413Obj* w = unit_04;
+        S4153Vec v;
+        v.x = *outx;
+        v.y = *outy;
+        v.z = (int)w->z_40;
+        return w->V_1C0(v, w->master_08->f_2c - 1.0f, -1, 0, -1, -1, 0);
+    }
+    }
+    return 0;
+}
+#endif
+
 // 0x4156B0 — append an (x, y) position pair to the 8-entry +0xAC ring
 // (wrapping to 0 at 8) and bump the +0x12C count; always returns 1.
 MATCH_FUNC(0x4156B0)
@@ -1739,6 +1922,56 @@ int C_vt61D890::F_417220(int a1)
     }
     return 0;
 }
+
+// 0x417250 — call for help against object `id`: every idle, uncommitted,
+// allied unit of the two neighbour classes within 3 tiles whose AI accepts
+// the target (slot +0x4C) and that can reach it (slot +0x1BC) is ordered to
+// attack it (AI slot +0x58).
+class S417250Get { public: int Get_5BF820(); int Get_49F620(); };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x417250)
+void C_vt61D890::F_417250(int id)
+{
+    S413Obj* t = Lookup_419790(id);
+    if (t == 0)
+        return;
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    for (int i = 1; i <= 2; i++) {
+        for (int j = 0; j < g_77224C[i]; j++) {
+            if (unit_04->id_04 == g_772260[i][j].id)
+                continue;
+            S413Obj* o = Lookup_419790(g_772260[i][j].id);
+            if (o == 0 || o->Act_52BDA0() == 0 || o->owner_0c == 0 || o->state_48 > 2)
+                continue;
+            short type = o->master_08->type_16;
+            if (type == 1 || type == 3 || type == 0x15 || type == 0x12 || type == 0x14 ||
+                type == 2 || type == 0x1b || type == 0x27 || type == 0x13)
+                continue;
+            if (o->Act_52BDA0() && !((C_vt61D890*)o->Act_52BDA0())->V_4C(t))
+                continue;
+            if (t->owner_0c->id_9c != 0 && type == 4)
+                continue;
+            if (o->owner_0c->id_9c != unit_04->owner_0c->id_9c &&
+                !o->owner_0c->V_1C(unit_04->owner_0c->id_9c))
+                continue;
+            if (unit_04->Dist_52B460(o) > 3.0f)
+                continue;
+            if (((S417250Get*)o->Act_52BDA0())->Get_5BF820() != -1)
+                continue;
+            if (o->V_1E0() == 1)
+                continue;
+            if (((C_vt61D890*)o->Act_52BDA0())->Get_412BD0() != -1)
+                continue;
+            if (((S417250Get*)o->Act_52BDA0())->Get_49F620() > 0)
+                continue;
+            if (((C_vt61D890*)o->Act_52BDA0())->Get_412C00() != -1)
+                continue;
+            if (o->V_1BC(id, o->V_128(), 0, -1, -1, 0))
+                ((C_vt61D890*)o->Act_52BDA0())->V_58(id, 1);
+        }
+    }
+}
+#endif
 
 MATCH_FUNC(0x4174F0)
 int C_vt61D890::F_4174F0_4174F0()

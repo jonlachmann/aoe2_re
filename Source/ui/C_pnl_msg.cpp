@@ -2,6 +2,7 @@
 // the panel-base ctor 0x4A0270, deleting dtor 0x4B69A0 / dtor body 0x4B69C0).
 // Fields from +0xF8 are its own.
 #include "Function.hpp"
+#include "C_pnl_msg.hpp"
 
 #ifndef MATCHED_NATIVE
 // Constructor shape written as a real C++ ctor so VC6 emits the EH frame; the
@@ -120,12 +121,8 @@ class Td4b69c0 {
 public:
     void Other_4b69c0();
 };
-class Sd4B69A0 {
-public:
-    Sd4B69A0* D_4B69A0(int flags);
-};
 MATCH_FUNC(0x4B69A0)
-Sd4B69A0* Sd4B69A0::D_4B69A0(int flags)
+C_pnl_msg* C_pnl_msg::D_4B69A0(int flags)
 {
     ((Td4b69c0*)this)->Other_4b69c0();
     if (flags & 1)
@@ -269,17 +266,9 @@ tail:
 #endif
 
 // sub_4B6C30 (VA 0x4B6C30) - member: stores three args at +0x324, +804, +808.
-class S4B6C30 {
-public:
-    char pad_00[0x324];
-    int field_a;
-    int field_b;
-    int field_c;
-    void M_4B6C30(int a, int b, int c);
-};
 
 MATCH_FUNC(0x4B6C30)
-void S4B6C30::M_4B6C30(int a, int b, int c)
+void C_pnl_msg::M_4B6C30(int a, int b, int c)
 {
     field_a = a;
     field_b = b;

@@ -14,4 +14,8 @@ public:
     C_vt621F6C* field_7ec;        // +0x7EC its scroll bar
     C_vt621F6C* field_7f0;        // +0x7F0 continue button
     C_vt624100* D_4D3E50(int flags);   // 0x4D3E50 scalar deleting dtor
+    int M_4A1160();
+    int M_4D3F00();
+    int M_4A6360(void* who, int code, int a3, int a4);
+    int M_4D3F30(void* who, int code, int a3, int a4);
 };

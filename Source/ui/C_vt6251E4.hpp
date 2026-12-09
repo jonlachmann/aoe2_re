@@ -10,6 +10,7 @@
 // hides, slot 7 (+0x1C) sets the rect, slot 63 (+0xFC) takes a picture id.
 class T6251Ctl {
 public:
+    void M_4BD5E0();              // 0x4BD5E0 clear selection
     virtual void Vt_00();
     virtual void Vt_01();
     virtual void Vt_02();
@@ -78,6 +79,11 @@ public:
     void M_4A1E50(int a1, int a2);
     void M_4AF4B0(int a1, int a2, int a3);
     void M_4AF720(int a1, int id);
+
+    char pad_04[0x6c - 0x04];
+    int f_6c;                     // +0x6C active
+    char pad_70[0x2c8 - 0x70];
+    int f_2c8;                    // +0x2C8 (0x4F0F70: skip in the tab ring when set)
 };
 
 // Menu buttons (pnl_btn): 0x5A67D0 sets the pressed state.
@@ -121,6 +127,19 @@ public:
     virtual void Vt_06();
     virtual void Vt_07();
     virtual void Vt_08(int a1);                          // +0x20 redraw
+    virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11(); virtual void Vt_12();
+    virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15(); virtual void Vt_16();
+    virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19(); virtual void Vt_20();
+    virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23(); virtual void Vt_24();
+    virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27(); virtual void Vt_28();
+    virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31(); virtual void Vt_32();
+    virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35(); virtual void Vt_36();
+    virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39(); virtual void Vt_40();
+    virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43(); virtual void Vt_44();
+    virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47(); virtual void Vt_48();
+    virtual void Vt_49(); virtual void Vt_50(); virtual void Vt_51(); virtual void Vt_52();
+    virtual void Vt_53();
+    virtual void Vt_54(T6251Ctl** list, int n);   // +0xD8 set tab order (panel base 0x4A1FF0)
     char pad_04[0x78 - 0x04];
     int field_78;                 // +0x78 active
     char pad_7c[0x7fc - 0x7c];
@@ -155,16 +174,20 @@ public:
     T6251Ctl* field_9b8;          // +0x9B8
     char pad_9bc[0x9e8 - 0x9bc];
     T6251Ctl* field_9e8;          // +0x9E8
-    char pad_9ec[0x9f8 - 0x9ec];
+    char pad_9ec[0x9f4 - 0x9ec];
+    class T6251Join9F4* field_9f4; // +0x9F4 join list (dtor 0x437BF0)
     void* field_9f8;              // +0x9F8 multiplayer service list (0x437950..)
     int field_9fc;                // +0x9FC
-    char pad_a00[0xc08 - 0xa00];
+    int field_a00;                // +0xA00
+    char pad_a04[0xc08 - 0xa04];
     unsigned int field_c08;       // +0xC08 clock baseline
     char pad_c0c[0xc18 - 0xc0c];
     int field_c18;                // +0xC18 TCP/IP service index
     char pad_c1c[0xc24 - 0xc1c];
     unsigned char field_c24;      // +0xC24 menu mode
     unsigned char field_c25;      // +0xC25
+    char pad_c26[0xc28 - 0xc26];
+    int field_c28;                // +0xC28
 
     // panel_ez helpers (this-based)
     char* GetString_4A2180(int id);
@@ -187,7 +210,13 @@ public:
     void M_4EFB00();
     void M_4EFCA0();
     void M_4EFD70(int mode);
+    void M_4F0F70(int a1);
+    void M_4F1390(int a1);
+    void M_4F1C80(int a1);
     void M_4F22F0(T6251Ctl* ctl, int a2);
     void M_4F0D70();
     C_vt6251E4* D_4ECE70(int flags);   // 0x4ECE70 scalar deleting dtor
+    void M_4EDC60(int a1);
+    void M_4F2350();
+    void M_4F2370();
 };

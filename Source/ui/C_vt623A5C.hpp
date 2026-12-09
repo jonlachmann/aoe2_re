@@ -9,7 +9,19 @@
 
 struct Group623A5C {
     int count;                   // +0x00
-    char pad_04[0x59c - 4];
+    int f_04[40];                // 0x4CACC0 defaults 1
+    int f_a4[40];                // defaults 0
+    int f_144[40];               // defaults -1
+    float f_1e4[40];             // defaults 1.0f
+    char pad_284[0x59c - 0x284];
+};
+
+// Image of C_vt623A5C +0x38..+0x22B90: the 0x4C9980 ctor's `src` block.
+struct Init623A5C {
+    struct { int x, y; } pos_00[99];   // +0x000 (class +0x38)
+    Group623A5C groups[98];            // +0x318 (class +0x350)
+    char pad_22880[0x22b54 - (0x318 + 98 * 0x59c)];
+    int group_count;                   // +0x22B54 (class +0x22B8C)
 };
 
 class C_vt623A5C : public C_cluster_4BF6B0 {

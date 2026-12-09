@@ -111,7 +111,7 @@ struct Rec55FA40 {
     unsigned char b_b;     // +B owning player
     char pad_0c[0x24 - 0xc];
     unsigned int time_24;  // +24 (0x567A50)
-    char pad_28[0x2c - 0x28];
+    int f28;               // +28 (0x5685F0 tests == 1)
 };
 // 8-byte record of the +0xF18 table (0x565390).
 struct Rec8_55FA40 {
@@ -406,5 +406,14 @@ public:
     void Track_569DD0(int id, int targetId);
     void Refresh_56A3B0();
     void M_56A470(Obj55FA40* o);
+    int Get_562EE0(int index);
+    void Set_562F00(int index, int value);
+    int Scale_564E80(int n);
+    void SetInt_565B70(int v);
+    void Set_567770(int index, unsigned char value);
+    void Set_567790(int index, unsigned char value);
+    int Get_567BE0(int index);
+    int Get_55F910();
+    int Get_55F940();
 };
 

@@ -1,5 +1,19 @@
 #include "C_vt61F71C.hpp"
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td44c7f0 {
+public:
+    void Other_44c7f0();
+};
+MATCH_FUNC(0x44C7D0)
+C_vt61F71C* C_vt61F71C::D_44C7D0(int flags)
+{
+    ((Td44c7f0*)this)->Other_44c7f0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 #ifndef MATCHED_NATIVE
 // 0x44C790 — constructor: screen base 0x4B0F30(name), clear +0x800..+0x810,
 // then the 0x61F71C vtable word.

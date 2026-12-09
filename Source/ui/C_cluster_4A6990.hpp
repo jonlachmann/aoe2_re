@@ -12,3 +12,15 @@ public:
     int M_4A69F0();
     int M_4A6A10();
 };
+
+class C_cluster_4A6990 {
+public:
+    char pad_0[0x4];
+    char* list_4;   // +0x4
+    char pad_8[0x14];
+    int field_1c;   // +0x1C
+    char pad_20[0xc];
+    int field_2c;   // +0x2C
+    int M_4A6B70();
+    int M_4A6A90(int v);
+};

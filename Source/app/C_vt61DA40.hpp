@@ -58,6 +58,10 @@ public:
     int M_41A070(int a, int b, int c, int d, int e, int f, int g, int h, int i);
     int M_41A080(int a, int b, int c, int d, int e, int f, int g, int h,
                  int i, int j, int k, int l);
+    char pad_44[0xa];
+    unsigned char field_4e;       // +0x4E
+    char pad_4f[0x55];
+    int field_a4;                 // +0xA4
     float Get_41A090(int a, int b, int c);
     int M_41A0B0();
     int M_41A0C0(int a, int b, int c);
@@ -72,4 +76,11 @@ public:
     void M_41A3F0(int a, int b, int c);
     void Base_52B400(int a, int b, int c);   // 0x52B400, C_vt627094 slot +0xCC
     C_vt61DA40* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
+    void M_41A3E0(int a1);
+    void M_41A3B0(int a1);
+    void Base_526B00(int a1, int a2, int a3, int a4, int a5);
+    void Other_52C190(int v);
+    void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
+    void Base_526FD0(int fd, int a2);
+    int Load_41A280(int fd, int a2);
 };

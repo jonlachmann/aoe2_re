@@ -63,12 +63,8 @@ Sc5478B0* Sc5478B0::Init_5478B0(int a1, int a2, int a3, int a4, int a5)
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 // 0x547900 — helper then two subobject appends at +0x40 and +0x44.
-class Sc547900 {
-public:
-    void M_547900(int a1);
-};
 MATCH_FUNC(0x547900)
-void Sc547900::M_547900(int a1)
+void C_vt628D40::M_547900(int a1)
 {
     ((Ta4098D0*)this)->Other_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);

@@ -5,6 +5,7 @@
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_4CED80.hpp"
+class C_pnl_lst;                  // ui/C_pnl_lst.hpp
 
 // Load-percentage bar (tpnl_per, vtable 0x62BD70, ctor 0x5AC0F0).
 class T6258Per : public C_vt621F6C {
@@ -202,7 +203,9 @@ public:
     C_vt622744* field_9c0[8];     // +0x9C0 per-player civ drop-downs
     C_vt622744* field_9e0[8];     // +0x9E0 per-player drop-downs (second column)
     C_vt621F6C* field_a00;        // +0xA00 (tab ring member, has +0x6C active)
-    char pad_a04[0xa10 - 0xa04];
+    char pad_a04[0xa08 - 0xa04];
+    C_pnl_lst* chat_a08;          // +0xA08 chat lines
+    char pad_a0c[0xa10 - 0xa0c];
     C_vt621F6C* field_a10;        // +0xA10
     C_pnl_txt* field_a14;         // +0xA14
     char pad_a18[0xa1c - 0xa18];
@@ -261,7 +264,8 @@ public:
     int field_b94;                // +0xB94 selected map-type index
     char pad_b98[0xb9c - 0xb98];
     int field_b9c;                // +0xB9C sound id (0x4F9AE0 launch)
-    char pad_ba0[0xba8 - 0xba0];
+    char pad_ba0[0xba4 - 0xba0];
+    int field_ba4;                // +0xBA4 player being kicked (0x4FC310)
     int field_ba8;                // +0xBA8 player count
     int field_bac;                // +0xBAC my civ (reset by 0x4F9AE0)
     int field_bb0;                // +0xBB0
@@ -295,10 +299,13 @@ public:
     int field_db8;                // +0xDB8
 
     void M_4F6B70(int a);
-    void M_4F9170(int a);
+    void Countdown_4F6BE0(int code);
+    int M_4F9170(int a);          // returns nonzero when it handled the request
+    void M_4F9480(int name, int a2);
     void M_4F9520(int a);
     int M_4F9AE0(unsigned msg, int arg);   // slot 25 (+0x64) user/comm commands
     void M_4FB4D0(int a);
+    void M_4FC310(int player);
     void M_4FA930(int index, int flag);
     void M_4FA9E0(int index, int flag);
     void M_4FAA80(int index, int flag);

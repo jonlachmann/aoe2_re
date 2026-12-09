@@ -183,7 +183,47 @@ public:
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void s13();
     virtual void* Load_38(int fd);
+    virtual int Load_3C(int fd);
 };
+// 0x41CB00 — load a saved game: same file lookup as 0x41CC10, skip the
+// version dword and the size-prefixed header block, read one dword and let
+// slot +0x3C read the rest.
+extern "C" void* __cdecl sub_5F8F80(int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+MATCH_FUNC(0x41CB00)
+T41CB00Saved* C_vt61DF78::M_41CB00(char* name, int a2)
+{
+    int size;
+    int ver;
+    int c;
+    char path[300];
+    int fd;
+    sub_5FCE14(path, (char*)0x64d6a4, (char*)field_24 + 0xd44, name);
+    if (a2)
+        fd = ((T41CC10List*)field_1C)->M_465070();
+    else {
+        if (!name)
+            return 0;
+        fd = sub_4BE760(path, 0x8000);
+    }
+    if (fd == -1)
+        return 0;
+    sub_4BE920(fd, &ver, 4);
+    sub_4BE920(fd, &size, 4);
+    if (size > 0) {
+        void* p = sub_5F8F80(size);
+        if (!p) {
+            sub_4BE860(fd);
+            return 0;
+        }
+        sub_4BE920(fd, p, size);
+        sub_5F90B0(p);
+    }
+    sub_4BE980(fd, &c, 4);
+    T41CB00Saved* r = (T41CB00Saved*)((V41CC10*)this)->Load_3C(fd);
+    sub_4BE860(fd);
+    return r;
+}
 MATCH_FUNC(0x41CC10)
 void* C_vt61DF78::M_41CC10(char* name, int a2)
 {

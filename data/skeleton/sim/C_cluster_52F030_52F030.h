@@ -6,6 +6,6 @@
 
 class C_cluster_52F030 {
 public:
-    void method_000();  // sub_52F030 [lifted]
-    void method_001();  // sub_52F210 [lifted]
+    void method_000();  // sub_52F030 [matched] — Source/sim/C_vt627428.cpp
+    void method_001();  // sub_52F210 [matched] — Source/sim/C_vt627428.cpp
 };

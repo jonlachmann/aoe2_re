@@ -672,32 +672,19 @@ void C_vt627094::M_529AF0()
 // called with the arg.
 class T5EA420 {
 public:
-    void Other_5EA420(int v);
-};
-class S529B40 {
-public:
-    char pad_00[0xc];
-    char* field_c;
-    void M_529B40(int v);
+    int Other_5EA420(int v);
 };
 
 MATCH_FUNC(0x529B40)
-void S529B40::M_529B40(int v)
+int C_vt627094::M_529B40(int v)
 {
-    ((T5EA420*)*(char**)(field_c + 0x8c))->Other_5EA420(v);
+    return ((T5EA420*)*(char**)((*(char **)&field_0c) + 0x8c))->Other_5EA420(v);
 }
 
 // 0x529B60 — word-indexed dword table through a member object.
-class S529B60 {
-public:
-    char pad_00[3*4];
-    int* field_0c;                // self[3]
-
-    int Get_529B60(__int16 a2);
-};
 
 MATCH_FUNC(0x529B60)
-int S529B60::Get_529B60(__int16 a2)
+int C_vt627094::Get_529B60(__int16 a2)
 {
     if (a2 >= 0) {
         int* v2 = *(int**)((char*)this->field_0c + 140);

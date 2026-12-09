@@ -181,6 +181,8 @@ void S426070::Free_426090()
 }
 
 // 0x4260C0 — clear constructor of the 0x18-byte +0x1DDC rows (0x425750's vector).
+
+// local view kept: not the C_global_66451C object (separate record; owner class unknown)
 class S4260C0 {
 public:
     int field_0;
@@ -191,7 +193,6 @@ public:
     S4260C0* Clear_4260C0();
     void Free_4260E0();
 };
-
 MATCH_FUNC(0x4260C0)
 S4260C0* S4260C0::Clear_4260C0()
 {
@@ -203,7 +204,7 @@ S4260C0* S4260C0::Clear_4260C0()
     return this;
 }
 
-// 0x4260E0 — S4260C0 destructor (vector dtor of the +0x1DDC rows): free the
+// 0x4260E0 — C_global_66451C destructor (vector dtor of the +0x1DDC rows): free the
 // +0x00 block and clear the row.
 MATCH_FUNC(0x4260E0)
 void S4260C0::Free_4260E0()

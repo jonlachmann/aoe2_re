@@ -7,8 +7,11 @@
 //    first one VC6 duplicates the EH epilogue into each +0x169 branch), which
 //    is why both classes share this file.
 // VC6-only views; the unit at +0x04 is the authoritative C_vt61CE24.
+#include "C_vt62A544.hpp"
+#include "C_vt629EF4.hpp"
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61CE24.hpp"
+#include "ui/C_cluster_494560.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
@@ -39,66 +42,6 @@ struct T629EF4Obj { char pad_00[8]; T629EF4Type* type_08; };
 class T629EF4World { public: T629EF4Obj* Get_5EA420(int id); };
 struct T629EF4Owner { char pad_00[0x8c]; T629EF4World* world_8c; };
 extern "C" int __cdecl rand_5FCA45();
-class C_vt629EF4 {
-public:
-    virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
-    virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
-    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C();
-    virtual void m_30(); virtual void m_34();
-    virtual int V_38(int a);                                      // +0x38
-    virtual void m_3C(); virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C();
-    virtual void m_50(); virtual void m_54();
-    virtual int V_58(int id, int f);                              // +0x58
-    virtual void m_5C();
-    virtual void m_60(); virtual void m_64(); virtual void m_68(); virtual void m_6C();
-    virtual void m_70(); virtual void m_74(); virtual void m_78(); virtual void m_7C();
-    virtual void m_80(); virtual void m_84(); virtual void m_88();
-    virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
-
-    C_vt61CE24* unit_04;             // +0x04
-    char pad_08[0x30 - 8];
-    int field_30;                    // +0x30
-    char pad_34[0x9c - 0x34];
-    int* arr_9c;                     // +0x9C ids seen
-    int num_a0;                      // +0xA0
-    char pad_a4[4];
-    int max_a8;                      // +0xA8
-    char pad_ac[0x1a0 - 0xac];
-    float home_x_1a0;                // +0x1A0 home point
-    float home_y_1a4;                // +0x1A4
-
-    int Notify_417A40(S629EF4Notify* n, unsigned long t);   // base slot 53
-    void F_419700(unsigned long t);
-    int Notify_5845D0(S629EF4Notify* n, unsigned long t);
-    int Update_584770(int a1);
-
-    int Contains(int v) {
-        for (int i = 0; i < num_a0; i++) {
-            if (i >= max_a8) return 0;
-            if (arr_9c[i] == v) return 1;
-        }
-        return 0;
-    }
-    void Add(int v) {
-        if (num_a0 > max_a8 - 1) {
-            int need = num_a0 + 1;
-            int size;
-            if (need < max_a8) size = need;
-            else size = max_a8 + 32 > need ? max_a8 + 32 : need;
-            int* p = new int[size];
-            if (p != 0) {
-                for (int i = 0; i < max_a8 && i < size; i++)
-                    p[i] = arr_9c[i];
-                delete[] arr_9c;
-                arr_9c = p;
-                max_a8 = size;
-            }
-        }
-        arr_9c[num_a0] = v;
-        num_a0++;
-    }
-    void AddUnique(int v) { if (!Contains(v)) Add(v); }
-};
 
 // 0x5845D0 — slot 53 (notify): 0x1F4 with no count re-arms the timer and
 // returns 4; otherwise records the caller, flags the unit (slot +0x108) and
@@ -162,7 +105,9 @@ int C_vt629EF4::Update_584770(int a1)
 #ifndef MATCHED_NATIVE
 class T62A544Player { public: int F_48F970(); };
 struct T62A544Type {
-    char pad_00[0x10];
+    char pad_00[4];
+    unsigned char f04;    // +0x04
+    char pad_05[0x10 - 5];
     short id_10;          // +0x10
     short f12;            // +0x12
     char pad_14[2];
@@ -244,7 +189,6 @@ C_vt62A544_5876D0::C_vt62A544_5876D0(T62A544Unit* unit, int b) : C_cluster_411D2
 }
 
 struct S62A544Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-struct S62A544Pt { int x, y, z; };
 struct T62A544Obj { char pad_00[8]; T62A544Type* type_08; char pad_0c[0x38 - 0xc]; float x_38, y_3c, z_40; };
 class T62A544World { public: T62A544Obj* Get_5EA420(int id); };
 class T62A544Owner {
@@ -272,7 +216,8 @@ public:
     virtual void u_0E0(); virtual void u_0E4(); virtual void u_0E8(); virtual void u_0EC(); virtual void u_0F0(); virtual void u_0F4(); virtual void u_0F8(); virtual void u_0FC();
     virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114();
     virtual double Get_118();        // +0x118 (0x48E2D0)
-    virtual void u_11C(); virtual void u_120(); virtual void u_124();
+    virtual float Get_11C();         // +0x11C
+    virtual void u_120(); virtual void u_124();
     virtual float Range_128();       // +0x128
     virtual float Range_12C();       // +0x12C
     virtual void u_130(); virtual void u_134(); virtual void u_138(); virtual void u_13C();
@@ -282,72 +227,132 @@ public:
     virtual void u_1A0(); virtual void u_1A4(); virtual void u_1A8(); virtual void u_1AC(); virtual void u_1B0(); virtual void u_1B4(); virtual void u_1B8(); virtual void u_1BC();
     virtual void u_1C0(); virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
     virtual void u_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void u_1EC(); virtual void u_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual void u_1FC();
-    virtual void u_200(); virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
+    virtual float Dist_200(Vector3 p);   // +0x200
+    virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
     virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238();
     virtual S62A544Pt Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
+    virtual void u_240(); virtual void u_244(); virtual void u_248(); virtual void u_24C(); virtual void u_250(); virtual void u_254(); virtual void u_258(); virtual void u_25C();
+    virtual void u_260(); virtual void u_264(); virtual void u_268(); virtual void u_26C(); virtual void u_270(); virtual void u_274(); virtual void u_278(); virtual void u_27C();
+    virtual void u_280(); virtual void u_284(); virtual void u_288(); virtual void u_28C(); virtual void u_290(); virtual void u_294(); virtual void u_298(); virtual void u_29C();
+    virtual void u_2A0(); virtual void u_2A4(); virtual void u_2A8(); virtual void u_2AC(); virtual void u_2B0(); virtual void u_2B4(); virtual void u_2B8(); virtual void u_2BC();
+    virtual void u_2C0();
+    virtual int V_2C4();             // +0x2C4
+    float Dist_52B460(T62A544U* o);
+    float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
     T62A544Type* type_08;            // +0x08
     T62A544Owner* owner_0c;          // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;          // +0x38
-    char pad_44[0x78 - 0x44];
+    char pad_44[0x4c - 0x44];
+    unsigned short f4c;              // +0x4C
+    char pad_4e[0x78 - 0x4e];
     int field_78;                    // +0x78
+    char pad_7c[0x130 - 0x7c];
+    T4058C0Target* actions_130;      // +0x130
+    char pad_134[0x21d - 0x134];
+    char f21d;                       // +0x21D
 };
 extern "C" int __cdecl rand_5FCA45();
 extern int g_6642E0;
-class C_vt62A544 {
-public:
-    virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
-    virtual void V_10(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k);   // +0x10
-    virtual void m_14(); virtual void m_18(); virtual void m_1C();
-    virtual void V_20(float x, float y, int f);                   // +0x20
-    virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
-    virtual int V_3C(int a, int b, int c, int d, int e, int f);   // +0x3C
-    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C();
-    virtual void m_50(); virtual void m_54();
-    virtual int V_58(int id, int f);                              // +0x58
-    virtual void m_5C();
-    virtual void m_60(); virtual void m_64(); virtual void m_68(); virtual void m_6C();
-    virtual void m_70(); virtual void m_74(); virtual void m_78(); virtual void m_7C();
-    virtual void m_80(); virtual void m_84(); virtual void m_88();
-    virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
-    virtual void m_90(); virtual void m_94();
-    virtual int V_98(float x, float y, float z, int a);           // +0x98
-    virtual int V_9C(float x, float y, float z, int a, int b);    // +0x9C
-    virtual void m_A0(); virtual void m_A4(); virtual void m_A8(); virtual void m_AC();
-    virtual void m_B0(); virtual void m_B4(); virtual void m_B8(); virtual void m_BC();
-    virtual void m_C0(); virtual void m_C4(); virtual void m_C8();
-    virtual int V_CC();                                           // +0xCC
-    virtual void m_D0(); virtual void m_D4(); virtual void m_D8(); virtual void m_DC();
-    virtual int V_E0();                                           // +0xE0
 
-    T62A544U* unit_04;               // +0x04
-    char pad_08[0x28 - 8];
-    int field_28;                    // +0x28 current order
-    int field_2c;                    // +0x2C
-    int field_30;                    // +0x30
-    int field_34;                    // +0x34
-    char pad_38[4];
-    int field_3c, field_40, field_44, field_48;   // +0x3C
-    char pad_4c[0x169 - 0x4c];
-    char f169;                       // +0x169
-    char pad_16a[0x178 - 0x16a];
-    unsigned char f178;              // +0x178
-    char pad_179[3];
-    int f17c;                        // +0x17C
+extern int __cdecl IsClass_583F60(char* p);
 
-    int Notify_417A40(S62A544Notify* n, unsigned long t);   // base slot 53
-    int Get_412C10();
-    int F_413810(S62A544Pt p);
-    void F_4174F0();
-    int F_419810();
-    void F_419820();
-    int F_419850();
-    void F_419980();
-    int F_419B20(int id, float r, int f);
-    int Notify_587DC0(S62A544Notify* n, unsigned long t);
-    int Update_588090(int a1);
-};
+// 0x587A20 — slot +0x4C: whether this AI may target o. Needs both players
+// ranked (o's unranked only for classes 9/0xA); the 0x48F970 player skips
+// live targets for its 0x23/0x1A6/0x224 class-0xD units and out-ranged
+// IsClass_583F60 targets; never for classes 0x33/1/0x2A, type 0x1BC, busy
+// 0x36/0x6D units (action 0x7C/0x7D), a +0x4C 0x39 unit, a flagged class-0x50
+// target or mode 3; mode 2 (not on 0x2BD) and mode 1 bound the distance.
+MATCH_FUNC(0x587A20)
+int C_vt62A544::CanTarget_587A20(T62A544U* o)
+{
+    if (!o)
+        return 0;
+    if (!unit_04->owner_0c->id_9c)
+        return 0;
+    if (!o->owner_0c->id_9c) {
+        short c = o->type_08->class_16;
+        if (c != 9 && c != 0xa)
+            return 0;
+    }
+    if (unit_04->owner_0c->F_48F970() == 1) {
+        T62A544Type* t = unit_04->type_08;
+        if (t->class_16 == 0xd) {
+            short id = t->id_10;
+            if ((id == 0x23 || id == 0x1a6 || id == 0x224) && (float)o->Get_118() > 0.0f)
+                return 0;
+        }
+        if (IsClass_583F60((char*)o) && !IsClass_583F60((char*)unit_04)) {
+            float r = unit_04->Range_128();
+            if (o->Range_128() > r)
+                return 0;
+        }
+    }
+    T62A544Type* t = unit_04->type_08;
+    short id = t->id_10;
+    short c = t->class_16;
+    if (c == 0x33)
+        return 0;
+    if (id == 0x1bc)
+        return 0;
+    if ((c == 0x36 || id == 0x6d) && unit_04->actions_130) {
+        T61CE24Action* a = unit_04->actions_130->Cur_406170();
+        if (a && (a->type_04 == 0x7c || a->type_04 == 0x7d))
+            return 0;
+    }
+    if (unit_04->f4c == 0x39)
+        return 0;
+    T62A544Type* ot = o->type_08;
+    if (ot->class_16 == 1 || ot->class_16 == 0x2a)
+        return 0;
+    if (ot->f04 == 0x50 && o->f21d)
+        return 0;
+    if (f169 == 3)
+        return 0;
+    float d = o->Dist_52B510(hx_16c, hy_170, unit_04->z_40);
+    float lim = unit_04->Range_128() + 0.5f;
+    if (!o->owner_0c->id_9c)
+        lim += 1.5f;
+    if (f169 == 2 && field_28 != 0x2bd && d > lim)
+        return 0;
+    if (f169 == 1) {
+        if (field_28 == 0x2c7 && unit_04->V_2C4() == 1) {
+            float dd = unit_04->Dist_200(((C_vt61CE24*)o)->CopyE4_407CB0());
+            if (unit_04->Range_128() + 5.0f < dd)
+                return 0;
+        } else if (F_419810() == 1) {
+            float dd = path_180->Dist_4A71D0(((C_vt61CE24*)o)->CopyE4_407CB0());
+            if (unit_04->Range_128() + 5.0f < dd)
+                return 0;
+        } else if (unit_04->Range_128() + 5.0f < d)
+            return 0;
+    }
+    return 1;
+}
+
+extern int g_77225C;
+extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
+
+// 0x587D20 — nearest live object (nonzero +0x11C) of the g_772270 row table;
+// its id, or -1.
+MATCH_FUNC(0x587D20)
+int C_vt62A544::Nearest_587D20()
+{
+    int bestId = -1;
+    float best = 0;
+    for (int i = 0; i < g_77225C; i++) {
+        T62A544U* o = (T62A544U*)unit_04->owner_0c->world_8c->Get_5EA420(g_772270[i * 2]);
+        if (o != 0 && o->Get_11C() != 0.0f) {
+            float d = unit_04->Dist_52B460(o);
+            if (bestId == -1 || d < best) {
+                bestId = o->id_04;
+                best = d;
+            }
+        }
+    }
+    return bestId;
+}
 
 // 0x587DC0 — slot 53 (notify). 0x20F (attacked by class 0xD/0x36 while
 // owned by the 0x48F970 player): resume the current order (slot +0x10) and

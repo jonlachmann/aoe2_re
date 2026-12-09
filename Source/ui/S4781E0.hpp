@@ -102,4 +102,5 @@ public:
     void Set_479760(float v, unsigned char attr);
     void Update_479350(S4781E0* src);
     void Save_479A30(int fd);
+    S4781E0* D_477DD0(int flags);
 };

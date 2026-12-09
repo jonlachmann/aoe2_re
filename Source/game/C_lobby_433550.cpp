@@ -137,17 +137,11 @@ class Tr4378C0 {
 public:
     void Other_4378C0();
 };
-class Sr433750 {
-public:
-    char pad_00[0x1c];
-    Tr4378C0* field_1c;           // +0x1c
-    void M_433750();
-};
 MATCH_FUNC(0x433750)
-void Sr433750::M_433750()
+void C_lobby_433550::M_433750()
 {
     ((Tr433780*)this)->Other_433780();
-    Tr4378C0* p = this->field_1c;
+    Tr4378C0* p = (*(Tr4378C0 **)&this->field_1c);
     if (p) {
         p->Other_4378C0();
         sub_5F90B0(p);

@@ -63,7 +63,8 @@ struct T45DFObjVtbl {
     void* slot_28;
     int (__stdcall *GetCaps)(T45DFObj* self, T45DFCaps* hw, T45DFCaps* hel); // +0x2C
     int (__stdcall *GetDisplayMode)(T45DFObj* self, T45DFSurfDesc* sd); // +0x30
-    void* slot_34[7];
+    void* slot_34[6];
+    int (__stdcall *RestoreDisplayMode)(T45DFObj* self);           // +0x4C
     int (__stdcall *SetCooperativeLevel)(T45DFObj* self, void* hwnd, int flags); // +0x50
     int (__stdcall *SetDisplayMode)(T45DFObj* self, int w, int h, int bpp); // +0x54
 };
@@ -72,7 +73,9 @@ struct T45DFObj {
 };
 // IDirectDrawSurface-shaped.
 struct T45DFSurfVtbl {
-    void* slot_00[5];
+    void* slot_00[2];
+    int (__stdcall *Release)(T45DFSurf* self);                  // +0x08
+    void* slot_0c[2];
     int (__stdcall *Blt)(T45DFSurf* self, T45DFRect* dst, T45DFSurf* src, T45DFRect* srcr, int flags, T45DFBltFx* fx); // +0x14
     void* slot_18[0x12];
     int (__stdcall *IsLost)(T45DFSurf* self);                   // +0x60
@@ -85,13 +88,17 @@ struct T45DFSurfVtbl {
 struct T45DFSurf { T45DFSurfVtbl* lpVtbl; };
 // IDirectDrawPalette-shaped.
 struct T45DFPalVtbl {
-    void* slot_00[6];
+    void* slot_00[2];
+    int (__stdcall *Release)(T45DFPal* self);                   // +0x08
+    void* slot_0c[3];
     int (__stdcall *GetEntries)(T45DFPal* self, int flags, int base, int n, T45DFPalEntry* pe); // +0x18
 };
 struct T45DFPal { T45DFPalVtbl* lpVtbl; };
 // IDirectDrawClipper-shaped.
 struct T45DFClipVtbl {
-    void* slot_00[8];
+    void* slot_00[2];
+    int (__stdcall *Release)(T45DFClip* self);                  // +0x08
+    void* slot_0c[5];
     int (__stdcall *SetHWnd)(T45DFClip* self, int flags, void* hwnd); // +0x20
 };
 struct T45DFClip { T45DFClipVtbl* lpVtbl; };
@@ -108,6 +115,8 @@ public:
     S_45FB60(char* name, int a2);
     char Restore_45FC30();
     int M_45FB60(int a1, int a2, int a3, int a4, int a5);
+    void M_45FED0(int w, int h, int extra);   // 0x45FED0 (TDrawArea::SetSize)
+    ~S_45FB60();                              // 0x45FA20
 };
 
 // +0x14 list node of draw areas: {area, ?, next}.
@@ -179,8 +188,18 @@ public:
     void Clear_45EA60();
     char Restore_45E930();
     void Present_45EF10(T45DFRect* r);
-    void Lost_45F0A0(int hr);
-    void Fail_45F0F0(int hr);
+    int SetMode_45E7E0(int w, int h, int bpp);
+    void Clear_45E8F0();
+    void Release_45EA80();
+    void Shutdown_45DE90();
+    void M_45EE50(void* a1, int a2, int a3, int a4);
+    int Realize_45EE80(void* a1, int a2, int a3, int a4);
+    int Lost_45F0A0(int hr);
+    int Fail_45F0F0(int hr);
+    int Err_45F1A0(int hr);
+    int Err_45F3F0(int hr);
+    int Nearest_45F650(int r, int g, int b);
+    void Hook_45F6F0(int start, int count, T45DFPalEntry* pal);
     C_cluster_45DF20* Init_45DDB0();  // 0x45DDB0
     void M_45F8A0();                  // 0x45F8A0
 };

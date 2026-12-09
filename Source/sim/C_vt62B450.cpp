@@ -1,3 +1,4 @@
+#include "C_vt62B4E8.hpp"
 #include "C_vt62B450.hpp"
 
 
@@ -105,13 +106,8 @@ class Tc49A160 {
 public:
     void Other_49A160(int a1, int a2);
 };
-class Sc59BB70 {
-public:
-    int vtable_00;
-    Sc59BB70* Init_59BB70(int a1, int a2);
-};
 MATCH_FUNC(0x59BB70)
-Sc59BB70* Sc59BB70::Init_59BB70(int a1, int a2)
+C_vt62B450* C_vt62B450::Init_59BB70(int a1, int a2)
 {
     ((Tc49A160*)this)->Other_49A160(a1, a2);
     *(void**)this = &g_vt_62B4E8;
@@ -125,13 +121,8 @@ Sc59BB70* Sc59BB70::Init_59BB70(int a1, int a2)
 #ifndef MATCHED_NATIVE
 class TMk532DE0 { public: TMk532DE0(int, int, int); char p_[0x1ac]; };
 class TMk52CD90 { public: TMk52CD90(int, int, int); char p_[0x258]; };
-class Sc59BB90 {
-public:
-    void Base_49A3A0(unsigned char type, int a2, int a3);
-    void Make_59BB90(unsigned char type, int a2, int a3);
-};
 MATCH_FUNC(0x59BB90)
-void Sc59BB90::Make_59BB90(unsigned char type, int a2, int a3)
+void C_vt62B4E8::Make_59BB90(unsigned char type, int a2, int a3)
 {
     switch (type) {
     case 0x46:

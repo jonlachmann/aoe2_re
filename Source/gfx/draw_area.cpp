@@ -1074,6 +1074,114 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
 #endif
 }
 
+// 0x460D40 — scroll: copy the src rect onto the dst rect within this area
+// (both offset by xoff/yoff) row by row in dwords, walking rows bottom-up when
+// dy < 0 and copying backwards (std) when dy == 0 and dx < 0 so overlapping
+// moves are safe. A type-2 surface is locked around the copy. Hand-written asm
+// row loop.
+// WIP: code identical, only stack homes differ: the original keeps `rows` in the
+// frame (-4) and reuses dead param homes src/dst/xoff/dy for step/srcRow/dstRow/
+// rowtab; ours gives rows src's home and step/srcRow/dstRow xoff/yoff/dst.
+// Declaration order/position, unsigned rows, statement order: no change.
+WIP_FUNC(0x460D40)
+void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int yoff)
+{
+    if (dx == 0 && dy == 0)
+        return;
+    if (field_0 && field_0->type_3C == 2) {
+        if (!Lock_45FD90(0x6529d4, 1))
+            return;
+    }
+    int dwords;
+    int backward;
+    int srcX;
+    int dstX;
+    int rows;
+    int step;
+    int srcRow;
+    int dstRow;
+    backward = 0;
+    rows = src[3] - src[1] + 1;
+    dwords = (src[2] - src[0] + 4) >> 2;
+    srcX = src[0] + xoff;
+    dstX = dst[0] + xoff;
+    if (dy < 0) {
+        step = -1;
+        srcRow = src[3] + yoff;
+        dstRow = dst[3] + yoff;
+    }
+    if (dy > 0) {
+        step = 1;
+        srcRow = src[1] + yoff;
+        dstRow = dst[1] + yoff;
+    }
+    if (dy == 0) {
+        srcRow = src[1] + yoff;
+        dstRow = dst[1] + yoff;
+        step = 1;
+        if (dx < 0) {
+            backward = 1;
+            srcX = src[2] + xoff - 3;
+            dstX = dst[2] + xoff - 3;
+        }
+    }
+    int* rowtab = field_C0;
+#ifndef MATCHED_NATIVE
+    if (!backward) {
+        __asm {
+            push esi
+            push edi
+            push ebx
+            cld
+            mov ebx, rowtab
+            mov eax, srcRow
+            mov edx, dstRow
+        fwd_loop:
+            mov esi, [ebx+eax*4]
+            mov edi, [ebx+edx*4]
+            add esi, srcX
+            add edi, dstX
+            mov ecx, dwords
+            rep movsd
+            add eax, step
+            add edx, step
+            dec rows
+            jne fwd_loop
+            pop ebx
+            pop edi
+            pop esi
+        }
+    } else {
+        __asm {
+            push esi
+            push edi
+            push ebx
+            std
+            mov ebx, rowtab
+            mov eax, srcRow
+            mov edx, dstRow
+        back_loop:
+            mov esi, [ebx+eax*4]
+            mov edi, [ebx+edx*4]
+            add esi, srcX
+            add edi, dstX
+            mov ecx, dwords
+            rep movsd
+            add eax, step
+            add edx, step
+            dec rows
+            jne back_loop
+            cld
+            pop ebx
+            pop edi
+            pop esi
+        }
+    }
+#endif
+    if (field_0 && field_0->type_3C == 2)
+        Unlock_45FE10(0x6529d4);
+}
+
 // Writes one clipped pixel. Returns void.
 MATCH_FUNC(0x460F20)
 void TDrawArea::SetPixel_460F20(int x, int y, int color)
@@ -1201,6 +1309,68 @@ void TDrawArea::FrameRect_461130(int x0, int y0, int x1, int y1, int color)
     HLine_461370(x0, y1, w, color);
     VLine_461400(x0, y0, h, color);
     VLine_461400(x1, y0, h, color);
+}
+
+// 0x4611D0 — span line: vertical/horizontal lines go to VLine/HLine; else clamp
+// both endpoints to the clip rect, order them top-down, and fill one run of
+// round(|dx|/dy) pixels per row, stepping the start column by dx/dy.
+MATCH_FUNC(0x4611D0)
+void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, int color)
+{
+    if (x0 == x1) {
+        VLine_461400(x0, y0, y1 - y0 + 1, color);
+        return;
+    }
+    if (y0 == y1) {
+        HLine_461370(x0, y0, x1 - x0 + 1, color);
+        return;
+    }
+    unsigned char* bits = Bits;
+    if (bits == 0)
+        return;
+    if (x0 < ClipLeft)
+        x0 = ClipLeft;
+    else if (x0 > ClipRight)
+        x0 = ClipRight;
+    x1 = (x1 < ClipLeft) ? ClipLeft : ((x1 > ClipRight) ? ClipRight : x1);
+    if (y0 < ClipTop)
+        y0 = ClipTop;
+    else if (y0 > ClipBottom)
+        y0 = ClipBottom;
+    y1 = (y1 < ClipTop) ? ClipTop : ((y1 > ClipBottom) ? ClipBottom : y1);
+    if (y0 > y1) {
+        int t = y0;
+        y0 = y1;
+        y1 = t;
+        t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    int dx = abs(x1 - x0) + 1;
+    int dy = y1 - y0 + 1;
+    if (dx < 1 || dy < 1)
+        return;
+    unsigned char* p;
+    int stride;
+    if (Orientation == 1) {
+        p = bits + Pitch * y0 + x0;
+        stride = Pitch;
+    } else {
+        p = bits + (Height - y0 - 1) * Pitch + x0;
+        stride = -Pitch;
+    }
+    float step = (float)dx / dy;
+    if (x0 > x1)
+        step = -step;
+    float pos = 0;
+    int run = (int)(step + 0.5f);
+    if (run == 0)
+        run = 1;
+    for (int n = dy; n > 0; n--) {
+        memset(p + (int)pos, (unsigned char)color, run);
+        pos += step;
+        p += stride;
+    }
 }
 
 // Fills `len` pixels of `color` on row y from column x, clipped to

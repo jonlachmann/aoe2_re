@@ -10,10 +10,6 @@ class T598700 {
 public:
     void Other_598700(int a1, int a2);
 };
-class S596C30 {
-public:
-    void M_596C30(int a1, int a2);
-};
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -26,10 +22,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 class Ta598850 {
 public:
     void Other_598850(int a1);
-};
-class Sb596C50 {
-public:
-    void M_596C50(int a1);
 };
 #ifndef MATCHED_NATIVE
 // 0x596130 — type-80 copy ctor (vtable 0x62B0A8), written as a real C++ ctor
@@ -274,12 +266,12 @@ void C_vt62B0A8::Vt_596C00(float v, int id)
 }
 
 MATCH_FUNC(0x596C30)
-void S596C30::M_596C30(int a1, int a2)
+void C_vt62B0A8::M_596C30(int a1, int a2)
 {
     ((T598700*)this)->Other_598700(a1, a2);
 }
 MATCH_FUNC(0x596C50)
-void Sb596C50::M_596C50(int a1)
+void C_vt62B0A8::M_596C50(int a1)
 {
     ((Ta598850*)this)->Other_598850(a1);
     sub_4BEBD0(a1, (char*)this + 0x1c2, 2);

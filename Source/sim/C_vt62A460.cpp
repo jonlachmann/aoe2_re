@@ -1,5 +1,6 @@
 #include "C_vt62A460.hpp"
 #include "C_cluster_411D20.hpp"
+#include "S62AExpert.hpp"
 
 #ifndef MATCHED_NATIVE
 class C_vt62A460_587300 : public C_cluster_411D20 {
@@ -48,3 +49,48 @@ int C_vt62A460::M_587420(int v)
 {
     return v == 0x1f || v == 5;
 }
+
+#ifndef MATCHED_NATIVE
+extern "C" int __cdecl rand_5FCA45();
+
+// 0x587470 — slot 53 (notify). 0x20F: 2 when the player's stance beats a
+// percent roll, else handled like 0x1F4: record the caller (0x201/0x209
+// notifies), flag the unit; idle (or 0x48F970-player) units resume their
+// order (slot +0x10) unless on 0x262 and re-run slot +0xA0.
+MATCH_FUNC(0x587470)
+int C_vt62A460::Notify_587470(S62ANote* n, unsigned long t)
+{
+    switch (n->type_8) {
+    case 0x20f:
+        {
+            int r = rand_5FCA45() * 100 / 0x7fff;
+            if (((S62AUnit*)unit_04)->owner_0c->stance_16c4 > r)
+                return 2;
+        }
+        break;
+    case 0x1f4:
+        break;
+    default:
+        return Notify_417A40((struct S417A40Notify*)n, t);
+    }
+    F_413580((S413Note*)n);
+    if (n->p2_10 <= 0) {
+        ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
+        F_419700(t);
+        return 4;
+    }
+    ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x201, n->caller_0, 0, 0);
+    if (!Contains(n->caller_0) && !((S62AUnit*)unit_04)->owner_0c->F_48F970() && target_34 != n->caller_0)
+        F_417250(n->caller_0);
+    AddUnique(n->caller_0);
+    ((S62AUnit*)unit_04)->SetByte_108(1);
+    if (!((S62AUnit*)unit_04)->owner_0c->F_48F970() && order_28 != -1)
+        return 2;
+    if (field_30 != 0x262) {
+        V_10(((S62AUnit*)unit_04)->id_04, order_28, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 0, field_2c);
+        V_54(1);
+    }
+    V_A0(1, -1);
+    return 3;
+}
+#endif

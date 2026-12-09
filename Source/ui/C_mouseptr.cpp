@@ -5,12 +5,7 @@
 // the object).
 #include "ui/S48B3C0.hpp"   // T48B3C0Source / S48B3C0
 
-// 0x48B530 reset helper (body below on this S48B530 view).
-class S48B530 {
-public:
-    char pad_00[0xc4];
-    void Init_48B530();
-};
+// 0x48B530 reset helper (body below on this C_mouseptr view).
 
 extern int g_66db7c;
 
@@ -117,7 +112,7 @@ int C_mouseptr::Detach_48A610()
         return 1;
     if (!field_140)
         return 0;
-    ((S48B530*)this)->Init_48B530();
+    ((C_mouseptr*)this)->Init_48B530();
     sys_4 = 0;
     field_128 = 0;
     field_12c = 0;
@@ -202,40 +197,24 @@ void S48SetBulk::SetInt_48A850(int v)
     *(int*)((char*)this + 0x148) = v;
 }
 
-class S48GetBulk {
-public:
-    int Get_48A860();
-};
 
 MATCH_FUNC(0x48A860)
-int S48GetBulk::Get_48A860()
+int C_mouseptr::Get_48A860()
 {
     return *(int*)((char*)this + 0x148);
 }
 
 // 0x48A870 — both +0x144 and +0x148 set.
-class S48A870 {
-public:
-    char pad_00[0x144];
-    int field_144;                // +0x144
-    int field_148;                // +0x148
-    int Both_48A870();
-};
 MATCH_FUNC(0x48A870)
-int S48A870::Both_48A870()
+int C_mouseptr::Both_48A870()
 {
     if (field_144 && field_148)
         return 1;
     return 0;
 }
 
-class S48A890 {
-public:
-    char pad_00[0x118];
-    void Set_48A890(int a, int b, int c, int d);
-};
 MATCH_FUNC(0x48A890)
-void S48A890::Set_48A890(int a, int b, int c, int d)
+void C_mouseptr::Set_48A890(int a, int b, int c, int d)
 {
     *(int*)((char*)this + 0x118) = a;
     *(int*)((char*)this + 0x11c) = b;
@@ -327,7 +306,7 @@ void C_mouseptr::FreeSurfaces_48AB10()
         }
     }
     count_10 = 0;
-    ((S48B530*)this)->Init_48B530();
+    ((C_mouseptr*)this)->Init_48B530();
 }
 
 // 0x48AB80 — create the surfaces when enabled: the primary +0x08 surface
@@ -610,7 +589,7 @@ void C_mouseptr::Disable_48B490()
         }
         SetCursor(0);
         field_134 = 0;
-        ((S48B530*)this)->Init_48B530();
+        ((C_mouseptr*)this)->Init_48B530();
     }
 }
 
@@ -628,7 +607,7 @@ void C_mouseptr::Enable_48B4F0()
 }
 
 MATCH_FUNC(0x48B530)
-void S48B530::Init_48B530()
+void C_mouseptr::Init_48B530()
 {
     int zero = 0;
     *(int*)((char*)this + 0xc4) = zero;

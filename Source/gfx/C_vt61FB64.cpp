@@ -1,7 +1,22 @@
 // C_vt61FB64 — vtable class 0x61FB64: a panel_ez game screen (base dtor
 // 0x4B11A0) that owns the "Open Dialog" / "New Dialog" popups.
 #include "Function.hpp"
+#include "gfx/C_vt61FB64.hpp"
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td44d3c0 {
+public:
+    void Other_44d3c0();
+};
+MATCH_FUNC(0x44D3A0)
+C_vt61FB64* C_vt61FB64::D_44D3A0(int flags)
+{
+    ((Td44d3c0*)this)->Other_44d3c0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
 
 #ifndef MATCHED_NATIVE
 // 0x44D3C0 — destructor body: destroy the two popups by name, drop the

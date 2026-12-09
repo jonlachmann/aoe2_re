@@ -48,18 +48,6 @@ public:
     virtual void Effect_A0(short a, short b);                    // +0xA0
     void M_4AC420(short id, unsigned char on);
 };
-class T62094CTechTree {
-public:
-    void* vtbl;
-    T4629C0Tech* techs_04;        // +0x04
-    int count_08;                 // +0x08
-    T62094CTechTree* Init_462500(int fd);
-    T62094CTechTree* Init_462670(char* name);
-    void Dtor_462850();
-    void Save_4628C0(int fd);
-    void Apply_4629C0(short id, T4629C0Player* p);
-    T4629C0Tech* Get_462B20(short id);
-};
 
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
@@ -67,7 +55,7 @@ extern void* __cdecl calloc_5F8FF0(int n, int size);
 // 0x462500 — constructor: read the tech count, then each tech's name, effect
 // count and effects (type, a, b, c, value) from file fd.
 MATCH_FUNC(0x462500)
-T62094CTechTree* T62094CTechTree::Init_462500(int fd)
+C_vt62094C* C_vt62094C::Init_462500(int fd)
 {
 #ifndef MATCHED_NATIVE
     *(int*)&vtbl = 0x62094c;
@@ -126,7 +114,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a, short* b,
                                  short* c, unsigned char* d, float* e);
 extern void __cdecl sub_499BA0(char* s);
 MATCH_FUNC(0x462670)
-T62094CTechTree* T62094CTechTree::Init_462670(char* name)
+C_vt62094C* C_vt62094C::Init_462670(char* name)
 {
 #ifndef MATCHED_NATIVE
     *(int*)&vtbl = 0x62094c;
@@ -173,7 +161,7 @@ T62094CTechTree* T62094CTechTree::Init_462670(char* name)
 // 0x462850 — destructor body: free every tech's effect list, then the tech
 // array.
 MATCH_FUNC(0x462850)
-void T62094CTechTree::Dtor_462850()
+void C_vt62094C::Dtor_462850()
 {
 #ifndef MATCHED_NATIVE
     *(int*)&vtbl = 0x62094c;
@@ -194,7 +182,7 @@ void T62094CTechTree::Dtor_462850()
 // 0's, as 0x462500 reads it), effect count and effects.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4628C0)
-void T62094CTechTree::Save_4628C0(int fd)
+void C_vt62094C::Save_4628C0(int fd)
 {
     sub_4BEBD0(fd, &count_08, 4);
     for (int i = 0; i < count_08; i++) {
@@ -215,7 +203,7 @@ void T62094CTechTree::Save_4628C0(int fd)
 
 // 0x4629C0 — apply every effect of tech id to player p.
 MATCH_FUNC(0x4629C0)
-void T62094CTechTree::Apply_4629C0(short id, T4629C0Player* p)
+void C_vt62094C::Apply_4629C0(short id, T4629C0Player* p)
 {
     if (id >= count_08 || id < 0)
         return;
@@ -258,7 +246,7 @@ void T62094CTechTree::Apply_4629C0(short id, T4629C0Player* p)
 
 // 0x462B20 — tech record id, or 0 when out of range.
 MATCH_FUNC(0x462B20)
-T4629C0Tech* T62094CTechTree::Get_462B20(short id)
+T4629C0Tech* C_vt62094C::Get_462B20(short id)
 {
     if (id < count_08 && id >= 0)
         return &techs_04[id];

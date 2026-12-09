@@ -95,6 +95,7 @@ public:
     int M_4BCE50();
     int M_4BCE80();
     C_pnl_txt* D_4BA0E0(int flags);   // 0x4BA0E0 scalar deleting dtor
+    void M_4BBAA0(int a1, int a2);
 };
 
 // 0x4BB9E0 view (body in ui/C_pnl_txt.cpp).

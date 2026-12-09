@@ -569,6 +569,65 @@ C_vt6258F8* C_vt6258F8::D_4F5A90(int flags)
     return this;
 }
 
+// 0x4F6B70 — stop a running launch countdown: re-enable the start button,
+// reset via slot 92 and broadcast the abort (a 1: 0x29A, a 2: 0x29B).
+MATCH_FUNC(0x4F6B70)
+void C_vt6258F8::M_4F6B70(int a)
+{
+    if (g_664520->M_42D490() && field_dac) {
+        ((C_pnl_btn*)field_ac8)->M_4AF980(0);
+        slot92_4FE3B0(0);
+        if (a == 1)
+            Countdown_4F6BE0(0x29a);
+        else if (a == 2)
+            Countdown_4F6BE0(0x29b);
+        field_dac = 0;
+        field_db0 = 0;
+    }
+}
+
+// 0x4F6BE0 — log and broadcast countdown message `code` (type 0x37); the
+// final counts (10, 5, 1) and the abort also update the local display.
+struct T4F6BE0Msg {
+    char b_00;
+    char type_01;
+    char pad_02[6];
+    int code_08;
+    int pad_0c;
+};
+MATCH_FUNC(0x4F6BE0)
+void C_vt6258F8::Countdown_4F6BE0(int code)
+{
+    T4F6BE0Msg msg;
+    sub_4378C0(g_664520->field_160c, 1, "Sending countdown message: secstillstart", code);
+    msg.type_01 = 0x37;
+    msg.code_08 = code;
+    g_664520->M_4332E0(&msg, -1);
+    if (code == 10 || code == 5 || code == 1 || code == 0x29a)
+        M_4F9520(code);
+}
+
+#include "ui/C_pnl_lst.hpp"
+// 0x4F9480 — append a chat line (dropping the oldest at 100), optionally
+// colour it, and keep the list scrolled to the end if it was there.
+MATCH_FUNC(0x4F9480)
+void C_vt6258F8::M_4F9480(int name, int a2)
+{
+    int n = chat_a08->M_4BCE40();
+    int at_end;
+    if (n > 0 && chat_a08->field_102 == n - 1)
+        at_end = 1;
+    else
+        at_end = 0;
+    if (n >= 100)
+        chat_a08->M_4BD310(0);
+    chat_a08->M_4BA810(name, 0, 0);
+    if (a2)
+        chat_a08->M_4BD710(chat_a08->M_4BCE40() - 1, 0xffff, 0, 0, 0xffffff);
+    if (at_end)
+        chat_a08->M_4BBF20(7, 0, 1);
+}
+
 // 0x4F9AE0 — slot 25 (+0x64): user/comm command handler of the setup screen
 // (COMM_* notifications 0x17A6..0x17D5). Logs every command and always
 // returns 1. Case bodies are in original body-address order; the out-param
@@ -1074,6 +1133,13 @@ void C_vt6258F8::slot87_4FAB10()
 }
 
 
+// 0x4FB4D0 — 0x4F9480 for the name of chat/player slot a.
+MATCH_FUNC(0x4FB4D0)
+void C_vt6258F8::M_4FB4D0(int a)
+{
+    M_4F9480(g_664524->M_422CE0(a), 0);
+}
+
 // 0x4FB500 — reload the scenario/player table when the scenario changed and
 // rebuild the +0xA1C summary text lines.
 // The local buffers are declared path, line, text (stack layout follows
@@ -1345,6 +1411,30 @@ reload:
     M_4FD4A0();
     slot92_4FE3B0(0);
 #endif
+}
+
+// 0x4FC310 — ask whether to kick player: remember the player, format string
+// 0x25C8 with the player's name and open the "Kick Dialog" yes/no box.
+MATCH_FUNC(0x4FC310)
+void C_vt6258F8::M_4FC310(int player)
+{
+    char buf[256];
+    field_ba4 = player;
+    sub_5FCE14(buf, GetString_4A2180(0x25c8), g_664520->M_42DB70(player));
+    M_4A5EA0(buf, "Kick Dialog", 0x1c2, 0x64);
+}
+
+// 0x4FC370 — unless 0x4F9170 handled it, show message 0x25C9 (a set) or
+// 0x25CA on the current screen.
+#include "ui/C_cluster_49F630.hpp"
+MATCH_FUNC(0x4FC370)
+void C_vt6258F8::M_4FC370(int a)
+{
+    if (!M_4F9170(0)) {
+        C_vt622060* cur = (C_vt622060*)g_66EA48.Get_49F620();
+        if (cur)
+            cur->M_4A5CE0(a ? 0x25c9 : 0x25ca, 0, 0x1c2, 0x64, 1);
+    }
 }
 
 // 0x4FC3B0 — link the tab ring: single player (ac8, ad4, a10) starting at

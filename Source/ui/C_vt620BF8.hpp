@@ -32,4 +32,7 @@ public:
     int Raise_4737A0(int x, int y, unsigned char amount);
     int Lower_473930(int x, int y, unsigned char amount);
     C_vt620BF8* D_4734B0(int flags);   // 0x4734B0 scalar deleting dtor
+    void Set_473AA0(unsigned char value);
+    int Get_473690(int a1, int a2);
+    int Set_4736C0(int a1, int a2, char a3);
 };

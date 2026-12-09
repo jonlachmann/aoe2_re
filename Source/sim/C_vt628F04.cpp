@@ -14,30 +14,10 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 
 // 0x548810 — helper then appends at +0x40 (size 1) and +0x44 (size 4).
-class Sc548810 {
-public:
-    void M_548810(int a1);
-};
 extern void __stdcall sub_409600(int a1, int a2);
 
 // 0x5486D0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628F04f;
-class Sc5486D0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x1a];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    char byte_40;                 // +0x40
-    char pad_41[3];
-    int field_44;                 // +0x44
-    Sc5486D0* Init_5486D0(int a1, int a2, int a3, int a4, int a5);
-};
 
 // 0x5485A0 / 0x548640 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628F04, code 0x6A. +0x44 holds a
@@ -106,7 +86,7 @@ public:
     unsigned char b40;            // +0x40
     char pad_41[3];
     int f44;                      // +0x44
-    void Load_548790(int file, int unit);
+    int Load_548790(int file, int unit);
     T5485A0Res* Res_53E790();
     void SetTarget_549260(T5485A0Obj* obj);
     void Aim_5490C0();
@@ -156,7 +136,7 @@ C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
 }
 #endif
 MATCH_FUNC(0x5486D0)
-Sc5486D0* Sc5486D0::Init_5486D0(int a1, int a2, int a3, int a4, int a5)
+C_vt628F04* C_vt628F04::Init_5486D0(int a1, int a2, int a3, int a4, int a5)
 {
     sub_409600(a1, 1);
     this->field_30 = a2;
@@ -187,8 +167,29 @@ C_vt628F04_548720::~C_vt628F04_548720()
     }
 }
 #endif
+// 0x548790 — load: base action load 0x409660, then the +0x40 flag (data
+// version >= 6.5) and the +0x44 claim (>= 10.47); older files clear them.
+#ifndef MATCHED_NATIVE
+extern float g_6611fc;                // data file version
+extern int __cdecl sub_4BE980(int file, void* buf, int len);
+class T548790Base { public: int Load_409660(int file, int unit); };
+MATCH_FUNC(0x548790)
+int T5485A0Action::Load_548790(int file, int unit)
+{
+    int r = ((T548790Base*)this)->Load_409660(file, unit);
+    if (g_6611fc >= 6.5f)
+        sub_4BE980(file, &b40, 1);
+    else
+        b40 = 0;
+    if (g_6611fc >= 10.47f)
+        sub_4BE980(file, &f44, 4);
+    else
+        f44 = 0;
+    return r;
+}
+#endif
 MATCH_FUNC(0x548810)
-void Sc548810::M_548810(int a1)
+void C_vt628F04::M_548810(int a1)
 {
     ((Ta4098D0*)this)->Other_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 1);

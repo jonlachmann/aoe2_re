@@ -326,6 +326,7 @@ public:
     void M_4E3020();
     void M_4E6070(int mode);
     void M_4E7EC0();
+    void M_4E7F70();
     void TechTree_4E80B0();
     void M_4E6520();
     void M_4E65D0();
@@ -533,10 +534,23 @@ public:
     char pad_17c8[0x17ec - 0x17c8];
     int f17ec;                    // +0x17EC last idle villager id (0x4E7A80)
     int f17f0;                    // +0x17F0 last idle military id (0x4E7CA0)
-    char pad_17f4[0x1804 - 0x17f4];
+    char pad_17f4[0x5];
+    unsigned char field_17f9;   // +0x17F9
+    unsigned char field_17fa;   // +0x17FA
+    char pad_17fb[0x9];
     int track_1804;               // +0x1804 terrain music track id
     char pad_1808[0x1814 - 0x1808];
     int f1814;                    // +0x1814
     int f1818;                    // +0x1818
     C_scr_game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
+    void RefreshHelp_4DA260();    // re-apply the button help strings
+    void M_4DA4A0(int a1);
+    void M_4DC7B0(int a1, int a2);
+    int Get_4E8530();
+    int Get_4E8540();
+    int Get_4E8550();
+    void SetInt_4E8610(int v);
+    int Get_4E8270(int index);
+    void Set_4E8290(unsigned char a, unsigned char b);
+    char Check_4E8230(int a2);
 };

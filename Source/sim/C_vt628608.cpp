@@ -3,14 +3,8 @@
 #include "app/Tc4095A0.hpp"
 // 0x541020 — three-argument constructor wrapper with type word 0x79.
 extern char g_vt_628608;
-class Sc541020 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc541020* Init_541020(int a1, int a2);
-};
 MATCH_FUNC(0x541020)
-Sc541020* Sc541020::Init_541020(int a1, int a2)
+C_vt628608* C_vt628608::Init_541020(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628608;
@@ -50,28 +44,15 @@ public:
     unsigned char sel_36;         // +0x36
     unsigned char sel_37;         // +0x37
 };
-class C_vt628608_541080 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22();
-    virtual void SetCode_5C(int code);                        // +0x5C
-    int pad_04;
-    U541080* unit_08;             // +0x08
-    void M_541080(char a);
-};
 MATCH_FUNC(0x541080)
-void C_vt628608_541080::M_541080(char a)
+void C_vt628608::M_541080(char a)
 {
     SetCode_5C(100);
-    U541080* u = unit_08;
+    U541080* u = (*(U541080 **)&field_8);
     if (u->sel_36 & 1)
     {
         u->owner_0c->M_4AD860((S622368Item*)u);
-        unit_08->sel_37 = 0;
+        (*(U541080 **)&field_8)->sel_37 = 0;
     }
 }
 #endif

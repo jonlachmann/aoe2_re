@@ -1,3 +1,4 @@
+#include "app/C_vt61CE24.hpp"
 #include "C_vt61DA40.hpp"
 
 extern float g_61dd2c;
@@ -136,16 +137,8 @@ T_41A160::T_41A160(int fd, int a2, int a3)
 #ifndef MATCHED_NATIVE
 // 0x41A1D0 — copy-ctor style init: base 0x526B00(a1..a5), clear +0xA4, then
 // 0x52C190(0).
-class C_vt61DA40_Init2 {
-public:
-    char pad_00[0xa4];
-    int field_a4;                 // +0xA4
-    void Base_526B00(int a1, int a2, int a3, int a4, int a5);
-    void Other_52C190(int v);
-    void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x41A1D0)
-void C_vt61DA40_Init2::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
+void C_vt61DA40::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
 {
     Base_526B00(a1, a2, a3, a4, a5);
     field_a4 = 0;
@@ -208,17 +201,8 @@ int C_vt61DA40_Init::Init_41A210(int a1, int a2, int a3, int a4, int a5)
 #ifndef MATCHED_NATIVE
 // 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-class C_vt61DA40_Load {
-public:
-    char pad_00[0x4e];
-    unsigned char field_4e;       // +0x4E
-    char pad_4f[0xa4 - 0x4f];
-    int field_a4;                 // +0xA4
-    void Base_526FD0(int fd, int a2);
-    int Load_41A280(int fd, int a2);
-};
 MATCH_FUNC(0x41A280)
-int C_vt61DA40_Load::Load_41A280(int fd, int a2)
+int C_vt61DA40::Load_41A280(int fd, int a2)
 {
     Base_526FD0(fd, a2);
     field_4e = 0x14;
@@ -319,6 +303,22 @@ void C_vt61DA40::M_41A3F0(int a, int b, int c)
     Base_52B400(a, b, c);
 #endif
 }
+
+#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
+extern void __cdecl sub_5F90B0(void* p);
+class Td41a150 {
+public:
+    void Other_41a150();
+};
+MATCH_FUNC(0x45D0F0)
+C_vt61DA40* C_vt61DA40::D_45D0F0(int flags)
+{
+    ((Td41a150*)this)->Other_41a150();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+#endif
 
 MATCH_FUNC(0x474810)
 float C_vt61DA40::Get_474810()

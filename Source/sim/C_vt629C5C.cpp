@@ -10,6 +10,20 @@
 extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td573360 {
+public:
+    void Other_573360();
+};
+MATCH_FUNC(0x571B50)
+C_vt629C5C* C_vt629C5C::D_571B50(int flags)
+{
+    ((Td573360*)this)->Other_573360();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x573680 — name of the current update step (+0xD0C).
 MATCH_FUNC(0x573680)
 const char* C_vt629C5C::StepName_573680()
@@ -641,7 +655,7 @@ static inline void SetGroupDest(T629C5CGroup* g, int obj, int b, float x, float 
 }
 
 // 0x576120 — owner unknown (called only from 0x574CA0; same object as the
-// S57GetBulk getters: +0xF8/+0x108 int arrays, +0xA14/+0xA18, +0xEA0 cursor).
+// C_vt629C5C getters: +0xF8/+0x108 int arrays, +0xA14/+0xA18, +0xEA0 cursor).
 // Catalog size 1579 is short: the body runs to 0x5767E1 (1729 bytes).
 // WIP (fd: grow ternary + k=i+1/At(k-1) fixed the Contains ebp/edx swap). Remaining:
 // (1) at +0x16C the original pushes ebx (id) for Add_580A20 after mov ecx,edi,
@@ -1414,55 +1428,45 @@ void C_vt629C5C::Prune_579070()
     }
 }
 
-class S57GetBulk {
-public:
-    int Get_579580();
-    int Get_579590();
-    int Get_5795A0();
-    int Get_5795B0();
-    int Get_5795C0();
-    int Get_5795D0();
-    int Get_5795F0();
-};
 
 MATCH_FUNC(0x579580)
-int S57GetBulk::Get_579580()
+int C_vt629C5C::Get_579580()
 {
     return *(int*)((char*)this + 0xfc);
 }
 
 MATCH_FUNC(0x579590)
-int S57GetBulk::Get_579590()
+int C_vt629C5C::Get_579590()
 {
     return *(int*)((char*)this + 0x10c);
 }
 
 MATCH_FUNC(0x5795A0)
-int S57GetBulk::Get_5795A0()
+int C_vt629C5C::Get_5795A0()
 {
     return *(int*)((char*)this + 0xa14);
 }
 
 MATCH_FUNC(0x5795B0)
-int S57GetBulk::Get_5795B0()
+int C_vt629C5C::Get_5795B0()
 {
     return *(int*)((char*)this + 0x110);
 }
 
 MATCH_FUNC(0x5795C0)
-int S57GetBulk::Get_5795C0()
+int C_vt629C5C::Get_5795C0()
 {
     return *(int*)((char*)this + 0xa18);
 }
 
 MATCH_FUNC(0x5795D0)
-int S57GetBulk::Get_5795D0()
+int C_vt629C5C::Get_5795D0()
 {
     return *(int*)((char*)this + 0x11c);
 }
 
 MATCH_FUNC(0x5795F0)
-int S57GetBulk::Get_5795F0()
+int C_vt629C5C::Get_5795F0()
 {
     return *(int*)((char*)this + 0x14c);
 }

@@ -99,6 +99,17 @@ struct ViewMap {
     void M_482D90(class C_view* view);
 };
 
+// Slot view of the map's vtable (editor brushes, 0x5DAFC0).
+struct ViewMapVt {
+    virtual void slot_00(); virtual void slot_04(); virtual void slot_08(); virtual void slot_0c();
+    virtual void Terrain_10(int x0, int y0, int x1, int y1, int brush, short terrain);
+    virtual void slot_14();
+    virtual void Elev_18(int x0, int y0, int x1, int y1, int brush, short elev);
+    virtual void slot_1c();
+    virtual void Cliff_20(int x0, int y0, int x1, int y1, int a5, int erase);
+    virtual void slot_24();
+    virtual void Line_28(int x0, int y0, int x1, int y1);
+};
 struct ViewVisMap {
     char Get_5DDB50(int x, int y);
 };
@@ -123,6 +134,7 @@ struct ViewWorld {
     int Sel_4AD680(struct ViewObject* o, int a);     // 0x4AD680 add to selection
     void Unsel_4AD800();                             // 0x4AD800 clear selection
     unsigned char Level_4ADD10();                    // 0x4ADD10 selection level
+    void SetPos_4ACA30(float x, float y, int force); // 0x4ACA30 centre the view
 };
 
 struct ViewPlayerInfo {          // the object's master (unit type)
@@ -142,7 +154,9 @@ struct ViewObjRef {
 };
 
 struct ViewObject {
-    char pad_00[8];
+    char pad_00[4];
+    int id_04;                    // +0x04
+
     ViewPlayerInfo* f8;           // +0x08
     ViewWorld* owner_0c;          // +0x0C owning player
     char pad_10[0x28 - 0x10];
@@ -160,6 +174,7 @@ struct ViewObject {
 
     char Hit_52B670(short sx, short sy, short ax, short ay, short px, short py);
     char Hit_52B590(short sx, short sy, short px, short py, int slop);
+    int M_52C040();
     int Bounds_52AD70(int* x0, int* y0, int* x1, int* y1);
 };
 
@@ -353,7 +368,7 @@ struct ViewVt {
     virtual void slot_fc();
     virtual void slot_100();
     virtual void slot_104();
-    virtual void slot_108();
+    virtual int Click_108(int x0, int y0, int x1, int y1, int a5);  // +0x108 (0x5DAE90)
     virtual void slot_10c();
     virtual void slot_110();
     virtual int Collect_114(int x, int y, int a3, int a4, int a5, int a6, int a7);
@@ -446,7 +461,10 @@ public:
     int clip_top;                 // +0x94
     int clip_right;               // +0x98
     int clip_bottom;              // +0x9C
-    char pad_a0[0xf3 - 0xa0];
+    char pad_a0[0xc8 - 0xa0];
+    int mouse_x_c8;               // +0xC8 last mouse position
+    int mouse_y_cc;               // +0xCC
+    char pad_d0[0xf3 - 0xd0];
     unsigned char bg_color;       // +0xF3
     char pad_f4[4];
     int scroll_x;                 // +0xF8
@@ -490,7 +508,11 @@ public:
     void* f160;                   // +0x160 CreatePen(0, 1, 0xFF)
     void* f164;                   // +0x164 GetStockObject(5)
     class T51E7F0Entry* f168;     // +0x168 "g_wtr.slp" shape
-    char pad_16c[0x18c - 0x16c];
+    unsigned char drag_16c;       // +0x16C pending mouse action (1..9, 0x5DAE90)
+    char pad_16d[3];
+    int drag_x_170;               // +0x170 drag start
+    int drag_y_174;               // +0x174
+    char pad_178[0x18c - 0x178];
     int f18c;                     // +0x18C TClipSpan* (0x5D3B30)
     int f190;                     // +0x190
     int f194;                     // +0x194
@@ -513,7 +535,8 @@ public:
     int cur_scroll_2fc;           // +0x2FC
     int scroll_ox_300;            // +0x300 clip origin when queued
     int scroll_oy_304;            // +0x304
-    char pad_308[0x310 - 0x308];
+    int drag_tx_308;              // +0x308 last editor drag tile (0x5DAFC0)
+    int drag_ty_30c;              // +0x30C
     ViewHit* hit_pool[5];         // +0x310 per-level hit pools (64 each, 1..4)
     int hit_used[5];              // +0x324
     ViewDrawArea* back;           // +0x338 cached back buffer
@@ -522,8 +545,8 @@ public:
     int num_rows_344;             // +0x344
     ViewOverlay* f348;            // +0x348
     ViewOverlay* f34c;            // +0x34C
-    char pad_350[4];
-    int f354;                     // +0x354
+    int f350;                     // +0x350 highlight on
+    int f354;                     // +0x354 highlighted object id
     char pad_358[0x360 - 0x358];
     int f360;                     // +0x360
     char pad_364[0x368 - 0x364];
@@ -584,6 +607,12 @@ public:
     int DrawTerrain_5D6B70(unsigned char flag, ViewRect r);   // C_cluster_5D3A00.cpp
     void Sub_5D5AB0();
     char Select_5D5C70(int a1, int x0, int y0, int x1, int y1);
+    int Cursor_5D5F30(ViewObject* obj, int mode);
+    void MouseUp_5DAE90();
+    int EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down);
+    void Hook_4A1CD0();           // panel base: release capture
+    int CaptureMouse_4A1C70();    // panel base: capture
+    int MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5);
     int Screen_5D6000(short tx, short ty, short* sx, short* sy, int elev);
     void Post_5D8280();
     void Dirty_5D8340(ViewOutline* s, C_cluster_522EB0* clip);

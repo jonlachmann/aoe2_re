@@ -23,22 +23,6 @@ extern void __stdcall sub_409600(int a1, int a2);
 
 // 0x4073F0 — six-argument constructor wrapper with a field-default branch.
 extern char g_vt_61CD2Cf;
-class Sc4073F0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[2];
-    void* field_08;               // +8
-    char pad_0c[0x14];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[0xc];
-    int field_38;                 // +0x38
-    char pad_3c[4];
-    int field_40;                 // +0x40
-    Sc4073F0* Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6);
-};
 #ifndef MATCHED_NATIVE
 // 0x407360 — move-to-point action (type 1) load ctor: base 0x4095A0(fd, a2, 1)
 // and the +0x40 range.
@@ -72,19 +56,19 @@ C_vt61CD2C* C_vt61CD2C::D_4073D0(int flags)
     return this;
 }
 MATCH_FUNC(0x4073F0)
-Sc4073F0* Sc4073F0::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
+C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     sub_409600(a1, 1);
-    this->field_20 = a2;
+    (*(int*)&this->x_20) = a2;
     *(void**)this = &g_vt_61CD2Cf;
     this->type_04 = 1;
-    this->field_24 = a3;
-    this->field_28 = a4;
-    this->field_40 = a5;
+    (*(int*)&this->y_24) = a3;
+    (*(int*)&this->z_28) = a4;
+    (*(int*)&this->range_40) = a5;
     this->field_38 = a6;
     if (a6 == 0)
     {
-        int p = *(int*)((char*)this->field_08 + 8);
+        int p = *(int*)((char*)(*(void **)&this->unit_08) + 8);
         int c = *(int*)((char*)p + 0xc8);
         if (c == 0)
             this->field_38 = *(int*)((char*)p + 0x18);
@@ -315,20 +299,12 @@ struct M407A00 {
 };
 struct E407A00 { char pad_00[0x34]; int f34, f38, f3c; };
 struct U407A00 { char pad_00[8]; M407A00* master_08; };
-class T_407A00 {
-public:
-    char pad_00[8];
-    U407A00* unit_08;             // +0x08
-    char pad_0c[0x38 - 0xc];
-    int field_38;                 // +0x38
-    void Remap_407A00(M407A00* m, E407A00* from, E407A00* to);
-};
 MATCH_FUNC(0x407A00)
-void T_407A00::Remap_407A00(M407A00* m, E407A00* from, E407A00* to)
+void C_vt61CD2C::Remap_407A00(M407A00* m, E407A00* from, E407A00* to)
 {
     if (field_38)
     {
-        M407A00* cur = unit_08->master_08;
+        M407A00* cur = (*(U407A00 **)&unit_08)->master_08;
         if (field_38 == cur->f18)
             field_38 = m->f18;
         else if (field_38 == cur->fc8)

@@ -1246,12 +1246,8 @@ void C_cluster_520CE0::M_522C50()
 // table on the object pointed to by g_6645c4+0x80, dispatching each entry.
 // Not a sound-manager method (offsets run past its 0x5C0 bytes): a local view
 // of the 0x7B0 g_6645c4+0x80 screen.
-class C_cluster_5200F0_View5204C0 {
-public:
-    void M_5204C0();
-};
 MATCH_FUNC(0x5204C0)
-void C_cluster_5200F0_View5204C0::M_5204C0()
+void C_cluster_520CE0::M_5204C0()
 {
     for (int i = 0; i < *(int*)((char*)this + 0x79c); i++)
         ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Hook_520A80(

@@ -62,15 +62,21 @@ struct T62AAE0Cmd67 {             // 0x67, 0x10 bytes (sub-kind at +1)
     short pade;
 };
 
+class T62AAE0XBPlayer;   // view in sim/C_vt62AAE0.cpp
+class T62AAE0XBTech;   // view in sim/C_vt62AAE0.cpp
+struct T62AAE0XIds;   // packet view in sim/C_vt62AAE0.cpp
+class T62AAE0XObj;   // view in sim/C_vt62AAE0.cpp
 class C_vt62AAE0 {
 public:
-    char pad_00[4];
+    int vtable_00;   // +0x0
     GPTR(T62AAE0World) world_4;   // +0x04
 
     void M_58AA90();
     void M_58AAA0(void* c);
     void M_43E480(int id, int a, float x, float y);
+    void Do04_58ACE0(struct T62AAE0Cmd04* c);
     void Do64_58AD40(T62AAE0Cmd64* c);
+    void Do65_58AEC0(T62AAE0Cmd64* c);
     void Do66_58B050(T62AAE0Cmd66* c);
     void Do67_58BA90(T62AAE0Cmd67* c);
     class T58B050Obj* Find_43A700(int id);
@@ -80,4 +86,59 @@ public:
     void M_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7);
     void M_58E030(short a, unsigned char b, short c);
     C_vt62AAE0* D_58AA70(int flags);   // 0x58AA70 scalar deleting dtor
+    // packet executors 0x58B870-0x58D8B0 and senders 0x58D950-0x58EA20
+    int Place_58B870(class T62AAE0XBPlayer* p, class T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out);
+    void Do104_58BA00(T62AAE0XIds* c);
+    void Do106_58BE60(unsigned char* c);
+    void Do107_58BEA0(unsigned char* c);
+    void Do109_58C2F0(unsigned char* c);
+    void Do110_58C330(unsigned char* c);
+    void Do116_58C3C0(unsigned char* c);
+    void Do118_58CB30(unsigned char* c);
+    void Do119_58CBB0(unsigned char* c);
+    void Do111_58CC30(unsigned char* c);
+    void Do114_58CF80(unsigned char* c);
+    void Do115_58D040(unsigned char* c);
+    void Do120_58D160(unsigned char* c);
+    void Do121_58D270(unsigned char* c);
+    void Do122_58D3C0(unsigned char* c);
+    void Do126_58D4E0(unsigned char* c);
+    void Do123_58D400(unsigned char* c);
+    void Do124_58D440(unsigned char* c);
+    void Do125_58D470(unsigned char* c);
+    void Do117_58C420(unsigned char* c);
+    void Do127_58D850(unsigned char* c);
+    void Do128_58D8B0(unsigned char* c);
+    void M_58D950(T62AAE0XObj* o, int a);
+    void M_58D9D0(int player, int id, int a, int b);
+    void M_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d);
+    void M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e);
+    void M_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f);
+    void M_58DE30(short a, unsigned char b);
+    void M_58DE90(short a, short b, short c);
+    void M_58DF00(short a, unsigned char b);
+    void M_58DF50(int a);
+    void M_58DF90(short a);
+    void M_58DFD0(short a);
+    void M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e);
+    void M_58E080(T62AAE0XObj* o);
+    void M_58E0E0(T62AAE0XObj** objs, short n, int a, int b);
+    void M_58E1A0(short a, short b);
+    void M_58E230(T62AAE0XObj** objs, short n, int a);
+    void M_58E2E0(int a, int player, int b);
+    void M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o);
+    void M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c);
+    void M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e);
+    void M_58E590(T62AAE0XObj* o, short a, short b);
+    void M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d);
+    void M_58E6A0(int id);
+    void M_58E700(unsigned char player, unsigned char snd, int id, float x, float y);
+    void M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b);
+    void M_58E8B0(int id);
+    void M_58E910(unsigned char a, unsigned char b, int c);
+    void M_58E950(unsigned char a, unsigned char b, int c);
+    void M_58E990(T62AAE0XObj* o);
+    void M_58E9D0(T62AAE0XObj* o, char c);
+    void M_58EA20(T62AAE0XObj* o);
+    C_vt62AAE0* Init_58AA50(int a1, int a2);
 };

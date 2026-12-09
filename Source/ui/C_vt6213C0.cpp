@@ -6,13 +6,6 @@
 
 
 // 0x47F770 — report two fields of a member object when present.
-class S47F770 {
-public:
-    char pad_00[9150*4];
-    int* field_9150;              // self[9150]
-
-    char Get_47F770(int* a2, int* a3);
-};
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
@@ -81,23 +74,68 @@ C_vt6213C0* C_vt6213C0::D_47B820(int flags)
     return this;
 }
 
-// 0x47C1F0/0x47C200 — map flag bytes +0x8ECD/+0x8ECE (local setter view).
-class S47SetBulk {
+// 0x47C120 / 0x47C180 — build the 0x5720-byte zone map (+0x8EE4) by loading
+// it from fd (ctor 0x4C0F90) or from four arguments (ctor 0x4C0AE0).
+// local view kept: address-named ctor view (real C++ ctors give the EH frame).
+class TZoneNew_47C120 {
 public:
-    void SetByte_47C1F0(unsigned char v);
-    void SetByte_47C200(unsigned char v);
+    TZoneNew_47C120(int fd);                            // 0x4C0F90
+    TZoneNew_47C120(int a1, int a2, int a3, int a4);    // 0x4C0AE0
+    char pad_00[0x5720];
 };
 
+MATCH_FUNC(0x47C120)
+void C_vt6213C0::Load_47C120(int fd)
+{
+    zone_8ee4 = new TZoneNew_47C120(fd);
+}
+
+MATCH_FUNC(0x47C180)
+void C_vt6213C0::Make_47C180(int a1, int a2, int a3, int a4)
+{
+    zone_8ee4 = new TZoneNew_47C120(a2, a3, a4, a1);
+}
+
+// 0x47C1F0/0x47C200 — map flag bytes +0x8ECD/+0x8ECE (local setter view).
+
 MATCH_FUNC(0x47C1F0)
-void S47SetBulk::SetByte_47C1F0(unsigned char v)
+void C_vt6213C0::SetByte_47C1F0(unsigned char v)
 {
     *(unsigned char*)((char*)this + 0x8ecd) = v;
 }
 
 MATCH_FUNC(0x47C200)
-void S47SetBulk::SetByte_47C200(unsigned char v)
+void C_vt6213C0::SetByte_47C200(unsigned char v)
 {
     *(unsigned char*)((char*)this + 0x8ece) = v;
+}
+
+// 0x47C6B0 — initialise every tile to the given terrain/elevation with all
+// other fields cleared (+0x08/+0x0E = 0xFF), then reproject the whole map.
+MATCH_FUNC(0x47C6B0)
+void C_vt6213C0::Init_47C6B0(unsigned char terrain, unsigned char elev)
+{
+    for (int y = 0; y < height; y++) {
+        M6213Tile* p = rows[y];
+        for (int x = 0; x < width; x++) {
+            p->f04 = 0;
+            p->terrain = terrain;
+            p->elev = elev;
+            p->f00 = 0;
+            p->f02 = 0;
+            p->f07 = 0;
+            p->f08 = 0xff;
+            p->f09 = 0;
+            p->f0a = 0;
+            p->link_0c = 0;
+            p->flags = 0;
+            p->f0e = 0xff;
+            p->f0f = 0;
+            p->f10 = 0;
+            p++;
+        }
+    }
+    Refresh_47C870(0, 0, width - 1, height - 1);
 }
 
 // 0x47C740 — mark every tile in the (normalised, clamped) rectangle dirty
@@ -131,6 +169,23 @@ void C_vt6213C0::Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v)
         for (int x = x0; x <= x1; x++) {
             p->f07 = 0xcc;
             p->f0a = v;
+            p++;
+        }
+    }
+}
+
+// 0x47C800 — reset every tile's +0x07/+0x09/+0x0A to 0 and +0x08/+0x0E to 0xFF.
+MATCH_FUNC(0x47C800)
+void C_vt6213C0::Reset_47C800()
+{
+    for (int y = 0; y < height; y++) {
+        M6213Tile* p = rows[y];
+        for (int x = 0; x < width; x++) {
+            p->f07 = 0;
+            p->f08 = 0xff;
+            p->f0e = 0xff;
+            p->f09 = 0;
+            p->f0a = 0;
             p++;
         }
     }
@@ -201,6 +256,42 @@ bool C_vt6213C0::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
     return true;
 }
 #endif
+
+// 0x47CB80 — clear the footprint links in the (normalised, clamped)
+// rectangle: tile kind bits (+0x0B & 0x9F) and +0x0C; false when it misses.
+MATCH_FUNC(0x47CB80)
+bool C_vt6213C0::Place_47CB80(int x0, int y0, int x1, int y1)
+{
+    int t;
+    if (x0 > x1) {
+        t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (y0 > y1) {
+        t = y0;
+        y0 = y1;
+        y1 = t;
+    }
+    if (x0 >= width || y0 >= height || x1 < 0 || y1 < 0)
+        return false;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    for (int y = y0; y <= y1; y++) {
+        M6213Tile* p = &rows[y][x0];
+        for (int x = x0; x <= x1; x++) {
+            p->flags &= 0x9f;   // the original never advances p
+            p->link_0c = 0;
+        }
+    }
+    return true;
+}
 
 // 0x47CC40 — follow the tile links (+0x0B kind 0x20, steps from +0x0C via
 // the 0x6530C0 table) from (x, y) back to the owning tile; true with its
@@ -417,6 +508,25 @@ void C_vt6213C0::AddPair_47D1C0(M6213Pair* list, int a, int b)
     list[n].a = a;
     list[n].b = b;
     list[0].a = n;
+}
+
+// 0x47D220 — save the footprint extents: counts, the extent table and each
+// extent's edge-tile pair list (count + pairs).
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+MATCH_FUNC(0x47D220)
+void C_vt6213C0::Save_47D220(int fd)
+{
+    sub_4BEBD0(fd, &nExt_8ed0, 4);
+    sub_4BEBD0(fd, &capExt_8ed4, 4);
+    if (nExt_8ed0 > 0) {
+        sub_4BEBD0(fd, ext_8ed8, nExt_8ed0 * 4);
+        for (int i = 0; i < nExt_8ed0; i++) {
+            M6213Pair* p = pairs_8edc[i];
+            int n = p[0].a;
+            sub_4BEBD0(fd, &n, 4);
+            sub_4BEBD0(fd, &p[1], n * 8);
+        }
+    }
 }
 
 // 0x47D9E0 — map tile rows (+0x8E8C).
@@ -750,7 +860,7 @@ void C_vt6213C0::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned cha
 #endif
 
 MATCH_FUNC(0x47F770)
-char S47F770::Get_47F770(int* a2, int* a3)
+char C_vt6213C0::Get_47F770(int* a2, int* a3)
 {
     int* v3 = this->field_9150;
     if (v3) {

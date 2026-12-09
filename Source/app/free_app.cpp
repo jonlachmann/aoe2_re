@@ -2,6 +2,7 @@
 // Sections keep their per-file order so shared class declarations stay ahead
 // of every body in the same file. Preambles are carried only when the file's
 // first marker lives in another module.
+#include "app/C_vt61DA40.hpp"
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "app/C_vt61DF78.hpp"   // basegame object at 0x6645C4
@@ -90,12 +91,8 @@ class T52A7A0 {
 public:
     void Other_52A7A0(int a1);
 };
-class S41A3E0 {
-public:
-    void M_41A3E0(int a1);
-};
 MATCH_FUNC(0x41A3E0)
-void S41A3E0::M_41A3E0(int a1)
+void C_vt61DA40::M_41A3E0(int a1)
 {
     ((T52A7A0*)this)->Other_52A7A0(a1);
 }
@@ -108,13 +105,9 @@ class Ta529B90 {
 public:
     void Other_529B90(int a1);
 };
-class Sb41A3B0 {
-public:
-    void M_41A3B0(int a1);
-};
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x41A3B0)
-void Sb41A3B0::M_41A3B0(int a1)
+void C_vt61DA40::M_41A3B0(int a1)
 {
     ((Ta529B90*)this)->Other_529B90(a1);
     sub_4BEBD0(a1, (char*)this + 0xa4, 4);

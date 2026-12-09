@@ -36,6 +36,8 @@ public:
     void Wrap_56BC40(int arg);
     int IsMilitary_56BC60(int id);
     void Refresh_56BCD0();
+    void Add_56BDF0(int a, int b, int v);
+    int Notify_56BE30(int kind, int a2, int a3, int a4, int a5);
     class Unit56C0A0* Pick_56C0A0(int type);
     int Index_56C2B0(int type);
     void SetSlot_56C3B0(class Unit56C0A0* obj);

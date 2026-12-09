@@ -5,8 +5,27 @@
 
 #include "Function.hpp"
 
+class C_pnl_edit;
+class C_pnl_lst;
+
 class C_vt61ECBC {
 public:
-    static void __cdecl M_447C00();
+    void M_447C00();              // 0x447C00 close the dialog (body ignores this)
     C_vt61ECBC* D_447BE0(int flags);   // 0x447BE0 scalar deleting dtor
+    int Handle_447D10(int src, int code, int a3, int a4);   // input handler slot
+    void Accept_447DD0();         // 0x447DD0 hand the edit text to +0x820, close
+
+    char pad_000[0x800];
+    void* f_800;                  // +0x800
+    C_pnl_edit* edit_804;         // +0x804 name edit box
+    void* f_808;                  // +0x808
+    void* f_80c;                  // +0x80C
+    void* f_810;                  // +0x810
+    C_pnl_lst* list_814;          // +0x814 name list
+    void* f_818;                  // +0x818 OK button
+    void* f_81c;                  // +0x81C cancel button
+    void* target_820;             // +0x820 receiver of the accepted text
+    char pad_824[0x830 - 0x824];
+    char* buf_830[10];            // +0x830
+    char* buf_858[10];            // +0x858 list entry texts
 };

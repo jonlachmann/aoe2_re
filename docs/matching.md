@@ -403,3 +403,28 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
 - Method-only views are always safe to fold; views with fields only when all their methods are MATCH
   (the byte check then catches offset mismatches).
 - Address-named ctor/dtor views (`T_xxx`) stay: match.py needs the address in the name.
+
+### Lessons from batch 34 (small/medium bodies, all modules)
+- **/Od stack slots are ordered by a hash of the local names**, not declaration order (same bucket = decl
+  order). Bucket order, lowest address first: o n m l k j i h g f e d c b a p (e.g. `len` sorts with k,
+  `total` with g, `scale`/`idx` with p). Fixed every /Od body in 0x58F260-0x5919A5. Probe that prints slot
+  offsets via /FAs: scratchpad b34_j5/probe/run.sh (copy it into Scripts/ if it proves generally useful).
+  Under `#pragma optimize("", off)` strlen still inlines unless `#pragma function(strlen)`.
+- **Cross-jumped tails**: repeat the whole call (or `X(); return 1;`) in every arm; a ternary argument
+  compiles to setne and a local selector doesn't merge (4DA260, 4F1390, 4E8A70, 447D10, 52F210).
+- **Partial prologue** (early return before the pushes): put the main body in a `static inline` helper (4CE6E0).
+- **Loop-head duplication**: `while (1) { ...; if (more) continue; return 1; }` avoids it where for/do/goto don't.
+- Record-pointer locals (`S* r = &arr[i]`, `T* m = arr[i]`) move the strength-reduction anchor / load order.
+- Param widths from the push: raw `mov ax,[..]; push eax` = callee takes `short`; movsx first = `int`;
+  a byte local pushed with a dword mov = `char`.
+- Copy a param into a local to free its home slot for spills (446CA0); declare locals at function scope
+  ahead of an `if` when ours lands them in dead param homes (5C7220, 59DB40 with a `new` temporary).
+- `int r = 0; if (p) r = p->f(); return r;` gives xor-before-test + tail jmp; `result = 1` in the last block
+  (not `return 1`) gives the stack-slot reload of a function-scope result (5DA620).
+- `memcpy(dst, s, strlen(s)+1)` keeps src in esi where strcpy doesn't (4CE5B0). MAKELONG needs
+  `(unsigned short)w | ((unsigned)(unsigned short)h << 16)`.
+- A real C++ ctor + class `operator new` keeps duplicate ctor stores an inline helper loses (46FC10 family).
+- `delete p` on children with virtual dtors gives `push 1; call [vptr]`. `__declspec(nothrow)` on a member's
+  dtor drops its EH state in the owner's dtor (56E4F0).
+- Switch HRESULT mappers: cases in body-address order, `default:` before `case 0:`.
+- A function that never touches ecx can still be thiscall: its scratch-register choice gives it away (51F8B0).

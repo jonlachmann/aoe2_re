@@ -1,6 +1,21 @@
 // C_vt61F900 — vtable class 0x61F900: a panel_ez game screen (base dtor
 // 0x4B11A0); children at +0x80C and +0x818..+0x820.
 #include "Function.hpp"
+#include "gfx/C_vt61F900.hpp"
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td44cf00 {
+public:
+    void Other_44cf00();
+};
+MATCH_FUNC(0x44CEE0)
+C_vt61F900* C_vt61F900::D_44CEE0(int flags)
+{
+    ((Td44cf00*)this)->Other_44cf00();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
 
 #ifndef MATCHED_NATIVE
 // 0x44CF00 — destructor body: delete (and clear) the children, clear

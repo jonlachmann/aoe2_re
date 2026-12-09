@@ -11,6 +11,43 @@ extern int __cdecl sub_5FCD00(void* f);                            // fclose
 typedef int (__cdecl *Sprintf3_629B74)(char*, char*, char*);
 typedef int (__cdecl *Sprintf4_629B74)(char*, char*, char*, char*);
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td56e4f0 {
+public:
+    void Other_56e4f0();
+};
+MATCH_FUNC(0x56E010)
+C_vt629B74* C_vt629B74::D_56E010(int flags)
+{
+    ((Td56e4f0*)this)->Other_56e4f0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x56E4F0 — destructor: the +0x368 sub-module (0x56CB50), the three
+// buffers at +0x358/+0x348/+0x338, then the 0x61D6C8 base dtor (0x4119D0).
+// local view kept: dtor views need the address in the class name.
+class B56E4F0 { public: virtual void v0(); ~B56E4F0(); };
+struct Buf56E4F0 {
+    void* p; int n, cap, f0c;
+    ~Buf56E4F0() { if (p) { sub_5F90B0(p); p = 0; } n = 0; cap = 0; f0c = 0; }
+};
+class Mod56E4F0 { public: __declspec(nothrow) ~Mod56E4F0(); };
+class C_vt629B74_56E4F0 : public B56E4F0 {
+public:
+    char pad_04[0x338 - 4];
+    Buf56E4F0 buf_338;            // +0x338
+    Buf56E4F0 buf_348;            // +0x348
+    Buf56E4F0 buf_358;            // +0x358
+    Mod56E4F0 mod_368;            // +0x368
+    ~C_vt629B74_56E4F0();
+};
+MATCH_FUNC(0x56E4F0)
+C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
+{
+}
+
 // 0x56EEF0 — attach the AI player; take the world rule engine and, unless
 // noScript, open a rule context for it.
 MATCH_FUNC(0x56EEF0)
@@ -22,13 +59,9 @@ void C_vt629B74::SetAi_56EEF0(Ai629B74* ai, int noScript)
         this->ctx_730 = this->rules_72c->New_40ED90(1000);
 }
 
-class S56GetBulk {
-public:
-    char* Get_56F2D0();
-};
 
 MATCH_FUNC(0x56F2D0)
-char* S56GetBulk::Get_56F2D0()
+char* C_vt629B74::Get_56F2D0()
 {
     return (char*)this + 0xf8;
 }

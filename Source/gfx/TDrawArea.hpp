@@ -73,6 +73,7 @@ public:
     void SetMode_460EC0(int mode, unsigned char flag);
     void SetClipRect_460660(const int* rect);
     void SetClipBounds_460740(int left, int top, int right, int bottom);
+    void Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int yoff);
     int Lock_45FD90(int unused, int flags);
     void CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpan** spans);
     int GetDC_45FE50(int unused);
@@ -88,6 +89,7 @@ public:
     void SetPixel_460F20(int x, int y, int color);
     unsigned char* GetPixelPtr_460F80(int x, int y);
     void FrameRect_461130(int x0, int y0, int x1, int y1, int color);
+    void SpanLine_4611D0(int x0, int y0, int x1, int y1, int color);
     void HLine_461370(int x, int y, int len, int color);
     void VLine_461400(int x, int y, int len, int color);
     void FillRect_461490(int x0, int y0, int x1, int y1, int color);

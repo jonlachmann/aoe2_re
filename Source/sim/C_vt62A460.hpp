@@ -4,9 +4,12 @@
 #pragma once
 
 #include "Function.hpp"
+#include "app/C_vt61D890.hpp"
 
-class C_vt62A460 {
+struct S62ANote;   // sim/S62AExpert.hpp
+class C_vt62A460 : public C_vt61D890 {
 public:
+    int Notify_587470(S62ANote* n, unsigned long t);   // slot 53
     int MapTag_587440(int a1);
     int M_587420(int v);
 };

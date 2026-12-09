@@ -1,5 +1,6 @@
 #include "C_TribePopUpHelp.hpp"
 #include "matched_mem.h"
+#include "ui/C_pnl_txt.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int (__stdcall *g_61C2A0)(int a1);
@@ -27,6 +28,195 @@ public:
     void M_460180(void* a1, int a2);
 };
 #include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td45a5e0 {
+public:
+    void Other_45a5e0();
+};
+MATCH_FUNC(0x45A5C0)
+C_TribePopUpHelp* C_TribePopUpHelp::D_45A5C0(int flags)
+{
+    ((Td45a5e0*)this)->Other_45a5e0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45A510)
+C_TribePopUpHelp* C_TribePopUpHelp::Init_45A510()
+{
+    ((C_vt621F6C*)this)->Hook_4A0270();
+    field_180 = 0xc;
+    field_f8 = 0;
+    field_fc = 0;
+    field_150 = 0;
+    field_154 = 0;
+    field_158 = 0;
+    field_160[0] = 0;
+    field_160[1] = 0;
+    field_160[2] = 0;
+    field_160[3] = 0;
+    field_160[4] = 0;
+    field_160[5] = 0;
+    width_184 = 0;
+    txt_188 = 0;
+    style_18c = 0;
+    field_196 = 0;
+    border_198 = 3;
+    *(void**)this = (void*)0x620274;
+    for (int i = 0; i < 4; i++) {
+        spot_100[i].a = -1;
+        spot_100[i].b = 0;
+        spot_100[i].c = 0;
+        spot_100[i].d = -1;
+        spot_100[i].e = -1;
+    }
+    return this;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x45A510 — init: panel base 0x4A0270, clear the help state, border style 3
+// and the four (-1, 0, 0, -1, -1) hot-spot records at +0x100.
+// 0x45A5E0 — destructor body: drop the text panel (0x4A2120), clear the
+// layout fields, then the panel base dtor 0x4A03B0.
+// local view kept: an EH dtor needs a real base class with the 0x4A03B0 dtor.
+class B45A5E0_4A03B0 {
+public:
+    virtual void vslot_00();
+    ~B45A5E0_4A03B0();            // 0x4A03B0
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x150 - 4];
+};
+class C_TribePopUpHelp_45A5E0 : public B45A5E0_4A03B0 {
+public:
+    int f_150, f_154, f_158, f_15c;
+    char pad_160[0x178 - 0x160];
+    int f_178, f_17c, f_180, f_184;
+    void* txt_188;
+    virtual void vslot_00();
+    ~C_TribePopUpHelp_45A5E0();
+};
+MATCH_FUNC(0x45A5E0)
+C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
+{
+    Destroy_4A2120(&txt_188);
+    f_150 = 0;
+    f_154 = 0;
+    f_158 = 0;
+    f_15c = 0;
+    f_180 = 0xc;
+    f_178 = 0;
+    f_17c = 0;
+}
+#endif
+
+// 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
+// inside the border (x = border + 25, y = border + 10, or 0 when too small).
+// WIP: register roles only (orig border in eax, y base in ebx kept for the
+// final lea; ours edx/eax).
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x45AB50)
+void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
+{
+    ((C_vt621F6C*)this)->M_4A0890(a1, a2, w, h);
+    field_f8 = 0;
+    if (txt_188)
+    {
+        int b = border_198;
+        int x = b + 0x19;
+        if (x > w - b - 0x19)
+            x = 0;
+        int tw = width_184;
+        int yb = b + 10;
+        int y = yb;
+        if (y > h - b - 10)
+            y = 0;
+        ((C_vt621F6C*)txt_188)->slot_07(x, y, tw, h - (yb + yb));
+    }
+}
+#endif
+
+// 0x45ADD0 / 0x45AF70 — border style (and colours): styles 1/2/5 draw a
+// 1-pixel border, 3/6 two pixels, 4/7 three; anything else none.
+MATCH_FUNC(0x45ADD0)
+void C_TribePopUpHelp::SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
+                                       unsigned char c3, unsigned char c4, unsigned char c5)
+{
+    style_18c = style;
+    col_190[0] = c0;
+    col_190[1] = c1;
+    col_190[2] = c2;
+    col_190[3] = c3;
+    col_190[4] = c4;
+    col_190[5] = c5;
+    switch (style)
+    {
+    case 1:
+    case 2:
+    case 5:
+        border_198 = 1;
+        return;
+    case 3:
+    case 6:
+        border_198 = 2;
+        return;
+    case 4:
+    case 7:
+        border_198 = 3;
+        return;
+    default:
+        border_198 = 0;
+        return;
+    }
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45AF20)
+int C_TribePopUpHelp::Lines_45AF20()
+{
+    int r = 0;
+    if (txt_188)
+        r = txt_188->M_4BCE40();
+    return r;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45AF40)
+void C_TribePopUpHelp::SetColor_45AF40(int color, int shadow)
+{
+    if (txt_188)
+        txt_188->M_4BBA80(color, shadow);
+}
+#endif
+
+MATCH_FUNC(0x45AF70)
+void C_TribePopUpHelp::SetStyle_45AF70(int style)
+{
+    style_18c = style;
+    switch (style)
+    {
+    case 1:
+    case 2:
+    case 5:
+        border_198 = 1;
+        return;
+    case 3:
+    case 6:
+        border_198 = 2;
+        return;
+    case 4:
+    case 7:
+        border_198 = 3;
+        return;
+    default:
+        border_198 = 0;
+        return;
+    }
+}
 
 MATCH_FUNC(0x4A0C10)
 void S4A0C10::M_4A0C10(int a1)

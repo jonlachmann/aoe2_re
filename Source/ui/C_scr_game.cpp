@@ -43,16 +43,8 @@ extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4DA4A0 — thiscall forwarder to 0x4A08C0.
 #include "ui/C_scr_game_views.hpp"   // T4A08C0 / T4364F0
-class S4DA4A0 {
-public:
-    void M_4DA4A0(int a1);
-};
 
 // 0x4DC7B0 — thiscall forwarder to 0x4364F0 with two stacked arguments.
-class S4DC7B0 {
-public:
-    void M_4DC7B0(int a1, int a2);
-};
 
 #ifndef MATCHED_NATIVE
 #include <stdio.h>
@@ -1188,13 +1180,39 @@ C_scr_game* C_scr_game::D_4D9AF0(int flags)
         sub_5F90B0(this);
     return this;
 }
+// 0x4DA260 — re-apply the command buttons' help strings (after a language or
+// mode change): help-mode and +0x1C8C toggles pick the alternative texts.
+MATCH_FUNC(0x4DA260)
+void C_scr_game::RefreshHelp_4DA260()
+{
+    SetButton_4DFDB0(btn_1074[27], 0, 0xa8, 0, g_6645c4->slot08_41C900(0x1031), 0);
+    SetButton_4DFDB0(btn_1074[15], 0, 0xd, 0, g_6645c4->slot08_41C900(0x1011), 0);
+    SetButton_4DFDB0(btn_1074[16], 0, 0xe, 0, g_6645c4->slot08_41C900(0x1012), 0);
+    SetButton_4DFDB0(btn_1074[17], 0, 0xf, 0, g_6645c4->slot08_41C900(0x1013), 0);
+    SetButton_4DFDB0(btn_1074[20], 0, 0x95, 0, g_6645c4->slot08_41C900(0x9ca5), 0);
+    SetButton_4DFDB0(btn_1074[19], 0, 0x18, 0, g_6645c4->slot08_41C900(0x1024), 0);
+    SetButton_4DFDB0(btn_1074[22], 0, 0x28, 0, g_6645c4->slot08_41C900(0x9c72), 0);
+    SetButton_4DFDB0(btn_1074[23], 0, 0x29, 0, g_6645c4->slot08_41C900(0x9c73), 0);
+    SetButton_4DFDB0(btn_1074[24], 0, 0x2a, 0, g_6645c4->slot08_41C900(0x9c75), 0);
+    SetButton_4DFDB0(btn_1074[25], 0, 0xa1, 0, g_6645c4->slot08_41C900(0x9cac), 0);
+    SetButton_4DFDB0(btn_1074[26], 0, 0x32, 0, g_6645c4->slot08_41C900(0x102c), 0);
+    if (g_6645c4->field_B48)
+        SetButton_4DFDB0(btn_1074[18], 0, 0xa2, 0, g_6645c4->slot08_41C900(0x9cae), 0);
+    else
+        SetButton_4DFDB0(btn_1074[18], 0, 0x15, 0, g_6645c4->slot08_41C900(0x9cad), 0);
+    if (g_6645c4->field_1C8C)
+        SetButton_4DFDB0(btn_1074[28], 0, 0xa6, 0, g_6645c4->slot08_41C900(0x1021), 0);
+    else
+        SetButton_4DFDB0(btn_1074[28], 0, 0xa6, 0, g_6645c4->slot08_41C900(0x1020), 0);
+}
+
 MATCH_FUNC(0x4DA4A0)
-void S4DA4A0::M_4DA4A0(int a1)
+void C_scr_game::M_4DA4A0(int a1)
 {
     ((T4A08C0*)this)->Other_4A08C0(a1);
 }
 MATCH_FUNC(0x4DC7B0)
-void S4DC7B0::M_4DC7B0(int a1, int a2)
+void C_scr_game::M_4DC7B0(int a1, int a2)
 {
     ((T4364F0*)this)->Other_4364F0(a1, a2);
 }
@@ -2781,7 +2799,11 @@ class T4E7EC0Player {
 public:
     void SetPos_4ACA30(float x, float y, int force);
     void Set_4ACA10(unsigned short a, unsigned short b);
-    char pad_00[0x1bec];
+    char pad_00[0x1bdc];
+    int f1bdc;                    // +0x1BDC
+    float f1be0;                  // +0x1BE0
+    float f1be4;                  // +0x1BE4
+    char pad_1be8[0x1bec - 0x1be8];
     int f1bec;                    // +0x1BEC
     float f1bf0;                  // +0x1BF0
     float f1bf4;                  // +0x1BF4
@@ -2797,6 +2819,22 @@ void C_scr_game::M_4E7EC0()
         ((T4E7EC0Player*)g_6645c4->M_41F840())->Set_4ACA10(
             (unsigned short)(long)((T4E7EC0Player*)g_6645c4->M_41F840())->f1bf0,
             (unsigned short)(long)((T4E7EC0Player*)g_6645c4->M_41F840())->f1bf4);
+        view_1064->V_20(1);
+    }
+}
+
+// 0x4E7F70 — the same for the second stored view target (+0x1BDC/+0x1BE0/+0x1BE4).
+MATCH_FUNC(0x4E7F70)
+void C_scr_game::M_4E7F70()
+{
+    if (((T4E7EC0Player*)g_6645c4->M_41F840())->f1bdc)
+    {
+        ((T4E7EC0Player*)g_6645c4->M_41F840())->SetPos_4ACA30(
+            ((T4E7EC0Player*)g_6645c4->M_41F840())->f1be0,
+            ((T4E7EC0Player*)g_6645c4->M_41F840())->f1be4, 0);
+        ((T4E7EC0Player*)g_6645c4->M_41F840())->Set_4ACA10(
+            (unsigned short)(long)((T4E7EC0Player*)g_6645c4->M_41F840())->f1be0,
+            (unsigned short)(long)((T4E7EC0Player*)g_6645c4->M_41F840())->f1be4);
         view_1064->V_20(1);
     }
 }
@@ -2866,18 +2904,11 @@ int C_scr_game::M_4E85F0()
 }
 
 // 0x4E8230 — two-level live-object predicate.
-class S4E8230 {
-public:
-    char pad_00[1152*4];
-    int* field_1200;              // self[1152]
-
-    char Check_4E8230(int a2);
-};
 
 MATCH_FUNC(0x4E8230)
-char S4E8230::Check_4E8230(int a2)
+char C_scr_game::Check_4E8230(int a2)
 {
-    int* v2 = this->field_1200;
+    int* v2 = (*(int **)&this->game_1200);
     int* v3 = *(int**)((char*)v2 + 76);
     int* v4 = *(int**)((char*)v3 + 4 * a2);
     int* v5 = *(int**)((char*)v4 + 168);
@@ -2887,29 +2918,16 @@ char S4E8230::Check_4E8230(int a2)
     return (char)0;
 }
 
-class S4E8270 {
-public:
-    char pad_00[0x1200];
-    int* field_1200;
-    int Get_4E8270(int index);
-};
 MATCH_FUNC(0x4E8270)
-int S4E8270::Get_4E8270(int index)
+int C_scr_game::Get_4E8270(int index)
 {
-    int* p = *(int**)((char*)field_1200 + 0x4c);
+    int* p = *(int**)((char*)game_1200 + 0x4c);
     return *(short*)((char*)p[index] + 0x4f8);
 }
 
-class S4E8290 {
-public:
-    char pad_00[0x17f9];
-    unsigned char field_17f9;
-    unsigned char field_17fa;
-    void Set_4E8290(unsigned char a, unsigned char b);
-};
 
 MATCH_FUNC(0x4E8290)
-void S4E8290::Set_4E8290(unsigned char a, unsigned char b)
+void C_scr_game::Set_4E8290(unsigned char a, unsigned char b)
 {
     field_17fa = a;
     field_17f9 = b;
@@ -2937,27 +2955,21 @@ int C_scr_game::M_4E8510()
     return arr_1028[((T4E8510Player*)g_6645c4->M_41F840())->field_a1];
 }
 
-class S4EGetBulk {
-public:
-    int Get_4E8530();
-    int Get_4E8540();
-    int Get_4E8550();
-};
 
 MATCH_FUNC(0x4E8530)
-int S4EGetBulk::Get_4E8530()
+int C_scr_game::Get_4E8530()
 {
     return *(int*)((char*)this + 0x1020);
 }
 
 MATCH_FUNC(0x4E8540)
-int S4EGetBulk::Get_4E8540()
+int C_scr_game::Get_4E8540()
 {
     return *(int*)((char*)this + 0x1024);
 }
 
 MATCH_FUNC(0x4E8550)
-int S4EGetBulk::Get_4E8550()
+int C_scr_game::Get_4E8550()
 {
     return *(int*)((char*)this + 0x101c);
 }
@@ -4861,13 +4873,9 @@ void C_scr_game::M_4E65D0()
         ((T4E6160Player*)g_6645c4->M_41F840())->f1bf4);
 }
 
-class S4ESetBulk {
-public:
-    void SetInt_4E8610(int v);
-};
 
 MATCH_FUNC(0x4E8610)
-void S4ESetBulk::SetInt_4E8610(int v)
+void C_scr_game::SetInt_4E8610(int v)
 {
     *(int*)((char*)this + 0x1818) = v;
 }

@@ -168,8 +168,34 @@ public:
     int field_78;                 // +0x78
     char pad_7c[0x84 - 0x7c];
     int field_84;                 // +0x84
+    char pad_88[0xf8 - 0x88];
+    int field_f8;                 // +0xF8
+    int field_fc;                 // +0xFC
+    struct Spot { int a, b, c, d, e; } spot_100[4];   // +0x100 hot spots
+    int field_150;                // +0x150
+    int field_154;                // +0x154
+    int field_158;                // +0x158
+    int field_15c;                // +0x15C
+    int field_160[6];             // +0x160
+    int field_178;                // +0x178
+    int field_17c;                // +0x17C
+    int field_180;                // +0x180
+    int width_184;                // +0x184 text width
+    class C_pnl_txt* txt_188;     // +0x188 text panel
+    int style_18c;                // +0x18C border style 1..7
+    unsigned char col_190[6];     // +0x190 border colours
+    unsigned char field_196;      // +0x196
+    char pad_197;
+    int border_198;               // +0x198 border width (from the style)
 
     void M_4A1E20(int v);
+    C_TribePopUpHelp* Init_45A510();   // 0x45A510 ctor body
+    void SetRect_45AB50(int a1, int a2, int w, int h);   // slot +0x1C
+    void SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
+                         unsigned char c3, unsigned char c4, unsigned char c5);
+    int Lines_45AF20();
+    void SetColor_45AF40(int color, int shadow);
+    void SetStyle_45AF70(int style);
     int M_4A1440();
     C_TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)
 };

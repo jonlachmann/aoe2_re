@@ -177,7 +177,8 @@ public:
     void M_53D4A0(int a1);
 
     // +0x00 vtable
-    char pad_04[4];
+    short type_04;                // +4
+    char pad_6[0x2];
     T6280B4Unit* unit_08;         // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
@@ -189,4 +190,5 @@ public:
     float speed_2c;               // +0x2C
     T6280B4Owner* owner_30;       // +0x30
     T6280B4ActionList* actions_34; // +0x34
+    C_vt6280B4* Init_53CC60(int a1, int a2);
 };

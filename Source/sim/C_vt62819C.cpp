@@ -142,22 +142,8 @@ C_vt62819C_53D900::C_vt62819C_53D900(T53D900Unit* unit, void* type, T53D900Unit*
 extern void __stdcall sub_409600(int a1, int a2);
 // 0x53D9A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_62819Cf;
-class Sc53D9A0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x1a];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    int field_40;                 // +0x40
-    Sc53D9A0* Init_53D9A0(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x53D9A0)
-Sc53D9A0* Sc53D9A0::Init_53D9A0(int a1, int a2, int a3, int a4, int a5)
+C_vt62819C* C_vt62819C::Init_53D9A0(int a1, int a2, int a3, int a4, int a5)
 {
     sub_409600(a1, 1);
     this->field_30 = a2;
@@ -196,12 +182,8 @@ C_vt62819C_53D9F0::~C_vt62819C_53D9F0()
 // actions, this copy sits in the 0x62819C range).
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
-class Sb53DA60 {
-public:
-    void M_53DA60(int a1);
-};
 MATCH_FUNC(0x53DA60)
-void Sb53DA60::M_53DA60(int a1)
+void C_vt62819C::M_53DA60(int a1)
 {
     ((Ta4098D0*)this)->Other_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);
@@ -299,16 +281,8 @@ public:
     T53E790Obj* parent_1c4;       // +0x1C4
 };
 class T53E790Objs { public: T53E790Obj* Find_5EA420(int id); };
-class C_vt62819C_53E790 {
-public:
-    char pad_00[0x10];
-    T53E790Obj* target_10;        // +0x10
-    char pad_14[4];
-    int target_id_18;             // +0x18
-    T53E790Obj* Target_53E790();
-};
 MATCH_FUNC(0x53E790)
-T53E790Obj* C_vt62819C_53E790::Target_53E790()
+T53E790Obj* C_vt62819C::Target_53E790()
 {
     if (*(T53E790Obj* volatile*)&target_10) {
         T53E790Objs* w = (T53E790Objs*)g_6645c4->field_41c;
@@ -334,7 +308,7 @@ void C_vt62819C_53D900::SetTarget_53E7E0(T53D900Unit* t)
     {
         if (f40)
         {
-            T53E790Obj* o = ((C_vt62819C_53E790*)this)->Target_53E790();
+            T53E790Obj* o = ((C_vt62819C*)this)->Target_53E790();
             if (o)
                 o->b194--;
             f40 = 0;

@@ -1,4 +1,6 @@
 #include "Function.hpp"
+#include "C_vt620F40.hpp"
+#include "C_vt620D6C.hpp"
 
 // Genie master object-type record loaders (DAT unit-type chain), cluster
 // C_cluster_473C10. Each derived Load_ calls its base loader, then sets the
@@ -47,50 +49,11 @@ struct TMasterAttack {
     short b;
 };
 
-class TMasterAnimObj {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual TMasterActList* v64();
-
-    char type;              // +0x04
-    char pad5[3];
-    char pad8[8];
-    short f10;              // +0x10
-    char pad12[0x6d - 0x12];
-    char f6d;               // +0x6d
-    char pad6e[0xb0 - 0x6e];
-    char fb0;               // +0xb0
-    char padb1[0xc4 - 0xb1];
-    float fc4;              // +0xc4
-
-    int Copy_4749B0(TMasterAnimObj* src);
-    int Load_4749E0(int fd, void** tbl2, void** tbl3);
-    int Read_474A20(void* f, int a2, int a3, int a4);
-    int Load_474A70(int fd, void** tbl, int a3, int a4);
-    TMasterAnimObj* Clone_474B90();
-    void Add_474C50(float v, unsigned char attr);
-    void Mul_474C80(float v, unsigned char attr);
-    void Update_474C00(TMasterAnimObj* src);
-    void Set_474C20(float v, unsigned char attr);
-};
 
 // Type 25 (vtable 0x620F40): the type-20 record with byte +0x6d forced to 3.
-class TMasterDoppObj : public TMasterAnimObj {
-public:
-    void* Clone_476A90();
-    void* Make_4769B0(void* world, float x, float y, int a5, void* t);
-    int Copy_4768E0(TMasterDoppObj* src);
-    int Load_476900(int fd, void** tbl2, void** tbl3);
-    int Read_476930(void* f, int a2, int a3, int a4);
-    int Load_476970(int fd, void** tbl, int a3, int a4);
-};
 
-class TMasterMovingObj : public TMasterAnimObj {
+// local view kept: the 0x621110/0x620C7C headers model this layout with a raw vptr pad (C_vt621110 fields), this chain with real virtuals; needs a layout merge
+class TMasterMovingObj : public C_vt620D6C {
 public:
     void* fc8;              // +0xc8
     void* fcc;              // +0xcc
@@ -116,6 +79,7 @@ public:
     int Load_4777D0(int fd, void** tbl, int a3, int a4);
 };
 
+// local view kept: the 0x621110/0x620C7C headers model this layout with a raw vptr pad (C_vt621110 fields), this chain with real virtuals; needs a layout merge
 class TMasterActionObj : public TMasterMovingObj {
 public:
     TMasterActList* ff8;         // +0xf8
@@ -138,9 +102,12 @@ public:
     TMasterActionObj* Clone_474390();
     TMasterActEntry* FindAct_474430(int id);
     void Save_4745D0(int fd);
+    void Update_474480(TMasterActionObj* src);   // 0x474480 (C_vt620C7C::Vt_474480)
+    void Save_474610(int fd);                    // 0x474610 (C_vt620C7C::Save_474610)
     int Load_474160(int fd, void** tbl, int a3, int a4);
 };
 
+// local view kept: the 0x621110/0x620C7C headers model this layout with a raw vptr pad (C_vt621110 fields), this chain with real virtuals; needs a layout merge
 class TMasterCombatObj : public TMasterActionObj {
 public:
     void* f11c;             // +0x11c
@@ -184,9 +151,12 @@ public:
     void Update_475B10(TMasterCombatObj* src);
     void Set_475D00(float v, int id);       // slot +0x08
     void Save_476450(int fd);
+    void Write_476350(int fd);
+    int Damage_476620(TMasterCombatObj* attacker);
 };
 
 // Type 60 (vtable 0x621028).
+// local view kept: the 0x621110/0x620C7C headers model this layout with a raw vptr pad (C_vt621110 fields), this chain with real virtuals; needs a layout merge
 class TMasterMissileObj : public TMasterCombatObj {
 public:
     char f16c;              // +0x16c
@@ -548,7 +518,7 @@ TMasterCopy20_474790::TMasterCopy20_474790(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x620d6c;
     if (copy)
-        ((TMasterAnimObj*)this)->Copy_4749B0((TMasterAnimObj*)src);
+        ((C_vt620D6C*)this)->Copy_4749B0((C_vt620D6C*)src);
 }
 
 // 0x474840 — type-20 load ctor (vtable 0x620D6C).
@@ -558,7 +528,7 @@ TMasterLoad20_474840::TMasterLoad20_474840(int fd, void** tbl2, void** tbl3, int
 {
     *(int*)this = 0x620d6c;
     if (load)
-        ((TMasterAnimObj*)this)->Load_4749E0(fd, tbl2, tbl3);
+        ((C_vt620D6C*)this)->Load_4749E0(fd, tbl2, tbl3);
 }
 
 // 0x4748B0 — type-20 text-read ctor (vtable 0x620D6C).
@@ -568,7 +538,7 @@ TMasterRead20_4748B0::TMasterRead20_4748B0(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x620d6c;
     if (rd)
-        ((TMasterAnimObj*)this)->Read_474A20(f, a2, a3, a4);
+        ((C_vt620D6C*)this)->Read_474A20(f, a2, a3, a4);
 }
 
 // 0x474930 — type-20 table-load ctor (vtable 0x620D6C).
@@ -578,13 +548,13 @@ TMasterTbl20_474930::TMasterTbl20_474930(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x620d6c;
     if (ld)
-        ((TMasterAnimObj*)this)->Load_474A70(fd, tbl, a3, a4);
+        ((C_vt620D6C*)this)->Load_474A70(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x4749B0 — copy the type-20 record: base copy, then the float at +0xc4.
 MATCH_FUNC(0x4749B0)
-int TMasterAnimObj::Copy_4749B0(TMasterAnimObj* src)
+int C_vt620D6C::Copy_4749B0(C_vt620D6C* src)
 {
     ((S4781E0*)this)->Copy_477EA0((S4781E0*)src);
     type = 20;
@@ -594,7 +564,7 @@ int TMasterAnimObj::Copy_4749B0(TMasterAnimObj* src)
 
 // 0x4749E0 — load the type-20 record: base load, then the float at +0xc4.
 MATCH_FUNC(0x4749E0)
-int TMasterAnimObj::Load_4749E0(int fd, void** tbl2, void** tbl3)
+int C_vt620D6C::Load_4749E0(int fd, void** tbl2, void** tbl3)
 {
     ((S4781E0*)this)->Load_4781E0(fd, tbl2, tbl3);
     type = 20;
@@ -604,7 +574,7 @@ int TMasterAnimObj::Load_4749E0(int fd, void** tbl2, void** tbl3)
 
 // 0x474A20 — text-read the type-20 record: base read, then the float at +0xc4.
 MATCH_FUNC(0x474A20)
-int TMasterAnimObj::Read_474A20(void* f, int a2, int a3, int a4)
+int C_vt620D6C::Read_474A20(void* f, int a2, int a3, int a4)
 {
     ((S4781E0*)this)->Read_4788C0(f, a2, a3, a4);
     type = 20;
@@ -614,7 +584,7 @@ int TMasterAnimObj::Read_474A20(void* f, int a2, int a3, int a4)
 
 // 0x474A70 — table-load the type-20 record: base load, then the float at +0xc4.
 MATCH_FUNC(0x474A70)
-int TMasterAnimObj::Load_474A70(int fd, void** tbl, int a3, int a4)
+int C_vt620D6C::Load_474A70(int fd, void** tbl, int a3, int a4)
 {
     ((S4781E0*)this)->Load_478DD0(fd, tbl, a3, a4);
     type = 20;
@@ -624,10 +594,10 @@ int TMasterAnimObj::Load_474A70(int fd, void** tbl, int a3, int a4)
 
 // 0x474B90 — clone: new 0xC8-byte type-20 record copied from this.
 MATCH_FUNC(0x474B90)
-TMasterAnimObj* TMasterAnimObj::Clone_474B90()
+C_vt620D6C* C_vt620D6C::Clone_474B90()
 {
 #ifndef MATCHED_NATIVE
-    return (TMasterAnimObj*)new TMasterCopy20_474790(this, 1);
+    return (C_vt620D6C*)new TMasterCopy20_474790(this, 1);
 #else
     return 0;
 #endif
@@ -635,7 +605,7 @@ TMasterAnimObj* TMasterAnimObj::Clone_474B90()
 
 // 0x474C00 — type-20 update-from: base update 0x479350, then the float at +0xc4.
 MATCH_FUNC(0x474C00)
-void TMasterAnimObj::Update_474C00(TMasterAnimObj* src)
+void C_vt620D6C::Update_474C00(C_vt620D6C* src)
 {
     ((S4781E0*)this)->Update_479350((S4781E0*)src);
     fc4 = src->fc4;
@@ -643,7 +613,7 @@ void TMasterAnimObj::Update_474C00(TMasterAnimObj* src)
 
 // 0x474C20 — attribute set: 5 sets the float at +0xc4, else the base.
 MATCH_FUNC(0x474C20)
-void TMasterAnimObj::Set_474C20(float v, unsigned char attr)
+void C_vt620D6C::Set_474C20(float v, unsigned char attr)
 {
     if (attr != 5) {
         ((S4781E0*)this)->Set_479760(v, attr);
@@ -654,7 +624,7 @@ void TMasterAnimObj::Set_474C20(float v, unsigned char attr)
 
 // 0x474C50 — attribute add: 5 adds to the float at +0xc4, else the base.
 MATCH_FUNC(0x474C50)
-void TMasterAnimObj::Add_474C50(float v, unsigned char attr)
+void C_vt620D6C::Add_474C50(float v, unsigned char attr)
 {
     if (attr != 5) {
         ((S4781E0*)this)->Add_479830(v, attr);
@@ -665,7 +635,7 @@ void TMasterAnimObj::Add_474C50(float v, unsigned char attr)
 
 // 0x474C80 — attribute multiply: 5 scales the float at +0xc4, else the base.
 MATCH_FUNC(0x474C80)
-void TMasterAnimObj::Mul_474C80(float v, unsigned char attr)
+void C_vt620D6C::Mul_474C80(float v, unsigned char attr)
 {
     if (attr != 5) {
         ((S4781E0*)this)->Mul_479910(v, attr);
@@ -1020,7 +990,108 @@ class TMasterAttrCalls {
 public:
     void Add40_474550(float v, int id);
     void Mul40_474590(float v, int id);
+    void Set40_474510(float v, int id);
 };
+
+// 0x475B10 — type-50 update-from: type-40 update 0x474480, then copy the
+// type-50 fields, reallocating the attack (+0x12C) and armour (+0x124) tables.
+MATCH_FUNC(0x475B10)
+void TMasterCombatObj::Update_475B10(TMasterCombatObj* src)
+{
+#ifndef MATCHED_NATIVE
+    Update_474480(src);
+    f11c = src->f11c;
+    f120 = src->f120;
+    f128 = src->f128;
+    if (f12c)
+        sub_5F90B0(f12c);
+    if (f128 > 0) {
+        f12c = (TMasterAttack*)sub_5F8FF0(f128, 4);
+        memcpy(f12c, src->f12c, f128 * 4);
+    } else {
+        f12c = 0;
+    }
+    f122 = src->f122;
+    if (f124)
+        sub_5F90B0(f124);
+    if (f122 > 0) {
+        f124 = (TMasterAttack*)sub_5F8FF0(f122, 4);
+        memcpy(f124, src->f124, f122 * 4);
+    } else {
+        f124 = 0;
+    }
+    f130 = src->f130;
+    f134 = src->f134;
+    f138 = src->f138;
+    f140 = src->f140;
+    f144 = src->f144;
+    f146 = src->f146;
+    f148 = src->f148;
+    f14a = src->f14a;
+    f14c = src->f14c;
+    f150 = src->f150;
+    f154 = src->f154;
+    f13c = src->f13c;
+    f158 = src->f158;
+    f15c = src->f15c;
+    f15e = src->f15e;
+    f160 = src->f160;
+    f164 = src->f164;
+    f168 = src->f168;
+#endif
+}
+
+// 0x475D00 — type-50 slot +0x08: set the attribute selected by the low byte of
+// id (fields as 0x475E70); ids 8/9 set the armour/attack entry indexed by the
+// next byte of (int)v to its low byte. Other ids go to the type-40 slot 0x474510.
+MATCH_FUNC(0x475D00)
+void TMasterCombatObj::Set_475D00(float v, int id)
+{
+    switch ((unsigned char)id) {
+    case 8: {
+        int iv = (int)v;
+        unsigned short i = (unsigned short)((iv >> 8) & 0xff);
+        if (f124 && i < f122)
+            f124[i].b = (short)(iv & 0xff);
+        return;
+    }
+    case 9: {
+        int iv = (int)v;
+        unsigned short i = (unsigned short)((iv >> 8) & 0xff);
+        if (f12c && i < f128)
+            f12c[i].b = (short)(iv & 0xff);
+        return;
+    }
+    case 10:
+        f140 = v;
+        return;
+    case 11:
+        f146 = (short)(int)v;
+        return;
+    case 12:
+        f134 = v;
+        return;
+    case 15:
+        f120 = (unsigned char)(int)v;
+        return;
+    case 16:
+        f144 = (unsigned char)(int)v;
+        return;
+    case 18:
+        f130 = (short)(int)v;
+        return;
+    case 20:
+        *(float*)&f158 = v;
+        return;
+    case 22:
+        f138 = v;
+        return;
+    default:
+        ((TMasterAttrCalls*)this)->Set40_474510(v, id);
+        return;
+    }
+}
+
 MATCH_FUNC(0x475E70)
 void TMasterCombatObj::Add_475E70(float v, int id)
 {
@@ -1161,6 +1232,102 @@ void TMasterCombatObj::Mul_476090(float v, int id)
 }
 #endif
 
+// 0x476350 — write the type-50 record after the type-40 part (0x4745D0):
+// armour byte, attack and armour tables (count + entries), then the combat
+// scalars (+0x134 twice, as in the original).
+MATCH_FUNC(0x476350)
+void TMasterCombatObj::Write_476350(int fd)
+{
+    Save_4745D0(fd);
+    sub_4BEBD0(fd, (char*)&f120, 1);
+    sub_4BEBD0(fd, (char*)&f128, 2);
+    if (f128 > 0)
+        sub_4BEBD0(fd, (char*)f12c, f128 * 4);
+    sub_4BEBD0(fd, (char*)&f122, 2);
+    if (f122 > 0)
+        sub_4BEBD0(fd, (char*)f124, f122 * 4);
+    sub_4BEBD0(fd, (char*)&f140, 4);
+    sub_4BEBD0(fd, (char*)&f134, 4);
+    sub_4BEBD0(fd, (char*)&f146, 2);
+    sub_4BEBD0(fd, (char*)&f144, 2);
+    sub_4BEBD0(fd, (char*)&f130, 2);
+    sub_4BEBD0(fd, (char*)&f134, 4);
+    sub_4BEBD0(fd, (char*)&f138, 4);
+    sub_4BEBD0(fd, (char*)&f158, 4);
+}
+
+// 0x476450 — save the type-50 record after the type-40 save 0x474610; the
+// +0x11C object is saved as its +0x72 id (-1 when absent).
+struct TMasterId72 {
+    char pad_00[0x72];
+    short id_72;                  // +0x72
+};
+MATCH_FUNC(0x476450)
+void TMasterCombatObj::Save_476450(int fd)
+{
+    short id;
+    Save_474610(fd);
+    if (f11c)
+        id = ((TMasterId72*)f11c)->id_72;
+    else
+        id = -1;
+    sub_4BEBD0(fd, (char*)&f120, 1);
+    sub_4BEBD0(fd, (char*)&f128, 2);
+    if (f12c)
+        sub_4BEBD0(fd, (char*)f12c, f128 * 4);
+    sub_4BEBD0(fd, (char*)&f122, 2);
+    if (f124)
+        sub_4BEBD0(fd, (char*)f124, f122 * 4);
+    sub_4BEBD0(fd, (char*)&f130, 2);
+    sub_4BEBD0(fd, (char*)&f134, 4);
+    sub_4BEBD0(fd, (char*)&f138, 4);
+    sub_4BEBD0(fd, (char*)&f140, 4);
+    sub_4BEBD0(fd, (char*)&f144, 2);
+    sub_4BEBD0(fd, (char*)&f146, 2);
+    sub_4BEBD0(fd, (char*)&f148, 1);
+    sub_4BEBD0(fd, (char*)&f14a, 2);
+    sub_4BEBD0(fd, (char*)&f14c, 4);
+    sub_4BEBD0(fd, (char*)&f150, 4);
+    sub_4BEBD0(fd, (char*)&f154, 4);
+    sub_4BEBD0(fd, (char*)&f13c, 1);
+    sub_4BEBD0(fd, (char*)&f158, 4);
+    sub_4BEBD0(fd, (char*)&f168, 4);
+    sub_4BEBD0(fd, (char*)&id, 2);
+    sub_4BEBD0(fd, (char*)&f15c, 2);
+    sub_4BEBD0(fd, (char*)&f15e, 2);
+    sub_4BEBD0(fd, (char*)&f160, 4);
+    sub_4BEBD0(fd, (char*)&f164, 4);
+}
+
+// 0x476620 — damage this type takes from an attacker type: for each attack
+// entry, (attack - matching armour, default +0x120) when positive, summed;
+// at least 1.
+MATCH_FUNC(0x476620)
+int TMasterCombatObj::Damage_476620(TMasterCombatObj* att)
+{
+    float total = 0.0f;
+    int n = att->f128;
+    TMasterAttack* atk = att->f12c;
+    if (atk && 0 < n) {
+        for (int i = 0; i < n; i++) {
+            int armour = f120;
+            int m;
+            if (f124 && (m = f122) > 0) {
+                for (int j = 0; j < m; j++) {
+                    if (f124[j].a == atk[i].a)
+                        armour = f124[j].b;
+                }
+            }
+            float d = (float)atk[i].b - armour;
+            if (d > 0.0)
+                total += d;
+        }
+    }
+    if (total < 1.0)
+        total = 1.0f;
+    return (int)total;
+}
+
 #ifndef MATCHED_NATIVE
 // 0x4766F0 — type-25 copy ctor (vtable 0x620F40).
 MATCH_FUNC(0x4766F0)
@@ -1168,7 +1335,7 @@ TMasterCopy25_4766F0::TMasterCopy25_4766F0(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x620f40;
     if (copy)
-        ((TMasterDoppObj*)this)->Copy_4768E0((TMasterDoppObj*)src);
+        ((C_vt620F40*)this)->Copy_4768E0((C_vt620F40*)src);
 }
 
 // 0x476770 — type-25 load ctor (vtable 0x620F40).
@@ -1178,7 +1345,7 @@ TMasterLoad25_476770::TMasterLoad25_476770(int fd, void** tbl2, void** tbl3, int
 {
     *(int*)this = 0x620f40;
     if (load)
-        ((TMasterDoppObj*)this)->Load_476900(fd, tbl2, tbl3);
+        ((C_vt620F40*)this)->Load_476900(fd, tbl2, tbl3);
 }
 
 // 0x4767E0 — type-25 text-read ctor (vtable 0x620F40).
@@ -1188,7 +1355,7 @@ TMasterRead25_4767E0::TMasterRead25_4767E0(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x620f40;
     if (rd)
-        ((TMasterDoppObj*)this)->Read_476930(f, a2, a3, a4);
+        ((C_vt620F40*)this)->Read_476930(f, a2, a3, a4);
 }
 
 // 0x476860 — type-25 table-load ctor (vtable 0x620F40).
@@ -1198,13 +1365,13 @@ TMasterTbl25_476860::TMasterTbl25_476860(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x620f40;
     if (ld)
-        ((TMasterDoppObj*)this)->Load_476970(fd, tbl, a3, a4);
+        ((C_vt620F40*)this)->Load_476970(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x4768E0 — copy the type-25 record (type-20 copy, +0x6d forced to 3).
 MATCH_FUNC(0x4768E0)
-int TMasterDoppObj::Copy_4768E0(TMasterDoppObj* src)
+int C_vt620F40::Copy_4768E0(C_vt620F40* src)
 {
     Copy_4749B0(src);
     type = 25;
@@ -1214,7 +1381,7 @@ int TMasterDoppObj::Copy_4768E0(TMasterDoppObj* src)
 
 // 0x476900 — load the type-25 record (the type-20 load, retyped).
 MATCH_FUNC(0x476900)
-int TMasterDoppObj::Load_476900(int fd, void** tbl2, void** tbl3)
+int C_vt620F40::Load_476900(int fd, void** tbl2, void** tbl3)
 {
     Load_4749E0(fd, tbl2, tbl3);
     type = 25;
@@ -1223,7 +1390,7 @@ int TMasterDoppObj::Load_476900(int fd, void** tbl2, void** tbl3)
 
 // 0x476930 — text-read the type-25 record (type-20 read, +0xb0 set).
 MATCH_FUNC(0x476930)
-int TMasterDoppObj::Read_476930(void* f, int a2, int a3, int a4)
+int C_vt620F40::Read_476930(void* f, int a2, int a3, int a4)
 {
     Read_474A20(f, a2, a3, a4);
     type = 25;
@@ -1233,7 +1400,7 @@ int TMasterDoppObj::Read_476930(void* f, int a2, int a3, int a4)
 
 // 0x476970 — table-load the type-25 record (type-20 load, +0x6d forced to 3).
 MATCH_FUNC(0x476970)
-int TMasterDoppObj::Load_476970(int fd, void** tbl, int a3, int a4)
+int C_vt620F40::Load_476970(int fd, void** tbl, int a3, int a4)
 {
     Load_474A70(fd, tbl, a3, a4);
     type = 25;
@@ -1435,7 +1602,7 @@ public:
     virtual void d184();
     virtual void d185();
     virtual void d186();
-    virtual void M_2EC(TMasterDoppObj* src, void* world, float x, float y, int a5, void* t); // +0x2EC
+    virtual void M_2EC(C_vt620F40* src, void* world, float x, float y, int a5, void* t); // +0x2EC
 };
 class T4769B0Pool {
 public:
@@ -1454,7 +1621,7 @@ public:
 // 0x4769B0 — make a type-25 unit: reuse a pool object when fb0 is set via
 // 0x5EA880(type), else new the 0xCC-byte vtable-0x6205D0 unit through 0x45CEA0.
 MATCH_FUNC(0x4769B0)
-void* TMasterDoppObj::Make_4769B0(void* world, float x, float y, int a5, void* t)
+void* C_vt620F40::Make_4769B0(void* world, float x, float y, int a5, void* t)
 {
     if (fb0) {
         T4769B0Obj* o = ((T4769B0World*)world)->pool_8c->Find_5EA880(type);
@@ -1468,7 +1635,7 @@ void* TMasterDoppObj::Make_4769B0(void* world, float x, float y, int a5, void* t
 
 // 0x476A90 — clone: new 0xC8-byte copy via the type-25 copy ctor 0x4766F0.
 MATCH_FUNC(0x476A90)
-void* TMasterDoppObj::Clone_476A90()
+void* C_vt620F40::Clone_476A90()
 {
     return new TMasterCopy25_4766F0(this, 1);
 }

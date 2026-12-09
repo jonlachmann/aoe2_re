@@ -38,15 +38,22 @@ public:
     void Free_5387B0();           // 0x5387B0 dtor body
     void Add_539720(char skip, float x, float y);
     int Get_5397A0(char raw, int i, float* x, float* y);
-    void M_5397F0(char mode, int a2, int a3, int a4);   // 0x5397F0 append site node
+    void M_5397F0(char mode, int a2, float a3, unsigned char a4);   // 0x5397F0 append site node
+    char Count_539910(int id, int* first, char* count);
+    char Trim_539980(class S539870Node* n);
 };
 
 // Site-list views of the same object (+0x04 head, nodes linked at +0x18).
 class S539870Node {
 public:
-    unsigned char key_0;
-    char pad_01[0x18 - 0x01];
-    S539870Node* field_18;
+    unsigned char key_0;          // +0x00
+    char pad_01[3];
+    int id_04;                    // +0x04
+    int time_08;                  // +0x08
+    int f0c;                      // +0x0C
+    float f10;                    // +0x10
+    float f14;                    // +0x14
+    S539870Node* field_18;        // +0x18
 };
 
 class S539870 {

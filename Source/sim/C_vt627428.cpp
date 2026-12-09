@@ -274,19 +274,11 @@ class T533A60 {
 public:
     void Other_533A60(int a1);
 };
-class S52F020 {
-public:
-    void M_52F020(int a1);
-};
 
 // 0x532CC0 — thiscall forwarder to 0x537710.
 class T537710 {
 public:
     void Other_537710(int a1);
-};
-class S532CC0 {
-public:
-    void M_532CC0(int a1);
 };
 
 // Scalar deleting destructor wrappers.
@@ -372,12 +364,12 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
 #endif
 
 MATCH_FUNC(0x52F020)
-void S52F020::M_52F020(int a1)
+void C_vt627428::M_52F020(int a1)
 {
     ((T533A60*)this)->Other_533A60(a1);
 }
 MATCH_FUNC(0x532CC0)
-void S532CC0::M_532CC0(int a1)
+void C_vt627428::M_532CC0(int a1)
 {
     ((T537710*)this)->Other_537710(a1);
 }
@@ -589,7 +581,8 @@ public:
     char pad_130[0x134 - 0x130];
     float field_134;           // +0x134
     float field_138;           // +0x138
-    char pad_13c[0x144 - 0x13c];
+    char pad_13c[0x140 - 0x13c];
+    float f140;                // +0x140 work rate (0x5371A0)
     short f144;                // +0x144
     short field_146;           // +0x146
     char pad_148[0x15c - 0x148];
@@ -953,6 +946,99 @@ public:
     void Found_52F480();
     void Unfound_52F510();
 };
+// 0x52F030 — wall neighbours: for the 8 tiles around this object (N, S, W, E,
+// NW, NE, SW, SE) store an object of the same type (gates 0x75 and wall
+// class 0x27 also connect to each other) owned by the same player; returns
+// how many were found.
+#include "sim/C_vt627094.hpp"
+#ifndef MATCHED_NATIVE
+struct T52F030World { char pad_00[0x34]; C_vt6213C0* map_34; };
+MATCH_FUNC(0x52F030)
+int C_vt627428::Neighbours_52F030(C_vt627428** out)
+{
+    C_vt6213C0* map = ((T52F030World*)owner_0C->map_8c)->map_34;
+    int x = (int)x_38;
+    int y = (int)y_3c;
+    short maxx = map->width - 1;
+    short maxy = map->height - 1;
+    short nx = 0;
+    short ny = 0;
+    int count = 0;
+    for (int i = 0; i < 8; i++) {
+        out[i] = 0;
+        switch (i) {
+        case 0: nx = x; ny = y - 1; break;
+        case 1: nx = x; ny = y + 1; break;
+        case 2: nx = x - 1; ny = y; break;
+        case 3: nx = x + 1; ny = y; break;
+        case 4: nx = x - 1; ny = y - 1; break;
+        case 5: nx = x + 1; ny = y - 1; break;
+        case 6: nx = x - 1; ny = y + 1; break;
+        case 7: nx = x + 1; ny = y + 1; break;
+        }
+        if (nx < 0 || nx > maxx || ny < 0 || ny > maxy)
+            continue;
+        M6213Unit* o = map->Nearest_4829F0((M6213List*)&map->rows[ny][nx], ((Master627428*)field_08)->f10, -1.0f, -1.0f, 0, 0, 0);
+        if (!o) {
+            Master627428* m = (Master627428*)field_08;
+            if (m->f10 == 0x75)
+                o = map->Find_482B60((M6213List*)&map->rows[ny][nx], 0x27);
+            else if (m->class_16 == 0x27)
+                o = map->Nearest_4829F0((M6213List*)&map->rows[ny][nx], 0x75, -1.0f, -1.0f, 0, 0, 0);
+            else
+                continue;
+            if (!o)
+                continue;
+        }
+        if ((void*)o->owner == (void*)owner_0C) {
+            out[i] = (C_vt627428*)o;
+            count++;
+        }
+    }
+    return count;
+}
+#endif
+
+// 0x52F210 — wall/gate facing from the connected neighbours (N+S -> 1,
+// W+E -> 0, NW+SE -> 3, NE+SW -> 4, else 2); with `recurse`, refresh the
+// neighbours too.
+class Vt52F210 {
+public:
+    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
+    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS10_627428(i) VS10_627428(j)
+    VS10_627428(k) VS10_627428(l) VS10_627428(m) VS10_627428(n) VS10_627428(o)
+    VS10_627428(p) VS10_627428(q) VS10_627428(r)
+    VS627428(s0) VS627428(s1) VS627428(s2) VS627428(s3) VS627428(s4) VS627428(s5)
+    VS627428(s6) VS627428(s7) VS627428(s8)
+    virtual void Sync_2F4();                                        // +0x2F4
+};
+MATCH_FUNC(0x52F210)
+void C_vt627428::Connect_52F210(int recurse)
+{
+    C_vt627428* n[8];
+    if (!field_10)
+        return;
+    Neighbours_52F030(n);
+    if (((Master627428*)field_08)->class_16 != 0x27) {
+        ((Vt52F210*)this)->Sync_2F4();
+        if (n[0] && n[1] && !n[2] && !n[3])
+            ((C_vt627094*)this)->SetFacing_52C200(1);
+        else if (n[2] && n[3] && !n[0] && !n[1])
+            ((C_vt627094*)this)->SetFacing_52C200(0);
+        else if (n[4] && n[7] && !n[5] && !n[6])
+            ((C_vt627094*)this)->SetFacing_52C200(3);
+        else if (n[5] && n[6] && !n[4] && !n[7])
+            ((C_vt627094*)this)->SetFacing_52C200(4);
+        else
+            ((C_vt627094*)this)->SetFacing_52C200(2);
+    }
+    if (recurse) {
+        for (int i = 0; i < 8; i++)
+            if (n[i])
+                n[i]->Connect_52F210(0);
+    }
+}
+
 // 0x52F300 — remember the facing (+0x34) in +0x1B4, flag +0x1A4, then 0x52F320.
 MATCH_FUNC(0x52F300)
 void C_vt627428::M_52F300()
@@ -1650,6 +1736,34 @@ struct Vt1cItem627428 {
     virtual int Vt_1c(int a);                                  // +0x1C
 };
 
+// 0x52E380 — vtable +0x2C override: base 0x407FB0, then (game running) remap
+// the +0x1C4/+0x1C8[4] table ids via 0x529B40 and re-register the map cell
+// (non-class-0x27); finally clear the +0x1B8/+0x1BC/+0x1E8 action lists.
+// WIP: register roles only: original this=esi / table pointer=edi, ours swapped.
+// Tried: index loop, pointer do-while, count-down loop, inline remap helper, permute.
+#include "sim/C_vt627094.hpp"
+WIP_FUNC(0x52E380)
+void C_vt627428::Vt_52E380()
+{
+#ifndef MATCHED_NATIVE
+    Base_407FB0();
+    if (g_6645c4->Get9D8_421790()) {
+        if (field_1c4) {
+            field_1c4 = ((C_vt627094*)this)->M_529B40(field_1c4 - 1);
+            if (((Kind52F480*)field_08)->f16 != 0x27)
+                ((Own52F480*)owner_0C)->map_90->M_45DAB0(this);
+        }
+        for (int i = 0; i < 4; i++) {
+            if (table[i])
+                table[i] = (int*)((C_vt627094*)this)->M_529B40((int)table[i] - 1);
+        }
+    }
+    ((T4058C0Target*)field_1B8)->Clear_405860();
+    ((T4058C0Target*)field_1BC)->Clear_405860();
+    ((T4058C0Target*)acts_1E8)->Clear_405860();
+#endif
+}
+
 // 0x52E420 — vtable +0x24: when +0x249/+0x4B are set, raise the 0x49 flag and
 // run the owner's 0x114/0x110 unit notifications, keeping the latter's result.
 // Only the first branch is modelled here. Catalog size is 1535 bytes: the
@@ -1789,6 +1903,31 @@ char C_vt627428::M_532C10(T532C10Proto* p, float x, float y, float* ox, float* o
     return 0;
 }
 
+// 0x532B80 — try (x, y), then y-dy, x+dx, y+dy (cumulative) for a free spot of type p.
+MATCH_FUNC(0x532B80)
+char C_vt627428::M_532B80(T532C10Proto* p, float x, float y, float dx, float dy, float* ox, float* oy)
+{
+    for (int i = 0; i < 4; i++) {
+        switch (i) {
+        case 3:
+            y += dy;
+            break;
+        case 2:
+            x += dx;
+            break;
+        case 1:
+            y -= dy;
+            break;
+        }
+        if (!p->Blocked_24(owner_0C, x, y, 0, 1, 1, 1, 0, 0, 1, 0, 0)) {
+            *ox = x;
+            *oy = y;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // 0x532C60 — set the +0x249 flag and notify the owner's list.
 MATCH_FUNC(0x532C60)
 void C_vt627428::M_532C60(unsigned char v)
@@ -1918,6 +2057,48 @@ int C_vt627428::M_537090(int a1)
     default:
         return -1;
     }
+}
+
+// 0x5371A0 — gather rate: the carried-resource amounts (kind 3; any kind for
+// class 4) of the +0x1A8 master (own master for class 4 / no link: kinds 4
+// and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
+struct Own5371A0 { char pad_00[0x70]; int count_70; Master627428** kinds_74; };
+extern float g_627c0c;  // 2.5f
+MATCH_FUNC(0x5371A0)
+float C_vt627428::M_5371A0()
+{
+    float r = g_61C584;
+    Master627428* m = (Master627428*)field_08;
+    if ((m->f140 > g_61C584 && m->field_134 > g_61c598) || m->class_16 == 4) {
+        int id = m->f1a8;
+        if (id >= 0 && id < ((Own5371A0*)owner_0C)->count_70 && m->class_16 != 4) {
+            Master627428* k = ((Own5371A0*)owner_0C)->kinds_74[id];
+            R534FB0* p = (R534FB0*)k->field_12c;
+            if (p) {
+                int n = k->field_128;
+                if (n > 0) {
+                    do {
+                        if (p->kind_0 == 3 || m->class_16 == 4)
+                            r += p->value_2;
+                        p++;
+                    } while (--n);
+                }
+            }
+            return r / m->f140;
+        }
+        if (m->class_16 == 4)
+            return g_627c0c;
+        int n = m->field_128;
+        if (n > 0) {
+            R534FB0* p = (R534FB0*)m->field_12c;
+            for (int k = 0; k < n; k++) {
+                if (p[k].kind_0 == 4 || p[k].kind_0 == 3)
+                    r += p[k].value_2;
+            }
+        }
+        return r / m->f140;
+    }
+    return r;
 }
 
 // 0x537290 / 0x5372E0 — for gatherer classes (0, 0x2C, 4, 0x24) and v > 0,
@@ -2352,6 +2533,28 @@ void C_vt627428::M_52F840()
     if (((S535EC0Sub*)field_08)->field_16 == 0x1b)
         return;
     ((T48CE80Call*)this)->Sync_48CE80();
+}
+
+// 0x52DA70 — withdraw the three attribute contributions (negated values)
+// from the owner, plus attribute 4 (+0x44) when +0x4C is 4, then slot +0x88(-1, 0).
+class Vt52DA70 {
+public:
+    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS627428(d0) VS627428(d1)
+    VS627428(d2) VS627428(d3)
+    virtual void Set_88(int a, int b);                              // +0x88
+};
+MATCH_FUNC(0x52DA70)
+void C_vt627428::M_52DA70()
+{
+    for (int i = 0; i < 3; i++) {
+        unsigned char* u = (unsigned char*)field_08;
+        if (u[0x90 + i] >= 4 && *(short*)(u + 0x72 + i * 2) >= 0)
+            owner_0C->Vt_78(*(short*)(u + 0x72 + i * 2), -*(float*)(u + 0x78 + i * 4), 0);
+    }
+    if (field_4C == 4) {
+        owner_0C->Vt_78(4, -field_44, 0);
+        ((Vt52DA70*)this)->Set_88(-1, 0);
+    }
 }
 
 // 0x52DB00 — vtable +0x380: notify the owner of the three attribute ids.

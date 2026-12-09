@@ -158,21 +158,8 @@ Sc403EF0* Sc403EF0::Init_403EF0(int a1, int a2, int a3, int a4, int a5)
 extern void __stdcall sub_4098D0(void* a1);
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // 0x403F50 — clear six sub-fields then the +0x51 byte.
-class Sc403F50 {
-public:
-    char pad_00[0x40];
-    int field_40;                 // +0x40
-    char field_44;                // +0x44
-    char field_45;                // +0x45
-    char pad_46[2];
-    int field_48;                 // +0x48
-    int field_4c;                 // +0x4C
-    char field_50;                // +0x50
-    char field_51;                // +0x51
-    void M_403F50(void* a1);
-};
 MATCH_FUNC(0x403F50)
-void Sc403F50::M_403F50(void* a1)
+void C_vt61C8E4::M_403F50(void* a1)
 {
     sub_4098D0(a1);
     sub_4BEBD0((int)a1, &this->field_40, 4);

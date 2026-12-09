@@ -47,6 +47,20 @@ void C_vt61D384::MoveToFront_40B370(C_vt61D380* n)
     }
 }
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td40bce0 {
+public:
+    void Other_40bce0();
+};
+MATCH_FUNC(0x40B7B0)
+C_vt61D384* C_vt61D384::D_40B7B0(int flags)
+{
+    ((Td40bce0*)this)->Other_40bce0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // New map size and origin shift: move every planned building by (dx, dy, dz)
 // and drop the ones whose footprint leaves the map; bad sizes clear the list.
 MATCH_FUNC(0x40C530)

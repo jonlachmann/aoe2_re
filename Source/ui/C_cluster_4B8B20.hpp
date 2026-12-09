@@ -38,6 +38,7 @@ public:
     void M_4B8C10(int a1, int a2);
     void M_4B8A80();              // unresolved callee at 0x4B8A80
     void M_4B8B20(int a1);
+    void Set_4B8C70(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
 };
 
 // 0x4B8C30 view (body in ui/C_cluster_4B8B20.cpp; also called from ui/C_pnl_lst.cpp).

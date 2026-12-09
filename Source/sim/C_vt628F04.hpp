@@ -32,9 +32,22 @@ public:
     virtual void Vt_22();
     virtual void Vat_5C(int v);
 
-    char pad_04[0x10 - 0x04];
+    short type_04;                // +4
+    char pad_6[0xa];
     int field_10;                 // +0x10
+    char pad_14[0xc];
+    int field_20;                 // +0x20
+    int field_24;                 // +0x24
+    int field_28;                 // +0x28
+    char pad_2c[0x4];
+    int field_30;                 // +0x30
+    char pad_34[0xc];
+    char byte_40;                 // +0x40
+    char pad_41[0x3];
+    int field_44;                 // +0x44
 
     void M_548840(unsigned char v);
     C_vt628F04* D_548620(int flags);   // 0x548620 scalar deleting dtor
+    void M_548810(int a1);
+    C_vt628F04* Init_5486D0(int a1, int a2, int a3, int a4, int a5);
 };

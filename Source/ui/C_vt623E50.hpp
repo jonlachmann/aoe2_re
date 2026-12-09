@@ -14,6 +14,8 @@ public:
     int field_c;                  // +0x0C
     char* field_10;               // +0x10 owned string
 
+    C_vt623E50* Init_4CD260(class S4CGetBulk* src);
+    C_vt623E50* Load_4CD320(int fd);
     int M_4CD410();
     void M_4CD3E0();              // vptr reset + +0x10 release
     void Copy_4CD430(void* writer);

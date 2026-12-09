@@ -1,17 +1,12 @@
+#include "sim/C_vt628448.hpp"
 #include "C_vt6280B4.hpp"
 
 
 // 0x53CC60 — three-argument constructor wrapper with type word 0x6B.
 #include "app/Tc4095A0.hpp"
 extern char g_vt_6280B4;
-class Sc53CC60 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc53CC60* Init_53CC60(int a1, int a2);
-};
 MATCH_FUNC(0x53CC60)
-Sc53CC60* Sc53CC60::Init_53CC60(int a1, int a2)
+C_vt6280B4* C_vt6280B4::Init_53CC60(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6280B4;
@@ -79,12 +74,8 @@ class T4098D0 {
 public:
     void Other_4098D0(int a1);
 };
-class S53CD40 {
-public:
-    void M_53CD40(int a1);
-};
 MATCH_FUNC(0x53CD40)
-void S53CD40::M_53CD40(int a1)
+void C_vt628448::M_53CD40(int a1)
 {
     ((T4098D0*)this)->Other_4098D0(a1);
 }

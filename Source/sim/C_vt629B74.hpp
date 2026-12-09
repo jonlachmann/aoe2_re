@@ -70,4 +70,5 @@ public:
     int Load_56F3B0();
     void Refresh_56F470(int arg);
     C_vt629B74* D_56E010(int flags);   // 0x56E010 scalar deleting dtor (slot 0)
+    char* Get_56F2D0();
 };

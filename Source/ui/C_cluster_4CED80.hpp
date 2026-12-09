@@ -18,6 +18,11 @@ public:
     int M_5C21A0();               // 0x5C21A0
     int Set_5C1410(int value);
     int Get_5C1A00(int a2);
+    char* Ref_4CED60(int index);
+    int Get_4CED70(int index);
+    void M_4CEDE0();
+    int CountActive_4CF690();
+    int CountType1_4CF6C0();
 };
 
 // 0x4CEDA0 indexed getter (body in ui/C_cluster_4CED80.cpp).

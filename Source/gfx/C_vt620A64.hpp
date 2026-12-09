@@ -21,7 +21,7 @@ struct TUGNode {
     int type_00;                  // +0x00 (0x2712 = re-lay the formation)
     int field_04;                 // +0x04
     int arg_08;                   // +0x08
-    char pad_0c[0x18 - 0x0c];
+    Three46 pos_0c;               // +0x0C
     unsigned time_18;             // +0x18 world time it fires
     TUGNode* next_1c;             // +0x1C
     TUGNode* prev_20;             // +0x20
@@ -209,6 +209,7 @@ public:
     int M_46E890();
     int M_46F770(int id);
     void M_46FB80();
+    int AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned time);
     void SetFormation_46FDE0(TFormSaved* L);
     void M_48A010(int a);
     void RandTimer_472820();

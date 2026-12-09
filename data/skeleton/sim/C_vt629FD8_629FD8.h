@@ -9,7 +9,7 @@
 
 class C_vt629FD8 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_587A00 [matched] — Source/sim/C_cluster_585FF0.cpp
+    virtual void slot_000();  // slot +0x000: sub_587A00 [matched] — Source/sim/C_vt62A8D8.cpp
     virtual void slot_001();  // slot +0x004: sub_412080 [lifted]
     virtual void slot_002();  // slot +0x008: sub_412530 [lifted]
     virtual void slot_003();  // slot +0x00C: sub_412BC0 [matched] — Source/app/C_vt61D890.cpp
@@ -25,8 +25,8 @@ public:
     virtual void slot_013();  // slot +0x034: sub_414CA0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_014();  // slot +0x038: sub_414D30 [wip] — Source/app/C_vt61D890.cpp
     virtual void slot_015();  // slot +0x03C: sub_414F00 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_016();  // slot +0x040: sub_415160 [lifted]
-    virtual void slot_017();  // slot +0x044: sub_4153F0 [lifted]
+    virtual void slot_016();  // slot +0x040: sub_415160 [wip] — Source/app/C_vt61D890.cpp
+    virtual void slot_017();  // slot +0x044: sub_4153F0 [wip] — Source/app/C_vt61D890.cpp
     virtual void slot_018();  // slot +0x048: sub_4197C0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_019();  // slot +0x04C: sub_5849E0 [matched] — Source/sim/C_vt629FD8.cpp
     virtual void slot_020();  // slot +0x050: sub_584A60 [matched] — Source/sim/C_vt629FD8.cpp

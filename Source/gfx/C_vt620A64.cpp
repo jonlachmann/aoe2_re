@@ -211,12 +211,6 @@ public:
 };
 
 class TUGOrder;
-class Td488350 {
-public:
-    char pad_00[0xa8];
-    TUGOrder* a8;                 // +0xA8
-    void Other_488350();
-};
 extern int __cdecl rand_5FCA45();
 
 // --- 0x470DA0..0x4727D0: unit-group order helpers (batch 25) ---
@@ -852,6 +846,60 @@ void C_vt620A64::M_46FB80()
         sub_5F90B0(n);
         n = next;
     }
+}
+
+// 0x46FC10 — queue a timed event: allocate a 0x24-byte node (inline ctor:
+// zero position, -1 type/arg, self-linked), fill it and append it before the
+// +0x370 sentinel; 0 when out of memory.
+// WIP: only the two -1 ctor stores (+4, +0) are scheduled after the first param
+// load in ours (original: right after the member ctor's zeros). Tried chained
+// assignment, ctor statement orders, param store order.
+#include <stddef.h>
+// local view kept: the node's inline ctor (with a zeroing position member
+// ctor) must be a real C++ ctor so VC6 keeps its duplicate stores.
+struct TUGPos_46FC10 {
+    int a, b, c;
+    TUGPos_46FC10() { a = 0; b = 0; c = 0; }
+};
+struct TUGNodeNew_46FC10 {
+    int type_00;
+    int field_04;
+    int arg_08;
+    TUGPos_46FC10 pos_0c;
+    unsigned time_18;
+    TUGNode* next_1c;
+    TUGNode* prev_20;
+    TUGNodeNew_46FC10()
+    {
+        type_00 = field_04 = -1;
+        arg_08 = 0;
+        pos_0c.a = 0;
+        pos_0c.b = 0;
+        pos_0c.c = 0;
+        time_18 = 0;
+        next_1c = (TUGNode*)this;
+        prev_20 = (TUGNode*)this;
+    }
+    static void* operator new(size_t size) { return sub_5F8F60((int)size); }
+};
+
+WIP_FUNC(0x46FC10)
+int C_vt620A64::AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned time)
+{
+    TUGNode* n = (TUGNode*)new TUGNodeNew_46FC10;
+    if (n == 0)
+        return 0;
+    n->type_00 = type;
+    n->field_04 = a2;
+    n->arg_08 = a3;
+    n->pos_0c = *pos;
+    n->time_18 = time;
+    n->next_1c = &list_370;
+    n->prev_20 = list_370.prev_20;
+    list_370.prev_20->next_1c = n;
+    list_370.prev_20 = n;
+    count_394++;
+    return 1;
 }
 
 // 0x470D00 — for every live member: unit slots +0xB0 and +0x258, then reset
@@ -1548,7 +1596,7 @@ public:
 MATCH_FUNC(0x488330)
 C_vt6218FC* C_vt6218FC::D_488330(int flags)
 {
-    ((Td488350*)this)->Other_488350();
+    ((C_vt6218FC*)this)->Other_488350();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -1556,7 +1604,7 @@ C_vt6218FC* C_vt6218FC::D_488330(int flags)
 
 // 0x488350 — vtable-0x6218FC destructor body: delete the +0xA8 order list.
 MATCH_FUNC(0x488350)
-void Td488350::Other_488350()
+void C_vt6218FC::Other_488350()
 {
     TUGOrder* p = a8;
     *(int*)this = 0x6218fc;

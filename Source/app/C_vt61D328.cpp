@@ -322,17 +322,9 @@ public:
     char pad_74[0xb0 - 0x74];
     int field_b0;                 // +0xB0
 };
-class T40B1A0 {
-public:
-    char pad_00[0x160];
-    N40B1A0* tail_160;            // +0x160 (+0xF0 sentinel's prev)
-    char pad_164[0x1a4 - 0x164];
-    int count_1a4;                // +0x1A4
-    int Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int a5, int a6);
-};
 extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 MATCH_FUNC(0x40B1A0)
-int T40B1A0::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int a5, int a6)
+int C_vt61D328::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int a5, int a6)
 {
     char name[64];
     float w, h;
@@ -450,7 +442,7 @@ N40B3B0* T40B3B0::Find_40B480(int id)
     return 0;
 }
 
-// 0x40B4C0 — free the +0x00 block and clear the four fields.
+// local view kept: not the C_vt61D328 object (separate record; owner class unknown)
 struct A40B4C0 {
     void* p_00;                   // +0x00
     int a_04;                     // +0x04
@@ -458,6 +450,7 @@ struct A40B4C0 {
     int c_0c;                     // +0x0C
     void Free_40B4C0();
 };
+// 0x40B4C0 — free the +0x00 block and clear the four fields.
 MATCH_FUNC(0x40B4C0)
 void A40B4C0::Free_40B4C0()
 {

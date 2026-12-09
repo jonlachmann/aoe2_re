@@ -29,7 +29,7 @@ public:
     virtual void slot_016();  // slot +0x040: sub_4A0BE0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_017();  // slot +0x044: sub_4A0C90 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_018();  // slot +0x048: sub_4A0CD0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_019();  // slot +0x04C: sub_4D64B0 [lifted]
+    virtual void slot_019();  // slot +0x04C: sub_4D64B0 [matched] — Source/ui/C_vt624614.cpp
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_021();  // slot +0x054: sub_4B9BA0 [matched] — Source/ui/C_vt622F54.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/C_TRIBE_Screen_Options.cpp

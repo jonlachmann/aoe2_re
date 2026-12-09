@@ -16,14 +16,6 @@ extern void __stdcall sub_409600(int a1, int a2);
 
 // 0x544D80 — two-argument constructor wrapper, field +0x40.
 extern char g_vt_628998f;
-class Sc544D80 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x3a];
-    int field_40;                 // +0x40
-    Sc544D80* Init_544D80(int a1, int a2);
-};
 // 0x544CF0 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628998, code 0x7B, then the 4-byte field +0x40.
 #ifndef MATCHED_NATIVE
@@ -60,7 +52,7 @@ C_vt628998* C_vt628998::D_544D60(int flags)
     return this;
 }
 MATCH_FUNC(0x544D80)
-Sc544D80* Sc544D80::Init_544D80(int a1, int a2)
+C_vt628998* C_vt628998::Init_544D80(int a1, int a2)
 {
     sub_409600(a1, 1);
     *(void**)this = &g_vt_628998f;

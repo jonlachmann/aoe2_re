@@ -355,4 +355,6 @@ public:
     int Sound_52BFB0(int a, int b, int c, int d, int f, int g);
     void Push_52C080(int v);
     C_vt627094* D_526900(int flags);   // 0x526900 scalar deleting dtor
+    int Get_529B60(__int16 a2);
+    int M_529B40(int v);           // 0x529B40 object id -> pointer (world +0x8C table)
 };

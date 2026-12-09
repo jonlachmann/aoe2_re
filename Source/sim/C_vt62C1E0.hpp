@@ -204,6 +204,7 @@ public:
     void M_41F630(short player);  // base: set the current player
     void M_5B2D00(short player);  // slot +0x14: switch the viewed player
     C_vt62C1E0* D_5B1170(int flags);   // 0x5B1170 scalar deleting dtor
+    C_vt62C1E0* Other_5BD400();
 };
 
 // The game/application object (0x6645C4).

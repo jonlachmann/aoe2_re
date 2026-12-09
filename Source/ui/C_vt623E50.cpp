@@ -5,6 +5,33 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BE950(void* writer, void* data, int size);
+extern void __cdecl sub_4BE920(int fd, void* data, int size);
+extern int __cdecl sub_5FD3A5(int* t);                 // time
+extern void* __cdecl sub_5F8F80(int size);             // malloc
+#include "ui/S4CGetBulk.hpp"
+
+// 0x4CD260 — constructor from a source record: +4 = 0, +8 = 2 (version),
+// +0xC = time(0), +0x10 = copy of the source's 0x4CE690 string.
+MATCH_FUNC(0x4CD260)
+C_vt623E50* C_vt623E50::Init_4CD260(S4CGetBulk* src)
+{
+    int n = 0;
+    *(int*)this = (int)ADDR(0x623e50);
+    field_4 = 0;
+    field_8 = 2;
+    field_c = sub_5FD3A5(0);
+    if (src->Get_4CE690()) {
+        n = strlen((char*)src->Get_4CE690()) + 1;
+        field_10 = (char*)sub_5F8F80(n);
+    } else {
+        field_10 = 0;
+    }
+    if (field_10) {
+        strcpy(field_10, (char*)src->Get_4CE690());
+        field_10[n - 1] = 0;
+    }
+    return this;
+}
 
 MATCH_FUNC(0x4CD300)
 C_vt623E50* C_vt623E50::D_4CD300(int flags)
@@ -12,6 +39,36 @@ C_vt623E50* C_vt623E50::D_4CD300(int flags)
     M_4CD3E0();
     if (flags & 1)
         sub_5F90B0(this);
+    return this;
+}
+
+// 0x4CD320 — load constructor: skip a dword, read +8 (version), +0xC when
+// version >= 2, then the counted +0x10 string (+4 = 1 when its allocation fails).
+MATCH_FUNC(0x4CD320)
+C_vt623E50* C_vt623E50::Load_4CD320(int fd)
+{
+    int skip;
+    int len;
+    field_4 = 0;
+    field_8 = 0;
+    field_c = 0;
+    field_10 = 0;
+    *(int*)this = (int)ADDR(0x623e50);
+    sub_4BE920(fd, &skip, 4);
+    sub_4BE920(fd, &field_8, 4);
+    if (field_8 >= 2)
+        sub_4BE920(fd, &field_c, 4);
+    sub_4BE920(fd, &len, 4);
+    if (len > 0) {
+        field_10 = (char*)sub_5F8F80(len);
+        if (!field_10) {
+            field_4 = 1;
+            return this;
+        }
+        sub_4BE920(fd, field_10, len);
+        return this;
+    }
+    field_10 = 0;
     return this;
 }
 

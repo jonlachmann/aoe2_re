@@ -62,3 +62,75 @@ C_vt624CD0_4E95D0::~C_vt624CD0_4E95D0()
     }
 }
 #endif
+
+// 0x4E96A0 — slot +0xC4 child notify: cancel returns to the main menu (last
+// campaign scenario, +0x80C clear) or to the campaign screen, start runs the
+// scenario (0x4E98A0), quit leaves through 0x41F5F0, and a scenario button
+// (id 0x65..0x6C) selects that scenario and starts it.
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_cluster_49F630.hpp"
+class T4E96A0Menu {              // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
+public:
+    T4E96A0Menu();
+    char pad_00[0xd2c];
+};
+class T4E96A0Camp {              // local view kept: real ctor (0x4E8620) for the new-expression EH state
+public:
+    T4E96A0Camp();
+    char pad_00[0x98c];
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4E96A0)
+int C_vt624CD0::Notify_4E96A0(C_vt621F6C* who, int code, int id1, int id2)
+{
+    if (who == f_824 && code == 1) {
+        if (g_6645c4->Get_5B4560() == 8 && !f_80c) {
+            g_6645c4->M_5BC9F0(0);
+            g_6645c4->Hook_421E60();
+            new T4E96A0Menu();
+            g_66EA48.M_49F770("Main Menu", 0);
+        } else {
+            g_6645c4->Hook_421E60();
+            new T4E96A0Camp();
+            g_66EA48.M_49F770("Campaign Game Screen", 0);
+        }
+        g_66EA48.M_49F960("Game Mission Dialog");
+        return 1;
+    }
+    if (who == f_820 && code == 1) {
+        M_4E98A0();
+        return 1;
+    }
+    if (who == f_868 && code == 1) {
+        g_6645c4->M_5BC9F0(0);
+        g_6645c4->M_41F5F0();
+        return 1;
+    }
+    if (who && (code == 1 || code == 7) && (unsigned)id1 >= 0x65 && (unsigned)id1 <= 0x6c) {
+        int idx = id1 - 0x65;
+        g_6645c4->SetInt_5B4530(1);
+        g_6645c4->SetByte_5B4570((unsigned char)(idx + 1));
+        scen_7e4 = idx + 1;
+        M_4E98A0();
+        return 1;
+    }
+    return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
+}
+#endif
+
+// 0x4E9BD0 — reset the child panel pointers and the two button tables.
+MATCH_FUNC(0x4E9BD0)
+void C_vt624CD0::Init_4E9BD0()
+{
+    f_810 = 0;
+    f_820 = 0;
+    f_824 = 0;
+    f_868 = 0;
+    f_808 = 0;
+    f_870 = 0;
+    for (int i = 0; i < 8; i++) {
+        f_828[i] = 0;
+        f_848[i] = 0;
+    }
+    scen_7e4 = 0;
+}

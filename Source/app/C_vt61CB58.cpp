@@ -2,6 +2,7 @@
 // 0x4095A0/0x409600 action in app/S409600). This TU carries the two-argument
 // ctor 0x4062D0 and the type-0x15 load ctor 0x406230 (BActApp view), both
 // moved out of app/free_app.cpp.
+#include "app/C_vt61CB58.hpp"
 #include "Function.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -136,41 +137,29 @@ struct D406380 {
     char pad_20[0x30 - 0x20];
     short field_30;               // +0x30
 };
-class A406380 {
-public:
-    char pad_00[8];
-    U406380* unit_08;             // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[0x2c - 0xd];
-    float field_2c;               // +0x2C
-    D406380* field_30;            // +0x30
-    char pad_34[0x40 - 0x34];
-    float field_40;               // +0x40
-    char Update_406380();
-};
 MATCH_FUNC(0x406380)
-char A406380::Update_406380()
+char C_vt61CB58::Update_406380()
 {
-    switch (state_0c) {
+    switch ((*(unsigned char*)&field_0c)) {
     case 1:
         return 1;
     case 6:
-        if (field_2c <= 0.0 && field_40 > 0.0) {
-            if (unit_08->field_44 > 0.0)
+        if ((*(float*)&field_2c) <= 0.0 && (*(float*)&field_40) > 0.0) {
+            if ((*(U406380 **)&field_08)->field_44 > 0.0)
                 break;
-            unit_08->V_74();
+            (*(U406380 **)&field_08)->V_74();
             return 0;
         }
         {
-            U406380* u = unit_08;
-            D406380* d = field_30;
+            U406380* u = (*(U406380 **)&field_08);
+            D406380* d = (*(D406380 **)&field_30);
             float rate = u->owner_0c->field_8c->rate_a8 * u->master_08->field_104 * d->field_1c;
             float before = u->field_44;
             if (d->field_30 != 0)
                 u->owner_0c->V_78(d->field_14, rate, 0);
             else
                 u->V_8C(rate, 1, 1);
-            field_2c -= unit_08->field_44 - before;
+            (*(float*)&field_2c) -= (*(U406380 **)&field_08)->field_44 - before;
         }
         break;
     }

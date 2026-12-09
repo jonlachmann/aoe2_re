@@ -10,6 +10,7 @@
 extern float g_6611fc;                     // data file version
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
+extern void __cdecl sub_5F90B0(void* p);
 
 struct C_cluster_58F260_Rec {
     char* name_0;                 // +0x00
@@ -52,7 +53,10 @@ public:
     char pad_6[2];
     C_cluster_58F260_Owner* owner_8;         // +0x08
     C_cluster_58F260* Load_58F260(int fd, C_cluster_58F260_Owner* owner);
+    C_cluster_58F260* LoadText_58F65D(char* path);
+    void Free_58FA2F();
     bool Forward_58FAA3(short i, int a);
+    void Save_58FB0F(int fd);
     // Record accessors read by the tech-tree wrappers 0x591AD5/0x591B0E/
     // 0x591B47/0x591B80 (valid indexes include i == count_4).
     int M_58FE5A(short i);          // +0x38 dword

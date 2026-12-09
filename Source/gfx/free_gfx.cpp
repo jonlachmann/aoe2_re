@@ -293,9 +293,87 @@ void M_440750()
 {
 }
 
+
+// 0x446C30 — remap n pixel bytes in place through a 256-byte table.
+MATCH_FUNC(0x446C30)
+void __cdecl Remap_446C30(unsigned char* p, unsigned int n, unsigned char* table)
+{
+    for (; n > 0; n--)
+    {
+        *p = table[*p];
+        p++;
+    }
+}
+
+// 0x446C60 — remap n bytes of packed 4-bit pixels (both nibbles) in place.
+MATCH_FUNC(0x446C60)
+void __cdecl Remap4_446C60(unsigned char* p, unsigned int n, unsigned char* table)
+{
+    for (; n > 0; n--)
+    {
+        unsigned int c = *p;
+        *p = (unsigned char)((table[c >> 4] << 4) | table[c & 0xf]);
+        p++;
+    }
+}
+
+// 0x446CA0 — remap an RLE pixel stream in place: (count, colour) pairs get
+// the colour remapped; escape 0 then 0 = end of line, 1 = end, 2 = skip two
+// bytes, n = n literal bytes (padded to even).
+MATCH_FUNC(0x446CA0)
+void __cdecl RemapRle_446CA0(unsigned char* src, int unused, unsigned char* table)
+{
+    unsigned char* p = src;
+    for (;;)
+    {
+        unsigned char c = *p;
+        unsigned char n = p[1];
+        p++;
+        if (c == 0)
+        {
+            p++;
+            switch (n)
+            {
+            case 0:
+                break;
+            case 1:
+                return;
+            case 2:
+                p += 2;
+                break;
+            default:
+                if (n > 0)
+                {
+                    unsigned int i = n;
+                    do
+                    {
+                        *p = table[*p];
+                        p++;
+                    } while (--i);
+                }
+                if (n & 1)
+                    p++;
+                break;
+            }
+        }
+        else
+            *p++ = table[n];
+    }
+}
+
 MATCH_FUNC(0x446D10)
 void M_446D10()
 {
+}
+
+// 0x446D20 — copy n bytes backwards (overlap-safe memmove to higher addresses).
+MATCH_FUNC(0x446D20)
+void __cdecl CopyBack_446D20(char* dst, char* src, int n)
+{
+    char* d = dst + n - 1;
+    char* s = src + n - 1;
+    while (n--)
+        *d-- = *s--;
 }
 
 // 0x446E70 — release a GlobalAlloc'd block from its locked pointer.
@@ -600,31 +678,7 @@ void S45AEF0::M_45AEF0(int a, int b, int c)
 
 // Scalar deleting destructor wrappers.
 
-class Td45a5e0 {
-public:
-    void Other_45a5e0();
-};
-MATCH_FUNC(0x45A5C0)
-C_TribePopUpHelp* C_TribePopUpHelp::D_45A5C0(int flags)
-{
-    ((Td45a5e0*)this)->Other_45a5e0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
-class Td41a150 {
-public:
-    void Other_41a150();
-};
-MATCH_FUNC(0x45D0F0)
-C_vt61DA40* C_vt61DA40::D_45D0F0(int flags)
-{
-    ((Td41a150*)this)->Other_41a150();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x45B520 — conditional one-argument thiscall on the field at +0x188.
 #include "ui/Tc4BD7A0.hpp"

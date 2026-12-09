@@ -155,13 +155,8 @@ C_vt624100_4D3E70::~C_vt624100_4D3E70()
 
 // 0x4D3F00 — slot +0x4C (idle): make sure the app is active, then the
 // panel base tick 0x4A1160.
-class S4D3F00 {
-public:
-    int M_4A1160();
-    int M_4D3F00();
-};
 MATCH_FUNC(0x4D3F00)
-int S4D3F00::M_4D3F00()
+int C_vt624100::M_4D3F00()
 {
     if (!g_6645c4->field_200)
         g_6645c4->Hook_421EC0();
@@ -170,15 +165,8 @@ int S4D3F00::M_4D3F00()
 
 // 0x4D3F30 — slot +0xC4 (child notify): the continue button returns to the
 // achievements screen and drops this one.
-class S4D3F30 {
-public:
-    int M_4A6360(void* who, int code, int a3, int a4);
-    int M_4D3F30(void* who, int code, int a3, int a4);
-    char pad_00[0x7f0];
-    void* field_7f0;              // +0x7F0 continue button
-};
 MATCH_FUNC(0x4D3F30)
-int S4D3F30::M_4D3F30(void* who, int code, int a3, int a4)
+int C_vt624100::M_4D3F30(void* who, int code, int a3, int a4)
 {
     if (code == 1 && who == field_7f0)
     {

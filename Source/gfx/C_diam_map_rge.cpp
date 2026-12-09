@@ -141,6 +141,38 @@ C_diam_map_rge* C_diam_map_rge::Delete_443A50(int flags)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x443A70 — destructor body: release the offscreen image (0x444210), free
+// the line and span tables, then the panel base dtor 0x4A03B0.
+// local view kept: an EH dtor needs a real base class with the 0x4A03B0 dtor.
+class B443A70_4A03B0 {
+public:
+    virtual void vslot_00();
+    ~B443A70_4A03B0();            // 0x4A03B0
+    char pad_04[0x12c - 4];
+};
+class C_diam_map_rge_443A70 : public B443A70_4A03B0 {
+public:
+    void* spans_12c;
+    void* lines_130;
+    virtual void vslot_00();
+    ~C_diam_map_rge_443A70();
+};
+MATCH_FUNC(0x443A70)
+C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
+{
+    ((C_diam_map_rge*)this)->ReleaseArea_444210();
+    if (lines_130) {
+        free_5F90B0(lines_130);
+        lines_130 = 0;
+    }
+    if (spans_12c) {
+        free_5F90B0(spans_12c);
+        spans_12c = 0;
+    }
+}
+#endif
+
 // 0x443B50 — build the per-row span table from the diamond mask bitmap
 // (each row's first run of 0xFF pixels), then re-lay the lines for the world.
 MATCH_FUNC(0x443B50)
@@ -321,6 +353,17 @@ void C_diam_map_rge::SetRedraw_4441E0(int v)
     Hook_4A08C0(v);
     if (v == 2)
         full_108 = 1;
+}
+
+// 0x444210 — release the offscreen image when this map created it.
+MATCH_FUNC(0x444210)
+void C_diam_map_rge::ReleaseArea_444210()
+{
+    if (area_16c && restored_168) {
+        delete (TDrawArea*)area_16c;
+        area_16c = 0;
+        restored_168 = 0;
+    }
 }
 
 // 0x444260 — create the offscreen image (or resize the existing one).

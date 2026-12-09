@@ -8,25 +8,23 @@ extern float g_61c584;
 // 0x4778C0 — vtable +0x1C: ask the arg's +0x8C service for a placement object
 // when +0xB0 is set; if found, run its +4 slot with (this, arg, a2..a4) and
 // return it. Otherwise allocate a 0x12C-byte object and construct it.
-struct S4778C0Arg {
-    char pad_00[0x8c];
-    class T5EA880* field_8c;      // +0x8C
-};
-class T5EA880 {
-public:
-    void* M_5EA880(char type);
-};
-class T4778C0Ret {
-public:
-    virtual void v00();
-    virtual void V_4(C_vt621110* owner, S4778C0Arg* arg, int a2, int a3, int a4); // +0x04
-};
+// (S4778C0Arg / T5EA880 / T4778C0Ret: ui/C_vt621110.hpp)
 class SNew4778C0 {
 public:
     SNew4778C0(C_vt621110* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x12c - 4];
 };
+
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x4772D0)
+C_vt621110* C_vt621110::D_4772D0(int flags)
+{
+    M_4778B0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
 
 MATCH_FUNC(0x4778C0)
 void* C_vt621110::Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)

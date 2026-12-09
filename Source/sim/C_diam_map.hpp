@@ -6,6 +6,9 @@
 
 #include "Function.hpp"
 
+class C_vt61E8A0;   // game/C_vt61E8A0.hpp (world +0x68 command issuer)
+struct DmWorld;
+
 class T443A70 {
 public:
     void Init_443A70();
@@ -37,6 +40,11 @@ public:
     int count_04;
     int M_49AEB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 };
+
+// Action object returned by a unit's 0x52BDA0 getter.
+class DmAct { public: int Get_412BD0(); };
+// Record returned by the world's 0x5EB0F0 lookup.
+struct DmGroup { char pad_00[0x33c]; int kind_33c; };
 
 class DmObj {
 public:
@@ -130,7 +138,7 @@ public:
     virtual void v15c();
     virtual void v160();
     virtual char V164();
-    char pad_04[8 - 4];
+    int id_04;                    // +0x04
     DmMaster* master_08;          // +0x08
     DmPlayer* owner_0c;    // +0x0C
     char pad_10[0x1c - 0x10];
@@ -142,11 +150,14 @@ public:
     char pad_37[0x38 - 0x37];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0x48 - 0x40];
+    float z_40;                   // +0x40
+    char pad_44[0x48 - 0x44];
     unsigned char hidden_48;      // +0x48
     char pad_49[0x4e - 0x49];
     unsigned char kind_4e;        // +0x4E (0x19 = player-tinted marker)
-    char pad_4f[0xc0 - 0x4f];
+    char pad_4f[0x78 - 0x4f];
+    int group_78;                 // +0x78 group id (-1 = none)
+    char pad_7c[0xc0 - 0x7c];
     int vis_mask_c0;              // +0xC0
     unsigned char kind_c4;        // +0xC4
     unsigned char color_c5;       // +0xC5
@@ -158,6 +169,7 @@ public:
     float ty_204;                 // +0x204
     char pad_208[0x218 - 0x208];
     float f218;                   // +0x218
+    DmAct* Act_52BDA0();
 };
 
 struct DmList {
@@ -191,7 +203,8 @@ public:
     DmList* list_80;              // +0x80
     char pad_84[0x88 - 0x84];
     int fog_88;                   // +0x88 (0 = everything visible)
-    char pad_8c[0x9c - 0x8c];
+    DmWorld* world_8c;            // +0x8C
+    char pad_90[0x9c - 0x90];
     int team_9c;                  // +0x9C
     char pad_a0[0xfc - 0xa0];
     int diplomacy_fc[9];          // +0xFC per player id
@@ -210,15 +223,19 @@ struct DmWorld {
     short num_players_48;         // +0x48
     char pad_4a[0x4c - 0x4a];
     DmPlayer** players_4c;        // +0x4C
-    char pad_50[0x94 - 0x50];
+    char pad_50[0x68 - 0x50];
+    C_vt61E8A0* cmd_68;           // +0x68 command issuer (0x43E480 targets)
+    char pad_6c[0x94 - 0x6c];
     short cur_player_94;          // +0x94
     char pad_96[0x28a - 0x96];
     unsigned char b28a;           // +0x28A
+    struct DmGroup* Find_5EB0F0(int id);
 };
 
 class DmArea {
 public:
     void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
+    void Line_4611D0(int x0, int y0, int x1, int y1, unsigned char color);
     int Lock_45FD90(const char* who, int flags);
     void Unlock_45FE10(const char* who);
     void SetPixel_460F20(int x, int y, unsigned char color);
@@ -319,7 +336,11 @@ public:
     unsigned char b_18d;          // +0x18D
     unsigned char b_18e;          // +0x18E
     unsigned char b_18f;          // +0x18F
-    char pad_190[0x1ac - 0x190];
+    char pad_190[0x194 - 0x190];
+    float ping_x_194;             // +0x194 last ping
+    float ping_y_198;             // +0x198
+    int ping_19c;                 // +0x19C
+    char pad_1a0[0x1ac - 0x1a0];
     int f_1ac;                    // +0x1AC
     int ping_on_1b0[5];           // +0x1B0 map pings (flare/attack signals)
     int pad_1c4[5];
@@ -335,7 +356,9 @@ public:
     void DrawPings_5C3420();
     void Mark_5C40B0(short x, short y, unsigned char color, short shape, DmObj* obj);
     void M_5C3200();
-    void M_5C41F0(int x, int y, int color, int size);
+    void AddPing_5C3260(DmObj* obj, int notify);
+    void JumpPing_5C3660();
+    void M_5C41F0(short x, short y, int color, short size);
     void DrawTile_5C42D0(short x, short y, int direct, unsigned char color);
     void M_5C47E0(DmObj* obj, unsigned char color, int c2, int c3);
     void DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag);
@@ -346,4 +369,6 @@ public:
     int LeftDown_5C4B20(int a1, int a2, int a3, int a4);
     int RightDown_5C4B90(int a1, int a2, int a3, int a4);
     C_diam_map* D_5DE830(int flags);   // 0x5DE830 scalar deleting dtor (slot 0)
+    void Draw_444370();
+    void Draw_5DED00();
 };

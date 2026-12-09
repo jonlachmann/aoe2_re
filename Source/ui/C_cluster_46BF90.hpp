@@ -11,4 +11,5 @@ public:
     float* values;                // 0x3A0
 
     int FillPositiveInf_472A70();
+    void Save_472930();
 };

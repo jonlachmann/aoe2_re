@@ -68,4 +68,5 @@ public:
     void Draw_5A6B60();
     int HandleIdle_5A6F90();
     C_tpnl_inv* D_5A6A80(int flags);   // 0x5A6A80 scalar deleting dtor (slot 0)
+    void M_5A6AA0(int a1, int a2);
 };

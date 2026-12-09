@@ -3,14 +3,8 @@
 #include "app/Tc4095A0.hpp"
 // 0x540750 — three-argument constructor wrapper with type word 0x85.
 extern char g_vt_628448;
-class Sc540750 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc540750* Init_540750(int a1, int a2);
-};
 MATCH_FUNC(0x540750)
-Sc540750* Sc540750::Init_540750(int a1, int a2)
+C_vt628448* C_vt628448::Init_540750(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628448;

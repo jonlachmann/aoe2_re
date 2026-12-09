@@ -21,4 +21,8 @@ public:
     void Other_4A5C10(int a1);
     void M_4B9BB0(int a1);
     C_vt622F54* D_4B9B10(int flags);   // 0x4B9B10 scalar deleting dtor (slot 0)
+    C_vt622F54* Init_4B9B30(int a1);
+    void M_4B9B50();
+    int M_4B9B60(int a1, int a2, int a3, int a4);
+    int M_4B9BA0();
 };

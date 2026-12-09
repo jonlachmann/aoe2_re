@@ -2663,6 +2663,28 @@ int C_vt62D238::DeleteEffect_5EB210(int id)
     return 0;
 }
 
+// 0x5EB290 — the group (+0x78) shared by every existing object in ids[n];
+// -1 when one has none or they differ.
+MATCH_FUNC(0x5EB290)
+int C_vt62D238::CommonGroup_5EB290(int* ids, int n)
+{
+    if (!ids || n <= 0)
+        return -1;
+    int g = -1;
+    for (int i = 0; i < n; i++) {
+        C_vt61CE24* o = GetObject_5EA420(ids[i]);
+        if (o) {
+            if (o->field_78 == -1)
+                return -1;
+            if (i == 0)
+                g = o->field_78;
+            else if (g != o->field_78)
+                return -1;
+        }
+    }
+    return g;
+}
+
 // 0x5EB2F0 — frame time in seconds: +0xA8, or the fixed 0x64D4BC step while
 // 0x664534 is set.
 extern void* g_664534;

@@ -45,5 +45,7 @@ public:
 
     void M_540DD0(unsigned char v);
     void M_540DF0(unsigned char v);
+    char Update_540E10();
     void Reveal_540E70();
+    void Save_540D90(int file);
 };

@@ -101,6 +101,69 @@ void C_cluster_5C30C0::Reset_5D03A0()
     owner_C = 0;
 }
 
+// 0x5D03F0 — save: version 2.0f, +0x08, +0x10, every victory node (player
+// and object refs as ids, -1 = none), the totals, then every score item.
+// Only diff: the original reloads n->obj_28 after storing its id (before
+// reading ->owner->id); ours reuses eax, shifting the scratch registers after.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+WIP_FUNC(0x5D03F0)
+void C_cluster_5C30C0::Save_5D03F0(int fd)
+{
+    float ver = 2.0f;
+    sub_4BEBD0(fd, &ver, 4);
+    sub_4BEBD0(fd, &field_8, 4);
+    sub_4BEBD0(fd, &field_10, 1);
+    for (ScoreNode5C30C0* n = head_4; n; n = n->next_30) {
+        int pid;
+        int o24;
+        int o28;
+        if (n->player)
+            pid = n->player->id;
+        else
+            pid = -1;
+        if (n->obj_24)
+            o24 = n->obj_24->id_4;
+        else
+            o24 = -1;
+        if (n->obj_28) {
+            o28 = n->obj_28->id_4;
+            pid = n->obj_28->owner->id;
+        } else
+            o28 = -1;
+        sub_4BEBD0(fd, &n->type, 1);
+        sub_4BEBD0(fd, &n->obj_type, 4);
+        sub_4BEBD0(fd, &pid, 4);
+        sub_4BEBD0(fd, &n->x0, 4);
+        sub_4BEBD0(fd, &n->y0, 4);
+        sub_4BEBD0(fd, &n->x1, 4);
+        sub_4BEBD0(fd, &n->y1, 4);
+        sub_4BEBD0(fd, &n->amount_1c, 4);
+        sub_4BEBD0(fd, &n->amount_20, 4);
+        sub_4BEBD0(fd, &o24, 4);
+        sub_4BEBD0(fd, &o28, 4);
+        sub_4BEBD0(fd, &n->group_2c, 1);
+        sub_4BEBD0(fd, &n->allied_2d, 1);
+        sub_4BEBD0(fd, &n->kind_2e, 1);
+    }
+    sub_4BEBD0(fd, &field_1C, 4);
+    sub_4BEBD0(fd, &field_18, 4);
+    sub_4BEBD0(fd, &field_20, 4);
+    sub_4BEBD0(fd, &field_24, 4);
+    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)field_14; it; it = it->next_24) {
+        sub_4BEBD0(fd, &it->type, 1);
+        sub_4BEBD0(fd, &it->disabled, 1);
+        sub_4BEBD0(fd, &it->attr, 4);
+        sub_4BEBD0(fd, &it->divisor, 4);
+        sub_4BEBD0(fd, &it->points, 4);
+        sub_4BEBD0(fd, &it->value, 4);
+        sub_4BEBD0(fd, &it->tag_2, 1);
+        sub_4BEBD0(fd, &it->tag_4, 1);
+        sub_4BEBD0(fd, &it->best, 4);
+        sub_4BEBD0(fd, &it->attr2, 4);
+        sub_4BEBD0(fd, &it->best2, 4);
+    }
+}
+
 // 0x5D0620 — group the +0x04 nodes by +0x2C and settle +0x10: 1 when every
 // group holds a kind-1 node, 2 when a group without one has kind-2 nodes and
 // all its nodes are kind 2 or 3 (the kind-3 count runs across groups).
@@ -990,6 +1053,105 @@ void C_cluster_5C30C0::UpdateDiff_5D1A30(ScoreItem5C30C0* it)
         int s = it->points * n;
         if (s != it->value) {
             field_1C += s - it->value;
+            it->value = s;
+        }
+    }
+}
+
+// 0x5D1AC0 — "first to reach": once the attribute reaches the threshold
+// (+0x10) and no other player already has it, award the points (state 2);
+// another player at/over it fails the item (state 1).
+MATCH_FUNC(0x5D1AC0)
+void C_cluster_5C30C0::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
+{
+    if (!it->disabled) {
+        ScorePlayer5C30C0* o = owner_C;
+        int off = it->attr * 4;
+        int v = (int)*(float*)((char*)o->attributes + off);
+        int pts = it->points;
+        ScorePlayer5C30C0** players = o->world->players;
+        it->best = (float)v;
+        int thr = it->divisor;
+        if (v < thr)
+            return;
+        for (int i = 0; i < owner_C->world->num_players; i++) {
+            if (i != owner_C->id && (float)thr <= *(float*)((char*)players[i]->attributes + off)) {
+                it->disabled = 1;
+                return;
+            }
+        }
+        field_1C += pts - it->value;
+        it->value = pts;
+        it->disabled = 2;
+    }
+}
+
+// 0x5D1B90 / 0x5D1C80 — "most" / "least": points while the attribute is at
+// least the threshold and no other player is above (below) it; a tie keeps
+// the current value.
+// Both WIP: only the total update `field_1C += s - value` swaps ecx/edx
+// (orig delta in ecx); tried operand orders, a delta local, an inline helper, permute.py.
+WIP_FUNC(0x5D1B90)
+void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
+{
+    if (!it->disabled) {
+        int off = it->attr * 4;
+        int v = (int)*(float*)((char*)owner_C->attributes + off);
+        float f = (float)v;
+        int s = it->points;
+        it->best = f;
+        ScorePlayer5C30C0** players = owner_C->world->players;
+        if (v < it->divisor)
+            s = 0;
+        else {
+            int n = owner_C->world->num_players;
+            for (int i = 1; i < n; i++) {
+                if (i != owner_C->id) {
+                    float* q = (float*)((char*)players[i]->attributes + off);
+                    if (*q > f) {
+                        s = 0;
+                        break;
+                    }
+                    if (*q == f)
+                        s = it->value;
+                }
+            }
+        }
+        if (s != it->value) {
+            field_1C = s - it->value + field_1C;
+            it->value = s;
+        }
+    }
+}
+
+WIP_FUNC(0x5D1C80)
+void C_cluster_5C30C0::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
+{
+    if (!it->disabled) {
+        int off = it->attr * 4;
+        int v = (int)*(float*)((char*)owner_C->attributes + off);
+        float f = (float)v;
+        int s = it->points;
+        it->best = f;
+        ScorePlayer5C30C0** players = owner_C->world->players;
+        if (v < it->divisor)
+            s = 0;
+        else {
+            int n = owner_C->world->num_players;
+            for (int i = 1; i < n; i++) {
+                if (i != owner_C->id) {
+                    float* q = (float*)((char*)players[i]->attributes + off);
+                    if (*q < f) {
+                        s = 0;
+                        break;
+                    }
+                    if (*q == f)
+                        s = it->value;
+                }
+            }
+        }
+        if (s != it->value) {
+            field_1C = s - it->value + field_1C;
             it->value = s;
         }
     }

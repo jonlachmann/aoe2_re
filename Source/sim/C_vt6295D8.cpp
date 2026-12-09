@@ -46,17 +46,8 @@ void C_vt6295D8::Init_54FE50()
 // 0x54FE70 — vtable +0x3C save: base 0x40AB40, then the 600-int table at
 // +0x5C4 and the two words after it. Always 1.
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-class C_vt6295D8_54FE70 {
-public:
-    char pad_00[0x5c4];
-    int tbl_5c4[0x258];           // +0x5C4
-    int f24;                      // +0xF24
-    int f28;                      // +0xF28
-    int Base_40AB40(int file);
-    int Save_54FE70(int file);
-};
 MATCH_FUNC(0x54FE70)
-int C_vt6295D8_54FE70::Save_54FE70(int file)
+int C_vt6295D8::Save_54FE70(int file)
 {
     Base_40AB40(file);
     for (int i = 0; i < 0x258; i++)

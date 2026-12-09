@@ -8,4 +8,5 @@
 class C_vt62C470 {
 public:
     C_vt62C470* D_5C09B0(int flags);   // 0x5C09B0 scalar deleting dtor (slot 0)
+    int M_5C0A60();
 };

@@ -132,32 +132,26 @@ LOADCLS(402990, 0x40)   // type 10
 LOADCLS(405680, 0x40)   // type 13
 LOADCLS(406230, 0x44)   // type 0x15
 #undef LOADCLS
-class F4058E0 {
-public:
-    void* vtbl_00;
-    int owner_04;                 // +0x04
-    char* Make_4058E0(int fd, short type);
-};
 MATCH_FUNC(0x4058E0)
-char* F4058E0::Make_4058E0(int fd, short type)
+char* C_vt61CAB4::Make_4058E0(int fd, short type)
 {
     switch (type) {
     case 9:
-        return (char*)new L401000(fd, owner_04);
+        return (char*)new L401000(fd, (*(int*)&field_04));
     case 10:
-        return (char*)new L402990(fd, owner_04);
+        return (char*)new L402990(fd, (*(int*)&field_04));
     case 4:
-        return (char*)new L4039B0(fd, owner_04);
+        return (char*)new L4039B0(fd, (*(int*)&field_04));
     case 5:
-        return (char*)new L403CF0(fd, owner_04);
+        return (char*)new L403CF0(fd, (*(int*)&field_04));
     case 8:
-        return (char*)new L406460(fd, owner_04);
+        return (char*)new L406460(fd, (*(int*)&field_04));
     case 1:
-        return (char*)new L407360(fd, owner_04);
+        return (char*)new L407360(fd, (*(int*)&field_04));
     case 0x15:
-        return (char*)new L406230(fd, owner_04);
+        return (char*)new L406230(fd, (*(int*)&field_04));
     case 13:
-        return (char*)new L405680(fd, owner_04);
+        return (char*)new L405680(fd, (*(int*)&field_04));
     case 2:
         return 0;
     }

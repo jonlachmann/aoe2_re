@@ -1,3 +1,9 @@
+#include "gfx/C_vt6203EC.hpp"
+#include "gfx/C_vt61FB64.hpp"
+#include "gfx/C_vt61F900.hpp"
+#include "gfx/C_vt61F5B8.hpp"
+#include "gfx/C_vt61EEA0.hpp"
+#include "gfx/C_vt61EAD8.hpp"
 #include "gfx/C_TribeTechHelpScreen.hpp"
 #include "gfx/C_vt61FEAC.hpp"
 #include "gfx/C_vt61FD48.hpp"
@@ -32,181 +38,201 @@ class Td447530 {
 public:
     void Other_447530();
 };
-class Sd447510 {
-public:
-    Sd447510* D_447510(int flags);
-};
 
 class Td448960 {
 public:
     void Other_448960();
 };
-class Sd448940 {
-public:
-    Sd448940* D_448940(int flags);
-};
 
-class Td44a260 {
-public:
-    void Other_44a260();
-};
 
-class Td44b470 {
-public:
-    void Other_44b470();
-};
 
 class Td44c170 {
 public:
     void Other_44c170();
 };
-class Sd44C150 {
-public:
-    Sd44C150* D_44C150(int flags);
-};
 
-class Td44c7f0 {
-public:
-    void Other_44c7f0();
-};
 
-class Td44cf00 {
-public:
-    void Other_44cf00();
-};
-class Sd44CEE0 {
-public:
-    Sd44CEE0* D_44CEE0(int flags);
-};
 
-class Td44d3c0 {
-public:
-    void Other_44d3c0();
-};
-class Sd44D3A0 {
-public:
-    Sd44D3A0* D_44D3A0(int flags);
-};
 
-class Td44e2f0 {
-public:
-    void Other_44e2f0();
-};
 
-class Td44ef20 {
-public:
-    void Other_44ef20();
-};
 
-class Td4511a0 {
-public:
-    void Other_4511a0();
-};
 
 class Td45c8b0 {
 public:
     void Other_45c8b0();
 };
-class Sd45BDA0 {
-public:
-    Sd45BDA0* D_45BDA0(int flags);
-};
 MATCH_FUNC(0x447510)
-Sd447510* Sd447510::D_447510(int flags)
+C_vt61EAD8* C_vt61EAD8::D_447510(int flags)
 {
     ((Td447530*)this)->Other_447530();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
+#ifndef MATCHED_NATIVE
+// 0x447530 — C_vt61EAD8 destructor body: drop the fifteen child panels
+// (0x4A2120), then the screen base dtor 0x4B11A0.
+// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
+class B447530_4B11A0 {
+public:
+    virtual void vslot_00();
+    ~B447530_4B11A0();            // 0x4B11A0
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x800 - 4];
+};
+class C_vt61EAD8_447530 : public B447530_4B11A0 {
+public:
+    void* f_800[15];              // +0x800..+0x838 child panels
+    virtual void vslot_00();
+    ~C_vt61EAD8_447530();
+};
+MATCH_FUNC(0x447530)
+C_vt61EAD8_447530::~C_vt61EAD8_447530()
+{
+    Destroy_4A2120(&f_800[0]);
+    Destroy_4A2120(&f_800[1]);
+    Destroy_4A2120(&f_800[2]);
+    Destroy_4A2120(&f_800[3]);
+    Destroy_4A2120(&f_800[4]);
+    Destroy_4A2120(&f_800[5]);
+    Destroy_4A2120(&f_800[6]);
+    Destroy_4A2120(&f_800[7]);
+    Destroy_4A2120(&f_800[8]);
+    Destroy_4A2120(&f_800[11]);
+    Destroy_4A2120(&f_800[12]);
+    Destroy_4A2120(&f_800[13]);
+    Destroy_4A2120(&f_800[14]);
+    Destroy_4A2120(&f_800[9]);
+    Destroy_4A2120(&f_800[10]);
+}
+#endif
 MATCH_FUNC(0x448940)
-Sd448940* Sd448940::D_448940(int flags)
+C_vt61EEA0* C_vt61EEA0::D_448940(int flags)
 {
     ((Td448960*)this)->Other_448960();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
-MATCH_FUNC(0x44A240)
-C_vt61F084* C_vt61F084::D_44A240(int flags)
+#ifndef MATCHED_NATIVE
+// 0x448960 — C_vt61EEA0 destructor body: drop every child panel group
+// (0x4A2120), then the screen base dtor 0x4B11A0.
+// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
+class B448960_4B11A0 {
+public:
+    virtual void vslot_00();
+    ~B448960_4B11A0();            // 0x4B11A0
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x804 - 4];
+};
+class C_vt61EEA0_448960 : public B448960_4B11A0 {
+public:
+    void* f_804;
+    void* a_808[4];
+    void* a_818[3];
+    void* a_824[4];
+    void* a_834[3];
+    void* a_840[3];
+    void* f_84c;
+    void* a_850[3];
+    void* f_85c;
+    void* a_860[3];
+    void* f_86c;
+    void* a_870[5];
+    void* a_884[4];
+    void* a_894[3];
+    void* a_8a0[2];
+    void* f_8a8;
+    void* f_8ac;
+    void* a_8b0[4];
+    void* a_8c0[3];
+    void* f_8cc;
+    void* f_8d0;
+    void* f_8d4;
+    virtual void vslot_00();
+    ~C_vt61EEA0_448960();
+};
+MATCH_FUNC(0x448960)
+C_vt61EEA0_448960::~C_vt61EEA0_448960()
 {
-    ((Td44a260*)this)->Other_44a260();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
+    int i;
+    Destroy_4A2120(&f_804);
+    for (i = 0; i < 4; i++)
+        Destroy_4A2120(&a_808[i]);
+    for (i = 0; i < 3; i++)
+        Destroy_4A2120(&a_818[i]);
+    for (i = 0; i < 4; i++)
+        Destroy_4A2120(&a_824[i]);
+    for (i = 0; i < 3; i++)
+        Destroy_4A2120(&a_834[i]);
+    for (i = 0; i < 3; i++)
+        Destroy_4A2120(&a_840[i]);
+    Destroy_4A2120(&f_84c);
+    for (i = 0; i < 3; i++)
+        Destroy_4A2120(&a_850[i]);
+    Destroy_4A2120(&f_85c);
+    for (i = 0; i < 3; i++)
+        Destroy_4A2120(&a_860[i]);
+    Destroy_4A2120(&f_86c);
+    for (i = 0; i < 5; i++)
+        Destroy_4A2120(&a_870[i]);
+    for (i = 0; i < 4; i++)
+        Destroy_4A2120(&a_884[i]);
+    for (i = 0; i < 3; i++)
+        Destroy_4A2120(&a_894[i]);
+    for (i = 0; i < 2; i++)
+        Destroy_4A2120(&a_8a0[i]);
+    Destroy_4A2120(&f_8a8);
+    Destroy_4A2120(&f_8ac);
+    for (i = 0; i < 4; i++)
+        Destroy_4A2120(&a_8b0[i]);
+    for (i = 0; i < 3; i++)
+        Destroy_4A2120(&a_8c0[i]);
+    Destroy_4A2120(&f_8cc);
+    Destroy_4A2120(&f_8d0);
+    Destroy_4A2120(&f_8d4);
 }
-MATCH_FUNC(0x44B3E0)
-C_vt61F268* C_vt61F268::D_44B3E0(int flags)
-{
-    ((Td44b470*)this)->Other_44b470();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
+#endif
 MATCH_FUNC(0x44C150)
-Sd44C150* Sd44C150::D_44C150(int flags)
+C_vt61F5B8* C_vt61F5B8::D_44C150(int flags)
 {
     ((Td44c170*)this)->Other_44c170();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
-MATCH_FUNC(0x44C7D0)
-C_vt61F71C* C_vt61F71C::D_44C7D0(int flags)
+#ifndef MATCHED_NATIVE
+// 0x44C170 — C_vt61F5B8 destructor body: drop the eleven child panels at
+// +0x800 (0x4A2120), then the screen base dtor 0x4B11A0.
+// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
+class B44C170_4B11A0 {
+public:
+    virtual void vslot_00();
+    ~B44C170_4B11A0();            // 0x4B11A0
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x800 - 4];
+};
+class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
+public:
+    void* f_800[11];
+    virtual void vslot_00();
+    ~C_vt61F5B8_44C170();
+};
+MATCH_FUNC(0x44C170)
+C_vt61F5B8_44C170::~C_vt61F5B8_44C170()
 {
-    ((Td44c7f0*)this)->Other_44c7f0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
+    for (int i = 0; i < 11; i++)
+        Destroy_4A2120(&f_800[i]);
 }
-MATCH_FUNC(0x44CEE0)
-Sd44CEE0* Sd44CEE0::D_44CEE0(int flags)
-{
-    ((Td44cf00*)this)->Other_44cf00();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
+#endif
 
 MATCH_FUNC(0x44CFC0)
 void S44SetBulk::SetInt_44CFC0(int v)
 {
     *(int*)((char*)this + 0x804) = v;
 }
-MATCH_FUNC(0x44D3A0)
-Sd44D3A0* Sd44D3A0::D_44D3A0(int flags)
-{
-    ((Td44d3c0*)this)->Other_44d3c0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x44E2D0)
-C_vt61FD48* C_vt61FD48::D_44E2D0(int flags)
-{
-    ((Td44e2f0*)this)->Other_44e2f0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x44EF00)
-C_vt61FEAC* C_vt61FEAC::D_44EF00(int flags)
-{
-    ((Td44ef20*)this)->Other_44ef20();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x451180)
-C_TribeTechHelpScreen* C_TribeTechHelpScreen::D_451180(int flags)
-{
-    ((Td4511a0*)this)->Other_4511a0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 MATCH_FUNC(0x45BDA0)
-Sd45BDA0* Sd45BDA0::D_45BDA0(int flags)
+C_vt6203EC* C_vt6203EC::D_45BDA0(int flags)
 {
     ((Td45c8b0*)this)->Other_45c8b0();
     if (flags & 1)
@@ -2615,21 +2641,40 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
     }
 }
 
+// 0x504720 — refill the hotkey list from the hotkey table's group names.
+MATCH_FUNC(0x504720)
+void C_TRIBE_Screen_Options::Fill_504720()
+{
+    char buf[256];
+    ((C_pnl_lst*)field_828)->M_4BD5E0();
+    int n = field_83c->Rows_47D9F0();
+    field_81c->M_4BD5E0();
+    for (int i = 0; i < n; i++) {
+        field_83c->Name_473140(i, buf);
+        field_81c->M_4BCFB0((int)buf, (int)"", i);
+    }
+    field_834 = 0;
+}
+
+// 0x5047A0 — reload the player's hotkeys, refill the list and reselect the
+// current group.
+MATCH_FUNC(0x5047A0)
+void C_TRIBE_Screen_Options::Reload_5047A0()
+{
+    field_83c->Hook_472B20(0, 0);
+    Fill_504720();
+    M_504560(field_838);
+}
+
 // 0x5047D0 — two-argument thiscall on the pointer field at +0x83c.
 class T472CC0 {
 public:
     void Other_472CC0(int a1, int a2);
 };
-class S5047D0 {
-public:
-    char pad_00[0x83c];
-    T472CC0* field_83c;           // +0x83c
-    void M_5047D0();
-};
 MATCH_FUNC(0x5047D0)
-void S5047D0::M_5047D0()
+void C_TRIBE_Screen_Options::M_5047D0()
 {
-    this->field_83c->Other_472CC0(0, 0);
+    (*(T472CC0 **)&this->field_83c)->Other_472CC0(0, 0);
 }
 
 // 0x5047E0 — slot +0x7C (double click): the panel-base handler.
@@ -2774,3 +2819,20 @@ void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
 }
 #pragma function(strcpy)
 #endif
+
+// 0x505380 — "commandlog - <day>.<month>.<year> - <hour>.<min>" for now.
+struct T505380Tm {
+    int sec, min, hour, mday, mon, year;
+};
+extern int __cdecl sub_5FD3A5(int* t);                    // time
+extern T505380Tm* __cdecl sub_5FD245(int* t);             // localtime
+extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int d, int e);
+MATCH_FUNC(0x505380)
+void C_TRIBE_Screen_Options::LogName_505380(char* out)
+{
+    int t;
+    sub_5FD3A5(&t);
+    T505380Tm* tm = sub_5FD245(&t);
+    sub_5FCE14_5d(out, "commandlog - %d.%d.%d - %d.%d", tm->mday, tm->mon, tm->year, tm->hour,
+                  tm->min);
+}

@@ -3,6 +3,7 @@
 // body 0x4CE010), slots 2-3 0x4237A0/0x4CEDF0.
 #include "Function.hpp"
 #include "C_vt623E5C.hpp"
+#include "matched_mem.h"
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -157,3 +158,44 @@ void T623E5C_Players::Reset_4CE130()
 }
 #pragma function(memset, strcpy)
 #endif
+
+// 0x4CE010 — destructor body: delete the +0x04 helper, free the owned
+// strings (+0x1054..+0x1064 when set, +0x1050 always), destroy and free the
+// +0x19F0 object, then the six 16-entry string tables.
+MATCH_FUNC(0x4CE010)
+void C_vt623E5C::Dtor_4CE010()
+{
+    vtbl_00 = ADDR(0x623e5c);
+    if (sub_04) {
+        sub_04->Delete(1);
+        sub_04 = 0;
+    }
+    if (str_1054)
+        sub_5F90B0(str_1054);
+    if (str_1058)
+        sub_5F90B0(str_1058);
+    if (str_105c)
+        sub_5F90B0(str_105c);
+    if (str_1060)
+        sub_5F90B0(str_1060);
+    if (str_1064)
+        sub_5F90B0(str_1064);
+    sub_5F90B0(str_1050);
+    T623E5C19F0* o = obj_19f0;
+    if (o) {
+        o->Dtor_4A9CA0();
+        sub_5F90B0(o);
+        obj_19f0 = 0;
+    }
+    for (int i = 0; i < 16; i++) {
+        sub_5F90B0(str_131c[i]);
+        sub_5F90B0(str_135c[i]);
+        sub_5F90B0(str_139c[i]);
+        if (str_13ec[i])
+            sub_5F90B0(str_13ec[i]);
+        if (str_142c[i])
+            sub_5F90B0(str_142c[i]);
+        if (str_146c[i])
+            sub_5F90B0(str_146c[i]);
+    }
+}

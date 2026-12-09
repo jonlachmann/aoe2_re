@@ -1,5 +1,7 @@
 // C_vt62A70C — AI expert-family class (vtable 0x62A70C, base C_cluster_411D20).
+#include "C_vt62A70C.hpp"
 #include "C_cluster_411D20.hpp"
+#include "S62AExpert.hpp"
 
 #ifndef MATCHED_NATIVE
 class C_vt62A70C_5888D0 : public C_cluster_411D20 {
@@ -58,5 +60,56 @@ C_vt62A70C_5888D0::C_vt62A70C_5888D0(int a, int b) : C_cluster_411D20(a, b)
     f169 = 0;
     period_13c = 0x3e8;
     ResetTimer_416E60();
+}
+
+// 0x588B70 — slot +0x4C: whether this AI may target o: both players ranked
+// (o unranked only for classes 9/0xA), not classes 1/0x2A, not a flagged
+// class-0x50 type, not type 0x32, unit +0x48 >= 2; class 0xA only type 0x7E.
+MATCH_FUNC(0x588B70)
+int C_vt62A70C::CanTarget_588B70(S62AUnit* o)
+{
+    if (!o)
+        return 0;
+    S62AUnit* u = (S62AUnit*)unit_04;
+    if (!u->owner_0c->id_9c)
+        return 0;
+    short c = o->type_08->class_16;
+    if (c == 1 || c == 0x2a)
+        return 0;
+    if (!o->owner_0c->id_9c && c != 9 && c != 0xa)
+        return 0;
+    if (o->type_08->f04 == 0x50 && o->f21d)
+        return 0;
+    short id = o->type_08->id_10;
+    if (id == 0x32)
+        return 0;
+    if (u->f48 < 2)
+        return 0;
+    if (c == 0xa)
+        return id == 0x7e;
+    return 1;
+}
+
+// 0x588C40 — slot 53 (notify): 0x1F4 with no count sends 0x209 and re-arms
+// the timer (4); else 0x201 goes to every group member of another player.
+// Everything then goes to the base handler 0x417A40.
+MATCH_FUNC(0x588C40)
+int C_vt62A70C::Notify_588C40(S62ANote* n, unsigned long t)
+{
+    if (n->type_8 == 0x1f4) {
+        if (n->p2_10 <= 0) {
+            ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
+            F_419700(t);
+            return 4;
+        }
+        if (((S62AUnit*)unit_04)->list_24) {
+            for (int i = 0; i < ((S62AUnit*)unit_04)->list_24->n_4; i++) {
+                S62AUnit* m = ((S62AUnit*)unit_04)->list_24->p_0[i];
+                if (m->owner_0c != ((S62AUnit*)unit_04)->owner_0c)
+                    m->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x201, n->caller_0, 0, 0);
+            }
+        }
+    }
+    return Notify_417A40((struct S417A40Notify*)n, t);
 }
 #endif

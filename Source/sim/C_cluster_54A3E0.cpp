@@ -1,6 +1,7 @@
 // C_cluster_54A3E0 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_54A3E0.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -15,20 +16,8 @@ class Th54A3E0 {
 public:
     int Other_54A3E0();
 };
-class Sc54A430 {
-public:
-    char pad_00[8];
-    Aa53F020* field_08;           // +8
-    int M_54A430();
-};
 
 // 0x54A450 — helper test then nested field at +0x18.
-class Sc54A450 {
-public:
-    char pad_00[8];
-    Aa53F020* field_08;           // +8
-    int M_54A450();
-};
 extern float g_61c584;
 // 0x54A3E0 — for a class-4 unit with a positive +0x44 amount: the world's
 // +0x44 table entry +0x1904 (type 0x250) or +0x1E98; else 0.
@@ -58,7 +47,7 @@ int Th54A3E0::Other_54A3E0()
 }
 
 MATCH_FUNC(0x54A430)
-int Sc54A430::M_54A430()
+int C_cluster_54A3E0::M_54A430()
 {
     int r = ((Th54A3E0*)this)->Other_54A3E0();
     if (r)
@@ -66,7 +55,7 @@ int Sc54A430::M_54A430()
     return ((Cc53F020*)((Bb53F020*)this->field_08)->field_08)->field_c8;
 }
 MATCH_FUNC(0x54A450)
-int Sc54A450::M_54A450()
+int C_cluster_54A3E0::M_54A450()
 {
     int r = ((Th54A3E0*)this)->Other_54A3E0();
     if (r)

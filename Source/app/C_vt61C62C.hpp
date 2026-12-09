@@ -104,4 +104,5 @@ public:
     T402AF0Target* target_30;     // +0x30
     T402AF0List* list_34;         // +0x34
     C_vt61C62C* D_403DC0(int flags);   // 0x403DC0 scalar deleting dtor
+    C_vt61C62C* Init_402990(int a1, int a2);
 };

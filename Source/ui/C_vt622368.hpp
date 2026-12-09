@@ -436,6 +436,8 @@ public:
     int ViewX_5A5B10();           // body in sim/free_sim.cpp
     int ViewY_5A5B50();
     C_vt622368* D_4AA5E0(int flags);   // 0x4AA5E0 scalar deleting dtor
+    int M_4AE910();
+    void Inc_4AB240();
 };
 
 // Own-vtable view for the slot calls (no real vptr in the layout).
@@ -454,7 +456,7 @@ public:
     virtual void s292(); virtual void s293();
     VS4VT(33) VS4VT(37)
 #undef VS4VT
-    virtual void s410();
+    virtual void Build_A4(int id, float x, float y, int a, int b);  // +0xA4 (0x5C7740)
     virtual bool V42(void** out0, int* out1, int a2, int a3, int a4, int a5, int a6, int a7);  // +0xA8
     virtual void s430(); virtual void s440(); virtual void s450();
     virtual void V46();           // +0xB8

@@ -8,4 +8,5 @@
 class C_vt620B74 {
 public:
     C_vt620B74* D_472AD0(int flags);   // 0x472AD0 scalar deleting dtor (slot 0)
+    void M_472AF0();
 };

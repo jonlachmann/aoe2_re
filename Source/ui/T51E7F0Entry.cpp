@@ -151,6 +151,20 @@ void T51E7F0Entry::M_51EAE0()
     }
 }
 
+// 0x51EB40 — width/height of frame (0, 0 and false when not loaded).
+MATCH_FUNC(0x51EB40)
+bool T51E7F0Entry::Size_51EB40(int frame, int* w, int* h)
+{
+    if (valid_14) {
+        *w = rows_10[frame].width_10;
+        *h = rows_10[frame].height_14;
+        return 1;
+    }
+    *w = 0;
+    *h = 0;
+    return 0;
+}
+
 // 0x51EB90 — four-output accessor over the 0x20-byte entry array at +0x10:
 // gate on the +0x14 flag and an inclusive 0..+0x18 index range, then fill the
 // four caller outputs from entry +0x10/+0x14/+0x18/+0x1C with the negated and
@@ -396,5 +410,112 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
     sub_619BC0(field_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_74079C & 3);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
+    return 1;
+}
+
+// 0x51F850..0x51F9B0 — the dirty-span recorder used while drawing shapes:
+// an open run (+start/+length) and a growable {start, end} pair list.
+struct TSpan51F {
+    int start;
+    int end;
+};
+extern unsigned char g_7407b4;        // run open
+extern int g_7407b8;                  // run start
+extern int g_7407bc;                  // run length
+extern TSpan51F* g_7407c0;            // pair list
+extern int g_7407c4;                  // pair count
+extern int g_7407c8;                  // pair capacity
+extern void* __cdecl sub_5F8F60(int size);   // operator new / malloc
+// The recorder entry points are thiscall members that never use `this`
+// (ecx passes through untouched, which shapes the register choice).
+class TSpanRec51F {               // local view kept: owner class unknown (only `this`-free members)
+public:
+    void Span_51F850(char opaque, int* pos, int n);
+    void FlushSpan_51F8B0(int* pos, int n);
+    void AddSpan_51F910(int start, int end);
+};
+
+// 0x51F850 — advance *pos by n; opaque pixels extend (or open) the run,
+// transparent ones close it (0x51F8B0).
+MATCH_FUNC(0x51F850)
+void TSpanRec51F::Span_51F850(char opaque, int* pos, int n)
+{
+    if (opaque) {
+        if (!g_7407b4) {
+            g_7407b4 = 1;
+            g_7407b8 = *pos;
+            g_7407bc = 0;
+        }
+        g_7407bc += n;
+        *pos += n;
+        return;
+    }
+    FlushSpan_51F8B0(pos, n);
+}
+
+// 0x51F8B0 — close an open run into the pair list, then advance *pos by n.
+MATCH_FUNC(0x51F8B0)
+void TSpanRec51F::FlushSpan_51F8B0(int* pos, int n)
+{
+    if (g_7407b4) {
+        AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
+        g_7407b4 = 0;
+        g_7407b8 = 0;
+        g_7407bc = 0;
+        *pos += n;
+        return;
+    }
+    *pos += n;
+}
+
+// 0x51F910 — append {start, end}, doubling the list when full.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x51F910)
+void TSpanRec51F::AddSpan_51F910(int start, int end)
+{
+    if (g_7407c4 >= g_7407c8) {
+        int cap = g_7407c8 * 2;
+        TSpan51F* p = (TSpan51F*)sub_5F8F60(cap * 8);
+        memcpy(p, g_7407c0, g_7407c4 * 8);
+        sub_5F90B0(g_7407c0);
+        g_7407c0 = p;
+        g_7407c8 = cap;
+    }
+    g_7407c0[g_7407c4].start = start;
+    g_7407c0[g_7407c4].end = end;
+    g_7407c4++;
+}
+
+// 0x51F9B0 — shrink the pair list to its count.
+MATCH_FUNC(0x51F9B0)
+void __cdecl TrimSpans_51F9B0()
+{
+    if (g_7407c4 < g_7407c8) {
+        TSpan51F* p = (TSpan51F*)sub_5F8F60(g_7407c4 * 8);
+        memcpy(p, g_7407c0, g_7407c4 * 8);
+        sub_5F90B0(g_7407c0);
+        g_7407c0 = p;
+        g_7407c8 = g_7407c4;
+    }
+}
+#pragma function(memcpy)
+
+// 0x51FA10 — free frame index's cached record (+0x08 table): its +0x0C and
+// +0x10 buffers, then the record; false when there is none.
+struct TFrameCache51FA10 {
+    char pad_00[0x0c];
+    void* buf_0c;
+    void* buf_10;
+};
+MATCH_FUNC(0x51FA10)
+char T51E7F0Entry::M_51FA10(int index)
+{
+    if (!((TFrameCache51FA10**)field_08)[index])
+        return 0;
+    if (((TFrameCache51FA10**)field_08)[index]->buf_0c)
+        sub_5F90B0(((TFrameCache51FA10**)field_08)[index]->buf_0c);
+    if (((TFrameCache51FA10**)field_08)[index]->buf_10)
+        sub_5F90B0(((TFrameCache51FA10**)field_08)[index]->buf_10);
+    sub_5F90B0(((TFrameCache51FA10**)field_08)[index]);
     return 1;
 }

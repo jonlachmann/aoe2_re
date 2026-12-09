@@ -41,10 +41,11 @@ public:
     T51E7F0Entry* M_51E7F0(char* name, int id);
     T51E7F0Entry* Build_51E9E0(TShapeSrc51E9E0* src);
     void M_51EAE0();
+    bool Size_51EB40(int frame, int* w, int* h);
     bool M_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
     char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
     char Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
     char Draw_51EFF0(TField20Obj* area, int x, int y, int frame, int color); // panel view of the same area
     int Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);   // mirrored variant
-    void M_51FA10(int index);
+    char M_51FA10(int index);      // free frame index's cached buffers
 };

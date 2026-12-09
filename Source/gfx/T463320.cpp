@@ -507,4 +507,31 @@ void T463320::Other_464610()
     }
     g_6645c4->ConditionCA_421D90(b_13c);
 }
+
+// 0x4646D0 — read back the second setup slot: run 0x5BAC30 on +0x138, then
+// copy the game object's +0x9BE int and conditions CA/C9 into +0x124/+0x13D/+0x13E.
+MATCH_FUNC(0x4646D0)
+void T463320::Other_4646D0()
+{
+    g_6645c4->M_5BAC30((int)slot_138);
+    field_124 = g_6645c4->Get9BE_4219E0();
+    b_13d = g_6645c4->GetCA_421D60();
+    b_13e = g_6645c4->GetC9_421D50();
+}
+
+// 0x464720 — apply the second setup slot (+0x138) like 0x464610: keep the
+// +0x123D/+0x123E bytes across 0x5BAB10, set +0x9BE from +0x124 and
+// conditions C9/CA from +0x13E/+0x13D.
+MATCH_FUNC(0x464720)
+void T463320::M_464720()
+{
+    unsigned char a = g_6645c4->Get_5BB140();
+    unsigned char b = g_6645c4->Get_5BB150();
+    g_6645c4->M_5BAB10((int)slot_138);
+    g_6645c4->SetByte_5BB1E0(a);
+    g_6645c4->SetByte_5BB1F0(b);
+    g_6645c4->Set9BE_421C20(field_124);
+    g_6645c4->ConditionC9_421D70(b_13e);
+    g_6645c4->ConditionCA_421D90(b_13d);
+}
 #endif

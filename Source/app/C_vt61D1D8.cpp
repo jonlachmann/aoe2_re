@@ -3,18 +3,13 @@
 // wrapper 0x408ED0 and the five-argument ctor 0x408F00, moved out of
 // app/free_app.cpp.
 #include "Function.hpp"
+#include "C_vt61D1D8.hpp"
 #include "app/Tc4095A0.hpp"
 
 // 0x408ED0 — three-argument constructor wrapper with type word 0xc.
 extern char g_vt_61D1D8;
-class Sc408ED0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc408ED0* Init_408ED0(int a1, int a2);
-};
 MATCH_FUNC(0x408ED0)
-Sc408ED0* Sc408ED0::Init_408ED0(int a1, int a2)
+C_vt61D1D8* C_vt61D1D8::Init_408ED0(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61D1D8;
@@ -341,20 +336,8 @@ public:
     unsigned char Zone_52BDB0(int x, int y);
 };
 struct T4093F0 { char pad_00[0xe]; short field_0e; };
-class A4093F0 {
-public:
-    char pad_00[8];
-    U4093F0* unit_08;             // +0x08
-    char pad_0c[0x20 - 0xc];
-    float x_20;                   // +0x20
-    float y_24;                   // +0x24
-    char pad_28[0x30 - 0x28];
-    T4093F0* obj_30;              // +0x30
-    int M_409560();
-    int Reached_4093F0();
-};
 MATCH_FUNC(0x4093F0)
-int A4093F0::Reached_4093F0()
+int C_vt61D1D8::Reached_4093F0()
 {
     if (obj_30 && obj_30->field_0e == -1)
         return 1;

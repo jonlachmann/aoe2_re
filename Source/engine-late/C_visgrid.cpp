@@ -68,7 +68,9 @@ public:
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void TileSeen_50(int x, int y);
-    char pad_04[0x4c - 4];
+    char pad_04[0x34 - 4];
+    class VisMap* map_34;         // +0x34 (world)
+    char pad_38[0x4c - 0x38];
     VisPlayer** players_4c;       // +0x4C
     char pad_50[0x8c - 0x50];
     VisPlayer* world_8c;          // +0x8C
@@ -108,8 +110,10 @@ public:
     int or_2c;                    // +0x2C
     int and_30;                   // +0x30
     VisGrid* Init_5DD890(VisMap* map, VisPlayer* player);
+    VisGrid* Load_5DD960(int fd, VisPlayer* world);
     void Free_5DDA80();
     void Save_5DDAC0(int fd);
+    void Fill_5DDB90(unsigned char v);
     void ExploreAll_5DDC60();
     int Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7);
     int ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6);
@@ -150,6 +154,41 @@ VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
 }
 #pragma function(memset)
 
+// 0x5DD960 — load ctor: grid size, explored count (save version >= 6.7),
+// player id (2 bytes) and the counter grid; then the player's bit masks.
+extern float g_6611fc;
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+MATCH_FUNC(0x5DD960)
+VisGrid* VisGrid::Load_5DD960(int fd, VisPlayer* world)
+{
+    short id;
+    player_04 = world;
+    map_0c = world->map_34;
+    explored_1c = 0;
+    sub_4BE980(fd, &w_14, 4);
+    sub_4BE980(fd, &h_18, 4);
+    if (g_6611fc >= 6.7f)
+        sub_4BE980(fd, &explored_1c, 4);
+    sub_4BE980(fd, &id, 2);
+    size_20 = w_14 * h_18;
+    player_08 = world->players_4c[id];
+    if (w_14 > 0 && h_18 > 0) {
+        grid_10 = (unsigned char*)sub_5F8FF0(size_20, 1);
+        rows_00 = (unsigned char**)sub_5F8FF0(h_18, 4);
+        for (int i = 0; i < h_18; i++)
+            rows_00[i] = grid_10 + w_14 * i;
+        sub_4BE980(fd, grid_10, h_18 * w_14);
+    } else {
+        grid_10 = 0;
+        rows_00 = 0;
+    }
+    or_24 = 1 << id;
+    and_28 = ~or_24;
+    or_2c = or_24 << 16;
+    and_30 = ~or_2c;
+    return this;
+}
+
 MATCH_FUNC(0x5DDA80)
 void VisGrid::Free_5DDA80()
 {
@@ -179,6 +218,34 @@ void VisGrid::Save_5DDAC0(int fd)
     sub_4BEBD0(fd, &player_08->id_9c, 2);
     if (w_14 > 0 && h_18 > 0)
         sub_4BEBD0(fd, grid_10, h_18 * w_14);
+}
+
+// 0x5DDB90 — set every counter to v; 0xFF (never seen) / 0 clear the
+// player's visible (and for 0xFF explored) bits, anything else sets both.
+MATCH_FUNC(0x5DDB90)
+void VisGrid::Fill_5DDB90(unsigned char v)
+{
+    int x, y;
+    for (y = 0; y < h_18; y++)
+        for (x = 0; x < w_14; x++)
+            rows_00[y][x] = v;
+    if (v != 0xff && v != 0) {
+        int m = or_2c | or_24;
+        for (y = 0; y < h_18; y++)
+            for (x = 0; x < w_14; x++)
+                g_77227c[y][x] |= m;
+    } else {
+        int m = and_28;
+        if (v == 0xff)
+            m &= and_30;
+        for (y = 0; y < h_18; y++)
+            for (x = 0; x < w_14; x++)
+                g_77227c[y][x] &= m;
+    }
+    if (v == 0xff)
+        explored_1c = 0;
+    else
+        explored_1c = size_20;
 }
 
 // 0x5DDC60 — explore every never-seen tile (0xFF counter): reset it, count

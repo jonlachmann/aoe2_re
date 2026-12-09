@@ -30,6 +30,8 @@ void C_vt62A628::Set_416D50(int id, float x, float y, float z)
         field_38 = o->master_08->field_16;
 }
 #include "../sim/C_cluster_411D20.hpp"
+#include "../sim/S62AExpert.hpp"
+#include "C_vt61D890.hpp"
 
 // C_vt62A628 — AI expert-family class (vtable 0x62A628, base C_cluster_411D20).
 
@@ -74,7 +76,7 @@ public:
     virtual void vslot_4();
     virtual void vslot_5();
     virtual void vslot_6();
-    virtual void vslot_7();
+    virtual void V_1C(S62ANote* n);      // slot +0x1C
     virtual void vslot_8();
     virtual void vslot_9();
     virtual void vslot_10();
@@ -123,6 +125,7 @@ public:
     virtual void vslot_53();
     virtual int M_588830(int a1);        // slot +0xD8
     virtual int M_588890();              // slot +0xDC
+    int Notify_588560(S62ANote* n, unsigned long t);   // slot 53
     void M_4174A0(char a1);
 };
 
@@ -185,6 +188,63 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
     f169 = 0;
     period_13c = 0x1388;
     ResetTimer_416E60();
+}
+
+// 0x588560 — slot 53 (notify): 0x1FC keeps the order while the target
+// stands on terrain 0xF, 0x1F9-0x1FB while the order still matches; 0x258
+// records the caller; the listed ignorable types return 2 at once; every
+// other type drops the order (0x416D20, slot +0x54, slot +0x1C). Always 2.
+// WIP: case logic and jump table right; VC6 merges our two identical reset
+// blocks (after 0x1FB and default) into one, the original keeps both (with
+// rotated registers) and its own 0x1FB tail; tried break/goto/inline shapes.
+WIP_FUNC(0x588560)
+int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
+{
+    switch (n->type_8) {
+    case 0x1fc: {
+        S62AObj* o = ((S62AUnit*)field_04)->owner_0c->world_8c->Get_5EA420(field_34);
+        if (o != 0) {
+            int x = (int)o->x_38;
+            int y = (int)o->y_3c;
+            if (((S62AUnit*)field_04)->owner_0c->map_88->Get_5DDB50(x, y) == 0xf)
+                return 2;
+        }
+        goto reset;
+    }
+    case 0x1fa:
+        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c))
+            goto reset;
+        return 2;
+    case 0x1f9:
+        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c))
+            goto reset;
+        return 2;
+    case 0x1fb:
+        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
+reset:
+            ((C_vt62A628*)this)->M_416D20();
+            vslot_54(1);
+            V_1C(n);
+            return 2;
+        }
+        return 2;
+    case 0x258:
+        ((C_vt61D890*)(void*)this)->AddUnique(n->caller_0);
+        ((S62AUnit*)field_04)->SetByte_108(1);
+        return 2;
+    case 0x1f4: case 0x1f6: case 0x1f7: case 0x1f8: case 0x1fd: case 0x1fe: case 0x1ff:
+    case 0x200: case 0x202: case 0x203: case 0x20b: case 0x20f: case 0x259: case 0x25a:
+    case 0x25b: case 0x25c: case 0x25d: case 0x25e: case 0x25f: case 0x260: case 0x261:
+    case 0x262: case 0x265: case 0x266: case 0x267: case 0x268: case 0x269: case 0x278:
+    case 0x2bb:
+        break;
+    default:
+        ((C_vt62A628*)this)->M_416D20();
+        vslot_54(1);
+        V_1C(n);
+        break;
+    }
+    return 2;
 }
 
 // 0x588830 — slot +0xD8: six-arg vtable query (-1,-1,-1,-1,-1,0); return 6

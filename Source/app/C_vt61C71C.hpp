@@ -1,12 +1,66 @@
 // C_vt61C71C — unit action, vtable 0x61C71C (base action 0x409600, slot 7 = 0x402EC0). Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
-// the field layout and base class are not modelled yet.
+// the base-action fields (0x04..0x3D) are modelled from 0x402F50.
 #pragma once
 
 #include "Function.hpp"
 
+class U61C524;
+class C_vt61CAB4;
+
+// +0x30 parameter record: +0x24 work range, +0x34 move parameter.
+struct D61C71C {
+    char pad_00[0x24];
+    float range_24;               // +0x24
+    char pad_28[0x34 - 0x28];
+    int field_34;                 // +0x34
+};
+
 class C_vt61C71C {
 public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();          // slot +0x1C (0x402EC0)
+    virtual void Vt_8();
+    virtual void Vt_9();
+    virtual void Vt_10();
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15();
+    virtual void Vt_16();
+    virtual void Vt_17();
+    virtual void Vt_18();
+    virtual void Vt_19();
+    virtual void Vt_20();
+    virtual void Vt_21();
+    virtual void Vt_22();
+    virtual void SetState_402F50(unsigned char st);   // slot +0x5C
+
     C_vt61C71C* D_402DF0(int flags);   // 0x402DF0 scalar deleting dtor (slot 0)
     void M_402EB0();              // 0x402EB0 dtor body: vptr 0x61C71C, base dtor 0x409630
+    int M_403490();               // 0x403490 completion step
+    int M_403740(float* x, float* y);   // 0x403740 target point
+
+    short type_04;                // +0x04
+    char pad_06[2];
+    U61C524* unit_08;             // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    U61C524* target_10;           // +0x10
+    char pad_14[0x20 - 0x14];
+    float field_20;               // +0x20
+    float field_24;               // +0x24
+    float field_28;               // +0x28
+    float field_2c;               // +0x2C
+    D61C71C* field_30;            // +0x30
+    C_vt61CAB4* list_34;          // +0x34
+    char pad_38[0x40 - 0x38];
+    int field_40;                 // +0x40
 };

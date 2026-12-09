@@ -29,7 +29,9 @@ public:
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0xac - 0x44];
+    char pad_44[0xa];
+    unsigned char f4e;            // +0x4E
+    char pad_4f[0x5d];
     float vx_ac;                  // +0xAC
     float vy_b0;                  // +0xB0
     float vz_b4;                  // +0xB4
@@ -58,4 +60,9 @@ public:
     int M_488030(C_vt621518* src);
     void M_488120();
     C_vt621518* D_487950(int flags);   // 0x487950 scalar deleting dtor (slot 0)
+    void M_487A30();
+    int Load_4349F0(int fd, int a2);
+    int Load_487AA0(int fd, int a2);
+    void Save_434B20(int fd);
+    void Save_487BE0(int fd);
 };

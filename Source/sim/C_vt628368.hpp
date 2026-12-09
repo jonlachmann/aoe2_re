@@ -55,18 +55,25 @@ public:
     virtual void v58();
     virtual void Vat_5C(int v);   // +0x5C set state
 
-    int pad_04;
+    short type_04;                // +4
+    char pad_6[0x2];
     T628368Obj* unit_08;          // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
     T628368Obj* target_10;        // +0x10
     char pad_14[0x20 - 0x14];
     float x_20, y_24, z_28;       // +0x20
-    char pad_2c[0x44 - 0x2c];
+    char pad_2c[0x4];
+    int field_30;                 // +0x30
+    char pad_34[0xc];
+    char byte_40;                 // +0x40
+    char pad_41[0x3];
     float range_44;               // +0x44
-    char pad_48[0x4c - 0x48];
+    float field_48;               // +0x48
     unsigned char engaged_4c;     // +0x4C
-    char pad_4d[0x54 - 0x4d];
+    char byte_4d;                 // +0x4d
+    char pad_4e[0x2];
+    int field_50;                 // +0x50
     float seen_x_54, seen_y_58;   // +0x54
     int target_id_5c;             // +0x5C
 
@@ -75,4 +82,5 @@ public:
     int Engage_540700();
     void Release_540730();
     C_vt628368* D_53F450(int flags);   // 0x53F450 scalar deleting dtor
+    C_vt628368* Init_53F520(int a1, int a2, int a3, int a4, int a5);
 };

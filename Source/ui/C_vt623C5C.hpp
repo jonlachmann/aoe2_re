@@ -6,31 +6,45 @@
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
+#include "ui/C_vt6234C8.hpp"
 
 class C4AF870View {
 public:
     int M_4AF870();
 };
 
-class S5D40F0View {
+class S5D40F0View {               // the +0xFC map view (C_view, a panel)
 public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
+    virtual int SetRedraw_20(int v);  // panel slot 8
     void M_5D40F0(int a, int b, int c, int d);
+    int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort);
 };
 
 class C_vt623C5C : public C_vt621F6C {
 public:
     int field_f8;                 // +0xF8
     S5D40F0View* view_fc;         // +0xFC
-    int field_100;                // +0x100
+    C_vt621F6C* panel_100;        // +0x100
     C4AF870View* obj_104;         // +0x104
     C4AF870View* obj_108;         // +0x108
     C4AF870View* obj_10c;         // +0x10C
     C4AF870View* obj_110;         // +0x110
     C4AF870View* obj_114;         // +0x114
     C4AF870View* obj_118;         // +0x118
-    int field_11c;                // +0x11C
-    int field_120;                // +0x120
+    C4AF870View* obj_11c;         // +0x11C
+    C_vt6234C8* dialog_120;       // +0x120 object/terrain list dialog
 
+    int Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift);   // slot +0xBC
+    int Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
     void M_4CD0F0(int a1, int a2);
+    void Draw_4CD220();           // slot +0x30
     C_vt623C5C* D_4CCAD0(int flags);   // 0x4CCAD0 scalar deleting dtor
 };

@@ -437,41 +437,23 @@ int C_cluster_55FA40::Near_55F850(int x, int y, int v)
 }
 
 // 0x55F910 — lazily cache a value from a global-ish chain, field at 171.
-class S55F910 {
-public:
-    char pad_00[64*4];
-    int* base;                    // self[64]
-    char pad_104[171*4 - 64*4 - 4];
-    int field_2ac;                // self[171]
-
-    int Get_55F910();
-};
 
 MATCH_FUNC(0x55F910)
-int S55F910::Get_55F910()
+int C_cluster_55FA40::Get_55F910()
 {
-    if (this->field_2ac == -1)
-        this->field_2ac = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->base + 21112) + 140) + 52) + 8);
-    return this->field_2ac;
+    if (this->width_2ac == -1)
+        this->width_2ac = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->player_100 + 21112) + 140) + 52) + 8);
+    return this->width_2ac;
 }
 
 // 0x55F940 — same lazy cache for the second chain value.
-class S55F940 {
-public:
-    char pad_00[64*4];
-    int* base;                    // self[64]
-    char pad_104[172*4 - 64*4 - 4];
-    int field_2b0;                // self[172]
-
-    int Get_55F940();
-};
 
 MATCH_FUNC(0x55F940)
-int S55F940::Get_55F940()
+int C_cluster_55FA40::Get_55F940()
 {
-    if (this->field_2b0 == -1)
-        this->field_2b0 = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->base + 21112) + 140) + 52) + 12);
-    return this->field_2b0;
+    if (this->height_2b0 == -1)
+        this->height_2b0 = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->player_100 + 21112) + 140) + 52) + 12);
+    return this->height_2b0;
 }
 
 // 0x55F970 — find the +0x2BC record whose id matches; -1 or no rows -> null.
@@ -1260,26 +1242,16 @@ void C_cluster_55FA40::Remove_562D50(int id)
         count_f00--;
 }
 
-class S562EE0 {
-public:
-    char pad_00[0x108];
-    int Get_562EE0(int index);
-};
 MATCH_FUNC(0x562EE0)
-int S562EE0::Get_562EE0(int index)
+int C_cluster_55FA40::Get_562EE0(int index)
 {
     if (index < 0 || index >= 0x28)
         return -1;
     return *(int*)((char*)this + 0x108 + index * 4);
 }
 
-class S562F00 {
-public:
-    char pad_00[0x108];
-    void Set_562F00(int index, int value);
-};
 MATCH_FUNC(0x562F00)
-void S562F00::Set_562F00(int index, int value)
+void C_cluster_55FA40::Set_562F00(int index, int value)
 {
     if (index >= 0 && index < 0x28)
         *(int*)((char*)this + 0x108 + index * 4) = value;
@@ -1371,13 +1343,9 @@ int C_cluster_55FA40::Clamp_564E20(int* pt)
     return r;
 }
 
-class S564E80 {
-public:
-    int Scale_564E80(int n);
-};
 
 MATCH_FUNC(0x564E80)
-int S564E80::Scale_564E80(int n)
+int C_cluster_55FA40::Scale_564E80(int n)
 {
     if (n <= 1)
         return 2;
@@ -1649,13 +1617,9 @@ public:
     float z_40;
 };
 #endif
-class S56SetBulk {
-public:
-    void SetInt_565B70(int v);
-};
 
 MATCH_FUNC(0x565B70)
-void S56SetBulk::SetInt_565B70(int v)
+void C_cluster_55FA40::SetInt_565B70(int v)
 {
     *(int*)((char*)this + 0xf80) = v;
 }
@@ -2283,25 +2247,15 @@ int __cdecl sub_55A680(short a, short b);
 #include "engine-late/C_vt62D238.hpp"
 inline C_vt62D238* World_567BF0() { return g_6645c4->field_41c; }
 #endif
-class S567770 {
-public:
-    char pad_00[0x130c];
-    void Set_567770(int index, unsigned char value);
-};
 MATCH_FUNC(0x567770)
-void S567770::Set_567770(int index, unsigned char value)
+void C_cluster_55FA40::Set_567770(int index, unsigned char value)
 {
     if (index >= 0 && index < 9)
         *(unsigned char*)((char*)this + 0x130c + index) = value;
 }
 
-class S567790 {
-public:
-    char pad_00[0x1315];
-    void Set_567790(int index, unsigned char value);
-};
 MATCH_FUNC(0x567790)
-void S567790::Set_567790(int index, unsigned char value)
+void C_cluster_55FA40::Set_567790(int index, unsigned char value)
 {
     if (index >= 0 && index < 9)
         *(unsigned char*)((char*)this + 0x1315 + index) = value;
@@ -2370,11 +2324,6 @@ public:
 };
 #endif
 #include "sim/S567BC0.hpp"   // S567BC0 / S567BD0
-class S567BE0 {
-public:
-    char pad_00[0x2034];
-    int Get_567BE0(int index);
-};
 MATCH_FUNC(0x567BC0)
 int S567BC0::Get_567BC0(int index)
 {
@@ -2388,7 +2337,7 @@ int S567BD0::Get_567BD0(int index)
 }
 
 MATCH_FUNC(0x567BE0)
-int S567BE0::Get_567BE0(int index)
+int C_cluster_55FA40::Get_567BE0(int index)
 {
     return *(int*)((char*)this + 0x2034 + index * 4);
 }
@@ -2530,6 +2479,7 @@ int List55FA40::AddUnique_568000(int v)
 }
 
 // 0x569BC0 — reset a 0x34-byte AI record: ids -1, bounds FLT_MAX, counters 0.
+// local view kept: a separate 0x34-byte record, not the cluster object (owner class unknown)
 struct S569BC0 {
     int id_0;                     // +0
     int id_4;                     // +4

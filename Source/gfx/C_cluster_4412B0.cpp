@@ -24,6 +24,19 @@ void sub_442D70(unsigned int pos);
 int sub_442F00();
 int sub_442F60();
 int sub_443290();
+int sub_4436D0();
+void sub_4424D0(int* dest, int* src, int count);
+int* sub_4424F0(int* p, int val, int count);
+int* sub_442560(int* p, int count);
+int sub_442630();
+void sub_4437C0(void* dst, int c, unsigned int n);
+int sub_4436B0();
+int sub_441600();
+int sub_4412B0();
+void sub_4414D0(unsigned int pos);
+void sub_441520(int pos, int n);
+int sub_442960(int pos);
+void sub_441250(unsigned char* dst, unsigned char* src, int n);
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x440F90)
@@ -58,6 +71,37 @@ int sub_440F90(CompState* s, int a, int b, int c)
     g_66A478->f_38170 = g_66A488;
     g_66A478->f_38174 = g_66A480;
     return r;
+}
+
+// 0x441120 — compress loop: fill the window (0x4436D0), slide the hash
+// chains, insert and emit each 0x1000-byte block (0x442960) until the input
+// is done, then flush (0x4436B0 / 0x441600 / 0x441300 / 0x4412B0) and mark
+// the state finished. Returns 0 while waiting for input, 1 otherwise.
+MATCH_FUNC(0x441120)
+int sub_441120()
+{
+    for (;;) {
+        if (sub_4436D0() && g_66A478->f_38140 == 0)
+            return 0;
+        if (g_66A478->f_38144)
+            sub_4414D0(g_66A478->f_38148);
+        sub_441520(g_66A478->f_38148, g_66A478->f_38124);
+        if (g_66A478->f_38148 == 0)
+            sub_441250(g_66A478->window + 0x8000, g_66A478->window, 0x1102);
+        if (sub_442960(g_66A478->f_38148))
+            return 1;
+        g_66A478->f_38148 += 0x1000;
+        if (g_66A478->f_38148 == 0x8000) {
+            g_66A478->f_38148 = 0;
+            g_66A478->f_38144 = 1;
+        }
+        if (g_66A478->f_38140 != 0 && g_66A478->f_38158 == 0)
+            break;
+        g_66A478->f_38124 = 0;
+    }
+    if (!sub_4436B0() && !sub_441600() && !C_cluster_4412B0::Init_441300() && !sub_4412B0())
+        g_66A478->magic = 0xabcd1234;
+    return 1;
 }
 
 MATCH_FUNC(0x441250)
@@ -105,6 +149,53 @@ int C_cluster_4412B0::Init_441300()
 }
 
 #ifndef MATCHED_NATIVE
+// 0x441330 — append an n-bit code to the bit buffer, flushing whole bytes
+// (or a 16-bit word when there is room) to the output; while counting only
+// (g_66A47C) just add n to the +0x3811C bit total. 1 when a flush fails.
+// WIP: orig keeps the new bit buffer in eax for the byte/word stores (reloads
+// only after a flush) and the constant 2 in ecx; ours registers 2 in eax and
+// reloads the buffer; the shared `return 1` also lands mid-function in orig.
+#define PUTBYTE_441330(c) \
+    while (--g_66A480 < 0) { \
+        g_66A480++; \
+        if (sub_4412B0()) \
+            return 1; \
+    } \
+    { unsigned char ch_ = (unsigned char)(c); *(unsigned char*)g_66A488 = ch_; } \
+    g_66A488++;
+WIP_FUNC(0x441330)
+extern "C" int F_441330(int code, int n)
+{
+    if (g_66A47C) {
+        g_66A478->f_3811C += n;
+        return 0;
+    }
+    g_66A484 |= code << g_6696f0;
+    g_6696f0 += n;
+    if (g_6696f0 >= 8) {
+        if (g_6696f0 >= 16) {
+            g_66A480 -= 2;
+            if (g_66A480 < 0) {
+                g_66A480 += 2;
+                PUTBYTE_441330(g_66A484);
+                PUTBYTE_441330((unsigned int)g_66A484 >> 8);
+            } else {
+                unsigned short w = (unsigned short)g_66A484;
+                *(unsigned short*)g_66A488 = w;
+                g_66A488 += 2;
+            }
+            g_6696f0 -= 16;
+            g_66A484 = (unsigned int)g_66A484 >> 16;
+            return 0;
+        }
+        PUTBYTE_441330(g_66A484);
+        g_6696f0 -= 8;
+        g_66A484 = (unsigned int)g_66A484 >> 8;
+    }
+    return 0;
+}
+#undef PUTBYTE_441330
+
 // 0x4414D0 — unlink the 0x1000 positions from pos on from the hash chains.
 MATCH_FUNC(0x4414D0)
 void sub_4414D0(unsigned int pos)
@@ -314,6 +405,47 @@ int sub_441940()
     return F_441330(g_66A478->lcode[256], g_66A478->llen[256]) != 0;
 }
 
+// 0x441B40 — the fixed Huffman code: literal lengths 8/9/7/8, distance
+// lengths 5, sorted and coded through 0x441C40 / 0x441CE0.
+MATCH_FUNC(0x441B40)
+void sub_441B40()
+{
+    C_cluster_441B40::Fill_441C20(g_66A478->llen, 8, 0x90);
+    C_cluster_441B40::Fill_441C20(g_66A478->llen + 0x90, 9, 0x70);
+    C_cluster_441B40::Fill_441C20(g_66A478->llen + 0x100, 7, 0x18);
+    C_cluster_441B40::Fill_441C20(g_66A478->llen + 0x118, 8, 8);
+    sub_441C40(0x120, g_66A478->llen);
+    sub_441CE0(0x120, g_66A478->llen, 0xf, g_66A478->lcode);
+    C_cluster_441B40::Fill_441C20(g_66A478->dlen, 5, 0x20);
+    sub_441C40(0x20, g_66A478->dlen);
+    sub_441CE0(0x20, g_66A478->dlen, 0xf, g_66A478->dcode);
+}
+
+// 0x441C40 — count the code lengths, turn the counts into start offsets and
+// sort the used symbols by length into g_669B74 (g_669FF4 = used count).
+MATCH_FUNC(0x441C40)
+void sub_441C40(int n, int* lens)
+{
+    int i;
+    g_669FF4 = 0;
+    C_cluster_441B40::Fill_441C20(g_66A490, 0, 0x21);
+    for (i = 0; i < n; i++)
+        g_66A490[lens[i]]++;
+    int sum = 0;
+    for (i = 1; i <= 0x20; i++) {
+        g_669664[i] = sum;
+        sum += g_66A490[i];
+    }
+    for (i = 0; i < n; i++) {
+        int l = lens[i];
+        if (l != 0) {
+            g_669B74[g_669664[l]] = i;
+            g_669664[l]++;
+            g_669FF4++;
+        }
+    }
+}
+
 MATCH_FUNC(0x441CE0)
 void sub_441CE0(int n, int* lens, int maxbits, int* codes)
 {
@@ -503,6 +635,89 @@ void sub_442190(int maxbits)
 #endif
 
 // 0x4424D0 — dword copy loop.
+// 0x442260 — build the bit-length tree: trim the literal/distance length
+// counts, RLE-code both length lists into +0x37C04 (runs of 3..6 repeats via
+// 0x4424F0, zero runs up to 138 via 0x442560), then size and code the 19
+// bit-length symbols (max 7 bits).
+// WIP: allocation only: ours treats esi (run, 0) as a zero register in the
+// trim loops (cmp x,esi) and enregisters total over zrun; orig uses test and
+// keeps zrun in ebp, total/src spilled. Init placement doesn't matter.
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x442260)
+void sub_442260()
+{
+    int prev = 0xff;
+    int run = 0;
+    int zrun = 0;
+    C_cluster_441B40::Fill_441C20(g_66A478->bfreq, 0, 0x13);
+    g_66A478->f_38108 = 0x11d;
+    while (g_66A478->f_38108 >= 0 && g_66A478->llen[g_66A478->f_38108] == 0)
+        g_66A478->f_38108--;
+    int v = g_66A478->f_38108 + 1;
+    if (v < 0x101)
+        v = 0x101;
+    g_66A478->f_38108 = v;
+    g_66A478->f_3810C = 0x1d;
+    while (g_66A478->f_3810C >= 0 && g_66A478->dlen[g_66A478->f_3810C] == 0)
+        g_66A478->f_3810C--;
+    v = g_66A478->f_3810C + 1;
+    if (v < 1)
+        v = 1;
+    g_66A478->f_3810C = v;
+    sub_4424D0(g_66A478->cl_37704, g_66A478->llen, g_66A478->f_38108);
+    sub_4424D0(g_66A478->cl_37704 + g_66A478->f_38108, g_66A478->dlen, g_66A478->f_3810C);
+    int* src = g_66A478->cl_37704;
+    int* p = g_66A478->rle_37C04;
+    int total = g_66A478->f_3810C + g_66A478->f_38108;
+    if (total > 0) {
+        int c;
+        do {
+            c = *src++;
+            if (c == 0) {
+                if (run) {
+                    p = sub_4424F0(p, prev, run);
+                    run = 0;
+                }
+                zrun++;
+                if (zrun == 0x8a) {
+                    p = sub_442560(p, zrun);
+                    zrun = 0;
+                }
+            } else {
+                if (zrun) {
+                    p = sub_442560(p, zrun);
+                    zrun = 0;
+                }
+                if (c != prev) {
+                    if (run) {
+                        p = sub_4424F0(p, prev, run);
+                        run = 0;
+                    }
+                    g_66A478->bfreq[c]++;
+                    *p++ = c;
+                } else {
+                    run++;
+                    if (run == 6) {
+                        p = sub_4424F0(p, prev, run);
+                        run = 0;
+                    }
+                }
+            }
+            prev = c;
+        } while (--total);
+        if (run)
+            p = sub_4424F0(p, c, run);
+        else if (zrun)
+            p = sub_442560(p, zrun);
+    }
+    g_66A478->f_38104 = (int)p;
+    sub_441FD0(0x13, g_66A478->bfreq, g_66A478->blen);
+    sub_441C40(0x13, g_66A478->blen);
+    sub_442190(7);
+    sub_441CE0(0x13, g_66A478->blen, 7, g_66A478->bcode);
+}
+#endif
+
 MATCH_FUNC(0x4424D0)
 void sub_4424D0(int* dest, int* src, int count)
 {
@@ -557,6 +772,79 @@ int sub_442600()
         return 1;
     return sub_442630() != 0;
 }
+
+// 0x442630 — dynamic block header: HLIT/HDIST, the used bit-length code
+// lengths in the g_65150C order (at least 4), then the RLE-coded literal and
+// distance lengths (16/17/18 carry 2/3/7 extra bits).
+MATCH_FUNC(0x442630)
+int sub_442630()
+{
+    if (F_441330(g_66A478->f_38108 - 0x101, 5))
+        return 1;
+    if (F_441330(g_66A478->f_3810C - 1, 5))
+        return 1;
+    int i;
+    for (i = 0x12; i >= 0; i--) {
+        if (g_66A478->blen[g_65150C[i]])
+            break;
+    }
+    int n = i + 1;
+    if (n < 4)
+        n = 4;
+    if (F_441330(n - 4, 4))
+        return 1;
+    for (i = 0; i < n; i++) {
+        if (F_441330(g_66A478->blen[g_65150C[i]], 3))
+            return 1;
+    }
+    for (int* p = g_66A478->rle_37C04; p < (int*)g_66A478->f_38104; ) {
+        int c = *p++;
+        if (F_441330(g_66A478->bcode[c], g_66A478->blen[c]))
+            return 1;
+        if (c == 16) {
+            if (F_441330(*p++, 2))
+                return 1;
+        } else if (c == 17) {
+            if (F_441330(*p++, 3))
+                return 1;
+        } else if (c == 18) {
+            if (F_441330(*p++, 7))
+                return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x442790 — stored block: 2 zero header bits, byte-align (0x441300), then
+// LEN, ~LEN (little-endian) and the +0x3671C window bytes from +0x36714.
+#define PUTBYTE_442790(c) \
+    while (--g_66A480 < 0) { \
+        g_66A480++; \
+        if (sub_4412B0()) \
+            return 1; \
+    } \
+    *(unsigned char*)g_66A488 = (unsigned char)(c); \
+    g_66A488++;
+MATCH_FUNC(0x442790)
+int sub_442790()
+{
+    if (F_441330(0, 2))
+        return 1;
+    if (C_cluster_4412B0::Init_441300())
+        return 1;
+    PUTBYTE_442790(g_66A478->f_3671C);
+    PUTBYTE_442790(g_66A478->f_3671C >> 8);
+    PUTBYTE_442790(~g_66A478->f_3671C);
+    PUTBYTE_442790(~g_66A478->f_3671C >> 8);
+    int n = g_66A478->f_3671C;
+    int pos = g_66A478->f_36714;
+    for (; n > 0; n--) {
+        PUTBYTE_442790(g_66A48C[pos]);
+        pos = (pos + 1) & 0x7fff;
+    }
+    return 0;
+}
+#undef PUTBYTE_442790
 
 MATCH_FUNC(0x442960)
 int sub_442960(int pos)
@@ -797,10 +1085,32 @@ int sub_442F60()
 
 // 0x4436B0 — set the +0x38128 limit to 0xFFFF and run 0x4429B0.
 MATCH_FUNC(0x4436B0)
-void __cdecl sub_4436B0()
+int __cdecl sub_4436B0()
 {
     g_66A478->f_38128 = 0xffff;
-    sub_4429B0();
+    return sub_4429B0();
+}
+
+// 0x4436D0 — copy the next input chunk (up to the free block space) into the
+// window; 1 when the block is still incomplete (zero-padding it at the end of
+// input), 0 when full (the free count resets to 0x1000).
+MATCH_FUNC(0x4436D0)
+int sub_4436D0()
+{
+    int n = g_66A478->f_38158 < g_66A478->f_38150 ? g_66A478->f_38158 : g_66A478->f_38150;
+    sub_441250(g_66A48C + g_66A478->f_3814C, (unsigned char*)g_66A478->f_38154, n);
+    g_66A478->f_38154 += n;
+    g_66A478->f_38158 -= n;
+    g_66A478->f_3814C = (g_66A478->f_3814C + n) & 0x7fff;
+    g_66A478->f_38150 -= n;
+    g_66A478->f_38124 += n;
+    if (g_66A478->f_38150 != 0) {
+        if (g_66A478->f_38140)
+            sub_4437C0(g_66A48C + g_66A478->f_3814C, 0, g_66A478->f_38150);
+        return 1;
+    }
+    g_66A478->f_38150 = 0x1000;
+    return 0;
 }
 
 // 0x4437C0 — fill n bytes at dst with c (inline memset).

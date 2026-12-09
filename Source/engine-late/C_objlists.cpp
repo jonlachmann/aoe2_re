@@ -68,11 +68,13 @@ public:
     V5DD_Player* player_c;        // +0x0C
     int enabled_10;               // +0x10
     V5DD_ObjLists* Init_5DD260(V5DD_Player* player, int n);
+    V5DD_ObjLists* Load_5DD310(int fd, V5DD_Player* player);
     void Free_5DD430();
     void Save_5DD490(int fd);
     void Scan_5DD520(V5DD_PtSrc* src);
     void Add_5DD5F0(int id, int cls);
     int Remove_5DD6E0(int id, int cls);
+    V5DD_Ent* Nearest_5DD750(int x, int y, int cls, int dist, int* skip, int nskip);
 };
 
 // 0x5DD260 — n per-class entry lists of 32 entries each.
@@ -89,6 +91,39 @@ V5DD_ObjLists* V5DD_ObjLists::Init_5DD260(V5DD_Player* player, int n)
             cap_4[i] = 0x20;
             count_8[i] = 0;
         }
+    } else {
+        lists_0 = 0;
+        cap_4 = 0;
+        count_8 = 0;
+    }
+    player_c = player;
+    return this;
+}
+
+// 0x5DD310 — load ctor: the class count (5 before save version 7.11), each
+// class's capacity and count, then the live entries.
+extern float g_6611fc;
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+MATCH_FUNC(0x5DD310)
+V5DD_ObjLists* V5DD_ObjLists::Load_5DD310(int fd, V5DD_Player* player)
+{
+    if (g_6611fc >= 7.11f)
+        sub_4BE980(fd, &enabled_10, 4);
+    else
+        enabled_10 = 5;
+    if (enabled_10 > 0) {
+        lists_0 = (V5DD_Ent**)sub_5F8FF0(enabled_10, 4);
+        cap_4 = (int*)sub_5F8FF0(enabled_10, 4);
+        count_8 = (int*)sub_5F8FF0(enabled_10, 4);
+        int i;
+        for (i = 0; i < enabled_10; i++) {
+            sub_4BE980(fd, &cap_4[i], 4);
+            sub_4BE980(fd, &count_8[i], 4);
+            lists_0[i] = (V5DD_Ent*)sub_5F8F80(cap_4[i] * 8);
+        }
+        for (i = 0; i < enabled_10; i++)
+            if (count_8[i] > 0)
+                sub_4BE980(fd, lists_0[i], count_8[i] * 8);
     } else {
         lists_0 = 0;
         cap_4 = 0;
@@ -199,4 +234,55 @@ int V5DD_ObjLists::Remove_5DD6E0(int id, int cls)
         }
     }
     return -1;
+}
+
+// 0x5DD750 — nearest entry of class cls to tile (x, y) (octile distance
+// max + 0.4*min, approximated as (int)(min*1.4+0.61) - min + max), skipping
+// ids in skip[nskip]; stores the distance (clamped to 255) in its +4 byte.
+// Only diff: VC6 keeps `found` in the dead cls parameter home (orig: a 3rd
+// frame slot, frame 0xC vs ours 8); everything else matches.
+WIP_FUNC(0x5DD750)
+V5DD_Ent* V5DD_ObjLists::Nearest_5DD750(int x, int y, int cls, int dist, int* skip, int nskip)
+{
+    if (cls < 0 || !enabled_10 || cls >= enabled_10)
+        return 0;
+    int n = count_8[cls];
+    if (!n)
+        return 0;
+    dist = 9999;
+    V5DD_Ent* found = 0;
+    V5DD_Ent* e;
+    e = lists_0[cls];
+    for (; n > 0; n--, e++) {
+        int dx;
+        if ((unsigned char)e->b6 > x)
+            dx = (unsigned char)e->b6 - x;
+        else
+            dx = x - (unsigned char)e->b6;
+        int dy;
+        if ((unsigned char)e->b7 > y)
+            dy = (unsigned char)e->b7 - y;
+        else
+            dy = y - (unsigned char)e->b7;
+        int d;
+        if (dx > dy)
+            d = (int)(dy * 1.4f + 0.61f) - dy + dx;
+        else
+            d = (int)(dx * 1.4f + 0.61f) - dx + dy;
+        if (d < dist) {
+            if (nskip && skip) {
+                for (int j = 0; j < nskip; j++)
+                    if (e->id == skip[j])
+                        goto next;
+            }
+            found = e;
+            dist = d;
+        }
+    next:;
+    }
+    if (dist > 0xff)
+        dist = 0xff;
+    if (found)
+        found->b4 = (char)dist;
+    return found;
 }

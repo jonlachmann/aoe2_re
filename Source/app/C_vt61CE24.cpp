@@ -1,3 +1,5 @@
+#include "sim/C_vt62983C.hpp"
+#include "C_vt61D4E8.hpp"
 #include "sim/C_vt629C5C.hpp"
 #include "sim/C_vt629B74.hpp"
 #include "app/C_vt61D4A0.hpp"
@@ -70,25 +72,9 @@ public:
 extern void __cdecl sub_5F90B0(void* p);
 
 
-class Td40bce0 {
-public:
-    void Other_40bce0();
-};
 
-class Td40cba0 {
-public:
-    void Other_40cba0();
-};
 
-class Td40d640 {
-public:
-    void Other_40d640();
-};
 
-class Sd410820 {
-public:
-    Sd410820* D_410820(int flags);
-};
 
 class Td4114f0 {
 public:
@@ -457,41 +443,17 @@ void C_vt61CE24::M_408C40(int kind, C_vt61CE24* target, float x, float y, float 
     }
     field_6C->Flush_416ED0();
 }
-MATCH_FUNC(0x40B7B0)
-C_vt61D384* C_vt61D384::D_40B7B0(int flags)
-{
-    ((Td40bce0*)this)->Other_40bce0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 MATCH_FUNC(0x40C520)
 char* S40GetBulk::Get_40C520()
 {
     return (char*)this + 0x1f8;
 }
-MATCH_FUNC(0x40CAD0)
-C_vt61D460* C_vt61D460::D_40CAD0(int flags)
-{
-    ((Td40cba0*)this)->Other_40cba0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 MATCH_FUNC(0x40CBC0)
 void S40SetBulk::SetInt_40CBC0(int v)
 {
     *(int*)((char*)this + 0xf0) = v;
-}
-MATCH_FUNC(0x40D4B0)
-C_vt61D4A0* C_vt61D4A0::D_40D4B0(int flags)
-{
-    ((Td40d640*)this)->Other_40d640();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
 }
 MATCH_FUNC(0x4107F0)
 C_vt61D608Ctors* C_vt61D608Ctors::Init_4107F0(int a4, int player)
@@ -501,7 +463,7 @@ C_vt61D608Ctors* C_vt61D608Ctors::Init_4107F0(int a4, int player)
     return this;
 }
 MATCH_FUNC(0x410820)
-Sd410820* Sd410820::D_410820(int flags)
+C_vt61D4E8* C_vt61D4E8::D_410820(int flags)
 {
     ((Td410840*)this)->Other_410840();
     if (flags & 1)
@@ -3231,20 +3193,8 @@ class Td55cd10 {
 public:
     void Other_55cd10();
 };
-class Sd55B500 {
-public:
-    Sd55B500* D_55B500(int flags);
-};
 
-class Td56e4f0 {
-public:
-    void Other_56e4f0();
-};
 
-class Td573360 {
-public:
-    void Other_573360();
-};
 
 MATCH_FUNC(0x52ADE0)
 void S52ADE0::Call_52ADE0(int v)
@@ -3358,25 +3308,9 @@ void C_vt627D4C::M_53CC50(int a1)
     ((T52AC50*)this)->Other_52AC50(a1);
 }
 MATCH_FUNC(0x55B500)
-Sd55B500* Sd55B500::D_55B500(int flags)
+C_vt62983C* C_vt62983C::D_55B500(int flags)
 {
     ((Td55cd10*)this)->Other_55cd10();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x56E010)
-C_vt629B74* C_vt629B74::D_56E010(int flags)
-{
-    ((Td56e4f0*)this)->Other_56e4f0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x571B50)
-C_vt629C5C* C_vt629C5C::D_571B50(int flags)
-{
-    ((Td573360*)this)->Other_573360();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

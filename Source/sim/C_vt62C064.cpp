@@ -20,15 +20,8 @@ C_vt62C064* C_vt62C064::D_5AD410(int flags)
     return this;
 }
 
-class S5ADE20 {
-public:
-    char pad_00[0x180];
-    void Set_5ADE20(int a, unsigned char b, unsigned char c,
-                    unsigned char d, unsigned char e, unsigned char f,
-                    unsigned char g);
-};
 MATCH_FUNC(0x5ADE20)
-void S5ADE20::Set_5ADE20(int a, unsigned char b, unsigned char c,
+void C_vt62C064::Set_5ADE20(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
@@ -111,16 +104,9 @@ void S5AE440::M_5AE4D0(int a, int b, int c)
     Vat_20(1);
 }
 
-class S5AE500 {
-public:
-    char pad_00[0x16c];
-    int field_16c;
-    unsigned char field_170;
-    void Set_5AE500(int a, unsigned char b);
-};
 
 MATCH_FUNC(0x5AE500)
-void S5AE500::Set_5AE500(int a, unsigned char b)
+void C_vt62C064::Set_5AE500(int a, unsigned char b)
 {
     field_16c = a;
     field_170 = b;
@@ -128,20 +114,15 @@ void S5AE500::Set_5AE500(int a, unsigned char b)
 
 #include "sim/S5AGetBulk.hpp"
 
-class S5ASetBulk {
-public:
-    void SetInt_5AED50(int v);
-    void SetInt_5AED60(int v);
-};
 
 MATCH_FUNC(0x5AED50)
-void S5ASetBulk::SetInt_5AED50(int v)
+void C_vt62C064::SetInt_5AED50(int v)
 {
     *(int*)((char*)this + 0x14c) = v;
 }
 
 MATCH_FUNC(0x5AED60)
-void S5ASetBulk::SetInt_5AED60(int v)
+void C_vt62C064::SetInt_5AED60(int v)
 {
     *(int*)((char*)this + 0x150) = v;
 }
@@ -225,30 +206,6 @@ S5B08F0* S5B08F0::Fill_5B08F0()
 // operator new (0x5F8F60) + the record init methods (no EH frame).
 extern void* __cdecl sub_5F8F60(int size);        // operator new
 class S4378C0 { public: void D_4378C0(); };       // folded empty destructor
-class S5B0910 {
-public:
-    int key_00;                    // +0x00 = -1
-    int key_04;                    // +0x04 = -1
-    int field_08;                  // +0x08
-    int key_0c;                    // +0x0C = -1
-    int key_10;                    // +0x10 = -1
-    int field_14;                  // +0x14
-    int field_18;                  // +0x18
-    int field_1c;                  // +0x1C
-    S5B08F0* rec_20;               // +0x20
-    int cap_24;                    // +0x24
-    int count_28;                  // +0x28
-    S5B0800** items_2c;            // +0x2C
-
-    S5B0910* Init_5B0910();
-    void Free_5B0970();
-    int Add_5B09E0(S5B0800* src);
-};
-class S5B08C0 {
-public:
-    S4378C0* obj_00;               // +0x00 owned object
-    void Free_5B08C0();
-};
 
 // Guest-only bodies (folded 0x4378C0 dtor, guest heap).
 #ifndef MATCHED_NATIVE

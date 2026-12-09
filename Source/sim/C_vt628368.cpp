@@ -114,50 +114,26 @@ C_vt628368_53F470::C_vt628368_53F470(int unit, int type, T53F310Target* target)
 extern void __stdcall sub_409600(int a1, int a2);
 // 0x53F520 — five-argument constructor wrapper with default fields at +0x40..+0x5c.
 extern char g_vt_628368f;
-class Sc53F520 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x1a];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    char byte_40;                 // +0x40
-    char pad_41[3];
-    float field_44;               // +0x44
-    float field_48;               // +0x48
-    char byte_4c;                 // +0x4c
-    char byte_4d;                 // +0x4d
-    char pad_4e[2];
-    int field_50;                 // +0x50
-    int field_54;                 // +0x54
-    int field_58;                 // +0x58
-    int field_5c;                 // +0x5c
-    Sc53F520* Init_53F520(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x53F520)
-Sc53F520* Sc53F520::Init_53F520(int a1, int a2, int a3, int a4, int a5)
+C_vt628368* C_vt628368::Init_53F520(int a1, int a2, int a3, int a4, int a5)
 {
     sub_409600(a1, 1);
     // Store order found by hill-climbing (see 0x5433C0).
-    this->byte_4c = 0;
+    (*(char*)&this->engaged_4c) = 0;
     this->field_30 = a2;
     this->byte_4d = 0;
-    this->field_20 = a3;
+    (*(int*)&this->x_20) = a3;
     this->field_50 = 0;
-    this->field_54 = 0;
-    this->field_44 = 1.0f;
-    this->field_58 = 0;
+    (*(int*)&this->seen_x_54) = 0;
+    this->range_44 = 1.0f;
+    (*(int*)&this->seen_y_58) = 0;
     this->field_48 = -1.0f;
-    this->field_5c = -1;
+    this->target_id_5c = -1;
     *(void**)this = &g_vt_628368f;
     this->type_04 = 0x68;
-    this->field_24 = a4;
+    (*(int*)&this->y_24) = a4;
     this->byte_40 = 0;
-    this->field_28 = a5;
+    (*(int*)&this->z_28) = a5;
     return this;
 }
 

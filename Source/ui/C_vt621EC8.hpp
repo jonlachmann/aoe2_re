@@ -21,4 +21,5 @@ public:
     TListNode* AddHead_499D90(TListItem* data);
     void Remove_499DD0(TListItem* data, TListNode* node);
     void MoveAfter_49A0E0(TListItem* data, int index);
+    C_vt621EC8* Init_499CA0();
 };

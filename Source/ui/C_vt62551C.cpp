@@ -58,3 +58,19 @@ C_vt62551C_4F29A0::~C_vt62551C_4F29A0()
     Destroy_4A2120(&f_7ec);
 }
 #endif
+
+// 0x4F3190 — with a saved game selected, hand its name to the main menu's
+// join path (0x4F1390) and drop this screen.
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt6251E4.hpp"
+MATCH_FUNC(0x4F3190)
+void C_vt62551C::Load_4F3190()
+{
+    if (*(char*)list_7f0->M_4BCE80()) {
+        C_vt6251E4* menu = (C_vt6251E4*)g_66EA48.M_49F630("Main Menu");
+        if (menu) {
+            menu->M_4F1390(list_7f0->M_4BCE80());
+            g_66EA48.M_49F960("Load Multiplayer Saved Game Screen");
+        }
+    }
+}

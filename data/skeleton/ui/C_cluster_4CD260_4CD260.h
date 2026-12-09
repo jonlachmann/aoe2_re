@@ -6,6 +6,6 @@
 
 class C_cluster_4CD260 {
 public:
-    void method_000();  // sub_4CD260 [lifted]
+    void method_000();  // sub_4CD260 [matched] — Source/ui/C_vt623E50.cpp
     void method_001();  // sub_5C0950 [matched] — Source/sim/C_vt62C470.cpp
 };

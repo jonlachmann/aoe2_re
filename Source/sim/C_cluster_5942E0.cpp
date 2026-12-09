@@ -1,4 +1,54 @@
 #include "C_cluster_5942E0.hpp"
+#include <string.h>
+
+// 0x592960 — destructor body: free every row's id lists, then the four
+// tables.
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x592960)
+void C_cluster_5942E0::Free_592960()
+{
+    int i;
+    if (arr_4) {
+        for (i = 0; i < count_0; i++) {
+            if (arr_4[i].list_10)
+                sub_5F90B0(arr_4[i].list_10);
+            if (arr_4[i].list_18)
+                sub_5F90B0(arr_4[i].list_18);
+            if (arr_4[i].list_20)
+                sub_5F90B0(arr_4[i].list_20);
+        }
+        sub_5F90B0(arr_4);
+    }
+    if (arr_c) {
+        for (i = 0; i < count_8; i++) {
+            if (arr_c[i].list_14)
+                sub_5F90B0(arr_c[i].list_14);
+            if (arr_c[i].list_1c)
+                sub_5F90B0(arr_c[i].list_1c);
+            if (arr_c[i].list_24)
+                sub_5F90B0(arr_c[i].list_24);
+        }
+        sub_5F90B0(arr_c);
+    }
+    if (arr_14) {
+        for (i = 0; i < count_10; i++) {
+            if (arr_14[i].list_1c)
+                sub_5F90B0(arr_14[i].list_1c);
+        }
+        sub_5F90B0(arr_14);
+    }
+    if (arr_1c) {
+        for (i = 0; i < count_18; i++) {
+            if (arr_1c[i].list_14)
+                sub_5F90B0(arr_1c[i].list_14);
+            if (arr_1c[i].list_1c)
+                sub_5F90B0(arr_1c[i].list_1c);
+            if (arr_1c[i].list_24)
+                sub_5F90B0(arr_1c[i].list_24);
+        }
+        sub_5F90B0(arr_1c);
+    }
+}
 
 // 0x593BD0 — store a value into the row of table k (1..4, selected by the low
 // byte of a1) whose first dword equals the id; 1 on a hit, 0 otherwise. The
@@ -239,6 +289,68 @@ int C_cluster_5942E0::Layout_594060()
         Links_594E90(row);
     }
     return 1;
+}
+
+// 0x5945E0 — clear the per-row link/depth state of all four tables.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x5945E0)
+void C_cluster_5942E0::Clear_5945E0()
+{
+    int i;
+    for (i = 0; i < count_0; i++) {
+        S595380Rec* r = &arr_4[i];
+        r->b78 = 0;
+        memset(r->b79, 0, 10);
+        memset(r->b83, 0, 10);
+        r->b8d = 0;
+    }
+    for (i = 0; i < count_8; i++) {
+        S5953D0Rec* r = &arr_c[i];
+        r->b7c = 0;
+        memset(r->b7d, 0, 5);
+        memset(r->b82, 0, 5);
+    }
+    for (i = 0; i < count_10; i++) {
+        S595420* r = &arr_14[i];
+        r->f74 = 0;
+        r->f78 = 0;
+    }
+    for (i = 0; i < count_18; i++) {
+        S595470Rec* r = &arr_1c[i];
+        r->f7c = 0;
+        r->f80 = 0;
+    }
+}
+#pragma function(memset)
+
+// 0x5946C0 — set every row's state (v in 1..6) except rows already in
+// state keep.
+MATCH_FUNC(0x5946C0)
+void C_cluster_5942E0::SetAll_5946C0(int v, int keep)
+{
+    int i;
+    if (v < 1 || v > 6)
+        return;
+    for (i = 0; i < count_0; i++) {
+        S595380Rec* r = &arr_4[i];
+        if (r->f4 != keep)
+            r->f4 = v;
+    }
+    for (i = 0; i < count_8; i++) {
+        S5953D0Rec* r = &arr_c[i];
+        if (r->f8 != keep)
+            r->f8 = v;
+    }
+    for (i = 0; i < count_10; i++) {
+        S595420* r = &arr_14[i];
+        if (r->f8 != keep)
+            r->f8 = v;
+    }
+    for (i = 0; i < count_18; i++) {
+        S595470Rec* r = &arr_1c[i];
+        if (r->f4 != keep)
+            r->f4 = v;
+    }
 }
 
 // 0x594790 — 0x84-table links of a 0x90 row: every root child gets depth 4
@@ -764,4 +876,24 @@ int C_cluster_5942E0::M_595580(S5953D0Rec* rec)
         }
     }
     return res;
+}
+
+// 0x595A20 — count the 0x84 rows and the placed (+0x14 >= 0) 0x7C rows in
+// state 2, 4 or 5.
+MATCH_FUNC(0x595A20)
+int C_cluster_5942E0::Count_595A20()
+{
+    int n = 0;
+    int i;
+    for (i = 0; i < count_18; i++) {
+        S595470Rec* r = &arr_1c[i];
+        if (r && (r->f4 == 2 || r->f4 == 4 || r->f4 == 5))
+            n++;
+    }
+    for (i = 0; i < count_10; i++) {
+        S595420* r = &arr_14[i];
+        if (r && r->f14 >= 0 && (r->f8 == 2 || r->f8 == 4 || r->f8 == 5))
+            n++;
+    }
+    return n;
 }

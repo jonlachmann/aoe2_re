@@ -2,6 +2,7 @@
 // vtable 0x61D890, app/C_vt61D890.hpp) whose slots 53/54 are
 // overridden here. VC6-only view of the AI object; the unit at +0x04 is the
 // authoritative C_vt61CE24.
+#include "C_vt629E10.hpp"
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61CE24.hpp"
 
@@ -73,68 +74,6 @@ C_vt629E10_583FA0::C_vt629E10_583FA0(C_vt61CE24* unit, int b) : C_cluster_411D20
 }
 
 struct S629E10Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-class C_vt629E10 {
-public:
-    virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
-    virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
-    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C();
-    virtual void m_30(); virtual void m_34(); virtual void m_38(); 
-    virtual int V_3C(int a, int b, int c, int d, int e, int f);   // +0x3C
-    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C();
-    virtual void m_50(); virtual void m_54(); virtual void m_58(); virtual void m_5C();
-    virtual void m_60(); virtual void m_64(); virtual void m_68(); virtual void m_6C();
-    virtual void m_70(); virtual void m_74(); virtual void m_78(); virtual void m_7C();
-    virtual void m_80(); virtual void m_84(); virtual void m_88(); 
-    virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
-    virtual void m_90(); virtual void m_94();
-    virtual int V_98(float x, float y, float z, int a);   // +0x98
-    virtual void m_9C();
-    virtual int V_A0(int a, int b);   // +0xA0
-
-    C_vt61CE24* unit_04;             // +0x04
-    char pad_08[0x28 - 8];
-    int field_28;                    // +0x28 current target (-1 none)
-    char pad_2c[0x9c - 0x2c];
-    int* arr_9c;                     // +0x9C ids seen
-    int num_a0;                      // +0xA0
-    char pad_a4[4];
-    int max_a8;                      // +0xA8
-    char pad_ac[0x1a0 - 0xac];
-    float home_x_1a0;                // +0x1A0 home point
-    float home_y_1a4;                // +0x1A4
-
-    int Notify_417A40(S629E10Notify* n, unsigned long t);   // base slot 53
-    void F_419700(unsigned long t);
-    int Notify_5841C0(S629E10Notify* n, unsigned long t);
-    int Update_584300(int a1);
-
-    int Contains(int v) {
-        for (int i = 0; i < num_a0; i++) {
-            if (i >= max_a8) return 0;
-            if (arr_9c[i] == v) return 1;
-        }
-        return 0;
-    }
-    void Add(int v) {
-        if (num_a0 > max_a8 - 1) {
-            int need = num_a0 + 1;
-            int size;
-            if (need < max_a8) size = need;
-            else size = max_a8 + 32 > need ? max_a8 + 32 : need;
-            int* p = new int[size];
-            if (p != 0) {
-                for (int i = 0; i < max_a8 && i < size; i++)
-                    p[i] = arr_9c[i];
-                delete[] arr_9c;
-                arr_9c = p;
-                max_a8 = size;
-            }
-        }
-        arr_9c[num_a0] = v;
-        num_a0++;
-    }
-    void AddUnique(int v) { if (!Contains(v)) Add(v); }
-};
 
 // 0x5841C0 — slot 53 (notify): 0x1F4 with no count re-arms the timer
 // (0x419700) and returns 4, else records the caller, flags the unit

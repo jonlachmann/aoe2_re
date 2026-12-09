@@ -140,13 +140,8 @@ class Tc43A380 {
 public:
     void Other_43A380(int a1, int a2);
 };
-class Sc58AA50 {
-public:
-    int vtable_00;
-    Sc58AA50* Init_58AA50(int a1, int a2);
-};
 MATCH_FUNC(0x58AA50)
-Sc58AA50* Sc58AA50::Init_58AA50(int a1, int a2)
+C_vt62AAE0* C_vt62AAE0::Init_58AA50(int a1, int a2)
 {
     ((Tc43A380*)this)->Other_43A380(a1, a2);
     *(void**)this = &g_vt_62AAE0;
@@ -261,6 +256,28 @@ void C_vt62AAE0::M_58AAA0(void* c)
     virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #define VD100(p) VD10(p##0) VD10(p##1) VD10(p##2) VD10(p##3) VD10(p##4) VD10(p##5) VD10(p##6) VD10(p##7) VD10(p##8) VD10(p##9)
 
+// 0x58ACE0 — execute command 4 (player-level order at x/y): a tech with
+// +0x70 == 1 forces range 9; then the player's slot +0xA4.
+struct T62AAE0Cmd04 { char kind; char pad1; short id; unsigned char player; char pad5[3]; float x, y, r; };
+struct T58ACE0Tech { char pad_00[0x70]; char b70; };
+class T58ACE0Player {
+public:
+    VD10(a) VD10(b) VD10(c) VD10(d)
+    virtual void vA0();
+    virtual void Order_A4(int id, float x, float y, float r, int f);   // +0xA4
+    char pad_04[0x74 - 4];
+    T58ACE0Tech** techs_74;       // +0x74
+};
+MATCH_FUNC(0x58ACE0)
+void C_vt62AAE0::Do04_58ACE0(T62AAE0Cmd04* c)
+{
+#ifndef MATCHED_NATIVE
+    if (((T58ACE0Player*)(T62AAE0Player*)world_4->players_4c[c->player])->techs_74[c->id]->b70 == 1)
+        c->r = 9.0f;
+    ((T58ACE0Player*)(T62AAE0Player*)world_4->players_4c[c->player])->Order_A4(c->id, c->x, c->y, c->r, 1);
+#endif
+}
+
 class T58AD40Action { public: void M_412BF0(int v); void M_416DA0(int target, int a, float x, float y, float z); };
 class T58AD40Ai;
 class T58AD40Unit;
@@ -323,6 +340,69 @@ void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
     T58AD40Owner* p = (T58AD40Owner*)(T62AAE0Player*)world_4->players_4c[c->player];
     if (p)
         p->M_16C(0, c->a, c->id, c->b);
+#endif
+}
+
+// 0x58AEC0 — execute command 0x65 (start a queued tech at a building): as
+// 0x58AD40 but the tech must be available (+0x102C row) and match the
+// world's tech row (+0x1F4), and 0x530A20 starts it; else the player's slot
+// +0x178 reports the failure.
+struct T58AEC0Avail { char pad_00[4]; short w4; char pad_06[0x10 - 6]; };   // 0x10-byte rows
+struct T58AEC0Tech { char pad_00[0x30]; short w30; char pad_32[0x44 - 0x32]; };   // 0x44-byte rows
+struct T58AEC0Avails { T58AEC0Avail* rows_0; };
+struct T58AEC0Techs { T58AEC0Tech* rows_0; };
+struct T58AEC0World { char pad_00[0x1f4]; T58AEC0Techs* techs_1f4; };
+class T58AEC0Owner {
+public:
+    VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f) VD10(g) VD10(h) VD10(i)
+    virtual void v_168(); virtual void v_16C(); virtual void v_170(); virtual void v_174();
+    virtual void Fail_178(int a, int id, int c, int b);   // +0x178
+    char pad_04[0x8c - 4];
+    T58AEC0World* world_8c;       // +0x8C
+    char pad_90[0x102c - 0x90];
+    T58AEC0Avails* avail_102c;    // +0x102C
+};
+class T58AEC0Unit {
+public:
+    VD100(a) VD100(b) VD10(c0)
+    virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223();
+    virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
+    virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
+    char pad_04[8 - 4];
+    T58AD40Type* type_8;          // +0x08
+    T58AEC0Owner* owner_c;        // +0x0C
+    char pad_10[0x48 - 0x10];
+    char state_48;                // +0x48
+    char pad_49[0x220 - 0x49];
+    int f220;                     // +0x220
+    char M_530A20(int a, int b);
+    T58AD40Action* Get_52BDA0();
+};
+MATCH_FUNC(0x58AEC0)
+void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
+{
+#ifndef MATCHED_NATIVE
+    M_43E480(c->id, -1, -1.0f, -1.0f);
+    ((T58AD40Player*)(T62AAE0Player*)world_4->players_4c[c->player])->M_5A3830(c->a, 1);
+    T58AEC0Unit* o = (T58AEC0Unit*)world_4->Get_5EA420(c->id);
+    if (o) {
+        o->f220 = 0;
+        if (o->type_8->kind_4 == 0x50 && o->state_48 == 2 && o->owner_c->avail_102c->rows_0[c->a].w4 == 1
+            && o->owner_c->world_8c->techs_1f4->rows_0[c->a].w30 == o->type_8->w10) {
+            short a1, a2, a3;
+            o->Order_36C(&a1, &a2, &a3, 0, 0);
+            if (a1 != 0x67 && a1 != 0x66 && a1 != 0x7b && a1 != 0x7c && a1 != 0x7d && o->M_530A20(c->a, c->b)) {
+                if (o->Get_52BDA0()) {
+                    o->Get_52BDA0()->M_412BF0(0x26c);
+                    o->Get_52BDA0()->M_416DA0(c->b, -1, -1.0f, -1.0f, -1.0f);
+                }
+                return;
+            }
+        }
+    }
+    T58AEC0Owner* p = (T58AEC0Owner*)(T62AAE0Player*)world_4->players_4c[c->player];
+    if (p)
+        p->Fail_178(c->a, c->id, -1, c->b);
 #endif
 }
 
@@ -630,67 +710,10 @@ struct T62AAE0XIds {              // count at +1, a player byte at +2, ids at +0
     float f4; float f8; int ids[1];
 };
 
-class T62AAE0X {
-public:
-    char pad_00[4];
-    T62AAE0XWorld* world_4;       // +0x04
-    T62AAE0XObj* Find_43A700(int id);
-    int Place_58B870(class T62AAE0XBPlayer* p, class T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out);
-    void M_43E480(int id, int a, float x, float y);
-    void Do104_58BA00(T62AAE0XIds* c);
-    void Do106_58BE60(unsigned char* c);
-    void Do107_58BEA0(unsigned char* c);
-    void Do109_58C2F0(unsigned char* c);
-    void Do110_58C330(unsigned char* c);
-    void Do116_58C3C0(unsigned char* c);
-    void Do118_58CB30(unsigned char* c);
-    void Do119_58CBB0(unsigned char* c);
-    void Do111_58CC30(unsigned char* c);
-    void Do114_58CF80(unsigned char* c);
-    void Do115_58D040(unsigned char* c);
-    void Do120_58D160(unsigned char* c);
-    void Do121_58D270(unsigned char* c);
-    void Do122_58D3C0(unsigned char* c);
-    void Do126_58D4E0(unsigned char* c);
-    void Do123_58D400(unsigned char* c);
-    void Do124_58D440(unsigned char* c);
-    void Do125_58D470(unsigned char* c);
-    void Do117_58C420(unsigned char* c);
-    void Do127_58D850(unsigned char* c);
-    void Do128_58D8B0(unsigned char* c);
-    int Submit_43D4A0(void* p, int size, int player);
-    void M_58D950(T62AAE0XObj* o, int a);
-    void M_58D9D0(int player, int id, int a, int b);
-    void M_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d);
-    void M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e);
-    void M_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f);
-    void M_58DE30(short a, unsigned char b);
-    void M_58DE90(short a, short b, short c);
-    void M_58DF00(short a, unsigned char b);
-    void M_58DF50(int a);
-    void M_58DF90(short a);
-    void M_58DFD0(short a);
-    void M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e);
-    void M_58E080(T62AAE0XObj* o);
-    void M_58E0E0(T62AAE0XObj** objs, short n, int a, int b);
-    void M_58E1A0(short a, short b);
-    void M_58E230(T62AAE0XObj** objs, short n, int a);
-    void M_58E2E0(int a, int player, int b);
-    void M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o);
-    void M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c);
-    void M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e);
-    void M_58E590(T62AAE0XObj* o, short a, short b);
-    void M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d);
-    void M_58E6A0(int id);
-    void M_58E700(unsigned char player, unsigned char snd, int id, float x, float y);
-    void M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b);
-    void M_58E8B0(int id);
-    void M_58E910(unsigned char a, unsigned char b, int c);
-    void M_58E950(unsigned char a, unsigned char b, int c);
-    void M_58E990(T62AAE0XObj* o);
-    void M_58E9D0(T62AAE0XObj* o, char c);
-    void M_58EA20(T62AAE0XObj* o);
-};
+// T62AAE0X (the former view of this class) is folded into C_vt62AAE0; the
+// executors below see the world and the objects through these views:
+#define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
+#define FindX(id) ((T62AAE0XObj*)Find_43A700(id))
 
 #define PB(o) (*(unsigned char*)(c + (o)))
 #define PC(o) (*(char*)(c + (o)))
@@ -719,9 +742,9 @@ public:
     char b6c;                     // +0x6C
 };
 MATCH_FUNC(0x58B870)
-int T62AAE0X::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out)
+int C_vt62AAE0::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out)
 {
-    if (a7 && world_4->M_5EA2C0(-1, 0x1b, x - dx, y - dy, &a7, 0) == -1)
+    if (a7 && world_4x->M_5EA2C0(-1, 0x1b, x - dx, y - dy, &a7, 0) == -1)
         return 0;
     int ok = 0;
     x += dx;
@@ -732,9 +755,9 @@ int T62AAE0X::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x, 
         if (!t->Can_24(p, fx, fy, 0, 1, t->b6c, 0, 1, 1, 1, 0, 0)) {
             x += dx;
             y += dy;
-            char k = world_4->map_34->M_481740(x, y);
-            if (k == 1 || k == 2 || world_4->M_5EA2C0(-1, 0x1b, x, y, &a7, 0) != -1
-                || world_4->M_5EA2C0(-1, 0xf, x, y, &a7, 0) != -1) {
+            char k = world_4x->map_34->M_481740(x, y);
+            if (k == 1 || k == 2 || world_4x->M_5EA2C0(-1, 0x1b, x, y, &a7, 0) != -1
+                || world_4x->M_5EA2C0(-1, 0xf, x, y, &a7, 0) != -1) {
                 if (p->M_59F980(t->w10, 1.0f, 0)) {
                     T62AAE0XObj* o = t->Make_68(p, fx, fy, 0, a2);
                     if (o)
@@ -749,13 +772,13 @@ int T62AAE0X::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x, 
 
 // 0x58BA00 — command 104: move each listed unit (+0xC ids) to (x, y).
 MATCH_FUNC(0x58BA00)
-void T62AAE0X::Do104_58BA00(T62AAE0XIds* c)
+void C_vt62AAE0::Do104_58BA00(T62AAE0XIds* c)
 {
     int* ids = c->ids;
-    if (!world_4->players_4c[c->player])
+    if (!world_4x->players_4c[c->player])
         return;
     for (int i = 0; i < c->count; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (o) {
             o->M_52C120();
             o->V1A4((int)c->f4, (int)c->f8, 1);
@@ -912,21 +935,21 @@ done:;
 // 0x58BE60 — command 106: object (+4) of a building class owned by the
 // player id at +8 runs slot +0x358.
 MATCH_FUNC(0x58BE60)
-void T62AAE0X::Do106_58BE60(unsigned char* c)
+void C_vt62AAE0::Do106_58BE60(unsigned char* c)
 {
-    T62AAE0XObj* o = world_4->Get_5EA420(PI(4));
+    T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (o && o->type_8->kind_4 >= 0x46 && PI(8) == o->owner_c->f9c)
         o->V358();
 }
 
 // 0x58BEA0 — command 107: listed units of a few types get slot +0x174.
 MATCH_FUNC(0x58BEA0)
-void T62AAE0X::Do107_58BEA0(unsigned char* c)
+void C_vt62AAE0::Do107_58BEA0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (o) {
             T62AAE0XType* t = o->type_8;
             short id = t->id_10;
@@ -939,12 +962,12 @@ void T62AAE0X::Do107_58BEA0(unsigned char* c)
 
 // 0x58C2F0 — command 109: set +0x4C of every listed unit (+8 ids).
 MATCH_FUNC(0x58C2F0)
-void T62AAE0X::Do109_58C2F0(unsigned char* c)
+void C_vt62AAE0::Do109_58C2F0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 8);
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (o)
             o->w4c = PS(4);
     }
@@ -953,18 +976,18 @@ void T62AAE0X::Do109_58C2F0(unsigned char* c)
 // 0x58C330 — command 110: if any listed unit is free, all free ones get
 // target (+4) through 0x536CE0.
 MATCH_FUNC(0x58C330)
-void T62AAE0X::Do110_58C330(unsigned char* c)
+void C_vt62AAE0::Do110_58C330(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 8);
-    T62AAE0XObj* t = Find_43A700(PI(4));
+    T62AAE0XObj* t = FindX(PI(4));
     if (!t)
         return;
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (o && !o->M_52C040()) {
             for (int j = 0; j < n; j++) {
-                T62AAE0XObj* u = Find_43A700(ids[j]);
+                T62AAE0XObj* u = FindX(ids[j]);
                 if (u && !u->M_52C040())
                     u->M_536CE0(t);
             }
@@ -975,15 +998,15 @@ void T62AAE0X::Do110_58C330(unsigned char* c)
 
 // 0x58C3C0 — command 116: listed units (+0xC) act on target (+4) with +8.
 MATCH_FUNC(0x58C3C0)
-void T62AAE0X::Do116_58C3C0(unsigned char* c)
+void C_vt62AAE0::Do116_58C3C0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
-    T62AAE0XObj* t = Find_43A700(PI(4));
+    T62AAE0XObj* t = FindX(PI(4));
     if (!t)
         return;
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (o)
             o->M_536E80(t, PC(8));
     }
@@ -1029,13 +1052,13 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // call, permute.py (no gain).
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x58C420)
-void T62AAE0X::Do117_58C420(unsigned char* c)
+void C_vt62AAE0::Do117_58C420(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0x18);
     if (PB(8) == 6) {
         for (int k = 0; k < n; k++) {
-            T62AAE0XObj* u = Find_43A700(ids[k]);
+            T62AAE0XObj* u = FindX(ids[k]);
             if (u && !u->M_52C040())
                 goto go;
         }
@@ -1044,7 +1067,7 @@ void T62AAE0X::Do117_58C420(unsigned char* c)
 go:
     T62AAE0XObj* target = 0;
     if (PI(4) != -1)
-        target = world_4->Get_5EA420(PI(4));
+        target = world_4x->Get_5EA420(PI(4));
     if (PB(8) == 5 && target) {
         g_6670ac.count = 0;
         g_665660.Build_43ECC0((int*)(c + 0x18), n, target, target->x_38, target->y_3c, 0);
@@ -1055,15 +1078,15 @@ go:
             if (gids == 0 || gcnt <= 0)
                 continue;
             T62AAE0XGroup* g;
-            int gid = world_4->FindGroup_5EB290(gids, gcnt);
+            int gid = world_4x->FindGroup_5EB290(gids, gcnt);
             if (gid != -1) {
-                g = world_4->Group_5EB0F0(gid);
+                g = world_4x->Group_5EB0F0(gid);
                 if (g == 0)
                     continue;
                 if (g->count_d0 != gcnt)
-                    g = world_4->NewGroup_5EB120(1);
+                    g = world_4x->NewGroup_5EB120(1);
             } else
-                g = world_4->NewGroup_5EB120(1);
+                g = world_4x->NewGroup_5EB120(1);
             if (g == 0)
                 continue;
             if (g->Reset_94(1) == 1) {
@@ -1081,17 +1104,17 @@ go:
             g->Order_46E6D0(0x2713, target, target->x_38, target->y_3c, 0);
         }
         for (i = 0; i < g_6670ac.count; i++) {
-            T62AAE0XGroup* g = world_4->Group_5EB0F0(g_6670ac.ids[i]);
+            T62AAE0XGroup* g = world_4x->Group_5EB0F0(g_6670ac.ids[i]);
             if (g)
                 g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
         }
         g_669554++;
         for (int j = 0; j < g_665660.field_04; j++) {
-            T62AAE0XObj* u = world_4->Get_5EA420(g_665660.Unit_43EBB0(j));
+            T62AAE0XObj* u = world_4x->Get_5EA420(g_665660.Unit_43EBB0(j));
             if (u == 0)
                 continue;
             if (u->group_78 != -1) {
-                T62AAE0XGroup* g = world_4->Group_5EB0F0(u->group_78);
+                T62AAE0XGroup* g = world_4x->Group_5EB0F0(u->group_78);
                 if (g)
                     g->Remove_46BE70(u->id_4);
             }
@@ -1099,7 +1122,7 @@ go:
         }
     }
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (!o || o->state_48 != 2)
             continue;
         int busy = 0;
@@ -1195,9 +1218,9 @@ go:
 
 // 0x58CB30 — command 118: player (+1) trade/tribute request, two shapes.
 MATCH_FUNC(0x58CB30)
-void T62AAE0X::Do118_58CB30(unsigned char* c)
+void C_vt62AAE0::Do118_58CB30(unsigned char* c)
 {
-    T62AAE0XWorld* w = world_4;
+    T62AAE0XWorld* w = world_4x;
     if (w->f198 == 0) {
         void* e = c + 0xe;
         if (PC(4) == 0)
@@ -1209,9 +1232,9 @@ void T62AAE0X::Do118_58CB30(unsigned char* c)
 
 // 0x58CBB0 — command 119: queue (+0xA > 0) or unqueue tech +8 at building +4.
 MATCH_FUNC(0x58CBB0)
-void T62AAE0X::Do119_58CBB0(unsigned char* c)
+void C_vt62AAE0::Do119_58CBB0(unsigned char* c)
 {
-    T62AAE0XObj* o = world_4->Get_5EA420(PI(4));
+    T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
         return;
     T62AAE0XTech* t = o->owner_c->techs_74[PS(8)];
@@ -1238,19 +1261,19 @@ struct T62AAE0XCmd6F {            // 0x6F unit list order
     int ids[1];                   // +0x14
 };
 MATCH_FUNC(0x58CC30)
-void T62AAE0X::Do111_58CC30(unsigned char* cc)
+void C_vt62AAE0::Do111_58CC30(unsigned char* cc)
 {
     T62AAE0XCmd6F* c = (T62AAE0XCmd6F*)cc;
     int n = c->count;
     int* ids = c->ids;
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (!o)
             continue;
         if (o->type_8->kind_4 == 0x50) {
             T62AAE0XType* tt = 0;
             if (c->mode == 4 || c->mode == 6) {
-                T62AAE0XObj* t = world_4->Get_5EA420(c->target);
+                T62AAE0XObj* t = world_4x->Get_5EA420(c->target);
                 if (t)
                     tt = t->type_8;
             }
@@ -1304,7 +1327,7 @@ void T62AAE0X::Do111_58CC30(unsigned char* cc)
                 u->b184 = 0;
             }
         } else if (c->mode == 3) {
-            T62AAE0XObj* t = world_4->Get_5EA420(c->target);
+            T62AAE0XObj* t = world_4x->Get_5EA420(c->target);
             if (!t)
                 continue;
             float x, y;
@@ -1327,9 +1350,9 @@ void T62AAE0X::Do111_58CC30(unsigned char* cc)
 // 0x58CF80 — command 114: toggle the object's slot +0x2D8 state, report it
 // (strings 0x2B/0x2C) and refresh the map when it is ours.
 MATCH_FUNC(0x58CF80)
-void T62AAE0X::Do114_58CF80(unsigned char* c)
+void C_vt62AAE0::Do114_58CF80(unsigned char* c)
 {
-    T62AAE0XObj* o = world_4->Get_5EA420(PI(4));
+    T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
         return;
     o->V2DC(o->V2D8() == 0);
@@ -1341,7 +1364,7 @@ void T62AAE0X::Do114_58CF80(unsigned char* c)
         else
             g_6645c4X->M_4222C0(0x2c, x, y);
     }
-    if ((o->b36 & 1) && o->owner_c->f9c == world_4->player_94 && g_6645c4X->map_149c)
+    if ((o->b36 & 1) && o->owner_c->f9c == world_4x->player_94 && g_6645c4X->map_149c)
         g_6645c4X->map_149c->M_4DF6B0();
 }
 
@@ -1357,22 +1380,22 @@ struct T62AAE0XCmd73 {            // 0x73 flare
     unsigned char snd;            // +0x1D
 };
 MATCH_FUNC(0x58D040)
-void T62AAE0X::Do115_58D040(unsigned char* cc)
+void C_vt62AAE0::Do115_58D040(unsigned char* cc)
 {
     T62AAE0XCmd73* c = (T62AAE0XCmd73*)cc;
     T62AAE0XObj* o = 0;
     if (c->id != -1)
-        o = world_4->Get_5EA420(c->id);
-    if ((short)c->player == world_4->player_94)
+        o = world_4x->Get_5EA420(c->id);
+    if ((short)c->player == world_4x->player_94)
         g_6645c4X->M_4222C0(0x18, 0, 0);
-    for (int i = 1; i < world_4->nplayers_48; i++) {
+    for (int i = 1; i < world_4x->nplayers_48; i++) {
         if (c->on[i]) {
             T62AAE0XObj* r;
             if (o)
-                r = world_4->players_4c[i]->VA4(0x112, o->x_38, o->y_3c, o->z_40, 0);
+                r = world_4x->players_4c[i]->VA4(0x112, o->x_38, o->y_3c, o->z_40, 0);
             else
-                r = world_4->players_4c[i]->VA4(0x112, c->x, c->y, 0, 0);
-            if (r && i == world_4->player_94 && !g_664524->M_422DB0(c->snd)) {
+                r = world_4x->players_4c[i]->VA4(0x112, c->x, c->y, 0, 0);
+            if (r && i == world_4x->player_94 && !g_664524->M_422DB0(c->snd)) {
                 g_6645c4X->M_4222C0(0x11, 0, 0);
                 T62AAE0XView* v = g_6645c4X->V30();
                 if (v)
@@ -1385,14 +1408,14 @@ void T62AAE0X::Do115_58D040(unsigned char* cc)
 // 0x58D160 — command 120: set the gather point (+4 target, +8, +0xC/+0x10
 // x/y) of every listed building (+0x14 ids) that can train something.
 MATCH_FUNC(0x58D160)
-void T62AAE0X::Do120_58D160(unsigned char* c)
+void C_vt62AAE0::Do120_58D160(unsigned char* c)
 {
     void* buf;
     short cnt;
     int n = PB(1);
     int* ids = (int*)(c + 0x14);
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (o) {
             int ok = 0;
             buf = 0;
@@ -1418,36 +1441,36 @@ void T62AAE0X::Do120_58D160(unsigned char* c)
 // 0x58D270 — command 121: place (slot +0xA4, type 0xA2) or move (slot
 // +0x38) the owner's marker object to the object's position.
 MATCH_FUNC(0x58D270)
-void T62AAE0X::Do121_58D270(unsigned char* c)
+void C_vt62AAE0::Do121_58D270(unsigned char* c)
 {
-    T62AAE0XObj* o = world_4->Get_5EA420(PI(4));
+    T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
         return;
-    T62AAE0XPlayer* p = world_4->players_4c[o->owner_c->f9c];
+    T62AAE0XPlayer* p = world_4x->players_4c[o->owner_c->f9c];
     if (p->f1bec == 0) {
         T62AAE0XObj* r = p->VA4(0xa2, o->x_38, o->y_3c, o->z_40, 0);
         if (r) {
-            world_4->players_4c[o->owner_c->f9c]->f1bec = r->id_4;
-            world_4->players_4c[o->owner_c->f9c]->f1bf0 = o->x_38;
-            world_4->players_4c[o->owner_c->f9c]->f1bf4 = o->y_3c;
-            world_4->players_4c[o->owner_c->f9c]->f1bf8 = o->z_40;
+            world_4x->players_4c[o->owner_c->f9c]->f1bec = r->id_4;
+            world_4x->players_4c[o->owner_c->f9c]->f1bf0 = o->x_38;
+            world_4x->players_4c[o->owner_c->f9c]->f1bf4 = o->y_3c;
+            world_4x->players_4c[o->owner_c->f9c]->f1bf8 = o->z_40;
         }
     } else {
-        T62AAE0XObj* r = world_4->Get_5EA420(p->f1bec);
+        T62AAE0XObj* r = world_4x->Get_5EA420(p->f1bec);
         if (r) {
             r->V38(o->x_38, o->y_3c, o->z_40);
-            world_4->players_4c[o->owner_c->f9c]->f1bf0 = o->x_38;
-            world_4->players_4c[o->owner_c->f9c]->f1bf4 = o->y_3c;
-            world_4->players_4c[o->owner_c->f9c]->f1bf8 = o->z_40;
+            world_4x->players_4c[o->owner_c->f9c]->f1bf0 = o->x_38;
+            world_4x->players_4c[o->owner_c->f9c]->f1bf4 = o->y_3c;
+            world_4x->players_4c[o->owner_c->f9c]->f1bf8 = o->z_40;
         }
     }
 }
 
 // 0x58D3C0 — command 122.
 MATCH_FUNC(0x58D3C0)
-void T62AAE0X::Do122_58D3C0(unsigned char* c)
+void C_vt62AAE0::Do122_58D3C0(unsigned char* c)
 {
-    T62AAE0XPlayer* p = world_4->players_4c[PB(1)];
+    T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
         M_43E480(PI(4), -1, -1.0f, -1.0f);
         p->M_5A4B70(PC(2));
@@ -1456,9 +1479,9 @@ void T62AAE0X::Do122_58D3C0(unsigned char* c)
 
 // 0x58D400 — command 123.
 MATCH_FUNC(0x58D400)
-void T62AAE0X::Do123_58D400(unsigned char* c)
+void C_vt62AAE0::Do123_58D400(unsigned char* c)
 {
-    T62AAE0XPlayer* p = world_4->players_4c[PB(1)];
+    T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
         M_43E480(PI(4), -1, -1.0f, -1.0f);
         p->M_5A4C50(PC(2));
@@ -1467,23 +1490,23 @@ void T62AAE0X::Do123_58D400(unsigned char* c)
 
 // 0x58D440 — command 124: the object's owner runs 0x5A5840.
 MATCH_FUNC(0x58D440)
-void T62AAE0X::Do124_58D440(unsigned char* c)
+void C_vt62AAE0::Do124_58D440(unsigned char* c)
 {
-    T62AAE0XObj* o = Find_43A700(PI(4));
+    T62AAE0XObj* o = FindX(PI(4));
     if (o)
         o->owner_c->M_5A5840(PI(8), o);
 }
 
 // 0x58D470 — command 125: listed units (+0xC) get value +4 via 0x537CD0.
 MATCH_FUNC(0x58D470)
-void T62AAE0X::Do125_58D470(unsigned char* c)
+void C_vt62AAE0::Do125_58D470(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
-    if (!world_4->players_4c[PB(2)] || PS(4) == -1)
+    if (!world_4x->players_4c[PB(2)] || PS(4) == -1)
         return;
     for (int i = 0; i < n; i++) {
-        T62AAE0XObj* o = Find_43A700(ids[i]);
+        T62AAE0XObj* o = FindX(ids[i]);
         if (o) {
             o->M_52C120();
             o->M_537CD0(PS(4));
@@ -1518,23 +1541,23 @@ public:
 // split / temp / double-cast / inline-assign-in-args forms and
 // Scripts/permute.py (climb + pragmas): no exact form.
 WIP_FUNC(0x58D4E0)
-void T62AAE0X::Do126_58D4E0(unsigned char* c)
+void C_vt62AAE0::Do126_58D4E0(unsigned char* c)
 {
-    T62AAE0XObj* o = Find_43A700(PI(4));
+    T62AAE0XObj* o = FindX(PI(4));
     if (!o || o->type_8->w16 != 0x2b || o->state_48 != 2)
         return;
-    float x = o->x_38 - o->type_8->f34 - ((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->f34 - 0.01f;
+    float x = o->x_38 - o->type_8->f34 - ((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->f34 - 0.01f;
     float y = o->y_3c;
-    if (((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->Can_24(world_4->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
+    if (((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->Can_24(world_4x->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
         x = o->x_38;
-        y = o->type_8->f38; y += ((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->f38; y += o->y_3c;
-        if (((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->Can_24(world_4->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
-            x = o->type_8->f34 + ((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->f34 + o->x_38;
+        y = o->type_8->f38; y += ((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->f38; y += o->y_3c;
+        if (((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->Can_24(world_4x->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
+            x = o->type_8->f34 + ((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->f34 + o->x_38;
             y = o->y_3c;
-            if (((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->Can_24(world_4->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
+            if (((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->Can_24(world_4x->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
                 x = o->x_38;
-                y = o->y_3c - o->type_8->f38 - ((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->f38 - 0.01f;
-                if (((T62AAE0XGTech*)world_4->players_4c[0]->techs_74[0x11d])->Can_24(world_4->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
+                y = o->y_3c - o->type_8->f38 - ((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->f38 - 0.01f;
+                if (((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->Can_24(world_4x->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
                     x = o->x_38;
                     y = o->y_3c;
                 }
@@ -1542,17 +1565,17 @@ void T62AAE0X::Do126_58D4E0(unsigned char* c)
         }
     }
     switch (o->type_8->id_10) {
-    case 0x11e: world_4->players_4c[0]->VA4(0x11d, x, y, o->z_40, 0); break;
-    case 0x12c: world_4->players_4c[0]->VA4(0x11f, x, y, o->z_40, 0); break;
-    case 0x12d: world_4->players_4c[0]->VA4(0x120, x, y, o->z_40, 0); break;
-    case 0x12e: world_4->players_4c[0]->VA4(0x121, x, y, o->z_40, 0); break;
-    case 0x12f: world_4->players_4c[0]->VA4(0x122, x, y, o->z_40, 0); break;
-    case 0x130: world_4->players_4c[0]->VA4(0x124, x, y, o->z_40, 0); break;
-    case 0x131: world_4->players_4c[0]->VA4(0x126, x, y, o->z_40, 0); break;
-    case 0x132: world_4->players_4c[0]->VA4(0x127, x, y, o->z_40, 0); break;
-    case 0x133: world_4->players_4c[0]->VA4(0x128, x, y, o->z_40, 0); break;
-    case 0x134: world_4->players_4c[0]->VA4(0x129, x, y, o->z_40, 0); break;
-    case 0x135: world_4->players_4c[0]->VA4(0x12a, x, y, o->z_40, 0); break;
+    case 0x11e: world_4x->players_4c[0]->VA4(0x11d, x, y, o->z_40, 0); break;
+    case 0x12c: world_4x->players_4c[0]->VA4(0x11f, x, y, o->z_40, 0); break;
+    case 0x12d: world_4x->players_4c[0]->VA4(0x120, x, y, o->z_40, 0); break;
+    case 0x12e: world_4x->players_4c[0]->VA4(0x121, x, y, o->z_40, 0); break;
+    case 0x12f: world_4x->players_4c[0]->VA4(0x122, x, y, o->z_40, 0); break;
+    case 0x130: world_4x->players_4c[0]->VA4(0x124, x, y, o->z_40, 0); break;
+    case 0x131: world_4x->players_4c[0]->VA4(0x126, x, y, o->z_40, 0); break;
+    case 0x132: world_4x->players_4c[0]->VA4(0x127, x, y, o->z_40, 0); break;
+    case 0x133: world_4x->players_4c[0]->VA4(0x128, x, y, o->z_40, 0); break;
+    case 0x134: world_4x->players_4c[0]->VA4(0x129, x, y, o->z_40, 0); break;
+    case 0x135: world_4x->players_4c[0]->VA4(0x12a, x, y, o->z_40, 0); break;
     }
     ((T62AAE0XGObj*)o)->V5C(o->owner_c->techs_74[0x7d]);
 }
@@ -1560,9 +1583,9 @@ void T62AAE0X::Do126_58D4E0(unsigned char* c)
 // 0x58D850 — command 127: the object's owner runs 0x5A38C0
 // (flag set) or 0x5A3C10; refresh the map view if the object is visible.
 MATCH_FUNC(0x58D850)
-void T62AAE0X::Do127_58D850(unsigned char* c)
+void C_vt62AAE0::Do127_58D850(unsigned char* c)
 {
-    T62AAE0XObj* o = Find_43A700(PI(4));
+    T62AAE0XObj* o = FindX(PI(4));
     if (!o)
         return;
     if (PC(8))
@@ -1575,9 +1598,9 @@ void T62AAE0X::Do127_58D850(unsigned char* c)
 
 // 0x58D8B0 — command 128: the object's owner runs 0x5A3E70 on it.
 MATCH_FUNC(0x58D8B0)
-void T62AAE0X::Do128_58D8B0(unsigned char* c)
+void C_vt62AAE0::Do128_58D8B0(unsigned char* c)
 {
-    T62AAE0XObj* o = Find_43A700(PI(4));
+    T62AAE0XObj* o = FindX(PI(4));
     if (o)
         o->owner_c->M_5A3E70(o);
 }
@@ -1673,7 +1696,7 @@ struct T62AAE0XC74 {              // 0x74, 0x0C + 4*n bytes
 
 // 0x58D950 — command 0x65 for object o (its owner pays a, flag +0x220).
 MATCH_FUNC(0x58D950)
-void T62AAE0X::M_58D950(T62AAE0XObj* o, int a)
+void C_vt62AAE0::M_58D950(T62AAE0XObj* o, int a)
 {
     if (!o)
         return;
@@ -1693,7 +1716,7 @@ void T62AAE0X::M_58D950(T62AAE0XObj* o, int a)
 
 // 0x58D9D0 — command 0x65 (player, object id, a, b).
 MATCH_FUNC(0x58D9D0)
-void T62AAE0X::M_58D9D0(int player, int id, int a, int b)
+void C_vt62AAE0::M_58D9D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
@@ -1706,8 +1729,8 @@ void T62AAE0X::M_58D9D0(int player, int id, int a, int b)
     p->kind = 0x65;
     p->a = (short)a;
     if (Submit_43D4A0(p, 0x10, player)) {
-        world_4->players_4c[player]->M_5A3780(a, 1);
-        T62AAE0XObj* o = world_4->Get_5EA420(id);
+        world_4x->players_4c[player]->M_5A3780(a, 1);
+        T62AAE0XObj* o = world_4x->Get_5EA420(id);
         if (o)
             o->f220 = 1;
     }
@@ -1715,7 +1738,7 @@ void T62AAE0X::M_58D9D0(int player, int id, int a, int b)
 
 // 0x58DA50 — command 0x66 for n objects.
 MATCH_FUNC(0x58DA50)
-void T62AAE0X::M_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
+void C_vt62AAE0::M_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
 {
     if (!objs || n < 1)
         return;
@@ -1783,7 +1806,7 @@ struct T62AAE0XC69 {              // 0x69, 0x10 + 4*n bytes
 
 // 0x58DBF0 — command 0x69 for n objects; b..e clamped to 0..255.
 MATCH_FUNC(0x58DBF0)
-void T62AAE0X::M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
+void C_vt62AAE0::M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
 {
     if (!objs || n < 1)
         return;
@@ -1828,7 +1851,7 @@ void T62AAE0X::M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int 
 
 // 0x58DD40 — command 0x69 from raw ids for player; b..e clamped to 0..255.
 MATCH_FUNC(0x58DD40)
-void T62AAE0X::M_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
+void C_vt62AAE0::M_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
 {
     if (!ids || n < 1)
         return;
@@ -1869,9 +1892,9 @@ void T62AAE0X::M_58DD40(int player, int* ids, int n, short a, int b, int c, int 
 
 // 0x58DE30 — command 0x67 sub-kind 5 (skipped while world +0x198 is set).
 MATCH_FUNC(0x58DE30)
-void T62AAE0X::M_58DE30(short a, unsigned char b)
+void C_vt62AAE0::M_58DE30(short a, unsigned char b)
 {
-    if (world_4->f198)
+    if (world_4x->f198)
         return;
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -1886,9 +1909,9 @@ void T62AAE0X::M_58DE30(short a, unsigned char b)
 
 // 0x58DE90 — command 0x67 sub-kind 0 (skipped while world +0x198 is set).
 MATCH_FUNC(0x58DE90)
-void T62AAE0X::M_58DE90(short a, short b, short c)
+void C_vt62AAE0::M_58DE90(short a, short b, short c)
 {
-    if (world_4->f198)
+    if (world_4x->f198)
         return;
     T62AAE0XC67F* p = (T62AAE0XC67F*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -1904,7 +1927,7 @@ void T62AAE0X::M_58DE90(short a, short b, short c)
 
 // 0x58DF00 — command 0x67 sub-kind 9.
 MATCH_FUNC(0x58DF00)
-void T62AAE0X::M_58DF00(short a, unsigned char b)
+void C_vt62AAE0::M_58DF00(short a, unsigned char b)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -1920,7 +1943,7 @@ void T62AAE0X::M_58DF00(short a, unsigned char b)
 
 // 0x58DF50 — command 0x67 sub-kind 1.
 MATCH_FUNC(0x58DF50)
-void T62AAE0X::M_58DF50(int a)
+void C_vt62AAE0::M_58DF50(int a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -1933,7 +1956,7 @@ void T62AAE0X::M_58DF50(int a)
 
 // 0x58DF90 — command 0x67 sub-kind 4 for a.
 MATCH_FUNC(0x58DF90)
-void T62AAE0X::M_58DF90(short a)
+void C_vt62AAE0::M_58DF90(short a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -1947,7 +1970,7 @@ void T62AAE0X::M_58DF90(short a)
 // 0x58DFD0 — command 0x67 sub-kind 0x0A for player a; once sent, the
 // player's 0x5A3760(3, 0x62AADC).
 MATCH_FUNC(0x58DFD0)
-void T62AAE0X::M_58DFD0(short a)
+void C_vt62AAE0::M_58DFD0(short a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -1957,7 +1980,7 @@ void T62AAE0X::M_58DFD0(short a)
     p->sub = 0xa;
 #ifndef MATCHED_NATIVE
     if (Submit_43D4A0(p, 0x10, a))
-        world_4->players_4c[a]->M_5A3760(3, g_62aadc);
+        world_4x->players_4c[a]->M_5A3760(3, g_62aadc);
 #else
     Submit_43D4A0(p, 0x10, a);
 #endif
@@ -1980,7 +2003,7 @@ void C_vt62AAE0::M_58E030(short a, unsigned char b, short c)
 
 // 0x58E080 — command 0x6A for object o.
 MATCH_FUNC(0x58E080)
-void T62AAE0X::M_58E080(T62AAE0XObj* o)
+void C_vt62AAE0::M_58E080(T62AAE0XObj* o)
 {
     T62AAE0XC6A* p = (T62AAE0XC6A*)sub_5F8FF0(1, 0xc);
     if (!p)
@@ -1993,7 +2016,7 @@ void T62AAE0X::M_58E080(T62AAE0XObj* o)
 
 // 0x58E0E0 — command 0x6B for n objects.
 MATCH_FUNC(0x58E0E0)
-void T62AAE0X::M_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
+void C_vt62AAE0::M_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 {
     if (!objs || n < 1)
         return;
@@ -2017,7 +2040,7 @@ void T62AAE0X::M_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 
 // 0x58E1A0 — command 0x67 sub-kind 6.
 MATCH_FUNC(0x58E1A0)
-void T62AAE0X::M_58E1A0(short a, short b)
+void C_vt62AAE0::M_58E1A0(short a, short b)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2039,7 +2062,7 @@ struct T62AAE0XC6C {              // 0x6C, 0x0C bytes
 };
 // 0x58E1E0 — command 0x6C for player a (no allocation check).
 MATCH_FUNC(0x58E1E0)
-void T62AAE0X::M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
+void C_vt62AAE0::M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
 {
     T62AAE0XC6C* p = (T62AAE0XC6C*)sub_5F8FF0(1, 0xc);
     p->a = a;
@@ -2053,7 +2076,7 @@ void T62AAE0X::M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
 
 // 0x58E230 — command 0x6D for n objects.
 MATCH_FUNC(0x58E230)
-void T62AAE0X::M_58E230(T62AAE0XObj** objs, short n, int a)
+void C_vt62AAE0::M_58E230(T62AAE0XObj** objs, short n, int a)
 {
     if (!objs || n < 1)
         return;
@@ -2076,7 +2099,7 @@ void T62AAE0X::M_58E230(T62AAE0XObj** objs, short n, int a)
 
 // 0x58E2E0 — command 0x6D with one id.
 MATCH_FUNC(0x58E2E0)
-void T62AAE0X::M_58E2E0(int a, int player, int b)
+void C_vt62AAE0::M_58E2E0(int a, int player, int b)
 {
     T62AAE0XC6D* p = (T62AAE0XC6D*)sub_5F8FF0(1, 0xc);
     int* dst = p->ids;
@@ -2091,7 +2114,7 @@ void T62AAE0X::M_58E2E0(int a, int player, int b)
 
 // 0x58E330 — command 0x6E: n objects and target o.
 MATCH_FUNC(0x58E330)
-void T62AAE0X::M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
+void C_vt62AAE0::M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 {
     int size = n * 4 + 8;
     if (!objs || n < 1)
@@ -2114,7 +2137,7 @@ void T62AAE0X::M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 
 // 0x58E3E0 — command 0x74: n objects, target o and a flag byte.
 MATCH_FUNC(0x58E3E0)
-void T62AAE0X::M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
+void C_vt62AAE0::M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
 {
     int size = n * 4 + 0xc;
     if (!objs || n < 1)
@@ -2150,7 +2173,7 @@ struct T62AAE0XC75 {              // 0x75, 0x18 + 4*n bytes
 // 0x58E4A0 — command 0x75: n objects, two flag bytes, target o (or -1) and
 // three ints.
 MATCH_FUNC(0x58E4A0)
-void T62AAE0X::M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e)
+void C_vt62AAE0::M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e)
 {
     int size = n * 4 + 0x18;
     if (!objs || n < 1)
@@ -2184,7 +2207,7 @@ struct T62AAE0XC77 {              // 0x77, 0x0C bytes
 };
 // 0x58E590 — command 0x77 for object o with two shorts.
 MATCH_FUNC(0x58E590)
-void T62AAE0X::M_58E590(T62AAE0XObj* o, short a, short b)
+void C_vt62AAE0::M_58E590(T62AAE0XObj* o, short a, short b)
 {
     T62AAE0XC77* p = (T62AAE0XC77*)sub_5F8FF0(1, 0xc);
     if (!p)
@@ -2207,7 +2230,7 @@ struct T62AAE0XC6F {              // 0x6F, 0x14 + 4*n bytes
 };
 // 0x58E5E0 — command 0x6F: n objects, two ints, a byte and an int.
 MATCH_FUNC(0x58E5E0)
-void T62AAE0X::M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
+void C_vt62AAE0::M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
 {
     if (!objs || n < 1)
         return;
@@ -2237,14 +2260,14 @@ struct T62AAE0XC72 {              // 0x72 / 0x79 / 0x7E / 0x80, 0x08 bytes
 };
 // 0x58E6A0 — command 0x72 for object id (sent as its owner, or player 0).
 MATCH_FUNC(0x58E6A0)
-void T62AAE0X::M_58E6A0(int id)
+void C_vt62AAE0::M_58E6A0(int id)
 {
     T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
     if (!p)
         return;
     p->kind = 0x72;
     p->id = id;
-    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    T62AAE0XObj* o = world_4x->Get_5EA420(id);
     Submit_43D4A0(p, 8, o ? o->owner_c->f9c : 0);
 }
 
@@ -2255,7 +2278,7 @@ void T62AAE0X::M_58E6A0(int id)
 // p->on + 1, Get(p->id), an id copy.
 #pragma intrinsic(memset)
 WIP_FUNC(0x58E700)
-void T62AAE0X::M_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
+void C_vt62AAE0::M_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
 {
     T62AAE0XCmd73* p = (T62AAE0XCmd73*)sub_5F8FF0(1, 0x20);
     if (!p)
@@ -2272,7 +2295,7 @@ void T62AAE0X::M_58E700(unsigned char player, unsigned char snd, int id, float x
         if (k > 0 && g_664524->M_422D70(i))
             p->on[k] = 1;
     }
-    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    T62AAE0XObj* o = world_4x->Get_5EA420(id);
     Submit_43D4A0(p, 0x20, o ? o->owner_c->f9c : 0);
 }
 #pragma function(memset)
@@ -2288,7 +2311,7 @@ struct T62AAE0XC78 {              // 0x78, 0x14 + 4*n bytes
 };
 // 0x58E7D0 — command 0x78: n objects and target id (with its type id).
 MATCH_FUNC(0x58E7D0)
-void T62AAE0X::M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
+void C_vt62AAE0::M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
 {
     int size = n * 4 + 0x14;
     if (!objs || n < 1)
@@ -2308,7 +2331,7 @@ void T62AAE0X::M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
     p->id = id;
     p->a = a;
     p->b = b;
-    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    T62AAE0XObj* o = world_4x->Get_5EA420(id);
     if (o)
         p->type = o->type_8->id_10;
     else
@@ -2318,14 +2341,14 @@ void T62AAE0X::M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
 
 // 0x58E8B0 — command 0x79 for object id (sent as its owner, or player 0).
 MATCH_FUNC(0x58E8B0)
-void T62AAE0X::M_58E8B0(int id)
+void C_vt62AAE0::M_58E8B0(int id)
 {
     T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
     if (!p)
         return;
     p->kind = 0x79;
     p->id = id;
-    T62AAE0XObj* o = world_4->Get_5EA420(id);
+    T62AAE0XObj* o = world_4x->Get_5EA420(id);
     Submit_43D4A0(p, 8, o ? o->owner_c->f9c : 0);
 }
 
@@ -2338,7 +2361,7 @@ struct T62AAE0XC7A {              // 0x7A / 0x7B, 0x08 bytes
 };
 // 0x58E910 — command 0x7A for player a.
 MATCH_FUNC(0x58E910)
-void T62AAE0X::M_58E910(unsigned char a, unsigned char b, int c)
+void C_vt62AAE0::M_58E910(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2352,7 +2375,7 @@ void T62AAE0X::M_58E910(unsigned char a, unsigned char b, int c)
 
 // 0x58E950 — command 0x7B for player a.
 MATCH_FUNC(0x58E950)
-void T62AAE0X::M_58E950(unsigned char a, unsigned char b, int c)
+void C_vt62AAE0::M_58E950(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2366,7 +2389,7 @@ void T62AAE0X::M_58E950(unsigned char a, unsigned char b, int c)
 
 // 0x58E990 — command 0x7E for object o.
 MATCH_FUNC(0x58E990)
-void T62AAE0X::M_58E990(T62AAE0XObj* o)
+void C_vt62AAE0::M_58E990(T62AAE0XObj* o)
 {
     if (!o)
         return;
@@ -2386,7 +2409,7 @@ struct T62AAE0XC7F {              // 0x7F, 0x0C bytes
 };
 // 0x58E9D0 — command 0x7F for object o with a byte.
 MATCH_FUNC(0x58E9D0)
-void T62AAE0X::M_58E9D0(T62AAE0XObj* o, char c)
+void C_vt62AAE0::M_58E9D0(T62AAE0XObj* o, char c)
 {
     if (!o)
         return;
@@ -2401,7 +2424,7 @@ void T62AAE0X::M_58E9D0(T62AAE0XObj* o, char c)
 
 // 0x58EA20 — command 0x80 for object o.
 MATCH_FUNC(0x58EA20)
-void T62AAE0X::M_58EA20(T62AAE0XObj* o)
+void C_vt62AAE0::M_58EA20(T62AAE0XObj* o)
 {
     if (!o)
         return;

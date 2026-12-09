@@ -9,6 +9,55 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 
 extern void __cdecl sub_5F90B0(void* p);
+
+// 0x4D6930 — constructor (vtable 0x624770): pnl_txt base ctor 0x4B9F70, scroll
+// delay/step from a7/a8, clear the scroll state, set up the list (0x4BA310)
+// and, on success, its mode, the credits text (0x4D6A50) and colours.
+class SdBase4D6930 {             // local view kept: real base ctor/dtor (0x4B9F70/0x4BA100) for the EH frame
+public:
+    SdBase4D6930();
+    ~SdBase4D6930();
+    virtual void Vt_00();
+};
+class C_scr_cred_4D6930 : public SdBase4D6930 {
+public:
+    char pad_04[0x138 - 4];
+    int field_138;                // +0x138 text colour
+    int field_13c;                // +0x13C shadow colour
+    char pad_140[0x1a8 - 0x140];
+    int field_1a8;                // +0x1A8 finished
+    int field_1ac;                // +0x1AC scroll offset
+    int field_1b0;                // +0x1B0 last tick
+    int field_1b4;                // +0x1B4 tick delay
+    int field_1b8;                // +0x1B8 scroll step
+    int field_1bc;                // +0x1BC end timer armed
+    C_scr_cred_4D6930(int parent, int area, int x, int y, int w, int h, int delay, int step,
+                      int f0, int f4, int f8, char* text);
+    virtual void Vt_00();
+    int M_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                 int a10, int a11, int a12, int a13, int a14, int a15, int a16);
+    void M_4BB9E0(int a1, int a2);
+    void M_4BBA20(int a1);
+    int M_4D6A50(char* text);
+    void M_4BBA80(int a1, int a2);
+};
+MATCH_FUNC(0x4D6930)
+C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, int h, int delay,
+                                     int step, int f0, int f4, int f8, char* text)
+    : field_1b4(delay), field_1b8(step)
+{
+    field_1ac = 0;
+    field_1b0 = 0;
+    field_1a8 = 0;
+    field_1bc = 0;
+    if (M_4BA310(area, parent, x, y, w, h, f0, f4, f8, 0, 0, 0, 0, 0, 0, 0)) {
+        M_4BB9E0(3, 0);
+        M_4BBA20(1);
+        M_4D6A50(text);
+        M_4BBA80(field_138, field_13c);
+    }
+}
+
 class Td4d6a40 {
 public:
     void Other_4d6a40();
@@ -28,12 +77,8 @@ class TD6A40 {
 public:
     void Other_4BA100();
 };
-class S4D6A40 {
-public:
-    void M_4D6A40();
-};
 MATCH_FUNC(0x4D6A40)
-void S4D6A40::M_4D6A40()
+void C_scr_cred::M_4D6A40()
 {
     *(void**)this = &g_vt_624770;
     ((TD6A40*)this)->Other_4BA100();

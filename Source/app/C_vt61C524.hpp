@@ -14,6 +14,8 @@ class W61C524 { public: U61C524* Get_5EA420(int id); };
 struct P61C524 {
     char pad_00[0x8c];
     W61C524* world_8c;            // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
 };
 
 // Master object view (unit +0x08).
@@ -146,7 +148,7 @@ public:
     virtual void V_D0(U61C524* actor);                       // +0xD0
     virtual void u_53();
     virtual void u_54();
-    virtual void u_55();
+    virtual char V_DC();                                     // +0xDC
     virtual void u_56();
     virtual void u_57();
     virtual void u_58();
@@ -186,7 +188,7 @@ public:
     virtual void V_170(int a1, int a2, int a3, int a4, int a5, int a6);  // +0x170
     virtual void u_93();
     virtual void u_94();
-    virtual void u_95();
+    virtual void V_17C(int x, int y, int a3, int a4, int a5, int a6);  // +0x17C
     virtual void u_96();
     virtual void u_97();
     virtual void u_98();
@@ -318,6 +320,7 @@ public:
     G61C524* Get_52BDA0();
     int Zone_52BDB0(int x, int y);   // 0x52BDB0 zone byte at x,y
     void M_435830();
+    float Dist_52B460(U61C524* t);   // 0x52B460
 };
 
 struct E_402890;   // TU-local view in app/C_vt61C524.cpp
@@ -349,6 +352,7 @@ public:
     virtual void SetState_4015F0(unsigned char st);   // slot +0x5C
 
     int M_409560();
+    void Save_4098D0(int fd);     // 0x4098D0 base save (slot +0x14)
 
     unsigned short field_04;      // +0x04
     char pad_06[2];               // +0x06
@@ -404,4 +408,24 @@ public:
     float Get_409E00();
     void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
     void StateName_409CC0(char* buf);
+    void Save_4013F0(int fd);
+};
+
+// Actions the action classes queue on their +0x34 list (0x4073F0 move to a
+// point, 0x407460 move to an object); both are 0x44 bytes.
+class N4073F0 {
+public:
+    N4073F0(U61C524* unit, float x, float y, float z, int a5, int a6);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x3d];
+    unsigned char field_3d;       // +0x3D
+    char pad_3e[0x44 - 0x3e];
+};
+class N407460 {
+public:
+    N407460(U61C524* unit, int target, int a3, int a4);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x3d];
+    unsigned char field_3d;       // +0x3D
+    char pad_3e[0x44 - 0x3e];
 };

@@ -40,7 +40,8 @@ struct CompState {
     int lcode[288];                     // +0x371B8
     int dcode[32];                      // +0x37638
     int bcode[19];                      // +0x376B8
-    char pad_37704[0x38104 - 0x37704];  // +0x37704
+    int cl_37704[0x140];                // +0x37704 code lengths for the RLE pass
+    int rle_37C04[0x140];               // +0x37C04 RLE output (symbol, extra) list
     int f_38104;                        // +0x38104
     int f_38108;                        // +0x38108
     int f_3810C;                        // +0x3810C
@@ -98,6 +99,7 @@ extern unsigned char g_651F20[];
 extern unsigned char g_651FA0[];
 extern unsigned short g_652020[];
 extern int g_669FF4;
+extern unsigned char g_65150C[];   // bit-length code order
 extern int g_66A490[];
 extern int g_6696F4[];
 extern int g_669B74[];

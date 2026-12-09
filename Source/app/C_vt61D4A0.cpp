@@ -20,6 +20,16 @@ C_vt61D4A0* C_vt61D4A0::Init_40D370(int a1, int a2)
     return this;
 }
 
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x40D4B0)
+C_vt61D4A0* C_vt61D4A0::D_40D4B0(int flags)
+{
+    Dtor_40D640();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 #ifndef MATCHED_NATIVE
 // 0x40D4D0 — load ctor: AI module base (name, 0x3EC, player), the six levels
 // from the save file, the default names.

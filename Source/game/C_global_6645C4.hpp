@@ -39,6 +39,8 @@ public:
                     unsigned char fa);
     char Name_473010(int row, int col, char* out);
     char Name_473140(int i, char* out);
+    char Hook_472B20(int a1, int a2);   // 0x472B20 reload the player HKI data
+    int Rows_47D9F0();                  // 0x47D9F0 returns field_8
     static T473390Key* __stdcall Decode_473390(int v);
     bool M_473110(int i, int v);
     bool M_4732E0(int a1, int a2);

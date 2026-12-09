@@ -111,6 +111,10 @@ public:
     void Center_48B540();
     void DrawPrimary_48B5B0();
     int MapError_48B8D0(long hr);
+    int Get_48A860();
+    int Both_48A870();
+    void Set_48A890(int a, int b, int c, int d);
+    void Init_48B530();
 };
 
 // 0x48A840/0x48A850/0x48E330 setter views (bodies in ui/C_mouseptr.cpp).

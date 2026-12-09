@@ -21,4 +21,5 @@ public:
     void Add_487420(int a, int b);
     void Update_487510(int a, int b, int c, int d);
     static void Notify_487550(C_cluster_4872D0* self, int a, int b, int c, int d);
+    C_cluster_4872D0* Init_4872D0(int v);
 };

@@ -1,6 +1,7 @@
 // C_cluster_423670 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_423670.hpp"
 #include "matched_mem.h"
 #include <string.h>
 
@@ -10,21 +11,8 @@
 // local host name and list its addresses and aliases into a scratch buffer.
 extern "C" int __stdcall sub_6087E0(int ver, void* data);
 struct R423670 { char d[0xa0]; R423670(); ~R423670(); };
-class S423670 {
-public:
-    int field_00;                 // +0x00
-    char wsa_04[0x214 - 4];       // +0x04 WSADATA
-    int wsa_214;                  // +0x214
-    char pad_218[0x220 - 0x218];
-    R423670* recs_220;            // +0x220
-    S423670* Ctor_423670(int owner);
-    void Reset_423A30();
-    char* M_423810();
-    int Resolve_423830(char* out);
-    int Resolve_423930(char* out);
-};
 MATCH_FUNC(0x423670)
-S423670* S423670::Ctor_423670(int owner)
+C_cluster_423670* C_cluster_423670::Ctor_423670(int owner)
 {
     field_00 = owner;
     Reset_423A30();
@@ -63,24 +51,14 @@ S423740* S423740::Init_423740()
 // (their empty dtor is the folded 0x4237A0) and clear +0x00.
 extern "C" void __stdcall sub_6087E6();
 struct R4237B0 { char pad_00[0xa0]; ~R4237B0() {} };
-class S4237B0 {
-public:
-    int field_00;                 // +0x00
-    char pad_04[0x214 - 4];
-    int wsa_214;                  // +0x214
-    char pad_218[0x220 - 0x218];
-    R4237B0* recs_220;            // +0x220
-    void Reset_423A30();
-    void Dtor_4237B0();
-};
 MATCH_FUNC(0x4237B0)
-void S4237B0::Dtor_4237B0()
+void C_cluster_423670::Dtor_4237B0()
 {
     Reset_423A30();
     if (wsa_214)
         sub_6087E6();
-    if (recs_220)
-        delete[] recs_220;
+    if ((*(R4237B0 **)&recs_220))
+        delete[] (*(R4237B0 **)&recs_220);
     field_00 = 0;
 }
 #endif

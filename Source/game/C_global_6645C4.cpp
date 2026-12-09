@@ -7,15 +7,6 @@ extern void __cdecl Free_5F90B0(void* p);
 
 
 // 0x4731E0 — bounded pointer-table lookup, 0 for invalid/missing.
-class S4731E0 {
-public:
-    char pad_00[8];
-    int count;                    // self[2]
-    int field_0c;
-    int* table;                   // self[4]
-
-    int Get_4731E0(int a2);
-};
 
 // 0x472EF0 — seven-argument grid setter. Call sites pass the +0x83C grid
 // object as `this` (not the 0x6645C4 global): reject a1/a2 outside +8 count and
@@ -103,6 +94,16 @@ char C_global_6645C4::Name_473010(int row, int col, char* out)
     return 0;
 }
 
+// local view kept: not the C_global_6645C4 object (separate record; owner class unknown)
+class S4731E0 {
+public:
+    char pad_00[8];
+    int count;                    // self[2]
+    int field_0c;
+    int* table;                   // self[4]
+
+    int Get_4731E0(int a2);
+};
 MATCH_FUNC(0x4731E0)
 int S4731E0::Get_4731E0(int a2)
 {

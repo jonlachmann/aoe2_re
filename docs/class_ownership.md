@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 262 have split owner files.
+- 531 classes in the map; 266 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -22,22 +22,22 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_40B600` | app | — | Source/app/C_vt61D384.cpp | Source/app/obj_misc.cpp | 3/3 |
 | `C_cluster_40E1C0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 5/5 |
 | `C_cluster_40E2E0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 2/2 |
-| `C_cluster_411D20` | app | — | Source/sim/C_vt629EF4.cpp | Source/sim/C_cluster_411D20.cpp, Source/sim/C_vt629E10.cpp | 4/6 |
+| `C_cluster_411D20` | app | — | Source/sim/C_vt629EF4.cpp | Source/sim/C_cluster_411D20.cpp, Source/sim/C_vt629E10.cpp, Source/sim/C_vt62A298.cpp, Source/sim/C_vt62A7F0.cpp | 6/6 |
 | `C_cluster_416ED0` | app | — | Source/app/C_cluster_416ED0.cpp | Source/app/C_vt61D890.cpp | 2/2 |
-| `C_cluster_41A150` | app | — | Source/app/C_cluster_41A150.cpp | Source/gfx/free_gfx.cpp | 2/2 |
+| `C_cluster_41A150` | app | — | Source/app/C_cluster_41A150.cpp | Source/app/C_vt61DA40.cpp | 2/2 |
 | `C_cluster_41A410` | app | — | Source/app/C_vt61CE24.cpp | Source/game/C_vt61E328.cpp | 2/2 |
 | `C_vt61C524` | app | 0x61C524 | Source/app/C_vt61C524.cpp | Source/ui/C_pnl_btn.cpp | 24/25 |
-| `C_vt61C62C` | app | 0x61C62C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/ui/C_pnl_btn.cpp | 23/24 |
-| `C_vt61C71C` | app | 0x61C71C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt62819C.cpp, Source/ui/C_pnl_btn.cpp | 24/25 |
-| `C_vt61C800` | app | 0x61C800 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61C800.cpp, Source/ui/C_pnl_btn.cpp | 23/24 |
+| `C_vt61C62C` | app | 0x61C62C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt61C71C` | app | 0x61C71C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt62819C.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
+| `C_vt61C800` | app | 0x61C800 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61C800.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt61C8E4` | app | 0x61C8E4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp | 22/24 |
-| `C_vt61C9D4` | app | 0x61C9D4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61C9D4.cpp, Source/sim/C_vt61C9D4.cpp, Source/ui/C_pnl_btn.cpp | 23/24 |
+| `C_vt61C9D4` | app | 0x61C9D4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61C9D4.cpp, Source/sim/C_vt61C9D4.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt61CB58` | app | 0x61CB58 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61CB58.cpp, Source/sim/C_vt62819C.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt61CC40` | app | 0x61CC40 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61CC40.cpp, Source/ui/C_pnl_btn.cpp | 23/25 |
 | `C_vt61CD2C` | app | 0x61CD2C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61CD2C.cpp, Source/sim/C_vt62819C.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
 | `C_vt61CE24` | app | 0x61CE24 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/free_ui.cpp | 203/205 |
-| `C_vt61D1D8` | app | 0x61D1D8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61D1D8.cpp, Source/sim/C_vt61C8E4.cpp | 24/25 |
-| `C_vt61D2C0` | app | 0x61D2C0 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61CE24.cpp, Source/sim/C_vt61C9D4.cpp, Source/ui/C_pnl_btn.cpp | 23/24 |
+| `C_vt61D1D8` | app | 0x61D1D8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61D1D8.cpp, Source/sim/C_vt61C8E4.cpp | 25/25 |
+| `C_vt61D2C0` | app | 0x61D2C0 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61CE24.cpp, Source/sim/C_vt61C9D4.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt61D328` | app | 0x61D328 | Source/app/C_vt61D328.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 20/20 |
 | `C_vt61D384` | app | 0x61D384 | Source/app/C_vt61D384.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 26/26 |
 | `C_vt61D460` | app | 0x61D460 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D460.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
@@ -48,24 +48,24 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D6C8` | app | 0x61D6C8 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D704` | app | 0x61D704 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D7C0` | app | 0x61D7C0 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
-| `C_vt61D890` | app | 0x61D890 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 52/58 |
+| `C_vt61D890` | app | 0x61D890 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 54/58 |
 | `C_vt61DE70` | app | 0x61DE70 | Source/app/C_vt61DE70.cpp | Source/app/C_vt61DA40.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 17/17 |
 | `C_vt61DEB8` | app | 0x61DEB8 | Source/app/C_vt61DEB8.cpp | Source/app/C_vt61DE70.cpp, Source/ui/C_pnl_inp.cpp | 17/17 |
 | `C_vt61DF78` | app | 0x61DF78 | Source/app/C_vt61DF78.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D890.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 89/90 |
-| `C_vt623E5C` | app | 0x623E5C | Source/app/C_vt61CE24.cpp | Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt623E5C.cpp | 3/5 |
+| `C_vt623E5C` | app | 0x623E5C | Source/ui/C_vt623E5C.cpp | Source/app/C_vt61CE24.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 4/5 |
 | `C_vt6280B4` | app | 0x6280B4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6280B4.cpp | 24/24 |
 | `C_vt628448` | app | 0x628448 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628448.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt628528` | app | 0x628528 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt628528.cpp, Source/ui/C_pnl_btn.cpp | 23/24 |
-| `C_vt628608` | app | 0x628608 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt628608.cpp, Source/ui/C_pnl_btn.cpp | 23/24 |
-| `C_vt6287CC` | app | 0x6287CC | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6287CC.cpp, Source/ui/C_pnl_btn.cpp | 22/24 |
+| `C_vt628528` | app | 0x628528 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt628528.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt628608` | app | 0x628608 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt628608.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt6287CC` | app | 0x6287CC | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6287CC.cpp, Source/ui/C_pnl_btn.cpp | 23/24 |
 | `C_vt6288B8` | app | 0x6288B8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6288B8.cpp | 22/24 |
 | `C_vt628D40` | app | 0x628D40 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt628D40.cpp | 23/24 |
 | `C_cluster_5D3A00` | engine-late | — | Source/engine-late/C_view.cpp | Source/engine-late/C_cluster_5D3A00.cpp | 2/2 |
 | `C_cluster_5E1A50` | engine-late | — | Source/engine-late/C_view.cpp | Source/engine-late/C_vt62D080.cpp | 2/2 |
 | `C_diam_map` | engine-late | 0x62C634 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_vt62CEE8.cpp, Source/gfx/C_diam_map_rge.cpp, Source/sim/C_diam_map.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp | 67/70 |
 | `C_diam_map` | engine-late | 0x62CEE8 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_vt62CEE8.cpp, Source/gfx/C_diam_map_rge.cpp, Source/sim/C_diam_map.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp | 66/71 |
-| `C_view` | engine-late | 0x62CC3C | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_pic.cpp | 65/73 |
-| `C_vt62D080` | engine-late | 0x62D080 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_edit.cpp | 65/78 |
+| `C_view` | engine-late | 0x62CC3C | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_pic.cpp | 69/73 |
+| `C_vt62D080` | engine-late | 0x62D080 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_edit.cpp | 68/78 |
 | `C_vt62D238` | engine-late | 0x62D238 | Source/engine-late/C_vt62D238.cpp | Source/app/C_vt61DF78.cpp, Source/engine-late/C_vt62C9CC.cpp | 54/72 |
 | `C_cluster_421430` | game | — | Source/app/C_vt61DF78.cpp | Source/game/C_cluster_421430.cpp | 2/2 |
 | `C_cluster_421820` | game | — | Source/game/C_cluster_421820.cpp | Source/sim/C_vt62C1E0.cpp | 2/2 |
@@ -76,21 +76,23 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_436BE0` | game | — | Source/sim/C_vt627094.cpp | Source/game/C_vt61E328.cpp | 3/3 |
 | `C_cluster_43A0A0` | game | — | Source/ui/C_cluster_49B030.cpp | Source/game/C_cluster_43A0A0.cpp | 5/5 |
 | `C_cluster_43D450` | game | — | Source/game/C_vt61E8A0.cpp | Source/sim/C_vt62AAE0.cpp | 5/5 |
-| `C_global_664524` | game | — | Source/game/C_global_66451C.cpp | Source/sim/C_global_7409EC.cpp, Source/ui/C_scr_game.cpp | 3/4 |
-| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/C_vt61E8A0.cpp, Source/gfx/T463320.cpp, Source/sim/C_global_7409EC.cpp, Source/sim/C_vt62C1E0.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt6239A8.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt6244B8.cpp | 34/39 |
+| `C_global_664524` | game | — | Source/game/C_global_66451C.cpp | Source/sim/C_global_7409EC.cpp, Source/ui/C_scr_game.cpp, Source/ui/C_vt6258F8.cpp | 4/4 |
+| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/C_vt61E8A0.cpp, Source/gfx/T463320.cpp, Source/sim/C_global_7409EC.cpp, Source/sim/C_vt62C1E0.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt6239A8.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt6244B8.cpp, Source/ui/C_vt624AF4.cpp, Source/ui/S4CGetBulk.cpp | 38/39 |
 | `C_global_669558` | game | — | Source/game/C_global_66451C.cpp | Source/game/C_cluster_424BC0.cpp, Source/game/C_cluster_438ED0.cpp, Source/game/C_global_669558.cpp, Source/game/C_lobby_433550.cpp, Source/ui/C_vt6251E4.cpp | 12/12 |
 | `C_vt61E328` | game | 0x61E328 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/free_ui.cpp | 209/214 |
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/C_vt62AAE0.cpp | Source/game/C_vt61E8A0.cpp | 7/8 |
-| `C_TribePopUpHelp` | gfx | 0x620274 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/free_gfx.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 58/62 |
-| `C_TribeTechHelpScreen` | gfx | 0x620090 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp | 77/92 |
-| `C_cluster_443970` | gfx | — | Source/gfx/C_cluster_443970.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62CEE8.cpp, Source/engine-late/C_vt62D080.cpp, Source/gfx/C_diam_map_rge.cpp, Source/sim/C_diam_map.cpp, Source/sim/C_tpnl_btn.cpp, Source/sim/C_tpnl_inv.cpp, Source/sim/C_tpnl_obj.cpp, Source/sim/C_tpnl_per.cpp, Source/sim/C_tpnl_tim.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6230B0.cpp | 24/29 |
+| `C_TribePopUpHelp` | gfx | 0x620274 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 60/62 |
+| `C_TribeTechHelpScreen` | gfx | 0x620090 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_TribeTechHelpScreen.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp | 77/92 |
+| `C_cluster_441B40` | gfx | — | Source/gfx/C_cluster_4412B0.cpp | Source/gfx/C_cluster_441B40.cpp | 4/4 |
+| `C_cluster_443970` | gfx | — | Source/gfx/C_cluster_443970.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62CEE8.cpp, Source/engine-late/C_vt62D080.cpp, Source/gfx/C_diam_map_rge.cpp, Source/sim/C_diam_map.cpp, Source/sim/C_tpnl_btn.cpp, Source/sim/C_tpnl_inv.cpp, Source/sim/C_tpnl_obj.cpp, Source/sim/C_tpnl_per.cpp, Source/sim/C_tpnl_tim.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/C_scr_cred.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6230B0.cpp | 26/29 |
 | `C_cluster_443B00` | gfx | — | Source/game/C_vt61E9CC.cpp | Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_pic.cpp | 3/3 |
+| `C_cluster_456360` | gfx | — | Source/gfx/C_TribeTechHelpScreen.cpp | Source/sim/C_cluster_456360.cpp | 2/2 |
 | `C_cluster_46BF90` | gfx | — | Source/gfx/C_vt620A64.cpp | Source/ui/C_cluster_46BF90.cpp | 11/14 |
 | `C_diam_map` | gfx | 0x61E9CC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_diam_map_rge.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp | 62/67 |
-| `C_global_6619B0` | gfx | — | Source/ui/C_pool_487760.cpp | Source/crt/free_crt.cpp, Source/engine-late/C_view.cpp, Source/sim/C_cluster_524360.cpp, Source/sim/C_cluster_52C740.cpp, Source/ui/C_cluster_493710.cpp | 6/8 |
-| `C_vt61DA40` | gfx | 0x61DA40 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/app/free_app.cpp, Source/gfx/free_gfx.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 185/187 |
+| `C_global_6619B0` | gfx | — | Source/gfx/C_vt620A64.cpp | Source/crt/free_crt.cpp, Source/engine-late/C_view.cpp, Source/sim/C_cluster_524360.cpp, Source/sim/C_cluster_52C740.cpp, Source/ui/C_cluster_493710.cpp, Source/ui/C_pool_487760.cpp | 7/8 |
+| `C_vt61DA40` | gfx | 0x61DA40 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/app/free_app.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 185/187 |
 | `C_vt61EAD8` | gfx | 0x61EAD8 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp, Source/ui/C_vt622F54.cpp | 84/89 |
-| `C_vt61ECBC` | gfx | 0x61ECBC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_vt61ECBC.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp, Source/ui/C_vt622F54.cpp | 85/90 |
+| `C_vt61ECBC` | gfx | 0x61ECBC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_vt61ECBC.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp, Source/ui/C_vt622F54.cpp | 86/90 |
 | `C_vt61EEA0` | gfx | 0x61EEA0 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 84/89 |
 | `C_vt61F084` | gfx | 0x61F084 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_vt61F084.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 84/90 |
 | `C_vt61F268` | gfx | 0x61F268 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_vt61F268.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 86/90 |
@@ -102,9 +104,9 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61FD48` | gfx | 0x61FD48 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_vt61FD48.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 84/89 |
 | `C_vt61FEAC` | gfx | 0x61FEAC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/gfx/C_vt61FEAC.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 85/90 |
 | `C_vt6203EC` | gfx | 0x6203EC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 82/90 |
-| `C_vt6205D0` | gfx | 0x6205D0 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/app/free_app.cpp, Source/gfx/C_vt6205D0.cpp, Source/gfx/free_gfx.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 186/190 |
+| `C_vt6205D0` | gfx | 0x6205D0 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/app/free_app.cpp, Source/gfx/C_vt6205D0.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 187/190 |
 | `C_vt620A64` | gfx | 0x620A64 | Source/gfx/C_vt620A64.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DF78.cpp | 39/44 |
-| `C_vt627D4C` | gfx | 0x627D4C | Source/app/C_vt61CE24.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/gfx/free_gfx.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 181/186 |
+| `C_vt627D4C` | gfx | 0x627D4C | Source/app/C_vt61CE24.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 181/186 |
 | `C_cluster_52A680` | sim | — | Source/sim/C_vt627094.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_52A710` | sim | — | Source/sim/C_vt627094.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_52AE20` | sim | — | Source/app/C_vt61CE24.cpp | Source/sim/C_vt627428.cpp | 2/2 |
@@ -117,6 +119,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_560BE0` | sim | — | Source/sim/C_cluster_560BE0.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |
 | `C_cluster_566E60` | sim | — | Source/sim/C_cluster_55FA40.cpp | Source/sim/C_cluster_566E60.cpp | 2/2 |
 | `C_cluster_5795E0` | sim | — | Source/sim/C_cluster_5795E0.cpp | Source/sim/C_cluster_580060.cpp | 2/2 |
+| `C_cluster_585FF0` | sim | — | Source/sim/C_cluster_585FF0.cpp | Source/sim/C_vt62A8D8.cpp | 2/2 |
 | `C_cluster_594060` | sim | — | Source/sim/C_cluster_5942E0.cpp | Source/sim/C_cluster_594060.cpp | 5/5 |
 | `C_cluster_5B4530` | sim | — | Source/sim/C_cluster_5B4530.cpp | Source/sim/C_vt62C1E0.cpp | 3/3 |
 | `C_cluster_5B4540` | sim | — | Source/sim/C_cluster_5B4540.cpp | Source/sim/C_vt62C1E0.cpp | 2/2 |
@@ -127,7 +130,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_tpnl_per` | sim | 0x62BD70 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/sim/C_tpnl_per.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 60/62 |
 | `C_tpnl_tim` | sim | 0x62BEF0 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/sim/C_tpnl_tim.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp | 58/62 |
 | `C_vt627094` | sim | 0x627094 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61C62C.cpp, Source/app/C_vt61DA40.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp | 181/186 |
-| `C_vt627428` | sim | 0x627428 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/free_ui.cpp | 201/230 |
+| `C_vt627428` | sim | 0x627428 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/free_ui.cpp | 203/230 |
 | `C_vt627844` | sim | 0x627844 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/free_ui.cpp | 203/223 |
 | `C_vt62819C` | sim | 0x62819C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt62819C.cpp | 22/24 |
 | `C_vt628280` | sim | 0x628280 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628280.cpp | 23/25 |
@@ -139,7 +142,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt628B7C` | sim | 0x628B7C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt628B7C.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
 | `C_vt628C60` | sim | 0x628C60 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628A9C.cpp, Source/sim/C_vt628C60.cpp | 24/25 |
 | `C_vt628E24` | sim | 0x628E24 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt628528.cpp, Source/sim/C_vt628E24.cpp, Source/ui/C_pnl_btn.cpp | 24/25 |
-| `C_vt628F04` | sim | 0x628F04 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt628F04.cpp | 21/24 |
+| `C_vt628F04` | sim | 0x628F04 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt628F04.cpp | 22/24 |
 | `C_vt628FE4` | sim | 0x628FE4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628FE4.cpp | 24/26 |
 | `C_vt6290C4` | sim | 0x6290C4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C9D4.cpp, Source/sim/C_vt6290C4.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
 | `C_vt6291AC` | sim | 0x6291AC | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6291AC.cpp | 23/25 |
@@ -151,34 +154,34 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62983C` | sim | 0x62983C | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 14/16 |
 | `C_vt6299CC` | sim | 0x6299CC | Source/sim/C_vt6299CC.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D328.cpp, Source/app/C_vt61D5A8.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 26/26 |
 | `C_vt629AB0` | sim | 0x629AB0 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629AB0.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
-| `C_vt629B74` | sim | 0x629B74 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 14/17 |
+| `C_vt629B74` | sim | 0x629B74 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629B74.cpp, Source/ui/C_pnl_edit.cpp | 15/17 |
 | `C_vt629C5C` | sim | 0x629C5C | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_580060.cpp, Source/sim/C_vt629C5C.cpp, Source/ui/C_pnl_edit.cpp | 17/20 |
-| `C_vt629E10` | sim | 0x629E10 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt629E10.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 51/57 |
-| `C_vt629EF4` | sim | 0x629EF4 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt629EF4.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 51/57 |
-| `C_vt629FD8` | sim | 0x629FD8 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt629FD8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 52/58 |
-| `C_vt62A0C0` | sim | 0x62A0C0 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A0C0.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 51/59 |
-| `C_vt62A1AC` | sim | 0x62A1AC | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A1AC.cpp | 48/59 |
-| `C_vt62A298` | sim | 0x62A298 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 49/57 |
-| `C_vt62A37C` | sim | 0x62A37C | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A37C.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 50/57 |
-| `C_vt62A460` | sim | 0x62A460 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A460.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 49/57 |
-| `C_vt62A544` | sim | 0x62A544 | Source/app/C_vt61D890.cpp | Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A1AC.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 49/57 |
-| `C_vt62A628` | sim | 0x62A628 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/app/C_vt62A628.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 52/59 |
-| `C_vt62A70C` | sim | 0x62A70C | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A1AC.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 49/57 |
-| `C_vt62A7F0` | sim | 0x62A7F0 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A7F0.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 50/58 |
-| `C_vt62A8D8` | sim | 0x62A8D8 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A0C0.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 50/57 |
-| `C_vt62AC80` | sim | 0x62AC80 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/sim/C_vt62AC80.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 83/90 |
+| `C_vt629E10` | sim | 0x629E10 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629E10.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt629EF4` | sim | 0x629EF4 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt629FD8` | sim | 0x629FD8 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629FD8.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 54/58 |
+| `C_vt62A0C0` | sim | 0x62A0C0 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A0C0.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/59 |
+| `C_vt62A1AC` | sim | 0x62A1AC | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/sim/C_vt62A1AC.cpp, Source/sim/C_vt62A8D8.cpp | 50/59 |
+| `C_vt62A298` | sim | 0x62A298 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A298.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt62A37C` | sim | 0x62A37C | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A37C.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt62A460` | sim | 0x62A460 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A298.cpp, Source/sim/C_vt62A460.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt62A544` | sim | 0x62A544 | Source/app/C_vt61D890.cpp | Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A1AC.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt62A628` | sim | 0x62A628 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D7C0.cpp, Source/app/C_vt62A628.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 55/59 |
+| `C_vt62A70C` | sim | 0x62A70C | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A1AC.cpp, Source/sim/C_vt62A70C.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt62A7F0` | sim | 0x62A7F0 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A7F0.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 54/58 |
+| `C_vt62A8D8` | sim | 0x62A8D8 | Source/app/C_vt61D890.cpp | Source/app/C_vt61CE24.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A0C0.cpp, Source/sim/C_vt62A8D8.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 53/57 |
+| `C_vt62AC80` | sim | 0x62AC80 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/sim/C_vt62AC80.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt6225E0.cpp | 86/90 |
 | `C_vt62AF98` | sim | 0x62AF98 | Source/sim/C_vt62AF98.cpp | Source/gfx/C_vt62094C.cpp | 4/4 |
-| `C_vt62B0A8` | sim | 0x62B0A8 | Source/sim/C_vt62B0A8.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 26/28 |
-| `C_vt62B198` | sim | 0x62B198 | Source/sim/C_vt62B198.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 25/27 |
-| `C_vt62B214` | sim | 0x62B214 | Source/sim/C_vt62B214.cpp | Source/sim/C_vt62AA3C.cpp | 3/4 |
+| `C_vt62B0A8` | sim | 0x62B0A8 | Source/sim/C_vt62B0A8.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 27/28 |
+| `C_vt62B198` | sim | 0x62B198 | Source/sim/C_vt62B198.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 26/27 |
+| `C_vt62B214` | sim | 0x62B214 | Source/sim/C_vt62AA3C.cpp | Source/sim/C_vt62B214.cpp | 4/4 |
 | `C_vt62B224` | sim | 0x62B224 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/sim/C_vt62B224.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 23/26 |
 | `C_vt62B450` | sim | 0x62B450 | Source/sim/C_vt62B450.cpp | Source/ui/C_vt621E20.cpp | 7/7 |
-| `C_vt62B5A0` | sim | 0x62B5A0 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D890.cpp, Source/app/C_vt61DA40.cpp, Source/app/C_vt61DF78.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 91/102 |
-| `C_vt62B750` | sim | 0x62B750 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D890.cpp, Source/app/C_vt61DA40.cpp, Source/app/C_vt61DF78.cpp, Source/sim/C_vt62B750.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 92/102 |
+| `C_vt62B5A0` | sim | 0x62B5A0 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D890.cpp, Source/app/C_vt61DA40.cpp, Source/app/C_vt61DF78.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 97/102 |
+| `C_vt62B750` | sim | 0x62B750 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D890.cpp, Source/app/C_vt61DA40.cpp, Source/app/C_vt61DF78.cpp, Source/sim/C_vt62B750.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 97/102 |
 | `C_vt62C064` | sim | 0x62C064 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/sim/C_vt62C064.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 59/63 |
 | `C_vt62C1E0` | sim | 0x62C1E0 | Source/sim/C_vt62C1E0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DA40.cpp, Source/app/C_vt61DF78.cpp, Source/ui/C_cluster_4BE3B0.cpp, Source/ui/C_pnl_edit.cpp | 155/160 |
 | `C_vt62C47C` | sim | 0x62C47C | Source/sim/C_vt62C47C.cpp | Source/ui/C_pnl_edit.cpp | 4/5 |
-| `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/sim/C_vt62C7CC.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp | 75/79 |
+| `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/sim/C_vt62C7CC.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp | 76/79 |
 | `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 57/72 |
 | `C_TRIBE_Screen_Options` | ui | 0x625F80 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp | 87/90 |
 | `C_cluster_473C10` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B0A8.cpp, Source/sim/C_vt62B198.cpp, Source/sim/C_vt62B224.cpp, Source/sim/free_sim.cpp | 19/19 |
@@ -212,6 +215,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4BAE20` | ui | — | Source/ui/C_cluster_4BAE20.cpp | Source/ui/C_pnl_lst.cpp | 3/3 |
 | `C_cluster_4BE650` | ui | — | Source/sim/C_vt62C1E0.cpp | Source/ui/C_cluster_4BE3B0.cpp | 3/4 |
 | `C_cluster_4C25F0` | ui | — | Source/ui/C_vt6236D0.cpp | Source/ui/C_cluster_4C25F0.cpp | 2/2 |
+| `C_cluster_4CD260` | ui | — | Source/ui/C_vt623E50.cpp | Source/sim/C_vt62C470.cpp | 2/2 |
 | `C_cluster_4DF1A0` | ui | — | Source/ui/C_scr_game.cpp | Source/ui/C_cluster_4DF1A0.cpp | 3/3 |
 | `C_global_66DB74` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/ui/C_global_66DB74.cpp | 4/5 |
 | `C_pnl_btn` | ui | 0x6224E4 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 62/63 |
@@ -229,11 +233,11 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_scr_sed` | ui | 0x626338 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_scr_game.cpp, Source/ui/C_scr_sed.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp | 83/89 |
 | `C_scr_vc` | ui | 0x626B28 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_scr_vc.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp | 86/88 |
 | `C_tpnl_btn` | ui | 0x62B970 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/sim/C_tpnl_btn.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp | 62/63 |
-| `C_vt620C7C` | ui | 0x620C7C | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp | 23/26 |
-| `C_vt620D6C` | ui | 0x620D6C | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 24/26 |
-| `C_vt620E50` | ui | 0x620E50 | Source/ui/C_vt621110.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 19/26 |
-| `C_vt620F40` | ui | 0x620F40 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 25/27 |
-| `C_vt621028` | ui | 0x621028 | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp | 24/27 |
+| `C_vt620C7C` | ui | 0x620C7C | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp | 25/26 |
+| `C_vt620D6C` | ui | 0x620D6C | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 25/26 |
+| `C_vt620E50` | ui | 0x620E50 | Source/ui/C_vt621110.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 25/26 |
+| `C_vt620F40` | ui | 0x620F40 | Source/ui/C_vt620C7C.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_cluster_473C10.cpp | 26/27 |
+| `C_vt621028` | ui | 0x621028 | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp | 26/27 |
 | `C_vt621110` | ui | 0x621110 | Source/ui/C_vt621110.cpp | Source/app/C_vt61CE24.cpp, Source/ui/C_vt620C7C.cpp | 25/26 |
 | `C_vt621200` | ui | 0x621200 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 23/26 |
 | `C_vt621518` | ui | 0x621518 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_vt621518.cpp, Source/ui/free_ui.cpp | 209/214 |
@@ -252,13 +256,13 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt623A5C` | ui | 0x623A5C | Source/ui/C_vt6236D0.cpp | Source/ui/C_vt623A5C.cpp | 2/2 |
 | `C_vt623B20` | ui | 0x623B20 | Source/ui/C_vt623B20.cpp | Source/ui/C_vt6236D0.cpp | 3/3 |
 | `C_vt623BA8` | ui | 0x623BA8 | Source/ui/C_vt6239A8.cpp | Source/ui/C_vt623BA8.cpp | 10/14 |
-| `C_vt623C5C` | ui | 0x623C5C | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt623C5C.cpp | 57/62 |
+| `C_vt623C5C` | ui | 0x623C5C | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt623C5C.cpp | 61/62 |
 | `C_vt624100` | ui | 0x624100 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp | 86/88 |
 | `C_vt6242DC` | ui | 0x6242DC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt6242DC.cpp | 86/88 |
 | `C_vt6244B8` | ui | 0x6244B8 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt6244B8.cpp | 85/87 |
-| `C_vt624614` | ui | 0x624614 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624614.cpp | 86/89 |
-| `C_vt624AF4` | ui | 0x624AF4 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt624AF4.cpp | 84/87 |
-| `C_vt624CD0` | ui | 0x624CD0 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt624CD0.cpp | 84/87 |
+| `C_vt624614` | ui | 0x624614 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624614.cpp | 87/89 |
+| `C_vt624AF4` | ui | 0x624AF4 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt624AF4.cpp | 85/87 |
+| `C_vt624CD0` | ui | 0x624CD0 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt624CD0.cpp | 85/87 |
 | `C_vt624E2C` | ui | 0x624E2C | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt624E2C.cpp | 84/87 |
 | `C_vt625008` | ui | 0x625008 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt624100.cpp, Source/ui/C_vt625008.cpp | 84/87 |
 | `C_vt6251E4` | ui | 0x6251E4 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_cluster_4EE210.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt6251E4.cpp | 86/90 |

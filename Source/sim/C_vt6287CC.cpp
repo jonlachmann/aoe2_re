@@ -4,14 +4,8 @@
 #include "app/Tc4095A0.hpp"
 // 0x542A50 — three-argument constructor wrapper with type word 0x69.
 extern char g_vt_6287CC;
-class Sc542A50 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc542A50* Init_542A50(int a1, int a2);
-};
 MATCH_FUNC(0x542A50)
-Sc542A50* Sc542A50::Init_542A50(int a1, int a2)
+C_vt6287CC* C_vt6287CC::Init_542A50(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6287CC;
@@ -161,27 +155,8 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-class C_vt6287CC_542B80 {
-public:
-    virtual void s000(); virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005();
-    virtual void s006(); virtual void s007(); virtual void s008(); virtual void s009(); virtual void s010(); virtual void s011();
-    virtual void s012(); virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016(); virtual void s017();
-    virtual void s018(); virtual void s019(); virtual void s020(); virtual void s021(); virtual void s022();
-    virtual void SetState_5C(unsigned char s);                       // +0x5C
-    int pad_04;
-    T542B80Obj* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T542B80Obj* target_10;        // +0x10
-    char pad_14[0x20 - 0x14];
-    float x_20, y_24, z_28;       // +0x20
-    char pad_2c[4];
-    T542B80Type* type_30;         // +0x30
-    T542B80List* actions_34;      // +0x34
-    void SetState_542B80(unsigned char s);
-};
 MATCH_FUNC(0x542B80)
-void C_vt6287CC_542B80::SetState_542B80(unsigned char s)
+void C_vt6287CC::SetState_542B80(unsigned char s)
 {
     actions_34->Clear_4058C0();
     state_0c = s;

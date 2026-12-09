@@ -911,63 +911,34 @@ void C_vt62C1E0::SetByte2_5BB040(int index, int v)
 
 // sub_5BB060 (VA 0x5BB060) - member: pointer to entry index of a 31-byte
 // table starting at +0x10a8.
-class S5BB060 {
-public:
-    char* M_5BB060(int index);
-};
 
 MATCH_FUNC(0x5BB060)
-char* S5BB060::M_5BB060(int index)
+char* C_vt62C1E0::M_5BB060(int index)
 {
     return (char*)this + 0x10a8 + index * 31;
 }
 
-class S5BB0D0 {
-public:
-    char pad_00[0x122e];
-    int Get_5BB0D0();
-};
-class S5BB0E0 {
-public:
-    char pad_00[0x122f];
-    int Get_5BB0E0();
-};
-class S5BB0F0 {
-public:
-    char pad_00[0x1230];
-    int Get_5BB0F0();
-};
-class S5BB100 {
-public:
-    char pad_00[0x1231];
-    int Get_5BB100();
-};
-class S5BB130 {
-public:
-    char pad_00[0x123c];
-    int Get_5BB130();
-};
 
 MATCH_FUNC(0x5BB0D0)
-int S5BB0D0::Get_5BB0D0()
+int C_vt62C1E0::Get_5BB0D0()
 {
     return *(unsigned char*)((char*)this + 0x122e);
 }
 
 MATCH_FUNC(0x5BB0E0)
-int S5BB0E0::Get_5BB0E0()
+int C_vt62C1E0::Get_5BB0E0()
 {
     return *(unsigned char*)((char*)this + 0x122f);
 }
 
 MATCH_FUNC(0x5BB0F0)
-int S5BB0F0::Get_5BB0F0()
+int C_vt62C1E0::Get_5BB0F0()
 {
     return *(unsigned char*)((char*)this + 0x1230);
 }
 
 MATCH_FUNC(0x5BB100)
-int S5BB100::Get_5BB100()
+int C_vt62C1E0::Get_5BB100()
 {
     return *(unsigned char*)((char*)this + 0x1231);
 }
@@ -985,7 +956,7 @@ int C_vt62C1E0::Get_5BB120()
 }
 
 MATCH_FUNC(0x5BB130)
-int S5BB130::Get_5BB130()
+int C_vt62C1E0::Get_5BB130()
 {
     return *(unsigned char*)((char*)this + 0x123c);
 }
@@ -4653,12 +4624,8 @@ char C_vt62C1E0::Check_5BD3E0()
 // tan is forced 0 at 1024/3072 and atan at 0/2048. The degree pass fills 360
 // entries at +0x10000/+0x105A0/+0x10B40/+0x111C0 from angle = i * pi/180; tan
 // is forced 0 at 90/270 and atan at 0/180. Returns this.
-class T5BD400 {
-public:
-    T5BD400* Other_5BD400();
-};
 MATCH_FUNC(0x5BD400)
-T5BD400* T5BD400::Other_5BD400()
+C_vt62C1E0* C_vt62C1E0::Other_5BD400()
 {
     int i;
     float* p;
@@ -4708,7 +4675,7 @@ extern char g_75FF58;
 MATCH_FUNC(0x5BD510)
 void __cdecl sub_5BD510()
 {
-    ((T5BD400*)&g_75FF58)->Other_5BD400();
+    ((C_vt62C1E0*)&g_75FF58)->Other_5BD400();
 }
 
 #ifndef MATCHED_NATIVE

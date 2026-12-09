@@ -17,13 +17,8 @@ class Tc4C5540 {
 public:
     void Other_4C5540(int a1, int a2);
 };
-class Sc4CBD40 {
-public:
-    int vtable_00;
-    Sc4CBD40* Init_4CBD40(int a1, int a2);
-};
 MATCH_FUNC(0x4CBD40)
-Sc4CBD40* Sc4CBD40::Init_4CBD40(int a1, int a2)
+C_vt623BA8* C_vt623BA8::Init_4CBD40(int a1, int a2)
 {
     ((Tc4C5540*)this)->Other_4C5540(a1, a2);
     *(void**)this = &g_vt_623BA8;
@@ -53,14 +48,8 @@ void __cdecl sub_4CBD80()
 // 0x5BAD70), 0x2202 unless 0x5BB0F0, then 0x2208 / 0x2203 / the 0x5BB110
 // victory label (1 -> 0x2206, 2 -> 0x2205, 3 -> 0x2204, else 0x2207).
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-class C_vt623BA8_Rms {
-public:
-    void Base_4C65B0();
-    void Define_4C7540(char* s, int a, int b, int c, int d, int e, int f);
-    void Setup_4CBD90();
-};
 MATCH_FUNC(0x4CBD90)
-void C_vt623BA8_Rms::Setup_4CBD90()
+void C_vt623BA8::Setup_4CBD90()
 {
     Base_4C65B0();
     switch (g_6645c4->Get_5BAD70())

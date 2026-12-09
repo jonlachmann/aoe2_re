@@ -34,7 +34,42 @@ public:
     S5B08F0* Fill_5B08F0();
 };
 
+class S4378C0;   // folded empty destructor view (sim/C_vt62C064.cpp)
+// 0x5B0910 container: keys +0x00..+0x10, +0x20 record, +0x24/+0x28/+0x2C list.
+class S5B0910 {
+public:
+    int key_00;                    // +0x00 = -1
+    int key_04;                    // +0x04 = -1
+    int field_08;                  // +0x08
+    int key_0c;                    // +0x0C = -1
+    int key_10;                    // +0x10 = -1
+    int field_14;                  // +0x14
+    int field_18;                  // +0x18
+    int field_1c;                  // +0x1C
+    S5B08F0* rec_20;               // +0x20
+    int cap_24;                    // +0x24
+    int count_28;                  // +0x28
+    S5B0800** items_2c;            // +0x2C
+
+    S5B0910* Init_5B0910();
+    void Free_5B0970();
+    int Add_5B09E0(S5B0800* src);
+};
+// The holder slot that owns one object (0x5B08C0 frees it).
+class S5B08C0 {
+public:
+    S4378C0* obj_00;               // +0x00 owned object
+    void Free_5B08C0();
+};
+
 class C_vt62C064 {
 public:
+    char pad_00[0x16c];
+    int field_16c;   // +0x16C
+    unsigned char field_170;   // +0x170
     C_vt62C064* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
+    void Set_5ADE20(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
+    void SetInt_5AED50(int v);
+    void SetInt_5AED60(int v);
+    void Set_5AE500(int a, unsigned char b);
 };

@@ -71,6 +71,21 @@ C_vt629C38* C_vt629C38::D_56FAD0(int flags)
     return this;
 }
 
+// 0x56FAF0 — destructor: vptr 0x629C38, then the embedded +0x04 object's dtor (0x4A6ED0).
+#ifndef MATCHED_NATIVE
+class TPt_56FAF0 { public: ~TPt_56FAF0(); char pad[0x34]; };   // 0x4A6ED0
+class C_vt629C38_56FAF0 {
+public:
+    virtual void v0();
+    TPt_56FAF0 pts_04;            // +0x04
+    ~C_vt629C38_56FAF0();
+};
+MATCH_FUNC(0x56FAF0)
+C_vt629C38_56FAF0::~C_vt629C38_56FAF0()
+{
+}
+#endif
+
 // ---- unit group methods (0x570790..) ----
 #include "sim/C_vt629C5C.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4

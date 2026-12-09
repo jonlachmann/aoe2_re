@@ -6,6 +6,7 @@
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "ui/C_vt621F6C.hpp"    // panel base Hook_4A1CD0
+#include "ui/C_vt622368.hpp"    // player slot view C_vt622368_VT
 #include <math.h>
 
 extern void __cdecl sub_5F90B0(void* p);
@@ -52,56 +53,19 @@ public:
 };
 class G62C7CCWorld {
 public:
-    char pad_00[0x1a4];
+#define V4_7CCW(n) virtual void w##n##0(); virtual void w##n##1(); virtual void w##n##2(); virtual void w##n##3();
+    V4_7CCW(0) V4_7CCW(1) V4_7CCW(2) V4_7CCW(3) V4_7CCW(4) V4_7CCW(5) V4_7CCW(6) V4_7CCW(7)
+    V4_7CCW(8) V4_7CCW(9) V4_7CCW(a) V4_7CCW(b) V4_7CCW(c) V4_7CCW(d)
+#undef V4_7CCW
+    virtual void w_e0(); virtual void w_e4(); virtual void w_e8();
+    virtual bool Path_EC(unsigned char n, float* xs, float* ys);  // +0xEC
+    char pad_04[0x74 - 4];
+    class G73C0Type** types_74;   // +0x74
+    char pad_78[0x1a4 - 0x78];
     int f1a4;                     // +0x1A4
     void M_4AD800();
 };
 struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; int f10; };
-class C_vt62C7CC_V {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void SetRedraw(int a);                               // +0x20
-    virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
-    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
-    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
-    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
-    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
-    virtual void v61(); virtual void v62();
-    virtual int Slot63(int code, int a, int b, int c, int d);    // +0xFC
-    char pad_04[0x10c - 4];
-    G62C7CCWorld* world_10c;      // +0x10C
-    G62C7CCMap* map_110;          // +0x110
-    char pad114[0x308 - 0x114];
-    int f308;                     // +0x308 last drag tile x
-    int f30c;                     // +0x30C last drag tile y
-    int Base_5DF7F0(int a, int b, int c, int d);
-    int Base_5DFF50(int a, int b, int c, int d);
-    int Base_5E0C90(int a, int b, int c, int d);
-    int M_5C56B0(int code, int a, int b, int c, int d);
-    int Base_5E1F30(int a, int b, int c, int d, int e, int f, int g, int h);
-    int Base_5EA410(G62C7CCObj* o);
-    int Base_5E1470(int a, int b, int c, int d, int e);
-    int Base_5DAFC0(int a, int b, int c, int d, int e);
-    char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y,
-                     G62C7CCPick* out, int any);
-    int Slot37_5C5520(int a, int b, int c, int d);
-    int Slot40_5C55D0(int a, int b, int c, int d);
-    int Slot45_5C5640(int a, int b, int c, int d);
-    int Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h);
-    int Slot61_5C7C90(G62C7CCObj* o);
-    int Slot62_5C7CE0(G62C7CCObj* o, int m);
-    int Thunk_5C7E30(int a, int b, int c, int d, int e);
-    int Slot66_5C84F0(int a, int b, int c, int d, int e);
-};
 
 // 0x5C53A0 — tail-call forwarder to 0x5DEFD0.
 extern void sub_5DEFD0();
@@ -113,18 +77,9 @@ void __cdecl sub_5C53A0()
 
 // 0x5C53E0 — queue a map flare at (x, y): up to nine in +0x924 / +0x94C
 // (count +0x974), then the 0x5E2760 notification 0xB92.
-class C_vt62C7CC_53E0 {
-public:
-    char pad_000[0x924];
-    float x_924[10];              // +0x924
-    float y_94c[10];              // +0x94C
-    int count_974;                // +0x974
-    void M_5E2760(int code, float x, float y, int a, int b, int c);
-    void Flare_5C53E0(float x, float y);
-};
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C53E0)
-void C_vt62C7CC_53E0::Flare_5C53E0(float x, float y)
+void C_vt62C7CC::Flare_5C53E0(float x, float y)
 {
     if (count_974 < 9) {
         x_924[count_974] = x;
@@ -135,11 +90,29 @@ void C_vt62C7CC_53E0::Flare_5C53E0(float x, float y)
 }
 #endif
 
+// 0x5C5440 — add a waypoint (x, y) to +0x924 / +0x94C, then ask the player
+// (slot +0xEC) to accept the path: on failure play sound 3, else post 0xB91.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C5440)
+void C_vt62C7CC::Waypoint_5C5440(float x, float y)
+{
+    x_924[count_974] = x;
+    y_94c[count_974] = y;
+    count_974++;
+    M_5E2850();
+    if (!world_10c->Path_EC((unsigned char)count_974, x_924, y_94c))
+        g_6645c4->M_4222C0(3, 0, 0);
+    else
+        M_5E2760(0xb91, x, y, 0, -1, 1);
+    g_6645c4->slot_004(0, 0);
+}
+#endif
+
 // 0x5C5520 — slot 37: in game modes 4..7 (and 0x41F660 clear), on screen 0x7C
 // clear the world selection (redraw) and run slot 63 code 9; then the
 // 0x62D080 base 0x5DF7F0.
 MATCH_FUNC(0x5C5520)
-int C_vt62C7CC_V::Slot37_5C5520(int a, int b, int c, int d)
+int C_vt62C7CC::Slot37_5C5520(int a, int b, int c, int d)
 {
     int mode = g_6645c4->field_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
@@ -158,7 +131,7 @@ int C_vt62C7CC_V::Slot37_5C5520(int a, int b, int c, int d)
 
 // 0x5C55D0 — slot 40: in game modes 4..7, 0x5C56B0 code 1, else the base 0x5DFF50.
 MATCH_FUNC(0x5C55D0)
-int C_vt62C7CC_V::Slot40_5C55D0(int a, int b, int c, int d)
+int C_vt62C7CC::Slot40_5C55D0(int a, int b, int c, int d)
 {
     int mode = g_6645c4->field_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
@@ -170,7 +143,7 @@ int C_vt62C7CC_V::Slot40_5C55D0(int a, int b, int c, int d)
 
 // 0x5C5640 — slot 45: in game modes 4..7, 0x5C56B0 code 1, else the base 0x5E0C90.
 MATCH_FUNC(0x5C5640)
-int C_vt62C7CC_V::Slot45_5C5640(int a, int b, int c, int d)
+int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 {
     int mode = g_6645c4->field_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
@@ -280,7 +253,11 @@ int C_vt62C7CC_66F0::Slot41_5C66F0(int x, int y, int ctrl, int shift)
 // `ann` spilled as in the original.
 extern int g_74079c;
 extern int g_7407a0;
-struct G68A0Map { char pad0[0x10]; unsigned int flags_10; };
+class G7840Cmd {                  // world +0x68 command issuer
+public:
+    void M_58E4A0(void* obj, int id, int a, int b, int c, float x, float y, int d);
+};
+struct G68A0Map { char pad0[0x10]; unsigned int flags_10; char pad14[0x68 - 0x14]; G7840Cmd* cmd_68; };
 class G68A0Type {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -311,28 +288,8 @@ struct G68A0Player {
     char pad78[0x158 - 0x78];
     int f158;                     // +0x158
 };
-class C_vt62C7CC_68A0 {
-public:
-    char pad0[0x20];
-    void* area_20;                // +0x20
-    char pad24[0x90 - 0x24];
-    int left_90;                  // +0x90
-    int top_94;                   // +0x94
-    int right_98;                 // +0x98
-    int bottom_9c;                // +0x9C
-    char padA0[0x108 - 0xa0];
-    G68A0Map* map_108;            // +0x108
-    char pad10c[0x118 - 0x10c];
-    short tile_w_118;             // +0x118
-    short tile_h_11a;             // +0x11A
-    void Base_5D5210();
-    char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y,
-                     G62C7CCPick* out, int any);
-    int Screen_5D6000(int tx, int ty, int* sx, int* sy, int a5);
-    void Draw_5C68A0();
-};
 MATCH_FUNC(0x5C68A0)
-void C_vt62C7CC_68A0::Draw_5C68A0()
+void C_vt62C7CC::Draw_5C68A0()
 {
     Base_5D5210();
     short sel = g_6645c4->field_424;
@@ -394,18 +351,47 @@ void C_vt62C7CC_68A0::Draw_5C68A0()
 
 // 0x5C6BD0 — C_vt62C7CC (main view) draw: the main-game-view draw 0x5E0FC0,
 // then the C_view overlay pass 0x5D5AB0 in game screen 0x7C.
-class C_vt62C7CC_6BD0 {
-public:
-    void Draw_5E0FC0();
-    void Sub_5D5AB0();
-    void Draw_5C6BD0();
-};
 MATCH_FUNC(0x5C6BD0)
-void C_vt62C7CC_6BD0::Draw_5C6BD0()
+void C_vt62C7CC::Draw_5C6BD0()
 {
     Draw_5E0FC0();
     if (g_6645c4->field_1DC == 0x7c)
         Sub_5D5AB0();
+}
+
+// 0x5C7220 — draw the placement ghost of type `t` on tile (tx, ty): cursor
+// 0x74079C = 5 (blocked) or the facing cursor, then the type's slot 14 draw
+// centred on its footprint with frame+1.
+MATCH_FUNC(0x5C7220)
+int C_vt62C7CC::Ghost_5C7220(int tx, int ty, G68A0Type* t, int frame)
+{
+    int sx, sy;
+    float x, y;
+    short b10, b12, b14, b16, b18, b1a;
+    int b2c, b30;
+    if (Screen_5D6000(tx, ty, &sx, &sy, 0)) {
+        x = tx + 0.5f;
+        y = ty + 0.5f;
+        t->Bounds_47AAE0(map_108, x, y, &b10, &b1a, &b18, &b12, &b2c, &b16, &b14, &b30);
+        if (!t->Slot9(world_10c, x, y, 0, 1, t->f6c, 0, 1, 1, 1, 0, 0))
+            g_74079c = 5;
+        else {
+            unsigned int v = (map_108->flags_10 >> 7) & 7;
+            if (v < 4)
+                v += 0x24;
+            else
+                v = 0x2c - v;
+            g_74079c = (v << 4) | 9;
+        }
+        if (t->master_18) {
+            sx += (b10 - (short)b2c) / 2 + b2c;
+            sy += (b12 - (short)b30) / 2 + b30;
+            g_7407a0 = (short)sy;
+            t->Slot14(area_20, sx, sy, ((G68A0Player*)g_6645c4->M_41F840())->f158, frame + 1, 0, 0, 0);
+        }
+    }
+    g_74079c = 0;
+    return 1;
 }
 
 // 0x5C73C0 — C_vt62C7CC (main view): place the building being positioned
@@ -435,7 +421,9 @@ public:
     virtual char Slot9(void* player, float x, float y, int a3, int a4, unsigned char a5,
                        int a6, int a7, int a8, int a9, int a10, int a11);  // +0x24
     virtual void Slot10(float* x, float* y, void* map, int a4);        // +0x28
-    char pad4[0x18 - 4];
+    char pad4[0x10 - 4];
+    short id_10;                  // +0x10
+    char pad12[0x18 - 0x12];
     G73C0Master* master_18;       // +0x18
     char pad1c[0x6c - 0x1c];
     unsigned char f6c;            // +0x6C
@@ -567,19 +555,79 @@ int C_vt62C7CC_7570::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
     return result;
 }
 
+// 0x5C7740 — place `type` on every tile of the straight/diagonal line
+// (x0, y0)..(x1, y1) where the type's slot 9 test fails (player slot +0xA4).
+MATCH_FUNC(0x5C7740)
+void C_vt62C7CC_7570::Line_5C7740(G7570Player* p, void* type, int x0, int y0, int x1, int y1)
+{
+    G73C0Type* t = (G73C0Type*)type;
+    int dx, dy;
+    if (x0 == x1)
+        dx = 0;
+    else
+        dx = (x1 > x0) ? 1 : -1;
+    if (y0 == y1)
+        dy = 0;
+    else
+        dy = (y1 > y0) ? 1 : -1;
+    int x = x0;
+    int y = y0;
+    for (;;) {
+        float fx = x + 0.5f;
+        float fy = y + 0.5f;
+        if (!t->Slot9(p, fx, fy, 0, 1, t->f6c, 0, 1, 1, 1, 0, 0))
+            ((C_vt622368_VT*)p)->Build_A4(t->id_10, fx, fy, 0, 1);
+        if (x == x1 && y == y1)
+            break;
+        x += dx;
+        y += dy;
+    }
+}
+
+// 0x5C7840 — click with a building selected for placement: pick the tile,
+// and if the type can't be placed there post 0xB91 and order the selection
+// to the picked object (0x33, else 0x6D) via 0x58E4A0 mode 2.
+// Only diff: the original loads g_6645c4 into ecx before the +0x1A4 test and
+// its condition-fail exits reuse it (ours reload). Explicit fail arms hoist the
+// load but then VC6 merges them with the first g_6542c0 exit instead.
+WIP_FUNC(0x5C7840)
+int C_vt62C7CC::Click_5C7840(int x, int y)
+{
+    M_5E2850();
+    if (!g_6542c0) {
+        g_6645c4->slot_004(0, 0);
+        return 0;
+    }
+    G73C0Type* o;
+    int id;
+    if (world_10c->f1a4 && (id = g_6645c4->field_424) != -1 && (o = world_10c->types_74[id])) {
+        G62C7CCPick pick;
+        if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+            Snap_5E2690(&pick);
+            o->Slot10(&pick.x, &pick.y, map_108, 0);
+            if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, world_10c->f1a4, 0)) {
+                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                void* obj;
+                int oid;
+                if (((C_vt622368_VT*)world_10c)->V42(&obj, &oid, -1, 0x33, -1, -1, 0, 0)
+                    || ((C_vt622368_VT*)world_10c)->V42(&obj, &oid, -1, -1, 0x6d, -1, 0, 0))
+                    map_108->cmd_68->M_58E4A0(obj, oid, 2, 0, 0, pick.x, pick.y, -1);
+                g_6645c4->slot_004(0, 0);
+                return 1;
+            }
+        }
+    }
+    g_6645c4->slot_004(0, 0);
+    return 0;
+}
+
 // 0x5C7A00 — C_vt62C7CC (main view) hit list: the C_view hits (0x5D9B00) plus,
 // when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
 struct G7A00Obj { int f0; int id_4; };
 struct G7A00Hit { int id; short level; short prio; short s8; short sa; };
 extern G7A00Hit g_771f08[64];
-class C_vt62C7CC_7A00 {
-public:
-    int Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
-    G7A00Obj* FindNear_5C7AB0(int x, int y);
-    int Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
-};
 MATCH_FUNC(0x5C7A00)
-int C_vt62C7CC_7A00::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level,
+int C_vt62C7CC::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level,
                                   int need_id)
 {
     int n = Hits_5D9B00(x, y, lo, hi, slop, max_level, need_id);
@@ -599,7 +647,7 @@ int C_vt62C7CC_7A00::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max
 
 // 0x5C7A80 — C_vt62C7CC (main view): forwards all eight args to the C_view 0x5E1F30.
 MATCH_FUNC(0x5C7A80)
-int C_vt62C7CC_V::Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h)
+int C_vt62C7CC::Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h)
 {
     return Base_5E1F30(a, b, c, d, e, f, g, h);
 }
@@ -696,7 +744,7 @@ G7AB0Obj* C_vt62C7CC_7AB0::FindNear_5C7AB0(int x, int y)
 // 0x5C7C90 — slot 61 (can select object?): always when the map's +0x8ECE flag
 // is clear or the object type is 0x2D/0x54, else the base 0x5EA410.
 MATCH_FUNC(0x5C7C90)
-int C_vt62C7CC_V::Slot61_5C7C90(G62C7CCObj* o)
+int C_vt62C7CC::Slot61_5C7C90(G62C7CCObj* o)
 {
     if (!map_110->f8ece)
         return 1;
@@ -713,7 +761,7 @@ int C_vt62C7CC_V::Slot61_5C7C90(G62C7CCObj* o)
 // count as 3), the object's +0x48 state and the type's +0x97 byte. Switch
 // cases in body order (4, 3, 2); case 2 falls into the default `r = 1`.
 MATCH_FUNC(0x5C7CE0)
-int C_vt62C7CC_V::Slot62_5C7CE0(G62C7CCObj* o, int m)
+int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
 {
     G62C7CCType* t = o->type_8;
     short id = t->id_10;
@@ -771,7 +819,7 @@ int C_vt62C7CC_V::Slot62_5C7CE0(G62C7CCObj* o, int m)
 
 // 0x5C7E30 — C_vt62C7CC (main view): forwards five args to the C_view 0x5E1470.
 MATCH_FUNC(0x5C7E30)
-int C_vt62C7CC_V::Thunk_5C7E30(int a, int b, int c, int d, int e)
+int C_vt62C7CC::Thunk_5C7E30(int a, int b, int c, int d, int e)
 {
     return Base_5E1470(a, b, c, d, e);
 }
@@ -841,6 +889,7 @@ public:
     int scrolling_8c8;      // +0x8c8
     bool Key_5C84A0(int group, int idx, unsigned char* keys);
     int KeyScroll_5C7E60();
+    int Scroll_5C81F0(int dir);
 };
 
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
@@ -943,19 +992,101 @@ fail:
 #endif
 }
 
+// 0x5C81F0 — scroll the view one step in direction `dir` (0..3: -x, +x,
+// -y, +y), same timing/step rules as the key scroll 0x5C7E60.
+// Only diff (same as 0x5C7E60): the original loads +0x8C4/+0x8C8 before
+// `mov ebx,eax` (now) and keeps +0x8D4 in eax (ours edx; +0x8D8 copy eax vs
+// ecx). Non-volatile +0x8C4 sinks the subtraction; permute.py: no gain.
+WIP_FUNC(0x5C81F0)
+int C_vt62C7CC_7E60::Scroll_5C81F0(int dir)
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    if (g_G7E60_6645C4->M_41F660(0))
+        goto fail;
+    {
+        int st = g_G7E60_6645C4->state_1d8;
+        if (st != 4 && st != 6 && st != 7 && st != 5)
+            goto fail;
+    }
+    if (GetForegroundWindow() != wnd_20->hwnd_4 || !active_78)
+        goto fail;
+    {
+        G7E60World* world = g_G7E60_6645C4->world_24;
+        int result = 0;
+        short dx = 0;
+        short dy = 0;
+        if (view_10c) {
+            switch (dir) {
+            case 0:
+                dx = -1;
+                break;
+            case 1:
+                dx = 1;
+                break;
+            case 2:
+                dy = -1;
+                break;
+            case 3:
+                dy = 1;
+                break;
+            }
+            if (dx != 0 || dy != 0) {
+                unsigned long now = timeGetTime();
+                unsigned long elapsed = now - last_8c4;
+                float step;
+                if (!scrolling_8c8) {
+                    step = 1.0f;
+                    scrolling_8c8 = 1;
+                } else {
+                    float f = (float)elapsed / (float)world->scroll_div_8d4;
+                    float t = (float)(int)f;
+                    step = t + ((f - t) < 0.5f ? 0.0f : 0.5f);
+                }
+                if (step > world->scroll_max_8d8)
+                    step = world->scroll_max_8d8;
+                if (step > 0.0f) {
+                    float step2 = step + step;
+                    if (step2 > world->scroll_max_8d8)
+                        step2 = world->scroll_max_8d8;
+                    if (dx == -1)
+                        view_10c->SetView_4ACA30(view_10c->x_168 - step, view_10c->y_16c - step, 0);
+                    else if (dx == 1)
+                        view_10c->SetView_4ACA30(view_10c->x_168 + step, view_10c->y_16c + step, 0);
+                    if (dy == -1)
+                        view_10c->SetView_4ACA30(view_10c->x_168 + step2, view_10c->y_16c - step2, 0);
+                    else if (dy == 1)
+                        view_10c->SetView_4ACA30(view_10c->x_168 - step2, view_10c->y_16c + step2, 0);
+                    last_8c4 = now;
+                    result = 1;
+                }
+            }
+        }
+        if (dx == 0 && dy == 0)
+            scrolling_8c8 = 0;
+        if (result) {
+            Redraw_20(1);
+            if (child_8b0)
+                child_8b0->Redraw_20(1);
+        }
+        return result;
+    }
+fail:
+    scrolling_8c8 = 0;
+    return 0;
+#endif
+}
+
 // 0x5C84A0 — C_vt62C7CC (main view): is hotkey (group, idx) held? Looks the
 // key up in the hotkey grid (game +0x10A4, 0x472E50); edge scroll counts as
 // held. `if (..) return 1; return 0;` gives the seta (a bare `>` gives sbb/neg).
-class C_vt62C7CC_84A0 {
-public:
-    bool Key_5C84A0(int group, int idx, unsigned char* keys);
-};
 class G84A0Grid {
 public:
     int Get_472E50(int row, int col, unsigned char* f8, unsigned char* f9, unsigned char* fa);
 };
 MATCH_FUNC(0x5C84A0)
-bool C_vt62C7CC_84A0::Key_5C84A0(int group, int idx, unsigned char* keys)
+bool C_vt62C7CC::Key_5C84A0(int group, int idx, unsigned char* keys)
 {
     unsigned char f8, f9, fa;
     int key = ((G84A0Grid*)g_6645c4->field_10A4)->Get_472E50(group, idx, &f8, &f9, &fa);
@@ -970,7 +1101,7 @@ bool C_vt62C7CC_84A0::Key_5C84A0(int group, int idx, unsigned char* keys)
 // (c, d) and (a, b); on screen 0x7C with e set, map slot 16 draws from the
 // last drag tile (+0x308/+0x30C) to the new one, which is then stored.
 MATCH_FUNC(0x5C84F0)
-int C_vt62C7CC_V::Slot66_5C84F0(int a, int b, int c, int d, int e)
+int C_vt62C7CC::Slot66_5C84F0(int a, int b, int c, int d, int e)
 {
     if (!Base_5DAFC0(a, b, c, d, e))
         return 0;

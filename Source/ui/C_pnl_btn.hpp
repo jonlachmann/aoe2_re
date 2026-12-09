@@ -103,4 +103,7 @@ public:
     int M_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named C_pnl_inp::M_4B0BA0)
     C_pnl_btn* D_4AF250(int flags);   // 0x4AF250 scalar deleting dtor
     C_pnl_btn* D_4B2C20(int flags);   // 0x4B2C20 scalar deleting dtor
+    void Set_4AF930(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
+    int Get_4AFA00();
+    int Get_4AFA10();
 };

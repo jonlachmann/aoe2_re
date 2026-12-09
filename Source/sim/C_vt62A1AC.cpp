@@ -81,34 +81,6 @@ public:
     Info62A1AC* info_c;           // +0x0C
 };
 struct Obj62A1AC { char pad_00[4]; int id_4; };
-class C_vt62A1AC_V {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual void v64();
-    virtual int V_68(int id, int a2);         // +0x68
-    virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78();
-    virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88();
-    virtual void v8c();
-    virtual int V_90(int id, float r);        // +0x90
-    virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0();
-    virtual void va4(); virtual void va8(); virtual void vac(); virtual void vb0();
-    virtual void vb4(); virtual void vb8(); virtual void vbc();
-    virtual int V_C0(int id, int a);          // +0xC0
-
-    Unit62A1AC* unit_04;          // +0x04
-    char pad_08[0x28 - 8];
-    int task_28;                  // +0x28
-
-    int Order_586000(int id, int a2);
-    int Handles_586300(Obj62A1AC* o);
-    int Update_5869D0();
-    int Base_418930();
-};
 
 // 0x586000 — slot 22: order object id. Already tracked (slot +0xC0): slot
 // +0x68; else, idle and the player active: slot +0x90 with the unit's range.
@@ -116,7 +88,7 @@ public:
 // vptr into eax for the +0x128 call (ours the reverse). Tried a2/unit/range
 // locals, branch shapes, permute.py.
 WIP_FUNC(0x586000)
-int C_vt62A1AC_V::Order_586000(int id, int a2)
+int C_vt62A1AC::Order_586000(int id, int a2)
 {
     if (!V_C0(id, 0)) {
         if (task_28 == -1 && unit_04->info_c->Active_48F970())
@@ -137,7 +109,7 @@ int C_vt62A1AC::M_586070(int v)
 // 0x586300 — slot 19: whether the player's +0x9C flag is set and the object
 // passes slot +0xC0.
 MATCH_FUNC(0x586300)
-int C_vt62A1AC_V::Handles_586300(Obj62A1AC* o)
+int C_vt62A1AC::Handles_586300(Obj62A1AC* o)
 {
     if (unit_04->info_c->f9c && o)
         return V_C0(o->id_4, 0);
@@ -147,7 +119,7 @@ int C_vt62A1AC_V::Handles_586300(Obj62A1AC* o)
 // 0x5869D0 — slot 55: 9 while on task 0x2DB or the player is active, else
 // the base update 0x418930.
 MATCH_FUNC(0x5869D0)
-int C_vt62A1AC_V::Update_5869D0()
+int C_vt62A1AC::Update_5869D0()
 {
     if (task_28 == 0x2db || unit_04->info_c->Active_48F970())
         return 9;

@@ -195,4 +195,5 @@ public:
     int M_4A5640(int parent, class T4A5640Scroll** out, int a3, int a4,
                  int a5, int x, int y, int w, int h);
     C_vt622060* D_4A23C0(int flags);   // 0x4A23C0 scalar deleting dtor (slot 0)
+    void M_4A2F30(int a1);
 };

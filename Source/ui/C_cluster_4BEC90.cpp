@@ -25,12 +25,8 @@ class T4BEE10 {
 public:
     char Other_4BEE10();
 };
-class S4BECB0 {
-public:
-    void M_4BECB0();
-};
 MATCH_FUNC(0x4BECB0)
-void S4BECB0::M_4BECB0()
+void C_cluster_4BEC90::M_4BECB0()
 {
     if (*(char*)((char*)this + 0x105))
         ((T4BEE10*)this)->Other_4BEE10();

@@ -546,9 +546,18 @@ void __cdecl sub_54ED50(int id)
 #endif
 }
 
-// 0x54EF40 — global-object no-argument forwarder.
+// 0x54EF20 — AI rule action: disable the rule chain a (0x40E620 on the rule engine).
 extern char* g_7409F0;
 #include "app/C_cluster_40E1C0.hpp"
+MATCH_FUNC(0x54EF20)
+void __cdecl sub_54EF20(int a)
+{
+#ifndef MATCHED_NATIVE
+    ((C_cluster_40E1C0*)g_7409F0)->Disable_40E620(a);
+#endif
+}
+
+// 0x54EF40 — global-object no-argument forwarder.
 MATCH_FUNC(0x54EF40)
 void __cdecl sub_54EF40()
 {
@@ -564,6 +573,15 @@ void __cdecl sub_54EF50(int a)
 {
 #ifndef MATCHED_NATIVE
     g_741f58->M_411AF0(*(int*)(g_7409EC + 0x9c), a);
+#endif
+}
+
+// 0x54EF70 — AI rule action: enable the rule chain a (0x40E680 on the rule engine).
+MATCH_FUNC(0x54EF70)
+void __cdecl sub_54EF70(int a)
+{
+#ifndef MATCHED_NATIVE
+    ((C_cluster_40E1C0*)g_7409F0)->Enable_40E680(a);
 #endif
 }
 

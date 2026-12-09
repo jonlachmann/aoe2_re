@@ -380,6 +380,33 @@ void C_tpnl_btn::draw_5A6030()
 }
 #endif // !MATCHED_NATIVE
 
+// 0x5A6700 — set the count mode; redraw (slot +0x20) on a change.
+MATCH_FUNC(0x5A6700)
+void C_tpnl_btn::M_5A6700(int v)
+{
+    if (field_2d8 != v) {
+        field_2d8 = v;
+        slot_008(1);
+    }
+}
+
+// 0x5A6720 — set the shown count / total; redraw when the count changes in a
+// counting mode, or the total in mode 3.
+MATCH_FUNC(0x5A6720)
+void C_tpnl_btn::M_5A6720(int count, int total)
+{
+    if (field_2dc != count) {
+        field_2dc = count;
+        if (field_2d8)
+            slot_008(1);
+    }
+    if (field_2e0 != total) {
+        field_2e0 = total;
+        if (field_2d8 == 3)
+            slot_008(1);
+    }
+}
+
 #include "sim/S5AGetBulk.hpp"
 
 class S5ASetImmBulk {

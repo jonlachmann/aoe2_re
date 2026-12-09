@@ -18,6 +18,16 @@ C_vt61D460* C_vt61D460::Init_40CA70(int a1, int a2)
     return this;
 }
 
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x40CAD0)
+C_vt61D460* C_vt61D460::D_40CAD0(int flags)
+{
+    Dtor_40CBA0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 #ifndef MATCHED_NATIVE
 // 0x40CAF0 — load ctor: AI module base (name, 0x3EB, player), then the ten
 // +0xF4 / +0x11C / +0x144 entries from the save file.

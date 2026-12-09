@@ -458,4 +458,11 @@ public:
     void M_583DD0(int id);
     void M_583E60(int id);
     C_vt629C5C* D_571B50(int flags);   // 0x571B50 scalar deleting dtor (slot 0)
+    int Get_579580();
+    int Get_579590();
+    int Get_5795A0();
+    int Get_5795B0();
+    int Get_5795C0();
+    int Get_5795D0();
+    int Get_5795F0();
 };

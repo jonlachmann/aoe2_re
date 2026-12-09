@@ -274,13 +274,6 @@ struct VT5A6AA0 {
     char pad_00[0x20];
     void (__stdcall *slot_20)(int a1);
 };
-class S5A6AA0 {
-public:
-    char pad_00[0x128];
-    int field_128;                // +0x128
-    int field_12c;                // +0x12c
-    void M_5A6AA0(int a1, int a2);
-};
 MATCH_FUNC(0x5A6A80)
 C_tpnl_inv* C_tpnl_inv::D_5A6A80(int flags)
 {
@@ -290,7 +283,7 @@ C_tpnl_inv* C_tpnl_inv::D_5A6A80(int flags)
     return this;
 }
 MATCH_FUNC(0x5A6AA0)
-void S5A6AA0::M_5A6AA0(int a1, int a2)
+void C_tpnl_inv::M_5A6AA0(int a1, int a2)
 {
     this->field_128 = a1;
     this->field_12c = a2;

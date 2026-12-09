@@ -61,4 +61,5 @@ public:
     long RequestPresets_434570();
     long Send_434640(void* data, unsigned int len, G433550 guid);
     void Release_433780();
+    void M_433750();
 };

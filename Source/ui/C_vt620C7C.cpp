@@ -1,3 +1,8 @@
+#include "ui/S4781E0.hpp"
+#include "C_vt620E50.hpp"
+#include "C_vt621028.hpp"
+#include "C_vt620F40.hpp"
+#include "C_vt620D6C.hpp"
 #include "C_vt620C7C.hpp"
 #include "C_cluster_51FB60.hpp"
 
@@ -5,12 +10,7 @@
 
 // sub_474400 (VA 0x474400) - member getter: dword id of the object at +0xf8,
 // bounded by its signed word count at +8; 0 for id -1 or out of range.
-class S474400 {
-public:
-    char pad_00[0xf8];
-    char* field_f8;
-    int M_474400(short id);
-};
+// S474400: C_vt620C7C::M_474400 (ui/C_vt620C7C.hpp)
 
 // sub_47A910 (VA 0x47A910, 0x11 bytes) - member: stores the arg byte at +0x5a
 // only when the +0x5b flag byte is 0.
@@ -22,18 +22,10 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void sub_474AB0();
 
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
-class S4778B0 {
-public:
-    void M_4778B0();
-};
 
 // 0x476F60 — install the vtable at 0x621028 then forward.
 extern char g_vt_621028;
 #include "ui/T475980.hpp"
-class S476F60 {
-public:
-    void M_476F60();
-};
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 
@@ -41,32 +33,16 @@ class Td475980 {
 public:
     void Other_475980();
 };
-class Sd474D70 {
-public:
-    Sd474D70* D_474D70(int flags);
-};
 
 class Td476f60 {
 public:
     void Other_476f60();
 };
-class Sd476B90 {
-public:
-    Sd476B90* D_476B90(int flags);
-};
 
-class Td4778b0 {
-public:
-    void Other_4778b0();
-};
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x4771A0 — helper call then three-argument call on the subobject at +0x16d.
 #include "ui/Ta476350.hpp"
-class Sb4771A0 {
-public:
-    void M_4771A0(int a1);
-};
 
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
@@ -94,10 +70,10 @@ void S474250::M_474250()
 }
 
 MATCH_FUNC(0x474400)
-int S474400::M_474400(short id)
+int C_vt620C7C::M_474400(short id)
 {
-    if (id != -1 && id < *(short*)(field_f8 + 8))
-        return (*(int**)(field_f8 + 4))[id];
+    if (id != -1 && id < *(short*)((char*)field_F8 + 8))
+        return (*(int**)((char*)field_F8 + 4))[id];
     return 0;
 }
 extern float g_62117c;
@@ -116,6 +92,29 @@ MATCH_FUNC(0x474260)
 void* C_vt620C7C::Vt_474260()
 {
     return new SNew474260();
+}
+
+// 0x4742C0 — vtable +0x1C (make): reuse a pooled object of this type when
+// +0xB0 is set (its +4 slot re-initialises it), else new the 0x138-byte unit
+// through its ctor 0x407AA0.
+class SNew4742C0 {
+public:
+    SNew4742C0(C_vt620C7C* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    void* vptr_00;                // +0x00
+    char pad_04[0x138 - 4];
+};
+
+MATCH_FUNC(0x4742C0)
+void* C_vt620C7C::Vt_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
+{
+    if (field_B0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
+        if (r) {
+            r->V_4(this, arg, a2, a3, a4);
+            return r;
+        }
+    }
+    return new SNew4742C0(this, arg, a2, a3, a4, 1);
 }
 
 // 0x474480 — vtable +0x04 override: copy base state through 477B50, then the
@@ -197,6 +196,29 @@ void C_vt620C7C::Vt_4746F0(int a1)
         field_110->Play_51FF10(1, 0, 0, -1, -1);
 }
 
+// 0x474610 — save: the base block (0x477C90), then +0xFC..+0x10C, the two
+// sound-manager ids (-1 when absent) and +0x118.
+MATCH_FUNC(0x474610)
+void C_vt620C7C::Save_474610(int fd)
+{
+    short id1 = -1;
+    short id2 = -1;
+    Vt_477C90(fd);
+    if (field_110)
+        id1 = field_110->field_0c;
+    if (field_114)
+        id2 = field_114->field_0c;
+    sub_4BEBD0(fd, &field_FC, 2);
+    sub_4BEBD0(fd, &field_100, 4);
+    sub_4BEBD0(fd, &field_104, 4);
+    sub_4BEBD0(fd, &field_108, 2);
+    sub_4BEBD0(fd, &field_10A, 2);
+    sub_4BEBD0(fd, &field_10C, 1);
+    sub_4BEBD0(fd, &id1, 2);
+    sub_4BEBD0(fd, &id2, 2);
+    sub_4BEBD0(fd, &field_118, 1);
+}
+
 // 0x474740 — vtable +0x34 override: same gate on the +0x114 sound manager.
 MATCH_FUNC(0x474740)
 void C_vt620C7C::Vt_474740(int a1)
@@ -221,12 +243,8 @@ class Td474ab0 {
 public:
     void Other_474ab0();
 };
-class Sd474820 {
-public:
-    Sd474820* D_474820(int flags);
-};
 MATCH_FUNC(0x474820)
-Sd474820* Sd474820::D_474820(int flags)
+C_vt620D6C* C_vt620D6C::D_474820(int flags)
 {
     ((Td474ab0*)this)->Other_474ab0();
     if (flags & 1)
@@ -236,15 +254,33 @@ Sd474820* Sd474820::D_474820(int flags)
 
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
 extern void sub_4791D0();
-class S474AB0 {
-public:
-    void M_474AB0();
-};
 MATCH_FUNC(0x474AB0)
-void S474AB0::M_474AB0()
+void C_vt620D6C::M_474AB0()
 {
     *(void**)this = (void*)0x620D6C;
     sub_4791D0();
+}
+
+// 0x474AC0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
+// the 0xA8-byte object through its ctor 0x419FA0.
+class SNew474AC0 {
+public:
+    SNew474AC0(C_vt620D6C* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    void* vptr_00;                // +0x00
+    char pad_04[0xa8 - 4];
+};
+
+MATCH_FUNC(0x474AC0)
+void* C_vt620D6C::Vt_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
+{
+    if (fb0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type);
+        if (r) {
+            r->V_4(this, arg, a2, a3, a4);
+            return r;
+        }
+    }
+    return new SNew474AC0(this, arg, a2, a3, a4, 1);
 }
 
 // 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
@@ -273,23 +309,41 @@ void Sb474CE0::M_474CE0(int a1)
 }
 
 MATCH_FUNC(0x474D70)
-Sd474D70* Sd474D70::D_474D70(int flags)
+C_vt620E50* C_vt620E50::D_474D70(int flags)
 {
     ((Td475980*)this)->Other_475980();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x4759D0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
+// the 0x170-byte object through its ctor 0x434740.
+class SNew4759D0 {
+public:
+    SNew4759D0(C_vt620E50* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    void* vptr_00;                // +0x00
+    char pad_04[0x170 - 4];
+};
+
+MATCH_FUNC(0x4759D0)
+void* C_vt620E50::Vt_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
+{
+    if (field_B0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
+        if (r) {
+            r->V_4(this, arg, a2, a3, a4);
+            return r;
+        }
+    }
+    return new SNew4759D0(this, arg, a2, a3, a4, 1);
+}
 class Td4769a0 {
 public:
     void Other_4769a0();
 };
-class Sd476750 {
-public:
-    Sd476750* D_476750(int flags);
-};
 MATCH_FUNC(0x476750)
-Sd476750* Sd476750::D_476750(int flags)
+C_vt620F40* C_vt620F40::D_476750(int flags)
 {
     ((Td4769a0*)this)->Other_4769a0();
     if (flags & 1)
@@ -299,12 +353,8 @@ Sd476750* Sd476750::D_476750(int flags)
 
 // 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
 extern void sub_474AB0();
-class S4769A0 {
-public:
-    void M_4769A0();
-};
 MATCH_FUNC(0x4769A0)
-void S4769A0::M_4769A0()
+void C_vt620F40::M_4769A0()
 {
     *(void**)this = (void*)0x620F40;
     sub_474AB0();
@@ -315,40 +365,28 @@ class T474C00 {
 public:
     void Other_474C00(int a1);
 };
-class S476B00 {
-public:
-    void M_476B00(int a1);
-};
 MATCH_FUNC(0x476B00)
-void S476B00::M_476B00(int a1)
+void C_vt620F40::M_476B00(int a1)
 {
     ((T474C00*)this)->Other_474C00(a1);
 }
 
 // 0x476B10 — thiscall forwarder to 0x474CB0.
-class S476B10 {
-public:
-    void M_476B10(int a1);
-};
 MATCH_FUNC(0x476B10)
-void S476B10::M_476B10(int a1)
+void C_vt620F40::M_476B10(int a1)
 {
     ((T474CB0*)this)->Other_474CB0(a1);
 }
 
 // 0x476B20 — thiscall forwarder to 0x474CE0.
-class S476B20 {
-public:
-    void M_476B20(int a1);
-};
 MATCH_FUNC(0x476B20)
-void S476B20::M_476B20(int a1)
+void C_vt620F40::M_476B20(int a1)
 {
     ((T474CE0*)this)->Other_474CE0(a1);
 }
 
 MATCH_FUNC(0x476B90)
-Sd476B90* Sd476B90::D_476B90(int flags)
+C_vt621028* C_vt621028::D_476B90(int flags)
 {
     ((Td476f60*)this)->Other_476f60();
     if (flags & 1)
@@ -356,27 +394,41 @@ Sd476B90* Sd476B90::D_476B90(int flags)
     return this;
 }
 MATCH_FUNC(0x476F60)
-void S476F60::M_476F60()
+void C_vt621028::M_476F60()
 {
     *(void**)this = &g_vt_621028;
     ((T475980*)this)->Other_475980();
 }
+
+// 0x476F70 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
+// the 0x180-byte object through its ctor 0x4878C0.
+class SNew476F70 {
+public:
+    SNew476F70(C_vt621028* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    void* vptr_00;                // +0x00
+    char pad_04[0x180 - 4];
+};
+
+MATCH_FUNC(0x476F70)
+void* C_vt621028::Vt_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
+{
+    if (field_B0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
+        if (r) {
+            r->V_4(this, arg, a2, a3, a4);
+            return r;
+        }
+    }
+    return new SNew476F70(this, arg, a2, a3, a4, 1);
+}
 MATCH_FUNC(0x4771A0)
-void Sb4771A0::M_4771A0(int a1)
+void C_vt621028::M_4771A0(int a1)
 {
     ((Ta476350*)this)->Other_476350(a1);
     sub_4BEBD0(a1, (char*)this + 0x16d, 1);
 }
-MATCH_FUNC(0x4772D0)
-C_vt621110* C_vt621110::D_4772D0(int flags)
-{
-    ((Td4778b0*)this)->Other_4778b0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 MATCH_FUNC(0x4778B0)
-void S4778B0::M_4778B0()
+void C_vt621110::M_4778B0()
 {
     *(void**)this = (void*)0x621110;
     sub_474AB0();
@@ -392,12 +444,8 @@ class Td4791d0 {
 public:
     void Other_4791d0();
 };
-class Sd477DD0 {
-public:
-    Sd477DD0* D_477DD0(int flags);
-};
 MATCH_FUNC(0x477DD0)
-Sd477DD0* Sd477DD0::D_477DD0(int flags)
+S4781E0* S4781E0::D_477DD0(int flags)
 {
     ((Td4791d0*)this)->Other_4791d0();
     if (flags & 1)

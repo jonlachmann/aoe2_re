@@ -15,7 +15,12 @@ public:
     void Vt_4746F0(int a1);
     void Vt_474740(int a1);
     void* Vt_474260();
+    void* Vt_4742C0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    int M_474400(short id);
     C_vt620C7C* D_473CB0(int flags);   // 0x473CB0 scalar deleting dtor
+    void Save_474610(int fd);
+
+    char field_118;               // +0x118
 };
 
 // 0x47A910 view (body in ui/C_vt620C7C.cpp; also called from ui/C_vt622368.cpp).

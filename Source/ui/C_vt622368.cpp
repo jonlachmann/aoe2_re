@@ -136,13 +136,6 @@ extern unsigned char g_6536d6;
 extern int g_73e29c[];            // 4ADD70 collected-entry table
 
 // 0x4AB240 — increment the dword at +0x10.
-class S4AB240 {
-public:
-    char pad_00[0x10];
-    int count_10;
-
-    void Inc_4AB240();
-};
 
 // 0x4AE910 — forward 1 through the object at +0x88.
 class T5DDB90 {
@@ -152,13 +145,6 @@ public:
     void M_5DDAC0(int stream);  // 0x5DDAC0 (stream)
     T5DDB90(void* map, C_vt622368* parent);  // 0x5DD890 (map, parent)
     void D_5DDA80();              // 0x5DDA80
-};
-class S4AE910 {
-public:
-    char pad_00[0x88];
-    T5DDB90* field_88;
-
-    int M_4AE910();
 };
 
 class Td4aab20 {
@@ -174,9 +160,9 @@ C_vt622368* C_vt622368::D_4AA5E0(int flags)
     return this;
 }
 MATCH_FUNC(0x4AB240)
-void S4AB240::Inc_4AB240()
+void C_vt622368::Inc_4AB240()
 {
-    ++count_10;
+    ++field_10;
 }
 
 MATCH_FUNC(0x4ADF40)
@@ -190,7 +176,7 @@ int S4ADF40::Reset_4ADF40()
     return result;
 }
 MATCH_FUNC(0x4AE910)
-int S4AE910::M_4AE910()
+int C_vt622368::M_4AE910()
 {
     return field_88->Other_5DDB90(1);
 }

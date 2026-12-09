@@ -1414,12 +1414,8 @@ class T4BA100 {
 public:
     void Other_4BA100();
 };
-class S4B59F0 {
-public:
-    void M_4B59F0();
-};
 MATCH_FUNC(0x4B59F0)
-void S4B59F0::M_4B59F0()
+void C_pnl_lst::M_4B59F0()
 {
     *(void**)this = (void*)0x622B50;
     ((T4BA100*)this)->Other_4BA100();
@@ -1637,16 +1633,9 @@ void C_pnl_lst::M_4BBBD0(int a1, unsigned char a2)
     slot_08(1);
 }
 
-class S4B6860 {
-public:
-    char pad_00[0x1c0];
-    int field_1c0;
-    unsigned char field_1c4;
-    void Set_4B6860(int a, unsigned char b);
-};
 
 MATCH_FUNC(0x4B6860)
-void S4B6860::Set_4B6860(int a, unsigned char b)
+void C_pnl_lst::Set_4B6860(int a, unsigned char b)
 {
     field_1c0 = a;
     field_1c4 = b;

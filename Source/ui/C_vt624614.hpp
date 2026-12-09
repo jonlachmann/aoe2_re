@@ -15,7 +15,8 @@ public:
     int field_7f0;                // +0x7F0
     int field_7f4;                // +0x7F4
     int field_7f8;                // +0x7F8
-    char pad_7fc[0xc00 - 0x7fc];
+    int pal_7fc[256];             // +0x7FC palette snapshot for the fades
+    unsigned char rgb_bfc[4];     // +0xBFC fade target colour (passed as a dword)
     T51E7F0Entry* field_c00[3];   // +0xC00 background pictures ([0] = the screen's own)
     int field_c0c[4];             // +0xC0C
     int field_c1c;                // +0xC1C
@@ -23,9 +24,11 @@ public:
     int field_c24;                // +0xC24 music stream (-1 = none)
 
     void M_4B9B90();              // 0x4B9B90 screen draw
+    int Idle_4D64B0();            // slot +0x4C idle: fade/picture cycle
     void Draw_4D6730();           // slot +0x30 draw
     int Key_4D67B0(int key, int a2, int alt, int ctrl, int shift); // slot +0x58
     int Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4);  // slot +0xC4
     void Exit_4D6810();
     C_vt624614* D_4D63D0(int flags);   // 0x4D63D0 scalar deleting dtor
+    int M_4D64A0(int a1, int a2, int a3, int a4, int a5);
 };

@@ -601,6 +601,147 @@ void C_vt6299CC::Refresh_56BCD0()
     }
 }
 
+// 0x56BDF0 — add v to cell [a][b] of the two 8x4 counter tables at +0x17F4 / +0x1874.
+struct Tbl56BDF0 { char pad_00[0x17f4]; int a[8][4]; int b[8][4]; };
+MATCH_FUNC(0x56BDF0)
+void C_vt6299CC::Add_56BDF0(int a, int b, int v)
+{
+    ((Tbl56BDF0*)this)->a[a][b] += v;
+    ((Tbl56BDF0*)this)->b[a][b] += v;
+}
+
+// 0x56BE30 — AI notification dispatch (vtable slot): kind 0 resets the
+// +0x1658 module, 1 retaliates through the +0x5278 unit, 2/3 forward to the
+// +0x40E4 build module, 6 runs the diplomacy-stance change on +0x1348, 7
+// stores +0x52AC and requests sn 0xD9, 8 resets +0x40E4, 9 adds to +0x104.
+// local view kept: the callee subobjects (+0x1348/+0x40E4/+0x5278) have no owner header yet.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#define VO56BE30(n) virtual void vo_##n();
+class Dip56BE30 {
+public:
+    int Set_40CFB0(int p, unsigned char v);
+    void Set_40CE70(int p, int kind, int v);
+    void M_408050(int p, int v);
+};
+class Map56BE30 { public: int Find_49A920(int type, float x, float y, int a4, int a5, int a6); };
+class Pl56BE30 { public: int Get_48F970(); };
+class Dip2_56BE30 { public: void M_58DE30(short id, unsigned char b); };
+struct World56BE30 { char pad_00[0x4c]; Pl56BE30** players_4c; char pad_50[0x68 - 0x50]; Dip2_56BE30* dip_68; };
+struct Player56BE30 { char pad_00[0x8c]; World56BE30* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct Type56BE30 { char pad_00[0xb8]; float range_b8; float Range() { return range_b8; } };
+class Unit56BE30 {
+public:
+    VO56BE30(00) VO56BE30(01) VO56BE30(02) VO56BE30(03) VO56BE30(04) VO56BE30(05) VO56BE30(06) VO56BE30(07)
+    VO56BE30(08) VO56BE30(09) VO56BE30(0a) VO56BE30(0b) VO56BE30(0c) VO56BE30(0d) VO56BE30(0e) VO56BE30(0f)
+    VO56BE30(10) VO56BE30(11) VO56BE30(12) VO56BE30(13) VO56BE30(14) VO56BE30(15) VO56BE30(16) VO56BE30(17)
+    VO56BE30(18) VO56BE30(19) VO56BE30(1a) VO56BE30(1b) VO56BE30(1c) VO56BE30(1d) VO56BE30(1e) VO56BE30(1f)
+    VO56BE30(20) VO56BE30(21) VO56BE30(22) VO56BE30(23) VO56BE30(24) VO56BE30(25) VO56BE30(26) VO56BE30(27)
+    VO56BE30(28) VO56BE30(29) VO56BE30(2a) VO56BE30(2b) VO56BE30(2c) VO56BE30(2d) VO56BE30(2e) VO56BE30(2f)
+    VO56BE30(30) VO56BE30(31) VO56BE30(32) VO56BE30(33) VO56BE30(34) VO56BE30(35) VO56BE30(36) VO56BE30(37)
+    VO56BE30(38) VO56BE30(39) VO56BE30(3a) VO56BE30(3b) VO56BE30(3c) VO56BE30(3d) VO56BE30(3e) VO56BE30(3f)
+    VO56BE30(40) VO56BE30(41) VO56BE30(42) VO56BE30(43) VO56BE30(44) VO56BE30(45) VO56BE30(46) VO56BE30(47)
+    VO56BE30(48) VO56BE30(49) VO56BE30(4a) VO56BE30(4b) VO56BE30(4c) VO56BE30(4d) VO56BE30(4e) VO56BE30(4f)
+    VO56BE30(50) VO56BE30(51) VO56BE30(52)
+    virtual void Attack_14C(int who, int a, float b, float range);   // +0x14C
+    char pad_04[0x78 - 0x04];
+    Map56BE30* map_78;            // +0x78
+    char pad_7c[0xa8 - 0x7c];
+    Type56BE30* type_a8;          // +0xA8
+};
+class Ai56BE30 { public: void Reset_567440(); };
+class Bld56BE30 {
+public:
+    int M_580DD0(int a, int b, int c, int d);
+    void SetSn_579660(int i, int v);
+    void Reset_581340();
+};
+class Lst56BE30 { public: int Add_550870(int type, int arg); };
+struct View56BE30 {
+    char pad_00[0xf0];
+    Player56BE30* player_f0;      // +0xF0
+    char pad_f4[0x104 - 0xf4];
+    Lst56BE30 list_104;           // +0x104
+    char pad_105[0x1348 - 0x105];
+    Dip56BE30 dip_1348;           // +0x1348
+    char pad_1349[0x1658 - 0x1349];
+    Ai56BE30 ai_1658;             // +0x1658
+    char pad_1659[0x40e4 - 0x1659];
+    Bld56BE30 bld_40e4;           // +0x40E4
+    char pad_40e5[0x5278 - 0x40e5];
+    Unit56BE30* unit_5278;        // +0x5278
+    char pad_527c[0x52ac - 0x527c];
+    int f52ac;                    // +0x52AC
+};
+MATCH_FUNC(0x56BE30)
+int C_vt6299CC::Notify_56BE30(int a1, int kind, int a3, int a4, int a5)
+{
+    View56BE30* self = (View56BE30*)this;
+    switch (kind) {
+    case 0:
+        self->ai_1658.Reset_567440();
+        return 1;
+    case 8:
+        self->bld_40e4.Reset_581340();
+        return 1;
+    case 1:
+        if (a1 != self->player_f0->id_9c) {
+            if (self->unit_5278->map_78->Find_49A920(0x54, -1.0f, -1.0f, 1, 2, 0)) {
+                Unit56BE30* u = self->unit_5278;
+                u->Attack_14C(a1, a3, (float)a4, u->type_a8->Range());
+            }
+        }
+        return 1;
+    case 2:
+    case 3:
+        if (a1 != self->player_f0->id_9c)
+            self->bld_40e4.M_580DD0(a1, a3, a4, a5);
+        return 1;
+    case 7:
+        self->f52ac = a3;
+        self->bld_40e4.SetSn_579660(0xd9, 1);
+        return 1;
+    case 6: {
+        Dip56BE30* d = &self->dip_1348;
+        d->Set_40CFB0(a3, 1);
+        switch (a4) {
+        case 0:
+            d->Set_40CE70(a3, 0, 0x64);
+            d->M_408050(a3, 3);
+            break;
+        case 1:
+            d->Set_40CE70(a3, 0, 0x31);
+            d->Set_40CE70(a3, 2, 0x31);
+            d->M_408050(a3, 1);
+            break;
+        case 2:
+            d->Set_40CE70(a3, 2, 0x64);
+            d->M_408050(a3, 0);
+            if (g_6645c4->Get9BE_4219E0() == 4) {
+                if (self->player_f0->world_8c->players_4c[a3]->Get_48F970() == 0) {
+                    Player56BE30* p = self->player_f0;
+                    p->world_8c->dip_68->M_58DE30((short)p->id_9c, 1);
+                } else {
+                    Player56BE30* p = self->player_f0;
+                    p->world_8c->dip_68->M_58DE30((short)p->id_9c, 0);
+                }
+            } else {
+                Player56BE30* p = self->player_f0;
+                p->world_8c->dip_68->M_58DE30((short)p->id_9c, 1);
+            }
+            break;
+        }
+        d->Set_40CFB0(a3, 0);
+        return 1;
+    }
+    case 9:
+        self->list_104.Add_550870(a3, a4);
+        break;
+    }
+    return 0;
+}
+#endif
+
 // 0x56C0A0..0x56C3E0 — the per-class "current target" slots at +0x52D4 (one
 // per key unit class, 0x56C2B0) and a round-robin pick among this player's
 // idle, unclaimed objects of a unit class.

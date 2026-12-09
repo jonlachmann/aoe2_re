@@ -4,14 +4,8 @@
 #include "app/Tc4095A0.hpp"
 // 0x53E820 — three-argument constructor wrapper with type word 0x87.
 extern char g_vt_628280;
-class Sc53E820 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc53E820* Init_53E820(int a1, int a2);
-};
 MATCH_FUNC(0x53E820)
-Sc53E820* Sc53E820::Init_53E820(int a1, int a2)
+C_vt628280* C_vt628280::Init_53E820(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628280;
@@ -122,19 +116,13 @@ public:
 #include "sim/Aa53F020.hpp"
 #include "sim/Bb53F020.hpp"
 #include "sim/Cc53F020.hpp"
-class Sc53F020 {
-public:
-    char pad_00[8];
-    Aa53F020* field_08;           // +8
-    int M_53F020();
-};
 MATCH_FUNC(0x53F020)
-int Sc53F020::M_53F020()
+int C_vt628280::M_53F020()
 {
     int r = ((Th409A10*)this)->Other_409A10();
     if (r)
         return r;
-    return ((Cc53F020*)((Bb53F020*)this->field_08)->field_08)->field_c8;
+    return ((Cc53F020*)((Bb53F020*)this->field_8)->field_08)->field_c8;
 }
 
 // 0x53F040 — helper test then nested field at +0x18.
@@ -144,19 +132,13 @@ public:
 };
 #include "sim/Bb53F040.hpp"
 #include "sim/Cb53F040.hpp"
-class Sc53F040 {
-public:
-    char pad_00[8];
-    Aa53F020* field_08;           // +8
-    int M_53F040();
-};
 MATCH_FUNC(0x53F040)
-int Sc53F040::M_53F040()
+int C_vt628280::M_53F040()
 {
     int r = ((Th409A10b*)this)->Other_409A10();
     if (r)
         return r;
-    return ((Cb53F040*)((Bb53F040*)this->field_08)->field_08)->field_18;
+    return ((Cb53F040*)((Bb53F040*)this->field_8)->field_08)->field_18;
 }
 
 // 0x53F070 — vtable +0x2C: report event 0x1F9/0x277 for a unit with an AI
@@ -190,14 +172,8 @@ int C_vt628280_53F070::M_53F070()
     return 1;
 }
 
-class S53F060 {
-public:
-    char pad_00[8];
-    int* field_8;
-    int Get_53F060();
-};
 MATCH_FUNC(0x53F060)
-int S53F060::Get_53F060()
+int C_vt628280::Get_53F060()
 {
     int* p = *(int**)((char*)field_8 + 8);
     return *(int*)((char*)p + 0x11c);

@@ -47,6 +47,7 @@ public:
     int M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam);   // edit subclass proc
     int M_4A1C10(int wparam, unsigned int lparam, int* pt, int* a4, int* a5);
     void M_4B3220();
+    char* GetText_4B32E0();       // 0x4B32E0 current text
     char* GetTrimmed_4B4400(char* out, int n);
     void SyncFocus_4B44F0();
     int M_4B3DB0(int ch);
@@ -56,4 +57,5 @@ public:
                  short maxlen, char* text, int style, int a11);
     int M_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry
     C_pnl_edit* D_4B2E10(int flags);   // 0x4B2E10 scalar deleting dtor
+    void M_4B3830(int a, int b, int c);
 };

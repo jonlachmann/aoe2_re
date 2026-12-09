@@ -8,4 +8,5 @@
 class C_vt627D48 {
 public:
     C_vt627D48* D_539AD0(int flags);   // 0x539AD0 scalar deleting dtor (slot 0)
+    void M_539AF0();                   // 0x539AF0 destructor body
 };

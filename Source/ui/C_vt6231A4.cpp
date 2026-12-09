@@ -21,12 +21,8 @@ C_vt6231A4* C_vt6231A4::D_4B9E40(int flags)
 
 // 0x4B9E60 — install the vtable at 0x6231A4 and forward to 0x4B9D70.
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
-class S4B9E60 {
-public:
-    void M_4B9E60();
-};
 MATCH_FUNC(0x4B9E60)
-void S4B9E60::M_4B9E60()
+void C_vt6231A4::M_4B9E60()
 {
     *(void**)this = (void*)0x6231A4;
     ((T4B9D70*)this)->Other_4B9D70();

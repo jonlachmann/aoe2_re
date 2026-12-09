@@ -17,16 +17,21 @@ public:
     virtual void slot_07();
     virtual void Vt_20(int v);
 
-    char pad_04[0x158 - 4];
+    char pad_4[0x144];
+    int field_148;   // +0x148
+    char pad_14c[0xc];
     int array_158[9];             // +0x158, int values
     short array_17c[10];          // +0x17C, short flags
     int field_190;                // +0x190
     int field_194;                // +0x194
     int field_198;                // +0x198
     int field_19c;                // +0x19C
+    char pad_1a0[0x60];
+    short field_200;   // +0x200
 
     void M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6);
     void M_4AF4D0(short index, int value, short flag);
+    void M_4AF490(short v);
 };
 
 // 0x4AF400 view (body in ui/C_cluster_4AF360.cpp; callers in ui/C_cluster_4ED280.cpp, ui/C_scr_sed.cpp).

@@ -1,6 +1,7 @@
 // C_cluster_53D4A0 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_53D4A0.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -10,15 +11,8 @@
 // 0x53D4A0 — three-argument wrapper reading the field at +8.
 class T53Obj;
 class T53Plr;
-class S53D4A0 {
-public:
-    char pad_00[8];
-    int field_08;                 // +8
-    void M_53D4A0(int a1);
-    void M_53D4C0(T53Obj* a1, T53Plr* a2, int a3);   // thiscall callee (0x53D4C0 keeps ecx)
-};
 MATCH_FUNC(0x53D4A0)
-void S53D4A0::M_53D4A0(int a1)
+void C_cluster_53D4A0::M_53D4A0(int a1)
 {
     M_53D4C0((T53Obj*)this->field_08, (T53Plr*)a1, 1);
 }
@@ -156,7 +150,7 @@ extern int g_664524;
 // 0x53D4C0 — reachable-unit lookup and a 7x7 tile scan for the same type,
 // then a recursive notification pass over matching cell objects.
 MATCH_FUNC(0x53D4C0)
-void S53D4A0::M_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
+void C_cluster_53D4A0::M_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
 {
     a1->s44_();
     a1->s19_(a2);
@@ -224,7 +218,7 @@ done:;
 #else
 
 MATCH_FUNC(0x53D4C0)
-void S53D4A0::M_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
+void C_cluster_53D4A0::M_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
 {
     (void)a1; (void)a2; (void)a3;
 }

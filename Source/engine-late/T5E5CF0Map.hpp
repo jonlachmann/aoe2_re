@@ -23,6 +23,11 @@ struct T5E5CF0Map {
     virtual void slot_030();
     virtual void Save_034(int fd);                                 // +0x34 (0x5E7060)
 
+    // TMap helpers (bodies: ui/C_vt6213C0.cpp 0x47E0D0, ui/C_cluster_480C20.cpp 0x4817A0)
+    void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h);
+    void Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h, short delta,
+                        char apply);
+
     int field_4;                 // +0x0004
     int width_8;                 // +0x0008
     int height_c;                // +0x000C

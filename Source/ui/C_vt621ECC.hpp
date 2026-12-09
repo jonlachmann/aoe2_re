@@ -102,4 +102,6 @@ public:
     TArrItem* Nearest_49A920(int type, float x, float y, char byOwner, unsigned char owner, TArrZoneRef* ref);
     TArrItem* Find_49AA90(int id);
     TArrItem* NearestOfClass_49AAD0(int cls, float x, float y, char byOwner, unsigned char owner, TArrZoneRef* ref);
+    void M_49A670();
+    void M_49A6A0();
 };

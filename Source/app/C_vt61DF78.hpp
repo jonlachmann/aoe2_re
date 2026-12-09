@@ -386,6 +386,7 @@ public:
     void M_41F710();
     T41CB00Saved* M_41CB00(char* name, int a2);
     T41F840Player* M_41F840();
+    void Destroy_4A2120(void* slot);  // panel helper 0x4A2120 (delete *slot, clear it) called on the game object
     int Get9B1_421830();
     int Get9AB_4217D0();
     int Get9AC_4217E0();

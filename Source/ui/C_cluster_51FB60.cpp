@@ -44,6 +44,70 @@ C_cluster_51FB60* C_cluster_51FB60::Init_51FB60(int fd, int a2)
     return this;
 }
 
+// 0x51FCB0 — release every item's wave and the item table.
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x51FCB0)
+void C_cluster_51FB60::Free_51FCB0()
+{
+    id_00 = 0;
+    if (items_04) {
+        for (int i = 0; i < count_02; i++) {
+            items_04[i].name_00[0] = 0;
+            C_cluster_520720* w = items_04[i].wave_1c;
+            if (w) {
+                w->Dtor_520740();
+                sub_5F90B0(w);
+                items_04[i].wave_1c = 0;
+            }
+        }
+        sub_5F90B0(items_04);
+        items_04 = 0;
+        count_02 = 0;
+    }
+}
+
+// 0x51FD20 — write the record to fd (header, then each item's name, resource,
+// probability and filters).
+extern void __cdecl sub_4BEBD0(int fd, void* data, int size);
+MATCH_FUNC(0x51FD20)
+void C_cluster_51FB60::Save_51FD20(int fd)
+{
+    sub_4BEBD0(fd, &field_0c, 2);
+    sub_4BEBD0(fd, &id_00, 2);
+    sub_4BEBD0(fd, &count_02, 2);
+    sub_4BEBD0(fd, &cache_08, 4);
+    if (count_02 > 0) {
+        for (int i = 0; i < count_02; i++) {
+            sub_4BEBD0(fd, items_04[i].name_00, 0xd);
+            sub_4BEBD0(fd, &items_04[i].resource_10, 4);
+            sub_4BEBD0(fd, &items_04[i].prob_14, 2);
+            sub_4BEBD0(fd, &items_04[i].civ_16, 2);
+            sub_4BEBD0(fd, &items_04[i].player_18, 2);
+        }
+    }
+}
+
+// 0x51FDD0 — recreate every item's wave for sound system a2 (none when 0).
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x51FDD0)
+void C_cluster_51FB60::Reload_51FDD0(int a2)
+{
+    for (int i = 0; i < count_02; i++) {
+        C_cluster_520720* w = items_04[i].wave_1c;
+        if (w) {
+            w->Dtor_520740();
+            sub_5F90B0(w);
+        }
+        if (a2)
+            items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (int)&items_04[i],
+                                                                  items_04[i].resource_10);
+        else
+            items_04[i].wave_1c = 0;
+        items_04[i].state_20 = 2;
+    }
+}
+#endif
+
 MATCH_FUNC(0x51FEB0)
 void C_cluster_51FB60::Release_51FEB0(unsigned long now)
 {

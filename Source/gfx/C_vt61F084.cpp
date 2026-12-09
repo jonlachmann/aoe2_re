@@ -14,6 +14,20 @@ struct T44B330Player {
     T44B330Civ* civ_158;          // +0x158
 };
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td44a260 {
+public:
+    void Other_44a260();
+};
+MATCH_FUNC(0x44A240)
+C_vt61F084* C_vt61F084::D_44A240(int flags)
+{
+    ((Td44a260*)this)->Other_44a260();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 // 0x44B330 — draw: the panel_ez body, then one civ icon per player (from
 // player 1) in 0x1E-pixel rows at x + 0x2A, y + 0x88.
 MATCH_FUNC(0x44B330)

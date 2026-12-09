@@ -4,6 +4,7 @@
 // entry (swap-with-last); 0x45DB50 diffs masks and notifies newly-set players.
 #include "Function.hpp"
 #include "C_cluster_45DAB0.hpp"
+#include <string.h>
 
 class TrkType45DB {
 public:
@@ -78,6 +79,21 @@ C_cluster_45DAB0* C_cluster_45DAB0::Init_45D960(TrkGame45DB* g, int cap)
     game_00 = g;
     count_08 = 0;
     return this;
+}
+
+// 0x45D9B0 — free the four arrays.
+extern void __cdecl free_5F90B0(void* p);
+MATCH_FUNC(0x45D9B0)
+void C_cluster_45DAB0::Free_45D9B0()
+{
+    if (objs_0c)
+        free_5F90B0(objs_0c);
+    if (masks_10)
+        free_5F90B0(masks_10);
+    if (prev_14)
+        free_5F90B0(prev_14);
+    if (ids_18)
+        free_5F90B0(ids_18);
 }
 
 // 0x45DA00 — track o (only when owned by this player, not yet tracked); the
@@ -163,3 +179,29 @@ void C_cluster_45DAB0::Update_45DB50()
     if (bad)
         Remove_45DAB0(bad);
 }
+
+// 0x45DCB0 — grow the capacity by `by`: new arrays, copy the live entries,
+// free the old ones.
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x45DCB0)
+void C_cluster_45DAB0::Grow_45DCB0(int by)
+{
+    cap_04 += by;
+    TrkObj45DB** o = (TrkObj45DB**)calloc_5F8FF0(cap_04, 4);
+    unsigned int** m = (unsigned int**)calloc_5F8FF0(cap_04, 4);
+    unsigned int* pv = (unsigned int*)calloc_5F8FF0(cap_04, 4);
+    int* id = (int*)calloc_5F8FF0(cap_04, 4);
+    memcpy(o, objs_0c, count_08 * 4);
+    memcpy(m, masks_10, count_08 * 4);
+    memcpy(pv, prev_14, count_08 * 4);
+    memcpy(id, ids_18, count_08 * 4);
+    free_5F90B0(objs_0c);
+    free_5F90B0(masks_10);
+    free_5F90B0(prev_14);
+    free_5F90B0(ids_18);
+    objs_0c = o;
+    masks_10 = m;
+    prev_14 = pv;
+    ids_18 = id;
+}
+#pragma function(memcpy)

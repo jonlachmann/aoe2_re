@@ -21,7 +21,9 @@ extern void __cdecl sub_5F90B0(void* p);
 class C_vt61D890 {
 public:
 
-    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14();
+    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C();
+    virtual void V_10(int id, int order, int target, int a4, float x, float y, float z, float r, int a9, int a10, int a11);   // +0x10 (0x413350)
+    virtual void m_14();
     virtual int V_18(int caller, int recip, int type, int p1, int p2, int p3);   // +0x18
     virtual void V_1C(S413Note* n);   // +0x1C
     virtual void V_20(float x, float y, int f);   // +0x20
@@ -29,7 +31,9 @@ public:
     virtual int V_28(int a);   // +0x28
     virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
     virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
-    virtual void m_40(); virtual void m_44(); virtual void __cdecl F_4197C0_4197C0(char* fmt, int val);   // +0x48
+    virtual void m_40();
+    virtual int V_44(int* x, int* y, int f);   // +0x44
+    virtual void __cdecl F_4197C0_4197C0(char* fmt, int val);   // +0x48
     virtual int V_4C(S413Obj* o);   // +0x4C
     virtual int V_50(int type);   // +0x50
     virtual void V_54(int f);   // +0x54
@@ -41,14 +45,16 @@ public:
     virtual int V_6C(int id, int f);   // +0x6C
     virtual int V_70(int id, int f);   // +0x70
     virtual int V_74(int id, int f);   // +0x74
-    virtual void m_78();
+    virtual int V_78(int id, int f);   // +0x78
     virtual int V_7C(int x, int y, int f);   // +0x7C
     virtual int V_80(int id, int f);   // +0x80
     virtual int V_84(int f, float x, float y);   // +0x84
     virtual int V_88(float x, float y, float z, int f);   // +0x88
     virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
     virtual int V_90(int id, float range, int a);   // +0x90
-    virtual void m_94(); virtual void m_98(); virtual void m_9C();
+    virtual void m_94();
+    virtual int V_98(float x, float y, float z, int a);   // +0x98
+    virtual void m_9C();
     virtual int V_A0(int a, int b);   // +0xA0
     virtual int V_A4(int id, float r, int f);   // +0xA4
     virtual int V_A8(int id, float r, int f);   // +0xA8
@@ -59,6 +65,7 @@ public:
     virtual int V_D0(S413Ord* o, int i);   // +0xD0
     virtual void m_D4(); virtual void m_D8(); virtual void m_DC();
     virtual int V_E0();   // +0xE0
+    virtual int V_E4(int a);   // +0xE4
 
     C_vt61D890* F_411F60_411F60(int flags);
     int F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11);
@@ -70,6 +77,9 @@ public:
     int F_413790_413790(int a);
     float F_414AD0_414AD0();
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
+    int F_415160(int kind, int id, int maxv, int* out);
+    int F_4153F0(int* outx, int* outy, int checkVisited);
+    char F_416E20(int a, int x, int y);
     int F_4156B0_4156B0(int a1, int a2);
     int F_415700_415700(int a1, int a2);
     int F_415760_415760(int a);
@@ -117,6 +127,7 @@ public:
     void F_419700_419700(unsigned long t);
     void M_412BF0(int v);   // 0x412BF0 save +0x30 into +0x54, set +0x30
     void F_416D20();
+    void F_417250(int id);
     void F_416D50(int id, float x, float y, float z);
     int F_416100(float x, float y, float z, int a4);
     int Target_4159D0(int a1, int order);
@@ -226,4 +237,23 @@ public:
         }
         return *(int*)((char*)arr_9c + i * 4);
     }
+    void Add(int v) {
+        if (num_a0 > max_a8 - 1) {
+            int need = num_a0 + 1;
+            int size;
+            if (need < max_a8) size = need;
+            else size = max_a8 + 32 > need ? max_a8 + 32 : need;
+            int* p = (int*)sub_5F8F60(size * 4);
+            if (p != 0) {
+                for (int i = 0; i < max_a8 && i < size; i++)
+                    p[i] = arr_9c[i];
+                sub_5F90B0(arr_9c);
+                arr_9c = p;
+                max_a8 = size;
+            }
+        }
+        arr_9c[num_a0] = v;
+        num_a0++;
+    }
+    void AddUnique(int v) { if (!Contains(v)) Add(v); }
 };

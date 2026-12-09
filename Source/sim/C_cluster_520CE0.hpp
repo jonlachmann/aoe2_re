@@ -148,4 +148,5 @@ public:
     int M_522920(T5210D0Rec* rec);
     void M_522C30();
     void M_522C50();
+    void M_5204C0();
 };

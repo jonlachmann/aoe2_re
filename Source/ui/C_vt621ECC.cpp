@@ -1,7 +1,7 @@
 // C_vt621ECC — growable pointer array (vtable 0x621ECC): items +0x04, count
 // +0x08, capacity +0x0C, grow step +0x10, locked flag +0x14. Each item keeps
 // a back-pointer to its slot at +0x58 (refreshed on swap-remove). The
-// per-item virtual call 0x49A670 is matched below (S49A670 view).
+// per-item virtual call 0x49A670 is matched below (C_vt621ECC view).
 #include "Function.hpp"
 
 extern void* __cdecl sub_5F8F60(int n);                     // operator new / malloc
@@ -133,20 +133,12 @@ public:
     virtual void Vt_10();
     virtual void Vat_2c();
 };
-class S49A670 {
-public:
-    char pad_00[4];
-    T49A670** arr_4;
-    int count_8;
-    void M_49A670();
-    void M_49A6A0();
-};
 
 MATCH_FUNC(0x49A670)
-void S49A670::M_49A670()
+void C_vt621ECC::M_49A670()
 {
     for (int i = 0; i < count_8; i++)
-        arr_4[i]->Vat_2c();
+        (*(T49A670 ***)&items_4)[i]->Vat_2c();
 }
 
 // 0x49A6A0 — sweep the +4 array: elements whose slot +0x24 says done are
@@ -155,11 +147,11 @@ void S49A670::M_49A670()
 #include "ui/C_mouseptr.hpp"
 extern C_mouseptr* g_66db7c;
 MATCH_FUNC(0x49A6A0)
-void S49A670::M_49A6A0()
+void C_vt621ECC::M_49A6A0()
 {
     int n = 0;
     for (int i = 0; i < count_8; i++) {
-        T49A670* o = arr_4[i];
+        T49A670* o = (*(T49A670 ***)&items_4)[i];
         if (o->Vt_9()) {
             o->Vt_2();
             i--;

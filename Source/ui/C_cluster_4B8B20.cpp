@@ -60,15 +60,8 @@ void S4B8C30::Set_4B8C30(int a, int b, int c, int d, int e)
     *(int*)((char*)this + 0x11c) = e;
 }
 
-class S4B8C70 {
-public:
-    char pad_00[0x1bc];
-    void Set_4B8C70(int a, unsigned char b, unsigned char c,
-                    unsigned char d, unsigned char e, unsigned char f,
-                    unsigned char g);
-};
 MATCH_FUNC(0x4B8C70)
-void S4B8C70::Set_4B8C70(int a, unsigned char b, unsigned char c,
+void C_cluster_4B8B20::Set_4B8C70(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {

@@ -119,28 +119,8 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-class C_vt628C60_547380 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22();
-    virtual void SetState_5C(unsigned char s);                  // +0x5C
-    short code_04;                // +0x04
-    short pad_06;
-    T547380Obj* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T547380Obj* target_10;        // +0x10
-    char pad_14[0x34 - 0x14];
-    T547380List* actions_34;      // +0x34
-    int Get_5477D0();
-    void SetState_547380(unsigned char s);
-};
 MATCH_FUNC(0x547380)
-void C_vt628C60_547380::SetState_547380(unsigned char s)
+void C_vt628C60::SetState_547380(unsigned char s)
 {
     actions_34->Clear_4058C0();
     state_0c = s;
@@ -160,14 +140,8 @@ void C_vt628C60_547380::SetState_547380(unsigned char s)
 }
 #endif
 
-class S5477D0 {
-public:
-    char pad_00[0x30];
-    int* field_30;
-    int Get_5477D0();
-};
 MATCH_FUNC(0x5477D0)
-int S5477D0::Get_5477D0()
+int C_vt628C60::Get_5477D0()
 {
     return *(int*)((char*)field_30 + 0x34);
 }

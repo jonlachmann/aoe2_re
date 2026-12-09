@@ -15,10 +15,6 @@ class T4CD410 {
 public:
     int Other_4CD410();
 };
-class S5C0A60 {
-public:
-    int M_5C0A60();
-};
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -96,7 +92,7 @@ C_vt62C470_5C09E0::C_vt62C470_5C09E0(int fd) : T4CD320Base(fd)
 #endif
 
 MATCH_FUNC(0x5C0A60)
-int S5C0A60::M_5C0A60()
+int C_vt62C470::M_5C0A60()
 {
     return ((T4CD410*)this)->Other_4CD410() + 8;
 }

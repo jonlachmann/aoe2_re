@@ -1,6 +1,7 @@
 // C_cluster_4DF9A0 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_4DF9A0.hpp"
 #include "matched_mem.h"
 
 
@@ -13,12 +14,8 @@ class T4DFA20 {
 public:
     int Other_4DFA20();
 };
-class S4E6C10 {
-public:
-    int M_4E6C10();
-};
 MATCH_FUNC(0x4E6C10)
-int S4E6C10::M_4E6C10()
+int C_cluster_4DF9A0::M_4E6C10()
 {
     ((T4DF9A0*)this)->Other_4DF9A0();
     return ((T4DFA20*)this)->Other_4DFA20();

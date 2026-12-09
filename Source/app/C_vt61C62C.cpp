@@ -3,18 +3,12 @@
 // 0x402990 — three-argument constructor wrapper with type word 0xa.
 extern char g_vt_61C62C;
 #include "app/Tc4095A0.hpp"
-class Sc402990 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc402990* Init_402990(int a1, int a2);
-};
 MATCH_FUNC(0x402990)
-Sc402990* Sc402990::Init_402990(int a1, int a2)
+C_vt61C62C* C_vt61C62C::Init_402990(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C62C;
-    this->type_04 = 0xa;
+    this->code_04 = 0xa;
     return this;
 }
 

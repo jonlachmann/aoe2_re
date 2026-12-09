@@ -8,21 +8,6 @@ extern void __stdcall sub_409600(int a1, int a2);
 
 // 0x54B1A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6291ACf;
-class Sc54B1A0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x1a];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    float field_40;               // +0x40
-    float field_44;               // +0x44
-    Sc54B1A0* Init_54B1A0(int a1, int a2, int a3, int a4, int a5);
-};
 
 // 0x54AFE0 / 0x54B0F0 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x6291AC, code 0x6F. +0x40/+0x44
@@ -133,7 +118,7 @@ C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, int target, T54AFE0Obj* 
 }
 #endif
 MATCH_FUNC(0x54B1A0)
-Sc54B1A0* Sc54B1A0::Init_54B1A0(int a1, int a2, int a3, int a4, int a5)
+C_vt6291AC* C_vt6291AC::Init_54B1A0(int a1, int a2, int a3, int a4, int a5)
 {
     sub_409600(a1, 1);
     this->field_30 = a2;
@@ -201,16 +186,8 @@ void C_vt6291AC_54B210::M_54B270(char a)
 }
 
 // 0x54BDB0 — speed value with a zero-guarded fallback.
-class S54BDB0 {
-public:
-    char pad_00[8];
-    int* object;                  // self[2]
-    char pad_0c[48 - 8 - 4];
-    int* field_30;                // self[12]
-    int Get_54BDB0();
-};
 MATCH_FUNC(0x54BDB0)
-int S54BDB0::Get_54BDB0()
+int C_vt6291AC::Get_54BDB0()
 {
     if (*(float*)((char*)this->object + 68) > 0.0f) {
         int result = *(int*)((char*)*(int**)((char*)this + 48) + 64);
@@ -221,19 +198,11 @@ int S54BDB0::Get_54BDB0()
 }
 
 // 0x54BDE0 — same value choice through the object's own member.
-class S54BDE0 {
-public:
-    char pad_00[8];
-    int* object;                  // self[2]
-    char pad_0c[48 - 8 - 4];
-    int* field_30;                // self[12]
-    int Get_54BDE0();
-};
 MATCH_FUNC(0x54BDE0)
-int S54BDE0::Get_54BDE0()
+int C_vt6291AC::Get_54BDE0()
 {
     int* v1 = this->object;
-    int* v2 = this->field_30;
+    int* v2 = (*(int **)&this->field_30);
     if (*(float*)((char*)v1 + 68) > 0.0f) {
         int result = *(int*)((char*)v2 + 64);
         if (result)

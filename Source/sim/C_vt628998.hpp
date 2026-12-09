@@ -48,14 +48,18 @@ public:
     virtual void slot_022();
     virtual void Vat_5c(int v);
 
-    char pad_04[0x08 - 4];
+    short type_04;                // +4
+    char pad_6[0x2];
     void* field_08;               // +0x08, generic pointer in both methods
     unsigned char field_0C;       // +0x0C
     char pad_0D[0x2C - 0x0D];
     int field_2C;                 // +0x2C
+    char pad_30[0x10];
+    int field_40;                 // +0x40
 
     void M_544E70(unsigned char v);
     int M_544FD0();
     void Progress_545000(short* pct);   // 0x545000
     C_vt628998* D_544D60(int flags);   // 0x544D60 scalar deleting dtor
+    C_vt628998* Init_544D80(int a1, int a2);
 };

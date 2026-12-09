@@ -1,4 +1,5 @@
 #include "C_TribeTechHelpScreen.hpp"
+#include "sim/C_cluster_456360.hpp"
 #include <stdlib.h>
 #include "ui/C_vt621F6C.hpp"
 #ifdef _MSC_VER
@@ -7,6 +8,19 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
+
+class Td4511a0 {
+public:
+    void Other_4511a0();
+};
+MATCH_FUNC(0x451180)
+C_TribeTechHelpScreen* C_TribeTechHelpScreen::D_451180(int flags)
+{
+    ((Td4511a0*)this)->Other_4511a0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
 
 // 0x451DC0 — forward (a1, a5, a6, a7) to the panel_ez 0x4B9B60 setup.
 MATCH_FUNC(0x451DC0)
@@ -264,6 +278,24 @@ int C_TribeTechHelpScreen::M_456310(TTechReqList* list)
         sum += M_456360(id);
     }
     return sum;
+}
+
+// 0x456360 — boxes a tech needs: its column span (0x594E10) over the per-box
+// width (0x5532F0), rounded up, at least 1; 0 when the record is missing.
+// WIP: register roles only (orig this in edi, width in esi; ours swapped);
+// permute.py no gain.
+WIP_FUNC(0x456360)
+int C_TribeTechHelpScreen::M_456360(int id)
+{
+    int per = C_cluster_456360::Get_5532F0();
+    S5953D0Rec* rec = tech_80c->Find_5953D0(id);
+    if (rec == 0)
+        return 0;
+    int n = tech_80c->M_594E10(rec);
+    int q = n % per > 0 ? n / per + 1 : n / per;
+    if (q <= 0)
+        q = 1;
+    return q;
 }
 
 // 0x4563C0 — insert a node-A after prev (or at the head).

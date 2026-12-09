@@ -80,23 +80,6 @@ public:
 struct T487AA0Tables { char pad_00[0x3c]; void* t3c; char pad_40[4]; void* t44; };
 struct T487AA0Owner { char pad_00[0x8c]; T487AA0Tables* tables_8c; };
 struct T487AA0MasterView { char pad_00[0x134]; int f134; };
-class C_vt621518_487AA0 {
-public:
-    void* vt;
-    int id_04;                    // +0x04
-    T487AA0MasterView* master_08; // +0x08
-    T487AA0Owner* owner_0c;       // +0x0C
-    char pad_10[0x4e - 0x10];
-    unsigned char f4e;            // +0x4E
-    char pad_4f[0x170 - 0x4f];
-    int field_170;                // +0x170
-    unsigned char field_174;      // +0x174
-    char pad_175[3];
-    int target_178;               // +0x178
-    unsigned char own_master_17c; // +0x17C
-    int Load_4349F0(int fd, int a2);
-    int Load_487AA0(int fd, int a2);
-};
 
 // 0x487970 — stream ctor: base (0x4347F0, no load) then the 0x621518 vptr;
 // a3 != 0 loads the rest (0x487AA0); +0x4E = 60.
@@ -127,13 +110,9 @@ class T407E30 {
 public:
     void Other_407E30();
 };
-class S487A30 {
-public:
-    void M_487A30();
-};
 extern void __cdecl sub_488120();
 MATCH_FUNC(0x487A30)
-void S487A30::M_487A30()
+void C_vt621518::M_487A30()
 {
     sub_488120();
     ((T407E30*)this)->Other_407E30();
@@ -158,7 +137,7 @@ int C_vt621518_4878C0::Init_487A50(int a1, int a2, int a3, int a4, int a5)
 extern float g_6611fc;
 extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 MATCH_FUNC(0x487AA0)
-int C_vt621518_487AA0::Load_487AA0(int fd, int a2)
+int C_vt621518::Load_487AA0(int fd, int a2)
 {
     field_174 = 1;
     Load_4349F0(fd, a2);
@@ -166,7 +145,7 @@ int C_vt621518_487AA0::Load_487AA0(int fd, int a2)
     if (g_6611fc > 7.09f)
         sub_4BE980(fd, (char*)&field_170, 4);
     else
-        field_170 = master_08->f134;
+        field_170 = (*(T487AA0MasterView **)&master_08)->f134;
     if (g_6611fc >= 10.37f)
         sub_4BE980(fd, (char*)&target_178, 4);
     else
@@ -178,8 +157,8 @@ int C_vt621518_487AA0::Load_487AA0(int fd, int a2)
     if (own_master_17c) {
         char type;
         sub_4BE980(fd, &type, 1);
-        master_08 = (T487AA0MasterView*)new T487AA0Master(fd, owner_0c->tables_8c->t44,
-                                                          owner_0c->tables_8c->t3c, 1);
+        (*(T487AA0MasterView **)&master_08) = (T487AA0MasterView*)new T487AA0Master(fd, (*(T487AA0Owner **)&owner_0c)->tables_8c->t44,
+                                                          (*(T487AA0Owner **)&owner_0c)->tables_8c->t3c, 1);
     }
     return 1;
 }
@@ -203,27 +182,15 @@ public:
     virtual void s4(); virtual void s5();
     virtual void Save_18(int fd);                                      // +0x18
 };
-class T487BE0 {
-public:
-    char pad_00[8];
-    T487BE0Master* master_08;     // +0x08
-    char pad_0c[0x170 - 0x0c];
-    int field_170;                // +0x170
-    char pad_174[4];
-    int target_178;               // +0x178
-    unsigned char own_master_17c; // +0x17C
-    void Save_434B20(int fd);
-    void Save_487BE0(int fd);
-};
 MATCH_FUNC(0x487BE0)
-void T487BE0::Save_487BE0(int fd)
+void C_vt621518::Save_487BE0(int fd)
 {
     Save_434B20(fd);
     sub_4BEBD0(fd, (char*)&field_170, 4);
     sub_4BEBD0(fd, (char*)&target_178, 4);
     sub_4BEBD0(fd, (char*)&own_master_17c, 1);
     if (own_master_17c)
-        master_08->Save_18(fd);
+        (*(T487BE0Master **)&master_08)->Save_18(fd);
 }
 #endif
 

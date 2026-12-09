@@ -4,8 +4,28 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt622060.hpp"
 
-class C_vt624CD0 {
+// "Game Mission Dialog" (panel_ez, 87 slots): scenario buttons 0x65..0x6C.
+class C_vt624CD0 : public C_vt622060 {
 public:
+    char pad_484[0x7e4 - 0x484];
+    int scen_7e4;                 // +0x7E4 selected scenario (1-based)
+    char pad_7e8[0x808 - 0x7e8];
+    int f_808;                    // +0x808
+    int f_80c;                    // +0x80C
+    C_vt621F6C* f_810;            // +0x810
+    char pad_814[0x820 - 0x814];
+    C_vt621F6C* f_820;            // +0x820 start button
+    C_vt621F6C* f_824;            // +0x824 cancel button
+    C_vt621F6C* f_828[8];         // +0x828
+    C_vt621F6C* f_848[8];         // +0x848
+    C_vt621F6C* f_868;            // +0x868 quit button
+    char pad_86c[0x870 - 0x86c];
+    C_vt621F6C* f_870;            // +0x870
+
     C_vt624CD0* D_4E95B0(int flags);   // 0x4E95B0 scalar deleting dtor (slot 0)
+    int Notify_4E96A0(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
+    void M_4E98A0();
+    void Init_4E9BD0();
 };

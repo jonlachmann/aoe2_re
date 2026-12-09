@@ -18,6 +18,7 @@ struct TFlags20 {
     void Set(unsigned int m) { v |= m; }
 };
 
+class Vector3;   // app/C_vt61CE24.hpp
 class TPtList_4A6E60 {
 public:
     TPtList_4A6E60* next_00;      // +0x00
@@ -47,4 +48,5 @@ public:
     int Reserve_4A7580(int n);
     void Clear_4A7690();
     void M_4A6ED0();
+    float Dist_4A71D0(Vector3 p);   // 0x4A71D0
 };

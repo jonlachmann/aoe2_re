@@ -2101,6 +2101,45 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
     return 0;
 }
 
+// 0x5D5F30 — cursor for `obj` under command `mode` by its master's +0x95
+// class: 5 while it is the highlighted object, else per class 2/3/4.
+MATCH_FUNC(0x5D5F30)
+int C_view::Cursor_5D5F30(ViewObject* obj, int mode)
+{
+    unsigned char cls = obj->f8->f95;
+    int sel;
+    if (f350 && f354 == obj->id_04)
+        sel = 1;
+    else
+        sel = 0;
+    int r = 0;
+    switch (cls) {
+    default:
+        return 1;
+    case 4:
+        if (sel)
+            return 5;
+        if (mode == 1 || mode == 2)
+            return 4;
+        return (mode == 3) + 2;
+    case 3:
+        if (sel)
+            return 5;
+        if (mode == 1)
+            r = 3;
+        break;
+    case 2:
+        if (sel)
+            return 5;
+        if (mode == 1 || mode == 2)
+            r = 3;
+        else if (mode == 3)
+            r = 2;
+        break;
+    }
+    return r;
+}
+
 // 0x5D6000 — screen position of tile (tx, ty) relative to the scroll origin
 // (+0xF8/+0xFC), optionally lifted to the elevated surface (`elev`: half the
 // elevation step, minus a full step on slope shapes 3/5/6/11). Returns 0 off
@@ -3418,6 +3457,147 @@ ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, sh
         *out_y = o->f2a + dy + sy;
     }
     return found;
+}
+
+// 0x5DA620 — start mouse action `action` at (x, y): 3 = map rect on the
+// picked tile, 9 = slot +0x108 click (0 aborts); remember the action and
+// position, capture the mouse, 2 = rubber band (clears the selection unless
+// a modifier keeps it), 6/8 = centre the view on the picked tile.
+MATCH_FUNC(0x5DA620)
+int C_view::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5)
+{
+    ViewPick pick;
+    if (action == 3) {
+        if (Pick_5D5BD0(0x28, 0, x, y, &pick, 0) != 0x33)
+            return 0;
+        int ty = (int)pick.y;
+        int tx = (int)pick.x;
+        SetRect_5D40F0(tx, ty, tx, ty);
+    } else if (action == 9) {
+        Pick_5D5BD0(0x28, 0, x, y, &pick, 0);
+        drag_tx_308 = (int)pick.x;
+        drag_ty_30c = (int)pick.y;
+        if (!((ViewVt*)this)->Click_108(x, y, x, y, 1))
+            return 0;
+        ((ViewVt*)this)->SetRedraw_20(1);
+    }
+    int result = 0;
+    drag_16c = action;
+    drag_x_170 = x;
+    mouse_x_c8 = x;
+    drag_y_174 = y;
+    mouse_y_cc = y;
+    CaptureMouse_4A1C70();
+    unsigned char m = drag_16c;
+    if (m == 1 || m == 2 || m == 6 || m == 7 || m == 8)
+        g_6645c4->M_41F920();
+    if (drag_16c == 2) {
+        if ((!a5 && !a4) || (world->sel_1a4 && world->sel_1a4->M_52C040()))
+            world->Unsel_4AD800();
+        ((ViewVt*)this)->SetRedraw_20(1);
+    }
+    if ((drag_16c == 6 || drag_16c == 8) && Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
+        world->SetPos_4ACA30(pick.x + 0.5f, pick.y + 0.5f, 0);
+        ((ViewVt*)this)->SetRedraw_20(1);
+        result = 1;
+    }
+    return result;
+}
+
+// 0x5DAE90 — finish the pending mouse action (+0x16C): 2 = rubber-band
+// select of the drag rect (0x5D5C70 level 4), 1/6/7/8 = warp the cursor back
+// to the last mouse position, 9 = slot +0x108 click; then the game's
+// 0x41F8B0 for 1/2/6/7/8, release capture, clear the action.
+#ifndef MATCHED_NATIVE
+struct ViewPOINT { int x; int y; };
+extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, ViewPOINT* pt);
+extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
+MATCH_FUNC(0x5DAE90)
+void C_view::MouseUp_5DAE90()
+{
+    switch (drag_16c) {
+    case 2: {
+        int x0, x1, y0, y1;
+        if (mouse_x_c8 > drag_x_170) {
+            x0 = drag_x_170;
+            x1 = mouse_x_c8;
+        } else {
+            x0 = mouse_x_c8;
+            x1 = drag_x_170;
+        }
+        if (mouse_y_cc > drag_y_174) {
+            y0 = drag_y_174;
+            y1 = mouse_y_cc;
+        } else {
+            y0 = mouse_y_cc;
+            y1 = drag_y_174;
+        }
+        Select_5D5C70(4, x0, y0, x1, y1);
+        ((ViewVt*)this)->SetRedraw_20(1);
+        break;
+    }
+    case 1:
+    case 6:
+    case 7:
+    case 8: {
+        ViewPOINT pt;
+        pt.x = mouse_x_c8;
+        pt.y = mouse_y_cc;
+        ClientToScreen(render_area->hwnd_04, &pt);
+        SetCursorPos(pt.x, pt.y);
+        break;
+    }
+    case 9:
+        ((ViewVt*)this)->Click_108(mouse_x_c8, mouse_y_cc, mouse_x_c8, mouse_y_cc, 0);
+        ((ViewVt*)this)->SetRedraw_20(1);
+        break;
+    }
+    unsigned char m = drag_16c;
+    if (m == 1 || m == 2 || m == 6 || m == 7 || m == 8)
+        g_6645c4->M_41F8B0();
+    Hook_4A1CD0();
+    drag_16c = 0;
+}
+#endif
+
+// 0x5DAFC0 — scenario-editor drag from (x0, y0) to tile under (x1, y1):
+// screens 9/10 paint terrain/elevation with the brush (+0x42E) while the
+// button is down, 19 draws cliffs (erase in mode +0x1E0 == 1), 22 a line;
+// remembers the tile in +0x308/+0x30C.
+MATCH_FUNC(0x5DAFC0)
+int C_view::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
+{
+    ViewPick pick;
+    if (Pick_5D5BD0(0x28, 0, x1, y1, &pick, 0) != 0x33)
+        return 0;
+    int tx = (int)pick.x;
+    int ty = (int)pick.y;
+    Pick_5D5BD0(0x28, 0, x0, y0, &pick, 0);
+    short brush = g_6645c4->field_42E;
+    switch (g_6645c4->field_1DC) {
+    case 9:
+        if (down && g_6645c4->field_42A != -1)
+            ((ViewMapVt*)map)->Terrain_10(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->field_42A);
+        break;
+    case 10:
+        if (down && g_6645c4->field_42C != -1)
+            ((ViewMapVt*)map)->Elev_18(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->field_42C);
+        break;
+    case 19:
+        if (g_6645c4->field_1E0 == 1)
+            ((ViewMapVt*)map)->Cliff_20(drag_tx_308, drag_ty_30c, tx, ty, 0, 1);
+        else
+            ((ViewMapVt*)map)->Cliff_20(drag_tx_308, drag_ty_30c, tx, ty, 0, 0);
+        ((ViewVt*)this)->SetRedraw_20(2);
+        break;
+    case 22:
+        if (down)
+            ((ViewMapVt*)map)->Line_28(drag_tx_308, drag_ty_30c, tx, ty);
+        break;
+    }
+    drag_tx_308 = tx;
+    drag_ty_30c = ty;
+    return 1;
 }
 
 // 0x5DB170 — slot +0xF0 hit query: nothing outside the panel (slot +0xCC);

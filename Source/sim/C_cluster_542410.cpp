@@ -1,6 +1,7 @@
 // C_cluster_542410 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_542410.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -36,15 +37,9 @@ public:
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
 };
-class T542410Action {
-public:
-    char pad_00[8];
-    T542410Unit* unit_08;         // +0x08
-    int Rate_542410();
-};
 static inline T542410Rates* Rates542410() { return ((T542410World*)g_6645c4->field_41c)->rates_44; }
 MATCH_FUNC(0x542410)
-int T542410Action::Rate_542410()
+int C_cluster_542410::Rate_542410()
 {
     T542410Unit* u = unit_08;
     if (u->carry_44 > 0.0f && u->master_08->class_16 == 4) {
@@ -86,33 +81,21 @@ class Th542410 {
 public:
     int Other_542410();
 };
-class Sc542660 {
-public:
-    char pad_00[8];
-    Aa53F020* field_08;           // +8
-    int M_542660();
-};
 
 // 0x542680 — helper test then nested field at +0x18.
-class Sc542680 {
-public:
-    char pad_00[8];
-    Aa53F020* field_08;           // +8
-    int M_542680();
-};
 MATCH_FUNC(0x542660)
-int Sc542660::M_542660()
+int C_cluster_542410::M_542660()
 {
     int r = ((Th542410*)this)->Other_542410();
     if (r)
         return r;
-    return ((Cc53F020*)((Bb53F020*)this->field_08)->field_08)->field_c8;
+    return ((Cc53F020*)((Bb53F020*)(*(Aa53F020 **)&this->unit_08))->field_08)->field_c8;
 }
 MATCH_FUNC(0x542680)
-int Sc542680::M_542680()
+int C_cluster_542410::M_542680()
 {
     int r = ((Th542410*)this)->Other_542410();
     if (r)
         return r;
-    return ((Cb53F040*)((Bb53F040*)this->field_08)->field_08)->field_18;
+    return ((Cb53F040*)((Bb53F040*)(*(Aa53F020 **)&this->unit_08))->field_08)->field_18;
 }

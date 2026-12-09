@@ -52,13 +52,23 @@ struct TDrawNode5DC {
     char b2c;                     // +0x2c
     char b2d;                     // +0x2d
     short w2e;                    // +0x2e
-    short r30, r32, r34, r36;     // +0x30 bounds
-    short x38, y3a;               // +0x38
-    short w3c, w3e;               // +0x3c
-    void* shape;                  // +0x40
-    int frame;                    // +0x44
-    int f48;                      // +0x48
-    int f4c;
+    union {
+        struct {
+            short r30, r32, r34, r36; // +0x30 bounds
+            short x38, y3a;           // +0x38
+            short w3c, w3e;           // +0x3c
+        };
+        short w30[8];             // +0x30 as x/y pairs (0x5DCA40)
+    };
+    union {
+        struct {
+            void* shape;          // +0x40
+            int frame;            // +0x44
+            int f48;              // +0x48
+            int f4c;
+        };
+        short w40[8];             // +0x40 polygon points (kinds 6..8)
+    };
 };
 
 class TDrawList5DC : public C_cluster_522D20 {
@@ -87,6 +97,10 @@ public:
     TDrawNode5DC* Alloc_5DC620();
     void SetClip_5DC6A0(int l, int t, int r, int b);
     TDrawNode5DC* Find_5DC9D0(int id, int lo, int hi, int b);
+    TDrawNode5DC* AddPrim_5DC8F0(unsigned char kind, int a2, short a3, short a4, short a5,
+                                 short a6, short a7, short a8, short a9, short a10, int layer,
+                                 int flags, int id);
+    void Scroll_5DCA40(int dx, int dy);
     void Clear_5DCBB0();
     void Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y, int flags, int color,
                     int a8, int a9, int a10, void* shape, int frame);
@@ -330,6 +344,43 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y
     }
 }
 
+// 0x5DC8F0 — queue a primitive node of `kind` (bounds/points a3..a10) in
+// bucket base + a2 when the layer is in range; 0 otherwise.
+MATCH_FUNC(0x5DC8F0)
+TDrawNode5DC* TDrawList5DC::AddPrim_5DC8F0(unsigned char kind, int a2, short a3, short a4,
+                                           short a5, short a6, short a7, short a8, short a9,
+                                           short a10, int layer, int flags, int id)
+{
+    int idx = base + a2;
+    if (layer > lay_max || layer < lay_min || idx < 0 || idx >= nbuckets)
+        return 0;
+    TDrawNode5DC* n = Alloc_5DC620();
+    n->next = buckets[idx];
+    buckets[idx] = n;
+    n->f8 = id;
+    n->flags = flags;
+    n->b2c = kind;
+    n->r30 = a3;
+    n->r32 = a4;
+    n->r34 = a5;
+    n->r36 = a6;
+    n->x38 = a7;
+    n->y3a = a8;
+    n->w3c = a9;
+    n->w3e = a10;
+    n->f10 = layer;
+    n->f4 = 0;
+    n->row = 0;
+    n->x = 0;
+    n->y = 0;
+    n->data = 0;
+    n->color = 0;
+    n->f28 = 0;
+    n->b2d = 0;
+    n->w2e = 0;
+    return n;
+}
+
 // 0x5DC9D0 — find the node with +0x08 == id and +0x2C byte == b in the
 // per-layer lists of layers [lo, hi] (ordered, clamped to [0, nlayers]).
 MATCH_FUNC(0x5DC9D0)
@@ -351,6 +402,68 @@ TDrawNode5DC* TDrawList5DC::Find_5DC9D0(int id, int lo, int hi, int b)
             if (n->f8 == id && (unsigned char)n->b2c == b)
                 return n;
     return 0;
+}
+
+// 0x5DCA40 — scroll the draw list: shift the buckets by dy rows (clearing
+// the vacated ones) and move every node's coordinates by (dx, dy) per kind.
+MATCH_FUNC(0x5DCA40)
+void TDrawList5DC::Scroll_5DCA40(int dx, int dy)
+{
+    int i;
+    if (dy > 0) {
+        for (i = 0; i < nbuckets - dy; i++)
+            buckets[i] = buckets[i + dy];
+        for (i = nbuckets - dy; i < nbuckets; i++)
+            buckets[i] = 0;
+    }
+    if (dy < 0) {
+        i = nbuckets - 1;
+        int j = nbuckets + dy - 1;
+        for (; i >= -dy; i--, j--)
+            buckets[i] = buckets[j];
+        for (i = 0; i < -dy; i++)
+            buckets[i] = 0;
+    }
+    for (int b = 0; b < nbuckets; b++) {
+        for (TDrawNode5DC* n = buckets[b]; n; n = n->next) {
+            switch ((unsigned char)n->b2c) {
+            case 0:
+                n->x -= dx;
+                n->y -= dy;
+                break;
+            case 7:
+            case 8:
+                for (i = 0; i < 8; i++) {
+                    n->w30[i] -= dx;
+                    n->w40[i] -= dy;
+                }
+                break;
+            case 6:
+                n->w40[0] -= dx;
+                n->w40[1] -= dy;
+                n->w40[2] -= dx;
+                n->w40[3] -= dy;
+                n->w40[4] -= dx;
+                n->w40[5] -= dy;
+                n->w40[6] -= dx;
+                n->w40[7] -= dy;
+            case 1:
+                n->y3a -= dy;
+                n->w3e -= dy;
+            case 2:
+                n->x38 -= dx;
+                n->w3c -= dx;
+            case 3:
+            case 4:
+            case 5:
+                n->r30 -= dx;
+                n->r32 -= dy;
+                n->r34 -= dx;
+                n->r36 -= dy;
+                break;
+            }
+        }
+    }
 }
 
 // 0x5DCBB0 — clear the buckets and per-layer arrays, rewind the record

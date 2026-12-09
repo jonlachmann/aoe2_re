@@ -84,6 +84,7 @@ struct TPanelRect {
 // implementation address where it is known; derived overrides are written as
 // plain address-named members (match.py finds bodies by the _ADDR suffix), so
 // virtual calls go through these base names.
+class T4A05D0Node;   // TU-local view in ui/C_vt621F6C.cpp
 class C_vt621F6C {
 public:
     virtual void slot_00();                                          // +0x00 scalar dtor
@@ -262,6 +263,8 @@ public:
     void Get_4A22F0(int* out);
     int M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
     C_vt621F6C* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
+    void M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3);
+    void M_4A05D0(T4A05D0Node* node);
 };
 
 class C_vt621F6C_4A0270 {

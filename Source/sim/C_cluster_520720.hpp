@@ -21,6 +21,7 @@ public:
     char pad_19[0x1C - 0x19];
     TDSoundBuf* field_1C;         // +0x1C IDirectSoundBuffer
 
+    void Dtor_520740();           // 0x520740 dtor body
     void Init_520750();
     void Destroy_520770();
     int Load_5207B0(int a1, int a2, int a3);

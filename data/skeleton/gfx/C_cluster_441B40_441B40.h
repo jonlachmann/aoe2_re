@@ -6,8 +6,8 @@
 
 class C_cluster_441B40 {
 public:
-    void method_000();  // sub_441B40 [lifted]
+    void method_000();  // sub_441B40 [matched] — Source/gfx/C_cluster_4412B0.cpp
     void method_001();  // sub_441C20 [matched] — Source/gfx/C_cluster_441B40.cpp
-    void method_002();  // sub_441C40 [lifted]
-    void method_003();  // sub_442260 [lifted]
+    void method_002();  // sub_441C40 [matched] — Source/gfx/C_cluster_4412B0.cpp
+    void method_003();  // sub_442260 [wip] — Source/gfx/C_cluster_4412B0.cpp
 };

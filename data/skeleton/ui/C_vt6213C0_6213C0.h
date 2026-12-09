@@ -10,8 +10,8 @@
 class C_vt6213C0 {
 public:
     virtual void slot_000();  // slot +0x000: sub_47B820 [matched] — Source/ui/C_vt6213C0.cpp
-    virtual void slot_001();  // slot +0x004: sub_47C120 [lifted]
-    virtual void slot_002();  // slot +0x008: sub_47C180 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_47C120 [matched] — Source/ui/C_vt6213C0.cpp
+    virtual void slot_002();  // slot +0x008: sub_47C180 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_003();  // slot +0x00C: sub_47EAC0 [lifted]
     virtual void slot_004();  // slot +0x010: sub_47EB50 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_005();  // slot +0x014: sub_47ECA0 [lifted]

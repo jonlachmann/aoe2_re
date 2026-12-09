@@ -1,23 +1,14 @@
 #include "C_cluster_4CED80.hpp"
 
 extern float g_61c584;
-class S4CED60 {
-public:
-    char* Ref_4CED60(int index);
-};
 MATCH_FUNC(0x4CED60)
-char* S4CED60::Ref_4CED60(int index)
+char* C_cluster_4CED80::Ref_4CED60(int index)
 {
     return (char*)this + 0xd + (index << 8);
 }
 
-class S4CED70 {
-public:
-    char pad_00[0x1010];
-    int Get_4CED70(int index);
-};
 MATCH_FUNC(0x4CED70)
-int S4CED70::Get_4CED70(int index)
+int C_cluster_4CED80::Get_4CED70(int index)
 {
     return *(int*)((char*)this + 0x1010 + index * 4);
 }
@@ -54,17 +45,37 @@ class T595FC0 {
 public:
     void Other_595FC0();
 };
-class S4CEDE0 {
-public:
-    void M_4CEDE0();
-};
 
 MATCH_FUNC(0x4CEDE0)
-void S4CEDE0::M_4CEDE0()
+void C_cluster_4CED80::M_4CEDE0()
 {
     char* a = *(char**)((char*)this + 4);
     if (a != 0)
         ((T595FC0*)a)->Other_595FC0();
+}
+
+// 0x4CF690 / 0x4CF6C0 — count the 16 players with 0x4CEDC0 set (and, for
+// 0x4CF6C0, 0x4CED80 == 1).
+MATCH_FUNC(0x4CF690)
+int C_cluster_4CED80::CountActive_4CF690()
+{
+    int n = 0;
+    for (int i = 0; i < 16; i++) {
+        if (Get_4CEDC0(i))
+            n++;
+    }
+    return n;
+}
+
+MATCH_FUNC(0x4CF6C0)
+int C_cluster_4CED80::CountType1_4CF6C0()
+{
+    int n = 0;
+    for (int i = 0; i < 16; i++) {
+        if (Get_4CEDC0(i) && Get_4CED80(i) == 1)
+            n++;
+    }
+    return n;
 }
 
 MATCH_FUNC(0x5C1410)

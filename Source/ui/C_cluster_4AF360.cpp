@@ -28,14 +28,6 @@ extern void __cdecl Free_5F90B0(void* p);
 #include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
 
 // sub_4AF490 (VA 0x4AF490) - member: field_148 = 3, then the word arg at +0x200.
-class S4AF490 {
-public:
-    char pad_00[0x148];
-    int field_148;
-    char pad_14c[0x200 - 0x14c];
-    short field_200;
-    void M_4AF490(short v);
-};
 
 // 0x4AF3E0 — store two arguments then vtable call with constant one.
 
@@ -59,7 +51,7 @@ void S4AF3E0::M_4AF3E0(int a1, int a2)
 }
 
 MATCH_FUNC(0x4AF490)
-void S4AF490::M_4AF490(short v)
+void C_cluster_4AF360::M_4AF490(short v)
 {
     field_148 = 3;
     field_200 = v;

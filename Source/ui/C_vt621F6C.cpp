@@ -142,33 +142,23 @@ public:
     T4A05D0Node* prev_04;         // +0x04
     T4A05D0Node* next_08;         // +0x08
 };
-class S4A05D0 {
-public:
-    char pad_00[0x3c];
-    int field_3c;                 // +0x3C active registration
-    char pad_40[0x58 - 0x40];
-    T4A05D0Node* field_58;        // +0x58 head
-    T4A05D0Node* field_5c;        // +0x5C tail
-    void M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3);
-    void M_4A05D0(T4A05D0Node* node);
-};
 
 // 0x4A0530 — link a node: append at the +0x5C tail when no anchor, otherwise
 // insert after/before the anchor by the mode, then fix head/tail when the new
 // node is either end.
 MATCH_FUNC(0x4A0530)
-void S4A05D0::M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3)
+void C_vt621F6C::M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3)
 {
     if (a2 == 0)
     {
-        if (field_58 == 0)
+        if ((*(T4A05D0Node **)&field_58) == 0)
         {
             a1->prev_04 = 0;
             a1->next_08 = 0;
         }
         else
         {
-            T4A05D0Node* node = field_58;
+            T4A05D0Node* node = (*(T4A05D0Node **)&field_58);
             while (node->next_08)
                 node = node->next_08;
             node->next_08 = a1;
@@ -193,18 +183,18 @@ void S4A05D0::M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3)
             a1->prev_04->next_08 = a1;
     }
     if (a1->prev_04 == 0)
-        field_58 = a1;
+        (*(T4A05D0Node **)&field_58) = a1;
     if (a1->next_08 == 0)
-        field_5c = a1;
+        (*(T4A05D0Node **)&field_5c) = a1;
 }
 
 MATCH_FUNC(0x4A05D0)
-void S4A05D0::M_4A05D0(T4A05D0Node* node)
+void C_vt621F6C::M_4A05D0(T4A05D0Node* node)
 {
-    if (node == field_58)
-        field_58 = node->next_08;
-    if (node == field_5c)
-        field_5c = node->prev_04;
+    if (node == (*(T4A05D0Node **)&field_58))
+        (*(T4A05D0Node **)&field_58) = node->next_08;
+    if (node == (*(T4A05D0Node **)&field_5c))
+        (*(T4A05D0Node **)&field_5c) = node->prev_04;
     if (node->prev_04)
         node->prev_04->next_08 = node->next_08;
     if (node->next_08)
@@ -655,12 +645,8 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
 
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
 #include "ui/S4A0C10.hpp"   // T4A0C10
-class S4A2F30 {
-public:
-    void M_4A2F30(int a1);
-};
 MATCH_FUNC(0x4A2F30)
-void S4A2F30::M_4A2F30(int a1)
+void C_vt622060::M_4A2F30(int a1)
 {
     ((T4A0C10*)this)->Other_4A0C10(a1);
 }

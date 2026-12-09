@@ -40,4 +40,5 @@ public:
     int Value_547EF0();
     int Value_547F20();
     void SetInt_548110(int v);    // +0x40
+    void M_547900(int a1);
 };

@@ -95,12 +95,8 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
 
 // 0x4B1220 — thiscall forwarder to 0x4A5C10.
 #include "ui/C_vt621F6C.hpp"
-class S4B1220 {
-public:
-    void* M_4B1220(int a2);
-};
 MATCH_FUNC(0x4B1220)
-void* S4B1220::M_4B1220(int a2)
+void* C_vt6225E0::M_4B1220(int a2)
 {
     return ((T4A5C10*)this)->Other_4A5C10(a2);
 }

@@ -37,7 +37,9 @@ struct ScoreMaster5C30C0 {
 
 // Game object fields the victory checks read.
 struct ScoreObj5C30C0 {
-    char pad_00[8];
+    char pad_00[4];
+    int id_4;                     // +0x04
+
     ScoreMaster5C30C0* master;    // +0x08
     ScorePlayer5C30C0* owner;     // +0x0C
     char pad_10[0x38 - 0x10];
@@ -147,6 +149,7 @@ public:
     bool AddExplored_5D14C0(unsigned char group, int pct, unsigned char allied);
     bool AddScore_5D1510(unsigned char group, int amount, unsigned char allied);
     void Reset_5D03A0();
+    void Save_5D03F0(int fd);
     void RemoveItem_5D1840(ScoreItem5C30C0* it);
     void Update_5D1540(ScoreNode5C30C0* n); // 0x5D1540 unlink + free node
     void Clear_5D1580();          // 0x5D1580 remove every node

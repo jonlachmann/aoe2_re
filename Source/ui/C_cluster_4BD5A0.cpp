@@ -11,18 +11,12 @@ struct T4BD560Node {
     char pad_08[0x24 - 0x08];
     T4BD560Node* next;            // +0x24
 };
-class S4BD560 {
-public:
-    char pad_00[0xf8];
-    T4BD560Node* field_f8;        // +0xF8 node chain
-    int M_4BD560(int a1);
-};
 
 MATCH_FUNC(0x4BD560)
-int S4BD560::M_4BD560(int a1)
+int C_cluster_4BD5A0::M_4BD560(int a1)
 {
     int i = 0;
-    for (T4BD560Node* n = field_f8; n; n = n->next, i++)
+    for (T4BD560Node* n = (*(T4BD560Node **)&list_F8); n; n = n->next, i++)
         if (i == a1)
             return n->field_04;
     g_73e354[0] = 0;

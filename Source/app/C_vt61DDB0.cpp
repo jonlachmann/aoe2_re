@@ -7,12 +7,6 @@ class T41A690 {
 public:
     void Other_41A690();
 };
-class S41A740 {
-public:
-    char pad_00[4];
-    int field_04;                 // +4
-    void M_41A740(int a1);
-};
 
 // 0x41A420 — ctor: vtable 0x61DDB0, empty list, owner v (caller 0x527500).
 MATCH_FUNC(0x41A420)
@@ -66,6 +60,51 @@ void C_vt61DDB0::Load_41A480(int fd, int a2)
     list_4 = prev;
 }
 
+// 0x41A4E0 — slot +0x30: load one sprite record by its flag byte (0 = end,
+// 1 = plain sprite 0x41AD20, 2 = animated sprite 0x41B190), prepend it and,
+// from data version 9.23 on, read its group/flags/count bytes.
+// local view kept: the sprite load ctors need real C++ ctors for the new EH states.
+class S41A4E0Plain { public: S41A4E0Plain(int fd, int a2); char pad_00[0x18]; };
+class S41A4E0Anim { public: S41A4E0Anim(int fd, int a2); char pad_00[0x2c]; };
+extern float g_6611fc;
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x41A4E0)
+char C_vt61DDB0::Load_41A4E0(int fd, unsigned char flag, int a2)
+{
+    N41AAC0* n;
+    switch (flag)
+    {
+    case 0:
+        return 0;
+    case 1:
+        n = (N41AAC0*)sub_5F8FF0(0xc, 1);
+        n->obj_0 = (T41AAC0*)new S41A4E0Plain(fd, a2);
+        n->next_8 = list_4;
+        if (g_6611fc >= 9.23)
+        {
+            sub_4BE980(fd, &n->group_4, 1);
+            sub_4BE980(fd, &n->flags_5, 1);
+            sub_4BE980(fd, &n->count_6, 1);
+        }
+        list_4 = n;
+        break;
+    case 2:
+        n = (N41AAC0*)sub_5F8FF0(0xc, 1);
+        n->obj_0 = (T41AAC0*)new S41A4E0Anim(fd, a2);
+        n->next_8 = list_4;
+        if (g_6611fc >= 9.23)
+        {
+            sub_4BE980(fd, &n->group_4, 1);
+            sub_4BE980(fd, &n->flags_5, 1);
+            sub_4BE980(fd, &n->count_6, 1);
+        }
+        list_4 = n;
+        break;
+    }
+    return 1;
+}
+#endif
+
 // 0x41A630 — save: each sprite (slot +0x08) with its group/flags/count bytes,
 // then a 0 terminator byte.
 MATCH_FUNC(0x41A630)
@@ -114,10 +153,10 @@ N41AAC0* C_vt61DDB0::Rebuild_41A6F0()
 }
 
 MATCH_FUNC(0x41A740)
-void S41A740::M_41A740(int a1)
+void C_vt61DDB0::M_41A740(int a1)
 {
     ((T41A690*)this)->Other_41A690();
-    this->field_04 = a1;
+    (*(int*)&this->list_4) = a1;
 }
 
 // Add a sprite for `g` (or bump the existing one's reference count), keeping

@@ -56,4 +56,6 @@ public:
                       char a8, char a9, char a10, SObj98* skip, char mode);
     char Clear_597680(SPlayer98* player, float x, float y, SObj98* self, SObj98* skip);
     C_vt62B0A8* D_596190(int flags);   // 0x596190 scalar deleting dtor
+    void M_596C30(int a1, int a2);
+    void M_596C50(int a1);
 };

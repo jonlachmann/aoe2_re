@@ -1,6 +1,7 @@
 // C_cluster_480C20 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "C_cluster_480C20.hpp"
 #include "matched_mem.h"
 
 
@@ -95,17 +96,6 @@ struct S480C20Tile {            // 0x1C bytes
     unsigned char pad_18[4];
 };
 
-struct S480C20Terrain {         // 0x1A0 bytes, array at map +0x8C
-    unsigned char enabled;      // +0x00
-    char pad_01[0xc0 - 1];
-    short alias;                // +0xC0 (map +0x14C), -1 = none
-    char pad_c2[0x106 - 0xc2];
-    short unitId[30];           // +0x106 (map +0x192)
-    short density[30];          // +0x142
-    unsigned char central[30];  // +0x17E
-    short unitCount;            // +0x19C
-    char pad_19e[2];
-};
 
 struct S481AA0Sub {             // player +0xC0
     void Touch_4AEF90(int x, int y);
@@ -133,46 +123,10 @@ struct S481AA0Src {
 };
 
 // The map (same object as C_vt6213C0: tile rows at +0x8E8C).
-class S480C20Map {
-public:
-    char pad_00[8];
-    int width;                  // +0x08
-    int height;                 // +0x0C
-    char pad_10[0x8c - 0x10];
-    S480C20Terrain terrains[1];
-    char pad[0x8e8c - 0x8c - 0x1a0];
-    S480C20Tile** rows;         // +0x8E8C
-    char pad_8e90[0x8ea8 - 0x8e90];
-    short terrCount;            // +0x8EA8
-    char pad_8eaa[0x8eb2 - 0x8eaa];
-    short f8eb2;                // +0x8EB2 y half-tile
-    short f8eb4;                // +0x8EB4 x half-tile
-    short f8eb6;                // +0x8EB6 elevation scale
-    char pad_8eb8[0x8ee8 - 0x8eb8];
-    S481AA0World* world;        // +0x8EE8
-    void Redraw_47C740(int x0, int y0, int x1, int y1, int flags);
-    int F_480F50(S481AA0Src* src, short y, short x, short only, int remove, int keepMin,
-                 int keepMax);
-    void F_481100(int v, S481AA0Src* src, short y, short x, int r, int mode);
-    void SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned char terr, int a5, int a6);
-    void Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h, short delta,
-                        char apply);
-    char Slope_481DA0(short x, short y);
-    void Refresh_47C870(int x0, int y0, int x1, int y1);
-    void M_47C850();
-    void Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1, short y1,
-                      unsigned char terr, char replace, int remove);
-    void Edge_482080(int x, int y);
-    void Touch_483470(S480C20Tile* t);
-    unsigned char TerrainAt_481740(short x, short y);
-    void RemoveObj_482670(S480C20Tile* tile, int i);
-    void PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
-                           int remove, int keepMin, int keepMax);
-};
 
 // 0x47C850 — refresh the whole map rectangle by forwarding width-1/height-1.
 MATCH_FUNC(0x47C850)
-void S480C20Map::M_47C850()
+void C_cluster_480C20::M_47C850()
 {
     Refresh_47C870(0, 0, width - 1, height - 1);
 }
@@ -183,7 +137,7 @@ void S480C20Map::M_47C850()
 // elevation step. The original assigns the clamped values back into the a1/a4
 // parameter homes (re-read for each row), while a2/a3 stay in registers.
 MATCH_FUNC(0x47C870)
-void S480C20Map::Refresh_47C870(int a1, int a2, int a3, int a4)
+void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
 {
     if (a1 < 0)
         a1 = 0;
@@ -235,7 +189,7 @@ void S480C20Map::Refresh_47C870(int a1, int a2, int a3, int a4)
 // plus permute.py's fx/fy init order: 158 -> 140 diff lines; still the
 // RemoveObj cross-jump and the objs pointer kept in [esp+10].
 WIP_FUNC(0x480C20)
-void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
+void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
     float fx = 0.0f;
@@ -320,7 +274,7 @@ void S480C20Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
 // Matched: no `id` local -- the master id is re-read (CSE temp in ax/dx), the
 // result takes it, and the unit list is compared against the result.
 MATCH_FUNC(0x480F50)
-int S480C20Map::F_480F50(S481AA0Src* src, short y, short x, short only, int remove,
+int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, int remove,
                          int keepMin, int keepMax)
 {
     (void)src;
@@ -382,7 +336,7 @@ int S480C20Map::F_480F50(S481AA0Src* src, short y, short x, short only, int remo
 // into ebx for the whole loop and spills (int)d to the stack. Tried a
 // loop-local pl for the lookup/mode 1, short/int type, permute.py (no gain).
 WIP_FUNC(0x481100)
-void S480C20Map::F_481100(int v, S481AA0Src* src, short y, short x, int r, int mode)
+void C_cluster_480C20::F_481100(int v, S481AA0Src* src, short y, short x, int r, int mode)
 {
     (void)src;
     (void)r;
@@ -438,16 +392,9 @@ struct S481410Tile {
     unsigned char shape;        // +0x04
 };
 
-class S481410Map {
-public:
-    char pad_00[0x8eae];
-    short tileW;                // +0x8EAE
-    short tileH;                // +0x8EB0
-    void Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY);
-};
 
 MATCH_FUNC(0x481410)
-void S481410Map::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
+void C_cluster_480C20::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
 {
     double x = (double)px / (double)tileW;
     double yp = py;
@@ -545,7 +492,7 @@ void S481410Map::Project_481410(short px, short py, S481410Tile* tile, float* ou
 
 // 0x481740 — terrain id of tile (x, y); 0 when above 0x20 or disabled with no alias.
 MATCH_FUNC(0x481740)
-unsigned char S480C20Map::TerrainAt_481740(short x, short y)
+unsigned char C_cluster_480C20::TerrainAt_481740(short x, short y)
 {
     unsigned char t = rows[y][x].terrain;
     if (t <= 0x20) {
@@ -565,7 +512,7 @@ unsigned char S480C20Map::TerrainAt_481740(short x, short y)
 // keeps the reload), and x/y are function-scope so every loop shares one
 // spill home per counter.
 MATCH_FUNC(0x4817A0)
-void S480C20Map::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h,
+void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h,
                                 short delta, char apply)
 {
     short x, y;
@@ -639,7 +586,7 @@ void S480C20Map::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned
 // list, redraw the tile, notify the current player's view and re-place units.
 // Neighbour edge flags are refreshed either way.
 MATCH_FUNC(0x481AA0)
-void S480C20Map::SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned char terr,
+void C_cluster_480C20::SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned char terr,
                                    int a5, int a6)
 {
     int v = *src->list;
@@ -669,7 +616,7 @@ void S480C20Map::SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned c
 // stack slot (`mov word ptr [esp+6], cx`); a plain short local is stored as a
 // dword at [esp+4]. The two-short struct reproduces the slot.
 MATCH_FUNC(0x481BA0)
-void S480C20Map::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
+void C_cluster_480C20::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
                               short y1, unsigned char terr, char replace, int remove)
 {
     struct { short lo; short hi; } tv;
@@ -723,33 +670,24 @@ struct S481DA0Tile {            // 0x1C bytes
     unsigned char pad_07[0x1c - 7];
 };
 
-class S481DA0Map {
-public:
-    char pad_00[8];
-    int width;                  // +0x08
-    int height;                 // +0x0C
-    char pad_10[0x8E8C - 0x10];
-    S481DA0Tile** rows;         // +0x8E8C
-    char Slope_481DA0(short x, short y);
-};
 
 MATCH_FUNC(0x481DA0)
-char S481DA0Map::Slope_481DA0(short x, short y)
+char C_cluster_480C20::Slope_481DA0(short x, short y)
 {
     if (x < 0 || x >= width || y < 0 || y >= height)
         return 0;
-    short e = rows[y][x].elev;
+    short e = (*(S481DA0Tile ***)&rows)[y][x].elev;
     short up = e + 1;
     short down = e - 1;
     short ur, u, r, dl, l, d, ul, dr;
-    if (y > 0 && x < width - 1) ur = rows[y - 1][x + 1].elev; else ur = e;
-    if (y > 0) u = rows[y - 1][x].elev; else u = e;
-    if (x < width - 1) r = rows[y][x + 1].elev; else r = e;
-    if (x > 0 && y < height - 1) dl = rows[y + 1][x - 1].elev; else dl = e;
-    if (x > 0) l = rows[y][x - 1].elev; else l = e;
-    if (y < height - 1) d = rows[y + 1][x].elev; else d = e;
-    if (y > 0 && x > 0) ul = rows[y - 1][x - 1].elev; else ul = e;
-    if (y < height - 1 && x < width - 1) dr = rows[y + 1][x + 1].elev; else dr = e;
+    if (y > 0 && x < width - 1) ur = (*(S481DA0Tile ***)&rows)[y - 1][x + 1].elev; else ur = e;
+    if (y > 0) u = (*(S481DA0Tile ***)&rows)[y - 1][x].elev; else u = e;
+    if (x < width - 1) r = (*(S481DA0Tile ***)&rows)[y][x + 1].elev; else r = e;
+    if (x > 0 && y < height - 1) dl = (*(S481DA0Tile ***)&rows)[y + 1][x - 1].elev; else dl = e;
+    if (x > 0) l = (*(S481DA0Tile ***)&rows)[y][x - 1].elev; else l = e;
+    if (y < height - 1) d = (*(S481DA0Tile ***)&rows)[y + 1][x].elev; else d = e;
+    if (y > 0 && x > 0) ul = (*(S481DA0Tile ***)&rows)[y - 1][x - 1].elev; else ul = e;
+    if (y < height - 1 && x < width - 1) dr = (*(S481DA0Tile ***)&rows)[y + 1][x + 1].elev; else dr = e;
 
     if (u == up && r == up) return 0xe;
     if (l == up && d == up) return 0xd;

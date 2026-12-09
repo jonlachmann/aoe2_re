@@ -7,15 +7,20 @@
 #include "Function.hpp"
 
 struct M6213Tile {              // 0x1C bytes
-    char pad_00[5];
+    short f00;                  // +0x00 projected x+y (0x47C870)
+    short f02;                  // +0x02 elevation-adjusted coordinate
+    unsigned char f04;          // +0x04 shade
     unsigned char terrain;      // +0x05
     unsigned char elev;         // +0x06 elevation (0x47DA10)
     unsigned char f07;          // +0x07 (0xCC = dirty, set by 0x47C740)
-    char pad_08[2];
+    unsigned char f08;          // +0x08 (0xFF after 0x47C800)
+    unsigned char f09;          // +0x09
     unsigned char f0a;          // +0x0A
     unsigned char flags;        // +0x0B bit0 = borders a higher terrain; 0x60 = link kind
     unsigned char link_0c;      // +0x0C (dy index << 4) | dx index into 0x6530C0
-    char pad_0d[3];
+    char pad_0d;
+    unsigned char f0e;          // +0x0E (0xFF after 0x47C800)
+    unsigned char f0f;          // +0x0F
     int f10;                    // +0x10
     char pad_14[8];
 };
@@ -212,11 +217,13 @@ public:
     int capExt_8ed4;            // +0x8ED4 capacity of ext_8ed8 / pairs_8edc
     struct M6213Ext* ext_8ed8;  // +0x8ED8 1-based by tile +0x0C (kind 0x40)
     struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
-    char pad_8ee0[8];
+    char pad_8ee0[4];
+    void* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (C_vt6237E0, 0x47C120)
     void* world_8ee8;           // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0
-    char pad_8ef4[0x8efc - 0x8ef4];
+    char pad_8ef4[0x4];
+    int* field_9150;              // self[9150]
     int poolsInit_8efc;         // +0x8EFC pools built (0x4822E0)
     unsigned char* cls_8f00;    // +0x8F00 list length -> pool size class
     int thr_8f04[4];            // +0x8F04 largest list length per size class
@@ -247,6 +254,10 @@ public:
     void SetTerrain_481AA0(void* world, int x, int y, unsigned char ter, int a, int b);
     void Refresh_4817A0(int x0, int y0, int x1, int y1, int a, int b, int c);
     void Load_47C120(int fd);
+    void Make_47C180(int a1, int a2, int a3, int a4);
+    void Reset_47C800();
+    void Init_47C6B0(unsigned char terrain, unsigned char elev);
+    void Refresh_47C870(int x0, int y0, int x1, int y1);   // 0x47C870 (ui/C_cluster_480C20.cpp)
     void Save_47D220(int fd);
     bool Line_47EB50(int x0, int y0, int x1, int y1, int w, int v);   // slot +0x10
     bool M_47EED0(int a, int b, int c, int d);
@@ -279,4 +290,7 @@ public:
     void CacheShape_483080(struct M6213CObj* o);
     void Touch_483470(M6213Tile* t);
     C_vt6213C0* D_47B820(int flags);   // 0x47B820 scalar deleting dtor
+    void SetByte_47C1F0(unsigned char v);
+    void SetByte_47C200(unsigned char v);
+    char Get_47F770(int* a2, int* a3);
 };

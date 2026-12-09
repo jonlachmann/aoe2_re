@@ -1940,15 +1940,8 @@ public:
     EJ_Obj411A40(int fd, EJ_World552* w);   // 0x411A60 (load)
     char pad_00[0x144];
 };
-class EJ_Engine55A110 {
-public:
-    EJ_Engine55A110* Init_55A110(EJ_World552* w, EJ_Ctx552* ctx);
-    EJ_Engine55A110* Load_55A1D0(int fd, EJ_World552* w, EJ_Ctx552* ctx);
-    void Free_55A440();
-    int Save_55A460(int fd);
-};
 MATCH_FUNC(0x55A110)
-EJ_Engine55A110* EJ_Engine55A110::Init_55A110(EJ_World552* w, EJ_Ctx552* ctx)
+C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, EJ_Ctx552* ctx)
 {
 #ifndef MATCHED_NATIVE
     g_ej_741f9c = g_ej_62977c;
@@ -1970,7 +1963,7 @@ extern float g_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #define EJ_VER (*(float*)&g_ej_741f98)
 MATCH_FUNC(0x55A1D0)
-EJ_Engine55A110* EJ_Engine55A110::Load_55A1D0(int fd, EJ_World552* w, EJ_Ctx552* ctx)
+C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, EJ_Ctx552* ctx)
 {
 #ifndef MATCHED_NATIVE
     if (g_6611fc >= 10.82f) {
@@ -2032,7 +2025,7 @@ public:
     void Save_411AB0(int fd);
 };
 MATCH_FUNC(0x55A440)
-void EJ_Engine55A110::Free_55A440()
+void C_cluster_456360::Free_55A440()
 {
 #ifndef MATCHED_NATIVE
     EJ_Obj55A440* o = (EJ_Obj55A440*)g_ej_741f58;
@@ -2047,7 +2040,7 @@ void EJ_Engine55A110::Free_55A440()
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 extern int g_ej_740f58[512];
 MATCH_FUNC(0x55A460)
-int EJ_Engine55A110::Save_55A460(int fd)
+int C_cluster_456360::Save_55A460(int fd)
 {
 #ifndef MATCHED_NATIVE
     g_ej_741f98 = g_ej_629780;

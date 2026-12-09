@@ -89,7 +89,8 @@ public:
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16();
     virtual void SetState_5C(int s);   // +0x5C
-    int pad_04;
+    short type_04;                // +4
+    char pad_6[0x2];
     T6290C4Unit* unit_08;         // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[0x40 - 0x0d];
@@ -101,4 +102,6 @@ public:
     char Update_54ADE0();
     int Cancel_54AF10();
     C_vt6290C4* D_54ABC0(int flags);   // 0x54ABC0 scalar deleting dtor
+    void M_54AD00(int a1);
+    C_vt6290C4* Init_54ABE0(int a1, int a2, int a3);
 };

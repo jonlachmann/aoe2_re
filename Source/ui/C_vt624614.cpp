@@ -206,12 +206,8 @@ class T4D6810 {
 public:
     void Other_4D6810();
 };
-class S4D64A0 {
-public:
-    int M_4D64A0(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x4D64A0)
-int S4D64A0::M_4D64A0(int a1, int a2, int a3, int a4, int a5)
+int C_vt624614::M_4D64A0(int a1, int a2, int a3, int a4, int a5)
 {
     ((T4D6810*)this)->Other_4D6810();
     return 1;
@@ -225,6 +221,95 @@ struct T4D6730Dd {
     unsigned char field_3c;       // +0x3C
     unsigned char field_3d;       // +0x3D
 };
+
+// 0x4D64B0 — slot +0x4C idle: the credits picture cycle. State 1 waits 10 s,
+// then (on a palette display) fades out to black (state 2) or switches at
+// once (4); 2 and 5 step the fade; 4 shows the next of the three pictures and
+// fades it in (5) before returning to 1. Keeps the music looping and leaves
+// once the list has finished or +0xC20 is set.
+#include "ui/C_scr_cred.hpp"
+#include "game/PalEntry422FF0.hpp"
+#include "gfx/TDrawArea.hpp"
+#include "gfx/C_cluster_45DF20.hpp"
+class S4D6D40Area;
+extern void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, char fade_in,
+                                     PalEntry422FF0* src, int a5, int a6);
+extern int __cdecl FadeStep_4D6E50();
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
+                                                                          unsigned int n, void* out);
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4D64B0)
+int C_vt624614::Idle_4D64B0()
+{
+    if (!g_6645c4->field_200)
+        g_6645c4->Hook_421EC0();
+    if (field_7f8 == 1) {
+        if (field_7f0) {
+            if (timeGetTime() - field_7f0 >= 10000) {
+                T4D6730Dd* dd = (T4D6730Dd*)field_20->field_00;
+                if (dd->field_3d == 2 || dd->field_3c == 1) {
+                    field_7f8 = 2;
+                    rgb_bfc[0] = 0;
+                    rgb_bfc[1] = 0;
+                    rgb_bfc[2] = 0;
+                    if (!field_210)
+                        ((TDrawArea*)field_20)->CopyPalette_461C70(pal_7fc);
+                    else
+                        GetPaletteEntries((void*)field_210, 0, 0x100, pal_7fc);
+                    FadeStart_4D6D40((S4D6D40Area*)field_20, *(int*)rgb_bfc, 0.5f, 1, 0, 0xff, -1);
+                } else {
+                    field_7f8 = 4;
+                }
+            }
+        } else {
+            field_7f0 = timeGetTime();
+        }
+    } else if (field_7f8 == 2) {
+        if (FadeStep_4D6E50()) {
+            field_7f8 = 4;
+            field_7f4 = 0;
+            slot_08(1);
+            slot_21();
+            ((C_cluster_45DF20*)field_20->field_00)->Present_45EF10(0);
+        }
+    } else if (field_7f8 == 4) {
+        if (!field_7f4) {
+            field_7f4 = timeGetTime();
+        } else {
+            timeGetTime();
+            field_7f8 = 5;
+            if (++field_7ec > 3)
+                field_7ec = 1;
+            field_208 = field_c00[field_7ec - 1];
+            slot_08(1);
+            slot_21();
+            ((C_cluster_45DF20*)field_20->field_00)->Present_45EF10(0);
+            T4D6730Dd* dd = (T4D6730Dd*)field_20->field_00;
+            if (dd->field_3d == 2 || dd->field_3c == 1) {
+                FadeStart_4D6D40((S4D6D40Area*)field_20, *(int*)rgb_bfc, 0.5f, 2,
+                                 (PalEntry422FF0*)pal_7fc, 0xff, -1);
+            } else {
+                field_7f8 = 1;
+                field_7f0 = timeGetTime();
+            }
+        }
+    } else if (field_7f8 == 5) {
+        if (FadeStep_4D6E50()) {
+            field_7f8 = 1;
+            field_7f0 = timeGetTime();
+        }
+    }
+    C_cluster_520CE0* snd = g_6645c4->field_90;
+    if (snd && !snd->M_5217F0(field_c24))
+        snd->M_5215F0(field_c24);
+    if (!field_c20 && !((C_scr_cred*)field_7e4)->field_1a8)
+        return M_4A1160();
+    Exit_4D6810();
+    return 1;
+}
+#endif
+
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6730)
 void C_vt624614::Draw_4D6730()

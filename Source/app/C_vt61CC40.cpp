@@ -52,17 +52,6 @@ public:
 
 extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
-class Sc407300 {
-public:
-    char pad_00[0x40];
-    int field_40;                 // +0x40
-    int field_44;                 // +0x44
-    int field_48;                 // +0x48
-    int field_4c;                 // +0x4C
-    int field_50;                 // +0x50
-    int field_54;                 // +0x54
-    void M_407300(void* a1);
-};
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
@@ -289,7 +278,7 @@ void T_4066B0::GetAim_4066B0(float* x, float* y, float* z)
 }
 #endif
 MATCH_FUNC(0x407300)
-void Sc407300::M_407300(void* a1)
+void C_vt61CC40::M_407300(void* a1)
 {
     sub_4098D0(a1);
     sub_4BEBD0((int)a1, &this->field_40, 4);

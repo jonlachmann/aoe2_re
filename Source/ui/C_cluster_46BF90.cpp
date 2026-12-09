@@ -1,18 +1,10 @@
 #include "C_cluster_46BF90.hpp"
 
 
-class S472930 {
-public:
-    char pad_00[0xd0];
-    int field_d0;
-    char pad_d4[4];
-    int* field_d8;
-    void Save_472930();
-};
 extern int g_66d650;
 extern int g_66d654[];
 MATCH_FUNC(0x472930)
-void S472930::Save_472930()
+void C_cluster_46BF90::Save_472930()
 {
     if (*(int*)((char*)this + 0xd0) > 0) {
         memcpy(g_66d654, *(int**)((char*)this + 0xd8), *(int*)((char*)this + 0xd0) * 4);

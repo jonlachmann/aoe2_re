@@ -18,6 +18,23 @@ C_vt624E2C* C_vt624E2C::D_4EA710(int flags)
     return this;
 }
 
+// 0x4EA730 — reset the child panel pointers; no selection (-1).
+MATCH_FUNC(0x4EA730)
+void C_vt624E2C::Init_4EA730()
+{
+    sel_808 = -1;
+    f_7ec = 0;
+    f_7e4 = 0;
+    f_7e8 = 0;
+    f_7f0 = 0;
+    f_7f4 = 0;
+    f_7f8 = 0;
+    f_7fc = 0;
+    f_800 = 0;
+    f_804 = 0;
+    f_80c = 0;
+}
+
 
 // 0x4EA780 — dtor: release the child panels (0x4A2120), then the screen base
 // dtor 0x4B9B50 (address-suffixed dtor view, like 0x503E00).

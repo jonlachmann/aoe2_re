@@ -68,4 +68,6 @@ public:
     char M_4C94B0(S4C82Arg* a1);
     char M_4C96D0(S4C82Arg* a1);
     C_vt6239A8* D_4C5620(int flags);   // 0x4C5620 scalar deleting dtor (slot 0)
+    void Init_4C8204(int unused);
+    void Init_4C8222(int unused);
 };

@@ -66,6 +66,7 @@ public:
     void SetWorld_443D90(DiamMapGameWorld* world);
     void SetPlayer_4441C0(DiamMapPlayer* p);
     void SetRedraw_4441E0(int v);
+    void ReleaseArea_444210();
     int M_444260();
     void Draw_444370();
     void M_444540();

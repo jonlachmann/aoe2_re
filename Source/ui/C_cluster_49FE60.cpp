@@ -2,12 +2,9 @@
 // This TU also carries the 6-byte global function-pointer thunk at 0x5ED9D6
 // (no relation to the panel system). The target pointer lives in runtime data
 // at 0x61C0A8.
+#include "C_cluster_49FE60.hpp"
 #include "C_cluster_49F630.hpp"
 
-class T5ED9D6Thunk {
-public:
-    void M_5ED9D6();
-};
 
 extern void (*g_pfn_61c0a8)();
 extern int g_664528;
@@ -34,7 +31,7 @@ void C_cluster_49F630::M_49FE90()
 }
 
 MATCH_FUNC(0x5ED9D6)
-void T5ED9D6Thunk::M_5ED9D6()
+void C_cluster_49FE60::M_5ED9D6()
 {
     g_pfn_61c0a8();
 }

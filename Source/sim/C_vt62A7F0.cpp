@@ -1,5 +1,8 @@
 // C_vt62A7F0 — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
-#include "C_cluster_411D20.hpp"
+#include "C_vt62A7F0.hpp"
+#include "S62AExpert.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "ui/C_cluster_494560.hpp"
 
 #ifndef MATCHED_NATIVE
 struct T62A7F0Type { char pad_00[0x16]; short class_16; };   // +0x16 unit class
@@ -19,14 +22,131 @@ public:
     T62A7F0Type* type_08;         // +0x08
 };
 
-class C_vt62A7F0 : public C_cluster_411D20 {
+
+class C_vt62A7F0_588CF0 : public C_cluster_411D20 {
 public:
-    C_vt62A7F0(int a, int b);
+    C_vt62A7F0_588CF0(S62AUnit* a, int b);
     virtual void vslot_00();
-    int Accepts_589290(int a);
-    int Act_5892D0(int a);
-    int Base_416610(int a, int b);  // 0x416610
 };
+
+// 0x588CF0 — C_vt62A7F0 constructor: 39-entry type table, 1 s period; mode
+// 1 except for the 0x48F970 player and classes 0x36/0x33, types 0x117/0x21E.
+MATCH_FUNC(0x588CF0)
+C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(S62AUnit* a, int b) : C_cluster_411D20((int)a, b)
+{
+    count_164 = 0x27;
+    types_160 = new int[0x27];
+    if (types_160) {
+        types_160[0] = 0;
+        types_160[1] = 3;
+        types_160[2] = 4;
+        types_160[3] = 0x1a;
+        types_160[4] = 0x18;
+        types_160[5] = 6;
+        types_160[6] = 0x23;
+        types_160[7] = 0x19;
+        types_160[8] = 0x11;
+        types_160[9] = 0xc;
+        types_160[10] = 0x17;
+        types_160[11] = 0x24;
+        types_160[12] = 0x1c;
+        types_160[13] = 0x12;
+        types_160[14] = 0xd;
+        types_160[15] = 0x1b;
+        types_160[16] = 0x16;
+        types_160[17] = 0x14;
+        types_160[18] = 2;
+        types_160[19] = 0x15;
+        types_160[20] = 0x2c;
+        types_160[21] = 0x2e;
+        types_160[22] = 0x2b;
+        types_160[23] = 0x2d;
+        types_160[24] = 0x2f;
+        types_160[25] = 0x32;
+        types_160[26] = 0x33;
+        types_160[27] = 0x34;
+        types_160[28] = 0x35;
+        types_160[29] = 0x36;
+        types_160[30] = 0x37;
+        types_160[31] = 0x27;
+        types_160[32] = 0x38;
+        types_160[33] = 0x39;
+        types_160[34] = 0x13;
+        types_160[35] = 0x3b;
+        types_160[36] = 0x27;
+        types_160[37] = 0x31;
+        types_160[38] = 0x2a;
+    }
+    if (!a->owner_0c->F_48F970() && a->type_08->class_16 != 0x36 && a->type_08->class_16 != 0x33
+        && a->type_08->id_10 != 0x117 && a->type_08->id_10 != 0x21e)
+        f169 = 1;
+    else
+        f169 = 0;
+    period_13c = 0x3e8;
+    ResetTimer_416E60();
+}
+
+// 0x588FC0 — slot +0x4C: whether this AI may target o (cf. 0x587A20): not
+// classes 1/0x2A, o's player ranked, mode 3 never, modes 2/1 bound the
+// distance; then our player ranked, no flagged class-0x50 target, unit +0x48
+// >= 2, class 0x33 only for the 0x48F970 player, not mid action 0x7C/0x7D;
+// types 0x1A6/0x23/0x224 and classes 0x36/0x33 only hit a few classes.
+MATCH_FUNC(0x588FC0)
+int C_vt62A7F0::CanTarget_588FC0(S62AUnit* o)
+{
+    if (!o)
+        return 0;
+    short c = o->type_08->class_16;
+    if (c == 1 || c == 0x2a)
+        return 0;
+    if (!o->owner_0c->id_9c)
+        return 0;
+    if (mode_169 == 3)
+        return 0;
+    float d = o->Dist_52B510(hx_16c, hy_170, ((S62AUnit*)unit_04)->z_40);
+    float lim = ((S62AUnit*)unit_04)->Range_128() + 0.5f;
+    if (!o->owner_0c->id_9c)
+        lim += 1.5f;
+    if (mode_169 == 2 && order_28 != 0x2bd && d > lim)
+        return 0;
+    if (mode_169 == 1) {
+        if (order_28 == 0x2c7 && ((S62AUnit*)unit_04)->V_2C4() == 1) {
+            float dd = ((S62AUnit*)unit_04)->Dist_200(o->Pos_23C());
+            if (((S62AUnit*)unit_04)->Range_128() + 5.0f < dd)
+                return 0;
+        } else if (F_419810() == 1) {
+            float dd = (path_180)->Dist_4A71D0(o->Pos_23C());
+            if (((S62AUnit*)unit_04)->Range_128() + 5.0f < dd)
+                return 0;
+        } else if (((S62AUnit*)unit_04)->Range_128() + 5.0f < d)
+            return 0;
+    }
+    S62AUnit* u = (S62AUnit*)unit_04;
+    if (!u->owner_0c->id_9c)
+        return 0;
+    if (o->type_08->f04 == 0x50 && o->f21d)
+        return 0;
+    if (u->f48 < 2)
+        return 0;
+    if (u->type_08->class_16 == 0x33 && !u->owner_0c->F_48F970())
+        return 0;
+    T61CE24Action* a = ((S62AUnit*)unit_04)->actions_130->Cur_406170();
+    if (a && (a->type_04 == 0x7d || a->type_04 == 0x7c))
+        return 0;
+    int uid = ((S62AUnit*)unit_04)->type_08->id_10;
+    int oc = o->type_08->class_16;
+    if (uid == 0x1a6 || uid == 0x23 || uid == 0x224) {
+        if (oc == 3 || oc == 0x1b || oc == 0x27 || oc == 0x31 || oc == 0x34)
+            return 1;
+        return 0;
+    }
+    short uc = ((S62AUnit*)unit_04)->type_08->class_16;
+    if (uc != 0x36 && uc != 0x33)
+        return 1;
+    if (oc == 3 || oc == 0x1b || oc == 0x27 || oc == 0x31 || oc == 0x34 || oc == 0x36 || oc == 0x33)
+        return 1;
+    return 0;
+}
 
 // 0x589290 — 0 for kinds 3, 0x1B, 0x27, 0x31, 4, 0x15, 2 and 0x14, else 1.
 MATCH_FUNC(0x589290)
@@ -42,8 +162,68 @@ int C_vt62A7F0::Accepts_589290(int a)
 MATCH_FUNC(0x5892D0)
 int C_vt62A7F0::Act_5892D0(int a)
 {
-    if (!((T62A7F0Unit*)field_04)->Busy_D8() && ((T62A7F0Unit*)field_04)->type_08->class_16 != 0x36)
+    if (!((T62A7F0Unit*)unit_04)->Busy_D8() && ((T62A7F0Unit*)unit_04)->type_08->class_16 != 0x36)
         return Base_416610(a, -1);
     return 0;
+}
+
+extern "C" int __cdecl rand_5FCA45();
+
+// 0x589310 — slot 53 (notify). 0x1FE / 0x200 (0x200 only for the 0x48F970
+// player with range >= 1, an allowed task and a +0x16C5 roll) retarget
+// through 0x419B20 when the mode is 0x258 or the type is 0x1FE (3 / 2).
+// 0x1F4 for a class-0x33 unit of that player records the caller (0x209 + 4
+// with no count) and, when it is known, re-runs slots +0x54/+0xE4 (3). The
+// rest go to the base handler 0x417A40.
+MATCH_FUNC(0x589310)
+int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
+{
+    switch (n->type_8) {
+    case 0x1fe:
+    case 0x200:
+        if (n->type_8 == 0x200) {
+            if (!((S62AUnit*)unit_04)->owner_0c->F_48F970())
+                break;
+            if (((S62AUnit*)unit_04)->Range_128() < 1.0f)
+                break;
+            if (Get_412C10() == 3 || Get_412C10() == 0x1b || Get_412C10() == 0x27
+                || Get_412C10() == 0x31 || Get_412C10() == 4)
+                break;
+            if (((S62AUnit*)unit_04)->owner_0c->f16c5 > rand_5FCA45() * 100 / 0x7fff)
+                break;
+        }
+        if (field_30 == 0x258 || n->type_8 == 0x1fe) {
+            float r;
+            int f;
+            if (n->type_8 == 0x1fe) {
+                f = 1;
+                r = ((S62AUnit*)unit_04)->Range_12C();
+            } else {
+                f = 0;
+                r = ((S62AUnit*)unit_04)->Range_128();
+            }
+            int id = n->p1_c;
+            if (id == -1 || n->type_8 != 0x1fe)
+                id = target_34;
+            if (F_419B20(id, r, f) == 1)
+                return 3;
+        }
+        return 2;
+    case 0x1f4:
+        if (((S62AUnit*)unit_04)->type_08->class_16 != 0x33 || !((S62AUnit*)unit_04)->owner_0c->F_48F970())
+            break;
+        F_413580((S413Note*)n);
+        if (n->p2_10 <= 0) {
+            ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
+            F_419700(t);
+            return 4;
+        }
+        if (!Lookup_419790(n->caller_0))
+            return 2;
+        V_54(1);
+        V_E4(1);
+        return 3;
+    }
+    return Notify_417A40((struct S417A40Notify*)n, t);
 }
 #endif

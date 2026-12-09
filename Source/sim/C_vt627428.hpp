@@ -89,7 +89,8 @@ public:
     int field_1A8;                // +0x1A8
     char pad_1AC[0x1B4 - 0x1AC];
     char field_1B4;               // +0x1B4 (0x52F300)
-    char pad_1B5[0x1BC - 0x1B5];
+    char pad_1B5[0x1B8 - 0x1B5];
+    void* field_1B8;              // +0x1B8 action list (0x52E380)
     class T406170* field_1BC;     // +0x1BC
     int field_1C0;                // +0x1C0
     int field_1c4;                // +0x1C4 footprint blocked
@@ -126,15 +127,21 @@ public:
     int M_537090(int a1);
     void M_537290(float* acc, float v);
     void M_5372E0(float* acc, float v);
+    void M_52DA70();
     void M_52DB60();
+    void Vt_52E380();
+    int Neighbours_52F030(C_vt627428** out);
+    void Connect_52F210(int recurse);
     void M_52F300();
     short M_52F7A0();
     void M_531770();
+    char M_532B80(class T532C10Proto* p, float x, float y, float dx, float dy, float* ox, float* oy);
     char M_532C10(class T532C10Proto* p, float x, float y, float* ox, float* oy);
     bool M_5353E0();
     void M_535440(C_vt627428* o, int a2);
     void M_535480();
     bool Less_52AE20();
+    void Base_407FB0();
     void Base_408030();
     void Base_434BC0();
     void Base_435A50(C_vt627428* o, int a2);
@@ -238,4 +245,6 @@ public:
     int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
     void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
     C_vt627428* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
+    void M_52F020(int a1);
+    void M_532CC0(int a1);
 };

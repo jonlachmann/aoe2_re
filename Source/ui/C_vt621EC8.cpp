@@ -1,7 +1,7 @@
 // C_vt621EC8 — a doubly linked list of owned polymorphic objects (vtable
 // 0x621EC8): head +0x04, short count +0x08, iteration cursor +0x0C; nodes
 // {data, next, prev} from calloc. Init 0x499CA0 and Find 0x499E40 are
-// matched below on the S499CA0 / S499E40 views.
+// matched below on the C_vt621EC8 / S499E40 views.
 #include "Function.hpp"
 #include "C_vt621EC8.hpp"
 
@@ -20,22 +20,14 @@ struct TListNode {
 };
 
 
-class S499CA0 {
-public:
-    void* vtbl_0;
-    int field_4;
-    unsigned short field_8;
-    int field_c;
-    S499CA0* Init_499CA0();
-};
 
 MATCH_FUNC(0x499CA0)
-S499CA0* S499CA0::Init_499CA0()
+C_vt621EC8* C_vt621EC8::Init_499CA0()
 {
     vtbl_0 = (void*)0x621ec8;
-    field_4 = 0;
-    field_8 = 0;
-    field_c = 0;
+    (*(int*)&head_4) = 0;
+    (*(unsigned short*)&count_8) = 0;
+    (*(int*)&cur_C) = 0;
     return this;
 }
 

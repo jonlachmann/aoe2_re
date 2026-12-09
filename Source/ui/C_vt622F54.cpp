@@ -29,12 +29,8 @@ class Tc4A2370 {
 public:
     void Other_4A2370(int a1);
 };
-class Sc4B9B30 {
-public:
-    Sc4B9B30* Init_4B9B30(int a1);
-};
 MATCH_FUNC(0x4B9B30)
-Sc4B9B30* Sc4B9B30::Init_4B9B30(int a1)
+C_vt622F54* C_vt622F54::Init_4B9B30(int a1)
 {
     ((Tc4A2370*)this)->Other_4A2370(a1);
     *(void**)this = &g_vt_622F54;
@@ -47,12 +43,8 @@ class T4A2C00 {
 public:
     void Other_4A2C00();
 };
-class S4B9B50 {
-public:
-    void M_4B9B50();
-};
 MATCH_FUNC(0x4B9B50)
-void S4B9B50::M_4B9B50()
+void C_vt622F54::M_4B9B50()
 {
     *(void**)this = &g_vt_622F54;
     ((T4A2C00*)this)->Other_4A2C00();
@@ -61,12 +53,8 @@ void S4B9B50::M_4B9B50()
 // 0x4B9B60 — ten-argument thiscall forwarder to 0x4A23E0 on the same object
 // (ecx is never touched), returns the nonzero flag. The callee is the
 // C_vt622060 info-script setup (C_vt621F6C.cpp).
-class S4B9B60 {
-public:
-    int M_4B9B60(int a1, int a2, int a3, int a4);
-};
 MATCH_FUNC(0x4B9B60)
-int S4B9B60::M_4B9B60(int a1, int a2, int a3, int a4)
+int C_vt622F54::M_4B9B60(int a1, int a2, int a3, int a4)
 {
     return ((C_vt622060*)this)->M_4A23E0(a1, 0, (char*)a2, a3, 1, 0, 0, 0, 0, a4) != 0;
 }
@@ -85,12 +73,8 @@ class T4A1440 {
 public:
     void Other_4A1440();
 };
-class S4B9BA0 {
-public:
-    int M_4B9BA0();
-};
 MATCH_FUNC(0x4B9BA0)
-int S4B9BA0::M_4B9BA0()
+int C_vt622F54::M_4B9BA0()
 {
     ((T4A1440*)this)->Other_4A1440();
     return 0;

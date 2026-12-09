@@ -2,6 +2,20 @@
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
 #include "sim/C_vt62C1E0.hpp"         // g_6645c4
 
+extern void __cdecl sub_5F90B0(void* p);
+class Td44b470 {
+public:
+    void Other_44b470();
+};
+MATCH_FUNC(0x44B3E0)
+C_vt61F268* C_vt61F268::D_44B3E0(int flags)
+{
+    ((Td44b470*)this)->Other_44b470();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 #ifndef MATCHED_NATIVE
 // 0x44B400 — constructor: screen base 0x4B0F30("Help Dialog"), vtable
 // 0x61F268, then the setup 0x44B500(a1..a6).

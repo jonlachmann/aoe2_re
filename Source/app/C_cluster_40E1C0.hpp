@@ -25,7 +25,10 @@ struct C_cluster_40E1C0_Result {
 
 class C_cluster_40E1C0 {
 public:
-    char pad_00[0xE];
+    char pad_0[0x6];
+    short count_6;   // +0x6
+    char** items_8;   // +0x8
+    char pad_c[0x2];
     short nops_0e;                // +0x0E operator count
     C_cluster_40F0C0_Op* ops_10;  // +0x10
     char pad_14[0x1C - 0x14];
@@ -45,6 +48,7 @@ public:
     int Disable_40E620(int idx);  // 0x40E620
     int Enable_40E680(int idx);   // 0x40E680
     int M_40E2A0();
+    char* M_40E270(int index);
 };
 
 // 0x40E600 view (body in app/C_cluster_40E1C0.cpp; also called from sim/C_global_7409EC.cpp).

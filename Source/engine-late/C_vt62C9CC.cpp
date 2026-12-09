@@ -30,9 +30,15 @@ public:
 class T5C8FF0Obj29C {                                                                               // 0x591BC0
 public:
     T5C8FF0Obj29C(int fd, int a2);
+    T5C8FF0Obj29C(T5C8FF0Obj29C* src, T5C8FF0Obj29C* a2);   // 0x591C10 copy
     ~T5C8FF0Obj29C();             // 0x592960
     void Save_593590(int fd);
-    char pad_00[0x2c];
+    int Setup_593D50(int player); // 0x593D50
+    void M_5945E0();
+    void M_594060();
+    char pad_00[0x24];
+    int player_24;                // +0x24
+    char pad_28[4];
 };
 class T5CA7E0Obj2A0 { public: ~T5CA7E0Obj2A0(); char pad_00[0x10]; };                              // dtor 0x499CC0
 class TGaiaPlayer {                                                                                 // 0x5A4350
@@ -819,21 +825,33 @@ public:
     float y_3c;                 // +0x3C
 };
 struct T5C9E10Tile {            // 0x1C bytes (map tile)
-    char pad_00[0xd];
+    char pad_00[5];
+    unsigned char terrain_05;   // +0x05
+    unsigned char elev_06;      // +0x06
+    char pad_07[0xd - 7];
     unsigned char count_0d;     // +0x0D
     char pad_0e[6];
     T5C9E10Obj** items_14;      // +0x14
     char pad_18[4];
 };
+struct T5C9E10Terrain {         // 0x1A0 bytes, map +0x8C
+    unsigned char used_00;
+    char pad_01;
+    char name_02[13];
+    char pad_0f[0x1a0 - 0xf];
+};
 struct T5C9E10Map {
     char pad_00[8];
     int width;                  // +0x08
     int height;                 // +0x0C
-    char pad_10[0x8e8c - 0x10];
+    char pad_10[0x8c - 0x10];
+    T5C9E10Terrain terrains_8c[32]; // +0x8C
+    char pad_348c[0x8e8c - 0x348c];
     T5C9E10Tile** rows;         // +0x8E8C
     void RemoveAt_482670(T5C9E10Tile* t, int i);
 };
-struct T5C9E10Player { char pad_00[0x74]; T5C9E10Type** types_74; };
+struct T5CF1F0List { char pad_00[4]; T5C9E10Obj** items_04; int count_08; };
+struct T5C9E10Player { char pad_00[0x74]; T5C9E10Type** types_74; T5CF1F0List* list_78; T5CF1F0List* list_7c; };
 MATCH_FUNC(0x5C9E10)
 void C_TribeWorld::ClearFootprint_5C9E10(short player, short type, float x, float y, char force)
 {
@@ -1283,6 +1301,143 @@ char C_TribeWorld::Update_5CE600()
     return game_state_29;
 }
 
+// 0x5CE280 / 0x5CE3F0 — step a kind's rate (kinds 1, 0, 2, 56) up / down:
+// the first step resets it to its default, later ones add/subtract the
+// 0x5CE560 step clamped to +0x220 (max) / +0x21C (min); notify 0x80 on change.
+// Both WIP: scratch-register rotation from the 0x5CE560 call on (orig &d in
+// ecx, &a in edx; ours swapped); tried local order/scope, a named count, permute.py.
+extern float g_62c9a0, g_62c9a4, g_62c9a8, g_62c9ac, g_62c9b0;
+extern float g_61d990, g_61d9a0, g_61c5a8, g_61c584;
+WIP_FUNC(0x5CE280)
+void C_TribeWorld::RateUp_5CE280(unsigned char kind)
+{
+    float base;
+    int* cnt;
+    float* acc;
+    float* val;
+    switch (kind) {
+    case 1:
+        base = g_62c9bc;
+        cnt = &field_238[0];
+        acc = (float*)&field_238[1];
+        val = &rate_218[4];
+        break;
+    case 0:
+        base = g_62c9c0;
+        cnt = &field_238[4];
+        acc = (float*)&field_238[5];
+        val = &rate_218[5];
+        break;
+    case 2:
+        base = g_62c9c4;
+        cnt = &field_238[2];
+        acc = (float*)&field_238[3];
+        val = &rate_218[6];
+        break;
+    case 56:
+        base = g_62c9c8;
+        cnt = &field_238[6];
+        acc = (float*)&field_238[7];
+        val = &rate_218[7];
+        break;
+    default:
+        return;
+    }
+    float old = *val;
+    if (++*cnt == 0) {
+        *acc = 0.0f;
+        *val = base;
+        if (*val == old)
+            return;
+    } else {
+        float d;
+        float a;
+        Step_5CE560(*cnt, *acc, &a, &d);
+        *val = d + *val;
+        *acc = a;
+        if (*val > rate_218[2])
+            *val = rate_218[2];
+        if (*val == old)
+            return;
+    }
+    g_6645c4->Notify_40(0x80, kind, 0, 0, 0);
+}
+
+WIP_FUNC(0x5CE3F0)
+void C_TribeWorld::RateDown_5CE3F0(unsigned char kind)
+{
+    float base;
+    int* cnt;
+    float* acc;
+    float* val;
+    switch (kind) {
+    case 1:
+        base = g_62c9bc;
+        cnt = &field_238[0];
+        acc = (float*)&field_238[1];
+        val = &rate_218[4];
+        break;
+    case 0:
+        base = g_62c9c0;
+        cnt = &field_238[4];
+        acc = (float*)&field_238[5];
+        val = &rate_218[5];
+        break;
+    case 2:
+        base = g_62c9c4;
+        cnt = &field_238[2];
+        acc = (float*)&field_238[3];
+        val = &rate_218[6];
+        break;
+    case 56:
+        base = g_62c9c8;
+        cnt = &field_238[6];
+        acc = (float*)&field_238[7];
+        val = &rate_218[7];
+        break;
+    default:
+        return;
+    }
+    float old = *val;
+    if (--*cnt == 0) {
+        *acc = 0.0f;
+        *val = base;
+        if (*val == old)
+            return;
+    } else {
+        float d;
+        float a;
+        Step_5CE560(*cnt, *acc, &a, &d);
+        *val = *val - d;
+        *acc = a;
+        if (*val < rate_218[1])
+            *val = rate_218[1];
+        if (*val == old)
+            return;
+    }
+    g_6645c4->Notify_40(0x80, kind, 0, 0, 0);
+}
+
+// 0x5CE560 — rate step for an accumulated time t: 0.03 * 100 per step,
+// returns the new accumulator and the step rounded to 1/100.
+MATCH_FUNC(0x5CE560)
+int C_TribeWorld::Step_5CE560(int n, float t, float* t_out, float* step_out)
+{
+    float k;
+    if (g_62c9a0 * g_61d990 > t)
+        k = g_62c9a8;
+    else if ((g_62c9a4 + g_62c9a0) * g_61d990 > t)
+        k = g_62c9ac;
+    else
+        k = g_62c9b0;
+    float nt = k * g_61d990 + t;
+    *t_out = nt;
+    float d = nt - t;
+    if (d < g_61c584)
+        d *= g_61c5a8;
+    *step_out = (int)d * g_61d9a0;
+    return 1;
+}
 
 MATCH_FUNC(0x5CE640)
 int C_TribeWorld::GetLimit_5CE640(unsigned char kind)
@@ -1317,6 +1472,30 @@ int C_TribeWorld::HasEntry_5CE6E0(int player, int index, unsigned char a, unsign
             return 1;
     }
     return 0;
+}
+#endif
+
+// 0x5CEC20 — build "<ai dir><name>.per" into `out` and remember `name` in
+// the AI script name list (0x7715E0, count 0x7715E4, capacity 0x7715E8).
+extern char** g_7715e0;
+extern int g_7715e4;
+extern int g_7715e8;
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
+extern void* __cdecl sub_5F8FF0(int n, int size);
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5CEC20)
+char* __cdecl AiPath_5CEC20(char* out, char* name)
+{
+    sprintf_5FCE14(out, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, name);
+    for (int i = 0; i < g_7715e4; i++)
+        if (strcmp(g_7715e0[i], name) == 0)
+            return out;
+    if (g_7715e4 < g_7715e8) {
+        g_7715e0[g_7715e4] = (char*)sub_5F8FF0(0x105, 1);
+        strcpy(g_7715e0[g_7715e4], name);
+        g_7715e4++;
+    }
+    return out;
 }
 #endif
 
@@ -1424,6 +1603,96 @@ done:
 #endif
 }
 
+// 0x5CF1F0 — write C:\<name up to '.'>.exp: map size, version 0x20, the
+// 32 terrain names, the tile terrain and elevation bytes, then gaia's class
+// 15 objects (count, y/x pairs) from its two object lists.
+// Only diff: after the last tile fwrite the original keeps players_4c in ecx
+// (ours edx; rotation) for the class-15 count loops. permute.py: no gain.
+extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
+extern char* __cdecl strtok_5FE735(char* s, const char* delim);
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x5CF1F0)
+void C_TribeWorld::SaveExplore_5CF1F0(char* name)
+{
+    int ver;
+    int count;
+    char e;
+    char path[0x104];
+    char buf[0x104];
+    if (!name)
+        return;
+    T5C9E10Map* map = (T5C9E10Map*)map_34;
+    if (!map || map->height <= 0 || map->width <= 0)
+        return;
+    strncpy_5FCB40(buf, name, 0x103);
+    char* tok = strtok_5FE735(buf, ".");
+    strcpy(path, "C:\\");
+    strcat(path, tok);
+    strcat(path, ".exp");
+    void* f = fopen_5FCE01(path, "wb");
+    if (!f)
+        return;
+    fwrite_5FFC19(&((T5C9E10Map*)map_34)->height, 4, 1, f);
+    fwrite_5FFC19(&((T5C9E10Map*)map_34)->width, 4, 1, f);
+    ver = 0x20;
+    fwrite_5FFC19(&ver, 4, 1, f);
+    int i;
+    for (i = 0; i < 32; i++) {
+        char c;
+        if (!((T5C9E10Map*)map_34)->terrains_8c[i].used_00) {
+            c = 0;
+            fwrite_5FFC19(&c, 1, 1, f);
+        } else {
+            c = 1;
+            fwrite_5FFC19(&c, 1, 1, f);
+            fwrite_5FFC19(((T5C9E10Map*)map_34)->terrains_8c[i].name_02, 1, 0xd, f);
+        }
+    }
+    int y, x;
+    for (y = 0; y < ((T5C9E10Map*)map_34)->height; y++)
+        for (x = 0; x < ((T5C9E10Map*)map_34)->width; x++) {
+            char c = ((T5C9E10Map*)map_34)->rows[y][x].terrain_05;
+            fwrite_5FFC19(&c, 1, 1, f);
+        }
+    for (y = 0; y < ((T5C9E10Map*)map_34)->height; y++) {
+        for (x = 0; x < ((T5C9E10Map*)map_34)->width; x++) {
+            e = ((T5C9E10Map*)map_34)->rows[y][x].elev_06;
+            fwrite_5FFC19(&e, 1, 1, f);
+        }
+        fwrite_5FFC19(&e, 1, 1, f);
+    }
+    for (x = 0; x < ((T5C9E10Map*)map_34)->width; x++) {
+        e = ((T5C9E10Map*)map_34)->rows[((T5C9E10Map*)map_34)->height - 1][x].elev_06;
+        fwrite_5FFC19(&e, 1, 1, f);
+    }
+    fwrite_5FFC19(&e, 1, 1, f);
+    T5C9E10Player** pl = (T5C9E10Player**)players_4c;
+    count = 0;
+    T5C9E10Obj** o = pl[0]->list_78->items_04;
+    for (i = pl[0]->list_78->count_08; i > 0; i--, o++)
+        if ((*o)->type_08->cls_16 == 15)
+            count++;
+    o = pl[0]->list_7c->items_04;
+    for (i = pl[0]->list_7c->count_08; i > 0; i--, o++)
+        if ((*o)->type_08->cls_16 == 15)
+            count++;
+    fwrite_5FFC19(&count, 4, 1, f);
+    o = ((T5C9E10Player**)players_4c)[0]->list_78->items_04;
+    for (i = ((T5C9E10Player**)players_4c)[0]->list_78->count_08; i > 0; i--, o++)
+        if ((*o)->type_08->cls_16 == 15) {
+            fwrite_5FFC19(&(*o)->y_3c, 4, 1, f);
+            fwrite_5FFC19(&(*o)->x_38, 4, 1, f);
+        }
+    o = ((T5C9E10Player**)players_4c)[0]->list_7c->items_04;
+    for (i = ((T5C9E10Player**)players_4c)[0]->list_7c->count_08; i > 0; i--, o++)
+        if ((*o)->type_08->cls_16 == 15) {
+            fwrite_5FFC19(&(*o)->y_3c, 4, 1, f);
+            fwrite_5FFC19(&(*o)->x_38, 4, 1, f);
+        }
+    fclose_5FCD00(f);
+}
+#endif
+
 // 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
 // game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
 class T4DB790 { public: void M_4DB790(int a, int b); };
@@ -1440,6 +1709,30 @@ void C_TribeWorld::Timeout_5CF5D0()
         p->M_4DB790(0, 0);
         g_6645c4->M_41F8A0();
     }
+}
+
+// 0x5CF620 — copy of the +0x29C object for player `id` (1..+0x50), set up
+// for that player (0x593D50 == 1), then 0x5945E0 / 0x594060; else 0.
+MATCH_FUNC(0x5CF620)
+T5C8FF0Obj29C* C_TribeWorld::Copy29C_5CF620(int id)
+{
+#ifndef MATCHED_NATIVE
+    if (obj_29c) {
+        for (int i = 1; i < entry_count_50; i++) {
+            if (i == id) {
+                T5C8FF0Obj29C* p = new T5C8FF0Obj29C(obj_29c, obj_29c);
+                p->player_24 = id;
+                if (p && p->Setup_593D50(id) == 1) {
+                    p->M_5945E0();
+                    p->M_594060();
+                    return p;
+                }
+                return 0;
+            }
+        }
+    }
+#endif
+    return 0;
 }
 
 // 0x5CF6E0 — score total of player `id`: the +0x84 score object's 0x1F and
@@ -1465,6 +1758,87 @@ int C_TribeWorld::Score_5CF6E0(short id)
     int a = p->score_84->Best_5D1F20(0x1f);
     p->score_84->Best_5D1F20(1);
     return p->score_84->Best_5D1F20(0x50) + a;
+}
+
+// 0x5CF750 — is player `id` the sole leader of its team (team > 1): no
+// team-mate scores higher, and none with a lower id ties.
+MATCH_FUNC(0x5CF750)
+int C_TribeWorld::TeamLeader_5CF750(short id)
+{
+    int unique = 1;
+    if (id <= 0 || id >= player_count_48 || !players_4c[id])
+        return 0;
+    short team = (short)((C_vt62C9CC*)this)->Get_5CF980(id);
+    if (team <= 1)
+        return 0;
+    int score = Score_5CF6E0(id);
+    int best = score;
+    if (score <= 0)
+        return 0;
+    for (short i = 1; i < player_count_48; i++) {
+        if ((short)((C_vt62C9CC*)this)->Get_5CF980(i) == team) {
+            int t = Score_5CF6E0(i);
+            if (t >= best) {
+                best = t;
+                if (i < id)
+                    unique = 0;
+            }
+        }
+    }
+    if (best == score && unique == 1)
+        return 1;
+    return 0;
+}
+
+// 0x5CF810 — outside scenario games (0x421D60 != 1): reset every player's
+// team byte to 1, then give each unteamed valid player and its mutually
+// allied unteamed partners the next team 2..5 (wrapping to 1).
+// local view kept: the player's 0x4AD440/0x4AD430 live on separate views
+// (ui/S4ACC60, S4AGetBulk), not on a player class header.
+class T5CF810Player { public: char Ally_4AD440(int id); unsigned char Valid_4AD430(); };
+MATCH_FUNC(0x5CF810)
+void C_TribeWorld::AutoTeams_5CF810()
+{
+    if (g_6645c4->GetCA_421D60() == 1)
+        return;
+    int n = player_count_48;
+    int i;
+    for (i = 1; i < n; i++)
+        ((C_vt62C9CC*)this)->Set_5CF950(i, 1);
+    int team = 2;
+    for (int p = 1; p < n; p++) {
+        T5CF810Player* a = (T5CF810Player*)players_4c[p];
+        if (!a)
+            continue;
+        if (((C_vt62C9CC*)this)->Get_5CF980(p) > 1)
+            continue;
+        if (team == 1)
+            continue;
+        int cnt = 0;
+        for (i = 1; i < n; i++) {
+            T5CF810Player* b = (T5CF810Player*)players_4c[i];
+            if (!b || p == i)
+                continue;
+            if (((C_vt62C9CC*)this)->Get_5CF980(i) > 1)
+                continue;
+            if (a->Ally_4AD440(i))
+                continue;
+            if (b->Ally_4AD440(p))
+                continue;
+            if (a->Valid_4AD430() != 1)
+                continue;
+            if (b->Valid_4AD430() != 1)
+                continue;
+            cnt++;
+            ((C_vt62C9CC*)this)->Set_5CF950(i, team);
+        }
+        if (cnt > 0) {
+            ((C_vt62C9CC*)this)->Set_5CF950(p, team);
+            team++;
+            if (team > 5)
+                team = 1;
+        }
+    }
 }
 
 // ---- 0x5CF950/0x5CF980: per-player byte table at +0x28A (formerly sim/free_sim.cpp).
@@ -1511,12 +1885,6 @@ class T47D8B0 {
 public:
     void Other_47D8B0(int a1, int a2);
 };
-class S5E7CB0 {
-public:
-    char pad_00[0x34];
-    T47D8B0* field_34;            // +0x34
-    void M_5E7CB0(int a1);
-};
 
 MATCH_FUNC(0x5E3100)
 void Tc5E3100::Other_5E3100(int v)
@@ -1532,9 +1900,9 @@ void Tc5E3120::Other_5E3120(int v)
         ((T47C200*)field_34)->Other_47C200(v);
 }
 MATCH_FUNC(0x5E7CB0)
-void S5E7CB0::M_5E7CB0(int a1)
+void C_vt62D238::M_5E7CB0(int a1)
 {
-    this->field_34->Other_47D8B0(a1, 0);
+    (*(T47D8B0 **)&this->map_34)->Other_47D8B0(a1, 0);
 }
 
 MATCH_FUNC(0x5E68D0)

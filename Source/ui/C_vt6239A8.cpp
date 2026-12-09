@@ -410,6 +410,65 @@ char RmsParser_4C7900::sub_4C7190(int tok, int* out)
 }
 #pragma function(memset)
 
+// 0x4C7220 — read a possibly quoted string argument: tokens are joined with
+// spaces until the closing quote; an unquoted first token is copied as is.
+// Remaining diff: block order only — the original places the two return-0
+// blocks (call failed / label hit) after the final strcpy+return-1 block; ours
+// puts them first. Tried goto-fail at the end, strcpy after the loop, arm swaps.
+WIP_FUNC(0x4C7220)
+char RmsParser_4C7900::sub_4C7220(int tok, char* out)
+{
+    char buf[100] = "";
+    int count = 0;
+    char more = 1;
+    while (1) {
+        if (!sub_4C70C0(tok, buf))
+            return 0;
+        if (!count) {
+            RmsCmd_4C7900* c = sub_4C7870(buf);
+            if (c && !c->kind_64) {
+                label_28858 = c;
+                return 0;
+            }
+        }
+        int len = strlen(buf);
+        int start = 0;
+        char closed = 0;
+        for (int i = 0; i < len; i++) {
+            if (buf[i] == '"') {
+                if (start) {
+                    buf[i] = 0;
+                    closed = 1;
+                    break;
+                }
+                start = i + 1;
+            }
+        }
+        if (start) {
+            if (!count) {
+                strcpy(out, buf + start);
+            } else {
+                buf[start - 1] = 0;
+                strcat(out, " ");
+                strcat(out, buf);
+                more = 0;
+            }
+            count++;
+            if (closed)
+                return 1;
+        } else if (count) {
+            strcat(out, " ");
+            strcat(out, buf);
+        } else {
+            strcpy(out, buf);
+            return 1;
+        }
+        if (more)
+            continue;
+        return 1;
+    }
+}
+
 MATCH_FUNC(0x4C7420)
 char RmsParser_4C7900::sub_4C7420(int tok, char* out)
 {
@@ -878,25 +937,17 @@ void RmsParser_4C7900::sub_4CC4F0(RmsCmd_4C7900* c)
 // They are not independent starts; these markers are retained only to keep the
 // historical suite count after clearing the staging file.
 
-class S4C8204 {
-public:
-    void Init_4C8204(int unused);
-};
 
 MATCH_FUNC(0x4C8204)
-void S4C8204::Init_4C8204(int unused)
+void C_vt6239A8::Init_4C8204(int unused)
 {
     *(int*)((char*)this + 0x2f44c) = -1;
     *(unsigned char*)((char*)this + 0x2884e) = 1;
 }
 
-class S4C8222 {
-public:
-    void Init_4C8222(int unused);
-};
 
 MATCH_FUNC(0x4C8222)
-void S4C8222::Init_4C8222(int unused)
+void C_vt6239A8::Init_4C8222(int unused)
 {
     *(int*)((char*)this + 0x2f64c) = -1;
     *(unsigned char*)((char*)this + 0x2884d) = 1;

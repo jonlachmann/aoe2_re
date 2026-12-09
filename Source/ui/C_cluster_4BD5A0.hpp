@@ -17,4 +17,5 @@ public:
     N4BD5B0* list_F8;             // +0xF8
 
     int M_4BD5B0(int idx);
+    int M_4BD560(int a1);
 };

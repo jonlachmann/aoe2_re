@@ -74,6 +74,8 @@ public:
     void Notify(int a, int b, int c, int d) { Notify_170(id_04, id_04, a, b, c, d); }
 };
 
+struct E407A00;   // TU-local view in app/C_vt61CD2C.cpp
+struct M407A00;   // TU-local view in app/C_vt61CD2C.cpp
 class C_vt61CD2C {
 public:
     virtual void V_000(); virtual void V_004(); virtual void V_008(); virtual void V_00C(); virtual void V_010(); virtual void V_014();
@@ -83,7 +85,8 @@ public:
     char Update_407650();
     int M_4079B0();               // body: C_vt61CE24::M_4079B0 (same object)
 
-    char pad_04[4];
+    short type_04;                // +4
+    char pad_6[0x2];
     T407650Unit* unit_08;        // +0x08
     unsigned char state_0c;      // +0x0c
     char pad_0d[3];
@@ -99,4 +102,6 @@ public:
     char pad_3e[2];
     float range_40;              // +0x40
     C_vt61CD2C* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
+    C_vt61CD2C* Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Remap_407A00(M407A00* m, E407A00* from, E407A00* to);
 };

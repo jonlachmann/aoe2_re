@@ -7,7 +7,23 @@
 
 struct S47A080Obj;
 struct S47A080Player;
-struct S4778C0Arg;
+class C_vt621110;
+// World argument of the master-object make slots (+0x1C, 0x4742C0..0x4778C0):
+// its +0x8C object pool hands out recycled objects by type (0x5EA880).
+class T5EA880 {
+public:
+    void* M_5EA880(char type);
+};
+struct S4778C0Arg {
+    char pad_00[0x8c];
+    T5EA880* field_8c;            // +0x8C
+};
+// A recycled object: slot +0x04 re-initialises it.
+class T4778C0Ret {
+public:
+    virtual void v00();
+    virtual void V_4(void* owner, S4778C0Arg* arg, int a2, int a3, int a4); // +0x04
+};
 struct S47ADB0Arg;
 struct S47A930Arg;
 class C_cluster_51FB60;
@@ -97,4 +113,5 @@ public:
                                char use_alt_radius, char ignore_height, char check_objects,
                                S47A080Obj* skip, int unused11);
     C_vt621110* D_4772D0(int flags);   // 0x4772D0 scalar deleting dtor (slot 0)
+    void M_4778B0();
 };

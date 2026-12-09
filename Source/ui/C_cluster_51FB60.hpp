@@ -31,6 +31,9 @@ public:
     short field_0c;               // +0x0C
 
     C_cluster_51FB60* Init_51FB60(int fd, int a2);
+    void Free_51FCB0();
+    void Save_51FD20(int fd);
+    void Reload_51FDD0(int a2);
     void Release_51FEB0(unsigned long now);
     void Play_51FF10(int mode, int pan, int volume, short civ, short player);
     TSoundItem51F* Pick_520030();

@@ -75,6 +75,7 @@ public:
     C_vt61DDB0* Init_41A420(int v);   // 0x41A420 ctor
     void Dtor_41A460();
     void Load_41A480(int fd, int a2);
+    char Load_41A4E0(int fd, unsigned char flag, int a2);   // slot +0x30
     void Save_41A630(int fd);
     void Clear_41A690();
     N41AAC0* Rebuild_41A6F0();
@@ -96,4 +97,5 @@ public:
     unsigned char Min_41ABD0();
     char M_41AC30(int id);
     C_vt61DDB0* D_41A440(int flags);   // 0x41A440 scalar deleting dtor
+    void M_41A740(int a1);
 };

@@ -108,6 +108,31 @@ int S538660::Get_5397A0(char raw, int i, float* x, float* y)
     return 1;
 }
 
+// 0x5397F0 — when points exist, push a new site node (id = point count,
+// stamped with the world time) on the list; kind 11 nodes then trim the list.
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+MATCH_FUNC(0x5397F0)
+void S538660::M_5397F0(char mode, int a2, float a3, unsigned char a4)
+{
+#ifndef MATCHED_NATIVE
+    if (count_10 > 0) {
+        S539870Node* n = (S539870Node*)sub_5F8FF0(1, 0x1c);
+        n->field_18 = (S539870Node*)f04;
+        n->id_04 = count_10;
+        int t = g_6645c4->field_41c->world_time_10;
+        n->f0c = a2;
+        n->f10 = a3;
+        n->time_08 = t;
+        n->key_0 = mode;
+        n->f14 = (float)a4;
+        f04 = (int)n;
+        if (mode == 11)
+            Trim_539980(n);
+    }
+#endif
+}
+
 MATCH_FUNC(0x539870)
 S539870Node* S539870::Find_539870(unsigned char key)
 {
@@ -154,5 +179,89 @@ char S5398D0::Find_5398D0(int a2, int* a3)
         }
     }
     *a3 = 0;
+    return 0;
+}
+
+// 0x539910 — 1-based position of the first site node with this id and the
+// number of such nodes; -1/-1 and 0 when there is none.
+MATCH_FUNC(0x539910)
+char S538660::Count_539910(int id, int* first, char* count)
+{
+    int cnt = 0;
+    int found = 0;
+    int seen = 0;
+    int idx = 1;
+    S539870Node* n = (S539870Node*)f04;
+    while (n) {
+        if (n->id_04 == id) {
+            found = 1;
+            cnt++;
+            if (seen != 1) {
+                seen = 1;
+                *first = idx;
+            }
+        }
+        n = n->field_18;
+        idx++;
+    }
+    if (found == 1) {
+        *count = (char)cnt;
+        return 1;
+    }
+    *first = -1;
+    *count = -1;
+    return 0;
+}
+
+// WIP: scheduling only: original tests p (edx) after the bestD store, ours
+// tests prev (esi) before it. Tried: for/while forms, init orders, permute (7).
+// 0x539980 — new kind-11 node n (list head): with more than three kind-11
+// nodes, drop the one among the first three whose +0x10 is furthest below
+// n's; if none is below, drop n itself.
+WIP_FUNC(0x539980)
+char S538660::Trim_539980(S539870Node* n)
+{
+#ifndef MATCHED_NATIVE
+    char found = 0;
+    int cnt = 0;
+    S539870Node* best = 0;
+    S539870Node* p;
+    for (p = (S539870Node*)f04; p; p = p->field_18)
+        if (p->key_0 == 11)
+            cnt++;
+    n->f14 = 1.0f;
+    if (cnt <= 3)
+        return 1;
+    S539870Node* prev = (S539870Node*)f04;
+    int k = 0;
+    p = prev;
+    float bestD = (float)k;
+    S539870Node* bestPrev = p;
+    while (p) {
+        if (k >= 3)
+            break;
+        if (p->key_0 == 11) {
+            k++;
+            if (p->f10 < n->f10) {
+                float d = n->f10 - p->f10;
+                if (d > bestD) {
+                    bestD = d;
+                    best = p;
+                    bestPrev = prev;
+                    found = 1;
+                }
+            }
+        }
+        prev = p;
+        p = p->field_18;
+    }
+    if (found == 1) {
+        bestPrev->field_18 = best->field_18;
+        sub_5F90B0(best);
+        return 1;
+    }
+    f04 = (int)n->field_18;
+    sub_5F90B0(n);
+#endif
     return 0;
 }

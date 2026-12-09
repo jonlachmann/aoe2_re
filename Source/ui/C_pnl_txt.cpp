@@ -207,15 +207,8 @@ struct VT4BBAA0 {
     char pad_00[0x20];
     void (__stdcall *slot_20)(int a1);
 };
-class S4BBAA0 {
-public:
-    char pad_00[0x140];
-    int field_140;                // +0x140
-    int field_144;                // +0x144
-    void M_4BBAA0(int a1, int a2);
-};
 MATCH_FUNC(0x4BBAA0)
-void S4BBAA0::M_4BBAA0(int a1, int a2)
+void C_pnl_txt::M_4BBAA0(int a1, int a2)
 {
     this->field_140 = a1;
     this->field_144 = a2;

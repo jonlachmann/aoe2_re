@@ -1,6 +1,7 @@
 // C_vt62D080 — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
 #include "Function.hpp"
+#include "C_vt62D080.hpp"
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
@@ -174,34 +175,8 @@ int E5DF_View::Update_5DF020()
 // as 0x29 entries of 0x14 bytes. Placed after 0x5DF040 on purpose (see above).
 extern void __cdecl free_5F90B0(void* p);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
-class S5DEF00 {
-public:
-    int vtbl_00;                  // +0x00
-    char pad_04[0xc4 - 4];
-    int field_c4;                 // +0xC4
-    char pad_c8[0x36c - 0xc8];
-    void* table_36c;              // +0x36C
-    char pad_370[4];
-    int table_n_374;              // +0x374
-    char pad_378[0x8b0 - 0x378];
-    int field_8b0;                // +0x8B0
-    int field_8b4;                // +0x8B4
-    int field_8b8;                // +0x8B8
-    int field_8bc;                // +0x8BC
-    int field_8c0;                // +0x8C0
-    int field_8c4;                // +0x8C4
-    int field_8c8;                // +0x8C8
-    int field_8cc;                // +0x8CC
-    int field_8d0[10];            // +0x8D0
-    int field_8f8[10];            // +0x8F8
-    int field_920;                // +0x920
-    void Init_5D1F50();
-    S5DEF00* Init_5DEF00();
-    void Dtor_5DEFD0();
-    S5DEF00* Delete_5DEFB0(int flags);
-};
 MATCH_FUNC(0x5DEF00)
-S5DEF00* S5DEF00::Init_5DEF00()
+C_vt62D080* C_vt62D080::Init_5DEF00()
 {
     Init_5D1F50();
     vtbl_00 = 0x62d080;
@@ -228,7 +203,7 @@ S5DEF00* S5DEF00::Init_5DEF00()
 
 // 0x5DEFB0 — scalar deleting destructor: dtor body 0x5DEFD0, then free.
 MATCH_FUNC(0x5DEFB0)
-S5DEF00* S5DEF00::Delete_5DEFB0(int flags)
+C_vt62D080* C_vt62D080::Delete_5DEFB0(int flags)
 {
     Dtor_5DEFD0();
     if (flags & 1)

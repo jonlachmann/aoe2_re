@@ -152,6 +152,7 @@ public:
     void LoadEffects_5EAEA0(int fd);             // 0x5EAEA0
     class T5E5CF0Effect* NewEffect_5EB120(int assign); // 0x5EB120
     int DeleteEffect_5EB210(int id);             // 0x5EB210
+    int CommonGroup_5EB290(int* ids, int n);     // 0x5EB290
     void SetGame_5E4610(int a1);                 // 0x5E4610
     void SetSpeed_5E5160(int v);                 // 0x5E5160
     int IsTurn_5E68A0(int v);                    // 0x5E68A0
@@ -275,4 +276,5 @@ public:
     class T5C8FF0Obj29C* obj_29c;             // +0x29C (0x5C8FF0: 0x2C-byte object, 0x591BC0)
     class T5CA7E0Obj2A0* obj_2a0;             // +0x2A0 (0x5CA7E0: 0x10-byte object, 0x499CA0)
     C_vt62D238* D_5E2CD0(int flags);   // 0x5E2CD0 scalar deleting dtor
+    void M_5E7CB0(int a1);
 };

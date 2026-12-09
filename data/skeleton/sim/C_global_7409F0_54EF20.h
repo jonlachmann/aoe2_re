@@ -6,6 +6,6 @@
 
 class C_global_7409F0 {
 public:
-    void method_000();  // sub_54EF20 [lifted]
-    void method_001();  // sub_54EF70 [lifted]
+    void method_000();  // sub_54EF20 [matched] — Source/sim/C_global_7409EC.cpp
+    void method_001();  // sub_54EF70 [matched] — Source/sim/C_global_7409EC.cpp
 };

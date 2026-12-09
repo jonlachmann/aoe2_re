@@ -131,13 +131,6 @@ void __cdecl FadePalette_422FF0(S461CA0* area, int target, float duration, char 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td4235c0 {
-public:
-    int field_00;                 // +0x00 vtable word
-    char pad_04[4];
-    void* field_08;               // +0x08 palette map
-    void Other_4235c0();
-};
 
 // 0x4233E0 — ctor of the vtable-0x61E15C colour-remap object (dtor 0x423360):
 // take the palette from `src` (or the draw area via 0x461C70), blend it toward
@@ -208,7 +201,7 @@ TPalMap4233E0* TPalMap4233E0::Init_423260(int fd)
 MATCH_FUNC(0x423360)
 C_vt61E15C* C_vt61E15C::D_423360(int flags)
 {
-    ((Td4235c0*)this)->Other_4235c0();
+    ((C_vt61E15C*)this)->Other_4235c0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -315,7 +308,7 @@ TPalMap4233E0* TPalMap4233E0::Init_4233E0(TDrawArea* area, int percent, PalEntry
 // 0x4235C0 — reset the palette-map object: reinstall the 0x61E15C vtable and
 // release the +0x08 table when present.
 MATCH_FUNC(0x4235C0)
-void Td4235c0::Other_4235c0()
+void C_vt61E15C::Other_4235c0()
 {
     void* p = field_08;
     field_00 = 0x61e15c;

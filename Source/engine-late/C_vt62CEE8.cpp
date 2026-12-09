@@ -5,6 +5,7 @@
 // Bodies moved out of free_engine-late.cpp under their raw views.
 #include "sim/C_diam_map.hpp"
 #include "Function.hpp"
+#include "C_vt62CEE8.hpp"
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
@@ -13,16 +14,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // 0x5DE810 — constructor body of the 0x62CEE8 minimap (between the RGE
 // diam_map 0x61E9CC and the game minimap 0x62C634): RGE init 0x443970,
 // install vtable 0x62CEE8, clear +0xC4.
-class S5DE810 {
-public:
-    int vtbl_00;                  // +0x00
-    char pad_04[0xc4 - 4];
-    int field_c4;                 // +0xC4
-    void Init_443970();
-    S5DE810* Init_5DE810();
-};
 MATCH_FUNC(0x5DE810)
-S5DE810* S5DE810::Init_5DE810()
+C_vt62CEE8* C_vt62CEE8::Init_5DE810()
 {
     Init_443970();
     vtbl_00 = 0x62cee8;
@@ -34,18 +27,6 @@ S5DE810* S5DE810::Init_5DE810()
 extern int __cdecl sub_5F90B0(int a1);
 extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 
-class Td5c3200 {
-public:
-    void Other_5c3200();
-};
-MATCH_FUNC(0x5DE830)
-C_diam_map* C_diam_map::D_5DE830(int flags)
-{
-    ((Td5c3200*)this)->Other_5c3200();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x62CEE8 minimap input slots 28..45 (mouse down/move/up over the diamond).
 // One local view: panel base slots 0..60, RGE diam_map 61..66, own 67..69.
@@ -253,13 +234,8 @@ int V62CEE8::Slot45_5DEB80(int x, int y, int c, int d)
 
 // 0x5DED00 — game minimap (vtable 0x62C634) slot 12: diam_map::draw 0x444370
 // timed into app stat 7.
-class Sd5DED00 {
-public:
-    void Draw_444370();
-    void Draw_5DED00();
-};
 MATCH_FUNC(0x5DED00)
-void Sd5DED00::Draw_5DED00()
+void C_diam_map::Draw_5DED00()
 {
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();

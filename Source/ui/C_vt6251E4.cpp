@@ -874,6 +874,26 @@ C_vt6251E4* C_vt6251E4::D_4ECE70(int flags)
     return this;
 }
 
+// 0x4ECE90 — leave the multiplayer session state: comm level 2, free the
+// join list, clear the selection and the game object's mp flags.
+MATCH_FUNC(0x4ECE90)
+void C_vt6251E4::M_4ECE90()
+{
+    g_664520->M_42D020(2);
+    field_a00 = 0;
+    T6251Join9F4* j = field_9f4;
+    if (j) {
+        j->~T6251Join9F4();
+        sub_5F90B0(j);
+        field_9f4 = 0;
+    }
+    field_c25 = 0;
+    field_8e8->M_4BD5E0();
+    field_c28 = 0;
+    g_6645c4->M_421AF0(0);
+    g_6645c4->SetInt_5B4530(0);
+}
+
 // 0x4ECF80 — two virtual slots on this object (+0x10C and +0x120) guard the
 // final +0xF4 call on the +0x974 subobject, gated by +0x1C90 on 0x6645C4.
 class T4ECF80Sub {
@@ -1360,8 +1380,7 @@ public:
 };
 extern int g_664524;
 
-struct T6251Guid {
-    int a, b, c, d;
+struct T6251Guid : TCommGuid {   // same 16-byte guid the comm object takes by value
 };
 inline int operator==(const T6251Guid& x, const T6251Guid& y)
 {
@@ -1440,12 +1459,8 @@ class T4B9BB0 {
 public:
     void Other_4B9BB0(int a1);
 };
-class S4EDC60 {
-public:
-    void M_4EDC60(int a1);
-};
 MATCH_FUNC(0x4EDC60)
-void S4EDC60::M_4EDC60(int a1)
+void C_vt6251E4::M_4EDC60(int a1)
 {
     ((T4B9BB0*)this)->Other_4B9BB0(a1);
 }
@@ -2638,26 +2653,66 @@ class T4A2280 {
 public:
     void Other_4A2280();
 };
-class S4F2350 {
-public:
-    void M_4F2350();
-};
 extern void __cdecl sub_4EE2D0();
+// 0x4F0F70 — set the +0x854 control's mode (0x4F22F0) and link the tab ring:
+// the service list, +0x854[0] unless +0x2C8, +0x8E8, +0x858, +0x85C and
+// +0x860 when active.
+MATCH_FUNC(0x4F0F70)
+void C_vt6251E4::M_4F0F70(int a1)
+{
+    T6251Ctl* list[10];
+    M_4F22F0(field_854[0], a1 == 0);
+    list[0] = field_9e8;
+    int n = 1;
+    if (!field_854[0]->f_2c8) {
+        list[1] = field_854[0];
+        n = 2;
+    }
+    list[n] = field_8e8;
+    n++;
+    list[n] = field_854[1];
+    n++;
+    list[n] = field_854[2];
+    n++;
+    if (field_854[3]->f_6c) {
+        list[n] = field_854[3];
+        n++;
+    }
+    Vt_54(list, n);
+}
+
+// 0x4F1390 — join: reset the session state (0x4ECE90); with a service
+// selected, flag the game object, hand the service guid (TCP/IP when the
+// selection is -2) to the comm object and continue through 0x4F1C80.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4F1390)
+void C_vt6251E4::M_4F1390(int a1)
+{
+    M_4ECE90();
+    if (CTL340(field_9e8)->M_4BD5A0() != -1) {
+        g_6645c4->M_421AF0(1);
+        if (CTL340(field_9e8)->M_4BD5A0() == -2)
+            g_664520->SetGuid_42F0B0(((T4EE340Svcs*)field_9f8)->M_4379E0(field_c18));
+        else
+            g_664520->SetGuid_42F0B0(
+                ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()));
+        g_6645c4->Hook_421E60();
+        M_4F1C80(a1);
+    }
+}
+#endif
+
 MATCH_FUNC(0x4F2350)
-void S4F2350::M_4F2350()
+void C_vt6251E4::M_4F2350()
 {
     sub_4EE2D0();
     ((T4A2280*)this)->Other_4A2280();
 }
 
 #include "ui/T4A22A0.hpp"
-class S4F2370 {
-public:
-    void M_4F2370();
-};
 extern void __cdecl sub_4EE210();
 MATCH_FUNC(0x4F2370)
-void S4F2370::M_4F2370()
+void C_vt6251E4::M_4F2370()
 {
     sub_4EE210();
     ((T4A22A0*)this)->Other_4A22A0();

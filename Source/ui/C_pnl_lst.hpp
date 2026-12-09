@@ -130,6 +130,7 @@ public:
     int M_4BCF50(int a2);
     void M_4BD5E0();              // clear (used by 0x4D47E0/0x4D4710)
     int M_4BCE40();               // line count
+    void M_4BA810(int text, int a2, int a3);   // 0x4BA810 append text
     int M_4BCFB0(int text, int a2, int a3);   // append line
     int M_4BD2B0(int index, int text, int a3, int a4);  // replace line
     int M_4BD310(int index);      // remove line
@@ -145,6 +146,8 @@ public:
     int Char_4B5F60(int ch, int count); // slot +0x5C
     void Draw_4B6330();           // slot +0x30
     C_pnl_lst* D_4B59D0(int flags);   // 0x4B59D0 scalar deleting dtor
+    void M_4B59F0();
+    void Set_4B6860(int a, unsigned char b);
 };
 
 // 0x4BCE40 view (body in ui/C_pnl_lst.cpp).

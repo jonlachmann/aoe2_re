@@ -21,4 +21,5 @@ public:
     int Remove_45DAB0(TrkObj45DB* o);
     void Grow_45DCB0(int by);
     void Update_45DB50();
+    void Free_45D9B0();
 };
