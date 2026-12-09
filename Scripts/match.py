@@ -67,7 +67,7 @@ def toolchain(reldir):
             [os.path.join(VC6, "Common", "MSDev98", "Bin"), os.path.join(VC6, "VC98", "Bin")],
             os.path.join(VC6, "VC98", "Include"))
 # CRT/runtime band (docs/matching_plan.md): library code, not picked by --next (docs/matching.md).
-CRT_LO, CRT_HI = 0x5F0000, 0x61C000  # libc + THIS_COD (hand-written Inflate32 asm)
+CRT_LO, CRT_HI = 0x5F8EE0, 0x61C000  # libc + THIS_COD (hand-written Inflate32 asm); XAudio below is matchable (VC5)
 MARKER = re.compile(r"\b(MATCH|WIP)_FUNC\(\s*0x([0-9A-Fa-f]+)\s*\)")
 
 md = Cs(CS_ARCH_X86, CS_MODE_32)

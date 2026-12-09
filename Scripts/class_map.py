@@ -21,13 +21,17 @@ EXE = os.path.abspath(os.environ.get("AOE_BIN")
                       or os.path.join(ROOT, "reference", "AOE2.EXE"))
 CAT = os.path.join(ROOT, "data", "disasm32_catalog.json")
 TEXT_LO, TEXT_HI = 0x401000, 0x5F0000
+# XAudio: prebuilt VC5 MP3 lib (Source/lib/xaudio/, docs/matching.md). Plain C, so no
+# this-edge clusters; the CRT starts right after it (0xCC padding from 0x5F8EE0).
+XAUDIO_LO, XAUDIO_HI = 0x5EDA00, 0x5F8EE0
 
 # address regions: coarse evidence only, not a class/module claim
 REGIONS = [
     (0x000000, 0x400000, "thiscod"), (0x401000, 0x421000, "app"),
     (0x421000, 0x440000, "game"), (0x440000, 0x470000, "gfx"),
     (0x470000, 0x520000, "ui"), (0x520000, 0x5D0000, "sim"),
-    (0x5D0000, 0x5F0000, "engine-late"), (0x5F0000, 0x610000, "crt"),
+    (0x5D0000, XAUDIO_LO, "engine-late"), (XAUDIO_LO, XAUDIO_HI, "xaudio"),
+    (XAUDIO_HI, 0x610000, "crt"),
     (0x600000, 0x1000000, "runtime-data"),
 ]
 
@@ -375,10 +379,10 @@ def this_components(class_of, receivers, cat):
             parent[rb] = ra
 
     for va, f in receivers.items():
-        if va not in cat or not (0x401000 <= va < 0x5F0000):
+        if va not in cat or not (0x401000 <= va < XAUDIO_LO):
             continue
         for callee, ident in f["calls"]:
-            if callee not in cat or not (0x401000 <= callee < 0x5F0000):
+            if callee not in cat or not (0x401000 <= callee < XAUDIO_LO):
                 continue
             if ident and ident[0] == "this":
                 union(va, callee)

@@ -77,7 +77,7 @@ WIP_FUNC(0x4613F8)                   // written, not matching yet; diffed, never
 
 ## CRT / library code (the gta2_re policy)
 
-The runtime band `0x5F0000–0x610000` (539 functions, MSVC 6 libc) plus the
+The runtime band `0x5F8EE0–0x610000` (MSVC 6 libc; below it, `0x5EDA00–0x5F8ED0`, is XAudio) plus the
 `THIS_COD` section `0x610000–0x61C000` (hand-written Inflate32 asm) is library
 code: don't spend matching effort on it. gta2_re does the same: its
 `reccmp/library.csv` lists the CRT and the build links VC6's real `LIBC.LIB`
@@ -91,7 +91,7 @@ code generator (`mov eax,-1` where VC6 SP5 always emits `or eax,-1`;
 C2 12.00.8799 / CL 8804 (SP5-era); refs/vc6sp3 (c2 8447) was tried repo-wide and changes
 nothing useful (see the Toolchain notes), so remaining WIPs are source-shape problems.
 
-**XAudio** (`Source/lib/xaudio/`, ~`0x5EDA00–0x5F7FFF`) is a prebuilt third-party MP3 lib
+**XAudio** (`Source/lib/xaudio/`, `0x5EDA00–0x5F8ED0`: 139 functions; region "xaudio" in class_map/dashboard, matchable via `--next`) is a prebuilt third-party MP3 lib
 from that no-@comp.id group, built with **VC5** (cl 11.00). VC6 can't reproduce its epilogues
 (return value loaded before the pops, pops never merged across calls); VC5 does. match.py's
 `TOOLCHAINS` table compiles `Source/lib/xaudio/` with `refs/vc5` (override: `VC5_ROOT`);

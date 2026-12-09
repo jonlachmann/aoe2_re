@@ -33,7 +33,8 @@ DOCS = os.path.join(ROOT, "docs")
 MODULES = ["app", "win", "gfx", "data", "game", "net", "sound", "crt", "thiscod", "unclassified"]
 
 # address bands (docs/matching_plan.md inventory)
-CRT_LO, CRT_HI = 0x5F0000, 0x610000
+CRT_LO, CRT_HI = 0x5F8EE0, 0x610000
+XAUDIO_LO = 0x5EDA00                    # XAudio MP3 lib (VC5) up to CRT_LO
 THISCOD_LO, THISCOD_HI = 0x210000, 0x400000
 
 # library -> module, from the import a function calls (docs/platform_imports.md)
@@ -169,6 +170,8 @@ def classify(va, name, ida, scoped, strings, recon):
         return "thiscod"
     if CRT_LO <= va < CRT_HI:
         return "crt"
+    if XAUDIO_LO <= va < CRT_LO:
+        return "xaudio"
     for ident in set(scoped.get(va, set())) | set(strings.get(va, set())):
         cls = ident.split("::")[0] if "::" in ident else ident
         for prefix, mod in CLASS_PREFIX:

@@ -11046,55 +11046,6 @@
    "split": false
   },
   {
-   "class": "C_cluster_5EDEC0",
-   "kind": "cluster",
-   "region": "engine-late",
-   "vtable": null,
-   "anchor": "0x5EDEC0",
-   "methods": 2,
-   "owned_methods": 0,
-   "unowned_methods": 2,
-   "primary_file": null,
-   "owner_files": {},
-   "other_files": [],
-   "staged_files": [],
-   "split": false
-  },
-  {
-   "class": "C_cluster_5EE380",
-   "kind": "cluster",
-   "region": "engine-late",
-   "vtable": null,
-   "anchor": "0x5EE380",
-   "methods": 5,
-   "owned_methods": 2,
-   "unowned_methods": 3,
-   "primary_file": "Source/lib/xaudio/xaudio.cpp",
-   "owner_files": {
-    "Source/lib/xaudio/xaudio.cpp": 2
-   },
-   "other_files": [],
-   "staged_files": [],
-   "split": false
-  },
-  {
-   "class": "C_cluster_5EF1F0",
-   "kind": "cluster",
-   "region": "engine-late",
-   "vtable": null,
-   "anchor": "0x5EF1F0",
-   "methods": 3,
-   "owned_methods": 2,
-   "unowned_methods": 1,
-   "primary_file": "Source/lib/xaudio/xaudio.cpp",
-   "owner_files": {
-    "Source/lib/xaudio/xaudio.cpp": 2
-   },
-   "other_files": [],
-   "staged_files": [],
-   "split": false
-  },
-  {
    "class": "C_cluster_48B300_member_1E8",
    "kind": "nonvirtual",
    "region": "app",

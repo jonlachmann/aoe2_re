@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 534 classes in the map; 258 have split owner files.
+- 531 classes in the map; 258 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files

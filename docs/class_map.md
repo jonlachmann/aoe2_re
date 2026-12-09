@@ -8,11 +8,11 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
   11550 entries are interior/alias fragments).
 - 221 vtable classes recovered; 1887 distinct functions are
   virtual slots. This is real class membership (constructor writes the vtable).
-- 313 non-virtual classes inferred from call-site `ecx` identity:
+- 310 non-virtual classes inferred from call-site `ecx` identity:
   every direct call to a member supplies the same global object, the same
   caller object, or the same member offset of the same owner class.
-- 3076 real functions are now in a class: 1887
-  virtual slots plus 1189 non-virtual methods assigned by
+- 3066 real functions are now in a class: 1887
+  virtual slots plus 1179 non-virtual methods assigned by
   receiver identity. The remainder are still free/unknown in the skeleton.
 - 67 vtables contain a scoped-assert `Class::method`; those
   names are proven. Every other class label is address/evidence-derived.
@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 5384 |
-| wip | 336 |
+| matched | 5385 |
+| wip | 335 |
 | verified | 3 |
 | lifted | 1865 |
 
@@ -540,9 +540,6 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_5EB8B0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5EC0B0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_5ED22E` | this-edge component with no rooted object identity | 5 | 0 | 5 |
-| `C_cluster_5EDEC0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
-| `C_cluster_5EE380` | this-edge component with no rooted object identity | 5 | 2 | 3 |
-| `C_cluster_5EF1F0` | this-edge component with no rooted object identity | 3 | 2 | 1 |
 | `C_global_6619B0` | every call site passes the global object at 0x6619B0 | 8 | 5 | 3 |
 | `C_global_66450C` | every call site passes the global object at 0x66450C | 1 | 1 | 0 |
 | `C_global_664510` | every call site passes the global object at 0x664510 | 1 | 1 | 0 |
@@ -576,9 +573,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | ui | 2172 |
 | app | 742 |
 | game | 650 |
-| crt | 648 |
 | gfx | 591 |
-| engine-late | 507 |
+| crt | 543 |
+| engine-late | 473 |
+| xaudio | 139 |
 | runtime-data | 20 |
 
 ## Module hint distribution (names/imports, else falls back to region)
@@ -588,9 +586,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | ui | 2175 |
 | app | 742 |
 | game | 652 |
-| crt | 648 |
 | gfx | 585 |
-| engine-late | 507 |
+| crt | 543 |
+| engine-late | 473 |
+| xaudio | 139 |
 | runtime-data | 20 |
 | win | 3 |
 
@@ -598,13 +597,14 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | Region | Functions | Matched | WIP | Left |
 |---|---|---|---|---|
 | app | 306 | 274 | 12 | 20 |
-| crt | 646 | 102 | 4 | 540 |
-| engine-late | 309 | 171 | 16 | 122 |
+| crt | 541 | 55 | 0 | 486 |
+| engine-late | 285 | 160 | 16 | 109 |
 | game | 430 | 376 | 16 | 38 |
 | gfx | 389 | 266 | 13 | 110 |
 | runtime-data | 20 | 5 | 0 | 15 |
 | sim | 1241 | 943 | 66 | 232 |
 | ui | 1171 | 884 | 75 | 212 |
+| xaudio | 139 | 63 | 3 | 73 |
 
 ## Skeleton tree
 `data/skeleton/` holds declarations only, generated from this map and
@@ -619,7 +619,7 @@ claims. Regenerate with `Scripts/class_map.py`; do not hand-edit.
 - Vtable boundaries are inferred from consecutive constructor writes; a class
   with no recovered constructor can be merged into a neighbour. Slot order is
   exact; the boundary is the inference.
-- 281 of the non-virtual classes are `cluster` candidates: a component of
+- 278 of the non-virtual classes are `cluster` candidates: a component of
   functions connected only by `ecx = this` edges, with no global/member root.
   They are a work grouping, not a proven class name.
 - A callee with call sites supplying *different* object identities is left
