@@ -51,6 +51,8 @@ public:
                         char apply);
     char Slope_481DA0(short x, short y);
     void Refresh_47C870(int x0, int y0, int x1, int y1);
+    void New_47C210(S480C20Player* pl, class C_vt62D238* world, unsigned char terr, int w, int h);
+    int Resize_47C270(int w, int h);
     void M_47C850();
     void Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1, short y1,
                       unsigned char terr, char replace, int remove);

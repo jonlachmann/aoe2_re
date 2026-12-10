@@ -115,10 +115,10 @@ public:
     virtual int slot_25(unsigned a4, int a5);                        // +0x64 WM_USER
     virtual int slot_26(unsigned a4, int a5);                        // +0x68 WM_TIMER
     virtual int slot_27(int x, int y);                               // +0x6C
-    virtual int slot_28(int button, int x, int y, int ctrl, int shift); // +0x70 mouse down
+    virtual int slot_28(char button, int x, int y, int ctrl, int shift); // +0x70 mouse down
     virtual int slot_29(int x, int y, int ctrl, int shift);          // +0x74 mouse move
     virtual int slot_30(int button, int x, int y, int ctrl, int shift); // +0x78 mouse up
-    virtual int slot_31(int button, int x, int y, int ctrl, int shift); // +0x7C double click
+    virtual int slot_31(char button, int x, int y, int ctrl, int shift); // +0x7C double click
     virtual int slot_32(unsigned msg, unsigned w, int l);            // +0x80 wheel
     virtual int slot_33(int a1, int a2, int a3);                     // +0x84
     virtual int slot_34(unsigned msg, unsigned w, int l);            // +0x88
@@ -128,12 +128,12 @@ public:
     virtual void slot_38(int a, int b, int c, int d);                // +0x98
     virtual int slot_39(int x, int y, int ctrl, int shift);          // +0x9C
     virtual int slot_40(int x, int y, int ctrl, int shift);          // +0xA0
-    virtual void slot_41();
+    virtual int slot_41(int x, int y, int ctrl, int shift);          // +0xA4 left double click
     virtual int slot_42(int x, int y, int ctrl, int shift);          // +0xA8
     virtual void slot_43(int a, int b, int c, int d);                // +0xAC
     virtual int slot_44(int x, int y, int ctrl, int shift);          // +0xB0
     virtual int slot_45(int x, int y, int ctrl, int shift);          // +0xB4
-    virtual void slot_46();
+    virtual int slot_46(int x, int y, int ctrl, int shift);          // +0xB8 right double click
     virtual int slot_47(unsigned a4, int a5, int alt, int ctrl, int shift); // +0xBC own key handler
     virtual int slot_48(unsigned a4, int a5);                        // +0xC0 own char handler
     virtual int slot_49(C_vt621F6C* who, int code, int id1, int id2); // +0xC4 child notify
@@ -235,6 +235,10 @@ public:
     void M_4A0C60();
     void M_4A0C90();              // slot +0x44: present + ValidateRect the +0x24 rect
     int M_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
+    int M_47DA00();                // tiny COMDAT getter: returns [this+0x0C] (x)
+    int M_49F620();                // tiny COMDAT getter: returns [this+0x10] (y)
+    int M_5C05A0();                // tiny COMDAT getter: returns [this+0x18] (height)
+    void* M_460650();              // tiny COMDAT getter: returns [this+0x20] (draw area)
     int M_4A1160();               // hold-repeat tick + child slot-19 scan (body in ui/C_pnl_pic.cpp)
     int Resize_4A11F0(int w, int h);
     int Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift); // slot +0x58
@@ -244,6 +248,7 @@ public:
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
     int MouseMove_4A1830(int x, int y, int ctrl, int shift);
     int MouseUp_4A19E0(int button, int x, int y, int ctrl, int shift);
+    int DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift); // slot +0x7C
     int Forward_4A1BE0(C_vt621F6C* who, int code, int id1, int id2);
     int CaptureMouse_4A1C70();
     void Hook_4A1CD0();           // release capture
@@ -256,6 +261,7 @@ public:
     void M_4A2070(char* a1);
     int Hook_4A2140(int a1, void* a2, int a3); // string lookup, unresolved callee at 0x4A2140
     char* GetString_4A2180(int id);
+    void SetHelp_4A21B0(int id, int a2);   // help string id (+0xE8)
     unsigned char HelpAt_4A21D0(char** text, int* id, int x, int y); // slot +0xDC
     void M_4A2280();
     int AllOk_4A22A0();           // slot +0xE4

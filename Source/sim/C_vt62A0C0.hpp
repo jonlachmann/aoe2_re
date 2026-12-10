@@ -37,6 +37,8 @@ public:
     struct Unit584F20* unit_04;   // +0x04
     char pad_08[0x30 - 8];
     int task_30;                  // +0x30
+    char pad_34[0x169 - 0x34];
+    char f169;                    // +0x169 (C_cluster_411D20 layout)
 
     static int __stdcall M_584F80(char* p);
     int M_589AE0(int unused);
@@ -47,6 +49,8 @@ public:
     int HandlesType_584FB0(int type);     // slot 10
     int Group_584FE0(int cls);            // slot 47
     int Take_585BB0(int id, int a2);      // slot 57
+    int Board_585C50(int a);              // slot 58
+    int Base_416610(int a, int b);
     void SetTask_412BF0(int task);
     void Note_416DA0(int id, int cls, float x, float y, float z);
 };

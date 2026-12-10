@@ -3,6 +3,7 @@
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt6289FC.hpp"
 #include <math.h>
+#include <stdlib.h>
 
 // 0x52C930 — constructor (7 args): base ctor 0x532CD0(a1..a5, 0), field
 // defaults +0x1B4..+0x254, vtable 0x627428, optional Init_52D2E0(a1..a5)
@@ -12,6 +13,7 @@
 // before the +0x1E0 stores and stores +0x240 after +0x238; ours stores +0x240
 // right after +0x1E6. Hill-climbed all 43 store orders (scratch hc over
 // ctor variants): plateau at 24 diff lines. Callees/branches all match.
+// Rewritten as a mem-init list (b35: those stores precede the vptr): same plateau.
 #ifndef MATCHED_NATIVE
 extern int* g_77227c[];
 extern char g_vt_627428;
@@ -54,27 +56,13 @@ public:
 };
 WIP_FUNC(0x52C930)
 U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
-    : B52C930(a1, a2, a3, a4, a5, 0)
+    : B52C930(a1, a2, a3, a4, a5, 0),
+      f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0), f1dc(0),
+      f1e0(0), f1e2(0), f1e4(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
+      f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
+      f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0), f23c(0), f240(1), f244(0),
+      f248(0xff), f249(0), f24c(a6), f254(0)
 {
-    f1b4 = 0; f1b5 = 0;
-    f1b8 = 0; f1bc = 0; f1c0 = 0; f1c4 = 0;
-    f1dc = 0;
-    f1e0 = 0; f1e2 = 0; f1e4 = 0;
-    f1e6 = 1;
-    f1e8 = 0;
-    f1ec = 0; f1ed = 0;
-    f1ee = -1;
-    f1f0 = 0; f1f4 = 0; f1f8 = 0;
-    f214 = 0;
-    f21c = 0; f21d = 0;
-    f220 = 0; f224 = 0; f228 = 0; f22c = 0; f230 = 0; f234 = 0; f238 = 0;
-    f240 = 1;
-    f23c = 0;
-    f244 = 0;
-    f248 = 0xff;
-    f249 = 0;
-    f24c = a6;
-    f254 = 0;
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
     f20c = -1;
@@ -175,6 +163,7 @@ public:
     void M_436F10(void* unit);
     void M_436FC0(void* unit);
 };
+class Master627428;
 class Owner531120 {
 public:
     VO531120(00) VO531120(01) VO531120(02) VO531120(03) VO531120(04) VO531120(05) VO531120(06)
@@ -194,9 +183,11 @@ public:
     virtual void Vt_114(void* unit, int a, int b, int c);           // +0x114
     int F_48F970();
     float M_5A5AD0(int id);
+    void M_4AD860(C_vt627428* u);
     char pad_04[0x70 - 0x04];
     int f70;                   // +0x70
-    char pad_74[0x8c - 0x74];
+    class Master627428** types_74; // +0x74 master type table
+    char pad_78[0x8c - 0x78];
     class Map531550* map_8c;   // +8C
     char pad_90[0x94 - 0x90];
     class Obs531120* obs_94;   // +94
@@ -216,13 +207,19 @@ public:
 
 class Acts531120 {
 public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v00(); virtual void v04();
+    virtual class Act627428* Make_08(void* task, C_vt627428* t, float x, float y, float z); // +0x08
+    virtual void v0c();
     virtual char State_10();
     char pad_04[4];
     int f8;                // +8
     void M_405F00(Act531120* a);
     char M_4060A0();
     void Hook_405FD0();
+    class Act627428* Top_406170();
+    void Clear_4058C0();
+    void* Task_4061B0();
+    int Retarget_406140(C_vt627428* t, float x, float y, float z);
 };
 
 #define VS531120(n) virtual void vs_##n();
@@ -233,7 +230,8 @@ class Vt531120 {
 public:
     V16_531120(0)
     VS531120(10) VS531120(11) VS531120(12) VS531120(13) VS531120(14) VS531120(15) VS531120(16)
-    VS531120(17) VS531120(18) VS531120(19) VS531120(1a) VS531120(1b) VS531120(1c)
+    virtual void V_5C(void* type);                                  // +0x5C
+    VS531120(18) VS531120(19) VS531120(1a) VS531120(1b) VS531120(1c)
     virtual void V74();                                             // +0x74
     virtual void V78(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
     VS531120(1f)
@@ -252,9 +250,13 @@ public:
     VS531120(5d) VS531120(5e) VS531120(5f)
     V16_531120(6)
     V16_531120(7) V16_531120(8) V16_531120(9) V16_531120(a) V16_531120(b)
-    VS531120(c0) VS531120(c1) VS531120(c2) VS531120(c3) VS531120(c4) VS531120(c5)
+    VS531120(c0) VS531120(c1)
+    virtual void V_308(void* t, float x, float y, float z, int a5, int a6); // +0x308
+    VS531120(c3) VS531120(c4) VS531120(c5)
     virtual void V_318(T548220* p);                                 // +0x318
-    VS531120(c7) VS531120(c8) VS531120(c9) VS531120(ca) VS531120(cb)
+    VS531120(c7)
+    virtual TKey545850* V_320(C_vt627428* t, float x, float y, float z, int a5); // +0x320
+    VS531120(c9) VS531120(ca) VS531120(cb)
     virtual void V330(int a1, int a2, int a3, int a4, C_vt627428* a5, int a6); // +0x330
     VS531120(cd) VS531120(ce) VS531120(cf)
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3)
@@ -303,6 +305,7 @@ C_vt627428* C_vt627428::D_52CB70(int flags)
 // ecx=1 / eax=-1 before the +0x1E0 stores and stores +0x240 next to +0x238;
 // ours loads them at first use and stores +0x240 early. Brute-forced 98
 // positions of the 1/-1 stores (+0x1E6/+0x1EE/+0x240/+0x24C): no change.
+// Mem-init list form (b35): same plateau, 14 diff lines.
 #ifndef MATCHED_NATIVE
 class U_52CB90 : public B52C930 {
 public:
@@ -326,27 +329,13 @@ public:
 };
 WIP_FUNC(0x52CB90)
 U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
-    : B52C930(a1, a2, a3, a4, a5, 0)
+    : B52C930(a1, a2, a3, a4, a5, 0),
+      f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0), f1dc(0),
+      f1e0(0), f1e2(0), f1e4(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
+      f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
+      f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0), f23c(0), f240(1), f244(0),
+      f248(0xff), f249(0), f24c(-1), f254(0)
 {
-    f1b4 = 0; f1b5 = 0;
-    f1b8 = 0; f1bc = 0; f1c0 = 0; f1c4 = 0;
-    f1dc = 0;
-    f1e0 = 0; f1e2 = 0; f1e4 = 0;
-    f1e6 = 1;
-    f1e8 = 0;
-    f1ec = 0; f1ed = 0;
-    f1ee = -1;
-    f1f0 = 0; f1f4 = 0; f1f8 = 0;
-    f214 = 0;
-    f21c = 0; f21d = 0;
-    f220 = 0; f224 = 0; f228 = 0; f22c = 0; f230 = 0; f234 = 0; f238 = 0;
-    f240 = 1;
-    f23c = 0;
-    f244 = 0;
-    f248 = 0xff;
-    f249 = 0;
-    f24c = -1;
-    f254 = 0;
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
     f20c = -1;
@@ -360,6 +349,231 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
         int x = (int)f38;
         f254 = field_0c->f90->M_45DA00(this, &g_77227c[y][x]);
     }
+}
+#endif
+
+// 0x52CD90 — stream constructor (fd, a2, load): base 0x532DE0(fd, a2, 0),
+// the 0x52CB90 defaults (no +0x24C), Load_52D630(fd, a2) when load, then the
+// map-cell registration.
+#ifndef MATCHED_NATIVE
+class B52CD90 {
+public:
+    B52CD90(int a1, int a2, int a3);   // 0x532DE0
+    ~B52CD90();                        // 0x532EB0
+    void* vptr_00;            // +0x00
+    char pad_04[4];
+    Kind52C930* field_08;     // +0x08
+    Own52C930* field_0c;      // +0x0C
+    char pad_10[0x38 - 0x10];
+    float f38;
+    float f3c;
+    char pad_40[0x1b4 - 0x40];
+};
+class U_52CD90 : public B52CD90 {
+public:
+    unsigned char f1b4, f1b5; char p1b6[2];
+    int f1b8, f1bc, f1c0, f1c4;
+    int f1c8[4];
+    int f1d8;
+    int f1dc;
+    short f1e0, f1e2, f1e4; unsigned char f1e6; char p1e7;
+    int f1e8;
+    unsigned char f1ec, f1ed; short f1ee;
+    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
+    short f210; char p212[2];
+    int f214; int f218;
+    unsigned char f21c, f21d; char p21e[2];
+    int f220, f224, f228, f22c, f230, f234, f238, f23c, f240, f244;
+    unsigned char f248, f249; char p24a[2];
+    int f24c; int f250; int f254;
+    U_52CD90(int a1, int a2, int a3);
+    int Load_52D630(int fd, int a2);
+};
+// WIP: the 0x52CB90 scheduling plateau (+0x240 = 1 hoisted next to +0x1E6;
+// the original loads ecx=1 / eax=-1 before +0x1DC and stores +0x240 after +0x238).
+WIP_FUNC(0x52CD90)
+U_52CD90::U_52CD90(int a1, int a2, int a3)
+    : B52CD90(a1, a2, 0),
+      f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0), f1dc(0),
+      f1e0(0), f1e2(0), f1e4(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
+      f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
+      f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0), f23c(0), f240(1), f244(0),
+      f248(0xff), f249(0), f254(0)
+{
+    vptr_00 = &g_vt_627428;
+    for (int i = 0; i < 4; i++) f1c8[i] = 0;
+    f20c = -1;
+    f210 = -1;
+    f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
+    if (a3)
+        Load_52D630(a1, a2);
+    short k = field_08->f16;
+    if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
+        int y = (int)f3c;
+        int x = (int)f38;
+        f254 = field_0c->f90->M_45DA00(this, &g_77227c[y][x]);
+    }
+}
+#endif
+
+// 0x52CF70 — 0x627428 destructor: unregister from the map cell (0x45DAB0)
+// and the owner's observer list, unlink the four +0x1C8 links and the
+// +0x1C4 back link, delete the +0x1B8/+0x1BC children, clear the action
+// lists (0x531050), delete +0x1E8, free +0x1DC, drop the +0x214 group entry,
+// the type-0x165 notice (0x531470), re-place the footprint, then the
+// 0x627844 destructor 0x532EB0.
+#ifndef MATCHED_NATIVE
+class T52CF70Del { public: virtual void Delete(int flags); };
+struct T52CF70Group { C_vt627428* M_499E40(int id); void M_499DD0(void* u, int a2); };
+struct T52CF70World {
+    char pad_00[0x29]; char f29; char pad_2a[0x34 - 0x2a]; C_vt6213C0* map_34;
+    char pad_38[0x2a0 - 0x38]; T52CF70Group* group_2a0;
+};
+struct T52CF70Cells { void M_45DAB0(void* u); };
+struct T52CF70Obs { void M_436FC0(void* u); };
+struct T52CF70Own { char pad_00[0x8c]; T52CF70World* world_8c; T52CF70Cells* cells_90; T52CF70Obs* obs_94; };
+struct T52CF70Kind { char pad_00[0x10]; short f10; char pad_12[0x34 - 0x12]; float f34; float f38; };
+class B52CF70 {
+public:
+    virtual void V00();
+    ~B52CF70();               // 0x532EB0
+    int field_04;             // +0x04
+    T52CF70Kind* field_08;    // +0x08
+    T52CF70Own* field_0c;     // +0x0C
+    char pad_10[0x1c - 0x10];
+    int field_1c;             // +0x1C
+    char pad_20[0x38 - 0x20];
+    float f38;                // +0x38
+    float f3c;                // +0x3C
+    char pad_40[0x7c - 0x40];
+    char f7c;                 // +0x7C
+    char pad_7d[0x1b4 - 0x7d];
+};
+class U_52CF70 : public B52CF70 {
+public:
+    unsigned char f1b4, f1b5; char p1b6[2];
+    T52CF70Del* f1b8;         // +0x1B8
+    T52CF70Del* f1bc;         // +0x1BC
+    int f1c0;
+    U_52CF70* f1c4;           // +0x1C4
+    U_52CF70* f1c8[4];        // +0x1C8
+    int f1d8;
+    void* f1dc;               // +0x1DC
+    char p1e0[0x1e8 - 0x1e0];
+    T52CF70Del* f1e8;         // +0x1E8
+    char p1ec[0x214 - 0x1ec];
+    int f214;                 // +0x214
+    char p218[0x249 - 0x218];
+    unsigned char f249;       // +0x249
+    ~U_52CF70();
+    void M_531050();
+    void M_531470(char a1);
+};
+MATCH_FUNC(0x52CF70)
+U_52CF70::~U_52CF70()
+{
+    field_0c->cells_90->M_45DAB0(this);
+    if (f249) {
+        field_0c->obs_94->M_436FC0(this);
+        f249 = 0;
+    }
+    for (int i = 0; i < 4; i++)
+        if (f1c8[i])
+            f1c8[i]->f1c4 = 0;
+    U_52CF70* p = f1c4;
+    if (p) {
+        for (int j = 0; j < 4; j++) {
+            if (p->f1c8[j] == this) {
+                p->f1c8[j] = 0;
+                break;
+            }
+        }
+    }
+    if (f1b8) {
+        f1b8->Delete(1);
+        f1b8 = 0;
+    }
+    if (f1bc) {
+        f1bc->Delete(1);
+        f1bc = 0;
+    }
+    M_531050();
+    if (f1e8) {
+        f1e8->Delete(1);
+        f1e8 = 0;
+    }
+    if (f1dc) {
+        sub_5F90B0(f1dc);
+        f1dc = 0;
+    }
+    if (f214) {
+        if (field_0c->world_8c->group_2a0 && field_0c->world_8c->group_2a0->M_499E40(field_04) == (C_vt627428*)this)
+            field_0c->world_8c->group_2a0->M_499DD0(this, 0);
+        f214 = 0;
+    }
+    if (field_08->f10 == 0x165 && !field_0c->world_8c->f29)
+        M_531470(0x1b);
+    if (!f7c && field_1c && !f1c4) {
+        T52CF70Kind* m = field_08;
+        int x0 = (int)(f38 - m->f34);
+        int y0 = (int)(f3c - m->f38);
+        int x1 = (int)(m->f34 + f38 - 0.01f);
+        int y1 = (int)(m->f38 + f3c - 0.01f);
+        field_0c->world_8c->map_34->Place_47CB80(x0, y0, x1, y1);
+    }
+}
+#endif
+
+// 0x52D170 — reset on death/conversion: clear the three action lists and the
+// carried list, drop the +0x214 group entry, the type-0x165 / blocked
+// type-0x32 notice (0x531470), clear +0x224..+0x248, then base 0x407E30.
+#ifndef MATCHED_NATIVE
+struct T52D170Map { char M_481740(int x, int y); };
+class T52D170Call { public: void M_407E30(); };
+class T52D170List { public: void Clear_4058C0(); };
+MATCH_FUNC(0x52D170)
+void C_vt627428::Reset_52D170()
+{
+    if (field_1B8)
+        ((T52D170List*)field_1B8)->Clear_4058C0();
+    if (field_1BC)
+        ((T52D170List*)field_1BC)->Clear_4058C0();
+    M_531050();
+    if (acts_1E8)
+        acts_1E8->Clear_4058C0();
+    if (id_1DC) {
+        sub_5F90B0(id_1DC);
+        id_1DC = 0;
+        field_1E0 = 0;
+        field_1E2 = 0;
+        field_1E4 = 0;
+        field_1E6 = 1;
+        field_1EC = 0;
+        field_1ED = 0;
+        field_1EE = -1;
+    }
+    if (field_214) {
+        if (((T52CF70World*)owner_0C->map_8c)->group_2a0
+            && ((T52CF70World*)owner_0C->map_8c)->group_2a0->M_499E40(field_04) == this)
+            ((T52CF70World*)owner_0C->map_8c)->group_2a0->M_499DD0(this, 0);
+        field_214 = 0;
+    }
+    if ((((T52CF70Kind*)field_08)->f10 == 0x165 && !((T52CF70World*)owner_0C->map_8c)->f29)
+        || (((T52CF70Kind*)field_08)->f10 == 0x32 && !((T52CF70World*)owner_0C->map_8c)->f29
+            && ((T52D170Map*)((T52CF70World*)owner_0C->map_8c)->map_34)->M_481740((int)x_38, (int)y_3c) != 8))
+        M_531470(0x1b);
+    int* p = field_224;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0;
+    field_23C = 0;
+    field_240 = 1;
+    field_244 = 0;
+    field_248 = (char)0xff;
+    ((T52D170Call*)this)->M_407E30();
 }
 #endif
 
@@ -562,7 +776,9 @@ public:
     short class_16;            // +16
     char pad_18[0x2a - 0x18];
     short hp_2a;               // +2A
-    char pad_2c[0x34 - 0x2c];
+    int f2c;                   // +0x2C
+    unsigned char b_30;        // +0x30
+    char pad_31[0x34 - 0x31];
     float f34;                 // +0x34 radius
     float f38;                 // +0x38 radius
     char pad_3c[0x44 - 0x3c];
@@ -570,7 +786,13 @@ public:
     char pad_48[0x64 - 0x48];
     float rx_64;               // +64
     float ry_68;               // +68
-    char pad_6c[0x120 - 0x6c];
+    char pad_6c;
+    char f6d;                  // +0x6D
+    char pad_6e[0xf8 - 0x6e];
+    struct TaskList627428* tasks_f8; // +0xF8 task (work) list
+    char pad_fc[0x10c - 0xfc];
+    char f10c;                 // +0x10C
+    char pad_10d[0x120 - 0x10d];
     unsigned char b_120;       // +0x120
     char pad_121;
     short n_122;               // +0x122
@@ -604,6 +826,8 @@ public:
     char pad_1b1[0x1bc - 0x1b1];
     int field_1bc;             // +0x1BC
     char field_1c0;            // +0x1C0
+    char pad_1c1[0x200 - 0x1c1];
+    unsigned char f200;        // +0x200 allowed target classes
 };
 
 #define VS627428(n) virtual void vs_##n();
@@ -1049,6 +1273,57 @@ void C_vt627428::M_52F300()
     M_52F320();
 }
 
+// 0x52F320 — cancel/destroy before completion: refund the cost resources
+// (the not-yet-built fraction of an unfinished object, everything for a
+// +0x21D object with hp), drop attached state, zero hp, an unfinished
+// +0x21D object removes itself (slot +0x70), then notify the owner (+0x160).
+// WIP: only block layout: the original places the `frac = 0` path out of line
+// (after the +0x21D block, jumping back); ours stores 0 up front. Tried
+// if/else, inverted condition, goto into the refund loop.
+class Vt52F320Owner {
+public:
+    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
+    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS627428(i0) VS627428(i1) VS627428(i2)
+    VS627428(i3) VS627428(i4) VS627428(i5) VS627428(i6) VS627428(i7)
+    virtual void Notify_160(int code, int a2, int a3, float x, float y, int a6, int a7);  // +0x160
+};
+class Vt52F320Self {
+public:
+    VS10_627428(a) VS10_627428(b) VS627428(c0) VS627428(c1) VS627428(c2) VS627428(c3)
+    VS627428(c4) VS627428(c5) VS627428(c6) VS627428(c7)
+    virtual void Remove_70();                                       // +0x70
+};
+WIP_FUNC(0x52F320)
+void C_vt627428::Cancel_52F320()
+{
+    float frac;
+    M_52C190(0);
+    if (field_36 & 1)
+        owner_0C->M_4AD860(this);
+    frac = 0.0f;
+    if ((unsigned char)field_48 < 2 && hp_30 >= 1.0f) {
+        float t = (float)((Master627428*)field_08)->f17e;
+        frac = (t - field_218) / t;
+        if (frac > 1.0f)
+            frac = 1.0f;
+    }
+    if (field_21D && hp_30 > 0.0f)
+        frac = 1.0f;
+    if (frac > 0.0f) {
+        for (int i = 0; i < 3; i++) {
+            short type = ((Master627428*)field_08)->cost[i].type;
+            if (type >= 0 && ((Master627428*)field_08)->cost[i].flag)
+                owner_0C->Vt_78(type, ((Master627428*)field_08)->cost[i].amount * frac, 0);
+        }
+    }
+    if (field_249)
+        M_532C60(0);
+    hp_30 = 0.0f;
+    if ((unsigned char)field_48 < 2 && field_21D)
+        ((Vt52F320Self*)this)->Remove_70();
+    ((Vt52F320Owner*)owner_0C)->Notify_160(6, -1, 0, x_38, y_3c, field_24C, -1);
+}
+
 MATCH_FUNC(0x52F480)
 void C_vt627428_52F480::Found_52F480()
 {
@@ -1144,16 +1419,23 @@ int C_vt627428::Vt_52F700(short* a, short* b, short* c, char* d, int e)
 struct Tile531550 {
     char pad_00[5];
     char terrain_5;            // +5
-    char pad_06[0x1c - 6];
+    char pad_06[0xd - 6];
+    unsigned char count_d;     // +0xD objects on the tile
+    char pad_0e[0x14 - 0xe];
+    C_vt627428** objs_14;      // +0x14
+    char pad_18[0x1c - 0x18];
 };
 class Map531550 {
 public:
     char pad_00[8];
     int width_8;               // +8
     int height_c;              // +C
-    char pad_10[0x8e8c - 0x10];
+    int f10;                   // +0x10
+    char pad_14[0x8e8c - 0x14];
     Tile531550** rows;         // +8E8C
     void M_481BA0(int a, int b, int x0, int y0, int x1, int y1, char terrain, int c, int d);
+    C_vt627428* Get_5EA420(int id);
+    int M_5CE6E0(int player, int type, int a3, int a4);
 };
 class World531550 {
 public:
@@ -1224,6 +1506,103 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
     if (a1->hp_30 < g_61c598 && ((Master627428*)field_08)->f10 == 0x2a)
         ((Vt531120*)a1)->V8C(0.0f, 0, 1);
     return res;
+}
+
+// 0x534770 — spawn (vtable +0x334): units with a +0x198 batch size emit
+// up to that many (minus the +0x19C pending count) through 0x534C10, each at
+// a random offset in the master's +0x19C/+0x1A0 box; the first spawn of a
+// batch (or no batch) then goes through base 0x435170.
+// WIP: logic/branches match; register roles differ: original keeps the batch
+// max then n in ebx, count in eax and a late-pushed ebp loop counter; ours
+// caches a4 in ebx and n/count in ebp (tried separate count/i, float a4).
+WIP_FUNC(0x534770)
+char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
+{
+    char first = 0;
+    Master627428* m = (Master627428*)field_08;
+    if (m->f144 < 0 && (m->f1a8 < 0 || m->f1a8 >= owner_0C->f70))
+        return 0;
+    unsigned char max = m->f198;
+    if (max) {
+        int n = (int)*(float*)&field_198;
+        if (!field_19C)
+            first = 1;
+        if (n > max)
+            n = max;
+        n -= (unsigned char)field_19C;
+        int count;
+        int k;
+        if (m->class_16 != 0xd) {
+            if (m->f19c <= 0.0f && m->f1a0 <= 0.0f)
+                k = 1;
+            else
+                k = rand() * 2 / 0x7fff + 1;
+            if (k < n) {
+                field_168 = 0.05f;
+                field_19C += k;
+                count = k;
+                goto SPAWN;
+            }
+        }
+        count = n;
+        field_19C = 0;
+    SPAWN:
+        if (first)
+            count--;
+        for (; count > 0; count--) {
+            m = (Master627428*)field_08;
+            float dx = rand() * m->f19c * 3.0518509e-05f - m->f19c * 0.5f;
+            m = (Master627428*)field_08;
+            float dy = rand() * m->f1a0 * 3.0518509e-05f - m->f1a0 * 0.5f;
+            sub_534C10(x, y, z, a4, dx, dy, 0, 0);
+        }
+        if (!first)
+            return 0;
+    }
+    if (((Master627428*)field_08)->f144 >= 0)
+        return Base_435170(x, y, z, a4);
+    return 0;
+}
+
+// 0x534580 — change owner (C_vt627844 slot +0x4C): recolour the attached
+// sprites, leave the old owner's tables, rejoin the new owner's, refresh the
+// master copy fields and announce order 0x20B. Class 1 relays to 0x408960.
+class T419700AI { public: void M_419700(int a); };
+MATCH_FUNC(0x534580)
+void C_vt627428::SetOwner_534580(Owner531120* p)
+{
+    if (field_04 >= 0) {
+        for (int i = 0; i < 9; i++)
+            if (field_138[i])
+                field_138[i]->color_5 = (unsigned char)p->id_9c;
+    }
+    if (((Master627428*)field_08)->class_16 == 1) {
+        Base_408960(p);
+        return;
+    }
+    if (!p->types_74[((Master627428*)field_08)->f10])
+        return;
+    if (field_36 & 1)
+        owner_0C->M_4AD860(this);
+    M_527680();
+    owner_0C->Vt_114(this, field_49, field_4A, field_58);
+    field_58 = p->Vt_110(this, field_49, field_4A);
+    if (field_48 == 2)
+        ((Vt627428G*)this)->Unvis_F4(owner_0C, 0, -1, 0);
+    sub_532F10(this, -1.0f);
+    owner_0C = p;
+    sub_532F10(this, 1.0f);
+    if (M_537C50()) {
+        ((Master627428*)field_08)->f6d = p->types_74[((Master627428*)field_08)->f10]->f6d;
+        if (((Master627428*)field_08)->f10 == 0x252)
+            ((Master627428*)field_08)->f2c = p->types_74[0x252]->f2c;
+    }
+    if (field_48 == 2)
+        ((Vt627428G*)this)->Vis_F0(owner_0C, 0, -1, 0);
+    M_5275B0();
+    if (field_6C)
+        ((T419700AI*)field_6C)->M_419700(((Owner531120*)owner_0C)->map_8c->f10);
+    ((Vt531120*)this)->V170(field_04, field_04, 0x20b, p->id_9c, 0, 0);
 }
 
 // 0x534700 — travel factor: 1.25 when the +0x368 slot accepts a1, else 0.75
@@ -1553,12 +1932,9 @@ void C_vt627428::M_531BC0(int a1)
     field_23C = a1;
     if (a1 == 1)
         field_114 = ((W531BC0*)g_6645c4)->f41c->f10;
-}// Slot +0x378 init override. Remaining diff: ours caches field_08 in edi from the
-// 0x12/0x35 test to the 0x50 test (original reloads it, pushes edi only in the
-// cost loop) and stores the three 0.0f at +0x170 with ebx, not a fresh xor eax.
-// Tried: chained/inline-helper/explicit-this zeroing, volatile, separate struct
-// view of +0x08, early return, local caching. All the same 46-line diff.
-WIP_FUNC(0x532FB0)
+}// Slot +0x378 init override. The +0x170 triple is an (unrolled) 3-step loop:
+// that is what gives the original's fresh `xor eax,eax` stores.
+MATCH_FUNC(0x532FB0)
 int C_vt627428::Vt_532FB0(int a1, int a2, int a3, int a4, int a5)
 {
     field_6C = 0;
@@ -1585,9 +1961,8 @@ int C_vt627428::Vt_532FB0(int a1, int a2, int a3, int a4, int a5)
         field_44 = 100.0f;
         field_4C = 0x22;
     }
-    field_170 = 0.0f;
-    field_174 = 0.0f;
-    field_178 = 0.0f;
+    for (int i = 0; i < 3; i++)
+        (&field_170)[i] = 0.0f;
     field_17C = (short)(owner_0C->res_a8->f[0x104 / 4] * 1000.0f);
     field_18C = -1.0f;
     field_190 = -1.0f;
@@ -1606,10 +1981,564 @@ int C_vt627428::Vt_532FB0(int a1, int a2, int a3, int a4, int a5)
     return 1;
 }
 
+// 0x533170 — load (C_vt627844, called by the 0x532DE0 stream ctor): base
+// load 0x4349F0, +0x4E = 0x46, then the version-gated +0x170.. state; the
+// +0x195 own-master flag reads a private type-70 (0x597A40) or type-80
+// (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
+// the AI (slot +0x374) and loads it.
+#ifndef MATCHED_NATIVE
+extern float g_6611fc;                                         // save version
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
+class T533170Master70 {           // local view kept: real load ctor (0x597A40) for the new-expression EH state
+public:
+    T533170Master70(int fd, void* t44, void* t3c, int load);
+    char body_[0x1b8];
+};
+class T533170Master80 {           // local view kept: real load ctor (0x5961B0) for the new-expression EH state
+public:
+    T533170Master80(int fd, void* t44, void* t3c, int load);
+    char body_[0x214];
+};
+struct T533170Tables { char pad_00[0x3c]; void* t3c; char pad_40[4]; void* t44; };
+class Load6C533170 { public: virtual void v0(); virtual void v1(); virtual void Load(int fd); };
+MATCH_FUNC(0x533170)
+int C_vt627428::Load_533170(int fd, int a2)
+{
+    field_6C = 0;
+    field_1A4 = 0;
+    Load_4349F0(fd, a2);
+    field_4E = 0x46;
+    field_198 = *(int*)((char*)field_08 + 0x194);
+    if (g_6611fc >= 9.07f)
+        sub_4BE980(fd, &field_19C, 1);
+    else
+        field_19C = 0;
+    if (g_6611fc >= 9.25f)
+        sub_4BE980(fd, &field_19D, 1);
+    else
+        field_19D = 0;
+    sub_4BE980(fd, &field_195, 1);
+    if (field_195) {
+        char type;
+        sub_4BE980(fd, &type, 1);
+        if (type == 0x46)
+            field_08 = new T533170Master70(fd, ((T533170Tables*)owner_0C->map_8c)->t44,
+                                           ((T533170Tables*)owner_0C->map_8c)->t3c, 1);
+        else if (type == 0x50)
+            field_08 = new T533170Master80(fd, ((T533170Tables*)owner_0C->map_8c)->t44,
+                                           ((T533170Tables*)owner_0C->map_8c)->t3c, 1);
+    }
+    if (g_6611fc >= 9.26f) {
+        for (int i = 0; i < 6; i++)
+            sub_4BE980(fd, (short*)&field_170 + i, 2);
+    } else if (g_6611fc >= 9.06f) {
+        for (int i = 0; i < 5; i++)
+            sub_4BE980(fd, (short*)&field_170 + i, 2);
+        ((short*)&field_170)[5] = 0;
+    } else {
+        for (int i = 0; i < 3; i++)
+            ((int*)&field_170)[i] = 0;
+    }
+    if (g_6611fc >= 9.16f)
+        sub_4BE980(fd, &field_17C, 2);
+    else
+        field_17C = (short)(owner_0C->res_a8->f[0x104 / 4] * 1000.0f);
+    if (g_6611fc >= 9.61f)
+        sub_4BE980(fd, &field_180, 4);
+    else
+        field_180 = 0;
+    if (g_6611fc >= 9.65f)
+        sub_4BE980(fd, &field_1A0, 4);
+    else
+        field_1A0 = 0;
+    int has;
+    sub_4BE980(fd, &has, 4);
+    if (has == 1) {
+        ((Vt531120*)this)->Vt_374();
+        if (field_6C)
+            ((Load6C533170*)field_6C)->Load(fd);
+    }
+    if (g_6611fc >= 10.30f) {
+        sub_4BE980(fd, &field_184, 1);
+        sub_4BE980(fd, &field_188, 4);
+        sub_4BE980(fd, &field_18C, 4);
+        sub_4BE980(fd, &field_190, 4);
+    } else {
+        field_184 = 0;
+        field_188 = -1;
+        field_18C = -1.0f;
+        field_190 = -1.0f;
+    }
+    if (g_6611fc >= 10.42f)
+        sub_4BE980(fd, &field_1A8, 4);
+    else
+        field_1A8 = 0;
+    if (g_6611fc >= 10.46f)
+        sub_4BE980(fd, &field_194, 1);
+    else
+        field_194 = 0;
+    return 1;
+}
+#endif
+
 MATCH_FUNC(0x533510)
 T545050* C_vt627428::Vt_533510()
 {
     return new T545050(this);
+}
+
+// 0x533570 — save (C_vt627844 slot +0x30): base 0x434B20, then the +0x170..
+// state; the +0x195 own-master flag saves the master, +0x6C AI saves itself.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+class SaveV08 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Save(int fd); };
+class SaveV6C { public: virtual void v0(); virtual void Save(int fd); };
+MATCH_FUNC(0x533570)
+void C_vt627428::Save_533570(int fd)
+{
+    Base_434B20(fd);
+    sub_4BEBD0(fd, &field_19C, 1);
+    sub_4BEBD0(fd, &field_19D, 1);
+    sub_4BEBD0(fd, &field_195, 1);
+    if (field_195)
+        ((SaveV08*)field_08)->Save(fd);
+    for (int i = 0; i < 6; i++)
+        sub_4BEBD0(fd, (short*)&field_170 + i, 2);
+    sub_4BEBD0(fd, &field_17C, 2);
+    sub_4BEBD0(fd, &field_180, 4);
+    sub_4BEBD0(fd, &field_1A0, 4);
+    int has;
+    if (field_6C) {
+        has = 1;
+        sub_4BEBD0(fd, &has, 4);
+        ((SaveV6C*)field_6C)->Save(fd);
+    } else {
+        has = 0;
+        sub_4BEBD0(fd, &has, 4);
+    }
+    sub_4BEBD0(fd, &field_184, 1);
+    sub_4BEBD0(fd, &field_188, 4);
+    sub_4BEBD0(fd, &field_18C, 4);
+    sub_4BEBD0(fd, &field_190, 4);
+    sub_4BEBD0(fd, &field_1A8, 4);
+    sub_4BEBD0(fd, &field_194, 1);
+}
+
+// 0x5354D0..0x537DE0 — "work on unit `id`" orders (vtable +0x18C.. slots): skip
+// when the current action already targets it (a2 = 0), retarget a current
+// action of the same kind, else build the action (ctor(this, r, target),
+// r from slot +0x320) and queue it through slot +0x318. 0x535980 (kind 0x6A)
+// first upgrades the master through slot +0x5C.
+// local view kept: the action base (0x409600 family) has no header yet.
+class Act627428 {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14();
+    virtual short Kind_18();                                         // +0x18
+    virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28();
+    virtual void v2c(); virtual void v30();
+    virtual void Retarget_34(C_vt627428* t, float x, float y, float z); // +0x34
+    virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44();
+    virtual void v48();
+    virtual C_vt627428* Target_4C();                                 // +0x4C
+    short id_4;                                                      // +0x04
+};
+MATCH_FUNC(0x5354D0)
+int C_vt627428::Task_5354D0(int id, int a2)
+{
+    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
+        acts_130->Top_406170()->Kind_18() == 0x6e)
+        return 1;
+    if (acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Kind_18() == 0x6e) {
+        acts_130->Top_406170()->Retarget_34(target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    TKey545850* r = ((Vt531120*)this)->V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    if (!r)
+        return 0;
+    T543310* task = new T543310((int)this, r, (int)target);
+    if (!task)
+        return 0;
+    acts_130->Clear_4058C0();
+    ((Vt531120*)this)->V_318((T548220*)task);
+    return 1;
+}
+MATCH_FUNC(0x535660)
+int C_vt627428::Task_535660(int id, int a2)
+{
+    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
+        acts_130->Top_406170()->Kind_18() == 0x68)
+        return 1;
+    if (acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Kind_18() == 0x68) {
+        acts_130->Top_406170()->Retarget_34(target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    TKey545850* r = ((Vt531120*)this)->V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    if (!r)
+        return 0;
+    T53F470* task = new T53F470((int)this, r, (int)target);
+    if (!task)
+        return 0;
+    acts_130->Clear_4058C0();
+    ((Vt531120*)this)->V_318((T548220*)task);
+    return 1;
+}
+MATCH_FUNC(0x5357F0)
+int C_vt627428::Task_5357F0(int id, int a2)
+{
+    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
+        acts_130->Top_406170()->Kind_18() == 0x69)
+        return 1;
+    if (acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Kind_18() == 0x69) {
+        acts_130->Top_406170()->Retarget_34(target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    TKey545850* r = ((Vt531120*)this)->V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    if (!r)
+        return 0;
+    T542A80* task = new T542A80((int)this, r, (int)target);
+    if (!task)
+        return 0;
+    acts_130->Clear_4058C0();
+    ((Vt531120*)this)->V_318((T548220*)task);
+    return 1;
+}
+MATCH_FUNC(0x535980)
+int C_vt627428::Task_535980(int id, int a2)
+{
+    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
+        acts_130->Top_406170()->Kind_18() == 0x6a)
+        return 1;
+    if (acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Kind_18() == 0x6a) {
+        acts_130->Top_406170()->Retarget_34(target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    void* t;
+    if (((Master627428*)field_08)->f10c == 1 && (t = owner_0C->types_74[0x9c]) != 0 ||
+        ((Master627428*)field_08)->f10c == 2 && (t = owner_0C->types_74[0xde]) != 0)
+        ((Vt531120*)this)->V_5C(t);
+    TKey545850* r = ((Vt531120*)this)->V_320(target, target->x_38, target->y_3c, target->field_40, 0x6a);
+    if (!r)
+        return 0;
+    T548640* task = new T548640((int)this, r, (int)target);
+    if (!task)
+        return 0;
+    acts_130->Clear_4058C0();
+    ((Vt531120*)this)->V_318((T548220*)task);
+    return 1;
+}
+MATCH_FUNC(0x535B50)
+int C_vt627428::Task_535B50(int id, int a2)
+{
+    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
+        acts_130->Top_406170()->Kind_18() == 0x65)
+        return 1;
+    if (acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Kind_18() == 0x65) {
+        acts_130->Top_406170()->Retarget_34(target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    TKey545850* r = ((Vt531120*)this)->V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    if (!r)
+        return 0;
+    T53D900* task = new T53D900((int)this, r, (int)target);
+    if (!task)
+        return 0;
+    acts_130->Clear_4058C0();
+    ((Vt531120*)this)->V_318((T548220*)task);
+    return 1;
+}
+MATCH_FUNC(0x535CE0)
+int C_vt627428::Task_535CE0(int id, int a2)
+{
+    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
+        acts_130->Top_406170()->Kind_18() == 0x6f)
+        return 1;
+    if (acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Kind_18() == 0x6f) {
+        acts_130->Top_406170()->Retarget_34(target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    TKey545850* r = ((Vt531120*)this)->V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    if (!r)
+        return 0;
+    T54B0F0* task = new T54B0F0((int)this, r, (int)target);
+    if (!task)
+        return 0;
+    acts_130->Clear_4058C0();
+    ((Vt531120*)this)->V_318((T548220*)task);
+    return 1;
+}
+// 0x536CE0 / 0x536E80 — start the master's task (kind 0x6A repair / 0x7A
+// gather or 0x87 build, from the +0xF8 task list) on unit t: retarget the
+// current action when it is that task (0x406140), else build it through the
+// action list's slot +8 and queue it (slot +0x318); then tell the unit AI.
+// 0x536CE0 first upgrades the master (slot +0x5C) unless it is 0x9C/0xDE.
+struct Task627428 { char pad_00[6]; short w6; short w8; };
+struct TaskList627428 { char pad_00[4]; Task627428** items_4; short count_8; };
+MATCH_FUNC(0x536CE0)
+void C_vt627428::Repair_536CE0(C_vt627428* t)
+{
+    if (t == this || !t)
+        return;
+    Master627428* m = (Master627428*)field_08;
+    if (m->f10 != 0x9c && m->f10 != 0xde) {
+        void* type;
+        if (m->f10c == 1)
+            type = owner_0C->types_74[0x9c];
+        else
+            type = owner_0C->types_74[0xde];
+        if (!type)
+            return;
+        ((Vt531120*)this)->V_5C(type);
+        m = (Master627428*)field_08;
+        if (m->f10 != 0x9c && m->f10 != 0xde)
+            return;
+    }
+    TaskList627428* list = m->tasks_f8;
+    if (!list)
+        return;
+    Task627428* task = 0;
+    int n = list->count_8;
+    for (int i = 0; i < n; i++) {
+        task = list->items_4[i];
+        if (task) {
+            if (task->w6 == 0x6a && task->w8 == -1)
+                break;
+            task = 0;
+        }
+    }
+    short kind;
+    void* cur = acts_130->Task_4061B0();
+    if (cur && task == cur && acts_130->Retarget_406140(t, t->x_38, t->y_3c, t->field_40)) {
+        kind = acts_130->Top_406170()->Kind_18();
+    } else if (task && (cur = acts_130->Make_08(task, t, t->x_38, t->y_3c, t->field_40)) != 0) {
+        kind = ((Act627428*)cur)->Kind_18();
+        ((Vt531120*)this)->V_318((T548220*)cur);
+    } else {
+        kind = 0;
+    }
+    if (field_6C) {
+        int a = -1;
+        int b = -1;
+        if (kind == 0x6a) {
+            b = 0x26a;
+            a = 0x2ce;
+        }
+        ((T61CE24AI*)field_6C)->SetA_412BE0(a);
+        ((T61CE24AI*)field_6C)->SetB_412BF0(b);
+        ((T61CE24AI*)field_6C)->Set_416DA0(t->field_04, ((Master627428*)t->field_08)->class_16,
+                                           t->x_38, t->y_3c, t->field_40);
+        ((T61CE24AI*)field_6C)->Flush_416ED0();
+    }
+}
+
+MATCH_FUNC(0x536E80)
+void C_vt627428::Work_536E80(C_vt627428* t, unsigned char mode)
+{
+    if (t == this)
+        return;
+    TaskList627428* list = ((Master627428*)field_08)->tasks_f8;
+    Task627428* found = 0;
+    int n = list->count_8;
+    int i;
+    for (i = 0; i < n; i++) {
+        Task627428* task = list->items_4[i];
+        switch (mode) {
+        case 1:
+            if (task->w6 == 0x7a && task->w8 == 3)
+                found = task;
+            break;
+        case 2:
+            if (task->w6 == 0x87 && task->w8 == 4)
+                found = task;
+            break;
+        }
+        if (found)
+            break;
+    }
+    if (!found)
+        return;
+    void* cur;
+    if (mode == 2) {
+        if (!acts_130->Top_406170() || acts_130->Top_406170()->id_4 != 0x87)
+            goto MAKE;
+        cur = found;
+    } else {
+        cur = acts_130->Task_4061B0();
+    }
+    if (cur && found == cur && acts_130->Retarget_406140(t, t->x_38, t->y_3c, t->field_40)) {
+        acts_130->Top_406170()->Kind_18();
+    } else {
+    MAKE:
+        Act627428* a = acts_130->Make_08(found, t, t->x_38, t->y_3c, t->field_40);
+        if (a) {
+            a->Kind_18();
+            ((Vt531120*)this)->V_318((T548220*)a);
+        }
+    }
+    if (field_6C) {
+        ((T61CE24AI*)field_6C)->SetA_412BE0(-1);
+        ((T61CE24AI*)field_6C)->SetB_412BF0(-1);
+        ((T61CE24AI*)field_6C)->Set_416DA0(t->field_04, ((Master627428*)t->field_08)->class_16,
+                                           t->x_38, t->y_3c, t->field_40);
+        ((T61CE24AI*)field_6C)->Flush_416ED0();
+    }
+}
+
+// 0x537330 — vtable +0x260 (can unit type `type` of player p use this?):
+// own or mutually allied players (a3 = 1) only; a kind-0x46 type at a class
+// 0x14 building, or a kind-0x50 holder (or its +0x1C4 transport) that is
+// healthy and has room and whose +0x200 class mask allows the type's class;
+// then slot +0xDC must report 1.
+// WIP: layout matches; registers only: the original loads +0x1C4 into eax
+// then ebp (ours straight into ebp) and keeps the class mask in al with the
+// switch value in ecx (ours cl/eax). An `int ok = mask & N` switch fixed both
+// registers but not the per-case test/je; char/int mask, if/else u tried.
+class VtDC627428 {
+public:
+    V16_531120(0) V16_531120(1) V16_531120(2)
+    VS531120(30) VS531120(31) VS531120(32) VS531120(33) VS531120(34) VS531120(35) VS531120(36)
+    virtual char V_DC();                                            // +0xDC
+};
+WIP_FUNC(0x537330)
+int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
+{
+    if (!p)
+        return 0;
+    if (p != owner_0C) {
+        if (a3 != 1)
+            return 0;
+        if (owner_0C->Vt_1c(p->id_9c) != 1)
+            return 0;
+        if (!p->Vt_1c(owner_0C->id_9c))
+            return 0;
+    }
+    if (field_48 == 2 && ((Master627428*)field_08)->class_16 == 0x14 &&
+        p->types_74[type]->kind_4 == 0x46) {
+        if (owner_0C->map_8c->M_5CE6E0(p->id_9c, type, 3, 0x14) != 1)
+            return 0;
+        return ((VtDC627428*)this)->V_DC() == 1;
+    }
+    if (field_48 != 2)
+        return 0;
+    if (p->types_74[type]->kind_4 != 0x46)
+        return 0;
+    if (((Master627428*)field_08)->kind_4 != 0x50)
+        return 0;
+    C_vt627428* t = (C_vt627428*)field_1c4;
+    C_vt627428* u = t ? t : this;
+    if (!(u->hp_30 > ((Master627428*)u->field_08)->hp_2a * 0.2))
+        return 0;
+    if (((Master627428*)u->field_08)->b_30 <= 0)
+        return 0;
+    if (owner_0C->map_8c->M_5CE6E0(p->id_9c, type, 3, 3) != 1)
+        return 0;
+    unsigned char mask = ((Master627428*)u->field_08)->f200;
+    switch (p->types_74[type]->class_16) {
+    case 0: case 6: case 44: case 45: case 46: case 50: case 56:
+        if (!(mask & 2))
+            goto FAIL;
+        break;
+    case 12: case 36: case 47: case 57:
+        if (!(mask & 4))
+            goto FAIL;
+        break;
+    case 4: case 19:
+        if (!(mask & 1))
+            goto FAIL;
+        break;
+    case 18: case 42: case 43:
+        if (!(mask & 8))
+            goto FAIL;
+        break;
+    default:
+        goto FAIL;
+    }
+    return ((VtDC627428*)u)->V_DC() == 1;
+FAIL:
+    return 0;
+}
+
+// 0x5362A0 — vtable +0x364: scan the objects on map tile (x, y) for a new
+// class-0x22 object whose direction sector (table 0x655C70 by its +0x35
+// byte) box overlaps (x0..y1); then count +1/-1 into *count depending on
+// whether the angle to `from` lies in that sector's primary/secondary arc.
+struct Dir655C70 { float a0, a1, b0, b1; float off[4]; };
+extern Dir655C70 g_655c70[];
+extern float g_62117c;  // 2*pi
+extern int __cdecl sub_5532F0(float x0, float y0, float x1, float y1,
+                              float bx0, float by0, float bx1, float by1);
+MATCH_FUNC(0x5362A0)
+int C_vt627428::Scan_5362A0(C_vt627428* from, int x, int y, float x0, float y0,
+                            float x1, float y1, Map531550* map, C_vt627428* last,
+                            float* angle, int* count)
+{
+    if (y < 0 || y >= map->height_c || x < 0 || x >= map->width_8)
+        return 0;
+    Tile531550* t = &map->rows[y][x];
+    for (int i = 0; i < t->count_d; i++) {
+        C_vt627428* o = t->objs_14[i];
+        if (((Master627428*)o->field_08)->class_16 != 0x22 || o == last)
+            continue;
+        last = o;
+        if (*(int*)angle == 0xbf800000) {
+            *angle = (float)atan2(from->y_3c - y_3c, from->x_38 - x_38);
+            if (*angle < 0.0f)
+                *angle += g_62117c;
+        }
+        int k = o->field_35;
+        if (sub_5532F0(x0, y0, x1, y1, x0 + g_655c70[k].off[0], y0 + g_655c70[k].off[1],
+                       x1 + g_655c70[k].off[2], y1 + g_655c70[k].off[3])) {
+            if (k < 0x19 && *angle >= g_655c70[k].a0 && *angle <= g_655c70[k].a1 ||
+                *angle >= g_655c70[k].b0 && *angle <= g_655c70[k].b1) {
+                (*count)++;
+                return 1;
+            }
+            (*count)--;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x537DE0)
+int C_vt627428::Task_537DE0(int id, int a2)
+{
+    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    if (!target)
+        return 0;
+    if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
+        acts_130->Top_406170()->Kind_18() == 0x95)
+        return 1;
+    if (acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Kind_18() == 0x95) {
+        acts_130->Top_406170()->Retarget_34(target, target->x_38, target->y_3c, target->field_40);
+        return 1;
+    }
+    TKey545850* r = ((Vt531120*)this)->V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    if (!r)
+        return 0;
+    T549350* task = new T549350((int)this, r, (int)target);
+    if (!task)
+        return 0;
+    acts_130->Clear_4058C0();
+    ((Vt531120*)this)->V_318((T548220*)task);
+    return 1;
 }
 
 // 0x533FC0 — vtable +0x358: units of master class 0x3A/1/0x2A skip the
@@ -1882,6 +2811,34 @@ void C_vt627428::M_531F30(int a1, int a2, int a3)
     ((T41A3F0Call*)this)->M_41A3F0(a1, a2, a3);
     if (field_249)
         M_532C60(0);
+}
+
+// 0x531F60 — cost of reaching (x, y): the gap between the point and this
+// object's footprint (2 * master radii), at least 0.1, scaled by
+// (gap / map width + 0.3) * a3 * 2 / a4.
+struct T531F60Map { char pad_00[8]; int width_8; };
+struct T531F60World { char pad_00[0x34]; T531F60Map* map_34; };
+MATCH_FUNC(0x531F60)
+float C_vt627428::Cost_531F60(float x, float y, float a3, float a4)
+{
+    Master627428* m;
+    float dx = x - x_38;
+    float dy = y - y_3c;
+    if (dx < 0.0f)
+        dx = -dx;
+    if (dy < 0.0f)
+        dy = -dy;
+    m = (Master627428*)field_08;
+    dx -= m->f34 + m->f34;
+    dy -= m->f38 + m->f38;
+    if (dx < 0.0f)
+        dx = 0.0f;
+    if (dy < 0.0f)
+        dy = 0.0f;
+    float d = (float)sqrt(dy * dy + dx * dx);
+    if (d < 0.1f)
+        d = 0.1f;
+    return (d / (float)((T531F60World*)owner_0C->map_8c)->map_34->width_8 + 0.3f) * d * a3 * 2.0f / a4;
 }
 
 // 0x532C10 — (x, y) is free for type p (its +0x24 blocked test): copy it out.
@@ -2526,6 +3483,41 @@ char C_vt627428::M_52DBA0(float a1)
     return 2;
 }
 
+// 0x52DC20 — vtable +0x370 repair override: walls/gates (0x33/0x36) repair
+// directly; a linked part (+0x1C4) forwards to its parent, otherwise the
+// four +0x1C8 parts are repaired too, then the payer pays for the hit
+// points actually restored (2 = cannot afford).
+class Vt52DC20 {
+public:
+    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
+    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS10_627428(i) VS10_627428(j)
+    VS10_627428(k) VS10_627428(l) VS10_627428(m) VS10_627428(n) VS10_627428(o)
+    VS10_627428(p) VS10_627428(q) VS10_627428(r) VS10_627428(s) VS10_627428(t)
+    VS10_627428(u) VS10_627428(v)
+    virtual char Repair_370(float amount, Own536B20* payer, int a3);  // +0x370
+};
+MATCH_FUNC(0x52DC20)
+char C_vt627428::Repair_52DC20(float amount, Own536B20* payer, int a3)
+{
+    Master627428* m = (Master627428*)field_08;
+    short c = m->class_16;
+    if (c == 0x33 || c == 0x36)
+        return Repair_536BE0(amount, payer, a3);
+    int id = m->f10;
+    if (a3 && field_1c4)
+        return ((Vt52DC20*)field_1c4)->Repair_370(amount, payer, 1);
+    for (int i = 0; i < 4; i++)
+        if (table[i])
+            ((Vt52DC20*)table[i])->Repair_370(amount, payer, 0);
+    int hp = ((Master627428*)field_08)->hp_2a;
+    float fhp = (float)hp;
+    if (amount + hp_30 > fhp)
+        amount = fhp - hp_30;
+    if (payer->CanMake_59F980(id, amount / (hp + hp), 1))
+        return Repair_536BE0(amount, payer, 1);
+    return 2;
+}
+
 // 0x52F840 — vtable +0x2F4: facing sync unless the subtype excludes it.
 MATCH_FUNC(0x52F840)
 void C_vt627428::M_52F840()
@@ -2805,7 +3797,8 @@ struct Map531960 {
     char pad_00[8];
     int width_8;               // +8
     int height_c;              // +C
-    char pad_10[0x8e8c - 0x10];
+    int f10;                   // +0x10
+    char pad_14[0x8e8c - 0x14];
     Tile531960** rows;         // +8E8C
 };
 MATCH_FUNC(0x531960)
@@ -2854,11 +3847,9 @@ void C_vt627428::M_531960()
 }
 
 // 0x532CD0 — 0x627844 constructor: base 0x434740(a1..a5, 0), defaults for
-// +0x170..+0x1A0, then Init 0x532FB0(a1..a5) when a6.
-// WIP: the original zeroes the +0x170 float triple through `lea ecx` and a
-// fresh `xor eax,eax` after the vptr store; ours folds it into ebx stores
-// (same issue as 0x52C930). Tried: plain stores, inline Vec ctor (default,
-// default args, chained), member-init with args, inline Set().
+// +0x17C..+0x1A0 (mem-init list: stored before the vptr), the +0x170 triple
+// cleared in the body (intrinsic memset: `lea ecx` + fresh `xor eax,eax`
+// after the vptr store), then Init 0x532FB0(a1..a5) when a6.
 #ifndef MATCHED_NATIVE
 class B532CD0 {
 public:
@@ -2869,7 +3860,6 @@ public:
 };
 struct Vec532CD0 {
     float x, y, z;
-    Vec532CD0() { z = y = x = 0.0f; }
 };
 class U_532CD0 : public B532CD0 {
 public:
@@ -2886,25 +3876,55 @@ public:
     U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6);
     int Init_532FB0(int a1, int a2, int a3, int a4, int a5);
 };
-WIP_FUNC(0x532CD0)
+#pragma intrinsic(memset)
+MATCH_FUNC(0x532CD0)
 U_532CD0::U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6)
-    : B532CD0(a1, a2, a3, a4, a5, 0)
+    : B532CD0(a1, a2, a3, a4, a5, 0), f17c(0), f180(0), f184(0), f188(-1), f18c(-1.0f), f190(-1.0f),
+      f194(0), f195(0), f198(0), f19c(0), f19d(0), f1a0(0)
 {
-    f18c = -1.0f;
-    f190 = -1.0f;
-    f17c = 0;
-    f180 = 0;
-    f184 = 0;
-    f188 = -1;
-    f194 = 0;
-    f195 = 0;
-    f198 = 0;
-    f19c = 0;
-    f19d = 0;
-    f1a0 = 0;
+    memset(&f170, 0, sizeof(f170));
     if (a6)
         Init_532FB0(a1, a2, a3, a4, a5);
 }
+#pragma function(memset)
+#endif
+
+// 0x532DE0 — 0x627844 stream constructor (fd, a2, load): base 0x4347F0(fd,
+// a2, 0), the 0x532CD0 defaults, then Load_533170(fd, a2) when load.
+#ifndef MATCHED_NATIVE
+class B532DE0 {
+public:
+    B532DE0(int a1, int a2, int a3);   // 0x4347F0
+    ~B532DE0();                        // 0x434860
+    virtual void V00();
+    char pad_04[0x170 - 4];
+};
+class U_532DE0 : public B532DE0 {
+public:
+    Vec532CD0 f170;            // +0x170
+    short f17c; char p17e[2];  // +0x17C
+    int f180;                  // +0x180
+    unsigned char f184; char p185[3];
+    int f188;                  // +0x188
+    float f18c, f190;          // +0x18C
+    unsigned char f194, f195; char p196[2];
+    int f198;                  // +0x198
+    unsigned char f19c, f19d; char p19e[2];
+    int f1a0;                  // +0x1A0
+    U_532DE0(int a1, int a2, int a3);
+    int Load_533170(int fd, int a2);
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x532DE0)
+U_532DE0::U_532DE0(int a1, int a2, int a3)
+    : B532DE0(a1, a2, 0), f17c(0), f180(0), f184(0), f188(-1), f18c(-1.0f), f190(-1.0f),
+      f194(0), f195(0), f198(0), f19c(0), f19d(0), f1a0(0)
+{
+    memset(&f170, 0, sizeof(f170));
+    if (a3)
+        Load_533170(a1, a2);
+}
+#pragma function(memset)
 #endif
 
 // 0x532F10 — credit `f` to the owner's resource +0x94 or +0xA0 by the
@@ -3083,6 +4103,75 @@ int C_vt627428::M_537C50()
     return 1;
 }
 
+// 0x530770 — leave the master's corpse object (+0x20C type of the gaia
+// player, created at the unit's position into g_74098c) holding 30% (+0.5)
+// of each cost resource; with nothing to hold it is removed again (slot
+// +0x70). Then the 0x538140 base step.
+// WIP: the original keeps the world in eax and reloads world->list[0] for the
+// Make_1c owner argument (ours caches the gaia player), and its cost loop
+// uses a 0-based i*6 induction with +0x16C/+0x16E displacements and r in bx
+// (ours CSEs field_08 + i). Tried: Master cost[i], short[9] view, inline getter.
+class T530770Pile {
+public:
+    VS10_627428(a) VS10_627428(b) VS627428(c0) VS627428(c1) VS627428(c2) VS627428(c3)
+    VS627428(c4) VS627428(c5) VS627428(c6) VS627428(c7)
+    virtual void Remove_70();                                       // +0x70
+    VS627428(d0) VS627428(d1) VS627428(d2) VS627428(d3) VS627428(d4)
+    virtual void Set_88(int attr, float v);                         // +0x88
+    VS10_627428(e) VS10_627428(f) VS10_627428(g) VS10_627428(h) VS10_627428(i)
+    VS10_627428(j) VS10_627428(k) VS10_627428(l) VS10_627428(m) VS10_627428(n)
+    VS10_627428(o) VS10_627428(p) VS10_627428(q) VS10_627428(r) VS10_627428(s)
+    VS10_627428(t) VS10_627428(u) VS10_627428(v) VS627428(w0) VS627428(w1)
+    virtual void Done_360();                                        // +0x360
+    char pad_04[0x170 - 4];
+    short res_170[6];                                               // +0x170
+};
+class T530770Type {
+public:
+    VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4) VS627428(a5) VS627428(a6)
+    virtual T530770Pile* Make_1c(void* owner, float x, float y, float z);  // +0x1C
+};
+struct T530770Player { char pad_00[0x74]; T530770Type** types_74; };
+struct T530770World { char pad_00[0x4c]; T530770Player** list_4c; };
+struct T530770Game { char pad_00[0x41c]; T530770World* world_41c; };
+extern T530770Pile* g_74098c;
+class T538140Call { public: void M_538140(); };
+static inline T530770Type* Type530770(T530770World* w, short id) { return w->list_4c[0]->types_74[id]; }
+WIP_FUNC(0x530770)
+void C_vt627428::M_530770()
+{
+    short id = *(short*)((char*)field_08 + 0x20c);
+    if (id != -1 && !field_1A4) {
+        T530770World* w = ((T530770Game*)g_6645c4)->world_41c;
+        T530770Type* t = Type530770(w, id);
+        if (t) {
+            g_74098c = t->Make_1c(w->list_4c[0], x_38, y_3c, field_40);
+            if (g_74098c) {
+                short total = 0;
+                for (int i = 0; i < 0x12; i += 6) {
+                    short r = *(short*)((char*)field_08 + i + 0x16c);
+                    if (r != -1 && *(short*)((char*)field_08 + i + 0x16e) > 0) {
+                        int k = M_536FF0(r);
+                        if (k != -1) {
+                            short v = (short)(*(short*)((char*)field_08 + i + 0x16e) * 0.3f + 0.5f);
+                            total += v;
+                            g_74098c->res_170[k] = v;
+                        }
+                    }
+                }
+                if (total > 0) {
+                    g_74098c->Set_88(12, (float)total);
+                    g_74098c->Done_360();
+                    ((T538140Call*)this)->M_538140();
+                    return;
+                }
+                g_74098c->Remove_70();
+            }
+        }
+    }
+    ((T538140Call*)this)->M_538140();
+}
+
 // 0x5308A0 — vtable +0x38: when footprint-active (+0x1C) and not cleared
 // (+0x1C4), clear the map cells in the master's radius footprint; run the
 // three-argument 0x436D50 move and, when the footprint guard still holds,
@@ -3162,6 +4251,71 @@ void C_vt627428::M_537F70(int kind, C_vt61CE24* target, float x, float y, float 
         self->field_6C->Notify_4199C0(a, b, self->CopyE4_407CB0(), -1, p);
     }
     self->field_6C->Flush_416ED0();
+}
+
+// 0x5382B0 — vtable +0x180 (use unit `id`): for kinds 0x36/0x33 with no
+// active 0x7C/0x7D action, kind 0x36 moves to the unit through slot +0x308;
+// otherwise (owner flag 0x48F970 set) slot +0x350 picks a 0x548220 node
+// (kind 0x36) or a 0x54C060 node (kind 0x33) for slot +0x318. Else base 0x435EB0.
+class T435EB0Call { public: int M_435EB0(int id, int a2); };
+MATCH_FUNC(0x5382B0)
+int C_vt627428::M_5382B0(int id, int a2)
+{
+    if (((Master627428*)field_08)->class_16 == 0x36 ||
+        ((Master627428*)field_08)->class_16 == 0x33) {
+        Obj406170* o = ((T406170*)acts_130)->M_406170();
+        if (o != 0) {
+            if (o->id_4 == 0x7d || o->id_4 == 0x7c)
+                return 0;
+        } else {
+            C_vt627428* t = owner_0C->map_8c->Get_5EA420(id);
+            if (!t)
+                return 0;
+            if (((Master627428*)field_08)->class_16 == 0x36) {
+                ((Vt531120*)this)->V_308(t, t->x_38, t->y_3c, t->field_40, 1, -1);
+                return 1;
+            }
+            if (owner_0C->F_48F970()) {
+                int v;
+                if (!((Vt531120*)this)->Vt_350(t, &v)) {
+                    if (((Master627428*)field_08)->class_16 == 0x36) {
+                        T548220* p = new T548220(this, -1);
+                        if (p)
+                            ((Vt531120*)this)->V_318(p);
+                        return 0;
+                    }
+                } else if (((Master627428*)field_08)->class_16 == 0x33) {
+                    T54C060* p = new T54C060((int)this, (int)t,
+                        *(int*)&x_38, *(int*)&y_3c, -1);
+                    if (p)
+                        ((Vt531120*)this)->V_318((T548220*)p);
+                    return 0;
+                }
+            }
+        }
+    }
+    return ((T435EB0Call*)this)->M_435EB0(id, a2);
+}
+
+// 0x538470 — vtable +0x184: same kind 0x36/0x33 gate as 0x538560, then relays
+// (a1, a2) to base 0x436220.
+class T436220Call { public: int M_436220(int a1, int a2); };
+MATCH_FUNC(0x538470)
+int C_vt627428::M_538470(int a1, int a2)
+{
+    if (((Master627428*)field_08)->class_16 == 0x36 ||
+        ((Master627428*)field_08)->class_16 == 0x33) {
+        Obj406170* o = ((T406170*)acts_130)->M_406170();
+        if (o != 0 && (o->id_4 == 0x7d || o->id_4 == 0x7c))
+            return 0;
+        if (((Master627428*)field_08)->class_16 == 0x36) {
+            T548220* p = new T548220(this, -1);
+            if (p)
+                ((Vt531120*)this)->V_318(p);
+            return 0;
+        }
+    }
+    return ((T436220Call*)this)->M_436220(a1, a2);
 }
 
 // 0x538560 — vtable +0x17C: for unit kinds 0x36/0x33 an active action whose

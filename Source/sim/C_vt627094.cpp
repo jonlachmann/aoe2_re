@@ -212,6 +212,60 @@ C_vt627094_526980::~C_vt627094_526980()
     t->field_64 = 0;
 }
 
+// 0x526B00 — re-init on an existing object id (vtable slot): bind unit/owner,
+// reset the draw state, place at (x, y, z) and re-attach to the owner.
+MATCH_FUNC(0x526B00)
+void C_vt627094::Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y, float z)
+{
+    field_14 = 0;
+    field_6c = 0;
+    field_76 = 0;
+    field_10 = 0;
+    field_0c = o;
+    field_08 = u;
+    field_1c = 0;
+    field_20 = 0;
+    field_30 = u->field_2a;
+    field_49 = field_30 > 0.0f;
+    field_4a = u->field_04 == 0x19;
+    field_35 = 0;
+    field_38 = -999.0f;
+    field_3c = -999.0f;
+    field_40 = 0;
+    field_28 = 0;
+    field_2a = 0;
+    field_2c = 0;
+    field_2e = 0;
+    field_36 = 0;
+    field_37 = 0;
+    field_4F = 0;
+    field_48 = 2;
+    field_34 = 0;
+    field_4b = 0;
+    field_58 = 0;
+    field_50 = 0;
+    field_54 = 0;
+    field_78 = -1;
+    field_7c = 0;
+    M_527560();
+    M_5275B0();
+    field_38 = x;
+    field_3c = y;
+    field_40 = z;
+    SetGraphic_52A380(field_08->field_18);
+    field_14 = 0;
+    if (field_10 && (field_10->field_70 & 4) && field_10->field_60 > 0) {
+        field_35 = rand_5FCA45() * field_10->field_60 / 32767;
+        if (field_35 >= field_10->field_60)
+            field_35 = field_10->field_60 - 1;
+    }
+    SetLocation(x, y, z);
+    field_58 = field_0c->V110(this, field_49, field_4a);
+    Set_52C120();
+    if (!g_664544 && field_08->field_44 && field_0c->field_9c == field_0c->field_8c->field_94)
+        field_08->field_44->Play_51FF10(1, 0, 0, -1, -1);
+}
+
 // (0x526CA0 — see the comment above the helper classes.)
 MATCH_FUNC(0x526CA0)
 void C_vt627094::Destroy_526CA0()
@@ -310,6 +364,142 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
     if (!g_664544 && field_08->field_44 && field_0c->field_9c == field_0c->field_8c->field_94)
         field_08->field_44->Play_51FF10(1, 0, 0, -1, -1);
     Set_52C120();
+    return 1;
+}
+
+// 0x526FD0 — load from a saved game (versioned by g_6611fc): owner player,
+// unit type, sprite record, sub-action index, position/state bytes, the
+// dropped pre-10.85 fields, the pushed values, the linked object id, then the
+// sprite object and the owner's object lists.
+extern float g_6611fc;
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
+class T526FD0Proto {              // local view kept: the world's +0x8C object is non-polymorphic in T627094Proto
+public:
+#define V526FD0_4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V526FD0_4(0) V526FD0_4(1) V526FD0_4(2) V526FD0_4(3) V526FD0_4(4) V526FD0_4(5)
+    V526FD0_4(6) V526FD0_4(7) V526FD0_4(8) V526FD0_4(9) V526FD0_4(10) V526FD0_4(11)
+    V526FD0_4(12) V526FD0_4(13) V526FD0_4(14) V526FD0_4(15) V526FD0_4(16)
+#undef V526FD0_4
+    virtual void v44();
+    virtual void V114(C_vt627094* o);                          // +0x114
+};
+MATCH_FUNC(0x526FD0)
+int C_vt627094::Load_526FD0(int fd, T627094Owner* o)
+{
+#ifndef MATCHED_NATIVE
+    T627094Proto* w = (T627094Proto*)o;
+    unsigned char player;
+    short id;
+    int sub;
+    int n;
+    int t1, t2, t3;
+    field_4e = 10;
+    sub_4BE980(fd, &player, 1);
+    field_0c = (T627094Owner*)w->field_4c[player];
+    sub_4BE980(fd, &id, 2);
+    field_08 = (T627094Unit*)field_0c->field_74[id];
+    sub_4BE980(fd, &id, 2);
+    if (id >= 0)
+        field_10 = (T627094Target*)w->field_44[id];
+    else
+        field_10 = 0;
+    field_14 = 0;
+    sub_4BE980(fd, &sub, 4);
+    if (sub == -1)
+        field_20 = 0;
+    else
+        field_20 = (C_vt627094*)(sub + 1);
+    sub_4BE980(fd, &field_30, 4);
+    sub_4BE980(fd, &field_48, 1);
+    sub_4BE980(fd, &field_49, 1);
+    if (g_6611fc >= 7.09f)
+        sub_4BE980(fd, &field_4a, 1);
+    sub_4BE980(fd, &field_4b, 1);
+    if (field_4b)
+        field_49 = 0;
+    sub_4BE980(fd, &field_04, 4);
+    sub_4BE980(fd, &field_35, 1);
+    sub_4BE980(fd, &field_38, 4);
+    sub_4BE980(fd, &field_3c, 4);
+    sub_4BE980(fd, &field_40, 4);
+    sub_4BE980(fd, &field_28, 2);
+    sub_4BE980(fd, &field_2a, 2);
+    sub_4BE980(fd, &field_2c, 2);
+    sub_4BE980(fd, &field_2e, 2);
+    sub_4BE980(fd, &field_37, 1);
+    sub_4BE980(fd, &field_4c, 2);
+    sub_4BE980(fd, &field_44, 4);
+    sub_4BE980(fd, &field_4F, 1);
+    sub_4BE980(fd, &field_34, 1);
+    if (g_6611fc >= 9.85f)
+        sub_4BE980(fd, &field_68, 1);
+    else
+        field_68 = 0;
+    sub_4BE980(fd, &field_76, 1);
+    field_1c = 0;
+    if (g_6611fc < 10.85f) {
+        int d;
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &d, 4);
+    }
+    if (g_6611fc == 6.991f) {
+        int d;
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &t1, 4);
+        sub_4BE980(fd, &t2, 4);
+        sub_4BE980(fd, &t2, 4);
+    }
+    int i;
+    if (g_6611fc < 10.85f) {
+        sub_4BE980(fd, &n, 4);
+        for (i = 0; i < n; i++) {
+            int d;
+            sub_4BE980(fd, &d, 4);
+        }
+    }
+    sub_4BE980(fd, &n, 4);
+    for (i = 0; i < n; i++) {
+        int v;
+        sub_4BE980(fd, &v, 4);
+        Push_52C080(v);
+    }
+    if (g_6611fc >= 9.11f && g_6611fc <= 9.62f)
+        sub_4BE980(fd, &t3, 4);
+    if (g_6611fc >= 9.66f)
+        sub_4BE980(fd, &field_78, 4);
+    if (g_6611fc >= 11.33f)
+        sub_4BE980(fd, &field_7c, 1);
+    else
+        field_7c = 0;
+    if (g_6611fc >= 11.11f) {
+        unsigned char has;
+        sub_4BE980(fd, &has, 1);
+        if (has) {
+            field_18 = NewSprite_238();
+            field_18->Load_41A480(fd, w->field_44);
+        } else {
+            field_18 = 0;
+        }
+    } else {
+        field_18 = NewSprite_238();
+        field_18->Load_41A480(fd, w->field_44);
+    }
+    if (!field_0c->field_9c) {
+        field_0c->V110(this, field_49, field_4a);
+    } else {
+        if (field_49)
+            field_0c->field_7c->Add_49A260(this);
+        else if (field_4a)
+            field_0c->field_80->Add_49A260(this);
+        else
+            field_0c->field_78->Add_49A260(this);
+        ((T526FD0Proto*)field_0c->field_8c)->V114(this);
+    }
+    field_24 = 0;
+    field_36 = 0;
+#endif
     return 1;
 }
 
@@ -491,6 +681,46 @@ void C_vt627094::M_527AE0(int area, short x, short y)
         ((S527AE0Hooks*)this)->Draw_527B60(area, x, y);
         break;
     }
+}
+
+// 0x5283B0 — stat_obj::draw_frame_3d_square_back: with the game's main view
+// panel, draw the two back edges of the unit's +0xB8/+0xBC footprint square
+// in white through GDI, clipped to the view's region.
+#include "ui/C_vt621F6C.hpp"   // TField20Obj draw area, main view panel
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
+extern "C" __declspec(dllimport) int __stdcall MoveToEx(void* dc, int x, int y, void* pt);
+extern "C" __declspec(dllimport) int __stdcall LineTo(void* dc, int x, int y);
+MATCH_FUNC(0x5283B0)
+void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
+{
+    short sx0, sy0, sx1, sy1;
+    T627094Map* map = field_0c->field_8c->field_34;
+    float w = field_08->field_b8;
+    float h = field_08->field_bc;
+    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    if (!view)
+        return;
+    area->Unlock_45FE10("stat_obj::draw_frame_3d_square_back");
+    if (area->GetDC_45FE50("stat_obj::draw_frame_3d_square_back"))
+    {
+        SelectClipRgn(area->field_38, (void*)view->field_8c);
+        SelectObject(area->field_38, GetStockObject(6));
+        x += field_28;
+        y += field_2a;
+        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, w, h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, -w, -h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        SelectClipRgn(area->field_38, 0);
+        area->ReleaseDC_45FEA0("stat_obj::draw_frame_3d_square_back");
+    }
+    area->Lock_45FD90("stat_obj::draw_frame_3d_square_back", 1);
 }
 
 // 0x529640 — action update tick (vtable slot +0x24): replay pending owner
@@ -1136,7 +1366,7 @@ public:
     char pad_78[0x164 - 0x78];
     T627094PlayerVis* field_164;  // +0x164
 };
-class T627094Notify { public: void M_45DAB0(C_vt627094* o); };
+class T627094Notify { public: void M_45DAB0(C_vt627094* o); int M_45DA00(C_vt627094* o, unsigned int* cell); };
 extern unsigned int* g_77227c[];
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x52AA10)
@@ -1165,6 +1395,31 @@ void C_vt627094::M_52AA10()
     }
     if (field_08->field_b2 == 2)
         field_0c->field_90->M_45DAB0(this);
+}
+
+// 0x52AB60 — for a tracked unit type (+0xB2 == 2): give every non-gaia
+// player that sees but has not explored the tile its +0x74 handler slot
+// +0x64 call, then register the unit in its map cell (0x45DA00).
+// WIP: the 0x52AA10 register-role plateau: the original keeps hi in edi, i*4
+// in ebp and tests `(hi&1) & lo` as `test dl,al`; ours keeps hi in ebx and
+// recomputes the and. Tried: char bit local, (hi & 1 & lo).
+WIP_FUNC(0x52AB60)
+void C_vt627094::M_52AB60()
+{
+    if (field_04 < 0 || !field_0c || !field_08)
+        return;
+    if (field_08->field_b2 != 2)
+        return;
+    unsigned int v = g_77227c[(int)field_3c][(int)field_38];
+    unsigned int hi = v >> 16;
+    unsigned int lo = v & 0xffff;
+    for (int i = 0; hi > 0; i++, lo >>= 1, hi >>= 1) {
+        if ((char)(hi & 1) == 1 && !((char)(hi & 1) & (char)lo) && i > 0) {
+            T627094Player* p = field_0c->field_8c->field_4c[i];
+            p->field_74->field_3cc->V64(p, field_38, field_3c, field_40, this);
+        }
+    }
+    field_0c->field_90->M_45DA00(this, &g_77227c[(int)field_3c][(int)field_38]);
 }
 
 // 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility

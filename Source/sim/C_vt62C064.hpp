@@ -15,12 +15,31 @@
 
 class S5B0800 {
 public:
+    unsigned char key_00;          // +0x00 event kind (0x5B0220 switch)
+    char pad_01[3];
+    int f04;                       // +0x04
+    int f08;                       // +0x08 (0x5B0220: label side)
+    int f0c;                       // +0x0C
+    float f10, f14, f18;           // +0x10
     S5B0800* Init_5B0800();
     S5B0800* Init_5B0820(char* src);   // copy ctor
 };
 
 class S5B0870 {
 public:
+    S5B0800* rec_00;               // +0x00 event record
+    int f04;                       // +0x04
+    int x_08;                      // +0x08 marker line
+    int y_0c;                      // +0x0C
+    int len_10;                    // +0x10
+    char pad_14[0x24 - 0x14];
+    int icon_x_24;                 // +0x24
+    int icon_y_28;                 // +0x28
+    char pad_2c[0x40 - 0x2c];
+    char text_40[0x34];            // +0x40 label line 1
+    int f74;                       // +0x74
+    char text_78[0x34];            // +0x78 label line 2
+    int icon_ac;                   // +0xAC draw the icon
     S5B0870* Init_5B0870();
 };
 
@@ -34,6 +53,8 @@ public:
     S5B08F0* Fill_5B08F0();
 };
 
+class C_pnl_txt;
+class T51E7F0Entry;
 class S4378C0;   // folded empty destructor view (sim/C_vt62C064.cpp)
 // 0x5B0910 container: keys +0x00..+0x10, +0x20 record, +0x24/+0x28/+0x2C list.
 class S5B0910 {
@@ -52,6 +73,7 @@ public:
     S5B0800** items_2c;            // +0x2C
 
     S5B0910* Init_5B0910();
+    S5B0910();                     // 0x5B0910 called as a real ctor by `new` (0x5B0530)
     void Free_5B0970();
     int Add_5B09E0(S5B0800* src);
 };
@@ -64,12 +86,75 @@ public:
 
 class C_vt62C064 {
 public:
-    char pad_00[0x16c];
+    char pad_00[0xdc];
+    int field_dc;    // +0xDC panel error flag
+    char pad_e0[0x104 - 0xe0];
+    int line_h_104;                // +0x104 legend line height (0x5B0220)
+    char pad_108[0x10c - 0x108];
+    void* font_10c;                // +0x10C HFONT for the legend (0x5B0220)
+    char pad_110[0x134 - 0x110];
+    int color_134;                 // +0x134..+0x13C text colours (0x5B0A90)
+    int color_138;
+    int color_13c;
+    unsigned char line_140;        // +0x140 marker line colour (0x5B0220)
+    char pad_141[0x144 - 0x141];
+    int text_color_144;            // +0x144 legend text colour (0x5B0220)
+    char pad_148[0x15c - 0x148];
+    T51E7F0Entry* shape_15c;       // +0x15C marker icon shape (0x51EFF0)
+    char pad_160[0x16c - 0x160];
     int field_16c;   // +0x16C
     unsigned char field_170;   // +0x170
+    char pad_171[0x18c - 0x171];
+    int left_18c;                  // +0x18C graph area (0x5B0530)
+    int top_190;                   // +0x190
+    int right_194;                 // +0x194
+    int bottom_198;                // +0x198
+    int field_19c;                 // +0x19C
+    int field_1a0;                 // +0x1A0
+    float scale_1a4;               // +0x1A4 pixels per step (>= 1.0)
+    char pad_1a8[0x1ac - 0x1a8];
+    int steps_1ac;                 // +0x1AC columns drawn
+    int max_1b0;                   // +0x1B0 longest history
+    int field_1b4;                 // +0x1B4
+    int field_1b8;                 // +0x1B8
+    char pad_1bc[0x1c0 - 0x1bc];
+    int enabled_1c0;               // +0x1C0
+    int mode_1c4;                  // +0x1C4
+    int field_1c8;   // +0x1C8 last player index (0x5AED70)
+    int field_1cc;                 // +0x1CC
+    int skip_1d0;                  // +0x1D0 history entries dropped
+    float skip_1d4;                // +0x1D4
+    int cols_1d8;                  // +0x1D8 entries per player row
+    int count_1dc;                 // +0x1DC (players - 1) * cols
+    S5B0910** items_1e0;           // +0x1E0
+    int count_1e4;                 // +0x1E4
+    S5B0870** items_1e8;           // +0x1E8 legend markers
+    char pad_1ec[0x23c - 0x1ec];
+    C_pnl_txt* civ_23c[8];         // +0x23C per-player civ text
+    C_pnl_txt* name_25c[8];        // +0x25C per-player name text
+    // sizeof == 0x27C (operator new in 0x4A6730)
+    C_vt62C064();                      // 0x5AD270 constructor (0x27C bytes, new'd by 0x4A6730)
+    int Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
+                     void* c7, void* c8, void* c9, void* c10, int z11, int z12,
+                     int z13, int z14, int z15, int z16, int z17); // 0x5AD5E0
+    void M_5B0530();                   // 0x5B0530
     C_vt62C064* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
     void Set_5ADE20(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);
     void Set_5AE500(int a, unsigned char b);
+    float Lerp_5AFDB0(int a, int b, int step, int total);
+    void Draw_5AE710();                // slot +0x30
+    void M_5AE520();
+    void M_5AE770();
+    void M_5AEAA0();
+    void M_5AEC30();
+    void M_5AEE00();                   // 0x5AEE00 fill the column records
+    unsigned int PalColor_5AED70(int player, int which, int a3);
+    void M_5AFE40();
+    void M_5B0220();
+    int M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);   // slot +0xF4 create text
+    void M_5B0C30();
+    void Colors_5B0DB0(int index, int* fill, int* edge);   // thiscall (0x5AED70 passes this)
 };

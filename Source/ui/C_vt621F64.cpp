@@ -23,6 +23,8 @@ extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C378)(int a1);
 extern void (__stdcall *g_61C2F8)(int a1, int a2, void* a3, int a4);
 extern void* __cdecl sub_5F8FF0(int a1, int a2);
+extern void __cdecl sub_5F90B0(void* p);
+extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
 
 // 0x49F4E0 — vtable constructor clearing the four ten-entry record arrays.
 MATCH_FUNC(0x49F4E0)
@@ -51,6 +53,37 @@ C_cluster_49F630* C_cluster_49F630::Init_49F4E0()
     }
     this->M_49F9F0();
     return this;
+}
+
+// 0x49F570 — destructor: drop the registered panels and their nodes, free the
+// list head, release every cached palette. The original clears +0xA98 (slot 0)
+// on every pass, not the slot's own id.
+MATCH_FUNC(0x49F570)
+void C_cluster_49F630::Destroy_49F570()
+{
+    *(void**)this = &g_vt_621F64f;
+    M_4A0040();
+    if (head_14 != 0) {
+        S49FA50Node* n = head_14->field_8;
+        while (n != head_14) {
+            n = n->field_8;
+            if (n->field_4->field_0 != 0)
+                n->field_4->field_0->Vt_00(1);
+            sub_5F90B0(n->field_4);
+        }
+        sub_5F90B0(head_14);
+        head_14 = 0;
+    }
+    for (int i = 0; i < 10; i++) {
+        if (array_20[i] != 0) {
+            DeleteObject((void*)array_20[i]);
+            array_20[i] = 0;
+            array_48[i * 0x104] = 0;
+            array_a70[i] = 0;
+            array_a98[0] = 0;
+        }
+    }
+    M_49FE90();
 }
 
 // 0x49F9F0 — allocate the +0x14 pool and the two +0xADC/+0xAE0 node pools.

@@ -40,6 +40,8 @@ public:
 
     C_vt624AF4* D_4E8860(int flags);   // 0x4E8860 scalar deleting dtor (slot 0)
     void Init_4E8880();
+    void M_4E8C40();              // 0x4E8C40 read the button table
+    void M_4E8EA0();              // 0x4E8EA0 build the campaign buttons
     int Notify_4E8A70(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
     void OpenMission_4E9110();
 };

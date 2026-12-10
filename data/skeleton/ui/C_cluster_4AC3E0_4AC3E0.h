@@ -7,6 +7,6 @@
 class C_cluster_4AC3E0 {
 public:
     void method_000();  // sub_4AC3E0 [matched] — Source/ui/C_cluster_4AC3E0.cpp
-    void method_001();  // sub_5A4B70 [lifted]
-    void method_002();  // sub_5A4C50 [lifted]
+    void method_001();  // sub_5A4B70 [matched] — Source/sim/C_vt62B5A0.cpp
+    void method_002();  // sub_5A4C50 [matched] — Source/sim/C_vt62B5A0.cpp
 };

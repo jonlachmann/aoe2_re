@@ -27,20 +27,100 @@ struct S6237E0Terrain {
     int f_04;
     int type_08;
     int f_0c;
-    char pad_10[0x1c - 0x10];
+    int f_10;
+    int f_14;
+    int f_18;
     int f_1c;
     char pad_20[0x2c - 0x20];
 };
+// 0x10-byte placement point (lists at +0x2584 and +0x4164).
+struct S6237E0Pt {
+    int x_00;
+    int y_04;
+    int a_08;
+    int b_0c;
+};
+// 0x38-byte generator spot (array at +0x2BB8, count at +0x4160).
+struct S6237E0Spot {
+    int f_00;
+    int f_04;
+    unsigned char b_08;
+    unsigned char b_09;
+    char pad_0a[2];
+    int f_0c;
+    int f_10;
+    int f_14;
+    int f_18;
+    int f_1c;
+    int f_20;
+    int f_24;
+    int f_28;
+    int f_2c;
+    char pad_30[0x38 - 0x30];
+};
+// Map type record arrays (0x4C0F90 loads them).
+struct S6237E0MapLand {           // 0x2C bytes at map record +0x2C
+    int f_00;
+    char pad_04[0x1d - 0x04];
+    unsigned char b_1d;
+    char pad_1e[0x20 - 0x1e];
+    int f_20;
+    int f_24;
+    char pad_28[0x2c - 0x28];
+};
+struct S6237E0MapTerr {           // 0x18 bytes at map record +0x34
+    int f_00;
+    int f_04;
+    int f_08;
+    int f_0c;
+    int f_10;
+    int f_14;
+};
+struct S6237E0MapSpot {           // 0x2C bytes at map record +0x3C
+    int f_00;
+    int f_04;
+    unsigned char b_08;
+    unsigned char b_09;
+    char pad_0a[2];
+    int f_0c;
+    int f_10;
+    int f_14;
+    int f_18;
+    int f_1c;
+    int f_20;
+    int f_24;
+    int f_28;
+};
 // 0x18-byte elevation record (array at +0x4798, count at +0x50E0).
 struct S6237E0Elev {
-    int f_00;
-    char pad_04[0x18 - 0x04];
+    int f_00;                     // +0x00 amount (share of the land area)
+    int f_04;
+    int f_08;
+    int f_0c;
+    int f_10;
+    int f_14;
+};
+// The 0x2C-byte header block at map record +0x04 (0x4C2360 addresses it).
+struct S6237E0MapHdr {
+    char pad_00[0x1c];
+    int pct_1c;                   // +0x1C (record +0x20 terrain_pct_20)
+    char pad_20[0x24 - 0x20];
+    int n_24;                     // +0x24 (record +0x28)
+    struct S6237E0MapLand* p_28;  // +0x28 (record +0x2C)
 };
 // 0x48-byte map type record (list at +0x571C, count at +0x5718).
 struct S6237E0Map {
     char pad_00[0x20];
     int terrain_pct_20;
-    char pad_24[0x48 - 0x24];
+    char pad_24[0x28 - 0x24];
+    int n_28;                     // +0x28 {count, array} blocks owned by the
+    S6237E0MapLand* p_2c;         // +0x2C record (0x4C0F90 loads, 0x4C1160 frees)
+    int n_30;                     // +0x30
+    S6237E0MapTerr* p_34;         // +0x34
+    int n_38;                     // +0x38
+    S6237E0MapSpot* p_3c;         // +0x3C
+    int n_40;                     // +0x40
+    void* p_44;                   // +0x44
 };
 
 class C_vt6237E0 {   // random-map land generator base
@@ -66,17 +146,28 @@ public:
     char pad_1478[0x147c - 0x1478];
     S6237E0Terrain terr_147c[99];
     int terr_count_2580;
-    char pad_2584[0x4798 - 0x2584];
+    S6237E0Pt pts_2584[99];       // +0x2584 land placement points (0x4C2050)
+    int pts_count_2bb4;           // +0x2BB4
+    S6237E0Spot spots_2bb8[99];   // +0x2BB8 (0x4C2210)
+    int spot_count_4160;          // +0x4160
+    S6237E0Pt pts_4164[99];       // +0x4164 (0x4C2210)
+    int pts_count_4794;           // +0x4794
     S6237E0Elev elev_4798[99];
     int elev_count_50e0;
-    char pad_50e4[0x5718 - 0x50e4];
+    S6237E0Pt pts_50e4[99];       // +0x50E4 (0x4C2360)
+    int pts_count_5714;           // +0x5714
     int map_count_5718;
     S6237E0Map* maps_571c;
 
     C_vt6237E0* D_4C0F70(int flags);   // 0x4C0F70 scalar deleting dtor (slot 0)
     void M_4C1910(int a1);             // slot 8
     void M_4C2050();                   // slot 0xC
+    void M_4C2210();
     void M_4C2360();                   // slot 0x14
     C_vt6237E0* Ctor_4C0AE0(int a1, int a2, int a3, int a4);   // 0x4C0AE0 ctor
+    void M_4C1160();                   // 0x4C1160 dtor body
+    char Save_4C1240(int fd);          // save counterpart of the 0x4C0F90 load ctor
+    void Build_4C13A0();               // slot +0x04: create the four sub-generators, run
     char M_4C14B0(int a1, int a2, char a3, int a4, char a5);
+    char M_4C1510();                   // reset (slot)
 };

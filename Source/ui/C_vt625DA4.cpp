@@ -257,6 +257,104 @@ void C_vt625DA4::M_501EB0()
 }
 #endif
 
+#include "sim/C_cluster_520CE0.hpp"
+// 0x502BA0 — free the sequence list from the tail back to the head: stop
+// each sound entry's sound, free each entry's buffer, entry and node.
+MATCH_FUNC(0x502BA0)
+void C_vt625DA4::M_502BA0()
+{
+    if (!field_b2c)
+        return;
+    T501EB0Node* n = field_b2c;
+    for (T501EB0Node* p = n; p; p = p->field_04)
+        n = p;
+    T501EB0Node* cur = n;
+    while (cur != field_b2c) {
+        n = cur->field_08;
+        if (cur) {
+            if (cur->field_00) {
+                C_cluster_520CE0* snd;
+                if (cur->field_00->field_04 == 2 && cur->field_00->field_08 == 2
+                    && g_6645c4 && (snd = g_6645c4->field_90) != 0) {
+                    int id = cur->field_00->field_30;
+                    if (id != -1) {
+                        snd->M_521720(id);
+                        snd->M_521470(id);
+                    }
+                }
+                if (cur->field_00->field_28)
+                    sub_5F90B0((void*)cur->field_00->field_28);
+                sub_5F90B0(cur->field_00);
+            }
+            sub_5F90B0(cur);
+        }
+        cur = n;
+    }
+    if (field_b2c) {
+        if (field_b2c->field_00) {
+            if (field_b2c->field_00->field_28)
+                sub_5F90B0((void*)field_b2c->field_00->field_28);
+            sub_5F90B0(field_b2c->field_00);
+        }
+        sub_5F90B0(field_b2c);
+    }
+}
+
+// 0x502CB0 — read the sequence file (+0x7E8, else the 'bina' resource
+// +0xB10 extracted to a temp file) and parse it (0x502E00).
+extern "C" void* __cdecl sub_5FCE01(const char* name, const char* mode);  // fopen
+extern "C" int __cdecl sub_5FCD00(void* f);                             // fclose
+extern "C" int __cdecl sub_5FFB8D(void* f, long offset, int origin);    // fseek
+extern "C" long __cdecl sub_5FFE0B(void* f);                            // ftell
+extern "C" unsigned __cdecl sub_5FFD23(void* buf, unsigned size, unsigned n, void* f); // fread
+extern "C" int __cdecl sub_5FCC68(const char* path);                    // _unlink
+extern void* __cdecl sub_5F8F80(int size);                              // malloc
+extern int __cdecl sub_4BE550(int tag, int id, char* name, void** out);
+#pragma intrinsic(memset)
+MATCH_FUNC(0x502CB0)
+int C_vt625DA4::Load_502CB0()
+{
+    char tmp[0x104];
+    void* h;
+    char* data = 0;
+    int size = 0;
+    tmp[0] = 0;
+    void* f = sub_5FCE01(name_7e8, "r");
+    if (!f) {
+        if (sub_4BE550(0x62696e61, field_b10, tmp, &h)) {
+            sub_5FCD00(h);
+            f = sub_5FCE01(tmp, "r");
+        }
+        if (!f) {
+            if (tmp[0])
+                sub_5FCC68(tmp);
+            return 0;
+        }
+    }
+    if (!sub_5FFB8D(f, 0, 2)) {
+        size = sub_5FFE0B(f);
+        sub_5FFB8D(f, 0, 0);
+        data = (char*)sub_5F8F80(size);
+        memset(data, 0, size);
+        int got = sub_5FFD23(data, 1, size, f);
+        if (got != size) {
+#ifndef MATCHED_NATIVE
+            __asm nop
+#endif
+            size = got;
+        }
+    }
+    if (f)
+        sub_5FCD00(f);
+    if (tmp[0])
+        sub_5FCC68(tmp);
+    M_502E00(data, size);
+    if (data)
+        sub_5F90B0(data);
+    return 1;
+}
+#pragma function(memset)
+
 // 0x5032B0 — timer: advance the running/paused time pair (+0xAF4/+0xAF8);
 // without sound-end mode, done once the elapsed time passes +0xB08.
 MATCH_FUNC(0x5032B0)

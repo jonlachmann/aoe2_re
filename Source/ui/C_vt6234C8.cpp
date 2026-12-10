@@ -97,3 +97,145 @@ int C_vt6234C8::M_4BD9B0(int a1, int a2, int a3, int a4, int a5)
 }
 #pragma function(strlen, strcpy)
 #endif
+
+// 0x4BDB20 — dtor body: reinstall the 0x6234C8 vtable, free the copied names
+// (+0x828) and the records (+0x824), then the dialog base dtor 0x44BA10.
+// 0x4BDBB0 — slot +0x164: id (+0x64) of the selected record, -1 for none.
+// 0x4BDBE0 — slot +0x16C: mode 1 fills the records through 0x4BDC00.
+// 0x4BDC00 — record 0 is " <None> " (id -1), then one per visible (+0x56 == 0)
+// entry of the 0x41F840 list: id = list index, name from string id +0x0C
+// (game slot +0x1C) or else the entry's +0x08 name.
+// 0x4BDDB0/0x4BDDE0 — sort the records by name (CompareStringA, ignore case).
+// 0x4BDE00 — select the record whose id equals slot +0x170 (default row 0).
+#ifndef MATCHED_NATIVE   // probe TU: these call out
+class T44BA10 {
+public:
+    void Other_44BA10();
+};
+MATCH_FUNC(0x4BDB20)
+void C_vt6234C8::M_4BDB20()
+{
+    *(void**)this = &g_vt_6234C8;
+    if (field_828) {
+        for (int i = 0; i < field_820; i++)
+            if (field_828[i])
+                sub_5F90B0(field_828[i]);
+        sub_5F90B0(field_828);
+        field_828 = 0;
+    }
+    if (field_824) {
+        sub_5F90B0(field_824);
+        field_824 = 0;
+    }
+    ((T44BA10*)this)->Other_44BA10();
+}
+#endif
+
+MATCH_FUNC(0x4BDBB0)
+short C_vt6234C8::Sel_4BDBB0()
+{
+    short s = field_814;
+    if (s == -1)
+        return s;
+    return *(short*)(field_824 + s * 0x66 + 0x64);
+}
+
+#ifndef MATCHED_NATIVE   // probe TU: these call out
+MATCH_FUNC(0x4BDBE0)
+int C_vt6234C8::M_4BDBE0()
+{
+    switch (field_81C)
+    {
+    case 1:
+        return M_4BDC00();
+    }
+    return 0;
+}
+
+struct T4BDC00Entry {
+    char pad_00[8];
+    char* name_08;                // +0x08
+    short str_0c;                 // +0x0C string id
+    char pad_0e[0x56 - 0x0e];
+    unsigned char hidden_56;      // +0x56
+};
+struct T4BDC00List {
+    char pad_00[0x70];
+    short count_70;               // +0x70
+    char pad_72[2];
+    T4BDC00Entry** items_74;      // +0x74
+};
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4BDC00)
+int C_vt6234C8::M_4BDC00()
+{
+    T4BDC00List* list = (T4BDC00List*)g_6645c4->M_41F840();
+    if (!list)
+        return 0;
+    field_820 = 1;
+    short n = list->count_70;
+    short j;
+    for (j = 0; j < n; j++)
+        if (list->items_74[j] && !list->items_74[j]->hidden_56)
+            field_820++;
+    if (field_820 == 0)
+        return 0;
+    field_824 = (char*)sub_5F8FF0(field_820, 0x66);
+    if (!field_824)
+        return 0;
+    *(short*)(field_824 + 0x64) = -1;
+    strcpy(field_824, " <None> ");
+    short k = 1;
+    for (j = 0; j < n; j++) {
+        if (list->items_74[j] && !list->items_74[j]->hidden_56) {
+            int o = k * 0x66;
+            *(short*)(field_824 + o + 0x64) = j;
+            field_824[o] = 0;
+            if (list->items_74[j]->str_0c > 0)
+                g_6645c4->slot07_41C950(2, list->items_74[j]->str_0c, field_824 + o, 100);
+            if (field_824[o] == 0)
+                strcpy(field_824 + o, list->items_74[j]->name_08);
+            k++;
+        }
+    }
+    return 1;
+}
+#pragma function(strcpy)
+
+extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid, unsigned long flags,
+    const char* s1, int n1, const char* s2, int n2);
+MATCH_FUNC(0x4BDDB0)
+int __cdecl C_vt6234C8::Cmp_4BDDB0(const void* a, const void* b)
+{
+    int r = CompareStringA(0x400, 1, (const char*)a, -1, (const char*)b, -1);
+    if (r == 1)
+        return -1;
+    return r == 3;
+}
+
+extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
+                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
+MATCH_FUNC(0x4BDDE0)
+void C_vt6234C8::M_4BDDE0()
+{
+    sub_5FF9BF(field_824, field_820, 0x66, Cmp_4BDDB0);
+}
+
+MATCH_FUNC(0x4BDE00)
+void C_vt6234C8::M_4BDE00()
+{
+    field_822 = -1;
+    short id = slot_92();
+    if (id != -1) {
+        short n = field_820;
+        for (short i = 0; i < n; i++) {
+            if (*(short*)(field_824 + i * 0x66 + 0x64) == id) {
+                field_822 = i;
+                break;
+            }
+        }
+    }
+    if (field_822 == -1)
+        field_822 = 0;
+}
+#endif

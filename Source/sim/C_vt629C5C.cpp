@@ -1113,6 +1113,255 @@ void C_vt629C38_Flags::Clear_577000(int bit)
         bits &= ~g_629bb8[bit];
 }
 
+// 0x577020 — task 0x0B: pair the group with a 0x68 transport group (nearest
+// own first, +0x128/+0x12C) and load the idle members into its first unit
+// (0x57DAC0); task 0x0D once it is full or nothing was sent.
+MATCH_FUNC(0x577020)
+void C_vt629C5C::Task_577020(T629C5CGroup* g)
+{
+#ifndef MATCHED_NATIVE
+    if (!g || g->sub_f8 != 0xb)
+        return;
+    T629C5CGroup* h;
+    if (g->f128 == -1) {
+        C_vt629C5C_Obj* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+        if (!o)
+            return;
+        int pt[2];
+        pt[0] = (int)o->x_38;
+        pt[1] = (int)o->y_3c;
+        h = Near_57FE10(0x68, 1, -1, pt, -1);
+        if (!h)
+            h = Near_57FE10(0x68, 0, -1, pt, -1);
+        if (h) {
+            g->f128 = h->id_40;
+            g->f12c = h->type_48;
+            h->sub_f8 = 10;
+            h->f44 = 1;
+            h->f128 = g->id_40;
+        }
+    } else {
+        h = Find_57FDA0(g->f128, -1, -1, -1);
+    }
+    if (h) {
+        C_vt61CE24* t = (C_vt61CE24*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
+        if (t && t->field_24 && ((int*)t->field_24)[1] >= ((unsigned char*)t->field_08)[0x30]) {
+            g->sub_f8 = 0xd;
+            return;
+        }
+        int sent = 0;
+        if (t) {
+            for (int i = 0; i < g->count_f0; i++) {
+                T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(i));
+                if (o && o->Get_52BDA0() && (void*)o->field_20 != t
+                    && o->Get_52BDA0()->Id_5BF820() == -1) {
+                    sent = 1;
+                    Order_57DAC0(o->field_04, t->field_04);
+                }
+            }
+            if (sent)
+                return;
+        }
+        g->sub_f8 = 0xd;
+        return;
+    }
+    g->f128 = -1;
+    g->f12c = -1;
+#endif
+}
+
+// 0x577200 — task 0x0D: load the members into the paired transport's first
+// unit (0x57DAC0, splitting the group when it is full); once all are aboard
+// send the transport to a landing site near the target (0x565E30) and start
+// task 0x0F (group task 0x0E, transport task 0x0A).
+// WIP: pure esi/edi swap (orig: g in esi, the -1 constant / unit o in edi; ours the
+// reverse). Fixed: fail-block placement (goto into the if), x/y locals (frame + ebp=0).
+// permute.py: nothing.
+static inline void Abort_577200(T629C5CGroup* g)
+{
+    g->f_fc = -1;
+    g->f100 = -1;
+    g->f138 = 0;
+    g->sub_f8 = 1;
+    g->f44 = 0;
+}
+WIP_FUNC(0x577200)
+void C_vt629C5C::Task_577200(T629C5CGroup* g)
+{
+#ifndef MATCHED_NATIVE
+    if (!g || g->sub_f8 != 0xd)
+        return;
+    T629C5CGroup* h = Find_57FDA0(g->f128, -1, -1, -1);
+    C_vt61CE24* t;
+    if (!h)
+        goto fail;
+    t = (C_vt61CE24*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
+    if (!t) {
+fail:
+        g->f_fc = -1;
+        g->f100 = -1;
+        g->f138 = 0;
+        g->sub_f8 = 1;
+        g->f44 = 0;
+    } else {
+        int load = t->field_24 ? ((int*)t->field_24)[1] : 0;
+        if (load >= ((unsigned char*)t->field_08)[0x30])
+            g->Split_5708B0(this);
+        char zone = -1;
+        int ready = 1;
+        for (int i = 0; i < g->count_f0; i++) {
+            T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(i));
+            if (!o || !o->Get_52BDA0())
+                continue;
+            if (i == 0) {
+                int x = (int)g->f104;
+                int y = (int)g->f108;
+                zone = o->M_52BDB0(x, y);
+            }
+            if (o->field_20 && ((C_vt61CE24*)o->field_20)->field_04 == t->field_04
+                && o->Get_52BDA0()->Id_5BF820() != -1)
+                Order_57BE80(o->field_04, 100);
+            else if (o->field_20 && ((C_vt61CE24*)o->field_20)->field_04 != t->field_04)
+                g->Remove_5707E0(o->field_04);
+            else if (!o->field_20) {
+                ready = 0;
+                if (o->Get_52BDA0()->Id_412BD0() != 0x2bc && o->Get_52BDA0()->Id_412BD0() != 0x2cd)
+                    Order_57DAC0(o->field_04, t->field_04);
+            }
+        }
+        if (!ready)
+            return;
+        int pt[2];
+        int x = (int)g->f104;
+        int y = (int)g->f108;
+        if (!player_f4->sites_1658.Land_565E30(x, y, pt, g->f_fc, 0x1e,
+                                               g->NthUnit_570AA0(0), t->field_04)) {
+            pt[0] = (int)g->f104;
+            pt[1] = (int)g->f108;
+        }
+        Order_57DBE0(t->field_04, (float)pt[0] + 0.5f, (float)pt[1] + 0.5f);
+        SetGroupTile(h, (float)pt[0], (float)pt[1], -1.0f);
+        h->sub_f8 = 10;
+        h->f100 = (unsigned char)zone;
+        g->sub_f8 = 0xe;
+        g->Task_570BF0(this, player_f4, 0xf, 1);
+    }
+#endif
+}
+
+#ifndef MATCHED_NATIVE
+struct T57C830Pt { int x, y, z; };
+// local view kept: slots +0x1BC/+0x1C0 (C_vt61CE24::Path_48D820/48D790) are declared with int
+// parameters; these calls pass a float range / a by-value tile point.
+class T57C830Path {
+public:
+#define S57C830(n) virtual void s##n();
+#define S57C830x8(n) S57C830(n##0) S57C830(n##1) S57C830(n##2) S57C830(n##3) S57C830(n##4) \
+    S57C830(n##5) S57C830(n##6) S57C830(n##7)
+    S57C830x8(0) S57C830x8(1) S57C830x8(2) S57C830x8(3) S57C830x8(4) S57C830x8(5) S57C830x8(6)
+    S57C830x8(7) S57C830x8(8) S57C830x8(9) S57C830x8(a) S57C830x8(b) S57C830x8(c)
+    S57C830(d0) S57C830(d1) S57C830(d2) S57C830(d3) S57C830(d4) S57C830(d5) S57C830(d6)
+#undef S57C830x8
+#undef S57C830
+    virtual int Path_1BC(int id, float r, int a, int b, int c, int d);              // +0x1BC
+    virtual int Path_1C0(T57C830Pt p, float r, int a, int b, int c, int d, int e);   // +0x1C0
+};
+int __cdecl sub_4A7CC0(C_vt61CE24* a, C_vt61CE24* b, Vector3 pa, Vector3 pb, float range,
+                       int c, int d, int e, int f, int g, int h);
+#endif
+static inline void SetGroupTarget_5774F0(T629C5CGroup* g, float x, float y, float z)
+{
+    g->x_114 = x;
+    g->y_118 = y;
+    g->z_11c = z;
+}
+
+static inline int Targets_5774F0(T629C5CUnit* o, int id)
+{
+    return o->Get_52BDA0()->Get_412C00() == id;
+}
+// 0x5774F0 — task 0x0E: unload at the landing site; members still aboard
+// keep the transport going (0x57DBE0, task 0x0A) while those ashore attack
+// the target (0x57D850) or regroup (0x57BE80). Once all are ashore the
+// transport is released to a 0x6D dock and the group resumes task 2 / 1.
+// WIP: scratch-register rotation from the owner compare (0x58A: orig eax/edx/ecx, ours
+// ecx/eax/edx) on; the id reload for +0x1BC lands in ecx (orig edx); the 3-float target copy
+// is interleaved (orig fld z,y,x then fstp). Targets_5774F0 inline fixed the f_fc reload.
+WIP_FUNC(0x5774F0)
+void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
+{
+#ifndef MATCHED_NATIVE
+    if (!g || g->sub_f8 != 0xe)
+        return;
+    T629C5CGroup* h = Find_57FDA0(g->f128, -1, -1, -1);
+    if (!h) {
+        g->f_fc = -1;
+        g->f100 = -1;
+        g->f138 = 0;
+        g->sub_f8 = 1;
+        g->f44 = 0;
+        return;
+    }
+    T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
+    if (t && t->Get_52BDA0()
+        && ((C_vt629C5C_World*)t->field_0C)->id_9c == player_f4->info_f0->id_9c) {
+        int id;
+        int ashore = 1;
+        int aboard = 1;
+        for (int i = 0; i < g->count_f0; i++) {
+            T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(i));
+            if (!o || !o->Get_52BDA0())
+                continue;
+            if (o->field_20) {
+                ashore = 0;
+                continue;
+            }
+            aboard = 0;
+            C_vt629C5C_Obj* tg = player_f4->Get_410F20(g->f_fc);
+            if (g->type_48 == 100 && tg) {
+                if (o->Get_52BDA0() && !Targets_5774F0(o, g->f_fc)) {
+                    id = g->f_fc;
+                    if (((T57C830Path*)o)->Path_1BC(id, o->F_474800(), 0, -1, -1, 0) == 1)
+                        Order_57D850(o->field_04, g->f104, g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
+                }
+            } else if (o->Get_52BDA0()->Id_412BD0() != 0x2c6)
+                Order_57BE80(o->field_04, 100);
+        }
+        if (aboard == 1 || (!aboard && !ashore)) {
+            if (t->field_130->State_4060A0() && t->field_130->Cur_406170()->byte_0c != 2)
+                return;
+            Order_57DBE0(t->field_04, h->f104 + 0.5f, h->f108 + 0.5f);
+            h->sub_f8 = 10;
+        } else if (ashore) {
+            h->sub_f8 = 1;
+            h->f_fc = -1;
+            h->f100 = -1;
+            h->f44 = 0;
+            C_vt629C5C_Obj* d = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+            if (d)
+                Order_57BED0(t->field_04, d->x_38, d->y_3c, 1.0f, 0x32);
+            g->f128 = -1;
+            g->f10 = 0;
+            if (g->type_48 == 100) {
+                g->sub_f8 = 2;
+                g->Task_570BF0(this, player_f4, 2, 1);
+                return;
+            }
+            SetGroupTarget_5774F0(g, g->f104, g->f108, g->f10c);
+            g->f44 = 0;
+            g->sub_f8 = 1;
+            g->Task_570BF0(this, player_f4, 1, 1);
+        }
+        return;
+    }
+    g->f_fc = -1;
+    g->f138 = 0;
+    g->f100 = -1;
+    g->sub_f8 = 1;
+    g->f44 = 0;
+#endif
+}
+
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
 struct T577A90Type { char pad_00[0x16]; short class_16; };   // +0x16 unit class
 struct T577A90Obj { int vtbl_00; int id_4; T577A90Type* type_8; };
@@ -1307,6 +1556,39 @@ void C_vt629C5C::Recall_578260(T629C5CGroup* g, int unused)
         g->f44 = 1;
         g->Task_570BF0(this, player_f4, 6, 1);
     }
+}
+
+// 0x578600 — point an idle 0x6D/0x6A group at the nearest recorded enemy
+// (0x563200) its first unit can reach (0x4A7CC0) and start task 9.
+int __cdecl sub_4A7CC0(C_vt61CE24* a, C_vt61CE24* b, Vector3 pa, Vector3 pb, float range,
+                       int c, int d, int e, int f, int g, int h);
+MATCH_FUNC(0x578600)
+void C_vt629C5C::Task_578600(T629C5CGroup* g)
+{
+#ifndef MATCHED_NATIVE
+    if (!g)
+        return;
+    if (g->f_fc != -1 && !M_581510(g->NthUnit_570AA0(0)))
+        return;
+    if (g->type_48 != 0x6d && g->type_48 != 0x6a)
+        return;
+    C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
+    if (!o)
+        return;
+    T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->field_04);
+    if (!s)
+        return;
+    C_vt61CE24* t = W577A90()->GetObject_5EA420(s->id_0);
+    if (!t)
+        return;
+    if (!sub_4A7CC0(o, t, o->CopyE4_407CB0(), t->CopyE4_407CB0(), 0.0f, 0, -1, -1, 0, 0, 0))
+        return;
+    g->f_fc = t->field_04;
+    g->f100 = (short)s->f4;
+    SetGroupTile(g, t->field_38, t->field_3C, t->field_40);
+    g->f44 = 1;
+    g->Task_570BF0(this, player_f4, 9, 0);
+#endif
 }
 
 // 0x578760 — remove the first v (searching the whole capacity), closing the gap.
@@ -1597,6 +1879,166 @@ void C_vt629C5C::SetSn_579660(int i, int v)
     }
 }
 
+// 0x57A910 — collect the +0x118 candidates (live, not in +0xCC8) whose
+// action value (0x5BFA50) is below / above / equal to v (by the sign of cmp)
+// into +0xCB8 (cleared first when reset == 1); idle units, and with chk
+// gatherers of a dead or wall target, always qualify. Returns the count.
+MATCH_FUNC(0x57A910)
+int C_vt629C5C::Collect_57A910(int v, int cmp, int reset, int chk)
+{
+    int n = 0;
+    if (reset == 1)
+        list_cb8.Clear();
+    for (int i = 0; i < list_118.count; i++) {
+        T629C5CUnit* o = (T629C5CUnit*)player_f4->retask_5278
+                             ->objects_8c->GetObject_5EA420(list_118.At(i));
+        if (!o || !o->Get_52BDA0())
+            continue;
+        if (ContainsRef(list_cc8, list_118.At(i)))
+            continue;
+        char any = 0;
+        if (o->Get_52BDA0()->Id_5BF820() == -1)
+            any = 1;
+        else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
+            C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Get_412C00());
+            if (!q || ((T575660Type*)q->field_08)->class_16 == 0x1b)
+                any = 1;
+        }
+        if (cmp < 0) {
+            if (any || o->Get_52BDA0()->M_5BFA50() < v) {
+                list_cb8.AddUniqueR(list_118.At(i));
+                n++;
+            }
+        } else if (cmp > 0) {
+            if (any || o->Get_52BDA0()->M_5BFA50() > v) {
+                list_cb8.AddUniqueR(list_118.At(i));
+                n++;
+            }
+        } else {
+            if (any || o->Get_52BDA0()->M_5BFA50() == v) {
+                list_cb8.AddUniqueR(list_118.At(i));
+                n++;
+            }
+        }
+    }
+    return n;
+}
+
+// 0x57ABE0 — as 0x57A910 into a cleared +0xCB8, over the +0x148 units and
+// then the +0x118 candidates of classes 0x12 / 0x0D / 0x36.
+MATCH_FUNC(0x57ABE0)
+int C_vt629C5C::Collect_57ABE0(int v, int cmp, int chk)
+{
+    int n = 0;
+    list_cb8.Clear();
+    int i;
+    for (i = 0; i < list_148.count; i++) {
+        T629C5CUnit* o = (T629C5CUnit*)player_f4->retask_5278
+                             ->objects_8c->GetObject_5EA420(list_148.At(i));
+        if (!o || !o->Get_52BDA0())
+            continue;
+        if (ContainsRef(list_cc8, list_148.At(i)))
+            continue;
+        char any = 0;
+        if (o->Get_52BDA0()->Id_5BF820() == -1)
+            any = 1;
+        else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
+            C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Get_412C00());
+            if (!q || ((T575660Type*)q->field_08)->class_16 == 0x1b)
+                any = 1;
+        }
+        if (cmp < 0) {
+            if (any || o->Get_52BDA0()->M_5BFA50() < v) {
+                list_cb8.AddUniqueR(list_148.At(i));
+                n++;
+            }
+        } else if (cmp > 0) {
+            if (any || o->Get_52BDA0()->M_5BFA50() > v) {
+                list_cb8.AddUniqueR(list_148.At(i));
+                n++;
+            }
+        } else {
+            if (any || o->Get_52BDA0()->M_5BFA50() == v) {
+                list_cb8.AddUniqueR(list_148.At(i));
+                n++;
+            }
+        }
+    }
+    for (i = 0; i < list_118.count; i++) {
+        T629C5CUnit* o = (T629C5CUnit*)player_f4->retask_5278
+                             ->objects_8c->GetObject_5EA420(list_118.At(i));
+        if (!o || !o->Get_52BDA0())
+            continue;
+        if (ContainsRef(list_cc8, list_118.At(i)))
+            continue;
+        short c = ((T575660Type*)o->field_08)->class_16;
+        if (c != 0x12 && c != 0xd && c != 0x36)
+            continue;
+        char any = 0;
+        if (o->Get_52BDA0()->Id_5BF820() == -1)
+            any = 1;
+        else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
+            C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Get_412C00());
+            if (!q || ((T575660Type*)q->field_08)->class_16 == 0x1b)
+                any = 1;
+        }
+        if (cmp < 0) {
+            if (any || o->Get_52BDA0()->M_5BFA50() < v) {
+                list_cb8.AddUniqueR(list_118.At(i));
+                n++;
+            }
+        } else if (cmp > 0) {
+            if (any || o->Get_52BDA0()->M_5BFA50() > v) {
+                list_cb8.AddUniqueR(list_118.At(i));
+                n++;
+            }
+        } else {
+            if (any || o->Get_52BDA0()->M_5BFA50() == v) {
+                list_cb8.AddUniqueR(list_118.At(i));
+                n++;
+            }
+        }
+    }
+    return n;
+}
+
+// 0x57B190 — pick a +0xF8 unit (not in +0xCC8) that 0x581510 accepts: first
+// one neither busy (0x580AF0) nor in +0x108, otherwise filtered by mode (0
+// any, 1 skip busy, 3 skip +0x108, else both). -1 if none.
+MATCH_FUNC(0x57B190)
+int C_vt629C5C::Pick_57B190(int mode)
+{
+    int i;
+    for (i = 0; i < list_f8.count; i++) {
+        if (ContainsRef(list_cc8, list_f8.At(i)))
+            continue;
+        C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
+        if (!o || !((T629C5CUnit*)o)->Get_52BDA0())
+            continue;
+        if (M_580AF0(list_f8.At(i)))
+            continue;
+        if (ContainsRef(list_108, list_f8.At(i)))
+            continue;
+        if (M_581510(o->field_04) == 1)
+            return o->field_04;
+    }
+    for (i = 0; i < list_f8.count; i++) {
+        if (ContainsRef(list_cc8, list_f8.At(i)))
+            continue;
+        C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
+        if (!o || !((T629C5CUnit*)o)->Get_52BDA0())
+            continue;
+        if (mode != 0) {
+            if (mode != 3 && M_580AF0(list_f8.At(i)))
+                continue;
+            if (mode != 1 && ContainsRef(list_108, list_f8.At(i)))
+                continue;
+        }
+        if (M_581510(o->field_04) == 1)
+            return o->field_04;
+    }
+    return -1;
+}
 
 // 0x57B420 — pick a +0xF8 unit (not in +0xCC8): the first idle one that is
 // neither busy (0x580AF0) nor in +0x108; otherwise, filtered by mode (0 any,
@@ -1880,6 +2322,37 @@ int C_vt629C5C::Order_57BF20(int id, int target, float x, float y, float z, floa
     return 1;
 }
 
+// 0x57BF70 — re-send an idle, damaged unit not yet in +0xCC8 (0x57D2A0);
+// 1 when it is already busy gathering/building/repairing.
+static inline int Busy_57BF70(T629C5CUnit* o)
+{
+    if (o->Get_52BDA0()->Id_5BF820() == 0x258 || o->Get_52BDA0()->Id_5BF820() == 0x265
+        || o->Get_52BDA0()->Id_5BF820() == 0x25a || o->Get_52BDA0()->Id_5BF820() == 0x26a
+        || o->Get_52BDA0()->Id_5BF820() == 0x25d)
+        return 1;
+    return 0;
+}
+MATCH_FUNC(0x57BF70)
+int C_vt629C5C::Hit_57BF70(int id, int flag)
+{
+    if (list_cc8.Contains(id))
+        return 0;
+    T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
+    if (!o || !o->Get_52BDA0())
+        return 0;
+    if (Busy_57BF70(o))
+        return 1;
+    if (*(float*)&o->field_44 > 0.0f)
+        return 0;
+    if (o->Get_52BDA0()->Id_412BD0() == 0x2c6 && o->Get_52BDA0()->M_5BFA50() == 100)
+        return 0;
+    if (o->Get_52BDA0()->Id_412BD0() == 0x2be)
+        return 0;
+    if (o->Get_52BDA0()->M_417220(0x2c1) == 1)
+        return 0;
+    return Mark_57D2A0(id, flag) != 0;
+}
+
 MATCH_FUNC(0x57C0D0)
 int S57BAC0::Try_57C0D0(int id, unsigned long t0)
 {
@@ -2003,8 +2476,11 @@ public:
     S57C4D0(40) S57C4D0(41) S57C4D0(42) S57C4D0(43) S57C4D0(44) S57C4D0(45) S57C4D0(46) S57C4D0(47)
     S57C4D0(48) S57C4D0(49) S57C4D0(4a) S57C4D0(4b) S57C4D0(4c) S57C4D0(4d) S57C4D0(4e) S57C4D0(4f)
     S57C4D0(50) S57C4D0(51) S57C4D0(52) S57C4D0(53) S57C4D0(54) S57C4D0(55)
-#undef S57C4D0
     virtual void Build_158(int id, int type, float x, float y, int node);   // +0x158
+    S57C4D0(57) S57C4D0(58) S57C4D0(59) S57C4D0(5a) S57C4D0(5b) S57C4D0(5c) S57C4D0(5d)
+    S57C4D0(5e) S57C4D0(5f) S57C4D0(60) S57C4D0(61)
+#undef S57C4D0
+    virtual void Assign_188(int id, int b, int c, float x, float y);       // +0x188
 };
 int __cdecl sub_4A8010(C_vt61CE24* o, float x, float y, float tx, float ty, float range,
                        int a, int b, int c, char flag);
@@ -2059,16 +2535,78 @@ int C_vt629C5C::Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned
     return 0;
 }
 
+// 0x57C830 — if unit id can reach t (tile path +0x1C0 when t is null, else
+// 0x4A7CC0), list it in +0xCC8 and queue order 0x2BE on t; 0 while it is
+// busy with action 0x258 or gathering (0x265) from a dying object.
+MATCH_FUNC(0x57C830)
+int C_vt629C5C::Order_57C830(int id, T629C5CUnit* t)
+{
+#ifndef MATCHED_NATIVE
+    T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
+    if (!o)
+        return 0;
+    T57C830Pt p;
+    p.x = (int)t->field_38;
+    p.y = (int)t->field_3C;
+    p.z = (int)t->field_40;
+    if (!t) {
+        if (!((T57C830Path*)o)->Path_1C0(p, 1.0f, -1, 0, -1, -1, 0))
+            return 0;
+    } else if (!sub_4A7CC0(o, t, o->CopyE4_407CB0(), t->CopyE4_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0)) {
+        if (((T575660Type*)t->field_08)->id_10 != 0x114 && ((T575660Type*)t->field_08)->class_16 != 0x1b)
+            Retaskable_580B60(t->field_04);
+        return 0;
+    }
+    list_cc8.AddUnique(id);
+    float dd = t->Dist_52B460(o);
+    int pct = Percent_57DE20(dd);
+    if (o->Get_52BDA0()) {
+        if (o->Get_52BDA0()->Id_5BF820() == 0x258)
+            return 0;
+        if (o->Get_52BDA0()->Id_5BF820() == 0x265) {
+            C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Get_412C00());
+            if (q && q->state_48 == 2)
+                return 0;
+        }
+    }
+    C_vt629C5C_World* w = player_f4->info_f0;
+    w->Order_30(w->id_9c, id, 0x2be, t->field_04, w->id_9c, t->field_38, t->field_3C, t->field_40,
+                1.0f, 1, 1, pct);
+#endif
+    return 1;
+}
+
+// 0x57CB10 — if unit id can path to t (+0x1BC), list it in +0xCC8 and queue
+// order 0x2CE on t with its distance percentage.
+MATCH_FUNC(0x57CB10)
+int C_vt629C5C::Order_57CB10(int id, T629C5CUnit* t)
+{
+#ifndef MATCHED_NATIVE
+    T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
+    if (!o)
+        return 0;
+    if (!o->Path_48D820(t->field_04, 0x3f800000 /* 1.0f */, 0, -1, -1, 0))
+        return 0;
+    list_cc8.AddUnique(id);
+    float dd = t->Dist_52B460(o);
+    int pct = Percent_57DE20(dd);
+    C_vt629C5C_World* w = player_f4->info_f0;
+    w->Order_30(w->id_9c, id, 0x2ce, t->field_04, w->id_9c, t->field_38, t->field_3C, t->field_40,
+                1.0f, 1, 0, pct);
+#endif
+    return 1;
+}
+
 // 0x57D2A0 — remember the unit and send it to its located tile (or nowhere).
 MATCH_FUNC(0x57D2A0)
-void C_vt629C5C::Mark_57D2A0(int id, int flag)
+int C_vt629C5C::Mark_57D2A0(int id, int flag)
 {
     list_cc8.AddUnique(id);
     int xy[2];
     if (Locate_5806B0(id, xy) == 1)
-        Send_57D520(id, (float)xy[0], (float)xy[1], flag);
+        return Send_57D520(id, (float)xy[0], (float)xy[1], flag);
     else
-        Send_57D520(id, -1.0f, -1.0f, flag);
+        return Send_57D520(id, -1.0f, -1.0f, flag);
 }
 
 // 0x57D3D0 — as 0x57D2A0 with a fallback point; flag = unit already in +0xF8.
@@ -2103,6 +2641,91 @@ int C_vt629C5C::Send_57D520(int id, float x, float y, int flag)
     }
     C_vt629C5C_World* w = player_f4->info_f0;
     w->Order_30(w->id_9c, id, 0x2c1, -1, -1, x, y, -1.0f, 1.0f, 1, 0, 1);
+    return 1;
+}
+
+// 0x57D730 — list the unit in +0xCC8 and hand it to the retask object
+// (+0x188) with (b, x, y).
+MATCH_FUNC(0x57D730)
+int C_vt629C5C::Assign_57D730(int id, int b, float x, float y)
+{
+    C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+    if (id == -1 || !o)
+        return 0;
+    list_cc8.AddUnique(id);
+    ((T57C4D0Retask*)(T629C5CRetask*)player_f4->retask_5278)->Assign_188(id, b, 0, x, y);
+    return 1;
+}
+
+// 0x57D850 — order the unit to (x, y) (0x57BED0) or to attack target
+// (order 0x2BC), marking the a/b waypoints (16-byte x/y records) first.
+// WIP: only the inlined +0xCC8 Grow differs: ours "add ecx,0x20; mov ebx,ecx" where the
+// original has "lea ebx,[ecx+0x20]" (writing `0 < b` fixes it but then b is not copied into a
+// separate down-counter for the waypoint loop). Tried loop forms, nested-if returns.
+struct T57D850Pt { float x; float y; int f8; int fc; };
+WIP_FUNC(0x57D850)
+int C_vt629C5C::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
+                             int c, int d, int e)
+{
+#ifndef MATCHED_NATIVE
+    if (id != -1) {
+        T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
+        if (o && o->Get_52BDA0()) {
+            T57D850Pt* p = (T57D850Pt*)a;
+            if (p && b > 0) {
+                for (int i = 0; i < b; i++, p++)
+                    Mark_580640(id, (char)(int)p->x, (char)(int)p->y);
+            }
+            if (target != -1) {
+                T629C5CUnit* t = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(target);
+                if (!t)
+                    goto fail;
+                int busy = o->M_408A90();
+                int act = 0;
+                if (o->Get_52BDA0())
+                    act = o->Get_52BDA0()->Id_412BD0();
+                if ((!busy || !d) && act != 0x2db) {
+                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, id, 0x2bc, t->field_04, ((C_vt629C5C_World*)t->field_0C)->id_9c, t->field_38,
+                                t->field_3C, 1.0f, o->F_474800(), 1, 0, e);
+                }
+            } else {
+                float dd = o->Dist_52B510(x, y, 1.0f);
+                Order_57BED0(id, x, y, 1.0f, Percent_57DE20(dd));
+            }
+            list_cc8.AddUnique(id);
+            return 1;
+        }
+    }
+fail:
+#endif
+    return 0;
+}
+
+// 0x57DAC0 — list the unit in +0xCC8 and queue order 0x2CD on target.
+MATCH_FUNC(0x57DAC0)
+int C_vt629C5C::Order_57DAC0(int id, int target)
+{
+    if (id == -1)
+        return 0;
+    list_cc8.AddUnique(id);
+    C_vt629C5C_World* w = player_f4->info_f0;
+    w->Order_30(w->id_9c, id, 0x2cd, target, w->id_9c, -1.0f, -1.0f, -1.0f, 1.0f, 1, 0, 100);
+    return 1;
+}
+
+// 0x57DBE0 — list the unit in +0xCC8 and queue order 0x2CA to (x, y) with
+// its distance percentage (0x57DE20).
+MATCH_FUNC(0x57DBE0)
+int C_vt629C5C::Order_57DBE0(int id, float x, float y)
+{
+    C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+    if (id == -1 || !o)
+        return 0;
+    float dd = o->Dist_52B510(x, y, 1.0f);
+    int pct = Percent_57DE20(dd);
+    list_cc8.AddUnique(id);
+    C_vt629C5C_World* w = player_f4->info_f0;
+    w->Order_30(w->id_9c, id, 0x2ca, -1, w->id_9c, x, y, 1.0f, 1.0f, 1, 0, pct);
     return 1;
 }
 
@@ -2500,6 +3123,38 @@ S57BAC0Node* S57BAC0::Near_57FE10(int type, int owner, int maxd, S57BAC0Pt* pt, 
             bestd = d;
         }
     }
+    return best;
+}
+
+// 0x57FF60 — nearest full, gathered (0x571540) and flag-0 group of a type
+// (-1 = any) to pt, within maxd for the first pick.
+extern unsigned int g_629cf8;   // 0x629CF8 second single-bit mask table, [0]
+MATCH_FUNC(0x57FF60)
+T629C5CGroup* C_vt629C5C::Nearest_57FF60(int type, int maxd, int* pt)
+{
+    T629C5CGroup* best = 0;
+    int bestd = -1;
+#ifndef MATCHED_NATIVE
+    for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        if (type != -1 && g->type_48 != type)
+            continue;
+        if (g->f_f4 > g->count_f0)
+            continue;
+        if (!g->Check_571540(this, player_f4))
+            continue;
+        if (!((g_629cf8 & g->flags_1a0.bits) > 0u))
+            continue;
+        int dy = pt[1] - (int)g->y_118;
+        int dx = pt[0] - (int)g->x_114;
+        int d = (int)sqrt((double)(dx * dx + dy * dy));
+        if ((d < maxd && bestd == -1) || d < bestd) {
+            best = g;
+            bestd = d;
+        }
+    }
+#endif
     return best;
 }
 

@@ -5,6 +5,142 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 
+// 0x4E91A0 — constructor ("Game Mission Dialog", vtable 0x624CD0, screen
+// "cam<n>"): read the button table (0x4E9F80), the title (the last campaign
+// adds two more texts), the start button (+0x824, string 0x2BF4 for a new
+// Conqueror game), the difficulty drop-down (+0x870) outside the last
+// campaign, the hidden +0x868 control, then the mission buttons (0x4E9C20)
+// and the tab ring. Written as the ctor of an address-suffixed view over a
+// local screen base, like 0x4E8620.
+#ifndef MATCHED_NATIVE
+#include <stdio.h>
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_pnl_txt.hpp"
+#include "ui/C_pnl_btn.hpp"
+#include "ui/C_vt6258F8.hpp"
+extern char g_vt_624CD0;
+extern int g_75ff40;
+class TScr4E91A0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
+public:
+    TScr4E91A0(char* name);
+    ~TScr4E91A0();
+    int M_4B9B60(int dd, char* name, int id, int a4);
+    void SetupShadowArea_4A2D50(int force);
+    void SetF8_4A3410(int a, int b);
+    int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                 int a10, int a11);
+    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                 int a10, int a11);
+    int M_4A4ED0(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    void M_4A1FF0(C_vt621F6C** list, short n);
+    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x7e4 - 0xe0];
+};
+class C_vt624CD0_4E91A0 : public TScr4E91A0 {
+public:
+    C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4);
+    void Init_4E9BD0();
+    void M_4E9C20();
+    void M_4E9F80();
+    char pad_7e4[0x80c - 0x7e4];
+    int f_80c;                    // +0x80C
+    C_pnl_txt* f_810;             // +0x810 title
+    C_pnl_txt* f_814;             // +0x814
+    char pad_818[0x824 - 0x818];
+    C_pnl_btn* f_824;             // +0x824 start button
+    char pad_828[0x868 - 0x828];
+    C_vt621F6C* f_868;            // +0x868
+    C_vt621F6C* f_86c;            // +0x86C difficulty caption
+    C_vt622744* f_870;            // +0x870 difficulty drop-down
+    C_pnl_txt* f_874;             // +0x874
+};
+MATCH_FUNC(0x4E91A0)
+C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
+    : TScr4E91A0("Game Mission Dialog")
+{
+    C_vt621F6C* list[12];
+    char name[0x100];
+    *(void**)this = &g_vt_624CD0;
+    Init_4E9BD0();
+    M_4E9F80();
+    int camp = g_6645c4->Get_5B4560();
+    sprintf(name, "cam%d", camp);
+    int dd = g_6645c4->field_6c;
+    if (!M_4B9B60(dd, name, camp + 0xc44a, 1)) {
+        field_dc = 1;
+        return;
+    }
+    SetupShadowArea_4A2D50(0);
+    SetF8_4A3410(0x320, 0x258);
+    f_874 = 0;
+    if (g_6645c4->Get_5B4560() == 8) {
+        if (!M_4A4570(this, &f_810, 0x2894a, 0x19, 4, 0x2ee, 0xc8, 1, 1, 0, 0))
+            return;
+        f_810->M_4BBA40(0);
+        f_810->M_4BBA80(0, 0);
+        if (!M_4A4570(this, &f_814, 0x2894b, 0xf5, 0x21, 0x12c, 0xc8, 0xb, 1, 0, 0))
+            return;
+        f_814->M_4BBA40(0);
+        f_814->M_4BBA80(0, 0);
+        if (!M_4A4570(this, &f_874, 0x28d47, 4, 0x203, 0x11b, 0x50, 0xb, 0, 0, 1))
+            return;
+        f_874->M_4BBA80(0, 0);
+        f_874->M_4BBA40(0);
+    } else {
+        if (!M_4A4570(this, &f_810, camp * 30 + 0x28859, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0))
+            return;
+    }
+    f_80c = a4;
+    int text;
+    if (g_6645c4->Get_5B4560() == 8 && !a4)
+        text = 0x2bf4;
+    else
+        text = 0x2bf3;
+    M_4A3D40(this, &f_824, text, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0);
+    C_pnl_btn* b = f_824;
+    b->field_2a8 = 0x1b;
+    b->field_2ac = 0;
+    b->field_2b0 = 0;
+    b->field_2b4 = 0;
+    if (g_6645c4->Get_5B4560() != 8) {
+        if (!M_4A4570(this, &f_86c, 0x2bcf, 0x25a, 0x1a4, 0xbe, 0x14, 0, 0, 0, 0))
+            return;
+        if (!M_4A4ED0(this, &f_870, 0x82, 0x64, 0x25f, 0x1bc, 0x82, 0x18, 0xb))
+            return;
+        f_870->M_4B2AD0();
+        f_870->M_4B2940(0x2bd4, 4);
+        f_870->M_4B2940(0x2bd3, 3);
+        f_870->M_4B2940(0x2bd2, 2);
+        f_870->M_4B2940(0x2bd1, 1);
+        f_870->M_4B2940(0x2bd0, 0);
+        int d = g_6645c4->Get_422320();
+        if (d < 0 || d > 4) {
+            d = 3;
+            g_6645c4->Set_422330(3);
+        }
+        g_6645c4->Set9BE_421C20(d);
+        f_870->M_4B2810(f_870->M_4B2A10(d));
+    }
+    if (!M_4A3D40(this, &f_868, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+        return;
+    f_868->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    M_4E9C20();
+    int n = 0;
+    if (f_870) {
+        list[0] = f_870;
+        n = 1;
+    }
+    list[n] = f_824;
+    n++;
+    M_4A1FF0(list, n);
+    SetCurrChild_4A1DD0(f_824);
+    g_75ff40 = 0;
+    g_6645c4->M_5BC9F0(3);
+}
+#endif
+
 class Td4e95d0 {
 public:
     void Other_4e95d0();
@@ -118,6 +254,109 @@ int C_vt624CD0::Notify_4E96A0(C_vt621F6C* who, int code, int id1, int id2)
 }
 #endif
 
+// 0x4E98A0 — start the selected campaign scenario: pick the scenario,
+// reset the game options for a campaign game, load the scenario's player
+// table (message 0x9CA when it fails), seat the active players (the first
+// human one in slot 0), set the comm slots and start the game (0x961 when
+// that fails).
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "gfx/T464FD0.hpp"
+#include "game/C_global_66451C.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_cluster_4CED80.hpp"
+#include "ui/C_vt6258F8.hpp"
+class T4E98A0Info {               // local view kept: the scenario info object's slot 1 (deleting dtor); C_cluster_4CED80 has no vptr modelled
+public:
+    virtual void v00();
+    virtual void Delete_04(int flags);
+};
+MATCH_FUNC(0x4E98A0)
+void C_vt624CD0::M_4E98A0()
+{
+    int i;
+    int n;
+    T464FD0* list = (T464FD0*)g_6645c4->field_1C;
+    list->M_464DE0(g_6645c4->Get_5B4580() - 1, 1);
+    ((T464FD0*)g_6645c4->field_1C)->M_464F50();
+    g_6645c4->Set928_421A60(1);
+    g_6645c4->Set9D4_421AB0(1);
+    g_6645c4->Set9D8_421AC0(0);
+    g_6645c4->Set_5BAF70(0, 0);
+    if (f_870)
+    {
+        g_6645c4->Set9BE_421C20(((C_vt622744*)f_870)->M_4B2A90());
+        g_6645c4->Set_422330(((C_vt622744*)f_870)->M_4B2A90());
+    }
+    g_6645c4->SetByte_5BB1E0(0);
+    g_6645c4->SetByte_5BB210(0);
+    g_6645c4->SetInt_5BAF20(1);
+    g_6645c4->SetInt_5BAF40(1);
+    g_6645c4->SetInt_5BAD60(0);
+    g_6645c4->Set9B1_421B70(1);
+    g_6645c4->Set9AE_421B40(1);
+    g_6645c4->SetByte_5BB190(0);
+    g_6645c4->SetByte_5BB180(0);
+    g_6645c4->SetByte_5BB170(1);
+    g_6645c4->SetByte_5BB1A0(0);
+    g_6645c4->SetInt_5BB1B0(0);
+    g_6645c4->SetInt_5BB1C0(0);
+    g_6645c4->SetByte_5BB1D0(0);
+    g_6645c4->M_5BC9F0(3);
+    g_6645c4->SetByte_5BB200(0x4b);
+    int human = -1;
+    int humanId = 0;
+    C_cluster_4CED80* info = (C_cluster_4CED80*)g_6645c4->M_41CB00(0, 1);
+    if (!info)
+    {
+        M_4A5CE0(0x9ca, 0, 0x1c2, 0x64, 1);
+        return;
+    }
+    n = 0;
+    for (i = 0; i < 9; i++)
+    {
+        if (info->Get_4CEDC0(i))
+        {
+            g_6645c4->SetInt_5BAFD0(n, i);
+            g_6645c4->Set_5BB000(n, i + 1);
+            g_6645c4->Set_421C30(n, 1);
+            n++;
+            if (human == -1 && info->Get_4CED80(i) == 1)
+            {
+                human = i;
+                humanId = i + 1;
+            }
+        }
+    }
+    ((T4E98A0Info*)info)->Delete_04(1);
+    if (!n)
+        return;
+    g_6645c4->Set9B3_421B90(n);
+    if (human != -1)
+    {
+        for (i = 1; i < n; i++)
+        {
+            if (g_6645c4->Get_5BAFC0(i) == human)
+            {
+                g_6645c4->SetInt_5BAFD0(i, g_6645c4->Get_5BAFC0(0));
+                g_6645c4->Set_5BB000(i, g_6645c4->Get_5BAFF0(0));
+                break;
+            }
+        }
+        g_6645c4->SetInt_5BAFD0(0, human);
+        g_6645c4->Set_5BB000(0, humanId);
+    }
+    g_664520->M_42D5B0(1, 2);
+    for (i = 1; i < n; i++)
+        g_664520->M_42D5B0(i + 1, 4);
+    for (i = n; i < 9; i++)
+        g_664520->M_42D5B0(i + 1, 0);
+    g_66EA48.M_49F960("Game Mission Dialog");
+    if (!g_6645c4->M_5B7BC0(0))
+        M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
+}
+#endif
+
 // 0x4E9BD0 — reset the child panel pointers and the two button tables.
 MATCH_FUNC(0x4E9BD0)
 void C_vt624CD0::Init_4E9BD0()
@@ -134,3 +373,221 @@ void C_vt624CD0::Init_4E9BD0()
     }
     scen_7e4 = 0;
 }
+
+// 0x4E9C20 — build the mission buttons of the current campaign (+0x808 =
+// mission count; the last campaign shows seven): picture buttons (+0x828,
+// ids 0x65.., the unlocked-frame variant for played Conqueror missions) and
+// their captions (+0x848, string 0x28853 + 30*campaign + i), then fill the
+// +0x7E8 index table and free the mission names.
+// WIP: 864 vs 854 bytes, register allocation only: the original keeps camp in
+// ebx and the shown count in ebp (count homed at [esp+0x10] and reloaded after
+// `= 7`, n at [esp+0x1c]); ours puts camp in ebp, count in memory, and the
+// caption id in ebx instead of ebp. Tried: frame as i*4+2 / own counter,
+// id operand order, permute.py --climb 8 (no gain).
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "gfx/T464FD0.hpp"
+#include "sim/C_tpnl_btn.hpp"
+#include "ui/C_pnl_txt.hpp"
+#include "ui/S4AGetBulk.hpp"
+static inline int Missions_4E9C20(T464FD0* t, char*** out, int* sel)
+{
+    *out = 0;
+    return t->M_464F00((int)out, sel);
+}
+WIP_FUNC(0x4E9C20)
+void C_vt624CD0::M_4E9C20()
+{
+    char** names;
+    int sel;
+    int i;
+    T464FD0* list = (T464FD0*)g_6645c4->field_1C;
+    int camp = g_6645c4->Get_5B4560();
+    int n = Missions_4E9C20(list, &names, &sel);
+    int count = n;
+    f_808 = n;
+    if (n <= 0)
+        return;
+    if (camp == 8)
+        count = 7;
+    int* font = (int*)g_6645c4->Entry_41F6A0(6);
+    int pal = g_6645c4->Hook_41F6E0(0);
+    int shape = ((S4AGetBulk*)this)->Get_4A3CD0();
+    ((T464FD0*)g_6645c4->field_1C)->M_464F50();
+    int frame = 2;
+    for (i = 0; i < count; i++, frame += 4)
+    {
+        f_828[i] = (C_vt621F6C*)new C_tpnl_btn((int)field_20, (int)this, pal, font[0], font[1],
+                                              font[2], shape);
+        if (camp == 8)
+        {
+            if (((T464FD0*)g_6645c4->field_1C)->M_465040(i))
+            {
+                ((C_tpnl_btn*)f_828[i])->slot_007(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                ((C_tpnl_btn*)f_828[i])->M_4AF4B0(0, i + 0x65, 0);
+                ((C_tpnl_btn*)f_828[i])->M_5A6830(frame);
+                ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
+                ((C_tpnl_btn*)f_828[i])->M_5A67A0();
+                M_4A6520(f_828[i], 0, 0x23);
+            }
+            else
+            {
+                ((C_tpnl_btn*)f_828[i])->slot_007(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                ((C_tpnl_btn*)f_828[i])->M_4AF4B0(0, i + 0x65, 0);
+                ((C_tpnl_btn*)f_828[i])->M_5A6830(frame - 1);
+                ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
+                ((C_tpnl_btn*)f_828[i])->M_5A67A0();
+                M_4A6520(f_828[i], 0, 0x23);
+            }
+        }
+        else
+        {
+            ((C_tpnl_btn*)f_828[i])->slot_007(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+            ((C_tpnl_btn*)f_828[i])->M_4AF4B0(0, i + 0x65, 0);
+            ((C_tpnl_btn*)f_828[i])->M_5A6830(frame - 1);
+            ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
+            ((C_tpnl_btn*)f_828[i])->M_5A67A0();
+            M_4A6520(f_828[i], 0, 0x23);
+        }
+        ((S4A1E50*)f_828[i])->M_4A1E50(1, 1);
+        if (camp == 3)
+            ((C_tpnl_btn*)f_828[i])->M_5AED50(7);
+    }
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    for (i = 0; i < count; i++)
+    {
+        slot_72(this, &f_848[i], camp * 30 + 0x28853 + i, a_8f8[i], a_918[i], a_938[i], a_958[i],
+                0xb, 1, 0, 1);
+        if (camp != 2 && camp != 4 && camp != 8)
+        {
+            ((C_pnl_txt*)f_848[i])->M_4BBA40(1);
+            ((C_pnl_txt*)f_848[i])->M_4BBA80(0, 0xb6d4e3);
+        }
+        else
+        {
+            ((C_pnl_txt*)f_848[i])->M_4BBA40(0);
+            ((C_pnl_txt*)f_848[i])->M_4BBA80(0, 0);
+        }
+        ((C_pnl_txt*)f_848[i])->M_4BBAC0(2, 0);
+    }
+    for (i = 0; i < count; i++)
+        f_7e8[i] = i;
+    for (i = 0; i < n; i++)
+        sub_5F90B0(names[i]);
+    sub_5F90B0(names);
+}
+#endif
+
+// 0x4E9F80 — read the mission button table: extract resource 'bina'
+// 0xC4A8 + campaign number to a temp file, split it into up to eight lines
+// and parse each line's numbers into the per-button tables (missing values
+// default to -1, -1, 100, 100, 0, 0, 50, 50), then delete the temp file.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "gfx/T464FD0.hpp"
+extern int __cdecl sub_4BE550(int tag, int id, char* name, void** out);
+extern "C" int __cdecl sub_5FCD00(void* f);                        // fclose
+extern "C" void* __cdecl sub_5FCE01(char* name, char* mode);       // fopen
+extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin); // fseek
+extern "C" int __cdecl sub_5FFE0B(void* f);                        // ftell
+extern "C" void* __cdecl sub_5F8F80(unsigned n);                   // malloc
+extern "C" int __cdecl sub_5FFD23(void* buf, int size, int n, void* f); // fread
+extern "C" char* __cdecl sub_5FE735(char* s, char* delim);         // strtok
+extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
+extern "C" int __cdecl sub_5FCC68(char* name);                     // remove
+MATCH_FUNC(0x4E9F80)
+void C_vt624CD0::M_4E9F80()
+{
+    char path[260];
+    char* lines[8];
+    void* fp;
+    int k;
+    void* tmp;
+    char* buf;
+    char nl[2] = "\n";
+    char sp[2] = " ";
+    path[0] = 0;
+    buf = 0;
+    int camp = ((T464FD0*)g_6645c4->field_1C)->M_464F90();
+    if (!sub_4BE550(0x62696e61, camp + 0xc4a8, path, &tmp))
+        goto fail;
+    sub_5FCD00(tmp);
+    fp = sub_5FCE01(path, "rb");
+    if (!fp)
+    {
+    fail:
+        if (path[0])
+            sub_5FCC68(path);
+        return;
+    }
+    sub_5FFB8D(fp, 0, 0);
+    sub_5FFE0B(fp);
+    if (sub_5FFB8D(fp, 0, 2) == 0)
+    {
+        int size = sub_5FFE0B(fp);
+        sub_5FFB8D(fp, 0, 0);
+        buf = (char*)sub_5F8F80(size);
+        if (sub_5FFD23(buf, 1, size, fp) != size)
+        {
+            __asm nop
+        }
+    }
+    lines[0] = sub_5FE735(buf, nl);
+    for (int i = 1; i < 8; i++)
+    {
+        lines[i] = sub_5FE735(0, nl);
+        if (!lines[i])
+            break;
+    }
+    for (k = 0; k < 8; k++)
+    {
+        sub_5FE735(lines[k], sp);
+        char* t = sub_5FE735(0, sp);
+        if (t)
+            a_878[k] = sub_5FD067(t);
+        else
+            a_878[k] = -1;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_898[k] = sub_5FD067(t);
+        else
+            a_898[k] = -1;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_8b8[k] = sub_5FD067(t);
+        else
+            a_8b8[k] = 100;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_8d8[k] = sub_5FD067(t);
+        else
+            a_8d8[k] = 100;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_8f8[k] = sub_5FD067(t);
+        else
+            a_8f8[k] = 0;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_918[k] = sub_5FD067(t);
+        else
+            a_918[k] = 0;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_938[k] = sub_5FD067(t);
+        else
+            a_938[k] = 0x32;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_958[k] = sub_5FD067(t);
+        else
+            a_958[k] = 0x32;
+    }
+    sub_5FCD00(fp);
+    if (path[0])
+        sub_5FCC68(path);
+    if (buf)
+        sub_5F90B0(buf);
+}
+#endif

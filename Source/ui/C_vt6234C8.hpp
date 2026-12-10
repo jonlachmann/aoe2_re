@@ -99,9 +99,12 @@ public:
     virtual int slot_89();          // +0x164 selected entry id
     virtual void slot_90();
     virtual int slot_91();          // +0x16C
+    virtual short slot_92();        // +0x170 current entry id (0x4BDE70)
     char pad_04[0xdc - 0x04];
     int field_dc;                 // +0xDC error flag
-    char pad_e0[0x81c - 0xe0];
+    char pad_e0[0x814 - 0xe0];
+    short field_814;              // +0x814 selected row (-1 = none)
+    char pad_816[0x81c - 0x816];
     int field_81C;                // +0x81C
     short field_820;              // +0x820 entry count
     short field_822;              // +0x822
@@ -110,6 +113,11 @@ public:
 
     C_vt6234C8(char* title);      // 0x4BD970 ctor (0x82C bytes)
     int M_4BD9B0(int a1, int a2, int a3, int a4, int a5);
+    void M_4BDB20();              // 0x4BDB20 dtor body
+    short Sel_4BDBB0();           // slot +0x164
+    int M_4BDBE0();               // slot +0x16C
+    int M_4BDC00();               // fill the name records from the 0x41F840 list
+    static int __cdecl Cmp_4BDDB0(const void* a, const void* b);
     void M_4BDDE0();
     void M_4BDE00();
     short M_4BDE70();

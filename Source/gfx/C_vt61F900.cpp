@@ -3,6 +3,114 @@
 #include "Function.hpp"
 #include "gfx/C_vt61F900.hpp"
 
+#ifndef MATCHED_NATIVE
+// 0x44CBD0 — constructor ("PlayerName Dialog", a2 = prompt text, a3 = mode,
+// a4 kept at +0x824): 367x164 frame, the prompt (+0x80C); mode 0 shows a
+// label (+0x814) and ok/cancel, otherwise a label (+0x810), the name edit
+// box (+0x820, prefilled with the player name in mode 2) and ok/cancel.
+// local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_pnl_btn.hpp"
+#include "ui/C_pnl_edit.hpp"
+#include "ui/S4AGetBulk.hpp"
+extern char g_662be0[];
+class B44CBD0_4B0F30 {
+public:
+    B44CBD0_4B0F30(char* name);   // 0x4B0F30
+    ~B44CBD0_4B0F30();            // 0x4B11A0
+    char pad_00[0x800];
+};
+class C_vt61F900_44CBD0 : public B44CBD0_4B0F30 {
+public:
+    int mode_800;                 // +0x800
+    int field_804;                // +0x804
+    C_vt621F6C* parent_808;       // +0x808
+    void* text_80c;               // +0x80C
+    void* label_810;              // +0x810
+    void* label_814;              // +0x814
+    C_pnl_btn* ok_818;            // +0x818
+    C_pnl_btn* cancel_81c;        // +0x81C
+    C_pnl_edit* edit_820;         // +0x820
+    int field_824;                // +0x824
+    C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int a4);
+    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    int Text_4A4830(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+                    int a9, int a10, int a11);
+    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+                     int a9, int a10, int a11);
+    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+                   int h, int a9, int a10, int id);
+    int Edit_4A4CE0(void* parent, C_pnl_edit** out, char* font, int len, int a5, int x, int y,
+                    int w, int h, int a10, int a11, int a12, int a13);
+    void Link_4A1FF0(void** list, short n);
+    void SetCurrChild_4A1DD0(void* child);
+};
+MATCH_FUNC(0x44CBD0)
+C_vt61F900_44CBD0::C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int a4)
+    : B44CBD0_4B0F30("PlayerName Dialog")
+{
+    void* list[3];
+    *(int*)this = 0x61f900;
+    text_80c = 0;
+    label_810 = 0;
+    edit_820 = 0;
+    ok_818 = 0;
+    cancel_81c = 0;
+    parent_808 = parent;
+    mode_800 = mode;
+    field_824 = a4;
+    field_804 = -1;
+    if (!Setup_4B0FA0(parent_808->M_460650(), parent_808, 0x16f, 0xa4,
+                      ((S4AGetBulk*)parent_808)->Get_4A3D20(),
+                      ((S4AGetBulk*)parent_808)->Get_4A3D30(), 1))
+        return;
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    if (!Text_4A4830(this, &text_80c, text, 5, 10, 0x165, 0x1e, 1, 1, 0, 0))
+        return;
+    if (mode_800 == 0) {
+        if (!Label_4A4570(this, &label_814, 0xc353, 0x23, 0x46, 0x129, 0x16, 0xb, 1, 0, 0))
+            return;
+        if (!Add_4A3D40(this, &ok_818, 0xfa1, 0, 0x23, 0x78, 0x90, 0x1e, 0, 0, 0))
+            return;
+        if (!Add_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xbd, 0x78, 0x90, 0x1e, 0, 0, 0))
+            return;
+        C_pnl_btn* esc = cancel_81c;
+        esc->field_2a8 = 0x1b;
+        esc->field_2ac = 0;
+        esc->field_2b0 = 0;
+        esc->field_2b4 = 0;
+        list[0] = ok_818;
+        list[1] = cancel_81c;
+        Link_4A1FF0(list, 2);
+        SetCurrChild_4A1DD0(ok_818);
+        return;
+    }
+    if (!Label_4A4570(this, &label_810, 0xc354, 0x41, 0x46, 0x3c, 0x16, 0xb, 0, 0, 0))
+        return;
+    if (!Edit_4A4CE0(this, &edit_820, g_662be0, 0xf, 0, 0x7d, 0x46, 0xa0, 0x16, 0xb, 1, 0, 1))
+        return;
+    if (!Add_4A3D40(this, &ok_818, 0xfa1, 0, 0x23, 0x78, 0x90, 0x1e, 0, 0, 0))
+        return;
+    if (!Add_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xbd, 0x78, 0x90, 0x1e, 0, 0, 0))
+        return;
+    C_pnl_btn* esc = cancel_81c;
+    esc->field_2a8 = 0x1b;
+    esc->field_2ac = 0;
+    esc->field_2b0 = 0;
+    esc->field_2b4 = 0;
+    if (mode_800 == 2)
+        edit_820->M_4B3160((char*)g_6645c4->M_41CE60());
+    list[0] = edit_820;
+    list[1] = ok_818;
+    list[2] = cancel_81c;
+    Link_4A1FF0(list, 3);
+    SetCurrChild_4A1DD0(edit_820);
+}
+#endif
+
 extern void __cdecl sub_5F90B0(void* p);
 class Td44cf00 {
 public:
@@ -68,3 +176,71 @@ C_vt61F900_44CF00::~C_vt61F900_44CF00()
     field_808 = 0;
 }
 #endif
+
+// 0x44CFD0 — child notify: mode 0 (delete) ok removes profile +0x804 and
+// refreshes, ok/cancel return to the main menu; in the edit modes ok (or
+// Enter in the edit box) takes the trimmed name (empty: refocus), adds (1)
+// or renames (2) the profile, and returns to "Main Menu" (switching its
+// mode for 1); cancel / Esc just close. Else the panel base 0x4A1BE0.
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_pnl_edit.hpp"
+#include "ui/C_vt6251E4.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "gfx/T464FD0.hpp"
+#include <string.h>
+MATCH_FUNC(0x44CFD0)
+int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
+{
+    if ((who && code == 1) || code == 0 || code == 1) {
+        if (mode_800 == 0) {
+            if (who == ok_818) {
+                if (field_804 != -1) {
+                    ((T464FD0*)g_6645c4->field_1C)->Remove_465090(field_804);
+                    g_6645c4->M_5B1CD0();
+                }
+                parent_808->M_4EF0D0();
+                g_66EA48.M_49F770("Main Menu", 0);
+                g_66EA48.M_49F960("PlayerName Dialog");
+                return 1;
+            }
+            if (who == cancel_81c) {
+                parent_808->M_4EF0D0();
+                g_66EA48.M_49F770("Main Menu", 0);
+                g_66EA48.M_49F960("PlayerName Dialog");
+                return 1;
+            }
+        }
+        if ((who == ok_818 && code == 1) || (who == edit_820 && code == 0)) {
+            char name[52];
+            edit_820->GetTrimmed_4B4400(name, 0x32);
+            if (!strlen(name)) {
+                SetCurrChild_4A1DD0(edit_820);
+                return 1;
+            }
+            switch (mode_800) {
+            case 1:
+                ((T464FD0*)g_6645c4->field_1C)->Add_464CA0(name);
+                g_6645c4->M_5B1CD0();
+                break;
+            case 2:
+                ((T464FD0*)g_6645c4->field_1C)->M_464D70(name);
+                break;
+            }
+            parent_808->M_4EF0D0();
+            g_66EA48.M_49F770("Main Menu", 0);
+            C_vt6251E4* menu = (C_vt6251E4*)field_40;
+            int mode = mode_800;
+            int back = field_824;
+            g_66EA48.M_49F960("PlayerName Dialog");
+            if (mode == 1 && back != -1)
+                menu->M_4EFD70(back);
+            return 1;
+        }
+        if ((who == cancel_81c && code == 1) || (who == edit_820 && code == 1)) {
+            g_66EA48.M_49F770("Main Menu", 0);
+            g_66EA48.M_49F960("PlayerName Dialog");
+            return 1;
+        }
+    }
+    return Forward_4A1BE0(who, code, a3, a4);
+}

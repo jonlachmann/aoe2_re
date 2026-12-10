@@ -77,4 +77,5 @@ public:
     int M_4AF510(__int16 a2, char* Source);
     int M_4AF720(__int16 a1, int stringId);
     C_pnl_pic* D_4B7FD0(int flags);   // 0x4B7FD0 scalar deleting dtor
+    void M_4B8440(int frame);    // 0x4B8440 show frame (resize to it)
 };

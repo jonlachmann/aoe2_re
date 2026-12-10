@@ -20,7 +20,11 @@ struct TB5Proto {                 // master object (unit type)
     short class_16;               // +0x16
     char pad_18[0x2a - 0x18];
     short hp_2a;                  // +0x2A max hit points
-    char pad_2c[0x3c - 0x2c];
+    char pad_2c[0x30 - 0x2c];
+    unsigned char cap_30;         // +0x30 garrison capacity (0x5A38C0)
+    char pad_31[0x34 - 0x31];
+    float size_34;                // +0x34 half width (0x5A4A70)
+    float size_38;                // +0x38 half height
     float f3c;                    // +0x3C (0x5A52C0)
     char pad_40[0x5a - 0x40];
     unsigned char b_5a;           // +0x5A (0x59ED30)
@@ -37,6 +41,7 @@ struct TB5Proto {                 // master object (unit type)
     char pad_17e[0x1f8 - 0x17e];
     short upgrade_1f8;            // +0x1F8 building that replaces it
     short field_1fa;              // +0x1FA
+    short Class_16() { return class_16; }
 };
 class TB5Sub {
 public:
@@ -72,32 +77,55 @@ public:
     VB5(b7)
 #undef VB5
     virtual int Test_2E0(int a);  // +0x2E0
+    virtual void V2E4(); virtual void V2E8(); virtual void V2EC(); virtual void V2F0();
+    virtual void V2F4(); virtual void V2F8(); virtual void V2FC(); virtual void V300();
+    virtual void V304();
+    virtual void Garrison_308(TB5Obj* t, float x, float y, int a, int b, int c);   // +0x308
+    virtual void V30C();
+    virtual void Make_310(int id);   // +0x310 (0x5A5840)
     int id_04;                    // +0x04
     TB5Proto* proto_08;           // +0x08
     C_vt62B5A0* owner_0c;         // +0x0C owning player
     int f_10;                     // +0x10
     char pad_14[0x18 - 0x14];
     TB5Sub* sub_18;               // +0x18
-    char pad_1c[0x30 - 0x1c];
+    char pad_1c[0x20 - 0x1c];
+    TB5Obj* parent_20;            // +0x20 (0x5A3F60)
+    struct TB5Kids* kids_24;      // +0x24 contained objects (0x5A3E70)
+    char pad_28[0x30 - 0x28];
     float hp_30;                  // +0x30 hit points
     char pad_34[1];
     unsigned char b_35;           // +0x35 (0x59CD30)
     char pad_36[0x38 - 0x36];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0x44 - 0x40];
+    float z_40;                   // +0x40
     float f44;                    // +0x44
     unsigned char b_48;           // +0x48
     char pad_49[0x4c - 0x49];
     short civ_4c;                 // +0x4C
     char pad_4e[0x114 - 0x4e];
     int time_114;                 // +0x114 (0x5A5340)
+    char pad_118[0x130 - 0x118];
+    class TB5Obj130* obj_130;     // +0x130 (0x5A5840)
+    char pad_134[0x184 - 0x134];
+    unsigned char b_184;          // +0x184 (0x5A3E70)
+    char pad_185[0x18c - 0x185];
+    int f_18c;                    // +0x18C
+    int f_190;                    // +0x190
+    int M_530460(TB5Obj* o, int a, int b);
+    void M_52C240(int* a, int* b);
+    void M_538150(int a);
+    void M_538200();
     void* Act_52BDA0();
     int M_531D80(int* buf, int* count, int max, int* other);
     void M_52F5D0(float v);
     void M_537610();
     void M_537690();
 };
+struct TB5Kids { TB5Obj** items_00; int count_04; };
+class TB5Obj130Res { public: void SetInt_548110(int v); };
+class TB5Obj130 { public: TB5Obj130Res* Get_406180(int a1); };
 struct TB5Node { TB5Obj* obj_00; TB5Node* next_04; };
 class TB5Set {                    // object list (add 0x499D90 / remove 0x499DD0)
 public:
@@ -111,6 +139,8 @@ struct TB5ObjList {
     TB5Obj** items_04;            // +0x04
     int count_08;                 // +0x08
     TB5Obj* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+    int Find_49AC80(int type, int cls, int a3, int x0, int y0, int x1, int y1, int a8,
+                    TB5Obj** out);
 };
 struct TB5Map { char pad_00[8]; int w_08; int h_0c; };   // world +0x34
 struct TB5Scen {                  // world +0x6C scenario
@@ -125,11 +155,17 @@ struct TB5Scen {                  // world +0x6C scenario
 class TB5Visible { public: char M_5DDB50(int x, int y); };
 class TB5Explored { public: void M_5DD5F0(int id, int r); };
 struct TB5Player {
-    char pad_00[0x88];
+    char pad_00[0x78];
+    struct TB5ObjList* list_78;   // +0x78 (0x5A3F60)
+    char pad_7c[0x88 - 0x7c];
     TB5Visible* vis_88;           // +0x88
     char pad_8c[0x98 - 0x8c];
     char* name_98;                // +0x98
-    char pad_9c[0x164 - 0x9c];
+    char pad_9c[0xa2 - 0x9c];
+    char b_a2;                    // +0xA2
+    char pad_a3[0xa8 - 0xa3];
+    float* attr_a8;               // +0xA8
+    char pad_ac[0x164 - 0xac];
     TB5Explored* exp_164;         // +0x164
 };
 class TB5World68 {
@@ -155,6 +191,8 @@ public:
     void M_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
     void M_58E910(char player, unsigned char a, int obj);
     void M_58E950(char player, unsigned char a, int obj);
+    void M_58E9D0(TB5Obj* o, char c);
+    void M_58EA20(TB5Obj* o);
 };
 class TB5World {
 public:
@@ -184,6 +222,9 @@ public:
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
     void M_5EA9D0();
     TB5Obj* Get_5EA420(int id);
+    void GetRate_5CE1C0(unsigned char kind, float* out);
+    void RateUp_5CE280(unsigned char kind);
+    void RateDown_5CE3F0(unsigned char kind);
 };
 // The +0x44-byte tech-record write view used by the output-table setters is
 // C_cluster_58F260_Rec (Source/sim/C_cluster_58F260.hpp); no duplicate view.
@@ -301,7 +342,15 @@ public:
     VP(10) VP(11) VP(12) VP(13) VP(14) VP(15) VP(16) VP(17)
     VP(18) VP(19) VP(1a) VP(1b) VP(1c) VP(1d)
 #undef VP
-    virtual void Notify_78(int id, float amount, int flag);  // +0x78
+    virtual void Notify_78(short id, float amount, int flag);  // +0x78
+#define VP(n) virtual void VP_##n();
+    VP(1f) VP(20) VP(21) VP(22) VP(23) VP(24) VP(25) VP(26) VP(27)
+    VP(28) VP(29) VP(2a) VP(2b) VP(2c) VP(2d) VP(2e) VP(2f)
+    VP(30) VP(31) VP(32) VP(33) VP(34) VP(35) VP(36) VP(37)
+    VP(38) VP(39) VP(3a) VP(3b) VP(3c) VP(3d) VP(3e) VP(3f)
+    VP(40) VP(41) VP(42) VP(43) VP(44) VP(45) VP(46)
+#undef VP
+    virtual void Event_11C(int player, int other, int code, int a4, int a5, int a6);  // +0x11C
 };
 
 class TB5Obj88 { public: float M_5DDCF0(); };
@@ -318,10 +367,18 @@ struct TB5Alert {
 };
 // 0x80-byte slot at player +0x16E4 (9 entries, 0x59D370).
 struct TB5Slot {
-    char b_00;                    // +0x00
-    char pad_01[7];
+    unsigned char b_00;           // +0x00 message sequence
+    char b_01;                    // +0x01 sender (0x5A4840)
+    char pad_02[2];
+    unsigned long tick_04;        // +0x04 timeGetTime
     unsigned int time_08;         // +0x08
-    char pad_0c[0x7c - 0x0c];
+    char b_0c;                    // +0x0C
+    char b_0d, b_0e;              // +0x0D old/new stance (+0x16C6)
+    char b_0f, b_10;              // +0x0F old/new (+0x16CF)
+    char b_11, b_12;              // +0x11 old/new (+0x16D8)
+    char b_13;                    // +0x13
+    int i_14;                     // +0x14
+    char text_18[0x7c - 0x18];    // +0x18
     char flag_7c;                 // +0x7C
     char pad_7d[3];
 };
@@ -344,7 +401,8 @@ public:
     int id_9c;                    // +0x9C
     char pad_a0[2];
     char b_a2;                    // +0xA2
-    char pad_a3[0xa8 - 0xa3];
+    char b_a3;                    // +0xA3 (0x5A5890)
+    char pad_a4[0xa8 - 0xa4];
     float* attr_a8;               // +0xA8
     char pad_ac[0xd4 - 0xac];
     unsigned char* rel_d4;        // +0xD4 diplomacy relation per player
@@ -371,20 +429,28 @@ public:
     class C_cluster_593D30* obj_16c0;   // +0x16C0 tech-tree link tables
     char pad_16c4[0x16c6 - 0x16c4];
     unsigned char stance_16c6[9]; // +0x16C6 per-player stance (0x59DAC0)
-    char pad_16cf[0x16e4 - 0x16cf];
+    unsigned char b_16cf[9];      // +0x16CF per-player (0x5A4840)
+    unsigned char b_16d8[9];      // +0x16D8 per-player (0x5A4840)
+    char pad_16e1[0x16e4 - 0x16e1];
     TB5Slot slots_16e4[9];        // +0x16E4
     char pad_1b64[0x1bac - 0x1b64];
     short ally_1bac;              // +0x1BAC resign heir
-    char pad_1bae[0x1bd8 - 0x1bae];
+    char pad_1bae[0x1bc2 - 0x1bae];
+    char slots_1bc2[20];          // +0x1BC2 claimed slots (0x5A5400)
+    char pad_1bd6[0x1bd8 - 0x1bd6];
     TB5Set* set_1bd8;             // +0x1BD8
     char pad_1bdc[0x1c00 - 0x1bdc];
     TB5Set* set_1c00;             // +0x1C00
     int count_1c04;               // +0x1C04
+    char pad_1c08[0x1c24 - 0x1c08];
+    int count_1c24;               // +0x1C24 market trade amount
+    char pad_1c28[0x1c34 - 0x1c28];   // derived C_vt62B750 starts at +0x1C34
 
     void Update_59D370();
     void Base_408650(int fd);     // folded empty base save
     void Base_4AB660(int a1, int a2, int a3);
     void Save_59D800(int fd);
+    void Save_59CE70(int fd);
     void M_59DAC0(int a1, int a2, int a3);
     int TotalCost_5A0270(short id);
     void New84_5A2340(int a1, int a2, int a3);
@@ -393,6 +459,23 @@ public:
     char M_5A5310(TB5Obj* o);
     int M_5A5230(int id);
     int Has_5A4D40(unsigned char res, int sub40, int sub50);
+    void M_5A3E00();
+    char Tribute_5A4E90(int to, int res, float amount, int a4, float rate);
+    void M_5A3C10(int id);
+    void M_5A38C0(int id);
+    int Cost_5A4A70(TB5Obj* o);
+    void Reveal_5A3F60();
+    int Claim_5A5400(TB5Obj* o);
+    int Roll_5A54A0(int k);
+    void Apply_5A56C0(int k, TB5Obj* o);
+    char Sell_5A4B70(unsigned char res);
+    char Buy_5A4C50(unsigned char res);
+    int Base_4AC3E0(short attr, float* out);
+    void M_5A3E70(TB5Obj* o);
+    void M_5A3EE0();
+    void M_5A5840(int a, TB5Obj* o);
+    int M_5A4D90(int id, int* out, int a, int b);
+    int Count_5A4E00(int id, unsigned char a);
     void M_5A5340(TB5Obj* o);
     char Build_59EC80(TB5Obj* o, int a2, int a3);
     char Cmd_59ED30(short id, float x, float y, int a4);
@@ -421,7 +504,9 @@ public:
     void Base_4ACA10(int x, int y);
     void Base_4ACA30(float x, float y, int force);
     void Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6);
-    void M_5A4A60(int idx, char b, int code, int a4, int a5);
+    void M_5A4A60(short idx, char b, char code, short a4, void* a5);
+    int M_5A4840(short player, unsigned char seq, char a, unsigned char b, unsigned char c,
+                 unsigned char d, char e, short f, char* text);
     void Base_4AC440();
     int Get_48F970();             // +0x04 (generic folded getter)
     int Base_4AE810(void* obj, int a2, int a3);   // base-class method (0x4AE810)
@@ -483,7 +568,7 @@ public:
     int Check_5A02C0(int index);
     int M_5A5B90();
     void Base_4AACE0(char st);
-    void M_5A5890();
+    int M_5A5890();
     void SetState_59E1F0(char st);
     void Base_4AB2C0(int fd, int a2, float ver);
     void Load_59D890(int fd, int a2, float ver);

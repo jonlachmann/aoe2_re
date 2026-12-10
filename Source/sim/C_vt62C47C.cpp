@@ -6,6 +6,7 @@
 #include "C_cluster_520720.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "sim/C_vt61C9D4.hpp"
+#include "engine-late/C_cluster_5C30C0.hpp"
 #include <math.h>
 
 
@@ -44,7 +45,9 @@ public:
     char pad_00[0x70];
     int count_70;                 // +0x70
     T5C21F0Obj** objs_74;         // +0x74
-    char pad_78[0x9c - 0x78];
+    char pad_78[0x84 - 0x78];
+    C_vt62C5A4* score_84;         // +0x84 score / victory object (0x5C1C30)
+    char pad_88[0x9c - 0x88];
     int id_9c;                    // +0x9C
     char pad_a0[8];
     T5C21F0Attr* attr_a8;         // +0xA8
@@ -62,6 +65,48 @@ public:
     void* GetObject_5EA420(int id);
 };
 
+
+// 0x5C1080 — save: refresh the totals (0x5C2100), the base save, then the
+// per-player limit rows, the -99 marker and the tables in file order.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x5C1080)
+void C_vt62C47C::Save_5C1080(int fd)
+{
+    int marker = -99;
+    M_5C2100();
+    Save_4CEDF0(fd);
+    int i;
+    for (i = 0; i < 16; i++) {
+        sub_4BEBD0(fd, &limits_19f4[i][0], 4);
+        sub_4BEBD0(fd, &limits_19f4[i][1], 4);
+        sub_4BEBD0(fd, &limits_19f4[i][2], 4);
+        sub_4BEBD0(fd, &limits_19f4[i][3], 4);
+        sub_4BEBD0(fd, &limits_19f4[i][4], 4);
+        sub_4BEBD0(fd, &limits_19f4[i][5], 4);
+    }
+    sub_4BEBD0(fd, &marker, 4);
+    sub_4BEBD0(fd, &f1b74, 0x18);
+    sub_4BEBD0(fd, &f4ccc, 4);
+    sub_4BEBD0(fd, &f5224, 4);
+    sub_4BEBD0(fd, &f5228, 4);
+    sub_4BEBD0(fd, &f522c, 4);
+    sub_4BEBD0(fd, f488c, 0x400);
+    for (i = 0; i < 16; i++)
+        sub_4BEBD0(fd, &f1b8c[i * 0xb4], 0x2d0);
+    sub_4BEBD0(fd, &marker, 4);
+    sub_4BEBD0(fd, f4c8c, 0x40);
+    sub_4BEBD0(fd, f5230, 0x40);
+    sub_4BEBD0(fd, f5270, 0x780);
+    sub_4BEBD0(fd, f59f0, 0x40);
+    sub_4BEBD0(fd, f5a30, 0x780);
+    sub_4BEBD0(fd, f61b0, 0x40);
+    sub_4BEBD0(fd, f4cd8, 0x500);
+    sub_4BEBD0(fd, f51d8, 0xc);
+    sub_4BEBD0(fd, f51e4, 0x40);
+    sub_4BEBD0(fd, &marker, 4);
+    sub_4BEBD0(fd, &f61f0, 4);
+    sub_4BEBD0(fd, &f61f4, 4);
+}
 
 // 0x5C1270 — per-player defaults (limits 100/200/200/200/100, ids 1..16).
 MATCH_FUNC(0x5C1270)
@@ -461,6 +506,159 @@ MATCH_FUNC(0x5C1A40)
 int C_vt62C47C::Get_5C1A40(int index)
 {
     return *(int*)((char*)this + 0x51e4 + index * 4);
+}
+
+// 0x5C1A50 — copy the per-player settings into every player 1..n-1: six
+// attributes (player slot +0x74), the stance toward each other player from
+// the f488c row (0 -> 4, 1 -> 3, 3 -> 2, else unchanged) and the f4c8c byte.
+#include "ui/C_vt622368.hpp"
+class T5C1A50Player {             // local view kept: player vtable slot +0x74 (C_vt622368 keeps a raw vptr word)
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
+    virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4C();
+    virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5C();
+    virtual void V60(); virtual void V64(); virtual void V68(); virtual void V6C();
+    virtual void V70();
+    virtual void SetAttr_74(int i, float v);   // +0x74 (0x4AC250)
+};
+MATCH_FUNC(0x5C1A50)
+void C_vt62C47C::Apply_5C1A50()
+{
+    for (int p = 1; p < world_08->count_48; p++) {
+        ((T5C1A50Player*)world_08->players_4c[p])->SetAttr_74(0, (float)Get_5C1990(p - 1));
+        ((T5C1A50Player*)world_08->players_4c[p])->SetAttr_74(2, (float)Get_5C19B0(p - 1));
+        ((T5C1A50Player*)world_08->players_4c[p])->SetAttr_74(3, (float)Get_5C1950(p - 1));
+        ((T5C1A50Player*)world_08->players_4c[p])->SetAttr_74(1, (float)Get_5C1970(p - 1));
+        ((T5C1A50Player*)world_08->players_4c[p])->SetAttr_74(0x38, (float)Get_5C1930(p - 1));
+        ((T5C1A50Player*)world_08->players_4c[p])->SetAttr_74(9, (float)Get_5C1910(p - 1));
+        for (int j = 1; j < world_08->count_48; j++) {
+            if (j != p) {
+                char s;
+                switch (f488c[p - 1][j - 1]) {
+                case 0:
+                    s = 4;
+                    break;
+                case 1:
+                    s = 3;
+                    break;
+                case 3:
+                    s = 2;
+                    break;
+                default:
+                    continue;
+                }
+                ((C_vt622368*)world_08->players_4c[p])->M_5A47A0(j, s);
+            }
+        }
+        ((C_vt622368*)world_08->players_4c[p])->M_4AD420((char)f4c8c[p - 1]);
+    }
+}
+
+// 0x5C1C30 — rebuild every player's victory nodes before saving/starting:
+// optionally re-apply the settings (0x5C1A50), clear the score objects, the
+// custom-victory globals (all players share group 8 when f4ccc is set, else
+// groups 8..12), then the 12 per-player conditions by kind.
+class T5C1C30Self {               // local view kept: vtable slot 0 (0x5C20E0); C_vt62C47C keeps a raw vptr
+public:
+    virtual void* GetObject_00(int id);
+};
+MATCH_FUNC(0x5C1C30)
+void C_vt62C47C::M_5C1C30(int apply)
+{
+    if (apply)
+        Apply_5C1A50();
+    int p;
+    for (p = 1; p < world_08->count_48; p++)
+        world_08->players_4c[p]->score_84->Clear_5D1580();
+    if (f5224 == 4) {
+        if (f4ccc) {
+            for (p = 1; p < world_08->count_48; p++) {
+                C_vt62C5A4* v = world_08->players_4c[p]->score_84;
+                if (f1b78[3])
+                    v->AddExplored_5D14C0(8, f1b78[3], 1);
+                if (f1b78[0])
+                    v->AddAttr_5D1470(8, 0xe, f1b78[0], 1);
+                if (f1b78[1])
+                    v->AddAttr_5D1470(8, 7, f1b78[1], 1);
+                if (f1b78[2])
+                    v->AddAttr_5D1470(8, 0xd, f1b78[2], 0);
+                if (f1b78[4])
+                    v->AddAttr_5D1470(8, 3, f1b78[4], 1);
+            }
+        }
+        if (!f4ccc) {
+            for (p = 1; p < world_08->count_48; p++) {
+                C_vt62C5A4* v = world_08->players_4c[p]->score_84;
+                if (f1b78[3])
+                    v->AddExplored_5D14C0(8, f1b78[3], 1);
+                if (f1b78[0])
+                    v->AddAttr_5D1470(9, 0xe, f1b78[0], 1);
+                if (f1b78[1])
+                    v->AddAttr_5D1470(0xa, 7, f1b78[1], 1);
+                if (f1b78[2])
+                    v->AddAttr_5D1470(0xb, 0xd, f1b78[2], 0);
+                if (f1b78[4])
+                    v->AddAttr_5D1470(0xc, 3, f1b78[4], 1);
+            }
+        }
+    }
+    T5C1C30Self* self = (T5C1C30Self*)this;
+    for (int q = 0; q < world_08->count_48 - 1; q++) {
+        C_vt62C5A4* v = world_08->players_4c[q + 1]->score_84;
+        for (int k = 0; k < 12; k++) {
+            if (conds_1b8c[q][k].type_20 == 0)
+                continue;
+            if (conds_1b8c[q][k].type_20 == 4) {
+                if (conds_1b8c[q][k].sub_28 == 6)
+                    v->AddExplored_5D14C0(1, conds_1b8c[q][k].amount_24, 1);
+                else if (conds_1b8c[q][k].sub_28 == 4)
+                    v->AddAttr_5D1470(1, 0xb, conds_1b8c[q][k].amount_24, 0);
+                else if (conds_1b8c[q][k].sub_28 == 3)
+                    v->AddAttr_5D1470(1, 0, conds_1b8c[q][k].amount_24, 0);
+                else if (conds_1b8c[q][k].sub_28 == 2)
+                    v->AddAttr_5D1470(1, 2, conds_1b8c[q][k].amount_24, 0);
+                else if (conds_1b8c[q][k].sub_28 == 1)
+                    v->AddAttr_5D1470(1, 1, conds_1b8c[q][k].amount_24, 0);
+                else if (conds_1b8c[q][k].sub_28 == 0)
+                    v->AddAttr_5D1470(1, 3, conds_1b8c[q][k].amount_24, 0);
+                else if (conds_1b8c[q][k].sub_28 == 5)
+                    v->AddAttr_5D1470(1, 6, conds_1b8c[q][k].amount_24, 0);
+            } else if (conds_1b8c[q][k].type_20 == 6)
+                v->AddAttr_5D1470(1, conds_1b8c[q][k].sub_28, conds_1b8c[q][k].amount_24, 0);
+            else if (conds_1b8c[q][k].type_20 == 5)
+                v->AddDestroy_5D1270(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c), 1);
+            else if (conds_1b8c[q][k].type_20 == 3) {
+                if (self->GetObject_00(conds_1b8c[q][k].obj_30))
+                    v->AddNear_5D13F0(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c),
+                                      (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_30));
+                else
+                    v->AddInArea_5D1430(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c),
+                                        conds_1b8c[q][k].x0_10, conds_1b8c[q][k].y0_14, conds_1b8c[q][k].x1_18, conds_1b8c[q][k].y1_1c);
+            } else if (conds_1b8c[q][k].type_20 == 2) {
+                float x1 = conds_1b8c[q][k].x1_18;
+                if (x1 > 0.0)
+                    v->AddCountArea_5D12D0(1, conds_1b8c[q][k].obj_type_00, conds_1b8c[q][k].amount_24, conds_1b8c[q][k].x0_10, conds_1b8c[q][k].y0_14,
+                                           x1, conds_1b8c[q][k].y1_1c, 0);
+                else
+                    v->AddCount_5D12A0(1, conds_1b8c[q][k].obj_type_00, conds_1b8c[q][k].amount_24, 0);
+            } else if (conds_1b8c[q][k].type_20 == 7)
+                v->AddTech_5C3140(1, conds_1b8c[q][k].sub_28);
+            else if (conds_1b8c[q][k].type_20 == 1) {
+                if (conds_1b8c[q][k].obj_type_00 && conds_1b8c[q][k].none_left_04)
+                    v->AddNoneLeft_5D1390(1, conds_1b8c[q][k].obj_type_00, 0);
+                else if (conds_1b8c[q][k].player_08 && conds_1b8c[q][k].obj_type_00)
+                    v->AddLost_5D1350(1, conds_1b8c[q][k].obj_type_00, conds_1b8c[q][k].amount_24,
+                                      (ScorePlayer5C30C0*)world_08->players_4c[conds_1b8c[q][k].player_08]);
+                else if (conds_1b8c[q][k].player_08)
+                    v->AddDefeated_5D13C0(1, (ScorePlayer5C30C0*)world_08->players_4c[conds_1b8c[q][k].player_08]);
+                else if (self->GetObject_00(conds_1b8c[q][k].obj_2c))
+                    v->AddKeep_5D1320(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c));
+            }
+        }
+    }
 }
 
 // 0x5C20E0 — world object by 1-based id (0 = none).

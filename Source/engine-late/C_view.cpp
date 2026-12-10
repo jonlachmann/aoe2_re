@@ -3285,6 +3285,69 @@ int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, i
 #endif
 }
 
+// 0x5D9F20 — slot +0x118: collect (into the 0x771F08 hit list, at most 64)
+// the ids of live objects (state 2, master +0x95 >= min_level, owned by
+// `player` unless -1) whose queued shape on draw layers hi..lo (clamped to
+// 0..40) overlaps the screen box; a repeated id only lowers its level to 1.
+MATCH_FUNC(0x5D9F20)
+int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int player,
+                           unsigned char min_level, int a9)
+{
+#ifndef MATCHED_NATIVE
+    int count = 0;
+    if (x1 < clip_left || x0 > clip_right || y1 < clip_top || y0 > clip_bottom)
+        return 0;
+    if (lo > 40 || hi < 0)
+        return 0;
+    if (lo < 0)
+        lo = 0;
+    if (hi > 40)
+        hi = 40;
+    x0 -= clip_left;
+    x1 -= clip_left;
+    y0 -= clip_top;
+    y1 -= clip_top;
+    for (int i = hi; i >= lo; i--) {
+        for (ViewHitObj* o = f348->layers[i]; o; o = o->next) {
+            if (o->hidden)
+                continue;
+            int id = o->id;
+            if (id < 0)
+                continue;
+            if (x0 > o->r || x1 < o->l || y0 > o->b || y1 < o->t)
+                continue;
+            ViewObject* obj = f108->objs[id];
+            if (obj == 0)
+                continue;
+            if ((player == -1 || obj->owner_0c->f9c == player) && obj->f48 == 2 &&
+                obj->f8->f95 >= min_level) {
+                if (count > 0) {
+                    for (int k = 0; k < count; k++) {
+                        if (g_771f08[k].id == id) {
+                            if (g_771f08[k].level > 1)
+                                g_771f08[k].level = 1;
+                            goto check;
+                        }
+                    }
+                }
+                g_771f08[count].id = id;
+                g_771f08[count].level = 1;
+                g_771f08[count].prio = 1;
+                g_771f08[count].s8 = o->w14;
+                g_771f08[count].sa = o->w18;
+                count++;
+            check:
+                if (count >= 64)
+                    return 64;
+            }
+        }
+    }
+    return count;
+#else
+    return 0;
+#endif
+}
+
 // 0x5DA140 — is screen point (x, y) on a solid pixel of a queued shape on
 // draw layers hi..lo (clamped to 0..40)? Walks draw list `l` top layer first;
 // a shape counts when 0x51ECE0 returns 3. Stores the last hit id of the first

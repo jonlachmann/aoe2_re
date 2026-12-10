@@ -26,6 +26,8 @@ public:
                  int a28, int a29);          // child control setup
     int MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift);
     int MouseMove_4B1870(int x, int y, int ctrl, int shift);
+    int Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift);  // slot +0x58
+    int Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2);       // slot +0xC4
     void M_4B1A20(int a1, int a2, int a3, int a4);
     void M_4B1AE0(int v);
     void M_4B1AB0(int color, int b);   // 0x4B1AB0 set text colours
@@ -301,6 +303,8 @@ public:
     void M_4F6B70(int a);
     void Countdown_4F6BE0(int code);
     int M_4F9170(int a);          // returns nonzero when it handled the request
+    void M_4F8D70();              // random colour slots for the humans
+    void M_4F8EE0();              // "IPDialog": list our host addresses
     void M_4F9480(int name, int a2);
     void M_4F9520(int a);
     int M_4F9AE0(unsigned msg, int arg);   // slot 25 (+0x64) user/comm commands

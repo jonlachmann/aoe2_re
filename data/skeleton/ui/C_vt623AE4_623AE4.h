@@ -10,7 +10,7 @@
 class C_vt623AE4 {
 public:
     virtual void slot_000();  // slot +0x000: sub_4C9FD0 [matched] — Source/ui/C_vt623AE4.cpp
-    virtual void slot_001();  // slot +0x004: sub_4C13A0 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_4C13A0 [matched] — Source/ui/C_vt6237E0.cpp
     virtual void slot_002();  // slot +0x008: sub_4CA070 [matched] — Source/ui/C_vt623AE4.cpp
     virtual void slot_003();  // slot +0x00C: sub_4CA390 [wip] — Source/ui/C_vt623AE4.cpp
     virtual void slot_004();  // slot +0x010: sub_4CA540 [lifted]

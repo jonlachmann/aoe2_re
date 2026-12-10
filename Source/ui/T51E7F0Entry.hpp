@@ -46,6 +46,8 @@ public:
     char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
     char Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
     char Draw_51EFF0(TField20Obj* area, int x, int y, int frame, int color); // panel view of the same area
-    int Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);   // mirrored variant
+    char Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);  // mirrored variant
+    void* Cache_51F360(int index);           // frame span cache (built on demand)
+    char BuildCache_51F3D0(int index);       // decode frame index's SLP rows into spans
     char M_51FA10(int index);      // free frame index's cached buffers
 };

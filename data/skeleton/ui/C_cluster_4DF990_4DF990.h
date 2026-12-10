@@ -7,5 +7,5 @@
 class C_cluster_4DF990 {
 public:
     void method_000();  // sub_4DF990 [matched] — Source/ui/C_cluster_4DF990.cpp
-    void method_001();  // sub_4E1850 [lifted]
+    void method_001();  // sub_4E1850 [matched] — Source/ui/C_scr_game.cpp
 };

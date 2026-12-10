@@ -320,3 +320,139 @@ void S5BE940::Adjust_5BEC40(int limit)
             field_40 = value - 1;
     }
 }
+
+// 0x5BEC70 — validate the effect: a type is set, unused fields are reset to
+// -1 (and the +0x6C / +0x70 texts freed), required fields set (the texts count
+// for fields 10/11); with a world, field 4 resolves the +0x68 unit list,
+// field 5 an object, 7/8 players, 14/15 lie inside the map. Area effects
+// (row byte 4) without explicit units collect them from player 1's two unit
+// lists (0x49AC80). Hands back units / count / object / players.
+#ifndef MATCHED_NATIVE
+#include "engine-late/C_vt62D238.hpp"
+#include "engine-late/T5E5CF0Map.hpp"
+#include "ui/C_cluster_49A240.hpp"
+extern void __cdecl sub_5F90B0(void* p);
+// local view kept: the player's +0x78 / +0x7C unit lists (T5E5CF0Player is TU-local in engine-late)
+class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cluster_49A240* list_7c; };
+#define F_5BEC70(i) (((int*)((char*)this + 0xc))[i])
+// WIP: structure matches; VC6 rotates the registers (ours ebx=0/ebp=n/edi=i, original
+// edi=0/ebx=n/ebp=i), so the frame slots shift, and it moves the i==11 test of
+// the v==-1 branch out of line. Tried ternary / nested-if / goto forms.
+WIP_FUNC(0x5BEC70)
+char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
+                           T5E5CF0Player** player1, T5E5CF0Player** player2)
+{
+    C_vt61CE24* o = 0;
+    T5E5CF0Player* p1 = 0;
+    T5E5CF0Player* p2 = 0;
+    char optional = 0;
+    int set = 0;
+    int n = 0;
+    if (field_4 == 0)
+        return 0;
+    for (int i = 0; i < 0x17; i++) {
+        char used = ((char*)array_0[field_4])[i];
+        if (used) {
+            int v = F_5BEC70(i);
+            if (v == -1) {
+                if (i == 10) {
+                    if (field_6c == 0)
+                        goto unset;
+                } else if (i == 11) {
+                    if (field_70 == 0)
+                        goto unset;
+                } else {
+unset:
+                    if (used != 2)
+                        return 0;
+                    continue;
+                }
+            }
+            if (used == 2) {
+                optional = 1;
+                set++;
+            }
+            if (world) {
+                switch (i) {
+                case 4:
+                    if (v > 0) {
+                        C_vt61CE24** out = units + n;
+                        char found;
+                        int j = 0;
+                        do {
+                            found = 0;
+                            C_vt61CE24* u = world->GetObject_5EA420(((int*)field_68)[j]);
+                            if (u) {
+                                if (units)
+                                    *out = u;
+                                found = 1;
+                                n++;
+                                out++;
+                            }
+                            j++;
+                        } while (j < F_5BEC70(i));
+                        if (!found)
+                            return 0;
+                    }
+                    break;
+                case 5:
+                    o = world->GetObject_5EA420(v);
+                    if (o == 0)
+                        return 0;
+                    break;
+                case 7:
+                    if (world->player_count_48 <= v)
+                        return 0;
+                    p1 = world->players_4c[v];
+                    break;
+                case 8:
+                    if (world->player_count_48 <= v)
+                        return 0;
+                    p2 = world->players_4c[v];
+                    break;
+                case 14:
+                    if (v >= world->map_34->width_8)
+                        return 0;
+                    break;
+                case 15:
+                    if (v >= world->map_34->height_c)
+                        return 0;
+                    break;
+                }
+            }
+        } else {
+            F_5BEC70(i) = -1;
+            if (i == 10) {
+                if (field_6c) {
+                    sub_5F90B0((void*)field_6c);
+                    field_6c = 0;
+                }
+            } else if (i == 11) {
+                if (field_70) {
+                    sub_5F90B0((void*)field_70);
+                    field_70 = 0;
+                }
+            }
+        }
+    }
+    if (optional && set == 0)
+        return 0;
+    if (obj)
+        *obj = o;
+    if (player1)
+        *player1 = p1;
+    if (player2)
+        *player2 = p2;
+    if (array_0[field_4]->flag_4 && n == 0 && units && player1) {
+        T5BEC70Player* pl = (T5BEC70Player*)*player1;
+        n = pl->list_78->Collect_49AC80(field_24, field_5c, 2, field_4c, field_50, field_54, field_58,
+                                        field_60, units);
+        n += pl->list_7c->Collect_49AC80(field_24, field_5c, 2, field_4c, field_50, field_54, field_58,
+                                         field_60, units + n);
+    }
+    if (count)
+        *count = n;
+    return 1;
+}
+#undef F_5BEC70
+#endif

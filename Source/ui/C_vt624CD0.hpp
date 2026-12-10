@@ -11,7 +11,7 @@ class C_vt624CD0 : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
     int scen_7e4;                 // +0x7E4 selected scenario (1-based)
-    char pad_7e8[0x808 - 0x7e8];
+    int f_7e8[8];                 // +0x7E8 mission index per button (0x4E9C20)
     int f_808;                    // +0x808
     int f_80c;                    // +0x80C
     C_vt621F6C* f_810;            // +0x810
@@ -23,9 +23,20 @@ public:
     C_vt621F6C* f_868;            // +0x868 quit button
     char pad_86c[0x870 - 0x86c];
     C_vt621F6C* f_870;            // +0x870
+    char pad_874[0x878 - 0x874];
+    int a_878[8];                 // +0x878 per-button tables read by 0x4E9F80
+    int a_898[8];                 // +0x898
+    int a_8b8[8];                 // +0x8B8
+    int a_8d8[8];                 // +0x8D8
+    int a_8f8[8];                 // +0x8F8
+    int a_918[8];                 // +0x918
+    int a_938[8];                 // +0x938
+    int a_958[8];                 // +0x958
 
     C_vt624CD0* D_4E95B0(int flags);   // 0x4E95B0 scalar deleting dtor (slot 0)
     int Notify_4E96A0(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
     void M_4E98A0();
     void Init_4E9BD0();
+    void M_4E9C20();              // 0x4E9C20 build the mission buttons
+    void M_4E9F80();              // 0x4E9F80 read the mission button table
 };

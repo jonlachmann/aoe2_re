@@ -65,5 +65,5 @@ public:
     virtual void slot_055();  // slot +0x0DC: sub_585DC0 [matched] — Source/sim/C_vt62A0C0.cpp
     virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_057();  // slot +0x0E4: sub_585BB0 [matched] — Source/sim/C_vt62A0C0.cpp
-    virtual void slot_058();  // slot +0x0E8: sub_585C50 [lifted]
+    virtual void slot_058();  // slot +0x0E8: sub_585C50 [matched] — Source/sim/C_vt62A0C0.cpp
 };

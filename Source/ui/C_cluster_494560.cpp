@@ -162,6 +162,21 @@ int TPtList_4A6E60::M_4A7140(int a1, int a2)
     return 0;
 }
 
+// 0x4A71D0 — smallest distance from p to any segment of the polyline
+// (FLT_MAX when there are fewer than two points).
+MATCH_FUNC(0x4A71D0)
+float TPtList_4A6E60::Dist_4A71D0(Vector3 p)
+{
+    float best = 3.4028235e38f;
+    for (int i = 0; i < count_0c - 1; i++) {
+        int inside;
+        float d = p.SegDist_5CFDF0(((Vector3*)data_14)[i], ((Vector3*)data_14)[i + 1], &inside);
+        if (d < best)
+            best = d;
+    }
+    return best;
+}
+
 // 0x4A7240 — linear search for a1 in the +0x30 index buffer of +0x2c dwords.
 MATCH_FUNC(0x4A7240)
 int TPtList_4A6E60::M_4A7240(int a1)
@@ -211,6 +226,63 @@ void TPtList_4A6E60::M_4A72F0(TPtList_4A6E60* other)
     other->flags_20 = flags_20;
     if (field_2c > 0 && field_30)
         other->M_4A7270(field_30, field_2c);
+}
+
+// 0x4A7370 — save: +0x08, the points (12 bytes each), +0x18/+0x1C, the
+// flags, +0x28 and the secondary index buffer.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern float g_6611fc;
+MATCH_FUNC(0x4A7370)
+void TPtList_4A6E60::Save_4A7370(int fd)
+{
+    sub_4BEBD0(fd, &field_08, 4);
+    sub_4BEBD0(fd, &count_0c, 4);
+    for (int i = 0; i < count_0c; i++)
+        sub_4BEBD0(fd, &data_14[i], 12);
+    sub_4BEBD0(fd, &field_18, 4);
+    sub_4BEBD0(fd, &field_1c, 4);
+    TFlags20 f = flags_20;
+    sub_4BEBD0(fd, &f, 4);
+    sub_4BEBD0(fd, &field_28, 4);
+    sub_4BEBD0(fd, &field_2c, 4);
+    if (field_2c > 0)
+        sub_4BEBD0(fd, field_30, field_2c * 4);
+}
+
+// 0x4A7440 — load counterpart of 0x4A7370: the points are appended one by
+// one; +0x28 from data version 10.1 (else 1), the index buffer from 10.15.
+MATCH_FUNC(0x4A7440)
+void TPtList_4A6E60::Load_4A7440(int fd)
+{
+    int n;
+    sub_4BE980(fd, &field_08, 4);
+    sub_4BE980(fd, &n, 4);
+    for (int i = 0; i < n; i++) {
+        TPt12 p;
+        sub_4BE980(fd, &p, 12);
+        Append_4A6FF0(p);
+    }
+    sub_4BE980(fd, &field_18, 4);
+    sub_4BE980(fd, &field_1c, 4);
+    unsigned int f;
+    sub_4BE980(fd, &f, 4);
+    flags_20.v = f;
+    if (g_6611fc >= 10.1f)
+        sub_4BE980(fd, &field_28, 4);
+    else
+        field_28 = 1;
+    if (g_6611fc >= 10.15f) {
+        int m;
+        sub_4BE980(fd, &m, 4);
+        if (m > 0) {
+            field_30 = (int*)sub_5F8F60(m * 4);
+            if (field_30) {
+                sub_4BE980(fd, field_30, m * 4);
+                field_2c = m;
+            }
+        }
+    }
 }
 
 // 0x4A7580 — grow the point buffer to exactly a1 elements. Only grows when a1

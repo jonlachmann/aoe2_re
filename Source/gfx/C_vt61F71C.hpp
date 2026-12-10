@@ -4,17 +4,20 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt621F6C.hpp"
+#include "ui/C_vt622060.hpp"
+#include "ui/C_pnl_btn.hpp"
 
-class C_vt61F71C {
+class C_vt61F71C : public C_vt622060 {
 public:
-    char pad_00[0x40];
-    C_vt621F6C* field_40;         // +0x40 parent panel
-    char pad_44[0x800 - 0x44];
-    char field_800;               // +0x800
+    char pad_484[0x800 - 0x484];
+    unsigned char field_800;      // +0x800 button set (0..4)
     char pad_801[3];
-    C_vt621F6C* field_804;        // +0x804
-    C_vt621F6C* buttons_808[3];   // +0x808 buttons (parent code 0/1/2)
+    C_vt621F6C* field_804;        // +0x804 message text
+    C_pnl_btn* buttons_808[3];    // +0x808 buttons (parent code 0/1/2)
+
+    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    int Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int h, char mode, int text,
+                     int bw, int bh, int font);
 
     int M_44CB40(void* who, int code, int a3, int a4);
     int M_4A6360(void* who, int code, int a3, int a4);

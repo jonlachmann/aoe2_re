@@ -37,7 +37,7 @@ public:
     void method_028();  // sub_4E65D0 [matched] — Source/ui/C_scr_game.cpp
     void method_029();  // sub_4E8510 [matched] — Source/ui/C_scr_game.cpp
     void method_030();  // sub_4E8880 [matched] — Source/ui/C_vt624AF4.cpp
-    void method_031();  // sub_5199A0 [lifted]
+    void method_031();  // sub_5199A0 [wip] — Source/ui/C_scr_sed.cpp
     void method_032();  // sub_539B00 [matched] — Source/game/C_global_6645C4.cpp
     void method_033();  // sub_539C80 [matched] — Source/game/C_global_6645C4.cpp
     void method_034();  // sub_53A1C0 [matched] — Source/game/C_global_6645C4.cpp

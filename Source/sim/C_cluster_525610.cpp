@@ -503,6 +503,80 @@ char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal
 }
 
 
+// 0x526060 — the frame's box (0x51EB90), lazily loading <name>.shp first
+// (timed into app stat slot 0xB); 0 when the record has no shape.
+MATCH_FUNC(0x526060)
+int C_cluster_525610::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
+{
+#ifndef MATCHED_NATIVE
+    if (entry_1c == 0) {
+        if (field_14) {
+            char* name = 0;
+            sub_499BC0(&name, name_00, ".shp");
+            unsigned long t0 = timeGetTime();
+            entry_1c = new T51E7F0Entry(name, field_10);
+            g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
+            sub_5F90B0(name);
+        } else {
+            return 0;
+        }
+    }
+    return entry_1c->M_51EB90(x0, y0, x1, y1, frame);
+#else
+    return 0;
+#endif
+}
+
+// 0x526160 — the record's (minx, miny, maxx, maxy) box: lazily load
+// <name>.shp, use the stored +0x2E..+0x34 box when set, else grow an empty
+// box over the delta children (frame rescaled to each child) or over this
+// record itself; 0 when the box stays empty.
+MATCH_FUNC(0x526160)
+int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2)
+{
+#ifndef MATCHED_NATIVE
+    if (entry_1c == 0) {
+        if (field_14) {
+            char* name = 0;
+            sub_499BC0(&name, name_00, ".shp");
+            unsigned long t0 = timeGetTime();
+            entry_1c = new T51E7F0Entry(name, field_10);
+            g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
+            sub_5F90B0(name);
+        } else {
+            return 0;
+        }
+    }
+    if ((field_2e || field_32) && (field_30 || field_34)) {
+        *minx = field_2e;
+        *miny = field_30;
+        *maxx = field_32;
+        *maxy = field_34;
+        return 1;
+    }
+    *minx = 0;
+    *miny = 0;
+    *maxx = 0;
+    *maxy = 0;
+    if (count_36 > 0 && data_38) {
+        for (int i = 0; i < count_36; i++) {
+            if (field_2c > 0) {
+                ((T525Delta*)data_38)[i].sprite_04->Bounds_526350(minx, miny, maxx, maxy,
+                    ((T525Delta*)data_38)[i].sprite_04->count_60 * a1 / count_60, a2,
+                    ((T525Delta*)data_38)[i].x_08, ((T525Delta*)data_38)[i].y_0a);
+            }
+        }
+    } else {
+        Bounds_526350(minx, miny, maxx, maxy, a1, a2, 0, 0);
+    }
+    if ((*minx || *maxx) && (*miny || *maxy))
+        return 1;
+    return 0;
+#else
+    return 0;
+#endif
+}
+
 // 0x526350 — grow the (minx, miny, maxx, maxy) box by this record's frame
 // box at (ox, oy), mirrored when the facing maps to a flipped frame.
 // WIP (20 lines): mirrored branch only; original negs x0 in ecx then copies
@@ -634,6 +708,60 @@ char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
         return 0;
     }
     return Hit_526550(x, y, frame, a4);
+}
+
+// 0x526550 — hit test of the record's own shape (lazily loaded): +0x2C mode
+// 1 = pixel test (0x51EC30), 2 = frame box (mirrored for flipped frames).
+// WIP: block layout + frame slots: the original keeps the shared `return 0`
+// block at the very end and merges the two x-range `jg` tails; ours places
+// it after the first box test (and f/box ints in other slots). Tried: case
+// order 2,1,0, one combined condition, breaks to the final return.
+WIP_FUNC(0x526550)
+char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
+{
+#ifndef MATCHED_NATIVE
+    int f;
+    int x0, y0, x1, y1;
+    if (entry_1c == 0) {
+        if (field_14) {
+            char* name = 0;
+            sub_499BC0(&name, name_00, ".shp");
+            unsigned long t0 = timeGetTime();
+            entry_1c = new T51E7F0Entry(name, field_10);
+            g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
+            sub_5F90B0(name);
+        } else {
+            return 0;
+        }
+    }
+    if (a4 > count_5e)
+        a4 = 0;
+    char mir = Frame_525A40(frame, a4, &f);
+    switch (field_2c) {
+    case 2:
+        if (entry_1c) {
+            entry_1c->M_51EB90(&x0, &y0, &x1, &y1, f);
+            if (mir) {
+                if (x < -x1 || x > -x0)
+                    break;
+            } else {
+                if (x < x0 || x > x1)
+                    break;
+            }
+            if (y < y0 || y > y1)
+                break;
+            return 1;
+        }
+        break;
+    case 1:
+        if (entry_1c)
+            return entry_1c->Hit_51EC30(x, y, f, mir != 0, 0, 1);
+        break;
+    case 0:
+        return 0;
+    }
+#endif
+    return 0;
 }
 
 

@@ -27,11 +27,7 @@ S5BFCC0* S5BFCC0::Init_5BFCC0(T5BFCC0Owner* owner)
 // 0x40 each, load ctor 0x5BEF80) and their display order (from 1.4, else
 // identity).
 extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
-class T5BEF80Trig {
-public:
-    T5BEF80Trig(int fd, S5BFCC0* owner);    // 0x5BEF80
-    char pad[0x40];
-};
+// Trig_5BEF80 (load ctor 0x5BEF80) is declared in sim/T5BF470.hpp.
 // WIP: 352 vs 342: VC6 registers the constant 0 in ebx for the whole body
 // (the original zeroes with eax and keeps &flag_04 in ebx); the rest follows.
 #ifndef MATCHED_NATIVE
@@ -59,7 +55,7 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     cap_1c = count_18;
     int i;
     for (i = 0; i < count_18; i++)
-        items_10[i] = (T5BF470*)new T5BEF80Trig(fd, this);
+        items_10[i] = (T5BF470*)new Trig_5BEF80(fd, this);
     if (g_65dcf8 >= 1.4) {
         for (i = 0; i < count_18; i++)
             sub_4BE980(fd, &order_14[i], 4);

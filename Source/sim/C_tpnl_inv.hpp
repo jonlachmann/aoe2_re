@@ -22,6 +22,46 @@ public:
     virtual void v_024();
     virtual void v_028(int a);                                 // +0x28 pre/post hook
     virtual void v_02c();                                      // +0x2C post-draw
+    virtual void v_030();
+    virtual void v_034();
+    virtual void v_038();
+    virtual void v_03c();
+    virtual void v_040();
+    virtual void v_044();
+    virtual void v_048();
+    virtual void v_04c();
+    virtual void v_050();
+    virtual void v_054();
+    virtual void v_058();
+    virtual void v_05c();
+    virtual void v_060();
+    virtual void v_064();
+    virtual void v_068();
+    virtual void v_06c();
+    virtual void v_070();
+    virtual void v_074();
+    virtual void v_078();
+    virtual void v_07c();
+    virtual void v_080();
+    virtual void v_084();
+    virtual void v_088();
+    virtual void v_08c();
+    virtual void v_090();
+    virtual void v_094();
+    virtual void v_098();
+    virtual void v_09c();
+    virtual void v_0a0();
+    virtual void v_0a4();
+    virtual void v_0a8();
+    virtual void v_0ac();
+    virtual void v_0b0();
+    virtual void v_0b4();
+    virtual void v_0b8();
+    virtual void v_0bc();
+    virtual void v_0c0();
+    virtual void v_0c4();
+    virtual void v_0c8();
+    virtual int v_0cc(int x, int y);                           // +0xCC hit test
     char pad_04[0x0c - 0x04];
     int field_0c;                  // +0x0C x
     int field_10;                  // +0x10 y
@@ -63,6 +103,7 @@ public:
     void M_5A70E0(void* p);
     void M_5A72E0(unsigned int a1, char a2);
     int M_5A73C0(int x, int y, int a3);
+    int GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int* id, char* flag, int a8);
     void Refresh_5A7100();
     void M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
     void Draw_5A6B60();

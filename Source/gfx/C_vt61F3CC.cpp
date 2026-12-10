@@ -95,6 +95,42 @@ C_vt61F3CC_44BA10::~C_vt61F3CC_44BA10()
 }
 #endif
 
+// 0x44BAB0 — setup: the dialog frame (0x4B0FA0), an optional title text
+// (+0x800), the list (+0x804, font 11) with its scroll bar (+0x808), the
+// list colours, the preselected entry (also kept in +0x814), then the ok
+// (+0x80C) and cancel (+0x810, Esc) buttons; focus the list.
+MATCH_FUNC(0x44BAB0)
+int C_vt61F3CC::Setup_44BAB0(C_vt621F6C* parent, char* pic, int pal, int w, int h, int tx, int ty,
+                             int tw, int th, char* title, int lx, int ly, int lw, int lh, int ca,
+                             int cb, short sel, int okx, int cancelx, int by, int bw, int bh)
+{
+    if (!Setup_4B0FA0(parent->M_460650(), parent, w, h, pic, pal, 1))
+        return 0;
+    if (title && *title) {
+        if (!slot_74((int)this, (int)&field_800, (int)title, tx, ty, tw, th, 4, 1, 1, 1))
+            return 0;
+    }
+    if (!slot_78(this, &field_804, lx, ly, lw, lh, 0xb))
+        return 0;
+    if (!slot_80(&field_808, field_804, 0x14))
+        return 0;
+    if (ca)
+        field_804->slot_61(ca, cb);
+    field_814 = sel;
+    field_804->Hook_4B60B0(1, sel, 1);
+    if (!slot_65(this, &field_80c, 0xfa1, 0, okx, by, bw, bh, 0, 0, 0))
+        return 0;
+    if (!slot_65(this, &field_810, 0xfa2, 0, cancelx, by, bw, bh, 0, 0, 0))
+        return 0;
+    C_pnl_btn* cancel = field_810;
+    cancel->field_2a8 = 0x1b;
+    cancel->field_2ac = 0;
+    cancel->field_2b0 = 0;
+    cancel->field_2b4 = 0;
+    SetCurrChild_4A1DD0(field_804);
+    return 1;
+}
+
 // 0x44BC70 — child notify: ok (+0x80C, code 1) or a list pick (+0x804, code
 // 3) stores the entry and reports 1 to the parent, cancel (+0x810, code 1)
 // reports 2; everything else goes to the panel_ez handler 0x4A6360.

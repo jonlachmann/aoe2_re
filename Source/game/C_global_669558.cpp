@@ -89,3 +89,63 @@ int* Sc439CB0::Clear_439D40()
     } while (v2);
     return result;
 }
+
+// 0x439D70 — record a sync sample: advance the 0x36-entry ring index (+0x20),
+// store the nine values into that record (stored order a1 a2 a3 a5 a6 a7 a8
+// a9 a4), raise +0x18 and run the compare 0x439E50.
+MATCH_FUNC(0x439D70)
+int Sc439CB0::M_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
+                       int a6, int a7, int a8, int a9)
+{
+    if (!field_24)
+        return 0;
+    if ((unsigned)++field_20 >= 0x36)
+        field_20 = 0;
+    recs_38[field_20].field_4 = a2;
+    recs_38[field_20].field_8 = a3;
+    recs_38[field_20].field_c = a5;
+    recs_38[field_20].field_10 = a6;
+    recs_38[field_20].field_14 = a7;
+    recs_38[field_20].field_18 = a8;
+    recs_38[field_20].field_1c = a9;
+    recs_38[field_20].field_20 = a4;
+    recs_38[field_20].field_0 = a1;
+    field_18 = 1;
+    return Compare_439E50(a1, a2, a3, a4, a5, a6, a7, a8, a9);
+}
+
+// 0x439E50 — with a pending sample (+0x18), compare it against the stored
+// records 1..0x36: a record of the same turn (+0x04) must hold the same
+// values, and one at the same time (+0x08) with another turn flags a
+// mismatch. On a mismatch report it (0x43A080, message 0x17B9) and keep the
+// time in +0x30; +0x1C holds the last result.
+MATCH_FUNC(0x439E50)
+int Sc439CB0::Compare_439E50(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
+                             int a6, int a7, int a8, int a9)
+{
+    if (!field_18)
+        return field_1c;
+    field_18 = 0;
+    field_1c = 0;
+    int diff = 0;
+    R439CB0Rec* r = &recs_38[1];
+    unsigned i = 1;
+    while (1) {
+        if (r->field_8 == (int)a3 && r->field_4 != (int)a2)
+            diff = 1;
+        if ((r->field_4 == (int)a2
+             && (r->field_c != (int)a5 || r->field_10 != a6 || r->field_14 != a7
+                 || r->field_18 != a8 || r->field_1c != a9 || r->field_20 != a4))
+            || diff) {
+            Nop_43A080(a1, a2, a3, a5, a6, a7, a8, a9, a4);
+            ((C_global_66451C*)field_0)->M_428470(0x17b9, a3);
+            field_30 = a3;
+            field_1c = 0;
+            return 0;
+        }
+        i++;
+        r++;
+        if (i > 0x36)
+            return field_1c = 1;
+    }
+}

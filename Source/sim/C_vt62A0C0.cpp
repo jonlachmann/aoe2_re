@@ -1,5 +1,6 @@
 #include "C_vt62A0C0.hpp"
 #include "C_cluster_411D20.hpp"
+#include <math.h>
 
 #ifndef MATCHED_NATIVE
 class C_vt62A0C0_584C90 : public C_cluster_411D20 {
@@ -362,6 +363,92 @@ int C_vt62A0C0::Take_585BB0(int id, int a2)
     }
 #endif
     return 0;
+}
+
+// 0x585C50 — slot 58: with no task yet (or a forced a), board the nearest
+// transport within 10 (class 0x6D, then 0x34) that has room: unit +0x180 =
+// 0x2D and order it in (+0x308); otherwise the base 0x416610.
+#ifndef MATCHED_NATIVE
+class T585C50Unit;
+class T585C50Objs {
+public:
+    T585C50Unit* Find_49A920(int type, float x, float y, int a, int b, void* self);
+    T585C50Unit* Find_49AAD0(int type, float x, float y, int a, int b, void* self);
+};
+struct T585C50Owner {
+    char pad_00[0x78];
+    T585C50Objs* objs_78;         // +0x78
+    char pad_7c[0x9c - 0x7c];
+    int id_9c;                    // +0x9C
+    int M_48F970();
+};
+struct T585C50Type { char pad_00[0x30]; unsigned char cap_30; };
+struct T585C50Load { int f0; int count_4; };
+// local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
+// vptr; this call needs the +0x308 order slot and the transport fields.
+class T585C50Unit {
+public:
+#define S585C50(n) virtual void s##n();
+#define S585C50x8(n) S585C50(n##0) S585C50(n##1) S585C50(n##2) S585C50(n##3) S585C50(n##4) \
+    S585C50(n##5) S585C50(n##6) S585C50(n##7)
+    S585C50x8(a) S585C50x8(b) S585C50x8(c) S585C50x8(d) S585C50x8(e) S585C50x8(f) S585C50x8(g)
+    S585C50x8(h) S585C50x8(i) S585C50x8(j) S585C50x8(k) S585C50x8(l) S585C50x8(m) S585C50x8(n)
+    S585C50x8(o) S585C50x8(p) S585C50x8(q) S585C50x8(r) S585C50x8(s) S585C50x8(t) S585C50x8(u)
+    S585C50x8(v) S585C50x8(w) S585C50x8(x) S585C50(y0) S585C50(y1)
+#undef S585C50x8
+#undef S585C50
+    virtual void Order_308(void* t, float x, float y, float z, int a, int b);   // +0x308
+    char pad_04[4];
+    T585C50Type* type_8;          // +0x08
+    T585C50Owner* owner_c;        // +0x0C
+    char pad_10[0x24 - 0x10];
+    T585C50Load* load_24;         // +0x24
+    char pad_28[0x38 - 0x28];
+    float x_38, y_3c, z_40;       // +0x38
+    char pad_44[0x180 - 0x44];
+    int f180;                     // +0x180
+};
+#endif
+MATCH_FUNC(0x585C50)
+int C_vt62A0C0::Board_585C50(int a)
+{
+#ifndef MATCHED_NATIVE
+    if (((T585C50Unit*)unit_04)->owner_c->M_48F970()) {
+        if ((f169 == 2 || f169 == 3) && ((T585C50Unit*)unit_04)->owner_c->id_9c != 0)
+            return 0;
+        if (a == 0 && task_30 != -1)
+            return 0;
+        float best = 10.0f;
+        T585C50Unit* pick = 0;
+        T585C50Unit* o = ((T585C50Unit*)unit_04)->owner_c->objs_78->Find_49A920(
+            0x6d, ((T585C50Unit*)unit_04)->x_38, ((T585C50Unit*)unit_04)->y_3c, 1, 2, unit_04);
+        if (o) {
+            float dx = o->x_38 - ((T585C50Unit*)unit_04)->x_38;
+            float dy = o->y_3c - ((T585C50Unit*)unit_04)->y_3c;
+            float d = (float)sqrt(dy * dy + dx * dx);
+            if (d < 10.0f) {
+                best = d;
+                pick = o;
+            }
+        }
+        o = ((T585C50Unit*)unit_04)->owner_c->objs_78->Find_49AAD0(
+            0x34, ((T585C50Unit*)unit_04)->x_38, ((T585C50Unit*)unit_04)->y_3c, 1, 2, unit_04);
+        if (o) {
+            float dx = o->x_38 - ((T585C50Unit*)unit_04)->x_38;
+            float dy = o->y_3c - ((T585C50Unit*)unit_04)->y_3c;
+            float d = (float)sqrt(dy * dy + dx * dx);
+            if (d < best)
+                pick = o;
+        }
+        int load = (pick && pick->load_24) ? pick->load_24->count_4 : 0;
+        if (pick && pick->type_8->cap_30 > load) {
+            ((T585C50Unit*)unit_04)->f180 = 0x2d;
+            ((T585C50Unit*)unit_04)->Order_308(pick, pick->x_38, pick->y_3c, pick->z_40, 1, 3);
+            return 1;
+        }
+    }
+#endif
+    return Base_416610(a, -1);
 }
 
 MATCH_FUNC(0x585DC0)

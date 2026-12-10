@@ -8,6 +8,26 @@
 class T5C2100Player;   // sim/C_vt62C47C.cpp
 class T5C2100World;   // sim/C_vt62C47C.cpp
 
+// 0x3C-byte custom victory condition (12 per player at +0x1B8C), turned into
+// score nodes by 0x5C1C30.
+struct VictoryCond5C1C30 {
+    int obj_type_00;              // +0x00 unit type
+    int none_left_04;             // +0x04
+    int player_08;                // +0x08 target player
+    int f0c;                      // +0x0C
+    float x0_10;                  // +0x10 area
+    float y0_14;
+    float x1_18;
+    float y1_1c;
+    int type_20;                  // +0x20 condition kind (0 = unused)
+    int amount_24;                // +0x24
+    int sub_28;                   // +0x28 sub kind / attribute / tech
+    int obj_2c;                   // +0x2C object id
+    int obj_30;                   // +0x30 second object id
+    int f34;                      // +0x34
+    int f38;                      // +0x38
+};
+
 class C_vt62C47C {
 public:
     char pad_0000[8];
@@ -21,7 +41,10 @@ public:
     int limits_19f4[16][6];       // +0x19F4
     int f1b74;                    // +0x1B74
     int f1b78[5];                 // +0x1B78
-    int f1b8c[0xb40];             // +0x1B8C
+    union {
+        int f1b8c[0xb40];         // +0x1B8C
+        VictoryCond5C1C30 conds_1b8c[16][12];   // 12 custom conditions per player
+    };
     int f488c[16][16];            // +0x488C
     int f4c8c[16];                // +0x4C8C
     int f4ccc;                    // +0x4CCC 0/1 flag (0x5C1360 / 0x5C1390)
@@ -37,6 +60,8 @@ public:
     int f59f0[16];                // +0x59F0
     int f5a30[16][30];            // +0x5A30
     int f61b0[16];                // +0x61B0
+    int f61f0;                    // +0x61F0
+    int f61f4;                    // +0x61F4 (sizeof 0x61F8)
 
     void* GetObject_5C20E0(int id);
     void Init_5C1270();
@@ -56,6 +81,10 @@ public:
     void Set_5C1810(int index, int v);
     void Set_5C1830(int index, int v);
     void M_5C2100();
+    void Save_4CEDF0(int fd);     // base 0x4CD4D0 save body (slot 3)
+    void Save_5C1080(int fd);     // 0x5C1080 save override
+    void Apply_5C1A50();          // 0x5C1A50 push the settings into the players
+    void M_5C1C30(int apply);     // 0x5C1C30 refresh before saving
     void M_5C21F0(T5C2100Player* p);
     // raw-offset accessors (0x5C1360..0x5C1A40)
     int Set_5C1360(int value);

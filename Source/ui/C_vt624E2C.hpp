@@ -24,4 +24,5 @@ public:
 
     C_vt624E2C* D_4EA710(int flags);   // 0x4EA710 scalar deleting dtor (slot 0)
     void Init_4EA730();
+    int Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
 };

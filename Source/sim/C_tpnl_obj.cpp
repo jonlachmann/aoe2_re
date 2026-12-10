@@ -75,6 +75,62 @@ void S523A40::Set_523AD0(int unit, int player)
         field_96c = *(unsigned char*)(player + 0xa1);
 }
 
+// 0x524130 — unit-info panel (0x626E04) slot +0xFC: draw stat line `row`:
+// the item icon (frame `icon`, -1 none), then "a", "a+(b-a)", "a/b" or "a%"
+// (mode 0..3) in white through GDI.
+#include "ui/T51E7F0Entry.hpp"
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);          // sprintf
+typedef int (__cdecl *Sprintf524130a)(char* dst, const char* fmt, int a);
+typedef int (__cdecl *Sprintf524130b)(char* dst, const char* fmt, int a, int b);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+MATCH_FUNC(0x524130)
+void C_tpnl_obj::DrawLine_524130(int row, int icon, int mode, int a, int b)
+{
+#ifndef MATCHED_NATIVE
+    char text[20];
+    if (field_108 && icon != -1 && field_20->Lock_45FD90(0, 1))
+    {
+        field_108->Draw_51EFF0(field_20, field_0c + 0x3c, field_10 + row * 18 + 0x1e, icon, 0);
+        field_20->Unlock_45FE10(0);
+    }
+    switch (mode)
+    {
+    case 0:
+        ((Sprintf524130a)sub_5FCE14)(text, "%d", a);
+        break;
+    case 1:
+        if (b > a)
+            ((Sprintf524130b)sub_5FCE14)(text, "%d+%d", a, b - a);
+        else
+            ((Sprintf524130a)sub_5FCE14)(text, "%d", a);
+        break;
+    case 2:
+        ((Sprintf524130b)sub_5FCE14)(text, "%d/%d", a, b);
+        break;
+    case 3:
+        ((Sprintf524130a)sub_5FCE14)(text, "%d%%", a);
+        break;
+    default:
+        return;
+    }
+    if (text[0] && field_20->GetDC_45FE50(0))
+    {
+        SetBkMode(field_20->field_38, 1);
+        SetTextColor(field_20->field_38, 0xffffff);
+        SelectClipRgn(field_20->field_38, (void*)field_8c);
+        void* old = SelectObject(field_20->field_38, (void*)field_f8);
+        TextOutA(field_20->field_38, field_0c + 0x64, field_10 + row * 18 + 0x20, text, strlen(text));
+        SelectObject(field_20->field_38, old);
+        SelectClipRgn(field_20->field_38, 0);
+        field_20->ReleaseDC_45FEA0(0);
+    }
+#endif
+}
+
 // 0x524300 — call the idle bookkeeping helper 0x4A1CD0 on this, then (the
 // original keeps a dead read of the comm object's +0x1D8) return 1.
 // WIP: /O2 folds the dead +0x1D8 load away here (ours 16 vs 24 bytes);
@@ -284,6 +340,40 @@ C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(int a1, int a2, int a3, int a4, int a5, int
     }
     f834 = 0;
     f84c = 0;
+}
+
+// 0x5A77A0 — destructor: free the four panel shapes, then the panel-base
+// dtor (0x4A03B0).
+class C_tpnl_obj_5A77A0 : public C_tpnl_obj_Base {
+public:
+    ~C_tpnl_obj_5A77A0();
+    virtual void vslot_00();
+    char pad_f8[0x104 - 0xf8];
+    T51E7F0Entry* field_104;      // +0x104
+    T51E7F0Entry* field_108;      // +0x108
+    char pad_10c[0x118 - 0x10c];
+    T51E7F0Entry* field_118;      // +0x118
+    T51E7F0Entry* field_11c;      // +0x11C
+};
+MATCH_FUNC(0x5A77A0)
+C_tpnl_obj_5A77A0::~C_tpnl_obj_5A77A0()
+{
+    if (field_104) {
+        delete field_104;
+        field_104 = 0;
+    }
+    if (field_108) {
+        delete field_108;
+        field_108 = 0;
+    }
+    if (field_118) {
+        delete field_118;
+        field_118 = 0;
+    }
+    if (field_11c) {
+        delete field_11c;
+        field_11c = 0;
+    }
 }
 #endif
 
@@ -801,4 +891,20 @@ int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int*
     if (a8)
         *a8 = 0;
     return 1;
+}
+
+// 0x5AC070 — draw one panel cell: clip to (x, y, w, h), optionally clear it,
+// draw frame of shape there (frame -1 = none), then restore the panel clip.
+#include "ui/T51E7F0Entry.hpp"
+MATCH_FUNC(0x5AC070)
+void C_tpnl_obj::DrawCell_5AC070(T51E7F0Entry* shape, short frame, int x, int y, int w, int h, char fill)
+{
+    int y1 = y + h - 1;
+    int x1 = x + w - 1;
+    field_20->SetClipBounds_460740(x, y, x1, y1);
+    if (fill)
+        field_20->FillRect_461490(x, y, x1, y1, 0);
+    if (shape && frame != -1)
+        shape->Draw_51EFF0(field_20, x, y, frame, 0);
+    field_20->Hook_460660((int)field_24);
 }

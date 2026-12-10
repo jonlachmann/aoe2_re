@@ -78,6 +78,74 @@ C_vt6225E0* C_vt6225E0::D_4B0F80(int flags)
     return this;
 }
 
+// 0x4B0FA0 — slot +0x160: close an open drop-down (kind 6) of the panel
+// system, then set up the screen as a w x h box centred on `owner` (or on the
+// draw area) with picture pic/picId; take the parent's focus (remembered in
+// +0x7E8) and become the system's +0x0C panel. A failed setup flags +0xDC.
+#include "ui/C_vt6258F8.hpp"   // C_vt622744 drop-down
+MATCH_FUNC(0x4B0FA0)
+int C_vt6225E0::Setup_4B0FA0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+                             char* pic, int picId, int a7)
+{
+    C_vt622744* drop = (C_vt622744*)g_66EA48.Get_47DA00();
+    if (drop && drop->field_f2 == 6)
+        drop->M_4B1E60(1);
+    field_7ec = owner;
+    int ow, oh;
+    if (owner) {
+        ow = owner->M_5C07A0();
+        oh = owner->M_5C05A0();
+        owner->M_47DA00();
+        owner->M_49F620();
+    } else {
+        ow = area->field_18;
+        oh = area->field_1c;
+    }
+    if (!M_4A23E0((int)area, (int)owner, pic, picId, 0, ow / 2 - w / 2,
+                  oh / 2 - h / 2, w, h, a7)) {
+        field_dc = 1;
+        return 0;
+    }
+    SetInt_4A3900(1);
+    if (field_40) {
+        field_7e8 = (C_vt621F6C*)field_40->field_3c;
+        field_40->SetCurrChild_4A1DD0(this);
+    }
+    ((S4A1E50*)this)->M_4A1E50(1, 0);
+    g_66EA48.M_49F850((int)this);
+    return 1;
+}
+
+// 0x4B10C0 — slot +0x15C: the same centred setup without a picture, then
+// slot +0x10 with a5 before the focus hand-over.
+MATCH_FUNC(0x4B10C0)
+int C_vt6225E0::Setup_4B10C0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+                             int a5, int a6)
+{
+    field_7ec = owner;
+    int ow, oh;
+    if (owner) {
+        ow = owner->M_5C07A0();
+        oh = owner->M_5C05A0();
+    } else {
+        ow = area->field_18;
+        oh = area->field_1c;
+    }
+    if (!M_4A23E0((int)area, (int)owner, 0, -1, 0, ow / 2 - w / 2,
+                  oh / 2 - h / 2, w, h, a6)) {
+        field_dc = 1;
+        return 0;
+    }
+    slot_04(a5);
+    ((S4A1E50*)this)->M_4A1E50(1, 0);
+    g_66EA48.M_49F850((int)this);
+    if (field_40) {
+        field_7e8 = (C_vt621F6C*)field_40->field_3c;
+        field_40->SetCurrChild_4A1DD0(this);
+    }
+    return 1;
+}
+
 #ifndef MATCHED_NATIVE
 
 MATCH_FUNC(0x4B11A0)

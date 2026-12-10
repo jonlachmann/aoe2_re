@@ -376,7 +376,16 @@ class C_tpnl_obj : public C_vt621F6C {
 public:
     // The panel base supplies the vptr, the 61 slots and fields through
     // +0xF7; derived bytes follow at +0xF8.
-    char pad_f8[0x120 - 0xf8]; // +0xF8..+0x11F
+    int field_f8;                 // +0xF8 text font
+    int field_fc;                 // +0xFC
+    int field_100;                // +0x100
+    class T51E7F0Entry* field_104; // +0x104 "health.shp"
+    class T51E7F0Entry* field_108; // +0x108 "itemicon.shp"
+    int field_10c;                // +0x10C
+    int field_110;                // +0x110
+    int field_114;                // +0x114
+    class T51E7F0Entry* field_118; // +0x118 "sundial.shp"
+    class T51E7F0Entry* field_11c; // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
     int f82c; // 0x82c
     int f830; // 0x830
@@ -447,11 +456,13 @@ public:
     int M_5ABD90(int a1, int a2);
     int M_5AB860(int a1, int a2, int a3, int a4);
     int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
+    void DrawCell_5AC070(class T51E7F0Entry* shape, short frame, int x, int y, int w, int h, char fill);
     int M_5ABEA0(int a1, int a2, int a3, int* a4);
     C_tpnl_obj* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
     C_tpnl_obj* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
     void M_523AC0();
     int Lookup_524320();
+    void DrawLine_524130(int row, int icon, int mode, int a, int b); // slot +0xFC of the unit-info panel 0x626E04
 };
 #ifndef MATCHED_NATIVE
 extern O5AADG* g_O5AAD_6645C4;   // 0x6645C4

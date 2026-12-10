@@ -46,6 +46,7 @@ public:
     int Msg_504920(unsigned msg, unsigned w, int l);  // slot +0x80
     int Wheel_504970(unsigned msg, unsigned w, int l); // slot +0x84
     void Bind_5049E0(int key, int a2, int a3, int ctrl, int shift); // rebind the selected hotkey
+    int Key_504BB0(int key, int a5, int alt, int ctrl, int shift); // slot +0x58
 
     int M_407C00(int a, int b);
     int M_407C10(int a, int b, int c, int d);

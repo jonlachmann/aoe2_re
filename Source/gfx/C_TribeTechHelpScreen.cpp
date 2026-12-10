@@ -22,6 +22,201 @@ C_TribeTechHelpScreen* C_TribeTechHelpScreen::D_451180(int flags)
     return this;
 }
 
+// 0x451860 — mouse press: over a tree item (0x4598F0) arm the hover popup
+// for it, show the popup panel and redraw; then the panel_ez handler.
+MATCH_FUNC(0x451860)
+int C_TribeTechHelpScreen::Mouse_451860(int a1, int x, int y, int a4, int a5)
+{
+    if (M_4598F0(x, y) == 1) {
+        fe20 = 1;
+        fe40 = 1;
+        fe44 = fe18;
+        fe28 = 0;
+        popup_1c7c->slot_05(1);
+        fddc = 0;
+        slot_08(1);
+    }
+    return M_4A3370(a1, x, y, a4, a5);
+}
+
+// 0x4518E0 — mouse move: leaving the armed item (0x4596A0) drops the hover
+// state and hides the popup; then the panel_ez handler 0x4A6570.
+MATCH_FUNC(0x4518E0)
+int C_TribeTechHelpScreen::Move_4518E0(int x, int y, int a3, int a4)
+{
+    fe28 = 0;
+    if (fe20 == 1 && M_4596A0(x, y) != fe18) {
+        fe40 = 0;
+        fe44 = 0;
+        fe18 = 0;
+        fe20 = 0;
+        fe28 = 0;
+        fe34 = 0;
+        fe38 = 0;
+        popup_1c7c->slot_05(0);
+        fddc = 0;
+        slot_08(1);
+    }
+    return M_4A6570(x, y, a3, a4);
+}
+
+// 0x451970 — key: the tech-tree hotkey (0x2B) or Esc closes the screen back
+// to the +0x808 panel (unpausing first).
+#include "sim/C_vt62C1E0.hpp"
+#include "game/C_global_6645C4.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+MATCH_FUNC(0x451970)
+int C_TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int shift)
+{
+    int cmd = ((C_global_6645C4*)g_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift);
+    if (cmd == 0x2b) {
+        if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+            g_6645c4->Hook_41F730(0, 0);
+        g_66EA48.M_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+        g_66EA48.M_49F960("One Button Tech Tree Screen");
+    }
+    if (key == 0x1b && cmd != 0x2b) {
+        if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+            g_6645c4->Hook_41F730(0, 0);
+        g_66EA48.M_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+        g_66EA48.M_49F960("One Button Tech Tree Screen");
+    }
+    return 0;
+}
+
+#ifndef MATCHED_NATIVE
+// 0x451A60 — idle tick: refresh (0x459400), arrow-key scroll (0x451BA0),
+// then the hover timer: a cursor resting 500 ms on a tree item opens its
+// popup; finally the panel base tick and the +0x808 panel's slot 19.
+// local view kept: the app's +0x24 config object is kept as an int.
+#include <string.h>
+struct T451A60Point { int x, y; };
+struct T451A60Cfg { char pad_00[0x8c8]; int left_8c8; };
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(T451A60Point* pt);
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
+extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
+extern "C" int __cdecl sub_5FCA14();
+MATCH_FUNC(0x451A60)
+int C_TribeTechHelpScreen::Idle_451A60()
+{
+    T451A60Point pt;
+    M_459400();
+    Scroll_451BA0();
+    GetCursorPos(&pt);
+    int x = pt.x - ((T451A60Cfg*)g_6645c4->field_24)->left_8c8;
+    int y = pt.y;
+    if (fe28 == 0) {
+        if (fe34 == x && fe38 == y) {
+            if (fe20 != 1 && M_4596A0(x, y)) {
+                fe24 = timeGetTime();
+                fe28 = 1;
+            }
+        } else {
+            fe34 = x;
+            fe38 = y;
+        }
+    } else if (fe28 == 1 && timeGetTime() - fe24 >= 500) {
+        M_4598F0(x, y);
+        fe20 = 1;
+        fe40 = 1;
+        fe44 = fe18;
+        fe28 = 0;
+        fe34 = x;
+        fe38 = y;
+        popup_1c7c->slot_05(1);
+        fddc = 0;
+        slot_08(1);
+    }
+    int r = M_4A1160();
+    if (f808)
+        ((C_vt621F6C*)f808)->slot_19();
+    return r;
+}
+
+// 0x451BA0 — arrow-key scrolling while this window is in front (and the
+// close-program dialog is not up): left/right held scroll by elapsed time
+// (capped at 128) through 0x456A10; a scroll drops the hover popup and
+// re-lays the view (0x45A1D0).
+// WIP: ~56 diff lines: the original pushes ebp only around the timed block and keeps
+// fde4 in edi / now in ebp (ours swaps them); an inline helper for the block did not help.
+WIP_FUNC(0x451BA0)
+int C_TribeTechHelpScreen::Scroll_451BA0()
+{
+    unsigned char keys[256];
+    short dir;
+    int moved;
+    if (GetForegroundWindow() != field_20->hwnd_4 || !field_78) {
+        fde4 = 0;
+        return 0;
+    }
+    if (field_3c && ((S4A2060*)field_3c)->Get_4A2060()
+        && !strcmp((char*)((S4A2060*)field_3c)->Get_4A2060(), "CloseProgramDialog")) {
+        fde4 = 0;
+        return 0;
+    }
+    GetKeyboardState(keys);
+    moved = 0;
+    if (keys[0x25] > 1)
+        dir = -1;
+    else if (keys[0x27] > 1)
+        dir = 1;
+    else {
+        fde4 = 0;
+        goto done;
+    }
+    {
+        unsigned long now = timeGetTime();
+        unsigned long el = now - fde8;
+        if (!fde4 || el >= 0x1b) {
+            int step = (int)((float)el / fdfc * fdf8);
+            if (step > 0x80)
+                step = 0x80;
+            if (!fde4)
+                fde4 = 1;
+            fe04 = 0;
+            fe00 = 0;
+            if (dir == -1) {
+                fe04 = M_456A10(step);
+                fe08 = 1;
+                fde8 = now;
+                moved = 1;
+            } else {
+                if (dir == 1) {
+                    fe04 = M_456A10(-step);
+                    fe08 = 2;
+                }
+                fde8 = now;
+                moved = 1;
+            }
+        }
+    }
+    if (!dir)
+        fde4 = 0;
+done:
+    if (moved && fe04 > 0) {
+        fe28 = 0;
+        fe18 = 0;
+        fe40 = 0;
+        fe44 = 0;
+        fe34 = 0;
+        fe38 = 0;
+        if (fe20 == 1) {
+            popup_1c7c->slot_05(0);
+            fddc = 0;
+            fe20 = 0;
+        } else {
+            fddc = 1;
+        }
+        fe1c = 0;
+        M_45A1D0();
+        slot_08(1);
+    }
+    return moved;
+}
+#endif
+
 // 0x451DC0 — forward (a1, a5, a6, a7) to the panel_ez 0x4B9B60 setup.
 MATCH_FUNC(0x451DC0)
 int C_TribeTechHelpScreen::M_451DC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
@@ -581,6 +776,25 @@ int C_TribeTechHelpScreen::M_456AC0(int v)
     return fee8;
 }
 
+// 0x456B10 — column (0..4) of the tech-data 0x90-row whose id is *id, or -1.
+MATCH_FUNC(0x456B10)
+int C_TribeTechHelpScreen::M_456B10(int* id)
+{
+    int r = -1;
+    if (!id)
+        return -1;
+    int i;
+    for (i = 0; i < 5; i++) {
+        if (tech_80c->arr_4[i].field_0 == *id) {
+            r = i;
+            break;
+        }
+    }
+    if (r >= 5)
+        r = -1;
+    return r;
+}
+
 // 0x456B60 — place tech a10 in cell (col of a9, row a4) of node a7 (or of the
 // first free node from a5 up to a6), then recurse over its children.
 MATCH_FUNC(0x456B60)
@@ -691,4 +905,121 @@ tail:
         }
     }
     return result;
+}
+
+// 0x457460 — can the unit chain of rec be placed from cell (col of colRec,
+// row) of node (prevRow/id: the caller's cell, unused): 1 when that cell is free, else recurse into the first child
+// whose parent is *parent (same column: next row; other column: row 0).
+// WIP: ~30 diff lines: the zero-trip loop exit picks a later return block and the
+// recursive call loads row late (ours early); goto/break/return shapes all compile alike.
+WIP_FUNC(0x457460)
+int C_TribeTechHelpScreen::M_457460(int col, int prevRow, int id, int row, TTechNodeB* node,
+                                   int* parent, int* colRec, S595470Rec* rec)
+{
+    int result = 0;
+    if (!node || !parent || !colRec || !rec || row < 0 || row >= 5)
+        return 0;
+    int c = M_456B10(colRec);
+    if (c < 0)
+        return 0;
+    if (node->fc != *parent)
+        return 0;
+    if (!node->te0[c][row])
+        result = 1;
+    if (rec->count_20 < 1)
+        return result;
+    S595470Rec* ch;
+    for (int i = 0; i < rec->count_20; i++) {
+        ch = tech_80c->Find_595470(rec->list_24[i]);
+        if (ch) {
+            S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->M_595560(ch));
+            if (q && q->field_0 == *parent)
+                goto found;
+        }
+    }
+    return result;
+found:
+    int v = tech_80c->M_595500((S5953D0Rec*)ch);
+    if (*colRec == v) {
+        result = M_457460(M_456B10(colRec), row, rec->field_0, row + 1, node, parent, colRec, ch);
+    } else {
+        S595380Rec* r2 = tech_80c->Find_595380(v);
+        if (r2)
+            result = M_457460(M_456B10(colRec), 0, rec->field_0, 0, node, parent, (int*)r2, ch);
+    }
+    return result;
+}
+
+// 0x4575E0 — can the tech chain of rec be placed from cell (col of colRec,
+// row) of node (prevRow/id: the caller's cell, unused): 1 when that cell is free, else recurse into the first child
+// whose parent is *parent (same column: next row; other column: row 0).
+// WIP: ~30 diff lines: the zero-trip loop exit picks a later return block and the
+// recursive call loads row late (ours early); goto/break/return shapes all compile alike.
+WIP_FUNC(0x4575E0)
+int C_TribeTechHelpScreen::M_4575E0(int col, int prevRow, int id, int row, TTechNodeB* node,
+                                   int* parent, int* colRec, S595420* rec)
+{
+    int result = 0;
+    if (!node || !parent || !colRec || !rec || row < 0 || row >= 5)
+        return 0;
+    int c = M_456B10(colRec);
+    if (c < 0)
+        return 0;
+    if (node->fc != *parent)
+        return 0;
+    if (!node->te0[c][row])
+        result = 1;
+    if (rec->count_18 < 1)
+        return result;
+    S595420* ch;
+    for (int i = 0; i < rec->count_18; i++) {
+        ch = tech_80c->Find_595420(rec->list_1c[i]);
+        if (ch) {
+            S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->M_595540(ch));
+            if (q && q->field_0 == *parent)
+                goto found;
+        }
+    }
+    return result;
+found:
+    int v = tech_80c->M_5954C0(ch);
+    if (*colRec == v) {
+        result = M_4575E0(M_456B10(colRec), row, rec->field_0, row + 1, node, parent, colRec, ch);
+    } else {
+        S595380Rec* r2 = tech_80c->Find_595380(v);
+        if (r2)
+            result = M_4575E0(M_456B10(colRec), 0, rec->field_0, 0, node, parent, (int*)r2, ch);
+    }
+    return result;
+}
+
+// 0x45B540 — slot +0x64 (WM_USER): message 0x17D2 closes the screen back to
+// the +0x808 panel; the message goes to that panel first, else to the
+// screen base handler.
+MATCH_FUNC(0x45B540)
+int C_TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
+{
+    if (msg == 0x17d2) {
+        g_66EA48.M_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+        g_66EA48.M_49F960("One Button Tech Tree Screen");
+    }
+    if (f808) {
+        int r = ((C_vt621F6C*)f808)->slot_25(msg, a2);
+        if (r)
+            return r;
+    }
+    return M_4364F0(msg, a2);
+}
+
+// 0x45B5A0 — slot +0x48 input: WM_CLOSE (0x10) during a game opens the
+// "CloseProgramDialog" quit box once; else the panel base dispatcher.
+MATCH_FUNC(0x45B5A0)
+int C_TribeTechHelpScreen::Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4)
+{
+    if (msg == 0x10 && player_814 && fde0 != 1) {
+        fde0 = 1;
+        M_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 0x64);
+        return 1;
+    }
+    return C_vt621F6C::M_4A0CD0(a1, msg, a3, a4);
 }

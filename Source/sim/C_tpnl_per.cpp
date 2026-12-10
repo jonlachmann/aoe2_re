@@ -49,3 +49,41 @@ void C_tpnl_per::M_5AC1B0()
 {
     ((T4A03B0*)this)->Init_4A03B0();
 }
+
+// 0x5AC1C0 — set the percentage (clamped to 0..100) and resize the bar to
+// that share of the full width (0 keeps the full width), then redraw.
+MATCH_FUNC(0x5AC1C0)
+void C_tpnl_per::SetPct_5AC1C0(int pct)
+{
+    if (pct < 0)
+        pct = 0;
+    else if (pct > 100)
+        pct = 100;
+    field_f8 = pct;
+    int w;
+    if (pct == 0)
+        w = field_fc;
+    else
+        w = (int)((float)field_fc * pct * 0.01);
+    slot_03(field_0c, field_10, w, field_18);
+    slot_08(2);
+}
+
+// 0x5AC230 — draw: with a draw area, visible and active, pre-draw; when the
+// percentage is set and the area locks, a shadow bar then the bar in the
+// background colour; post-draw.
+MATCH_FUNC(0x5AC230)
+void C_tpnl_per::Draw_5AC230()
+{
+    if (!field_20 || !field_70 || !field_6c)
+        return;
+    slot_10(0);
+    if (field_f8 && field_20->Lock_45FD90(0x65d2a0, 1)) {
+        field_20->FillRect_461490(field_0c + 2, field_10 + 2, field_fc + field_0c - 1,
+                                  field_18 + field_10 - 1, 0);
+        field_20->FillRect_461490(field_0c, field_10, field_14 + field_0c - 3,
+                                  field_18 + field_10 - 3, field_f3);
+        field_20->Unlock_45FE10(0x65d2a0);
+    }
+    slot_11();
+}

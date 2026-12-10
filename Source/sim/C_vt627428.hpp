@@ -20,6 +20,8 @@ public:
     short field_1fa;             // +0x1FA
 };
 
+struct Spr627428 { char pad_00[5]; unsigned char color_5; };
+
 class C_vt61CE24;
 class S534940Target;
 
@@ -39,7 +41,8 @@ public:
     float hp_30;                  // +0x30
     char field_34;                // +0x34
     unsigned char field_35;       // +0x35
-    char pad_36[2];
+    unsigned char field_36;       // +0x36 flags
+    char pad_37;
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float field_40;               // +0x40
@@ -58,7 +61,9 @@ public:
     int field_114;                // +0x114 resource-lookup result
     char pad_118[0x130 - 0x118];
     class Acts531120* acts_130;   // +0x130
-    char pad_134[0x160 - 0x134];
+    char pad_134[0x138 - 0x134];
+    struct Spr627428* field_138[9]; // +0x138 attached sprites
+    char pad_15c[0x160 - 0x15c];
     char field_160;               // +0x160
     char field_161;               // +0x161
     char pad_162[0x168 - 0x162];
@@ -76,7 +81,7 @@ public:
     int field_188;                // +0x188
     float field_18C;              // +0x18C
     float field_190;              // +0x190
-    char pad_194;
+    char field_194;               // +0x194
     char field_195;               // +0x195
     char pad_196[2];
     int field_198;                // +0x198
@@ -109,16 +114,21 @@ public:
     int field_1F0;                // +0x1F0
     int field_1F4;                // +0x1F4
     int field_1F8;                // +0x1F8
-    char pad_1FC[0x218 - 0x1FC];
+    char pad_1FC[0x214 - 0x1FC];
+    int field_214;                // +0x214 group entry (0x52CF70)
     float field_218;              // +0x218
     char pad_21C;
     char field_21D;               // +0x21D
-    char pad_21E[0x23C - 0x21E];
+    char pad_21E[0x224 - 0x21E];
+    int field_224[6];             // +0x224..+0x238 (0x52D170 clear)
     int field_23C;                // +0x23C
-    char pad_240[0x248 - 0x240];
+    int field_240;                // +0x240
+    int field_244;                // +0x244
     char field_248;               // +0x248
     unsigned char field_249;      // +0x249
-    char pad_24A[0x251 - 0x24A];
+    char pad_24A[0x24C - 0x24A];
+    int field_24C;                // +0x24C
+    char pad_250[0x251 - 0x250];
     unsigned char field_251;      // +0x251
     char pad_252[0x254 - 0x252];
     int field_254;                // +0x254 (cleared by 0x52DB60)
@@ -163,6 +173,10 @@ public:
     short M_530F40(int a1);
     void M_530FA0();
     void M_531050();
+    void Reset_52D170();
+    void M_530770();
+    void Cancel_52F320();
+    float Cost_531F60(float x, float y, float a3, float a4);
     void M_531120();
     void M_52C190(unsigned char v);
     void M_532C60(unsigned char v);
@@ -189,6 +203,7 @@ public:
     void SetType_533A80(class M533A80* t);
     char Repair_536B20(float amount);
     char Repair_536BE0(float amount, class Own536B20* payer, int a3);
+    char Repair_52DC20(float amount, class Own536B20* payer, int a3);  // slot +0x370
     char Guard_5377F0(void* target);
     char Alert_538150(unsigned char prio);
     void Resume_538200();
@@ -230,7 +245,18 @@ public:
     void M_531960();
     int Vt_532FB0(int a1, int a2, int a3, int a4, int a5);
     int Base_434970(int a1, int a2, int a3, int a4, int a5);
+    int Load_533170(int fd, int a2);  // C_vt627844 load (0x532DE0)
+    int Load_4349F0(int fd, int a2);  // 0x4349F0 C_vt61E328 load
     class T545050* Vt_533510();
+    void Save_533570(int fd);
+    void Base_434B20(int fd);     // 0x434B20 C_vt61E328 save
+    int Task_5354D0(int id, int a2);
+    int Task_535660(int id, int a2);
+    int Task_5357F0(int id, int a2);
+    int Task_535980(int id, int a2);
+    int Task_535B50(int id, int a2);
+    int Task_535CE0(int id, int a2);
+    int Task_537DE0(int id, int a2);
 
     float Sub_48E2D0();
     void M_530AD0(short type, short amt);
@@ -242,6 +268,19 @@ public:
     void M_5370E0(int a1, int a2);
     int M_537C50();
     float M_5308A0(float a1, float a2, float a3);
+    int M_5382B0(int id, int a2);
+    int CanUse_537330(class Owner531120* p, int type, int a3);
+    void Repair_536CE0(C_vt627428* t);
+    void Work_536E80(C_vt627428* t, unsigned char mode);
+    int Scan_5362A0(C_vt627428* from, int x, int y, float x0, float y0, float x1, float y1,
+                    class Map531550* map, C_vt627428* last, float* angle, int* count);
+    int M_538470(int a1, int a2);
+    char Spawn_534770(float x, float y, float z, int a4);
+    char Base_435170(float x, float y, float z, int a4);
+    void SetOwner_534580(class Owner531120* p);
+    void Base_408960(class Owner531120* p);
+    void M_527680();
+    void M_5275B0();
     int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
     void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
     C_vt627428* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor

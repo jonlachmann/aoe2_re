@@ -17,6 +17,36 @@ TWave51F::TWave51F(int a1, int a2, int a3)
 }
 #endif
 
+// 0x51FA70 — load from a text file (constructor body): "%hd" item count, then
+// per item "<resource> <name> <prob> <civ> <player>"; names get ".wav".
+extern "C" int __cdecl sub_5FE1FC(void* f, char* fmt, ...);   // fscanf
+typedef int (__cdecl* TScan1_51FA70)(void* f, char* fmt, short* a);
+typedef int (__cdecl* TScan5_51FA70)(void* f, char* fmt, int* res, char* name, short* p, short* c, short* pl);
+#pragma intrinsic(strcat)
+MATCH_FUNC(0x51FA70)
+C_cluster_51FB60* C_cluster_51FB60::InitText_51FA70(void* f, short id)
+{
+#ifndef MATCHED_NATIVE
+    field_0c = id;
+    id_00 = 0;
+    ((TScan1_51FA70)sub_5FE1FC)(f, (char*)0x652e58, &count_02);
+    if (count_02 > 0) {
+        items_04 = (TSoundItem51F*)sub_5F8FF0(count_02, 0x28);
+        for (int i = 0; i < count_02; i++) {
+            ((TScan5_51FA70)sub_5FE1FC)(f, (char*)0x655af4, &items_04[i].resource_10, items_04[i].name_00,
+                                         &items_04[i].prob_14, &items_04[i].civ_16, &items_04[i].player_18);
+            strcat(items_04[i].name_00, (char*)0x655478);
+            items_04[i].wave_1c = 0;
+        }
+    } else {
+        items_04 = 0;
+    }
+    cache_08 = 300000;
+#endif
+    return this;
+}
+#pragma function(strcat)
+
 // 0x51FB60 — load from the data file (constructor body).
 MATCH_FUNC(0x51FB60)
 C_cluster_51FB60* C_cluster_51FB60::Init_51FB60(int fd, int a2)

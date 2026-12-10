@@ -49,4 +49,6 @@ public:
     void Clear_4A7690();
     void M_4A6ED0();
     float Dist_4A71D0(Vector3 p);   // 0x4A71D0
+    void Save_4A7370(int fd);       // 0x4A7370
+    void Load_4A7440(int fd);       // 0x4A7440
 };

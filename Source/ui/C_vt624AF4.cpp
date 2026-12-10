@@ -274,6 +274,156 @@ int C_vt624AF4::Notify_4E8A70(C_vt621F6C* who, int code, int id1, int id2)
 }
 #endif
 
+// 0x4E8C40 — read the campaign button table: extract resource 'bina' 0xC4A8
+// to a temp file, read it whole, split it into up to eight lines and parse
+// each line's space-separated numbers into the per-button tables (the last
+// four optional), then close and delete the temp file.
+#ifndef MATCHED_NATIVE
+extern int __cdecl sub_4BE550(int tag, int id, char* name, void** out);
+extern "C" int __cdecl sub_5FCD00(void* f);                        // fclose
+extern "C" void* __cdecl sub_5FCE01(char* name, char* mode);       // fopen
+extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin); // fseek
+extern "C" int __cdecl sub_5FFE0B(void* f);                        // ftell
+extern "C" void* __cdecl sub_5F8F80(unsigned n);                   // malloc
+extern "C" int __cdecl sub_5FFD23(void* buf, int size, int n, void* f); // fread
+extern "C" char* __cdecl sub_5FE735(char* s, char* delim);         // strtok
+extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
+extern "C" int __cdecl sub_5FCC68(char* name);                     // remove
+MATCH_FUNC(0x4E8C40)
+void C_vt624AF4::M_4E8C40()
+{
+    char path[260];
+    char* lines[8];
+    void* fp;
+    int k;
+    void* tmp;
+    char* buf;
+    char nl[2] = "\n";
+    char sp[2] = " ";
+    buf = 0;
+    path[0] = 0;
+    if (!sub_4BE550(0x62696e61, 0xc4a8, path, &tmp))
+        return;
+    sub_5FCD00(tmp);
+    fp = sub_5FCE01(path, "rb");
+    if (!fp)
+        return;
+    sub_5FFB8D(fp, 0, 0);
+    sub_5FFE0B(fp);
+    if (sub_5FFB8D(fp, 0, 2) == 0)
+    {
+        int size = sub_5FFE0B(fp);
+        sub_5FFB8D(fp, 0, 0);
+        buf = (char*)sub_5F8F80(size);
+        if (sub_5FFD23(buf, 1, size, fp) != size)
+        {
+            __asm nop
+        }
+    }
+    lines[0] = sub_5FE735(buf, nl);
+    for (int i = 1; i < 8; i++)
+    {
+        lines[i] = sub_5FE735(0, nl);
+        if (!lines[i])
+            break;
+    }
+    for (k = 0; k < 8; k++)
+    {
+        sub_5FE735(lines[k], sp);
+        a_830[k] = sub_5FD067(sub_5FE735(0, sp));
+        a_850[k] = sub_5FD067(sub_5FE735(0, sp));
+        a_870[k] = sub_5FD067(sub_5FE735(0, sp));
+        a_890[k] = sub_5FD067(sub_5FE735(0, sp));
+        char* t = sub_5FE735(0, sp);
+        if (t)
+            a_8f0[k] = sub_5FD067(t);
+        else
+            a_8f0[k] = 0;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_910[k] = sub_5FD067(t);
+        else
+            a_910[k] = 0;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_930[k] = sub_5FD067(t);
+        else
+            a_930[k] = 0;
+        t = sub_5FE735(0, sp);
+        if (t)
+            a_950[k] = sub_5FD067(t);
+        else
+            a_950[k] = 0;
+    }
+    sub_5FCD00(fp);
+    if (path[0])
+        sub_5FCC68(path);
+    if (buf)
+        sub_5F90B0(buf);
+}
+#endif
+
+// 0x4E8EA0 — build the campaign buttons: map each "cam<n>" campaign file to
+// its button n (+0x8B0), then create the eight picture buttons (+0x810) and
+// their eight caption texts (+0x8D0) from the table 0x4E8C40 read.
+#ifndef MATCHED_NATIVE
+#include "sim/C_tpnl_btn.hpp"
+#include <stdio.h>
+#include <string.h>
+MATCH_FUNC(0x4E8EA0)
+void C_vt624AF4::M_4E8EA0()
+{
+    char** names;
+    int cur;
+    int i, j;
+    char buf[8];
+    int n = ((T464FD0*)g_6645c4->field_1C)->GetTables(&names, &cur);
+    if (!n)
+        return;
+    for (i = 0; i < n; i++)
+    {
+        for (j = 0; j < 8; j++)
+        {
+            sprintf(buf, "cam%d", j + 1);
+            if (strcmp(names[i], buf) == 0)
+            {
+                scen_8b0[j] = i;
+                break;
+            }
+        }
+    }
+    for (i = 0; i < n; i++)
+        sub_5F90B0(names[i]);
+    sub_5F90B0(names);
+    int* font = (int*)g_6645c4->Entry_41F6A0(6);
+    int pal = g_6645c4->Hook_41F6E0(0);
+    Set_4A64F0();
+    for (j = 0; j < 8; j++)
+    {
+        if (a_830[j] != -1)
+        {
+            f_810[j] = (C_vt621F6C*)new C_tpnl_btn((int)field_20, (int)this, pal, font[0], font[1],
+                                                  font[2], (int)field_208);
+            if (f_810[j])
+            {
+                ((C_tpnl_btn*)f_810[j])->slot_007(a_830[j], a_850[j], a_870[j], a_890[j]);
+                ((C_tpnl_btn*)f_810[j])->M_5A6830(j * 4 + 1);
+                ((C_tpnl_btn*)f_810[j])->M_5A67B0(j * 4 + 2);
+                ((C_tpnl_btn*)f_810[j])->M_4AF4B0(0, j + 1, 0);
+                ((C_tpnl_btn*)f_810[j])->M_5A67A0();
+                M_4A6520(f_810[j], 0x28c58 + j * 30, 0x23);
+            }
+        }
+    }
+    for (j = 0; j < 8; j++)
+    {
+        if (a_830[j] != -1)
+            slot_72(this, &f_8d0[j], 0x28870 + j * 30, a_8f0[j], a_910[j], a_930[j], a_950[j],
+                    0xb, 0, 0, 0);
+    }
+}
+#endif
+
 // 0x4E9110 — open the "Game Mission Dialog" and drop the campaign screen.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E9110)

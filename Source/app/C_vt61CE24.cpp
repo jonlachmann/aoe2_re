@@ -3302,6 +3302,28 @@ void __cdecl sub_538140()
 {
     sub_48CB20();
 }
+// 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
+// vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
+#ifndef MATCHED_NATIVE
+class B53CBC0 {
+public:
+    B53CBC0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x526890
+    ~B53CBC0();
+    virtual void V0();
+    void Init_526E10(int a1, int a2, int a3, int a4, int a5);
+};
+class T_53CBC0 : public B53CBC0 {
+public:
+    T_53CBC0(int a1, int a2, int a3, int a4, int a5, int a6);
+};
+MATCH_FUNC(0x53CBC0)
+T_53CBC0::T_53CBC0(int a1, int a2, int a3, int a4, int a5, int a6)
+    : B53CBC0(a1, a2, a3, a4, a5, 0)
+{
+    if (a6)
+        Init_526E10(a1, a2, a3, a4, a5);
+}
+#endif
 MATCH_FUNC(0x53CC50)
 void C_vt627D4C::M_53CC50(int a1)
 {

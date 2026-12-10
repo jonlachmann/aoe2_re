@@ -736,6 +736,100 @@ int C_cluster_5942E0::Mark_594FC0(S5953D0Rec* t, int key, int depth)
     return 1;
 }
 
+static inline int Back_595060(C_cluster_5942E0* c, S595420* r, S595380Rec* row, S5953D0Rec* t, int& k)
+{
+    for (k = 0; k < 10; k++) {
+        if (r->reqKind_4c[k] == 2) {
+            S595420* q = c->Find_595420(r->reqId_24[k]);
+            if (q && c->M_5954C0(q) == row->field_0 && q->f10 == t->field_0)
+                return 1;
+        }
+    }
+    return 0;
+}
+static inline int Back_595060(C_cluster_5942E0* c, S595470Rec* r, S595380Rec* row, S5953D0Rec* t, int& k)
+{
+    for (k = 0; k < 10; k++) {
+        if (r->reqKind_54[k] == 3) {
+            S595470Rec* q = c->Find_595470(r->reqId_2c[k]);
+            if (q && c->M_595500((S5953D0Rec*)q) == row->field_0 && q->fc == t->field_0)
+                return 1;
+        }
+    }
+    return 0;
+}
+// 0x595060 — per 0x90 row, count the 0x88 record's 0x7C / 0x84 children of
+// that row with no same-row kind-2 / kind-3 parent pointing back at t
+// (+0x82[row] = total), then widen the +0x82 span between each child's key
+// and its first child's key.
+// WIP: layout/frame match; scratch-register choice differs (orig reuses eax for
+// t->list_1c[i], ours loads into ecx; later eax/ecx/edx rotations follow). Back_595060 helpers
+// with a shared k fixed the loop exit threading and slots; permute.py: nothing.
+WIP_FUNC(0x595060)
+int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
+{
+    int i;
+    int j;
+    int k;
+    int b;
+    int a;
+    S595380Rec* row;
+    if (!t)
+        return 0;
+    for (j = 0; j < count_0; j++) {
+        row = &arr_4[j];
+        a = 0;
+        b = 0;
+        for (i = 0; i < t->count_18; i++) {
+            S595420* r = Find_595420(t->list_1c[i]);
+            if (!r || M_5954C0(r) != row->field_0)
+                continue;
+            if (!Back_595060(this, r, row, t, k))
+                b++;
+        }
+        for (i = 0; i < t->count_20; i++) {
+            S595470Rec* r = Find_595470(t->list_24[i]);
+            if (!r || M_595500((S5953D0Rec*)r) != row->field_0)
+                continue;
+            if (!Back_595060(this, r, row, t, k))
+                a++;
+        }
+        t->b82[j] = b + a;
+    }
+    for (j = 0; j < count_0; j++) {
+        row = &arr_4[j];
+        for (i = 0; i < t->count_18; i++) {
+            S595420* r = Find_595420(t->list_1c[i]);
+            if (!r)
+                continue;
+            int key = M_5954C0(r);
+            if (M_5954C0(r) == row->field_0) {
+                S595420* q = Find_595420(M_5955E0(r));
+                if (q) {
+                    int e = M_5954C0(q);
+                    for (int c = key + 1; c < e; c++)
+                        t->b82[c - 1]++;
+                }
+            }
+        }
+        for (i = 0; i < t->count_20; i++) {
+            S595470Rec* r = Find_595470(t->list_24[i]);
+            if (!r)
+                continue;
+            int key = M_595500((S5953D0Rec*)r);
+            if (M_595500((S5953D0Rec*)r) == row->field_0) {
+                S595470Rec* q = Find_595470(M_5955C0(r));
+                if (q) {
+                    int e = M_595500((S5953D0Rec*)q);
+                    for (int c = key + 1; c < e; c++)
+                        t->b82[c - 1]++;
+                }
+            }
+        }
+    }
+    return 1;
+}
+
 // 0x595380 — scan the 0x90-stride table at +0x04 (count byte +0x00) for the
 // entry whose first dword equals a1; return that entry or 0.
 // WIP: with the res/break shape everything matches except that the
@@ -876,6 +970,170 @@ int C_cluster_5942E0::M_595580(S5953D0Rec* rec)
         }
     }
     return res;
+}
+
+// 0x595600 — list (kind, id) of a 0x7C row's requirements that resolve to
+// another row: kind 1 = 0x88 row other than this row's +0x10, kinds 2/3 =
+// 0x7C/0x84 rows whose key (0x595540/0x595560) differs from this row's.
+// Returns 1 when any was listed.
+MATCH_FUNC(0x595600)
+int C_cluster_5942E0::Deps_595600(T595600Out* out, S595420* t)
+{
+    int any = 0;
+    int n = 0;
+    out->count_0 = 0;
+    for (int k = 0; k < 10; k++) {
+        out->kind_2c[n] = -1;
+        out->id_4[n] = -1;
+    }
+    if (!t)
+        return 0;
+    int self = M_595540(t);
+    for (int i = 0; i < t->nReq_20 && i < 10; i++) {
+        switch (t->reqKind_4c[i]) {
+        case 3: {
+            S595470Rec* r = Find_595470(t->reqId_24[i]);
+            if (r) {
+                int v = M_595560(r);
+                if (v >= 0 && v != self) {
+                    out->kind_2c[n] = 3;
+                    out->id_4[n] = r->field_0;
+                    n++;
+                    out->count_0 = n;
+                    any = 1;
+                }
+            }
+            break;
+        }
+        case 2: {
+            S595420* r = Find_595420(t->reqId_24[i]);
+            if (r) {
+                int v = M_595540(r);
+                if (v >= 0 && v != self) {
+                    out->kind_2c[n] = 2;
+                    out->id_4[n] = r->field_0;
+                    n++;
+                    out->count_0 = n;
+                    any = 1;
+                }
+            }
+            break;
+        }
+        case 1: {
+            S5953D0Rec* r = Find_5953D0(t->reqId_24[i]);
+            if (r && r->field_0 != t->f10) {
+                out->kind_2c[n] = 1;
+                out->id_4[n] = r->field_0;
+                n++;
+                out->count_0 = n;
+                any = 1;
+            }
+            break;
+        }
+        }
+    }
+    return any;
+}
+
+// 0x595780 — as 0x595600 for a 0x84 row (kind 1 skips this row's +0x0C).
+MATCH_FUNC(0x595780)
+int C_cluster_5942E0::Deps_595780(T595600Out* out, S595470Rec* t)
+{
+    int any = 0;
+    int n = 0;
+    out->count_0 = 0;
+    if (!t)
+        return 0;
+    int self = M_595560(t);
+    for (int i = 0; i < t->nReq_28 && i < 10; i++) {
+        switch (t->reqKind_54[i]) {
+        case 3: {
+            S595470Rec* r = Find_595470(t->reqId_2c[i]);
+            if (r) {
+                int v = M_595560(r);
+                if (v >= 0 && v != self) {
+                    out->kind_2c[n] = 3;
+                    out->id_4[n] = r->field_0;
+                    n++;
+                    out->count_0 = n;
+                    any = 1;
+                }
+            }
+            break;
+        }
+        case 2: {
+            S595420* r = Find_595420(t->reqId_2c[i]);
+            if (r) {
+                int v = M_595540(r);
+                if (v >= 0 && v != self) {
+                    out->kind_2c[n] = 2;
+                    out->id_4[n] = r->field_0;
+                    n++;
+                    out->count_0 = n;
+                    any = 1;
+                }
+            }
+            break;
+        }
+        case 1: {
+            S5953D0Rec* r = Find_5953D0(t->reqId_2c[i]);
+            if (r && r->field_0 != t->fc) {
+                out->kind_2c[n] = 1;
+                out->id_4[n] = r->field_0;
+                n++;
+                out->count_0 = n;
+                any = 1;
+            }
+            break;
+        }
+        }
+    }
+    return any;
+}
+
+// 0x5958F0 — as 0x595600 for a 0x88 row (kinds 2/3 only, key 0x595580).
+MATCH_FUNC(0x5958F0)
+int C_cluster_5942E0::Deps_5958F0(T595600Out* out, S5953D0Rec* t)
+{
+    int any = 0;
+    int n = 0;
+    out->count_0 = 0;
+    if (!t)
+        return 0;
+    int self = M_595580(t);
+    for (int i = 0; i < t->nReq_28 && i < 10; i++) {
+        switch (t->reqKind_54[i]) {
+        case 3: {
+            S595470Rec* r = Find_595470(t->reqId_2c[i]);
+            if (r) {
+                int v = M_595560(r);
+                if (v >= 0 && v != self) {
+                    out->kind_2c[n] = 3;
+                    out->id_4[n] = r->field_0;
+                    n++;
+                    out->count_0 = n;
+                    any = 1;
+                }
+            }
+            break;
+        }
+        case 2: {
+            S595420* r = Find_595420(t->reqId_2c[i]);
+            if (r) {
+                int v = M_595540(r);
+                if (v >= 0 && v != self) {
+                    out->kind_2c[n] = 2;
+                    out->id_4[n] = r->field_0;
+                    n++;
+                    out->count_0 = n;
+                    any = 1;
+                }
+            }
+            break;
+        }
+        }
+    }
+    return any;
 }
 
 // 0x595A20 — count the 0x84 rows and the placed (+0x14 >= 0) 0x7C rows in

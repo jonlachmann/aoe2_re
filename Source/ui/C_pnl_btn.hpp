@@ -62,6 +62,7 @@ public:
 
     void slot03_4AF9D0(int a, int b, int c, int d); // slot 3 override
     void M_4AF7D0(int a1, int a2, int a3);
+    int M_4AF720(short state, int stringId);   // 0x4AF720 (body named C_pnl_pic::M_4AF720)
     void M_4AF490(short n);       // entry count
     void M_4AF4B0(short index, int a2, int a3);
     int M_4AF510(short index, char* text);
@@ -96,6 +97,7 @@ public:
     void GetColors_4AFA60(short index, int* color, int* shadow);
     int GetText_4AFA20(short index, char** line1, char** line2);
     void M_4AF980(int disabled);
+    void M_4AF400(C_pnl_btn** group, short n);  // 0x4AF400 radio group
     void M_5AED50(int v);         // 0x5AED50 (ret 4)
     void M_4B0EE0();
     int M_5C6880(int a, int b, int c, int d);

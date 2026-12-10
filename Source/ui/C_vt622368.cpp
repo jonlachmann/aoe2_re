@@ -260,6 +260,46 @@ void C_vt622368::M_4AC140(int a1)
     list_80->M_49A670();
 }
 
+// 0x4AC180 — the three cached totals (recomputed through 0x4AC1B0 when
+// stale).
+MATCH_FUNC(0x4AC180)
+unsigned char C_vt622368::Totals_4AC180(int* a1, int* a2, int* a3)
+{
+    if (!b20)
+        Recalc_4AC1B0();
+    *a1 = total_14;
+    *a2 = total_18;
+    *a3 = total_1c;
+    return 1;
+}
+
+#include "app/C_vt61CE24.hpp"   // unit class (slot +0x210, +0x38..+0x40)
+// 0x4AC1B0 — recompute the totals: +0x14 = sum of the +0x78 units' slot
+// +0x210 values, +0x18 = 1000 x the sum of their +0x38/+0x3C/+0x40, +0x1C = 0.
+// The attribute sum is computed and dropped, as in the original.
+MATCH_FUNC(0x4AC1B0)
+int C_vt622368::Recalc_4AC1B0()
+{
+    int n = 0;
+    int attrSum = 0;
+    float pos = 0;
+    b20 = 1;
+    total_1c = 0;
+    int i;
+    for (i = 0; i < attr_count; i++)
+        attrSum += (int)attrs[i];
+    for (i = 0; i < list_78->count; i++) {
+        C_vt61CE24* u = (C_vt61CE24*)list_78->items[i];
+        n += u->PathTime_48E9F0();
+        pos += u->field_38;
+        pos += u->field_3C;
+        pos += u->field_40;
+    }
+    total_14 = n;
+    total_18 = (int)(pos * 1000.0f);
+    return n;
+}
+
 // 0x4ACB10 — call slot +0x70 on every object of the +0x78 list.
 MATCH_FUNC(0x4ACB10)
 void C_vt622368::M_4ACB10()

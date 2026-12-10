@@ -12,7 +12,8 @@ public:
     int field_00;                 // +0x00
     char wsa_04[0x214 - 4];       // +0x04 WSADATA
     int wsa_214;                  // +0x214
-    char pad_218[0x8];
+    unsigned int count_218;       // +0x218 address count
+    char pad_21c[0x4];
     R423670* recs_220;            // +0x220
     C_cluster_423670* Ctor_423670(int owner);
     void Reset_423A30();
@@ -20,4 +21,6 @@ public:
     int Resolve_423830(char* out);
     int Resolve_423930(char* out);
     void Dtor_4237B0();
+    char* M_4238D0(unsigned int i);   // address i: host name (or 0)
+    char* M_423900(unsigned int i);   // address i: dotted address (or 0)
 };

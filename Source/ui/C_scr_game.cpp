@@ -1642,6 +1642,105 @@ int C_scr_game::Wheel_4DC3D0(int a1, int a2, int a3)
     return 0;
 }
 
+// 0x4DC440 — slot +0x80 WM_MOUSEWHEEL: a wheel turn bound as hotkey 2/3/0/1
+// (key 0xFF up / 0xFE down with matching ctrl/shift) runs that view command;
+// otherwise it becomes the 0xFF / 0xFE key (key handler, WM_KEYDOWN + WM_KEYUP).
+#include "ui/C_cluster_472E50.hpp"
+#define KEYS472 ((C_cluster_472E50*)g_6645c4->field_10A4)
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4DC440)
+int C_scr_game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
+{
+    unsigned char shiftOut, ctrlOut, altOut;
+    short delta = (short)(wp >> 16);
+    unsigned char ctrl = (unsigned char)wp & 8;
+    unsigned char shift = (unsigned char)wp & 4;
+    int k2 = KEYS472->Get_472E50(2, 2, &ctrlOut, &altOut, &shiftOut);
+    int k3 = KEYS472->Get_472E50(2, 3, &ctrlOut, &altOut, &shiftOut);
+    int k0 = KEYS472->Get_472E50(2, 0, &ctrlOut, &altOut, &shiftOut);
+    int k1 = KEYS472->Get_472E50(2, 1, &ctrlOut, &altOut, &shiftOut);
+    if ((k2 & 0xff) == 0xff)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta > 0)
+        {
+            view_1064->M_5C81F0(2);
+            return 1;
+        }
+    }
+    else if ((k2 & 0xff) == 0xfe)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta < 0)
+        {
+            view_1064->M_5C81F0(2);
+            return 1;
+        }
+    }
+    if ((k3 & 0xff) == 0xff)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta > 0)
+        {
+            view_1064->M_5C81F0(3);
+            return 1;
+        }
+    }
+    else if ((k3 & 0xff) == 0xfe)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta < 0)
+        {
+            view_1064->M_5C81F0(3);
+            return 1;
+        }
+    }
+    if ((k0 & 0xff) == 0xff)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta > 0)
+        {
+            view_1064->M_5C81F0(0);
+            return 1;
+        }
+    }
+    else if ((k0 & 0xff) == 0xfe)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta < 0)
+        {
+            view_1064->M_5C81F0(0);
+            return 1;
+        }
+    }
+    if ((k1 & 0xff) == 0xff)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta > 0)
+        {
+            view_1064->M_5C81F0(1);
+            return 1;
+        }
+    }
+    else if ((k1 & 0xff) == 0xfe)
+    {
+        if (ctrl == ctrlOut && shiftOut == shift && delta < 0)
+        {
+            view_1064->M_5C81F0(1);
+            return 1;
+        }
+    }
+    if (delta > 0)
+    {
+        ((C_vt621F6C*)this)->slot_47(0xff, 0, 0, (short)wp & 8, (short)wp & 4);
+        M_4A0CD0((int)win_20->hwnd_4, 0x100, 0xff, 0);
+        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xff, 0);
+        return 1;
+    }
+    if (delta < 0)
+    {
+        ((C_vt621F6C*)this)->slot_47(0xfe, 0, 0, (short)wp & 8, (short)wp & 4);
+        M_4A0CD0((int)win_20->hwnd_4, 0x100, 0xfe, 0);
+        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfe, 0);
+        return 1;
+    }
+    return 0;
+}
+#endif
+
 // 0x4DC7D0 — show the chat line (+0x11A8) with text 0x2329 and redraw.
 MATCH_FUNC(0x4DC7D0)
 void C_scr_game::ShowChat_4DC7D0()
@@ -1668,8 +1767,76 @@ void C_scr_game::HideChat_4DC820()
 }
 
 // 0x4DCB10 — play sound a1 (volume a2) through the comm sound service.
-class T4DCB10Snd { public: void M_422A80(int a1, int a2, int a3, int a4); };
+class T4DCB10Snd {                // the 0x664524 comm/chat object
+public:
+    void M_422A80(int a1, int a2, int a3, int a4);
+    char* M_422CE0(int i);        // chat line i
+    int M_422E00();               // chat ring size
+    int Get_422E10();             // ring wrapped
+    int Get_438680();             // chat line count
+};
 extern T4DCB10Snd* g_664524;
+
+// 0x4DC860 — a new chat line `idx` arrived: before the window has scrolled to
+// the end, clear the eight lines and fill them from idx down; afterwards
+// shift every line up one (keeping its timer) and show idx in the last one.
+extern char g_662be0[];
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4DC860)
+void C_scr_game::AddChat_4DC860(int idx)
+{
+    char buf[256];
+    int i;
+    g_664524->Get_438680();
+    chat_last_17d4 = idx;
+    chat_reset_17cc = 1;
+    if (!chat_end_17c8)
+    {
+        for (i = 0; i < chat_n_119c; i++)
+        {
+            sprintf(buf, g_662be0);
+            chat_117c[chat_n_119c - 1 - i]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
+            chat_117c[chat_n_119c - 1 - i]->M_4B7840(0);
+        }
+        for (int j = 0; j < chat_n_119c; j++)
+        {
+            char* s = g_664524->M_422CE0(idx - j);
+            if (s)
+            {
+                strcpy(buf, s);
+                chat_117c[chat_n_119c - 1 - j]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
+            }
+        }
+        chat_end_17c8 = 1;
+        chat_pos_17e0 = idx - 7;
+        return;
+    }
+    for (i = 0; i < chat_n_119c - 1; i++)
+    {
+        int t = chat_117c[i + 1]->M_4B7830();
+        if (t > 0)
+        {
+            char* s = g_664524->M_422CE0(i - chat_n_119c + idx + 1);
+            if (s)
+            {
+                strcpy(buf, s);
+                chat_117c[i]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
+                chat_117c[i]->M_4B7840(t);
+            }
+        }
+    }
+    char* s = g_664524->M_422CE0(idx);
+    if (s)
+    {
+        strcpy(buf, s);
+        chat_117c[chat_n_119c - 1]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
+    }
+    if (++chat_shown_171c >= chat_n_119c)
+        chat_shown_171c = chat_n_119c - 1;
+}
+#endif
+
+// (0x4DCB10, the sound helper declared above)
 MATCH_FUNC(0x4DCB10)
 void C_scr_game::Sound_4DCB10(int a1, int a2)
 {
@@ -1961,6 +2128,65 @@ void C_scr_game::ShowButtons_4DFA20()
             ((SGPnl*)btn_1074[i])->V_14(1);
     }
 }
+
+// 0x4DFA70 — button label: the object's name (string `id`) followed by its
+// cost "(food: n  wood: n  stone: n)" from the three type/amount pairs of the
+// cost record (type -1 or > 3 = unused). Returns `out`.
+struct SGCost3 {                  // three resource cost slots at +0x8
+    char pad_00[8];
+    struct { short type; float amount; } c[3];
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4DFA70)
+char* C_scr_game::M_4DFA70(char* out, void* rec, int type, int id)
+{
+    char tmp[0x200];
+    char s2[0x200];
+    char s1[0x200];
+    char cost[0x200];
+    char s3[0x200];
+    char name[0x200];
+    g_6645c4->slot09_41C920(id, name, 0x200);
+    cost[0] = 0;
+    if (rec)
+    {
+        SGCost3* r = (SGCost3*)rec;
+        if (r->c[0].type != -1 && r->c[0].type <= 3)
+        {
+            g_6645c4->slot_010(100, r->c[0].type, 0, (int)tmp, 0x200);
+            sprintf(s1, "%s: %d", tmp, (int)r->c[0].amount);
+        }
+        else
+            s1[0] = 0;
+        if (r->c[1].type != -1 && r->c[1].type <= 3)
+        {
+            g_6645c4->slot_010(100, r->c[1].type, 0, (int)tmp, 0x200);
+            sprintf(s2, "  %s: %d", tmp, (int)r->c[1].amount);
+        }
+        else
+            s2[0] = 0;
+        if (r->c[2].type != -1 && r->c[2].type <= 3)
+        {
+            g_6645c4->slot_010(100, r->c[2].type, 0, (int)tmp, 0x200);
+            sprintf(s3, "  %s: %d", tmp, (int)r->c[2].amount);
+        }
+        else
+            s3[0] = 0;
+        if (s1[0] || s2[0] || s3[0])
+            sprintf(cost, "(%s%s%s)", s1, s2, s3);
+    }
+    if (name[0])
+    {
+        if (cost[0])
+            sprintf(out, "%s %s", name, cost);
+        else
+            sprintf(out, "%s", name);
+        return out;
+    }
+    out[0] = 0;
+    return out;
+}
+#endif
 
 // 0x4DFC90 — index of a 1-based slot value within its 14-entry bank.
 MATCH_FUNC(0x4DFC90)
@@ -2933,6 +3159,88 @@ void C_scr_game::Set_4E8290(unsigned char a, unsigned char b)
     field_17f9 = b;
 }
 
+extern char g_662be0[];
+// 0x4E82B0 — scroll the chat window by six lines (dir < 0 up, > 0 down) and
+// redraw its eight lines from the comm object's chat ring.
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4E82B0)
+void C_scr_game::ScrollChat_4E82B0(int dir)
+{
+    int i = 0;
+    int step = 0;
+    int total = g_664524->Get_438680();
+    int ring = g_664524->M_422E00();
+    char buf[256];
+    if (dir < 0)
+        step = -6;
+    else if (dir > 0)
+        step = 6;
+    if (chat_reset_17cc)
+    {
+        chat_reset_17cc = 0;
+        chat_pos_17e0 = chat_last_17d4;
+        for (; i < chat_n_119c; i++)
+            chat_117c[chat_n_119c - 1 - i]->M_4B7830();
+    }
+    if (chat_jump_17e4)
+    {
+        chat_jump_17e4 = 0;
+        chat_pos_17e0 = chat_last_17d4;
+    }
+    int wrapped = g_664524->Get_422E10();
+    int pos = chat_pos_17e0;
+    if (wrapped)
+    {
+        pos += step;
+        if (pos < 0)
+            pos += ring;
+        else if (pos > ring)
+            pos -= ring;
+        if (step > 0)
+        {
+            int d = pos - chat_last_17d4;
+            if (d < 8 && d > -8)
+            {
+                pos = chat_last_17d4;
+                chat_end_17c8 = 1;
+            }
+        }
+    }
+    else
+    {
+        pos += step;
+        if (pos < 0)
+            pos = 0;
+        else if (pos + 7 >= total)
+        {
+            pos = total - 7;
+            chat_end_17c8 = 1;
+        }
+    }
+    for (i = 0; i < chat_n_119c; i++)
+    {
+        sprintf(buf, g_662be0);
+        chat_117c[chat_n_119c - 1 - i]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
+        chat_117c[chat_n_119c - 1 - i]->M_4B7840(0);
+    }
+    for (i = 0; i < chat_n_119c; i++)
+    {
+        if (g_664524->Get_422E10())
+        {
+            if (i + pos > ring)
+                pos -= ring;
+        }
+        char* s = g_664524->M_422CE0(i + pos);
+        if (s)
+        {
+            sprintf(buf, "%s", s);
+            chat_117c[i]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
+        }
+    }
+    chat_pos_17e0 = pos;
+}
+#endif
+
 // 0x4E84C0 — set the +0x1138 panel mode and the game's +0x215 flag, refresh
 // the score rows and redraw.
 MATCH_FUNC(0x4E84C0)
@@ -3019,6 +3327,63 @@ void C_scr_game::M_4E1800()
         }
     }
 }
+
+// 0x4E1850 — refresh the resource readout `res` (0 food .. 2 stone; 0x38
+// ignored) of the selected trade object: its stock button (count, enabled,
+// tooltip, help text) and the matching market button (price, limit, shape).
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4E1850)
+void C_scr_game::M_4E1850(int res)
+{
+    C_tpnl_btn* pnl;
+    int n;
+    char tip[200];
+    char help[0x200];
+    if (!player_1214 || res == 0x38)
+        return;
+    SGSelMaster* m = ((SGSelObj*)player_1214)->master_8;
+    if (m->type_97 == 5)
+    {
+        M_4DF990();
+        return;
+    }
+    if (m->id_10 != 0x54)
+        return;
+    switch (res)
+    {
+    case 0: pnl = btn_1074[7]; n = 2; break;
+    case 1: pnl = btn_1074[6]; n = 1; break;
+    case 2: pnl = btn_1074[8]; n = 3; break;
+    default: return;
+    }
+    SGPlayer* pl = (SGPlayer*)g_6645c4->M_41F840();
+    int v = pl->Count_5A4E00(res, 2);
+    pnl->M_5A6720(v, 0);
+    pnl->M_4AF980(!pl->Has_5A4D40(res, 0, 0));
+    pnl->M_5A5DD0(g_6645c4->slot_010(0x66, n + 0x7e, v, (int)tip, 0xc8));
+    sprintf(help, GetString_4A2180(n + 0xa06f), v);
+    pnl->M_5A5E10(help);
+    if (pnl->HitTest_CC(tip_x_12d8, tip_y_12dc))
+        M_4E00D0();
+    int shape = 0;
+    switch (res)
+    {
+    case 0: pnl = btn_1074[12]; shape = 0x13; break;
+    case 1: pnl = btn_1074[11]; shape = 0x12; break;
+    case 2: pnl = btn_1074[13]; shape = 0x15; break;
+    }
+    int out = 0;
+    int r = pl->M_5A4D90(res, &out, 0, 0);
+    int price = pl->Count_5A4E00(res, 1);
+    pnl->M_5A6720(price, game_1200->GetLimit_5CE640(res));
+    pnl->M_4AF980(r == 0);
+    pnl->M_5A5DD0(g_6645c4->slot_010(0x66, n + 0x82, price, (int)tip, 0xc8));
+    pnl->M_4AF4D0(0, f101c, shape);
+    sprintf(help, GetString_4A2180(n + 0xa073), price);
+    pnl->M_5A5E10(help);
+    M_4E00D0();
+}
+#endif
 
 // 0x4E1AC0 - game-screen draw (slot 12, +0x30). With g_6645D8 set: pre-draw,
 // fill the +0x106C panel's +0x90 rect (colour 0x74) and grow the clip top to

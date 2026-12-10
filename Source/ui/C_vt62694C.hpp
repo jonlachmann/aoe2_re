@@ -34,6 +34,7 @@ public:
     C_vt621F6C* rows_7e8[20];     // +0x7E8
     void Show_51D400(char* text, char show);
     void Refresh_51D500();
+    int Msg_51DFC0(unsigned a4, int a5);   // slot +0x64
     void M_51E050();
     C_vt62694C* D_51D120(int flags);   // 0x51D120 scalar deleting dtor
 };

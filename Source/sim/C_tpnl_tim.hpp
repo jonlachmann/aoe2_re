@@ -80,7 +80,12 @@ public:
     struct S5AC4Area20* field_20;  // +0x20 draw area (panel base)
     char pad_24[0x40 - 0x24];
     C_tpnl_tim_Child* field_40;    // +0x40
-    char pad_44[0xf7 - 0x44];
+    char pad_44[0x6c - 0x44];
+    int field_6c;                  // +0x6C active (panel base)
+    int field_70;                  // +0x70 visible (panel base)
+    char pad_74[0x90 - 0x74];
+    struct C_tpnl_tim_Rect { int x, y, w, h; } rect_90;   // +0x90 (panel base)
+    char pad_a0[0xf7 - 0xa0];
     unsigned char field_f7;        // +0xF7 (panel base flag)
     char pad_f8[0xfc - 0xf8];
     int field_fc;                  // +0xFC color
@@ -102,7 +107,8 @@ public:
     int field_144;                 // +0x144 rect w
     int field_148;                 // +0x148 rect h
     int rect_14c[4];               // +0x14C copied rect
-    char pad_15c[0x170 - 0x15c];
+    C_tpnl_tim_Rect rect_15c;      // +0x15C (0x5ACC00)
+    char pad_16c[0x170 - 0x16c];
     int field_170;                 // +0x170 run edge x (default -1)
     int field_174;                 // +0x174 run edge y (default -1)
     void M_4A0630(int a1, int a2, int a3, int a4);
@@ -111,5 +117,6 @@ public:
     int HandleIdle_5ACC70();
     void Refresh_5AC630();
     void SetPlayer_5AC660(int mode, int index);
+    void GetRect_5ACC00(C_tpnl_tim_Rect* out);
     C_tpnl_tim* D_5AC3F0(int flags);   // 0x5AC3F0 scalar deleting dtor
 };

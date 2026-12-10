@@ -42,8 +42,6 @@ C_vt6222D4* C_vt6222D4::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
 }
 
 
-// 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x4A82F0)
 C_vt6222D4* C_vt6222D4::D_4A82F0(int flags)
@@ -248,3 +246,18 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
     return path->PushFront_4A6F50((TPt12&)t) != 0;
 }
 #endif
+
+// 0x4A9A00 — copy the ids collected by 0x4A9710 into `set` (cleared first,
+// duplicates skipped). The original walks list[count]..list[0].
+// WIP: only ebx/edi are swapped for the new capacity and the new buffer in
+// the grow path (TIdSet_4A9A00::AddUnique). Tried: inline-expanded body,
+// ternary capacity, one pointer local shared with the search loop,
+// permute --climb 6 (stuck at 14 lines).
+WIP_FUNC(0x4A9A00)
+void C_vt6222D4::CopyIds_4A9A00(TIdSet_4A9A00* set)
+{
+    set->count_04 = 0;
+    if (field_ce638 > 0)
+        for (int i = field_ce638; i >= 0; i--)
+            set->AddUnique(list_ce63c[i]);
+}

@@ -58,6 +58,7 @@ public:
 
     void Hook_4B8730();           // unresolved callee at 0x4B8730
     void Hook_4B8910(int a1, int a2, int a3, int a4);  // 0x4B8910 rectangle layout
+    void M_4B8A80();              // 0x4B8A80 picture rectangle fixups
     C_vt6230B0* Init_4B9D20();
     C_vt6230B0* D_4B9D50(int flags);   // 0x4B9D50 scalar deleting dtor
 };

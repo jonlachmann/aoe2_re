@@ -16,6 +16,9 @@ struct DiamMapWorld {
     int height_0c;                // +0x0C
     char pad_10[0x8e8c - 0x10];
     DiamMapTile** rows_8e8c;      // +0x8E8C tile rows [row][col]
+    char pad_8e90[0x8ecd - 0x8e90];
+    unsigned char all_visible_8ecd; // +0x8ECD reveal map
+    unsigned char no_fog_8ece;    // +0x8ECE
 };
 struct DiamMapSpan {              // 6 bytes, one per screen row
     short line;                   // index into lines_130
@@ -40,10 +43,15 @@ struct DiamMapLine {              // 0x24 bytes, one per diagonal
     float step_20;                // +0x20 tile -> pixel step (< 1)
 };
 struct DiamMapWorld;
+struct DiamMapPlayer;
 struct DiamMapGameWorld {
     char pad_00[0x34];
     DiamMapWorld* map_34;         // +0x34
-    char pad_38[0x94 - 0x38];
+    char pad_38[0x48 - 0x38];
+    short player_count_48;        // +0x48
+    short pad_4a;
+    DiamMapPlayer** players_4c;   // +0x4C
+    char pad_50[0x94 - 0x50];
     short cur_player_94;          // +0x94
 };
 struct DiamMapCell {               // 8 bytes, explored-tile list entry
@@ -55,15 +63,45 @@ public:
     void M_4AF020();
     void Get_4AF0B0(DiamMapCell** list, int* count);
 };
+class DiamMapObj;
+struct DiamMapList {              // object list: items/count
+    int pad_00;
+    DiamMapObj** items_04;        // +0x04
+    int count_08;                 // +0x08
+};
+struct DiamMapCiv {
+    char pad_00[0x1c];
+    unsigned char color_1c;       // +0x1C minimap colour
+};
 struct DiamMapPlayer {
-    char pad_00[0xc0];
+    char pad_00[0x78];
+    DiamMapList* objects_78;      // +0x78
+    int pad_7c;
+    DiamMapList* objects_80;      // +0x80 (doppelgangers)
+    int pad_84;
+    int fog_88;                   // +0x88 fog of war on
+    char pad_8c[0xc0 - 0x8c];
     DiamMapVisible vis_c0;        // +0xC0
-    char pad_c1[0x168 - 0xc1];
+    char pad_c1[0xfc - 0xc1];
+    int diplomacy_fc[9];          // +0xFC per player (1 = ally)
+    unsigned int explored_120;    // +0x120 explored-tile mask bits
+    unsigned int visible_124;     // +0x124 visible-tile mask bits
+    char pad_128[0x158 - 0x128];
+    DiamMapCiv* civ_158;          // +0x158
+    char pad_15c[0x168 - 0x15c];
     float view_x_168;             // +0x168
     float view_y_16c;             // +0x16C
+    char pad_170[0x1a8 - 0x170];
+    DiamMapObj* selected_1a8[40]; // +0x1A8
+    int pad_248;
+    int selected_count_24c;       // +0x24C
+    void SetPos_4ACA30(float x, float y, int force); // 0x4ACA30 centre the view
 };
 class DiamMapSel {                // +0x154
 public:
+    virtual void v_00(); virtual void v_01(); virtual void v_02(); virtual void v_03();
+    virtual void v_04(); virtual void v_05(); virtual void v_06(); virtual void v_07();
+    virtual int slot_08(int v);   // +0x20 set redraw (panel slot 8)
     int M_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);
     void M_5D6120(short* w, short* h);
 };
@@ -530,6 +568,251 @@ void C_diam_map_rge::DrawSelectedArea_444C90()
     field_20->Unlock_45FE10("diam_map::draw_selected_area");
 }
 
+// Minimap view of a world object (unit): owner player, master record,
+// position and minimap colours.
+// local view kept: the unit class C_vt61CE24 models +0x0C/+0xC0 differently.
+struct DiamMapOwner {
+    char pad_00[0x9c];
+    int index_9c;                 // +0x9C player number
+};
+struct DiamMapMaster {
+    char pad_00[0x6d];
+    unsigned char show_fogged_6d; // +0x6D drawn when only explored
+    char pad_6e[0x96 - 0x6e];
+    unsigned char mode_96;        // +0x96 minimap mode (1 / 2 / 3 = own colour)
+    char pad_97;
+    unsigned char color_98;       // +0x98 minimap colour (mode 3)
+};
+class DiamMapObj {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v1a();
+    virtual void v1b();
+    virtual void v1c();
+    virtual void v1d();
+    virtual void v1e();
+    virtual void v1f();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v2a();
+    virtual void v2b();
+    virtual void v2c();
+    virtual void v2d();
+    virtual void v2e();
+    virtual void v2f();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v3a();
+    virtual void v3b();
+    virtual void v3c();
+    virtual void v3d();
+    virtual void v3e();
+    virtual void v3f();
+    virtual void v40();
+    virtual char Selected_104();  // +0x104
+    int pad_04;
+    DiamMapMaster* master_08;     // +0x08
+    DiamMapOwner* owner_0c;       // +0x0C
+    char pad_10[0x1c - 0x10];
+    void* tile_1c;                // +0x1C (placed on the map)
+    char pad_20[0x36 - 0x20];
+    unsigned char flags_36;       // +0x36 bit 0: hidden
+    char pad_37;
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x4e - 0x40];
+    unsigned char type_4e;        // +0x4E object type (0x19 = doppelganger)
+    char pad_4f[0xc0 - 0x4f];
+    int seen_mask_c0;             // +0xC0 players that saw it
+    unsigned char mode_c4;        // +0xC4 remembered minimap mode
+    unsigned char color_c5;       // +0xC5 remembered colour
+};
+
+// 0x444D30 — slot 63 (diam_map::draw_objects): gaia objects in white,
+// every other player's doppelgangers and visible objects (ours only when
+// not selected) in the player colour, our selection in white, then our
+// selected objects in our colour on top. +0x160 = the pass.
+MATCH_FUNC(0x444D30)
+void C_diam_map_rge::DrawObjects_444D30()
+{
+    unsigned char c1;
+    unsigned char c2;
+    if (!field_20->Lock_45FD90("diam_map::draw_objects", 1))
+        return;
+    f_160 = 1;
+    DiamMapList* l = world_f8->players_4c[0]->objects_78;
+    DiamMapObj** items = l->items_04;
+    int count = l->count_08;
+    int k;
+    for (k = 0; k < count; k++)
+        if (items[k])
+            slot_64(items[k], 0xff, 0xff);
+    f_160 = 2;
+    for (int i = 1; i < world_f8->player_count_48; i++) {
+        DiamMapPlayer* pl = world_f8->players_4c[i];
+        c1 = pl->civ_158->color_1c;
+        c2 = pl->civ_158->color_1c;
+        l = pl->objects_80;
+        items = l->items_04;
+        count = l->count_08;
+        for (k = 0; k < count; k++)
+            if (items[k])
+                slot_64(items[k], c1, c2);
+        l = pl->objects_78;
+        items = l->items_04;
+        count = l->count_08;
+        for (k = 0; k < count; k++) {
+            DiamMapObj* o = items[k];
+            if (o && !(o->flags_36 & 1)) {
+                if (o->owner_0c != (DiamMapOwner*)player_fc || !o->Selected_104())
+                    slot_64(o, c1, c2);
+            }
+        }
+    }
+    if (player_fc->selected_count_24c > 0) {
+        f_160 = 3;
+        int k = 0;
+        for (int j = 0; j < 40; j++) {
+            if (k >= player_fc->selected_count_24c)
+                break;
+            if (player_fc->selected_1a8[j]) {
+                slot_64(player_fc->selected_1a8[j], 0xff, 0xff);
+                k++;
+            }
+        }
+    }
+    f_160 = 4;
+    c1 = player_fc->civ_158->color_1c;
+    c2 = player_fc->civ_158->color_1c;
+    l = player_fc->objects_78;
+    items = l->items_04;
+    count = l->count_08;
+    for (k = 0; k < count; k++) {
+        DiamMapObj* o = items[k];
+        if (o && o->Selected_104())
+            slot_64(o, c1, c2);
+    }
+    field_20->Unlock_45FE10("diam_map::draw_objects");
+}
+extern unsigned int* g_77227c[];  // per-row tile mask bits
+
+// 0x444F40 — slot 64: put one object on the minimap when the player can see
+// it (fog: visible / explored bits of its tile); remembered (type 0x19)
+// objects use their stored mode/colour, others the master's minimap mode
+// (3 = master colour, else c1 / c2). Drawn through slot 65 with shape 1/2.
+MATCH_FUNC(0x444F40)
+void C_diam_map_rge::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsigned char c2)
+{
+    if (!obj->tile_1c)
+        return;
+    short x = (short)obj->x_38;
+    short y = (short)obj->y_3c;
+    DiamMapPlayer* p = player_fc;
+    unsigned char vis;
+    if (!p->fog_88)
+        vis = 0xf;
+    else {
+        DiamMapWorld* m = map_100;
+        unsigned char all = m->all_visible_8ecd;
+        if (all && !m->no_fog_8ece)
+            vis = 0xf;
+        else {
+            unsigned int bit = g_77227c[y][x];
+            vis = 0;
+            if (p->explored_120 & bit)
+                vis = 0x80;
+            if (p->visible_124 & bit)
+                vis = 0xf;
+            if (all && !vis)
+                vis = 0x80;
+            if (!m->no_fog_8ece && vis == 0x80)
+                vis = 0xf;
+            else if (vis != 0xf) {
+                if (vis != 0x80)
+                    return;
+                if (!obj->master_08->show_fogged_6d)
+                    return;
+            }
+        }
+    }
+    int mode;
+    unsigned int color;
+    unsigned int color2;
+    if (obj->type_4e == 0x19) {
+        if (vis == 0xf)
+            return;
+        if (p->diplomacy_fc[obj->owner_0c->index_9c] == 1 && !(obj->seen_mask_c0 & mask_164)) {
+            mode = obj->mode_c4;
+            color = obj->color_c5;
+            color2 = color;
+        } else {
+            color = 0xff;
+            mode = 0;
+            color2 = color;
+        }
+    } else {
+        DiamMapMaster* ms = obj->master_08;
+        mode = ms->mode_96;
+        if (mode == 3)
+            color = ms->color_98;
+        else
+            color = c1;
+        color2 = c2;
+    }
+    switch (mode) {
+    case 1:
+        slot_65(x, y, (unsigned char)color2, 1, obj);
+        break;
+    case 2:
+        slot_65(x, y, (unsigned char)color, 2, obj);
+        break;
+    case 3:
+        slot_65(x, y, (unsigned char)color, 2, obj);
+        break;
+    }
+}
+
 // 0x4450E0 — slot 65: draw a marker of the given shape at map tile (x, y).
 MATCH_FUNC(0x4450E0)
 void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short shape, void* obj)
@@ -664,10 +947,56 @@ int C_diam_map_rge::Resize_445660(int w, int h)
     return 0;
 }
 
+// 0x4456A0 — mouse press: on a diamond tile, capture the mouse, start a drag
+// (+0x158), centre the player's view on the tile and redraw both panels.
+MATCH_FUNC(0x4456A0)
+void C_diam_map_rge::Press_4456A0(int x, int y)
+{
+    short col, row;
+    DiamMapTile* tile;
+    if (Pick_445560(x, y, &col, &row, &tile)) {
+        CaptureMouse_4A1C70();
+        f_158 = 1;
+        player_fc->SetPos_4ACA30(col + 0.5f, row + 0.5f, 0);
+        slot_08(1);
+        if (sel_154)
+            sel_154->slot_08(1);
+        press_x_10c = x;
+        press_y_110 = y;
+    }
+}
+
+// 0x445750 — mouse drag: 0x4456A0 without the capture.
+MATCH_FUNC(0x445750)
+void C_diam_map_rge::Drag_445750(int x, int y)
+{
+    short col, row;
+    DiamMapTile* tile;
+    if (Pick_445560(x, y, &col, &row, &tile)) {
+        player_fc->SetPos_4ACA30(col + 0.5f, row + 0.5f, 0);
+        slot_08(1);
+        if (sel_154)
+            sel_154->slot_08(1);
+        press_x_10c = x;
+        press_y_110 = y;
+    }
+}
+
 // 0x4457F0 — clear +0x158 and release the mouse capture (0x4A1CD0).
 MATCH_FUNC(0x4457F0)
 void C_diam_map_rge::Release_4457F0()
 {
     f_158 = 0;
     Hook_4A1CD0();
+}
+
+// 0x445800 — slot 51 (point-in-panel): inside the panel and on the diamond.
+MATCH_FUNC(0x445800)
+int C_diam_map_rge::HitTest_445800(int x, int y)
+{
+    short col, row;
+    DiamMapTile* tile;
+    if (Contains_4A1D10(x, y))
+        return Pick_445560(x, y, &col, &row, &tile);
+    return 0;
 }

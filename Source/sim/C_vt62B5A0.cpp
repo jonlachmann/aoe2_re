@@ -1499,7 +1499,8 @@ public:
 #define V59E(n) virtual void V59E_##n();
     V59E(00) V59E(01) V59E(02) V59E(03) V59E(04) V59E(05) V59E(06) V59E(07) V59E(08) V59E(09) V59E(0a) V59E(0b) V59E(0c) V59E(0d) V59E(0e) V59E(0f)
     V59E(10) V59E(11) V59E(12) V59E(13) V59E(14) V59E(15) V59E(16) V59E(17) V59E(18) V59E(19) V59E(1a) V59E(1b) V59E(1c) V59E(1d) V59E(1e) V59E(1f)
-    V59E(20) V59E(21) V59E(22) V59E(23) V59E(24) V59E(25) V59E(26) V59E(27) V59E(28) V59E(29)
+    V59E(20) V59E(21) V59E(22) V59E(23) V59E(24) V59E(25) V59E(26) V59E(27) V59E(28)
+    virtual TB5Obj* Make_A4(int type, float x, float y, float z, int a);   // +0xA4
 #undef V59E
     virtual char Select_A8(TB5Obj*** objs, int* n, int a, int b, int c, int d, int e, int f);   // +0xA8
 };
@@ -3421,6 +3422,245 @@ void C_vt62B5A0::SubCosts_5A3830(int id, int tech)
     f_4c -= (float)(short)c3;
 }
 
+// 0x5A38C0 — town bell around object id (type 0x6D): every type 0x6D /
+// class 0x34 / type 0x52 building within 25 tiles opens for garrison (sound,
+// +0x184 = 1), then the class-4 units there are sent, in rings of growing
+// radius (5..625 squared tiles), into the nearest building with room left.
+MATCH_FUNC(0x5A38C0)
+void C_vt62B5A0::M_5A38C0(int id)
+{
+    TB5Obj* o = world_8c->Get_5EA420(id);
+    if (!o || o->proto_08->id_10 != 0x6d)
+        return;
+    int x = (int)o->x_38;
+    int x0 = x - 25;
+    int y = (int)o->y_3c;
+    int y0 = y - 25;
+    int x1 = x + 25;
+    int y1 = y + 25;
+    char used[1000];
+    TB5Obj* units[999];
+    int cap[999];
+    TB5Obj* bld[999];
+    int dist[999];
+    int target[999];
+    int nu = list_78->Find_49AC80(-1, 4, 2, x0, y0, x1, y1, -1, units);
+    int nb = list_78->Find_49AC80(0x6d, -1, 2, x0, y0, x1, y1, -1, bld);
+    nb += list_78->Find_49AC80(-1, 0x34, 2, x0, y0, x1, y1, -1, &bld[nb]);
+    nb += list_78->Find_49AC80(0x52, -1, 2, x0, y0, x1, y1, -1, &bld[nb]);
+    int i;
+    for (i = 0; i < nb; i++) {
+        int k = (int)bld[i]->kids_24;
+        if (k)
+            k = bld[i]->kids_24->count_04;
+        cap[i] = bld[i]->proto_08->cap_30 - k;
+        int a;
+        int b;
+        bld[i]->M_52C240(&a, &b);
+        if (b > -3000)
+            g_6645c4->M_4222C0(0x27, a, b);
+        bld[i]->b_184 = 1;
+    }
+    for (i = 0; i < nu; i++) {
+        used[i] = 0;
+        dist[i] = 999999;
+        target[i] = -1;
+    }
+    int r = 5;
+    while (1) {
+        if (r > 0x271)
+            return;
+        char done = 1;
+        for (i = 0; i < nu; i++) {
+            if (used[i] || units[i]->parent_20)
+                continue;
+            int t = target[i];
+            int d = dist[i];
+            done = 0;
+            if (t < 0 || cap[t] <= 0) {
+                t = -1;
+                d = 999999;
+                int ux = (int)units[i]->x_38;
+                int uy = (int)units[i]->y_3c;
+                for (int j = 0; j < nb; j++) {
+                    if (cap[j] > 0) {
+                        int dx = (int)bld[j]->x_38 - ux;
+                        int dy = (int)bld[j]->y_3c - uy;
+                        int dd = dy * dy + dx * dx;
+                        if (dd < d) {
+                            d = dd;
+                            t = j;
+                        }
+                    }
+                }
+            }
+            if (t >= 0 && d <= r) {
+                units[i]->M_538150(1);
+                units[i]->Garrison_308(bld[t], bld[t]->x_38, bld[t]->y_3c, 0, 1, 3);
+                cap[t]--;
+                used[i] = 1;
+            } else if (d > 0x271) {
+                used[i] = 1;
+            } else {
+                dist[i] = d;
+                target[i] = t;
+            }
+        }
+        r += 5;
+        if (done)
+            break;
+    }
+}
+
+// 0x5A3C10 — town bell all-clear around object id (type 0x6D): every type
+// 0x6D / class 0x34 / type 0x52 object within 25 tiles releases its
+// garrison (0x52C240 + sound, contained type-0x46 objects flagged +0x184 go
+// back out via 0x530460), then the idle units there resume (0x538200).
+MATCH_FUNC(0x5A3C10)
+void C_vt62B5A0::M_5A3C10(int id)
+{
+    TB5Obj* o = world_8c->Get_5EA420(id);
+    if (!o || o->proto_08->id_10 != 0x6d)
+        return;
+    int x = (int)o->x_38;
+    int x0 = x - 25;
+    int y = (int)o->y_3c;
+    int y0 = y - 25;
+    int x1 = x + 25;
+    int y1 = y + 25;
+    TB5Obj* found[999];
+    TB5Obj* units[999];
+    int n = list_78->Find_49AC80(0x6d, -1, 2, x0, y0, x1, y1, -1, found);
+    n += list_78->Find_49AC80(-1, 0x34, 2, x0, y0, x1, y1, -1, &found[n]);
+    n += list_78->Find_49AC80(0x52, -1, 2, x0, y0, x1, y1, -1, &found[n]);
+    if (n == 0)
+        return;
+    for (int i = 0; i < n; i++) {
+        int a;
+        int b;
+        found[i]->M_52C240(&a, &b);
+        if (b > -3000)
+            g_6645c4->M_4222C0(0x28, a, b);
+        found[i]->b_184 = 0;
+        if (found[i]->kids_24) {
+            for (int j = found[i]->kids_24->count_04 - 1; j >= 0; j--) {
+                if (found[i]->kids_24->items_00[j]->proto_08->type_04 == 0x46) {
+                    TB5Obj* c = found[i]->kids_24->items_00[j];
+                    if (c && c->b_184) {
+                        if (!found[i]->M_530460(c, c->f_18c, c->f_190))
+                            break;
+                        c->b_184 = 1;
+                    }
+                }
+            }
+        }
+    }
+    int m = list_78->Find_49AC80(-1, 4, 2, x0, y0, x1, y1, -1, units);
+    for (int k = 0; k < m; k++)
+        if (!units[k]->parent_20)
+            units[k]->M_538200();
+}
+
+// 0x5A3E00 — every selected object of type 0x50 gets world command 0x58EA20.
+MATCH_FUNC(0x5A3E00)
+void C_vt62B5A0::M_5A3E00()
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    short n;
+    if (((T59EF90Vt*)this)->Select_A8(&objs, (int*)&n, -1, -1, -1, -1, 0, 0)) {
+        for (int i = 0; i < n; i++) {
+            TB5Obj* o = objs[i];
+            if (o->proto_08->type_04 == 0x50)
+                world_8c->f_68->M_58EA20(o);
+        }
+    }
+#endif
+}
+
+// 0x5A3E70 — type-0x50 object o: for each contained type-0x46 class-4 object
+// (last first), 0x530460 with its +0x18C/+0x190; stop on failure, else mark
+// +0x184 and resume it (0x538200).
+// WIP: the class test reloads the proto as `mov ecx,eax; cmp [ecx+0x16]` and
+// the two pushed fields swap registers (edx/eax vs eax/ecx); tried a proto
+// local, an inline accessor, nested ifs, permute.py.
+WIP_FUNC(0x5A3E70)
+void C_vt62B5A0::M_5A3E70(TB5Obj* o)
+{
+    if (o && o->proto_08->type_04 == 0x50 && o->kids_24) {
+        for (int i = o->kids_24->count_04 - 1; i >= 0; i--) {
+            TB5Obj* c = o->kids_24->items_00[i];
+            if (c->proto_08->type_04 == 0x46 && c) {
+                TB5Proto* p = c->proto_08;
+                if (p->class_16 == 4) {
+                    if (!o->M_530460(c, c->f_18c, c->f_190))
+                        return;
+                    c->b_184 = 1;
+                    c->M_538200();
+                }
+            }
+        }
+    }
+}
+
+// 0x5A3EE0 — every selected object of type id 0x6D gets world command
+// 0x58E9D0 with !+0x184.
+MATCH_FUNC(0x5A3EE0)
+void C_vt62B5A0::M_5A3EE0()
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj** objs;
+    short n;
+    if (((T59EF90Vt*)this)->Select_A8(&objs, (int*)&n, -1, -1, -1, -1, 0, 0)) {
+        for (int i = 0; i < n; i++) {
+            TB5Obj* o = objs[i];
+            if (o->proto_08->id_10 == 0x6d) {
+                if (o->b_184)
+                    world_8c->f_68->M_58E9D0(o, 0);
+                else
+                    world_8c->f_68->M_58E9D0(o, 1);
+            }
+        }
+    }
+#endif
+}
+
+// 0x5A3F60 — buy the enemy-reveal for 400 gold (attribute 3): every allied
+// player gets a type-0x2B9 marker at each non-allied player's type-0x1B2
+// object (or its +0x20 parent), with the local sound and a map ping.
+class TB5Map30 { public: void AddPing_5C3260(TB5Obj* o, int notify); };
+MATCH_FUNC(0x5A3F60)
+void C_vt62B5A0::Reveal_5A3F60()
+{
+#ifndef MATCHED_NATIVE
+    if (attr_a8[3] < 400.0f)
+        return;
+    if (!g_6645c4->Get_5BB150())
+        return;
+    attr_a8[3] -= 400.0f;
+    g_6645c4->Notify_40(0x91, id_9c, 0, 0, 0);
+    for (int i = 1; i < world_8c->count_48; i++) {
+        if (((T59F2A0Vt*)this)->Ally_1C(i))
+            continue;
+        TB5Obj* o = world_8c->players_4c[i]->list_78->Find_49A920(0x1b2, -1.0f, -1.0f, 0, 0, 0);
+        if (!o)
+            continue;
+        if (o->parent_20)
+            o = o->parent_20;
+        for (int j = 1; j < world_8c->count_48; j++) {
+            if (((T59F2A0Vt*)this)->Ally_1C(j)) {
+                ((T59EF90Vt*)world_8c->players_4c[j])->Make_A4(0x2b9, o->x_38, o->y_3c, o->z_40, 0);
+                if (j == world_8c->curPlayer_94)
+                    g_6645c4->M_4222C0(0x11, 0, 0);
+                TB5Map30* m = (TB5Map30*)g_6645c4->slot_012();
+                if (m)
+                    m->AddPing_5C3260(o, 1);
+            }
+        }
+    }
+#endif
+}
+
 // 0x5A5190 / 0x5A51E0 — bump the +0x1C04 counter and re-run 0x49BBB0 /
 // 0x49B660 on g_66db74 for every +0x1C00 object whose slot +0x2E0 accepts a1.
 MATCH_FUNC(0x5A5190)
@@ -3441,6 +3681,158 @@ void C_vt62B5A0::Dec_5A51E0(int a1)
             g_66db74->M_49B660(n->obj_00);
 }
 
+// 0x5A4840 — diplomacy message from player: when seq matches the slot,
+// fill the slot (sender, ticks, game time, stance changes, text), bump the
+// sequence and copy it into the sender's slot of player; a = 0 answers it at
+// once (flag 2, local sound + screen refresh), else 0x5A4A60 with code 3.
+#include "ui/C_scr_game.hpp"
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+extern char g_662be0[];
+MATCH_FUNC(0x5A4840)
+int C_vt62B5A0::M_5A4840(short player, unsigned char seq, char a, unsigned char b,
+                         unsigned char c, unsigned char d, char e, short f, char* text)
+{
+    TB5Slot* s = &slots_16e4[player];
+    if (seq != slots_16e4[player].b_00)
+        return 0;
+    C_vt62B5A0* other = (C_vt62B5A0*)world_8c->players_4c[player];
+    slots_16e4[player].b_01 = (char)id_9c;
+    slots_16e4[player].tick_04 = timeGetTime();
+    slots_16e4[player].time_08 = world_8c->time_10;
+    slots_16e4[player].b_0c = a;
+    if (b && b != stance_16c6[player]) {
+        slots_16e4[player].b_0d = stance_16c6[player];
+        slots_16e4[player].b_0e = b;
+    } else {
+        slots_16e4[player].b_0d = 0;
+        slots_16e4[player].b_0e = 0;
+    }
+    if (c && c != b_16cf[player]) {
+        slots_16e4[player].b_0f = b_16cf[player];
+        slots_16e4[player].b_10 = c;
+    } else {
+        slots_16e4[player].b_0f = 0;
+        slots_16e4[player].b_10 = 0;
+    }
+    if (d && d != b_16d8[player]) {
+        slots_16e4[player].b_11 = b_16d8[player];
+        slots_16e4[player].b_12 = d;
+    } else {
+        slots_16e4[player].b_11 = 0;
+        slots_16e4[player].b_12 = 0;
+    }
+    slots_16e4[player].b_13 = e;
+    slots_16e4[player].i_14 = f;
+    if (text == 0)
+        slots_16e4[player].text_18[0] = 0;
+    else
+        strcpy(slots_16e4[player].text_18, text);
+    slots_16e4[player].flag_7c = 1;
+    if (seq < 0xff)
+        seq++;
+    else
+        seq = 0;
+    s->b_00 = seq;
+    other->slots_16e4[id_9c] = *s;
+    if (a == 0) {
+        other->slots_16e4[id_9c].flag_7c = 2;
+        if (world_8c->curPlayer_94 == player) {
+            C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+            if (scr) {
+                g_6645c4->M_4222C0(4, 0, 0);
+                scr->M_4E63F0(1);
+                return 1;
+            }
+        }
+    } else {
+        M_5A4A60(player, seq, 3, 0, g_662be0);
+    }
+    return 1;
+}
+
+#include <math.h>
+// 0x5A4A70 — distance-scaled cost for o: from the nearest other object of
+// its type (edge to edge, 0x49A920), (d / map width + 0.3) * d * 0.46,
+// rounded; 100 when there is none.
+MATCH_FUNC(0x5A4A70)
+int C_vt62B5A0::Cost_5A4A70(TB5Obj* o)
+{
+    int cost = 100;
+    TB5Obj* m = list_78->Find_49A920(o->proto_08->id_10, o->x_38, o->y_3c, 1, 2, (int)o);
+    if (m) {
+        float dx = o->x_38 - m->x_38;
+        float dy = o->y_3c - m->y_3c;
+        if (dx < 0.0f)
+            dx = -dx;
+        if (dy < 0.0f)
+            dy = -dy;
+        TB5Proto* p = o->proto_08;
+        dx = dx - (p->size_34 + p->size_34);
+        dy = dy - (p->size_38 + p->size_38);
+        if (dx < 0.0f)
+            dx = 0.0f;
+        if (dy < 0.0f)
+            dy = 0.0f;
+        float d = (float)sqrt(dx * dx + dy * dy);
+        cost = (int)((d / world_8c->map_34->w_08 + 0.3f) * d * 0.46f + 0.5f);
+    }
+    return cost;
+}
+
+// 0x5A4B70 — market sale: when the stock of resource res covers the trade
+// amount (+0x1C24) and its price is positive, lower the price (0x5CE3F0),
+// credit gold (attribute 3) less the +0x138 commission and debit res.
+MATCH_FUNC(0x5A4B70)
+char C_vt62B5A0::Sell_5A4B70(unsigned char res)
+{
+    float have = 0;
+    Base_4AC3E0(res, &have);
+    if ((float)count_1c24 <= have) {
+        float rate;
+        world_8c->GetRate_5CE1C0(res, &rate);
+        if (rate > 0.0f) {
+            world_8c->RateDown_5CE3F0(res);
+            float v = count_1c24 * rate;
+            float fee = v * attr_a8[78];
+            int gain = (int)(v - fee + 0.5f);
+            ((TB5PlayerVt*)this)->Notify_78(3, (float)gain, 1);
+            ((TB5PlayerVt*)this)->Notify_78(res, (float)-count_1c24, 0);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// 0x5A4C50 — market purchase of the trade amount of resource res: gold cost
+// (price plus the +0x138 commission, at least 25) when affordable; raises the
+// price (0x5CE280).
+MATCH_FUNC(0x5A4C50)
+char C_vt62B5A0::Buy_5A4C50(unsigned char res)
+{
+    int amt = count_1c24;
+    if (amt >= 1) {
+        float gold;
+        Base_4AC3E0(3, &gold);
+        float rate;
+        world_8c->GetRate_5CE1C0(res, &rate);
+        if (rate > 0.0f) {
+            float famt = (float)amt;
+            float v = famt * rate;
+            float fee = v * attr_a8[78];
+            float cost = v + fee + 0.5f;
+            if (cost < 25.0f)
+                cost = 25.0f;
+            if (cost <= gold) {
+                ((TB5PlayerVt*)this)->Notify_78(3, -(float)(int)cost, 0);
+                world_8c->RateUp_5CE280(res);
+                ((TB5PlayerVt*)this)->Notify_78(res, famt, 0);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 // 0x5A4D40 — whether resource res, optionally minus the +0x40 / +0x50
 // reservations, is at least 100.
 MATCH_FUNC(0x5A4D40)
@@ -3455,6 +3847,48 @@ int C_vt62B5A0::Has_5A4D40(unsigned char res, int sub40, int sub50)
     if (!(v < 100.0f))
         r = 1;
     return r;
+}
+
+// 0x5A4D90 — whether the commission-inclusive price of id (0x5A4E00) is
+// covered by gold (attribute 3) less the optional reservations; *out = 100.
+MATCH_FUNC(0x5A4D90)
+int C_vt62B5A0::M_5A4D90(int id, int* out, int a, int b)
+{
+    *out = 100;
+    float v = attr_a8[3];
+    if (a)
+        v -= f_4c;
+    if (b)
+        v -= f_50[3];
+    int r = 0;
+    if (Count_5A4E00(id, 1) <= v)
+        r = 1;
+    return r;
+}
+
+// 0x5A4E00 — resource id's market price as a percentage: plain, or with the
+// +0x138 commission added (a = 1, at least 25) or taken off (a = 2).
+// WIP: case 2 keeps v live (fsubr st(1) + fstp st(0) vs fsubp st(1)) and the
+// `a` load is scheduled before the fld; tried float/double v, if-chain,
+// per-case r * 100, switch orders, a fee temp (fixed case 1's factoring).
+WIP_FUNC(0x5A4E00)
+int C_vt62B5A0::Count_5A4E00(int id, unsigned char a)
+{
+    float r = 0;
+    world_8c->GetRate_5CE1C0(id, &r);
+    double v = r * 100.0f;
+    float fee;
+    switch (a) {
+    case 2:
+        fee = attr_a8[78] * v;
+        return (int)(v - fee + 0.5);
+    case 1:
+        fee = attr_a8[78] * v;
+        v = v + fee + 0.5;
+        if (v < 25.0)
+            v = 25.0;
+    }
+    return (int)v;
 }
 
 // 0x5A5230 — run 0x5A5310 on object id (when the id is valid and live): 1,
@@ -3530,6 +3964,324 @@ void C_vt62B5A0::M_5A5340(TB5Obj* o)
             }
         }
     }
+}
+
+// 0x5A4E90 — tribute amount of resource res to player to: the fee (rate, 1.0
+// = this player's attribute 46) comes on top, the gift is capped to what
+// is left; both sides' tribute statistics (0x35/0xAF/0x66+to, 0xAB/0x9C+id)
+// are updated, then the chat notice (7) and the receiver's event 0x20A.
+// WIP: one scheduling diff: the original compares against [eax+ebp*4] and
+// only then forms lea edx for the cap subtraction (ours hoists the lea);
+// permute.py found nothing.
+WIP_FUNC(0x5A4E90)
+char C_vt62B5A0::Tribute_5A4E90(int to, int res, float amount, int a4, float rate)
+{
+    float fee = 0;
+    if (to < 0 || to > world_8c->count_48)
+        return 0;
+    TB5Player* p = world_8c->players_4c[to];
+    if (!p)
+        return 0;
+    float r = rate == 1.0f ? attr_a8[46] : rate;
+    float give = amount;
+    if (amount > 0.0)
+        fee = r * amount;
+    if (fee + amount > attr_a8[res])
+        give = attr_a8[res] - fee;
+    ((TB5PlayerVt*)p)->Notify_78(res, give, 0);
+    amount = give + fee;
+    ((TB5PlayerVt*)this)->Notify_78(res, -amount, 0);
+    ((TB5PlayerVt*)this)->Notify_78(0x35, give, 0);
+    ((TB5PlayerVt*)this)->Notify_78(0xaf, amount, 0);
+    switch (to) {
+    case 1:
+        ((TB5PlayerVt*)this)->Notify_78(0x66, give, 0);
+        break;
+    case 2:
+        ((TB5PlayerVt*)this)->Notify_78(0x67, give, 0);
+        break;
+    case 3:
+        ((TB5PlayerVt*)this)->Notify_78(0x68, give, 0);
+        break;
+    case 4:
+        ((TB5PlayerVt*)this)->Notify_78(0x69, give, 0);
+        break;
+    case 5:
+        ((TB5PlayerVt*)this)->Notify_78(0x6a, give, 0);
+        break;
+    case 6:
+        ((TB5PlayerVt*)this)->Notify_78(0x6b, give, 0);
+        break;
+    case 7:
+        ((TB5PlayerVt*)this)->Notify_78(0x6c, give, 0);
+        break;
+    case 8:
+        ((TB5PlayerVt*)this)->Notify_78(0x6d, give, 0);
+        break;
+    }
+    ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0xab, give, 0);
+    switch (id_9c) {
+    case 1:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0x9c, give, 0);
+        break;
+    case 2:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0x9d, give, 0);
+        break;
+    case 3:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0x9e, give, 0);
+        break;
+    case 4:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0x9f, give, 0);
+        break;
+    case 5:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0xa0, give, 0);
+        break;
+    case 6:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0xa1, give, 0);
+        break;
+    case 7:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0xa2, give, 0);
+        break;
+    case 8:
+        ((TB5PlayerVt*)world_8c->players_4c[to])->Notify_78(0xa3, give, 0);
+        break;
+    }
+    int n = (int)give;
+    g_6645c4->Notify_40(7, id_9c, to, res, n);
+    ((TB5PlayerVt*)world_8c->players_4c[to])->Event_11C(id_9c, to, 0x20a, res, n, 0);
+    return 1;
+}
+
+// 0x5A5400 — claim a random free slot of the ten at +0x1BC2 (+10 unless
+// o's class is 0x14); -1 when all are taken.
+MATCH_FUNC(0x5A5400)
+int C_vt62B5A0::Claim_5A5400(TB5Obj* o)
+{
+    int n = 0;
+    int base = o->proto_08->class_16 == 0x14 ? 0 : 10;
+    int i;
+    for (i = 0; i < 10; i++)
+        if (!slots_1bc2[base + i])
+            n++;
+    int pick = rand_5FCA45() * n / 32767;
+    int k = 0;
+    for (i = 0; i < 10; i++) {
+        if (!slots_1bc2[base + i]) {
+            if (pick == k) {
+                int slot = base + i;
+                slots_1bc2[slot] = 1;
+                return slot;
+            }
+            k++;
+        }
+    }
+    return -1;
+}
+
+// 0x5A54A0 — random value for slot k (0..19, the two halves share one
+// range table); -1 otherwise.
+MATCH_FUNC(0x5A54A0)
+int C_vt62B5A0::Roll_5A54A0(int k)
+{
+    int r = -1;
+    switch (k) {
+    case 0: case 10:
+        r = rand_5FCA45() * 180 / 32767 + 810;
+        break;
+    case 1: case 11:
+        r = rand_5FCA45() * 118 / 32767 + 545;
+        break;
+    case 2: case 12:
+        r = rand_5FCA45() * 230 / 32767 + 1037;
+        break;
+    case 3: case 13:
+        r = rand_5FCA45() * 82 / 32767 + 373;
+        break;
+    case 4: case 14:
+        r = rand_5FCA45() * 98 / 32767 + 444;
+        break;
+    case 5: case 15:
+        r = rand_5FCA45() * 108 / 32767 + 486;
+        break;
+    case 6: case 16:
+        r = rand_5FCA45() * 196 / 32767 + 883;
+        break;
+    case 7: case 17:
+        r = rand_5FCA45() * 116 / 32767 + 527;
+        break;
+    case 8: case 18:
+        r = rand_5FCA45() * 2002 / 32767 + 916;
+        break;
+    case 9: case 19:
+        r = rand_5FCA45() * 54 / 32767 + 243;
+        break;
+    }
+    return r;
+}
+
+// 0x5A56C0 — slot k's value/chance pair: an object in state 9 keeps value *
+// +0x44 unless a 0..100 roll is within the chance (then 0); state becomes 3.
+MATCH_FUNC(0x5A56C0)
+void C_vt62B5A0::Apply_5A56C0(int k, TB5Obj* o)
+{
+    int val = 0;
+    int chance = 100;
+    float f = 0;
+    switch (k) {
+    case 0: case 10:
+        val = 100;
+        chance = 10;
+        break;
+    case 1: case 11:
+        val = 120;
+        chance = 20;
+        break;
+    case 2: case 12:
+        val = 140;
+        chance = 10;
+        break;
+    case 3: case 13:
+        val = 160;
+        chance = 30;
+        break;
+    case 4: case 14:
+        val = 180;
+        chance = 40;
+        break;
+    case 5: case 15:
+        val = 200;
+        chance = 50;
+        break;
+    case 6: case 16:
+        val = 220;
+        chance = 20;
+        break;
+    case 7: case 17:
+        val = 240;
+        chance = 70;
+        break;
+    case 8: case 18:
+        val = 260;
+        chance = 30;
+        break;
+    case 9: case 19:
+        val = 280;
+        chance = 40;
+        break;
+    }
+    if (o->civ_4c == 9)
+        f = val * o->f44;
+    int r = rand_5FCA45() * 100 / 32767;
+    if (chance >= r)
+        f = 0.0f;
+    o->civ_4c = 3;
+    o->f44 = f;
+}
+
+// 0x5A5840 — o's +0x130 component 0x83 (created through o's slot +0x310
+// when missing) gets value a.
+// WIP: only the vptr load register differs (ours edx, original eax); tried
+// the r == 0 / combined-test shapes and permute.py.
+WIP_FUNC(0x5A5840)
+void C_vt62B5A0::M_5A5840(int a, TB5Obj* o)
+{
+#ifndef MATCHED_NATIVE
+    TB5Obj130Res* r = o->obj_130->Get_406180(0x83);
+    if (r == 0) {
+        o->Make_310(0x83);
+        r = o->obj_130->Get_406180(0x83);
+        if (r == 0)
+            return;
+    }
+    r->SetInt_548110(a);
+#endif
+}
+
+// 0x5A5890 — on resigning (state 2, not +0xA3 == 1): the other player with
+// the highest of attributes 69..76 (one per player id) gets an AI site node
+// (mode 0x14, 0x5397F0) with its id and the value.
+MATCH_FUNC(0x5A5890)
+int C_vt62B5A0::M_5A5890()
+{
+    unsigned char who = 1;
+    int best = 0;
+    if (b_a2 != 2 || b_a3 == 1 || id_9c <= 0)
+        return 0;
+    for (int i = 0; i < world_8c->count_48; i++) {
+        C_vt62B5A0* p = (C_vt62B5A0*)world_8c->players_4c[i];
+        if (p->id_9c == 0 || p->id_9c == id_9c)
+            continue;
+        switch (p->id_9c) {
+        case 1:
+            if (best < p->attr_a8[69]) {
+                best = (int)p->attr_a8[69];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        case 2:
+            if (best < p->attr_a8[70]) {
+                best = (int)p->attr_a8[70];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        case 3:
+            if (best < p->attr_a8[71]) {
+                best = (int)p->attr_a8[71];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        case 4:
+            if (best < p->attr_a8[72]) {
+                best = (int)p->attr_a8[72];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        case 5:
+            if (best < p->attr_a8[73]) {
+                best = (int)p->attr_a8[73];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        case 6:
+            if (best < p->attr_a8[74]) {
+                best = (int)p->attr_a8[74];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        case 7:
+            if (best < p->attr_a8[75]) {
+                best = (int)p->attr_a8[75];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        case 8:
+            if (best < p->attr_a8[76]) {
+                best = (int)p->attr_a8[76];
+                who = (unsigned char)p->id_9c;
+            }
+            break;
+        }
+    }
+    res_1674->M_5397F0(0x14, (float)who, (float)best, 0);
+    return 1;
+}
+
+// 0x5A5B90 — summed attribute 0x25 (+0x94) of every other live player that
+// is not mutually allied with this one.
+MATCH_FUNC(0x5A5B90)
+int C_vt62B5A0::M_5A5B90()
+{
+    int total = 0;
+#ifndef MATCHED_NATIVE
+    for (int i = 1; i < world_8c->count_48; i++) {
+        if (i != id_9c && !world_8c->players_4c[i]->b_a2) {
+            if (!((T59F2A0Vt*)this)->Ally_1C(i)
+                || !((T59F2A0Vt*)world_8c->players_4c[i])->Ally_1C(id_9c))
+                total += (int)world_8c->players_4c[i]->attr_a8[0x25];
+        }
+    }
+#endif
+    return total;
 }
 
 MATCH_FUNC(0x5A5C20)

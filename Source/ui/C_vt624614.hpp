@@ -8,6 +8,7 @@
 
 class C_vt624614 : public C_vt622060 {
 public:
+    C_vt624614();                 // 0x4D6120
     char pad_484[0x7e4 - 0x484];
     C_vt621F6C* field_7e4;        // +0x7E4 credits list (C_scr_cred)
     int field_7e8;                // +0x7E8

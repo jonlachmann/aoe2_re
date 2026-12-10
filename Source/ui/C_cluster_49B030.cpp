@@ -1848,3 +1848,35 @@ char C_cluster_49B030::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** o
     return 0;
 #endif
 }
+
+// 0x49F150 — append a screen line (16-byte record) and its colour to debug
+// line list `list` (+0x28 / +0x48 / +0x68, 1023 max).
+struct TObLine { int x0, y0, x1, y1; };
+MATCH_FUNC(0x49F150)
+void C_cluster_49B030::AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list)
+{
+    int n = count_68[list];
+    if (n < 0x3ff) {
+        ((TObLine*)bufA_28[list])[n].x0 = x0;
+        ((TObLine*)bufA_28[list])[n].y0 = y0;
+        ((TObLine*)bufA_28[list])[n].x1 = x1;
+        ((TObLine*)bufA_28[list])[n].y1 = y1;
+        ((int*)bufB_48[list])[n] = color;
+        count_68[list]++;
+    }
+}
+
+// 0x49F1C0 — project a world-space segment through the map (0x47D410) and
+// queue it on the global obstruction manager's line list.
+#include "ui/C_vt6213C0.hpp"
+extern C_cluster_49B030* g_66db74;
+// WIP: only the second call's y1 load is scheduled before `push 0` (original: after);
+// tried param-home outputs, an inline map getter, a map local, permute.py.
+WIP_FUNC(0x49F1C0)
+void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
+{
+    int sx0, sy0, sx1, sy1;
+    ((C_vt6213C0*)g_66db74->world_4->map_34)->Project_47D410(x0, y0, &sx0, &sy0, 0);
+    ((C_vt6213C0*)g_66db74->world_4->map_34)->Project_47D410(x1, y1, &sx1, &sy1, 0);
+    g_66db74->AddLine_49F150(sx0, sy0, sx1, sy1, color, list);
+}

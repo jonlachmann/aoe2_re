@@ -30,7 +30,7 @@ public:
 // Record returned by 0x41CB00 (defined where it is used, sim/C_vt62C1E0.cpp).
 class T41CB00Saved;
 // Object returned by 0x41F840 (current player); +0xA2 is its type byte.
-class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0xa2 - 0x74]; unsigned char field_a2; char pad_a3[0x1a4 - 0xa3]; int field_1a4; };
+class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0xa2 - 0x74]; unsigned char field_a2; char pad_a3[0xa8 - 0xa3]; float* attrs_a8; char pad_ac[0x1a4 - 0xac]; int field_1a4; };
 
 // 32-byte per-slot timing record at +0x554 + 32*slot (0x41C800 accumulates,
 // 0x41C860 writes +0x14, 0x41C880/0x41C8A0/0x41C8C0 read).
@@ -60,10 +60,10 @@ public:
     virtual void slot_004(int a, int b);    // +0x10
     virtual void slot_005();
     virtual void slot_006();
-    virtual void slot_007();
+    virtual void slot07_41C950(int type, int id, char* buf, int len);  // +0x1C string by type/id
     virtual char* slot08_41C900(int id);    // +0x20 string by id (alias M_41C900)
     virtual char* slot09_41C920(int id, char* buf, int len);  // +0x24
-    virtual void slot_010(int a, int b, int e, int c, int d);
+    virtual char* slot_010(int a, int b, int e, int c, int d);   // +0x28 string by type/id into buffer c
     virtual void* slot_011();               // +0x2C sound player object
     virtual void* slot_012();               // +0x30 (0x5EA9D0: object, slot +0x20 refresh)
     virtual void* slot_013(int a1);         // +0x34 object factory (0x41CCC0)
@@ -76,7 +76,7 @@ public:
     virtual void slot_020();
     virtual void slot_021();
     virtual void slot22_421FC0(int w, int h);
-    virtual void slot_023();
+    virtual int slot_023(int player, char* text);   // +0x5C chat command (0x44F032)
     virtual int slot24_41E2D0();
     virtual void slot_025();
     virtual void slot_026();
@@ -172,7 +172,11 @@ public:
     int field_2C;                 // +0x2C window active
     int field_30;                 // +0x30
     int field_34;                 // +0x34, result of the 0x49FB60 build
-    char pad_38[0x5C - 0x38];
+    char pad_38[0x48 - 0x38];
+    int seed_48;                  // +0x48 fixed random-map seed (-1 = pick one, 0x47FC30)
+    char pad_4c[0x50 - 0x4C];
+    int seed_50;                  // +0x50 random-map seed in use
+    char pad_54[0x5C - 0x54];
     int field_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
     int field_60;                 // +0x60 bring-up error code
     char pad_64[0x68 - 0x64];
@@ -191,7 +195,9 @@ public:
     C_cluster_520CE0* field_90;   // +0x90 sound manager
     char pad_94[0x1B0 - 0x94];
     void* field_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
-    char pad_1B4[0x1D4 - 0x1B4];
+    char pad_1B4[0x1CC - 0x1B4];
+    void* field_1CC;              // +0x1CC debug log sink (0x4378C0 self)
+    char pad_1D0[0x1D4 - 0x1D0];
     void* field_1D4;              // +0x1D4 registry context (0x4BE010/0x4BE080)
     int field_1D8;                // +0x1D8 game mode
     int field_1DC;                // +0x1DC game screen/state
@@ -286,13 +292,13 @@ public:
     char* Ptr9A9_4217A0();
     int Get9A9_4217B0();
     int Get9AA_4217C0();
-    void Set928_421A60(unsigned char v);
+    void Set928_421A60(int v);       // byte setter; callers pass an int (0x421430, 0x5BA5C0)
     void M_421A80(char* src);     // 0x80-byte copy into +0x929, terminator +0x9A8
     void Set9D4_421AB0(int v);
     void Set9D8_421AC0(int v);
     void M_421AD0(int v);
     void M_421B10(unsigned char a, unsigned char b, unsigned char c);
-    void Set9AE_421B40(unsigned char v);
+    void Set9AE_421B40(int v);
     void Set9B1_421B70(unsigned char v);
     void Set9BE_421C20(int v);    // callers pass a full dword (0x464610)
     void SetC9_421CF0();
@@ -307,7 +313,7 @@ public:
     void M_41F980(int a);         // 0x41F980 (+0x74/+0x1F8 mouse-state toggle)
     int Get_422320();
     // Accessors over +0x924..+0x1094 matched in game/free_game.cpp.
-    void Set9BF_421710(unsigned char v);
+    void Set9BF_421710(int v);
     void SetB44_421720(int v);
     int GetB44_421730();
     unsigned char Get9BF_421740();
@@ -321,7 +327,7 @@ public:
     int Get9BE_4219E0();
     void M_421AF0(int v);
     void Set9B0_421B50(unsigned char v);
-    void Set9D0_421B60(unsigned char v);
+    void Set9D0_421B60(int v);
     void Set9B2_421B80(unsigned char v);
     void Set9B3_421B90(int v);    // callers pass a full dword (0x464610)
     void Clear9B4_421BA0(unsigned char unused);

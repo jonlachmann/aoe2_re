@@ -8,7 +8,7 @@ class C_global_66451C {
 public:
     void method_000();  // sub_426110 [wip] — Source/game/C_global_66451C.cpp
     void method_001();  // sub_427120 [matched] — Source/game/C_global_66451C.cpp
-    void method_002();  // sub_42AC10 [lifted]
+    void method_002();  // sub_42AC10 [matched] — Source/game/C_global_66451C.cpp
     void method_003();  // sub_42BF00 [lifted]
     void method_004();  // sub_42F820 [matched] — Source/game/C_global_66451C.cpp
     void method_005();  // sub_42F8E0 [matched] — Source/game/C_global_66451C.cpp

@@ -24,6 +24,7 @@ public:
     Vector3 operator/(float s) const;             // 0x5CFBB0
     Vector3 Cross(const Vector3& o) const;        // 0x5CFCF0
     float Angle(const Vector3& o) const;          // 0x5CFF30 acos of the dot product
+    float SegDist_5CFDF0(const Vector3& a, const Vector3& b, int* inside) const; // 0x5CFDF0 distance to segment a-b
     friend Vector3 operator*(float s, const Vector3& v);  // 0x5CFB60 (cdecl)
     float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
     void Normalize() { float m = Magnitude(); x /= m; y /= m; z /= m; }
@@ -651,6 +652,7 @@ public:
     float SetZ_52A340(float z);   // base-class method 0x52A340 (C_vt627094)
     float Diff_48CBC0(C_vt61CE24* t, float x, float y);  // 0x48CBC0 facing delta (facing units)
     float Dist_52B460(void* o);   // 0x52B460 (C_vt627094 Dist_52B460), used by the AI experts
+    float Dist_52B510(float x, float y, float z);  // 0x52B510 (C_vt627094) distance to a point
     T61CE24AI* AI_52BDA0();       // 0x52BDA0 folded [this+0x6C] getter
     void SetFacing_52C200(int facing);  // 0x52C200 (C_vt61DA40)
     void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (C_vt61DA40)

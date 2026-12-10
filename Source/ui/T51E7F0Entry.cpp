@@ -413,6 +413,65 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
     return 1;
 }
 
+// 0x51F1A0 — 0x51EFF0 drawn horizontally mirrored (x anchored at the right
+// edge, flags | 2).
+MATCH_FUNC(0x51F1A0)
+char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int color)
+{
+    TArea51E* area = (TArea51E*)draw_area;
+    char restore = 0;
+    if (frame < 0 || frame >= count_18 || !valid_14)
+        return 0;
+    TShpRow51E* row = (TShpRow51E*)((char*)field_0c + (frame + 1) * 0x20);
+    if (g_7407AC)
+    {
+        g_7407B0->M_5DC6D0(field_0c, row, g_7407A0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079C | 2,
+                           color, sub_6198E0(), g_7407A4, g_7407A8, this, frame);
+        return 1;
+    }
+    if ((g_74079C & 4) == 4)
+    {
+        sub_619780(0xffffff, 0, 0xffff00ff, 0);
+        restore = 1;
+    }
+    if ((g_74079C & 8) == 8)
+    {
+        int c = (g_74079C >> 4) & 0xff;
+        int v = c << 16 | c;
+        sub_619780(0xff00ff00, v, 0xff00ff, v << 8);
+        restore = 1;
+    }
+    TSurfInfo51E* s = area->fd0;
+    int d = s->f50;
+    sub_619820(area->fc0, s->f3c, s->f40, 0, 0, s->f5c, area->fcc->f50 < d ? area->fcc->f50 - 1 : d - 1);
+    if (color)
+        sub_6199C0(color);
+    row = (TShpRow51E*)((char*)field_0c + (frame + 1) * 0x20);
+    sub_619BC0(field_0c, row->hx18 - row->w10 + x, y - row->hy1c, row->w10, row->h14, row->f00, row->f04,
+               (g_74079C & 1) | 2);
+    if (restore)
+        sub_619780(0xff00ff, 0, 0xff00ff00, 0);
+    return 1;
+}
+
+// 0x51F360 — frame index's span cache record (+0x08 table, allocated and
+// cleared on first use; built by 0x51F3D0); 0 when out of range.
+extern void* __cdecl sub_5F8F60(int size);   // operator new / malloc
+MATCH_FUNC(0x51F360)
+void* T51E7F0Entry::Cache_51F360(int index)
+{
+    if (index < 0 || index >= count_18)
+        return 0;
+    if (!field_08) {
+        field_08 = sub_5F8F60(count_18 * 4);
+        for (int i = 0; i < count_18; i++)
+            ((void**)field_08)[i] = 0;
+    }
+    if (!((void**)field_08)[index])
+        BuildCache_51F3D0(index);
+    return ((void**)field_08)[index];
+}
+
 // 0x51F850..0x51F9B0 — the dirty-span recorder used while drawing shapes:
 // an open run (+start/+length) and a growable {start, end} pair list.
 struct TSpan51F {

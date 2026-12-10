@@ -934,7 +934,7 @@ void C_vt61DF78::M_4215B0(int a1)
 
 // ---- 0x421710-0x422440: option/state accessors (formerly game/free_game.cpp)
 MATCH_FUNC(0x421710)
-void C_vt61DF78::Set9BF_421710(unsigned char v) { field_9BF = v; }
+void C_vt61DF78::Set9BF_421710(int v) { field_9BF = v; }
 
 MATCH_FUNC(0x421720)
 void C_vt61DF78::SetB44_421720(int v) { field_B44 = v; }
@@ -1039,7 +1039,7 @@ MATCH_FUNC(0x421B50)
 void C_vt61DF78::Set9B0_421B50(unsigned char v) { field_9B0 = v; }
 
 MATCH_FUNC(0x421B60)
-void C_vt61DF78::Set9D0_421B60(unsigned char v) { field_9D0 = v; }
+void C_vt61DF78::Set9D0_421B60(int v) { field_9D0 = v; }
 
 MATCH_FUNC(0x421B80)
 void C_vt61DF78::Set9B2_421B80(unsigned char v) { field_9B2 = v; }

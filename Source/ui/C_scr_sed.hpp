@@ -320,6 +320,8 @@ public:
     void M_5099A0(short a, int b, int c); // 0x5099A0 (not reconstructed)
     void Open_513DB0();
     void Quit_513E50();
+    void M_514140(int a1);        // 0x514140 (scenario menu button 3)
+    char* M_5142F0();             // 0x5142F0 scenario to test (0 = none)
     void SetVisible_514450(int on);
     int SetCiv_5145C0(int player, int civ);
     int SetAge_514730(int player, int age);
@@ -346,6 +348,9 @@ public:
     int Resize_50A1C0(int w, int h);                                 // slot +0x50
     int Tick_50A1F0();                                               // slot +0x4C
     int Mouse_50A2A0(int x, int y, int a3, int a4);
+    int Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
+    void M_51A2E0();              // 0x51A2E0 (not reconstructed)
+    void M_519B40();              // 0x519B40
     void M_511830();
     int Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override
     // Tab/button handlers called by Notify_50A8A0 (bodies not reconstructed).
@@ -364,9 +369,12 @@ public:
     void M_509F70(int v);
     void M_50A060(short sel);
     int M_50D640();
+    void Draw_50D4C0();                                              // scr_sed::draw (slot +0x30)
     void M_50DB40(int player);
     void M_50DC00(int sel);
-    void M_513EE0(int a, int b);
+    void M_513EE0(int close, int mode);
+    void SaveAs_514140(int mode);
+    char* SaveDefault_5142F0();
     void M_514980(int kind, int sel);
     int M_516DB0(int a, int b, int c);
     int M_516E20(int a, int b, int c);
@@ -382,8 +390,8 @@ public:
     int M_518850(int t);
     void M_5181C0(int t, int kind, int v);
     int M_519230(int t, int sel);
-    void M_518950(TSedTrig* c);
-    void M_518C20(TSedTrig* e);
+    int M_518950(TSedTrig* c);      // 0x518950 condition controls -> condition
+    int M_518C20(TSedTrig* e);      // 0x518C20 effect controls -> effect
     void M_519380();
     int M_5194A0();
     int M_5195E0();
@@ -391,9 +399,13 @@ public:
     int M_5197D0();
     void M_50D610();
     void New_50D6D0();
+    void SaveVictory_50D710();     // 0x50D710 victory tab into the scenario
+    void LoadVictory_50D960();     // 0x50D960 victory tab from the scenario
     unsigned char Modified_514400();
     void M_5168E0();
     int M_519890();
+    int Mode_5199A0(int id);
+    int DumpTriggers_51A120();     // 0x51A120 write trigger_info.txt       // 0x5199A0 record-filter mode of a master type
     void Setup_50E2C0();                                             // 0x50E2C0 build controls
     int M_513970(C_vt621F6C* parent, void* out);                    // check button
     int M_513A00(C_vt621F6C* parent, void* out);                    // toggle button
@@ -401,7 +413,7 @@ public:
     int M_516220(int player);
     int M_5162E0(int sel);
     void M_516540(int sel);
-    void M_516600(int value);   // 0x516600 (not reconstructed)
+    int M_516600(int t);        // 0x516600 show trigger t
     void M_5168A0();
     C_scr_sed* D_5061F0(int flags);   // 0x5061F0 scalar deleting dtor
 };

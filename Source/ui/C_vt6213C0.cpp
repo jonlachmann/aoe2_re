@@ -81,6 +81,7 @@ class TZoneNew_47C120 {
 public:
     TZoneNew_47C120(int fd);                            // 0x4C0F90
     TZoneNew_47C120(int a1, int a2, int a3, int a4);    // 0x4C0AE0
+    void Save_4C1240(int fd);                           // 0x4C1240
     char pad_00[0x5720];
 };
 
@@ -529,6 +530,52 @@ void C_vt6213C0::Save_47D220(int fd)
     }
 }
 
+// 0x47D7E0 — save the tiles as width, height, then terrain / elevation / 0
+// bytes per tile (both loops run to the height).
+MATCH_FUNC(0x47D7E0)
+void C_vt6213C0::SaveTiles_47D7E0(int fd)
+{
+    sub_4BEBD0(fd, &width, 4);
+    sub_4BEBD0(fd, &height, 4);
+    for (short y = 0; y < height; y++) {
+        for (short x = 0; x < height; x++) {
+            char t = rows[y][x].terrain;
+            char e[2];
+            e[0] = rows[y][x].elev;
+            e[1] = 0;
+            sub_4BEBD0(fd, &t, 1);
+            sub_4BEBD0(fd, &e[0], 1);
+            sub_4BEBD0(fd, &e[1], 1);
+        }
+    }
+}
+
+// 0x47D8B0 — load what 0x47D7E0 saved: resize (0x47C270), read the tile
+// bytes, then re-derive the elevation shading (0x4817A0) and repaint
+// (0x481BA0) the whole map.
+#include "ui/C_cluster_480C20.hpp"
+MATCH_FUNC(0x47D8B0)
+void C_vt6213C0::LoadTiles_47D8B0(int fd, int unused)
+{
+    int w, h;
+    sub_4BE980(fd, (char*)&w, 4);
+    sub_4BE980(fd, (char*)&h, 4);
+    ((C_cluster_480C20*)this)->Resize_47C270(w, h);
+    for (short y = 0; y < height; y++) {
+        for (short x = 0; x < height; x++) {
+            char t;
+            char e[2];
+            sub_4BE980(fd, &t, 1);
+            sub_4BE980(fd, &e[0], 1);
+            sub_4BE980(fd, &e[1], 1);
+            rows[y][x].terrain = t;
+            rows[y][x].elev = e[0];
+        }
+    }
+    ((C_cluster_480C20*)this)->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
+    ((C_cluster_480C20*)this)->Paint_481BA0(0, 0, 0, 0, width - 1, height - 1, 0, 0, 0);
+}
+
 // 0x47D9E0 — map tile rows (+0x8E8C).
 MATCH_FUNC(0x47D9E0)
 int S47GetBulk::Get_47D9E0()
@@ -871,6 +918,119 @@ char C_vt6213C0::Get_47F770(int* a2, int* a3)
     return 0;
 }
 
+#include "ui/C_cluster_480C20.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "globals.hpp"
+extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
+extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
+extern int __cdecl rand_5FCA45();
+
+#ifndef MATCHED_NATIVE
+// 0x4C5540 generator object (0x2F98C bytes) built by 0x47FC30.
+// local view kept: its owner class (vtable at the 0x4C5540 ctor) has no header yet.
+class TGen47FC30 {
+public:
+    TGen47FC30(int a1, int a2);   // 0x4C5540
+    virtual ~TGen47FC30();
+    virtual void Run_04();
+    char pad_04[0x2f98c - 4];
+};
+
+// 0x47FC30 — random map from the 0x4C5540 generator: seed (fixed +0x48 or
+// rand) logged and kept in +0x50, blank w x h map, then generate; the world
+// state byte +0x29 reads 3 meanwhile.
+MATCH_FUNC(0x47FC30)
+void C_vt6213C0::RandomMap_47FC30(int w, int h, int a3, int a4)
+{
+    C_vt62D238* wd = (C_vt62D238*)world_8ee8;
+    char old = wd->game_state_29;
+    wd->game_state_29 = 3;
+    int seed = g_6645c4->seed_48;
+    if (seed == -1)
+        seed = rand_5FCA45();
+    g_6645c4->seed_50 = seed;
+    sub_4378C0(g_669558, "Random Map Seed = %d", seed);
+    if (w < 0)
+        w = width;
+    if (h < 0)
+        h = height;
+    sub_5FCA3B(seed);
+    ((C_cluster_480C20*)this)->New_47C210(0, (C_vt62D238*)world_8ee8, 0, w, h);
+    sub_5FCA3B(seed);
+    TGen47FC30* g = new TGen47FC30(a3, -1);
+    g->Run_04();
+    if (g)
+        delete g;
+    sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
+    ((C_vt62D238*)world_8ee8)->game_state_29 = old;
+}
+
+// Guest vtable of the +0x8EE4 land generator (C_vt6237E0 has no C++ vptr).
+// local view kept: C_vt6237E0's slots are not modelled as virtuals.
+class TGenVt47FD50 {
+public:
+    virtual void s00();
+    virtual void Run_04();
+    virtual void s08();
+    virtual void s0c();
+    virtual void s10();
+    virtual void s14();
+    virtual void Setup_18(C_vt6213C0* map, void* world, int a3, int a4, int a5);
+    virtual void Finish_1c();
+};
+
+// 0x47FD50 — as 0x47FC30 with the +0x8EE4 land generator (slots +0x18 setup,
+// +0x04 run, +0x1C finish), reseeding before each step.
+MATCH_FUNC(0x47FD50)
+void C_vt6213C0::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
+{
+    C_vt62D238* wd = (C_vt62D238*)world_8ee8;
+    char old = wd->game_state_29;
+    wd->game_state_29 = 3;
+    int seed = g_6645c4->seed_48;
+    if (seed == -1)
+        seed = rand_5FCA45();
+    g_6645c4->seed_50 = seed;
+    sub_4378C0(g_669558, "Random Map Seed = %d", seed);
+    if (w < 0)
+        w = width;
+    if (h < 0)
+        h = height;
+    sub_5FCA3B(seed);
+    ((C_cluster_480C20*)this)->New_47C210(0, (C_vt62D238*)world, 0, w, h);
+    sub_5FCA3B(seed);
+    ((TGenVt47FD50*)zone_8ee4)->Setup_18(this, world, a4, a5, 1);
+    sub_5FCA3B(seed);
+    ((TGenVt47FD50*)zone_8ee4)->Run_04();
+    ((TGenVt47FD50*)zone_8ee4)->Finish_1c();
+    sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
+    ((C_vt62D238*)world_8ee8)->game_state_29 = old;
+}
+#endif
+
+// 0x47EAC0 (slot +0x0C) — paint terrain v over the square of half width w
+// around (x, y), clipped to the map.
+MATCH_FUNC(0x47EAC0)
+bool C_vt6213C0::Brush_47EAC0(int x, int y, int w, int v)
+{
+    int x0 = x - w;
+    int x1 = x + w;
+    int y0 = y - w;
+    int y1 = y + w;
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= height)
+        y1 = height - 1;
+    for (int yy = y0; yy <= y1; yy++)
+        for (int xx = x0; xx <= x1; xx++)
+            SetTerrain_481AA0(world_8ee8, xx, yy, (unsigned char)v, 0, 0);
+    return true;
+}
+
 #ifndef MATCHED_NATIVE
 // Guest vtable 0x6213C0 view (the class itself has no C++ vptr).
 class C_vt6213C0_Vt {
@@ -880,7 +1040,7 @@ public:
     virtual void s02();
     virtual bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
     virtual void s04();
-    virtual void s05();
+    virtual bool Elev_47ECA0(int x, int y, int w, int v);    // slot +0x14
     virtual void s06();
     virtual bool Plot_47EED0(int x, int y, int w, int v);    // slot +0x1C
 };
@@ -950,6 +1110,78 @@ bool C_vt6213C0::Line_47EEE0(int x0, int y0, int x1, int y1, int w, int v)
 }
 #endif
 
+// 0x47ECA0 (slot +0x14) — set the elevation byte to v over the square of
+// half width w around (x, y), clipped to the map.
+MATCH_FUNC(0x47ECA0)
+bool C_vt6213C0::Elev_47ECA0(int x, int y, int w, int v)
+{
+    int x0 = x - w;
+    int x1 = x + w;
+    int y0 = y - w;
+    int y1 = y + w;
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= height)
+        y1 = height - 1;
+    for (int yy = y0; yy <= y1; yy++)
+        for (int xx = x0; xx <= x1; xx++)
+            rows[yy][xx].elev = (unsigned char)v;
+    return true;
+}
+
+#ifndef MATCHED_NATIVE
+// 0x47ED40 (slot +0x18) — 0x47EB50 with the slot +0x14 elevation brush, then
+// settle (0x47E0D0) the bounding rect grown by the half width.
+// WIP: x swap arm stores x1 before x0 (original x0 first) and keeps the other in a
+// register; the y arm of the same shape matches. Tried 6 store/temp orders.
+WIP_FUNC(0x47ED40)
+bool C_vt6213C0::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
+{
+    w >>= 1;
+    if (x0 < 0) x0 = 0;
+    if (x1 >= width) x1 = width - 1;
+    if (y0 < 0) y0 = 0;
+    if (y1 >= height) y1 = height - 1;
+    double dx = x1 - x0;
+    double dy = y1 - y0;
+    int n = (int)sqrt(dx * dx + dy * dy);
+    dx /= n;
+    dy /= n;
+    double x = x0;
+    double y = y0;
+    ((C_vt6213C0_Vt*)this)->Elev_47ECA0(x0, y0, w, v);
+    for (int i = 0; i < n; i++) {
+        x += dx;
+        y += dy;
+        ((C_vt6213C0_Vt*)this)->Elev_47ECA0((int)x, (int)y, w, v);
+    }
+    if (x1 != x || y1 != y)
+        ((C_vt6213C0_Vt*)this)->Elev_47ECA0(x1, y1, w, v);
+    if (x0 < x1) {
+        x0 -= w;
+        x1 += w;
+    } else {
+        int t = x0;
+        x0 = x1 - w;
+        x1 = t + w;
+    }
+    if (y0 < y1) {
+        y0 -= w;
+        y1 += w;
+    } else {
+        int t = y0;
+        y0 = y1 - w;
+        y1 = t + w;
+    }
+    Settle_47E0D0(x0, y0, x1, y1, (unsigned char)v);
+    return true;
+}
+#endif
+
 // 0x480180 — save: width, height, the +0x8EEC object, the two flag bytes,
 // then the tiles: terrain + elevation bytes per tile (data version >= 7.0),
 // else the raw 0x1C-byte tile block; then 0x47D220 and the +0x8EF0 object.
@@ -980,6 +1212,38 @@ void C_vt6213C0::Save_480180(int fd)
     Save_47D220(fd);
     sub_8ef0->Save_5DE760(fd);
 }
+
+// 0x4802A0 — save the whole map block (0x9158 bytes) with each enabled
+// terrain's / border's sound pointer (+0x24) replaced by its id (+0x0C) or -1,
+// then the zone map (+0x8EE4).
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
+struct M6213Sound { char pad_00[0xc]; short id_0c; };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4802A0)
+void C_vt6213C0::SaveBlock_4802A0(int fd)
+{
+    C_vt6213C0* c = (C_vt6213C0*)sub_5F8FF0(1, 0x9158);
+    *c = *this;
+    int i;
+    for (i = 0; i < 32; i++) {
+        if (trec[i].h.enabled) {
+            if (trec[i].h.idx_24)
+                c->trec[i].h.idx_24 = ((M6213Sound*)trec[i].h.idx_24)->id_0c;
+            else
+                c->trec[i].h.idx_24 = -1;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        if (brec[i].h.idx_24 && brec[i].h.enabled)
+            c->brec[i].h.idx_24 = ((M6213Sound*)brec[i].h.idx_24)->id_0c;
+        else
+            c->brec[i].h.idx_24 = -1;
+    }
+    sub_4BEBD0(fd, c, 0x9158);
+    ((TZoneNew_47C120*)zone_8ee4)->Save_4C1240(fd);
+    sub_5F90B0(c);
+}
+#endif
 
 extern void __cdecl sub_499BC0(char** dst, char* a, char* b);
 
@@ -1199,6 +1463,15 @@ void C_vt6213C0::LoadTerrainObjects_480AD0(char* name)
         }
     }
     sub_5FCD00(f);
+}
+
+// 0x4813D0 — set offset triple `i` (+0x18, 6-byte records).
+MATCH_FUNC(0x4813D0)
+void C_vt6213C0::SetOff_4813D0(unsigned char i, short a, short b, short c)
+{
+    off_18[i][0] = a;
+    off_18[i][1] = b;
+    off_18[i][2] = c;
 }
 
 extern int g_74079c;

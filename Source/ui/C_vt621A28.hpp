@@ -34,6 +34,14 @@ public:
     ~C_vt621A28_Path();
 };
 
+// Sprite at +0x10: facet count +0x60, flags +0x70 (bit 1 = random facing).
+struct C_vt621A28_Sprite {
+    char pad_00[0x60];
+    short facets_60;              // +0x60
+    char pad_62[0x70 - 0x62];
+    unsigned char flags_70;       // +0x70
+};
+
 class C_vt621A28;
 class C_vt621A28_Mover {
 public:
@@ -48,9 +56,12 @@ public:
 
     int pad_04[2];
     C_vt621A28_Outer* outer_0c;     // +0x0C
-    char pad_10[0xa4 - 0x10];
+    C_vt621A28_Sprite* sprite_10;   // +0x10
+    char pad_14[0xa4 - 0x14];
     float speed_a4;                 // +0xA4
-    int f_a8, f_ac, f_b0, f_b4, f_b8, f_bc;   // +0xA8..+0xBC
+    int f_a8, f_ac, f_b0, f_b4;     // +0xA8..+0xB4
+    float f_b8;                     // +0xB8 facing angle (radians)
+    int f_bc;                       // +0xBC
     char f_c0;                      // +0xC0
     char pad_c1[3];
     int f_c4, f_c8;                 // +0xC4/+0xC8
@@ -73,6 +84,8 @@ public:
     unsigned char Update_41A2C0();
     void Base_41A3E0(int a1);       // C_vt61DA40 slot +0x5C
     void Set_48CB50(int a1);        // slot +0x5C
+    void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);   // C_vt61DA40 base init
+    void Init_48C240(int a1, int a2, int a3, int a4, int a5);
     unsigned char Update_48D490();
     void Reset_492210();
     C_vt621A28* D_48C090(int flags);   // 0x48C090 scalar deleting dtor

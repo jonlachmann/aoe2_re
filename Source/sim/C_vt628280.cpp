@@ -227,3 +227,83 @@ int C_vt628280_53E8E0::M_53F150(U628280* o, float x, float y, float z)
     }
     return 0;
 }
+
+// 0x53F200 — release the work target: a unit carrying resource 0x39 (gold
+// cart) that can scatter (0x52B840) sends its first garrisoned unit to the
+// nearest type-0x6D (else class-3) site of that unit's player; otherwise
+// every garrisoned unit is ejected (slots +0xE4, +0x70). Then drop the cargo
+// (unit slot +0x88).
+class U53F200;
+class F53F200 {
+public:
+    U53F200* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+    U53F200* Find_49AAD0(int cls, float x, float y, int a4, int a5, int a6);
+};
+class P53F200 { public: char pad_00[0x78]; F53F200* f78; };
+struct L53F200 { U53F200** items; int count; };
+class U53F200 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
+    virtual void Eject2_70();   // +0x70
+    virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21();
+    virtual void Drop_88(int a, int b);   // +0x88
+    virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void MoveTo_A0(int a, float x, float y, int d);   // +0xA0
+    virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e();
+    virtual void v2f(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void Eject_E4();   // +0xE4
+    virtual void v3a(); virtual void v3b(); virtual void v3c(); virtual void v3d(); virtual void v3e(); virtual void v3f();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v4a(); virtual void v4b();
+    virtual void v4c(); virtual void v4d(); virtual void v4e(); virtual void v4f(); virtual void v50(); virtual void v51();
+    virtual void Leave_148(int a);   // +0x148
+    unsigned char Scatter_52B840(int zone);
+    char pad_04[0x0c - 0x04];
+    P53F200* player_0c;           // +0x0C
+    char pad_10[0x24 - 0x10];
+    L53F200* list_24;             // +0x24 garrisoned units
+    char pad_28[0x38 - 0x28];
+    float x_38, y_3c;             // +0x38
+    char pad_40[0x4c - 0x40];
+    short res_4c;                 // +0x4C
+};
+MATCH_FUNC(0x53F200)
+void C_vt628280_53E8E0::M_53F200()
+{
+    U53F200* u = (U53F200*)unit_08;
+    if (u->res_4c == 0x39) {
+        U53F200* o;
+        if (u->list_24 && u->list_24->count > 0)
+            o = u->list_24->items[0];
+        else
+            o = 0;
+        if (u->Scatter_52B840(-1) > 0) {
+            if (o) {
+                U53F200* t = o->player_0c->f78->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
+                if (!t) {
+                    t = o->player_0c->f78->Find_49AAD0(3, -1.0f, -1.0f, 0, 2, 0);
+                    if (!t)
+                        goto DROP;
+                }
+                o->Leave_148(1);
+                o->MoveTo_A0(0, t->x_38, t->y_3c, 0);
+            }
+        } else {
+            L53F200* l = ((U53F200*)unit_08)->list_24;
+            if (l && l->count > 0) {
+                for (int i = l->count - 1; i >= 0; i--) {
+                    U53F200* g = ((U53F200*)unit_08)->list_24->items[i];
+                    g->Eject_E4();
+                    g->Eject2_70();
+                }
+            }
+        }
+    }
+DROP:
+    ((U53F200*)unit_08)->Drop_88(-1, 0);
+}

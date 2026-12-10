@@ -428,3 +428,23 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
   dtor drops its EH state in the owner's dtor (56E4F0).
 - Switch HRESULT mappers: cases in body-address order, `default:` before `case 0:`.
 - A function that never touches ecx can still be thiscall: its scratch-register choice gives it away (51F8B0).
+
+## Lessons from batches 35-37
+
+- Magic constant `0xAE147AE1` is division by **-100**.
+- A 1-based loop (`p` instead of `i + 1`) gives the original's byte-offset strength reduction (5C1A50).
+- Index record arrays directly (`conds[q][k].f`, or the full cast on every use) with no cached record/type
+  locals: fixes the pointer anchor and argument load order (5C1C30, 526160).
+- Nested `if` filters instead of `continue` put the spilled-`this` reload at the join (5D9F20).
+- Screen ctors: `int dd = g_6645c4->field_6c;` before `M_4B9B60` fixes the eax/ecx rotation
+  (4EAB30, 4EA260, 4F25D0, 4E91A0, 51D140, 51BB40).
+- Load ctors: function-scope locals reuse dead param homes; block-scoped dummies share an enregistered
+  param's home; mixing both reproduced 526FD0 / 5CFFB0.
+- `x = (x != 3) ? 3 : 0` on a char gives `cmp; sete; dec; and 3`; `x == 3 ? 0 : 3` gives `sub/neg/sbb` (50A3E0).
+- Duplicating a block in two arms (no goto) reproduces a partial tail merge (4EDD40). The reverse is open:
+  SP5 merges identical arms the original keeps apart (4F1F50, 51A120, 5199A0 still WIP).
+- Don't add `#pragma intrinsic/function(strcpy)`: it flips later functions in the TU to call vs inline;
+  /O2 already inlines it.
+- `atoi(...) - 1` in a local, then `+ sel`, gives dec/add instead of lea (4EA870).
+- Trailing zero-store order can be brute-forced (120 perms found 4D3F90).
+- Ctor view class names must end in `_ADDR` (`Trig_5BEF80`), or match.py won't find them.

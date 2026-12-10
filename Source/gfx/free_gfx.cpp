@@ -376,6 +376,61 @@ void __cdecl CopyBack_446D20(char* dst, char* src, int n)
         *d-- = *s--;
 }
 
+extern "C" __declspec(dllimport) void* __stdcall GetActiveWindow();
+extern "C" __declspec(dllimport) void* __stdcall GetDC(void* wnd);
+extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* wnd, void* dc);
+extern "C" __declspec(dllimport) unsigned __stdcall GetSystemPaletteEntries(void* dc, unsigned start, unsigned n, void* out);
+extern "C" __declspec(dllimport) unsigned __stdcall GetPaletteEntries(void* pal, unsigned start, unsigned n, void* out);
+extern "C" __declspec(dllimport) unsigned __stdcall SetPaletteEntries(void* pal, unsigned start, unsigned n, const void* in);
+extern "C" __declspec(dllimport) int __stdcall ResizePalette(void* pal, unsigned n);
+struct TPalFix446D50 {
+    int index;
+    unsigned char r, g, b, pad;
+};
+extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
+
+// 0x446D50 — make the palette's entries 10..245 PC_RESERVED copies of
+// themselves on top of the system palette (when either palette read fails,
+// patch the 0x6521D8 {index, r, g, b} entries in), then resize hpal to 256
+// and write the result back.
+MATCH_FUNC(0x446D50)
+void __cdecl sub_446D50(void* hpal)
+{
+#ifndef MATCHED_NATIVE
+    unsigned char sys[256][4];
+    unsigned char pal[256][4];
+    int sys_fail = 0;
+    int pal_fail = 0;
+    void* wnd = GetActiveWindow();
+    void* dc;
+    if (wnd)
+        dc = GetDC(wnd);
+    else
+        dc = GetDC(0);
+    if (!GetSystemPaletteEntries(dc, 0, 256, sys))
+        sys_fail = 1;
+    if (!GetPaletteEntries(hpal, 0, 256, pal))
+        pal_fail = 1;
+    for (int i = 10; i < 246; i++) {
+        sys[i][0] = pal[i][0];
+        sys[i][1] = pal[i][1];
+        sys[i][2] = pal[i][2];
+        sys[i][3] = 1;
+    }
+    if (sys_fail || pal_fail) {
+        for (TPalFix446D50* f = g_6521d8_446D50; f->index >= 0; f++) {
+            sys[f->index][0] = f->r;
+            sys[f->index][1] = f->g;
+            sys[f->index][2] = f->b;
+            sys[f->index][3] = 0;
+        }
+    }
+    ReleaseDC(wnd, dc);
+    ResizePalette(hpal, 256);
+    SetPaletteEntries(hpal, 0, 256, sys);
+#endif
+}
+
 // 0x446E70 — release a GlobalAlloc'd block from its locked pointer.
 extern "C" __declspec(dllimport) void* __stdcall GlobalHandle(const void* p);
 extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* h);
@@ -404,6 +459,76 @@ int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
         *a4 = -1;
     }
     return result;
+}
+
+// Per-row opaque span of an 8-bit mask image (built by 0x446090).
+struct Span446090 {
+    int empty;                    // +0x00 no opaque pixel in the row
+    int solid;                    // +0x04 no hole between first and last
+    int first;                    // +0x08 first opaque pixel (width when empty)
+    int last;                     // +0x0C last opaque pixel
+};
+struct Mask446090 {
+    int any_clear;                // +0x00 some pixel is 0
+    char pad_04[0x14 - 4];
+    Span446090* rows;             // +0x14 one span per row
+};
+extern void* __cdecl sub_5F8F80(int size);
+extern void __cdecl sub_5F90B0(void* p);
+
+// 0x446090 — scan an 8-bit image (header bmp, pixels bits) row by row into
+// out->rows; the spans are dropped again when no pixel is 0. Returns
+// out->any_clear, or 1 when the allocation fails.
+// WIP: register roles only (orig esi=empty edi=first ebx=width reloaded per
+// row and reused for solid, ebp=row*16; ours ebp=empty esi=first edi=width).
+// permute --climb 8: 71 -> 60 lines by decl moves only (not applied).
+WIP_FUNC(0x446090)
+int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
+{
+    unsigned int stride;
+    int height;
+    int dir;
+    sub_446050(bmp, &stride, &height, &dir);
+    int width = *(int*)(bmp + 4);
+    out->rows = (Span446090*)sub_5F8F80(height * 16);
+    if (!out->rows)
+        return 1;
+    int any = 0;
+    for (int row = 0; row < height; row++) {
+        int empty = 1;
+        unsigned char* p = bits + (dir == 1 ? row : height - row - 1) * stride;
+        int first = width;
+        int x;
+        for (x = 0; x < width; x++) {
+            if (p[x]) {
+                if (empty) {
+                    empty = 0;
+                    first = x;
+                }
+            } else if (!any)
+                any = 1;
+        }
+        int last = first;
+        if (!empty)
+            for (x = first + 1; x < width; x++)
+                if (p[x])
+                    last = x;
+        int solid = 1;
+        if (!empty)
+            for (x = first; x <= last; x++)
+                if (!p[x]) {
+                    solid = 0;
+                    break;
+                }
+        out->rows[row].empty = empty;
+        out->rows[row].solid = solid;
+        out->rows[row].first = first;
+        out->rows[row].last = last;
+    }
+    out->any_clear = any;
+    if (!any)
+        sub_5F90B0(out->rows);
+    return any;
 }
 
 struct TPalEntry44 {

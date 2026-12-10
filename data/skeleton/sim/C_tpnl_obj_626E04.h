@@ -39,7 +39,7 @@ public:
     virtual void slot_028();  // slot +0x070: sub_4A16C0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_029();  // slot +0x074: sub_4A1830 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [lifted]
+    virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_032();  // slot +0x080: sub_4A1660 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_033();  // slot +0x084: sub_407C20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -71,5 +71,5 @@ public:
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5ABE20 [wip] — Source/sim/C_tpnl_obj.cpp
     virtual void slot_062();  // slot +0x0F8: tpnl_obj::draw_item [lifted]
-    virtual void slot_063();  // slot +0x0FC: sub_524130 [lifted]
+    virtual void slot_063();  // slot +0x0FC: sub_524130 [matched] — Source/sim/C_tpnl_obj.cpp
 };

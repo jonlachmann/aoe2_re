@@ -209,6 +209,8 @@ public:
     void Add_49ADD0(int v);
     void Grow_49AE00();
     void Remove_49AE60(int v);
+    int Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls,
+                       class C_vt61CE24** out);
 };
 MATCH_FUNC(0x49AD80)
 T49AD80List* T49AD80List::Init_49AD80(int cap, int grow)
@@ -275,6 +277,39 @@ void T49AD80List::Remove_49AE60(int v)
         }
     }
 }
+
+// 0x49AEB0 — 0x49AC80 over this list's entries (unit pointers).
+#include "ui/C_cluster_49A240.hpp"   // TCollectMaster
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x49AEB0)
+int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls, C_vt61CE24** out)
+{
+    int n = 0;
+    for (int i = 0; i < count_4; i++) {
+        C_vt61CE24* u = (C_vt61CE24*)data_0[i];
+        if (player >= 0 && u->state_48 != player)
+            continue;
+        if (id >= 0 && ((TCollectMaster*)u->field_08)->id_10 != id)
+            continue;
+        if (id < 0 && type >= 0 && ((TCollectMaster*)u->field_08)->type_16 != type)
+            continue;
+        if (id < 0 && type < 0 && cls >= 0 && ((TCollectMaster*)u->field_08)->cls_94 != cls)
+            continue;
+        if (x0 >= 0) {
+            int x = (int)u->field_38;
+            if (x < x0)
+                continue;
+            int y = (int)u->field_3C;
+            if (y < y0 || x > x1 || y > y1)
+                continue;
+        }
+        if (out)
+            out[n] = u;
+        n++;
+    }
+    return n;
+}
+#endif
 
 // 0x48F980 — tail-call forwarder to 0x48F990.
 extern void sub_48F990();

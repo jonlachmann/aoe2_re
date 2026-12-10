@@ -251,6 +251,38 @@ void C_vt621F6C::Draw_4A0A50()
     field_20->Fill_460180(field_24, field_f3);
 }
 
+// 0x4A1AF0 — slot +0x7C double click: active panels without capture test the
+// point and offer it to the children (tail first); then, when mouse input is
+// enabled, button 1/2 go to slots +0xA4/+0xB8 and anything unhandled falls
+// back to the +0x70 mouse-down slot.
+MATCH_FUNC(0x4A1AF0)
+int C_vt621F6C::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
+{
+    if (field_6c == 0)
+        return 0;
+    if (field_88 == 0)
+        return 0;
+    if (field_68 == 0) {
+        if (slot_51(x, y) == 0)
+            return 0;
+        for (T4A2280Node* n = field_5c; n != 0; n = n->field_4) {
+            int r = n->field_0->slot_31(button, x, y, ctrl, shift);
+            if (r != 0)
+                return r;
+        }
+    }
+    if (field_80 == 0)
+        return 0;
+    int r = 0;
+    if (button == 1)
+        r = slot_41(x, y, ctrl, shift);
+    else if (button == 2)
+        r = slot_46(x, y, ctrl, shift);
+    if (r != 0)
+        return r;
+    return slot_28(button, x, y, ctrl, shift);
+}
+
 // 0x4A1CD0 — if the +0x68 registration is set, detach it from the manager at
 // 0x66EA48 only when that manager reports this exact object, then clear it.
 extern void (*g_pfn_61c320)();
@@ -1696,6 +1728,18 @@ int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
 // here for 0x4A66F0.
 #include "ui/C_pnl_txt.hpp"
 
+// 0x4A66A0 — apply the +0x348/+0x34C text colours and the +0x350 style to a
+// text panel.
+MATCH_FUNC(0x4A66A0)
+void C_vt622060::M_4A66A0(S4BBA00* a1)
+{
+    if (!a1)
+        return;
+    a1->M_4BBA80(field_348, field_34C);
+    a1->M_4BBA40(field_350);
+    a1->M_4BBA60(field_350);
+}
+
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
 class Sc4A66F0 {
 public:
@@ -1712,4 +1756,32 @@ void Sc4A66F0::M_4A66F0(S4BBA00* a1)
     a1->M_4BBA80(field_330, field_334);
     a1->M_4BBA40(2);
     a1->M_4BBA60(2);
+}
+
+// 0x4A6730 — slot +0x154: create the 0x27C-byte TRIBE screen (C_vt62C064)
+// on `parent`'s draw area with four colour records from the game object
+// (index 13 when negative), then enter it through 0x5B0530. A failed
+// allocation/setup flags this panel's +0xDC.
+#include "sim/C_vt62C064.hpp"
+MATCH_FUNC(0x4A6730)
+int C_vt622060::M_4A6730(C_vt621F6C* parent, C_vt62C064** out, int a3, int a4,
+                         int a5, int a6, int c7, int c8, int c9, int c10,
+                         int a11, int a12)
+{
+    *out = new C_vt62C064;
+    if (*out == 0 || (*out)->field_dc != 0) {
+        field_dc = 1;
+        return 0;
+    }
+    void* e7 = c7 >= 0 ? g_6645c4->Entry_41F6A0(c7) : g_6645c4->Entry_41F6A0(13);
+    void* e8 = c8 >= 0 ? g_6645c4->Entry_41F6A0(c8) : g_6645c4->Entry_41F6A0(13);
+    void* e9 = c9 >= 0 ? g_6645c4->Entry_41F6A0(c9) : g_6645c4->Entry_41F6A0(13);
+    void* e10 = c10 >= 0 ? g_6645c4->Entry_41F6A0(c10) : g_6645c4->Entry_41F6A0(13);
+    if (!(*out)->Setup_5AD5E0(parent->M_460650(), parent, a3, a4, a5, a6,
+                              e7, e8, e9, e10, 0, 0, 0, 0, 0, 0, 0)) {
+        field_dc = 1;
+        return 0;
+    }
+    (*out)->M_5B0530();
+    return 1;
 }

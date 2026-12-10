@@ -31,11 +31,11 @@ class C_vt620A64 {
 public:
     virtual void slot_00();
     virtual void slot_01();
-    virtual void slot_02();
+    virtual void SetGoal_08(Vector3 p);   // +0x08
     virtual void slot_03();
     virtual void slot_04();
     virtual void slot_05();
-    virtual void slot_06();
+    virtual void Face_18(Vector3 dir, Vector3 up, int a3);   // +0x18
     virtual void slot_07();
     virtual void slot_08();
     virtual void slot_09();
@@ -70,7 +70,8 @@ public:
     virtual void Set_98(int a, int b);  // +0x98
 
     float pos_04[3];              // +0x04 group position (Ref_46A900)
-    char pad_10[0x34 - 0x10];
+    Three46 dir_10;               // +0x10 heading (Ref_46A940)
+    char pad_1c[0x34 - 0x1c];
     Three46 pos_34;               // +0x34 position (set with +0x04 by 0x46A910)
     Three46 vec_40;               // +0x40
     Three46 vec_4c;               // +0x4C
@@ -104,9 +105,11 @@ public:
     int field_F4;                 // +0xF4
     int field_F8;                 // +0xF8 stance in use (0x46C910)
     unsigned int flags_FC;        // +0xFC state bits (0x620960.. masks)
-    char pad_100[0x10C - 0x100];
+    Three46 goal_100;             // +0x100 goal point (0x46D390)
     int field_10C;                // +0x10C (waypoint y, 0x46E1B0)
-    char pad_110[0x130 - 0x110];
+    char pad_110[0x11C - 0x110];
+    float field_11C;              // +0x11C default attack range (0x46E2D0)
+    char pad_120[0x130 - 0x120];
     C_cluster_469570 path_130;    // +0x130 formation path (0x44 bytes)
     S46A260 ranks_174;            // +0x174 per-rank groups (0x1BC bytes, ends at +0x330)
     Three46* arr_330;             // +0x330 12-byte entries
@@ -167,16 +170,22 @@ public:
     int Has_46C0C0(int id);
     int SlotIs3_46C0E0(int id);
     int AllMovable_46C130();
+    int Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n);
+    int Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_cluster_465B10* f, int lim);
     int CanJoin_46C4B0(int id);
     int RecId_46C530(int id);
     int RecField8_46C690(int id);
     Vector3 RecPos_46C6C0(int id);
     int Clear_46C730(int i);
     int* Count_46C750(int i);
+    int InRange_46C770(int id, int targetId);
     void M_46C910(int stance);
     void M_46C950();
     void M_46C980(int stance);
     int FormType_46CDF0();
+    void GoNearest_46D390();
+    void M_46D500();
+    void GoAhead_46D640(float k);
     int AddWaypoint_46E1B0(float x, float z);
     int Reset_46E290();
     int Index_472440(int id);
@@ -188,7 +197,9 @@ public:
     int M_470DA0(int* done);
     int Step_470EA0(int* done);
     int M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5);
-    void M_46E2D0(C_vt61CE24* t, float x, float z);
+    int M_46E2D0(C_vt61CE24* t, float x, float z);
+    int M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag);
+    int Order_46DCE0(C_vt61CE24* t, float x, float z);
     int Attack_471A90(int* done);
     void Reset_471BE0();
     void M_471C30();
@@ -197,18 +208,22 @@ public:
     void Order_471F60(TFormSaved* L, int* ids, int n);
     void M_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n);
     void M_472380(C_vt61CE24* target);
+    void M_46F7B0(C_vt61CE24* target);
     int Grow_472470(int n);
     int Grow_472700(int n);
     void ClearList_4727D0();
     int Remove_46BE70(int id);
-    void Place_46C560(int id, int a2, int a3, Vector3 pos, int a5, int a6);
+    int Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, float a6);
+    int Regroup_46E470();
     int M_46E620(int a);
     int Order_46E6D0(int order, C_vt61CE24* target, float x, float z, float range);
     int M_46E810(int mode);
     struct TUG4887C0* M_4887C0();
     int M_46E890();
     int M_46F770(int id);
+    void Attack_46FA60(int a1, int busy, int targetId, int a4, int a5);
     void M_46FB80();
+    void SortNear_46FCC0(int* ids, int n);
     int AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned time);
     void SetFormation_46FDE0(TFormSaved* L);
     void M_48A010(int a);

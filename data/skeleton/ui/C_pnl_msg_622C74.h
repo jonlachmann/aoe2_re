@@ -41,7 +41,7 @@ public:
     virtual void slot_028();  // slot +0x070: sub_407C40 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_029();  // slot +0x074: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_030();  // slot +0x078: sub_407C40 [matched] — Source/ui/C_TribePopUpHelp.cpp
-    virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [lifted]
+    virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_032();  // slot +0x080: sub_4A1660 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_033();  // slot +0x084: sub_407C20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp

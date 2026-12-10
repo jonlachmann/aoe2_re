@@ -191,6 +191,8 @@ extern int __cdecl fclose_5FCD00(void* f);
 
 class T5E5CF0Comm {
 public:
+    void M_423AC0();
+    int M_424240(char* name);     // open for playback
     int M_424560(unsigned a, unsigned b, unsigned c);
     void M_4241B0();
     int M_424A60(int x, int y, int player);
@@ -283,7 +285,7 @@ public:
     virtual void slot_020();
     virtual void slot_024();
     virtual void slot_028();
-    virtual void slot_02c();
+    virtual void SetAi_02c(char* ai, char* city, char* rules, int type, int a5);
     virtual void slot_030();
     virtual void slot_034();
     virtual void slot_038();
@@ -295,11 +297,11 @@ public:
     virtual void slot_050();
     virtual void slot_054();
     virtual void slot_058();
-    virtual void slot_05c();
+    virtual void Load_05c(int a1, int a2, int a3, short a4, char a5, int a6);
     virtual void slot_060();
-    virtual void slot_064();
+    virtual void LoadA_064(int fd, int* map, float version);
     virtual void slot_068();
-    virtual void slot_06c();
+    virtual void LoadB_06c(int fd, int* map, float version);
     virtual void Load_070(int fd);
     virtual void slot_074();
     virtual void slot_078();
@@ -1161,6 +1163,90 @@ void C_vt62D238::LoadPlayer_5E4830(int fd, char type, short id)
     }
 }
 
+// 0x5E4E80 — slot +0xE4: load the saved game `name` (mode 5: the scenario
+// test file, 3/4: with a leading time stamp): reset the load globals, shut
+// the world down (slot +0xCC), check "VER 9.3" and the save version, load
+// through slot +0xE0, pick the next free "Auto-save" name, and for mode 3
+// open the recorded game for playback.
+#ifndef MATCHED_NATIVE
+extern int g_772680[13];
+extern float g_6611fc;
+extern void* g_664528;
+extern int __cdecl open_4BE760(char* name, int flags);
+extern int __cdecl close_4BE860(int fd);
+extern int __cdecl read_5FDADE(int fd, void* buf, unsigned n);
+extern int __cdecl time_5FD3A5(int* t);
+extern int* __cdecl localtime_5FD245(int* t);
+extern int __cdecl findfirst_5FEB15(char* spec, void* data);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a, int b, int c, int d);
+extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* h, unsigned m, unsigned w, long l);
+#pragma intrinsic(memset, strcmp)
+WIP_FUNC(0x5E4E80)   // frame 4 bytes short (original has an unused 4-byte local at esp+0x10), fd==-1 does not share the strcmp-fail epilogue, eax/edx swap loading game_0c in mode 3
+unsigned char C_vt62D238::Load_5E4E80(char* name, int mode)
+{
+    int t;
+    char ver[8];
+    int tm[9];
+    char next[100];
+    char path[300];
+    char found[0x118];
+    char head[0xe48];
+    g_7726b8 = 0;
+    field_11c = -1;
+    memset(g_772680, 0, sizeof(g_772680));
+    slot_0cc();
+    if (mode == 5) {
+        if (g_6645c4->GetB44_421730())
+            sprintf_5FCE14(path, "c:\\%s", name);
+        else
+            sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
+    } else
+        sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, name);
+    int fd = open_4BE760(path, 0x8000);
+    if (fd != -1) {
+        t = 0;
+        if (mode == 3 || mode == 4)
+            read_5FDADE(fd, &t, 4);
+        if (mode == 5)
+            read_5FDADE(fd, head, 0xe48);
+        rge_read_4BE980(fd, ver, 8);
+        rge_read_4BE980(fd, &g_6611fc, 4);
+        if (strcmp(ver, "VER 9.3")) {
+            close_4BE860(fd);
+        } else {
+            LoadGame_0e0(fd, mode == 5);
+            close_4BE860(fd);
+            time_5FD3A5(&t);
+            memcpy(tm, localtime_5FD245(&t), sizeof(tm));
+            do {
+                autosave_n_184++;
+                sprintf_5FCE14(autosave_120, "Auto-save %2d-%2d-%2d %d.gam", tm[4], tm[3], tm[5],
+                               autosave_n_184);
+                sprintf_5FCE14(next, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, autosave_120);
+            } while (findfirst_5FEB15(next, found) > -1);
+            timeout_188 = 0;
+            if (mode == 3) {
+                game_0c->comm_1610->M_423AC0();
+                int r = game_0c->comm_1610->M_424240(path);
+                if (r != 1) {
+                    if (r == 5) {
+                        PostMessageA(g_664528, 0x400, 0x17ca, 0);
+                        game_0c->comm_1610->M_4242F0();
+                        return 0;
+                    }
+                    game_0c->comm_1610->M_4242F0();
+                    return 0;
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#pragma function(memset, strcmp)
+#endif
+
 // 0x5E5160 — set the game speed (+0x24, stored as raw dword).
 MATCH_FUNC(0x5E5160)
 void C_vt62D238::SetSpeed_5E5160(int v)
@@ -1732,7 +1818,7 @@ MATCH_FUNC(0x5E6850)
 void C_vt62D238::Timeout_5E6850()
 {
     g_6645c4->Hook_41F730(1, 0);
-    Save_0f0(pad_120, 0, 0);
+    Save_0f0(autosave_120, 0, 0);
     timeout_188 = 300000;
     g_6645c4->Hook_41F730(0, 0);
 }
@@ -2004,6 +2090,108 @@ void C_vt62D238::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* 
     if (type == 0)
         players_4c[id] = (T5E5CF0Player*)new TWorldPlayerNew(this, entries_54[(unsigned char)civ], id,
                                                             name, civ, 1);
+}
+
+// 0x5E88C0 — slot +0x94: restore the player part of a v1.06 saved game:
+// skip a block, read +0x80, slots +0x110 / +0x78, build the setup's player
+// map, reset the players (0x4AE920), let each player read its two blocks
+// (slots +0x64 / +0x6C, gaia stands in for unmapped ones) and its objects
+// (slot +0x5C under the fixed id), then reassign the AI files (slot +0x2C).
+extern void __cdecl sub_4BE920(int fd, void* p, int n);           // raw read
+extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
+extern "C" void* __cdecl sub_5F8F80(int size);                   // malloc
+#include "ui/S4CGetBulk.hpp"
+// WIP: frame and flow match; left: the gaia fallback of the first player loop
+// rotates scratch registers (ours edx/eax, original ecx/edx), and VC6 puts the AI
+// loop's i = 0 before the count test (original after). 0x5E8C20 / 0x5E8F80 /
+// 0x5E92E0 (slots +0x98..+0xA0) are byte-identical except the version float
+// (1.07 / 1.08 / 1.11): write them from this once it matches.
+WIP_FUNC(0x5E88C0)
+void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
+{
+    int skip;
+    int a;
+    int b;
+    int c;
+    int id;
+    int f20;
+    char f24;
+    short f28;
+    int objs;
+    int map[9];
+    int i;
+    g_7726b8 = 0;
+    sub_4BE920(fd, &skip, 4);
+    if (skip > 0) {
+        void* buf = sub_5F8F80(skip);
+        if (buf == 0) {
+            sub_4BE860(fd);
+            return;
+        }
+        sub_4BE920(fd, buf, skip);
+        sub_5F90B0(buf);
+    }
+    int v80;
+    sub_4BE980(fd, &v80, 4);
+    Init6C_110(fd, this);
+    Load_078(fd);
+    short n = player_count_48;
+    for (i = 0; i < n; i++)
+        for (i = 0; i < 9; i++)
+            map[i] = -1;
+    for (i = 0; i < player_count_48; i++)
+        map[((int*)((char*)setup + 0x270))[i]] = i;
+    for (i = 0; i < player_count_48; i++)
+        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+    int count;
+    sub_4BE980(fd, &count, 4);
+    for (i = 1; i < count; i++) {
+        T5E5CF0Player* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
+            ;
+        else
+            p = (T5E5CF0Player*)players_4c[0];
+        p->LoadA_064(fd, map, 1.06f);
+    }
+    field_80 = v80;
+    for (int k = 0; k < count; k++) {
+        sub_4BE980(fd, &objs, 4);
+        for (int j = 0; j < objs; j++) {
+            sub_4BE980(fd, &a, 4);
+            sub_4BE980(fd, &b, 4);
+            sub_4BE980(fd, &c, 4);
+            sub_4BE980(fd, &id, 4);
+            sub_4BE980(fd, &f28, 2);
+            sub_4BE980(fd, &f24, 1);
+            sub_4BE980(fd, &f20, 4);
+            if (map[k] >= 0 && players_4c[map[k]] != 0) {
+                fixed_id_88 = id;
+                fixed_8c = 1;
+                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                fixed_8c = 0;
+            }
+        }
+    }
+    sub_4BE980(fd, &count, 4);
+    for (i = 1; i < count; i++) {
+        T5E5CF0Player* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
+            p->LoadB_06c(fd, map, 1.06f);
+        else
+            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, 1.06f);
+    }
+    sub_4BE860(fd);
+    for (int q = 0; q + 1 < player_count_48; q++) {
+        int j = q + 1;
+        if (j >= count)
+            break;
+        if (players_4c[j] && map[j] > -1)
+            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+                ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
+                ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
+                ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
+                ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
+    }
 }
 
 // 0x5EA1F0 — pick the player whose byte +0xA0 equals id: the first one when

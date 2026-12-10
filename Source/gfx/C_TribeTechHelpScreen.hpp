@@ -9,6 +9,7 @@
 
 #include "Function.hpp"
 #include "sim/C_cluster_5942E0.hpp"
+#include "ui/C_vt622060.hpp"
 
 struct TTechNodeB;
 
@@ -137,9 +138,9 @@ struct TTechPlayer {
     unsigned char civ_155;        // +0x155
 };
 
-class C_TribeTechHelpScreen {
+class C_TribeTechHelpScreen : public C_vt622060 {
 public:
-    char pad_000[0x7f8];
+    char pad_484[0x7f8 - 0x484];
     int colCount_7f8;             // +0x7F8
     TTechCol* cols_7fc;           // +0x7FC
     int rowCount_800;             // +0x800
@@ -167,13 +168,29 @@ public:
     int fdd4;                     // +0xDD4
     char pad_dd8[0xddc - 0xdd8];
     int fddc;                     // +0xDDC
-    char pad_de0[0xe00 - 0xde0];
+    int fde0;                     // +0xDE0 close-program dialog up
+    int fde4;                     // +0xDE4 scroll key held
+    unsigned long fde8;           // +0xDE8 last scroll time
+    char pad_dec[0xdf8 - 0xdec];
+    float fdf8;                   // +0xDF8 scroll speed
+    float fdfc;                   // +0xDFC scroll time unit
     int fe00;                     // +0xE00
     int fe04;                     // +0xE04
-    char pad_e08[0xe10 - 0xe08];
+    int fe08;                     // +0xE08 scroll direction (1 left, 2 right)
+    char pad_e0c[0xe10 - 0xe0c];
     float fe10;                   // +0xE10
     float fe14;                   // +0xE14
-    char pad_e18[0xe48 - 0xe18];
+    int fe18;                     // +0xE18 hovered item
+    int fe1c;                     // +0xE1C
+    int fe20;                     // +0xE20 hover popup armed
+    unsigned long fe24;           // +0xE24 hover start time
+    int fe28;                     // +0xE28
+    char pad_e2c[0xe34 - 0xe2c];
+    int fe34;                     // +0xE34
+    int fe38;                     // +0xE38
+    char pad_e3c[0xe40 - 0xe3c];
+    int fe40;                     // +0xE40
+    int fe44;                     // +0xE44
     int fe48;                     // +0xE48
     int fe4c;                     // +0xE4C
     int fe50;                     // +0xE50
@@ -190,11 +207,24 @@ public:
     int f1c3c;                    // +0x1C3C player age (-1 if not this civ)
     char pad_1c40[0x1c78 - 0x1c40];
     TTechTextPanel* text_1c78;    // +0x1C78
-    char pad_1c7c[0x1cd4 - 0x1c7c];
+    C_vt621F6C* popup_1c7c;       // +0x1C7C hover popup panel
+    char pad_1c80[0x1cd4 - 0x1c80];
     TTechCivList* civs_1cd4;      // +0x1CD4
 
     int M_4B9B60(int a1, int a2, int a3, int a4);   // panel_ez forwarder
     int M_4A2140(int id, char* buf, int len);       // string lookup
+    int User_45B540(unsigned msg, int a2);            // 0x45B540 slot +0x64
+    int Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4);   // 0x45B5A0 slot +0x48
+    int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
+    int Idle_451A60();            // 0x451A60
+    int Scroll_451BA0();          // 0x451BA0 arrow-key scrolling
+    void M_459400();
+    void M_45A1D0();
+    int Mouse_451860(int a1, int x, int y, int a4, int a5);   // 0x451860
+    int Move_4518E0(int x, int y, int a3, int a4);            // 0x4518E0
+    int Key_451970(int key, int a2, int alt, int ctrl, int shift);   // 0x451970
+    int M_4596A0(int x, int y);
+    int M_4598F0(int x, int y);
     int M_451DE0();
     int M_459E20(int a1);
     int M_451DC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -225,6 +255,10 @@ public:
     int M_456A70(int v);
     int M_456AC0(int v);
     int M_456B10(int* a1);
+    int M_457460(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
+                 int* colRec, S595470Rec* rec);   // 0x457460
+    int M_4575E0(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
+                 int* colRec, S595420* rec);      // 0x4575E0
     int M_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595420* a10);
     C_TribeTechHelpScreen* D_451180(int flags);   // 0x451180 scalar deleting dtor (slot 0)

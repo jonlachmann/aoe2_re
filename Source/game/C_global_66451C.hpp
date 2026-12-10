@@ -154,7 +154,9 @@ public:
     int a_13e4[10];               // +0x13E4, cleared per slot by 0x42AE00
     int a_140c[10];               // +0x140C
     int a_1434[10];               // +0x1434
-    char pad_145c[0x14b0 - 0x145c];
+    char pad_145c[0x1484 - 0x145c];
+    unsigned long time_1484[10];  // +0x1484 per-player shared-data send time (0x428C20)
+    int pad_14ac;
     int a_14b0[10];               // +0x14B0
     char pad_14d8[0x1528 - 0x14d8];
     int field_1528;               // +0x1528 (0x4254F0)
@@ -223,7 +225,8 @@ public:
     char pad_1e08[0x1e30 - 0x1e08];
     unsigned char field_1e30;     // +0x1E30
     unsigned char field_1e31;     // +0x1E31
-    char pad_1e32[0x1e38 - 0x1e32];
+    char pad_1e32[0x1e34 - 0x1e32];
+    unsigned long time_1e34;      // +0x1E34 last shared-data send (0x428C20)
     int field_1e38;               // +0x1E38 (3 = state checked by 0x42D5B0)
     char pad_1e3c[0x1e44 - 0x1e3c];
     int array_1e44[10];           // +0x1E44
@@ -231,7 +234,13 @@ public:
     unsigned char field_1e70;     // +0x1E70 command turn offset (0x426620)
     char pad_1e71[0x1e74 - 0x1e71];
     int array_1e74[10];           // +0x1E74 (0x42F130)
-    char pad_1e9c[0x1fb4 - 0x1e9c];
+    int civ_1e9c[10];             // +0x1E9C player settings 2..8 (0x42F540, 0x42F3E0)
+    unsigned int slot_1ec4[10];   // +0x1EC4
+    int ready_1eec[10];           // +0x1EEC
+    int color_1f14[10];           // +0x1F14
+    int team_1f3c[10];            // +0x1F3C
+    int array_1f64[10];           // +0x1F64
+    int array_1f8c[10];           // +0x1F8C
     int array_1fb4[10];           // +0x1FB4 player-data state 0..6 (0x42F130)
     unsigned char flags_1fdc[0x10]; // +0x1FDC per-slot byte, cleared by 0x429770 (settings block +0x1AC)
     int field_1fec;               // +0x1FEC (0x432470)
@@ -239,7 +248,7 @@ public:
     unsigned short word_2004;     // +0x2004 last player slot (0x430F40)
     unsigned short word_2006;     // +0x2006 first player slot (0x430F40)
     int field_2008;               // +0x2008
-    char pad_200C[0x2010 - 0x200C];
+    int field_200c;               // +0x200C (set by 0x42EE70)
     int field_2010;               // +0x2010 host options size (0x42FAE0)
     int array_2014[10];           // +0x2014 per-player id; [1] read by 0x4323F0
     unsigned int array_203c[10];  // +0x203C per-player state (0x425570)
@@ -309,9 +318,10 @@ public:
     void M_427600(unsigned long size, char* buf, int from, int to, int a5); // 0x427600 dispatch a message
     void M_429A50(unsigned long size, char* buf, int a3, int to); // 0x429A50 system message
     int M_427490(int player);     // 0x427490
-    void M_42AC10();              // 0x42AC10
+    int M_42AC10();               // 0x42AC10 deliver stored guaranteed blocks in order
     void M_42A6A0(char* text);    // 0x42A6A0 chat/status message
     void M_42B3F0();              // 0x42B3F0
+    int M_42B7B0(unsigned int ser, int player); // 0x42B7B0 resend a requested serial
     int M_427550(int a1, char* a2, int a3, int a4, int a5, int a6); // 0x427550 FastTX
     long M_427510(int from, int to, unsigned long flags, void* data, unsigned long size); // 0x427510 raw Send
     void M_428AA0(int player, int turn); // 0x428AA0 set +0x13BC stop turn
@@ -355,7 +365,7 @@ public:
     void M_431960();              // 0x431960 file transfer tick
     int M_42F8E0();               // 0x42F8E0 release the DirectPlay object
     long M_42FA40();              // 0x42FA40 destroy our player
-    void M_428C20(int a1, int a2);// 0x428C20
+    long M_428C20(int force, unsigned char flag); // 0x428C20 send the shared data (settings + options)
     void M_42AE00();              // 0x42AE00
     void M_42AE50();              // 0x42AE50
     int Count_42AF40();           // 0x42AF40
@@ -378,6 +388,7 @@ public:
     int M_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
     int M_42DB70(int player);     // 0x42DB70
     int M_42DBB0();               // 0x42DBB0
+    int M_42DBC0();               // 0x42DBC0 start from a lobby launch
     void M_42E2F0(char* name);    // 0x42E2F0 own name
     void SetName_42E360(int id, char* name); // 0x42E360
     void M_42E3D0(int v);         // 0x42E3D0
@@ -400,12 +411,16 @@ public:
     int M_42D690(unsigned int i); // 0x42D690
     void M_42DE50();              // 0x42DE50 initialize the player list
     void M_42E2C0(char* name);    // 0x42E2C0
+    int M_42ECB0(struct TCommGuid* inst); // 0x42ECB0 join a session
     void M_42EC50(int host, int a2); // 0x42EC50
-    void M_42E3E0(int a1);        // 0x42E3E0 host a session
+    void M_42EE70();              // 0x42EE70 start the game session (serials, acks)
+    void M_42E920();              // 0x42E920
+    long M_42E3E0(int addr);      // 0x42E3E0 connect DirectPlay through the lobby address addr (char*)
     long M_42E650();              // 0x42E650 create DirectPlay
     int M_42EB70();               // 0x42EB70 create own player
     int M_42E1E0(char* name, char* given); // 0x42E1E0 session name
     int M_430890(int* out);       // 0x430890 first free +0x3860 record
+    int M_4308E0(struct Msg4309C0* m); // 0x4308E0 queue a block into the window
     void M_430AF0(char* name);    // 0x430AF0
     void M_432430();              // 0x432430
     void Trace_427080(int ser, int from, int exec_turn, unsigned char cmd,
@@ -417,7 +432,7 @@ public:
     void M_430A70();              // 0x430A70
     void M_42DEC0(unsigned int a1, int a2, int a3, int a4); // 0x42DEC0
     void M_42F130(int a1, int a2);// 0x42F130
-    void M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0
+    int M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0 set my readiness
     int Get_42FBC0();
     void Init_42FD20();
     void Init_42FD60();
@@ -457,7 +472,9 @@ public:
     int M_4332E0(void* msg, int to); // 0x4332E0 send a game message (to -1 = all)
     void M_433520(int i, int v);  // 0x433520 PlayerOptions.SavedPos
     void M_426F50(char* buf, char* name, int a3); // 0x426F50
+    int M_42FDB0(int a1, char* msg, int from, int a4); // 0x42FDB0 file-transfer message dispatch
     void M_430060(void* msg, int from); // 0x430060 file-transfer data packet
+    void M_430B20(char* msg, int from); // 0x430B20 file-transfer announce
     void M_430170(int force);     // 0x430170 send the receive-window ACK
     void M_4302F0(void* msg);     // 0x4302F0 write a received block
     int M_4308E0(void* msg);      // 0x4308E0 queue a block in the receive window
@@ -469,6 +486,8 @@ public:
     void M_431CE0();              // 0x431CE0 time out unrouted players
     long M_431D60(char* msg);     // 0x431D60 send message 0x38
     void M_431DA0(int a1, int a2, int player); // 0x431DA0 close game screens
+    void M_431F50(char* name, int checksum);   // 0x431F50 save the multiplayer game
+    void M_42A9F0();              // 0x42A9F0 send the 0x51/0x44 turn messages
     int M_432070(int player);     // 0x432070
     void M_432110(char* name);    // 0x432110
     void M_4321B0();              // 0x4321B0 save the multiplayer game

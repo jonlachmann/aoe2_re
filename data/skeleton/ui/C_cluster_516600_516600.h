@@ -6,8 +6,8 @@
 
 class C_cluster_516600 {
 public:
-    void method_000();  // sub_516600 [lifted]
-    void method_001();  // sub_516920 [lifted]
+    void method_000();  // sub_516600 [matched] — Source/ui/C_scr_sed.cpp
+    void method_001();  // sub_516920 [matched] — Source/ui/C_scr_sed.cpp
     void method_002();  // sub_516DB0 [matched] — Source/ui/C_scr_sed.cpp
     void method_003();  // sub_516E20 [matched] — Source/ui/C_scr_sed.cpp
 };

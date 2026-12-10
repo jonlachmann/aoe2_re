@@ -191,7 +191,9 @@ public:
     M6213Tile* tiles_04;        // +0x04 tile block (rows point into it)
     int width;                  // +0x08
     int height;                 // +0x0C
-    char pad_10[0x8c - 0x10];
+    char pad_10[0x18 - 0x10];
+    short off_18[19][3];        // +0x18 per-direction offset triples (0x4813D0, set by the ctor)
+    char pad_8a[0x8c - 0x8a];
     union {
         struct {
             M6213TerrRec trec[32];  // +0x8C terrain records
@@ -240,6 +242,16 @@ public:
     T51E7F0Entry* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
 
     C_vt6213C0* Load_47B730(int fd, int* remap, char loadTiles);
+    void SetOff_4813D0(unsigned char i, short a, short b, short c);
+    bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
+    bool Elev_47ECA0(int x, int y, int w, int v);    // slot +0x14
+    void SaveBlock_4802A0(int fd);
+    void SaveTiles_47D7E0(int fd);
+    void LoadTiles_47D8B0(int fd, int unused);
+    void RandomMap_47FC30(int w, int h, int a3, int a4);
+    void RandomMap_47FD50(void* world, int w, int h, int a4, int a5);
+    bool ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v);  // slot +0x18
+    void Project_47D410(float x, float y, int* sx, int* sy, int a5);
     void Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v);
     bool Place_47CB80(int x0, int y0, int x1, int y1);
     bool Place_47C990(int x, int y, int x0, int y0, int x1, int y1);

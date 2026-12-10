@@ -75,6 +75,7 @@ public:
     char Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area);
     char Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char skip);
     int Box_526060(int* x0, int* y0, int* x1, int* y1, int frame);
+    int Box_526160(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2);
     int Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy);
     unsigned char MinType_526430();
     char Hit_526470(short x, short y, int frame, int a4);

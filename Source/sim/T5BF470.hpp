@@ -36,8 +36,10 @@ public:
     void M_5BF470(int n);
     T5BF470* Init_5BEF30(S5BFCC0* owner);   // 0x5BEF30 (body: S5BEF30 view)
     void M_5BF270();                         // 0x5BF270 teardown
+    void* AddCond_5BF570(int a1);            // 0x5BF570 append a new condition
     int Get_5BF6B0(int index);               // condition by index
     int Get_5BF820();                        // +0x30 (code-folded)
+    void* AddEff_5BF830(int a1);             // 0x5BF830 append a new effect
     int Get_5BF970(int index);               // effect by index
     int Get_5BFA50();                        // +0x2C (code-folded)
     void M_5BFAF0(int a1);                   // assign the +0x14 name
@@ -58,6 +60,13 @@ public:
     char Check_5BFC40();                     // all conditions/effects valid
     void Save_5BF300(int fd);                // 0x5BF300
     int Get_47D9F0();                        // 0x47D9F0 +0x08 time
+};
+
+// 0x5BEF80 — the trigger's load constructor (new'd by the trigger system's
+// load 0x5BFD10); address-named ctor class over the same layout.
+class Trig_5BEF80 : public T5BF470 {
+public:
+    Trig_5BEF80(int fd, S5BFCC0* owner);    // 0x5BEF80
 };
 
 // Views kept under their original names because other TUs (or the native

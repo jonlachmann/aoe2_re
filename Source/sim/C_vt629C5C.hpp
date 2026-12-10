@@ -103,7 +103,13 @@ public:
     int M_40CCC0(int p, int kind);
     void Nop_408050(int p, int v);   // COMDAT-folded empty `ret 8`
 };
-class T629C5CRetask { public: char Can_59EF50(C_vt629C5C_Obj* o); char Retask_59F000(int id, int res); };
+class T629C5CRetask {
+public:
+    char pad_00[0x8c];
+    GPTR(C_vt629C5C_Clock) objects_8c; // +0x8C
+    char Can_59EF50(C_vt629C5C_Obj* o);
+    char Retask_59F000(int id, int res);
+};
 // A site record returned by 0x568DA0 (id, tile x/y/z bytes at +8..+A).
 struct T629C5CSite {
     int id_0;                     // +0x0
@@ -132,6 +138,8 @@ public:
     void Fail_565100(int type, int x, int y, int a);
     void M_565B70(int v);
     void Check_567C90();
+    T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
+    int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
 };
 void* __cdecl sub_5F8F60(int);
 extern void __cdecl sub_5F90B0(void* p);
@@ -254,7 +262,7 @@ public:
 };
 
 // A unit's +0x6C action (C_vt61D5A8 accessors).
-class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); };
+class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); int M_417220(int id); };
 // Get_410F20's result seen as a unit (vtable calls; 0x581510/0x580950).
 class T629C5CUnit : public C_vt61CE24 {
 public:
@@ -391,9 +399,18 @@ public:
     int PickNear_57B420(int mode, int* pt, int flag);
     int Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned int t);
     int Nearest_57B7B0(int* pt);
-    void Mark_57D2A0(int id, int flag);
+    int Mark_57D2A0(int id, int flag);
     void Mark_57D3D0(int id, float x, float y);
     int Send_57D520(int id, float x, float y, int flag);
+    int Collect_57A910(int v, int cmp, int reset, int chk);
+    int Collect_57ABE0(int v, int cmp, int chk);
+    int Pick_57B190(int mode);
+    int Hit_57BF70(int id, int flag);
+    int Order_57C830(int id, T629C5CUnit* t);
+    int Order_57CB10(int id, T629C5CUnit* t);
+    int Assign_57D730(int id, int b, float x, float y);
+    int Order_57DAC0(int id, int target);
+    int Order_57DBE0(int id, float x, float y);
     void Add_575660(T629C5CUnit* u);
     void Drop_575C20(int id);
     void Prune_579070();
@@ -418,6 +435,7 @@ public:
     int SumGroupUnits_580140(int type);
     T629C5CGroup* Find_57FDA0(int a, int type, int b, int c);
     T629C5CGroup* Near_57FE10(int type, int owner, int maxd, int* pt, int side);
+    T629C5CGroup* Nearest_57FF60(int type, int maxd, int* pt);
     int M_5801A0();
     int Gather_580240(T629C5CGroup* g);
     void Paint_580290(class C_vt620BF8* map);

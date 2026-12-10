@@ -7,6 +7,38 @@ extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 extern float g_6611fc;
 
+// 0x497DA0 — text construction: vtable, then from the open file: name
+// block +0x04, +0x2A, +0x2C, the +0x20 count (calloc'd float array +0x24),
+// the "%hd %f" index/value pairs, and the +0x28 byte.
+extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x497DA0)
+C_vt621E20* C_vt621E20::Read_497DA0(void* f)
+{
+    *(int*)this = 0x621e20;
+    field_29 = 0;
+    sub_5FE1FC(f, "%s %hd %hd %hd", field_4, &field_2a, &field_2c, &field_20);
+    if (field_20 > 0)
+        field_24 = (int*)sub_5F8FF0(field_20, 4);
+    else
+        field_24 = 0;
+    short cnt;
+    sub_5FE1FC(f, "%hd", &cnt);
+    for (short i = 0; i < cnt; i++) {
+        short idx;
+        float v;
+        sub_5FE1FC(f, "%hd %f", &idx, &v);
+        ((float*)field_24)[idx] = v;
+    }
+    short b;
+    sub_5FE1FC(f, "%hd", &b);
+    field_28 = (char)b;
+    count_18 = 0;
+    objs_1c = 0;
+    return this;
+}
+#endif
+
 // Object view for the slot-0 deleting destructor.
 class S497F40Obj {
 public:

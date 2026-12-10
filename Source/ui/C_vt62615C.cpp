@@ -5,6 +5,130 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 
+// 0x504EB0 — ctor (vtable 0x62615C, "Save Game Screen"-style picker): screen
+// base 0x4B9B30, background "scr2"/0xC384; title (save game / scenario),
+// name edit box (default 0x5B42E0's name), file list + scroll bar, save /
+// delete / cancel buttons, fill the list, tab ring; mode 2 starts the save.
+// WIP: one scheduling diff: the original loads `kind` (ecx) right after the
+// EH state store, before the seven zero stores; ours loads it after them.
+// Tried body vs mem-init stores, +0xA14 in the mem-init list.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include <string.h>
+#include "ui/C_pnl_btn.hpp"
+class B504EB0 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
+public:
+    virtual void vslot_00(int a1);
+    B504EB0(char* name);          // 0x4B9B30
+    ~B504EB0();                   // 0x4B9B50
+    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    void SetupShadowArea_4A2D50(int force);
+    void SetF8_4A3410(int a, int b);
+    int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);
+    int M_4A4CE0(void* parent, void* out, char* text, int len, int a5, int x, int y,
+                 int w, int h, int font, int a11, int a12, int a13);
+    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int M_4A55F0(void* out, C_pnl_lst* list, int a3);
+    int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+                 int a9, int a10, int a11);
+    void SetCurrChild_4A1DD0(void* child);
+    void M_4A1FF0(void** list, short n);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x7e4 - 0xe0];
+};
+class T504EB0Ctl { public: void SetE8_4A21B0(int id, int a); void Set_4B3160(char* t); };
+class C_vt62615C_504EB0 : public B504EB0 {
+public:
+    virtual void vslot_00(int a1);
+    C_vt62615C_504EB0(int kind, char* name, int a3, int mode);
+    T504EB0Ctl* field_7e4;        // +0x7E4
+    T504EB0Ctl* field_7e8;        // +0x7E8 name edit box
+    C_pnl_lst* list_7ec;          // +0x7EC
+    T504EB0Ctl* field_7f0;        // +0x7F0
+    C_pnl_btn* field_7f4;         // +0x7F4
+    C_pnl_btn* field_7f8;         // +0x7F8
+    C_pnl_btn* field_7fc;         // +0x7FC
+    char name_800[0xa08 - 0x800]; // +0x800
+    int field_a08;                // +0xA08
+    int field_a0c;                // +0xA0C
+    int field_a10;                // +0xA10
+    int field_a14;                // +0xA14
+    void Fill_5053C0();
+    void M_505380(char* buf);
+    int Notify_5054C0(void* who, int code, int a3, int a4);
+};
+WIP_FUNC(0x504EB0)
+C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
+    : B504EB0("Save Game Screen"), field_7e4(0), field_7e8(0), list_7ec(0), field_7f0(0),
+      field_7f4(0), field_7f8(0), field_7fc(0), field_a08(kind), field_a0c(a3), field_a10(mode)
+{
+    void* tab[5];
+    char buf[500];
+    field_a14 = mode == 2;
+    if (!name && !kind)
+        name = g_6645c4->Get_5B42E0();
+    int dd = g_6645c4->field_6c;
+    if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
+        field_dc = 1;
+        return;
+    }
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    SetupShadowArea_4A2D50(0);
+    SetF8_4A3410(0x320, 0x258);
+    if (!M_4A4570(this, &field_7e4, (field_a08 != 0) + 0x24c3, 0x64, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
+        return;
+    if (!M_4A4CE0(this, &field_7e8, name,
+                  0xf6 - strlen(g_6645c4->text_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->text_210),
+                  5, 0x68, 0x46, 0x258, 0x17, 0xb, 1, field_a08 != 0, 1))
+        return;
+    field_7e8->SetE8_4A21B0(0x7670, -1);
+    if (field_a10) {
+        M_505380(buf);
+        field_7e8->Set_4B3160(buf);
+    }
+    if (!M_4A5230(this, &list_7ec, 0x68, 0x6b, 0x258, 0x1a4, 0xb))
+        return;
+    if (!M_4A55F0(&field_7f0, list_7ec, 0x14))
+        return;
+    field_7f0->SetE8_4A21B0(0x7671, -1);
+    if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x6c, 0x21a, 0x8c, 0x2c, 0, 0, 0))
+        return;
+    if (!M_4A3D40(this, &field_7fc, 0x24c9, 0, 0x14a, 0x21a, 0x8c, 0x2c, 0, 0, 0))
+        return;
+    if (!M_4A3D40(this, &field_7f8, 0xfa2, 0, 0x231, 0x21a, 0x8c, 0x2c, 0, 0, 0))
+        return;
+    ((T504EB0Ctl*)field_7f4)->SetE8_4A21B0(0x7531, -1);
+    ((T504EB0Ctl*)field_7f8)->SetE8_4A21B0(0x7532, -1);
+    C_pnl_btn* b = field_7f8;
+    b->field_2a8 = 0x1b;
+    b->field_2ac = 0;
+    b->field_2b0 = 0;
+    b->field_2b4 = 0;
+    b = field_7fc;
+    b->field_2ac = 0;
+    b->field_2b0 = 0;
+    b->field_2b4 = 0;
+    b->field_2a8 = 0x2e;
+    Fill_5053C0();
+    if (*(char*)list_7ec->M_4BCE80() == 0)
+        field_7fc->M_4AF980(1);
+    SetCurrChild_4A1DD0(field_7e8);
+    tab[0] = field_7e8;
+    tab[1] = list_7ec;
+    tab[2] = field_7f4;
+    tab[3] = field_7fc;
+    tab[4] = field_7f8;
+    M_4A1FF0(tab, 5);
+    if (field_a14)
+        Notify_5054C0(field_7f4, 1, 0, 0);
+}
+#endif
+
 class Td5052c0 {
 public:
     void Other_5052c0();
@@ -53,5 +177,95 @@ C_vt62615C_5052C0::~C_vt62615C_5052C0()
     Destroy_4A2120(&f_7f4);
     Destroy_4A2120(&f_7f8);
     Destroy_4A2120(&f_7fc);
+}
+#endif
+
+// 0x5053C0 — fill the list with the saved game ("<dir>*.gam") or, with
+// +0xA08 set, scenario ("<dir>*.scn") names without the extension.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include <string.h>
+typedef int (__cdecl *Sprintf2_5053C0)(char* dst, const char* fmt, char* a);
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+struct T5053C0Find {
+    unsigned attrib;
+    long time_create, time_access, time_write;
+    unsigned long size;
+    char name[260];
+};
+extern "C" long __cdecl sub_5FEB15(const char* spec, T5053C0Find* fd);   // _findfirst
+extern "C" int __cdecl sub_5FEBDF(long h, T5053C0Find* fd);              // _findnext
+extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
+MATCH_FUNC(0x5053C0)
+void C_vt62615C::Fill_5053C0()
+{
+    long h;
+    char buf[260];
+    T5053C0Find fd;
+    list_7ec->M_4BD5E0();
+    list_7ec->field_174 = 1;
+    if (!field_a08) {
+        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.gam", (char*)g_6645c4->field_24 + 0xb3a);
+        h = sub_5FEB15(buf, &fd);
+    } else {
+        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.scn", (char*)g_6645c4->field_24 + 0xd44);
+        h = sub_5FEB15(buf, &fd);
+    }
+    if (h != -1)
+    {
+        do
+        {
+            int len = strlen(fd.name) - 4;
+            sub_5FCB40(buf, fd.name, len);
+            buf[len] = 0;
+            list_7ec->Other_4BCF90((int)buf, 0, 0);
+        } while (sub_5FEBDF(h, &fd) != -1);
+    }
+}
+#endif
+
+// 0x505AE0 — save the scenario under +0x800 (message box when the world's
+// save slot +0xFC fails), then continue by +0xA0C: 1 reopen the editor,
+// 2 the "Scenario Editor Open" screen, 3 load the game, else back to the
+// editor; finally drop the status and save screens.
+#ifndef MATCHED_NATIVE
+#include "ui/C_cluster_49F630.hpp"   // g_66EA48
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/S4CGetBulk.hpp"
+class T505AE0Scr {                // local view kept: real ctor (0x51BB40) for the new-expression EH state
+public:
+    T505AE0Scr();                 // 0x51BB40 (C_vt626614)
+    char pad_00[0x800];
+};
+MATCH_FUNC(0x505AE0)
+void C_vt62615C::SaveScenario_505AE0()
+{
+    g_6645c4->M_5B44D0(0x450, 0, -1, 0);
+    C_vt62D238* w = g_6645c4->field_41c;
+    ((S4CGetBulk*)w->obj_6c)->M_4CE380(name_800);
+    if (!g_6645c4->field_41c->Save_0fc(name_800)) {
+        M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+        return;
+    }
+    char* ed = (char*)g_66EA48.M_49F630("Scenario Editor Screen");
+    if (ed)
+        ed[0x900] = 0;
+    int mode = field_a0c;
+    if (mode == 1) {
+        if (!g_6645c4->M_5B50D0(1)) {
+            g_6645c4->M_41F5F0();
+            return;
+        }
+        g_66EA48.M_49F960("Scenario Editor Screen");
+    } else if (mode == 2) {
+        new T505AE0Scr;
+        g_66EA48.M_49F770("Scenario Editor Open", 0);
+    } else if (mode == 3) {
+        g_6645c4->M_5BA080(0, 0);
+    } else {
+        g_66EA48.M_49F770("Scenario Editor Screen", 0);
+    }
+    g_66EA48.M_49F960("Status Screen");
+    g_66EA48.M_49F960("Save Game Screen");
 }
 #endif

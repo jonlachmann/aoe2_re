@@ -40,6 +40,18 @@ struct G4396F0 {
     unsigned char d4[8];          // +0x08
 };
 
+// 0xA0-byte player record of the saved-game header, indexed by player number
+// (record 0 at header +0x5C4 is never read; 0x4F3560, 0x4F4300, 0x4F4500).
+struct R439840Player {
+    int used_00;                  // +0x00 slot used
+    int type_04;                  // +0x04 player type (1..4)
+    char pad_08[0x10 - 0x08];
+    char name_10[0x84];           // +0x10
+    int colour_94;                // +0x94
+    int civ_98;                   // +0x98
+    int team_9c;                  // +0x9C
+};
+
 // 0xE48-byte saved-game file header (read 0x439840, written 0x439620).
 struct R439840Hdr {
     G4396F0 guid_0;               // +0x000 game GUID
@@ -48,7 +60,31 @@ struct R439840Hdr {
     int field_18;                 // +0x018 valid flag (0x439780)
     char name_1c[0x58c - 0x1c];   // +0x01C file name
     int field_58c;                // +0x58C
-    char pad_590[0xe48 - 0x590];
+    int field_590;                // +0x590 own player number (index into players_5c4)
+    char pad_594[0x5c4 - 0x594];
+    R439840Player players_5c4[9]; // +0x5C4
+    char pad_b64[0xc04 - 0xb64];
+    int field_c04;                // +0xC04 scenario game
+    char text_c08[0xdfc - 0xc08]; // +0xC08 scenario name
+    int field_dfc;                // +0xDFC
+    int field_e00;                // +0xE00
+    int field_e04;                // +0xE04
+    int field_e08;                // +0xE08 (game settings shown by 0x4F3830)
+    int field_e0c;                // +0xE0C
+    int field_e10;                // +0xE10 (7 / 8 pick the +0xE14 target)
+    int field_e14;                // +0xE14
+    int field_e18;                // +0xE18
+    int field_e1c;                // +0xE1C
+    int field_e20;                // +0xE20
+    int field_e24;                // +0xE24
+    int field_e28;                // +0xE28
+    int field_e2c;                // +0xE2C
+    int field_e30;                // +0xE30
+    int field_e34;                // +0xE34
+    int field_e38;                // +0xE38
+    float field_e3c;              // +0xE3C
+    int field_e40;                // +0xE40
+    int field_e44;                // +0xE44
 };
 
 class C_cluster_438F10 {

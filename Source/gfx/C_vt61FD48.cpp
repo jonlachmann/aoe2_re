@@ -87,6 +87,46 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
 }
 #endif
 
+// 0x44EA30 — toggle: with +0x89C clear show the four row columns and put
+// the chat below them (caption 0x266F), else hide them and let the chat use
+// the whole area (caption 0x2670); then a full redraw.
+// WIP: scratch-register rotation only: the hide loop's four vtable loads use
+// edx,eax,edx,eax in the original, eax,edx,eax,edx here (tried block-scope i, a
+// cached row pointer, an inline show helper, swapped if/else).
+WIP_FUNC(0x44EA30)
+void C_vt61FD48::Toggle_44EA30()
+{
+    int i;
+    if (!field_89c) {
+        for (i = 0; i < 8; i++) {
+            if (col_804[i])
+                col_804[i]->slot_05(1);
+            if (col_824[i])
+                col_824[i]->slot_05(1);
+            if (checkA_844[i])
+                checkA_844[i]->slot_05(1);
+            if (checkB_864[i])
+                checkB_864[i]->slot_05(1);
+        }
+        chat_8ac->slot_07(0x26, field_8f4, 0x1f4, field_8f8);
+        toggle_898->M_4AF720(0, 0x266f);
+    } else {
+        for (i = 0; i < 8; i++) {
+            if (col_804[i])
+                col_804[i]->slot_05(0);
+            if (col_824[i])
+                col_824[i]->slot_05(0);
+            if (checkA_844[i])
+                checkA_844[i]->slot_05(0);
+            if (checkB_864[i])
+                checkB_864[i]->slot_05(0);
+        }
+        chat_8ac->slot_07(0x26, field_8f0, 0x1f4, field_8f8 + field_8f4 - field_8f0);
+        toggle_898->M_4AF720(0, 0x2670);
+    }
+    slot_08(2);
+}
+
 // 0x44EB40 — store both check boxes of every used row into the 0x664524
 // player table (0x422D50 / 0x422D90).
 MATCH_FUNC(0x44EB40)
@@ -140,6 +180,27 @@ void C_vt61FD48::Draw_44EBB0()
     slot_11();
 }
 
+// 0x44EC60 — chat line from a player: outside 0x4217B0 mode, drop the
+// oldest of 100 lines, append the player's 0x664524 text and keep the view
+// scrolled to the end when it was there.
+MATCH_FUNC(0x44EC60)
+void C_vt61FD48::AddChat_44EC60(int player)
+{
+    if (g_6645c4->Get9A9_4217B0())
+        return;
+    int n = chat_8ac->M_4BCE40();
+    int atEnd;
+    if (n > 0 && chat_8ac->field_102 == n - 1)
+        atEnd = 1;
+    else
+        atEnd = 0;
+    if (n >= 100)
+        chat_8ac->M_4BD310(0);
+    chat_8ac->M_4BA810(g_664524->M_422CE0(player), 0, 0);
+    if (atEnd)
+        chat_8ac->M_4BBF20(7, 0, 1);
+}
+
 // 0x44ECF0 — mouse handler: a press outside the screen (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44ECF0)
@@ -150,4 +211,38 @@ int C_vt61FD48::M_44ECF0(int a1, int x, int y, int a4, int a5)
         return 1;
     }
     return M_4A3370(a1, x, y, a4, a5);
+}
+
+// 0x44ED50 — send a chat line: a ';' line goes only to allies: save the
+// nine 0x664524 send flags, set each from the current player's ally test
+// (vtable +0x1C), send (0x42A630), restore the flags.
+// local view kept: the player class (0x622368) declares no virtual slots.
+#include "game/C_global_66451C.hpp"
+class T44ED50Player {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual int IsAlly_1C(int player);   // +0x1C (0x4AAEE0)
+};
+MATCH_FUNC(0x44ED50)
+void C_vt61FD48::Send_44ED50(char* text)
+{
+    unsigned char saved[9];
+    int i;
+    if (!text)
+        return;
+    if (*text == ';') {
+        for (i = 0; i < 9; i++)
+            saved[i] = g_664524->M_422D70(i);
+        for (i = 0; i < 9; i++) {
+            int id = g_6645c4->Get_422210(i);
+            if (id > 0)
+                g_664524->M_422D50(i, ((T44ED50Player*)g_6645c4->M_41F840())->IsAlly_1C(id));
+        }
+        g_664520->M_42A630((int)text);
+        for (i = 0; i < 9; i++)
+            g_664524->M_422D50(i, saved[i]);
+        return;
+    }
+    g_664520->M_42A630((int)text);
 }

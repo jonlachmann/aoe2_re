@@ -280,6 +280,53 @@ int C_vt622744::MouseMove_4B1870(int x, int y, int ctrl, int shift)
     return ((C_vt621F6C*)this)->MouseMove_4A1830(x, y, ctrl, shift);
 }
 
+// 0x4B1890 — slot +0x58 key: with the focus flag (+0x78) up/down opens the
+// closed list and Escape closes the open one; otherwise the base key handler
+// 0x4A1500, and an open list that lost the focus copies the selected row into
+// the text panel, closes and notifies the parent (slot +0xC4).
+MATCH_FUNC(0x4B1890)
+int C_vt622744::Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift)
+{
+    if (field_78 && (key == 0x28 || key == 0x26) && field_108 == 1) {
+        M_4B1E60(2);
+        return 1;
+    }
+    if (field_78 && key == 0x1b && field_108 == 2) {
+        M_4B1E60(1);
+        return 1;
+    }
+    int r = Key_4A1500(key, a5, alt, ctrl, shift);
+    if (field_108 == 2 && field_78 == 0) {
+        ((C_pnl_lst*)field_f8)->slot_63(((C_pnl_lst*)field_100)->M_4BD490(), 0);
+        M_4B1E60(1);
+        if (field_40)
+            field_40->slot_49(this, 0, 0, 0);
+    }
+    return r;
+}
+
+// 0x4B1970 — slot +0xC4 child notify: code 2 from the drop button opens the
+// closed list; code 3 (or 2 with id2 == 1) from the list selects row id1,
+// copies its text, closes and notifies the parent. Always ends in 0x4A1BE0.
+MATCH_FUNC(0x4B1970)
+int C_vt622744::Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2)
+{
+    if (who == field_fc) {
+        if (code == 2 && field_108 == 1)
+            M_4B1E60(2);
+    } else if (who == field_100) {
+        if (code == 3 || (code == 2 && id2 == 1)) {
+            field_10c = (short)id1;
+            ((C_pnl_lst*)field_f8)->slot_63(
+                (int)((C_pnl_lst*)field_100)->slot_71(field_10c), 0);
+            M_4B1E60(1);
+            if (field_40)
+                field_40->slot_49(this, 0, 0, 0);
+        }
+    }
+    return Forward_4A1BE0(who, code, id1, id2);
+}
+
 // 0x4B1A20 — slot 3 (resize): run the base 0x4A0630, then re-lay the list
 // part: mode 1 (+0x108) keeps the button column (+0x118) on the right and
 // re-runs 0x4B1E60(0)/(1); mode 2 puts the list below the text row and
@@ -1617,6 +1664,39 @@ void C_pnl_lst::M_4BBF20(int a1, short a2, int a3)
     }
     Other_4BBD30(a3);
     slot_08(1);
+}
+
+// 0x4BBFE0 — slot +0x58 key: Down/Up/PgDn/PgUp scroll through 0x4BBF20(2..5)
+// and are passed to the parent's key slot (+0xBC) when it accepts them
+// (+0x74); Home/End (6/7) only scroll; other keys are not handled.
+MATCH_FUNC(0x4BBFE0)
+int C_pnl_lst::Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift)
+{
+    switch (key) {
+    case 0x28:
+        M_4BBF20(2, 0, 1);
+        break;
+    case 0x26:
+        M_4BBF20(3, 0, 1);
+        break;
+    case 0x22:
+        M_4BBF20(4, 0, 1);
+        break;
+    case 0x21:
+        M_4BBF20(5, 0, 1);
+        break;
+    case 0x24:
+        M_4BBF20(6, 0, 1);
+        return 1;
+    case 0x23:
+        M_4BBF20(7, 0, 1);
+        return 1;
+    default:
+        return 0;
+    }
+    if (field_40 && field_74)
+        field_40->slot_47(key, a5, alt, ctrl, shift);
+    return 1;
 }
 
 // 0x4BBBD0 — store the +0x16C value, derive the +0x188 bevel flag, store the

@@ -6,7 +6,7 @@
 
 class C_cluster_42E3E0 {
 public:
-    void method_000();  // sub_42E3E0 [lifted]
+    void method_000();  // sub_42E3E0 [wip] — Source/game/C_global_66451C.cpp
     void method_001();  // sub_433750 [matched] — Source/game/C_lobby_433550.cpp
     void method_002();  // sub_433780 [matched] — Source/game/C_lobby_433550.cpp
     void method_003();  // sub_433890 [lifted]

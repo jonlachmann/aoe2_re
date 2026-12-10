@@ -9,6 +9,10 @@
 
 #include "Function.hpp"
 
+class C_vt62D238;
+class C_vt61CE24;
+class T5E5CF0Player;
+
 class S5BEItem {
 public:
     char pad_00[4];
@@ -30,7 +34,9 @@ public:
     int field_8;                // +0x08
     char pad_0c[0x1c - 0x0c];
     int field_1c;
-    char pad_20[0x34 - 0x20];
+    char pad_20[0x24 - 0x20];
+    int field_24;               // +0x24 unit type (area collect)
+    char pad_28[0x34 - 0x28];
     int field_34;
     int field_38;
     char gap_3c[4];
@@ -41,7 +47,9 @@ public:
     int field_50;
     int field_54;
     int field_58;
-    char pad_5c[0x68 - 0x5c];
+    int field_5c;               // +0x5C object class (area collect)
+    int field_60;               // +0x60 (area collect)
+    char pad_64[0x68 - 0x64];
     int field_68;
     int field_6c;
     int field_70;
@@ -66,4 +74,6 @@ public:
     bool SetText_5BE9B0(char* s, int v);
     bool SetText2_5BE9F0(char* s, int v);
     void Clear_5BEA30();
+    char Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
+                      T5E5CF0Player** player1, T5E5CF0Player** player2); // 0x5BEC70
 };

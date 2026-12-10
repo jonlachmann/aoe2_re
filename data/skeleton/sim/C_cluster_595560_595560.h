@@ -7,5 +7,5 @@
 class C_cluster_595560 {
 public:
     void method_000();  // sub_595560 [matched] — Source/sim/C_cluster_595560.cpp
-    void method_001();  // sub_595780 [lifted]
+    void method_001();  // sub_595780 [matched] — Source/sim/C_cluster_5942E0.cpp
 };

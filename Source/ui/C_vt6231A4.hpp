@@ -4,9 +4,11 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt6230B0.hpp"
 
-class C_vt6231A4 {
+class C_vt6231A4 : public C_vt6230B0 {
 public:
+    void M_4B9EF0(int a1, int a2, int a3, int a4);   // slot +0x0C (rect layout)
     C_vt6231A4* D_4B9E40(int flags);   // 0x4B9E40 scalar deleting dtor (slot 0)
     void M_4B9E60();
 };

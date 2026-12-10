@@ -52,6 +52,7 @@ public:
     int field_18c;                // +0x18C
 
     int Status_4337C0();
+    unsigned char Connect_433890(void* dp_out); // 0x433890 lobby-launch check / connect
     unsigned char Flag_433E50();
     char Get_433E70(int* a2, int* a3);
     int Presets_434530(int* out);

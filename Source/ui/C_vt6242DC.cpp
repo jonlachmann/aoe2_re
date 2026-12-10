@@ -9,6 +9,143 @@ extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
 extern void __cdecl sub_499BC0(char** dst, char* a, char* b);  // *dst = a + b (new string)
 extern void __cdecl sub_499C40(char** dst, char* s);           // *dst = strdup(s)
 
+// 0x4D3F90 — constructor ("Campaign Editor Screen", vtable 0x6242DC, "scr4"):
+// clear the child pointers, title / caption texts, the campaign drop-down
+// (+0x828) with its name edit box (+0x808, width from the player name), the
+// save / add / remove / move buttons, both scenario lists with scroll bars,
+// cancel / exit, the tab ring, then fill the lists and open the campaign.
+// Written as the ctor of an address-suffixed view over a local screen base.
+#ifndef MATCHED_NATIVE
+extern char g_vt_6242DC;
+class TScr4D3F90 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
+public:
+    TScr4D3F90(char* name);
+    ~TScr4D3F90();
+    int M_4B9B60(int dd, char* name, int id, int a4);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    void SetupShadowArea_4A2D50(int force);
+    void SetF8_4A3410(int a, int b);
+    int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                 int a10, int a11);
+    int M_4A4ED0(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    int M_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,
+                 int a9, int a10, int a11, int a12, int a13);
+    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int M_4A55F0(void* out, void* list, int w);
+    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                 int a10, int a11);
+    char* GetString_4A2180(int id);
+    void M_4A1FF0(C_vt621F6C** list, short n);
+    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x7e4 - 0xe0];
+};
+class C_vt6242DC_4D3F90 : public TScr4D3F90 {
+public:
+    C_vt6242DC_4D3F90();
+    void FillCampaigns_4D4600();
+    void FillScenarios_4D4710();
+    void Open_4D48E0();
+    unsigned char field_7e4;      // +0x7E4 campaign modified
+    char pad_7e5[0x7e8 - 0x7e5];
+    C_vt621F6C* field_7e8;        // +0x7E8 title
+    C_vt621F6C* field_7ec;        // +0x7EC caption
+    C_vt621F6C* field_7f0;        // +0x7F0 caption
+    C_vt621F6C* field_7f4;        // +0x7F4 caption
+    C_pnl_lst* field_7f8;         // +0x7F8 available scenarios list
+    C_pnl_lst* field_7fc;         // +0x7FC campaign scenarios list
+    C_vt621F6C* field_800;        // +0x800 scroll bar
+    C_vt621F6C* field_804;        // +0x804 scroll bar
+    C_vt621F6C* field_808;        // +0x808 campaign name edit box
+    C_vt621F6C* field_80c;        // +0x80C cancel button
+    C_pnl_btn* field_810;         // +0x810 exit button
+    C_vt621F6C* field_814;        // +0x814 save button
+    C_vt621F6C* field_818;        // +0x818 add button
+    C_vt621F6C* field_81c;        // +0x81C remove button
+    C_vt621F6C* field_820;        // +0x820 move-up button
+    C_vt621F6C* field_824;        // +0x824 move-down button
+    C_vt621F6C* field_828;        // +0x828 campaign drop-down
+    void* field_82c;              // +0x82C open campaign
+};
+#include "ui/C_pnl_btn.hpp"
+MATCH_FUNC(0x4D3F90)
+C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
+{
+    C_vt621F6C* list[8];
+    *(void**)this = &g_vt_6242DC;
+    g_6645c4->M_421A50();
+    field_7f0 = 0;
+    field_7f8 = 0;
+    field_7e8 = 0;
+    field_800 = 0;
+    field_7f4 = 0;
+    field_7fc = 0;
+    field_804 = 0;
+    field_7ec = 0;
+    field_808 = 0;
+    field_810 = 0;
+    field_814 = 0;
+    field_80c = 0;
+    field_82c = 0;
+    field_828 = 0;
+    field_818 = 0;
+    field_81c = 0;
+    field_820 = 0;
+    field_824 = 0;
+    int dd = g_6645c4->field_6c;
+    if (!M_4B9B60(dd, "scr4", 0xc386, 1)) {
+        field_dc = 1;
+        return;
+    }
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    SetupShadowArea_4A2D50(0);
+    SetF8_4A3410(0x320, 0x258);
+    M_4A4570(this, &field_7e8, 0x2bc1, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0);
+    M_4A4570(this, &field_7ec, 0x2bc2, 0x64, 0x64, 0x104, 0x14, 4, 0, 0, 0);
+    M_4A4ED0(this, &field_828, 0x17c, 0xc8, 0x64, 0x78, 0x17c, 0x18, 0xb);
+    char* pname = (char*)g_6645c4 + 0x210;
+    int w = 0xf6 - strlen(pname) > 0x50 ? 0x50 : 0xf6 - strlen(pname);
+    M_4A4CE0(field_828, &field_808, GetString_4A2180(0x2bca), w, 5, 0, 0, 0x168, 0x18, 0xb, 1, 1, 1);
+    M_4A3D40(this, &field_814, 0x2bc4, 0, 0x1f4, 0x78, 0xc8, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &field_818, 0x2bc5, 0, 0x168, 0x140, 0xa0, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &field_81c, 0x2bc6, 0, 0x21c, 0x140, 0xa0, 0x1e, 0, 0, 0);
+    M_4A4570(this, &field_7f0, 0x2bc7, 0x64, 0xa0, 0xc8, 0x14, 4, 0, 0, 0);
+    M_4A5230(this, &field_7f8, 0x64, 0xb4, 0x258, 0x82, 0xb);
+    M_4A55F0(&field_800, field_7f8, 0x14);
+    M_4A4570(this, &field_7f4, 0x2bc8, 0x64, 0x154, 0xc8, 0x14, 4, 0, 0, 0);
+    M_4A5230(this, &field_7fc, 0x64, 0x168, 0x1f4, 0x82, 0xb);
+    M_4A55F0(&field_804, field_7fc, 0x14);
+    M_4A3D40(this, &field_820, 0x2bd5, 0, 0x262, 0x168, 0x5a, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &field_824, 0x2bd6, 0, 0x262, 0x190, 0x5a, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &field_80c, 0xfa1, 0, 0xd4, 0x226, 0xaf, 0x25, 0, 0, 0);
+    M_4A3D40(this, &field_810, 0xfa2, 0, 0x19c, 0x226, 0xaf, 0x25, 0, 0, 0);
+    C_pnl_btn* b = field_810;
+    b->field_2a8 = 0x1b;
+    b->field_2ac = 0;
+    b->field_2b0 = 0;
+    b->field_2b4 = 0;
+    list[0] = field_828;
+    list[1] = field_814;
+    list[2] = field_7f8;
+    list[3] = field_818;
+    list[4] = field_81c;
+    list[5] = field_7fc;
+    list[6] = field_80c;
+    list[7] = field_810;
+    M_4A1FF0(list, 8);
+    field_828->SetCurrChild_4A1DD0(field_808);
+    SetCurrChild_4A1DD0(field_828);
+    FillScenarios_4D4710();
+    FillCampaigns_4D4600();
+    field_7fc->M_4BD5E0();
+    Open_4D48E0();
+    field_7e4 = 0;
+}
+#endif
+
 // The campaign file built by 0x4D4A30: a real ctor/dtor pair over the
 // C_cluster_422460 object so `new` gets its EH state (the original allocates
 // 0x20C bytes, 4 less than the C_cluster_422460 declaration).

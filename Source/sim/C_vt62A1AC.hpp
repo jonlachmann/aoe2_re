@@ -6,29 +6,53 @@
 
 class Unit62A1AC;   // sim/C_vt62A1AC.cpp
 struct Obj62A1AC;   // sim/C_vt62A1AC.cpp
+struct S62A1ACNotify { char pad_00[8]; int type_8; };
+struct S62A1ACType { char pad_00[0x10]; short id_10; char pad_12[0x2a - 0x12]; short s2a; };
+struct S62A1ACObj {
+    char pad_00[4];
+    int id_4;                     // +0x04
+    S62A1ACType* type_8;          // +0x08
+    char pad_0c[0x38 - 0xc];
+    float x_38, y_3c;             // +0x38
+    char pad_40[0x48 - 0x40];
+    unsigned char state_48;       // +0x48
+};
 
 class C_vt62A1AC {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void V_1C(struct S62A1ACNotify* n);   // +0x1C
+    virtual void V_20(float x, float y, int f);   // +0x20
+    virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38();
+    virtual int V_3C(int a, int b, int c, int d, int e, int f);   // +0x3C
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v50(); virtual void V_54(int a);   // +0x54
+    virtual void v58(); virtual void v5c();
     virtual void v60(); virtual void v64();
     virtual int V_68(int id, int a2);         // +0x68
-    virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78();
+    virtual int V_6C(int id, int a2);         // +0x6C
+    virtual void v70(); virtual void v74(); virtual void v78();
     virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88();
     virtual void v8c();
     virtual int V_90(int id, float r);        // +0x90
-    virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0();
+    virtual void v94();
+    virtual int V_98(float x, float y, float z, int a);   // +0x98
+    virtual void v9c(); virtual void va0();
     virtual void va4(); virtual void va8(); virtual void vac(); virtual void vb0();
     virtual void vb4(); virtual void vb8(); virtual void vbc();
     virtual int V_C0(int id, int a);          // +0xC0
+    virtual void vc4(); virtual void vc8(); virtual void vcc(); virtual void vd0();
+    virtual void vd4(); virtual void vd8(); virtual void vdc(); virtual void ve0();
+    virtual int V_E4(int a, float* r);        // +0xE4
+    virtual int V_E8(int a);                  // +0xE8
 
     Unit62A1AC* unit_04;          // +0x04
     char pad_08[0x28 - 8];
     int task_28;                  // +0x28
+    char pad_2c[4];
+    int task_30;                  // +0x30
+    int f34;                      // +0x34
 
     int Order_586000(int id, int a2);
     int Handles_586300(Obj62A1AC* o);
@@ -36,4 +60,12 @@ public:
     int Base_418930();
     int M_586070(int v);
     int Keeps_588C00(int cls);      // slot 20
+    int Notify_5866B0(S62A1ACNotify* n, unsigned long t);   // slot 53
+    int Notify_417A40(S62A1ACNotify* n, unsigned long t);   // base slot 53
+    void Reset_416D20();
+    struct S62A1ACObj* Lookup_419790(int id);
+    char M_416E20(int a1, int x, int y);
+    int Best_586570(float* out);          // slot 58
+    int Update_586820(int a);             // slot 54
+    int Base_418880(int a);
 };

@@ -19,6 +19,34 @@ void S4ACC60::SetTwo_4ACBA0()
         V1(2);
 }
 
+// Local view of the +0x8C world for the 4ACBC0/4ACC80 scans.
+class S4ACC60World {
+public:
+    char pad_00[0x48];
+    short player_count;           // +0x48
+    char pad_4a[0x4c - 0x4a];
+    S4ACC60** players_4c;         // +0x4C
+};
+
+// 0x4ACBC0 — reset slot one on this player, then per other player: slot one
+// when both sides are valid (+0x154) and neither holds the other in its +0xD4
+// table, else slot two.
+MATCH_FUNC(0x4ACBC0)
+void S4ACC60::M_4ACBC0()
+{
+    SetOne_4ACB80();
+    for (int i = 1; i < field_8C->player_count; i++) {
+        if (i == player_id)
+            continue;
+        if (field_154 != 0 && M_4AD440(i) == 0 &&
+            field_8C->players_4c[i]->M_4AD440(player_id) == 0 &&
+            field_8C->players_4c[i]->field_154 != 0)
+            field_8C->players_4c[i]->SetOne_4ACB80();
+        else
+            field_8C->players_4c[i]->SetTwo_4ACBA0();
+    }
+}
+
 // 0x4ACC60 — clear gate -> the +0x84 score subobject's 0x5D17D0 state query;
 // gate value 2 reports true without the query.
 MATCH_FUNC(0x4ACC60)
@@ -28,15 +56,6 @@ bool S4ACC60::Check_4ACC60()
         return field_84->M_5D17D0();
     return true;
 }
-
-// Local view of the +0x8C world for 4ACC80's scan.
-class S4ACC60World {
-public:
-    char pad_00[0x48];
-    short player_count;           // +0x48
-    char pad_4a[0x4c - 0x4a];
-    S4ACC60** players_4c;         // +0x4C
-};
 
 // 0x4ACC80 — reset/scan gate: with +0xA2 == 2 or a <=1 player count it returns
 // the true flag untouched; otherwise it zeroes `out` and scans players 1..count-1,

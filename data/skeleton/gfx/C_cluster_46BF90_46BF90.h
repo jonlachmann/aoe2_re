@@ -11,7 +11,7 @@ public:
     void method_002();  // sub_46DEF0 [lifted]
     void method_003();  // sub_46E1B0 [matched] — Source/gfx/C_vt620A64.cpp
     void method_004();  // sub_46E290 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_005();  // sub_46E470 [lifted]
+    void method_005();  // sub_46E470 [matched] — Source/gfx/C_vt620A64.cpp
     void method_006();  // sub_46E620 [matched] — Source/gfx/C_vt620A64.cpp
     void method_007();  // sub_46E6D0 [matched] — Source/gfx/C_vt620A64.cpp
     void method_008();  // sub_46FE80 [lifted]

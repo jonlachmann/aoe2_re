@@ -4,9 +4,24 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt622060.hpp"
 
-class C_vt6225E0 {
+// panel_ez screen base (0x6225E0): own fields from +0x7E4 (see C_vt6225E0.cpp).
+class C_vt6225E0 : public C_vt622060 {
 public:
+    char pad_484[0x7e4 - 0x484];
+    int field_7e4;                // +0x7E4
+    C_vt621F6C* field_7e8;        // +0x7E8 panel focused before this screen
+    C_vt621F6C* field_7ec;        // +0x7EC owner panel the screen is centred on
+    int field_7f0;                // +0x7F0 (default 11)
+    int field_7f4;                // +0x7F4 (default 11)
+    int field_7f8;                // +0x7F8 (default 11)
+    int field_7fc;                // +0x7FC
+
     C_vt6225E0* D_4B0F80(int flags);   // 0x4B0F80 scalar deleting dtor (slot 0)
+    int Setup_4B0FA0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+                     char* pic, int picId, int a7);    // slot +0x160
+    int Setup_4B10C0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+                     int a5, int a6);                  // slot +0x15C
     void* M_4B1220(int a2);
 };

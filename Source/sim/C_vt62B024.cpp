@@ -19,6 +19,8 @@ public:
     S595DF0* Init_595DF0(S595DF0* owner);
     void Dtor_595E20();
     void Update_595FC0();
+    void Save_595E70(int fd);
+    S595DF0* Load_595C20(int fd, S595DF0* owner);
 };
 
 // Scalar deleting destructor wrappers.
@@ -130,6 +132,99 @@ public:
     virtual void p47();           // +0xBC
 #undef V4G
 };
+// 0x595C20 — load constructor: the header fields, then field_c records
+// (calloc'd, chained through +0x2C) with their unit references resolved
+// through the owning players' object lists (0x49AA90).
+// WIP: ebx/ebp swap (orig this=ebx, &r->s20=ebp) and the p2 test loads p2 into cx where
+// the original compares the stack word directly; slots match. permute.py: nothing.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void* __cdecl sub_5F8FF0(int n, int size);
+class T595C20Objs { public: S595FC0Unit* Find_49AA90(int id); };
+struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
+WIP_FUNC(0x595C20)
+S595DF0* S595DF0::Load_595C20(int fd, S595DF0* owner)
+{
+#ifndef MATCHED_NATIVE
+    short p1;
+    short p2;
+    vtbl_0 = 0x62b024;
+    sub_4BE980(fd, &field_c, 2);
+    sub_4BE980(fd, &field_e, 2);
+    sub_4BE980(fd, &field_10, 4);
+    owner_4 = owner;
+    int* tail = &field_8;
+    *tail = 0;
+    for (int i = 0; i < field_c; i++) {
+        S595FC0Rec* r = (S595FC0Rec*)sub_5F8FF0(1, 0x30);
+        sub_4BE980(fd, &r->start_0, 4);
+        sub_4BE980(fd, &r->kind_4, 1);
+        sub_4BE980(fd, &r->id_6, 2);
+        sub_4BE980(fd, &r->player_8, 1);
+        sub_4BE980(fd, &r->a_c, 4);
+        sub_4BE980(fd, &r->b_10, 4);
+        sub_4BE980(fd, &r->c_14, 4);
+        sub_4BE980(fd, &r->s18, 2);
+        sub_4BE980(fd, &r->s20, 2);
+        sub_4BE980(fd, &p1, 2);
+        sub_4BE980(fd, &r->s28, 2);
+        sub_4BE980(fd, &p2, 2);
+        if (p1 >= 0 && owner_4)
+            r->u1c = ((T595C20Player*)((S595FC0World*)owner_4)->players_4c[p1])->objs_78->Find_49AA90(r->s20);
+        else
+            r->u1c = 0;
+        if (p2 >= 0 && owner_4)
+            r->u24 = ((T595C20Player*)((S595FC0World*)owner_4)->players_4c[p2])->objs_78->Find_49AA90(r->s28);
+        else
+            r->u24 = 0;
+        int* prev = tail;
+        tail = (int*)&r->next_2c;
+        *tail = 0;
+        *prev = (int)r;
+    }
+#endif
+    return this;
+}
+
+// 0x595E70 — save: the three header fields, then each 0x30 record of the
+// +0x08 block with its two unit references as owner player ids (-1 none).
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+struct T595E70Owner { char pad_00[0x9c]; short id_9c; };
+struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
+MATCH_FUNC(0x595E70)
+void S595DF0::Save_595E70(int fd)
+{
+#ifndef MATCHED_NATIVE
+    sub_4BEBD0(fd, &field_c, 2);
+    sub_4BEBD0(fd, &field_e, 2);
+    sub_4BEBD0(fd, &field_10, 4);
+    for (int i = 0; i < field_c; i++) {
+        S595FC0Rec* r = &((S595FC0Rec*)field_8)[i];
+        short p1;
+        short p2;
+        if (r->u1c)
+            p1 = ((T595E70Unit*)r->u1c)->owner_c->id_9c;
+        else
+            p1 = -1;
+        if (r->u24)
+            p2 = ((T595E70Unit*)r->u24)->owner_c->id_9c;
+        else
+            p2 = -1;
+        sub_4BEBD0(fd, &r->start_0, 4);
+        sub_4BEBD0(fd, &r->kind_4, 1);
+        sub_4BEBD0(fd, &r->id_6, 2);
+        sub_4BEBD0(fd, &r->player_8, 1);
+        sub_4BEBD0(fd, &r->a_c, 4);
+        sub_4BEBD0(fd, &r->b_10, 4);
+        sub_4BEBD0(fd, &r->c_14, 4);
+        sub_4BEBD0(fd, &r->s18, 2);
+        sub_4BEBD0(fd, &r->s20, 2);
+        sub_4BEBD0(fd, &p1, 2);
+        sub_4BEBD0(fd, &r->s28, 2);
+        sub_4BEBD0(fd, &p2, 2);
+    }
+#endif
+}
+
 #ifndef MATCHED_NATIVE
 // WIP: single-tail goto form is 384 vs 341. Remaining diff: VC6 re-emits the
 // +0x596075 start-time check inline at the loop back (13 bytes, ours 0x142)

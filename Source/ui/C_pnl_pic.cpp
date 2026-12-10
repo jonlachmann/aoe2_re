@@ -242,6 +242,8 @@ public:
     T4B83D0Obj210* Init_4A9B30(int a1, int a2);
     void M_4A9D80(int a1, int a2, int a3, int a4, int a5);
     void M_4A9CA0();
+    void Save_4A9D00(int fd);
+    void Draw_4A9F30(class TDrawArea* dst, int x, int y, int a4, int a5);
 };
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
@@ -368,6 +370,22 @@ void T4B83D0Obj210::M_4A9CA0()
         FreeGlobal_446E70(handle);
 }
 
+// 0x4A9D00 — save counterpart of 0x4A9B30: mode, width, height, sign word,
+// then the 0x428-byte header/palette and the rows when the size is positive.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x4A9D00)
+void T4B83D0Obj210::Save_4A9D00(int fd)
+{
+    sub_4BEBD0(fd, &field_10, 4);
+    sub_4BEBD0(fd, &field_14, 4);
+    sub_4BEBD0(fd, &field_18, 4);
+    sub_4BEBD0(fd, &field_1c, 2);
+    if (field_14 > 0 && field_18 > 0) {
+        sub_4BEBD0(fd, (void*)field_04, 0x428);
+        sub_4BEBD0(fd, (void*)field_08, ((S4A9F20*)this)->Round_4A9F20() * field_18);
+    }
+}
+
 #ifndef MATCHED_NATIVE
 // 0x4A9D80 — load/build the bitmap object behind +0x00/+0x04/+0x08:
 // start +0x0C=0, +0x10=1; when +0x00 is null and a2 (the 'anib' chunk id) is
@@ -456,6 +474,29 @@ void T4B83D0Obj210::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
     }
 }
 #endif
+
+// 0x4A9F30 — blit the whole bitmap to dst at (x, y) through the software
+// blitters: 0x445AC0 when the +0x0C detail record exists, else 0x445850.
+#include "gfx/TDrawArea.hpp"
+extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
+                           int w, int h, int* sblk, unsigned char* sbits, int a10,
+                           int sl, int st, int sw, int sh, int a15, int a16, int a17,
+                           int a18);
+extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
+                           int w, int h, int* sblk, unsigned char* sbits,
+                           int sl, int st, int sw, int sh, int a14, int a15, int a16);
+MATCH_FUNC(0x4A9F30)
+void T4B83D0Obj210::Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5)
+{
+    if (field_0c)
+        sub_445AC0(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, field_14, field_18,
+                   (int*)field_04, (unsigned char*)field_08, field_0c, 0, 0,
+                   field_14, field_18, 1, a4, a5, 0);
+    else
+        sub_445850(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, field_14, field_18,
+                   (int*)field_04, (unsigned char*)field_08, 0, 0,
+                   field_14, field_18, 1, a4, a5);
+}
 
 MATCH_FUNC(0x4B83D0)
 void C_pnl_pic::M_4B83D0()

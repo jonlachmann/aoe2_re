@@ -72,6 +72,88 @@ public:
 };
 
 
+// 0x5A40D0 — vtable-0x62B750 load constructor: the C_vt62B5A0 load ctor
+// (0x59BC60), then the +0x1C34 tail read field by field, gated by the data
+// file version g_6611fc (<= 9.07: two dropped dwords and zeroed records;
+// >= 9.97: timing block and the -1 table; > 9.98: the +0x1CE8.. block).
+class B5A40D0 {
+public:
+    char pad_00[0xa0];
+    unsigned char b_a0;           // +0xA0
+    char pad_a1[0x1C34 - 0xa1];
+    B5A40D0(int fd, int a2, int a3);   // 0x59BC60
+    ~B5A40D0();                   // gives the ctor its EH unwind frame
+};
+class C_vt62B750_5A40D0 : public B5A40D0 {
+public:
+    float time_1C34;              // +0x1C34
+    int field_1C38;               // +0x1C38
+    R5A4350 recs_1C3C[5];         // +0x1C3C..+0x1C8C
+    unsigned char b_1C8C;         // +0x1C8C
+    int field_1C90;               // +0x1C90
+    int field_1C94;               // +0x1C94
+    int field_1C98;               // +0x1C98
+    int field_1C9C;               // +0x1C9C
+    float arr_1CA0[9];            // +0x1CA0
+    float arr_1CC4[9];            // +0x1CC4
+    int field_1CE8;               // +0x1CE8
+    char buf_1CEC[0x28];          // +0x1CEC
+    int field_1D14;               // +0x1D14
+    int field_1D18;               // +0x1D18
+    char buf_1D1C[0xc8];          // +0x1D1C
+    char pad_1DE4[0x1EAC - 0x1DE4];
+    int field_1EAC;               // +0x1EAC
+    char buf_1EB0[0x28];          // +0x1EB0
+    C_vt62B750_5A40D0(int fd, int a2, int a3);
+};
+extern float g_6611fc;            // data file version
+extern void __cdecl sub_4BE980(int fd, void* p, int n);   // read
+MATCH_FUNC(0x5A40D0)
+C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, int a2, int a3)
+    : B5A40D0(fd, a2, a3)
+{
+    *(int*)this = 0x62B750;
+    b_a0 = 2;
+    b_1C8C = 0;
+    sub_4BE980(fd, &time_1C34, 4);
+    sub_4BE980(fd, &field_1C38, 4);
+    if (g_6611fc <= 9.07f) {
+        sub_4BE980(fd, &a2, 4);
+        sub_4BE980(fd, &a2, 4);
+    }
+    for (int i = 0; i < 5; i++) {
+        recs_1C3C[i].list_0 = new T62B750List();
+        if (g_6611fc > 9.07f) {
+            sub_4BE980(fd, &recs_1C3C[i].one_4, 4);
+            sub_4BE980(fd, &recs_1C3C[i].zero_8, 4);
+            sub_4BE980(fd, &recs_1C3C[i].lim_c, 4);
+        } else {
+            recs_1C3C[i].one_4 = 0.0f;
+            recs_1C3C[i].lim_c = 0;
+        }
+    }
+    if (g_6611fc >= 9.97f) {
+        sub_4BE980(fd, &field_1C90, 4);
+        sub_4BE980(fd, &field_1C94, 4);
+        sub_4BE980(fd, &field_1C98, 4);
+        sub_4BE980(fd, &field_1C9C, 4);
+        sub_4BE980(fd, arr_1CA0, 0x24);
+        sub_4BE980(fd, arr_1CC4, 0x24);
+        field_1CE8 = 0;
+        field_1D14 = -1;
+        field_1EAC = -1;
+    }
+    if (g_6611fc > 9.98f) {
+        sub_4BE980(fd, &field_1CE8, 4);
+        sub_4BE980(fd, buf_1CEC, 0x28);
+        sub_4BE980(fd, &field_1D14, 4);
+        sub_4BE980(fd, &field_1D18, 4);
+        sub_4BE980(fd, buf_1D1C, 0xc8);
+        sub_4BE980(fd, &field_1EAC, 4);
+        sub_4BE980(fd, buf_1EB0, 0x28);
+    }
+}
+
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -144,6 +226,39 @@ C_vt62B750_5A44B0::~C_vt62B750_5A44B0()
         r = (R5A4350*)((char*)r + 0x10);
         n--;
     } while (n);
+}
+
+// 0x5A4530 — save: the C_vt62B5A0 save (0x59CE70), then the +0x1C34 tail
+// in the layout the 0x5A40D0 load constructor reads back.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+MATCH_FUNC(0x5A4530)
+void C_vt62B750::Save_5A4530(int fd)
+{
+    Save_59CE70(fd);
+    sub_4BEBD0(fd, &time_1C34, 4);
+    sub_4BEBD0(fd, &field_1C38, 4);
+    for (int i = 0; i < 5; i++) {
+        sub_4BEBD0(fd, (char*)this + 0x1c40 + i * 0x10, 4);
+        sub_4BEBD0(fd, (char*)this + 0x1c44 + i * 0x10, 4);
+        sub_4BEBD0(fd, (char*)this + 0x1c48 + i * 0x10, 4);
+    }
+    if (g_6611fc >= 9.97f) {
+        sub_4BEBD0(fd, &field_1C90, 4);
+        sub_4BEBD0(fd, &field_1C94, 4);
+        sub_4BEBD0(fd, &field_1C98, 4);
+        sub_4BEBD0(fd, &field_1C9C, 4);
+        sub_4BEBD0(fd, arr_1CA0, 0x24);
+        sub_4BEBD0(fd, arr_1CC4, 0x24);
+    }
+    if (g_6611fc > 9.98f) {
+        sub_4BEBD0(fd, &field_1CE8, 4);
+        sub_4BEBD0(fd, buf_1CEC, 0x28);
+        sub_4BEBD0(fd, &field_1D14, 4);
+        sub_4BEBD0(fd, &field_1D18, 4);
+        sub_4BEBD0(fd, buf_1D1C, 0xc8);
+        sub_4BEBD0(fd, &field_1EAC, 4);
+        sub_4BEBD0(fd, buf_1EB0, 0x28);
+    }
 }
 
 // 0x5A46A0 — accumulate the world's frame seconds (+0x1C34), then the

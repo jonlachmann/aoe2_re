@@ -7,6 +7,10 @@
 
 #include "Function.hpp"
 
+class C_vt62D238;
+class C_vt61CE24;
+class T5E5CF0Player;
+
 class S5BDBD0 {
 public:
     int** table_00;             // +0x00 per-type field-used rows
@@ -19,4 +23,6 @@ public:
     void Save_5BD600(int fd);
     void Init_5BDBD0();
     char Set_5BDBF0(int a2, int a3);
+    char Valid_5BDC20(C_vt62D238* world, C_vt61CE24** obj1, C_vt61CE24** obj2,
+                      T5E5CF0Player** player);  // 0x5BDC20 fields set + resolvable
 };

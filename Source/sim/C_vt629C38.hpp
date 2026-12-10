@@ -20,7 +20,9 @@ public:
 class C_vt629C38 {
 public:
     int vtbl_00;                  // +0x00 0x629C38
-    char pad_04[0x38 - 0x04];     // +0x04 embedded object (0x4A6E60)
+    char pad_04[0x10 - 0x04];     // +0x04 embedded object (0x4A6E60)
+    int f10;                      // +0x10 (embedded +0x0C; 0x5774F0 clears it)
+    char pad_14[0x38 - 0x14];
     GPTR(C_vt629C38) next_38;     // +0x38
     GPTR(C_vt629C38) prev_3c;     // +0x3C
     int id_40;                    // +0x40

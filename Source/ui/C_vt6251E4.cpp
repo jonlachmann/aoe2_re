@@ -209,7 +209,13 @@ public:
 // Join list at +0x9F4 (dtor 0x437BF0).
 class T6251Join9F4 {
 public:
+    T6251Join9F4(void* net);      // 0x437B50
     ~T6251Join9F4();
+    int M_437FD0(int a1, int a2); // 0x437FD0 refresh the session list
+    int M_437C40();               // session count
+    char* M_437C60(int i);        // session name
+    int M_437CA0(int i);          // session flag (string 0x2402 prefix)
+    char pad_00[0x4b5a0];
 };
 
 // 0x1C-byte shape at +0xC20 (ctor 0x51E7F0).
@@ -1360,6 +1366,9 @@ public:
     int M_4BD3E0();
     int M_4BD5B0(int i);
     int M_4AF9F0();
+    int M_4BD430(char* text);
+    void M_4BCEB0(int i);
+    void Other_4BCF90(char* text, int a2, int a3);
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
@@ -1513,7 +1522,161 @@ int C_vt6251E4::M_4EDC70()
     return ((C_pnl_pic*)this)->M_4A1160();
 }
 
+// 0x4EDD40 — refresh the session list of the selected service: create the
+// join object (string 0x2401 when that fails) and enumerate (0x437FD0;
+// DPERR 0x88770118 or a failure drops the object), then rebuild the +0x8E8
+// list from the sessions (string 0x2402 prefix for flagged ones) keeping the
+// selection, or show string 0x2403. Returns whether the list is valid.
 #ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4EDD40)
+int C_vt6251E4::M_4EDD40()
+{
+    int ok;
+    char sel[0x80];
+    char line[0x80];
+    char fmt[0x400];
+    field_c08 = (unsigned int)g_61C3C8();
+    ok = 1;
+    g_6645c4->Hook_421E60();
+    g_6645c4->M_41F8A0();
+    field_a04 = 0;
+    field_c28 = 0;
+    if (g_6645c4->field_90)
+        g_6645c4->field_90->M_5214E0();
+    if (!field_a00)
+    {
+        field_9f4 = new T6251Join9F4(g_664520);
+        if (!field_9f4)
+        {
+            GetString_4A2140(0x2401, fmt, 0x400);
+            field_8e8->Vt_63((int)fmt, 0);
+            return 1;
+        }
+        field_a00 = 1;
+        int e;
+        if (field_c25)
+            e = field_9f4->M_437FD0(0, field_c25);
+        else
+            e = field_9f4->M_437FD0(1, 0);
+        if (e == 0)
+            ok = 1;
+        else if (e == 0x88770118)
+        {
+            ok = 0;
+            T6251Join9F4* j = field_9f4;
+            if (j)
+            {
+                j->~T6251Join9F4();
+                sub_5F90B0(j);
+                field_9f4 = 0;
+            }
+            field_a00 = 0;
+            field_c25 = 0;
+        }
+        else
+        {
+            field_c25 = 0;
+            ok = 0;
+        }
+    }
+    else if (field_9f4->M_437FD0(0, field_c25))
+    {
+        ok = 0;
+        T6251Join9F4* j = field_9f4;
+        if (j)
+        {
+            j->~T6251Join9F4();
+            sub_5F90B0(j);
+            field_9f4 = 0;
+        }
+        field_a00 = 0;
+        field_c25 = 0;
+    }
+    if (g_6645c4->field_90)
+        g_6645c4->field_90->M_5214E0();
+    if (ok)
+    {
+        sel[0] = 0;
+        field_c28 = field_9f4->M_437C40();
+        if (field_c28 > 0)
+        {
+            if (CTL340(field_8e8)->M_4BD490())
+                strcpy(sel, CTL340(field_8e8)->M_4BD490());
+            field_8e8->M_4BD5E0();
+            for (int i = 0; i < field_c28; i++)
+            {
+                if (field_9f4->M_437CA0(i))
+                {
+                    GetString_4A2140(0x2402, fmt, 0x400);
+                    sprintf(line, "%s %s", fmt, field_9f4->M_437C60(i));
+                }
+                else
+                    sprintf(line, "%s", field_9f4->M_437C60(i));
+                CTL340(field_8e8)->Other_4BCF90(line, 0, 0);
+            }
+        }
+        else
+        {
+            GetString_4A2140(0x2403, fmt, 0x400);
+            if (field_c25)
+                field_8e8->Vt_63((int)fmt, 0);
+            else
+                field_8e8->Vt_63((int)g_662be0, 0);
+        }
+        if (sel[0])
+        {
+            int k = CTL340(field_8e8)->M_4BD430(sel);
+            if (k != -1)
+                CTL340(field_8e8)->M_4BCEB0(k);
+        }
+    }
+    else
+        field_c25 = 0;
+    field_a04 = 1;
+    return ok;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+
+// 0x4EE0A0 — main-menu key handler (slot +0xBC): with Ctrl, 'S' shows the CPU
+// speed estimate, 'L' test-loads the game world (message 0x7D7 on failure) and
+// 'C' opens the "Credits Screen" in place of the "Main Menu".
+#include "ui/C_vt624614.hpp"
+extern double __cdecl CpuSpeed_4BD830();
+MATCH_FUNC(0x4EE0A0)
+int C_vt6251E4::Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift)
+{
+    char buf[100];
+    if (ctrl)
+    {
+        switch (key)
+        {
+        case 'S':
+        {
+            double d = CpuSpeed_4BD830();
+            sprintf(buf, "%f", d);
+        }
+            M_4A5D40(buf, 0, 0x1c2, 0x64, 1);
+            return 1;
+        case 'L':
+            if (g_6645c4->Get9B4_421850())
+            {
+                M_4EE2D0();
+                if (!g_6645c4->M_5B5740())
+                    M_4A5CE0(0x7d7, 0, 0x1c2, 0x64, 1);
+            }
+            return 1;
+        case 'C':
+            M_4EE2D0();
+            new C_vt624614();
+            SCREENS->M_49F770("Credits Screen", 0);
+            SCREENS->M_49F960("Main Menu");
+            return 1;
+        }
+    }
+    return 0;
+}
 
 MATCH_FUNC(0x4EE340)
 int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
@@ -1780,6 +1943,131 @@ base:
 }
 #endif
 
+// 0x4EEC90 — mode 7 (options) sub-panel: title 0x2522, hide the other
+// sub-panel controls, set the scroll-speed / sound / music sliders from the
+// game settings, attach the help strings, refresh the player list
+// (0x4EF0D0) and link the five-control tab ring.
+#include "ui/C_cluster_4B8B20.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4EEC90)
+int C_vt6251E4::M_4EEC90()
+{
+    T6251Ctl* list[10];
+    field_8fc->Vt_62(0x2522);
+    field_8fc->Vt_05(1);
+    M_4ED360(1);
+    field_854[0]->Vt_05(0);
+    field_854[1]->Vt_05(0);
+    field_854[2]->Vt_05(0);
+    field_854[3]->Vt_05(0);
+    field_854[4]->Vt_05(0);
+    field_854[5]->Vt_05(0);
+    field_854[6]->Vt_05(0);
+    field_8e8->Vt_05(0);
+    field_9e8->Vt_05(0);
+    field_9b8->Vt_05(0);
+    field_8d8->Vt_05(0);
+    field_8dc->Vt_05(0);
+    slider_908->M_4B8B20(*(int*)(g_6645c4->field_24 + 0x8cc) - 10);
+    void* snd = g_6645c4->field_84;
+    slider_904->M_4B8B20(snd ? *(int*)((char*)snd + 0x254) / -100 : 99);
+    void* mus = g_6645c4->field_80;
+    slider_900->M_4B8B20(mus ? ((S4A2060*)mus)->Get_4A2060() / -100 : 99);
+    M_4A6520((T6251Btn*)list_988, 0x7972, -1);
+    M_4A6520((T6251Btn*)field_994, 0x7973, -1);
+    M_4A6520((T6251Btn*)field_998, 0x7974, -1);
+    M_4A6520((T6251Btn*)field_99c, 0x7975, -1);
+    M_4A6520((T6251Btn*)slider_904, 0x79ae, -1);
+    M_4A6520((T6251Btn*)slider_900, 0x79af, -1);
+    M_4A6520((T6251Btn*)slider_908, 0x79b1, -1);
+    M_4A6520((T6251Btn*)field_958[0], 0x79b2, -1);
+    M_4A6520((T6251Btn*)field_958[1], 0x79b3, -1);
+    M_4A6520((T6251Btn*)field_958[2], 0x79b4, -1);
+    M_4A6520((T6251Btn*)field_958[3], 0x79ba, -1);
+    M_4A6520((T6251Btn*)field_958[4], 0x79bb, -1);
+    M_4A6520((T6251Btn*)field_958[5], 0x79bc, -1);
+    M_4A6520((T6251Btn*)field_974, 0x79b9, -1);
+    M_4A6520((T6251Btn*)field_97c, 0x79b0, -1);
+    M_4A6520((T6251Btn*)field_934, 0x79b7, -1);
+    M_4A6520((T6251Btn*)field_980, 0x79b8, -1);
+    M_4A1DD0(0);
+    M_4EF0D0();
+    list[0] = (T6251Ctl*)list_988;
+    list[1] = field_994;
+    list[2] = field_998;
+    list[3] = field_99c;
+    list[4] = field_980;
+    Vt_54(list, 5);
+    M_4A1DD0((T6251Ctl*)list_988);
+    return 0;
+}
+#endif
+
+// 0x4EEFC0 — mode 9 sub-panel: hide the title/+0x9A0/+0x8F4, show +0x8D0,
+// probe the +0xB07 path, then lay out the single button +0x854 (string
+// 0x2545, id 0x795E) as the only tab stop and redraw.
+extern "C" long __cdecl sub_5FEB15(const char* spec, void* fd);   // _findfirst
+MATCH_FUNC(0x4EEFC0)
+int C_vt6251E4::M_4EEFC0()
+{
+    T6251Ctl* list;
+    char fd[0x118];
+    field_8fc->Vt_05(0);
+    field_9a0->Vt_05(0);
+    field_8f4->Vt_05(0);
+    field_8d0->Vt_05(1);
+    sub_5FEB15(text_b07, fd);
+    field_854[0]->Vt_07(0x1dc, 0x168, 0x104, 0x28);
+    field_854[0]->M_4AF720(0, 0x2545);
+    field_854[0]->M_4AF4B0(0, 0x10, 0);
+    M_4A6520((T6251Btn*)field_854[0], 0x795e, -1);
+    field_854[0]->Vt_05(1);
+    if (field_854[0]->f_6c) {
+        M_4A1DD0(field_854[0]);
+        list = field_854[0];
+        Vt_54(&list, 1);
+    } else
+        M_4A1DD0(0);
+    M_4A66F0(field_8d0);
+    return 0;
+}
+
+// 0x4EF0D0 — in mode 7 refill the +0x988 list with the names 0x464E10
+// returns (select the current one), enabling +0x998/+0x99C only when there
+// are any, and show the app's current name in +0x8F4.
+#include "ui/C_pnl_lst.hpp"
+#include "gfx/T464FD0.hpp"
+MATCH_FUNC(0x4EF0D0)
+void C_vt6251E4::M_4EF0D0()
+{
+    if (field_c24 != 7)
+        return;
+    list_988->M_4BD5E0();
+    int sel;
+    char** names;
+    T464FD0* prof = (T464FD0*)g_6645c4->field_1C;
+    names = 0;
+    int n = prof->Names_464E10(&names, &sel);
+    if (!n) {
+        M_4F22F0(field_998, 1);
+        M_4F22F0(field_99c, 1);
+        return;
+    }
+    M_4F22F0(field_998, 0);
+    M_4F22F0(field_99c, 0);
+    list_988->field_174 = 1;
+    int i;
+    for (i = 0; i < n; i++)
+        list_988->Other_4BCF90((int)names[i], i, 0);
+    list_988->M_4BCEB0(list_988->M_4BD400(sel));
+    list_988->Hook_4B60B0(1, list_988->M_4BD3E0(), 1);
+    for (i = 0; i < n; i++)
+        sub_5F90B0(names[i]);
+    sub_5F90B0(names);
+    field_8f4->Vt_63((int)g_6645c4->M_41CE60(), 0);
+}
+
 // 0x4EF220 — build the single-player sub-panel: hide the app's +0x24 game
 // (0x421AF0/0x5B4530), title +0x8FC with string 0x251C, lay out the seven
 // buttons +0x854..+0x86C in a column at x=0x1DC with their labels, ids and
@@ -1979,6 +2267,118 @@ have_scn:
     return 0;
 }
 #endif
+
+// 0x4EF780 — multiplayer sub-panel: rescan the saved multiplayer games,
+// clear the nine comm player slots, title 0x251D, lay out and label the four
+// buttons (+0x854.., strings 0x2411..0x2414), show the service list; without
+// a loadable saved game the fourth button is hidden and the third moves to
+// its place. Help strings, service notify (0x4EE340), tab ring, redraw.
+#ifndef MATCHED_NATIVE
+#include "game/C_cluster_438F10.hpp"
+extern C_cluster_438F10* g_66450c;
+extern char g_662be0[];
+MATCH_FUNC(0x4EF780)
+int C_vt6251E4::M_4EF780()
+{
+    T6251Ctl* list[10];
+    char name[0x104];
+    R439840Hdr hdr;
+    int i;
+    g_66450c->Scan_439030();
+    for (i = 0; i < 9; i++)
+    {
+        g_664520->M_42D5B0(i, 0);
+        g_664520->SetName_42E360(i, g_662be0);
+    }
+    field_8fc->Vt_62(0x251d);
+    field_8fc->Vt_05(1);
+    field_854[0]->Vt_07(0x1f5, 0xb3, 0xc8, 0x28);
+    field_854[1]->Vt_07(0x20e, 0x17b, 0x96, 0x28);
+    field_854[2]->Vt_07(0x1c5, 0x1b4, 0x96, 0x28);
+    field_854[3]->Vt_07(0x261, 0x1b4, 0x96, 0x28);
+    field_854[0]->M_4AF510(0, GetString_4A2180(0x2411));
+    field_854[1]->M_4AF510(0, GetString_4A2180(0x2412));
+    field_854[2]->M_4AF510(0, GetString_4A2180(0x2413));
+    field_854[3]->M_4AF510(0, GetString_4A2180(0x2414));
+    field_854[0]->M_4AF4B0(0, 7, 0);
+    field_854[1]->M_4AF4B0(0, 8, 0);
+    field_854[2]->M_4AF4B0(0, 9, 0);
+    field_854[3]->M_4AF4B0(0, 10, 0);
+    field_8e8->Vt_05(1);
+    field_854[0]->Vt_05(1);
+    field_854[1]->Vt_05(1);
+    field_854[2]->Vt_05(1);
+    field_854[3]->Vt_05(1);
+    field_9e8->Vt_05(1);
+    field_8dc->Vt_05(1);
+    for (i = g_66450c->field_E58 - 1; i >= 0; i--)
+    {
+        g_66450c->GetName_4393A0(i, name);
+        int ok = g_66450c->Load_439C90(&hdr, name);
+        if (hdr.field_14 && hdr.field_18 && ok)
+            goto found;
+    }
+    field_854[3]->Vt_05(0);
+    field_854[2]->Vt_07(0x20e, 0x1b4, 0x96, 0x28);
+found:
+    M_4A6520((T6251Btn*)field_9e8, 0x794a, -1);
+    M_4A6520((T6251Btn*)field_8e8, 0x794c, -1);
+    M_4A6520((T6251Btn*)field_854[0], 0x794b, -1);
+    M_4A6520((T6251Btn*)field_854[1], 0x794d, -1);
+    M_4A6520((T6251Btn*)field_854[2], 0x794e, -1);
+    M_4A6520((T6251Btn*)field_854[3], 0x794f, -1);
+    field_9fc = -10;
+    Vt_49(field_9e8, 2, CTL340(field_9e8)->M_4BD5A0(), 0);
+    list[0] = field_9e8;
+    list[1] = field_854[0];
+    list[2] = field_8e8;
+    list[3] = field_854[1];
+    list[4] = field_854[2];
+    int n = 5;
+    if (field_854[3]->f_6c)
+    {
+        list[5] = field_854[3];
+        n = 6;
+    }
+    Vt_54(list, n);
+    M_4A1DD0(field_9e8);
+    Vt_08(1);
+    return 0;
+}
+#endif
+
+// 0x4EFB00 — mode 2 sub-panel: title string 0x2520, then three buttons
+// +0x854..+0x85C in a column at x=0x1DC (strings 0x242E/0x242F/0x2431, ids
+// 0xB..0xD, help 0x7986..0x7988) as the tab order, focus +0x854, redraw.
+MATCH_FUNC(0x4EFB00)
+int C_vt6251E4::M_4EFB00()
+{
+    T6251Ctl* list[12];
+    field_8fc->Vt_62(0x2520);
+    field_8fc->Vt_05(1);
+    field_854[0]->Vt_07(0x1dc, 0x58, 0x104, 0x28);
+    field_854[1]->Vt_07(0x1dc, 0x8a, 0x104, 0x28);
+    field_854[2]->Vt_07(0x1dc, 0xcb, 0x104, 0x28);
+    field_854[0]->M_4AF720(0, 0x242e);
+    field_854[1]->M_4AF720(0, 0x242f);
+    field_854[2]->M_4AF720(0, 0x2431);
+    field_854[0]->M_4AF4B0(0, 0xb, 0);
+    field_854[1]->M_4AF4B0(0, 0xc, 0);
+    field_854[2]->M_4AF4B0(0, 0xd, 0);
+    field_854[0]->Vt_05(1);
+    field_854[1]->Vt_05(1);
+    field_854[2]->Vt_05(1);
+    M_4A6520((T6251Btn*)field_854[0], 0x7986, -1);
+    M_4A6520((T6251Btn*)field_854[1], 0x7987, -1);
+    M_4A6520((T6251Btn*)field_854[2], 0x7988, -1);
+    list[0] = field_854[0];
+    list[1] = field_854[1];
+    list[2] = field_854[2];
+    Vt_54(list, 3);
+    M_4A1DD0(field_854[0]);
+    Vt_08(1);
+    return 0;
+}
 
 // 0x4EFCA0 — show the mode-4 sub-panel: the +0x9A4 text gets string 0x2524
 // (slot +0xF8), is shown and moved to (0x1B5, 0x27, 0x162, 0x1A4); hide +0x8FC,
@@ -2681,6 +3081,83 @@ void C_vt6251E4::M_4F0F70(int a1)
     Vt_54(list, n);
 }
 
+// 0x4F1010 — host a game on the selected service: the matchmaking service
+// (guid 0x62E3B8) opens its 0x4477D0 dialog instead; otherwise reset the
+// session, remember the service in the registry, pass the player name and
+// the service guid (TCP/IP for -2 or the 0x62E3A8 guid flag +0xC25) to the
+// comm object, start hosting (0x42EC50) and continue through 0x4EDD40.
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strlen)
+MATCH_FUNC(0x4F1010)
+void C_vt6251E4::M_4F1010()
+{
+    field_c25 = 0;
+    if (CTL340(field_9e8)->M_4BD5A0() == -1)
+        return;
+    if (CTL340(field_9e8)->M_4BD5A0() != -2
+        && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_62e3b8)
+    {
+        new T4477D0_4477D0(this);
+        return;
+    }
+    M_4ECE90();
+    g_6645c4->M_421AF0(1);
+    g_6645c4->Hook_421E60();
+    REG340->M_4BDFB0(1, "Default Age Of Empires Multiplayer Service",
+        CTL340(field_9e8)->M_4BD490(), strlen(CTL340(field_9e8)->M_4BD490()) + 1);
+    g_664520->M_42E2F0(APP340->M_41CE60());
+    if (CTL340(field_9e8)->M_4BD5A0() == -2)
+    {
+        field_c25 = 1;
+        g_664520->SetGuid_42F0B0(((T4EE340Svcs*)field_9f8)->M_4379E0(field_c18));
+        g_664520->M_42EC50(1, 0);
+    }
+    else
+    {
+        if (CTL340(field_9e8)->M_4BD5A0() == -2)
+            return;
+        if (((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_62e3a8)
+        {
+            field_c25 = 1;
+            g_664520->SetGuid_42F0B0(
+                ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()));
+        }
+        else
+            g_664520->SetGuid_42F0B0(
+                ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()));
+        g_664520->M_42EC50(0, 0);
+    }
+    M_4EDD40();
+}
+#pragma function(strlen)
+#endif
+
+// 0x4F1280 — join the named game: keep the name (+0xC2C), reset the session
+// state (0x4ECE90); with a service selected, flag the game object, hand the
+// service guid (TCP/IP when the selection is -2) and the name to the comm
+// object and continue through 0x4EDD40.
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4F1280)
+void C_vt6251E4::M_4F1280(char* name)
+{
+    strcpy(text_c2c, name);
+    M_4ECE90();
+    if (CTL340(field_9e8)->M_4BD5A0() == -1)
+        return;
+    g_6645c4->M_421AF0(1);
+    g_6645c4->Hook_421E60();
+    if (CTL340(field_9e8)->M_4BD5A0() == -2)
+        g_664520->SetGuid_42F0B0(((T4EE340Svcs*)field_9f8)->M_4379E0(field_c18));
+    else
+        g_664520->SetGuid_42F0B0(
+            ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()));
+    g_664520->M_42EC50(0, (int)name);
+    M_4EDD40();
+}
+#pragma function(strcpy)
+#endif
+
 // 0x4F1390 — join: reset the session state (0x4ECE90); with a service
 // selected, flag the game object, hand the service guid (TCP/IP when the
 // selection is -2) to the comm object and continue through 0x4F1C80.
@@ -2699,6 +3176,160 @@ void C_vt6251E4::M_4F1390(int a1)
         g_6645c4->Hook_421E60();
         M_4F1C80(a1);
     }
+}
+#endif
+
+// 0x4F1C80 — host the saved multiplayer game `a1`: show the "Join Screen"
+// status text (0x4C3 for the matchmaking service), run closedpw.exe around
+// hosting, load the saved header, pass the own player name and the saved
+// session to the comm object and host it (0x42E730); on success open the
+// "MP Setup Screen" for it, else return to the main menu (message 0x25AD
+// unless cancelled).
+#ifndef MATCHED_NATIVE
+class T4F1C80Setup {              // local view kept: the 0x4F3460 setup-screen ctor for the new-expression EH state
+public:
+    T4F1C80Setup(char* name);
+    char pad[0x1c24];
+};
+MATCH_FUNC(0x4F1C80)
+int C_vt6251E4::M_4F1C80(int a1)
+{
+    T6251Guid cur;
+    R439840Hdr hdr;
+    char* name = (char*)a1;
+    g_6645c4->Hook_421E60();
+    T4F0480Area* area = (T4F0480Area*)field_20;
+    SCREENS->M_49F770("Join Screen", 0);
+    APP480->M_41F8A0();
+    cur = NET480->field_12dc;
+    if (cur == g_62e3b8)
+        APP480->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
+    else
+        APP480->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
+    APP480->M_41F8A0();
+    WinExec("data\\closedpw.exe", 0);
+    T4F0480Sys* sys = area->sys;
+    if (sys->field_3c == 2 && sys->field_3d == 2)
+        sys->dd->FlipToGDISurface_28();
+    g_66450c->Load_439C90(&hdr, name);
+    char* pname = hdr.players_5c4[hdr.field_590].name_10;
+    g_6645c4->M_41CE50();
+    NET480->M_42E2F0(pname);
+    g_664520->M_42DFB0((char*)&hdr + 0x120, &hdr, hdr.field_58c);
+    int ok = NET480->M_42E730((T6251Guid*)&hdr, hdr.field_58c,
+        CTL340(field_9e8)->M_4BD5A0() >= 0
+        && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_62e3d8);
+    void* wnd = FindWindowA("closedpw", "closedpw");
+    if (wnd)
+        SendMessageA(wnd, 0x10, 0, 0);
+    if (!ok)
+    {
+        NET480->M_4320E0(1);
+        g_664520->M_432110(name);
+        new T4F1C80Setup(name);
+        SCREENS->M_49F770("MP Setup Screen", 0);
+        SCREENS->M_49F960("Status Screen");
+        SCREENS->M_49F960("Create Dialog");
+        SCREENS->M_49F960("Main Menu");
+    }
+    else
+    {
+        NET480->M_4320E0(0);
+        SCREENS->M_49F770("Main Menu", 0);
+        SCREENS->M_49F960("Create Dialog");
+        SCREENS->M_49F960("Status Screen");
+        if (ok != 0x88770118)
+            M_4A5CE0(0x25ad, 0, 0x1c2, 0x64, 1);
+    }
+    return 0;
+}
+#endif
+
+// 0x4F1F50 — slot +0x64 (WM_USER) of the main menu: 0x17C1 (lobby launch)
+// opens the "MP Setup Screen", for a saved game found by its session guid
+// (string 0x2418 when it is missing or unreadable); 0x17B1/0x17B3/0x17BB and
+// 0x17B2 drop the session back to the main menu with message 0x2F55 / 0x25CA.
+// WIP: 880 vs 925 bytes. Same blocks and frame, but VC6 SP5 cross-jumps the
+// identical tails (the 0x421710 + screen-switch sequences of the two `new`
+// arms, the two 0x2418 error boxes, the 0x17B1/0x17B2 drop paths) that the
+// original keeps separate. A second name for 0x421710 only moves the merge
+// to the screen calls. Likely needs a source shape that blocks tail merging.
+#ifndef MATCHED_NATIVE
+#include "ui/C_scr_game_views.hpp"
+WIP_FUNC(0x4F1F50)
+int C_vt6251E4::Msg_4F1F50(unsigned msg, int wp)
+{
+    switch (msg)
+    {
+    case 0x17c1:
+        if (!field_c0c)
+            break;
+        if (g_664520->Get1E31_432100())
+        {
+            int v;
+            G4396F0 guid;
+            char name[0x104];
+            g_664520->M_432970((int)&guid, &v);
+            if (g_66450c->FindGuid_439460(&guid, v, name))
+            {
+                R439840Hdr hdr;
+                if (!g_66450c->Load_439C90(&hdr, name))
+                {
+                    char text[0x400];
+                    sprintf(text, GetString_4A2180(0x2418));
+                    M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+                NET480->M_4320E0(1);
+                g_664520->M_432110(name);
+                char* pname = hdr.players_5c4[hdr.field_590].name_10;
+                g_6645c4->M_41CE50();
+                NET480->M_42E2F0(pname);
+                new T4F1C80Setup(name);
+                g_6645c4->Set9BF_421710(1);
+                SCREENS->M_49F770("MP Setup Screen", 0);
+                SCREENS->M_49F960("Main Menu");
+                return 1;
+            }
+            else
+            {
+                char text[0x400];
+                sprintf(text, GetString_4A2180(0x2418));
+                M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                return 1;
+            }
+        }
+        new T4F0480MP;
+        g_6645c4->Set9BF_421710(0);
+        SCREENS->M_49F770("MP Setup Screen", 0);
+        SCREENS->M_49F960("Main Menu");
+        return 1;
+    case 0x17b1:
+    case 0x17b3:
+    case 0x17bb:
+        if (!field_c0c)
+            break;
+        g_664520->M_42D020(5);
+        field_c0c = 0;
+        g_664520->M_4328E0(0);
+        SCREENS->M_49F770("Main Menu", 0);
+        SCREENS->M_49F960("Status Screen");
+        g_6645c4->Hook_421EC0();
+        M_4A5CE0(0x2f55, 0, 0x1c2, 0x64, 1);
+        return 1;
+    case 0x17b2:
+        if (!field_c0c)
+            break;
+        g_664520->M_42D020(5);
+        field_c0c = 0;
+        g_664520->M_4328E0(0);
+        SCREENS->M_49F770("Main Menu", 0);
+        SCREENS->M_49F960("Status Screen");
+        g_6645c4->Hook_421EC0();
+        M_4A5CE0(0x25ca, 0, 0x1c2, 0x64, 1);
+        return 1;
+    }
+    return ((T4364F0*)this)->Other_4364F0(msg, wp);
 }
 #endif
 

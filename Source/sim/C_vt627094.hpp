@@ -37,7 +37,7 @@ struct T627094Map {
     short field_8eb4;             // +0x8eb4
     char pad_8eb6[0x8eec - 0x8eb6];
     class T627094Sounds* field_8eec; // +0x8eec
-    void M_482270(short* sx, short* sy, float x, float y, float z, int a, int b);
+    void M_482270(short* sx, short* sy, float x, float y, float z, short a, short b);
     void M_47C740(int x0, int y0, int x1, int y1, int a);
 };
 
@@ -50,7 +50,9 @@ public:
     unsigned char field_29;       // +0x29 game mode (0x52AA10)
     char pad_2a[0x34 - 0x2a];
     struct T627094Map* field_34;  // +0x34
-    char pad_38[0x4c - 0x38];
+    char pad_38[0x44 - 0x38];
+    class C_cluster_525610** field_44; // +0x44 sprite records (0x526FD0)
+    char pad_48[0x4c - 0x48];
     T627094Player** field_4c;     // +0x4c players (0x52AA10)
     char pad_50[0x5e - 0x50];
     short field_5e;               // +0x5e
@@ -116,6 +118,9 @@ public:
     unsigned char field_b2;       // +0xb2
     unsigned char field_b3;       // +0xb3
     unsigned char field_b4;       // +0xb4
+    char pad_b5[0xb8 - 0xb5];
+    float field_b8;               // +0xb8 footprint half-width
+    float field_bc;               // +0xbc footprint half-depth
 };
 
 class T627094Target {
@@ -140,6 +145,7 @@ public:
     virtual void SetFacing(short facing, int x, int y);                          // +0x20
     T627094Sprite(C_vt627094* o); // 0x41A420
     void M_41A690();
+    void Load_41A480(int fd, class C_cluster_525610** sprites); // 0x41A480
     void M_41A760(int g, int a, int b, int c, short d);
     void Other_41A820(int g);
     char pad_04[0x0c - 4];
@@ -157,6 +163,7 @@ public:
 };
 
 class C_vt627094;
+class T627094ObjList { public: void Add_49A260(C_vt627094* o); };
 class T627094Owner {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -182,7 +189,9 @@ public:
     virtual void V114(C_vt627094* a, int b, int c, int d);     // +0x114
     char pad_04[0x74 - 4];
     class T627094Gfx** field_74;  // +0x74
-    char pad_78[0x84 - 0x78];
+    class T627094ObjList* field_78; // +0x78 object lists (0x526FD0: plain / flagged +0x49 / +0x4a)
+    class T627094ObjList* field_7c; // +0x7c
+    class T627094ObjList* field_80; // +0x80
     class T627094Cells* field_84; // +0x84
     T627094Vis* field_88;         // +0x88
     T627094Proto* field_8c;       // +0x8c
@@ -237,6 +246,13 @@ public:
     virtual void v3e(); virtual void v3f(); virtual void v40(); virtual void v41();
     virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
     virtual float Speed_118();                                 // +0x118 (0x48E2D0 in the unit)
+#define V627094_4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V627094_4(47) V627094_4(48) V627094_4(49) V627094_4(50) V627094_4(51) V627094_4(52)
+    V627094_4(53) V627094_4(54) V627094_4(55) V627094_4(56) V627094_4(57) V627094_4(58)
+    V627094_4(59) V627094_4(60) V627094_4(61) V627094_4(62) V627094_4(63)
+#undef V627094_4
+    virtual void v8b(); virtual void v8c(); virtual void v8d();
+    virtual T627094Sprite* NewSprite_238();                    // +0x238 (0x527500)
 
     int field_04;                 // +0x04
     T627094Unit* field_08;        // +0x08
@@ -292,6 +308,7 @@ public:
     int Other_52C190(int v);
 
     void M_52AA10();
+    void M_52AB60();
     void Log_52BCA0(char* fmt, ...);   // vtable +0x168 (variadic)
     char Sound_52BEA0();
     int HasGroup_52C040();
@@ -301,10 +318,12 @@ public:
     T627094Sprite* NewSprite_527500();
     char Sound_52BDB0(int a, int b);
     int Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, float z);
+    void Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y, float z); // vtable slot
     void M_527560();
     void M_5275B0();
     void Draw_5276E0(int area, short x, short y, int d);
     void M_527AE0(int area, short x, short y);
+    void DrawFrameBack_5283B0(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_back
     char Update_529640();
     void UpdateDamage_529870();
     void Set_52C120();

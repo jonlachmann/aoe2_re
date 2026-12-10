@@ -53,7 +53,7 @@ public:
     virtual void slot_64(int w, int h);                       // +0x100 resize to (w, h)
     virtual int slot_65(C_vt621F6C* parent, void* out, int text, int text2,
                         int x, int y, int w, int h, int a9, int a10, int a11); // +0x104 (0x4A3D40)
-    virtual void slot_66(int a1, int a2, int a3, int a4, int a5, int a6,
+    virtual int slot_66(int a1, int a2, int a3, int a4, int a5, int a6,
                          int a7, int a8, int a9, int a10, int a11);
     virtual int slot_67(C_vt621F6C* parent, void* out, int x, int y, int w,
                         int h, int font, int id);              // +0x10C (0x4A4010)
@@ -117,6 +117,7 @@ public:
     void M_4A2AC0();
     void M_4A2C70();
     void SetupShadowArea_4A2D50(int force);
+    void Draw_4A2F40();           // 0x4A2F40 panel_ez draw (body: S4A2F40 in C_vt621F6C.cpp)
     int M_4A3370(int a1, int a2, int a3, int a4, int a5);
     void M_4A33C0(char* a1, int a2);
     int M_4A3430(char* Str, int FileHandle);
@@ -140,6 +141,10 @@ public:
     int M_4A6290(char a1, int a2, int a3);
     int M_4A6360(class T4A6360Panel* a1, int a2, int a3, int a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
+    void M_4A66A0(class S4BBA00* a1);   // apply text colours/style to a text panel
+    int M_4A6730(C_vt621F6C* parent, class C_vt62C064** out, int a3, int a4,
+                 int a5, int a6, int c7, int c8, int c9, int c10, int a11,
+                 int a12);                              // slot +0x154
     void Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h); // slot +0x158
     void M_4A5CE0(int text, int a2, int a3, int a4, int a5);   // message box by string id
     void M_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
@@ -191,6 +196,7 @@ public:
     int M_4A5480(int parent, class T4A5480Scroll** out,
                  class T4A5480Owner* owner, int a4, int x, int y, int w,
                  int h);
+    void Set_4A64F0();
     void M_4A6520(C_vt621F6C* child, int id, int a3);
     int M_4A5640(int parent, class T4A5640Scroll** out, int a3, int a4,
                  int a5, int x, int y, int w, int h);

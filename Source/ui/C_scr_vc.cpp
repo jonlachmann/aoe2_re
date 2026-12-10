@@ -7,6 +7,134 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 
+// 0x51E060 — ctor ("Mission Dialog", background "scr9"/0xC38C): title from
+// the scenario file name (extension cut) or string 0x2655, the text panel with
+// its scroll bar, OK and the three page buttons (radio group); show the first
+// available page (scenario / victory / hints text), hide the page buttons when
+// only one exists and the text panel when none does.
+// WIP (5 lines, prologue scheduling only): the original stores the page count
+// byte right after the EH state and +0x800 after the vptr; ours stores the
+// count after +0x804 and +0x800 before the vptr. Tried +0x800 in body/mem-init,
+// count declaration order/assignment, permute.py (no gain).
+#ifndef MATCHED_NATIVE
+#include "ui/C_pnl_txt.hpp"
+#include "ui/C_pnl_btn.hpp"
+#include <string.h>
+#pragma intrinsic(strcpy, strlen)
+class B51E060 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
+public:
+    virtual void vslot_00(int a1);
+    B51E060(char* name);          // 0x4B9B30
+    ~B51E060();                   // 0x4B9B50
+    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    void SetupShadowArea_4A2D50(int force);
+    char* Str_4A2180(int id);
+    int M_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);
+    int M_4A55F0(void* out, void* list, int a3);
+    int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+                 int a9, int a10, int a11);
+    void SetCurrChild_4A1DD0(void* child);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x328 - 0xe0];
+    unsigned char field_328[6];   // +0x328 bevel colours
+    char pad_32e[0x7e4 - 0x32e];
+};
+class T51E060Scn {
+public:
+    char* Name_4CE680();
+    char* Text_4CFA00(int i);
+};
+class T51E060World { public: char pad_00[0x6c]; T51E060Scn* field_6c; };
+class C_scr_vc_51E060 : public B51E060 {
+public:
+    virtual void vslot_00(int a1);
+    C_scr_vc_51E060(char* text, char fromGame, int pic);
+    C_vt621F6C* field_7e4;        // +0x7E4
+    C_pnl_txt* field_7e8;         // +0x7E8
+    C_vt621F6C* field_7ec;        // +0x7EC
+    C_pnl_btn* field_7f0;         // +0x7F0
+    C_pnl_btn* field_7f4[3];      // +0x7F4
+    unsigned char field_800;      // +0x800
+    char pad_801[3];
+    int field_804;                // +0x804
+};
+static inline T51E060World* W51E060() { return (T51E060World*)g_6645c4->field_41c; }
+WIP_FUNC(0x51E060)
+C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
+    : B51E060("Mission Dialog"), field_7e4(0), field_7e8(0), field_7ec(0), field_7f0(0),
+      field_800(fromGame), field_804(0)
+{
+    char count = 0;
+    char title[260];
+    char bg[260];
+    for (int i = 0; i < 3; i++)
+        field_7f4[i] = 0;
+    strcpy(bg, "scr9");
+    int dd = g_6645c4->field_6c;
+    if (!M_4B9B60(dd, bg, 0xc38c, 1)) {
+        field_dc = 1;
+        return;
+    }
+    SetupShadowArea_4A2D50(0);
+    char* n = W51E060()->field_6c->Name_4CE680();
+    if (n && *n) {
+        strcpy(title, n);
+        title[strlen(n) - 4] = 0;
+    } else {
+        strcpy(title, Str_4A2180(0x2655));
+    }
+    M_4A4830(this, &field_7e4, title, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
+    M_4A4830(this, &field_7e8, text, 0x8e, 0x195, 0x229, 0x7a, 0xb, 0, 0, 1);
+    M_4A55F0(&field_7ec, field_7e8, 0x14);
+    field_7e8->slot_67(0, field_328[0], field_328[1], field_328[2], field_328[3],
+                       field_328[4], field_328[5]);
+    field_7e8->M_4BBA80(0, 0xc8c8c8);
+    M_4A3D40(this, &field_7f0, 0xfa1, 0, 0x25d, 0x230, 0xbe, 0x25, 0, 0, 0);
+    M_4A3D40(this, &field_7f4[0], 0x2a31, 0, 5, 0x230, 0xbe, 0x25, 0, -1, 0);
+    M_4A3D40(this, &field_7f4[1], 0x2a32, 0, 0xcd, 0x230, 0xbe, 0x25, 0, -1, 0);
+    M_4A3D40(this, &field_7f4[2], 0x2a37, 0, 0x195, 0x230, 0xbe, 0x25, 0, -1, 0);
+    for (int k = 0; k < 3; k++)
+        field_7f4[k]->M_4AF400(field_7f4, 3);
+    if (W51E060()->field_6c->Text_4CFA00(0)) {
+        field_7e8->slot_63(W51E060()->field_6c->Text_4CFA00(0), 0);
+        field_7f4[1]->M_4AF870();
+        count = 1;
+    } else {
+        field_7f4[1]->slot_05(0);
+    }
+    if (W51E060()->field_6c->Text_4CFA00(4)) {
+        if (!count) {
+            field_7e8->slot_63(W51E060()->field_6c->Text_4CFA00(4), 0);
+            field_7f4[0]->M_4AF870();
+        }
+        count++;
+    } else {
+        field_7f4[0]->slot_05(0);
+    }
+    if (W51E060()->field_6c->Text_4CFA00(1)) {
+        if (!count) {
+            field_7e8->slot_63(W51E060()->field_6c->Text_4CFA00(1), 0);
+            field_7f4[2]->M_4AF870();
+        }
+        count++;
+    } else {
+        field_7f4[2]->slot_05(0);
+        if (!count)
+            field_7e8->slot_05(0);
+    }
+    if (count == 1) {
+        field_7f4[0]->slot_05(0);
+        field_7f4[1]->slot_05(0);
+        field_7f4[2]->slot_05(0);
+    }
+    SetCurrChild_4A1DD0(field_7f0);
+    field_804 = pic;
+}
+#pragma function(strcpy, strlen)
+#endif
+
 class Td51e520 {
 public:
     void Other_51e520();

@@ -104,3 +104,197 @@ void C_vt629458::M_54CF90(unsigned char v)
     if (v != 0)
         Vat_5C(2);
 }
+
+// 0x54CFB0 — set state (vtable +0x5C): state 7 (monument held) hides
+// the unit from, then re-reveals it to, every other player, arms the 0x422260
+// countdown unless the world's +0x200 flag is set and announces 0x6D; state
+// 6 reveals it to the others and announces 0x6C (both with the +0x40 time).
+#ifndef MATCHED_NATIVE
+#include "engine-late/C_vt62D238.hpp"
+class U54CFB0 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void Update_74();
+    virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v3a(); virtual void v3b();
+    virtual void Vis_F0(void* player, int a, int b, int c);   // +0xF0
+    virtual void Unvis_F4(void* player, int a, int b, int c);   // +0xF4
+    int field_04;                 // +0x04
+    char pad_08[0x0c - 0x08];
+    T54CC60Player* owner_0c;      // +0x0C
+    char pad_10[0x48 - 0x10];
+    unsigned char state_48;       // +0x48
+    char pad_49[0x21d - 0x49];
+    char b21d;                    // +0x21D
+};
+class W54D120 { public: char pad_00[0xa8]; float dt_a8; };
+class P54D120 {
+public:
+    char pad_00[0x8c];
+    W54D120* world_8c;            // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+    char pad_a0[0xa2 - 0xa0];
+    char bA2;                     // +0xA2
+    void M_4ACBC0();
+};
+class C_vt629458_54CFB0 : public T54CC60Action {
+public:
+    float f40;                    // +0x40
+    unsigned char b44;            // +0x44
+    unsigned char b45;            // +0x45
+    void SetState_54CFB0(unsigned char st);
+    char Update_54D120();
+};
+MATCH_FUNC(0x54CFB0)
+void C_vt629458_54CFB0::SetState_54CFB0(unsigned char st)
+{
+    state_0c = st;
+    switch (st) {
+    case 7: {
+        T5E5CF0Player** players = g_6645c4->field_41c->players_4c;
+        int n = g_6645c4->field_41c->player_count_48;
+        for (int i = 1; i < n; i++) {
+            if (i != ((U54CFB0*)unit_08)->owner_0c->f9c) {
+                ((U54CFB0*)unit_08)->Unvis_F4(players[i], 1, -1, 0);
+                ((U54CFB0*)unit_08)->Vis_F0(players[i], 0, -1, 0);
+            }
+        }
+        if (!g_6645c4->field_41c->field_200)
+            g_6645c4->SetBound_422260(((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40);
+        g_6645c4->Notify_40(0x6d, ((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40,
+                            ((U54CFB0*)unit_08)->field_04, 0);
+        break;
+    }
+    case 6: {
+        T5E5CF0Player** players = g_6645c4->field_41c->players_4c;
+        int n = g_6645c4->field_41c->player_count_48;
+        for (int i = 1; i < n; i++)
+            if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
+                ((U54CFB0*)unit_08)->Vis_F0(players[i], 1, -1, 0);
+        g_6645c4->Notify_40(0x6c, ((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40,
+                            ((U54CFB0*)unit_08)->field_04, 0);
+        break;
+    }
+    }
+}
+
+// 0x54D120 — update: state 2 waits for the unit (+0x21D clear, then state 6),
+// state 6 for its owner to hold it (unit state 2, then state 7); state 7
+// counts the +0x2C timer down at twice the world rate, mirrors it into the
+// 0x422260 countdown, warns at 1000 / 500 (0x82 / 0x83, once each) and ends
+// the game for the owner (0x4ACBC0, world +0x2A = 100) when it runs out.
+MATCH_FUNC(0x54D120)
+char C_vt629458_54CFB0::Update_54D120()
+{
+    U54CFB0* u = (U54CFB0*)unit_08;
+    if (((P54D120*)u->owner_0c)->bA2)
+        u->Update_74();
+    switch (state_0c) {
+    case 7:
+        if (f2c > 0.0f) {
+            U54CFB0* v = (U54CFB0*)unit_08;
+            f2c = f2c - ((P54D120*)v->owner_0c)->world_8c->dt_a8 * 2.0f;
+            if (f2c < 0.0f)
+                f2c = 0.0f;
+            if (g_6645c4->field_41c->field_200)
+                break;
+            g_6645c4->SetBound_422260(((P54D120*)v->owner_0c)->id_9c, (int)f2c);
+            if (f2c == 0.0f) {
+                ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->M_4ACBC0();
+                g_6645c4->field_41c->game_over_2a = 100;
+                return 0;
+            }
+            int t = (int)f2c;
+            if (t < 1000 && !b44) {
+                g_6645c4->Notify_40(0x82, ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->id_9c, 1000,
+                                    ((U54CFB0*)unit_08)->field_04, 0);
+                b44 = 1;
+            }
+            if (t < 500 && !b45) {
+                g_6645c4->Notify_40(0x83, ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->id_9c, 500,
+                                    ((U54CFB0*)unit_08)->field_04, 0);
+                b45 = 1;
+            }
+        }
+        break;
+    case 6:
+        if (((U54CFB0*)unit_08)->state_48 == 2)
+            ((C_vt629458*)this)->Vat_5C(7);
+        break;
+    case 2:
+        if (!((U54CFB0*)unit_08)->b21d)
+            ((C_vt629458*)this)->Vat_5C(6);
+        break;
+    }
+    return 0;
+}
+
+// 0x54CDE0 — dtor: unless the game is over, drop the visibility the held
+// monument gave (state 6: the others' +1 reveal, state 7: the hide) and, for
+// state 7 outside scenarios, clear the owner's 0x422240 countdown and re-arm
+// it (0x422260) when the owner holds another type-0x114 unit; announce 0x6E.
+// Then the base action dtor 0x409630.
+// WIP: 2 spots: before the 0x422240 / 0x422260 calls the original loads the
+// id into edx and g_6645c4 into ecx before the push; ours loads the id into
+// ecx, pushes, then g_6645c4 (tried id/arg locals, an inline g getter).
+class M54CDE0 { public: char pad_00[0x10]; short id_10; };
+class G54CDE0 {
+public:
+    char pad_00[8];
+    M54CDE0* master_08;           // +0x08
+    char pad_0c[0x48 - 0x0c];
+    unsigned char state_48;       // +0x48
+};
+struct L54CDE0 { char pad_00[4]; G54CDE0** items_4; int count_8; };
+class P54CDE0 { public: char pad_00[0x78]; L54CDE0* units_78; char pad_7c[0x9c - 0x7c]; int id_9c; };
+class C_vt629458_54CDE0 : public T54CC60Action {
+public:
+    ~C_vt629458_54CDE0();
+    float f40;                    // +0x40
+};
+WIP_FUNC(0x54CDE0)
+C_vt629458_54CDE0::~C_vt629458_54CDE0()
+{
+    if (!g_6645c4->field_41c->game_state_29) {
+        T5E5CF0Player** players = g_6645c4->field_41c->players_4c;
+        int n = g_6645c4->field_41c->player_count_48;
+        int i;
+        if (state_0c == 6) {
+            for (i = 1; i < n; i++)
+                if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
+                    ((U54CFB0*)unit_08)->Unvis_F4(players[i], 1, -1, 0);
+        }
+        if (state_0c == 7) {
+            for (i = 1; i < n; i++)
+                if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
+                    ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
+            if (!g_6645c4->field_41c->field_200) {
+                G54CDE0* u = (G54CDE0*)unit_08;
+                P54CDE0* pl = (P54CDE0*)((U54CFB0*)u)->owner_0c;
+                int found = 0;
+                G54CDE0** items = pl->units_78->items_4;
+                int cnt = pl->units_78->count_8;
+                for (int j = 0; j < cnt; j++) {
+                    G54CDE0* o = items[j];
+                    if (o != u && o->master_08->id_10 == 0x114 && o->state_48 >= 2) {
+                        found = 1;
+                        break;
+                    }
+                }
+                g_6645c4->Clear_422240(pl->id_9c);
+                if (found)
+                    g_6645c4->SetBound_422260(((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40);
+            }
+        }
+        g_6645c4->Notify_40(0x6e, ((U54CFB0*)unit_08)->owner_0c->f9c, 0,
+                            ((U54CFB0*)unit_08)->field_04, 0);
+    }
+}
+#endif

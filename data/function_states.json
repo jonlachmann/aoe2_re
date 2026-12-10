@@ -18724,9 +18724,11 @@
   "names": [],
   "size": 596,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -19145,9 +19147,10 @@
   "size": 241,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
-   "Source/game/C_cluster_42A9F0.hpp"
+   "Source/game/C_cluster_42A9F0.hpp",
+   "Source/game/C_global_66451C.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -19183,9 +19186,11 @@
   "names": [],
   "size": 492,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -19349,9 +19354,11 @@
   "names": [],
   "size": 520,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -20128,9 +20135,11 @@
   "names": [],
   "size": 645,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -20257,9 +20266,11 @@
   "names": [],
   "size": 609,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "promoted",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -20294,9 +20305,11 @@
   "names": [],
   "size": 589,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -20353,9 +20366,11 @@
   "names": [],
   "size": 447,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -20364,9 +20379,11 @@
   "names": [],
   "size": 345,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -20518,9 +20535,11 @@
   "names": [],
   "size": 347,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -20803,9 +20822,11 @@
   "names": [],
   "size": 603,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 6,
   "imports": []
  },
@@ -20998,9 +21019,11 @@
   "names": [],
   "size": 209,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -21441,9 +21464,11 @@
   "names": [],
   "size": 233,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 3,
   "imports": []
  },
@@ -24450,8 +24475,9 @@
   "size": 272,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
+   "Source/game/C_cluster_438F10.cpp",
    "Source/game/C_cluster_439840.hpp"
   ],
   "ncalls_out": 2,
@@ -24567,9 +24593,11 @@
   "names": [],
   "size": 209,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_669558.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -24578,9 +24606,11 @@
   "names": [],
   "size": 234,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/C_global_669558.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -26242,9 +26272,11 @@
   "names": [],
   "size": 153,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "matched",
+  "files": [
+   "Source/game/free_game.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -28102,8 +28134,10 @@
   "size": 291,
   "is_thunk": false,
   "module": "gfx",
-  "state": "lifted",
-  "files": [],
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_diam_map_rge.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -28156,9 +28190,11 @@
   "names": [],
   "size": 401,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_diam_map_rge.cpp"
+  ],
   "ncalls_out": 7,
   "imports": []
  },
@@ -28185,17 +28221,6 @@
   "files": [
    "Source/gfx/C_diam_map_rge.cpp"
   ],
-  "ncalls_out": 4,
-  "imports": []
- },
- "0x445380": {
-  "name": "sub_00445380",
-  "names": [],
-  "size": 192,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
   "ncalls_out": 4,
   "imports": []
  },
@@ -28263,9 +28288,11 @@
   "names": [],
   "size": 167,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_diam_map_rge.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -28274,9 +28301,11 @@
   "names": [],
   "size": 150,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_diam_map_rge.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -28298,9 +28327,11 @@
   "names": [],
   "size": 65,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_diam_map_rge.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -28378,9 +28409,11 @@
   "names": [],
   "size": 337,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/free_gfx.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -28504,9 +28537,11 @@
   "names": [],
   "size": 277,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/free_gfx.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -28609,17 +28644,6 @@
   "state": "lifted",
   "files": [],
   "ncalls_out": 3,
-  "imports": []
- },
- "0x447A20": {
-  "name": "sub_00447A20",
-  "names": [],
-  "size": 436,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 7,
   "imports": []
  },
  "0x447BB7": {
@@ -29002,9 +29026,11 @@
   "names": [],
   "size": 480,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F084.cpp"
+  ],
   "ncalls_out": 20,
   "imports": []
  },
@@ -29034,17 +29060,6 @@
   "name": "sub_0044A543",
   "names": [],
   "size": 301,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 8,
-  "imports": []
- },
- "0x44A670": {
-  "name": "sub_0044A670",
-  "names": [],
-  "size": 232,
   "is_thunk": false,
   "module": "unclassified",
   "state": "lifted",
@@ -29134,9 +29149,11 @@
   "names": [],
   "size": 139,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F084.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -29145,9 +29162,11 @@
   "names": [],
   "size": 139,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F084.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -29156,9 +29175,11 @@
   "names": [],
   "size": 138,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F084.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -29167,9 +29188,11 @@
   "names": [],
   "size": 139,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F084.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -29230,9 +29253,11 @@
   "names": [],
   "size": 858,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F268.cpp"
+  ],
   "ncalls_out": 7,
   "imports": []
  },
@@ -29366,9 +29391,11 @@
   "names": [],
   "size": 434,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F3CC.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -29484,9 +29511,11 @@
   "names": [],
   "size": 677,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F71C.cpp"
+  ],
   "ncalls_out": 9,
   "imports": []
  },
@@ -29651,9 +29680,11 @@
   "names": [],
   "size": 770,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F900.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -29712,9 +29743,11 @@
   "names": [],
   "size": 474,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61F900.cpp"
+  ],
   "ncalls_out": 7,
   "imports": []
  },
@@ -29734,9 +29767,11 @@
   "names": [],
   "size": 487,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61FB64.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -29771,9 +29806,11 @@
   "names": [],
   "size": 895,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61FB64.cpp"
+  ],
   "ncalls_out": 23,
   "imports": []
  },
@@ -29863,9 +29900,11 @@
   "names": [],
   "size": 260,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt61FD48.cpp"
+  ],
   "ncalls_out": 9,
   "imports": []
  },
@@ -29900,9 +29939,11 @@
   "names": [],
   "size": 139,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61FD48.cpp"
+  ],
   "ncalls_out": 3,
   "imports": []
  },
@@ -29924,9 +29965,11 @@
   "names": [],
   "size": 176,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt61FD48.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -29974,9 +30017,11 @@
   "names": [],
   "size": 477,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt61FEAC.cpp"
+  ],
   "ncalls_out": 6,
   "imports": []
  },
@@ -30429,9 +30474,11 @@
   "names": [],
   "size": 124,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -30440,9 +30487,11 @@
   "names": [],
   "size": 143,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -30451,9 +30500,11 @@
   "names": [],
   "size": 230,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -30462,9 +30513,11 @@
   "names": [],
   "size": 305,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -30484,9 +30537,11 @@
   "names": [],
   "size": 538,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 7,
   "imports": []
  },
@@ -31479,9 +31534,11 @@
   "names": [],
   "size": 66,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -31668,9 +31725,11 @@
   "names": [],
   "size": 370,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -31679,9 +31738,11 @@
   "names": [],
   "size": 370,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -32870,9 +32931,11 @@
   "names": [],
   "size": 96,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -32881,9 +32944,11 @@
   "names": [],
   "size": 92,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -32914,9 +32979,11 @@
   "names": [],
   "size": 97,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -32925,9 +32992,11 @@
   "names": [],
   "size": 35,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -32936,9 +33005,11 @@
   "names": [],
   "size": 114,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -32947,9 +33018,11 @@
   "names": [],
   "size": 146,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -32958,9 +33031,11 @@
   "names": [],
   "size": 77,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -33145,9 +33220,11 @@
   "names": [],
   "size": 48,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -37697,9 +37774,11 @@
   "names": [],
   "size": 375,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -37708,9 +37787,11 @@
   "names": [],
   "size": 382,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -37745,9 +37826,11 @@
   "names": [],
   "size": 291,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -37810,9 +37893,11 @@
   "names": [],
   "size": 407,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -38125,9 +38210,11 @@
   "names": [],
   "size": 362,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -38136,9 +38223,11 @@
   "names": [],
   "size": 317,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -38147,9 +38236,11 @@
   "names": [],
   "size": 368,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -38169,9 +38260,11 @@
   "names": [],
   "size": 363,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 6,
   "imports": []
  },
@@ -38316,9 +38409,11 @@
   "names": [],
   "size": 403,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 5,
   "imports": []
  },
@@ -38327,9 +38422,11 @@
   "names": [],
   "size": 431,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 4,
   "imports": []
  },
@@ -38447,9 +38544,11 @@
   "names": [],
   "size": 284,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -38484,9 +38583,11 @@
   "names": [],
   "size": 277,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt620A64.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -57721,17 +57822,6 @@
   "state": "lifted",
   "files": [],
   "ncalls_out": 1,
-  "imports": []
- },
- "0x4B27DF": {
-  "name": "sub_004B27DF",
-  "names": [],
-  "size": 15,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
   "imports": []
  },
  "0x4B27EB": {
@@ -77410,17 +77500,6 @@
   "ncalls_out": 21,
   "imports": []
  },
- "0x4F3EB0": {
-  "name": "sub_004F3EB0",
-  "names": [],
-  "size": 1071,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 21,
-  "imports": []
- },
  "0x4F3EC4": {
   "name": "sub_004F3EC4",
   "names": [],
@@ -77568,17 +77647,6 @@
   "name": "sub_004F45E8",
   "names": [],
   "size": 44,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 8,
-  "imports": []
- },
- "0x4F4614": {
-  "name": "sub_004F4614",
-  "names": [],
-  "size": 422,
   "is_thunk": false,
   "module": "unclassified",
   "state": "lifted",
@@ -80963,17 +81031,6 @@
   "state": "lifted",
   "files": [],
   "ncalls_out": 5,
-  "imports": []
- },
- "0x5001D0": {
-  "name": "sub_005001D0",
-  "names": [],
-  "size": 23,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
   "imports": []
  },
  "0x5001F0": {
@@ -87698,17 +87755,6 @@
   "ncalls_out": 14,
   "imports": []
  },
- "0x51DA30": {
-  "name": "sub_0051DA30",
-  "names": [],
-  "size": 1293,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 14,
-  "imports": []
- },
  "0x51DA31": {
   "name": "sub_0051DA31",
   "names": [],
@@ -94093,17 +94139,6 @@
   "ncalls_out": 2,
   "imports": []
  },
- "0x5332F2": {
-  "name": "sub_005332F2",
-  "names": [],
-  "size": 539,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 2,
-  "imports": []
- },
  "0x5332FF": {
   "name": "sub_005332FF",
   "names": [],
@@ -98977,9 +99012,11 @@
   "names": [],
   "size": 131,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61CE24.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -102823,17 +102860,6 @@
   "name": "sub_00544431",
   "names": [],
   "size": 31,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
-  "imports": []
- },
- "0x544450": {
-  "name": "sub_00544450",
-  "names": [],
-  "size": 293,
   "is_thunk": false,
   "module": "unclassified",
   "state": "lifted",
@@ -109191,17 +109217,6 @@
   "name": "sub_0054FF91",
   "names": [],
   "size": 110,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 29,
-  "imports": []
- },
- "0x54FFFF": {
-  "name": "sub_0054FFFF",
-  "names": [],
-  "size": 682,
   "is_thunk": false,
   "module": "unclassified",
   "state": "lifted",
@@ -145444,28 +145459,6 @@
   "ncalls_out": 24,
   "imports": []
  },
- "0x5B1B2E": {
-  "name": "sub_005B1B2E",
-  "names": [],
-  "size": 411,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 2,
-  "imports": []
- },
- "0x5B1B36": {
-  "name": "sub_005B1B36",
-  "names": [],
-  "size": 11,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 1,
-  "imports": []
- },
  "0x5B1B3C": {
   "name": "sub_005B1B3C",
   "names": [],
@@ -150526,61 +150519,6 @@
   "state": "lifted",
   "files": [],
   "ncalls_out": 23,
-  "imports": []
- },
- "0x5BBD91": {
-  "name": "sub_005BBD91",
-  "names": [],
-  "size": 212,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 4,
-  "imports": []
- },
- "0x5BBDCD": {
-  "name": "sub_005BBDCD",
-  "names": [],
-  "size": 152,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 4,
-  "imports": []
- },
- "0x5BBE21": {
-  "name": "sub_005BBE21",
-  "names": [],
-  "size": 68,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 5,
-  "imports": []
- },
- "0x5BBE65": {
-  "name": "sub_005BBE65",
-  "names": [],
-  "size": 1000,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 1,
-  "imports": []
- },
- "0x5BBE7C": {
-  "name": "sub_005BBE7C",
-  "names": [],
-  "size": 977,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
   "imports": []
  },
  "0x5BBE86": {
@@ -164672,39 +164610,6 @@
   "ncalls_out": 3,
   "imports": []
  },
- "0x5E2521": {
-  "name": "sub_005E2521",
-  "names": [],
-  "size": 7,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
-  "imports": []
- },
- "0x5E2528": {
-  "name": "sub_005E2528",
-  "names": [],
-  "size": 168,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 3,
-  "imports": []
- },
- "0x5E25C0": {
-  "name": "sub_005E25C0",
-  "names": [],
-  "size": 16,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
-  "imports": []
- },
  "0x5E25D0": {
   "name": "sub_005E25D0",
   "names": [],
@@ -168219,30 +168124,8 @@
   "ncalls_out": 1,
   "imports": []
  },
- "0x5ED9BF": {
-  "name": "sub_005ED9BF",
-  "names": [],
-  "size": 9,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
-  "imports": []
- },
  "0x5ED9C1": {
   "name": "sub_005ED9C1",
-  "names": [],
-  "size": 7,
-  "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
-  "ncalls_out": 0,
-  "imports": []
- },
- "0x5ED9C8": {
-  "name": "sub_005ED9C8",
   "names": [],
   "size": 7,
   "is_thunk": false,

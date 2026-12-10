@@ -30,12 +30,7 @@ C_cluster_5C30C0* C_cluster_5C30C0::Init_5C30C0(int a1)
 // = "research a tech" (+0x20 tech id, met once the owner's tech tree +0x102C
 // reports state 3); other types go to the base switch 0x5D0820.
 class T5C3100Tech { public: short State_5903AB(short tech); };
-class C_vt62C5A4 : public C_cluster_5C30C0 {
-public:
-    void Check_5C30E0(ScoreNode5C30C0* n);
-    void Tech_5C3100(ScoreNode5C30C0* n);
-    bool AddTech_5C3140(unsigned char group, int tech);
-};
+// C_vt62C5A4 is declared in C_cluster_5C30C0.hpp.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C30E0)
 void C_vt62C5A4::Check_5C30E0(ScoreNode5C30C0* n)
@@ -68,6 +63,117 @@ bool C_vt62C5A4::AddTech_5C3140(unsigned char group, int tech)
         return true;
     }
     return false;
+}
+
+// 0x5CFFB0 — load constructor: version (when `has_ver`), node count and
+// state, then each 0x34-byte node (object / player ids resolved through the
+// owner's world, players through `remap`; unresolved ids mark the node n/a),
+// and from version 1.0 the +0x1C/+0x18 score items (2.0 adds +0x20/+0x24).
+extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
+MATCH_FUNC(0x5CFFB0)
+C_cluster_5C30C0* C_cluster_5C30C0::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap,
+                                                 char has_ver)
+{
+    int o24;
+    int o28;
+    int pid;
+    int cnt;
+    int i;
+    unsigned char* kind;
+    float ver;
+    vtbl_0 = 0x62cbac;
+    if (has_ver == 1)
+        rge_read_4BE980(fd, &ver, 4);
+    else
+        ver = 0.0f;
+    rge_read_4BE980(fd, &field_8, 4);
+    rge_read_4BE980(fd, &field_10, 1);
+    head_4 = 0;
+    ScoreNode5C30C0** link = &head_4;
+    owner_C = owner;
+    for (i = 0; i < field_8; i++) {
+        ScoreNode5C30C0* n = (ScoreNode5C30C0*)sub_5F8FF0(1, 0x34);
+        rge_read_4BE980(fd, &n->type, 1);
+        rge_read_4BE980(fd, &n->obj_type, 4);
+        rge_read_4BE980(fd, &pid, 4);
+        rge_read_4BE980(fd, &n->x0, 4);
+        rge_read_4BE980(fd, &n->y0, 4);
+        rge_read_4BE980(fd, &n->x1, 4);
+        rge_read_4BE980(fd, &n->y1, 4);
+        rge_read_4BE980(fd, &n->amount_1c, 4);
+        rge_read_4BE980(fd, &n->amount_20, 4);
+        rge_read_4BE980(fd, &o24, 4);
+        rge_read_4BE980(fd, &o28, 4);
+        rge_read_4BE980(fd, &n->group_2c, 1);
+        rge_read_4BE980(fd, &n->allied_2d, 1);
+        kind = &n->kind_2e;
+        rge_read_4BE980(fd, kind, 1);
+        n->obj_28 = 0;
+        n->obj_24 = 0;
+        n->player = 0;
+        *link = n;
+        link = &n->next_30;
+        if (o24 >= 0) {
+            for (int j = 0; j < owner_C->world->num_players; j++) {
+                n->obj_24 = owner_C->world->players[j]->objects->Find_49AA90(o24);
+                if (n->obj_24)
+                    break;
+            }
+        }
+        if (o24 >= 0 && !n->obj_24)
+            *kind = 3;
+        if (o28 >= 0)
+            n->obj_28 = owner_C->objects->Find_49AA90(o28);
+        if (pid >= 0) {
+            if (remap)
+                pid = remap[pid];
+            if (pid >= 0) {
+                n->player = owner_C->world->players[pid];
+                if (n->player && !n->obj_28 && o28 >= 0)
+                    n->obj_28 = n->player->objects->Find_49AA90(o28);
+            } else
+                *kind = 3;
+        } else
+            n->player = 0;
+        if (o28 >= 0 && !n->obj_28)
+            *kind = 3;
+    }
+    field_14 = 0;
+    field_18 = 0;
+    if (ver >= 1.0) {
+        rge_read_4BE980(fd, &field_1C, 4);
+        rge_read_4BE980(fd, &cnt, 4);
+        if (ver >= 2.0) {
+            rge_read_4BE980(fd, &field_20, 4);
+            rge_read_4BE980(fd, &field_24, 4);
+        }
+        for (i = 0; i < cnt; i++) {
+            ScoreItem5C30C0* it = NewItem_5D17E0(0, 0);
+            rge_read_4BE980(fd, &it->type, 1);
+            rge_read_4BE980(fd, &it->disabled, 1);
+            rge_read_4BE980(fd, &it->attr, 4);
+            rge_read_4BE980(fd, &it->divisor, 4);
+            rge_read_4BE980(fd, &it->points, 4);
+            rge_read_4BE980(fd, &it->value, 4);
+            rge_read_4BE980(fd, &it->tag_2, 1);
+            rge_read_4BE980(fd, &it->tag_4, 1);
+            rge_read_4BE980(fd, &it->best, 4);
+            if (field_1C < 0)
+                it->points = 0;
+            if (ver >= 2.0) {
+                rge_read_4BE980(fd, &it->attr2, 4);
+                rge_read_4BE980(fd, &it->best2, 4);
+            } else {
+                it->attr2 = 0;
+                it->best2 = 0;
+            }
+        }
+        if (field_1C < 0)
+            field_1C = 0;
+    } else
+        field_1C = 0;
+    return this;
 }
 
 MATCH_FUNC(0x5D0370)
@@ -880,6 +986,56 @@ void C_cluster_5C30C0::Clear_5D1580()
 {
     while (head_4)
         Update_5D1540(head_4);
+}
+
+// 0x5D15A0 — debug text of a condition node (sprintf into a 200-byte
+// buffer, returned as a fresh heap copy through 0x499C40).
+#include <stdio.h>
+extern void __cdecl sub_499C40(void** a1, char* a2);
+MATCH_FUNC(0x5D15A0)
+char* C_cluster_5C30C0::Describe_5D15A0(ScoreNode5C30C0* n)
+{
+    char* r = 0;
+    char buf[200];
+    switch (n->type) {
+    case 0:
+        sprintf(buf, "Capture %s", n->obj_24->master->name_8);
+        break;
+    case 1:
+        sprintf(buf, "Create %d %s", n->amount_1c, n->player->masters_74[n->obj_type]->name_8);
+        break;
+    case 8:
+        sprintf(buf, "Create %d %s in area (%f, %f) - (%f, %f)", n->amount_1c,
+                n->player->masters_74[n->obj_type]->name_8, (double)n->x0, (double)n->y0,
+                (double)n->x1, (double)n->y1);
+        break;
+    case 2:
+        sprintf(buf, "Destroy %s", n->obj_24->master->name_8);
+        break;
+    case 3:
+        sprintf(buf, "Destroy %d %s of player %d", n->amount_1c,
+                n->player->masters_74[n->obj_type]->name_8, n->player->id);
+        break;
+    case 9:
+        sprintf(buf, "Destroy all %s of player %d", n->player->masters_74[n->obj_type]->name_8,
+                n->player->id);
+        break;
+    case 4:
+        sprintf(buf, "Bring %s to area (%f, %f) - (%f, %f)", n->obj_24->master->name_8,
+                (double)n->x0, (double)n->y0, (double)n->x1, (double)n->y1);
+        break;
+    case 5:
+        sprintf(buf, "Bring %s to %s", n->obj_24->master->name_8, n->obj_28->master->name_8);
+        break;
+    case 6:
+        sprintf(buf, "aqquire %d of attribute %d", n->amount_20, n->amount_1c);
+        break;
+    case 7:
+        sprintf(buf, "explore %d percent of the map", n->amount_20);
+        break;
+    }
+    sub_499C40((void**)&r, buf);
+    return r;
 }
 
 // 0x5D17B0 — node `index` of the +0x04 condition list, 0 past the end.

@@ -1,4 +1,5 @@
 #include "C_vt62A1AC.hpp"
+#include <math.h>
 #include "C_cluster_411D20.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -54,7 +55,15 @@ C_vt62A1AC_585DE0::C_vt62A1AC_585DE0(int a, int b) : C_cluster_411D20(a, b)
 // Slot view of the 0x62A1AC expert for the bodies below (unit at +0x04,
 // current task at +0x28).
 #ifndef MATCHED_NATIVE
-struct Info62A1AC { char pad_00[0x9c]; int f9c; int Active_48F970(); };
+struct Tbl62A1AC { struct S62A1ACObj* Find_5EA420(int id); };
+struct Info62A1AC {
+    char pad_00[0x88];
+    int f88;                      // +0x88
+    Tbl62A1AC* table_8c;          // +0x8C
+    char pad_90[0x9c - 0x90];
+    int f9c;                      // +0x9C
+    int Active_48F970();
+};
 class Unit62A1AC {
 public:
     virtual void u00(); virtual void u04(); virtual void u08(); virtual void u0c();
@@ -77,9 +86,13 @@ public:
     virtual void u110(); virtual void u114(); virtual void u118(); virtual void u11c();
     virtual void u120(); virtual void u124();
     virtual float Range_128(int a);   // +0x128
-    char pad_04[0xc - 4];
+    char pad_04[0x8 - 4];
+    struct Type62A1AC* type_8;    // +0x08
     Info62A1AC* info_c;           // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c, z_40;       // +0x38
 };
+struct Type62A1AC { char pad_00[0x16]; short class_16; char pad_18[0x2c - 0x18]; float range_2c; };
 struct Obj62A1AC { char pad_00[4]; int id_4; };
 
 // 0x586000 — slot 22: order object id. Already tracked (slot +0xC0): slot
@@ -114,6 +127,168 @@ int C_vt62A1AC::Handles_586300(Obj62A1AC* o)
     if (unit_04->info_c->f9c && o)
         return V_C0(o->id_4, 0);
     return 0;
+}
+
+// 0x586570 — slot 58: the g_772270 row whose live object (state < 3,
+// accepted by slot +0xC0, row owner allowed by the player's +0x18) has the
+// best +0x2A value per row count (count clamped to 1, +4 for types
+// 0x1C0/0x222); *out = that row's count.
+extern int g_77225C;
+extern int* g_772270;            // 8-byte rows: id, count byte +4, player byte +5
+class T586570Player {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14();
+    virtual int Allowed_18(int player);   // +0x18
+};
+MATCH_FUNC(0x586570)
+int C_vt62A1AC::Best_586570(float* out)
+{
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    int best = -1;
+    float bestv = 0;
+    for (int i = 0; i < g_77225C; i++) {
+        if (!((T586570Player*)unit_04->info_c)->Allowed_18(((unsigned char*)&g_772270[i * 2])[5]))
+            continue;
+        S62A1ACObj* o = Lookup_419790(g_772270[i * 2]);
+        if (!o || o->state_48 >= 3)
+            continue;
+        if (!V_C0(o->id_4, 0))
+            continue;
+        float n = (float)((unsigned char*)&g_772270[i * 2])[4];
+        if (n < 1.0f)
+            n = 1.0f;
+        float hp = (float)o->type_8->s2a;
+        float v = hp / n;
+        if (o->type_8->id_10 == 0x1c0 || o->type_8->id_10 == 0x222)
+            v = hp / (n + 4.0f);
+        if (best == -1 || v > bestv) {
+            best = o->id_4;
+            bestv = v;
+            if (out)
+                *out = n;
+        }
+    }
+    return best;
+}
+
+// 0x5866B0 — slot 53: on 0x1F9/0x1FB/0x202 retry the 0x25C/0x25B task
+// (slots +0xE8/+0x68, +0xE4/+0x6C; 3 when it sticks) or drop it (2); on
+// 0x1FC give up when the target tile is unreachable (0x416E20 == 0xF).
+// WIP: one scratch register: the +0xE8 call loads the vptr into edx (orig eax). The
+// if/else with a shared V_1C tail reproduces the cross-jump; permute.py, a cached task local
+// and a switch on the task did not help.
+WIP_FUNC(0x5866B0)
+int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
+{
+    switch (n->type_8) {
+    case 0x1f9:
+    case 0x1fb:
+    case 0x202:
+        if (!unit_04->info_c->Active_48F970() && task_30 == 0x25c) {
+            Reset_416D20();
+            V_54(1);
+        } else {
+            if (task_30 == 0x25c) {
+                int id = V_E8(0);
+                if (id != -1 && V_68(id, 1) == 1)
+                    return 3;
+            } else if (task_30 == 0x25b) {
+                int id = V_E4(0, 0);
+                if (id != -1 && V_6C(id, 1) == 1)
+                    return 3;
+            }
+            Reset_416D20();
+            V_54(0);
+        }
+        V_1C(n);
+        return 2;
+    case 0x1fc: {
+        S62A1ACObj* o = Lookup_419790(f34);
+        if (o) {
+            int x = (int)o->x_38;
+            int y = (int)o->y_3c;
+            if (M_416E20(unit_04->info_c->f88, x, y) == 0xf)
+                return 2;
+        }
+        Reset_416D20();
+        V_54(1);
+        V_1C(n);
+    }
+    default:
+        return Notify_417A40(n, t);
+    }
+}
+
+// 0x586820 — slot 54: (not for class 0x2B) pick a target with slot +0xE4
+// within 5 (inactive player) or the unit's range (sometimes, when g_77225C
+// rows exist), else close in on slot +0x3C's object to the unit's +0x128
+// range (slot +0x98). 6 when an order was given, 5 otherwise.
+extern "C" int __cdecl rand_5FCA45();
+// local view kept: Unit62A1AC declares +0x128 with an int argument (0x586000); here it
+// is called without one.
+class T586820Unit {
+public:
+#define S586820(n) virtual void s##n();
+#define S586820x8(n) S586820(n##0) S586820(n##1) S586820(n##2) S586820(n##3) S586820(n##4) \
+    S586820(n##5) S586820(n##6) S586820(n##7)
+    S586820x8(a) S586820x8(b) S586820x8(c) S586820x8(d) S586820x8(e) S586820x8(f) S586820x8(g)
+    S586820x8(h) S586820x8(i) S586820(j0) S586820(j1)
+#undef S586820x8
+#undef S586820
+    virtual float Range_128();   // +0x128
+};
+WIP_FUNC(0x586820)   // b35_k8 cut off mid-write (quota); unverified
+int C_vt62A1AC::Update_586820(int a)
+{
+#ifndef MATCHED_NATIVE
+    int n, k, t;
+    S62A1ACObj* o;
+    float dx, dy, d, m;
+    if (unit_04->type_8->class_16 == 0x2b)
+        goto fail;
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    if (!unit_04->info_c->Active_48F970()) {
+        float r = 5.0f;
+        int id = V_E4(1, &r);
+        if (id == -1)
+            goto fail;
+        V_6C(id, 0);
+        return 6;
+    }
+    if (Base_418880(1) == 6)
+        return 6;
+    n = g_77225C;
+    k = 0;
+    if (n > 0)
+        k = rand_5FCA45() % (n * 2);
+    if (n == 0 || k > n) {
+        float r = unit_04->type_8->range_2c;
+        int id = V_E4(1, &r);
+        if (id != -1) {
+            V_6C(id, 0);
+            return 6;
+        }
+    }
+    t = V_3C(-1, 2, -1, -1, -1, 0);
+    if (t == -1)
+        goto fail;
+    o = unit_04->info_c->table_8c->Find_5EA420(t);
+    if (!o)
+        goto fail;
+    dx = o->x_38 - unit_04->x_38;
+    dy = o->y_3c - unit_04->y_3c;
+    d = (float)sqrt(dy * dy + dx * dx);
+    m = ((T586820Unit*)unit_04)->Range_128() - d;
+    if (!(m > 0.0f)) {
+    fail:
+        return 5;
+    }
+    float ny = -(dy / d * m);
+    float nx = -(dx / d * m);
+    V_98(nx + unit_04->x_38, ny + unit_04->y_3c, unit_04->z_40, 1);
+#endif
+    return 6;
 }
 
 // 0x5869D0 — slot 55: 9 while on task 0x2DB or the player is active, else

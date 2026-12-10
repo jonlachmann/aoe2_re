@@ -5,6 +5,8 @@
 #pragma once
 
 #include "Function.hpp"
+#include "game/C_cluster_438F10.hpp"
+#include "ui/C_vt6258F8.hpp"
 
 class C_pnl_btn;
 class T6256Label;
@@ -31,6 +33,7 @@ public:
     virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83(); virtual void s84();
     virtual void s85(); virtual void s86(); virtual void s87(); virtual void s88(); virtual void s89();
     virtual int V_168(int a);                              // +0x168
+    virtual int s91();                                     // +0x16C
 
     char pad_04[0x7e4 - 4];
     int field_7e4;
@@ -145,10 +148,15 @@ public:
     unsigned long field_d64;
     unsigned long latency_time_d68[8];  // +0xD68
     int field_d88;                      // +0xD88
-    char pad_d8c[0xda8 - 0xd8c];
+    char pad_d8c[0xda4 - 0xd8c];
+    int field_da4;                      // +0xDA4 saved game loaded
     int field_da8;                      // +0xDA8
     unsigned long field_dac;            // +0xDAC
     unsigned int field_db0;
+    int field_db4;                      // +0xDB4
+    int field_db8;                      // +0xDB8
+    void* pics_dbc[8];                  // +0xDBC hourglass pictures (0x4F3460)
+    R439840Hdr hdr_ddc;                 // +0xDDC saved game header (0x4F3560)
 
     int M_4A1160();
     void M_4F5AB0();
@@ -161,4 +169,16 @@ public:
     void M_4FA9E0(int index, int flag);
     void M_4FAA80(int index, int flag);
     C_vt6256F8* D_4F3440(int flags);   // 0x4F3440 scalar deleting dtor
+    void Load_4F3560(char* game);
+    void M_4F4300(int a1);              // slot +0x170 override
+    int M_4F4420(unsigned msg, int arg); // slot +0x64 override
+    int M_4F4500(int a1);
+    int M_4F47C0();                     // slot +0x16C override (launch)
+    void M_4F3830();
+    int M_4F6610();                     // play the selected civ's music
+    // This class derives from the 0x6258F8 setup screen; its typed controls.
+    C_vt6258F8* Base() { return (C_vt6258F8*)this; }
+    void M_4A5CE0(int text, int a2, int a3, int a4, int a5);   // panel_ez message box by string id
+    void M_4FE3B0(int a1);              // base slot +0x170 (0x6258F8)
+    int M_4F9AE0(unsigned msg, int arg); // base slot +0x64 (0x6258F8)
 };

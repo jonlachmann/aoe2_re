@@ -258,8 +258,10 @@ public:
     int field_8;                  // +0x08
     int field_c;                  // +0x0C
     int field_10;                 // +0x10
-    char pad_14[0x20 - 0x14];
-    char b20;                     // +0x20
+    int total_14;                 // +0x14 cached unit total (0x4AC1B0)
+    int total_18;                 // +0x18 cached x1000 position sum (0x4AC1B0)
+    int total_1c;                 // +0x1C
+    char b20;                     // +0x20 totals valid
     char pad_21[0x40 - 0x21];
     float field_40[4];            // +0x40
     float field_50[4];            // +0x50
@@ -291,7 +293,8 @@ public:
     int via_12c[9];               // +0x12C per player: mask of the allies linking it
     int ally_all_150;             // +0x150 1 = ally with every neutral-to-neutral player
     unsigned char b154;           // +0x154 (per-player valid flag of 4ACD30/4ACC80)
-    char pad_155[0x158 - 0x155];
+    unsigned char b155;           // +0x155 civ id (string 0x69 in 0x5B0C30)
+    char pad_156[0x158 - 0x156];
     int field_158;                // +0x158 (owner table entry)
     char pad_15c[0x164 - 0x15c];
     S622368Map* map_164;          // +0x164
@@ -368,6 +371,8 @@ public:
     void M_4AB2C0(int fd, int* players, float a3);  // +0x64 load of one player record
     void M_4AB560(int stream);
     void M_4AB660(int fd, short* players, float a3);  // +0x64 gated load sibling
+    unsigned char Totals_4AC180(int* a1, int* a2, int* a3);
+    int Recalc_4AC1B0();
     void SetAttr_4AC250(short i, float v);
     void AddAttr_4AC310(short i, float v, int unused);
     void M_4AC420(short i, int v);

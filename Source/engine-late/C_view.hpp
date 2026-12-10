@@ -653,6 +653,8 @@ public:
     int MouseIn_5D95E0(struct ViewMousePt* pt, int dx, int dy);
     int Tile_5D9680(int x, int y, int* out_c, int* out_r);
     int Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
+    int Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int player,
+                       unsigned char min_level, int a9);   // slot +0x118
     int Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out);
     char Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
                      ViewObject* sel, int any);

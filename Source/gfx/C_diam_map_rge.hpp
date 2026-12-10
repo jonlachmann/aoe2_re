@@ -13,13 +13,14 @@ struct DiamMapPlayer;   // gfx/C_diam_map_rge.cpp
 struct DiamMapSpan;   // gfx/C_diam_map_rge.cpp
 struct DiamMapTile;   // gfx/C_diam_map_rge.cpp
 struct DiamMapWorld;   // gfx/C_diam_map_rge.cpp
+class DiamMapObj;   // gfx/C_diam_map_rge.cpp
 
 class C_diam_map_rge : public C_vt621F6C {
 public:
     virtual void slot_61(short x, short y, int direct, unsigned char color); // +0xF4 draw tile (0x4447D0)
     virtual void slot_62();       // +0xF8 draw_selected_area (0x444C90)
     virtual void slot_63();       // +0xFC draw_objects (0x444D30)
-    virtual void slot_64();
+    virtual void slot_64(DiamMapObj* obj, unsigned char c1, unsigned char c2); // +0x100 draw object (0x444F40)
     virtual void slot_65(short x, short y, unsigned char color, short shape, void* obj); // +0x104 (0x4450E0)
     virtual void slot_66();       // +0x108 (0x445270)
 
@@ -28,7 +29,8 @@ public:
     DiamMapWorld* map_100;        // +0x100
     int pad_104;
     int full_108;                 // +0x108 full redraw pending
-    char pad_10c[0x114 - 0x10c];
+    int press_x_10c;              // +0x10C last clicked point
+    int press_y_110;              // +0x110
     int f_114;                    // +0x114
     int view_x0_118;              // +0x118 view rectangle in screen pixels
     int view_y0_11c;              // +0x11C
@@ -74,9 +76,14 @@ public:
     void M_4446D0();
     void M_444740();
     void DrawSelectedArea_444C90();
+    void DrawObjects_444D30();    // slot 63 draw_objects
+    void DrawObject_444F40(class DiamMapObj* obj, unsigned char c1, unsigned char c2); // slot 64
     void Mark_4450E0(short x, short y, unsigned char color, short shape, void* obj);
     void DrawView_445270();
     int Pick_445560(int x, int y, short* col, short* row, DiamMapTile** tile);
     int Resize_445660(int w, int h);
+    void Press_4456A0(int x, int y);
+    void Drag_445750(int x, int y);
     void Release_4457F0();
+    int HitTest_445800(int x, int y);   // slot 51 override
 };

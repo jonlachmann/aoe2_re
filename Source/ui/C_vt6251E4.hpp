@@ -78,6 +78,7 @@ public:
 
     void M_4A1E50(int a1, int a2);
     void M_4AF4B0(int a1, int a2, int a3);
+    void M_4AF510(int a1, char* text2);
     void M_4AF720(int a1, int id);
 
     char pad_04[0x6c - 0x04];
@@ -98,6 +99,14 @@ public:
     virtual void slot_000();
     char pad_04[0x828 - 0x04];
     T44CBD0_44CBD0(void* parent, char* text, int a3, int mode);
+};
+
+// Matchmaking-service dialog opened by 0x4F1010 (0x880 bytes, ctor 0x4477D0).
+class T4477D0_4477D0 {
+public:
+    virtual void slot_000();
+    char pad_04[0x880 - 0x04];
+    T4477D0_4477D0(void* parent);
 };
 
 // "History Screen" (0x810 bytes).
@@ -137,10 +146,13 @@ public:
     virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39(); virtual void Vt_40();
     virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43(); virtual void Vt_44();
     virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47(); virtual void Vt_48();
-    virtual void Vt_49(); virtual void Vt_50(); virtual void Vt_51(); virtual void Vt_52();
+    virtual int Vt_49(T6251Ctl* who, int code, int id1, int id2);  // +0xC4 child notify (0x4EE340)
+    virtual void Vt_50(); virtual void Vt_51(); virtual void Vt_52();
     virtual void Vt_53();
     virtual void Vt_54(T6251Ctl** list, int n);   // +0xD8 set tab order (panel base 0x4A1FF0)
-    char pad_04[0x78 - 0x04];
+    char pad_04[0x20 - 0x04];
+    void* field_20;               // +0x20 render area
+    char pad_24[0x78 - 0x24];
     int field_78;                 // +0x78 active
     char pad_7c[0x7fc - 0x7c];
     void* field_7fc;              // +0x7FC vtable object (slot +0x14 hidden by 0x4EDC70)
@@ -167,7 +179,24 @@ public:
     T6251Ctl* field_8f4;          // +0x8F4
     void* field_8f8;              // +0x8F8 object with +0x6C
     T6251Ctl* field_8fc;          // +0x8FC
-    char pad_900[0x9a0 - 0x900];
+    class C_cluster_4B8B20* slider_900; // +0x900 music volume (0x4EEC90)
+    class C_cluster_4B8B20* slider_904; // +0x904 sound volume
+    class C_cluster_4B8B20* slider_908; // +0x908 scroll speed
+    char pad_90c[0x934 - 0x90c];
+    T6251Ctl* field_934;          // +0x934
+    char pad_938[0x958 - 0x938];
+    T6251Ctl* field_958[6];       // +0x958 mode 7 option controls
+    char pad_970[0x974 - 0x970];
+    T6251Ctl* field_974;          // +0x974
+    char pad_978[0x97c - 0x978];
+    T6251Ctl* field_97c;          // +0x97C
+    T6251Ctl* field_980;          // +0x980
+    char pad_984[0x988 - 0x984];
+    class C_pnl_lst* list_988;    // +0x988 (mode 7 list)
+    char pad_98c[0x994 - 0x98c];
+    T6251Ctl* field_994;          // +0x994
+    T6251Ctl* field_998;          // +0x998
+    T6251Ctl* field_99c;          // +0x99C
     T6251Ctl* field_9a0;          // +0x9A0
     T6251Ctl* field_9a4;          // +0x9A4
     char pad_9a8[0x9b8 - 0x9a8];
@@ -178,22 +207,30 @@ public:
     class T6251Join9F4* field_9f4; // +0x9F4 join list (dtor 0x437BF0)
     void* field_9f8;              // +0x9F8 multiplayer service list (0x437950..)
     int field_9fc;                // +0x9FC
-    int field_a00;                // +0xA00
-    char pad_a04[0xc08 - 0xa04];
+    int field_a00;                // +0xA00 session list active
+    int field_a04;                // +0xA04 session list valid
+    char pad_a08[0xb07 - 0xa08];
+    char text_b07[0xc08 - 0xb07]; // +0xB07 path probed by 0x4EEFC0
     unsigned int field_c08;       // +0xC08 clock baseline
-    char pad_c0c[0xc18 - 0xc0c];
+    int field_c0c;                // +0xC0C lobby-launched session pending
+    char pad_c10[0xc18 - 0xc10];
     int field_c18;                // +0xC18 TCP/IP service index
     char pad_c1c[0xc24 - 0xc1c];
     unsigned char field_c24;      // +0xC24 menu mode
     unsigned char field_c25;      // +0xC25
     char pad_c26[0xc28 - 0xc26];
     int field_c28;                // +0xC28
+    char text_c2c[0x100];         // +0xC2C game name to join (0x4F1280)
 
     // panel_ez helpers (this-based)
     char* GetString_4A2180(int id);
+    int GetString_4A2140(int id, char* buf, int len);
     void M_4A5CE0(int a1, int a2, int a3, int a4, int a5);
+    void M_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
     void Set_4A64F0();
     void M_4A6520(T6251Btn* btn, int id, int a3);
+    void M_4A1DD0(T6251Ctl* ctl);  // set current child
+    void M_4A66F0(T6251Ctl* ctl);  // redraw
 
     // menu-local
     void M_4ECE90();
@@ -201,18 +238,23 @@ public:
     void M_4ED360(int a1);
     void M_4ED630(int a1);
     int M_4EDC70();
-    void M_4EDD40();
+    int M_4EDD40();               // 0x4EDD40 refresh the session list
+    int Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift); // slot +0xBC
     void M_4EE2D0();
-    void M_4EEC90();
-    void M_4EEFC0();
+    int M_4EEC90();               // 0x4EEC90 mode 7 (options) sub-panel
+    int M_4EEFC0();
+    void M_4EF0D0();              // 0x4EF0D0 (called when the PlayerName dialog closes)
     void M_4EF220();
-    void M_4EF780();
-    void M_4EFB00();
+    int M_4EF780();               // 0x4EF780 multiplayer sub-panel
+    void M_4F1010();              // 0x4F1010 host on the selected service
+    int M_4EFB00();
     void M_4EFCA0();
     void M_4EFD70(int mode);
     void M_4F0F70(int a1);
+    void M_4F1280(char* name);
     void M_4F1390(int a1);
-    void M_4F1C80(int a1);
+    int M_4F1C80(int a1);         // 0x4F1C80 host saved game a1 (char*)
+    int Msg_4F1F50(unsigned msg, int wp);   // slot +0x64 (WM_USER)
     void M_4F22F0(T6251Ctl* ctl, int a2);
     void M_4F0D70();
     C_vt6251E4* D_4ECE70(int flags);   // 0x4ECE70 scalar deleting dtor

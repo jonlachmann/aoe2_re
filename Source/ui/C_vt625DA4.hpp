@@ -15,17 +15,22 @@ class C_cluster_520720;
 struct T501EB0Data {
     int field_00;
     int field_04;                 // +0x04 kind
-    char pad_08[0x28 - 0x08];
-    int field_28;                 // +0x28 ctor argument
+    int field_08;                 // +0x08 (kind 2: 2 = sound)
+    char pad_0c[0x28 - 0x0c];
+    int field_28;                 // +0x28 ctor argument / owned buffer
+    int field_2c;                 // +0x2C
+    int field_30;                 // +0x30 sound id (-1 = none)
 };
 struct T501EB0Node {
     T501EB0Data* field_00;        // +0x00
     T501EB0Node* field_04;        // +0x04 next
+    T501EB0Node* field_08;        // +0x08 previous
 };
 
 class C_vt625DA4 : public C_vt622060 {
 public:
-    char pad_484[0xaf4 - 0x484];
+    char pad_484[0x7e8 - 0x484];
+    char name_7e8[0xaf4 - 0x7e8]; // +0x7E8 sequence file name
     unsigned field_af4;           // +0xAF4 elapsed / start time
     unsigned field_af8;           // +0xAF8 elapsed time
     int field_AFC;                // +0xAFC done
@@ -33,7 +38,8 @@ public:
     int field_b04;                // +0xB04 end on sound end (default 1)
     unsigned field_b08;           // +0xB08 duration (default 5000)
     int field_b0c;                // +0xB0C first tick
-    char pad_b10[0xb20 - 0xb10];
+    int field_b10;                // +0xB10 sequence resource id
+    char pad_b14[0xb20 - 0xb14];
     int field_b20;                // +0xB20
     C_cluster_520720* field_b24;  // +0xB24 sound
     T51E7F0Entry* field_b28;      // +0xB28 shape
@@ -61,6 +67,8 @@ public:
     void M_501EB0();
     void M_501F70();
     void M_502BA0();
+    int Load_502CB0();
+    void M_502E00(char* data, int size);
     void Timer_5032B0();
     void Focus_503320(int on);    // slot +0xD0
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)

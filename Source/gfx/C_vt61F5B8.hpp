@@ -4,8 +4,16 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt622060.hpp"
+#include "ui/C_pnl_btn.hpp"
 
-class C_vt61F5B8 {
+// The in-game "Menu Dialog" (screen base 0x6225E0, ctor 0x44BD30): up to
+// eleven 220x30 buttons at +0x800; 0x44C1E0 acts on the pressed button id.
+class C_vt61F5B8 : public C_vt622060 {
 public:
+    char pad_484[0x800 - 0x484];
+    C_pnl_btn* buttons_800[11];   // +0x800
+
     C_vt61F5B8* D_44C150(int flags);
+    int Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2);   // slot +0xC4
 };

@@ -6,13 +6,22 @@
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
 #include "ui/C_pnl_lst.hpp"
+#include "ui/C_pnl_btn.hpp"
 
 // "Load Multiplayer Saved Game Screen" (panel_ez, 87 slots).
 class C_vt62551C : public C_vt622060 {
 public:
     char pad_484[0x7f0 - 0x484];
     C_pnl_lst* list_7f0;          // +0x7F0 saved game list
+    C_pnl_lst* list_7f4;          // +0x7F4
+    void* field_7f8;              // +0x7F8
+    C_pnl_btn* btn_7fc;           // +0x7FC load
+    C_pnl_btn* btn_800;           // +0x800 cancel
+    C_pnl_btn* btn_804;           // +0x804 delete
 
     C_vt62551C* D_4F2980(int flags);   // 0x4F2980 scalar deleting dtor (slot 0)
+    void Fill_4F30F0();
     void Load_4F3190();
+    int Notify_4F31E0(C_vt621F6C* who, int code, int a3, int a4);   // slot +0xC4
+    void Show_4F2A70(int name);
 };

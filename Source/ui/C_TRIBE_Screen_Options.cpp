@@ -106,6 +106,43 @@ C_vt61EAD8_447530::~C_vt61EAD8_447530()
     Destroy_4A2120(&f_800[10]);
 }
 #endif
+
+#ifndef MATCHED_NATIVE
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_cluster_498F00.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4D6120
+// 0x447650 — slot +0xC4 (button pressed): close back to the game screen, or
+// open the credits screen; anything else goes to the panel_ez handler.
+MATCH_FUNC(0x447650)
+int C_vt61EAD8::Notify_447650(C_vt621F6C* who, int code, int a3, int a4)
+{
+    if (code == 1) {
+        if (who == ok_830) {
+            if (g_66EA48.M_49F630("Game Screen")) {
+                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                    g_6645c4->Hook_41F730(0, 0);
+                g_66EA48.M_49F770("Game Screen", 0);
+                slot_05(0);
+            }
+            g_66EA48.M_49F960("About Dialog");
+            return 1;
+        }
+        if (who == credits_82c) {
+            g_6645c4->Hook_421E60();
+            if (g_6645c4->field_84)
+                ((C_cluster_498F00*)g_6645c4->field_84)->M_499510();
+            g_66EA48.M_49F770("Blank Screen", 0);
+            g_6645c4->M_421F40();
+            new T447650Credits;
+            g_66EA48.M_49F770("Credits Screen", 0);
+            g_66EA48.M_49F960("About Dialog");
+            return 1;
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
+}
+#endif
 MATCH_FUNC(0x448940)
 C_vt61EEA0* C_vt61EEA0::D_448940(int flags)
 {
@@ -193,6 +230,122 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960()
     Destroy_4A2120(&f_8d4);
 }
 #endif
+#ifndef MATCHED_NATIVE
+// 0x44BD30 — C_vt61F5B8 constructor ("Menu Dialog", dlg_men.sin): pick the
+// optional rows from the game state (multiplayer / scenario / host flags),
+// centre the 316x326 frame, then one 220x30 button per row from y (0x18,
+// shrunk per hidden row), Esc on the last one, focus the first, tab ring,
+// 0x4A38F0(0).
+// WIP: register choice only: the original keeps all four flags on the stack and 0 in
+// ebx (cmp byte [..], bl; push ebx); ours puts the mp flag in ebx and pushes immediate 0.
+// Tried struct/array flags, init orders, if/else for the ternary, short n.
+// local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
+#include "sim/C_vt62C1E0.hpp"
+#include "game/C_global_66451C.hpp"
+#include "game/C_cluster_423AC0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+class B44BD30_4B0F30 {
+public:
+    B44BD30_4B0F30(char* name);   // 0x4B0F30
+    ~B44BD30_4B0F30();            // 0x4B11A0
+    char pad_00[0x800];
+};
+class C_vt61F5B8_44BD30 : public B44BD30_4B0F30 {
+public:
+    C_pnl_btn* f_800[11];
+    C_vt61F5B8_44BD30(C_vt621F6C* parent);
+    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    void M_4A0890(int x, int y, int w, int h);
+    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+                   int h, int a9, int a10, int id);
+    void SetCurrChild_4A1DD0(C_pnl_btn* child);
+    void Link_4A1FF0(C_pnl_btn** list, short n);
+    void SetInt_4A38F0(int v);
+};
+WIP_FUNC(0x44BD30)
+C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
+    : B44BD30_4B0F30("Menu Dialog")
+{
+    *(int*)this = 0x61f5b8;
+    int mp = 0;
+    int scen = 0;
+    int save = 0;
+    int quit = 1;
+    if (g_6645c4->Get9AA_4217C0() && !g_6645c4->M_41F840()->field_a2)
+        mp = 1;
+    if (g_6645c4->Get9AA_4217C0()
+        && (g_6645c4->field_41c->game_state_29 || g_6645c4->M_41F840()->field_a2
+            || g_664520->field_1610->field_4 > 0))
+        scen = 1;
+    if (g_6645c4->Get9AA_4217C0() && !g_6645c4->M_41F840()->field_a2)
+        save = 1;
+    if (g_6645c4->Get9AA_4217C0() && g_6645c4->M_41F840()->field_a2)
+        quit = 0;
+    for (int i = 0; i < 11; i++)
+        f_800[i] = 0;
+    if (!Setup_4B0FA0(parent->M_460650(), parent, 0x13c, 0x146, "dlg_men.sin", 0xc35f, 1))
+        return;
+    M_4A0890(parent->M_5C07A0() / 2 - 0x8c, parent->M_5C05A0() / 2 - 0xa3, 0x13c, 0x146);
+    int y = 0x18;
+    if (g_6645c4->Get9AA_4217C0()) {
+        y = mp ? 0x29 : 0x3b;
+        if (!save)
+            y += 0x11;
+    }
+    if (scen)
+        y -= 0x11;
+    if (save)
+        y -= 0x11;
+    int n = 0;
+    if (!Add_4A3D40(this, &f_800[n++], 0x2439, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 4))
+        return;
+    y += 0x2d;
+    if (mp) {
+        if (!Add_4A3D40(this, &f_800[n++], 0x2440, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xc))
+            return;
+        y += 0x23;
+    }
+    if (scen) {
+        if (!Add_4A3D40(this, &f_800[n++], 0x2437, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 7))
+            return;
+        y += 0x23;
+    }
+    if (quit) {
+        if (!Add_4A3D40(this, &f_800[n++], 0x2438, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 1))
+            return;
+        y += 0x23;
+    }
+    if (save) {
+        if (!Add_4A3D40(this, &f_800[n++], 0x2448, 0x2438, 0x26, y, 0xdc, 0x1e, 0, 0, 0xd))
+            return;
+        y += 0x23;
+    }
+    if (g_6645c4->Get9A9_4217B0()) {
+        if (!Add_4A3D40(this, &f_800[n++], 0x243c, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 3))
+            return;
+        y += 0x23;
+        if (!Add_4A3D40(this, &f_800[n++], 0x243f, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xb))
+            return;
+        y += 0x23;
+    }
+    if (!Add_4A3D40(this, &f_800[n++], 0x243a, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 5))
+        return;
+    y += 0x23;
+    if (!Add_4A3D40(this, &f_800[n++], 0x23f9, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xa))
+        return;
+    y += 0x2d;
+    if (!Add_4A3D40(this, &f_800[n++], 0x243b, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 6))
+        return;
+    C_pnl_btn* last = f_800[n - 1];
+    last->field_2a8 = 0x1b;
+    last->field_2ac = 0;
+    last->field_2b0 = 0;
+    last->field_2b4 = 0;
+    SetCurrChild_4A1DD0(f_800[0]);
+    Link_4A1FF0(f_800, n);
+    SetInt_4A38F0(0);
+}
+#endif
 MATCH_FUNC(0x44C150)
 C_vt61F5B8* C_vt61F5B8::D_44C150(int flags)
 {
@@ -223,6 +376,128 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170()
 {
     for (int i = 0; i < 11; i++)
         Destroy_4A2120(&f_800[i]);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
+// multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
+// (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
+// (7), help (10, 0x446EA0), restart (11), resume (6), resign (12); every
+// screen built with new (EH states 0..7).
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_scr_game.hpp"
+extern int g_74067C;
+class T44C1E0Load { public: T44C1E0Load(int a1, int a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
+class T44C1E0Opts { public: T44C1E0Opts(int a1, C_vt621F6C* parent); char pad_00[0x8f0]; };     // 0x447E00
+class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; };              // 0x4CFC10
+class T44C1E0Help { public: T44C1E0Help(C_vt621F6C* parent); char pad_00[0x83c]; };             // 0x446EA0
+class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0xa10]; };       // 0x4FFE70
+MATCH_FUNC(0x44C1E0)
+int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
+{
+    if (who && code == 1) {
+        if (id == 1 || id == 0xd) {
+            if (g_6645c4->Get9A9_4217B0()) {
+                new T44C1E0Load(0, 0, 0, 0);
+                g_66EA48.M_49F770("Save Game Screen", 0);
+                g_66EA48.M_49F960("Menu Dialog");
+            } else {
+                char name[260];
+                strcpy(name, g_664520->text_26cc);
+                int len = strlen(name);
+                name[len - 4] = 0;
+                T44C1E0MpSave* s;
+                if (g_664520->field_26c8)
+                    s = new T44C1E0MpSave(name, id == 0xd);
+                else
+                    s = new T44C1E0MpSave(0, id == 0xd);
+                if (s) {
+                    g_66EA48.M_49F770("Multiplayer Save Game Screen", 0);
+                    g_66EA48.M_49F960("Menu Dialog");
+                }
+            }
+            return 1;
+        }
+        if (id == 2) {
+            new T44C1E0Load(1, 0, 0, 0);
+            g_66EA48.M_49F770("Save Game Screen", 0);
+            return 1;
+        }
+        if (id == 3) {
+            C_vt621F6C* p = field_40;
+            g_66EA48.M_49F960("Menu Dialog");
+            g_66EA48.M_49F770("Game Screen", 0);
+            ((C_vt622060*)p)->M_4A5E50(0xc1c, "QuitAndLoadDialog", 0x1c2, 0x64);
+            return 1;
+        }
+        if (id == 8) {
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.M_49F960("Menu Dialog");
+            g_66EA48.M_49F770("Game Screen", 0);
+            return 1;
+        }
+        if (id == 4) {
+            g_74067C = 1;
+            C_vt621F6C* p = field_40;
+            g_66EA48.M_49F960("Menu Dialog");
+            g_66EA48.M_49F770("Game Screen", 0);
+            ((C_vt622060*)p)->M_4A5E50(0xc1d, "QuitGameDialog", 0x1c2, 0x64);
+            return 1;
+        }
+        if (id == 5) {
+            C_vt621F6C* p = field_40;
+            g_66EA48.M_49F960("Menu Dialog");
+            g_66EA48.M_49F770("Game Screen", 0);
+            new T44C1E0Opts(0, p);
+            return 1;
+        }
+        if (id == 7) {
+            g_66EA48.M_49F770("Blank Screen", 0);
+            g_6645c4->M_421F40();
+            if (!g_6645c4->field_41c->slot_0d8())
+                new T44C1E0Ach(GetString_4A2180(0x269e), 0);
+            else
+                new T44C1E0Ach(GetString_4A2180(0x269e), 1);
+            g_66EA48.M_49F770("Achievements Screen", 0);
+            g_66EA48.M_49F960("Menu Dialog");
+            return 1;
+        }
+        if (id == 0xa) {
+            C_vt621F6C* p = field_40;
+            g_66EA48.M_49F960("Menu Dialog");
+            g_66EA48.M_49F770("Game Screen", 0);
+            new T44C1E0Help(p);
+            return 1;
+        }
+        if (id == 0xb) {
+            C_vt621F6C* p = field_40;
+            g_66EA48.M_49F960("Menu Dialog");
+            g_66EA48.M_49F770("Game Screen", 0);
+            if (((C_scr_game*)p)->M_4E85F0()) {
+                ((C_vt622060*)p)->M_4A5E50(0x2f44, "RestartReplayDlg", 0x1c2, 0x64);
+                return 1;
+            }
+            ((C_vt622060*)p)->M_4A5E50(0xc1e, "RestartDialog", 0x1c2, 0x64);
+            return 1;
+        }
+        if (id == 6) {
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("Menu Dialog");
+            return 1;
+        }
+        if (id == 0xc) {
+            C_vt621F6C* p = field_40;
+            g_66EA48.M_49F960("Menu Dialog");
+            g_66EA48.M_49F770("Game Screen", 0);
+            ((C_vt622060*)p)->M_4A5E50(0xc1f, "ResignDialog", 0x1c2, 0x64);
+            return 1;
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, id, id2);
 }
 #endif
 
@@ -2816,6 +3091,68 @@ void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
         field_7e8 = 0;
         slot_08(1);
     }
+}
+#pragma function(strcpy)
+#endif
+
+// 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
+// waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
+// the base handler, any other key is bound to the selected hotkey line (as
+// 0x5049E0 does) and returns -1.
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x504BB0)
+int C_TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shift)
+{
+    char buf[256] = "";
+    if (key == 0xd && !field_7e8) {
+        field_7e8 = 1;
+        slot_08(1);
+        return 1;
+    }
+    if (key == 0x1b && field_7e8) {
+        g_6645c4->M_4222C0(3, 0, 0);
+        field_7e8 = 0;
+        slot_08(1);
+        return 1;
+    }
+    if (field_7e8) {
+        if (key == 0x11 || key == 0x12 || key == 0x10)
+            return Key_4A1500(key, a5, alt, ctrl, shift);
+        strcpy(buf, g_6645c4->Name_5BCAD0(key, ctrl, alt, shift));
+        if (!buf[0] || key == 0x79 || (key >= 0x31 && key <= 0x39) || key == 0x30) {
+            g_6645c4->M_4222C0(3, 0, 0);
+            field_7e8 = 0;
+            slot_08(1);
+            return 1;
+        }
+        int hrow;
+        int line;
+        int sel = ((C_pnl_lst*)field_828)->M_4BD5A0();
+        hrow = sel >> 16;
+        int row = hrow;
+        int col = sel & 0xff;
+        int r = field_83c->M_53B9E0(&hrow, key, alt, ctrl, shift);
+        if (r != -1) {
+            int v = (r & 0xff) | (hrow << 16);
+            line = ((C_pnl_lst*)field_828)->M_4BD400(v);
+            field_83c->M_472EF0(hrow, r, 0, 0, 0, 0, -1);
+            if (line != -1)
+                ((C_pnl_lst*)field_828)->M_4BD2B0(line, (int)((C_pnl_lst*)field_828)->slot_71(line), (int)"???", v);
+            if (field_830) {
+                field_830->slot_05(1);
+                g_6645c4->M_4222C0(3, 0, 0);
+            }
+        }
+        field_83c->M_472EF0(row, col, key, ctrl, alt, shift, -1);
+        g_6645c4->Hook_421E60();
+        ((C_pnl_lst*)field_828)->M_4BD2B0(((C_pnl_lst*)field_828)->M_4BD3E0(), ((C_pnl_lst*)field_828)->M_4BD490(),
+                                          (int)buf, ((C_pnl_lst*)field_828)->M_4BD5A0());
+        field_7e8 = 0;
+        slot_08(1);
+        return -1;
+    }
+    return Key_4A1500(key, a5, alt, ctrl, shift);
 }
 #pragma function(strcpy)
 #endif

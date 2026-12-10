@@ -74,3 +74,84 @@ char S5BDBD0::Set_5BDBF0(int a2, int a3)
     this->field_0c[a2] = a3;
     return 1;
 }
+
+// 0x5BDC20 — validate the condition: a type is set, unused fields are reset
+// to -1, every required field (row byte 1) is set and optional ones (2) count;
+// with a world, fields 2/3 must name live objects (except type 6), field 5 a
+// player and fields 9..12 lie inside the map. Hands back the resolved objects
+// and player.
+#ifndef MATCHED_NATIVE
+#include "engine-late/C_vt62D238.hpp"
+#include "engine-late/T5E5CF0Map.hpp"
+MATCH_FUNC(0x5BDC20)
+char S5BDBD0::Valid_5BDC20(C_vt62D238* world, C_vt61CE24** obj1, C_vt61CE24** obj2,
+                           T5E5CF0Player** player)
+{
+    C_vt61CE24* a = 0;
+    C_vt61CE24* b = 0;
+    T5E5CF0Player* p = 0;
+    char optional = 0;
+    int set = 0;
+    if (field_4 == 0)
+        return 0;
+    int i = 0;
+    for (;;) {
+        char used = ((char*)table_00[field_4])[i];
+        if (used) {
+            int v = field_0c[i];
+            if (v != -1) {
+                if (used == 2) {
+                    optional = 1;
+                    set++;
+                }
+                if (world) {
+                    switch (i) {
+                    case 2:
+                        a = world->GetObject_5EA420(v);
+                        if (field_4 == 6)
+                            break;
+                        if (a == 0)
+                            return 0;
+                        break;
+                    case 3:
+                        b = world->GetObject_5EA420(v);
+                        if (field_4 == 6)
+                            break;
+                        if (b == 0)
+                            return 0;
+                        break;
+                    case 5:
+                        if (world->player_count_48 <= v)
+                            return 0;
+                        p = world->players_4c[v];
+                        break;
+                    case 9:
+                    case 11:
+                        if (v >= world->map_34->width_8)
+                            return 0;
+                        break;
+                    case 10:
+                    case 12:
+                        if (v >= world->map_34->height_c)
+                            return 0;
+                        break;
+                    }
+                }
+            } else if (used != 2)
+                return 0;
+        } else
+            field_0c[i] = -1;
+        if (++i >= 0x10)
+            break;
+    }
+    if (optional && set == 0)
+        return 0;
+    if (obj1)
+        *obj1 = a;
+    if (obj2)
+        *obj2 = b;
+    if (player)
+        *player = p;
+    return 1;
+}
+#endif

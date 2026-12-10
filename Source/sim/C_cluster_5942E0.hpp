@@ -89,6 +89,13 @@ struct S595470Rec {            // 0x84-byte row (search 0x595470)
     int f80;                        // +0x80 depth (0x594970)
 };
 
+struct T595600Out {             // requirement link list (0x595600/0x595780/0x5958F0)
+    unsigned char count_0;          // +0x00
+    char pad_01[3];
+    int id_4[10];                   // +0x04 row ids
+    int kind_2c[10];                // +0x2C row kinds (1..3)
+};
+
 class C_cluster_5942E0 {
 public:
     unsigned char count_0;          // +0x00
@@ -140,4 +147,9 @@ public:
     int Mark_594FC0(S5953D0Rec* t, int key, int depth);
     int Place_595060(S5953D0Rec* t);
     int M_595560(S595470Rec* rec);
+    int M_5955C0(S595470Rec* r);    // first child id (body: sim/free_sim.cpp sub_5955C0)
+    int M_5955E0(S595420* r);       // first child id (body: sim/free_sim.cpp sub_5955E0)
+    int Deps_595600(T595600Out* out, S595420* t);
+    int Deps_595780(T595600Out* out, S595470Rec* t);
+    int Deps_5958F0(T595600Out* out, S5953D0Rec* t);
 };

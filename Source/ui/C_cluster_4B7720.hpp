@@ -4,6 +4,23 @@
 
 #include "Function.hpp"
 
+// Queued message (0x244 bytes) at +0x38C, shown by 0x4B77B0 when its turn comes.
+struct T4B77B0Msg {
+    unsigned int time_00;          // +0x00 due time (0x4B7720 reads it)
+    int state_04;                  // +0x04
+    char text_08[0x200];           // +0x08
+    char text_208[0x20];           // +0x208
+    int field_228;                 // +0x228
+    int field_22c;                 // +0x22C
+    int font_230;                  // +0x230
+    int field_234;                 // +0x234
+    int field_238;                 // +0x238
+    unsigned char color_23c;       // +0x23C
+    unsigned char shadow_23d;      // +0x23D
+    char pad_23e[2];
+    T4B77B0Msg* next_240;          // +0x240
+};
+
 class C_cluster_4B7720 {
 public:
     char pad_000[0x6c];
@@ -31,6 +48,9 @@ public:
     int field_380;                 // +0x380
     int field_384;                 // +0x384 pending id, -1 = none
     unsigned long field_388;       // +0x388 last 1 s poll time
+    T4B77B0Msg* queue_38c;         // +0x38C queued messages
+    C_cluster_4B7720* field_390;   // +0x390 sibling message panel
+    C_cluster_4B7720* field_394;   // +0x394 sibling message panel
     void Set_4B6F80(int state, char* text, int color, int shadow, int font,
                     int a6, int a7, int a8, int a9, int a10, int a11);
     int Draw_4B7850();
@@ -38,4 +58,7 @@ public:
     int M_4B7720();
     void M_4B70F0();
     void M_4B7730();
+    void M_4B77B0();
+    void M_4B6C60(int state, char* text, unsigned char color, unsigned char shadow,
+                  int font, int a6, int a7, int a8, char* a9, int a10);
 };

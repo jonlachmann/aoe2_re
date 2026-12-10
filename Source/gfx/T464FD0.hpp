@@ -29,6 +29,13 @@ public:
     char M_464DE0(int a1, int a2);
     int Names_464E10(char*** out, int* sel);
     int Tables_464E80(char*** out, int* sel);
+    // Inline wrapper: clearing *out inside it places the zero store after
+    // both argument pushes, as in the callers (0x4E8EA0).
+    int GetTables(char*** out, int* sel)
+    {
+        *out = 0;
+        return Tables_464E80(out, sel);
+    }
     int M_464F00(int a1, int* sel);
     int M_464F50();
     int M_464F70();

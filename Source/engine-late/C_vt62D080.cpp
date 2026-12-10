@@ -546,6 +546,21 @@ public:
     virtual void v44();
     virtual unsigned char Cmd_b4(E5E2Obj* o, float x, float y);  // +0xB4
     virtual unsigned char Cmd_b8(E5E2Obj* o, float x, float y);  // +0xB8
+    virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50();
+    virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void Goto_dc(float x, float y, float z);             // +0xDC
+    char pad_04[0x1a4 - 4];
+    int sel_1a4;                  // +0x1A4 selection
+    void Unsel_4AD800();
+};
+// The picked object's vtable slot +0x80 (0x5E0C90).
+class E5E0Obj {
+public:
+#define E5E2V(n) virtual void u##n##a(); virtual void u##n##b(); virtual void u##n##c(); \
+    virtual void u##n##d();
+    E5E2V(0) E5E2V(1) E5E2V(2) E5E2V(3) E5E2V(4) E5E2V(5) E5E2V(6) E5E2V(7)
+#undef E5E2V
+    virtual void Act_80(int a);                                       // +0x80
 };
 // The view's own vtable (slots +0x20 redraw, +0x130 object at a point).
 class E5E2VT {
@@ -556,18 +571,28 @@ public:
     virtual void Redraw_20(int on);                                   // +0x20
     virtual void w9(); virtual void w10(); virtual void w11();
     E5E2V(3) E5E2V(4) E5E2V(5) E5E2V(6) E5E2V(7) E5E2V(8) E5E2V(9) E5E2V(10)
-    E5E2V(11) E5E2V(12) E5E2V(13) E5E2V(14) E5E2V(15) E5E2V(16) E5E2V(17) E5E2V(18)
+    E5E2V(11) E5E2V(12) E5E2V(13) E5E2V(14) E5E2V(15)
+    virtual void w16a();
+    virtual void Cancel_104();                                        // +0x104
+    virtual void w16c(); virtual void w16d();
+    E5E2V(17)
+    virtual void Select_120(int x, int y, int a3, int a4, int alt);   // +0x120
+    virtual void w18b(); virtual void w18c(); virtual void w18d();
 #undef E5E2V
     virtual E5E2Obj* Find_130(int x, int y, int* out, int a4, int a5, int a6, int a7,
                               int a8);                                // +0x130
 };
 class E5E2_View {
 public:
-    char pad_00[0x108];
+    char pad_00[0xf0];
+    unsigned char mouse_f0;       // +0xF0 panel mouse state
+    char pad_f1[0x108 - 0xf1];
     E5E2Table* table_108;         // +0x108
     E5E2Player* player_10c;       // +0x10C
     E5E2Map* map_110;             // +0x110
-    char pad_114[0x36c - 0x114];
+    char pad_114[0x16c - 0x114];
+    unsigned char f16c;           // +0x16C
+    char pad_16d[0x36c - 0x16d];
     E5E2Entry* table_36c;         // +0x36C
     char pad_370[4];
     int table_n_374;              // +0x374
@@ -589,6 +614,9 @@ public:
     char* Text_4A2180(int id);
     char Tip_4A21D0(char** text, int* value, int x, int y);
     void Flash_5D3AA0(int id, int ms, int kind, int clear);
+    void Hook_4A1CD0();
+    void M_5D40F0(int a, int b, int c, int d);
+    int Slot45_5E0C90(int x, int y, int ctrl, int shift);
 };
 
 // 0x5C5500 — clear the view's live markers, then run the game object's
@@ -669,6 +697,83 @@ void E5E2_View::ClearMarks_5E2850()
         }
     }
     mark_next_920 = 0;
+}
+
+// 0x5E0C90 — slot 45 (right button down) base: in game modes 4..7; with
+// +0x16C set cancel (slot +0x104); release the capture; on screen 0x14 run
+// the picked object's +0x80 action; otherwise (no 0x41F660 hold, mouse state
+// 1/2): with config +0x8E0 == 2 on screen 0 select (slot +0x120, Alt) or,
+// with `shift`, move the player view to the picked point and drop marker
+// 0xB92; screen 0x15 resets the box; else clear the markers / selection.
+#ifndef MATCHED_NATIVE
+extern int g_6542c0;
+#endif
+MATCH_FUNC(0x5E0C90)
+int E5E2_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
+{
+#ifndef MATCHED_NATIVE
+    E5E2Pick pick;
+    {
+        int mode = g_6645c4->field_1D8;
+        if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
+            return 0;
+    }
+    int screen = g_6645c4->field_1DC;
+    if (f16c) {
+        ((E5E2VT*)this)->Cancel_104();
+        return 1;
+    }
+    Hook_4A1CD0();
+    if (screen == 0x14) {
+        if (Pick_5E1A50(0x29, 2, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34)
+            ((E5E0Obj*)pick.obj)->Act_80(-1);
+        return 1;
+    }
+    if (g_6645c4->Hook_41F660(0))
+        return 0;
+    int alt = GetAsyncKeyState(0x12) < 0;
+    if (mouse_f0 != 1 && mouse_f0 != 2)
+        return 0;
+    if (*(short*)(g_6645c4->field_24 + 0x8e0) == 2) {
+        int mode = g_6645c4->field_1D8;
+        if (mode == 5 || mode == 7)
+            return 1;
+        screen = g_6645c4->field_1DC;
+        if (screen == 0) {
+            if (!shift) {
+                ((E5E2VT*)this)->Select_120(x, y, 1, -1, alt);
+                return 1;
+            }
+            short m0[2];
+            short m1;
+            if (player_10c->Mouse_a8(&m0[0], &m1, -1, -1, -1, -1, 0, 0) && g_6542c0 &&
+                Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Clamp_5E2690(&pick.x);
+                player_10c->Goto_dc(pick.x, pick.y, 1.0f);
+                Mark_5E2760(0xb92, pick.x, pick.y, 0, 0, 0);
+            }
+            return 1;
+        }
+        if (screen == 0x15) {
+            M_5D40F0(-1, -1, -1, -1);
+            ((E5E2VT*)this)->Redraw_20(1);
+        }
+        g_6645c4->slot_004(0, 0);
+        return 1;
+    }
+    if (g_6645c4->field_1D8 == 7)
+        return 1;
+    ClearMarks_5E2850();
+    if (g_6645c4->field_1DC) {
+        g_6645c4->slot_004(0, 0);
+        return 1;
+    }
+    player_10c->Unsel_4AD800();
+    ((E5E2VT*)this)->Redraw_20(1);
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 // 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),

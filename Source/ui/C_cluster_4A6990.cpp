@@ -4,6 +4,7 @@
 #include "C_cluster_4A6990.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (world list at +0x41C)
+#include "engine-late/C_vt62D238.hpp"   // game world (path list)
 
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4A6990();
@@ -62,7 +63,8 @@ class S4A6Child {
 public:
     char pad_00[8];
     int field_08;                 // +0x08
-    char pad_0c[0x28 - 0x0c];
+    int field_0c;                 // +0x0C point count (0x4A6A50)
+    char pad_10[0x28 - 0x10];
     int field_28;                 // +0x28
 };
 
@@ -89,9 +91,12 @@ public:
     int field_30;                 // +0x30
 
     void M_4A6990();
+    int M_4A6A50();
     void M_4A6AC0(S4A6Child* obj, int a2, int a3);
     void M_4A6B10(S4A6Child* obj);
     void M_4A6B90(int a, int b);
+    void Save_4A6BF0(int fd);
+    void Load_4A6C90(int fd);
     void M_4A6DD0();
 };
 
@@ -175,6 +180,26 @@ S4A6A30* S4A6A30::M_4A6A30()
     return p;
 }
 
+// 0x4A6A50 — at the tail of the +4 chain: 1 while the step index +0x18 is
+// before the last point of the entry (+0x10, else looked up by the +0x14 id).
+// WIP: only the loop shape differs: the original keeps `mov esi,ecx; jmp top`
+// (no rotation); while/for/goto/tail-recursion/comma forms all rotate under SP5.
+WIP_FUNC(0x4A6A50)
+int S4A6990::M_4A6A50()
+{
+    S4A6990* p = this;
+    S4A6990* next;
+    S4A6Child* e;
+    int id;
+    while (next = p->field_04, e = p->field_10, id = p->field_14, next != 0)
+        p = next;
+    if (e == 0) {
+        e = (S4A6Child*)g_6645c4->field_41c->FindPath_5EACB0(id);
+        if (e == 0)
+            return 0;
+    }
+    return p->field_18 < e->field_0c - 1;
+}
 
 // sub_4A6A90 (VA 0x4A6A90) - member: walks the +4 list to its tail, then when
 // the arg is 1 decrements field_2c.
@@ -260,6 +285,63 @@ void S4A6990::M_4A6B90(int a, int b)
         if (!p || cat != 2)
             break;
         mode = 1;
+    }
+}
+
+// 0x4A6BF0 — save: +0x00, +0x08..+0x0C, +0x14..+0x2C (dwords) and a copy of
+// the +0x30 category mask.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern float g_6611fc;
+MATCH_FUNC(0x4A6BF0)
+void S4A6990::Save_4A6BF0(int fd)
+{
+    sub_4BEBD0(fd, this, 4);
+    sub_4BEBD0(fd, &field_08, 4);
+    sub_4BEBD0(fd, &field_0C, 4);
+    sub_4BEBD0(fd, &field_14, 4);
+    sub_4BEBD0(fd, &field_18, 4);
+    sub_4BEBD0(fd, &field_1C, 4);
+    sub_4BEBD0(fd, &field_20, 4);
+    sub_4BEBD0(fd, &field_24, 4);
+    sub_4BEBD0(fd, &field_28, 4);
+    sub_4BEBD0(fd, &field_2C, 4);
+    int v = field_30;
+    sub_4BEBD0(fd, &v, 4);
+}
+
+// 0x4A6C90 — load counterpart of 0x4A6BF0, gated on the data version: +0x00
+// from 9.44 (else -1); up to 10.24 the old category words go through 0x4A6B90;
+// the +0x30 mask itself from 10.25.
+MATCH_FUNC(0x4A6C90)
+void S4A6990::Load_4A6C90(int fd)
+{
+    int v;
+    if (g_6611fc >= 9.44f)
+        sub_4BE980(fd, this, 4);
+    else
+        *(int*)this = -1;
+    sub_4BE980(fd, &field_08, 4);
+    sub_4BE980(fd, &field_0C, 4);
+    sub_4BE980(fd, &field_14, 4);
+    sub_4BE980(fd, &field_18, 4);
+    if (g_6611fc <= 10.24f) {
+        sub_4BE980(fd, &v, 4);
+        M_4A6B90(0, v);
+        if (g_6611fc >= 10.2f) {
+            sub_4BE980(fd, &v, 4);
+            M_4A6B90(1, v);
+        }
+        M_4A6B90(1, 0);
+    }
+    sub_4BE980(fd, &field_1C, 4);
+    sub_4BE980(fd, &field_20, 4);
+    sub_4BE980(fd, &field_24, 4);
+    sub_4BE980(fd, &field_28, 4);
+    sub_4BE980(fd, &field_2C, 4);
+    if (g_6611fc >= 10.25f) {
+        sub_4BE980(fd, &v, 4);
+        field_30 = v;
     }
 }
 

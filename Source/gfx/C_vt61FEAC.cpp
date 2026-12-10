@@ -88,13 +88,72 @@ C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 }
 #endif
 
+// 0x44EF90 — edit box notify: Enter (code 0) sends a non-empty message
+// (chat: unless the game object takes it as a command (+0x5C), to all or to
+// allies by 0x44ED50; command mode: 0x429930 in 0x4217C0 mode, else the
+// debug sink), then both Enter and Esc (code 1) keep the edit state in
+// 0x66BDAC, unpause (0x41F730) and close the dialog.
+// WIP: the original keeps esi/edi pushed through the whole send path (pop after
+// the 0x4217B0 call, buf pushed via lea esi) so the empty-text path keeps its own
+// 0x4B4550/0x4217B0 copy; ours pops right after the strcpy and merges them.
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "game/C_global_66451C.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include <string.h>
+extern int g_66BDAC;
+extern "C" void __cdecl sub_4378C0(void* self, const char* fmt, ...);
+typedef void (__cdecl* Fn44EF90Log)(void* self, const char* fmt, char* s);
+static inline void Send44EF90(C_vt61FEAC* d)
+{
+    char buf[68];
+    strcpy(buf, d->edit_800->GetText_4B32E0());
+    if (!d->mode_808) {
+        if (!g_6645c4->slot_023(g_6645c4->field_41c->curr_player_94, buf)) {
+            if (g_6645c4->Get9AA_4217C0())
+                d->Send_44ED50(buf);
+            else
+                d->Send_44ED50(buf);
+        }
+    } else if (g_6645c4->Get9AA_4217C0()) {
+        g_664520->M_429930(buf);
+    } else {
+        ((Fn44EF90Log)sub_4378C0)(g_6645c4->field_1CC, "%s", buf);
+    }
+}
+WIP_FUNC(0x44EF90)
+int C_vt61FEAC::Notify_44EF90(C_vt621F6C* who, int code, int a3, int a4)
+{
+    if (who && who == edit_800) {
+        if (code == 0) {
+            if (edit_800->GetText_4B32E0() && *edit_800->GetText_4B32E0())
+                Send44EF90(this);
+            g_66BDAC = edit_800->M_4B4550();
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("Send Quick Message Dialog");
+            return 1;
+        }
+        if (code == 1) {
+            g_66BDAC = edit_800->M_4B4550();
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("Send Quick Message Dialog");
+            return 1;
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
+}
+
 // 0x44F170 — mouse handler: a press outside the dialog (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44F170)
 int C_vt61FEAC::M_44F170(int a1, int x, int y, int a4, int a5)
 {
     if (!slot_51(x, y)) {
-        slot_49(ok_800, 1, 0, 0);
+        slot_49(edit_800, 1, 0, 0);
         return 1;
     }
     return M_4A3370(a1, x, y, a4, a5);

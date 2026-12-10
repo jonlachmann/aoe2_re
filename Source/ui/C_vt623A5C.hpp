@@ -16,6 +16,18 @@ struct Group623A5C {
     char pad_284[0x59c - 0x284];
 };
 
+// One group record as the class indexes it (stride 0x59C, base +0x38): the
+// member positions come first, then the count and the per-terrain tables
+// (Group623A5C above views the same bytes starting at the count).
+struct GroupRec623A5C {
+    struct { int x, y; } pos[99];  // +0x000
+    int count;                     // +0x318
+    int f_04[40];                  // +0x31C
+    int f_a4[40];                  // +0x3BC
+    int f_144[40];                 // +0x45C
+    float f_1e4[40];               // +0x4FC
+};
+
 // Image of C_vt623A5C +0x38..+0x22B90: the 0x4C9980 ctor's `src` block.
 struct Init623A5C {
     struct { int x, y; } pos_00[99];   // +0x000 (class +0x38)
@@ -26,9 +38,8 @@ struct Init623A5C {
 
 class C_vt623A5C : public C_cluster_4BF6B0 {
 public:
-    char pad_38[0x350 - 0x38];
-    Group623A5C groups[98];      // +0x350
-    char pad_22608[0x22b8c - (0x350 + 98 * 0x59c)];
+    GroupRec623A5C recs[98];     // +0x38 (count of group g at +0x350 + g*0x59C)
+    char pad_22640[0x22b8c - (0x38 + 98 * 0x59c)];
     int group_count;             // +0x22B8C
 
     char Build_4C99D0();

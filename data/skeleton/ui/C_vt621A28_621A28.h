@@ -8,7 +8,7 @@
 class C_vt621A28 {
 public:
     virtual void slot_000();  // slot +0x000: sub_48C090 [matched] — Source/ui/C_vt621A28.cpp
-    virtual void slot_001();  // slot +0x004: sub_48C240 [lifted]
+    virtual void slot_001();  // slot +0x004: sub_48C240 [wip] — Source/ui/C_vt621A28.cpp
     virtual void slot_002();  // slot +0x008: sub_526CA0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_003();  // slot +0x00C: sub_5276E0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_004();  // slot +0x010: sub_5278A0 [matched] — Source/sim/C_vt627094.cpp
@@ -34,7 +34,7 @@ public:
     virtual void slot_024();  // slot +0x060: sub_48E8F0 [matched] — Source/ui/C_vt621A28.cpp
     virtual void slot_025();  // slot +0x064: sub_52AC50 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_026();  // slot +0x068: sub_52AA10 [wip] — Source/sim/C_vt627094.cpp
-    virtual void slot_027();  // slot +0x06C: sub_52AB60 [lifted]
+    virtual void slot_027();  // slot +0x06C: sub_52AB60 [wip] — Source/sim/C_vt627094.cpp
     virtual void slot_028();  // slot +0x070: sub_52A990 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_029();  // slot +0x074: sub_52A9E0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_030();  // slot +0x078: sub_52B220 [matched] — Source/sim/C_vt627094.cpp

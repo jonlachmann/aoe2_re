@@ -446,6 +446,84 @@ int C_vt620A64::AllMovable_46C130()
     return 1;
 }
 
+// 0x46C1B0 — nearest member to `pos` with 0x465770 rank `rank` (-1 any) vs
+// the target (+0x34C), master +0x10 class `cls` (-1 any), not in `excl`.
+struct TUGMasterCls {
+    char pad_00[0x10];
+    short cls_10;                 // +0x10
+};
+extern int __cdecl sub_465770(void* unit, void* target);
+MATCH_FUNC(0x46C1B0)
+int C_vt620A64::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
+{
+    int bestId = -1;
+    float best = 3.4028235e38f;
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        int r = sub_465770(u, World()->GetObject_5EA420(target_34C));
+        if (rank != -1 && r != rank)
+            continue;
+        if (cls != -1 && ((TUGMasterCls*)u->field_08)->cls_10 != cls)
+            continue;
+        if (excl) {
+            int j;
+            for (j = 0; j < n; j++) {
+                if (excl[j] == ids_D8[i])
+                    break;
+            }
+            if (j < n)
+                continue;
+        }
+        Vector3 d;
+        d = *pos - u->CopyE4_407CB0();
+        if (d.Magnitude() < best) {
+            bestId = ids_D8[i];
+            best = d.Magnitude();
+        }
+    }
+    return bestId;
+}
+
+// 0x46C330 — as 0x46C1B0 (rank vs no target), skipping members whose
+// formation slot in `f` has +0x30 <= `lim`.
+MATCH_FUNC(0x46C330)
+int C_vt620A64::Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_cluster_465B10* f, int lim)
+{
+    int bestId = -1;
+    float best = 3.4028235e38f;
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        int r = sub_465770(u, 0);
+        if (rank != -1 && r != rank)
+            continue;
+        if (n > 0 && excl) {
+            int j;
+            for (j = 0; j < n; j++) {
+                if (excl[j] == ids_D8[i])
+                    break;
+            }
+            if (j < n)
+                continue;
+        }
+        if (f) {
+            int k = f->Find_465BB0(ids_D8[i]);
+            if (k != -1 && f->slots_0c[k].field_30 <= lim)
+                continue;
+        }
+        Vector3 d;
+        d = *pos - u->CopyE4_407CB0();
+        if (d.Magnitude() < best) {
+            bestId = ids_D8[i];
+            best = d.Magnitude();
+        }
+    }
+    return bestId;
+}
+
 class T5BF820 { public: int Id_5BF820(); };
 MATCH_FUNC(0x46C4B0)
 int C_vt620A64::CanJoin_46C4B0(int id)
@@ -477,6 +555,31 @@ int C_vt620A64::RecField8_46C690(int id)
     if (i == -1)
         return -1;
     return *(int*)((char*)recs_DC + 48 * i + 8);
+}
+
+// 0x46C560 — fill member `id`'s record (a3 == -1 resets it); +0x24 takes
+// the unit's 0x23C vector.
+MATCH_FUNC(0x46C560)
+int C_vt620A64::Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, float a6)
+{
+    int i = Index_472440(id);
+    if (i == -1)
+        return 0;
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (!u)
+        return 0;
+    if (a3 == -1) {
+        recs_DC[i].Reset();
+        return 1;
+    }
+    recs_DC[i].id_00 = 1;
+    recs_DC[i].field_04 = a2;
+    recs_DC[i].field_08 = a3;
+    *(Vector3*)&recs_DC[i].a_0c = pos;
+    recs_DC[i].b_18.x = a5;
+    recs_DC[i].b_18.z = a6;
+    *(Vector3*)&recs_DC[i].c_24 = u->CopyE4_407CB0();
+    return 1;
 }
 
 // 0x46C6C0 — the member's record +0x0C position (garbage when not a member).
@@ -514,6 +617,46 @@ int* C_vt620A64::Count_46C750(int i)
     return result;
 }
 
+// 0x46C770 — may member `id` act on `targetId` (-1 none) under the stance:
+// its formation slot point must lie within 2.5 / 5 / 15 of the target edge
+// (or of the unit) for stances 2 / 1 / 0.
+// WIP: this/t swap esi<->edi; the no-target arm's return-0 blocks are shared, the original
+// keeps them inline and cross-jumps only the 15.0 test (flat/goto shapes and permute tried).
+WIP_FUNC(0x46C770)
+int C_vt620A64::InRange_46C770(int id, int targetId)
+{
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (u) {
+        C_vt61CE24* t = World()->GetObject_5EA420(targetId);
+        if ((t || targetId == -1) && M_46E810(1) && field_CC != 3) {
+            int k;
+            if (form_F0 && (k = form_F0->Find_465BB0(id)) != -1) {
+            TFormSlot* s = &form_F0->slots_0c[k];
+            float d;
+            if (t) {
+                d = t->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
+                if (field_CC == 2 && d - u->F_474800() > 2.5f)
+                    return 0;
+                if (field_CC == 1 && d - u->F_474800() > 5.0f)
+                    return 0;
+                if (field_CC == 0 && d - u->F_474800() > 15.0f)
+                    return 0;
+            } else {
+                d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
+                if (field_CC == 2 && d > 2.5f)
+                    return 0;
+                if (field_CC == 1 && d > 5.0f)
+                    return 0;
+                if (field_CC == 0 && d > 15.0f)
+                    return 0;
+            }
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // 0x46C910 — adopt a stance (1/2 reset via 0x46C950).
 MATCH_FUNC(0x46C910)
 void C_vt620A64::M_46C910(int stance)
@@ -546,6 +689,148 @@ int C_vt620A64::FormType_46CDF0()
     return -1;
 }
 #pragma function(memcpy)
+
+// 0x46D390 — head for the member nearest (x/z) to the goal +0x100 (or the
+// goal itself when there is none): clear the path, set it through slot
+// +0x08, re-aim (0x46D500) and flag 0x620980.
+extern unsigned int g_620980;
+MATCH_FUNC(0x46D390)
+void C_vt620A64::GoNearest_46D390()
+{
+    int bestId = -1;
+    float best = 3.4028235e38f;
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        Vector3 d;
+        d = u->CopyE4_407CB0() - *(Vector3*)&goal_100;
+        d.y = 0.0f;
+        if (d.Magnitude() < best) {
+            bestId = ids_D8[i];
+            best = d.Magnitude();
+        }
+    }
+    C_vt61CE24* t = World()->GetObject_5EA420(bestId);
+    if (bestId != -1 && t) {
+        path_130.Clear_469AB0();
+        SetGoal_08(t->CopyE4_407CB0());
+    } else {
+        path_130.Clear_469AB0();
+        SetGoal_08(*(Vector3*)&goal_100);
+    }
+    M_46D500();
+    flags_FC |= g_620980;
+}
+
+// 0x46D500 — face the group along the members' mean +0xF0 direction
+// (slot +0x2C8), normalized, with up (0, 1, 0), through slot +0x18.
+// WIP: only the sum init differs: the original stores the three float zeros as
+// immediates before spilling n (ebx); ours reuses ebx for them (Vector3 / TUGVec ctor tried).
+WIP_FUNC(0x46D500)
+void C_vt620A64::M_46D500()
+{
+    int n = 0;
+    TUGVec sum;
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u) {
+            Vector3 v = u->CopyF0_407D00();
+            sum.x += v.x;
+            sum.y += v.y;
+            sum.z += v.z;
+            n++;
+        }
+    }
+    float fn = (float)n;
+    sum.x /= fn;
+    sum.y /= fn;
+    sum.z /= fn;
+    Vector3 up;
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    ((Vector3*)&sum)->Normalize();
+    Face_18(*(Vector3*)&sum, up, 1);
+}
+
+// 0x46D640 — head for the member nearest (x/z) to the point k along the
+// heading +0x10 from the group position +0x04 (slot +0x08).
+MATCH_FUNC(0x46D640)
+void C_vt620A64::GoAhead_46D640(float k)
+{
+    int bestId = -1;
+    float best = 3.4028235e38f;
+    Vector3 p = *(Vector3*)&dir_10;
+    p.x *= k;
+    p.y *= k;
+    p.z *= k;
+    p += *(Vector3*)pos_04;
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        Vector3 d;
+        d = u->CopyE4_407CB0() - p;
+        d.y = 0.0f;
+        if (d.Magnitude() < best) {
+            bestId = ids_D8[i];
+            best = d.Magnitude();
+        }
+    }
+    C_vt61CE24* t = World()->GetObject_5EA420(bestId);
+    if (t) {
+        Vector3 v;
+        v = t->CopyE4_407CB0();
+        path_130.Clear_469AB0();
+        SetGoal_08(v);
+    }
+}
+
+// 0x46DCE0 — order the group at target / (x, z): the first member whose
+// +0x30 >= 1 picks the order (unit slot +0xA4); all movable -> 0x46FE80,
+// else by order: attack-type 0x46E6D0, move 0x46DEF0 / 0x46E2D0; success
+// resets the members (0x470D00).
+// WIP: the original keeps `result` in the dead z home (stored 0 before the -1 test) and
+// default jumps to the shared `return result`; ours keeps it in edi and returns 0 directly.
+// Tried result at function scope, default break/goto, per-case 0x470D00 checks.
+WIP_FUNC(0x46DCE0)
+int C_vt620A64::Order_46DCE0(C_vt61CE24* t, float x, float z)
+{
+    int order = -1;
+    float flag = 0;
+    for (int i = 0; i < count_D0 && order == -1; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u && !(*(float*)((char*)u + 0x30) < 1.0f))
+            order = u->M_4080A0(t, x, z, 0, &flag);
+    }
+    if (AllMovable_46C130() == 1) {
+        if (order == -1)
+            return M_46FE80(1, t, x, z, 0);
+        return M_46FE80(order, t, x, z, flag);
+    }
+    int result = 0;
+    if (order == -1) {
+        result = M_46DEF0(t, x, z, 0, 0);
+    } else {
+        switch (order) {
+        case 3: case 5: case 12: case 101: case 105: case 106: case 110: case 111: case 132:
+        case 136:
+            result = Order_46E6D0(order, t, x, z, flag);
+            break;
+        case 1:
+            M_46DEF0(t, x, z, 0, 0);
+        case 7: case 9: case 104: case 125:
+            result = M_46E2D0(t, x, z);
+            break;
+        default:
+            return result;
+        }
+    }
+    if (result == 1)
+        M_470D00();
+    return result;
+}
 
 extern unsigned int g_620960;
 extern unsigned int g_62096c;
@@ -699,6 +984,94 @@ int C_vt620A64::Reset_46E290()
     return 1;
 }
 
+// 0x46E2D0 — attack target (resolved through 0x472420) from (x, z): a world
+// group re-targeting the same object does nothing; otherwise drop the old
+// target, lay the path (0x46DEF0, own range when not a world group) and on
+// success record the target, its position, range and footprint radius
+// (order 9).
+// WIP: the +0x354 position copy (original: lea edx base, ecx data) and the closing
+// +0xFC mask registers differ; tried Vector3 / TUGPoint::Set / pointer-local copies.
+#include "ui/C_cluster_46E2D0.hpp"
+struct TUGFoot { char pad_00[0x34]; float r_34; float r_38; };
+extern unsigned int g_620964;
+extern unsigned int g_620968;
+WIP_FUNC(0x46E2D0)
+int C_vt620A64::M_46E2D0(C_vt61CE24* t, float x, float z)
+{
+    if (t) {
+        C_vt61CE24* u = (C_vt61CE24*)C_cluster_46E2D0::M_472420((S472420*)t);
+        if (field_F4 != 1 || target_34C != u->field_04) {
+            if (field_F4 == 1)
+                GoNearest_46D390();
+            field_350 = -1;
+            target_34C = -1;
+            ((TUGPoint*)pos_354)->Zero();
+            range_360 = 0;
+            field_364 = 0;
+            if (u->byte_4e == 0x50)
+                M_472970(u->field_04);
+            else
+                M_472970(-1);
+            FillInf_472A70();
+            if (field_F4 == 0)
+                M_472380(u);
+            float r;
+            if (field_F4 == 0)
+                r = field_11C;
+            else
+                r = 0;
+            if (field_F4 == 0)
+                M_46F7B0(u);
+            int res = M_46DEF0(u, x, z, r, 0);
+            if (res == 1) {
+                target_34C = u->field_04;
+                field_350 = res;
+                ((TUGPoint*)pos_354)->Set(u->CopyE4_407CB0());
+                range_360 = r;
+                TUGFoot* m = (TUGFoot*)u->field_08;
+                field_364 = (float)sqrt(m->r_34 * m->r_34 + m->r_38 * m->r_38);
+                field_33C = 9;
+                flags_FC &= ~g_620964;
+                flags_FC |= g_620968;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+// 0x46E470 — drop the target and reset the members; with more than one rank
+// queue four re-lay events (0x2712, pi/4) one second apart, else turn by pi
+// (0x48A010), raise mask 0x62095C, restamp and flip the formation's +0x1C.
+static inline Three46* ZeroP_46E470(Three46& p) { p.a = 0; p.b = 0; p.c = 0; return &p; }
+MATCH_FUNC(0x46E470)
+int C_vt620A64::Regroup_46E470()
+{
+    if (!form_F0 || !field_F4)
+        return 0;
+    field_350 = -1;
+    target_34C = -1;
+    ((TUGPoint*)pos_354)->Zero();
+    range_360 = 0;
+    field_364 = 0;
+    M_472970(-1);
+    FillInf_472A70();
+    M_470D00();
+    if (ranks_174.field_0 > 1) {
+        Three46 p;
+        AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10);
+        AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10 + 1000);
+        AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10 + 2000);
+        AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10 + 3000);
+        return 1;
+    }
+    M_48A010(0x40490fdb);
+    { unsigned* q = &flags_FC; *q |= g_620958[1]; }
+    form_F0->SetStamp_468530(0);
+    form_F0->field_1c = form_F0->field_1c == 0;
+    return 1;
+}
+
 // 0x46E620 — drop the current target (+0x34C block), reset the per-unit
 // state, clear the +0x130 path, run 0x48A010(a), raise mask bit 1 of +0xFC
 // and restamp the formation.
@@ -823,6 +1196,49 @@ int C_vt620A64::M_46F770(int id)
     return 0;
 }
 
+// Unit slot +0x1BC (C_vt61CE24::Path_48D820) with its range passed as float.
+// local view kept: the owner declares that slot with int parameters.
+class TUGPathVt {
+public:
+#define TUG_S(n) virtual void s##n();
+#define TUG_S8(n) TUG_S(n##0) TUG_S(n##1) TUG_S(n##2) TUG_S(n##3) TUG_S(n##4) TUG_S(n##5) \
+    TUG_S(n##6) TUG_S(n##7)
+    TUG_S8(0) TUG_S8(1) TUG_S8(2) TUG_S8(3) TUG_S8(4) TUG_S8(5) TUG_S8(6) TUG_S8(7) TUG_S8(8)
+    TUG_S8(9) TUG_S8(a) TUG_S8(b) TUG_S8(c)
+    TUG_S(d0) TUG_S(d1) TUG_S(d2) TUG_S(d3) TUG_S(d4) TUG_S(d5) TUG_S(d6)
+#undef TUG_S8
+#undef TUG_S
+    virtual int Path_1BC(int id, float range, int a3, int a4, int a5, int a6);   // +0x1BC
+};
+
+// 0x46FA60 — a whole world group (+0xF4) that may act (0x46E810(0)) sends
+// every member that can join (0x46C4B0) and is in range (0x46C770) at the
+// target: path (+0x1BC) at its own range, then stop (+0x290) and attack (+0xA0).
+// WIP: register swap only (original: target in ebx, index in ebp spilled to the `busy`
+// home); tried nested ifs, the param as index, permute.
+WIP_FUNC(0x46FA60)
+void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
+{
+    if (!field_F4 || busy || !M_46E810(0))
+        return;
+    C_vt61CE24* t = World()->GetObject_5EA420(targetId);
+    if (!t)
+        return;
+    for (int i = 0; i < count_D0; i++) {
+        if (!CanJoin_46C4B0(ids_D8[i]))
+            continue;
+        if (!InRange_46C770(ids_D8[i], t->field_04))
+            continue;
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        if (((TUGPathVt*)u)->Path_1BC(t->field_04, u->F_474800(), 0, -1, -1, 0)) {
+            u->Stop_48F830();
+            u->M_408060(t, t->field_38, t->field_3C, t->field_40);
+        }
+    }
+}
+
 // 0x46FB80 — fire every +0x370 node whose time has come (0x2712 re-lays
 // the formation via 0x46E620) and free it.
 MATCH_FUNC(0x46FB80)
@@ -901,6 +1317,42 @@ int C_vt620A64::AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned
     count_394++;
     return 1;
 }
+
+// 0x46FCC0 — order ids by repeatedly taking the one nearest (x/z plane) to
+// the group position +0x04: the work copy is 0x66CB48 (-1 = taken), the
+// result 0x66D9CC with its count in 0x66D9C8.
+extern int g_66cb48[];
+extern int g_66d9c8;
+extern int g_66d9cc[];
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x46FCC0)
+void C_vt620A64::SortNear_46FCC0(int* ids, int n)
+{
+    memcpy(g_66cb48, ids, n * 4);
+    for (g_66d9c8 = 0; g_66d9c8 < n; g_66d9c8++) {
+        int bestIdx = -1;
+        int bestId = -1;
+        float best = 3.4028235e38f;
+        for (int j = 0; j < n; j++) {
+            if (g_66cb48[j] == -1)
+                continue;
+            C_vt61CE24* u = World()->GetObject_5EA420(g_66cb48[j]);
+            if (!u)
+                continue;
+            Vector3 d;
+            d = u->CopyE4_407CB0() - *(Vector3*)pos_04;
+            d.y = 0.0f;
+            if (d.Magnitude() < best) {
+                bestIdx = j;
+                bestId = g_66cb48[j];
+                best = d.Magnitude();
+            }
+        }
+        g_66cb48[bestIdx] = -1;
+        g_66d9cc[g_66d9c8] = bestId;
+    }
+}
+#pragma function(memcpy)
 
 // 0x470D00 — for every live member: unit slots +0xB0 and +0x258, then reset
 // its 0x30-byte record.

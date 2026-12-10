@@ -6,6 +6,6 @@
 
 class C_cluster_428C20 {
 public:
-    void method_000();  // sub_428C20 [lifted]
+    void method_000();  // sub_428C20 [matched] — Source/game/C_global_66451C.cpp
     void method_001();  // sub_42D3F0 [matched] — Source/game/C_global_66451C.cpp
 };

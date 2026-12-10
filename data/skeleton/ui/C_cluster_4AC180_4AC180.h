@@ -6,6 +6,6 @@
 
 class C_cluster_4AC180 {
 public:
-    void method_000();  // sub_4AC180 [lifted]
-    void method_001();  // sub_4AC1B0 [lifted]
+    void method_000();  // sub_4AC180 [matched] — Source/ui/C_vt622368.cpp
+    void method_001();  // sub_4AC1B0 [matched] — Source/ui/C_vt622368.cpp
 };

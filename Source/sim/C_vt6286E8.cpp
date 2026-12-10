@@ -195,7 +195,8 @@ public:
     char pad_00[8];
     U6286E8Master* master_08;     // +0x08
     void* owner_0c;               // +0x0C
-    char pad_10[0x44 - 0x10];
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c, z_40;       // +0x38
     float carry_44;               // +0x44
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
@@ -241,6 +242,7 @@ public:
         return id;
     }
     int M_5426A0(U6286E8* o, float x, float y, float z);
+    int M_542800(U6286E8* o, float x, float y, float z);
 };
 // WIP: register roles only (as 0x549480): the DropId result should take ecx
 // and the unit ebp; ours swaps them (permuter --types: no gain).
@@ -275,5 +277,66 @@ int C_vt6286E8_5426A0::M_5426A0(U6286E8* o, float x, float y, float z)
     SetCode_5C(0xf);
     return 1;
 }
-#endif
 
+// 0x542800 — vtable +0x2C: work on object o: a drop site of the unit's player
+// (as 0x5426A0, code 8); any other object becomes the work target (code 4,
+// releasing the old one through 0x5429A0); no object moves (code 0xF).
+// WIP: register roles only (as 0x5426A0): the original pushes ebx/ebp late
+// around the drop-id switch, unit in ebp and the id in ecx; ours keeps the
+// unit in ecx and the id in ebp (pushed at entry). Tried DropId helpers.
+WIP_FUNC(0x542800)
+int C_vt6286E8_5426A0::M_542800(U6286E8* o, float x, float y, float z)
+{
+    if (o) {
+        if (o == (U6286E8*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+            return 1;
+        U6286E8* p = o;
+        if (o->master_08->kind_04 == 0x50 && o->f1c4)
+            p = o->f1c4;
+        int id = -1;
+        switch (Unit()->res_4c) {
+        case 2:
+        case 3:
+        case 56:
+            id = 0x248;
+            break;
+        case 1:
+            id = 0x232;
+            break;
+        case 0:
+            id = 0x44;
+            break;
+        }
+        if (o->owner_0c == Unit()->owner_0c) {
+            int tid = p->master_08->id_10;
+            if (tid == 0x6d || tid == id) {
+                if (Type()->kind_30 == 0) {
+                    *(int*)((char*)this + 0x2c) = 0;
+                    SetTarget_54(0);
+                    x_20 = -1.0f;
+                    y_24 = -1.0f;
+                    z_28 = -1.0f;
+                }
+                SetTarget2_58((TActUnit*)o);
+                SetCode_5C(8);
+                return 1;
+            }
+        }
+        SetTarget_54((TActUnit*)o);
+        x_20 = o->x_38;
+        y_24 = o->y_3c;
+        z_28 = o->z_40;
+        SetTarget2_58(0);
+        ((C_vt6286E8_5429A0*)this)->Release_5429A0(0);
+        SetCode_5C(4);
+        return 1;
+    }
+    x_20 = x;
+    y_24 = y;
+    z_28 = z;
+    if (Type()->kind_30 == 0)
+        SetTarget_54(0);
+    SetCode_5C(0xf);
+    return 1;
+}
+#endif

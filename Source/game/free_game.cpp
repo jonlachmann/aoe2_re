@@ -46,6 +46,30 @@ void sub_43E7D0()
     } while (--n);
 }
 
+#ifndef MATCHED_NATIVE
+#include <math.h>
+#include "sim/C_cluster_5CFC50.hpp"
+extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
+
+// 0x43EA90 — index of the g_667958 point nearest to *p (-1 when none).
+MATCH_FUNC(0x43EA90)
+int __cdecl sub_43EA90(C_cluster_5CFC50* p)
+{
+    int best = -1;
+    float best_d = 3.4028235e38f;
+    for (int i = 0; i < g_667150; i++) {
+        C_cluster_5CFC50 d;
+        d = p->Sub_5CFC50(*(C_cluster_5CFC50*)&g_667958[i]);
+        float len = (float)sqrt(d.x * d.x + d.z * d.z + d.y * d.y);
+        if (len < best_d) {
+            best_d = len;
+            best = i;
+        }
+    }
+    return best;
+}
+#endif
+
 class S43F8B0 {
 public:
     S43F8B0* Reset_43F8B0();

@@ -34,6 +34,7 @@ public:
     bool M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
     bool M_5998F0(int a1, int a2, int a3, int a4);
     bool M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6);
+    bool Road_599B40(int x0, int y0, int x1, int y1);
     bool Free_59AF30(int x, int y);
     void Dry_59B020(int x0, int y0, int x1, int y1);
     bool M_59B730(int x0, int y0, int x1, int y1, int a5);

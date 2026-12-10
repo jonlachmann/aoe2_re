@@ -131,6 +131,33 @@ C_tpnl_tim* C_tpnl_tim::D_5AC3F0(int flags)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x5AC410 — destructor: release the old draw handle (0x61C098) and free the
+// owned 0x208 draw area, then the panel-base dtor.
+class C_tpnl_tim_5AC410 : public C_tpnl_tim_Base {
+public:
+    ~C_tpnl_tim_5AC410();
+    virtual void vslot_00();
+    char pad_f8[0x134 - 0xf8];
+    int field_134;                // +0x134
+    S5AC4Draw* field_138;         // +0x138
+};
+MATCH_FUNC(0x5AC410)
+C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
+{
+    if (field_134) {
+        g_61C098((void*)field_134);
+        field_134 = 0;
+    }
+    S5AC4Draw* d = field_138;
+    if (d) {
+        d->Destroy_45FA20();
+        sub_5F90B0(d);
+        field_138 = 0;
+    }
+}
+#endif
+
 // 0x5AC4A0 — vtable +0x0C: configure the timer panel's rect, cull the old draw
 // area and create the 0x208 one, then copy the rect or clear the two sentinels
 // and notify slot +0x20. Same panel body shape as 0x4B6AA0 on C_pnl_msg.
@@ -220,6 +247,17 @@ MATCH_FUNC(0x5AC760)
 int S5AGetBulk::Get_5AC760()
 {
     return *(int*)((char*)this + 0x104);
+}
+
+// 0x5ACC00 — the panel's current rect: the copied timer rect (+0x15C) once
+// its draw area exists and the panel is drawable, else the base rect (+0x90).
+MATCH_FUNC(0x5ACC00)
+void C_tpnl_tim::GetRect_5ACC00(C_tpnl_tim_Rect* out)
+{
+    if (field_138 && field_20 && field_70 && field_6c)
+        *out = rect_15c;
+    else
+        *out = rect_90;
 }
 
 // 0x5ACC70 — tpnl_tim idle tick: base idle, compute the value for the mode

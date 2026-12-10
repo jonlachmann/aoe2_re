@@ -126,6 +126,54 @@ int C_cluster_4B7720::M_4B7720()
     return 0;
 }
 
+// 0x4B7730 — of this panel and its two siblings (+0x390/+0x394), show the
+// queued message that is due first (smallest non-zero due time) via 0x4B77B0.
+MATCH_FUNC(0x4B7730)
+void C_cluster_4B7720::M_4B7730()
+{
+    unsigned int best = 0;
+    C_cluster_4B7720* who = 0;
+    unsigned int t;
+    if (queue_38c) {
+        t = M_4B7720();
+        if (t > 0) {
+            best = t;
+            who = this;
+        }
+    }
+    if (field_390) {
+        t = field_390->M_4B7720();
+        if (t > 0 && (best == 0 || t < best)) {
+            who = field_390;
+            best = t;
+        }
+    }
+    if (field_394) {
+        t = field_394->M_4B7720();
+        if (t > 0 && (best == 0 || t < best))
+            who = field_394;
+    }
+    if (who)
+        who->M_4B77B0();
+}
+
+// 0x4B77B0 — pop the first queued message: hide the current one (0x4B70F0),
+// show the queued one through 0x4B6C60, unlink and free it.
+extern void __cdecl sub_5F90B0(void* p);
+MATCH_FUNC(0x4B77B0)
+void C_cluster_4B7720::M_4B77B0()
+{
+    if (!queue_38c)
+        return;
+    M_4B70F0();
+    T4B77B0Msg* q = queue_38c;
+    M_4B6C60(q->state_04, q->text_08, q->color_23c, q->shadow_23d, q->font_230,
+             q->field_234, q->field_238, q->field_22c, q->text_208, q->field_228);
+    q = queue_38c;
+    queue_38c = q->next_240;
+    sub_5F90B0(q);
+}
+
 #include "ui/C_pnl_lst.hpp"
 
 MATCH_FUNC(0x4B7830)

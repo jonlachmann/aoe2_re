@@ -137,6 +137,43 @@ C_vt621A28_Dtor_48C1F0::~C_vt621A28_Dtor_48C1F0()
 }
 #endif
 
+// 0x48C240 — init: reset the movement state, the base 0x41A1D0 init, then a
+// random facing among the sprite's facets (flag bit 1) wrapped to [0, 2pi];
+// resync through slot +0x2F4.
+// WIP: ours loads facets (+0x60) into ax for the > 1 test and reuses it; the original
+// compares memory and reloads it through a copied pointer (mov edx,eax). Tried locals,
+// casts, inline helpers for the test and the angle.
+#ifndef MATCHED_NATIVE
+extern int __cdecl rand_5FCA45();
+static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
+{
+    int n = s->facets_60;
+    int r = rand_5FCA45() * n / 32767;
+    return (float)(r * (6.2831853 / n));
+}
+WIP_FUNC(0x48C240)
+void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
+{
+    ((C_vt621A28_Calls*)this)->Reset_492210();
+    Init_41A1D0(a1, a2, a3, a4, a5);
+    if (sprite_10 && (sprite_10->flags_70 & 2) && sprite_10->facets_60 > 1) {
+        float a = RandFacing_48C240(sprite_10);
+        f_b8 = a;
+        if (a < 0.0f) {
+            f_b8 = a + 6.2831855f;
+            ((C_vt621A28_VT*)this)->Sync_2F4();
+            return;
+        }
+        if (a > 6.2831855f) {
+            f_b8 = a - 6.2831855f;
+            ((C_vt621A28_VT*)this)->Sync_2F4();
+            return;
+        }
+    }
+    ((C_vt621A28_VT*)this)->Sync_2F4();
+}
+#endif
+
 // 0x48CB50 — slot +0x5C: the base 0x41A3E0, then clear the +0xAC/+0xB0/
 // +0xB4/+0xC4/+0xBC movement fields and resync through slot +0x2F4.
 MATCH_FUNC(0x48CB50)

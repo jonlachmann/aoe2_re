@@ -113,7 +113,7 @@ int S538660::Get_5397A0(char raw, int i, float* x, float* y)
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 MATCH_FUNC(0x5397F0)
-void S538660::M_5397F0(char mode, int a2, float a3, unsigned char a4)
+void S538660::M_5397F0(char mode, float a2, float a3, unsigned char a4)
 {
 #ifndef MATCHED_NATIVE
     if (count_10 > 0) {

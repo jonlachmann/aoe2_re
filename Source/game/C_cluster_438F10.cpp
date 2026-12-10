@@ -349,6 +349,36 @@ int C_cluster_438F10::FindValid_439780(G4396F0* guid, char* out)
     return 0;
 }
 
+extern char* __cdecl sub_5FCC80(char* s, char* sub);               // strstr
+
+// 0x439840 — read the 0xE48-byte header of name (a bare name is looked up
+// in the saved-game directory); 1 when it is version 0x11.
+MATCH_FUNC(0x439840)
+int C_cluster_438F10::Load_439840(R439840Hdr* h, char* name)
+{
+    char path[260];
+    if (!field_E54)
+        return 0;
+    Default_439410(h);
+    if (!sub_5FCC80(name, "\\")) {
+        if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+            sub_5FCE14(path, "%s%s", "c:\\", name);
+        else
+            sub_5FCE14(path, "%s%s", Dir_439610(), name);
+    } else {
+        sub_5FCE14(path, name);
+    }
+    int f = sub_5FDCD4(path, 0x8002, 0x180);
+    if (f == -1)
+        return 0;
+    sub_5FDFB5(f, 0, 0);
+    sub_5FDADE(f, h, 0xe48);
+    if (h->field_10 != 0x11)
+        return 0;
+    sub_5FDA2B(f);
+    return 1;
+}
+
 #pragma pack(push, 4)
 struct WIN32_FIND_DATAA_439980 {
     unsigned long dwFileAttributes;     // +0x00

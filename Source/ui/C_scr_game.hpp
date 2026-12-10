@@ -34,6 +34,8 @@ struct SGPlayer {
     int val_24c;                  // +0x24C
     void Select_4AD970(int id);   // 0x4AD970
     int Count_5A4E00(int a, int b); // 0x5A4E00
+    int Has_5A4D40(unsigned char res, int a, int b); // 0x5A4D40
+    int M_5A4D90(int id, int* out, int a, int b);    // 0x5A4D90
     void M_59E910(struct SRec1224** list, short* count, int a); // 0x59E910
 };
 
@@ -108,7 +110,14 @@ public:
     void M_5247E0(int a, int on);
 };
 // The player's selected object as 0x4DF6B0 reads it.
-struct SGSelMaster { char pad[4]; char type_4; };
+struct SGSelMaster {
+    char pad[4];
+    char type_4;                  // +0x04
+    char pad_05[0x10 - 0x05];
+    short id_10;                  // +0x10 (0x54 = market, 0x4E1850)
+    char pad_12[0x97 - 0x12];
+    unsigned char type_97;        // +0x97
+};
 struct SGSelObj {
     void* vptr;
     int f4;                       // +0x04
@@ -128,6 +137,7 @@ public:
     VS4(s12)
     virtual char V_D0();
     void M_5CD6B0();
+    int GetLimit_5CE640(unsigned char kind);
     char pad_04[0x18 - 4];
     unsigned f18;                 // +0x18
     char pad_1c[0x24 - 0x1c];
@@ -167,6 +177,9 @@ public:
     virtual void V_104();
     virtual void V_108(char* text, int id, int flag);
     void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
+    int M_4B7830();
+    void M_5C81F0(int cmd);
+    void M_4B7840(int a);
     void M_5D40F0(int a, int b, int c, int d);
     int M_40B630();
     void M_4AF980(int a);
@@ -269,6 +282,7 @@ public:
                     unsigned char d, unsigned char e, unsigned char f);
     void M_4DF6B0();
     void M_4E00D0();
+    void M_4E1850(int res);
     void M_4E8180();
     void M_4E4CE0();
     int M_4E85F0();
@@ -299,8 +313,10 @@ public:
     int Mouse_4DC330(char a1, int a2, int a3, int a4, int a5);
     int MouseUp_4DC3A0(int button, int x, int y, int ctrl, int shift);
     int Wheel_4DC3D0(int a1, int a2, int a3);
+    int MouseWheel_4DC440(unsigned msg, unsigned wp, int lp);  // slot +0x80
     void ShowChat_4DC7D0();
     void HideChat_4DC820();
+    void AddChat_4DC860(int idx);
     void Sound_4DCB10(int a1, int a2);
     void SetMessage_4DCB30(char* text, int a2, int secs, int idx);
     void ClearMessage_4DCBD0(int idx);
@@ -385,7 +401,7 @@ public:
     void M_4E6280();
     void M_4E6340();
     void M_4DF960(int a, char* text, int c, int d);
-    int M_4DFA70(char* out, void* rec, int type, int id);
+    char* M_4DFA70(char* out, void* rec, int type, int id);
     short M_4DFC90(unsigned char id);
     void M_4E68A0();
     void M_4E6680();
@@ -465,7 +481,8 @@ public:
     SGPnl* pnl_1170;
     SGPnl* pnl_1174;
     SGPnl* pnl_1178;
-    char pad_117c[0x11a0 - 0x117c];
+    SGPnl* chat_117c[8];          // +0x117C chat lines (0x4E82B0)
+    int chat_n_119c;              // +0x119C chat line count
     SGOverlay_11A0* ovl_11a0;     // +0x11A0 (0x4DF1A0)
     SGPnl* pnl_11a4;          // +0x11A4 (0x4DF830 age/attr label)
     SGPnl* pnl_11a8;          // +0x11A8
@@ -510,7 +527,7 @@ public:
     int width_1710;               // +0x1710 screen width it was built for
     unsigned time_1714;           // +0x1714
     int pending_1718;             // +0x1718
-    char pad_171c[0x1720 - 0x171c];
+    int chat_shown_171c;          // +0x171C chat lines in use (0x4DC860)
     unsigned interval_1720;       // +0x1720
     unsigned last_1724;           // +0x1724
     char pad_1728[0x1730 - 0x1728];
@@ -531,7 +548,14 @@ public:
     unsigned f17bc;               // +0x17BC last 0x4E6430 toggle
     unsigned flash_17c0;          // +0x17C0 last button flash (0x4E6480)
     int f17c4;                    // +0x17C4
-    char pad_17c8[0x17ec - 0x17c8];
+    int chat_end_17c8;            // +0x17C8 scrolled to the end (0x4E82B0)
+    int chat_reset_17cc;          // +0x17CC
+    char pad_17d0[0x17d4 - 0x17d0];
+    int chat_last_17d4;           // +0x17D4 newest chat line
+    char pad_17d8[0x17e0 - 0x17d8];
+    int chat_pos_17e0;            // +0x17E0 first shown chat line
+    unsigned char chat_jump_17e4; // +0x17E4
+    char pad_17e5[0x17ec - 0x17e5];
     int f17ec;                    // +0x17EC last idle villager id (0x4E7A80)
     int f17f0;                    // +0x17F0 last idle military id (0x4E7CA0)
     char pad_17f4[0x5];
@@ -552,5 +576,6 @@ public:
     void SetInt_4E8610(int v);
     int Get_4E8270(int index);
     void Set_4E8290(unsigned char a, unsigned char b);
+    void ScrollChat_4E82B0(int dir);
     char Check_4E8230(int a2);
 };

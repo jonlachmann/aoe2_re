@@ -29,6 +29,8 @@ struct C_tpnl_inv_Player {
 struct C_tpnl_inv_App {
     char pad_00[0x1d8];
     int field_1d8;                 // +0x1D8 game state
+    char pad_1dc[0xb48 - 0x1dc];
+    int field_b48;                 // +0xB48 (0x5A7340)
 };
 extern C_tpnl_inv_App* g_tpnl_inv_6645C4;
 
@@ -129,6 +131,32 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
         delete field_190;
         field_190 = 0;
     }
+}
+
+// 0x5A6AC0 — destructor: unpublish g_75fc5c, free the two shapes, run the
+// panel teardown 0x4A03B0, then the panel-base dtor.
+#include "ui/T4A03B0.hpp"
+class C_tpnl_inv_5A6AC0 : public C_tpnl_inv_Base {
+public:
+    ~C_tpnl_inv_5A6AC0();
+    virtual void vslot_00();
+    T51E7F0Entry* field_f8;       // +0xF8
+    char pad_fc[0x190 - 0xfc];
+    T51E7F0Entry* field_190;      // +0x190
+};
+MATCH_FUNC(0x5A6AC0)
+C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
+{
+    g_75fc5c = 0;
+    if (field_f8) {
+        delete field_f8;
+        field_f8 = 0;
+    }
+    if (field_190) {
+        delete field_190;
+        field_190 = 0;
+    }
+    ((T4A03B0*)this)->Init_4A03B0();
 }
 #endif
 
@@ -398,6 +426,29 @@ void C_tpnl_inv::M_5A72E0(unsigned int a1, char a2)
             field_13c = (char)red;
         v_020(red);
     }
+}
+
+// 0x5A7340 — help lookup at (x, y): when the panel is hit (slot +0xCC), the
+// row under the point (0x5A73C0 with the game's +0xB48 mode) gives the help
+// id (0 when none); the page is the mode, the rest is cleared. Returns 1.
+MATCH_FUNC(0x5A7340)
+int C_tpnl_inv::GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int* id, char* flag, int a8)
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    if (!v_0cc(x, y))
+        return 0;
+    int mode = g_tpnl_inv_6645C4->field_b48;
+    *page = mode;
+    int r = M_5A73C0(x, y, mode);
+    *id = r;
+    *help = r != -1 ? r : 0;
+    *a4 = 0;
+    if (flag)
+        *flag = 0;
+    return 1;
+#endif
 }
 
 // 0x5A73C0 — hit-test the five 0x10-byte row rects at +0x140 (0..4) with the

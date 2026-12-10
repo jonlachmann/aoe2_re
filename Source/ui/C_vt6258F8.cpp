@@ -607,6 +607,98 @@ void C_vt6258F8::Countdown_4F6BE0(int code)
         M_4F9520(code);
 }
 
+// 0x4F8D70 — when the colour drop-down offers enough colours, give every
+// human (state 2/4) a random free colour (first free one as fallback).
+extern int __cdecl rand_5FCA45();
+MATCH_FUNC(0x4F8D70)
+void C_vt6258F8::M_4F8D70()
+{
+    int pick = 0;
+    int free_cnt = 0;
+    int humans = 0;
+    int i;
+    int slots[8];
+    for (i = 0; i < g_6645c4->Get9B3_4219F0(); ) {
+        i++;
+        int st = g_664520->M_42D580(i);
+        if (st == 2 || st == 4)
+            humans++;
+    }
+    for (i = 0; i < 8; i++) {
+        if (field_9e0[0]->M_4B2A10(i) == -1)
+            slots[i] = -2;
+        else {
+            slots[i] = -1;
+            free_cnt++;
+        }
+    }
+    if (humans > free_cnt)
+        return;
+    for (int k = 0; k < g_6645c4->Get9B3_4219F0(); k++) {
+        int st = g_664520->M_42D580(k + 1);
+        if (st == 2 || st == 4) {
+            int j;
+            for (j = 0; j < field_ba8; j++)
+                if (slots[j] == -1) {
+                    pick = j;
+                    break;
+                }
+            for (j = 0; j < 1000; j++) {
+                int n = field_ba8;
+                int r = rand_5FCA45() * n / 32767;
+                if (r >= n)
+                    r = n - 1;
+                else if (r < 0)
+                    r = 0;
+                if (slots[r] == -1) {
+                    pick = r;
+                    break;
+                }
+            }
+            g_6645c4->SetInt_5BAFD0(k, pick);
+            slots[pick] = k;
+        }
+    }
+}
+
+// 0x4F8EE0 — show our host names/addresses (0x423670 resolver) in an
+// "IPDialog" message box, or string 0x238D when there are none.
+#include "game/C_cluster_423670.hpp"
+class T4F8EE0Ip : public C_cluster_423670 {   // local view kept: real ctor (0x423670) / dtor (0x4237B0) for the new/delete EH state
+public:
+    T4F8EE0Ip(C_global_66451C* owner);
+    ~T4F8EE0Ip();
+};
+MATCH_FUNC(0x4F8EE0)
+void C_vt6258F8::M_4F8EE0()
+{
+    char text[0x400];
+    char line[0x100];
+    T4F8EE0Ip* ip = new T4F8EE0Ip(g_664520);
+    if (!ip)
+        return;
+    unsigned int n = ip->count_218;
+    text[0] = 0;
+    if (n > 0) {
+        strcat(text, "\n\n");
+        sub_5FCE14(line, GetString_4A2180(0x238c), ip->M_423810());
+        strcat(text, line);
+        strcat(text, "\n");
+        for (unsigned int i = 0; i < n; i++) {
+            if (ip->M_4238D0(i)) {
+                strcat(text, ip->M_4238D0(i));
+                strcat(text, " ");
+            }
+            if (ip->M_423900(i))
+                strcat(text, ip->M_423900(i));
+            strcat(text, "\n");
+        }
+        M_4A5D40(text, (int)"IPDialog", 0x1c2, n * 18 + 100, 1);
+    } else
+        M_4A5CE0(0x238d, 0, 0x1c2, 0x64, 1);
+    delete ip;
+}
+
 #include "ui/C_pnl_lst.hpp"
 // 0x4F9480 — append a chat line (dropping the oldest at 100), optionally
 // colour it, and keep the list scrolled to the end if it was there.

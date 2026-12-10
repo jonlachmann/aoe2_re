@@ -68,6 +68,81 @@ C_vt61F268_44B470::~C_vt61F268_44B470()
     delete field_904;
 }
 
+#endif
+
+// 0x44B500 — setup: copy the return-screen name, keep the topic, build the
+// 340-wide frame (0x4B0FA0 via slot +0x160), the message text (slot +0x128,
+// font record 11) sized to its line count, place the dialog beside (x, y)
+// clamped to the parent, then the optional more-help button (topic string
+// set and 0x4217B0) and the ok button, focus ok and link the tab ring.
+#include "ui/S4AGetBulk.hpp"
+#include <stdlib.h>
+#include <string.h>
+struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
+MATCH_FUNC(0x44B500)
+void C_vt61F268::Setup_44B500(C_vt621F6C* parent, char* back, int text, int topic, int x, int y)
+{
+    C_vt621F6C* list[2];
+    ok_90c = 0;
+    help_910 = 0;
+    field_904 = 0;
+    text_908 = 0;
+    strcpy(back_804, back);
+    topic_800 = topic;
+    T44B500Font* font = (T44B500Font*)g_6645c4->Entry_41F6A0(11);
+    if (!slot_88(parent->M_460650(), parent, 0x154, 0x190,
+                 ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
+        return;
+    slot_74((int)this, (int)&text_908, text, 10, 10, 0x14a, 0x186, 0xb, 0, 0, 1);
+    int lines = text_908->field_102 + 2;
+    int h = font->height_8 * lines + 0x37;
+    int px;
+    if (parent->M_5C07A0() + parent->M_47DA00() >= x + 0x163)
+        px = abs(parent->M_47DA00() - 5 - x);
+    else if (parent->M_47DA00() + 10 <= x - 0x159)
+        px = abs(x - parent->M_47DA00() - 0x159);
+    else
+        px = parent->M_5C07A0() / 2 - 0xaa;
+    if (px < 0)
+        px = 0;
+    int py;
+    int top = y - h;
+    if (parent->M_49F620() <= top - 10)
+        py = abs(top - parent->M_49F620() - 10);
+    else if (h + y + 10 <= parent->M_5C05A0() + parent->M_49F620())
+        py = abs(y - parent->M_49F620() + 10);
+    else
+        py = parent->M_5C05A0() / 2 - h / 2;
+    if (py < 0)
+        py = 0;
+    slot_07(px, py, 0x154, h);
+    slot_64(field_b4, field_bc);
+    text_908->slot_07(10, 10, 0x14a, font->height_8 * lines);
+    if (g_6645c4->Get9A9_4217B0() && topic >= 0) {
+        char* s = GetString_4A2180(topic);
+        if (s && *s)
+            slot_65(this, &help_910, 0x243d, 0, 0x19, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
+    }
+    if (!help_910)
+        slot_65(this, &ok_90c, 0xfa1, 0, 0x6e, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
+    else
+        slot_65(this, &ok_90c, 0xfa1, 0, 0xc3, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
+    C_pnl_btn* ok = ok_90c;
+    ok->field_2a8 = 0x1b;
+    ok->field_2ac = 0;
+    ok->field_2b0 = 0;
+    ok->field_2b4 = 0;
+    SetCurrChild_4A1DD0(ok_90c);
+    list[0] = ok_90c;
+    short n = 1;
+    if (help_910) {
+        list[1] = help_910;
+        n = 2;
+    }
+    slot54_4A1FF0(list, n);
+}
+
+#ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall WinHelpA(void* hwnd, const char* file,
                                                           unsigned int cmd, unsigned long data);
 

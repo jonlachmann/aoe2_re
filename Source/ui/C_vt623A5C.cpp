@@ -4,6 +4,8 @@
 
 #include "ui/T4BF1C0.hpp"
 
+extern int __cdecl rand_5FCA45();
+
 // 0x4C9980 — vtable-0x623A5C copy constructor: base init 4BF1C0(a1,a2,1),
 // literal vtable store, +0x24 = 2.1f, copy the 0x8AD6-dword block from src
 // into +0x38 (memcpy intrinsic -> rep movsd), return this. Caller 0x4C585A
@@ -28,8 +30,8 @@ char C_vt623A5C::Build_4C99D0()
 #ifndef MATCHED_NATIVE
     ClearLinks_4BF840();
     for (int g = 0; g < group_count; g++)
-        for (int i = 0; i < groups[g].count; i++)
-            for (int j = i + 1; j < groups[g].count; j++)
+        for (int i = 0; i < recs[g].count; i++)
+            for (int j = i + 1; j < recs[g].count; j++)
                 Link_4C9C30(g, i, j);
     ((S47E630*)map)->M_47E630(0, 0, width, height, 1);
     MarkShore_4C9AA0();
@@ -85,4 +87,82 @@ void C_vt623A5C::MarkShore_4C9AA0()
                 tiles[y][x].terrain = 6;
         }
     }
+}
+
+// 0x4C9C30 - link members a and b of group g: route from a to b (0x4BF980,
+// per-terrain costs f_1e4); if the route reaches b, walk it back along the
+// direction bytes in pool_2c, queueing a random-radius box of tiles around
+// every step, then retag every queued tile's terrain through f_144.
+// WIP: 9 diff lines, all in the final retag loop: the original keeps -1 in edi
+// (`or edi,-1` before the loop) and v in ebx (`cmp ebx,edi; mov cl,bl`); ours
+// compares ecx with an immediate. Tried a named -1 local, re-reading the table
+// entry, a terrain-byte temp. gb = this + g*0x59C is the original's CSE base
+// (&recs[g] folds +0x38 into the pointer and moves everything).
+WIP_FUNC(0x4C9C30)
+void C_vt623A5C::Link_4C9C30(int g, int a, int b)
+{
+    int ax = recs[g].pos[a].x;
+    int ay = recs[g].pos[a].y;
+    int bx = recs[g].pos[b].x;
+    int by = recs[g].pos[b].y;
+    int cx = bx;
+    int cy = by;
+    char* gb = (char*)this + g * 0x59c;
+    GridNode4BF6B0 node;
+    Set_4BF6B0((int*)&node);
+    M_4BF980(ax, ay, (int)&cx, (int)&cy, (int)(gb + 0x534));
+    if (cx != bx || cy != by)
+        return;
+    int y = cy;
+    int x = cx;
+    if (x < 0 || x >= width || y < 0 || y >= height)
+        return;
+    node.next = 0;
+    node.prev = 0;
+    int done = 0;
+    for (;;) {
+        switch (((unsigned char**)pool_2c)[y][x]) {
+        case 7: y--; break;
+        case 6: y++; break;
+        case 11: y--; x--; break;
+        case 9: y--; x++; break;
+        case 10: y++; x--; break;
+        case 5: x--; break;
+        case 8: y++; x++; break;
+        case 4: x++; break;
+        default: done = 1; break;
+        }
+        if (x < 0 || x >= width || y < 0 || y >= height || done)
+            break;
+        unsigned int t = tiles[y][x].terrain;
+        int var = recs[g].f_a4[t];
+        int base = recs[g].f_04[t] - var;
+        int twice = var * 2;
+        int x0 = x - rand_5FCA45() * twice / 32767 - base;
+        if (x0 < 0)
+            x0 = 0;
+        int y0 = y - rand_5FCA45() * twice / 32767 - base;
+        if (y0 < 0)
+            y0 = 0;
+        int x1 = rand_5FCA45() * twice / 32767 + base + x;
+        if (x1 >= width)
+            x1 = width - 1;
+        int y1 = rand_5FCA45() * twice / 32767 + base + y;
+        if (y1 >= height)
+            y1 = height - 1;
+        for (int j = y0; j <= y1; j++)
+            for (int i = x0; i <= x1; i++)
+                Push_4BF700(&node, i, j, 0, 0.0f);
+        ((unsigned char**)pool_2c)[cy][cx] = 0xff;
+        cx = x;
+        cy = y;
+    }
+    int c;
+    while (Pop_4BF790(&node, &x, &y, &c)) {
+        unsigned char* p = &tiles[y][x].terrain;
+        int v = ((int*)(gb + 0x494))[*p];
+        if (v > -1)
+            *p = (unsigned char)v;
+    }
+    M_4BF6E0(&node);
 }

@@ -48,9 +48,14 @@ public:
     void* field_1468;             // +0x1468 video window's previous WndProc (0x5BC480)
     int field_146c;               // +0x146C
     int field_1470;               // +0x1470 SendMessage poll stamp
-    char pad_1474[0x1480 - 0x1474]; // +0x1474..+0x1480
+    int field_1474;               // +0x1474 video playing (0x5BC7C0)
+    int field_1478;               // +0x1478 video double-size flag (0x5BC550)
+    int field_147c;               // +0x147C display mode switched for the video
     int field_1480;               // +0x1480 (0x5BB840)
-    char pad_1484[0x1494 - 0x1484]; // +0x1484..+0x1494
+    int field_1484;               // +0x1484 saved display width
+    int field_1488;               // +0x1488 saved display height
+    void* field_148c;             // +0x148C saved palette
+    char pad_1490[4];             // +0x1490
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
     char pad_1498[0x149C - 0x1498];
     void* field_149c;             // +0x149C
@@ -70,6 +75,7 @@ public:
     int field_1C90;               // +0x1C90
 
     void M_5BAD80(int a1);
+    void M_5BA5C0();              // 0x5BA5C0 apply the host's packed options (0x5BA220 format)
     void Hook_5B4B10(int a1);
     int M_5BB8A0(int a1, int a2, int a3, int a4);
     void M_5BCA10(int a1, int a2);
@@ -86,6 +92,8 @@ public:
     void SetName_5B2EA0(char* s); // +0x17B0 (empty on null)
     void SetName_5B2EE0(char* s); // +0x18B4 (empty on null)
     int M_5B57F0();               // create + load the game world (+0x41C)
+    int Save_5B5860(char* name, int a2); // 0x5B5860 save the game as <name>
+    int Save_5B59C0(char* name);  // 0x5B59C0 save the game (world slot +0xFC)
     void Wrap_5B5C50();
     int Get_5BAD50();
     char Check_5BD3E0();
@@ -122,7 +130,9 @@ public:
     int M_5B4590(int id, char* name); // 0x5B4590 start a multimedia screen / AVI
     int M_5B50D0(int a1);        // 0x5B50D0 open the scenario-editor screen
     int M_5B88C0(int a1);        // 0x5B88C0 game start (launch record)
+    int M_5B7D90(char* name);    // 0x5B7D90 load the saved game <name> (0x4F4420)
     // 0x62C1E0 methods the matched bodies call that are still lifted only.
+    int M_5B81B0(char* name);     // 0x5B81B0 start scenario <name> (fallbacks)
     int M_5B8260(char* name, int a2);
     int M_5BA080(char* name, int a2);
     int M_5B84F0(char* name, int a2);

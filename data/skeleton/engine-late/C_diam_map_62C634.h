@@ -39,7 +39,7 @@ public:
     virtual void slot_028();  // slot +0x070: sub_5DE850 [matched] — Source/engine-late/C_vt62CEE8.cpp
     virtual void slot_029();  // slot +0x074: sub_4A1830 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [lifted]
+    virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_032();  // slot +0x080: sub_4A1660 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_033();  // slot +0x084: sub_407C20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -59,7 +59,7 @@ public:
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4A1BE0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_051();  // slot +0x0CC: sub_445800 [lifted]
+    virtual void slot_051();  // slot +0x0CC: sub_445800 [matched] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_052();  // slot +0x0D0: sub_4A1E20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -72,7 +72,7 @@ public:
     virtual void slot_061();  // slot +0x0F4: sub_5C42D0 [wip] — Source/sim/C_diam_map.cpp
     virtual void slot_062();  // slot +0x0F8: diam_map::draw_selected_area [matched] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_063();  // slot +0x0FC: sub_5C3730 [matched] — Source/sim/C_diam_map.cpp
-    virtual void slot_064();  // slot +0x100: sub_444F40 [lifted]
+    virtual void slot_064();  // slot +0x100: sub_444F40 [matched] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_065();  // slot +0x104: sub_5C40B0 [matched] — Source/sim/C_diam_map.cpp
     virtual void slot_066();  // slot +0x108: sub_445270 [wip] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_067();  // slot +0x10C: sub_5DED30 [matched] — Source/engine-late/C_vt62CEE8.cpp

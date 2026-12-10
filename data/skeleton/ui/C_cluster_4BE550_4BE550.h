@@ -7,5 +7,5 @@
 class C_cluster_4BE550 {
 public:
     void method_000();  // sub_4BE550 [matched] — Source/ui/C_cluster_4BE3B0.cpp
-    void method_001();  // sub_4E8C40 [lifted]
+    void method_001();  // sub_4E8C40 [matched] — Source/ui/C_vt624AF4.cpp
 };

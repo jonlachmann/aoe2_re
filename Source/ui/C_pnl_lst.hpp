@@ -102,6 +102,7 @@ public:
     int M_4B6090(int a1, int a2, int a3, int a4);
     int M_4BC0B0(int a1, int a2, int a3, int a4);
     void M_4BBF20(int a1, short a2, int a3);
+    int Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
     void M_4BB990(int* a1, int a2, int a3);
     void M_4BB9E0(int a1, int a2);
     void M_4BBAE0(int a1, int a2);
@@ -134,6 +135,7 @@ public:
     int M_4BCFB0(int text, int a2, int a3);   // append line
     int M_4BD2B0(int index, int text, int a3, int a4);  // replace line
     int M_4BD310(int index);      // remove line
+    int M_4BD5B0(int index);      // line value (0x4BD5B0)
     void M_4BD710(int row, int a1, int a2, int a3, int a4);  // line colours
     int M_4BD430(char* text);     // find line by text (-1 if absent)
     int M_4BD400(int value);      // find line by value

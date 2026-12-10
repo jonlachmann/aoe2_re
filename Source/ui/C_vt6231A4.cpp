@@ -28,4 +28,20 @@ void C_vt6231A4::M_4B9E60()
     ((T4B9D70*)this)->Other_4B9D70();
 }
 
-
+// 0x4B9EF0 — slot +0x0C: the base rectangle layout 0x4B8910, then pin the
+// +0x168..+0x180 x range and the +0x138..+0x140 block to the new left/width
+// and refresh through 0x4B8A80.
+MATCH_FUNC(0x4B9EF0)
+void C_vt6231A4::M_4B9EF0(int a1, int a2, int a3, int a4)
+{
+    Hook_4B8910(a1, a2, a3, a4);
+    field_168 = field_c;
+    field_170 = field_c;
+    int r = field_14 + field_c - 1;
+    field_178 = r;
+    field_180 = r;
+    field_13c = field_c + 1;
+    field_140 = r - field_18 + 2;
+    field_138 = field_c + 1;
+    M_4B8A80();
+}

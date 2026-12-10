@@ -1097,6 +1097,82 @@ void C_global_66451C::Clear1E30_428C10()
     *(unsigned char*)((char*)this + 0x1e30) = 0x0;
 }
 
+#ifndef MATCHED_NATIVE
+#include <string.h>
+// Message 'Z' header (12 bytes) in front of the shared data.
+struct Hdr428C20 {
+    char id;
+    char pad_1[3];
+    int size;
+    int zero;
+};
+typedef void (__cdecl *Log4Fn_428C20)(int h, int lvl, const char* s, unsigned long v);
+typedef void (__cdecl *Log7Fn_428C20)(int h, int lvl, const char* s, int a, int b, int c, int d);
+
+// 0x428C20 — host: send the shared data (the 0x74-byte packed settings,
+// 0x428E80, then the host options block +0x04) as message 'Z' to everybody,
+// at most every 4 s unless forced; stamps every other live player's send
+// time and clears the per-player option flags. Returns the send result.
+MATCH_FUNC(0x428C20)
+long C_global_66451C::M_428C20(int force, unsigned char flag)
+{
+    char* msg;
+    char* blk;
+    int msg_size;
+    unsigned long now;
+    Hdr428C20 h;
+    char buf[0x74];
+    if (!g_665340)
+        return 0;
+    if (!field_1c)
+        return 0;
+    now = timeGetTime();
+    field_1e30 = flag;
+    if (force)
+        field_1e30 = 1;
+    else if (now - time_1e34 < 4000)
+        return 0;
+    if (!field_1e30)
+        return 0;
+    if (!g_665348)
+        return 0x80004005;
+    time_1e34 = now;
+    M_428E80((P429280*)buf);
+    int total = field_2010 + 0x74;
+    blk = (char*)sub_5F8F60(total);
+    memcpy(blk, buf, 0x74);
+    memcpy(blk + 0x74, field_4, field_2010);
+    h.id = 0x5a;
+    h.size = total;
+    h.zero = 0;
+    msg_size = total + 0xc;
+    msg = (char*)sub_5F8F60(msg_size);
+    *(Hdr428C20*)msg = h;
+    memcpy(msg + 0xc, blk, total);
+    ((Log4Fn_428C20)sub_4378C0)(field_160c, 6, "Sending Shared Data, LastSentTime = %ld", time_1e34);
+    ((Log7Fn_428C20)sub_4378C0)(field_160c, 6,
+        "sizeof(MSGFORMAT_SENDSHAREDDATA)=%ld, sizeof(MINICOMMPLAYEROPTIONS)=%ld, PlayerOptions.DataSizeToFollow=%ld, m.Size=%ld",
+        0xc, 0x74, field_2010, total);
+    long r = M_427550(0, msg, msg_size, 0, 0, 1);
+    for (int i = 1; i <= count_12d8; i++) {
+        if (M_42D610(i) && i != field_10e0) {
+            if (r)
+                field_1604->M_424C20(r, "SendSharedData - FastSend");
+            time_1484[i] = now;
+        }
+    }
+    if (r)
+        field_1604->M_424C20(r, "Set Player Data");
+    sub_5F90B0(msg);
+    sub_5F90B0(blk);
+    field_1e30 = 0;
+    M_428460(0x17c4);
+    for (int k = 1; k <= count_12d8; k++)
+        flags_1fdc[k] = 0;
+    return r;
+}
+#endif
+
 // 0x429280 — unpack the 0x74-byte packed game-settings message into the
 // 0x20C-byte settings block (bit-packed bytes widened to ints).
 // The trailing per-player byte clear is a plain 10-iteration loop (memset
@@ -1599,6 +1675,44 @@ void C_global_66451C::M_42A990()
     }
 }
 
+// Message 0x44 (12 bytes): turn plus the two 0x15F8 values.
+struct Msg42A9F0 {
+    char id;
+    char pad_1[3];
+    unsigned int turn;
+    char a;
+    char b;
+    char pad_a[2];
+};
+// local view kept: S438C00 is the class that defines 0x438C00 (game/C_cluster_438A00.cpp)
+class S438C00 {
+public:
+    int M_438C00();
+};
+
+// 0x42A9F0 — networked: mark this player 2 (0x433500), send message 0x51
+// with the command turn, then message 0x44 for the next three turns.
+MATCH_FUNC(0x42A9F0)
+void C_global_66451C::M_42A9F0()
+{
+    unsigned int t;
+    Msg42A9F0 m;
+    if (!field_10e4)
+        return;
+    M_433500(M_42D470(), 2);
+    t = field_1e70 + field_10c8;
+    M_42BAF0(0, 0x51, (int)&t, 4, 0);
+    m.a = (char)field_15f8->M_438880();
+    m.b = (char)((S438C00*)(S438120*)field_15f8)->M_438C00();
+    m.turn = field_1e70 + field_10c8 + 1;
+    m.id = 0x44;
+    M_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    m.turn = field_1e70 + field_10c8 + 2;
+    M_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    m.turn = field_1e70 + field_10c8 + 3;
+    M_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+}
+
 // 0x42AAF0 — 1 when every live player (0x42D610) has reached the current
 // turn (+0x203C), 0 when not networked, +0x12A8 is set or state 4.
 MATCH_FUNC(0x42AAF0)
@@ -1645,6 +1759,54 @@ long C_global_66451C::M_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, i
 
 extern int g_669558;
 extern void __cdecl sub_4378C0(int a1, ...);
+#ifndef MATCHED_NATIVE
+typedef void (__cdecl *Log4Fn_42AC10)(int h, int lvl, const char* s, int v);
+static inline void ClearRow_42AC10(R42AE50Row18* e)
+{
+    if (e->field_0 != 0)
+        sub_5F90B0((void*)e->field_0);
+    e->field_0 = 0;
+    e->field_4 = 0;
+    e->field_8 = 0;
+    e->field_c = 0;
+    e->field_10 = 0;
+}
+
+// 0x42AC10 — deliver stored guaranteed blocks in order: for every stored
+// +0x1DDC row and every other live player whose id is the row's key, a row
+// older than the player's next expected serial (+0x1DE0 + 1) is dropped, the
+// row at exactly that serial is dispatched (0x427600) and dropped.
+MATCH_FUNC(0x42AC10)
+int C_global_66451C::M_42AC10()
+{
+    if (!field_10e4)
+        return 0;
+    for (unsigned int r = 0; r <= 501; r++) {
+        if (!rows_1DDC[r].field_8)
+            continue;
+        for (unsigned int i = 1; i <= count_12d8; i++) {
+            if (!M_42D610(i))
+                continue;
+            if (i == (unsigned int)field_10e0)
+                continue;
+            unsigned int next = a_1de0[i] + 1;
+            if ((unsigned int)rows_1DDC[r].field_4 < next && rows_1DDC[r].field_c == array_1e44[i]) {
+                ClearRow_42AC10(&rows_1DDC[r]);
+                ((Log4Fn_42AC10)sub_4378C0)(field_160c, 2, "Clearing out old message to player %d",
+                                            FindPlayer_430F40(rows_1DDC[r].field_10));
+            }
+            if ((unsigned int)rows_1DDC[r].field_4 == next && rows_1DDC[r].field_c == array_1e44[i]) {
+                M_427600(rows_1DDC[r].field_8, (char*)rows_1DDC[r].field_0, rows_1DDC[r].field_c,
+                         rows_1DDC[r].field_10, 1);
+                ClearRow_42AC10(&rows_1DDC[r]);
+                ((Log4Fn_42AC10)sub_4378C0)(field_160c, 2, "Clearing out old message to player %d",
+                                            FindPlayer_430F40(rows_1DDC[r].field_10));
+            }
+        }
+    }
+    return 0;
+}
+#endif
 // 0x42AE00 — reset the five +0x13E4 record fields for every count slot, after
 // the two-argument 0x4378C0 screen helper.
 // Real int-array fields indexed by an unsigned counter; the manual pointer walk
@@ -1722,6 +1884,70 @@ int C_global_66451C::M_42B300()
         v2 += 14;
         --v3;
     } while (v3);
+    return 1;
+}
+
+// Message 'Y' (8 bytes): our last serial.
+struct Msg42B7B0 {
+    char id;
+    char pad_1[3];
+    int ser;
+};
+typedef void (__cdecl *Log2Fn_42B7B0)(int h, const char* s);
+typedef void (__cdecl *Log4Fn_42B7B0)(int h, const char* s, unsigned int a, unsigned int b);
+
+// 0x42B7B0 — player asked for a resend of serial ser (GTD only, at most once
+// per 500 ms per serial): resend every queued +0x1DD8 row of that serial;
+// when none was found while in state 3 send 'Y' {last serial} and forget
+// the player's row slots. Then 0x42B300; 1 when handled.
+MATCH_FUNC(0x42B7B0)
+int C_global_66451C::M_42B7B0(unsigned int ser, int player)
+{
+    if (!field_1dcc)
+        return 0;
+    if (!array_1e44[player]) {
+        ((Log2Fn_42B7B0)sub_4378C0)(g_669558, "Invalid player req.");
+        return 0;
+    }
+    if (!g_665348)
+        return 0;
+    unsigned long now = timeGetTime();
+    if (ser == (unsigned int)a_1434[player] && now - a_14b0[player] < 500) {
+        ((Log4Fn_42B7B0)sub_4378C0)(g_669558, "Res reply too soon #%u %u", ser, now - a_14b0[player]);
+        return 0;
+    }
+    a_1434[player] = ser;
+    a_14b0[player] = now;
+    int sent = 0;
+    int failed = 0;
+    for (unsigned int r = 0; r <= 501; r++) {
+        if ((unsigned int)rows_1DD8[r].field_4 != ser)
+            continue;
+        void* buf = sub_5F8F60(rows_1DD8[r].field_c);
+        rows_1DD8[r].slot_10[player]--;
+        if (!g_665348)
+            return 0;
+        long hr = M_427510(g_665348, array_1e44[player], 0, (void*)rows_1DD8[r].field_8,
+                           rows_1DD8[r].field_c);
+        field_4718 += rows_1DD8[r].field_c;
+        if (!hr) {
+            sent++;
+            field_12c0 += rows_1DD8[r].field_c;
+        } else {
+            field_1604->M_424C20(hr, "Resend TX");
+            failed++;
+        }
+        sub_5F90B0(buf);
+    }
+    if (!sent && !failed && field_1e38 == 3) {
+        ((Log4Fn_42B7B0)sub_4378C0)(g_669558, "+++ Did not have requested Ser#%d for P#%d ", ser, player);
+        Msg42B7B0 m;
+        m.id = 0x59;
+        m.ser = *(int*)((char*)this + 0x1d9c) - 1;
+        M_427550(array_1e44[player], (char*)&m, 8, 0, 0, 1);
+        M_42AF60(player);
+    }
+    M_42B300();
     return 1;
 }
 
@@ -2137,6 +2363,89 @@ int C_global_66451C::M_42DBB0()
 }
 
 #ifndef MATCHED_NATIVE
+#include "game/C_lobby_433550.hpp"
+struct IUnk42DBC0 {
+    virtual long __stdcall QueryInterface(void* iid, void* out);
+    virtual long __stdcall AddRef();
+    virtual long __stdcall Release();
+};
+typedef void (__cdecl *Log3Fn_42DBC0)(int h, const char* s, int v);
+typedef void (__cdecl *Log4Fn_42DBC0)(int h, int lvl, const char* s, int v);
+typedef void (__cdecl *Log3LFn_42DBC0)(int h, int lvl, const char* s);
+static inline void Release_42DBC0(C_global_66451C* self, IUnk42DBC0* p)
+{
+    if (p) {
+        int n = p->Release();
+        ((Log3Fn_42DBC0)sub_4378C0)(g_669558, "Release count = %d", n);
+        ((Log4Fn_42DBC0)sub_4378C0)(self->field_160c, 8, "Release count = %d", n);
+    }
+}
+
+// 0x42DBC0 — start from a lobby launch: connect through the lobby object
+// (+0x15F0, 0x433890) into a new DirectPlay object, take the session and our
+// names from it and either host (player 1) or join. Returns the lobby check
+// result (0 not lobby-launched, -1 failed), kept in +0x1310.
+MATCH_FUNC(0x42DBC0)
+int C_global_66451C::M_42DBC0()
+{
+    IUnk42DBC0* dp;
+    char* name;
+    char* formal;
+    unsigned long desc[0x14];
+    C_lobby_433550* lobby;
+    *(int*)((char*)this + 0x3528) = 0;
+    *(int*)((char*)this + 0x3524) = 1;
+    for (unsigned int i = 1; i <= count_12d8; i++)
+        time_34fc[i] = timeGetTime();
+    dp = 0;
+    int r = ((C_lobby_433550*)(S434530*)field_15f0)->Connect_433890(&dp);
+    ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby check returns %d", r);
+    if (r == 0xff)
+        return -1;
+    if (r) {
+        Release_42DBC0(this, (IUnk42DBC0*)g_665340);
+        g_665340 = (int)dp;
+        if (!dp) {
+            ((Log3LFn_42DBC0)sub_4378C0)(field_160c, 8, "!glpIDC");
+            return 0;
+        }
+        r = (unsigned char)((C_lobby_433550*)(S434530*)field_15f0)->GetSettings_433EA0(desc);
+        if (r)
+            ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Get_sess_info returns %d", r);
+        M_42F7A0();
+        field_10e4 = 1;
+        M_42F6E0();
+        ((C_lobby_433550*)(S434530*)field_15f0)->Get_433E70((int*)&name, (int*)&formal);
+        M_42E2F0(name);
+        M_42E2C0(formal);
+        ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby name passed is %s", (int)name);
+        ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby formal name passed is %s", (int)formal);
+        field_1e38 = 3;
+        M_42EB70();
+        field_1c = ((C_lobby_433550*)(S434530*)field_15f0)->Flag_433E50();
+        if (field_1c) {
+            for (int k = 0; k < 10; k++)
+                array_2014[k] = 0xe;
+            ((Log3LFn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby Launched Host.");
+            field_10e0 = 1;
+            field_2008 = 1;
+            array_1e44[field_10e0] = g_665348;
+            array_1fb4[field_10e0] = 2;
+            *(int*)((char*)this + 0x20) = 1;
+            field_1e38 = 3;
+            M_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
+            *(int*)((char*)this + 0x1d9c) = 0x7d1;
+        } else
+            ((Log3LFn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby Launched Join.");
+        M_42F0E0();
+    }
+    *(int*)((char*)this + 0x1310) = r;
+    ((C_lobby_433550*)(S434530*)field_15f0)->RequestPresets_434570();
+    return r;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x42DE50 — initialize the player list: reset every slot (0x42DEC0 with
 // blank names), clear the options-pending flags and set the eight +0x46C0
 // entries to 5.
@@ -2313,6 +2622,114 @@ void C_global_66451C::M_42E3D0(int v)
 }
 
 #ifndef MATCHED_NATIVE
+struct IUnk42E3E0 {
+    virtual long __stdcall QueryInterface(void* iid, void* out);
+    virtual long __stdcall AddRef();
+    virtual long __stdcall Release();
+};
+struct ILobby42E3E0 : IUnk42E3E0 {
+    virtual long __stdcall Connect(unsigned long flags, void* out, void* outer);   // +0x0C
+    virtual long __stdcall CreateAddress(void* sp, void* type, void* data, unsigned long size,
+                                         void* addr, unsigned long* addr_size);   // +0x10
+};
+struct IDP42E3E0 : IUnk42E3E0 {
+    virtual void __stdcall s0c(); virtual void __stdcall s10(); virtual void __stdcall s14();
+    virtual void __stdcall s18(); virtual void __stdcall s1c(); virtual void __stdcall s20();
+    virtual void __stdcall s24(); virtual void __stdcall s28(); virtual void __stdcall s2c();
+    virtual void __stdcall s30(); virtual void __stdcall s34(); virtual void __stdcall s38();
+    virtual void __stdcall s3c(); virtual void __stdcall s40(); virtual void __stdcall s44();
+    virtual void __stdcall s48(); virtual void __stdcall s4c(); virtual void __stdcall s50();
+    virtual void __stdcall s54(); virtual void __stdcall s58(); virtual void __stdcall s5c();
+    virtual void __stdcall s60(); virtual void __stdcall s64(); virtual void __stdcall s68();
+    virtual void __stdcall s6c(); virtual void __stdcall s70(); virtual void __stdcall s74();
+    virtual void __stdcall s78(); virtual void __stdcall s7c(); virtual void __stdcall s80();
+    virtual void __stdcall s84(); virtual void __stdcall s88(); virtual void __stdcall s8c();
+    virtual void __stdcall s90(); virtual void __stdcall s94();
+    virtual long __stdcall InitializeConnection(void* addr, unsigned long flags);   // +0x98
+};
+extern "C" long __stdcall sub_5ECE44(void* guid, IUnk42E3E0** out, void* outer, void* data, unsigned long size);
+extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);
+extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(void* clsid, void* outer, unsigned long ctx,
+                                                                 void* iid, void* out);
+extern void* __cdecl calloc_5F8FF0(int n, int size);
+extern void __cdecl free_5F90B0(void* p);
+extern char g_62E428[];           // IID_IDirectPlayLobby2A
+extern char g_62E518[];           // address data type
+extern TCommGuid g_62E3B8;        // service provider GUID
+extern char g_62E398[];           // CLSID_DirectPlay
+extern char g_62E378[];
+typedef void (__cdecl *Log3Fn_42E3E0)(int h, const char* s, int v);
+typedef void (__cdecl *Log4Fn_42E3E0)(int h, int lvl, const char* s, int v);
+
+static inline void Release_42E3E0(C_global_66451C* self, IUnk42E3E0* p)
+{
+    if (p) {
+        int n = p->Release();
+        ((Log3Fn_42E3E0)sub_4378C0)(g_669558, "Release count = %d", n);
+        ((Log4Fn_42E3E0)sub_4378C0)(self->field_160c, 8, "Release count = %d", n);
+    }
+}
+
+// 0x42E3E0 — connect through the lobby: build a DirectPlay address for the
+// service provider 0x62E3B8 from addr (an empty string when null), make it
+// the service GUID, recreate DirectPlay (CoCreateInstance) and initialise
+// the connection with that address. Returns the HRESULT (-1 out of memory).
+// WIP: register roles + frame: orig esi=this ebp=buf edi=hr (shared with the
+// Release counts) ebx=r, 0x10 frame; ours ebp=this ebx=buf (spilled, 0x14
+// frame). Tried inline release helper, (char*)&addr empty string; permute 6
+// rounds: 331 -> 326 lines.
+WIP_FUNC(0x42E3E0)
+long C_global_66451C::M_42E3E0(int addr)
+{
+    IUnk42E3E0* lobby;
+    unsigned long size;
+    ILobby42E3E0* lobby2;
+    IDP42E3E0* dp;
+    long hr;
+    void* buf = calloc_5F8FF0(0x400, 1);
+    if (!buf)
+        return -1;
+    size = 0x400;
+    hr = sub_5ECE44(0, &lobby, 0, 0, 0);
+    field_1604->M_424C20(hr, "Lobby Create");
+    if (hr >= 0) {
+        long r = lobby->QueryInterface(g_62E428, &lobby2);
+        Release_42E3E0(this, lobby);
+        if (!lobby2) {
+            free_5F90B0(buf);
+            return r;
+        }
+        if (r < 0) {
+            free_5F90B0(buf);
+            return r;
+        }
+        if (!addr) {
+            char none = 0;
+            r = lobby2->CreateAddress(&g_62E3B8, g_62E518, &none, strlen(&none), buf, &size);
+        } else
+            r = lobby2->CreateAddress(&g_62E3B8, g_62E518, (char*)addr, strlen((char*)addr), buf, &size);
+        Release_42E3E0(this, lobby2);
+        if (r < 0) {
+            free_5F90B0(buf);
+            return r;
+        }
+        SetGuid_42F0B0(g_62E3B8);
+        Release_42E3E0(this, (IUnk42E3E0*)g_665340);
+        dp = 0;
+        field_2068 = CoInitialize(0);
+        hr = CoCreateInstance(g_62E398, 0, 1, g_62E378, &dp);
+        *(IDP42E3E0**)&g_665340 = dp;
+        if (hr >= 0) {
+            hr = dp->InitializeConnection(buf, 0);
+            field_1604->M_424C20(hr, "InitializeConnection (Join IP Game)");
+        }
+    }
+    free_5F90B0(buf);
+    return hr;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x42E650 — create the DirectPlay object for the +0x12DC service GUID
 // (DirectPlayCreate thunk 0x5ECE4A) and query the lobby-era interface
 // (IID 0x62E378) into g_665340.
@@ -2432,6 +2849,47 @@ long C_global_66451C::M_42E730(int a1, int a2, int a3)
     return 0;
 }
 
+typedef void (__cdecl *Log4Fn_42E920)(int h, const char* s, int a, int b);
+
+// 0x42E920 — close the gaps in the player slots: each slot that is neither
+// live (0x42D610) nor 0x42D650 takes over the next one that is (names and
+// all per-player arrays), which is then cleared (0x42DEC0); finally look up
+// our own id again (0x429650).
+MATCH_FUNC(0x42E920)
+void C_global_66451C::M_42E920()
+{
+    for (int i = 1; i <= count_12d8; i++) {
+        if (!M_42D610(i) && !M_42D650(i)) {
+            for (int j = i; j <= count_12d8; j++) {
+                if (M_42D610(j) || M_42D650(j)) {
+                    strcpy(field_12c8 + i * 0x80, field_12c8 + j * 0x80);
+                    strcpy(field_12cc + i * 0x80, field_12cc + j * 0x80);
+                    array_1e74[i] = array_1e74[j];
+                    array_1e44[i] = array_1e44[j];
+                    civ_1e9c[i] = civ_1e9c[j];
+                    slot_1ec4[i] = slot_1ec4[j];
+                    ready_1eec[i] = ready_1eec[j];
+                    color_1f14[i] = color_1f14[j];
+                    team_1f3c[i] = team_1f3c[j];
+                    array_1f64[i] = array_1f64[j];
+                    array_1f8c[i] = array_1f8c[j];
+                    array_1fb4[i] = array_1fb4[j];
+                    array_2014[i] = array_2014[j];
+                    ((int*)((char*)this + 0x1d70))[i] = ((int*)((char*)this + 0x1d70))[j];
+                    array_203c[i] = array_203c[j];
+                    time_1344[i] = time_1344[j];
+                    ((Log4Fn_42E920)sub_4378C0)(g_669558, "Moved %d->%d", j, i);
+                    ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, M_42DB70(i));
+                    M_42DEC0(j, 0, (int)" ", (int)" ");
+                    break;
+                }
+            }
+        } else
+            ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, M_42DB70(i));
+    }
+    M_429650();
+}
+
 // 0x42EB70 — create our DirectPlay player (id into g_665348) named after
 // +0x10F8 / +0x1179; on failure close and release DirectPlay (state 1).
 struct Name42EB70 { unsigned long size; unsigned long flags; char* shortname; char* longname; };
@@ -2498,7 +2956,96 @@ void C_global_66451C::M_42EC50(int host, int a2)
 }
 #endif
 
+#ifndef MATCHED_NATIVE
+typedef void (__cdecl *Log2Fn_42ECB0)(int h, const char* s);
+typedef void (__cdecl *Log3Fn_42ECB0)(int h, const char* s, int v);
+
+// 0x42ECB0 — join the session inst: reset the per-player message times,
+// keep the GUID in +0x12FC, DirectPlay Open (join), then create our player.
+// 0 ok; 1 no DirectPlay; 2 not available / bad params; 3 / 4 other Open
+// errors (4 sets state 1); 5 player creation failed.
+MATCH_FUNC(0x42ECB0)
+int C_global_66451C::M_42ECB0(TCommGuid* inst)
+{
+    if (!g_665340) {
+        ((Log2Fn_42ECB0)sub_4378C0)(g_669558, "JMPG: Create w/no valid glpIDC");
+        return 1;
+    }
+    *(int*)((char*)this + 0x3528) = 0;
+    Desc42E730 desc;
+    for (int k = 0; k < 0x14; k++)
+        ((unsigned long*)&desc)[k] = 0;
+    *(int*)((char*)this + 0x3524) = 1;
+    for (unsigned int i = 1; i <= count_12d8; i++)
+        time_34fc[i] = timeGetTime();
+    desc.size = 0x50;
+    *(TCommGuid*)guid_12fc = *inst;
+    field_1c = 0;
+    *(int*)((char*)this + 0x14ac) = 0;
+    desc.inst = *inst;
+    desc.app = *(TCommGuid*)((char*)this + 0x12ec);
+    ((Log3Fn_42ECB0)sub_4378C0)(g_669558, "Open session for JOIN  (Session Data1=%ld) ",
+                                *(int*)guid_12fc);
+    long hr = (*(IDP42E730**)&g_665340)->Open(&desc, 1);
+    if (hr == 0x8877015e)
+        return 2;
+    if (hr == 0x88770005)
+        return 2;
+    if (hr == 0x8877014a) {
+        field_1604->M_424C20(hr, "Join MP Game");
+        return 3;
+    }
+    if (hr) {
+        field_1604->M_424C20(hr, "Join MP Game");
+        field_1e38 = 1;
+        return 4;
+    }
+    if (!M_42EB70())
+        return 5;
+    field_1e38 = 3;
+    return 0;
+}
+#endif
+
 extern int g_665340;
+typedef void (__cdecl *Log4Fn_42EE70)(int h, const char* fmt, int a, int b);
+typedef void (__cdecl *Log3Fn_42EE70)(int h, const char* fmt, int a);
+typedef void (__cdecl *Log2Fn_42EE70)(int h, const char* fmt);
+
+// 0x42EE70 — start the session: state 5, first/last slots, our expected
+// serials (player i starts at i * 2000) and own serial, clear the other
+// players' acknowledgements, then the 0x17AE notification.
+MATCH_FUNC(0x42EE70)
+void C_global_66451C::M_42EE70()
+{
+    M_42FBD0(g_665340, 0);
+    field_1e38 = 5;
+    M_4256C0();
+    field_200c = 1;
+    M_42AE50();
+    if (!Get1E31_432100())
+        M_42E920();
+    for (unsigned int i = 1; i <= count_12d8; i++) {
+        if (array_1e44[i]) {
+            a_1de0[i] = i * 2000;
+            ((Log4Fn_42EE70)sub_4378C0)(g_669558, "Set expected ser# for player %d to %d", i, i * 2000 + 1);
+        }
+    }
+    *(int*)((char*)this + 0x1d9c) = field_10e0 * 2000 + 1;
+    ((Log3Fn_42EE70)sub_4378C0)(g_669558, "HOST Set own serial to =%d", field_10e0 * 2000 + 1);
+    M_428C20(1, 1);
+    M_4254D0();
+    field_10c8 = field_1e70 + 1;
+    if (field_10e4) {
+        ((Log2Fn_42EE70)sub_4378C0)(g_669558, "Clear player acknowledgements");
+        for (unsigned int j = word_2006; j <= word_2004; j++)
+            if (j != (unsigned int)field_10e0)
+                array_203c[j] = 0;
+    }
+    M_42D1D0();
+    M_428460(0x17ae);
+}
+
 // 0x42EFD0 — read our player's DirectPlay caps into +0x15D0..+0x15E4 and
 // enable GTD (+0x1DCC).
 class IDP42EFD0 {
@@ -2679,6 +3226,53 @@ void C_global_66451C::M_42F130(int a1, int a2)
     if (a2)
         M_428460(0x17ac);
 #endif
+}
+
+// Message 0x52 (16 bytes): our readiness settings.
+struct Msg42F3E0 {
+    char id;
+    char a1, a2, a3, a4, a5, a6;
+    char pad_7;
+    int a7;
+    char a8;
+    char pad_d[3];
+};
+typedef void (__cdecl *Log12Fn_42F3E0)(int h, int lvl, const char* fmt, int p, int a1, int a2,
+                                       int a3, int a4, int a5, int a6, int a7, int a8);
+
+// 0x42F3E0 — store our eight readiness settings, log them and (as a client,
+// +0x1C clear) send them as message 0x52; a9/a10 are unused.
+MATCH_FUNC(0x42F3E0)
+int C_global_66451C::M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+                              int a9, int a10)
+{
+    Msg42F3E0 m;
+    array_1e74[field_10e0] = a1;
+    civ_1e9c[field_10e0] = a2;
+    slot_1ec4[field_10e0] = a3;
+    ready_1eec[field_10e0] = a4;
+    color_1f14[field_10e0] = a5;
+    team_1f3c[field_10e0] = a6;
+    array_1f64[field_10e0] = a7;
+    array_1f8c[field_10e0] = a8;
+    m.a1 = (char)a1;
+    m.a2 = (char)a2;
+    m.a3 = (char)a3;
+    m.a4 = (char)a4;
+    m.a5 = (char)a5;
+    m.a6 = (char)a6;
+    m.a7 = a7;
+    m.a8 = (char)a8;
+    m.id = 0x52;
+    ((Log12Fn_42F3E0)sub_4378C0)(field_160c, 6,
+        "SET-MY-READINESS: P#%d RDY=%d O1=%d O2=%d O3=%d O4=%d O5=%d O6=%d O7=%d ",
+        field_10e0, array_1e74[field_10e0], civ_1e9c[field_10e0], slot_1ec4[field_10e0],
+        ready_1eec[field_10e0], color_1f14[field_10e0], team_1f3c[field_10e0],
+        array_1f64[field_10e0], array_1f8c[field_10e0]);
+    if (!field_1c)
+        M_427550(0, (char*)&m, 0x10, 0, 0, 1);
+    M_428460(0x17ae);
+    return 1;
 }
 
 // 0x42F540 — read player p's eight settings (+0x1E74.. parallel arrays).
@@ -2978,6 +3572,51 @@ void C_global_66451C::Init_42FD60()
     field_1bb8 = 0x100;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x42FDB0 — dispatch a file-transfer message by its first byte ('#'
+// announce 0x430B20, '$' data 0x430060, '%' none, '^' ack 0x430F40) once the
+// sender is a known player, whose receive time is refreshed. 0 for any other
+// message, else 1.
+MATCH_FUNC(0x42FDB0)
+int C_global_66451C::M_42FDB0(int a1, char* msg, int from, int a4)
+{
+    int r = 0;
+    switch (msg[0]) {
+    case '#':
+        if (FindPlayer_430F40(from)) {
+            time_1344[FindPlayer_430F40(from)] = timeGetTime();
+            M_430B20(msg, from);
+            return 1;
+        }
+        r = 1;
+        break;
+    case '$':
+        if (FindPlayer_430F40(from)) {
+            time_1344[FindPlayer_430F40(from)] = timeGetTime();
+            M_430060(msg, from);
+            return 1;
+        }
+        r = 1;
+        break;
+    case '%':
+        if (FindPlayer_430F40(from)) {
+            time_1344[FindPlayer_430F40(from)] = timeGetTime();
+            return 1;
+        }
+        r = 1;
+        break;
+    case '^':
+        if (FindPlayer_430F40(from)) {
+            time_1344[FindPlayer_430F40(from)] = timeGetTime();
+            M_430F40(msg, from, a4);
+        }
+        r = 1;
+        break;
+    }
+    return r;
+}
+#endif
+
 // 0x42FB90 — free the host options block (+0x04) and clear its size.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42FB90)
@@ -3200,6 +3839,29 @@ struct Msg4309C0 {
     unsigned int key_8;
     char data_c[0x200];
 };
+
+// 0x4308E0 — queue a received block into the first free window row; when the
+// window was empty, raise +0x1BB4 and send the ACK (0x430170) at once.
+MATCH_FUNC(0x4308E0)
+int C_global_66451C::M_4308E0(Msg4309C0* m)
+{
+    int any = 0;
+    int idx;
+    if (!M_430890(&idx))
+        return 0;
+    for (int i = 0; i < 8; i++)
+        if (rows_3658[i].used_208)
+            any = 1;
+    rows_3658[idx].used_208 = 1;
+    memcpy(rows_3658[idx].data_0, m->data_c, m->size_4);
+    rows_3658[idx].key_200 = m->key_8;
+    rows_3658[idx].size_204 = m->size_4;
+    if (!any) {
+        field_1bb4 = 1;
+        M_430170(1);
+    }
+    return 1;
+}
 
 // 0x4309C0 — drop window rows behind the receive position and write the row
 // at the position (0x4302F0) until none matches.
@@ -3681,6 +4343,38 @@ void C_global_66451C::M_431DA0(int a1, int a2, int player)
     }
     else
         ((T45B600Dlg*)field_206c)->M_45C2F0(player, 3);
+}
+
+#include "ui/C_scr_game.hpp"
+
+// 0x431F50 — save the multiplayer game: mark players 1..8 state 4, close the
+// close-game dialog, write the save through the world (slot +0xF0) and the
+// header (0x4322F0; a null name on failure) and on failure show string
+// 0x2331 on the game screen.
+MATCH_FUNC(0x431F50)
+void C_global_66451C::M_431F50(char* name, int checksum)
+{
+    for (int i = 1; i < 9; i++)
+        M_433500(i, 4);
+    if (field_206c)
+        ((C_dlg_45C880*)(char*)field_206c)->M_45C880();
+    if (M_42D490())
+        M_4256A0(0);
+    M_4329F0(0, M_42DB70(field_10e0));
+    int ok = 0;
+    if (g_6645c4->field_41c)
+        ok = (unsigned char)g_6645c4->field_41c->Save_0f0(name, 2, 0);
+    M_4329C0(checksum);
+    if (ok) {
+        M_4322F0(name, 1);
+        M_428460(0x17c8);
+        return;
+    }
+    M_4322F0(0, 1);
+    C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+    if (scr)
+        scr->Sound_4DCB10((int)g_6645c4->slot08_41C900(0x2331), 0);
+    M_428460(0x17c8);
 }
 
 // 0x432040 — 0 when +0x10E8 is set, else +0x10E4.

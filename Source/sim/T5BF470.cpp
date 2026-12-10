@@ -29,9 +29,89 @@ S5BEF30* S5BEF30::Init_5BEF30(int v)
     return this;
 }
 
+// 0x5BEF80 — load ctor: clear, then state, flags, text id, active flag,
+// order/time, (1.6+) +0x38, the description and name texts, the effects
+// (load ctor 0x5BDDF0, 0x74 each) and their order (1.3+, else identity),
+// then the conditions (load ctor 0x5BD550, 0x4C each) and their order.
+#include "sim/S5BFCC0.hpp"
+extern void __cdecl rge_read_4BE980(int fd, void* p, int n);
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
+// local view kept: the item load ctors as real C++ ctors (EH frame around `new`).
+class T5BDDF0Eff { public: T5BDDF0Eff(int fd, unsigned char** table, int index); char pad_00[0x74]; };
+class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index); char pad_00[0x4c]; };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5BEF80)
+Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
+{
+    field_0 = 1;
+    field_4 = 0;
+    field_5 = 0;
+    field_8 = 0;
+    field_c = 0;
+    field_14 = 0;
+    array_18 = 0;
+    field_1c = 0;
+    count_20 = 0;
+    array_28 = 0;
+    field_2c = 0;
+    count_30 = 0;
+    field_38 = 0;
+    field_10 = -1;
+    field_3c = (int)owner;
+    rge_read_4BE980(fd, &field_0, 4);
+    rge_read_4BE980(fd, &field_4, 1);
+    rge_read_4BE980(fd, &field_10, 4);
+    rge_read_4BE980(fd, &field_5, 1);
+    rge_read_4BE980(fd, &field_8, 4);
+    if (g_65dcf8 >= 1.6)
+        rge_read_4BE980(fd, &field_38, 4);
+    int len;
+    rge_read_4BE980(fd, &len, 4);
+    if (len > 0) {
+        field_c = (int)sub_5F8FF0(1, len);
+        rge_read_4BE980(fd, (void*)field_c, len);
+    }
+    rge_read_4BE980(fd, &len, 4);
+    if (len > 0) {
+        field_14 = (int)sub_5F8FF0(1, len);
+        rge_read_4BE980(fd, (void*)field_14, len);
+    }
+    int i;
+    rge_read_4BE980(fd, &count_30, 4);
+    if (count_30 > 0) {
+        array_28 = (int*)operator new(count_30 * 4);
+        field_2c = (int)operator new(count_30 * 4);
+    }
+    field_34 = count_30;
+    for (i = 0; i < count_30; i++)
+        array_28[i] = (int)new T5BDDF0Eff(fd, ((S5BFCC0*)field_3c)->Names0C_47DA00(), i);
+    if (g_65dcf8 >= 1.3) {
+        for (i = 0; i < count_30; i++)
+            rge_read_4BE980(fd, &((int*)field_2c)[i], 4);
+    } else {
+        for (i = 0; i < count_30; i++)
+            ((int*)field_2c)[i] = i;
+    }
+    rge_read_4BE980(fd, &count_20, 4);
+    if (count_20 > 0) {
+        array_18 = (int*)operator new(count_20 * 4);
+        field_1c = (int)operator new(count_20 * 4);
+    }
+    field_24 = count_20;
+    for (i = 0; i < count_20; i++)
+        array_18[i] = (int)new T5BD550Cond(fd, ((S5BFCC0*)field_3c)->Names08_47D9F0(), i);
+    if (g_65dcf8 >= 1.3) {
+        for (i = 0; i < count_20; i++)
+            rge_read_4BE980(fd, &((int*)field_1c)[i], 4);
+    } else {
+        for (i = 0; i < count_20; i++)
+            ((int*)field_1c)[i] = i;
+    }
+}
+#endif
+
 // Trigger condition / effect views (sim/S5BDBD0.hpp, sim/S5BE940.hpp) and
 // the trigger system owner (+0x3C).
-#include "sim/S5BFCC0.hpp"
 #include "sim/C_vt62C1E0.hpp"
 extern void __cdecl sub_5F90B0(void* p);                 // free
 class T5BF470Cond {                                        // S5BDBD0
@@ -156,6 +236,39 @@ void T5BF470::M_5BF470(int n)
 }
 #endif
 
+// 0x5BF570 / 0x5BF830 — append a new condition (S5BDBD0, ctor 0x5BD520) /
+// effect (S5BE940, ctor 0x5BDDB0) built over the owner's field table, growing
+// the item and order arrays by 10. The argument is unused.
+// local view kept: the item ctors as real C++ ctors (EH frame around `new`).
+class T5BF570Cond { public: T5BF570Cond(unsigned char** table, int index); char pad_00[0x4c]; };
+class T5BF830Eff { public: T5BF830Eff(unsigned char** table, int index); char pad_00[0x74]; };
+#ifndef MATCHED_NATIVE   // guest array_18 store; VC6-only like its neighbours
+MATCH_FUNC(0x5BF570)
+void* T5BF470::AddCond_5BF570(int a1)
+{
+    T5BF570Cond* c = new T5BF570Cond(OWNER_5BF470->Names08_47D9F0(), count_20);
+    if (c) {
+        while (count_20 >= field_24) {
+            int* ni = (int*)operator new((field_24 + 10) * 4);
+            int* no = (int*)operator new((field_24 + 10) * 4);
+            if (field_24 > 0) {
+                memcpy(ni, (int*)array_18, field_24 * sizeof(int*));
+                memcpy(no, (int*)field_1c, field_24 * 4);
+                sub_5F90B0((int*)array_18);
+                sub_5F90B0((void*)field_1c);
+            }
+            field_1c = (int)no;
+            array_18 = ni;
+            field_24 += 10;
+        }
+        array_18[count_20] = (int)c;
+        ((int*)field_1c)[count_20] = count_20;
+        count_20++;
+    }
+    return c;
+}
+#endif
+
 MATCH_FUNC(0x5BF6B0)
 int T5BF470::Get_5BF6B0(int index)
 {
@@ -227,6 +340,33 @@ int T5BF470::Get_5BF820()
 {
     return *(int*)((char*)this + 0x30);
 }
+
+#ifndef MATCHED_NATIVE   // guest array_28 store; VC6-only like its neighbours
+MATCH_FUNC(0x5BF830)
+void* T5BF470::AddEff_5BF830(int a1)
+{
+    T5BF830Eff* e = new T5BF830Eff(OWNER_5BF470->Names0C_47DA00(), count_30);
+    if (e) {
+        while (count_30 >= field_34) {
+            int* ni = (int*)operator new((field_34 + 10) * 4);
+            int* no = (int*)operator new((field_34 + 10) * 4);
+            if (field_34 > 0) {
+                memcpy(ni, (int*)array_28, field_34 * sizeof(int*));
+                memcpy(no, (int*)field_2c, field_34 * 4);
+                sub_5F90B0((int*)array_28);
+                sub_5F90B0((void*)field_2c);
+            }
+            field_2c = (int)no;
+            array_28 = ni;
+            field_34 += 10;
+        }
+        array_28[count_30] = (int)e;
+        ((int*)field_2c)[count_30] = count_30;
+        count_30++;
+    }
+    return e;
+}
+#endif
 
 MATCH_FUNC(0x5BF970)
 int T5BF470::Get_5BF970(int index)

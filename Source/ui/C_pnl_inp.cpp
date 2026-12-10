@@ -100,6 +100,53 @@ public:
     int M_4BD6A0(int a1);
 };
 extern int (__stdcall *g_61C038)(void* a1, int a2);
+
+#ifndef MATCHED_NATIVE
+// 0x4B4570 — pnl_inp constructor: pnl_txt ctor 0x4B9F70, caret blink time,
+// empty text state, then the 0x622A28 vtable word, panel kind 7 and +0x124 = 5.
+// The class name carries the address for the ctor symbol.
+extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
+class C_pnl_inp_4B4570 : public C_pnl_txt_4B9F70 {
+public:
+    unsigned char field_1a8;      // +0x1A8
+    char pad_1a9[0x1ac - 0x1a9];
+    unsigned int field_1ac;       // +0x1AC
+    int field_1b0;                // +0x1B0
+    int field_1b4;                // +0x1B4
+    int field_1b8;                // +0x1B8
+    int field_1bc;                // +0x1BC
+    int field_1c0;                // +0x1C0
+    int field_1c4;                // +0x1C4
+    int field_1c8;                // +0x1C8
+    short field_1cc;              // +0x1CC
+    short field_1ce;              // +0x1CE
+    int field_1d0;                // +0x1D0
+    short field_1d4;              // +0x1D4
+    C_pnl_inp_4B4570();
+};
+MATCH_FUNC(0x4B4570)
+C_pnl_inp_4B4570::C_pnl_inp_4B4570()
+{
+    field_1a8 = 0;
+    field_1ac = GetCaretBlinkTime();
+    field_1b4 = 1;
+    field_1d0 = 1;
+    field_80 = 1;
+    field_188 = 1;
+    field_1b0 = 0;
+    field_1b8 = 0;
+    field_1c0 = 0;
+    field_1c4 = 0;
+    field_1c8 = 0;
+    field_1cc = 0;
+    field_1ce = 0;
+    field_1d4 = 0;
+    *(int*)((char*)this + 0) = 0x622A28;
+    field_f2 = 7;
+    field_124 = 5;
+}
+#endif
+
 MATCH_FUNC(0x4B4610)
 C_pnl_inp* C_pnl_inp::D_4B4610(int flags)
 {

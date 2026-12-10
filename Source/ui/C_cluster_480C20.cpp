@@ -124,6 +124,22 @@ struct S481AA0Src {
 
 // The map (same object as C_vt6213C0: tile rows at +0x8E8C).
 
+// 0x47C210 — new map: resize to w x h (0x47C270), then paint all of it with
+// terrain `terr` for player `pl`, bracketed by the world's clock reset and
+// player init.
+#include "engine-late/C_vt62D238.hpp"
+MATCH_FUNC(0x47C210)
+void C_cluster_480C20::New_47C210(S480C20Player* pl, C_vt62D238* world, unsigned char terr, int w,
+                                  int h)
+{
+    Resize_47C270(w, h);
+    if (world)
+        world->Reset_5E3090();
+    Paint_481BA0(pl, (int)world, 0, 0, w - 1, h - 1, terr, 1, 0);
+    if (world)
+        world->PlayersInit_5E4630();
+}
+
 // 0x47C850 — refresh the whole map rectangle by forwarding width-1/height-1.
 MATCH_FUNC(0x47C850)
 void C_cluster_480C20::M_47C850()

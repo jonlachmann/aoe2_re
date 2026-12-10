@@ -39,7 +39,7 @@ public:
     virtual void slot_06c();
     virtual void slot_070();
     virtual void slot_074();
-    virtual void slot_078();
+    virtual void Load_078(int fd);              // +0x78 0x5E7CB0
     virtual void slot_07c();
     virtual char Load_080(int scen, struct TWorldScen* setup); // +0x80 0x5E7710
     virtual void slot_084();
@@ -63,22 +63,24 @@ public:
     virtual void slot_0cc();
     virtual char Update_0d0();
     virtual void Timeout_0d4();
-    virtual void slot_0d8();
+    virtual char slot_0d8();                    // +0xD8 (0x44C412 tests the byte)
     virtual void PostUpdate_0dc();
-    virtual void slot_0e0();
+    virtual void LoadGame_0e0(int fd, int full);   // +0xE0 (0x5E48C0)
     virtual unsigned char Load_0e4(char* name, int mode);  // +0xE4 load a saved game (0x5B84F0)
     virtual void slot_0e8();
     virtual unsigned char Start_0ec(void* setup, int a2);  // +0xEC new world from a setup block (0x5E5A00)
     virtual char Save_0f0(char* path, int a2, int a3); // +0xF0 save game (0x4321B0)
     virtual void slot_0f4();
     virtual void slot_0f8();
-    virtual void slot_0fc();
+    virtual char Save_0fc(char* name);         // +0xFC save to <save dir><name> (0x5E7290)
     virtual void Save_100(int fd, char* name); // +0x100
     virtual void slot_104();
     virtual void slot_108(int on);            // +0x108 0x5E30D0 (0x4207F0)
     virtual void slot_10c(void* world);       // +0x10C 0x5E4250
+    virtual void Init6C_110(int a1, void* a2); // +0x110 0x5E41F0
 
     char Init_5E3C00(void* f);         // 0x5E3C00 (slot +0x00)
+    void LoadPlayers_5E88C0(int fd, void* setup); // 0x5E88C0 (slot +0x94) restore v1.06 player data
     void LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
                         class TWorldSound** sounds, char* a9); // 0x5E3B50 (slot +0x28)
     char LoadEntry_5E3DE0(int fd, short id, char flag); // 0x5E3DE0 (slot +0x30)
@@ -136,6 +138,7 @@ public:
     char SaveFile_5E7290(char* name); // 0x5E7290
     void AddPlayer_5E7C20(short id, char a2, char type, char civ, char* name); // 0x5E7C20 (slot +0x74)
     char Init_5E5B30(struct TWorldScen* scen); // 0x5E5B30 (slot +0x6C)
+    unsigned char Load_5E4E80(char* name, int mode); // 0x5E4E80 (slot +0xE4) load a saved game
     int MapNotify_5EA740();            // 0x5EA740
     int ClearId_5EA6E0(int id);        // 0x5EA6E0 (slot +0x118)
     int PopList_5EA880(int which);     // 0x5EA880
@@ -230,7 +233,8 @@ public:
     unsigned base_ms_114;                     // +0x114
     int scaled_ms_118;                        // +0x118
     int field_11c;                            // +0x11C player index (0x5EA1F0)
-    char pad_120[0x68];
+    char autosave_120[0x64];                  // +0x120 last auto-save name (0x5E4E80)
+    int autosave_n_184;                       // +0x184 auto-save counter
     int timeout_188;                          // +0x188
     class TWorld18C** objs_18c;               // +0x18C (0x5E43F0)
     int obj_count_190;                        // +0x190

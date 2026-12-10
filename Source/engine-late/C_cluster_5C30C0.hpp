@@ -28,7 +28,9 @@ class C_cluster_5C30C0;
 
 // Unit master (type record) fields the victory checks read.
 struct ScoreMaster5C30C0 {
-    char pad_00[0x12];
+    char pad_00[8];
+    char* name_8;                 // +0x08 type name (0x5D15A0)
+    char pad_0c[0x12 - 0x0c];
     short id;                     // +0x12 unit type id
     char pad_14[0x34 - 0x14];
     float radius_x;               // +0x34
@@ -54,6 +56,7 @@ struct ScoreObjList5C30C0 {
     char pad_00[4];
     ScoreObj5C30C0** objs;        // +0x04
     int count;                    // +0x08
+    ScoreObj5C30C0* Find_49AA90(int id);   // 0x49AA90 object by id
 };
 
 // +0x88 exploration counter (0x5DDCF0: explored / total).
@@ -90,7 +93,8 @@ struct ScoreNode5C30C0 {
 
 // Player fields the score code reads.
 struct ScorePlayer5C30C0 {
-    char pad_00[0x78];
+    char pad_00[0x74];
+    ScoreMaster5C30C0** masters_74; // +0x74 unit type table (0x5D15A0)
     ScoreObjList5C30C0* objects;  // +0x78
     char pad_7c[0x84 - 0x7c];
     C_cluster_5C30C0* score;      // +0x84
@@ -131,6 +135,7 @@ public:
     int field_24;                 // +0x24
 
     C_cluster_5C30C0* Init_5D0370(ScorePlayer5C30C0* owner);
+    C_cluster_5C30C0* Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap, char has_ver); // 0x5CFFB0 load ctor
     bool Check_5D17D0();          // 0x5D17D0 state +0x10 == 2 (ui S4ACC84 view calls it)
     void Check_5D0620();
     unsigned char Refresh_5D0700();
@@ -167,6 +172,7 @@ public:
     void Explored_5D1080(ScoreNode5C30C0* n);
     void Score_5D1170(ScoreNode5C30C0* n);
     ScoreNode5C30C0* Node_5D17B0(int index);
+    char* Describe_5D15A0(ScoreNode5C30C0* n);   // 0x5D15A0 node text (heap copy)
     ScoreItem5C30C0* NewItem_5D17E0(unsigned char tag2, unsigned char tag4);
     bool AddCat0_5D1880(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points);
     bool AddCat7_5D18D0(unsigned char tag4, unsigned char tag2, int attr, int attr2, int divisor, int points);
@@ -185,4 +191,14 @@ public:
     int Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
     C_cluster_5C30C0* Init_5C3090(int a1, int a2, int a3, int a4);
     C_cluster_5C30C0* Init_5C30C0(int a1);
+};
+
+// C_vt62C5A4 — the tribe score object (vtable 0x62C5A4, ctors 0x5C3090 /
+// 0x5C30C0): adds node type 100 "research a tech" (bodies in
+// engine-late/C_cluster_5C30C0.cpp).
+class C_vt62C5A4 : public C_cluster_5C30C0 {
+public:
+    void Check_5C30E0(ScoreNode5C30C0* n);
+    void Tech_5C3100(ScoreNode5C30C0* n);
+    bool AddTech_5C3140(unsigned char group, int tech);
 };

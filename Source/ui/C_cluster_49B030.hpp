@@ -117,4 +117,5 @@ public:
     char AnyPoint_49C960(int cell, unsigned int flags, int* ids, int nids);
     char AddHit_49D770(TObNode* it, TObPoint* p);
     char CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
+    void AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list);
 };

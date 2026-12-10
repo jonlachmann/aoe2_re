@@ -115,6 +115,27 @@ void C_vt62C064::Set_5AE500(int a, unsigned char b)
 #include "sim/S5AGetBulk.hpp"
 
 
+// 0x5AE710 — slot +0x30 draw: base draw, clear the redraw state; when
+// drawable, pre-draw, the six graph/legend passes, post-draw.
+#include "ui/C_vt621F6C.hpp"
+MATCH_FUNC(0x5AE710)
+void C_vt62C064::Draw_5AE710()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    b->Draw_4A0A50();
+    b->field_38 = 0;
+    if (!b->field_20 || !b->field_70 || !b->field_6c)
+        return;
+    b->slot_10(0);
+    M_5AEAA0();
+    M_5AE520();
+    M_5AE770();
+    M_5AFE40();
+    M_5B0220();
+    M_5AEC30();
+    b->slot_11();
+}
+
 MATCH_FUNC(0x5AED50)
 void C_vt62C064::SetInt_5AED50(int v)
 {
@@ -126,6 +147,349 @@ void C_vt62C064::SetInt_5AED60(int v)
 {
     *(int*)((char*)this + 0x150) = v;
 }
+
+// 0x5AED70 — palette index for player's graph colour (which 1 = edge, else
+// fill); white when the player is out of range or missing.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
+struct T5AED70Player { char pad_00[0x158]; struct { int pad_0; int color_4; }* civ_158; };   // local view kept: player +0x158 record only
+#endif
+MATCH_FUNC(0x5AED70)
+unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    int fill;
+    int edge;
+    unsigned int r = GetNearestPaletteIndex(*(void**)(b->field_20->field_00 + 8), 0xffffff);
+    if (player >= 0 && player <= field_1c8) {
+        T5AED70Player* p = (T5AED70Player*)g_6645c4->field_41c->players_4c[player];
+        if (p) {
+            Colors_5B0DB0(p->civ_158->color_4, &fill, &edge);
+            int c;
+            switch (which) {
+            case 0:
+                c = fill;
+                break;
+            case 1:
+                c = edge;
+                break;
+            default:
+                c = fill;
+                break;
+            }
+            r = GetNearestPaletteIndex(*(void**)(b->field_20->field_00 + 8), c);
+        }
+    }
+    return r;
+#endif
+}
+
+// 0x5AFDB0 — bar height between two counts (clamped to >= 2), interpolated by
+// step/total; called by the graph draw 0x5AFE40.
+MATCH_FUNC(0x5AFDB0)
+float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
+{
+    if (a < 1)
+        return 0.0f;
+    if (b < 1)
+        b = 1;
+    if (a < 2)
+        a = 2;
+    if (b >= 1 && b < 2)
+        b = 2;
+    float fa = (float)a;
+    float fb = (float)b;
+    if (step <= 1)
+        return fa;
+    if (total >= step)
+        return fb;
+    float ft = (float)total;
+    float fs = (float)step;
+    float r = fa + ft / fs * (fb - fa);
+    if (r < 1.0)
+        r += 1.0f;
+    return r;
+}
+
+// 0x5AFE40 — draw the timeline: for every column pixel of every history
+// column, stack each player's band (fill + edge colour); when the column is
+// wider than one step the band heights are interpolated (0x5AFDB0) and the
+// rounding error is carried down the stack.
+WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
+void C_vt62C064::M_5AFE40()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    if (!enabled_1c0)
+        return;
+    if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_timeline", 1))
+        return;
+    for (int c = 0; c < cols_1d8; c++) {
+        int start;
+        int end;
+        if (c >= cols_1d8 - 1) {
+            start = items_1e0[c]->rec_20->field_0;
+            end = left_18c + right_194;
+        } else {
+            start = items_1e0[c]->rec_20->field_0;
+            end = items_1e0[c + 1]->rec_20->field_0;
+        }
+        int w = end - start;
+        if (w <= 0)
+            w = c >= cols_1d8 - 1;
+        for (int k = 0; k < w; k++) {
+            int y = top_190;
+            float acc = 0.0f;
+            for (int p = 1; p < field_1c8; p++) {
+                S5B0910* ra;
+                S5B0910* rb;
+                if (c >= cols_1d8 - 1) {
+                    ra = items_1e0[(p - 1) * cols_1d8 + c];
+                    rb = ra;
+                } else {
+                    ra = items_1e0[(p - 1) * cols_1d8 + c];
+                    rb = items_1e0[(p - 1) * cols_1d8 + c + 1];
+                }
+                unsigned char fill;
+                unsigned char edge;
+                if (mode_1c4 == 1) {
+                    fill = (unsigned char)PalColor_5AED70(p, 0, 0);
+                    edge = (unsigned char)PalColor_5AED70(p, 1, 0);
+                } else {
+                    fill = (unsigned char)PalColor_5AED70(p, 2, 0);
+                    edge = (unsigned char)PalColor_5AED70(p, 2, 0);
+                }
+                if (scale_1a4 <= 1.0) {
+                    if (mode_1c4 == 1) {
+                        b->field_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_4,
+                                                  ra->rec_20->field_c, fill);
+                        b->field_20->VLine_461400(ra->rec_20->field_0,
+                                                  ra->rec_20->field_4 + ra->rec_20->field_c,
+                                                  ra->rec_20->field_10, edge);
+                    } else
+                        b->field_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_0,
+                                                  ra->rec_20->field_8, fill);
+                } else if (mode_1c4 == 1) {
+                    float h = Lerp_5AFDB0(ra->rec_20->field_8, rb->rec_20->field_8, w, k);
+                    int hi = (int)h;
+                    acc += h - hi;
+                    if (acc >= 1.0) {
+                        acc -= 1.0f;
+                        hi++;
+                    }
+                    int lim = bottom_198 + top_190;
+                    if (y + hi > lim)
+                        hi = lim - y;
+                    if (p >= field_1c8 - 1 && y + hi < lim)
+                        hi = lim - y;
+                    int bc = rb->rec_20->field_c;
+                    int e = (int)Lerp_5AFDB0(ra->rec_20->field_c, bc, w, k);
+                    if (e < 1 && bc > 0)
+                        e = 1;
+                    int x = start + k;
+                    b->field_20->VLine_461400(x, y, e, fill);
+                    b->field_20->VLine_461400(x, e + y, hi - e, edge);
+                    y += hi;
+                } else {
+                    float h = Lerp_5AFDB0(ra->rec_20->field_8, rb->rec_20->field_8, w, k);
+                    int hi = (int)h;
+                    acc += h - hi;
+                    if (acc >= 1.0) {
+                        acc -= 1.0f;
+                        hi++;
+                    }
+                    int lim = bottom_198 + top_190;
+                    if (y + hi > lim)
+                        hi = lim - y;
+                    if (p >= field_1c8 - 1 && y + hi < lim)
+                        hi = lim - y;
+                    b->field_20->VLine_461400(start + k, y, hi, fill);
+                    y += hi;
+                }
+            }
+        }
+    }
+    b->field_20->Unlock_45FE10("tpnl_tml::new_draw_timeline");
+}
+
+// 0x5B0220 — draw the special-event markers: per event kind a marker line
+// and an icon frame (shape +0x15C), then the two-line labels of kind-3
+// events (Win32 GDI on the locked surface DC, font +0x10C).
+#ifndef MATCHED_NATIVE
+#include "ui/T51E7F0Entry.hpp"
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+MATCH_FUNC(0x5B0220)
+void C_vt62C064::M_5B0220()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    if (!enabled_1c0)
+        return;
+    if (b->field_20->Lock_45FD90("tpnl_tml::new_draw_special_event", 1)) {
+        for (int i = 0; i < count_1e4; i++) {
+            S5B0870* m = items_1e8[i];
+            if (m) {
+                short frame;
+                switch (m->rec_00->key_00) {
+                case 0:
+                    b->field_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
+                    frame = 0;
+                    break;
+                case 1:
+                    b->field_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
+                    frame = 1;
+                    break;
+                case 10:
+                    frame = 1;
+                    break;
+                case 2:
+                    b->field_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
+                    frame = 2;
+                    break;
+                case 4:
+                    frame = 7;
+                    break;
+                case 5:
+                    frame = 8;
+                    break;
+                case 8:
+                    frame = 0xd;
+                    break;
+                case 11:
+                    frame = 3;
+                    break;
+                case 3:
+                    frame = -1;
+                    break;
+                case 14:
+                    frame = 0xa;
+                    break;
+                case 15:
+                    frame = 0xb;
+                    break;
+                case 19:
+                    frame = 0xc;
+                    break;
+                case 20:
+                    frame = 9;
+                    break;
+                default:
+                    frame = 0;
+                    break;
+                }
+                if (m->icon_ac == 1)
+                    shape_15c->Draw_51EFF0(b->field_20, m->icon_x_24, m->icon_y_28, frame, 0);
+            }
+        }
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_special_event");
+    }
+    if (b->field_20->GetDC_45FE50("tpnl_tml::new_draw_special_event")) {
+        SetBkMode(b->field_20->field_38, 1);
+        void* old = SelectObject(b->field_20->field_38, font_10c);
+        for (int j = 0; j < count_1e4; j++) {
+            S5B0870* m = items_1e8[j];
+            if (m && m->rec_00->key_00 == 3) {
+                int dy = m->rec_00->f08 ? -2 : 5;
+                SetTextColor(b->field_20->field_38, text_color_144);
+                int x = m->x_08 - strlen(m->text_40) / 2 * line_h_104 + dy;
+                int y = b->M_49F620() + field_1a0 + 0x1d;
+                if (x > 0xb0) {
+                    TextOutA(b->field_20->field_38, x, y, m->text_40, strlen(m->text_40));
+                    int y2 = b->M_49F620() + field_1a0 + 0x2c;
+                    TextOutA(b->field_20->field_38, x, y2, m->text_78, strlen(m->text_78));
+                }
+            }
+        }
+        SelectObject(b->field_20->field_38, old);
+        b->field_20->ReleaseDC_45FEA0("tpnl_tml::new_draw_special_event");
+    }
+}
+#endif
+
+// 0x5B0530 — (re)build the graph: free the per-player column records and the
+// legend markers, lay out the graph area from the panel rect, find the longest
+// player history (player +0x1674 count), derive the column scale, allocate
+// (players - 1) * columns 0x5B0910 records, then fill them (0x5AEE00) and
+// place the name texts (0x5B0C30).
+#ifndef MATCHED_NATIVE
+#include "sim/S538660.hpp"
+extern void* __cdecl sub_5F8F60(int size);        // operator new
+struct T5B0530Player { char pad_00[0x1674]; S538660* res_1674; };   // local view kept: TRIBE player +0x1674 only
+WIP_FUNC(0x5B0530)   // scratch-register rotation from the first free loop on (eax/edx), 1cc store scheduled before the 1dc store (tried: inline helpers, delete, new[], store orders, world getter)
+void C_vt62C064::M_5B0530()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    if (items_1e0) {
+        for (int i = 0; i < count_1dc; i++) {
+            S5B0910* p = items_1e0[i];
+            if (p) {
+                p->Free_5B0970();
+                sub_5F90B0(p);
+            }
+            items_1e0[i] = 0;
+        }
+        sub_5F90B0(items_1e0);
+        items_1e0 = 0;
+    }
+    if (items_1e8) {
+        for (int j = 0; j < count_1e4; j++) {
+            S5B08C0* p = (S5B08C0*)items_1e8[j];
+            if (p) {
+                p->Free_5B08C0();
+                sub_5F90B0(p);
+                items_1e8 = 0;
+            }
+        }
+        sub_5F90B0(items_1e8);
+        items_1e8 = 0;
+    }
+    field_1c8 = g_6645c4->field_41c->player_count_48;
+    field_1b4 = 0;
+    field_1b8 = 0;
+    int w = b->M_5C07A0() - 0x3d;
+    left_18c = b->M_47DA00() + 0x28;
+    top_190 = b->M_49F620() + 0x1a;
+    field_19c = b->M_5C07A0() - 0x37;
+    field_1a0 = b->M_5C05A0() - 0x62;
+    bottom_198 = field_1a0 - 5;
+    right_194 = field_19c - 6;
+    max_1b0 = 0;
+    for (int k = 1; k < field_1c8; k++) {
+        int n = ((C_vt621F6C*)((T5B0530Player*)g_6645c4->field_41c->players_4c[k])->res_1674)->M_49F620();
+        if (max_1b0 < n)
+            max_1b0 = n;
+    }
+    if (max_1b0 == 0) {
+        max_1b0 = 1;
+        enabled_1c0 = 0;
+    }
+    scale_1a4 = (float)w / (float)max_1b0;
+    if (scale_1a4 < 1.0f) {
+        scale_1a4 = 1.0f;
+        steps_1ac = w;
+        skip_1d0 = max_1b0 - w;
+        skip_1d4 = (float)max_1b0 / (float)skip_1d0;
+    } else {
+        steps_1ac = max_1b0;
+        skip_1d0 = 0;
+        skip_1d4 = 0;
+    }
+    cols_1d8 = steps_1ac;
+    count_1dc = (field_1c8 - 1) * steps_1ac;
+    field_1cc = cols_1d8;
+    items_1e0 = (S5B0910**)sub_5F8F60(count_1dc * 4);
+    for (int m = 0; m < count_1dc; m++)
+        items_1e0[m] = new S5B0910;
+    M_5AEE00();
+    M_5B0C30();
+}
+#endif
 
 MATCH_FUNC(0x5B0800)
 S5B0800* S5B0800::Init_5B0800()
@@ -286,3 +650,111 @@ int S5B0910::Add_5B09E0(S5B0800* src)
     return 1;
 }
 #endif // !MATCHED_NATIVE
+
+// 0x5B0A90 — slot +0xF4: create a text panel at the unscaled rect with the
+// font slot `font` (10 when negative) for all four states, the a9/a10
+// alignment, a11, and the +0x134..+0x13C colours.
+#ifndef MATCHED_NATIVE
+#include "ui/C_pnl_txt.hpp"
+#include "ui/C_vt622368.hpp"
+WIP_FUNC(0x5B0A90)   // regalloc: original keeps `this` in esi outside the font loop and shares the zero register with m8 (ebp); ours spills this and zero = esi (tried: decl orders, permute)
+int C_vt62C064::M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+                         int font, int a9, int a10, int a11)
+{
+    int m4 = 0;
+    int m8 = 0;
+    int fonts[4];
+    int ids[4];
+    *out = (C_pnl_txt*)new C_pnl_txt_4B9F70;
+    if (*out != 0 && (*out)->field_dc == 0) {
+        ids[0] = font;
+        ids[1] = font;
+        ids[2] = font;
+        ids[3] = font;
+        for (int i = 0; i < 4; i++) {
+            int* f;
+            if (ids[i] >= 0)
+                f = (int*)g_6645c4->Entry_41F6A0(ids[i]);
+            else
+                f = (int*)g_6645c4->Entry_41F6A0(10);
+            if (f) {
+                fonts[i] = f[0];
+                if (m4 <= f[1])
+                    m4 = f[1];
+                if (m8 <= f[2])
+                    m8 = f[2];
+            } else
+                fonts[i] = 0;
+        }
+        if ((*out)->M_4BA190(((C_vt621F6C*)this)->field_20, a1, x, y, w, h, fonts, m4, m8,
+                             0, 0, 0, 0, 0, 0, 0)) {
+            if (a9) {
+                if (a10)
+                    (*out)->M_4BB9E0(0, 0);
+                else
+                    (*out)->M_4BB9E0(3, 0);
+            } else if (a10)
+                (*out)->M_4BB9E0(0, 1);
+            else
+                (*out)->M_4BB9E0(3, 1);
+            (*out)->M_4BBA20(a11);
+            (*out)->M_4BBA80(color_134, color_138);
+            (*out)->M_4BBA40(0);
+            (*out)->M_4BBAA0(color_13c, color_138);
+            return 1;
+        }
+    }
+    field_dc = 1;
+    return 0;
+}
+
+// 0x5B0C30 — place the per-player civ / name texts at the left of each
+// player's first graph row (vertically centred on it), filled from the
+// civ string (id 0x69, player +0x155) and the player name.
+MATCH_FUNC(0x5B0C30)
+void C_vt62C064::M_5B0C30()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    int x = b->M_47DA00() + 6;
+    for (int i = 1; i < field_1c8; i++) {
+        char civ[128];
+        char name[128];
+        civ[0] = 0;
+        name[0] = 0;
+        C_vt622368* p = (C_vt622368*)g_6645c4->field_41c->players_4c[i];
+        if (p) {
+            g_6645c4->slot_010(0x69, p->b155, 0, (int)civ, 0x80);
+            strcpy(name, p->str_98);
+            S5B0910* r = items_1e0[cols_1d8 * (i - 1)];
+            int h = r->rec_20->field_8;
+            int y = r->rec_20->field_4 - b->M_49F620();
+            if (h > 0) {
+                name_25c[i - 1]->slot_63(name, 0);
+                name_25c[i - 1]->slot_05(1);
+                civ_23c[i - 1]->slot_63(civ, 0);
+                civ_23c[i - 1]->slot_05(1);
+                y += (h - 0x20) / 2;
+                name_25c[i - 1]->slot_07(x, y, 0xaa, 0x10);
+                civ_23c[i - 1]->slot_07(x, y + 0x10, 0xaa, 0x10);
+            }
+        }
+    }
+}
+#endif
+
+// 0x5B0DB0 — the two RGB colours of graph line <index> (0..7, else white).
+MATCH_FUNC(0x5B0DB0)
+void C_vt62C064::Colors_5B0DB0(int index, int* fill, int* edge)
+{
+    switch (index) {
+    case 0: *fill = 0xcb9467; *edge = 0x771f0d; return;
+    case 1: *fill = 0x5055f5; *edge = 0x1318a9; return;
+    case 2: *fill = 0x85aa7c; *edge = 0x205011; return;
+    case 3: *fill = 0x94edfc; *edge = 0x2cd5ff; return;
+    case 4: *fill = 0xaaa88c; *edge = 0x848439; return;
+    case 5: *fill = 0x986678; *edge = 0x511c25; return;
+    case 6: *fill = 0xcfd0d0; *edge = 0x808080; return;
+    case 7: *fill = 0x81b6e8; *edge = 0x1f9ffb; return;
+    default: *fill = 0xffffff; *edge = 0xffffff; return;
+    }
+}

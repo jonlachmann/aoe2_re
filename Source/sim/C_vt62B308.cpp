@@ -348,6 +348,74 @@ bool C_vt62B308::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char 
     return true;
 }
 
+// 0x599B40 — paint a line from (x0, y0) to (x1, y1) through slot +0x24 one
+// tile step at a time, tracking the touched rect; then (outside world mode 3)
+// mark the grown rect on the local player's +0xC0 refresh list, settle it
+// (0x47E0D0 with 8, then 0), dry it (0x59B020) and redraw it (0x59B0E0).
+#include <math.h>
+class T599B40Vt {   // local view kept: C_vt6213C0 declares no vptr for slot +0x24
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20();
+    virtual void Paint_24(int x, int y, int* x0, int* y0, int* x1, int* y1);   // +0x24
+};
+MATCH_FUNC(0x599B40)
+bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
+{
+    C_vt6213C0* m = (C_vt6213C0*)this;
+    int minx = x0;
+    int miny = y0;
+    int maxx = x0;
+    int maxy = y0;
+    void* player = ((C_TribeWorld*)m->world_8ee8)->players_4c[((C_TribeWorld*)m->world_8ee8)->curr_player_94];
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= m->width)
+        x1 = m->width - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= m->height)
+        y1 = m->height - 1;
+    double dx = x1 - x0;
+    double dy = y1 - y0;
+    int n = (int)sqrt(dy * dy + dx * dx);
+    dx = dx / n;
+    dy = dy / n;
+    double fx = x0;
+    double fy = y0;
+    ((T599B40Vt*)this)->Paint_24(x0, y0, &minx, &miny, &maxx, &maxy);
+    for (int k = 0; k < n; k++) {
+        fx += dx;
+        fy += dy;
+        ((T599B40Vt*)this)->Paint_24((int)fx, (int)fy, &minx, &miny, &maxx, &maxy);
+    }
+    if (x1 != fx || y1 != fy)
+        ((T599B40Vt*)this)->Paint_24(x1, y1, &minx, &miny, &maxx, &maxy);
+    minx--;
+    miny--;
+    maxx++;
+    maxy++;
+    if (minx < 0)
+        minx = 0;
+    if (miny < 0)
+        miny = 0;
+    if (maxx >= m->width)
+        maxx = m->width - 1;
+    if (maxy >= m->height)
+        maxy = m->height - 1;
+    if (((C_TribeWorld*)m->world_8ee8)->game_state_29 != 3) {
+        for (int j = miny; j <= maxy; j++)
+            for (int i = minx; i <= maxx; i++)
+                ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(i, j);
+    }
+    m->Settle_47E0D0(minx, miny, maxx, maxy, 8);
+    m->Settle_47E0D0(minx, miny, maxx, maxy, 0);
+    Dry_59B020(minx, miny, maxx, maxy);
+    ((T59B0E0*)this)->M_59B0E0(minx, miny, maxx, maxy, 1, 0);
+    return true;
+}
+
 // 0x599DD0 — compute the +0x9180 table entry index from (a1..a4), then store
 // a5..a8, the float a9 at +0x91A0, a10 at +0x91A4, and a1..a4 at +0x9190..9C.
 MATCH_FUNC(0x599DD0)
