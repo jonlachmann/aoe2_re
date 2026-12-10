@@ -1797,6 +1797,676 @@ int Fact_556CC0(int op, int x)
     EJ_CMP(v, op, x)
 }
 
+// 0x5575D0 — register the AI rule-script vocabulary with the script parser
+// (cdecl, called from C_TribeWorld::InitScripts_5C9A50): logic words,
+// comparison operators, player wildcards and constants (0x40ECA0), and the
+// fact/action functions above (0x40ECE0: kind 1 = fact, 2 = action; argc).
+// Entries newer than script version 0.04..0.26 are gated on the loaded
+// version at 0x741F9C.
+#include "../app/C_cluster_40F0C0.hpp"
+extern float g_ej_ver_741f9c;
+class C_TribeWorld;
+int __cdecl False_409A10();          // COMDAT-folded `return 0` body
+extern "C" bool __cdecl sub_555010(int v); // sim/C_cluster_551480.cpp
+MATCH_FUNC(0x5575D0)
+void __cdecl Vocab_5575D0(C_TribeWorld* w, C_cluster_40F0C0* s)
+{
+#ifndef MATCHED_NATIVE
+    s->AddWord_40EBA0("not", 0);
+    s->AddWord_40EBA0("and", 1);
+    s->AddWord_40EBA0("xor", 2);
+    s->AddWord_40EBA0("or", 3);
+    s->AddWord_40EBA0("nor", 4);
+    s->AddWord_40EBA0("xnor", 5);
+    s->AddWord_40EBA0("nand", 6);
+    s->AddConst_40ECA0("less-than", 0);
+    s->AddConst_40ECA0("less-or-equal", 1);
+    s->AddConst_40ECA0("greater-than", 2);
+    s->AddConst_40ECA0("greater-or-equal", 3);
+    s->AddConst_40ECA0("equal", 4);
+    s->AddConst_40ECA0("not-equal", 5);
+    s->AddConst_40ECA0("<", 0);
+    s->AddConst_40ECA0("<=", 1);
+    s->AddConst_40ECA0(">", 2);
+    s->AddConst_40ECA0(">=", 3);
+    s->AddConst_40ECA0("==", 4);
+    s->AddConst_40ECA0("!=", 5);
+    s->AddConst_40ECA0("any-ally", -101);
+    s->AddConst_40ECA0("any-computer", -102);
+    s->AddConst_40ECA0("any-computer-ally", -103);
+    s->AddConst_40ECA0("any-computer-enemy", -104);
+    s->AddConst_40ECA0("any-computer-neutral", -105);
+    s->AddConst_40ECA0("any-enemy", -106);
+    s->AddConst_40ECA0("any-human", -107);
+    s->AddConst_40ECA0("any-human-ally", -108);
+    s->AddConst_40ECA0("any-human-enemy", -109);
+    s->AddConst_40ECA0("any-human-neutral", -110);
+    s->AddConst_40ECA0("any-neutral", -111);
+    s->AddConst_40ECA0("every-ally", -201);
+    s->AddConst_40ECA0("every-computer", -202);
+    s->AddConst_40ECA0("every-enemy", -203);
+    s->AddConst_40ECA0("every-human", -204);
+    s->AddConst_40ECA0("every-neutral", -205);
+    s->AddConst_40ECA0("this-any-ally", 101);
+    s->AddConst_40ECA0("this-any-computer", 102);
+    s->AddConst_40ECA0("this-any-computer-ally", 103);
+    s->AddConst_40ECA0("this-any-computer-enemy", 104);
+    s->AddConst_40ECA0("this-any-computer-neutral", 105);
+    s->AddConst_40ECA0("this-any-enemy", 106);
+    s->AddConst_40ECA0("this-any-human", 107);
+    s->AddConst_40ECA0("this-any-human-ally", 108);
+    s->AddConst_40ECA0("this-any-human-enemy", 109);
+    s->AddConst_40ECA0("this-any-human-neutral", 110);
+    s->AddConst_40ECA0("this-any-neutral", 111);
+    s->AddConst_40ECA0("trigger", 0);
+    s->AddConst_40ECA0("dark-age", 104);
+    s->AddConst_40ECA0("feudal-age", 101);
+    s->AddConst_40ECA0("castle-age", 102);
+    s->AddConst_40ECA0("imperial-age", 103);
+    s->AddConst_40ECA0("post-imperial-age", 105);
+    s->AddConst_40ECA0("food", 0);
+    s->AddConst_40ECA0("gold", 3);
+    s->AddConst_40ECA0("stone", 2);
+    s->AddConst_40ECA0("wood", 1);
+    s->AddConst_40ECA0("gaia", 0);
+    s->AddConst_40ECA0("briton", 1);
+    s->AddConst_40ECA0("byzantine", 7);
+    s->AddConst_40ECA0("celtic", 13);
+    s->AddConst_40ECA0("chinese", 6);
+    s->AddConst_40ECA0("frankish", 2);
+    s->AddConst_40ECA0("gothic", 3);
+    s->AddConst_40ECA0("japanese", 5);
+    s->AddConst_40ECA0("mongol", 12);
+    s->AddConst_40ECA0("persian", 8);
+    s->AddConst_40ECA0("saracen", 9);
+    s->AddConst_40ECA0("teutonic", 4);
+    s->AddConst_40ECA0("turkish", 10);
+    s->AddConst_40ECA0("viking", 11);
+    s->AddConst_40ECA0("ally", 0);
+    s->AddConst_40ECA0("neutral", 1);
+    s->AddConst_40ECA0("enemy", 3);
+    s->AddConst_40ECA0("archery-range", 87);
+    s->AddConst_40ECA0("barracks", 12);
+    s->AddConst_40ECA0("blacksmith", 103);
+    s->AddConst_40ECA0("bombard-tower", 236);
+    s->AddConst_40ECA0("castle", 82);
+    s->AddConst_40ECA0("monastery", 104);
+    s->AddConst_40ECA0("dock", 45);
+    s->AddConst_40ECA0("farm", 50);
+    s->AddConst_40ECA0("fish-trap", 199);
+    s->AddConst_40ECA0("fortified-wall", 155);
+    s->AddConst_40ECA0("gate", 487);
+    s->AddConst_40ECA0("guard-tower", 234);
+    s->AddConst_40ECA0("house", 70);
+    s->AddConst_40ECA0("keep", 235);
+    s->AddConst_40ECA0("lumber-camp", 562);
+    s->AddConst_40ECA0("market", 84);
+    s->AddConst_40ECA0("mill", 68);
+    s->AddConst_40ECA0("mining-camp", 584);
+    s->AddConst_40ECA0("outpost", 598);
+    s->AddConst_40ECA0("palisade-wall", 72);
+    s->AddConst_40ECA0("siege-workshop", 49);
+    s->AddConst_40ECA0("stable", 101);
+    s->AddConst_40ECA0("stone-wall", 117);
+    s->AddConst_40ECA0("town-center", 109);
+    s->AddConst_40ECA0("university", 209);
+    s->AddConst_40ECA0("watch-tower", 79);
+    s->AddConst_40ECA0("wonder", 276);
+    s->AddConst_40ECA0("arbalest", 492);
+    s->AddConst_40ECA0("archer", 4);
+    s->AddConst_40ECA0("cavalry-archer", 39);
+    s->AddConst_40ECA0("crossbowman", 24);
+    s->AddConst_40ECA0("elite-skirmisher", 6);
+    s->AddConst_40ECA0("hand-cannoneer", 5);
+    s->AddConst_40ECA0("heavy-cavalry-archer", 474);
+    s->AddConst_40ECA0("skirmisher", 7);
+    s->AddConst_40ECA0("champion", 567);
+    s->AddConst_40ECA0("long-swordsman", 77);
+    s->AddConst_40ECA0("man-at-arms", 75);
+    s->AddConst_40ECA0("militiaman", 74);
+    s->AddConst_40ECA0("pikeman", 358);
+    s->AddConst_40ECA0("spearman", 93);
+    s->AddConst_40ECA0("two-handed-swordsman", 473);
+    s->AddConst_40ECA0("berserk", 692);
+    s->AddConst_40ECA0("cataphract", 40);
+    s->AddConst_40ECA0("chu-ko-nu", 73);
+    s->AddConst_40ECA0("elite-berserk", 694);
+    s->AddConst_40ECA0("elite-cataphract", 553);
+    s->AddConst_40ECA0("elite-chu-ko-nu", 559);
+    s->AddConst_40ECA0("elite-huskarl", 555);
+    s->AddConst_40ECA0("elite-janissary", 557);
+    s->AddConst_40ECA0("elite-longbowman", 530);
+    s->AddConst_40ECA0("elite-mameluke", 556);
+    s->AddConst_40ECA0("elite-mangudai", 561);
+    s->AddConst_40ECA0("elite-samurai", 560);
+    s->AddConst_40ECA0("elite-teutonic-knight", 554);
+    s->AddConst_40ECA0("elite-throwing-axeman", 531);
+    s->AddConst_40ECA0("elite-war-elephant", 558);
+    s->AddConst_40ECA0("elite-woad-raider", 534);
+    s->AddConst_40ECA0("huskarl", 41);
+    s->AddConst_40ECA0("janissary", 46);
+    s->AddConst_40ECA0("longbowman", 8);
+    s->AddConst_40ECA0("mameluke", 282);
+    s->AddConst_40ECA0("mangudai", 11);
+    s->AddConst_40ECA0("samurai", 291);
+    s->AddConst_40ECA0("teutonic-knight", 25);
+    s->AddConst_40ECA0("throwing-axeman", 281);
+    s->AddConst_40ECA0("trebuchet", 331);
+    s->AddConst_40ECA0("war-elephant", 239);
+    s->AddConst_40ECA0("woad-raider", 232);
+    s->AddConst_40ECA0("monk", 125);
+    s->AddConst_40ECA0("cannon-galleon", 420);
+    s->AddConst_40ECA0("demolition-ship", 527);
+    s->AddConst_40ECA0("elite-cannon-galleon", 691);
+    s->AddConst_40ECA0("elite-longboat", 533);
+    s->AddConst_40ECA0("fast-fire-ship", 532);
+    s->AddConst_40ECA0("fire-ship", 529);
+    s->AddConst_40ECA0("fishing-ship", 13);
+    s->AddConst_40ECA0("galleon", 442);
+    s->AddConst_40ECA0("galley", 539);
+    s->AddConst_40ECA0("heavy-demolition-ship", 528);
+    s->AddConst_40ECA0("longboat", 250);
+    s->AddConst_40ECA0("trade-cog", 17);
+    s->AddConst_40ECA0("transport-ship", 545);
+    s->AddConst_40ECA0("war-galley", 21);
+    s->AddConst_40ECA0("trade-cart", 128);
+    s->AddConst_40ECA0("battering-ram", 35);
+    s->AddConst_40ECA0("bombard-cannon", 36);
+    s->AddConst_40ECA0("capped-ram", 422);
+    s->AddConst_40ECA0("heavy-scorpion", 542);
+    s->AddConst_40ECA0("mangonel", 280);
+    s->AddConst_40ECA0("onager", 550);
+    s->AddConst_40ECA0("scorpion", 279);
+    s->AddConst_40ECA0("siege-ram", 548);
+    s->AddConst_40ECA0("siege-onager", 588);
+    s->AddConst_40ECA0("camel", 329);
+    s->AddConst_40ECA0("cavalier", 283);
+    s->AddConst_40ECA0("heavy-camel", 330);
+    s->AddConst_40ECA0("knight", 38);
+    s->AddConst_40ECA0("light-cavalry", 546);
+    s->AddConst_40ECA0("paladin", 569);
+    s->AddConst_40ECA0("scout-cavalry", 448);
+    s->AddConst_40ECA0("villager", 83);
+    s->AddConst_40ECA0("ri-arbalest", 237);
+    s->AddConst_40ECA0("ri-crossbow", 100);
+    s->AddConst_40ECA0("ri-elite-skirmisher", 98);
+    s->AddConst_40ECA0("ri-hand-cannon", 85);
+    s->AddConst_40ECA0("ri-heavy-cavalry-archer", 218);
+    s->AddConst_40ECA0("ri-champion", 264);
+    s->AddConst_40ECA0("ri-long-swordsman", 207);
+    s->AddConst_40ECA0("ri-man-at-arms", 222);
+    s->AddConst_40ECA0("ri-pikeman", 197);
+    s->AddConst_40ECA0("ri-squires", 215);
+    s->AddConst_40ECA0("ri-tracking", 90);
+    s->AddConst_40ECA0("ri-two-handed-swordsman", 217);
+    s->AddConst_40ECA0("ri-blast-furnace", 75);
+    s->AddConst_40ECA0("ri-bodkin-arrow", 200);
+    s->AddConst_40ECA0("ri-bracer", 201);
+    s->AddConst_40ECA0("ri-chain-barding", 82);
+    s->AddConst_40ECA0("ri-chain-mail", 76);
+    s->AddConst_40ECA0("ri-fletching", 199);
+    s->AddConst_40ECA0("ri-forging", 67);
+    s->AddConst_40ECA0("ri-iron-casting", 68);
+    s->AddConst_40ECA0("ri-leather-archer-armor", 212);
+    s->AddConst_40ECA0("ri-padded-archer-armor", 211);
+    s->AddConst_40ECA0("ri-plate-barding", 80);
+    s->AddConst_40ECA0("ri-plate-mail", 77);
+    s->AddConst_40ECA0("ri-ring-archer-armor", 219);
+    s->AddConst_40ECA0("ri-scale-barding", 81);
+    s->AddConst_40ECA0("ri-scale-mail", 74);
+    s->AddConst_40ECA0("ri-conscription", 315);
+    s->AddConst_40ECA0("ri-hoardings", 379);
+    s->AddConst_40ECA0("ri-sappers", 321);
+    s->AddConst_40ECA0("ri-elite-berserk", 398);
+    s->AddConst_40ECA0("ri-elite-cataphract", 361);
+    s->AddConst_40ECA0("ri-elite-chu-ko-nu", 362);
+    s->AddConst_40ECA0("ri-elite-huskarl", 365);
+    s->AddConst_40ECA0("ri-elite-janissary", 369);
+    s->AddConst_40ECA0("ri-elite-longbowman", 360);
+    s->AddConst_40ECA0("ri-elite-mameluke", 368);
+    s->AddConst_40ECA0("ri-elite-mangudai", 371);
+    s->AddConst_40ECA0("ri-elite-samurai", 366);
+    s->AddConst_40ECA0("ri-elite-teutonic-knight", 364);
+    s->AddConst_40ECA0("ri-elite-throwing-axeman", 363);
+    s->AddConst_40ECA0("ri-elite-war-elephant", 367);
+    s->AddConst_40ECA0("ri-elite-woad-raider", 370);
+    s->AddConst_40ECA0("ri-atonement", 319);
+    s->AddConst_40ECA0("ri-block-printing", 230);
+    s->AddConst_40ECA0("ri-faith", 45);
+    s->AddConst_40ECA0("ri-fervor", 252);
+    s->AddConst_40ECA0("ri-illumination", 233);
+    s->AddConst_40ECA0("ri-redemption", 316);
+    s->AddConst_40ECA0("ri-sanctity", 231);
+    s->AddConst_40ECA0("ri-cannon-galleon", 37);
+    s->AddConst_40ECA0("ri-careening", 374);
+    s->AddConst_40ECA0("ri-deck-guns", 376);
+    s->AddConst_40ECA0("ri-dry-dock", 375);
+    s->AddConst_40ECA0("ri-fast-fire-ship", 246);
+    s->AddConst_40ECA0("ri-galleon", 35);
+    s->AddConst_40ECA0("ri-heavy-demolition-ship", 244);
+    s->AddConst_40ECA0("ri-shipwright", 373);
+    s->AddConst_40ECA0("ri-war-galley", 34);
+    s->AddConst_40ECA0("ri-elite-longboat", 372);
+    s->AddConst_40ECA0("ri-bow-saw", 203);
+    s->AddConst_40ECA0("ri-double-bit-axe", 202);
+    s->AddConst_40ECA0("ri-two-man-saw", 221);
+    s->AddConst_40ECA0("ri-banking", 17);
+    s->AddConst_40ECA0("ri-cartography", 19);
+    s->AddConst_40ECA0("ri-coinage", 23);
+    s->AddConst_40ECA0("ri-guilds", 15);
+    s->AddConst_40ECA0("ri-crop-rotation", 12);
+    s->AddConst_40ECA0("ri-heavy-plow", 13);
+    s->AddConst_40ECA0("ri-horse-collar", 14);
+    s->AddConst_40ECA0("ri-gold-mining", 55);
+    s->AddConst_40ECA0("ri-gold-shaft-mining", 182);
+    s->AddConst_40ECA0("ri-stone-mining", 278);
+    s->AddConst_40ECA0("ri-stone-shaft-mining", 279);
+    s->AddConst_40ECA0("ri-bombard-cannon", 188);
+    s->AddConst_40ECA0("ri-heavy-scorpion", 239);
+    s->AddConst_40ECA0("ri-capped-ram", 96);
+    s->AddConst_40ECA0("ri-onager", 257);
+    s->AddConst_40ECA0("ri-scorpion", 94);
+    s->AddConst_40ECA0("ri-siege-onager", 320);
+    s->AddConst_40ECA0("ri-siege-ram", 255);
+    s->AddConst_40ECA0("ri-cavalier", 209);
+    s->AddConst_40ECA0("ri-heavy-camel", 236);
+    s->AddConst_40ECA0("ri-husbandry", 39);
+    s->AddConst_40ECA0("ri-light-cavalry", 254);
+    s->AddConst_40ECA0("ri-paladin", 265);
+    s->AddConst_40ECA0("ri-hand-cart", 249);
+    s->AddConst_40ECA0("ri-loom", 22);
+    s->AddConst_40ECA0("ri-town-patrol", 280);
+    s->AddConst_40ECA0("ri-town-watch", 8);
+    s->AddConst_40ECA0("ri-wheel-barrow", 213);
+    s->AddConst_40ECA0("ri-architecture", 51);
+    s->AddConst_40ECA0("ri-ballistics", 93);
+    s->AddConst_40ECA0("ri-bombard-tower", 64);
+    s->AddConst_40ECA0("ri-chemistry", 47);
+    s->AddConst_40ECA0("ri-fortified-wall", 194);
+    s->AddConst_40ECA0("ri-guard-tower", 140);
+    s->AddConst_40ECA0("ri-heated-shot", 380);
+    s->AddConst_40ECA0("ri-keep", 63);
+    s->AddConst_40ECA0("ri-masonry", 50);
+    s->AddConst_40ECA0("ri-murder-holes", 322);
+    s->AddConst_40ECA0("ri-siege-engineers", 377);
+    s->AddConst_40ECA0("ri-stonecutting", 54);
+    s->AddConst_40ECA0("stone-wall-line", -399);
+    s->AddConst_40ECA0("watch-tower-line", -398);
+    s->AddConst_40ECA0("archer-line", -299);
+    s->AddConst_40ECA0("cavalry-archer-line", -298);
+    s->AddConst_40ECA0("skirmisher-line", -297);
+    s->AddConst_40ECA0("militiaman-line", -296);
+    s->AddConst_40ECA0("spearman-line", -295);
+    s->AddConst_40ECA0("demolition-ship-line", -294);
+    s->AddConst_40ECA0("fire-ship-line", -293);
+    s->AddConst_40ECA0("galley-line", -292);
+    s->AddConst_40ECA0("battering-ram-line", -291);
+    s->AddConst_40ECA0("mangonel-line", -290);
+    s->AddConst_40ECA0("scorpion-line", -289);
+    s->AddConst_40ECA0("camel-line", -288);
+    s->AddConst_40ECA0("knight-line", -287);
+    s->AddConst_40ECA0("scout-cavalry-line", -286);
+    s->AddConst_40ECA0("cannon-galleon-line", -285);
+    s->AddConst_40ECA0("longboat-line", -284);
+    s->AddConst_40ECA0("berserk-line", -283);
+    s->AddConst_40ECA0("cataphract-line", -282);
+    s->AddConst_40ECA0("chu-ko-nu-line", -281);
+    s->AddConst_40ECA0("huskarl-line", -280);
+    s->AddConst_40ECA0("janissary-line", -279);
+    s->AddConst_40ECA0("longbowman-line", -278);
+    s->AddConst_40ECA0("mameluke-line", -277);
+    s->AddConst_40ECA0("mangudai-line", -276);
+    s->AddConst_40ECA0("samurai-line", -275);
+    s->AddConst_40ECA0("teutonic-knight-line", -274);
+    s->AddConst_40ECA0("throwing-axeman-line", -273);
+    s->AddConst_40ECA0("war-elephant-line", -272);
+    s->AddConst_40ECA0("woad-raider-line", -271);
+    s->AddConst_40ECA0("easiest", 4);
+    s->AddConst_40ECA0("easy", 3);
+    s->AddConst_40ECA0("moderate", 2);
+    s->AddConst_40ECA0("hard", 1);
+    s->AddConst_40ECA0("hardest", 0);
+    s->AddConst_40ECA0("tiny", 0);
+    s->AddConst_40ECA0("small", 1);
+    s->AddConst_40ECA0("medium", 2);
+    s->AddConst_40ECA0("normal", 3);
+    s->AddConst_40ECA0("large", 4);
+    s->AddConst_40ECA0("giant", 5);
+    s->AddConst_40ECA0("arabia", 9);
+    s->AddConst_40ECA0("archipelago", 10);
+    s->AddConst_40ECA0("baltic", 11);
+    s->AddConst_40ECA0("black-forest", 12);
+    s->AddConst_40ECA0("coastal", 13);
+    s->AddConst_40ECA0("continental", 14);
+    s->AddConst_40ECA0("crater-lake", 15);
+    s->AddConst_40ECA0("fortress", 16);
+    s->AddConst_40ECA0("gold-rush", 17);
+    s->AddConst_40ECA0("highland", 18);
+    s->AddConst_40ECA0("islands", 19);
+    s->AddConst_40ECA0("mediterranean", 20);
+    s->AddConst_40ECA0("migration", 21);
+    s->AddConst_40ECA0("rivers", 22);
+    s->AddConst_40ECA0("team-islands", 23);
+    s->AddConst_40ECA0("scenario-map", -1);
+    s->AddConst_40ECA0("low-resources", 1);
+    s->AddConst_40ECA0("medium-resources", 2);
+    s->AddConst_40ECA0("high-resources", 3);
+    s->AddConst_40ECA0("standard", 0);
+    s->AddConst_40ECA0("conquest", 1);
+    s->AddConst_40ECA0("time-limit", 2);
+    s->AddConst_40ECA0("score", 3);
+    s->AddConst_40ECA0("custom", 4);
+    s->AddConst_40ECA0("ability-to-dodge-missiles", 0);
+    s->AddConst_40ECA0("ability-to-maintain-distance", 1);
+    s->AddConst_40ECA0("sn-percent-civilian-explorers", 0);
+    s->AddConst_40ECA0("sn-percent-civilian-builders", 1);
+    s->AddConst_40ECA0("sn-percent-civilian-gatherers", 2);
+    s->AddConst_40ECA0("sn-cap-civilian-explorers", 3);
+    s->AddConst_40ECA0("sn-cap-civilian-builders", 4);
+    s->AddConst_40ECA0("sn-cap-civilian-gatherers", 5);
+    s->AddConst_40ECA0("sn-minimum-attack-group-size", 16);
+    s->AddConst_40ECA0("sn-total-number-explorers", 18);
+    s->AddConst_40ECA0("sn-percent-enemy-sighted-response", 19);
+    s->AddConst_40ECA0("sn-enemy-sighted-response-distance", 20);
+    s->AddConst_40ECA0("sn-sentry-distance", 22);
+    s->AddConst_40ECA0("sn-relic-return-distance", 23);
+    s->AddConst_40ECA0("sn-minimum-defend-group-size", 25);
+    s->AddConst_40ECA0("sn-maximum-attack-group-size", 26);
+    s->AddConst_40ECA0("sn-maximum-defend-group-size", 28);
+    s->AddConst_40ECA0("sn-minimum-peace-like-level", 29);
+    s->AddConst_40ECA0("sn-percent-exploration-required", 32);
+    s->AddConst_40ECA0("sn-zero-priority-distance", 34);
+    s->AddConst_40ECA0("sn-minimum-civilian-explorers", 35);
+    s->AddConst_40ECA0("sn-number-attack-groups", 36);
+    s->AddConst_40ECA0("sn-number-defend-groups", 38);
+    s->AddConst_40ECA0("sn-attack-group-gather-spacing", 41);
+    s->AddConst_40ECA0("sn-number-explore-groups", 42);
+    s->AddConst_40ECA0("sn-minimum-explore-group-size", 43);
+    s->AddConst_40ECA0("sn-maximum-explore-group-size", 44);
+    s->AddConst_40ECA0("sn-gold-defend-priority", 50);
+    s->AddConst_40ECA0("sn-stone-defend-priority", 51);
+    s->AddConst_40ECA0("sn-forage-defend-priority", 52);
+    s->AddConst_40ECA0("sn-relic-defend-priority", 55);
+    s->AddConst_40ECA0("sn-town-defend-priority", 56);
+    s->AddConst_40ECA0("sn-defense-distance", 57);
+    s->AddConst_40ECA0("sn-number-boat-attack-groups", 58);
+    s->AddConst_40ECA0("sn-minimum-boat-attack-group-size", 59);
+    s->AddConst_40ECA0("sn-maximum-boat-attack-group-size", 60);
+    s->AddConst_40ECA0("sn-number-boat-explore-groups", 61);
+    s->AddConst_40ECA0("sn-minimum-boat-explore-group-size", 62);
+    s->AddConst_40ECA0("sn-maximum-boat-explore-group-size", 63);
+    s->AddConst_40ECA0("sn-number-boat-defend-groups", 67);
+    s->AddConst_40ECA0("sn-minimum-boat-defend-group-size", 68);
+    s->AddConst_40ECA0("sn-maximum-boat-defend-group-size", 69);
+    s->AddConst_40ECA0("sn-dock-defend-priority", 70);
+    s->AddConst_40ECA0("sn-sentry-distance-variation", 72);
+    s->AddConst_40ECA0("sn-minimum-town-size", 73);
+    s->AddConst_40ECA0("sn-maximum-town-size", 74);
+    s->AddConst_40ECA0("sn-group-commander-selection-method", 75);
+    s->AddConst_40ECA0("sn-consecutive-idle-unit-limit", 76);
+    s->AddConst_40ECA0("sn-target-evaluation-distance", 77);
+    s->AddConst_40ECA0("sn-target-evaluation-hitpoints", 78);
+    s->AddConst_40ECA0("sn-target-evaluation-damage-capability", 79);
+    s->AddConst_40ECA0("sn-target-evaluation-kills", 80);
+    s->AddConst_40ECA0("sn-target-evaluation-ally-proximity", 81);
+    s->AddConst_40ECA0("sn-target-evaluation-rof", 82);
+    s->AddConst_40ECA0("sn-target-evaluation-randomness", 83);
+    s->AddConst_40ECA0("sn-camp-max-distance", 86);
+    s->AddConst_40ECA0("sn-mill-max-distance", 87);
+    s->AddConst_40ECA0("sn-target-evaluation-attack-attempts", 89);
+    s->AddConst_40ECA0("sn-target-evaluation-range", 90);
+    s->AddConst_40ECA0("sn-defend-overlap-distance", 92);
+    s->AddConst_40ECA0("sn-scale-minimum-attack-group-size", 93);
+    s->AddConst_40ECA0("sn-scale-maximum-attack-group-size", 94);
+    s->AddConst_40ECA0("sn-attack-group-size-randomness", 98);
+    s->AddConst_40ECA0("sn-scaling-frequency", 99);
+    s->AddConst_40ECA0("sn-maximum-gaia-attack-response", 100);
+    s->AddConst_40ECA0("sn-build-frequency", 101);
+    s->AddConst_40ECA0("sn-attack-separation-time-randomness", 102);
+    s->AddConst_40ECA0("sn-attack-intelligence", 103);
+    s->AddConst_40ECA0("sn-initial-attack-delay", 104);
+    s->AddConst_40ECA0("sn-save-scenario-information", 105);
+    s->AddConst_40ECA0("sn-special-attack-type1", 106);
+    s->AddConst_40ECA0("sn-special-attack-influence1", 109);
+    s->AddConst_40ECA0("sn-minimum-water-body-size-for-dock", 112);
+    s->AddConst_40ECA0("sn-number-build-attempts-before-skip", 114);
+    s->AddConst_40ECA0("sn-max-skips-per-attempt", 115);
+    s->AddConst_40ECA0("sn-food-gatherer-percentage", 117);
+    s->AddConst_40ECA0("sn-gold-gatherer-percentage", 118);
+    s->AddConst_40ECA0("sn-stone-gatherer-percentage", 119);
+    s->AddConst_40ECA0("sn-wood-gatherer-percentage", 120);
+    s->AddConst_40ECA0("sn-target-evaluation-continent", 122);
+    s->AddConst_40ECA0("sn-target-evaluation-siege-weapon", 123);
+    s->AddConst_40ECA0("sn-group-leader-defense-distance", 131);
+    s->AddConst_40ECA0("sn-initial-attack-delay-type", 134);
+    s->AddConst_40ECA0("sn-blot-exploration-map", 135);
+    s->AddConst_40ECA0("sn-blot-size", 136);
+    s->AddConst_40ECA0("sn-intelligent-gathering", 142);
+    s->AddConst_40ECA0("sn-task-ungrouped-soldiers", 143);
+    s->AddConst_40ECA0("sn-target-evaluation-boat", 144);
+    s->AddConst_40ECA0("sn-number-enemy-objects-required", 145);
+    s->AddConst_40ECA0("sn-number-max-skip-cycles", 146);
+    s->AddConst_40ECA0("sn-retask-gather-amount", 148);
+    s->AddConst_40ECA0("sn-max-retask-gather-amount", 149);
+    s->AddConst_40ECA0("sn-max-build-plan-gatherer-percentage", 160);
+    s->AddConst_40ECA0("sn-food-dropsite-distance", 163);
+    s->AddConst_40ECA0("sn-wood-dropsite-distance", 164);
+    s->AddConst_40ECA0("sn-stone-dropsite-distance", 165);
+    s->AddConst_40ECA0("sn-gold-dropsite-distance", 166);
+    s->AddConst_40ECA0("sn-initial-exploration-required", 167);
+    s->AddConst_40ECA0("sn-random-placement-factor", 168);
+    s->AddConst_40ECA0("sn-required-forest-tiles", 169);
+    s->AddConst_40ECA0("sn-attack-diplomacy-impact", 178);
+    s->AddConst_40ECA0("sn-percent-half-exploration", 179);
+    s->AddConst_40ECA0("sn-target-evaluation-time-kill-ratio", 184);
+    s->AddConst_40ECA0("sn-target-evaluation-in-progress", 185);
+    s->AddConst_40ECA0("sn-attack-winning-player", 188);
+    s->AddConst_40ECA0("sn-coop-share-information", 194);
+    s->AddConst_40ECA0("sn-attack-winning-player-factor", 195);
+    s->AddConst_40ECA0("sn-coop-share-attacking", 196);
+    s->AddConst_40ECA0("sn-coop-share-attacking-interval", 197);
+    s->AddConst_40ECA0("sn-percentage-explore-exterminators", 200);
+    s->AddConst_40ECA0("sn-track-player-history", 201);
+    s->AddConst_40ECA0("sn-minimum-dropsite-buffer", 202);
+    s->AddConst_40ECA0("sn-use-by-type-max-gathering", 203);
+    s->AddConst_40ECA0("sn-minimum-boar-hunt-group-size", 204);
+    s->AddConst_40ECA0("sn-minimum-amount-for-trading", 216);
+    s->AddConst_40ECA0("sn-easiest-reaction-percentage", 218);
+    s->AddConst_40ECA0("sn-easier-reaction-percentage", 219);
+    s->AddConst_40ECA0("sn-hits-before-alliance-change", 221);
+    s->AddConst_40ECA0("sn-allow-civilian-defense", 225);
+    s->AddConst_40ECA0("sn-number-forward-builders", 226);
+    s->AddConst_40ECA0("sn-percent-attack-soldiers", 227);
+    s->AddConst_40ECA0("sn-percent-attack-boats", 228);
+    s->AddConst_40ECA0("sn-do-not-scale-for-difficulty-level", 229);
+    s->AddConst_40ECA0("sn-group-form-distance", 230);
+    s->AddConst_40ECA0("sn-ignore-attack-group-under-attack", 231);
+    s->AddConst_40ECA0("sn-gather-defense-units", 232);
+    s->AddConst_40ECA0("sn-maximum-wood-drop-distance", 233);
+    s->AddConst_40ECA0("sn-maximum-food-drop-distance", 234);
+    s->AddConst_40ECA0("sn-maximum-hunt-drop-distance", 235);
+    s->AddConst_40ECA0("sn-maximum-fish-boat-drop-distance", 236);
+    s->AddConst_40ECA0("sn-maximum-gold-drop-distance", 237);
+    s->AddConst_40ECA0("sn-maximum-stone-drop-distance", 238);
+    s->AddOp_40ECE0("true", 3, 0, (int)C_cluster_456360::Get_5532F0);
+    s->AddOp_40ECE0("false", 3, 0, (int)False_409A10);
+    if (g_ej_ver_741f9c >= 0.21f) {
+        s->AddOp_40ECE0("trace-fact", 1, 1, (int)C_cluster_456360::Get_5532F0);
+    }
+    if (g_ej_ver_741f9c >= 0.06f) {
+        s->AddOp_40ECE0("attack-soldier-count", 1, 2, (int)Fact_553300);
+        if (g_ej_ver_741f9c >= 0.06f) {
+            s->AddOp_40ECE0("attack-warboat-count", 1, 2, (int)Fact_553380);
+        }
+    }
+    s->AddOp_40ECE0("building-available", 1, 1, (int)Fact_553400);
+    s->AddOp_40ECE0("building-count", 1, 2, (int)Fact_553440);
+    s->AddOp_40ECE0("building-count-total", 1, 2, (int)Fact_5534C0);
+    s->AddOp_40ECE0("building-type-count", 1, 3, (int)Fact_553540);
+    s->AddOp_40ECE0("building-type-count-total", 1, 3, (int)Fact_553610);
+    s->AddOp_40ECE0("can-afford-building", 1, 1, (int)Fact_5536E0);
+    if (g_ej_ver_741f9c >= 0.24f) {
+        s->AddOp_40ECE0("can-afford-complete-wall", 1, 2, (int)Fact_553730);
+    }
+    s->AddOp_40ECE0("can-afford-research", 1, 1, (int)Fact_5537D0);
+    s->AddOp_40ECE0("can-afford-unit", 1, 1, (int)Fact_5537F0);
+    s->AddOp_40ECE0("can-build", 1, 1, (int)Fact_553840);
+    if (g_ej_ver_741f9c >= 0.1f) {
+        s->AddOp_40ECE0("can-build-gate", 1, 1, (int)Fact_5538E0);
+        if (g_ej_ver_741f9c >= 0.1f) {
+            s->AddOp_40ECE0("can-build-gate-with-escrow", 1, 1, (int)Fact_553960);
+        }
+    }
+    if (g_ej_ver_741f9c >= 0.11f) {
+        s->AddOp_40ECE0("can-build-wall", 1, 2, (int)Fact_5539E0);
+        if (g_ej_ver_741f9c >= 0.11f) {
+            s->AddOp_40ECE0("can-build-wall-with-escrow", 1, 2, (int)Fact_553A80);
+        }
+    }
+    s->AddOp_40ECE0("can-build-with-escrow", 1, 1, (int)Fact_553B20);
+    s->AddOp_40ECE0("can-buy-commodity", 1, 1, (int)Fact_553BC0);
+    s->AddOp_40ECE0("can-research", 1, 1, (int)Fact_553C00);
+    s->AddOp_40ECE0("can-research-with-escrow", 1, 1, (int)Fact_553C60);
+    s->AddOp_40ECE0("can-sell-commodity", 1, 1, (int)Fact_553CC0);
+    if (g_ej_ver_741f9c >= 0.04f) {
+        s->AddOp_40ECE0("can-spy", 1, 0, (int)Fact_553CF0);
+        if (g_ej_ver_741f9c >= 0.04f) {
+            s->AddOp_40ECE0("can-spy-with-escrow", 1, 0, (int)Fact_553D20);
+        }
+    }
+    s->AddOp_40ECE0("can-train", 1, 1, (int)Fact_553D50);
+    s->AddOp_40ECE0("can-train-with-escrow", 1, 1, (int)Fact_553DD0);
+    if (g_ej_ver_741f9c >= 0.17f) {
+        s->AddOp_40ECE0("cc-players-building-count", 1, 3, (int)Fact_553E50);
+        if (g_ej_ver_741f9c >= 0.17f) {
+            s->AddOp_40ECE0("cc-players-building-type-count", 1, 4, (int)Fact_553F20);
+            if (g_ej_ver_741f9c >= 0.17f) {
+                s->AddOp_40ECE0("cc-players-unit-count", 1, 3, (int)Fact_554040);
+                if (g_ej_ver_741f9c >= 0.17f) {
+                    s->AddOp_40ECE0("cc-players-unit-type-count", 1, 4, (int)Fact_554110);
+                }
+            }
+        }
+    }
+    s->AddOp_40ECE0("cheats-enabled", 3, 0, (int)Get_5542B0);
+    s->AddOp_40ECE0("civ-selected", 1, 1, (int)Check_5542C0);
+    s->AddOp_40ECE0("civilian-population", 1, 2, (int)Fact_5542E0);
+    s->AddOp_40ECE0("commodity-buying-price", 1, 3, (int)Fact_554370);
+    s->AddOp_40ECE0("commodity-selling-price", 1, 3, (int)Fact_554400);
+    s->AddOp_40ECE0("current-age", 1, 2, (int)Fact_554490);
+    s->AddOp_40ECE0("current-age-time", 1, 2, (int)Fact_554550);
+    s->AddOp_40ECE0("current-score", 1, 2, (int)Fact_554630);
+    if (g_ej_ver_741f9c >= 0.13f) {
+        s->AddOp_40ECE0("death-match-game", 1, 0, (int)Get_5546C0);
+    }
+    if (g_ej_ver_741f9c >= 0.09f) {
+        s->AddOp_40ECE0("defend-soldier-count", 1, 2, (int)Fact_5546D0);
+        if (g_ej_ver_741f9c >= 0.09f) {
+            s->AddOp_40ECE0("defend-warboat-count", 1, 2, (int)Fact_554770);
+        }
+    }
+    s->AddOp_40ECE0("difficulty", 1, 2, (int)Fact_554810);
+    s->AddOp_40ECE0("doctrine", 1, 1, (int)sub_5548B0);
+    s->AddOp_40ECE0("dropsite-min-distance", 1, 3, (int)Fact_5548D0);
+    if (g_ej_ver_741f9c >= 0.19f) {
+        s->AddOp_40ECE0("enemy-buildings-in-town", 1, 0, (int)Has_5549A0);
+    }
+    if (g_ej_ver_741f9c >= 0.25f) {
+        s->AddOp_40ECE0("enemy-captured-relics", 1, 0, (int)Fact_5549C0);
+    }
+    s->AddOp_40ECE0("escrow-amount", 1, 3, (int)Fact_554A20);
+    s->AddOp_40ECE0("event-detected", 1, 2, (int)Fact_554AB0);
+    s->AddOp_40ECE0("food-amount", 1, 2, (int)Fact_554AD0);
+    s->AddOp_40ECE0("game-time", 1, 2, (int)Fact_554B60);
+    if (g_ej_ver_741f9c >= 0.26f) {
+        s->AddOp_40ECE0("gate-count", 1, 3, (int)Fact_554BF0);
+    }
+    s->AddOp_40ECE0("goal", 1, 2, (int)Fact_554C80);
+    s->AddOp_40ECE0("gold-amount", 1, 2, (int)Fact_554CA0);
+    s->AddOp_40ECE0("housing-headroom", 1, 2, (int)Fact_554D30);
+    s->AddOp_40ECE0("idle-farm-count", 1, 2, (int)Fact_554DC0);
+    s->AddOp_40ECE0("map-size", 1, 1, (int)IsFirst_554E50);
+    s->AddOp_40ECE0("map-type", 1, 1, (int)IsSecond_554E70);
+    s->AddOp_40ECE0("military-population", 1, 2, (int)Fact_554E90);
+    s->AddOp_40ECE0("player-computer", 1, 1, (int)Fact_554F20);
+    s->AddOp_40ECE0("player-human", 1, 1, (int)Fact_554F70);
+    s->AddOp_40ECE0("player-in-game", 1, 1, (int)Fact_554FC0);
+    s->AddOp_40ECE0("player-number", 1, 1, (int)sub_555010);
+    s->AddOp_40ECE0("player-resigned", 1, 1, (int)Fact_555030);
+    s->AddOp_40ECE0("player-valid", 1, 1, (int)Fact_555080);
+    s->AddOp_40ECE0("players-achievements", 1, 4, (int)False_409A10);
+    s->AddOp_40ECE0("players-building-count", 1, 3, (int)Fact_5550D0);
+    s->AddOp_40ECE0("players-building-type-count", 1, 4, (int)Fact_5551A0);
+    s->AddOp_40ECE0("players-civ", 1, 2, (int)Fact_555340);
+    if (g_ej_ver_741f9c >= 0.04f) {
+        s->AddOp_40ECE0("players-civilian-population", 1, 3, (int)Fact_5553A0);
+    }
+    s->AddOp_40ECE0("players-current-age", 1, 3, (int)Fact_555470);
+    s->AddOp_40ECE0("players-current-age-time", 1, 3, (int)Fact_555570);
+    if (g_ej_ver_741f9c >= 0.04f) {
+        s->AddOp_40ECE0("players-military-population", 1, 3, (int)Fact_555690);
+    }
+    s->AddOp_40ECE0("players-population", 1, 3, (int)Fact_555760);
+    s->AddOp_40ECE0("players-score", 1, 3, (int)Fact_555830);
+    s->AddOp_40ECE0("players-stance", 1, 2, (int)Fact_555900);
+    s->AddOp_40ECE0("players-tribute", 1, 4, (int)Fact_555980);
+    s->AddOp_40ECE0("players-tribute-memory", 1, 4, (int)Fact_555AB0);
+    s->AddOp_40ECE0("players-unit-count", 1, 3, (int)Fact_555BE0);
+    s->AddOp_40ECE0("players-unit-type-count", 1, 4, (int)Fact_555CB0);
+    s->AddOp_40ECE0("population", 1, 2, (int)Fact_555F80);
+    s->AddOp_40ECE0("population-cap", 1, 2, (int)Fact_556010);
+    s->AddOp_40ECE0("population-headroom", 1, 2, (int)Fact_5560A0);
+    s->AddOp_40ECE0("random-number", 1, 2, (int)Fact_556130);
+    if (g_ej_ver_741f9c >= 0.13f) {
+        s->AddOp_40ECE0("regicide-game", 1, 0, (int)Get_5561B0);
+    }
+    s->AddOp_40ECE0("research-available", 1, 1, (int)Fact_5561C0);
+    if (g_ej_ver_741f9c >= 0.05f) {
+        s->AddOp_40ECE0("research-completed", 1, 1, (int)Fact_556200);
+    }
+    if (g_ej_ver_741f9c >= 0.14f) {
+        s->AddOp_40ECE0("resource-found", 1, 1, (int)Fact_556240);
+    }
+    if (g_ej_ver_741f9c >= 0.09f) {
+        s->AddOp_40ECE0("shared-goal", 1, 2, (int)sub_5562A0);
+    }
+    if (g_ej_ver_741f9c >= 0.15f) {
+        s->AddOp_40ECE0("sheep-and-forage-too-far", 1, 0, (int)Get_5562D0);
+    }
+    if (g_ej_ver_741f9c >= 0.06f) {
+        s->AddOp_40ECE0("soldier-count", 1, 2, (int)Fact_5562E0);
+    }
+    s->AddOp_40ECE0("stance-toward", 1, 2, (int)Fact_556360);
+    s->AddOp_40ECE0("starting-age", 1, 2, (int)Fact_5563C0);
+    s->AddOp_40ECE0("starting-resources", 1, 2, (int)Fact_556490);
+    s->AddOp_40ECE0("stone-amount", 1, 2, (int)Fact_556530);
+    s->AddOp_40ECE0("strategic-number", 1, 3, (int)Fact_5565C0);
+    if (g_ej_ver_741f9c >= 0.08f) {
+        s->AddOp_40ECE0("taunt-detected", 1, 2, (int)Fact_556650);
+    }
+    s->AddOp_40ECE0("timer-triggered", 1, 1, (int)Get_5566D0);
+    if (g_ej_ver_741f9c >= 0.16f) {
+        s->AddOp_40ECE0("town-under-attack", 1, 0, (int)Get_5566F0);
+    }
+    s->AddOp_40ECE0("unit-available", 1, 1, (int)Fact_556700);
+    s->AddOp_40ECE0("unit-count", 1, 2, (int)Fact_5567C0);
+    s->AddOp_40ECE0("unit-count-total", 1, 2, (int)Fact_556740);
+    s->AddOp_40ECE0("unit-type-count", 1, 3, (int)Fact_556840);
+    s->AddOp_40ECE0("unit-type-count-total", 1, 3, (int)Fact_5569A0);
+    s->AddOp_40ECE0("victory-condition", 1, 1, (int)Fact_556B00);
+    if (g_ej_ver_741f9c >= 0.23f) {
+        s->AddOp_40ECE0("wall-completed-percentage", 1, 3, (int)Fact_556B20);
+    }
+    if (g_ej_ver_741f9c >= 0.24f) {
+        s->AddOp_40ECE0("wall-invisible-percentage", 1, 3, (int)Fact_556BB0);
+    }
+    if (g_ej_ver_741f9c >= 0.06f) {
+        s->AddOp_40ECE0("warboat-count", 1, 2, (int)Fact_556C40);
+    }
+    s->AddOp_40ECE0("wood-amount", 1, 2, (int)Fact_556CC0);
+#endif
+}
+
 // 0x55A010 — register two default entries (0x559DE0) for gaia's type 83.
 // 0x55A060 — select the current AI player: cache its rule context (+0x104),
 // info object (+0x1658) and +0x40E4 block; reset the wildcard matches.

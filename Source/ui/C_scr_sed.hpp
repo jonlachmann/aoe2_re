@@ -175,17 +175,11 @@ public:
     C_vt622744* field_bbc;        // +0xBBC drop-down
     C_vt621F6C* field_bc0;        // +0xBC0 edit box
     C_pnl_btn* field_bc4[5];      // +0xBC4 toggle buttons
-    C_vt621F6C* field_bd8;        // +0xBD8 label
-    C_vt621F6C* field_bdc;        // +0xBDC label
-    C_vt621F6C* field_be0;        // +0xBE0 label
-    C_vt621F6C* field_be4;        // +0xBE4 label
-    C_vt621F6C* field_be8;        // +0xBE8 label
+    C_vt621F6C* field_bd8[5];     // +0xBD8 labels (laid out in a loop by 0x511830)
     C_vt621F6C* field_bec;        // +0xBEC label
     C_vt621F6C* field_bf0;        // +0xBF0 edit box
     int field_bf4;                // +0xBF4
-    C_vt621F6C* field_bf8;        // +0xBF8 label
-    C_vt621F6C* field_bfc;        // +0xBFC label
-    C_vt621F6C* field_c00;        // +0xC00 label
+    C_vt621F6C* field_bf8[3];     // +0xBF8 labels (laid out in a loop by 0x511830)
     C_vt621F6C* field_c04;        // +0xC04 label
     C_vt622744* field_c08[4];     // +0xC08 drop-downs
     C_vt621F6C* field_c18;        // +0xC18 label
@@ -351,7 +345,7 @@ public:
     int Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
     void M_51A2E0();              // 0x51A2E0 (not reconstructed)
     void M_519B40();              // 0x519B40
-    void M_511830();
+    void Layout_511830();         // 0x511830 lay out the controls
     int Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override
     // Tab/button handlers called by Notify_50A8A0 (bodies not reconstructed).
     void M_408650(int type);      // 0x408650 (empty, folded)

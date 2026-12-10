@@ -791,6 +791,706 @@ char* C_vt62C1E0::Name_5B5CB0(int i)
     return 0;
 }
 
+
+
+// 0x5B5D00 — slot +0x40 override (Notify_40): game event notifications for
+// the in-game screen. Per message: a beep (0x4222C0), a text built from the
+// string table into the chat/status box (0x4DCB10 / 0x4DF960), map pings
+// (0x5C3260), chat-log lines when +0xB48 is set (0x422A80 on 0x664524),
+// the +0x44 message slot for the plain ones, and the per-player +0x11C
+// notify / +0xA4 calls for diplomacy and wonder events.
+#ifndef MATCHED_NATIVE
+// local view kept: the player (ui/C_vt622368.hpp) and unit (app/C_vt61CE24.hpp)
+// headers keep raw guest vptrs or disagreeing field types; these slot calls
+// need small vtable views (same pattern as T5B2D00* / T5B9DF0* in this TU).
+#define V4_5B5D00(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+class T5B5D00Master {
+public:
+    char pad_00[0x10];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short class_16;               // +0x16
+};
+class T5B5D00Player;
+class T5B5D00Obj {
+public:
+    V4_5B5D00(a) V4_5B5D00(b) V4_5B5D00(c) V4_5B5D00(d) V4_5B5D00(e) V4_5B5D00(f) V4_5B5D00(g)
+    virtual void v70();
+    virtual void Remove_74();     // +0x74
+    int id_04;                    // +0x04
+    T5B5D00Master* master_08;     // +0x08
+    T5B5D00Player* owner_0c;      // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad_44[0x1f0 - 0x44];
+    int f1f0;                     // +0x1F0
+};
+class T5B5D00List {
+public:
+    char pad_00[4];
+    T5B5D00Obj** items_4;         // +0x04
+    int count_8;                  // +0x08
+};
+class T5B5D00Player {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14();
+    virtual int M_18(int player); // +0x18
+    virtual void v1c();
+    V4_5B5D00(h) V4_5B5D00(i) V4_5B5D00(j) V4_5B5D00(k) V4_5B5D00(l) V4_5B5D00(m) V4_5B5D00(n)
+    V4_5B5D00(o) virtual void va0();
+    virtual void M_A4(int kind, float x, float y, float z, int a5);   // +0xA4
+    virtual void va8(); virtual void vac();
+    V4_5B5D00(q) V4_5B5D00(r) V4_5B5D00(s) V4_5B5D00(t) V4_5B5D00(u) V4_5B5D00(v)
+    virtual void v110(); virtual void v114(); virtual void v118();
+    virtual void Notify_11C(int a, int b, int msg, int c, int d, int e);  // +0x11C
+    char pad_04[0x78 - 4];
+    T5B5D00List* list_78;         // +0x78
+    T5B5D00List* list_7c;         // +0x7C
+    char pad_80[0x98 - 0x80];
+    char* name_98;                // +0x98
+    int id_9c;                    // +0x9C
+    char pad_a0[0xa2 - 0xa0];
+    unsigned char state_a2;       // +0xA2
+    char pad_a3[0x154 - 0xa3];
+    unsigned char b154;           // +0x154
+    char M_4AD440(int id);
+};
+#undef V4_5B5D00
+class T5B5D00Map { public: void AddPing_5C3260(T5B5D00Obj* o, int notify); };
+class T5B5D00Scr {
+public:
+    char pad_00[0x1068];
+    T5B5D00Map* map_1068;         // +0x1068
+    void Sound_4DCB10(char* text, int a2);
+    void M_4DF6B0();
+    void M_4DF960(int a, char* text, unsigned char c, unsigned char d);
+    void M_4E0110();
+    void M_4E1850(int res);
+    void Set_4E8290(int a, unsigned char b);
+};
+class T5B5D00Set { public: int field_0; int count_4; };
+class T5B5D00Comm {
+public:
+    char pad_00[0x1610];
+    T5B5D00Set* field_1610;       // +0x1610
+    int M_42D470();
+    char* M_42DB70(int player);
+};
+class T5B5D00Log { public: void M_422A80(char* from, char* text, int a3, int a4); };
+extern int g_664524;
+extern int g_75fe04[9];
+extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
+extern unsigned char g_65e3c7;
+extern unsigned char g_772224;
+#define PL_5B5D00(i) (((T5B5D00Player**)field_41c->players_4c)[i])
+#define SCR_5B5D00 ((T5B5D00Scr*)field_149c)
+#define COMM_5B5D00 ((T5B5D00Comm*)g_664520)
+#define LOG_5B5D00 ((T5B5D00Log*)g_664524)
+MATCH_FUNC(0x5B5D00)
+void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
+{
+    char fmt[0x100];
+    char buf[0x100];
+    T5B5D00Player* p;
+    T5B5D00Player* cur;
+    T5B5D00Obj* o;
+    T5B5D00Map* m;
+    int i;
+
+    if (player == field_41c->curr_player_94 && field_149c != 0)
+        __asm nop
+    switch (msg) {
+    case 100:
+        if ((a3 == 0x65 || a3 == 0x66 || a3 == 0x67) && field_149c != 0) {
+            if (player != field_41c->curr_player_94)
+                M_4222C0(2, 0, 0);
+            sub_5FCE14(buf, slot08_41C900(a3 + 0xb77), PL_5B5D00(player)->name_98);
+            SCR_5B5D00->Sound_4DCB10(buf, 1);
+        }
+        if (player != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        if (a3 == 0x65 || a3 == 0x66 || a3 == 0x67)
+            M_4222C0(5, 0, 0);
+        else
+            M_4222C0(0x1b, 0, 0);
+        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 != 2) {
+            if (field_B48) {
+                sub_5FCE14(fmt, "%s", slot08_41C900(0x29125));
+                sub_5FCE14(buf, fmt, Title_5B5C70(a3));
+                LOG_5B5D00->M_422A80(0, buf, -1, 1);
+            }
+            o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+            if (o && SCR_5B5D00->map_1068)
+                SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        }
+        SCR_5B5D00->M_4DF6B0();
+        return;
+    case 102:
+    case 105:
+        if (player != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (o && o->master_08->class_16 != 0x32 && o->master_08->class_16 != 0x1b
+            && PL_5B5D00(field_41c->curr_player_94)->state_a2 != 2) {
+            if (msg == 0x69) {
+                if (field_B48) {
+                    if (o->master_08->id_10 == 0x165) {
+                        sub_5FCE14(fmt, "%s", slot08_41C900(0x2912a));
+                        LOG_5B5D00->M_422A80(0, fmt, -1, 1);
+                    } else if (o->master_08->id_10 == 0x116) {
+                        sub_5FCE14(fmt, "%s", slot08_41C900(0x2912b));
+                        LOG_5B5D00->M_422A80(0, fmt, -1, 1);
+                    } else {
+                        sub_5FCE14(fmt, "%s", slot08_41C900(0x29126));
+                        sub_5FCE14(buf, fmt, Name_5B5CB0(a3));
+                        LOG_5B5D00->M_422A80(0, buf, -1, 1);
+                    }
+                }
+            } else if (msg == 0x66 && field_B48) {
+                sub_5FCE14(fmt, "%s", slot08_41C900(0x29127));
+                sub_5FCE14(buf, fmt, Name_5B5CB0(a3));
+                LOG_5B5D00->M_422A80(0, buf, -1, 1);
+            }
+            if (SCR_5B5D00->map_1068)
+                SCR_5B5D00->map_1068->AddPing_5C3260(o, 0);
+        }
+        SCR_5B5D00->M_4DF6B0();
+        return;
+    case 138:
+        if (field_149c == 0)
+            break;
+        M_4222C0(0x2d, 0, 0);
+        LOG_5B5D00->M_422A80(0, slot08_41C900(0xc1a), -1, 1);
+        SCR_5B5D00->M_4DF6B0();
+        return;
+    case 136:
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (player == field_41c->curr_player_94 && field_149c != 0) {
+            M_4222C0(3, 0, 0);
+            slot_010(0x67, 0x6e, a3, (int)buf, 0x100);
+            SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
+            if (o && SCR_5B5D00->map_1068)
+                SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        }
+        PL_5B5D00(o->owner_0c->id_9c)->Notify_11C(o->owner_0c->id_9c, o->owner_0c->id_9c, msg, o->id_04, 0, 0);
+        return;
+    case 104:
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (player == field_41c->curr_player_94 && field_149c != 0) {
+            M_4222C0(3, 0, 0);
+            slot_010(0x67, 0x3e8, a3, (int)buf, 0x100);
+            SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
+            if (o && SCR_5B5D00->map_1068)
+                SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        }
+        PL_5B5D00(o->owner_0c->id_9c)->Notify_11C(o->owner_0c->id_9c, o->owner_0c->id_9c, msg, o->id_04, 0, 0);
+        return;
+    case 107:
+        slot_017(0xbca, player);
+        return;
+    case 1:
+        slot_017(0xbbf, player);
+        return;
+    case 3:
+        slot_017(0xbc3, player);
+        return;
+    case 2:
+        slot_017(0xbc0, player);
+        return;
+    case 4:
+        if (Get_422210(player) == field_41c->curr_player_94 || field_149c == 0 || g_75fe04[player])
+            break;
+        g_75fe04[player] = 1;
+        if (Get_422210(player) <= 0 || g_75fdf8[player])
+            break;
+        g_75fdf8[player] = 1;
+        M_4222C0(7, 0, 0);
+        slot09_41C920(0xbc4, fmt, 0x100);
+        sub_5FCE14(buf, fmt, PL_5B5D00(Get_422210(player))->name_98);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 5:
+        if (player == field_41c->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
+            break;
+        if (field_149c == 0 || player <= 0 || g_75fdf8[player])
+            break;
+        g_75fdf8[player] = 1;
+        M_4222C0(6, 0, 0);
+        if (a3)
+            slot09_41C920(0xbc4, fmt, 0x100);
+        else
+            slot09_41C920(0xbc5, fmt, 0x100);
+        buf[0] = 0;
+        if (a4) {
+            if (COMM_5B5D00->M_42DB70(a4))
+                sub_5FCE14(buf, fmt, COMM_5B5D00->M_42DB70(a4));
+        } else {
+            sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98);
+        }
+        if (buf[0] == 0)
+            break;
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 9:
+        if (player == field_41c->curr_player_94 && a4 == COMM_5B5D00->M_42D470())
+            break;
+        if (field_149c == 0 || a4 <= 0 || g_75fde0[a4])
+            break;
+        g_75fde0[a4] = 1;
+        M_4222C0(6, 0, 0);
+        slot09_41C920(0xbc5, fmt, 0x100);
+        buf[0] = 0;
+        if (!COMM_5B5D00->M_42DB70(a4))
+            break;
+        sub_5FCE14(buf, fmt, COMM_5B5D00->M_42DB70(a4));
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 6:
+        if (player == field_41c->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
+            break;
+        if (field_149c == 0)
+            break;
+        M_4222C0(6, 0, 0);
+        if (player <= 0 || g_75fdec[player])
+            break;
+        g_75fdec[player] = 1;
+        slot09_41C920(0xbc6, fmt, 0x100);
+        sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 7:
+        if (a3 != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        M_4222C0(4, 0, 0);
+        switch (a4) {
+        case 0:
+            slot09_41C920(0xbc8, fmt, 0x100);
+            break;
+        case 1:
+            slot09_41C920(0xbc7, fmt, 0x100);
+            break;
+        case 3:
+            slot09_41C920(0xbc1, fmt, 0x100);
+            break;
+        default:
+            slot09_41C920(0xbc9, fmt, 0x100);
+            break;
+        }
+        sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98, a5);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 8:
+        if (field_149c != 0)
+            SCR_5B5D00->M_4E0110();
+        if (a3 != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        switch (a4) {
+        case 0:
+            slot09_41C920(0xbd2, fmt, 0x100);
+            break;
+        case 1:
+            slot09_41C920(0xbd1, fmt, 0x100);
+            break;
+        case 3:
+            slot09_41C920(0xbd3, fmt, 0x100);
+            break;
+        }
+        sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98);
+        SCR_5B5D00->Sound_4DCB10(buf, 0);
+        return;
+    case 108:
+        if (field_149c == 0)
+            break;
+        M_4222C0(8, 0, 0);
+        if (player == field_41c->curr_player_94) {
+            slot09_41C920(0xbf2, buf, 0x100);
+            SCR_5B5D00->Sound_4DCB10(buf, 1);
+        } else {
+            p = PL_5B5D00(player);
+            slot09_41C920(0xbcb, fmt, 0x100);
+            sub_5FCE14(buf, fmt, p->name_98);
+            SCR_5B5D00->Sound_4DCB10(buf, 1);
+        }
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (!o)
+            break;
+        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 != 2 && SCR_5B5D00->map_1068)
+            SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        if (field_41c->field_200)
+            break;
+        for (i = 1; i < field_41c->player_count_48; i++)
+            PL_5B5D00(i)->Notify_11C(o->owner_0c->id_9c, i, 0x6c, o->id_04, 0, 0);
+        return;
+    case 109:
+        if (field_149c == 0)
+            break;
+        p = PL_5B5D00(player);
+        cur = PL_5B5D00(field_41c->curr_player_94);
+        M_4222C0(9, 0, 0);
+        if (p == cur) {
+            if (!field_41c->field_200) {
+                slot09_41C920(0xbcc, fmt, 0x100);
+                sub_5FCE14(buf, fmt, a3 / 10);
+            } else {
+                slot09_41C920(0xbee, buf, 0x100);
+            }
+        } else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c)) {
+            if (!field_41c->field_200) {
+                slot09_41C920(0xbcd, fmt, 0x100);
+                sub_5FCE14(buf, fmt, p->name_98, a3 / 10);
+            } else {
+                slot09_41C920(0xbef, fmt, 0x100);
+                sub_5FCE14(buf, fmt, p->name_98);
+            }
+        } else if (!field_41c->field_200) {
+            slot09_41C920(0xbce, fmt, 0x100);
+            sub_5FCE14(buf, fmt, p->name_98, a3 / 10);
+            SCR_5B5D00->Set_4E8290(p->id_9c, 1);
+        } else {
+            slot09_41C920(0xbef, fmt, 0x100);
+            sub_5FCE14(buf, fmt, p->name_98);
+        }
+        if (!field_41c->field_200)
+            for (i = 1; i < field_41c->player_count_48; i++)
+                PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x6d, 0, 0, 0);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        SCR_5B5D00->M_4E0110();
+        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+            break;
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (o && SCR_5B5D00->map_1068)
+            SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        return;
+    case 110:
+        if (field_149c == 0 || field_41c->field_200)
+            break;
+        M_4222C0(10, 0, 0);
+        p = PL_5B5D00(player);
+        cur = PL_5B5D00(field_41c->curr_player_94);
+        if (p == cur) {
+            slot09_41C920(0xbcf, buf, 0x100);
+        } else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c)) {
+            slot09_41C920(0xbd0, fmt, 0x100);
+            sub_5FCE14(buf, fmt, p->name_98);
+        } else {
+            slot09_41C920(0xbd0, fmt, 0x100);
+            sub_5FCE14(buf, fmt, p->name_98);
+        }
+        for (i = 1; i < field_41c->player_count_48; i++)
+            PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x6e, 0, 0, 0);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        SCR_5B5D00->M_4E0110();
+        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+            break;
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (o && SCR_5B5D00->map_1068)
+            SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        return;
+    case 141:
+    case 142:
+        if (field_149c == 0)
+            break;
+        p = PL_5B5D00(player);
+        cur = PL_5B5D00(field_41c->curr_player_94);
+        if (p == cur)
+            break;
+        if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
+            break;
+        M_4222C0(0xb, 0, 0);
+        sub_5FCE14(buf, slot09_41C920(0xc20, fmt, 0x100), a3 / 10);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 143:
+    case 144:
+        if (field_149c == 0)
+            break;
+        M_4222C0(0xb, 0, 0);
+        sub_5FCE14(buf, slot09_41C920(0xc24, fmt, 0x100), a3 / 10);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 114:
+        if (field_149c == 0)
+            break;
+        M_4222C0(0xb, 0, 0);
+        p = PL_5B5D00(player);
+        cur = PL_5B5D00(field_41c->curr_player_94);
+        if (!field_41c->field_200) {
+            if (p == cur)
+                sub_5FCE14(buf, slot09_41C920(0xbd4, fmt, 0x100), a3 / 10);
+            else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
+                sub_5FCE14(buf, slot09_41C920(0xbd4, fmt, 0x100), a3 / 10);
+            else
+                sub_5FCE14(buf, slot09_41C920(0xbd5, fmt, 0x100), a3 / 10);
+        } else {
+            sub_5FCE14(buf, slot09_41C920(0xbf0, fmt, 0x100));
+        }
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        SCR_5B5D00->M_4E0110();
+        for (i = 1; i < field_41c->player_count_48; i++)
+            PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x72, 0, 0, 0);
+        if (field_41c->field_200)
+            break;
+        {
+            for (int pl = 1; pl < field_41c->player_count_48; pl++) {
+                T5B5D00List* l = PL_5B5D00(pl)->list_78;
+                T5B5D00Obj** items = l->items_4;
+                int n = l->count_8;
+                for (int k = 0; k < n; k++) {
+                    if (items[k]->master_08->id_10 == 0x68 && items[k]->f1f0 > 0)
+                        for (int j = 1; j < field_41c->player_count_48; j++)
+                            PL_5B5D00(j)->M_A4(0xc9, items[k]->x_38, items[k]->y_3c, items[k]->z_40, 0);
+                }
+            }
+        }
+        return;
+    case 115:
+        if (field_149c == 0 || field_41c->field_200)
+            break;
+        M_4222C0(0xc, 0, 0);
+        p = PL_5B5D00(player);
+        slot09_41C920(0xbd6, buf, 0x100);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        SCR_5B5D00->M_4E0110();
+        for (i = 1; i < field_41c->player_count_48; i++)
+            PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x73, 0, 0, 0);
+        for (i = 1; i < field_41c->player_count_48; i++) {
+            T5B5D00List* l = PL_5B5D00(i)->list_78;
+            T5B5D00Obj** items = l->items_4;
+            int n = l->count_8;
+            int k;
+            for (k = 0; k < n; k++)
+                if (items[k]->master_08->id_10 == 0xc9)
+                    items[k]->Remove_74();
+            l = PL_5B5D00(i)->list_7c;
+            items = l->items_4;
+            for (k = l->count_8 - 1; k >= 0; k--)
+                if (items[k]->master_08->id_10 == 0xc9)
+                    items[k]->Remove_74();
+        }
+        return;
+    case 116:
+        if (field_149c == 0)
+            break;
+        M_4222C0(0xb, 0, 0);
+        p = PL_5B5D00(player);
+        cur = PL_5B5D00(field_41c->curr_player_94);
+        if (!field_41c->field_200) {
+            if (p == cur)
+                slot09_41C920(0xbd9, buf, 0x100);
+            else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
+                slot09_41C920(0xbd9, buf, 0x100);
+            else
+                slot09_41C920(0xbda, buf, 0x100);
+        } else {
+            slot09_41C920(0xbf1, buf, 0x100);
+        }
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        SCR_5B5D00->M_4E0110();
+        for (i = 1; i < field_41c->player_count_48; i++)
+            PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x74, 0, 0, 0);
+        return;
+    case 117:
+        if (field_149c == 0 || field_41c->field_200)
+            break;
+        M_4222C0(0xc, 0, 0);
+        slot09_41C920(0xbdb, buf, 0x100);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        SCR_5B5D00->M_4E0110();
+        return;
+    case 118:
+        slot_017(0xbe7, player);
+        return;
+    case 119:
+        if (player != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        M_4222C0(3, 0, 0);
+        switch (a3) {
+        default:
+            slot09_41C920(0xbe8, buf, 0x100);
+            break;
+        case 2:
+            slot09_41C920(0xc0e, buf, 0x100);
+            break;
+        case 1:
+            slot09_41C920(0xc0f, buf, 0x100);
+            break;
+        }
+        SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
+        return;
+    case 120:
+        slot_017(0xbe9, player);
+        return;
+    case 121:
+        slot_017(0xbea, player);
+        return;
+    case 122:
+        slot_017(0xbeb, player);
+        return;
+    case 123:
+        if (field_149c == 0 || player == field_41c->curr_player_94 || a3 != field_41c->curr_player_94)
+            break;
+        M_4222C0(0xe, 0, 0);
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (!o || PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+            break;
+        m = (T5B5D00Map*)slot_012();
+        if (!m)
+            break;
+        m->AddPing_5C3260(o, 1);
+        return;
+    case 137:
+        if (field_149c == 0 || a3 != field_41c->curr_player_94)
+            break;
+        M_4222C0(0xd, 0, 0);
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        if (!o || PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+            break;
+        m = (T5B5D00Map*)slot_012();
+        if (!m)
+            break;
+        m->AddPing_5C3260(o, 1);
+        return;
+    case 139:
+        if (field_149c == 0)
+            break;
+        if (!PL_5B5D00(player)->M_18(field_41c->curr_player_94))
+            break;
+        M_4222C0(0x30, 0, 0);
+        SCR_5B5D00->Sound_4DCB10(slot08_41C900(0xc1b), 1);
+        return;
+    case 145:
+        if (field_149c == 0)
+            break;
+        if (!PL_5B5D00(player)->M_18(field_41c->curr_player_94))
+            break;
+        M_4222C0(0x30, 0, 0);
+        SCR_5B5D00->Sound_4DCB10(slot08_41C900(0x2912e), 1);
+        return;
+    case 130:
+    case 131:
+        if (field_149c == 0)
+            break;
+        p = PL_5B5D00(player);
+        cur = PL_5B5D00(field_41c->curr_player_94);
+        if (p == cur)
+            break;
+        if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
+            break;
+        M_4222C0(0xb, 0, 0);
+        sub_5FCE14(buf, slot08_41C900(0xc21), p->name_98, a3 / 10);
+        SCR_5B5D00->Sound_4DCB10(buf, 1);
+        return;
+    case 133:
+        slot_017(0xc11, player);
+        return;
+    case 134:
+        slot_017(0xc12, player);
+        return;
+    case 132:
+        slot_017(0xc10, player);
+        return;
+    case 124:
+    case 125: {
+        int k;
+        int id;
+        unsigned char c;
+        if (player != field_41c->curr_player_94)
+            break;
+        switch (a3) {
+        case 4: k = 0; id = 0xc03; break;
+        case 32: k = 1; id = 0xc04; break;
+        case 0: k = 2; id = 0xc05; break;
+        case 1: k = 3; id = 0xc06; break;
+        case 2: k = 4; id = 0xc07; break;
+        case 3: k = 5; id = 0xc08; break;
+        case 56: k = 6; id = 0xc09; break;
+        default: return;
+        }
+        if (msg == 0x7c) {
+            c = ((unsigned char*)this)[0x1c68 + k];
+            if (!c) {
+                if (k == 0 || k == 1)
+                    M_4222C0(0x24, 0, 0);
+                else
+                    M_4222C0(0x12, 0, 0);
+                if (field_149c != 0) {
+                    slot09_41C920(id, buf, 0x100);
+                    SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
+                    if (g_75fc5c)
+                        g_75fc5c->M_5A72E0(k, 1);
+                }
+            }
+            ((unsigned char*)this)[0x1c68 + k]++;
+            ((int*)((char*)this + 0x1c70))[k] = timeGetTime();
+        } else {
+            c = ((unsigned char*)this)[0x1c68 + k];
+            if (c > 0) {
+                c--;
+                ((unsigned char*)this)[0x1c68 + k] = c;
+                if (c == 0 && g_75fc5c)
+                    g_75fc5c->M_5A72E0(k, 0);
+            }
+            ((int*)((char*)this + 0x1c70))[k] = timeGetTime();
+        }
+        return;
+    }
+    case 126:
+        if (player != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        M_4222C0(3, 0, 0);
+        slot_010(0x67, 1, 1, (int)buf, 0x100);
+        SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
+        return;
+    case 140:
+        if (player != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        M_4222C0(0x2e, 0, 0);
+        if (field_B48)
+            LOG_5B5D00->M_422A80(0, slot08_41C900(0x2912c), -1, 1);
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a3);
+        if (o && SCR_5B5D00->map_1068)
+            SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        return;
+    case 127:
+        if (player != field_41c->curr_player_94 || field_149c == 0)
+            break;
+        M_4222C0(0x19, 0, 0);
+        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+            break;
+        if (field_B48)
+            LOG_5B5D00->M_422A80(0, slot08_41C900(0x290a4), -1, 1);
+        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a3);
+        if (o && SCR_5B5D00->map_1068)
+            SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
+        return;
+    case 128:
+        if (field_149c == 0)
+            break;
+        if (player == 3) {
+            SCR_5B5D00->M_4E1850(1);
+            SCR_5B5D00->M_4E1850(0);
+            SCR_5B5D00->M_4E1850(2);
+            SCR_5B5D00->M_4E1850(0x38);
+        } else {
+            SCR_5B5D00->M_4E1850(player);
+        }
+        return;
+    case 129:
+        slot_017(0xbf7, player);
+        return;
+    case 135:
+        slot_017(0xc15, player);
+        return;
+    }
+}
+#undef PL_5B5D00
+#undef SCR_5B5D00
+#undef COMM_5B5D00
+#undef LOG_5B5D00
+#endif
 // 0x5BAB10 — apply a game-settings block (the caller passes it as an int) to
 // the game object through its setters: the leading scalars and name string,
 // the nine per-player byte/int/byte/byte rows, then the trailing option bytes.

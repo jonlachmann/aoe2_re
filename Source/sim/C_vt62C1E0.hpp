@@ -155,6 +155,7 @@ public:
     char* Title_5BC350();         // 0x5BC350 (takes no argument)
     char* Title_5B5C70(int i);    // 0x5B5C70
     char* Name_5B5CB0(int i);     // 0x5B5CB0
+    void Notify_5B5D00(int msg, int player, int a3, int a4, int a5); // 0x5B5D00 slot +0x40
     void M_5B5360();
     void M_5B55A0();              // 0x5B55A0
     void M_5BC7C0();

@@ -448,3 +448,18 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
 - `atoi(...) - 1` in a local, then `+ sel`, gives dec/add instead of lea (4EA870).
 - Trailing zero-store order can be brute-forced (120 perms found 4D3F90).
 - Ctor view class names must end in `_ADDR` (`Trig_5BEF80`), or match.py won't find them.
+
+## Lessons from batch 38 (big bodies)
+
+- Near a match, `match.py -v` marks every relocated line and trailing jump/index tables with `!` even when the
+  masked bytes agree. Count real misses instead: `match.read_coff` + `match.original`, then
+  `[o for o in range(size) if o not in mask and orig[o] != ours[o]]`.
+- Big switches transcribe ~1:1: cases in body-address order, plain `return` per case; VC6 rebuilds the
+  cross-jumps, duplicated epilogues and index table itself (5B5D00, 44 cases).
+- Long registration bodies can be generated from the asm (5575D0, 10 KB, first compile).
+- A `nop` after an empty `if` in the original is `__asm nop` (also forces the ebp frame).
+- Spilled loop locals land in dead param homes in an order set by the outer loop variable's scope:
+  block-scoped `{ for (int pl = ...) }` reproduced it, a function-scope `i` didn't.
+- A load common to both arms, hoisted between cmp and jcc, comes from writing it in both arms.
+- Inner loops over `list->items/count`: cache `items` and `n` in locals, re-read `items[k]` at each use.
+- Local declaration order can change register roles (511830; permute.py found it).

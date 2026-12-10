@@ -777,7 +777,7 @@ MATCH_FUNC(0x50A1C0)
 int C_scr_sed::Resize_50A1C0(int w, int h)
 {
     Resize_4A11F0(w, h);
-    M_511830();
+    Layout_511830();
     Resize_4A11F0(w, h);
     return 0;
 }
@@ -2994,26 +2994,26 @@ void C_scr_sed::Setup_50E2C0()
     if (!M_506450(field_914, &field_bc0, "", 0xfff, 7, 1, 1))
         return;
     ((S4A2100*)field_bc0)->SetE8_4A21B0(-1, -1);
-    if (!M_5063B0(field_914, &field_bd8, 0x2a36))
+    if (!M_5063B0(field_914, &field_bd8[0], 0x2a36))
         return;
-    if (!M_5063B0(field_914, &field_bdc, 0x2a37))
+    if (!M_5063B0(field_914, &field_bd8[1], 0x2a37))
         return;
-    if (!M_5063B0(field_914, &field_be0, 0x2a38))
+    if (!M_5063B0(field_914, &field_bd8[2], 0x2a38))
         return;
-    if (!M_5063B0(field_914, &field_be4, 0x2a39))
+    if (!M_5063B0(field_914, &field_bd8[3], 0x2a39))
         return;
-    if (!M_5063B0(field_914, &field_be8, 0x2a31))
+    if (!M_5063B0(field_914, &field_bd8[4], 0x2a31))
         return;
     for (i = 0; i < 5; i++)
         ((S4AF400*)field_bc4[i])->M_4AF400((int*)field_bc4, 5);
     tab[0] = field_bc0;
     tab[1] = field_bf0;
     slot54_4A1FF0(tab, 2);
-    if (!M_5063B0(field_914, &field_bf8, 0x2af9))
+    if (!M_5063B0(field_914, &field_bf8[0], 0x2af9))
         return;
-    if (!M_5063B0(field_914, &field_bfc, 0x2afa))
+    if (!M_5063B0(field_914, &field_bf8[1], 0x2afa))
         return;
-    if (!M_5063B0(field_914, &field_c00, 0x2afb))
+    if (!M_5063B0(field_914, &field_bf8[2], 0x2afb))
         return;
     if (!M_5063B0(field_914, &field_c04, 0x2afc))
         return;
@@ -3400,6 +3400,353 @@ void C_scr_sed::Setup_50E2C0()
 #endif
 }
 
+
+
+// 0x511830 — lay out the editor's controls (called from Resize_50A1C0):
+// the ten tab buttons, the per-tab control groups (+0x18 anchored layout,
+// +0x1C absolute rects) and, for tabs 4 / 10, the unit lists with their
+// scroll bars shown only when the list overflows.
+// WIP, 53 diff lines, size exact (7600): (1) tab 10: orig reloads +0xD54 into
+// ecx for its own +0x18 call and assigns below = +0xD54 after it; written that
+// way (below after the call) VC6 swaps below/half into ebx/edi everywhere
+// (73 lines), so below is assigned before the call (ours reuses edi as ecx).
+// (2) first x/y loop: orig x=edi, y=ebx, ptr=ebp; ours ptr=edi, x=ebx, y=ebp
+// (an index form gets the roles right but adds a per-row base pointer, +16 bytes).
+// Local declaration order matters here (permute.py found it).
+WIP_FUNC(0x511830)
+void C_scr_sed::Layout_511830()
+{
+#ifndef MATCHED_NATIVE
+    int i;
+    int y;
+    C_vt621F6C* below;
+    int x;
+    int h;
+    int lh;
+    int half;
+    int vis;
+
+    if (!field_908)
+        return;
+    for (i = 0; i < 5; i++)
+        field_918[i]->slot_06(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (int)field_918[i - 1], 0, 0, 0);
+    for (i = 5; i < 10; i++)
+        field_918[i]->slot_06(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (int)field_918[i - 1], (int)field_918[i - 5], 0, 0);
+    field_940->slot_06(9, 2, 5, 3, 3, 58, 58, 20, 40, 0, 0, 0, 0);
+    field_944->slot_06(10, 5, 5, 5, 5, 20, 20, 20, 20, 0, 0, 0, 0);
+    field_90c->slot_06(10, 0, 2, 0, 2, 230, 230, 135, 135, 0, 0, 0, 0);
+    field_914->slot_06(8, 2, 2, 2, 2, 0, 0, 150, 150, 0, 0, (int)field_90c, 0);
+    field_b14[0]->slot_06(8, 1, 1, 0, 1, 113, 113, 23, 23, 0, 0, 0, (int)field_b14[2]);
+    field_b14[1]->slot_06(8, 1, 1, 1, 2, 114, 114, 23, 23, (int)field_b14[0], 0, 0, (int)field_b14[2]);
+    field_b14[2]->slot_06(8, 1, 0, 0, 1, 113, 113, 23, 23, 0, (int)field_b14[0], 0, (int)field_914);
+    field_b14[3]->slot_06(8, 1, 0, 1, 2, 114, 114, 23, 23, (int)field_b14[2], (int)field_b14[0], 0, (int)field_914);
+    field_d88->slot_06(8, 1, 0, 1, 3, 225, 225, 22, 22, 0, 0, 0, (int)field_914);
+    field_d80->slot_06(8, 1, 0, 0, 1, 112, 112, 22, 22, 0, 0, 0, (int)field_d88);
+    field_d84->slot_06(8, 1, 0, 0, 1, 112, 112, 22, 22, (int)field_d80, 0, 0, (int)field_d88);
+    below = 0;
+    if (field_8d8 == 4) {
+        field_ad0->slot_06(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, (int)field_940, 0, (int)field_b14[0]);
+        below = field_ad0;
+        vis = ((S4BCE50*)below)->Get_4BCE50();
+        if (field_ad0->M_4BCE40() > vis) {
+            field_ad0->slot_06(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, (int)field_940, 0, (int)field_b14[0]);
+            field_ad4->slot_06(7, 1, 1, 1, 0, 20, 20, 0, 0, (int)field_ad0, (int)field_940, 0, (int)field_b14[0]);
+            below = field_ad4;
+        }
+    } else if (field_8d8 == 10) {
+        h = M_5C05A0() - 190;
+        below = field_d54;
+        field_d54->slot_06(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, (int)field_940, 0, 0);
+        lh = (h - 66) / 3;
+        field_d4c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)below, 0, 0);
+        half = field_d4c->M_5C05A0() / 2;
+        field_d64->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d4c, (int)field_d54, 0, (int)field_d68);
+        field_d68->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d4c, (int)field_d64, 0, (int)field_d5c);
+        if (field_d4c->M_4BCE40() > ((S4BCE50*)field_d4c)->Get_4BCE50()) {
+            field_d4c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)field_d54, 0, 0);
+            field_d50->slot_06(7, 1, 0, 1, 0, 20, 20, 100, lh, (int)field_d4c, (int)field_d54, 0, 0);
+            field_d64->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d50, (int)field_d54, 0, (int)field_d68);
+            field_d68->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d50, (int)field_d64, 0, (int)field_d5c);
+        }
+        field_d58->slot_06(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, (int)field_d4c, 0, 0);
+        field_d5c->slot_06(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)field_d58, (int)field_d4c, 0, 0);
+        field_d60->slot_06(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)field_d5c, (int)field_d4c, 0, 0);
+        field_d74->slot_06(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, (int)field_d58, 0, 0);
+        field_d6c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)field_d74, 0, (int)field_d80);
+        half = field_d6c->M_5C05A0() / 2;
+        field_d78->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d6c, (int)field_d74, 0, (int)field_d7c);
+        field_d7c->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d6c, (int)field_d78, 0, (int)field_d80);
+        if (field_d6c->M_4BCE40() > ((S4BCE50*)field_d6c)->Get_4BCE50()) {
+            field_d6c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)field_d74, 0, (int)field_d80);
+            field_d70->slot_06(7, 1, 0, 1, 1, 20, 20, 100, h, (int)field_d6c, (int)field_d74, 0, (int)field_d80);
+            field_d78->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d70, (int)field_d74, 0, (int)field_d7c);
+            field_d7c->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d70, (int)field_d78, 0, (int)field_d80);
+        }
+    }
+    field_908->slot_06(7, 1, 6, 0, 3, 0, 0, 0, 0, (int)below, (int)field_940, 0, (int)field_914);
+    field_908->slot_08(2);
+    field_910->slot_06(8, 4, 4, 4, 4, 0, 0, 50, 50, 0, 0, 0, 0);
+    field_960->slot_07(4, 4, 120, 22);
+    field_948[0]->slot_07(4, 22, 22, 22);
+    field_948[1]->slot_07(4, 44, 22, 22);
+    field_948[2]->slot_07(4, 66, 22, 22);
+    field_954->slot_07(26, 22, 150, 22);
+    field_958->slot_07(26, 44, 150, 22);
+    field_95c->slot_07(26, 66, 150, 22);
+    field_96c->slot_07(180, 4, 250, 22);
+    field_970->slot_07(180, 22, 250, 22);
+    field_974->slot_07(180, 48, 250, 22);
+    field_978->slot_07(180, 66, 250, 22);
+    field_964->slot_07(180, 48, 250, 22);
+    field_968->slot_07(180, 66, 250, 22);
+    field_97c->slot_07(26, 90, 150, 22);
+    field_980->slot_07(26, 112, 60, 22);
+    field_984->slot_07(26, 90, 150, 22);
+    field_988->slot_07(26, 112, 60, 22);
+    field_98c->slot_07(190, 96, 220, 38);
+    field_9c0->slot_07(2, 1, 115, 20);
+    field_9c4[0]->slot_07(2, 23, 25, 22);
+    field_9c4[1]->slot_07(2, 45, 25, 22);
+    field_9c4[2]->slot_07(2, 67, 25, 22);
+    field_9c4[3]->slot_07(2, 89, 25, 22);
+    field_9c4[4]->slot_07(2, 111, 25, 22);
+    field_9d8->slot_07(27, 23, 130, 22);
+    field_9dc->slot_07(27, 45, 130, 22);
+    field_9e0->slot_07(27, 67, 130, 22);
+    field_9e4->slot_07(27, 89, 130, 22);
+    field_9e8->slot_07(27, 111, 130, 22);
+    field_9f0->slot_07(158, 20, 200, 85);
+    field_9ec->slot_07(158, 1, 200, 18);
+    field_994->slot_07(360, 1, 110, 18);
+    field_998[0]->slot_07(363, 20, 25, 20);
+    field_998[1]->slot_07(363, 40, 25, 20);
+    field_998[2]->slot_07(363, 60, 25, 20);
+    field_998[3]->slot_07(363, 80, 25, 20);
+    field_998[4]->slot_07(363, 100, 25, 20);
+    field_9ac->slot_07(389, 20, 130, 20);
+    field_9b0->slot_07(389, 40, 130, 20);
+    field_9b4->slot_07(389, 60, 130, 20);
+    field_9b8->slot_07(389, 80, 130, 20);
+    field_9bc->slot_07(389, 100, 130, 20);
+    field_a0c->slot_07(158, 1, 400, 18);
+    ((C_pnl_txt*)field_a0c)->M_4BB9E0(0, 3);
+    field_9f8->slot_07(158, 20, 400, 20);
+    field_9fc->slot_07(158, 40, 200, 20);
+    field_a00->slot_07(358, 40, 200, 20);
+    field_a04->slot_07(158, 60, 200, 20);
+    field_a08->slot_07(358, 60, 200, 20);
+    field_a10->slot_07(158, 80, 400, 20);
+    field_a18->slot_07(370, 108, 200, 18);
+    field_a14->slot_07(370, 126, 150, 20);
+    field_a1c->slot_07(158, 108, 200, 18);
+    field_a20->slot_07(158, 126, 200, 20);
+    field_a28->slot_07(4, 2, 150, 20);
+    field_a24->slot_07(4, 30, 150, 20);
+    field_a2c->slot_07(4, 52, 150, 22);
+    field_a80->slot_07(4, 78, 170, 22);
+    field_a30->slot_07(4, 100, 170, 22);
+    C_vt621F6C** p = field_a54;
+    for (x = 200; x < 350; x += 75)
+        for (y = 22; y < 110; y += 44) {
+            p[-7]->slot_07(x, y - 20, 70, 20);
+            (*p)->slot_07(x, y, 70, 20);
+            p++;
+        }
+    field_a70->slot_07(400, 2, 100, 20);
+    field_a74->slot_07(400, 22, 125, 20);
+    field_a94->slot_07(400, 48, 150, 20);
+    field_a98->slot_07(400, 68, 125, 20);
+    i = 0;
+    for (y = 22; y < 110; y += 44) {
+        field_a78[i]->slot_07(640, y - 20, 150, 20);
+        field_a84[i]->slot_07(640, y, 150, 20);
+        i++;
+    }
+    field_a90->slot_07(400, 92, 200, 18);
+    field_a8c->slot_07(400, 110, 330, 22);
+    field_aa0->slot_07(200, 92, 150, 20);
+    field_a9c->slot_07(200, 110, 150, 20);
+    field_b40->slot_06(8, 3, 3, 3, 3, 150, 150, 105, 105, 0, 0, 0, 0);
+    field_aa4->slot_07(4, 4, 150, 22);
+    field_ae0->slot_07(160, 22, 230, 90);
+    field_adc->slot_07(160, 2, 230, 22);
+    field_ae4->slot_07(160, 117, 20, 20);
+    field_ae8->slot_07(180, 117, 210, 22);
+    field_af0[0]->slot_07(320, 14, 30, 30);
+    field_af0[1]->slot_07(351, 14, 30, 30);
+    field_af0[2]->slot_07(382, 14, 30, 30);
+    field_af0[3]->slot_07(320, 45, 30, 30);
+    field_af0[4]->slot_07(351, 45, 30, 30);
+    field_af0[5]->slot_07(382, 45, 30, 30);
+    field_af0[6]->slot_07(320, 76, 30, 30);
+    field_af0[7]->slot_07(351, 76, 30, 30);
+    field_af0[8]->slot_07(382, 76, 30, 30);
+    field_aa8[0]->slot_07(400, 4, 25, 25);
+    field_aa8[1]->slot_07(400, 29, 25, 25);
+    field_aa8[2]->slot_07(400, 54, 25, 25);
+    field_aa8[3]->slot_07(400, 79, 25, 25);
+    field_aa8[4]->slot_07(400, 104, 25, 25);
+    field_abc->slot_07(425, 4, 150, 22);
+    field_ac0->slot_07(425, 29, 150, 22);
+    field_ac4->slot_07(425, 54, 150, 22);
+    field_ac8->slot_07(425, 79, 150, 22);
+    field_acc->slot_07(425, 104, 150, 22);
+    field_b5c->slot_07(14, 0, 180, 18);
+    field_b9c[0]->slot_07(14, 18, 20, 18);
+    field_b9c[1]->slot_07(14, 38, 20, 18);
+    field_b9c[2]->slot_07(14, 58, 20, 18);
+    field_b9c[3]->slot_07(14, 78, 20, 18);
+    field_b9c[4]->slot_07(14, 98, 20, 18);
+    field_b88->slot_07(34, 18, 150, 18);
+    field_b8c->slot_07(34, 38, 150, 18);
+    field_b90->slot_07(34, 58, 150, 18);
+    field_b94->slot_07(34, 78, 150, 18);
+    field_b98->slot_07(34, 98, 150, 18);
+    field_bb0->slot_07(190, 18, 130, 18);
+    field_bb4->slot_07(190, 40, 130, 22);
+    field_bb8->slot_07(190, 18, 220, 18);
+    field_bbc->slot_07(190, 40, 220, 22);
+    field_b48->slot_07(190, 18, 20, 18);
+    field_b4c->slot_07(190, 38, 20, 18);
+    field_b50->slot_07(190, 58, 20, 18);
+    field_b70->slot_07(210, 18, 150, 18);
+    field_b74->slot_07(210, 38, 150, 18);
+    field_b7c->slot_07(210, 58, 150, 18);
+    field_b60->slot_07(370, 0, 120, 18);
+    field_b80->slot_07(370, 38, 50, 18);
+    field_b84->slot_07(370, 58, 50, 18);
+    field_b54[0]->slot_07(430, 18, 20, 18);
+    field_b54[1]->slot_07(430, 38, 20, 18);
+    field_b68->slot_07(450, 18, 120, 18);
+    field_b6c->slot_07(450, 38, 120, 18);
+    i = 0;
+    for (y = 8; y < 118; y += 22) {
+        field_bc4[i]->slot_07(4, y, 30, 22);
+        field_bd8[i]->slot_07(36, y, 200, 22);
+        i++;
+    }
+    field_bc0->slot_06(7, 240, 24, 40, 4, 0, 0, 0, 0, 0, 0, 0, 0);
+    field_bec->slot_07(330, 2, 150, 20);
+    field_bf0->slot_07(240, 2, 90, 20);
+    i = 0;
+    for (y = 22; y < 154; y += 44) {
+        field_bf8[i]->slot_07(4, y - 18, 220, 18);
+        field_c08[i]->slot_07(4, y, 220, 22);
+        i++;
+    }
+    field_c04->slot_07(250, 4, 220, 18);
+    field_c08[3]->slot_07(250, 22, 220, 22);
+    field_c20->slot_07(4, 2, 150, 20);
+    field_c1c->slot_07(4, 30, 20, 20);
+    field_c18->slot_07(24, 30, 150, 20);
+    field_c24->slot_07(4, 53, 150, 20);
+    field_c28->slot_07(4, 71, 150, 22);
+    field_c70->slot_07(4, 103, 150, 22);
+    field_c74->slot_07(4, 125, 150, 22);
+    field_c2c[0]->slot_07(260, 2, 20, 20);
+    field_c38[0]->slot_07(280, 2, 150, 20);
+    field_c2c[1]->slot_07(440, 2, 20, 20);
+    field_c38[1]->slot_07(460, 2, 150, 20);
+    field_c2c[2]->slot_07(610, 2, 20, 20);
+    field_c38[2]->slot_07(630, 2, 150, 20);
+    field_c48->slot_07(260, 30, 240, 20);
+    field_c4c->slot_07(550, 30, 240, 20);
+    ((C_vt621F6C*)field_c50)->slot_07(260, 50, 240, 98);
+    field_c58->slot_07(550, 50, 240, 98);
+    field_c68->slot_07(510, 50, 30, 20);
+    field_c6c->slot_07(510, 75, 30, 20);
+    field_c60->slot_07(510, 100, 30, 20);
+    field_c64->slot_07(510, 125, 30, 20);
+    field_cb8->slot_07(4, 4, 150, 22);
+    i = 0;
+    for (x = 300; x < 548; x += 31) {
+        field_c98[i]->slot_07(x, 28, 30, 22);
+        field_ccc[i][0]->slot_07(x, 52, 26, 18);
+        field_ccc[i][1]->slot_07(x, 72, 26, 18);
+        field_ccc[i][2]->slot_07(x, 92, 26, 18);
+        field_d2c[i]->slot_07(x, 112, 26, 18);
+        i++;
+    }
+    field_cbc->slot_07(2, 52, 175, 22);
+    field_cc0->slot_07(2, 72, 175, 22);
+    field_cc4->slot_07(2, 92, 175, 22);
+    field_cc8->slot_07(2, 112, 175, 22);
+    field_da4->slot_07(2, 4, 175, 22);
+    field_da8->slot_07(2, 26, 175, 22);
+    field_d9c->slot_07(2, 48, 175, 22);
+    field_da0->slot_07(2, 70, 175, 22);
+    field_dc8->slot_07(2, 92, 175, 22);
+    field_dc4->slot_07(2, 114, 175, 22);
+    field_d94->slot_07(180, 2, 200, 22);
+    field_d98->slot_07(180, 24, 200, 100);
+    field_dcc->slot_07(390, 4, 180, 22);
+    field_dd0[0]->slot_07(390, 26, 60, 22);
+    field_dd0[1]->slot_07(450, 26, 60, 22);
+    field_dac->slot_07(390, 48, 180, 22);
+    field_db0[0]->slot_07(390, 70, 60, 22);
+    field_db0[1]->slot_07(450, 70, 60, 22);
+    field_db8->slot_07(390, 92, 180, 22);
+    field_dbc[0]->slot_07(390, 114, 60, 22);
+    field_dbc[1]->slot_07(450, 114, 60, 22);
+    field_dd8->slot_07(4, 2, 200, 20);
+    field_ddc->slot_07(4, 22, 200, 20);
+    field_de0->slot_07(4, 2, 200, 20);
+    field_de4->slot_07(4, 22, 200, 20);
+    field_e60->slot_07(4, 60, 200, 20);
+    field_e64->slot_07(4, 80, 200, 20);
+    field_e68->slot_07(4, 80, 200, 20);
+    field_e9c->slot_07(4, 60, 200, 20);
+    field_ea0->slot_07(4, 80, 200, 20);
+    field_e48->slot_07(4, 60, 200, 20);
+    field_e4c->slot_07(4, 80, 200, 20);
+    field_e38->slot_07(4, 60, 200, 20);
+    field_e3c->slot_07(4, 80, 200, 20);
+    field_e8c->slot_07(4, 60, 200, 20);
+    field_e90->slot_07(4, 80, 200, 20);
+    field_e94->slot_07(4, 60, 200, 20);
+    field_e98->slot_07(4, 80, 200, 20);
+    field_e58->slot_07(4, 60, 200, 20);
+    field_e5c->slot_07(4, 80, 200, 20);
+    field_e50->slot_07(4, 60, 200, 20);
+    field_e54->slot_07(4, 80, 200, 20);
+    field_e6c->slot_07(4, 103, 150, 20);
+    field_e70->slot_07(4, 123, 90, 20);
+    field_e20->slot_07(4, 103, 200, 20);
+    field_e24->slot_07(4, 123, 200, 20);
+    field_de8->slot_07(230, 2, 150, 20);
+    field_dec->slot_07(230, 22, 90, 20);
+    field_d8c->slot_07(230, 2, 150, 20);
+    field_d90->slot_07(230, 22, 150, 20);
+    field_eac->slot_07(230, 2, 150, 20);
+    field_eb0->slot_07(230, 22, 150, 20);
+    field_e40->slot_07(230, 45, 150, 20);
+    field_e44->slot_07(230, 65, 150, 20);
+    field_e74->slot_07(230, 45, 150, 20);
+    field_e78->slot_07(230, 65, 330, 60);
+    field_e18->slot_07(230, 60, 150, 20);
+    field_e1c->slot_07(230, 80, 150, 20);
+    field_ea4->slot_07(230, 103, 150, 20);
+    field_ea8->slot_07(230, 123, 150, 20);
+    field_e00->slot_07(385, 2, 175, 20);
+    field_e04->slot_07(385, 22, 175, 20);
+    field_e08->slot_07(385, 2, 175, 20);
+    field_e0c->slot_07(385, 22, 175, 20);
+    field_e84->slot_07(385, 2, 150, 20);
+    field_e88->slot_07(385, 22, 150, 20);
+    field_e7c->slot_07(385, 2, 120, 20);
+    field_e80->slot_07(385, 22, 120, 20);
+    field_e10->slot_07(385, 49, 175, 20);
+    field_e14->slot_07(385, 69, 175, 20);
+    field_df0->slot_07(385, 49, 175, 20);
+    field_df4->slot_07(385, 69, 175, 20);
+    field_df8->slot_07(385, 96, 175, 20);
+    field_dfc->slot_07(385, 116, 175, 20);
+    field_e28->slot_07(385, 96, 150, 20);
+    field_e2c->slot_07(385, 116, 90, 20);
+    field_e30->slot_07(510, 2, 90, 20);
+    field_e34->slot_07(510, 22, 40, 20);
+#endif
+}
 // 0x5135E0 — fill a drop-down with the files matching dir*ext (optionally
 // prefixed by the "none" rows 0x2775/0x277B); keepExt==1 keeps the extension.
 MATCH_FUNC(0x5135E0)

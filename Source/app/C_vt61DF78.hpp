@@ -70,7 +70,7 @@ public:
     virtual void slot_014();
     virtual void slot_015();
     virtual void Notify_40(int msg, int player, int a, int b, int c);  // +0x40
-    virtual void slot_017();
+    virtual void slot_017(int id, int player);  // +0x44 message for a player (0x5B7B60 in the game object)
     virtual void slot_018();
     virtual void slot_019();
     virtual void slot_020();

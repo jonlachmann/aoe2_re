@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6009 |
-| wip | 431 |
+| matched | 6011 |
+| wip | 432 |
 | verified | 0 |
-| lifted | 1085 |
+| lifted | 1082 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -239,7 +239,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62BD70` | `C_tpnl_per` | 61 | 1 | tpnl_per | 60 | 2 |
 | `0x62BEF0` | `C_tpnl_tim` | 61 | 1 | tpnl_tim | 59 | 3 |
 | `0x62C064` | `C_vt62C064` | 62 | 1 | — | 59 | 4 |
-| `0x62C1E0` | `C_vt62C1E0` | 87 | 73 | basegame | 155 | 5 |
+| `0x62C1E0` | `C_vt62C1E0` | 87 | 73 | basegame | 156 | 4 |
 | `0x62C470` | `C_vt62C470` | 3 | 1 | — | 4 | 0 |
 | `0x62C47C` | `C_vt62C47C` | 4 | 1 | — | 5 | 0 |
 | `0x62C5A4` | `C_vt62C5A4` | 4 | 0 | — | 3 | 1 |
@@ -602,7 +602,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | game | 425 | 395 | 19 | 11 |
 | gfx | 381 | 314 | 22 | 45 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1212 | 1036 | 84 | 92 |
+| sim | 1212 | 1037 | 84 | 91 |
 | ui | 1161 | 989 | 89 | 83 |
 | xaudio | 138 | 114 | 14 | 10 |
 
