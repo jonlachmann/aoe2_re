@@ -197,6 +197,8 @@ public:
     unsigned char fA1;     // +A1 busy flag
     char pad_a2[0xa8 - 0xa2];
     Res531120* res_a8;     // +A8
+    char pad_ac[0x1674 - 0xac];
+    class S538660* f1674;  // +0x1674 AI site tracker (0x52F8A0)
 };
 
 class Act531120 {
@@ -1413,6 +1415,97 @@ int C_vt627428::Vt_52F700(short* a, short* b, short* c, char* d, int e)
         return 1;
     }
     return M_537B60(a, b, c, 0, 0);
+}
+
+// 0x52F8A0 — take damage (slot +0x78): forwarded to the +0x1C4 object when
+// a6 is set; otherwise the C_vt61E328 base applies it (at least 1 hp), and a
+// kill credits the attacking player a4 and this owner: kill/loss counters by
+// target class and civ, plus the target's resource value. Then the hp is
+// mirrored into the four attached objects.
+#include "game/C_vt61E328.hpp"
+#include "sim/S538660.hpp"
+class Vt52F8A0Fwd {
+public:
+    VS10_627428(a) VS10_627428(b) VS10_627428(c)
+    virtual void Damage_78(int a1, int a2, float a3, Owner531120* a4, C_vt61E328* a5, int a6);  // +0x78
+};
+#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
+MATCH_FUNC(0x52F8A0)
+void C_vt627428::Damage_52F8A0(int a1, int a2, float a3, Owner531120* a4, C_vt61E328* a5, int a6)
+{
+    float old = hp_30;
+    if (field_249)
+        M_532C60(0);
+    if (a6 && field_1c4) {
+        ((Vt52F8A0Fwd*)field_1c4)->Damage_78(a1, a2, a3, a4, a5, 1);
+        return;
+    }
+    if (hp_30 <= g_61C584)
+        return;
+    ((C_vt61E328*)this)->Damage_4355E0(a1, a2, a3, a4, a5, 1);
+    if (old - hp_30 < 1.0)
+        hp_30 = old - g_61c598;
+    int n = owner_0C->id_9c;
+    if (n > 0 && hp_30 < 1.0) {
+        if (((Master627428*)field_08)->f10 == 0x52)
+            a4->f1674->M_5397F0(7, (float)n, 0, 0);
+        if (((Master627428*)field_08)->f10 == 0x114)
+            a4->f1674->M_5397F0(5, (float)owner_0C->id_9c, 0, 0);
+        if (!field_1c4) {
+            short id = ((Master627428*)field_08)->f10;
+            if (id != 0x48 && id != 0x75 && id != 0x9b) {
+                float sum = g_61C584;
+                for (int i = 0; i < 3; i++) {
+                    if (((Master627428*)field_08)->cost[i].type >= 0 && ((Master627428*)field_08)->cost[i].flag == 1)
+                        sum += ((Master627428*)field_08)->cost[i].amount;
+                }
+                if (!IS_SET_52F8A0(id)) {
+                    a4->Vt_78(0x2b, 1.0f, 0);
+                    a4->Vt_78(0xaa, sum, 0);
+                    owner_0C->Vt_78(0x98, sum, 0);
+                    owner_0C->Vt_78(0x9b, 1.0f, 0);
+                } else {
+                    a4->Vt_78(0x14, 1.0f, 0);
+                    a4->Vt_78(0xaa, sum, 0);
+                    owner_0C->Vt_78(0x9a, 1.0f, 0);
+                    owner_0C->Vt_78(0x98, sum, 0);
+                }
+                switch (owner_0C->id_9c) {
+#define C1(k, a, b) case k: \
+                    if (!IS_SET_52F8A0(((Master627428*)field_08)->f10)) a4->Vt_78(a, 1.0f, 0); \
+                    else a4->Vt_78(b, 1.0f, 0); \
+                    break;
+                C1(1, 0x76, 0x45) C1(2, 0x77, 0x46) C1(3, 0x78, 0x47) C1(4, 0x79, 0x48)
+                C1(5, 0x7a, 0x49) C1(6, 0x7b, 0x4a) C1(7, 0x7c, 0x4b) C1(8, 0x7d, 0x4c)
+#undef C1
+                }
+                switch (a4->id_9c) {
+#define C2(k, a, b) case k: \
+                    if (!IS_SET_52F8A0(((Master627428*)field_08)->f10)) owner_0C->Vt_78(a, 1.0f, 0); \
+                    else owner_0C->Vt_78(b, 1.0f, 0); \
+                    break;
+                C2(1, 0x90, 0x88) C2(2, 0x91, 0x89) C2(3, 0x92, 0x8a) C2(4, 0x93, 0x8b)
+                C2(5, 0x94, 0x8c) C2(6, 0x95, 0x8d) C2(7, 0x96, 0x8e) C2(8, 0x97, 0x8f)
+#undef C2
+                }
+                a4->Vt_78(0xac, sum, 0);
+                owner_0C->Vt_78(0x99, sum, 0);
+                switch (owner_0C->id_9c) {
+#define C3(k, a, b) case k: \
+                    if (!IS_SET_52F8A0(((Master627428*)field_08)->f10)) a4->Vt_78(a, sum, 0); \
+                    else a4->Vt_78(b, sum, 0); \
+                    break;
+                C3(1, 0x7e, 0x6e) C3(2, 0x7f, 0x6f) C3(3, 0x80, 0x70) C3(4, 0x81, 0x71)
+                C3(5, 0x82, 0x72) C3(6, 0x83, 0x73) C3(7, 0x84, 0x74) C3(8, 0x85, 0x75)
+#undef C3
+                }
+            }
+        }
+    }
+    field_68 = 0x3c;
+    for (int i = 0; i < 4; i++)
+        if (table[i])
+            ((C_vt627428*)table[i])->hp_30 = hp_30;
 }
 
 // Map view for 0x531550 (tiles are 28 bytes, terrain id at +5).
@@ -2841,14 +2934,166 @@ float C_vt627428::Cost_531F60(float x, float y, float a3, float a4)
     return (d / (float)((T531F60World*)owner_0C->map_8c)->map_34->width_8 + 0.3f) * d * a3 * 2.0f / a4;
 }
 
-// 0x532C10 — (x, y) is free for type p (its +0x24 blocked test): copy it out.
+// T532C10Proto — object type view: blocked test (slot +0x24), radii +0x34/+0x38.
 class T532C10Proto {
 public:
     VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4)
     VS627428(a5) VS627428(a6) VS627428(a7) VS627428(a8)
     virtual char Blocked_24(void* owner, float x, float y, int a4, int a5, int a6,
                             int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
+    char pad_04[0x34 - 4];
+    float f34;                    // +0x34 radius x (0x532030)
+    float f38;                    // +0x38 radius y
 };
+
+// 0x532030 — find a free spot for type p next to this object: mark the four
+// corners of the ring (this footprint grown by p's) that touch a wall (class
+// 0x1B tile objects), then walk the free edges with 0x532B80 in steps of p's
+// size, preferring the side facing *ox/*oy (or the +0x200 rally point) on
+// the first pass; finally walk the tight ring (+0.5) tile by tile (0x532C10).
+// WIP: structure complete, full size minus folds (2784 vs 2893 B). Left: (1) corner setup:
+// the original keeps x_38, y_3c and (ry + py) on the x87 stack, (rx + px) in p's dead
+// home, and computes y0 and y1 separately; ours CSEs y0 == y1 and uses memory operands
+// (same in the +0.5 ring). (2) `rx * 0.25f + rx + x0` (orig fld rx; fmul .25; fadd rx;
+// fadd x0): SP5 folds a*0.25+a to a*1.25 for every spelling tried (literal, / 4.0f,
+// 0.25f * r, x0 + rx + rx*.25, an extern 0.25 global -> a*(g+1)); only the inline helper
+// with a local keeps the three ops, but adds x0 before rx. (3) register roles: orig p=edi,
+// ebx = 0 then ox, ebp = 1 then oy; ours p=ebp, edi = 0.
+#include "engine-late/C_vt62D238.hpp"
+static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
+WIP_FUNC(0x532030)
+char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
+{
+    int f0 = 0, f1 = 0, f2 = 0, f3 = 0;
+    int cnt;
+    Master627428* m = (Master627428*)field_08;
+    float rx = m->f34;
+    float ry = m->f38;
+    float px = p->f34 + p->f34 + 0.1f;
+    float py = p->f38 + p->f38 + 0.1f;
+    float x0, y0, x1, y1, x2, y2, x3, y3;
+    x0 = x_38 - (rx + px);
+    y0 = y_3c + (ry + py);
+    x1 = x2 = x_38 + (rx + px);
+    y1 = y_3c + (ry + py);
+    y2 = y3 = y_3c - (ry + py);
+    x3 = x_38 - (rx + px);
+#define W_532030 ((C_vt62D238*)owner_0C->map_8c)
+    if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x0, (int)(y0 - 1.0f), &cnt, 0) != -1
+        && W_532030->FindObj_5EA2C0(-1, 0x1b, (int)(x0 + 1.0f), (int)y0, &cnt, 0) != -1)
+        f0 = 1;
+    if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)(x1 - 1.0f), (int)y1, &cnt, 0) != -1
+        && W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x1, (int)(y1 - 1.0f), &cnt, 0) != -1)
+        f1 = 1;
+    if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x2, (int)(y2 + 1.0f), &cnt, 0) != -1
+        && W_532030->FindObj_5EA2C0(-1, 0x1b, (int)(x2 - 1.0f), (int)y2, &cnt, 0) != -1)
+        f2 = 1;
+    if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)(x3 + 1.0f), (int)y3, &cnt, 0) != -1
+        && W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x3, (int)(y3 + 1.0f), &cnt, 0) != -1)
+        f3 = 1;
+#undef W_532030
+    float tx = *ox;
+    float ty = *oy;
+    if (tx == -1.0f && field_1FC && field_20C != field_04) {
+        tx = f200;
+        ty = f204;
+    }
+    float s, e;
+    int i = 1;
+    float dx = (float)fabs(x_38 - tx);
+    float dy = (float)fabs(y_3c - ty);
+    do {
+        if (!f0) {
+            if (ty == -1.0f || i == 2 || (ty > y_3c && dy >= dx && (tx == -1.0f || tx < x_38))) {
+                e = x0 + Ext_532030(rx);
+                for (s = x0; s < e; s += px)
+                    if (M_532B80(p, s, y0, px, py, ox, oy))
+                        return 1;
+            }
+            if (tx == -1.0f || i == 2 || (tx < x_38 && dx > dy && (ty == -1.0f || ty > y_3c))) {
+                e = y0 - Ext_532030(ry);
+                for (s = y0; s > e; s -= py)
+                    if (M_532B80(p, x0, s, px, py, ox, oy))
+                        return 1;
+            }
+            if (!f1) {
+                if (ty == -1.0f || i == 2 || (ty > y_3c && dy >= dx)) {
+                    e = rx * 2 + px * 2 + x0;
+                    for (s = x0 + Ext_532030(rx); s < e; s += px)
+                        if (M_532B80(p, s, y0, px, py, ox, oy))
+                            return 1;
+                }
+            }
+            if (!f3) {
+                if (tx == -1.0f || i == 2 || (tx < x_38 && dx > dy)) {
+                    e = y0 - (ry * 2 + py * 2);
+                    for (s = y0 - Ext_532030(ry); s > e; s -= py)
+                        if (M_532B80(p, x0, s, px, py, ox, oy))
+                            return 1;
+                }
+            }
+        }
+        if (!f1 && (tx == -1.0f || i == 2 || (tx > x_38 && dx > dy))) {
+            if (ty == -1.0f || i == 2 || ty > y_3c) {
+                e = y1 - ry;
+                for (s = y1; s > e; s -= py)
+                    if (M_532B80(p, x1, s, px, py, ox, oy))
+                        return 1;
+            }
+            if (!f2) {
+                e = y1 - (ry * 2 + py * 2);
+                for (s = y1 - ry; s > e; s -= py)
+                    if (M_532B80(p, x1, s, px, py, ox, oy))
+                        return 1;
+            }
+        }
+        if (!f3 && (ty == -1.0f || i == 2 || (ty < y_3c && dy >= dx))) {
+            if (tx == -1.0f || i == 2 || tx < x_38) {
+                e = x3 + rx;
+                for (s = x3; s < e; s += px)
+                    if (M_532B80(p, s, y3, px, py, ox, oy))
+                        return 1;
+            }
+            if (!f2) {
+                e = rx * 2 + px * 2 + x3;
+                for (s = x3 + rx; s < e; s += px)
+                    if (M_532B80(p, s, y3, px, py, ox, oy))
+                        return 1;
+            }
+        }
+        if (!f2 && f1 && f3 && i == 2) {
+            e = x2 - rx;
+            for (s = x2; s > e; s -= px)
+                if (M_532B80(p, s, y2, px, py, ox, oy))
+                    return 1;
+            e = y2 + ry;
+            for (s = y2; s < e; s += py)
+                if (M_532B80(p, x2, s, px, py, ox, oy))
+                    return 1;
+        }
+    } while (tx != -1.0f && ++i <= 2);
+    x0 = x_38 - (rx + 0.5f);
+    y0 = y_3c + ry + 0.5f;
+    x1 = x2 = x_38 + rx + 0.5f;
+    y1 = y_3c + ry + 0.5f;
+    y2 = y3 = y_3c - (ry + 0.5f);
+    x3 = x_38 - (rx + 0.5f);
+    for (s = x0 + 1.0f; s < x1; s += 1.0f)
+        if (M_532C10(p, s, y0, ox, oy))
+            return 1;
+    for (s = y1 - 1.0f; s > y2; s -= 1.0f)
+        if (M_532C10(p, x1, s, ox, oy))
+            return 1;
+    for (s = x2 - 1.0f; s > x3; s -= 1.0f)
+        if (M_532C10(p, s, y2, ox, oy))
+            return 1;
+    for (s = y3 + 1.0f; s < y0; s += 1.0f)
+        if (M_532C10(p, x3, s, ox, oy))
+            return 1;
+    return 0;
+}
+
+// 0x532C10 — (x, y) is free for type p (its +0x24 blocked test): copy it out.
 MATCH_FUNC(0x532C10)
 char C_vt627428::M_532C10(T532C10Proto* p, float x, float y, float* ox, float* oy)
 {

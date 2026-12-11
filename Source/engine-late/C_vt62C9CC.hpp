@@ -69,6 +69,7 @@ public:
     void New29C_5C8B30(int a1);                          // new the 0x2C +0x29C object (0x592110)
     void Checksum_5C9B20(char* name);                    // xor the file's dwords into +0x08
     int SimQuery_5CD1A0(int a1);                         // sim +0x68 0x58E1A0(current player, a1)
+    void SendZoneScore_5CD6B0();                         // "send_zone_score_info"
     void GetRate_5CE1C0(unsigned char kind, float* out);
     void RateUp_5CE280(unsigned char kind);
     void RateDown_5CE3F0(unsigned char kind);
@@ -95,7 +96,10 @@ public:
     int TeamLeader_5CF750(short id);
     void AutoTeams_5CF810();
     char InitGaia_5C9790();                              // slot +0x64
+    char NewGame_5CA7E0(int a1, int a2);                 // slot +0xE8
     char Start_5CC840(int a1, int a2);                   // slot +0xEC
     void Load_5CEFB0(int fd, int a2, int ver);           // slot +0xAC
     void Save_5C92D0(int fd, int a2);                    // slot +0x70
+
+    int zone_sent_2a4;                                   // +0x2A4 zone score sent (0x5CD6B0)
 };

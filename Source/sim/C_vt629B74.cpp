@@ -166,7 +166,7 @@ void C_vt629B74::Refresh_56F470(int arg)
     this->sns_338.AddUnique_568000(0x30);
     this->sns_338.AddUnique_568000(0x31);
     for (int i = 0; i < this->sns_338.count; i++) {
-        SN629B74* sn = (SN629B74*)&this->sn_368;
+        C_vt629B70* sn = &this->sn_368;
         if (sn->Check_56CB60(this->ai_f0->player_5278, *this->sns_338.At_56F940(i)) == -2) {
             if (sn->Apply_56CBD0(this->ai_f0->player_5278, this->f0f4, *this->sns_338.At_56F940(i)) == 1)
                 this->set_348.AddUnique_568000(*this->sns_338.At_56F940(i));

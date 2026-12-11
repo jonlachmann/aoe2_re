@@ -14,6 +14,7 @@ public:
     int arr_2c[10];           // +0x2C
     int arr_54[51];           // +0x54
 
+    void M_422A80(char* from, char* text, int a3, int a4); // 0x422A80 add a log/chat line
     void M_422D00();          // 0x422D00
     void M_422D40(int v);     // 0x422D40
     void M_422D50(int i, int v);

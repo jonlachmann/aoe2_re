@@ -140,6 +140,316 @@ int C_vt62A0C0::Group_584FE0(int cls)
     return -1;
 }
 
+// 0x585060 — slot 53 (notify). 0x200 (transport types 0x7A/0xD8 on task
+// 0x265, player active): step away from the target, averaged with every
+// tracked id (slot +0x9C). 0x20F (random against the player's +0x16C4):
+// record the attacker and answer the attack by order / task. 0x1F9/0x1FA:
+// the task finished. 0x1FB/0x1FC/0x202: retry the 0x265 / 0x278 / 0x261 /
+// 0x25A / 0x25D task or drop it. The rest go to the base handler 0x417A40.
+// WIP: full size, layout identical; only scratch-register rotation left (vptr loads
+// eax<->edx): 0x278 branch V_3C (orig edx), the shared done block (V_54 orig eax,
+// V_1C orig edx) and the 0x261 V_BC (orig eax). Tried switch(task_30) (jump table),
+// duplicated drop/none tails (no merge), permute.py 5x48 (no gain).
+#ifndef MATCHED_NATIVE
+struct S585060Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
+struct T585060Type { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };
+class T585060Owner;
+struct T585060Obj {
+    char pad_00[4];
+    int id_4;                     // +0x04
+    T585060Type* type_8;          // +0x08
+    T585060Owner* owner_c;        // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c, z_40;       // +0x38
+    char pad_44[0x48 - 0x44];
+    unsigned char state_48;       // +0x48
+};
+class T585060World { public: T585060Obj* Find_5EA420(int id); };
+class T585060Owner {
+public:
+#define S585060(n) virtual void s##n();
+#define S585060x8(n) S585060(n##0) S585060(n##1) S585060(n##2) S585060(n##3) S585060(n##4) \
+    S585060(n##5) S585060(n##6) S585060(n##7)
+    S585060x8(a) S585060x8(b) S585060x8(c) S585060x8(d) S585060x8(e) S585060x8(f) S585060x8(g)
+    S585060x8(h) S585060(i0) S585060(i1) S585060(i2) S585060(i3) S585060(i4) S585060(i5)
+    S585060(i6)
+    virtual void Notify_11C(int a, int b, int type, int c, int d, int e);   // +0x11C
+    char pad_04[0x8c - 4];
+    T585060World* world_8c;       // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+    char pad_a0[0x16c4 - 0xa0];
+    unsigned char f16c4;          // +0x16C4
+    int F_48F970();
+};
+// local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
+// vptr; this body needs its +0x108..+0x1BC slots.
+class T585060Unit {
+public:
+    S585060x8(m) S585060x8(n) S585060x8(o) S585060x8(p) S585060x8(q) S585060x8(r) S585060x8(s)
+    S585060x8(t) S585060(u0) S585060(u1)
+    virtual void V_108(int f);    // +0x108
+    S585060(u3)
+    virtual float V_110();        // +0x110
+    S585060(u5) S585060(u6) S585060(u7) S585060(v0) S585060(v1)
+    virtual float V_128();        // +0x128
+    S585060(v7) S585060x8(w)
+    virtual char V_150();         // +0x150
+    S585060(y0) S585060(y1) S585060(y2) S585060(y3) S585060(y4) S585060(y5) S585060(y6)
+    virtual void Notify_170(int a, int b, int type, int c, int d, int e);   // +0x170
+    S585060x8(z) S585060x8(A) S585060(B0) S585060(B1)
+    virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
+#undef S585060x8
+#undef S585060
+    int id_4;                     // +0x04
+    T585060Type* type_8;          // +0x08
+    T585060Owner* owner_c;        // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c, z_40;       // +0x38
+    float Dist_52B460(T585060Obj* o);
+};
+extern "C" int __cdecl rand_5FCA45();
+#define U_585060 ((T585060Unit*)unit_04)
+WIP_FUNC(0x585060)
+int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
+{
+    switch (n->type_8) {
+    case 0x200: {
+        if (!U_585060->owner_c->F_48F970())
+            goto dflt;
+        short id = U_585060->type_8->id_10;
+        if (id != 0x7a && id != 0xd8)
+            goto dflt;
+        if (task_30 != 0x265)
+            break;
+        T585060Obj* o = U_585060->owner_c->world_8c->Find_5EA420(target_34);
+        if (!o || o->state_48 > 2)
+            goto dflt;
+        float r = U_585060->V_128();
+        float gap = r - U_585060->Dist_52B460(o);
+        if (gap < 1.0f)
+            goto dflt;
+        float dx = o->x_38 - U_585060->x_38;
+        float dy = o->y_3c - U_585060->y_3c;
+        V_10(U_585060->id_4, 0x2c9, target_34, -1, f3c, f40, f44, f48, 0, 1, f2c);
+        for (int i = 0; i < num_a0; i++) {
+            if (At(i) != target_34) {
+                T585060Obj* q = U_585060->owner_c->world_8c->Find_5EA420(At(i));
+                if (q) {
+                    dx += q->x_38 - U_585060->x_38;
+                    dy += q->y_3c - U_585060->y_3c;
+                }
+            }
+        }
+        float len = (float)sqrt(dy * dy + dx * dx);
+        float ax = -(dx / len * gap);
+        float nx = ax + U_585060->x_38;
+        float ay = -(dy / len * gap);
+        float ny = ay + U_585060->y_3c;
+        if (V_9C(nx, ny, U_585060->z_40, 0, 1) == 1)
+            return 3;
+        break;
+    }
+    case 0x20f:
+        if (U_585060->owner_c->f16c4 > rand_5FCA45() * 100 / 0x7fff)
+            goto ret2;
+    case 0x1f4: {
+        F_413580(n);
+        if (n->p2_10 <= 0) {
+            U_585060->owner_c->Notify_11C(U_585060->id_4, U_585060->id_4, 0x209, n->caller_0, 0, 0);
+            F_419700(t);
+            return 4;
+        }
+        T585060Obj* a = Lookup_419790(n->caller_0);
+        T585060Obj* b = Lookup_419790(target_34);
+        if (!a)
+            goto ret2;
+        if (U_585060->owner_c->F_48F970())
+            V_20(U_585060->x_38, U_585060->y_3c, 1);
+        U_585060->owner_c->Notify_11C(U_585060->id_4, U_585060->id_4, 0x201, n->caller_0, 0, 0);
+        if (U_585060->owner_c->F_48F970() == 1)
+            goto ret2;
+        if (!Contains(n->caller_0) && !U_585060->owner_c->F_48F970() && target_34 != n->caller_0)
+            F_417250(n->caller_0);
+        AddUnique(n->caller_0);
+        U_585060->V_108(1);
+        float w = U_585060->V_110();
+        int c = (unsigned char)U_585060->V_150();
+        if ((order_28 == 0x2c6 || order_28 == 0x2cd) && w > 0.0f)
+            break;
+        if (order_28 == 0x2bc)
+            break;
+        if (order_28 == 0x2c9 && c == 0xc && b && b->type_8->class_16 == 0xa
+            && !a->owner_c->id_9c)
+            break;
+        if (order_28 == 0x2ce)
+            break;
+        if (order_28 == 0x2c9 && c == 0xf)
+            break;
+        if (!a->owner_c->id_9c) {
+            if (order_28 != -1 && a->id_4 != target_34) {
+                V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, f48, 0, 0, f2c);
+                order_28 = 0x2bc;
+                f2c = 0x64;
+                V_58(n->caller_0, 1);
+                f168 = 1;
+                return 3;
+            }
+            V_58(n->caller_0, 1);
+            return 3;
+        }
+        if (task_30 != 0x262 || w == 0.0f) {
+            V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, f48, 0, 0, f2c);
+            slot_21(1);
+            V_E8(1);
+        }
+        return 3;
+    }
+    case 0x1f9:
+    case 0x1fa:
+        if (task_30 != n->p1_c)
+            goto ret2;
+        goto done;
+    case 0x1fb:
+    case 0x1fc:
+    case 0x202: {
+        int id, r;
+        if (task_30 == 0x258)
+            goto dflt;
+        if (task_30 == 0x265) {
+            id = f38;
+            if (id == -1) {
+                id = f5c;
+                if (id == -1) {
+                    id = n->p2_10;
+                    if (id == -1)
+                        goto done;
+                }
+            }
+            r = V_BC(id);
+            if (r != -1) {
+                if (r == 0)
+                    r = V_40(0, n->p3_14, 2, 0);
+                else
+                    r = V_40(r, n->p3_14, -1, 0);
+            } else if (id == 0x31)
+                r = V_3C(id, -1, -1, -1, 1, 0);
+            else
+                r = V_3C(id, -1, -1, -1, -1, 0);
+            if (r == -1)
+                goto none;
+            if (slot_24(r, 1) == 1)
+                return 3;
+            goto drop;
+        }
+        if (task_30 == 0x278) {
+            r = V_3C(0x3a, -1, 2, -1, -1, 0);
+            if (r == -1)
+                goto none;
+            if (V_E4(r, 1) == 1)
+                return 3;
+            goto drop;
+        }
+        if (task_30 == 0x261) {
+            id = f38;
+            if (id == -1) {
+                id = f5c;
+                if (id == -1) {
+                    id = n->p2_10;
+                    if (id == -1) {
+                    done:
+                        F_416D20();
+                        slot_21(1);
+                        V_1C(n);
+                    ret2:
+                        return 2;
+                    }
+                }
+            }
+            r = V_BC(id);
+            if (r != -1)
+                r = V_40(r, n->p3_14, -1, 0);
+            else if (n->p2_10 != 0x31)
+                r = V_3C(id, -1, -1, -1, -1, 0);
+            else
+                r = V_3C(id, -1, -1, 0x32, 1, 0);
+            if (r != -1) {
+                if (V_64(r, 1) == 1)
+                    return 3;
+            drop:
+                F_416D20();
+                slot_21(1);
+                V_1C(n);
+            } else {
+            none:
+                if (U_585060->owner_c->F_48F970() == 1) {
+                again:
+                    F_416D20();
+                    slot_21(1);
+                    V_1C(n);
+                }
+            }
+        tail:
+            if (n->type_8 == 0x202)
+                break;
+            if (task_30 == 0x278)
+                return 2;
+            goto final;
+        }
+        if (task_30 == 0x25a) {
+            int ids[5];
+            int d[5];
+            ids[0] = V_3C(3, 3, 0, -1, -1, &d[0]);
+            ids[1] = V_3C(0x1b, 3, 0, -1, -1, &d[1]);
+            ids[2] = V_3C(0x27, 3, 0, -1, -1, &d[2]);
+            ids[3] = V_3C(0x34, 3, 0, -1, -1, &d[3]);
+            ids[4] = V_3C(0x31, 3, 0, -1, -1, &d[4]);
+            int best = -1;
+            int bd = 9999;
+            for (int k = 0; k < 5; k++) {
+                if (ids[k] != -1 && d[k] < bd) {
+                    best = ids[k];
+                    bd = d[k];
+                }
+            }
+            if (best != -1 && U_585060->V_1BC(best, 0.1f, 0, -1, -1, 0) == 1) {
+                if (V_74(best, 1) == 1)
+                    return 3;
+            } else {
+                T585060Obj* o = Lookup_419790(target_34);
+                if (o && U_585060->Dist_52B460(o) > 4.0f)
+                    V_8C(f3c, f40, f44, 1.0f, 1, 0);
+            }
+            if (U_585060->owner_c->F_48F970())
+                U_585060->Notify_170(U_585060->id_4, U_585060->id_4, 0x1fa, 0x25a, 0, 0);
+            goto tail;
+        }
+        if (task_30 == 0x25d) {
+            int x, y;
+            if (V_44(&x, &y, 1) == 1) {
+                F_4156B0(x, y);
+                if (V_7C(x, y, 1))
+                    return 3;
+            }
+            goto again;
+        }
+        goto tail;
+    final:
+        F_416D20();
+        slot_21(1);
+        V_1C(n);
+        break;
+    }
+    default:
+        goto dflt;
+    }
+    return 2;
+dflt:
+    return Notify_417A40(n, t);
+}
+#undef U_585060
+#endif
+
 MATCH_FUNC(0x589AE0)
 int C_vt62A0C0::M_589AE0(int unused)
 {

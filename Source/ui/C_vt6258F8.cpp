@@ -607,6 +607,430 @@ void C_vt6258F8::Countdown_4F6BE0(int code)
         M_4F9520(code);
 }
 
+// 0x4F6C50 — slot +0xC4 (child notify) of the setup screen, shared with the
+// 0x6256F8 screen: the bottom buttons (ready, leave, busy, IP dialog, tech
+// tree), the per-player colour/team/type/civ controls, the chat edit box,
+// the option drop-downs and the dialogs it opened (by panel name).
+#include "ui/C_vt6256F8.hpp"
+#include "ui/C_pnl_edit.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#include "gfx/T464FD0.hpp"
+#include "app/C_vt61C62C.hpp"
+#include "ui/C_cluster_49F630.hpp"
+// local view kept: the tech tree screen class (ctor 0x44F1D0) is TU-local in gfx/C_TribeTechHelpScreen.cpp
+class T6258TechTree {
+public:
+    T6258TechTree(C_vt6258F8* parent, void* player, int civ);   // 0x44F1D0
+    virtual void Destroy_00(int flags);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x1d98 - 0xe0];
+};
+// local view kept: the scenario selection screen (ctor 0x51C320) has no header class
+class T6258ScnScreen { public: T6258ScnScreen(); char pad[0x854]; };
+// local view kept: the base slot 0 is declared without its flags argument
+class T6258Dialog { public: virtual void Destroy_00(int flags); };
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4F6C50)
+int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
+{
+    if (who) {
+        if (((S4A2060*)who)->Get_4A2060()
+            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "IPDialog")) {
+            g_66EA48.M_49F960("IPDialog");
+            slot87_4FAB10();
+            return 1;
+        }
+        if (who == field_ac8 && code == 1) {
+            if (g_6645c4->Get9AA_4217C0()) {
+                if (g_664520->M_42D490())
+                    ((T464FD0*)g_6645c4->field_1C)->M_465120();
+            } else {
+                C_cluster_520CE0* snd = g_6645c4->field_90;
+                void* mus = g_6645c4->field_80;
+                if (snd || mus) {
+                    int vol = -10000;
+                    if (mus)
+                        vol = ((S4A2060*)mus)->Get_4A2060();
+                    if (!field_7e4 && vol > -9000) {
+                        field_7e8 = who;
+                        field_7ec = 1;
+                        field_7f0 = id1;
+                        field_7f4 = id2;
+                        ((C_vt6256F8*)this)->M_4F6610();
+                        field_7e4 = 1;
+                        return 1;
+                    }
+                }
+                if (!g_6645c4->Get928_421760())
+                    ((T464FD0*)g_6645c4->field_1C)->M_465100();
+            }
+            field_7e4 = 0;
+            if (!slot90_4F8000(1) && g_664520->M_42D490())
+                ((C_pnl_btn*)field_ac8)->M_4AF980(0);
+            return 1;
+        }
+        if (who == field_adc && code == 1) {
+            if (!field_d9c && (g_664520->M_431750() || g_664520->M_431740())) {
+                slot92_4FE3B0(0);
+                field_d9c = 1;
+            }
+            if (((C_pnl_btn*)field_adc)->Get_4AF9F0()) {
+                if (g_664520->M_431740() || g_664520->M_431750()) {
+                    ((C_pnl_btn*)field_adc)->SetState_F4(0);
+                    M_4A5D40(GetString_4A2180(0x263b), 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+                if (g_664520->field_475c) {
+                    ((C_pnl_btn*)field_adc)->SetState_F4(0);
+                    M_4A5CE0(0x3341, 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+                if (field_db8 && !field_db4) {
+                    ((C_pnl_btn*)field_adc)->SetState_F4(0);
+                    M_4A5D40(GetString_4A2180(0x2f50), 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+                if (!((C_vt61C62C*)g_664520)->M_409A10() && !g_664520->Get26A4_432B50()) {
+                    sub_4378C0(g_669558, "$$$ SELECTED I'M READY");
+                    if (g_664520->M_42D490()) {
+                        M_4FED00();
+                        g_664520->M_42F3E0(1, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+                    } else {
+                        if ((unsigned char)g_6645c4->Get_421880(0) != g_64d4ac) {
+                            ((C_pnl_btn*)field_adc)->SetState_F4(0);
+                            M_4A5D40(GetString_4A2180(0x25e3), 0, 0x1c2, 0x64, 1);
+                            return 1;
+                        }
+                        int me = g_664520->M_42D470() - 1;
+                        sub_4378C0(g_669558, "$$$ SAVING MYCIV & MYTEAM");
+                        field_bac = field_9c0[me]->M_4B2A90();
+                        field_bb0 = field_9e0[me]->M_4B2A90();
+                        field_bb4 = field_960[me]->Get_4AFA00();
+                        field_bb8 = field_980[me]->Get_4AF9F0() + 1;
+                        if (g_6645c4->Get928_421760()) {
+                            char name[260];
+                            sub_5FCE14(name, "%s.scn", g_6645c4->Ptr9A9_4217A0());
+                            field_bbc = g_6645c4->M_4221E0(name);
+                        } else {
+                            field_bbc = 0;
+                        }
+                        g_664520->M_42F3E0(1, field_bac, field_bb0 + 1, g_6645c4->M_41F0C0(0) + 1,
+                                           field_bb4, field_bb8, field_bbc, g_64d4ac, 0, 0xe);
+                    }
+                    if (field_a00 && field_a00->field_6c)
+                        SetCurrChild_4A1DD0(field_a00);
+                    field_d34 = 1;
+                    slot87_4FAB10();
+                    slot92_4FE3B0(0);
+                } else {
+                    ((C_pnl_btn*)field_adc)->SetState_F4(0);
+                    if (((C_vt61C62C*)g_664520)->M_409A10())
+                        M_4A5D40(GetString_4A2180(0x25f4), 0, 0x1c2, 0x64, 1);
+                    else
+                        M_4A5D40(GetString_4A2180(0x25f5), 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+            } else {
+                sub_4378C0(g_669558, "$$$ SELECTED NOT READY");
+                int n = g_664520->M_42D490() ? 0 : g_6645c4->M_41F0C0(0) + 1;
+                g_664520->M_42F3E0(0, 0, 0, n, 0, 0, 0, 0, 2, 0xe);
+                if (field_a00 && field_a00->field_6c)
+                    SetCurrChild_4A1DD0(field_a00);
+                field_d34 = 0;
+                slot87_4FAB10();
+            }
+            M_4F6B70(1);
+            ((C_pnl_btn*)field_d2c)->M_4AF980(field_d34);
+            if (g_664520->M_42D490()) {
+                ((C_pnl_btn*)field_a10)->M_4AF980(field_d34);
+                ((C_pnl_btn*)field_ac8)->M_4AF980(field_d34 == 0);
+                g_6645c4->slot_019();
+                field_d88 = 0;
+            }
+            return 1;
+        }
+        if (who == field_ad8 && code == 1) {
+            BusyOn_4A61E0();
+            return 1;
+        }
+        if (who == field_ae0 && code == 1) {
+            if (g_6645c4->Get9AA_4217C0()) {
+                if (g_664520->M_42D490())
+                    ((T464FD0*)g_6645c4->field_1C)->M_465120();
+            } else if (!g_6645c4->Get928_421760()) {
+                ((T464FD0*)g_6645c4->field_1C)->M_465100();
+            }
+            if (g_6645c4->field_90 && g_6645c4->field_90->M_5217F0(field_b9c)) {
+                g_6645c4->field_90->M_521720(field_b9c);
+                g_6645c4->field_90->M_521470(field_b9c);
+            }
+            g_664520->M_42A990();
+            g_6645c4->M_41F5F0();
+            return 1;
+        }
+        if (who == field_ad4 && code == 1) {
+            if (g_6645c4->Get9AA_4217C0()) {
+                if (g_664520->M_42D490())
+                    ((T464FD0*)g_6645c4->field_1C)->M_465120();
+            } else if (!g_6645c4->Get928_421760()) {
+                ((T464FD0*)g_6645c4->field_1C)->M_465100();
+            }
+            if (g_6645c4->field_90 && g_6645c4->field_90->M_5217F0(field_b9c)) {
+                g_6645c4->field_90->M_521720(field_b9c);
+                g_6645c4->field_90->M_521470(field_b9c);
+            }
+            for (int i = 0; i < 8; i++)
+                g_6645c4->M_5BB080(i, 0);
+            g_664520->M_42A990();
+            M_4F9170(0);
+            return 1;
+        }
+        if (who == field_d28 && code == 1) {
+            M_4F8EE0();
+            return 1;
+        }
+        if (who == field_d30 && code == 1)
+            M_4FDEA0();
+        if (who == field_d2c && code == 1) {
+            g_6645c4->Hook_421E60();
+            if (!g_6645c4->field_41c)
+                g_6645c4->M_5B57F0();
+            int idx = g_6645c4->Get9AA_4217C0() ? g_664520->M_42D470() - 1 : 0;
+            int civ = field_9c0[idx]->M_4B2A90();
+            if (civ == 30)
+                civ = 1;
+            int c = civ > 0 ? civ : 1;
+            T6258TechTree* t = new T6258TechTree(this, 0, c);
+            if (t) {
+                if (!t->field_dc) {
+                    g_66EA48.M_49F770("One Button Tech Tree Screen", 0);
+                    return 1;
+                }
+                t->Destroy_00(1);
+            }
+            return 1;
+        }
+        if (code == 1 || code == 4) {
+            for (int i = 0; i < 8; i++) {
+                if (who == field_960[i]) {
+                    g_6645c4->Set_5BB000(i, field_960[i]->Get_4AFA00());
+                    if (g_6645c4->Get9AA_4217C0()) {
+                        if (g_664520->M_42D490())
+                            g_6645c4->slot_019();
+                        else
+                            field_bb4 = field_960[i]->Get_4AFA00();
+                    }
+                    T6258Msg msg;
+                    msg.cmd_1 = 0x35;
+                    msg.value_8 = field_960[i]->Get_4AFA00();
+                    g_664520->M_4332E0(&msg, -1);
+                    return 1;
+                }
+                if (who == field_980[i]) {
+                    g_6645c4->Set_421C30(i, field_980[i]->Get_4AF9F0() + 1);
+                    if (g_6645c4->Get9AA_4217C0()) {
+                        if (g_664520->M_42D490())
+                            g_6645c4->slot_019();
+                        else
+                            field_bb8 = field_980[i]->Get_4AF9F0() + 1;
+                    }
+                    T6258Msg msg;
+                    msg.cmd_1 = 0x36;
+                    msg.value_8 = field_980[i]->Get_4AF9F0() + 1;
+                    g_664520->M_4332E0(&msg, -1);
+                    return 1;
+                }
+            }
+        }
+        if (who == field_a00 && code == 0 && ((C_pnl_edit*)field_a00)->GetText_4B32E0()
+            && *((C_pnl_edit*)field_a00)->GetText_4B32E0()) {
+            if (*((C_pnl_edit*)field_a00)->GetText_4B32E0() == ';') {
+                for (int i = 0; i < 8; i++) {
+                    if (field_980[i]->Get_4AF9F0() + 1 == field_980[g_664520->M_42D470() - 1]->Get_4AF9F0() + 1)
+                        g_664524->M_422D50(i + 1, 1);
+                    else
+                        g_664524->M_422D50(i + 1, 0);
+                }
+                g_664520->M_42A630((int)((C_pnl_edit*)field_a00)->GetText_4B32E0());
+            } else {
+                g_664520->M_42A6A0(((C_pnl_edit*)field_a00)->GetText_4B32E0());
+            }
+            ((C_pnl_edit*)field_a00)->M_4B3160(g_662be0);
+            return 1;
+        }
+        if (who == field_aec && code == 0) {
+            slot92_4FE3B0(0);
+            if (field_aec->M_4B2A90() == 3) {
+                g_6645c4->Hook_421E60();
+                new T6258ScnScreen;
+                g_66EA48.M_49F770("Select Scenario Screen", 0);
+                return 1;
+            }
+            field_b94 = field_aec->M_4B2A90();
+            M_4FED00();
+            return 1;
+        }
+        if (who == field_b24 && code == 0) {
+            slot92_4FE3B0(0);
+            M_4FED00();
+            return 1;
+        }
+        if (who == field_b6c && code == 0) {
+            slot92_4FE3B0(0);
+            M_4FED00();
+            return 1;
+        }
+        if (who == field_ac0 && code == 0) {
+            g_6645c4->Set9B3_421B90(field_ac0->M_4B2A90());
+            M_4FB500();
+            return 1;
+        }
+        if (((S4A2060*)who)->Get_4A2060()
+            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Select Scenario Screen")) {
+            if (code == 1) {
+                field_a14->slot_63(g_6645c4->Ptr9A9_4217A0(), 0);
+                field_b94 = field_aec->M_4B2A90();
+                M_4FED00();
+            } else if (code == 2) {
+                field_aec->M_4B2810(field_aec->M_4B2A10(field_b94));
+                slot92_4FE3B0(0);
+            }
+            if (field_aec->M_4B2A90() == 3)
+                field_db4 = 1;
+            return 1;
+        }
+        if (code == 0 && (who == field_af4 || who == field_afc || who == field_b04 || who == field_b0c
+                || who == field_b14 || who == field_b1c || who == field_b24 || who == field_b2c
+                || who == field_b34 || who == field_b64)) {
+            M_4FED00();
+            return 1;
+        }
+        if (code == 1 && (who == field_b3c || who == field_b44 || who == field_b48 || who == field_b74
+                || who == field_b7c)) {
+            M_4FED00();
+            return 1;
+        }
+        if (code == 1 && who == field_b84)
+            g_6645c4->Set9D0_421B60(field_b84->Get_4AF9F0());
+        if (((S4A2060*)who)->Get_4A2060()
+            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "SessionCancelledOKDialog")) {
+            g_66EA48.M_49F960("SessionCancelledOKDialog");
+            g_6645c4->M_41F5F0();
+            return 1;
+        }
+        if (((S4A2060*)who)->Get_4A2060()
+            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Game Settings Screen")) {
+            if (code) {
+                M_4FB500();
+                if (!g_6645c4->Get9A9_4217B0()) {
+                    g_6645c4->slot_019();
+                    field_d88 = 0;
+                }
+            }
+            g_66EA48.M_49F770("MP Setup Screen", 0);
+            return 1;
+        }
+        if (((S4A2060*)who)->Get_4A2060()
+            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Kick Dialog")) {
+            if (code == 0) {
+                int sel = field_9a0[field_ba4 - 1]->M_4B2A90();
+                g_664520->M_42F940(field_ba4);
+                g_664520->M_42D5B0(field_ba4, sel);
+                field_9a0[field_ba4 - 1]->M_4B2810(field_9a0[field_ba4 - 1]->M_4B2A10(sel));
+            } else {
+                field_9a0[field_ba4 - 1]->M_4B2810(0);
+            }
+            ((T6258Dialog*)who)->Destroy_00(1);
+            return 1;
+        }
+        if (code == 0) {
+            for (int i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+                if (who == field_9a0[i]) {
+                    if (g_6645c4->Get9AA_4217C0()) {
+                        if (field_9a0[i]->M_4B29F0() > 0 && g_664520->M_42D610(i + 1))
+                            M_4FC310(i + 1);
+                        else
+                            g_664520->M_42D5B0(i + 1, field_9a0[i]->M_4B2A90());
+                    } else {
+                        g_664520->M_42D5B0(i + 1, field_9a0[i]->M_4B2A90());
+                        if (field_9a0[i]->M_4B2A90() == 2) {
+                            field_960[i]->slot_05(1);
+                            field_9c0[i]->slot_05(1);
+                            field_980[i]->slot_05(1);
+                            field_900[i]->slot_05(0);
+                            field_880[i]->slot_05(0);
+                            field_920[i]->slot_05(0);
+                        } else if (field_9a0[i]->M_4B2A90() == 4) {
+                            field_960[i]->slot_05(0);
+                            field_9c0[i]->slot_05(1);
+                            field_980[i]->slot_05(1);
+                            field_900[i]->slot_05(0);
+                            field_880[i]->slot_05(0);
+                            field_920[i]->slot_05(0);
+                        } else {
+                            field_960[i]->slot_05(0);
+                            field_9c0[i]->slot_05(0);
+                            field_980[i]->slot_05(0);
+                        }
+                    }
+                    if (field_9a0[i]->M_4B2A90() == 2) {
+                        g_6645c4->M_5BB080(i, 0);
+                    } else if (field_9a0[i]->M_4B2A90() == 4) {
+                        if (!strcmp(field_9a0[i]->M_4B2A50(), GetString_4A2180(0x25d3))
+                            || !strcmp(field_9a0[i]->M_4B2A50(), GetString_4A2180(0x25d6)))
+                            g_6645c4->M_5BB080(i, 0);
+                        else
+                            g_6645c4->M_5BB080(i, field_9a0[i]->M_4B2A50()
+                                                      + strlen(GetString_4A2180(0x34bd)));
+                    }
+                    return 1;
+                }
+                if (who == field_9c0[i]) {
+                    g_6645c4->SetByte_5BAFA0(i, field_9c0[i]->M_4B2A90());
+                    if (g_6645c4->Get9AA_4217C0()) {
+                        if (g_664520->M_42D490())
+                            g_6645c4->slot_019();
+                        else
+                            field_bac = field_9c0[i]->M_4B2A90();
+                        T6258Msg msg;
+                        msg.cmd_1 = 0x34;
+                        msg.value_8 = field_9c0[i]->M_4B2A90();
+                        g_664520->M_4332E0(&msg, -1);
+                        return 1;
+                    }
+                    return 1;
+                }
+                if (who == field_9e0[i]) {
+                    if (g_6645c4->Get9AA_4217C0()) {
+                        g_6645c4->SetInt_5BAFD0(i, field_9e0[i]->M_4B2A90());
+                        if (g_664520->M_42D490()) {
+                            g_6645c4->slot_019();
+                            return 1;
+                        }
+                        field_bb0 = field_9e0[i]->M_4B2A90();
+                        return 1;
+                    }
+                    g_6645c4->SetInt_5BAFD0(0, field_9e0[0]->M_4B2A90());
+                    int n = 1;
+                    for (int j = 0; j < 8; j++) {
+                        if (j != g_6645c4->Get_5BAFC0(0) && field_d18->Get_4CEDC0(j)) {
+                            g_6645c4->SetInt_5BAFD0(n, j);
+                            n++;
+                            if (n >= g_6645c4->Get9B3_4219F0())
+                                break;
+                        }
+                    }
+                    slot87_4FAB10();
+                    return 1;
+                }
+            }
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, id1, id2);
+}
+#endif
+
 // 0x4F8D70 — when the colour drop-down offers enough colours, give every
 // human (state 2/4) a random free colour (first free one as fallback).
 extern int __cdecl rand_5FCA45();

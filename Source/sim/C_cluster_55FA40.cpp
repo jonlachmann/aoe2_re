@@ -219,6 +219,480 @@ int __cdecl sub_55A680(short type, short cls)
     return -1;
 }
 
+// 0x55B520 — load constructor of the AI player's +0x1658 object (vtable
+// 0x62983C, base AI module 0x4107F0): builds the member lists and the +0x300
+// byte grid, then reads the saved state from fd, gated on the data file
+// version g_6611fc. One-function ctor view (match.py needs the address in the
+// class name); field offsets as in C_cluster_55FA40.
+// WIP (6128 vs 6127 bytes; EH states, member order, version gates and the
+// inlined list adds all line up): (1) frame is 0x130 vs 0x12C, so every local
+// slot differs (original: lists n/v/copy at [0x18]/[0x1c]/[0x20], k-loop
+// k/n/v [0x24]/[0x14]/[0x2c], d2/d3 [0x2c]/[0x38], buf [0x3c]); (2) slot loop
+// (+0xF20): original keeps the &slot.pct_10 cursor in ebx and the slot in edi,
+// ours swaps them (pointer-increment loop was worse); (3) [base+idx] operand
+// order of the 0x1148/0x1144 clear loop and the +0xF7C read address.
+#ifndef MATCHED_NATIVE
+#include <string.h>
+extern float g_6611fc;
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern int __cdecl sub_5FCA45();
+extern char g_659370[];
+extern char g_741fa0[];
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+class B_55B520 {                     // AI module base: ctor 0x4107F0, dtor 0x410840
+public:
+    B_55B520(int a4, int player);
+    ~B_55B520();
+    virtual void v00();
+    char pad_04[0xf0 - 4];
+};
+struct L_55B520 : List55FA40 {       // id list, dtor 0x40B4C0
+    L_55B520() { data = 0; count = 0; limit = 0; cap = 0; }
+    ~L_55B520();
+};
+class G_55B520 {                     // C_vt620BF8 byte grid: ctor 0x473410, dtor 0x4734D0
+public:
+    G_55B520(int a, int b, int c);
+    ~G_55B520();
+    void Load_4735E0(int fd);
+    char pad_00[0x28];
+};
+struct V3_55B520 {
+    float x, y, z;
+    V3_55B520() { x = 0; y = 0; z = 0; }
+    void Set(float a, float b, float c) { x = a; y = b; z = c; }
+};
+struct Trk_55B520 {                  // 0x34-byte track ring node (0x569DD0)
+    int id_0;
+    V3_55B520 pos_4;
+    int f10, f14, f18;
+    V3_55B520 pos_1c;
+    int time_28;
+    Trk_55B520* next_2c;
+    Trk_55B520* prev_30;
+    Trk_55B520()
+    {
+        id_0 = -1;
+        pos_4.Set(0, 0, 0);
+        f14 = -1;
+        f10 = -1;
+        f18 = 0;
+        pos_1c.Set(0, 0, 0);
+        time_28 = 0;
+    }
+};
+class T_55B520 : public B_55B520 {
+public:
+    T_55B520(int player, int fd);
+    void Append_566470(int k, int v);
+    void Rebuild_567A50(int player, unsigned int since);
+    L_55B520 list_f0;           // +F0
+    int f100;                   // +100
+    int f104;                   // +104
+    int a108[40];               // +108
+    int f1a8;                   // +1A8
+    int a1ac[8][4];             // +1AC
+    int a22c[8][4];             // +22C
+    int f2ac, f2b0, f2b4;       // +2AC
+    int count_2b8;              // +2B8
+    Rec55FA40* recs_2bc;        // +2BC
+    L_55B520 list_2c0;          // +2C0
+    L_55B520 list_2d0;          // +2D0
+    L_55B520 list_2e0;          // +2E0
+    L_55B520 list_2f0;          // +2F0
+    G_55B520 grid_300;          // +300
+    L_55B520 list_328;          // +328
+    L_55B520 list_338;          // +338
+    int counts_348[750];        // +348
+    int count_f00;              // +F00
+    int f04[2];                 // +F04
+    int f0c[2];                 // +F0C
+    int count_f14;              // +F14
+    Rec8_55FA40* recs_f18;      // +F18
+    int cur_f1c;                // +F1C
+    Slot55FA40 slots_f20[2];    // +F20
+    int count_f78;              // +F78
+    RecF7C_55FA40* recs_f7c;    // +F7C
+    int f80;                    // +F80
+    char name_f84[0x100];       // +F84
+    Cell55FA40 cells_1084[4][4]; // +1084
+    int** lists_1144;           // +1144
+    int* counts_1148;           // +1148
+    Rec18_55FA40* recs_114c[4]; // +114C
+    int counts_115c[4];         // +115C
+    int caps_116c[4];           // +116C
+    int a117c[4];               // +117C
+    int a118c[4];               // +118C
+    int a119c[4];               // +119C
+    int a11ac[4];               // +11AC
+    int best_11bc[4];           // +11BC
+    int ids_11cc[4];            // +11CC
+    int f11dc;                  // +11DC
+    int a11e0[11];              // +11E0
+    char name_120c[0x100];      // +120C
+    char a130c[9];              // +130C
+    char a1315[9];              // +1315
+    char pad_131e[2];
+    int f1320, f1324, f1328, f132c, f1330; // +1320
+    int f1334;                  // +1334
+    int table_1338[8][0x66];    // +1338
+    int arr_1ff8[8];            // +1FF8
+    int arr_2018[8];            // +2018
+    int arr_2038[8];            // +2038
+    int f2058;                  // +2058
+    int f205c;                  // +205C
+    L_55B520 list_2060;         // +2060
+    L_55B520 list_2070;         // +2070
+    L_55B520 list_2080;         // +2080
+    unsigned int next_2090;     // +2090
+    Trk_55B520 tracks_2094;     // +2094
+};
+#endif
+WIP_FUNC(0x55B520)
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(memset)
+T_55B520::T_55B520(int player, int fd)
+    : B_55B520(0, player), f100(0), grid_300(0xff, 0xff, 0xff), f80(0), f11dc(0), f1320(0),
+      f1324(0), f1328(0), f132c(0), f1330(0)
+{
+    int i;
+    int j;
+    int k;
+    int n;
+    int v;
+    strcpy(name_120c, g_659370);
+    sub_4BE980(fd, (char*)&f104, 4);
+    sub_4BE980(fd, (char*)&f1a8, 4);
+    for (i = 0; i < 40; i++)
+        sub_4BE980(fd, (char*)&a108[i], 4);
+    for (i = 0; i < 8; i++)
+        for (j = 0; j < 4; j++) {
+            sub_4BE980(fd, (char*)&a1ac[i][j], 4);
+            sub_4BE980(fd, (char*)&a22c[i][j], 4);
+        }
+    lists_1144 = (int**)operator new(0x10);
+    counts_1148 = (int*)operator new(0x10);
+    for (i = 0; i < 4; i++) {
+        i[counts_1148] = 0;
+        i[lists_1144] = 0;
+    }
+    for (i = 0; i < 11; i++)
+        a11e0[i] = 0;
+    for (i = 0; i < 4; i++) {
+        a117c[i] = 0;
+        a118c[i] = 1;
+        a119c[i] = 1;
+        a11ac[i] = 1;
+    }
+    for (i = 0; i < 4; i++) {
+        best_11bc[i] = -1;
+        ids_11cc[i] = -1;
+    }
+    for (k = 0; k < 4; k++) {
+        sub_4BE980(fd, (char*)&n, 4);
+        for (i = 0; i < n; i++) {
+            sub_4BE980(fd, (char*)&v, 4);
+            Append_566470(k, v);
+        }
+    }
+    sub_4BE980(fd, (char*)&f2ac, 4);
+    sub_4BE980(fd, (char*)&f2b0, 4);
+    sub_4BE980(fd, (char*)&f2b4, 4);
+    sub_4BE980(fd, (char*)&count_2b8, 4);
+    recs_2bc = new Rec55FA40[count_2b8];
+    if (!recs_2bc)
+        return;
+    for (i = 0; i < count_2b8; i++) {
+        if (g_6611fc > 10.99f) {
+            sub_4BE980(fd, (char*)&recs_2bc[i].id_0, 4);
+            sub_4BE980(fd, (char*)&recs_2bc[i].cls_4, 2);
+            sub_4BE980(fd, (char*)&recs_2bc[i].f6, 2);
+            sub_4BE980(fd, (char*)&recs_2bc[i].x_8, 1);
+            sub_4BE980(fd, (char*)&recs_2bc[i].y_9, 1);
+            sub_4BE980(fd, (char*)&recs_2bc[i].z_a, 1);
+            sub_4BE980(fd, (char*)&recs_2bc[i].b_b, 1);
+            sub_4BE980(fd, (char*)&recs_2bc[i].f_c, 2);
+            sub_4BE980(fd, (char*)&recs_2bc[i].f10, 4);
+            sub_4BE980(fd, (char*)&recs_2bc[i].f14, 1);
+            sub_4BE980(fd, (char*)&recs_2bc[i].f18, 4);
+            sub_4BE980(fd, (char*)&recs_2bc[i].f1c, 4);
+            sub_4BE980(fd, (char*)&recs_2bc[i].f20, 4);
+            sub_4BE980(fd, (char*)&recs_2bc[i].time_24, 4);
+            if (g_6611fc > 11.18f)
+                sub_4BE980(fd, (char*)&recs_2bc[i].f28, 4);
+            else
+                recs_2bc[i].f28 = 0;
+        } else {
+            sub_4BE980(fd, (char*)&recs_2bc[i], 0x24);
+        }
+    }
+    sub_4BE980(fd, (char*)&count_f14, 4);
+    recs_f18 = new Rec8_55FA40[count_f14];
+    if (!recs_f18)
+        return;
+    for (i = 0; i < count_f14; i++)
+        sub_4BE980(fd, (char*)&recs_f18[i], 8);
+    cur_f1c = 0;
+    if (g_6611fc >= 10.7f) {
+        for (k = 0; k < 2; k++) {
+            Slot55FA40* s = &slots_f20[k];
+            if (g_6611fc >= 11.22f)
+                sub_4BE980(fd, (char*)&s->flag_0, 4);
+            else
+                s->flag_0 = 1;
+            sub_4BE980(fd, (char*)&n, 4);
+            s->count_4 = n;
+            if (n < 1)
+                s->flag_0 = 0;
+            if (g_6611fc >= 11.2f) {
+                sub_4BE980(fd, (char*)&s->value_8, 4);
+                sub_4BE980(fd, (char*)&s->pct_10, 4);
+                sub_4BE980(fd, (char*)&s->total_14, 4);
+                if (g_6611fc >= 11.34f)
+                    sub_4BE980(fd, (char*)&s->sum_18, 4);
+                else
+                    s->sum_18 = 0;
+                sub_4BE980(fd, (char*)&s->sum_1c, 4);
+            } else {
+                s->value_8 = 0;
+                s->pct_10 = 0;
+                s->total_14 = 0;
+                s->sum_18 = 0;
+                s->sum_1c = 0;
+            }
+            if (g_6611fc >= 11.29f) {
+                sub_4BE980(fd, (char*)&s->cur_20, 4);
+                sub_4BE980(fd, (char*)&s->f24, 4);
+            } else {
+                s->cur_20 = 0;
+                s->f24 = 0;
+            }
+            if (n < 1) {
+                s->entries_28 = 0;
+            } else {
+                s->entries_28 = new Entry55FA40[n];
+                for (j = 0; j < n; j++) {
+                    Entry55FA40* e = &slots_f20[k].entries_28[j];
+                    if (g_6611fc >= 10.78f)
+                        sub_4BE980(fd, (char*)&e->flag_0, 4);
+                    sub_4BE980(fd, (char*)&e->f4, 4);
+                    if (g_6611fc >= 10.78f)
+                        sub_4BE980(fd, (char*)&e->count_8, 4);
+                    sub_4BE980(fd, (char*)&e->len_c, 4);
+                    if (g_6611fc >= 11.34f)
+                        sub_4BE980(fd, (char*)&e->last_10, 4);
+                    else
+                        e->last_10 = 0;
+                    if (g_6611fc >= 11.29f)
+                        sub_4BE980(fd, (char*)&e->last_14, 4);
+                    else
+                        e->last_14 = 0;
+                    sub_4BE980(fd, (char*)&e->x0_18, 8);
+                    sub_4BE980(fd, (char*)&e->x1_20, 8);
+                    s->value_8 += e->count_8;
+                    s->total_14 += e->len_c;
+                    s->sum_18 += e->last_10;
+                    s->sum_1c += e->last_14;
+                }
+                s->pct_10 = 100 - (s->sum_18 + s->sum_1c) * 100 / s->total_14;
+            }
+            s->f_c = 0;
+            for (j = 0; j < s->count_4; j++)
+                if (s->entries_28[j].len_c > 3 && s->entries_28[j].flag_0 == 0)
+                    s->f_c++;
+        }
+    } else {
+        for (k = 0; k < 2; k++) {
+            slots_f20[k].flag_0 = 0;
+            slots_f20[k].count_4 = 0;
+            slots_f20[k].value_8 = 0;
+            slots_f20[k].f_c = 0;
+            slots_f20[k].pct_10 = 0;
+            slots_f20[k].total_14 = 0;
+            slots_f20[k].sum_18 = 0;
+            slots_f20[k].sum_1c = 0;
+            slots_f20[k].cur_20 = 0;
+            slots_f20[k].f24 = 0;
+            slots_f20[k].entries_28 = 0;
+        }
+    }
+    sub_4BE980(fd, (char*)&count_f78, 4);
+    recs_f7c = new RecF7C_55FA40[count_f78];
+    if (!recs_f7c)
+        return;
+    for (i = 0; i < count_f78; i++)
+        sub_4BE980(fd, (char*)&i[recs_f7c], 0x18);
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_2c0.AddInline(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_2d0.AddInline(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_2e0.AddInline(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_2f0.AddInline(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_338.AddInline(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_328.AddInline(v);
+    }
+    for (i = 0; i < 750; i++)
+        sub_4BE980(fd, (char*)&counts_348[i], 4);
+    sub_4BE980(fd, (char*)&count_f00, 4);
+    grid_300.Load_4735E0(fd);
+    sub_4BE980(fd, (char*)f04, 8);
+    sub_4BE980(fd, (char*)f0c, 8);
+    if (g_6611fc < 10.78f) {
+        int dummy;
+        int d2[2];
+        int d3[2];
+        sub_4BE980(fd, (char*)&dummy, 4);
+        for (i = 0; i < 4; i++) {
+            sub_4BE980(fd, (char*)d2, 8);
+            sub_4BE980(fd, (char*)d3, 8);
+        }
+    }
+    sub_4BE980(fd, (char*)&f80, 4);
+    int len;
+    sub_4BE980(fd, (char*)&len, 4);
+    sub_4BE980(fd, name_f84, len);
+    name_f84[len] = 0;
+    if (g_6611fc < 11.25f) {
+        char buf[256];
+        sub_4BE980(fd, buf, 0xff);
+    }
+    sub_4BE980(fd, (char*)cells_1084, 0xc0);
+    sub_4BE980(fd, (char*)caps_116c, 0x10);
+    sub_4BE980(fd, (char*)counts_115c, 0x10);
+    for (k = 0; k < 4; k++) {
+        if (caps_116c[k]) {
+            recs_114c[k] = new Rec18_55FA40[caps_116c[k]];
+            if (g_6611fc < 10.91f)
+                sub_4BE980(fd, (char*)recs_114c[k], caps_116c[k] * 0x14);
+            for (i = 0; i < caps_116c[k]; i++) {
+                if (g_6611fc > 10.9f) {
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].id_0, 4);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].x_4, 1);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].y_5, 1);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].b_6, 1);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].f8, 4);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].b_c, 1);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].b_d, 1);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].f_e, 1);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].kind_f, 1);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].id_10, 4);
+                    sub_4BE980(fd, (char*)&recs_114c[k][i].f14, 4);
+                } else {
+                    recs_114c[k][i].f14 = -1;
+                }
+            }
+        } else {
+            recs_114c[k] = 0;
+        }
+    }
+    sub_4BE980(fd, (char*)a117c, 0x40);
+    sub_4BE980(fd, (char*)best_11bc, 0x10);
+    sub_4BE980(fd, (char*)ids_11cc, 0x10);
+    sub_4BE980(fd, (char*)&f11dc, 4);
+    if (g_6611fc < 10.85f)
+        sub_4BE980(fd, g_741fa0, 0xfa00);
+    if (g_6611fc >= 10.9f) {
+        sub_4BE980(fd, a130c, 9);
+        sub_4BE980(fd, a1315, 9);
+    } else {
+        memset(a130c, 0, 9);
+        memset(a1315, 0, 9);
+    }
+    if (g_6611fc >= 10.94f) {
+        sub_4BE980(fd, (char*)&f1320, 4);
+        sub_4BE980(fd, (char*)&f1324, 4);
+        sub_4BE980(fd, (char*)&f1328, 4);
+        sub_4BE980(fd, (char*)&f132c, 4);
+    } else {
+        f1320 = 0;
+        f1324 = 0;
+        f1328 = 0;
+        f132c = 0;
+    }
+    if (g_6611fc >= 10.95f)
+        sub_4BE980(fd, (char*)&f1330, 4);
+    else
+        f1330 = 0;
+    unsigned int t = g_6645c4->field_41c->world_time_10;
+    if (g_6611fc > 10.99f) {
+        sub_4BE980(fd, (char*)&f1334, 4);
+        sub_4BE980(fd, (char*)table_1338, 0xcc0);
+        if (g_6611fc >= 11.09f) {
+            sub_4BE980(fd, (char*)arr_1ff8, 0x20);
+            if (g_6611fc >= 11.21f)
+                sub_4BE980(fd, (char*)arr_2018, 0x20);
+            sub_4BE980(fd, (char*)arr_2038, 0x20);
+        }
+    } else {
+        f1334 = t - (t < (unsigned)(sub_5FCA45() * 150000) / 0x7fff
+                        ? t : (unsigned)(sub_5FCA45() * 150000) / 0x7fff);
+        Rebuild_567A50(player, -1);
+    }
+    if (g_6611fc > 11.07f)
+        sub_4BE980(fd, (char*)&f2058, 4);
+    else
+        f2058 = t - (t < (unsigned)(sub_5FCA45() * 60000) / 0x7fff
+                        ? t : (unsigned)(sub_5FCA45() * 60000) / 0x7fff);
+    if (g_6611fc > 11.09f)
+        sub_4BE980(fd, (char*)&f205c, 4);
+    else
+        f2058 = t - (t < (unsigned)(sub_5FCA45() * 7500) / 0x7fff
+                        ? t : (unsigned)(sub_5FCA45() * 7500) / 0x7fff);
+    next_2090 = t - (t < (unsigned)(sub_5FCA45() * 7500) / 0x7fff
+                        ? t : (unsigned)(sub_5FCA45() * 7500) / 0x7fff);
+    tracks_2094.next_2c = &tracks_2094;
+    tracks_2094.prev_30 = &tracks_2094;
+    if (g_6611fc >= 11.16f) {
+        n = 0;
+        sub_4BE980(fd, (char*)&n, 4);
+        for (i = 0; i < n; i++) {
+            Trk_55B520* p = new Trk_55B520;
+            if (p) {
+                sub_4BE980(fd, (char*)&p->id_0, 4);
+                sub_4BE980(fd, (char*)&p->pos_4, 0xc);
+                sub_4BE980(fd, (char*)&p->f10, 4);
+                sub_4BE980(fd, (char*)&p->f14, 4);
+                sub_4BE980(fd, (char*)&p->time_28, 4);
+                if (g_6611fc >= 11.17f) {
+                    sub_4BE980(fd, (char*)&p->f18, 4);
+                    sub_4BE980(fd, (char*)&p->pos_1c, 0xc);
+                } else {
+                    p->f18 = 10;
+                    p->pos_1c = p->pos_4;
+                }
+                p->next_2c = &tracks_2094;
+                p->prev_30 = tracks_2094.prev_30;
+                tracks_2094.prev_30->next_2c = p;
+                tracks_2094.prev_30 = p;
+            }
+        }
+    }
+}
+#pragma function(memset)
+#endif
+
 // 0x55D4E0 — cache the map size (+0x2AC/+0x2B0) and build the AI file
 // name at +0x120C from the current player profile (or the default name).
 #ifndef MATCHED_NATIVE
@@ -261,6 +735,181 @@ MATCH_FUNC(0x55D910)
 void S55SetBulk::SetInt_55D910(int v)
 {
     *(int*)((char*)this + 0x100) = v;
+}
+
+// 0x55D920 — save: the counterpart of the 0x55B520 load ctor (same field
+// order, the newest-version branch of every field), written with 0x4BEBD0.
+// WIP, full size (3359 B), 12 diff lines: only the first write of the +0x114C
+// record loop, original `mov eax,[edi-0x20]; mov ecx,ebp; add ecx,eax; push 4`
+// vs ours `mov ecx,[edi-0x20]; push 4; add ecx,ebp` (the 2-byte shift moves the
+// later jcc targets). Tried &r[i] / &r[i].id_0 / i[r] / char* arithmetic /
+// r + i, i vs j vs a block-scope counter, permute.py (3x40): no change.
+// The block-scope `w` and the shared `v` for the strlen give the 0xC frame.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+WIP_FUNC(0x55D920)
+int C_cluster_55FA40::Save_55D920(int fd)
+{
+    int i;
+    int j;
+    int k;
+    int v;
+    sub_4BEBD0(fd, &f104, 4);
+    sub_4BEBD0(fd, &f1a8, 4);
+    for (i = 0; i < 40; i++)
+        sub_4BEBD0(fd, &a108[i], 4);
+    for (i = 0; i < 8; i++)
+        for (j = 0; j < 4; j++) {
+            sub_4BEBD0(fd, &a1ac[i][j], 4);
+            sub_4BEBD0(fd, &a22c[i][j], 4);
+        }
+    for (k = 0; k < 4; k++) {
+        int w = counts_1148[k];
+        sub_4BEBD0(fd, &w, 4);
+        for (i = 0; i < counts_1148[k]; i++) {
+            w = lists_1144[k][i];
+            sub_4BEBD0(fd, &w, 4);
+        }
+    }
+    sub_4BEBD0(fd, &width_2ac, 4);
+    sub_4BEBD0(fd, &height_2b0, 4);
+    sub_4BEBD0(fd, &f2b4, 4);
+    sub_4BEBD0(fd, &count_2b8, 4);
+    for (i = 0; i < count_2b8; i++) {
+        sub_4BEBD0(fd, &recs_2bc[i].id_0, 4);
+        sub_4BEBD0(fd, &recs_2bc[i].cls_4, 2);
+        sub_4BEBD0(fd, &recs_2bc[i].f6, 2);
+        sub_4BEBD0(fd, &recs_2bc[i].x_8, 1);
+        sub_4BEBD0(fd, &recs_2bc[i].y_9, 1);
+        sub_4BEBD0(fd, &recs_2bc[i].z_a, 1);
+        sub_4BEBD0(fd, &recs_2bc[i].b_b, 1);
+        sub_4BEBD0(fd, &recs_2bc[i].f_c, 2);
+        sub_4BEBD0(fd, &recs_2bc[i].f10, 4);
+        sub_4BEBD0(fd, &recs_2bc[i].f14, 1);
+        sub_4BEBD0(fd, &recs_2bc[i].f18, 4);
+        sub_4BEBD0(fd, &recs_2bc[i].f1c, 4);
+        sub_4BEBD0(fd, &recs_2bc[i].f20, 4);
+        sub_4BEBD0(fd, &recs_2bc[i].time_24, 4);
+        sub_4BEBD0(fd, &recs_2bc[i].f28, 4);
+    }
+    sub_4BEBD0(fd, &count_f14, 4);
+    for (i = 0; i < count_f14; i++)
+        sub_4BEBD0(fd, &recs_f18[i], 8);
+    for (k = 0; k < 2; k++) {
+        sub_4BEBD0(fd, &slots_f20[k].flag_0, 4);
+        sub_4BEBD0(fd, &slots_f20[k].count_4, 4);
+        sub_4BEBD0(fd, &slots_f20[k].value_8, 4);
+        sub_4BEBD0(fd, &slots_f20[k].pct_10, 4);
+        sub_4BEBD0(fd, &slots_f20[k].total_14, 4);
+        sub_4BEBD0(fd, &slots_f20[k].sum_18, 4);
+        sub_4BEBD0(fd, &slots_f20[k].sum_1c, 4);
+        sub_4BEBD0(fd, &slots_f20[k].cur_20, 4);
+        sub_4BEBD0(fd, &slots_f20[k].f24, 4);
+        if (slots_f20[k].count_4)
+            sub_4BEBD0(fd, slots_f20[k].entries_28, slots_f20[k].count_4 * 0x28);
+    }
+    sub_4BEBD0(fd, &count_f78, 4);
+    for (i = 0; i < count_f78; i++)
+        sub_4BEBD0(fd, &recs_f7c[i], 0x18);
+    v = list_2c0.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_2c0.count; i++) {
+        v = list_2c0.Ref(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_2d0.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_2d0.count; i++) {
+        v = list_2d0.Ref(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_2e0.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_2e0.count; i++) {
+        v = list_2e0.Ref(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_2f0.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_2f0.count; i++) {
+        v = list_2f0.Ref(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_338.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_338.count; i++) {
+        v = list_338.Ref(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_328.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_328.count; i++) {
+        v = list_328.Ref(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    for (i = 0; i < 750; i++)
+        sub_4BEBD0(fd, &counts_348[i], 4);
+    sub_4BEBD0(fd, &count_f00, 4);
+    grid_300.Save_473540(fd);
+    sub_4BEBD0(fd, last_f04, 8);
+    sub_4BEBD0(fd, prev_f0c, 8);
+    sub_4BEBD0(fd, &f80, 4);
+    v = strlen(name_f84);
+    sub_4BEBD0(fd, &v, 4);
+    sub_4BEBD0(fd, name_f84, strlen(name_f84));
+    sub_4BEBD0(fd, cells_1084, 0xc0);
+    for (k = 0; k < 4; k++)
+        if (caps_116c[k] && !recs_114c[k])
+            caps_116c[k] = 0;
+    sub_4BEBD0(fd, caps_116c, 0x10);
+    sub_4BEBD0(fd, counts_115c, 0x10);
+    for (k = 0; k < 4; k++) {
+        for (i = 0; i < caps_116c[k]; i++) {
+            sub_4BEBD0(fd, &recs_114c[k][i].id_0, 4);
+            sub_4BEBD0(fd, &recs_114c[k][i].x_4, 1);
+            sub_4BEBD0(fd, &recs_114c[k][i].y_5, 1);
+            sub_4BEBD0(fd, &recs_114c[k][i].b_6, 1);
+            sub_4BEBD0(fd, &recs_114c[k][i].f8, 4);
+            sub_4BEBD0(fd, &recs_114c[k][i].b_c, 1);
+            sub_4BEBD0(fd, &recs_114c[k][i].b_d, 1);
+            sub_4BEBD0(fd, &recs_114c[k][i].f_e, 1);
+            sub_4BEBD0(fd, &recs_114c[k][i].kind_f, 1);
+            sub_4BEBD0(fd, &recs_114c[k][i].id_10, 4);
+            sub_4BEBD0(fd, &recs_114c[k][i].f14, 4);
+        }
+    }
+    sub_4BEBD0(fd, a117c, 0x40);
+    sub_4BEBD0(fd, best_11bc, 0x10);
+    sub_4BEBD0(fd, ids_11cc, 0x10);
+    sub_4BEBD0(fd, &f11dc, 4);
+    sub_4BEBD0(fd, a130c, 9);
+    sub_4BEBD0(fd, a1315, 9);
+    sub_4BEBD0(fd, &f1320, 4);
+    sub_4BEBD0(fd, &flag_1324, 4);
+    sub_4BEBD0(fd, &flag_1328, 4);
+    sub_4BEBD0(fd, &flag_132c, 4);
+    sub_4BEBD0(fd, &f1330, 4);
+    sub_4BEBD0(fd, &f1334, 4);
+    sub_4BEBD0(fd, table_1338, 0xcc0);
+    sub_4BEBD0(fd, arr_1ff8, 0x20);
+    sub_4BEBD0(fd, arr_2018, 0x20);
+    sub_4BEBD0(fd, arr_2038, 0x20);
+    sub_4BEBD0(fd, &f2058, 4);
+    sub_4BEBD0(fd, &f205c, 4);
+    int n = 0;
+    Track55FA40* p;
+    for (p = tracks_2094.next_2c; p != &tracks_2094; p = p->next_2c)
+        n++;
+    sub_4BEBD0(fd, &n, 4);
+    for (p = tracks_2094.next_2c; p != &tracks_2094; p = p->next_2c) {
+        sub_4BEBD0(fd, &p->id_0, 4);
+        sub_4BEBD0(fd, p->pos_4, 0xc);
+        sub_4BEBD0(fd, &p->f10, 4);
+        sub_4BEBD0(fd, &p->f14, 4);
+        sub_4BEBD0(fd, &p->time_28, 4);
+        sub_4BEBD0(fd, &p->f18, 4);
+        sub_4BEBD0(fd, p->pos_1c, 0xc);
+    }
+    return 1;
 }
 
 // 0x55E640 — mark the clamped tile rectangle (x0,y0)-(x1,y1) as 2 in the
@@ -847,6 +1496,446 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
     return best;
 }
 
+// 0x561340 — find a build spot for unit type `type` (from node u, the saved
+// search st, or the explicit type/rad/name): scan the box around the search
+// centre in time-budgeted slices (resumable through st), scoring each
+// footprint by the 0x7519F0 grid, and return a new 0x80-byte plan node
+// (0x40B540) at the best spot; 0 while searching or on failure.
+// WIP (full size, structure complete; ~250 loose diff lines, mostly register/
+// slot choice): the original keeps `this` in ebx (home [esp+0x20], reloaded
+// into ebx after the footprint loop) and u in ebp, and has no zero register;
+// ours spills `this` to [esp+0x10] and VC6 hands ebx to the constant 0, which
+// shifts every register role and stack slot after it. Also: ours duplicates
+// `st->state_10c = 0` into each `new` arm (the original shares one tail at
+// 0x56248C; a goto-shared `done:` label didn't change it); the 4-int
+// distance compare d1-d2 schedules differently (an inline a*a+b*b helper was
+// worse). Tried: dropping the `self` copy, box/lo2/hi2 store order (x first
+// in source gives the original's y-first order), `best < sum`, `dist -= 10`.
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_5502B0.hpp"
+#include "app/C_vt61D460.hpp"
+// local view kept: C_vt61D380 is embedded by value in C_vt61D384, so the
+// 0x40B540 ctor (needed for `new` + its EH frame) can't live on it.
+class Node40B540 {
+public:
+    Node40B540(float x, float y, float z, float a4, float a5, float a6, int type, char* name);
+    char pad_00[0x80];
+};
+extern char g_7519F0;
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);       // strncpy
+extern int __cdecl sub_5FCA45();                                       // rand
+#endif
+WIP_FUNC(0x561340)
+Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
+                                          int lo, int hi, int cx, int cy, Place55FA40* st,
+                                          unsigned int start)
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    Attr55FA40* ai = &player_100->attrs;
+    Node40B540* res;
+    C_vt61CE24* tgt;
+    int v;
+    if (ai->list_f8.count <= 0 || (v = ai->list_f8.Ref(0)) < 0
+        || (tgt = g_6645c4->field_41c->GetObject_5EA420(v)) == 0) {
+        st->state_10c = 0;
+        return 0;
+    }
+    if (st->state_10c == 0)
+        st->step_158 = 0;
+    int tp;
+    float r;
+    char nm[256];
+    if (st->state_10c == 1) {
+        tp = st->type_0;
+        r = st->rad_4;
+        sub_5FCB40(nm, st->name_8, 0xff);
+    } else if (u) {
+        tp = u->Type_48F970();
+        r = u->X_40A110();
+        sub_5FCB40(nm, u->Name_40A0D0(), 0xff);
+    } else {
+        tp = type;
+        r = rad;
+        sub_5FCB40(nm, name, 0xff);
+    }
+    int size = (int)r;
+    char odd = size % 2 == 1;
+    int minScore = size * size * 60;
+    Obj55FA40Type* t = player_100->f0f0->types_74[tp];
+    if (!t) {
+        st->state_10c = 0;
+        return 0;
+    }
+    int cat = Category_564F60(tp);
+    if (cat == -1) {
+        st->state_10c = 0;
+        return 0;
+    }
+    int zone = 0;
+    if (u)
+        zone = *(int*)((char*)u + 0xb0);
+    if (st->state_10c == 0) {
+        st->zone_128 = -1;
+        Obj55FA40* tc = (Obj55FA40*)player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+        Obj55FA40* fixed = player_100->Get_410F20(st->a2_108);
+        int px, py;
+        if (tc) {
+            px = (int)tc->x_38;
+            py = (int)tc->y_3c;
+        } else {
+            if (!fixed)
+                fixed = (Obj55FA40*)tgt;
+            px = (int)fixed->x_38;
+            py = (int)fixed->y_3c;
+        }
+        if (zone == 0) {
+            if (!u && st->state_10c != 1) {
+                st->cx_130 = cx;
+                st->cy_134 = cy;
+            } else {
+                st->cx_130 = px;
+                st->cy_134 = py;
+            }
+            if (tc)
+                st->zone_12c = (unsigned char)tc->Zone_52BEA0();
+            else
+                st->zone_12c = (unsigned char)((Obj55FA40*)tgt)->Zone_52BEA0();
+        } else {
+            st->zone_128 = ((C_vt61D460*)player_100->rules_1348)->M_40CFE0();
+            if (st->zone_128 < 0) {
+                st->state_10c = 0;
+                return 0;
+            }
+            Obj55FA40* best = 0;
+            float bestD = 3.4028235e38f;
+            for (int i = 0; i < count_2b8; i++) {
+                if (recs_2bc[i].id_0 != -1 && recs_2bc[i].b_b == st->zone_128) {
+                    Obj55FA40* o = player_100->Get_410F20(recs_2bc[i].id_0);
+                    if (o && o->f48 <= 2 && M_5605B0(o)) {
+                        float dx = o->x_38 - px;
+                        float dy = o->y_3c - py;
+                        float d = dx * dx + dy * dy;
+                        if (d >= 900.0f) {
+                            if (o->type_8->f10 == 0x6d) {
+                                best = o;
+                                break;
+                            }
+                            if (d < bestD) {
+                                bestD = d;
+                                best = o;
+                            }
+                        }
+                    }
+                }
+            }
+            if (!best) {
+                st->state_10c = 0;
+                return 0;
+            }
+            st->zone_12c = (unsigned char)best->Zone_52BEA0();
+            if (tc && (unsigned char)tc->Zone_52BEA0() == st->zone_12c) {
+                float dx = best->x_38 - px;
+                float dy = best->y_3c - py;
+                float k = 15.0f / (float)sqrt(dx * dx + dy * dy);
+                dx *= k;
+                dy = k * dy;
+                st->cx_130 = (int)(best->x_38 - dx);
+                st->cy_134 = (int)(best->y_3c - dy);
+            } else {
+                st->cx_130 = (int)best->x_38;
+                st->cy_134 = (int)best->y_3c;
+            }
+        }
+        if (!u && st->state_10c != 1) {
+            st->zone_12c = (unsigned char)((Obj55FA40*)tgt)->ZoneAt_52BDB0(cx, cy);
+        } else if (zone == 0) {
+            switch (cat) {
+            case 1: case 11:
+                lo = 7;
+                hi = player_100->attrs.Get_579640(0x56);
+                break;
+            case 2:
+                lo = 4;
+                hi = player_100->attrs.Get_579640(0x57);
+                break;
+            case 12:
+                lo = player_100->attrs.Get_579640(0x4a);
+                hi = player_100->attrs.Get_579640(0x4a) << 1;
+                break;
+            case 3: case 4:
+                lo = player_100->attrs.Get_579640(0x49);
+                hi = player_100->attrs.Get_579640(0x4a);
+                break;
+            default:
+                lo = 4;
+                hi = player_100->attrs.Get_579640(0x4a);
+                break;
+            }
+        } else {
+            lo = 0;
+            hi = 0x14;
+        }
+        if (lo >= hi) {
+            st->state_10c = 0;
+            return 0;
+        }
+        st->box_138[0][0] = st->cx_130 - hi;
+        st->box_138[0][1] = st->cy_134 - hi;
+        Clamp_564E20(st->box_138[0]);
+        st->box_138[1][0] = st->cx_130 + hi;
+        st->box_138[1][1] = st->cy_134 + hi;
+        Clamp_564E20(st->box_138[1]);
+        st->box_138[2][0] = st->cx_130 - lo;
+        st->box_138[2][1] = st->cy_134 - lo;
+        Clamp_564E20(st->box_138[2]);
+        st->box_138[3][0] = st->cx_130 + lo;
+        st->box_138[3][1] = st->cy_134 + lo;
+        Clamp_564E20(st->box_138[3]);
+    }
+    if (u && st->state_10c == 0) {
+        Rec8_55FA40* rec = Find_565350(tp);
+        if (rec) {
+            if (cat == 4) {
+                prev_f0c[0] = last_f04[0];
+                prev_f0c[1] = last_f04[1];
+                last_f04[0] = (unsigned char)rec->b_5;
+                last_f04[1] = (unsigned char)rec->b_6;
+            }
+            if (odd)
+                res = new Node40B540((float)(unsigned char)rec->b_5 + 0.5f, (float)(unsigned char)rec->b_6 + 0.5f,
+                                     1.0f, r, r, 1.0f, tp, nm);
+            else
+                res = new Node40B540((float)(unsigned char)rec->b_5, (float)(unsigned char)rec->b_6,
+                                     1.0f, r, r, 1.0f, tp, nm);
+            rec->kind_4 = 1;
+            st->state_10c = 0;
+            return res;
+        }
+    }
+
+    unsigned int budget;
+    budget = ((World55FA40*)player_100->f0f0->world_8c)->budget_118;
+    int rnd;
+    int bestX, bestY, best;
+    int x, y;
+    if (st->state_10c == 0) {
+        int n = player_100->attrs.Get_579640(0xa8);
+        if (n > 0)
+            rnd = sub_5FCA45() % n;
+        else
+            rnd = 0;
+        x = st->box_138[0][0];
+        bestX = -1;
+        bestY = -1;
+        best = -1;
+    } else {
+        rnd = st->rnd_120;
+        bestY = st->bestY_114;
+        bestX = st->bestX_110;
+        x = st->x_11c;
+        best = st->best_118;
+    }
+    if (st->step_158 != 8) {
+        int lo2[2];
+        int hi2[2];
+        lo2[0] = st->box_138[0][0] - 2;
+        lo2[1] = st->box_138[0][1] - 2;
+        Clamp_564E20(lo2);
+        hi2[0] = st->box_138[1][0] + 2;
+        hi2[1] = st->box_138[1][1] + 2;
+        Clamp_564E20(hi2);
+        if (!Paint_5633D0(tp, x, &st->cx_130, lo2, hi2, zone, start, budget, &st->step_158)) {
+            st->type_0 = tp;
+            sub_5FCB40(st->name_8, nm, 0xff);
+            st->rad_4 = r;
+            st->a2_108 = a2;
+            st->bestX_110 = bestX;
+            st->bestY_114 = bestY;
+            st->best_118 = best;
+            st->state_10c = 1;
+            st->x_11c = x;
+            st->rnd_120 = rnd;
+            st->u_124 = (int)u;
+            return 0;
+        }
+    }
+    int inner;
+    inner = 0;
+    if (cat == 4 || cat == 3 || cat == 0xc)
+        inner = 1;
+    int first;
+    first = 1;
+    for (; x <= st->box_138[1][0]; x++) {
+        if (!first) {
+            if (timeGetTime() - start >= budget) {
+                st->type_0 = tp;
+                sub_5FCB40(st->name_8, nm, 0xff);
+                st->rad_4 = r;
+                st->bestX_110 = bestX;
+                st->a2_108 = a2;
+                st->bestY_114 = bestY;
+                st->rnd_120 = rnd;
+                st->state_10c = 1;
+                st->best_118 = best;
+                st->x_11c = x;
+                st->u_124 = (int)u;
+                return 0;
+            }
+        } else
+            first = 0;
+        for (y = st->box_138[0][1]; y <= st->box_138[1][1]; y++) {
+            if (inner == 1 && st->box_138[2][0] <= x && x <= st->box_138[3][0]
+                && st->box_138[2][1] <= y && y <= st->box_138[3][1])
+                continue;
+            int h = size / 2;
+            int a[2];
+            int b[2];
+            if (odd) {
+                switch (cat) {
+                case 4: case 6: case 8: case 12:
+                    a[0] = x - h;
+                    a[1] = y - h;
+                    b[0] = h + x;
+                    b[1] = h + y;
+                    break;
+                default:
+                    a[0] = x - h - 1;
+                    a[1] = y - h - 1;
+                    b[0] = h + x + 1;
+                    b[1] = h + y + 1;
+                    break;
+                }
+            } else {
+                switch (cat) {
+                case 4: case 6: case 8: case 12:
+                    a[0] = x - h;
+                    a[1] = y - h;
+                    b[0] = h + x - 1;
+                    b[1] = h + y - 1;
+                    break;
+                default:
+                    a[0] = x - h - 1;
+                    a[1] = y - h - 1;
+                    b[0] = h + x;
+                    b[1] = h + y;
+                    break;
+                }
+            }
+            if (Clamp_564E20(a) == 1)
+                continue;
+            if (Clamp_564E20(b) == 1)
+                continue;
+            int sum = 0;
+            int blocked = 0;
+            for (int i = a[0]; i <= b[0] && !blocked; i++)
+                for (int j = a[1]; j <= b[1] && !blocked; j++) {
+                    int c = ((Grid55FA40*)&g_7519F0)->Get_473690(i, j);
+                    if (c == 0xff)
+                        blocked = 1;
+                    else
+                        sum += c;
+                }
+            if (blocked == 1)
+                continue;
+            if (cat == 4) {
+                int pt[2];
+                pt[0] = x;
+                pt[1] = y;
+                if (last_f04[0] != -1 && !Near_564EA0(last_f04, pt, 0))
+                    sum /= 2;
+                int d = Dir_564EF0(last_f04, pt);
+                if (d % 2 == 1)
+                    sum *= 3;
+                if (Dir_564EF0(prev_f0c, last_f04) == d)
+                    sum *= 3;
+                int ady = abs(last_f04[1] - st->cy_134);
+                int adx = abs(last_f04[0] - st->cx_130);
+                if (ady < adx) {
+                    if (d == 1 || d == 5)
+                        sum *= 3;
+                } else if (ady > adx) {
+                    if (d == 3 || d == 7)
+                        sum *= 3;
+                }
+            } else {
+                if (cat == 1 || cat == 2 || cat == 0xb) {
+                    if (Within_5653E0(tp, x, y, 10) == 1)
+                        sum /= 10;
+                } else if (cat != 6 && cat != 0xa && cat != 8) {
+                    if (Within_5653E0(tp, x, y, size) == 1)
+                        sum /= 10;
+                }
+                if (cat == 1 || cat == 2 || cat == 0xb) {
+                    int dx = x - st->cx_130;
+                    int dy = y - st->cy_134;
+                    int dist = (int)sqrt((float)(dy * dy + dx * dx));
+                    dist -= 10;
+                    if (dist > 0) {
+                        int s = sum - dist / 5;
+                        if (s > minScore)
+                            sum = s;
+                    }
+                }
+            }
+            char tie = 0;
+            if (best == sum) {
+                float ax = (float)(st->cx_130 - x);
+                float ay = (float)(st->cy_134 - y);
+                float d1 = ax * ax + ay * ay;
+                float bx = (float)(st->cx_130 - bestX);
+                float by = (float)(st->cy_134 - bestY);
+                float diff = d1 - (bx * bx + by * by);
+                if (diff > -2.0f && diff < 2.0f)
+                    tie = sub_5FCA45() % 2 != 0;
+                else if (diff < 0.0f)
+                    tie = 1;
+            }
+            if (best == -1 || best < sum || (best == sum && tie)) {
+                if (!Has_565390(st->type_0, x, y)) {
+                    int hit = -1;
+                    if (!t->Blocked_24(player_100->f0f0, (float)x + 0.5f, (float)y + 0.5f, &hit,
+                                       1, 1, 1, 1, 1, 1, 0, 0)) {
+                        bestX = x;
+                        bestY = y;
+                        best = sum;
+                    }
+                }
+            }
+        }
+    }
+    if (best == -1) {
+        if (cat == 4) {
+            prev_f0c[0] = last_f04[0];
+            prev_f0c[1] = last_f04[1];
+            last_f04[0] = -1;
+            last_f04[1] = -1;
+        }
+        st->state_10c = 0;
+        return 0;
+    }
+    if (cat == 4) {
+        prev_f0c[0] = last_f04[0];
+        prev_f0c[1] = last_f04[1];
+        last_f04[0] = bestX;
+        last_f04[1] = bestY;
+    }
+    if (!u && st->state_10c != 1) {
+        Set_565100(tp, bestX, bestY, 0);
+        st->state_10c = 0;
+        return (Node40B540*)1;
+    }
+    if (odd)
+        res = new Node40B540((float)bestX + 0.5f, (float)bestY + 0.5f, 1.0f, r, r, 1.0f, tp, nm);
+    else
+        res = new Node40B540((float)bestX, (float)bestY, 1.0f, r, r, 1.0f, tp, nm);
+    st->state_10c = 0;
+    return res;
+#endif
+}
+
 // 0x562520 — mark slot i of the +0xF20 table when its count is positive.
 MATCH_FUNC(0x562520)
 void C_cluster_55FA40::SetSlot_562520(int i)
@@ -1318,6 +2407,557 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
     }
     list_2f0.Add(o->id_4);
     return 1;
+}
+
+// 0x5633D0 — time-sliced rebuild of the AI's placement map (the global byte
+// grid 0x7519F0). st[0] is the phase (0 init, 1 own records, 2 terrain rect,
+// 3 +0x338 objects, 4 +0x2BC records, 5 slot paths, 8 done), st[1]/st[3] the
+// resume cursors, st[2] the 0x5673D0 pick. Returns 0 when the time budget ran
+// out (call again), 1 when finished.
+// WIP (full size, logic and switch/jump tables match; ours 6624 incl. tables vs 6539
+// without): (1) phase 1 cross-jumping: SP5 tail-merges more than the original, which
+// only shares the final `mov ecx,0x7519F0; call 0x4739A0` (jmp +0x936). Ours merges
+// mode-1 case 15 into mode-11 case 7's Clamp+Decay tail, mode-2 case 0x21 into case 7,
+// and mode-2 case 7's second Decay(15) into the default Decay(5) (it hoists `push 5`
+// above the arg loads to grow the tail); the stores of pt2 then schedule differently.
+// Tried: goto labels per case, case 7 first in mode 1 (keeps it unmerged), both worse.
+// (2) frame slots: original w at [esp+0x6c], ry [0x28], c/b [0x20]; ours packs w/ry at
+// [0x20]. (3) `cmp byte [rec+0xd],1` vs ours `mov cl,..; cmp cl,1` (record CSE).
+extern char g_7519F0;
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "ui/C_cluster_49B030.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "engine-late/C_vt62D238.hpp"
+extern C_cluster_49B030* g_66db74;
+#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
+WIP_FUNC(0x5633D0)
+int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
+                                   unsigned int start, unsigned int budget, int* st)
+{
+#ifndef MATCHED_NATIVE
+    int w = width_2ac;
+    int h = height_2b0;
+    if (st[0] == 0) {
+        if (mode == 3 || mode == 12)
+            MAP_5633D0.Fill_473500(100);
+        else
+            MAP_5633D0.Fill_473500(60);
+        MAP_5633D0.Set_473AA0(0xff);
+        if (mode == 3 || mode == 12 || mode == 4 || mode == 0) {
+            for (int x = 0; x < w; x++)
+                for (int y = 0; y < h; y++)
+                    if (x < 5 || x > w - 5 || y < 5 || y > h - 5)
+                        MAP_5633D0.Lower_473930(x, y, 0x3c);
+        }
+        st[0] = 1;
+        st[1] = -1;
+        if (timeGetTime() - start >= budget)
+            return 0;
+    }
+    if (st[0] == 1) {
+        if (st[1] == -1) {
+            st[2] = (mode == 1) ? Pick_5673D0() : -1;
+            st[1] = 0;
+            st[3] = 0;
+        }
+        for (; st[1] < 4; st[3] = 0, st[1]++) {
+            if (st[1] == 1 && mode != 2 && mode != 1 && mode != 11 && mode != 9)
+                continue;
+            for (; st[3] < counts_115c[st[1]]; st[3]++) {
+                if (recs_114c[st[1]][st[3]].b_d == 1)
+                    continue;
+                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(recs_114c[st[1]][st[3]].id_0);
+                if (!o)
+                    continue;
+                int pt[2];
+                int pt2[2];
+                int c[2];
+                float rx = o->type_8->f34;
+                float ry = o->type_8->f38;
+                pt[0] = (int)(o->x_38 - rx - 0.5f);
+                pt[1] = (int)(o->y_3c - ry - 0.5f);
+                Clamp_564E20(pt);
+                pt2[0] = (int)(ry + o->x_38 + 0.5f);
+                pt2[1] = (int)(ry + o->y_3c + 0.5f);
+                Clamp_564E20(pt2);
+                c[0] = (int)o->x_38;
+                c[1] = (int)o->y_3c;
+                Clamp_564E20(c);
+                MAP_5633D0.Set_4736C0(c[0], c[1], 0xff);
+                if (mode == 1) {
+                    switch (o->type_8->f16) {
+                    case 8:
+                    case 0x20: {
+                        unsigned char k = 1;
+                        if ((st[2] == 3 && o->type_8->f16 == 0x20) || (st[2] == 2 && o->type_8->f16 == 8))
+                            k = 2;
+                        pt[0]--; pt[1]--;
+                        Clamp_564E20(pt);
+                        pt2[0]++; pt2[1]++;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], k << 3);
+                        pt[0] -= 3; pt[1] -= 3;
+                        Clamp_564E20(pt);
+                        pt2[0] += 3; pt2[1] += 3;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], k << 2);
+                        pt[0] -= 5; pt[1] -= 5;
+                        Clamp_564E20(pt);
+                        pt2[0] += 5; pt2[1] += 5;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], k << 1);
+                        break;
+                    }
+                    case 15:
+                        pt[0]--; pt[1]--;
+                        Clamp_564E20(pt);
+                        pt2[0]++; pt2[1]++;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
+                        break;
+                    case 7:
+                        pt[0] -= 5; pt[1] -= 5;
+                        Clamp_564E20(pt);
+                        pt2[0] += 5; pt2[1] += 5;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
+                        break;
+                    }
+                } else if (mode == 2) {
+                    Type55FA40* t = o->type_8;
+                    switch (t->f16) {
+                    case 8:
+                    case 0x20:
+                        pt[0] -= 3; pt[1] -= 3;
+                        Clamp_564E20(pt);
+                        pt2[0] += 3; pt2[1] += 3;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
+                        break;
+                    case 9:
+                    case 10:
+                        if (player_100->f0f0->f9fc > 0) {
+                            pt[0] -= 5; pt[1] -= 5;
+                            Clamp_564E20(pt);
+                            pt2[0] += 5; pt2[1] += 5;
+                            Clamp_564E20(pt2);
+                            MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], 5);
+                        }
+                        break;
+                    case 0x21:
+                        if (t->f10 == 0x7e || t->f10 == 0x59)
+                            break;
+                        pt[0] -= 3; pt[1] -= 3;
+                        Clamp_564E20(pt);
+                        pt2[0] += 3; pt2[1] += 3;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 15);
+                        break;
+                    case 7:
+                        pt[0]--; pt[1]--;
+                        Clamp_564E20(pt);
+                        pt2[0]++; pt2[1]++;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 15);
+                        pt[0] -= 2; pt[1] -= 2;
+                        Clamp_564E20(pt);
+                        pt2[0] += 2; pt2[1] += 2;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 15);
+                        break;
+                    case 15:
+                        pt[0]--; pt[1]--;
+                        Clamp_564E20(pt);
+                        pt2[0]++; pt2[1]++;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 5);
+                        break;
+                    }
+                } else if (mode == 11) {
+                    switch (o->type_8->f16) {
+                    case 8:
+                    case 0x20:
+                        pt[0] -= 3; pt[1] -= 3;
+                        Clamp_564E20(pt);
+                        pt2[0] += 3; pt2[1] += 3;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
+                        break;
+                    case 7:
+                        pt[0] -= 5; pt[1] -= 5;
+                        Clamp_564E20(pt);
+                        pt2[0] += 5; pt2[1] += 5;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
+                        break;
+                    case 15:
+                        pt[0]--; pt[1]--;
+                        Clamp_564E20(pt);
+                        pt2[0]++; pt2[1]++;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], 0xc);
+                        pt[0] -= 3; pt[1] -= 3;
+                        Clamp_564E20(pt);
+                        pt2[0] += 3; pt2[1] += 3;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], 4);
+                        pt[0] -= 5; pt[1] -= 5;
+                        Clamp_564E20(pt);
+                        pt2[0] += 5; pt2[1] += 5;
+                        Clamp_564E20(pt2);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], 1);
+                        break;
+                    }
+                } else {
+                    if (o->type_8->f16 != 15) {
+                        pt[0] -= 2; pt[1] -= 2;
+                        Clamp_564E20(pt);
+                        pt2[0] += 2; pt2[1] += 2;
+                        Clamp_564E20(pt2);
+                    }
+                    MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 5);
+                }
+                if (timeGetTime() - start >= budget) {
+                    st[3]++;
+                    return 0;
+                }
+            }
+        }
+        st[0] = 2;
+        st[1] = lo[0];
+        if (timeGetTime() - start >= budget)
+            return 0;
+    }
+    if (st[0] == 2) {
+        Map55FA40* map = player_100->f0f0->world_8c->map_34;
+        for (; st[1] <= hi[0]; st[1]++) {
+            for (int y = lo[1]; y <= hi[1]; y++) {
+                unsigned char t = map->Terrain_481740((short)st[1], (short)y);
+                if (g_66db74->rows_1C[y][st[1]] & 0x4003)
+                    MAP_5633D0.Set_4736C0(st[1], y, 0xff);
+                if (mode != 2 && mode != 3 && mode != 7) {
+                    if (t == 1 || (t > 0x15 && t <= 0x17)) {
+                        int a[2];
+                        int b[2];
+                        a[1] = y - 3;
+                        a[0] = st[1] - 3;
+                        b[0] = st[1] + 3;
+                        b[1] = y + 3;
+                        Clamp_564E20(a);
+                        Clamp_564E20(b);
+                        MAP_5633D0.Set_4736C0(st[1], y, 0xff);
+                        MAP_5633D0.Decay_4739A0(a[0], a[1], b[0], b[1], 10);
+                    }
+                }
+                if (mode == 3 || mode == 0)
+                    MAP_5633D0.Raise_4737A0(st[1], y, map->rows_8e8c[y][st[1]].f6);
+            }
+            if (timeGetTime() - start >= budget) {
+                st[1]++;
+                return 0;
+            }
+        }
+        for (int i = 0; i < count_f78; i++) {
+            if (recs_f7c[i].id_0 == -1)
+                continue;
+            if (recs_f7c[i].kind_a != player_100->f0f0->id_9c)
+                continue;
+            int a[2];
+            int b[2];
+            a[0] = recs_f7c[i].x0_5 - 4;
+            a[1] = recs_f7c[i].y0_6 - 4;
+            Clamp_564E20(a);
+            b[0] = recs_f7c[i].x1_7 + 4;
+            b[1] = recs_f7c[i].y1_8 + 4;
+            Clamp_564E20(b);
+            if (mode == 3 || mode == 4)
+                MAP_5633D0.FillRectAt_473820(a[0], a[1], b[0], b[1], 1);
+            else if (g_6645c4->field_41c->world_time_10 - recs_f7c[i].time_10 < 300000)
+                MAP_5633D0.Decay_4739A0(a[0], a[1], b[0], b[1], 0x10);
+        }
+        st[0] = 3;
+        if (timeGetTime() - start >= budget)
+            return 0;
+    }
+    if (st[0] == 3) {
+        if (mode == 1 || mode == 2 || mode == 11 || mode == 12 || mode == 3 || mode == 4 ||
+            mode == 0 || mode == 5 || mode == 6 || mode == 10 || mode == 8 || mode == 9) {
+            for (int i = 0; i < list_338.count; i++) {
+                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
+                if (!o)
+                    continue;
+                int cat = Category_564F60(o->type_8->f10);
+                int p[2];
+                int q[2];
+                Bounds_5676C0(o, cat, mode, p, q);
+                if (cat == 9 && mode != 8 && mode != 6) {
+                    p[0] -= 3; p[1] -= 3;
+                    q[0] += 3; q[1] += 3;
+                }
+                Clamp_564E20(p);
+                Clamp_564E20(q);
+                MAP_5633D0.FillRect_473710(p[0], p[1], q[0], q[1], 0xff);
+                if (mode == 3 || mode == 12 || mode == 0) {
+                    float r;
+                    if (cat == 3)
+                        r = ((C_vt61CE24*)o)->F_474800();
+                    else
+                        r = o->type_8->f2c;
+                    if (mode != 3 && mode != 12)
+                        r *= 0.5f;
+                    if (cat == 9)
+                        r *= 0.5f;
+                    if (cat != 3 && mode != 12 && r >= 6.0f)
+                        r = 6.0f;
+                    int d = (int)r;
+                    int u[2];
+                    int v[2];
+                    u[0] = p[0] - d;
+                    u[1] = p[1] - d;
+                    Clamp_564E20(u);
+                    v[0] = d + q[0];
+                    v[1] = d + q[1];
+                    Clamp_564E20(v);
+                    if (mode == 0) {
+                        if (cat == 3)
+                            MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], 10);
+                        else
+                            MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
+                    } else if (mode == 3) {
+                        if (cat == 3) {
+                            MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
+                            float e = r * 0.5f;
+                            MAP_5633D0.Decay_4739A0((int)(u[0] + e), (int)(u[1] + e),
+                                                    (int)(v[0] - e), (int)(v[1] - e), 10);
+                        }
+                    } else if (mode == 12) {
+                        MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 0x14);
+                    } else {
+                        MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
+                    }
+                } else if (mode == 1 || mode == 2 || mode == 11) {
+                    float r = o->type_8->f2c;
+                    if (r >= 6.0f)
+                        r = 6.0f;
+                    if (cat == 9)
+                        r *= 0.5f;
+                    else if (cat == 1 || cat == 2 || cat == 11)
+                        r = 5.0f;
+                    int d = (int)r;
+                    int u[2];
+                    int v[2];
+                    u[0] = p[0] - d;
+                    u[1] = p[1] - d;
+                    Clamp_564E20(u);
+                    v[0] = d + q[0];
+                    v[1] = d + q[1];
+                    Clamp_564E20(v);
+                    MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
+                } else if (mode == 9) {
+                    float r = o->type_8->f2c;
+                    if (r >= 6.0f)
+                        r = 6.0f;
+                    if (cat == 1 || cat == 2 || cat == 11)
+                        r = 5.0f;
+                    int d = (int)r;
+                    int u[2];
+                    int v[2];
+                    u[0] = p[0] - d;
+                    u[1] = p[1] - d;
+                    Clamp_564E20(u);
+                    v[0] = d + q[0];
+                    v[1] = d + q[1];
+                    Clamp_564E20(v);
+                    MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
+                } else if (mode == 5) {
+                    float r = o->type_8->f2c;
+                    if (r >= 6.0f)
+                        r = 6.0f;
+                    if (cat == 9)
+                        r *= 0.25f;
+                    int d = (int)r * 2;
+                    int u[2];
+                    int v[2];
+                    u[0] = p[0] - d;
+                    u[1] = p[1] - d;
+                    Clamp_564E20(u);
+                    v[0] = d + q[0];
+                    v[1] = d + q[1];
+                    Clamp_564E20(v);
+                    MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 0x3c);
+                } else if (mode == 8) {
+                    if (cat == 9 || cat == 2 || cat == 8) {
+                        float r = o->type_8->f2c;
+                        if (r >= 6.0f)
+                            r = 6.0f;
+                        unsigned char val = 0x3c;
+                        switch (cat) {
+                        case 9:
+                            val = 0xf0;
+                            break;
+                        case 8:
+                            val = 0x3c;
+                            break;
+                        case 2:
+                            val = 0x78;
+                            break;
+                        }
+                        int d = (int)r;
+                        int u[2];
+                        int v[2];
+                        u[0] = p[0] - d;
+                        u[1] = p[1] - d;
+                        Clamp_564E20(u);
+                        v[0] = d + q[0];
+                        v[1] = d + q[1];
+                        Clamp_564E20(v);
+                        MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
+                        int e = d / 2;
+                        u[0] = p[0] - e;
+                        u[1] = p[1] - e;
+                        Clamp_564E20(u);
+                        v[0] = e + q[0];
+                        v[1] = e + q[1];
+                        Clamp_564E20(v);
+                        MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
+                        d = d / 3;
+                        u[0] = p[0] - d;
+                        u[1] = p[1] - d;
+                        Clamp_564E20(u);
+                        v[0] = d + q[0];
+                        v[1] = d + q[1];
+                        Clamp_564E20(v);
+                        MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
+                    }
+                } else if (mode == 6) {
+                    float r = o->type_8->f2c;
+                    if (r >= 6.0f)
+                        r = 6.0f;
+                    unsigned char val = 0x3c;
+                    switch (cat) {
+                    case 9:
+                        val = 0xf0;
+                        break;
+                    case 3:
+                    case 12:
+                        val = 0xb4;
+                        break;
+                    case 2:
+                    case 8:
+                    case 10:
+                        val = 0x78;
+                        break;
+                    }
+                    int d = (int)r;
+                    int u[2];
+                    int v[2];
+                    u[0] = p[0] - d;
+                    u[1] = p[1] - d;
+                    Clamp_564E20(u);
+                    v[0] = d + q[0];
+                    v[1] = d + q[1];
+                    Clamp_564E20(v);
+                    MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
+                    int e = d / 2;
+                    u[0] = p[0] - e;
+                    u[1] = p[1] - e;
+                    Clamp_564E20(u);
+                    v[0] = e + q[0];
+                    v[1] = e + q[1];
+                    Clamp_564E20(v);
+                    MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
+                    d = d / 3;
+                    u[0] = p[0] - d;
+                    u[1] = p[1] - d;
+                    Clamp_564E20(u);
+                    v[0] = d + q[0];
+                    v[1] = d + q[1];
+                    Clamp_564E20(v);
+                    MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
+                }
+            }
+        }
+        st[0] = 4;
+        if (timeGetTime() - start >= budget)
+            return 0;
+    }
+    if (st[0] == 4) {
+        for (int i = 0; i < count_2b8; i++) {
+            if (recs_2bc[i].id_0 == -1)
+                continue;
+            Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
+            if (!o)
+                continue;
+            if (o->f48 > 2)
+                continue;
+            if (!M_5605B0(o))
+                continue;
+            int ally = player_100->f0f0->Check_1c(recs_2bc[i].b_b);
+            int cat = Category_564F60(o->type_8->f10);
+            int p[2];
+            int q[2];
+            Bounds_5676C0(o, cat, -1, p, q);
+            if (full) {
+                if (!ally) {
+                    int d = (int)o->type_8->f2c;
+                    int u[2];
+                    int v[2];
+                    u[0] = p[0] - d - 2;
+                    u[1] = p[1] - d - 2;
+                    Clamp_564E20(u);
+                    v[0] = q[0] + d + 2;
+                    v[1] = q[1] + d + 2;
+                    Clamp_564E20(v);
+                    MAP_5633D0.FillRect_473710(u[0], u[1], v[0], v[1], 0xff);
+                    continue;
+                }
+            } else if (!ally && (cat == 3 || cat == 9 || o->type_8->f10 == 0x52)) {
+                float r = ((C_vt61CE24*)o)->F_474800();
+                p[0] = (int)(p[0] - r + 0.5f);
+                p[1] = (int)(p[1] - r + 0.5f);
+                q[0] = (int)(q[0] + r + 0.5f);
+                q[1] = (int)(q[1] + r + 0.5f);
+            }
+            MAP_5633D0.FillRect_473710(p[0], p[1], q[0], q[1], 0xff);
+        }
+        st[0] = 5;
+        if (timeGetTime() - start >= budget)
+            return 0;
+    }
+    if (st[0] == 5) {
+        if (mode) {
+            for (int k = 0; k < 2; k++) {
+                if (!slots_f20[k].flag_0)
+                    continue;
+                for (int j = 0; j < slots_f20[k].count_4; j++) {
+                    Entry55FA40* e = &slots_f20[k].entries_28[j];
+                    int x = e->x0_18;
+                    int x1 = e->x1_20;
+                    if (x != x1 && e->y0_1c != e->y1_24) {
+                        int y = e->y0_1c;
+                        int dx = (x >= x1) ? -1 : 1;
+                        int dy = (y >= e->y1_24) ? -1 : 1;
+                        x -= dx;
+                        y -= dy;
+                        do {
+                            x += dx;
+                            y += dy;
+                            MAP_5633D0.Set_4736C0(x, y, 0xff);
+                        } while (x != e->x1_20);
+                    } else {
+                        MAP_5633D0.FillRect_473710(x, e->y0_1c, x1, e->y1_24, 0xff);
+                    }
+                }
+            }
+        } else {
+            player_100->attrs.Paint_580290(&MAP_5633D0);
+        }
+        st[0] = 8;
+    }
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 // 0x564E20 — clamp a map point into [0,width) x [0,height); 1 if it moved.

@@ -185,6 +185,173 @@ void C_vt62694C::Show_51D400(char* text, char show)
     }
 }
 
+// 0x51D500 — fill the 20 rows with the game-settings summary: hide every row,
+// then one "<label>: <value>" line per setting (map type/size, difficulty,
+// resources, age, victory, ...), each via sprintf into `out`, row text
+// (slot +0xFC) and activate.
+#ifndef MATCHED_NATIVE
+#include <stdio.h>
+#pragma intrinsic(strcpy)
+#define ROW51D500() \
+    ((C_pnl_txt*)rows_7e8[row])->slot_63(out, 0); \
+    rows_7e8[row]->slot_05(1); \
+    row++
+MATCH_FUNC(0x51D500)
+void C_vt62694C::Refresh_51D500()
+{
+    char a[500];
+    char out[500];
+    char c[500];
+    int row;
+    C_vt621F6C* self = (C_vt621F6C*)this;
+    for (int i = 0; i < 20; i++)
+        rows_7e8[i]->slot_05(0);
+    if (g_6645c4->Get928_421760()) {
+        sprintf(out, self->GetString_4A2180(0x25ed), g_6645c4->Ptr9A9_4217A0());
+        row = 3;
+    } else {
+        if (g_6645c4->Get_5BB140())
+            self->Hook_4A2140(0x2617, a, 500);
+        else if (g_6645c4->Get_5BB150())
+            self->Hook_4A2140(0x2619, a, 500);
+        else
+            self->Hook_4A2140(0x25b5, a, 500);
+        sprintf(out, self->GetString_4A2180(0x25ed), a);
+        row = 1;
+    }
+    if (g_6645c4->IsZero928_421770()) {
+        switch (g_6645c4->Get_5BAD70()) {
+        case 0: strcpy(a, self->GetString_4A2180(0x2973)); break;
+        case 1: strcpy(a, self->GetString_4A2180(0x2974)); break;
+        case 2: strcpy(a, self->GetString_4A2180(0x2975)); break;
+        case 3: strcpy(a, self->GetString_4A2180(0x2976)); break;
+        case 4: strcpy(a, self->GetString_4A2180(0x2977)); break;
+        case 5: strcpy(a, self->GetString_4A2180(0x2978)); break;
+        }
+        sprintf(out, self->GetString_4A2180(0x25da), a);
+        ROW51D500();
+        switch (g_6645c4->Get_5BAEA0()) {
+        case 9: strcpy(a, g_6645c4->slot08_41C900(0x2a7b)); break;
+        case 10: strcpy(a, g_6645c4->slot08_41C900(0x2a7c)); break;
+        case 11: strcpy(a, g_6645c4->slot08_41C900(0x2a7d)); break;
+        case 12: strcpy(a, g_6645c4->slot08_41C900(0x2a7e)); break;
+        case 13: strcpy(a, g_6645c4->slot08_41C900(0x2a7f)); break;
+        case 14: strcpy(a, g_6645c4->slot08_41C900(0x2a80)); break;
+        case 15: strcpy(a, g_6645c4->slot08_41C900(0x2a81)); break;
+        case 16: strcpy(a, g_6645c4->slot08_41C900(0x2a82)); break;
+        case 17: strcpy(a, g_6645c4->slot08_41C900(0x2a83)); break;
+        case 18: strcpy(a, g_6645c4->slot08_41C900(0x2a84)); break;
+        case 19: strcpy(a, g_6645c4->slot08_41C900(0x2a85)); break;
+        case 20: strcpy(a, g_6645c4->slot08_41C900(0x2a86)); break;
+        case 21: strcpy(a, g_6645c4->slot08_41C900(0x2a87)); break;
+        case 22: strcpy(a, g_6645c4->slot08_41C900(0x2a88)); break;
+        case 23: strcpy(a, g_6645c4->slot08_41C900(0x2a89)); break;
+        case 24: strcpy(a, g_6645c4->slot08_41C900(0x2a8a)); break;
+        default: strcpy(a, g_6645c4->Get_5BAEB0()); break;
+        }
+        sprintf(out, self->GetString_4A2180(0x25b6), a);
+        ROW51D500();
+    }
+    if (!g_6645c4->Get_5BB150()) {
+        switch (g_6645c4->Get_5BAF50()) {
+        case 1:
+            strcpy(a, self->GetString_4A2180(0x10e1));
+            sprintf(out, self->GetString_4A2180(0x25bc), a);
+            ROW51D500();
+            break;
+        case 7:
+            strcpy(a, self->GetString_4A2180(0x10e9));
+            sprintf(out, self->GetString_4A2180(0x25be), a, g_6645c4->Get_5BAF60() / 10);
+            ROW51D500();
+            break;
+        case 8:
+            strcpy(a, self->GetString_4A2180(0x10ea));
+            sprintf(out, self->GetString_4A2180(0x25be), a, g_6645c4->Get_5BAF60());
+            ROW51D500();
+            break;
+        case 9:
+            strcpy(a, self->GetString_4A2180(0x10ec));
+            sprintf(out, self->GetString_4A2180(0x25bc), a);
+            ROW51D500();
+            break;
+        default:
+            if (g_6645c4->IsZero928_421770())
+                strcpy(a, self->GetString_4A2180(0x10ec));
+            else
+                strcpy(a, self->GetString_4A2180(0x10e7));
+            sprintf(out, self->GetString_4A2180(0x25bc), a);
+            ROW51D500();
+            break;
+        }
+    }
+    int v = g_6645c4->Get_5BB120();
+    if (v == 0)
+        self->Hook_4A2140(0x10e7, a, 500);
+    else if (v == 1)
+        self->Hook_4A2140(0x106e, a, 500);
+    else
+        self->Hook_4A2140(v + 0x1067, a, 500);
+    sprintf(out, self->GetString_4A2180(0x25e4), a);
+    ROW51D500();
+    v = g_6645c4->Get_5BB110();
+    if (v == 0)
+        self->Hook_4A2140(0x10e7, a, 500);
+    else
+        self->Hook_4A2140(v + 0x25e5, a, 500);
+    sprintf(out, self->GetString_4A2180(0x25e5), a);
+    ROW51D500();
+    if (g_6645c4->Get_5BB0F0())
+        self->Hook_4A2140(0xfa4, a, 500);
+    else
+        self->Hook_4A2140(0xfa3, a, 500);
+    sprintf(out, self->GetString_4A2180(0x25e9), a);
+    ROW51D500();
+    if (g_6645c4->Get_5BAD50())
+        strcpy(a, self->GetString_4A2180(0xfa3));
+    else
+        strcpy(a, self->GetString_4A2180(0xfa4));
+    sprintf(out, self->GetString_4A2180(0x25b8), a);
+    ROW51D500();
+    if (g_6645c4->Get_5BB100())
+        self->Hook_4A2140(0xfa3, a, 500);
+    else
+        self->Hook_4A2140(0xfa4, a, 500);
+    sprintf(out, self->GetString_4A2180(0x25ec), a);
+    ROW51D500();
+    if (g_6645c4->Get9AA_4217C0()) {
+        if (g_6645c4->Get9AE_421800())
+            strcpy(a, self->GetString_4A2180(0xfa3));
+        else
+            strcpy(a, self->GetString_4A2180(0xfa4));
+        sprintf(out, self->GetString_4A2180(0x25bb), a);
+        ROW51D500();
+    }
+    sprintf(out, self->GetString_4A2180(0x25f0), g_6645c4->Get_5BB160());
+    ROW51D500();
+    if (g_6645c4->Get9AA_4217C0()) {
+        if (g_6645c4->Get9CC_421D20() == 1.0f)
+            self->Hook_4A2140(0x332d, c, 500);
+        else if (g_6645c4->Get9CC_421D20() == 1.5f)
+            self->Hook_4A2140(0x332e, c, 500);
+        else
+            self->Hook_4A2140(0x332f, c, 500);
+        if (g_6645c4->GetC9_421D50())
+            sprintf(out, self->GetString_4A2180(0x2643), c);
+        else
+            sprintf(out, self->GetString_4A2180(0x2644), c);
+        ROW51D500();
+        if (g_6645c4->GetCA_421D60())
+            self->Hook_4A2140(0xfa3, a, 500);
+        else
+            self->Hook_4A2140(0xfa4, a, 500);
+        sprintf(out, self->GetString_4A2180(0x2645), a);
+        ROW51D500();
+    }
+}
+#undef ROW51D500
+#pragma function(strcpy)
+#endif
+
 // 0x51DFC0 — slot +0x64: pass the message to the "MP Setup Screen" while a
 // multiplayer game (or its launcher) is active, else to the "Main Menu".
 #ifndef MATCHED_NATIVE

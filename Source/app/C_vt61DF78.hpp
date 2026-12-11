@@ -58,7 +58,7 @@ public:
     virtual void slot_002();
     virtual void slot03_41BC00(int v);      // +0x0C (alias SetInt_41BC00)
     virtual void slot_004(int a, int b);    // +0x10
-    virtual void slot_005();
+    virtual void slot_005(short id);        // +0x14 (0x5DFF50 passes a unit word)
     virtual void slot_006();
     virtual void slot07_41C950(int type, int id, char* buf, int len);  // +0x1C string by type/id
     virtual char* slot08_41C900(int id);    // +0x20 string by id (alias M_41C900)

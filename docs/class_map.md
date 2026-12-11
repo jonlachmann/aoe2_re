@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6011 |
-| wip | 432 |
+| matched | 6025 |
+| wip | 459 |
 | verified | 0 |
-| lifted | 1082 |
+| lifted | 1041 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -147,7 +147,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6244B8` | `C_vt6244B8` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624614` | `C_vt624614` | 87 | 2 | panel_ez | 87 | 2 |
 | `0x624770` | `C_scr_cred` | 73 | 1 | scr_cred | 70 | 4 |
-| `0x624914` | `C_scr_game` | 87 | 1 | panel_ez, scr_game | 81 | 7 |
+| `0x624914` | `C_scr_game` | 87 | 1 | panel_ez, scr_game | 83 | 5 |
 | `0x624AF4` | `C_vt624AF4` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624CD0` | `C_vt624CD0` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624E2C` | `C_vt624E2C` | 87 | 0 | panel_ez | 85 | 2 |
@@ -155,21 +155,21 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6251E4` | `C_vt6251E4` | 87 | 3 | panel_ez | 87 | 3 |
 | `0x625340` | `C_vt625340` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x62551C` | `C_vt62551C` | 87 | 0 | panel_ez | 85 | 2 |
-| `0x6256F8` | `C_vt6256F8` | 93 | 0 | panel_ez | 89 | 4 |
-| `0x6258F8` | `C_vt6258F8` | 93 | 0 | panel_ez | 87 | 6 |
+| `0x6256F8` | `C_vt6256F8` | 93 | 0 | panel_ez | 90 | 3 |
+| `0x6258F8` | `C_vt6258F8` | 93 | 0 | panel_ez | 88 | 5 |
 | `0x625A6C` | `C_vt625A6C` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x625C48` | `C_vt625C48` | 87 | 1 | panel_ez | 85 | 3 |
 | `0x625DA4` | `C_vt625DA4` | 87 | 1 | panel_ez | 86 | 2 |
 | `0x625F80` | `C_TRIBE_Screen_Options` | 87 | 3 | TRIBE_Screen_Options, panel_ez | 87 | 3 |
 | `0x62615C` | `C_vt62615C` | 87 | 1 | panel_ez | 85 | 3 |
-| `0x626338` | `C_scr_sed` | 87 | 2 | panel_ez, scr_sed | 84 | 5 |
+| `0x626338` | `C_scr_sed` | 87 | 2 | panel_ez, scr_sed | 85 | 4 |
 | `0x626614` | `C_vt626614` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x6267F0` | `C_vt6267F0` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x62694C` | `C_vt62694C` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x626B28` | `C_scr_vc` | 87 | 1 | panel_ez, scr_vc | 86 | 2 |
 | `0x626E04` | `C_tpnl_obj` | 64 | 0 | tpnl_obj | 57 | 7 |
 | `0x627094` | `C_vt627094` | 186 | 0 | — | 178 | 8 |
-| `0x627428` | `C_vt627428` | 226 | 4 | — | 192 | 38 |
+| `0x627428` | `C_vt627428` | 226 | 4 | — | 193 | 37 |
 | `0x627844` | `C_vt627844` | 223 | 0 | — | 196 | 27 |
 | `0x627D48` | `C_vt627D48` | 1 | 1 | — | 2 | 0 |
 | `0x627D4C` | `C_vt627D4C` | 186 | 0 | — | 178 | 8 |
@@ -205,7 +205,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x629B70` | `C_vt629B70` | 1 | 1 | — | 2 | 0 |
 | `0x629B74` | `C_vt629B74` | 16 | 1 | — | 15 | 2 |
 | `0x629C38` | `C_vt629C38` | 1 | 1 | — | 2 | 0 |
-| `0x629C5C` | `C_vt629C5C` | 17 | 3 | — | 17 | 3 |
+| `0x629C5C` | `C_vt629C5C` | 17 | 3 | — | 19 | 1 |
 | `0x629E10` | `C_vt629E10` | 57 | 0 | — | 49 | 8 |
 | `0x629EF4` | `C_vt629EF4` | 57 | 0 | — | 49 | 8 |
 | `0x629FD8` | `C_vt629FD8` | 57 | 1 | — | 49 | 9 |
@@ -596,14 +596,14 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Functions with no class evidence
 | Region | Functions | Matched | WIP | Left |
 |---|---|---|---|---|
-| app | 299 | 284 | 10 | 5 |
+| app | 299 | 285 | 10 | 4 |
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 165 | 17 | 100 |
-| game | 425 | 395 | 19 | 11 |
-| gfx | 381 | 314 | 22 | 45 |
+| game | 425 | 395 | 21 | 9 |
+| gfx | 381 | 314 | 26 | 41 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1212 | 1037 | 84 | 91 |
-| ui | 1161 | 989 | 89 | 83 |
+| sim | 1212 | 1040 | 89 | 83 |
+| ui | 1161 | 992 | 96 | 73 |
 | xaudio | 138 | 114 | 14 | 10 |
 
 ## Skeleton tree

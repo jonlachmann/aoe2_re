@@ -73,6 +73,7 @@ public:
     const char* TypeName_570710();
     const char* TaskName_570AF0();
     int Split_5708B0(C_vt629C5C* ai);
+    void Save_56FF90(int fd);
     int Remove_5707E0(int id);
     void Update_570150(C_vt629C5C* ai);
     int Has_570A70(int id);

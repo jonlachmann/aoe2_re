@@ -954,6 +954,654 @@ void C_TribeWorld::Shutdown_5CA1C0()
 #endif
 }
 
+// 0x5CA7E0 — slot +0xE8: start a new game world. Reset the rate table and the
+// +0x238 block, rebuild the +0x2A0 object, run the base start 0x5E5450, set
+// up the initial diplomacy (allied players also get each other's town
+// center / dock in view, 0x14C), the chat groups, the game-settings text
+// (obj_6c 0x4CF700), the victory settings, the starting-unit hand-out per
+// civ, the starting resources, the starting age, the per-player score
+// categories, the AI scripts in data\load\*.per and the +0x298 object.
+// WIP: same size (8288 bytes) and block structure; left are allocation
+// choices: the any_team_mate loop keeps `me` in ebx and reloads it (orig:
+// compares against its spill slot [esp+0x1c], grp at [esp+0x18]; ours has
+// the two slots swapped), the constant 1 lands in ebx before the
+// Get_5BB140 bonus loop instead of the Get_5BB150 one, and the .per loop
+// keeps `any` on the stack with the name pointer in edi (orig: any in edi,
+// names in ebx). Tried: loop var / declaration orders, block-scoped loop
+// vars, found-flag and goto layouts, one shared pl/me/any local (best).
+#ifndef MATCHED_NATIVE
+#include "game/C_global_66451C.hpp"
+#include "game/S422D50.hpp"
+#include "sim/C_vt62C47C.hpp"
+#include "sim/S5CGetBulk.hpp"
+#include "sim/S5CSetBulk.hpp"
+#include "ui/S4CGetBulk.hpp"
+#include "engine-late/C_cluster_5C30C0.hpp"
+#include "sim/T5BB.hpp"
+extern void __cdecl sub_55A010();
+extern S422D50* g_664524;
+extern char g_662be0[];
+class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
+struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
+struct T5CA7E0Proto { char pad_00[0x10]; short id_10; };
+struct T5CA7E0Item { char pad_00[8]; T5CA7E0Proto* proto_8; };
+class T5CA7E0List {
+public:
+    char pad_00[4];
+    T5CA7E0Item** items_4;        // +0x04
+    int count_8;                  // +0x08
+    T5CA7E0Unit* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+};
+class T5CA7E0Player {             // local view kept: players_4c entries with the slots this body calls
+public:
+#define V5CA(n) virtual void V5CA_##n();
+    V5CA(00) V5CA(01) V5CA(02) V5CA(03) V5CA(04) V5CA(05) V5CA(06)
+    virtual int IsAlly_1C(int player);                          // +0x1C
+    V5CA(08) V5CA(09) V5CA(0a) V5CA(0b) V5CA(0c) V5CA(0d) V5CA(0e) V5CA(0f)
+    V5CA(10) V5CA(11) V5CA(12) V5CA(13) V5CA(14) V5CA(15) V5CA(16) V5CA(17)
+    V5CA(18) V5CA(19) V5CA(1a) V5CA(1b) V5CA(1c)
+    virtual void SetAttr_74(short id, float v);                 // +0x74
+    virtual void Notify_78(short id, float amount, int flag);   // +0x78
+    V5CA(1f) V5CA(20) V5CA(21) V5CA(22) V5CA(23) V5CA(24) V5CA(25) V5CA(26) V5CA(27) V5CA(28)
+    virtual void Reveal_A4(int type, float x, float y, float z, int a5);   // +0xA4
+#undef V5CA
+    char pad_04[0x74 - 4];
+    int* masters_74;              // +0x74
+    T5CA7E0List* list_78;         // +0x78
+    char pad_7c[0x84 - 0x7c];
+    C_cluster_5C30C0* score_84;   // +0x84
+    char pad_88[0xa2 - 0x88];
+    unsigned char type_a2;        // +0xA2 (1 = human)
+    char pad_a3[0xa8 - 0xa3];
+    float* attr_a8;               // +0xA8
+    char pad_ac[0x155 - 0xac];
+    unsigned char civ_155;        // +0x155
+    char pad_156[0x15c - 0x156];
+    short w_15c;                  // +0x15C
+    char pad_15e[0x1674 - 0x15e];
+    class S539870* sites_1674;    // +0x1674 (0x5CD6B0)
+    char pad_1678[0x16c0 - 0x1678];
+    class C_cluster_5942E0* obj_16c0; // +0x16C0 (0x5CD6B0)
+    void M_5A47A0(short p, char v);
+    void Age_59FB00(int a);
+    void Res_59FCF0();
+    int Get_48F970();
+};
+struct T5CA7E0Civ { char pad_00[0x24]; float* attr_24; char pad_28[0x2c - 0x28]; short w_2c; };
+class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void Give_08(short id, T5CA7E0Player* p); };
+struct T5CA7E0Sim { char pad_00[0x25c0]; C_global_66451C* comm_25c0; };
+class T5CA7E0Obj74 { public: void Init_4873F0(int a); };
+class T5CA7E0Obj298 { public: T5CA7E0Obj298(C_TribeWorld* w); char pad_00[0x30]; };   // 0x5BFCC0
+struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
+extern "C" void __cdecl sub_4378C0(int log, int lvl, const char* fmt, ...);
+typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
+extern void* __cdecl malloc_5F8F80(int n);
+extern "C" long __cdecl sub_5FEB15(const char* spec, T5CA7E0Find* fd);   // _findfirst
+extern "C" int __cdecl sub_5FEBDF(long h, T5CA7E0Find* fd);              // _findnext
+extern "C" int __cdecl sub_5FCC68(char* name);                          // remove
+#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
+#define S84(i) (P5CA(i)->score_84)
+#define O6C ((C_vt62C47C*)obj_6c)
+#pragma intrinsic(memset)
+WIP_FUNC(0x5CA7E0)
+char C_TribeWorld::NewGame_5CA7E0(int a1, int a2)
+{
+    char line[0x100];
+    char item[0x100];
+    char text[0x1000];
+    char item2[0x100];
+    char names[100][0x105];
+    char spec[260];
+    T5CA7E0Find fd;
+    int vals[10];
+    int i;
+    int j;
+    int me;
+    int team;
+    int grp;
+    int st;
+    int log;
+    int v;
+    char ok;
+
+    rate_218[0] = g_62c984;
+    rate_218[1] = g_62c98c;
+    rate_218[2] = g_62c990;
+    rate_218[3] = g_62c988;
+    rate_218[4] = g_62c9bc;
+    rate_218[5] = g_62c9c0;
+    rate_218[6] = g_62c9c4;
+    rate_218[7] = g_62c9c8;
+    field_238[0] = 0;
+    field_238[1] = 0;
+    field_238[2] = 0;
+    field_238[3] = 0;
+    field_238[4] = 0;
+    field_238[5] = 0;
+    field_238[6] = 0;
+    field_238[7] = 0;
+    field_238[8] = 0;
+    field_25c[0] = 2000;
+    field_25c[1] = 2000;
+    field_25c[2] = 2000;
+    field_25c[3] = 2000;
+    if (obj_2a0) {
+        delete obj_2a0;
+        obj_2a0 = 0;
+    }
+    obj_2a0 = (T5CA7E0Obj2A0*)new T5CA7E0Obj2A0b();
+    if (g_6645c4->Get_5BB150())
+        g_6645c4->Set_5BAF70(1, 1);
+    field_214 = 0;
+    field_215 = 0;
+    field_216 = (char)0xff;
+    ok = C_vt62D238::Start_5E5450(a1, a2);
+
+    for (me = 1; me < player_count_48; me++)
+        for (j = 1; j < player_count_48; j++) {
+            if (!P5CA(me)->IsAlly_1C(j))
+                continue;
+            P5CA(me)->M_5A47A0(j, 4);
+            if (!g_6645c4->IsZero928_421770() && !g_6645c4->Get9AA_4217C0())
+                continue;
+            if (!P5CA(j)->IsAlly_1C(me))
+                continue;
+            T5CA7E0Unit* u = P5CA(j)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
+            if (!u)
+                u = P5CA(j)->list_78->Find_49A920(0x53, -1.0f, -1.0f, 0, 0, 0);
+            if (u)
+                P5CA(me)->Reveal_A4(0x14c, u->x_38, u->y_3c, u->z_40, 0);
+        }
+
+    me = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D470();
+    team = g_6645c4->GetIndexed9C0_421A00(me - 1);
+    grp = g_6645c4->Get_422210(me);
+    for (i = 1; i < 9; i++) {
+        if (i == me)
+            continue;
+        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D580(i);
+        log = g_664520->field_160c;
+        ((TLog5CA)sub_4378C0)(log, 6, "any_team_mate - %d, %d, %d, %d, %d", i,
+            g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
+        if ((st == 2 || st == 4)
+            && ((team > 1 && g_6645c4->GetIndexed9C0_421A00(i - 1) == team)
+                || g_6645c4->Get_422210(i) == grp))
+            goto mates;
+    }
+    for (i = 1; i < 9; i++) {
+        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D580(i);
+        if (st == 2 || st == 4)
+            g_664524->M_422D50(i, 1);
+    }
+    goto groups_done;
+mates:
+    for (i = 1; i < 9; i++) {
+        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D580(i);
+        if (st != 2 && st != 4)
+            continue;
+        if (g_6645c4->GetIndexed9C0_421A00(i - 1) != team && g_6645c4->Get_422210(i) != grp) {
+            log = g_664520->field_160c;
+            ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, FALSE) - %d, %d, %d, %d, %d", i,
+                g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
+            g_664524->M_422D50(i, 0);
+        } else {
+            log = g_664520->field_160c;
+            ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, TRUE) - %d, %d, %d, %d, %d", i,
+                g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
+            g_664524->M_422D50(i, 1);
+        }
+    }
+groups_done:
+    for (i = 0; i < player_count_48; i++)
+        g_6645c4->Clear_422240(i);
+
+    if ((!g_6645c4->Get9D4_421780() && g_6645c4->IsZero928_421770()) || g_6645c4->Get_5BAF50()) {
+        if (!g_6645c4->Get9D4_421780() && g_6645c4->IsZero928_421770())
+            ((S4CGetBulk*)obj_6c)->M_4CE380(g_662be0);
+        if (g_6645c4->Get_5BB150())
+            g_6645c4->slot09_41C920(0x2676, text, 0x1000);
+        else switch (g_6645c4->Get_5BAF50()) {
+        case 0:
+        case 9:
+            if (g_6645c4->Get_5BB150())
+                g_6645c4->slot09_41C920(0x2676, text, 0x1000);
+            else
+                g_6645c4->slot09_41C920(0x265c, text, 0x1000);
+            break;
+        case 1:
+            if (g_6645c4->Get_5BB150())
+                g_6645c4->slot09_41C920(0x2679, text, 0x1000);
+            else
+                g_6645c4->slot09_41C920(0x265f, text, 0x1000);
+            break;
+        case 7:
+            if (g_6645c4->Get_5BB150())
+                g_6645c4->slot09_41C920(0x2677, text, 0x1000);
+            else
+                g_6645c4->slot09_41C920(0x265d, text, 0x1000);
+            break;
+        case 8:
+            if (g_6645c4->Get_5BB150())
+                g_6645c4->slot09_41C920(0x2678, text, 0x1000);
+            else
+                g_6645c4->slot09_41C920(0x265e, text, 0x1000);
+            break;
+        }
+        switch (g_6645c4->Get_5BAD70()) {
+        case 0: strcpy(line, g_6645c4->slot08_41C900(0x2973)); break;
+        case 1: strcpy(line, g_6645c4->slot08_41C900(0x2974)); break;
+        case 2: strcpy(line, g_6645c4->slot08_41C900(0x2975)); break;
+        case 3: strcpy(line, g_6645c4->slot08_41C900(0x2976)); break;
+        case 4: strcpy(line, g_6645c4->slot08_41C900(0x2977)); break;
+        case 5: strcpy(line, g_6645c4->slot08_41C900(0x2978)); break;
+        }
+        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25da), line);
+        sprintf_5FCE14(text, "%s\n%s", text, item);
+        if (g_6645c4->IsZero928_421770()) {
+            switch (g_6645c4->Get_5BAEA0()) {
+            case 9: strcpy(line, g_6645c4->slot08_41C900(0x2a7b)); break;
+            case 10: strcpy(line, g_6645c4->slot08_41C900(0x2a7c)); break;
+            case 11: strcpy(line, g_6645c4->slot08_41C900(0x2a7d)); break;
+            case 12: strcpy(line, g_6645c4->slot08_41C900(0x2a7e)); break;
+            case 13: strcpy(line, g_6645c4->slot08_41C900(0x2a7f)); break;
+            case 14: strcpy(line, g_6645c4->slot08_41C900(0x2a80)); break;
+            case 15: strcpy(line, g_6645c4->slot08_41C900(0x2a81)); break;
+            case 16: strcpy(line, g_6645c4->slot08_41C900(0x2a82)); break;
+            case 17: strcpy(line, g_6645c4->slot08_41C900(0x2a83)); break;
+            case 18: strcpy(line, g_6645c4->slot08_41C900(0x2a84)); break;
+            case 19: strcpy(line, g_6645c4->slot08_41C900(0x2a85)); break;
+            case 20: strcpy(line, g_6645c4->slot08_41C900(0x2a86)); break;
+            case 21: strcpy(line, g_6645c4->slot08_41C900(0x2a87)); break;
+            case 22: strcpy(line, g_6645c4->slot08_41C900(0x2a88)); break;
+            case 23: strcpy(line, g_6645c4->slot08_41C900(0x2a89)); break;
+            case 24: strcpy(line, g_6645c4->slot08_41C900(0x2a8a)); break;
+            default: strcpy(line, g_6645c4->Get_5BAEB0()); break;
+            }
+            sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25b6), line);
+            sprintf_5FCE14(text, "%s\n%s", text, item);
+        }
+        v = g_6645c4->Get_5BB120();
+        if (!v)
+            g_6645c4->slot09_41C920(0x10e7, line, 0x100);
+        else if (v == 1)
+            g_6645c4->slot09_41C920(0x106e, line, 0x100);
+        else
+            g_6645c4->slot09_41C920(v + 0x1067, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25e4), line);
+        sprintf_5FCE14(text, "%s\n%s", text, item);
+        v = g_6645c4->Get_5BB110();
+        if (!v)
+            g_6645c4->slot09_41C920(0x10e7, line, 0x100);
+        else
+            g_6645c4->slot09_41C920(v + 0x25e5, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25e5), line);
+        sprintf_5FCE14(text, "%s\n%s", text, item);
+        g_6645c4->Get9BE_4219E0();
+        g_6645c4->slot09_41C920(g_6645c4->Get9BE_4219E0() + 0x2bd0, line, 0x100);
+        g_6645c4->slot09_41C920(0x25e0, item, 0x100);
+        sprintf_5FCE14(item2, item, line);
+        sprintf_5FCE14(text, "%s\n%s", text, item2);
+        if (g_6645c4->Get_5BB0F0())
+            g_6645c4->slot09_41C920(0xfa4, line, 0x100);
+        else
+            g_6645c4->slot09_41C920(0xfa3, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25e9), line);
+        sprintf_5FCE14(text, "%s\n%s", text, item);
+        if (g_6645c4->Get_5BAD50())
+            strcpy(line, g_6645c4->slot08_41C900(0xfa3));
+        else
+            strcpy(line, g_6645c4->slot08_41C900(0xfa4));
+        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25b8), line);
+        sprintf_5FCE14(text, "%s\n%s", text, item);
+        if (g_6645c4->Get_5BB100())
+            g_6645c4->slot09_41C920(0xfa3, line, 0x100);
+        else
+            g_6645c4->slot09_41C920(0xfa4, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25ec), line);
+        sprintf_5FCE14(text, "%s\n%s", text, item);
+        if (g_6645c4->Get9AA_4217C0()) {
+            if (g_6645c4->Get9AE_421800())
+                strcpy(line, g_6645c4->slot08_41C900(0xfa3));
+            else
+                strcpy(line, g_6645c4->slot08_41C900(0xfa4));
+            sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25bb), line);
+            sprintf_5FCE14(text, "%s\n%s", text, item);
+        }
+        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25f0), (int)g_6645c4->Get_5BB160());
+        sprintf_5FCE14(text, "%s\n%s", text, item);
+        ((S4CGetBulk*)obj_6c)->M_4CF700(text);
+    }
+
+    if (ok) {
+        field_200 = 4;
+        field_20c = 0;
+        field_210 = 0;
+        if ((!g_6645c4->Get9D4_421780() && g_6645c4->IsZero928_421770()) || g_6645c4->Get_5BAF50()) {
+            O6C->Set_5C1360(0);
+            O6C->SetFlag_5C1590(0);
+            ((S5CSetBulk*)obj_6c)->SetInt_5C15C0(0);
+            ((S5CSetBulk*)obj_6c)->SetInt_5C15D0(0);
+            ((S5CSetBulk*)obj_6c)->SetInt_5C15E0(0);
+            ((S5CSetBulk*)obj_6c)->SetInt_5C15F0(0);
+            ((S5CSetBulk*)obj_6c)->SetInt_5C1600(0);
+            v = g_6645c4->Get_5BAF60();
+            switch (g_6645c4->Get_5BAF50()) {
+            case 0:
+            case 9:
+                field_200 = 0;
+                O6C->SetFlag_5C1590(1);
+                break;
+            case 1:
+                field_200 = 1;
+                O6C->SetFlag_5C1590(1);
+                break;
+            case 7:
+                field_200 = 2;
+                O6C->SetFlag_5C1590(1);
+                break;
+            case 8:
+                field_200 = 3;
+                O6C->SetFlag_5C1590(1);
+                break;
+            case 3:
+                ((S5CSetBulk*)obj_6c)->SetInt_5C15C0(v);
+                break;
+            case 4:
+                ((S5CSetBulk*)obj_6c)->SetInt_5C15D0(v);
+                break;
+            case 5:
+                ((S5CSetBulk*)obj_6c)->SetInt_5C15E0(v);
+                break;
+            case 2:
+                ((S5CSetBulk*)obj_6c)->SetInt_5C15F0(v);
+                break;
+            case 6:
+                ((S5CSetBulk*)obj_6c)->SetInt_5C1600(v);
+                break;
+            }
+            O6C->M_5C1C30(0);
+            switch (g_6645c4->Get_5BAF50()) {
+            case 8:
+                for (i = 1; i < player_count_48; i++)
+                    S84(i)->AddScore_5D1510(0, v, 1);
+                break;
+            case 7:
+                field_20c = 1;
+                *(float*)&field_210 = (float)v;
+                if (*(float*)&field_210 < 1000.0f)
+                    field_295 = 1;
+                if (*(float*)&field_210 < 500.0f)
+                    field_294 = 1;
+                break;
+            }
+        } else if (g_6645c4->Get9D4_421780() || g_6645c4->Get928_421760()) {
+            switch (((S5CGetBulk*)obj_6c)->Get_5C13C0()) {
+            case 0:
+                field_200 = 0;
+                break;
+            case 1:
+                field_200 = 1;
+                break;
+            case 3:
+                field_200 = 2;
+                field_20c = 1;
+                v = ((S5CGetBulk*)obj_6c)->Get_5C1400();
+                *(float*)&field_210 = (float)v;
+                if (*(float*)&field_210 < 1000.0f)
+                    field_295 = 1;
+                if (*(float*)&field_210 < 500.0f)
+                    field_294 = 1;
+                break;
+            case 2:
+                field_200 = 3;
+                v = ((S5CGetBulk*)obj_6c)->Get_5C13E0();
+                for (i = 1; i < player_count_48; i++)
+                    S84(i)->AddScore_5D1510(0, v, 1);
+                break;
+            }
+        }
+        field_204 = 0;
+        field_208 = 0;
+        for (i = 0; i < player_count_48; i++) {
+            T5CA7E0Item** items = P5CA(i)->list_78->items_4;
+            int cnt = P5CA(i)->list_78->count_8;
+            for (j = 0; j < cnt; j++)
+                if (items[j]->proto_8->id_10 == 0x11d)
+                    field_204++;
+        }
+    }
+
+    if (!g_6645c4->Get_5BB100() && !O6C->Get_5C1A30(2)) {
+        char* seen = (char*)malloc_5F8F80(entry_count_50);
+        for (i = 1; i < player_count_48; i++) {
+            ((T5CA7E0Obj58*)field_58)->Give_08(P5CA(i)->w_15c, P5CA(i));
+            if (!seen || g_6645c4->Get_5BB0E0())
+                continue;
+            memset(seen, 0, entry_count_50);
+            seen[P5CA(i)->civ_155] = 1;
+            for (j = 1; j < player_count_48; j++)
+                if (j != i && P5CA(i)->IsAlly_1C(j))
+                    seen[P5CA(j)->civ_155] = 1;
+            for (j = 1; j < entry_count_50; j++)
+                if (seen[j] && ((T5CA7E0Civ**)entries_54)[j]->w_2c != -1)
+                    ((T5CA7E0Obj58*)field_58)->Give_08(((T5CA7E0Civ**)entries_54)[j]->w_2c, P5CA(i));
+        }
+        if (seen)
+            sub_5F90B0(seen);
+    }
+
+    switch (g_6645c4->Get_5BB110()) {
+    case 0:
+        if (g_6645c4->Get928_421760()) {
+            if (g_6645c4->Get9AA_4217C0()) {
+                for (i = 1; i < player_count_48; i++) {
+                    T5CA7E0Civ* c = ((T5CA7E0Civ**)entries_54)[P5CA(i)->civ_155];
+                    P5CA(i)->attr_a8[0] += c->attr_24[0x5b];
+                    P5CA(i)->attr_a8[1] += c->attr_24[0x5c];
+                    P5CA(i)->attr_a8[3] += c->attr_24[0x5e];
+                    P5CA(i)->attr_a8[2] += c->attr_24[0x5d];
+                }
+            } else if (!g_6645c4->Get9BE_4219E0()) {
+                for (i = 1; i < player_count_48; i++)
+                    if (P5CA(i)->Get_48F970()) {
+                        P5CA(i)->attr_a8[0] += P5CA(i)->attr_a8[0x5b];
+                        P5CA(i)->attr_a8[1] += P5CA(i)->attr_a8[0x5c];
+                        P5CA(i)->attr_a8[3] += P5CA(i)->attr_a8[0x5e];
+                        P5CA(i)->attr_a8[2] += P5CA(i)->attr_a8[0x5d];
+                    }
+            }
+        } else {
+            for (i = 1; i < player_count_48; i++) {
+                P5CA(i)->attr_a8[0] = P5CA(i)->attr_a8[0x5b] + 200.0f;
+                P5CA(i)->attr_a8[1] = P5CA(i)->attr_a8[0x5c] + 200.0f;
+                P5CA(i)->attr_a8[3] = P5CA(i)->attr_a8[0x5e] + 100.0f;
+                P5CA(i)->attr_a8[2] = P5CA(i)->attr_a8[0x5d] + 200.0f;
+            }
+        }
+        break;
+    case 1:
+        for (i = 1; i < player_count_48; i++) {
+            P5CA(i)->attr_a8[0] = P5CA(i)->attr_a8[0x5b] + 200.0f;
+            P5CA(i)->attr_a8[1] = P5CA(i)->attr_a8[0x5c] + 200.0f;
+            P5CA(i)->attr_a8[3] = P5CA(i)->attr_a8[0x5e] + 100.0f;
+            P5CA(i)->attr_a8[2] = P5CA(i)->attr_a8[0x5d] + 200.0f;
+        }
+        break;
+    case 2:
+        for (i = 1; i < player_count_48; i++) {
+            P5CA(i)->attr_a8[0] = P5CA(i)->attr_a8[0x5b] + 500.0f;
+            P5CA(i)->attr_a8[1] = P5CA(i)->attr_a8[0x5c] + 500.0f;
+            P5CA(i)->attr_a8[3] = P5CA(i)->attr_a8[0x5e] + 300.0f;
+            P5CA(i)->attr_a8[2] = P5CA(i)->attr_a8[0x5d] + 400.0f;
+        }
+        break;
+    case 3:
+        for (i = 1; i < player_count_48; i++) {
+            P5CA(i)->attr_a8[0] = P5CA(i)->attr_a8[0x5b] + 1000.0f;
+            P5CA(i)->attr_a8[1] = P5CA(i)->attr_a8[0x5c] + 1000.0f;
+            P5CA(i)->attr_a8[3] = P5CA(i)->attr_a8[0x5e] + 700.0f;
+            P5CA(i)->attr_a8[2] = P5CA(i)->attr_a8[0x5d] + 800.0f;
+        }
+        break;
+    }
+    if (g_6645c4->Get_5BB140())
+        for (i = 1; i < player_count_48; i++) {
+            P5CA(i)->attr_a8[0] = P5CA(i)->attr_a8[0x5b] + 20000.0f;
+            P5CA(i)->attr_a8[1] = P5CA(i)->attr_a8[0x5c] + 20000.0f;
+            P5CA(i)->attr_a8[3] = P5CA(i)->attr_a8[0x5e] + 10000.0f;
+            P5CA(i)->attr_a8[2] = P5CA(i)->attr_a8[0x5d] + 5000.0f;
+        }
+    if (g_6645c4->Get_5BB150())
+        for (i = 1; i < player_count_48; i++) {
+            P5CA(i)->attr_a8[0] = P5CA(i)->attr_a8[0x5b] + 500.0f;
+            P5CA(i)->attr_a8[1] = P5CA(i)->attr_a8[0x5c] + 500.0f;
+            P5CA(i)->attr_a8[3] = P5CA(i)->attr_a8[0x5e];
+            P5CA(i)->attr_a8[2] = P5CA(i)->attr_a8[0x5d] + 150.0f;
+        }
+    switch (g_6645c4->Get_5BB120()) {
+    case 3:
+        for (i = 1; i < player_count_48; i++)
+            P5CA(i)->Age_59FB00(0x19);
+        break;
+    case 4:
+        for (i = 1; i < player_count_48; i++)
+            P5CA(i)->Age_59FB00(0x17);
+        break;
+    case 5:
+        for (i = 1; i < player_count_48; i++)
+            P5CA(i)->Age_59FB00(0x18);
+        break;
+    case 6:
+        for (i = 1; i < player_count_48; i++)
+            P5CA(i)->Age_59FB00(0x27);
+        break;
+    }
+    for (i = 0; i < 9; i++)
+        flags_28b[i] = (char)g_6645c4->GetIndexed9C0_421A00(i);
+
+    for (i = 1; i < player_count_48; i++) {
+        P5CA(i)->Notify_78(0x20, (float)(int)g_6645c4->Get_5BB160(), 0);
+        P5CA(i)->SetAttr_74(0x21, 0.0f);
+        P5CA(i)->SetAttr_74(0x1e, 500.0f);
+        P5CA(i)->SetAttr_74(0x2d, 1.0f);
+S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
+        S84(i)->AddCat0_5D1880(0, 0, 0x14, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x58, 0x9a, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x31, 0x45, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x32, 0x46, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x33, 0x47, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x34, 0x48, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x35, 0x49, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x36, 0x4a, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x37, 0x4b, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x38, 0x4c, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x50, 0xac, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 1, 0x2b, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x59, 0x9b, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x40, 0x76, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x41, 0x77, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x42, 0x78, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x43, 0x79, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x44, 0x7a, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x45, 0x7b, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x46, 0x7c, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0x47, 0x7d, 1, 0);
+        S84(i)->AddCat3_5D1930(0, 3, 0x28, 1, 0);
+        S84(i)->AddCat0_5D1880(0, 0xa, 0x29, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x18, 0, 0xa, 1);
+        S84(i)->AddCat0_5D1880(1, 0x19, 1, 0xa, 1);
+        S84(i)->AddCat0_5D1880(1, 0x1a, 2, 0xa, 1);
+        S84(i)->AddCat0_5D1880(1, 4, 3, 0xa, 1);
+        S84(i)->AddCat0_5D1880(1, 0x54, 0xa6, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x55, 0xa7, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x56, 0xa8, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x57, 0xa9, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x1c, 0x65, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x1d, 0x62, 5, 1);
+        S84(i)->AddCat7_5D18D0(1, 9, 0xaf, 0xab, 0xa, 1);
+        S84(i)->AddCat0_5D1880(1, 0x5b, 0x35, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x21, 0x66, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x22, 0x67, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x23, 0x68, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x24, 0x69, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x25, 0x6a, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x26, 0x6b, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x27, 0x6c, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x28, 0x6d, 1, 0);
+        S84(i)->AddCat0_5D1880(1, 0x20, 0xab, 1, 0);
+        S84(i)->AddCat3_5D1930(5, 6, 0x25, 1, 0);
+        S84(i)->AddCat4_5D1980(5, 5, 0x25, 1, 0);
+        S84(i)->AddCat0_5D1880(5, 0xd, 7, 1, 0);
+        S84(i)->AddCat0_5D1880(5, 0x51, 0xad, 1, 0);
+        S84(i)->AddCat0_5D1880(5, 0x53, 0xae, 1, 0);
+        S84(i)->AddCat0_5D1880(5, 0x1b, 0x64, 1, 0);
+        S84(i)->AddCat0_5D1880(5, 0x16, 0x2d, 1, 0);
+        S84(i)->AddCat0_5D1880(5, 0x7b, 0xb8, 5, 1);
+        S84(i)->AddCat0_5D1880(3, 0x1e, 0x63, 5, 1);
+        S84(i)->AddCat0_5D1880(3, 0x11, 0x15, 1, 0);
+        S84(i)->AddCat0_5D1880(3, 7, 0x16, 1, 0xa);
+        P5CA(i)->Res_59FCF0();
+    }
+
+    me = 0;
+    for (i = 1; i < player_count_48; i++)
+        if (P5CA(i) && P5CA(i)->Get_48F970())
+            me = 1;
+    if (script_1f8)
+        ((T5BB_Scene*)this)->M_5C9DC0();
+    else if (me)
+        ((T5BB_Scene*)this)->M_5C9B90();
+    sprintf_5FCE14(spec, "data\\load\\*.per");
+    long h = sub_5FEB15(spec, &fd);
+    int n = 0;
+    if (h != -1) {
+        while (1) {
+            if (n >= 100)
+                break;
+            sprintf_5FCE14(names[n], "data\\load\\%s", fd.name);
+            n++;
+            if (sub_5FEBDF(h, &fd) != -1)
+                continue;
+            break;
+        }
+    }
+    for (i = 0; i < n; i++) {
+        if (g_6645c4->Get9AA_4217C0() && me)
+            Checksum_5C9B20(names[i]);
+        sub_5FCC68(names[i]);
+    }
+    if (!obj_298)
+        obj_298 = (TWorld298*)new T5CA7E0Obj298(this);
+    ((T5CA7E0Obj74*)obj_74)->Init_4873F0(P5CA(0)->masters_74[0x53]);
+    ((T5CA7E0Obj74*)obj_74)->Init_4873F0(P5CA(0)->masters_74[0x217]);
+    if (script_1f8)
+        sub_55A010();
+    if (g_6645c4->Get_5B4540() && g_6645c4->Get_5B4560() == 8
+        && g_6645c4->Get_5B4580() >= 1 && g_6645c4->Get_5B4580() <= 3) {
+        vals[0] = 0x6d;
+        vals[1] = 0x47;
+        vals[2] = 0x8d;
+        vals[3] = 0x8e;
+        vals[4] = 0x4f;
+        vals[5] = 0xea;
+        vals[6] = 0xeb;
+        vals[7] = 0xec;
+        vals[8] = 0x52;
+        vals[9] = 0x21;
+        for (i = 0; i < player_count_48; i++)
+            for (j = 0; j < 10; j++)
+                if (P5CA(i)->masters_74[vals[j]])
+                    *((char*)P5CA(i)->masters_74[vals[j]] + 0x30) = 0;
+    }
+    return ok;
+}
+#pragma function(memset)
+#endif
+
 // 0x5CC840 — slot +0xEC: base start 0x5E5A00, clear the +0x288 flags, the
 // per-player attribute defaults (200/200/100/100, +0xE0 100), the world
 // scripts' 0x556D50 pass and each player's 0x5A19A0 when 0x48F970, then
@@ -1265,6 +1913,235 @@ int C_TribeWorld::SimQuery_5CD1A0(int a1)
 {
     return ((T5CD1A0Sim*)sim_68)->M_58E1A0(curr_player_94, a1);
 }
+#endif
+
+// 0x5CD6B0 — "send_zone_score_info": once per game (+0x2A4) and only after
+// turn 7, fill the 0x82C-byte zone score record (scenario name, player
+// count, game time, result, settings, and one 0xFC-byte entry per used slot:
+// name, ids, team, human flag, score and stat counters, age times) and hand
+// it to the comm object (0x42FC30).
+#ifndef MATCHED_NATIVE
+#include "sim/S538660.hpp"
+#include "sim/C_cluster_5942E0.hpp"
+struct TZoneSettings {          // 0x5BAC30 settings block (sim/C_vt62C1E0.cpp T5BAB10Settings)
+    int f00, f04, f08, f0c, f10, f14, f18;
+    unsigned char b1c[9]; char pad_25[3];
+    int i28[9];
+    unsigned char b4c[9];
+    unsigned char b55[9];
+    unsigned char b5e, b5f, b60, b61;
+    int f64, f68;
+    unsigned char b6c, b6d, b6e, b6f;
+    char name_70[20];
+};
+struct TZonePlayerRec {         // 0xFC
+    char name_00[16];           // +0x00
+    short id_10;                // +0x10 own score id
+    short ids_12[8];            // +0x12 players 1..8
+    unsigned char human_22;     // +0x22
+    unsigned char b23;          // +0x23
+    unsigned char b24;          // +0x24
+    unsigned char team_25;      // +0x25
+    unsigned char mates_26;     // +0x26
+    unsigned char b27;          // +0x27
+    unsigned char leader_28;    // +0x28
+    char pad_29[3];
+    int i2c;                    // +0x2C
+    short sum_30;               // +0x30
+    short best_32[23];          // +0x32
+    short sum_60;               // +0x60
+    short pad_62;
+    int best_64[4];             // +0x64
+    unsigned short best_74[12]; // +0x74
+    short sum_8c;               // +0x8C
+    short pad_8e;
+    unsigned time_90[3];        // +0x90 age times (s), -1 = not reached
+    unsigned char b9c;          // +0x9C
+    unsigned char b9d;          // +0x9D
+    unsigned char pct_9e;       // +0x9E
+    char pad_9f;
+    short sum_a0;               // +0xA0
+    unsigned char ba2, ba3, ba4;
+    char pad_a5;
+    unsigned short ua6;         // +0xA6
+    char pad_a8[0xfc - 0xa8];
+};
+struct TZoneScore {             // 0x82C
+    char name_00[0x20];         // +0x00
+    unsigned char slots_20;     // +0x20
+    unsigned char alive_21;     // +0x21
+    char pad_22[2];
+    unsigned time_24;           // +0x24
+    unsigned char b28;          // +0x28
+    unsigned char result_29;    // +0x29
+    char pad_2a[0x34 - 0x2a];
+    float f34;                  // +0x34
+    unsigned char b38, b39;     // +0x38
+    short s3a;                  // +0x3A
+    unsigned char b3c, b3d, b3e, b3f, b40, b41, b42, b43, b44, b45, b46;
+    char pad_47;
+    TZonePlayerRec players_48[8]; // +0x48
+    unsigned char me_828;       // +0x828
+    char pad_829[3];
+};
+class TZoneName { public: char* Name_4CE680(); };   // local view kept: obj_6c name getter only
+#define PZ(i) (((T5CA7E0Player**)players_4c)[i])
+#define COMMZ (((T5CA7E0Sim*)sim_68)->comm_25c0)
+#pragma intrinsic(memset)
+MATCH_FUNC(0x5CD6B0)
+void C_TribeWorld::SendZoneScore_5CD6B0()
+{
+    TZoneSettings s;
+    TZoneScore rec;
+    int p;
+    int i;
+    int alive;
+    if (zone_sent_2a4 == 1)
+        return;
+    if (g_664520->field_10c8 < 7)
+        return;
+    zone_sent_2a4 = 1;
+    sub_4378C0(g_664520->field_160c, 8, "send_zone_score_info");
+    memset(&rec, 0, sizeof(rec));
+    alive = 0;
+    for (i = 1; i < player_count_48; i++)
+        if (PZ(i)->Get_48F970())
+            alive++;
+    if (obj_6c)
+        strcpy(rec.name_00, ((TZoneName*)obj_6c)->Name_4CE680());
+    else
+        strcpy(rec.name_00, g_662be0);
+    rec.alive_21 = alive;
+    rec.time_24 = world_time_10 / 1000;
+    rec.b28 = g_6645c4->Get9AE_421800();
+    switch ((unsigned char)game_over_2a) {
+    case 0: rec.result_29 = 0; break;
+    case 1: rec.result_29 = 1; break;
+    case 100: rec.result_29 = 2; break;
+    case 101: rec.result_29 = 3; break;
+    case 102: rec.result_29 = 4; break;
+    case 103: rec.result_29 = 5; break;
+    case 2: rec.result_29 = 6; break;
+    case 104: rec.result_29 = 7; break;
+    default: rec.result_29 = 8; break;
+    }
+    rec.f34 = g_6645c4->Get924_421750();
+    g_6645c4->M_5BAC30((int)&s);
+    rec.b38 = s.f00;
+    rec.b39 = s.f04;
+    rec.b3c = s.f14;
+    rec.b3d = s.f68;
+    rec.b3e = s.f64;
+    rec.b3f = s.b61;
+    rec.b40 = s.b60;
+    rec.b41 = g_6645c4->Get_5BAD50();
+    rec.b42 = s.b6d;
+    rec.s3a = s.b6f;
+    rec.b43 = s.b6e;
+    rec.b44 = s.b6c;
+    rec.b45 = g_6645c4->GetCA_421D60();
+    rec.b46 = g_6645c4->GetC9_421D50();
+    for (p = 1; p < 9; p++) {
+        if (g_6645c4->Get_422210(p) <= 0)
+            continue;
+        int idx = g_6645c4->Get_422210(p);
+        rec.slots_20++;
+        strcpy(rec.players_48[p - 1].name_00, (char*)COMMZ->M_42DB70(p));
+        rec.players_48[p - 1].id_10 = PZ(idx)->score_84->Get_4A2060();
+        for (i = 1; i < 9; i++)
+            if (g_6645c4->Get_422210(i) > 0)
+                rec.players_48[p - 1].ids_12[i - 1] = PZ(g_6645c4->Get_422210(i))->score_84->Get_4A2060();
+        rec.players_48[p - 1].human_22 = PZ(idx)->type_a2 == 1;
+        rec.players_48[p - 1].b23 = g_6645c4->GetId_5BAF90(p - 1);
+        rec.players_48[p - 1].b24 = g_6645c4->Get_5BAFF0(p - 1);
+        int mates;
+        int team;
+        rec.players_48[p - 1].team_25 = g_6645c4->GetIndexed9C0_421A00(p - 1);
+        mates = 0;
+        team = rec.players_48[p - 1].team_25;
+        for (i = 1; i < 9; i++)
+            if (p != i && team == g_6645c4->GetIndexed9C0_421A00(i - 1))
+                mates++;
+        rec.players_48[p - 1].mates_26 = mates;
+        if (rec.players_48[p - 1].human_22)
+            COMMZ->M_433500(p, 1);
+        else
+            COMMZ->M_433500(p, 0);
+        if (p == COMMZ->M_42D470())
+            rec.me_828 = p - 1;
+        rec.players_48[p - 1].i2c = COMMZ->Get_4334F0(p);
+        rec.players_48[p - 1].b27 = 0xff;
+        rec.players_48[p - 1].leader_28 = TeamLeader_5CF750(p);
+        rec.players_48[p - 1].sum_30 = PZ(idx)->score_84->Sum_5D1ED0(0);
+        rec.players_48[p - 1].best_32[0] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0);
+        rec.players_48[p - 1].best_32[1] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x1f);
+        rec.players_48[p - 1].best_32[2] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x58);
+        rec.players_48[p - 1].best_32[3] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(1);
+        rec.players_48[p - 1].best_32[4] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x50);
+        rec.players_48[p - 1].best_32[5] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x59);
+        rec.players_48[p - 1].best_32[6] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0xa);
+        rec.players_48[p - 1].best_32[7] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x31);
+        rec.players_48[p - 1].best_32[8] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x32);
+        rec.players_48[p - 1].best_32[9] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x33);
+        rec.players_48[p - 1].best_32[10] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x34);
+        rec.players_48[p - 1].best_32[11] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x35);
+        rec.players_48[p - 1].best_32[12] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x36);
+        rec.players_48[p - 1].best_32[13] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x37);
+        rec.players_48[p - 1].best_32[14] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x38);
+        rec.players_48[p - 1].best_32[15] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x40);
+        rec.players_48[p - 1].best_32[16] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x41);
+        rec.players_48[p - 1].best_32[17] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x42);
+        rec.players_48[p - 1].best_32[18] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x43);
+        rec.players_48[p - 1].best_32[19] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x44);
+        rec.players_48[p - 1].best_32[20] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x45);
+        rec.players_48[p - 1].best_32[21] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x46);
+        rec.players_48[p - 1].best_32[22] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x47);
+        rec.players_48[p - 1].sum_60 = PZ(idx)->score_84->Sum_5D1ED0(1);
+        rec.players_48[p - 1].best_64[0] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x54);
+        rec.players_48[p - 1].best_64[1] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x55);
+        rec.players_48[p - 1].best_64[2] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x56);
+        rec.players_48[p - 1].best_64[3] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x57);
+        rec.players_48[p - 1].best_74[0] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x5b);
+        rec.players_48[p - 1].best_74[1] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x20);
+        rec.players_48[p - 1].best_74[2] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x1c);
+        rec.players_48[p - 1].best_74[3] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x1b);
+        rec.players_48[p - 1].best_74[4] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x21);
+        rec.players_48[p - 1].best_74[5] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x22);
+        rec.players_48[p - 1].best_74[6] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x23);
+        rec.players_48[p - 1].best_74[7] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x24);
+        rec.players_48[p - 1].best_74[8] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x25);
+        rec.players_48[p - 1].best_74[9] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x26);
+        rec.players_48[p - 1].best_74[10] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x27);
+        rec.players_48[p - 1].best_74[11] = (unsigned char)PZ(idx)->score_84->Best_5D1F20(0x28);
+        rec.players_48[p - 1].sum_8c = PZ(idx)->score_84->Sum_5D1ED0(3);
+        rec.players_48[p - 1].time_90[0] = (unsigned)-1;
+        rec.players_48[p - 1].time_90[1] = (unsigned)-1;
+        rec.players_48[p - 1].time_90[2] = (unsigned)-1;
+        S539870Node* n = PZ(idx)->sites_1674->Find_539870(0);
+        if (n)
+            rec.players_48[p - 1].time_90[0] = (unsigned)n->time_08 / 1000;
+        n = PZ(idx)->sites_1674->Find_539870(1);
+        if (n)
+            rec.players_48[p - 1].time_90[1] = (unsigned)n->time_08 / 1000;
+        n = PZ(idx)->sites_1674->Find_539870(2);
+        if (n)
+            rec.players_48[p - 1].time_90[2] = (unsigned)n->time_08 / 1000;
+        rec.players_48[p - 1].b9c = PZ(idx)->score_84->Best_5D1F20(7);
+        int v = (unsigned short)PZ(idx)->score_84->Best_5D1F20(0x11);
+        float f = (float)v;
+        rec.players_48[p - 1].b9d = v;
+        rec.players_48[p - 1].pct_9e = (unsigned char)(int)(f / (float)PZ(idx)->obj_16c0->Count_595A20() * 100.0f);
+        rec.players_48[p - 1].sum_a0 = PZ(idx)->score_84->Sum_5D1ED0(5);
+        rec.players_48[p - 1].ba2 = PZ(idx)->score_84->Best_5D1F20(0x53);
+        rec.players_48[p - 1].ba3 = PZ(idx)->score_84->Best_5D1F20(0x51);
+        rec.players_48[p - 1].ba4 = PZ(idx)->score_84->Best_5D1F20(0xd);
+        rec.players_48[p - 1].ua6 = (unsigned char)PZ(idx)->score_84->Best_5D1F20(5);
+    }
+    COMMZ->M_42FC30(&rec, sizeof(rec));
+}
+#pragma function(memset)
+#undef PZ
+#undef COMMZ
 #endif
 
 // 0x5CE1C0 / 0x5CE640 — per-kind rate (+0x228..+0x234, -1 = none) and

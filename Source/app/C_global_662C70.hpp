@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include <string.h>
 
 class T662Obj;                   // unit view (app/C_vt61D890.cpp)
 
@@ -20,6 +21,10 @@ struct T662Rec {
     float s3_1c;                 // +0x1C
     float s4_20;                 // +0x20
     float total_24;              // +0x24
+    T662Rec() {                  // inlined by the static's construction in 0x413810
+        id_0 = -1; flag_4 = 1; dist_c = 3.4028235e38f; a_8 = 3.4028235e38f; idx_10 = -1;
+        total_24 = 0; s4_20 = 0; s3_1c = 0; s2_18 = 0; s1_14 = 0;
+    }
 };
 class C_global_662C70 {
 public:
@@ -35,6 +40,19 @@ public:
     int count_1468;              // +0x1468
     int sorted_146c[0x80];       // +0x146C ranked record indices
 
+    C_global_662C70() { Reset(); }
+    ~C_global_662C70() {}        // atexit thunk 0x414300
+    void Reset() {               // inlined twice in 0x413810
+        minA2_18 = 3.4028235e38f; minD2_10 = 3.4028235e38f;
+        minA_08 = 3.4028235e38f; minD_00 = 3.4028235e38f;
+        maxA2_1c = -1.0f; maxD2_14 = -1.0f; maxA_0c = -1.0f; maxD_04 = -1.0f;
+        n_2c = 0; n_28 = 0; n_24 = 0; n_20 = 0;
+        memset(hits_30, 0, sizeof(hits_30));
+        best_60 = 3.4028235e38f;
+        bestId_64 = -1;
+        memset(recs_68, 0, sizeof(recs_68));
+        count_1468 = 0;
+    }
     void Add_414310(T662Obj* src, T662Obj* tgt, float dist, int idx);
     void Score_4145D0(float* w);
     void Sort_414720(T662Obj* u, char flagged);

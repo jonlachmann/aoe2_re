@@ -32,6 +32,14 @@ public:
     virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
     virtual void v61(); virtual void v62();
     virtual int Slot63(int code, int a, int b, int c, int d);    // +0xFC
+    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+    virtual void v68();
+    virtual int Hits_114(int x, int y, int a3, int a4, int a5, int a6, int a7);  // +0x114
+    virtual void v70(); virtual void v71();
+    virtual int Order_120(int x, int y, int a3, int a4, int a5);              // +0x120
+    virtual void v73(); virtual void v74(); virtual void v75();
+    virtual G62C7CCObj* Find_130(int x, int y, int* out, int a4, int a5, void* type, void* sel,
+                                 int a8);                                   // +0x130
     char pad_4[0x1c];
     void* area_20;                // +0x20
     char pad_24[0x6c];
@@ -39,7 +47,9 @@ public:
     int top_94;                   // +0x94
     int right_98;                 // +0x98
     int bottom_9c;                // +0x9C
-    char pad_a0[0x68];
+    char pad_a0[0xf0 - 0xa0];
+    unsigned char mode_f0;        // +0xF0 1/2 = commands allowed
+    char pad_f1[0x108 - 0xf1];
     G68A0Map* map_108;            // +0x108
     G62C7CCWorld* world_10c;      // +0x10C
     G62C7CCMap* map_110;          // +0x110
@@ -65,6 +75,8 @@ public:
     void Flare_5C53E0(float x, float y);
     void Waypoint_5C5440(float x, float y);
     void M_5E2850();
+    void Flash_5D3AA0(int id, int ms, int kind, int clear);   // C_view
+    void M_5C5500();
     void Base_5D5210();
     char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, G62C7CCPick* out, int any);
     int Screen_5D6000(int tx, int ty, int* sx, int* sy, int a5);

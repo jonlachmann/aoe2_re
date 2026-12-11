@@ -5,6 +5,8 @@
 
 #include "Function.hpp"
 
+struct Player629B74;
+
 // AI strategic-number table (0xEF ints after the vtable), embedded at +0x368
 // of the C_vt629B74 AI module.
 class C_vt629B70 {
@@ -14,6 +16,7 @@ public:
 
     C_vt629B70* Init_56C630();
     void SetVt_56CB50();
-    int Check_56CB60(int a, int code);
+    int Check_56CB60(Player629B74* player, int code);
+    int Apply_56CBD0(Player629B74* player, int level, int code);
     C_vt629B70* D_56CB30(int flags);   // 0x56CB30 scalar deleting dtor
 };

@@ -1,4 +1,6 @@
 #include "C_vt629B70.hpp"
+#include "sim/C_vt629B74.hpp"
+#include "sim/C_vt629C5C.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -212,7 +214,7 @@ void C_vt629B70::SetVt_56CB50()
 
 // 0x56CB60 — -2 for the listed result codes (1, 2, 12-14, 16-18, 21-49), else 0.
 MATCH_FUNC(0x56CB60)
-int C_vt629B70::Check_56CB60(int a, int code)
+int C_vt629B70::Check_56CB60(Player629B74* player, int code)
 {
     switch (code) {
     case 1: case 2: case 12: case 13: case 14: case 16: case 17: case 18:
@@ -223,3 +225,273 @@ int C_vt629B70::Check_56CB60(int a, int code)
     }
     return 0;
 }
+
+// 0x56CBD0 — push this table's strategic numbers into the AI's tactical module
+// (C_vt629C5C at AI +0x40E4) for one script group (code 1..49); level 0..12.
+static inline C_vt629C5C* Tac_56CBD0(Player629B74* p) { return (C_vt629C5C*)(p->ai_1068 + 0x40e4); }
+#define T(p) Tac_56CBD0(p)
+MATCH_FUNC(0x56CBD0)
+int C_vt629B70::Apply_56CBD0(Player629B74* player, int level, int code)
+{
+    if (level < 0 || level >= 13)
+        return 0;
+    T(player)->SetSn_579660(0xe5, this->sn_04[0xe5]);
+    switch (code) {
+    case 1:
+        T(player)->SetSn_579660(0x0, this->sn_04[0x0]);
+        T(player)->SetSn_579660(0x1, this->sn_04[0x1]);
+        T(player)->SetSn_579660(0x2, this->sn_04[0x2]);
+        T(player)->SetSn_579660(0x3, this->sn_04[0x3]);
+        T(player)->SetSn_579660(0x4, this->sn_04[0x4]);
+        T(player)->SetSn_579660(0x5, this->sn_04[0x5]);
+        T(player)->SetSn_579660(0x23, this->sn_04[0x23]);
+        T(player)->SetSn_579660(0x64, this->sn_04[0x64]);
+        T(player)->SetSn_579660(0xe1, this->sn_04[0xe1]);
+        T(player)->SetSn_579660(0x75, this->sn_04[0x75]);
+        T(player)->SetSn_579660(0x76, this->sn_04[0x76]);
+        T(player)->SetSn_579660(0x77, this->sn_04[0x77]);
+        T(player)->SetSn_579660(0x78, this->sn_04[0x78]);
+        T(player)->SetSn_579660(0x9c, this->sn_04[0x9c]);
+        T(player)->SetSn_579660(0x9f, this->sn_04[0x9f]);
+        T(player)->SetSn_579660(0x9e, this->sn_04[0x9e]);
+        T(player)->SetSn_579660(0x9d, this->sn_04[0x9d]);
+        T(player)->SetSn_579660(0xa0, this->sn_04[0xa0]);
+        T(player)->SetSn_579660(0x8e, this->sn_04[0x8e]);
+        T(player)->SetSn_579660(0x94, this->sn_04[0x94]);
+        T(player)->SetSn_579660(0x95, this->sn_04[0x95]);
+        T(player)->SetSn_579660(0xcb, this->sn_04[0xcb]);
+        T(player)->SetSn_579660(0xa3, this->sn_04[0xa3]);
+        T(player)->SetSn_579660(0xa4, this->sn_04[0xa4]);
+        T(player)->SetSn_579660(0xa6, this->sn_04[0xa6]);
+        T(player)->SetSn_579660(0xa5, this->sn_04[0xa5]);
+        T(player)->SetSn_579660(0xa7, this->sn_04[0xa7]);
+        T(player)->SetSn_579660(0xb3, this->sn_04[0xb3]);
+        T(player)->SetSn_579660(0xde, this->sn_04[0xde]);
+        T(player)->SetSn_579660(0xd4, this->sn_04[0xd4]);
+        T(player)->SetSn_579660(0xd5, this->sn_04[0xd5]);
+        T(player)->SetSn_579660(0xd6, this->sn_04[0xd6]);
+        T(player)->SetSn_579660(0xe0, this->sn_04[0xe0]);
+        T(player)->SetSn_579660(0xa9, this->sn_04[0xa9]);
+        T(player)->SetSn_579660(0xaa, this->sn_04[0xaa]);
+        T(player)->SetSn_579660(0xab, this->sn_04[0xab]);
+        T(player)->SetSn_579660(0xac, this->sn_04[0xac]);
+        T(player)->SetSn_579660(0xad, this->sn_04[0xad]);
+        T(player)->SetSn_579660(0xbe, this->sn_04[0xbe]);
+        T(player)->SetSn_579660(0xbf, this->sn_04[0xbf]);
+        T(player)->SetSn_579660(0xc0, this->sn_04[0xc0]);
+        T(player)->SetSn_579660(0xc1, this->sn_04[0xc1]);
+        T(player)->SetSn_579660(0xcc, this->sn_04[0xcc]);
+        break;
+    case 2:
+        T(player)->SetSn_579660(0x10, this->sn_04[0x10]);
+        T(player)->SetSn_579660(0x1a, this->sn_04[0x1a]);
+        T(player)->SetSn_579660(0x24, this->sn_04[0x24]);
+        T(player)->SetSn_579660(0x25, this->sn_04[0x25]);
+        T(player)->SetSn_579660(0x5d, this->sn_04[0x5d]);
+        T(player)->SetSn_579660(0x5e, this->sn_04[0x5e]);
+        T(player)->SetSn_579660(0x62, this->sn_04[0x62]);
+        T(player)->SetSn_579660(0x83, this->sn_04[0x83]);
+        T(player)->SetSn_579660(0x8f, this->sn_04[0x8f]);
+        T(player)->SetSn_579660(0xe2, this->sn_04[0xe2]);
+        T(player)->SetSn_579660(0xe3, this->sn_04[0xe3]);
+        T(player)->SetSn_579660(0xe4, this->sn_04[0xe4]);
+        T(player)->SetSn_579660(0xe6, this->sn_04[0xe6]);
+        T(player)->SetSn_579660(0xe7, this->sn_04[0xe7]);
+        T(player)->SetSn_579660(0xe8, this->sn_04[0xe8]);
+        T(player)->SetSn_579660(0xe9, this->sn_04[0xe9]);
+        T(player)->SetSn_579660(0xea, this->sn_04[0xea]);
+        T(player)->SetSn_579660(0xeb, this->sn_04[0xeb]);
+        T(player)->SetSn_579660(0xec, this->sn_04[0xec]);
+        T(player)->SetSn_579660(0xed, this->sn_04[0xed]);
+        T(player)->SetSn_579660(0xee, this->sn_04[0xee]);
+        break;
+    case 12:
+        T(player)->SetSn_579660(0x12, this->sn_04[0x12]);
+        break;
+    case 13:
+        T(player)->SetSn_579660(0x13, this->sn_04[0x13]);
+        break;
+    case 14:
+        T(player)->SetSn_579660(0x14, this->sn_04[0x14]);
+        break;
+    case 16:
+        T(player)->SetSn_579660(0x16, this->sn_04[0x16]);
+        T(player)->SetSn_579660(0x48, this->sn_04[0x48]);
+        T(player)->SetSn_579660(0x39, this->sn_04[0x39]);
+        T(player)->SetSn_579660(0x5c, this->sn_04[0x5c]);
+        break;
+    case 17:
+        T(player)->SetSn_579660(0x17, this->sn_04[0x17]);
+        break;
+    case 18:
+        T(player)->SetSn_579660(0x18, this->sn_04[0x18]);
+        break;
+    case 21:
+        T(player)->SetSn_579660(0x19, this->sn_04[0x19]);
+        T(player)->SetSn_579660(0x1c, this->sn_04[0x1c]);
+        T(player)->SetSn_579660(0x26, this->sn_04[0x26]);
+        T(player)->SetSn_579660(0x27, this->sn_04[0x27]);
+        break;
+    case 22:
+        T(player)->SetSn_579660(0x1d, this->sn_04[0x1d]);
+        break;
+    case 23:
+        T(player)->SetSn_579660(0x20, this->sn_04[0x20]);
+        T(player)->SetSn_579660(0x91, this->sn_04[0x91]);
+        break;
+    case 24:
+        T(player)->SetSn_579660(0x22, this->sn_04[0x22]);
+        break;
+    case 25:
+        T(player)->SetSn_579660(0x4b, this->sn_04[0x4b]);
+        break;
+    case 26:
+        T(player)->SetSn_579660(0x29, this->sn_04[0x29]);
+        break;
+    case 27:
+        T(player)->SetSn_579660(0x2b, this->sn_04[0x2b]);
+        T(player)->SetSn_579660(0x2c, this->sn_04[0x2c]);
+        T(player)->SetSn_579660(0x2a, this->sn_04[0x2a]);
+        T(player)->SetSn_579660(0x2d, this->sn_04[0x2d]);
+        break;
+    case 29:
+        T(player)->SetSn_579660(0x66, this->sn_04[0x66]);
+        T(player)->SetSn_579660(0x67, this->sn_04[0x67]);
+        T(player)->SetSn_579660(0x68, this->sn_04[0x68]);
+        T(player)->SetSn_579660(0x86, this->sn_04[0x86]);
+        break;
+    case 31:
+        T(player)->SetSn_579660(0x87, this->sn_04[0x87]);
+        T(player)->SetSn_579660(0x88, this->sn_04[0x88]);
+        T(player)->SetSn_579660(0xc8, this->sn_04[0xc8]);
+        break;
+    case 32:
+        T(player)->SetSn_579660(0x32, this->sn_04[0x32]);
+        T(player)->SetSn_579660(0x33, this->sn_04[0x33]);
+        T(player)->SetSn_579660(0x34, this->sn_04[0x34]);
+        T(player)->SetSn_579660(0x35, this->sn_04[0x35]);
+        T(player)->SetSn_579660(0x36, this->sn_04[0x36]);
+        T(player)->SetSn_579660(0x37, this->sn_04[0x37]);
+        T(player)->SetSn_579660(0x38, this->sn_04[0x38]);
+        T(player)->SetSn_579660(0x46, this->sn_04[0x46]);
+        break;
+    case 33:
+        T(player)->SetSn_579660(0x3a, this->sn_04[0x3a]);
+        T(player)->SetSn_579660(0x3b, this->sn_04[0x3b]);
+        T(player)->SetSn_579660(0x3c, this->sn_04[0x3c]);
+        break;
+    case 34:
+        T(player)->SetSn_579660(0x3d, this->sn_04[0x3d]);
+        T(player)->SetSn_579660(0x3e, this->sn_04[0x3e]);
+        T(player)->SetSn_579660(0x3f, this->sn_04[0x3f]);
+        break;
+    case 35:
+        T(player)->SetSn_579660(0x42, this->sn_04[0x42]);
+        T(player)->SetSn_579660(0xd8, this->sn_04[0xd8]);
+        break;
+    case 36:
+        T(player)->SetSn_579660(0x43, this->sn_04[0x43]);
+        T(player)->SetSn_579660(0x44, this->sn_04[0x44]);
+        T(player)->SetSn_579660(0x45, this->sn_04[0x45]);
+        break;
+    case 37:
+        T(player)->SetSn_579660(0x47, this->sn_04[0x47]);
+        break;
+    case 38:
+        T(player)->SetSn_579660(0x49, this->sn_04[0x49]);
+        T(player)->SetSn_579660(0x4a, this->sn_04[0x4a]);
+        break;
+    case 39:
+        T(player)->SetSn_579660(0x4c, this->sn_04[0x4c]);
+        break;
+    case 40:
+        T(player)->SetSn_579660(0x4d, this->sn_04[0x4d]);
+        T(player)->SetSn_579660(0x4e, this->sn_04[0x4e]);
+        T(player)->SetSn_579660(0x4f, this->sn_04[0x4f]);
+        T(player)->SetSn_579660(0x50, this->sn_04[0x50]);
+        T(player)->SetSn_579660(0x51, this->sn_04[0x51]);
+        T(player)->SetSn_579660(0x52, this->sn_04[0x52]);
+        T(player)->SetSn_579660(0x53, this->sn_04[0x53]);
+        T(player)->SetSn_579660(0x59, this->sn_04[0x59]);
+        T(player)->SetSn_579660(0x5a, this->sn_04[0x5a]);
+        T(player)->SetSn_579660(0x6a, this->sn_04[0x6a]);
+        T(player)->SetSn_579660(0x6b, this->sn_04[0x6b]);
+        T(player)->SetSn_579660(0x6c, this->sn_04[0x6c]);
+        T(player)->SetSn_579660(0x6d, this->sn_04[0x6d]);
+        T(player)->SetSn_579660(0x6e, this->sn_04[0x6e]);
+        T(player)->SetSn_579660(0x6f, this->sn_04[0x6f]);
+        T(player)->SetSn_579660(0x7a, this->sn_04[0x7a]);
+        T(player)->SetSn_579660(0x7b, this->sn_04[0x7b]);
+        T(player)->SetSn_579660(0x90, this->sn_04[0x90]);
+        T(player)->SetSn_579660(0xb8, this->sn_04[0xb8]);
+        T(player)->SetSn_579660(0xb9, this->sn_04[0xb9]);
+        break;
+    case 42:
+        T(player)->SetSn_579660(0x56, this->sn_04[0x56]);
+        T(player)->SetSn_579660(0x57, this->sn_04[0x57]);
+        T(player)->SetSn_579660(0xca, this->sn_04[0xca]);
+        T(player)->SetSn_579660(0xa8, this->sn_04[0xa8]);
+        break;
+    case 43:
+        T(player)->SetSn_579660(0x65, this->sn_04[0x65]);
+        T(player)->SetSn_579660(0x9b, this->sn_04[0x9b]);
+        T(player)->SetSn_579660(0xba, this->sn_04[0xba]);
+        T(player)->SetSn_579660(0xbb, this->sn_04[0xbb]);
+        T(player)->SetSn_579660(0xc2, this->sn_04[0xc2]);
+        T(player)->SetSn_579660(0xc4, this->sn_04[0xc4]);
+        T(player)->SetSn_579660(0xc5, this->sn_04[0xc5]);
+        T(player)->SetSn_579660(0xbc, this->sn_04[0xbc]);
+        T(player)->SetSn_579660(0xc3, this->sn_04[0xc3]);
+        T(player)->SetSn_579660(0xbd, this->sn_04[0xbd]);
+        T(player)->SetSn_579660(0xc6, this->sn_04[0xc6]);
+        T(player)->SetSn_579660(0xc7, this->sn_04[0xc7]);
+        T(player)->SetSn_579660(0xd7, this->sn_04[0xd7]);
+        T(player)->SetSn_579660(0xd9, this->sn_04[0xd9]);
+        T(player)->SetSn_579660(0xda, this->sn_04[0xda]);
+        T(player)->SetSn_579660(0xdb, this->sn_04[0xdb]);
+        T(player)->SetSn_579660(0xdd, this->sn_04[0xdd]);
+        break;
+    case 44:
+        T(player)->SetSn_579660(0x63, this->sn_04[0x63]);
+        break;
+    case 45:
+        T(player)->SetSn_579660(0x69, this->sn_04[0x69]);
+        break;
+    case 46:
+        T(player)->SetSn_579660(0x70, this->sn_04[0x70]);
+        break;
+    case 47:
+        T(player)->SetSn_579660(0x72, this->sn_04[0x72]);
+        T(player)->SetSn_579660(0x73, this->sn_04[0x73]);
+        T(player)->SetSn_579660(0x74, this->sn_04[0x74]);
+        T(player)->SetSn_579660(0x92, this->sn_04[0x92]);
+        T(player)->SetSn_579660(0x93, this->sn_04[0x93]);
+        break;
+    case 48:
+        T(player)->SetSn_579660(0x7c, this->sn_04[0x7c]);
+        T(player)->SetSn_579660(0x7d, this->sn_04[0x7d]);
+        T(player)->SetSn_579660(0x7e, this->sn_04[0x7e]);
+        T(player)->SetSn_579660(0x7f, this->sn_04[0x7f]);
+        T(player)->SetSn_579660(0x80, this->sn_04[0x80]);
+        T(player)->SetSn_579660(0x81, this->sn_04[0x81]);
+        T(player)->SetSn_579660(0x82, this->sn_04[0x82]);
+        T(player)->SetSn_579660(0x84, this->sn_04[0x84]);
+        T(player)->SetSn_579660(0x85, this->sn_04[0x85]);
+        T(player)->SetSn_579660(0xb2, this->sn_04[0xb2]);
+        T(player)->SetSn_579660(0xc9, this->sn_04[0xc9]);
+        break;
+    case 49:
+        T(player)->SetSn_579660(0x8a, this->sn_04[0x8a]);
+        T(player)->SetSn_579660(0x8b, this->sn_04[0x8b]);
+        T(player)->SetSn_579660(0x8c, this->sn_04[0x8c]);
+        T(player)->SetSn_579660(0x8d, this->sn_04[0x8d]);
+        break;
+    case 28: case 30: case 41:
+        break;
+
+    default:
+        return 0;
+    }
+    return 1;
+}
+#undef T

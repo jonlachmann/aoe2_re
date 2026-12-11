@@ -11,21 +11,66 @@
 class O5AADHit { public: char pad_0[0x2c]; float f2c; };
 class O5AADSub130 { public: O5AADHit* Get_406170(); };
 class O5AADOrd { public: char pad_0[0x169]; char b169; };
-class O5AADType { public: char pad_0[4]; unsigned char b4; char pad_5[0xb]; short w10; char pad_12[4]; short w16; char pad_18[0x14]; float f2c; char pad_30[0x88]; float fb8; };
+class O5AADType {
+public:
+    char pad_0[4]; unsigned char b4; char pad_5[3];
+    char* name_8;                 // +0x08
+    short w0c;                    // +0x0C name string id
+    char pad_e[2];
+    short w10; char pad_12[4]; short w16; char pad_18[0x12];
+    short w2a;                    // +0x2A max hit points
+    float f2c;
+    unsigned char b30;            // +0x30
+    char pad_31[3];
+    float f34, f38, f3c;          // +0x34
+    char pad_40[0x14];
+    short w54;                    // +0x54 icon frame
+    char pad_56[0x2e];
+    short w84;                    // +0x84 carry capacity
+    char pad_86[0x11];
+    unsigned char b97;            // +0x97 type class
+    char pad_98[0x1c];
+    unsigned char bb4;            // +0xB4 flags
+    char pad_b5[3];
+    float fb8;
+    char pad_bc[8];
+    float fc4;                    // +0xC4 speed
+    char pad_c8[0x3c];
+    float f104;                   // +0x104 rate
+    char pad_108[0xba];
+    short w1c2;                   // +0x1C2 icon frame offset
+};
 class O5AADMap { public: unsigned char Terrain_5DDB50(int x, int y); };
 class O5AADWld { public: char pad_0[0x8ece]; char b8ece; };
-class O5AADGm { public: char pad_0[0x34]; O5AADWld* f34; };
+class O5AADObj;
+class O5AADGm { public: char pad_0[0x34]; O5AADWld* f34; O5AADObj* Get_5EA420(int id); };
+class O5AADGrp { public: char pad_0[0xc4]; int fc4; };
+class O5AADWld2 { public: O5AADGrp* M_5EB0F0(int id); };
+class O5AADPal { public: char pad_0[0xc]; int fc; };
+class O5AADFound { public: char pad_0[0x38]; float f38; float f3c; };
+class O5AADList { public: O5AADFound* Find_49A920(int type, float a, float b, int c, int d, int e); };
 class O5AADAttr { public: char pad_0[0xc]; float fc; float f10; char pad_14[0x2c - 0x14]; float f2c; };
 class O5AADObj;
 class O5AADPlr {
 public:
-    char pad_0[0x88];
+    char pad_0[0x78];
+    O5AADList* f78; // 0x78
+    char pad_7c[0xc];
     O5AADMap* f88; // 0x88
     O5AADGm* f8c; // 0x8c
-    char pad_90[0x18];
+    char pad_90[8];
+    char* f98; // 0x98 name
+    int f9c; // 0x9c player id
+    char pad_a0[8];
     O5AADAttr* fa8; // 0xa8
-    char pad_ac[0xf8];
+    char pad_ac[0xa9];
+    unsigned char b155; // 0x155 civ
+    char pad_156[2];
+    O5AADPal* f158; // 0x158
+    char pad_15c[0x48];
     O5AADObj* f1a4; // 0x1a4
+    char pad_1a8[0xa4];
+    int f24c; // 0x24c
     void Select_4AD860(O5AADObj* o);
 };
 class O5AADObj {
@@ -275,17 +320,31 @@ public:
     char pad_134[0x28];
     int f15c; // 0x15c
     char b160; // 0x160
-    char pad_161[0x54];
+    char pad_161[0xf];
+    short w170[6]; // 0x170 carried resources
+    char pad_17c[0x39];
     char b1b5; // 0x1b5
     char pad_1b6[0x36];
     char b1ec; // 0x1ec
     char pad_1ed[0x1];
     short w1ee; // 0x1ee
+    char pad_1f0[0x60];
+    unsigned char b250; // 0x250 colour
     O5AADOrd* Order_52BDA0();
+    float M_48CBC0(O5AADFound* t, float x, float y);
+    int M_531740();
     short Hp_52F7A0();
     int Busy_531380(short* a, short* b);
 };
 class O5AADPc { public: int Get_4A2060(); };
+// Player diplomacy slots used by 0x5A7950 (the O5AADPlr view has no vptr).
+class O5AADPlrVt {
+public:
+    virtual void p00(); virtual void p04(); virtual void p08(); virtual void p0c();
+    virtual void p10(); virtual void p14(); virtual void p18();
+    virtual int IsAlly_1c(int id);    // +0x1C
+    virtual int IsEnemy_20(int id);   // +0x20
+};
 class O5AADPe { public: char pad_0[0x84]; O5AADPc* f84; };
 class O5AADWs { public: char pad_0[0x48]; short w48; char pad_4a[2]; O5AADPe** f4c; };
 class O5AADG {
@@ -445,6 +504,15 @@ public:
     short w964; // 0x964
     char pad_966[0x2];
     int* field_968;               // self[602]
+    virtual int slot_61(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
+    virtual void AddRow_f8(int row, int icon, int mode, int a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
+    void Draw_5A7950();           // slot +0x30
+    void M_5A9040();
+    void M_5AA4C0();
+    void M_5A9C40(int y);
+    void M_5A9780(int act, int x, int y);
+    int M_5AA870(int busy);
+    void M_5A9580(int row, char* label, float v);
     void M_5A7870(O5AADPlr* p);
     int M_524300(int a1, int a2, int a3, int a4);  // 0x524300 call 4A1CD0, return 1
     void SetObj_5A78A0(O5AADObj* o);

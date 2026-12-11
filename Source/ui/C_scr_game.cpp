@@ -1,5 +1,6 @@
 #include "C_scr_game.hpp"
 #include "C_pnl_lst.hpp"
+#include "sim/C_vt62AAE0.hpp"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
@@ -1256,6 +1257,237 @@ void C_scr_game::ShowGroup_4DA590(int v)
     ((SGPnl*)btn_1074[28])->V_20(v);
 }
 
+
+// 0x4DA600 - game-screen resize (slot +0x50): base resize 0x4A11F0, then (with
+// the view present) lay every panel out for 1280/1024/800 wide screens. The
+// hidden panels are shown for the layout pass and their active flags restored
+// afterwards; the chat line count follows the view height.
+MATCH_FUNC(0x4DA600)
+int C_scr_game::M_4DA600(int w, int h)
+{
+#ifndef MATCHED_NATIVE
+    int act[3];
+    int rows[15];
+    C_tpnl_btn** p;
+    SGPnl** pp;
+    int x, y, i;
+    Resize_4A11F0(w, h);
+    if (view_1064 == 0)
+        return 0;
+    pnl_1128->V_14(1);
+    for (i = 0; i < 3; i++) {
+        act[i] = pnl_11f4[i]->f6c;
+        pnl_11f4[i]->V_14(1);
+    }
+    pnl_1164->V_14(1);
+    pnl_1168->V_14(1);
+    pnl_116c->V_14(1);
+    pnl_1170->V_14(1);
+    pnl_1174->V_14(1);
+    pnl_1178->V_14(1);
+    pnl_1130->V_14(1);
+    for (i = 0; i < 15; i++) {
+        if (rows_11b0[i]) {
+            rows[i] = rows_11b0[i]->f6c;
+            rows_11b0[i]->V_14(1);
+        }
+    }
+    if (w_14 == 0x500) {
+        if (((SGPnl*)ovl_11a0)->f6c) {
+            ((SGPnl*)ovl_11a0)->V_1C(0, 0x20, 0x500, 0x1e);
+            view_1064->V_1C(0, 0x3e, w_14, 0x2e8);
+        } else
+            view_1064->V_1C(0, 0x20, 0x500, 0x306);
+        pnl_106c->V_1C(0, 0, 0x190, 0x20);
+        map_1068->V_1C(0x364, 0x331, 0x18a, 0xc6);
+        map_1068->M_443B50("map1280.bmp", 0xc4e9);
+        pnl_11a4->V_1C(0x209, 3, 0x142, 0x14);
+        pnl_11ac->V_1C(2, 2, 0x1a4, 0x10);
+        pnl_1070->V_1C(0x153, 0x33b, 0x177, 0x96);
+        for (y = 0x34d, p = btn_1074; y < 0x3c8; y += 0x29)
+            for (x = 0x2c; x < 0xf9; x += 0x29) {
+                (*p)->slot_007(x, y, 0x28, 0x28);
+                (*p)->SetFrame_5A6870(0x24);
+                p++;
+            }
+        btn_1074[18]->M_4AF4D0(0, (int)shape_1060, 0);
+        btn_1074[26]->M_4AF4D0(0, (int)shape_1060, 2);
+        btn_1074[23]->M_4AF4D0(0, (int)shape_1060, 4);
+        btn_1074[19]->M_4AF4D0(0, (int)shape_1060, 6);
+        btn_1074[22]->M_4AF4D0(0, (int)shape_1060, 8);
+        btn_1074[24]->M_4AF4D0(0, (int)shape_1060, 0xa);
+        btn_1074[25]->M_4AF4D0(0, (int)shape_1060, 0xc);
+        btn_1074[28]->M_4AF4D0(0, (int)shape_1060, 0xe);
+        btn_1074[24]->M_4AF4D0(1, (int)shape_1060, 0xa);
+        btn_1074[22]->M_4AF4D0(1, (int)shape_1060, 8);
+        btn_1074[23]->M_4AF4D0(1, (int)shape_1060, 4);
+        btn_1074[27]->slot_007(0x3d2, 6, 0x32, 0x11);
+        btn_1074[20]->slot_007(0x40e, 6, 0x32, 0x11);
+        btn_1074[15]->slot_007(0x44a, 6, 0x32, 0x11);
+        btn_1074[16]->slot_007(0x486, 6, 0x32, 0x11);
+        btn_1074[17]->slot_007(0x4c1, 6, 0x32, 0x11);
+        btn_1074[26]->slot_007(0x377, 0x33d, 0x35, 0x35);
+        btn_1074[25]->slot_007(0x376, 0x3bc, 0x35, 0x35);
+        btn_1074[19]->slot_007(0x47c, 0x33a, 0x21, 0x21);
+        btn_1074[18]->slot_007(0x4a3, 0x33a, 0x21, 0x21);
+        btn_1074[28]->slot_007(0x4ba, 0x358, 0x21, 0x21);
+        btn_1074[22]->slot_007(0x4bb, 0x3b2, 0x21, 0x21);
+        btn_1074[23]->slot_007(0x4a2, 0x3cf, 0x21, 0x21);
+        btn_1074[24]->slot_007(0x479, 0x3d3, 0x21, 0x21);
+    } else if (w_14 == 0x400) {
+        if (((SGPnl*)ovl_11a0)->f6c) {
+            ((SGPnl*)ovl_11a0)->V_1C(0, 0x19, 0x400, 0x1e);
+            view_1064->V_1C(0, 0x37, w_14, 0x21a);
+        } else
+            view_1064->V_1C(0, 0x19, 0x400, 0x238);
+        pnl_106c->V_1C(0, 0, 0x190, 0x18);
+        map_1068->V_1C(0x2b0, 0x257, 0x146, 0xa4);
+        map_1068->M_443B50("map1024.bmp", 0xc4e8);
+        pnl_11a4->V_1C(0x190, 3, 0x136, 0x14);
+        pnl_11ac->V_1C(2, 2, 0x1a4, 0x10);
+        pnl_1070->V_1C(0x11e, 0x268, 0x177, 0x96);
+        for (y = 0x270, p = btn_1074; y < 0x2eb; y += 0x29)
+            for (x = 0x25; x < 0xf2; x += 0x29) {
+                (*p)->slot_007(x, y, 0x28, 0x28);
+                (*p)->SetFrame_5A6870(0x24);
+                p++;
+            }
+        btn_1074[18]->M_4AF4D0(0, (int)shape_105c, 0);
+        btn_1074[26]->M_4AF4D0(0, (int)shape_105c, 2);
+        btn_1074[23]->M_4AF4D0(0, (int)shape_105c, 4);
+        btn_1074[19]->M_4AF4D0(0, (int)shape_105c, 6);
+        btn_1074[22]->M_4AF4D0(0, (int)shape_105c, 8);
+        btn_1074[24]->M_4AF4D0(0, (int)shape_105c, 0xa);
+        btn_1074[25]->M_4AF4D0(0, (int)shape_105c, 0xc);
+        btn_1074[28]->M_4AF4D0(0, (int)shape_105c, 0xe);
+        btn_1074[24]->M_4AF4D0(1, (int)shape_105c, 0xa);
+        btn_1074[22]->M_4AF4D0(1, (int)shape_105c, 8);
+        btn_1074[23]->M_4AF4D0(1, (int)shape_105c, 4);
+        btn_1074[27]->slot_007(0x2d1, 4, 0x32, 0x11);
+        btn_1074[20]->slot_007(0x30d, 4, 0x32, 0x11);
+        btn_1074[15]->slot_007(0x349, 4, 0x32, 0x11);
+        btn_1074[16]->slot_007(0x385, 4, 0x32, 0x11);
+        btn_1074[17]->slot_007(0x3c0, 4, 0x32, 0x11);
+        btn_1074[26]->slot_007(0x2cc, 0x266, 0x23, 0x23);
+        btn_1074[25]->slot_007(0x2cb, 0x2cf, 0x23, 0x23);
+        btn_1074[19]->slot_007(0x3a0, 0x264, 0x19, 0x19);
+        btn_1074[18]->slot_007(0x3bb, 0x25e, 0x19, 0x19);
+        btn_1074[28]->slot_007(0x3c4, 0x277, 0x19, 0x19);
+        btn_1074[22]->slot_007(0x3c3, 0x2c5, 0x19, 0x19);
+        btn_1074[23]->slot_007(0x3b6, 0x2dd, 0x19, 0x19);
+        btn_1074[24]->slot_007(0x39a, 0x2d9, 0x19, 0x19);
+    } else if (w_14 == 0x320) {
+        if (((SGPnl*)ovl_11a0)->f6c) {
+            ((SGPnl*)ovl_11a0)->V_1C(0, 0x19, 0x320, 0x1e);
+            view_1064->V_1C(0, 0x37, w_14, 0x190);
+        } else
+            view_1064->V_1C(0, 0x19, 0x320, 0x1ae);
+        pnl_106c->V_1C(0, 0, 0x182, 0x18);
+        map_1068->V_1C(0x1ff, 0x1d1, 0x10a, 0x86);
+        map_1068->M_443B50("map800.bmp", 0xc4eb);
+        pnl_11a4->V_1C(0x182, 3, 0x76, 0x14);
+        pnl_11ac->V_1C(2, 2, 0x1a4, 0x10);
+        pnl_1070->V_1C(0xd2, 0x1d3, 0x12a, 0x84);
+        for (y = 0x1d1, p = btn_1074; y < 0x24c; y += 0x29)
+            for (x = 5; x < 0xd2; x += 0x29) {
+                (*p)->slot_007(x, y, 0x28, 0x28);
+                (*p)->SetFrame_5A6870(0x24);
+                p++;
+            }
+        btn_1074[18]->M_4AF4D0(0, (int)shape_1058, 0);
+        btn_1074[26]->M_4AF4D0(0, (int)shape_1058, 2);
+        btn_1074[23]->M_4AF4D0(0, (int)shape_1058, 4);
+        btn_1074[19]->M_4AF4D0(0, (int)shape_1058, 6);
+        btn_1074[22]->M_4AF4D0(0, (int)shape_1058, 8);
+        btn_1074[24]->M_4AF4D0(0, (int)shape_1058, 0xa);
+        btn_1074[25]->M_4AF4D0(0, (int)shape_1058, 0xc);
+        btn_1074[28]->M_4AF4D0(0, (int)shape_1058, 0xe);
+        btn_1074[24]->M_4AF4D0(1, (int)shape_1058, 0xa);
+        btn_1074[22]->M_4AF4D0(1, (int)shape_1058, 8);
+        btn_1074[23]->M_4AF4D0(1, (int)shape_1058, 4);
+        btn_1074[27]->slot_007(0x1fa, 3, 0x32, 0x11);
+        btn_1074[20]->slot_007(0x236, 3, 0x32, 0x11);
+        btn_1074[15]->slot_007(0x272, 3, 0x32, 0x11);
+        btn_1074[16]->slot_007(0x2ae, 3, 0x32, 0x11);
+        btn_1074[17]->slot_007(0x2e9, 3, 0x32, 0x11);
+        btn_1074[26]->slot_007(0x204, 0x1dd, 0x23, 0x23);
+        btn_1074[25]->slot_007(0x204, 0x22a, 0x23, 0x23);
+        btn_1074[19]->slot_007(0x2cf, 0x1dd, 0x19, 0x19);
+        btn_1074[18]->slot_007(0x2ed, 0x1dd, 0x19, 0x19);
+        btn_1074[28]->slot_007(0x300, 0x1f3, 0x19, 0x19);
+        btn_1074[22]->slot_007(0x300, 0x21e, 0x19, 0x19);
+        btn_1074[23]->slot_007(0x2ec, 0x233, 0x19, 0x19);
+        btn_1074[24]->slot_007(0x2cf, 0x235, 0x19, 0x19);
+    }
+    pnl_11a8->V_18(2, 4, 4, 4, 4, 0x258, 0x258, 0x3c, 0x3c, 0, 0, 0, 0);
+    pnl_1138->V_18(7, 4, 4, 4, 4, 0x12c, 0x12c, 0x14, 0x14, 0, 0, 0, 0);
+    y = 0x18;
+    pp = pnl_113c;
+    for (i = 0; i < 10; i++) {
+        (*pp)->V_18(9, 4, y, 4, 4, 0xaa, 0xaa, 0x14, 0x14, 0, 0, 0, 0);
+        pp++;
+        y += 0x14;
+    }
+    pnl_1128->V_18(8, 4, 0, 0xb8, 2, 0x21c, 0x21c, 0x28, 0x28, 0, 0, 0, 0);
+    x = 0x22;
+    pp = pnl_11f4;
+    for (i = 0; i < 3; i++) {
+        (*pp)->V_1C(4, x, 0x26e, 0x33);
+        pp++;
+        x += 0x3c;
+    }
+    pnl_1130->V_18(8, 4, 0, 0xb8, 3, 0x21c, 0x21c, 0x73, 0x73, 0, 0, 0, 0);
+    x = (view_1064->M_5C07A0() - 500) / 2;
+    pnl_1134->V_18(7, x, 8, x, 8, 0, 0, 0x14, 0x14, 0, 0, 0, 0);
+    pnl_1164->V_18(8, 4, 0, 4, 0, 0, 0, 0x14, 0x14, 0, 0, 0, pnl_1128);
+    pnl_1168->V_18(8, 4, 0, 4, 0, 0, 0, 0x14, 0x14, 0, 0, 0, pnl_1164);
+    pnl_116c->V_18(8, 4, 0, 4, 0, 0, 0, 0x14, 0x14, 0, 0, 0, pnl_1168);
+    pnl_1170->V_18(8, 4, 0, 4, 0, 0, 0, 0x14, 0x14, 0, 0, 0, pnl_116c);
+    pnl_1174->V_18(8, 4, 0, 4, 0, 0, 0, 0x14, 0x14, 0, 0, 0, pnl_1170);
+    pnl_1178->V_18(8, 4, 0, 4, 0, 0, 0, 0x14, 0x14, 0, 0, 0, pnl_1174);
+    int off = 0;
+    if (g_6645c4->Get928_421760() && g_6645c4->Get9A9_4217B0())
+        off = 0xd6;
+    for (i = 0; i < 8; i++)
+        chat_117c[i]->V_1C(4, off + 0x14 + i * 0x14, 0x26c, 0x14);
+    chat_n_119c = (view_1064->M_5C05A0() - 0x72 - off) / 20 > 8
+        ? 8 : (view_1064->M_5C05A0() - 0x72 - off) / 20;
+    for (short r = 14; r >= 0; r--) {
+        if (rows_11b0[r])
+            rows_11b0[r]->V_18(10, 4, 0, 4, r == 14 ? 4 : 0, 0xfb, 0xfb, 0x14, 0x14, 0, 0, 0,
+                               r == 14 ? 0 : rows_11b0[r + 1]);
+    }
+    pnl_1128->V_14(0);
+    for (i = 0; i < 3; i++) {
+        if (act[i] == 0)
+            pnl_11f4[i]->V_14(0);
+    }
+    pnl_1164->V_14(0);
+    pnl_1168->V_14(0);
+    pnl_116c->V_14(0);
+    pnl_1170->V_14(0);
+    pnl_1174->V_14(0);
+    pnl_1178->V_14(0);
+    pnl_1130->V_14(0);
+    for (i = 0; i < 15; i++) {
+        if (rows_11b0[i])
+            rows_11b0[i]->V_14(rows[i]);
+    }
+    if (g_6645c4->M_41F840())
+        SetPlayer_4DF230(((SGPlayer*)g_6645c4->M_41F840())->f9c,
+                         ((SGPlayer*)g_6645c4->M_41F840())->f9c);
+    else {
+        if (view_1064)
+            view_1064->M_5D40C0(0);
+        if (map_1068)
+            map_1068->M_4441C0(0);
+        player_1214 = 0;
+    }
+    if (g_664520)
+        Layout_4E45C0(g_664520->field_1610->field_4 > 0, w_14, h_18);
+#endif
+    return 0;
+}
 // 0x4DB5A0 - game-screen draw: on a pending redraw (+0x38) re-flag the
 // children (all of them only when a full redraw is due: +0x38 == 2, the view
 // has 0x40B630 set, or the quick-message / help dialog has focus), then draw
@@ -1869,6 +2101,493 @@ void C_scr_game::ClearMessage_4DCBD0(int idx)
         pnl_11f4[idx]->M_4B70F0();
 }
 
+// 0x4DCBF0 — key_down_action: unless a modal panel is up, offer the key to
+// the +0x11A0 overlay first; Ctrl+Alt+Shift+letter/digit (not multiplayer
+// state 5) types into the cheat line (+0x1760, checked through the game's
+// chat-command slot +0x5C); else run the row-1 hotkey command (0x5BC9B0
+// table): view/map/speed/idle/chat/score/save commands. Unbound keys: row-0
+// command 0xC (unless multiplayer), digit groups (0x4E3650 / 0x4E3310 / Alt
+// also 0x4E40D0), Alt+T, the hotkeys of the train (+0x1224) and research
+// (+0x1220) button lists, then Ctrl+F12, Esc and F1.
+// Matching notes: the cheat letter is folded into `key` itself (a copy `c`
+// gave key ebx instead of ctrl); the Alt and Esc/F1 tests are switches.
+#ifndef MATCHED_NATIVE
+#include "game/C_global_6645C4.hpp"   // hotkey table (0x5BC9B0) and its key record
+extern int g_6542c0;
+extern unsigned char g_664544;
+// local views kept: the save-screen ctors have no class header yet; the
+// overlay's key_down_action slot (+0xBC) and the sound object's +0xE8 slot.
+class SGKeySave {                    // 0x4FFE70 multiplayer save screen
+public:
+    SGKeySave(char* name, int a2);
+    char pad[0xa10];
+};
+class SGKeySave2 {                   // 0x504EB0 save screen
+public:
+    SGKeySave2(int a1, int a2, int a3, int a4);
+    char pad[0xa18];
+};
+class SGKeyPanel {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    virtual void sb0(); virtual void sb4(); virtual void sb8();
+    virtual int KeyDown_BC(int key, int count, int alt, int ctrl, int shift);   // +0xBC
+    char pad_04[0x6c - 4];
+    int active_6c;                // +0x6C
+};
+class SGKeySnd {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    VS4(s11) VS4(s12) VS4(s13)
+    virtual void se0(); virtual void se4();
+    virtual void V_E8();          // +0xE8
+};
+struct SGKeyUnit { char pad[0x38]; float x_38; float y_3c; };
+#endif
+static inline int KeyDigit(int k) { return k >= '0' && k <= '9'; }
+MATCH_FUNC(0x4DCBF0)
+int C_scr_game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift)
+{
+#ifndef MATCHED_NATIVE
+    if (g_66EA48.Get_47DA00())
+        return 0;
+    if (((SGKeyPanel*)ovl_11a0)->active_6c &&
+        ((SGKeyPanel*)ovl_11a0)->KeyDown_BC(key, count, alt, ctrl, shift))
+        return 1;
+    int mode = g_6645c4->field_1D8;
+    int mp = mode == 5;
+    if (ctrl && shift && alt) {
+        if (!mp) {
+            if (key <= 'z' && key >= 'a')
+                key -= 0x20;
+            else if (!(key <= 'Z' && key >= 'A') && (key < '0' || key > '9'))
+                key = 0;
+            if (key) {
+                if (cheat_len_175c == 50) {
+                    char tmp[51];
+                    cheat_1760[50] = (char)key;
+                    memcpy(tmp, &cheat_1760[1], 51);
+                    memcpy(cheat_1760, tmp, 51);
+                } else {
+                    cheat_1760[cheat_len_175c] = (char)key;
+                    cheat_len_175c++;
+                    cheat_1760[cheat_len_175c] = 0;
+                }
+                if (g_6645c4->slot_023(game_1200->cur_94, cheat_1760)) {
+                    cheat_len_175c = 0;
+                    cheat_1760[0] = 0;
+                }
+            }
+        }
+        return 1;
+    }
+    switch (((C_global_6645C4*)g_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift)) {
+    case 0x3d: M_4E3850(); return 1;
+    case 0x30: M_4E42B0(); return 1;
+    case 0x31: M_4E3AB0(8); return 1;
+    case 0x32: M_4E3AB0(0xd); return 1;
+    case 0x33: M_4E3AB0(0xe); return 1;
+    case 0x22: M_4E3AB0(1); return 1;
+    case 0x23: M_4E3AB0(0xc); return 1;
+    case 0x24: M_4E3AB0(5); return 1;
+    case 0x25: M_4E3AB0(4); return 1;
+    case 0x26: M_4E3AB0(2); return 1;
+    case 0x27: M_4E3AB0(6); return 1;
+    case 0x28: M_4E3AB0(9); return 1;
+    case 0x29: M_4E3AB0(0xa); return 1;
+    case 0x2a: M_4E3AB0(0xb); return 1;
+    case 0x1c:
+    case 0x1d: M_4E3AB0(0); return 1;
+    case 0x1e: M_4E3AB0(3); return 1;
+    case 0x34: Map_4E34C0((unsigned char)game_1200->f214, 2); return 1;
+    case 0x35: Map_4E34C0((unsigned char)game_1200->f214, 3); return 1;
+    case 0x36: Map_4E34C0((unsigned char)game_1200->f214, 0); return 1;
+    case 0x14: M_4E2E60(); return 1;
+    case 0x15: M_4E3140(1); return 1;
+    case 0x16: M_4E3140(0); return 1;
+    case 0x17:
+    case 0x18: M_4E7840(); return 1;
+    case 0x2e:
+    case 0x2f: M_4E7930(); return 1;
+    case 0x19:
+    case 0x1a: map_1068->JumpPing_5C3660(); return 1;
+    case 0x1b:
+        if (g_6645c4->M_41F840()->field_1a4) {
+            ((SGPlayer*)g_6645c4->M_41F840())->SetPos_4ACA30(
+                (short)((SGKeyUnit*)g_6645c4->M_41F840()->field_1a4)->x_38,
+                (short)((SGKeyUnit*)g_6645c4->M_41F840()->field_1a4)->y_3c, 0);
+            ((SGPlayer*)g_6645c4->M_41F840())->Set_4ACA10(
+                (unsigned short)((SGKeyUnit*)g_6645c4->M_41F840()->field_1a4)->x_38,
+                (unsigned short)((SGKeyUnit*)g_6645c4->M_41F840()->field_1a4)->y_3c);
+        }
+        return 1;
+    case 0x1f: ScrollChat_4E82B0(-1); return 1;
+    case 0x20: ScrollChat_4E82B0(1); return 1;
+    case 0x21: Map_4E34C0(game_1200->f214 == 0, mode_82c); return 1;
+    case 0x2d:
+        if (!pnl_1138->Get_5AC760()) {
+            M_4E84C0(1);
+            return 1;
+        }
+        M_4E84C0(0);
+        return 1;
+    case 0x2b:
+        if (!g_664544) {
+            TechTree_4E80B0();
+            return 1;
+        }
+        return 1;
+    case 0x3e:
+        if (!ctrl && g_664520->M_432040()) {
+            SGKeySave* scr;
+            if (g_664520->field_26c8) {
+                char name[260];
+                strcpy(name, g_664520->text_26cc);
+                int len = strlen(name);
+                name[len - 4] = 0;
+                scr = new SGKeySave(name, 0);
+            } else
+                scr = new SGKeySave(0, 0);
+            if (scr) {
+                g_66EA48.M_49F770("Multiplayer Save Game Screen", 0);
+                return 1;
+            }
+        } else {
+            if (g_6645c4->Get9A9_4217B0() == 1)
+                g_6645c4->Hook_41F730(1, 1);
+            new SGKeySave2(0, 0, 0, 0);
+            g_66EA48.M_49F770("Save Game Screen", 0);
+        }
+        return 1;
+    case 0x2c:
+        return 1;
+    }
+    if (player_1214 &&
+        ((C_global_6645C4*)g_6645c4->Get_5BC9B0())->Find_472FB0(0, key, ctrl, alt, shift) == 0xc) {
+        if (!mp && g_6542c0)
+            M_4E2CD0();
+        return 1;
+    }
+    if (!ctrl && !shift && !alt && KeyDigit(key)) {
+        M_4E3650(key - '0', 1);
+        return 1;
+    }
+    if (ctrl && KeyDigit(key)) {
+        M_4E3310(key - '0');
+        return 1;
+    }
+    if (shift && KeyDigit(key)) {
+        M_4E3650(key - '0', 0);
+        return 1;
+    }
+    if (alt) {
+        switch (key) {
+        case 't':
+            M_4E30C0();
+            return 1;
+        case '0': case '1': case '2': case '3': case '4':
+        case '5': case '6': case '7': case '8': case '9':
+            M_4E3650(key - '0', 1);
+            M_4E40D0();
+            return 1;
+        }
+        return 0;
+    }
+    SEntry68A0* obj;
+    if (!g_6645c4->Hook_41F660(0) && (f17c4 == 3 || f17c4 == 4) && g_6645c4->field_10A4) {
+        for (int i = 0; i < count_122c; i++) {
+            obj = ((SEntry68A0**)((SGPlayer*)g_6645c4->M_41F840())->objs_74)[f1224[i].idx_4];
+            if ((obj->type_97 == 2 && f17c4 == 4) || (obj->type_97 == 0xa && f17c4 == 3)) {
+                T473390Key* k = ((SGNameTbl*)g_6645c4->field_10A4)->Key_473390(
+                    ((SGNameTbl*)g_6645c4->field_10A4)->Map_53A960(obj->f_ac));
+                if (k->value == key && k->f8 == ctrl && !k->f9 && (k->fa == shift || shift)) {
+                    SGSound* snd = (SGSound*)g_6645c4->Hook_41F6E0(1);
+                    if (snd)
+                        snd->Set_520A80(1);
+                    M_4E2A50(obj->id_10);
+                    return 1;
+                }
+            }
+        }
+    }
+    if (!g_6645c4->Hook_41F660(0) && player_1214 && btn_1074[14]->field_6c &&
+        btn_1074[14]->Type_4AFA00() == 0xaa && g_6645c4->field_10A4) {
+        for (int i = 0; i < count_122e; i++) {
+            obj = ((SEntry68A0**)((SGPlayer*)g_6645c4->M_41F840())->objs_74)[f1220[i].idx_4];
+            int id = obj->id_182;
+            if (id > -1 && id < 0xe6 && ((f17c4 == 10 && id < 0x14) || (f17c4 == 1 && id > 0x14))) {
+                T473390Key* k = ((SGNameTbl*)g_6645c4->field_10A4)->Key_473390(
+                    ((SGNameTbl*)g_6645c4->field_10A4)->Map_53B3D0(obj->f_ac));
+                if (k->value == key && k->f8 == ctrl && !k->f9 && (k->fa == shift || shift)) {
+                    SGSound* snd = (SGSound*)g_6645c4->Hook_41F6E0(1);
+                    if (snd)
+                        snd->Set_520A80(1);
+                    M_4E3D00(obj->id_10, 1);
+                    return 1;
+                }
+            }
+        }
+    }
+    if (ctrl) {
+        if (key == 0x7b)
+            ((SGKeySnd*)g_6645c4->slot_011())->V_E8();
+        return 0;
+    }
+    switch (key) {
+    case 0x70:
+        if (!g_6645c4->field_B48)
+            Command_4DE050(0x15, 0, 0);
+        return 1;
+    case 0x1b:
+        M_4E8560();
+        M_4E2C00();
+        break;
+    }
+    return 0;
+#else
+    return 0;
+#endif
+}
+
+
+// 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
+// arguments a, b). With g_6542C0 clear only the map, score, speed, chat and
+// menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
+// WIP (full size, 89 byte misses, all from one cross-jump): the original's
+// second-switch case 24 computes its two args and jumps into the first
+// switch's case-24 `mov ecx,esi; call 0x4E34C0` + epilogue (at +0x37A); SP5
+// keeps that tail separate (+0x11 bytes), which shifts every later jump. Tried:
+// moving case 24 within the second switch, `!f214`, shared locals + goto.
+#ifndef MATCHED_NATIVE
+extern int g_6542C0;
+// local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
+class SGRec820 {
+public:
+    SGRec820(C_scr_game* game);   // 0x58EA60
+    char pad[0x820];
+};
+#endif
+WIP_FUNC(0x4DE050)
+void C_scr_game::Command_4DE050(int cmd, int a, int b)
+{
+#ifndef MATCHED_NATIVE
+    if (g_6542C0) {
+        switch (cmd) {
+        case 1: M_4E41A0(); return;
+        case 2: M_4E3760(); return;
+        case 3: M_4E2A30(); return;
+        case 4: M_4378C0(); return;
+        case 5: M_4E3CD0(); return;
+        case 7: M_4E4030(); return;
+        case 8: M_4E32D0(); return;
+        case 9: M_4E3F10(); return;
+        case 11: M_4E8560(); M_4E2C00(); return;
+        case 12: M_4E3740(); return;
+        case 13: M_4E2D80(); return;
+        case 14: M_4E2F90(); return;
+        case 15: M_4E36B0(); return;
+        case 16: M_408650(a); return;
+        case 17: M_4E39D0(a); return;
+        case 18: M_4E3D00(a, b ? -1 : 1); return;
+        case 113: M_4E3D00(a, b ? -5 : 5); return;
+        case 19: M_4E2A50(a); return;
+        case 20: M_4E2CD0(); return;
+        case 21:
+            g_6645c4->field_B48 = 1;
+            btn_1074[18]->M_4AF4B0(0, 0xa2, 0);
+            btn_1074[18]->M_5A5D90(0x9cae);
+            btn_1074[18]->M_4A21B0(0xa096, -1);
+            SetButton_4DFDB0(btn_1074[18], 0, 0xa2, 0, g_6645c4->slot08_41C900(0x9cae), 0);
+            M_4E00D0();
+            return;
+        case 162:
+            g_6645c4->field_B48 = 0;
+            btn_1074[18]->M_4AF4B0(0, 0x15, 0);
+            btn_1074[18]->M_5A5D90(0x9cad);
+            btn_1074[18]->M_4A21B0(0xa095, -1);
+            SetButton_4DFDB0(btn_1074[18], 0, 0x15, 0, g_6645c4->slot08_41C900(0x9cad), 0);
+            M_4E00D0();
+            return;
+        case 161: M_4E7840(); return;
+        case 24: Map_4E34C0(game_1200->f214 == 0, mode_82c); return;
+        case 149: TechTree_4E80B0(); return;
+        case 23: M_4E4230(); return;
+        case 33: SetMode_4E3F50(0); return;
+        case 34: SetMode_4E3F50(1); return;
+        case 22: SetMode_4E3F50(2); return;
+        case 35: SetMode_4E3F50(3); return;
+        case 36: M_4E3360(); return;
+        case 37: M_4E3070(); return;
+        case 38: M_4E37F0(); return;
+        case 39: M_4E35D0(); return;
+        case 25: M_4E4280(0); return;
+        case 26: M_4E4280(1); return;
+        case 27: M_4E4280(2); return;
+        case 150: M_4E4280(-1); return;
+        case 28: M_4E33B0(); return;
+        case 159: M_4E3400(); return;
+        case 160: M_4E3440(); return;
+        case 29: M_4E2F40(); return;
+        case 30: M_4E29E0(); return;
+        case 31: M_4E3470(); return;
+        case 50: M_4E42B0(); return;
+        case 77:
+        case 78: M_4E5E40(cmd, a); return;
+        case 40: Map_4E34C0((unsigned char)game_1200->f214, 0); return;
+        case 41: Map_4E34C0((unsigned char)game_1200->f214, 2); return;
+        case 42: Map_4E34C0((unsigned char)game_1200->f214, 3); return;
+        case 59: M_4E5F60(1); return;
+        case 80: M_4E61F0(); return;
+        case 81: M_4E6160(-0x2d); return;
+        case 82: M_4E6160(0x2d); return;
+        case 83: M_4E6070(0); return;
+        case 84: M_4E6070(4); return;
+        case 85: M_4E6070(2); return;
+        case 86: M_4E6070(7); return;
+        case 87: M_4E6070(8); return;
+        case 88: M_4E5F60(0); return;
+        case 110: M_4E6280(); return;
+        case 111: M_4E6340(); return;
+        case 49: M_4E6BA0(); return;
+        case 167: M_4E2CD0(); M_4E2C00(); return;
+        case 79: M_4E4330(); return;
+        case 51: M_4E43A0(); return;
+        case 152: {
+            view_1064->M_5DB200();
+            view_1064->V_20(1);
+            if (g_740680)
+                game_1200->cmd_70->M_5247E0(g_740680, 0);
+            T62AAE0XObj** objs;
+            int n;
+            if (((SGPlayer*)g_6645c4->M_41F840())->V_A8((int*)&objs, &n, 3, -1, -1, -1, 0, 0)) {
+                ((C_vt62AAE0*)game_1200->mgr_68)->M_58E7D0(objs, (short)n, -1,
+                    (int)0xBF800000, (int)0xBF800000);   // -1.0f, -1.0f
+                view_1064->M_5DB200();
+                view_1064->V_20(1);
+                g_6645c4->slot_004(0, 0);
+                return;
+            }
+            break;
+        }
+        case 52: M_4E4490(); return;
+        case 47: M_4E6520(); return;
+        case 48: M_4E65D0(); return;
+        case 10: M_4E6A90(); return;
+        case 116: M_4E6680(); return;
+        case 115: M_4E68A0(); return;
+        case 123:
+            if (g_6645c4->Hook_41F660(0) == 0) {
+                pnl_1164->M_4B6C60(1, GetString_4A2180(0xc14), 0xf3, 0, 0, 0, 0, -1, 0, -1);
+                g_6645c4->slot_004(0x71, 0);
+                return;
+            }
+            break;
+        case 126: M_4E7EC0(); return;
+        case 125: M_4E7F70(); return;
+        case 137: M_4E2C00(); M_4E4CE0(); return;
+        case 127: case 128: case 129: case 130:
+        case 131: case 132: case 133: case 134:
+            M_4E7E40(cmd);
+            return;
+        case 151:
+            ((C_vt62AAE0*)game_1200->mgr_68)->M_58E4A0(
+                (T62AAE0XObj**)&((SGPlayer*)g_6645c4->M_41F840())->id_1a4, 1, 4, (char)a, 0, 0, 0, -1);
+            return;
+        case 155:
+            btn_1074[21]->M_5A5DD0(GetString_4A2180(0x9ca7));
+            ((SGPnl*)btn_1074[21])->V_F4(1);
+            M_4E00D0();
+            ((C_vt62AAE0*)game_1200->mgr_68)->M_58DF00(
+                (short)((SGPlayer*)g_6645c4->M_41F840())->f9c, 0);
+            return;
+        case 156:
+            btn_1074[21]->M_5A5DD0(GetString_4A2180(0x9ca6));
+            ((SGPnl*)btn_1074[21])->V_F4(0);
+            M_4E00D0();
+            ((C_vt62AAE0*)game_1200->mgr_68)->M_58DF00(
+                (short)((SGPlayer*)g_6645c4->M_41F840())->f9c, 1);
+            return;
+        case 157:
+        case 158:
+            if (g_6645c4->Hook_41F660(0) == 0 && player_1214) {
+                ((SGSelObj*)player_1214)->master_8->V_30(0);
+                ((C_vt62AAE0*)game_1200->mgr_68)->M_58E6A0(((SGSelObj*)player_1214)->f4);
+                return;
+            }
+            break;
+        case 163:
+            if (g_6645c4->Hook_41F660(0) == 0 && player_1214) {
+                ((SGPlayer*)g_6645c4->M_41F840())->M_5A3EE0();
+                return;
+            }
+            break;
+        case 171:
+            if (g_6645c4->Hook_41F660(0) == 0 && player_1214) {
+                ((SGPlayer*)g_6645c4->M_41F840())->M_5A3E00();
+                return;
+            }
+            break;
+        case 164:
+            if (g_6645c4->Hook_41F660(0) == 0 && player_1214) {
+                ((C_vt62AAE0*)game_1200->mgr_68)->M_58DFD0(
+                    (short)((SGPlayer*)g_6645c4->M_41F840())->f9c);
+                return;
+            }
+            break;
+        case 166:
+            g_6645c4->field_1C8C = 1;
+            btn_1074[28]->M_4AF4B0(0, 0xa9, 0);
+            btn_1074[28]->M_5A5D90(0x1021);
+            btn_1074[28]->M_4A21B0(0x1341, -1);
+            M_4E8570();
+            M_4E4CE0();
+            SetButton_4DFDB0(btn_1074[28], 0, 0xa9, 0, g_6645c4->slot08_41C900(0x1021), 0);
+            M_4E00D0();
+            return;
+        case 169:
+            g_6645c4->field_1C8C = 0;
+            btn_1074[28]->M_4AF4B0(0, 0xa6, 0);
+            btn_1074[28]->M_5A5D90(0x1020);
+            btn_1074[28]->M_4A21B0(0x1340, -1);
+            M_4E8570();
+            M_4E4CE0();
+            SetButton_4DFDB0(btn_1074[28], 0, 0xa6, 0, g_6645c4->slot08_41C900(0x1020), 0);
+            M_4E00D0();
+            return;
+        case 168:
+            if (g_6645c4->Get9A9_4217B0() == 1)
+                g_6645c4->Hook_41F730(1, 1);
+            new SGRec820(this);
+            break;
+        case 170:
+            f17c4 = (f17c4 == 1) ? 10 : 1;
+        case 121:
+            M_4E6C30();
+            return;
+        case 6: M_4E4080(); return;
+        }
+    } else {
+        switch (cmd) {
+        case 6: M_4E4080(); return;
+        case 8: M_4E32D0(); return;
+        case 9: M_4E3F10(); return;
+        case 11: M_4E8560(); M_4E2C00(); return;
+        case 12: M_4E3740(); return;
+        case 13: M_4E2D80(); return;
+        case 14: M_4E2F90(); return;
+        case 15: M_4E36B0(); return;
+        case 24: Map_4E34C0(game_1200->f214 == 0, mode_82c); return;
+        case 32: SetMapMode_4E3620(0); return;
+        case 149: TechTree_4E80B0(); return;
+        case 168:
+            if (g_6645c4->Get9A9_4217B0() == 1)
+                g_6645c4->Hook_41F730(1, 1);
+            new SGRec820(this);
+            break;
+        }
+    }
+#endif
+}
 // 0x4DF1A0 — mode change (a = old, b = new): reset the tooltip state, clear
 // through 0x4E8560 when b is 0, forward to the +0x11A0 overlay; with the
 // command buttons built, drop a pending 3/4 sub-mode when leaving modes 7 or
@@ -2737,6 +3456,220 @@ void C_scr_game::M_4E6C10()
 {
     ResetButtons_4DF9A0();
     ShowButtons_4DFA20();
+}
+
+// 0x4E6C30 — building command buttons for the selected own building (master
+// type 0x50): unless it is busy with command 0x66/0x67/0x7B..0x7D (or its
+// status word is 100), when built (+0x48 == 2) list its trainable units
+// (+0x1220 list, picture/name/cost buttons in the bank of f17c4 1/10) and,
+// with an empty queue, its researches (+0x121C list; a town centre below age
+// 3 gets the next-age research); then the fixed buttons: ungarrison (0x2D),
+// town bell (0x6D) / back to work (0x1BC), garrison/ungarrison, the market's
+// buy/sell rows (0x54), gate lock (class 0x27), the town-centre flare (0x6D)
+// and the trade toggle (0x52).
+// WIP: full size (3088 = 3088), blocks, calls and argument order match; the
+// diff is register/slot allocation: (1) the original keeps the player in ebx
+// and a whole-region zero in ebp from the entry (push ebp for the zero args),
+// ours keeps the player only in its [esp+0x24] home; (2) scalar stack slots:
+// original queue/button index 0x10, id 0x14, i 0x18, sel 0x1c, pic2 0x20,
+// player 0x24, flag 0x28, with the six 0x59088F cost shorts sharing the
+// id/i/pic2/flag slots; ours puts id at 0x10, sel 0x18, i 0x1c, flag 0x2c.
+// Tried: a zero local before the first test, `sel = 0` init. Siblings
+// 0x4E6680/0x4E68A0 sit on the same loop-register plateau.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62B5A0.hpp"   // the player's +0x102C tech tree
+extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
+extern void __cdecl sub_5F90B0(void* p);
+// local view kept: 0x49AEB0's list class is a TU-local view in free_ui.cpp.
+class SGUnitList6C30 {
+public:
+    int Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls,
+                       void* out);
+};
+#endif
+WIP_FUNC(0x4E6C30)
+void C_scr_game::M_4E6C30()
+{
+#ifndef MATCHED_NATIVE
+    ResetButtons_4DF9A0();
+    SGPlayer* player = (SGPlayer*)g_6645c4->M_41F840();
+    SGSelObj* sel;
+    if (player && (sel = (SGSelObj*)player_1214) != 0 && sel->owner_c == player &&
+        sel->master_8->type_4 == 0x50) {
+        short cmd;
+        short b;
+        short c;
+        int i;
+        int id;
+        char row[0x200];
+        char buf[0x200];
+        sel->V_36C(&cmd, &b, &c, 0, 0);
+        if (c == 100)
+            cmd = 0;
+        if (cmd != 0x67 && cmd != 0x66 && cmd != 0x7b && cmd != 0x7c && cmd != 0x7d &&
+            sel->b48 >= 2 && sel->b48 == 2) {
+            int queue = 0;
+            if (cmd == 0x67 || cmd == 0x66)
+                queue = 1;
+            count_122e = 0;
+            player->M_59E910(&f1220, &count_122e, ((SGSelObj*)player_1214)->master_8->id_10);
+            for (i = 0; i < count_122e; i++) {
+                SEntry68A0* obj = ((SEntry68A0**)player->objs_74)[f1220[i].idx_4];
+                id = obj->id_182;
+                if (id > -1 && id < 0xe6 &&
+                    ((f17c4 == 1 && id < 0x14) || (f17c4 == 10 && id > 0x14))) {
+                    if (f17c4 == 10)
+                        id -= 0x14;
+                    g_6645c4->slot09_41C920(obj->f_c, buf, 0x200);
+                    M_4DFA70(row, &f1220[i], 0x12, obj->f_e);
+                    short k = M_4DFC90(id);
+                    k = M_4DFF50(f1024, k, f1220[i].f6, 0x12, f1220[i].idx_4,
+                                            obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, queue);
+                    C_tpnl_btn* bt = btn_1074[k];
+                    bt->f140 = 0x71;
+                    bt->f144 = f1220[i].idx_4;
+                    int n = 0;
+                    for (int q = 0; q < sel->queue_n_1e2; q++)
+                        if (sel->queue_1dc[q].type == obj->id_10)
+                            n += sel->queue_1dc[q].count;
+                }
+            }
+            if (sel->queue_n_1e2 <= 0) {
+                count_1230 = 0;
+                player->M_59E740(&f121c, &count_1230, ((SGSelObj*)player_1214)->master_8->id_10);
+                int flag = 0;
+                if (cmd == 0x67 || cmd == 0x66 || sel->queue_n_1e2 > 0)
+                    flag = 1;
+                for (i = 0; i < count_1230; i++) {
+                    id = (unsigned char)player->tech_102c->M_59181A(f121c[i].idx_4);
+                    if (id > -1 && id < 0xe6 &&
+                        ((f17c4 == 1 && id < 0x14) || (f17c4 == 10 && id > 0x14))) {
+                        if (f17c4 == 10)
+                            id -= 0x14;
+                        g_6645c4->slot09_41C920(player->tech_102c->M_59179E(f121c[i].idx_4), buf,
+                                                0x200);
+                        int pic = player->tech_102c->M_5917DC(f121c[i].idx_4);
+                        int pic2 = pic + 0x4e20;
+                        if (f121c[i].idx_4 == 0x198) {
+                            pic = 0x9cb1;
+                            pic2 = 0xa099;
+                        }
+                        M_4DFA70(row, &f121c[i], 0x11, pic);
+                        short k = M_4DFC90(id);
+                        SRec1224* r = &f121c[i];
+                        M_4DFF50(f1020, k, r->f6, 0x11, r->idx_4, pic2, 0,
+                                      player->tech_102c->M_591B47(f121c[i].idx_4), 0, (int)buf, (int)row,
+                                      flag);
+                    }
+                }
+                if (sel->master_8->id_10 == 0x6d &&
+                    (int)((SGPlayer*)g_6645c4->M_41F840())->attr_a8->f18 < 3) {
+                    short t = (short)(int)((SGPlayer*)g_6645c4->M_41F840())->attr_a8->f18 + 0x65;
+                    if (player->tech_102c->M_5903AB(t) != -1 &&
+                        player->tech_102c->M_5903AB(t) != 1) {
+                        if (f121c)
+                            sub_5F90B0(f121c);
+                        f121c = (SRec1224*)sub_5F8FF0(1, 0x28);
+                        if (f121c) {
+                            short k0, a0, k1, a1, k2, a2;
+                            count_1230 = 1;
+                            player->tech_102c->Costs_59088F(t, &k0, &a0, &k1, &a1, &k2, &a2);
+                            f121c->idx_4 = t;
+                            f121c->f0 = game_1200->tech_1f4->recs[t].f0;
+                            f121c->f6 = game_1200->tech_1f4->recs[t].w2c;
+                            f121c->f8 = k0;
+                            f121c->fc = a0;
+                            f121c->f10 = k1;
+                            f121c->f14 = a1;
+                            f121c->f18 = k2;
+                            f121c->f1c = a2;
+                            f121c->f20 = player->tech_102c->M_591AD5(t);
+                            f121c->f24 = player->tech_102c->M_591B0E(t);
+                            g_6645c4->slot09_41C920(player->tech_102c->M_59179E(f121c->idx_4), buf,
+                                                    0x200);
+                            M_4DFA70(row, f121c, 0x11, player->tech_102c->M_5917DC(f121c->idx_4));
+                            short k = M_4DFC90(player->tech_102c->M_59181A(f121c->idx_4));
+                            SRec1224* r = f121c;
+                            M_4DFF50(f1020, k, r->f6, 0x11, r->idx_4,
+                                          player->tech_102c->M_5917DC(f121c->idx_4) + 0x4e20, 0,
+                                          player->tech_102c->M_591B47(r->idx_4), 0, (int)buf, (int)row, 1);
+                        }
+                    }
+                }
+            }
+            if (sel->master_8->id_10 == 0x2d && ((SGPlayer*)sel->owner_c)->attr_a8->f18 > 0.0f)
+                M_4DFF50(f101c, 0xe, 0x20, 0xaa, 0, 0x1336, -1, 0, 0, 0, 0, 0);
+            if (sel->queue_n_1e2 == 0 && player->attr_a8->f17c == 1.0f) {
+                short t = ((SGSelObj*)player_1214)->master_8->id_10;
+                if (t == 0x6d)
+                    M_4DFF50(f101c, 0xd, 0xc, 0x6e, 0, 0xa05f, -1, 0, 0, 0, 0, 0);
+                else if (t == 0x1bc) {
+                    M_4DFF50(f101c, 0, 0xd, 0x6f, 0, 0xa060, -1, 0, 0, 0, 0, 0);
+                    if (M_4E4510())
+                        M_4DFF50(f101c, 9, 3, 5, 0, 0x1329, -1, 0, 0, 0, 0, 0);
+                }
+            }
+        }
+        if (sel->b48 == 2) {
+            if (count_122e == 0)
+                player->M_59E910(&f1220, &count_122e,
+                                 ((SGSelObj*)player_1214)->master_8->id_10);
+            if (count_122e > 0 || (sel->master_8->b30 > 0 && sel->master_8->b200))
+                M_4DFF50(f101c, 4, 0x2d, 0x33, 0, 0x1350, -1, 0, 0, 0, 0, 0);
+            if (sel->V_218() > 0)
+                M_4DFF50(f101c, 9, 2, 0x4e, 0, 0xa036, -1, 0, 0, 0, 0, 0);
+            if (sel->V_218() > 0 &&
+                (sel->master_8->id_10 == 0x6d || sel->master_8->id_10 == 0x52 ||
+                 sel->master_8->id_16 == 0x34) &&
+                sel->list_24 &&
+                ((SGUnitList6C30*)sel->list_24)->Collect_49AEB0(-1, 4, -1, -1, -1, -1, -1, -1, 0) > 0)
+                M_4DFF50(f101c, 8, 0x40, 0xab, 0, 0xa037, -1, 0, 0, 0, 0, 0);
+            if (sel->master_8->id_10 == 0x54) {
+                M_4DFF50(0, 5, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0);
+                btn_1074[5]->M_4AF760(0, 0x50aa, 0x50ab);
+                btn_1074[5]->M_4AF980(1);
+                btn_1074[5]->field_2e8 = 0;
+                M_4DFF50(f101c, 6, 0x12, 0x7f, 0, 0xa070, -1, 0, 0, 0, 0, 0);
+                M_4DFF50(f101c, 7, 0x13, 0x80, 0, 0xa071, -1, 0, 0, 0, 0, 0);
+                M_4DFF50(f101c, 8, 0x15, 0x81, 0, 0xa072, -1, 0, 0, 0, 0, 0);
+                btn_1074[6]->Sound_4B0EA0(0x2a);
+                btn_1074[7]->Sound_4B0EA0(0x2a);
+                btn_1074[8]->Sound_4B0EA0(0x2a);
+                M_4DFF50(0, 0xa, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0);
+                btn_1074[10]->M_4AF760(0, 0x50ac, 0x50ad);
+                btn_1074[10]->M_4AF980(1);
+                btn_1074[10]->field_2e8 = 0;
+                M_4DFF50(f101c, 0xb, 0x12, 0x83, 0, 0xa074, -1, 0, 0, 0, 0, 0);
+                M_4DFF50(f101c, 0xc, 0x13, 0x84, 0, 0xa075, -1, 0, 0, 0, 0, 0);
+                M_4DFF50(f101c, 0xd, 0x15, 0x85, 0, 0xa076, -1, 0, 0, 0, 0, 0);
+                btn_1074[11]->Sound_4B0EA0(0x29);
+                btn_1074[12]->Sound_4B0EA0(0x29);
+                btn_1074[13]->Sound_4B0EA0(0x29);
+                M_4E1850(1);
+                M_4E1850(0);
+                M_4E1850(2);
+            }
+            if (sel->master_8->id_16 == 0x27 &&
+                ((SGPlayer*)sel->owner_c)->f9c == player->f9c) {
+                if (!sel->V_2D8())
+                    M_4DFF50(f101c, 0, 0x2f, 0x9d, 0, 0xa090, -1, 0, 0, 0, 0, 0);
+                else
+                    M_4DFF50(f101c, 0, 0x30, 0x9e, 0, 0xa091, -1, 0, 0, 0, 0, 0);
+            }
+            if (sel->master_8->id_10 == 0x6d) {
+                if (sel->b184)
+                    M_4DFF50(f101c, 0xe, 0x3d, 0xa3, 0, 0xa097, -1, 0, 0, 0, 0, 0);
+                else
+                    M_4DFF50(f101c, 0xe, 0x31, 0xa3, 0, 0xa097, -1, 0, 0, 0, 0, 0);
+            }
+            if (sel->master_8->id_10 == 0x52 && g_6645c4->Get_5BB150())
+                M_4DFF50(f101c, 0xe, 0x3a, 0xa4, 0, 0xa098, 0, 0, 0, 0, 0,
+                              player->attr_a8->fc < 400.0f ? 1 : 0);
+        }
+    } else
+        f17c4 = 0;
+    ShowButtons_4DFA20();
+#endif
 }
 
 // Idle-unit cycling (0x4E7840 / 0x4E7930): units of the player's +0x78 list,
@@ -4955,6 +5888,351 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
 #endif
 }
 
+
+// 0x4E4CE0 - rebuild the command buttons for the current selection (+0x1214)
+// of the player: foreign objects (allied market / gate), the player's own
+// object by kind (0x4ADCB0), the stance / formation / guard rows for military
+// groups (0x4ADC10 kinds 3/4/6/7/9) and the formation buttons for groups.
+// WIP (full size, structure/layout matches block for block): the remaining
+// diff is allocation. Ours has a 4-byte larger frame (0x47C) and spills the
+// first selection-loop counter `i` to the stack (original: edi = i, edx =
+// &grp[i], with the zero register edi hoisted into both arms of the
+// 0x4E4510 test); later stack slots are shifted by 4..8 and the 0x59E300
+// short locals land in different slots. `i = 0` before the 0x4E4510 test is
+// what keeps the original's early ebx=1 / no global zero register: setting it
+// at the loop, block-scoping it, or a cached btn_1074[3] pointer makes VC6
+// pick a whole-function zero register (ebp/ebx) instead.
+#ifndef MATCHED_NATIVE
+class S4654F0Unit;
+int __cdecl sub_4654F0(S4654F0Unit** units, int n);
+#endif
+WIP_FUNC(0x4E4CE0)
+void C_scr_game::M_4E4CE0()
+{
+#ifndef MATCHED_NATIVE
+    char text2[0x200];
+    char text[0x200];
+    SRec1224 rec;
+    SGPlayer* player = (SGPlayer*)g_6645c4->M_41F840();
+    ResetButtons_4DF9A0();
+    if (!player || !player_1214) {
+        f17c4 = 0;
+        goto done;
+    }
+    if (g_664520 && g_664520->field_1610->field_4 > 0)
+        return;
+    f17c4 = 1;
+    if (g_6645c4->field_1D8 == 5)
+        goto done;
+    if (g_6645c4->field_1DC) {
+        Button_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
+        ShowButtons_4DFA20();
+        return;
+    }
+    unsigned char kind;
+    kind = player->M_4ADCB0();
+    if (((SGSelObj*)player_1214)->owner_c != player) {
+        if (kind != 10 && kind != 2)
+            goto done;
+        if (((SGSelObj*)player_1214)->master_8->b200 && ((SGSelObj*)player_1214)->V_218() > 0
+            && ((SGSelObj*)player_1214)->list_24) {
+            for (int j = 0; j < ((SGSelObj*)player_1214)->list_24->count; j++) {
+                if (((SGSelObj*)player_1214)->list_24->items[j]->owner_c == player) {
+                    Button_4DFF50(f101c, 9, 2, 0x4d, player->f9c, 0xa036, -1, 0, 0, 0, 0, 0);
+                    break;
+                }
+            }
+        }
+        if (((SGSelObj*)player_1214)->master_8->id_16 != 0x27
+            || ((SGPlayer*)((SGSelObj*)player_1214)->owner_c)->f9c != player->f9c)
+            goto done;
+        if (((SGSelObj*)player_1214)->V_2D8() == 0) {
+            Button_4DFF50(f101c, 0, 0x2f, 0x9d, 0, 0xa090, -1, 0, 0, 0, 0, 0);
+            ShowButtons_4DFA20();
+            return;
+        }
+        Button_4DFF50(f101c, 0, 0x30, 0x9e, 0, 0xa091, -1, 0, 0, 0, 0, 0);
+        ShowButtons_4DFA20();
+        return;
+    }
+    int nb;
+    nb = 0;
+    switch (kind) {
+    case 2:
+    case 10:
+        M_4E6C30();
+        return;
+    case 6:
+        if (((SGSelObj*)player_1214)->master_8->id_16 != 0x35) {
+            if (player->attr_a8->f10c > 0.0f)
+                Button_4DFF50(f101c, nb++, 0xe, 0x1d, 0, 0x133d, -1, 0, 0, 0, 0, 0);
+            Button_4DFF50(f101c, nb++, 0xf, 0x1c, 0, 0x133c, -1, 0, 0, 0, 0, 0);
+        }
+        break;
+    case 8:
+        if (((SGSelObj*)player_1214)->master_8->id_16 == 0x2b)
+            Button_4DFF50(f101c, nb++, 0x10, 0x9f, 0, 0xa092, -1, 0, 0, 0, 0, 0);
+        break;
+    }
+    int i;
+    i = 0;
+    if (M_4E4510())
+        Button_4DFF50(f101c, 9, 3, 5, 0, 0x1329, -1, 0, 0, 0, 0, 0);
+    if (((SGSelObj*)player_1214)->M_52C040())
+        Button_4DFF50(f101c, 0xe, 0x27, 0x3b, 0, 0xa02e, -1, 0, 0, 0, 0, 0);
+    if (f1814 && kind != 1) {
+        Button_4DFF50(f101c, 3, 0x3b, 0x31, 0, 0x134d, -1, 0, 0, 0, 0, 0);
+        btn_1074[3]->field_2a8 = 0;
+        btn_1074[3]->field_2ac = 0;
+        btn_1074[3]->field_2b0 = 0;
+        btn_1074[3]->field_2b4 = 0;
+    }
+        for (; i < player->val_24c; i++) {
+            if (player->grp_1a8[i]) {
+                switch (player->grp_1a8[i]->master_8->id_16) {
+                case 0: case 4: case 6: case 12: case 18: case 36: case 43: case 44: case 45:
+                case 46: case 47: case 50: case 56: case 57: case 59:
+                    if (player->grp_1a8[i]->master_8->id_10 != 0x2bc) {
+                        Button_4DFF50(f104c, 4, 0xe, 0x7b, 0, 0xa06c, -1, 0, 0, 0, 0, 0);
+                        goto built;
+                    }
+                }
+            }
+        }
+built:
+    int f3;
+    f3 = 0;
+    int f9;
+    f9 = player->M_4ADC10(9);
+    int f7;
+    f7 = player->M_4ADC10(7);
+    int f16;
+    f16 = player->M_4ADBC0(0x16);
+    int f11;
+    f11 = player->M_4ADB70(0x11);
+    if (((SGSelObj*)player_1214)->M_52C040() == 0) {
+        f3 = player->M_4ADC10(3);
+        if (f3) {
+            Button_4DFF50(f101c, 0, 0x1e, 0x74, 0, 0xa065, -1, 0, 0, 0, 0, 0);
+            if (!(player->attr_a8->f148 > 0.0f))
+                Button_4DFF50(f101c, 1, 0x1f, 0x73, 0, 0xa066, -1, 0, 0, 0, 0, 0);
+            Button_4DFF50(f101c, 2, 0x1c, 0x1f, 0, 0x133f, -1, 0, 0, 0, 0, 0);
+        post:
+            if (f9)
+                goto done;
+            if (!f3 && f7) {
+                for (int j = 0; j < player->val_24c; j++) {
+                    SGSelObj* o = player->grp_1a8[j];
+                    if (o && o->master_8->type_97 == 7 && o->V_218() > 0) {
+                        Button_4DFF50(f101c, nb, 0x11, 7, 0, 0x132b, -1, 0, 0, 0, 0, 0);
+                        ShowButtons_4DFA20();
+                        return;
+                    }
+                }
+            }
+        } else {
+            if (f9) {
+                SEntry68A0* p = ((SEntry68A0**)player->objs_74)[0xc7];
+                if (p && p->b5a) {
+                    short v12, v10, v2c, v2e, v1a, v22;
+                    player->M_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
+                    rec.idx_4 = p->id_10;
+                    rec.f8 = v12;
+                    rec.fc = v10;
+                    rec.f10 = v2c;
+                    rec.f14 = v2e;
+                    rec.f18 = v1a;
+                    rec.f1c = v22;
+                    rec.f0 = 0;
+                    rec.f6 = -1;
+                    rec.f20 = -1;
+                    rec.f24 = -1;
+                    g_6645c4->slot09_41C920(p->f_c, text, 0x200);
+                    M_4DFA70(text2, &rec, 0x13, p->f_e);
+                    Button_4DFF50(f101c, nb++, 0x21, 0x13, p->id_10, p->f_e + 20000, 0, p->f_ac, 0,
+                                  text, text2, 0);
+                }
+            }
+            if (!f3 && f9) {
+                ShowButtons_4DFA20();
+                return;
+            }
+            goto post;
+        }
+    }
+    if (player->M_4ADC10(4)) {
+        int has36 = 0;
+        int has33 = 0;
+        int ok36 = 0;
+        int ok33 = 0;
+        int special = 0;
+        int allMil = 1;
+        int king = ((SGSelObj*)player_1214)->master_8->id_10 == 0x1b2;
+        for (int n = 0; n < player->val_24c; n++) {
+            SGSelObj* o = player->grp_1a8[n];
+            if (o) {
+                short c = o->master_8->id_16;
+                if (c == 0x36) {
+                    has36 = 1;
+                    if (!ok36) {
+                        short a1, a2, a3;
+                        o->V_36C(&a1, &a2, &a3, 0, 0);
+                        if (a1 != 0x7c && a1 != 0x7d)
+                            ok36 = 1;
+                    }
+                } else if (c == 0x33) {
+                    has33 = 1;
+                    if (!ok33) {
+                        short b1, b2, b3;
+                        o->V_36C(&b1, &b2, &b3, 0, 0);
+                        if (b1 != 0x7c && b1 != 0x7d)
+                            ok33 = 1;
+                    }
+                } else
+                    allMil = 0;
+                switch (o->master_8->id_10) {
+                case 36: case 236: case 280: case 420: case 550: case 588:
+                    special = 1;
+                }
+            }
+        }
+        if (f1814 && !king) {
+            unsigned char cur = 0;
+            unsigned char ok = 0;
+            int flag = 0;
+            if (((SGSelObj*)player_1214)->M_52BDA0()) {
+                cur = 0xff;
+                ok = 1;
+                for (int k = 0; k < player->val_24c; k++) {
+                    SGSelObj* o = player->grp_1a8[k];
+                    if (o && o->M_52BDA0() && o->master_8->type_97 == 4) {
+                        unsigned char st = o->M_52BDA0()->stance_169;
+                        int f = 0;
+                        short c = o->master_8->id_16;
+                        if (c == 0x36 || c == 0x33)
+                            f = 1;
+                        if (cur == 0xff) {
+                            cur = st;
+                            flag = f;
+                        } else if (st != cur) {
+                            if (flag && st != 3 && cur != 3) {
+                                cur = st;
+                                flag = 0;
+                            } else if (!f || st == 3 || cur == 3) {
+                                ok = 0;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if (allMil && (has36 || has33)) {
+                Button_4DFF50(f101c, 5, (ok && cur == 0) ? 0x35 : 9, 0x21, 0, 0x1345, -1, 0, 0, 0, 0, 0);
+                Button_4DFF50(f101c, 6, (ok && cur == 3) ? 0x36 : 0x32, 0x23, 0, 0x1347, -1, 0, 0, 0, 0, 0);
+                for (int m = 0; m < 2; m++) {
+                    btn_1074[5 + m]->field_2e4 = 100;
+                    btn_1074[5 + m]->M_5AED50(8);
+                    btn_1074[5 + m]->field_2e8 = 0;
+                }
+                btn_1074[5]->M_4AF4D0(0, f101c, 9);
+                btn_1074[5]->M_4AF4D0(1, f101c, 0x35);
+                btn_1074[6]->M_4AF4D0(0, f101c, 0x32);
+                btn_1074[6]->M_4AF4D0(1, f101c, 0x36);
+                if (ok) {
+                    switch (cur) {
+                    case 0: case 1: case 2: ((SGPnl*)btn_1074[5])->V_F4(1); break;
+                    case 3: ((SGPnl*)btn_1074[6])->V_F4(1); break;
+                    }
+                }
+            } else {
+                Button_4DFF50(f101c, 5, (ok && cur == 0) ? 0x35 : 9, 0x21, 0, 0x1345, -1, 0, 0, 0, 0, 0);
+                Button_4DFF50(f101c, 6, (ok && cur == 1) ? 0x34 : 0xa, 0x22, 0, 0x1346, -1, 0, 0, 0, 0, 0);
+                Button_4DFF50(f101c, 7, (ok && cur == 2) ? 0x33 : 0xb, 0x16, 0, 0x133a, -1, 0, 0, 0, 0, 0);
+                Button_4DFF50(f101c, 8, (ok && cur == 3) ? 0x36 : 0x32, 0x23, 0, 0x1347, -1, 0, 0, 0, 0, 0);
+                for (int m = 0; m < 4; m++) {
+                    btn_1074[5 + m]->field_2e4 = 100;
+                    btn_1074[5 + m]->M_5AED50(8);
+                    btn_1074[5 + m]->field_2e8 = 0;
+                }
+                btn_1074[5]->M_4AF4D0(0, f101c, 9);
+                btn_1074[5]->M_4AF4D0(1, f101c, 0x35);
+                btn_1074[6]->M_4AF4D0(0, f101c, 0xa);
+                btn_1074[6]->M_4AF4D0(1, f101c, 0x34);
+                btn_1074[7]->M_4AF4D0(0, f101c, 0xb);
+                btn_1074[7]->M_4AF4D0(1, f101c, 0x33);
+                btn_1074[8]->M_4AF4D0(0, f101c, 0x32);
+                btn_1074[8]->M_4AF4D0(1, f101c, 0x36);
+                if (ok) {
+                    switch (cur) {
+                    case 0: ((SGPnl*)btn_1074[5])->V_F4(1); break;
+                    case 1: ((SGPnl*)btn_1074[6])->V_F4(1); break;
+                    case 2: ((SGPnl*)btn_1074[7])->V_F4(1); break;
+                    case 3: ((SGPnl*)btn_1074[8])->V_F4(1); break;
+                    }
+                }
+            }
+        }
+        if (!f3) {
+            if (has36 || has33) {
+                if (ok36) {
+                    Button_4DFF50(f101c, 2, 0x3c, 0x17, 0, 0x133b, -1, 0, 0, 0, 0, 0);
+                    Button_4DFF50(f101c, 1, 0xc, 0x6e, 0, 0xa05f, -1, 0, 0, 0, 0, 0);
+                }
+                if (ok33)
+                    Button_4DFF50(f101c, 0, 0xd, 0x6f, 0, 0xa060, -1, 0, 0, 0, 0, 0);
+            } else if (special) {
+                Button_4DFF50(f101c, nb, 0x3c, 0x17, 0, 0x133b, -1, 0, 0, 0, 0, 0);
+            } else {
+                if (!f1814)
+                    goto done;
+                if (!king) {
+                    Button_4DFF50(f101c, 0, 6, 0x26, 0, 0x134a, -1, 0, 0, 0, 0, 0);
+                    if (((SGSelObj*)player_1214)->M_52C040() == 0) {
+                        Button_4DFF50(f101c, 1, 7, 0x24, 0, 0x1348, -1, 0, 0, 0, 0, 0);
+                        Button_4DFF50(f101c, 2, 8, 0x25, 0, 0x1349, -1, 0, 0, 0, 0, 0);
+                    }
+                }
+            }
+        }
+    } else if (player->M_4ADC10(6) == 0)
+        goto done;
+    if (f1814 && player->val_24c > 1 && !f16 && !f9 && !f7 && !f11) {
+        Button_4DFF50(f101c, 0xa, 0x28, 0x55, 0, 0xa03d, -1, 0, 0, 0, 0, 0);
+        Button_4DFF50(f101c, 0xb, 0x2b, 0x54, 0, 0xa03c, -1, 0, 0, 0, 0, 0);
+        Button_4DFF50(f101c, 0xc, 0x3f, 0x56, 0, 0xa03e, -1, 0, 0, 0, 0, 0);
+        Button_4DFF50(f101c, 0xd, 0x3e, 0x57, 0, 0xa03f, -1, 0, 0, 0, 0, 0);
+        btn_1074[10]->M_4AF4D0(0, f101c, 0x28);
+        btn_1074[10]->M_4AF4D0(1, f101c, 0x41);
+        btn_1074[11]->M_4AF4D0(0, f101c, 0x2b);
+        btn_1074[11]->M_4AF4D0(1, f101c, 0x42);
+        btn_1074[12]->M_4AF4D0(0, f101c, 0x3f);
+        btn_1074[12]->M_4AF4D0(1, f101c, 0x44);
+        btn_1074[13]->M_4AF4D0(0, f101c, 0x3e);
+        btn_1074[13]->M_4AF4D0(1, f101c, 0x43);
+        int form = sub_4654F0((S4654F0Unit**)player->grp_1a8, player->val_24c);
+        if (form == 4) {
+            ((SGPnl*)btn_1074[11])->V_F4(1);
+            ShowButtons_4DFA20();
+            return;
+        }
+        if (form == 7) {
+            ((SGPnl*)btn_1074[12])->V_F4(1);
+            ShowButtons_4DFA20();
+            return;
+        }
+        if (form == 8) {
+            ((SGPnl*)btn_1074[13])->V_F4(1);
+            ShowButtons_4DFA20();
+            return;
+        }
+        ((SGPnl*)btn_1074[10])->V_F4(1);
+        ShowButtons_4DFA20();
+        return;
+    }
+done:
+    ShowButtons_4DFA20();
+#endif
+}
 // Player view for the 0x4E5E40..0x4E6340 command handlers: slot +0xA8 picks
 // a target (out object, out id), +0xF8 selects, +0x1A4 is the selection and
 // +0x1A8 the 0x24C-entry group table.

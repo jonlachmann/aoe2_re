@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "guest_ptr.hpp"
 #include "ui/T4A22A0.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "sim/C_tpnl_btn.hpp"
@@ -16,7 +17,16 @@ struct SRec1224;
 class SGOverlay_11A0 { public: void M_4CD0F0(int a1, int a2); };   // C_vt623C5C
 
 struct SGPlayer {
-    char pad_00[0x74];
+#ifndef MATCHED_NATIVE
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
+    virtual void s28(); virtual void s29();
+    virtual char V_A8(int* out0, int* out1, int a, int b, int c, int d, char e, int f); // +0xA8
+#else
+    char vptr_00[4];              // guest layout: no native vptr
+#endif
+    void M_5A3EE0();              // 0x5A3EE0
+    void M_5A3E00();              // 0x5A3E00
+    char pad_04[0x74 - 4];
     void** objs_74;               // +0x74 object pointer array indexed by entry word
     struct SGObjList* list_78;    // +0x78 owned objects (0x4E0A40)
     char pad_7c[0x9c - 0x7c];
@@ -25,26 +35,47 @@ struct SGPlayer {
     unsigned char civ_a1;         // +0xA1 interface style (1..3)
     char type_a2;                 // +0xA2
     char pad_a3[0xa8 - 0xa3];
-    struct { char pad[0x18]; float f18; }* attr_a8; // +0xA8
+    struct { char pad[0xc]; float fc; char pad_10[0x18 - 0x10]; float f18;
+             char pad_1c[0x10c - 0x1c]; float f10c;
+             char pad_110[0x148 - 0x110]; float f148;
+             char pad_14c[0x17c - 0x14c]; float f17c; }* attr_a8; // +0xA8
     char pad_ac[0x155 - 0xac];
     unsigned char b155;           // +0x155 interface set
     char pad_156[0x1a4 - 0x156];
     int id_1a4;                   // +0x1A4
-    char pad_1a8[0x24c - 0x1a8];
-    int val_24c;                  // +0x24C
+    GPTR(struct SGSelObj) grp_1a8[41]; // +0x1A8 selected objects
+    int val_24c;                  // +0x24C selection count
+    char pad_250[0x102c - 0x250];
+    class TB5Tech* tech_102c;     // +0x102C tech tree (0x4E6C30)
+    char M_4ADCB0();              // 0x4ADCB0
+    int M_4ADC10(int kind);       // 0x4ADC10
+    int M_4ADBC0(int kind);       // 0x4ADBC0
+    int M_4ADB70(int kind);       // 0x4ADB70
+    void M_59E300(short id, int a, short* p0, short* p1, short* p2, short* p3, short* p4,
+                  short* p5, float f);  // 0x59E300
     void Select_4AD970(int id);   // 0x4AD970
+    void SetPos_4ACA30(float x, float y, int force);   // 0x4ACA30
+    void Set_4ACA10(unsigned short a, unsigned short b); // 0x4ACA10
     int Count_5A4E00(int a, int b); // 0x5A4E00
     int Has_5A4D40(unsigned char res, int a, int b); // 0x5A4D40
     int M_5A4D90(int id, int* out, int a, int b);    // 0x5A4D90
-    void M_59E910(struct SRec1224** list, short* count, int a); // 0x59E910
+    void M_59E910(struct SRec1224** list, short* count, short a); // 0x59E910
+    void M_59E740(struct SRec1224** list, short* count, short a); // 0x59E740
 };
 
 // Records at this->f1224 (stride 0x28) used by 0x4E68A0.
 struct SRec1224 {
-    char pad_00[4];
+    int f0;                       // +0x0
     short idx_4;                  // +0x4 index into SGPlayer::objs_74
     short f6;                     // +0x6
-    char pad_08[0x28 - 0x08];
+    short f8;                     // +0x8
+    float fc;                     // +0xC
+    short f10;                    // +0x10
+    float f14;                    // +0x14
+    short f18;                    // +0x18
+    float f1c;                    // +0x1C
+    int f20;                      // +0x20
+    int f24;                      // +0x24
 };
 
 // Objects fetched through SGPlayer::objs_74 by 0x4E68A0.
@@ -52,7 +83,10 @@ struct SEntry68A0 {
     char pad_00[0xc];
     short f_c;                    // +0xC
     short f_e;                    // +0xE
-    char pad_10[0x97 - 0x10];
+    short id_10;                  // +0x10
+    char pad_12[0x5a - 0x12];
+    unsigned char b5a;            // +0x5A
+    char pad_5b[0x97 - 0x5b];
     unsigned char type_97;        // +0x97
     char pad_98[0xac - 0x98];
     int f_ac;                     // +0xAC
@@ -111,19 +145,58 @@ public:
 };
 // The player's selected object as 0x4DF6B0 reads it.
 struct SGSelMaster {
-    char pad[4];
+#ifndef MATCHED_NATIVE
+    VS4(s0) VS4(s1) VS4(s2)
+    virtual void V_30(int a);     // +0x30
+#else
+    char vptr_00[4];              // guest layout: no native vptr
+#endif
     char type_4;                  // +0x04
     char pad_05[0x10 - 0x05];
     short id_10;                  // +0x10 (0x54 = market, 0x4E1850)
-    char pad_12[0x97 - 0x12];
+    char pad_12[0x16 - 0x12];
+    short id_16;                  // +0x16 class (0x4E4CE0)
+    char pad_18[0x30 - 0x18];
+    unsigned char b30;            // +0x30 (0x4E6C30)
+    char pad_31[0x97 - 0x31];
     unsigned char type_97;        // +0x97
+    char pad_98[0x200 - 0x98];
+    char b200;                    // +0x200
 };
+struct SGOrder { char pad[0x169]; unsigned char stance_169; };  // 0x52BDA0 record
+struct SGSelObj;
+struct SGSelList { GPTR(GPTR(SGSelObj)) items; int count; };
 struct SGSelObj {
+#ifndef MATCHED_NATIVE
+    VS4(s00) VS4(s01) VS4(s02) VS4(s03) VS4(s04) VS4(s05) VS4(s06) VS4(s07) VS4(s08) VS4(s09)
+    VS4(s10) VS4(s11) VS4(s12) VS4(s13) VS4(s14) VS4(s15) VS4(s16) VS4(s17) VS4(s18) VS4(s19)
+    VS4(s20) VS4(s21) VS4(s22) VS4(s23) VS4(s24) VS4(s25) VS4(s26) VS4(s27) VS4(s28) VS4(s29)
+    VS4(s30) VS4(s31) VS4(s32) virtual void s84(); virtual void s85();
+    virtual int V_218();          // +0x218
+    VS4(t00) VS4(t01) VS4(t02) VS4(t03) VS4(t04) VS4(t05) VS4(t06) VS4(t07) VS4(t08) VS4(t09)
+    VS4(t10) virtual void t11(); virtual void t12(); virtual void t13();
+    virtual int V_2D8();          // +0x2D8
+    VS4(u00) VS4(u01) VS4(u02) VS4(u03) VS4(u04) VS4(u05) VS4(u06) VS4(u07) VS4(u08)
+    virtual void V_36C(short* a, short* b, short* c, int d, int e);  // +0x36C
+#else
     void* vptr;
+#endif
+    SGOrder* M_52BDA0();          // 0x52BDA0
+    int M_52C040();               // 0x52C040
     int f4;                       // +0x04
     SGSelMaster* master_8;        // +0x08
     void* owner_c;                // +0x0C
-    char pad_10[0x1fc - 0x10];
+    char pad_10[0x24 - 0x10];
+    GPTR(struct SGSelList) list_24;  // +0x24 {items, count}
+    char pad_28[0x48 - 0x28];
+    unsigned char b48;            // +0x48 state (0x4E6C30)
+    char pad_49[0x184 - 0x49];
+    unsigned char b184;           // +0x184
+    char pad_185[0x1dc - 0x185];
+    struct { short type; short count; }* queue_1dc;  // +0x1DC (0x4E6C30)
+    char pad_1e0[0x1e2 - 0x1e0];
+    short queue_n_1e2;            // +0x1E2
+    char pad_1e4[0x1fc - 0x1e4];
     int f1fc;                     // +0x1FC
     int f200;                     // +0x200
     int f204;                     // +0x204
@@ -154,7 +227,10 @@ public:
     class SGCmdMap* cmd_70;       // +0x70 (0x4DF6B0)
     char pad_74[0x94 - 0x74];
     short cur_94;                 // +0x94
-    char pad_96[0x200 - 0x96];
+    char pad_96[0x1f4 - 0x96];
+    struct { struct { int f0; char pad_04[0x2c - 4]; short w2c; char pad_2e[0x44 - 0x2e]; }* recs; }*
+        tech_1f4;                 // +0x1F4 tech records (0x4E6C30)
+    char pad_1f8[0x200 - 0x1f8];
     int f200;                     // +0x200 (0x4E0110)
     char pad_204[0x214 - 0x204];
     char f214;                    // +0x214 map shown
@@ -166,7 +242,9 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04();
     virtual void V_14(int a);
-    virtual void s06(); virtual void V_1C(int x, int y, int w, int h);
+    virtual void V_18(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                      int a10, int a11, int a12, void* a13);
+    virtual void V_1C(int x, int y, int w, int h);
     virtual void V_20(int a);
     virtual void s09(); virtual void s0a(); virtual void s0b();
     VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11) VS4(s12) virtual void sx3c();
@@ -179,6 +257,8 @@ public:
     void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
     int M_4B7830();
     void M_5C81F0(int cmd);
+    void JumpPing_5C3660();       // 0x5C3660 (C_diam_map, the +0x1068 map)
+    int Get_5AC760();             // 0x5AC760 (the +0x1138 score panel)
     void M_4B7840(int a);
     void M_5D40F0(int a, int b, int c, int d);
     int M_40B630();
@@ -187,6 +267,10 @@ public:
     void M_5A78A0(int a);
     void M_4A1CD0();
     void M_4A1E50(int a, int b);
+    void M_443B50(char* name, int id);
+    void M_5DB200();
+    int M_5C07A0();
+    int M_5C05A0();
     int M_4AF9F0();
     void M_4AF870();
     void M_4B2AD0();
@@ -227,8 +311,10 @@ extern int g_6645B4;
 extern const char g_6543C4[];       // "lost.wav" (same literal; see 0x4DB890)
 
 // The +0x10A4 string-table object of the game object (0x539A60 class).
+struct T473390Key;
 class SGNameTbl {
 public:
+    T473390Key* Key_473390(int v);   // 0x473390 decoded hotkey record
     int Map_53B3D0(int id);
     int Map_53A960(int id);
     int Map_53AE30(int id);
@@ -320,6 +406,10 @@ public:
     void Sound_4DCB10(int a1, int a2);
     void SetMessage_4DCB30(char* text, int a2, int secs, int idx);
     void ClearMessage_4DCBD0(int idx);
+    int KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift);  // key_down_action
+    void Command_4DE050(int cmd, int a, int b);
+    void M_4378C0();              // 0x4378C0 (empty, folded)
+    void M_408650(int a);         // 0x408650 (empty, folded)
     int M_4A0CD0(int hwnd, unsigned msg, unsigned wp, int lp);
     void M_4A5E50(int str, const char* name, int a, int b);
     void M_4E36B0();
@@ -409,7 +499,7 @@ public:
     void M_4E6BA0();
     void M_4E6C30();
     void M_4E6C10();
-    void M_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    short M_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
     void M_4E8570();
 
     char pad_00[0x14];
@@ -444,13 +534,18 @@ public:
     T51E7F0Entry* shape_1014;     // +0x1014
     T51E7F0Entry* shape_1018;     // +0x1018
     int f101c;                    // +0x101C
-    char pad_1020[0x1028 - 0x1020];
+    int f1020;                    // +0x1020 research button shape (0x4E6C30)
+    int f1024;                    // +0x1024 train button shape
     int arr_1028[6];              // +0x1028 (0x4E68A0 button index table)
     int f1040;                    // +0x1040 button background shape
     int f1044;                    // +0x1044 (0x4E6480 button value)
-    char pad_1048[0x1050 - 0x1048];
+    char pad_1048[0x104c - 0x1048];
+    int f104c;                    // +0x104C (0x4E4CE0 button shape)
     T51E7F0Entry* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
-    char pad_1054[0x1064 - 0x1054];
+    char pad_1054[0x1058 - 0x1054];
+    T51E7F0Entry* shape_1058;     // +0x1058 button shapes for 800 wide
+    T51E7F0Entry* shape_105c;     // +0x105C 1024
+    T51E7F0Entry* shape_1060;     // +0x1060 1280
     SGPnl* view_1064;         // +0x1064
     SGPnl* map_1068;          // +0x1068
     SGPnl* pnl_106c;          // +0x106C
@@ -500,11 +595,15 @@ public:
     unsigned last_1210;           // +0x1210
     int player_1214;              // +0x1214
     short val_1218;               // +0x1218
-    char pad_121a[0x1224 - 0x121a];
+    char pad_121a[0x121c - 0x121a];
+    SRec1224* f121c;              // +0x121C record list (0x4E6C30)
+    SRec1224* f1220;              // +0x1220 record list (0x4DCBF0)
     SRec1224* f1224;              // +0x1224 record list (0x4E68A0)
     char pad_1228[0x122c - 0x1228];
     short count_122c;             // +0x122C
-    char pad_122e[0x12c8 - 0x122e];
+    short count_122e;             // +0x122E (+0x1220 count)
+    short count_1230;             // +0x1230 (+0x121C count)
+    char pad_1232[0x12c8 - 0x1232];
     unsigned interval_12c8;       // +0x12C8 terrain-music check interval
     unsigned last_12cc;           // +0x12CC
     int playing_12d0;             // +0x12D0
@@ -533,7 +632,9 @@ public:
     char pad_1728[0x1730 - 0x1728];
     int f1730;                    // +0x1730
     int mapmode_1734;             // +0x1734 (0x4E34C0)
-    char pad_1738[0x1794 - 0x1738];
+    char pad_1738[0x175c - 0x1738];
+    int cheat_len_175c;           // +0x175C typed cheat length (0x4DCBF0)
+    char cheat_1760[0x34];        // +0x1760 typed cheat text
     int f1794;                    // +0x1794
     unsigned interval_1798;       // +0x1798
     unsigned last_179c;           // +0x179C
@@ -569,6 +670,8 @@ public:
     C_scr_game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
     void RefreshHelp_4DA260();    // re-apply the button help strings
     void M_4DA4A0(int a1);
+    int Resize_4A11F0(int w, int h);
+    int M_4DA600(int w, int h);  // slot +0x50 resize
     void M_4DC7B0(int a1, int a2);
     int Get_4E8530();
     int Get_4E8540();

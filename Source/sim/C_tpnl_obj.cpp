@@ -454,6 +454,543 @@ unsigned char S5AGetBulk::Get_5A7940()
     return *(unsigned char*)((char*)this + 0x864);
 }
 
+// 0x5A7950 — tpnl_obj::draw (slot +0x30): the shown object's icon, hp bar,
+// name / owner / diplomacy text, then one stat row per attribute through
+// slot +0xF8 (0x5A92C0), by the object's type class.
+// WIP (full size, ~12 small spots left): VC6 picks `neg/sbb` for the
+// IsEnemy ? 0x267e : 0x267f argument where the original pushes the two
+// constants in branches (if/else with two calls, id local, casts all tried);
+// `lea [esi+edx+0x17]` vs original `[edx+esi+0x17]` for the shape y; and
+// scratch-register picks (eax vs ecx/edx) at three AddRow_f8 pushes plus the
+// k==5 default storing -1 as an immediate instead of the str register.
+// Layout lessons: `if (icon == -1) { exit }` after a `default: icon = -1;
+// break;` makes VC6 move the cross-jumped case stubs past the epilogue as in
+// the original; `if (!busy) { busy = Busy(); ... }` moves the Busy block.
+#include "sim/C_vt62B5A0.hpp"
+extern "C" void __cdecl sub_619860(int pal);
+extern void __cdecl sub_5A9690(C_tpnl_obj* p, int row, char* label, int v);
+typedef int (__cdecl *Sprintf5A7950a)(char* dst, const char* fmt, char* a);
+typedef int (__cdecl *Sprintf5A7950b)(char* dst, const char* fmt, int a, char* b);
+typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
+WIP_FUNC(0x5A7950)
+void C_tpnl_obj::Draw_5A7950()
+{
+#ifndef MATCHED_NATIVE
+    O5AADObj* unit = 0;
+    short x = 0;
+    short y = 0;
+    short icon = 0;
+    int row;
+    if (f858 != -1 && f850 != 0) {
+        f854 = f850->f8c->Get_5EA420(f858);
+        if (!f854)
+            f858 = -1;
+    } else
+        f854 = 0;
+    f834 = 0;
+    f84c = 0;
+    for (int i = 0; i < 0x29; i++)
+        rec[i].b28 = 0;
+    if (!field_20 || !field_70 || !field_6c) {
+        field_38 = 0;
+        M_5ABD60();
+        return;
+    }
+    if (b864 == 2) {
+        M_5A9040();
+        M_5ABD60();
+        return;
+    }
+    if (field_40)
+        field_40->DrawBackground_34(field_24);
+    if (!f854) {
+        field_38 = 0;
+        M_5ABD60();
+        return;
+    }
+    slot_10(0);
+    if (f850->f24c > 1) {
+        M_5AA4C0();
+        slot_11();
+        M_5ABD60();
+        return;
+    }
+    short act = -1;
+    unsigned char busy = 0;
+    char work = 0;
+    if (f854->f8->b4 == 0x50) {
+        unit = f854;
+        if (f854->fc == f850) {
+            unit->v_36c(&act, &x, &y, 0, 0);
+            if (act == 0x67 || act == 0x66 || act == 0x7b || act == 0x7c || act == 0x7d)
+                busy = 1;
+            if (!busy) {
+                busy = unit->Busy_531380(&x, &y);
+                if (busy)
+                    act = 0x66;
+            }
+            if (busy && act == 0x66)
+                work = 1;
+        }
+    }
+    int idle = 0;
+    if (f854->f8->b4 == 0x50 && !busy && !f854->b48)
+        idle = 1;
+    int stack = 0;
+    if (f854->v_218() > 0 && f854->f8->w10 != 0x1c0 && f854->f8->w10 != 0x222)
+        stack = 1;
+    if (busy) {
+        if (work)
+            M_5A9C40(y);
+        else
+            M_5A9780(act, x, y);
+    }
+    if (stack)
+        stack = M_5AA870(busy);
+
+    if (field_20->Lock_45FD90("tpnl_obj::draw", 1)) {
+        O5AADObj* o = f854;
+        short frame = o->f8->w54;
+        if (frame != -1) {
+            int off = 0;
+            int shape;
+            if (o->f8->b97 == 2 || o->f8->b97 == 0xa) {
+                shape = ((int*)field_110)[o->b250];
+                off = 1;
+                frame += o->f8->w1c2;
+            } else
+                shape = field_10c;
+            if (o->fc->f158)
+                sub_619860(o->fc->f158->fc);
+            DrawCell_5AC070((T51E7F0Entry*)shape, frame, field_0c + off + 0x11, off + field_10 + 0x17, 0x24, 0x24, 1);
+        } else
+            DrawCell_5AC070(0, -1, field_0c + 0x12, field_10 + 0x18, 0x24, 0x24, 1);
+        if (field_11c)
+            field_11c->Draw_51EFF0(field_20, field_0c + 0xf, field_10 + 0x15, 0, 0);
+        f84c = 1;
+        O5AADType* t = f854->f8;
+        if (!(t->bb4 & 2)) {
+            int hp = (int)f854->f30;
+            int maxhp = t->w2a;
+            if (hp > 0 && maxhp > 0) {
+                if (hp == maxhp)
+                    field_20->FillRect_461490(field_0c + 0xf, field_10 + 0x3d, field_0c + 0x36, field_10 + 0x40, 0xf1);
+                else {
+                    field_20->FillRect_461490(field_0c + 0xf, field_10 + 0x3d, field_0c + 0x36, field_10 + 0x40, 0x24);
+                    field_20->FillRect_461490(field_0c + 0xf, field_10 + 0x3d, field_0c + hp * 40 / maxhp + 0xe, field_10 + 0x40, 0xf1);
+                }
+            }
+        }
+        field_20->Unlock_45FE10("tpnl_obj::draw");
+    }
+
+    if (field_20->GetDC_45FE50("tpnl_obj::draw")) {
+        char name[100];
+        char text[200];
+        SetBkMode(field_20->field_38, 1);
+        SetTextColor(field_20->field_38, 0);
+        SelectClipRgn(field_20->field_38, (void*)field_8c);
+        void* font = SelectObject(field_20->field_38, (void*)field_f8);
+        short sid = f854->f8->w0c;
+        if (sid > 0)
+            g_6645c4->slot09_41C920(sid, name, 100);
+        else
+            name[0] = 0;
+        if (!name[0])
+            strcpy(name, f854->f8->name_8);
+        text[0] = 0;
+        if (g_6645c4->field_1498)
+            ((Sprintf5A7950b)sub_5FCE14)(text, "%d-%s", f854->f4, name);
+        else
+            ((Sprintf5A7950a)sub_5FCE14)(text, "%s", name);
+        TextOutA(field_20->field_38, field_0c + 0xf, field_10 + 4, text, strlen(text));
+        C_vt62C1E0* g = g_6645c4;
+        if (!g->field_1498 && f854->fc->f9c && !stack) {
+            O5AADPlr* owner = f854->fc;
+            if (owner != f850 || (!busy && !idle)) {
+                g->slot_010(0x69, owner->b155, 0, (int)name, 100);
+                TextOutA(field_20->field_38, field_0c + 0x96, field_10 + 0x22, name, strlen(name));
+                ((Sprintf5A7950a)sub_5FCE14)(name, "%s", f854->fc->f98);
+                TextOutA(field_20->field_38, field_0c + 0x96, field_10 + 0x36, name, strlen(name));
+                if (f854->fc != f850) {
+                    if (((O5AADPlrVt*)f850)->IsAlly_1c(f854->fc->f9c)) {
+                        Hook_4A2140(0x267d, name, 100);
+                        TextOutA(field_20->field_38, field_0c + 0x96, field_10 + 0x4a, name, strlen(name));
+                    } else {
+                        int enemy = ((O5AADPlrVt*)f850)->IsEnemy_20(f854->fc->f9c);
+                        Hook_4A2140(enemy ? 0x267e : 0x267f, name, 100);
+                        TextOutA(field_20->field_38, field_0c + 0x95, field_10 + 0x4b, name, strlen(name));
+                        SetTextColor(field_20->field_38, 0xff);
+                        TextOutA(field_20->field_38, field_0c + 0x96, field_10 + 0x4a, name, strlen(name));
+                        SetTextColor(field_20->field_38, 0);
+                    }
+                }
+            }
+        }
+        if (f854->f30 > 0.0f) {
+            SelectObject(field_20->field_38, *(void**)g_6645c4->Entry_41F6A0(6));
+            ((Sprintf5A7950c)sub_5FCE14)(name, "%d/%d", (int)f854->f30, f854->f8->w2a);
+            TextOutA(field_20->field_38, field_0c + 0x39, field_10 + 0x38, name, strlen(name));
+        }
+        SelectObject(field_20->field_38, font);
+        SelectClipRgn(field_20->field_38, 0);
+        field_20->ReleaseDC_45FEA0("tpnl_obj::draw");
+    }
+
+    short s1a;
+    short s3e;
+    short s46;
+    float f20;
+    float f2c;
+    row = 0;
+    if (g_6645c4->field_1498) {
+        O5AADObj* o = f854;
+        O5AADType* t = o->f8;
+        if (g_6645c4->field_1DC == 0x14) {
+            M_5A9580(row, "angl", o->fb8);
+            row = 1;
+            O5AADFound* f = f854->fc->f78->Find_49A920(0x6d, -1.0f, -1.0f, 0, 2, 0);
+            if (f) {
+                M_5A9580(row, "to_a", f854->M_48CBC0(f, f->f38, f->f3c));
+                row = 2;
+            }
+        } else if (g_6645c4->field_1DC == 0x12) {
+            M_5A9580(0, "x", o->f38);
+            M_5A9580(1, "y", f854->f3c);
+            M_5A9580(2, "radx", f854->f8->f34);
+            M_5A9580(3, "rady", f854->f8->f38);
+            M_5A9580(4, "radz", f854->f8->f3c);
+            row = 5;
+        } else if (t->b97 == 3 || t->w16 == 0x15 || t->w16 == 0x13 || t->w16 == 2) {
+            M_5A9580(0, "rate", t->f104);
+            M_5A9580(1, "cary", (float)t->w84);
+            M_5A9580(2, "spd", t->fc4);
+            f854->v_344(&icon, &s1a);
+            M_5A9580(3, "atak", (float)icon);
+            f854->v_34c(&f20, &f2c);
+            M_5A9580(4, "aspd", f20);
+            M_5A9580(5, "los", f854->f8->f2c);
+            slot_11();
+            M_5ABD60();
+            return;
+        } else if (t->b4 >= 0x46) {
+            O5AADGrp* grp;
+            if (o->f78 != -1 && (grp = ((O5AADWld2*)g_6645c4->field_41c)->M_5EB0F0(o->f78)) != 0) {
+                sub_5A9690(this, 0, "Group %d", grp->fc4);
+                row = 1;
+            }
+            M_5A9580(row, "rate", t->f104);
+            row++;
+            M_5A9580(row, "spd", t->fc4);
+            row++;
+            f854->v_344(&icon, &s1a);
+            M_5A9580(row, "atak", (float)icon);
+            row++;
+            f854->v_34c(&f20, &f2c);
+            M_5A9580(row, "aspd", f20);
+            row++;
+            f854->v_340(&icon, &s1a);
+            M_5A9580(row, "armr", (float)icon);
+            row++;
+            f854->v_35c(&icon, &s1a);
+            M_5A9580(row, "pier", (float)icon);
+            row++;
+            M_5A9580(row, "los", f854->f8->f2c);
+            slot_11();
+            M_5ABD60();
+            return;
+        }
+    }
+
+    O5AADObj* o = f854;
+    O5AADType* t = o->f8;
+    char k = t->b97;
+    if (k == 3 || k == 9 || k == 4 || k == 5 || k == 6 || k == 7) {
+        if (t->w16 == 0x36 || t->w16 == 0x33 || t->w10 == 0x118 || t->w10 == 0x1df) {
+            o->v_36c(&act, &x, &y, 0, 0);
+            if (act == 0x7c || act == 0x7d) {
+                AddRow_f8(row, 9, 3, y, 0, 0, 0, 0xa426 + (act != 0x7c));
+                row++;
+            }
+        }
+        k = f854->f8->b97;
+        if (k == 3 || k == 4 || k == 7) {
+            f854->v_344(&icon, &s1a);
+            AddRow_f8(row, 7, 1, s1a, icon, 0, 0, 0xa428);
+            row++;
+        }
+        f854->v_340(&icon, &s1a);
+        f854->v_35c(&s3e, &s46);
+        if (icon > 0 || s3e > 0 || f854->f8->b97 == 4 || f854->f8->b97 == 6 || f854->f8->b97 == 7) {
+            AddRow_f8(row, 8, 4, s1a, icon, s46, s3e, 0xa429);
+            row++;
+        }
+        k = f854->f8->b97;
+        if ((k == 4 || k == 6 || k == 7) && f854->f8->w16 != 0x35) {
+            f854->v_348(&f20, &f2c);
+            if (f20 > 0.99f) {
+                AddRow_f8(row, 6, 1, (int)f2c, (int)f20, 0, 0, 0xa42a);
+                row++;
+            }
+        }
+        if (f854->f8->b97 == 6 || f854->f8->w16 == 0x35) {
+            AddRow_f8(row, 9, 3, (int)(f854->f44 + 0.5f), 0, 0, 0, 0xa42b);
+            row++;
+        }
+        O5AADObj* p = f854;
+        if (p->fc == f850) {
+            O5AADType* pt = p->f8;
+            k = pt->b97;
+            if (k == 7) {
+                AddRow_f8(row, 4, 2, p->v_218(), pt->b30, 0, 0, 0xa42c);
+                slot_11();
+                M_5ABD60();
+                return;
+            }
+            if (k == 9) {
+                if (p->w4c == 0x11 || p->w4c == 0)
+                    icon = (int)(p->f44 + 0.5f);
+                else
+                    icon = 0;
+                AddRow_f8(row, 2, 0, icon, 0, 0, 0, 0xa42d);
+                slot_11();
+                M_5ABD60();
+                return;
+            }
+            if (k == 5) {
+                int str = -1;
+                if (p->f44 > 0.0f) {
+                    icon = 3;
+                    str = 0xa42e;
+                } else {
+                    switch (p->w4c) {
+                    case 0: case 15: case 16: case 17:
+                        icon = 2;
+                        break;
+                    case 1:
+                        icon = 0;
+                        break;
+                    case 2:
+                        icon = 1;
+                        break;
+                    case 3:
+                        icon = 3;
+                        str = 0xa42e;
+                        break;
+                    case 56:
+                        icon = 3;
+                        break;
+                    case 9:
+                        icon = 5;
+                        str = 0xa42f;
+                        break;
+                    default:
+                        icon = -1;
+                        break;
+                    }
+                }
+                if (icon == -1) {
+                    slot_11();
+                    M_5ABD60();
+                    return;
+                }
+                AddRow_f8(row, icon, 0, (int)(p->f44 + 0.5f), 0, 0, 0, str);
+                slot_11();
+                M_5ABD60();
+                return;
+            }
+            if ((int)(p->f44 + 0.5f) > 0) {
+                int str = -1;
+                int gate = pt->w16 == 4;
+                switch (p->w4c) {
+                case 0: case 15: case 16: case 17:
+                    icon = 2;
+                    str = gate ? 0xa430 : 0xa434;
+                    break;
+                case 1:
+                    icon = 0;
+                    str = gate ? 0xa431 : 0xa435;
+                    break;
+                case 2:
+                    icon = 1;
+                    str = gate ? 0xa433 : 0xa437;
+                    break;
+                case 3:
+                    icon = 3;
+                    str = gate ? 0xa432 : 0xa436;
+                    break;
+                case 56:
+                    icon = 3;
+                    break;
+                case 9:
+                    icon = 5;
+                    break;
+                case 57:
+                    icon = 4;
+                    break;
+                default:
+                    icon = -1;
+                    break;
+                }
+                if (icon != -1)
+                    AddRow_f8(row, icon, 0, (int)(p->f44 + 0.5f), 0, 0, 0, str);
+            }
+        }
+        slot_11();
+        M_5ABD60();
+        return;
+    }
+    if (k == 1) {
+        if (t->w16 == 0x28) {
+            for (int r = 0; r < 6; r++) {
+                if (o->w170[r] > 0) {
+                    switch (r) {
+                    case 0: case 2:
+                        icon = 1;
+                        break;
+                    case 1:
+                        icon = 0;
+                        break;
+                    case 3:
+                        icon = 3;
+                        break;
+                    case 4:
+                        icon = 2;
+                        break;
+                    }
+                    AddRow_f8(row, icon, 0, o->w170[r], 0, 0, 0, -1);
+                    row++;
+                }
+            }
+            slot_11();
+            M_5ABD60();
+            return;
+        }
+        int str = -1;
+        switch (o->w4c) {
+        case 0: case 15: case 16: case 17:
+            icon = 2;
+            str = 0xa434;
+            break;
+        case 1:
+            icon = 0;
+            str = 0xa435;
+            break;
+        case 2:
+            icon = 1;
+            str = 0xa437;
+            break;
+        case 3:
+            icon = 3;
+            str = 0xa436;
+            break;
+        case 56:
+            icon = 3;
+            break;
+        case 9:
+            icon = 5;
+            break;
+        default:
+            icon = -1;
+            break;
+        }
+        if (icon == -1) {
+            slot_11();
+            M_5ABD60();
+            return;
+        }
+        AddRow_f8(row, icon, 0, (int)(o->f44 + 0.5f), 0, 0, 0, str);
+        slot_11();
+        M_5ABD60();
+        return;
+    }
+    if (k == 2 || k == 0xa || k == 8) {
+        if (t->b4 == 0x50) {
+            if (o->fc == f850 && !busy) {
+                if (!unit->b48)
+                    M_5A9780(0x65, unit->f8->w10, unit->Hp_52F7A0());
+            }
+            if (f854->fc == f850 && unit->b48 && f854->f8->b30 > 0) {
+                AddRow_f8(row, 4, 2, f854->v_218(), f854->f8->b30, 0, 0, 0xa42c);
+                row++;
+            }
+            if (f854->b48) {
+                unit->v_344(&icon, &s1a);
+                if (icon > 0) {
+                    AddRow_f8(row, 7, 5, s1a, icon, unit->M_531740(), 0, 0xa439);
+                    row++;
+                }
+                unit->v_348(&f20, &f2c);
+                int r = (int)f20;
+                if (r > 0) {
+                    AddRow_f8(row, 6, 1, (int)f2c, r, 0, 0, 0xa42a);
+                    row++;
+                }
+                if (f854->f8->w10 == 0x32 || f854->f8->w10 == 0xc7) {
+                    O5AADHit* h = unit->f130->Get_406170();
+                    if (h) {
+                        float r = h->f2c;
+                        r += f854->f44;
+                        AddRow_f8(row, 2, 0, (int)(r + 0.5f), 0, 0, 0, 0xa434);
+                        row++;
+                    }
+                }
+            }
+        }
+        o = f854;
+        if (o->b48 && o->b48 == 2) {
+            if (o->fc == f850 && !busy && o->f8->w10 != 0x2d && o->f8->w10 != 0x32 && o->f8->w10 != 0xc7) {
+                short task = o->w4c;
+                if (task != -1 && (int)o->f44 > 0) {
+                    icon = task;
+                    int str = -1;
+                    switch (o->w4c) {
+                    case 0: case 15: case 16: case 17:
+                        icon = 2;
+                        str = 0xa434;
+                        break;
+                    case 1:
+                        icon = 0;
+                        str = 0xa435;
+                        break;
+                    case 2:
+                        icon = 1;
+                        str = 0xa437;
+                        break;
+                    case 3:
+                        icon = 3;
+                        str = 0xa436;
+                        break;
+                    case 56:
+                        icon = 3;
+                        break;
+                    case 9:
+                        icon = 5;
+                        break;
+                    default:
+                        icon = -1;
+                        break;
+                    }
+                    if (icon != -1) {
+                        AddRow_f8(row, icon, 0, (int)(o->f44 + 0.5f), 0, 0, 0, str);
+                        row++;
+                    }
+                }
+            }
+            if (f854->fc != f850 && (f854->f8->w10 == 0x2d || f854->f8->w10 == 0x54)) {
+                int cost = ((C_vt62B5A0*)g_6645c4->M_41F840())->Cost_5A4A70((TB5Obj*)f854);
+                AddRow_f8(row, 3, 0, cost, 0, 0, 0, 0xa438);
+                slot_11();
+                M_5ABD60();
+                return;
+            }
+        }
+    }
+    slot_11();
+    M_5ABD60();
+#endif
+}
+
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {

@@ -463,3 +463,110 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
 - A load common to both arms, hoisted between cmp and jcc, comes from writing it in both arms.
 - Inner loops over `list->items/count`: cache `items` and `n` in locals, re-read `items[k]` at each use.
 - Local declaration order can change register roles (511830; permute.py found it).
+
+## Lessons from batch 39 (big bodies)
+
+- **Keeping identical exits apart** (the SP5 tail-merge problem from batches 35-37): give each failure exit
+  its own label, `goto fail_N;`, with all the labels stacked before the closing brace. One shared label
+  merges again; exits the original does merge (inside loops) stay plain `return` (5CA7E0).
+  **Not general:** it failed for 51A2E0 (two inline `return 0` epilogues) and for 5633D0's switch tails;
+  the tail-merge problem is still open there.
+- Compute call-bearing arguments into locals first (`x = M_5C07A0() - 0x69; y = ...;`) for the original's
+  call order; an argument local (`x = (int)g_6645c4->field_68;`) fixed an ecx/edx rotation.
+- Read array sizes off the stack frame: the tab list is `[10]` though the code checks `< 9`; `char spec[260]`.
+- `while (1) { if (n >= 100) break; ...; if (findnext(...) != -1) continue; break; }` reproduces the
+  original's findnext loop and size.
+- Small init blocks stored one by one need explicit statements; a loop compiles to `rep stosd`.
+- One local reused for disjoint roles (outer loop variable, `me`, `any`) got closest to the original's
+  stack-slot sharing.
+- 44F1D0 / 5CA7E0 are full-size WIPs whose diffs are scratch-register / slot choices only (notes in source).
+
+## Lessons from batch 40 (big bodies)
+
+- A remainder done as `shl 4 / sub / neg / lea [x+r*4]` is `secs -= mins * 60`, not `%` (which gives `idiv`):
+  took 4D0D60 from 733 diff lines to MATCH.
+- Where memset/strcmp/strlen/strcat compile as calls in a TU, a local `#pragma intrinsic(...)` before the body
+  and `#pragma function(...)` after it gives the inline form. Always restore with `#pragma function`, or later
+  functions in the TU flip (batch 36). `rep stosd` with `lea edi` last = the memset intrinsic; `lea edi` first =
+  a plain loop.
+- One wrong `char` buffer size (36 vs 52) shifts every stack offset: read sizes off the frame.
+- `out[0] = 0;` before `len = strlen(buf);` gives the immediate store; after it, VC6 stores the zero `al`.
+- `for (j = 0, o = 0; ...)` fixed the order of two register zeroings; `itoa(f(), buf, 10)` pushes constants
+  before the call, while the original computes `v = f();` first.
+- EH ctors: a zero store before the vptr store is a mem-initializer; the same field assigned in the body lands
+  after the vptr (571B70). Grouping trailing mem-init fields into a small member struct with an inline ctor
+  moved the EH-state store to the original's slot. Repeated stores through an inline sub-object
+  (`pos_4.Set(0,0,0)`) keep the original's shared pointer register.
+- Open: SP5 cross-jumps repeated switch-case tails (Clamp+Decay) further than the original, even hoisting a
+  constant push to lengthen the shared tail (5633D0).
+
+## Lessons from batch 41 (big bodies)
+
+- Long repetitive switches/registration runs: generate from the asm (push-tracing script + a small macro);
+  56CBD0 (49 cases) and 452CE0's 44 placement steps compiled right first time.
+- Tail merging, more pieces: of several identical tails VC6 keeps the full copy in the **last** one in source
+  order, so reorder arms to put the original's surviving copy last. `if (code == 0 && ...) {} if (code == 1 &&
+  ...) {}` keeps two tails apart where `else if` merges them. Cross-jumped switch stubs after the epilogue:
+  `default: icon = -1; break;` then one `if (icon == -1)` exit, the case owning the shared store first.
+- A whole-function constant register (edi = 1) can be lost to one unrelated block: delete top-level blocks one
+  at a time to find it (4F6C50, 198 -> 40 lines, then MATCH).
+- A constant-index reload the original repeats (`heap[1]`) comes from an inline helper taking the index.
+- An inline accessor (`p->Tree()->M(id)`) gives `mov eax,[eax+off]; mov ecx,eax` and the original's call
+  tails where direct field access gives `mov ecx,[..]`.
+- `if (head_81c == 0) return 0; for (a = head_81c; a; ...)` keeps the loop-entry test; testing a local drops it.
+- `(float)sqrt(x) < r` gives `fcomp dword [r]`; the double compare gives `fld r; fcompp`.
+- Writing two-int pairs x-first in source gives the original's y-first order.
+- `refs/vc6sp3` compiled C_tpnl_obj.cpp byte-identically: remaining diffs there are not a compiler-version effect.
+- Set aside for a dedicated pass: 0x48F990 and 0x488930 (path following: EH + x87 + ~200 calls).
+
+## Lessons from batch 42 (big bodies)
+
+- **Inline budget:** in a very large function VC6 stops inlining once there are many small `static inline`
+  helpers (list AddUnique/Grow became calls, 330 B short). `#define` accessors restored full inlining (579AF0).
+  Try this on big WIPs that come out short.
+- Source order of switch cases need not be body-address order: moving case 0x88 above 0x201 fixed a register
+  rotation without changing the layout.
+- `int a = f(); int b = g(); cnt = a + b;` gives the original call order and frees a register;
+  `hr = f(...); g(hr, "str")` stops the literal being pushed before the call.
+- `if (A < 4 && (c != 'C' || !q[0x10])) return 0;` shares one return-0 epilogue; two separate returns don't.
+- Dead stores into a stack struct (copied whole, then partly overwritten) mean a real struct copy; scalars let
+  VC6 drop it and shrink the frame.
+- A whole-function zero register can come from where a loop counter is initialised: `i = 0;` early, before the
+  `if` preceding the loop (4E4CE0). Deleting cases one at a time finds what loses it (5C56B0, as 4F6C50).
+- Layout A, POST, B: put POST inside the then-arm under a label, the else-arm ends in `goto post;`. A shared
+  tail jumped into mid-case: an out-of-line `goto special;` block followed by `goto common;`.
+- Address-taken locals land in dead param homes only when declared in the innermost block.
+- `if (show) {...} else {...}` with a call taking `show` in both arms gives `push 0` in the else arm; the
+  original's `push esi` in both comes from one call after the if/else.
+- Pass a `char` field as `(unsigned char)` for `xor/mov al` instead of `movsx`; a double-returning virtual
+  compared as `(float)obj->Get() == 0.0f` gives `fcomp dword`.
+- Loops bounded by a strength-reduced address (`cmp edi,0x1f9`): loop over `i`, coordinate `i*K + base`,
+  `[i + 1]` for 1-based player indexing; rebuilds the two stack induction slots.
+- Cross-switch merges: whole duplicate case bodies merge fine under SP5; a partial merge into an earlier
+  `call + epilogue` tail did not reproduce (4DE050).
+- Not attempted, notes in the b42 report: 0x568DA0 (two guarded function-local statics, EH, Vector3 returns).
+
+## Lessons from batch 43 (big bodies)
+
+- **Breaking SP5 tail merging (works):** declare a second name for a callee that identical arms both call
+  (e.g. `Show_4AD680` for 0x4AD680) and use it in one arm. Call targets are masked, so the bytes don't change,
+  but SP5 no longer sees identical arms. 0x517440 went from 249 diff instructions to 4. Try it on the open
+  merge WIPs (4F1F50, 51A120, 5199A0, 51A2E0, 5633D0). The reverse (original merges, we don't: 5064B0) is open.
+- SP5 folds `a*0.25f + a` into `a*1.25f` however it is spelled; only a static inline helper with a local keeps
+  three FP ops. With an extern constant it factors to `a*(g+1)`.
+- A copied parameter (`int c = key;`) is copy-propagated and counts as uses of `key`; modify `key` in place to
+  give that segment its own register (4DCBF0).
+- Small sparse compare sets (Alt+'t'/digit, Esc/F1) were switches in the source.
+- Notify switches: every "go to base" exit is one `goto dflt;` with `dflt: return Base(n, t);` after the final
+  `return 2;`; explicit empty cases (`case 15: case 24: return 1;`) keep their own jump-table entries.
+- `else if (A) goto L; else if (B) { L: ... }` keeps an `A || B` body inline where VC6 moved it to the end.
+- Guard bit + `atexit` = function-local `static Obj s;` (inline ctor, empty dtor), declared at first use.
+- A value kept on the x87 stack and popped at scope end (`fld st0 ... fstp st(0)`) is a `double` local;
+  `x1 = x2 = expr;` gives fst/fstp pairs; `arr += (float)q` gives `fld st(0); fadd [mem]`.
+- SIB order `[ecx+eax]` vs `[eax+ecx]` for `g->arr[f()]`: an inline helper `int me = f(); return arr[me];`.
+- `(unsigned char)V()` into an `int` gives `and eax,0xff; mov edx,eax`; `int v = (unsigned short)f();` places
+  the store after the mask.
+- Clearing 16 bytes: a `for` loop gives four dword stores; memset gives lea + stores; explicit stores create a
+  function-wide zero register.
+- `char buf[0x1001] = "";` declared after the `vtbl = ...;` assignment keeps the vptr store first.
+- Store order of byte copies from a struct follows the source order of the loads.

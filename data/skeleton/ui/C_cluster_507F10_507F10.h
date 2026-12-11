@@ -6,7 +6,7 @@
 
 class C_cluster_507F10 {
 public:
-    void method_000();  // sub_507F10 [lifted]
+    void method_000();  // sub_507F10 [wip] — Source/ui/C_scr_sed.cpp
     void method_001();  // sub_513EE0 [matched] — Source/ui/C_scr_sed.cpp
     void method_002();  // sub_514140 [matched] — Source/ui/C_scr_sed.cpp
     void method_003();  // sub_514260 [matched] — Source/ui/C_scr_sed.cpp

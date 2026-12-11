@@ -129,6 +129,7 @@ public:
     void Free_592960();
     void Clear_5945E0();
     void SetAll_5946C0(int v, int keep);
+    void M_5940C0(void* player);   // 0x5940C0 apply a player's researched techs
     int Count_595A20();
     int Links_594790(S595380Rec* row);
     int Link_594820(S595470Rec* r, S595380Rec* row);

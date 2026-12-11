@@ -134,8 +134,8 @@ public:
     virtual void slot_01();
     virtual void slot_02();
     virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
+    virtual void slot_04(unsigned char color);   // +0x10
+    virtual void slot_05(int active);   // +0x14 set active
     virtual void slot_06();
     virtual void slot_07();
     virtual void slot_08(int v);  // +0x20
@@ -152,6 +152,17 @@ public:
     virtual void slot_19();       // +0x4C
     virtual void slot_20();       // +0x50
     virtual void slot_21();       // +0x54
+    virtual void slot_22(); virtual void slot_23(); virtual void slot_24(); virtual void slot_25();
+    virtual void slot_26(); virtual void slot_27(); virtual void slot_28(); virtual void slot_29();
+    virtual void slot_30(); virtual void slot_31(); virtual void slot_32(); virtual void slot_33();
+    virtual void slot_34(); virtual void slot_35(); virtual void slot_36(); virtual void slot_37();
+    virtual void slot_38(); virtual void slot_39(); virtual void slot_40(); virtual void slot_41();
+    virtual void slot_42(); virtual void slot_43(); virtual void slot_44(); virtual void slot_45();
+    virtual void slot_46(); virtual void slot_47(); virtual void slot_48(); virtual void slot_49();
+    virtual void slot_50(); virtual void slot_51(); virtual void slot_52(); virtual void slot_53();
+    virtual void slot_54(); virtual void slot_55(); virtual void slot_56(); virtual void slot_57();
+    virtual void slot_58(); virtual void slot_59(); virtual void slot_60();
+    virtual void SetStyle_F4(int style, int c0, int c1, int c2, int c3, int c4, int c5); // +0xF4 (slot 61)
 
     char pad_04[0x20 - 4];
     int field_20;                 // +0x20 gate object
@@ -168,7 +179,9 @@ public:
     int field_78;                 // +0x78
     char pad_7c[0x84 - 0x7c];
     int field_84;                 // +0x84
-    char pad_88[0xf8 - 0x88];
+    char pad_88[0xf4 - 0x88];
+    unsigned char field_f4;       // +0xF4
+    char pad_f5[0xf8 - 0xf5];
     int field_f8;                 // +0xF8
     int field_fc;                 // +0xFC
     struct Spot { int a, b, c, d, e; } spot_100[4];   // +0x100 hot spots
@@ -196,6 +209,10 @@ public:
     int Lines_45AF20();
     void SetColor_45AF40(int color, int shadow);
     void SetStyle_45AF70(int style);
+    int Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font, int a8,
+                      int a9, int a10, int a11, int a12, int a13);   // 0x45A820 new popup into *out
+    void Set_45AE80(int a, int b, int c, int d, int e, int f);    // 0x45AE80 (body: S45AE80 in gfx/free_gfx.cpp)
+    void M_45B520(int a1);        // 0x45B520 (body: Sc45B520 in gfx/free_gfx.cpp)
     int M_4A1440();
     C_TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)
 };

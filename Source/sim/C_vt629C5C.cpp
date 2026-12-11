@@ -24,6 +24,367 @@ C_vt629C5C* C_vt629C5C::D_571B50(int flags)
     return this;
 }
 
+// 0x571B70 — load constructor of the tactical AI module (vtable 0x629C5C,
+// base AI module 0x4119E0): builds the id lists, the group ring sentinel
+// (+0xA1C) and the +0xF30 node sentinel, then reads the saved state from fd,
+// gated on the data file version g_6611fc. One-function ctor view (match.py
+// needs the address in the class name); offsets as in C_vt629C5C.
+// WIP (39 bytes, all in the member-init prologue): the original hoists
+// `or ecx,-1; lea edx,[ebx+0xF30]` right after the +0xD08 store (ours after
+// +0xD30 / +0xD34), and schedules the inline strcpy setup (`mov edi,0x659C64;
+// xor eax,eax`) after the node's +0x118 store (ours before its +0x00 store).
+// Tried: node ctor statement orders (15), SetName helper, structs with inline
+// ctors over +0xD08/+0xD30/+0xEA0/+0xEAC/+0xD30..+0xF2C (only +0xF20 helped).
+#ifndef MATCHED_NATIVE
+#include <string.h>
+extern float g_6611fc;
+void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern char g_659c64[];
+class B_571B70 {                     // AI module base: ctor 0x4119E0, dtor 0x411A30
+public:
+    B_571B70(int a4, int player);
+    ~B_571B70();
+    virtual void v00();
+    char pad_04[0xf0 - 4];
+};
+struct L_571B70 : T629C5CList {      // id list, dtor 0x40B4C0
+    L_571B70() { data = 0; count = 0; limit = 0; cap = 0; }
+    ~L_571B70();
+};
+class G_571B70 {                     // unit group (C_vt629C38): ctor 0x56F9C0, dtor 0x56FAF0
+public:
+    G_571B70();
+    ~G_571B70();
+    void Load_56FB00(int fd);
+    char pad_00[0x38];
+    G_571B70* next_38;
+    G_571B70* prev_3c;
+    char pad_40[0x258 - 0x40];
+};
+struct V3_571B70 {
+    float x, z, y;
+    V3_571B70() { x = 0; z = 0; y = 0; }
+};
+struct N_571B70 {                    // 0x124-byte +0xF30 list node
+    int f0, f4, f8, fc, f10, f14;
+    char name_18[0x100];
+    int f118;
+    N_571B70* next_11c;
+    N_571B70* prev_120;
+    N_571B70()
+    {
+        f0 = 0;
+        f4 = -1;
+        f8 = 0;
+        fc = 0;
+        f10 = 0;
+        f14 = -1;
+        f118 = 0;
+        next_11c = this;
+        prev_120 = this;
+        strcpy(name_18, g_659c64);
+        f118 = 0;
+    }
+};
+class T_571B70 : public B_571B70 {
+public:
+    T_571B70(int player, int fd);
+    G_571B70* NewGroup_57FC20(int numbered);
+    int f0f0;                   // +F0
+    int f0f4;                   // +F4
+    L_571B70 list_f8;           // +F8
+    L_571B70 list_108;          // +108
+    L_571B70 list_118;          // +118
+    L_571B70 list_128;          // +128
+    L_571B70 list_138;          // +138
+    L_571B70 list_148;          // +148
+    L_571B70 list_158;          // +158
+    L_571B70 list_168;          // +168
+    L_571B70 list_178;          // +178
+    L_571B70 list_188;          // +188
+    L_571B70 list_198;          // +198
+    int sn_1a8[0xef];           // +1A8
+    T629C5CRec recs_564[50];    // +564
+    int recCount_a14;           // +A14
+    int fa18;                   // +A18
+    G_571B70 groups_a1c;        // +A1C
+    int next_group_id_c74;      // +C74
+    int group_count_c78;        // +C78
+    int fc7c;                   // +C7C
+    int fc80;                   // +C80
+    int fc84, fc88, fc8c, fc90, fc94; // +C84
+    L_571B70 list_c98;          // +C98
+    L_571B70 list_ca8;          // +CA8
+    L_571B70 list_cb8;          // +CB8
+    L_571B70 list_cc8;          // +CC8
+    int fcd8[4];                // +CD8
+    int fce8[4];                // +CE8
+    int fcf8[4];                // +CF8
+    int fd08;                   // +D08
+    int step_d0c;               // +D0C
+    int fd10[4];                // +D10
+    int fd20[4];                // +D20
+    int fd30;                   // +D30
+    int fd34;                   // +D34
+    int fd38[0x5a];             // +D38 (+E44 cleared again)
+    int fea0, fea4, fea8;       // +EA0
+    int feac, feb0, feb4, feb8, febc, fec0, fec4, fec8, fecc; // +EAC
+    int fed0[11];               // +ED0 (+EF8 cleared again)
+    int fefc[9];                // +EFC
+    struct Q_571B70 { int a, b, c, d; Q_571B70() { a = -1; b = -1; c = 0; d = 0; } } ff20; // +F20
+    N_571B70 nodes_f30;         // +F30
+    L_571B70 list_1054;         // +1054
+    L_571B70 list_1064;         // +1064
+    int f1074;                  // +1074
+    V3_571B70 pos_1078;         // +1078
+    int f1084, f1088, f108c;    // +1084
+    int f1090, f1094;           // +1090
+    int f1098, f109c;           // +1098
+};
+#endif
+WIP_FUNC(0x571B70)
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(memset)
+T_571B70::T_571B70(int player, int fd)
+    : B_571B70(0, player), f0f0(0), f0f4(0), fc80(0), fd08(0), step_d0c(0), fd30(0), fd34(0),
+      fea0(-1), fea4(-1), fea8(-1), feac(0), feb0(0), feb4(0), feb8(0), febc(0), fec0(0),
+      fec4(0), fec8(0), fecc(0), f1074(0),
+      f1098(0), f109c(0)
+{
+    int n;
+    int i;
+    int v;
+    int j;
+    groups_a1c.next_38 = &groups_a1c;
+    groups_a1c.prev_3c = &groups_a1c;
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_f8.AddUnique(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_108.AddUnique(v);
+    }
+    sub_4BE980(fd, (char*)&recCount_a14, 4);
+    sub_4BE980(fd, (char*)&fa18, 4);
+    if (g_6611fc >= 7.19f) {
+        sub_4BE980(fd, (char*)recs_564, 0x4b0);
+    } else if (g_6611fc >= 7.17f) {
+        for (i = 0; i < 50; i++) {
+            int t[5];
+            sub_4BE980(fd, (char*)t, 0x14);
+            recs_564[i].id = t[0];
+            recs_564[i].f4 = t[1];
+            recs_564[i].f8 = t[2];
+            recs_564[i].fc = t[3];
+            recs_564[i].f10 = t[4];
+            recs_564[i].time_14 = 0;
+        }
+    } else {
+        for (i = 0; i < 50; i++) {
+            int t[5];
+            sub_4BE980(fd, (char*)t, 0x10);
+            recs_564[i].id = t[0];
+            recs_564[i].f4 = t[1];
+            recs_564[i].f8 = t[2];
+            recs_564[i].fc = t[3];
+            recs_564[i].f10 = -1;
+            recs_564[i].time_14 = 0;
+        }
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_118.AddUnique(v);
+    }
+    if (g_6611fc >= 2.3f) {
+        sub_4BE980(fd, (char*)&n, 4);
+        for (i = 0; i < n; i++) {
+            sub_4BE980(fd, (char*)&v, 4);
+            list_128.AddUnique(v);
+        }
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_138.AddUniqueR(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_148.AddUnique(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_158.AddUniqueR(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_168.AddUnique(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_178.AddUniqueR(v);
+    }
+    if (g_6611fc >= 1.4f) {
+        sub_4BE980(fd, (char*)&n, 4);
+        for (i = 0; i < n; i++) {
+            sub_4BE980(fd, (char*)&v, 4);
+            list_188.AddUnique(v);
+        }
+    }
+    if (g_6611fc >= 10.96f) {
+        sub_4BE980(fd, (char*)&n, 4);
+        for (i = 0; i < n; i++) {
+            sub_4BE980(fd, (char*)&v, 4);
+            list_198.AddUniqueR(v);
+        }
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (j = 0; j < n; j++)
+        sub_4BE980(fd, (char*)&sn_1a8[j], 4);
+    for (j = n; j < 0xef; j++)
+        sn_1a8[j] = -1;
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_c98.AddUniqueR(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_ca8.AddUnique(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_cb8.AddUniqueR(v);
+    }
+    sub_4BE980(fd, (char*)&n, 4);
+    for (i = 0; i < n; i++) {
+        sub_4BE980(fd, (char*)&v, 4);
+        list_cc8.AddUnique(v);
+    }
+    for (i = 0; i < 4; i++)
+        sub_4BE980(fd, (char*)&fce8[i], 4);
+    for (i = 0; i < 4; i++)
+        sub_4BE980(fd, (char*)&fcf8[i], 4);
+    for (i = 0; i < 4; i++)
+        sub_4BE980(fd, (char*)&fcd8[i], 4);
+    if (g_6611fc < 11.02f) {
+        for (i = 0; i < 4; i++)
+            sub_4BE980(fd, (char*)&v, 4);
+    }
+    for (i = 0; i < 4; i++)
+        sub_4BE980(fd, (char*)&fd10[i], 4);
+    for (i = 0; i < 4; i++)
+        sub_4BE980(fd, (char*)&fd20[i], 4);
+    if (g_6611fc < 11.02f) {
+        for (i = 0; i < 4; i++)
+            sub_4BE980(fd, (char*)&v, 4);
+    }
+    sub_4BE980(fd, (char*)&next_group_id_c74, 4);
+    sub_4BE980(fd, (char*)&group_count_c78, 4);
+    for (i = 0; i < group_count_c78; i++) {
+        G_571B70* g = NewGroup_57FC20(0);
+        if (g)
+            g->Load_56FB00(fd);
+    }
+    sub_4BE980(fd, (char*)&fc7c, 4);
+    if (g_6611fc >= 2.4f)
+        sub_4BE980(fd, (char*)&fc80, 4);
+    sub_4BE980(fd, (char*)&fc84, 4);
+    sub_4BE980(fd, (char*)&fc88, 4);
+    sub_4BE980(fd, (char*)&fc8c, 4);
+    sub_4BE980(fd, (char*)&fc90, 4);
+    sub_4BE980(fd, (char*)&fc94, 4);
+    if (g_6611fc >= 2.2f)
+        sub_4BE980(fd, (char*)&fd08, 4);
+    sub_4BE980(fd, (char*)&step_d0c, 4);
+    if (g_6611fc >= 6.1f) {
+        sub_4BE980(fd, (char*)&fd30, 4);
+        sub_4BE980(fd, (char*)&fd34, 4);
+    }
+    if (g_6611fc >= 6.2f && g_6611fc < 10.93f) {
+        char buf[0x158];
+        sub_4BE980(fd, buf, 0x158);
+    }
+    memset(fd38, 0, 0x168);
+    fd38[0x43] = 0;
+    if (g_6611fc >= 6.3f)
+        sub_4BE980(fd, (char*)&fea0, 4);
+    if (g_6611fc >= 6.4f) {
+        sub_4BE980(fd, (char*)&fea4, 4);
+        sub_4BE980(fd, (char*)&fea8, 4);
+    }
+    if (g_6611fc >= 6.9f) {
+        sub_4BE980(fd, (char*)&feac, 4);
+        sub_4BE980(fd, (char*)&feb0, 4);
+    }
+    if (g_6611fc >= 6.95f) {
+        sub_4BE980(fd, (char*)&feb4, 4);
+        sub_4BE980(fd, (char*)&feb8, 4);
+        sub_4BE980(fd, (char*)&febc, 4);
+    }
+    if (g_6611fc >= 7.18f)
+        sub_4BE980(fd, (char*)&fec0, 4);
+    if (g_6611fc >= 6.96f)
+        sub_4BE980(fd, (char*)&fec8, 4);
+    if (g_6611fc >= 6.98f)
+        sub_4BE980(fd, (char*)&fec4, 4);
+    if (g_6611fc >= 6.993f)
+        sub_4BE980(fd, (char*)&fecc, 4);
+    if (g_6611fc >= 7.04f) {
+        sub_4BE980(fd, (char*)fed0, 0x2c);
+    } else {
+        memset(fed0, 0, 0x2c);
+    }
+    fed0[10] = 0;
+    if (g_6611fc >= 7.15f) {
+        sub_4BE980(fd, (char*)fefc, 0x24);
+    } else {
+        for (i = 0; i < 9; i++)
+            fefc[i] = 0;
+    }
+    list_1054.count = 0;
+    list_1064.count = 0;
+    if (g_6611fc >= 10.97f)
+        sub_4BE980(fd, (char*)&f1074, 4);
+    else
+        f1074 = 0;
+    if (g_6611fc >= 10.99f) {
+        sub_4BE980(fd, (char*)&pos_1078, 0xc);
+    } else {
+        pos_1078.x = 0;
+        pos_1078.z = 0;
+        pos_1078.y = 0;
+    }
+    if (g_6611fc > 11.11f) {
+        sub_4BE980(fd, (char*)&f1084, 4);
+        sub_4BE980(fd, (char*)&f1088, 4);
+        sub_4BE980(fd, (char*)&f108c, 4);
+    } else {
+        f1084 = 0;
+        f1088 = 0;
+        f108c = 0;
+    }
+    if (g_6611fc > 11.12f)
+        sub_4BE980(fd, (char*)&f1090, 4);
+    else
+        f1090 = 0;
+    if (g_6611fc > 11.14f)
+        sub_4BE980(fd, (char*)&f1094, 4);
+    else
+        f1094 = 0;
+}
+#pragma function(memset)
+#endif
+
 // 0x573680 — name of the current update step (+0xD0C).
 MATCH_FUNC(0x573680)
 const char* C_vt629C5C::StepName_573680()
@@ -307,6 +668,163 @@ public:
     int f1088;
     int f108c;
 };
+
+// 0x573F60 — save the module state to fd (mirror of the 0x571B70 load ctor).
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+MATCH_FUNC(0x573F60)
+int C_vt629C5C::Save_573F60(int fd)
+{
+    int v;
+    int i;
+    T629C5CGroup* g;
+    v = list_f8.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_f8.count; i++) {
+        v = list_f8.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_108.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_108.count; i++) {
+        v = list_108.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    sub_4BEBD0(fd, &recCount_a14, 4);
+    sub_4BEBD0(fd, &fa18, 4);
+    sub_4BEBD0(fd, recs_564, 0x4b0);
+    v = list_118.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_118.count; i++) {
+        v = list_118.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_128.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_128.count; i++) {
+        v = list_128.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_138.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_138.count; i++) {
+        v = list_138.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_148.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_148.count; i++) {
+        v = list_148.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_158.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_158.count; i++) {
+        v = list_158.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_168.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_168.count; i++) {
+        v = list_168.At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_178.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_178.count; i++) {
+        v = list_178.AtG(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_188.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_188.count; i++) {
+        v = list_188.AtG(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_198.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_198.count; i++) {
+        v = list_198.AtG(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = 0xef;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < v; i++)
+        sub_4BEBD0(fd, &Sn(i), 4);
+    v = list_c98.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_c98.count; i++) {
+        v = list_c98.AtG(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_ca8.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_ca8.count; i++) {
+        v = list_ca8.AtG(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_cb8.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_cb8.count; i++) {
+        v = list_cb8.AtG(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = list_cc8.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < list_cc8.count; i++) {
+        v = list_cc8.AtG(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    for (i = 0; i < 4; i++)
+        sub_4BEBD0(fd, &fce8[i], 4);
+    for (i = 0; i < 4; i++)
+        sub_4BEBD0(fd, &fce8[4 + i], 4);
+    for (i = 0; i < 4; i++)
+        sub_4BEBD0(fd, &fcd8[i], 4);
+    for (i = 0; i < 4; i++)
+        sub_4BEBD0(fd, &fd10[i], 4);
+    for (i = 0; i < 4; i++)
+        sub_4BEBD0(fd, &fd20[i], 4);
+    sub_4BEBD0(fd, &next_group_id_c74, 4);
+    sub_4BEBD0(fd, &group_count_c78, 4);
+    for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        g->Save_56FF90(fd);
+    }
+    sub_4BEBD0(fd, &fc7c, 4);
+    sub_4BEBD0(fd, &fc80, 4);
+    sub_4BEBD0(fd, &fc84, 4);
+    sub_4BEBD0(fd, &fc88, 4);
+    sub_4BEBD0(fd, &time_c8c, 4);
+    sub_4BEBD0(fd, &fc90, 4);
+    sub_4BEBD0(fd, &fc94, 4);
+    sub_4BEBD0(fd, &fd08, 4);
+    sub_4BEBD0(fd, &step_d0c, 4);
+    sub_4BEBD0(fd, &fd30, 4);
+    sub_4BEBD0(fd, &fd34, 4);
+    sub_4BEBD0(fd, &fea0, 4);
+    sub_4BEBD0(fd, &fea4, 4);
+    sub_4BEBD0(fd, &fea8, 4);
+    sub_4BEBD0(fd, &feac, 4);
+    sub_4BEBD0(fd, &feb0, 4);
+    sub_4BEBD0(fd, &feb4, 4);
+    sub_4BEBD0(fd, &feb8, 4);
+    sub_4BEBD0(fd, &febc, 4);
+    sub_4BEBD0(fd, &fec0, 4);
+    sub_4BEBD0(fd, &fec8, 4);
+    sub_4BEBD0(fd, &time_ec4, 4);
+    sub_4BEBD0(fd, &fecc, 4);
+    sub_4BEBD0(fd, fed0, 0x2c);
+    sub_4BEBD0(fd, fefc, 0x24);
+    sub_4BEBD0(fd, &f1074, 4);
+    sub_4BEBD0(fd, &x_1078, 0xc);
+    sub_4BEBD0(fd, &phase_1084, 4);
+    sub_4BEBD0(fd, &idx_1088, 4);
+    sub_4BEBD0(fd, &retargeted_108c, 4);
+    sub_4BEBD0(fd, &time_1090, 4);
+    sub_4BEBD0(fd, &time_1094, 4);
+    return 1;
+}
 
 // The case-6 tests are written `0 < f13c || 0 < f11c` (compare operand order
 // moves the later SIB [ecx+edx] at +0x2F8; Scripts/permute.py).
@@ -1878,6 +2396,248 @@ void C_vt629C5C::SetSn_579660(int i, int v)
         }
     }
 }
+
+// 0x579AF0 — notification handler: site flags (0x6C..0x6E, 0x72/0x73), dropsite
+// recheck (0x68), retarget a building's attacker (0x88) and the big "unit id was
+// attacked by other" case 0x201: remember the victim, update diplomacy toward
+// the attacker's player, send the nearest defence group or, failing that, every
+// candidate in +0xCB8 that can reach the attacker (time-boxed by world +0x24).
+// Notes: the accessors are macros (inline helpers exhaust VC6's inline budget here
+// and the list AddUnique/Grow stop inlining); case 0x88 written before 0x201 in
+// source (body order puts it after) fixes its register rotation.
+#ifndef MATCHED_NATIVE
+// local view kept: unit-AI (+0x6C) vtable slots +0x4C/+0xC0 are not modelled in a header.
+class T579AF0Act {
+public:
+#define S579AF0(n) virtual void s##n();
+    S579AF0(00) S579AF0(01) S579AF0(02) S579AF0(03) S579AF0(04) S579AF0(05) S579AF0(06)
+    S579AF0(07) S579AF0(08) S579AF0(09) S579AF0(0a) S579AF0(0b) S579AF0(0c) S579AF0(0d)
+    S579AF0(0e) S579AF0(0f) S579AF0(10) S579AF0(11) S579AF0(12)
+    virtual int Can_4C(C_vt61CE24* t);                                   // +0x4C
+    S579AF0(14) S579AF0(15) S579AF0(16) S579AF0(17) S579AF0(18) S579AF0(19) S579AF0(1a)
+    S579AF0(1b) S579AF0(1c) S579AF0(1d) S579AF0(1e) S579AF0(1f) S579AF0(20) S579AF0(21)
+    S579AF0(22) S579AF0(23) S579AF0(24) S579AF0(25) S579AF0(26) S579AF0(27) S579AF0(28)
+    S579AF0(29) S579AF0(2a) S579AF0(2b) S579AF0(2c) S579AF0(2d) S579AF0(2e) S579AF0(2f)
+#undef S579AF0
+    virtual int M_C0(int id, int a);                                     // +0xC0
+};
+#define Own579AF0(o) ((C_vt629C5C_World*)(o)->field_0C)
+#define Type579AF0(o) ((T629C5CType*)(o)->field_08)
+#define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
+#endif
+MATCH_FUNC(0x579AF0)
+void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int a6)
+{
+#ifndef MATCHED_NATIVE
+    C_vt61CE24* o = player_f4->retask_5278->objects_8c->GetObject_5EA420(id);
+    if (kind != 0x72 && kind != 0x73 && kind != 0x6d && kind != 0x6e && kind != 0x6c
+        && kind != 0x88 && kind != 0x68 && !o)
+        return;
+    unsigned int t0 = timeGetTime();
+    switch (kind) {
+    case 0x6d:
+        player_f4->sites_1658.Set_567790(id, 1);
+        return;
+    case 0x6e:
+        player_f4->sites_1658.Set_567790(id, 0);
+        return;
+    case 0x6c:
+        player_f4->sites_1658.M_55FF90(W577A90()->GetObject_5EA420(other), 0);
+        return;
+    case 0x68:
+        M_583DD0(other);
+        return;
+    case 0x72:
+        player_f4->sites_1658.Set_567770(id, 1);
+        return;
+    case 0x88: {
+        C_vt61CE24* b = player_f4->info_f0->clock_8c->GetObject_5EA420(other);
+        if (b && Own579AF0(b)->id_9c == player_f4->info_f0->id_9c && Act579AF0(b)) {
+            C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(Act579AF0(b)->Get_412C00());
+            if (t)
+                player_f4->info_f0->clock_8c->cmd_68->M_58E080(t);
+        }
+        return;
+    }
+    case 0x201: {
+        C_vt61CE24* att = player_f4->retask_5278->objects_8c->GetObject_5EA420(other);
+        C_vt61CE24* victim = player_f4->retask_5278->objects_8c->GetObject_5EA420(id);
+        if (!att)
+            return;
+        if (Own579AF0(att)->id_9c == player_f4->info_f0->id_9c)
+            return;
+        if (Type579AF0(att)->class_4 == 0x3c)
+            return;
+        if (!victim)
+            return;
+        int vid = victim->field_04;
+        if (list_1064.Contains(vid))
+            return;
+        list_1064.AddUnique(vid);
+        list_1054.AddUnique(victim->field_04);
+        T629C5CGroup* g = FindGroup_5800B0(victim->field_04);
+        if (Sn(231) && g && (g->type_48 == 0x64 || g->type_48 == 0x66) && g->sub_f8 == 2)
+            return;
+        if (g && (g->type_48 == 0x65 || g->type_48 == 0x67))
+            return;
+        if (Own579AF0(att)->id_9c) {
+            if ((list_f8.Contains(id) && !list_108.Contains(id))
+                || (Act579AF0(victim) && Act579AF0(victim)->Id_412BD0() != 0x2c1)) {
+                if (player_f4->info_f0->clock_8c->Difficulty_5EA3A0() == 3)
+                    Sn(104) -= 2;
+                else if (player_f4->info_f0->clock_8c->Difficulty_5EA3A0() == 4)
+                    Sn(104)--;
+                else
+                    ((C_vt629C5C*)((char*)(C_vt629C5C_Owner*)player_f4 + 0x40e4))->M_580680(3);
+            }
+        }
+        fefc[Own579AF0(att)->id_9c]++;
+        if (!Own579AF0(att)->M_48F970() && Own579AF0(att)->id_9c) {
+            if (player_f4->info_f0->Rel_1c(Own579AF0(att)->id_9c) == 1
+                && fefc[Own579AF0(att)->id_9c] >= Sn(221) && Sn(215) == 1) {
+                player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 1);
+                player_f4->diplo_1348.Set_40CE70(Own579AF0(att)->id_9c, 0, 0x64);
+                player_f4->diplo_1348.Nop_408050(Own579AF0(att)->id_9c, 3);
+                player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 0);
+            } else {
+                player_f4->diplo_1348.M_40CD50(Own579AF0(att)->id_9c, 2, Sn(178));
+                player_f4->diplo_1348.M_40CD50(Own579AF0(att)->id_9c, 0, Sn(178));
+            }
+        } else if (player_f4->info_f0->Rel_1c(Own579AF0(att)->id_9c) == 1
+                   && player_f4->info_f0->clock_8c->players_4c[Own579AF0(att)->id_9c]->Rel_18(
+                          player_f4->info_f0->id_9c) == 1) {
+            player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 1);
+            player_f4->diplo_1348.Set_40CE70(Own579AF0(att)->id_9c, 0, 0x64);
+            player_f4->diplo_1348.Nop_408050(Own579AF0(att)->id_9c, 3);
+            player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 0);
+        }
+        if (Own579AF0(att)->id_9c) {
+            C_vt629C5C_Owner* pl = player_f4;
+            pl->sites_1658.AddTile_565470(0, (int)victim->field_38, (int)victim->field_3C,
+                                          (unsigned char)Own579AF0(att)->id_9c,
+                                          (unsigned char)pl->info_f0->id_9c, 0, 0,
+                                          pl->info_f0->clock_8c->time_10, -1);
+        }
+        if (Type579AF0(victim)->id_16 == 4) {
+            M_5815E0(victim->field_04, att->field_04);
+            if (Type579AF0(att)->f10 == 0x30)
+                return;
+        }
+        if (Type579AF0(victim)->id_16 == 0x15) {
+            Order_57BE80(victim->field_04, 0x64);
+            player_f4->sites_1658.M_5677B0(victim->field_04, att->field_04);
+        }
+        int pt[2];
+        pt[0] = (int)att->field_38;
+        pt[1] = (int)att->field_3C;
+        T629C5CGroup* d;
+        if (player_f4->sites_1658.IsType_560620(att) == 1) {
+            d = Nearest_57FF60(0x66, Sn(20), pt);
+        } else {
+            d = Nearest_57FF60(0x64, Sn(20), pt);
+            if (!d)
+                d = Nearest_57FF60(0x66, Sn(20), pt);
+        }
+        if (d) {
+            C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(d->NthUnit_570AA0(0));
+            if (u) {
+                T57C830Pt p;
+                p.x = (int)att->field_38;
+                p.y = (int)att->field_3C;
+                p.z = (int)att->field_40;
+                if (((T57C830Path*)u)->Path_1C0(p, u->F_474800(), att->field_04, 0, -1, -1, 0) == 1) {
+                    d->f_fc = other;
+                    d->f100 = Type579AF0(att)->f10;
+                    SetGroupTile(d, att->field_38, att->field_3C, att->field_40);
+                    d->sub_f8 = 2;
+                    d->Task_570BF0(this, player_f4, 2, 0);
+                    return;
+                }
+            }
+        }
+        C_vt629C5C_Obj* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+        float dist = 3.402823466e+38f;
+        if (tc)
+            dist = tc->Dist_52B460(victim);
+        int close;
+        if (dist < f2d0 + 4)
+            close = f1074 = 1;
+        else
+            close = 0;
+        int cnt;
+        if (f1074) {
+            if (!close)
+                return;
+            goto all;
+        }
+        if (close || Type579AF0(victim)->id_16 == 0x1b || Type579AF0(victim)->id_16 == 0x27
+            || Type579AF0(victim)->id_16 == 3)
+            goto all;
+        {
+            int n;
+            if (player_f4->sites_1658.IsType_560620(att) == 1)
+                n = Collect_57ABE0(Sn(20), -1, 1);
+            else {
+                n = Collect_57ABE0(Sn(20), -1, 1);
+                n += Collect_57A910(Sn(20), -1, 0, 1);
+            }
+            cnt = Sn(19) * n / 100;
+        }
+        goto send;
+    all:
+        {
+            int a = Collect_57ABE0(0x64, -1, 1);
+            int b = Collect_57A910(0x64, -1, 0, 1);
+            cnt = a + b;
+        }
+        Garrison_5836B0(victim, att);
+        if (tc)
+            M_580BF0(Own579AF0(att)->id_9c, (int)tc->x_38, (int)tc->y_3c);
+        else
+            M_580BF0(Own579AF0(att)->id_9c, (int)victim->field_38, (int)victim->field_3C);
+    send:
+        int sent = 0;
+        for (int k = 0; k < list_cb8.count; k++) {
+            if (sent >= cnt)
+                return;
+            if (k > 1 && timeGetTime() - t0
+                > (unsigned int)(player_f4->retask_5278->objects_8c->f24 * 10.0f))
+                return;
+            C_vt61CE24* u = player_f4->retask_5278->objects_8c->GetObject_5EA420(list_cb8.AtG(k));
+            if (!u || !Act579AF0(u))
+                continue;
+            if (!((T579AF0Act*)Act579AF0(u))->Can_4C(att))
+                continue;
+            C_vt61CE24* tgt = player_f4->info_f0->clock_8c->GetObject_5EA420(Act579AF0(u)->Get_412C00());
+            if (Act579AF0(u)->Id_5BF820() == 0x258 && Act579AF0(u)->M_5BFA50() >= 0x64 && tgt
+                && Type579AF0(tgt)->id_16 != 0x1b)
+                continue;
+            if (Act579AF0(u)->Id_412BD0() != -1
+                && (Act579AF0(u)->Id_412BD0() != 0x2bc || Act579AF0(u)->M_5BFA50() >= 0x64))
+                continue;
+            if ((int)victim->Dist_52B460(u) > Sn(20) && !close)
+                continue;
+            if (Type579AF0(u)->id_16 == 0x12
+                && (!Act579AF0(u) || !((T579AF0Act*)Act579AF0(u))->M_C0(att->field_04, 0)))
+                continue;
+            if (sub_4A7CC0(u, att, u->CopyE4_407CB0(), att->CopyE4_407CB0(), u->F_474800(), 0, -1,
+                           -1, 0, 0, 0)) {
+                Order_57D850(u->field_04, att->field_38, att->field_3C, att->field_04,
+                             Own579AF0(att)->id_9c, 0, 0, -1, 0, 0x64);
+                sent++;
+            }
+        }
+        return;
+    }
+    case 0x73:
+        player_f4->sites_1658.Set_567770(id, 0);
+        return;
+    }
+#endif
+}
+#undef Own579AF0
+#undef Type579AF0
+#undef Act579AF0
 
 // 0x57A910 — collect the +0x118 candidates (live, not in +0xCC8) whose
 // action value (0x5BFA50) is below / above / equal to v (by the sign of cmp)

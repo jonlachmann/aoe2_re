@@ -14,6 +14,354 @@ struct T44B330Player {
     T44B330Civ* civ_158;          // +0x158
 };
 
+#include "ui/C_vt6225E0.hpp"
+#include "game/C_global_66451C.hpp"
+#ifndef MATCHED_NATIVE
+// 0x449290 — constructor ("Diplomacy Dialog", dialog "dlg_dip"/0xC35E): clear
+// the child tables, load "tradicon.shp" / "dlg_plbn.shp", build the labels,
+// one row per other player (name, civ, stance text, the ally / neutral /
+// enemy radio buttons and the four tribute buttons), the tribute amount
+// texts, the ok / cancel / clear buttons and the tab ring.
+// local view kept: the player objects' slot +0x1C, +0x155 civ and tech tree.
+class T449290Tree {
+public:
+    short M_5903AB(int id);
+};
+class T449290Obj78 {
+public:
+    int M_49A920(int a1, float a2, float a3, int a4, int a5, int a6);
+};
+class T449290Player {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual int IsAlly_1C(int player);        // +0x1C
+#define V449290F(n) virtual void f##n##0(); virtual void f##n##1(); virtual void f##n##2(); \
+    virtual void f##n##3(); virtual void f##n##4();
+    V449290F(0) V449290F(1) V449290F(2) V449290F(3) V449290F(4) V449290F(5) V449290F(6) V449290F(7)
+    V449290F(8) V449290F(9) V449290F(a) V449290F(b) V449290F(c) V449290F(d) V449290F(e)
+#undef V449290F
+    virtual void Tribute_14C(int player, int attr, float amount, float fee);   // +0x14C (0x44A440)
+    char pad_04[0x78 - 4];
+    T449290Obj78* obj_78;         // +0x78
+    char pad_7c[0x98 - 0x7c];
+    char* name_98;                // +0x98
+    int id_9c;                    // +0x9C
+    char pad_a0[0xa2 - 0xa0];
+    unsigned char type_a2;        // +0xA2
+    char pad_a3[0xa8 - 0xa3];
+    float* attrs_a8;              // +0xA8
+    char pad_ac[0x155 - 0xac];
+    unsigned char civ_155;        // +0x155
+    char pad_156[0x102c - 0x156];
+    T449290Tree* tree_102c;       // +0x102C
+    char M_4AD440(int player);    // stance towards a player
+    unsigned char M_4AD430();
+};
+class B449290_4B0F30 {
+public:
+    B449290_4B0F30(char* name);   // 0x4B0F30
+    ~B449290_4B0F30();            // 0x4B11A0
+    char pad_00[0x800];
+};
+class C_vt61F084_449290 : public B449290_4B0F30 {
+public:
+    C_vt61F084_449290(C_vt621F6C* parent);
+};
+extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
+typedef int (__cdecl* TSprintf449290)(char* buf, const char* fmt, long v);
+typedef int (__cdecl* TSprintf449290s)(char* buf, char* fmt, long v);
+extern "C" long __cdecl sub_5FCA14();
+static inline int Human449290(int i)
+{
+    int any = 0;
+    for (int j = 1; j <= g_6645c4->Get9B3_4219F0(); j++) {
+        if (g_6645c4->Get_422210(j) == i) {
+            int r = g_664520->M_42D580(j);
+            if (r == 2 || r == 4)
+                any = r;
+        }
+    }
+    if (any == 2 || any == 4)
+        return 1;
+    return 0;
+}
+WIP_FUNC(0x449290) // 3968 vs 4001 B, ~450 diff lines, all in the per-player loop (prologue, labels and tail match): the orig keeps w spilled ([esp+0x20]) with ebp = &stance[k+2] and two spilled -esi constants (frame has 2 more dwords: tab[35] read off the frame), re-indexes stance[k+n] from a saved 12*(i-1) after 0x4AD440 (three separate 0x4AF870 calls); ours enregisters w in ebp and keeps &stance[k+n] live (one merged call). Tried 0-based loop, (i-1)*3 indices, block-scoped w, permute.py
+C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
+    : B449290_4B0F30("Diplomacy Dialog")
+{
+    C_vt61F084* s = (C_vt61F084*)this;
+    int i;
+    int n;
+    int color;
+    int any;
+    int flag;
+    int y;
+    int row;
+    int k;
+    int j;
+    char st;
+    C_pnl_btn* b;
+    C_vt62D238* w;
+    char buf[100];
+    C_vt621F6C* tab[35];
+
+    *(int*)this = 0x61f084;
+    for (i = 0; i < 11; i++)
+        s->text_800[i] = 0;
+    n = 0;
+    for (i = 0; i < 8; i++) {
+        s->name_82c[i] = 0;
+        s->text_84c[i] = 0;
+        s->civ_86c[i] = 0;
+        s->stance_88c[i] = 0;
+        s->buttons_8b0[i] = 0;
+        s->buttons_8f0[i] = 0;
+        s->buttons_8d0[i] = 0;
+        s->buttons_910[i] = 0;
+        s->arr_9cc[i] = 0;
+        s->arr_9ec[i] = 0;
+        s->arr_a0c[i] = 0;
+        s->arr_a2c[i] = 0;
+    }
+    for (i = 0; i < 0x18; i++)
+        s->stance_930[i] = 0;
+    s->btn_990 = 0;
+    s->btn_994 = 0;
+    s->btn_99c = 0;
+    s->btn_998 = 0;
+    s->btn_9a0 = 0;
+    s->text_8ac = 0;
+    s->shape_9a4 = 0;
+    s->shape_9a8 = 0;
+    s->text_9c4 = 0;
+    s->text_9c8 = 0;
+    s->text_9c0 = 0;
+    s->text_9bc = 0;
+    s->time_9b0 = 0;
+    s->time_9b8 = 0;
+    s->time_9ac = 0;
+    s->time_9b4 = 0;
+    s->field_a50 = 0;
+    if (!((C_vt6225E0*)s)->Setup_4B0FA0((TField20Obj*)parent->M_460650(), parent, 0x31f, 0x211,
+                                         "dlg_dip", 0xc35e, 1))
+        return;
+    s->M_4A0890(parent->M_5C07A0() / 2 - 0x17a, parent->M_5C05A0() / 2 - 0xed, 0x31f, 0x211);
+    if (!(s->shape_9a4 = new T51E7F0Entry("tradicon.shp", 0xc62c)))
+        return;
+    if (!(s->shape_9a8 = (T44B330Shape*)new T51E7F0Entry("dlg_plbn.shp", 0xc63a)))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[0], 0x267b, 0x6e, 0x1f, 0x230, 0x1e, 1, 1, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_8ac, 0x2687, 0x228, 0x88, 0xaf, 0x3c, 0xb, 1, 1, 1))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[9], 0x2689, 0xf9, 0x60, 0x50, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[10], 0x2688, 0x14c, 0x60, 0xd2, 0x14, 0xb, 1, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[1], 0x2686, 0x25, 0x6f, 0x82, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[2], 0x267c, 0x95, 0x6f, 0x64, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[3], 0x268a, 0xf9, 0x6f, 0x50, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[4], 0x267d, 0x14c, 0x6f, 0x46, 0x14, 0xb, 1, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[5], 0x267e, 0x192, 0x6f, 0x46, 0x14, 0xb, 1, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[6], 0x267f, 0x1d8, 0x6f, 0x46, 0x14, 0xb, 1, 1, 0))
+        return;
+    ((TSprintf449290s)sub_5FCE14)(buf, s->GetString_4A2180(0x2680),
+                                  (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46] * 100.0f));
+    if (!s->Text_4A4830(s, &s->text_800[7], buf, 0x214, 0x88, 0xb4, 0x1e, 0xb, 0, 1, 0))
+        return;
+    if (!s->Text_4A4570(s, &s->text_800[8], 0x2681, 0x184, 0x182, 0x12c, 0x1e, 0xb, 0, 1, 0))
+        return;
+    s->selected_a4c = -1;
+    w = g_6645c4->field_41c;
+    row = 0;
+    k = 0;
+    y = 0x88;
+    for (i = 1; i - 1 < w->player_count_48 - 1; i++) {
+        if (i > 0) {
+            if (g_6645c4->field_1D8 == 5 || i == w->curr_player_94
+                || ((T449290Player*)w->players_4c[i])->type_a2 != 0)
+                flag = 1;
+            else
+                flag = 0;
+            if (i == w->curr_player_94)
+                s->selected_a4c = row;
+            if (((T449290Player*)w->players_4c[i])->type_a2 == 2)
+                goto c8;
+            if (!g_6645c4->Get9AA_4217C0())
+                goto c11;
+            any = 0;
+            for (j = 1; j <= g_6645c4->Get9B3_4219F0(); j++) {
+                if (g_6645c4->Get_422210(j) == i) {
+                    int r = g_664520->M_42D580(j);
+                    if (r == 2 || r == 4)
+                        any = r;
+                }
+            }
+            if (any == 2 || any == 4)
+                goto c11;
+        c8:
+            color = 8;
+            goto cd;
+        c11:
+            color = 0xb;
+        cd:
+            if (!s->Text_4A4830(s, &s->name_82c[i - 1], ((T449290Player*)w->players_4c[i])->name_98,
+                                0x25, y, 0x82, 0x1e, color, 0, 1, 0))
+                return;
+            g_6645c4->slot_010(0x69, ((T449290Player*)w->players_4c[i])->civ_155, 0, (int)buf, 100);
+            if (!s->Text_4A4830(s, &s->civ_86c[i - 1], buf, 0xa9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
+                return;
+            if (!s->Text_4A4570(s, &s->stance_88c[i - 1], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
+                return;
+            if (((T449290Player*)g_6645c4->M_41F840())->id_9c != i) {
+                st = ((T449290Player*)g_6645c4->field_41c->players_4c[i])->M_4AD440(((T449290Player*)g_6645c4->M_41F840())->id_9c);
+                if (i != w->curr_player_94 && st) {
+                    if (st == 1)
+                        s->stance_88c[i - 1]->SetTextId_F8(0x267e);
+                    else
+                        s->stance_88c[i - 1]->SetTextId_F8(0x267f);
+                } else
+                    s->stance_88c[i - 1]->SetTextId_F8(0x267d);
+            } else
+                s->stance_88c[i - 1]->slot_05(0);
+            if (i != w->curr_player_94) {
+                if (!s->Button_4A4270(s, &s->stance_930[k], 0x160, y, 0x1e, 0x1e, 0, 0))
+                    return;
+                s->stance_930[k]->SetHelp_4A21B0(0x768e, -1);
+                if (!s->Button_4A4270(s, &s->stance_930[k + 1], 0x1a6, y, 0x1e, 0x1e, 0, 0))
+                    return;
+                s->stance_930[k + 1]->SetHelp_4A21B0(0x768f, -1);
+                if (!s->Button_4A4270(s, &s->stance_930[k + 2], 0x1ec, y, 0x1e, 0x1e, 0, 0))
+                    return;
+                s->stance_930[k + 2]->SetHelp_4A21B0(0x7690, -1);
+                if (g_6645c4->GetCA_421D60()) {
+                    s->stance_930[k]->M_4AF980(1);
+                    s->stance_930[k + 1]->M_4AF980(1);
+                    s->stance_930[k + 2]->M_4AF980(1);
+                }
+                for (j = k; j < k + 3; j++) {
+                    s->stance_930[j]->M_4AF400(&s->stance_930[k], 3);
+                    if (g_6645c4->field_1D8 == 5)
+                        s->stance_930[j]->M_4AF980(1);
+                }
+                st = ((T449290Player*)g_6645c4->M_41F840())->M_4AD440(i);
+                if (i != w->curr_player_94 && st) {
+                    if (st == 1)
+                        s->stance_930[k + 1]->M_4AF870();
+                    else
+                        s->stance_930[k + 2]->M_4AF870();
+                } else
+                    s->stance_930[k]->M_4AF870();
+            }
+            if (!flag) {
+                if (!g_6645c4->GetCA_421D60()
+                    || ((T449290Player*)w->players_4c[w->curr_player_94])->IsAlly_1C(i)) {
+                    if (!s->Button_4A3D40(s, &s->buttons_8d0[i - 1], -1, 0, 0x21c, y, 0x28, 0x1e, 0xb, 0, 0))
+                        return;
+                    if (!s->Button_4A3D40(s, &s->buttons_8f0[i - 1], -1, 0, 0x24d, y, 0x28, 0x1e, 0xb, 0, 0))
+                        return;
+                    if (!s->Button_4A3D40(s, &s->buttons_8b0[i - 1], -1, 0, 0x27c, y, 0x28, 0x1e, 0xb, 0, 0))
+                        return;
+                    if (!s->Button_4A3D40(s, &s->buttons_910[i - 1], -1, 0, 0x2af, y, 0x28, 0x1e, 0xb, 0, 0))
+                        return;
+                    s->buttons_8d0[i - 1]->M_4AF4D0(0, s->shape_9a4, 0);
+                    s->buttons_8f0[i - 1]->M_4AF4D0(0, s->shape_9a4, 2);
+                    s->buttons_8b0[i - 1]->M_4AF4D0(0, s->shape_9a4, 3);
+                    s->buttons_910[i - 1]->M_4AF4D0(0, s->shape_9a4, 1);
+                    s->buttons_8d0[i - 1]->M_5AED50(10);
+                    s->buttons_8f0[i - 1]->M_5AED50(10);
+                    s->buttons_8b0[i - 1]->M_5AED50(10);
+                    s->buttons_910[i - 1]->M_5AED50(10);
+                    s->buttons_8d0[i - 1]->SetHelp_4A21B0(0x7691, -1);
+                    s->buttons_8f0[i - 1]->SetHelp_4A21B0(0x7692, -1);
+                    s->buttons_8b0[i - 1]->SetHelp_4A21B0(0x7693, -1);
+                    s->buttons_910[i - 1]->SetHelp_4A21B0(0x7694, -1);
+                }
+            }
+            row++;
+            y += 0x1e;
+        }
+        k += 3;
+    }
+    if (!s->Button_4A4010(s, &s->btn_990, 0x160, 0x17f, 0x1e, 0x1e, 0, 0))
+        return;
+    s->btn_990->SetState_F4(((T449290Player*)g_6645c4->M_41F840())->M_4AD430());
+    s->btn_990->SetHelp_4A21B0(0x7696, -1);
+    if (g_6645c4->field_1D8 == 5)
+        s->btn_990->M_4AF980(1);
+    if (g_6645c4->field_1D8 != 5) {
+        if (!s->Button_4A3D40(s, &s->btn_994, 0xfa1, 0, 0x2a, 0x1a7, 0xd9, 0x1e, 0, 0, 0))
+            return;
+        s->btn_994->SetHelp_4A21B0(0x7531, -1);
+        if (!s->Button_4A3D40(s, &s->btn_998, 0x2683, 0, 0x112, 0x1a7, 0xd9, 0x1e, 0, 0, 0))
+            return;
+        s->btn_998->SetHelp_4A21B0(0x7695, -1);
+    }
+    if (!s->Button_4A3D40(s, &s->btn_99c, 0xfa2, 0, 0x1fa, 0x1a7, 0xd9, 0x1e, 0, 0, 0))
+        return;
+    s->btn_99c->SetHelp_4A21B0(0x7532, -1);
+    b = s->btn_99c;
+    b->field_2a8 = 0x1b;
+    b->field_2ac = 0;
+    b->field_2b0 = 0;
+    b->field_2b4 = 0;
+    if (!s->Button_4A3D40(s, &s->btn_9a0, 0xfa9, 0, 0x2b4, 0x17f, 0x1e, 0x1e, 0, 0, 0))
+        return;
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[1] - s->time_9b0));
+    if (!s->Text_4A4830(s, &s->text_9c4, buf, 0x218, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
+        return;
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[0] - s->time_9ac));
+    if (!s->Text_4A4830(s, &s->text_9bc, buf, 0x249, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
+        return;
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[3] - s->time_9b4));
+    if (!s->Text_4A4830(s, &s->text_9c0, buf, 0x27a, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
+        return;
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[2] - s->time_9b8));
+    if (!s->Text_4A4830(s, &s->text_9c8, buf, 0x2ab, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
+        return;
+    if (((T449290Player*)g_6645c4->M_41F840())->obj_78->M_49A920(0x54, -1.0f, -1.0f, 1, 2, 0)) {
+        s->field_a50 = 1;
+        s->text_8ac->slot_05(0);
+        s->text_800[7]->slot_05(1);
+        s->text_9c4->slot_05(1);
+        s->text_9bc->slot_05(1);
+        s->text_9c0->slot_05(1);
+        s->text_9c8->slot_05(1);
+    } else {
+        s->field_a50 = 0;
+        s->text_8ac->slot_05(1);
+        s->text_800[7]->slot_05(0);
+        s->text_9c4->slot_05(0);
+        s->text_9bc->slot_05(0);
+        s->text_9c0->slot_05(0);
+        s->text_9c8->slot_05(0);
+    }
+    if (((T449290Player*)g_6645c4->M_41F840())->tree_102c->M_5903AB(0x1e) == 3)
+        s->text_800[7]->slot_05(0);
+    s->M_44B0F0();
+    s->M_44B180();
+    s->M_44B210();
+    s->M_44B2A0();
+    s->SetCurrChild_4A1DD0(s->btn_994);
+    if (s->btn_994) {
+        tab[0] = s->btn_994;
+        n = 1;
+    }
+    if (s->btn_998)
+        tab[n++] = s->btn_998;
+    if (s->btn_99c)
+        tab[n++] = s->btn_99c;
+    s->C_vt621F6C::slot54_4A1FF0(tab, n);
+    s->SetInt_4A38F0(0);
+}
+#endif
+
 extern void __cdecl sub_5F90B0(void* p);
 class Td44a260 {
 public:
@@ -105,6 +453,237 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
     delete p_8ac;
     delete shape_9a4;
     delete shape_9a8;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x44A440 — slot +0xC4 child notify (code 1 = pressed). Ok: send the cheat
+// toggle and every changed stance, then the queued tributes (amount and
+// fee), close the dialog. Cancel: close. Clear (+0x9A0): busy. Reset
+// (+0x998): zero the queues and the button labels. A tribute button adds
+// 100 (or what is left after the fee) to that player's queue.
+#include "sim/C_vt62AAE0.hpp"
+#include "ui/C_cluster_49F630.hpp"
+extern int g_6542c0;
+extern char g_662BE0[];
+WIP_FUNC(0x44A440) // 3232 vs 3235 B, structurally complete: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled); and the four Tribute_14C calls pass the fee via fld/fstp [esp] in the orig (ours mov). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
+int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
+{
+    char buf[256];
+    int i;
+    int p;
+    int k;
+    char st;
+    float fee;
+    float rate;
+    double q;
+    C_vt62AAE0* sim;
+
+    if (who && code == 1) {
+        if (who == btn_994) {
+            sim = (C_vt62AAE0*)g_6645c4->field_41c->sim_68;
+            if (g_6542c0) {
+                unsigned char cheat = ((T449290Player*)g_6645c4->M_41F840())->M_4AD430();
+                if (btn_990->Get_4AF9F0() != cheat)
+                    sim->M_58DE30(((T449290Player*)g_6645c4->M_41F840())->id_9c,
+                                  btn_990->Get_4AF9F0());
+            }
+            k = 0;
+            for (i = 1; i - 1 < g_6645c4->field_41c->player_count_48 - 1; i++) {
+                if (i != g_6645c4->field_41c->curr_player_94 && stance_930[k]) {
+                    if (stance_930[k]->Get_4AF9F0() == 1)
+                        st = 0;
+                    else
+                        st = stance_930[k + 1]->Get_4AF9F0() == 1 ? 1 : 3;
+                    if (g_6542c0) {
+                        if (((T449290Player*)g_6645c4->M_41F840())->M_4AD440(i) != st)
+                            sim->M_58DE90(((T449290Player*)g_6645c4->M_41F840())->id_9c, i,
+                                          (unsigned char)st);
+                        if (arr_9cc[i - 1] > 0.0f)
+                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 3, arr_9cc[i - 1],
+                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                        if (arr_a2c[i - 1] > 0.0f)
+                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 1, arr_a2c[i - 1],
+                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                        if (arr_9ec[i - 1] > 0.0f)
+                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 0, arr_9ec[i - 1],
+                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                        if (arr_a0c[i - 1] > 0.0f)
+                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 2, arr_a0c[i - 1],
+                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                    }
+                }
+                k += 3;
+            }
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("Diplomacy Dialog");
+            return 1;
+        }
+        if (who == btn_99c) {
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("Diplomacy Dialog");
+            return 1;
+        }
+        if (who == btn_9a0) {
+            BusyOn_4A61E0();
+            return 1;
+        }
+        if (who == btn_998) {
+            time_9ac = 0;
+            time_9b4 = 0;
+            time_9b8 = 0;
+            time_9b0 = 0;
+            for (i = 0; i < 8; i++) {
+                if (buttons_8b0[i])
+                    buttons_8b0[i]->M_4AF510(0, g_662BE0);
+                if (buttons_8f0[i])
+                    buttons_8f0[i]->M_4AF510(0, g_662BE0);
+                if (buttons_8d0[i])
+                    buttons_8d0[i]->M_4AF510(0, g_662BE0);
+                if (buttons_910[i])
+                    buttons_910[i]->M_4AF510(0, g_662BE0);
+                arr_9cc[i] = 0;
+                arr_9ec[i] = 0;
+                arr_a0c[i] = 0;
+                arr_a2c[i] = 0;
+            }
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[3]);
+            text_9c0->slot_63(buf, 0);
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[0]);
+            text_9bc->slot_63(buf, 0);
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[1]);
+            text_9c4->slot_63(buf, 0);
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[2]);
+            text_9c8->slot_63(buf, 0);
+            M_44B0F0();
+            M_44B180();
+            M_44B2A0();
+            M_44B210();
+            return 1;
+        }
+        fee = 0;
+        if (g_6645c4->M_41F840()->attrs_a8[46] > 0.0)
+            fee = g_6645c4->M_41F840()->attrs_a8[46];
+        for (i = 0, p = 1; i < g_6645c4->field_41c->player_count_48 - 1; i++, p++) {
+            if (who == buttons_8b0[i]) {
+                if (!M_44B0F0()) {
+                    rate = fee + 1.0f;
+                    fee = rate * 100.0f;
+                    if (g_6645c4->M_41F840()->attrs_a8[3] - time_9b4 < fee) {
+                        q = (g_6645c4->M_41F840()->attrs_a8[3] - time_9b4) / rate;
+                        arr_9cc[p - 1] += (float)q;
+                        time_9b4 += rate * q;
+                    } else {
+                        arr_9cc[p - 1] += 100.0f;
+                        time_9b4 += fee;
+                    }
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld",
+                        (long)(g_6645c4->M_41F840()->attrs_a8[3] - time_9b4));
+                    text_9c0->slot_63(buf, 0);
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_9cc[p - 1]);
+                    buttons_8b0[i]->M_4AF510(0, buf);
+                    M_44B0F0();
+                    return 1;
+                }
+                float left = g_6645c4->M_41F840()->attrs_a8[3] - time_9b4;
+                if (left < 0.0f)
+                    left = 0.0f;
+                ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
+                text_9c0->slot_63(buf, 0);
+                M_44B0F0();
+                return 1;
+            }
+            if (who == buttons_8d0[i]) {
+                if (!M_44B180()) {
+                    rate = fee + 1.0f;
+                    fee = rate * 100.0f;
+                    if (g_6645c4->M_41F840()->attrs_a8[1] - time_9b0 < fee) {
+                        q = (g_6645c4->M_41F840()->attrs_a8[1] - time_9b0) / rate;
+                        arr_a2c[p - 1] += (float)q;
+                        time_9b0 += rate * q;
+                    } else {
+                        arr_a2c[p - 1] += 100.0f;
+                        time_9b0 += fee;
+                    }
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld",
+                        (long)(g_6645c4->M_41F840()->attrs_a8[1] - time_9b0));
+                    text_9c4->slot_63(buf, 0);
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_a2c[p - 1]);
+                    buttons_8d0[i]->M_4AF510(0, buf);
+                    M_44B180();
+                    return 1;
+                }
+                float left = g_6645c4->M_41F840()->attrs_a8[1] - time_9b0;
+                if (left < 0.0f)
+                    left = 0.0f;
+                ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
+                text_9c4->slot_63(buf, 0);
+                M_44B180();
+                return 1;
+            }
+            if (who == buttons_8f0[i]) {
+                if (!M_44B210()) {
+                    rate = fee + 1.0f;
+                    fee = rate * 100.0f;
+                    if (g_6645c4->M_41F840()->attrs_a8[0] - time_9ac < fee) {
+                        q = (g_6645c4->M_41F840()->attrs_a8[0] - time_9ac) / rate;
+                        arr_9ec[p - 1] += (float)q;
+                        time_9ac += rate * q;
+                    } else {
+                        arr_9ec[p - 1] += 100.0f;
+                        time_9ac += fee;
+                    }
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld",
+                        (long)(g_6645c4->M_41F840()->attrs_a8[0] - time_9ac));
+                    text_9bc->slot_63(buf, 0);
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_9ec[p - 1]);
+                    buttons_8f0[i]->M_4AF510(0, buf);
+                    M_44B210();
+                    return 1;
+                }
+                float left = g_6645c4->M_41F840()->attrs_a8[0] - time_9ac;
+                if (left < 0.0f)
+                    left = 0.0f;
+                ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
+                text_9bc->slot_63(buf, 0);
+                M_44B210();
+                return 1;
+            }
+            if (who == buttons_910[i]) {
+                if (!M_44B2A0()) {
+                    rate = fee + 1.0f;
+                    fee = rate * 100.0f;
+                    if (g_6645c4->M_41F840()->attrs_a8[2] - time_9b8 < fee) {
+                        q = (g_6645c4->M_41F840()->attrs_a8[2] - time_9b8) / rate;
+                        arr_a0c[p - 1] += (float)q;
+                        time_9b8 += rate * q;
+                    } else {
+                        arr_a0c[p - 1] += 100.0f;
+                        time_9b8 += fee;
+                    }
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld",
+                        (long)(g_6645c4->M_41F840()->attrs_a8[2] - time_9b8));
+                    text_9c8->slot_63(buf, 0);
+                    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_a0c[p - 1]);
+                    buttons_910[i]->M_4AF510(0, buf);
+                    M_44B2A0();
+                    return 1;
+                }
+                float left = g_6645c4->M_41F840()->attrs_a8[2] - time_9b8;
+                if (left < 0.0f)
+                    left = 0.0f;
+                ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
+                text_9c8->slot_63(buf, 0);
+                M_44B2A0();
+                return 1;
+            }
+        }
+    }
+    return Forward_4A1BE0(who, code, id1, id2);
 }
 #endif
 

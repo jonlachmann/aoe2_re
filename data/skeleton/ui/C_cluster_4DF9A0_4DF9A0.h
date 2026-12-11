@@ -12,5 +12,5 @@ public:
     void method_003();  // sub_4E6A90 [matched] — Source/ui/C_scr_game.cpp
     void method_004();  // sub_4E6BA0 [matched] — Source/ui/C_scr_game.cpp
     void method_005();  // sub_4E6C10 [matched] — Source/ui/C_scr_game.cpp
-    void method_006();  // sub_4E6C30 [lifted]
+    void method_006();  // sub_4E6C30 [wip] — Source/ui/C_scr_game.cpp
 };

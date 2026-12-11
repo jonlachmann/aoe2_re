@@ -104,6 +104,7 @@ public:
     char Load_5E7710(int a1, int a2);  // 0x5E7710 (slot +0x80)
     char Load_5E7A00(int a1);          // 0x5E7A00 (slot +0x7C)
     char Start_5E5A00(int a1, int a2); // 0x5E5A00 (slot +0xEC)
+    char Start_5E5450(int a1, int a2); // 0x5E5450 (slot +0xE8)
     void Load_5E9D50(int fd, int a2, int ver); // 0x5E9D50 (slot +0xAC)
     void Save_5E6A70(int fd, int a2);  // 0x5E6A70 (slot +0x70)
     static bool M_5E51F0();

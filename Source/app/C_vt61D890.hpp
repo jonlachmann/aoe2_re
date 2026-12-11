@@ -13,6 +13,7 @@ struct S413Note;              // notify record (0x18 bytes)
 struct S413Ord;               // order record (0x24 bytes)
 struct S413Ent { int a; unsigned int t; };
 struct S413Pos { float x, y; char pad_08[8]; };
+struct S413Pt { float x, y, z; };   // by-value point (unit slot +0x23C result)
 class TPtList_4A6E60;         // ui/C_cluster_494560.hpp
 
 void* __cdecl sub_5F8F60(int);
@@ -61,7 +62,9 @@ public:
     virtual int V_AC(float x, float y, float r, int f);   // +0xAC
     virtual int V_B0(int id, int x, int y, int f);   // +0xB0
     virtual int V_B4(int x, int y, int f);   // +0xB4
-    virtual void m_B8(); virtual void m_BC(); virtual void m_C0(); virtual void m_C4(); virtual void m_C8(); virtual void m_CC();
+    virtual void m_B8(); virtual void m_BC(); virtual void m_C0(); virtual void m_C4();
+    virtual int V_C8(int id);   // +0xC8 (0x4175E0)
+    virtual void m_CC();
     virtual int V_D0(S413Ord* o, int i);   // +0xD0
     virtual void m_D4(); virtual void m_D8(); virtual void m_DC();
     virtual int V_E0();   // +0xE0
@@ -74,6 +77,9 @@ public:
     int F_413540_413540(int caller, int recip, int type, int p1, int p2, int p3);
     void F_4135D0_4135D0(float x, float y, char f);
     int F_4137C0_4137C0(int a);
+    int F_413810(S413Pt pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
+                 char keep);   // 0x413810 pick a target
+
     int F_413790_413790(int a);
     float F_414AD0_414AD0();
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);

@@ -39,7 +39,7 @@ public:
     virtual void slot_027();  // slot +0x06C: sub_52AB60 [wip] — Source/sim/C_vt627094.cpp
     virtual void slot_028();  // slot +0x070: sub_52DB60 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_029();  // slot +0x074: sub_537DB0 [matched] — Source/sim/C_vt627428.cpp
-    virtual void slot_030();  // slot +0x078: sub_52F8A0 [lifted]
+    virtual void slot_030();  // slot +0x078: sub_52F8A0 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_031();  // slot +0x07C: sub_4356F0 [wip] — Source/game/C_vt61E328.cpp
     virtual void slot_032();  // slot +0x080: sub_52F850 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_033();  // slot +0x084: sub_435810 [matched] — Source/game/C_vt61E328.cpp

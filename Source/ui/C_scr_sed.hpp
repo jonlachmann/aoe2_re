@@ -49,7 +49,7 @@ public:
     int field_8f4;                // +0x8F4
     short field_8f8;              // +0x8F8 player selection
     short field_8fa;              // +0x8FA player being edited
-    char pad_8fc[0x900 - 0x8fc];
+    int field_8fc;                // +0x8FC
     unsigned char field_900;      // +0x900 unsaved changes
     unsigned char field_901;      // +0x901 mark edits as unsaved
     char pad_902[0x908 - 0x902];
@@ -343,7 +343,7 @@ public:
     int Tick_50A1F0();                                               // slot +0x4C
     int Mouse_50A2A0(int x, int y, int a3, int a4);
     int Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
-    void M_51A2E0();              // 0x51A2E0 (not reconstructed)
+    int M_51A2E0();               // 0x51A2E0 export the scenario string table
     void M_519B40();              // 0x519B40
     void Layout_511830();         // 0x511830 lay out the controls
     int Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override

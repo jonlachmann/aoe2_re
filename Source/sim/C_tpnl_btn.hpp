@@ -182,6 +182,7 @@ public:
     void M_5A67D0(int a1);
     void SetFrame_5A6870(int frame);
     void M_4AF980(int v);
+    void M_4AF760(int a1, int a2, int a3);   // 0x4AF760 (0x4E6C30)
     void M_4AF4D0(int index, int a, int b);
     void M_4B0E30();
     void M_5A6700(int v);

@@ -23,30 +23,44 @@ class T629C5CCmd {
 public:
     void Order_58E4A0(C_vt61CE24** objs, int n, int kind, int a, C_vt61CE24* target, float x, float y, int b);
     void Order_58E5E0(C_vt61CE24** objs, int n, float x, float y, int kind, int target);
+    void M_58E080(C_vt61CE24* o);
 };
+class C_vt629C5C_World;
 // World clock reached through info +0x8C.
 class C_vt629C5C_Clock {
 public:
     char pad_00[0x10];
     unsigned int time_10;         // +0x10
-    char pad_14[0x34 - 0x14];
+    char pad_14[0x24 - 0x14];
+    float f24;                    // +0x24 (0x579AF0: x10 = notify time budget)
+    char pad_28[0x34 - 0x28];
     T629C5CMap* map_34;           // +0x34
     char pad_38[0x48 - 0x38];
     short count_48;               // +0x48 player count
-    char pad_4a[0x68 - 0x4a];
+    char pad_4a[0x4c - 0x4a];
+    GPTR(GPTR(C_vt629C5C_World)) players_4c; // +0x4C
+    char pad_50[0x68 - 0x50];
     T629C5CCmd* cmd_68;           // +0x68
     // This is the game world: 0x5EA420 looks an object up by id.
     C_vt61CE24* GetObject_5EA420(int id);
     int Difficulty_5EA3A0();
 };
 // Unit type (object +0x08) id.
-struct T629C5CType { char pad_00[0x16]; short id_16; };
+struct T629C5CType {
+    char pad_00[4];
+    unsigned char class_4;        // +0x4
+    char pad_05[0x10 - 5];
+    short f10;                    // +0x10
+    char pad_12[0x16 - 0x12];
+    short id_16;                  // +0x16
+};
 class C_vt629C5C_Obj;
 // The player's world/info object (+0xF0).
 class C_vt629C5C_World {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18();
+    virtual void v10(); virtual void v14();
+    virtual int Rel_18(int player);  // +0x18
     virtual int Rel_1c(int player);  // +0x1C diplomacy relation (1 = ally)
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     // +0x30: queue an order (id, group, kind, target, obj, x, y, z, range, flag, 0, arg)
@@ -61,6 +75,7 @@ public:
     GPTR(C_vt629C5C_Clock) clock_8c; // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
+    int M_48F970();
 };
 class C_vt629C5C_Obj {
 public:
@@ -102,6 +117,8 @@ public:
     int M_40CF70(int p);
     int M_40CCC0(int p, int kind);
     void Nop_408050(int p, int v);   // COMDAT-folded empty `ret 8`
+    void M_40CFB0(int p, int v);
+    void M_40CD50(int p, int kind, int v);
 };
 class T629C5CRetask {
 public:
@@ -140,6 +157,13 @@ public:
     void Check_567C90();
     T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
     int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
+    int M_55FF90(C_vt61CE24* o, int flag);
+    int IsType_560620(C_vt61CE24* o);
+    int AddTile_565470(unsigned char b4, unsigned char x, unsigned char y, unsigned char player,
+                       unsigned char kind, short fc, unsigned char fe, unsigned int time, int f14);
+    void Set_567770(int index, unsigned char value);
+    void Set_567790(int index, unsigned char value);
+    void M_5677B0(int a, int b);
 };
 void* __cdecl sub_5F8F60(int);
 extern void __cdecl sub_5F90B0(void* p);
@@ -305,7 +329,7 @@ public:
     T629C5CList list_158;         // +0x158
     T629C5CList list_168;         // +0x168 gatherer unit ids
     T629C5CList list_178;         // +0x178
-    char pad_188[0x198 - 0x188];
+    T629C5CList list_188;         // +0x188
     T629C5CList list_198;         // +0x198 unit ids
     char pad_1a8[0x230 - 0x1a8];
     int f230;                     // +0x230 sn[34]
@@ -331,27 +355,36 @@ public:
     T629C5CGroup groups_a1c;      // +0xA1C list sentinel (next +0xA54, prev +0xA58)
     int next_group_id_c74;        // +0xC74
     int group_count_c78;          // +0xC78
-    char pad_c7c[0xc8c - 0xc7c];
+    int fc7c;                     // +0xC7C
+    int fc80;                     // +0xC80
+    int fc84;                     // +0xC84
+    int fc88;                     // +0xC88
     unsigned int time_c8c;        // +0xC8C 0x573760 throttle
-    char pad_c90[0xc98 - 0xc90];
+    int fc90;                     // +0xC90
+    int fc94;                     // +0xC94
     T629C5CList list_c98;         // +0xC98
     T629C5CList list_ca8;         // +0xCA8
     T629C5CList list_cb8;         // +0xCB8
     T629C5CList list_cc8;         // +0xCC8
-    char pad_cd8[0xce8 - 0xcd8];
+    int fcd8[4];                  // +0xCD8
     int fce8[8];                  // +0xCE8 per-kind counts (tracked record +0x04)
     int fd08;                     // +0xD08
     int step_d0c;                 // +0xD0C update step (0x573680 names it)
-    char pad_d10[0xd30 - 0xd10];
+    int fd10[4];                  // +0xD10
+    int fd20[4];                  // +0xD20
     int fd30;                     // +0xD30 type 0x114 placed
     int fd34;                     // +0xD34
-    char fd38[0xea4 - 0xd38];     // +0xD38 (0x550C70 out)
+    char fd38[0xea0 - 0xd38];     // +0xD38 (0x550C70 out)
+    int fea0;                     // +0xEA0
     int fea4;                     // +0xEA4 group id to resume at (0x576B40)
     int fea8;                     // +0xEA8 group id to resume at (-1 none)
-    char pad_eac[0xec4 - 0xeac];
+    int feac, feb0, feb4, feb8, febc, fec0; // +0xEAC
     unsigned int time_ec4;        // +0xEC4 0x580BF0 throttle
     int fec8;                     // +0xEC8
-    char pad_ecc[0xf30 - 0xecc];
+    int fecc;                     // +0xECC
+    int fed0[11];                 // +0xED0
+    int fefc[9];                  // +0xEFC
+    char pad_f20[0xf30 - 0xf20];
     T629C5CNodeF30 nodes_f30;     // +0xF30 list sentinel (0x582100)
     T629C5CList list_1054;        // +0x1054 tracked object ids
     T629C5CList list_1064;        // +0x1064
@@ -371,6 +404,9 @@ public:
 
     void Log_4378C0();            // folded empty debug hook
     int Update_573760(int unused);
+    int Save_573F60(int fd);
+    void Notify_579AF0(int id, int a2, int kind, int other, int a5, int a6);
+    void M_5815E0(int a, int b);
     int Update_574CA0();          // body: S574CA0 view in sim/C_vt629C5C.cpp
     void Refresh_573CC0();
     void Plan_575F30();

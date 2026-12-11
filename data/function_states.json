@@ -9699,9 +9699,11 @@
   "names": [],
   "size": 2794,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "app",
+  "state": "matched",
+  "files": [
+   "Source/app/C_vt61D890.cpp"
+  ],
   "ncalls_out": 6,
   "imports": []
  },
@@ -18369,9 +18371,11 @@
   "names": [],
   "size": 1024,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "promoted",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 11,
   "imports": []
  },
@@ -18828,9 +18832,11 @@
   "names": [],
   "size": 2724,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "game",
+  "state": "promoted",
+  "files": [
+   "Source/game/C_global_66451C.cpp"
+  ],
   "ncalls_out": 32,
   "imports": []
  },
@@ -29002,9 +29008,11 @@
   "names": [],
   "size": 4001,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt61F084.cpp"
+  ],
   "ncalls_out": 23,
   "imports": []
  },
@@ -29039,9 +29047,11 @@
   "names": [],
   "size": 560,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt61F084.cpp"
+  ],
   "ncalls_out": 17,
   "imports": []
  },
@@ -30043,9 +30053,11 @@
   "names": [],
   "size": 3717,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 65,
   "imports": []
  },
@@ -30778,9 +30790,11 @@
   "names": [],
   "size": 3133,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 33,
   "imports": []
  },
@@ -30910,9 +30924,11 @@
   "names": [],
   "size": 5582,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_TribeTechHelpScreen.cpp"
+  ],
   "ncalls_out": 27,
   "imports": []
  },

@@ -7,6 +7,7 @@
 #include "Function.hpp"
 #include "sim/C_vt629B70.hpp"
 #include "sim/C_cluster_55FA40.hpp"
+#include "guest_ptr.hpp"
 
 // World rule engine (app/C_cluster_40F0C0), only the calls used here.
 class Rules629B74 {
@@ -22,12 +23,8 @@ struct World629B74 {
 struct Player629B74 {
     char pad_00[0x8c];
     World629B74* world_8c;        // +0x8C
-};
-// C_vt629B70 calls used by 0x56F470.
-class SN629B74 {
-public:
-    int Check_56CB60(Player629B74* player, int sn);
-    int Apply_56CBD0(Player629B74* player, int arg, int sn);
+    char pad_90[0x1068 - 0x90];
+    GPTR(char) ai_1068;           // +0x1068 AI player (tactical module at +0x40E4)
 };
 struct Ai629B74 {
     char pad_00[0x5278];

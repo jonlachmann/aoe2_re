@@ -406,9 +406,9 @@ public:
     virtual void u_A0(); virtual void u_A4(); virtual void u_A8(); virtual void u_AC(); virtual void u_B0(); virtual void u_B4(); virtual void u_B8(); virtual void u_BC();
     virtual void u_C0(); virtual void u_C4(); virtual void u_C8(); virtual void u_CC(); virtual void u_D0(); virtual void u_D4(); virtual void u_D8(); virtual void u_DC();
     virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
-    virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
-    virtual void u_120(); virtual void u_124(); virtual float V_128();   // +0x128
-    virtual void u_12C(); virtual void u_130(); virtual int V_134(float x, float y); virtual void u_138();
+    virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114(); virtual float V_118(); virtual void u_11C();
+    virtual void u_120(); virtual float V_124(); virtual float V_128();   // +0x124 / +0x128
+    virtual float V_12C(); virtual void u_130(); virtual int V_134(float x, float y); virtual void u_138();
     virtual float V_13C();   // +0x13C
     virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C();
     virtual float V_160();   // +0x160
@@ -422,7 +422,8 @@ public:
     virtual void u_1B8();
     virtual int V_1BC(int id, float r, int a, int b, int c, char d);   // +0x1BC
     virtual int V_1C0(struct S4153Vec pos, float r, int a, int b, int c, int d, int e);   // +0x1C0
-    virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
+    virtual int V_1C4(int id, float r, int a);   // +0x1C4
+    virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
     virtual char V_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void V_1EC(float x, float y, float z); virtual void V_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual TPtList_4A6E60* V_1FC(int* out);   // +0x1EC/+0x1F0/+0x1FC
     virtual void u_200(); virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
     virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238(); virtual void u_23C();
@@ -437,7 +438,9 @@ public:
     int id_04;                       // +0x04
     S413Master* master_08;           // +0x08
     S413Player* owner_0c;            // +0x0c
-    char pad_10[0x28];
+    char pad_10[0x10];
+    int field_20;                    // +0x20
+    char pad_24[0x14];
     float x_38, y_3c, z_40;          // +0x38
     char pad_44[4];
     unsigned char state_48;          // +0x48
@@ -678,6 +681,226 @@ int C_vt61D890::F_4137C0_4137C0(int a)
         return 1;
     return 0;
 }
+
+// 0x413810 — pick a target near pt: score the remembered enemies (+0x60 ring,
+// last 60 s) per class, feed the current target, the given ids and the
+// g_772260 rows (classes 4..2, or 4..0 for a computer player) through the
+// static scorer, then try the best few (keep the current target, the nearest
+// attacker, or the top 3 by score). -1 when nothing qualifies.
+#pragma intrinsic(memset)
+#include "app/C_global_662C70.hpp"
+class T662Obj;
+class T413810Act {
+public:
+    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
+    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38(); virtual void m_3C();
+    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C(); virtual void m_50(); virtual void m_54(); virtual void m_58(); virtual void m_5C();
+    virtual void m_60(); virtual void m_64(); virtual void m_68(); virtual void m_6C(); virtual void m_70(); virtual void m_74(); virtual void m_78(); virtual void m_7C();
+    virtual void m_80(); virtual void m_84(); virtual void m_88(); virtual void m_8C(); virtual void m_90(); virtual void m_94(); virtual void m_98(); virtual void m_9C();
+    virtual void m_A0(); virtual void m_A4(); virtual void m_A8(); virtual void m_AC(); virtual void m_B0(); virtual void m_B4(); virtual void m_B8(); virtual void m_BC();
+    virtual int V_C0(int id, int f);       // +0xC0
+};
+static inline S413World* W413810() { return (S413World*)g_6645c4->field_41c; }
+MATCH_FUNC(0x413810)
+int C_vt61D890::F_413810(S413Pt pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
+                         char keep)
+{
+    S413Obj* cur;
+    float maxr;
+    float myRange;
+    float w[12];
+    int curClass;
+    int lo;
+    int pass;
+    int i;
+    int k;
+    char wall;
+    char slot;
+    char siege;
+    char flag;
+    char found;
+    int best;
+    S4199Rec* r;
+    S413Obj* o;
+
+    V_20(pt.x, pt.z, 1);
+    maxr = F_414AD0_414AD0();
+    cur = 0;
+    if (target_34 != -1) {
+        cur = unit_04->owner_0c->world_8c->Get_5EA420(target_34);
+        if (cur != 0 && unit_04->owner_0c->V_1C(cur->owner_0c->id_9c) == 1)
+            cur = 0;
+    }
+    memset(w, 0, sizeof(w));
+    for (r = ring_60.prev_2c; r != &ring_60; r = r->prev_2c) {
+        unsigned age = unit_04->owner_0c->world_8c->time_10 - r->time_8;
+        if (age > 60000)
+            break;
+        if (r->class_1c != -1)
+            w[r->class_1c] += (float)(60000 - age) * 0.000016666667f;
+    }
+    static C_global_662C70 s;
+    s.Reset();
+    wall = 0;
+    if ((field_38 == 0x1b || field_5c == 0x1b || field_38 == 0x27 || field_5c == 0x27) && order_28 == 0x2bc)
+        wall = 1;
+    slot = 1;
+    if (V_C8(-1) == 0)
+        slot = 0;
+    myRange = unit_04->V_128();
+    curClass = -1;
+    if (cur != 0) {
+        float d = unit_04->Dist_52B460(cur);
+        if (d <= unit_04->V_128() || unit_04->V_118() > 0.0f) {
+            s.Add_414310((T662Obj*)unit_04, (T662Obj*)cur, d,
+                         Classify_411C30(cur->master_08->id_10, cur->master_08->type_16));
+            if (!noCur && d <= range && cur->V_118() > 0.0f)
+                curClass = Classify_411C30(cur->master_08->id_10, cur->master_08->type_16);
+        }
+    }
+    if (nids > 0 && ids != 0) {
+        for (i = 0; i < nids; i++) {
+            if (ids[i] == target_34)
+                continue;
+            o = W413810()->Get_5EA420(ids[i]);
+            if (o == 0 || !V_4C(o))
+                continue;
+            float d = unit_04->Dist_52B460(o);
+            s.Add_414310((T662Obj*)unit_04, (T662Obj*)o, d,
+                         Classify_411C30(o->master_08->id_10, o->master_08->type_16));
+        }
+    }
+    siege = 0;
+    {
+        short t = unit_04->master_08->type_16;
+        if (t == 0x15 || t == 2 || t == 0x14 || t == 0x16 || t == 0x35)
+            siege = 1;
+    }
+    lo = 2;
+    if (unit_04->owner_0c->F_48F970() == 1)
+        lo = 0;
+    for (pass = 4; pass >= lo; pass--) {
+        if (s.count_1468 >= 0x80)
+            break;
+        for (i = 0; i < g_77224C[pass]; i++) {
+            if (s.count_1468 >= 0x80)
+                break;
+            int pid = g_772260[pass][i].id;
+            if (pid == target_34)
+                continue;
+            for (k = 0; k < nids; k++)
+                if (ids[k] == pid)
+                    break;
+            if (k < nids)
+                continue;
+            for (k = 0; k < nent_194; k++)
+                if (ent_19c[k].a == pid)
+                    break;
+            if (k < nent_194)
+                continue;
+            o = unit_04->owner_0c->world_8c->Get_5EA420(pid);
+            if (o == 0 || o->Act_52BDA0() == 0 || o->state_48 > 2)
+                continue;
+            if (unit_04->owner_0c->V_1C(o->owner_0c->id_9c) == 1)
+                continue;
+            if (o->field_20 != 0 || !V_4C(o))
+                continue;
+            if (pass == 3 && !V_50(o->master_08->type_16))
+                continue;
+            if (!wall) {
+                short t = o->master_08->type_16;
+                if (t == 0x1b || t == 0x27)
+                    continue;
+            }
+            if (!allTypes) {
+                short t = o->master_08->type_16;
+                if (t == 3 || t == 0x1b || t == 0x34 || t == 0x27 || t == 0x33 || t == 0x36)
+                    continue;
+            }
+            if (unit_04->owner_0c->F_48F970() == 1 && o->master_08->type_16 == 0xa
+                && o->master_08->id_10 != 0x7e)
+                continue;
+            if (unit_04->owner_0c->F_48F970() == 1 && unit_04->master_08->type_16 != 0x34
+                && unit_04->master_08->id_10 != 0x52) {
+                short t = o->master_08->type_16;
+                if ((t == 0x15 || t == 2 || t == 0x14 || t == 0x16 || t == 0x35) && !siege)
+                    continue;
+            }
+            float d = unit_04->Dist_52B460(o);
+            if (d < unit_04->V_12C())
+                continue;
+            if (d > unit_04->V_128() && unit_04->V_118() == 0.0f)
+                continue;
+            if (!slot && d > myRange)
+                continue;
+            if (range > 0.0f && d > range)
+                continue;
+            if (maxr < d)
+                continue;
+            k = Classify_411C30(o->master_08->id_10, o->master_08->type_16);
+            if (curClass != -1 && k != curClass)
+                continue;
+            s.Add_414310((T662Obj*)unit_04, (T662Obj*)o, d, k);
+        }
+    }
+    if (s.count_1468 <= 0)
+        return -1;
+    if (s.count_1468 == 1 && s.recs_68[0].id_0 == target_34)
+        return target_34;
+    s.Score_4145D0(w);
+    flag = 1;
+    {
+        short t = unit_04->master_08->id_10;
+        if (t == 0x23 || t == 0x1a6 || t == 0x224 || t == 0x1a4 || t == 0x2b3) {
+            s.Sort_414720((T662Obj*)unit_04, 0);
+            flag = 0;
+        } else
+            s.Sort_414720((T662Obj*)unit_04, 1);
+    }
+    found = 0;
+    if (s.n_24 < 5 && cur != 0) {
+        if (((cur->V_118() < 0.0000001f && s.n_24 == 0) || cur->V_118() > 0.0f) && !noCur) {
+            if (cur->V_124() > 0.0f
+                || (cur->Act_52BDA0() != 0
+                    && ((T413810Act*)cur->Act_52BDA0())->V_C0(unit_04->id_04, 1) == 1)
+                || s.n_28 <= 0) {
+                if (!check || unit_04->V_1BC(cur->id_04, unit_04->V_128(), 0, -1, -1, 0) == 1)
+                    return cur->id_04;
+                found = 1;
+            }
+        }
+    }
+    for (i = 0; i < s.count_1468 && i < 3; i++) {
+        int id1 = s.recs_68[s.sorted_146c[i]].id_0;
+        if (s.recs_68[s.sorted_146c[i]].flag_4 == 0 && s.n_24 > 0 && flag == 1)
+            continue;
+        if (unit_04->V_1C4(id1, unit_04->V_128(), 0) == 1)
+            return id1;
+    }
+    best = -1;
+    if (!noCur && s.n_24 > 5) {
+        best = s.bestId_64;
+        if (!check || unit_04->V_1BC(s.bestId_64, unit_04->V_128(), 0, -1, -1, found) == 1)
+            return s.bestId_64;
+        found = 1;
+    }
+    if (keep == 1 && s.recs_68[s.sorted_146c[0]].id_0 == target_34)
+        return target_34;
+    if (!check)
+        return s.recs_68[s.sorted_146c[0]].id_0;
+    for (int j = 0; j < s.count_1468 && j < 3; j++) {
+        int id3 = s.recs_68[s.sorted_146c[j]].id_0;
+        if (id3 != best && unit_04->V_1BC(id3, unit_04->V_128(), 0, -1, -1, found) == 1)
+            return id3;
+        k = 5000;
+        if (!s.recs_68[s.sorted_146c[j]].flag_4)
+            k = 10000;
+        F_419200(id3, W413810()->time_10 + k);
+        found = 1;
+    }
+    return -1;
+}
+#pragma function(memset)
 
 MATCH_FUNC(0x414300)
 void M_414300()

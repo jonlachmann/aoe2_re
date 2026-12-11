@@ -1041,6 +1041,347 @@ int C_global_66451C::M_427550(int to, char* buf, int size, int a4, int a5, int a
     return hr;
 }
 
+// 0x427600 — evaluate one received player message: file transfer (0x42FDB0)
+// and '5' game messages (0x432D70) first, then by type byte: 'I' host quit,
+// 'Z' shared settings from the host, '@' ignore, '{' chat, unknown sender ->
+// 'A' nack, 'K' kill, 'C' chat filter, 'A' GTD ack, 'R' ready, '1'/'2' ping/
+// pong, '3'/'4' debug ping, '?' missing player, 'Y' resync; the rest goes
+// through the GTD serial check (+0x1DE0) to 0x4284B0. Returns 1 handled, 0 not.
+// WIP (6 lines, register naming only): in the 'Z' host-options copy the original
+// caches h.size in ebx and h.data in edx (`mov ebx,[esp+0x2c]; cmp ebx,0x20c` ...
+// `mov edx,[esp+0x28]; mov esi,edx` ... `lea eax,[edx+0x20c]`); ours swaps them.
+// Tried: size/data locals, struct assign of the 0x20C block, compare operand
+// order, header id as char, malloc-before-size order, permute.py (4x60).
+#ifndef MATCHED_NATIVE
+struct R427600 { char t; int v; };                   // 8-byte ping / nack reply
+struct H427600 { int id; unsigned int size; char* data; }; // 'Z' header (+0x0C settings)
+struct P427600 { char pad_00[0x6c]; unsigned short w6c; char pad_6e[6]; }; // = P429280
+typedef void (__cdecl *L2_427600)(int h, const char* s);
+typedef void (__cdecl *L3_427600)(int h, const char* f, int a);
+typedef void (__cdecl *L4_427600)(int h, const char* f, int a, int b);
+typedef void (__cdecl *L5_427600)(int h, const char* f, int a, int b, int c);
+typedef void (__cdecl *L5s_427600)(int h, const char* f, int a, int b, char* c);
+typedef void (__cdecl *LL3_427600)(int h, int l, const char* s);
+typedef void (__cdecl *LL4_427600)(int h, int l, const char* f, int a);
+typedef void (__cdecl *LL5_427600)(int h, int l, const char* f, int a, int b);
+typedef int (__cdecl *S3_427600)(char* b, const char* f, int a, int c, int d);
+typedef int (__cdecl *S7_427600)(char* b, const char* f, int a1, int a2, int a3, int a4, int a5,
+                                 int a6, int a7);
+typedef int (__cdecl *S8_427600)(char* b, const char* f, int a1, int a2, int a3, int a4, int a5,
+                                 int a6, int a7, int a8);
+typedef int (__cdecl *Ss2_427600)(char* b, const char* f, char* a, int c);
+typedef int (__cdecl *Ss3_427600)(char* b, const char* f, char* a, int c, int d);
+extern char* g_665358;                 // current message data
+extern int g_66535c;                   // current message length
+#define MI427600(o) (*(int*)(buf + (o)))
+#endif
+WIP_FUNC(0x427600)
+int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, int a5)
+{
+#ifndef MATCHED_NATIVE
+    int p;
+    if (M_42FDB0(size, buf, from, to))
+        return 1;
+    if (M_432D70(&size, buf, &from, to))
+        return 1;
+    p = FindPlayer_430F40(from);
+    if (buf[0] == 'I') {
+        M_42D020(5);
+        M_428460(0x17ac);
+        M_428460(0x17b3);
+        return 1;
+    }
+    if (buf[0] == 'Z') {
+        H427600 h = *(H427600*)buf;
+        P427600 s = *(P427600*)(buf + 0xc);
+        char d[0x20c];
+        h.size += 0x198;
+        h.data = (char*)sub_5F8F60(h.size);
+        M_429280((D429280*)d, (P429280*)&s);
+        memcpy(h.data, d, 0x20c);
+        memcpy(h.data + 0x20c, buf + 0x80, s.w6c);
+        ((S8_427600)sub_5FCE14)(text_fc5,
+            " Player Data (with our new sendshareddata)> P1=%d P2=%d P3=%d P4=%d P5=%d P6=%d P7=%d P8=%d ",
+            array_1e44[1], array_1e44[2], array_1e44[3], array_1e44[4], array_1e44[5],
+            array_1e44[6], array_1e44[7], array_1e44[8]);
+        ((L2_427600)sub_4378C0)(g_669558, text_fc5);
+        if (!field_1c) {
+            ((L2_427600)sub_4378C0)(g_669558, "Checking state for options rcvd from host.");
+            if (field_1e38 == 3) {
+                ((L2_427600)sub_4378C0)(g_669558, "Group options rcvd from host.");
+                if (h.size >= 0x20c) {
+                    memcpy(&field_1e30, h.data, 0x20c);
+                    if (h.size >= field_2010 + 0x20c)
+                        M_42FAE0(h.data + 0x20c, field_2010);
+                    M_428460(0x17ae);
+                }
+                field_10c8 = field_1e3c;
+                field_10dc = field_1e6c;
+                M_429650();
+                if (field_200c) {
+                    int i;
+                    M_4254D0();
+                    ((L2_427600)sub_4378C0)(g_669558, "Host Launched game");
+                    M_4256C0();
+                    ((L3_427600)sub_4378C0)(g_669558, "OPTIONS SET - program state = %d", field_1e38);
+                    field_1e38 = 5;
+                    M_42D1D0();
+                    M_42AE50();
+                    for (i = 1; i < 10; i++)
+                        arr_13bc[i] = 0;
+                    for (i = 1; i <= count_12d8; i++) {
+                        if (array_1e44[i]) {
+                            a_1de0[i] = i * 2000;
+                            ((L4_427600)sub_4378C0)(g_669558, "Set expected ser# for player %d to %d", i,
+                                                    i * 2000 + 1);
+                        }
+                    }
+                    *(int*)((char*)this + 0x1d9c) = field_10e0 * 2000 + 1;
+                    ((L3_427600)sub_4378C0)(g_669558, "Set my serial number to %d",
+                                            *(int*)((char*)this + 0x1d9c));
+                    M_428460(0x17ae);
+                    M_428460(0x17af);
+                }
+                if (!field_200c && !*(int*)((char*)this + 0x1d9c) && field_10e0) {
+                    *(int*)((char*)this + 0x1d9c) = field_10e0 * 2000 + 1;
+                    ((L3_427600)sub_4378C0)(g_669558, "Serial # was 0, setting my serial number to %d",
+                                            *(int*)((char*)this + 0x1d9c));
+                }
+                M_42F0E0();
+            }
+        }
+        field_2008 = *(int*)(h.data + 0x1d8);
+        sub_5F90B0(h.data);
+        return 1;
+    }
+    if (buf[0] == '@')
+        return 1;
+    if (buf[0] == '{') {
+        M_429A10(p, buf);
+        return 1;
+    }
+    if (!p) {
+        R427600 r;
+        r.t = 'A';
+        r.v = MI427600(8);
+        if (!g_665348)
+            return 0;
+        M_427510(g_665348, from, 0, &r, 8);
+        field_4718 += 8;
+        field_12c0 += 8;
+        return 0;
+    }
+    time_1344[p] = timeGetTime();
+    if (buf[0] == 'K' && field_1e38 == 3) {
+        ((L4_427600)sub_4378C0)(g_669558, "KILL Message recieved from %d to kill dcoID #%d ", from,
+                                MI427600(0x10));
+        if (MI427600(8) == a_1de0[p] + 1)
+            a_1de0[p] = MI427600(8);
+        M_42B1C0(MI427600(8), p);
+        a_1de0[MI427600(0xc)] = 0;
+        if (MI427600(0x10) != g_665348)
+            return 1;
+        M_428460(0x17b3);
+        return 1;
+    }
+    if (buf[0] == 'C') {
+        char* q = field_1dcc ? buf + 0xc : buf + 8;
+        if (q[0x10] && field_1e38 != 3) {
+            ((L5s_427600)sub_4378C0)(g_669558, "DISCARD: ChtPregame=%d PgmState=%d  Msg=%s",
+                                     (unsigned char)q[0x10], field_1e38, q + 0x11);
+            return 0;
+        }
+        ((L5s_427600)sub_4378C0)(g_669558, "CHAT: ChtPregame=%d PgmState=%d  Msg=%s",
+                                 (unsigned char)q[0x10], field_1e38, q + 0x11);
+    }
+    if (buf[0] == 'A') {
+        M_42B280(MI427600(4), p);
+        M_42B300();
+        return 1;
+    }
+    if (buf[0] == 'R') {
+        ((L2_427600)sub_4378C0)(g_669558, "PLAYER READY MSG");
+        if (!field_1c)
+            return 1;
+        if (field_200c)
+            return 1;
+        array_1e74[p] = (unsigned char)buf[1];
+        ((L4_427600)sub_4378C0)(g_669558, "Rcvd Ready=%d from player %d", (unsigned char)buf[1], p);
+        flags_1fdc[field_10e0] = 0;
+        civ_1e9c[p] = (unsigned char)buf[2];
+        slot_1ec4[p] = (unsigned char)buf[3];
+        ready_1eec[p] = (unsigned char)buf[4];
+        color_1f14[p] = (unsigned char)buf[5];
+        team_1f3c[p] = (unsigned char)buf[6];
+        array_1f64[p] = MI427600(8);
+        array_1f8c[p] = (unsigned char)buf[0xc];
+        ((S7_427600)sub_5FCE14)(text_fc5, " Plr Rdy: P1=%d P2=%d P3=%d P4=%d P5=%d P6=%d P7=%d",
+                                civ_1e9c[p], slot_1ec4[p], ready_1eec[p], color_1f14[p],
+                                team_1f3c[p], array_1f64[p], array_1f8c[p]);
+        ((LL5_427600)sub_4378C0)(field_160c, 6, "Rcvd Ready=%d from player %d", (unsigned char)buf[1], p);
+        ((LL3_427600)sub_4378C0)(field_160c, 6, text_fc5);
+        if (!M_42D610(p))
+            M_42D5B0(p, 2);
+        field_1e30 = 1;
+        M_42F130(p, 0);
+        M_428460(0x17ac);
+        return 1;
+    }
+    if (buf[0] == '1') {
+        int t = MI427600(4);
+        int v = field_1e70 + field_10c8;
+        if (field_10e4 != 0 && field_1e38 != 3 && array_203c[field_10e0] != field_10c8) {
+            array_203c[field_10e0] = field_10c8;
+            T426740Pkt pkt;
+            if (field_10c8 > 6) {
+                pkt.a = ((T426740Q*)(S438120*)field_15f8)->M_438880();
+                pkt.b = ((T426740Q*)(S438120*)field_15f8)->M_438C00();
+                field_47c0 = 0;
+                for (int i = 0; i < 20; i++)
+                    field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
+                field_47c0 = field_47c0 > 0 ? field_47c0 : 0;
+                field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
+                field_47c0 = (field_47c0 + 5) / 10;
+                pkt.a += (unsigned char)field_47c0;
+                if (field_20f4 == 0)
+                    ((T426740Q*)(S438120*)field_15f8)->M_438550(field_10e0, pkt.b, pkt.a);
+            }
+            g_772a80 = timeGetTime();
+            pkt.type = 0x44;
+            pkt.v = v;
+            M_42BAF0(0, 0x44, (int)&pkt, 12, 0);
+        }
+        R427600 r;
+        r.t = 0x32;
+        r.v = t;
+        long hr = M_427550(array_1e44[p], (char*)&r, 8, 0, 0, 1);
+        field_1604->M_424C20(hr, "TX Ping");
+        return 1;
+    }
+    if (buf[0] == '3') {
+        R427600 r;
+        char line[0x100];
+        r.t = 0x34;
+        r.v = MI427600(4);
+        long hr = M_427550(array_1e44[p], (char*)&r, 8, 0, 0, 1);
+        field_1604->M_424C20(hr, "TX Debug Ping");
+        ((Ss2_427600)sub_5FCE14)(line, "Received debug ping from %s (#%d)", (char*)M_42DB70(p), p);
+        ((L2_427600)sub_4378C0)(g_669558, line);
+        field_18->M_422A80("DEBUG", line, -1, 0);
+        return 1;
+    }
+    if (buf[0] == '?') {
+        if (!field_1c)
+            return 1;
+        int q = FindPlayer_430F40(MI427600(4));
+        if (field_1e38 == 3) {
+            ((S3_427600)sub_5FCE14)(text_fc5, " P#%d reported P#%d (dco=%d) was invalid ", p, q,
+                                    MI427600(4));
+            ((L2_427600)sub_4378C0)(g_669558, text_fc5);
+            ((L5_427600)sub_4378C0)(g_669558,
+                "Rcvd Missing Player report for player #%d, ID=%d from player %d", q, MI427600(4), p);
+            array_1e74[q] = 0;
+            flags_1fdc[q] = 1;
+            field_1e30 = 1;
+            return 1;
+        }
+        ((L5_427600)sub_4378C0)(g_669558, "Rcvd MAX TX report for player #%d, ID=%d from player %d",
+                                q, MI427600(4), p);
+        ((LL4_427600)sub_4378C0)(field_160c, 1,
+                                 "Got MSGTYPE_MISSING_PLAYER. Kicking player #%d, and saving.", q);
+        M_42F940(q);
+        return 1;
+    }
+    if (buf[0] == '2') {
+        int el = timeGetTime() - MI427600(4);
+        int v = field_1e70 + field_10c8;
+        if (field_10e4 != 0 && field_1e38 != 3 && array_203c[field_10e0] != field_10c8) {
+            array_203c[field_10e0] = field_10c8;
+            T426740Pkt pkt;
+            if (field_10c8 > 6) {
+                pkt.a = ((T426740Q*)(S438120*)field_15f8)->M_438880();
+                pkt.b = ((T426740Q*)(S438120*)field_15f8)->M_438C00();
+                field_47c0 = 0;
+                for (int i = 0; i < 20; i++)
+                    field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
+                field_47c0 = field_47c0 > 0 ? field_47c0 : 0;
+                field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
+                field_47c0 = (field_47c0 + 5) / 10;
+                pkt.a += (unsigned char)field_47c0;
+                if (field_20f4 == 0)
+                    ((T426740Q*)(S438120*)field_15f8)->M_438550(field_10e0, pkt.b, pkt.a);
+            }
+            g_772a80 = timeGetTime();
+            pkt.type = 0x44;
+            pkt.v = v;
+            M_42BAF0(0, 0x44, (int)&pkt, 12, 0);
+        }
+        ((LL5_427600)sub_4378C0)(field_160c, 7, "RX PONG P#%d (Elapsed=%d msec)", p, el);
+        if (field_20f4)
+            return 1;
+        field_15f8->M_438590(p, el);
+        return 1;
+    }
+    if (buf[0] == '4') {
+        char line[0x100];
+        int el = timeGetTime() - MI427600(4);
+        ((Ss3_427600)sub_5FCE14)(line, "%s #%d Debug ping - elapsed=%d", (char*)M_42DB70(p), p, el);
+        ((L2_427600)sub_4378C0)(g_669558, line);
+        field_18->M_422A80("DEBUG", line, -1, 0);
+        return 1;
+    }
+    if (buf[0] == 'Y') {
+        if (field_1e38 != 3)
+            return 1;
+        a_1de0[p] = MI427600(4);
+        M_42AEE0(p);
+        return 1;
+    }
+    if (field_1e38 < 4 && (buf[0] != 'C' || !(field_1dcc ? buf + 0xc : buf + 8)[0x10]))
+        return 0;
+    if (field_1dcc) {
+        if (buf[0] == 'X') {
+            M_42B7B0(MI427600(4), p);
+            return 1;
+        }
+        if (!a_1de0[p]) {
+            ((L4_427600)sub_4378C0)(g_669558, "+++First contact with P#%d Next Serial Init to %d", p,
+                                    MI427600(8));
+            a_1de0[p] = MI427600(8) - 1;
+        }
+        unsigned int nx = a_1de0[p] + 1;
+        if ((unsigned int)MI427600(8) < nx) {
+            M_42B1C0(MI427600(8), p);
+            return 1;
+        }
+        if ((unsigned int)MI427600(8) > nx) {
+            field_1330++;
+            M_42AFB0(MI427600(8), buf, size, from, to);
+            M_42B1C0(MI427600(8), p);
+            M_42B9C0(nx, p);
+            return 1;
+        }
+        if (!a5)
+            M_42B1C0(MI427600(8), p);
+        a_1de0[p] = MI427600(8);
+        g_665358 = buf + 0xc;
+        g_66535c = size - 0xc;
+    } else {
+        Trace_427080(MI427600(8), p, MI427600(4), buf[0], buf[1]);
+        g_665358 = buf + 8;
+        g_66535c = size - 8;
+    }
+    if (field_12a8) {
+        ((LL3_427600)sub_4378C0)(field_160c, 7,
+                                 "ShuttingDown == TRUE!! EvaluatePlayerMessage NOT getting called!");
+        if (field_12a8)
+            return 1;
+    }
+    M_4284B0(size, p, MI427600(4), buf[0], buf[1], g_665358, g_66535c, from, to);
+#endif
+    return 1;
+}
+
 // 0x428AA0 — record player's stop turn (+0x13BC), telling the open
 // close-game dialog (state 4) first.
 class T428AA0Dlg { public: void M_45C2F0(int player, int state); };
@@ -1549,6 +1890,262 @@ void C_global_66451C::M_429A10(int player, char* msg)
     int log = APP_LOG_429930;
     if (log && field_1c)
         ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)M_42DB70(player), msg + 0x11);
+}
+
+// 0x45B600 — the 0xA50-byte close-game-screens dialog.
+class T45B600Dlg {
+public:
+    T45B600Dlg(void* parent, int a2, int a3, int a4); // 0x45B600
+    void M_45C2F0(int player, int state);             // 0x45C2F0
+    char pad_0[0xa50];
+};
+extern int g_75ff38;
+extern int __cdecl sub_5FD067(char* a1);   // atoi
+// DirectPlay system message (DPMSG_CREATEPLAYERORGROUP / DESTROY... prefix).
+struct T429A50Msg {
+    unsigned int type;            // +0x00 DPSYS_*
+    int playerType;               // +0x04
+    int id;                       // +0x08 DPID
+    int current;                  // +0x0C
+    void* data;                   // +0x10
+    int dataSize;                 // +0x14
+    int nameSize;                 // +0x18 DPNAME
+    int nameFlags;                // +0x1C
+    char* shortName;              // +0x20
+    char* longName;               // +0x24 "<slot digit><Y/N>..."
+};
+struct T429A50Drop { unsigned int slot; int id; int pad; unsigned int turn; };   // message 0x4B
+typedef void (__cdecl *Log2Fn_429A50)(int h, const char* s);
+typedef void (__cdecl *Log3Fn_429A50)(int h, const char* fmt, int a);
+typedef void (__cdecl *Log4Fn_429A50)(int h, const char* fmt, int a, int b);
+typedef void (__cdecl *Log3LFn_429A50)(int h, int lvl, const char* fmt);
+typedef void (__cdecl *Log5Fn_429A50)(int h, int lvl, const char* fmt, int a, int b);
+typedef void (__cdecl *Log5SFn_429A50)(int h, int lvl, const char* fmt, char* a, int b);
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+
+// 0x429A50 — DirectPlay system message: create player (pick/validate the
+// slot from the long name, register it, send the shared data), destroy
+// player (open the close-game dialog, drop him; the host tells everyone),
+// host migration, session lost, and log lines for the rest.
+static inline unsigned char Lost_429A50(C_global_66451C* c)
+{
+    int me = c->M_42D470();
+    return g_6645c4->array_1095[me];
+}
+WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
+void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
+{
+    T429A50Msg* msg = (T429A50Msg*)buf;
+    void* scr;
+    unsigned int slot;
+    int tag;
+    char num[2];
+    T429A50Drop m;
+    char name[260];
+
+    if (!field_10e4) {
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "!MP in DPANALYSIS");
+        return;
+    }
+    ((Log3Fn_429A50)sub_4378C0)(g_669558, "DP Sys Msg %d", msg->type);
+    switch (msg->type) {
+    case 3:
+        a3 = msg->id;
+        if (field_1e38 == 5 || field_10c8 > 6) {
+            text_fc5[0] = 'I';
+            M_427550(msg->id, text_fc5, 1, 0, 0, 1);
+            break;
+        }
+        if (!field_1c)
+            break;
+        tag = 0xe;
+        if (field_1e31) {
+            num[0] = msg->longName[0];
+            num[1] = 0;
+            if (sub_5FD067(num) == 1) {
+                if (M_42DBB0()) {
+                    char host[2];
+                    host[0] = field_1179;
+                    host[1] = 0;
+                    slot = sub_5FD067(host);
+                } else
+                    slot = field_2c40;
+            } else
+                slot = sub_5FD067(num);
+            ((Log5SFn_429A50)sub_4378C0)(field_160c, 8, "CREATEPLAYERORGROUP: player name %s, NewPlayer %d",
+                                          msg->longName, slot);
+            if (!M_42DBB0()) {
+                if (!recs_2c74[sub_5FD067(num)].field_0 || recs_2c74[sub_5FD067(num)].field_4 != 1) {
+                    if (recs_2c74[sub_5FD067(num)].field_4 != 1)
+                        ((Log5Fn_429A50)sub_4378C0)(field_160c, 8,
+                            "Rejecting player - mHeaderInfo.playerSave[%d].type = %d", sub_5FD067(num),
+                            recs_2c74[sub_5FD067(num)].field_4);
+                    if (!recs_2c74[sub_5FD067(num)].field_0)
+                        ((Log3LFn_429A50)sub_4378C0)(field_160c, 8,
+                            "Rejecting player because he is not valid in the header");
+                reject:
+                    M_428460(0x17d3);
+                    text_fc5[0] = 'I';
+                    M_427550(msg->id, text_fc5, 1, 0, 0, 1);
+                    M_42F0E0();
+                    break;
+                }
+            }
+            if (array_1fb4[slot] == 1) {
+                ((Log3LFn_429A50)sub_4378C0)(field_160c, 8, "Rejecting player because his slot is closed");
+                goto reject;
+            }
+            array_2014[field_10e0] = field_2c40;
+            ((Log5Fn_429A50)sub_4378C0)(field_160c, 8, "1: PlayerOptions.SavedPos[%d] = %d", field_10e0,
+                                         array_2014[field_10e0]);
+            tag = sub_5FD067(num);
+            if (msg->longName[1] == 'N')
+                array_267C[slot] = 0;
+            else if (msg->longName[1] == 'Y')
+                array_267C[slot] = 1;
+        } else {
+            for (slot = 1; slot <= count_12d8; slot++)
+                if (array_1fb4[slot] == 0)
+                    goto found;
+            goto reject;
+        }
+    found:
+        if (slot == 0 || field_1e38 != 3)
+            goto reject;
+        M_42DEC0(slot, msg->id, (int)msg->shortName, (int)msg->longName);
+        array_1e44[slot] = a3;
+        array_1fb4[slot] = 2;
+        field_1e30 = 1;
+        flags_1fdc[slot] = 0;
+        array_2014[field_10e0] = field_2c40;
+        ((Log5Fn_429A50)sub_4378C0)(field_160c, 8, "2: PlayerOptions.SavedPos[%d] = %d", field_10e0,
+                                     array_2014[field_10e0]);
+        array_2014[slot] = tag;
+        ((Log5Fn_429A50)sub_4378C0)(field_160c, 8, "3: PlayerOptions.SavedPos[%d] = %d", slot, tag);
+        M_4256C0();
+        M_42F130(slot, 1);
+        field_1e30 = 1;
+        a_1de0[slot] = 0;
+        M_42AF90(slot);
+        M_428C20(0, 1);
+        if (!M_42DBB0() && array_267C[slot] && field_1e31) {
+            strcpy(name, text_26cc);
+            M_4312B0(slot, name, 2);
+        }
+        time_34fc[slot] = timeGetTime();
+        break;
+    case 0x21:
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "delete player of group.");
+        break;
+    case 5:
+        a3 = msg->id;
+        slot = FindPlayer_430F40(a3);
+        if (M_42D580(slot) == 2 && !arr_13bc[slot] && !field_206c && field_10c8 > 7 && !g_75ff38
+            && !Lost_429A50(this) && g_6645c4->field_41c
+            && !g_6645c4->field_41c->game_state_29 && (scr = g_6645c4->field_149c) != 0 && !field_4764) {
+            field_4764 = 1;
+            field_4734 = field_10c8;
+            g_6645c4->M_5B1560(0);
+            g_66EA48.M_49F770("Game Screen", 0);
+            field_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
+            field_4764 = 0;
+        }
+        if (field_206c)
+            ((T45B600Dlg*)field_206c)->M_45C2F0(slot, 4);
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "DPMSG_DESTRPYPLAYERORGROUP  (to debug dropping players)");
+        ((Log3Fn_429A50)sub_4378C0)(g_669558, "FROM Player ID =\t\t%d ", msg->id);
+        ((Log3Fn_429A50)sub_4378C0)(g_669558, "Equates to our player # %d ", slot);
+        ((Log3Fn_429A50)sub_4378C0)(g_669558, "Program state is        %d ", field_1e38);
+        if (M_42D610(slot) && !arr_13bc[slot]) {
+            array_3630[slot] = 1;
+            if (slot == field_10e0) {
+                M_428460(0x17bb);
+                for (unsigned int i = 1; i <= count_12d8; i++)
+                    array_3630[i] = 1;
+                if (field_1e38 != 3 || field_10c8 > 7)
+                    g_6645c4->field_41c->M_5CD6B0();
+            } else
+                M_428470(0x17bc, slot);
+        }
+        if (!field_1c)
+            break;
+        m.slot = slot;
+        m.id = msg->id;
+        m.turn = field_10c8;
+        ((Log4Fn_429A50)sub_4378C0)(g_669558, "HOST Send to all - drop player %d ID=%d ", slot, msg->id);
+        M_42BAF0(0, 0x4b, (int)&m, 0x10, 0);
+        if (slot > 0 && !arr_13bc[m.slot]) {
+            M_429770(slot, a3);
+            ((Log5Fn_429A50)sub_4378C0)(field_160c, 1,
+                "DropDeadPlayer() called from DPSYS_DESTROYPLAYERORGROUP, player %d, on turn %d", m.slot,
+                field_10c8);
+        }
+        break;
+    case 0x101:
+        if (field_1e38 != 3 && field_10c8 >= 6) {
+            ((Log2Fn_429A50)sub_4378C0)(g_669558, "Assumed host");
+            if (M_42D580(field_2008) == 2 && !arr_13bc[field_2008] && !field_206c && field_10c8 > 7
+                && !g_75ff38 && !g_6645c4->array_1095[M_42D470()] && g_6645c4->field_41c
+                && !g_6645c4->field_41c->game_state_29 && (scr = g_6645c4->field_149c) != 0
+                && !field_4764) {
+                field_4764 = 1;
+                field_4734 = field_10c8;
+                g_6645c4->M_5B1560(0);
+                g_66EA48.M_49F770("Game Screen", 0);
+                field_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
+                field_4764 = 0;
+            }
+            if (field_206c)
+                ((T45B600Dlg*)field_206c)->M_45C2F0(field_2008, 4);
+            field_1c = 1;
+            field_2008 = field_10e0;
+            M_427410(1);
+            M_42F0E0();
+            M_42FBD0(g_665340, 0);
+            M_4256C0();
+            M_428470(0x17ba, field_10e0);
+            M_4262E0();
+            M_428C20(0, 0);
+        } else {
+            ((Log2Fn_429A50)sub_4378C0)(g_669558, "Host (other) Exit before game start");
+            M_428460(0x17b2);
+            M_42FBD0(g_665340, 1);
+        }
+        break;
+    case 0x31:
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "COMM:Host session lost.");
+        field_1e30 = 1;
+        M_42F0E0();
+        M_428460(0x17b2);
+        break;
+    case 7:
+    case 0x105:
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "Add/delete player of group.");
+        break;
+    case 0x109:
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "DP Chat Msg");
+        break;
+    case 0x103:
+        M_42F0E0();
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "Set player or group name");
+        M_428460(0x17ae);
+        break;
+    case 0x107:
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "Secure message dp");
+        break;
+    case 0x104:
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "Set Sessino Description");
+        break;
+    case 0x108:
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, "START SESSION MESSAGE RCVD. ");
+        ((Log2Fn_429A50)sub_4378C0)(g_669558, " *** NOTICE ***");
+        break;
+    case 0x102:
+        break;
+    default:
+        ((Log3Fn_429A50)sub_4378C0)(g_669558, "COMM:Unknown system message. %d", msg->type);
+        break;
+    }
 }
 
 // 0x42A630 — 'Y'/'N' per slot from the +0x18 table (0x422D70), to 0x42A6E0.
@@ -4295,13 +4892,7 @@ void C_global_66451C::Clear206C_431D90()
     *(int*)((char*)this + 0x206c) = 0x0;
 }
 
-// 0x45B600 — the 0xA50-byte close-game-screens dialog.
-class T45B600Dlg {
-public:
-    T45B600Dlg(void* parent, int a2, int a3, int a4); // 0x45B600
-    void M_45C2F0(int player, int state);             // 0x45C2F0
-    char pad_0[0xa50];
-};
+// (T45B600Dlg: the close-game dialog view is defined above 0x429A50.)
 extern int g_75ff38;
 typedef void (__cdecl *Log3Fn_431DA0)(int h, int lvl, const char* fmt);
 

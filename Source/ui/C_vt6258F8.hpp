@@ -183,11 +183,17 @@ public:
     virtual void slot87_4FAB10();             // +0x15C refresh
     virtual void slot88_4FF020();             // +0x160
     virtual void slot_89();                   // +0x164 (0x4F5AB0)
-    virtual void slot90_4F8000();             // +0x168
+    virtual int slot90_4F8000(int a);         // +0x168
     virtual void slot91_4F8710();             // +0x16C
     virtual void slot92_4FE3B0(int a1);       // +0x170
 
-    char pad_484[0x810 - 0x484];
+    char pad_484[0x7e4 - 0x484];
+    int field_7e4;                // +0x7E4 music pending (0x4F6C50)
+    C_vt621F6C* field_7e8;        // +0x7E8 deferred notify: who
+    int field_7ec;                // +0x7EC deferred notify: code
+    int field_7f0;                // +0x7F0 deferred notify: id1
+    int field_7f4;                // +0x7F4 deferred notify: id2
+    char pad_7f8[0x810 - 0x7f8];
     C_pnl_txt* field_810;         // +0x810 title
     char pad_814[0x840 - 0x814];
     C_pnl_txt* field_840[8];      // +0x840 per-player name labels
@@ -219,9 +225,10 @@ public:
     C_vt621F6C* field_ac8;        // +0xAC8 (tab ring member)
     char pad_acc[0xad4 - 0xacc];
     C_vt621F6C* field_ad4;        // +0xAD4 (tab ring member)
-    char pad_ad8[0xadc - 0xad8];
+    C_vt621F6C* field_ad8;        // +0xAD8 button (0x4F6C50: busy)
     C_vt621F6C* field_adc;        // +0xADC (tab ring member)
-    char pad_ae0[0xae8 - 0xae0];
+    C_vt621F6C* field_ae0;        // +0xAE0 button (0x4F6C50: leave)
+    char pad_ae4[0xae8 - 0xae4];
     C_pnl_txt* field_ae8;         // +0xAE8 label/drop-down pairs
     C_vt622744* field_aec;
     C_pnl_txt* field_af0;
@@ -283,7 +290,7 @@ public:
     int field_d1c;                // +0xD1C (0x5C21A0 of the table)
     int field_d20;                // +0xD20 selectable player count
     int field_d24;                // +0xD24
-    char pad_d28[0xd2c - 0xd28];
+    C_vt621F6C* field_d28;        // +0xD28 button (0x4F6C50: IP dialog)
     C_pnl_btn* field_d2c;         // +0xD2C
     C_vt621F6C* field_d30;        // +0xD30 button
     int field_d34;                // +0xD34 ready flag
@@ -302,6 +309,9 @@ public:
 
     void M_4F6B70(int a);
     void Countdown_4F6BE0(int code);
+    int Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
+    void M_4FDEA0();
+    void M_4FED00();
     int M_4F9170(int a);          // returns nonzero when it handled the request
     void M_4F8D70();              // random colour slots for the humans
     void M_4F8EE0();              // "IPDialog": list our host addresses

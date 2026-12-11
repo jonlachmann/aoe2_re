@@ -57,7 +57,7 @@ public:
     void* field_148c;             // +0x148C saved palette
     char pad_1490[4];             // +0x1490
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
-    char pad_1498[0x149C - 0x1498];
+    int field_1498;               // +0x1498 debug info display (0x5A7950)
     void* field_149c;             // +0x149C
     char pad_14a0[0x17B0 - 0x14a0]; // +0x14A0..+0x17B0
     char name_17B0[0x104];        // +0x17B0 (0x5B2EA0)

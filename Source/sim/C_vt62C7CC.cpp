@@ -28,18 +28,33 @@ C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
 // C_vt62C7CC (main view, derives the 0x62D080 game view) slot overrides: one
 // local view. Slots 8 (+0x20 set redraw), 63 (+0xFC), +0x10C world, +0x110 map.
 struct G62C7CCType {
-    char pad0[0x10];
+    char pad0[4];
+    unsigned char f4;             // +0x04 master type (0x50 building)
+    char pad5[0x10 - 5];
     short id_10;                  // +0x10
     char pad12[0x95 - 0x12];
     unsigned char f95;            // +0x95
     char pad96;
     unsigned char f97;            // +0x97
+    char pad98[0x134 - 0x98];
+    float range_134;              // +0x134 max range
+    char pad138[0x158 - 0x138];
+    float min_158;                // +0x158 min range
 };
 struct G62C7CCObj {
-    char pad0[8];
+    char pad0[4];
+    int id_4;                     // +0x04
     G62C7CCType* type_8;          // +0x08
-    char padc[0x48 - 0xc];
+    char padc[0x36 - 0xc];
+    unsigned char f36;            // +0x36
+    char pad37;
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad44[0x48 - 0x44];
     unsigned char f48;            // +0x48
+    char pad49[0x1c4 - 0x49];
+    G62C7CCObj* f1c4;             // +0x1C4 (type 0x50)
 };
 class G62C7CCMap {
 public:
@@ -57,13 +72,26 @@ public:
     V4_7CCW(0) V4_7CCW(1) V4_7CCW(2) V4_7CCW(3) V4_7CCW(4) V4_7CCW(5) V4_7CCW(6) V4_7CCW(7)
     V4_7CCW(8) V4_7CCW(9) V4_7CCW(a) V4_7CCW(b) V4_7CCW(c) V4_7CCW(d)
 #undef V4_7CCW
-    virtual void w_e0(); virtual void w_e4(); virtual void w_e8();
+    virtual void w_e0();
+    virtual char Cmd_E4(G62C7CCObj* o);                           // +0xE4
+    virtual char Cmd_E8(G62C7CCObj* o);                           // +0xE8
     virtual bool Path_EC(unsigned char n, float* xs, float* ys);  // +0xEC
+    virtual char Cmd_F0(float x, float y);                        // +0xF0
     char pad_04[0x74 - 4];
     class G73C0Type** types_74;   // +0x74
-    char pad_78[0x1a4 - 0x78];
-    int f1a4;                     // +0x1A4
+    char pad_78[0x9c - 0x78];
+    int id_9c;                    // +0x9C player id
+    char pad_a0[0x1a4 - 0xa0];
+    int f1a4;                     // +0x1A4 selected object
+    G62C7CCObj* sel_1a8[40];      // +0x1A8
+    int f248;                     // +0x248
+    int count_24c;                // +0x24C
     void M_4AD800();
+    char Cmd_59F030(float x, float y);
+    char Cmd_59F2A0(G62C7CCObj* o);
+    char Cmd_59F400(G62C7CCObj* o);
+    char Cmd_59F490(float x, float y);
+    char Cmd_59F500(G62C7CCObj* o);
 };
 struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; int f10; };
 
@@ -129,6 +157,32 @@ int C_vt62C7CC::Slot37_5C5520(int a, int b, int c, int d)
     return Base_5DF7F0(a, b, c, d);
 }
 
+class G7840Cmd {                  // world +0x68 command issuer
+public:
+    void M_58E4A0(void* obj, int id, int a, int b, int c, float x, float y, int d);
+    void M_58E5E0(void** objs, short n, float x, float y, char c, int d);
+    void M_58E700(short player, unsigned char snd, int id, float x, float y);
+    void M_58E7D0(void** objs, short n, int id, float x, float y);
+};
+// local view kept: C_cluster_524360 declares 0x5247B0's z as int and 0x5247E0
+// as a stdcall free function; the main view calls both as thiscall members.
+class G62C7CCMarks {               // world +0x70 map marker list
+public:
+    void Move_5247B0(int node, float x, float y, float z);
+    void Show_5247E0(int node, int on);
+};
+struct G68A0Map {
+    char pad0[0x10];
+    unsigned int flags_10;        // +0x10
+    char pad14[0x68 - 0x14];
+    G7840Cmd* cmd_68;             // +0x68
+    char pad6c[0x70 - 0x6c];
+    G62C7CCMarks* marks_70;       // +0x70
+    G62C7CCObj* Find_5EA420(int id);
+};
+struct G7A00Hit { int id; short level; short prio; short s8; short sa; };
+extern G7A00Hit g_771f08[64];
+
 // 0x5C55D0 — slot 40: in game modes 4..7, 0x5C56B0 code 1, else the base 0x5DFF50.
 MATCH_FUNC(0x5C55D0)
 int C_vt62C7CC::Slot40_5C55D0(int a, int b, int c, int d)
@@ -152,6 +206,392 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
         return r;
     return Base_5E0C90(a, b, c, d);
 }
+
+// 0x5C56B0 — main view command click (callers 0x5C55D0/0x5C5640 pass code 1):
+// in game modes 4..7 (and 0x41F660 clear), by the app screen +0x1DC: issue the
+// pending command (attack, repair, gather, unload, flare/waypoint, ...) at the
+// screen point (x, y) for the selection, with sound 3 when it is refused.
+// WIP, structurally complete (ours 4160 B vs 3793, ~630 diff lines). The
+// original cross-jumps the per-case "sound 3 / slot +0x10 / return 1" tails into
+// three shared copies (0x5C5947, 0x5C59AA, 0x5C64A2); ours keeps more copies
+// because scratch-register rotation differs (e.g. 0x6F's tail loads the vptr
+// into eax, original edx). 0x64 written with the Pick failure as else-arm (the
+// original's shape: it jumps into 0x5C64A6) loses the whole-function ebp zero
+// register, so it is an early return here. Frame 0x28 vs 0x20: objs/n should
+// share the x/y param homes (they do when declared inside the Pick block, but
+// the `special:` tail needs them in scope). Case 0xC exists (inner jump table
+// starts at 0xC).
+#ifndef MATCHED_NATIVE
+extern int g_740680;
+#include "app/C_vt61CE24.hpp"
+#include "game/C_global_66451C.hpp"
+WIP_FUNC(0x5C56B0)
+int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
+{
+    int mode = g_6645c4->field_1D8;
+    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
+        return 0;
+    if (g_6645c4->Hook_41F660(0))
+        return 0;
+    int scr = g_6645c4->field_1DC;
+    G62C7CCPick pick;
+    G62C7CCObj* obj;
+    switch (scr) {
+    case 7:
+        if (g_6645c4->field_1E0 != 0x65)
+            return 0;
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        Click_5C7840(x, y);
+        return 1;
+    case 0x70:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        Click_5C7840(x, y);
+        return 1;
+    case 0x64:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33) {
+                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->slot_004(0, 0);
+                return 1;
+            }
+            Snap_5E2690(&pick);
+            for (int i = 0; i < world_10c->count_24c; i++) {
+                obj = world_10c->sel_1a8[i];
+                if (obj && obj->type_8->f4 >= 0x46 && ((C_vt61CE24*)obj)->AI_52BDA0()) {
+                    G62C7CCType* t = obj->type_8;
+                    float dist = ((C_vt61CE24*)obj)->Dist_52B510(pick.x, pick.y, 0);
+                    if (dist < t->min_158) {
+                        g_6645c4->slot_017(0xbfb, world_10c->id_9c);
+                        break;
+                    }
+                    if (dist > t->range_134 && (float)((C_vt61CE24*)obj)->Get_48E2D0() == 0.0f) {
+                        g_6645c4->slot_017(0xbfc, world_10c->id_9c);
+                        break;
+                    }
+                }
+            }
+            if (world_10c->Cmd_59F030(pick.x, pick.y))
+                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+            else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x66:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (!Order_120(x, y, 0, 0x69, 0))
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x65:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (!Order_120(x, y, 0, 0x68, 0))
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x67:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (!Order_120(x, y, 0, 7, 0))
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x6e:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            obj = Find_130(x, y, 0, -1, 0, 0, 0, 0);
+            if (obj && world_10c->Cmd_59F500(obj)) {
+                int id = obj->id_4;
+                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                    id = obj->id_4;
+                Flash_5D3AA0(id, 0x5dc, 2, 2);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x68:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            obj = Find_130(x, y, 0, 0x6a, 0, 0, 0, 0);
+            if (obj && world_10c->Cmd_59F2A0(obj)) {
+                int id = obj->id_4;
+                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                    id = obj->id_4;
+                Flash_5D3AA0(id, 0x5dc, 2, 2);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x71:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            obj = Find_130(x, y, 0, 3, 0, 0, 0, 0);
+            if (obj) {
+                if (obj->type_8->f4 == 0x50 && obj->f1c4)
+                    obj = obj->f1c4;
+                if (world_10c->Cmd_59F400(obj))
+                    Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
+                else
+                    g_6645c4->M_4222C0(3, 0, 0);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x69:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Snap_5E2690(&pick);
+                if (world_10c->Cmd_59F490(pick.x, pick.y))
+                    M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                else
+                    g_6645c4->M_4222C0(3, 0, 0);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x82:
+    case 0x83:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Snap_5E2690(&pick);
+                void* objs;
+                int n;
+                if (((C_vt622368_VT*)world_10c)->V42(&objs, &n, -1, -1, -1, -1, scr == 0x83, 0)) {
+                    if (scr == 0x83)
+                        map_108->cmd_68->M_58E5E0((void**)objs, n, pick.x, pick.y, 1,
+                                                  g_6645c4->field_1E0);
+                    else
+                        map_108->cmd_68->M_58E5E0((void**)objs, n, pick.x, pick.y, 0, -1);
+                    M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                } else
+                    g_6645c4->M_4222C0(3, 0, 0);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x84:
+    case 0x85:
+    case 0x86:
+    case 0x87:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (world_10c->f1a4 && Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Snap_5E2690(&pick);
+                char st = 0;
+                switch (scr) {
+                case 0x84: st = 3; break;
+                case 0x85: st = 4; break;
+                case 0x86: st = 5; break;
+                case 0x87: st = 6; break;
+                }
+                map_108->cmd_68->M_58E5E0((void**)&world_10c->f1a4, 1, pick.x, pick.y, st,
+                                          g_6645c4->field_1E0);
+                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+        }
+        g_6645c4->slot_004(0, 0);
+        return 1;
+    case 0x6b:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            obj = Find_130(x, y, 0, 0xd, 0, 0, 0, 0);
+            if (obj && world_10c->Cmd_E4(obj)) {
+                int id = obj->id_4;
+                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                    id = obj->id_4;
+                Flash_5D3AA0(id, 0x5dc, 2, 2);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x6a:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            obj = Find_130(x, y, 0, 2, 1, 0, 0, 0);
+            if (obj && world_10c->Cmd_E8(obj)) {
+                int id = obj->id_4;
+                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                    id = obj->id_4;
+                Flash_5D3AA0(id, 0x5dc, 2, 2);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x6c:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Snap_5E2690(&pick);
+                if (world_10c->Cmd_F0(pick.x, pick.y))
+                    M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                else
+                    g_6645c4->M_4222C0(3, 0, 0);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    case 0x6d:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            if (d && count_974 < 9) {
+                if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                    Snap_5E2690(&pick);
+                    Flare_5C53E0(pick.x, pick.y);
+                    return 1;
+                }
+                g_6645c4->M_4222C0(3, 0, 0);
+                return 1;
+            }
+            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Snap_5E2690(&pick);
+                Waypoint_5C5440(pick.x, pick.y);
+                return 1;
+            }
+            g_6645c4->M_4222C0(3, 0, 0);
+            M_5C5500();
+        }
+        return 1;
+    case 0x6f:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            G62C7CCObj* sel = (G62C7CCObj*)world_10c->f1a4;
+            if (sel) {
+                void* t;
+                void* alt1 = 0;
+                void* alt2 = 0;
+                int hit;
+                void* objs;
+                int n;
+                switch (sel->type_8->id_10) {
+                case 0x6d: t = world_10c->types_74[0x53]; break;
+                case 0x2d:
+                    t = world_10c->types_74[0xd];
+                    alt1 = world_10c->types_74[0x15];
+                    alt2 = world_10c->types_74[0x11];
+                    break;
+                case 0x68: t = world_10c->types_74[0x7d]; break;
+                case 0x65: t = world_10c->types_74[0x1c0]; break;
+                case 0x57: t = world_10c->types_74[4]; break;
+                case 0x31: t = world_10c->types_74[0x23]; break;
+                case 0x52: t = world_10c->types_74[8]; break;
+                case 0x54: t = world_10c->types_74[0x80]; break;
+                case 0xc:
+                default: t = world_10c->types_74[0x4a]; break;
+                }
+                obj = Find_130(x, y, &hit, -1, 0, t, sel, 1);
+                if (!obj && alt1)
+                    obj = Find_130(x, y, &hit, -1, 0, alt1, (void*)world_10c->f1a4, 1);
+                if (!obj && alt2)
+                    obj = Find_130(x, y, &hit, -1, 0, alt2, (void*)world_10c->f1a4, 1);
+                if (obj) {
+                    if (obj->type_8->f4 == 0x50 && obj->f1c4)
+                        obj = obj->f1c4;
+                } else {
+                    int cnt = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
+                    if (cnt > 0) {
+                        int selId = ((G62C7CCObj*)world_10c->f1a4)->id_4;
+                        for (int i = 0; i < cnt; i++) {
+                            int id = g_771f08[i].id;
+                            G62C7CCObj* o = map_108->Find_5EA420(id);
+                            if (o && o->type_8->f4 == 0x50 && o->f1c4)
+                                id = o->f1c4->id_4;
+                            if (id == selId) {
+                                if (g_771f08[i].level == 1 || g_771f08[i].level == 2)
+                                    obj = (G62C7CCObj*)world_10c->f1a4;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (obj || Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                    Snap_5E2690(&pick);
+                    if (((C_vt622368_VT*)world_10c)->V42(&objs, &n, 3, -1, -1, -1, 0, 0)) {
+                        if (obj) {
+                            if (!hit || (float)((C_vt61CE24*)obj)->Get_48E2D0() <= 0.0f)
+                                goto special;
+                            pick.x = obj->x_38;
+                            pick.y = obj->y_3c;
+                        }
+                        map_108->cmd_68->M_58E7D0((void**)objs, n, -1, pick.x, pick.y);
+                        M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                        if (g_740680) {
+                            map_108->marks_70->Move_5247B0(g_740680, pick.x, pick.y, -1.0f);
+                            map_108->marks_70->Show_5247E0(g_740680, 1);
+                        }
+                    common:
+                        g_6645c4->M_4222C0(0x1a, 0, 0);
+                        SetRedraw(1);
+                    } else
+                        g_6645c4->M_4222C0(3, 0, 0);
+                }
+                g_6645c4->slot_004(0, 0);
+                return 1;
+            special:
+                if (g_6645c4->field_1E0 == 1 && (obj->f36 & 1)) {
+                    map_108->cmd_68->M_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
+                    if (g_740680)
+                        map_108->marks_70->Show_5247E0(g_740680, 0);
+                } else {
+                    map_108->cmd_68->M_58E7D0((void**)objs, n, obj->id_4, obj->x_38, obj->y_3c);
+                    Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
+                    if (g_740680) {
+                        map_108->marks_70->Move_5247B0(g_740680, obj->x_38, obj->y_3c,
+                                                       obj->z_40);
+                        map_108->marks_70->Show_5247E0(g_740680, 1);
+                    }
+                }
+                goto common;
+            }
+        }
+        return 1;
+    case 0x88:
+        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        if (mode_f0 == 1 || mode_f0 == 2) {
+            M_5E2850();
+            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Snap_5E2690(&pick);
+                map_108->cmd_68->M_58E700((short)world_10c->id_9c,
+                                          (unsigned char)g_664520->M_42D470(), -1, pick.x, pick.y);
+                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->slot_004(0, 0);
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 // 0x5C66F0 — slot 41 (double click): on screen 0, pick an own unit or building
 // (class 3/4, not type class 0x1B) at (x, y); without ctrl/shift clear the
@@ -253,11 +693,6 @@ int C_vt62C7CC_66F0::Slot41_5C66F0(int x, int y, int ctrl, int shift)
 // `ann` spilled as in the original.
 extern int g_74079c;
 extern int g_7407a0;
-class G7840Cmd {                  // world +0x68 command issuer
-public:
-    void M_58E4A0(void* obj, int id, int a, int b, int c, float x, float y, int d);
-};
-struct G68A0Map { char pad0[0x10]; unsigned int flags_10; char pad14[0x68 - 0x14]; G7840Cmd* cmd_68; };
 class G68A0Type {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -624,8 +1059,6 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
 // 0x5C7A00 — C_vt62C7CC (main view) hit list: the C_view hits (0x5D9B00) plus,
 // when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
 struct G7A00Obj { int f0; int id_4; };
-struct G7A00Hit { int id; short level; short prio; short s8; short sa; };
-extern G7A00Hit g_771f08[64];
 MATCH_FUNC(0x5C7A00)
 int C_vt62C7CC::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level,
                                   int need_id)

@@ -55,7 +55,9 @@ public:
     char field_4E;                // +0x4E
     char pad_4F[0x58 - 0x4F];
     int field_58;                 // +0x58
-    char pad_5C[0x6C - 0x5C];
+    char pad_5C[0x68 - 0x5C];
+    unsigned char field_68;       // +0x68 (0x52F8A0)
+    char pad_69[0x6C - 0x69];
     int field_6C;                 // +0x6C
     char pad_70[0x114 - 0x70];
     int field_114;                // +0x114 resource-lookup result
@@ -114,7 +116,12 @@ public:
     int field_1F0;                // +0x1F0
     int field_1F4;                // +0x1F4
     int field_1F8;                // +0x1F8
-    char pad_1FC[0x214 - 0x1FC];
+    int field_1FC;                // +0x1FC rally point set (0x532030)
+    float f200;                   // +0x200 rally x
+    float f204;                   // +0x204 rally y
+    char pad_208[0x20C - 0x208];
+    int field_20C;                // +0x20C
+    char pad_210[0x214 - 0x210];
     int field_214;                // +0x214 group entry (0x52CF70)
     float field_218;              // +0x218
     char pad_21C;
@@ -285,5 +292,7 @@ public:
     void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
     C_vt627428* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
     void M_52F020(int a1);
+    char FindSpot_532030(class T532C10Proto* p, float* ox, float* oy);
+    void Damage_52F8A0(int a1, int a2, float a3, class Owner531120* a4, class C_vt61E328* a5, int a6);  // slot +0x78
     void M_532CC0(int a1);
 };

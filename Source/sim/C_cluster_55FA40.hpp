@@ -84,21 +84,62 @@ struct List55FA40 {
     }
 };
 
-struct Type55FA40 { char pad[0x10]; short f10; char pad_12[0x16 - 0x12]; short f16; char pad_18[0x2c - 0x18]; float f2c; char pad_30[4]; float f34; char pad_38[0x180 - 0x38]; short f180; };
+struct Type55FA40 { char pad[0x10]; short f10; char pad_12[0x16 - 0x12]; short f16; char pad_18[0x2c - 0x18]; float f2c; char pad_30[4]; float f34; float f38; char pad_3c[0x180 - 0x3c]; short f180; };
 struct Info55FA40 { char pad[0x9c]; int f9c; };
 struct Obj55FA40;
 class Vt55FA40;
+// Unit type with the placement test slot +0x24 (0x561340).
+class Obj55FA40Type {
+public:
+    virtual void t00(); virtual void t04(); virtual void t08(); virtual void t0c();
+    virtual void t10(); virtual void t14(); virtual void t18(); virtual void t1c();
+    virtual void t20();
+    virtual char Blocked_24(Vt55FA40* player, float x, float y, int* hit, int a5, int a6, int a7,
+                            int a8, int a9, int a10, int a11, int a12);
+};
+// local view kept: T5E5CF0Map's tile struct is TU-private and lacks 0x481740.
+struct MapTile55FA40 { char pad_00[6]; unsigned char f6; char pad_07[0x1c - 7]; };
+class Map55FA40 {
+public:
+    unsigned char Terrain_481740(short x, short y);
+    char pad_00[0x8e8c];
+    MapTile55FA40** rows_8e8c;  // +8E8C
+};
 class World55FA40 {
 public:
     Obj55FA40* Find_5EA420(int id);
-    char pad_00[0x48];
+    char pad_00[0x34];
+    Map55FA40* map_34;          // +34
+    char pad_38[0x48 - 0x38];
     short count_48;             // +48 player count
     char pad_4a[2];
     Vt55FA40** players_4c;      // +4C
+    char pad_50[0x118 - 0x50];
+    unsigned int budget_118;    // +118 per-tick placement time budget (0x561340)
 };
 struct Ctx55FA40 {
     char pad_00[0x8c];
     GPTR(World55FA40) world_8c; // +8C
+};
+// Build-spot search state handed to 0x561340 (resumed across ticks).
+struct Place55FA40 {
+    int type_0;            // +0
+    float rad_4;           // +4
+    char name_8[0x100];    // +8
+    int a2_108;            // +108
+    int state_10c;         // +10C 1 = search in progress
+    int bestX_110;         // +110
+    int bestY_114;         // +114
+    int best_118;          // +118 best score
+    int x_11c;             // +11C next column
+    int rnd_120;           // +120
+    int u_124;             // +124
+    int zone_128;          // +128
+    int zone_12c;          // +12C
+    int cx_130;            // +130 search centre
+    int cy_134;            // +134
+    int box_138[4][2];     // +138 outer lo/hi, inner lo/hi
+    int step_158;          // +158 0x5633D0 progress (8 = done)
 };
 // 0x2C-byte record of the +0x2BC table.
 struct Rec55FA40 {
@@ -109,7 +150,12 @@ struct Rec55FA40 {
     unsigned char y_9;     // +9 tile y
     unsigned char z_a;     // +A tile z
     unsigned char b_b;     // +B owning player
-    char pad_0c[0x24 - 0xc];
+    short f_c;             // +C
+    char pad_0e[2];
+    int f10;               // +10
+    char f14;              // +14
+    char pad_15[3];
+    int f18, f1c, f20;     // +18
     unsigned int time_24;  // +24 (0x567A50)
     int f28;               // +28 (0x5685F0 tests == 1)
 };
@@ -203,7 +249,16 @@ public:
 class Grid55FA40 {
 public:
     int Get_473690(int x, int y);
+    void Save_473540(int fd);   // C_vt620BF8::Save_473540
     int Set_4736C0(int x, int y, int v);
+    // C_vt620BF8 methods with the byte-wide value params the callers push.
+    int Fill_473500(int value);
+    void Set_473AA0(unsigned char value);
+    int Lower_473930(int x, int y, unsigned char amount);
+    int FillRect_473710(int x1, int y1, int x2, int y2, unsigned char value);
+    int Raise_4737A0(int x, int y, unsigned char amount);
+    int FillRectAt_473820(int x1, int y1, int x2, int y2, unsigned char value);
+    int Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount);
 };
 struct Obj55FA40 {
     int f0;
@@ -213,7 +268,9 @@ struct Obj55FA40 {
     char pad_10[0x38 - 0x10];
     float x_38;            // +38
     float y_3c;            // +3C
-    char pad_40[0x4c - 0x40];
+    char pad_40[0x48 - 0x40];
+    unsigned char f48;     // +48 (0x5633D0: <= 2)
+    char pad_49[0x4c - 0x49];
     short f4c;             // +4C (0x566C80 switch)
     unsigned char kind_4e; // +4E (0x50: has a carrier at +0x1C4)
     char pad_4f[0x1c4 - 0x4f];
@@ -234,12 +291,16 @@ public:
     virtual int Check_1c(int);
     int M_4AB180(int id);   // 0x4AB180 (player object, C_vt622368)
     int Active_48F970();
-    char pad_04[0x88 - 4];
+    char pad_04[0x74 - 4];
+    class Obj55FA40Type** types_74; // +74 unit types
+    char pad_78[0x88 - 0x78];
     class Map55E640* map_88; // +88 terrain map (0x5DDB50)
     World55FA40* world_8c;  // +8C
     char pad_90[0x9c - 0x90];
     int id_9c;              // +9C
-    char pad_a0[0x1068 - 0xa0];
+    char pad_a0[0x9fc - 0xa0];
+    short f9fc;             // +9FC (0x5633D0)
+    char pad_9fe[0x1068 - 0x9fe];
     char* ai_1068;          // +1068 AI player (its +0x1658 is a C_cluster_55FA40)
 };
 class Unit55FA40 {
@@ -248,16 +309,21 @@ public:
 };
 class Attr55FA40 {
 public:
+    char pad_00[0xf8];
+    List55FA40 list_f8;    // +F8 (C_vt629C5C)
     int Get_579640(int i);
+    void Paint_580290(Grid55FA40* map);   // C_vt629C5C::Paint_580290
 };
 class Player55FA40 {
 public:
     Unit55FA40* Find_410F40(int, int, int, int, int, int, int, int, int, int);
+    Obj55FA40* Get_410F20(int key);
     char pad_00[0xf0];
     Vt55FA40* f0f0;        // +F0
-    char pad_f4[0x40e4 - 0xf4];
+    char pad_f4[0x1348 - 0xf4];
+    char rules_1348[0x40e4 - 0x1348]; // +1348 C_vt61D460 (0x40CFE0)
     Attr55FA40 attrs;      // +40E4
-    char pad_40e5[0x5278 - 0x40e5];
+    char pad_41ec[0x5278 - 0x41ec];
     GPTR(Ctx55FA40) ctx_5278;   // +5278
 };
 
@@ -265,10 +331,14 @@ class C_cluster_55FA40 {
 public:
     char pad_00[0x100];
     Player55FA40* player_100;   // +100
-    char pad_104[0x2ac - 0x104];
+    int f104;                   // +104
+    int a108[40];               // +108
+    int f1a8;                   // +1A8
+    int a1ac[8][4];             // +1AC
+    int a22c[8][4];             // +22C
     int width_2ac;              // +2AC (lazily cached, 0x55F910)
     int height_2b0;             // +2B0 (lazily cached, 0x55F940)
-    char pad_2b4[4];
+    int f2b4;                   // +2B4
     int count_2b8;              // +2B8
     GPTR(Rec55FA40) recs_2bc;   // +2BC
     List55FA40 list_2c0;        // +2C0
@@ -281,35 +351,46 @@ public:
     List55FA40 list_338;        // +338
     int counts_348[750];        // +348 per unit class (+0x10) counts
     int count_f00;              // +F00
-    char pad_f04[0xf14 - 0xf04];
+    int last_f04[2];            // +F04 last wall spot (0x561340)
+    int prev_f0c[2];            // +F0C the one before
     int count_f14;              // +F14 entries in recs_f18
     Rec8_55FA40* recs_f18;      // +F18
     int cur_f1c;                // +F1C slot being stepped (0x562790)
     Slot55FA40 slots_f20[2];    // +F20 0x2C-byte slots (0x562520/0x562550; count unknown)
     int count_f78;              // +F78 entries in recs_f7c
     GPTR(RecF7C_55FA40) recs_f7c; // +F7C
-    char pad_f80[0x1084 - 0xf80];
+    int f80;                    // +F80
+    char name_f84[0x100];       // +F84
     Cell55FA40 cells_1084[4][4]; // +1084 4x4 map-sector counters (0x5654B0)
     int** lists_1144;           // +1144 per-index id arrays (0x566470)
     int* counts_1148;           // +1148 their lengths
     Rec18_55FA40* recs_114c[4]; // +114C 0x18-byte record arrays (0x567C90)
     int counts_115c[4];         // +115C their lengths
     int caps_116c[4];           // +116C their capacities
-    char pad_117c[0x11bc - 0x117c];
+    int a117c[4];               // +117C
+    int a118c[4];               // +118C
+    int a119c[4];               // +119C
+    int a11ac[4];               // +11AC
     int best_11bc[4];           // +11BC best truncated distance per class
     int ids_11cc[4];            // +11CC matching record id per class
-    char pad_11dc[0x120c - 0x11dc];
-    char name_120c[0x104];      // +120C AI file name (0x55D4E0)
-    char pad_1310[0x1324 - 0x1310];
+    int f11dc;                  // +11DC
+    int a11e0[11];              // +11E0
+    char name_120c[0x100];      // +120C AI file name (0x55D4E0)
+    char a130c[9];              // +130C
+    char a1315[9];              // +1315
+    char pad_131e[2];
+    int f1320;                  // +1320
     int flag_1324;              // +1324 set by 0x567C90 (records 0)
     int flag_1328;              // +1328 (records 3)
     int flag_132c;              // +132C (records 2)
-    char pad_1330[0x1338 - 0x1330];
+    int f1330;                  // +1330
+    int f1334;                  // +1334
     int table_1338[8][0x66];    // +1338 per-player rows, indexed [player-1] (0x567B50)
     int arr_1ff8[8];            // +1FF8 (cleared by 0x567A50)
     int arr_2018[8];            // +2018
     int arr_2038[8];            // +2038
-    char pad_2058[0x2060 - 0x2058];
+    int f2058;                  // +2058
+    int f205c;                  // +205C
     List55FA40 list_2060;       // +2060
     List55FA40 list_2070;       // +2070
     List55FA40 list_2080;       // +2080
@@ -325,6 +406,7 @@ public:
     } tracks_2094;              // +2094 sentinel of the 0x569DD0 ring
 
     int Init_55D4E0();
+    int Save_55D920(int fd);
     int IsSet_55EAD0(int x, int y);
     void Mark_55E640(int x0, int y0, int x1, int y1);
     void Clear_55EB20(int x, int y);
@@ -350,6 +432,8 @@ public:
     int Class_5606C0(int id);
     int Map_560E10(int id);
     int Upgrade_5612F0(int id);
+    class Node40B540* Place_561340(class T5502B0Node* u, int a2, int type, float rad, char* name,
+                                   int lo, int hi, int cx, int cy, Place55FA40* st, unsigned int start);
     void SetSlot_562520(int i);
     int Pct_562580(int i);
     int Ratio_5625B0(int i);
@@ -415,5 +499,7 @@ public:
     int Get_567BE0(int index);
     int Get_55F910();
     int Get_55F940();
+    int Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
+                     unsigned int start, unsigned int budget, int* st);
 };
 

@@ -10,6 +10,9 @@
 #include "Function.hpp"
 #include "sim/C_cluster_5942E0.hpp"
 #include "ui/C_vt622060.hpp"
+#include "ui/C_pnl_btn.hpp"
+#include "ui/C_pnl_txt.hpp"
+#include "ui/T51E7F0Entry.hpp"
 
 struct TTechNodeB;
 
@@ -59,44 +62,117 @@ struct TTechNodeB {
     TTechNodeB* next;             // +0x534
 };
 
-// 0x290-byte cell of a row (5x5 per row).
+// 0x290-byte cell of a row (5x5 per row, from row +0x24), filled by 0x453FC0.
 struct TTechCell {
-    int f0;                       // +0x000
-    char pad_004[0x84 - 4];
-    char name_84[120];            // +0x084 full label ("a\nb")
-    char line1_fc[120];           // +0x0FC first label line
-    char line2_174[120];          // +0x174 second label line
-    char pad_1ec[0x1fc - 0x1ec];
-    int f1fc;                     // +0x1FC
-    char pad_200[0x244 - 0x200];
-    int f244;                     // +0x244
-    char pad_248[0x290 - 0x248];
+    int f0;                       // +0x000 row index
+    int f4;                       // +0x004 running item index
+    int id_8;                     // +0x008 unit/tech id (node-B t18)
+    int fc;                       // +0x00C row building (+0x0C)
+    int f10;                      // +0x010
+    char name_14[120];            // +0x014 unit name
+    char name_8c[120];            // +0x08C full label ("a\nb")
+    char line1_104[120];          // +0x104 first label line
+    char line2_17c[120];          // +0x17C second label line
+    int f1f4;                     // +0x1F4 record depth
+    int f1f8;                     // +0x1F8 record column
+    int f1fc;                     // +0x1FC state (node-B t7c)
+    int f200;                     // +0x200 (node-B t20c)
+    int kind_204;                 // +0x204 3 tech / 4 unit (node-B te0)
+    int f208;                     // +0x208
+    unsigned char b20c;           // +0x20C link count
+    char pad_20d[3];
+    int ids_210[5];               // +0x210 link ids
+    int kinds_224[5];             // +0x224 link kinds
+    int res_238[5];               // +0x238 0x459C90 results
+    int f24c;                     // +0x24C (node-B t270)
+    int f250;                     // +0x250 (node-B t39c)
+    int f254;                     // +0x254 (node-B t338)
+    int f258;                     // +0x258 (node-B t2d4)
+    int f25c;                     // +0x25C (node-B t400)
+    int f260;                     // +0x260 (node-B t464)
+    int f264;                     // +0x264 (node-B t4c8)
+    int f268;                     // +0x268 (node-B t1a8)
+    int f26c;                     // +0x26C
+    int f270;                     // +0x270 name string id
+    int f274;                     // +0x274
+    int f278;                     // +0x278
+    int f27c;                     // +0x27C
+    int f280;                     // +0x280
+    int f284;                     // +0x284
+    int f288;                     // +0x288
+    int f28c;                     // +0x28C
 };
 
-// 0x405C-byte row (+0x804 table).
+// 0x405C-byte row (+0x804 table), one per node-B.
 struct TTechRow {
-    char pad_00[0x10];
+    int f0;                       // +0x00 row index
+    int f4;                       // +0x04 (node-B +0x08)
+    int f8;                       // +0x08
+    int fc;                       // +0x0C building (node-B +0x0C)
     int f10;                      // +0x10
     int f14;                      // +0x14
     int f18;                      // +0x18
-    char pad_1c[0x2c - 0x1c];
-    TTechCell cell[5][5];         // +0x2C
-    char pad_403c[0x405c - 0x403c];
+    char pad_1c[0x24 - 0x1c];
+    TTechCell cell[5][5];         // +0x24
+    int f4034;                    // +0x4034 (node-B +0x52C)
+    char pad_4038[0x4050 - 0x4038];
+    int f4050;                    // +0x4050
+    int f4054;                    // +0x4054
+    int f4058;                    // +0x4058
 };
 
-// 0x2E8-byte column record (+0x7FC table).
+// 0x2E8-byte column record (+0x7FC table), one per node-A.
 struct TTechCol {
-    int f0;                       // +0x000
-    int id_4;                     // +0x004
-    char pad_008[0x9c - 8];
+    int f0;                       // +0x000 column index
+    int id_4;                     // +0x004 record id
+    int f8;                       // +0x008
+    int fc;                       // +0x00C
+    int f10;                      // +0x010
+    int f14;                      // +0x014
+    int f18;                      // +0x018 unit id
+    int f1c;                      // +0x01C
+    int f20;                      // +0x020
+    char name_24[120];            // +0x024 unit name
     char name_9c[120];            // +0x09C full label ("a\nb")
     char line1_114[120];          // +0x114 first label line
     char line2_18c[120];          // +0x18C second label line
-    char pad_204[0x214 - 0x204];
+    int f204;                     // +0x204
+    int f208;                     // +0x208
+    int f20c;                     // +0x20C
+    int f210;                     // +0x210
     int f214;                     // +0x214 label needs splitting
-    char pad_218[0x2bc - 0x218];
+    int f218;                     // +0x218
+    unsigned char b21c;           // +0x21C link count
+    char pad_21d[3];
+    int ids_220[5];               // +0x220 link ids
+    int kinds_234[5];             // +0x234 link kinds
+    int res_248[5];               // +0x248 0x459C90 results
+    int f25c;                     // +0x25C
+    int f260;                     // +0x260
+    int f264;                     // +0x264
+    int f268;                     // +0x268
+    int f26c;                     // +0x26C
+    int f270;                     // +0x270
+    int f274;                     // +0x274
+    int f278;                     // +0x278
+    int f27c;                     // +0x27C
+    int f280;                     // +0x280 name string id
+    int f284;                     // +0x284
+    int f288;                     // +0x288
+    int f28c;                     // +0x28C
+    int f290;                     // +0x290
+    int f294;                     // +0x294
+    int f298;                     // +0x298
+    int f29c;                     // +0x29C
+    int f2a0;                     // +0x2A0
+    int f2a4;                     // +0x2A4
+    int f2a8[5];                  // +0x2A8 prerequisites
     int f2bc;                     // +0x2BC
-    char pad_2c0[0x2e8 - 0x2c0];
+    char pad_2c0[0x2d8 - 0x2c0];
+    int f2d8;                     // +0x2D8
+    int f2dc;                     // +0x2DC
+    int f2e0;                     // +0x2E0
+    int f2e4;                     // +0x2E4
 };
 
 // Prerequisite list view passed to 0x456310 (count byte +0x0C, ids +0x10).
@@ -130,12 +206,26 @@ public:
     int M_4B28B0(int civ);
 };
 
+// Player's tech tree (+0x102C): 0x5903AB is a tech's state (3 = researched).
+class TTechTree {
+public:
+    short M_5903AB(int id);
+};
+
 // Player view used by 0x451DE0 (+0x814).
 struct TTechPlayer {
     char pad_00[0xa8];
     float* attrs_a8;              // +0xA8 attribute values
     char pad_ac[0x155 - 0xac];
     unsigned char civ_155;        // +0x155
+    char pad_156[0x168 - 0x156];
+    float f168;                   // +0x168 view x
+    float f16c;                   // +0x16C view y
+    char pad_170[0x102c - 0x170];
+    class TTechTree* tree_102c;   // +0x102C researched-tech tree
+    char pad_1030[0x16c6 - 0x1030];
+    unsigned char stance_16c6[9]; // +0x16C6 per-player stance (4 = ally)
+    TTechTree* Tree() { return tree_102c; }
 };
 
 class C_TribeTechHelpScreen : public C_vt622060 {
@@ -154,30 +244,36 @@ public:
     TTechNodeA* tailA_820;        // +0x820
     TTechNodeB* headB_824;        // +0x824
     TTechNodeB* tailB_828;        // +0x828
-    int f82c;                     // +0x82C
-    char pad_830[0x838 - 0x830];
+    TDrawArea* area_82c;          // +0x82C "Close Button Main" draw area
+    TDrawArea* area_830;          // +0x830 "Scroll Left Button Main"
+    TDrawArea* area_834;          // +0x834 "Scroll Right Button Main"
     int f838;                     // +0x838
     int f83c;                     // +0x83C
     int vals_840[50];             // +0x840
     int arr_908[150];             // +0x908
     int arr_b60[150];             // +0xB60
-    int fdb8;                     // +0xDB8
-    int fdbc;                     // +0xDBC
-    char pad_dc0[0xdd0 - 0xdc0];
+    int fdb8;                     // +0xDB8 parent width
+    int fdbc;                     // +0xDBC parent height
+    int fdc0;                     // +0xDC0 x
+    int fdc4;                     // +0xDC4 y
+    int fdc8;                     // +0xDC8
+    int fdcc;                     // +0xDCC
     int fdd0;                     // +0xDD0
     int fdd4;                     // +0xDD4
-    char pad_dd8[0xddc - 0xdd8];
+    float fdd8;                   // +0xDD8 resolution scale
     int fddc;                     // +0xDDC
     int fde0;                     // +0xDE0 close-program dialog up
     int fde4;                     // +0xDE4 scroll key held
     unsigned long fde8;           // +0xDE8 last scroll time
-    char pad_dec[0xdf8 - 0xdec];
+    int fdec;                     // +0xDEC
+    int fdf0;                     // +0xDF0
+    float fdf4;                   // +0xDF4
     float fdf8;                   // +0xDF8 scroll speed
     float fdfc;                   // +0xDFC scroll time unit
     int fe00;                     // +0xE00
     int fe04;                     // +0xE04
     int fe08;                     // +0xE08 scroll direction (1 left, 2 right)
-    char pad_e0c[0xe10 - 0xe0c];
+    int fe0c;                     // +0xE0C
     float fe10;                   // +0xE10
     float fe14;                   // +0xE14
     int fe18;                     // +0xE18 hovered item
@@ -185,16 +281,51 @@ public:
     int fe20;                     // +0xE20 hover popup armed
     unsigned long fe24;           // +0xE24 hover start time
     int fe28;                     // +0xE28
-    char pad_e2c[0xe34 - 0xe2c];
+    int fe2c;                     // +0xE2C popup width
+    int fe30;                     // +0xE30 popup height
     int fe34;                     // +0xE34
     int fe38;                     // +0xE38
-    char pad_e3c[0xe40 - 0xe3c];
+    unsigned long fe3c;           // +0xE3C creation time
     int fe40;                     // +0xE40
     int fe44;                     // +0xE44
     int fe48;                     // +0xE48
     int fe4c;                     // +0xE4C
     int fe50;                     // +0xE50
-    char pad_e54[0xee0 - 0xe54];
+    int fe54;                     // +0xE54
+    int fe58;                     // +0xE58
+    int fe5c;                     // +0xE5C
+    int fe60;                     // +0xE60
+    int fe64;                     // +0xE64
+    int fe68;                     // +0xE68 techback frame
+    int fe6c;                     // +0xE6C techback width
+    int fe70;                     // +0xE70 techages frame base
+    int fe74;                     // +0xE74 techages width
+    int fe78;                     // +0xE78 techages label width
+    int fe7c;                     // +0xE7C
+    int fe80;                     // +0xE80
+    int fe84;                     // +0xE84
+    int fe88;                     // +0xE88
+    int fe8c;                     // +0xE8C
+    int fe90;                     // +0xE90
+    int fe94;                     // +0xE94
+    int fe98;                     // +0xE98
+    int fe9c;                     // +0xE9C
+    int fea0;                     // +0xEA0
+    int fea4;                     // +0xEA4
+    int fea8;                     // +0xEA8
+    int feac;                     // +0xEAC
+    int feb0;                     // +0xEB0
+    int feb4;                     // +0xEB4
+    int feb8;                     // +0xEB8
+    int febc;                     // +0xEBC
+    int fec0;                     // +0xEC0
+    int fec4;                     // +0xEC4
+    int fec8;                     // +0xEC8
+    int fecc;                     // +0xECC
+    int fed0;                     // +0xED0
+    int fed4;                     // +0xED4
+    int fed8;                     // +0xED8
+    int fedc;                     // +0xEDC
     int stringId_ee0;             // +0xEE0 civ text string id
     int fee4;                     // +0xEE4
     int fee8;                     // +0xEE8
@@ -202,16 +333,43 @@ public:
     int ff04;                     // +0xF04
     int ff08;                     // +0xF08
     int ff0c;                     // +0xF0C
-    char pad_f10[0x143c - 0xf10];
+    int ff10;                     // +0xF10 0x451DE0 result
+    char str_f14[5][120];         // +0xF14
+    char str_116c[120];           // +0x116C
+    char str_11e4[5][120];        // +0x11E4 age names (0x4E93..0x4E96)
     char text_143c[0x800];        // +0x143C civ text
     int f1c3c;                    // +0x1C3C player age (-1 if not this civ)
-    char pad_1c40[0x1c78 - 0x1c40];
+    int f1c40;                    // +0x1C40 font +4
+    int f1c44;                    // +0x1C44 font +8
+    int font_1c48;                // +0x1C48 font index
+    T51E7F0Entry* shp_1c4c;       // +0x1C4C "btntech.shp"
+    T51E7F0Entry* shp_1c50;       // +0x1C50 "ico_unit.shp"
+    T51E7F0Entry* shp_1c54;       // +0x1C54 "ico_bld1.shp"
+    T51E7F0Entry* shp_1c58;       // +0x1C58 "technode.slp"
+    T51E7F0Entry* shp_1c5c;       // +0x1C5C "techback.slp"
+    T51E7F0Entry* shp_1c60;       // +0x1C60 "techages.slp"
+    T51E7F0Entry* shp_1c64;       // +0x1C64 "tech_tile.slp"
+    T51E7F0Entry* shp_1c68;       // +0x1C68 "arrows.slp"
+    C_pnl_btn* btn_1c6c;          // +0x1C6C close button
+    C_pnl_btn* btn_1c70;          // +0x1C70 scroll left
+    C_pnl_btn* btn_1c74;          // +0x1C74 scroll right
     TTechTextPanel* text_1c78;    // +0x1C78
     C_vt621F6C* popup_1c7c;       // +0x1C7C hover popup panel
-    char pad_1c80[0x1cd4 - 0x1c80];
+    C_pnl_txt* txt_1c80[5][2];    // +0x1C80
+    C_pnl_txt* txt_1ca8[5][2];    // +0x1CA8
+    C_pnl_txt* txt_1cd0;          // +0x1CD0
     TTechCivList* civs_1cd4;      // +0x1CD4
+    C_pnl_txt* txt_1cd8[4];       // +0x1CD8
+    C_pnl_txt* txt_1ce8[2];       // +0x1CE8
+    int color_1cf0[29];           // +0x1CF0 palette indices (0x1D0C unused)
+    int color_1d64[13];           // +0x1D64 copies of color_1cf0 entries
+    // sizeof == 0x1D98
 
     int M_4B9B60(int a1, int a2, int a3, int a4);   // panel_ez forwarder
+    int Button_4A3D40(C_vt621F6C* parent, C_pnl_btn** out, int text, int text2, int x, int y,
+                      int w, int h, int a9, int a10, int a11);   // panel_ez 0x4A3D40 (slot +0x108 result)
+    int Text_4A4570(C_vt621F6C* parent, void* out, int text, int x, int y, int w, int h,
+                    int font, int a9, int a10, int a11);         // panel_ez 0x4A4570 (slot +0x128 result)
     int M_4A2140(int id, char* buf, int len);       // string lookup
     int User_45B540(unsigned msg, int a2);            // 0x45B540 slot +0x64
     int Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4);   // 0x45B5A0 slot +0x48
@@ -237,6 +395,7 @@ public:
     void M_4556E0();
     void M_455930();
     void M_455D00();
+    int M_459C90(int id, int kind);
     int M_456310(TTechReqList* list);
     int M_456360(int id);
     void M_4563C0(TTechNodeA* prev, TTechNodeA* node);
@@ -259,6 +418,8 @@ public:
                  int* colRec, S595470Rec* rec);   // 0x457460
     int M_4575E0(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
                  int* colRec, S595420* rec);      // 0x4575E0
+    int M_456FD0(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
+                 TTechNodeB* a7, int* a8, int* a9, S595470Rec* a10);   // 0x456FD0 place a unit
     int M_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595420* a10);
     C_TribeTechHelpScreen* D_451180(int flags);   // 0x451180 scalar deleting dtor (slot 0)

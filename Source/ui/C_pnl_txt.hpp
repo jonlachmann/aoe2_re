@@ -13,10 +13,10 @@
 class C_pnl_txt : public C_vt621F6C {
 public:
     virtual void slot_61();
-    virtual void slot_62();
+    virtual void SetTextId_F8(int id);           // +0xF8 set text by string id
     virtual void slot_63(char* text, int a2);   // +0xFC set text (0x4BA5C0)
     virtual void slot_64();
-    virtual void slot_65();
+    virtual void SetText_104(int id, int a2, int a3);   // +0x104 set text by string id
     virtual void slot_66(char* text, int id, int mode);   // +0x108 set markup text (0x4BAE80)
     virtual void slot_67(int a1, int c0, int c1, int c2, int c3, int c4, int c5); // +0x10C (0x4BBC20)
     virtual void slot_68(int v);                 // +0x110 (0x4B4600)

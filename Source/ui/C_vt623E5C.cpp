@@ -70,6 +70,322 @@ C_vt623E5C* C_vt623E5C::D_4CD5A0(int flags)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4CD5C0 — load constructor (fd, owner): literal vtable, reset through
+// 0x4CE130, then read the version float (+0x18EC) and the version-gated
+// fields: player rows/ids/types, the +0x04 helper (0x595C20), the owned
+// strings +0x1050..+0x1064, the four +0x156C names, the +0x19F0 object
+// (0x4A9B30, ver >= 1.1), the three 16-entry name tables, the per-player data
+// blocks, the +0x13DC flags; finally re-resolve the string ids (ver >= 1.16).
+// local view kept: constructor (match.py needs the address in the class name).
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
+class T4CD5C0Sub {
+public:
+    T4CD5C0Sub(int fd, int owner);    // 0x595C20
+    char pad_00[0x14];
+};
+class T4CD5C0Obj {
+public:
+    T4CD5C0Obj(int fd, int a2);       // 0x4A9B30
+    char pad_00[0x24];
+};
+class C_vt623E5C_4CD5C0 {
+public:
+    int vtbl_00;
+    T4CD5C0Sub* sub_04;           // +0x04
+    int owner_08;                 // +0x08
+    char flag_0c;                 // +0x0C
+    char rows_0d[16][0x100];      // +0x0D
+    char pad_100d[3];
+    int ids_1010[16];             // +0x1010
+    char* p_1050;                 // +0x1050
+    char* p_1054;                 // +0x1054
+    char* p_1058;
+    char* p_105c;
+    char* p_1060;
+    char* p_1064;
+    int slots_1068[5];            // +0x1068..+0x1078
+    char pad_107c[0x131c - 0x107c];
+    char* name_131c[16];          // +0x131C
+    char* name_135c[16];          // +0x135C
+    char* name_139c[16];          // +0x139C
+    unsigned char on_13dc[16];    // +0x13DC
+    char* a_13ec[16];             // +0x13EC
+    char* a_142c[16];
+    char* a_146c[16];
+    int a_14ac[16];               // +0x14AC
+    int a_14ec[16];
+    int a_152c[16];
+    char str_156c[0xe0];          // +0x156C
+    char str_164c[0xe0];
+    char str_172c[0xe0];
+    char str_180c[0xe0];
+    float ver_18ec;               // +0x18EC
+    int a_18f0[16];               // +0x18F0
+    int a_1930[16];
+    int a_1970[16];
+    int a_19b0[16];
+    T4CD5C0Obj* obj_19f0;         // +0x19F0
+    C_vt623E5C_4CD5C0(int fd, int owner);
+    void Reset_4CE130();
+    void SetStr_4CF740(char* s, int which);
+};
+#pragma intrinsic(memset, strcpy)
+MATCH_FUNC(0x4CD5C0)
+C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
+{
+    vtbl_00 = 0x623e5c;
+    char buf[0x1001] = "";
+    char tmp[0xe0];
+    short len;
+    int i;
+    owner_08 = owner;
+    Reset_4CE130();
+    sub_4BE980(fd, &ver_18ec, 4);
+    if (ver_18ec > 1.13f)
+        for (i = 0; i < 16; i++)
+            sub_4BE980(fd, rows_0d[i], 0x100);
+    if (ver_18ec >= 1.16f)
+    {
+        for (i = 0; i < 16; i++)
+            sub_4BE980(fd, &ids_1010[i], 4);
+    }
+    else
+        for (i = 0; i < 16; i++)
+            ids_1010[i] = -1;
+    if (ver_18ec > 1.13)
+        for (i = 0; i < 16; i++)
+        {
+            sub_4BE980(fd, &a_19b0[i], 4);
+            sub_4BE980(fd, &a_1930[i], 4);
+            sub_4BE980(fd, &a_1970[i], 4);
+            sub_4BE980(fd, &a_18f0[i], 4);
+        }
+    if (ver_18ec >= 1.07)
+        sub_4BE980(fd, &flag_0c, 1);
+    else
+        flag_0c = 1;
+    sub_04 = new T4CD5C0Sub(fd, owner_08);
+    sub_4BE980(fd, &len, 2);
+    if (len > 0)
+        sub_4BE980(fd, p_1050, len);
+    p_1050[len] = 0;
+    if (ver_18ec >= 1.16f)
+    {
+        sub_4BE980(fd, &slots_1068[0], 4);
+        sub_4BE980(fd, &slots_1068[1], 4);
+        sub_4BE980(fd, &slots_1068[2], 4);
+        sub_4BE980(fd, &slots_1068[3], 4);
+        sub_4BE980(fd, &slots_1068[4], 4);
+    }
+    else
+    {
+        slots_1068[0] = -1;
+        slots_1068[1] = -1;
+        slots_1068[2] = -1;
+        slots_1068[3] = -1;
+        slots_1068[4] = -1;
+    }
+    sub_4BE980(fd, &len, 2);
+    if (len > 0)
+    {
+        p_1054 = (char*)sub_5F8FF0(len, 1);
+        sub_4BE980(fd, p_1054, len);
+        p_1054[len - 1] = 0;
+    }
+    else
+        p_1054 = 0;
+    if (ver_18ec >= 1.11)
+    {
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+        {
+            p_1058 = (char*)sub_5F8FF0(len, 1);
+            sub_4BE980(fd, p_1058, len);
+            p_1058[len - 1] = 0;
+        }
+        else
+            p_1058 = 0;
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+        {
+            p_105c = (char*)sub_5F8FF0(len, 1);
+            sub_4BE980(fd, p_105c, len);
+            p_105c[len - 1] = 0;
+        }
+        else
+            p_105c = 0;
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+        {
+            p_1060 = (char*)sub_5F8FF0(len, 1);
+            sub_4BE980(fd, p_1060, len);
+            p_1060[len - 1] = 0;
+        }
+        else
+            p_1060 = 0;
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+        {
+            p_1064 = (char*)sub_5F8FF0(len, 1);
+            sub_4BE980(fd, p_1064, len);
+        }
+        else
+            p_1064 = 0;
+    }
+    else
+    {
+        p_1058 = 0;
+        p_105c = 0;
+        p_1060 = 0;
+        p_1064 = 0;
+    }
+    if (ver_18ec < 1.03f)
+    {
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+            sub_4BE980(fd, tmp, len);
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+            sub_4BE980(fd, tmp, len);
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+            sub_4BE980(fd, tmp, len);
+    }
+    sub_4BE980(fd, &len, 2);
+    if (len > 0)
+        sub_4BE980(fd, str_156c, len);
+    str_156c[len] = 0;
+    sub_4BE980(fd, &len, 2);
+    if (len > 0)
+        sub_4BE980(fd, str_164c, len);
+    str_164c[len] = 0;
+    sub_4BE980(fd, &len, 2);
+    if (len > 0)
+        sub_4BE980(fd, str_172c, len);
+    str_172c[len] = 0;
+    if (ver_18ec >= 1.09)
+    {
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+            sub_4BE980(fd, str_180c, len);
+        str_180c[len] = 0;
+    }
+    if (ver_18ec >= 1.1)
+        obj_19f0 = new T4CD5C0Obj(fd, 0);
+    else
+        obj_19f0 = 0;
+    for (i = 0; i < 16; i++)
+    {
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+            sub_4BE980(fd, name_131c[i], len);
+        name_131c[i][len] = 0;
+    }
+    for (i = 0; i < 16; i++)
+    {
+        sub_4BE980(fd, &len, 2);
+        if (len > 0)
+            sub_4BE980(fd, name_135c[i], len);
+        name_135c[i][len] = 0;
+    }
+    if (ver_18ec >= 1.08)
+        for (i = 0; i < 16; i++)
+        {
+            sub_4BE980(fd, &len, 2);
+            if (len > 0)
+                sub_4BE980(fd, name_139c[i], len);
+            name_139c[i][len] = 0;
+        }
+    for (i = 0; i < 16; i++)
+    {
+        sub_4BE980(fd, &a_14ac[i], 4);
+        sub_4BE980(fd, &a_14ec[i], 4);
+        if (ver_18ec >= 1.08)
+            sub_4BE980(fd, &a_152c[i], 4);
+        a_13ec[i] = 0;
+        a_142c[i] = 0;
+        a_146c[i] = 0;
+        if (ver_18ec >= 1.15f)
+        {
+            if (a_14ac[i] > 0)
+            {
+                a_13ec[i] = (char*)sub_5F8FF0(a_14ac[i], 1);
+                sub_4BE980(fd, a_13ec[i], a_14ac[i]);
+            }
+            if (a_14ec[i] > 0)
+            {
+                a_142c[i] = (char*)sub_5F8FF0(a_14ec[i], 1);
+                sub_4BE980(fd, a_142c[i], a_14ec[i]);
+            }
+            if (a_152c[i] > 0)
+            {
+                a_146c[i] = (char*)sub_5F8FF0(a_152c[i], 1);
+                sub_4BE980(fd, a_146c[i], a_152c[i]);
+            }
+        }
+    }
+    if (ver_18ec >= 1.2f)
+    {
+        for (i = 0; i < 16; i++)
+            sub_4BE980(fd, &on_13dc[i], 1);
+    }
+    else
+    {
+        for (i = 0; i < 16; i++)
+            on_13dc[i] = 0;
+    }
+    int dummy = 0;
+    if (ver_18ec > 1.02f)
+        sub_4BE980(fd, &dummy, 4);
+    if (ver_18ec >= 1.16f)
+    {
+        for (i = 0; i < 16; i++)
+        {
+            if (ids_1010[i] >= 0)
+            {
+                g_6645c4->slot09_41C920(ids_1010[i], buf, 0xff);
+                if (buf[0])
+                    strcpy(rows_0d[i], buf);
+            }
+        }
+        if (slots_1068[0] >= 0)
+        {
+            g_6645c4->slot09_41C920(slots_1068[0], buf, 0x1000);
+            if (buf[0])
+                SetStr_4CF740(buf, 0);
+        }
+        if (slots_1068[1] >= 0)
+        {
+            g_6645c4->slot09_41C920(slots_1068[1], buf, 0x1000);
+            if (buf[0])
+                SetStr_4CF740(buf, 1);
+        }
+        if (slots_1068[2] >= 0)
+        {
+            g_6645c4->slot09_41C920(slots_1068[2], buf, 0x1000);
+            if (buf[0])
+                SetStr_4CF740(buf, 2);
+        }
+        if (slots_1068[3] >= 0)
+        {
+            g_6645c4->slot09_41C920(slots_1068[3], buf, 0x1000);
+            if (buf[0])
+                SetStr_4CF740(buf, 3);
+        }
+        if (slots_1068[4] >= 0)
+        {
+            g_6645c4->slot09_41C920(slots_1068[4], buf, 0x1000);
+            if (buf[0])
+                SetStr_4CF740(buf, 4);
+        }
+    }
+}
+#pragma function(memset, strcpy)
+#endif
+
 
 #ifndef MATCHED_NATIVE
 // 0x4CE130 — reset the sixteen player slots: fetch strings 0xFAE/0xFAF

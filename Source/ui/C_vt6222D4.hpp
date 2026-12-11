@@ -49,8 +49,21 @@ public:
     }
 };
 
+// Open-list heap entry of the 0x4A83B0 tile search.
+struct TPathNode_4A83B0 {
+    unsigned char x, y;           // +0x00 tile
+    short pad_02;
+    int cost;                     // +0x04
+};
+class TPathUnit_4A83B0;          // unit view (ui/C_vt6222D4.cpp)
+class TPtList_4A6E60;
+
 class C_vt6222D4 {
 public:
+    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_4A83B0* u, float r,
+                              int target, float* len, int a9, int a10,
+                              TPtList_4A6E60* path, char a12);   // A* tile search
+    bool Trace_4A9710(TPathUnit_4A83B0* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
     void SetVt_4A8310();
     bool M_4A8320(int a1, int a2, int a3, int a4);
     C_vt6222D4* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
@@ -62,9 +75,18 @@ public:
     int field_08;
     int field_0c;
     int field_10;
-    char region_14[0xfe04];       // 0x14..0xfe18
-    char region_fe18[0x3f804];    // 0xfe18..0x4f61c
-    char region_4f61c[0x7f010];   // 0x4f61c..0xce62c
+    union {
+        char region_14[0xfe04];   // 0x14..0xfe18
+        unsigned char dir_14[0xfe04];   // per tile (x*255+y): generation<<3 | arrival dir
+    };
+    union {
+        char region_fe18[0x3f804];    // 0xfe18..0x4f61c
+        int cost_fe18[0xfe01];    // per tile (x*255+y): best cost
+    };
+    union {
+        char region_4f61c[0x7f010];   // 0x4f61c..0xce62c
+        TPathNode_4A83B0 heap_4f61c[0xfe02];   // open-list heap, 1-based, [0] = sentinel
+    };
     int field_ce62c;
     int field_ce630;
     char field_ce634;
@@ -76,4 +98,51 @@ public:
     int field_ce844;
     int field_ce848;
     C_vt6222D4* D_4A82F0(int flags);   // 0x4A82F0 scalar deleting dtor
+
+    // Open-list heap (0x4A83B0): sift entry k down.
+    void HeapDown(int k)
+    {
+        unsigned char tx = heap_4f61c[k].x;
+        unsigned char ty = heap_4f61c[k].y;
+        int tc = heap_4f61c[k].cost;
+        int k0 = k;
+        while (k < field_ce62c / 2) {
+            int j = k + k;
+            if (j < field_ce62c && heap_4f61c[j].cost > heap_4f61c[j + 1].cost)
+                j++;
+            if (tc < heap_4f61c[j].cost)
+                break;
+            heap_4f61c[k] = heap_4f61c[j];
+            k = j;
+        }
+        if (k != k0) {
+            heap_4f61c[k].x = tx;
+            heap_4f61c[k].y = ty;
+            heap_4f61c[k].cost = tc;
+        }
+    }
+    // Open-list heap (0x4A83B0): append (x, y, cost) and sift it up.
+    void HeapPush(int x, int y, int cost)
+    {
+        field_ce62c++;
+        heap_4f61c[field_ce62c].x = (unsigned char)x;
+        heap_4f61c[field_ce62c].y = (unsigned char)y;
+        heap_4f61c[field_ce62c].cost = cost;
+        int n = field_ce62c;
+        int k = n;
+        if (n < 1)
+            return;
+        unsigned char tx = heap_4f61c[n].x;
+        unsigned char ty = heap_4f61c[n].y;
+        int tc = heap_4f61c[n].cost;
+        while (tc <= heap_4f61c[k / 2].cost) {
+            heap_4f61c[k] = heap_4f61c[k / 2];
+            k = k / 2;
+        }
+        if (k != n) {
+            heap_4f61c[k].x = tx;
+            heap_4f61c[k].y = ty;
+            heap_4f61c[k].cost = tc;
+        }
+    }
 };

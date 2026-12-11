@@ -8,7 +8,10 @@
 #include "Function.hpp"
 
 struct T591BC0Rec0 {              // 0x90
-    char pad_00[0x0c];
+    int f_00;                     // +0x00
+    unsigned char c_04;           // +0x04
+    char pad_05[3];
+    int f_08;                     // +0x08
     unsigned char n_0c;           // +0x0C
     char pad_0d[3];
     int* p_10;                    // +0x10
@@ -18,10 +21,19 @@ struct T591BC0Rec0 {              // 0x90
     unsigned char n_1c;           // +0x1C
     char pad_1d[3];
     int* p_20;                    // +0x20
-    char pad_24[0x90 - 0x24];
+    char blk_24[0x54];            // +0x24
+    unsigned char c_78;           // +0x78
+    char a_79[10];                // +0x79
+    char a_83[10];                // +0x83
+    unsigned char c_8d;           // +0x8D
+    char pad_8e[2];
 };
 struct T591BC0Rec1 {              // 0x88
-    char pad_00[0x10];
+    int f_00;                     // +0x00
+    int f_04;                     // +0x04
+    unsigned char c_08;           // +0x08
+    char pad_09[3];
+    int f_0c;                     // +0x0C
     unsigned char n_10;           // +0x10
     char pad_11[3];
     int* p_14;                    // +0x14
@@ -31,17 +43,33 @@ struct T591BC0Rec1 {              // 0x88
     unsigned char n_20;           // +0x20
     char pad_21[3];
     int* p_24;                    // +0x24
-    char pad_28[0x88 - 0x28];
+    char blk_28[0x54];            // +0x28
+    unsigned char c_7c;           // +0x7C
+    char a_7d[5];                 // +0x7D
+    char a_82[5];                 // +0x82
+    char pad_87[1];
 };
 struct T591BC0Rec2 {              // 0x7C
-    char pad_00[0x18];
+    int f_00;                     // +0x00
+    int f_04;                     // +0x04
+    unsigned char c_08;           // +0x08
+    char pad_09[3];
+    int f_0c;                     // +0x0C
+    int f_10;                     // +0x10
+    int f_14;                     // +0x14
     unsigned char n_18;           // +0x18
     char pad_19[3];
     int* p_1c;                    // +0x1C
-    char pad_20[0x7c - 0x20];
+    char blk_20[0x54];            // +0x20
+    int f_74;                     // +0x74
+    int f_78;                     // +0x78
 };
 struct T591BC0Rec3 {              // 0x84
-    char pad_00[0x10];
+    int f_00;                     // +0x00
+    unsigned char c_04;           // +0x04
+    char pad_05[3];
+    int f_08;                     // +0x08
+    int f_0c;                     // +0x0C
     unsigned char n_10;           // +0x10
     char pad_11[3];
     int* p_14;                    // +0x14
@@ -51,7 +79,9 @@ struct T591BC0Rec3 {              // 0x84
     unsigned char n_20;           // +0x20
     char pad_21[3];
     int* p_24;                    // +0x24
-    char pad_28[0x84 - 0x28];
+    char blk_28[0x54];            // +0x28
+    int f_7c;                     // +0x7C
+    int f_80;                     // +0x80
 };
 
 class C_cluster_591BC0 {

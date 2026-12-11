@@ -118,12 +118,15 @@ public:
     char buf_24[0xfc5 - 0x24];    // +0x24 receive buffer (0xFA0 bytes + NUL, 0x427200)
     char text_fc5[0x10c8 - 0xfc5]; // +0xFC5 player label buffer (0x425530)
     unsigned int field_10c8;      // +0x10C8 turn (0x42F5F0)
-    char pad_10cc[0x10e0 - 0x10cc];
+    char pad_10cc[0x10dc - 0x10cc];
+    int field_10dc;               // +0x10DC (0x427600: = settings +0x3C)
     int field_10e0;               // +0x10E0 notify id (0x4316A0)
     int field_10e4;               // +0x10E4 (0x42F5F0)
     char pad_10e8[0x10f8 - 0x10e8];
     char text_10f8[0x80];         // +0x10F8 own player name (0x432470)
-    char pad_1178[0x127c - 0x1178];
+    char pad_1178[1];
+    unsigned char field_1179;     // +0x1179 host slot digit (0x429A50)
+    char pad_117a[0x127c - 0x117a];
     int field_127c;               // +0x127C current player count (0x42F6E0)
     char pad_1280[0x12a8 - 0x1280];
     int field_12a8;               // +0x12A8 (0x4271C0)
@@ -144,7 +147,8 @@ public:
     int field_130c;               // +0x130C window handle (0x428470)
     char pad_1310[0x1318 - 0x1310];
     unsigned char guid_1318[0x10]; // +0x1318 GUID compared with +0x12FC/+0x12DC (0x42D0D0)
-    char pad_1328[0x1334 - 0x1328];
+    char pad_1328[0x1330 - 0x1328];
+    int field_1330;               // +0x1330 out-of-order GTD messages stored (0x427600)
     int field_1334;               // +0x1334 messages received (0x427200)
     char pad_1338[0x1344 - 0x1338];
     unsigned long time_1344[1];   // +0x1344 per-player receive time, indexed by +0x10E0 (0x433320)
@@ -228,9 +232,10 @@ public:
     char pad_1e32[0x1e34 - 0x1e32];
     unsigned long time_1e34;      // +0x1E34 last shared-data send (0x428C20)
     int field_1e38;               // +0x1E38 (3 = state checked by 0x42D5B0)
-    char pad_1e3c[0x1e44 - 0x1e3c];
+    int field_1e3c;               // +0x1E3C settings turn (0x427600)
+    char pad_1e40[0x1e44 - 0x1e40];
     int array_1e44[10];           // +0x1E44
-    char pad_1e6c[0x1e70 - 0x1e6c];
+    int field_1e6c;               // +0x1E6C (0x427600)
     unsigned char field_1e70;     // +0x1E70 command turn offset (0x426620)
     char pad_1e71[0x1e74 - 0x1e71];
     int array_1e74[10];           // +0x1E74 (0x42F130)
@@ -267,7 +272,7 @@ public:
     int field_26c8;               // +0x26C8 valid save (hdr +0x18)
     char text_26cc[0x2c3c - 0x26cc]; // +0x26CC save name (hdr +0x1C)
     int field_2c3c;               // +0x2C3C checksum (hdr +0x58C)
-    char pad_2c40[0x2c44 - 0x2c40];
+    int field_2c40;               // +0x2C40 our slot (hdr +0x590; 0x429A50)
     int field_2c44;               // +0x2C44
     char pad_2c48[0x2c74 - 0x2c48];
     R2C74Rec recs_2c74[10];       // +0x2C74..+0x32B4 (hdr +0x5C4; 0x432070)
@@ -286,12 +291,15 @@ public:
     int field_470c;               // +0x470C drop received game messages (0x427200)
     char pad_4710[0x4718 - 0x4710];
     unsigned long field_4718;     // +0x4718 FastTX bytes sent (0x427550)
-    char pad_471c[0x4738 - 0x471c];
+    char pad_471c[0x4734 - 0x471c];
+    unsigned int field_4734;      // +0x4734 turn the close-game dialog opened (0x429A50)
     int array_4738[9];            // +0x4738 per-player dialog state, [1..8] (0x431DA0)
     int field_475c;               // +0x475C (0x432BD0)
     char pad_4760[0x4764 - 0x4760];
     int field_4764;               // +0x4764 close-game dialog re-entry guard (0x431DA0)
-    char pad_4768[0x47c4 - 0x4768];
+    unsigned int field_4768[20];  // +0x4768 (0x426740/0x427600 max scan)
+    char pad_47b8[0x47c0 - 0x47b8];
+    unsigned int field_47c0;      // +0x47C0
     // sizeof == 0x47C4 (operator new size of the 0x425750 object)
 
     void M_425490();              // 0x425490
@@ -315,7 +323,9 @@ public:
     void M_4271C0();              // 0x4271C0
     void M_427200();              // 0x427200
     void M_427410(int a1);        // 0x427410
-    void M_427600(unsigned long size, char* buf, int from, int to, int a5); // 0x427600 dispatch a message
+    int M_427600(unsigned long size, char* buf, int from, int to, int a5); // 0x427600 dispatch a message
+    void M_4284B0(unsigned long size, int player, int a3, unsigned char type, unsigned char sub,
+                  char* data, int len, int from, int to); // 0x4284B0 evaluate a player message
     void M_429A50(unsigned long size, char* buf, int a3, int to); // 0x429A50 system message
     int M_427490(int player);     // 0x427490
     int M_42AC10();               // 0x42AC10 deliver stored guaranteed blocks in order
