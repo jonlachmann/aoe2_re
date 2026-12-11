@@ -20,9 +20,7 @@
 // "restart" button (+0xACC), the player name/team rows, the column labels and
 // the 8x8 value table; then open page 1. Written over an address-suffixed
 // view so the real screen-base ctor/dtor give the EH frame.
-// WIP (1 register): the original loads g_6645c4->field_90 into eax for the
-// +0xC84 store, ours into edx. Tried every position of that store, a
-// mem-initializer for +0x7E4, a local for the font height, permute.py.
+// A local for g_6645c4->field_90 gives the original's eax for the +0xC84 store.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C064.hpp"
 #include "ui/C_pnl_btn.hpp"
@@ -121,7 +119,7 @@ public:
     int field_c98;                // +0xC98
 };
 #define ACH_CW() ((TAchWorld*)g_6645c4->field_41c)
-WIP_FUNC(0x4CFC10)
+MATCH_FUNC(0x4CFC10)
 C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievements Screen")
 {
     char bg[260];
@@ -164,7 +162,8 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     field_c60 = 0;
     field_c88 = 0;
     field_c8c = 0;
-    field_c84 = g_6645c4->field_90;
+    C_cluster_520CE0* snd = g_6645c4->field_90;
+    field_c84 = snd;
     field_c98 = 0;
     g_74067C = 0;
     field_81c = 8;

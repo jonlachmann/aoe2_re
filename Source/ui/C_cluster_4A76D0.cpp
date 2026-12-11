@@ -6,13 +6,14 @@
 
 extern void sub_4A7710();
 
-// 0x4A76D0 — call 0x4A76E0 and tail-jump to 0x4A7710.
+// 0x4A76D0 — call 0x4A76E0 and tail-jump to 0x4A7700.
 extern void sub_4A76E0();
+extern void __cdecl sub_4A7700();
 MATCH_FUNC(0x4A76D0)
 void __cdecl sub_4A76D0()
 {
     sub_4A76E0();
-    sub_4A7710();
+    sub_4A7700();
 }
 
 // 0x4A7700 — register the thunk at 0x4A7710 with the CRT callback helper.

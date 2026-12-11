@@ -887,28 +887,28 @@ int stub_293() { return 0; }
 extern "C" __attribute__((weak)) int stub_294() __asm__("__Z10sub_619BC0Pviiiiiii");
 int stub_294() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_295() __asm__("__Z11Free_5A10F0Pv");
+extern "C" __attribute__((weak)) int stub_295() __asm__("__Z11Hook_421FC0ii");
 int stub_295() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_296() __asm__("__Z11Hook_421FC0ii");
+extern "C" __attribute__((weak)) int stub_296() __asm__("__Z11Hook_4378C0PviS_");
 int stub_296() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_297() __asm__("__Z11Hook_4378C0PviS_");
+extern "C" __attribute__((weak)) int stub_297() __asm__("__Z11Hook_473AE0iiPci");
 int stub_297() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_298() __asm__("__Z11Hook_473AE0iiPci");
+extern "C" __attribute__((weak)) int stub_298() __asm__("__Z11Hook_5ECE5Ciii");
 int stub_298() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_299() __asm__("__Z11Hook_5ECE5Ciii");
+extern "C" __attribute__((weak)) int stub_299() __asm__("__Z11Hook_5F8F60i");
 int stub_299() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_300() __asm__("__Z11Hook_5F8F60i");
+extern "C" __attribute__((weak)) int stub_300() __asm__("__Z11Hook_5FB490iiiiiiiii");
 int stub_300() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_301() __asm__("__Z11Hook_5FB490iiiiiiiii");
+extern "C" __attribute__((weak)) int stub_301() __asm__("__Z11Hook_5FF0A3v");
 int stub_301() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_302() __asm__("__Z11Hook_5FF0A3v");
+extern "C" __attribute__((weak)) int stub_302() __asm__("__Z11Open_5FCE01PKcS0_");
 int stub_302() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_303() __asm__("__Z11Path_4A7900P10C_vt61CE24i7Vector3S1_iiiiiii");
@@ -932,49 +932,49 @@ int stub_308() { return 0; }
 extern "C" __attribute__((weak)) int stub_309() __asm__("__Z11sub_5FCD00vi");
 int stub_309() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_310() __asm__("__Z12Alloc_5A10F0ii");
+extern "C" __attribute__((weak)) int stub_310() __asm__("__Z12fopen_5FCE01PKcS0_");
 int stub_310() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_311() __asm__("__Z12fopen_5FCE01PKcS0_");
+extern "C" __attribute__((weak)) int stub_311() __asm__("__Z12srand_5FCA3Bi");
 int stub_311() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_312() __asm__("__Z12srand_5FCA3Bi");
+extern "C" __attribute__((weak)) int stub_312() __asm__("__Z12srand_5FCA3Bj");
 int stub_312() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_313() __asm__("__Z12srand_5FCA3Bj");
+extern "C" __attribute__((weak)) int stub_313() __asm__("__Z12sub_4378C0_2iPKc");
 int stub_313() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_314() __asm__("__Z12sub_4378C0_2iPKc");
+extern "C" __attribute__((weak)) int stub_314() __asm__("__Z12sub_4378C0_2iPc");
 int stub_314() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_315() __asm__("__Z12sub_4378C0_2iPc");
+extern "C" __attribute__((weak)) int stub_315() __asm__("__Z12sub_4378C0_3iPci");
 int stub_315() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_316() __asm__("__Z12sub_4378C0_3iPci");
+extern "C" __attribute__((weak)) int stub_316() __asm__("__Z12sub_4378C0_4iPcii");
 int stub_316() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_317() __asm__("__Z12sub_4378C0_4iPcii");
+extern "C" __attribute__((weak)) int stub_317() __asm__("__Z12sub_4378C0_8iiPciiiii");
 int stub_317() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_318() __asm__("__Z12sub_4378C0_8iiPciiiii");
+extern "C" __attribute__((weak)) int stub_318() __asm__("__Z12sub_4378C0_GiPc7G437B50");
 int stub_318() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_319() __asm__("__Z12sub_4378C0_GiPc7G437B50");
+extern "C" __attribute__((weak)) int stub_319() __asm__("__Z12sub_5FCE14_2PcS_");
 int stub_319() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_320() __asm__("__Z12sub_5FCE14_2PcS_");
+extern "C" __attribute__((weak)) int stub_320() __asm__("__Z12sub_5FCE14_3PcS_i");
 int stub_320() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_321() __asm__("__Z12sub_5FCE14_3PcS_i");
+extern "C" __attribute__((weak)) int stub_321() __asm__("__Z12sub_5FCE14_4PcS_ii");
 int stub_321() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_322() __asm__("__Z12sub_5FCE14_4PcS_ii");
+extern "C" __attribute__((weak)) int stub_322() __asm__("__Z12sub_5FCE14_5PcS_iii");
 int stub_322() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_323() __asm__("__Z12sub_5FCE14_5PcS_iii");
+extern "C" __attribute__((weak)) int stub_323() __asm__("__Z12sub_5FCE14_6PcS_iiii");
 int stub_323() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_324() __asm__("__Z12sub_5FCE14_6PcS_iiii");
+extern "C" __attribute__((weak)) int stub_324() __asm__("__Z13Calloc_5F8FF0ii");
 int stub_324() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_325() __asm__("__Z13Hook_4378C0_Viz");
@@ -7376,16 +7376,16 @@ int stub_2456() { return 0; }
 extern "C" __attribute__((weak)) int stub_2457() __asm__("__ZN9Mod56E4F0D1Ev");
 int stub_2457() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2458() __asm__("__ZN9Obj4061708M_545000EPs");
+extern "C" __attribute__((weak)) int stub_2458() __asm__("__ZN9Obj40617014M_548550_aliasEPs");
 int stub_2458() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2459() __asm__("__ZN9Obj4061708M_547130EPsS0_ii");
+extern "C" __attribute__((weak)) int stub_2459() __asm__("__ZN9Obj4061708M_545000EPs");
 int stub_2459() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2460() __asm__("__ZN9Obj4061708M_548550EPs");
+extern "C" __attribute__((weak)) int stub_2460() __asm__("__ZN9Obj4061708M_547130EPsS0_ii");
 int stub_2460() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2461() __asm__("__ZN9Obj4061708M_548551EPs");
+extern "C" __attribute__((weak)) int stub_2461() __asm__("__ZN9Obj4061708M_548550EPs");
 int stub_2461() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2462() __asm__("__ZN9Obj4061708M_54AFA0EPsS0_ii");

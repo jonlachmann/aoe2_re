@@ -441,7 +441,7 @@ int C_global_66451C::M_426620(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4266B0)
 void C_global_66451C::M_4266B0(int a1)
 {
-    field_15fc->SetInt_43A0B0(a1);
+    field_15fc->SetInt_43A070(a1);
 }
 
 // 0x4266D0 — set the save checksum to 42 (logged), refresh the +0x26B0
@@ -1052,6 +1052,8 @@ int C_global_66451C::M_427550(int to, char* buf, int size, int a4, int a5, int a
 // `mov edx,[esp+0x28]; mov esi,edx` ... `lea eax,[edx+0x20c]`); ours swaps them.
 // Tried: size/data locals, struct assign of the 0x20C block, compare operand
 // order, header id as char, malloc-before-size order, permute.py (4x60).
+// Batch 44: swapped compare operands, `0x20c + field`, `&data[0x20c]`, a src
+// local, `size - 0x20c >= field`: no change.
 #ifndef MATCHED_NATIVE
 struct R427600 { char t; int v; };                   // 8-byte ping / nack reply
 struct H427600 { int id; unsigned int size; char* data; }; // 'Z' header (+0x0C settings)

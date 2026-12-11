@@ -65,6 +65,7 @@ void __cdecl sub_5C09D0()
 // and read them from fd (0x4BE980) when the base +0x04 flag is clear.
 #ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE920(int fd, char* buf, int n);
 class T4CD320Base {
 public:
     T4CD320Base(int fd);
@@ -85,8 +86,8 @@ C_vt62C470_5C09E0::C_vt62C470_5C09E0(int fd) : T4CD320Base(fd)
     f14 = 0;
     f18 = 0;
     if (f04 == 0) {
-        sub_4BE980(fd, (char*)&f14, 4);
-        sub_4BE980(fd, (char*)&f18, 4);
+        sub_4BE920(fd, (char*)&f14, 4);
+        sub_4BE920(fd, (char*)&f18, 4);
     }
 }
 #endif

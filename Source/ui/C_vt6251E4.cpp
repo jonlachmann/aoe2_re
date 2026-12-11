@@ -3249,14 +3249,23 @@ int C_vt6251E4::M_4F1C80(int a1)
 // opens the "MP Setup Screen", for a saved game found by its session guid
 // (string 0x2418 when it is missing or unreadable); 0x17B1/0x17B3/0x17BB and
 // 0x17B2 drop the session back to the main menu with message 0x2F55 / 0x25CA.
-// WIP: 880 vs 925 bytes. Same blocks and frame, but VC6 SP5 cross-jumps the
-// identical tails (the 0x421710 + screen-switch sequences of the two `new`
-// arms, the two 0x2418 error boxes, the 0x17B1/0x17B2 drop paths) that the
-// original keeps separate. A second name for 0x421710 only moves the merge
-// to the screen calls. Likely needs a source shape that blocks tail merging.
+// SP5 cross-jumps the identical tails of the two `new` arms, the two 0x2418
+// error boxes and the 0x17B1/0x17B2 drop paths unless one copy calls its
+// callees by a second name (Alias_4F1F50).
 #ifndef MATCHED_NATIVE
 #include "ui/C_scr_game_views.hpp"
-WIP_FUNC(0x4F1F50)
+// Second names for callees the identical arms share (batch 43 trick): call
+// targets are masked, but SP5 no longer cross-jumps the arms.
+struct Alias_4F1F50
+{
+    void Set9BF_421710(int v);              // = C_vt61DF78::Set9BF_421710
+    int Show_49F770(const char* n, int a2); // = C_cluster_49F630::M_49F770
+    int Kill_49F960(const char* n);         // = C_cluster_49F630::M_49F960
+    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = M_4A5D40
+    void Box_4A5CE0(int t, int a2, int a3, int a4, int a5);   // = M_4A5CE0
+};
+#define AL4F1F50(p) ((Alias_4F1F50*)(p))
+MATCH_FUNC(0x4F1F50)
 int C_vt6251E4::Msg_4F1F50(unsigned msg, int wp)
 {
     switch (msg)
@@ -3277,7 +3286,7 @@ int C_vt6251E4::Msg_4F1F50(unsigned msg, int wp)
                 {
                     char text[0x400];
                     sprintf(text, GetString_4A2180(0x2418));
-                    M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                    AL4F1F50(this)->Box_4A5D40(text, 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
                 NET480->M_4320E0(1);
@@ -3286,9 +3295,9 @@ int C_vt6251E4::Msg_4F1F50(unsigned msg, int wp)
                 g_6645c4->M_41CE50();
                 NET480->M_42E2F0(pname);
                 new T4F1C80Setup(name);
-                g_6645c4->Set9BF_421710(1);
-                SCREENS->M_49F770("MP Setup Screen", 0);
-                SCREENS->M_49F960("Main Menu");
+                AL4F1F50(g_6645c4)->Set9BF_421710(1);
+                AL4F1F50(SCREENS)->Show_49F770("MP Setup Screen", 0);
+                AL4F1F50(SCREENS)->Kill_49F960("Main Menu");
                 return 1;
             }
             else
@@ -3326,7 +3335,7 @@ int C_vt6251E4::Msg_4F1F50(unsigned msg, int wp)
         SCREENS->M_49F770("Main Menu", 0);
         SCREENS->M_49F960("Status Screen");
         g_6645c4->Hook_421EC0();
-        M_4A5CE0(0x25ca, 0, 0x1c2, 0x64, 1);
+        AL4F1F50(this)->Box_4A5CE0(0x25ca, 0, 0x1c2, 0x64, 1);
         return 1;
     }
     return ((T4364F0*)this)->Other_4364F0(msg, wp);

@@ -185,9 +185,9 @@ void C_cluster_51FB60::Play_51FF10(int mode, int pan, int volume, short civ, sho
                 items_04[i].wave_1c->SetVolume_520BE0(volume);
                 if (mode) {
                     if (mode == 2)
-                        items_04[i].wave_1c->Play_520A80(0);
+                        items_04[i].wave_1c->Play_520C90(0);
                     else
-                        items_04[i].wave_1c->Play_520A80(1);
+                        items_04[i].wave_1c->Play_520C90(1);
                 } else
                     ((TWavePlay51F*)items_04[i].wave_1c)->Play_520A80(1);
                 items_04[i].state_20 = 1;

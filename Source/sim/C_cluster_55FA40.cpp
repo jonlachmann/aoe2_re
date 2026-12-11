@@ -744,6 +744,8 @@ void S55SetBulk::SetInt_55D910(int v)
 // vs ours `mov ecx,[edi-0x20]; push 4; add ecx,ebp` (the 2-byte shift moves the
 // later jcc targets). Tried &r[i] / &r[i].id_0 / i[r] / char* arithmetic /
 // r + i, i vs j vs a block-scope counter, permute.py (3x40): no change.
+// Batch 44 also tried i*0x18 + (char*)base, int-cast sums, void*/int* locals:
+// all compile identically.
 // The block-scope `w` and the shared `v` for the strlen give the 0xC frame.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 WIP_FUNC(0x55D920)
@@ -2414,15 +2416,16 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
 // 3 +0x338 objects, 4 +0x2BC records, 5 slot paths, 8 done), st[1]/st[3] the
 // resume cursors, st[2] the 0x5673D0 pick. Returns 0 when the time budget ran
 // out (call again), 1 when finished.
-// WIP (full size, logic and switch/jump tables match; ours 6624 incl. tables vs 6539
-// without): (1) phase 1 cross-jumping: SP5 tail-merges more than the original, which
-// only shares the final `mov ecx,0x7519F0; call 0x4739A0` (jmp +0x936). Ours merges
-// mode-1 case 15 into mode-11 case 7's Clamp+Decay tail, mode-2 case 0x21 into case 7,
-// and mode-2 case 7's second Decay(15) into the default Decay(5) (it hoists `push 5`
-// above the arg loads to grow the tail); the stores of pt2 then schedule differently.
-// Tried: goto labels per case, case 7 first in mode 1 (keeps it unmerged), both worse.
-// (2) frame slots: original w at [esp+0x6c], ry [0x28], c/b [0x20]; ours packs w/ry at
-// [0x20]. (3) `cmp byte [rec+0xd],1` vs ours `mov cl,..; cmp cl,1` (record CSE).
+// WIP (full size, logic and switch/jump tables match): batch 44 fixed two things:
+// mode-2 cases 0x21 and 7 call 0x473820 (FillRectAt, value 15), not Decay; and
+// mode-1 case 7 is `goto m11_7` into mode-11 case 7 (the original's jump table
+// points there). The phase-1 jump/tail structure now equals the original's, all
+// 130 call targets match. Left (everything after +0x16A is shifted 3 bytes):
+// (1) record test: original `lea eax,[ecx+eax*8]; cmp byte [eax+0xd],1`, ours
+// `mov cl,[eax+edx*8+0xd]; cmp cl,1` (tried rec pointer/list/index locals, casts);
+// loop test edx/eax vs ours eax/edx. (2) frame slots: original w at [esp+0x6c],
+// ry [0x28]; ours packs w/ry at [0x20] (tried w/h order, rx inline). (3) phase 0
+// `lea eax,[ecx-5]` vs ours `add ecx,-5` (tried `w - 5 < x`, `-5 + w`).
 extern char g_7519F0;
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "ui/C_cluster_49B030.hpp"
@@ -2464,9 +2467,11 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
             if (st[1] == 1 && mode != 2 && mode != 1 && mode != 11 && mode != 9)
                 continue;
             for (; st[3] < counts_115c[st[1]]; st[3]++) {
-                if (recs_114c[st[1]][st[3]].b_d == 1)
+                Rec18_55FA40* r = &recs_114c[st[1]][st[3]];
+                if (r->b_d == 1)
                     continue;
-                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(recs_114c[st[1]][st[3]].id_0);
+                int id = r->id_0;
+                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(id);
                 if (!o)
                     continue;
                 int pt[2];
@@ -2516,12 +2521,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
                         break;
                     case 7:
-                        pt[0] -= 5; pt[1] -= 5;
-                        Clamp_564E20(pt);
-                        pt2[0] += 5; pt2[1] += 5;
-                        Clamp_564E20(pt2);
-                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
-                        break;
+                        goto m11_7;
                     }
                 } else if (mode == 2) {
                     Type55FA40* t = o->type_8;
@@ -2551,19 +2551,19 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         Clamp_564E20(pt);
                         pt2[0] += 3; pt2[1] += 3;
                         Clamp_564E20(pt2);
-                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 15);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], 15);
                         break;
                     case 7:
                         pt[0]--; pt[1]--;
                         Clamp_564E20(pt);
                         pt2[0]++; pt2[1]++;
                         Clamp_564E20(pt2);
-                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 15);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], 15);
                         pt[0] -= 2; pt[1] -= 2;
                         Clamp_564E20(pt);
                         pt2[0] += 2; pt2[1] += 2;
                         Clamp_564E20(pt2);
-                        MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 15);
+                        MAP_5633D0.FillRectAt_473820(pt[0], pt[1], pt2[0], pt2[1], 15);
                         break;
                     case 15:
                         pt[0]--; pt[1]--;
@@ -2584,6 +2584,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         MAP_5633D0.Decay_4739A0(pt[0], pt[1], pt2[0], pt2[1], 0x80);
                         break;
                     case 7:
+                    m11_7:
                         pt[0] -= 5; pt[1] -= 5;
                         Clamp_564E20(pt);
                         pt2[0] += 5; pt2[1] += 5;

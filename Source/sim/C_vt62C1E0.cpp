@@ -1934,14 +1934,15 @@ char* C_vt62C1E0::Title_5BC350()
 // 0x5BC3A0 — pick a random unused name index for a civ: string
 // 0x111C + 20*civ holds the name count; the +0x1AE5 [civ][20] byte table
 // marks used ones (40 random tries, then the first free one).
-extern int __cdecl sub_5FCFDC(char* s);          // atoi
+extern int __cdecl sub_5FCFDC(char* s);          // atol
+extern int __cdecl sub_5FD067(char* s);          // atoi
 extern "C" int __cdecl sub_5FCA45();             // rand
 MATCH_FUNC(0x5BC3A0)
 int C_vt62C1E0::M_5BC3A0(int civ)
 {
     char buf[10];
     slot09_41C920((civ * 5 + 0x447) * 4, buf, 10);
-    int n = sub_5FCFDC(buf);
+    int n = sub_5FD067(buf);
     if (n == 0)
         return -1;
     unsigned char (*used)[20] = (unsigned char (*)[20])((char*)this + 0x1ae5);

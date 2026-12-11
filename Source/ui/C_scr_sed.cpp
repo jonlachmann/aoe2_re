@@ -6415,13 +6415,12 @@ int C_scr_sed::M_516E20(int a, int b, int c)
 // point/area); a complete point or area is then marked on the map (+0x908).
 // Type 6 calls 0x4AD680 by a second name (Show_4AD680): SP5 otherwise merges
 // the identical type-6/type-7 arms, which the original keeps apart.
-// WIP: full size (3183 B); one temp register differs in the default-type unit
-// loop's bottom (`field_834++`: original edx, ours edi; tried function-scope
-// j/id/obj, statement order, `j < 25` in the for condition, units[j]).
+// The default-type unit loop takes `units++, field_834++` in the for increment
+// (as statements in the body, field_834 lands in edi instead of edx).
 #ifndef MATCHED_NATIVE
 static inline C_vt62D238* W517440() { return g_6645c4->field_41c; }
 #define SEDW517440 W517440()
-WIP_FUNC(0x517440)
+MATCH_FUNC(0x517440)
 void C_scr_sed::M_517440(TSedTrig* e)
 {
     int val;
@@ -6545,7 +6544,7 @@ void C_scr_sed::M_517440(TSedTrig* e)
                 field_e0c->slot_05(1);
                 field_834 = 0;
                 if (nunits > 0) {
-                    for (int j = 0; j < nunits; j++) {
+                    for (int j = 0; j < nunits; j++, units++, field_834++) {
                         TSedObj* obj;
                         int id;
                         if (j >= 25)
@@ -6564,8 +6563,6 @@ void C_scr_sed::M_517440(TSedTrig* e)
                         field_838[field_834] = id;
                         if (obj)
                             SEDPL->M_4AD680(obj, 0);
-                        units++;
-                        field_834++;
                     }
                 }
             }
@@ -7333,9 +7330,12 @@ int C_scr_sed::M_519890()
 
 // 0x5199A0 — record-filter mode (1..4, see 0x5154F0) of the current player's
 // live master object type `id`; 1 when it isn't found, 0 without a player.
-// WIP: only the tail differs: the original's last test (type 0x46, id 0x11D/0x2B0)
-// has its own `mode = 3` copy and its fail path jumps back to the first `mode = 1`
-// block; every else-if/nested spelling tried here merges the 3s instead.
+// WIP: only the last 14 bytes differ. The original's last test (type 0x46, id
+// 0x11D/0x2B0) has its own `mode = 3` copy (`mov ebx,3 ... mov eax,ebx`); a
+// `return mode;` in that arm keeps it apart (every else-if/nested/goto/do-while/
+// switch spelling with `break` merges the two 3s under SP5) but VC6 then
+// constant-propagates it to `mov eax,3`. Tried goto to a second `return mode`,
+// a void inline + outer return, `mode + 0`, dead stores.
 static inline int Mode5199A0(T5E5CF0Player* p, int id, int& mode)
 {
     for (int i = 0; i < p->count_70; i++)
@@ -7368,10 +7368,15 @@ static inline int Mode5199A0(T5E5CF0Player* p, int id, int& mode)
             }
             else if (m->type_4 == 0x46 && m->field_1b1 == 1)
                 mode = 4;
-            else if (m->type_4 == 0x46 && m->id_10 != 0x11d && m->id_10 != 0x2b0)
-                mode = 1;
-            else
+            else if (m->type_4 != 0x46)
                 mode = 3;
+            else if (m->id_10 == 0x11d || m->id_10 == 0x2b0)
+            {
+                mode = 3;
+                return mode;
+            }
+            else
+                mode = 1;
             break;
         }
     }
@@ -7392,10 +7397,14 @@ int C_scr_sed::Mode_5199A0(int id)
 // 0x51A120 — debug dump: in the editor (0x421850 == 1) with triggers, write
 // "trigger_info.txt" with a "trigger #n  trigger name" line per trigger
 // (the condition/effect walks are leftovers of stripped debug output).
-// WIP: VC6 merges our two identical fopen arms into one; the original keeps
-// both (only the two pushes hoisted, the arms differ in f's register/slot).
-// Rest of the body (zero in ebx, f spilled to its slot) not yet verified.
+// WIP: the second fopen name (Open_5FCE01) keeps the two arms apart (batch 43
+// trick). Left: register roles. Original: zero in ebx for the whole body (so
+// `cmp cl,bl` / `mov byte,bl`), f in edi split + spilled to [frame+0], i in ebp
+// (pushed late). Ours: f in ebx, zero in ebp only up to the loop, then the loop
+// zero coalesces with j in edi; frame 0x104 vs 0x108. Tried: f=0 at top,
+// function-scope i, text declared first, braced arm, j/k split, permute.py.
 extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
+extern void* __cdecl Open_5FCE01(const char* name, const char* mode);  // = sub_5FCE01 (second name keeps the arms apart)
 extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprintf
 extern int __cdecl sub_5FCD00(void* f);                                 // fclose
 typedef int (__cdecl *Sprintf51A120)(char* dst, const char* fmt, int n, char* name);
@@ -7417,7 +7426,7 @@ int C_scr_sed::DumpTriggers_51A120()
         if (!f)
             return 0;
     }
-    else if ((f = sub_5FCE01("trigger_info.txt", "w")) == 0)
+    else if ((f = Open_5FCE01("trigger_info.txt", "w")) == 0)
         return 0;
     for (int i = 0; i < ((T514World*)g_6645c4->field_41c)->trig_298->Count_5C05A0(); i++)
     {
@@ -7452,8 +7461,9 @@ int C_scr_sed::DumpTriggers_51A120()
 // WIP (full size, 114 normalised diff lines): (1) SP5 merges the two inline
 // `return 0` epilogues (empty name at +0x29, fopen failure at +0x8CF; the
 // unknown-name test jumps to the second) into one block at the end, shifting
-// everything by 9 bytes; same problem as 0x51A120, goto/label variants don't
-// help. (2) From the trigger loop's Get_5C06B0 call (orig +0x12CE) to the end
+// everything by 9 bytes; goto/label variants, plain returns, a label inside
+// the fopen-fail `if` (batch 44) don't help; no call in the tails, so the
+// callee-alias trick doesn't apply. (2) From the trigger loop's Get_5C06B0 call (orig +0x12CE) to the end
 // the scratch-register round-robin is one step off (orig eax/eax/ecx, ours
 // ecx/edx/ecx), source order of the trigger part otherwise verified.
 extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n);   // strncmp

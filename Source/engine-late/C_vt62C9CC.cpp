@@ -2301,7 +2301,7 @@ MATCH_FUNC(0x5CE560)
 int C_TribeWorld::Step_5CE560(int n, float t, float* t_out, float* step_out)
 {
     float k;
-    if (g_62c9a0 * g_61d990 > t)
+    if (g_61d990 * g_62c9a0 > t)
         k = g_62c9a8;
     else if ((g_62c9a4 + g_62c9a0) * g_61d990 > t)
         k = g_62c9ac;

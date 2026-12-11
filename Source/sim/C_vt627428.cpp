@@ -756,7 +756,7 @@ public:
     int M_547130(short* b, short* c, int d, int e);
     void M_545000(short* c);
     void M_548550(short* c);
-    void M_548551(short* c);   // identical callee; case 0x7d keeps its own body
+    void M_548550_alias(short* c);   // identical callee; case 0x7d keeps its own body
 };
 class T406170 {
 public:
@@ -3699,7 +3699,7 @@ int C_vt627428::M_537B60(short* a, short* b, short* c, int d, int e)
         o->M_548550(c);
         return 1;
     case 0x7d:
-        o->M_548551(c);
+        o->M_548550_alias(c);
         return 1;
     default:
         return 0;

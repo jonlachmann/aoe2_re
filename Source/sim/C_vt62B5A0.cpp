@@ -2223,8 +2223,8 @@ void C_vt62B5A0::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
 // 0x5A10F0 / 0x5A1310 — allocate a 4-byte holder for a1, hand it to the
 // world's +0x68 manager (58DB40 / 43D7B0) as (id_9c, holder, 1, a2, a3, a4, a5),
 // then free it. 0x5A1240 is the same manager call without a holder (58D8D0).
-extern void* __cdecl Alloc_5A10F0(int count, int size);
-extern void __cdecl Free_5A10F0(void* p);
+extern void* __cdecl Calloc_5F8FF0(int count, int size);
+extern void __cdecl Free_5F90B0(void* p);
 
 // 0x5A10B0 — apply float change a2 to player command a1 on the world +0x68
 // manager entry (0x43D9A0).
@@ -2237,10 +2237,10 @@ void C_vt62B5A0::M_5A10B0(int a1, int a2)
 MATCH_FUNC(0x5A10F0)
 void C_vt62B5A0::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
 {
-    int* p = (int*)Alloc_5A10F0(1, 4);
+    int* p = (int*)Calloc_5F8FF0(1, 4);
     *p = a1;
     world_8c->f_68->M_58DB40(id_9c, p, 1, a2, a3, a4, a5);
-    Free_5A10F0(p);
+    Free_5F90B0(p);
 }
 
 // 0x5A1150 / 0x5A11B0 — seven-argument +0x1068 view forwards: 0x58DD40 with a
@@ -2323,10 +2323,10 @@ void C_vt62B5A0::M_5A12F0()
 MATCH_FUNC(0x5A1310)
 void C_vt62B5A0::M_5A1310(int a1, int a2, int a3, int a4, int a5)
 {
-    int* p = (int*)Alloc_5A10F0(1, 4);
+    int* p = (int*)Calloc_5F8FF0(1, 4);
     *p = a1;
     world_8c->f_68->M_43D7B0(id_9c, p, 1, a2, a3, a4, a5);
-    Free_5A10F0(p);
+    Free_5F90B0(p);
 }
 
 // 0x5A1370 — short-id variant of the same world +0x68 command entry (0x58DE90).

@@ -22,6 +22,7 @@ public:
     Pt3_496480* pts;    // +0x14
     char pad18[0x34 - 0x18];
     void Append_4A6FF0(Pt3_496480* p);
+    void Append_4A6F50(Pt3_496480* p);
     void Truncate_4A7060(int n);
 };
 class Node_496480 {
@@ -169,7 +170,7 @@ public:
 };
 class World_4954F0 { public: char pad0[0x34]; TileMap_4954F0* map; Unit_4954F0* Get_5EA420(int id); };
 class App_4954F0 { public: char pad0[0x41c]; World_4954F0* world; World_4954F0* World() { return world; } };
-extern App_4954F0* g_app_4954F0;  // 0x6645C4
+extern App_4954F0* g_app_6645c4;  // 0x6645C4
 extern float g_61c588;
 
 class Path_496480_Sys {  // owner unknown (pathing object: map at +0, obstacles at +0xc)

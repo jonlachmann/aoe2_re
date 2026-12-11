@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6025 |
-| wip | 459 |
+| matched | 6028 |
+| wip | 456 |
 | verified | 0 |
 | lifted | 1041 |
 
@@ -152,7 +152,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x624CD0` | `C_vt624CD0` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624E2C` | `C_vt624E2C` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x625008` | `C_vt625008` | 87 | 0 | panel_ez | 85 | 2 |
-| `0x6251E4` | `C_vt6251E4` | 87 | 3 | panel_ez | 87 | 3 |
+| `0x6251E4` | `C_vt6251E4` | 87 | 3 | panel_ez | 88 | 2 |
 | `0x625340` | `C_vt625340` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x62551C` | `C_vt62551C` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x6256F8` | `C_vt6256F8` | 93 | 0 | panel_ez | 90 | 3 |
@@ -603,7 +603,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | gfx | 381 | 314 | 26 | 41 |
 | runtime-data | 20 | 5 | 0 | 15 |
 | sim | 1212 | 1040 | 89 | 83 |
-| ui | 1161 | 992 | 96 | 73 |
+| ui | 1161 | 994 | 94 | 73 |
 | xaudio | 138 | 114 | 14 | 10 |
 
 ## Skeleton tree

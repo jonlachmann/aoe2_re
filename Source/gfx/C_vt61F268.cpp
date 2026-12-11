@@ -97,7 +97,7 @@ void C_vt61F268::Setup_44B500(C_vt621F6C* parent, char* back, int text, int topi
     int lines = text_908->field_102 + 2;
     int h = font->height_8 * lines + 0x37;
     int px;
-    if (parent->M_5C07A0() + parent->M_47DA00() >= x + 0x163)
+    if (parent->M_5C07A0() + parent->M_47DA00() >= x + 0x163)   // VC6 calls these in the other order (check_calls KNOWN)
         px = abs(parent->M_47DA00() - 5 - x);
     else if (parent->M_47DA00() + 10 <= x - 0x159)
         px = abs(x - parent->M_47DA00() - 0x159);

@@ -117,7 +117,7 @@ def read_coff(path):
         masked = set()
         for r in range(nreloc):
             rva, _, rtype = struct.unpack_from("<IIH", b, reloc + r * 10)
-            masked.update(range(rva, rva + 4))   # ponytail: masks DIR32/REL32 targets, doesn't check them; resolve against the catalog when a wrong callee slips through
+            masked.update(range(rva, rva + 4))   # masks DIR32/REL32 targets; Scripts/check_calls.py checks them
         secs.append((data, masked))
     funcs = {}
     i = 0

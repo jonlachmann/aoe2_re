@@ -570,3 +570,37 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
   function-wide zero register.
 - `char buf[0x1001] = "";` declared after the `vtbl = ...;` assignment keeps the vptr store first.
 - Store order of byte copies from a struct follows the source order of the loads.
+
+## Lessons from batch 44 (WIP sweep)
+
+- **Check call targets before fighting a diff.** match.py masks relocations, so a wrong callee passes the byte
+  check. 0x5633D0 called Decay where the original calls 0x473820 (FillRectAt), and the wrong callee caused the
+  "extra" tail merges. Compare the call targets in order against the original's.
+- The callee-alias trick promoted 0x4F1F50 (339 byte misses -> 0): a local `struct Alias_4F1F50` gives second
+  names to five callees, used in one copy of each identical tail. It also kept 0x51A120's fopen arms apart
+  (alias `Open_5FCE01`). It only works when the tail ends in a call: identical constant-store tails
+  (`mode = 3`) can't be split, and a `return x;` there is constant-folded (5199A0).
+- A whole case identical to one in another switch that the original jumps into: `case N: goto other_label;`
+  reproduces the jump-table target (5633D0).
+- One-register rotations: read a loaded field into a local before storing it (`snd = g->field_90;
+  field_c84 = snd;`, 4CFC10); move trailing increments into the `for` header (`units++, field_834++`, 517440).
+
+## Call-target check (Scripts/check_calls.py)
+
+match.py masks relocations, so a MATCH_FUNC that calls the wrong function or reads the wrong global still
+passes. `./venv/bin/python Scripts/check_calls.py` (after match.py) resolves every relocation whose target
+symbol carries an address in its name and compares it with the original: REL32 call/jmp targets (a `jmp`
+thunk in between is accepted) and DIR32 absolutes (original dword == name address + addend). It exits 1 on a
+MATCH mismatch; `--wip` adds WIPs (offsets that drifted are skipped). Run it before every commit, like match.py.
+
+Its first run found 9 real wrong callees in MATCH functions (all byte-exact): 0x4266B0 (set +0x14 instead of
++0x28), 0x51FF10 (Play_520A80 for Play_520C90), 0x4A76D0, 0x5C09E0, 0x497C80, 0x5BC3A0 (atol for atoi), and a
+swapped float-operand load in 0x5CE560 -- since fixed. Reviewed exceptions go in its `KNOWN` dict with a reason.
+
+Naming rules it relies on:
+- A symbol that stands for an original function/global carries **that** address: `g_6645c4`, not a name
+  after the function that uses it. Local helpers named after their caller (`Log_40B060` used in 0x40B060) and
+  ctors/dtors (named after the class anchor) are skipped.
+- Callee aliases (the batch 43 trick) keep the real address plus a suffix: `M_548550_alias`, not `M_548551`.
+- Calls whose order VC6 decides (two side-effect-free calls in one sum) can come out swapped; check that the
+  swap cannot change behaviour before adding them to `KNOWN`.

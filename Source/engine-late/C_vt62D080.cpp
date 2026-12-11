@@ -777,7 +777,8 @@ void E5E2_View::ClearMarks_5E2850()
 // ecx. (2) the foreign-unit arm (0x5E093B) reloads pick.obj into ebx before
 // the visibility test, ours reuses ebx (4 bytes short). Tried: nested ifs,
 // goto join, a player local, combined/split visibility conditions, a fresh
-// mode local. The `goto notify5/state5` pair reproduces the original's jump
+// mode local; batch 44: goto into the else arm, swapped arms, second names
+// for 0x4AD800/0x4AD5A0 in either arm (no change at all). The `goto notify5/state5` pair reproduces the original's jump
 // into case 0's multiplayer tail.
 #ifndef MATCHED_NATIVE
 extern int g_6542c0;
