@@ -8,6 +8,7 @@ class S5ECB623B20 {
 public:
     int M_5EC4B0(int* a1, int a2);
     int M_5EC6E0(int a1);
+    char M_5EC090(int x, int y);
 };
 #include "ui/S47E630.hpp"
 
@@ -257,3 +258,153 @@ void C_vt623B20::M_4CB3C0(GridNode4BF6B0* head, int a2)
         Insert_4BF7D0(head, node);
     }
 }
+
+// 0x4CB4A0 — place one RMS terrain entry: seed up to rec[3] (<= 999) patches
+// on random cells of terrain rec[5] that pass 0x4CB0E0 (mode rec[7] == 2 also
+// claims one seed per +0x1140 player record), then grow every patch by
+// priority until rec[0] tiles are converted to terrain rec[2], then fill
+// single-tile gaps between converted neighbours.
+#define CB_POOL ((unsigned char**)pool_2c)
+#define CB_F1774 ((S5ECB623B20*)field_1774)
+#pragma intrinsic(sqrt)
+MATCH_FUNC(0x4CB4A0)
+char C_vt623B20::M_4CB4A0(S4CB4A0Rec rec)
+{
+    int x, y, c;
+    int n2 = 0;
+    int wm1 = width - 1;
+    int hm1 = height - 1;
+    int placed = 0;
+    int i;
+    GridNode4BF6B0 head;
+    char used[100];
+    char ids[100];
+    GridNode4BF6B0 heads[1000];
+    if (rec.data[3] > 999)
+        rec.data[3] = 999;
+    if (rec.data[7] == 2) {
+        for (i = 0; i < count_1770; i++) {
+            ids[i] = CB_F1774->M_5EC090(records_1140[i].x, records_1140[i].y);
+            used[i] = 0;
+        }
+    }
+    for (i = 0; i < rec.data[3]; i++)
+        Set_4BF6B0((int*)&heads[i]);
+    head.next = 0;
+    head.prev = 0;
+    M_4CB3C0(&head, rec.data[5]);
+    int spacing = (int)sqrt((double)rec.data[0] / rec.data[3]) * 2;
+    if (spacing < 2)
+        spacing = 2;
+    int nHeads = 0;
+    GridNode4BF6B0* h;
+    if (nHeads < rec.data[3]) {
+        h = heads;
+        while (nHeads < rec.data[3]) {
+            if (!Pop_4BF790(&head, &x, &y, &c))
+                break;
+            if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0_alias(x, y, rec) > 0) {
+                int mode = rec.data[7];
+                if (!mode || CB_POOL[y][x] == 0) {
+                    M_4C4100(x, y, spacing);
+                    tiles[y][x].terrain = rec.data[2];
+                    if (x > 0)
+                        Push_4BF700(h, x - 1, y, 0, 0);
+                    if (y > 0)
+                        Push_4BF700(h, x, y - 1, 0, 0);
+                    if (x < width - 1)
+                        Push_4BF700(h, x + 1, y, 0, 0);
+                    if (y < height - 1)
+                        Push_4BF700(h, x, y + 1, 0, 0);
+                    n2++;
+                    nHeads++;
+                    h++;
+                    char id = CB_F1774->M_5EC090(x, y);
+                    if (mode == 2) {
+                        for (i = 0; i < count_1770; i++) {
+                            if (ids[i] == id && !used[i]) {
+                                used[i] = 1;
+                                placed++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (rec.data[7] == 2 && placed < count_1770) {
+        h = &heads[nHeads];
+        while (placed < count_1770) {
+            if (!Pop_4BF790(&head, &x, &y, &c))
+                break;
+            if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0_alias(x, y, rec) > 0 &&
+                CB_POOL[y][x] < 0x1e) {
+                char id = CB_F1774->M_5EC090(x, y);
+                for (i = 0; i < count_1770; i++) {
+                    if (ids[i] == id && !used[i])
+                        break;
+                }
+                if (i != count_1770) {
+                    placed++;
+                    used[i] = 1;
+                    M_4C4100(x, y, spacing);
+                    tiles[y][x].terrain = rec.data[2];
+                    if (x > 0)
+                        Push_4BF700(h, x - 1, y, 0, 0);
+                    if (y > 0)
+                        Push_4BF700(h, x, y - 1, 0, 0);
+                    if (x < width - 1)
+                        Push_4BF700(h, x + 1, y, 0, 0);
+                    if (y < height - 1)
+                        Push_4BF700(h, x, y + 1, 0, 0);
+                    n2++;
+                    nHeads++;
+                    h++;
+                }
+            }
+        }
+    }
+    char done;
+    do {
+        done = 1;
+        for (int k = 0; k < nHeads; k++) {
+            if (n2 < rec.data[0] && Pop_4BF790(&heads[k], &x, &y, &c)) {
+                done = 0;
+                if (!rec.data[7] || CB_POOL[y][x] <= rand_5FCA45() * 100 / 32767) {
+                    MapTile4BF6B0* tp = &tiles[y][x];
+                    int r = Check_4CB0E0_alias(x, y, rec);
+                    if (tp->terrain == rec.data[5] && r > 0) {
+                        float score = Scale4_4CB3A0_alias(r, x, y, rec.data[6]);
+                        if (rec.data[7])
+                            score += (float)CB_POOL[y][x];
+                        tp->terrain = rec.data[2];
+                        if (x > 0 && tp[-1].terrain == rec.data[5])
+                            Push_4BF700_alias(&heads[k], x - 1, y, 0, (float)(rand_5FCA45() * 100 / 32767) + score);
+                        if (x < wm1 && tp[1].terrain == rec.data[5])
+                            Push_4BF700_alias(&heads[k], x + 1, y, 0, (float)(rand_5FCA45() * 100 / 32767) + score);
+                        if (y > 0 && tp[-width].terrain == rec.data[5])
+                            Push_4BF700_alias(&heads[k], x, y - 1, 0, (float)(rand_5FCA45() * 100 / 32767) + score);
+                        if (y < hm1 && tp[width].terrain == rec.data[5])
+                            Push_4BF700_alias(&heads[k], x, y + 1, 0, (float)(rand_5FCA45() * 100 / 32767) + score);
+                        n2++;
+                    }
+                }
+            }
+        }
+    } while (!done);
+    for (i = 0; i < rec.data[3]; i++) {
+        while (Pop_4BF790(&heads[i], &x, &y, &c)) {
+            MapTile4BF6B0* tp = &tiles[y][x];
+            unsigned char terr = (unsigned char)rec.data[2];
+            if ((x > 0 && tp[-1].terrain == terr && x < wm1 && tp[1].terrain == terr) ||
+                (y > 0 && tp[-width].terrain == terr && y > hm1 && tp[width].terrain == terr))
+                tp->terrain = terr;
+        }
+    }
+    for (i = 0; i < rec.data[3]; i++)
+        M_4BF6E0(&heads[i]);
+    return 1;
+}
+#pragma function(sqrt)
+#undef CB_POOL
+#undef CB_F1774

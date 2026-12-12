@@ -1,4 +1,5 @@
 #include "C_cluster_4BF6B0.hpp"
+#include <math.h>
 #include "ui/S47GetBulk.hpp"
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
@@ -404,6 +405,283 @@ char C_cluster_4BF6B0::M_4BF980(int a1, int a2, int a3, int a4, int a5)
     M_4BF6E0(&node);
     return r;
 }
+
+// 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to
+// (*a3,*a4) with per-terrain costs a5: 4 straight steps (states 7/6/4/5),
+// 4 diagonals (8/9/0xA/0xB, cost x1.36) allowed only when both adjacent
+// straight steps are open; reaching the goal cell (state 2) stores the step
+// cell in *a3/*a4.
+// WIP (2240 vs 2336 bytes): control flow, x87 sequence and call args match;
+// the gap is register/slot allocation. The original spills the terrain byte
+// to [esp+0x18] and reloads it (`mov [esp+18],dl; mov eax,[esp+18]; and
+// eax,ff`) in the start check, the N/S steps and all four diagonals (only the
+// W step loads it with xor/mov dl), keeps x in edx / y in ecx (reloaded after
+// each Push) and has a 0x24 frame; ours keeps the terrain in a register
+// (xor ebx,ebx; mov bl), x in ebp, frame 0x1c. Function-scope vs block-scope
+// terrain locals, char vs unsigned char and a scoped block all compile the same.
+#define BF_POOL ((unsigned char**)pool_2c)
+#define BF_PX ((int*)a3)
+#define BF_PY ((int*)a4)
+#define BF_COST ((float*)a5)
+#pragma intrinsic(memset)
+WIP_FUNC(0x4BF9D0)
+char C_cluster_4BF6B0::M_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
+{
+    float g = 0;
+    int wm1 = width - 1;
+    int hm1 = height - 1;
+    ClearLinks_4BF840();
+    memset(pool_28, 0, height * width);
+    BF_POOL[a2][a1] = 3;
+    unsigned char t0 = tiles[*BF_PY][*BF_PX].terrain;
+    BF_POOL[*BF_PY][*BF_PX] = 2;
+    if (BF_COST[t0] > 0.0f) {
+        int dx = a1 - *BF_PX;
+        int dy = a2 - *BF_PY;
+        float dist = (float)sqrt((double)(dy * dy + dx * dx));
+        while (dist != 0.0) {
+        char okS, okN, okW;
+        float h;
+            if (a2 < hm1) {
+                float hs;
+                if (*BF_PY > a2)
+                    hs = dist - 1.0f;
+                else
+                    hs = dist + 1.0f;
+                int ny = a2 + 1;
+                unsigned char* p = &BF_POOL[ny][a1];
+                unsigned char s = *p;
+                if (s == 0) {
+                    unsigned char t = tiles[ny][a1].terrain;
+                    float* c = &BF_COST[t];
+                    if (*c > 0.0) {
+                        float ng = g + *c;
+                        *p = 7;
+                        Push_4BF700_alias(n, a1, ny, ng, ng + hs);
+                        okS = 1;
+                    } else {
+                        *p = 1;
+                        okS = 0;
+                    }
+                } else if (s == 2) {
+                    BF_POOL[ny][a1] = 7;
+                    *BF_PX = a1;
+                    *BF_PY = ny;
+                    return 1;
+                } else
+                    okS = (s != 1);
+            } else
+                okS = 0;
+            if (a2 > 0) {
+                float hn;
+                if (*BF_PY < a2)
+                    hn = dist - 1.0f;
+                else
+                    hn = dist + 1.0f;
+                int ny = a2 - 1;
+                unsigned char* p = &BF_POOL[ny][a1];
+                unsigned char s = *p;
+                if (s == 0) {
+                    unsigned char t = tiles[ny][a1].terrain;
+                    float* c = &BF_COST[t];
+                    if (*c > 0.0) {
+                        float ng = g + *c;
+                        *p = 6;
+                        Push_4BF700_alias(n, a1, ny, ng, ng + hn);
+                        okN = 1;
+                    } else {
+                        *p = 1;
+                        okN = 0;
+                    }
+                } else if (s == 2) {
+                    BF_POOL[ny][a1] = 6;
+                    *BF_PX = a1;
+                    *BF_PY = ny;
+                    return 1;
+                } else
+                    okN = (s != 1);
+            } else
+                okN = 0;
+            if (a1 > 0) {
+                if (*BF_PX < a1)
+                    h = dist - 1.0f;
+                else
+                    h = dist + 1.0f;
+                int nx = a1 - 1;
+                unsigned char* p = &BF_POOL[a2][nx];
+                unsigned char s = *p;
+                if (s == 0) {
+                    float* c = &BF_COST[tiles[a2][nx].terrain];
+                    if (*c > 0.0f) {
+                        float ng = g + *c;
+                        *p = 4;
+                        Push_4BF700_alias(n, nx, a2, ng, ng + h);
+                        okW = 1;
+                    } else {
+                        *p = 1;
+                        okW = 0;
+                    }
+                } else if (s == 2) {
+                    BF_POOL[a2][nx] = 4;
+                    *BF_PX = nx;
+                    *BF_PY = a2;
+                    return 1;
+                } else
+                    okW = (s != 1);
+                if (a2 > 0) {
+                    int ny = a2 - 1;
+                    unsigned char* p = &BF_POOL[ny][nx];
+                    unsigned char s = *p;
+                    if (s == 0) {
+                        unsigned char t = tiles[ny][nx].terrain;
+                        float* c = &BF_COST[t];
+                        if (*c > 0.0f) {
+                            if (okN && okW) {
+                                float ng = *c * 1.36f + g;
+                                *p = 8;
+                                float h2;
+                                if (*BF_PY < a2)
+                                    h2 = h - 0.41f;
+                                else
+                                    h2 = h + 0.41f;
+                                Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
+                            }
+                        } else
+                            *p = 1;
+                    } else if (s == 2) {
+                        BF_POOL[ny][nx] = 8;
+                        *BF_PX = nx;
+                        *BF_PY = ny;
+                        return 1;
+                    }
+                }
+                if (a2 < hm1) {
+                    int ny = a2 + 1;
+                    unsigned char* p = &BF_POOL[ny][nx];
+                    unsigned char s = *p;
+                    if (s == 0) {
+                        unsigned char t = tiles[ny][nx].terrain;
+                        float* c = &BF_COST[t];
+                        if (*c > 0.0f) {
+                            if (okS && okW) {
+                                float ng = *c * 1.36f + g;
+                                *p = 9;
+                                float h2;
+                                if (*BF_PY > a2)
+                                    h2 = h - 0.41f;
+                                else
+                                    h2 = h + 0.41f;
+                                Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
+                            }
+                        } else
+                            *p = 1;
+                    } else if (s == 2) {
+                        BF_POOL[ny][nx] = 9;
+                        *BF_PX = nx;
+                        *BF_PY = ny;
+                        return 1;
+                    }
+                }
+            }
+            if (a1 < wm1) {
+                if (*BF_PX > a1)
+                    h = dist - 1.0f;
+                else
+                    h = dist + 1.0f;
+                int nx = a1 + 1;
+                unsigned char* p = &BF_POOL[a2][nx];
+                unsigned char s = *p;
+                if (s == 0) {
+                    unsigned char t = tiles[a2][nx].terrain;
+                    float* c = &BF_COST[t];
+                    if (*c > 0.0f) {
+                        float ng = g + *c;
+                        *p = 5;
+                        Push_4BF700_alias(n, nx, a2, ng, ng + h);
+                        okW = 1;
+                    } else {
+                        *p = 1;
+                        okW = 0;
+                    }
+                } else if (s == 2) {
+                    BF_POOL[a2][nx] = 5;
+                    *BF_PX = nx;
+                    *BF_PY = a2;
+                    return 1;
+                } else
+                    okW = (s != 1);
+                if (a2 > 0) {
+                    int ny = a2 - 1;
+                    unsigned char* p = &BF_POOL[ny][nx];
+                    unsigned char s = *p;
+                    if (s == 0) {
+                        unsigned char t = tiles[ny][nx].terrain;
+                        float* c = &BF_COST[t];
+                        if (*c > 0.0f) {
+                            if (okN && okW) {
+                                float ng = *c * 1.36f + g;
+                                *p = 0xa;
+                                float h2;
+                                if (*BF_PY < a2)
+                                    h2 = h - 0.4f;
+                                else
+                                    h2 = h + 0.4f;
+                                Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
+                            }
+                        } else
+                            *p = 1;
+                    } else if (s == 2) {
+                        BF_POOL[ny][nx] = 0xa;
+                        *BF_PX = nx;
+                        *BF_PY = ny;
+                        return 1;
+                    }
+                }
+                if (a2 < hm1) {
+                    int ny = a2 + 1;
+                    unsigned char* p = &BF_POOL[ny][nx];
+                    unsigned char s = *p;
+                    if (s == 0) {
+                        unsigned char t = tiles[ny][nx].terrain;
+                        float* c = &BF_COST[t];
+                        if (*c > 0.0f) {
+                            if (okS && okW) {
+                                float ng = *c * 1.36f + g;
+                                *p = 0xb;
+                                float h2;
+                                if (*BF_PY > a2)
+                                    h2 = h - 0.4f;
+                                else
+                                    h2 = h + 0.4f;
+                                Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
+                            }
+                        } else
+                            *p = 1;
+                    } else if (s == 2) {
+                        BF_POOL[ny][nx] = 0xb;
+                        *BF_PX = nx;
+                        *BF_PY = ny;
+                        return 1;
+                    }
+                }
+            }
+            if (!Pop_4BF790(n, &a1, &a2, (int*)&g))
+                return 0;
+            dx = a1 - *BF_PX;
+            dy = a2 - *BF_PY;
+            dist = (float)sqrt((double)(dy * dy + dx * dx));
+        }
+        if (n->next)
+            n->next->prev = 0;
+        return 1;
+    }
+    return 0;
+}
+#pragma function(memset)
+#undef BF_POOL
+#undef BF_PX
+#undef BF_PY
+#undef BF_COST
 
 // 0x4C26C0 — validate a radius-r box of tiles around (x,y): every tile must
 // have terrain byte == arg3, elevation byte >= arg4 (unsigned), and arg3 must

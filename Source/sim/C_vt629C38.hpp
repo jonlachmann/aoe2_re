@@ -47,7 +47,7 @@ public:
     int f128;                     // +0x128
     int f12c;                     // +0x12C
     int time_130;                 // +0x130
-    char b134;                    // +0x134
+    unsigned char b134;           // +0x134 task repeat count (0x570BF0)
     char pad_135[3];
     int f138;                     // +0x138
     int f13c[20];                 // +0x13C
@@ -58,9 +58,9 @@ public:
     float f19c;                   // +0x19C
     C_vt629C38_Flags flags_1a0;   // +0x1A0
     int f1a4[40];                 // +0x1A4
-    int f244;                     // +0x244
-    int f248;                     // +0x248
-    int f24c;                     // +0x24C
+    float f244;                   // +0x244 random-move point x (0x570BF0)
+    float f248;                   // +0x248
+    float f24c;                   // +0x24C random-move point y
     int f250;                     // +0x250
     int f254;                     // +0x254
 
@@ -78,7 +78,7 @@ public:
     void Update_570150(C_vt629C5C* ai);
     int Has_570A70(int id);
     int NthUnit_570AA0(int n);
-    void Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force);
+    int Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force);
     int Check_571540(C_vt629C5C* ai, C_vt629C5C_Owner* player);
     int Get_5716A0(int i);
     int Add_5716C0(int id);

@@ -119,13 +119,17 @@ struct ViewRectSrc {
 };
 
 struct ViewWorld {
-    char pad_00[0x88];
+    char pad_00[0x74];
+    class C_vt621110** objs_74;   // +0x74 master objects by id (0x5D5210)
+    char pad_78[0x88 - 0x78];
     ViewVisMap* vis;              // +0x88
     char pad_8c[0x9c - 0x8c];
     int f9c;                      // +0x9C (0x5D5C70 slot +0x118 arg)
     char pad_a0[0xac - 0xa0];
     ViewRectSrc rect_ac;          // +0xAC
-    char pad_ad[0x168 - 0xad];
+    char pad_ad[0x158 - 0xad];
+    int f158;                     // +0x158 player colour (0x5D5210)
+    char pad_15c[0x168 - 0x15c];
     float view_x;                 // +0x168 view centre (tiles)
     float view_y;                 // +0x16C
     char pad_170[0x1a4 - 0x170];
@@ -162,7 +166,8 @@ struct ViewObject {
     char pad_10[0x28 - 0x10];
     short f28;                    // +0x28 screen offset x (0x5DA460)
     short f2a;                    // +0x2A
-    char pad_2c[0x36 - 0x2c];
+    char pad_2c[0x35 - 0x2c];
+    unsigned char f35;            // +0x35 (wall/gate state, 0x5D5210)
     unsigned char flags_36;       // +0x36 flash bits (0x5D3A00)
     char pad_37;
     float f38;                    // +0x38
@@ -179,7 +184,9 @@ struct ViewObject {
 };
 
 struct ViewObjTable {
-    char pad_00[0x34];
+    char pad_00[0x10];
+    unsigned f10;                 // +0x10 (bits 7..9 / 8..9: 0x5D5210 colour)
+    char pad_14[0x34 - 0x14];
     ViewMap* map;                 // +0x34
     char pad_38[0xac - 0x38];
     ViewObject** objs;            // +0xAC
@@ -512,7 +519,8 @@ public:
     char pad_16d[3];
     int drag_x_170;               // +0x170 drag start
     int drag_y_174;               // +0x174
-    char pad_178[0x18c - 0x178];
+    ViewObject* f178;             // +0x178 (0x5D5210)
+    char pad_17c[0x18c - 0x17c];
     int f18c;                     // +0x18C TClipSpan* (0x5D3B30)
     int f190;                     // +0x190
     int f194;                     // +0x194
@@ -605,6 +613,7 @@ public:
     void Sub_5D4DC0();
     void DrawView_5D5050(unsigned char fn, ViewDrawArea* area);
     int DrawTerrain_5D6B70(unsigned char flag, ViewRect r);   // C_cluster_5D3A00.cpp
+    void Preview_5D5210();       // 0x5D5210 placement preview
     void Sub_5D5AB0();
     char Select_5D5C70(int a1, int x0, int y0, int x1, int y1);
     int Cursor_5D5F30(ViewObject* obj, int mode);

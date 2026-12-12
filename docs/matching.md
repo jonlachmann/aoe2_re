@@ -22,6 +22,8 @@ before starting a loop session; this doc covers compiler and matching mechanics.
   shown up so far. Suspect it only for a near miss that nothing else explains.
 - Flags: `/O2 /Gy`. Measured: the first four functions matched on the first compile.
 - One cl run per directory takes about 6 s, nearly all of it wine startup.
+- Why VC6 picked a register, merged a tail, inlined a call or scheduled a window: the patched-C2 logs
+  (`Scripts/c2/{ralog,jumps,inl,sched}.sh <file.cpp> <0xADDR>`, from gta2_re), see `docs/c2_tools.md`.
 
 ## Markers (`Source/Function.hpp`)
 
@@ -604,3 +606,31 @@ Naming rules it relies on:
 - Callee aliases (the batch 43 trick) keep the real address plus a suffix: `M_548550_alias`, not `M_548551`.
 - Calls whose order VC6 decides (two side-effect-free calls in one sum) can come out swapped; check that the
   swap cannot change behaviour before adding them to `KNOWN`.
+
+## Lessons from batch 45 (big bodies)
+
+5 of 15 matched (44D7E0, 4CB4A0, 4CEDF0, 528BB0, 5815E0); the other 10 are full- or near-full-size WIPs
+with notes in the source.
+- **Reverse tail merges were the main blocker** (404850, 541A80, 543560). Our guess that SP5 always keeps
+  the last copy was wrong: `Scripts/c2/jumps.sh` on 0x404850 shows cross-jumping keeping the *earlier* copy,
+  and the tails the original shares are single goto targets in our source, so cross-jumping never sees them;
+  their placement is block layout. See docs/c2_tools.md before trying source variants.
+- Diff size counts COMDAT jump tables: compare block lengths between `ret`s before judging a big switch.
+- Per-case `{}` blocks with their own locals reproduce the original's shared stack slots (570BF0: frame
+  0x234 -> 0x22c).
+- Loop shape: `if (n < cnt) { while (n < cnt) { if (!Pop()) break; if (ok) {...} } }` instead of
+  `do/continue`, `if (a && b) {...}` instead of `if (!a) continue;`, and `&heads[k]` instead of a
+  hand-advanced pointer took 4CB4A0 from 181 diff instructions to MATCH.
+- Short locals: one VC6 keeps in a register spills to its home slot with dword moves; one that never gets
+  a register uses word stores. `int len` used as `(short)len` gives the same bytes (4CEDF0).
+- A `null` test after a dereference is `delete`'s own check: use a real `delete` (4CEDF0).
+- Read buffer sizes off the frame (`char buf[260]`, not 256; 44D7E0). Three adjacent pointer zeroes via
+  `lea; xor ecx,ecx; mov [eax],ecx x3` come from `for (i = 0; i < 3; i++) a[i] = 0;`.
+- `cmp n,4; mov eax,4; jle` is `if (n > 4) r = 8 - n; else r = 4 - n;`.
+- `if (A || (B && C && D)) x = 8; else x = 0xb;` block order came from
+  `if (A) goto eight; if (!B || !C || !D) x = 0xb; else eight: x = 8;`.
+- Blocking jump threading: repeat the memory read (`o->f8->f16`) in each compare instead of caching it,
+  so VC6 can't see the value and keeps the original's fall-through.
+- A float passed in an int-declared parameter needs a float-typed callee alias, else VC6 converts it.
+- A variadic debug hook called as `push this` cdecl is a variadic member function (implicitly `__cdecl`).
+- permute.py's line-diff score rewards alignment shifts on large bodies; check candidates by byte misses.

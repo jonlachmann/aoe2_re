@@ -1964,6 +1964,251 @@ void C_view::DrawView_5D5050(unsigned char fn, ViewDrawArea* area)
     this->area_100 = 0;
 }
 
+// 0x5D5210 — placement preview of the master object g_6645c4+0x424 at the
+// tile under the mouse. A wall (class 0x27) outside the editor (mode 7) counts
+// walls/gates in the four 5-tile lines through the tile (rows, columns, both
+// diagonals; three offsets each) and swaps in the matching gate (0x1E7, 0x1EA,
+// 0x299, 0x2A1). Then the master's snap (+0x28), footprint (0x47AAE0) and
+// placement check (+0x24) pick the 0x74079C draw mode, and its +0x38 slot draws
+// the outline at the footprint centre.
+// WIP (full size, 2208 bytes both; ~330 diff lines, control flow and the
+// inner wall tests match): register/frame allocation. The original keeps fx/fy
+// as memory shorts (word stores to +0x40/+0x3C), fx-2 in a dword slot (+0x54)
+// and the first pass counter in ebp; ours puts fx-2 in ebp. Its frame is 4
+// bytes smaller (one footprint short packed at +0x12), so every later slot is
+// shifted; the two +0x38 calls share one call in the original.
+#ifndef MATCHED_NATIVE
+#include "ui/C_vt621110.hpp"
+extern int g_74079C;
+extern int g_7407A0;
+extern char g_65E3C5;
+extern char g_65E3C7;
+WIP_FUNC(0x5D5210)
+void C_view::Preview_5D5210()
+{
+    short id = g_6645c4->field_424;
+    if (id == -1)
+        return;
+    C_vt621110* m = ((ViewWorld*)g_6645c4->M_41F840())->objs_74[id];
+    if (!m)
+        return;
+    TMousePt41F780 pt;
+    g_6645c4->M_41F7F0(&pt);
+    if (pt.x < clip_left || pt.x > clip_right || pt.y < clip_top || pt.y > clip_bottom)
+        return;
+    ViewPick pk;
+    if (Pick_5D5BD0(0x28, 0, pt.x - clip_left, pt.y - clip_top, &pk, 0) != 0x33)
+        return;
+    short x, y, x0, y0, x1, y1, fg, fh;
+    int k;
+    int pass;
+    if (g_6645c4->field_1D8 != 7 && m->cls_16 == 0x27) {
+        short cnt0 = 0;
+        pass = 0;
+        short fx = (short)pk.x;
+        short fx0 = fx - 2;
+        ViewMap* map = this->map;
+        short fy = (short)pk.y;
+        do {
+            x0 = fx0;
+            x1 = x0 + 5;
+            if (x0 < 0)
+                x0 = 0;
+            if (x1 >= map->width)
+                x1 = map->width - 1;
+            y = fy;
+            if (pass == 1)
+                y--;
+            else if (pass == 2)
+                y++;
+            if (y >= 0 && y < map->height)
+                for (x = x0; x < x1; x++) {
+                    ViewTile* t = &map->rows[y][x];
+                    int n = t->num_objs;
+                    for (k = 0; k < n; k++) {
+                        ViewObject* o = t->objs[k];
+                        if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 0)) || o->f8->f16 == 0x27) {
+                            cnt0++;
+                            break;
+                        }
+                    }
+                }
+            if (cnt0 > 0)
+                break;
+        } while (++pass < 3);
+        short cnt1 = 0;
+        pass = 0;
+        do {
+            y0 = fy - 2;
+            y1 = y0 + 5;
+            if (y0 < 0)
+                y0 = 0;
+            if (y1 >= map->height)
+                y1 = map->height - 1;
+            x = fx;
+            if (pass == 1)
+                x--;
+            else if (pass == 2)
+                x++;
+            if (x >= 0 && x < map->width)
+                for (y = y0; y < y1; y++) {
+                    ViewTile* t = &map->rows[y][x];
+                    int n = t->num_objs;
+                    for (k = 0; k < n; k++) {
+                        ViewObject* o = t->objs[k];
+                        if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 1)) || o->f8->f16 == 0x27) {
+                            cnt1++;
+                            break;
+                        }
+                    }
+                }
+            if (cnt1 > 0)
+                break;
+        } while (++pass < 3);
+        short cnt2 = 0;
+        pass = 0;
+        do {
+            x0 = fx0;
+            y0 = fy - 2;
+            if (pass == 1)
+                y0--;
+            else if (pass == 2)
+                x0--;
+            x1 = x0 + 5;
+            if (x0 < 0)
+                x0 = 0;
+            if (x1 >= map->width)
+                x1 = map->width - 1;
+            y1 = y0 + 5;
+            if (y0 < 0)
+                y0 = 0;
+            if (y1 >= map->height)
+                y1 = map->height - 1;
+            for (x = x0, y = y0; x < x1 && y < y1; x++, y++) {
+                ViewTile* t = &map->rows[y][x];
+                int n = t->num_objs;
+                for (k = 0; k < n; k++) {
+                    ViewObject* o = t->objs[k];
+                    if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 4)) || o->f8->f16 == 0x27) {
+                        cnt2++;
+                        break;
+                    }
+                }
+            }
+            if (cnt2 != 0)
+                break;
+        } while (++pass < 3);
+        short cnt3 = 0;
+        fy += 2;
+        pass = 0;
+        do {
+            x0 = fx0;
+            y0 = fy;
+            if (pass == 1)
+                x0--;
+            else if (pass == 2)
+                y0++;
+            x1 = x0 + 5;
+            if (x0 < 0)
+                x0 = 0;
+            if (x1 >= map->width)
+                x1 = map->width - 1;
+            y1 = y0 - 5;
+            if (y1 < 0)
+                y1 = 0;
+            if (y0 >= map->height)
+                y0 = map->height - 1;
+            for (x = x0, y = y0; x < x1 && y > y1; x++, y--) {
+                ViewTile* t = &map->rows[y][x];
+                int n = t->num_objs;
+                for (k = 0; k < n; k++) {
+                    ViewObject* o = t->objs[k];
+                    if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 4)) || o->f8->f16 == 0x27) {
+                        cnt3++;
+                        break;
+                    }
+                }
+            }
+            if (cnt3 != 0)
+                break;
+        } while (++pass < 3);
+        if (cnt0 > 0 || cnt1 > 0 || cnt2 > 0 || cnt3 > 0) {
+            short gate;
+            if (cnt0 > cnt1 && cnt0 > cnt2 && cnt0 > cnt3)
+                gate = 0x1e7;
+            else if (cnt1 > cnt0 && cnt1 > cnt2 && cnt1 > cnt3)
+                gate = 0x1ea;
+            else if (cnt2 > cnt0 && cnt2 > cnt1 && cnt2 > cnt3)
+                gate = 0x299;
+            else if (cnt3 > cnt0 && cnt3 > cnt1 && cnt3 > cnt2)
+                gate = 0x2a1;
+            else
+                goto place;
+            g_6645c4->field_424 = gate;
+            g_6645c4->field_428 = 0;
+            g_6645c4->field_426 = 0;
+            m = ((ViewWorld*)g_6645c4->M_41F840())->objs_74[gate];
+            if (!m)
+                return;
+        }
+    }
+place:
+    ((C_vt621110_VT*)m)->Snap_28(&pk.x, &pk.y, (S47A930Arg*)f108, 0);
+    short sx, sy;
+    if (!Screen_5D6000((short)pk.x, (short)pk.y, &sx, &sy, 1))
+        return;
+    m->Footprint_47AAE0(f108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
+    char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
+        (S47A080Player*)g_6645c4->M_41F840(), pk.x, pk.y, 0, 1, m->terrain_mode_6C, 0, 1, 1, 1,
+        (S47A080Obj*)(g_6645c4->field_428 ? world->sel_1a4 : 0), 0);
+    short res = (unsigned char)ok;
+    if (res == 0) {
+        g_74079C = 5;
+    } else {
+        unsigned f = (f108->f10 >> 7) & 7;
+        if (f < 4)
+            f += 0x22;
+        else
+            f = 0x2a - f;
+        g_74079C = (f << 4) | 9;
+        if (res == 9 && g_6645c4->field_1D8 == 7 && g_6645c4->field_1DC == 8) {
+            unsigned f2 = (f108->f10 >> 8) & 3;
+            if (f2 < 4)
+                f2 += 0x33;
+            else
+                f2 = 0x37 - f2;
+            g_74079C = (f2 << 4) | 9;
+        }
+    }
+    sx += (x - x1) / 2 + x1;
+    sy += (y0 - fh) / 2 + fh;
+    if (m->field_18) {
+        g_7407A0 = sy;
+        int fl = m->field_B4 & 1;
+        char col = g_65E3C5;
+        if (res)
+            col = g_65E3C7;
+        if (g_6645c4->field_1DC == 8 && g_6645c4->field_1E0 == 1 && f178) {
+            ((C_vt621110_VT*)m)->Outline_38(render_area, sx, sy, f178->owner_0c->f158, f178->f35,
+                                            0, fl, col);
+        } else {
+            int a6 = 0;
+            int a5 = 0;
+            if (m->field_18 && (m->field_18->field_70 & 4)) {
+                if (m->field_18->field_60 == 1)
+                    a6 = g_6645c4->field_426;
+                else
+                    a5 = g_6645c4->field_426;
+            }
+            ((C_vt621110_VT*)m)->Outline_38(render_area, sx, sy,
+                                            ((ViewWorld*)g_6645c4->M_41F840())->f158, a5, a6,
+                                            fl, col);
+        }
+    }
+    g_74079C = 0;
+}
+#endif
+
 // 0x5D5AB0 — editor brush outline: reset the map rect (0x5D40F0), pick the tile
 // under the mouse (0x5D5BD0 mode 0x28) and, on a hit, set the rect to the
 // brush square around it (game screen 0x13: snapped to 3x3 cells, size 3;

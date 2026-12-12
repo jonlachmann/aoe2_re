@@ -17,6 +17,8 @@
 - Bar: byte-exact under real VC6 (`/O2`, wine). `MATCH_FUNC(0xADDR)` above the function, name ends in `_ADDR`; `WIP_FUNC` until it matches.
 - Loop: `Scripts/match.py --next 20` → `--target 0xADDR` → write it in `Source/<module>/<class>.cpp` → `Scripts/match.py <file.cpp>` until OK → `Scripts/match.py` (all) → `Scripts/decomp_dashboard.py` → commit.
 - **Never break a MATCH_FUNC**: `Scripts/match.py` must print `[N/N]` before every commit. Breaking one is OK only if N goes up overall; say so in the commit.
+- After match.py run `Scripts/check_calls.py` (0 MATCH mismatches): match.py masks call targets and globals, so a byte match can still call the wrong function.
+- Near miss (registers, tail merges, block layout, inlining)? Diagnose with the patched-C2 logs before permuting: `Scripts/c2/{ralog,jumps,inl,sched}.sh <file.cpp> <0xADDR>` and `Scripts/c2/blocks.py`; see `docs/c2_tools.md`.
 - Differential testing (`verify_one.py`) is not a substitute: it passed a reconstruction that wrote to the wrong row.
 
 ## Conventions

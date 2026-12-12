@@ -608,6 +608,177 @@ bool C_vt629C5C::M_581510(int id)
     return true;
 }
 
+// 0x5815E0 — respond to an attack on unit `id` by `target`: collect nearby
+// defenders (candidate list +0x118, then list +0xF8), estimate the fight with
+// world +0x1E4 (0x440760) and either send everyone at the attacker or (mode 1)
+// counter-attack, sending ranged/class-4 units to the nearest type-0x6D site.
+static inline C_vt62D238* W5815E0() { return g_6645c4->field_41c; }
+MATCH_FUNC(0x5815E0)
+void C_vt629C5C::M_5815E0(int id, int target)
+{
+#ifndef MATCHED_NATIVE
+    int ids[50];
+    int foes[50];
+    T5E2CF0Obj1E4* est = g_6645c4->field_41c->obj_1e4;
+    if (!est)
+        return;
+    T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
+    if (!u || id == -1 || !u->Get_52BDA0())
+        return;
+    T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(target);
+    if (!t || target == -1 || ((T629C5CType*)t->field_08)->f10 == 0x30)
+        return;
+    int n = 1;
+    foes[0] = target;
+    u->Get_52BDA0()->M_417040(((C_vt629C5C_World*)t->field_0C)->id_9c, foes, &n, 50);
+    int alive = 0;
+    int ranged;
+    if (t->F_474800() > 0.0f)
+        ranged = 1;
+    else
+        ranged = 0;
+    int i;
+    for (i = 0; i < n; i++) {
+        C_vt61CE24* o = W5815E0()->GetObject_5EA420(foes[i]);
+        if (o && o->F_474800() > 0.0f)
+            alive++;
+    }
+    int cnt = 0;
+    if (!ranged || ((T629C5CType*)u->field_08)->id_16 != 4) {
+        ids[0] = id;
+        cnt = 1;
+    }
+    for (i = 0; i < list_118.count && cnt < 50; i++) {
+        T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_118.AtG(i));
+        if (!o || !o->Get_52BDA0())
+            continue;
+        T629C5CType* ty = (T629C5CType*)o->field_08;
+        if (ty->id_16 == 0xd) {
+            short c = ty->f10;
+            if (c == 0x23 || c == 0x1a6 || c == 0x224)
+                continue;
+            if (alive < n / 2 && (c == 0x118 || c == 0x226 || c == 0x24c))
+                continue;
+        }
+        T629C5CGroup* g = FindGroup_5800B0(o->field_04);
+        if (g) {
+            if (g->count_f0 > 1 || g->sub_f8 != 0x65)
+                continue;
+            T629C5CUnit* m = (T629C5CUnit*)W5815E0()->GetObject_5EA420(g->NthUnit_570AA0(0));
+            if (!m)
+                continue;
+            short mc = ((T629C5CType*)m->field_08)->f10;
+            if (mc != 0x1c0 && mc != 0x222)
+                continue;
+        }
+        if (!M_581510(o->field_04))
+            continue;
+        float d = u->Dist_52B460(o);
+        float r = o->F_474800();
+        if (r < 10.0f)
+            r = 10.0f;
+        if (d <= r) {
+            char z = o->M_52BDB0((int)t->field_38, (int)t->field_3C);
+            if (o->M_52BEA0() == z)
+                ids[cnt++] = o->field_04;
+        }
+    }
+    int total = cnt;
+    int extra = 0;
+    for (i = 0; i < list_f8.count && cnt < 50; i++) {
+        T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_f8.AtG(i));
+        if (!o || !o->Get_52BDA0())
+            continue;
+        if (!ranged && o == u)
+            continue;
+        if (u->Dist_52B460(o) > 5.0f)
+            continue;
+        char z = o->M_52BDB0((int)t->field_38, (int)t->field_3C);
+        if (o->M_52BEA0() == z) {
+            ids[total] = o->field_04;
+            if (!ranged) {
+                cnt++;
+                extra++;
+            }
+            total++;
+        }
+    }
+    if (((T629C5CType*)t->field_08)->f10 == 0x7e) {
+        int over = extra - 2;
+        if (over > 0) {
+            extra = 2;
+            cnt -= over;
+        }
+    }
+    float a = 0.0f;
+    float b = 0.0f;
+    if (cnt == 0)
+        a = 3.4028235e38f;
+    else
+        est->Estimate_440760(ids, cnt, foes, n, &a, &b);
+    C_vt629C5C_Obj* site = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    float sd = 3.4028235e38f;
+    if (site)
+        sd = u->Dist_52B460((C_vt61CE24*)site);
+    // Both arms are identical in the original too (kept apart, not merged).
+    int mode;
+    if (sd <= (float)f2d0) {
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->field_08)->f10 == 0x7e)
+            mode = 0;
+        else
+            mode = 1;
+    } else {
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->field_08)->f10 == 0x7e)
+            mode = 0;
+        else
+            mode = 1;
+    }
+    switch (mode) {
+    case 1: {
+        int r = rand() % 3;
+        player_f4->sites_1658.M_5677B0(id, target);
+        for (i = 0; i < total; i++) {
+            T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(ids[i]);
+            if (!o || !o->Get_52BDA0())
+                continue;
+            if (o->Get_52BDA0()->Id_5BF820() == 600 && o->Get_52BDA0()->Get_412C00() == target)
+                continue;
+            if (o->Get_52BDA0()->Id_5BF820() == 600
+                && (o->Get_52BDA0()->Id_412BD0() != 0x2bc || o->Get_52BDA0()->M_5BFA50() > 50))
+                continue;
+            if (((T629C5CType*)o->field_08)->id_16 == 4) {
+                if (o->Get_52BDA0()->Id_5BF820() == 0x262)
+                    continue;
+                if (r > 0 && site)
+                    Order_57BED0(o->field_04, site->x_38, site->y_3c, 3.0f, 100);
+                else
+                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, o->field_04, 0x2c3, -1, -1,
+                                                 -1.0f, -1.0f, -1.0f, -1.0f, 1, 0, 100);
+            } else {
+                Order_57D850(o->field_04, t->field_38, t->field_3C, t->field_04,
+                             ((C_vt629C5C_World*)t->field_0C)->id_9c, 0, 0, -1, 0, 100);
+            }
+        }
+        break;
+    }
+    case 0:
+        for (i = 0; i < cnt; i++) {
+            T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(ids[i]);
+            if (!o || !o->Get_52BDA0())
+                continue;
+            if (o->Get_52BDA0()->Id_5BF820() == 600)
+                continue;
+            if (o->Get_52BDA0()->Get_412C00() == t->field_04)
+                continue;
+            Order_57D850(o->field_04, t->field_38, t->field_3C, t->field_04,
+                         ((C_vt629C5C_World*)t->field_0C)->id_9c, 0, 0, -1, 0, 100);
+        }
+        break;
+    }
+#endif
+}
+
+
 // 0x581F10 — once a minute, send idle candidates (list +0x118) to the
 // rally point (+0x1078/+0x1080) when they are far (>= 7) and reachable.
 // Bucket RA-SCR -> SIB (docs/wip_analysis.md). Growing the list first and

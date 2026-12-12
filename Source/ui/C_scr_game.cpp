@@ -2132,6 +2132,8 @@ public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
     virtual void sb0(); virtual void sb4(); virtual void sb8();
     virtual int KeyDown_BC(int key, int count, int alt, int ctrl, int shift);   // +0xBC
+    virtual void sc0();
+    virtual int Action_C4(SGPnl* who, int code, int a, int b);   // +0xC4
     char pad_04[0x6c - 4];
     int active_6c;                // +0x6C
 };
@@ -2344,6 +2346,235 @@ int C_scr_game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift)
         break;
     }
     return 0;
+#else
+    return 0;
+#endif
+}
+
+
+// 0x4DD780 - game-screen action handler (slot +0xC4): the overlay at +0x11A0
+// first, then the game-settings checkboxes (+0x10EC..+0x1104, written into
+// g_664520's +0x1610 settings), the confirm dialogs (restart, quit, close,
+// resign, quit-and-load, config) and the 29 command buttons.
+// WIP (2245 of 2249 bytes, ~90 diff lines, all in the +0x10F0 lock/team
+// block and after it): the original keeps game_1200 in ecx across the two arms
+// and re-reads settings+0x540 from memory for each of the four compares (ours
+// caches it in ecx), loads +0x8ECE into cl before +0x8ECD, and keeps `who` in
+// ebx afterwards where ours registers the constant 5 in ebx. The dialog tails
+// (shared resume block after CloseProgramDialog) and the rest match.
+// Batch 46 (ralog): the +0x540 re-reads are a CSE temp that got no register in
+// the original (eax = settings ptr, ecx = game_1200, edx = constant 1 there), so
+// the root is game_1200's temp taking eax in ours; a local settings pointer and
+// a volatile read both left it in eax. The constant 5 (2 uses, prio -8) is
+// coloured before the who piece (prio -148) and takes ebx; the original
+// colours who first.
+#ifndef MATCHED_NATIVE
+#include "ui/C_vt622368.hpp"
+#include "sim/C_cluster_520CE0.hpp"
+class SGLoadScr {                    // 0x4EAB30 "Load Saved Game Screen"
+public:
+    SGLoadScr();
+    char pad[0x800];
+};
+#endif
+WIP_FUNC(0x4DD780)
+int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
+{
+#ifndef MATCHED_NATIVE
+    if (!who)
+        return M_4A6360(who, code, a, b);
+    if (who != (SGPnl*)ovl_11a0 && ((SGKeyPanel*)ovl_11a0)->active_6c &&
+        ((SGKeyPanel*)ovl_11a0)->Action_C4(who, code, a, b))
+        return 1;
+    if (who == (SGPnl*)pnl_1124) {
+        C_cluster_423AC0* s = g_664520->field_1610;
+        s->field_528 = pnl_10ec->M_4AF9F0();
+        M_4E3960(((SGPnl*)pnl_1124)->M_4B2A90());
+    }
+    if (code == 1 && g_664520) {
+        C_cluster_423AC0* s = g_664520->field_1610;
+        if (s->field_4 > 0) {
+            if (who == pnl_10ec)
+                s->field_528 = pnl_10ec->M_4AF9F0();
+            if (who == (SGPnl*)pnl_10f0) {
+                int team = 0;
+                int lock = 0;
+                if (!((SGPnl*)pnl_10f0)->M_4AF9F0()) {
+                    if (game_1200 && game_1200->data_34)
+                        team = 1;
+                } else if (game_1200 && game_1200->data_34) {
+                    if (g_664520->field_1610->field_540 == 0) { lock = 1; team = 0; }
+                    if (g_664520->field_1610->field_540 == 1) { lock = 0; team = 0; }
+                    if (g_664520->field_1610->field_540 == 2) { lock = 1; team = 1; }
+                    if (g_664520->field_1610->field_540 == 3) { lock = 0; team = 1; }
+                }
+                SGGameData* d = game_1200->data_34;
+                int old_lock = d->b8ece;
+                int old_team = d->b8ecd;
+                int did_lock = 0;
+                int did_team = 0;
+                if (old_lock != lock) {
+                    did_lock = 1;
+                    M_4E3020();
+                }
+                if (game_1200->data_34->b8ecd != team) {
+                    did_team = 1;
+                    M_4E4140();
+                }
+                if ((did_lock && old_lock == game_1200->data_34->b8ece) ||
+                    (did_team && old_team == game_1200->data_34->b8ecd)) {
+                    ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->M_4AF9F0() == 0);
+                } else {
+                    C_cluster_423AC0* q = g_664520->field_1610;
+                    int v = ((SGPnl*)pnl_10f0)->M_4AF9F0();
+                    if (v) {
+                        if (q->field_540 != 3)
+                            q->field_530 = v;
+                    } else {
+                        q->field_530 = 0;
+                    }
+                }
+            }
+            if (who == (SGPnl*)pnl_10f4) {
+                C_cluster_423AC0* q = g_664520->field_1610;
+                q->field_52c = ((SGPnl*)pnl_10f4)->M_4AF9F0();
+                if (g_6645c4->field_1D8 == 5)
+                    g_664520->M_428460(0x17cb);
+            }
+            if (who == (SGPnl*)pnl_10f8 && !g_664520->M_42D210())
+                M_4E3850();
+            if (who == (SGPnl*)pnl_10e8) {
+                if (g_6645c4->field_1D8 == 5) {
+                    g_664520->M_428460(0x17cb);
+                } else {
+                    if (g_6645c4->Get9A9_4217B0() == 1)
+                        g_6645c4->Hook_41F730(1, 1);
+                    M_4A5E50(0x2f44, "RestartReplayDlg", 0x1c2, 0x64);
+                }
+            }
+            if (who == (SGPnl*)pnl_10fc) {
+                g_664520->field_1610->field_53c = 2;
+                if (g_664520->M_42D210())
+                    M_4E3850();
+            }
+            if (who == (SGPnl*)pnl_1100) {
+                g_664520->field_1610->field_53c = 0;
+                if (g_664520->M_42D210())
+                    M_4E3850();
+            }
+            if (who == (SGPnl*)pnl_1104) {
+                g_664520->field_1610->field_53c = 1;
+                if (g_664520->M_42D210())
+                    M_4E3850();
+            }
+        }
+    }
+    if (who->Get_4A2060() && !strcmp(who->Get_4A2060(), "RestartReplayDlg")) {
+        if (g_6645c4->field_90)
+            g_6645c4->field_90->M_520F10();
+        g_66EA48.M_49F770("Game Screen", 0);
+        g_66EA48.M_49F960("RestartReplayDlg");
+        if (!code) {
+            g_664520->M_428460(0x17cb);
+            return 1;
+        }
+        if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+            g_6645c4->Hook_41F730(0, 0);
+        return 1;
+    }
+    if (code == 1 || code == 4) {
+        for (int i = 0; i < 29; i++) {
+            if (who == (SGPnl*)btn_1074[i]) {
+                Command_4DE050(a, b, code == 4);
+                return 1;
+            }
+        }
+    }
+    if (who == pnl_1070) {
+        if (code == 1) {
+            M_4DF6B0();
+            return 1;
+        }
+        if (code == 2)
+            Command_4DE050(a, b, 1);
+        return 1;
+    }
+    if (who->Get_4A2060()) {
+        if (!strcmp(who->Get_4A2060(), "RestartDialog")) {
+            if (g_6645c4->field_90)
+                g_6645c4->field_90->M_520F10();
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("RestartDialog");
+            if (!code) {
+                g_6645c4->M_5B55A0();
+                return 1;
+            }
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            return 1;
+        }
+        if (!strcmp(who->Get_4A2060(), "QuitGameDialog")) {
+            if (g_6645c4->field_90)
+                g_6645c4->field_90->M_520F10();
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("QuitGameDialog");
+            if (!code) {
+                g_6645c4->M_5B8800();
+                return 1;
+            }
+            g_74067C = 0;
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            return 1;
+        }
+        if (!strcmp(who->Get_4A2060(), "CloseProgramDialog")) {
+            if (g_6645c4->field_90)
+                g_6645c4->field_90->M_520F10();
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("CloseProgramDialog");
+            if (!code) {
+                g_6645c4->M_41F5F0();
+                return 1;
+            }
+            g_74067C = 0;
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            return 1;
+        }
+        if (!strcmp(who->Get_4A2060(), "ResignDialog")) {
+            if (g_6645c4->field_90)
+                g_6645c4->field_90->M_520F10();
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("ResignDialog");
+            if (!code) {
+                f1730 = 1;
+                ((C_vt622368_VT*)g_6645c4->M_41F840())->Order_D8(g_664520->M_42D470(), 0);
+                return 1;
+            }
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            return 1;
+        }
+        if (!strcmp(who->Get_4A2060(), "QuitAndLoadDialog")) {
+            if (g_6645c4->field_90)
+                g_6645c4->field_90->M_520F10();
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("QuitAndLoadDialog");
+            if (!code) {
+                new SGLoadScr();
+                g_66EA48.M_49F770("Load Saved Game Screen", 0);
+                return 1;
+            }
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            return 1;
+        }
+        if (!strcmp(who->Get_4A2060(), "Config Dialog") && code == 1) {
+            M_4E8570();
+            return 1;
+        }
+    }
+    return M_4A6360(who, code, a, b);
 #else
     return 0;
 #endif

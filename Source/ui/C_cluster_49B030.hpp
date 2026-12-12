@@ -118,4 +118,6 @@ public:
     char AddHit_49D770(TObNode* it, TObPoint* p);
     char CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
     void AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list);
+    void DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list);
+    void Zero_49F240(int index);
 };

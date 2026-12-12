@@ -538,7 +538,7 @@ public:
     virtual int Get_407CF0();                                    // +0x298 0x407CF0
     virtual void M_48F950(int v);                                // +0x29C 0x48F950
     virtual int Get_48F970();                                    // +0x2A0 0x48F970
-    virtual void slot_169();                                     // +0x2A4 0x48F980
+    virtual int slot_169();                                      // +0x2A4 0x48F980
     virtual double Get_4919A0(int unused);                       // +0x2A8 0x4919A0
     virtual int Dir_4919E0(Vector3* a, Vector3* b, Vector3* out); // +0x2AC 0x4919E0
     virtual float TurnAngle_491AA0(Vector3* a, Vector3* b, float scale, int* clamped); // +0x2B0 0x491AA0

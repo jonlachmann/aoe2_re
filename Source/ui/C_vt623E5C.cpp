@@ -515,3 +515,195 @@ void C_vt623E5C::Dtor_4CE010()
             sub_5F90B0(str_146c[i]);
     }
 }
+
+#ifndef MATCHED_NATIVE
+// 0x4CEDF0 — save (slot 3): the version float from 0x4CEAD0, the player rows,
+// ids and four per-player ints, the +0x0C flag, the +0x04 helper, the
+// length-prefixed strings +0x1050..+0x1064 (with the +0x1068 ids), the four
+// +0x156C names, the "<+0x180C>.bmp" object (+0x19F0, replaced when it
+// loaded), the three name tables, then per player the .ai/.cty/.per files
+// (read from the game's +0x24 directory into +0x13EC/+0x142C/+0x146C), their
+// sizes and data, the +0x13DC flags and a trailing -99.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern int sub_5FCE14(char* dst, const char* fmt, ...);
+extern "C" int __cdecl sub_5FDCD4(char* path, int flags);
+extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);
+extern "C" int __cdecl sub_5FDFA4(int fh);
+extern "C" int __cdecl sub_5FDADE(int fh, void* buf, int n);
+extern "C" int __cdecl sub_5FDA2B(int fh);
+extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+MATCH_FUNC(0x4CEDF0)
+void C_vt623E5C::Save_4CEDF0(int fd)
+{
+    int len;
+    int i;
+    int dummy;
+    char path[0xe0];
+    char bmp[0xe0];
+    ver_18ec = Version_4CEAD0();
+    sub_4BEBD0(fd, &ver_18ec, 4);
+    for (i = 0; i < 16; i++)
+        sub_4BEBD0(fd, rows_0d[i], 0x100);
+    for (i = 0; i < 16; i++)
+        sub_4BEBD0(fd, &ids_1010[i], 4);
+    for (i = 0; i < 16; i++) {
+        sub_4BEBD0(fd, &a_19b0[i], 4);
+        sub_4BEBD0(fd, &a_1930[i], 4);
+        sub_4BEBD0(fd, &a_1970[i], 4);
+        sub_4BEBD0(fd, &a_18f0[i], 4);
+    }
+    sub_4BEBD0(fd, &flag_0c, 1);
+    if (sub_04)
+        sub_04->Save_595E70(fd);
+    if (str_1050)
+        len = strlen(str_1050);
+    else
+        len = 0;
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_1050, (short)len);
+    sub_4BEBD0(fd, &slots_1068[0], 4);
+    sub_4BEBD0(fd, &slots_1068[1], 4);
+    sub_4BEBD0(fd, &slots_1068[2], 4);
+    sub_4BEBD0(fd, &slots_1068[3], 4);
+    sub_4BEBD0(fd, &slots_1068[4], 4);
+    if (str_1054)
+        len = strlen(str_1054) + 1;
+    else
+        len = 0;
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_1054, (short)len);
+    if (str_1058)
+        len = strlen(str_1058) + 1;
+    else
+        len = 0;
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_1058, (short)len);
+    if (str_105c)
+        len = strlen(str_105c) + 1;
+    else
+        len = 0;
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_105c, (short)len);
+    if (str_1060)
+        len = strlen(str_1060) + 1;
+    else
+        len = 0;
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_1060, (short)len);
+    if (str_1064)
+        len = strlen(str_1064) + 1;
+    else
+        len = 0;
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_1064, (short)len);
+    len = strlen(str_156c);
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_156c, (short)len);
+    len = strlen(str_164c);
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_164c, (short)len);
+    len = strlen(str_172c);
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_172c, (short)len);
+    len = strlen(str_180c);
+    sub_4BEBD0(fd, &len, 2);
+    if ((short)len > 0)
+        sub_4BEBD0(fd, str_180c, (short)len);
+    sub_5FCE14(bmp, "%s.bmp", str_180c);
+    T623E5C19F0* o = new T623E5C19F0(bmp, -1, 0, 0, 0);
+    if (obj_19f0 && !o->field_0) {
+        delete o;
+    } else {
+        delete obj_19f0;
+        obj_19f0 = o;
+    }
+    obj_19f0->Save_4A9D00(fd);
+    for (i = 0; i < 16; i++) {
+        len = strlen(str_131c[i]);
+        sub_4BEBD0(fd, &len, 2);
+        if ((short)len > 0)
+            sub_4BEBD0(fd, str_131c[i], (short)len);
+    }
+    for (i = 0; i < 16; i++) {
+        len = strlen(str_135c[i]);
+        sub_4BEBD0(fd, &len, 2);
+        if ((short)len > 0)
+            sub_4BEBD0(fd, str_135c[i], (short)len);
+    }
+    if (ver_18ec >= 1.08)
+        for (i = 0; i < 16; i++) {
+            len = strlen(str_139c[i]);
+            sub_4BEBD0(fd, &len, 2);
+            if ((short)len > 0)
+                sub_4BEBD0(fd, str_139c[i], (short)len);
+        }
+    for (i = 0; i < 16; i++) {
+        if (str_131c[i]) {
+            sub_5FCE14(path, "%s%s.ai", (char*)g_6645c4->field_24 + 0x156c, str_131c[i]);
+            int fh = sub_5FDCD4(path, 0x8000);
+            if (fh > -1) {
+                sub_5FDFB5(fh, 0, 2);
+                len_14ac[i] = sub_5FDFA4(fh);
+                if (str_13ec[i])
+                    sub_5F90B0(str_13ec[i]);
+                str_13ec[i] = (char*)sub_5F8FF0(len_14ac[i], 1);
+                sub_5FDFB5(fh, 0, 0);
+                sub_5FDADE(fh, str_13ec[i], len_14ac[i]);
+                sub_5FDA2B(fh);
+            }
+        }
+        if (str_135c[i]) {
+            sub_5FCE14(path, "%s%s.cty", (char*)g_6645c4->field_24 + 0x156c, str_135c[i]);
+            int fh = sub_5FDCD4(path, 0x8000);
+            if (fh > -1) {
+                sub_5FDFB5(fh, 0, 2);
+                len_14ec[i] = sub_5FDFA4(fh);
+                if (str_142c[i])
+                    sub_5F90B0(str_142c[i]);
+                str_142c[i] = (char*)sub_5F8FF0(len_14ec[i], 1);
+                sub_5FDFB5(fh, 0, 0);
+                sub_5FDADE(fh, str_142c[i], len_14ec[i]);
+                sub_5FDA2B(fh);
+            }
+        }
+        if (str_139c[i]) {
+            sub_5FCE14(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, str_139c[i]);
+            int fh = sub_5FDCD4(path, 0x8000);
+            if (fh > -1) {
+                sub_5FDFB5(fh, 0, 2);
+                len_152c[i] = sub_5FDFA4(fh);
+                if (str_146c[i])
+                    sub_5F90B0(str_146c[i]);
+                str_146c[i] = (char*)sub_5F8FF0(len_152c[i], 1);
+                sub_5FDFB5(fh, 0, 0);
+                sub_5FDADE(fh, str_146c[i], len_152c[i]);
+                sub_5FDA2B(fh);
+            }
+        }
+        sub_4BEBD0(fd, &len_14ac[i], 4);
+        sub_4BEBD0(fd, &len_14ec[i], 4);
+        if (ver_18ec >= 1.08)
+            sub_4BEBD0(fd, &len_152c[i], 4);
+        if (str_13ec[i])
+            sub_4BEBD0(fd, str_13ec[i], len_14ac[i]);
+        if (str_142c[i])
+            sub_4BEBD0(fd, str_142c[i], len_14ec[i]);
+        if (str_146c[i])
+            sub_4BEBD0(fd, str_146c[i], len_152c[i]);
+    }
+    for (i = 0; i < 16; i++)
+        sub_4BEBD0(fd, &b_13dc[i], 1);
+    dummy = -99;
+    sub_4BEBD0(fd, &dummy, 4);
+}
+#endif

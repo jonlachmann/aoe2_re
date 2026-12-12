@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6028 |
-| wip | 456 |
+| matched | 6033 |
+| wip | 466 |
 | verified | 0 |
-| lifted | 1041 |
+| lifted | 1026 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -140,7 +140,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x623BA8` | `C_vt623BA8` | 13 | 1 | — | 6 | 8 |
 | `0x623C5C` | `C_vt623C5C` | 61 | 1 | — | 60 | 2 |
 | `0x623E50` | `C_vt623E50` | 3 | 1 | — | 4 | 0 |
-| `0x623E5C` | `C_vt623E5C` | 4 | 1 | — | 4 | 1 |
+| `0x623E5C` | `C_vt623E5C` | 4 | 1 | — | 5 | 0 |
 | `0x623F24` | `C_scr_ach` | 87 | 2 | panel_ez, scr_ach | 84 | 5 |
 | `0x624100` | `C_vt624100` | 87 | 1 | panel_ez | 86 | 2 |
 | `0x6242DC` | `C_vt6242DC` | 87 | 1 | panel_ez | 86 | 2 |
@@ -465,7 +465,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_524420` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5247B0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_525610` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_527A10` | this-edge component with no rooted object identity | 3 | 1 | 2 |
+| `C_cluster_527A10` | this-edge component with no rooted object identity | 3 | 2 | 1 |
 | `C_cluster_527A90` | this-edge component with no rooted object identity | 3 | 1 | 2 |
 | `C_cluster_52A680` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_52A710` | this-edge component with no rooted object identity | 2 | 2 | 0 |
@@ -600,10 +600,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 165 | 17 | 100 |
 | game | 425 | 395 | 21 | 9 |
-| gfx | 381 | 314 | 26 | 41 |
+| gfx | 381 | 315 | 27 | 39 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1212 | 1040 | 89 | 83 |
-| ui | 1161 | 994 | 94 | 73 |
+| sim | 1212 | 1041 | 91 | 80 |
+| ui | 1161 | 995 | 95 | 71 |
 | xaudio | 138 | 114 | 14 | 10 |
 
 ## Skeleton tree

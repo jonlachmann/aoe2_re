@@ -469,7 +469,9 @@ public:
     virtual void s480(); virtual void s490();
     virtual S622368Act2* V50(int a1, int a2, int a3, int a4);  // +0xC8
 #define FILLVT(n) virtual void f##n##_();
-    FILLVT(51) FILLVT(52) FILLVT(53) FILLVT(54) FILLVT(55) FILLVT(56)
+    FILLVT(51) FILLVT(52) FILLVT(53)
+    virtual bool Order_D8(int a, int b);  // +0xD8 -> 0x4AE350
+    FILLVT(55) FILLVT(56)
     FILLVT(57) FILLVT(58) FILLVT(59) FILLVT(60) FILLVT(61) FILLVT(62)
     FILLVT(63) FILLVT(64) FILLVT(65) FILLVT(66) FILLVT(67) FILLVT(68)
     FILLVT(69) FILLVT(70) FILLVT(71) FILLVT(72) FILLVT(73) FILLVT(74)

@@ -5,6 +5,8 @@
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
+#include <stdlib.h>
+#include "ui/C_cluster_494560.hpp"
 
 // 0x56F9C0 — unit group ctor (view class with a real vptr; guest-only).
 // Diff: the original stores +0x244/+0x248/+0x24C before the six -1.0f
@@ -410,6 +412,197 @@ const char* C_vt629C38::TaskName_570AF0()
     case 20: return "ReturnRelic";
     default: return "Unknown";
     }
+}
+
+// 0x570BF0 — hand a task to the group's members (switch on the task id; the
+// debug-log hook 0x4378C0 is an empty cdecl member taking the group id).
+// Per-case block-scoped locals reproduce the original's shared frame slots.
+// Remaining diff (19 bytes, case 2 only): the original keeps `player` (and
+// later the clamped count n) in ebp and the target t in ebx; ours swaps them.
+// Tried: block-local t/u, cached &sites_1658 / info locals, n forms, permute
+// (240 variants): no change. Batch 46 (ralog): t (prio 81) is coloured before
+// player's case-2 piece (prio 28) and would take ebx, but its ebx score is +200
+// (an uncoloured neighbour of prio 2 that can only use ebx), so it takes ebp
+// and player then takes ebx. The original needs that +200 gone for t.
+#ifndef MATCHED_NATIVE
+#define OWN570BF0(u) ((C_vt629C5C_World*)(u)->field_0C)
+static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_6645c4->field_41c->sim_68; }
+#endif
+WIP_FUNC(0x570BF0)
+int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force)
+{
+#ifndef MATCHED_NATIVE
+    T629C5CUnit* u;
+    T629C5CUnit* t;
+    ai->Log_4378C0(id_40, "Entering task:  taskID=%d, oCA=%d.", task, force);
+    if (task != 7 && task != 12)
+        b134 = 0;
+    switch (task) {
+    case 0:
+    case 1: {
+        int i;
+        ai->Log_4378C0(id_40, "  Going to stop my units.");
+        for (i = 0; i < count_f0; i++) {
+            ai->Log_4378C0(id_40, "    Checking on Unit #%d:", units_50[i]);
+            if (player->Get_410F20(units_50[i]))
+                ai->Order_57BE80(units_50[i], 100);
+        }
+        f44 = 0;
+        return 1;
+    }
+    case 16: {
+        int i;
+        for (i = 0; i < count_f0; i++) {
+            u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
+            if (u) {
+                t = (T629C5CUnit*)player->Get_410F20(f_fc);
+                if (t) {
+                    T61CE24Action* a = u->field_130->Cur_406170();
+                    if (!a || a->type_04 != 3)
+                        player->info_f0->Garrison_c0(u, t, t->field_38, t->field_3C);
+                }
+            }
+        }
+        return 1;
+    }
+    case 7:
+    case 12: {
+        int i;
+        if (b134 < 0xff)
+            b134++;
+        for (i = 0; i < count_f0; i++) {
+            u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
+            if (u) {
+                if (force || u->Get_52BDA0()->Id_5BF820() == -1 || u->Get_52BDA0()->Id_5BF820() == 0x266) {
+                    float range;
+                    if (task == 12)
+                        range = 1.0f;
+                    else
+                        range = (float)ai->Get_579640(0x29);
+                    float d = u->Dist_52B510(x_114, y_118, z_11c) - 1.0f;
+                    if (d < range) {
+                        if (u->Get_52BDA0()->Id_412BD0() != -1)
+                            ai->Order_57BE80(units_50[i], 100);
+                    } else {
+                        ai->Order_57BF20(units_50[i], -1, x_114, y_118, z_11c, range, ai->Percent_57DE20(d));
+                    }
+                }
+            }
+        }
+        return 1;
+    }
+    case 18: {
+        int pt[2];
+        pt[0] = rand() % 40 + (int)f244 - 20;
+        pt[1] = rand() % 40 + (int)f24c - 20;
+        player->sites_1658.Clamp_564E20(pt);
+        ai->Log_4378C0(id_40, "      Tasking group to random move to (%d, %d), RMP=(%f, %f).",
+                       pt[0], pt[1], (double)f244, (double)f24c);
+        Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, -1, -1,
+                                  (float)pt[0], (float)pt[1]);
+        return 1;
+    }
+    case 6: {
+        int i;
+        ai->Log_4378C0(id_40, "  Going to send my units exploring.");
+        for (i = 0; i < count_f0; i++) {
+            u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
+            if (u) {
+                ai->Log_4378C0(id_40, "    Checking on Unit #%d:", units_50[i]);
+                if (!force && !ai->M_581510(u->field_04)) {
+                    ai->Log_4378C0(id_40, "      Unit %d is busy with action=%d, skipping.", units_50[i],
+                                   u->Get_52BDA0()->Id_5BF820());
+                } else {
+                    ai->Log_4378C0(id_40, "      Tasking at %ld.", g_6645c4->field_41c->world_time_10);
+                    ai->Mark_57D2A0(units_50[i], 0);
+                }
+            }
+        }
+        f44 = 1;
+        return 1;
+    }
+    case 2: {
+        int i;
+        int pt[2];
+        int pt2[2];
+        unsigned char xs[256];
+        unsigned char zs[256];
+        ai->Log_4378C0(id_40, "  Going to send my units to attack targetID=%d at (%f, %f).", f_fc,
+                       (double)f104, (double)f108);
+        f44 = 1;
+        t = (T629C5CUnit*)player->Get_410F20(f_fc);
+        if (!t)
+            return 1;
+        ai->Log_4378C0(id_40, "        Saving attack memory in infoAI.");
+        pt[0] = (int)f104 - 7;
+        pt[1] = (int)f108 - 7;
+        player->sites_1658.Clamp_564E20(pt);
+        pt2[0] = (int)f104 + 7;
+        pt2[1] = (int)f108 + 7;
+        player->sites_1658.Clamp_564E20(pt2);
+        player->sites_1658.Add_5654B0(0, pt[0], pt[1], pt2[0], pt2[1], player->info_f0->id_9c,
+                                      OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->time_10, -1);
+        ai->Log_4378C0(id_40, "      Tasking group to attack targetID=%d.", t->field_04);
+        if (f10 > 2) {
+            int n = f10;
+            if (f10 >= 0x100)
+                n = 0x100;
+            for (i = 0; i < n; i++) {
+                xs[i] = (unsigned char)(int)((TPtList_4A6E60*)pad_04)->GetAt_4A6EE0(i).x;
+                zs[i] = (unsigned char)(int)((TPtList_4A6E60*)pad_04)->GetAt_4A6EE0(i).z;
+            }
+            Cmd570BF0()->Send1F_43DDF0(units_50, (short)count_f0, (short)n, xs, zs, player->info_f0->id_9c);
+        }
+        f10 = 0;
+        Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
+                                  OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
+        return 1;
+    }
+    case 8: {
+        int i;
+        ai->Log_4378C0(id_40, "  Going to send my units fishing.");
+        for (i = 0; i < count_f0; i++) {
+            u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
+            if (u) {
+                ai->Log_4378C0(id_40, "    Checking on Unit #%d:", units_50[i]);
+                if (!force && !ai->M_581510(u->field_04)) {
+                    ai->Log_4378C0(id_40, "      Unit %d is busy with action=%d, skipping.", units_50[i],
+                                   u->Get_52BDA0()->Id_5BF820());
+                } else {
+                    ai->Log_4378C0(id_40, "      Tasking Unit #%d to fish.", units_50[i]);
+                    ai->Assign_57D730(units_50[i], f_fc, f104, f108);
+                }
+            }
+        }
+        f44 = 1;
+        return 1;
+    }
+    case 9: {
+        t = (T629C5CUnit*)player->Get_410F20(f_fc);
+        if (t) {
+            ai->Log_4378C0(id_40, "  Sending my units to trade with Unit #%d.", t->field_04);
+            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
+                                      OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
+        }
+        f44 = 1;
+        return 1;
+    }
+    case 19: {
+        ai->Log_4378C0(id_40, "  Going to send my units to GetRelic #%d at (%f, %f).", f_fc,
+                       (double)f104, (double)f108);
+        f44 = 1;
+        t = (T629C5CUnit*)player->Get_410F20(f_fc);
+        if (t)
+            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
+                                      OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
+        return 1;
+    }
+    }
+    ai->Log_4378C0(id_40, "  Task ID %d (Type %s) doesn't actually need any tasking.", task, TypeName_570710());
+    return 0;
+#else
+    return 0;
+#endif
 }
 
 // 0x571540 — 0 when any member stands farther from the group target than the

@@ -16,7 +16,7 @@ public:
     virtual void slot_64();  // slot +0x100
     virtual void slot_65();  // slot +0x104
     virtual void slot_66();  // slot +0x108
-    virtual void slot_67();  // slot +0x10C
+    virtual void slot_67(int mode, int c0, int c1, int c2, int c3, int c4, int c5);  // slot +0x10C colours
     virtual void slot_68();  // slot +0x110
     virtual void slot_69(int dc, int a2, short row, int flag);  // slot +0x114 draw row
     virtual int slot_70(int index, int text, int a3, int a4, int a5);  // slot +0x118 insert line

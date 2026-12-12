@@ -62,6 +62,7 @@ public:
     void SetMap_4BF610(void* m);
     void Set_4BF6B0(int* out);
     void Push_4BF700(GridNode4BF6B0* head, int x, int y, int c, float key);
+    void Push_4BF700_alias(GridNode4BF6B0* head, int x, int y, float c, float key);  // 0x4BF700, c passed as float (g cost)
     GridNode4BF6B0* Pop_4BF790(GridNode4BF6B0* head, int* a, int* b, int* c);
     void Insert_4BF7D0(GridNode4BF6B0* after, GridNode4BF6B0* n);
     void Unlink_4BF810(GridNode4BF6B0* n);

@@ -68,6 +68,10 @@ public:
     virtual void slot_36();
     virtual int Check_94(int a);  // +0x94 0x46AAD0
     virtual void Set_98(int a, int b);  // +0x98
+    virtual void slot_39();
+    virtual void slot_40();
+    virtual void slot_41();
+    virtual int Update_46B270();      // +0xA8 0x46B270 per-tick group update
 
     float pos_04[3];              // +0x04 group position (Ref_46A900)
     Three46 dir_10;               // +0x10 heading (Ref_46A940)
@@ -126,7 +130,8 @@ public:
     unsigned int field_36C;       // +0x36C (sound/idle timer, rand()%750)
     TUGNode list_370;             // +0x370 list sentinel (next at +0x1C)
     int count_394;                // +0x394
-    char pad_398[0x3A0 - 0x398];
+    char pad_398[0x39C - 0x398];
+    float field_39C;              // +0x39C (re-layout when > 6)
     float* vals_3A0;              // +0x3A0 per-unit floats (+inf = unset)
     int count_3A4;                // +0x3A4
     int ids_3A8[(0x480 - 0x3A8) / 4]; // +0x3A8 id list (0x46F770)
@@ -164,6 +169,11 @@ public:
     void Vote_46B080();
     int SetIds_46B1B0(int* ids, int n);
     int Drop_46B230(int id);
+    void M_46BC20();
+    void M_46CE10(int a);
+    void M_46D7B0(float k);
+    void M_4701F0(int id, int i, struct TFormSlot* s);
+    void M_4712D0(int* done);
     int M_46BB90();
     void M_46BBB0();
     void M_488900();

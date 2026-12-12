@@ -716,8 +716,8 @@
    {
     "address": "0x404850",
     "name": "sub_404850",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt61C8E4.cpp"
    },
    {
     "address": "0x54BE10",
@@ -18422,8 +18422,8 @@
    {
     "address": "0x46B270",
     "name": "sub_46B270",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/gfx/C_vt620A64.cpp"
    }
   ],
   "extra_methods": [
@@ -31831,8 +31831,8 @@
    {
     "address": "0x4CEDF0",
     "name": "sub_4CEDF0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/ui/C_vt623E5C.cpp"
    }
   ],
   "extra_methods": [
@@ -35348,8 +35348,8 @@
    {
     "address": "0x4DD780",
     "name": "sub_4DD780",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/ui/C_scr_game.cpp"
    },
    {
     "address": "0x4A22F0",
@@ -52566,8 +52566,8 @@
    {
     "address": "0x541A80",
     "name": "sub_541A80",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt6286E8.cpp"
    },
    {
     "address": "0x54BE10",
@@ -52973,8 +52973,8 @@
    {
     "address": "0x543560",
     "name": "sub_543560",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt6288B8.cpp"
    }
   ],
   "extra_methods": []
@@ -68961,8 +68961,8 @@
    {
     "address": "0x5D5210",
     "name": "sub_5D5210",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/engine-late/C_view.cpp"
    },
    {
     "address": "0x5D9B00",
@@ -69858,8 +69858,8 @@
    {
     "address": "0x5D5210",
     "name": "sub_5D5210",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/engine-late/C_view.cpp"
    },
    {
     "address": "0x5D9B00",
@@ -78289,8 +78289,8 @@
    {
     "address": "0x528BB0",
     "name": "sub_528BB0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt627094.cpp"
    }
   ],
   "extra_methods": []

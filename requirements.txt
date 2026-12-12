@@ -1,4 +1,4 @@
 pefile
 pyyaml
 capstone
-lief
+liefkeystone-engine  # Scripts/c2 patchers assemble their C2 hooks

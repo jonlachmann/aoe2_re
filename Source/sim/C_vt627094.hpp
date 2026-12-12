@@ -121,6 +121,7 @@ public:
     char pad_b5[0xb8 - 0xb5];
     float field_b8;               // +0xb8 footprint half-width
     float field_bc;               // +0xbc footprint half-depth
+    float field_c0;               // +0xc0 height (0x528BB0)
 };
 
 class T627094Target {
@@ -324,6 +325,7 @@ public:
     void Draw_5276E0(int area, short x, short y, int d);
     void M_527AE0(int area, short x, short y);
     void DrawFrameBack_5283B0(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_back
+    void DrawFrame3D_528BB0(class TField20Obj* area, short x, short y); // 3D footprint box outline
     char Update_529640();
     void UpdateDamage_529870();
     void Set_52C120();

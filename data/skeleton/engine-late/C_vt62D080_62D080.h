@@ -75,7 +75,7 @@ public:
     virtual void slot_065();  // slot +0x104: sub_5DAE90 [matched] — Source/engine-late/C_view.cpp
     virtual void slot_066();  // slot +0x108: sub_5DAFC0 [matched] — Source/engine-late/C_view.cpp
     virtual void slot_067();  // slot +0x10C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
-    virtual void slot_068();  // slot +0x110: sub_5D5210 [lifted]
+    virtual void slot_068();  // slot +0x110: sub_5D5210 [wip] — Source/engine-late/C_view.cpp
     virtual void slot_069();  // slot +0x114: sub_5D9B00 [wip] — Source/engine-late/C_view.cpp
     virtual void slot_070();  // slot +0x118: sub_5D9F20 [matched] — Source/engine-late/C_view.cpp
     virtual void slot_071();  // slot +0x11C: sub_5E1070 [lifted]

@@ -31,7 +31,9 @@ class S4779C8 {
 public:
     char pad_00[0x60];
     short field_60;               // +0x60
-    char pad_62[0x72 - 0x62];
+    char pad_62[0x70 - 0x62];
+    unsigned char field_70;       // +0x70 flags (bit 2: 0x5D5210)
+    char pad_71;
     short field_72;               // +0x72
 };
 
@@ -43,7 +45,8 @@ public:
     short id_10;                  // +0x10 master id
     char pad_12[0x16 - 0x12];
     short cls_16;                 // +0x16
-    char pad_18[0x34 - 0x18];
+    class S4779C8* field_18;      // +0x18 standing graphic (0x5D5210)
+    char pad_1c[0x34 - 0x1c];
     float radius_x_34;            // +0x34
     float radius_y_38;            // +0x38
     float height_3C;              // +0x3C
@@ -61,7 +64,9 @@ public:
     short terrain_table_6E;       // +0x6E
     char pad_70[0xB0 - 0x70];
     char field_B0;                // +0xB0
-    char pad_B1[0xC4 - 0xB1];
+    char pad_B1[0xB4 - 0xB1];
+    unsigned char field_B4;       // +0xB4 (bit 0: 0x5D5210 outline arg)
+    char pad_B5[0xC4 - 0xB5];
     float field_C4;               // +0xC4
     class S4779C8* field_C8;      // +0xC8
     class S4779C8* field_CC;      // +0xCC
@@ -114,4 +119,23 @@ public:
                                S47A080Obj* skip, int unused11);
     C_vt621110* D_4772D0(int flags);   // 0x4772D0 scalar deleting dtor (slot 0)
     void M_4778B0();
+    void Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c, short* d,
+                          short* e, short* f, short* g, short* h);   // 0x47AAE0
+};
+
+// Own-vtable view for the slot calls (no real vptr in the layout): +0x24
+// 0x47A080, +0x28 0x47A930, +0x38 0x47AC40 (placement preview, 0x5D5210).
+class C_vt621110_VT {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20();
+    virtual char CheckPlacement_24(S47A080Player* player, float x, float y, int* out_id,
+                                   char check_visible, char check_terrain, int unused6,
+                                   char use_alt_radius, char ignore_height, char check_objects,
+                                   S47A080Obj* skip, int unused11);
+    virtual char Snap_28(float* px, float* py, S47A930Arg* arg, char flag);
+    virtual void V2C(); virtual void V30(); virtual void V34();
+    virtual void Outline_38(void* area, short sx, short sy, int color, int a5, int a6, char a7,
+                            char a8);
 };

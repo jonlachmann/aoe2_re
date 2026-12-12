@@ -7,6 +7,9 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
+#include "ui/C_cluster_51FB60.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include <math.h>
 #endif
 #ifndef MATCHED_NATIVE
 struct M403DE0 {
@@ -178,10 +181,70 @@ struct M403FC0 {                  // master record
     unsigned char type_04;        // +0x04
     char pad_05[0x10 - 5];
     short id_10;                  // +0x10
-    char pad_12[0x108 - 0x12];
+    char pad_12[0x84 - 0x12];
+    short field_84;               // +0x84 carry capacity
+    char pad_86[0x104 - 0x86];
+    float field_104;              // +0x104 work rate
     short field_108;              // +0x108
     short field_10a;              // +0x10A
 };
+class U403FC0;
+class P403FC0;
+// Unit task list at [unit+0x6C] (0x52BDA0 getter), used by 0x404850.
+class I403FC0 {
+public:
+    virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
+    virtual void i4(); virtual void i5(); virtual void i6(); virtual void i7();
+    virtual void i8(); virtual void i9(); virtual void i10(); virtual void i11();
+    virtual void i12(); virtual void i13(); virtual void i14(); virtual void i15();
+    virtual int Find_40(int type, int target, int a3, int a4);   // +0x40
+    virtual void i17(); virtual void i18(); virtual void i19();
+    virtual void i20(); virtual void i21(); virtual void i22(); virtual void i23();
+    virtual void i24(); virtual void i25(); virtual void i26(); virtual void i27();
+    virtual void i28(); virtual void i29(); virtual void i30(); virtual void i31();
+    virtual void i32(); virtual void i33(); virtual void i34(); virtual void i35();
+    virtual void i36(); virtual void i37(); virtual void i38(); virtual void i39();
+    virtual void i40(); virtual void i41(); virtual void i42(); virtual void i43();
+    virtual void i44(); virtual void i45(); virtual void i46();
+    virtual int Pick_BC(int v);   // +0xBC
+    int GetA_412C10();            // 0x412C10
+    int GetB_412C20();            // 0x412C20
+};
+struct R403FC0 { char pad_00[4]; int id_04; };
+class N403FC0 {                   // owner +0x78 (0x49A6F0 nearest drop site)
+public:
+    R403FC0* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
+                                     unsigned char owner, U403FC0* ref);
+};
+class W403FC0 {                   // owner +0x8C world
+public:
+    char pad_00[0xa8];
+    float rate_a8;                // +0xA8
+    U403FC0* GetObject_5EA420(int id);
+};
+class P403FC0 {                   // owner player
+public:
+    virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
+    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
+    virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11();
+    virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15();
+    virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19();
+    virtual void p20(); virtual void p21();
+    virtual void V_58(int id, int type, int amount);     // +0x58
+    virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26();
+    virtual void p27(); virtual void p28(); virtual void p29();
+    virtual void V_78(short type, float amount, int a3);   // +0x78
+    char pad_04[0x78 - 4];
+    N403FC0* field_78;            // +0x78
+    char pad_7c[0x8c - 0x7c];
+    W403FC0* world_8c;            // +0x8C
+    char pad_90[0x9c - 0x90];
+    int player_id_9c;             // +0x9C
+    char pad_a0[0xa8 - 0xa0];
+    float* field_a8;              // +0xA8
+    int Get_48F970();             // 0x48F970
+};
+#define U4_403FC0(n) virtual void w##n##_0(); virtual void w##n##_1(); virtual void w##n##_2(); virtual void w##n##_3();
 class U403FC0 {                   // unit / target object
 public:
     virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
@@ -194,29 +257,67 @@ public:
     virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31();
     virtual void u32(); virtual void u33();
     virtual void V_88(short id, int a2);   // +0x88
+    virtual void V_8C(float amount, int a2, int a3);  // +0x8C
+    U4_403FC0(36) U4_403FC0(40) U4_403FC0(44) U4_403FC0(48) U4_403FC0(52)
+    U4_403FC0(56) U4_403FC0(60) U4_403FC0(64) U4_403FC0(68) U4_403FC0(72)
+    U4_403FC0(76) U4_403FC0(80)
+    virtual void w84();
+    virtual char V_154(int type);                     // +0x154
+    virtual void w86(); virtual void w87(); virtual void w88(); virtual void w89();
+    virtual void w90(); virtual void w91();
+    virtual void V_170(int a, int b, int c, int d, int e, int f);  // +0x170
+    virtual void w93(); virtual void w94(); virtual void w95();
+    U4_403FC0(96) U4_403FC0(100) U4_403FC0(104) U4_403FC0(108) U4_403FC0(112)
+    U4_403FC0(116) U4_403FC0(120) U4_403FC0(124) U4_403FC0(128) U4_403FC0(132)
+    U4_403FC0(136) U4_403FC0(140) U4_403FC0(144) U4_403FC0(148) U4_403FC0(152)
+    U4_403FC0(156) U4_403FC0(160) U4_403FC0(164) U4_403FC0(168) U4_403FC0(172)
+    U4_403FC0(176) U4_403FC0(180)
+    virtual void w184(); virtual void w185(); virtual void w186();
+    virtual void V_2EC();                             // +0x2EC
+    virtual char V_2F0(U403FC0* t, int a2, int a3);   // +0x2F0
     int field_04;                 // +0x04
     M403FC0* master_08;           // +0x08
-    int owner_0c;                 // +0x0C
+    P403FC0* owner_0c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
     float field_44;               // +0x44 carried amount
-    short field_48;
-    short field_4a;
+    unsigned char state_48;       // +0x48
+    char pad_49[3];
     short field_4c;               // +0x4C
     unsigned char pad_4e;
     unsigned char field_4f;       // +0x4F
     char pad_50[0x1c4 - 0x50];
     U403FC0* field_1c4;           // +0x1C4
+    float Dist_52B460(U403FC0* t);    // 0x52B460
+    I403FC0* AI_52BDA0();             // 0x52BDA0
 };
-struct D403FC0 { char pad_00[0x14]; short field_14; };
+#undef U4_403FC0
+struct D403FC0 {                  // task record
+    char pad_00[0x14];
+    short field_14;               // +0x14
+    short field_16;               // +0x16 attribute index
+    short field_18;               // +0x18 resource type
+    char pad_1a[0x1c - 0x1a];
+    float field_1c;               // +0x1C work rate
+    char pad_20[0x48 - 0x20];
+    C_cluster_51FB60* sound_48;   // +0x48
+};
+// Movement object at [action+0x34]: slot +0x10 reports the move result.
+class V403FC0 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual unsigned char Status_10();   // +0x10
+};
 class A403FC0 {
 public:
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
     virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
     virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
-    virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
+    virtual void a12();
+    virtual void V_34(U403FC0* t, float x, float y, float z);  // +0x34
+    virtual void a14(); virtual void a15();
     virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19();
     virtual void a20();
     virtual void V_54(U403FC0* t);        // +0x54
@@ -229,18 +330,26 @@ public:
     char pad_0d[3];
     U403FC0* target_10;           // +0x10
     U403FC0* field_14;            // +0x14
-    char pad_18[0x20 - 0x18];
+    int target_id_18;             // +0x18
+    int target_id_1c;             // +0x1C
     float field_20;               // +0x20
     float field_24;               // +0x24
     float field_28;               // +0x28
-    int field_2c;                 // +0x2C
+    float field_2c;               // +0x2C
     D403FC0* field_30;            // +0x30
-    char pad_34[0x40 - 0x34];
+    V403FC0* move_34;             // +0x34
+    char pad_38[0x40 - 0x38];
     int field_40;                 // +0x40
+    unsigned char field_44;       // +0x44
+    unsigned char field_45;       // +0x45
+    char pad_46[2];
+    float field_48;               // +0x48
+    float field_4c;               // +0x4C
 
     void M_403FC0(char a1);
     int M_405440(U403FC0* t, float x, float y, float z);
     int M_405510(U403FC0* t, float x, float y, float z);
+    char Update_404850();
 };
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
@@ -277,6 +386,332 @@ void A403FC0::M_403FC0(char a1)
             V_5C(3);
     } else
         V_5C(3);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x404850 — type-5 (gather) action update (slot +0x28): drop dead targets,
+// then run the state machine (3 search drop site, 4 approach, 6 start work,
+// 7 gather, 8 return, 0xB/0xF/0xF2 move, 0xD done).
+// WIP: case bodies match the original instruction for instruction; the diff
+// is which `V_5C(k); return 0` copies cross-jumping merges, plus the round-
+// robin register (eax/edx) of each copy's `mov r,[esi]`. Batch 46 (c2 tools):
+// block layout is reverse postorder, so a goto label's source position never
+// mattered; a goto-shared tail is laid out after its last pred, a per-site
+// copy stays in place. Hence every tail is now a per-site copy (the original
+// has in-place copies in the 0xB group that later cases cross-jump into) and
+// idle/retry are written out per site: that puts idle after case 8 like the
+// original and fixes the rotation through case 4 (each deleted copy still
+// consumed its pick). Normalized diff 319 -> 269 lines. Still off: case 6 on
+// (V_5C(7) eax vs edx, t-part 0xF2 merges into the !t copy), case 4's V_2EC /
+// V_5C(4) copies stay separate (original: merged into case 8's), and the
+// return-0 block sits after case 3's first V_170 (original: after case 7's
+// final V_5C(8), which falls into it). Small extra: case 8 stores the resource
+// type to [esp+0x10] in both arms of the -1 fallback (original once after).
+WIP_FUNC(0x404850)
+char A403FC0::Update_404850()
+{
+    U403FC0* u;
+    U403FC0* t;
+    short id;
+    if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18))
+        V_54(0);
+    if (target_id_1c != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_1c))
+        V_58(0);
+    if (target_10 && target_10->state_48 >= 7)
+        V_54(0);
+    if (field_14 && field_14->state_48 >= 7)
+        V_58(0);
+    switch (state_0c) {
+    case 3:
+        if (field_2c < 0.0) {
+            u = unit_08;
+            field_2c += u->owner_0c->world_8c->rate_a8;
+            if (field_2c > 0.0) {
+                field_2c = -10.0f;
+                if (field_14) {
+                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, field_14->field_04);
+                    return 0;
+                }
+                M403FC0* m = u->master_08;
+                id = m->field_108;
+                if (id == -1) {
+                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
+                    return 0;
+                }
+                R403FC0* r = u->owner_0c->field_78->NearestReachable_49A6F0(
+                    id, m->field_10a, u->x_38, u->y_3c, 1, 2, u);
+                u = unit_08;
+                if (r) {
+                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, r->id_04);
+                    return 0;
+                }
+                u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, 0);
+                return 0;
+            }
+        }
+        return 0;
+    case 0xb: case 0xf: case 0xf2:
+        switch (move_34->Status_10()) {
+        case 4:
+            V_54(0);
+            if (state_0c == 0xb) {
+                V_5C(0xb);
+                return 0;
+            }
+            if (state_0c == 0xf) {
+                V_5C(0xf);
+                return 0;
+            }
+            V_5C(0xf2);
+            return 0;
+        case 3:
+            if (state_0c == 0xf2)
+                g_6645c4->Notify_40(0x7f, unit_08->owner_0c->player_id_9c, unit_08->field_04, 0, 0);
+            if (unit_08->owner_0c->Get_48F970() == 1) {
+                V_5C(0xd);
+                return 0;
+            }
+            if (state_0c == 0xb) {
+                V_5C(3);
+                return 0;
+            }
+            V_5C(2);
+            return 0;
+        case 1: case 2: case 5:
+            if (state_0c == 0xf2)
+                g_6645c4->Notify_40(0x7f, unit_08->owner_0c->player_id_9c, unit_08->field_04, 0, 0);
+            if (state_0c == 0xb) {
+                V_5C(3);
+                return 0;
+            }
+            if (unit_08->owner_0c->Get_48F970() == 1) {
+                V_5C(1);
+                return 0;
+            }
+            V_5C(2);
+            return 0;
+        }
+        return 0;
+    case 4:
+        if (field_2c < 0.0) {
+            field_2c += unit_08->owner_0c->world_8c->rate_a8;
+            if (field_2c > 0.0f) {
+                field_2c = 0;
+                if (field_44 <= 1) {
+                    V_5C(0xb);
+                    return 0;
+                }
+                V_5C(4);
+                return 0;
+            }
+            return 0;
+        }
+        switch (move_34->Status_10()) {
+        case 4: case 5:
+            V_54(0);
+            V_5C(0xb);
+            return 0;
+        case 3:
+            if (unit_08->owner_0c->Get_48F970() == 1) {
+                V_5C(0xd);
+                return 0;
+            }
+            field_2c = -3.0f;
+            unit_08->V_2EC();
+            return 0;
+        case 1: case 2:
+            V_5C(6);
+            return 0;
+        }
+        return 0;
+    case 6:
+        t = target_10;
+        u = unit_08;
+        if (!t) {
+            if (u->field_44 > 0.0f) {
+                V_5C(8);
+                return 0;
+            }
+            id = u->master_08->id_10;
+            if (id == 0x103 || id == 0xd6)
+                goto set_f2a;
+            if (id == 0xd && field_40 == 0x31) {
+                V_5C(0xf2);
+                return 0;
+            }
+            V_5C(3);
+            return 0;
+        }
+        if (!u->V_2F0(t, 0, 0))
+            return 0;
+        t = target_10;
+        if (t->field_44 > 0.0f || unit_08->V_154(t->master_08->id_10)) {
+            V_5C(7);
+            field_4c = 0;
+            return 0;
+        }
+        V_54(0);
+        id = unit_08->master_08->id_10;
+        if (id == 0x103 || id == 0xd6 || (id == 0xd && field_40 == 0x31)) {
+            V_5C(0xf2);
+            return 0;
+        }
+        V_5C(3);
+        return 0;
+    case 7: {
+        float amount, scale, cap, gain, total, diff;
+        if (field_44 > 1 && field_44 > field_45 + 1 && g_6645c4->field_9DC == 0) {
+            field_4c += unit_08->owner_0c->world_8c->rate_a8;
+            if (!(field_4c < field_48)) {
+                field_45++;
+                V_5C(4);
+                return 0;
+            }
+        }
+        t = target_10;
+        if (!t) {
+            if (unit_08->field_44 > 0.0f) {
+                V_5C(8);
+                return 0;
+            }
+            V_5C(3);
+            return 0;
+        }
+        if (g_6645c4->field_9DC)
+            amount = t->field_44;
+        else
+            amount = unit_08->owner_0c->world_8c->rate_a8 * unit_08->master_08->field_104 *
+                     field_30->field_1c;
+        if (amount > t->field_44)
+            amount = t->field_44;
+        if (field_30->field_16 != -1)
+            scale = unit_08->owner_0c->field_a8[field_30->field_16];
+        else
+            scale = 1.0f;
+        cap = unit_08->master_08->field_84 * scale;
+        gain = scale * amount;
+        total = gain + unit_08->field_44;
+        if (total > cap) {
+            float over = total - cap;
+            gain = gain - over;
+            amount = amount - over / scale;
+        }
+        t->V_8C(-amount, 1, 0);
+        t = target_10;
+        if (t->field_44 < 0.1f) {
+            gain = gain + t->field_44 + 0.01f;
+            t->V_8C(0, 0, 0);
+        }
+        unit_08->V_8C(gain, 1, 0);
+        u = unit_08;
+        diff = (float)fabs(u->field_44 - cap);
+        if (u->field_44 < cap && diff < 0.1f) {
+            t = target_10;
+            if (!(t->field_44 < diff)) {
+                t->V_8C(-diff, 1, 0);
+                unit_08->V_8C(diff, 1, 0);
+            }
+        }
+        if (!(diff < 0.1f)) {
+            t = target_10;
+            if (t->field_44 > 0.0f || unit_08->V_154(t->master_08->id_10))
+                return 0;
+        }
+        V_5C(8);
+        return 0;
+    }
+    case 8:
+        if (field_2c < 0.0) {
+            field_2c += unit_08->owner_0c->world_8c->rate_a8;
+            if (field_2c > 0.0) {
+                field_2c = 0;
+                V_5C(8);
+            }
+            return 0;
+        }
+        switch (move_34->Status_10()) {
+        case 3: case 4: case 5:
+            field_2c = -3.0f;
+            unit_08->V_2EC();
+            return 0;
+        case 1: case 2:
+            if (!field_14) {
+                V_5C(8);
+                return 0;
+            }
+            if (unit_08->Dist_52B460(field_14) > 1.0) {
+                field_2c = -3.0f;
+                unit_08->V_2EC();
+                return 0;
+            }
+            if (field_30->sound_48)
+                field_30->sound_48->Play_51FF10(1, 0, 0, -1, -1);
+            id = field_30->field_18;
+            if (id == -1)
+                id = unit_08->field_4c;
+            unit_08->owner_0c->V_78(id, unit_08->field_44, 1);
+            u = unit_08;
+            u->owner_0c->V_58(u->field_04, id, (int)u->field_44);
+            unit_08->V_88(-1, 0);
+            if (target_10) {
+                V_58(0);
+                V_5C(4);
+                return 0;
+            }
+            if (unit_08->AI_52BDA0()) {
+                int r;
+                if (unit_08->AI_52BDA0()->GetA_412C10() != -1)
+                    r = unit_08->AI_52BDA0()->Pick_BC(unit_08->AI_52BDA0()->GetA_412C10());
+                else if (unit_08->AI_52BDA0()->GetB_412C20() != -1)
+                    r = unit_08->AI_52BDA0()->Pick_BC(unit_08->AI_52BDA0()->GetB_412C20());
+                else
+                    r = unit_08->AI_52BDA0()->Pick_BC(field_40);
+                if (r != -1) {
+                    int found;
+                    if (field_14)
+                        found = unit_08->AI_52BDA0()->Find_40(r, field_14->field_04, -1, 0);
+                    else
+                        found = unit_08->AI_52BDA0()->Find_40(r, -1, -1, 0);
+                    if (found != -1) {
+                        U403FC0* o = unit_08->owner_0c->world_8c->GetObject_5EA420(found);
+                        if (!o)
+                            return 0;
+                        V_34(o, o->x_38, o->y_3c, o->z_40);
+                        return 0;
+                    }
+                }
+            }
+            if (*(int*)&field_20 != (int)0xbf800000 && *(int*)&field_24 != (int)0xbf800000) {
+                id = unit_08->master_08->id_10;
+                if (id == 0x103 || id == 0xd6 || (id == 0xd && field_40 == 0x31)) {
+                set_f2a:
+                    V_5C(0xf2);
+                    return 0;
+                }
+                V_5C(0xb);
+                return 0;
+            }
+            if (unit_08->owner_0c->Get_48F970() == 1) {
+                V_5C(1);
+                return 0;
+            }
+            V_5C(2);
+            return 0;
+        }
+        return 0;
+    case 1:
+        return 1;
+    case 0xd:
+        unit_08->V_170(unit_08->field_04, unit_08->field_04, 0x1f9, 0x261, 0, 0);
+        if (unit_08->owner_0c->Get_48F970() == 1) {
+            V_5C(1);
+            return 3;
+        }
+        V_5C(2);
+        return 3;
+    }
+    return 0;
 }
 #endif
 

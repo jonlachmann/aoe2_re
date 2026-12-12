@@ -34,7 +34,9 @@ public:
     char Build_4CAE60();
     void M_4CB2A0();
     void M_4CB3C0(GridNode4BF6B0* head, int a2);
-    void M_4CB4A0(S4CB4A0Rec rec);
+    char M_4CB4A0(S4CB4A0Rec rec);
+    unsigned char Check_4CB0E0_alias(int x, int y, S4CB4A0Rec rec);  // 0x4CB0E0, args as the by-value record
+    float Scale4_4CB3A0_alias(int a1, int a2, int a3, int a4);  // 0x4CB3A0 called with ecx = this
     void M_4CAF60();
     char M_4C9A70(unsigned char a1);
     unsigned char Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5,

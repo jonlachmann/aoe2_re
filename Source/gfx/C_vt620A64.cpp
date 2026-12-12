@@ -333,6 +333,190 @@ int C_vt620A64::Drop_46B230(int id)
     return 0;
 }
 
+// 0x46B270 — per-tick group update (slot +0xA8): steer and turn the group,
+// re-lay the formation when members change, run the current order, then
+// drive each member to its formation slot and age the per-unit records.
+#ifndef MATCHED_NATIVE
+#include "ui/C_cluster_49B030.hpp"
+#include "ui/C_cluster_46BF90.hpp"
+#include <math.h>
+extern C_cluster_49B030* g_66db74;
+extern int g_66db5c;
+extern unsigned char g_65e3c7;
+extern unsigned char g_65e3c8;
+extern int g_652bb8;
+extern int g_66e3f4;
+extern float g_620b10;
+void Scan_48BAF0(C_vt61CE24* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
+                 char draw, float scale);
+WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain)
+int C_vt620A64::Update_46B270()
+{
+    if (!ids_D8 || count_D0 < 1)
+        return 0;
+    if (count_D0 < 2 && field_F4 == 1)
+        field_F4 = 0;
+    if ((g_620958[6] & flags_FC) > 0)
+        return 0;
+    Nearest_472840();
+    if (!nearest_B8)
+        return 0;
+    if (Check_94(1) == 1 && (g_620958[10] & flags_FC) <= 0 && FormType_46CDF0())
+        GoNearest_46D390();
+    ranks_174.Prune_46A460();
+    Vector3 dir = *(Vector3*)&dir_10;
+    if (field_F4 == 0 && (g_620958[8] & flags_FC) > 0)
+        Tick_488850(0, (int)this);
+    else
+        Tick_488850(1, (int)this);
+    if ((g_620958[8] & flags_FC) > 0) {
+        if (field_F4 == 0) {
+            if (g_66db5c) {
+                g_66db74->Zero_49F240(6);
+                Vector3 e;
+                e = 3.0f * dir + *(Vector3*)pos_04;
+                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_65e3c7, 6);
+                e = 5.0f * *(Vector3*)&dir_10 + *(Vector3*)pos_04;
+                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_65e3c8, 6);
+            }
+            if (fabs(((Vector3*)&dir_10)->Angle(dir)) > g_620b10) {
+                path_130.Clear_469AB0();
+                M_46D7B0(100.0f);
+                M_46C980(-1);
+                if (form_F0) {
+                    form_F0->Reset_4670E0();
+                    form_F0->Assign_467310((TFormGroup*)this);
+                }
+            } else if (Check_94(1) == 1) {
+                M_46D7B0(100.0f);
+            }
+        } else {
+            GoAhead_46D640(2.0f);
+        }
+        M_488730();
+        Tick_488850(1, (int)this);
+        if (form_F0) {
+            int z = 0;
+            form_F0->Layout_4678E0((TFormGroup*)this, &z, 0);
+        }
+        flags_FC &= ~g_620958[8];
+    }
+    int oldCount = count_D0;
+    M_46CE10(1);
+    ((C_cluster_46BF90*)this)->Save_472930();
+    if (form_F0)
+        form_F0->MinRange_467EB0();
+    int refill = 0;
+    int relayout = 0;
+    if (oldCount != count_D0) {
+        if (field_33C == 9 && form_F0 && form_F0->type_00 == 6)
+            refill = 1;
+        else if (field_39C > 6.0f)
+            relayout = 1;
+        else
+            flags_FC |= g_620958[7];
+    }
+    if ((g_620958[7] & flags_FC) > 0 && field_39C > 6.0f) {
+        relayout = 1;
+        flags_FC &= ~g_620958[7];
+        flags_FC &= ~g_620958[1];
+    }
+    if ((g_620958[1] & flags_FC) > 0 && field_39C > 6.0f && M_46E810(0) == 1) {
+        relayout = 1;
+        flags_FC &= ~g_620958[1];
+    }
+    if (field_33C != -1) {
+        if (field_33C == 1) {
+            if (M_470DA0(&relayout) == 1)
+                return 0;
+        } else if (field_33C == 9) {
+            if (field_F4 == 1)
+                M_4712D0(&relayout);
+            else if (Step_470EA0(&relayout) == 1)
+                return 0;
+        } else if (Attack_471A90(&relayout) == 1) {
+            return 0;
+        }
+    }
+    if (refill == 1 && form_F0)
+        form_F0->Refill_4677C0((TFormGroup*)this);
+    else if (relayout == 1)
+        M_46C980(-1);
+    flags_FC &= ~g_620958[9];
+    int i;
+    C_vt61CE24* u;
+    TFormSlot* slots;
+    if (form_F0 && (slots = form_F0->slots_0c) != 0 && form_F0->count_04 > 0) {
+        for (i = 0; i < count_D0; i++) {
+            g_652bb8 = ids_D8[i];
+            u = World()->GetObject_5EA420(ids_D8[i]);
+            if (!u)
+                continue;
+            int k = form_F0->Find_465BB0(ids_D8[i]);
+            if (k == -1) {
+                if (u->M_408C20(1) == 0 && u->M_408B90() != 4 && u->M_408B90() != 5
+                    && u->M_408B90() != 11 && u->Moving_48F7F0() == 1)
+                    u->Stop_48F830();
+                continue;
+            }
+            if (field_F4 == 1 && vals_3A0[i] < 5.0f)
+                continue;
+            if (recs_DC[i].id_00 == 1) {
+                Scan_48BAF0(u, u->CopyE4_407CB0(), slots[k].pos_1c, ids_D8, count_D0, 1, 1.0f);
+                if (g_66e3f4 <= 0) {
+                    u->Halt_48F170();
+                } else {
+                    recs_DC[i].b_18.x = recs_DC[i].b_18.x - World()->DeltaSec_5EB2F0();
+                    if (!(recs_DC[i].b_18.x > 0.0f)) {
+                        u->Halt_48F170();
+                    } else {
+                        if (recs_DC[i].b_18.z > 0.0f)
+                            continue;
+                        u->Halt_48F170();
+                    }
+                }
+                recs_DC[i].Reset();
+            }
+            M_4701F0(ids_D8[i], i, &slots[k]);
+        }
+    }
+    g_652bb8 = -1;
+    for (i = 0; i < count_D0; i++) {
+        if (recs_DC[i].id_00 == 0)
+            continue;
+        g_652bb8 = ids_D8[i];
+        u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        if (recs_DC[i].field_08 == 2) {
+            u->Stop_48F830();
+            u->M_4921F0();
+            recs_DC[i].b_18.x = recs_DC[i].b_18.x - World()->DeltaSec_5EB2F0();
+            if (recs_DC[i].b_18.x > 0.0f)
+                continue;
+            recs_DC[i].Reset();
+            u->Halt_48F170();
+        } else if (u->slot_169()) {
+            recs_DC[i].Reset();
+        } else {
+            u->UseC8_4921D0();
+            Vector3 d;
+            d = u->CopyE4_407CB0() - *(Vector3*)&recs_DC[i].c_24;
+            recs_DC[i].b_18.z -= (float)sqrt(d.x * d.x + d.z * d.z);
+            *(Vector3*)&recs_DC[i].c_24 = u->CopyE4_407CB0();
+        }
+    }
+    g_652bb8 = -1;
+    if (count_394 > 0)
+        M_46FB80();
+    if (M_46E810(0) != 1 || (field_36C += World()->world_time_delta_18) > 3000)
+        RandTimer_472820();
+    M_46BC20();
+    M_46BB90();
+    return count_D0 > 0;
+}
+#endif
+
 class T48F970 { public: int M_48F970(); };
 MATCH_FUNC(0x46BB90)
 int C_vt620A64::M_46BB90()

@@ -6,6 +6,299 @@
 extern "C" void __cdecl sub_619860(int a1);
 extern S422D50* g_664524;
 
+#ifndef MATCHED_NATIVE
+// 0x44D7E0 — constructor ("Send Message Dialog", parent screen): the two
+// row shapes, a 595x548 (595x629 with more than four players, centred) frame,
+// the title, the four recipient radio buttons (+0x884), one name/civ row per
+// player with mute/ignore check boxes for the humans, the chat history
+// (+0x8AC), the edit line (+0x8A4), the taunt list (+0x8C0, filled from the
+// "*.mp3" files of the taunt directory) and the send/cancel buttons.
+// local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
+#include "ui/C_pnl_lst.hpp"
+#include "game/C_global_66451C.hpp"
+#include "ui/C_vt622368.hpp"
+#include "ui/T51E7F0Entry.hpp"
+#include <io.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+extern char g_662be0[];
+extern int g_66bda4;
+extern int g_66bda8;
+class B44D7E0_4B0F30 {
+public:
+    B44D7E0_4B0F30(char* name);   // 0x4B0F30
+    ~B44D7E0_4B0F30();            // 0x4B11A0
+    char pad_00[0x14];
+    int width_14;                 // +0x14
+    char pad_18[0x328 - 0x18];
+    unsigned char colors_328[6];  // +0x328 list colours
+    char pad_32e[0x800 - 0x32e];
+};
+class C_vt61FD48_44D7E0 : public B44D7E0_4B0F30 {
+public:
+    void* title_800;              // +0x800
+    void* col_804[8];             // +0x804 player names
+    void* col_824[8];             // +0x824 civ names
+    C_pnl_btn* checkA_844[8];     // +0x844
+    C_pnl_btn* checkB_864[8];     // +0x864
+    C_pnl_btn* to_884[4];         // +0x884 recipient radio buttons
+    void* field_894;              // +0x894
+    C_pnl_btn* toggle_898;        // +0x898
+    int field_89c;                // +0x89C
+    int field_8a0;
+    C_vt621F6C* edit_8a4;         // +0x8A4
+    void* label_8a8;              // +0x8A8
+    C_pnl_lst* chat_8ac;          // +0x8AC
+    C_pnl_btn* send_8b0;          // +0x8B0
+    C_pnl_btn* cancel_8b4;        // +0x8B4
+    void* field_8b8;              // +0x8B8
+    void* label_8bc;              // +0x8BC
+    C_pnl_lst* taunts_8c0;        // +0x8C0
+    void* field_8c4;              // +0x8C4
+    T51E7F0Entry* shape_8c8;      // +0x8C8
+    T51E7F0Entry* shape_8cc;      // +0x8CC
+    int players_8d0[8];           // +0x8D0
+    int field_8f0;                // +0x8F0
+    int field_8f4;                // +0x8F4
+    int field_8f8;                // +0x8F8
+    C_vt61FD48_44D7E0(C_vt621F6C* parent);
+    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    void M_4A0890(int x, int y, int w, int h);
+    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+                     int a9, int a10, int a11);
+    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+                   int h, int a9, int a10, int id);
+    int Text_4A4830(void* parent, void** out, char* text, int x, int y, int w, int h, int a8,
+                    int a9, int a10, int a11);
+    int Check_4A4010(void* parent, C_pnl_btn** out, int x, int y, int w, int h, int a7, int a8);
+    int Edit_4A4CE0(void* parent, C_vt621F6C** out, char* font, int len, int a5, int x, int y,
+                    int w, int h, int a10, int a11, int a12, int a13);
+    void List_4A5230(void* parent, C_pnl_lst** out, int x, int y, int w, int h, int a7);
+    int Scroll_4A55F0(void** out, C_pnl_lst* list, int w);
+    char* GetString_4A2140(int id, char* buf, int len);
+    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void SetInt_4A38F0(int v);
+    void Toggle_44EA30();
+};
+MATCH_FUNC(0x44D7E0)
+C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
+    : B44D7E0_4B0F30("Send Message Dialog")
+{
+    char name[256];
+    char civ[100];
+    struct _finddata_t fd;
+    char line[260];
+    int i;
+    *(int*)this = 0x61fd48;
+    title_800 = 0;
+    for (i = 0; i < 8; i++) {
+        col_804[i] = 0;
+        col_824[i] = 0;
+        checkA_844[i] = 0;
+        players_8d0[i] = 0;
+        checkB_864[i] = 0;
+    }
+    for (i = 0; i < 3; i++)
+        to_884[i] = 0;
+    toggle_898 = 0;
+    edit_8a4 = 0;
+    label_8a8 = 0;
+    send_8b0 = 0;
+    cancel_8b4 = 0;
+    field_8b8 = 0;
+    shape_8c8 = 0;
+    label_8bc = 0;
+    taunts_8c0 = 0;
+    field_8c4 = 0;
+    field_89c = g_66bda4 & 0xff;
+    shape_8cc = 0;
+    C_vt62D238* w = g_6645c4->field_41c;
+    shape_8c8 = new T51E7F0Entry("dlg_plbn.shp", 0xc63a);
+    if (!shape_8c8)
+        return;
+    shape_8cc = new T51E7F0Entry("btn_mute.slp", 0xc667);
+    if (shape_8cc && !shape_8cc->valid_14) {
+        delete shape_8cc;
+        shape_8cc = 0;
+    }
+    int count = 1;
+    for (i = 0; i < 9; i++) {
+        if (g_6645c4->Get_422210(i) > 0)
+            count++;
+    }
+    int y;
+    if (count <= 5) {
+        if (!Setup_4B0FA0(parent->M_460650(), parent, 0x253, 0x224, "dlg_cha1", 0xc361, 1))
+            return;
+        y = 0x14;
+    } else {
+        if (!Setup_4B0FA0(parent->M_460650(), parent, 0x253, 0x275, "dlg_cha2", 0xc363, 1))
+            return;
+        M_4A0890(parent->M_5C07A0() / 2 - 0x122, parent->M_5C05A0() / 2 - 0x12c, 0x253, 0x275);
+        y = 10;
+    }
+    if (!Label_4A4570(this, &title_800, 0x2668, 0x1c, y, width_14 - 0x6e, 0x28, 1, 1, 1, 0))
+        return;
+    if (count <= 5)
+        y += 0x3c;
+    else
+        y += 0x32;
+    if (!Add_4A3D40(this, &to_884[0], 0x2669, 0, 0x24, y, 0x78, 0x1e, 10, 0, 0))
+        return;
+    if (!Add_4A3D40(this, &to_884[1], 0x266a, 0, 0xa4, y, 0x78, 0x1e, 10, 0, 0))
+        return;
+    if (!Add_4A3D40(this, &to_884[2], 0x266b, 0, 0x125, y, 0x78, 0x1e, 10, 0, 0))
+        return;
+    if (!Add_4A3D40(this, &to_884[3], 0x26de, 0, 0x1a5, y, 0x78, 0x1e, 10, 0, 0))
+        return;
+    for (i = 0; i < 4; i++)
+        to_884[i]->M_4AF400(to_884, 4);
+    to_884[3]->SetState_F4(1);
+    to_884[0]->SetHelp_4A21B0(0x7851, -1);
+    to_884[1]->SetHelp_4A21B0(0x7852, -1);
+    to_884[2]->SetHelp_4A21B0(0x7853, -1);
+    to_884[3]->SetHelp_4A21B0(0x7854, -1);
+    y += 0x28;
+    field_8f0 = y;
+    int row = 0;
+    for (i = 0; i < count; i++) {
+        int p = g_6645c4->Get_422210(i);
+        if (p <= 0)
+            continue;
+        players_8d0[row] = i;
+        int color;
+        if (((C_vt622368*)w->players_4c[p])->b_a2 == 2)
+            goto eight;
+        if (!g_6645c4->Get9AA_4217C0() || g_664520->M_42D580(i) == 2
+            || g_664520->M_42D580(i) == 4)
+            color = 0xb;
+        else
+        eight:
+            color = 8;
+        if (g_664520->M_42D580(i) == 2) {
+            if (!Text_4A4830(this, &col_804[row], (char*)g_664520->M_42DB70(i), 0x4e, y, 0xbe,
+                             0x1e, color, 0, 1, 0))
+                return;
+        } else {
+            if (!Text_4A4830(this, &col_804[row], ((C_vt622368*)w->players_4c[p])->str_98, 0x4e,
+                             y, 0xbe, 0x1e, color, 0, 1, 0))
+                return;
+        }
+        g_6645c4->slot_010(0x69, ((C_vt622368*)w->players_4c[p])->b155, 0, (int)civ, 100);
+        if (!Text_4A4830(this, &col_824[row], civ, 0x120, y, 0x78, 0x1e, 0xb, 0, 1, 0))
+            return;
+        if (i != g_664520->M_42D470()
+            && (g_664520->M_42D580(i) == 2 || g_664520->M_42D580(i) == 4)) {
+            if (!Check_4A4010(this, &checkA_844[row], 0x26, y, 0x1e, 0x1e, 0, 0))
+                return;
+            checkA_844[row]->SetHelp_4A21B0(0x7855, -1);
+            if (!Check_4A4010(this, &checkB_864[row], 0x1fc, y, 0x1e, 0x1e, 0, 0))
+                return;
+            checkB_864[row]->M_4AF4D0(0, shape_8cc, 0);
+            checkB_864[row]->M_4AF4D0(1, shape_8cc, 2);
+            checkB_864[row]->M_5AED50(2);
+            if (g_664524->M_422DB0(i))
+                checkB_864[row]->SetState_F4(1);
+            else
+                checkB_864[row]->SetState_F4(0);
+            if (g_664524->M_422D70(i))
+                checkA_844[row]->SetState_F4(1);
+            else
+                checkA_844[row]->SetState_F4(0);
+        }
+        row++;
+        y += 0x1e;
+    }
+    y += 5;
+    int n = count - 1;
+    int rows;
+    if (n <= 4)
+        rows = 4 - n;
+    else
+        rows = 8 - n;
+    field_8f4 = y;
+    if (count <= 5)
+        field_8f8 = rows * 30 + 0x60;
+    else
+        field_8f8 = rows * 30 + 0x50;
+    if (!Text_4A4830(this, (void**)&chat_8ac, g_662be0, 0x26, y, 0x1f4, field_8f8, 10, 0, 0, 0))
+        return;
+    if (!Scroll_4A55F0(&field_894, chat_8ac, 0x14))
+        return;
+    y += field_8f8 + 4;
+    chat_8ac->slot_67(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
+                      colors_328[4], colors_328[5]);
+    chat_8ac->M_4BD5E0();
+    if (!Label_4A4570(this, &label_8a8, 0x2668, 0x1c, y, 0x63, 0x1e, 4, 1, 1, 0))
+        return;
+    y += 5;
+    if (!Edit_4A4CE0(this, &edit_8a4, g_662be0, 0x41, 0, 0x7f, y, 0x183, 0x17, 0xb, 1,
+                     g_66bda8, 1))
+        return;
+    edit_8a4->SetHelp_4A21B0(0x7850, -1);
+    if (!Add_4A3D40(this, &toggle_898, 0x266f, 0, 0x202, y, 0x17, 0x17, 10, 0, 0))
+        return;
+    y += 0x19;
+    if (!Label_4A4570(this, &label_8bc, 0x26df, 0x1c, y, 0x63, 0x1e, 4, 1, 1, 0))
+        return;
+    y += 5;
+    List_4A5230(this, &taunts_8c0, 0x7f, y, 0x199, 0x55, 0xb);
+    Scroll_4A55F0(&field_8c4, taunts_8c0, 0x14);
+    taunts_8c0->M_4BD5E0();
+    y += 0x5a;
+    taunts_8c0->field_174 = 1;
+    sprintf(name, "%s*.mp3", (char*)g_6645c4->field_24 + 0x1776);
+    long h = _findfirst(name, &fd);
+    if (h != -1) {
+        do {
+            int len = strlen(fd.name) - 7;
+            if (len > 0) {
+                strncpy(name, fd.name, 3);
+                name[3] = 0;
+                int id = atoi(name);
+                if (id <= 0x1e) {
+                    GetString_4A2140(id + 0x1bc5, name, 0x100);
+                } else {
+                    strncpy(name, fd.name + 3, len);
+                    name[len] = 0;
+                }
+                sprintf(line, "%3d) %s", id, name);
+                taunts_8c0->Other_4BCF90((int)line, id, 0);
+            }
+        } while (_findnext(h, &fd) != -1);
+    }
+    if (!Add_4A3D40(this, &send_8b0, 0x26e0, 0, 0x44, y, 0xc8, 0x1e, 0, 0, 0))
+        return;
+    send_8b0->SetHelp_4A21B0(0x7531, -1);
+    C_pnl_btn* esc = send_8b0;
+    esc->field_2a8 = 0x1b;
+    esc->field_2ac = 0;
+    esc->field_2b0 = 0;
+    esc->field_2b4 = 0;
+    if (!Add_4A3D40(this, &cancel_8b4, 0x4e85, 0, 0x134, y, 0xc8, 0x1e, 0, 0, 0))
+        return;
+    cancel_8b4->SetHelp_4A21B0(0x7531, -1);
+    int last;
+    int j;
+    if (g_664524->Get_422E10()) {
+        last = g_664524->Get_438680();
+        for (j = last + 1; j < 50; j++)
+            chat_8ac->M_4BA810(g_664524->M_422CE0(j), 0, 0);
+        for (j = 0; j <= last; j++)
+            chat_8ac->M_4BA810(g_664524->M_422CE0(j), 0, 0);
+    } else {
+        last = g_664524->Get_438680();
+        for (j = 0; j <= last; j++)
+            chat_8ac->M_4BA810(g_664524->M_422CE0(j), 0, 0);
+    }
+    Toggle_44EA30();
+    chat_8ac->M_4BBF20(7, 0, 1);
+    SetCurrChild_4A1DD0(edit_8a4);
+    SetInt_4A38F0(0);
+}
+#endif
+
 extern void __cdecl sub_5F90B0(void* p);
 class Td44e2f0 {
 public:

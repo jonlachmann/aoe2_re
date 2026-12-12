@@ -870,6 +870,284 @@ int TB5Tech::M_591B80(short idx)
 }
 #pragma optimize("g", on)
 
+#ifndef MATCHED_NATIVE
+// 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
+// then the tribe fields read from fd gated by the data version g_6611fc,
+// a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
+// (0x591BC0), the AI (0x56AC30, computer players only) and two object sets.
+// Local views kept: the EH load ctor needs a polymorphic base view with a
+// ctor/dtor, and every new'd member needs a C++ ctor for its EH state.
+// WIP: structure, EH states and every read/store match. Remaining: after the
+// 9.13 per-player loop (ebx = loop pointer) ours re-zeroes ebx (`xor ebx,ebx`,
+// +2 bytes) and stores the +0x1BAE/+0x1BC2 clears from ebx; the original
+// clears them with fresh `xor ecx,ecx` / `xor eax,eax`. That shifts the rest
+// (scratch-register rotation in the reads that follow; the final +0xA8 load
+// is scheduled earlier). Tried: block-scoped loop index, float / inline-helper
+// clears, memset forms.
+#include "sim/C_cluster_591BC0.hpp"
+extern char g_75fc58;
+struct T59BC60Game { char pad_00[0x1f4]; void* techsrc_1f4; };
+class T59BC60Tech { public: T59BC60Tech(int fd, void* src, void* player, int flag); char pad_00[0x10]; };  // 0x5900E6
+class T59BC60Res { public: T59BC60Res(void* owner, int fd); char pad_00[0xcc]; };                         // 0x538660
+class T59BC60Ai { public: T59BC60Ai(int id, char* name, void* player, int fd); char pad_00[0x52fc]; };    // 0x56AC30
+class T59BC60Set { public: T59BC60Set(); char pad_00[0x10]; };                                            // 0x499CA0
+class B59BC60 {
+public:
+    B59BC60(int fd, T59BC60Game* g, int a3);   // 0x4A9FD0 base player load ctor
+    virtual ~B59BC60();                         // 0x4AAB20
+    int f_04;                     // +0x04
+    char pad_08[0x98 - 8];
+    char* name_98;                // +0x98
+    int id_9c;                    // +0x9C
+    unsigned char b_a0;           // +0xA0
+    char pad_a1[0xa8 - 0xa1];
+    float* attr_a8;               // +0xA8
+    char pad_ac[0x102c - 0xac];
+};
+class C_vt62B5A0_59BC60 : public B59BC60 {
+public:
+    C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3);
+    ~C_vt62B5A0_59BC60();         // 0x59CBE0 (defined there on its own view)
+    T59BC60Tech* tech_102c;       // +0x102C
+    int f_1030;                   // +0x1030
+    int f_1034;                   // +0x1034
+    int f_1038;                   // +0x1038
+    int f_103c;                   // +0x103C
+    unsigned char b_1040;         // +0x1040
+    char pad_1041[3];
+    int f_1044;                   // +0x1044
+    int f_1048;                   // +0x1048
+    int f_104c;                   // +0x104C
+    unsigned char b_1050;         // +0x1050
+    char pad_1051[3];
+    int f_1054;                   // +0x1054
+    int f_1058;                   // +0x1058
+    void* alerts_105c;            // +0x105C
+    int f_1060;                   // +0x1060
+    int f_1064;                   // +0x1064
+    T59BC60Ai* view_1068;         // +0x1068
+    char pad_106c[0x166c - 0x106c];
+    float f_166c;                 // +0x166C
+    float f_1670;                 // +0x1670
+    T59BC60Res* res_1674;         // +0x1674
+    int f_1678;                   // +0x1678
+    int f_167c, f_1680, f_1684, f_1688, f_168c, f_1690, f_1694, f_1698;   // +0x167C
+    int arr_169c[9];              // +0x169C
+    C_cluster_591BC0* obj_16c0;   // +0x16C0
+    unsigned char b_16c4;         // +0x16C4
+    unsigned char b_16c5;         // +0x16C5
+    unsigned char stance_16c6[9]; // +0x16C6
+    unsigned char b_16cf[9];      // +0x16CF
+    unsigned char b_16d8[9];      // +0x16D8
+    char pad_16e1[3];
+    TB5Slot slots_16e4[9];        // +0x16E4
+    char pad_1b64[0x1bac - 0x1b64];
+    short ally_1bac;              // +0x1BAC
+    char buf_1bae[20];            // +0x1BAE
+    char buf_1bc2[20];            // +0x1BC2
+    char pad_1bd6[2];
+    T59BC60Set* set_1bd8;         // +0x1BD8
+    char pad_1bdc[0x1bfc - 0x1bdc];
+    unsigned char b_1bfc;         // +0x1BFC
+    char pad_1bfd[3];
+    T59BC60Set* set_1c00;         // +0x1C00
+    int count_1c04;               // +0x1C04
+    int f_1c08, f_1c0c, f_1c10, f_1c14, f_1c18, f_1c1c, f_1c20, f_1c24;   // +0x1C08
+    float f_1c28;                 // +0x1C28
+    int f_1c2c;                   // +0x1C2C
+    int f_1c30;                   // +0x1C30
+};
+#pragma intrinsic(memset)
+WIP_FUNC(0x59BC60)
+C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
+    : B59BC60(fd, g, a3), view_1068(0)
+{
+    int i;
+    if (g_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_75fc58, 1);
+    sub_4BE980(fd, (char*)&b_a0, 1);
+    sub_4BE980(fd, (char*)&f_1034, 4);
+    sub_4BE980(fd, (char*)&f_1060, 4);
+    if (g_6611fc >= 10.02f) {
+        sub_4BE980(fd, (char*)&f_1038, 4);
+        sub_4BE980(fd, (char*)&f_103c, 4);
+        sub_4BE980(fd, (char*)&b_1040, 1);
+        sub_4BE980(fd, (char*)&f_1044, 4);
+        sub_4BE980(fd, (char*)&f_1048, 4);
+        sub_4BE980(fd, (char*)&f_104c, 4);
+        sub_4BE980(fd, (char*)&b_1050, 1);
+        sub_4BE980(fd, (char*)&f_1054, 4);
+        sub_4BE980(fd, (char*)&f_1058, 4);
+    }
+    sub_4BE980(fd, (char*)&f_1030, 4);
+    sub_4BE980(fd, (char*)&f_1064, 4);
+    tech_102c = new T59BC60Tech(fd, g->techsrc_1f4, this, 0);
+    if (g_6611fc > 5.0f) {
+        sub_4BE980(fd, (char*)&f_1678, 4);
+        res_1674 = new T59BC60Res(this, fd);
+    } else {
+        f_1678 = 0;
+        res_1674 = new T59BC60Res(this, -1);
+    }
+    if (g_6611fc >= 5.3f) {
+        sub_4BE980(fd, (char*)&f_166c, 4);
+        sub_4BE980(fd, (char*)&f_1670, 4);
+    } else {
+        f_166c = -1.0f;
+        f_1670 = -1.0f;
+    }
+    if (g_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_75fc58, 1);
+    if (g_6611fc >= 9.13f) {
+        for (i = 0; i < 9; i++) {
+            unsigned char len;
+            sub_4BE980(fd, (char*)&stance_16c6[i], 1);
+            sub_4BE980(fd, (char*)&b_16cf[i], 1);
+            sub_4BE980(fd, (char*)&b_16d8[i], 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_00, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_01, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].time_08, 4);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_0c, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_0d, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_0e, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_0f, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_10, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_11, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_12, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].b_13, 1);
+            sub_4BE980(fd, (char*)&slots_16e4[i].i_14, 4);
+            len = 0;
+            sub_4BE980(fd, (char*)&len, 1);
+            if (len > 0)
+                sub_4BE980(fd, slots_16e4[i].text_18, len);
+            slots_16e4[i].text_18[len] = 0;
+            sub_4BE980(fd, &slots_16e4[i].flag_7c, 1);
+        }
+        sub_4BE980(fd, (char*)&ally_1bac, 2);
+    } else {
+        memset(stance_16c6, 0, 9);
+        memset(b_16cf, 0, 9);
+        memset(b_16d8, 0, 9);
+        memset(slots_16e4, 0, sizeof(slots_16e4));
+        ally_1bac = 0;
+    }
+    if (g_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_75fc58, 1);
+    if (g_6611fc >= 9.17f)
+        sub_4BE980(fd, buf_1bae, 0x14);
+    else
+    {
+        ((int*)buf_1bae)[0] = 0;
+        ((int*)buf_1bae)[1] = 0;
+        ((int*)buf_1bae)[2] = 0;
+        ((int*)buf_1bae)[3] = 0;
+        ((int*)buf_1bae)[4] = 0;
+    }
+    if (g_6611fc >= 9.18f)
+        sub_4BE980(fd, buf_1bc2, 0x14);
+    else
+    {
+        ((int*)buf_1bc2)[0] = 0;
+        ((int*)buf_1bc2)[1] = 0;
+        ((int*)buf_1bc2)[2] = 0;
+        ((int*)buf_1bc2)[3] = 0;
+        ((int*)buf_1bc2)[4] = 0;
+    }
+    if (g_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_75fc58, 1);
+    if (g_6611fc >= 9.22f) {
+        sub_4BE980(fd, (char*)&f_1c08, 4);
+        sub_4BE980(fd, (char*)&f_1c0c, 4);
+        sub_4BE980(fd, (char*)&f_1c10, 4);
+        sub_4BE980(fd, (char*)&f_1c14, 4);
+        sub_4BE980(fd, (char*)&f_1c18, 4);
+        sub_4BE980(fd, (char*)&f_1c1c, 4);
+        sub_4BE980(fd, (char*)&f_1c20, 4);
+        sub_4BE980(fd, (char*)&f_1c24, 4);
+        sub_4BE980(fd, (char*)&f_1c28, 4);
+        sub_4BE980(fd, (char*)&f_1c2c, 4);
+        sub_4BE980(fd, (char*)&f_1c30, 4);
+    } else {
+        f_1c08 = 1;
+        f_1c0c = 1;
+        f_1c24 = 100;
+        f_1c10 = 100;
+        f_1c14 = 100;
+        f_1c18 = 100;
+        f_1c1c = 100;
+        f_1c20 = 100;
+        f_1c30 = 500;
+        f_1c28 = 0.1f;
+        f_1c2c = 501;
+    }
+    if (g_6611fc >= 9.67f)
+        sub_4BE980(fd, (char*)&b_1bfc, 1);
+    else
+        b_1bfc = 1;
+    if (g_6611fc >= 9.9f) {
+        sub_4BE980(fd, (char*)&b_16c4, 1);
+        sub_4BE980(fd, (char*)&b_16c5, 1);
+    } else {
+        b_16c4 = 100;
+        b_16c5 = 100;
+    }
+    if (g_6611fc >= 11.42f)
+        sub_4BE980(fd, (char*)&count_1c04, 4);
+    else
+        count_1c04 = 0;
+    if (g_6611fc >= 9.3f) {
+        sub_4BE980(fd, (char*)&f_167c, 4);
+        sub_4BE980(fd, (char*)&f_1684, 4);
+        sub_4BE980(fd, (char*)&f_1688, 4);
+        sub_4BE980(fd, (char*)&f_168c, 4);
+        sub_4BE980(fd, (char*)&f_1690, 4);
+        sub_4BE980(fd, (char*)&f_1698, 4);
+    } else {
+        f_167c = 0;
+        f_1684 = 0;
+        f_1688 = 0;
+        f_168c = 0;
+        f_1690 = 0;
+        f_1698 = 0;
+    }
+    if (g_6611fc >= 9.31f) {
+        sub_4BE980(fd, (char*)&f_1680, 4);
+        sub_4BE980(fd, (char*)&f_1694, 4);
+    } else {
+        f_1680 = 0;
+        f_1694 = 0;
+    }
+    if (g_6611fc >= 9.32f) {
+        for (i = 0; i < 9; i++)
+            sub_4BE980(fd, (char*)&arr_169c[i], 4);
+    } else {
+        for (i = 0; i < 9; i++)
+            arr_169c[i] = 0;
+    }
+    if (g_6611fc >= 9.38f)
+        obj_16c0 = new C_cluster_591BC0(fd, 0);
+    else
+        obj_16c0 = 0;
+    if (g_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_75fc58, 1);
+    if (b_a0 == 3) {
+        int flag = 1;
+        if (g_6611fc >= 7.03f)
+            sub_4BE980(fd, (char*)&flag, 4);
+        if (flag == 1)
+            view_1068 = new T59BC60Ai(id_9c, name_98, this, fd);
+        f_04 = 1;
+    }
+    if (g_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_75fc58, 1);
+    set_1bd8 = new T59BC60Set();
+    set_1c00 = new T59BC60Set();
+    alerts_105c = 0;
+    attr_a8[7] = 0.0f;
+}
+#pragma function(memset)
+#endif
+
 class Td59cbe0 {
 public:
     void Other_59cbe0();

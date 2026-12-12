@@ -723,6 +723,109 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
     area->Lock_45FD90("stat_obj::draw_frame_3d_square_back", 1);
 }
 
+// 0x528BB0 — debug outline of the unit's 3D footprint box: with the main view
+// panel, draw 18 short white edge/corner ticks of the +0xB8/+0xBC/+0xC0
+// (half-width, half-depth, height) box through GDI, clipped to the view.
+MATCH_FUNC(0x528BB0)
+void C_vt627094::DrawFrame3D_528BB0(TField20Obj* area, short x, short y)
+{
+    short sx0, sy0, sx1, sy1;
+    T627094Map* map = field_0c->field_8c->field_34;
+    float w = field_08->field_b8;
+    float h = field_08->field_bc;
+    float z = field_08->field_c0;
+    float wk = field_08->field_b8 * 0.25f;
+    float hk = field_08->field_bc * 0.25f;
+    float zk = field_08->field_c0 * 0.25f;
+    float zk2 = field_08->field_c0 * 0.75f;
+    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    if (!view)
+        return;
+    area->Unlock_45FE10(0);
+    if (area->GetDC_45FE50(0))
+    {
+        SelectClipRgn(area->field_38, (void*)view->field_8c);
+        SelectObject(area->field_38, GetStockObject(6));
+        x += field_28;
+        y += field_2a - 16;
+        map->M_482270(&sx0, &sy0, w, -h, z, x, y);
+        map->M_482270(&sx1, &sy1, wk, -h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, -h, z, x, y);
+        map->M_482270(&sx1, &sy1, -wk, -h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, h, z, x, y);
+        map->M_482270(&sx1, &sy1, wk, h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, h, z, x, y);
+        map->M_482270(&sx1, &sy1, -wk, h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, h, z, x, y);
+        map->M_482270(&sx1, &sy1, w, hk, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, -h, z, x, y);
+        map->M_482270(&sx1, &sy1, w, -hk, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, h, z, x, y);
+        map->M_482270(&sx1, &sy1, -w, hk, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, -h, z, x, y);
+        map->M_482270(&sx1, &sy1, -w, -hk, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, -w, -hk, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, -w, hk, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, wk, h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, -wk, h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, -w, h, zk, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, h, zk2, x, y);
+        map->M_482270(&sx1, &sy1, -w, h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, -w, -h, zk, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, -h, zk2, x, y);
+        map->M_482270(&sx1, &sy1, -w, -h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, w, h, zk, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, h, zk2, x, y);
+        map->M_482270(&sx1, &sy1, w, h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        SelectClipRgn(area->field_38, 0);
+        area->ReleaseDC_45FEA0(0);
+    }
+    area->Lock_45FD90(0, 1);
+}
+
 // 0x529640 — action update tick (vtable slot +0x24): replay pending owner
 // notifications, else advance the state machine in field_48.
 MATCH_FUNC(0x529640)

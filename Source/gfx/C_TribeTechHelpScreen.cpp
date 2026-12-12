@@ -1243,6 +1243,100 @@ int C_TribeTechHelpScreen::M_4521E0()
     return 1;
 }
 
+// 0x4522D0 — first layout pass: the town centre column (0x6D, tech list 1)
+// then two fixed chains of buildings, each building's node-A boxes linked
+// after the previous one (0x456470) and marked placed (0x4567F0). Returns
+// the box count (-1 when the tech list or the town centre is missing).
+// Batch 46 (ralog): prev is one web from `prev = 0` to the end (prio 80, tie
+// from its last chain-2 def) and is coloured before the chain-1 rec webs
+// (prio 52 each, one per step) and takes ebx, so the recs get ebp. The original
+// colours the chain-1 recs first (or prev avoids ebx); passing a literal 0 in
+// the first chain-1 call left prev at 80.
+#define TT4522(r, v, id) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        M_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = M_456470(r->field_0, &st.count, v, r, (int)cr); \
+            Add_4567F0(id); \
+        } \
+    }
+#define TT4522_0(r, v, id) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        M_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = M_456470(r->field_0, &st.count, 0, r, (int)cr); \
+            Add_4567F0(id); \
+        } \
+    }
+#define TT4522_LAST(r, v, id) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        M_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            M_456470(r->field_0, &st.count, v, r, (int)cr); \
+            Add_4567F0(id); \
+        } \
+    }
+WIP_FUNC(0x4522D0) // 2560 vs 2570 B: layout/calls right; orig keeps rec (chain 1) in ebx and prev (=0, chain 2) in ebp, ours swaps them; orig also passes block 2's prev as `mov ecx,edi; push ecx` after storing the first node to [esp+0x14] (ours: push edi), which shifts the scratch rotation (mov ecx,[ebx] / mov eax,[ebx]) of every later block. Tried one rec/prev var, block-local recs, prev=0 later, first as plain/volatile local, struct {count, first}
+int C_TribeTechHelpScreen::M_4522D0()
+{
+    S5953D0Rec* rec;
+    S5953D0Rec* rec2;
+    S595380Rec* cr;
+    TTechNodeA* prev = 0;
+    TTechNodeA* cur;
+    struct { int count; TTechNodeA* first; } st;
+    st.count = 0;
+    cr = tech_80c->Find_595380(1);
+    if (!cr)
+        return -1;
+    M_456310((TTechReqList*)cr);
+    rec = tech_80c->Find_5953D0(0x6d);
+    if (!rec)
+        return -1;
+    cur = M_456470(rec->field_0, &st.count, prev, rec, (int)cr);
+    st.first = cur;
+    Add_4567F0(0x6d);
+    M_456360(rec->field_0);
+    TT4522(rec, cur, 0x26d)
+    TT4522(rec, cur, 0x31)
+    TT4522(rec, cur, 0x67)
+    TT4522(rec, cur, 0xd1)
+    TT4522(rec, cur, 0x248)
+    TT4522(rec, cur, 0x232)
+    TT4522(rec, cur, 0x54)
+    TT4522(rec, cur, 0x44)
+    TT4522_LAST(rec, cur, 0x32)
+    TT4522_0(rec2, prev, 0x57)
+    TT4522(rec2, prev, 0xc)
+    TT4522(rec2, prev, 0x65)
+    TT4522(rec2, prev, 0x114)
+    TT4522(rec2, prev, 0x2d)
+    TT4522(rec2, prev, 0xc7)
+    TT4522(rec2, prev, 0x256)
+    TT4522(rec2, prev, 0x4f)
+    TT4522(rec2, prev, 0xea)
+    TT4522(rec2, prev, 0xeb)
+    TT4522(rec2, prev, 0xec)
+    TT4522(rec2, prev, 0x48)
+    TT4522(rec2, prev, 0x1e7)
+    TT4522(rec2, prev, 0x75)
+    TT4522(rec2, prev, 0x9b)
+    TT4522(rec2, prev, 0x68)
+    TT4522(rec2, prev, 0x52)
+    TT4522_LAST(rec2, prev, 0x46)
+    return st.count;
+}
+#undef TT4522
+#undef TT4522_0
+#undef TT4522_LAST
+
+
 // 0x452CE0 — second layout pass: one node-B per node-A (0x456650), clear the
 // placed-id tables, then for each run of node-Bs of one building place the
 // building's fixed units/techs (switch on the building id), then every unit

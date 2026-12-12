@@ -292,6 +292,8 @@ public:
     void M_5E2850();
     char* M_4BD490();
     unsigned char Get_5A7940();
+    char* Get_4A2060();           // 0x4A2060 panel name (+0x1C)
+    int M_4B2A90();               // 0x4B2A90 (the +0x1124 list)
     char pad_04[0x38 - 4];
     int f38;                      // +0x38
     char pad_3c[0x6c - 0x3c];
@@ -407,11 +409,13 @@ public:
     void SetMessage_4DCB30(char* text, int a2, int secs, int idx);
     void ClearMessage_4DCBD0(int idx);
     int KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift);  // key_down_action
+    int Action_4DD780(SGPnl* who, int code, int a, int b);  // slot +0xC4
     void Command_4DE050(int cmd, int a, int b);
     void M_4378C0();              // 0x4378C0 (empty, folded)
     void M_408650(int a);         // 0x408650 (empty, folded)
     int M_4A0CD0(int hwnd, unsigned msg, unsigned wp, int lp);
     void M_4A5E50(int str, const char* name, int a, int b);
+    int M_4A6360(SGPnl* who, int code, int a, int b);  // 0x4A6360 panel_ez action
     void M_4E36B0();
     void M_4E3850();
     void TerrainMusic_4E1E10();

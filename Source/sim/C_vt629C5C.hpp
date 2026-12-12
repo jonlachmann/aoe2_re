@@ -24,6 +24,9 @@ public:
     void Order_58E4A0(C_vt61CE24** objs, int n, int kind, int a, C_vt61CE24* target, float x, float y, int b);
     void Order_58E5E0(C_vt61CE24** objs, int n, float x, float y, int kind, int target);
     void M_58E080(C_vt61CE24* o);
+    // Base command object (game/C_vt61E8A0) senders, as 0x570BF0 calls them.
+    void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, float x, float y);
+    void Send1F_43DDF0(int* ids, short n, short m, unsigned char* a, unsigned char* b, int flag);
 };
 class C_vt629C5C_World;
 // World clock reached through info +0x8C.
@@ -69,6 +72,15 @@ public:
     virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void Notify_40(C_vt61CE24* o, C_vt629C5C_Obj* s, float x, float y);  // +0x40
     virtual void Mark_44(int id, void* tile, int flag);  // +0x44 (0x580640)
+    virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54();
+    virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64();
+    virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74();
+    virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84();
+    virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94();
+    virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4();
+    virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4();
+    virtual void vb8(); virtual void vbc();
+    virtual void Garrison_c0(C_vt61CE24* u, C_vt61CE24* t, float x, float y);  // +0xC0 (0x570BF0)
 
     char pad_04[0x88 - 0x04];
     GPTR(C_vt629C5C_Ratio) ratio_88; // +0x88
@@ -164,6 +176,9 @@ public:
     void Set_567770(int index, unsigned char value);
     void Set_567790(int index, unsigned char value);
     void M_5677B0(int a, int b);
+    int Add_5654B0(unsigned char b4, unsigned char x0, unsigned char y0, unsigned char x1,
+                   unsigned char y1, unsigned char player, unsigned char kind, short fc,
+                   unsigned char fe, unsigned int time, int f14);
 };
 void* __cdecl sub_5F8F60(int);
 extern void __cdecl sub_5F90B0(void* p);
@@ -286,7 +301,10 @@ public:
 };
 
 // A unit's +0x6C action (C_vt61D5A8 accessors).
-class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); int M_417220(int id); };
+class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); int M_417220(int id); void M_417040(int player, int* ids, int* n, int max); };
+// World +0x1E4 object (0x5E2CF0): 0x440760 estimates a fight between two id lists
+// (body in gfx/free_gfx.cpp as a stdcall; called as a member from 0x5815E0).
+class T5E2CF0Obj1E4 { public: void Estimate_440760(int* a, int na, int* b, int nb, float* oa, float* ob); };
 // Get_410F20's result seen as a unit (vtable calls; 0x581510/0x580950).
 class T629C5CUnit : public C_vt61CE24 {
 public:
@@ -403,6 +421,7 @@ public:
     int& Sn(int i) { return ((int*)((char*)this + 0x1a8))[i]; } // strategic number i
 
     void Log_4378C0();            // folded empty debug hook
+    void __cdecl Log_4378C0(int group, const char* fmt, ...);  // same hook, group debug log
     int Update_573760(int unused);
     int Save_573F60(int fd);
     void Notify_579AF0(int id, int a2, int kind, int other, int a5, int a6);

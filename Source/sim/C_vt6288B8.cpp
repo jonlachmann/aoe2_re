@@ -208,6 +208,249 @@ void C_vt6288B8::Done_543480(unsigned char ok)
         Vat_5C(3);
 }
 
+#ifndef MATCHED_NATIVE
+#include <math.h>
+// 0x543560 — vtable +0x5C set state: clear the sub-actions, then per state
+// queue a move/attack sub-action (11/15 to the point, 4/8 to the target or the
+// drop site, 12 attack), notify/animate (2, 3, 7, 10) or check the 0x252
+// group target (6).
+// WIP (cases 3/2/11 byte-identical, rest full shape): tail merging and one
+// constant register differ. (a) The orig keeps case 4's Vat(0xC) copy and
+// cross-jumps case 6's three into it; SP5 leaves case 6's copies inline and
+// sends case 4's to one of them (a goto label in case 4 gets laid in case 6).
+// (b) The orig holds 0x252 in ecx and re-reads t->master_08->id_10 for case
+// 6's second test (no jump threading); ours caches the id in cx and threads
+// the first test's failure straight to the default. (c) goto queue: case 4
+// shares case 8's new/check tail as in the orig, but the arg loads for the
+// 0x407460 ctor come out target-first.
+WIP_FUNC(0x543560)
+void C_vt6288B8::SetState_543560(unsigned char s)
+{
+    T6288B8MoveObj* mv;
+    actions_34->Clear_4058C0();
+    state_0c = s;
+    switch (s) {
+    case 3:
+        if (f40 == 10) {
+            if (!((T6288B8Player*)unit_08->owner_0c)->M_48F970()) {
+                Vat_5C(2);
+                return;
+            }
+            Vat_5C(1);
+            return;
+        }
+        if (target2_14)
+            unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, target2_14->id_04);
+        else if (unit_08->master_08->work_id_108 == -1)
+            unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, -1);
+        else {
+            T6288B8Unit* o = ((T6288B8Player*)unit_08->owner_0c)->arr_78->Find_49A6F0(
+                unit_08->master_08->work_id_108, unit_08->master_08->work_id_10a,
+                unit_08->x_38, unit_08->y_3c, 1, 2, unit_08);
+            if (o)
+                unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, o->id_04);
+            else
+                unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, 0);
+        }
+        unit_08->Gfx_40(Value_547F20());
+        timer_2c = -10.0f;
+        return;
+    case 2:
+        unit_08->Gfx_40(Value_547F20());
+        M_54(0);
+        M_58(0);
+        timer_2c = 0;
+        x_20 = -1.0f;
+        y_24 = -1.0f;
+        z_28 = -1.0f;
+        return;
+    case 11:
+    case 15: {
+        timer_2c = 0;
+        T6288B8MovePt* a = new T6288B8MovePt(unit_08, x_20, y_24, z_28, type_30->range_24, M_544960());
+        if (!a) {
+            Vat_5C(0xd);
+            return;
+        }
+        a->f3d = 1;
+        a->SetByte_409E10(1);
+        actions_34->M_405F00(a);
+        return;
+    }
+    case 4: {
+        timer_2c = 0;
+        T6288B8Unit* t;
+        t = target_10;
+        if (!t) {
+            Vat_5C(0xd);
+            return;
+        }
+        x_20 = t->x_38;
+        y_24 = t->y_3c;
+        z_28 = t->z_40;
+        float range;
+        range = type_30->range_24;
+        if (t->state_48 <= 2) {
+            if (t->master_08->id_10 != 0x252 || t->owner_0c != unit_08->owner_0c) {
+                Vat_5C(0xc);
+                return;
+            }
+            range = 1.5f;
+        }
+        mv = new T6288B8MoveObj(unit_08, target_10, range, M_544960());
+        goto queue;
+    }
+    case 12: {
+        timer_2c = 0;
+        T6288B8Attack* a = new T6288B8Attack(unit_08, target_10, M_544960(), type_30->f38, 0,
+            unit_08->master_08->f134, unit_08->master_08->f158,
+            unit_08->master_08->w144, unit_08->master_08->w14a);
+        if (!a) {
+            Vat_5C(0xd);
+            return;
+        }
+        a->f3d = 1;
+        actions_34->M_405F00(a);
+        a->SetByte_409E10(1);
+        return;
+    }
+    case 6: {
+        T6288B8Unit* t = target_10;
+        if (t && t->master_08->id_10 == 0x252 && t->state_48 <= 2) {
+            if (t->owner_0c != unit_08->owner_0c) {
+                Vat_5C(0xc);
+                return;
+            }
+            T6288B8Unit* o;
+            if (f48 != -1)
+                o = (T6288B8Unit*)((T6288B8Player*)unit_08->owner_0c)->world_8c->Find_5EA420(f48);
+            else
+                o = ((T6288B8Player*)t->owner_0c)->arr_78->Find_49A6F0(0x6d, 0x44, t->x_38, t->y_3c, 1, 2, 0);
+            if (!o) {
+                Vat_5C(0xc);
+                return;
+            }
+            f48 = o->id_04;
+            float d = target_10->Dist_52B460(o);
+            if (d <= 3.0f) {
+                Vat_5C(0xc);
+                return;
+            }
+            if (f44) {
+                Vat_5C(0xa);
+                return;
+            }
+            if (d >= 30.0f) {
+                Vat_5C(0xc);
+                return;
+            }
+            if (!target_10->Busy_D8() && target_10->Value_13C() == -1.0f)
+                target_10->Notify_A8(o, o->x_38, o->y_3c, o->z_40);
+            else
+                f44 = 1;
+            if (!f44) {
+                f44 = 1;
+                Collect_544AE0((T544AE0Unit*)target_10, (T544AE0Unit*)o);
+            }
+            Vat_5C(0xa);
+            return;
+        }
+        if (t && t->master_08->id_10 == 0x252) {
+            T6288B8Unit* u = unit_08;
+            float dx = u->x_38 - t->x_38;
+            float dy = u->y_3c - t->y_3c;
+            if (dx < 0.0f)
+                dx = -dx;
+            if (dy < 0.0f)
+                dy = -dy;
+            dx = dx - (t->master_08->size_34 + u->master_08->size_34);
+            dy = dy - (t->master_08->size_38 + u->master_08->size_38);
+            if (dx < 0.0f)
+                dx = 0.0f;
+            if (dy < 0.0f)
+                dy = 0.0f;
+            if (sqrt(dy * dy + dx * dx) > type_30->range_24 + 0.1f) {
+                Vat_5C(4);
+                return;
+            }
+        }
+        timer_2c = 0;
+        unit_08->Gfx_40(M_544960());
+        return;
+    }
+    case 10: {
+        T6288B8Unit* t = target_10;
+        w4c = 0;
+        f50 = t->x_38;
+        f54 = t->y_3c;
+        unit_08->Turn_2F0(t, 0, 0);
+        T6288B8Unit* u = unit_08;
+        short id = u->master_08->id_10;
+        if (id == 0x250)
+            u->Gfx_40(((T6288B8Player*)u->owner_0c)->world_8c->gfx_44->f35bc);
+        else if (id == 0x24e)
+            u->Gfx_40(((T6288B8Player*)u->owner_0c)->world_8c->gfx_44->f35b4);
+        timer_2c = -1.0f;
+        return;
+    }
+    case 7:
+        timer_2c = 0;
+        if (unit_08->task_4c != type_30->id_14)
+            unit_08->SetTask_88(type_30->id_14, 0);
+        unit_08->Gfx_40(type_30->gfx_3c);
+        if (type_30->snd_44)
+            type_30->snd_44->Play_51FF10(1, 0, 0, -1, -1);
+        return;
+    case 8: {
+        T6288B8Unit* u;
+        u = unit_08;
+        if (u->work_44 > 0.0f) {
+            if (!target2_14) {
+                if (u->master_08->work_id_108 != -1) {
+                    M_58(((T6288B8Player*)u->owner_0c)->arr_78->Find_49A6F0(
+                        u->master_08->work_id_108, u->master_08->work_id_10a, u->x_38, u->y_3c, 1, 2, u));
+                    if (!target2_14)
+                        M_58(((T6288B8Player*)unit_08->owner_0c)->arr_78->Find_49A6F0(
+                            unit_08->master_08->work_id_108, unit_08->master_08->work_id_10a,
+                            unit_08->x_38, unit_08->y_3c, 1, 2, 0));
+                } else
+                    M_58(0);
+            }
+            if (target2_14) {
+                mv = new T6288B8MoveObj(unit_08, target2_14, type_30->range_24, M_544960());
+            queue:
+                if (!mv) {
+                    Vat_5C(0xd);
+                    return;
+                }
+                mv->f3d = 1;
+                actions_34->M_405F00(mv);
+                mv->SetByte_409E10(1);
+                return;
+            }
+            unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x203, 0x265, 0, 0);
+            if (!((T6288B8Player*)unit_08->owner_0c)->M_48F970()) {
+                Vat_5C(2);
+                return;
+            }
+            Vat_5C(1);
+            return;
+        }
+        if (target_10 && !(target_10->work_44 > 0.0f))
+            M_54(0);
+        Vat_5C(3);
+        return;
+    }
+    case 1:
+    case 13:
+    case 14:
+        timer_2c = 0;
+        unit_08->Gfx_40(Value_547F20());
+        break;
+    }
+}
+#endif
+
 // 0x544960 — the type's +0x40 value while the unit works on this task with a
 // positive work rate, else its +0x34 value.
 MATCH_FUNC(0x544960)
