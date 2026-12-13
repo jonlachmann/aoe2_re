@@ -171,6 +171,7 @@ public:
     void M_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
     C_vt62D238* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)
     void Set_5B2CC0(int a, int b); // 0x5B2CC0 slot +0x10 override
+    char* Text_5B2F20(int kind, int id, int a3, char* buf, int len); // slot +0x28 override
     int Get_5B4240();            // 0x5B4240 slot +0x2C override
     int Get_5B4290();            // 0x5B4290 slot +0x30 override
     void M_5B4420(char* text, char* name, int a3, int a4);

@@ -3,7 +3,7 @@
 // Signatures are unknown; these are placeholders, not an ABI claim.
 #pragma once
 
-void sub_4701F0();  // size 2031, calls 20, lifted, module ui
+void sub_4701F0();  // size 2031, calls 20, wip, module ui
 void sub_470DA0();  // size 253, calls 2, matched, module ui
 void sub_470EA0();  // size 916, calls 13, wip, module ui
 void sub_4712D0();  // size 1976, calls 19, lifted, module ui
@@ -994,7 +994,7 @@ void sub_4F0D70();  // size 500, calls 13, matched, module ui
 void sub_4F0F70();  // size 146, calls 1, matched, module ui
 void sub_4F1010();  // size 613, calls 14, matched, module ui
 void sub_4F1280();  // size 266, calls 8, matched, module ui
-void sub_4F1440();  // size 844, calls 31, lifted, module ui
+void sub_4F1440();  // size 844, calls 31, wip, module ui
 void sub_4F1C80();  // size 707, calls 17, matched, module ui
 void sub_4F22F0();  // size 82, calls 2, matched, module ui
 void sub_4F2390();  // size 345, calls 6, matched, module ui

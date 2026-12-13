@@ -215,6 +215,9 @@ public:
     int M_437C40();               // session count
     char* M_437C60(int i);        // session name
     int M_437CA0(int i);          // session flag (string 0x2402 prefix)
+    int M_437CC0(int i);          // session checksum
+    char* M_437CE0(int i);        // session guid string
+    struct TCommGuid* M_437D00(int i); // session instance guid
     char pad_00[0x4b5a0];
 };
 
@@ -3177,6 +3180,194 @@ void C_vt6251E4::M_4F1390(int a1)
         M_4F1C80(a1);
     }
 }
+#endif
+
+// 0x4F1440 — join the session selected in the +0x8E8 list: show the status
+// text (0x4C5 for the matchmaking service), restore our player name and, for
+// a saved game (0x437CA0), find and load its header (0x439530/0x439C90) and
+// take its player name (error 0x2F57 when it is missing); join (0x42ECB0,
+// errors 0x2F52..0x2F56); for the matchmaking service remember the session
+// in the registry's ten RecentGameName/Addr slots (newest last), then pass
+// the session name to the comm object and wait for the launch (+0xC0C/+0xC10).
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+typedef void (__cdecl* Log4F1440a)(int h, int lvl, const char* fmt, int a, int b, int c);
+typedef void (__cdecl* Log4F1440b)(int h, int lvl, const char* fmt, char* a, int b);
+typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
+// Second name for 0x4A5D40 (batch 43 trick): keeps SP5 from cross-jumping the
+// two identical message-box exits.
+struct Alias_4F1440 {
+    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = C_vt6251E4::M_4A5D40
+    char* Name_437C60(int i);     // = T6251Join9F4::M_437C60
+};
+// WIP (full size, 2064 vs 2104 B; switch, logs, guards and the registry block
+// structure match). Left: (1) `this` in ebp / sel in ebx (orig ebx/ebp): ralog shows
+// the cached names[i] of the save loop (CSE temp, prio 96) coloured before `this`
+// (prio 80) and taking ebx; (2) frame slots in the registry block: orig sel @0x14,
+// guid/flags @0x18, addrs @0x28, names @0x50 (ours guid @0x14, sel @0x24, names @0x28,
+// addrs @0x50; declaration order changes nothing); (3) the M_4328E0(1) arm sits after
+// the error-log block in the orig (ours right after the (0) arm; labels/goto/negated
+// forms give the same layout); (4) the inline strcmp loads both bytes (`mov cl,[esi];
+// mov dl,[edi]`), ours compares with memory.
+#pragma intrinsic(strcpy, strcat, strlen, strcmp)
+WIP_FUNC(0x4F1440)
+int C_vt6251E4::M_4F1440()
+{
+    char name[500];
+    char buf[0x400];
+    R439840Hdr hdr;
+    int sel = ((C_pnl_lst*)field_8e8)->M_4BCE60();
+    int svc = CTL340(field_9e8)->M_4BD5A0();
+    if (svc == -1)
+        goto ret0;
+    {
+        T6251Guid cur = NET480->field_12dc;
+        if (cur == g_62e3b8)
+            APP480->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
+        else
+            APP480->M_5B44D0(0x4c4, "scr3", 0xc385, 0);
+    }
+    APP480->M_41F8A0();
+    buf[0] = 0;
+    if (!field_9f4) {
+        g_6645c4->M_5B4520();
+        GetString_4A2140(0x2f51, buf, 0x400);
+        M_4A5D40(buf, 0, 0x1c2, 0x64, 1);
+        return 1;
+    }
+    g_664520->M_42E2F0(APP480->M_41CE60());
+    if (field_c28 > 0) {
+    int h;
+    if (field_9f4->M_437CA0(sel)) {
+        strcpy(buf, field_9f4->M_437C60(sel));
+        buf[strlen(buf) - 4] = 0;
+        strcat(buf, ".hed");
+        int found = g_66450c->FindText_439530(field_9f4->M_437CE0(sel), field_9f4->M_437CC0(sel), name);
+        int ok = 0;
+        if (found) {
+            ok = g_66450c->Load_439C90(&hdr, name);
+            if (hdr.field_14 && ok) {
+                g_664520->M_432110(name);
+                g_664520->M_42E2F0(hdr.players_5c4[hdr.field_590].name_10);
+                g_6645c4->Set9BF_421710(1);
+                if (hdr.field_18 && hdr.field_58c == field_9f4->M_437CC0(sel))
+                    g_664520->M_4328E0(0);
+                else
+                    g_664520->M_4328E0(1);
+                goto join;
+            }
+        } else {
+            g_66450c->Default_439410(&hdr);
+        }
+        ((Log4F1440a)sub_4378C0)(g_664520->field_160c, 5,
+            "Failed to get matching header. match %d, hi.valid %d, retval %d", found, hdr.field_14, ok);
+        h = g_664520->field_160c;
+        ((Log4F1440b)sub_4378C0)(h, 5, "GuidStr %s, SessionChecksum %ld",
+            field_9f4->M_437CE0(sel), field_9f4->M_437CC0(sel));
+        g_6645c4->M_5B4520();
+        M_4A5CE0(0x2f57, 0, 0x1c2, 0x64, 1);
+        return 1;
+    }
+    g_6645c4->Set9BF_421710(0);
+join:
+    int r;
+    r = g_664520->M_42ECB0(field_9f4->M_437D00(sel));
+    if (r != 0) {
+    switch (r) {
+    case 1:
+        GetString_4A2140(0x2f52, buf, 0x400);
+        goto fail;
+    case 2:
+        GetString_4A2140(0x2f53, buf, 0x400);
+        goto fail;
+    case 3:
+        GetString_4A2140(0x2f54, buf, 0x400);
+        goto fail;
+    case 4:
+        GetString_4A2140(0x2f55, buf, 0x400);
+        goto fail;
+    case 5:
+        GetString_4A2140(0x2f56, buf, 0x400);
+        goto fail;
+    default:
+        GetString_4A2140(0x2f55, buf, 0x400);
+    fail:
+        g_6645c4->M_5B4520();
+        M_4A5D40(buf, 0, 0x1c2, 0x64, 1);
+        g_664520->M_4328E0(0);
+        return 1;
+    }
+    }
+    {
+        T6251Guid cur = NET480->field_12dc;
+        if (cur == g_62e3b8 && svc != -2) {
+            char flags[10];
+            char* names[10];
+            char* addrs[10];
+            int i;
+            for (i = 0; i < 10; i++) {
+                names[i] = new char[0xff];
+                addrs[i] = new char[0xff];
+            }
+            for (i = 9; i >= 0; i--) {
+                flags[i] = 0;
+                ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameName%d", i);
+                if (REG6251->M_4BE010(1, name)) {
+                    strcpy(names[i], REG6251->M_4BE010(1, name));
+                    ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameAddr%d", i);
+                    if (REG6251->M_4BE010(1, name)) {
+                        flags[i] = 1;
+                        strcpy(addrs[i], REG6251->M_4BE010(1, name));
+                    }
+                }
+            }
+            if (flags[9]) {
+                if (strcmp(addrs[9], text_c2c)) {
+                    for (i = 0; i < 9; i++) {
+                        if (flags[i + 1]) {
+                            flags[i] = 1;
+                            strcpy(names[i], names[i + 1]);
+                            strcpy(addrs[i], addrs[i + 1]);
+                        }
+                    }
+                }
+                strcpy(names[9], ((Alias_4F1440*)field_9f4)->Name_437C60(sel));
+            } else {
+                strcpy(names[9], field_9f4->M_437C60(sel));
+            }
+            strcpy(addrs[9], text_c2c);
+            flags[9] = 1;
+            for (i = 0; i < 10; i++) {
+                if (flags[i]) {
+                    ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameName%d", i);
+                    REG340->M_4BDFB0(1, name, names[i], strlen(names[i]) + 1);
+                    ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameAddr%d", i);
+                    REG340->M_4BDFB0(1, name, addrs[i], strlen(names[i]) + 1);   // sic: names[i]'s length
+                }
+            }
+            for (i = 0; i < 10; i++) {
+                delete names[i];
+                if (addrs[i])
+                    delete addrs[i];
+            }
+        }
+    }
+    if (!field_9f4) {
+        g_6645c4->M_5B4520();
+        GetString_4A2140(0x2f55, buf, 0x400);
+        ((Alias_4F1440*)this)->Box_4A5D40(buf, 0, 0x1c2, 0x64, 1);
+        return 1;
+    }
+    g_664520->M_42E1E0(field_9f4->M_437C60(sel), 0);
+    g_6645c4->Hook_421E60();
+    field_c0c = 1;
+    field_c10 = timeGetTime();
+    return 1;
+    }
+ret0:
+    return 0;
+}
+#pragma function(strcpy, strcat, strlen, strcmp)
 #endif
 
 // 0x4F1C80 — host the saved multiplayer game `a1`: show the "Join Screen"

@@ -2127,6 +2127,235 @@ int T629C5CList::Remove_578760(int v)
     return 1;
 }
 
+// 0x5787C0 — group task driver. Pass 1: idle (task 0/1) attack groups that
+// are full, gathered (0x571540) and flagged start their attack task (0x69 ->
+// 8, 0x6A -> 9, 0x68 -> 1); the others regroup (task 7). Pass 2: busy groups
+// that have no target yet pick one (0x69: up to 5 candidates from 0x55EB60
+// the leader can reach; 0x6A: nearest recorded enemy site it can path to);
+// task 6 groups re-check their target; tasks 8/9 drop a lost or captured
+// (0x581510) target and 9 re-aims at a closer site.
+// WIP: full size, all blocks and calls in place (norm diff ~240 of 600 lines,
+// mostly register/slot choice). Open: (1) pass 1 lays the 0x69/0x6A/0x68
+// state block before the regroup (task 7) call, the original after it (no
+// if/else/goto/inline-helper spelling changed it); (2) the original keeps
+// 9 in ebp for pass 1 and per-block zero registers in pass 2 (found = ebp,
+// xor ebx/ebp before the NthUnit(0) pushes) where ours registers 1 (ebx) and
+// -1 (ebp) for the whole pass; (3) after `g->sub_f8 = 6` the original
+// reloads sub_f8 for the 0x570BF0 call (ours pushes 6; a volatile read
+// reproduces it, so something in the original defeats store forwarding);
+// (4) frame 0x68 vs 0x70 (two dword slots missing).
+extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
+WIP_FUNC(0x5787C0)
+void C_vt629C5C::Groups_5787C0()
+{
+#ifndef MATCHED_NATIVE
+    T629C5CGroup* g;
+    for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        if (g->type_48 == 0x64 || g->type_48 == 0x65 || g->type_48 == 0x66 || g->type_48 == 0x67)
+            continue;
+        if (g->sub_f8 != 0 && g->sub_f8 != 1)
+            continue;
+        int ok = g->Check_571540(this, player_f4);
+        if (g->f_f4 > g->count_f0 || (!ok && g->count_f0 > 1) || !((g_629cf8 & g->flags_1a0.bits) > 0u)) {
+            if (!ok)
+                g->Task_570BF0(this, player_f4, 7, 0);
+        } else if (g->type_48 == 0x69)
+            g->sub_f8 = 8;
+        else if (g->type_48 == 0x6a)
+            g->sub_f8 = 9;
+        else if (g->type_48 == 0x68)
+            g->sub_f8 = 1;
+    }
+    for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        int type = g->type_48;
+        if (type == 0x64 || type == 0x65 || type == 0x66 || type == 0x67 || type == 0x6d)
+            continue;
+        if (g->sub_f8 == 0 || g->sub_f8 == 1)
+            continue;
+        if (g->f44 == 0) {
+            if (type == 0x69) {
+                C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
+                if (!o) {
+                    g->sub_f8 = 1;
+                    continue;
+                }
+                int best = -1;
+                int n = 0;
+                int far_ = -1;
+                int ids[5];
+                if (CountPending_581250() > 0) {
+                    for (int k = 0; k < 5; k++) {
+                        int a = 0;
+                        int b = 0;
+                        best = player_f4->sites_1658.Pick_55EB60(0, o, &a, &b, &far_, ids, n);
+                        C_vt61CE24* t = (C_vt61CE24*)player_f4->Get_410F20(best);
+                        if (best != -1 && t) {
+                            if (sub_4A7CC0(o, t, o->CopyE4_407CB0(), t->CopyE4_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0) == 1)
+                                break;
+                            ids[n++] = best;
+                            best = -1;
+                        }
+                    }
+                }
+                C_vt61CE24* t = (C_vt61CE24*)player_f4->Get_410F20(best);
+                if (best < 0 || !t) {
+                    g->sub_f8 = 6;
+                    g->Task_570BF0(this, player_f4, g->sub_f8, 0);
+                    g->f44 = 1;
+                    continue;
+                }
+                g->f_fc = best;
+                g->f100 = ((T577D20Obj*)t)->type_8->id_10;
+                SetGroupTile(g, t->field_38, t->field_3C, t->field_40);
+                g->f44 = 1;
+            } else if (type == 0x6a) {
+                C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
+                if (!o) {
+                    g->sub_f8 = 1;
+                    continue;
+                }
+                T629C5CSite* s = player_f4->sites_1658.Nearest_563200(g->NthUnit_570AA0(0));
+                if (!s) {
+                    g->sub_f8 = 6;
+                    g->Task_570BF0(this, player_f4, g->sub_f8, 0);
+                    g->f44 = 1;
+                    continue;
+                }
+                T57C830Pt p;
+                int hit;
+                p.x = s->x_8;
+                p.y = s->y_9;
+                p.z = s->z_a;
+                if (!((T57C830Path*)o)->Path_1C0(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
+                    g->sub_f8 = 1;
+                    continue;
+                }
+                g->f_fc = s->id_0;
+                g->f100 = (short)s->f4;
+                SetGroupTile(g, s->x_8, s->y_9, s->z_a);
+                g->f44 = 1;
+            }
+            g->Task_570BF0(this, player_f4, g->sub_f8, 0);
+            continue;
+        }
+        if (g->sub_f8 == 6) {
+            int found = 0;
+            if (type == 0x6a && player_f4->sites_1658.Nearest_563200(g->NthUnit_570AA0(0)))
+                found = 1;
+            if (g->type_48 == 0x69) {
+                C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
+                if (CountPending_581250() > 1) {
+                    int a = 0;
+                    int b = 0;
+                    int c = -1;
+                    if (player_f4->sites_1658.Pick_55EB60(0, o, &a, &b, &c, 0, 0) != -1)
+                        found = 1;
+                } else if (o && ((T629C5CUnit*)o)->Get_52BDA0()
+                           && ((T629C5CUnit*)o)->Get_52BDA0()->Id_412BD0() != 0x2c1) {
+                    g->sub_f8 = 6;
+                    g->Task_570BF0(this, player_f4, g->sub_f8, 0);
+                    g->f44 = 1;
+                }
+            }
+            if (found == 1) {
+                C_vt629C5C_Obj* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+                if (!o)
+                    continue;
+                g->f44 = 0;
+                g->sub_f8 = 1;
+                g->f_fc = -1;
+                g->f138 = 0;
+                g->f100 = -1;
+                g->f104 = -1.0f;
+                g->f108 = -1.0f;
+                g->f10c = -1.0f;
+                SetGroupTarget_5774F0(g, o->x_38, o->y_3c, o->z_40);
+                g->Task_570BF0(this, player_f4, g->sub_f8, 0);
+                continue;
+            }
+        }
+        if (g->sub_f8 == 8) {
+            if (!player_f4->Get_410F20(g->f_fc)) {
+                g->f44 = 0;
+                g->sub_f8 = 1;
+                g->f_fc = -1;
+                g->f100 = -1;
+                g->f104 = -1.0f;
+                g->f108 = -1.0f;
+                g->f10c = -1.0f;
+                g->f138 = 0;
+                continue;
+            }
+            T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
+            if (o && o->Get_52BDA0() && M_581510(o->field_04) == 1) {
+                g->f44 = 0;
+                g->sub_f8 = 1;
+                g->f_fc = -1;
+                g->f138 = 0;
+                g->f100 = -1;
+                g->f104 = -1.0f;
+                g->f108 = -1.0f;
+                g->f10c = -1.0f;
+                g = g->next_38;
+            }
+        }
+        if (g->sub_f8 == 9) {
+            if (!player_f4->Get_410F20(g->f_fc)) {
+                g->f44 = 0;
+                g->sub_f8 = 1;
+                g->f_fc = -1;
+                g->f138 = 0;
+                g->f100 = -1;
+                g->f104 = -1.0f;
+                g->f108 = -1.0f;
+                g->f10c = -1.0f;
+                continue;
+            }
+            T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
+            if (!o || !o->Get_52BDA0())
+                continue;
+            if (M_581510(o->field_04) == 1) {
+                g->f44 = 0;
+                g->sub_f8 = 1;
+                g->f_fc = -1;
+                g->f138 = 0;
+                g->f100 = -1;
+                g->f104 = -1.0f;
+                g->f108 = -1.0f;
+                g->f10c = -1.0f;
+                g = g->next_38;
+                continue;
+            }
+            if (!o->M_4089C0())
+                continue;
+            T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->field_04);
+            if (!s)
+                continue;
+            if (s->id_0 == g->f_fc)
+                continue;
+            T57C830Pt p;
+            int hit;
+            p.x = s->x_8;
+            p.y = s->y_9;
+            p.z = s->z_a;
+            if (!((T57C830Path*)o)->Path_1C0(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
+                g->sub_f8 = 1;
+                continue;
+            }
+            g->f_fc = s->id_0;
+            g->f100 = (short)s->f4;
+            SetGroupTile(g, s->x_8, s->y_9, s->z_a);
+            g->f44 = 1;
+            g->Task_570BF0(this, player_f4, g->sub_f8, 1);
+        }
+    }
+#endif
+}
+
 // Local views for 0x57B7B0.
 class T57B7B0Action { public: int Id_412BD0(); };
 class T57B7B0Obj {

@@ -312,6 +312,373 @@ void C_vt62C1E0::SetName_5B2EE0(char* s)
         name_18B4[0] = 0;
 }
 
+// 0x5B2F20 — slot +0x28 override: text for (kind, id) into buf. Kinds 1 and
+// 0x64..0x69 are the game's own string tables (kind 0x66 id 0x7F..0x86 format
+// a3 into a string); anything else goes to the basegame 0x41C970.
+extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+MATCH_FUNC(0x5B2F20)
+char* C_vt62C1E0::Text_5B2F20(int kind, int id, int a3, char* buf, int len)
+{
+    buf[0] = 0;
+    switch (kind) {
+    case 0x64:
+        switch (id) {
+        case 0x0: case 0xf: case 0x10: case 0x11:
+            return slot09_41C920(0x10cd, buf, len);
+        case 0x1:
+            return slot09_41C920(0x10ce, buf, len);
+        case 0x2:
+            return slot09_41C920(0x10cf, buf, len);
+        case 0x3:
+            return slot09_41C920(0x10d0, buf, len);
+        case 0x38:
+            return slot09_41C920(0x10dd, buf, len);
+        case 0x9:
+            return slot09_41C920(0x10db, buf, len);
+        case 0x4:
+            return slot09_41C920(0x10de, buf, len);
+        }
+        break;
+    case 0x65:
+        switch (id) {
+        case 0x1:
+            return slot09_41C920(0x1069, buf, len);
+        case 0x2:
+            return slot09_41C920(0x106a, buf, len);
+        case 0x3:
+            return slot09_41C920(0x106b, buf, len);
+        case 0x4:
+            return slot09_41C920(0x106c, buf, len);
+        }
+        break;
+    case 0x69:
+        if (id >= 1 && id <= 0x12)
+            slot09_41C920(id + 0x27f6, buf, len);
+        else
+            slot09_41C920(0x27f7, buf, len);
+        break;
+    case 0x66:
+        switch (id) {
+        case 0x1:
+            return slot09_41C920(0x1005, buf, len);
+        case 0x2:
+            return slot09_41C920(0x1006, buf, len);
+        case 0x3:
+            return slot09_41C920(0x1007, buf, len);
+        case 0x4:
+            return slot09_41C920(0x1008, buf, len);
+        case 0x5:
+            return slot09_41C920(0x1009, buf, len);
+        case 0x6:
+            return slot09_41C920(0x100a, buf, len);
+        case 0x7:
+            return slot09_41C920(0x100b, buf, len);
+        case 0x8:
+            return slot09_41C920(0x100c, buf, len);
+        case 0x9:
+            return slot09_41C920(0x100d, buf, len);
+        case 0xa:
+            return slot09_41C920(0x100e, buf, len);
+        case 0xb: case 0x89:
+            return slot09_41C920(0x100f, buf, len);
+        case 0xc:
+            return slot09_41C920(0x1010, buf, len);
+        case 0xd:
+            return slot09_41C920(0x1011, buf, len);
+        case 0xe:
+            return slot09_41C920(0x1012, buf, len);
+        case 0xf:
+            return slot09_41C920(0x1013, buf, len);
+        case 0x10:
+            return slot09_41C920(0x1014, buf, len);
+        case 0x11:
+            return slot09_41C920(0x1015, buf, len);
+        case 0x13:
+            return slot09_41C920(0x1017, buf, len);
+        case 0x14:
+            return slot09_41C920(0x1018, buf, len);
+        case 0x15:
+            return slot09_41C920(0x9cad, buf, len);
+        case 0x16:
+            return slot09_41C920(0x101a, buf, len);
+        case 0x17:
+            return slot09_41C920(0x101b, buf, len);
+        case 0x18:
+            return slot09_41C920(0x1024, buf, len);
+        case 0x1c:
+            return slot09_41C920(0x101c, buf, len);
+        case 0x1d:
+            return slot09_41C920(0x101d, buf, len);
+        case 0x1e:
+            return slot09_41C920(0x101e, buf, len);
+        case 0x1f:
+            return slot09_41C920(0x101f, buf, len);
+        case 0x96:
+            return slot09_41C920(0x1034, buf, len);
+        case 0x21:
+            return slot09_41C920(0x1025, buf, len);
+        case 0x22:
+            return slot09_41C920(0x1026, buf, len);
+        case 0x23:
+            return slot09_41C920(0x1027, buf, len);
+        case 0x24:
+            return slot09_41C920(0x1028, buf, len);
+        case 0x25:
+            return slot09_41C920(0x1029, buf, len);
+        case 0x26:
+            return slot09_41C920(0x102a, buf, len);
+        case 0x27:
+            return slot09_41C920(0x102b, buf, len);
+        case 0x28:
+            return slot09_41C920(0x9c72, buf, len);
+        case 0x29:
+            return slot09_41C920(0x9c73, buf, len);
+        case 0x2a:
+            return slot09_41C920(0x9c74, buf, len);
+        case 0x2b:
+            return slot09_41C920(0x9c75, buf, len);
+        case 0x32:
+            return slot09_41C920(0x102c, buf, len);
+        case 0x31:
+            return slot09_41C920(0x102d, buf, len);
+        case 0x30:
+            return slot09_41C920(0x1033, buf, len);
+        case 0x33:
+            return slot09_41C920(0x1030, buf, len);
+        case 0x34:
+            return slot09_41C920(0x1032, buf, len);
+        case 0x4f:
+            return slot09_41C920(0x102f, buf, len);
+        case 0x35:
+            return slot09_41C920(0x9c40, buf, len);
+        case 0x36:
+            return slot09_41C920(0x9c41, buf, len);
+        case 0x37:
+            return slot09_41C920(0x9c42, buf, len);
+        case 0x38:
+            return slot09_41C920(0x9c43, buf, len);
+        case 0x39:
+            return slot09_41C920(0x9c44, buf, len);
+        case 0x3a:
+            return slot09_41C920(0x9c45, buf, len);
+        case 0x3b:
+            return slot09_41C920(0x9c46, buf, len);
+        case 0x3c:
+            return slot09_41C920(0x9c47, buf, len);
+        case 0x47:
+            return slot09_41C920(0x9c48, buf, len);
+        case 0x48:
+            return slot09_41C920(0x9c49, buf, len);
+        case 0x49:
+            return slot09_41C920(0x9c4a, buf, len);
+        case 0x4a:
+            return slot09_41C920(0x9c4b, buf, len);
+        case 0x4b:
+            return slot09_41C920(0x9c4c, buf, len);
+        case 0x4c:
+            return slot09_41C920(0x9c4d, buf, len);
+        case 0x4d: case 0x4e:
+            return slot09_41C920(0x9c4e, buf, len);
+        case 0xab:
+            return slot09_41C920(0x9c4f, buf, len);
+        case 0x50:
+            return slot09_41C920(0x9c50, buf, len);
+        case 0x51:
+            return slot09_41C920(0x9c51, buf, len);
+        case 0x52:
+            return slot09_41C920(0x9c52, buf, len);
+        case 0x53:
+            return slot09_41C920(0x9c53, buf, len);
+        case 0x54:
+            return slot09_41C920(0x9c54, buf, len);
+        case 0x55:
+            return slot09_41C920(0x9c55, buf, len);
+        case 0x56:
+            return slot09_41C920(0x9c56, buf, len);
+        case 0x57:
+            return slot09_41C920(0x9c57, buf, len);
+        case 0x58:
+            return slot09_41C920(0x9c58, buf, len);
+        case 0x6e:
+            return slot09_41C920(0x9c77, buf, len);
+        case 0x6f:
+            return slot09_41C920(0x9c78, buf, len);
+        case 0x70:
+            return slot09_41C920(0x9c79, buf, len);
+        case 0x72:
+            return slot09_41C920(0x9c7c, buf, len);
+        case 0x73:
+            return slot09_41C920(0x9c7d, buf, len);
+        case 0x74:
+            return slot09_41C920(0x9c7e, buf, len);
+        case 0x75:
+            return slot09_41C920(0x9c7f, buf, len);
+        case 0x77:
+            return slot09_41C920(0x9c81, buf, len);
+        case 0x79:
+            return slot09_41C920(0x9c82, buf, len);
+        case 0x7a:
+            return slot09_41C920(0x9c83, buf, len);
+        case 0x7b:
+            return slot09_41C920(0x9c84, buf, len);
+        case 0x7c:
+            return slot09_41C920(0x9c85, buf, len);
+        case 0x7d:
+            return slot09_41C920(0x9c86, buf, len);
+        case 0x7e:
+            return slot09_41C920(0x9c87, buf, len);
+        case 0x7f:
+            sub_5FCE14(buf, slot08_41C900(0x9c88), a3);
+            break;
+        case 0x80:
+            sub_5FCE14(buf, slot08_41C900(0x9c89), a3);
+            break;
+        case 0x81:
+            sub_5FCE14(buf, slot08_41C900(0x9c8a), a3);
+            break;
+        case 0x82:
+            sub_5FCE14(buf, slot08_41C900(0x9c8b), a3);
+            break;
+        case 0x83:
+            sub_5FCE14(buf, slot08_41C900(0x9c8c), a3);
+            break;
+        case 0x84:
+            sub_5FCE14(buf, slot08_41C900(0x9c8d), a3);
+            break;
+        case 0x85:
+            sub_5FCE14(buf, slot08_41C900(0x9c8e), a3);
+            break;
+        case 0x86:
+            sub_5FCE14(buf, slot08_41C900(0x9c8f), a3);
+            break;
+        case 0x87:
+            return slot09_41C920(0x9c90, buf, len);
+        case 0x88:
+            return slot09_41C920(0x9c91, buf, len);
+        case 0x98:
+            return slot09_41C920(0x1035, buf, len);
+        case 0x99:
+            return slot09_41C920(0x1036, buf, len);
+        case 0x95:
+            return slot09_41C920(0x9ca5, buf, len);
+        case 0x9b:
+            return slot09_41C920(0x9ca6, buf, len);
+        case 0x9c:
+            return slot09_41C920(0x9ca7, buf, len);
+        case 0x9d:
+            return slot09_41C920(0x9ca8, buf, len);
+        case 0x9e:
+            return slot09_41C920(0x9ca9, buf, len);
+        case 0x9f:
+            return slot09_41C920(0x9caa, buf, len);
+        case 0xa0:
+            return slot09_41C920(0x9cab, buf, len);
+        case 0xa1:
+            return slot09_41C920(0x9cac, buf, len);
+        case 0xa2:
+            return slot09_41C920(0x9cae, buf, len);
+        case 0xa3:
+            return slot09_41C920(0x9caf, buf, len);
+        case 0xa4:
+            return slot09_41C920(0x9cb0, buf, len);
+        case 0xa6:
+            return slot09_41C920(0x1020, buf, len);
+        case 0xa7:
+            return slot09_41C920(0x1022, buf, len);
+        case 0x2f: case 0xa8:
+            return slot09_41C920(0x1031, buf, len);
+        case 0xa9:
+            return slot09_41C920(0x1021, buf, len);
+        case 0x12: case 0xaa:
+            return slot09_41C920(0x1016, buf, len);
+        }
+        break;
+    case 1:
+        switch (id) {
+        case 0x64: case 0x65: case 0x66:
+            return slot09_41C920(0x961, buf, len);
+        case 0x67:
+            return slot09_41C920(0x962, buf, len);
+        case 0x68:
+            return slot09_41C920(0x963, buf, len);
+        case 0x69:
+            return slot09_41C920(0x964, buf, len);
+        case 0x6a:
+            return slot09_41C920(0x965, buf, len);
+        default:
+            return M_41C970(kind, id, a3, buf, len);
+        }
+    case 0x67:
+        switch (id) {
+        case 1:
+            switch (a3) {
+            case 0x4:
+                return slot09_41C920(0xbbd, buf, len);
+            case 0x0:
+                return slot09_41C920(0xbb9, buf, len);
+            case 0x1:
+                return slot09_41C920(0xbba, buf, len);
+            case 0x2:
+                return slot09_41C920(0xbbb, buf, len);
+            case 0x3:
+                return slot09_41C920(0xbbc, buf, len);
+            case 0x38:
+                return slot09_41C920(0xc0b, buf, len);
+            case 0x20:
+                return slot09_41C920(0xbe6, buf, len);
+            }
+            break;
+        case 0x65:
+            return slot09_41C920(0xbbe, buf, len);
+        case 0x66:
+            return slot09_41C920(0xbbf, buf, len);
+        case 0x67:
+            return slot09_41C920(0xbc0, buf, len);
+        case 0x68:
+            return slot09_41C920(0xbc1, buf, len);
+        case 0x6a:
+            return slot09_41C920(0xbca, buf, len);
+        case 0x69:
+            return slot09_41C920(0xbc3, buf, len);
+        case 0x6e:
+            return slot09_41C920(0xc16, buf, len);
+        case 0x3e8:
+            return slot09_41C920(0xbc2, buf, len);
+        }
+        break;
+    case 0x68:
+        switch (id) {
+        case 0x2:
+            return slot09_41C920(0x10d1, buf, len);
+        case 0x3:
+            return slot09_41C920(0x10d2, buf, len);
+        case 0x4:
+            return slot09_41C920(0x10d3, buf, len);
+        case 0x1:
+            return slot09_41C920(0x10d4, buf, len);
+        case 0x5:
+            return slot09_41C920(0x10d5, buf, len);
+        case 0x6:
+            return slot09_41C920(0x10d6, buf, len);
+        case 0x7:
+            return slot09_41C920(0x10d7, buf, len);
+        case 0x8:
+            return slot09_41C920(0x10d8, buf, len);
+        case 0x9:
+            return slot09_41C920(0x10d9, buf, len);
+        case 0xa:
+            return slot09_41C920(0x10da, buf, len);
+        case 0xb:
+            return slot09_41C920(0x10dc, buf, len);
+        }
+        break;
+    default:
+        return M_41C970(kind, id, a3, buf, len);
+    }
+    buf[len - 1] = 0;
+    return buf;
+}
+
 // 0x5B4240 / 0x5B4290 — slots +0x2C / +0x30: in game modes 4/5/6 the +0x149C
 // screen object's +0x1064 / +0x1068, in mode 7 the scenario editor's
 // +0x908 / +0x90C; else 0.

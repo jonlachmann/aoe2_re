@@ -2552,6 +2552,134 @@ found:
     return result;
 }
 
+// 0x458120 — TribeTechHelpScreen::draw_lines: the tree's connector lines in
+// colour color_1d64[11]: per row cell linked to another cell of its row, a
+// vertical stub; per run of columns with the same id_4, a stub down from the
+// anchor column a, a bar across the run's rows and a stub down to each row;
+// per marked column, the links to its prerequisite columns.
+// WIP: full size (2096 vs 2110 B, ~240 normalized diff lines): structure and
+// block order match; the rest is register/slot choice. The original keeps the
+// post-increment y in ebp and spills the range-loop down-counter ([esp+0x38]);
+// ours enregisters the counter (edi) and spills y; stack slots are shifted by one
+// ([esp+0x28..0x34] vs ours [0x24..0x30]) in the row loop.
+WIP_FUNC(0x458120)
+void C_TribeTechHelpScreen::DrawLines_458120()
+{
+    int a = 0;
+    int b = 0;
+    if (!field_20->Lock_45FD90("TribeTechHelpScreen::draw_lines", 1))
+        return;
+    int i;
+    for (i = 0; i < rowCount_800; i++) {
+        for (int r = 0; r < 5; r++) {
+            for (int k = 0; k < 5; k++) {
+                if (rows_804[i].cell[r][k].f24c == 1 && rows_804[i].cell[r][k].f258 >= 0) {
+                    TTechRow* row = &rows_804[i];
+                    int x = row->cell[rows_804[i].cell[r][k].f254][rows_804[i].cell[r][k].f250].f280 + fe54 / 2 + fee4 + fdc0;
+                    field_20->FillRect_461490(x,
+                        rows_804[i].cell[rows_804[i].cell[r][k].f254][rows_804[i].cell[r][k].f250].f284 + fe50 + fdc4 + fee8 + 1,
+                        x + 1, row->cell[r][k].f284 + fdc4 + fee8 - 1,
+                        (unsigned char)color_1d64[11]);
+                }
+            }
+        }
+    }
+    int start = 0;
+    int end = 0;
+    int curId = cols_7fc[0].id_4;
+    int y;
+    for (i = 0; i < colCount_7f8; i++) {
+        end = i;
+        if (cols_7fc[i].f2a0 == 1) {
+            if (curId != cols_7fc[i].id_4) {
+                a = b;
+                b = i;
+            } else {
+                a = i;
+                b = i;
+            }
+        }
+        if (curId != cols_7fc[i].id_4) {
+            if (cols_7fc[a].f210 == 5) {
+                if (i > start)
+                    end = i - 1;
+                int x = cols_7fc[a].f290 + fe54 / 2 + fee4 + fdc0;
+                y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
+                field_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
+                y += 4;
+                field_20->FillRect_461490(
+                    rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2,
+                    y,
+                    rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fee4 + fe54 / 2 + 1,
+                    y + 1, (unsigned char)color_1d64[11]);
+                y++;
+                for (int j = start; j <= end; j++) {
+                    int x2 = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f280 + fee4 + fdc0 + 0x20;
+                    field_20->FillRect_461490(x2, y, x2 + 1,
+                        rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1,
+                        (unsigned char)color_1d64[11]);
+                }
+            }
+            if (a != b)
+                a = b;
+            start = i;
+            curId = cols_7fc[i].id_4;
+            end = i;
+        }
+    }
+    if (cols_7fc[a].f210 == 5) {
+        int x = cols_7fc[a].f290 + fe54 / 2 + fee4 + fdc0;
+        y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
+        field_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
+        y += 4;
+        field_20->FillRect_461490(
+            rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2,
+            y,
+            rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fee4 + fe54 / 2 + 1,
+            y + 1, (unsigned char)color_1d64[11]);
+        y++;
+        for (int j = start; j <= end; j++) {
+            int x2 = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f280 + fee4 + fdc0 + 0x20;
+            field_20->FillRect_461490(x2, y, x2 + 1,
+                rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1,
+                (unsigned char)color_1d64[11]);
+        }
+    }
+    for (i = 0; i < colCount_7f8; i++) {
+        if (cols_7fc[i].f214 == 1 && cols_7fc[i].f2a4 == 1) {
+            int id = cols_7fc[i].id_4;
+            if (id != 0x48 && id != 0x256 && id != 0x1e7 && id != 0xeb) {
+                for (int k = 0; k < 5; k++) {
+                    int p = cols_7fc[i].f2a8[k];
+                    if (p < 0)
+                        break;
+                    int found = -1;
+                    for (int j = 0; j < colCount_7f8; j++) {
+                        if (cols_7fc[j].id_4 == p && cols_7fc[j].f2a0 == 1) {
+                            found = j;
+                            break;
+                        }
+                    }
+                    if (found >= 0) {
+                        int x = cols_7fc[i].f290 + fe54 / 2 + fee4 + fdc0;
+                        y = cols_7fc[i].f294 + fe50 + fee8 + fdc4;
+                        field_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
+                        y += 4;
+                        field_20->FillRect_461490(cols_7fc[i].f290 + fdc0 + fee4 + fe54 / 2, y,
+                            cols_7fc[found].f290 + fdc0 + fee4 + fe54 / 2 + 1, y + 1,
+                            (unsigned char)color_1d64[11]);
+                        y++;
+                        int x3 = cols_7fc[found].f290 + fe54 / 2 + fee4 + fdc0;
+                        field_20->FillRect_461490(x3, y, x3 + 1,
+                            cols_7fc[found].f294 + fee8 + fdc4 - 1, (unsigned char)color_1d64[11]);
+                    }
+                }
+            }
+        }
+    }
+    field_20->Unlock_45FE10("TribeTechHelpScreen::draw_lines");
+}
+
 // 0x45B540 — slot +0x64 (WM_USER): message 0x17D2 closes the screen back to
 // the +0x808 panel; the message goes to that panel first, else to the
 // screen base handler.

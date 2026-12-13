@@ -14,7 +14,7 @@ public:
     virtual void slot_002();  // slot +0x008: sub_4AAE60 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_003();  // slot +0x00C: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_004();  // slot +0x010: sub_5A02F0 [lifted]
-    virtual void slot_005();  // slot +0x014: sub_5A0640 [lifted]
+    virtual void slot_005();  // slot +0x014: sub_5A0640 [wip] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_006();  // slot +0x018: sub_4AAEA0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_007();  // slot +0x01C: sub_4AAEE0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_008();  // slot +0x020: sub_4AAF30 [matched] — Source/ui/C_vt622368.cpp

@@ -112,7 +112,8 @@ struct TTechRow {
     int f10;                      // +0x10
     int f14;                      // +0x14
     int f18;                      // +0x18
-    char pad_1c[0x24 - 0x1c];
+    int f1c;                      // +0x1C anchor cell row
+    int f20;                      // +0x20 anchor cell column
     TTechCell cell[5][5];         // +0x24
     int f4034;                    // +0x4034 (node-B +0x52C)
     char pad_4038[0x4050 - 0x4038];
@@ -423,4 +424,5 @@ public:
     int M_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595420* a10);
     C_TribeTechHelpScreen* D_451180(int flags);   // 0x451180 scalar deleting dtor (slot 0)
+    void DrawLines_458120();      // 0x458120 TribeTechHelpScreen::draw_lines
 };

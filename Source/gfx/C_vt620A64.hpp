@@ -70,7 +70,7 @@ public:
     virtual void Set_98(int a, int b);  // +0x98
     virtual void slot_39();
     virtual void slot_40();
-    virtual void slot_41();
+    virtual void Load_46ECF0(int fd);   // +0xA4 0x46ECF0
     virtual int Update_46B270();      // +0xA8 0x46B270 per-tick group update
 
     float pos_04[3];              // +0x04 group position (Ref_46A900)
@@ -101,7 +101,7 @@ public:
     int cap_D4;                   // +0xD4 capacity of the three arrays below
     int* ids_D8;                  // +0xD8 unit ids
     TUGRec* recs_DC;              // +0xDC per-unit 0x30-byte records
-    char pad_E0[0xE4 - 0xE0];
+    int field_E0;                 // +0xE0 (0x46ECF0: bumps g_669554)
     int* ids_E4;                  // +0xE4 copied id list (0x46B1B0)
     int count_E4;                 // +0xE8 its length
     C_cluster_465B10* form_EC;    // +0xEC formation layout
@@ -111,9 +111,14 @@ public:
     unsigned int flags_FC;        // +0xFC state bits (0x620960.. masks)
     Three46 goal_100;             // +0x100 goal point (0x46D390)
     int field_10C;                // +0x10C (waypoint y, 0x46E1B0)
-    char pad_110[0x11C - 0x110];
+    int field_110;                // +0x110
+    int field_114;                // +0x114
+    int field_118;                // +0x118
     float field_11C;              // +0x11C default attack range (0x46E2D0)
-    char pad_120[0x130 - 0x120];
+    int field_120;                // +0x120
+    int field_124;                // +0x124
+    int field_128;                // +0x128
+    int field_12C;                // +0x12C
     C_cluster_469570 path_130;    // +0x130 formation path (0x44 bytes)
     S46A260 ranks_174;            // +0x174 per-rank groups (0x1BC bytes, ends at +0x330)
     Three46* arr_330;             // +0x330 12-byte entries
@@ -126,7 +131,7 @@ public:
     float pos_354[3];             // +0x354 target point
     float range_360;              // +0x360 order range
     float field_364;              // +0x364 target footprint radius (0x46E6D0)
-    char pad_368[0x36C - 0x368];
+    int field_368;                // +0x368
     unsigned int field_36C;       // +0x36C (sound/idle timer, rand()%750)
     TUGNode list_370;             // +0x370 list sentinel (next at +0x1C)
     int count_394;                // +0x394
@@ -231,6 +236,7 @@ public:
     struct TUG4887C0* M_4887C0();
     int M_46E890();
     int M_46F770(int id);
+    void Load_46F530(int fd);
     void Attack_46FA60(int a1, int busy, int targetId, int a4, int a5);
     void M_46FB80();
     void SortNear_46FCC0(int* ids, int n);

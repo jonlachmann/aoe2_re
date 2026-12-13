@@ -15,6 +15,7 @@ public:
     int New_40ED90(int kind);
     void Free_40EE00(int ctx);
     int Parse_40EEA0(int ctx, char* name, char* (__cdecl* fn)(char* out, char* name), void* a4);
+    void Run_40E530(int ctx, short* state);   // evaluate the rules (0x56E5E0)
 };
 struct World629B74 {
     char pad_00[0x1f8];
@@ -23,11 +24,18 @@ struct World629B74 {
 struct Player629B74 {
     char pad_00[0x8c];
     World629B74* world_8c;        // +0x8C
-    char pad_90[0x1068 - 0x90];
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C player number (0x56E5E0)
+    char pad_a0[2];
+    unsigned char state_a2;       // +0xA2 nonzero once out of the game (0x56E5E0)
+    char pad_a3[0x1068 - 0xa3];
     GPTR(char) ai_1068;           // +0x1068 AI player (tactical module at +0x40E4)
 };
+struct ScorePlayer5C30C0;
 struct Ai629B74 {
-    char pad_00[0x5278];
+    char pad_00[0xf0];
+    ScorePlayer5C30C0* player_f0; // +0x0F0 (+0x84 victory conditions, 0x56E5E0)
+    char pad_f4[0x5278 - 0xf4];
     Player629B74* player_5278;    // +0x5278
 };
 
@@ -59,13 +67,17 @@ public:
     short f736;                   // +0x736
     int f738;                     // +0x738
     int failed_73c;               // +0x73C script load failed
-    char f740[4];                 // +0x740 parse state
+    char f740[0x104];             // +0x740 parse error: file name
+    int line_844;                 // +0x844 parse error line (-1 none)
+    char text_848[0x80];          // +0x848 parse error detail
+    int err_8c8;                  // +0x8C8 parse error code (0..26)
 
     void SetAi_56EEF0(Ai629B74* ai, int noScript);
     static char* __cdecl Resolve_56F2E0(char* out, char* name);
     int SetNames_56F350(char* name, int setFile, char* file);
     int Load_56F3B0();
     void Refresh_56F470(int arg);
+    int Update_56E5E0(int a1);         // vtable +0x30
     C_vt629B74* D_56E010(int flags);   // 0x56E010 scalar deleting dtor (slot 0)
     char* Get_56F2D0();
 };

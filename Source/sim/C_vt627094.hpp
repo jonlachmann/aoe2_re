@@ -118,7 +118,8 @@ public:
     unsigned char field_b2;       // +0xb2
     unsigned char field_b3;       // +0xb3
     unsigned char field_b4;       // +0xb4
-    char pad_b5[0xb8 - 0xb5];
+    unsigned char field_b5;       // +0xb5 player-colour override (0x527B60)
+    char pad_b6[0xb8 - 0xb6];
     float field_b8;               // +0xb8 footprint half-width
     float field_bc;               // +0xbc footprint half-depth
     float field_c0;               // +0xc0 height (0x528BB0)
@@ -152,6 +153,12 @@ public:
     char pad_04[0x0c - 4];
 };
 struct T627094Hit { char pad_00[4]; int field_04; };
+struct T627094Shape {             // obstruction shape record (0x49EAE0 switches on +0x04)
+    char pad_00[4];
+    unsigned char field_04;       // +0x04 shape kind
+    char pad_05[0x28 - 5];
+    float field_28;               // +0x28 radius
+};
 struct T627094Color { char pad_00[0x10]; int field_10; };
 
 class T627094Vis {
@@ -284,7 +291,7 @@ public:
     short field_4c;               // +0x4c
     unsigned char field_4e;       // +0x4e
     unsigned char field_4F;       // +0x4F
-    int field_50;                 // +0x50
+    struct T627094Shape* field_50; // +0x50 obstruction outline shape (0x527B60, 0x49EAE0)
     int field_54;                 // +0x54
     int field_58;                 // +0x58
     void* field_5c;               // +0x5c owned buffer (operator delete)
@@ -324,6 +331,7 @@ public:
     void M_5275B0();
     void Draw_5276E0(int area, short x, short y, int d);
     void M_527AE0(int area, short x, short y);
+    void DrawSel_527B60(int area, short x, short y); // selection box, hp bar, id digits
     void DrawFrameBack_5283B0(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_back
     void DrawFrame3D_528BB0(class TField20Obj* area, short x, short y); // 3D footprint box outline
     char Update_529640();

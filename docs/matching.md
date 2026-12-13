@@ -634,3 +634,25 @@ with notes in the source.
 - A float passed in an int-declared parameter needs a float-typed callee alias, else VC6 converts it.
 - A variadic debug hook called as `push this` cdecl is a variadic member function (implicitly `__cdecl`).
 - permute.py's line-diff score rewards alignment shifts on large bodies; check candidates by byte misses.
+
+## Lessons from batch 47 (big bodies)
+
+4 matched (46ECF0, 46FC10, 592110, 5B2F20); 9 full-size WIPs, the closest: 56E5E0 (2 B, `lea` vs
+`add ecx,0x20` in an inlined Grow), 447E00 (one preheader instruction scheduled differently), 4701F0
+(one x87 square: `fld st(0); fmulp` vs `fmul [mem]`, same open pattern as 46B270/5EAF70).
+- Catalog sizes keep lying on big bodies: 4480F0 was the middle of the 0x447E00 EH ctor (2880 B), 5B2F20
+  was 3734 B not 2106, 4701F0 2825 B not 2173. Check before writing.
+- Switches generated from the jump-table decode in body-address order matched first compile (5B2F20).
+- An inline `Zero()` on a member called from the ctor keeps duplicate ctor stores in the original order.
+- EH ctor member zeroing: arrays with the dtor's exact sizes, each cleared by a `for` loop, reproduce the
+  `lea`/`[eax+4]` pattern and alternating zero registers. A field stored before the vptr is a mem-init.
+- `fdiv dword [const]` in the original means an extern const divisor; a literal becomes `fmul [1/x]`.
+  Comparing with the rdata global instead of a literal can change scheduling too.
+- Reusing one count local (`n = count; ...; n = count;`) fixed a scratch-register rotation.
+- `Vector3 v; v = a * s;` gives the original's temp + copy; `Vector3 v = a * s;` builds in place.
+- `case 3:` plus an identical separate `default:` gives the dead `dec eax; jmp`; `case 0` plus one gives
+  the leading `sub eax,0`.
+- Writing `world_8c->` member expressions repeatedly can reproduce a `mov edi,ecx` copy a named local loses
+  to coalescing. Definition order of spilled sprintf-argument locals matters (brute-force the orders).
+- C2 tools, second trial: ralog pins the gap (a CSE temp coloured before `this`; a missing round-robin pick
+  located) but its lack of variable names makes it hard to act on. sched.sh skips ctors (`??0` filter).

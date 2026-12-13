@@ -30,7 +30,8 @@ class C_cluster_5C30C0;
 struct ScoreMaster5C30C0 {
     char pad_00[8];
     char* name_8;                 // +0x08 type name (0x5D15A0)
-    char pad_0c[0x12 - 0x0c];
+    char pad_0c[0x10 - 0x0c];
+    short f10;                    // +0x10 (0x56E5E0)
     short id;                     // +0x12 unit type id
     char pad_14[0x34 - 0x14];
     float radius_x;               // +0x34

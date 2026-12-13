@@ -21,6 +21,7 @@ public:
     Vector3 operator+(const Vector3& o) const;   // 0x5CFC00
     Vector3 operator-(const Vector3& o) const;   // 0x5CFC50
     Vector3 operator-() const;                    // 0x5CFCA0
+    Vector3 operator*(float s) const;             // 0x5CFB10
     Vector3 operator/(float s) const;             // 0x5CFBB0
     Vector3 Cross(const Vector3& o) const;        // 0x5CFCF0
     float Angle(const Vector3& o) const;          // 0x5CFF30 acos of the dot product
@@ -138,7 +139,10 @@ public:
     void Flush_416ED0();
     void SetStance_4174A0(unsigned char v);   // 0x4174A0 (+0x169 stance)
 
-    char pad_00[0x190];
+    char pad_00[0x16c];
+    float goal_x_16c;             // +0x16C formation slot point x (0x4701F0)
+    float goal_z_170;             // +0x170 formation slot point z (0x4701F0)
+    char pad_174[0x190 - 0x174];
     unsigned char byte_190;       // +0x190 group stance vote (0x46B080)
 };
 

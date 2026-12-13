@@ -48,6 +48,151 @@ C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
 {
 }
 
+// 0x56E5E0 — vtable +0x30 update: every tick refresh the victory-condition
+// targets (first node of the player's condition list) and re-split the
+// strategic numbers when the condition kind changed; retry one accepted
+// number (0x4364F0) and re-apply the marked ones; select this AI for the
+// rule globals; then run the .per rules (timed into +0x738), or, after a
+// failed parse, show the "AI Script Error" box once.
+// WIP: full size; one register choice differs. In the inlined Grow of
+// rest_358.AddInline the original computes cap+32 in place (add ecx,0x20;
+// cmp ecx,eax; mov ebx,ecx), ours coalesces it (lea ebx,[ecx+0x20]): 2 bytes
+// short from +0x27C on, the rest is identical. Tried: 4 Grow spellings in a
+// local copy, AddInline expanded by hand + permute.py (6x40, no gain).
+#include "engine-late/C_cluster_5C30C0.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt622060.hpp"
+class EJ_Player552;
+void SetPlayer_55A060(EJ_Player552* p);
+void __cdecl sub_54FCF0(char* ai);
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+typedef int (__cdecl *Sprintf10_629B74)(char*, char*, char*, char*, int, char*, char*, char*, int, char*);
+typedef int (__cdecl *Sprintf8_629B74)(char*, char*, char*, char*, int, char*, char*, char*);
+// List55FA40::Ref with the original's [index + data] address order (the
+// second sns_338 read in the 0x56CBD0 loop).
+static inline int& Ref_56E5E0(List55FA40& l, int i)
+{
+    if (i > l.cap - 1)
+        l.Grow(i + 1);
+    return *(i + l.data);
+}
+WIP_FUNC(0x56E5E0)
+int C_vt629B74::Update_56E5E0(int a1)
+{
+    char file[16];
+    char player[16];
+    char line[16];
+    char err[256];
+    char title[32];
+    char msg[256];
+    if (++this->f334 >= 0) {
+        this->f334 = 0;
+        int kind = 0xb;
+        ScoreNode5C30C0* n = this->ai_f0->player_f0->score->Node_5D17B0(0);
+        if (n) {
+            kind = n->type;
+            if (n->obj_28) {
+                this->f2fc[0] = n->obj_28->id_4;
+                this->f2fc[1] = n->obj_28->master->f10;
+            }
+            if (n->obj_24) {
+                this->f2fc[2] = n->obj_24->id_4;
+                this->f2fc[3] = n->obj_24->master->f10;
+            }
+            this->f30c[0] = n->x0;
+            this->f30c[1] = n->y0;
+            this->f30c[2] = 1.0f;
+            this->f31c[0] = n->x1;
+            this->f31c[1] = n->y1;
+            this->f31c[2] = 1.0f;
+            this->f32c = n->amount_1c;
+            this->f330 = n->amount_20;
+        }
+        if (kind != this->f0f4)
+            Refresh_56F470(kind);
+    }
+    int pick = -1;
+    int best = 101;
+    for (int i = 0; i < this->set_348.count; i++) {
+        int score = 0;
+        if (score < best) {
+            pick = this->set_348.Ref(i);
+            best = score;
+        }
+    }
+    if (pick != -1 && this->sn_368.M_4364F0(this->ai_f0->player_5278, pick) == 1) {
+        this->set_348.Remove(pick);
+        this->rest_358.AddInline(pick);
+    }
+    for (int k = 0; k < this->sns_338.count; k++) {
+        if (this->sn_368.Check_56CB60(this->ai_f0->player_5278, this->sns_338.Ref(k)) == -1)
+            this->sn_368.Apply_56CBD0(this->ai_f0->player_5278, this->f0f4, Ref_56E5E0(this->sns_338, k));
+    }
+    SetPlayer_55A060((EJ_Player552*)this->ai_f0->player_5278);
+    sub_54FCF0((char*)this->ai_f0->player_5278);
+    if (this->rules_72c) {
+        if (this->failed_73c) {
+            this->failed_73c = 0;
+            C_vt622060* panel = (C_vt622060*)g_66EA48.Get_49F620();
+            if (!panel)
+                return 1;
+            switch (this->err_8c8) {
+            case 0: strcpy(err, "ERR2012: Constant Already Defined"); break;
+            case 1: strcpy(err, "ERR5001: File open failed"); break;
+            case 2: strcpy(err, "ERR5002: File read failed"); break;
+            case 3: strcpy(err, "ERR2005: Invalid identifier"); break;
+            case 4: strcpy(err, "ERR2003: Invalid keyword"); break;
+            case 5: strcpy(err, "ERR3001: Invalid preprocessor directive"); break;
+            case 6: strcpy(err, "ERR6001: List full"); break;
+            case 7: strcpy(err, "ERR2008: Missing arrow"); break;
+            case 8: strcpy(err, "ERR2011: Missing closing parenthesis"); break;
+            case 9: strcpy(err, "ERR2010: Missing closing quote"); break;
+            case 10: strcpy(err, "ERR3006: Missing #end-if"); break;
+            case 11: strcpy(err, "ERR2006: Missing file name"); break;
+            case 12: strcpy(err, "ERR2004: Missing identifier"); break;
+            case 13: strcpy(err, "ERR2002: Missing keyword"); break;
+            case 14: strcpy(err, "ERR2007: Missing left-hand side (LHS) of the rule"); break;
+            case 15: strcpy(err, "ERR2001: Missing opening parenthesis"); break;
+            case 16: strcpy(err, "ERR3002: Missing preprocessor symbol"); break;
+            case 17: strcpy(err, "ERR2009: Missing right-hand side (RHS) of the rule"); break;
+            case 18: strcpy(err, "ERR8001: No rules"); break;
+            case 19: strcpy(err, "ERR3003: Preprocessor nesting too deep"); break;
+            case 20: strcpy(err, "ERR6002: Rule too long"); break;
+            case 21: strcpy(err, "ERR6003: String table full"); break;
+            case 22: strcpy(err, "ERR9000: Undocumented error"); break;
+            case 23: strcpy(err, "ERR3004: Unexpected #else"); break;
+            case 24: strcpy(err, "ERR3005: Unexpected #end-if"); break;
+            case 26: strcpy(err, "ERR2013: Unexpected end-of-file"); break;
+            default: strcpy(err, "ERR9001: Unexpected error"); break;
+            }
+            strcpy(title, "AI Script Error");
+            strcpy(player, "Player");
+            strcpy(file, "File");
+            strcpy(line, "Line");
+            if (this->line_844 != -1)
+                ((Sprintf10_629B74)sub_5FCE14)(msg,
+                    "                                           %s\n\n    %s %d\n    %s  %s.per\n    %s %d: %s",
+                    title, player, this->ai_f0->player_5278->id_9c, file, this->f740, line, this->line_844, err);
+            else
+                ((Sprintf8_629B74)sub_5FCE14)(msg,
+                    "                                           %s\n\n    %s %d\n    %s  %s.per\n    %s",
+                    title, player, this->ai_f0->player_5278->id_9c, file, this->f740, err);
+            if (this->text_848[0]) {
+                strcat(msg, ": ");
+                strcat(msg, this->text_848);
+            }
+            panel->M_4A5D40(msg, (int)(long)"OKDialog", 0x1c2, 0xb4, 0);
+            return 1;
+        }
+        if (!this->ai_f0->player_5278->state_a2) {
+            unsigned long t = timeGetTime();
+            this->rules_72c->Run_40E530(this->ctx_730, &this->f734);
+            this->f738 = timeGetTime() - t;
+        }
+    }
+    return 1;
+}
+
 // 0x56EEF0 — attach the AI player; take the world rule engine and, unless
 // noScript, open a rule context for it.
 MATCH_FUNC(0x56EEF0)

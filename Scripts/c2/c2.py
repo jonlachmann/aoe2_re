@@ -4,7 +4,9 @@
     c2.py setup [-f]                    # build the patched compiler trees in build/c2/ (-f: rebuild)
     c2.py raw <variant> <file.cpp>      # compile with build/c2/<variant> (priolog, slotlog, ildump, ...),
                                         #   print the raw log's path
-    c2.py ralog <file.cpp> <0xADDR>     # register allocator: colour decisions (+ -l: local picks)
+    c2.py ralog <file.cpp> <0xADDR> [-l]  # register allocator: each colour decision with the variable, its
+                                          #   defining lines and who scored each register (build/c2/ranames,
+                                          #   our Scripts/c2/rapatch.py); -l: local picks
     c2.py jumps <file.cpp> <0xADDR> [-v]  # FlowOpts cross-jumping log + jump targets vs the original
     c2.py inl   <file.cpp> <0xADDR> [-a]  # inliner budget tree
     c2.py sched <file.cpp> <0xADDR> [-r]  # scheduler windows and per-window schedule
@@ -18,7 +20,8 @@ gta2_re's scripts (refs/gta2_re, no licence: used in place, never copied) hardco
 <their root>/3rdParty/gta2_re_compile_tools and <their root>/build_vc6/. setup builds a stand-in
 root, build/c2/_root, whose Scripts/<tool>/ dirs hold per-file symlinks to refs/gta2_re (so their
 `__file__/../..` lands on the stand-in) and whose build_vc6/x87_c2 points at build/c2. The patched
-trees therefore end up as build/c2/<variant>/VC98/Bin (inline: build/c2/inline/). Each tree also
+trees therefore end up as build/c2/<variant>/VC98/Bin (inline: build/c2/inline/). build/c2/ranames is
+ours (rapatch.py on the stock C2.DLL); build/c2/ralog is gta2_re's, kept because priolog builds on it. Each tree also
 gets VC98/Include and Common symlinks to the stock toolchain, so VC6_ROOT=build/c2/<variant>
 drives match.py with it.
 """
@@ -29,6 +32,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import match  # noqa: E402  (Scripts/match.py: CFLAGS, winpath, read_coff, find_symbol, original)
 
 ROOT = match.ROOT
@@ -43,7 +47,8 @@ TREES = {
     "sched": ("log", ["x87_sched/setup.py"]),
     "fast": ("fast", ["x87_sched/setup.py"]),
     "stock": ("stock", ["x87_sched/setup.py", "--variant", "stock"]),
-    "ralog": ("ralog", ["regalloc/patch_c2.py"]),
+    "ralog": ("ranames", None),                       # ours: Scripts/c2/rapatch.py on the stock C2.DLL
+    "g2ralog": ("ralog", ["regalloc/patch_c2.py"]),   # gta2_re's (priolog builds on it)
     "jumps": ("cjlog", ["flowopt/patch_c2.py"]),
     "inl": ("inline", ["inline_budget/setup.py"]),
 }
@@ -73,10 +78,18 @@ def setup(force=False):
             if f != "__pycache__":
                 link(os.path.join(G2, "Scripts", d, f), os.path.join(SR, "Scripts", d, f))
     # stock first: regalloc/flowopt copy it
-    for key in ("stock", "sched", "fast", "ralog", "jumps", "inl"):
+    for key in ("stock", "sched", "fast", "g2ralog", "ralog", "jumps", "inl"):
         tree, cmd = TREES[key]
         dll = os.path.join(C2, tree, "VC98", "Bin", "C2.DLL")
-        if force or not os.path.exists(dll):
+        if cmd is None:
+            if force or not os.path.exists(dll):
+                import shutil
+                import rapatch
+                shutil.rmtree(os.path.join(C2, tree), ignore_errors=True)
+                shutil.copytree(os.path.join(C2, "stock"), os.path.join(C2, tree), symlinks=True)
+                os.remove(dll)
+                rapatch.build(os.path.join(STOCK, "VC98", "Bin", "C2.DLL"), dll)
+        elif force or not os.path.exists(dll):
             r = subprocess.run([PY, os.path.join(SR, "Scripts", cmd[0]), *cmd[1:]], cwd=SR, env=ENV,
                                stdout=subprocess.DEVNULL)
             if r.returncode or not os.path.exists(dll):
@@ -123,12 +136,21 @@ def compile_tu(tool, cpp):
 
 
 def resolve(obj, va):
-    """0xADDR -> (decorated symbol, bare name `Foo_ADDR` to find it in the logs)."""
+    """0xADDR -> (decorated symbol, the text that finds it in the logs' `@F` lines)."""
     sym = match.find_symbol(match.read_coff(obj), va)
     if not isinstance(sym, str):
         sys.exit(f"0x{va:X}: no unique symbol in the obj ({sym})")
-    bare = sym.lstrip("?_").split("@", 1)[0]
-    return sym, bare
+    return sym, logkey(sym)
+
+
+def logkey(sym):
+    """The logs print undecorated names (`X::X(int)`): a ctor/dtor `??0X@NS@@..`/`??1X@@..` is `NS::X::X(` /
+    `X::~X(`; anything else is found by its bare name (`Foo_ADDR`)."""
+    m = re.match(r"\?\?([01])([^@]+)@((?:[^@]+@)*)@", sym)
+    if m:
+        scope = [s for s in m.group(3).split("@") if s][::-1] + [m.group(2)]
+        return "::".join(scope) + "::" + ("~" if m.group(1) == "1" else "") + m.group(2) + "("
+    return sym.lstrip("?_").split("@", 1)[0]
 
 
 def sections(log, prefix, bare):
@@ -143,31 +165,156 @@ def sections(log, prefix, bare):
 
 
 REG = "none eax ecx edx ebx esp ebp esi edi".split()
+KIND = {3: "temp", 4: "local", 5: "param", 7: "global", 0xD: "const"}
+
+
+def listed_lines(asm, sym):
+    """Source lines the /FAs listing shows for the function (`; N : text`)."""
+    on, out = False, set()
+    for l in open(asm, errors="replace"):
+        if l.startswith(sym + "\tPROC") or l.startswith(sym + " PROC"):
+            on = True
+        elif on and " ENDP" in l:
+            break
+        elif on:
+            m = re.match(r"; (\d+)\s+:", l)
+            if m:
+                out.add(int(m.group(1)))
+    return out
+
+
+def ra_functions(log):
+    """Parse a ranames log (Scripts/c2/rapatch.py) into [{name, defs, rows}]. @D lines come from the binding
+    pass, which runs before the function's @F; @O/@N/@X are the score terms of the next @R; @E lines are the
+    defining instructions of the @R before them."""
+    F, pend, terms = [], [], []
+    for l in open(log, errors="replace"):
+        l = l.rstrip("\n")
+        tag = l[:2]
+        if tag == "@D":
+            head, _, name = l.partition(" | ")
+            d = dict(x.split("=") for x in head.split()[1:])
+            d["name"] = name
+            pend.append(d)
+        elif tag == "@F":
+            F.append({"name": l[3:], "defs": pend, "rows": [], "picks": []})
+            pend, terms = [], []
+        elif not F:
+            continue
+        elif tag in ("@O", "@N", "@X"):
+            head, _, name = l.partition(" | ")
+            d = dict(x.split("=") for x in head.split()[1:])
+            d["name"] = name
+            terms.append((tag[1], d))
+        elif tag == "@R":
+            head, _, name = l.partition(" | ")
+            tk = head.split()
+            kv = dict(x.split("=", 1) for x in tk if "=" in x)
+            i = tk.index("s=" + kv["s"])
+            kv["s"] = [int(kv["s"])] + [int(x) for x in tk[i + 1:i + 8]]
+            kv["name"], kv["terms"], kv["lines"] = name, terms, []
+            F[-1]["rows"].append(kv)
+            terms = []
+        elif tag == "@E" and F[-1]["rows"]:
+            F[-1]["rows"][-1]["lines"].append(int(l.split("line=")[1]))
+        elif tag == "@L":
+            F[-1]["picks"].append(l)
+    return F
 
 
 def ralog(cpp, va, local=False):
     log, asm, obj = compile_tu("ralog", cpp)
-    sym, bare = resolve(obj, va)
-    print(f"# {sym}   (raw: {log})")
-    print("# colour order (prio desc, then tie desc). k: 0xa0804/0x20a04.. named variable, 0x3/0x103 compiler temp,")
-    print("# 0x100d constant. reg = lowest score among allowed regs; tie -> first of eax ecx edx esi edi ebx ebp.")
-    print("# scores: nonzero only (-own preference, +others' preferences, +100*prio of a neighbour that needs it)")
-    n = 0
-    for l in sections(log, "@F ", bare):
-        if l.startswith("@F "):
-            print(l[3:])
-        elif l.startswith("@R "):
-            # @R lr= l0= k= <3 words> prio= tie= w= cls= reg= s=<8 scores, C2 register numbers 1..8>
-            t = l.split()
-            kv = dict(x.split("=", 1) for x in t if "=" in x)
-            sc = [int(kv["s"])] + [int(x) for x in t[t.index("s=" + kv["s"]) + 1:]]
-            reg = int(kv["reg"])
-            n += 1
-            scores = " ".join(f"{REG[i + 1]}:{v}" for i, v in enumerate(sc) if v)
-            print(f"  {n:3d}  prio={kv['prio']:<5} tie={kv['tie']:<5} w={kv['w']:<4} k={int(kv['k'], 16):<#8x}"
-                  f" -> {REG[reg] if 0 <= reg < len(REG) else reg:<4} {scores}".rstrip())
-        elif local and l.startswith("@L"):
-            print("  " + l)
+    sym, key = resolve(obj, va)
+    base = first_line(asm, sym, cpp)
+    listed = listed_lines(asm, sym)
+    src = open(cpp, errors="replace").read().splitlines()
+
+    def ab(n):          # C2's line (relative to the function) -> file line
+        n = int(n) + base
+        return f"L{n}" if not listed or n in listed or n == base + 1 else f"L{n}?"
+
+    def text(n):
+        n = int(n) + base
+        return src[n - 1].strip() if 0 < n <= len(src) else ""
+
+    fs = [f for f in ra_functions(log) if key in f["name"]]
+    if not fs:
+        sys.exit(f"{key}: not in {log}")
+    print(f"# {sym}   (raw: {log}; L<n> = line of {os.path.basename(cpp)})")
+    print("# colour order (prio desc, then tie desc); reg = lowest score among the allowed regs, a tie goes to the")
+    print("# first of eax ecx edx esi edi ebx ebp. scores: nonzero only. terms: own r-n = lr's preference for r,")
+    print("# nb r+n = a neighbour's preference, only r+100*w = a neighbour that can only use r (neighbours with")
+    print("# w > 0 only, i.e. not yet coloured). name@L<n>: a live range named by its first defining line.")
+    print("# who: variable (kind) and its defining lines now; a split range is one row per piece. temp = compiler")
+    print("# temp without a name (CSE, multiply/strength-reduction copy), $T.. = front-end temp.")
+    for f in fs:
+        print(f["name"])
+        rows = f["rows"]
+        dl = {}
+        for d in f["defs"]:
+            dl.setdefault(d["lr"], []).append(int(d["line"]))
+
+        bound = {d["lr"]: d for d in f["defs"]}
+        seen = {d["nb"]: d for r in rows for kind, d in r["terms"] if kind != "O"}
+
+        def who(lr, full=False):
+            r = next((x for x in rows if x["lr"] == lr), None)
+            if r is None:                       # never coloured here (split, spilled or coloured later)
+                d = bound.get(lr) or seen.get(lr)
+                if d:
+                    r = {"lr": lr, "k": d["k"], "name": d["name"], "c": d.get("c", "0"), "lines": [],
+                         "sym": d.get("sym", lr)}
+            if r is None:
+                return f"lr {lr}"
+            k = int(r["k"], 16) & 0xFF
+            nm = r["name"]
+            if k == 0xD:
+                v = int(r["c"], 16)
+                v = v - (1 << 32) if v >= 1 << 31 else v
+                nm = f"#{v}" if -4096 < v < 4096 else f"#{v & 0xFFFFFFFF:#x}"
+            elif nm == "?":
+                nm = KIND.get(k, f"k{k:#x}")
+            elif nm.startswith("?"):          # a global: ?g_664520@@3PAV..@@A
+                nm = nm[1:].split("@", 1)[0]
+            else:                               # _name$ / _name$1234 (block-scope local)
+                nm = re.sub(r"^_|\$\d*$", "", nm)
+            lines = sorted(set(r["lines"] or dl.get(lr, [])))
+            if not full:
+                return nm + (f"@{ab(lines[0])}" if lines and k != 0xD else "")
+            tags = [KIND.get(k, f"k{k:#x}")] if nm != KIND.get(k) else []
+            webs = [x for x in rows if x["sym"] == r["sym"]]
+            if r in webs and len(webs) > 1:
+                tags.append(f"{'web' if lr in bound else 'split piece'} {webs.index(r) + 1}/{len(webs)}")
+            elif lr not in bound and k != 0xD:
+                tags.append("split piece")
+            tags.append(f"k={int(r['k'], 16):#x}")
+            ls = ",".join(ab(x) for x in lines[:6]) + ("..." if len(lines) > 6 else "")
+            first = f"  {text(lines[0])[:48]!r}" if lines and k != 0xD else ""
+            return f"{nm} ({', '.join(tags)}) def {ls or '-'}{first}"
+
+        for n, r in enumerate(rows, 1):
+            reg = int(r["reg"])
+            scores = " ".join(f"{REG[i + 1]}:{v}" for i, v in enumerate(r["s"]) if v)
+            print(f"  {n:3d}  prio={r['prio']:<5} tie={r['tie']:<5} w={r['w']:<4} -> {REG[reg] if 0 <= reg < len(REG) else reg:<4}"
+                  f" {scores:<24} {who(r['lr'], True)}")
+            tl = []
+            for kind, d in r["terms"]:
+                rg = REG[int(d["reg"])]
+                if kind == "O":
+                    tl.append(f"own {rg}-{d['wt']}")
+                elif kind == "N":
+                    tl.append(f"nb {rg}+{d['wt']} {who(d['nb'])}")
+                else:
+                    tl.append(f"only {rg}+{100 * int(d['w'])} {who(d['nb'])} (prio={d['prio']} w={d['w']})")
+            if tl:
+                print(" " * 13 + "terms: " + "; ".join(tl))
+        if local:
+            print("  # local picks in IL order: @L <reg> <how: rr = round robin, pref = copy hint, any = first free>"
+                  " cur=<rr cursor after> <line>")
+            for l in f["picks"]:
+                d = dict(x.split("=") for x in l.split()[1:])
+                how = {"1072ebd5": "rr", "1072ec84": "pref"}.get(d["via"], "any")
+                print(f"  @L {REG[int(d['reg'])]:<4} {how:<4} cur={d['cur']}  {ab(d['line']):<6} {text(d['line'])[:60]!r}")
 
 
 def jump_targets(code, base=0):
@@ -179,23 +326,35 @@ def jump_targets(code, base=0):
     return r
 
 
-def first_line(asm, sym):
-    """Source line of the function's first listed line minus 1: the base of the logs' relative lines."""
-    on = False
+def first_line(asm, sym, cpp=None):
+    """Base of the logs' line numbers: C2 numbers a function's lines from its opening `{` (= 1), so the base
+    is that brace's file line minus 1. The /FAs listing gives the first line with code (`; N :`, real file
+    lines even after a mid-file #include); the brace is found by scanning back from there, since the first
+    listed line can be later (a `#ifndef` right after the brace)."""
+    on, n = False, 0
     for l in open(asm, errors="replace"):
         if l.startswith(sym + "\tPROC") or l.startswith(sym + " PROC"):
             on = True
         elif on:
             m = re.match(r"; (\d+)\s+:", l)
             if m:
-                return int(m.group(1)) - 1
-    return 0
+                n = int(m.group(1))
+                break
+    if n and cpp:
+        src = open(cpp, errors="replace").read().splitlines()
+        for i in range(n, max(n - 10, 0), -1):
+            s = src[i - 1].split("//")[0].strip()
+            if s.startswith("{") or s.endswith("{"):
+                return i - 1
+            if i < n and (s.endswith(";") or s.endswith("}")):
+                break
+    return n - 1 if n else 0
 
 
 def jumps(cpp, va, verbose=False):
     log, asm, obj = compile_tu("jumps", cpp)
     sym, bare = resolve(obj, va)
-    base = first_line(asm, sym)
+    base = first_line(asm, sym, cpp)
     src = open(cpp, errors="replace").read().splitlines()
 
     def ab(n):          # relative log line -> absolute source line (huge values: field reused after a merge)

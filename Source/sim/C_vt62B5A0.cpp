@@ -2414,6 +2414,125 @@ int C_vt62B5A0::Check_5A02C0(int index)
         return 1;
     return 0;
 }
+
+// 0x5A0640 — AI debug status line `line` (1..6) into the matching +0x106C
+// buffer: selected AI group / target / formation, gatherer split and counts,
+// the 40 goal values, doctrine and rule timing. Without an AI of its own the
+// player reports the world's current computer player instead.
+// WIP (full size, 2160 vs 2153; lines 0 and 2..6 match): in line 1 the original
+// keeps the selected group (+0x41D4) test value in edi and the view (eax) live,
+// re-loading [eax+0x41D4] for NthUnit_570AA0 and re-testing edi before the
+// strcpy arm; VC6 here reuses the test value (eax) for the call, which shifts
+// the text/last registers (ebx/edi swapped) and the eax/ecx/edx rotation of the
+// rest of line 1. Tried: named g (threads the 2nd test), volatile read, nested
+// ifs, test through the +0x40E4 sub-object path, SP3 compiler: no change.
+#include "sim/C_vt629C38.hpp"
+#include "sim/C_vt629AB0.hpp"
+WIP_FUNC(0x5A0640)
+char* C_vt62B5A0::Status_5A0640(int line)
+{
+    if (view_1068 == 0) {
+        if (world_8c->player_11c != -1 && world_8c->players_4c[world_8c->player_11c] != 0) {
+            TB5View* ai = world_8c->players_4c[world_8c->player_11c]->view_1068;
+            if (ai != 0) {
+                int last = ai->lastMs_5004;
+                int ave = ai->aveMs_5008;
+                sprintf_5FCE14(lines_106c[0], "ConCP=%d, CurCP=%d, AveUAms=%3d, LastUAms=%3d, UA=%s.",
+                               world_8c->b_216, world_8c->player_11c, ave, last,
+                               ((TB5View40E4*)((char*)ai + 0x40E4))->StepName_573680());
+                return lines_106c[0];
+            }
+            sprintf_5FCE14(lines_106c[0], "ConCP=%d, CurCP=%d.", world_8c->b_216, world_8c->player_11c);
+            return lines_106c[0];
+        }
+        return "Invalid currentUpdateComputerPlayer...";
+    }
+    if (line == 1) {
+        if (view_1068->group_41d4 == 0 && world_8c->player_11c != -1) {
+            TB5View* ai = world_8c->players_4c[world_8c->player_11c]->view_1068;
+            int last = ai->lastMs_5004;
+            int ave = ai->aveMs_5008;
+            sprintf_5FCE14(lines_106c[0], "No selected AI group:  CurCP=%d, AveUAms=%3d, LastUAms=%3d, UA=%s.",
+                           world_8c->player_11c, ave, last,
+                           ((TB5View40E4*)((char*)ai + 0x40E4))->StepName_573680());
+            return lines_106c[0];
+        }
+        if (view_1068->group_41d4 == 0) {
+            strcpy(lines_106c[0], "No selected AI group, curCP=-1.");
+            return lines_106c[0];
+        }
+        char buf[0x100];
+        TB5FormGroup* fg = 0;
+        TB5Obj* u = world_8c->Get_5EA420(view_1068->group_41d4->NthUnit_570AA0(0));
+        if (u != 0 && u->group_78 != -1)
+            fg = world_8c->Find_5EB0F0(u->group_78);
+        TB5Obj* t = 0;
+        if (view_1068->group_41d4->f_fc != -1)
+            t = world_8c->Get_5EA420(view_1068->group_41d4->f_fc);
+        int id = view_1068->group_41d4->id_40;
+        int units = view_1068->group_41d4->count_f0;
+        int type = view_1068->group_41d4->type_48;
+        int task = view_1068->group_41d4->sub_f8;
+        sprintf_5FCE14(lines_106c[0], "AIGroup ID=%d: Type=%d (%s), %d Units, Action=%d (%s), ",
+                       id, type, view_1068->group_41d4->TypeName_570710(), units, task,
+                       view_1068->group_41d4->TaskName_570AF0());
+        if (t != 0)
+            sprintf_5FCE14(buf, "Target=%d (%s, (%6.2f, %6.2f)), ", t->id_04,
+                           (char*)t->proto_08->name_08, t->x_38, t->y_3c);
+        else
+            sprintf_5FCE14(buf, "No Target, ");
+        strcat(lines_106c[0], buf);
+        if (fg == 0)
+            sprintf_5FCE14(buf, "No FormGroup.");
+        else {
+            int fid = fg->id_c4;
+            sprintf_5FCE14(buf, "FormGroupID=%d (%6.2f, %6.2f).", fid, fg->Pos_04()[0],
+                           fg->Pos_04()[2]);
+        }
+        strcat(lines_106c[0], buf);
+        return lines_106c[0];
+    }
+    if (line == 2) {
+        sprintf_5FCE14(lines_106c[1], "Gatherer percentage: Food %d%%, Wood %d%%, Gold %d%%, Stone %d%%",
+                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x75),
+                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x78),
+                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x76),
+                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x77));
+        return lines_106c[1];
+    }
+    if (line == 3) {
+#define SN() ((TB5View40E4*)((char*)view_1068 + 0x40E4))
+#define RES() ((C_vt629AB0*)((char*)view_1068 + 0x3720))
+        sprintf_5FCE14(lines_106c[2], "Gatherer count: %s %d, %s %d, %s %d, %s %d.  Total civilians %d",
+                       RES()->Name_56C5F0(0), SN()->Get_580E50(0), RES()->Name_56C5F0(1),
+                       SN()->Get_580E50(1), RES()->Name_56C5F0(2), SN()->Get_580E50(2),
+                       RES()->Name_56C5F0(3), SN()->Get_580E50(3), SN()->Get_579580());
+        return lines_106c[2];
+    }
+    if (line == 4) {
+#define G(i) view_1068->obj_1658.Get_562EE0(i)
+        sprintf_5FCE14(lines_106c[3], "Goals: %4d %4d %4d %4d %4d %7d %4d %4d %4d %4d %7d %4d %4d %4d %4d %7d %4d %4d %4d %4d",
+                       G(0), G(1), G(2), G(3), G(4), G(5), G(6), G(7), G(8), G(9),
+                       G(10), G(11), G(12), G(13), G(14), G(15), G(16), G(17), G(18), G(19));
+        return lines_106c[3];
+    }
+    if (line == 5) {
+        sprintf_5FCE14(lines_106c[4], "            %4d %4d %4d %4d %4d %7d %4d %4d %4d %4d %7d %4d %4d %4d %4d %7d %4d %4d %4d %4d",
+                       G(20), G(21), G(22), G(23), G(24), G(25), G(26), G(27), G(28), G(29),
+                       G(30), G(31), G(32), G(33), G(34), G(35), G(36), G(37), G(38), G(39));
+        return lines_106c[4];
+    }
+#undef G
+#undef SN
+#undef RES
+    if (line == 6) {
+        sprintf_5FCE14(lines_106c[5], "Doctrine: %4d;     Timing per loop: %dms with %d rules evaluated, and %d rules fired",
+                       view_1068->obj_1658.doctrine_104, view_1068->loopMs_3f50,
+                       view_1068->rulesEval_3f4c, view_1068->rulesFired_3f4e);
+        return lines_106c[5];
+    }
+    return "Invalid status line number.";
+}
 MATCH_FUNC(0x5A10E0)
 void C_vt62B5A0::M_5A10E0(int a1)
 {

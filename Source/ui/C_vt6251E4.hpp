@@ -213,7 +213,8 @@ public:
     char text_b07[0xc08 - 0xb07]; // +0xB07 path probed by 0x4EEFC0
     unsigned int field_c08;       // +0xC08 clock baseline
     int field_c0c;                // +0xC0C lobby-launched session pending
-    char pad_c10[0xc18 - 0xc10];
+    unsigned int field_c10;       // +0xC10 join start time (0x4F1440)
+    char pad_c14[0xc18 - 0xc14];
     int field_c18;                // +0xC18 TCP/IP service index
     char pad_c1c[0xc24 - 0xc1c];
     unsigned char field_c24;      // +0xC24 menu mode
@@ -253,6 +254,7 @@ public:
     void M_4F0F70(int a1);
     void M_4F1280(char* name);
     void M_4F1390(int a1);
+    int M_4F1440();               // 0x4F1440 join the selected session
     int M_4F1C80(int a1);         // 0x4F1C80 host saved game a1 (char*)
     int Msg_4F1F50(unsigned msg, int wp);   // slot +0x64 (WM_USER)
     void M_4F22F0(T6251Ctl* ctl, int a2);

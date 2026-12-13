@@ -18,6 +18,7 @@ public:
     void M_49B660(C_vt627094* o);
     void M_49BBB0(C_vt627094* o);
     void M_49C1D0(C_vt627094* o);
+    void M_49EAE0(struct T627094Shape* s, int y, int color, int a4);
 };
 extern T49B660* g_66db74;
 
@@ -680,6 +681,235 @@ void C_vt627094::M_527AE0(int area, short x, short y)
     case 3:
         ((S527AE0Hooks*)this)->Draw_527B60(area, x, y);
         break;
+    }
+}
+
+// 0x527B60 — selection overlay (game modes 2/3): pick the outline colour
+// (selected / player / flashing 0x772218 toggles), queue the footprint
+// diamond (obstruction shape via 0x49EAE0 when it has one), the selection
+// group digit, the hit-point bar, and the debug object/link id digits.
+// WIP: full size, structurally complete. Remaining diff (ours vs original):
+// (1) scratch round-robin one pick behind from the x/y adds at +0x110 (ours
+// x eax / y ecx / -h edx, original ecx / edx / eax) through the first
+// M_482270 calls; writing the toggles with an `unsigned char off` local fixes
+// that rotation but then widens `off` through a stack slot (ralog -l: the
+// toggles' temp picks are where the count differs); (2) hp bar block: ours
+// keeps sx0+23 in a register and computes sy1/sy0 with `dec edx`, the
+// original reloads sx1 ([ebp-4]) and uses lea eax,[edx-1] / lea edx,[eax-1],
+// and stores hp (ecx) for sy2 where ours constant-folds 0.
+#include "engine-late/V5D_List.hpp"
+#include "ui/T51E7F0Entry.hpp"
+extern int g_655bc0;
+extern unsigned char g_65e3c4;
+extern unsigned char g_65e3c5;
+extern unsigned char g_65e3c7;
+extern unsigned char g_65e3c8;
+extern unsigned char g_65e3c9;
+extern V5D_List* g_7407b0;
+WIP_FUNC(0x527B60)
+void C_vt627094::DrawSel_527B60(int area, short x, short y)
+{
+    short sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3;
+    short bx, by;
+    int digits[6];
+    int id, n;
+    T627094Map* map = field_0c->field_8c->field_34;
+    if (field_04 == g_655bc0)
+#ifndef MATCHED_NATIVE
+        __asm int 3
+#else
+        ;
+#endif
+    float w, h, z;
+    unsigned char color;
+    if (g_6645c4->field_70 == 3)
+    {
+        w = field_08->field_34;
+        h = field_08->field_38;
+        z = field_08->field_3c;
+    }
+    else
+    {
+        w = field_08->field_b8;
+        h = field_08->field_bc;
+        z = field_08->field_c0;
+    }
+    if (field_36 & 1)
+    {
+        if (field_36 & 8)
+            color = 0xf3;
+        else
+            color = g_65e3c4;
+    }
+    else if (g_6645c4->field_70 == 3)
+        color = g_65e3c5;
+    else if ((field_08->field_b4 & 1) == 1 && g_6645c4->field_1D8 == 7)
+        color = field_08->field_b5;
+    else
+        color = g_65e3c4;
+    if (field_36 & 2)
+    {
+        color = g_65e3c8;
+        int c = g_65e3c8;
+        if (g_772218 == c)
+            c = g_65e3c7;
+        g_772218 = c;
+    }
+    if (field_36 & 4)
+    {
+        color = g_65e3c9;
+        int c = g_65e3c9;
+        if (g_772218 == c)
+            c = g_65e3c7;
+        g_772218 = c;
+    }
+    x += field_28;
+    y += field_2a;
+    map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+    map->M_482270(&sx1, &sy1, w, h, 0.0f, x, y);
+    map->M_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
+    map->M_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
+    if (field_50 && field_50->field_04 >= 5)
+    {
+        if (color == g_65e3c4 && !field_36)
+            color = g_65e3c5;
+        float r = field_50->field_28;
+        if (field_08->field_b8 > 0.0f)
+            field_50->field_28 = field_08->field_b8;
+        g_66db74->M_49EAE0(field_50, y, color, g_7407a8);
+        field_50->field_28 = r;
+    }
+    else
+    {
+        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, w, h, 0.0f, x, y);
+        map->M_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
+        map->M_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
+        g_7407b0->Add_5DC8F0(1, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0xb, color, g_7407a8);
+    }
+    if ((field_36 & 1) && !(field_36 & 8) && field_37 > 0 && field_37 < 10
+        && field_0c->field_9c == field_0c->field_8c->field_94)
+    {
+        T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->M_41F6C0(0);
+        if (sh)
+            g_7407b0->M_5DC6D0(sh->field_0c, (char*)sh->field_0c + field_37 * 32, y, sx3 - 6, sy3 - 8,
+                               0, 0, 0, 0x1e, g_7407a8, 0, 0);
+    }
+    short tx = sx1;
+    short ty = sy1;
+    if ((field_36 & 1) && !(field_36 & 8) && !(field_08->field_b4 & 2))
+    {
+        int hp = (int)field_30;
+        if (hp > 0)
+        {
+            map->M_482270(&bx, &by, w, -h, z, x, y);
+            if (hp < 1)
+                hp = 0;
+            int max = field_08->field_2a;
+            if (max > 0)
+            {
+                sx0 = bx - 12;
+                sx1 = sx0 + 23;
+                sy1 = by - 1;
+                sy0 = sy1 - 1;
+                if (hp == max)
+                {
+                    sx2 = sx0 + 23;
+                    sx3 = -1;
+                    sy2 = 1;
+                    sy3 = 0;
+                }
+                else if (hp == 0)
+                {
+                    sx2 = -1;
+                    sx3 = sx0;
+                    sy2 = hp;
+                    sy3 = 1;
+                }
+                else
+                {
+                    sx2 = hp * 24 / max + sx0;
+                    sy2 = 1;
+                    if (sx2 >= sx1)
+                        sx2 = sx1 - 1;
+                    sx3 = sx2 + 1;
+                    sy3 = 1;
+                }
+                if ((field_36 & 1) == 1 && !(field_08->field_b4 & 2))
+                    g_7407b0->Add_5DC8F0(2, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0x1e, color, g_7407a8);
+            }
+        }
+    }
+    sx1 = tx;
+    sy1 = ty;
+    if (g_6645c4->array_9E4[9] == 1)
+    {
+        T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->M_41F6C0(0);
+        id = field_04;
+        n = id < 0 ? -id : id;
+        digits[0] = n / 10000;
+        n -= digits[0] * 10000;
+        digits[1] = n / 1000;
+        n -= digits[1] * 1000;
+        digits[2] = n / 100;
+        n -= digits[2] * 100;
+        digits[3] = n / 10;
+        digits[4] = n - digits[3] * 10;
+        int i = 0;
+        if (id < 10000)
+            i = 1;
+        if (id < 1000)
+            i = 2;
+        if (id < 100)
+            i = 3;
+        if (id < 10)
+            i = 4;
+        if (id < 0)
+        {
+            sx1 += 7;
+            g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1 + 3, sx1 + 5, sy1 + 3, 0, 0, 0, 0, 0x1e, g_65e3c7, g_7407a8);
+        }
+        for (; i <= 4; i++)
+        {
+            sx1 += 7;
+            if (digits[i])
+                g_7407b0->M_5DC6D0(sh->field_0c, (char*)sh->field_0c + digits[i] * 32, y, sx1, sy1,
+                                   0, 0, 0, 0x1e, g_7407a8, 0, 0);
+            else
+                g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
+        }
+    }
+    else if (g_6645c4->array_9E4[10] == 1 && field_78 != -1)
+    {
+        T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->M_41F6C0(0);
+        id = field_78;
+        n = field_78;
+        digits[0] = n / 10000;
+        n -= digits[0] * 10000;
+        digits[1] = n / 1000;
+        n -= digits[1] * 1000;
+        digits[2] = n / 100;
+        n -= digits[2] * 100;
+        digits[3] = n / 10;
+        digits[4] = n - digits[3] * 10;
+        int i = 0;
+        if (id < 10000)
+            i = 1;
+        if (id < 1000)
+            i = 2;
+        if (id < 100)
+            i = 3;
+        if (id < 10)
+            i = 4;
+        for (; i <= 4; i++)
+        {
+            sx1 += 7;
+            if (digits[i])
+                g_7407b0->M_5DC6D0(sh->field_0c, (char*)sh->field_0c + digits[i] * 32, y, sx1, sy1,
+                                   0, 0, 0, 0x1e, g_7407a8, 0, 0);
+            else
+                g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
+        }
     }
 }
 

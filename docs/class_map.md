@@ -4,8 +4,8 @@ catalog, symbol strings, and call-site object identity in the lifted code.
 Regenerate when a vtable or name is recovered. Machine-readable forms:
 `data/function_map.json` and `data/class_map.json`.
 ## What is evidence-backed
-- 7525 real function starts (`entry_kind == start`; the catalog's other
-  11613 entries are interior/alias fragments).
+- 7524 real function starts (`entry_kind == start`; the catalog's other
+  11614 entries are interior/alias fragments).
 - 221 vtable classes recovered; 1887 distinct functions are
   virtual slots. This is real class membership (constructor writes the vtable).
 - 310 non-virtual classes inferred from call-site `ecx` identity:
@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6033 |
-| wip | 466 |
+| matched | 6037 |
+| wip | 474 |
 | verified | 0 |
-| lifted | 1026 |
+| lifted | 1013 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -90,7 +90,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6203EC` | `C_vt6203EC` | 89 | 1 | panel_ez | 85 | 5 |
 | `0x6205D0` | `C_vt6205D0` | 190 | 0 | — | 182 | 8 |
 | `0x62094C` | `C_vt62094C` | 3 | 1 | — | 4 | 0 |
-| `0x620A64` | `C_vt620A64` | 43 | 1 | — | 39 | 5 |
+| `0x620A64` | `C_vt620A64` | 43 | 1 | — | 40 | 4 |
 | `0x620B74` | `C_vt620B74` | 1 | 1 | — | 2 | 0 |
 | `0x620BF8` | `C_vt620BF8` | 1 | 1 | — | 2 | 0 |
 | `0x620C7C` | `C_vt620C7C` | 26 | 0 | — | 22 | 4 |
@@ -239,7 +239,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62BD70` | `C_tpnl_per` | 61 | 1 | tpnl_per | 60 | 2 |
 | `0x62BEF0` | `C_tpnl_tim` | 61 | 1 | tpnl_tim | 59 | 3 |
 | `0x62C064` | `C_vt62C064` | 62 | 1 | — | 59 | 4 |
-| `0x62C1E0` | `C_vt62C1E0` | 87 | 73 | basegame | 156 | 4 |
+| `0x62C1E0` | `C_vt62C1E0` | 87 | 73 | basegame | 157 | 3 |
 | `0x62C470` | `C_vt62C470` | 3 | 1 | — | 4 | 0 |
 | `0x62C47C` | `C_vt62C47C` | 4 | 1 | — | 5 | 0 |
 | `0x62C5A4` | `C_vt62C5A4` | 4 | 0 | — | 3 | 1 |
@@ -540,7 +540,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_5EB8B0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5EC0B0` | this-edge component with no rooted object identity | 2 | 0 | 2 |
 | `C_cluster_5ED22E` | this-edge component with no rooted object identity | 5 | 0 | 5 |
-| `C_global_6619B0` | every call site passes the global object at 0x6619B0 | 8 | 5 | 3 |
+| `C_global_6619B0` | every call site passes the global object at 0x6619B0 | 8 | 6 | 2 |
 | `C_global_66450C` | every call site passes the global object at 0x66450C | 1 | 1 | 0 |
 | `C_global_664510` | every call site passes the global object at 0x664510 | 1 | 1 | 0 |
 | `C_global_66451C` | every call site passes the global object at 0x66451C | 26 | 21 | 5 |
@@ -573,7 +573,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | ui | 2162 |
 | app | 735 |
 | game | 645 |
-| gfx | 583 |
+| gfx | 582 |
 | crt | 543 |
 | engine-late | 470 |
 | xaudio | 138 |
@@ -586,7 +586,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | ui | 2165 |
 | app | 735 |
 | game | 647 |
-| gfx | 577 |
+| gfx | 576 |
 | crt | 543 |
 | engine-late | 470 |
 | xaudio | 138 |
@@ -600,10 +600,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 165 | 17 | 100 |
 | game | 425 | 395 | 21 | 9 |
-| gfx | 381 | 315 | 27 | 39 |
+| gfx | 380 | 315 | 30 | 35 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1212 | 1041 | 91 | 80 |
-| ui | 1161 | 995 | 95 | 71 |
+| sim | 1212 | 1042 | 92 | 78 |
+| ui | 1161 | 995 | 97 | 69 |
 | xaudio | 138 | 114 | 14 | 10 |
 
 ## Skeleton tree

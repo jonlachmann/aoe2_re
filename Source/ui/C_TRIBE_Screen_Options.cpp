@@ -143,6 +143,320 @@ int C_vt61EAD8::Notify_447650(C_vt621F6C* who, int code, int a3, int a4)
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 #endif
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/C_pnl_scbr.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#include "gfx/C_cluster_45DF20.hpp"
+// 0x447E00 — C_vt61EEA0 constructor ("Config Dialog", dlg_gam): the 724x506 frame,
+// title, game speed radio group (+0x818), sound / music / scroll-speed sliders
+// (+0x84C, +0x85C, +0x86C), mouse-button radio group (+0x834), screen-size radio
+// group (+0x884, modes the display lacks disabled), hotkey group (+0x8A0), the
+// +0x8AC check box and the OK / Cancel / Help buttons with a tab ring.
+// WIP: 2880/2880 B, one instruction out of order: the mouse-button loop preheader
+// sets its induction variables as i, &mouse_834[i], y (xor ebp; lea ebx; mov edi,0x73),
+// ours as i, y, ptr. Tried inline/pre-computed y, pointer locals, do/while, y-driven
+// loops, block-scoped counters and permute.py (6x60): no change.
+// local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
+class B447E00_4B0F30 {
+public:
+    B447E00_4B0F30(char* name);   // 0x4B0F30
+    ~B447E00_4B0F30();            // 0x4B11A0
+    char pad_00[0x20];
+    TField20Obj* field_20;        // +0x20 draw area
+    char pad_24[0x800 - 0x24];
+};
+struct S447E00Cfg {
+    char pad_00[0x8cc];
+    int scroll_8cc;               // +0x8CC scroll speed
+    char pad_8d0[0x8e0 - 0x8d0];
+    short hotkeys_8e0;            // +0x8E0
+    char pad_8e2[0x8f4 - 0x8e2];
+    int width_8f4;                // +0x8F4 screen width
+};
+struct S447E00Snd {
+    char pad_00[0x254];
+    int volume_254;               // +0x254
+};
+class C_vt61EEA0_447E00 : public B447E00_4B0F30 {
+public:
+    int field_800;                // +0x800
+    void* title_804;              // +0x804
+    void* text_808[4];            // +0x808 game speed label + 3 captions
+    C_pnl_btn* speed_818[3];      // +0x818
+    void* text_824[4];            // +0x824 mouse label + 3 captions
+    C_pnl_btn* mouse_834[3];      // +0x834
+    void* text_840[3];            // +0x840 sound label, low/high
+    C_pnl_scbr* sound_84c;        // +0x84C
+    void* text_850[3];            // +0x850 music label, low/high
+    C_pnl_scbr* music_85c;        // +0x85C
+    void* text_860[3];            // +0x860 scroll label, low/high
+    C_pnl_scbr* scroll_86c;       // +0x86C
+    void* text_870[5];            // +0x870 screen size label + 3 captions
+    C_pnl_btn* size_884[4];       // +0x884
+    void* text_894[3];            // +0x894 hotkey label + 2 captions
+    C_pnl_btn* hotkey_8a0[2];     // +0x8A0
+    void* text_8a8;               // +0x8A8
+    C_pnl_btn* check_8ac;         // +0x8AC
+    void* field_8b0[4];           // +0x8B0
+    void* field_8c0[3];           // +0x8C0
+    C_pnl_btn* ok_8cc;            // +0x8CC
+    C_pnl_btn* cancel_8d0;        // +0x8D0
+    C_pnl_btn* help_8d4;          // +0x8D4
+    int sound_8d8;                // +0x8D8
+    int music_8dc;                // +0x8DC
+    float speed_8e0;              // +0x8E0
+    int scroll_8e4;               // +0x8E4
+    int sound_8e8;                // +0x8E8
+    int music_8ec;                // +0x8EC
+    C_vt61EEA0_447E00(int a1, C_vt621F6C* parent);
+    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    void M_4A0890(int x, int y, int w, int h);
+    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+                     int a9, int a10, int a11);
+    int Button_4A4270(void* parent, C_pnl_btn** out, int x, int y, int w, int h, int a7, int a8);
+    int Check_4A4010(void* parent, C_pnl_btn** out, int x, int y, int w, int h, int a7, int a8);
+    int Scroll_4A5640(void* parent, C_pnl_scbr** out, int a3, int a4, int a5, int x, int y,
+                      int w, int h);
+    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+                   int h, int a9, int a10, int id);
+    void SetCurrChild_4A1DD0(C_pnl_btn* child);
+    void Link_4A1FF0(C_pnl_btn** list, short n);
+    void SetInt_4A38F0(int v);
+};
+WIP_FUNC(0x447E00)
+C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
+    : B447E00_4B0F30("Config Dialog"), field_800(a1)
+{
+    int i;
+    *(int*)this = 0x61eea0;
+    title_804 = 0;
+    for (i = 0; i < 4; i++)
+        text_808[i] = 0;
+    for (i = 0; i < 3; i++)
+        speed_818[i] = 0;
+    for (i = 0; i < 4; i++)
+        text_824[i] = 0;
+    for (i = 0; i < 3; i++)
+        mouse_834[i] = 0;
+    for (i = 0; i < 3; i++)
+        text_840[i] = 0;
+    sound_84c = 0;
+    for (i = 0; i < 3; i++)
+        text_850[i] = 0;
+    music_85c = 0;
+    for (i = 0; i < 3; i++)
+        text_860[i] = 0;
+    scroll_86c = 0;
+    for (i = 0; i < 5; i++)
+        text_870[i] = 0;
+    for (i = 0; i < 4; i++)
+        size_884[i] = 0;
+    for (i = 0; i < 3; i++)
+        text_894[i] = 0;
+    for (i = 0; i < 2; i++)
+        hotkey_8a0[i] = 0;
+    text_8a8 = 0;
+    check_8ac = 0;
+    for (i = 0; i < 4; i++)
+        field_8b0[i] = 0;
+    for (i = 0; i < 3; i++)
+        field_8c0[i] = 0;
+    ok_8cc = 0;
+    cancel_8d0 = 0;
+    help_8d4 = 0;
+    if (!Setup_4B0FA0(parent->M_460650(), parent, 0x2d4, 0x1fa, "dlg_gam", 0xc362, 1))
+        return;
+    if (!Label_4A4570(this, &title_804, 0x24d7, 0x99, 0x21, 0x18b, 0x24, 1, 1, 1, 0))
+        return;
+    M_4A0890(parent->M_5C07A0() / 2 - 0x15e, parent->M_5C05A0() / 2 - 0xfa, 0x2d4, 0x1fa);
+    if (!Label_4A4570(this, &text_808[0], 0x24df, 0x46, 0x50, 0x6e, 0x1e, 0xb, 0, 1, 0))
+        return;
+    int text;
+    int y;
+    for (i = 0; i < 3; i++) {
+        switch (i) {
+        case 0:
+            text = 0x24d8;
+            break;
+        case 1:
+            text = 0x24d9;
+            break;
+        case 2:
+            text = 0x24da;
+            break;
+        default:
+            text = 0x24d8;
+            break;
+        }
+        y = i * 0x23 + 0x73;
+        if (!Label_4A4570(this, &text_808[i + 1], text, 0x69, y, 0x6e, 0x1e, 0xb, 0, 1, 0))
+            return;
+        if (!Button_4A4270(this, &speed_818[i], 0x46, y, 0x1e, 0x1e, 0, 0))
+            return;
+    }
+    for (i = 0; i < 3; i++)
+        speed_818[i]->M_4AF400(speed_818, 3);
+    if (g_6645c4->field_1D8 == 5 || g_6645c4->GetC9_421D50()) {
+        for (i = 0; i < 3; i++)
+            speed_818[i]->M_4AF980(1);
+    }
+    speed_8e0 = g_6645c4->field_41c->game_speed_24;
+    if (speed_8e0 == 2.0f)
+        speed_818[2]->M_4AF870();
+    else if (speed_8e0 == 1.5f)
+        speed_818[1]->M_4AF870();
+    else if (speed_8e0 == 1.0f)
+        speed_818[0]->M_4AF870();
+    if (!Label_4A4570(this, &text_840[0], 0x24db, 0xd7, 0x4b, 0x6e, 0x28, 0xb, 0, 1, 1))
+        return;
+    if (!Label_4A4570(this, &text_840[1], 0x24dc, 0xf0, 0x73, 0x6e, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!Label_4A4570(this, &text_840[2], 0x24dd, 0xf0, 0xc3, 0x6e, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!Scroll_4A5640(this, &sound_84c, 0x64, 0xa, 0x14, 0xdc, 0x73, 0x14, 0x64))
+        return;
+    int dflt = 0x63;
+    if (g_6645c4->field_84)
+        sound_8d8 = ((S447E00Snd*)g_6645c4->field_84)->volume_254 / -100;
+    else
+        sound_8d8 = dflt;
+    sound_84c->M_4B8B20(sound_8d8);
+    sound_8e8 = sound_8d8;
+    if (!Label_4A4570(this, &text_850[0], 0x24de, 0x13b, 0x4b, 0x6e, 0x28, 0xb, 0, 1, 1))
+        return;
+    if (!Label_4A4570(this, &text_850[1], 0x24dc, 0x154, 0x73, 0x6e, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!Label_4A4570(this, &text_850[2], 0x24dd, 0x154, 0xc3, 0x6e, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!Scroll_4A5640(this, &music_85c, 0x64, 0xa, 0x14, 0x140, 0x73, 0x14, 0x64))
+        return;
+    if (g_6645c4->field_80)
+        music_8dc = ((S4A2060*)g_6645c4->field_80)->Get_4A2060() / -100;
+    else
+        music_8dc = dflt;
+    music_85c->M_4B8B20(music_8dc);
+    music_8ec = music_8dc;
+    if (!Label_4A4570(this, &text_860[0], 0x24f0, 0x19f, 0x4b, 0x6e, 0x28, 0xb, 0, 1, 1))
+        return;
+    if (!Label_4A4570(this, &text_860[1], 0x24f1, 0x1b8, 0x73, 0x6e, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!Label_4A4570(this, &text_860[2], 0x24f2, 0x1b8, 0xc3, 0x6e, 0x14, 0xb, 0, 1, 0))
+        return;
+    if (!Scroll_4A5640(this, &scroll_86c, 0x64, 0xa, 0x14, 0x1a4, 0x73, 0x14, 0x64))
+        return;
+    scroll_8e4 = ((S447E00Cfg*)g_6645c4->field_24)->scroll_8cc;
+    scroll_86c->M_4B8B20(scroll_8e4 - 10);
+    if (!Label_4A4570(this, &text_824[0], 0x253d, 0x203, 0x4b, 0x6e, 0x28, 0xb, 0, 1, 1))
+        return;
+    for (i = 0; i < 3; i++) {
+        if (!Label_4A4570(this, &text_824[i + 1], i + 0x253a, 0x22b, i * 0x23 + 0x73, 0x64, 0x1e, 0xb, 0, 1, 0))
+            return;
+        if (!Button_4A4270(this, &mouse_834[i], 0x208, i * 0x23 + 0x73, 0x1e, 0x1e, 0, 0))
+            return;
+    }
+    for (i = 0; i < 3; i++)
+        mouse_834[i]->M_4AF400(mouse_834, 3);
+    switch (g_6645c4->Get_421FB0()) {
+    case 1:
+        mouse_834[2]->M_4AF870();
+        break;
+    case 2:
+        mouse_834[1]->M_4AF870();
+        break;
+    case 3:
+        mouse_834[0]->M_4AF870();
+        break;
+    default:
+        mouse_834[0]->M_4AF870();
+        break;
+    }
+    if (!Label_4A4570(this, &text_870[0], 0x24e0, 0x46, 0xdc, 0xc8, 0x1e, 0xb, 0, 1, 0))
+        return;
+    for (i = 0; i < 3; i++) {
+        switch (i) {
+        case 0:
+            text = 0x24e8;
+            break;
+        case 1:
+            text = 0x24e9;
+            break;
+        case 2:
+            text = 0x24ee;
+            break;
+        }
+        y = i * 0x23 + 0xff;
+        if (!Label_4A4570(this, &text_870[i + 1], text, 0x69, y, 0x64, 0x1e, 0xb, 0, 1, 0))
+            return;
+        if (!Button_4A4270(this, &size_884[i], 0x46, y, 0x1e, 0x1e, 0, 0))
+            return;
+    }
+    for (i = 0; i < 3; i++)
+        size_884[i]->M_4AF400(size_884, 3);
+    switch (((S447E00Cfg*)g_6645c4->field_24)->width_8f4) {
+    case 0x320:
+        size_884[0]->M_4AF870();
+        break;
+    case 0x400:
+        size_884[1]->M_4AF870();
+        break;
+    case 0x500:
+        size_884[2]->M_4AF870();
+        break;
+    }
+    if (!((C_cluster_45DF20*)field_20->field_00)->HasMode_45E2C0(0x320, 0, 8))
+        size_884[0]->M_4AF980(1);
+    if (!((C_cluster_45DF20*)field_20->field_00)->HasMode_45E2C0(0x400, 0, 8))
+        size_884[1]->M_4AF980(1);
+    if (!((C_cluster_45DF20*)field_20->field_00)->HasMode_45E2C0(0x500, 0, 8))
+        size_884[2]->M_4AF980(1);
+    if (!Label_4A4570(this, &text_894[0], 0x24ea, 0xdc, 0xdc, 0xd2, 0x1e, 0xb, 0, 1, 0))
+        return;
+    for (i = 0; i < 2; i++) {
+        if (i == 0) {
+            if (!Label_4A4570(this, &text_894[1], 0x24eb, 0xff, 0xff, 0x78, 0x1e, 0xb, 0, 1, 0))
+                return;
+        } else {
+            if (!Label_4A4570(this, &text_894[i + 1], 0x24ec, 0xff, i * 0x23 + 0xff, 0x78, 0x1e,
+                              0xb, 0, 1, 0))
+                return;
+        }
+        if (!Button_4A4270(this, &hotkey_8a0[i], 0xdc, i * 0x23 + 0xff, 0x1e, 0x1e, 0, 0))
+            return;
+    }
+    for (i = 0; i < 2; i++)
+        hotkey_8a0[i]->M_4AF400(hotkey_8a0, 2);
+    if (((S447E00Cfg*)g_6645c4->field_24)->hotkeys_8e0 == 2)
+        hotkey_8a0[0]->M_4AF870();
+    else
+        hotkey_8a0[1]->M_4AF870();
+    if (!Check_4A4010(this, &check_8ac, 0x168, 0xe4, 0x1c, 0x1c, 0, 0))
+        return;
+    if (!Label_4A4570(this, &text_8a8, 0x24ed, 0x186, 0xe4, 0xd2, 0x1c, 0xb, 0, 1, 1))
+        return;
+    if (g_6645c4->field_1C90)
+        check_8ac->SetState_F4(1);
+    if (!Add_4A3D40(this, &ok_8cc, 0xfa1, 0, 0xaa, 0x186, 0xaa, 0x1e, 0, 0, 0))
+        return;
+    if (!Add_4A3D40(this, &cancel_8d0, 0xfa2, 0, 0x168, 0x186, 0xaa, 0x1e, 0, 0, 0))
+        return;
+    if (!Add_4A3D40(this, &help_8d4, 0x4d02, 0, 0x168, 0x120, 0xd2, 0x1e, 0, 0, 0))
+        return;
+    C_pnl_btn* c = cancel_8d0;
+    c->field_2a8 = 0x1b;
+    c->field_2ac = 0;
+    c->field_2b0 = 0;
+    c->field_2b4 = 0;
+    SetCurrChild_4A1DD0(ok_8cc);
+    C_pnl_btn* list[10];
+    list[0] = ok_8cc;
+    list[1] = cancel_8d0;
+    list[2] = help_8d4;
+    Link_4A1FF0(list, 3);
+    SetInt_4A38F0(0);
+}
+#endif
 MATCH_FUNC(0x448940)
 C_vt61EEA0* C_vt61EEA0::D_448940(int flags)
 {

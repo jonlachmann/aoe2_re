@@ -108,6 +108,7 @@ public:
     int Grow_469340(int n);
     void M_467760(float a1);
     int Find_465BB0(int id);
+    int Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int a5, int a6);
     void Refill_4677C0(TFormGroup* g);
     int Place_467D60(int a1, Matrix3* rot, Vector3* center, int idx, int a5, int a6, int mode);
     void MinRange_467EB0();

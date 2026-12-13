@@ -168,6 +168,7 @@ public:
     void M_565B70(int v);
     void Check_567C90();
     T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
+    int Pick_55EB60(int a, C_vt61CE24* o, int* p1, int* p2, int* p3, int* skip, int nskip); // target id or -1
     int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
     int M_55FF90(C_vt61CE24* o, int flag);
     int IsType_560620(C_vt61CE24* o);
@@ -443,6 +444,7 @@ public:
     void Task_577F10(T629C5CGroup* g, int start);
     void Task_5782D0(T629C5CGroup* g, int start);
     void Task_578600(T629C5CGroup* g);
+    void Groups_5787C0();         // idle-group task starts / target upkeep
     void Gatherers_5767F0();
     void Scan_577D20();
     void Scan_577E20();

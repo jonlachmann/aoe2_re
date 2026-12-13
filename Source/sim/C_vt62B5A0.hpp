@@ -7,6 +7,8 @@
 #include "sim/C_cluster_58F260.hpp"   // the +0x08 tech source record table
 
 class C_vt62B5A0;
+class TB5View;
+class C_vt629C38;                 // AI unit group (sim/C_vt629C38.hpp)
 
 // Views of the objects the player methods touch (batch 15).
 struct TB5Proto {                 // master object (unit type)
@@ -104,7 +106,9 @@ public:
     unsigned char b_48;           // +0x48
     char pad_49[0x4c - 0x49];
     short civ_4c;                 // +0x4C
-    char pad_4e[0x114 - 0x4e];
+    char pad_4e[0x78 - 0x4e];
+    int group_78;                 // +0x78 formation group id (0x5A0640)
+    char pad_7c[0x114 - 0x7c];
     int time_114;                 // +0x114 (0x5A5340)
     char pad_118[0x130 - 0x118];
     class TB5Obj130* obj_130;     // +0x130 (0x5A5840)
@@ -167,6 +171,8 @@ struct TB5Player {
     float* attr_a8;               // +0xA8
     char pad_ac[0x164 - 0xac];
     TB5Explored* exp_164;         // +0x164
+    char pad_168[0x1068 - 0x168];
+    TB5View* view_1068;           // +0x1068 AI player (0x5A0640)
 };
 class TB5World68 {
 public:
@@ -218,10 +224,13 @@ public:
     float step_a8;                // +0xA8 seconds per tick
     char pad_ac[0x11c - 0xac];
     int player_11c;               // +0x11C current player index
+    char pad_120[0x216 - 0x120];
+    unsigned char b_216;          // +0x216 controlled computer player (0x5A0640)
     void M_5EA1F0(int id);
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
     void M_5EA9D0();
     TB5Obj* Get_5EA420(int id);
+    class TB5FormGroup* Find_5EB0F0(int id);
     void GetRate_5CE1C0(unsigned char kind, float* out);
     void RateUp_5CE280(unsigned char kind);
     void RateDown_5CE3F0(unsigned char kind);
@@ -272,6 +281,9 @@ public:
 class TB5List104 { public: void M_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
 class TB5Obj1658 {
 public:
+    char pad_000[0x104];
+    int doctrine_104;             // +0x104 (0x5A0640)
+    int Get_562EE0(int index);    // goal value (0x5A0640)
     void M_55EB20(int a1, int a2);
     void M_5603C0(int a1);
     void M_569DD0(int a1, int a2);
@@ -302,6 +314,9 @@ public:
     void M_579600(int a1);
     void M_583E60(int a1);
     int Get_579640(int index);
+    int Get_579580();             // total civilians (0x5A0640)
+    const char* StepName_573680();
+    int Get_580E50(int i);        // gatherer count i (0x5A0640)
     int M_580180(int a1);
     void M_580B30(int a1, int a2, int a3);
     char pad_04[0x564 - 4];
@@ -321,9 +336,26 @@ public:
     TB5List104 list_104;          // +0x104
     char pad_105[0x1658 - 0x105];
     TB5Obj1658 obj_1658;          // +0x1658
+    char pad_1760[0x3f4c - 0x1760];   // +0x3720 resource module (C_vt629AB0)
+    short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop
+    short rulesFired_3f4e;        // +0x3F4E rules fired per loop
+    int loopMs_3f50;              // +0x3F50 ms per loop
+    char pad_3f54[0x41d4 - 0x3f54];   // +0x40E4 tactical module (TB5View40E4)
+    C_vt629C38* group_41d4;       // +0x41D4 (module +0xF0) selected AI group
+    char pad_41d8[0x5004 - 0x41d8];
+    int lastMs_5004;              // +0x5004 last update ms
+    int aveMs_5008;               // +0x5008 average update ms
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object
     int M_56BDF0(int a1, int a2, int a3);
     int M_56BE30(int a1, int a2, int a3, int a4, int a5);
+};
+// Formation group returned by the world's 0x5EB0F0 (0x5A0640).
+class TB5FormGroup {
+public:
+    virtual void V00();
+    virtual float* Pos_04();
+    char pad_04[0xc4 - 4];
+    int id_c4;                    // +0xC4
 };
 class TB5Obj84 {
 public:
@@ -423,7 +455,8 @@ public:
     char pad_1060[4];
     float time_1064;              // +0x1064 accumulated tick time
     TB5View* view_1068;           // +0x1068
-    char pad_106c[0x1674 - 0x106c];
+    char lines_106c[6][0x100];    // +0x106C status lines (0x5A0640)
+    char pad_166c[0x1674 - 0x166c];
     S538660* res_1674;            // +0x1674
     char pad_1678[0x16c0 - 0x1678];
     class C_cluster_593D30* obj_16c0;   // +0x16C0 tech-tree link tables
@@ -566,6 +599,7 @@ public:
     void Add_5A3760(int index, float value);
     void Sub_5A3810(int index, float value);
     int Check_5A02C0(int index);
+    char* Status_5A0640(int line); // AI debug status line 1..6
     int M_5A5B90();
     void Base_4AACE0(char st);
     int M_5A5890();

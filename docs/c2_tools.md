@@ -6,15 +6,16 @@ to stderr, and documented the rules it found. Their compiler is ours (12.00.8804
 `285def38a91292497921fbfb032a889e0e1756fc`), so their patches apply unchanged. All credit for the patches,
 the parsers and the rules below goes to gta2_re (`refs/gta2_re/Scripts/{regalloc,flowopt,inline_budget,
 x87_sched}/README.md`, `refs/gta2_re/docs/matching_quirks.md`). gta2_re has no licence, so none of their
-code is copied here: `Scripts/c2/c2.py` runs their scripts in place from `refs/gta2_re`.
+code is copied here: `Scripts/c2/c2.py` runs their scripts in place from `refs/gta2_re`. The register
+allocator log (`ralog`) is our own patch, `Scripts/c2/rapatch.py`, written on their reversed addresses.
 
 The patches only add logging. With every tree, match.py gives the same `[N/N]` and the same bytes for every
-function, WIPs included (checked on 4 TUs, 273 functions).
+function, WIPs included (checked on 4 TUs, 273 functions; ranames on 5 TUs, 252 functions).
 
 ## Usage
 
 ```sh
-Scripts/c2/ralog.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # register allocator (-l: also local picks)
+Scripts/c2/ralog.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # register allocator, named (-l: also local picks)
 Scripts/c2/jumps.sh Source/sim/C_vt61C8E4.cpp 0x404850      # cross-jumping (-v: instruction dumps)
 Scripts/c2/inl.sh   Source/ui/Path_496480.cpp 0x496480 -a   # inliner budget (-a: also free sites)
 Scripts/c2/sched.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # scheduler windows (-r: ready lists)
@@ -45,7 +46,8 @@ root is `__file__/../..`. setup creates a stand-in root, `build/c2/_root`:
 
 So their builders write `build/c2/<variant>/VC98/Bin/` (symlinks plus a patched `C2.DLL`): `stock`, `log` and
 `fast` (x87_sched/setup.py), `ralog` (regalloc/patch_c2.py), `cjlog` (flowopt/patch_c2.py) and `inline`
-(inline_budget/setup.py). setup also gives each tree `VC98/Include` and `Common` links, so
+(inline_budget/setup.py). setup also builds `ranames` (ours: a copy of `stock` with `rapatch.py` applied to the
+stock `C2.DLL`; `ralog.sh` uses it). setup also gives each tree `VC98/Include` and `Common` links, so
 `VC6_ROOT=build/c2/<variant> Scripts/match.py ...` works too. To build another of their variants, run its
 script from the stand-in root, then compile with `c2.py raw`:
 
@@ -70,13 +72,26 @@ Not ported:
 
 ### ralog: global register allocation (colour pass)
 
-One line per live range, in the order C2 colours them:
+One row per colour decision, in the order C2 makes them, then the score terms that produced it:
 
 ```
-    4  prio=14    tie=5     w=8    k=0xa0804  -> esi  eax:1
+    3  prio=96    tie=584   w=16   -> ebx  edi:-2                   temp (k=0x3) def L3343  'REG340->M_4BDFB0(1, name, ...'
+             terms: own edi-2
+    4  prio=80    tie=10    w=64   -> ebp  eax:2 ecx:-12 ebp:2400   this (local, k=0xa0804) def L3215  '{'
+             terms: only ebp+2400 sel@L3219 (prio=-56 w=24); nb ecx+1 temp@L3355; nb eax+2 r@L3274; own ecx-13
 ```
 
-- **Order:** priority descending, then tie descending.
+- **Who:** the variable the live range belongs to, its kind and the file lines of the instructions that define
+  it at colour time, with the first one's source text. Kinds: `local` (`this` is a local: it is copied from
+  ecx), `param`, `global`, `temp` (a compiler temp without a name: a CSE, a multiply/strength-reduction
+  copy, a loop pointer) and constants, shown as `#value`. A named front-end temp prints as `$T...`.
+  A parameter's definition is its load from the stack, usually at its first use; `this`' is the `{` line.
+- **Webs and pieces:** one variable can have several live ranges. `web i/n` marks ranges the web pass built
+  (one per group of definitions reaching common uses, such as three separate `for (i = ...)` loops).
+  `split piece` marks a range the splitter made after a failed colouring (not seen in the web pass). The def
+  lines tell them apart.
+- **Order:** priority descending, then tie descending. Split pieces are re-inserted, so a later row can have
+  a higher priority.
 - **prio:** the sum over blocks of `N_b * 2^loopdepth * (savings in b)`. A load or store of the
   variable saves 2. N_b is the number of live ranges referenced in the block. A block the range is only
   live through counts -1 instead of its savings. More uses in busy blocks or in loops raise it; being
@@ -84,19 +99,32 @@ One line per live range, in the order C2 colours them:
 - **tie:** a counter that runs over the blocks in order and backwards within each block, read at the
   range's definition. In one block, the value defined earlier gets the higher tie. A redefinition in a
   later block beats one made only earlier.
-- **Scores:** only the nonzero ones are printed. Each register's score is minus the range's own
-  preferences for it (copies from or to that physical register, such as a call result in eax), plus the
-  preferences of uncoloured neighbours, plus 100 times the priority of a neighbour that can only use it.
-  The allowed register with the lowest score wins. On a tie the earlier one in
-  **eax, ecx, edx, esi, edi, ebx, ebp** wins.
-- **k:** 0xa0804 / 0x20a04 are named variables, 0x3 / 0x103 compiler temps, 0x100d constants.
-  A variable gets a live range only if its uses reach another block. Single-block locals are folded into
+- **w:** the weight `[lr+0x3C]`, the sum of the savings scaled by the loop weight. It only matters as a
+  neighbour's term below.
+- **Scores:** only the nonzero ones are printed. The allowed register with the lowest score wins. On a
+  tie the earlier one in **eax, ecx, edx, esi, edi, ebx, ebp** wins. `terms:` lists each part of the sum:
+  - `own r-n`: the range's own preference for r (a copy from or to r, such as a call result in eax or
+    `this` from ecx; it grows by 1 per priority pass, so a range that was split collects more);
+  - `nb r+n <who>`: a neighbour (an interfering range with w > 0, i.e. not yet coloured) prefers r;
+  - `only r+100*w <who> (prio, w)`: a neighbour that has exactly one allowed register, r. The term is 100
+    times the neighbour's **w** (`[nb+0x3C]`), not its priority. Such neighbours are often constants
+    (`#0`) or low-priority parameters that are kept for a later, cheaper colouring.
+  `<who>` is `name@L<first def line>`.
+- A variable gets a live range only if its uses reach another block. Single-block locals are folded into
   expression temps.
-- **`-l`:** shows the local picks (`@L`). Expression temps get registers in IL order: first a copy hint,
-  then a **round robin over eax, ecx, edx**. The cursor is reset once per function, not per block. A
-  temp's register therefore depends on how many picks came before it. Blocks that cross-jumping later
+- **`-l`:** adds the local picks: `@L <reg> <rr|pref|any> cur=<n> L<line> 'source'`. Expression temps get
+  registers in IL order: first a copy hint (`pref`), then a **round robin over eax, ecx, edx** (`rr`;
+  `any` is the fallback when all three are busy). The cursor is reset once per function, not per block.
+  A temp's register therefore depends on how many picks came before it. Blocks that cross-jumping later
   deletes still made their picks.
-- The log has no variable names. Match ranges to variables by register and order against the listing.
+- **Lines:** C2 numbers a function's lines from its opening `{` (= 1). The tools add the `{`'s file line
+  minus 1, found from the /FAs listing's first `; N :` line (real file lines, also after a mid-file
+  `#include`) and a scan back to the brace. A line marked `?` has no code in the listing. (C2's own
+  absolute line, `[func+0x24] + n`, is wrong after a mid-file `#include`: that was the "+208" of batch 47;
+  `-l` now prints the relative line mapped the same way.) jumps.sh uses the same mapping.
+
+Raw lines (`build/c2/out/ralog/last.log`) are documented in `rapatch.py`'s docstring. `@D` lines (web
+binding) come before their function's `@F`.
 
 ### jumps: FlowOpts cross-jumping (tail merging)
 
@@ -209,6 +237,49 @@ What the tools showed on the batch-45 near misses, and whether the lever they po
   The tool turns "swap ebx/ebp" into a priority gap. None of the source levers tried in this batch
   (literal arguments, local pointers, block scopes) closed that gap. Finding which range is the prio-2
   "only ebx" neighbour needs the priolog variant (`c2.py raw priolog`) or more logging.
-- Awkward: ralog and jumps have no variable names or source lines for ranges, and match.py's diff counts
+- Awkward (ralog has names and lines since round 2): ralog and jumps have no variable names or source lines for ranges, and match.py's diff counts
   relocation noise. For before/after comparisons, a normalized instruction diff is more useful (difflib
   over capstone text with jump targets and relocations masked).
+
+## Worked examples (batch 47)
+
+- **ralog names a CSE temp as the register thief.** On 0x4F1440, `this` (prio 80, `ecx:-12`) lost ebx to a
+  compiler temp (k=0x3, prio 96, `edi:-2`): the cached `names[i]` of the registry-save loop, copied into edi
+  for two inline strlens. Matching the original's second `strlen(names[i])` (a source bug: the address is
+  saved with the name's length) raised that temp's weight and flipped `this` from ebx to ebp. The tool turns
+  "ebx/ebp swapped" into "which range was coloured first"; no source lever was found yet to lower the temp.
+- **Scheduling around a float compare can come from the constant's form.** 0x4701F0: `dist < 5.0f` let the
+  scheduler put both x87 ops before the flag `|=`; comparing with the rdata global (`g_6209ec`, same bytes)
+  interleaves them like the original. Likewise `t * dist / 3.0f` became `fmul [1/3]`; dividing by the global
+  `g_6209e8` keeps `fdiv dword`.
+- **slotlog shows why a frame is shifted.** `cd build/c2/_root && ../../../venv/bin/python
+  Scripts/regalloc/slotlog.py` builds the variant once; `Scripts/c2/c2.py raw slotlog <file.cpp>` then prints
+  `@SLOT name size refs` per function in frame order (lowest first). On 0x458120 it showed our `curId` ranking
+  late (refs=3) where the original's slot order puts it 4th: the slot shift there follows from register
+  choices (fewer memory refs), not from declaration order, so source reordering cannot fix it directly.
+- `sched.sh` printed nothing for constructors (`??0...`): its function filter did not match the log's
+  `@F ... X::X(...)` line. Fixed: ctors and dtors are found as `X::X(` / `X::~X(` in every tool.
+- **ralog -l line numbers shifted after a mid-file `#include`** (fixed, see "Lines" under ralog). In C_vt627094.cpp (headers included just
+  before 0x527B60) the `line=` values were a constant 208 lower than the file's lines; find the offset from
+  the function header line before mapping picks to statements. On 0x527B60 the picks showed the toggles'
+  temps as the place where the round-robin count differs: a version with an `unsigned char off` local made
+  the later x/y adds pick the original's registers, the faithful toggle code (`c = g_65e3c7` twice, which C2
+  hoists into cl like the original) left the cursor one pick behind. The missing pick is in a block whose
+  bytes already match, so it must come from code that was emitted and then deleted; not found yet.
+
+## Worked examples (c2 tools round 2)
+
+What the named ralog and the ctor-aware sched.sh say about three WIPs (no source changes made):
+
+- **0x4F1440** (`C_vt6251E4::M_4F1440`): row 3, the compiler temp (k=0x3, prio 96, `own edi-2`) defined at
+  L3343, `REG340->M_4BDFB0(1, name, names[i], strlen(names[i]) + 1)`: the cached `names[i]` of the
+  registry-save loop. It is coloured before `this` (prio 80) and takes ebx. `this` then gets ebp although
+  `sel` (w=24, only ebp) adds +2400 there: every other register is taken or worse.
+- **0x570BF0** (`C_vt629C38::Task_570BF0`): the "prio-2 only-ebx neighbour" is the constant **0** (`#0`,
+  prio -190, w=2): +200 to ebx for t (web 1/4, `t = player->Get_410F20(f_fc)` at L533) and for every other
+  range live with it. t takes ebp. The same term is in the scores of `this`, `ai` and the loop temps.
+- **0x447E00** (`C_vt61EEA0_447E00` ctor): sched.sh now prints its windows. The only difference is in window
+  55, the preheader of `for (i = 0; i < 3; i++)` (L353): three nodes of equal priority 4 (`xor ebp, ebp`,
+  `mov edi, 115`, `lea ebx, [esi+2100]`) stay in IL order. The original has the `lea` before `mov edi`, so
+  its IL already had them in that order: a codegen order difference, not a scheduler one.
+

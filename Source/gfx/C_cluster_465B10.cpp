@@ -64,6 +64,232 @@ int C_cluster_465B10::Find_465BB0(int id)
     return -1;
 }
 
+// 0x465BE0 — line / column formation (types 1, 2, 7, 8): split each rank
+// into rows (0x465630 / 0x4656D0 grids, wider ranks re-split against the
+// widest), grow the slot and row-table arrays, then lay every rank out row by
+// row along -z (staggered by a quarter step for mode a5 == 1, z-spread for
+// a6 == 1), cycling the rank's unit classes through the 0x66D3E4 counters;
+// finally re-lay the group (0x4678E0) and assign units (0x467110 / 0x467310).
+// WIP: full size (2128/2128 B, ~110 normalized diff lines), structure and frame
+// match; the rest is scheduling/register choice in the row and slot loops: the
+// original keeps row in edi and the rank node in esi there (ours reload them),
+// stores pos_10 as two direct stores + lea (ours lea first) and pushes the
+// operator* / operator+ temporaries in a different order (half temp [esp+0x38]
+// vs ours [0x40]).
+extern void __cdecl sub_465630(int n, int* cols, int* rows);
+extern void __cdecl sub_4656D0(int n, int* rows, int* cols);
+extern int g_66d3e4[50];
+extern const float g_6209f0;   // 5.0
+extern const float g_6209f4;   // 3.0
+#define RankW(p) (*(float*)((char*)(p) + 0x20))
+static inline void VZero3(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+static inline void VSub(Vector3& a, const Vector3& b) { a.x -= b.x; a.y -= b.y; a.z -= b.z; }
+#pragma intrinsic(memset)
+WIP_FUNC(0x465BE0)
+int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int a5, int a6)
+{
+    int r = 0;
+    if (!g || g->count_d0 <= 0)
+        return 0;
+    if (mode <= 0 && a3 <= 0)
+        return 0;
+    int cols[4];
+    int rows[4];
+    int i;
+    for (i = 0; i < 4; i++) {
+        rows[i] = 0;
+        cols[i] = 0;
+    }
+    float best = 0;
+    int bestRank = -1;
+    int nranks = 0;
+    S46A260* ranks = &g->ranks_174;
+    for (r = 0; r < 4; r++) {
+        C_cluster_469D80* rk = ranks->Find_46A500(r);
+        if (rk && rk->count_C > 0) {
+            nranks++;
+            if (mode != -1)
+                sub_465630(rk->count_C, &cols[r], &rows[r]);
+            else
+                sub_4656D0(rk->count_C, &cols[r], &rows[r]);
+            if (bestRank == -1 || RankW(rk) * cols[r] > best) {
+                bestRank = r;
+                best = RankW(rk) * cols[r];
+            }
+        }
+    }
+    if (bestRank != -1 && nranks > 1) {
+        for (r = 0; r < 4; r++) {
+            if (r == bestRank)
+                continue;
+            C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
+            if (!rk)
+                continue;
+            int n = rk->count_C;
+            if (n <= 0)
+                continue;
+            float w = RankW(rk) * n;
+            if (w <= best) {
+                cols[r] = n;
+                rows[r] = 1;
+                continue;
+            }
+            rows[r] = (int)ceil(w / best);
+            if (rows[r] <= 0)
+                rows[r] = 1;
+            cols[r] = rk->count_C / rows[r];
+            if (rk->count_C % rows[r] > 0)
+                cols[r]++;
+            while (cols[r] * rows[r] - rk->count_C > cols[r] && rows[r] > 1)
+                rows[r]--;
+        }
+    }
+    int maxCols = 0;
+    int total = 0;
+    for (i = 0; i < 4; i++) {
+        if (cols[i] > maxCols)
+            maxCols = cols[i];
+        total += rows[i];
+    }
+    int cells = total * maxCols;
+    if (cells > cap_08 && !Grow_469340(cells))
+        return 0;
+    if (total > field_20 && !Resize_4694B0(total))
+        return 0;
+    for (i = 0; i < cap_08; i++)
+        slots_0c[i].field_40 = 0;
+    count_04 = 0;
+    if (mode != -1)
+        type_00 = 1;
+    else if (a6 == 1)
+        type_00 = 8;
+    else
+        type_00 = (a5 == 1) ? 7 : 2;
+    field_2c = 0;
+    cols_14 = maxCols;
+    rows_18 = total;
+    field_24 = total;
+    int row = 0;
+    int slot = 0;
+    float yoff = 0;
+    float prev = 0;
+    for (r = 0; r < 4; r++) {
+        C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
+        if (!rk || rk->field_24 <= 0)
+            continue;
+        int cls = (rk->field_24 == 1) ? -1 : 0;
+        memset(g_66d3e4, 0, sizeof(g_66d3e4));
+        Vector3 origin;
+        origin.x = 0;
+        origin.y = 0;
+        origin.z = 0;
+        Vector3 dir;
+        dir.x = 0;
+        dir.y = 0;
+        dir.z = -1.0f;
+        Vector3 step;
+        step = dir * RankW(rk);
+        if (a5 == 1) {
+            step.x += step.x;
+            step.y += step.y;
+            step.z += step.z;
+        }
+        if (yoff > 1e-7f && prev > 1e-7f && RankW(rk) > prev)
+            yoff += RankW(rk) - prev;
+        for (int k = 0; k < rows[r]; k++) {
+            int n = cols[r];
+            if (rows[r] > 1 && k == rows[r] - 1)
+                n = rk->count_C - cols[r] * (rows[r] - 1);
+            Vector3 pos;
+            pos = step * (float)(n / 2) + origin;
+            if (a5 == 1) {
+                if (row % 2 == 0)
+                    VSub(pos, step / 4.0f);
+                else
+                    pos += step / 4.0f;
+            } else if (n % 2 == 0)
+                VSub(pos, step / 2.0f);
+            tables_28[row].Reset_465AE0();
+            tables_28[row].Init_465940(n, row);
+            *(float*)&tables_28[row].field_10 = yoff;
+            for (int j = 0; j < n; j++) {
+                slots_0c[slot].id_00 = -1;
+                slots_0c[slot].dir_04 = pos;
+                if (a6 == 1) {
+                    float d = g_6209f0 * 0.5f - (g_6209f0 - g_6209f4) * row * 0.5f / total;
+                    if (slots_0c[slot].dir_04.z < 0.0f)
+                        slots_0c[slot].dir_04.z -= d;
+                    else
+                        slots_0c[slot].dir_04.z += d;
+                }
+                VZero3(slots_0c[slot].pos_10);
+                VZero3(slots_0c[slot].pos_1c);
+                slots_0c[slot].field_28 = g_6645c4->field_41c->world_time_10;
+                slots_0c[slot].field_2c = 0;
+                slots_0c[slot].field_30 = row;
+                slots_0c[slot].used_34 = 0;
+                slots_0c[slot].field_40 = 1;
+                slots_0c[slot].rank_38 = r;
+                if (cls > -1)
+                    slots_0c[slot].field_3c = rk->arr_28[cls];
+                else
+                    slots_0c[slot].field_3c = -1;
+                tables_28[row].Set_4659A0(j, slot);
+                VSub(pos, step);
+                slot++;
+                if (cls > -1) {
+                    g_66d3e4[cls]++;
+                    if (rk->field_24 != 2 || j < n - 1)
+                        cls++;
+                    if (cls >= rk->field_24)
+                        cls = 0;
+                    if (g_66d3e4[cls] >= rk->arr_F0[cls]) {
+                        int start = cls;
+                        cls++;
+                        if (cls >= rk->field_24)
+                            cls = 0;
+                        while (cls != start) {
+                            if (g_66d3e4[cls] < rk->arr_F0[cls])
+                                break;
+                            cls++;
+                            if (cls >= rk->field_24)
+                                cls = 0;
+                        }
+                        if (cls == start)
+                            cls = -1;
+                    }
+                }
+            }
+            count_04 += n;
+            row++;
+            if (a5 == 0) {
+                yoff += RankW(rk);
+                prev = RankW(rk);
+            } else {
+                float h = RankW(rk) + RankW(rk);
+                yoff += h;
+                prev = h;
+            }
+        }
+    }
+    int grid = 0;
+    if ((type_00 == 2 || type_00 == 8 || type_00 == 7) && *a4 == 1)
+        grid = 1;
+    int t = 0;
+    Layout_4678E0(g, &t, grid);
+    if (t == 0) {
+        Reset_4670E0();
+        if (total_10 > 0 && a4 && grid == 1) {
+            Assign_467110(g, a4);
+            return grid;
+        }
+        Assign_467310(g);
+    }
+    return 1;
+}
+#pragma function(memset)
+#undef RankW
+
 // 0x466430 — box formation (type 4): ranks 3..0 are placed as nested rings
 // (0x468CF0 into the 0x66D7E8 point table), each ring one spacing wider;
 // the grid is the box width, then the group is re-laid (0x4678E0).

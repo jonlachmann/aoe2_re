@@ -18416,8 +18416,8 @@
    {
     "address": "0x46ECF0",
     "name": "sub_46ECF0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/gfx/C_vt620A64.cpp"
    },
    {
     "address": "0x46B270",
@@ -55977,8 +55977,8 @@
    {
     "address": "0x56E5E0",
     "name": "sub_56E5E0",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt629B74.cpp"
    },
    {
     "address": "0x408650",
@@ -62380,8 +62380,8 @@
    {
     "address": "0x5A0640",
     "name": "sub_5A0640",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x4AAEA0",
@@ -63007,8 +63007,8 @@
    {
     "address": "0x5A0640",
     "name": "sub_5A0640",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x4AAEA0",
@@ -66035,8 +66035,8 @@
    {
     "address": "0x5B2F20",
     "name": "sub_5B2F20",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62C1E0.cpp"
    },
    {
     "address": "0x5B4240",
@@ -71517,7 +71517,7 @@
    {
     "address": "0x46FC10",
     "name": "sub_46FC10",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/C_vt620A64.cpp"
    },
    {
@@ -71721,8 +71721,8 @@
    {
     "address": "0x527B60",
     "name": "sub_527B60",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt627094.cpp"
    }
   ],
   "extra_methods": []
