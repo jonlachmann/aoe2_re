@@ -1,7 +1,7 @@
 // S7CE0 — type-0x46 base part (+0x000..+0x1B7) of the object-type record
 // (the type-0x50 record built as T5961B0 by 0x59B8A0 is 0x214 bytes; see
 // sim/C_vt62B0A8.hpp). Copy 0x474F00/0x597BB0, load 0x4750D0/0x597CE0
-// (bodies in sim/free_sim.cpp).
+// (597BB0/597CE0 bodies now in sim/S7CE0.cpp).
 #pragma once
 
 struct S7CE0Cost {          // 6 bytes

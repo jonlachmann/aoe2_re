@@ -4,8 +4,8 @@ catalog, symbol strings, and call-site object identity in the lifted code.
 Regenerate when a vtable or name is recovered. Machine-readable forms:
 `data/function_map.json` and `data/class_map.json`.
 ## What is evidence-backed
-- 7524 real function starts (`entry_kind == start`; the catalog's other
-  11614 entries are interior/alias fragments).
+- 7523 real function starts (`entry_kind == start`; the catalog's other
+  11615 entries are interior/alias fragments).
 - 221 vtable classes recovered; 1887 distinct functions are
   virtual slots. This is real class membership (constructor writes the vtable).
 - 310 non-virtual classes inferred from call-site `ecx` identity:
@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6047 |
-| wip | 471 |
+| matched | 6059 |
+| wip | 473 |
 | verified | 0 |
-| lifted | 1006 |
+| lifted | 991 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -38,7 +38,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61C9D4` | `C_vt61C9D4` | 24 | 0 | — | 24 | 0 |
 | `0x61CAB4` | `C_vt61CAB4` | 8 | 0 | — | 8 | 0 |
 | `0x61CB58` | `C_vt61CB58` | 24 | 0 | — | 24 | 0 |
-| `0x61CC40` | `C_vt61CC40` | 24 | 1 | — | 23 | 2 |
+| `0x61CC40` | `C_vt61CC40` | 24 | 1 | — | 24 | 1 |
 | `0x61CD2C` | `C_vt61CD2C` | 24 | 1 | — | 24 | 1 |
 | `0x61CE24` | `C_vt61CE24` | 204 | 1 | — | 189 | 16 |
 | `0x61D1D8` | `C_vt61D1D8` | 25 | 0 | — | 25 | 0 |
@@ -68,7 +68,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61DEB8` | `C_vt61DEB8` | 16 | 1 | — | 17 | 0 |
 | `0x61DF78` | `C_vt61DF78` | 87 | 3 | basegame | 89 | 1 |
 | `0x61E15C` | `C_vt61E15C` | 1 | 1 | — | 2 | 0 |
-| `0x61E328` | `C_vt61E328` | 214 | 0 | — | 194 | 20 |
+| `0x61E328` | `C_vt61E328` | 214 | 0 | — | 195 | 19 |
 | `0x61E8A0` | `C_vt61E8A0` | 5 | 1 | — | 5 | 1 |
 | `0x61E8C0` | `C_vt61E8C0` | 1 | 1 | — | 2 | 0 |
 | `0x61E948` | `C_vt61E948` | 1 | 1 | — | 2 | 0 |
@@ -85,7 +85,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61FB64` | `C_vt61FB64` | 89 | 1 | panel_ez | 88 | 2 |
 | `0x61FD48` | `C_vt61FD48` | 89 | 0 | panel_ez | 86 | 3 |
 | `0x61FEAC` | `C_vt61FEAC` | 89 | 1 | panel_ez | 87 | 3 |
-| `0x620090` | `C_TribeTechHelpScreen` | 87 | 5 | TribeTechHelpScreen, panel_ez | 83 | 9 |
+| `0x620090` | `C_TribeTechHelpScreen` | 87 | 5 | TribeTechHelpScreen, panel_ez | 84 | 8 |
 | `0x620274` | `C_TribePopUpHelp` | 62 | 0 | TribePopUpHelp | 58 | 4 |
 | `0x6203EC` | `C_vt6203EC` | 89 | 1 | panel_ez | 88 | 2 |
 | `0x6205D0` | `C_vt6205D0` | 190 | 0 | — | 182 | 8 |
@@ -101,7 +101,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x621110` | `C_vt621110` | 25 | 1 | — | 21 | 5 |
 | `0x621200` | `C_vt621200` | 25 | 1 | — | 21 | 5 |
 | `0x6213C0` | `C_vt6213C0` | 15 | 2 | — | 12 | 5 |
-| `0x621518` | `C_vt621518` | 214 | 0 | — | 194 | 20 |
+| `0x621518` | `C_vt621518` | 214 | 0 | — | 195 | 19 |
 | `0x6218FC` | `C_vt6218FC` | 42 | 1 | — | 42 | 1 |
 | `0x621A28` | `C_vt621A28` | 194 | 0 | — | 174 | 20 |
 | `0x621E20` | `C_vt621E20` | 6 | 1 | — | 7 | 0 |
@@ -133,7 +133,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x623804` | `C_vt623804` | 2 | 0 | — | 2 | 0 |
 | `0x62388C` | `C_vt62388C` | 2 | 0 | — | 2 | 0 |
 | `0x623920` | `C_vt623920` | 2 | 1 | — | 3 | 0 |
-| `0x6239A8` | `C_vt6239A8` | 13 | 1 | — | 5 | 9 |
+| `0x6239A8` | `C_vt6239A8` | 13 | 1 | — | 6 | 8 |
 | `0x623A5C` | `C_vt623A5C` | 2 | 0 | — | 2 | 0 |
 | `0x623AE4` | `C_vt623AE4` | 8 | 1 | — | 7 | 2 |
 | `0x623B20` | `C_vt623B20` | 2 | 1 | — | 2 | 1 |
@@ -147,7 +147,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6244B8` | `C_vt6244B8` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624614` | `C_vt624614` | 87 | 2 | panel_ez | 87 | 2 |
 | `0x624770` | `C_scr_cred` | 73 | 1 | scr_cred | 70 | 4 |
-| `0x624914` | `C_scr_game` | 87 | 1 | panel_ez, scr_game | 83 | 5 |
+| `0x624914` | `C_scr_game` | 87 | 1 | panel_ez, scr_game | 84 | 4 |
 | `0x624AF4` | `C_vt624AF4` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624CD0` | `C_vt624CD0` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624E2C` | `C_vt624E2C` | 87 | 0 | panel_ez | 85 | 2 |
@@ -310,11 +310,11 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_439D70` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_43A0A0` | this-edge component with no rooted object identity | 5 | 5 | 0 |
 | `C_cluster_43A580` | this-edge component with no rooted object identity | 4 | 4 | 0 |
-| `C_cluster_43A660` | this-edge component with no rooted object identity | 4 | 1 | 3 |
+| `C_cluster_43A660` | this-edge component with no rooted object identity | 4 | 2 | 2 |
 | `C_cluster_43D310` | this-edge component with no rooted object identity | 3 | 3 | 0 |
 | `C_cluster_43D450` | this-edge component with no rooted object identity | 5 | 5 | 0 |
 | `C_cluster_43EB30` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_43EB70` | this-edge component with no rooted object identity | 4 | 2 | 2 |
+| `C_cluster_43EB70` | this-edge component with no rooted object identity | 4 | 3 | 1 |
 | `C_cluster_441120` | this-edge component with no rooted object identity | 3 | 3 | 0 |
 | `C_cluster_4412B0` | this-edge component with no rooted object identity | 7 | 6 | 1 |
 | `C_cluster_441B40` | this-edge component with no rooted object identity | 4 | 3 | 1 |
@@ -572,7 +572,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | sim | 2229 |
 | ui | 2162 |
 | app | 735 |
-| game | 645 |
+| game | 644 |
 | gfx | 582 |
 | crt | 543 |
 | engine-late | 470 |
@@ -585,7 +585,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | sim | 2227 |
 | ui | 2165 |
 | app | 735 |
-| game | 647 |
+| game | 646 |
 | gfx | 576 |
 | crt | 543 |
 | engine-late | 470 |
@@ -599,11 +599,11 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | app | 299 | 285 | 10 | 4 |
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 165 | 17 | 100 |
-| game | 425 | 395 | 21 | 9 |
-| gfx | 380 | 321 | 28 | 31 |
+| game | 424 | 395 | 22 | 7 |
+| gfx | 380 | 321 | 29 | 30 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1212 | 1043 | 91 | 78 |
-| ui | 1161 | 995 | 97 | 69 |
+| sim | 1212 | 1044 | 91 | 77 |
+| ui | 1161 | 999 | 96 | 66 |
 | xaudio | 138 | 114 | 14 | 10 |
 
 ## Skeleton tree
