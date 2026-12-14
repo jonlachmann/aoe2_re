@@ -46,20 +46,15 @@ C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
 // 0x4C0330 — run the 4C0380 reset, then repeat 4C0630 a random-scaled count
 // based on the +0x38 start and +0x3C range; returns 1.
 //
-// WIP: random-scale math only. The original inlines one-operand `imul ecx`
-// with eax=0x80010003, then `add edx,ecx; sar edx,0xE` and a sign fixup
-// (80 vs 69). Writing `__int64 v = (__int64)(rand()*span) * 0x180010003`
-// instead made VC6 call the allmul helper (push/push/push/push/call); candidate
-// division/multiply shapes still to try before spending more here.
-WIP_FUNC(0x4C0330)
+// The random-scale math needs rand in the *left* operand of the multiply, so
+// VC6 emits `call rand; mov ecx,eax` then derives (f3c - start) into eax; the
+// inlined `/32767` one-operand imul and sign fixup then land byte-exact.
+MATCH_FUNC(0x4C0330)
 char C_vt6236D0::M_4C0330()
 {
     M_4C0380();
     int start = f38;
-    int span = f3c - start;
-    int r = sub_5FCA45();
-    __int64 v = (__int64)(r * span) * 0x180010003;
-    int d = (int)(v >> 46);
+    int d = (sub_5FCA45() * (f3c - start)) / 32767;
     int count = start + d;
     for (int i = count; i > 0; i--)
         M_4C0630();
