@@ -10,8 +10,7 @@ extern void __cdecl Hook_4378C0(void* a1, int a2, void* a3);
 extern void __cdecl Hook_4378C0_2Arg(void* a1, int a2);
 extern unsigned int (__stdcall *cv_61c3c8)();
 
-// 0x440B30 — install the vtable at 0x61E948 and forward to 0x440F00.
-extern void sub_440F00();
+// 0x440B30 — install the vtable at 0x61E948 and forward to the 0x440F00 body.
 #include "game/T440B30.hpp"
 
 // Scalar deleting destructor wrappers.
@@ -66,7 +65,7 @@ MATCH_FUNC(0x440B30)
 void T440B30::Other_440B30()
 {
     *(void**)this = (void*)0x61E948;
-    sub_440F00();
+    ((C_vt61E948*)this)->M_440F00();
 }
 
 // 0x440B40..0x440CC0 — five toggle setters on the same object: when the +0x2C
@@ -258,6 +257,29 @@ void C_vt61E948::M_440D40(char* a1, int a2)
     }
 }
 #pragma function(strcpy)
+
+// 0x440F00 — teardown body: only with +0x0C set, log the probe path, run the
+// 0x440C40 probe close, log the clear state, then fclose/clear +0xCE8 and
+// clear the +0x1C found flag.
+extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
+MATCH_FUNC(0x440F00)
+void C_vt61E948::M_440F00()
+{
+    if (field_0c)
+    {
+        if (probe_path && !field_2c)
+            Hook_4378C0(this, (int)ADDR(0x6514c4), probe_path);
+        M_440C40();
+        if (!field_2c)
+            Hook_4378C0_2Arg(this, (int)ADDR(0x6514b0));
+        if (field_ce8)
+        {
+            sub_5FCD00(field_ce8);
+            field_ce8 = 0;
+        }
+        field_1c = 0;
+    }
+}
 
 // 0x440F70 — stdcall: the log-format table for flag (0x6514FC set / 0x6514E4
 // clear) passed to the 0x4378C0 logger by the probe members above.

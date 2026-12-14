@@ -223,18 +223,22 @@ void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
 // 0x4C0910 — step one tile along direction dir%3 (0:-y, 1:+x, 2:+y, 3:-x)
 // inside the width/3 x height/3 band; return 1 when the stepped cell's byte at
 // pool_2c[y][x] equals terr, storing the new x/y, else 0.
+// WIP: modulo arm folds q*4 - q down to 3q (lea [q+q*2]; sub) where the
+// original keeps lea [q*4]; sub; neg; add; tried q*4 separate locals, d += q-q*4,
+// named -3q forms and unsigned -3u, all fold. Also the goto-fail epilogue lands
+// before the success tail (original keeps success first and fail after it).
 WIP_FUNC(0x4C0910)
 char C_vt6236D0::M_4C0910(int dir, int* px, int* py, int terr)
 {
-    int y = *py;
     int x = *px;
+    int y = *py;
     int d = dir;
     char* row;
     unsigned char cell;
     if (d > 3)
     {
         unsigned q = (unsigned)(d - 1) / 3;
-        d += q * -3;
+        d += q - q * 4;
     }
     if (d < 0)
     {
