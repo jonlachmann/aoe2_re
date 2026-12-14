@@ -123,4 +123,5 @@ public:
     void Assign_467110(TFormGroup* g, int* mode);
     void Assign_467310(TFormGroup* g);
     void Normalize_4676F0(float len);
+    void M_468560(TFormGroup* g);      // 0x468560 (body decoded, not yet matched)
 };

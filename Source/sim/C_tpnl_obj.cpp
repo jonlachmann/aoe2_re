@@ -133,8 +133,9 @@ void C_tpnl_obj::DrawLine_524130(int row, int icon, int mode, int a, int b)
 
 // 0x524300 — call the idle bookkeeping helper 0x4A1CD0 on this, then (the
 // original keeps a dead read of the comm object's +0x1D8) return 1.
-// WIP: /O2 folds the dead +0x1D8 load away here (ours 16 vs 24 bytes);
-// comma-expression/void forms still fold; needs a form that keeps the load.
+// WIP: /O2 folds the dead +0x1D8 load away here (ours 32 vs 24 bytes; a
+// volatile read survives but VC6 picks ecx instead of the original's eax).
+// comma-expression/void forms still fold; needs a form that keeps eax.
 class S4A1CD0Fwd {
 public:
     void M_4A1CD0();
@@ -143,8 +144,8 @@ WIP_FUNC(0x524300)
 int C_tpnl_obj::M_524300(int a1, int a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
-    ((S4A1CD0Fwd*)this)->M_4A1CD0();
-    return (*(int*)((char*)*(int*)ADDR(0x6645c4) + 0x1d8), 1);
+    Hook_4A1CD0();
+    return (void)*(volatile int*)((char*)*(int*)ADDR(0x6645c4) + 0x1d8), 1;
 }
 
 // 0x524320 — first matching word pair in a small tag list.

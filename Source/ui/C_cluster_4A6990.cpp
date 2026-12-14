@@ -182,17 +182,20 @@ S4A6A30* S4A6A30::M_4A6A30()
 
 // 0x4A6A50 — at the tail of the +4 chain: 1 while the step index +0x18 is
 // before the last point of the entry (+0x10, else looked up by the +0x14 id).
-// WIP: only the loop shape differs: the original keeps `mov esi,ecx; jmp top`
-// (no rotation); while/for/goto/tail-recursion/comma forms all rotate under SP5.
+// WIP: only the loop shape differs: the original loads e/id from the INITIAL
+// this (not the tail), keeps a top-only test and jumps back to reload the
+// chain; while/for/goto/tail-recursion/comma forms all rotate under SP5.
 WIP_FUNC(0x4A6A50)
 int S4A6990::M_4A6A50()
 {
     S4A6990* p = this;
-    S4A6990* next;
-    S4A6Child* e;
-    int id;
-    while (next = p->field_04, e = p->field_10, id = p->field_14, next != 0)
-        p = next;
+    S4A6Child* e = p->field_10;
+    int id = p->field_14;
+    for (;;) {
+        if (!p->field_04)
+            break;
+        p = p->field_04;
+    }
     if (e == 0) {
         e = (S4A6Child*)g_6645c4->field_41c->FindPath_5EACB0(id);
         if (e == 0)

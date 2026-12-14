@@ -235,9 +235,10 @@ public:
     char arg_str_2f7ec[4][100];
     RmsCmd_4C7900* arg_cmd_2f97c[4];
 
+    void sub_4C65B0();
     void sub_4C6DE0(int a, char* s);
     int sub_4C6E50(char* s, char a);
-    bool sub_4C70C0(int tok, char* out);
+    char sub_4C70C0(int tok, char* out);
     char sub_4C70E0(char* tok, RmsCmd_4C7900** out);
     char sub_4C7190(int tok, int* out);
     char sub_4C7220(int tok, char* out);
@@ -263,6 +264,110 @@ extern int __cdecl sub_5FE1FC(char* buf, char* fmt, char* val);
 extern int __cdecl sub_4BE550(unsigned name, int a, char* out, int* v);
 extern void __cdecl sub_5FCD00(int a);
 extern void __cdecl sub_5FCC68(char* s);
+
+// 0x4C65B0 — register the built-in RMS command names (string ids 0x2134..0x2191,
+// command ids 0..0x5D with their argument types) into the sorted list at
+// +0x28854 through 0x4C7620, then balance the list into a tree (0x4C7730).
+// The derived 0x623BA8 setup 0x4CBD90 calls it as Base_4C65B0.
+MATCH_FUNC(0x4C65B0)
+void RmsParser_4C7900::sub_4C65B0()
+{
+    sub_4C7620(0x2134, 0, 1, 0, 0, 0);
+    sub_4C7620(0x2135, 1, 1, 0, 0, 0);
+    sub_4C7620(0x2136, 2, 1, 2, 0, 0);
+    sub_4C7620(0x2137, 3, 4, 0, 0, 0);
+    sub_4C7620(0x2138, 4, 4, 0, 0, 0);
+    sub_4C7620(0x2139, 5, 0, 0, 0, 0);
+    sub_4C7620(0x213a, 6, 0, 0, 0, 0);
+    sub_4C7620(0x213b, 7, 0, 0, 0, 0);
+    sub_4C7620(0x213c, 8, 2, 0, 0, 0);
+    sub_4C7620(0x213d, 9, 0, 0, 0, 0);
+    sub_4C7620(0x213e, 0xa, 5, 0, 0, 0);
+    sub_4C7620(0x213f, 0xb, 0, 0, 0, 0);
+    sub_4C7620(0x2140, 0xc, 0, 0, 0, 0);
+    sub_4C7620(0x2141, 0xd, 0, 0, 0, 0);
+    sub_4C7620(0x2142, 0xe, 0, 0, 0, 0);
+    sub_4C7620(0x2143, 0xf, 0, 0, 0, 0);
+    sub_4C7620(0x2144, 0x10, 0, 0, 0, 0);
+    sub_4C7620(0x2145, 0x11, 0, 0, 0, 0);
+    sub_4C7620(0x2146, 0x12, 2, 0, 0, 0);
+    sub_4C7620(0x217b, 0x47, 2, 2, 0, 0);
+    sub_4C7620(0x217c, 0x48, 2, 0, 0, 0);
+    sub_4C7620(0x2147, 0x13, 3, 0, 0, 0);
+    sub_4C7620(0x2148, 0x14, 0, 0, 0, 0);
+    sub_4C7620(0x2149, 0x15, 3, 0, 0, 0);
+    sub_4C7620(0x214a, 0x16, 2, 0, 0, 0);
+    sub_4C7620(0x214b, 0x17, 2, 0, 0, 0);
+    sub_4C7620(0x214c, 0x18, 2, 0, 0, 0);
+    sub_4C7620(0x214d, 0x19, 2, 0, 0, 0);
+    sub_4C7620(0x214e, 0x1a, 2, 0, 0, 0);
+    sub_4C7620(0x214f, 0x1b, 2, 0, 0, 0);
+    sub_4C7620(0x2150, 0x1c, 2, 0, 0, 0);
+    sub_4C7620(0x2151, 0x1d, 0, 0, 0, 0);
+    sub_4C7620(0x2152, 0x1e, 0, 0, 0, 0);
+    sub_4C7620(0x2153, 0x1f, 2, 0, 0, 0);
+    sub_4C7620(0x2154, 0x20, 0, 0, 0, 0);
+    sub_4C7620(0x2155, 0x21, 2, 0, 0, 0);
+    sub_4C7620(0x2156, 0x22, 0, 0, 0, 0);
+    sub_4C7620(0x2157, 0x23, 2, 0, 0, 0);
+    sub_4C7620(0x2158, 0x24, 2, 0, 0, 0);
+    sub_4C7620(0x2159, 0x25, 2, 0, 0, 0);
+    sub_4C7620(0x215a, 0x26, 2, 0, 0, 0);
+    sub_4C7620(0x215b, 0x27, 2, 0, 0, 0);
+    sub_4C7620(0x215c, 0x28, 2, 0, 0, 0);
+    sub_4C7620(0x215d, 0x29, 2, 0, 0, 0);
+    sub_4C7620(0x215e, 0x2a, 0, 0, 0, 0);
+    sub_4C7620(0x215f, 0x2b, 3, 0, 0, 0);
+    sub_4C7620(0x2160, 0x2c, 2, 0, 0, 0);
+    sub_4C7620(0x2161, 0x2d, 2, 0, 0, 0);
+    sub_4C7620(0x2162, 0x2e, 2, 0, 0, 0);
+    sub_4C7620(0x2163, 0x2f, 0, 0, 0, 0);
+    sub_4C7620(0x2164, 0x30, 3, 0, 0, 0);
+    sub_4C7620(0x2165, 0x31, 0, 0, 0, 0);
+    sub_4C7620(0x2166, 0x32, 2, 0, 0, 0);
+    sub_4C7620(0x2167, 0x33, 2, 0, 0, 0);
+    sub_4C7620(0x2168, 0x34, 2, 0, 0, 0);
+    sub_4C7620(0x2169, 0x35, 2, 0, 0, 0);
+    sub_4C7620(0x216a, 0x36, 0, 0, 0, 0);
+    sub_4C7620(0x216b, 0x37, 0, 0, 0, 0);
+    sub_4C7620(0x216c, 0x38, 3, 0, 0, 0);
+    sub_4C7620(0x216d, 0x39, 0, 0, 0, 0);
+    sub_4C7620(0x216e, 0x3a, 0, 0, 0, 0);
+    sub_4C7620(0x216f, 0x3b, 2, 0, 0, 0);
+    sub_4C7620(0x2170, 0x3c, 2, 0, 0, 0);
+    sub_4C7620(0x2171, 0x3d, 2, 0, 0, 0);
+    sub_4C7620(0x2172, 0x3e, 0, 0, 0, 0);
+    sub_4C7620(0x2173, 0x3f, 0, 0, 0, 0);
+    sub_4C7620(0x2174, 0x40, 0, 0, 0, 0);
+    sub_4C7620(0x2175, 0x41, 0, 0, 0, 0);
+    sub_4C7620(0x2176, 0x42, 0, 0, 0, 0);
+    sub_4C7620(0x2177, 0x43, 0, 0, 0, 0);
+    sub_4C7620(0x2178, 0x44, 0, 0, 0, 0);
+    sub_4C7620(0x2179, 0x45, 0, 0, 0, 0);
+    sub_4C7620(0x217a, 0x46, 0, 0, 0, 0);
+    sub_4C7620(0x217d, 0x49, 2, 0, 0, 0);
+    sub_4C7620(0x217e, 0x4a, 2, 0, 0, 0);
+    sub_4C7620(0x217f, 0x4b, 0, 0, 0, 0);
+    sub_4C7620(0x2180, 0x4c, 0, 0, 0, 0);
+    sub_4C7620(0x2181, 0x4d, 0, 0, 0, 0);
+    sub_4C7620(0x2182, 0x4e, 2, 0, 0, 0);
+    sub_4C7620(0x2183, 0x4f, 0, 0, 0, 0);
+    sub_4C7620(0x2184, 0x50, 2, 0, 0, 0);
+    sub_4C7620(0x2185, 0x51, 2, 0, 0, 0);
+    sub_4C7620(0x2186, 0x52, 3, 0, 0, 0);
+    sub_4C7620(0x2187, 0x53, 3, 3, 0, 0);
+    sub_4C7620(0x2188, 0x54, 3, 2, 0, 0);
+    sub_4C7620(0x2189, 0x55, 3, 2, 2, 0);
+    sub_4C7620(0x218a, 0x56, 2, 0, 0, 0);
+    sub_4C7620(0x218b, 0x57, 0, 0, 0, 0);
+    sub_4C7620(0x218c, 0x58, 2, 2, 0, 0);
+    sub_4C7620(0x218d, 0x59, 0, 0, 0, 0);
+    sub_4C7620(0x218e, 0x5a, 3, 0, 0, 0);
+    sub_4C7620(0x218f, 0x5b, 2, 0, 0, 0);
+    sub_4C7620(0x2190, 0x5c, 5, 2, 0, 0);
+    sub_4C7620(0x2191, 0x5d, 2, 0, 0, 0);
+    cmds_28854 = sub_4C7730(cmds_28854, 0x5e, 1);
+}
 
 // 0x4C6DE0 — load the named 'anib' chunk for arg1 into a 0x100 buffer, convert
 // the stored int through 5FCD00, parse the buffer through 4C6E50(buf, 1), then
@@ -355,15 +460,14 @@ out:
 #pragma function(strcmp)
 
 // 0x4C70C0 — format a token through the "%s" helper (0x64D2B8) and report
-// whether the CRT-wrapped formatter succeeded (result != -1).
-// WIP (48 vs 32): body and call sequence match; VC6 materialises the bool
-// through dl (xor edx,edx; setne dl; mov al/eax,dl) while the original does
-// a direct `setne al`. Tried char/bool/unsigned char returns, a negated ternary;
-// all keep the dl temp. The helper 5FE1FC wraps 601C7F (vsprintf: buffer, fmt, va).
-WIP_FUNC(0x4C70C0)
-bool RmsParser_4C7900::sub_4C70C0(int tok, char* out)
+// whether the CRT-wrapped formatter succeeded (result != -1). A char return
+// with an explicit 0/1 tail gives the original's direct `setne al`.
+MATCH_FUNC(0x4C70C0)
+char RmsParser_4C7900::sub_4C70C0(int tok, char* out)
 {
-    return sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) != -1;
+    if (sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) == -1)
+        return 0;
+    return 1;
 }
 
 // 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,

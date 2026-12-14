@@ -343,6 +343,7 @@ int C_vt620A64::Drop_46B230(int id)
 #include <math.h>
 extern C_cluster_49B030* g_66db74;
 extern int g_66db5c;
+extern int g_64d4d8;
 extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c8;
 extern int g_652bb8;
@@ -541,6 +542,38 @@ void C_vt620A64::M_46BBB0()
         flags_FC |= g_620958[1];
 }
 #endif
+
+// 0x46BC20 — with the debug group id matching (or -1), a live layout count,
+// a formation object and mode not 3: zero list 3 (0x49F240), re-stack the
+// group (0x468560), then draw a local copy of the heading +0x10 (Vector3)
+// shifted by +0x04/+0xC as list 3, colour 0xFE (0x49F1C0).
+// WIP (192 vs 181): source shape only. The original copies all three floats
+// (x,y,z; y unused) into a 12-byte frame and adds pos x/z in place; ours
+// allocates 0x14 and emits alias temps because the Vector3 local is a
+// class copy. Tried three separate float locals (y dead-eliminated, frame 8),
+// Three46 struct copy (0x14), float[3] aggregate init, pointer casts:
+// all keep the extra temp stores. Needs a form VC6 copies field-wise without
+// address-taking.
+WIP_FUNC(0x46BC20)
+void C_vt620A64::M_46BC20()
+{
+    if (g_64d4d8 != -1 && g_64d4d8 != id_C4)
+        return;
+    if (!g_66db5c)
+        return;
+    if (count_D0 <= 0)
+        return;
+    if (!form_F0)
+        return;
+    g_66db74->Zero_49F240(3);
+    form_F0->M_468560((TFormGroup*)this);
+    if (g_66db5c == 3)
+        return;
+    float p[3] = { *(float*)&dir_10.a, *(float*)&dir_10.b, *(float*)&dir_10.c };
+    p[0] += pos_04[0];
+    p[2] += pos_04[2];
+    g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p[0], p[2], 0xfe, 3);
+}
 
 // 0x46BE70 — remove member id: clear the unit's +0x78 group link, close the
 // id / record gap, reset the last record, drop it from its rank group and
