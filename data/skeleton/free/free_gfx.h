@@ -156,12 +156,12 @@ void sub_45B520();  // size 23, calls 1, matched, module gfx
 void sub_45B600();  // size 1947, calls 34, lifted, module gfx
 void sub_45BE60();  // size 114, calls 4, wip, module gfx
 void sub_45BEE0();  // size 146, calls 2, wip, module gfx
-void sub_45C2F0();  // size 471, calls 7, lifted, module gfx
+void sub_45C2F0();  // size 471, calls 7, wip, module gfx
 void sub_45C4E0();  // size 503, calls 3, lifted, module gfx
-void sub_45C6E0();  // size 176, calls 2, lifted, module gfx
-void sub_45C790();  // size 235, calls 5, lifted, module gfx
+void sub_45C6E0();  // size 176, calls 2, matched, module gfx
+void sub_45C790();  // size 235, calls 5, matched, module gfx
 void sub_45C880();  // size 48, calls 2, matched, module gfx
-void sub_45CE10();  // size 139, calls 6, lifted, module gfx
+void sub_45CE10();  // size 139, calls 6, matched, module gfx
 void sub_45CEA0();  // size 589, calls 10, matched, module gfx
 void sub_45D110();  // size 355, calls 3, matched, module gfx
 void sub_45D960();  // size 78, calls 1, matched, module gfx

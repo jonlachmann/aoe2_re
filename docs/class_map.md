@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6037 |
-| wip | 474 |
+| matched | 6042 |
+| wip | 475 |
 | verified | 0 |
-| lifted | 1013 |
+| lifted | 1007 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -87,7 +87,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61FEAC` | `C_vt61FEAC` | 89 | 1 | panel_ez | 87 | 3 |
 | `0x620090` | `C_TribeTechHelpScreen` | 87 | 5 | TribeTechHelpScreen, panel_ez | 83 | 9 |
 | `0x620274` | `C_TribePopUpHelp` | 62 | 0 | TribePopUpHelp | 58 | 4 |
-| `0x6203EC` | `C_vt6203EC` | 89 | 1 | panel_ez | 85 | 5 |
+| `0x6203EC` | `C_vt6203EC` | 89 | 1 | panel_ez | 86 | 4 |
 | `0x6205D0` | `C_vt6205D0` | 190 | 0 | — | 182 | 8 |
 | `0x62094C` | `C_vt62094C` | 3 | 1 | — | 4 | 0 |
 | `0x620A64` | `C_vt620A64` | 43 | 1 | — | 40 | 4 |
@@ -600,9 +600,9 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 165 | 17 | 100 |
 | game | 425 | 395 | 21 | 9 |
-| gfx | 380 | 315 | 30 | 35 |
+| gfx | 380 | 318 | 31 | 31 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1212 | 1042 | 92 | 78 |
+| sim | 1212 | 1043 | 91 | 78 |
 | ui | 1161 | 995 | 97 | 69 |
 | xaudio | 138 | 114 | 14 | 10 |
 

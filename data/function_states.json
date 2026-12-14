@@ -32549,9 +32549,11 @@
   "names": [],
   "size": 471,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 10,
   "imports": []
  },
@@ -32659,9 +32661,11 @@
   "names": [],
   "size": 176,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 2,
   "imports": []
  },
@@ -32670,9 +32674,11 @@
   "names": [],
   "size": 235,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 0,
   "imports": []
  },
@@ -32705,9 +32711,11 @@
   "names": [],
   "size": 264,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "promoted",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 6,
   "imports": []
  },
@@ -32738,9 +32746,11 @@
   "names": [],
   "size": 143,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 1,
   "imports": []
  },
@@ -32749,9 +32759,11 @@
   "names": [],
   "size": 139,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 3,
   "imports": []
  },

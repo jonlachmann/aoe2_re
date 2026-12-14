@@ -1,20 +1,39 @@
-// C_vt6203EC — vtable class 0x6203EC. Owner header created by the S6 structure pass:
-// methods are declared here as their bodies are folded out of TU-local views;
-// the field layout and base class are not modelled yet.
+// C_vt6203EC — vtable class 0x6203EC (89 slots), the "Vote System Dialog"
+// (drop/resign voting in multiplayer games). Derives from the panel_ez screen
+// base C_vt622060 (87 slots); the two extra slots are the dialog's own.
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt622060.hpp"
+#include "ui/C_pnl_lst.hpp"
+#include "ui/C_pnl_btn.hpp"
+#include "ui/C_pnl_edit.hpp"
+#include "ui/T51E7F0Entry.hpp"
 
-// The "Vote System Dialog" (drop/resign voting in multiplayer games).
-class C_vt6203EC {
+class C_vt6203EC : public C_vt622060 {
 public:
-    char pad_000[0x8dc];
+    char pad_484[0x850 - 0x484];
+    C_pnl_btn* buttons_850[8];    // +0x850 per-row vote buttons
+    C_pnl_btn* btnAbstain_870;    // +0x870 vote state 0 button
+    C_pnl_btn* btnYes_874;        // +0x874 vote state 2 button
+    C_pnl_btn* btnNo_878;         // +0x878 vote state 3 button
+    C_pnl_btn* btnDrop_87c;       // +0x87C drop-player button
+    char pad_880[0x884 - 0x880];
+    C_pnl_edit* chatEdit_884;     // +0x884 chat text edit control
+    char pad_888[0x890 - 0x888];
+    C_pnl_lst* list_890;          // +0x890 chat history list
+    char pad_894[0x898 - 0x894];
+    T51E7F0Entry* entry_898;      // +0x898 vote entry shape
+    int players_89c[8];           // +0x89C per-row player index
+    int voter_8bc[8];             // +0x8BC per-row player index (0 = no vote)
     unsigned long created_8dc;    // +0x8DC creation time (timeGetTime)
     char pad_8e0[0x8e4 - 0x8e0];
     int state_8e4[9];             // +0x8E4 per-player vote state (4 = resigned)
     char pad_908[0x93c - 0x908];
     void* log_93c;                // +0x93C debug log sink
-    unsigned char player_940;     // +0x940 this player
+    int player_940;               // +0x940 this player (read as a byte by 45BF80)
+    char name_944[0xa48 - 0x944]; // +0x944 text/name buffer (0x104 bytes)
+    int field_a48;                // +0xA48 status value returned through out
 
     C_vt6203EC* D_45BDA0(int flags);
     int User_45BDC0(unsigned msg, int player);    // 0x45BDC0 slot +0x64
@@ -24,5 +43,10 @@ public:
     void SendVote_45BF80(int status);         // 0x45BF80
     void M_45C2F0(int player, int state);     // 0x45C2F0
     void Close_45C880();          // 0x45C880
+    int M_45CBA0(C_vt621F6C* who, int a2, int a3, int a4); // 0x45CBA0 button notify
+    int M_45C6E0(char* buffer, int* out);   // 0x45C6E0 can-save status
+    int IsHostOrCandidate_45C790();         // 0x45C790 host/candidate test
+    void M_45CD80();              // 0x45CD80 draw the vote rows
+    void M_45CE10(int a1);        // 0x45CE10 append player chat line
     int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
 };

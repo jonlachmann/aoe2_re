@@ -384,6 +384,7 @@ public:
     void M_42AF90(int player);    // 0x42AF90
     void M_42D1D0();              // 0x42D1D0
     int M_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
+    int M_42FBC0();               // 0x42FBC0 first comm player index
     int M_42D490();               // 0x42D490 [mD]
     int M_42D0D0();               // 0x42D0D0 session status code 1..15
     int M_42D210();               // 0x42D210 field_1e38 == 4

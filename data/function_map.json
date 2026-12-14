@@ -26256,8 +26256,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_vt6203EC.cpp"
  },
  {
   "address": "0x45C4E0",
@@ -26284,8 +26284,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_vt6203EC.cpp"
  },
  {
   "address": "0x45C790",
@@ -26298,8 +26298,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_vt6203EC.cpp"
  },
  {
   "address": "0x45C880",
@@ -26342,8 +26342,8 @@
   ],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_vt6203EC.cpp"
  },
  {
   "address": "0x45CD80",
@@ -26358,8 +26358,8 @@
   ],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_vt6203EC.cpp"
  },
  {
   "address": "0x45CE10",
@@ -26372,8 +26372,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_vt6203EC.cpp"
  },
  {
   "address": "0x45CEA0",
@@ -82745,7 +82745,7 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/C_vt629C38.cpp"
  },
  {
