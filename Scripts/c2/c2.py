@@ -9,6 +9,8 @@
                                           #   our Scripts/c2/rapatch.py); -l: local picks
     c2.py jumps <file.cpp> <0xADDR> [-v]  # FlowOpts cross-jumping log + jump targets vs the original
     c2.py inl   <file.cpp> <0xADDR> [-a]  # inliner budget tree
+    c2.py prio  <file.cpp> <0xADDR> [N]   # priority terms per block for each named live range (gta2_re's
+                                          #   priolog tree, names from ranames); N: Nth colour pass (default 0)
     c2.py sched <file.cpp> <0xADDR> [-r]  # scheduler windows and per-window schedule
                                           #   LIM=69 / LIM=<#ord>:71,71: what-if window limit (stock 80)
 
@@ -50,6 +52,7 @@ TREES = {
     "ralog": ("ranames", None),                       # ours: Scripts/c2/rapatch.py on the stock C2.DLL
     "g2ralog": ("ralog", ["regalloc/patch_c2.py"]),   # gta2_re's (priolog builds on it)
     "jumps": ("cjlog", ["flowopt/patch_c2.py"]),
+    "prio": ("priolog", None),                        # gta2_re's regalloc/priolog.py (on top of ralog)
     "inl": ("inline", ["inline_budget/setup.py"]),
 }
 ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
@@ -438,9 +441,55 @@ def sched(cpp, va, rest):
     subprocess.run([PY, os.path.join(d, "sv.py"), log, asm, bare, *rest], env=ENV)
 
 
+def prio(cpp, va, which=0):
+    """Sum of a live range's priority comes from per-block terms: show them, named.
+
+    Two compiles (ranames for names, priolog for the terms); the lr pointers agree because C2's
+    allocations are deterministic for the same TU."""
+    tree = os.path.join(C2, "priolog", "VC98", "Bin", "C2.DLL")
+    if not os.path.exists(tree):
+        setup()
+        r = subprocess.run([PY, os.path.join(SR, "Scripts", "regalloc", "priolog.py")], cwd=SR, env=ENV,
+                           stdout=subprocess.DEVNULL)
+        if r.returncode or not os.path.exists(tree):
+            sys.exit("building build/c2/priolog failed (docs/c2_tools.md)")
+    rlog, _, obj = compile_tu("ralog", cpp)
+    _, key = resolve(obj, va)
+    names, infn = {}, False
+    for ln in open(rlog, errors="replace").read().split("\n"):
+        if ln.startswith("@F"):
+            infn = key in ln
+        m = infn and ln.startswith("@R") and re.search(r"lr=0*([0-9a-f]+).*prio=(-?\d+).*reg=(\d).*\| (.*)", ln)
+        if m:
+            reg = "- eax ecx edx ebx esp ebp esi edi".split()[int(m.group(3))]
+            names.setdefault(m.group(1), (m.group(4), m.group(2), reg))
+    P = open(compile_tu("prio", cpp)[0], errors="replace").read().split("\n")
+    start = next((i for i, l in enumerate(P) if l.startswith("@F") and key in l), None)
+    if start is None:
+        sys.exit(f"{key}: not in the priolog log")
+    stop = next((i for i, l in enumerate(P) if i > start and l.startswith("@F")), len(P))
+    ents = [i for i in range(start, stop) if P[i].startswith("@P enter")]
+    if which >= len(ents):
+        sys.exit(f"only {len(ents)} colour passes")
+    end = ents[which + 1] if which + 1 < len(ents) else stop
+    print(f"# {key}: priority terms per block, colour pass {which} of {len(ents)} "
+          "(add/sub lines; p = final priority, then its register)")
+    blk = 0
+    for ln in P[ents[which] + 1:end]:
+        if ln.startswith("@F"):
+            break
+        if ln.startswith("@P blk"):
+            print(f"--- blk{blk} {ln[7:]}")
+            blk += 1
+        m = re.match(r"@P (add2?|sub) lr=([0-9a-f]+) (.*)", ln)
+        if m:
+            n = names.get(m.group(2), ("?", "?", "?"))
+            print(f"   {m.group(1):4s} {m.group(3):16s} {n[0][:16]:16s} p={n[1]} {n[2]}  lr={m.group(2)}")
+
+
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ("setup", "raw", "ralog", "jumps", "inl", "sched"):
+    if not a or a[0] not in ("setup", "raw", "ralog", "jumps", "inl", "sched", "prio"):
         sys.exit(__doc__)
     if a[0] == "setup":
         return setup(force="-f" in a)
@@ -450,6 +499,8 @@ def main():
         return print(compile_tu(a[1], os.path.abspath(a[2]))[0])
     flags = [x for x in a[1:] if x.startswith("-")]
     pos = [x for x in a[1:] if not x.startswith("-")]
+    if a[0] == "prio" and len(pos) == 3:
+        return prio(os.path.abspath(pos[0]), int(pos[1], 16), int(pos[2]))
     if len(pos) != 2:
         sys.exit(__doc__)
     cpp, va = os.path.abspath(pos[0]), int(pos[1], 16)
@@ -457,6 +508,8 @@ def main():
         ralog(cpp, va, "-l" in flags)
     elif a[0] == "jumps":
         jumps(cpp, va, "-v" in flags)
+    elif a[0] == "prio":
+        prio(cpp, va)
     elif a[0] == "inl":
         inl(cpp, va, flags)
     else:

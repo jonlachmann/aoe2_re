@@ -59,6 +59,11 @@ C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
 // cmp ecx,eax; mov ebx,ecx), ours coalesces it (lea ebx,[ecx+0x20]): 2 bytes
 // short from +0x27C on, the rest is identical. Tried: 4 Grow spellings in a
 // local copy, AddInline expanded by hand + permute.py (6x40, no gain).
+// Batch 48 (ralog): cap+32 is an optimizer temp (k=0x3, prio 16, row 40) with
+// only a copy preference for nc's ebx (own ebx-1; nc is coloured first), so it
+// takes ebx; the orig's `add ecx,0x20` means it got cap's dying ecx instead. 12
+// spellings of the ternary in a local AddInline copy (temp locals, if/else,
+// `t += 32`, inline Max helpers, swapped compares) all keep the lea.
 #include "engine-late/C_cluster_5C30C0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_vt622060.hpp"

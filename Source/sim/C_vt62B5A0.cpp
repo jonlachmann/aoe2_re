@@ -2426,6 +2426,12 @@ int C_vt62B5A0::Check_5A02C0(int index)
 // the text/last registers (ebx/edi swapped) and the eax/ecx/edx rotation of the
 // rest of line 1. Tried: named g (threads the 2nd test), volatile read, nested
 // ifs, test through the +0x40E4 sub-object path, SP3 compiler: no change.
+// Batch 48: a volatile read in the NthUnit_570AA0 call only (the tests stay
+// plain) gives the orig's edi test value + reload (diff 242 -> 66 lines). Left:
+// text/last ebx/edi swapped in the first arm, `fg = 0` stored before `push 0`
+// (orig after), and the id/units/type/task slots (orig ebp = task, [0x14] type,
+// [0x18] id, [0x1c] units); 48 orders of those statements and of `fg = 0`: best
+// 47 vs 48 lines, no fix.
 #include "sim/C_vt629C38.hpp"
 #include "sim/C_vt629AB0.hpp"
 WIP_FUNC(0x5A0640)
@@ -2463,7 +2469,7 @@ char* C_vt62B5A0::Status_5A0640(int line)
         }
         char buf[0x100];
         TB5FormGroup* fg = 0;
-        TB5Obj* u = world_8c->Get_5EA420(view_1068->group_41d4->NthUnit_570AA0(0));
+        TB5Obj* u = world_8c->Get_5EA420((*(C_vt629C38* volatile*)&view_1068->group_41d4)->NthUnit_570AA0(0));
         if (u != 0 && u->group_78 != -1)
             fg = world_8c->Find_5EB0F0(u->group_78);
         TB5Obj* t = 0;

@@ -1251,7 +1251,13 @@ int C_TribeTechHelpScreen::M_4521E0()
 // from its last chain-2 def) and is coloured before the chain-1 rec webs
 // (prio 52 each, one per step) and takes ebx, so the recs get ebp. The original
 // colours the chain-1 recs first (or prev avoids ebx); passing a literal 0 in
-// the first chain-1 call left prev at 80.
+// the first chain-1 call left prev at 80. Batch 48 (priolog): prev = 8 in the
+// first block, -4/-5 for each of the ~30 chain-1 blocks it is live through,
+// +20 -8 per chain-2 step; it needs <= 67 to lose to the rec webs (68, lower
+// tie). A separate `first` local (first = M_456470(..); st.first = first;
+// cur = first; block 2 passes first) reproduces block 2's `mov ecx,edi; push
+// ecx` and the next block's `mov ecx,[rec]` rotation, but `first` takes a
+// stack slot (frame 0xc vs 8); passing st.first reloads it from memory.
 #define TT4522(r, v, id) \
     r = tech_80c->Find_5953D0(id); \
     if (r) { \

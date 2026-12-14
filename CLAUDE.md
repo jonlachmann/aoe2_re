@@ -14,11 +14,12 @@
 - Inflater coroutine (SWGB sub_0062343B analogue): ours at `0x5ED30C`, state block 0xAD90 bytes, resume index +0xA958 — miniz HLE contract maps 1:1 (see docs/cross_references.md §4).
 
 ## Matching (readable track) — read docs/matching.md
+- Matching agents: read `docs/agent_brief.md` first (environment, concurrency rules, native check, proven fixes); batch briefs only add the function list.
 - Bar: byte-exact under real VC6 (`/O2`, wine). `MATCH_FUNC(0xADDR)` above the function, name ends in `_ADDR`; `WIP_FUNC` until it matches.
 - Loop: `Scripts/match.py --next 20` → `--target 0xADDR` → write it in `Source/<module>/<class>.cpp` → `Scripts/match.py <file.cpp>` until OK → `Scripts/match.py` (all) → `Scripts/decomp_dashboard.py` → commit.
 - **Never break a MATCH_FUNC**: `Scripts/match.py` must print `[N/N]` before every commit. Breaking one is OK only if N goes up overall; say so in the commit.
 - After match.py run `Scripts/check_calls.py` (0 MATCH mismatches): match.py masks call targets and globals, so a byte match can still call the wrong function.
-- Near miss (registers, tail merges, block layout, inlining)? Diagnose with the patched-C2 logs before permuting: `Scripts/c2/{ralog,jumps,inl,sched}.sh <file.cpp> <0xADDR>` and `Scripts/c2/blocks.py`; see `docs/c2_tools.md`.
+- Near miss (registers, tail merges, block layout, inlining)? Diagnose with the patched-C2 logs before permuting: `Scripts/c2/{ralog,prio,jumps,inl,sched}.sh <file.cpp> <0xADDR>` and `Scripts/c2/blocks.py`; see `docs/c2_tools.md`.
 - Differential testing (`verify_one.py`) is not a substitute: it passed a reconstruction that wrote to the wrong row.
 
 ## Conventions

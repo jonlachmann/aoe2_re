@@ -3208,7 +3208,13 @@ struct Alias_4F1440 {
 // addrs @0x50; declaration order changes nothing); (3) the M_4328E0(1) arm sits after
 // the error-log block in the orig (ours right after the (0) arm; labels/goto/negated
 // forms give the same layout); (4) the inline strcmp loads both bytes (`mov cl,[esi];
-// mov dl,[edi]`), ours compares with memory.
+// mov dl,[edi]`), ours compares with memory. Batch 48 (2112 vs 2104 B now):
+// both deletes are guarded in the orig (`if (names[i])` added); writing
+// strcpy(addrs[9], text_c2c) in both arms gives the orig's `lea ebp,[this+0xc2c]`
+// CSE temp reused by the if-arm (`mov edi,ebp; jmp`), and that fixed (1):
+// `this` is ebx now. Left: the frame slots (2), the strcmp byte loads (4; orig
+// has addrs[9] in esi and the text copy in edi, ours eax/esi; swapping the
+// arguments moves addrs[9] to esi but keeps the `cmp dl,[mem]` form), (3).
 #pragma intrinsic(strcpy, strcat, strlen, strcmp)
 WIP_FUNC(0x4F1440)
 int C_vt6251E4::M_4F1440()
@@ -3332,10 +3338,11 @@ join:
                     }
                 }
                 strcpy(names[9], ((Alias_4F1440*)field_9f4)->Name_437C60(sel));
+                strcpy(addrs[9], text_c2c);
             } else {
                 strcpy(names[9], field_9f4->M_437C60(sel));
+                strcpy(addrs[9], text_c2c);
             }
-            strcpy(addrs[9], text_c2c);
             flags[9] = 1;
             for (i = 0; i < 10; i++) {
                 if (flags[i]) {
@@ -3346,7 +3353,8 @@ join:
                 }
             }
             for (i = 0; i < 10; i++) {
-                delete names[i];
+                if (names[i])
+                    delete names[i];
                 if (addrs[i])
                     delete addrs[i];
             }

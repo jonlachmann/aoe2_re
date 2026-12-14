@@ -157,7 +157,10 @@ int C_vt61EAD8::Notify_447650(C_vt621F6C* who, int code, int a3, int a4)
 // WIP: 2880/2880 B, one instruction out of order: the mouse-button loop preheader
 // sets its induction variables as i, &mouse_834[i], y (xor ebp; lea ebx; mov edi,0x73),
 // ours as i, y, ptr. Tried inline/pre-computed y, pointer locals, do/while, y-driven
-// loops, block-scoped counters and permute.py (6x60): no change.
+// loops, block-scoped counters and permute.py (6x60): no change. Batch 48
+// (sched.sh window 55, IL order): `0x73 + i * 0x23` / `0x23 * i` in either or
+// both calls, `&text_824[1 + i]`, `text_824 + i + 1` / `mouse_834 + i`,
+// `&(text_824 + 1)[i]`, `&mouse_834[i + 0]`: the IL order stays i, y, ptr.
 // local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
 class B447E00_4B0F30 {
 public:

@@ -417,18 +417,16 @@ const char* C_vt629C38::TaskName_570AF0()
 // 0x570BF0 — hand a task to the group's members (switch on the task id; the
 // debug-log hook 0x4378C0 is an empty cdecl member taking the group id).
 // Per-case block-scoped locals reproduce the original's shared frame slots.
-// Remaining diff (19 bytes, case 2 only): the original keeps `player` (and
-// later the clamped count n) in ebp and the target t in ebx; ours swaps them.
-// Tried: block-local t/u, cached &sites_1658 / info locals, n forms, permute
-// (240 variants): no change. Batch 46 (ralog): t (prio 81) is coloured before
-// player's case-2 piece (prio 28) and would take ebx, but its ebx score is +200
-// (an uncoloured neighbour of prio 2 that can only use ebx), so it takes ebp
-// and player then takes ebx. The original needs that +200 gone for t.
+// Case 2 register order (batch 48, ralog + priolog): the sites temp
+// (&player->sites_1658, prio 72) must be coloured before t, so it takes ebp
+// and t ebx. `if (t) {...}` instead of `if (!t) return 1;` takes the `return 1`
+// constant out of t's last block (t 81 -> 73); n assigned in both arms adds a
+// block t is live through (73 -> 72); the tie then favours the sites temp.
 #ifndef MATCHED_NATIVE
 #define OWN570BF0(u) ((C_vt629C5C_World*)(u)->field_0C)
 static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_6645c4->field_41c->sim_68; }
 #endif
-WIP_FUNC(0x570BF0)
+MATCH_FUNC(0x570BF0)
 int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force)
 {
 #ifndef MATCHED_NATIVE
@@ -531,31 +529,33 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
                        (double)f104, (double)f108);
         f44 = 1;
         t = (T629C5CUnit*)player->Get_410F20(f_fc);
-        if (!t)
-            return 1;
-        ai->Log_4378C0(id_40, "        Saving attack memory in infoAI.");
-        pt[0] = (int)f104 - 7;
-        pt[1] = (int)f108 - 7;
-        player->sites_1658.Clamp_564E20(pt);
-        pt2[0] = (int)f104 + 7;
-        pt2[1] = (int)f108 + 7;
-        player->sites_1658.Clamp_564E20(pt2);
-        player->sites_1658.Add_5654B0(0, pt[0], pt[1], pt2[0], pt2[1], player->info_f0->id_9c,
-                                      OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->time_10, -1);
-        ai->Log_4378C0(id_40, "      Tasking group to attack targetID=%d.", t->field_04);
-        if (f10 > 2) {
-            int n = f10;
-            if (f10 >= 0x100)
-                n = 0x100;
-            for (i = 0; i < n; i++) {
-                xs[i] = (unsigned char)(int)((TPtList_4A6E60*)pad_04)->GetAt_4A6EE0(i).x;
-                zs[i] = (unsigned char)(int)((TPtList_4A6E60*)pad_04)->GetAt_4A6EE0(i).z;
+        if (t) {
+            ai->Log_4378C0(id_40, "        Saving attack memory in infoAI.");
+            pt[0] = (int)f104 - 7;
+            pt[1] = (int)f108 - 7;
+            player->sites_1658.Clamp_564E20(pt);
+            pt2[0] = (int)f104 + 7;
+            pt2[1] = (int)f108 + 7;
+            player->sites_1658.Clamp_564E20(pt2);
+            player->sites_1658.Add_5654B0(0, pt[0], pt[1], pt2[0], pt2[1], player->info_f0->id_9c,
+                                          OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->time_10, -1);
+            ai->Log_4378C0(id_40, "      Tasking group to attack targetID=%d.", t->field_04);
+            if (f10 > 2) {
+                int n;
+                if (f10 < 0x100)
+                    n = f10;
+                else
+                    n = 0x100;
+                for (i = 0; i < n; i++) {
+                    xs[i] = (unsigned char)(int)((TPtList_4A6E60*)pad_04)->GetAt_4A6EE0(i).x;
+                    zs[i] = (unsigned char)(int)((TPtList_4A6E60*)pad_04)->GetAt_4A6EE0(i).z;
+                }
+                Cmd570BF0()->Send1F_43DDF0(units_50, (short)count_f0, (short)n, xs, zs, player->info_f0->id_9c);
             }
-            Cmd570BF0()->Send1F_43DDF0(units_50, (short)count_f0, (short)n, xs, zs, player->info_f0->id_9c);
+            f10 = 0;
+            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
+                                      OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
         }
-        f10 = 0;
-        Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
-                                  OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
         return 1;
     }
     case 8: {

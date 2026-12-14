@@ -16,6 +16,7 @@ function, WIPs included (checked on 4 TUs, 273 functions; ranames on 5 TUs, 252 
 
 ```sh
 Scripts/c2/ralog.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # register allocator, named (-l: also local picks)
+Scripts/c2/prio.sh  Source/sim/C_vt629C38.cpp 0x570BF0      # priority terms per block, named ([N]: Nth colour pass)
 Scripts/c2/jumps.sh Source/sim/C_vt61C8E4.cpp 0x404850      # cross-jumping (-v: instruction dumps)
 Scripts/c2/inl.sh   Source/ui/Path_496480.cpp 0x496480 -a   # inliner budget (-a: also free sites)
 Scripts/c2/sched.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # scheduler windows (-r: ready lists)
@@ -283,3 +284,34 @@ What the named ralog and the ctor-aware sched.sh say about three WIPs (no source
   `mov edi, 115`, `lea ebx, [esi+2100]`) stay in IL order. The original has the `lea` before `mov edi`, so
   its IL already had them in that order: a codegen order difference, not a scheduler one.
 
+
+## Worked examples (batch 48)
+
+- **priolog per block closes a colour-order gap (0x570BF0, MATCHED).** ralog said t (prio 81) is coloured
+  before the case-2 sites temp `&player->sites_1658` (prio 72, tie 456 > t's 372); the original has the
+  reverse (sites temp ebp, t ebx). `c2.py raw priolog` plus a per-block sum of `@P add/sub` lines for both
+  ranges gave t = 24 (def block) + 36 (big block, N=9) - 19 (7 blocks live through) + 40 (last block, N=5)
+  and the sites temp = 72 (4 refs in the N=9 block). Two source changes moved only t:
+  `if (t) { ... } return 1;` instead of `if (!t) return 1;` took the `return 1` constant out of t's last
+  block (N 5 -> 4, t 73), and `if (f10 < 0x100) n = f10; else n = 0x100;` (assigned in both arms) added a
+  block t is live through (t 72). At equal priority the tie put the sites temp first: MATCH. Lesson: N_b
+  counts constants too (`mov eax,1` of a `return 1`, `cmp t,0`), so where a return sits changes the
+  priorities of everything referenced in that block. The `#0` constant's w (the +200 "only ebx" term) was
+  the number of dword stores of 0 (`f44 = 0`, `f10 = 0`); its web exists only with the byte store
+  `b134 = 0` (pushes of 0 add nothing).
+- **A per-arm copy of a joined statement creates the CSE temp the original reuses (0x4F1440).** The
+  original's if-arm does `mov edi,ebp; jmp` into the shared strcpy, ebp being the strcmp's
+  `&text_c2c`. Writing `strcpy(addrs[9], text_c2c)` in both arms gave that temp and also fixed the
+  ralog-reported `this`/sel ebx/ebp swap (the temp changed the neighbour terms). Still WIP for frame and
+  strcmp form.
+- **A volatile read keeps a value out of a CSE (0x5A0640).** The original tests the selected group twice from
+  one load (edi) but reloads it for the call (`mov ecx,[eax+0x41d4]`). Reading it through
+  `*(C_vt629C38* volatile*)&view_1068->group_41d4` only in the call did that (diff 242 -> 66 lines).
+- **sched.sh rules out expression spelling for an IL-order preheader (0x447E00).** Eight spellings of the
+  loop's y and pointer expressions left window 55 at i, y, ptr.
+- **ralog explains but can't fix a coalesced lea (0x56E5E0).** The inlined Grow's cap+32 is an optimizer
+  temp (prio 16) whose only preference is the copy to nc (ebx), so it gets `lea ebx`; the original's
+  `add ecx,0x20` means it took cap's dying ecx. Twelve spellings of the ternary kept the lea.
+- **A copy temp reproduces `mov ecx,edi; push ecx` (0x4522D0).** A separate `first` local passed to the
+  second call gives the original's copy and fixes the next block's scratch rotation, but `first` then
+  takes a stack slot (frame 0xc vs 8).
