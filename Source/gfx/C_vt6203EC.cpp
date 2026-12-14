@@ -202,7 +202,7 @@ inline int C_vt6203EC::ChatEdit_Inline_45CBA0(int a2)
     C_vt62D238* world = g_6645c4->field_41c;
     if (g_6645c4->slot_023(world->curr_player_94, buf) != 0)
         goto done;
-    if (g_6645c4->Get9A9_4217B0() != 0) {
+    if (g_6645c4->Get9AA_4217C0() != 0) {
         if (g_6645c4->field_1D8 != 5)
             g_664520->M_42A6A0(buf);
     } else {
@@ -215,49 +215,50 @@ done:
 
 // 0x45CBA0 — child-notify handler for the dialog's controls: the chat edit
 // returns status through the parent, the four vote buttons send one of the
-// status codes (0/2/3 or the drop flow), anything else returns 1.
-// PARKED: the chat-edit inline helper reproduced the original's late push ebp
-// and block-local epilogue byte for byte. The buttons region still differs only
-// in register allocation: the original keeps `r = 1` in esi (an outer range
-// that pushes esi in the prologue), ours constant-folds 1 to immediates and
-// pushes esi late in the helper (ours 480 vs 475; 5 bytes of pop/push esi).
-WIP_FUNC(0x45CBA0)
+// status codes (0/2/3 or the drop flow), anything else returns 1. Both branches
+// live in inline member helpers: the chat helper's late push ebp/epilogue and
+// the buttons helper's esi=1 register range reproduce the original's split.
+inline int C_vt6203EC::VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2)
+{
+    int r = 1;
+    if (who == (C_vt621F6C*)btnAbstain_870) {
+        if (a2 == r) {
+            SendVote_45BF80(0);
+            M_45C2F0(g_664520->M_42D470(), 0);
+        }
+        return r;
+    }
+    if (who == (C_vt621F6C*)btnDrop_87c) {
+        if (a2 == r) {
+            g_664520->M_433500(g_664520->M_42D470(), 2);
+            g_6645c4->M_5B8800();
+        }
+        return r;
+    }
+    if (who == (C_vt621F6C*)btnYes_874) {
+        if (a2 == r) {
+            SendVote_45BF80(2);
+            M_45C2F0(g_664520->M_42D470(), 2);
+        }
+        return r;
+    }
+    if (who == (C_vt621F6C*)btnNo_878) {
+        if (a2 == r) {
+            SendVote_45BF80(3);
+            M_45C2F0(g_664520->M_42D470(), 3);
+        }
+        return r;
+    }
+    return r;
+}
+
+MATCH_FUNC(0x45CBA0)
 int C_vt6203EC::M_45CBA0(C_vt621F6C* who, int a2, int a3, int a4)
 {
     if (who) {
         if (who == (C_vt621F6C*)chatEdit_884)
             return ChatEdit_Inline_45CBA0(a2);
-
-        int r = 1;
-        if (who == (C_vt621F6C*)btnAbstain_870) {
-            if (a2 == r) {
-                SendVote_45BF80(0);
-                M_45C2F0(g_664520->M_42D470(), 0);
-            }
-            return r;
-        }
-        if (who == (C_vt621F6C*)btnDrop_87c) {
-            if (a2 == r) {
-                g_664520->M_433500(g_664520->M_42D470(), 2);
-                g_6645c4->M_5B8800();
-            }
-            return r;
-        }
-        if (who == (C_vt621F6C*)btnYes_874) {
-            if (a2 == r) {
-                SendVote_45BF80(2);
-                M_45C2F0(g_664520->M_42D470(), 2);
-            }
-            return r;
-        }
-        if (who == (C_vt621F6C*)btnNo_878) {
-            if (a2 == r) {
-                SendVote_45BF80(3);
-                M_45C2F0(g_664520->M_42D470(), 3);
-            }
-            return r;
-        }
-        return r;
+        return VoteButtons_Inline_45CBA0(who, a2);
     }
     return Forward_4A1BE0(0, a2, a3, a4);
 }

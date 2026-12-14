@@ -32712,7 +32712,7 @@
   "size": 264,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/C_vt6203EC.cpp"
   ],
