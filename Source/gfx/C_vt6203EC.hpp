@@ -1,28 +1,35 @@
 // C_vt6203EC — vtable class 0x6203EC (89 slots), the "Vote System Dialog"
-// (drop/resign voting in multiplayer games). Derives from the panel_ez screen
-// base C_vt622060 (87 slots); the two extra slots are the dialog's own.
+// (drop/resign voting in multiplayer games). Derives from the 0x6225E0 panel_ez
+// screen base C_vt6225E0 (its dtor body 0x45C8B0 calls 0x4B11A0, the C_vt6225E0
+// dtor); own fields from +0x800.
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_edit.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-class C_vt6203EC : public C_vt622060 {
+class C_vt6203EC : public C_vt6225E0 {
 public:
-    char pad_484[0x850 - 0x484];
+    void* child_800;              // +0x800 child slot destroyed by 0x45C8B0
+    void* child_804;              // +0x804
+    void* child_808;              // +0x808
+    void* child_80c;              // +0x80C
+    void* arr_810[8];             // +0x810 child slot array (dtor 0x45C8B0)
+    void* arr_830[8];             // +0x830 child slot array
     C_pnl_btn* buttons_850[8];    // +0x850 per-row vote buttons
     C_pnl_btn* btnAbstain_870;    // +0x870 vote state 0 button
     C_pnl_btn* btnYes_874;        // +0x874 vote state 2 button
     C_pnl_btn* btnNo_878;         // +0x878 vote state 3 button
     C_pnl_btn* btnDrop_87c;       // +0x87C drop-player button
-    char pad_880[0x884 - 0x880];
+    void* field_880;              // +0x880 child slot
     C_pnl_edit* chatEdit_884;     // +0x884 chat text edit control
-    char pad_888[0x890 - 0x888];
+    void* field_888;              // +0x888 child slot
+    void* field_88c;              // +0x88C child slot
     C_pnl_lst* list_890;          // +0x890 chat history list
-    char pad_894[0x898 - 0x894];
+    void* field_894;              // +0x894 child slot
     T51E7F0Entry* entry_898;      // +0x898 vote entry shape
     int players_89c[8];           // +0x89C per-row player index
     int voter_8bc[8];             // +0x8BC per-row player index (0 = no vote)
