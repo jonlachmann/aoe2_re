@@ -1957,6 +1957,37 @@ void C_vt61CE24::Clear_48E4C0()
     field_E0 = 0;
 }
 
+// 0x48E4F0 — grow the +0xD8 12-byte record array to n entries: reject n <= 0
+// and the already-sufficient case, allocate n*0xC, zero every entry, copy the
+// live +0xDC entries, free the old array, then store the new pointer/capacity.
+extern void* __cdecl sub_5F8F60(int n);
+MATCH_FUNC(0x48E4F0)
+int C_vt61CE24::Grow_48E4F0(int n)
+{
+    if (n <= 0 || (field_E0 >= n && field_E0 > 0))
+        return 0;
+    int* p = (int*)sub_5F8F60(n * 0xC);
+    if (!p)
+        return 0;
+    struct T48E4F0Rec { int a, b, c; };
+    T48E4F0Rec* q = (T48E4F0Rec*)p;
+    int i;
+    for (i = n - 1; i >= 0; --i) {
+        q->a = 0;
+        q->b = 0;
+        q->c = 0;
+        ++q;
+    }
+    if (records) {
+        for (int i = 0; i < count; i++)
+            ((Vector3*)p)[i] = ((Vector3*)records)[i];
+        sub_5F90B0(records);
+    }
+    records = p;
+    field_E0 = n;
+    return 1;
+}
+
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
 #ifndef MATCHED_NATIVE
