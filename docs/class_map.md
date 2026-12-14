@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6044 |
-| wip | 473 |
+| matched | 6046 |
+| wip | 471 |
 | verified | 0 |
 | lifted | 1007 |
 
@@ -600,7 +600,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 165 | 17 | 100 |
 | game | 425 | 395 | 21 | 9 |
-| gfx | 380 | 319 | 30 | 31 |
+| gfx | 380 | 321 | 28 | 31 |
 | runtime-data | 20 | 5 | 0 | 15 |
 | sim | 1212 | 1043 | 91 | 78 |
 | ui | 1161 | 995 | 97 | 69 |

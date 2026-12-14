@@ -62,17 +62,22 @@ int C_vt6203EC::CountHumans_45BE30()
 
 // 0x45BE60 — number of seated players that can still vote: state 2, or not
 // resigned (+0x04), not dropped (app +0x1095) and not flagged (0x428AE0).
-WIP_FUNC(0x45BE60)
+MATCH_FUNC(0x45BE60)
 int C_vt6203EC::CountVoters_45BE60()
 {
     int n = 0;
     for (int i = 0; i < 8; i++) {
         int idx = g_6645c4->Get_422210(i);
         if (idx > 0) {
-            if (g_664520->M_42D580(i) == 2
-                || (!((S48F970Get*)g_6645c4->field_41c->players_4c[idx])->Get_48F970()
-                    && !g_6645c4->array_1095[i] && !g_664520->Get_428AE0(i)))
+            if (g_664520->M_42D580(i) == 2) {
                 n++;
+            } else {
+                C_vt62D238* world = g_6645c4->field_41c;
+                if (!((S48F970Get*)world->players_4c[idx])->Get_48F970()
+                    && !g_6645c4->array_1095[i] && !g_664520->Get_428AE0(i)) {
+                    n++;
+                }
+            }
         }
     }
     return n;
@@ -80,15 +85,17 @@ int C_vt6203EC::CountVoters_45BE60()
 
 // 0x45BEE0 — recommend dropping player when both the dialog and the
 // player's last message are over a minute old and the player is in state 2.
-WIP_FUNC(0x45BEE0)
+MATCH_FUNC(0x45BEE0)
 int C_vt6203EC::DropRecommended_45BEE0(int player)
 {
-    if (timeGetTime() - created_8dc > 60000
-        && timeGetTime() - g_664520->time_1344[player] > 60000
-        && g_664520->M_42D580(player) == 2) {
-        sub_4378C0(log_93c, 1, "getDropRecommended() = TRUE - Player %d", player);
-        sub_4378C0(log_93c, 1, "  mCreationTime %ld, timeGetTime() %ld", created_8dc, timeGetTime());
-        return 1;
+    int now = timeGetTime();
+    if (now - created_8dc > 60000) {
+        int last = g_664520->time_1344[player];
+        if (timeGetTime() - last > 60000 && g_664520->M_42D580(player) == 2) {
+            sub_4378C0(log_93c, 1, "getDropRecommended() = TRUE - Player %d", player);
+            sub_4378C0(log_93c, 1, "  mCreationTime %ld, timeGetTime() %ld", created_8dc, timeGetTime());
+            return 1;
+        }
     }
     return 0;
 }
