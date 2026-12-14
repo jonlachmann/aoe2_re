@@ -516,24 +516,23 @@ char RmsParser_4C7900::sub_4C7190(int tok, int* out)
 
 // 0x4C7220 — read a possibly quoted string argument: tokens are joined with
 // spaces until the closing quote; an unquoted first token is copied as is.
-// Remaining diff: block order only — the original places the two return-0
-// blocks (call failed / label hit) after the final strcpy+return-1 block; ours
-// puts them first. Tried goto-fail at the end, strcpy after the loop, arm swaps.
-WIP_FUNC(0x4C7220)
+// The two return-0 blocks (call failed / label hit) sit after the final
+// strcpy+return-1 block, reproduced with `goto fail_call/fail_label` labels
+// stacked after the loop and a function-scope command pointer `c`.
+MATCH_FUNC(0x4C7220)
 char RmsParser_4C7900::sub_4C7220(int tok, char* out)
 {
     char buf[100] = "";
     int count = 0;
     char more = 1;
+    RmsCmd_4C7900* c = 0;
     while (1) {
         if (!sub_4C70C0(tok, buf))
-            return 0;
+            goto fail_call;
         if (!count) {
-            RmsCmd_4C7900* c = sub_4C7870(buf);
-            if (c && !c->kind_64) {
-                label_28858 = c;
-                return 0;
-            }
+            c = sub_4C7870(buf);
+            if (c && !c->kind_64)
+                goto fail_label;
         }
         int len = strlen(buf);
         int start = 0;
@@ -571,6 +570,11 @@ char RmsParser_4C7900::sub_4C7220(int tok, char* out)
             continue;
         return 1;
     }
+fail_label:
+    label_28858 = c;
+    return 0;
+fail_call:
+    return 0;
 }
 
 MATCH_FUNC(0x4C7420)
