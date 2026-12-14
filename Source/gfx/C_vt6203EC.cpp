@@ -19,6 +19,7 @@
 extern "C" void __cdecl sub_4378C0(void* self, int level, const char* fmt, ...);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" void __cdecl sub_619860(int a1);
+extern void __cdecl sub_5F90B0(void* p);
 extern S422D50* g_664524;
 extern char g_662be0[];
 
@@ -178,6 +179,126 @@ int C_vt6203EC::IsHostOrCandidate_45C790()
     }
     return 0;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x45C8B0 — destructor body: install the 0x6203EC vtable, clear the comm
+// object's vote state, scan the seated players for two allied vote records
+// whose +0x154 bytes disagree (found flag at stack +0x20), clear the game
+// screen's +0x1818 when none, release the comm object, destroy every child
+// slot in the original order (0x4A2120), delete the +0x898 entry (0x51EAE0 +
+// 0x5F90B0), then the 0x4B11A0 base dtor (panel_ez = C_vt6225E0).
+// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
+class P45C8B0 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual int IsAlly_1C(int player);      // +0x1C
+    char pad_04[0x154 - 4];
+    unsigned char byte_154;                 // +0x154
+};
+class B45C8B0_4B11A0 {
+public:
+    virtual void vslot_00();
+    ~B45C8B0_4B11A0();                     // 0x4B11A0 (masked)
+    void Destroy_4A2120(void* slot);       // 0x4A2120
+    char pad_04[0x800 - 4];
+};
+class C_vt6203EC_45C8B0 : public B45C8B0_4B11A0 {
+public:
+    void* child_800;                       // +0x800
+    void* child_804;                       // +0x804
+    void* child_808;                       // +0x808
+    void* child_80c;                       // +0x80C
+    void* arr_810[8];                      // +0x810
+    void* arr_830[8];                      // +0x830
+    void* arr_850[8];                      // +0x850 (per-row vote buttons)
+    void* btn_870;                         // +0x870
+    void* btn_874;                         // +0x874
+    void* btn_878;                         // +0x878
+    void* btn_87c;                         // +0x87C
+    void* f_880;                           // +0x880
+    void* chat_884;                        // +0x884
+    void* f_888;                           // +0x888
+    void* f_88c;                           // +0x88C
+    void* list_890;                        // +0x890
+    void* f_894;                           // +0x894
+    T51E7F0Entry* entry_898;               // +0x898
+    int players_89c[8];                    // +0x89C
+    int voter_8bc[8];                      // +0x8BC
+    unsigned long created_8dc;             // +0x8DC
+    char pad_8e0[4];                       // +0x8E0
+    int state_8e4[9];                      // +0x8E4
+    virtual void vslot_00();
+    ~C_vt6203EC_45C8B0();
+};
+MATCH_FUNC(0x45C8B0)
+C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
+{
+    int found;
+    g_664520->M_426F10();
+    found = 0;
+    C_vt62D238* world = g_6645c4->field_41c;
+    if (world) {
+        for (int i = 1; i < 9; i++) {
+            if (state_8e4[i] == 5 || state_8e4[i] == 1 || state_8e4[i] == 4)
+                continue;
+            int idx = g_6645c4->Get_422210(i);
+            if (idx <= 0)
+                continue;
+            C_vt62D238* world = g_6645c4->field_41c;
+            if (idx >= world->player_count_48)
+                continue;
+            P45C8B0* rec = (P45C8B0*)world->players_4c[idx];
+            if (!rec)
+                continue;
+            for (int j = 1; j < 9; j++) {
+                if (state_8e4[j] == 5 || state_8e4[j] == 1 || state_8e4[j] == 4)
+                    continue;
+                int other = g_6645c4->Get_422210(j);
+                if (other <= 0 || idx == other)
+                    continue;
+                C_vt62D238* w2 = g_6645c4->field_41c;
+                if (other >= w2->player_count_48)
+                    continue;
+                P45C8B0* rec2 = (P45C8B0*)w2->players_4c[other];
+                if (!rec2)
+                    continue;
+                if (!rec->IsAlly_1C(other) || !rec2->IsAlly_1C(idx)
+                    || !rec->byte_154 || !rec2->byte_154)
+                    found = 1;
+            }
+        }
+    }
+    if (!found && g_6645c4->field_149c)
+        ((C_scr_game*)g_6645c4->field_149c)->SetInt_4E8610(0);
+    if (g_664520)
+        g_664520->Clear206C_431D90();
+    Destroy_4A2120(&child_800);
+    Destroy_4A2120(&child_80c);
+    Destroy_4A2120(&child_804);
+    Destroy_4A2120(&child_808);
+    for (int i = 0; i < 8; i++) {
+        Destroy_4A2120(&arr_810[i]);
+        Destroy_4A2120(&arr_850[i]);
+        Destroy_4A2120(&arr_830[i]);
+    }
+    Destroy_4A2120(&list_890);
+    Destroy_4A2120(&f_880);
+    Destroy_4A2120(&chat_884);
+    Destroy_4A2120(&f_888);
+    Destroy_4A2120(&f_88c);
+    Destroy_4A2120(&f_894);
+    Destroy_4A2120(&btn_870);
+    Destroy_4A2120(&btn_87c);
+    Destroy_4A2120(&btn_874);
+    Destroy_4A2120(&btn_878);
+    T51E7F0Entry* entry = entry_898;
+    if (entry) {
+        entry->M_51EAE0();
+        sub_5F90B0(entry);
+    }
+}
+#endif
 
 // 0x45C880 — close: back to the game screen, drop the dialog, clear the
 // comm object's vote state (0x431D90).

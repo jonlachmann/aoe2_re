@@ -32700,9 +32700,11 @@
   "names": [],
   "size": 739,
   "is_thunk": false,
-  "module": "unclassified",
-  "state": "lifted",
-  "files": [],
+  "module": "gfx",
+  "state": "matched",
+  "files": [
+   "Source/gfx/C_vt6203EC.cpp"
+  ],
   "ncalls_out": 3,
   "imports": []
  },
