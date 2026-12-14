@@ -554,6 +554,7 @@ void C_vt620A64::M_46BBB0()
 // Three46 struct copy (0x14), float[3] aggregate init, pointer casts:
 // all keep the extra temp stores. Needs a form VC6 copies field-wise without
 // address-taking.
+#ifndef MATCHED_NATIVE
 WIP_FUNC(0x46BC20)
 void C_vt620A64::M_46BC20()
 {
@@ -574,6 +575,7 @@ void C_vt620A64::M_46BC20()
     p[2] += pos_04[2];
     g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p[0], p[2], 0xfe, 3);
 }
+#endif
 
 // 0x46BE70 — remove member id: clear the unit's +0x78 group link, close the
 // id / record gap, reset the last record, drop it from its rank group and

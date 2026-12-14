@@ -59,7 +59,9 @@ public:
     unsigned char field_68;       // +0x68 (0x52F8A0)
     char pad_69[0x6C - 0x69];
     int field_6C;                 // +0x6C
-    char pad_70[0x114 - 0x70];
+    char pad_70[0xb8 - 0x70];
+    float field_b8;               // +0xB8 heading angle (0x434FB0)
+    char pad_bc[0x114 - 0xbc];
     int field_114;                // +0x114 resource-lookup result
     char pad_118[0x130 - 0x118];
     class Acts531120* acts_130;   // +0x130
@@ -68,7 +70,8 @@ public:
     char pad_15c[0x160 - 0x15c];
     char field_160;               // +0x160
     char field_161;               // +0x161
-    char pad_162[0x168 - 0x162];
+    char pad_162[0x164 - 0x162];
+    int field_164;                // +0x164 (0x434FB0)
     float field_168;              // +0x168
     char field_16C;               // +0x16C
     char pad_16D[3];

@@ -260,7 +260,8 @@ public:
     virtual TKey545850* V_320(C_vt627428* t, float x, float y, float z, int a5); // +0x320
     VS531120(c9) VS531120(ca) VS531120(cb)
     virtual void V330(int a1, int a2, int a3, int a4, C_vt627428* a5, int a6); // +0x330
-    VS531120(cd) VS531120(ce) VS531120(cf)
+    VS531120(cd) VS531120(ce)
+    virtual void V_33C(void* target, int a2, float x, float y, float z, float f); // +0x33C
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3)
     virtual int Vt_350(void* a1, int* out);                        // +0x350
     VS531120(d5) VS531120(d6)
@@ -809,7 +810,11 @@ public:
     float f140;                // +0x140 work rate (0x5371A0)
     short f144;                // +0x144
     short field_146;           // +0x146
-    char pad_148[0x15c - 0x148];
+    char pad_148[0x14c - 0x148];
+    float f14c;                // +0x14C
+    float f150;                // +0x150
+    float f154;                // +0x154
+    char pad_158[0x15c - 0x158];
     short w_15c;               // +0x15C
     char pad_15e[0x16c - 0x15e];
     Cost627428 cost[3];        // +16C
@@ -870,6 +875,7 @@ extern float g_61c588;  // 0.5f
 extern float g_61c950;
 extern float g_61d23c;  // distance threshold
 extern float g_623e70;
+extern float g_61e690;   // 0x434FB0 distance bias
 extern float g_621494;
 extern float g_6277c0;
 extern float g_6277bc;
@@ -1718,15 +1724,82 @@ float C_vt627428::M_534700(C_vt627428* a1)
 struct S534940Gfx { char pad_00[0x3c]; float f3c; };
 class S534940Target {
 public:
-    char pad_00[8];
+    char pad_00[4];
+    int field_04;                 // +0x04 id
     void* field_08;               // +0x08 graphic object
     Owner531120* owner_0C;        // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[0x30 - 0x10];
+    float hp_30;                  // +0x30 hit points
+    char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float f_40;                   // +0x40
 };
 struct S534940Obj { char pad_00[0x44]; float f44; };
+
+class T434FB0Obj {
+public:
+    void M_487C50(int a2, S534940Target* target, float d, int counter);
+};
+
+// Master type object's +0x1C spawn slot (7 virtuals precede it).
+class VtMFB0 {
+public:
+    virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
+    virtual void m4(); virtual void m5(); virtual void m6();
+    virtual void* V_1C(Owner531120* o, float x, float y, float z);
+};
+
+// 0x434FB0 — stance update of a target command: for a master with a negative
+// +0x144 row, call this's +0x33C slot with the order record and return; else
+// compute the rotated spawn position/radius from the master's +0x14C/+0x150/
+// +0x154/+0x34/+0x38/+0x134 vectors, spawn via the owner's +0x74 type entry
+// (+0x1C), hand it the counter/order (0x487C50), and report the target's
+// +0x170; when the master's +0x134 is positive and the target's player check
+// passes, report damage at 0x20F.
+MATCH_FUNC(0x434FB0)
+bool C_vt627428::sub_434FB0(S534940Target* target, int a2)
+{
+    if (!target)
+        return false;
+    field_164 = field_164 + 1;
+    Master627428* m = (Master627428*)field_08;
+    short w = m->f144;
+    if (w >= 0) {
+        float c = cos(field_b8);
+        float s = sin(field_b8);
+        float x = (-s) * m->f14c + c * m->f150 + x_38;
+        float y = s * m->f150 + c * m->f14c + y_3c;
+        float z = m->f154 + field_40;
+        float b = m->f38;
+        float a = m->f34;
+        float sq = a * a + b * b;
+        float r = sqrt(sq);
+        float d = r + m->field_134 + g_61e690;
+        Owner531120* o = owner_0C;
+        Master627428* t = o->types_74[w];
+        if (!t)
+            return false;
+        void* ob = ((VtMFB0*)t)->V_1C(o, x, y, z);
+        if (!ob)
+            return false;
+        ((T434FB0Obj*)ob)->M_487C50(a2, target, d, field_164);
+        if (((Master627428*)field_08)->f10 != 0x49
+            && ((Master627428*)field_08)->f10 != 0x22f)
+            ((Vt531120*)this)->V170(field_04, field_04, 0x200, 0x258, target->field_04, 0);
+        if (((Master627428*)field_08)->field_134 > g_61c598) {
+            if (target->owner_0C->F_48F970() == 1) {
+                short maxhp = ((Master627428*)target->field_08)->hp_2a;
+                ((Vt531120*)target)->V170(field_04, target->field_04, 0x20f, field_04,
+                                          (int)target->hp_30, maxhp);
+                return true;
+            }
+        }
+    } else {
+        ((Vt531120*)this)->V_33C(target, a2, x_38, y_3c, field_40, 1.0f);
+    }
+    return true;
+}
 
 extern float g_61cca0;
 extern float g_61c584;
