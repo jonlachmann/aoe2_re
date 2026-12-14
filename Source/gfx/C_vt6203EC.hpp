@@ -44,6 +44,7 @@ public:
     void M_45C2F0(int player, int state);     // 0x45C2F0
     void Close_45C880();          // 0x45C880
     int M_45CBA0(C_vt621F6C* who, int a2, int a3, int a4); // 0x45CBA0 button notify
+    int ChatEdit_Inline_45CBA0(int a2);      // inlined chat-edit branch of 0x45CBA0
     int M_45C6E0(char* buffer, int* out);   // 0x45C6E0 can-save status
     int IsHostOrCandidate_45C790();         // 0x45C790 host/candidate test
     void M_45CD80();              // 0x45CD80 draw the vote rows

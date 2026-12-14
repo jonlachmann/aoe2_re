@@ -183,38 +183,50 @@ void C_vt6203EC::Close_45C880()
         g_664520->Clear206C_431D90();
 }
 
+// The chat-edit branch body lives in an inline member helper: in the original
+// its prologue pushes ebp only where it is inlined (after the a2 load), and its
+// early returns all land in a helper-local epilogue that pops ebp.
+inline int C_vt6203EC::ChatEdit_Inline_45CBA0(int a2)
+{
+    if (a2 != 0)
+        return 1;
+    C_scr_game* parent = (C_scr_game*)field_40;
+    if ((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0() == 0)
+        return 1;
+    if (((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0())[0] == 0)
+        return 1;
+    char buf[0x44];
+    strcpy(buf, (char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0());
+    if (buf[0] == 0)
+        return 1;
+    C_vt62D238* world = g_6645c4->field_41c;
+    if (g_6645c4->slot_023(world->curr_player_94, buf) != 0)
+        goto done;
+    if (g_6645c4->Get9A9_4217B0() != 0) {
+        if (g_6645c4->field_1D8 != 5)
+            g_664520->M_42A6A0(buf);
+    } else {
+        parent->Sound_4DCB10((int)buf, 0);
+    }
+done:
+    ((C_pnl_inp*)chatEdit_884)->M_4B3160(g_662be0);
+    return 1;
+}
+
 // 0x45CBA0 — child-notify handler for the dialog's controls: the chat edit
 // returns status through the parent, the four vote buttons send one of the
 // status codes (0/2/3 or the drop flow), anything else returns 1.
+// PARKED: the chat-edit inline helper reproduced the original's late push ebp
+// and block-local epilogue byte for byte. The buttons region still differs only
+// in register allocation: the original keeps `r = 1` in esi (an outer range
+// that pushes esi in the prologue), ours constant-folds 1 to immediates and
+// pushes esi late in the helper (ours 480 vs 475; 5 bytes of pop/push esi).
 WIP_FUNC(0x45CBA0)
 int C_vt6203EC::M_45CBA0(C_vt621F6C* who, int a2, int a3, int a4)
 {
     if (who) {
-        if (who == (C_vt621F6C*)chatEdit_884) {
-            if (a2 != 0)
-                return 1;
-            if ((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0() == 0)
-                return 1;
-            if (((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0())[0] == 0)
-                return 1;
-            char buf[0x44];
-            strcpy(buf, (char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0());
-            if (buf[0] == 0)
-                return 1;
-            C_vt62D238* world = g_6645c4->field_41c;
-            if (g_6645c4->slot_023(world->curr_player_94, buf) != 0)
-                goto done;
-            if (g_6645c4->Get9A9_4217B0() == 0) {
-                C_scr_game* parent = (C_scr_game*)field_40;
-                parent->Sound_4DCB10((int)buf, 0);
-            } else {
-                if (g_6645c4->field_1D8 != 5)
-                    g_664520->M_42A6A0(buf);
-            }
-        done:
-            ((C_pnl_inp*)chatEdit_884)->M_4B3160(g_662be0);
-            return 1;
-        }
+        if (who == (C_vt621F6C*)chatEdit_884)
+            return ChatEdit_Inline_45CBA0(a2);
 
         int r = 1;
         if (who == (C_vt621F6C*)btnAbstain_870) {
@@ -321,7 +333,9 @@ public:
 
 // 0x45C2F0 — record a player's vote state: find the player's row, message its
 // button for the new state, store state_8e4, and refresh the dialog buttons.
-WIP_FUNC(0x45C2F0)
+// The `case 4: goto vote4;` + `default: vote4:` split keeps the switch range at
+// 0..4 (cmp ebp,4 / 5-entry table) while one body serves both labels.
+MATCH_FUNC(0x45C2F0)
 void C_vt6203EC::M_45C2F0(int player, int state)
 {
     int idx = 0;
@@ -355,14 +369,14 @@ void C_vt6203EC::M_45C2F0(int player, int state)
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x3333);
             break;
         case 4:
-            ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x23c4);
-            break;
+            goto vote4;
         default:
+        vote4:
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x23c4);
             break;
         }
         state_8e4[player] = state;
-        if (g_664520->M_42D470() == player) {
+        if (player == g_664520->M_42D470()) {
             C_pnl_btn* btn;
             switch (state) {
             case 0:
@@ -375,7 +389,7 @@ void C_vt6203EC::M_45C2F0(int player, int state)
                 }
                 btn = btnYes_874;
                 break;
-            case 4:
+            case 3:
                 btn = btnNo_878;
                 break;
             default:
