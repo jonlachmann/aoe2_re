@@ -16,7 +16,7 @@
 
 The TU is compiled exactly as Scripts/match.py does (same cl.exe flags, include dir and wine
 environment; the patched C2.DLL is the only difference) plus /FAs for a listing. Output goes to
-build/c2/out/<tool>/ (last.log: raw log, last.asm, last.obj).
+build/c2/out/<tool>/<TU>/ (last.log: raw log, last.asm, last.obj).
 
 gta2_re's scripts (refs/gta2_re, no licence: used in place, never copied) hardcode
 <their root>/3rdParty/gta2_re_compile_tools and <their root>/build_vc6/. setup builds a stand-in
@@ -115,7 +115,10 @@ def compile_tu(tool, cpp):
                             "--out", tree, "--lim", os.environ["LIM"]], env=ENV, stdout=subprocess.DEVNULL)
         if r.returncode:
             sys.exit("LIM tree failed")
-    out = os.path.join(C2, "out", tool)
+    # one directory per tool and TU: parallel agents (who own different TUs) don't clobber
+    # each other's logs; C2_OUT overrides it
+    out = os.environ.get("C2_OUT") or os.path.join(
+        C2, "out", tool, os.path.splitext(os.path.basename(cpp))[0])
     os.makedirs(out, exist_ok=True)
     log, asm, obj = (os.path.join(out, "last." + e) for e in ("log", "asm", "obj"))
     for f in (asm, obj):

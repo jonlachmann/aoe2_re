@@ -28,7 +28,7 @@ LIM=69 Scripts/c2/sched.sh <file.cpp> <addr>                 # what-if window li
 Each command compiles the whole TU the way `Scripts/match.py` does: the same `cl.exe` flags, include dir
 and wine environment, plus `/FAs` for a listing. Only `C2.DLL` differs. The address is resolved to the
 object's symbol the way match.py does it, and only that function's part of the log is printed. Raw output
-goes to `build/c2/out/<tool>/last.{log,asm,obj}`. The first run builds the trees; one compile takes a
+goes to `build/c2/out/<tool>/<TU>/last.{log,asm,obj}` (per TU, so parallel agents don't clobber each other; `C2_OUT` overrides). The first run builds the trees; one compile takes a
 few seconds.
 
 ## Trees (build/c2/, git-ignored)
@@ -124,7 +124,7 @@ One row per colour decision, in the order C2 makes them, then the score terms th
   absolute line, `[func+0x24] + n`, is wrong after a mid-file `#include`: that was the "+208" of batch 47;
   `-l` now prints the relative line mapped the same way.) jumps.sh uses the same mapping.
 
-Raw lines (`build/c2/out/ralog/last.log`) are documented in `rapatch.py`'s docstring. `@D` lines (web
+Raw lines (`build/c2/out/ralog/<TU>/last.log`) are documented in `rapatch.py`'s docstring. `@D` lines (web
 binding) come before their function's `@F`.
 
 ### jumps: FlowOpts cross-jumping (tail merging)
