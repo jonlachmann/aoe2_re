@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6462 |
+| matched | 6566 |
 | wip | 443 |
 | verified | 0 |
-| lifted | 616 |
+| lifted | 512 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -539,7 +539,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_5EAF70` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5EB8B0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5EC0B0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
-| `C_cluster_5ED22E` | this-edge component with no rooted object identity | 5 | 0 | 5 |
+| `C_cluster_5ED22E` | this-edge component with no rooted object identity | 5 | 5 | 0 |
 | `C_global_6619B0` | every call site passes the global object at 0x6619B0 | 8 | 6 | 2 |
 | `C_global_66450C` | every call site passes the global object at 0x66450C | 1 | 1 | 0 |
 | `C_global_664510` | every call site passes the global object at 0x664510 | 1 | 1 | 0 |
@@ -598,7 +598,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 |---|---|---|---|---|
 | app | 299 | 294 | 5 | 0 |
 | crt | 541 | 55 | 0 | 486 |
-| engine-late | 282 | 170 | 13 | 99 |
+| engine-late | 282 | 269 | 13 | 0 |
 | game | 424 | 400 | 24 | 0 |
 | gfx | 380 | 342 | 38 | 0 |
 | runtime-data | 20 | 5 | 0 | 15 |

@@ -6,9 +6,9 @@
 
 class C_cluster_5ED22E {
 public:
-    void method_000();  // sub_5ED22E [lifted]
-    void method_001();  // sub_5ED25D [lifted]
-    void method_002();  // sub_5ED30C [lifted]
-    void method_003();  // sub_5ED384 [lifted]
-    void method_004();  // sub_5ED7D0 [lifted]
+    void method_000();  // sub_5ED22E [matched] — Source/engine-late/inflate_asm.cpp
+    void method_001();  // sub_5ED25D [matched] — Source/engine-late/inflate_asm.cpp
+    void method_002();  // sub_5ED30C [matched] — Source/engine-late/inflate_asm.cpp
+    void method_003();  // sub_5ED384 [matched] — Source/engine-late/inflate_asm.cpp
+    void method_004();  // sub_5ED7D0 [matched] — Source/engine-late/inflate_asm.cpp
 };
