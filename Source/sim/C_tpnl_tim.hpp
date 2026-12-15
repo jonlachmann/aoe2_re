@@ -34,7 +34,7 @@ struct C_tpnl_tim_Player {
 
 class C_tpnl_tim_App {
 public:
-    int M_422290(int a, int* out);
+    int GetBounds_422290(int a, int* out);
 };
 extern C_tpnl_tim_App* g_tpnl_tim_6645C4;
 

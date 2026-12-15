@@ -238,7 +238,7 @@ public:
     int field_b0;                 // +0xB0
     int Get_48F970();
     int Get_47D9F0();
-    int Get_47DA00();
+    int GetX_47DA00();
     int Get_47ADA0();
     int Get_40A390();
 };
@@ -283,7 +283,7 @@ int C_vt61D328::Save_40AB40(int fd)
         sub_4BEBD0(fd, &iv, 4);
         iv = p->Get_47D9F0();
         sub_4BEBD0(fd, &iv, 4);
-        iv = p->Get_47DA00();
+        iv = p->GetX_47DA00();
         sub_4BEBD0(fd, &iv, 4);
         fv = p->Get_40A0E0();
         sub_4BEBD0(fd, &fv, 4);
@@ -340,7 +340,7 @@ class N40B060 : public C_vt61D324 {
 public:
     int Get_48F970();
     int Get_47D9F0();
-    int Get_47DA00();
+    int GetX_47DA00();
     int Get_47ADA0();
 };
 extern "C" void __cdecl Log_40B060(C_vt61D328* m, char* fmt, ...);   // 0x411630
@@ -355,12 +355,12 @@ void C_vt61D328::Dump_40B060()
     for (N40B060* n = (N40B060*)list_f0.field_6c; n != &list_f0 && n; n = (N40B060*)n->field_6c) {
         if (n->Get_40A330() == 1)
             ((FnLog15_40B060)Log_40B060)(this, (char*)0x64d194, n->Get_48F970(), n->Name_40A0D0(),
-                n->Get_47D9F0(), n->Get_40A310(), n->Get_47DA00(), n->Get_40A320(),
+                n->Get_47D9F0(), n->Get_40A310(), n->GetX_47DA00(), n->Get_40A320(),
                 n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
                 n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
         else
             ((FnLog15_40B060)Log_40B060)(this, (char*)0x64d114, n->Get_48F970(), n->Name_40A0D0(),
-                n->Get_47D9F0(), n->Get_40A310(), n->Get_47DA00(), n->Get_40A320(),
+                n->Get_47D9F0(), n->Get_40A310(), n->GetX_47DA00(), n->Get_40A320(),
                 n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
                 n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
     }

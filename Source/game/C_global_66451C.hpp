@@ -27,7 +27,7 @@ struct P429280;
 // 0xA50 dialog kept at +0x1650 (closed through 0x45C880 by 0x4254F0).
 class C_dlg_45C880 {
 public:
-    void M_45C880();
+    void Close_45C880();
 };
 
 // 0x38-byte row, 0x1F6 of them under +0x1DD8.
@@ -381,7 +381,6 @@ public:
     int SendPing_427490(int player);     // 0x427490
     int DeliverStoredGtd_42AC10();               // 0x42AC10 deliver stored guaranteed blocks in order
     void ChatToAll_42A6A0(char* text);    // 0x42A6A0 chat/status message
-    void ResendStored_42B3F0();              // 0x42B3F0
     int ResendSerial_42B7B0(unsigned int ser, int player); // 0x42B7B0 resend a requested serial
     int FastSend_427550(int a1, char* a2, int a3, int a4, int a5, int a6); // 0x427550 FastTX
     long Send_427510(int from, int to, unsigned long flags, void* data, unsigned long size); // 0x427510 raw Send
@@ -436,7 +435,6 @@ public:
     void ClearPlayerGtd_42AF90(int player);    // 0x42AF90
     void ResetPingTimes_42D1D0();              // 0x42D1D0
     int GetMe_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
-    int M_42FBC0();               // 0x42FBC0 first comm player index
     int IsHost_42D490();               // 0x42D490 [mD]
     int SessionStatus_42D0D0();               // 0x42D0D0 session status code 1..15
     int IsPaused_42D210();               // 0x42D210 programState_1e38 == 4

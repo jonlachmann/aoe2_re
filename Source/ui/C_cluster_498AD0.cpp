@@ -9,7 +9,7 @@
 // lookup key on the +0x90 C_cluster_520CE0 child.
 class C_cluster_498AD0 {
 public:
-    int M_499660();
+    int Forget_499660();
 };
 extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
@@ -177,7 +177,7 @@ void S498DC0::Close_498AD0()
 {
     if (active_114 == 0)
         return;
-    ((C_cluster_498AD0*)this)->M_499660();
+    ((C_cluster_498AD0*)this)->Forget_499660();
     C_vt62C1E0* gt = g_6645c4;
     C_cluster_520CE0* child = gt->soundManager_90;
     switch ((unsigned char)mode_104)

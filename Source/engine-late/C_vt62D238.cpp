@@ -373,13 +373,13 @@ extern int __cdecl fclose_5FCD00(void* f);
 class T5E5CF0Comm {
 public:
     void M_423AC0();
-    int M_424240(char* name);     // open for playback
-    int M_424560(unsigned a, unsigned b, unsigned c);
-    void M_4241B0();
+    int StartPlayback_424240(char* name);     // open for playback
+    int WriteTurn_424560(unsigned a, unsigned b, unsigned c);
+    void CloseRecord_4241B0();
     int M_424110(char* name);     // open for recording
     int M_424A60(int x, int y, int player);
-    int M_424620(unsigned* now, unsigned* old, unsigned* delta);
-    void M_4242F0();
+    int ReadTurn_424620(unsigned* now, unsigned* old, unsigned* delta);
+    void ClosePlayback_4242F0();
     int M_424AF0(int* x, int* y, int* z);
 
     int field_0;                 // +0x000
@@ -404,8 +404,8 @@ struct TWorldTileObj;
 
 class T5E5CF0Path {
 public:
-    int M_426740(unsigned world_time);
-    int M_42D440();
+    int StartTurn_426740(unsigned world_time);
+    int GetRandomSeed_42D440();
     int M_42D580(int player);    // player state (2 / 4 = in game)
     void M_4266B0(unsigned seed);
 };
@@ -413,11 +413,11 @@ public:
 class T5E5CF0Sim {
 public:
     void Target_43E480(int a, int b, float c, float d);
-    void M_43A720();
-    void M_43DAD0();
-    void M_43A420();
+    void Poll_43A720();
+    void Flush_43DAD0();
+    void Init_43A420();
     void Save_43A450(int fd);
-    void M_43A440();
+    void ResetBatch_43A440();
 
     char pad_0000[0x25c0];
     T5E5CF0Path* path_25c0;      // +0x25C0
@@ -425,8 +425,8 @@ public:
 
 class T5E5CF0Obj6C { public: virtual void v00(); virtual ~T5E5CF0Obj6C(); virtual void v08(); virtual void Save_00c(int fd);
     void M_4CEDE0(); char M_4CF6F0(); };
-class T5E5CF0Obj70 { public: void M_5248F0(); void M_5249A0(); void Save_5249E0(int fd); };
-class T5E5CF0Obj74 { public: void M_487300(); };
+class T5E5CF0Obj70 { public: void Tick_5248F0(); void Clear_5249A0(); void Save_5249E0(int fd); };
+class T5E5CF0Obj74 { public: void Clear_487300(); };
 class TWorldPath {
 public:
     TWorldPath(int id);                       // 0x4A6E60
@@ -447,11 +447,11 @@ public:
     int field_0;
     int* head_4;                              // +0x04, node value at +0
 };
-class T5E5CF0Obj80 { public: void M_49A6A0(); };
-class T5E5CF0Obj90 { public: void M_45DB50(); };
-class T5E5CF0Obj94 { public: void M_437030(); };
-class T5E5CF0ObjAC { public: void M_4AF020(); };
-class T5E5CF0Obj7DB { public: void M_48B5B0(); };
+class T5E5CF0Obj80 { public: void SweepDead_49A6A0(); };
+class T5E5CF0Obj90 { public: void Update_45DB50(); };
+class T5E5CF0Obj94 { public: void Refresh_437030(); };
+class T5E5CF0ObjAC { public: void Reset_4AF020(); };
+class T5E5CF0Obj7DB { public: void Poll_48B5B0(); };
 
 #include "app/C_vt61CE24.hpp"   // Vector3
 
@@ -537,13 +537,13 @@ public:
     virtual void EnterTurn_134(int who);
     virtual void LeaveTurn_138(int who);
 
-    void M_4ACA30(int x, int y, int a3);
-    void M_4ACB40(char color);   // 0x4ACB40
-    void M_4AE920();             // 0x4AE920
+    void SetPos_4ACA30(int x, int y, int a3);
+    void SetTab_4ACB40(char color);   // 0x4ACB40
+    void FreeVisible_4AE920();             // 0x4AE920
     void M_4ACB10();             // 0x4ACB10
     void M_4AE910();             // 0x4AE910
-    void M_4ACB80();             // 0x4ACB80
-    void M_4ACBA0();             // 0x4ACBA0
+    void SetOne_4ACB80();             // 0x4ACB80
+    void SetTwo_4ACBA0();             // 0x4ACBA0
     unsigned char State_4ACD30(); // 0x4ACD30 0 playing, 1 won, 2 lost
     char IsAlly_4AD440(int index); // 0x4AD440
 
@@ -617,9 +617,9 @@ public:
     T5E5CF0Effect();                         // 0x46A700
     void SetId_46AE40(int id);               // 0x46AE40
 
-    void M_46B080();
-    void M_46B230(int id);
-    void M_46BCE0(int a1, int a2);
+    void Vote_46B080();
+    void Drop_46B230(int id);
+    void Add_46BCE0(int a1, int a2);
 
     char pad_004[0xac];
     float field_b0;              // +0xB0
@@ -644,8 +644,8 @@ class T5E5CF0Path1C { public: char* M_464FD0(); };
 class T5E5CF0Cfg { public: char pad_00[0x2c]; int tile_div_2c; };
 
 
-class T5E5CF0Chat { public: void M_4A5CE0(int id, int a2, int a3, int a4, int a5);
-                      void M_4A5D40(char* text, int a2, int a3, int a4, int a5); };
+class T5E5CF0Chat { public: void MessageBoxId_4A5CE0(int id, int a2, int a3, int a4, int a5);
+                      void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5); };
 #include "ui/C_cluster_49F630.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
@@ -782,7 +782,7 @@ public:
     TWorldMapNew(int fd, TWorldSound** sounds, int a3);                                // 0x47B730
     TWorldMapNew(char* a1, char* a3, char* a4, short a5, short a6, short a7,
                  TWorldSound** sounds);                                                // 0x47B840
-    void M_480AD0(char* name);
+    void LoadTerrainObjects_480AD0(char* name);
     char pad_00[0x9158];
 };
 
@@ -960,7 +960,7 @@ void C_vt62D238::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5
                                 TWorldSound** sounds, char* a9)
 {
     map_34 = (T5E5CF0Map*)new TWorldMapNew(a1, a3, a4, a5, a6, a7, sounds);
-    ((TWorldMapNew*)map_34)->M_480AD0(a9);
+    ((TWorldMapNew*)map_34)->LoadTerrainObjects_480AD0(a9);
 }
 
 // 0x5E3C00 — slot +0x00: init from a text file: seventeen names and three
@@ -1224,7 +1224,7 @@ void C_vt62D238::PlayersInit_5E4630()
     for (int i = 0; i < player_count_48; i++)
     {
         if (players_4c[i])
-            players_4c[i]->M_4AE920();
+            players_4c[i]->FreeVisible_4AE920();
     }
 }
 
@@ -1240,7 +1240,7 @@ void C_vt62D238::Shutdown_5E4660()
     game_state_29 = 2;
     game_over_2a = 0;
     if (obj_74)
-        obj_74->M_487300();
+        obj_74->Clear_487300();
     field_8 = 0;
     lists_f8[0]->Clear_499D10();
     lists_f8[1]->Clear_499D10();
@@ -1290,12 +1290,12 @@ void C_vt62D238::Shutdown_5E4660()
         player_time_d4[i] = 0;
     world_time_10 = 0;
     if (obj_70)
-        obj_70->M_5249A0();
+        obj_70->Clear_5249A0();
     if (map_34)
-        map_34->M_482410();
+        map_34->FreePools_482410();
     if (sim_68) {
-        sim_68->M_43A420();
-        sim_68->M_43A440();
+        sim_68->Init_43A420();
+        sim_68->ResetBatch_43A440();
     }
 }
 
@@ -1336,7 +1336,7 @@ class T5E48C0Player { public: void M_4AC140(int fd); };
 class T5E48C0Sim { public: void Load_43A4E0(int fd); };
 class T5E48C0Path { public: void Load_4A7440(int fd); };
 class T5E48C0Names { public: void SetName_42E360(int player, char* name); void SetState_42D5B0(int player, int st); };
-class T5E48C0Obstr { public: void M_49B5E0(); };
+class T5E48C0Obstr { public: void Terrain_49B5E0(); };
 class C_global_66451C;
 extern C_global_66451C* g_664520;
 extern int g_66db74;
@@ -1485,7 +1485,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
     next_path_id_1d4 = mx + 1;
     LoadEffects_5EAEA0(fd);
     game_state_29 = state;
-    ((T5E48C0Obstr*)g_66db74)->M_49B5E0();
+    ((T5E48C0Obstr*)g_66db74)->Terrain_49B5E0();
     return 1;
 }
 
@@ -1561,14 +1561,14 @@ unsigned char C_vt62D238::Load_5E4E80(char* name, int mode)
     if (mode == 3) {
         game_0c->comm_1610->M_423AC0();
         T5E5CF0Comm* c = game_0c->comm_1610;
-        int r = c->M_424240(path);
+        int r = c->StartPlayback_424240(path);
         if (r != 1) {
             if (r == 5) {
                 PostMessageA(g_664528, 0x400, 0x17ca, 0);
-                game_0c->comm_1610->M_4242F0();
+                game_0c->comm_1610->ClosePlayback_4242F0();
                 return 0;
             }
-            game_0c->comm_1610->M_4242F0();
+            game_0c->comm_1610->ClosePlayback_4242F0();
             return 0;
         }
     }
@@ -1625,7 +1625,7 @@ void C_vt62D238::AssignColors_5E52C0(TWorldScen* scen)
         if (i - 1 < limit && scen->player_color_25c[i - 1] >= 0
             && used[scen->player_color_25c[i - 1]] == 0)
         {
-            players_4c[i]->M_4ACB40((char)scen->player_color_25c[i - 1]);
+            players_4c[i]->SetTab_4ACB40((char)scen->player_color_25c[i - 1]);
             used[scen->player_color_25c[i - 1]] = 1;
             done[i] = 1;
         }
@@ -1637,13 +1637,13 @@ void C_vt62D238::AssignColors_5E52C0(TWorldScen* scen)
             do
                 next++;
             while (used[next] == 1);
-            players_4c[i]->M_4ACB40((char)next);
+            players_4c[i]->SetTab_4ACB40((char)next);
             used[next] = 1;
         }
     }
     free_5F90B0(used);
     free_5F90B0(done);
-    players_4c[0]->M_4ACB40(6);
+    players_4c[0]->SetTab_4ACB40(6);
 }
 
 // 0x5E53F0 — give players 1..n the lowest free colors in turn; player 0
@@ -1658,11 +1658,11 @@ void C_vt62D238::DefaultColors_5E53F0()
         do
             next++;
         while (used[next] == 1);
-        players_4c[i]->M_4ACB40((char)next);
+        players_4c[i]->SetTab_4ACB40((char)next);
         used[next] = 1;
     }
     free_5F90B0(used);
-    players_4c[0]->M_4ACB40(6);
+    players_4c[0]->SetTab_4ACB40(6);
 }
 
 // 0x5E5450 — slot +0xE8: start a new game from a setup block: shut down,
@@ -1675,8 +1675,8 @@ void C_vt62D238::DefaultColors_5E53F0()
 // between steps.
 #ifndef MATCHED_NATIVE
 struct T5E5450Game { char pad_00[0x44]; int seed_44; char pad_48[4]; int seed_4c; };
-class T5E5450Ally { public: void M_4AD450(int other, int a); void M_4AD420(int a); };
-class T5E5450Obstr { public: void M_49B5E0(); };
+class T5E5450Ally { public: void SetDiplomacy_4AD450(int other, int a); void SetByte_4AD420(int a); };
+class T5E5450Obstr { public: void Terrain_49B5E0(); };
 extern int g_66db74;
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5E5450)
@@ -1706,7 +1706,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
     field_198 = g_6645c4->GetCA_421D60();
     curr_player_94 = (short)a2;
     if (g_6645c4->Get9AA_4217C0())
-        random_seed_90 = sim_68->path_25c0->M_42D440();
+        random_seed_90 = sim_68->path_25c0->GetRandomSeed_42D440();
     else if (((T5E5450Game*)g_6645c4)->seed_44 != -1)
         random_seed_90 = ((T5E5450Game*)g_6645c4)->seed_44;
     else
@@ -1716,7 +1716,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "World: new_game (rand=%d)", random_seed_90);
     player_count_48 = setup->color_count_294 + 1;
-    map_34->M_47C270(setup->width_2a2, setup->height_2a4);
+    map_34->Resize_47C270(setup->width_2a2, setup->height_2a4);
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: after_new_map (rand=%d)", random_seed_90);
     player_count_48 = setup->color_count_294 + 1;
@@ -1744,8 +1744,8 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
                                 a = g_6645c4->Get_422210(i);
                                 b = g_6645c4->Get_422210(j);
                                 if (a != b && a > 0 && b > 0) {
-                                    ((T5E5450Ally*)players_4c[a])->M_4AD450(b, 0);
-                                    ((T5E5450Ally*)players_4c[a])->M_4AD420(1);
+                                    ((T5E5450Ally*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
+                                    ((T5E5450Ally*)players_4c[a])->SetByte_4AD420(1);
                                 }
                             }
                         }
@@ -1762,8 +1762,8 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
                         b = g_6645c4->Get_422210(j);
                         if ((st == 4 || st == 2) && a != b && a > 0 && b > 0 && st == 4 &&
                             g_6645c4->GetIndexed9C0_421A00(j - 1) <= 1) {
-                            ((T5E5450Ally*)players_4c[a])->M_4AD450(b, 0);
-                            ((T5E5450Ally*)players_4c[a])->M_4AD420(1);
+                            ((T5E5450Ally*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
+                            ((T5E5450Ally*)players_4c[a])->SetByte_4AD420(1);
                         }
                     }
                 }
@@ -1815,7 +1815,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
         sprintf_5FCE14(next, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, autosave_120);
     } while (findfirst_5FEB15(next, found) > -1);
     timeout_188 = 0;
-    ((T5E5450Obstr*)g_66db74)->M_49B5E0();
+    ((T5E5450Obstr*)g_66db74)->Terrain_49B5E0();
     return r;
 }
 #pragma function(memset)
@@ -1837,10 +1837,10 @@ char C_vt62D238::Start_5E5A00(int a1, int a2)
     if (a2)
         random_seed_90 = a2;
     else
-        random_seed_90 = sim_68->path_25c0->M_42D440();
+        random_seed_90 = sim_68->path_25c0->GetRandomSeed_42D440();
     srand_5FCA3B(random_seed_90);
-    map_34->M_47C270(setup->width_2a2, setup->height_2a4);
-    map_34->M_47C6B0(*setup->map_29c, 1);
+    map_34->Resize_47C270(setup->width_2a2, setup->height_2a4);
+    map_34->Init_47C6B0(*setup->map_29c, 1);
     players_4c = (T5E5CF0Player**)calloc_5F8FF0(4, player_count_48 = setup->color_count_294 + 1);
     InitGaia_060();
     InitPlayers_068(setup);
@@ -1893,7 +1893,7 @@ char C_vt62D238::Init_5E5B30(TWorldScen* scen)
             if (players_4c[i])
             {
                 players_4c[i]->Update_07c();
-                players_4c[i]->obj_ac.M_4AF020();
+                players_4c[i]->obj_ac.Reset_4AF020();
             }
         }
     }
@@ -1953,7 +1953,7 @@ char C_vt62D238::Update_5E5CF0()
     saved_time = world_time_10;
     scaled_ms_118 = (int)(base_ms_114 * game_speed_24);
     unsigned t0 = timeGetTime();
-    turn = sim_68->path_25c0->M_426740(world_time_10);
+    turn = sim_68->path_25c0->StartTurn_426740(world_time_10);
     g_6645c4->Add_41C800(0xe, timeGetTime() - t0);
     if (turn == 0 && g_664530 == 0)
     {
@@ -2003,18 +2003,18 @@ char C_vt62D238::Update_5E5CF0()
     if (game_0c->comm_1610->field_0 > 0)
     {
         if (game_0c->comm_1610->field_548 != 0)
-            res = game_0c->comm_1610->M_424560(world_time_10, old_world_time_14, 0);
+            res = game_0c->comm_1610->WriteTurn_424560(world_time_10, old_world_time_14, 0);
         else
         {
             delta = world_time_10 - old_world_time_14;
-            res = game_0c->comm_1610->M_424560(delta, delta, delta);
+            res = game_0c->comm_1610->WriteTurn_424560(delta, delta, delta);
         }
         if (res != 1)
         {
             T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
             if (chat)
-                chat->M_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
-            game_0c->comm_1610->M_4241B0();
+                chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
+            game_0c->comm_1610->CloseRecord_4241B0();
         }
         T5E5CF0Comm* comm = game_0c->comm_1610;
         i = curr_player_94;
@@ -2022,8 +2022,8 @@ char C_vt62D238::Update_5E5CF0()
         {
             T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
             if (chat)
-                chat->M_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
-            game_0c->comm_1610->M_4241B0();
+                chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
+            game_0c->comm_1610->CloseRecord_4241B0();
         }
     }
 
@@ -2043,10 +2043,10 @@ char C_vt62D238::Update_5E5CF0()
             return game_state_29;
         }
         if (game_0c->comm_1610->field_548 != 0)
-            res = game_0c->comm_1610->M_424620(&world_time_10, &old_world_time_14, &delta);
+            res = game_0c->comm_1610->ReadTurn_424620(&world_time_10, &old_world_time_14, &delta);
         else
         {
-            res = game_0c->comm_1610->M_424620(&delta, &delta, &delta);
+            res = game_0c->comm_1610->ReadTurn_424620(&delta, &delta, &delta);
             old_world_time_14 = base;
             world_time_10 = delta + base;
         }
@@ -2069,9 +2069,9 @@ char C_vt62D238::Update_5E5CF0()
                 {
                     char text[500];
                     sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetStringStatic_020(0x2335), world_time_10);
-                    chat->M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                    chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
-                game_0c->comm_1610->M_4242F0();
+                game_0c->comm_1610->ClosePlayback_4242F0();
                 return 4;
             }
             if (res == 2)
@@ -2082,14 +2082,14 @@ char C_vt62D238::Update_5E5CF0()
                 {
                     char text[500];
                     sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetStringStatic_020(0x2336), world_time_10);
-                    chat->M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                    chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
-                game_0c->comm_1610->M_4242F0();
+                game_0c->comm_1610->ClosePlayback_4242F0();
                 return 4;
             }
             if (res == 0)
             {
-                game_0c->comm_1610->M_4242F0();
+                game_0c->comm_1610->ClosePlayback_4242F0();
                 return 4;
             }
             if (res != 4)
@@ -2097,8 +2097,8 @@ char C_vt62D238::Update_5E5CF0()
                 g_6645c4->M_41F710();
                 T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
                 if (chat)
-                    chat->M_4A5CE0(0x2334, 0, 0x1c2, 0x64, 1);
-                game_0c->comm_1610->M_4242F0();
+                    chat->MessageBoxId_4A5CE0(0x2334, 0, 0x1c2, 0x64, 1);
+                game_0c->comm_1610->ClosePlayback_4242F0();
                 return 4;
             }
         }
@@ -2116,14 +2116,14 @@ char C_vt62D238::Update_5E5CF0()
                 {
                     char text[500];
                     sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetStringStatic_020(0x2336), world_time_10);
-                    chat->M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                    chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
-                game_0c->comm_1610->M_4242F0();
+                game_0c->comm_1610->ClosePlayback_4242F0();
                 return 4;
             }
             if (res == 0)
             {
-                game_0c->comm_1610->M_4242F0();
+                game_0c->comm_1610->ClosePlayback_4242F0();
                 return 4;
             }
         }
@@ -2131,13 +2131,13 @@ char C_vt62D238::Update_5E5CF0()
         {
             T5E5CF0Comm* comm = game_0c->comm_1610;
             if (comm->field_528 != 0 && comm->field_534 == curr_player_94)
-                players_4c[curr_player_94]->M_4ACA30(y, x, 1);
+                players_4c[curr_player_94]->SetPos_4ACA30(y, x, 1);
         }
     }
 
     world_time_delta_18 = world_time_10 - old_world_time_14;
     srand_5FCA3B(random_seed_90);
-    obj_70->M_5248F0();
+    obj_70->Tick_5248F0();
     if (world_time_delta_18 > 0 || forced)
     {
         T5E5CF0Player** cur = &players_4c[curr_player_94];
@@ -2145,7 +2145,7 @@ char C_vt62D238::Update_5E5CF0()
         view_y_9c = (*cur)->view_y_16c;
         tile_scale_a0 = (float)map_34->tile_size_8eb4 * 2000.0f / ((T5E5CF0Cfg*)g_6645c4->drawSystem_68)->tile_div_2c;
         delta_sec_a8 = world_time_delta_18 * 0.001f;
-        sim_68->M_43A720();
+        sim_68->Poll_43A720();
         obj_6c->M_4CEDE0();
         g_7726b8++;
         UpdateViews_5EAF70();
@@ -2156,7 +2156,7 @@ char C_vt62D238::Update_5E5CF0()
             if (players_4c[i] == 0)
                 continue;
             player_time_d4[i] += world_time_delta_18;
-            sim_68->M_43A440();
+            sim_68->ResetBatch_43A440();
             if (i != 0)
             {
                 for (j = 1; j < player_count_48; j++)
@@ -2205,21 +2205,21 @@ char C_vt62D238::Update_5E5CF0()
                     }
                 }
             }
-            sim_68->M_43DAD0();
-            players_4c[i]->obj_ac.M_4AF020();
+            sim_68->Flush_43DAD0();
+            players_4c[i]->obj_ac.Reset_4AF020();
         }
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
-                players_4c[i]->obj_94->M_437030();
+                players_4c[i]->obj_94->Refresh_437030();
         if (g_66db7c)
-            g_66db7c->M_48B5B0();
+            g_66db7c->Poll_48B5B0();
         int seed = rand_5FCA45();
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
-                players_4c[i]->obj_80->M_49A6A0();
+                players_4c[i]->obj_80->SweepDead_49A6A0();
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
-                players_4c[i]->obj_90->M_45DB50();
+                players_4c[i]->obj_90->Update_45DB50();
         srand_5FCA3B(seed);
         player_time_d4[turn_player_d0] = 0;
         turn_player_d0++;
@@ -2362,12 +2362,12 @@ char C_vt62D238::CheckGameOver_5E68E0()
     if (won > 0) {
         game_state_29 = 1;
         for (i = 1; i < player_count_48; i++)
-            players_4c[i]->M_4ACBA0();
+            players_4c[i]->SetTwo_4ACBA0();
     } else if (obj_6c->M_4CF6F0()) {
         if ((lost > 0 && allied > 0) || playing == 0) {
             game_state_29 = 1;
             for (i = 1; i < player_count_48; i++)
-                players_4c[i]->M_4ACB80();
+                players_4c[i]->SetOne_4ACB80();
             game_over_2a = 1;
         }
     }
@@ -2488,7 +2488,7 @@ extern void __cdecl sub_4BE860(int fd);                          // _close
 extern int __cdecl sub_5FE04F(int fd, void* buf, int n);              // _write
 extern void __cdecl sub_5FCC68(char* s);                             // remove
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
-class T5E6E50Hdr { public: void M_439410(void* hdr); };
+class T5E6E50Hdr { public: void Default_439410(void* hdr); };
 MATCH_FUNC(0x5E6E50)
 char C_vt62D238::Save_5E6E50(char* name, int mode, char a3)
 {
@@ -2512,7 +2512,7 @@ char C_vt62D238::Save_5E6E50(char* name, int mode, char a3)
         if (mode == 1 || mode == 7)
             sub_5FE04F(fd, &t, 4);
         if (mode == 2) {
-            ((T5E6E50Hdr*)g_66450c)->M_439410(head);
+            ((T5E6E50Hdr*)g_66450c)->Default_439410(head);
             sub_5FE04F(fd, head, 0xe48);
         }
         sub_4BEBD0(fd, (char*)"VER 9.3", 8);
@@ -2524,7 +2524,7 @@ char C_vt62D238::Save_5E6E50(char* name, int mode, char a3)
                 game_0c->comm_1610->M_423AC0();
                 T5E5CF0Comm* c = game_0c->comm_1610;
                 if (c->M_424110(path) == 0) {
-                    game_0c->comm_1610->M_4241B0();
+                    game_0c->comm_1610->CloseRecord_4241B0();
                     return 0;
                 }
             }
@@ -2900,7 +2900,7 @@ char C_vt62D238::Load_5E7710(int a1, int a2)
 class T5E7A00Game {
 public:
     int M_421CC0();                               // 0x421CC0 the open scenario fd
-    void M_41CED0(int* a, int* b, int* c);        // 0x41CED0
+    void GetProfileIndices_41CED0(int* a, int* b, int* c);        // 0x41CED0
 };
 MATCH_FUNC(0x5E7A00)
 char C_vt62D238::Load_5E7A00(int a1)
@@ -2951,7 +2951,7 @@ char C_vt62D238::Load_5E7A00(int a1)
             Load_0ac(fd, a1, ver);
         else
             goto fail;
-        ((T5E7A00Game*)g_6645c4)->M_41CED0(&field_c4, &field_c8, &field_cc);
+        ((T5E7A00Game*)g_6645c4)->GetProfileIndices_41CED0(&field_c4, &field_c8, &field_cc);
         return 1;
     fail:
         sub_4BE860(fd);
@@ -3004,7 +3004,7 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 0; i < count; i++) {
@@ -3082,7 +3082,7 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 0; i < count; i++) {
@@ -3171,7 +3171,7 @@ void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 0; i < count; i++) {
@@ -3257,7 +3257,7 @@ void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3347,7 +3347,7 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3435,7 +3435,7 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3523,7 +3523,7 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3611,7 +3611,7 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3698,7 +3698,7 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3814,7 +3814,7 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3899,7 +3899,7 @@ struct T5E9D50Obj {
     int link_20;                 // +0x20
     char pad_24[0x11];
     unsigned char hp_35;         // +0x35
-    void M_52C200(short v);
+    void SetFacing_52C200(short v);
 };
 class T5E9D50Player {
 public:
@@ -3950,7 +3950,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
@@ -3990,7 +3990,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
                         if (o->attr_18)
                             o->attr_18->Set_01c(o->attr_arg_10, attr);
                         else if (attr != 0 && o->hp_35 == 0)
-                            o->M_52C200(attr);
+                            o->SetFacing_52C200(attr);
                     }
                     if (extra > 0)
                         o->link_20 = extra + 1;
@@ -4341,7 +4341,7 @@ int C_vt62D238::ClearId_5EA6E0(int id)
 
 class T5EA740Mgr {
 public:
-    void M_4A8320(int w, int h, T5E5CF0Map* map, C_vt62D238* world); // 0x4A8320
+    void Init_4A8320(int w, int h, T5E5CF0Map* map, C_vt62D238* world); // 0x4A8320
 };
 extern T5EA740Mgr g_66FA50;
 
@@ -4352,7 +4352,7 @@ int C_vt62D238::MapNotify_5EA740()
     T5E5CF0Map* map = map_34;
     if (map == 0)
         return 0;
-    g_66FA50.M_4A8320(map->width_8, map->height_c, map, this);
+    g_66FA50.Init_4A8320(map->width_8, map->height_c, map, this);
     return 1;
 }
 
@@ -4615,12 +4615,12 @@ void C_vt62D238::UpdateViews_5EAF70()
                             d = e->Pos_004() - o->Pos_004();
                             if ((float)sqrt(d.x * d.x + Z_5EAF70(d) * Z_5EAF70(d)) < g_61cda0) {
                                 while (o->count_d0 > 0)
-                                    e->M_46BCE0(o->list_d8[0], -1);
-                                e->M_46B080();
+                                    e->Add_46BCE0(o->list_d8[0], -1);
+                                e->Vote_46B080();
                             }
                         }
                     } else
-                        e->M_46B230(ids[k]);
+                        e->Drop_46B230(ids[k]);
                 }
             }
         }

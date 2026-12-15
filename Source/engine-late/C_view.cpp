@@ -348,8 +348,8 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
         if (hit_pool[i])
             sub_5F90B0(hit_pool[i]);
     if (g_66db7c) {
-        g_66db7c->M_48A840(0);
-        g_66db7c->M_48A850(0);
+        g_66db7c->SetHotRectOn_48A840(0);
+        g_66db7c->SetHotRectActive_48A850(0);
     }
     if (f36c)
         sub_5F90B0(f36c);
@@ -398,7 +398,7 @@ void C_view::Focus_5D2590(int on)
 {
     ((C_vt621F6C*)this)->Focus_4A1E20(on);
     if (g_66db7c)
-        g_66db7c->M_48A850(this->f78);
+        g_66db7c->SetHotRectActive_48A850(this->f78);
 }
 
 // 0x5D25C0 — load DATA\TILEEDGE.DAT (+0x198: 17 tables of 47 {rows, f4}
@@ -786,7 +786,7 @@ void C_view::Free_5D2FB0()
         sub_5F90B0(edge_list_8a8);
         edge_list_8a8 = 0;
     }
-    map->M_483010();
+    map->FreeShapes_483010();
     if (tile_8ac) {
         delete tile_8ac;
         tile_8ac = 0;
@@ -1426,8 +1426,8 @@ void C_view::SetPos_5D3B30(int x, int y, int w, int h)
     this->f190 = (int)new TClipSpan(w, h);
     this->f194 = (int)new TClipSpan(w, h);
     if (g_66db7c && w > 0 && h > 0) {
-        g_66db7c->M_48A890(x, y, x + w, y + h);
-        g_66db7c->M_48A840(1);
+        g_66db7c->SetHotRect_48A890(x, y, x + w, y + h);
+        g_66db7c->SetHotRectOn_48A840(1);
     }
     ((ViewVt*)this)->SetRedraw_20(2);
 }
@@ -1512,8 +1512,8 @@ void C_view::SetTable_5D4000(ViewObjTable* t)
     this->table_108 = t;
     if (t) {
         this->map = t->map;
-        this->map->M_47C850();
-        this->map->M_482D90(this);
+        this->map->RefreshAll_47C850();
+        this->map->InitShapes_482D90(this);
         this->tile_w = this->map->f8eae;
         this->tile_h = this->map->f8eb0;
         this->half_w = this->map->f8eb4;
@@ -1547,13 +1547,13 @@ MATCH_FUNC(0x5D40F0)
 void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
 {
     if (this->map && g_6645c4->field_1DC != 0x15)
-        this->map->M_47C740(this->map_left_148, this->map_top_14c, this->map_right_150, this->map_bottom_154, 0);
+        this->map->Fill_47C740(this->map_left_148, this->map_top_14c, this->map_right_150, this->map_bottom_154, 0);
     this->map_left_148 = x0;
     this->map_top_14c = y0;
     this->map_right_150 = x1;
     this->map_bottom_154 = y1;
     if (this->map && g_6645c4->field_1DC != 0x15)
-        this->map->M_47C740(x0, y0, x1, y1, 0x10);
+        this->map->Fill_47C740(x0, y0, x1, y1, 0x10);
     ((ViewVt*)this)->SetRedraw_20(1);
 }
 
@@ -2629,7 +2629,7 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
     }
 
     if (this->mode == 0xe) {
-        if (!Rect_5D4190(&min_x, &min_y, &max_x, &max_y, 1))
+        if (!GetRect_5D4190(&min_x, &min_y, &max_x, &max_y, 1))
             return 0;
     }
 

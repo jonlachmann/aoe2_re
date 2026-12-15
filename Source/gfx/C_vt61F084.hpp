@@ -10,7 +10,7 @@
 
 class T44B330Shape {
 public:
-    void M_51EFF0(void* area, int x, int y, int a4, int a5);
+    void Draw_51EFF0(void* area, int x, int y, int a4, int a5);
 };
 
 class C_vt61F084 : public C_vt622060 {
@@ -49,7 +49,6 @@ public:
     int selected_a4c;             // +0xA4C button kept enabled
     int field_a50;                // +0xA50
 
-    void M_4A2F40();              // panel_ez draw
     int Text_4A4570(C_vt621F6C* parent, C_pnl_txt** out, int text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);   // panel_ez 0x4A4570
     int Text_4A4830(C_vt621F6C* parent, C_pnl_txt** out, char* text, int x, int y, int w, int h,

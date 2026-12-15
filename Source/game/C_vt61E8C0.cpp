@@ -9,13 +9,13 @@
 // +0x10D4..+0x10F8 state slots.
 class T440A90 {
 public:
-    void Other_440A90();
+    void Init_440A90();
 };
 
 MATCH_FUNC(0x43E740)
 C_vt61E8C0* C_vt61E8C0::M_43E740()
 {
-    ((T440A90*)this)->Other_440A90();
+    ((T440A90*)this)->Init_440A90();
     *(void**)this = (void*)0x61E8C0;
     field_10d4 = 0;
     field_10d8 = 0;

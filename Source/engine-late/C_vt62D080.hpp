@@ -105,7 +105,7 @@ public:
     int EdgeScroll_5DF040();
     int Base_4A1160();
     int Update_5DF020();
-    int Base_4A19E0(int a, int b, int c, int d, int e);
+    int MouseUp_4A19E0(int a, int b, int c, int d, int e);
     int CaptureMouse_4A1C70();
     void Hook_4A1CD0();
     int Base_5DA620(int a, int b, int c, int d, int e);
@@ -139,7 +139,7 @@ public:
     void ClearMarks_5E2850();
     void ClearMarkers_5C5500();
     int M_5C56B0(int code, int a, int b, int c, int d);
-    void M_5D40F0(int a, int b, int c, int d);
+    void SetRect_5D40F0(int a, int b, int c, int d);
     void Flash_5D3AA0(int id, int ms, int kind, int clear);
     char* Text_4A2180(int id);
     char Tip_4A21D0(char** text, int* value, int x, int y);

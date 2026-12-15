@@ -9,8 +9,8 @@ int __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 class T548120Sound {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 class T548120Unit {
 public:
@@ -47,8 +47,8 @@ C_vt628E24_548120::C_vt628E24_548120(int file, int unit)
     else
         progress_2c = 0.0f;
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 
@@ -84,8 +84,8 @@ C_vt628E24_548220::C_vt628E24_548220(T548120Unit* unit, int target)
     b44 = 0;
     progress_2c = 0.0f;
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 
@@ -220,7 +220,7 @@ public:
 MATCH_FUNC(0x548400)
 void C_vt628E24::Save_548400(int file)
 {
-    ((Ta4098D0*)this)->Other_4098D0(file);
+    ((Ta4098D0*)this)->Save_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
     sub_4BEBD0(file, &b44, 1);
     sub_4BEBD0(file, (char*)this + 0x2c, 4);

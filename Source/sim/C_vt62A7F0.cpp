@@ -163,7 +163,7 @@ MATCH_FUNC(0x5892D0)
 int C_vt62A7F0::Act_5892D0(int a)
 {
     if (!((T62A7F0Unit*)unit_04)->Busy_D8() && ((T62A7F0Unit*)unit_04)->type_08->class_16 != 0x36)
-        return Base_416610(a, -1);
+        return Flee_416610(a, -1);
     return 0;
 }
 

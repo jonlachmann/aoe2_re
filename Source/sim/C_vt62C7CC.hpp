@@ -86,10 +86,10 @@ public:
     void Mark_5E2760(int code, float x, float y, int a, int b, int c);
     void Flare_5C53E0(float x, float y);
     void Waypoint_5C5440(float x, float y);
-    void M_5E2850();
+    void ClearMarks_5E2850();
     void Flash_5D3AA0(int id, int ms, int kind, int clear);   // C_view
-    void M_5C5500();
-    void Base_5D5210();
+    void ClearMarkers_5C5500();
+    void Preview_5D5210();
     char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, G62C7CCPick* out, int any);
     int Screen_5D6000(int tx, int ty, int* sx, int* sy, int a5);
     void Draw_5C68A0();
@@ -99,15 +99,15 @@ public:
     void Snap_5E2690(G62C7CCPick* p);
     int Ghost_5C7220(int tx, int ty, class G68A0Type* t, int frame);
     void Wall_5C6BF0();
-    int Rect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);   // C_view
-    int Base_5DF7F0(int a, int b, int c, int d);
-    int Base_5DFF50(int a, int b, int c, int d);
-    int Base_5E0C90(int a, int b, int c, int d);
+    int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);   // C_view
+    int Slot37_5DF7F0(int a, int b, int c, int d);
+    int Slot40_5DFF50(int a, int b, int c, int d);
+    int Slot45_5E0C90(int a, int b, int c, int d);
     int M_5C56B0(int code, int a, int b, int c, int d);
-    int Base_5E1F30(int a, int b, int c, int d, int e, int f, int g, int h);
+    int Find_5E1F30(int a, int b, int c, int d, int e, int f, int g, int h);
     int Base_5EA410(G62C7CCObj* o);
-    int Base_5E1470(int a, int b, int c, int d, int e);
-    int Base_5DAFC0(int a, int b, int c, int d, int e);
+    int Order_5E1470(int a, int b, int c, int d, int e);
+    int EditDrag_5DAFC0(int a, int b, int c, int d, int e);
     int Slot37_5C5520(int a, int b, int c, int d);
     int Slot40_5C55D0(int a, int b, int c, int d);
     int Slot45_5C5640(int a, int b, int c, int d);
@@ -118,7 +118,7 @@ public:
     int Slot66_5C84F0(int a, int b, int c, int d, int e);
     int Slot41_5C66F0(int x, int y, int ctrl, int shift);   // 0x5C66F0 double-click select
     char Visible_5DB240(int id, int a2);
-    char Base_5E1070(int x, int y, int a3);
+    char Click_5E1070(int x, int y, int a3);
     char Place_5C73C0(int x, int y, int force);             // 0x5C73C0 place a building
     int Wall_5C7570(int x0, int y0, int x1, int y1, int reset);   // 0x5C7570 wall drag
     void Line_5C7740(G62C7CCWorld* p, void* type, int x0, int y0, int x1, int y1);   // 0x5C7740

@@ -193,14 +193,14 @@ int S422D50::M_422DB0(int i)
 // when present, otherwise returns void.
 class T58A9A0 {
 public:
-    void Other_58A9A0();
+    void Free_58A9A0();
 };
 MATCH_FUNC(0x422DD0)
 void C_cluster_422A40::M_422DD0()
 {
     Tr58A7E0* a = display_128;
     if (a != 0)
-        ((T58A9A0*)a)->Other_58A9A0();
+        ((T58A9A0*)a)->Free_58A9A0();
 }
 
 // 0x422DE0 — forward the arg to the chat object at +0x128 (0x58A9D0); 1 when absent.

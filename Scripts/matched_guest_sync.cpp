@@ -299,7 +299,6 @@ extern char g_665380[0x1000];
 extern char g_665390[0x1000];
 extern char g_665638[0x1000];
 extern char g_665660[0x1000];
-extern char g_665660_581340[0x1000];
 extern char g_6670ac[0x1000];
 extern char g_6670ac_581340[0x1000];
 extern char g_667958[0x1000];

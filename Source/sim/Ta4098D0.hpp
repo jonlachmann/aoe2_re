@@ -3,5 +3,5 @@
 
 class Ta4098D0 {
 public:
-    void Other_4098D0(int a1);
+    void Save_4098D0(int a1);
 };

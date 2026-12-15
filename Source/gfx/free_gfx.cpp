@@ -929,8 +929,8 @@ void* sub_4461F0(char* name, int id, int remap)
 class S44GetBulk {
 public:
     int Get_440730();
-    int Get_4474F0();
-    int Get_447500();
+    int GetDesignH_4474F0();
+    int GetDesignW_447500();
     int Get_44B9E0();
 };
 
@@ -1092,14 +1092,7 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
 // WIP: only diff is a register swap (original: count in ebx, new table in edi;
 // ours the reverse). Tried ternary/||/&&/nested-if forms, reassigning n, local
 // declaration orders, while loop, operator new, delete[], swapped loop tests.
-class S440A20 {
-public:
-    void** data_00;               // +0x00
-    int count_04;                 // +0x04
-    int pad_08;
-    int cap_0c;                   // +0x0C
-    int Grow_440A20(int n);
-};
+#include "gfx/S440A20.hpp"
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // w3 sweep (all still c->edi, p->ebx; the store order follows the registers):
 // permute safe/--types/--loose, single-def `if (n < cap || (c = cap+32) <= n)

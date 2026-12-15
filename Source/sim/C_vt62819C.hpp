@@ -20,6 +20,6 @@ public:
     int Set_53E700(TActUnit* t, float x, float y, float z);   // slot +0x34
     T53E790Obj* Target_53E790();
     void SetTarget_53E7E0(TActUnit* t);          // slot +0x54
-    int Base_5C6880(TActUnit* t, float x, float y, float z);
+    int RightDblClick_5C6880(TActUnit* t, float x, float y, float z);
     void M_409AD0(TActUnit* t);                  // base action set target
 };

@@ -39,8 +39,8 @@ struct T5E5CF0Map {
     struct T516RecList* list_8ef8; // +0x8EF8 (scenario editor 0x516220)
 
     TWorldTileObj* FindTileObj_599E60(int a1, int a2);
-    void M_482410();
-    void M_47C270(int w, int h);
+    void FreePools_482410();
+    void Resize_47C270(int w, int h);
     void Save_480180(int fd);
-    void M_47C6B0(char type, int a2);
+    void Init_47C6B0(char type, int a2);
 };

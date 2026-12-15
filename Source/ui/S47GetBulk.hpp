@@ -3,11 +3,11 @@
 
 class S47GetBulk {
 public:
-    float Get_473C70();
-    float Get_473C80();
-    float Get_473C90();
-    float Get_473CA0();
-    float Get_477990(int unused);
+    float GetTurnRadius_473C70();
+    float GetTurnRadiusSpeed_473C80();
+    float GetMaxYawMoving_473C90();
+    float GetMaxYawStationary_473CA0();
+    float GetSpeed_477990(int unused);
     int Get_47ADA0();
     int Get_47D9E0();
 };

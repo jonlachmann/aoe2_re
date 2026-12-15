@@ -8,7 +8,7 @@ extern float g_6611fc;
 // 0x596C30 — thiscall forwarder to 0x598700 with two stacked arguments.
 class T598700 {
 public:
-    void Other_598700(int a1, int a2);
+    void Mul_598700(int a1, int a2);
 };
 
 // Scalar deleting destructor wrappers.
@@ -21,7 +21,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // 0x596C50 — helper call then three-argument call on the subobject at +0x1c2.
 class Ta598850 {
 public:
-    void Other_598850(int a1);
+    void Write_598850(int a1);
 };
 #ifndef MATCHED_NATIVE
 // 0x596130 — type-80 copy ctor (vtable 0x62B0A8), written as a real C++ ctor
@@ -268,12 +268,12 @@ void C_vt62B0A8::Add_596C00(float v, int id)
 MATCH_FUNC(0x596C30)
 void C_vt62B0A8::M_596C30(int a1, int a2)
 {
-    ((T598700*)this)->Other_598700(a1, a2);
+    ((T598700*)this)->Mul_598700(a1, a2);
 }
 MATCH_FUNC(0x596C50)
 void C_vt62B0A8::M_596C50(int a1)
 {
-    ((Ta598850*)this)->Other_598850(a1);
+    ((Ta598850*)this)->Write_598850(a1);
     sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
 }
 
@@ -429,13 +429,13 @@ void C_vt62B0A8::Init_596A60()
 // `this` (ecx passes through; the callee pops the four 4-byte args).
 class S47A930Fwd {
 public:
-    int M_47A930(int a1, int a2, int a3, int a4);
+    int Snap_47A930(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x597210)
 int C_vt62B0A8::M_597210(int a1, int a2, int a3, int a4)
 {
     (void)a4;
-    return ((S47A930Fwd*)this)->M_47A930(a1, a2, a3, 1);
+    return ((S47A930Fwd*)this)->Snap_47A930(a1, a2, a3, 1);
 }
 
 // 0x597230 — building-type (0x50) placement check override. Classes 0x33 /

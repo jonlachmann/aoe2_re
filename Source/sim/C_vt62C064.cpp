@@ -670,8 +670,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, 
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 class T5AE770View {
 public:
-    int Get_47DA00();   // +0x0C x
-    int Get_49F620();   // +0x10 y
+    int GetX_47DA00();   // +0x0C x
+    int GetCurrentPanel_49F620();   // +0x10 y
 };
 struct T5AE770Fields {
     char pad_00[0x100];
@@ -687,36 +687,36 @@ void C_vt62C064::DrawAxis_5AE770()
     T5AE770Fields* f = (T5AE770Fields*)this;
     char buf[100];
     if (b->render_area_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
-        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
-                                     v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + 0x19, line_140);
-        b->render_area_20->FillRect_461490(v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + 0x19,
-                                     v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + field_1a0 + 0x19, line_140);
-        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + field_1a0 + 0x15,
-                                     v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + field_1a0 + 0x19, f->line_141);
-        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
-                                     v->Get_47DA00() + 0x27, v->Get_49F620() + field_1a0 + 0x19, f->line_141);
-        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0xa, v->Get_49F620() + 0x19,
-                                     v->Get_47DA00() + 0x23, v->Get_49F620() + 0x1a, f->line_141);
+        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,
+                                     v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19, line_140);
+        b->render_area_20->FillRect_461490(v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19,
+                                     v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + field_1a0 + 0x19, line_140);
+        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + field_1a0 + 0x15,
+                                     v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + field_1a0 + 0x19, f->line_141);
+        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,
+                                     v->GetX_47DA00() + 0x27, v->GetCurrentPanel_49F620() + field_1a0 + 0x19, f->line_141);
+        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0xa, v->GetCurrentPanel_49F620() + 0x19,
+                                     v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x1a, f->line_141);
         b->render_area_20->Unlock_45FE10("tpnl_tml::draw_axis");
     }
     if (b->render_area_20->GetDC_45FE50("tpnl_tml::draw_axis")) {
         SetBkMode(b->render_area_20->dc_38, 1);
         void* old = SelectObject(b->render_area_20->dc_38, f->font_100);
         if (Hook_4A2140(0x2c57, buf, 100)) {
-            int x = v->Get_47DA00() + 8;
-            int y = v->Get_49F620() + field_1a0 + 0x1d;
+            int x = v->GetX_47DA00() + 8;
+            int y = v->GetCurrentPanel_49F620() + field_1a0 + 0x1d;
             SetTextColor(b->render_area_20->dc_38, text_color_144);
             TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c56, buf, 100)) {
-            int x = v->Get_47DA00() + 8;
-            int y = v->Get_49F620() + field_1a0 + 0x2c;
+            int x = v->GetX_47DA00() + 8;
+            int y = v->GetCurrentPanel_49F620() + field_1a0 + 0x2c;
             SetTextColor(b->render_area_20->dc_38, text_color_144);
             TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c64, buf, 100)) {
-            int x = v->Get_47DA00() + 0xa;
-            int y = v->Get_49F620() + 6;
+            int x = v->GetX_47DA00() + 0xa;
+            int y = v->GetCurrentPanel_49F620() + 6;
             SetTextColor(b->render_area_20->dc_38, text_color_144);
             TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
         }
@@ -797,10 +797,10 @@ void C_vt62C064::DrawBackground_5AEAA0()
 // (width - 27) / 7 steps, y = height + top - 26. Missing shape/frames: no-op.
 class T5AEC30View {
 public:
-    int Get_47DA00();   // +0x0C
+    int GetX_47DA00();   // +0x0C
     int Get_5C07A0();   // +0x14
     int Get_5C05A0();   // +0x18
-    int Get_49F620();   // +0x10
+    int GetCurrentPanel_49F620();   // +0x10
 };
 MATCH_FUNC(0x5AEC30)
 void C_vt62C064::M_5AEC30()
@@ -809,9 +809,9 @@ void C_vt62C064::M_5AEC30()
     T5AEC30View* v = (T5AEC30View*)this;
     if (shape_15c == 0 || shape_15c->count_18 == 0)
         return;
-    int x = v->Get_47DA00() + 17;
+    int x = v->GetX_47DA00() + 17;
     int step = (v->Get_5C07A0() - 27) / 7;
-    int y = v->Get_5C05A0() + v->Get_49F620() - 26;
+    int y = v->Get_5C05A0() + v->GetCurrentPanel_49F620() - 26;
     shape_15c->Draw_51EFF0(b->render_area_20, x, y, 0, 0);
     shape_15c->Draw_51EFF0(b->render_area_20, x + step, y, 1, 0);
     shape_15c->Draw_51EFF0(b->render_area_20, x + step * 2, y, 2, 0);

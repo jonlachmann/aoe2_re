@@ -18,14 +18,14 @@ public:
 class T_419FA0 : public B419FA0 {
 public:
     T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6);
-    void M_41A210(int a1, int a2, int a3, int a4, int a5);
+    void Init_41A210(int a1, int a2, int a3, int a4, int a5);
 };
 MATCH_FUNC(0x419FA0)
 T_419FA0::T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6)
     : B419FA0(a1, a2, a3, a4, a5, 0)
 {
     if (a6)
-        M_41A210(a1, a2, a3, a4, a5);
+        Init_41A210(a1, a2, a3, a4, a5);
 }
 #endif
 
@@ -130,9 +130,9 @@ T_41A160::T_41A160(int fd, int a2, int a3)
 MATCH_FUNC(0x41A1D0)
 void C_vt61DA40::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
 {
-    Base_526B00(a1, a2, a3, a4, a5);
+    Reinit_526B00(a1, a2, a3, a4, a5);
     field_a4 = 0;
-    Other_52C190(0);
+    SetSleep_52C190(0);
 }
 #endif
 
@@ -163,7 +163,7 @@ int C_vt61DA40::Init_41A210(int a1, int a2, int a3, int a4, int a5)
     Init_526E10(a1, a2, a3, a4, a5);
     field_4e = 0x14;
     field_a4 = 0;
-    Other_52C190(0);
+    SetSleep_52C190(0);
     if (!field_18) {
         field_18 = ((C_vt61DA40_Init*)this)->NewSprite_238();
         field_10 = 0;
@@ -179,7 +179,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x41A280)
 int C_vt61DA40::Load_41A280(int fd, int a2)
 {
-    Base_526FD0(fd, a2);
+    Load_526FD0(fd, a2);
     field_4e = 0x14;
     sub_4BE980(fd, &field_a4, 4);
     return 1;
@@ -223,7 +223,7 @@ MATCH_FUNC(0x41A2C0)
 unsigned char C_vt61DA40::Update_41A2C0()
 {
 #ifndef MATCHED_NATIVE
-    unsigned char r = Base_529640();
+    unsigned char r = Update_529640();
     switch (state_48) {
     case 4:
         if (!((C_vt61DA40_UpdTgt*)field_18)->Test_18((int)field_10)) {
@@ -261,7 +261,7 @@ MATCH_FUNC(0x41A3F0)
 void C_vt61DA40::M_41A3F0(int a, int b, int c)
 {
 #ifndef MATCHED_NATIVE
-    Base_52B400(a, b, c);
+    AddWorker_52B400(a, b, c);
 #endif
 }
 

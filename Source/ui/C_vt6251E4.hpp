@@ -77,9 +77,9 @@ public:
     virtual void SetPicture_FC(int a1, int a2);                  // +0xFC
 
     void M_4A1E50(int a1, int a2);
-    void M_4AF4B0(int a1, int a2, int a3);
-    void M_4AF510(int a1, char* text2);
-    void M_4AF720(int a1, int id);
+    void SetNotifyIds_4AF4B0(int a1, int a2, int a3);
+    void SetText_4AF510_4AF510(int a1, char* text2);
+    void SetTextId_4AF720_4AF720(int a1, int id);
     void SetTextColor_4BBA80(int c0, int c1);   // 0x4BBA80 set the text colour pair (pnl_txt)
 
     char pad_04[0x6c - 0x04];
@@ -246,7 +246,7 @@ public:
     // panel_ez helpers (this-based)
     char* GetString_4A2180(int id);
     int GetString_4A2140(int id, char* buf, int len);
-    void M_4A5CE0(int a1, int a2, int a3, int a4, int a5);
+    void MessageBoxId_4A5CE0(int a1, int a2, int a3, int a4, int a5);
     void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
     void Set_4A64F0();
     void SetHelp_4A6520(T6251Btn* btn, int id, int a3);
@@ -257,9 +257,9 @@ public:
     void LeaveSession_4ECE90();
     void M_4ECF00();              // 0x4ECF00 +0x934/+0x930 pair
     void M_4ECF80();              // 0x4ECF80 +0x974/+0x970 pair
-    void M_4ED310(int a1);
+    void ActivateGroup_4ED310(int a1);
     void ShowAll_4ED360(int a1);
-    void M_4ED630(int a1);
+    void ActivateButtons_4ED630(int a1);
     int M_4EDC70();
     int RefreshSessions_4EDD40();               // 0x4EDD40 refresh the session list
     int Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift); // slot +0xBC
@@ -279,7 +279,7 @@ public:
     int JoinSession_4F1440();               // 0x4F1440 join the selected session
     int HostSavedGame_4F1C80(int a1);         // 0x4F1C80 host saved game a1 (char*)
     int Msg_4F1F50(unsigned msg, int wp);   // slot +0x64 (WM_USER)
-    void M_4F22F0(T6251Ctl* ctl, int a2);
+    void EnableRowButton_4F22F0(T6251Ctl* ctl, int a2);
     void FillServiceList_4F0D70();
     C_vt6251E4* D_4ECE70(int flags);   // 0x4ECE70 scalar deleting dtor
     void M_4EDC60(int a1);

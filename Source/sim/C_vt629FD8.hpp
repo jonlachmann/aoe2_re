@@ -36,5 +36,5 @@ public:
     int Keeps_584A60(int cls);           // 0x584A60 slot 20
     int Notify_584AC0(Msg584AC0* m, int a2);   // 0x584AC0 slot 53 message handler
     void GiveUp_416D20();
-    int Base_417A40(Msg584AC0* m, int a2);
+    int Notify_417A40(Msg584AC0* m, int a2);
 };

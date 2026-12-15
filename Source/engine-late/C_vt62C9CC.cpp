@@ -8,7 +8,7 @@ class TTribeMap {                                                               
 public:
     TTribeMap(int fd, TWorldSound** sounds, int a3);
     TTribeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);  // 0x599570
-    void M_480AD0(int a);
+    void LoadTerrainObjects_480AD0(int a);
     char pad_00[0xb980];
 };
 class TTribeSim { public: TTribeSim(C_TribeWorld* w, int a2); char pad_00[0x25c4]; };              // 0x58AA50
@@ -34,8 +34,8 @@ public:
     ~T5C8FF0Obj29C();             // 0x592960
     void Save_593590(int fd);
     int Setup_593D50(int player); // 0x593D50
-    void M_5945E0();
-    void M_594060();
+    void Clear_5945E0();
+    void Layout_594060();
     char pad_00[0x24];
     int player_24;                // +0x24
     char pad_28[4];
@@ -305,7 +305,7 @@ void C_TribeWorld::LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6
 {
 #ifndef MATCHED_NATIVE
     map_34 = (T5E5CF0Map*)new TTribeMap(a1, a2, a3, a4, a5, a6, a7, a8);
-    ((TTribeMap*)map_34)->M_480AD0(a9);
+    ((TTribeMap*)map_34)->LoadTerrainObjects_480AD0(a9);
 #endif
 }
 
@@ -667,7 +667,7 @@ public:
     T5C9790List* list_78;       // +0x78
     char pad_7c[0x25];
     char b_a1;                  // +0xA1
-    void M_59FB00(int a);
+    void Age_59FB00(int a);
 };
 class T5C9790Civ { public: int M_5C1A40(int i); int M_4CEDA0(int i); };
 MATCH_FUNC(0x5C9790)
@@ -709,10 +709,10 @@ char C_TribeWorld::InitGaia_5C9790()
         }
     }
     switch (civ) {
-    case 1: ((T5C9790Player*)players_4c[0])->M_59FB00(0x19); return 1;
-    case 2: ((T5C9790Player*)players_4c[0])->M_59FB00(0x17); return 1;
-    case 3: ((T5C9790Player*)players_4c[0])->M_59FB00(0x18); return 1;
-    case 4: ((T5C9790Player*)players_4c[0])->M_59FB00(0x27); return 1;
+    case 1: ((T5C9790Player*)players_4c[0])->Age_59FB00(0x19); return 1;
+    case 2: ((T5C9790Player*)players_4c[0])->Age_59FB00(0x17); return 1;
+    case 3: ((T5C9790Player*)players_4c[0])->Age_59FB00(0x18); return 1;
+    case 4: ((T5C9790Player*)players_4c[0])->Age_59FB00(0x27); return 1;
     }
 #endif
     return 1;
@@ -1150,7 +1150,7 @@ public:
     class S539870* sites_1674;    // +0x1674 (0x5CD6B0)
     char pad_1678[0x16c0 - 0x1678];
     class C_cluster_5942E0* obj_16c0; // +0x16C0 (0x5CD6B0)
-    void M_5A47A0(short p, char v);
+    void SetStance_5A47A0(short p, char v);
     void Age_59FB00(int a);
     void Res_59FCF0();
     int Get_48F970();
@@ -1233,7 +1233,7 @@ char C_TribeWorld::NewGame_5CA7E0(int a1, int a2)
         for (j = 1; j < player_count_48; j++) {
             if (!P5CA(me)->IsAlly_1C(j))
                 continue;
-            P5CA(me)->M_5A47A0(j, 4);
+            P5CA(me)->SetStance_5A47A0(j, 4);
             if (!g_6645c4->IsZero928_421770() && !g_6645c4->Get9AA_4217C0())
                 continue;
             if (!P5CA(j)->IsAlly_1C(me))
@@ -2441,7 +2441,7 @@ char C_TribeWorld::Update_5CE600()
     delta_sec_a8 = 0.0f;
     C_vt62D238::Update_5E5CF0();
     if (delta_sec_a8 > 0.0f && obj_298)
-        obj_298->M_5BFF90();
+        obj_298->Tick_5BFF90();
     return game_state_29;
 }
 
@@ -2982,18 +2982,18 @@ void C_TribeWorld::SaveExplore_5CF1F0(char* name)
 
 // 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
 // game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
-class T4DB790 { public: void M_4DB790(int a, int b); };
+class T4DB790 { public: void ShowPause_4DB790(int a, int b); };
 MATCH_FUNC(0x5CF5D0)
 void C_TribeWorld::Timeout_5CF5D0()
 {
     T4DB790* p = (T4DB790*)g_6645c4->field_149c;
     if (p) {
-        p->M_4DB790(1, 0);
+        p->ShowPause_4DB790(1, 0);
         g_6645c4->M_41F8A0();
     }
     C_vt62D238::Timeout_5E6850();
     if (p) {
-        p->M_4DB790(0, 0);
+        p->ShowPause_4DB790(0, 0);
         g_6645c4->M_41F8A0();
     }
 }
@@ -3010,8 +3010,8 @@ T5C8FF0Obj29C* C_TribeWorld::Copy29C_5CF620(int id)
                 T5C8FF0Obj29C* p = new T5C8FF0Obj29C(obj_29c, obj_29c);
                 p->player_24 = id;
                 if (p && p->Setup_593D50(id) == 1) {
-                    p->M_5945E0();
-                    p->M_594060();
+                    p->Clear_5945E0();
+                    p->Layout_594060();
                     return p;
                 }
                 return 0;
@@ -3153,7 +3153,7 @@ class T47C1F0 {
 public:
     char pad_00[0x8ecd];
     unsigned char field_8ecd;
-    void Other_47C1F0(int v);
+    void SetByte_47C1F0(int v);
 };
 
 #include "engine-late/Tc5E3100.hpp"
@@ -3163,33 +3163,33 @@ public:
 class T47C200 {
 public:
     char pad_00[0x8ecd];
-    void Other_47C200(int v);
+    void SetByte_47C200(int v);
 };
 
 
 // 0x5E7CB0 — two-argument thiscall on the pointer field at +0x34.
 class T47D8B0 {
 public:
-    void Other_47D8B0(int a1, int a2);
+    void LoadTiles_47D8B0(int a1, int a2);
 };
 
 MATCH_FUNC(0x5E3100)
 void Tc5E3100::Other_5E3100(int v)
 {
     if (map_34 != 0)
-        ((T47C1F0*)map_34)->Other_47C1F0(v);
+        ((T47C1F0*)map_34)->SetByte_47C1F0(v);
 }
 
 MATCH_FUNC(0x5E3120)
 void Tc5E3120::Other_5E3120(int v)
 {
     if (map_34 != 0)
-        ((T47C200*)map_34)->Other_47C200(v);
+        ((T47C200*)map_34)->SetByte_47C200(v);
 }
 MATCH_FUNC(0x5E7CB0)
 void C_vt62D238::M_5E7CB0(int a1)
 {
-    (*(T47D8B0 **)&this->map_34)->Other_47D8B0(a1, 0);
+    (*(T47D8B0 **)&this->map_34)->LoadTiles_47D8B0(a1, 0);
 }
 
 MATCH_FUNC(0x5E68D0)

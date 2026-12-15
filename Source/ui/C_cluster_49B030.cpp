@@ -50,7 +50,7 @@ public:
     TObHelper(void* owner);               // 0x494320
     void Dtor_494390();
     void M_494570();
-    void M_494680();
+    void Clear_494680();
     void* owner_00;                       // +0x00
     void* field_04;                       // +0x04
     int count_08;                         // +0x08
@@ -346,7 +346,7 @@ void TObHelper::M_494570()
         field_8c = 0;
         field_90 = 0;
     }
-    M_494680();
+    Clear_494680();
 }
 
 // NOTE: 0x494680 is already matched as Path_496480_Sys::Clear_494680 in

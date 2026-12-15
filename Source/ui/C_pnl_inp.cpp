@@ -1098,8 +1098,8 @@ struct T4BAFB0Obj {
 struct T4BAFB0Techs {
     char pad_00[4];
     short count_04;
-    void M_58FFB4(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
-    void M_59088F(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
+    void GetCosts_58FFB4(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
+    void Costs_59088F(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
 };
 struct T4BAFB0ObjList {
     char pad_00[0x18];
@@ -1179,7 +1179,7 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
             if (g_6645c4->world_41C != 0 && ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4 != 0 &&
                 id >= 0 && id < ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->count_04)
             {
-                ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->M_58FFB4(id, &type[0], &amount[0],
+                ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0],
                     &type[1], &amount[1], &type[2], &amount[2]);
                 for (i = 0; i < 3; i++)
                 {
@@ -1209,7 +1209,7 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
         {
             if (player->techs_102c != 0 && id >= 0 && id < player->techs_102c->count_04)
             {
-                player->techs_102c->M_59088F(id, &type[0], &amount[0], &type[1], &amount[1],
+                player->techs_102c->Costs_59088F(id, &type[0], &amount[0], &type[1], &amount[1],
                             &type[2], &amount[2]);
                 for (i = 0; i < 3; i++)
                 {
@@ -1607,7 +1607,7 @@ void C_pnl_inp::SetText_4B3160(char* a2)
 #include "ui/C_cluster_47DA00.hpp"
 // 0x49F620 is a linker-folded "return [this+0x10]" body: here it reads the
 // parent panel's +0x10 (y) word, not the 0x66EA48 panel system that owns the
-// name (C_cluster_49F630::Get_49F620). View TPnlInpParent49F620 in
+// name (C_cluster_49F630::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
@@ -1616,7 +1616,7 @@ extern int (__stdcall *g_61C098)(void* a1);
 extern void __cdecl Free_5F90B0(void* p);
 
 // 0x4BA410 — panel-input update. Seed +0x0C/+0x10/+0x14/+0x18 through
-// M_4A0630, copy +0x14 into +0x17C (unconditionally: the store sits before
+// SetPosSize_4A0630, copy +0x14 into +0x17C (unconditionally: the store sits before
 // the +0x14C test). When +0x14C and the +0x148 subobject are set, notify its
 // slot +0x14 with 0 and clear +0x184; compute the +0xC and +0x10 deltas
 // through the +0x40 subobject when present (else use the raw values), then
@@ -1860,7 +1860,7 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 
 // Guest-only for now: the bodies need lifted-only callees (0x4BA6E0, 0x4BCBC0)
 // and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
-// stub it was, and nothing native calls M_4BC750.
+// stub it was, and nothing native calls DrawRow_4BC750.
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.

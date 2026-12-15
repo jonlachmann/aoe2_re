@@ -68,7 +68,7 @@ class C_scr_ach_4CFC10 : public B4CFC10 {
 public:
     virtual void vslot_00(int a1);
     C_scr_ach_4CFC10(char* title, int mode);
-    void M_4D0D60(int page);
+    void ShowPage_4D0D60(int page);
     void GetColors_4D3B00(int index, int* color, int* shadow);
     int field_7e4;                // +0x7E4
     int field_7e8;                // +0x7E8
@@ -313,7 +313,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         field_dc = 1;
         return;
     }
-    field_ac8->M_5AED50(4);
+    field_ac8->SetInt_5AED50(4);
     field_ac8->SetBevelStyle_4AF350(0);
     field_ac8->SetShape_4AF4D0(0, field_c78, 0);
     field_ac8->SetShape_4AF4D0(1, field_c78, 1);
@@ -366,7 +366,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
             field_dc = 1;
             return;
         }
-        field_acc->M_5AED50(4);
+        field_acc->SetInt_5AED50(4);
         field_acc->SetBevelStyle_4AF350(0);
         field_acc->SetShape_4AF4D0(0, field_c78, 0);
         field_acc->SetShape_4AF4D0(1, field_c78, 1);
@@ -455,7 +455,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     }
     M_4A1FF0(list, n);
     SetCurrChild_4A1DD0(field_ac8);
-    M_4D0D60(1);
+    ShowPage_4D0D60(1);
 }
 #endif
 
@@ -1063,7 +1063,7 @@ void C_scr_ach::ShowPage_4D0D60(int page)
 // (+0xC64) next to the team leader / winner names and the winning cells.
 struct TAchDrawColor { int f0; int index_4; };
 struct TAchDrawPl { char pad_00[0xa2]; char b_a2; char pad_a3[0x158 - 0xa3]; TAchDrawColor* color_158; };
-class TAchDrawTxt { public: char* M_4BD490(); };
+class TAchDrawTxt { public: char* GetCurLineValue_4BD490(); };
 #define ACH_DPL(i) ((TAchDrawPl*)g_6645c4->world_41C->players_4c[i])
 #define ACH_AREA() (((C_vt621F6C*)this)->render_area_20)
 // The j == 6 marker indexes [j - 1]/[j]: VC6 folds j to 6 there, after
@@ -1164,7 +1164,7 @@ void C_scr_ach::Draw_4D2900()
                         if (page_7e8 == 3 && j == 6)
                         {
                             off = 0;
-                            len = (int)strlen(((TAchDrawTxt*)table_ad0[i - 1][5])->M_4BD490()) / 2;
+                            len = (int)strlen(((TAchDrawTxt*)table_ad0[i - 1][5])->GetCurLineValue_4BD490()) / 2;
                             if (len > 0)
                                 off = cell_char_w_81c * len + 0x34;
                             marker_shape_c64->Draw_51EFF0(ACH_AREA(), table_ad0[i - 1][j - 1]->GetX_47DA00() + off + 0xf,
@@ -1173,7 +1173,7 @@ void C_scr_ach::Draw_4D2900()
                         else
                         {
                             off = 0;
-                            len = (cell_chars_820 - (int)strlen(((TAchDrawTxt*)table_ad0[i - 1][j])->M_4BD490())) / 2;
+                            len = (cell_chars_820 - (int)strlen(((TAchDrawTxt*)table_ad0[i - 1][j])->GetCurLineValue_4BD490())) / 2;
                             if (len > 0)
                                 off = cell_char_w_81c * len;
                             marker_shape_c64->Draw_51EFF0(ACH_AREA(), table_ad0[i - 1][j]->GetX_47DA00() + off - 0xf,
@@ -1190,7 +1190,7 @@ void C_scr_ach::Draw_4D2900()
 
 class T4D2DB0Snd {
 public:
-    void M_520A80(int a1);
+    void Play_520A80(int a1);
     void Stop_520BA0();
     int IsPlaying_520C40();
 };
@@ -1217,7 +1217,7 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
         {
             if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
                 ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
+            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
         }
         }
         else if (tabs_ab0[1]->Contains_CC(a2, a3))
@@ -1227,7 +1227,7 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
         {
             if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
                 ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
+            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
         }
         }
         else if (tabs_ab0[2]->Contains_CC(a2, a3))
@@ -1237,7 +1237,7 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
         {
             if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
                 ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
+            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
         }
         }
         else if (tabs_ab0[3]->Contains_CC(a2, a3))
@@ -1247,7 +1247,7 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
         {
             if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
                 ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
+            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
         }
         }
         else if (tabs_ab0[4]->Contains_CC(a2, a3))
@@ -1257,7 +1257,7 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
         {
             if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
                 ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
+            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
         }
         }
         else if (tabs_ab0[5]->Contains_CC(a2, a3))
@@ -1267,7 +1267,7 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
         {
             if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
                 ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
+            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
         }
         }
     }

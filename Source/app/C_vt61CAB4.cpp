@@ -166,7 +166,7 @@ TObj405B70* C_vt61CAB4::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int 
         break;
     case 7:
         if (G->Get_52BDA0()) {
-            G->Get_52BDA0()->M_412BF0(0x258);
+            G->Get_52BDA0()->SetAction_412BF0(0x258);
             if (a2)
                 G->Get_52BDA0()->M_416D50(a2->field_04, a2->field_38, a2->field_3C, a2->field_40);
             else

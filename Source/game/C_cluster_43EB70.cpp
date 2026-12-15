@@ -217,12 +217,12 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             if (r < m->r_2C)
                 r = m->r_2C;
             if (target) {
-                if (obj->Dist_52B460(target) > r)
+                if (obj->Dist_52B460((C_vt627094*)target) > r)
                     continue;
             } else {
                 if (x == -1.0f)
                     continue;
-                if (obj->Dist_52B510(x, y, obj->CopyE4_407CB0().y) > r)
+                if (obj->Dist_52B510(x, y, obj->Position_407CB0().y) > r)
                     continue;
             }
         }
@@ -261,7 +261,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
                         continue;
                 }
                 Vector3 d;
-                d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+                d = a->Position_407CB0() - b->Position_407CB0();
                 double v = d.z;
                 v = (float)sqrt(d.x * d.x + v * v);
                 if (v <= player->field_38)
@@ -297,7 +297,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
                     continue;
             }
             Vector3 d;
-            d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+            d = a->Position_407CB0() - b->Position_407CB0();
             double v = d.z;
             v = (float)sqrt(d.x * d.x + v * v);
             if (v <= player->field_38) {
@@ -321,20 +321,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
 // with the most neighbours within `radius` on its own map zone together with
 // the neighbours sharing that zone, until no more than count - `keep` remain.
 #include "sim/C_vt629C5C.hpp"
-class S440A20 {                   // growable pointer array (0x440A20 grows it)
-public:
-    void** data_00;               // +0x00
-    int count_04;                 // +0x04
-    int pad_08;
-    int cap_0c;                   // +0x0C
-    int Grow_440A20(int n);
-    int At(int i)
-    {
-        if (i > cap_0c - 1)
-            Grow_440A20(i + 1);
-        return (int)data_00[i];
-    }
-};
+#include "gfx/S440A20.hpp"
 static inline float Z43F460(const Vector3& v) { return v.z; }
 MATCH_FUNC(0x43F460)
 void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable, C_vt629C5C* ai)
@@ -391,7 +378,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
                     continue;
                 b = W43ECC0()->GetObject_5EA420(list[j]);
                 Vector3 d;
-                d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+                d = a->Position_407CB0() - b->Position_407CB0();
                 if ((float)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
                     && a->Sound_52BDB0((int)b->world_x_38, (int)b->world_y_3c) == a->Sound_52BEA0())
                     cnt++;
@@ -416,7 +403,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
                 continue;
             b = W43ECC0()->GetObject_5EA420(list[i]);
             Vector3 d;
-            d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+            d = a->Position_407CB0() - b->Position_407CB0();
             if ((float)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
                 && (unsigned char)b->Sound_52BEA0() == bestZone) {
                 list[i] = -1;

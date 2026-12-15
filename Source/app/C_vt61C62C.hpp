@@ -45,7 +45,7 @@ public:
 class T402AF0List {               // C_vt61CAB4 view
 public:
     virtual void L_000(); virtual void L_004(); virtual void L_008(); virtual void L_00C(); virtual unsigned char State_10();
-    void M_405F00(T402AF0Move* a);
+    void Prepend_405F00(T402AF0Move* a);
     void Clear_4058C0();
 };
 

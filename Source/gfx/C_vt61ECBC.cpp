@@ -208,7 +208,7 @@ C_vt61ECBC_447C10::~C_vt61ECBC_447C10()
 // close; picking a list line (1) copies its text into the edit box, double
 // click (3) or OK accepts. Unknown sources go to the panel base 0x4A1BE0.
 // local view kept: 0x4A1BE0 lives on the panel base header shared by most TUs.
-class S447D10Base { public: int M_4A1BE0(int src, int code, int a3, int a4); };
+class S447D10Base { public: int Forward_4A1BE0(int src, int code, int a3, int a4); };
 MATCH_FUNC(0x447D10)
 int C_vt61ECBC::Handle_447D10(int src, int code, int a3, int a4)
 {
@@ -243,17 +243,17 @@ int C_vt61ECBC::Handle_447D10(int src, int code, int a3, int a4)
             }
         }
     } else
-        return ((S447D10Base*)this)->M_4A1BE0(0, code, a3, a4);
+        return ((S447D10Base*)this)->Forward_4A1BE0(0, code, a3, a4);
     return 1;
 }
 
 // 0x447DD0 — hand the edit box text to the +0x820 receiver, then close.
-class S447DD0Target { public: void M_4F1280(char* text); };
+class S447DD0Target { public: void JoinNamed_4F1280(char* text); };
 MATCH_FUNC(0x447DD0)
 void C_vt61ECBC::Accept_447DD0()
 {
     if (target_820)
-        ((S447DD0Target*)target_820)->M_4F1280(edit_804->GetText_4B32E0());
+        ((S447DD0Target*)target_820)->JoinNamed_4F1280(edit_804->GetText_4B32E0());
     M_447C00();
 }
 #endif

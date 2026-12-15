@@ -18,7 +18,7 @@ public:
     int clip_30;
     int clip_34;
     void* dc_38;               // +0x38 cached DC
-    void Hook_460660(int a1);     // SetClipRect_460660
+    void SetClipRect_460660(int a1);     // SetClipRect_460660
     int Lock_45FD90(const char* who, int flags);
     int Lock_45FD90(int who, int flags);
     void Unlock_45FE10(const char* who);

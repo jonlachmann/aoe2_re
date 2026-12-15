@@ -36,7 +36,7 @@ public:
     void* f100;                   // +0x100
     void* f104;                   // +0x104
     ~C_vt622744_4B1310();
-    void M_4A2120(void* p);
+    void Destroy_4A2120_4A2120(void* p);
 };
 
 // 0x4B1230 — C_vt622744 constructor body: run the panel-base init 0x4A0270,
@@ -83,7 +83,7 @@ public:
     int Setup_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      unsigned char a14, int a15, int a16);
-    void M_4BB9E0(int a1, int a2);
+    void SetAlign_4BB9E0(int a1, int a2);
     char pad_00[0x1a8];
 };
 class T4B1390Btn {
@@ -105,9 +105,9 @@ public:
     int Setup_4BA390(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      unsigned char a14, int a15, int* a16, int a17);
-    void M_4B5A00(int a1);
+    void SetInt_4B5A00(int a1);
     void M_4BCE70(int a1);
-    void M_4BA530(void* a1, int a2);
+    void SetScrollbar_4BA530(void* a1, int a2);
     char pad_04[0x1cc - 4];
 };
 class T4B1390Scb {
@@ -143,10 +143,10 @@ C_vt622744* C_vt622744::D_4B12F0(int flags)
 MATCH_FUNC(0x4B1310)
 C_vt622744_4B1310::~C_vt622744_4B1310()
 {
-    M_4A2120(&fc);
-    M_4A2120(&f100);
-    M_4A2120(&f104);
-    M_4A2120(&f8);
+    Destroy_4A2120_4A2120(&fc);
+    Destroy_4A2120_4A2120(&f100);
+    Destroy_4A2120_4A2120(&f104);
+    Destroy_4A2120_4A2120(&f8);
 }
 
 // 0x4B1390 — set up the list box: record the geometry (+0x10C row, +0x110..
@@ -181,7 +181,7 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
     if (!txt->Setup_4BA310(a1, this, 0, 0, text_w_110, text_h_114, a3, a4, a5, 0,
                            a6, a7, a8, a9, a14, a21[row_base_10c]))
         return 0;
-    ((T4B1390Txt*)text_f8)->M_4BB9E0(0, 1);
+    ((T4B1390Txt*)text_f8)->SetAlign_4BB9E0(0, 1);
     T4B1390Btn* btn = new T4B1390Btn(this);
     button_fc = btn;
     if (btn == 0)
@@ -195,7 +195,7 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
     if (!lst->Setup_4BA390(a1, this, 0, 0, list_w_120, list_h_124, a3, a4, a5, 0,
                            a6, a7, a8, a9, a14, a21, a22))
         return 0;
-    ((T4B1390Lst*)list_100)->M_4B5A00(1);
+    ((T4B1390Lst*)list_100)->SetInt_4B5A00(1);
     ((T4B1390Lst*)list_100)->slot_05(0);
     ((T4B1390Lst*)list_100)->M_4BCE70(row_base_10c);
     T4B1390Scb* scb = new T4B1390Scb;
@@ -206,7 +206,7 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
                            g_662be0, g_662be0, g_662be0, field_12c, field_130,
                            list_100, (short)a22, 0))
         return 0;
-    ((T4B1390Lst*)list_100)->M_4BA530(scrollbar_104, 0);
+    ((T4B1390Lst*)list_100)->SetScrollbar_4BA530(scrollbar_104, 0);
     ((T4B1390Scb*)scrollbar_104)->slot_05(0);
     SetDropState_4B1E60(1);
     return 1;
@@ -618,7 +618,7 @@ public:
     int GetW_5C07A0();
     int GetH_5C05A0();
     int M_4BCE40();
-    int M_4BCE50();
+    int GetVisibleLines_4BCE50();
     void SetCurrChild_4A1DD0(void* child);
     void M_4A1E50(int a1, int a2);
     char pad_04[0x40 - 4];
@@ -747,7 +747,7 @@ void C_vt622744::SetDropState_4B1E60(int v)
             list_h_124 = ((T4B1E60Pnl*)list_100)->M_4BCE40() * (row_h_138 + gap * 2 + 1) + brd * 2;
         }
         ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
-        int vis = ((T4B1E60Pnl*)list_100)->M_4BCE50();
+        int vis = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50();
         if (((T4B1E60Pnl*)list_100)->M_4BCE40() > vis)
             ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
         else
@@ -791,18 +791,18 @@ void C_vt622744::SetDropState_4B1E60(int v)
                     if (gap == 0)
                     {
                         int brd = ((T4B1E60Pnl*)list_100)->field_198;
-                        list_h_124 = ((T4B1E60Pnl*)list_100)->M_4BCE50() * (row_h_138 + 2) + brd * 2;
+                        list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + 2) + brd * 2;
                     }
                     else
                     {
                         int brd = ((T4B1E60Pnl*)list_100)->field_198;
-                        list_h_124 = ((T4B1E60Pnl*)list_100)->M_4BCE50() * (row_h_138 + gap * 2 + 1) + brd * 2;
+                        list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + gap * 2 + 1) + brd * 2;
                     }
                     h = list_h_124 + text_h_114 + 1;
                     if (((T4B1E60Pnl*)scrollbar_104)->field_6c == 0)
                     {
                         ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
-                        int vis2 = ((T4B1E60Pnl*)list_100)->M_4BCE50();
+                        int vis2 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50();
                         if (((T4B1E60Pnl*)list_100)->M_4BCE40() > vis2)
                             ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
                     }
@@ -836,18 +836,18 @@ void C_vt622744::SetDropState_4B1E60(int v)
                 if (gap == 0)
                 {
                     int brd = ((T4B1E60Pnl*)list_100)->field_198;
-                    list_h_124 = ((T4B1E60Pnl*)list_100)->M_4BCE50() * (row_h_138 + 2) + brd * 2;
+                    list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + 2) + brd * 2;
                 }
                 else
                 {
                     int brd = ((T4B1E60Pnl*)list_100)->field_198;
-                    list_h_124 = ((T4B1E60Pnl*)list_100)->M_4BCE50() * (row_h_138 + gap * 2 + 1) + brd * 2;
+                    list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + gap * 2 + 1) + brd * 2;
                 }
                 int h2 = list_h_124 + text_h_114 + 1;
                 if (((T4B1E60Pnl*)scrollbar_104)->field_6c == 0)
                 {
                     ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
-                    if (((T4B1E60Pnl*)list_100)->M_4BCE40() > +((T4B1E60Pnl*)list_100)->M_4BCE50())
+                    if (((T4B1E60Pnl*)list_100)->M_4BCE40() > +((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50())
                         ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
                     ((T4B1E60Pnl*)list_100)->slot_06(8, 0, 1, 1, 0, 0, 0, 0, 0, 0, text_f8,
                                                       scrollbar_104, 0);
@@ -1019,13 +1019,13 @@ void C_vt622744::SelectByValue_4B2810(int v)
 
 class Tc4BD5B0 {
 public:
-    int Other_4BD5B0(int a1);
+    int GetLineValue_4BD5B0(int a1);
 };
 MATCH_FUNC(0x4B2AB0)
 int C_vt622744::M_4B2AB0(int a1)
 {
     if (this->list_100)
-        return ((Tc4BD5B0*)this->list_100)->Other_4BD5B0(a1);
+        return ((Tc4BD5B0*)this->list_100)->GetLineValue_4BD5B0(a1);
     return 0;
 }
 
@@ -1078,13 +1078,13 @@ int C_vt622744::M_4B2A90()
 // 0x4B29D0 — one-argument call on the field at +0x100, zero when null.
 class Tc4BD310 {
 public:
-    int Other_4BD310(int a1);
+    int RemoveLine_4BD310(int a1);
 };
 MATCH_FUNC(0x4B29D0)
 int C_vt622744::M_4B29D0(int a1)
 {
     if (this->list_100)
-        return ((Tc4BD310*)this->list_100)->Other_4BD310(a1);
+        return ((Tc4BD310*)this->list_100)->RemoveLine_4BD310(a1);
     return 0;
 }
 
@@ -1107,13 +1107,13 @@ int C_vt622744::M_4B2A10(int a1)
 
 class Tc4BD430 {
 public:
-    int Other_4BD430(int a1);
+    int FindText_4BD430(int a1);
 };
 MATCH_FUNC(0x4B2A30)
 int C_vt622744::M_4B2A30(int a1)
 {
     if (this->list_100)
-        return ((Tc4BD430*)this->list_100)->Other_4BD430(a1);
+        return ((Tc4BD430*)this->list_100)->FindText_4BD430(a1);
     return 0;
 }
 

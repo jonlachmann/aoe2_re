@@ -8,10 +8,10 @@
 // 0x439C90 — free __cdecl forwarding call with two arguments.
 class T439840 {
 public:
-    int Other_439840(void* dst, char* str);
+    int Load_439840(void* dst, char* str);
 };
 MATCH_FUNC(0x439C90)
 int C_cluster_439840::M_439C90(void* dst, char* str)
 {
-    return ((T439840*)this)->Other_439840(dst, str);
+    return ((T439840*)this)->Load_439840(dst, str);
 }

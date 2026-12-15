@@ -234,13 +234,13 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(C_vt621F6C* parent, int player, char* name,
     int n;
     int k;
     if (g_664524->Get_422E10()) {
-        n = g_664524->Get_438680();
+        n = g_664524->GetBufLeft_438680();
         for (k = n + 1; k < 0x32; k++)
             list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
         for (k = 0; k <= n; k++)
             list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
     } else {
-        n = g_664524->Get_438680();
+        n = g_664524->GetBufLeft_438680();
         for (k = 0; k <= n; k++)
             list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
     }
@@ -555,13 +555,13 @@ MATCH_FUNC(0x45C790)
 int C_vt6203EC::IsHostOrCandidate_45C790()
 {
     int rec = -1;
-    int h = g_664520->M_42FBC0();
+    int h = g_664520->GetHostPlayer_42FBC0();
     if (h == g_664520->GetMe_42D470()) {
         sub_4378C0(log_93c, 1, "UpdateStatus - IAmHostOrHostCanidate returns TRUE");
         return 1;
     }
     for (int i = 0; i < 9; i++) {
-        if (g_664520->M_42FBC0() == i) {
+        if (g_664520->GetHostPlayer_42FBC0() == i) {
             int j = i;
             for (; j < 9; j++) {
                 if (g_664520->PlayerState_42D580(j) == 2 && !DropRecommended_45BEE0(j))

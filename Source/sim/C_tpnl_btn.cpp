@@ -81,7 +81,7 @@ public:
     C_pnl_btn_5A5C50base();        // 0x4AF0E0
     ~C_pnl_btn_5A5C50base();
     int M_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
-    void M_4AF7D0(int a, int b, int c);
+    void SetFont_4AF7D0(int a, int b, int c);
 };
 
 class C_tpnl_btn_5A5C50 : public C_pnl_btn_5A5C50base {
@@ -156,7 +156,7 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int
         field_dc = 1;
         return;
     }
-    M_4AF7D0(a4, a5, a6);
+    SetFont_4AF7D0(a4, a5, a6);
 }
 
 // 0x5A5D90 — set the button text from a string-table id: null or -1 uses the

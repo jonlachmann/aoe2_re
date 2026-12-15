@@ -7,5 +7,5 @@
 class T45EDE0Sub {
 public:
     char pad_00[0x04];
-    void M_45FED0(int a1, int a2, int a3);
+    void SetSize_45FED0(int a1, int a2, int a3);
 };

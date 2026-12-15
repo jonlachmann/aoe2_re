@@ -183,7 +183,7 @@ void T4ED280Self::ActivateButtons_4ED630(int a1)
 // and 0x4AF800 (set the state's text/shadow colour pair).
 class S4F22F0Btn {
 public:
-    void M_4AF980(int disabled);
+    void SetDisabled_4AF980(int disabled);
     void Set_4AF800(int index, int a, int b);
 };
 
@@ -195,7 +195,7 @@ void T4ED280Self::EnableRowButton_4F22F0(int* ctl, int a2)
 {
     if (ctl == 0)
         return;
-    ((S4F22F0Btn*)ctl)->M_4AF980(a2);
+    ((S4F22F0Btn*)ctl)->SetDisabled_4AF980(a2);
     if (a2)
         ((S4F22F0Btn*)ctl)->Set_4AF800(0, 0x8a8e93, 0x8a8e93);
     else

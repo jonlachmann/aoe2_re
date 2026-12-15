@@ -436,9 +436,9 @@ int C_cluster_465B10::Build_4668F0(TFormGroup* g)
         C_vt61CE24* u = World()->GetObject_5EA420(ids[i]);
         if (u) {
             slots_0c[i].id_00 = ids[i];
-            slots_0c[i].dir_04 = u->CopyE4_407CB0() - g->Center_04();
-            slots_0c[i].pos_10 = u->CopyE4_407CB0();
-            slots_0c[i].pos_1c = u->CopyE4_407CB0();
+            slots_0c[i].dir_04 = u->Position_407CB0() - g->Center_04();
+            slots_0c[i].pos_10 = u->Position_407CB0();
+            slots_0c[i].pos_1c = u->Position_407CB0();
             slots_0c[i].field_44 = 1;
             slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
             slots_0c[i].kind_2c = 0;
@@ -477,9 +477,9 @@ int C_cluster_465B10::Loose_466B00(TFormGroup* g)
         C_vt61CE24* u = World()->GetObject_5EA420(ids[i]);
         if (u) {
             slots_0c[i].id_00 = ids[i];
-            slots_0c[i].dir_04 = u->CopyE4_407CB0() - g->Center_04();
-            slots_0c[i].pos_10 = u->CopyE4_407CB0();
-            slots_0c[i].pos_1c = u->CopyE4_407CB0();
+            slots_0c[i].dir_04 = u->Position_407CB0() - g->Center_04();
+            slots_0c[i].pos_10 = u->Position_407CB0();
+            slots_0c[i].pos_1c = u->Position_407CB0();
             slots_0c[i].field_44 = 1;
             slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
             slots_0c[i].kind_2c = 0;
@@ -705,7 +705,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
         if (id == -1 || !u)
             continue;
         Vector3 d;
-        d = slots_0c[i].pos_1c - u->CopyE4_407CB0();
+        d = slots_0c[i].pos_1c - u->Position_407CB0();
         g_66d254[n] = u->id_04;
         n++;
         sumA += (float)sqrt(d.x * d.x + d.z * d.z);
@@ -724,7 +724,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
         if (id == -1 || !u)
             continue;
         Vector3 d;
-        d = slots_0c[i].pos_1c - u->CopyE4_407CB0();
+        d = slots_0c[i].pos_1c - u->Position_407CB0();
         sumB += (float)sqrt(d.x * d.x + d.z * d.z);
         if (once == 1) {
             once = 0;
@@ -1187,7 +1187,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
         if (!u)
             continue;
         if (g->RecId_46C530(u->id_04) == 1) {
-            TFormPath* p = (TFormPath*)u->Get_407CE0();
+            TFormPath* p = (TFormPath*)u->GetPath_407CE0();
             if (p && p->list_10 && p->field_0c == 0) {
                 for (int k = 1; k < p->list_10->count_0c; k++)
                     g_66db74->DrawLine_49F1C0(p->list_10->GetAt_4A6EE0(k - 1).x,
@@ -1197,10 +1197,10 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
             }
             Vector3 r;
             r = g->RecPos_46C6C0(u->id_04);
-            g_66db74->DrawLine_49F1C0(u->CopyE4_407CB0().x, u->CopyE4_407CB0().z, r.x, r.z,
+            g_66db74->DrawLine_49F1C0(u->Position_407CB0().x, u->Position_407CB0().z, r.x, r.z,
                                       g_65e3c7, 3);
         } else {
-            g_66db74->DrawLine_49F1C0(u->CopyE4_407CB0().x, u->CopyE4_407CB0().z,
+            g_66db74->DrawLine_49F1C0(u->Position_407CB0().x, u->Position_407CB0().z,
                                       slots_0c[i].pos_1c.x, slots_0c[i].pos_1c.z, g_65e3c5, 3);
         }
         if (g_66db5c != 2) {
@@ -1266,15 +1266,15 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
             if (!v)
                 continue;
             Vector3 d;
-            d = v->CopyE4_407CB0() - u->CopyE4_407CB0();
+            d = v->Position_407CB0() - u->Position_407CB0();
             float cur = ((C_cluster_489C60*)g)->Turn_489D40(&ax, &d, 3.4028235e38f, 0);
             if (j == 0) {
                 int c = cnt[r];
-                rows[r][c] = u->CopyE4_407CB0();
+                rows[r][c] = u->Position_407CB0();
                 cnt[r] = c + 1;
             } else if (fabs(prev - cur) > 1e-7f) {
                 int c = cnt[r];
-                rows[r][c] = u->CopyE4_407CB0();
+                rows[r][c] = u->Position_407CB0();
                 cnt[r] = c + 1;
             }
             prev = cur;
@@ -1283,7 +1283,7 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
             slots_0c[tables_28[r].Get_465920(tables_28[r].count - 1)].id_00);
         if (u) {
             int c = cnt[r];
-            rows[r][c] = u->CopyE4_407CB0();
+            rows[r][c] = u->Position_407CB0();
             cnt[r] = c + 1;
         }
     }

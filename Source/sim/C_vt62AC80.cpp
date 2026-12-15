@@ -36,22 +36,22 @@ public:
     int f_2ac;                    // +0x2AC
     int f_2b0;                    // +0x2B0
     int f_2b4;                    // +0x2B4
-    void M_4AF4D0(int index, T58EA60Aux* shape, int frame);
-    void M_5AED50(int a1);
+    void SetShape_4AF4D0(int index, T58EA60Aux* shape, int frame);
+    void SetInt_5AED50(int a1);
     void SetInt_4AF350(int v);
-    void M_4AF400(T58EA60Btn** list, short n);
-    int M_4AF870();
+    void SetRadioGroup_4AF400(T58EA60Btn** list, short n);
+    int SelectRadio_4AF870();
 };
 class T58EA60List {
 public:
     char pad_00[0x138];
     int f_138;                    // +0x138
     int f_13c;                    // +0x13C
-    void M_4BBA80(int color, int a2);
+    void SetTextColors_4BBA80(int color, int a2);
     void M_4BBA40(int v);
     void M_4BBA60(int v);
     void M_4BBAA0(int a1, int a2);
-    void M_4BB990(int* a1, int a2, int a3);
+    void SetFont_4BB990(int* a1, int a2, int a3);
 };
 class T58EA60Obj6C { public: char* GetStr_4CFA00(int which); };
 struct T58EA60World { char pad_00[0x6c]; T58EA60Obj6C* obj_6c; };
@@ -118,28 +118,28 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
         return;
     if (!Scroll_4A55F0(&p_808, p_804, 0x14))
         return;
-    p_804->M_4BBA80(p_804->f_138, p_804->f_13c);
+    p_804->SetTextColors_4BBA80(p_804->f_138, p_804->f_13c);
     p_804->M_4BBA40(0);
-    p_804->M_4BBA80(0, 0);
+    p_804->SetTextColors_4BBA80(0, 0);
     p_804->M_4BBA60(0);
     p_804->M_4BBAA0(0, 0);
     if (!Add_4A3D40(this, &p_810, 0x2a9e, 0, 0x1f, 0x1a9, 0x74, 0x3f, 0xb, 0, 0))
         return;
-    p_810->M_4AF4D0(0, aux_818, 0);
-    p_810->M_4AF4D0(1, aux_818, 0);
-    p_810->M_5AED50(4);
+    p_810->SetShape_4AF4D0(0, aux_818, 0);
+    p_810->SetShape_4AF4D0(1, aux_818, 0);
+    p_810->SetInt_5AED50(4);
     p_810->SetInt_4AF350(0);
     if (!Add_4A3D40(this, &p_814, 0x2aa0, 0, 0x94, 0x1a9, 0x74, 0x3f, 0xb, 0, 0))
         return;
-    p_814->M_4AF4D0(0, aux_818, 2);
-    p_814->M_4AF4D0(1, aux_818, 2);
-    p_814->M_5AED50(4);
+    p_814->SetShape_4AF4D0(0, aux_818, 2);
+    p_814->SetShape_4AF4D0(1, aux_818, 2);
+    p_814->SetInt_5AED50(4);
     p_814->SetInt_4AF350(0);
     if (!Add_4A3D40(this, &p_80c, 0xfa1, 0, 0x10e, 0x1bd, 0x91, 0x1e, 0, 0, 0))
         return;
-    p_810->M_4AF400(&p_810, 2);
-    p_814->M_4AF400(&p_810, 2);
-    p_810->M_4AF870();
+    p_810->SetRadioGroup_4AF400(&p_810, 2);
+    p_814->SetRadioGroup_4AF400(&p_810, 2);
+    p_810->SelectRadio_4AF870();
     if (!((T58EA60World*)g_6645c4->world_41C)->obj_6c->GetStr_4CFA00(1)) {
         p_810->Show_14(0);
         p_814->Show_14(0);
@@ -154,7 +154,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     colors[2] = *(int*)g_6645c4->Font_41F6A0(0x16);
     int* e = (int*)g_6645c4->Font_41F6A0(0x16);
     colors[3] = e[0];
-    p_804->M_4BB990(colors, e[1], e[2]);
+    p_804->SetFont_4BB990(colors, e[1], e[2]);
     M_58EF30(0);
     tabs[0] = p_80c;
     tabs[1] = p_804;
@@ -241,11 +241,11 @@ public:
     virtual void t_0C0(); virtual void t_0C4(); virtual void t_0C8(); virtual void t_0CC(); virtual void t_0D0(); virtual void t_0D4(); virtual void t_0D8(); virtual void t_0DC();
     virtual void t_0E0(); virtual void t_0E4(); virtual void t_0E8(); virtual void t_0EC(); virtual void t_0F0(); virtual void t_0F4();
     virtual void SetTitle_F8(int id);   // +0xF8
-    void M_4BD5E0();
-    int M_4BA7C0(int id, void* style, int a3);
+    void Clear_4BD5E0();
+    int WordWrapAppendId_4BA7C0(int id, void* style, int a3);
     int Hook_4BA810(void* text, void* style, int a3);
 };
-class T58EF30Hist { public: char* M_4CFA00(int which); };
+class T58EF30Hist { public: char* GetStr_4CFA00(int which); };
 struct T58EF30World { char pad_00[0x6c]; T58EF30Hist* hist_6c; char pad_70[0x298 - 0x70]; S5BFCC0* trig_298; };
 WIP_FUNC(0x58EF30)
 void C_vt62AC80::M_58EF30(int mode)
@@ -253,13 +253,13 @@ void C_vt62AC80::M_58EF30(int mode)
 #ifndef MATCHED_NATIVE
     if (mode == 1) {
         ((T58EF30Txt*)p_800)->SetTitle_F8(0x2aa0);
-        ((T58EF30Txt*)p_804)->M_4BD5E0();
+        ((T58EF30Txt*)p_804)->Clear_4BD5E0();
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
-        ((T58EF30Txt*)p_804)->M_4BA7C0(0x2a9f, 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->M_4CFA00(1), 0, 0);
+        ((T58EF30Txt*)p_804)->WordWrapAppendId_4BA7C0(0x2a9f, 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->GetStr_4CFA00(1), 0, 0);
     } else {
         ((T58EF30Txt*)p_800)->SetTitle_F8(0x2a9e);
-        ((T58EF30Txt*)p_804)->M_4BD5E0();
+        ((T58EF30Txt*)p_804)->Clear_4BD5E0();
         char any = 0;
         char is2;
         S5BFCC0* tr = ((T58EF30World*)g_6645c4->world_41C)->trig_298;
@@ -283,7 +283,7 @@ void C_vt62AC80::M_58EF30(int mode)
                 return;
         }
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->M_4CFA00(0), 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->GetStr_4CFA00(0), 0, 0);
     }
 #endif
 }

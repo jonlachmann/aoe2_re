@@ -99,7 +99,7 @@ public:
     int GetText_4AFA20(short index, char** line1, char** line2);
     void SetDisabled_4AF980(int disabled);
     void SetRadioGroup_4AF400(C_pnl_btn** group, short n);  // 0x4AF400 radio group
-    void M_5AED50(int v);         // 0x5AED50 (ret 4)
+    void SetInt_5AED50(int v);         // 0x5AED50 (ret 4)
     void SetShape_4AF4D0(short index, T51E7F0Entry* shape, short frame);   // 0x4AF4D0 state shape
     void ReleaseSound_4B0EE0();
     int RightDblClick_5C6880(int a, int b, int c, int d);

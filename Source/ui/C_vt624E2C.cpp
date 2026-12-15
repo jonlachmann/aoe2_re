@@ -35,8 +35,8 @@ public:
     void SetInt_4A39E0(int v);
     int M_4A4830(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,
                  int a9, int a10, int a11);
-    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    void M_4A66A0(void* pnl);
+    int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    void ApplyTextColors_4A66A0(void* pnl);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     char* GetString_4A2180(int id);
@@ -87,11 +87,11 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     SetInt_4A39E0(0);
     if (!M_4A4830(this, &f_7ec, g_662be0, 0x13c, 0x26, 0x1a9, 0x18, 0x18, 1, 0, 0))
         return;
-    if (!M_4A5230(this, &f_7e4, 0xe, 0x18, 0xd8, 0x169, 0x1b))
+    if (!CreateList_4A5230(this, &f_7e4, 0xe, 0x18, 0xd8, 0x169, 0x1b))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&f_7e8, f_7e4, 0x14))
         return;
-    M_4A66A0(f_7e4);
+    ApplyTextColors_4A66A0(f_7e4);
     ((C_pnl_txt*)f_7e4)->SetBevel_10C(0, field_328[0], field_328[1], field_328[2], field_328[3],
                                  field_328[4], field_328[5]);
     ((S4BSetBulk*)f_7e4)->SetInt_4B67D0(0);

@@ -306,7 +306,7 @@ void C_vt621F6C::Hook_4A1CD0()
 // method; otherwise map the masked a1 selector to the +0xE0 value.
 class T4A1EA0 {
 public:
-    void Other_4A1EA0(void* a1, int a2, short a3);
+    void SetChildOrder_4A1EA0(void* a1, int a2, short a3);
 };
 // S4A1E50: ui/C_vt621F6C.hpp
 
@@ -315,7 +315,7 @@ void S4A1E50::M_4A1E50(int a1, short a2)
 {
     if (parent_40)
     {
-        ((T4A1EA0*)parent_40)->Other_4A1EA0(this, a1, a2);
+        ((T4A1EA0*)parent_40)->SetChildOrder_4A1EA0(this, a1, a2);
         return;
     }
     int sel = a1 & 0xff;
@@ -634,7 +634,7 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 // needs the volatile read of `saved` (a plain read is CSE'd into ebp). What's
 // left is a one-step eax->ecx->edx register rotation from the first temp on
 // (orig: sys in edx then `mov eax,edx`; ours: sys in eax), which also moves the
-// sprintf/M_51EB90/M_45FB60/Draw_51EFF0 argument preloads. Tried: sys local,
+// sprintf/FrameRect_51EB90/M_45FB60/Draw_51EFF0 argument preloads. Tried: sys local,
 // s2 copy, volatile field, `x = x & 1`, all 24 orders of x0/y0/x1/y1 (no effect).
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W5-05: without the volatile every form CSEs the re-read into ebp (52-53 lines):
@@ -1404,7 +1404,7 @@ public:
 
 class T4BA530_4A55F0 {
 public:
-    void Other_4BA530(int a1, int a2);
+    void SetScrollbar_4BA530(int a1, int a2);
 };
 
 MATCH_FUNC(0x4A55F0)
@@ -1413,7 +1413,7 @@ int C_vt622060::M_4A55F0(void* out, void* list, int w)
     int sub = *(int*)((char*)list + 0x40);
     if (((S4A55F0*)this)->Dispatch_13c(sub, (int)out, (int)list, 0, 0, 0, w, 0) == 0)
         return 0;
-    ((T4BA530_4A55F0*)list)->Other_4BA530(*(int*)out, 1);
+    ((T4BA530_4A55F0*)list)->SetScrollbar_4BA530(*(int*)out, 1);
     return 1;
 }
 
@@ -1425,15 +1425,15 @@ int C_vt622060::M_4A55F0(void* out, void* list, int w)
 #include "ui/C_TribePopUpHelp.hpp"
 class T48A8C0Call {
 public:
-    int M_48A8C0(char* a2, int a3, int a4);
+    int LoadCursors_48A8C0(char* a2, int a3, int a4);
 };
 class T460180Call {
 public:
-    int M_460180(int* a2, int val);
+    int Fill_460180(int* a2, int val);
 };
 class T45EF10Call {
 public:
-    void M_45EF10(long* a2);
+    void Present_45EF10(long* a2);
 };
 #include "gfx/C_cluster_45F5C0.hpp"
 // The panel system 0x66EA48 (ui/C_cluster_49F630.hpp) as 0x4A5C10 calls it:
@@ -1462,7 +1462,7 @@ void* T4A5C10::Other_4A5C10(int a2)
         {
             int v3 = *(int*)((char*)g_6645c4 + 0x1e8);
             if (v3 != 0)
-                ((T48A8C0Call*)(size_t)v3)->M_48A8C0(
+                ((T48A8C0Call*)(size_t)v3)->LoadCursors_48A8C0(
                     (char*)(self + 0x214), *(int*)(self + 0x318), 0);
         }
         if (*(int**)(self + 0x20) != 0 && **(int**)(self + 0x20) != 0)
@@ -1472,8 +1472,8 @@ void* T4A5C10::Other_4A5C10(int a2)
                 v5 = *(void**)((char*)g_6645c4 + 0x34);
             if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
             {
-                (*(T460180Call**)(self + 0x20))->M_460180(0, 0);
-                ((T45EF10Call*)**(int**)(self + 0x20))->M_45EF10(0);
+                (*(T460180Call**)(self + 0x20))->Fill_460180(0, 0);
+                ((T45EF10Call*)**(int**)(self + 0x20))->Present_45EF10(0);
                 ((C_cluster_45F5C0*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
                 ((T4A5C10*)this)->Vt_08(2);
             }
@@ -1483,7 +1483,7 @@ void* T4A5C10::Other_4A5C10(int a2)
     if (result != 0)
     {
         if (*(int*)(self + 0x78) != 0)
-            return (void*)(size_t)((T4A5C10Panels*)ADDR(0x66ea48))->M_49FE90();
+            return (void*)(size_t)((T4A5C10Panels*)ADDR(0x66ea48))->ReleaseHandle_49FE90();
         return (void*)(size_t)((T4A5C10Panels*)ADDR(0x66ea48))->M_49FE60();
     }
     return result;
@@ -1656,7 +1656,7 @@ public:
 };
 class T4A6570App {
 public:
-    void M_4222C0(int id, int a2, int a3);
+    void PlaySound_4222C0(int id, int a2, int a3);
 };
 struct T4A6570Self {
     char pad_00[0x48c];
@@ -1686,7 +1686,7 @@ int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
                     break;
                 s->field_7e0 = s->field_498[i];
                 if (s->field_6c8[i] != -1)
-                    (*(T4A6570App**)ADDR(0x6645c4))->M_4222C0(s->field_6c8[i], 0, 0);
+                    (*(T4A6570App**)ADDR(0x6645c4))->PlaySound_4222C0(s->field_6c8[i], 0, 0);
                 if (s->field_490 && s->field_5b0[i] != -1) {
                     s->field_490->SetStringId_104(s->field_5b0[i], 0, 0);
                     if (s->field_490->field_6c == 0)

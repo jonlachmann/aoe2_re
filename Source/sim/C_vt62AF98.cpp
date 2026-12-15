@@ -6,12 +6,12 @@
 extern char g_vt_62AF98;
 class Tc462500 {
 public:
-    void Other_462500(int a1);
+    void Init_462500(int a1);
 };
 MATCH_FUNC(0x595A90)
 C_vt62AF98* C_vt62AF98::Init_595A90(int a1)
 {
-    ((Tc462500*)this)->Other_462500(a1);
+    ((Tc462500*)this)->Init_462500(a1);
     *(void**)this = &g_vt_62AF98;
     return this;
 }

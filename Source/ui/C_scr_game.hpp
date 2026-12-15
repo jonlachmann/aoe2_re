@@ -14,7 +14,7 @@
 #define VS4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 
 struct SRec1224;
-class SGOverlay_11A0 { public: void M_4CD0F0(int a1, int a2); };   // C_vt623C5C
+class SGOverlay_11A0 { public: void SelectTool_4CD0F0(int a1, int a2); };   // C_vt623C5C
 
 struct SGPlayer {
 #ifndef MATCHED_NATIVE
@@ -49,19 +49,19 @@ struct SGPlayer {
     int val_24c;                  // +0x24C selection count
     char pad_250[0x102c - 0x250];
     class TB5Tech* tech_102c;     // +0x102C tech tree (0x4E6C30)
-    char M_4ADCB0();              // 0x4ADCB0
+    char CommonClass_4ADCB0();              // 0x4ADCB0
     int M_4ADC10(int kind);       // 0x4ADC10
-    int M_4ADBC0(int kind);       // 0x4ADBC0
-    int M_4ADB70(int kind);       // 0x4ADB70
-    void M_59E300(short id, int a, short* p0, short* p1, short* p2, short* p3, short* p4,
+    int HasId16_4ADBC0(int kind);       // 0x4ADBC0
+    int HasId_4ADB70(int kind);       // 0x4ADB70
+    void GetCost_59E300(short id, int a, short* p0, short* p1, short* p2, short* p3, short* p4,
                   short* p5, float f);  // 0x59E300
     void SetPos_4ACA30(float x, float y, int force);   // 0x4ACA30
     void Set_4ACA10(unsigned short a, unsigned short b); // 0x4ACA10
     int Count_5A4E00(int a, int b); // 0x5A4E00
     int Has_5A4D40(unsigned char res, int a, int b); // 0x5A4D40
     int M_5A4D90(int id, int* out, int a, int b);    // 0x5A4D90
-    void M_59E910(struct SRec1224** list, short* count, short a); // 0x59E910
-    void M_59E740(struct SRec1224** list, short* count, short a); // 0x59E740
+    void List_59E910(struct SRec1224** list, short* count, short a); // 0x59E910
+    void List_59E740(struct SRec1224** list, short* count, short a); // 0x59E740
 };
 
 // Records at this->f1224 (stride 0x28) used by 0x4E68A0.
@@ -110,11 +110,11 @@ public:
 
 class SGRpt {
 public:
-    void M_520F10();
-    int M_521090(char* name, int a, int b, int c);   // 0x521090
-    void M_521470(int id);                           // 0x521470
-    void M_5215F0(int id);                           // 0x5215F0
-    void M_521720(int id);                           // 0x521720
+    void StopAll_520F10();
+    int LoadEx_521090(char* name, int a, int b, int c);   // 0x521090
+    void Release_521470(int id);                           // 0x521470
+    void Play_5215F0(int id);                           // 0x5215F0
+    void Stop_521720(int id);                           // 0x521720
 };
 
 struct SGPoint { int x; int y; };
@@ -139,13 +139,13 @@ class SGObjMgr {
 public:
     void Select_58E080(void* obj);
     void SetSpeed_58DF50(float speed);
-    void M_43A720();
+    void Poll_43A720();
     void M_58E590(void* obj, int id, short n);
     void M_58E990(int obj);
 };
 class SGCmdMap {
 public:
-    void M_5247B0(int a, int x, int y, int z);
+    void Move_5247B0(int a, int x, int y, int z);
     void M_5247E0(int a, int on);
     void Remove_5246F0(int id);   // 0x5246F0
 };
@@ -215,7 +215,7 @@ public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11)
     VS4(s12)
     virtual char V_D0();
-    void M_5CD6B0();
+    void SendZoneScore_5CD6B0();
     int GetLimit_5CE640(unsigned char kind);
     char pad_04[0x18 - 4];
     unsigned f18;                 // +0x18
@@ -262,41 +262,41 @@ public:
     virtual void V_108(char* text, int id, int flag);
     void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
     int M_4B7830();
-    void M_5C81F0(int cmd);
+    void Scroll_5C81F0(int cmd);
     void JumpPing_5C3660();       // 0x5C3660 (C_diam_map, the +0x1068 map)
     int Get_5AC760();             // 0x5AC760 (the +0x1138 score panel)
-    void M_4B7840(int a);
-    void M_5D40F0(int a, int b, int c, int d);
+    void SetInt_4B7840(int a);
+    void SetRect_5D40F0(int a, int b, int c, int d);
     int M_40B630();
-    void M_4AF980(int a);
-    void M_4B70F0();
-    void M_5A78A0(int a);
+    void SetDisabled_4AF980(int a);
+    void Hide_4B70F0();
+    void SetObj_5A78A0(int a);
     void M_4A1CD0();
     void M_4A1E50(int a, int b);
-    void M_443B50(char* name, int id);
-    void M_5DB200();
+    void LoadMask_443B50(char* name, int id);
+    void FreeAnims_5DB200();
     int M_5C07A0();
     int M_5C05A0();
     int M_4AF9F0();
-    void M_4AF870();
-    void M_4B2AD0();
-    void M_4B2910(int a, int b);
+    void SelectRadio_4AF870();
+    void Clear_4B2AD0();
+    void AddText_4B2910(int a, int b);
     int M_4B28B0(int a);
-    void M_5D40C0(void* p);
-    void M_4441C0(void* p);
-    void M_5A70E0(void* p);
+    void SetWorld_5D40C0(void* p);
+    void SetPlayer_4441C0(void* p);
+    void SetPlayer_5A70E0(void* p);
     void M_5A7870(void* p);
     void M_5A6AA0(int color, int a);
-    void M_4BBA80(int color, int a);
-    void M_4AF800(int index, int color, int a3);
+    void SetTextColors_4BBA80(int color, int a);
+    void SetTextColors_4AF800(int index, int color, int a3);
     int Mode_5C47D0();
-    void M_5AC660(int kind, int id);
-    void M_4B6F80(int a, char* text, int id, int flags, int r, int g, int b, int c, int d, int e, int f);
-    void M_5C47C0(int v);
-    void M_5C53B0();
-    void M_5A7920(int a);
-    void M_5E2850();
-    char* M_4BD490();
+    void SetPlayer_5AC660(int kind, int id);
+    void ShowMessage_4B6F80(int a, char* text, int id, int flags, int r, int g, int b, int c, int d, int e, int f);
+    void SetInt_5C47C0(int v);
+    void Reset_5C53B0();
+    void SetMode_5A7920(int a);
+    void ClearMarks_5E2850();
+    char* GetCurLineValue_4BD490();
     unsigned char Get_5A7940();
     char* Get_4A2060();           // 0x4A2060 panel name (+0x1C)
     int M_4B2A90();               // 0x4B2A90 (the +0x1124 list)
@@ -361,7 +361,7 @@ class SGOvPanel_4DA4B0;
 class SGUnit_4E7A80;
 class C_scr_game {
 public:
-    void M_4A1DD0(SGPnl* p);
+    void SetCurrChild_4A1DD0(SGPnl* p);
     void ShowGroup_4DA590(int v);
     void Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg);
     void M_4E4080();
@@ -369,7 +369,7 @@ public:
     void CenterOnSelected_4E40D0();
     void SetPlayer_4DF230(int unused, int id);
     void SetMode_4DF1A0(int a, int b);
-    void M_4E8560();
+    void HideMessage_4E8560();
     void M_4DF990();
     void FreeButtons_4E8020();
     void Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
@@ -393,14 +393,11 @@ public:
     SGUnit_4E7A80* FindIdleMilitary_4E7CA0(int id);
     void M_4E7E40(int cmd);
     void RedrawMapOverlay_4E1800();
-    void M_4E03B0();
     void M_4E1060();
     void M_4E0A40();
     int Draw_4DB5A0();
     void ShowPause_4DB790(int show, char* who);
     void SetChatText_4DF8F0(int a1, char* text);
-    void SetStatus_4DF960(int a1, char* a2, int a3, int a4);
-    short Index_4DFC90(unsigned char c);
     void Tick_4DB890();
     int HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp);
     int M_4A3370(char a1, int a2, int a3, int a4, int a5);
@@ -420,7 +417,7 @@ public:
     void M_4378C0();              // 0x4378C0 (empty, folded)
     void M_408650(int a);         // 0x408650 (empty, folded)
     int M_4A0CD0(int hwnd, unsigned msg, unsigned wp, int lp);
-    void M_4A5E50(int str, const char* name, int a, int b);
+    void YesNoBoxId_4A5E50(int str, const char* name, int a, int b);
     int M_4A6360(SGPnl* who, int code, int a, int b);  // 0x4A6360 panel_ez action
     void M_4E36B0();
     void TogglePause_4E3850();
@@ -449,7 +446,7 @@ public:
     void M_4E65D0();
     void SetPanelMode_4E84C0(char on);
     int M_4E8510();
-    void M_4A6240();
+    void BusyOff_4A6240();
     void SetMode_4E3F50(char mode);
     void M_4E6160(int a1);
     void M_4E61F0();

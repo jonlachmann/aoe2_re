@@ -32,6 +32,5 @@ public:
     unsigned short Get_44B9D0();
     int Get_44B9E0();
     int Notify_44BC70(void* who, int code, int a3, int a4);
-    int M_4A6360(void* who, int code, int a3, int a4);
     C_vt61F3CC* D_44B9F0(int flags);   // 0x44B9F0 scalar deleting dtor
 };

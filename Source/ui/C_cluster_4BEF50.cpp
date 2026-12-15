@@ -65,7 +65,7 @@ extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprin
 typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, int c);
 class T4BF040Game {
 public:
-    int M_4382F0();
+    int Summary_4382F0();
 };
 class T4BF040Comm {
 public:
@@ -88,7 +88,7 @@ int S4BEF50::Tick_4BF040()
     max_104 = (unsigned)last_frame_108 > (unsigned)max_104 ? last_frame_108 : max_104;
     if (log_file_2b0)
         ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)log_file_2b0, "%d\t%d\t%d\n", last_frame_108,
-                                              average_2b8, g_664520->field_15f8->M_4382F0());
+                                              average_2b8, g_664520->field_15f8->Summary_4382F0());
     return last_frame_108;
 }
 

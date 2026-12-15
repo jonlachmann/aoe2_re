@@ -77,7 +77,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x540D90)
 void C_vt628528::Save_540D90(int file)
 {
-    ((Ta4098D0*)this)->Other_4098D0(file);
+    ((Ta4098D0*)this)->Save_4098D0(file);
     sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&unit_08)->owner_0c->world_8c->players_48);
 }
 #endif

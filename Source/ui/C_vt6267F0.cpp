@@ -60,7 +60,7 @@ public:
     virtual void SetBevel_18(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                              int a8, int a9, int a10, int a11, int a12, int a13); // +0x18
     void SetHelp_4A21B0(int id, int a2);
-    void M_4AF980(int disabled);
+    void SetDisabled_4AF980(int disabled);
     char pad_04[0x2a8 - 4];
     int field_2a8;                // +0x2A8 hotkey
     int field_2ac;
@@ -69,10 +69,10 @@ public:
 };
 class T51C320Drop {
 public:
-    void M_4B2AD0();
-    int M_4B2940(int text, int value);
+    void Clear_4B2AD0();
+    int AddString_4B2940(int text, int value);
     int M_4B2A10(int v);
-    void M_4B2810(int v);
+    void SelectByValue_4B2810(int v);
 };
 class B51C320 {                   // real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -86,7 +86,7 @@ public:
     void SetF8_4A3410(int a, int b);
     int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
                  int a9, int a10, int a11);
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int x, int y, int w, int h, int font);
@@ -105,7 +105,7 @@ public:
     C_vt6267F0_51C320();
     void Reset_51C790();
     void Fill_51CD10();
-    void M_51CE40();
+    void ReadSelection_51CE40();
     void Select_51CE60();
     void Tabs_51CF50();
     void* field_7e4;              // +0x7E4
@@ -156,7 +156,7 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
         field_7fc = 0x122;
     else
         field_7fc = 0x15c;
-    if (!M_4A5230(this, &field_800, field_7f0, field_7f4, field_7f8, field_7fc, 0xb))
+    if (!CreateList_4A5230(this, &field_800, field_7f0, field_7f4, field_7f8, field_7fc, 0xb))
         return;
     field_800->M_4BD680((field_7f8 - 0x3c) * field_14 / field_f8);
     field_800->SetText_F8(0x25fd);
@@ -170,19 +170,19 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
             return;
         if (!M_4A4ED0(this, &field_84c, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
             return;
-        field_84c->M_4B2AD0();
-        field_84c->M_4B2940(0x2bd4, 4);
-        field_84c->M_4B2940(0x2bd3, 3);
-        field_84c->M_4B2940(0x2bd2, 2);
-        field_84c->M_4B2940(0x2bd1, 1);
-        field_84c->M_4B2940(0x2bd0, 0);
+        field_84c->Clear_4B2AD0();
+        field_84c->AddString_4B2940(0x2bd4, 4);
+        field_84c->AddString_4B2940(0x2bd3, 3);
+        field_84c->AddString_4B2940(0x2bd2, 2);
+        field_84c->AddString_4B2940(0x2bd1, 1);
+        field_84c->AddString_4B2940(0x2bd0, 0);
         int level = g_6645c4->Get_422320();
         if (level < 0 || level > 4) {
             level = 3;
             g_6645c4->Set_422330(level);
         }
         g_6645c4->Set9BE_421C20(level);
-        field_84c->M_4B2810(field_84c->M_4B2A10(level));
+        field_84c->SelectByValue_4B2810(field_84c->M_4B2A10(level));
     }
     if (!M_4A3D40(this, &field_838, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
@@ -201,11 +201,11 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
     Fill_51CD10();
     field_814 = 1;
     Select_51CE60();
-    M_51CE40();
+    ReadSelection_51CE40();
     Tabs_51CF50();
     SetCurrChild_4A1DD0(field_800);
     if (field_800->M_4BD3E0() == -1) {
-        field_838->M_4AF980(1);
+        field_838->SetDisabled_4AF980(1);
         SetCurrChild_4A1DD0(field_83c);
     }
 }

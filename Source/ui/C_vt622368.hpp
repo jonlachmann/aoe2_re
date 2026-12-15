@@ -17,7 +17,7 @@ public:
     virtual void V1();
     virtual void V2();
     virtual void V3(int v);
-    char M_5D0700();
+    char Refresh_5D0700();
 };
 
 // Object list at +0x78/+0x7C/+0x80: items[count], each item's +8 is its type
@@ -107,11 +107,11 @@ public:
     char pad_00[4];
     S622368Item** items;          // +0x04
     int count;                    // +0x08
-    int M_49A260(void* obj);
-    int M_49A310(void* obj, int a);
+    int Add_49A260(void* obj);
+    int Remove_49A310(void* obj, int a);
     void SweepDead_49A6A0();
     void M_49A670();
-    void M_49A610(int stream);
+    void Save_49A610(int stream);
     S622368Unit* Find_49A920(int type, float a, float b, int c, int d, int e);
 };
 // Selection entry at +0x1A8 (4ADEF0): the unit-selection list (max 40).
@@ -124,10 +124,10 @@ struct S622368Slot {
 // The +0x8C world.
 class S622368WorldSub {
 public:
-    int M_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int);
-    void Send00_43D500(int* a0, int a1, int a2, int a3, int a4);
-    void Send05_43D9A0(int p, int id, float v);
-    void Send0B_43DC40(int p, int a, int b);
+    int Queue_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int);
+    void SendOrder_43D500(int* a0, int a1, int a2, int a3, int a4);
+    void SendAddAttribute_43D9A0(int p, int id, float v);
+    void SendResign_43DC40(int p, int a, int b);
     void Send0C_43DC80(int p, int a1, int a2, int a3);
     void Send04_43D950(int a0, short a1, int a2, int a3, int a4);
     void Send19_43E320(char p, int a, int b);
@@ -135,19 +135,19 @@ public:
     void Send1D_43E400(char p, int a);
     void Send1E_43E440(char p, int a, int b);
     void Send18_43E2E0(char p, int a);
-    void Send12_43DEC0(void* a0, int a1, int a2);
-    void Send03_43D830(void* a0, int a1, int a2, int a3, int a4);
-    void Send15_43E0C0(void* a0, int a1, int a2, int a3, int a4);
+    void SendStance_43DEC0(void* a0, int a1, int a2);
+    void SendMove_43D830(void* a0, int a1, int a2, int a3, int a4);
+    void SendPatrol_43E0C0(void* a0, int a1, int a2, int a3, int a4);
     void Send16_43E1A0(void* a0, int a1, int a2, int a3);
-    void Send17_43E240(void* a0, int a1, char a2, int a3);
+    void SendFormation_43E240(void* a0, int a1, char a2, int a3);
     void Send1C_43E3A0(char p, int a1, int a2, int a3, int a4, int a5, int a6);
-    void Send13_43DF60(void* a0, int a1, int a2);
-    void Send14_43E010(void* a0, int a1, int a2);
-    void Send10_43DCF0(void* a0, int a1, int a2, int a3);
-    void Send01_43D620(void* a0, short a1);
+    void SendGuard_43DF60(void* a0, int a1, int a2);
+    void SendFollow_43E010(void* a0, int a1, int a2);
+    void SendWaypoint_43DCF0(void* a0, int a1, int a2, int a3);
+    void SendStop_43D620(void* a0, short a1);
     void Send02_43D6D0(void* a0, int a1, void* a2, int a3, int a4);
 };
-class S45DB50 { public: void M_45DB50(); };
+class S45DB50 { public: void Update_45DB50(); };
 struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
 class S622368Owner { public: char pad_00[0x9c]; int player_id; };
 class S622368Act {
@@ -195,7 +195,7 @@ public:
     virtual void Added_114(void* obj);
     virtual void Removed_118(int id);
 };
-class S622368Map { public: void M_5DD520(void* p); void M_5DD490(int stream); };
+class S622368Map { public: void Scan_5DD520(void* p); void Save_5DD490(int stream); };
 // Fake vtable view for the pointer returned by the +0xC8 slot query.
 class S622368Act2 {
 public:
@@ -210,7 +210,7 @@ public:
     virtual void s000(); virtual void s004(); virtual void s008(); virtual void s00c();
     virtual void V10(int player, int a1, int a2, float a3);  // +0x10
 };
-class S622368View { public: void M_48B5B0(); };
+class S622368View { public: void Poll_48B5B0(); };
 // Fake vtable view for the object returned by the world's Get_5EA420.
 class S5EA420ObjVT {
 public:
@@ -280,7 +280,7 @@ public:
     void* score_84;               // +0x84, subobject pointer
     T5DDB90* visible_88;            // +0x88 owned 0x38 object (4AE910/4AE920)
     S622368World* world_8c;       // +0x8C
-    S45DB50* field_90;            // +0x90 owner object (0x45DB50 M_45DB50)
+    S45DB50* field_90;            // +0x90 owner object (0x45DB50 Update_45DB50)
     char pad_94[0x98 - 0x94];
     GPTR(char) str_98;            // +0x98 name string read by 4AB560
     int player_id;                // +0x9C
@@ -358,9 +358,9 @@ public:
     void FreeVisible_4AE920();
     void ResetSelection_4AD530();
     void ResetStance_4AD420(char v);         // player stance reset (58BA90 cmd 5)
-    void M_4ACBA0();               // 58BA90 cmd 8 sync-error path
-    void M_5A3810(int a, int b);   // 58BA90 cmd 10
-    void M_5A3F60();               // 58BA90 cmd 10
+    void SetTwo_4ACBA0();               // 58BA90 cmd 8 sync-error path
+    void Sub_5A3810(int a, int b);   // 58BA90 cmd 10
+    void Reveal_5A3F60();               // 58BA90 cmd 10
     void Count_4AEA70(int id, int delta);
     void Count_4AEB80(int id, int delta);
 

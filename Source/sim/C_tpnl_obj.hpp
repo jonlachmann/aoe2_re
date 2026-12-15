@@ -9,7 +9,7 @@
 #include "C_cluster_520720.hpp"
 
 class O5AADHit { public: char pad_0[0x2c]; float f2c; };
-class O5AADSub130 { public: O5AADHit* Get_406170(); };
+class O5AADSub130 { public: O5AADHit* CurrentAction_406170(); };
 class O5AADOrd { public: char pad_0[0x169]; char b169; };
 class O5AADType {
 public:
@@ -147,7 +147,7 @@ public:
     virtual void SetByte_52BC90();
     virtual void Get_407B90();
     virtual void Get_407C70();
-    virtual void Get_407C80();
+    virtual void Angle_407C80();
     virtual void Get_48E2D0();
     virtual void Get_474800();
     virtual void Get_4747F0();
@@ -200,11 +200,11 @@ public:
     virtual void Line_48E120();
     virtual void v_1e0();
     virtual void v_1e4();
-    virtual void Get_48E340();
-    virtual void AddRec_48E370();
-    virtual void Set_407C90();
-    virtual void Clear_48E4C0();
-    virtual void Get_407CA0();
+    virtual void Waypoint_48E340();
+    virtual void AddWaypoint_48E370();
+    virtual void ResetWaypoints_407C90();
+    virtual void ClearWaypoints_48E4C0();
+    virtual void WaypointCount_407CA0();
     virtual void CopyPath_48E5C0();
     virtual void PathDist_48E710();
     virtual void PathDist_48E6A0();
@@ -221,8 +221,8 @@ public:
     virtual void Init_230();
     virtual void Make_5274A0();
     virtual void NewSprite_238();
-    virtual void CopyE4_407CB0();
-    virtual void Get_407CE0();
+    virtual void Position_407CB0();
+    virtual void GetPath_407CE0();
     virtual void v_244();
     virtual void v_248();
     virtual void v_24c();
@@ -244,7 +244,7 @@ public:
     virtual void Moving_48F7F0();
     virtual void Stop_48F830();
     virtual void Range_48F860();
-    virtual void Get_407CF0();
+    virtual void MoveTime_407CF0();
     virtual void v_29c();
     virtual void Get_48F970();
     virtual void v_2a4();
@@ -256,7 +256,7 @@ public:
     virtual void UpdateSpeed_491CF0();
     virtual void Project_492040();
     virtual void PathFlag_492180();
-    virtual void CopyF0_407D00();
+    virtual void Forward_407D00();
     virtual void UseCC_4921B0();
     virtual void UseC8_4921D0();
     virtual void v_2d4();
@@ -334,7 +334,7 @@ public:
     char pad_1f0[0x60];
     unsigned char b250; // 0x250 colour
     O5AADOrd* Order_52BDA0();
-    float M_48CBC0(O5AADFound* t, float x, float y);
+    float Diff_48CBC0(O5AADFound* t, float x, float y);
     int M_531740();
     short Hp_52F7A0();
     int Busy_531380(short* a, short* b);

@@ -4,12 +4,12 @@
 // 0x4B9E20 — run the base initializer, install the vtable, and return this.
 class T4B9D20 {
 public:
-    void Other_4B9D20();
+    void Init_4B9D20();
 };
 MATCH_FUNC(0x4B9E20)
 int C_cluster_443970::Ctor_4B9E20()
 {
-    ((T4B9D20*)this)->Other_4B9D20();
+    ((T4B9D20*)this)->Init_4B9D20();
     *(void**)this = (void*)0x6231A4;
     return (int)this;
 }

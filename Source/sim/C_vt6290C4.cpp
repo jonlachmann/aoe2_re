@@ -91,7 +91,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x54AD00)
 void C_vt6290C4::Save_54AD00(int a1)
 {
-    ((Ta4098D0*)this)->Other_4098D0(a1);
+    ((Ta4098D0*)this)->Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 2);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }

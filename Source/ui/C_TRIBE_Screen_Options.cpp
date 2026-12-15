@@ -1222,7 +1222,7 @@ void C_vt621F6C::M_4A0C60()
     need_redraw_38 = 0;
     if (sub->dc_38)
         g_61C06C(sub->dc_38, 0);
-    render_area_20->Hook_460660(0);
+    render_area_20->SetClipRect_460660(0);
     need_restore_f7 = 0;
 }
 
@@ -1299,7 +1299,7 @@ void C_vt621F6C::M_4A0BE0(int dx, int dy, int* rect)
 
 class T4A0C90Surface {
 public:
-    void M_45EF10(int* rect);
+    void Present_45EF10(int* rect);
 };
 extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rect);
 
@@ -1311,7 +1311,7 @@ void C_vt621F6C::Present_4A0C90()
 {
 #ifndef MATCHED_NATIVE
     if (render_area_20 && visible_70 && active_6c) {
-        ((T4A0C90Surface*)render_area_20->field_00)->M_45EF10(clip_rect_24);
+        ((T4A0C90Surface*)render_area_20->field_00)->Present_45EF10(clip_rect_24);
         ValidateRect(render_area_20->hwnd_4, clip_rect_24);
     }
 #endif
@@ -1455,16 +1455,16 @@ void C_vt622060::DrawBackground_4A2F90(int alt)
         switch (bg_mode_31C)
         {
         case 0:
-            bg_shape_480->M_460880(render_area_20, x_0c, y_10, 0, 0);
+            bg_shape_480->Blt_460880(render_area_20, x_0c, y_10, 0, 0);
             break;
         case 1:
-            bg_shape_480->M_460880(render_area_20, (short)(x_0c + (width_14 / 2 - w / 2)),
+            bg_shape_480->Blt_460880(render_area_20, (short)(x_0c + (width_14 / 2 - w / 2)),
                                 (short)(y_10 + (height_18 / 2 - h / 2)), 0, 0);
             break;
         case 2:
             for (y = 0; y <= height_18; y += h)
                 for (x = 0; x <= width_14; x += w)
-                    bg_shape_480->M_460880(render_area_20, x_0c + x, y_10 + y, 0, 0);
+                    bg_shape_480->Blt_460880(render_area_20, x_0c + x, y_10 + y, 0, 0);
             break;
         }
     }
@@ -1864,19 +1864,19 @@ int C_vt622060::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
         c = (T4A3DE0Color*)g_6645c4->Font_41F6A0(style);
     else
         c = (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
-    (*out)->M_4AF3A0(text, c->c0, c->c1, c->c2, -1, -1);
+    (*out)->Setup_4AF3A0(text, c->c0, c->c1, c->c2, -1, -1);
     if (text2)
-        (*out)->M_4AF510(1, text2);
+        (*out)->SetText_4AF510_4AF510(1, text2);
     if (draw_fill_320)
-        (*out)->M_4AF930(4, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+        (*out)->SetBevel_4AF930(4, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     for (int i = 0; i < 9; i++)
     {
-        (*out)->M_4AF800(i, btn_color0_330, btn_color0b_334);
-        (*out)->M_4AF830(i, btn_color1_338, btn_color1b_33C);
+        (*out)->SetTextColors_4AF800(i, btn_color0_330, btn_color0b_334);
+        (*out)->SetHiTextColors_4AF830(i, btn_color1_338, btn_color1b_33C);
     }
-    (*out)->M_4AF800(1, btn_color2_340, btn_color2b_344);
-    (*out)->M_4AF830(1, btn_color1_338, btn_color1b_33C);
+    (*out)->SetTextColors_4AF800(1, btn_color2_340, btn_color2b_344);
+    (*out)->SetHiTextColors_4AF830(1, btn_color1_338, btn_color1b_33C);
     return 1;
 }
 
@@ -2132,12 +2132,12 @@ public:
     int Setup_4BA190(void* a1, int a2, int x, int y, int w, int h, int* fonts,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      int a14, int a15, int a16);
-    void M_4BB9E0(int a1, int a2);
+    void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
-    void M_4BBA80(int a1, int a2);
+    void SetTextColors_4BBA80(int a1, int a2);
     void M_4BBA40(int a1);
     void M_4BBAA0(int a1, int a2);
-    void M_4BBF20(int a1, int a2, int a3);
+    void Scroll_4BBF20(int a1, int a2, int a3);
     char pad_04[0xdc - 4];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x1a8 - 0xe0];
@@ -2150,7 +2150,7 @@ public:
     int Setup_4BA390(void* a1, int a2, int x, int y, int w, int h, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      int a14, int a15, char** a16, int a17);
-    short Hook_4B60B0(int a1, short a2, int a3);
+    short MoveSelection_4B60B0(int a1, short a2, int a3);
     char pad_1a8[0x1cc - 0x1a8];
 };
 
@@ -2178,25 +2178,25 @@ int C_vt622060::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, int
     if ((*out)->M_4AF2E0(render_area_20, a1, sx, sy, sw, sh, 6, fnt, 1, a8))
     {
         (*out)->M_4B0EA0(font);
-        (*out)->M_4AF490(2);
+        (*out)->SetMultiState_4AF490(2);
         T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(0);
-        (*out)->M_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
-        (*out)->M_4AF510(1, (int)g_653680);
-        (*out)->M_5AED50(3);
+        (*out)->Setup_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
+        (*out)->SetText_4AF510_4AF510(1, (int)g_653680);
+        (*out)->SetInt_5AED50(3);
         if (btn_shape_45C)
         {
-            (*out)->M_5AED50(6);
-            (*out)->M_4AF4D0(0, btn_shape_45C, 0);
-            (*out)->M_4AF4D0(1, btn_shape_45C, 2);
+            (*out)->SetInt_5AED50(6);
+            (*out)->SetShape_4AF4D0(0, btn_shape_45C, 0);
+            (*out)->SetShape_4AF4D0(1, btn_shape_45C, 2);
         }
         if (draw_fill_320)
-            (*out)->M_4AF930(4, bevel_colors_328[0], bevel_colors_328[1],
+            (*out)->SetBevel_4AF930(4, bevel_colors_328[0], bevel_colors_328[1],
                              bevel_colors_328[2], bevel_colors_328[3],
                              bevel_colors_328[4], bevel_colors_328[5]);
-        (*out)->M_4AF800(0, btn_color0_330, btn_color0b_334);
-        (*out)->M_4AF830(0, btn_color1_338, btn_color1b_33C);
-        (*out)->M_4AF800(1, btn_color0_330, btn_color0b_334);
-        (*out)->M_4AF830(1, btn_color1_338, btn_color1b_33C);
+        (*out)->SetTextColors_4AF800(0, btn_color0_330, btn_color0b_334);
+        (*out)->SetHiTextColors_4AF830(0, btn_color1_338, btn_color1b_33C);
+        (*out)->SetTextColors_4AF800(1, btn_color0_330, btn_color0b_334);
+        (*out)->SetHiTextColors_4AF830(1, btn_color1_338, btn_color1b_33C);
         return 1;
     }
     error_dc = 1;
@@ -2227,25 +2227,25 @@ int C_vt622060::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, int
         (*out)->M_4B0EA0(font);
         if (btn_shape_45C)
         {
-            (*out)->M_5AED50(6);
-            (*out)->M_4AF4D0(0, btn_shape_45C, 4);
-            (*out)->M_4AF4D0(1, btn_shape_45C, 6);
+            (*out)->SetInt_5AED50(6);
+            (*out)->SetShape_4AF4D0(0, btn_shape_45C, 4);
+            (*out)->SetShape_4AF4D0(1, btn_shape_45C, 6);
         }
         else
         {
-            (*out)->M_5AED50(3);
+            (*out)->SetInt_5AED50(3);
             T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(0);
-            (*out)->M_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
-            (*out)->M_4AF510(1, (int)g_653680);
+            (*out)->Setup_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
+            (*out)->SetText_4AF510_4AF510(1, (int)g_653680);
         }
         if (draw_fill_320)
-            (*out)->M_4AF930(4, bevel_colors_328[0], bevel_colors_328[1],
+            (*out)->SetBevel_4AF930(4, bevel_colors_328[0], bevel_colors_328[1],
                              bevel_colors_328[2], bevel_colors_328[3],
                              bevel_colors_328[4], bevel_colors_328[5]);
-        (*out)->M_4AF800(0, btn_color0_330, btn_color0b_334);
-        (*out)->M_4AF830(0, btn_color1_338, btn_color1b_33C);
-        (*out)->M_4AF800(1, btn_color0_330, btn_color0b_334);
-        (*out)->M_4AF830(1, btn_color1_338, btn_color1b_33C);
+        (*out)->SetTextColors_4AF800(0, btn_color0_330, btn_color0b_334);
+        (*out)->SetHiTextColors_4AF830(0, btn_color1_338, btn_color1b_33C);
+        (*out)->SetTextColors_4AF800(1, btn_color0_330, btn_color0b_334);
+        (*out)->SetHiTextColors_4AF830(1, btn_color1_338, btn_color1b_33C);
         return 1;
     }
     error_dc = 1;
@@ -2296,20 +2296,20 @@ int C_vt622060::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
             if (a9)
             {
                 if (a10)
-                    (*out)->M_4BB9E0(0, 0);
+                    (*out)->SetAlign_4BB9E0(0, 0);
                 else
-                    (*out)->M_4BB9E0(3, 0);
+                    (*out)->SetAlign_4BB9E0(3, 0);
             }
             else if (a10)
-                (*out)->M_4BB9E0(0, 1);
+                (*out)->SetAlign_4BB9E0(0, 1);
             else
-                (*out)->M_4BB9E0(3, 1);
+                (*out)->SetAlign_4BB9E0(3, 1);
             (*out)->M_4BBA20(a11);
             if (a12 < 0)
                 (*out)->SetText_63(a3, 0);
             else
                 (*out)->SetText_66(a3, a12, a13);
-            (*out)->M_4BBA80(text_color_348, text_color2_34C);
+            (*out)->SetTextColors_4BBA80(text_color_348, text_color2_34C);
             (*out)->M_4BBA40(text_style_350);
             (*out)->M_4BBAA0(btn_color1_338, btn_color1b_33C);
             return 1;
@@ -2381,19 +2381,19 @@ int C_vt622060::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
                 (*out)->SetText_61(a3, a4);
             else
                 (*out)->SetText_64(a3, a4, a12, a13);
-            (*out)->M_4BBF20(6, 0, 1);
+            (*out)->Scroll_4BBF20(6, 0, 1);
             if (a10)
             {
                 if (a11)
-                    (*out)->M_4BB9E0(0, 0);
+                    (*out)->SetAlign_4BB9E0(0, 0);
                 else
-                    (*out)->M_4BB9E0(3, 0);
+                    (*out)->SetAlign_4BB9E0(3, 0);
             }
             else if (a11)
-                (*out)->M_4BB9E0(0, 1);
+                (*out)->SetAlign_4BB9E0(0, 1);
             else
-                (*out)->M_4BB9E0(3, 1);
-            (*out)->M_4BBA80(text_color_348, text_color2_34C);
+                (*out)->SetAlign_4BB9E0(3, 1);
+            (*out)->SetTextColors_4BBA80(text_color_348, text_color2_34C);
             (*out)->M_4BBA40(text_style_350);
             (*out)->M_4BBAA0(btn_color1_338, btn_color1b_33C);
             return 1;
@@ -2452,7 +2452,7 @@ int C_vt622060::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
                 (*out)->SetColors_67(3, bevel_colors_328[0], bevel_colors_328[1],
                                      bevel_colors_328[2], bevel_colors_328[3],
                                      bevel_colors_328[4], bevel_colors_328[5]);
-            (*out)->M_4BBA80(btn_color0_330, btn_color0b_334);
+            (*out)->SetTextColors_4BBA80(btn_color0_330, btn_color0b_334);
             (*out)->M_4BBAA0(btn_color1_338, btn_color1b_33C);
             return 1;
         }
@@ -2497,7 +2497,7 @@ int C_vt622060::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
             T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(font);
             if ((*out)->Setup_4BA390(render_area_20, a1, sx, sy, sw, sh, f->c0,
                                      f->c1, f->c2, 0, 0, 0, 1, 0xff, 0, list, 1))
-                (*out)->Hook_4B60B0(1, 0, 1);
+                (*out)->MoveSelection_4B60B0(1, 0, 1);
             else
                 error_dc = 1;
         }
@@ -2514,7 +2514,7 @@ int C_vt622060::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
         (*out)->SetColors_67(3, bevel_colors_328[0], bevel_colors_328[1],
                              bevel_colors_328[2], bevel_colors_328[3],
                              bevel_colors_328[4], bevel_colors_328[5]);
-    (*out)->M_4BBA80(btn_color0_330, btn_color0b_334);
+    (*out)->SetTextColors_4BBA80(btn_color0_330, btn_color0b_334);
     (*out)->M_4BBAA0(btn_color1_338, btn_color1b_33C);
     return 1;
 }
@@ -2748,7 +2748,7 @@ public:
     T4A4CE0Edit();
     int Setup_4B2F60(void* a1, int a2, int x, int y, int w, int h, int font,
                      int a8, int a9, int a10, int a11);
-    void M_4B3760(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void SetDisplay_4B3760(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void M_4B3740(int a1, int a2);
     void M_408050(int a1, int a2);
     void M_409CB0(int a1, int a2, unsigned char a3);
@@ -2783,7 +2783,7 @@ int C_vt622060::CreateEdit_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
                                  a5, a5 != 7))
         {
             if (draw_fill_320)
-                (*out)->M_4B3760(3, bevel_colors_328[0], bevel_colors_328[1],
+                (*out)->SetDisplay_4B3760(3, bevel_colors_328[0], bevel_colors_328[1],
                                  bevel_colors_328[2], bevel_colors_328[3],
                                  bevel_colors_328[4], bevel_colors_328[5]);
             (*out)->M_4B3740(btn_color0_330, btn_color0b_334);
@@ -2812,9 +2812,9 @@ public:
                      char** a21, int a22, int a23, int a24, int a25, int a26,
                      int a27, int a28, int a29);
     void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
-    void M_4B1B80(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_4B1AB0(int a1, int a2);
-    void M_4B2AD0();
+    void SetColorScheme_4B1B80(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void SetTextColors_4B1AB0(int a1, int a2);
+    void Clear_4B2AD0();
     void M_4A1E50(int a1, int a2);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
@@ -2869,18 +2869,18 @@ int C_vt622060::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4,
                 if (btn_shape_45C)
                     (*out)->M_4B1E00(btn_shape_45C, 0xe, -1, 8, 10, 12);
                 if (draw_fill_320)
-                    (*out)->M_4B1B80(3, bevel_colors_328[0], bevel_colors_328[1],
+                    (*out)->SetColorScheme_4B1B80(3, bevel_colors_328[0], bevel_colors_328[1],
                                      bevel_colors_328[2], bevel_colors_328[3],
                                      bevel_colors_328[4], bevel_colors_328[5]);
-                (*out)->M_4B1AB0(btn_color0_330, btn_color0b_334);
+                (*out)->SetTextColors_4B1AB0(btn_color0_330, btn_color0b_334);
                 (*out)->field_f8->M_4BBAA0(btn_color1_338, btn_color1b_33C);
                 T4A4600Txt* l = (*out)->field_100;
-                l->M_4BBA80(btn_color0_330, btn_color0b_334);
+                l->SetTextColors_4BBA80(btn_color0_330, btn_color0b_334);
                 l->M_4BBAA0(btn_color1_338, btn_color1b_33C);
                 (*out)->field_f8->SetColors_67(3, bevel_colors_328[0], bevel_colors_328[1],
                                                bevel_colors_328[2], bevel_colors_328[3],
                                                bevel_colors_328[4], bevel_colors_328[5]);
-                (*out)->M_4B2AD0();
+                (*out)->Clear_4B2AD0();
                 (*out)->M_4A1E50(1, 0);
             }
             else
@@ -2913,7 +2913,7 @@ public:
 // Panel the 0x4A5480 scrollbar is attached to (0x4BA530).
 class T4A5480Owner {
 public:
-    void M_4BA530(T4A5480Scroll* bar, int a2);
+    void SetScrollbar_4BA530(T4A5480Scroll* bar, int a2);
 };
 
 // 0x4A5480 — create a scrollbar (fixed width w, scaled x/y/h) for the
@@ -2934,11 +2934,11 @@ int C_vt622060::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
                               owner, a4, 0))
         return 0;
     if (owner)
-        owner->M_4BA530(*out, 0);
+        owner->SetScrollbar_4BA530(*out, 0);
     if (btn_shape_45C)
-        (*out)->M_4B8C30(btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30(btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
-        (*out)->M_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+        (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
@@ -2962,9 +2962,9 @@ int C_vt622060::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
                               a5, 1, 0))
         return 0;
     if (btn_shape_45C)
-        (*out)->M_4B8C30(btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30(btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
-        (*out)->M_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+        (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
@@ -2988,9 +2988,9 @@ int C_vt622060::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int 
                               a5, 1, 0))
         return 0;
     if (btn_shape_45C)
-        (*out)->M_4B8C30(btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30(btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
-        (*out)->M_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+        (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
@@ -3163,7 +3163,7 @@ void C_vt622060::M_4A6160(int a1, char* a2, int a3, int a4, int a5)
 // the mouse pointer's +0x144 setting in +0x488.
 class T4A61E0Ptr {
 public:
-    int Get_48A860();
+    int GetHotRect_48A860();
     void SetInt_48A850(int v);
 };
 extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
@@ -3173,7 +3173,7 @@ void C_vt622060::BusyOn_4A61E0()
     *((unsigned char*)this + 0x470) = 1;
     g_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
     g_6645c4->M_41FAA0(6);
-    *(int*)((char*)this + 0x488) = ((T4A61E0Ptr*)g_6645c4->mousePtr_1E8)->Get_48A860();
+    *(int*)((char*)this + 0x488) = ((T4A61E0Ptr*)g_6645c4->mousePtr_1E8)->GetHotRect_48A860();
     ((T4A61E0Ptr*)g_6645c4->mousePtr_1E8)->SetInt_48A850(0);
 }
 
@@ -3404,7 +3404,7 @@ public:
     short pad_106;
     int field_108;                // +0x108 font
     int GetFont() { return field_108; }
-    void M_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
+    void MeasureRow_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
 };
 class T503FE0Area {
 public:
@@ -3447,11 +3447,11 @@ public:
                  int h, int a9, int a10, int a11);
     int M_4A4830(void* parent, C_vt621F6C** out, char* text, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    int M_4A5230(void* parent, C_vt621F6C** out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, C_vt621F6C** out, int x, int y, int w, int h, int font);
     int M_4A55F0(C_vt621F6C** out, C_vt621F6C* list, int w);
-    void M_4A6500(C_vt621F6C* p);
+    void SetInt_4A6500(C_vt621F6C* p);
     void M_4A6520(C_vt621F6C* child, int id, int a3);
-    void M_4A1DD0(C_vt621F6C* p);
+    void SetCurrChild_4A1DD0(C_vt621F6C* p);
     void M_4A1FF0(C_vt621F6C** list, short n);
     char pad_04[0x14 - 4];
     int field_14;                 // +0x14
@@ -3544,7 +3544,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
             return;
     }
     M_4A4830(this, &info_7f0, g_662be0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
-    M_4A6500(info_7f0);
+    SetInt_4A6500(info_7f0);
     CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
     CTL503350(info_7f0)->M_4BBA40(2);
     CTL503350(btn_7fc[3])->SetTextId_4AF720(0, 0x2457);
@@ -3562,7 +3562,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     back->hotkeyAlt_2b4 = 0;
     if (!M_4A4570(this, &group_lbl_818, 0x2455, 0x5f, 0x48, 0xcd, 0x17, 0, 0, 0, 0))
         return;
-    if (!M_4A5230(this, &group_list_81c, 0x5f, 0x5f, 0x104, 0x109, 0xa))
+    if (!CreateList_4A5230(this, &group_list_81c, 0x5f, 0x5f, 0x104, 0x109, 0xa))
         return;
     if (!M_4A55F0(&group_bar_820, group_list_81c, 0x14))
         return;
@@ -3572,7 +3572,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     CTL503350(note_830)->SetTextColors_4BBA80(0xff, 0);
     if (!M_4A4570(this, &key_lbl_824, 0x2454, 0x182, 0x48, 0xc8, 0x17, 0, 0, 0, 0))
         return;
-    if (!M_4A5230(this, &key_list_828, 0x182, 0x5f, 0x168, 0x131, 0xa))
+    if (!CreateList_4A5230(this, &key_list_828, 0x182, 0x5f, 0x168, 0x131, 0xa))
         return;
     if (!M_4A55F0(&key_bar_82c, key_list_828, 0x14))
         return;
@@ -3593,7 +3593,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     ring[4] = btn_7fc[4];
     ring[5] = btn_7fc[2];
     M_4A1FF0(ring, 6);
-    M_4A1DD0(group_list_81c);
+    SetCurrChild_4A1DD0(group_list_81c);
 }
 
 // 0x5038A0 — options screen constructor with a mode (+0x7E4; 1 returns to
@@ -3683,7 +3683,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
             return;
     }
     M_4A4830(this, &info_7f0, g_662be0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
-    M_4A6500(info_7f0);
+    SetInt_4A6500(info_7f0);
     CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
     CTL503350(info_7f0)->M_4BBA40(2);
     CTL503350(btn_7fc[3])->SetTextId_4AF720(0, 0x2457);
@@ -3701,7 +3701,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     back->hotkeyAlt_2b4 = 0;
     if (!M_4A4570(this, &group_lbl_818, 0x2455, 0x5f, 0x48, 0xcd, 0x17, 0, 0, 0, 0))
         return;
-    if (!M_4A5230(this, &group_list_81c, 0x5f, 0x5f, 0x104, 0x109, 0xa))
+    if (!CreateList_4A5230(this, &group_list_81c, 0x5f, 0x5f, 0x104, 0x109, 0xa))
         return;
     if (!M_4A55F0(&group_bar_820, group_list_81c, 0x14))
         return;
@@ -3711,7 +3711,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     CTL503350(note_830)->SetTextColors_4BBA80(0xff, 0);
     if (!M_4A4570(this, &key_lbl_824, 0x2454, 0x182, 0x48, 0xc8, 0x17, 0, 0, 0, 0))
         return;
-    if (!M_4A5230(this, &key_list_828, 0x182, 0x5f, 0x168, 0x131, 0xa))
+    if (!CreateList_4A5230(this, &key_list_828, 0x182, 0x5f, 0x168, 0x131, 0xa))
         return;
     if (!M_4A55F0(&key_bar_82c, key_list_828, 0x14))
         return;
@@ -3732,7 +3732,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     ring[4] = btn_7fc[4];
     ring[5] = btn_7fc[2];
     M_4A1FF0(ring, 6);
-    M_4A1DD0(group_list_81c);
+    SetCurrChild_4A1DD0(group_list_81c);
 }
 #endif
 
@@ -3749,7 +3749,7 @@ public:
 };
 class T503E00Game {
 public:
-    void M_4DA260();
+    void RefreshHelp_4DA260();
 };
 class B503E00 {
 public:
@@ -3797,7 +3797,7 @@ C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
     M_5047D0();
     T503E00Game* game = (T503E00Game*)g_66EA48.FindPanel_49F630("Game Screen");
     if (game)
-        game->M_4DA260();
+        game->RefreshHelp_4DA260();
     Destroy_4A2120(&field_7ec);
     Destroy_4A2120(&field_7f4);
     for (int i = 0; i < 5; i++)
@@ -3874,7 +3874,7 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
         if (dc)
         {
             int old = SelectObject(dc, keyList_828->GetFont());
-            keyList_828->M_4BCBC0(dc, keyList_828->field_104 - keyList_828->field_100,
+            keyList_828->MeasureRow_4BCBC0(dc, keyList_828->field_104 - keyList_828->field_100,
                                 keyList_828->field_104, rect, 0, 1);
             SelectObject(dc, old);
             render_area_20->ReleaseDC_45FEA0(0x6553b0);
@@ -4066,7 +4066,7 @@ void C_TRIBE_Screen_Options::FillGroups_504720()
 MATCH_FUNC(0x5047A0)
 void C_TRIBE_Screen_Options::Reload_5047A0()
 {
-    hotkeys_83c->Hook_472B20(0, 0);
+    hotkeys_83c->LoadPlayer_472B20(0, 0);
     FillGroups_504720();
     FillKeys_504560(group_838);
 }
@@ -4074,12 +4074,12 @@ void C_TRIBE_Screen_Options::Reload_5047A0()
 // 0x5047D0 — two-argument thiscall on the pointer field at +0x83c.
 class T472CC0 {
 public:
-    void Other_472CC0(int a1, int a2);
+    void Save_472CC0(int a1, int a2);
 };
 MATCH_FUNC(0x5047D0)
 void C_TRIBE_Screen_Options::M_5047D0()
 {
-    (*(T472CC0 **)&this->hotkeys_83c)->Other_472CC0(0, 0);
+    (*(T472CC0 **)&this->hotkeys_83c)->Save_472CC0(0, 0);
 }
 
 // 0x5047E0 — slot +0x7C (double click): the panel-base handler.

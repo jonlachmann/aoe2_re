@@ -36,7 +36,7 @@ class T61C800Target { public: char pad_00[0x34]; int f34; };
 class T61C800Move {               // 0x44-byte move action, ctor 0x4073F0
 public:
     T61C800Move(T61C800Unit* u, float x, float y, float z, int a5, int a6);
-    void M_409E10(int v);
+    void SetByte_409E10(int v);
     char pad_00[0x44];
 };
 class T61C800List {               // C_vt61CAB4 view (action list at +0x34)
@@ -44,7 +44,7 @@ public:
     virtual void L_000(); virtual void L_004(); virtual void L_008(); virtual void L_00C();
     virtual unsigned char State_10();
     void Clear_4058C0();
-    void M_405F00(T61C800Move* a);
+    void Prepend_405F00(T61C800Move* a);
 };
 
 class C_vt61C800 {

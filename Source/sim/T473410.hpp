@@ -4,5 +4,5 @@
 // 0x55A5F0 — three-argument global-object forwarder.
 class T473410 {
 public:
-    void Other_473410(int a1, int a2, int a3);
+    void Init_473410(int a1, int a2, int a3);
 };

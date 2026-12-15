@@ -79,7 +79,7 @@ void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
 MATCH_FUNC(0x4B9D20)
 C_vt6230B0* C_vt6230B0::Init_4B9D20()
 {
-    this->Hook_4B8730();
+    this->Init_4B8730();
     field_1c8 = 1;
     field_1cc = 0;
     *(void**)this = (void*)0x6230b0;
@@ -127,7 +127,7 @@ void C_vt6230B0::SetPos_4B9E00(int a1, int a2, int a3, int a4)
 }
 
 // 0x4B9E70 — setup of the 0x1D0-byte 0x6231A4 scroll panel (ctor 0x4B9E20,
-// created by C_vt622060::M_4A57B0): record the +0x1C8/+0x1CC pair from the
+// created by C_vt622060::CreateScrollbar_4A57B0): record the +0x1C8/+0x1CC pair from the
 // last two arguments, run the shared 0x4B88B0 initialiser with mode 1 and
 // zeros in the unused slots; on success store the +0x100/+0x104 pair from
 // a11/a12 and return 1. Named after the caller's view so its call binds here.

@@ -62,7 +62,7 @@ public:
 // area to refresh, 0x526710 makes the sprite object.
 class G41A760 {
 public:
-    int M_5267D0();
+    int Small_5267D0();
     T41AAC0* Make_526710(int owner, int a2);
 };
 

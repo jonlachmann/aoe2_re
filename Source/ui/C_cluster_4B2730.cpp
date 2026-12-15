@@ -8,10 +8,10 @@
 // 0x4B2730 — thiscall forwarder to the class body at 0x4B2810.
 class T4B2810 {
 public:
-    int Other_4B2810(int a1);
+    int SelectByValue_4B2810(int a1);
 };
 MATCH_FUNC(0x4B2730)
 int C_cluster_4B2730::M_4B2730(int a1)
 {
-    return ((T4B2810*)this)->Other_4B2810(a1);
+    return ((T4B2810*)this)->SelectByValue_4B2810(a1);
 }

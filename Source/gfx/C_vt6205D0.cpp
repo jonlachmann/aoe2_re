@@ -74,8 +74,8 @@ class T6205D0Sprite {
 public:
     int Take_41A6F0();
     void Set_41A740(int v);
-    void M_41A690();
-    void M_41A760(int g, int a, int b, int c, short d);
+    void Clear_41A690();
+    void Add_41A760(int g, int a, int b, int c, short d);
 };
 struct T6205D0Target {
     char pad_00[4];
@@ -148,9 +148,9 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         if (self->target_a8->sprite_18 != 0 && master == 0)
             self->sprite_18->Set_41A740(self->target_a8->sprite_18->Take_41A6F0());
         else {
-            self->sprite_18->M_41A690();
+            self->sprite_18->Clear_41A690();
             if (self->sprite_10 != 0)
-                self->sprite_18->M_41A760(self->sprite_10, 0, 0, 0, 0);
+                self->sprite_18->Add_41A760(self->sprite_10, 0, 0, 0, 0);
         }
         g_7407cc = saved;
         self->color_35 = self->target_a8->color_35;
@@ -449,9 +449,9 @@ void C_vt6205D0::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0
         if (target_a8->sprite_18 != 0 && master == 0)
             sprite_18->Set_41A740(target_a8->sprite_18->Take_41A6F0());
         else {
-            sprite_18->M_41A690();
+            sprite_18->Clear_41A690();
             if (sprite_10 != 0)
-                sprite_18->M_41A760(sprite_10, 0, 0, 0, 0);
+                sprite_18->Add_41A760(sprite_10, 0, 0, 0, 0);
         }
         g_7407cc = saved;
         color_35 = target_a8->color_35;
@@ -541,7 +541,7 @@ int C_vt6205D0::Load_45D520(int a1, int a2)
 MATCH_FUNC(0x45D580)
 void C_vt6205D0::Relink_45D580()
 {
-    M_529AF0();
+    Relink_529AF0();
     int id = (int)target_a8;
     if (id >= 0) {
         T6205D0Target* t = Find_529B40(id);

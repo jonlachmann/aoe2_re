@@ -306,7 +306,7 @@ public:
     unsigned field_ec0;           // +0xEC0 +0x90C redraw interval
     unsigned field_ec4;           // +0xEC4 last +0x90C redraw
 
-    void M_4A6040(int str, const char* name, int w, int h); // panel_ez popup
+    void YesNoCancelId_4A6040(int str, const char* name, int w, int h); // panel_ez popup
     int FillFiles_5135E0(C_vt622744* list, const char* dir,
                          const char* ext, char none1,
                          char none2, char keepExt);
@@ -316,7 +316,6 @@ public:
     void PlayersTab_5099A0(short player, char save, char load); // 0x5099A0 switch the players tab
     void Open_513DB0();
     void Quit_513E50();
-    void M_514140(int a1);        // 0x514140 (scenario menu button 3)
     char* TestScenario_5142F0();             // 0x5142F0 scenario to test (0 = none)
     void SetVisible_514450(int on);
     int SetCiv_5145C0(int player, int civ);
@@ -351,7 +350,7 @@ public:
     int Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override
     // Tab/button handlers called by Notify_50A8A0 (bodies not reconstructed).
     void M_408650(int type);      // 0x408650 (empty, folded)
-    void M_4A61E0();
+    void BusyOn_4A61E0();
     void M_506210();
     void M_507F10(int tab);
     void M_509000();

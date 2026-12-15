@@ -28,7 +28,7 @@ extern int __cdecl sub_4BE860(int a1);
 #include "gfx/T464FD0.hpp"
 class T472C10 {
 public:
-    char Other_472C10(int a1);
+    char Load_472C10(int a1);
 };
 
 MATCH_FUNC(0x472B20)
@@ -64,7 +64,7 @@ char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
     v9 = sub_4BE760((int)FileName, 0x8000);
     if (v9 > -1)
     {
-        ((T472C10*)this)->Other_472C10(v9);
+        ((T472C10*)this)->Load_472C10(v9);
         sub_4BE860(v9);
         return 1;
     }

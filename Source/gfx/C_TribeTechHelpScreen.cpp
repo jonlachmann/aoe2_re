@@ -224,7 +224,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
                 goto fail_3;
             }
         }
-        t->M_5940C0(s->player_814);
+        t->Apply_5940C0(s->player_814);
         s->civ_818 = s->player_814->civ_155;
     } else {
         if (civ < 0) {
@@ -595,10 +595,10 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     }
     if (s->shp_1c68 && s->shp_1c68->valid_14 == 1) {
         s->btn_1c70->SetShape_4AF4D0(0, s->shp_1c68, 1);
-        s->btn_1c70->M_5AED50(9);
+        s->btn_1c70->SetInt_5AED50(9);
         s->btn_1c70->SetText_4AF510(0, g_662be0);
         s->btn_1c74->SetShape_4AF4D0(0, s->shp_1c68, 0);
-        s->btn_1c74->M_5AED50(9);
+        s->btn_1c74->SetInt_5AED50(9);
         s->btn_1c74->SetText_4AF510(0, g_662be0);
     }
     shp = new T51E7F0Entry("technode.slp", 0xc4a3);
@@ -1103,7 +1103,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
                         }
                         civ_818 = player_814->civ_155;
                         tech_80c = (C_cluster_5942E0*)f810;
-                        ((C_cluster_5942E0*)f810)->M_5940C0(player_814);
+                        ((C_cluster_5942E0*)f810)->Apply_5940C0(player_814);
                         f810 = 0;
                     }
                 } else {
@@ -1522,7 +1522,7 @@ int C_TribeTechHelpScreen::Reset_4521E0()
 // the first chain-1 call left prev at 80. Batch 48 (priolog): prev = 8 in the
 // first block, -4/-5 for each of the ~30 chain-1 blocks it is live through,
 // +20 -8 per chain-2 step; it needs <= 67 to lose to the rec webs (68, lower
-// tie). A separate `first` local (first = M_456470(..); st.first = first;
+// tie). A separate `first` local (first = BuildBoxes_456470(..); st.first = first;
 // cur = first; block 2 passes first) reproduces block 2's `mov ecx,edi; push
 // ecx` and the next block's `mov ecx,[rec]` rotation, but `first` takes a
 // stack slot (frame 0xc vs 8); passing st.first reloads it from memory.
@@ -1745,7 +1745,7 @@ int C_TribeTechHelpScreen::M_452CE0()
                                 for (t = 0; t < r420->nReq_20; t++) {
                                     if (r420->reqKind_4c[t] == 2) {
                                         r2 = tech_80c->Find_595420(r420->reqId_24[t]);
-                                        if (r2 && tech_80c->M_595540(r2) == tech_80c->M_595540(r420))
+                                        if (r2 && tech_80c->Count_595540(r2) == tech_80c->Count_595540(r420))
                                             goto next_t1;
                                     }
                                 }
@@ -1762,7 +1762,7 @@ int C_TribeTechHelpScreen::M_452CE0()
                                 for (t = 0; t < r470->nReq_28; t++) {
                                     if (r470->reqKind_54[t] == 3) {
                                         r3 = tech_80c->Find_595470(r470->reqId_2c[t]);
-                                        if (r3 && tech_80c->M_595560(r3) == tech_80c->M_595560(r470))
+                                        if (r3 && tech_80c->Count_595560(r3) == tech_80c->Count_595560(r470))
                                             goto next_u1;
                                     }
                                 }
@@ -1790,7 +1790,7 @@ int C_TribeTechHelpScreen::M_452CE0()
                         for (t = 0; t < r420->nReq_20; t++) {
                             if (r420->reqKind_4c[t] == 2) {
                                 r2 = tech_80c->Find_595420(r420->reqId_24[t]);
-                                if (r2 && tech_80c->M_595540(r2) == tech_80c->M_595540(r420))
+                                if (r2 && tech_80c->Count_595540(r2) == tech_80c->Count_595540(r420))
                                     goto next_t2;
                             }
                         }
@@ -1807,7 +1807,7 @@ int C_TribeTechHelpScreen::M_452CE0()
                         for (t = 0; t < r470->nReq_28; t++) {
                             if (r470->reqKind_54[t] == 3) {
                                 r3 = tech_80c->Find_595470(r470->reqId_2c[t]);
-                                if (r3 && tech_80c->M_595560(r3) == tech_80c->M_595560(r470))
+                                if (r3 && tech_80c->Count_595560(r3) == tech_80c->Count_595560(r470))
                                     goto next_u2;
                             }
                         }
@@ -2989,7 +2989,7 @@ tail:
         S595420* ch = tech_80c->Find_595420(id);
         if (ch == 0)
             continue;
-        S5953D0Rec* r = tech_80c->Find_5953D0(tech_80c->M_595540(ch));
+        S5953D0Rec* r = tech_80c->Find_5953D0(tech_80c->Count_595540(ch));
         if (r == 0)
             continue;
         if (r->field_0 != *a8)
@@ -3100,7 +3100,7 @@ tail:
         S595470Rec* ch = tech_80c->Find_595470(id);
         if (ch == 0)
             continue;
-        S5953D0Rec* r = tech_80c->Find_5953D0(tech_80c->M_595560(ch));
+        S5953D0Rec* r = tech_80c->Find_5953D0(tech_80c->Count_595560(ch));
         if (r == 0)
             continue;
         if ((a10->field_0 == 0x68 || a10->field_0 == 0x65 || a10->field_0 == 0x66 || a10->field_0 == 0x67) &&
@@ -3160,7 +3160,7 @@ int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int
     for (int i = 0; i < rec->count_20; i++) {
         ch = tech_80c->Find_595470(rec->list_24[i]);
         if (ch) {
-            S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->M_595560(ch));
+            S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->Count_595560(ch));
             if (q && q->field_0 == *parent)
                 goto found;
         }
@@ -3203,7 +3203,7 @@ int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int
     for (int i = 0; i < rec->count_18; i++) {
         ch = tech_80c->Find_595420(rec->list_1c[i]);
         if (ch) {
-            S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->M_595540(ch));
+            S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->Count_595540(ch));
             if (q && q->field_0 == *parent)
                 goto found;
         }
@@ -3365,7 +3365,7 @@ void C_TribeTechHelpScreen::Draw_457760()
     render_area_20->Blt_460880((TField20Obj*)area_830, 0, 0, &r.left, 0);
     r = *(TPanelRect*)btn_1c74->clip_rect_24;
     render_area_20->Blt_460880((TField20Obj*)area_834, 0, 0, &r.left, 0);
-    civs_1cd4->M_4B1710();
+    civs_1cd4->Redraw_4B1710();
     btn_1c6c->DrawSelf_4AFAA0();
     btn_1c70->DrawSelf_4AFAA0();
     btn_1c74->DrawSelf_4AFAA0();

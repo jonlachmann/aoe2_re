@@ -4,24 +4,24 @@
 extern char g_vt_62C5A4;
 class Tc5D0370 {
 public:
-    void Other_5D0370(int a1);
+    void Init_5D0370(int a1);
 };
 // 0x5C3090 — 4-arg ctor: base 0x5CFFB0 then vtable 0x62C5A4.
 class Tc5CFFB0 {
 public:
-    void Other_5CFFB0(int a1, int a2, int a3, int a4);
+    void Load_5CFFB0(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x5C3090)
 C_cluster_5C30C0* C_cluster_5C30C0::Init_5C3090(int a1, int a2, int a3, int a4)
 {
-    ((Tc5CFFB0*)this)->Other_5CFFB0(a1, a2, a3, a4);
+    ((Tc5CFFB0*)this)->Load_5CFFB0(a1, a2, a3, a4);
     *(void**)this = &g_vt_62C5A4;
     return this;
 }
 MATCH_FUNC(0x5C30C0)
 C_cluster_5C30C0* C_cluster_5C30C0::Init_5C30C0(int a1)
 {
-    ((Tc5D0370*)this)->Other_5D0370(a1);
+    ((Tc5D0370*)this)->Init_5D0370(a1);
     *(void**)this = &g_vt_62C5A4;
     return this;
 }
@@ -1056,7 +1056,7 @@ ScoreNode5C30C0* C_cluster_5C30C0::Node_5D17B0(int index)
 
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 
-// 0x5D17D0 — state +0x10 == 2 (ui callers bind to it as S4ACC84::M_5D17D0;
+// 0x5D17D0 — state +0x10 == 2 (ui callers bind to it as S4ACC84::Check_5D17D0;
 // the PE alias TU forwards that name here; formerly the S5D17D0 view).
 MATCH_FUNC(0x5D17D0)
 bool C_cluster_5C30C0::Check_5D17D0()

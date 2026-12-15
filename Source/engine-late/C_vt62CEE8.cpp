@@ -43,7 +43,7 @@ public:
     virtual unsigned char Cmd_BC(int a, float x, float y);        // +0xBC
     V4(12) virtual void v52(); virtual void v53(); virtual void v54();
     virtual void Goto_DC(float x, float y, float z);              // +0xDC
-    void M_4AD800();
+    void SelectClear_4AD800();
 };
 #undef V4
 static inline V62CEE8_Cfg* Cfg62CEE8() { return (V62CEE8_Cfg*)g_6645c4->field_24; }
@@ -190,7 +190,7 @@ int C_vt62CEE8::Slot45_5DEB80(int x, int y, int c, int d)
                     g_6645c4->slot_004(0, 0);
                     return 0;
                 }
-                player_fc->M_4AD800();
+                player_fc->SelectClear_4AD800();
             }
         }
     }

@@ -7,6 +7,6 @@
 
 class C_vt62B4E8 {
 public:
-    void Base_49A3A0(unsigned char type, int a2, int a3);
+    void LoadItem_49A3A0(unsigned char type, int a2, int a3);
     void Make_59BB90(unsigned char type, int a2, int a3);
 };

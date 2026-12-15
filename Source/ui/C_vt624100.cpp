@@ -44,7 +44,7 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A3D40(void* parent, P4D3C60** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    void M_4A1DD0(P4D3C60* p);
+    void SetCurrChild_4A1DD0(P4D3C60* p);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
@@ -96,7 +96,7 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     field_7e8->slot_67(3, field_328[0], field_328[1], field_328[2], field_328[3],
                        field_328[4], field_328[5]);
     M_4A3D40(this, &field_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);
-    M_4A1DD0(field_7f0);
+    SetCurrChild_4A1DD0(field_7f0);
 }
 #endif
 
@@ -171,6 +171,6 @@ int C_vt624100::Notify_4D3F30(void* who, int code, int a3, int a4)
         g_66EA48.DestroyPanel_49F960("Aftermath Screen");
         return 1;
     }
-    return M_4A6360(who, code, a3, a4);
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 

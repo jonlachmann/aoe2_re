@@ -6,7 +6,7 @@
 
 class S5ECB623B20 {
 public:
-    int M_5EC4B0(int* a1, int a2);
+    int Add_5EC4B0(int* a1, int a2);
     int M_5EC6E0(int a1);
     char M_5EC090(int x, int y);
 };
@@ -51,7 +51,7 @@ char C_vt623B20::Build_4CAE60()
     float arr[99];
     for (int i = 0; i < 99; i++)
         arr[i] = (float)i;
-    int r = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->M_5EC4B0((int*)arr, 99);
+    int r = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->Add_5EC4B0((int*)arr, 99);
     field_1774 = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->M_5EC6E0(r);
     for (int k = 0; k < terrain_count_113c; k++)
         PlaceTerrain_4CB4A0(((S4CB4A0Rec*)((char*)this + 0x38))[k]);
@@ -59,7 +59,7 @@ char C_vt623B20::Build_4CAE60()
         for (int y = 0; y < height; y++)
             if (tiles[y][x].terrain == 0x10)
                 tiles[y][x].terrain = 0;
-    ((S47E630*)map)->M_47E630(0, 0, width, height, 1);
+    ((S47E630*)map)->GrowTerrain_47E630(0, 0, width, height, 1);
     MarkBeach_4CAF60();
     return 1;
 }

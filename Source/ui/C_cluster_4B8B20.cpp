@@ -4,7 +4,7 @@ MATCH_FUNC(0x4B8C10)
 void C_cluster_4B8B20::SetRange_4B8C10(int a1, int a2)
 {
     range_fc = a1;
-    this->Hook_4B8B20(a2);
+    this->SetPos_4B8B20(a2);
 }
 
 // 0x4B8B20 — one-argument position setter. Store the input at +0x108, then:

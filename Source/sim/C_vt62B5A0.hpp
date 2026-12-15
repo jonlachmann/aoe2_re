@@ -124,7 +124,7 @@ public:
     int M_530460(TB5Obj* o, int a, int b);
     void Set_52C120();            // 0x52C120
     void M_52C240(int* a, int* b);
-    void M_538150(int a);
+    void Alert_538150(int a);
     void Resume_538200();
     void* Act_52BDA0();
     int Scan_531D80(int* buf, int* count, int max, int* other);
@@ -134,7 +134,7 @@ public:
 };
 struct TB5Kids { TB5Obj** items_00; int count_04; };
 class TB5Obj130Res { public: void SetInt_548110(int v); };
-class TB5Obj130 { public: TB5Obj130Res* Get_406180(int a1); };
+class TB5Obj130 { public: TB5Obj130Res* FindByType_406180(int a1); };
 struct TB5Node { TB5Obj* obj_00; TB5Node* next_04; };
 class TB5Set {                    // object list (add 0x499D90 / remove 0x499DD0)
 public:
@@ -285,7 +285,7 @@ public:
 // AI resource-site tracker created at 0x59BE33 and stored at player +0x1674.
 #include "sim/S538660.hpp"
 
-class TB5List104 { public: void M_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
+class TB5List104 { public: void BindUnit_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
 class TB5Obj1658 {
 public:
     char pad_000[0x104];
@@ -517,7 +517,7 @@ public:
 
     void Update_59D370();
     void Base_408650(int fd);     // folded empty base save
-    void Base_4AB660(int a1, int a2, int a3);
+    void LoadGated_4AB660(int a1, int a2, int a3);
     void Save_59D800(int fd);
     void Save_59CE70(int fd);
     void M_59DAC0(int a1, int a2, int a3);
@@ -539,7 +539,7 @@ public:
     void Apply_5A56C0(int k, TB5Obj* o);
     char Sell_5A4B70(unsigned char res);
     char Buy_5A4C50(unsigned char res);
-    int Base_4AC3E0(short attr, float* out);
+    int GetRecord_4AC3E0(short attr, float* out);
     void Unload_5A3E70(TB5Obj* o);
     void M_5A3EE0();
     void M_5A5840(int a, TB5Obj* o);
@@ -549,7 +549,7 @@ public:
     char Build_59EC80(TB5Obj* o, int a2, int a3);
     char Cmd_59ED30(short id, float x, float y, int a4);
     char Cmd_59EE50(short id, int a2, int a3, int a4, int a5);
-    char Base_4AE130(TB5Obj* o, int a2, int a3);
+    char CmdOrder_4AE130(TB5Obj* o, int a2, int a3);
     char Cmd_59EF10(int a);
     char Cmd_59EF50(TB5Obj* o);
     char Cmd_59EF90(int a);
@@ -571,7 +571,7 @@ public:
     void AddCost_5A01F0(short id, int a2, class T5A01F0Out* out, int a4);
     void InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5);
     void Base_4ACA10(int x, int y);
-    void Base_4ACA30(float x, float y, int force);
+    void SetPos_4ACA30(float x, float y, int force);
     void Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6);
     void SetA_5A4800(short index, unsigned char v);   // b_16cf[index] = v
     void SetB_5A4820(short index, unsigned char v);   // b_16d8[index] = v
@@ -582,14 +582,14 @@ public:
                  unsigned char d, char e, short f, char* text);
     void Base_4AC440();
     int Get_48F970();             // +0x04 (generic folded getter)
-    int Base_4AE810(void* obj, int a2, int a3);   // base-class method (0x4AE810)
+    int Added_4AE810(void* obj, int a2, int a3);   // base-class method (0x4AE810)
     TB5Obj* Base_4AD4F0(int a1, int a2, int a3, int a4, int a5);
-    void Base_4AE880(TB5Obj* o, int a2, int a3, int a4);
-    void Base_4AC250(short attr, float v);
-    void Base_4AC310(short attr, float v, char flag);
-    void Base_4ACFC0(int a1, int a2, int a3, int a4);
-    void Base_4AD150(int a1, int a2, int a3, int a4);
-    void Base_4ACE30(int a1, int a2, int a3, int a4);
+    void Removed_4AE880(TB5Obj* o, int a2, int a3, int a4);
+    void SetAttr_4AC250(short attr, float v);
+    void AddAttr_4AC310(short attr, float v, char flag);
+    void Notify_4ACFC0(int a1, int a2, int a3, int a4);
+    void Notify_4AD150(int a1, int a2, int a3, int a4);
+    void Notify_4ACE30(int a1, int a2, int a3, int a4);
     void Base_4AD2E0(int a1, int a2);
 
     void GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
@@ -641,17 +641,17 @@ public:
     int Check_5A02C0(int index);
     char* Status_5A0640(int line); // AI debug status line 1..6
     int M_5A5B90();
-    void Base_4AACE0(char st);
+    void SetState_4AACE0(char st);
     int Resign_5A5890();
     void List_59E740(struct T59E740Item** out, short* count, short kind);   // 0x59E740 tech list
     void List_59E910(struct T59E740Item** out, short* count, short kind);   // 0x59E910 unit list
     void Dump_5A1FC0(void* f, int detail);   // 0x5A1FC0 debug dump
     void Flags_5A2640();          // 0x5A2640 selection class flags
     void SetState_59E1F0(char st);
-    void Base_4AB2C0(int fd, int a2, float ver);
+    void Load_4AB2C0(int fd, int a2, float ver);
     void Load_59D890(int fd, int a2, float ver);
     void LoadObjs_59DB40(int fd);
     void LoadMaster_59DF30(int fd, short i, char kind, int a, int b);
-    void Base_4ABBD0(int fd, short i, char kind, int a, int b);
+    void LoadRec_4ABBD0(int fd, short i, char kind, int a, int b);
     TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
 };

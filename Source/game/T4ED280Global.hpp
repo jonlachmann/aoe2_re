@@ -6,5 +6,5 @@ class T4ED280Global {
 public:
     int GetDisplay_422A70();
     int Get_422E10();
-    int Get_42FBC0();
+    int GetHostPlayer_42FBC0();
 };

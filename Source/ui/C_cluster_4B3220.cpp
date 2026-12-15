@@ -8,11 +8,11 @@
 // 0x4B32E0 — run the setup helper and return the dword at +0x100.
 class T4B3220 {
 public:
-    void Other_4B3220();
+    void ReadWindowText_4B3220();
 };
 MATCH_FUNC(0x4B32E0)
 int C_cluster_4B3220::M_4B32E0()
 {
-    ((T4B3220*)this)->Other_4B3220();
+    ((T4B3220*)this)->ReadWindowText_4B3220();
     return field_100;
 }

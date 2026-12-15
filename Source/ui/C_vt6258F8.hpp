@@ -159,7 +159,7 @@ class S434530 {
 public:
     int GetSettings_434530(T4FF020Settings* out);
 };
-// Game message passed to C_global_66451C::M_4332E0 (0x4FAB10, 0x4FB500).
+// Game message passed to C_global_66451C::SendGameMessage_4332E0 (0x4FAB10, 0x4FB500).
 struct T6258Msg {
     unsigned char field_0;
     unsigned char cmd_1;          // +0x01 command (0x35 = set colour)

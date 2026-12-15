@@ -274,10 +274,10 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
                     s->buttons_8f0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 2);
                     s->buttons_8b0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 3);
                     s->buttons_910[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 1);
-                    s->buttons_8d0[i - 1]->M_5AED50(10);
-                    s->buttons_8f0[i - 1]->M_5AED50(10);
-                    s->buttons_8b0[i - 1]->M_5AED50(10);
-                    s->buttons_910[i - 1]->M_5AED50(10);
+                    s->buttons_8d0[i - 1]->SetInt_5AED50(10);
+                    s->buttons_8f0[i - 1]->SetInt_5AED50(10);
+                    s->buttons_8b0[i - 1]->SetInt_5AED50(10);
+                    s->buttons_910[i - 1]->SetInt_5AED50(10);
                     s->buttons_8d0[i - 1]->SetHelp_4A21B0(0x7691, -1);
                     s->buttons_8f0[i - 1]->SetHelp_4A21B0(0x7692, -1);
                     s->buttons_8b0[i - 1]->SetHelp_4A21B0(0x7693, -1);
@@ -789,7 +789,7 @@ int C_vt61F084::EnableButtons_44B2A0()
 MATCH_FUNC(0x44B330)
 void C_vt61F084::Draw_44B330()
 {
-    M_4A2F40();
+    Draw_4A2F40();
     if (!shape_9a8)
         return;
     C_vt62D238* w = g_6645c4->world_41C;
@@ -797,7 +797,7 @@ void C_vt61F084::Draw_44B330()
     for (int i = 0; i < w->player_count_48 - 1; i++) {
         if (((T44B330Player*)w->players_4c[i + 1])->civ_158) {
             sub_619860(((T44B330Player*)w->players_4c[i + 1])->civ_158->field_0c);
-            shape_9a8->M_51EFF0(render_area_20, x_0c + 0x2a, y_10 + i * 0x1e + 0x88, 0, 0);
+            shape_9a8->Draw_51EFF0(render_area_20, x_0c + 0x2a, y_10 + i * 0x1e + 0x88, 0, 0);
         }
     }
     slot_11();

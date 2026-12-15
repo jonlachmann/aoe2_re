@@ -143,7 +143,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x543420)
 void C_vt6288B8::Save_543420(int file)
 {
-    ((Ta4098D0*)this)->Other_4098D0(file);
+    ((Ta4098D0*)this)->Save_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
     sub_4BEBD0(file, &f44, 4);
     sub_4BEBD0(file, &w4c, 2);
@@ -484,8 +484,8 @@ public:
     virtual int Pick_40(int a1, int a2, int a3, int a4);      // +0x40
     T543ED0_P16(b) T543ED0_P4(d0) T543ED0_P4(d1) T543ED0_P4(d2) virtual void dx0(); virtual void dx1();
     virtual int Slot_BC(int v);                               // +0xBC
-    int M_412C10();
-    int M_412C20();
+    int TargetType_412C10();
+    int PrevTargetType_412C20();
 };
 class T543ED0Unit {
 public:
@@ -852,10 +852,10 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             }
             int r = -1;
             if (unit_08->Group_52BDA0()) {
-                if (unit_08->Group_52BDA0()->M_412C10() != -1)
-                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->M_412C10());
-                else if (unit_08->Group_52BDA0()->M_412C20() != -1)
-                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->M_412C20());
+                if (unit_08->Group_52BDA0()->TargetType_412C10() != -1)
+                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->TargetType_412C10());
+                else if (unit_08->Group_52BDA0()->PrevTargetType_412C20() != -1)
+                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->PrevTargetType_412C20());
                 else
                     r = unit_08->Group_52BDA0()->Slot_BC(f40);
                 if (r != -1) {

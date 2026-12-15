@@ -120,7 +120,7 @@ public:
     int M_595500(S5953D0Rec* rec);  // used by TechHelp 0x456540/0x456650
     int M_595580(S5953D0Rec* rec);  // used by TechHelp 0x456540
     int M_5954C0(S595420* rec);     // used by TechHelp 0x456B60
-    int M_595540(S595420* rec);     // used by TechHelp 0x456B60
+    int Count_595540(S595420* rec);     // used by TechHelp 0x456B60
     S595420* Find_595420(int a1);
     S595470Rec* Find_595470(int a1);
     int Set_593BD0(int k, int id, int value);
@@ -129,7 +129,7 @@ public:
     void Free_592960();
     void Clear_5945E0();
     void SetAll_5946C0(int v, int keep);
-    void M_5940C0(void* player);   // 0x5940C0 apply a player's researched techs
+    void Apply_5940C0(void* player);   // 0x5940C0 apply a player's researched techs
     int Count_595A20();
     int Links_594790(S595380Rec* row);
     int Link_594820(S595470Rec* r, S595380Rec* row);
@@ -147,7 +147,7 @@ public:
     int Link_594F20(S5953D0Rec* t, S595380Rec* row);
     int Mark_594FC0(S5953D0Rec* t, int key, int depth);
     int Place_595060(S5953D0Rec* t);
-    int M_595560(S595470Rec* rec);
+    int Count_595560(S595470Rec* rec);
     int M_5955C0(S595470Rec* r);    // first child id (body: sim/free_sim.cpp sub_5955C0)
     int M_5955E0(S595420* r);       // first child id (body: sim/free_sim.cpp sub_5955E0)
     int Deps_595600(T595600Out* out, S595420* t);

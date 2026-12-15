@@ -26278,6 +26278,7 @@
   "module": "gfx",
   "state": "promoted",
   "files": [
+   "Source/gfx/S440A20.hpp",
    "Source/gfx/free_gfx.cpp"
   ],
   "ncalls_out": 0,
@@ -47569,10 +47570,10 @@
   "names": [],
   "size": 16,
   "is_thunk": false,
-  "module": "unclassified",
+  "module": "app",
   "state": "matched",
   "files": [
-   "Source/ui/free_ui.cpp"
+   "Source/app/C_vt61CE24.cpp"
   ],
   "ncalls_out": 1,
   "imports": []

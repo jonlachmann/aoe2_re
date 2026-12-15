@@ -169,7 +169,7 @@ public:
     T550C70Item();                       // 0x40B4F0
     T550C70Item(T5502B0Node* n);         // 0x40B5A0
     virtual ~T550C70Item();              // 0x40B5E0
-    void M_5BE8D0(int type);
+    void SetIndex_5BE8D0(int type);
     char pad_04[0x6c - 4];
     T550C70Item* next_6c;                // +0x6C
     T550C70Item* prev_70;                // +0x70
@@ -293,13 +293,13 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
             for (; it != &tmp && it; it = it->next_6c)
                 pick = (T550C70Item*)Lower_551450((T5502B0Node*)pick, (T5502B0Node*)it);
         }
-        T5502B0Node* placed = M_40C8E0(((T5502B0Node*)pick)->X_40A0E0(), ((T5502B0Node*)pick)->Y_40A0F0());
-        placed->M_40B650(1);
-        placed->M_40B670();
-        placed->M_43A090(u->Id_47DA00());
+        T5502B0Node* placed = Find_40C8E0(((T5502B0Node*)pick)->X_40A0E0(), ((T5502B0Node*)pick)->Y_40A0F0());
+        placed->SetInt_40B650(1);
+        placed->Inc_40B670();
+        placed->SetInt_43A090(u->Id_47DA00());
         f310 = 0;
         T550C70Item* res = new T550C70Item(placed);
-        res->M_5BE8D0(u->Type_48F970());
+        res->SetIndex_5BE8D0(u->Type_48F970());
         for (T550C70Item* d = tmp.next_6c; d != &tmp && d; ) {
             T550C70Item* nx = d->next_6c;
             delete d;
@@ -319,7 +319,7 @@ MATCH_FUNC(0x551330)
 T551330Node* T6296A0List::AddNode_551330(int a)
 {
 #ifndef MATCHED_NATIVE
-    T551330Node* n = ((T5502B0Info*)ai_314->info_1658)->M_55F200(a, f2fc, f300, 1, 2);
+    T551330Node* n = ((T5502B0Info*)ai_314->info_1658)->Dock_55F200(a, f2fc, f300, 1, 2);
     if (n) {
         n->next_6c = &sentinel_178;
         T551330Node* t = tail_1e8;
@@ -343,7 +343,7 @@ void T6296A0List::UnitPlaced_5513B0(T5502B0Unit* u, int a)
 #ifndef MATCHED_NATIVE
     for (T5502B0Node* n = sentinel_f4.next_6c; n != &sentinel_f4 && n; n = n->next_6c) {
         if (n->Type_48F970() == u->type_8->id_10 && n->X_40A0E0() == u->x_38 && n->Y_40A0F0() == u->y_3c) {
-            n->M_40B660(a);
+            n->SetInt_40B660(a);
             break;
         }
     }

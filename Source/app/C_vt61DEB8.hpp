@@ -34,10 +34,10 @@ public:
                      int a6, int a7, int a8);
     void Shadow_525880(short prev, short cur, short facing,
                        C_vt61DEB8_View* view, int a5, int a6);
-    void M_525A40(int a1, int a2, short* out);
-    void M_525E50(int a1, int frame, int x, int y, int a4, int a5);
-    void M_525F50(int a1, int frame, int a2, int a3, int a4, int a5, char a6);
-    char M_526160(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Frame_525A40(int a1, int a2, short* out);
+    void Draw_525E50(int a1, int frame, int x, int y, int a4, int a5);
+    void Draw_525F50(int a1, int frame, int a2, int a3, int a4, int a5, char a6);
+    char Box_526160(int a1, int a2, int a3, int a4, int a5, int a6);
 };
 
 class C_vt61DEB8 {

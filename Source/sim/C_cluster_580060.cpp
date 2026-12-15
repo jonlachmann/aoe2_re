@@ -274,7 +274,7 @@ T629C5CRec* C_vt629C5C::AddRec_580950(int id)
     recs_564[freeIdx].f10 = -1;
     recs_564[freeIdx].time_14 = 0;
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
-    if (u && u->M_408A90())
+    if (u && u->ActionTarget_408A90())
         recs_564[freeIdx].time_14 = timeGetTime();
     recCount_a14++;
     return &recs_564[freeIdx];
@@ -573,15 +573,8 @@ int C_vt629C5C::Sum_581310()
 // 0x581340 — form new groups (type 100 from 0x57E4E0's candidates at sn[227]%,
 // type 102 from 0x57F0E0's at sn[228]%): split list +0xCB8 with the grouping
 // helper (0x43F460, radius sn[230]) and fill one numbered group per split.
-class T581340Grouper {
-public:
-    char pad_00[0xa8];
-    int count_a8;                 // +0xA8 group count
-    void Build_43F460(T629C5CList* list, int n, float radius, int a, C_vt629C5C* ai);
-    int* Ids_43EC20(int g);
-    int Count_43EC00(int g);
-};
-extern T581340Grouper g_665660_581340;
+#include "game/C_cluster_43EB70.hpp"
+extern T43EB70 g_665660;
 extern int g_6670ac_581340;
 extern unsigned int g_629d04_581340;
 MATCH_FUNC(0x581340)
@@ -601,11 +594,11 @@ void C_vt629C5C::Form_581340()
             n = (int)ceil((float)f538 * n * 0.01f);
         }
         g_6670ac_581340 = 0;
-        g_665660_581340.Build_43F460(&list_cb8, n, (float)f540, 0, this);
+        g_665660.Cluster_43F460((S440A20*)&list_cb8, n, (float)f540, 0, this);
         int done = 0;
-        for (int i = 0; i < g_665660_581340.count_a8; i++) {
-            int* ids = g_665660_581340.Ids_43EC20(i);
-            int cnt = g_665660_581340.Count_43EC00(i);
+        for (int i = 0; i < g_665660.groupCount_A8; i++) {
+            int* ids = g_665660.Ids_43EC20(i);
+            int cnt = g_665660.Count_43EC00(i);
             if (!ids || cnt <= 0)
                 continue;
             T629C5CGroup* g = NewGroup_57FC20(1);
@@ -638,10 +631,10 @@ bool C_vt629C5C::M_581510(int id)
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
     if (!u)
         return false;
-    int t = u->M_408B90();
+    int t = u->ActionState_408B90();
     if (t != 0 && t != 1 && t != 2 && t != 13 && t != 3 && t != 14)
         return false;
-    if (!(u->Get_52BDA0()->Id_5BF820() == 0x267 && u->Get_52BDA0()->Get_412C00() == -1 && t == 2)) {
+    if (!(u->Get_52BDA0()->Id_5BF820() == 0x267 && u->Get_52BDA0()->Target_412C00() == -1 && t == 2)) {
         if (u->Get_52BDA0()->Id_5BF820() != -1)
             return false;
     }
@@ -785,7 +778,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(ids[i]);
             if (!o || !o->Get_52BDA0())
                 continue;
-            if (o->Get_52BDA0()->Id_5BF820() == 600 && o->Get_52BDA0()->Get_412C00() == target)
+            if (o->Get_52BDA0()->Id_5BF820() == 600 && o->Get_52BDA0()->Target_412C00() == target)
                 continue;
             if (o->Get_52BDA0()->Id_5BF820() == 600
                 && (o->Get_52BDA0()->Id_412BD0() != 0x2bc || o->Get_52BDA0()->M_5BFA50() > 50))
@@ -812,7 +805,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
                 continue;
             if (o->Get_52BDA0()->Id_5BF820() == 600)
                 continue;
-            if (o->Get_52BDA0()->Get_412C00() == t->id_04)
+            if (o->Get_52BDA0()->Target_412C00() == t->id_04)
                 continue;
             Order_57D850(o->id_04, t->world_x_38, t->world_y_alias_3c, t->id_04,
                          ((C_vt629C5C_World*)t->owner_int_0c)->id_9c, 0, 0, -1, 0, 100);
@@ -896,7 +889,7 @@ int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
     if (!u->Get_52BDA0())
         return 0;
     C_vt62D238* w = g_6645c4->world_41C;
-    C_vt61CE24* o = w->GetObject_5EA420(u->Get_52BDA0()->Get_412C00());
+    C_vt61CE24* o = w->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
     if (o && ((T582160Type*)o->master_08)->class_10 == 0x30 && o->state_48 == 2)
         return 0;
     int id = u->id_04;
@@ -1100,7 +1093,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         return 0;
     int cur = -1;
     if (u->Get_52BDA0()->Id_5BF820() == 0x258) {
-        C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Get_412C00());
+        C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
         if (t) {
             if (!player_f4->sites_1658.M_5605B0(t))
                 return 0;
@@ -1231,7 +1224,7 @@ void C_vt629C5C::Retarget_582D30()
             continue;
         if (u->Get_52BDA0()->M_5BFA50() > 0x32)
             continue;
-        T582730Unit* t = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Get_412C00());
+        T582730Unit* t = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
         if (!t || t->type_08->id_16 != 4)
             continue;
         float d = m->Dist_52B460((C_vt61CE24*)u);
@@ -1299,7 +1292,7 @@ int C_vt629C5C::CountOn_583290(int target)
             continue;
         if (u->state_48 > 2)
             continue;
-        if (u->Get_52BDA0()->Get_412C00() == target && u->Get_52BDA0()->Id_5BF820() == 0x258)
+        if (u->Get_52BDA0()->Target_412C00() == target && u->Get_52BDA0()->Id_5BF820() == 0x258)
             n++;
     }
     return n;
@@ -1316,7 +1309,7 @@ int C_vt629C5C::CountOn_5833D0(int target)
             continue;
         if (u->state_48 > 2)
             continue;
-        if (u->Get_52BDA0()->Get_412C00() == target && u->Get_52BDA0()->Id_5BF820() == 0x258)
+        if (u->Get_52BDA0()->Target_412C00() == target && u->Get_52BDA0()->Id_5BF820() == 0x258)
             n++;
     }
     return n;
@@ -1339,7 +1332,7 @@ int C_vt629C5C::CountTraders_583510(int* out)
             continue;
         if (u->Get_52BDA0()->Id_5BF820() != 0x25a)
             continue;
-        int tid = u->Get_52BDA0()->Get_412C00();
+        int tid = u->Get_52BDA0()->Target_412C00();
         C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
         if (t && ((T629C5CType*)t->master_08)->id_16 == 0x1b)
             (*out)++;

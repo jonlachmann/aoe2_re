@@ -279,25 +279,25 @@ void* C_vt620D6C::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
 // 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
 class Ta479A30 {
 public:
-    void Other_479A30(int a1);
+    void Save_479A30(int a1);
 };
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x474CB0)
 void Sb474CB0::M_474CB0(int a1)
 {
-    ((Ta479A30*)this)->Other_479A30(a1);
+    ((Ta479A30*)this)->Save_479A30(a1);
     sub_4BEBD0(a1, (char*)this + 0xc4, 4);
 }
 
 // 0x474CE0 — helper call then three-argument call on the subobject at +0xc4.
 class Ta479B10 {
 public:
-    void Other_479B10(int a1);
+    void SaveAll_479B10(int a1);
 };
 MATCH_FUNC(0x474CE0)
 void Sb474CE0::M_474CE0(int a1)
 {
-    ((Ta479B10*)this)->Other_479B10(a1);
+    ((Ta479B10*)this)->SaveAll_479B10(a1);
     sub_4BEBD0(a1, (char*)this + 0xc4, 4);
 }
 
@@ -356,12 +356,12 @@ void C_vt620F40::Dtor_4769A0()
 // 0x476B00 — thiscall forwarder to 0x474C00.
 class T474C00 {
 public:
-    void Other_474C00(int a1);
+    void Update_474C00(int a1);
 };
 MATCH_FUNC(0x476B00)
 void C_vt620F40::Update_476B00(int a1)
 {
-    ((T474C00*)this)->Other_474C00(a1);
+    ((T474C00*)this)->Update_474C00(a1);
 }
 
 // 0x476B10 — thiscall forwarder to 0x474CB0.

@@ -78,17 +78,17 @@ public:
     float Get_52C610();
     bool M_547EE0();
     void M_41A3F0(int a, int b, int c);
-    void Base_52B400(int a, int b, int c);   // 0x52B400, C_vt627094 slot +0xCC
+    void AddWorker_52B400(int a, int b, int c);   // 0x52B400, C_vt627094 slot +0xCC
     C_vt61DA40* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
     void M_41A3E0(int a1);
     void M_41A3B0(int a1);
-    void Base_526B00(int a1, int a2, int a3, int a4, int a5);
-    void Other_52C190(int v);
+    void Reinit_526B00(int a1, int a2, int a3, int a4, int a5);
+    void SetSleep_52C190(int v);
     void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
-    void Base_526FD0(int fd, int a2);
+    void Load_526FD0(int fd, int a2);
     int Load_41A280(int fd, int a2);
     int Init_526E10(int a1, int a2, int a3, int a4, int a5);   // base init (slot +0x2E8)
     int Init_41A210(int a1, int a2, int a3, int a4, int a5);   // 0x41A210 slot +0x2E8
-    unsigned char Base_529640();                                // base update (slot +0x24)
+    unsigned char Update_529640();                                // base update (slot +0x24)
     unsigned char Update_41A2C0();                              // 0x41A2C0 slot +0x24
 };

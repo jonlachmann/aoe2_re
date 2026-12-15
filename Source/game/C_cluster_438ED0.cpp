@@ -26,6 +26,6 @@ MATCH_FUNC(0x439950)
 void C_cluster_438ED0::M_439950()
 {
     field_4 = owner_0->field_160c;
-    this->Hook_439030();
-    this->Hook_439410(&field_0c);
+    this->Scan_439030();
+    this->Default_439410(&field_0c);
 }

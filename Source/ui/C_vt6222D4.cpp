@@ -203,7 +203,7 @@ public:
     char pad_00[0x60];
     float** terrain_60;           // +0x60 terrain restriction weights
     TPathUnit_4A83B0* Get_5EA420(int id);
-    TPathGroup_4A83B0* Get_5EB0F0(int id);
+    TPathGroup_4A83B0* FindEffect_5EB0F0(int id);
     int FindObj_5EA2C0(int player, int type, int x, int y, int* count, int flag);
 };
 #include "ui/C_cluster_49B030.hpp"
@@ -293,7 +293,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         }
     }
     if (u->group_78 != -1) {
-        TPathGroup_4A83B0* grp = ((TPathWorld_4A83B0*)field_10)->Get_5EB0F0(u->group_78);
+        TPathGroup_4A83B0* grp = ((TPathWorld_4A83B0*)field_10)->FindEffect_5EB0F0(u->group_78);
         if (grp) {
             int* gids = grp->ids_d8;
             for (i = 0; i < grp->count_d0 && nids < 0xff; i++, gids++) {

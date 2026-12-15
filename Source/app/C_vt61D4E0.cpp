@@ -28,7 +28,7 @@ public:
     E61D4E0_24();                 // 0x410680
     ~E61D4E0_24();                // 0x4106A0
     void Init_4106B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_4106F0();
+    void Refresh_4106F0();
     char pad_00[0x18];
 };
 class E61D4E0_12 {
@@ -288,5 +288,5 @@ MATCH_FUNC(0x40E2B0)
 void C_vt61D4E0::M_40E2B0()
 {
     for (int i = 0; i < this->count_0e; i++)
-        this->entries_10[i].M_4106F0();
+        this->entries_10[i].Refresh_4106F0();
 }

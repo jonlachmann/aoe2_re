@@ -191,7 +191,7 @@ C_scr_vc_51E520::~C_scr_vc_51E520()
 // fill, then draw the picture clipped to (x+0x90, y+0x61)..(x+0x2B3, y+0x180).
 class T51E5D0Pic {
 public:
-    void M_4A9F30(TField20Obj* area, int x, int y, int a4, int a5);
+    void Draw_4A9F30(TField20Obj* area, int x, int y, int a4, int a5);
 };
 MATCH_FUNC(0x51E5D0)
 void C_scr_vc::Draw_51E5D0()
@@ -206,8 +206,8 @@ void C_scr_vc::Draw_51E5D0()
         {
             render_area_20->SetClipBounds_460740(x_0c + 0x90, y_10 + 0x61,
                                            x_0c + 0x2b3, y_10 + 0x180);
-            picture_804->M_4A9F30(render_area_20, x_0c + 0x90, y_10 + 0x61, 0, 0);
-            render_area_20->Hook_460660((int)clip_rect_24);
+            picture_804->Draw_4A9F30(render_area_20, x_0c + 0x90, y_10 + 0x61, 0, 0);
+            render_area_20->SetClipRect_460660((int)clip_rect_24);
             render_area_20->Unlock_45FE10("scr_vc::draw");
         }
         slot_11();
@@ -220,7 +220,7 @@ void C_scr_vc::Draw_51E5D0()
 // 0x5B9430 when shown before the game started.
 class T51E690Str {
 public:
-    char* M_4CFA00(int a1, int a2);
+    char* GetStr_4CFA00(int a1, int a2);
 };
 class T51E690World {
 public:
@@ -241,11 +241,11 @@ int C_scr_vc::Notify_51E690(C_vt621F6C* who, int code, int a3, int a4)
     if (code == 1)
     {
         if (who == page_btns_7f4[0])
-            text_7e8->slot_63(W51E690()->field_6c->M_4CFA00(4, 0));
+            text_7e8->slot_63(W51E690()->field_6c->GetStr_4CFA00(4, 0));
         if (who == page_btns_7f4[1])
-            text_7e8->slot_63(W51E690()->field_6c->M_4CFA00(0, 0));
+            text_7e8->slot_63(W51E690()->field_6c->GetStr_4CFA00(0, 0));
         if (who == page_btns_7f4[2])
-            text_7e8->slot_63(W51E690()->field_6c->M_4CFA00(1, 0));
+            text_7e8->slot_63(W51E690()->field_6c->GetStr_4CFA00(1, 0));
         if (who == ok_btn_7f0)
         {
             if (in_game_800)

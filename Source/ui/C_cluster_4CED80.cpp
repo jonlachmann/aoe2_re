@@ -43,7 +43,7 @@ int C_cluster_4CED80::Get_4CEDC0(int index)
 // when present.
 class T595FC0 {
 public:
-    void Other_595FC0();
+    void Update_595FC0();
 };
 
 MATCH_FUNC(0x4CEDE0)
@@ -51,7 +51,7 @@ void C_cluster_4CED80::M_4CEDE0()
 {
     char* a = *(char**)((char*)this + 4);
     if (a != 0)
-        ((T595FC0*)a)->Other_595FC0();
+        ((T595FC0*)a)->Update_595FC0();
 }
 
 // 0x4CF690 / 0x4CF6C0 — count the 16 players with 0x4CEDC0 set (and, for

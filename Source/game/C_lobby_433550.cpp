@@ -131,7 +131,7 @@ T433550_433550::T433550_433550(int a1, int a2)
 extern void __cdecl sub_5F90B0(void* p);
 class Tr433780 {
 public:
-    void Other_433780();
+    void Release_433780();
 };
 class Tr4378C0 {
 public:
@@ -140,7 +140,7 @@ public:
 MATCH_FUNC(0x433750)
 void C_lobby_433550::Destroy_433750()
 {
-    ((Tr433780*)this)->Other_433780();
+    ((Tr433780*)this)->Release_433780();
     Tr4378C0* p = (*(Tr4378C0 **)&this->errors_1c);
     if (p) {
         p->Other_4378C0();

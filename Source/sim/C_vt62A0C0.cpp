@@ -719,7 +719,7 @@ int C_vt62A0C0::Board_585C50(int a)
         }
     }
 #endif
-    return Base_416610(a, -1);
+    return Flee_416610(a, -1);
 }
 
 MATCH_FUNC(0x585DC0)

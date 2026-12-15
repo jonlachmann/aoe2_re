@@ -4,6 +4,6 @@
 // 0x4F2370 — two chained helper calls.
 class T4A22A0 {
 public:
-    void Other_4A22A0();
+    void AllOk_4A22A0();
     public: void Init_4A22A0();
 };

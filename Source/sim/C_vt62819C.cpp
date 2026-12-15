@@ -183,7 +183,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x53DA60)
 void C_vt62819C::Save_53DA60(int a1)
 {
-    ((Ta4098D0*)this)->Other_4098D0(a1);
+    ((Ta4098D0*)this)->Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);
 }
 
@@ -679,7 +679,7 @@ char C_vt62819C::Update_53E1C0()
 MATCH_FUNC(0x53E6E0)
 int C_vt62819C::Set_53E6E0(TActUnit* t, float x, float y, float z)
 {
-    return Base_5C6880(t, x, y, z);
+    return RightDblClick_5C6880(t, x, y, z);
 }
 
 MATCH_FUNC(0x53E700)

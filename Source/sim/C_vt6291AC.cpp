@@ -152,7 +152,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x54B210)
 void C_vt6291AC::Save_54B210(int file)
 {
-    ((Ta4098D0*)this)->Other_4098D0(file);
+    ((Ta4098D0*)this)->Save_4098D0(file);
     sub_4BEBD0(file, &b48, 1);
     sub_4BEBD0(file, &f4c, 4);
     sub_4BEBD0(file, &f50, 4);
@@ -186,7 +186,7 @@ void C_vt6291AC::Activate_54B270(char a)
 #ifndef MATCHED_NATIVE
 #define T54B2B0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 struct T54B2B0Obj;
-class T54B2B0Map { public: T54B2B0Obj* M_49A6F0(int type, int a2, float x, float y, int a5, int a6, T54B2B0Obj* u); };
+class T54B2B0Map { public: T54B2B0Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, T54B2B0Obj* u); };
 class T54B2B0Res { public: char pad_00[8]; int n_08; };
 class T54B2B0World { public: char pad_00[0x34]; T54B2B0Res* res_34; };
 class T54B2B0Player {
@@ -334,7 +334,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             T54B2B0Obj* u = ((T54B2B0Obj*)unit_08);
             short d = u->master_08->drop_108;
             if (d != -1)
-                SetTarget2_58((TActUnit*)u->player_0c->map_78->M_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
+                SetTarget2_58((TActUnit*)u->player_0c->map_78->NearestReachable_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
             else
                 SetTarget2_58(0);
         }

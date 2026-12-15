@@ -5,7 +5,7 @@ extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // cal
 // 0x41A740 — call the thiscall helper then store the argument at +4.
 class T41A690 {
 public:
-    void Other_41A690();
+    void Clear_41A690();
 };
 
 // 0x41A420 — ctor: vtable 0x61DDB0, empty list, owner v (caller 0x527500).
@@ -155,7 +155,7 @@ N41AAC0* C_vt61DDB0::Rebuild_41A6F0()
 MATCH_FUNC(0x41A740)
 void C_vt61DDB0::M_41A740(int a1)
 {
-    ((T41A690*)this)->Other_41A690();
+    ((T41A690*)this)->Clear_41A690();
     (*(int*)&this->list_4) = a1;
 }
 
@@ -167,7 +167,7 @@ void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int
 {
     if (g == 0)
         return;
-    if (g->M_5267D0() && field_8)
+    if (g->Small_5267D0() && field_8)
         ((T52C130*)field_8)->M_52C130();
     N41AAC0** link = &list_4;
     N41AAC0* p;
@@ -390,13 +390,13 @@ char C_vt61DDB0::M_41AC30(int id)
 // (0x526430 byte, 20 when absent; 0x5267D0 int, 0 when absent). +0x04 holds a
 // guest pointer in an int field, so the bodies are guest-only.
 #ifndef MATCHED_NATIVE
-class T526430 { public: char Other_526430(); };
-class T5267D0 { public: int Other_5267D0(); };
+class T526430 { public: char MinType_526430(); };
+class T5267D0 { public: int Small_5267D0(); };
 MATCH_FUNC(0x41B000)
 unsigned char T41AAC0::M_41B000()
 {
     if (id_04)
-        return ((T526430*)id_04)->Other_526430();
+        return ((T526430*)id_04)->MinType_526430();
     return 20;
 }
 
@@ -404,7 +404,7 @@ MATCH_FUNC(0x41B010)
 int T41AAC0::M_41B010()
 {
     if (id_04)
-        return ((T5267D0*)id_04)->Other_5267D0();
+        return ((T5267D0*)id_04)->Small_5267D0();
     return 0;
 }
 #endif

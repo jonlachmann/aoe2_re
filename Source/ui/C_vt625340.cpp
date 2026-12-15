@@ -21,7 +21,7 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A3D40(void* parent, C_vt621F6C** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    void M_4A1DD0(C_vt621F6C* p);
+    void SetCurrChild_4A1DD0(C_vt621F6C* p);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -51,7 +51,7 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
     if (M_4A3D40(this, &field_7ec, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
         field_7ec->SetActive_14(1);
         field_7ec->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
-        M_4A1DD0(field_7e8);
+        SetCurrChild_4A1DD0(field_7e8);
     }
 }
 #endif

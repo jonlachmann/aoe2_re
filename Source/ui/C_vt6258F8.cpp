@@ -63,7 +63,7 @@ public:
 };
 class T4920Txt : public T4920Ctl {
 public:
-    void M_4BB9E0(int a1, int a2);
+    void SetAlign_4BB9E0(int a1, int a2);
 };
 class T4920Txt63 : public T4920Ctl {
 public:
@@ -82,19 +82,19 @@ public:
     virtual void slot_63(char* text, int a2);                         // +0xFC
     virtual void s64(); virtual void s65(); virtual void s66();
     virtual void slot_67(int a1, int c0, int c1, int c2, int c3, int c4, int c5); // +0x10C
-    void M_4BB9E0(int a1, int a2);
-    void M_4BD5E0();
+    void SetAlign_4BB9E0(int a1, int a2);
+    void Clear_4BD5E0();
 };
 class T4920Btn : public T4920Ctl {
 public:
-    void M_5AED50(int v);
+    void SetInt_5AED50(int v);
     void M_4AF360(T51E7F0Entry* shape, int a2, int a3, int a4, int a5, int a6);
-    void M_4AF490(short n);
-    void M_4AF4B0(short index, int a2, int a3);
-    int M_4AF510(short index, char* text);
-    void M_4AF800(int index, int color, int a3);
-    void M_4AF830(int index, int color, int a3);
-    void M_4AF980(int disabled);
+    void SetMultiState_4AF490(short n);
+    void SetNotifyIds_4AF4B0(short index, int a2, int a3);
+    int SetText_4AF510_4AF510(short index, char* text);
+    void SetTextColors_4AF800(int index, int color, int a3);
+    void SetHiTextColors_4AF830(int index, int color, int a3);
+    void SetDisabled_4AF980(int disabled);
     char pad_04[0x2a8 - 4];
     int field_2a8;                // +0x2A8
     int field_2ac;
@@ -105,17 +105,17 @@ public:
 };
 class T4920Drop : public T4920Ctl {
 public:
-    void M_4B1AB0(int color, int b);
+    void SetTextColors_4B1AB0(int color, int b);
     void M_4B1AE0(int v);
     void M_4B1B10(int v);
     void M_4B1B40(int v);
     void M_4B27F0(int v);
-    void M_4B2810(int v);
-    int M_4B2860(char* text);
-    int M_4B2910(char* text, int value);
-    int M_4B2940(int text, int value);
+    void SelectByValue_4B2810(int v);
+    int SelectByText_4B2860(char* text);
+    int AddText_4B2910(char* text, int value);
+    int AddString_4B2940(int text, int value);
     int M_4B29F0();
-    void M_4B2AD0();
+    void Clear_4B2AD0();
 };
 class T4920Per : public T4920Ctl {
 public:
@@ -123,7 +123,7 @@ public:
     void M_4A1E50(int a1, int a2);
     char pad_04[0x100 - 4];
 };
-class T4920Chat { public: void M_422D00(); };
+class T4920Chat { public: void ClearLines_422D00(); };
 class T4920Comm { public: void M_430A70(); };
 struct T4920Pal { char pad_00[8]; void* pal_08; };
 struct T4920Area { T4920Pal* field_00; };
@@ -170,7 +170,7 @@ public:
                  int a9, int a10);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
-    void M_4A2D50(int v);
+    void SetupShadowArea_4A2D50(int v);
     void GetString_4A2140(int id, char* buf, int len);
     char* GetString_4A2180(int id);
     void Make_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
@@ -208,10 +208,10 @@ public:
     virtual void vslot_00(int a1);
     C_vt6258F8_4F4920();
 
-    void M_4FC3B0();
-    void M_4FC7D0();
-    void M_4FB500();
-    void M_4FC490();
+    void SetTabRing_4FC3B0();
+    void CreateOptionRows_4FC7D0();
+    void UpdateSummary_4FB500();
+    void CopyPlayerSetup_4FC490();
 
     char pad_7e4[0x7f8 - 0x7e4];
     T4920Txt* field_7f8;          // +0x7F8 title
@@ -289,7 +289,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     field_db8 = 0;
     M_4F5AB0();
     g_664520->cmdLog_1610->Reset_423AC0();
-    ((T4920Chat*)g_664524)->M_422D00();
+    ((T4920Chat*)g_664524)->ClearLines_422D00();
     for (i = 1; i < 9; i++)
         g_664524->SetChatTo_422D50(i, 1);
     if (!M_4A23E0(g_6645c4->drawArea_6C, 0, "scr3", 0xc385, 1, 0, 0, 0, 0, 1)) {
@@ -298,7 +298,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
-    M_4A2D50(0);
+    SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
     Make_4A4830(this, &field_7f8, g_662be0, 0x186, 0x1fa, 0x189, 0x5e, 0xb, 0, 0, 1);
     ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_7f8);
@@ -330,14 +330,14 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         return;
     if (!M_4A4570(this, &field_814, 0x25ae, 0x146, 0x36, 0x64, 0x1e, 0, 0, 1, 0))
         return;
-    field_814->M_4BB9E0(0, 2);
+    field_814->SetAlign_4BB9E0(0, 2);
     if (!M_4A4570(this, &field_818, 0x25af, 0x18d, 0x36, 0x64, 0x1e, 0, 0, 1, 0))
         return;
-    field_818->M_4BB9E0(0, 2);
+    field_818->SetAlign_4BB9E0(0, 2);
     field_b90 = new T51E7F0Entry("btnmain.shp", 0xcb60);
     if (!M_4A3D40(this, &field_d2c, -1, 0, 0x12c, 0x1ea, 0x25, 0x25, 0, 0, 0))
         return;
-    field_d2c->M_5AED50(9);
+    field_d2c->SetInt_5AED50(9);
     field_d2c->M_4AF360(field_b90, 0x10, 0, 0, 1, 0);
     ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_d2c, 0x7606, -1);
 
@@ -351,22 +351,22 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A4ED0(this, &field_9a0[i], 0x9e, 0x64, 0x20, y, 0x8a, 0x18, 0xb))
             return;
         if (g_6645c4->Get9A9_4217B0()) {
-            field_9a0[i]->M_4B1AB0(field_348, field_34C);
+            field_9a0[i]->SetTextColors_4B1AB0(field_348, field_34C);
             field_9a0[i]->M_4B1AE0(field_350);
         }
         field_9a0[i]->M_4B1B10(1);
         field_9a0[i]->M_4B1B40(0);
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9a0[i], 0x75f9, -1);
-        field_9a0[i]->M_4B2AD0();
+        field_9a0[i]->Clear_4B2AD0();
         if (g_6645c4->Get9AA_4217C0()) {
-            field_9a0[i]->M_4B2940(0x25d3, 4);
-            field_9a0[i]->M_4B2940(0x25d4, 1);
-            field_9a0[i]->M_4B2940(0x25d5, 0);
+            field_9a0[i]->AddString_4B2940(0x25d3, 4);
+            field_9a0[i]->AddString_4B2940(0x25d4, 1);
+            field_9a0[i]->AddString_4B2940(0x25d5, 0);
         } else {
             if (i == 0)
-                field_9a0[0]->M_4B2910((char*)g_6645c4->M_41CE60(), 2);
-            field_9a0[i]->M_4B2940(0x25d3, 4);
-            field_9a0[i]->M_4B2810(0);
+                field_9a0[0]->AddText_4B2910((char*)g_6645c4->M_41CE60(), 2);
+            field_9a0[i]->AddString_4B2940(0x25d3, 4);
+            field_9a0[i]->SelectByValue_4B2810(0);
         }
         if (g_6645c4->Get9A9_4217B0()) {
             sub_5FCE14(spec, "ai\\*.ai");
@@ -377,13 +377,13 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
                     sub_5FCB40(name, fd.name, n);
                     name[n] = 0;
                     sub_5FCE14(text, "%s%s", GetString_4A2180(0x34bd), name);
-                    field_9a0[i]->M_4B2910(text, 4);
+                    field_9a0[i]->AddText_4B2910(text, 4);
                 } while (sub_5FEBDF(h, &fd) != -1);
             }
             if (i > 0 && *g_6645c4->M_5BB060(i)) {
                 sub_5FCE14(text, "%s%s", GetString_4A2180(0x34bd),
                                                  g_6645c4->M_5BB060(i));
-                field_9a0[i]->M_4B2860(text);
+                field_9a0[i]->SelectByText_4B2860(text);
                 if (!field_9a0[i]->M_4B29F0())
                     g_6645c4->SetRecord_5BB080(i, 0);
             }
@@ -391,20 +391,20 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A4ED0(this, &field_9c0[i], 0x78, 0x64, 0xf1, y, 0x64, 0x18, 0xb))
             return;
         field_9c0[i]->M_4B1B10(1);
-        field_9c0[i]->M_4B1AB0(field_348, field_34C);
+        field_9c0[i]->SetTextColors_4B1AB0(field_348, field_34C);
         field_9c0[i]->M_4B1AE0(field_350);
         field_9c0[i]->M_4B1B40(0);
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9c0[i], 0x75fa, -1);
-        field_9c0[i]->M_4B2AD0();
+        field_9c0[i]->Clear_4B2AD0();
         field_9c0[i]->M_4B27F0(1);
         for (k = 1; k <= 13; k++)
-            field_9c0[i]->M_4B2940(k + 0x27f6, k);
+            field_9c0[i]->AddString_4B2940(k + 0x27f6, k);
         field_9c0[i]->M_4B27F0(0);
-        field_9c0[i]->M_4B2940(0x27f6, 0x1e);
+        field_9c0[i]->AddString_4B2940(0x27f6, 0x1e);
         if (!M_4A4ED0(this, &field_9e0[i], 0x28, 0x64, 0x15d, y, 0x28, 0x18, 0xb))
             return;
         field_9e0[i]->M_4B1B10(1);
-        field_9e0[i]->M_4B1AB0(field_348, field_34C);
+        field_9e0[i]->SetTextColors_4B1AB0(field_348, field_34C);
         field_9e0[i]->M_4B1AE0(field_350);
         field_9e0[i]->M_4B1B40(0);
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9e0[i], 0x75fb, -1);
@@ -414,27 +414,27 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_960[i]->field_2d0 = 1;
         if (!M_4A4830(this, &field_900[i], g_662be0, 0x16a, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
-        field_900[i]->M_4BB9E0(0, 0);
+        field_900[i]->SetAlign_4BB9E0(0, 0);
         field_900[i]->slot_05(0);
         ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_900[i]);
         if (!M_4A3D40(this, &field_980[i], 0x25b0, 0, 0x1c9, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_980[i], 0x7603, -1);
-        field_980[i]->M_4AF490(5);
+        field_980[i]->SetMultiState_4AF490(5);
         field_980[i]->field_2d0 = 1;
-        field_980[i]->M_4AF800(1, field_330, field_334);
-        field_980[i]->M_4AF830(1, field_338, field_33C);
+        field_980[i]->SetTextColors_4AF800(1, field_330, field_334);
+        field_980[i]->SetHiTextColors_4AF830(1, field_338, field_33C);
         for (k = 1; k < 5; k++) {
             sub_5FCE14(num, "%d", k);
-            field_980[i]->M_4AF510(k, num);
-            field_980[i]->M_4AF4B0(k, k + 1, 0);
+            field_980[i]->SetText_4AF510_4AF510(k, num);
+            field_980[i]->SetNotifyIds_4AF4B0(k, k + 1, 0);
         }
         if (!M_4A4830(this, &field_920[i], g_662be0, 0x1c4, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
-        field_920[i]->M_4BB9E0(0, 0);
+        field_920[i]->SetAlign_4BB9E0(0, 0);
         if (!M_4A4830(this, &field_840[i], g_662be0, 0x35, y, 0x8b, 0x18, 0xb, 0, 0, 0))
             return;
-        field_840[i]->M_4BB9E0(0, 1);
+        field_840[i]->SetAlign_4BB9E0(0, 1);
         if (g_6645c4->Get9AA_4217C0())
             ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_840[i]);
         if (!M_4A4830(this, &field_860[i], g_662be0, 0xc1, y + 3, 0x1c, 0x16, 6, 0, 0, 0))
@@ -442,16 +442,16 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_860[i]);
         if (!M_4A4830(this, &field_880[i], g_662be0, 0x106, y, 0x64, 0x18, 0xb, 0, 0, 0))
             return;
-        field_880[i]->M_4BB9E0(0, 1);
+        field_880[i]->SetAlign_4BB9E0(0, 1);
         if (!M_4A4830(this, &field_8a0[i], g_662be0, 0x172, y, 0x28, 0x18, 0xb, 0, 0, 0))
             return;
-        field_8a0[i]->M_4BB9E0(0, 1);
+        field_8a0[i]->SetAlign_4BB9E0(0, 1);
         if (!M_4A4570(this, &field_8c0[i], 0x25df, 0x194, y, 0x14, 0x18, 6, 0, 0, 0))
             return;
-        field_8c0[i]->M_4BB9E0(0, 1);
+        field_8c0[i]->SetAlign_4BB9E0(0, 1);
         if (!M_4A4830(this, &field_8e0[i], g_662be0, 0x1a6, y, 0x1d, 0x18, 6, 0, 0, 0))
             return;
-        field_8e0[i]->M_4BB9E0(0, 1);
+        field_8e0[i]->SetAlign_4BB9E0(0, 1);
         field_8c0[i]->slot_05(0);
         field_860[i]->slot_63(g_662be0, 0);
         field_860[i]->slot_05(1);
@@ -490,7 +490,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
                            field_328[4], field_328[5]);
         ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_a08);
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a08, 0x75fd, -1);
-        field_a08->M_4BD5E0();
+        field_a08->Clear_4BD5E0();
     }
     field_d34 = 0;
     if (g_6645c4->Get9A9_4217B0()) {
@@ -510,7 +510,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A3D40(this, &field_ac8, 0x25ee, 0, 0x25, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ac8, 0x7605, -1);
-        field_ac8->M_4AF980(1);
+        field_ac8->SetDisabled_4AF980(1);
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0xd8, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ad4, 0x7532, -1);
@@ -536,13 +536,13 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     ok->field_2ac = 0;
     ok->field_2b0 = 0;
     ok->field_2b4 = 0;
-    M_4FC3B0();
-    M_4FC7D0();
+    SetTabRing_4FC3B0();
+    CreateOptionRows_4FC7D0();
     g_664520->M_432C50(0, 0);
     sub_4378C0(g_669558, "$$$ CHAT SCREEN: UPDATE SUMMARY");
-    M_4FB500();
+    UpdateSummary_4FB500();
     if (g_6645c4->Get9A9_4217B0()) {
-        M_4FC490();
+        CopyPlayerSetup_4FC490();
         M_4FAB10();
     }
     ((T4920Comm*)g_664520)->M_430A70();
@@ -3539,12 +3539,12 @@ void C_vt6258F8::UpdateControls_4FE3B0(int a1)
         all_techs_b44->SetDisabled_4AF980(locked);
         allow_cheats_b48->SetDisabled_4AF980(locked);
         int style = locked ? 3 : 6;
-        record_b84->M_5AED50(style);
-        team_together_b3c->M_5AED50(style);
-        lock_teams_b7c->M_5AED50(style);
-        lock_speed_b74->M_5AED50(style);
-        all_techs_b44->M_5AED50(style);
-        allow_cheats_b48->M_5AED50(style);
+        record_b84->SetInt_5AED50(style);
+        team_together_b3c->SetInt_5AED50(style);
+        lock_teams_b7c->SetInt_5AED50(style);
+        lock_speed_b74->SetInt_5AED50(style);
+        all_techs_b44->SetInt_5AED50(style);
+        allow_cheats_b48->SetInt_5AED50(style);
         ((C_pnl_btn*)reset_btn_d30)->SetDisabled_4AF980(ready_d34);
     }
     ReadSettings_4FF020();

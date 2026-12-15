@@ -11,7 +11,7 @@ class C_cluster_49F630;
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
 class T5BB_Cfg { public: void Receive_433ED0(); };
 class T5BB_Game { public: int M_42D490(); };
-class T5BB_Text { public: void M_4FFDE0(char* text); };
+class T5BB_Text { public: void SetText_4FFDE0(char* text); };
 class T5BB_Menu {
 public:
     int M_42F640();
@@ -25,7 +25,7 @@ public:
     virtual void Update_10();
     int Get_48F970();
     void M_5A19A0();
-    void M_4ACBA0();
+    void SetTwo_4ACBA0();
     char pad_04[0x98 - 0x04];
     char* field_98;               // +0x98 (session player name)
 };

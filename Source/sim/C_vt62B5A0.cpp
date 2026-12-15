@@ -4,7 +4,7 @@
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 
-class TGlobal66DB74 { public: void M_49B660(TB5Obj* o); void M_49BBB0(TB5Obj* o); };
+class TGlobal66DB74 { public: void Add_49B660(TB5Obj* o); void Remove_49BBB0(TB5Obj* o); };
 extern TGlobal66DB74* g_66db74;
 extern float g_61d990;          // 0.0f
 extern float g_61c584;          // x87 scale threshold
@@ -27,7 +27,7 @@ struct T5A0F60Obj {
 };
 class T5A0F60List {
 public:
-    void M_5502B0(T5A0F60Obj* obj, int flag);
+    void UnitCreated_5502B0(T5A0F60Obj* obj, int flag);
 };
 class T5A0F60View {
 public:
@@ -1219,10 +1219,10 @@ public:
     C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3, int a4, int a5,
                       char computer, char full, int a8, int a9, int a10);
     ~C_vt62B5A0_59C600();         // 0x59CBE0 (defined there on its own view)
-    void M_5A23B0();
-    void M_5A47A0(int p, int v);
-    void M_5A4800(int p, int v);
-    void M_5A4820(int p, int v);
+    void New84_5A23B0();
+    void SetStance_5A47A0(int p, int v);
+    void SetA_5A4800(int p, int v);
+    void SetB_5A4820(int p, int v);
     T59C600Tech* tech_102c;       // +0x102C
     int f_1030;                   // +0x1030
     int f_1034;                   // +0x1034
@@ -1308,16 +1308,16 @@ C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3,
         else
             list_7c = new T59C600List(0x40, 0x80);
         list_80 = new T59C600List(0x200, 0x200);
-        M_5A23B0();
+        New84_5A23B0();
         obj_88 = new T59C600Obj88(w->f_34, this);
     }
     for (i = 1; i < world_8c->count_48; i++)
     {
         if (i != id_9c)
         {
-            M_5A47A0(i, 2);
-            M_5A4800(i, 1);
-            M_5A4820(i, 3);
+            SetStance_5A47A0(i, 2);
+            SetA_5A4800(i, 1);
+            SetB_5A4820(i, 3);
         }
     }
     for (i = 0; i < 10; i++)
@@ -1625,10 +1625,10 @@ void C_vt62B5A0::Save_59CE70(int fd)
 // defeat test over the object list; afterwards the base update, the
 // current-player check and the end-of-turn view notification.
 class T59D370Self { public: virtual void V00(); virtual void Resign_04(int how); };
-class T59D370View { public: void M_5C3260(TB5Obj* o, int a2); };
+class T59D370View { public: void AddPing_5C3260(TB5Obj* o, int a2); };
 struct T59D370Main { char pad_00[0x1068]; T59D370View* view_1068; };
-class T59D370Chat { public: void M_422A80(int a1, char* text, int player, int a4); };
-class T59D370Mouse { public: void M_48B5B0(); };
+class T59D370Chat { public: void AddLine_422A80(int a1, char* text, int player, int a4); };
+class T59D370Mouse { public: void Poll_48B5B0(); };
 class T59D370ViewVt {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -1676,14 +1676,14 @@ void C_vt62B5A0::Update_59D370()
                     else
                         g_6645c4->PlaySound_4222C0(0xf, 0, 0);
                     if (((T59D370Main*)g_6645c4->field_149c)->view_1068)
-                        ((T59D370Main*)g_6645c4->field_149c)->view_1068->M_5C3260(o, 1);
+                        ((T59D370Main*)g_6645c4->field_149c)->view_1068->AddPing_5C3260(o, 1);
                     if (g_6645c4->helpMode_B48 && g_664524) {
                         if ((*pp)->flags_14 & 8)
                             sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x2912d));
                         else
                             sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x29128),
                                            world_8c->players_4c[(*pp)->player_08]->name_98);
-                        g_664524->M_422A80(0, buf, (*pp)->player_08, 1);
+                        g_664524->AddLine_422A80(0, buf, (*pp)->player_08, 1);
                     }
                 }
                 (*pp)->flags_14 -= 4;
@@ -1734,7 +1734,7 @@ void C_vt62B5A0::Update_59D370()
         ((T59D370ViewVt*)view_1068)->EndTurn_30(0);
     srand_5FCA3B(seed);
     if (g_66db7c)
-        g_66db7c->M_48B5B0();
+        g_66db7c->Poll_48B5B0();
 }
 MATCH_FUNC(0x59D7F0)
 void __cdecl sub_59D7F0()
@@ -1783,7 +1783,7 @@ MATCH_FUNC(0x59D890)
 void C_vt62B5A0::Load_59D890(int fd, int a2, float ver)
 {
 #ifndef MATCHED_NATIVE
-    Base_4AB2C0(fd, a2, ver);
+    Load_4AB2C0(fd, a2, ver);
     if (tech_102c)
         delete (T59D890Tech*)tech_102c;
     if (ver > 1.06) {
@@ -1909,7 +1909,7 @@ void C_vt62B5A0::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
             masters_74[i] = (TB5Proto*)new T59DF30Dopp(fd, ((T59DF30World*)world_8c)->civs_54[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
             break;
         default:
-            Base_4ABBD0(fd, i, kind, a, b);
+            LoadRec_4ABBD0(fd, i, kind, a, b);
             break;
         }
     } else {
@@ -1924,7 +1924,7 @@ void C_vt62B5A0::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
             masters_74[i] = (TB5Proto*)new T59DF30Dopp(fd, a, b, 1);
             break;
         default:
-            Base_4ABBD0(fd, i, kind, a, b);
+            LoadRec_4ABBD0(fd, i, kind, a, b);
             break;
         }
     }
@@ -1935,7 +1935,7 @@ void C_vt62B5A0::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
 MATCH_FUNC(0x59DAC0)
 void C_vt62B5A0::M_59DAC0(int a1, int a2, int a3)
 {
-    Base_4AB660(a1, a2, a3);
+    LoadGated_4AB660(a1, a2, a3);
     for (int i = 1; i < world_8c->count_48; i++) {
         if (i != id_9c) {
             switch (rel_d4[i]) {
@@ -1963,7 +1963,7 @@ MATCH_FUNC(0x59E1F0)
 void C_vt62B5A0::SetState_59E1F0(char st)
 {
     char old = b_a2;
-    Base_4AACE0(st);
+    SetState_4AACE0(st);
     if (b_a2 == 2 && old != 2) {
         Resign_5A5890();
         if (ally_1bac > 0 && !world_8c->b_29) {
@@ -2298,7 +2298,7 @@ char C_vt62B5A0::Build_59EC80(TB5Obj* o, int a2, int a3)
         g_6645c4->Notify_40(0x7e, id_9c, o->id_04, 0, 0);
         return 0;
     }
-    return Base_4AE130(o, a2, a3);
+    return CmdOrder_4AE130(o, a2, a3);
 }
 
 // 0x59ED30 — queue master object id (0x58DA50) for the selection; 0xC7 uses
@@ -2854,7 +2854,7 @@ void C_vt62B5A0::Start_59FD70()
         if (tries < 5000) {
             TB5Obj* tc = m->Make_1C(this, x, y, 0);
             Base_4ACA10((int)x, (int)y);
-            Base_4ACA30(x, y, 0);
+            SetPos_4ACA30(x, y, 0);
             tc->M_52F5D0(10000.0f);
             int n = (int)attr_a8[0x150 / 4];
             for (int k = 0; k < n; k++) {
@@ -2881,7 +2881,7 @@ void C_vt62B5A0::Start_59FD70()
                 o = list_78->items_04[0];
         }
         Base_4ACA10((int)o->x_38, (int)o->y_3c);
-        Base_4ACA30(o->x_38, o->y_3c, 0);
+        SetPos_4ACA30(o->x_38, o->y_3c, 0);
     }
     if (id_9c == 1 && g_6645c4->Get9A9_4217B0()
         && (g_6645c4->Get928_421760() || g_6645c4->Get9D4_421780())) {
@@ -2889,7 +2889,7 @@ void C_vt62B5A0::Start_59FD70()
         if (sc) {
             int sx = sc->x_61f0;
             if (sx != -1)
-                Base_4ACA30((float)sx, (float)sc->y_61f4, 0);
+                SetPos_4ACA30((float)sx, (float)sc->y_61f4, 0);
         }
     }
 }
@@ -2975,7 +2975,7 @@ struct T5A02F0List {
     int count_08;                 // +0x08
     T5A02F0Obj* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
 };
-class T5A02F0Know { public: void Clear_55EB20(int x, int y); void M_55FF90(T5A02F0Obj* o, int a); };
+class T5A02F0Know { public: void Clear_55EB20(int x, int y); void NoteObject_55FF90(T5A02F0Obj* o, int a); };
 class T5A02F0Plan {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -3072,7 +3072,7 @@ void Cv_5A02F0::MakeAi_5A02F0()
                                 if (vis != (char)0x80 || o->owner_0c != this || !o->f_a8)
                                     continue;
                             }
-                            ai_1068->know_1658.M_55FF90(o, 0);
+                            ai_1068->know_1658.NoteObject_55FF90(o, 0);
                         }
                     }
                 }
@@ -3265,7 +3265,7 @@ int C_vt62B5A0::AddObject_5A0F60(void* obj, int a2, int a3)
 {
     T5A0F60Obj* o = (T5A0F60Obj*)obj;
     T5A0F60Self* self = (T5A0F60Self*)this;
-    int r = Base_4AE810(o, a2, a3);
+    int r = Added_4AE810(o, a2, a3);
     if (o->proto_08->id_16 == 11)
         return r;
     if (self->view_1068 && o->id_04 >= 0)
@@ -3274,7 +3274,7 @@ int C_vt62B5A0::AddObject_5A0F60(void* obj, int a2, int a3)
         int flag = 1;
         if (self->game_8c->mode_29 == 2 || self->game_8c->mode_29 == 3)
             flag = 0;
-        self->view_1068->list_104.M_5502B0(o, flag);
+        self->view_1068->list_104.UnitCreated_5502B0(o, flag);
     }
     if (o->proto_08->id_16 == 0x2a || o->proto_08->id_16 == 0x2b)
         self->set_1bd8->Add_499D90(o);
@@ -3290,7 +3290,7 @@ void C_vt62B5A0::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
 {
     if (view_1068 && o->proto_08->class_16 != 11 && o->id_04 >= 0)
         view_1068->Remove_44(o->id_04);
-    Base_4AE880(o, a2, a3, a4);
+    Removed_4AE880(o, a2, a3, a4);
     if (o->proto_08->class_16 == 0x2a || o->proto_08->class_16 == 0x2b)
         set_1bd8->Remove_499DD0(o, 0);
     if (o->proto_08->type_04 == 0x50 && o->proto_08->field_1fa >= 0)
@@ -3349,7 +3349,7 @@ MATCH_FUNC(0x5A1210)
 void C_vt62B5A0::M_5A1210(int a1, int a2)
 {
     if (view_1068)
-        view_1068->list_104.M_550380(a1, a2);
+        view_1068->list_104.BindUnit_550380(a1, a2);
 }
 
 MATCH_FUNC(0x5A1240)
@@ -3427,12 +3427,12 @@ public:
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
     virtual void Load_40(char* name, int w, int h, int a4, int a5, int a6);
 };
-class T5A13A0Build { public: void M_55F910(); void M_55F940(); void M_565670(char* file); };
-class T5A13A0Rules { public: void M_56F350(char* name, char* path, char* base); };
+class T5A13A0Build { public: void M_55F910(); void M_55F940(); void Learn_565670(char* file); };
+class T5A13A0Rules { public: void SetNames_56F350(char* name, char* path, char* base); };
 class T5A13A0Dipl { public: void M_40CE70(int player, int kind, int value); void Set_40CFB0(int player, int enemy); };
-class T5A13A0Diff { public: void M_40D690(int level); };
-class T5A13A0Ai { public: void M_56BCD0(); };
-class T5A13A0Game { public: int M_4219E0(); };
+class T5A13A0Diff { public: void SetPersonality_40D690(int level); };
+class T5A13A0Ai { public: void Refresh_56BCD0(); };
+class T5A13A0Game { public: int Get9BE_4219E0(); };
 class T5A13A0Self {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -3483,7 +3483,7 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", g_6645c4->M_5BB060(id_9c - 1));
             char* dir = (char*)g_6645c4->field_24 + 0x156c;
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", dir, g_6645c4->M_5BB060(id_9c - 1));
-            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(0, path, g_6645c4->M_5BB060(id_9c - 1));
+            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, g_6645c4->M_5BB060(id_9c - 1));
         } else if (rules && strcmp(rules, none) != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", rules);
             TB5Scen* sc = ((TB5World*)g_6645c4->world_41C)->scen_6c;
@@ -3492,18 +3492,18 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
                 ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, rname);
             }
             if (strcmp(rname, g_662be0) != 0)
-                ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(rules, path, rname);
+                ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(rules, path, rname);
         } else if (strcmp(sel, "RandomGameSpecialized") != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading random game selected rule set=%s.", sel);
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, "RandomGame");
-            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(sel, path, "RandomGame");
+            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(sel, path, "RandomGame");
         } else {
             ((FnLog5A13A0_2)log_411630)(view_1068, "Rule set has been initialized with code-controlled options.");
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, "RandomGame");
-            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->M_56F350(0, path, "RandomGame");
+            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, "RandomGame");
         }
-        ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", ((T5A13A0Game*)g_6645c4)->M_4219E0());
-        ((T5A13A0Ai*)view_1068)->M_56BCD0();
+        ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", ((T5A13A0Game*)g_6645c4)->Get9BE_4219E0());
+        ((T5A13A0Ai*)view_1068)->Refresh_56BCD0();
         int i;
         for (i = 1; i < world_8c->count_48; i++) {
             if (i == id_9c) {
@@ -3523,10 +3523,10 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
             else
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->Set_40CFB0(i, 1);
         }
-        ((T5A13A0Diff*)((char*)view_1068 + 0x1498))->M_40D690(a4);
+        ((T5A13A0Diff*)((char*)view_1068 + 0x1498))->SetPersonality_40D690(a4);
         char* file = world_8c->scen_6c->aiFile_1050;
         if (file && strlen(file))
-            ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_565670(file);
+            ((T5A13A0Build*)((char*)view_1068 + 0x1658))->Learn_565670(file);
     }
     srand_5FCA3B(seed);
 #endif
@@ -3714,7 +3714,7 @@ void C_vt62B5A0::SetAttr_5A2410(short attr, float v)
         f_150 = 1;
         world_8c->UpdateAllies_5EA9D0();
     }
-    Base_4AC250(attr, v);
+    SetAttr_4AC250(attr, v);
     if (attr == 0xb7) {
         world_8c->UpdateAllies_5EA9D0();
         g_6645c4->Notify_40(0x8b, id_9c, 0, 0, 0);
@@ -3731,16 +3731,16 @@ void C_vt62B5A0::AddAttr_5A2480(short attr, float v, char flag)
         if (flag)
             attr_a8[0x31] += v;
         if (flag == 1)
-            Base_4AC310(0xa9, v, 1);
+            AddAttr_4AC310(0xa9, v, 1);
     } else if (attr == 0) {
         if (flag == 1)
-            Base_4AC310(0xa6, v, 1);
+            AddAttr_4AC310(0xa6, v, 1);
     } else if (attr == 1) {
         if (flag == 1)
-            Base_4AC310(0xa7, v, 1);
+            AddAttr_4AC310(0xa7, v, 1);
     } else if (attr == 2) {
         if (flag == 1)
-            Base_4AC310(0xa8, v, 1);
+            AddAttr_4AC310(0xa8, v, 1);
     } else if (attr == 0x32) {
         f_150 = 1;
         world_8c->UpdateAllies_5EA9D0();
@@ -3749,7 +3749,7 @@ void C_vt62B5A0::AddAttr_5A2480(short attr, float v, char flag)
         g_6645c4->Notify_40(0x8b, id_9c, 0, 0, 0);
     }
     float old = attr_a8[attr];
-    Base_4AC310(attr, v, flag);
+    AddAttr_4AC310(attr, v, flag);
     if (attr == 1 || attr == 0 || attr == 2 || attr == 0x38) {
         if ((old >= g_61d990 && attr_a8[attr] < g_61d990) || (old < g_61d990 && attr_a8[attr] >= g_61d990))
             g_6645c4->Notify_40(0x80, attr, 0, 0, 0);
@@ -4356,7 +4356,7 @@ void C_vt62B5A0::M_5A3400(int a1, int a2, int a3, int a4)
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537610();
-    Base_4ACE30(a1, a2, a3, a4);
+    Notify_4ACE30(a1, a2, a3, a4);
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
@@ -4371,7 +4371,7 @@ void C_vt62B5A0::M_5A3480(int a1, int a2, int a3, int a4)
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537610();
-    Base_4ACFC0(a1, a2, a3, a4);
+    Notify_4ACFC0(a1, a2, a3, a4);
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
@@ -4386,7 +4386,7 @@ void C_vt62B5A0::M_5A3500(int a1, int a2, int a3, int a4)
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537610();
-    Base_4AD150(a1, a2, a3, a4);
+    Notify_4AD150(a1, a2, a3, a4);
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
@@ -4412,7 +4412,7 @@ void C_vt62B5A0::M_5A3580(int a1, int a2)
 // at view+0x3818 (0x56F3B0).
 class T5A19A0View {
 public:
-    int M_56F3B0();
+    int Load_56F3B0();
 };
 MATCH_FUNC(0x5A19A0)
 int C_vt62B5A0::M_5A19A0()
@@ -4420,7 +4420,7 @@ int C_vt62B5A0::M_5A19A0()
 #ifndef MATCHED_NATIVE
     if (view_1068 == 0)
         return 0;
-    return ((T5A19A0View*)((char*)view_1068 + 0x3818))->M_56F3B0();
+    return ((T5A19A0View*)((char*)view_1068 + 0x3818))->Load_56F3B0();
 #else
     return 0;
 #endif
@@ -4431,7 +4431,7 @@ int C_vt62B5A0::M_5A19A0()
 // tiles of an existing node from the same attacker), 0x206/0x207/0x20C post
 // game notifications; then forward to the view slot +0x18C, with the RNG
 // state preserved around it.
-class T5A19C0Act { public: int Get_412C00(); };
+class T5A19C0Act { public: int Target_412C00(); };
 class T5A19C0Vt {
 public:
 #define V5A(n) virtual void V5A_##n();
@@ -4460,7 +4460,7 @@ void C_vt62B5A0::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6)
             TB5Obj* target = world_8c->Get_5EA420(a1);
             TB5Obj* attacker = world_8c->Get_5EA420(a4);
             if (target && attacker && attacker->Act_52BDA0()
-                && ((T5A19C0Act*)attacker->Act_52BDA0())->Get_412C00() == a1
+                && ((T5A19C0Act*)attacker->Act_52BDA0())->Target_412C00() == a1
                 && attacker->proto_08->class_16 != 0x12 && attacker->proto_08->id_10 != 0x30) {
                 unsigned char kind;
                 if (attacker->proto_08->class_16 != 0xa) {
@@ -4686,7 +4686,7 @@ void C_vt62B5A0::TownBell_5A38C0(int id)
                 }
             }
             if (t >= 0 && d <= r) {
-                units[i]->M_538150(1);
+                units[i]->Alert_538150(1);
                 units[i]->Garrison_308(bld[t], bld[t]->x_38, bld[t]->y_3c, 0, 1, 3);
                 cap[t]--;
                 used[i] = 1;
@@ -4862,7 +4862,7 @@ void C_vt62B5A0::Inc_5A5190(int a1)
     count_1c04++;
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
-            g_66db74->M_49BBB0(n->obj_00);
+            g_66db74->Remove_49BBB0(n->obj_00);
 }
 
 MATCH_FUNC(0x5A51E0)
@@ -4871,7 +4871,7 @@ void C_vt62B5A0::Dec_5A51E0(int a1)
     count_1c04--;
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
-            g_66db74->M_49B660(n->obj_00);
+            g_66db74->Add_49B660(n->obj_00);
 }
 
 MATCH_FUNC(0x5A4800)
@@ -4997,7 +4997,7 @@ MATCH_FUNC(0x5A4B70)
 char C_vt62B5A0::Sell_5A4B70(unsigned char res)
 {
     float have = 0;
-    Base_4AC3E0(res, &have);
+    GetRecord_4AC3E0(res, &have);
     if ((float)count_1c24 <= have) {
         float rate;
         world_8c->GetRate_5CE1C0(res, &rate);
@@ -5023,7 +5023,7 @@ char C_vt62B5A0::Buy_5A4C50(unsigned char res)
     int amt = count_1c24;
     if (amt >= 1) {
         float gold;
-        Base_4AC3E0(3, &gold);
+        GetRecord_4AC3E0(3, &gold);
         float rate;
         world_8c->GetRate_5CE1C0(res, &rate);
         if (rate > 0.0f) {
@@ -5403,13 +5403,13 @@ MATCH_FUNC(0x5A5840)
 void C_vt62B5A0::M_5A5840(int a, TB5Obj* o)
 {
 #ifndef MATCHED_NATIVE
-    TB5Obj130Res* r = o->obj_130->Get_406180(0x83);
+    TB5Obj130Res* r = o->obj_130->FindByType_406180(0x83);
     if (r) {
         r->SetInt_548110(a);
         return;
     }
     o->Make_310(0x83);
-    r = o->obj_130->Get_406180(0x83);
+    r = o->obj_130->FindByType_406180(0x83);
     if (r)
         r->SetInt_548110(a);
 #endif

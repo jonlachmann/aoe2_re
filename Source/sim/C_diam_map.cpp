@@ -60,7 +60,7 @@ void C_diam_map::SetRedraw_5C3210(int v)
     if (v && visible_70 && active_6c) {
         int mode = g_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 5)
-            parent_40->M_4DA590(v);
+            parent_40->ShowGroup_4DA590(v);
     }
 }
 
@@ -383,7 +383,7 @@ void C_diam_map::DrawObjects_5C3730()
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
                     else if (m->kind_04 == 0x50 && (m->flags_200 & 1) && obj->sub_24
                              && obj->sub_24->count_04 > 0
-                             && obj->sub_24->M_49AEB0(-1, -1, 2, -1, -1, -1, -1, 4, 0) > 0)
+                             && obj->sub_24->Collect_49AEB0(-1, -1, 2, -1, -1, -1, -1, 4, 0) > 0)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
                     if (obj->master_08->class_97 == 4)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
@@ -668,7 +668,7 @@ void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, in
 {
     DmAct* act = obj->Act_52BDA0();
     if (act) {
-        int a = act->Get_412BD0();
+        int a = act->Order_412BD0();
         if (a != -1 && a == 700) {
             if (blink_17c)
                 DrawObj_5C4880(obj, c3, c3, 0);
@@ -796,7 +796,7 @@ int C_diam_map::LeftDown_5C4B20(int a1, int a2, int a3, int a4)
     int r = Click_5C4C00(1, a1, a2, a3, a4);
     if (r)
         return r;
-    return Base_5DE9E0(a1, a2, a3, a4);
+    return Slot40_5DE9E0(a1, a2, a3, a4);
 }
 
 MATCH_FUNC(0x5C4B90)
@@ -808,7 +808,7 @@ int C_diam_map::RightDown_5C4B90(int a1, int a2, int a3, int a4)
     int r = Click_5C4C00(0, a1, a2, a3, a4);
     if (r)
         return r;
-    return Base_5DEB80(a1, a2, a3, a4);
+    return Slot45_5DEB80(a1, a2, a3, a4);
 }
 
 // 0x5C4C00 — minimap click by the game's command mode (+0x1DC), map tile from
@@ -877,7 +877,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             return 1;
         }
         g_6645c4->PlaySound_4222C0(3, 0, 0);
-        view_154->M_5C5500();
+        view_154->ClearMarkers_5C5500();
         return 1;
     }
     case 0x82:

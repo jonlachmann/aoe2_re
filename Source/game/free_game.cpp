@@ -335,7 +335,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
         for (i = 0; i < n; i++) {
             C_vt61CE24* u = W43FAC0()->GetObject_5EA420(ids[i]);
             if (u) {
-                Vector3* p = &u->CopyE4_407CB0();
+                Vector3* p = &u->Position_407CB0();
                 c.x += p->x;
                 c.y += p->y;
                 c.z += p->z;
@@ -370,7 +370,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     if (ratio < 0.75f) {
         for (; placed < n && placed < g_667150; placed++) {
             out->Add_43F8F0(-1, t->id_04, 0, 0, (V43F8C0*)&g_667958_43E7F0[start],
-                            (V43F8C0*)&(*(Vector3*)&g_667958_43E7F0[start] - t->CopyE4_407CB0()));
+                            (V43F8C0*)&(*(Vector3*)&g_667958_43E7F0[start] - t->Position_407CB0()));
             if (++start >= g_667150)
                 start = 0;
         }
@@ -386,7 +386,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
                 for (i = 0; i < placed; i++) {
                     if (recs[i].a_00 == -1) {
                         Vector3 d;
-                        d = u->CopyE4_407CB0() - *(Vector3*)&recs[i].v_0c;
+                        d = u->Position_407CB0() - *(Vector3*)&recs[i].v_0c;
                         if ((float)sqrt(d.x * d.x + (Z43FAC0(d) * Z43FAC0(d))) < best_d) {
                             best = i;
                             best_d = (float)sqrt(d.x * d.x + d.z * d.z);
@@ -405,7 +405,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
                 zero.x = 0;
                 zero.y = 0;
                 zero.z = 0;
-                out->Add_43F8F0(ids[i], t->id_04, 0, 0, (V43F8C0*)&t->CopyE4_407CB0(), (V43F8C0*)&zero);
+                out->Add_43F8F0(ids[i], t->id_04, 0, 0, (V43F8C0*)&t->Position_407CB0(), (V43F8C0*)&zero);
             }
         }
     }
@@ -514,7 +514,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
             for (i = 0; i < placed; i++) {
                 if (recs[i].a_00 == -1) {
                     Vector3 d;
-                    d = u->CopyE4_407CB0() - *(Vector3*)&recs[i].v_0c;
+                    d = u->Position_407CB0() - *(Vector3*)&recs[i].v_0c;
                     if ((float)sqrt(d.x * d.x + (Z43FAC0(d) * Z43FAC0(d))) < best_d) {
                         best = i;
                         best_d = (float)sqrt(d.x * d.x + d.z * d.z);
@@ -594,7 +594,7 @@ class C433550 { public: char pad[0x190]; C433550(int hwnd, C43E740* p); };
 class C438120 { public: char pad[0x1168]; C438120(void* owner); };
 class C439CB0 { public: char pad[0x7f4]; C439CB0(void* owner); };
 class C423A70 { public: char pad[0x54c]; C423A70(); };
-class C440C40 { public: void M_440C40(); };
+class C440C40 { public: void LogTime_440C40(); };
 extern C440C40* g_669558o;
 struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
 #endif
@@ -902,7 +902,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     I32(0x1d9c) = 0;
     I32(0x10ec) = 0;
     I32(0x10e8) = 0;
-    g_669558o->M_440C40();
+    g_669558o->LogTime_440C40();
     I32(0x1e34) = t;
     I32(0x1298) = 0;
     I32(0x12a0) = 0;

@@ -160,5 +160,5 @@ int C_vt61F3CC::Notify_44BC70(void* who, int code, int a3, int a4)
             return 1;
         }
     }
-    return M_4A6360(who, code, a3, a4);
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }

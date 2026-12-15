@@ -34,8 +34,8 @@ void S45EDE0::Resize_45EDE0(int a1, int a2, int a3, int a4)
         height_30 = data[3];
     }
     if (primary_area_10 != 0)
-        primary_area_10->M_45FED0(width_2c, height_30, 0);
-    back_area_0c->M_45FED0(width_2c, height_30, 0);
+        primary_area_10->SetSize_45FED0(width_2c, height_30, 0);
+    back_area_0c->SetSize_45FED0(width_2c, height_30, 0);
 }
 
 MATCH_FUNC(0x5ECE5C)
@@ -319,7 +319,7 @@ extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, int* p
 
 // 0x45E4C0 — open the DirectDraw device: store the arguments, refuse
 // fullscreen==1, create IDirectDraw (+0x18) through the 0x5ECE5C thunk, enumerate
-// modes (M_45DF20(1)), set the cooperative level (windowed: NORMAL and require
+// modes (EnumModes_45DF20(1)), set the cooperative level (windowed: NORMAL and require
 // an 8-bpp desktop; else EXCLUSIVE|FULLSCREEN|ALLOWREBOOT + SetDisplayMode
 // w x h x 8), build a 256-entry palette (from the GDI palette or black) into
 // +0x24, then zero +0xB8 and load it into the palette (SetEntries, +0x18), create/attach the clipper (+0x20), build the
@@ -482,7 +482,7 @@ int C_cluster_45DF20::SetMode_45E7E0(int w, int h, int bpp)
     }
     CreateSurfaces_45EAE0();
     if (back_area_0c != 0)
-        back_area_0c->M_45FED0(width_2c, height_30, 0);
+        back_area_0c->SetSize_45FED0(width_2c, height_30, 0);
     SendMessageA(hwnd_04, 5, 0, (int)((unsigned short)w | ((unsigned int)(unsigned short)h << 16)));
     return 1;
 }

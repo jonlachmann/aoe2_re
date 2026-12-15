@@ -599,7 +599,7 @@ void C_pnl_scbr::DrawArrow_4B9A20(int id, int pressed, int* rect)
         parent_40->DrawBackground_3C(rect);
         return;
     }
-    render_area_20->Hook_460660((int)rect);
+    render_area_20->SetClipRect_460660((int)rect);
     shape_10c->FrameRect_51EB90(&x0, &y0, &x1, &y1, id);
     int x = (rect[2] - rect[0] + 1) / 2 - (x1 - x0 + 1) / 2 - x0 + rect[0];
     int y = (rect[3] - rect[1] + 1) / 2 - (y1 - y0 + 1) / 2 - y0 + rect[1];

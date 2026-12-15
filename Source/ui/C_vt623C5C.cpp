@@ -1,6 +1,6 @@
 // C_vt623C5C — bodies; the class lives in the authoritative C_vt623C5C.hpp.
 #include "C_vt623C5C.hpp"
-#include "sim/C_vt62C1E0.hpp"     // g_6645c4 and its inherited M_41F840
+#include "sim/C_vt62C1E0.hpp"     // g_6645c4 and its inherited CurrentPlayer_41F840
 #include "engine-late/C_vt62D238.hpp"
 
 // 0x4CC540 — constructor (13 args, ret 0x34): panel base ctor, keep the owner
@@ -151,7 +151,7 @@ C_vt623C5C_4CC540::C_vt623C5C_4CC540(TField20Obj* area, C_vt621F6C* parent, int 
     ((C_vt623C5C*)this)->SelectTool_4CD0F0(g_6645c4->field_1DC, g_6645c4->field_1DC);
 }
 
-// The player object returned by g_6645c4->M_41F840 is C_vt61E8A0; only this
+// The player object returned by g_6645c4->CurrentPlayer_41F840 is C_vt61E8A0; only this
 // member is needed here (the full class lives in game/C_vt61E8A0.cpp).
 class T4AD800Player {
 public:
@@ -338,7 +338,7 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
                     level = ((C_cluster_525610*)u->sprite_10)->MinType_526430();
                 else
                     level = 20;
-                u->M_408030();
+                u->Kill_408030();
                 if (!level)
                     view_fc->SetRedraw_20(2);
             }
@@ -383,10 +383,10 @@ void C_vt623C5C::SelectTool_4CD0F0(int a1, int a2)
         ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
         break;
     case 2:
-        view_fc->M_5D40F0(-1, -1, -1, -1);
+        view_fc->SetRect_5D40F0(-1, -1, -1, -1);
         break;
     case 3:
-        view_fc->M_5D40F0(-1, -1, -1, -1);
+        view_fc->SetRect_5D40F0(-1, -1, -1, -1);
         break;
     default:
         break;
@@ -394,25 +394,25 @@ void C_vt623C5C::SelectTool_4CD0F0(int a1, int a2)
     switch (a2)
     {
     case 1:
-        object_list_btn_108->M_4AF870();
+        object_list_btn_108->SelectRadio_4AF870();
         return;
     case 18:
-        obj_110->M_4AF870();
+        obj_110->SelectRadio_4AF870();
         return;
     case 14:
-        obj_10c->M_4AF870();
+        obj_10c->SelectRadio_4AF870();
         return;
     case 20:
-        obj_114->M_4AF870();
+        obj_114->SelectRadio_4AF870();
         return;
     case 2:
-        obj_114->M_4AF870();
+        obj_114->SelectRadio_4AF870();
         break;
     case 3:
-        obj_118->M_4AF870();
+        obj_118->SelectRadio_4AF870();
         break;
     default:
-        obj_104->M_4AF870();
+        obj_104->SelectRadio_4AF870();
         return;
     }
     ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();

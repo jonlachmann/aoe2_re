@@ -17,7 +17,7 @@ class C_mouseptr;                 // mouse pointer (ui/C_mouseptr.hpp)
 
 class T42FAE0 {
 public:
-    void M_42FAE0(char* buf, int size);
+    void SetHostOptions_42FAE0(char* buf, int size);
 };
 
 // Subobject at [this+0x1b0]: its thiscall at 0x42D210 reports whether the

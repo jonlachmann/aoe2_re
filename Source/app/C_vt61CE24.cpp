@@ -86,19 +86,19 @@ public:
 // 0x408C20 — one-argument call on the field at +0x130, zero when null.
 class Tc4060B0 {
 public:
-    int Other_4060B0(int a1);
+    int HasActionType_4060B0(int a1);
 };
 
 // 0x408830 — conditional call on the object referenced at +0x130.
 class T405F00 {
 public:
-    void Hook_405F00(int a1);     // unresolved callee at 0x405F00
+    void Prepend_405F00(int a1);     // unresolved callee at 0x405F00
 };
 
 // 0x408880 — conditional call on the object referenced at +0x130.
 class T405F50 {
 public:
-    void Hook_405F50(int a1);     // unresolved callee at 0x405F50
+    void Append_405F50(int a1);     // unresolved callee at 0x405F50
 };
 MATCH_FUNC(0x407D30)
 C_vt61CE24* C_vt61CE24::D_407D30(int flags)
@@ -225,7 +225,7 @@ MATCH_FUNC(0x408830)
 void C_vt61CE24::M_408830(int a1)
 {
     if (a1 != 0)
-        ((T405F00*)this->actions_130)->Hook_405F00(a1);
+        ((T405F00*)this->actions_130)->Prepend_405F00(a1);
 }
 // 0x408850 — vtable +0x318: clear the +0x130 list, then add a1 when non-null.
 MATCH_FUNC(0x408850)
@@ -233,18 +233,18 @@ void C_vt61CE24::SetAction_408850(void* a1)
 {
     actions_130->Clear_4058C0();
     if (a1)
-        ((T405F00*)actions_130)->Hook_405F00((int)a1);
+        ((T405F00*)actions_130)->Prepend_405F00((int)a1);
 }
 MATCH_FUNC(0x408880)
 void C_vt61CE24::M_408880(int a1)
 {
     if (a1 != 0)
-        ((T405F50*)this->actions_130)->Hook_405F50(a1);
+        ((T405F50*)this->actions_130)->Append_405F50(a1);
 }
 // 0x4088A0 — vtable +0xB0: clear the +0x130 action list unless 0x4060F0 says
 // it is busy.
 MATCH_FUNC(0x4088A0)
-void C_vt61CE24::M_4088A0()
+void C_vt61CE24::StopActions_4088A0()
 {
     if (!actions_130->IsBusy_4060F0())
         actions_130->Clear_4058C0();
@@ -252,29 +252,29 @@ void C_vt61CE24::M_4088A0()
 
 // 0x408960 — vtable +0x4C: clear the actions, base 0x52A460, reset slot +0x318.
 MATCH_FUNC(0x408960)
-void C_vt61CE24::M_408960(int a1)
+void C_vt61CE24::ChangeOwner_408960(int a1)
 {
-    M_4088A0();
-    Base_52A460(a1);
+    StopActions_4088A0();
+    ChangeOwner_52A460((T627094Owner*)a1);
     SetAction_408850(0);
 }
 
 // 0x408990 — vtable +0x60: update the action list (slot +0x18), then 0x48E8F0.
 MATCH_FUNC(0x408990)
-void C_vt61CE24::M_408990(int a1)
+void C_vt61CE24::Retype_408990(int a1)
 {
     actions_130->Update_18(a1);
-    M_48E8F0(a1);
+    Change_48E8F0(a1);
 }
 MATCH_FUNC(0x4089C0)
-bool C_vt61CE24::M_4089C0()
+bool C_vt61CE24::HasAction_4089C0()
 {
     return ((T4060A0*)this->actions_130)->Other_4060A0() ? true : false;
 }
 
 // 0x4089E0 — vtable +0x1E4: the current action's type, -1 when none.
 MATCH_FUNC(0x4089E0)
-int C_vt61CE24::M_4089E0()
+int C_vt61CE24::ActionType_4089E0()
 {
     T61CE24Action* e = actions_130->Cur_406170();
     if (!e)
@@ -298,7 +298,7 @@ struct T408A00Owner {
     T408A00World* world_8c;
 };
 MATCH_FUNC(0x408A00)
-bool C_vt61CE24::M_408A00()
+bool C_vt61CE24::IsIdle_408A00()
 {
     if (group_id_78 != -1) {
         T408A00Unit* u = ((T408A00Owner*)owner_int_0c)->world_8c->Find_5EB0F0(group_id_78);
@@ -329,12 +329,12 @@ public:
 };
 class T408A90List {
 public:
-    T408A90Entry* Get_406170();
+    T408A90Entry* CurrentAction_406170();
 };
 MATCH_FUNC(0x408A90)
-int C_vt61CE24::M_408A90()
+int C_vt61CE24::ActionTarget_408A90()
 {
-    T408A90Entry* e = ((T408A90List*)actions_130)->Get_406170();
+    T408A90Entry* e = ((T408A90List*)actions_130)->CurrentAction_406170();
     if (e)
         return e->V4C();
     return 0;
@@ -347,16 +347,16 @@ struct T408B90Entry {
     unsigned char byte_0c;        // +0x0C
 };
 MATCH_FUNC(0x408B90)
-unsigned char C_vt61CE24::M_408B90()
+unsigned char C_vt61CE24::ActionState_408B90()
 {
     if (((T4060A0*)actions_130)->Other_4060A0() == 1)
-        return ((T408B90Entry*)((T408A90List*)actions_130)->Get_406170())->byte_0c;
+        return ((T408B90Entry*)((T408A90List*)actions_130)->CurrentAction_406170())->byte_0c;
     return 0;
 }
 
 // 0x408BD0 — vtable +0x20C: current action's state + type, 0 when none.
 MATCH_FUNC(0x408BD0)
-int C_vt61CE24::M_408BD0()
+int C_vt61CE24::ActionKey_408BD0()
 {
     int r = 0;
     if (actions_130) {
@@ -369,7 +369,7 @@ int C_vt61CE24::M_408BD0()
 
 // 0x408C00 — vtable +0x244: current action's type, -1 when no list/action.
 MATCH_FUNC(0x408C00)
-int C_vt61CE24::M_408C00()
+int C_vt61CE24::CurActionType_408C00()
 {
     if (!actions_130)
         return -1;
@@ -380,10 +380,10 @@ int C_vt61CE24::M_408C00()
 }
 
 MATCH_FUNC(0x408C20)
-int C_vt61CE24::M_408C20(int a1)
+int C_vt61CE24::HasActionType_408C20(int a1)
 {
     if (this->actions_130)
-        return ((Tc4060B0*)this->actions_130)->Other_4060B0(a1);
+        return ((Tc4060B0*)this->actions_130)->HasActionType_4060B0(a1);
     return 0;
 }
 
@@ -414,14 +414,14 @@ void C_vt61CE24::NotifyAI_408C40(int kind, C_vt61CE24* target, float x, float y,
     unit_ai_6c->SetB_412BF0(b);
     if (target) {
         unit_ai_6c->Set_416DA0(target->id_04, *(short*)((char*)target->master_08 + 0x16), x, y, z);
-        unit_ai_6c->Notify_4199C0(a, b, CopyE4_407CB0(), target->id_04, target->CopyE4_407CB0());
+        unit_ai_6c->Notify_4199C0(a, b, Position_407CB0(), target->id_04, target->Position_407CB0());
     } else {
         unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
         Vector3 p;
         p.x = x;
         p.y = z;              // sic: the original passes (x, z, y)
         p.z = y;
-        unit_ai_6c->Notify_4199C0(a, b, CopyE4_407CB0(), -1, p);
+        unit_ai_6c->Notify_4199C0(a, b, Position_407CB0(), -1, p);
     }
     unit_ai_6c->Flush_416ED0();
 }
@@ -510,7 +510,7 @@ void C_vt61D704::M_411A30()
 }
 
 MATCH_FUNC(0x407FD0)
-void C_vt61CE24::M_407FD0(void* a1)
+void C_vt61CE24::Save_407FD0(void* a1)
 {
     sub_48C860(a1);
     sub_4BEBD0(a1, &this->byte_12c, 1);
@@ -523,28 +523,28 @@ void C_vt61CE24::Destroy_407E30()
 {
     if (this->actions_130 != 0)
         this->actions_130->Clear_4058C0();
-    this->Hook_526CA0();
+    this->C_vt627094::Destroy_526CA0();
 }
 
 MATCH_FUNC(0x407FB0)
-void C_vt61CE24::M_407FB0()
+void C_vt61CE24::Relink_407FB0()
 {
-    this->Hook_529AF0();
+    this->Relink_529AF0();
     this->actions_130->Clear_405860();
 }
 
 MATCH_FUNC(0x408010)
-void C_vt61CE24::M_408010(int a1)
+void C_vt61CE24::SetType_408010(int a1)
 {
     sub_48CB50(a1);
     this->actions_130->Clear_4058C0();
 }
 
 MATCH_FUNC(0x408030)
-void C_vt61CE24::M_408030()
+void C_vt61CE24::Kill_408030()
 {
     this->actions_130->Clear_4058C0();
-    this->Hook_52A990();
+    this->Kill_52A990();
 }
 
 MATCH_FUNC(0x407E80)
@@ -559,7 +559,7 @@ int C_vt61CE24::Init_407E80(int a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x408060)
-void C_vt61CE24::M_408060(void* a1, float a2, float a3, float a4)
+void C_vt61CE24::OrderTask_408060(void* a1, float a2, float a3, float a4)
 {
     if (a1 != (void*)this)
     {
@@ -587,7 +587,7 @@ public:
 // 1 when the action list already holds it; else queues a new move action,
 // notifies the unit AI and bumps the order counter.
 MATCH_FUNC(0x408200)
-char C_vt61CE24::M_408200(C_vt61CE24* target, float x, float y, float z)
+char C_vt61CE24::MoveTo_408200(C_vt61CE24* target, float x, float y, float z)
 {
 #ifndef MATCHED_NATIVE
     if (target != this) {
@@ -616,7 +616,7 @@ char C_vt61CE24::M_408200(C_vt61CE24* target, float x, float y, float z)
 
 // 0x408330 — vtable +0xAC: 0x408060 with mode 1.
 MATCH_FUNC(0x408330)
-void C_vt61CE24::M_408330(void* a1, float a2, float a3, float a4)
+void C_vt61CE24::OrderTaskMode1_408330(void* a1, float a2, float a3, float a4)
 {
     if (a1 != (void*)this)
     {
@@ -673,7 +673,7 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
                     if (task && (!first || first->type_06 != task->type_06)) {
-                        M_408010((int)o);
+                        SetType_408010((int)o);
                         break;
                     }
                 }
@@ -684,7 +684,7 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
     }
     if (!task && (short)a6 != -1)
         return;
-    void* cur = actions_130->Get_4061B0();
+    void* cur = actions_130->CurrentTask_4061B0();
     int done = 0;
     if (cur && task == cur) {
         if (actions_130->Can_406140(target, a2, a3, a4)) {
@@ -711,7 +711,7 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
     }
     if (((T408370Master*)master_08)->range_c4 > g_61c584) {
         NotifyAI_408C40(1, target, a2, a3, a4);
-        M_408200(target, a2, a3, a4);
+        MoveTo_408200(target, a2, a3, a4);
     }
 }
 
@@ -732,7 +732,7 @@ struct T4080A0Task {
 // 0x4080A0 — vtable +0xA4: task type this unit would get for a target/point
 // (trying the owner's other unit types of the same class), and its range.
 MATCH_FUNC(0x4080A0)
-int C_vt61CE24::M_4080A0(void* a1, float a2, float a3, float a4, float* a5)
+int C_vt61CE24::TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5)
 {
     *a5 = 0;
     if (a1 != (void*)this) {
@@ -768,7 +768,7 @@ int C_vt61CE24::M_4080A0(void* a1, float a2, float a3, float a4, float* a5)
 // 0x408680 — vtable +0xC8: the unit type (this one or another of the owner's
 // types of the same class) that has a task for the target/point.
 MATCH_FUNC(0x408680)
-void* C_vt61CE24::M_408680(void* a1, float a2, float a3, float a4)
+void* C_vt61CE24::TaskMaster_408680(void* a1, float a2, float a3, float a4)
 {
     if (a1 != (void*)this && ((T408370Master*)master_08)->b_10c) {
         if (((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
@@ -800,7 +800,7 @@ void* C_vt61CE24::MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5
                 && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                 task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                 if (task) {
-                    M_408010((int)o);
+                    SetType_408010((int)o);
                     break;
                 }
             }
@@ -810,9 +810,9 @@ void* C_vt61CE24::MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5
 }
 
 MATCH_FUNC(0x407E50)
-void C_vt61CE24::M_407E50(int a1, int a2, int a3, int a4, int a5)
+void C_vt61CE24::Reinit_407E50(int a1, int a2, int a3, int a4, int a5)
 {
-    this->Hook_48C240(a1, a2, a3, a4, a5);
+    this->Init_48C240(a1, a2, a3, a4, a5);
     this->byte_12c = 0;
 }
 
@@ -930,43 +930,43 @@ float C_vt61CE24::Get_407C70()
 }
 
 MATCH_FUNC(0x407C80)
-float C_vt61CE24::Get_407C80()
+float C_vt61CE24::Angle_407C80()
 {
     return angle_B8;
 }
 
 MATCH_FUNC(0x407C90)
-void C_vt61CE24::Set_407C90()
+void C_vt61CE24::ResetWaypoints_407C90()
 {
     waypointCount_DC = 0;
 }
 
 MATCH_FUNC(0x407CA0)
-int C_vt61CE24::Get_407CA0()
+int C_vt61CE24::WaypointCount_407CA0()
 {
     return waypointCount_DC;
 }
 
 MATCH_FUNC(0x407CB0)
-S407CB0Vec3 C_vt61CE24::CopyE4_407CB0()
+S407CB0Vec3 C_vt61CE24::Position_407CB0()
 {
     return position_E4;
 }
 
 MATCH_FUNC(0x407CE0)
-int C_vt61CE24::Get_407CE0()
+int C_vt61CE24::GetPath_407CE0()
 {
     return (int)path_108;
 }
 
 MATCH_FUNC(0x407CF0)
-int C_vt61CE24::Get_407CF0()
+int C_vt61CE24::MoveTime_407CF0()
 {
     return moveTime_114;
 }
 
 MATCH_FUNC(0x407D00)
-S407CB0Vec3 C_vt61CE24::CopyF0_407D00()
+S407CB0Vec3 C_vt61CE24::Forward_407D00()
 {
     return forward_F0;
 }
@@ -994,7 +994,7 @@ void C_vt61CE24::Wrap_408670()
 MATCH_FUNC(0x4088C0)
 unsigned char C_vt61CE24::Update_4088C0()
 {
-    unsigned char r = Base_48D490();
+    unsigned char r = Update_48D490();
     if (state_48 > 2) {
         if (actions_130->head_08)
             actions_130->Clear_4058C0();
@@ -1121,7 +1121,7 @@ MATCH_FUNC(0x48C430)
 int C_vt61CE24::Load_48C430(int fd, int a2)
 {
     Reset_492340(fd);
-    Base_41A280(fd, a2);
+    Load_41A280(fd, a2);
     byte_4e = 0x1e;
     sub_4BE980(fd, (char*)&trailRemainder_A8, 4);
     sub_4BE980(fd, (char*)&field_AC, 4);
@@ -1288,9 +1288,9 @@ struct T48CB20Proto {
 MATCH_FUNC(0x48CB20)
 void* C_vt61CE24::Corpse_48CB20()
 {
-    C_vt61CE24* u = Base_529AB0();
+    C_vt61CE24* u = (C_vt61CE24*)C_vt627094::Corpse_529AB0();
     if (u && ((T48CB20Proto*)u->master_08)->type_04 >= 30)
-        u->M_48D470(*(void**)&angle_B8);
+        u->SetAngle_48D470(*(void**)&angle_B8);
     return u;
 }
 
@@ -1723,7 +1723,7 @@ int C_vt61CE24::Path_48D820(int id, int a2, int a3, int a4, int a5, int a6)
     C_vt61CE24* u = ((T48D580Owner*)owner_int_0c)->f8c->Find_5EA420(id);
     if (!u)
         return 0;
-    return Path_4A7900(this, id, position_E4, u->CopyE4_407CB0(), a2, a3, a4, a5, 1, 0, a6);
+    return Path_4A7900(this, id, position_E4, u->Position_407CB0(), a2, a3, a4, a5, 1, 0, a6);
 }
 
 // Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
@@ -1804,7 +1804,7 @@ class T4A83B0Finder {
 public:
     unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, C_vt61CE24* u, int a6, int a7,
                               int a8, int a9, int a10, void* pts, int a12);
-    void M_4A9A00(void* out);
+    void CopyIds_4A9A00(void* out);
 };
 extern T4A83B0Finder g_66FA50;
 // 0x48DA30 — vtable +0x1C8: pathfind (0x66FA50) to object id when both lie
@@ -1844,7 +1844,7 @@ int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
     int r = g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, (int)u->world_x_38, (int)u->world_y_alias_3c,
                                  this, a2, id, a3, a4, a5, &pts, 0);
     if (a5 != -1)
-        g_66FA50.M_4A9A00(a6);
+        g_66FA50.CopyIds_4A9A00(a6);
     return r;
 }
 
@@ -2054,7 +2054,7 @@ float C_vt61CE24::Get_48E2D0()
 MATCH_FUNC(0x48E300)
 unsigned char C_vt61CE24::M_48E300()
 {
-    int s = M_408B90();
+    int s = ActionState_408B90();
     if (s == 6 || s == 7)
         return 0;
     return byte_D4;
@@ -2067,7 +2067,7 @@ void C_vt61CE24::SetByte_48E330(unsigned char v)
 }
 
 MATCH_FUNC(0x48E340)
-int C_vt61CE24::Get_48E340(int index)
+int C_vt61CE24::Waypoint_48E340(int index)
 {
     if (index < 0 || index >= this->waypointCount_DC)
         return 0;
@@ -2078,7 +2078,7 @@ int C_vt61CE24::Get_48E340(int index)
 // 0x48E370 — vtable +0x1EC: append a waypoint record (x, z, y order), growing
 // the array; coordinates too close to a tile edge are moved to the centre.
 MATCH_FUNC(0x48E370)
-int C_vt61CE24::AddRec_48E370(float x, float y, float z)
+int C_vt61CE24::AddWaypoint_48E370(float x, float y, float z)
 {
     if (waypointCount_DC >= waypointCapacity_E0) {
         if (waypointCapacity_E0 == 0 && !GrowWaypoints_48E4F0(5))
@@ -2102,7 +2102,7 @@ int C_vt61CE24::AddRec_48E370(float x, float y, float z)
 // 0x48E4C0 — vtable +0x1F4: free the 12-byte record array.
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x48E4C0)
-void C_vt61CE24::Clear_48E4C0()
+void C_vt61CE24::ClearWaypoints_48E4C0()
 {
     if (waypoints_D8) {
         sub_5F90B0(waypoints_D8);
@@ -2286,7 +2286,7 @@ void C_vt61CE24::Turn_48E940(int steps)
     }
     while (a >= 6.2831853)
         a -= 6.2831855f;
-    M_48D470(*(void**)&a);
+    SetAngle_48D470(*(void**)&a);
 }
 
 // 0x48E9F0 — vtable +0x210: world time at the end of the path (sum over all
@@ -2366,7 +2366,7 @@ public:
     Vector3 GetAt_4A6EE0(int i);
     int PushFront_4A6F50(const Vector3& p);
     int Append_4A6FF0(const Vector3& p);
-    void M_4A7270(int a, int b);
+    void SetIndex_4A7270(int a, int b);
     void ComputeLength_4A70C0();
     int M_4A7140(int a1, int a2);
     int FindIndex_4A7240(int id);
@@ -2428,19 +2428,19 @@ int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6
             ((T48EAE0Path*)path_108)->f20 = a5;
             ((T48EAE0Path*)path_108)->f24 = a1;
         }
-        p->M_4A7270(((T48EAE0Path*)pendingPath_10C)->pts_10->f30, ((T48EAE0Path*)pendingPath_10C)->pts_10->f2c);
+        p->SetIndex_4A7270(((T48EAE0Path*)pendingPath_10C)->pts_10->f30, ((T48EAE0Path*)pendingPath_10C)->pts_10->f2c);
         if (((T48EAE0Path*)pendingPath_10C)->f04) {
             ((T48EAE0Path*)path_108)->M_4A6B50(((T48EAE0Path*)pendingPath_10C)->f04, ((T48EAE0Path*)pendingPath_10C)->f08);
             ((T48EAE0Path*)pendingPath_10C)->f04 = 0;
         }
         ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
-        Set_407C90();
+        ResetWaypoints_407C90();
     } else {
         if (a8 == -1)
             p->PushFront_4A6F50(position_E4);
         for (int i = 0; i < waypointCount_DC; i++)
             p->Append_4A6FF0(*(Vector3*)((char*)waypoints_D8 + i * 12));
-        Set_407C90();
+        ResetWaypoints_407C90();
         if (pendingPath_10C)
             ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
         if (a8 == -1) {
@@ -2624,7 +2624,7 @@ void C_vt61CE24::SetPathVel_48F3C0(Vector3* v)
 }
 
 MATCH_FUNC(0x48F470)
-float C_vt61CE24::M_48F470()
+float C_vt61CE24::PathZ_48F470()
 {
     if (mover_110 != 0)
         return *(float*)((char*)mover_110 + 8);
@@ -2647,7 +2647,7 @@ void C_vt61CE24::SetPathZ_48F490(float a)
 }
 
 MATCH_FUNC(0x48F520)
-float C_vt61CE24::M_48F520()
+float C_vt61CE24::PathSpeed_48F520()
 {
     if (mover_110 != 0)
         return *(float*)((char*)mover_110 + 0x14);
@@ -2780,6 +2780,13 @@ MATCH_FUNC(0x48F970)
 int C_vt61CE24::Get_48F970()
 {
     return id_04;
+}
+
+// 0x48F980 — slot +0x2A4 body: tail-call forwarder to 0x48F990.
+MATCH_FUNC(0x48F980)
+int C_vt61CE24::Follow_48F980()
+{
+    return FollowPath_48F990();
 }
 
 #ifndef MATCHED_NATIVE
@@ -3356,7 +3363,7 @@ int C_vt61CE24::FollowPath_48F990()
                             if (c != 3 && c != 0x1b && c != 0x27 && c != 0x34)
                                 continue;
                         }
-                        if (pts->time_1c < (unsigned int)o->Get_407CF0()) {
+                        if (pts->time_1c < (unsigned int)o->MoveTime_407CF0()) {
                             added++;
                             if (nblk < 256) {
                                 g_66dbc0[nblk] = o->id_04;
@@ -3498,11 +3505,11 @@ int C_vt61CE24::Avoid_4915B0(Vector3* pos)
             *pos = position_E4;
             return hits;
         }
-        if (position_E4.x < o->CopyE4_407CB0().x)
+        if (position_E4.x < o->Position_407CB0().x)
             ov.x = hi.x - olo.x;
         else
             ov.x = ohi.x - lo.x;
-        if (position_E4.z < o->CopyE4_407CB0().z)
+        if (position_E4.z < o->Position_407CB0().z)
             ov.z = hi.z - olo.z;
         else
             ov.z = ohi.z - lo.z;
@@ -3787,7 +3794,7 @@ void C_vt61CE24::Goto_492350(int x0, int y0, int x1, int y1)
     if (M_48CB90())
         return;
     if (Near_4923D0(x0, y0, x1, y1, &x, &y))
-        M_408200(0, (float)x + 0.5f, (float)y + 0.5f, world_z_40);
+        MoveTo_408200(0, (float)x + 0.5f, (float)y + 0.5f, world_z_40);
 }
 
 // Distance from the unit to a point (0x52B510) and the map size behind the
@@ -3960,7 +3967,7 @@ MATCH_FUNC(0x52A440)
 void C_vt61CE24::M_52A440(int v)
 {
     if (sprite_list_18 != 0)
-        ((T41A820*)sprite_list_18)->Other_41A820(v);
+        ((T41A820*)sprite_list_18)->Remove_41A820(v);
 }
 
 
@@ -4032,8 +4039,8 @@ public:
 };
 class T5336C0Sprites {
 public:
-    void M_41A760(int id, int a, int b, int c, short d);
-    void Other_41A820(int id);
+    void Add_41A760(int id, int a, int b, int c, short d);
+    void Remove_41A820(int id);
     void Set_41AC00(int id, unsigned char v);
 };
 class T5336C0Check4175B0 { public: int Check_4175B0(); };
@@ -4144,12 +4151,12 @@ unsigned char C_vt627844::Update_5336C0()
         if (ai_6c && ((T5336C0Check4175B0*)ai_6c)->Check_4175B0() && !((T5336C0Check4060A0*)actions_130)->Check_4060A0()) {
             if (!overlayShown_19D) {
                 int id = ((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac];
-                ((T5336C0Sprites*)sprite_list_18)->M_41A760(id, 0x3c, 0, 0, facet_35);
+                ((T5336C0Sprites*)sprite_list_18)->Add_41A760(id, 0x3c, 0, 0, facet_35);
                 ((T5336C0Sprites*)sprite_list_18)->Set_41AC00(id, 2);
                 overlayShown_19D = 1;
             }
         } else if (overlayShown_19D) {
-            ((T5336C0Sprites*)sprite_list_18)->Other_41A820(((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac]);
+            ((T5336C0Sprites*)sprite_list_18)->Remove_41A820(((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac]);
             overlayShown_19D = 0;
         }
     }
@@ -4284,7 +4291,7 @@ void C_vt61CE24::M_52AF30()
 }
 
 MATCH_FUNC(0x48D470)
-void C_vt61CE24::M_48D470(void* p)
+void C_vt61CE24::SetAngle_48D470(void* p)
 {
     *(void**)((char*)this + 0xb8) = p;
     SyncFacing_48CE80();

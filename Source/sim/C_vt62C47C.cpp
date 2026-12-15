@@ -54,7 +54,7 @@ public:
     char pad_ac[0x102c - 0xac];
     T5C2100Tech* tech_102c;       // +0x102C
     void Tech_59FAD0(int a1, char flag);
-    void M_59FB00(int a);
+    void Age_59FB00(int a);
 };
 class T5C2100World {
 public:
@@ -722,10 +722,10 @@ void C_vt62C47C::ApplyPlayerLists_5C21F0(T5C2100Player* p)
     p->tech_102c->Sweep_591290();
     if (g_6645c4->gameMode_1D8 != 7) {
         switch (f51e4[idx]) {
-        case 1: p->M_59FB00(0x19); break;
-        case 2: p->M_59FB00(0x17); break;
-        case 3: p->M_59FB00(0x18); break;
-        case 4: p->M_59FB00(0x27); break;
+        case 1: p->Age_59FB00(0x19); break;
+        case 2: p->Age_59FB00(0x17); break;
+        case 3: p->Age_59FB00(0x18); break;
+        case 4: p->Age_59FB00(0x27); break;
         }
     }
     if (flag == 1)
@@ -768,14 +768,14 @@ public:
     char pad_5230[0x61f0 - 0x5230];
     int f61f0;                    // +0x61F0
     int f61f4;                    // +0x61F4
-    void M_5C1480();
+    void Init_5C1480();
 };
 MATCH_FUNC(0x5C0AA0)
 C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(int a1) : T4CD4D0Base(a1)
 {
     ((C_vt62C47C*)this)->Init_5C1270();
     ((C_vt62C47C*)this)->Reset_5C1440();
-    M_5C1480();
+    Init_5C1480();
     f5224 = 0;
     f5228 = 900;
     f522c = 9000;
@@ -826,7 +826,7 @@ public:
     int f61b0[16];                // +0x61B0
     int f61f0;                    // +0x61F0
     int f61f4;                    // +0x61F4
-    void M_5C1480();
+    void Init_5C1480();
 };
 
 // 0x5C0BB0 — load ctor: base 0x4CD5C0(fd, a2), vptr 0x62C47C, table resets,
@@ -838,7 +838,7 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
     int tmp = 0;
     int i;
     ((C_vt62C47C*)this)->Reset_5C1440();
-    M_5C1480();
+    Init_5C1480();
     ((C_vt62C47C*)this)->Clear_5C12F0();
     f5224 = 0;
     f5228 = 900;

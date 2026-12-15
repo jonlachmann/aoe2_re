@@ -111,7 +111,7 @@ int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
         }
         break;
     }
-    return Base_417A40(m, a2);
+    return Notify_417A40(m, a2);
 }
 #endif
 
@@ -146,7 +146,7 @@ int C_vt629FD8::Update_584B90(int a1)
     }
     void* obj = Lookup_419790(id);
     if (id != -1 && obj) {
-        if (range < 0.0f || unit_04->Dist_52B460(obj) <= range) {
+        if (range < 0.0f || unit_04->Dist_52B460((C_vt627094*)obj) <= range) {
             V_58(id, 0);
             f1a0 = saved;
             return 6;

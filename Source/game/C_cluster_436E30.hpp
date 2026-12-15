@@ -36,7 +36,7 @@ extern unsigned int* g_77227c[];
 extern float g_61c598;
 class T436E30Vis {
 public:
-    void M_5DCEF0(int a, int b, int x, int y, int c, int d,
+    void Update_5DCEF0(int a, int b, int x, int y, int c, int d,
                   unsigned int o, unsigned int n, void* p);
 };
 extern T436E30Vis* g_772278;

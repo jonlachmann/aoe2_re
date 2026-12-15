@@ -36,10 +36,10 @@ public:
     virtual void Vt_00();
     int M_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11, int a12, int a13, int a14, int a15, int a16);
-    void M_4BB9E0(int a1, int a2);
+    void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
-    int M_4D6A50(char* text);
-    void M_4BBA80(int a1, int a2);
+    int SetTextResetTimer_4D6A50(char* text);
+    void SetTextColors_4BBA80(int a1, int a2);
 };
 MATCH_FUNC(0x4D6930)
 C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, int h, int delay,
@@ -51,10 +51,10 @@ C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, 
     field_1a8 = 0;
     field_1bc = 0;
     if (M_4BA310(area, parent, x, y, w, h, f0, f4, f8, 0, 0, 0, 0, 0, 0, 0)) {
-        M_4BB9E0(3, 0);
+        SetAlign_4BB9E0(3, 0);
         M_4BBA20(1);
-        M_4D6A50(text);
-        M_4BBA80(field_138, field_13c);
+        SetTextResetTimer_4D6A50(text);
+        SetTextColors_4BBA80(field_138, field_13c);
     }
 }
 

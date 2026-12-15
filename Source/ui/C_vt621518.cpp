@@ -90,14 +90,14 @@ C_vt621518_4879E0::~C_vt621518_4879E0()
 // 0x487A30 — two chained helper calls.
 class T407E30 {
 public:
-    void Other_407E30();
+    void Destroy_407E30();
 };
 extern void __cdecl sub_488120();
 MATCH_FUNC(0x487A30)
 void C_vt621518::M_487A30()
 {
     sub_488120();
-    ((T407E30*)this)->Other_407E30();
+    ((T407E30*)this)->Destroy_407E30();
 }
 
 #ifndef MATCHED_NATIVE
@@ -213,7 +213,7 @@ struct T621518Owner {
     char pad_00[0x74]; T621518Master** masters_74;
     char pad_78[0x8c - 0x78]; T621518World* world_8c;
 };
-class T621518Queue { public: void M_405F00(void* t); };
+class T621518Queue { public: void Prepend_405F00(void* t); };
 class C_vt621518;
 class T621518Task {             // 0x406550 (C_vt61CC40 target task)
 public:
@@ -244,7 +244,7 @@ void C_vt621518::TargetObj_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4
     field_164 = a4;
     T621518Task* t = new T621518Task(this, a1, (int)a2, a2->x_38, a2->y_3c, a2->z_40);
     if (t)
-        queue_130->M_405F00(t);
+        queue_130->Prepend_405F00(t);
     field_170 = a3;
     if (a1)
         target_178 = a1->id_04;
@@ -258,7 +258,7 @@ void C_vt621518::TargetPoint_487D10(C_vt621518* a1, float x, float y, float z, i
 {
     T621518Task* t = new T621518Task(this, a1, a7, x, y, z);
     if (t)
-        queue_130->M_405F00(t);
+        queue_130->Prepend_405F00(t);
     field_164 = a6;
     field_170 = a5;
     if (a1)
@@ -325,7 +325,7 @@ float C_vt621518::M_488000(int a)
         field_c0 = 0;
         return -99.9f;
     }
-    return Base_48D400(a);
+    return SetZ_48D400(a);
 }
 
 // 0x488030 — make the master private (clone via +0x20) and copy src's

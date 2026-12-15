@@ -16,7 +16,7 @@ public:
     char pad_00[0x18];
     int field_18;                 // +0x18 width
     int field_1c;                 // +0x1C height
-    void M_460880(TField20Obj* area, int x, int y, int a4, int a5);
+    void Blt_460880(TField20Obj* area, int x, int y, int a4, int a5);
 };
 
 // Button object created by 0x4A3DE0: 0x2D4 bytes, ctor 0x4AF0E0.
@@ -29,14 +29,14 @@ public:
     int M_4AF2E0(TField20Obj* area, int parent, int x, int y, int w, int h,
                  int a7, int font, int a9, int id);
     void M_4B0EA0(int sound);
-    void M_4AF3A0(int text, int c0, int c1, int c2, int a5, int a6);
-    void M_4AF510(int a1, int text2);
-    void M_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
-    void M_4AF800(int index, int a, int b);
-    void M_4AF830(int index, int a, int b);
-    void M_4AF490(int a1);        // used by 0x4A4010
-    void M_5AED50(int a1);        // used by 0x4A4010/0x4A4270
-    void M_4AF4D0(int index, int shape, int frame); // used by 0x4A4010/0x4A4270
+    void Setup_4AF3A0(int text, int c0, int c1, int c2, int a5, int a6);
+    void SetText_4AF510_4AF510(int a1, int text2);
+    void SetBevel_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
+    void SetTextColors_4AF800(int index, int a, int b);
+    void SetHiTextColors_4AF830(int index, int a, int b);
+    void SetMultiState_4AF490(int a1);        // used by 0x4A4010
+    void SetInt_5AED50(int a1);        // used by 0x4A4010/0x4A4270
+    void SetShape_4AF4D0(int index, int shape, int frame); // used by 0x4A4010/0x4A4270
 };
 
 // Text panel created by 0x4A4600 (0x1A8 bytes, ctor 0x4B9F70) and list panel

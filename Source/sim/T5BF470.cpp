@@ -117,15 +117,15 @@ extern void __cdecl sub_5F90B0(void* p);                 // free
 class T5BF470Cond {                                        // S5BDBD0
 public:
     void D_4378C0();                                       // folded empty dtor
-    unsigned char M_5BD640(int time, void* owner);         // evaluate (0 / 1 / 2)
-    char M_5BDC20(void* owner, int a2, int a3, int a4);    // valid
+    unsigned char Check_5BD640(int time, void* owner);         // evaluate (0 / 1 / 2)
+    char Valid_5BDC20(void* owner, int a2, int a3, int a4);    // valid
     void Save_5BD600(int fd);
 };
 class T5BF470Eff {                                         // S5BE940
 public:
     void D_5BDF70();                                       // free the strings
-    void M_5BE0A0(void* owner);                            // execute
-    char M_5BEC70(void* owner, int a2, int a3, int a4, int a5, int a6); // valid
+    void Execute_5BE0A0(void* owner);                            // execute
+    char Valid_5BEC70(void* owner, int a2, int a3, int a4, int a5, int a6); // valid
     void Adjust_5BEC40(int removed);
     void Save_5BDFB0(int fd);
 };
@@ -209,7 +209,7 @@ void T5BF470::Tick_5BF470(int n)
     timer_38 += n;
     int i;
     for (i = 0; i < count_20; i++) {
-        int r = COND_5BF470(i)->M_5BD640(timer_38, OWNER_5BF470->owner_00);
+        int r = COND_5BF470(i)->Check_5BD640(timer_38, OWNER_5BF470->owner_00);
         if (r == 0)
             break;
         if (r == 2) {
@@ -223,7 +223,7 @@ void T5BF470::Tick_5BF470(int n)
     }
     if (i == count_20) {
         for (i = 0; i < count_30; i++)
-            EFF_5BF470(i)->M_5BE0A0(OWNER_5BF470->owner_00);
+            EFF_5BF470(i)->Execute_5BE0A0(OWNER_5BF470->owner_00);
         timer_38 = 0;
         if (!loop_4) {
             state_0 = 2;
@@ -537,11 +537,11 @@ char T5BF470::Check_5BFC40()
         return 0;
     int i;
     for (i = 0; i < count_30; i++) {
-        if (!EFF_5BF470(i)->M_5BEC70(OWNER_5BF470->owner_00, 0, 0, 0, 0, 0))
+        if (!EFF_5BF470(i)->Valid_5BEC70(OWNER_5BF470->owner_00, 0, 0, 0, 0, 0))
             return 0;
     }
     for (i = 0; i < count_20; i++) {
-        if (!COND_5BF470(i)->M_5BDC20(OWNER_5BF470->owner_00, 0, 0, 0))
+        if (!COND_5BF470(i)->Valid_5BDC20(OWNER_5BF470->owner_00, 0, 0, 0))
             return 0;
     }
     return 1;

@@ -1153,7 +1153,7 @@ struct Tile55D580 {
     Obj55D580** objs_14;        // +14
     char pad_18[0x1c - 0x18];
 };
-struct MapSize55D580 { int Get_47D9F0(); int Get_47DA00(); };
+struct MapSize55D580 { int Get_47D9F0(); int GetX_47DA00(); };
 struct Map55D580 { char pad_00[0x8e8c]; Tile55D580** rows_8e8c; };
 struct World55D580 { char pad_00[0x34]; Map55D580* map_34; };
 struct Own55D580 {
@@ -1254,7 +1254,7 @@ int V55D580::Update_55D580(int a1)
     if (t - f2058 > 120000) {
         if (Explored_567BF0() < 0.05f) {
             GWorld55D580* w = W55D580();
-            Mark_55E640(0, 0, w->map_34->Get_47D9F0(), w->map_34->Get_47DA00());
+            Mark_55E640(0, 0, w->map_34->Get_47D9F0(), w->map_34->GetX_47DA00());
         }
         f2058 = t;
     }
@@ -2376,7 +2376,7 @@ int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
                 ((C_cluster_55FA40*)(pl->ai_1068 + 0x1658))->NoteObject_55FF90(p, 1);
         }
     }
-    int added = M_562F20(p);
+    int added = Note_562F20(p);
     list_2c0.AddInline(p->id_4);
     if (IsType_560430(type) == 1) {
         list_2d0.AddInline(p->id_4);

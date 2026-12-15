@@ -284,7 +284,7 @@ not_bld:
             return 0;
         }
     }
-    return Base_58A3C0(actor, master, target, a4, a5, a6, -1, 0);
+    return Find_58A3C0(actor, master, target, a4, a5, a6, -1, 0);
 #else
     return 0;
 #endif

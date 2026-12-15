@@ -10,8 +10,8 @@
 #ifndef MATCHED_NATIVE
 class T547190Sound {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 class T547190Unit {
 public:
@@ -44,8 +44,8 @@ C_vt628C60_547190::C_vt628C60_547190(int file, int unit)
 {
     code_04 = 0x84;
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 
@@ -85,8 +85,8 @@ C_vt628C60_547240::C_vt628C60_547240(T547190Unit* unit, int target, int obj)
         z_28 = -1.0f;
     }
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 

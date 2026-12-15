@@ -204,7 +204,7 @@ void C_vt61DEB8::M_41B580(short a1, int x, int y, int a4, int a5,
 {
     if (!field_04)
         return;
-    ((C_vt61DEB8_Drawer*)field_04)->M_525E50(a1, field_14, x_0c + x, y_10 + y,
+    ((C_vt61DEB8_Drawer*)field_04)->Draw_525E50(a1, field_14, x_0c + x, y_10 + y,
                                              a4, a5);
     if (field_22) {
         ((C_vt61DEB8_Drawer*)field_04)->Shadow_525880(field_20, field_14, a1,
@@ -251,7 +251,7 @@ short C_vt61DEB8::Get_41B670(short a1)
 {
     short r = 0;
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->M_525A40(a1, field_14, &r);
+        ((C_vt61DEB8_Drawer*)field_04)->Frame_525A40(a1, field_14, &r);
     return r;
 }
 
@@ -260,7 +260,7 @@ char C_vt61DEB8::M_41B6A0(int a1, int a2, int a3, int a4, int a5)
 {
     if (!field_04)
         return 0;
-    return ((C_vt61DEB8_Drawer*)field_04)->M_526160(a1, a2, a3, a4, a5, field_14);
+    return ((C_vt61DEB8_Drawer*)field_04)->Box_526160(a1, a2, a3, a4, a5, field_14);
 }
 
 MATCH_FUNC(0x41B6E0)

@@ -4,5 +4,5 @@
 
 class T4734D0 {
 public:
-    void Other_4734D0();
+    void Dtor_4734D0();
 };

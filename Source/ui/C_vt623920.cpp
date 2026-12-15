@@ -107,7 +107,7 @@ C_vt623920* C_vt623920::D_4C3B40(int flags)
 // ---- vtable-0x623920 row class: types and layout live in ui/C_vt623920.hpp ----
 class T4C3World {
 public:
-    void M_481BA0(int a1, int a2, int a3, int a4, unsigned short a5,
+    void Paint_481BA0(int a1, int a2, int a3, int a4, unsigned short a5,
                   unsigned short a6, char a7, int a8, int a9);
 };
 class S5EC700 {
@@ -169,7 +169,7 @@ char C_vt623920::Generate_4C3C20()
     {
         unsigned short x1 = width - 1;
         unsigned short y1 = height - 1;
-        ((T4C3World*)map)->M_481BA0(
+        ((T4C3World*)map)->Paint_481BA0(
             (int)*(void**)map_38->players_4c, (int)map_38, 0, 0,
             x1, y1, 1, 0, 0);
     }

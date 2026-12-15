@@ -306,12 +306,12 @@ C_vt620A64_46AB90::~C_vt620A64_46AB90()
                         u->M_4921F0();
                     }
                     if (g->pending_F4 == 1 && g->order_33C != -1) {
-                        u->M_4088A0();
+                        u->StopActions_4088A0();
                         u->Stop_48F830();
                         if (t)
-                            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+                            u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                         else
-                            u->M_408060(0, g->pos_354[0], g->pos_354[2], 0);
+                            u->OrderTask_408060(0, g->pos_354[0], g->pos_354[2], 0);
                     }
                 }
             }
@@ -623,15 +623,15 @@ int C_vt620A64::Update_46B270()
                 continue;
             int k = form_F0->Find_465BB0(ids_D8[i]);
             if (k == -1) {
-                if (u->M_408C20(1) == 0 && u->M_408B90() != 4 && u->M_408B90() != 5
-                    && u->M_408B90() != 11 && u->Moving_48F7F0() == 1)
+                if (u->HasActionType_408C20(1) == 0 && u->ActionState_408B90() != 4 && u->ActionState_408B90() != 5
+                    && u->ActionState_408B90() != 11 && u->Moving_48F7F0() == 1)
                     u->Stop_48F830();
                 continue;
             }
             if (pending_F4 == 1 && vals_3A0[i] < 5.0f)
                 continue;
             if (recs_DC[i].id_00 == 1) {
-                Scan_48BAF0(u, u->CopyE4_407CB0(), slots[k].pos_1c, ids_D8, count_D0, 1, 1.0f);
+                Scan_48BAF0(u, u->Position_407CB0(), slots[k].pos_1c, ids_D8, count_D0, 1, 1.0f);
                 if (g_66e3f4 <= 0) {
                     u->Halt_48F170();
                 } else {
@@ -670,9 +670,9 @@ int C_vt620A64::Update_46B270()
         } else {
             u->UseC8_4921D0();
             Vector3 d;
-            d = u->CopyE4_407CB0() - *(Vector3*)&recs_DC[i].c_24;
+            d = u->Position_407CB0() - *(Vector3*)&recs_DC[i].c_24;
             recs_DC[i].b_18.z -= (float)sqrt(d.x * d.x + d.z * d.z);
-            *(Vector3*)&recs_DC[i].c_24 = u->CopyE4_407CB0();
+            *(Vector3*)&recs_DC[i].c_24 = u->Position_407CB0();
         }
     }
     g_652bb8 = -1;
@@ -900,7 +900,7 @@ int C_vt620A64::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
                 continue;
         }
         Vector3 d;
-        d = *pos - u->CopyE4_407CB0();
+        d = *pos - u->Position_407CB0();
         if (d.Magnitude() < best) {
             bestId = ids_D8[i];
             best = d.Magnitude();
@@ -938,7 +938,7 @@ int C_vt620A64::Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_cluster_
                 continue;
         }
         Vector3 d;
-        d = *pos - u->CopyE4_407CB0();
+        d = *pos - u->Position_407CB0();
         if (d.Magnitude() < best) {
             bestId = ids_D8[i];
             best = d.Magnitude();
@@ -954,7 +954,7 @@ int C_vt620A64::CanJoin_46C4B0(int id)
     C_vt61CE24* u = World()->GetObject_5EA420(id);
     if (!u)
         return 0;
-    int k = u->M_408B90();
+    int k = u->ActionState_408B90();
     if (k != 0 && k != 1 && k != 2 && k != 0xd && k != 3 && k != 0xe)
         return 0;
     if (u->AI_52BDA0() && ((T5BF820*)u->AI_52BDA0())->Id_5BF820() != -1)
@@ -1001,7 +1001,7 @@ int C_vt620A64::Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, floa
     *(Vector3*)&recs_DC[i].a_0c = pos;
     recs_DC[i].b_18.x = a5;
     recs_DC[i].b_18.z = a6;
-    *(Vector3*)&recs_DC[i].c_24 = u->CopyE4_407CB0();
+    *(Vector3*)&recs_DC[i].c_24 = u->Position_407CB0();
     return 1;
 }
 
@@ -1306,7 +1306,7 @@ void C_vt620A64::Refresh_46CE10(char force)
                 if (s != -1) {
                     Vector3 d;
                     TFormSlot* sl = form_F0->slots_0c;
-                    d = u->CopyE4_407CB0() - sl[s].pos_1c;
+                    d = u->Position_407CB0() - sl[s].pos_1c;
                     d.y = 0.0f;
                     if (d.Magnitude() > 20.0f) {
                         if (Remove_46BE70(ids_D8[i]) == 1) {
@@ -1318,7 +1318,7 @@ void C_vt620A64::Refresh_46CE10(char force)
                 }
             }
             n++;
-            Add46CE10(*(Vector3*)&goal_100, u->CopyE4_407CB0());
+            Add46CE10(*(Vector3*)&goal_100, u->Position_407CB0());
             float r = sub_465860(u);
             width_12C += r;
             if (i == 0 || r > radius_max_110)
@@ -1402,7 +1402,7 @@ void C_vt620A64::GoNearest_46D390()
         if (!u)
             continue;
         Vector3 d;
-        d = u->CopyE4_407CB0() - *(Vector3*)&goal_100;
+        d = u->Position_407CB0() - *(Vector3*)&goal_100;
         d.y = 0.0f;
         if (d.Magnitude() < best) {
             bestId = ids_D8[i];
@@ -1412,7 +1412,7 @@ void C_vt620A64::GoNearest_46D390()
     C_vt61CE24* t = World()->GetObject_5EA420(bestId);
     if (bestId != -1 && t) {
         path_130.Clear_469AB0();
-        SetGoal_08(t->CopyE4_407CB0());
+        SetGoal_08(t->Position_407CB0());
     } else {
         path_130.Clear_469AB0();
         SetGoal_08(*(Vector3*)&goal_100);
@@ -1434,7 +1434,7 @@ void C_vt620A64::FaceMembers_46D500()
     for (int i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
-            Add46D500(sum, u->CopyF0_407D00());
+            Add46D500(sum, u->Forward_407D00());
             n++;
         }
     }
@@ -1467,7 +1467,7 @@ void C_vt620A64::GoAhead_46D640(float k)
         if (!u)
             continue;
         Vector3 d;
-        d = u->CopyE4_407CB0() - p;
+        d = u->Position_407CB0() - p;
         d.y = 0.0f;
         if (d.Magnitude() < best) {
             bestId = ids_D8[i];
@@ -1477,7 +1477,7 @@ void C_vt620A64::GoAhead_46D640(float k)
     C_vt61CE24* t = World()->GetObject_5EA420(bestId);
     if (t) {
         Vector3 v;
-        v = t->CopyE4_407CB0();
+        v = t->Position_407CB0();
         path_130.Clear_469AB0();
         SetGoal_08(v);
     }
@@ -1504,7 +1504,7 @@ void C_vt620A64::M_46D7B0(float k)
     for (i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u)
-            Add46D500(sum, u->CopyE4_407CB0());
+            Add46D500(sum, u->Position_407CB0());
     }
     float fn = (float)count_D0;
     sum.x /= fn;
@@ -1528,13 +1528,13 @@ void C_vt620A64::M_46D7B0(float k)
             continue;
         float off;
         if (horiz == 1)
-            off = fabs(u->CopyE4_407CB0().z - sum.z);
+            off = fabs(u->Position_407CB0().z - sum.z);
         else
-            off = fabs(u->CopyE4_407CB0().x - sum.x);
+            off = fabs(u->Position_407CB0().x - sum.x);
         if (off < *(float*)&field_118 * 0.5f)
             g_66ccd8[n++] = u->id_04;
         Vector3 d;
-        d = u->CopyE4_407CB0() - p;
+        d = u->Position_407CB0() - p;
         d.y = 0.0f;
         if (d.Magnitude() < best) {
             bestId = u->id_04;
@@ -1552,13 +1552,13 @@ void C_vt620A64::M_46D7B0(float k)
             if (!u)
                 continue;
             Vector3 d;
-            d = u->CopyE4_407CB0() - p;
+            d = u->Position_407CB0() - p;
             d.y = 0.0f;
             if (d.Magnitude() < near_) {
                 near_ = d.Magnitude();
                 sel = g_66ccd8[i];
-                side = (float)sqrt((u->CopyE4_407CB0().z - sum.z) * (u->CopyE4_407CB0().z - sum.z)
-                    + (u->CopyE4_407CB0().x - sum.x) * (u->CopyE4_407CB0().x - sum.x));
+                side = (float)sqrt((u->Position_407CB0().z - sum.z) * (u->Position_407CB0().z - sum.z)
+                    + (u->Position_407CB0().x - sum.x) * (u->Position_407CB0().x - sum.x));
             }
         }
     }
@@ -1566,7 +1566,7 @@ void C_vt620A64::M_46D7B0(float k)
     float m;
     if (t) {
         Vector3 d;
-        d = t->CopyE4_407CB0() - p;
+        d = t->Position_407CB0() - p;
         m = (float)sqrt(d.x * d.x + d.z * d.z);
     }
     if (!t || (n == 0 && t->master_08->collision_x_34 * 2.0f < side && m > best)) {
@@ -1575,7 +1575,7 @@ void C_vt620A64::M_46D7B0(float k)
     }
     if (sel != -1 && t) {
         path_130.Clear_469AB0();
-        SetGoal_08(t->CopyE4_407CB0());
+        SetGoal_08(t->Position_407CB0());
     }
 }
 
@@ -1594,7 +1594,7 @@ int C_vt620A64::Order_46DCE0(C_vt61CE24* t, float x, float z)
     for (int i = 0; i < count_D0 && order == -1; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && !(*(float*)((char*)u + 0x30) < 1.0f))
-            order = u->M_4080A0(t, x, z, 0, &flag);
+            order = u->TaskType_4080A0(t, x, z, 0, &flag);
     }
     if (AllMovable_46C130() == 1) {
         if (order == -1)
@@ -1717,8 +1717,8 @@ public:
     int count_0c;
     char pad_10[0x18 - 0x10];
     float dist_18;
-    int M_4A70C0();
-    void M_4A7270(int* ids, int n);
+    int ComputeLength_4A70C0();
+    void SetIndex_4A7270(int* ids, int n);
 };
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
                               int* ids, int nids, int a8, int a9, TWorldPath* path, int a11,
@@ -1745,12 +1745,12 @@ struct TUGPath46DEF0 {
     char pad_1c[0x20 - 0x1c];
     unsigned int flags_20;        // +0x20
     int Append_4A6FF0(void* p);
-    int M_4A70C0();
+    int ComputeLength_4A70C0();
 };
 struct TUGA8_46DEF0 {
     char pad_00[0xc];
     int kind_0c;                  // +0x0C
-    void M_4A6990();
+    void Reset_4A6990();
     void Add_4A6AC0(TUGPath46DEF0* p, float r, int target);
 };
 struct TUGPlayer46DEF0 { char pad_00[0x2c]; int count_2c; };
@@ -1802,8 +1802,8 @@ int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
             unsigned int* f = &p->flags_20; *f |= g_620958[1];
         }
     }
-    p->M_4A70C0();
-    ((TUGA8_46DEF0*)orders_A8)->M_4A6990();
+    p->ComputeLength_4A70C0();
+    ((TUGA8_46DEF0*)orders_A8)->Reset_4A6990();
     if (t)
         ((TUGA8_46DEF0*)orders_A8)->Add_4A6AC0(p, r, t->id_04);
     else
@@ -1923,7 +1923,7 @@ int C_vt620A64::M_46E2D0(C_vt61CE24* t, float x, float z)
             if (res == 1) {
                 target_34C = u->id_04;
                 field_350 = res;
-                ((TUGRec46E2D0*)&target_34C)->Set(u->CopyE4_407CB0(), r);
+                ((TUGRec46E2D0*)&target_34C)->Set(u->Position_407CB0(), r);
                 TUGFoot* m = (TUGFoot*)u->master_08;
                 target_radius_364 = (float)sqrt(m->r_34 * m->r_34 + m->r_38 * m->r_38);
                 order_33C = 9;
@@ -1961,7 +1961,7 @@ int C_vt620A64::Regroup_46E470()
         AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10 + 3000);
         return 1;
     }
-    M_48A010(0x40490fdb);
+    Rotate_48A010(0x40490fdb);
     { unsigned* q = &flags_FC; *q |= g_620958[1]; }
     form_F0->SetStamp_468530(0);
     form_F0->field_1c = form_F0->field_1c == 0;
@@ -1985,7 +1985,7 @@ int C_vt620A64::DropTarget_46E620(int a)
     FillInf_472A70();
     HaltMembers_470D00();
     path_130.Clear_469AB0();
-    M_48A010(a);
+    Rotate_48A010(a);
     { unsigned* p = &flags_FC; *p |= g_620958[1]; }
     form_F0->SetStamp_468530(0);
     return 1;
@@ -2038,7 +2038,7 @@ int C_vt620A64::Order_46E6D0(int order, C_vt61CE24* target, float x, float z, fl
         TUGTarget* o = (TUGTarget*)&target_34C;
         o->target_00 = target->id_04;
         o->field_04 = 1;
-        o->pos_08 = target->CopyE4_407CB0();
+        o->pos_08 = target->Position_407CB0();
         o->range_14 = range + 2.0f;
         TUGMasterSize* m = (TUGMasterSize*)target->master_08;
         float b = m->size_38;
@@ -2553,7 +2553,7 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
             continue;
         if (((TUGPathVt*)u)->Path_1BC(t->id_04, u->F_474800(), 0, -1, -1, 0)) {
             u->Stop_48F830();
-            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+            u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         }
     }
 }
@@ -2615,7 +2615,7 @@ extern int g_66d9c8;
 extern int g_66d9cc[];
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x46FCC0)
-void C_vt620A64::SortNear_46FCC0(int* ids, int n)
+void C_vt620A64::Sort_46FCC0(int* ids, int n)
 {
     memcpy(g_66cb48, ids, n * 4);
     for (g_66d9c8 = 0; g_66d9c8 < n; g_66d9c8++) {
@@ -2629,7 +2629,7 @@ void C_vt620A64::SortNear_46FCC0(int* ids, int n)
             if (!u)
                 continue;
             Vector3 d;
-            d = u->CopyE4_407CB0() - *(Vector3*)pos_04;
+            d = u->Position_407CB0() - *(Vector3*)pos_04;
             d.y = 0.0f;
             if (d.Magnitude() < best) {
                 bestIdx = j;
@@ -2651,7 +2651,7 @@ void C_vt620A64::HaltMembers_470D00()
     for (int i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
-            u->M_4088A0();
+            u->StopActions_4088A0();
             u->Halt_48F170();
             recs_DC[i].Reset();
         }
@@ -2915,7 +2915,7 @@ int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
     } else {
         target_34C = t->id_04;
         field_350 = 1;
-        Assign46FE80(*(Vector3*)pos_354, t->CopyE4_407CB0());
+        Assign46FE80(*(Vector3*)pos_354, t->Position_407CB0());
         range_360 = flag + 2.0f;
         TUGFoot* m = (TUGFoot*)t->master_08;
         target_radius_364 = Hyp46FE80(m->r_34, m->r_38);
@@ -2947,7 +2947,7 @@ int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
             ((TUGUnit_46FE80*)u)->SetPending_254(p, target_34C, flag, 2);
         else
             World()->RemovePath_5EAD90(p);
-        u->M_408060(t, x, z, 1.0f);
+        u->OrderTask_408060(t, x, z, 1.0f);
     }
     order_33C = order;
     { unsigned int* f = &flags_FC; *f |= g_620970; }
@@ -2993,7 +2993,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
     float dist;
     {
         Vector3 off;
-        off = s->pos_1c - u->CopyE4_407CB0();
+        off = s->pos_1c - u->Position_407CB0();
         dist = (float)sqrt(off.x * off.x + off.z * off.z);
     }
     if (dist <= 1e-7f && s->kind_2c == 3) {
@@ -3006,7 +3006,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         return;
     }
     if (*(int*)&recs_DC[i].b_18.y > 10) {
-        Place_46C560(u->id_04, -1, 2, u->CopyE4_407CB0(), 1.0f, 0);
+        Place_46C560(u->id_04, -1, 2, u->Position_407CB0(), 1.0f, 0);
         u->Stop_48F830();
         flags_FC |= g_620958[9];
         return;
@@ -3016,8 +3016,8 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         if (s->kind_2c == 3)
             s->kind_2c = 0;
     } else if (r == 0) {
-        if (u->M_408C20(1) == 0 && u->M_408B90() != 4 && u->M_408B90() != 5
-            && u->M_408B90() != 11 && u->Moving_48F7F0() == 1)
+        if (u->HasActionType_408C20(1) == 0 && u->ActionState_408B90() != 4 && u->ActionState_408B90() != 5
+            && u->ActionState_408B90() != 11 && u->Moving_48F7F0() == 1)
             u->Stop_48F830();
         Clear_46C730(i);
         return;
@@ -3044,21 +3044,21 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
             return;
         }
     }
-    Scan_48BAF0(u, u->CopyE4_407CB0(), s->pos_1c, g_66d654, g_66d650, 1, 1.0f);
+    Scan_48BAF0(u, u->Position_407CB0(), s->pos_1c, g_66d654, g_66d650, 1, 1.0f);
     if (g_66e3f4 > 0) {
         TUGList_4701F0* p = (TUGList_4701F0*)CurPath_4887C0();
         if (p) {
             int n = p->count_0c;
             p->GetAt_4A6EE0(n - 1) - s->pos_1c;
             n = p->count_0c;
-            p->GetAt_4A6EE0(n - 1) - u->CopyE4_407CB0();
+            p->GetAt_4A6EE0(n - 1) - u->Position_407CB0();
         }
         TWorldPath* path = World()->AddPath_5EACE0();
         if (path) {
             int res = 3;
             if (u->CanStand_48D680(s->pos_1c.x, s->pos_1c.z, ids_D8, count_D0) == 1) {
                 TUGMaster* m = (TUGMaster*)u->master_08;
-                res = sub_4A7720(u->CopyE4_407CB0(), &s->pos_1c, m->field_34, 0, -1, ids_D8,
+                res = sub_4A7720(u->Position_407CB0(), &s->pos_1c, m->field_34, 0, -1, ids_D8,
                                  count_D0, 0, 0, path,
                                  (int)World()->tbl_60[m->field_6e], 0, player_C8);
             }
@@ -3070,7 +3070,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                 dir.y = 0;
                 dir.z = 0;
                 if (Done_488680() == 0 && M_4886C0() == 0)
-                    dir = s->pos_1c - u->CopyE4_407CB0();
+                    dir = s->pos_1c - u->Position_407CB0();
                 else
                     dir = *(Vector3*)&dir_10;
                 int k = 1;
@@ -3079,11 +3079,11 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                 for (; k < 5; k++) {
                     if (res == 1)
                         break;
-                    d = u->CopyE4_407CB0() + dir * (float)k;
+                    d = u->Position_407CB0() + dir * (float)k;
                     if (u->CanStand_48D680(d.x, d.z, ids_D8, count_D0)) {
                         ((TUGList_4701F0*)path)->count_0c = 0;
                         TUGMaster* m = (TUGMaster*)u->master_08;
-                        res = sub_4A7720(u->CopyE4_407CB0(), &d, m->field_34, 0, -1, ids_D8,
+                        res = sub_4A7720(u->Position_407CB0(), &d, m->field_34, 0, -1, ids_D8,
                                          count_D0, 0, 0, path,
                                          (int)World()->tbl_60[m->field_6e], 0, player_C8);
                     }
@@ -3094,7 +3094,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                         if (u->CanStand_48D680(d.x, d.z, ids_D8, count_D0) == 1) {
                             ((TUGList_4701F0*)path)->count_0c = 0;
                             TUGMaster* m = (TUGMaster*)u->master_08;
-                            res = sub_4A7720(u->CopyE4_407CB0(), &d, m->field_34, 0, -1, ids_D8,
+                            res = sub_4A7720(u->Position_407CB0(), &d, m->field_34, 0, -1, ids_D8,
                                              count_D0, 0, 0, path,
                                              (int)World()->tbl_60[m->field_6e], 0, player_C8);
                         }
@@ -3102,7 +3102,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                     if (res != 1 && res != 2) {
                         ((TUGList_4701F0*)path)->count_0c = 0;
                         ((TUGFind_4701F0*)&g_66FA50)->Find_4A83B0(
-                            (int)u->CopyE4_407CB0().x, (int)u->CopyE4_407CB0().z,
+                            (int)u->Position_407CB0().x, (int)u->Position_407CB0().z,
                             (int)s->pos_1c.x, (int)s->pos_1c.z, u, 0, -1, 0, -1, -1, path, 0);
                         if (((TUGList_4701F0*)path)->count_0c > 2) {
                             d = ((TUGList_4701F0*)path)->GetAt_4A6EE0(
@@ -3142,13 +3142,13 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
     to.x = 0;
     to.y = 0;
     to.z = 0;
-    u->Dir_4919E0(&u->CopyE4_407CB0(), &s->pos_1c, &to);
+    u->Dir_4919E0(&u->Position_407CB0(), &s->pos_1c, &to);
     int clamped = 0;
-    float ang = u->TurnAngle_491AA0(&u->CopyF0_407D00(), &to, World()->DeltaSec_5EB2F0(), &clamped);
+    float ang = u->TurnAngle_491AA0(&u->Forward_407D00(), &to, World()->DeltaSec_5EB2F0(), &clamped);
     u->Rotate_48F6A0(ang);
     Vector3 step;
     step = u->Project_492040(&to, World()->DeltaSec_5EB2F0());
-    s->kind_2c = ((C_cluster_489C60*)this)->Side_489DD0(&s->pos_1c, &u->CopyE4_407CB0(), &step, (int)this);
+    s->kind_2c = ((C_cluster_489C60*)this)->Side_489DD0(&s->pos_1c, &u->Position_407CB0(), &step, (int)this);
     if (s->kind_2c == 2) {
         u->Stop_48F830();
         u->M_4921F0();
@@ -3219,11 +3219,7 @@ int C_vt620A64::CheckDone_470DA0(int* done)
 }
 
 struct TUGA8 { char pad_00[0x10]; int field_10; };
-class TUGPlanner {
-public:
-    void M_43FAC0(C_vt620A64* g, int* ids, int n, C_vt61CE24* t, TFormSaved* out, int a6, float r);
-    void M_4400F0(C_vt620A64* g, C_vt620A64* target, TFormSaved* out, int a4, float r);
-};
+#include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
 struct TUGEffect { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
 class TUGMaster2 { public: char pad_00[0x6d]; char byte_6d; };
 class TUnitFC {
@@ -3335,7 +3331,7 @@ int C_vt620A64::Step_470EA0(int* done)
         *done = 1;
         return 0;
     }
-    TUGPlanner* planner = *(TUGPlanner**)((char*)World() + 0x1e4);
+    T5E2CF0Obj1E4* planner = *(T5E2CF0Obj1E4**)((char*)World() + 0x1e4);
     for (int k = 0; k < 4; k++) {
         C_cluster_469D80* rk = ranks_174.Find_46A500(k);
         if (rk == 0 || rk->count_C <= 0 || !(rk->radius_1c > 0.0f))
@@ -3348,7 +3344,7 @@ int C_vt620A64::Step_470EA0(int* done)
             Order_471E30(g_66d4c0, n, t->id_04, 1);
         else {
             TFormSaved* sv = (TFormSaved*)saved_340;
-            planner->M_43FAC0(this, g_66d4c0, n, t, sv, orders_A8->field_10, rk->radius_1c);
+            planner->Plan_43FAC0(this, g_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, rk->radius_1c);
             if (sv->count_00 <= 0)
                 Order_471E30(g_66d4c0, n, t->id_04, 1);
             else
@@ -3356,14 +3352,14 @@ int C_vt620A64::Step_470EA0(int* done)
         }
     }
     if (field_350 == 1) {
-        Vector3 d = t->CopyE4_407CB0() - *(Vector3*)pos_354;
+        Vector3 d = t->Position_407CB0() - *(Vector3*)pos_354;
         if ((float)sqrt(d.z * d.z + d.x * d.x) > 1.0f) {
             char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
             if (c != 0xf && !(c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d != 0)) {
                 M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
                 return 0;
             }
-            M_46E2D0(t, t->CopyE4_407CB0().x, t->CopyE4_407CB0().z);
+            M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
             return 0;
         }
     }
@@ -3383,7 +3379,7 @@ int C_vt620A64::Step_470EA0(int* done)
     int n = count_D0;
     memcpy(g_66d4c0, ids_D8, n * 4);
     TFormSaved* sv = (TFormSaved*)saved_340;
-    planner->M_43FAC0(this, ids_D8, count_D0, t, sv, orders_A8->field_10, range_360);
+    planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, range_360);
     if (sv->count_00 <= 0)
         Order_471E30(g_66d4c0, n, t->id_04, 1);
     else
@@ -3455,7 +3451,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
         C_vt61CE24* m = World()->GetObject_5EA420(e->Pick_46C1B0((Vector3*)pos_04, -1, -1, 0, 0));
         Vector3 d;
         if (m)
-            d = m->CopyE4_407CB0() - *Pos_04();
+            d = m->Position_407CB0() - *Pos_04();
         else
             d = *e->Pos_04() - *Pos_04();
         dist = (float)sqrt(d.z * d.z + d.x * d.x);
@@ -3482,7 +3478,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
             slot_32();
         } else {
             if (t) {
-                M_46E2D0(t, t->CopyE4_407CB0().x, t->CopyE4_407CB0().z);
+                M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
                 return 0;
             }
             if (!e)
@@ -3491,17 +3487,17 @@ int C_vt620A64::AttackStep_4712D0(int* done)
             C_vt61CE24* m = World()->GetObject_5EA420(id);
             if (!m)
                 return 0;
-            M_46E2D0(m, m->CopyE4_407CB0().x, m->CopyE4_407CB0().z);
+            M_46E2D0(m, m->Position_407CB0().x, m->Position_407CB0().z);
             return 0;
         }
     }
     if ((flags_FC & g_620964) <= 0 && field_350 == 1 && t) {
         Vector3 d;
-        d = t->CopyE4_407CB0() - *(Vector3*)pos_354;
+        d = t->Position_407CB0() - *(Vector3*)pos_354;
         if ((float)sqrt(d.x * d.x + d.z * d.z) > 0.1f) {
             char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
             if (c == 0xf || (c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d)) {
-                M_46E2D0(t, t->CopyE4_407CB0().x, t->CopyE4_407CB0().z);
+                M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
                 return 0;
             }
             M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
@@ -3520,11 +3516,11 @@ int C_vt620A64::AttackStep_4712D0(int* done)
             *f &= ~g_620968;
         }
         TFormSaved* sv = (TFormSaved*)saved_340;
-        TUGPlanner* planner = (TUGPlanner*)World()->obj_1e4;
+        T5E2CF0Obj1E4* planner = World()->obj_1e4;
         if (field_350 == 1)
-            planner->M_43FAC0(this, ids_D8, count_D0, t, sv, orders_A8->field_10, 0.0f);
+            planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, 0.0f);
         else
-            planner->M_4400F0(this, e, sv, orders_A8->field_10, 0.0f);
+            planner->Plan_4400F0(this, e, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, 0.0f);
         if (!saved_340[2] || sv->count_00 <= 0) {
             Vector3 p = *(Vector3*)pos_354;
             Reset_471BE0();
@@ -3544,12 +3540,12 @@ int C_vt620A64::AttackStep_4712D0(int* done)
                 if (u && u->AI_52BDA0() && CanJoin_46C4B0(s[k].id_00)
                     && ((C_vt61D890*)u->AI_52BDA0())->AcceptsTarget_4C((S413Obj*)t)) {
                     Vector3 d;
-                    d = s[k].pos_1c - u->CopyE4_407CB0();
+                    d = s[k].pos_1c - u->Position_407CB0();
                     float m = (float)sqrt(d.x * d.x + d.z * d.z);
                     if (!(m > 1.0f) || u->F_474800() > m) {
-                        if (u->M_408C00() != 9 && field_350 == 1 && t) {
+                        if (u->CurActionType_408C00() != 9 && field_350 == 1 && t) {
                             u->Halt_48F170();
-                            u->M_408060(t, t->world_x_38, t->world_y_3c, t->world_z_40);
+                            u->OrderTask_408060(t, t->world_x_38, t->world_y_3c, t->world_z_40);
                         }
                     }
                 }
@@ -3577,12 +3573,12 @@ int C_vt620A64::Attack_471A90(int* done)
         for (int i = 0; i < count_D0; i++) {
             C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
             if (u != 0) {
-                u->M_4088A0();
+                u->StopActions_4088A0();
                 u->Halt_48F170();
                 if (order_33C == 0x2713)
                     u->Order_408370(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40, 0, 3);
                 else
-                    u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+                    u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
             }
         }
     }
@@ -3648,7 +3644,7 @@ void C_vt620A64::Path_471CB0()
                     continue;
                 Vector3* p = &s[i].pos_1c;
                 TUGMaster* m = (TUGMaster*)u->master_08;
-                int res = sub_4A7720(u->CopyE4_407CB0(), p, m->field_34, 0, -1, ids_D8,
+                int res = sub_4A7720(u->Position_407CB0(), p, m->field_34, 0, -1, ids_D8,
                                      count_D0, 0, 0, path,
                                      (int)World()->tbl_60[m->field_6e], 0, player_C8);
                 if (res != 4 && res != 3 && res != 0 && ((TUGPath*)path)->count_0c >= 2) {
@@ -3675,7 +3671,7 @@ void C_vt620A64::Order_471E30(int* ids, int n, int targetId, int remove)
                 if (remove == 1)
                     Remove_46BE70(u->id_04);
                 u->Stop_48F830();
-                u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+                u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                 if (IsResponder_46F770(u->id_04) == 1 && ((TUnitSpeed*)u)->Speed_118() > 1e-07f) {
                     float d = u->Dist_52B460(t);
                     int ms = (int)(d / ((TUnitSpeed*)u)->Speed_118()) * 1000;
@@ -3708,7 +3704,7 @@ void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
                 g_66c9b8[0] = u->id_04;
                 g_66c9b8[1] = t->id_04;
                 TUGMaster* m = (TUGMaster*)u->master_08;
-                int res = sub_4A7720(u->CopyE4_407CB0(), &r[i].pos_0c, m->field_34, 0,
+                int res = sub_4A7720(u->Position_407CB0(), &r[i].pos_0c, m->field_34, 0,
                                      t->id_04, g_66c9b8, 2, 0, 0, path,
                                      (int)World()->tbl_60[m->field_6e], 0, player_C8);
                 if (res != 1 && res != 2) {
@@ -3718,9 +3714,9 @@ void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
                     u->SetPending_48EFC0(path, r[i].field_04, 0, 0);
             }
             Remove_46BE70(u->id_04);
-            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+            u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
             if (IsResponder_46F770(u->id_04) == 1 && ((TUnitSpeed*)u)->Speed_118() > 1e-07f) {
-                float d = path != 0 ? (((TUGPath*)path)->M_4A70C0(), ((TUGPath*)path)->dist_18)
+                float d = path != 0 ? (((TUGPath*)path)->ComputeLength_4A70C0(), ((TUGPath*)path)->dist_18)
                                     : u->Dist_52B460(t);
                 int ms = (int)(d / ((TUnitSpeed*)u)->Speed_118()) * 1000;
                 ((T52BDA0*)u)->Get_52BDA0()->M_416E90(ms + ms);
@@ -3748,7 +3744,7 @@ void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId,
             continue;
         if (s[i].kind_2c == 3) {
             if (mode == 9 && t != 0)
-                u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+                u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
             continue;
         }
         TWorldPath* path = World()->AddPath_5EACE0();
@@ -3756,7 +3752,7 @@ void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId,
             continue;
         Vector3* p = &s[i].pos_1c;
         TUGMaster* m = (TUGMaster*)u->master_08;
-        int res = sub_4A7720(u->CopyE4_407CB0(), p, m->field_34, 0, -1, ids_D8,
+        int res = sub_4A7720(u->Position_407CB0(), p, m->field_34, 0, -1, ids_D8,
                              count_D0, 0, 0, path,
                              (int)World()->tbl_60[m->field_6e], 0, player_C8);
         if (res == 4 || res == 3 || res == 0 || ((TUGPath*)path)->count_0c < 2) {
@@ -3766,13 +3762,13 @@ void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId,
         u->Stop_48F830();
         if (path != 0) {
             if (ids != 0 && n > 0)
-                ((TUGPath*)path)->M_4A7270(ids, n);
+                ((TUGPath*)path)->SetIndex_4A7270(ids, n);
             u->SetPending_48EFC0(path, target_34C, 0, 0);
         }
         if (mode == 1)
-            u->M_408060(0, s[i].pos_1c.x, s[i].pos_1c.z, s[i].pos_1c.y);
+            u->OrderTask_408060(0, s[i].pos_1c.x, s[i].pos_1c.z, s[i].pos_1c.y);
         else if (mode == 9 && t != 0)
-            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+            u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
     }
 }
 
@@ -3789,7 +3785,7 @@ void C_vt620A64::HandOver_472380(C_vt61CE24* target)
                 float d = u->Dist_52B460(target);
                 if (u->F_474800() >= d) {
                     Remove_46BE70(ids_D8[i]);
-                    u->M_408060(target, target->world_x_38, target->world_y_alias_3c, target->world_z_40);
+                    u->OrderTask_408060(target, target->world_x_38, target->world_y_alias_3c, target->world_z_40);
                 } else
                     i++;
             }
@@ -3921,7 +3917,7 @@ void C_vt620A64::Nearest_472840()
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
             Vector3 d;
-            d = u->CopyE4_407CB0() - *(Vector3*)pos_04;
+            d = u->Position_407CB0() - *(Vector3*)pos_04;
             if (d.Magnitude() < best) {
                 nearest_B8 = u;
                 best = d.Magnitude();
@@ -4111,11 +4107,11 @@ MATCH_FUNC(0x488850)
 int C_vt620A64::Tick_488850(int a, int b)
 {
     M_488930(a, b);
-    *(float*)&field_64.c = Integrate_489EE0(*(float*)&field_64.c, *(float*)&field_70.c,
-                                            World()->DeltaSec_5EB2F0(), pos_04);
-    RotA_489EF0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.c);
-    RotB_489FB0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.a);
-    RotC_489F50(World()->DeltaSec_5EB2F0() * *(float*)&field_64.b);
+    *(float*)&field_64.c = (float)((C_cluster_489C60*)this)->MultiplyAdd_489EE0(*(float*)&field_64.c, *(float*)&field_70.c,
+                                            World()->DeltaSec_5EB2F0(), (int)pos_04);
+    ((C_cluster_489C60*)this)->Move_489EF0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.c);
+    ((C_cluster_489C60*)this)->Move_489FB0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.a);
+    ((C_cluster_489C60*)this)->Move_489F50(World()->DeltaSec_5EB2F0() * *(float*)&field_64.b);
     *(TUG30*)pos_04 = *(TUG30*)&pos_34;
     return 1;
 }
@@ -4497,10 +4493,10 @@ int C_vt620A64::M_488930(int a, int b)
             ORD->SetCategory_4A6B90(0, 1);
             continue;
         }
-        Dir_489CD0(&POS, &path->At_4A6EE0(ORD->field_18), &dir);
+        ((C_cluster_489C60*)this)->Dir_489CD0(&POS, &path->At_4A6EE0(ORD->field_18), &dir);
         Vector3 next;
-        next = Advance_489C60(&POS, &dir, World()->DeltaSec_5EB2F0());
-        int side = Side_489DD0(&path->At_4A6EE0(ORD->field_18), &POS, &next, b);
+        next = ((C_cluster_489C60*)this)->Advance_489C60(&POS, &dir, World()->DeltaSec_5EB2F0());
+        int side = ((C_cluster_489C60*)this)->Side_489DD0(&path->At_4A6EE0(ORD->field_18), &POS, &next, b);
         if (side == 2) {
             ORD->SetCategory_4A6B90(1, 1);
             ORD->SetCategory_4A6B90(0, 1);
@@ -4531,7 +4527,7 @@ int C_vt620A64::M_488930(int a, int b)
                             if (ORD->target_24 >= 0 && u->id_04 == ORD->target_24)
                                 hitTarget = 1;
                             unsigned t = path->field_1c;
-                            if (t < (unsigned)u->Get_407CF0())
+                            if (t < (unsigned)u->MoveTime_407CF0())
                                 blocked++;
                         }
                     }
@@ -4584,8 +4580,8 @@ int C_vt620A64::M_488930(int a, int b)
         h.y /= m;
         h.z /= m;
 
-        float turn = Turn_489D40(&h, &dir, World()->DeltaSec_5EB2F0(), 1);
-        M_48A010(*(int*)&turn);
+        float turn = ((C_cluster_489C60*)this)->Turn_489D40(&h, &dir, World()->DeltaSec_5EB2F0(), 1);
+        Rotate_48A010(*(int*)&turn);
         Vat_28(*(int*)&path_z_B0);
         return 1;
     }

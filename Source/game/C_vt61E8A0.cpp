@@ -262,13 +262,13 @@ public:
     virtual void V_90();
     virtual int Reset_94(int a);
     void Add_46BCE0(int id, int a2);
-    void M_46CE10(int a);
-    void M_46D390();
+    void Refresh_46CE10(int a);
+    void GoNearest_46D390();
     void Order_46DCE0(void* target, int a2, int a3);
     void Order_46DEF0(void* target, float x, float y, int a4, int a5);
     void Link_46B1B0(int* ids, int n);
     void Remove_46BE70(int id);
-    void M_46E290();
+    void Reset_46E290();
     char pad_04[0xc4 - 0x4];
     int id_c4;                    // +0xC4
     int field_c8;                 // +0xC8
@@ -278,11 +278,11 @@ public:
     int stamp_e0;                 // +0xE0
     char pad_e4[0xf4 - 0xe4];
     int field_f4;                 // +0xF4
-    void M_46AE50(int mode);
-    void M_46C910(int a);
-    void M_46E1B0(float x, float y);
-    void M_46E470();
-    void M_46E620(float a);
+    void SetStance_46AE50(int mode);
+    void AdoptStance_46C910(int a);
+    void AddWaypoint_46E1B0(float x, float y);
+    void Regroup_46E470();
+    void DropTarget_46E620(float a);
 };
 #include "game/C_cluster_43EB70.hpp"   // T43EB70 unit-grouping helper, T6670AC
 extern T43EB70 g_665660;          // unit grouping helper
@@ -647,7 +647,7 @@ void C_vt61E8A0::Cmd_43D1C0(unsigned char* cmd)
 {
     TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
     if (g)
-        g->M_46E620((float)*(int*)(cmd + 8) * 0.017453292f);
+        g->DropTarget_46E620((float)*(int*)(cmd + 8) * 0.017453292f);
 }
 
 // 0x43D1F0 — group *(cmd+4): 0x46E470.
@@ -656,7 +656,7 @@ void C_vt61E8A0::Cmd_43D1F0(unsigned char* cmd)
 {
     TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
     if (g)
-        g->M_46E470();
+        g->Regroup_46E470();
 }
 
 struct TCmdPlayerSet {            // player settings command (0x43D210)
@@ -698,7 +698,7 @@ void C_vt61E8A0::Cmd_43D2D0(unsigned char* cmd)
 {
     TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
     if (g && g->field_c8 == cmd[1])
-        g->M_46C910(*(int*)(cmd + 8));
+        g->AdoptStance_46C910(*(int*)(cmd + 8));
 }
 
 // Command layout compared by 0x43D310 (kinds 0/2/3: target, count, point, ids).
@@ -966,8 +966,8 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
             g->field_c8 = g_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
-            g->M_46CE10(0);
-            g->M_46D390();
+            g->Refresh_46CE10(0);
+            g->GoNearest_46D390();
         }
         if (g_6670ac.count < 40)
         {
@@ -1106,7 +1106,7 @@ void C_vt61E8A0::DoStop_43B150(unsigned char* cmd)
         TCmdGroup* g = world_04->Group_5EB0F0(world_04->FindGroup_5EB290(ids, n));
         if (g && g->count_d0 == n)
         {
-            g->M_46E290();
+            g->Reset_46E290();
             return;
         }
     }
@@ -1160,8 +1160,8 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
             g->field_c8 = g_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
-            g->M_46CE10(0);
-            g->M_46D390();
+            g->Refresh_46CE10(0);
+            g->GoNearest_46D390();
         }
         if (g_6670ac.count < 40)
         {
@@ -1253,8 +1253,8 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
             g->field_c8 = g_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
-            g->M_46CE10(0);
-            g->M_46D390();
+            g->Refresh_46CE10(0);
+            g->GoNearest_46D390();
         }
         if (g_6670ac.count < 40)
         {
@@ -1655,8 +1655,8 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
             g->field_c8 = g_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
-            g->M_46CE10(0);
-            g->M_46D390();
+            g->Refresh_46CE10(0);
+            g->GoNearest_46D390();
         }
         if (g_6670ac.count < 40)
         {
@@ -1664,7 +1664,7 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
             g_6670ac.count++;
         }
         g->stamp_e0 = g_669554;
-        g->M_46E1B0((float)cmd[3] + 0.5f, (float)cmd[4] + 0.5f);
+        g->AddWaypoint_46E1B0((float)cmd[3] + 0.5f, (float)cmd[4] + 0.5f);
     }
     for (i = 0; i < g_6670ac.count; i++)
     {
@@ -1730,8 +1730,8 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
             g->field_c8 = g_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
-            g->M_46CE10(0);
-            g->M_46D390();
+            g->Refresh_46CE10(0);
+            g->GoNearest_46D390();
         }
         if (g_6670ac.count < 40)
         {
@@ -1740,7 +1740,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
         }
         g->stamp_e0 = g_669554;
         for (int j = 0; j < m; j++)
-            g->M_46E1B0((float)xs[j] + 0.5f, (float)ys[j] + 0.5f);
+            g->AddWaypoint_46E1B0((float)xs[j] + 0.5f, (float)ys[j] + 0.5f);
     }
     for (int l = 0; l < g_6670ac.count; l++)
     {
@@ -1787,7 +1787,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
     {
         TCmdGroup* g = world_04->Group_5EB0F0(world_04->FindGroup_5EB290(ids, n));
         if (g && g->field_f4 == 1)
-            g->M_46AE50(cmd[2]);
+            g->SetStance_46AE50(cmd[2]);
     }
     int changed = 0;
     for (int i = 0; i < n; i++)
@@ -1900,8 +1900,8 @@ void C_vt61E8A0::DoPatrol_43C9B0(unsigned char* cmd)
             g->field_c8 = g_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
-            g->M_46CE10(0);
-            g->M_46D390();
+            g->Refresh_46CE10(0);
+            g->GoNearest_46D390();
         }
         if (g_6670ac.count < 40)
         {
@@ -1930,7 +1930,7 @@ void C_vt61E8A0::DoPatrol_43C9B0(unsigned char* cmd)
         if (cnt > 0)
         {
             for (int j = 0; j < cnt - 1; j++)
-                g->M_46E1B0(px[j], py[j]);
+                g->AddWaypoint_46E1B0(px[j], py[j]);
             g->Order_46DEF0(0, px[cnt - 1], py[cnt - 1], 0, 1);
         }
     }
@@ -2079,8 +2079,8 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
                     }
                 }
             }
-            g->M_46CE10(0);
-            g->M_46D390();
+            g->Refresh_46CE10(0);
+            g->GoNearest_46D390();
         }
         if (g_6670ac.count < 40)
         {
@@ -2088,7 +2088,7 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
             g_6670ac.count++;
         }
         g->stamp_e0 = g_669554;
-        g->M_46C910(*(int*)(cmd + 4));
+        g->AdoptStance_46C910(*(int*)(cmd + 4));
     }
     for (i = 0; i < g_6670ac.count; i++)
     {

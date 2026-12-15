@@ -9,8 +9,8 @@
 
 // Folded accessors (defined elsewhere under these names).
 #include "app/S48F970Get.hpp"   // 0x48F970 return +4
-class S5EA3D0 { public: bool M_5EA3D0(); };         // world map_34 flag
-class S5EA3F0 { public: bool M_5EA3F0(); };
+class S5EA3D0 { public: bool AllVisible_5EA3D0(); };         // world map_34 flag
+class S5EA3F0 { public: bool Explored_5EA3F0(); };
 
 #define G439 ((C_vt62C1E0*)ADDR(g_6645c4))
 
@@ -163,7 +163,7 @@ int Sc439CB0::StateBits_43A1F0()
             if (p == ((C_global_66451C*)comm_0)->me_10e0)
             {
                 C_vt62D238* w = G439->world_41C;
-                v = (unsigned char)((S5EA3F0*)w)->M_5EA3F0() | ((unsigned char)((S5EA3D0*)w)->M_5EA3D0() << 1);
+                v = (unsigned char)((S5EA3F0*)w)->Explored_5EA3F0() | ((unsigned char)((S5EA3D0*)w)->AllVisible_5EA3D0() << 1);
             }
             else if (G439->array_1095[p])
             {

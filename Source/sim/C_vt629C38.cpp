@@ -316,7 +316,7 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
         T570150U* u = (T570150U*)W570150()->GetObject_5EA420(units_50[i]);
         if (u && u->Act_52BDA0() && u->hp_30 > 0.0f
             && u->owner_c->id_9c == ai->player_f4->info_f0->id_9c) {
-            sum += u->U()->CopyE4_407CB0();
+            sum += u->U()->Position_407CB0();
             n++;
             if (u->b36 == 1)
                 flags_1a0.bits |= g_629bb8[2];
@@ -356,7 +356,7 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
                         && (u->type_8->class_16 != 0x12 || u->Act_52BDA0()->CanAttack_c0(t->id_4, 0))
                         && u->Act_52BDA0()->CanTarget_4c(t)
                         && (!u->owner_c->Enemy_20(t->owner_c->id_9c) || u->Act_52BDA0()->CanType_50(t->type_8->id_10))
-                        && sub_4A7CC0(u, t, u->U()->CopyE4_407CB0(), t->U()->CopyE4_407CB0(),
+                        && sub_4A7CC0(u, t, u->U()->Position_407CB0(), t->U()->Position_407CB0(),
                                       u->U()->F_474800(), 0, -1, -1, 0, 0, 0))
                         ai->Order_57D850(u->id_4, t->x_38, t->y_3c, t->id_4, t->owner_c->id_9c, 0, 0, -1, 0, 100);
                 }

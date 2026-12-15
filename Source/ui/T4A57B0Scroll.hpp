@@ -1,5 +1,5 @@
 // T4A57B0Scroll - the 0x1D0-byte 0x6231A4 scroll panel created by
-// C_vt622060::M_4A57B0 (ctor 0x4B9E20, setup 0x4B9E70 matched in
+// C_vt622060::CreateScrollbar_4A57B0 (ctor 0x4B9E20, setup 0x4B9E70 matched in
 // ui/C_vt6230B0.cpp), with its base T4A5480Scroll: the 0x1C8-byte scrollbar
 // panel (ctor 0x4B8730) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters
 // (ui/C_TRIBE_Screen_Options.cpp creates both).
@@ -11,8 +11,8 @@ public:
     int Setup_4B88B0(void* a1, int a2, int x, int y, int w, int h, int a7,
                      int a8, int a9, int a10, int a11, int a12, void* a13,
                      int a14, int a15);
-    void M_4B8C30(int shape, int a2, int a3, int a4, int a5);
-    void M_4B8C70(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void SetFrames_4B8C30(int shape, int a2, int a3, int a4, int a5);
+    void SetBevel_4B8C70(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_00[0xdc];
     int error_dc;                 // +0xDC error flag
     char pad_e0[0x100 - 0xe0];

@@ -29,12 +29,12 @@ void __cdecl sub_4A7700()
 extern char g_66FA50;
 class T4A8310 {
 public:
-    void Other_4A8310();
+    void SetVt_4A8310();
 };
 MATCH_FUNC(0x4A7710)
 void __cdecl sub_4A7710()
 {
-    ((T4A8310*)&g_66FA50)->Other_4A8310();
+    ((T4A8310*)&g_66FA50)->SetVt_4A8310();
 }
 
 #ifndef MATCHED_NATIVE
@@ -137,14 +137,14 @@ public:
     char pad1c[0x34 - 0x1c];
     PList_4A7900(int a1);
     ~PList_4A7900();
-    void M_4A70C0();
+    void ComputeLength_4A70C0();
 };
 static inline float LenP4A7900(PList_4A7900* p) { return p->len_18; }
 struct PQuad_4A7900 {
     unsigned char FindPath_483F00(PList_4A7900* path, float sx, float sy, float gx, float gy,
                          float r1, float r2, int unused, int nblk, int* blk);
 };
-struct PQuads_4A7900 { PQuad_4A7900* Get_487370(PProto_4A7900* p); };
+struct PQuads_4A7900 { PQuad_4A7900* GetQuadtree_487370(PProto_4A7900* p); };
 class PFinder_4A7900 {
 public:
     unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A7900* u, float r, int a7,
@@ -179,7 +179,7 @@ int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, 
     int big = 0;
     if (t && (t->proto_08->type_10 == 0x2d || t->proto_08->class_16 == 0x21))
         big = 1;
-    PQuad_4A7900* q = ((PQuads_4A7900*)World_4A7720()->quads_74)->Get_487370(u->proto_08);
+    PQuad_4A7900* q = ((PQuads_4A7900*)World_4A7720()->quads_74)->GetQuadtree_487370(u->proto_08);
     if (quick == 1 && q)
     {
         float r = 0.0f;
@@ -215,7 +215,7 @@ int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, 
         {
             if (len)
             {
-                pts.M_4A70C0();
+                pts.ComputeLength_4A70C0();
                 *len = LenP4A7900(&pts);
             }
             return 1;
@@ -248,13 +248,13 @@ public:
     char pad1c[0x34 - 0x1c];
     PList_4A7CC0(int a1);
     ~PList_4A7CC0();
-    void M_4A70C0();
+    void ComputeLength_4A70C0();
 };
 struct PQuad_4A7CC0 {
     unsigned char FindPath_483F00(PList_4A7CC0* path, float sx, float sy, float gx, float gy,
                          float r1, float r2, int unused, int nblk, int* blk);
 };
-struct PQuads_4A7CC0 { PQuad_4A7CC0* Get_487370(PProto_4A7CC0* p); };
+struct PQuads_4A7CC0 { PQuad_4A7CC0* GetQuadtree_487370(PProto_4A7CC0* p); };
 class PFinder_4A7CC0 {
 public:
     unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A7CC0* u, float r, int a7,
@@ -287,7 +287,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
         PList_4A7CC0(-1);
     if (t && t->proto_08->class_16 == 0x21)
         range = 0.0f;
-    PQuad_4A7CC0* q = ((PQuads_4A7CC0*)World_4A7720()->quads_74)->Get_487370(u->proto_08);
+    PQuad_4A7CC0* q = ((PQuads_4A7CC0*)World_4A7720()->quads_74)->GetQuadtree_487370(u->proto_08);
     if (q)
     {
         float r = 0.0f;
@@ -300,7 +300,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
                                      nblk, blk);
             if (len)
             {
-                path->M_4A70C0();
+                path->ComputeLength_4A70C0();
                 *len = LenP4A7CC0(path);
             }
         }
@@ -311,7 +311,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
                                      nblk, blk);
             if (len)
             {
-                tmp.M_4A70C0();
+                tmp.ComputeLength_4A70C0();
                 *len = LenP4A7CC0(&tmp);
             }
         }
@@ -339,14 +339,14 @@ public:
     char pad1c[0x34 - 0x1c];
     PList_4A8010(int a1);
     ~PList_4A8010();
-    void M_4A70C0();
+    void ComputeLength_4A70C0();
 };
 static inline float LenP4A8010(PList_4A8010* p) { return p->len_18; }
 struct PQuad_4A8010 {
     unsigned char FindPath_483F00(PList_4A8010* path, float sx, float sy, float gx, float gy,
                          float r1, float r2, int unused, int nblk, int* blk);
 };
-struct PQuads_4A8010 { PQuad_4A8010* Get_487370(PProto_4A8010* p); };
+struct PQuads_4A8010 { PQuad_4A8010* GetQuadtree_487370(PProto_4A8010* p); };
 class PFinder_4A8010 {
 public:
     unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A8010* u, float r, int a7,
@@ -373,7 +373,7 @@ int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, 
     if (!(y1 < h))
         return 0;
     PList_4A8010 list(-1);
-    PQuad_4A8010* q = World_4A7720()->quads_74->Get_487370(u->proto_08);
+    PQuad_4A8010* q = World_4A7720()->quads_74->GetQuadtree_487370(u->proto_08);
     if (quick == 1 && q)
     {
         int res = q->FindPath_483F00(&list, x0, y0, x1, y1, u->proto_08->radius_34, r, 0, 0, 0);
@@ -381,7 +381,7 @@ int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, 
             return 0;
         if (len)
         {
-            list.M_4A70C0();
+            list.ComputeLength_4A70C0();
             *len = LenP4A8010(&list);
         }
         return 1;

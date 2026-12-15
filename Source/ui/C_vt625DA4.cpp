@@ -426,7 +426,7 @@ class C_vt625DA4_501790 : public B501790 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt625DA4_501790();
-    void M_502BA0();
+    void FreeList_502BA0();
     T51E7F0Entry* field_b28;      // +0xB28
     int field_b2c;                // +0xB2C
     int field_b30;                // +0xB30
@@ -472,7 +472,7 @@ C_vt625DA4_501790::~C_vt625DA4_501790()
         if (field_b38[i])
             field_b38[i] = 0;
     }
-    M_502BA0();
+    FreeList_502BA0();
 }
 #endif
 

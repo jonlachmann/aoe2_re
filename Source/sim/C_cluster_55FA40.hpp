@@ -458,7 +458,6 @@ public:
     int Near_564EA0(int* a, int* b, int mode);
     int Dir_564EF0(int* a, int* b);
     int Category_564F60(int cls);
-    int M_562F20(Obj55FA40* o);
     int RecordBuilding_566500(Obj55FA40* o);
     void Set_565100(int id, char b5, char b6, char kind);
     void Update_5652C0(int id, char b5, char b6, char kind);

@@ -57,7 +57,7 @@ public:
     int Move_487DE0();
     T621518List* LineHits_487E90(float x, float y, float z);
     float M_488000(int a);
-    float Base_48D400(int a);
+    float SetZ_48D400(int a);
     int MakePrivateMaster_488030(C_vt621518* src);
     void RestoreMaster_488120();
     C_vt621518* D_487950(int flags);   // 0x487950 scalar deleting dtor (slot 0)

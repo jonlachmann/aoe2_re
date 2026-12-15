@@ -13,7 +13,7 @@ extern void sub_4CD3E0();
 // 0x5C0A60 — return the helper's value plus eight.
 class T4CD410 {
 public:
-    int Other_4CD410();
+    int Size_4CD410();
 };
 
 // Scalar deleting destructor wrappers.
@@ -26,7 +26,7 @@ public:
 // 0x5C0950 — copy ctor from a master: base 0x4CD260(src), vptr 0x62C470,
 // +0x14 / +0x18 from the master's 0x5C21A0 / 0x4CF690.
 #ifndef MATCHED_NATIVE
-class T5C0950Src { public: int M_5C21A0(); int M_4CF690(); };
+class T5C0950Src { public: int AnyActive_5C21A0(); int CountActive_4CF690(); };
 class T4CD260Base {
 public:
     T4CD260Base(T5C0950Src* src);
@@ -43,8 +43,8 @@ public:
 MATCH_FUNC(0x5C0950)
 C_vt62C470_5C0950::C_vt62C470_5C0950(T5C0950Src* src) : T4CD260Base(src)
 {
-    f14 = src->M_5C21A0();
-    f18 = src->M_4CF690();
+    f14 = src->AnyActive_5C21A0();
+    f18 = src->CountActive_4CF690();
 }
 #endif
 
@@ -95,7 +95,7 @@ C_vt62C470_5C09E0::C_vt62C470_5C09E0(int fd) : T4CD320Base(fd)
 MATCH_FUNC(0x5C0A60)
 int C_vt62C470::M_5C0A60()
 {
-    return ((T4CD410*)this)->Other_4CD410() + 8;
+    return ((T4CD410*)this)->Size_4CD410() + 8;
 }
 
 // 0x5C0A70 — save: base 0x4CD430(fd), then +0x14 / +0x18 (0x4BE950).

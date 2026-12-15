@@ -412,7 +412,7 @@ int C_tpnl_tim::HandleIdle_5ACC70()
         if (player_11c)
         {
             int v;
-            g_tpnl_tim_6645C4->M_422290(player_11c->field_9c, &v);
+            g_tpnl_tim_6645C4->GetBounds_422290(player_11c->field_9c, &v);
             cur_value_124 = v;
         }
         else

@@ -683,22 +683,22 @@ int C_vt6299CC::Save_56B990(int fd)
 
 class T575660 {
 public:
-    void M_575660(int obj);
-    void M_575C20(int obj);
+    void Add_575660(int obj);
+    void Drop_575C20(int obj);
 };
 class T562AD0 {
 public:
-    void M_562AD0(int obj);
-    void M_562D50(int obj);
+    void Add_562AD0(int obj);
+    void Remove_562D50(int obj);
 };
 class T550560 {
 public:
-    void M_550560(int obj);
-    void M_5502B0(C_vt61D5A8_Obj* obj, int a);
+    void RemoveNode_550560(int obj);
+    void UnitCreated_5502B0(C_vt61D5A8_Obj* obj, int a);
 };
 class T40C530 {
 public:
-    void M_40C530(int w, int h, int x, int y, int z);
+    void Shift_40C530(int w, int h, int x, int y, int z);
 };
 struct TMap6299 {
     char pad_00[8];
@@ -717,8 +717,8 @@ int C_vt6299CC::Add_56BB10(int obj)
 {
     if (obj == 0)
         return 0;
-    ((T575660*)((char*)this + 0x40e4))->M_575660(obj);
-    ((T562AD0*)((char*)this + 0x1658))->M_562AD0(obj);
+    ((T575660*)((char*)this + 0x40e4))->Add_575660(obj);
+    ((T562AD0*)((char*)this + 0x1658))->Add_562AD0(obj);
     return ((C_vt61D5A8*)this)->M_410CC0(obj);
 }
 
@@ -727,9 +727,9 @@ int C_vt6299CC::Add_56BB10(int obj)
 MATCH_FUNC(0x56BB50)
 int C_vt6299CC::Remove_56BB50(int obj)
 {
-    ((T575660*)((char*)this + 0x40e4))->M_575C20(obj);
-    ((T550560*)((char*)this + 0x104))->M_550560(obj);
-    ((T562AD0*)((char*)this + 0x1658))->M_562D50(obj);
+    ((T575660*)((char*)this + 0x40e4))->Drop_575C20(obj);
+    ((T550560*)((char*)this + 0x104))->RemoveNode_550560(obj);
+    ((T562AD0*)((char*)this + 0x1658))->Remove_562D50(obj);
     return ((C_vt61D5A8*)this)->M_410DA0(obj);
 }
 
@@ -771,13 +771,13 @@ int C_vt6299CC::IsGroup_56BC00(int id, int a)
 
 class T579600 {
 public:
-    int Get_579600(int index);
+    int Detask_579600(int index);
 };
 // 0x56BC40 — forward to the +0x40E4 settings object (0x579600).
 MATCH_FUNC(0x56BC40)
 void C_vt6299CC::Wrap_56BC40(int arg)
 {
-    ((T579600*)((char*)this + 0x40e4))->Get_579600(arg);
+    ((T579600*)((char*)this + 0x40e4))->Detask_579600(arg);
 }
 
 // 0x56BC60 — whether object id exists and is not of a non-military class
@@ -804,10 +804,10 @@ void C_vt6299CC::Refresh_56BCD0()
     for (int i = 0; i < self->ids.count; i++) {
         C_vt61D5A8_Obj* o = self->Get_410F20(self->ids.At(i));
         if (o) {
-            ((T550560*)((char*)this + 0x104))->M_5502B0(o, 0);
+            ((T550560*)((char*)this + 0x104))->UnitCreated_5502B0(o, 0);
             if (o->type_8->f10 == 0x6d) {
                 TMap6299* map = ((TWorld8C6299*)self->world_f0->objects_8c)->map_34;
-                ((T40C530*)((char*)this + 0x1030))->M_40C530(map->width_8, map->height_C,
+                ((T40C530*)((char*)this + 0x1030))->Shift_40C530(map->width_8, map->height_C,
                     *(int*)((char*)o + 0x38), *(int*)((char*)o + 0x3c), *(int*)((char*)o + 0x40));
             }
         }

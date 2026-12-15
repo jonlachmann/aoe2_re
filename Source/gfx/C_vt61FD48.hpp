@@ -11,7 +11,7 @@
 
 class T44EBB0Shape {
 public:
-    void M_51EFF0(void* area, int x, int y, int a4, int a5);
+    void Draw_51EFF0(void* area, int x, int y, int a4, int a5);
 };
 class T44EB40Check {
 public:
@@ -46,7 +46,6 @@ public:
     int chat_top_8f4;                // +0x8F4 chat top
     int chat_h_8f8;                // +0x8F8 chat height
 
-    void M_4A2F40();              // panel_ez draw
     void Apply_44EB40();
     void Draw_44EBB0();
     void Toggle_44EA30();         // 0x44EA30 show/hide the player rows, resize the chat

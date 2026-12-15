@@ -29,6 +29,6 @@ public:
     int Find_406110(void* target, float x, float y, float z);  // 0x406110 (0x408200)
     int Can_406140(void* target, float x, float y, float z);   // 0x406140 (0x408370)
     T61CE24Action* Cur_406170();  // 0x406170 current action
-    void* Get_4061B0();           // 0x4061B0 (0x408370)
+    void* CurrentTask_4061B0();           // 0x4061B0 (0x408370)
     unsigned char State_4060A0(); // 0x4060A0 action count
 };

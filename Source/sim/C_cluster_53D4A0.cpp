@@ -132,12 +132,12 @@ public:
 
 class T53View5C {
 public:
-    void M_5C3260(T53Obj* o, int a);
+    void AddPing_5C3260(T53Obj* o, int a);
 };
 
 class T53AI {
 public:
-    int M_55FF90(T53Obj* o, int flag);
+    int NoteObject_55FF90(T53Obj* o, int flag);
 };
 
 class T53Chat {
@@ -155,7 +155,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
     a1->s44_();
     a1->s19_(a2);
     if (a2->Get_48F970() && a2->ai_1068)
-        ((T53AI*)((char*)a2->ai_1068 + 0x1658))->M_55FF90(a1, 0);
+        ((T53AI*)((char*)a2->ai_1068 + 0x1658))->NoteObject_55FF90(a1, 0);
 
     if (a2 == (T53Plr*)g_6645c4->CurrentPlayer_41F840()) {
         void* flash = g_6645c4->slot_011();
@@ -165,7 +165,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
             g_6645c4->PlaySound_4222C0(0x25, 0, 0);
             void* view = g_6645c4->slot_012();
             if (view)
-                ((T53View5C*)view)->M_5C3260(a1, 1);
+                ((T53View5C*)view)->AddPing_5C3260(a1, 1);
             if (*(int*)((char*)g_6645c4 + 0xb48) && g_664524)
                 ((T53Chat*)g_664524)->Add_422A80(
                     0, g_6645c4->GetStringStatic_020(0x29129), -1, 1);

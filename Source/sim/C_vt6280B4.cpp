@@ -59,12 +59,12 @@ C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, T6280B4Owner* a2, float a3, float a4
 // 0x53CD40 — thiscall forwarder to 0x4098D0.
 class T4098D0 {
 public:
-    void Other_4098D0(int a1);
+    void Save_4098D0(int a1);
 };
 MATCH_FUNC(0x53CD40)
 void C_vt628448::Save_53CD40(int a1)
 {
-    ((T4098D0*)this)->Other_4098D0(a1);
+    ((T4098D0*)this)->Save_4098D0(a1);
 }
 
 // 0x53CD50 — vtable +0x1C: on a set flag re-enter state 5 (target held),

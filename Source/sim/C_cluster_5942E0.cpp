@@ -306,7 +306,7 @@ public:
 // its arg slot, i in ebp, row offset in edi); the original re-reads r->+0x14
 // as a word for the 0x5903AB arg (ours reuses cx) and copies id with
 // mov dx,ax in loop 3. Tried: inline civ getter, per-loop counters, no row
-// pointer, permute.py --climb 6 (no gain). The header's void M_5940C0 decl is
+// pointer, permute.py --climb 6 (no gain). The header's void Apply_5940C0 decl is
 // left alone (it returns 1, or 0 for a null player).
 WIP_FUNC(0x5940C0)
 int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
@@ -481,7 +481,7 @@ int C_cluster_5942E0::Link_594820(S595470Rec* r, S595380Rec* row)
             S595470Rec* q = Find_595470(r->reqId_2c[i]);
             if (q && M_595500((S5953D0Rec*)q) == row->field_0)
             {
-                if (M_595560(q) == M_595560(r) && q->fc == r->fc)
+                if (Count_595560(q) == Count_595560(r) && q->fc == r->fc)
                     return 0;
             }
         }
@@ -603,7 +603,7 @@ int C_cluster_5942E0::Link_594B00(S595420* r, S595380Rec* row)
             S595420* q = Find_595420(r->reqId_24[i]);
             if (q && M_5954C0(q) == row->field_0)
             {
-                if (M_595540(q) == M_595540(r) && q->f10 == r->f10)
+                if (Count_595540(q) == Count_595540(r) && q->f10 == r->f10)
                     return 0;
             }
         }
@@ -1055,13 +1055,13 @@ int C_cluster_5942E0::Deps_595600(T595600Out* out, S595420* t)
     }
     if (!t)
         return 0;
-    int self = M_595540(t);
+    int self = Count_595540(t);
     for (int i = 0; i < t->nReq_20 && i < 10; i++) {
         switch (t->reqKind_4c[i]) {
         case 3: {
             S595470Rec* r = Find_595470(t->reqId_24[i]);
             if (r) {
-                int v = M_595560(r);
+                int v = Count_595560(r);
                 if (v >= 0 && v != self) {
                     out->kind_2c[n] = 3;
                     out->id_4[n] = r->field_0;
@@ -1075,7 +1075,7 @@ int C_cluster_5942E0::Deps_595600(T595600Out* out, S595420* t)
         case 2: {
             S595420* r = Find_595420(t->reqId_24[i]);
             if (r) {
-                int v = M_595540(r);
+                int v = Count_595540(r);
                 if (v >= 0 && v != self) {
                     out->kind_2c[n] = 2;
                     out->id_4[n] = r->field_0;
@@ -1111,13 +1111,13 @@ int C_cluster_5942E0::Deps_595780(T595600Out* out, S595470Rec* t)
     out->count_0 = 0;
     if (!t)
         return 0;
-    int self = M_595560(t);
+    int self = Count_595560(t);
     for (int i = 0; i < t->nReq_28 && i < 10; i++) {
         switch (t->reqKind_54[i]) {
         case 3: {
             S595470Rec* r = Find_595470(t->reqId_2c[i]);
             if (r) {
-                int v = M_595560(r);
+                int v = Count_595560(r);
                 if (v >= 0 && v != self) {
                     out->kind_2c[n] = 3;
                     out->id_4[n] = r->field_0;
@@ -1131,7 +1131,7 @@ int C_cluster_5942E0::Deps_595780(T595600Out* out, S595470Rec* t)
         case 2: {
             S595420* r = Find_595420(t->reqId_2c[i]);
             if (r) {
-                int v = M_595540(r);
+                int v = Count_595540(r);
                 if (v >= 0 && v != self) {
                     out->kind_2c[n] = 2;
                     out->id_4[n] = r->field_0;
@@ -1173,7 +1173,7 @@ int C_cluster_5942E0::Deps_5958F0(T595600Out* out, S5953D0Rec* t)
         case 3: {
             S595470Rec* r = Find_595470(t->reqId_2c[i]);
             if (r) {
-                int v = M_595560(r);
+                int v = Count_595560(r);
                 if (v >= 0 && v != self) {
                     out->kind_2c[n] = 3;
                     out->id_4[n] = r->field_0;
@@ -1187,7 +1187,7 @@ int C_cluster_5942E0::Deps_5958F0(T595600Out* out, S5953D0Rec* t)
         case 2: {
             S595420* r = Find_595420(t->reqId_2c[i]);
             if (r) {
-                int v = M_595540(r);
+                int v = Count_595540(r);
                 if (v >= 0 && v != self) {
                     out->kind_2c[n] = 2;
                     out->id_4[n] = r->field_0;

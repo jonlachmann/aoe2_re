@@ -115,7 +115,7 @@ public:
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
 };
-class T542B80Ping { public: void M_51FF10(int a1, int a2, int a3, int a4, int a5); };
+class T542B80Ping { public: void Play_51FF10(int a1, int a2, int a3, int a4, int a5); };
 class T542B80Type {
 public:
     char pad_00[0x34];
@@ -183,7 +183,7 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
     case 7:
         ((T542B80Obj*)unit_08)->SetTask_40(((T542B80Type*)type_30)->task_38);
         if (((T542B80Type*)type_30)->ping_44)
-            ((T542B80Type*)type_30)->ping_44->M_51FF10(1, 0, 0, -1, -1);
+            ((T542B80Type*)type_30)->ping_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
     }
 }

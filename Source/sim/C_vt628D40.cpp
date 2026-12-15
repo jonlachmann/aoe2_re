@@ -52,7 +52,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x547900)
 void C_vt628D40::Save_547900(int a1)
 {
-    ((Ta4098D0*)this)->Other_4098D0(a1);
+    ((Ta4098D0*)this)->Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }
@@ -91,7 +91,7 @@ extern float g_61cca0;              // 1 / 32767
 extern float g_61e0d4;              // 0.1
 #define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 struct T547980Obj;
-class T547980Map { public: T547980Obj* M_49A6F0(int type, int a2, float x, float y, int a5, int a6, T547980Obj* u); };
+class T547980Map { public: T547980Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, T547980Obj* u); };
 class T547980Player {
 public:
     T547980_P4(p0) T547980_P4(p1) T547980_P4(p2) T547980_P4(p3) T547980_P4(p4) T547980_P4(p5)
@@ -103,7 +103,7 @@ public:
     int Find_5A5400(TActUnit* u);
     int Time_5A54A0(int id);
     void M_5A5490(TActUnit* u, int id);
-    void M_5A56C0(int id, TActUnit* u);
+    void Apply_5A56C0(int id, TActUnit* u);
 };
 class T547980Master {
 public:
@@ -217,7 +217,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
         if (f40 < 0)
             ((T547980Obj*)unit_08)->player_0c->M_5A5490(unit_08, f44);
         else
-            ((T547980Obj*)unit_08)->player_0c->M_5A56C0(f40, unit_08);
+            ((T547980Obj*)unit_08)->player_0c->Apply_5A56C0(f40, unit_08);
         ((T547980Obj*)unit_08)->Goto_38(x_20, y_24, z_28);
         SetState_5C(8);
         return;
@@ -226,7 +226,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
             T547980Obj* u = (T547980Obj*)unit_08;
             short d = u->master_08->drop_108;
             if (d != -1)
-                SetTarget2_58((TActUnit*)u->player_0c->map_78->M_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
+                SetTarget2_58((TActUnit*)u->player_0c->map_78->NearestReachable_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
             else
                 SetTarget2_58(0);
         }

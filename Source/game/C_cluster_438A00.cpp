@@ -7,11 +7,11 @@
 // 0x438C00 — forward 50 through the object at +0x104.
 class T4BEFD0 {
 public:
-    int Other_4BEFD0(int a1);
+    int Avg_4BEFD0(int a1);
 };
 #include "game/S438C00.hpp"
 MATCH_FUNC(0x438C00)
 int S438C00::M_438C00()
 {
-    return frameTimer_104->Other_4BEFD0(50);
+    return frameTimer_104->Avg_4BEFD0(50);
 }

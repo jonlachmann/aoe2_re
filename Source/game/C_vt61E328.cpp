@@ -18,7 +18,7 @@ public:
     char pad_50[0x60 - 0x50]; float** terrain_60; // +0x60 [row][terrain] damage factors
     char pad_64[0xa8 - 0x64]; float dt_a8;
     int Has_5E68A0(int id);
-    int Get_5E68C0(int id);
+    int PlayerTime_5E68C0(int id);
     class C_vt61E328* Get_5EA420(int id);
 };
 struct T435EB0Tech { char pad[0x14c]; int a_14c; char pad_150[0x494 - 0x150]; int a_494; };
@@ -69,11 +69,11 @@ public:
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18(); virtual void s19(); virtual void s20();
     virtual void V_54(int a);                                          // +0x54
-    void M_412C30(int v);
+    void Update_412C30(int v);
     void F_416D20();
 };
 #include "engine-late/C_occgrid.hpp"   // g_772278 unit occupancy grid
-class T435AD0Snd { public: void M_5D3AA0(int a, int b, int c, int d); };
+class T435AD0Snd { public: void Flash_5D3AA0(int a, int b, int c, int d); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern OccGrid* g_772278;
 extern unsigned int* g_77227c[];
@@ -91,13 +91,13 @@ public:
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18();
     virtual S436C70Res* V_4C();                                        // +0x4C
-    float Get_409DE0();
+    float TargetX_409DE0();
     float Get_409DF0();
-    float Get_409E00();
+    float TargetZ_409E00();
 };
 class T4060A0Queue {
 public:
-    void M_4058C0();
+    void Clear_4058C0();
     unsigned char M_4060A0();
     T406170Task* M_406170();
 };
@@ -381,7 +381,7 @@ MATCH_FUNC(0x434BC0)
 void C_vt61E328::M_434BC0()
 {
 #ifndef MATCHED_NATIVE
-    M_4088A0();
+    StopActions_4088A0();
     if (field_6c) {
         field_6c->V_54(0);
         field_6c->F_416D20();
@@ -403,7 +403,7 @@ void C_vt61E328::M_434BF0(int a)
     if (id_04 >= 0)
         g_772278->Update_5DCEF0(id_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
                            ((T435AD0Type*)master_08)->w_16, vis_15c, 0, (OccEntry**)field_138);
-    M_408010(a);
+    SetType_408010(a);
     if (id_04 >= 0)
         g_772278->Update_5DCEF0(id_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
                            ((T435AD0Type*)master_08)->w_16, 0, vis_15c, (OccEntry**)field_138);
@@ -526,7 +526,7 @@ struct T435170Map {
     char pad_00[8]; int w_08; int h_0c;
     char pad_10[0x8e8c - 0x10]; T435170Tile** rows_8e8c;
 };
-class T435170Proj { public: void M_487D10(int a4, float x, float y, float z, float r, int a6, int a7); };
+class T435170Proj { public: void TargetPoint_487D10(int a4, float x, float y, float z, float r, int a6, int a7); };
 class T435170Proto {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -557,7 +557,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
     T435170Map* map = (T435170Map*)owner_0c->world_8c->map_34;
     if (y >= 0.0f && x >= 0.0f && map->w_08 > x && map->h_0c > y)
         z = map->rows_8e8c[(int)y][(int)x].h_06;
-    p->M_487D10(a4, x, y, z, r, field_164, 0);
+    p->TargetPoint_487D10(a4, x, y, z, r, field_164, 0);
     t = (T435170Type*)master_08;
     if (t->f134 > 1.0f && t->f138 > 0.0f) {
         short x0 = (short)((int)(x - t->f138) - 2);
@@ -610,7 +610,7 @@ void C_vt61E328::M_435DF0(C_vt61E328* a1)
         if (v)
             Vat_40(v);
     }
-    M_408990(a1);
+    Retype_408990(a1);
 #endif
 }
 
@@ -930,7 +930,7 @@ unsigned char C_vt61E328::M_435AD0()
                             g_6645c4->PlaySound_4222C0(0x26, 0, 0);
                             T435AD0Snd* s = (T435AD0Snd*)g_6645c4->slot_011();
                             if (s)
-                                s->M_5D3AA0(id_04, 0x5dc, 2, 4);
+                                s->Flash_5D3AA0(id_04, 0x5dc, 2, 4);
                         }
                     }
                     if (field_16c == 1)
@@ -940,7 +940,7 @@ unsigned char C_vt61E328::M_435AD0()
         }
     }
     if (field_6c && owner_0c->world_8c->Has_5E68A0(owner_0c->id_9c))
-        field_6c->M_412C30(owner_0c->world_8c->Get_5E68C0(owner_0c->id_9c));
+        field_6c->Update_412C30(owner_0c->world_8c->PlayerTime_5E68C0(owner_0c->id_9c));
     return r;
 #else
     return 0;
@@ -1002,7 +1002,7 @@ int C_vt61E328::M_435EB0(int id, int a2)
         ((T435AD0Type*)master_08)->w_144, ((T435AD0Type*)master_08)->w_14a);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
 #endif
     return 1;
@@ -1023,9 +1023,9 @@ int C_vt61E328::MoveTo_4360A0(float x, float y, float z, int a4)
 {
 #ifndef MATCHED_NATIVE
     if (!a4 && field_130->M_4060A0() == 1 &&
-        field_130->M_406170()->Get_409DE0() == x &&
-        field_130->M_406170()->Get_409DE0() == y &&
-        field_130->M_406170()->Get_409DE0() == z &&
+        field_130->M_406170()->TargetX_409DE0() == x &&
+        field_130->M_406170()->TargetX_409DE0() == y &&
+        field_130->M_406170()->TargetX_409DE0() == z &&
         (field_130->M_406170()->Kind_18() == 9 || field_130->M_406170()->Kind_18() == 7))
         return 1;
     T4012F0Task* task = new T4012F0Task(this, x, y, z, 0, 0, 0,
@@ -1033,7 +1033,7 @@ int C_vt61E328::MoveTo_4360A0(float x, float y, float z, int a4)
         ((T435AD0Type*)master_08)->w_144, ((T435AD0Type*)master_08)->w_14a);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
 #endif
     return 1;
@@ -1063,7 +1063,7 @@ int C_vt61E328::Attack_436240(int id, int a2, int a3)
     T407460Task* task = new T407460Task(this, target, a2, t);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
 #endif
     return 1;
@@ -1074,9 +1074,9 @@ int C_vt61E328::AttackPoint_436370(float a1, float a2, float a3, int a4, int a5,
 {
 #ifndef MATCHED_NATIVE
     if (!a5 && field_130->M_4060A0() == 1 &&
-        field_130->M_406170()->Get_409DE0() == a1 &&
+        field_130->M_406170()->TargetX_409DE0() == a1 &&
         field_130->M_406170()->Get_409DF0() == a2 &&
-        field_130->M_406170()->Get_409E00() == a3 &&
+        field_130->M_406170()->TargetZ_409E00() == a3 &&
         field_130->M_406170()->Kind_18() == 1)
         return 1;
     if (field_130->M_4060A0() == 1 &&
@@ -1093,7 +1093,7 @@ int C_vt61E328::AttackPoint_436370(float a1, float a2, float a3, int a4, int a5,
     T4073F0Task* task = new T4073F0Task(this, a1, a2, a3, a4, t);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
 #endif
     return 1;
@@ -1128,7 +1128,7 @@ int C_vt61E328::M_436500(int id, int a2)
     T403DE0Task* task = new T403DE0Task(this, r, target);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
 #endif
     return 1;
@@ -1147,7 +1147,7 @@ int C_vt61E328::M_436690(int a1, int a2, int a3)
     T4039E0Task* task = new T4039E0Task(this, 0, (float)a1, (float)a2, field_40);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
 #endif
     return 1;
@@ -1178,7 +1178,7 @@ int C_vt61E328::M_4367C0(int id, int a2)
     T402E10Task* task = new T402E10Task(this, r, target);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
 #endif
     return 1;
@@ -1201,7 +1201,7 @@ int C_vt61E328::M_436900(float x, float y, int c, int d)
     T408F00Task* task = new T408F00Task(this, 0, x, y, c);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
     ((T406170Task*)task)->Move_34((int)this, x, y, c);
     return 1;
@@ -1227,7 +1227,7 @@ int C_vt61E328::M_4369F0(int a1, float x, float y, int c)
     T408F00Task* task = new T408F00Task(this, 0, x_38, y_3c, field_40);
     if (!task)
         return 0;
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     V_318(task);
     ((T406170Task*)task)->Move_34((int)this, x, y, c);
     return 1;
@@ -1240,7 +1240,7 @@ MATCH_FUNC(0x436AF0)
 int C_vt61E328::M_436AF0()
 {
 #ifndef MATCHED_NATIVE
-    field_130->M_4058C0();
+    field_130->Clear_4058C0();
     if (state_48 == 2)
         Vat_40(((S436B20Sub*)master_08)->field_18);
 #endif
@@ -1334,7 +1334,7 @@ float C_vt61E328::Get_436CC0()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
-        return field_130->M_406170()->Get_409DE0();
+        return field_130->M_406170()->TargetX_409DE0();
     return g_61c5a8;
 #else
     return 0;
@@ -1360,7 +1360,7 @@ float C_vt61E328::Get_436D20()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
-        return field_130->M_406170()->Get_409E00();
+        return field_130->M_406170()->TargetZ_409E00();
     return g_61c5a8;
 #else
     return 0;

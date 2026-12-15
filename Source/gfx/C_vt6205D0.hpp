@@ -59,7 +59,7 @@ public:
     void Relink_45D580();
     char Update_45D630();
     int Load_41A280(int a1, int a2);
-    void M_529AF0();
+    void Relink_529AF0();
     T6205D0Target* Find_529B40(int id);
     void Meet_45D880();
     void SetColor_52ADE0(short v);

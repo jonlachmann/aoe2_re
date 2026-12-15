@@ -84,7 +84,7 @@ public:
 struct M6213Sub8eec { void Save_5EC470(int fd); };
 struct M6213Sub8ef0 { void Save_5DE760(int fd); };
 // Zone map queried by 0x4829F0 (zone id of a tile).
-struct M6213Zone { unsigned char Get_52BDB0(int x, int y); };
+struct M6213Zone { unsigned char Sound_52BDB0(int x, int y); };
 struct M6213List {
     char pad_00[0xd];
     unsigned char count;        // +0x0D

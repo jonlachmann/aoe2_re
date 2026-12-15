@@ -149,7 +149,7 @@ MATCH_FUNC(0x48D490)
 unsigned char C_vt621A28::Update_48D490()
 {
     if (mover_110 != 0) {
-        mover_110->Step_4A68C0(this, outer_0c->clock_8c->Get_5EB2F0());
+        mover_110->Step_4A68C0(this, outer_0c->clock_8c->DeltaSec_5EB2F0());
         speed_a4 = mover_110->vel.Magnitude();
         if (arrived_118 == 1) {
             ((C_vt621A28_VT*)this)->Notify_284(block_11c);

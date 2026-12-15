@@ -242,8 +242,8 @@ C_vt61D5A8_Obj* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, in
         // The block-scoped copy of v loads it before the inlined At(); a
         // direct `V50(ids.At(i), v)` swaps the SIB base/index of the load.
         if (v != -1) { int vv = v; if (!V50(ids.At(i), vv)) continue; }
-        if (g1 != -1 && o->Owner_52BDA0()->Get_412C00() != g1) continue;
-        if (g2 != -1 && o->Owner_52BDA0()->Get_412C10() != g2) continue;
+        if (g1 != -1 && o->Owner_52BDA0()->Target_412C00() != g1) continue;
+        if (g2 != -1 && o->Owner_52BDA0()->TargetType_412C10() != g2) continue;
         if (b48 != -1 && o->f48 != b48) continue;
         if (f44 != -1 && (float)f44 < o->f44) continue;
         return o;

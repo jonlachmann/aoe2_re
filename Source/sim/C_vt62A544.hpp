@@ -54,7 +54,7 @@ public:
     TPtList_4A6E60* path_180;        // +0x180
 
     int Notify_417A40(S62A544Notify* n, unsigned long t);   // base slot 53
-    int Get_412C10();
+    int TargetType_412C10();
     int F_413810(S62A544Pt p);
     void F_4174F0();
     int F_419810();

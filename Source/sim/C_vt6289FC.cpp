@@ -5,12 +5,12 @@
 extern char g_vt_6289FC;
 class Tc405790 {
 public:
-    void Other_405790(int a1);
+    void Init_405790(int a1);
 };
 MATCH_FUNC(0x545050)
 C_vt6289FC* C_vt6289FC::Init_545050(int a1)
 {
-    ((Tc405790*)this)->Other_405790(a1);
+    ((Tc405790*)this)->Init_405790(a1);
     *(void**)this = &g_vt_6289FC;
     return this;
 }

@@ -37,7 +37,7 @@ extern C_tpnl_inv_App* g_tpnl_inv_6645C4;
 
 class T5A6B60Obj190 {
 public:
-    void M_51EFF0(TField20Obj* draw, int y, int x, int a4, int a5);
+    void Draw_51EFF0(TField20Obj* draw, int y, int x, int a4, int a5);
 };
 
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
@@ -71,7 +71,7 @@ class C_tpnl_inv_5A68A0 : public C_tpnl_inv_Base {
 public:
     C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player);
     virtual void vslot_00();
-    void M_5A70E0(void* p);
+    void SetPlayer_5A70E0(void* p);
     T51E7F0Entry* field_f8;       // +0xF8 "resico.shp"
     int field_fc;                 // +0xFC player
     int field_100[7];             // +0x100 cached resources
@@ -120,7 +120,7 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
         field_dc = 1;
         return;
     }
-    M_5A70E0(player);
+    SetPlayer_5A70E0(player);
     field_f8 = new T51E7F0Entry("resico.shp", 0xc648);
     if (field_f8 && !field_f8->valid_14) {
         delete field_f8;
@@ -238,19 +238,19 @@ void C_tpnl_inv::Draw_5A6B60()
                         {
                         case 0:
                         case 1:
-                            o->M_51EFF0(render_area_20, xoff + 0xe7, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0xe7, idx + 4, 0, 0);
                             break;
                         case 2:
-                            o->M_51EFF0(render_area_20, xoff, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff, idx + 4, 0, 0);
                             break;
                         case 3:
-                            o->M_51EFF0(render_area_20, xoff - 0x4d, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff - 0x4d, idx + 4, 0, 0);
                             break;
                         case 4:
-                            o->M_51EFF0(render_area_20, xoff + 0x9a, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0x9a, idx + 4, 0, 0);
                             break;
                         case 5:
-                            o->M_51EFF0(render_area_20, xoff + 0x4d, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0x4d, idx + 4, 0, 0);
                             break;
                         }
                     }

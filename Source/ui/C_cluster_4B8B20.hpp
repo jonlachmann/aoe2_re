@@ -34,10 +34,9 @@ public:
     char pad_144[0x1b8 - 0x144];
     int orientation_1b8;                // +0x1B8 mode (1 = primary)
 
-    void Hook_4B8B20(int a1);     // unresolved callee at 0x4B8B20
+    void SetPos_4B8B20(int a1);
     void SetRange_4B8C10(int a1, int a2);
     void UpdateGeometry_4B8A80();              // unresolved callee at 0x4B8A80
-    void SetPos_4B8B20(int a1);
     void SetBevel_4B8C70(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
 };
 

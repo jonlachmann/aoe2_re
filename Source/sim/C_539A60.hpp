@@ -13,5 +13,5 @@ public:
 class C_539A60 : public S472AA0Base {
 public:
     C_539A60(int a1, int a2);
-    void M_539B00(int a1);
+    void InitHotkeys_539B00(int a1);
 };

@@ -38,8 +38,8 @@ struct C_vt61D5A8_List {
 class C_vt61D5A8_Player {
 public:
     int Id_5BF820();
-    int Get_412C00();
-    int Get_412C10();
+    int Target_412C00();
+    int TargetType_412C10();
 };
 
 struct C_vt61D5A8_Type {

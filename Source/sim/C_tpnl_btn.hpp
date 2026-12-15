@@ -191,7 +191,7 @@ public:
     void Set_5A6780();            // +0x2D4 = 0
     void Set_5A6790();            // +0x2D4 = 1
     void M_5A67A0();
-    void M_5AED50(int a1);        // pnl_btn 0x5AED50
+    void SetInt_5AED50(int a1);        // pnl_btn 0x5AED50
     void M_5A67B0(int frame);
     void M_5A6830(int frame);
 };

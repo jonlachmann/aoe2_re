@@ -179,7 +179,7 @@ public:
     int PlayCivMusic_4F6610();                     // play the selected civ's music
     // This class derives from the 0x6258F8 setup screen; its typed controls.
     C_vt6258F8* Base() { return (C_vt6258F8*)this; }
-    void M_4A5CE0(int text, int a2, int a3, int a4, int a5);   // panel_ez message box by string id
+    void MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5);   // panel_ez message box by string id
     void UpdateControls_4FE3B0(int a1);              // base slot +0x170 (0x6258F8)
     int UserCommand_4F9AE0(unsigned msg, int arg); // base slot +0x64 (0x6258F8)
 };

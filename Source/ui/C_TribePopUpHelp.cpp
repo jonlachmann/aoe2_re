@@ -24,8 +24,8 @@ int C_TribePopUpHelp::Nop_407C40(int a, int b, int c, int d, int e)
 extern void (__stdcall *g_61c06c)(int a1, int a2);
 class T4A0C20 {
 public:
-    void M_460660(void* a1);
-    void M_460180(void* a1, int a2);
+    void SetClipRect_460660(void* a1);
+    void Fill_460180(void* a1, int a2);
 };
 #include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
 
@@ -674,9 +674,9 @@ void S4A0C10::M_4A0C10(int a1)
     int v = *(int*)((char*)p + 0x38);
     if (v)
         g_61c06c(v, field_8c);
-    ((T4A0C20*)field_20)->M_460660(node_24);
+    ((T4A0C20*)field_20)->SetClipRect_460660(node_24);
     if (a1)
-        ((T4A0C20*)field_20)->M_460180(node_24, field_f3);
+        ((T4A0C20*)field_20)->Fill_460180(node_24, field_f3);
 }
 
 MATCH_FUNC(0x4A1E20)

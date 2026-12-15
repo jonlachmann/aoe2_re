@@ -25,6 +25,6 @@ public:
     C_vt6295D8* Ctor_54FD40(int a1, int a2);
     void Init_54FE50();
     C_vt6295D8* D_54FD90(int flags);   // 0x54FD90 scalar deleting dtor
-    int Base_40AB40(int file);
+    int Save_40AB40(int file);
     int Save_54FE70(int file);
 };

@@ -70,8 +70,8 @@ public:
 };
 class T628280Sound {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 MATCH_FUNC(0x53E8E0)
 void C_vt628280::Activate_53E8E0(char ok)
@@ -82,8 +82,8 @@ void C_vt628280::Activate_53E8E0(char ok)
             return;
         }
         if (((T5492Snd*)unit_08)->Get_52BDA0()) {
-            ((T5492Snd*)unit_08)->Get_52BDA0()->M_412BE0(0x2db);
-            ((T5492Snd*)unit_08)->Get_52BDA0()->M_412BF0(0x277);
+            ((T5492Snd*)unit_08)->Get_52BDA0()->SetOrder_412BE0(0x2db);
+            ((T5492Snd*)unit_08)->Get_52BDA0()->SetAction_412BF0(0x277);
         }
         U628280* o = (U628280*)target_10;
         U628280* p = o;
@@ -109,7 +109,7 @@ void C_vt628280::Activate_53E8E0(char ok)
 #ifndef MATCHED_NATIVE
 #define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-class T53E9B0Sites { public: void* M_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T53E9B0Player { public: char pad_00[0x78]; T53E9B0Sites* sites_78; };
 class T53E9B0Obj {
 public:
@@ -166,7 +166,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
     case 8:
         SetTarget_54(0);
         if (((T53E9B0Obj*)unit_08)->res_4c == 0x39) {
-            SetTarget2_58((TActUnit*)((T53E9B0Obj*)unit_08)->player_0c->sites_78->M_49A6F0(0x6d, -1, ((T53E9B0Obj*)unit_08)->x_38, ((T53E9B0Obj*)unit_08)->y_3c, 1, 2, 0));
+            SetTarget2_58((TActUnit*)((T53E9B0Obj*)unit_08)->player_0c->sites_78->NearestReachable_49A6F0(0x6d, -1, ((T53E9B0Obj*)unit_08)->x_38, ((T53E9B0Obj*)unit_08)->y_3c, 1, 2, 0));
             if (target2_14) {
                 T53E9B0Move* a = new T53E9B0Move(unit_08, target2_14, 0.2f, ((C_vt628280*)this)->M_53F020());
                 if (a) {

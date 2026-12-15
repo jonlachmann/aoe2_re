@@ -26,7 +26,7 @@ public:
     void SetF8_4A3410(int a, int b);
     int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
-    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     void M_4A1FF0(C_vt621F6C** list, short n);
@@ -81,12 +81,12 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
         return;
     if (!M_4A4570(this, &f_7ec, 0x3336, 0x46, 0x113, 0x12c, 0x14, 4, 0, 0, 0))
         return;
-    if (!M_4A5230(this, &list_7f0, 0x46, 0x46, 0x1f4, 0xc8, 0xb))
+    if (!CreateList_4A5230(this, &list_7f0, 0x46, 0x46, 0x1f4, 0xc8, 0xb))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&f_7f8, list_7f0, 0x14))
         return;
     f_7f8->SetHelp_4A21B0(0x7670, -1);
-    if (!M_4A5230(this, &list_7f4, 0x46, 0x127, 0x1f4, 0x87, 0xb))
+    if (!CreateList_4A5230(this, &list_7f4, 0x46, 0x127, 0x1f4, 0x87, 0xb))
         return;
     list_7f4->field_88 = 0;
     ((S4BBA00*)list_7f4)->M_4BBA60(0);
@@ -225,7 +225,7 @@ struct T4F2A70Hdr {               // R439840Hdr (0xE48 bytes)
 };
 class T4F2A70List {
 public:
-    int M_4BCFE0(int a1, int a2);
+    int AppendLineId_4BCFE0(int a1, int a2);
 };
 typedef int (__cdecl* Sprintf4F2A70a)(char* dst, const char* fmt);
 typedef int (__cdecl* Sprintf4F2A70b)(char* dst, const char* fmt, char* a);
@@ -328,7 +328,7 @@ void C_vt62551C::Show_4F2A70(int name)
         if (any)
             player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
     } else {
-        ((T4F2A70List*)player_list_7f4)->M_4BCFE0(0x2655, 0);
+        ((T4F2A70List*)player_list_7f4)->AppendLineId_4BCFE0(0x2655, 0);
     }
 }
 #pragma function(strcpy, strcat)

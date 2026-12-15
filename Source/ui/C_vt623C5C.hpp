@@ -10,7 +10,7 @@
 
 class C4AF870View {
 public:
-    int M_4AF870();
+    int SelectRadio_4AF870();
 };
 
 class S5D40F0View {               // the +0xFC map view (C_view, a panel)
@@ -24,7 +24,7 @@ public:
     virtual void v18();
     virtual void v1c();
     virtual int SetRedraw_20(int v);  // panel slot 8
-    void M_5D40F0(int a, int b, int c, int d);
+    void SetRect_5D40F0(int a, int b, int c, int d);
     int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort);
 };
 

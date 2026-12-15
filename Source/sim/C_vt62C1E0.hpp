@@ -21,7 +21,7 @@ public:
     int field_1068;               // +0x1068 (0x5B4290)
 
     void SetChatText_4DF8F0(char* a, char* b);
-    void M_4DF1A0(int old_state, int new_state);  // 0x5B2CC0 state change
+    void SetMode_4DF1A0(int old_state, int new_state);  // 0x5B2CC0 state change
 };
 
 // engine: TRIBE_Game (game/application object g_6645C4)
@@ -140,7 +140,6 @@ public:
     int TestLoadWorld_5B5740();              // 0x5B5740 test-load the game world (1 = ok)
     void M_5B9DF0();
     void QuitGame_5B8800();
-    int M_5B5860(char* name, int a2);   // save the game to name (0x58BA90 sync-error dump)
     int Get_5B4540();
     unsigned char Get_5B4560();
     unsigned char Get_5B4580();
@@ -149,7 +148,7 @@ public:
     int M_5B9430();              // returns 1 on success (0x5B7BC0 returns it)
     void M_5B4520();             // 0x5B4520 g_66EA48.M_49F7C0(1)
     char* Name_5BCAD0(int id, int a, int b, int c); // hotkey name text
-    void M_5BC9F0(int v);        // 0x5BC9F0
+    void SetByte_5BC9F0(int v);        // 0x5BC9F0
     void PackOptions_5BA220();             // 0x5BA220 slot +0x4C: pack options+settings to +0x1B0
     void LobbyLaunch_5BB930(char restore);   // 0x5BB930 lobby launch (COMM_LOBBY_GAME / _RESTORE_GAME)
     int CommNotify_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
@@ -168,7 +167,6 @@ public:
     int Get_5BB030(int index);
     char* M_5BB060(int index);
     int M_5BC3A0(int civ);
-    int M_5B9240();
     int Cheat_5B9740(int player, char* text); // 0x5B9740 chat cheat codes
     void M_5BAB10(int a1);
     void ReadSettings_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)

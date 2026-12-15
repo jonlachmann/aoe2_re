@@ -26,9 +26,9 @@ public:
 
 
 // Folded 4-byte getter / setter of +0x0C as the build-list bodies call them.
-class N40C770 { public: int Get_47DA00(); void Set_43A090(int v); };
+class N40C770 { public: int GetX_47DA00(); void Set_43A090(int v); };
 // Folded getters the save/load bodies call on build-list nodes.
-class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int Get_47DA00(); int Get_40A310(); };
+class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int GetX_47DA00(); int Get_40A310(); };
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 
 // Unlink `n` and insert it right after the first list's head.
@@ -122,7 +122,7 @@ int C_vt61D384::Take_40C770(C_vt61D380* key, int flag)
         if (SamePos_40B600(n, key)) {
             n->SetInt_40B650(0);
             n->SetInt_40B660(0);
-            int r = ((N40C770*)n)->Get_47DA00();
+            int r = ((N40C770*)n)->GetX_47DA00();
             ((N40C770*)n)->Set_43A090(-1);
             if (flag == 1)
                 n->M_40B680();
@@ -139,7 +139,7 @@ int C_vt61D384::TakeAt_40C7F0(float x, float y, int flag)
         if (n->Get_40A0E0() == x && n->Get_40A0F0() == y) {
             n->SetInt_40B650(0);
             n->SetInt_40B660(0);
-            int r = ((N40C770*)n)->Get_47DA00();
+            int r = ((N40C770*)n)->GetX_47DA00();
             ((N40C770*)n)->Set_43A090(-1);
             if (flag == 1)
                 n->M_40B680();
@@ -422,7 +422,7 @@ int C_vt61D384::Save_40BD60(int fd)
         sub_4BEBD0(fd, &iv, 4);
         iv = ((N40BD60*)n)->Get_47D9F0();
         sub_4BEBD0(fd, &iv, 4);
-        iv = ((N40BD60*)n)->Get_47DA00();
+        iv = ((N40BD60*)n)->GetX_47DA00();
         sub_4BEBD0(fd, &iv, 4);
         fv = n->Get_40A0E0();
         sub_4BEBD0(fd, &fv, 4);
@@ -456,7 +456,7 @@ int C_vt61D384::Save_40BD60(int fd)
         sub_4BEBD0(fd, &iv, 4);
         iv = ((N40BD60*)n)->Get_47D9F0();
         sub_4BEBD0(fd, &iv, 4);
-        iv = ((N40BD60*)n)->Get_47DA00();
+        iv = ((N40BD60*)n)->GetX_47DA00();
         sub_4BEBD0(fd, &iv, 4);
         fv = n->Get_40A0E0();
         sub_4BEBD0(fd, &fv, 4);

@@ -38,10 +38,10 @@ public:
     virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58();
     virtual void s59(); virtual void s60(); virtual void s61();
     virtual void slot_62(int text);                                     // +0xF8
-    void M_4B2AD0();
-    int M_4B2940(int text, int value);
+    void Clear_4B2AD0();
+    int AddString_4B2940(int text, int value);
     int M_4B2A10(int v);
-    void M_4B2810(int v);
+    void SelectByValue_4B2810(int v);
     char pad_04[0x174 - 4];
     int field_174;                // +0x174 (list) bulk-add flag
     char pad_178[0x2a8 - 0x178];
@@ -61,13 +61,13 @@ public:
     void SetF8_4A3410(int a, int b);
     int M_4A4570(void* parent, P4D53F0** out, int id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A5230(void* parent, P4D53F0** out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, P4D53F0** out, int x, int y, int w, int h, int font);
     int M_4A4ED0(void* parent, P4D53F0** out, int a3, int a4, int x, int y, int w,
                  int h, int font);
     int M_4A3D40(void* parent, P4D53F0** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
     void M_4A1FF0(P4D53F0** list, int n);
-    void M_4A1DD0(P4D53F0* p);
+    void SetCurrChild_4A1DD0(P4D53F0* p);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -75,7 +75,7 @@ public:
 class C_vt6244B8_4D53F0 : public TScr4D53F0 {
 public:
     C_vt6244B8_4D53F0();
-    void M_4D58B0();
+    void Reset_4D58B0();
     void FillPlayers_4D5C20();
     void FillCampaigns_4D5D40();
     P4D53F0* field_7e4;           // +0x7E4
@@ -105,7 +105,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
 
     *(void**)this = &g_vt_6244B8;
     g_6645c4->M_421A50();
-    M_4D58B0();
+    Reset_4D58B0();
     dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1))
     {
@@ -122,7 +122,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     field_7ec = 0x46;
     field_7f0 = 0x1f4;
     field_7f4 = 0x82;
-    if (!M_4A5230(this, &field_7fc, field_7e8, field_7ec, field_7f0, field_7f4, 0xb))
+    if (!CreateList_4A5230(this, &field_7fc, field_7e8, field_7ec, field_7f0, field_7f4, 0xb))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&field_800, field_7fc, 0x14))
         return;
@@ -134,7 +134,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     field_808 = field_7ec + field_7f4 + 0x1e;
     field_80c = 0x1f4;
     field_810 = 0x82;
-    if (!M_4A5230(this, &field_818, field_804, field_808, field_80c, field_810, 0xb))
+    if (!CreateList_4A5230(this, &field_818, field_804, field_808, field_80c, field_810, 0xb))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&field_81c, field_818, 0x14))
         return;
@@ -146,12 +146,12 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
         return;
     if (!M_4A4ED0(this, &field_824, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
         return;
-    field_824->M_4B2AD0();
-    field_824->M_4B2940(0x2bd4, 4);
-    field_824->M_4B2940(0x2bd3, 3);
-    field_824->M_4B2940(0x2bd2, 2);
-    field_824->M_4B2940(0x2bd1, 1);
-    field_824->M_4B2940(0x2bd0, 0);
+    field_824->Clear_4B2AD0();
+    field_824->AddString_4B2940(0x2bd4, 4);
+    field_824->AddString_4B2940(0x2bd3, 3);
+    field_824->AddString_4B2940(0x2bd2, 2);
+    field_824->AddString_4B2940(0x2bd1, 1);
+    field_824->AddString_4B2940(0x2bd0, 0);
     d = g_6645c4->Get_422320();
     if (d < 0 || d > 4)
     {
@@ -159,7 +159,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
         g_6645c4->Set_422330(d);
     }
     g_6645c4->Set9BE_421C20(d);
-    field_824->M_4B2810(field_824->M_4B2A10(d));
+    field_824->SelectByValue_4B2810(field_824->M_4B2A10(d));
     if (!M_4A3D40(this, &field_828, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
     if (!M_4A3D40(this, &field_82c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
@@ -179,10 +179,10 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     tab[3] = field_828;
     tab[4] = field_82c;
     M_4A1FF0(tab, 5);
-    M_4A1DD0(field_828);
+    SetCurrChild_4A1DD0(field_828);
     FillPlayers_4D5C20();
     FillCampaigns_4D5D40();
-    M_4A1DD0(field_7fc);
+    SetCurrChild_4A1DD0(field_7fc);
     field_834 = 1;
 }
 #endif

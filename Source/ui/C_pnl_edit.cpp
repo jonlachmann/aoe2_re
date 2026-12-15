@@ -107,14 +107,14 @@ void C_pnl_edit::M_4B3740(int a1, int a2)
 extern void* (__stdcall *g_61C370)(int a1, int a2);
 class T4B3120Target {
 public:
-    void* Hook_4B3950(int a1, int a2, int a3, int a4);
+    void* WndProc_4B3950(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x4B3120)
 void* __stdcall sub_4B3120(int a1, int a2, int a3, int a4)
 {
     void* p = g_61C370(a1, -0x15);
     if (p)
-        return ((T4B3120Target*)p)->Hook_4B3950(a1, a2, a3, a4);
+        return ((T4B3120Target*)p)->WndProc_4B3950(a1, a2, a3, a4);
     return 0;
 }
 

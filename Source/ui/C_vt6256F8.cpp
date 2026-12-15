@@ -28,22 +28,22 @@ public:
     virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s60();
     virtual void s61(); virtual void s62();
     virtual void SetText_fc(char* text, int b);
-    void M_4BBA80(int color, int shadow);
+    void SetTextColors_4BBA80(int color, int shadow);
 };
 class T6256Label {
 public:
     char pad_00[0x108];
     int field_108;                  // +0x108
     int M_4B2A10(int a1);
-    int M_4B2810(int a1);
-    int M_4B2A50();
+    int SelectByValue_4B2810(int a1);
+    int GetSelectedText_4B2A50();
     int M_4B28B0(int v);
     int M_4B2A90();
 };
 #include "game/C_global_66451C.hpp"   // g_664520
 #include "game/S438120.hpp"
 #include "sim/C_cluster_520CE0.hpp"
-class T4F6850Btn { public: void M_4AF980(int v); };
+class T4F6850Btn { public: void SetDisabled_4AF980(int v); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 
@@ -270,7 +270,7 @@ void C_vt6256F8::ShowSavedSettings_4F3830()
 // in ebp at entry, p in esi, slot in edi; ours this/edi, p/ebp, slot/esi;
 // ralog: the row-pointer IV (prio 883) takes ebx, then c is coloured with
 // ebp), which also stops the hoisted `push slot` before the valid/not-valid
-// log branch. Drop-down fill: VC6 sinks the M_4B2910 call of the three
+// log branch. Drop-down fill: VC6 sinks the AddText_4B2910 call of the three
 // type arms into one copy, the original keeps the type-3 call and lets the
 // type-2/4 arm jump into the default arm's copy; the select (0x4B2A10 ->
 // 0x4B2810) follows the st==2 arm in the original. Tried: nested/switch/
@@ -513,7 +513,7 @@ int C_vt6256F8::LaunchCheck_4F4500(int a1)
     if (!g_664520->IsHost_42D490())
         return 0;
     if (!g_664520->AllReady_42F680()) {
-        M_4A5CE0(0x25c1, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x25c1, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     int bad_ai = 0;
@@ -546,7 +546,7 @@ int C_vt6256F8::LaunchCheck_4F4500(int a1)
         }
     }
     if (bad_ai && !bad_human) {
-        M_4A5CE0(0x263d, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x263d, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     int humans = 0;
@@ -556,12 +556,12 @@ int C_vt6256F8::LaunchCheck_4F4500(int a1)
             humans++;
     }
     if (humans < 2) {
-        M_4A5CE0(0x25c6, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x25c6, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     g_6645c4->SetBit_421BB0(g_664520->GetMe_42D470() - 1, g_6645c4->CheckCD_41F0C0(0));
     if (!g_6645c4->CheckCD_41F0C0(humans)) {
-        M_4A5CE0(0x7d9, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x7d9, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     g_66EA48.DestroyPanel_49F960("Status Screen");
@@ -609,7 +609,7 @@ int C_vt6256F8::Launch_4F47C0()
     g_664524->M_422D40(g_664528);
     g_664520->SetWindow_42E3D0(g_664528);
     if (!g_6645c4->LoadGame_5B7D90(g_664520->text_26cc)) {
-        M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     return 1;
@@ -625,8 +625,8 @@ extern unsigned char g_64d4ac;
 extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
 class T4F5AB0Prof {
 public:
-    void M_465110();
-    void M_465140();
+    void ApplySetup_465110();
+    void Apply_465140();
 };
 MATCH_FUNC(0x4F5AB0)
 void C_vt6256F8::ResetFields_4F5AB0()
@@ -760,7 +760,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
         g_6645c4->Set9D8_421AC0(0);
         g_6645c4->Set928_421A60(0);
         g_6645c4->M_421A80(g_662be0);
-        ((T4F5AB0Prof*)g_6645c4->playerProfile_1C)->M_465140();
+        ((T4F5AB0Prof*)g_6645c4->playerProfile_1C)->Apply_465140();
         g_6645c4->SetInt_5BAF20(1);
         g_6645c4->SetInt_5BAF40(1);
         g_6645c4->Set9B3_421B90(8);
@@ -793,7 +793,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
         }
     } else {
         sub_5FCA3B(timeGetTime());
-        ((T4F5AB0Prof*)g_6645c4->playerProfile_1C)->M_465110();
+        ((T4F5AB0Prof*)g_6645c4->playerProfile_1C)->ApplySetup_465110();
         g_6645c4->Set9D4_421AB0(0);
         g_6645c4->Set9D8_421AC0(0);
         g_6645c4->SetInt_5BAF20(1);
@@ -925,7 +925,7 @@ int C_vt6256F8::Idle_4F6850()
                         countdown_end_dac = 0;
                         countdown_secs_db0 = 0;
                         if (g_664520->IsHost_42D490() && !V_168(0)) {
-                            start_btn_ac8->M_4AF980(0);
+                            start_btn_ac8->SetDisabled_4AF980(0);
                             Countdown_4F6BE0(0x29a);
                         }
                         return 1;
@@ -974,7 +974,7 @@ void C_vt6256F8::SyncColor_4FA930(int index, int flag)
     int shadow;
     color_btn_960[index]->GetColors_4AFA60((short)id, &color, &shadow);
     ((T4F6850Text*)color_label_900[index])->SetText_fc(line1, 0);
-    ((T4F6850Text*)color_label_900[index])->M_4BBA80(color, shadow);
+    ((T4F6850Text*)color_label_900[index])->SetTextColors_4BBA80(color, shadow);
 }
 
 MATCH_FUNC(0x4FA9E0)
@@ -1008,7 +1008,7 @@ void C_vt6256F8::SyncCiv_4FAA80(int index, int flag)
                 v -= 0x32;
             r = civ_drop_9c0[index]->M_4B2A10(v);
         }
-        civ_drop_9c0[index]->M_4B2810(r);
+        civ_drop_9c0[index]->SelectByValue_4B2810(r);
     }
-    civ_label_880[index]->SetText_fc((char*)civ_drop_9c0[index]->M_4B2A50(), 0);
+    civ_label_880[index]->SetText_fc((char*)civ_drop_9c0[index]->GetSelectedText_4B2A50(), 0);
 }

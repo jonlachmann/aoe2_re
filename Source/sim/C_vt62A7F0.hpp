@@ -13,7 +13,7 @@ public:
     virtual void vslot_00();
     int Accepts_589290(int a);
     int Act_5892D0(int a);
-    int Base_416610(int a, int b);  // 0x416610
+    int Flee_416610(int a, int b);  // 0x416610
     int F_419810();                 // 0x419810
     int CanTarget_588FC0(class S62AUnit* o);   // slot +0x4C
     int Notify_589310(S62ANote* n, unsigned long t);   // slot 53

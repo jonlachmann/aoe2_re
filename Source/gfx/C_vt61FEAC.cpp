@@ -10,7 +10,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // The label id as an if/else-assigned local (not an inline ternary argument)
 // gives the original's eax/ecx picks in the label call.
 // local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
-class S44EE00Area { public: int Get_460650(); int M_4A3D20(int v); int M_4A3D30(int v); };
+class S44EE00Area { public: int GetPitch_460650(); int M_4A3D20(int v); int M_4A3D30(int v); };
 extern int g_66BDAC;
 class B44EE00_4B0F30 {
 public:
@@ -36,7 +36,7 @@ C_vt61FEAC_44EE00::C_vt61FEAC_44EE00(S44EE00Area* area, int mode)
     : B44EE00_4B0F30("Send Quick Message Dialog"), mode_808(mode)
 {
     *(int*)this = 0x61feac;
-    if (!Setup_4B0FA0(area->Get_460650(), area, 0x21c, 0x23, area->M_4A3D20(area->M_4A3D30(1))))
+    if (!Setup_4B0FA0(area->GetPitch_460650(), area, 0x21c, 0x23, area->M_4A3D20(area->M_4A3D30(1))))
         return;
     int text;
     if (mode_808 == 0)

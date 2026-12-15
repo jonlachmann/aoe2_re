@@ -10,8 +10,8 @@
 #ifndef MATCHED_NATIVE
 class T5492A0Sound {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 class T5492A0Unit {
 public:
@@ -51,8 +51,8 @@ C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, int unit)
 {
     code_04 = 0x95;
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2dc);
-        unit_08->Get_52BDA0()->M_412BF0(0x278);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2dc);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x278);
     }
 }
 
@@ -92,8 +92,8 @@ C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* 
         z_28 = obj->z_40;
     }
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2dc);
-        unit_08->Get_52BDA0()->M_412BF0(0x278);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2dc);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x278);
     }
 }
 
@@ -470,7 +470,7 @@ char C_vt628FE4::Update_549B20()
         case 1:
         case 2:
             if (target_14) {
-            if (((C_vt61CE24*)unit_08)->Dist_52B460(target_14) > 1.0) {
+            if (((C_vt61CE24*)unit_08)->Dist_52B460((C_vt627094*)target_14) > 1.0) {
                 f2c = -3.0f;
                 ((C_vt61CE24*)unit_08)->Set_48CBB0();
                 return 0;

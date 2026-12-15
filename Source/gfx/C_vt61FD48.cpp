@@ -197,7 +197,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
                 return;
             checkB_864[row]->SetShape_4AF4D0(0, shape_8cc, 0);
             checkB_864[row]->SetShape_4AF4D0(1, shape_8cc, 2);
-            checkB_864[row]->M_5AED50(2);
+            checkB_864[row]->SetInt_5AED50(2);
             if (g_664524->M_422DB0(i))
                 checkB_864[row]->SetState_F4(1);
             else
@@ -282,13 +282,13 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     int last;
     int j;
     if (g_664524->Get_422E10()) {
-        last = g_664524->Get_438680();
+        last = g_664524->GetBufLeft_438680();
         for (j = last + 1; j < 50; j++)
             chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
         for (j = 0; j <= last; j++)
             chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
     } else {
-        last = g_664524->Get_438680();
+        last = g_664524->GetBufLeft_438680();
         for (j = 0; j <= last; j++)
             chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
     }
@@ -609,7 +609,7 @@ struct T44EBB0Player {
 MATCH_FUNC(0x44EBB0)
 void C_vt61FD48::Draw_44EBB0()
 {
-    M_4A2F40();
+    Draw_4A2F40();
     if (!shape_8c8)
         return;
     C_vt62D238* w = g_6645c4->world_41C;
@@ -621,7 +621,7 @@ void C_vt61FD48::Draw_44EBB0()
             int idx = g_6645c4->Get_422210(players_8d0[i]);
             if (((T44EBB0Player*)w->players_4c[idx])->civ_158) {
                 sub_619860(((T44EBB0Player*)w->players_4c[idx])->civ_158->field_0c);
-                shape_8c8->M_51EFF0(render_area_20, x_0c + 0x50, row_y_8f0 + y_10 + y, 0, 0);
+                shape_8c8->Draw_51EFF0(render_area_20, x_0c + 0x50, row_y_8f0 + y_10 + y, 0, 0);
             }
         }
     }

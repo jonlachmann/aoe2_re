@@ -12,8 +12,8 @@
 int __cdecl sub_4BE980(int file, void* buf, int len);
 class T541250Sound {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 class T541250Unit {
 public:
@@ -103,8 +103,8 @@ C_vt6286E8_5412E0::C_vt6286E8_5412E0(int unit, T541250Type* type, T541250Target*
         target_id_40 = target->master_08->id_10;
     }
     if (type_30->kind_30 == 1 && unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 
@@ -311,7 +311,7 @@ void C_vt6286E8::Activate_541440(char a)
 // 8 heads for the nearest own drop site for the carried resource (no site ->
 // report 0x203/0x261, state 2; empty-handed -> state 3).
 class T5415A0Obj;
-class T5415A0Sites { public: T5415A0Obj* M_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class T5415A0Sites { public: T5415A0Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T5415A0Player { public: char pad_00[0x78]; T5415A0Sites* sites_78; };
 class T5415A0Master { public: char pad_00[0x10]; short id_10; };
 class T5415A0Obj {
@@ -449,7 +449,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
                 site = 0x44;
                 break;
             }
-            SetTarget2_58((TActUnit*)u->owner_0c->sites_78->M_49A6F0(0x6d, site, u->x_38, u->y_3c, 1, 2, 0));
+            SetTarget2_58((TActUnit*)u->owner_0c->sites_78->NearestReachable_49A6F0(0x6d, site, u->x_38, u->y_3c, 1, 2, 0));
             if (target2_14) {
                 T5415A0Move* a = new T5415A0Move(unit_08, target2_14, ((T5415A0Type*)type_30)->range_24, Task_542660());
                 if (!a) {

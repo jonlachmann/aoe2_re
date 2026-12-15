@@ -38,7 +38,7 @@ public:
 struct T49FHelp {
     char pad_00[0x3c];
     int f3c;                      // +0x3C
-    void M_4A1DD0(T49FPanel* p);
+    void SetCurrChild_4A1DD0(T49FPanel* p);
 };
 extern int g_664528;
 extern void (__stdcall *g_61C2CC)(int a1);
@@ -181,9 +181,9 @@ void C_cluster_49F630::SetFocusPanel_49F850(int panel)
     if (old == 0) {
         T49FPanel* t = (T49FPanel*)field_1c;
         if (t && t->help_40)
-            t->help_40->M_4A1DD0(t);
+            t->help_40->SetCurrChild_4A1DD0(t);
     } else if (old->f74 == 0 && old->help_40) {
-        old->help_40->M_4A1DD0((T49FPanel*)field_1c);
+        old->help_40->SetCurrChild_4A1DD0((T49FPanel*)field_1c);
     }
     field_1c = 0;
     focusPanel_0c = (int)p;
@@ -191,7 +191,7 @@ void C_cluster_49F630::SetFocusPanel_49F850(int panel)
         T49FHelp* h = p->help_40;
         if (h) {
             field_1c = h->f3c;
-            h->M_4A1DD0(p);
+            h->SetCurrChild_4A1DD0(p);
             return;
         }
         field_1c = 0;

@@ -2503,7 +2503,7 @@ M6213Unit* C_vt6213C0::Nearest_4829F0(M6213List* list, int id, float x, float y,
 {
     int z;
     if (x > -1.0f && y > -1.0f && zone)
-        z = zone->Get_52BDB0((int)x, (int)y);
+        z = zone->Sound_52BDB0((int)x, (int)y);
     else
         z = -1;
     M6213Unit* best = 0;
@@ -2516,7 +2516,7 @@ M6213Unit* C_vt6213C0::Nearest_4829F0(M6213List* list, int id, float x, float y,
             continue;
         if (x == -1.0f || y == -1.0f)
             return u;
-        if (z > -1 && zone->Get_52BDB0((int)u->x_38, (int)u->y_3c) != z)
+        if (z > -1 && zone->Sound_52BDB0((int)u->x_38, (int)u->y_3c) != z)
             continue;
         float dx = x - u->x_38;
         float dy = y - u->y_3c;

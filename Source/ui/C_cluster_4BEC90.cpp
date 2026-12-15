@@ -23,13 +23,13 @@ C_cluster_4BEC90::C_cluster_4BEC90(char* path)
 // 0x4BECB0 — return the flag at +0x105, forwarding when set.
 class T4BEE10 {
 public:
-    char Other_4BEE10();
+    char Close_4BEE10();
 };
 MATCH_FUNC(0x4BECB0)
 void C_cluster_4BEC90::CloseIfOpen_4BECB0()
 {
     if (*(char*)((char*)this + 0x105))
-        ((T4BEE10*)this)->Other_4BEE10();
+        ((T4BEE10*)this)->Close_4BEE10();
 }
 
 // 0x4BECC0 — clear the path and mark closed.

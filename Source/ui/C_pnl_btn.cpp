@@ -764,7 +764,7 @@ int C_pnl_btn::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
 struct S520A80 {
     int IsPlaying_520C40();
     void Stop_520BA0();
-    void M_520A80(int a1);
+    void Play_520A80(int a1);
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
@@ -780,7 +780,7 @@ int C_pnl_btn::LeftDown_4B0430(int a1, int a2, int a3, int a4)
     {
         if (((S520A80*)sound_154)->IsPlaying_520C40())
             ((S520A80*)sound_154)->Stop_520BA0();
-        ((S520A80*)sound_154)->M_520A80(1);
+        ((S520A80*)sound_154)->Play_520A80(1);
     }
     CaptureMouse_4A1C70();
     isDown_204 = 1;
@@ -849,7 +849,7 @@ int C_pnl_btn::RightDown_4B0620(int a1, int a2, int a3, int a4)
         {
             if (((S520A80*)sound_154)->IsPlaying_520C40())
                 ((S520A80*)sound_154)->Stop_520BA0();
-            ((S520A80*)sound_154)->M_520A80(1);
+            ((S520A80*)sound_154)->Play_520A80(1);
         }
         CaptureMouse_4A1C70();
         isDown_204 = 1;
@@ -922,7 +922,7 @@ int C_pnl_btn::HotKey_4B0820(int a1, int a2, int a3, int a4, int a5)
         {
             if (((S520A80*)sound_154)->IsPlaying_520C40())
                 ((S520A80*)sound_154)->Stop_520BA0();
-            ((S520A80*)sound_154)->M_520A80(1);
+            ((S520A80*)sound_154)->Play_520A80(1);
         }
         pressKey_2c4 = a1;
         isDown_204 = 1;
@@ -971,7 +971,7 @@ int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
         {
             if (((S520A80*)sound_154)->IsPlaying_520C40())
                 ((S520A80*)sound_154)->Stop_520BA0();
-            ((S520A80*)sound_154)->M_520A80(1);
+            ((S520A80*)sound_154)->Play_520A80(1);
         }
         pressKey_2c4 = key;
         isDown_204 = 1;

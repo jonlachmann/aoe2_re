@@ -33,7 +33,7 @@ char C_vt623A5C::Build_4C99D0()
         for (int i = 0; i < recs[g].count; i++)
             for (int j = i + 1; j < recs[g].count; j++)
                 Connect_4C9C30(g, i, j);
-    ((S47E630*)map)->M_47E630(0, 0, width, height, 1);
+    ((S47E630*)map)->GrowTerrain_47E630(0, 0, width, height, 1);
     MarkShore_4C9AA0();
 #endif
     return 1;

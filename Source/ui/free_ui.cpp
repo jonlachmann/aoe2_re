@@ -310,13 +310,8 @@ int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, in
 }
 #endif
 
-// 0x48F980 — tail-call forwarder to 0x48F990.
-extern void sub_48F990();
-MATCH_FUNC(0x48F980)
-void __cdecl sub_48F980()
-{
-    sub_48F990();
-}
+// 0x48F980 (tail-call forwarder to 0x48F990) is C_vt61CE24::Follow_48F980
+// in app/C_vt61CE24.cpp.
 
 // 0x497D90 — call the helper on the nonzero field at +0.
 // 0x4B27DF is not a function: the catalog entry is the `if (f8) f8->V53(0,0)`

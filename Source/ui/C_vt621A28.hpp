@@ -21,7 +21,7 @@ struct C_vt621A28_Dir {
 
 class C_vt621A28_Clock {
 public:
-    float Get_5EB2F0();
+    float DeltaSec_5EB2F0();
 };
 struct C_vt621A28_Outer {
     char pad_00[0x8c];

@@ -185,7 +185,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // 25 names: with a3, the 0x651164 prefix is included; without it, only the name
 // and 0x66955C suffix. Each candidate opens through 0x5FCE01(path,"wt"); the
 // first hit sets +0x1C, logs the path through 0x4378C0 and reports elapsed time
-// through M_440C40. A second c:\ fallback loop tries the same 25 slots, then
+// through LogTime_440C40. A second c:\ fallback loop tries the same 25 slots, then
 // sets +0x20/+0x1C on exhaustion and returns. Exhaustion in either loop ends the
 // member; hit paths set +0x1C before the log and elapsed-time report.
 MATCH_FUNC(0x440D40)

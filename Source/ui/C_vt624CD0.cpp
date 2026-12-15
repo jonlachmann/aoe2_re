@@ -42,8 +42,8 @@ class C_vt624CD0_4E91A0 : public TScr4E91A0 {
 public:
     C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4);
     void Init_4E9BD0();
-    void M_4E9C20();
-    void M_4E9F80();
+    void BuildButtons_4E9C20();
+    void ReadButtonTable_4E9F80();
     char pad_7e4[0x80c - 0x7e4];
     int f_80c;                    // +0x80C
     C_pnl_txt* f_810;             // +0x810 title
@@ -64,7 +64,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     char name[0x100];
     *(void**)this = &g_vt_624CD0;
     Init_4E9BD0();
-    M_4E9F80();
+    ReadButtonTable_4E9F80();
     int camp = g_6645c4->Get_5B4560();
     sprintf(name, "cam%d", camp);
     int dd = g_6645c4->drawArea_6C;
@@ -126,7 +126,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     if (!M_4A3D40(this, &f_868, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
     f_868->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
-    M_4E9C20();
+    BuildButtons_4E9C20();
     int n = 0;
     if (f_870) {
         list[0] = f_870;
@@ -137,7 +137,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     M_4A1FF0(list, n);
     SetCurrChild_4A1DD0(f_824);
     g_75ff40 = 0;
-    g_6645c4->M_5BC9F0(3);
+    g_6645c4->SetByte_5BC9F0(3);
 }
 #endif
 
@@ -221,7 +221,7 @@ int C_vt624CD0::Notify_4E96A0(C_vt621F6C* who, int code, int id1, int id2)
 {
     if (who == cancel_btn_824 && code == 1) {
         if (g_6645c4->Get_5B4560() == 8 && !f_80c) {
-            g_6645c4->M_5BC9F0(0);
+            g_6645c4->SetByte_5BC9F0(0);
             g_6645c4->Hook_421E60();
             new T4E96A0Menu();
             g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
@@ -238,7 +238,7 @@ int C_vt624CD0::Notify_4E96A0(C_vt621F6C* who, int code, int id1, int id2)
         return 1;
     }
     if (who == quit_btn_868 && code == 1) {
-        g_6645c4->M_5BC9F0(0);
+        g_6645c4->SetByte_5BC9F0(0);
         g_6645c4->M_41F5F0();
         return 1;
     }
@@ -302,7 +302,7 @@ void C_vt624CD0::StartScenario_4E98A0()
     g_6645c4->SetInt_5BB1B0(0);
     g_6645c4->SetInt_5BB1C0(0);
     g_6645c4->SetByte_5BB1D0(0);
-    g_6645c4->M_5BC9F0(3);
+    g_6645c4->SetByte_5BC9F0(3);
     g_6645c4->SetByte_5BB200(0x4b);
     int human = -1;
     int humanId = 0;
@@ -453,7 +453,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
         }
         ((S4A1E50*)f_828[i])->M_4A1E50(1, 1);
         if (camp == 3)
-            ((C_tpnl_btn*)f_828[i])->M_5AED50(7);
+            ((C_tpnl_btn*)f_828[i])->SetInt_5AED50(7);
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);

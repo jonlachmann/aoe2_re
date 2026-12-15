@@ -23,7 +23,7 @@ public:
     void SetF8_4A3410(int a, int b);
     int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
@@ -70,7 +70,7 @@ C_vt626614_51BB40::C_vt626614_51BB40()
         return;
     if (!M_4A4570(this, &field_7e8, 0x24d0, 0x46, 0x32, 0x12c, 0x14, 4, 0, 0, 0))
         return;
-    if (!M_4A5230(this, &list_7ec, 0x46, 0x46, 0x1f4, 0x15c, 0xb))
+    if (!CreateList_4A5230(this, &list_7ec, 0x46, 0x46, 0x1f4, 0x15c, 0xb))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
         return;

@@ -49,7 +49,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x54FE70)
 int C_vt6295D8::Save_54FE70(int file)
 {
-    Base_40AB40(file);
+    Save_40AB40(file);
     for (int i = 0; i < 0x258; i++)
         sub_4BEBD0(file, &tbl_5c4[i], 4);
     sub_4BEBD0(file, &f24, 4);
@@ -117,9 +117,9 @@ public:
     int M_40A140();
     int M_40A340();
     char M_40A460();
-    void M_40A3E0();
-    void M_40A180(int v);
-    void M_40A3D0();
+    void Countdown_40A3E0();
+    void SetInt_40A180(int v);
+    void Inc_40A3D0();
 };
 class T54FED0Stats {
 public:
@@ -145,7 +145,7 @@ struct T54FED0Ai {
 };
 class C_cluster_5502B0_54FED0 : public T5502B0List {
 public:
-    void M_40B370(T5502B0Node* n);
+    void MoveToFront_40B370(T5502B0Node* n);
     T5502B0Node* Next_54FED0(int want);
 };
 WIP_FUNC(0x54FED0)
@@ -160,16 +160,16 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
         }
         if (node->M_40A310() == 5 && n == 0) {
             ((T54FED0Ai*)ai_5c0)->stats_40e4.M_580680(1);
-            node->M_40A3A0(0);
-            node->M_40A3B0(1);
+            node->SetInt_40A3A0(0);
+            node->SetInt_40A3B0(1);
             node = (T54FED0Node*)node->next_6c;
             continue;
         }
         if (node->M_40A310() == 6) {
             if (n < 1) {
                 ((T54FED0Ai*)ai_5c0)->stats_40e4.SetSn_579660(node->Type_48F970() + 0x9c, node->M_40A350());
-                node->M_40A3A0(0);
-                node->M_40A3B0(1);
+                node->SetInt_40A3A0(0);
+                node->SetInt_40A3B0(1);
             }
             node = (T54FED0Node*)node->next_6c;
             continue;
@@ -179,32 +179,32 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
             continue;
         }
         if ((node->M_40A140() == 1 && node->M_40A340() > 0) || node->M_40A460()) {
-            node->M_40A3E0();
+            node->Countdown_40A3E0();
             node = (T54FED0Node*)node->next_6c;
             continue;
         }
         if (node->M_40A140() == 1 && node->M_40A340() <= 0) {
-            node->M_40A180(0);
+            node->SetInt_40A180(0);
             if (node->M_40A310() == 0
                 && (node->Type_48F970() == 0x232 || node->Type_48F970() == 0x248 || node->Type_48F970() == 0x44))
-                node->M_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) - 1);
+                node->SetInt_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) - 1);
         }
         n++;
         if (want != node->M_40A310()) {
             node = (T54FED0Node*)node->next_6c;
             continue;
         }
-        node->M_40A3D0();
+        node->Inc_40A3D0();
         int k = node->M_40A340();
         if (k > ((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) && !node->M_40A140()
             && !node->M_40A460()) {
             if (node->Type_48F970() != -1 || node->M_40A310()) {
-                node->M_40A180(1);
+                node->SetInt_40A180(1);
                 if (node->M_40A310() == 0
                     && (node->Type_48F970() == 0x232 || node->Type_48F970() == 0x248 || node->Type_48F970() == 0x44))
-                    node->M_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) * 6);
+                    node->SetInt_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) * 6);
                 else
-                    node->M_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72));
+                    node->SetInt_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72));
                 node = (T54FED0Node*)node->next_6c;
                 continue;
             }
@@ -224,7 +224,7 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
         id_5ac = node->Id_47DA00();
         sub_5FCB40((char*)this + 0x4ab, ((T54FED0Node*)node->next_6c)->Name_40A0D0(), 0x3f);
         id_5ac = node->Id_47DA00();
-        M_40B370(node);
+        MoveToFront_40B370(node);
         return node;
     }
     return 0;

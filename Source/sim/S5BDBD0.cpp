@@ -95,7 +95,7 @@ public:
     virtual void v52(); virtual void v53();
     virtual T5BD640Obj* Container_d8();       // +0xD8
 };
-class T5BD640Obst { public: int M_49AC80(int player, int type, int mode, int x0, int y0, int x1, int y1, int a8, int a9); };
+class T5BD640Obst { public: int Collect_49AC80(int player, int type, int mode, int x0, int y0, int x1, int y1, int a8, int a9); };
 class T5BD640Tech { public: short M_5903AB(short id); };
 class T5BD640Player {
 public:
@@ -109,8 +109,8 @@ public:
     char pad_ac[0x102c - 0xac];
     T5BD640Tech* tech_102c;                   // +0x102C
 };
-class T5BD640Sel { public: int M_4ADC60(T5BD640Obj* o); };
-class T5BD640View { public: char M_5DB240(int id, int a2); };
+class T5BD640Sel { public: int Has_4ADC60(T5BD640Obj* o); };
+class T5BD640View { public: char Visible_5DB240(int id, int a2); };
 class T5BD640App {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -119,7 +119,7 @@ public:
     virtual T5BD640View* View_2c();           // +0x2C
     int Get9AA_4217C0();
     int Get9BE_4219E0();
-    T5BD640Sel* M_41F840();
+    T5BD640Sel* CurrentPlayer_41F840();
 };
 extern "C" int __cdecl sub_55A0C0(int id);
 #define APP_5BD640 ((T5BD640App*)g_6645c4)
@@ -149,23 +149,23 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
         break;
     }
     case 3: {
-        int n = ((T5BD640Player*)player)->list_78->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
-        n += ((T5BD640Player*)player)->list_7c->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        int n = ((T5BD640Player*)player)->list_78->Collect_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        n += ((T5BD640Player*)player)->list_7c->Collect_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
         if (n >= field_0c[0])
             r = 1;
         break;
     }
     case 4: {
-        int n = ((T5BD640Player*)player)->list_78->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
-        n += ((T5BD640Player*)player)->list_7c->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        int n = ((T5BD640Player*)player)->list_78->Collect_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        n += ((T5BD640Player*)player)->list_7c->Collect_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
         if (n <= field_0c[0])
             r = 1;
         break;
     }
     case 5: {
-        int n = ((T5BD640Player*)player)->list_78->M_49AC80(field_0c[4], field_0c[13], 2, field_0c[9], field_0c[10],
+        int n = ((T5BD640Player*)player)->list_78->Collect_49AC80(field_0c[4], field_0c[13], 2, field_0c[9], field_0c[10],
                                       field_0c[11], field_0c[12], field_0c[14], 0);
-        n += ((T5BD640Player*)player)->list_7c->M_49AC80(field_0c[4], field_0c[13], 2, field_0c[9], field_0c[10],
+        n += ((T5BD640Player*)player)->list_7c->Collect_49AC80(field_0c[4], field_0c[13], 2, field_0c[9], field_0c[10],
                                    field_0c[11], field_0c[12], field_0c[14], 0);
         if (n >= field_0c[0])
             r = 1;
@@ -192,7 +192,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
             r = 1;
         break;
     case 11:
-        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->M_41F840()->M_4ADC60(((T5BD640Obj*)obj1)))
+        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->CurrentPlayer_41F840()->Has_4ADC60(((T5BD640Obj*)obj1)))
             r = 1;
         break;
     case 12:
@@ -221,12 +221,12 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
     }
     case 15:
         if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && ((T5BD640Obj*)obj1)
-            && APP_5BD640->View_2c()->M_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
+            && APP_5BD640->View_2c()->Visible_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
             r = 1;
         break;
     case 16:
         if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && ((T5BD640Obj*)obj1)
-            && !APP_5BD640->View_2c()->M_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
+            && !APP_5BD640->View_2c()->Visible_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
             r = 1;
         break;
     case 17:

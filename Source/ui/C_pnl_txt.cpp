@@ -31,7 +31,7 @@ C_pnl_txt* C_pnl_txt::D_4BA0E0(int flags)
 extern int (__stdcall *g_61C098)(void* a1);
 class T4BD5F0Owner {
 public:
-    void M_4BD5F0();
+    void ClearLines_4BD5F0();
 };
 #ifndef MATCHED_NATIVE
 class B4BA100 {
@@ -64,7 +64,7 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 #ifdef MATCHED_NATIVE
     *(int*)((char*)this + 0) = 0x623318;
 #endif
-    ((T4BD5F0Owner*)this)->M_4BD5F0();
+    ((T4BD5F0Owner*)this)->ClearLines_4BD5F0();
     if (field_15c != 0)
     {
         delete (T51E7F0Entry*)(long)field_15c;

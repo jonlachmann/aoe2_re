@@ -18,8 +18,8 @@ public:
 #ifndef MATCHED_NATIVE
 class T5461F0Sound {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 class T5461F0Unit {
 public:
@@ -50,8 +50,8 @@ C_vt628A9C_5461F0::C_vt628A9C_5461F0(int file, int unit)
 {
     code_04 = 0x88;
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 
@@ -84,8 +84,8 @@ C_vt628A9C_5462A0::C_vt628A9C_5462A0(int unit, int type, int target)
         z_28 = -1.0f;
     }
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 

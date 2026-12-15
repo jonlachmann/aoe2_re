@@ -38,11 +38,11 @@ class DmSub24 {
 public:
     int pad_00;
     int count_04;
-    int M_49AEB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    int Collect_49AEB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 };
 
 // Action object returned by a unit's 0x52BDA0 getter.
-class DmAct { public: int Get_412BD0(); };
+class DmAct { public: int Order_412BD0(); };
 // Record returned by the world's 0x5EB0F0 lookup.
 struct DmGroup { char pad_00[0x33c]; int kind_33c; };
 
@@ -117,7 +117,7 @@ public:
     virtual void SetByte_52BC90();
     virtual void Get_407B90();
     virtual void Get_407C70();
-    virtual void Get_407C80();
+    virtual void Angle_407C80();
     virtual void Get_48E2D0();
     virtual void Get_474800();
     virtual void Get_4747F0();
@@ -293,7 +293,7 @@ struct DmCol {                    // 6 bytes
 
 class DmParent {                  // game screen at panel +0x40
 public:
-    void M_4DA590(int v);
+    void ShowGroup_4DA590(int v);
 };
 
 // engine: diam_map ("diam_map::draw*" asserts in 0x444370..0x444D30 and 0x5C3730)
@@ -370,8 +370,8 @@ public:
     void DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag);
     void DrawObjects_5C3730();    // "diam_map::draw_objects"
     int Click_5C4C00(int left, int a1, int a2, int a3, int a4); // 0x5C4C00
-    int Base_5DE9E0(int a1, int a2, int a3, int a4);   // base left-click
-    int Base_5DEB80(int a1, int a2, int a3, int a4);   // base right-click
+    int Slot40_5DE9E0(int a1, int a2, int a3, int a4);   // base left-click
+    int Slot45_5DEB80(int a1, int a2, int a3, int a4);   // base right-click
     int LeftDown_5C4B20(int a1, int a2, int a3, int a4);
     int RightDown_5C4B90(int a1, int a2, int a3, int a4);
     C_diam_map* D_5DE830(int flags);   // 0x5DE830 scalar deleting dtor (slot 0)

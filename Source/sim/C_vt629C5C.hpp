@@ -109,8 +109,8 @@ public:
     float X_40A0E0();
     float Y_40A0F0();
     float Range_40A110();
-    void M_40A3A0(int v);
-    void M_40A3B0(int v);
+    void SetInt_40A3A0(int v);
+    void SetInt_40A3B0(int v);
     int Id_47DA00();
     int Type_48F970();
 };
@@ -153,8 +153,6 @@ public:
     int Nearest_569F40(float x, float y);
     T629C5CSite* Find_5671F0(int unit);
     int Count_55F0E0(int a, int b);
-    T629C5CSite* Find_568DA0(int id, T629C5CGroup* g, unsigned int time, int* found, int a,
-                             int b, int* ok);
     int IsSet_55EAD0(int x, int y);
     void Clear_55EB20(int x, int y);
     int Width_55F910();
@@ -172,7 +170,7 @@ public:
     int Mark_567020(int k, int id, char v);
     int Pick_55EB60(int a, C_vt61CE24* o, int* p1, int* p2, int* p3, int* skip, int nskip); // target id or -1
     int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
-    int M_55FF90(C_vt61CE24* o, int flag);
+    int NoteObject_55FF90(C_vt61CE24* o, int flag);
     int IsType_560620(C_vt61CE24* o);
     int AddTile_565470(unsigned char b4, unsigned char x, unsigned char y, unsigned char player,
                        unsigned char kind, short fc, unsigned char fe, unsigned int time, int f14);
@@ -304,7 +302,7 @@ public:
 };
 
 // A unit's +0x6C action (C_vt61D5A8 accessors).
-class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); int M_417220(int id); void Candidates_417040(int player, int* ids, int* n, int max); };
+class T629C5CAction { public: int Id_5BF820(); int Target_412C00(); int Id_412BD0(); int M_5BFA50(); int HasOrderType_417220(int id); void Candidates_417040(int player, int* ids, int* n, int max); };
 // World +0x1E4 object (0x5E2CF0), the formation planner: 0x440760 estimates a
 // fight between two id lists (body in gfx/free_gfx.cpp as a stdcall; called as
 // a member from 0x5815E0).
@@ -313,10 +311,6 @@ class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0()
 class T629C5CUnit : public C_vt61CE24 {
 public:
     T629C5CAction* Get_52BDA0();
-    float Dist_52B510(float x, float y, float z);
-    char Sound_52BDB0(int x, int y);
-    char Sound_52BEA0();
-    float Dist_52B460(C_vt61CE24* o);
 };
 // The world unit group returned by 0x5EB0F0.
 class T629C5CWorldGroup { public: int IsIdle_46E810(int a); };

@@ -92,11 +92,11 @@ struct ViewMap {
     int f9038;                    // +0x9038 drop cached tile images after drawing
 
     void Sub_481410(short dx, short dy, ViewTile* tile, float* fx, float* fy);
-    void M_47C740(int x0, int y0, int x1, int y1, int flags);
-    void M_47C850();
-    void M_483010();
+    void Fill_47C740(int x0, int y0, int x1, int y1, int flags);
+    void RefreshAll_47C850();
+    void FreeShapes_483010();
     void Update_483080(ViewElevTile* t);
-    void M_482D90(class C_view* view);
+    void InitShapes_482D90(class C_view* view);
 };
 
 // Slot view of the map's vtable (editor brushes, 0x5DAFC0).
@@ -309,9 +309,9 @@ struct ViewSpanSet {
 
 struct ViewMousePtr {
     void Sub_48B5B0();
-    void M_48A840(int a);
-    void M_48A850(int a);
-    void M_48A890(int x0, int y0, int x1, int y1);
+    void SetHotRectOn_48A840(int a);
+    void SetHotRectActive_48A850(int a);
+    void SetHotRect_48A890(int x0, int y0, int x1, int y1);
 };
 
 // Virtual slots of the view (vtable 0x62CC3C) reached through a cast.
@@ -642,7 +642,6 @@ public:
     void Elev_5DC270(int* h, unsigned char** out, int* n);
     void slot08_5D3FE0(int a);   // 0x5D3FE0 shared slot +0x20 body
 
-    int Rect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);
     int Pick_5D6140(unsigned char mode, unsigned char mode2, ViewPoint* pt, int a4,
                     void** out_obj, float* out_x, float* out_y,
                     short* out_sx, short* out_sy);

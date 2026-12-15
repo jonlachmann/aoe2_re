@@ -31,7 +31,7 @@ public:
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
     int M_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,
                  int a9, int a10, int a11, int a12, int a13);
-    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     char* GetString_4A2180(int id);
@@ -112,10 +112,10 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     M_4A3D40(this, &field_818, 0x2bc5, 0, 0x168, 0x140, 0xa0, 0x1e, 0, 0, 0);
     M_4A3D40(this, &field_81c, 0x2bc6, 0, 0x21c, 0x140, 0xa0, 0x1e, 0, 0, 0);
     M_4A4570(this, &field_7f0, 0x2bc7, 0x64, 0xa0, 0xc8, 0x14, 4, 0, 0, 0);
-    M_4A5230(this, &field_7f8, 0x64, 0xb4, 0x258, 0x82, 0xb);
+    CreateList_4A5230(this, &field_7f8, 0x64, 0xb4, 0x258, 0x82, 0xb);
     ((C_vt622060*)this)->M_4A55F0(&field_800, field_7f8, 0x14);
     M_4A4570(this, &field_7f4, 0x2bc8, 0x64, 0x154, 0xc8, 0x14, 4, 0, 0, 0);
-    M_4A5230(this, &field_7fc, 0x64, 0x168, 0x1f4, 0x82, 0xb);
+    CreateList_4A5230(this, &field_7fc, 0x64, 0x168, 0x1f4, 0x82, 0xb);
     ((C_vt622060*)this)->M_4A55F0(&field_804, field_7fc, 0x14);
     M_4A3D40(this, &field_820, 0x2bd5, 0, 0x262, 0x168, 0x5a, 0x1e, 0, 0, 0);
     M_4A3D40(this, &field_824, 0x2bd6, 0, 0x262, 0x190, 0x5a, 0x1e, 0, 0, 0);

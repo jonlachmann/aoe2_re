@@ -99,13 +99,13 @@ public:
     char pad_00[0x3c];
     unsigned char field_3c;       // +0x3C
     unsigned char field_3d;       // +0x3D
-    void M_45EF10(int a1);
+    void Present_45EF10(int a1);
 };
 class T4B9BB0Area {
 public:
     T4B9BB0Surf* field_0;         // +0x00
     void CopyPalette_461C70(void* dest);
-    void M_460180(int a1, int a2);
+    void Fill_460180(int a1, int a2);
 };
 extern void __cdecl sub_422FF0(T4B9BB0Area* area, T4B9BB0Rgb c, float f, int mode, void* pal, int a6, int a7);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, void* out);
@@ -135,8 +135,8 @@ void C_vt622F54::SetActive_4B9BB0(int a1)
         else
             GetPaletteEntries(palette_210, 0, 0x100, pal);
         sub_422FF0(render_area_20, c, 0.13f, 1, 0, -1, -1);
-        render_area_20->M_460180(0, 0);
-        render_area_20->field_0->M_45EF10(0);
+        render_area_20->Fill_460180(0, 0);
+        render_area_20->field_0->Present_45EF10(0);
     }
     Other_4A5C10(a1);
     if (render_area_20 != 0 && render_area_20->field_0 != 0 && a1 != 0 && notFocus
@@ -145,7 +145,7 @@ void C_vt622F54::SetActive_4B9BB0(int a1)
         sub_422FF0(render_area_20, c, 0.0f, 2, pal, -1, -1);
         Redraw_54();
         sub_422FF0(render_area_20, c, 0.0f, 1, 0, -1, -1);
-        render_area_20->field_0->M_45EF10(0);
+        render_area_20->field_0->Present_45EF10(0);
         sub_422FF0(render_area_20, c, 0.13f, 2, pal, -1, -1);
     }
     if (a1 != old78 && active_78 != 0)

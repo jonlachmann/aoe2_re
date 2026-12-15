@@ -55,8 +55,8 @@ public:
                  int a9, int a10, int a11);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
-    void M_4A6500(void* list);
-    void M_4A6510(int v);
+    void SetInt_4A6500(void* list);
+    void SetInt_4A6510(int v);
     void M_4A1FF0(C_vt621F6C** list, short n);
     void SetCurrChild_4A1DD0(C_vt621F6C* child);
     char pad_00[0xdc];
@@ -99,8 +99,8 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
         return;
     f_984->SetBevel_10C(3, field_328[0], field_328[1], field_328[2], field_328[3], field_328[4],
                         field_328[5]);
-    M_4A6500(f_984);
-    M_4A6510(1);
+    SetInt_4A6500(f_984);
+    SetInt_4A6510(1);
     if (!M_4A3D40(this, &f_974, 0x2be9, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0))
         return;
     TBtn4E8620* b = f_974;
@@ -247,7 +247,7 @@ int C_vt624AF4::Notify_4E8A70(C_vt621F6C* who, int code, int id1, int id2)
             return 1;
         }
         if (who == main_menu_btn_974 && code == 1) {
-            g_6645c4->M_5BC9F0(0);
+            g_6645c4->SetByte_5BC9F0(0);
             g_6645c4->Hook_421E60();
             new T4E8A70Menu();
             g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
@@ -255,7 +255,7 @@ int C_vt624AF4::Notify_4E8A70(C_vt621F6C* who, int code, int id1, int id2)
             return 1;
         }
         if (who == x_btn_978 && code == 1) {
-            g_6645c4->M_5BC9F0(0);
+            g_6645c4->SetByte_5BC9F0(0);
             g_6645c4->M_41F5F0();
             return 1;
         }

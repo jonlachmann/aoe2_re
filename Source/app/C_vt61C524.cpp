@@ -17,7 +17,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 class Td409630 {
 public:
-    void Other_409630();
+    void Dtor_409630();
 };
 
 // --- 0x406330: mode write + node/data derived value pair.
@@ -271,13 +271,13 @@ void C_vt61C524::Dtor_4013E0()
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-class Ta4098D0_4013F0 { public: void Other_4098D0(int a1); };
+class Ta4098D0_4013F0 { public: void Save_4098D0(int a1); };
 struct Id72_4013F0 { char pad[0x72]; short id_72; };
 MATCH_FUNC(0x4013F0)
 void C_vt61C524::Save_4013F0(int fd)
 {
     short id;
-    ((Ta4098D0_4013F0*)this)->Other_4098D0(fd);
+    ((Ta4098D0_4013F0*)this)->Save_4098D0(fd);
     sub_4BEBD0(fd, &field_4c, 4);
     sub_4BEBD0(fd, &field_50, 4);
     sub_4BEBD0(fd, &field_54, 2);
@@ -318,7 +318,7 @@ public:
     T3_FIELDS
     T_402E10(U61C524* unit, int a2, U61C524* target);
     void Hook_409AD0(U61C524* t);
-    int M_403740(float* x, float* y);
+    int TargetPoint_403740(float* x, float* y);
 };
 MATCH_FUNC(0x402E10)
 T_402E10::T_402E10(U61C524* unit, int a2, U61C524* target) : BActApp(unit, 1), field_40(1)
@@ -328,7 +328,7 @@ T_402E10::T_402E10(U61C524* unit, int a2, U61C524* target) : BActApp(unit, 1), f
     if (target != 0 && target->master_08->type_04 == 0x50 && target->field_1c4 != 0)
         target = target->field_1c4;
     Hook_409AD0(target);
-    M_403740(&this->field_20, &this->field_24);
+    TargetPoint_403740(&this->field_20, &this->field_24);
 }
 #endif
 MATCH_FUNC(0x402DF0)
@@ -608,7 +608,7 @@ struct M403490 {
     char pad_18[0x2a - 0x18];
     short field_2a;               // +0x2A
 };
-class X403490 { public: void M_51FF10(int a1, int x, int y, int a4, int a5); };
+class X403490 { public: void Play_51FF10(int a1, int x, int y, int a4, int a5); };
 struct Z403490 { char pad_00[0x660]; X403490* field_660; };
 struct W403490 { char pad_00[0x3c]; Z403490* field_3c; };
 class P403490 {
@@ -785,7 +785,7 @@ public:
     char pad_10[0x30 - 0x10];
     float field_30;               // +0x30
 };
-class H403490 { public: char pad_00[0x24c]; int field_24c; void M_4AD680(O403490* t, int a2); };
+class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(O403490* t, int a2); };
 class G403490 {
 public:
     virtual void g_0();
@@ -806,7 +806,7 @@ public:
     virtual void g_3c();
     virtual void g_40();
     virtual void V_44(int msg, int player);
-    H403490* M_41F840();
+    H403490* CurrentPlayer_41F840();
 };
 extern G403490* g_6645c4;
 MATCH_FUNC(0x403490)
@@ -848,7 +848,7 @@ int C_vt61C71C::Complete_403490()
         int x, y;
         if (((O403490*)target_10)->master_08->byte_04 == 0x50 && ((U403490*)unit_08)->M_52C240(&y, &x) &&
             ((U403490*)unit_08)->owner_0c->world_8c->field_3c->field_660 != 0)
-            ((U403490*)unit_08)->owner_0c->world_8c->field_3c->field_660->M_51FF10(1, y, x, -1, -1);
+            ((U403490*)unit_08)->owner_0c->world_8c->field_3c->field_660->Play_51FF10(1, y, x, -1, -1);
         if (((O403490*)target_10)->owner_0c->field_9c == 0)
             ((O403490*)target_10)->V_4C(((U403490*)unit_08)->owner_0c);
         if (!field_3c)
@@ -856,9 +856,9 @@ int C_vt61C71C::Complete_403490()
         SetState_402F50(1);
         if (flags & 1)
         {
-            H403490* h = g_6645c4->M_41F840();
+            H403490* h = g_6645c4->CurrentPlayer_41F840();
             if (h->field_24c == 0)
-                h->M_4AD680(((O403490*)target_10), 1);
+                h->SelectAdd_4AD680(((O403490*)target_10), 1);
         }
         return 1;
     }
@@ -877,8 +877,8 @@ int C_vt61C71C::Complete_403490()
 // cell) for a living gatherable target, or its +0x130 resource point.
 extern "C" double __cdecl floor(double);
 struct S403740Res { int pad_0; int field_04; };
-class S409DE0P { public: float Get_409DE0(); float Get_409DF0(); };
-class S406170P { public: S409DE0P* Get_406170(); };
+class S409DE0P { public: float TargetX_409DE0(); float Get_409DF0(); };
+class S406170P { public: S409DE0P* CurrentAction_406170(); };
 class Map403740 { public: char M_481740(int x, int y); };
 struct W403740 { char pad_00[0x34]; Map403740* map_34; };
 struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
@@ -1070,8 +1070,8 @@ tail:
             *y = ((U403740*)target_10)->field_3c;
             return 0;
         }
-        *x = ((U403740*)target_10)->field_130->Get_406170()->Get_409DE0();
-        *y = ((U403740*)target_10)->field_130->Get_406170()->Get_409DF0();
+        *x = ((U403740*)target_10)->field_130->CurrentAction_406170()->TargetX_409DE0();
+        *y = ((U403740*)target_10)->field_130->CurrentAction_406170()->Get_409DF0();
     }
     return 0;
 }
@@ -1094,7 +1094,7 @@ void C_vt61CB58::M_406330(char a1)
 MATCH_FUNC(0x4095E0)
 C_vt61D2C0* C_vt61D2C0::D_4095E0(int flags)
 {
-    ((Td409630*)this)->Other_409630();
+    ((Td409630*)this)->Dtor_409630();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -2277,7 +2277,7 @@ U61C524* C_vt61C524::Target2_409E40()
 }
 
 #ifndef MATCHED_NATIVE
-class Q4015F0 { public: void Clear_4058C0(); void M_405F00(int a); };
+class Q4015F0 { public: void Clear_4058C0(); void Prepend_405F00(int a); };
 #endif
 
 // State change: 2 resets the retry count; 4/5/11 (re)queue the sub-move
@@ -2322,7 +2322,7 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
             return;
         }
         a->SetByte_409E10(1);
-        ((Q4015F0*)subActions_34)->M_405F00((int)a);
+        ((Q4015F0*)subActions_34)->Prepend_405F00((int)a);
         a->field_3d = field_3d;
         timer_2C = 0;
         return;

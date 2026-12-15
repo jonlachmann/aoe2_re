@@ -361,7 +361,7 @@ int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px, int y,
 // the optional colour (0x6199C0), blit (0x619BC0) and undo the mask mode.
 class TDrawSys51E {
 public:
-    void M_5DC6D0(void* data, TShpRow51E* row, int a3, int x, int y, int flags, int color,
+    void Add_5DC6D0(void* data, TShpRow51E* row, int a3, int x, int y, int flags, int color,
                   int a8, int a9, int a10, void* shape, int frame);
 };
 extern int g_7407AC;
@@ -385,7 +385,7 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
     TShpRow51E* row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
     if (g_7407AC)
     {
-        g_7407B0->M_5DC6D0(slp_0c, row, g_7407A0, x - row->hx18, y - row->hy1c, g_74079C, color,
+        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407A0, x - row->hx18, y - row->hy1c, g_74079C, color,
                            sub_6198E0(), g_7407A4, g_7407A8, this, frame);
         return 1;
     }
@@ -425,7 +425,7 @@ char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, in
     TShpRow51E* row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
     if (g_7407AC)
     {
-        g_7407B0->M_5DC6D0(slp_0c, row, g_7407A0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079C | 2,
+        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407A0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079C | 2,
                            color, sub_6198E0(), g_7407A4, g_7407A8, this, frame);
         return 1;
     }

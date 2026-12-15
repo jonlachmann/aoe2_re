@@ -13,7 +13,7 @@ extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 class S461CA0 {
 public:
-    void M_461CA0(char* a1);
+    void SetPalette_461CA0(char* a1);
 };
 
 // 0x422E20 — blend each palette entry toward the `target` colour (passed as a
@@ -108,7 +108,7 @@ void __cdecl FadePalette_422FF0(S461CA0* area, int target, float duration, char 
                 done = 1;
             }
             Blend_422E20(from, out, target, percent, a5, a6);
-            area->M_461CA0((char*)out);
+            area->SetPalette_461CA0((char*)out);
         } while (!done);
     }
     else
@@ -123,7 +123,7 @@ void __cdecl FadePalette_422FF0(S461CA0* area, int target, float duration, char 
                 done = 1;
             }
             Blend_422E20(from, out, target, percent, a5, a6);
-            area->M_461CA0((char*)out);
+            area->SetPalette_461CA0((char*)out);
         } while (!done);
     }
 }

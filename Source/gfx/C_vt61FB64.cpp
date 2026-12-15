@@ -137,7 +137,7 @@ int C_vt61FB64::Notify_44D460(C_vt621F6C* who, int code, int a3, int a4)
         if (who == buttons_808[2]) {
             g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
             g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
-            ed->M_514140(0);
+            ed->SaveAs_514140(0);
             return 1;
         }
         if (who == buttons_808[3]) {

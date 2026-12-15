@@ -103,8 +103,8 @@ void C_vt61C800::SetState_403A40(unsigned char s)
             Vat_5C(0xd);
             return;
         }
-        m->M_409E10(1);
-        subActions_34->M_405F00(m);
+        m->SetByte_409E10(1);
+        subActions_34->Prepend_405F00(m);
         return;
     }
     }

@@ -7,8 +7,8 @@
 #ifndef MATCHED_NATIVE
 class T546850Sound {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 class T546850Unit {
 public:
@@ -53,8 +53,8 @@ C_vt628B7C_546770::C_vt628B7C_546770(int file, int unit)
     sub_4BE980(file, &progress_44, 4);
     sub_4BE980(file, &f48, 4);
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2cf);
-        unit_08->Get_52BDA0()->M_412BF0(0x26b);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2cf);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x26b);
     }
 }
 
@@ -91,8 +91,8 @@ C_vt628B7C_546850::C_vt628B7C_546850(T546850Unit* unit, short type, int a3, char
     else
         paid_3c = 0;
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2cf);
-        unit_08->Get_52BDA0()->M_412BF0(0x26b);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2cf);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x26b);
     }
 }
 #endif
@@ -131,7 +131,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x5469F0)
 void C_vt628B7C::Save_5469F0(int file)
 {
-    ((Ta4098D0*)this)->Other_4098D0(file);
+    ((Ta4098D0*)this)->Save_4098D0(file);
     sub_4BEBD0(file, &type_40, 2);
     sub_4BEBD0(file, &progress_44, 4);
     sub_4BEBD0(file, &f48, 4);
@@ -232,7 +232,7 @@ char C_vt628B7C::Update_546BA0()
 // static helper and permute.py (6x40, no gain).
 #ifndef MATCHED_NATIVE
 class T546CC0Obj;
-class T546CC0Sites { public: T546CC0Obj* M_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class T546CC0Sites { public: T546CC0Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T546CC0Lists { public: char pad_00[0x78]; T546CC0Sites* sites_78; T546CC0Sites* sites_7c; };
 class T546CC0World { public: char pad_00[0x4c]; T546CC0Lists** lists_4c; T546CC0Obj* Get_5EA420(int id); };
 class T546CC0Player {
@@ -344,14 +344,14 @@ char C_vt628B7C::Finish_546CC0()
         }
         if (id != -1 && !t) {
             int type = ((T546CC0Obj*)unit_08)->gather_type_210;
-            t = (*((T546CC0Obj*)unit_08)->owner_0c->world_8c->lists_4c)->sites_78->M_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = (*((T546CC0Obj*)unit_08)->owner_0c->world_8c->lists_4c)->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;
                 if (dx >= -3.0f && dx <= 3.0f && dy >= -3.0f && dy <= 3.0f)
                     goto found;
             }
-            t = (*((T546CC0Obj*)unit_08)->owner_0c->world_8c->lists_4c)->sites_7c->M_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = (*((T546CC0Obj*)unit_08)->owner_0c->world_8c->lists_4c)->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;

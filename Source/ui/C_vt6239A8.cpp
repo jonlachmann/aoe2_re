@@ -574,7 +574,7 @@ extern void __cdecl sub_5FCC68(char* s);
 // 0x4C65B0 — register the built-in RMS command names (string ids 0x2134..0x2191,
 // command ids 0..0x5D with their argument types) into the sorted list at
 // +0x28854 through 0x4C7620, then balance the list into a tree (0x4C7730).
-// The derived 0x623BA8 setup 0x4CBD90 calls it as Base_4C65B0.
+// The derived 0x623BA8 setup 0x4CBD90 calls it as DefineCommands_4C65B0.
 MATCH_FUNC(0x4C65B0)
 void C_vt6239A8::DefineCommands_4C65B0()
 {

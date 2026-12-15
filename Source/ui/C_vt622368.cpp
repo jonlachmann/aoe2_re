@@ -37,7 +37,7 @@ void C_vt622368::M_4AA5D0(int a, int b, int c)
 // Views for 0x4AACE0's calls: the slot +0xB0 of a list item, the slot +0x20 of
 // the two objects returned by the game object's +0x2C/+0x30 slots, and the
 // group record returned by the world's 0x5EB0F0.
-class T4AACE0Group { public: void M_46BE70(int id); };
+class T4AACE0Group { public: void Remove_46BE70(int id); };
 class S4AACE0ObjVT {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -102,7 +102,7 @@ void C_vt622368::SetState_4AACE0(char a1)
         if (o->linked_78 != -1) {
             T4AACE0Group* grp = world_8c->M_5EB0F0(o->linked_78);
             if (grp)
-                grp->M_46BE70(o->id_4);
+                grp->Remove_46BE70(o->id_4);
         }
         ((C_cluster_48F830*)o)->Set_52C120();
         ((T4AACE0ItemTail*)o)->V_B0();
@@ -130,8 +130,8 @@ extern int g_73e29c[];            // 4ADD70 collected-entry table
 class T5DDB90 {
 public:
     char pad_00[0x38];            // size 0x38 (operator new push)
-    int Other_5DDB90(int a1);
-    void M_5DDAC0(int stream);  // 0x5DDAC0 (stream)
+    int Fill_5DDB90(int a1);
+    void Save_5DDAC0(int stream);  // 0x5DDAC0 (stream)
     T5DDB90(void* map, C_vt622368* parent);  // 0x5DD890 (map, parent)
     void D_5DDA80();              // 0x5DDA80
 };
@@ -651,7 +651,7 @@ int C_vt622368::Reset_4ADF40()
 MATCH_FUNC(0x4AE910)
 int C_vt622368::M_4AE910()
 {
-    return visible_88->Other_5DDB90(1);
+    return visible_88->Fill_5DDB90(1);
 }
 
 // 0x4AE920 — release the owned +0x88 0x38-byte object (its dtor then free) and
@@ -1522,7 +1522,7 @@ MATCH_FUNC(0x4AAFD0)
 int C_vt622368::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
                                int a7, int a8, int a9, int a10, int a11, int a12)
 {
-    return world_8c->sub_68->M_43DA20(a1, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    return world_8c->sub_68->Queue_43DA20(a1, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
 MATCH_FUNC(0x4AB020)
@@ -1540,7 +1540,7 @@ MATCH_FUNC(0x4AB0B0)
 void C_vt622368::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
 {
     int t = a1;
-    ((S622368WorldSub*)world_8c->sub_68)->Send00_43D500(&t, 1, a2, a3, a4);
+    ((S622368WorldSub*)world_8c->sub_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
 }
 
 // 0x4AB0E0 — relay (player, a1, a2, a3) to the world sub-object's 0x43DC80.
@@ -1758,7 +1758,7 @@ void C_vt622368::LoadState_4AB560(int stream)
     ((S4ACC84VT*)score_84)->V0C(stream);
 }
 
-// 0x4AB660 — gated stream-load sibling of M_4AB2C0: the +0x98 name count and
+// 0x4AB660 — gated stream-load sibling of Load_4AB2C0: the +0x98 name count and
 // buffer, the +0x168/+0x16C move floats and +0x170/+0x172 view shorts, the 1..8
 // ally scan flag, the valid byte (only while a3 > 0x61C948), the +0xA4 attr
 // count and the 0x74 attribute block (only while a3 <= 0x6224D8), the per-item
@@ -2069,16 +2069,16 @@ MATCH_FUNC(0x4AC440)
 void C_vt622368::M_4AC440()
 {
     if (g_66db7c)
-        g_66db7c->M_48B5B0();
+        g_66db7c->Poll_48B5B0();
     Step_4AEE80();
     field_10 = 0;
     list_78->SweepDead_49A6A0();
     M_4ADEF0();
-    if (((S4AC9Sub*)score_84)->M_5D0700() == 1)
+    if (((S4AC9Sub*)score_84)->Refresh_5D0700() == 1)
         ((C_vt622368_VT*)this)->Del_04(2);
     b20 = 0;
     if (map_164)
-        map_164->M_5DD520(member_ac);
+        map_164->Scan_5DD520(member_ac);
 }
 
 // 0x4AC4B0 — drop the global 0x66DB7C owner, then flush lists 0x80 and 0x90.
@@ -2086,13 +2086,13 @@ MATCH_FUNC(0x4AC4B0)
 void C_vt622368::M_4AC4B0()
 {
     if (g_66db7c)
-        g_66db7c->M_48B5B0();
+        g_66db7c->Poll_48B5B0();
     list_80->SweepDead_49A6A0();
-    ((S45DB50*)field_90)->M_45DB50();
+    ((S45DB50*)field_90)->Update_45DB50();
 }
 
 // 0x4AC4E0 — stream-save the full player record in the mirror order of
-// M_4AB560/M_4AB2C0: the +0xA0 byte, the tag bytes, the +0x8C player count
+// LoadState_4AB560/Load_4AB2C0: the +0xA0 byte, the tag bytes, the +0x8C player count
 // through +0xD4, the +0xD8 stance block, the +0x150/+0x154 flags, the +0x98
 // name with a 2-byte count (strlen+1) and its bytes, then the tagged +0xA4
 // attribute count and the count*4 block at +0xA8, the +0x168/+0x16C move
@@ -2199,14 +2199,14 @@ void C_vt622368::LoadObjTable_4AC890(int stream)
         }
     }
     sub_4BEBD0(stream, &g_6536d4, 1);
-    visible_88->M_5DDAC0(stream);
-    map_164->M_5DD490(stream);
+    visible_88->Save_5DDAC0(stream);
+    map_164->Save_5DD490(stream);
     sub_4BEBD0(stream, &g_6536d4, 1);
-    list_78->M_49A610(stream);
+    list_78->Save_49A610(stream);
     sub_4BEBD0(stream, &g_6536d4, 1);
-    list_7c->M_49A610(stream);
+    list_7c->Save_49A610(stream);
     sub_4BEBD0(stream, &g_6536d4, 1);
-    list_80->M_49A610(stream);
+    list_80->Save_49A610(stream);
     sub_4BEBD0(stream, &g_6536d4, 1);
 }
 
@@ -2448,7 +2448,7 @@ bool C_vt622368::CmdMove_4ADFB0(int a1, int a2, int a3)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V47();
-        ((S622368WorldSub*)world_8c->sub_68)->Send03_43D830(l0, l1, a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sub_68)->SendMove_43D830(l0, l1, a1, a2, a3);
         return true;
     }
     return false;
@@ -2494,7 +2494,7 @@ bool C_vt622368::CmdOrder_4AE130(int a1, int a2, int a3)
         S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
         if (e)
             ((S622368Act2*)e)->V30(this);
-        ((S622368WorldSub*)world_8c->sub_68)->Send00_43D500((int*)l0, l1, a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sub_68)->SendOrder_43D500((int*)l0, l1, a1, a2, a3);
         return true;
     }
     return false;
@@ -2505,7 +2505,7 @@ MATCH_FUNC(0x4AE1C0)
 bool C_vt622368::CmdOrder_4AE1C0(int a1, int a2, int a3, int a4)
 {
     int t = a1;
-    ((S622368WorldSub*)world_8c->sub_68)->Send00_43D500(&t, 1, a2, a3, a4);
+    ((S622368WorldSub*)world_8c->sub_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
     return true;
 }
 
@@ -2518,7 +2518,7 @@ bool C_vt622368::CmdStop_4AE200()
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 3, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send01_43D620(l0, l1);
+        ((S622368WorldSub*)world_8c->sub_68)->SendStop_43D620(l0, l1);
         return true;
     }
     return false;
@@ -2545,7 +2545,7 @@ MATCH_FUNC(0x4AE2B0)
 bool C_vt622368::CmdAddAttr_4AE2B0(int id, float v)
 {
     if (id != -1 && v != 0.0f) {
-        ((S622368WorldSub*)world_8c->sub_68)->Send05_43D9A0(player_id, id, v);
+        ((S622368WorldSub*)world_8c->sub_68)->SendAddAttribute_43D9A0(player_id, id, v);
         return true;
     }
     return false;
@@ -2570,7 +2570,7 @@ MATCH_FUNC(0x4AE350)
 bool C_vt622368::CmdResign_4AE350(int a, int b)
 {
     if (b_a2 == 0) {
-        ((S622368WorldSub*)world_8c->sub_68)->Send0B_43DC40(player_id, a, b);
+        ((S622368WorldSub*)world_8c->sub_68)->SendResign_43DC40(player_id, a, b);
         return true;
     }
     return false;
@@ -2586,7 +2586,7 @@ bool C_vt622368::Cmd10_4AE390(float a1, float a2, int a3)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send10_43DCF0(l0, l1, (int)a1, (int)a2);
+        ((S622368WorldSub*)world_8c->sub_68)->SendWaypoint_43DCF0(l0, l1, (int)a1, (int)a2);
         return true;
     }
     return false;
@@ -2601,7 +2601,7 @@ bool C_vt622368::CmdStance_4AE410(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, 4, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send12_43DEC0(l0, l1, a1);
+        ((S622368WorldSub*)world_8c->sub_68)->SendStance_43DEC0(l0, l1, a1);
         return true;
     }
     return false;
@@ -2616,7 +2616,7 @@ bool C_vt622368::CmdGuard_4AE480(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 2)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send13_43DF60(l0, l1, a1);
+        ((S622368WorldSub*)world_8c->sub_68)->SendGuard_43DF60(l0, l1, a1);
         return true;
     }
     return false;
@@ -2630,7 +2630,7 @@ bool C_vt622368::CmdFollow_4AE4F0(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 2)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send14_43E010(l0, l1, a1);
+        ((S622368WorldSub*)world_8c->sub_68)->SendFollow_43E010(l0, l1, a1);
         return true;
     }
     return false;
@@ -2645,7 +2645,7 @@ bool C_vt622368::CmdPatrol_4AE560(int a1, int a2, int a3)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send15_43E0C0(l0, l1, a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sub_68)->SendPatrol_43E0C0(l0, l1, a1, a2, a3);
         return true;
     }
     return false;
@@ -2673,7 +2673,7 @@ bool C_vt622368::CmdFormation_4AE650(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 1)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send17_43E240(l0, l1, (char)player_id, a1);
+        ((S622368WorldSub*)world_8c->sub_68)->SendFormation_43E240(l0, l1, (char)player_id, a1);
         return true;
     }
     return false;
@@ -2749,11 +2749,11 @@ int C_vt622368::Added_4AE810(void* obj, int a, int b)
     Count_4AEB80(e->rec_8->id_10, 1);
     int r;
     if (a)
-        r = list_7c->M_49A260(obj);
+        r = list_7c->Add_49A260(obj);
     else if (b)
-        r = list_80->M_49A260(obj);
+        r = list_80->Add_49A260(obj);
     else
-        r = list_78->M_49A260(obj);
+        r = list_78->Add_49A260(obj);
     ((S622368WorldVT*)world_8c)->Added_114(obj);
     return r;
 }
@@ -2765,11 +2765,11 @@ void C_vt622368::Removed_4AE880(void* obj, int a, int b, int c)
     Count_4AEA70(e->rec_8->id_10, -1);
     Count_4AEB80(e->rec_8->id_10, -1);
     if (a)
-        list_7c->M_49A310(obj, c);
+        list_7c->Remove_49A310(obj, c);
     else if (b)
-        list_80->M_49A310(obj, c);
+        list_80->Remove_49A310(obj, c);
     else
-        list_78->M_49A310(obj, c);
+        list_78->Remove_49A310(obj, c);
     ((S622368WorldVT*)world_8c)->Removed_118(e->id_4);
 }
 

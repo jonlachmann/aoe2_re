@@ -9,7 +9,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // graphics flagged 4 (rand() * frames / 0x7FFF, clamped to the last frame),
 // and with `shadow` the graphic's 0x525880 setup at (a2, a3).
 extern int __cdecl rand_5FCA45();
-class G41AC60 { public: void M_525880(int a1, int a2, int a3, int a4, int a5, int a6); };
+class G41AC60 { public: void Sound_525880(int a1, int a2, int a3, int a4, int a5, int a6); };
 // WIP: original keeps `gfx` in eax and copies it to edi only inside the
 // frame branch (mov edi,eax after the flag test); ours holds it in edi from
 // entry (tried param vs local, field_04 reads, short temp).
@@ -39,7 +39,7 @@ C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shado
     } else
         field_14 = 0;
     if (shadow && field_04)
-        ((G41AC60*)field_04)->M_525880(0, 1, a2, a3, 0, 0);
+        ((G41AC60*)field_04)->Sound_525880(0, 1, a2, a3, 0, 0);
     return this;
 }
 
@@ -126,7 +126,7 @@ void C_vt61DE70::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
 {
     (void)view;
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->M_525E50(a1, (short)field_14, field_0C + x,
+        ((C_vt61DEB8_Drawer*)field_04)->Draw_525E50(a1, (short)field_14, field_0C + x,
             field_10 + y, a4, a5);
 }
 
@@ -134,7 +134,7 @@ MATCH_FUNC(0x41AF10)
 void C_vt61DE70::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
 {
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->M_525F50(a1, (short)field_14, a2, a3, a4, a5, a6);
+        ((C_vt61DEB8_Drawer*)field_04)->Draw_525F50(a1, (short)field_14, a2, a3, a4, a5, a6);
 }
 
 MATCH_FUNC(0x41AF50)
@@ -163,7 +163,7 @@ unsigned short C_vt61DE70::Get_41AFA0(short a1)
 {
     short r = 0;
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->M_525A40(a1, 0, &r);
+        ((C_vt61DEB8_Drawer*)field_04)->Frame_525A40(a1, 0, &r);
     return r;
 }
 
@@ -172,7 +172,7 @@ char C_vt61DE70::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
 {
     if (!field_04)
         return 0;
-    return ((C_vt61DEB8_Drawer*)field_04)->M_526160(a1, a2, a3, a4, a5, 0);
+    return ((C_vt61DEB8_Drawer*)field_04)->Box_526160(a1, a2, a3, a4, a5, 0);
 }
 
 MATCH_FUNC(0x41B5F0)

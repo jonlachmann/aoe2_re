@@ -13,6 +13,6 @@ public:
     unsigned int field_04;          // +0x04 entry count
     char pad_8[0x10c];
     T437420Entry* field_114;        // +0x114 table base
-    void M_437740(unsigned int a1);
+    void MarkRecord_437740(unsigned int a1);
     int M_437420(unsigned int a1, unsigned int a2);
 };

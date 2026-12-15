@@ -204,12 +204,12 @@ C_vt624614_4D63F0::~C_vt624614_4D63F0()
 // 0x4D64A0 — call cleanup helper and report success; five stacked arguments.
 class T4D6810 {
 public:
-    void Other_4D6810();
+    void Exit_4D6810();
 };
 MATCH_FUNC(0x4D64A0)
 int C_vt624614::M_4D64A0(int a1, int a2, int a3, int a4, int a5)
 {
-    ((T4D6810*)this)->Other_4D6810();
+    ((T4D6810*)this)->Exit_4D6810();
     return 1;
 }
 
@@ -364,7 +364,7 @@ int C_vt624614::Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4)
 
 // 0x4D6810 — leave the credits: stop the music, then return to the game
 // screen if one exists, else build the main menu (0x4EB4B0) and show it.
-class T4D6810Snd { public: void M_4995B0(); };
+class T4D6810Snd { public: void Resume_4995B0(); };
 class T4D6810Menu {
 public:
     T4D6810Menu();                // 0x4EB4B0
@@ -380,7 +380,7 @@ void C_vt624614::Exit_4D6810()
     {
         g_6645c4->Hook_421E60();
         if (g_6645c4->music_84)
-            ((T4D6810Snd*)g_6645c4->music_84)->M_4995B0();
+            ((T4D6810Snd*)g_6645c4->music_84)->Resume_4995B0();
         if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
             g_6645c4->Hook_41F730(0, 0);
         g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);

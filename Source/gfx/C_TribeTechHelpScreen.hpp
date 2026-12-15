@@ -205,7 +205,7 @@ public:
 class TTechCivList {
 public:
     int M_4B28B0(int civ);
-    void M_4B1710();
+    void Redraw_4B1710();
     int M_4B2A90();               // 0x4B2A90 selected civ
 };
 

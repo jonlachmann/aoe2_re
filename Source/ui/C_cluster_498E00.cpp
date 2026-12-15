@@ -15,7 +15,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // +0x104 state byte:
 //   1/2 -> gate +0x27C, scale (span)*[a1+10000]/10000 from +0x3AC/+0x3A8 into
 //         +0x3F0, then run g_61C3D4(+0x280, buffer +0x3D8, 0);
-//   3   -> gate the +0x90 object and run M_521780(+0x258, a1), resetting +0x258;
+//   3   -> gate the +0x90 object and run SetVolume_521780(+0x258, a1), resetting +0x258;
 //   4   -> same call, written so VC6 reloads +0x258 late into eax.
 extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 MATCH_FUNC(0x498E00)

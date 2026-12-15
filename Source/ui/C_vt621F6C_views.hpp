@@ -12,5 +12,5 @@ public:
 class T4A5C10Panels {
 public:
     int M_49FE60();
-    int M_49FE90();
+    int ReleaseHandle_49FE90();
 };

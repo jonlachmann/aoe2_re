@@ -75,8 +75,8 @@ struct E5E2Kind {
     int Value_47ADA0();           // 0x47ADA0
 };
 class E5E2Player;
-struct E5DFAttr10 { char M_526430(); };   // 0x526430
-struct E5DFAttr18 { char M_41ABD0(); };   // 0x41ABD0
+struct E5DFAttr10 { char MinType_526430(); };   // 0x526430
+struct E5DFAttr18 { char Min_41ABD0(); };   // 0x41ABD0
 struct E5E2Obj {
     char pad_00[4];
     int id_4;                     // +0x04
@@ -166,8 +166,8 @@ public:
     void Add_4AD680(E5E2Obj* o, int a);
     void Toggle_4AD860(E5E2Obj* o);
     unsigned char Level_4ADD10();
-    void M_59E910(void** buf, short* n, short key);   // 0x59E910
-    unsigned char M_59F400(E5E2Obj* o);              // 0x59F400
+    void List_59E910(void** buf, short* n, short key);   // 0x59E910
+    unsigned char Cmd_59F400(E5E2Obj* o);              // 0x59F400
 };
 struct E5DFMap88 { char Vis_5DDB50(int x, int y); };   // 0x5DDB50
 // The picked object's vtable slot +0x80 (0x5E0C90).
@@ -533,7 +533,7 @@ int C_vt62D080::Slot30_5DF750(int a, int b, int c, int d, int e)
 {
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
-    int r = Base_4A19E0(a, b, c, d, e);
+    int r = MouseUp_4A19E0(a, b, c, d, e);
     g_6645c4->Add_41C800(0xd, timeGetTime() - t0);
     return r;
 #else
@@ -690,7 +690,7 @@ void C_vt62D080::Draw_5E0FC0()
 MATCH_FUNC(0x5E25D0)
 int C_vt62D080::Slot75_5E25D0(int a, int b, int c, int d, int e)
 {
-    M_5D40F0(-1, -1, -1, -1);
+    SetRect_5D40F0(-1, -1, -1, -1);
     Redraw_20(1);
     return 0;
 }
@@ -799,8 +799,8 @@ struct T5DF7Sel {
     unsigned char c_428;
     void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
 };
-class T5DF7Lv18 { public: unsigned char M_41ABD0(); };
-class T5DF7Lv10 { public: unsigned char M_526430(); };
+class T5DF7Lv18 { public: unsigned char Min_41ABD0(); };
+class T5DF7Lv10 { public: unsigned char MinType_526430(); };
 class T5DF7Unit {
 public:
     void Box_52AD70(short* x0, short* y0, short* x1, short* y1);
@@ -818,9 +818,9 @@ extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* h, tagPOINT_
 static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 {
     if (u->attr_18)
-        return ((T5DF7Lv18*)u->attr_18)->M_41ABD0();
+        return ((T5DF7Lv18*)u->attr_18)->Min_41ABD0();
     if (u->attr_10)
-        return ((T5DF7Lv10*)u->attr_10)->M_526430();
+        return ((T5DF7Lv10*)u->attr_10)->MinType_526430();
     return 0x14;
 }
 #define CTLS_5DF7F0(p) (*(T5DF7Ctl***)((char*)(p) + 0x74))
@@ -908,7 +908,7 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
                 player_10c->Add_4AD680(pick.obj, 1);
             } else {
                 owner_40->Notify_c4(this, 0x1a, (E5E2Obj*)(int)pick.x, (int)pick.y);
-                M_5D40F0((int)pick.x, (int)pick.y, (int)pick.x, (int)pick.y);
+                SetRect_5D40F0((int)pick.x, (int)pick.y, (int)pick.x, (int)pick.y);
             }
             Redraw_20(1);
         }
@@ -934,11 +934,11 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
                     E5E2Obj* u = *src;
                     if (u) {
                         if (u->attr_18) {
-                            if (lv >= ((T5DF7Lv18*)u->attr_18)->M_41ABD0())
-                                lv = ((T5DF7Lv18*)u->attr_18)->M_41ABD0();
+                            if (lv >= ((T5DF7Lv18*)u->attr_18)->Min_41ABD0())
+                                lv = ((T5DF7Lv18*)u->attr_18)->Min_41ABD0();
                         } else if (u->attr_10) {
-                            if (lv >= ((T5DF7Lv10*)u->attr_10)->M_526430())
-                                lv = ((T5DF7Lv10*)u->attr_10)->M_526430();
+                            if (lv >= ((T5DF7Lv10*)u->attr_10)->MinType_526430())
+                                lv = ((T5DF7Lv10*)u->attr_10)->MinType_526430();
                         } else if (lv >= 0x14)
                             lv = 0x14;
                         *out = u;
@@ -1107,9 +1107,9 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             return 1;
         unsigned char lvl;
         if (pick.obj->attr_18)
-            lvl = pick.obj->attr_18->M_41ABD0();
+            lvl = pick.obj->attr_18->Min_41ABD0();
         else if (pick.obj->attr_10)
-            lvl = pick.obj->attr_10->M_526430();
+            lvl = pick.obj->attr_10->MinType_526430();
         else
             lvl = 0x14;
         if (g_6645c4->gameMode_1D8 == 7) {
@@ -1119,11 +1119,11 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                     E5E2Obj* o = pp[k];
                     if (o) {
                         if (o->attr_18) {
-                            if (lvl >= (unsigned char)o->attr_18->M_41ABD0())
-                                lvl = o->attr_18->M_41ABD0();
+                            if (lvl >= (unsigned char)o->attr_18->Min_41ABD0())
+                                lvl = o->attr_18->Min_41ABD0();
                         } else if (o->attr_10) {
-                            if (lvl >= (unsigned char)o->attr_10->M_526430())
-                                lvl = o->attr_10->M_526430();
+                            if (lvl >= (unsigned char)o->attr_10->MinType_526430())
+                                lvl = o->attr_10->MinType_526430();
                         } else if (lvl >= 0x14)
                             lvl = 0x14;
                         ((E5E0Obj*)o)->Delete_00(1);
@@ -1143,9 +1143,9 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             return 1;
         unsigned char lvl;
         if (pick.obj->attr_18)
-            lvl = pick.obj->attr_18->M_41ABD0();
+            lvl = pick.obj->attr_18->Min_41ABD0();
         else if (pick.obj->attr_10)
-            lvl = pick.obj->attr_10->M_526430();
+            lvl = pick.obj->attr_10->MinType_526430();
         else
             lvl = 0x14;
         ((E5E0Obj*)pick.obj)->V_74();
@@ -1358,7 +1358,7 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
             return 1;
         }
         if (screen == 0x15) {
-            M_5D40F0(-1, -1, -1, -1);
+            SetRect_5D40F0(-1, -1, -1, -1);
             Redraw_20(1);
         }
         g_6645c4->slot_004(0, 0);
@@ -1395,7 +1395,7 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06();
     virtual void Set_1c(void* a, short v);                       // +0x1C
-    unsigned char M_41ABD0();
+    unsigned char Min_41ABD0();
 };
 class T5E10Unit {
 public:
@@ -1422,7 +1422,7 @@ public:
     T5E10Unit* ref_1c4;           // +0x1C4
     char pad_1c8[0x21c - 0x1c8];
     unsigned char b21c;           // +0x21C
-    void M_52C200(char v);
+    void SetFacing_52C200(char v);
 };
 class T5E10Ctl {
 public:
@@ -1467,9 +1467,9 @@ extern int __cdecl rand_5FCA45();
 static inline unsigned char Level_5E1070(T5E10Unit* u)
 {
     if (u->attr_18)
-        return u->attr_18->M_41ABD0();
+        return u->attr_18->Min_41ABD0();
     if (u->attr_10)
-        return u->attr_10->M_526430();
+        return u->attr_10->MinType_526430();
     return 0x14;
 }
 #define GAME_5E1070 ((T5E10Game*)g_6645c4->CurrentPlayer_41F840())
@@ -1535,7 +1535,7 @@ unsigned char C_vt62D080::Click_5E1070(int x, int y, int notify)
                     if (n >= m)
                         n = m - 1;
                 } else {
-                    u->M_52C200((char)v);
+                    u->SetFacing_52C200((char)v);
                     short m = ctl->type_18->w60;
                     n = (short)(rand_5FCA45() * m / 0x7fff);
                     if (n >= m)
@@ -1659,7 +1659,7 @@ int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
                             void* buf = 0;
                             for (short r = 0; r < count; r++) {
                                 short n2;
-                                player_10c->M_59E910(&buf, &n2, list[r]->kind_8->w10);
+                                player_10c->List_59E910(&buf, &n2, list[r]->kind_8->w10);
                                 if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
                                     ok = 1;
                                     g_6645c4->slot_004(0x6f, 1);
@@ -1690,7 +1690,7 @@ int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
             if (a5 && o == Find_130(x, y, 0, 3, 0, 0, 0, a5)) {
                 if (o->kind_8->kind_4 == 0x50 && o->kind_8->id_16 != 0x27 && o->ref_1c4)
                     o = o->ref_1c4;
-                r = player_10c->M_59F400(o);
+                r = player_10c->Cmd_59F400(o);
             } else {
                 if (o->kind_8->kind_4 == 0x50 && o->kind_8->id_16 != 0x27 && o->ref_1c4)
                     o = o->ref_1c4;
@@ -1720,7 +1720,7 @@ int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
         void* buf = 0;
         for (short r = 0; r < count; r++) {
             short n2;
-            player_10c->M_59E910(&buf, &n2, list[r]->kind_8->w10);
+            player_10c->List_59E910(&buf, &n2, list[r]->kind_8->w10);
             if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
                 g_6645c4->slot_004(0x6f, 1);
                 M_5C56B0(0, x, y, 0, 0);

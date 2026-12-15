@@ -30,10 +30,10 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A4CE0(void* parent, C_vt621F6C** out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
-    int M_4A5230(void* parent, C_pnl_lst** out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, C_pnl_lst** out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, C_pnl_btn** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    void M_4A1DD0(C_vt621F6C* p);
+    void SetCurrChild_4A1DD0(C_vt621F6C* p);
     void M_4A1FF0(C_vt621F6C** list, short n);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
@@ -93,7 +93,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     if (!M_4A4CE0(this, &field_7e8, name, len, 5, 0x14, 0x46, 0x258, 0x17, 0xb, 1, 1, 1))
         return;
     field_7e8->SetHelp_4A21B0(0x7670, -1);
-    if (!M_4A5230(this, &field_7ec, 0x14, 0x6e, 0x258, 0x12c, 0xb))
+    if (!CreateList_4A5230(this, &field_7ec, 0x14, 0x6e, 0x258, 0x12c, 0xb))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, field_7ec, 0x14))
         return;
@@ -117,7 +117,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     Fill_5002D0();
     if (!*(char*)field_7ec->GetCurLineValueThunk_4BCE80())
         field_7fc->SetDisabled_4AF980(1);
-    M_4A1DD0(field_7e8);
+    SetCurrChild_4A1DD0(field_7e8);
     list[0] = field_7e8;
     list[1] = field_7ec;
     list[2] = field_7f4;
@@ -235,7 +235,7 @@ void C_vt625C48::Fill_5002D0()
 // else the panel_ez handler.
 #ifndef MATCHED_NATIVE
 class T500410Who { public: char* Get_4A2060(); };
-class T500410Edit { public: void Get_4B4400(char* buf, int len); void Set_4B3160(char* t); };
+class T500410Edit { public: void GetTrimmed_4B4400(char* buf, int len); void Set_4B3160(char* t); };
 class T500410Log { public: void M_4378C0(); };   // 0x4378C0 (empty) on g_664520
 extern "C" int __cdecl sub_5FCC68(const char* name);                   // _unlink
 extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
@@ -286,7 +286,7 @@ int C_vt625C48::Notify_500410(C_vt621F6C* who, int code, int a3, int a4)
             (who == (C_vt621F6C*)game_list_7ec && code == 3))
         {
             char* nm = name_904;
-            EDIT500410->Get_4B4400(nm, 0x104);
+            EDIT500410->GetTrimmed_4B4400(nm, 0x104);
             if (strlen(nm) == 0)
             {
                 MessageBoxId_4A5CE0(0x24c6, 0, 0x1c2, 0x64, 1);

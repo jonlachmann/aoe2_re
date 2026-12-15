@@ -100,7 +100,7 @@ struct S412C30List {
 };
 class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
 class S412C30Obj;
-class S412C30World { public: char pad_00[0xa8]; float dt_a8; S412C30Obj* Get_5EA420(int id); S412C30Grp* Get_5EB0F0(int id); };
+class S412C30World { public: char pad_00[0xa8]; float dt_a8; S412C30Obj* Get_5EA420(int id); S412C30Grp* FindEffect_5EB0F0(int id); };
 class S412C30Player { public: int F_48F970(); char pad_00[0x8c]; S412C30World* world_8c; char pad_90[0xc]; int id_9c; };
 class S412C30Master { public: char pad_00[0x16]; short type_16; char pad_18[0x128 - 0x18]; short field_128; int ndist_12c; };
 class S412C30AIx { public: int F_412C00(); };
@@ -280,7 +280,7 @@ int S412C30AI::Update_412C30(unsigned long time)
     pz_154 = unit_04->z_40;
     S412C30Grp* grp = 0;
     if (unit_04->group_78 != -1)
-        grp = unit_04->owner_0c->world_8c->Get_5EB0F0(unit_04->group_78);
+        grp = unit_04->owner_0c->world_8c->FindEffect_5EB0F0(unit_04->group_78);
     if (order_28 != -1 || (grp != 0 && (grp->field_33c != -1 || grp->field_f4 == 1))) {
         hx_16c = unit_04->x_38;
         hy_170 = unit_04->y_3c;
@@ -364,7 +364,7 @@ struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y
 class S413Obj;
 class S413Grp { public: int F_46E810(int a); int F_46C770(int id, int b); void F_46FA60(int id, int a, int caller, int b, int c); char pad_00[0xf4]; int field_f4; };
 struct S413MapDim { char pad_00[8]; int w_8; int h_c; };
-class S413World { public: int F_5EA3A0(); S413Obj* Get_5EA420(int id); S413Grp* Get_5EB0F0(int id); char pad_00[0x10]; int time_10; char pad_14[0x34 - 0x14]; S413MapDim* map_34; };
+class S413World { public: int F_5EA3A0(); S413Obj* Get_5EA420(int id); S413Grp* FindEffect_5EB0F0(int id); char pad_00[0x10]; int time_10; char pad_14[0x34 - 0x14]; S413MapDim* map_34; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
 #include "sim/S4199Rec.hpp"
 extern int __cdecl Classify_411C30(int id, int kind);
@@ -834,7 +834,7 @@ void C_vt61D890::NotifyGroup_413580(S413Note* n)
     int g = unit_04->group_78;
     if (g == -1)
         return;
-    S413Grp* grp = unit_04->owner_0c->world_8c->Get_5EB0F0(g);
+    S413Grp* grp = unit_04->owner_0c->world_8c->FindEffect_5EB0F0(g);
     if (grp == 0)
         return;
     switch (n->type_8) {
@@ -2527,7 +2527,7 @@ int C_vt61D890::HasOrderType_417220(int a1)
 // allied unit of the two neighbour classes within 3 tiles whose AI accepts
 // the target (slot +0x4C) and that can reach it (slot +0x1BC) is ordered to
 // attack it (AI slot +0x58).
-class S417250Get { public: int Get_5BF820(); int Get_49F620(); };
+class S417250Get { public: int Get_5BF820(); int GetCurrentPanel_49F620(); };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x417250)
 void C_vt61D890::CallForHelp_417250(int id)
@@ -2562,7 +2562,7 @@ void C_vt61D890::CallForHelp_417250(int id)
                 continue;
             if (((C_vt61D890*)o->Act_52BDA0())->Order_412BD0() != -1)
                 continue;
-            if (((S417250Get*)o->Act_52BDA0())->Get_49F620() > 0)
+            if (((S417250Get*)o->Act_52BDA0())->GetCurrentPanel_49F620() > 0)
                 continue;
             if (((C_vt61D890*)o->Act_52BDA0())->Target_412C00() != -1)
                 continue;
@@ -2592,7 +2592,7 @@ int C_vt61D890::F_4175E0_4175E0(int id)
     if (((S413World*)g_6645c4->world_41C)->Get_5EA420(id) == 0 && id != -1)
         return 0;
     if (unit_04->group_78 != -1) {
-        S413Grp* grp = unit_04->owner_0c->world_8c->Get_5EB0F0(unit_04->group_78);
+        S413Grp* grp = unit_04->owner_0c->world_8c->FindEffect_5EB0F0(unit_04->group_78);
         if (grp != 0) {
             if (grp->F_46E810(1) == 0)
                 return 0;
@@ -2733,7 +2733,7 @@ struct S417A40Pt { int x, y, z; };
 struct S417A40Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 class S417A40Obj;
 class S417A40Grp { public: int F_46E810(int a); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
-class S417A40World { public: S417A40Obj* Get_5EA420(int id); S417A40Grp* Get_5EB0F0(int id); };
+class S417A40World { public: S417A40Obj* Get_5EA420(int id); S417A40Grp* FindEffect_5EB0F0(int id); };
 class S417A40Player {
 public:
     virtual void q_0(); virtual void q_4(); virtual void q_8(); virtual void q_C(); virtual void q_10(); virtual void q_14(); virtual void q_18();
@@ -2925,7 +2925,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
     int busy = 0;
     S417A40Grp* grp = 0;
     if (self->unit_04->field_78 != -1) {
-        grp = self->unit_04->owner_0c->world_8c->Get_5EB0F0(self->unit_04->field_78);
+        grp = self->unit_04->owner_0c->world_8c->FindEffect_5EB0F0(self->unit_04->field_78);
         if (grp != 0 && (grp->F_46E810(0) == 0 || grp->field_f4 == 1))
             busy = 1;
     }
@@ -3325,7 +3325,7 @@ public:
     int field_78;                    // +0x78
 };
 class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
-class S418930List { public: S418930Grp* Get_5EB0F0(int id); };
+class S418930List { public: S418930Grp* FindEffect_5EB0F0(int id); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class S418930Map { public: float F_4A71D0(S418930Pt p); };
 
@@ -3560,7 +3560,7 @@ int C_vt61D890::Order_418930()
     }
 
     if (self->unit_04->field_78 != -1) {
-        S418930Grp* g = ((S418930List*)g_6645c4->world_41C)->Get_5EB0F0(self->unit_04->field_78);
+        S418930Grp* g = ((S418930List*)g_6645c4->world_41C)->FindEffect_5EB0F0(self->unit_04->field_78);
         if (g != 0 && g->field_f4 == 1 && g->F_46E810(0) == 1
             && g->F_46C770(self->unit_04->id_04, -1) == 0 && self->field_30 != 0x25B) {
             self->V_54(1);

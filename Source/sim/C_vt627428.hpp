@@ -91,9 +91,6 @@ public:
     bool CanTakeMore_5353E0();
     void Garrison_535440(C_vt627428* o, int a2);
     void Ungarrison_535480();
-    bool Less_52AE20();
-    void Base_407FB0();
-    void Base_408030();
     void Base_434BC0();
     void Base_435A50(C_vt627428* o, int a2);
     void DrawFrame_527A10(int a1, int a2, int a3);
@@ -120,20 +117,18 @@ public:
     void DrainCarried_531050();
     void Reset_52D170();
     void SetState_52DD40(unsigned char st);
-    void Base_533B00(unsigned char st);
     int Load_52D630(int fd, int a2);
     int Init_52D2E0(struct Master52D2E0* m, class Owner531120* o, float x, float y, float z);
     void M_530770();
     void Cancel_52F320();
     float Cost_531F60(float x, float y, float a3, float a4);
     void StatusCheck_531120();
-    void M_52C190(unsigned char v);
     void M_532C60(unsigned char v);
     char M_52F5D0(float amt);
     bool M_534940(S534940Target* target, int a2);
     bool sub_434FB0(S534940Target* target, int a2);
     bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, S534940Target* target);
-    void M_52F510();
+    void Unfound_52F510();
     int Vt_52F700(short* a, short* b, short* c, char* d, int e);
     int IsVisiblePlayer_531B50(int a1);
     void M_531F30(int a1, int a2, int a3);
@@ -164,8 +159,6 @@ public:
     int GroupId_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
     void M_537880(void* a1, float a2, float a3, float a4, int a5, int a6);
-    void M_5377F0(void* a1);
-    void M_538150(int a1);
     char M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6);
     float TravelFactor_534700(C_vt627428* a1);
     void M_534FB0(short* a, short* b);
@@ -190,16 +183,15 @@ public:
     void Vt_5317D0(int a1, int a2, int a3, int a4);
     void M_531860(int a1, int a2, int a3, int a4);
     void M_5318E0(int a1, int a2, int a3);
-    void Base_5276E0(int a1, int a2, int a3, int a4);
     bool Vt_531B20();
     void M_531960();
     int Setup_532FB0(int a1, int a2, int a3, int a4, int a5);
-    int Base_434970(int a1, int a2, int a3, int a4, int a5);
+    int Init_434970(int a1, int a2, int a3, int a4, int a5);
     int Load_533170(int fd, int a2);  // C_vt627844 load (0x532DE0)
     int Load_4349F0(int fd, int a2);  // 0x4349F0 C_vt61E328 load
     class T545050* Vt_533510();
     void Save_533570(int fd);
-    void Base_434B20(int fd);     // 0x434B20 C_vt61E328 save
+    void Save_434B20(int fd);     // 0x434B20 C_vt61E328 save
     int Task_5354D0(int id, int a2);
     int Task_535660(int id, int a2);
     int Task_5357F0(int id, int a2);
@@ -211,7 +203,6 @@ public:
     float Sub_48E2D0();
     void AddCarried_530AD0(short type, short amt);
     void M_531470(char terrain);
-    void M_52F320();
     void M_537610();
     void M_537690();
     float GatherRate_5371A0();
@@ -232,13 +223,10 @@ public:
     void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class C_vt61E328* a5, int a6);  // C_vt627844 slot +0x78
     int M_538470(int a1, int a2);
     char Spawn_534770(float x, float y, float z, int a4);
-    char Base_435170(float x, float y, float z, int a4);
+    char Fire_435170(float x, float y, float z, int a4);
     void SetOwner_534580(class Owner531120* p);
     void SetOwner_52EDA0(class Owner531120* p);
     void Save_52EAF0(int fd);
-    void Base_408960(class Owner531120* p);
-    void TakeMode2Attrs_527680();
-    void GiveAttrs_5275B0();
     int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
     void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
     C_vt627428* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor

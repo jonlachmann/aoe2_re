@@ -1263,7 +1263,7 @@ MATCH_FUNC(0x5204C0)
 void C_cluster_520CE0::M_5204C0()
 {
     for (int i = 0; i < *(int*)((char*)this + 0x79c); i++)
-        ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Hook_520A80(
+        ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Play_520A80(
             *(char*)((char*)this + i + 0x69c));
 }
 
@@ -1437,7 +1437,7 @@ extern int __stdcall sub_5EE380(int a1);
 // +0x24 flags probe, and on bit 0 clear it runs the +0x3C/+0x34/+0x30
 // dispatches and sets t's +0x2C byte. The second hit (obj) drives +0x258's
 // subobject the same way; on bit 0 clear it optionally runs sub_5EE380(+0x29C),
-// runs +0x3C with this->+0x5AC, +0x34 with obj's +0x280, M_521DC0(obj), copies
+// runs +0x3C with this->+0x5AC, +0x34 with obj's +0x280, Refill0_521DC0(obj), copies
 // +0x28C into +0x23C, then +0x30 and sets obj's +0x210 byte. Either success
 // path returns 1 (bit 0 set short-circuits straight to 1); every miss returns 0.
 MATCH_FUNC(0x5215F0)

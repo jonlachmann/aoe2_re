@@ -319,11 +319,11 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
         return 0;
     if (f169 == 1) {
         if (field_28 == 0x2c7 && unit_04->V_2C4() == 1) {
-            float dd = unit_04->Dist_200(((C_vt61CE24*)o)->CopyE4_407CB0());
+            float dd = unit_04->Dist_200(((C_vt61CE24*)o)->Position_407CB0());
             if (unit_04->Range_128() + 5.0f < dd)
                 return 0;
         } else if (F_419810() == 1) {
-            float dd = path_180->Dist_4A71D0(((C_vt61CE24*)o)->CopyE4_407CB0());
+            float dd = path_180->Dist_4A71D0(((C_vt61CE24*)o)->Position_407CB0());
             if (unit_04->Range_128() + 5.0f < dd)
                 return 0;
         } else if (unit_04->Range_128() + 5.0f < d)
@@ -372,8 +372,8 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
                 break;
             if (unit_04->Range_128() < 1.0f)
                 break;
-            if (Get_412C10() == 3 || Get_412C10() == 0x1b || Get_412C10() == 0x27
-                || Get_412C10() == 0x31 || Get_412C10() == 4)
+            if (TargetType_412C10() == 3 || TargetType_412C10() == 0x1b || TargetType_412C10() == 0x27
+                || TargetType_412C10() == 0x31 || TargetType_412C10() == 4)
                 break;
             if (unit_04->owner_0c->f16c5 > rand_5FCA45() * 100 / 0x7fff)
                 break;

@@ -17,9 +17,9 @@ int T5502B0List::UnitCreated_5502B0(T5502B0Unit* u, int flag)
         for (T5502B0Node* n = sentinel_f0.next_6c; n != &sentinel_f0 && n; n = n->next_6c) {
             if (n->Type_48F970() == u->type_8->id_10 && !n->M_40A330()) {
                 n->SetUnit_5BFB20(u->id_4);
-                n->M_40A3A0(0);
-                n->M_40A3B0(1);
-                n->M_40A410();
+                n->SetInt_40A3A0(0);
+                n->SetInt_40A3B0(1);
+                n->Inc_40A410();
                 if (n->Type_48F970() == 0x114)
                     ai_5c0->f4e18 = 1;
                 return 1;
@@ -41,10 +41,10 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
     T5502B0Node* n = sentinel_f0.next_6c;
     while (n != &sentinel_f0 && n && !done) {
         if (((key != -1 && n->Id_47DA00() == key) || (key == -1 && n->Type_48F970() == u->type_8->id_10)) && !n->M_40A330()) {
-            n->M_40A3A0(0);
-            n->M_40A3B0(1);
+            n->SetInt_40A3A0(0);
+            n->SetInt_40A3B0(1);
             n->SetUnit_5BFB20(u->id_4);
-            n->M_40A410();
+            n->Inc_40A410();
             if (n->Type_48F970() == 0x114)
                 ai_5c0->f4e18 = 1;
             sub_5FCB40(name_2a9, n->Name_40A0D0(), 0x3f);
@@ -59,7 +59,7 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
                         ((T5502B0Info*)(p->ai_1068 + 0x1658))->NoteObject_55FF90(r, 1);
                 }
             }
-            ((T5502B0Stats*)ai_5c0->stats_40e4)->M_582B90(r);
+            ((T5502B0Stats*)ai_5c0->stats_40e4)->Dropsite_582B90(r);
             ((C_vt61D328*)this)->Remove_40B3B0((N40B3B0*)n);
             done = 1;
         } else
@@ -80,10 +80,10 @@ int T5502B0List::RemoveNode_550560(int key)
     while (n != &sentinel_f0 && n && !done) {
         if (n->Key_47D9F0() == key) {
             if (!n->M_40A330()) {
-                n->M_40A3A0(0);
-                n->M_40A3B0(0);
+                n->SetInt_40A3A0(0);
+                n->SetInt_40A3B0(0);
                 n->SetUnit_5BFB20(-1);
-                n->M_40A3C0(0);
+                n->SetInt_40A3C0(0);
             }
             if (n->Type_48F970() == 0x114)
                 ai_5c0->f4e18 = 0;
@@ -110,7 +110,7 @@ public:
     virtual void M_4C(float x, float y, int a);       // +0x4C
     virtual void s14(); virtual void s15();
     virtual void M_58(float x, float y, int a);       // +0x58
-    T5502B0Node* M_40C8E0(float x, float y);
+    T5502B0Node* Find_40C8E0(float x, float y);
 };
 struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
 #endif
@@ -150,22 +150,22 @@ int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, i
     }
     if (ai_5c0->M_410F20(key) && build == 1) {
         if (ai_5c0->M_56BC60(key) == 1) {
-            T5502B0Node* o = ((T550600List*)ai_5c0->list_1030)->M_40C8E0(x, y);
+            T5502B0Node* o = ((T550600List*)ai_5c0->list_1030)->Find_40C8E0(x, y);
             if (o)
-                ((T5502B0Stats*)ai_5c0->stats_40e4)->M_5754B0(key,
+                ((T5502B0Stats*)ai_5c0->stats_40e4)->MoveBeside_5754B0(key,
                     o->X_40A0E0() - o->X_40A110() * 0.5f, o->Y_40A0F0() - o->Y_40A120() * 0.5f,
                     o->X_40A110() * 0.5f + o->X_40A0E0(), o->Y_40A120() * 0.5f + o->Y_40A0F0());
             else
-                ((T5502B0Stats*)ai_5c0->stats_40e4)->M_5754B0(key, x - 2.0f, y - 2.0f, x + 2.0f, y + 2.0f);
+                ((T5502B0Stats*)ai_5c0->stats_40e4)->MoveBeside_5754B0(key, x - 2.0f, y - 2.0f, x + 2.0f, y + 2.0f);
         } else {
             ((T550600Ai*)ai_5c0)->list_1030.M_58(x, y, 10);
         }
     }
     ((T550600Ai*)ai_5c0)->list_1030.M_4C(x, y, mark);
-    T5502B0Node* n = M_40B480(id);
+    T5502B0Node* n = Find_40B480(id);
     if (n) {
-        n->M_40A3A0(0);
-        ((T5502B0Info*)ai_5c0->info_1658)->M_5652C0(n->Type_48F970(), (int)x, (int)y, c);
+        n->SetInt_40A3A0(0);
+        ((T5502B0Info*)ai_5c0->info_1658)->Update_5652C0(n->Type_48F970(), (int)x, (int)y, c);
         if (n->Type_48F970() == 0x114)
             ai_5c0->f4e14 = 0;
     }
@@ -185,7 +185,7 @@ int T5502B0List::Add_550870(int type, int arg)
         return 0;
     count_f24++;
     counts_5c4[type]++;
-    return M_40B1A0(ai_5c0->diplo_f0, type, 0, -1, 1, arg);
+    return Add_40B1A0(ai_5c0->diplo_f0, type, 0, -1, 1, arg);
 #else
     return 0;
 #endif

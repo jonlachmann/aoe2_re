@@ -31,7 +31,7 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A4CE0(void* parent, void* out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
-    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
@@ -58,7 +58,7 @@ public:
     int field_a10;                // +0xA10
     int field_a14;                // +0xA14
     void Fill_5053C0();
-    void M_505380(char* buf);
+    void LogName_505380(char* buf);
     int Notify_5054C0(void* who, int code, int a3, int a4);
 };
 WIP_FUNC(0x504EB0)
@@ -88,10 +88,10 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
         return;
     field_7e8->SetE8_4A21B0(0x7670, -1);
     if (field_a10) {
-        M_505380(buf);
+        LogName_505380(buf);
         field_7e8->Set_4B3160(buf);
     }
-    if (!M_4A5230(this, &list_7ec, 0x68, 0x6b, 0x258, 0x1a4, 0xb))
+    if (!CreateList_4A5230(this, &list_7ec, 0x68, 0x6b, 0x258, 0x1a4, 0xb))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
         return;
@@ -232,7 +232,7 @@ void C_vt62615C::Fill_5053C0()
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"   // g_66EA48
 class T5054C0Who { public: char* Get_4A2060(); };
-class T5054C0Edit { public: void Get_4B4400(char* buf, int len); void Set_4B3160(char* t); };
+class T5054C0Edit { public: void GetTrimmed_4B4400(char* buf, int len); void Set_4B3160(char* t); };
 extern "C" int __cdecl sub_5FCC68(const char* name);                   // _unlink
 extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
 extern int __cdecl sub_5FCD00(void* f);                                 // fclose
@@ -292,7 +292,7 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
             (who == list_7ec && code == 3))
         {
             char* nm = name_800 + 0x104;
-            EDIT5054C0->Get_4B4400(nm, 0x104);
+            EDIT5054C0->GetTrimmed_4B4400(nm, 0x104);
             if (strlen(nm) == 0)
             {
                 if (!is_scenario_a08)
@@ -315,7 +315,7 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
             {
                 if (!is_scenario_a08)
                 {
-                    if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
+                    if (!g_6645c4->Save_5B5860(name_800, field_a10 != 0))
                     {
                         MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
                         return 1;
@@ -366,7 +366,7 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
                 g_66EA48.DestroyPanel_49F960("YesNoDialog");
                 if (!is_scenario_a08)
                 {
-                    if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
+                    if (!g_6645c4->Save_5B5860(name_800, field_a10 != 0))
                     {
                         MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
                         return 1;

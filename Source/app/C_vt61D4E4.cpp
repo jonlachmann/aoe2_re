@@ -173,10 +173,10 @@ T_40EAC0::~T_40EAC0()
 // on the world's +0x1F8 rule system).
 class T40DE50 {
 public:
-    int Other_40DE50(int a2);
+    int Save_40DE50(int a2);
 };
 MATCH_FUNC(0x40EB90)
 int C_vt61D4E4::M_40EB90(int a2)
 {
-    return ((T40DE50*)this)->Other_40DE50(a2);
+    return ((T40DE50*)this)->Save_40DE50(a2);
 }

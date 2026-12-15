@@ -81,7 +81,7 @@ public:
     int Group_584FE0(int cls);            // slot 47
     int Take_585BB0(int id, int a2);      // slot 57
     int Board_585C50(int a);              // slot 58
-    int Base_416610(int a, int b);
+    int Flee_416610(int a, int b);
     void SetTask_412BF0(int task);
     void Note_416DA0(int id, int cls, float x, float y, float z);
     int Notify_585060(struct S585060Note* n, unsigned long t);   // slot 53

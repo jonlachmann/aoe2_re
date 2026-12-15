@@ -243,10 +243,9 @@ public:
     void Load_46F530(int fd);
     void Attack_46FA60(int a1, int busy, int targetId, int a4, int a5);
     void FireEvents_46FB80();
-    void SortNear_46FCC0(int* ids, int n);
     int AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned time);
     void SetFormation_46FDE0(TFormSaved* L);
-    void M_48A010(int a);
+    void Rotate_48A010(int a);
     void RandTimer_472820();
     void Nearest_472840();
     int Add_46BCE0(int id, int a);
@@ -255,14 +254,8 @@ public:
     void ResetOrder_488710();
     int Tick_488850(int a, int b);
     int M_488930(int a, int b);         // 0x488930 per-tick path following of the +0xA8 orders
-    Vector3 Advance_489C60(Vector3* p, Vector3* dir, float dt);
-    int Dir_489CD0(Vector3* from, Vector3* to, Vector3* out);
-    float Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clamp);
-    int Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused);
-    float Integrate_489EE0(float x, float rate, float dt, float* pos);
-    void RotA_489EF0(float a);
-    void RotC_489F50(float a);
-    void RotB_489FB0(float a);
+    // 0x489C60..0x48A260 (frame/mover helpers on this object): bodies are
+    // C_cluster_489C60 methods (ui/C_cluster_489C60.cpp, typed frame view).
     void M_4886F0();
     void PopOrders_488730();
     int PathDone_488800();

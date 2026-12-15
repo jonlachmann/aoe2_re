@@ -50,12 +50,12 @@ public:
     int Has_4AB180(int id);
     char Can_59F7F0(int id, int a, float f, int b, int c, int d);
     int Count_5A4E00(int id, int a);
-    float Get_4AECC0(int id);
+    float Get50_4AECC0(int id);
     int Can_5A4D40(int id, int a, int b);
     int Can_59FA90(int a, int b);
 };
 struct EJ_Item552 { char pad_00[4]; short kind_4; char pad_06[0x10 - 6]; };
-struct EJ_List552 { EJ_Item552* items; short count; char M_590AFF(int,int,int,int); };
+struct EJ_List552 { EJ_Item552* items; short count; char CanAfford_590AFF(int,int,int,int); };
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
@@ -691,12 +691,12 @@ public:
     int Count_567B90(int player, int id);
     int Get_567BC0(int player);
     int Get_567BE0(int player);
-    int Get_5625F0(int index);
-    struct EJ_Slot553* Get_5628D0(int index);
+    int Sum_5625F0(int index);
+    struct EJ_Slot553* Open_5628D0(int index);
     int Find_562920(int index, int* a, int* b, int* c, int d);
     int Get_562550(int index);
-    int Get_562580(int index);
-    int Get_5625B0(int index);
+    int Pct_562580(int index);
+    int Ratio_5625B0(int index);
 };
 class EJ_Ctx553 {
 public:
@@ -735,7 +735,7 @@ int Fact_556650(int player, int x);
 
 struct EJ_Slot553 { char pad_00[0x14]; int f14; };
 struct EJ_Obj554 { char pad_00[8]; unsigned f8; };
-struct EJ_Tbl554 { EJ_Obj554* Get_539870(int i); };
+struct EJ_Tbl554 { EJ_Obj554* Find_539870(int i); };
 int Fact_553E50(int player, int op, int x);
 int Fact_554040(int player, int op, int x);
 
@@ -829,7 +829,7 @@ int Fact_553730(int index, int id)
     } else if (!g_ej_741f68->Has_4AB180(id)) {
         return 0;
     }
-    return (unsigned char)g_ej_741f68->Can_59F7F0(id, 0, (float)g_ej_741f60->Get_5625F0(index), 1, 1, 1);
+    return (unsigned char)g_ej_741f68->Can_59F7F0(id, 0, (float)g_ej_741f60->Sum_5625F0(index), 1, 1, 1);
 }
 
 MATCH_FUNC(0x5537D0)
@@ -917,7 +917,7 @@ int Fact_5539E0(int index, int id)
     } else if (!g_ej_741f68->Has_4AB180(t)) {
         return 0;
     }
-    EJ_Slot553* s = g_ej_741f60->Get_5628D0(i);
+    EJ_Slot553* s = g_ej_741f60->Open_5628D0(i);
     if (!s)
         return 0;
     return (unsigned char)g_ej_741f68->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 1);
@@ -940,7 +940,7 @@ int Fact_553A80(int index, int id)
     } else if (!g_ej_741f68->Has_4AB180(t)) {
         return 0;
     }
-    EJ_Slot553* s = g_ej_741f60->Get_5628D0(i);
+    EJ_Slot553* s = g_ej_741f60->Open_5628D0(i);
     if (!s)
         return 0;
     return (unsigned char)g_ej_741f68->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 0);
@@ -1184,9 +1184,9 @@ int Fact_554550(int op, int x)
     EJ_Me552* me = g_ej_741f68;
     EJ_Obj554* o;
     switch ((int)me->attrs[6]) {
-    case 1: o = me->tbl_1674->Get_539870(0); goto have;
-    case 2: o = me->tbl_1674->Get_539870(1); goto have;
-    case 3: o = me->tbl_1674->Get_539870(2);
+    case 1: o = me->tbl_1674->Find_539870(0); goto have;
+    case 2: o = me->tbl_1674->Find_539870(1); goto have;
+    case 3: o = me->tbl_1674->Find_539870(2);
     have:
         if (o)
             v -= o->f8 / 1000;
@@ -1279,7 +1279,7 @@ int Fact_5549C0()
 MATCH_FUNC(0x554A20)
 int Fact_554A20(int id, int op, int x)
 {
-    int v = (int)g_ej_741f68->Get_4AECC0(id);
+    int v = (int)g_ej_741f68->Get50_4AECC0(id);
     EJ_CMP(v, op, x)
 }
 
@@ -1525,9 +1525,9 @@ int Fact_555570(int player, int op, int x)
     int v = g_ej_741f70->time_10 / 1000;
     EJ_Obj554* o;
     switch ((int)p->attrs[6]) {
-    case 1: o = p->tbl_1674->Get_539870(0); goto have;
-    case 2: o = p->tbl_1674->Get_539870(1); goto have;
-    case 3: o = p->tbl_1674->Get_539870(2);
+    case 1: o = p->tbl_1674->Find_539870(0); goto have;
+    case 2: o = p->tbl_1674->Find_539870(1); goto have;
+    case 3: o = p->tbl_1674->Find_539870(2);
     have:
         if (o)
             v -= o->f8 / 1000;
@@ -1822,13 +1822,13 @@ int Fact_556650(int player, int x)
 
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
-class S5566D0Table { public: int M_411B40(int a, int b); };
+class S5566D0Table { public: int TimerTriggered_411B40(int a, int b); };
 extern S5566D0Table* g_741f58;
 MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
 #ifndef MATCHED_NATIVE
-    return g_741f58->M_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
+    return g_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
 #else
     return 0;
 #endif
@@ -1911,7 +1911,7 @@ int Fact_556B20(int index, int op, int x)
     index--;
     if (index < 0 || index >= 2)
         return 0;
-    int v = g_ej_741f60->Get_562580(index);
+    int v = g_ej_741f60->Pct_562580(index);
     EJ_CMP(v, op, x)
 }
 
@@ -1921,7 +1921,7 @@ int Fact_556BB0(int index, int op, int x)
     index--;
     if (index < 0 || index >= 2)
         return 0;
-    int v = g_ej_741f60->Get_5625B0(index);
+    int v = g_ej_741f60->Ratio_5625B0(index);
     EJ_CMP(v, op, x)
 }
 
@@ -1973,7 +1973,8 @@ enum SymPad_556D50 {
     kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3,
     kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7,
     kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11,
-    kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15
+    kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15,
+    kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19
 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
@@ -3008,7 +3009,7 @@ extern void __cdecl sub_5F90B0(void* p);
 struct EJ_Hit559 { int kind_0; unsigned char flag_4; char pad_05[0x18 - 5]; EJ_Hit559* next_18; };
 struct EJ_HitList559 { int count; EJ_Hit559* head; };
 class EJ_Map559 { public: EJ_HitList559* Query_485620(int x, int y, int a); };
-class EJ_Info559 { public: void M_562620(int id, EJ_HitList559* l); };
+class EJ_Info559 { public: void Init_562620(int id, EJ_HitList559* l); };
 MATCH_FUNC(0x559DE0)
 void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
 {
@@ -3043,7 +3044,7 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
                 int k;
                 for (k = 0; k < n && q; k++) {
                     if (q->kind_0 > 3 && q->flag_4) {
-                        ((EJ_Info559*)(p->ai_1068 + 0x1658))->M_562620(id, l);
+                        ((EJ_Info559*)(p->ai_1068 + 0x1658))->Init_562620(id, l);
                         flags[i] = 1;
                         done++;
                         break;
@@ -3072,7 +3073,7 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
 #ifndef MATCHED_NATIVE
 struct EJ_Type55A010;
 struct EJ_Types55A010 { char pad_00[0x74]; EJ_Type55A010** types_74; };
-class EJ_Res55A010 { public: EJ_Map559* M_487370(EJ_Type55A010* t); };
+class EJ_Res55A010 { public: EJ_Map559* GetQuadtree_487370(EJ_Type55A010* t); };
 struct EJ_World55A010 { char pad_00[0x4c]; EJ_Types55A010** players_4c; char pad_50[0x74 - 0x50]; EJ_Res55A010* res_74; };
 #endif
 
@@ -3081,7 +3082,7 @@ void Init_55A010()
 {
 #ifndef MATCHED_NATIVE
     EJ_World55A010* w = (EJ_World55A010*)g_ej_741f70;
-    EJ_Map559* r = w->res_74->M_487370(w->players_4c[0]->types_74[83]);
+    EJ_Map559* r = w->res_74->GetQuadtree_487370(w->players_4c[0]->types_74[83]);
     Add_559DE0(r, 0, 10, 20, 2, 2);
     Add_559DE0(r, 1, 0x12, 0x1e, 3, 3);
 #endif
@@ -3301,7 +3302,7 @@ MATCH_FUNC(0x59FA60)
 char C_vt622368::Can_59FA60(int id, int a, int b, int c)
 {
 #ifndef MATCHED_NATIVE
-    return list_102c->M_590AFF(id, a, b, c);
+    return list_102c->CanAfford_590AFF(id, a, b, c);
 #else
     return 0;
 #endif

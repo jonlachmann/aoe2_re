@@ -19,12 +19,12 @@
 // 0x41A3E0 — thiscall forwarder to 0x52A7A0 with one stacked argument.
 class T52A7A0 {
 public:
-    void Other_52A7A0(int a1);
+    void SetType_52A7A0(int a1);
 };
 MATCH_FUNC(0x41A3E0)
 void C_vt61DA40::M_41A3E0(int a1)
 {
-    ((T52A7A0*)this)->Other_52A7A0(a1);
+    ((T52A7A0*)this)->SetType_52A7A0(a1);
 }
 
 // Scalar deleting destructor wrappers.
@@ -33,13 +33,13 @@ extern void __cdecl sub_5F90B0(void* p);
 // 0x41A3B0 — helper call then three-argument call on the subobject at +0xa4.
 class Ta529B90 {
 public:
-    void Other_529B90(int a1);
+    void Save_529B90(int a1);
 };
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x41A3B0)
 void C_vt61DA40::M_41A3B0(int a1)
 {
-    ((Ta529B90*)this)->Other_529B90(a1);
+    ((Ta529B90*)this)->Save_529B90(a1);
     sub_4BEBD0(a1, (char*)this + 0xa4, 4);
 }
 

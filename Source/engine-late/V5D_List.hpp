@@ -17,6 +17,6 @@ public:
     void Prep_5DC550(int a, int b);
     V5D_Node* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11, int a12, int a13);
-    V5D_Node* M_5DC6D0(void* data, void* row, int a3, int x, int y, int flags, int color,
+    V5D_Node* Add_5DC6D0(void* data, void* row, int a3, int x, int y, int flags, int color,
                        int a8, int a9, int a10, void* shape, int frame);
 };

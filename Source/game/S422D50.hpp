@@ -23,5 +23,5 @@ public:
     int M_422DB0(int i);
     int GetLine_422CE0(int i);
     int Get_422E10();         // 0x422E10 chat ring wrapped
-    int Get_438680();         // 0x438680 chat line count
+    int GetBufLeft_438680();         // 0x438680 chat line count
 };

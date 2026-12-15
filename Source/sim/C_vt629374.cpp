@@ -13,8 +13,8 @@
 int __cdecl sub_4BE980(int file, void* buf, int len);
 class T54C740Obj {
 public:
-    void M_412BE0(int id);
-    void M_412BF0(int id);
+    void SetOrder_412BE0(int id);
+    void SetAction_412BF0(int id);
 };
 class T54C740Unit {
 public:
@@ -73,8 +73,8 @@ C_vt629374_54C740::C_vt629374_54C740(T54C740Unit* unit, int a2)
 {
     code_04 = 0x86;
     if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->M_412BE0(0x2db);
-        unit_08->Get_52BDA0()->M_412BF0(0x277);
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
 
@@ -217,7 +217,7 @@ public:
     V8(u, 0) V8(u, 1)
     virtual void u_16(); virtual void u_17(); virtual void u_18(); virtual void u_19();
     virtual void u_20(); virtual void u_21(); virtual void u_22();
-    virtual void M_408010(int v);         // +0x5C 0x408010
+    virtual void SetType_408010(int v);         // +0x5C 0x408010
     V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6)
     virtual void M_52AE50(T54CAB0Target* t, unsigned char a2);  // +0xE0 0x52AE50 (ret 8)
     int id_04;                            // +0x04
@@ -316,7 +316,7 @@ char C_vt629374::Update_54CAB0()
         self->unit_08->field_180 = 5;
         self->unit_08->M_52AE50(self->target_10, 0);
         self->SetState_5C(1);
-        self->unit_08->M_408010(self->unit_08->owner_0c->f74[self->field_40]);
+        self->unit_08->SetType_408010(self->unit_08->owner_0c->f74[self->field_40]);
         return 1;
     }
     case 1:

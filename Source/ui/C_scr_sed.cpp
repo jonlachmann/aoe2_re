@@ -12,7 +12,7 @@
 // S4BCE90: see ui/C_pnl_lst.hpp
 #include "ui/S5C07A0.hpp"
 class T516List { public: void SetColors_4BD710(int row, int a, int b, int c, int d); };
-class T516Entry { public: char M_5BFC40(); };
+class T516Entry { public: char Check_5BFC40(); };
 #include "ui/C_cluster_4BAE20.hpp"
 #include "sim/C_vt627094.hpp"
 #include <string.h>
@@ -75,11 +75,11 @@ public:
     void Set_4ACA10(unsigned short x, unsigned short y);
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
-    void M_4AD530();
-    void M_4AD680(TSedObj* o, int a);
-    void Show_4AD680(TSedObj* o, int a);   // = M_4AD680 (second name keeps 0x517440's arms apart)
-    void M_4AD800();
-    void M_4AD860(TSedObj* o);
+    void ResetSelection_4AD530();
+    void SelectAdd_4AD680(TSedObj* o, int a);
+    void Show_4AD680(TSedObj* o, int a);   // = SelectAdd_4AD680 (second name keeps 0x517440's arms apart)
+    void SelectClear_4AD800();
+    void SelectRemove_4AD860(TSedObj* o);
     void M_4AE910();
     char pad_00[0x70]; int count_70; T516Unit** units_74; TSedObjList* objs_78;
     char pad_7c[0x9c - 0x7c]; int id_9c; char pad_a0;
@@ -120,7 +120,7 @@ public:
     T505C60Map();
     int M_5D2410(void* area, void* parent, int a3, int a4, int a5, int a6, int a7, int a8, char* border);
     void M_4A1E50(int a, int b);
-    void M_4A21B0(int a, int b);
+    void SetE8_4A21B0(int a, int b);
     char pad_00[0xdc];
     int field_dc;
     char pad_e0[0x8b0 - 0xe0];
@@ -132,7 +132,7 @@ class T505C60Mini {               // minimap (ctor 0x5C3170, 0x228 bytes)
 public:
     T505C60Mini();
     int M_443B00(void* area, void* parent, int a3, int a4, int a5, int a6, int a7, int a8, int pal);
-    void M_443B50(char* pic, int id);
+    void LoadMask_443B50(char* pic, int id);
     char pad_00[0xdc];
     int field_dc;
     char pad_e0[0x154 - 0xe0];
@@ -168,14 +168,14 @@ public:
     virtual void s00(); virtual void s04(); virtual void s08();
     virtual void SetMode_0c(int v);                   // +0x0C
     int M_409A10();
-    T505C60Fonts* M_41F6A0(int i);
+    T505C60Fonts* Font_41F6A0(int i);
     char pad_04[0x6c - 4];
     int field_6c;
     char pad_70[0x10a0 - 0x70];
     int field_10a0;
 };
 class T505C60Scn { public: void M_4CE380(char* name); int M_4CEDC0(int i); };
-class T505C60MapGen { public: void M_47C1F0(int a); void M_47C200(int a); };
+class T505C60MapGen { public: void SetByte_47C1F0(int a); void SetByte_47C200(int a); };
 struct T505C60World { char pad_00[0x34]; T505C60MapGen* map_34; char pad_38[0x6c - 0x38]; T505C60Scn* scn_6c; };
 class C_scr_sed_505C60 : public B505C60 {
 public:
@@ -191,7 +191,7 @@ public:
     void M_5091B0(int mode, int show);
     void M_509320(int i);
     void M_5093F0(int mode, int show);
-    void M_5099A0(short player, char save, char load);
+    void PlayersTab_5099A0(short player, char save, char load);
     void M_509F50(short player, int v);
     void M_509F70(int v);
     void M_50A190(int a1, int on);
@@ -343,11 +343,11 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
         field_dc = 1;
         return;
     }
-    field_90c->M_443B50("map640.bmp", 0xc4e1);
+    field_90c->LoadMask_443B50("map640.bmp", 0xc4e1);
     field_90c->SetMap(field_908);
     field_908->SetMini(field_90c);
-    field_908->M_4A21B0(-1, -1);
-    T505C60Fonts* f = G505C60->M_41F6A0(0xb);
+    field_908->SetE8_4A21B0(-1, -1);
+    T505C60Fonts* f = G505C60->Font_41F6A0(0xb);
     field_910 = new T505C60Help(f->a, f->b, f->c);
     if (!field_910 || field_910->field_dc)
     {
@@ -396,13 +396,13 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     M_5091B0(1, 0);
     M_509320(1);
     M_5093F0(1, 0);
-    M_5099A0(1, 0, 0);
+    PlayersTab_5099A0(1, 0, 0);
     M_509F70(1);
     M_50A190(1, 0);
     M_507F10(1);
     M_50A060(-1);
-    field_eb4->map_34->M_47C1F0(1);
-    field_eb4->map_34->M_47C200(0);
+    field_eb4->map_34->SetByte_47C1F0(1);
+    field_eb4->map_34->SetByte_47C200(0);
 }
 #undef G505C60
 #endif
@@ -463,7 +463,7 @@ public:
     void Set_4CF870(int v, int i);
     char* Text_4CFA00(int i);
     int Val_4CFA60(int i);
-    void M_5C1590(int a);
+    void SetFlag_5C1590(int a);
     void M_5C1810(int a, int b);
     void M_5C1830(int player, int age);
     void Refresh_5C1C30(int a);         // 0x5C1C30 refresh before saving
@@ -488,10 +488,10 @@ public:
     char* M_4CE6B0();
     char* M_4CE6C0();
     char* M_4CE6D0();
-    void M_4CE3C0(int v);         // 0x4CE3C0..0x4CE480 their setters
-    void M_4CE400(int v);
-    void M_4CE440(int v);
-    void M_4CE480(int v);
+    void SetName156c_4CE3C0(int v);         // 0x4CE3C0..0x4CE480 their setters
+    void SetName164c_4CE400(int v);
+    void SetName172c_4CE440(int v);
+    void SetName180c_4CE480(int v);
     char pad_00[0x61f0];
     int view_x_61f0;              // +0x61F0
     int view_y_61f4;              // +0x61F4
@@ -539,8 +539,8 @@ public:
     void Gen_47C210(TSedPlayer* p, T514World* w, int type, int cw, int ch);
     void SetArea_47F3F0(int x0, int y0, int x1, int y1);
     char GetSize_47F770(int* w, int* h);
-    void M_47F7A0(int dir);
-    void M_47F9F0(int dir);
+    void Rotate_47F7A0(int dir);
+    void Flip_47F9F0(int dir);
 };
 class TSedTrig {
 public:
@@ -592,7 +592,7 @@ void C_scr_sed::M_506270(char* dst, int id, int len)
 // panel mode (0x4A1E50), text panel colours (0x4BB9E0), and the
 // panel_ez text creator 0x4A4570 (returns the slot +0x128 result).
 #include "ui/C_cluster_4AF360.hpp"
-class S4AF720 { public: int M_4AF720(short state, int text); };          // ui/C_pnl_pic.cpp
+class S4AF720 { public: int SetTextId_4AF720_4AF720(short state, int text); };          // ui/C_pnl_pic.cpp
 #include "ui/C_mouseptr.hpp"
 #include "ui/C_vt621F6C.hpp"
 #include "ui/C_pnl_txt.hpp"
@@ -623,7 +623,7 @@ public:
     int M_4A4CE0(C_vt621F6C* parent, void* out, const char* text, int max,
                  int a5, int x, int y, int w, int h, int font, int a11,
                  int a12, int a13);
-    int M_4A5230(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
+    int CreateList_4A5230(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
                  int font);
     int CreateButton_4A3DE0(C_vt621F6C* parent, void* out, const char* text,
                             int text2, int x, int y, int w, int h, int style,
@@ -632,9 +632,9 @@ public:
 class T506290Ctl : public C_vt621F6C {
 public:
     void M_4A1E50(int a1, short a2);
-    void M_4AF510(int a1, int text2);
-    void M_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
-    void M_4BD5E0();
+    void SetText_4AF510_4AF510(int a1, int text2);
+    void SetBevel_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
+    void Clear_4BD5E0();
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x506290)
@@ -654,13 +654,13 @@ int C_scr_sed::M_5062E0(C_vt621F6C* parent, void* out, const char* text,
     if (!((T506290Ez*)this)->CreateButton_4A3DE0(parent, out, text, a4, 0, 0, 0, 0, 0xa, 1, 0))
         return 0;
     if (a5)
-        (*o)->M_4AF510(2, a5);
+        (*o)->SetText_4AF510_4AF510(2, a5);
     if (a6)
-        (*o)->M_4AF510(3, a6);
+        (*o)->SetText_4AF510_4AF510(3, a6);
     (*o)->M_4A1E50(1, 0);
     (*o)->SetActive_14(0);
     if (draw_fill_320)
-        (*o)->M_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+        (*o)->SetBevel_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
@@ -951,10 +951,10 @@ MATCH_FUNC(0x507100)
 int C_scr_sed::MakeList_507100(C_vt621F6C* parent, void* out, void* scroll)
 {
     T506290Ctl** o = (T506290Ctl**)out;
-    if (!((T506290Ez*)this)->M_4A5230(parent, out, 0, 0, 0, 0, 0xa))
+    if (!((T506290Ez*)this)->CreateList_4A5230(parent, out, 0, 0, 0, 0, 0xa))
         return 0;
     (*o)->SetActive_14(0);
-    (*o)->M_4BD5E0();
+    (*o)->Clear_4BD5E0();
     return ((C_vt622060*)this)->M_4A55F0(scroll, *o, 0x14) != 0;
 }
 
@@ -969,33 +969,33 @@ public:
     virtual void s68(); virtual void s69(); virtual void s70();
     virtual char* Text_11C(int i);            // +0x11C (list)
     char* Get_4A2060();
-    void M_5D40F0(int x0, int y0, int x1, int y1);
+    void SetRect_5D40F0(int x0, int y0, int x1, int y1);
     int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort);
-    void M_4A1DD0(int a);
-    void M_4A21B0(int id, int a);
-    void M_4AF720(short state, int id);
-    void M_4AF870();
-    void M_4AF980(int disabled);
+    void SetCurrChild_4A1DD0(int a);
+    void SetE8_4A21B0(int id, int a);
+    void SetTextId_4AF720_4AF720(short state, int id);
+    void SelectRadio_4AF870();
+    void SetDisabled_4AF980(int disabled);
     int Get_4AF9F0();
     int Type_4AFA00();
-    void M_4B0E70();
+    void ForceCancel_4B0E70();
     int M_4B2710();
-    void M_4B2810(int v);
+    void SelectByValue_4B2810(int v);
     int M_4B29F0();
-    char* M_4B2A50();
+    char* GetSelectedText_4B2A50();
     int M_4B2A90();
     int M_4B2AB0(int a);
     int M_4B2A30(char* text);
     void Set_4B3160(char* t);
-    int M_4B36D0(int max);    // 0x4B36D0 edit length
+    int SetCapacity_4B36D0(int max);    // 0x4B36D0 edit length
     char* Get_4B32E0();
-    void M_4B67D0(int a);
+    void SetInt_4B67D0(int a);
     int M_4B67E0();
     int M_4BCE40();
-    int M_4BCE60();
-    void M_4BCEB0(short v);
+    int GetCurLine_4BCE60();
+    void SetCurLine_4BCEB0(short v);
     void Add_4BCF90(char* t, int v, int a);
-    void M_4BD310(int a);
+    void RemoveLine_4BD310(int a);
     int M_4BD3E0();
     int M_4BD5A0();
     int M_4BD5B0(int i);
@@ -1895,10 +1895,10 @@ void C_scr_sed::M_507F10(int tab)
             }
             else
             {
-                field_eb4->scn_6c->M_4CE3C0(field_c08[0]->M_4B27A0());
-                field_eb4->scn_6c->M_4CE400(field_c08[1]->M_4B27A0());
-                field_eb4->scn_6c->M_4CE440(field_c08[2]->M_4B27A0());
-                field_eb4->scn_6c->M_4CE480(field_c08[3]->M_4B27A0());
+                field_eb4->scn_6c->SetName156c_4CE3C0(field_c08[0]->M_4B27A0());
+                field_eb4->scn_6c->SetName164c_4CE400(field_c08[1]->M_4B27A0());
+                field_eb4->scn_6c->SetName172c_4CE440(field_c08[2]->M_4B27A0());
+                field_eb4->scn_6c->SetName180c_4CE480(field_c08[3]->M_4B27A0());
             }
             break;
         case 5:
@@ -1999,7 +1999,7 @@ void C_scr_sed::M_507F10(int tab)
             if (show == 1)
             {
                 g_6645c4->slot_004(0, 0);
-                SEDPL->M_4AD800();
+                SEDPL->SelectClear_4AD800();
                 trig_source_80c = 0;
                 trig_source_id_810 = -1;
                 trig_target_814 = 0;
@@ -2029,9 +2029,9 @@ void C_scr_sed::M_507F10(int tab)
                 field_8f4 = 1;
                 field_e1c->M_4B28B0(1);
                 M_519890();
-                SEDCTL(field_d4c)->M_4B67D0(1);
+                SEDCTL(field_d4c)->SetInt_4B67D0(1);
                 field_d4c->SetRedraw_20(2);
-                SEDCTL(field_d6c)->M_4B67D0(0);
+                SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 field_d6c->SetRedraw_20(2);
             }
             else
@@ -2326,7 +2326,7 @@ void C_scr_sed::M_5093F0(int mode, int show)
                     field_a08->SetDisabled_4AF980(0);
                     field_a10->SetDisabled_4AF980(0);
                     SEDGAME->field_42e = (short)(w > h ? w : h);
-                    SEDCTL(field_9f8)->M_4AF720(0, 0x29c3);
+                    SEDCTL(field_9f8)->SetTextId_4AF720_4AF720(0, 0x29c3);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c8);
                     g_6645c4->slot_004(0x16, 0);
                 }
@@ -2340,7 +2340,7 @@ void C_scr_sed::M_5093F0(int mode, int show)
                     SEDCTL(field_a10)->SetState_F4(0);
                     field_a14->SetActive_14(0);
                     field_a18->SetActive_14(0);
-                    SEDCTL(field_9f8)->M_4AF720(0, 0x29c2);
+                    SEDCTL(field_9f8)->SetTextId_4AF720_4AF720(0, 0x29c2);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c9);
                     g_6645c4->slot_004(0x11, 0);
                 }
@@ -2366,7 +2366,7 @@ void C_scr_sed::M_5093F0(int mode, int show)
             list_9f0->SetActive_14(on);
             if (on)
             {
-                M_509970(SEDCTL(list_9f0)->M_4BCE60());
+                M_509970(SEDCTL(list_9f0)->GetCurLine_4BCE60());
                 g_6645c4->slot_004(10, 0);
             }
             else
@@ -2398,7 +2398,7 @@ void C_scr_sed::M_5093F0(int mode, int show)
             M_509320(brush_size_8e4);
             if (on)
             {
-                SEDCTL(list_9f0)->M_4BCEB0(0);
+                SEDCTL(list_9f0)->SetCurLine_4BCEB0(0);
                 g_6645c4->slot_004(0x7c, SEDCTL(list_9f0)->M_4BD5A0());
             }
             else
@@ -2477,7 +2477,7 @@ void C_scr_sed::PlayersTab_5099A0(short player, char save, char load)
         old = 8;
     else
         old--;
-    SEDPL->M_4AD800();
+    SEDPL->SelectClear_4AD800();
     if (save)
     {
         v = sub_5FD067(SEDCTL(field_a54[0])->Get_4B32E0());
@@ -3002,13 +3002,13 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
     if (who != field_908)
     {
         if (pick_unit1_7ec)
-            SEDPL->M_4AD680(pick_unit1_7ec, 0);
+            SEDPL->SelectAdd_4AD680(pick_unit1_7ec, 0);
         if (pick_unit2_7f0)
-            SEDPL->M_4AD680(pick_unit2_7f0, 0);
+            SEDPL->SelectAdd_4AD680(pick_unit2_7f0, 0);
         if (trig_source_80c)
-            SEDPL->M_4AD680(trig_source_80c, 0);
+            SEDPL->SelectAdd_4AD680(trig_source_80c, 0);
         if (trig_target_814)
-            SEDPL->M_4AD680(trig_target_814, 0);
+            SEDPL->SelectAdd_4AD680(trig_target_814, 0);
     }
     if (code == 0)
     {
@@ -3021,15 +3021,15 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
     {
         if (code == 0x10)
         {
-            SEDPL->M_4AD800();
+            SEDPL->SelectClear_4AD800();
             if (pick_mode_8d4 == 1)
                 pick_unit1_7ec = (TSedObj*)id1;
             if (pick_mode_8d4 == 2)
                 pick_unit2_7f0 = (TSedObj*)id1;
             if (pick_unit1_7ec)
-                SEDPL->M_4AD680(pick_unit1_7ec, 0);
+                SEDPL->SelectAdd_4AD680(pick_unit1_7ec, 0);
             if (pick_unit2_7f0)
-                SEDPL->M_4AD680(pick_unit2_7f0, 0);
+                SEDPL->SelectAdd_4AD680(pick_unit2_7f0, 0);
             if (pick_mode_8d4 == 5)
             {
                 trig_source_80c = (TSedObj*)id1;
@@ -3043,9 +3043,9 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 trig_target_id_818 = ((TSedObj*)id1)->id_4;
             }
             if (trig_source_80c)
-                SEDPL->M_4AD680(trig_source_80c, 0);
+                SEDPL->SelectAdd_4AD680(trig_source_80c, 0);
             if (trig_target_814)
-                SEDPL->M_4AD680(trig_target_814, 0);
+                SEDPL->SelectAdd_4AD680(trig_target_814, 0);
             g_6645c4->slot_004(0, 0);
             return 1;
         }
@@ -3056,11 +3056,11 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 trig_target_id_818 = ((TSedObj*)id2)->id_4;
                 if (trig_target_814)
-                    SEDPL->M_4AD680(trig_target_814, 0);
+                    SEDPL->SelectAdd_4AD680(trig_target_814, 0);
             }
             pick_x_82c = -1;
             pick_y_830 = -1;
-            SEDCTL(field_908)->M_5D40F0(-1, -1, -1, -1);
+            SEDCTL(field_908)->SetRect_5D40F0(-1, -1, -1, -1);
             g_6645c4->slot_004(0, 0);
             return 1;
         }
@@ -3069,7 +3069,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             pick_x_82c = id1;
             pick_y_830 = id2;
             if (trig_target_814)
-                SEDPL->M_4AD860(trig_target_814);
+                SEDPL->SelectRemove_4AD860(trig_target_814);
             trig_target_814 = 0;
             trig_target_id_818 = -1;
             g_6645c4->slot_004(0, 0);
@@ -3118,7 +3118,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         }
         if (who == field_944)
         {
-            M_4A61E0();
+            BusyOn_4A61E0();
             return 1;
         }
     }
@@ -3186,11 +3186,11 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             SEDCTL(field_bf0)->Set_4B3160(buf);
             switch (field_bf4)
             {
-            case 0: SEDCTL(field_bc0)->M_4A21B0(0x7770, -1); break;
-            case 1: SEDCTL(field_bc0)->M_4A21B0(0x7771, -1); break;
-            case 2: SEDCTL(field_bc0)->M_4A21B0(0x7772, -1); break;
-            case 3: SEDCTL(field_bc0)->M_4A21B0(0x7773, -1); break;
-            case 4: SEDCTL(field_bc0)->M_4A21B0(0x7774, -1); break;
+            case 0: SEDCTL(field_bc0)->SetE8_4A21B0(0x7770, -1); break;
+            case 1: SEDCTL(field_bc0)->SetE8_4A21B0(0x7771, -1); break;
+            case 2: SEDCTL(field_bc0)->SetE8_4A21B0(0x7772, -1); break;
+            case 3: SEDCTL(field_bc0)->SetE8_4A21B0(0x7773, -1); break;
+            case 4: SEDCTL(field_bc0)->SetE8_4A21B0(0x7774, -1); break;
             }
         }
         break;
@@ -3247,10 +3247,10 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     else
                         SEDGAME->field_48 = -1;
                     for (i = 0; i < 9; i++)
-                        field_eb4->players_4c[i]->M_4AD530();
+                        field_eb4->players_4c[i]->ResetSelection_4AD530();
                     g_6645c4->M_5BAEC0(SEDCTL(field_978)->M_4B2A90());
                     g_664544 = 1;
-                    field_eb4->map_34->Gen_2c(cells, cells, SEDCTL(field_978)->M_4B2A50(), seed + 1);
+                    field_eb4->map_34->Gen_2c(cells, cells, SEDCTL(field_978)->GetSelectedText_4B2A50(), seed + 1);
                     g_664544 = 0;
                     SEDGAME->field_48 = saved;
                     sub_6087FE(SEDGAME->field_50, buf, 10);
@@ -3328,7 +3328,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                             field_a08->SetDisabled_4AF980(0);
                             field_a10->SetDisabled_4AF980(0);
                             SEDCTL(field_a10)->SetState_F4(0);
-                            SEDCTL(field_9f8)->M_4AF720(0, 0x29c3);
+                            SEDCTL(field_9f8)->SetTextId_4AF720_4AF720(0, 0x29c3);
                             SEDCTL(field_a0c)->SetTextId_F8(0x29c8);
                             SEDGAME->field_42e = (short)(w > h ? w : h);
                             g_6645c4->slot_004(0x16, 0);
@@ -3345,19 +3345,19 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     SEDCTL(field_a10)->SetState_F4(0);
                     field_a14->SetActive_14(0);
                     field_a18->SetActive_14(0);
-                    SEDCTL(field_9f8)->M_4AF720(0, 0x29c2);
+                    SEDCTL(field_9f8)->SetTextId_4AF720_4AF720(0, 0x29c2);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c9);
                     g_6645c4->slot_004(0x11, 0);
                 }
             }
             else if (who == field_9fc)
-                field_eb4->map_34->M_47F7A0(1);
+                field_eb4->map_34->Rotate_47F7A0(1);
             else if (who == field_a00)
-                field_eb4->map_34->M_47F7A0(0);
+                field_eb4->map_34->Rotate_47F7A0(0);
             else if (who == field_a04)
-                field_eb4->map_34->M_47F9F0(1);
+                field_eb4->map_34->Flip_47F9F0(1);
             else if (who == field_a08)
-                field_eb4->map_34->M_47F9F0(0);
+                field_eb4->map_34->Flip_47F9F0(0);
             else if (who == field_a10)
             {
                 if (!SEDCTL(field_a10)->Get_4AF9F0())
@@ -3372,7 +3372,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     SEDCTL(field_a10)->SetState_F4(0);
                     field_a14->SetActive_14(0);
                     field_a18->SetActive_14(0);
-                    SEDCTL(field_9f8)->M_4AF720(0, 0x29c2);
+                    SEDCTL(field_9f8)->SetTextId_4AF720_4AF720(0, 0x29c2);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c9);
                     g_6645c4->slot_004(0x11, 0);
                 }
@@ -3409,12 +3409,12 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         if (code == 0)
         {
             if (who == field_a98)
-                SEDCTL(ctl_parent_914)->M_4A1DD0(0);
+                SEDCTL(ctl_parent_914)->SetCurrChild_4A1DD0(0);
             else
                 for (i = 0; i < 4; i++)
                     if (who == field_a54[i])
                     {
-                        SEDCTL(ctl_parent_914)->M_4A1DD0(0);
+                        SEDCTL(ctl_parent_914)->SetCurrChild_4A1DD0(0);
                         break;
                     }
             if (mark_unsaved_901)
@@ -3502,10 +3502,10 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             if (who == field_ad0)
             {
                 int st;
-                M_50A060(SEDCTL(field_ad0)->M_4BCE60());
+                M_50A060(SEDCTL(field_ad0)->GetCurLine_4BCE60());
                 st = g_6645c4->field_1DC;
                 if (st != 8 && st != 0x15)
-                    SEDCTL(field_aa8[0])->M_4AF870();
+                    SEDCTL(field_aa8[0])->SelectRadio_4AF870();
                 if (g_6645c4->field_424 != -1 && g_6645c4->CurrentPlayer_41F840())
                 {
                     short id = g_6645c4->field_424;
@@ -3535,7 +3535,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     Hide_515210();
                     unit_panel_b40->SetActive_14(0);
                     field_908->SetRedraw_20(2);
-                    SEDPL->M_4AD800();
+                    SEDPL->SelectClear_4AD800();
                     g_6645c4->slot_004(0xe, 0);
                 }
                 else if (who == field_aa8[2])
@@ -3568,7 +3568,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     if (SEDCTL(field_ae0)->M_4BCE40() > 0)
                     {
                         void* obj = SEDPL->objs_78->Find_49AA90(
-                            SEDCTL(field_ae0)->M_4BD5B0(SEDCTL(field_ae0)->M_4BCE60()));
+                            SEDCTL(field_ae0)->M_4BD5B0(SEDCTL(field_ae0)->GetCurLine_4BCE60()));
                         if (obj && field_b24)
                         {
                             ((TSedB24V*)field_b24)->Add_ec(obj);
@@ -3623,7 +3623,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     M_5091B0(i + 1, 1);
                     if (i != 4)
                     {
-                        field_eb4->scn_6c->M_5C1590(1);
+                        field_eb4->scn_6c->SetFlag_5C1590(1);
                         SEDCTL(field_b48)->SetState_F4(1);
                     }
                     return 1;
@@ -3708,16 +3708,16 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 SEDCTL(field_c50)->Clear_4BD5E0();
             else if (who == field_c68)
             {
-                v = SEDCTL(field_c58)->M_4BD5B0(SEDCTL(field_c58)->M_4BCE60());
+                v = SEDCTL(field_c58)->M_4BD5B0(SEDCTL(field_c58)->GetCurLine_4BCE60());
                 for (i = 0; i < SEDCTL(field_c50)->M_4BCE40(); i++)
                     if (v == SEDCTL(field_c50)->M_4BD5B0(i))
                         goto done;
                 SEDCTL(field_c50)->Add_4BCF90(
-                    SEDCTL(field_c58)->Text_11C(SEDCTL(field_c58)->M_4BCE60()),
-                    SEDCTL(field_c58)->M_4BD5B0(SEDCTL(field_c58)->M_4BCE60()), 0);
+                    SEDCTL(field_c58)->Text_11C(SEDCTL(field_c58)->GetCurLine_4BCE60()),
+                    SEDCTL(field_c58)->M_4BD5B0(SEDCTL(field_c58)->GetCurLine_4BCE60()), 0);
             }
             else if (who == field_c6c)
-                SEDCTL(field_c50)->M_4BD310(SEDCTL(field_c50)->M_4BCE60());
+                SEDCTL(field_c50)->RemoveLine_4BD310(SEDCTL(field_c50)->GetCurLine_4BCE60());
         }
         else if (code == 2)
         {
@@ -3757,7 +3757,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 ShowTrigger_516600(t);
                 trig_sel_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
                 cond_sel_8a8 = -1;
-                SEDCTL(field_d6c)->M_4B67D0(0);
+                SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3772,7 +3772,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 trig_sel_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
                 M_5181C0(t, 0, -1);
                 cond_sel_8a8 = -1;
-                SEDCTL(field_d6c)->M_4B67D0(0);
+                SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3791,7 +3791,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     M_5181C0(t, 0, -1);
                 }
                 cond_sel_8a8 = -1;
-                SEDCTL(field_d6c)->M_4B67D0(0);
+                SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3799,7 +3799,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 M_519720();
                 cond_sel_8a8 = -1;
-                SEDCTL(field_d6c)->M_4B67D0(0);
+                SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3807,7 +3807,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 M_5197D0();
                 cond_sel_8a8 = -1;
-                SEDCTL(field_d6c)->M_4B67D0(0);
+                SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3815,7 +3815,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 M_5194A0();
                 cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
-                SEDCTL(field_d6c)->M_4B67D0(1);
+                SEDCTL(field_d6c)->SetInt_4B67D0(1);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3823,7 +3823,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 M_5195E0();
                 cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
-                SEDCTL(field_d6c)->M_4B67D0(1);
+                SEDCTL(field_d6c)->SetInt_4B67D0(1);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3839,7 +3839,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     M_5181C0(t, 2, o->Cond_5BF570(0)->Get_47D9F0());
                     cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                 }
-                SEDCTL(field_d6c)->M_4B67D0(1);
+                SEDCTL(field_d6c)->SetInt_4B67D0(1);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3855,7 +3855,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     M_5181C0(t, 1, o->Eff_5BF830(0)->Get_47D9F0());
                     cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                 }
-                SEDCTL(field_d6c)->M_4B67D0(1);
+                SEDCTL(field_d6c)->SetInt_4B67D0(1);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -3865,12 +3865,12 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 if (SEDCTL(field_d6c)->M_4BCE40())
                 {
                     cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
-                    SEDCTL(field_d6c)->M_4B67D0(1);
+                    SEDCTL(field_d6c)->SetInt_4B67D0(1);
                 }
                 else
                 {
                     cond_sel_8a8 = -1;
-                    SEDCTL(field_d6c)->M_4B67D0(0);
+                    SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 }
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
@@ -3898,7 +3898,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     return 1;
                 cx = pick_area_824 - (pick_area_824 - pick_area_81c) / 2;
                 cy = pick_area_828 - (pick_area_828 - pick_area_820) / 2;
-                SEDCTL(field_908)->M_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
+                SEDCTL(field_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
                 SEDPL->SetPos_4ACA30((float)cx, (float)cy, 0);
                 SEDPL->Set_4ACA10(cx, cy);
                 return 1;
@@ -3913,7 +3913,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 pick_mode_8d4 = 0;
                 if (pick_x_82c >= 0 && pick_y_830 >= 0)
                 {
-                    SEDCTL(field_908)->M_5D40F0(pick_x_82c, pick_y_830, pick_x_82c, pick_y_830);
+                    SEDCTL(field_908)->SetRect_5D40F0(pick_x_82c, pick_y_830, pick_x_82c, pick_y_830);
                     SEDPL->SetPos_4ACA30((float)pick_x_82c, (float)pick_y_830, 0);
                     SEDPL->Set_4ACA10(pick_x_82c, pick_y_830);
                     return 1;
@@ -3932,9 +3932,9 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 pick_mode_8d4 = 5;
                 M_519380();
                 g_6645c4->slot_004(0x10, 0);
-                SEDPL->M_4AD800();
+                SEDPL->SelectClear_4AD800();
                 if (trig_source_80c)
-                    SEDPL->M_4AD680(trig_source_80c, 0);
+                    SEDPL->SelectAdd_4AD680(trig_source_80c, 0);
                 return 1;
             }
             else if (who == field_e04)
@@ -3972,9 +3972,9 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 pick_mode_8d4 = 6;
                 g_6645c4->slot_004(0x10, 0);
-                SEDPL->M_4AD800();
+                SEDPL->SelectClear_4AD800();
                 if (trig_target_814)
-                    SEDPL->M_4AD680(trig_target_814, 0);
+                    SEDPL->SelectAdd_4AD680(trig_target_814, 0);
             }
             else if (who == field_e14)
             {
@@ -4013,10 +4013,10 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     M_5181C0(n, 0, -1);
                 trig_sel_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
                 ShowTrigger_516600(n);
-                SEDCTL(field_d4c)->M_4B67D0(1);
+                SEDCTL(field_d4c)->SetInt_4B67D0(1);
                 field_d4c->SetRedraw_20(2);
                 cond_sel_8a8 = -1;
-                SEDCTL(field_d6c)->M_4B67D0(0);
+                SEDCTL(field_d6c)->SetInt_4B67D0(0);
                 field_d6c->SetRedraw_20(2);
                 field_908->SetRedraw_20(2);
             }
@@ -4041,14 +4041,14 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                         c = SEDCTL(field_d6c)->M_4BD5B0(s);
                     }
                     M_5181C0(t, (s < o->Count_460650()) + 1, c);
-                    SEDCTL(field_d6c)->M_4BCEB0((short)s);
+                    SEDCTL(field_d6c)->SetCurLine_4BCEB0((short)s);
                     cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                     if (SEDCTL(field_d6c)->M_4BCE40())
-                        SEDCTL(field_d6c)->M_4B67D0(1);
+                        SEDCTL(field_d6c)->SetInt_4B67D0(1);
                     else
                         cond_sel_8a8 = -1;
                     if (SEDCTL(field_d4c)->M_4BCE40())
-                        SEDCTL(field_d4c)->M_4B67D0(1);
+                        SEDCTL(field_d4c)->SetInt_4B67D0(1);
                     field_d6c->SetRedraw_20(2);
                     field_d4c->SetRedraw_20(2);
                     field_908->SetRedraw_20(2);
@@ -4069,7 +4069,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                         e->Reset_5BDBD0();
                         e->SetType_5BE8D0(SEDCTL(field_ddc)->M_4B2AB0(SEDCTL(field_ddc)->M_4B29F0()));
                         g_6645c4->slot_004(0, 0);
-                        SEDPL->M_4AD800();
+                        SEDPL->SelectClear_4AD800();
                         trig_source_80c = 0;
                         trig_source_id_810 = -1;
                         trig_target_814 = 0;
@@ -4098,7 +4098,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                         e->Reset_5BE880();
                         e->SetType_5BE8D0(SEDCTL(field_de4)->M_4B2AB0(SEDCTL(field_de4)->M_4B29F0()));
                         g_6645c4->slot_004(0, 0);
-                        SEDPL->M_4AD800();
+                        SEDPL->SelectClear_4AD800();
                         trig_source_80c = 0;
                         trig_source_id_810 = -1;
                         trig_target_814 = 0;
@@ -4119,7 +4119,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 field_8f4 = SEDCTL(field_e1c)->M_4B2AB0(SEDCTL(field_e1c)->M_4B29F0());
                 M_519890();
-                SEDCTL(field_e24)->M_4B2810(0);
+                SEDCTL(field_e24)->SelectByValue_4B2810(0);
                 field_e24->SetRedraw_20(2);
             }
         }
@@ -4205,14 +4205,14 @@ void C_scr_sed::Draw_50D4C0()
 // 0x50D610 — reset the current player's view state (0x4AD800, 0x4ADF40).
 class T50D610Player {
 public:
-    void M_4AD800();
-    void M_4ADF40();
+    void SelectClear_4AD800();
+    void Reset_4ADF40();
 };
 MATCH_FUNC(0x50D610)
 void C_scr_sed::M_50D610()
 {
-    ((T50D610Player*)g_6645c4->CurrentPlayer_41F840())->M_4AD800();
-    ((T50D610Player*)g_6645c4->CurrentPlayer_41F840())->M_4ADF40();
+    ((T50D610Player*)g_6645c4->CurrentPlayer_41F840())->SelectClear_4AD800();
+    ((T50D610Player*)g_6645c4->CurrentPlayer_41F840())->Reset_4ADF40();
 }
 
 // 0x50D640 — open the 0x824-byte dialog (ctor 0x44D1B0 on this screen);
@@ -4243,7 +4243,7 @@ MATCH_FUNC(0x50D6D0)
 void C_scr_sed::New_50D6D0()
 {
     if (Modified_514400())
-        M_4A6040(0x2447, "NewSaveDialog", 0x1c2, 0x64);
+        YesNoCancelId_4A6040(0x2447, "NewSaveDialog", 0x1c2, 0x64);
     else
         g_6645c4->M_5BA080(0, 0);
 }
@@ -4291,9 +4291,9 @@ void C_scr_sed::SaveVictory_50D710()
     else
         field_eb4->scn_6c->SetFlag_5C1360(0);
     if (field_b48->GetState_4AF9F0())
-        field_eb4->scn_6c->M_5C1590(1);
+        field_eb4->scn_6c->SetFlag_5C1590(1);
     else
-        field_eb4->scn_6c->M_5C1590(0);
+        field_eb4->scn_6c->SetFlag_5C1590(0);
     int n = sub_5FD067(SEDCTL(field_b80)->Get_4B32E0());
     if (field_b4c->GetState_4AF9F0())
     {
@@ -4425,11 +4425,11 @@ void C_scr_sed::M_50DC00(int player)
         {
             int d = ((T50DB40Scn*)field_eb4->scn_6c)->GetDip_5C14E0(player, i);
             if (d == 0)
-                SEDCTL(field_ccc[i][0])->M_4AF870();
+                SEDCTL(field_ccc[i][0])->SelectRadio_4AF870();
             else if (d == 1)
-                SEDCTL(field_ccc[i][1])->M_4AF870();
+                SEDCTL(field_ccc[i][1])->SelectRadio_4AF870();
             else if (d == 3)
-                SEDCTL(field_ccc[i][2])->M_4AF870();
+                SEDCTL(field_ccc[i][2])->SelectRadio_4AF870();
             SEDCTL(field_d2c[i])->SetState_F4(0);
         }
         SEDCTL(field_d2c[player])->SetState_F4(((T50DB40Scn*)field_eb4->scn_6c)->GetAllied_5C1A20(player));
@@ -4895,8 +4895,8 @@ void C_scr_sed::Setup_50E2C0()
     ((S4A2100*)field_a10)->SetE8_4A21B0(0x77e2, -1);
     ((S48SetBulk*)field_a10)->SetHotRectActive_48A850(3);
     field_a10->SetMultiState_4AF490(2);
-    ((S4AF720*)field_a10)->M_4AF720(0, 0x29cc);
-    ((S4AF720*)field_a10)->M_4AF720(1, 0x29ca);
+    ((S4AF720*)field_a10)->SetTextId_4AF720_4AF720(0, 0x29cc);
+    ((S4AF720*)field_a10)->SetTextId_4AF720_4AF720(1, 0x29ca);
     field_a10->SetState_F4(0);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a18, 0x29cb))
         return;
@@ -4961,26 +4961,26 @@ void C_scr_sed::Setup_50E2C0()
     if (!MakeToggleButton_513A00(this, field_b14))
         return;
     ((S4A2100*)field_b14[0])->SetE8_4A21B0(0x7761, -1);
-    ((S4AF720*)field_b14[0])->M_4AF720(0, 0x277f);
-    field_b14[0]->M_5AED50(3);
+    ((S4AF720*)field_b14[0])->SetTextId_4AF720_4AF720(0, 0x277f);
+    field_b14[0]->SetInt_5AED50(3);
     field_b14[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(this, &field_b14[1]))
         return;
     ((S4A2100*)field_b14[1])->SetE8_4A21B0(0x7762, -1);
-    ((S4AF720*)field_b14[1])->M_4AF720(0, 0x2780);
-    field_b14[1]->M_5AED50(3);
+    ((S4AF720*)field_b14[1])->SetTextId_4AF720_4AF720(0, 0x2780);
+    field_b14[1]->SetInt_5AED50(3);
     field_b14[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(this, &field_b14[2]))
         return;
     ((S4A2100*)field_b14[2])->SetE8_4A21B0(0x7763, -1);
-    ((S4AF720*)field_b14[2])->M_4AF720(0, 0x2782);
-    field_b14[2]->M_5AED50(3);
+    ((S4AF720*)field_b14[2])->SetTextId_4AF720_4AF720(0, 0x2782);
+    field_b14[2]->SetInt_5AED50(3);
     field_b14[2]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(this, &field_b14[3]))
         return;
     ((S4A2100*)field_b14[3])->SetE8_4A21B0(0x7764, -1);
-    ((S4AF720*)field_b14[3])->M_4AF720(0, 0x2781);
-    field_b14[3]->M_5AED50(3);
+    ((S4AF720*)field_b14[3])->SetTextId_4AF720_4AF720(0, 0x2781);
+    field_b14[3]->SetInt_5AED50(3);
     field_b14[3]->SetFont_4AF7D0(color[0], color[1], color[2]);
     ((S4AF400*)field_b14[0])->SetRadioGroup_4AF400((int*)field_b14, 4);
     ((S4AF400*)field_b14[1])->SetRadioGroup_4AF400((int*)field_b14, 4);
@@ -5409,28 +5409,28 @@ void C_scr_sed::Setup_50E2C0()
     if (!MakeToggleButton_513A00(ctl_parent_914, field_db0))
         return;
     ((S4A2100*)field_db0[0])->SetE8_4A21B0(0x7806, -1);
-    ((S4AF720*)field_db0[0])->M_4AF720(0, 0x29ff);
-    field_db0[0]->M_5AED50(3);
+    ((S4AF720*)field_db0[0])->SetTextId_4AF720_4AF720(0, 0x29ff);
+    field_db0[0]->SetInt_5AED50(3);
     field_db0[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_db0[1]))
         return;
     ((S4A2100*)field_db0[1])->SetE8_4A21B0(0x7807, -1);
-    ((S4AF720*)field_db0[1])->M_4AF720(0, 0x2a00);
-    field_db0[1]->M_5AED50(3);
+    ((S4AF720*)field_db0[1])->SetTextId_4AF720_4AF720(0, 0x2a00);
+    field_db0[1]->SetInt_5AED50(3);
     field_db0[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_db8, 0x2a01))
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_dbc))
         return;
     ((S4A2100*)field_dbc[0])->SetE8_4A21B0(0x7808, -1);
-    ((S4AF720*)field_dbc[0])->M_4AF720(0, 0x2a02);
-    field_dbc[0]->M_5AED50(3);
+    ((S4AF720*)field_dbc[0])->SetTextId_4AF720_4AF720(0, 0x2a02);
+    field_dbc[0]->SetInt_5AED50(3);
     field_dbc[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_dbc[1]))
         return;
     ((S4A2100*)field_dbc[1])->SetE8_4A21B0(0x7809, -1);
-    ((S4AF720*)field_dbc[1])->M_4AF720(0, 0x2a03);
-    field_dbc[1]->M_5AED50(3);
+    ((S4AF720*)field_dbc[1])->SetTextId_4AF720_4AF720(0, 0x2a03);
+    field_dbc[1]->SetInt_5AED50(3);
     field_dbc[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_dc8, 0x2a12))
         return;
@@ -5442,14 +5442,14 @@ void C_scr_sed::Setup_50E2C0()
     if (!MakeToggleButton_513A00(ctl_parent_914, field_dd0))
         return;
     ((S4A2100*)field_dd0[0])->SetE8_4A21B0(0x780b, -1);
-    ((S4AF720*)field_dd0[0])->M_4AF720(0, 0x2a02);
-    field_dd0[0]->M_5AED50(3);
+    ((S4AF720*)field_dd0[0])->SetTextId_4AF720_4AF720(0, 0x2a02);
+    field_dd0[0]->SetInt_5AED50(3);
     field_dd0[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_dd0[1]))
         return;
     ((S4A2100*)field_dd0[1])->SetE8_4A21B0(0x780c, -1);
-    ((S4AF720*)field_dd0[1])->M_4AF720(0, 0x2a03);
-    field_dd0[1]->M_5AED50(3);
+    ((S4AF720*)field_dd0[1])->SetTextId_4AF720_4AF720(0, 0x2a03);
+    field_dd0[1]->SetInt_5AED50(3);
     field_dd0[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_dd8, 0x29e1))
         return;
@@ -6068,7 +6068,7 @@ class T513970Ez {
 public:
     int M_4A4010(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
                  int font, int id);
-    int M_4A4270(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
+    int CreateShapeButton_4A4270(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
                  int font, int id);
 };
 MATCH_FUNC(0x513970)
@@ -6080,7 +6080,7 @@ int C_scr_sed::MakeCheckButton_513970(C_vt621F6C* parent, void* out)
     (*o)->M_4A1E50(1, 0);
     (*o)->SetActive_14(0);
     if (draw_fill_320)
-        (*o)->M_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+        (*o)->SetBevel_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
@@ -6089,12 +6089,12 @@ MATCH_FUNC(0x513A00)
 int C_scr_sed::MakeToggleButton_513A00(C_vt621F6C* parent, void* out)
 {
     T506290Ctl** o = (T506290Ctl**)out;
-    if (!((T513970Ez*)this)->M_4A4270(parent, out, 0, 0, 0, 0, 1, 0))
+    if (!((T513970Ez*)this)->CreateShapeButton_4A4270(parent, out, 0, 0, 0, 0, 1, 0))
         return 0;
     (*o)->M_4A1E50(1, 0);
     (*o)->SetActive_14(0);
     if (draw_fill_320)
-        (*o)->M_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+        (*o)->SetBevel_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
@@ -6235,7 +6235,7 @@ void C_scr_sed::Open_513DB0()
 {
     if (Modified_514400())
     {
-        M_4A6040(0x2447, "OpenSaveDialog", 0x1c2, 0x64);
+        YesNoCancelId_4A6040(0x2447, "OpenSaveDialog", 0x1c2, 0x64);
         return;
     }
     new T513DB0Open;
@@ -6252,7 +6252,7 @@ void C_scr_sed::Quit_513E50()
         g_6645c4->Set_422330(edit_player_8fa);
     if (((C_cluster_4A6040*)this)->Get_514400())
     {
-        M_4A6040(0x2447, "QuitSaveDialog", 0x1c2, 100);
+        YesNoCancelId_4A6040(0x2447, "QuitSaveDialog", 0x1c2, 100);
         return;
     }
     if (!g_6645c4->OpenEditor_5B50D0(1))
@@ -7256,7 +7256,7 @@ int C_scr_sed::M_5162E0(int sel)
                 int name;
                 e->Get_5BFBB0(&name);
                 field_d4c->AddLine_4BCF90(name, id, 0);
-                if (((T516Entry*)e)->M_5BFC40() == 1)
+                if (((T516Entry*)e)->Check_5BFC40() == 1)
                     ((T516List*)field_d4c)->SetColors_4BD710(i, field_8b4, field_8b8, field_8bc, field_8c0);
                 else
                     ((T516List*)field_d4c)->SetColors_4BD710(i, field_8c4, field_8c8, field_8cc, field_8d0);
@@ -7633,7 +7633,7 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
             trig_source_id_810 = val;
             trig_source_80c = (TSedObj*)W516EA0()->GetObject_5EA420(val);
             if (trig_source_80c)
-                SEDPL->M_4AD680(trig_source_80c, 0);
+                SEDPL->SelectAdd_4AD680(trig_source_80c, 0);
             break;
         case 3:
             field_e10->SetActive_14(1);
@@ -7641,7 +7641,7 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
             trig_target_id_818 = val;
             trig_target_814 = (TSedObj*)W516EA0()->GetObject_5EA420(val);
             if (trig_target_814)
-                SEDPL->M_4AD680(trig_target_814, 0);
+                SEDPL->SelectAdd_4AD680(trig_target_814, 0);
             break;
         case 4: {
             field_e24->SelectByValue_4B2810(0);
@@ -7735,7 +7735,7 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
         }
     }
     if (a0 == 1 && a1 == 1 && a2 == 1 && a3 == 1)
-        SEDCTL(field_908)->M_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
+        SEDCTL(field_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
 #endif
 
@@ -7868,7 +7868,7 @@ void C_scr_sed::M_517440(TSedTrig* e)
                 }
                 trig_source_80c = (TSedObj*)SEDW517440->GetObject_5EA420(trig_source_id_810);
                 if (trig_source_80c)
-                    SEDPL->M_4AD680(trig_source_80c, 0);
+                    SEDPL->SelectAdd_4AD680(trig_source_80c, 0);
             } else {
                 field_e08->SetActive_14(1);
                 field_e0c->SetActive_14(1);
@@ -7885,14 +7885,14 @@ void C_scr_sed::M_517440(TSedTrig* e)
                             id = trig_source_id_810;
                             obj = trig_source_80c;
                             if (trig_source_80c)
-                                SEDPL->M_4AD680(trig_source_80c, 0);
+                                SEDPL->SelectAdd_4AD680(trig_source_80c, 0);
                         } else {
                             id = *units;
                             obj = (TSedObj*)SEDW517440->GetObject_5EA420(id);
                         }
                         pick_ids_838[pick_count_834] = id;
                         if (obj)
-                            SEDPL->M_4AD680(obj, 0);
+                            SEDPL->SelectAdd_4AD680(obj, 0);
                     }
                 }
             }
@@ -7903,7 +7903,7 @@ void C_scr_sed::M_517440(TSedTrig* e)
             trig_target_id_818 = val;
             trig_target_814 = (TSedObj*)SEDW517440->GetObject_5EA420(val);
             if (trig_target_814)
-                SEDPL->M_4AD680(trig_target_814, 0);
+                SEDPL->SelectAdd_4AD680(trig_target_814, 0);
             break;
         case 6:
             field_e24->SelectByValue_4B2810(0);
@@ -7951,9 +7951,9 @@ void C_scr_sed::M_517440(TSedTrig* e)
             break;
         case 10:
             if (type == 3)
-                SEDCTL(field_e78)->M_4B36D0(0x40);
+                SEDCTL(field_e78)->SetCapacity_4B36D0(0x40);
             else
-                SEDCTL(field_e78)->M_4B36D0(0x100);
+                SEDCTL(field_e78)->SetCapacity_4B36D0(0x100);
             SEDCTL(field_e78)->Set_4B3160(g_662be0);
             SEDCTL(field_e80)->Set_4B3160(g_662be0);
             field_e74->SetActive_14(1);
@@ -8072,9 +8072,9 @@ void C_scr_sed::M_517440(TSedTrig* e)
         }
     }
     if (pt1 == 1 && pt2 == 1)
-        SEDCTL(field_908)->M_5D40F0(pick_x_82c, pick_y_830, pick_x_82c, pick_y_830);
+        SEDCTL(field_908)->SetRect_5D40F0(pick_x_82c, pick_y_830, pick_x_82c, pick_y_830);
     if (a0 == 1 && a1 == 1 && a2 == 1 && a3 == 1)
-        SEDCTL(field_908)->M_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
+        SEDCTL(field_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
 #undef SEDW517440
 #endif
@@ -8084,11 +8084,11 @@ void C_scr_sed::M_517440(TSedTrig* e)
 class T518110Trig {
 public:
     void SetName_5BFAF0(char* name);
-    void M_5BFB10(int v);
-    void M_5BFB20(int v);
-    void M_5BFB30(char* text, int v);
-    void M_5BFB50(int v);
-    void M_5BFBA0(int v);
+    void SetByte_5BFB10(int v);
+    void SetInt_5BFB20(int v);
+    void SetText_5BFB30(char* text, int v);
+    void SetState_5BFB50(int v);
+    void SetByte_5BFBA0(int v);
 };
 class T518110Trigs {
 public:
@@ -8126,13 +8126,13 @@ public:
     short bot_100;
     short top_102;
     void Clear_4BD5E0();
-    int M_4BCFE0(int text, int v);
-    void M_4BCEB0(short v);
+    int AppendLineId_4BCFE0(int text, int v);
+    void SetCurLine_4BCEB0(short v);
     void Add_4BCF90(char* t, int v, int a);
     void SetColors_4BD710(int row, int a, int b, int c, int d);
-    int M_4BCE50();
+    int GetVisibleLines_4BCE50();
     int M_4BCE40();
-    int M_4BD400(int value);
+    int FindValue_4BD400(int value);
     int M_4BD5B0(int index);
     void M_4BCEA0(unsigned short v);
     void M_4BCE90(unsigned short v);
@@ -8140,8 +8140,8 @@ public:
 };
 class T5181C0Item {
 public:
-    char M_5BDC20(void* w, int a, int b, int c);
-    char M_5BEC70(void* w, int a, int b, int c, int d, int e);
+    char Valid_5BDC20(void* w, int a, int b, int c);
+    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
     int Get_48F970();
 };
 class T5181C0Trig {
@@ -8169,16 +8169,16 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
     L5181C0->Clear_4BD5E0();
     if (!W518110()->trig_298)
     {
-        L5181C0->M_4BCFE0(0x2775, -1);
-        L5181C0->M_4BCEB0(0);
+        L5181C0->AppendLineId_4BCFE0(0x2775, -1);
+        L5181C0->SetCurLine_4BCEB0(0);
         M_516920();
         return 0;
     }
     T5181C0Trig* tr = ((T5181C0Trigs*)W518110()->trig_298)->Get_5C06B0(t);
     if (!tr)
     {
-        L5181C0->M_4BCFE0(0x2775, -1);
-        L5181C0->M_4BCEB0(0);
+        L5181C0->AppendLineId_4BCFE0(0x2775, -1);
+        L5181C0->SetCurLine_4BCEB0(0);
         M_516920();
         return 0;
     }
@@ -8186,8 +8186,8 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
     int ne = tr->Count_5BF820();
     if (nc + ne <= 0)
     {
-        L5181C0->M_4BCFE0(0x2775, -1);
-        L5181C0->M_4BCEB0(0);
+        L5181C0->AppendLineId_4BCFE0(0x2775, -1);
+        L5181C0->SetCurLine_4BCEB0(0);
         M_516920();
         return 1;
     }
@@ -8205,7 +8205,7 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
                 sub_6087FE(id, num, 10);
                 ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
                 L5181C0->Add_4BCF90(name, id, 0);
-                if (c->M_5BDC20(W518110(), 0, 0, 0) == 1)
+                if (c->Valid_5BDC20(W518110(), 0, 0, 0) == 1)
                     L5181C0->SetColors_4BD710(added, field_8b4, field_8b8, field_8bc, field_8c0);
                 else
                     L5181C0->SetColors_4BD710(added, field_8c4, field_8c8, field_8cc, field_8d0);
@@ -8226,7 +8226,7 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
                 sub_6087FE(id, num, 10);
                 ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
                 L5181C0->Add_4BCF90(name, id, 0);
-                if (e->M_5BEC70(W518110(), 0, 0, 0, 0, 0) == 1)
+                if (e->Valid_5BEC70(W518110(), 0, 0, 0, 0, 0) == 1)
                     L5181C0->SetColors_4BD710(added, field_8b4, field_8b8, field_8bc, field_8c0);
                 else
                     L5181C0->SetColors_4BD710(added, field_8c4, field_8c8, field_8cc, field_8d0);
@@ -8234,7 +8234,7 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
             }
         }
     }
-    int first = L5181C0->M_4BCE50();
+    int first = L5181C0->GetVisibleLines_4BCE50();
     int cnt = L5181C0->M_4BCE40();
     if (v < 0)
         goto hide;
@@ -8242,7 +8242,7 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
         int sel;
         if (kind == 2 && nc > 0)
         {
-            sel = L5181C0->M_4BD400(v);
+            sel = L5181C0->FindValue_4BD400(v);
             if (sel >= nc)
                 sel = 0;
         }
@@ -8265,7 +8265,7 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
                 L5181C0->M_4BCEA0(0);
                 int fm1 = first - 1;
                 L5181C0->M_4BCE90(fm1);
-                L5181C0->M_4BCEB0(sel);
+                L5181C0->SetCurLine_4BCEB0(sel);
                 if (sel > fm1)
                 {
                     L5181C0->M_4BCEA0(sel - first + 1);
@@ -8275,14 +8275,14 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
             }
             else
             {
-                L5181C0->M_4BCEB0(sel);
+                L5181C0->SetCurLine_4BCEB0(sel);
                 L5181C0->M_4BCEA0(bot);
                 L5181C0->M_4BCE90(top);
                 L5181C0->SetRedraw_20(2);
             }
         }
         else
-            L5181C0->M_4BCEB0(sel);
+            L5181C0->SetCurLine_4BCEB0(sel);
         int idx = L5181C0->M_4BD3E0();
         int id = L5181C0->M_4BD5B0(idx);
         if (idx < 0)
@@ -8317,21 +8317,21 @@ int C_scr_sed::M_518850(int t)
     T518110Trig* tr = ((T518110Trigs*)W518110()->trig_298)->Get_5C06B0(t);
     if (!tr)
         return 0;
-    tr->M_5BFB30(SEDCTL(field_d98)->Get_4B32E0(), sub_5FD067(SEDCTL(field_da0)->Get_4B32E0()));
+    tr->SetText_5BFB30(SEDCTL(field_d98)->Get_4B32E0(), sub_5FD067(SEDCTL(field_da0)->Get_4B32E0()));
     tr->SetName_5BFAF0(SEDCTL(field_da8)->Get_4B32E0());
-    tr->M_5BFB20(sub_5FD067(SEDCTL(field_dc4)->Get_4B32E0()));
+    tr->SetInt_5BFB20(sub_5FD067(SEDCTL(field_dc4)->Get_4B32E0()));
     if (!SEDCTL(field_db0[0])->Get_4AF9F0())
-        tr->M_5BFB50(0);
+        tr->SetState_5BFB50(0);
     else
-        tr->M_5BFB50(1);
+        tr->SetState_5BFB50(1);
     if (!SEDCTL(field_dbc[0])->Get_4AF9F0())
-        tr->M_5BFBA0(0);
+        tr->SetByte_5BFBA0(0);
     else
-        tr->M_5BFBA0(1);
+        tr->SetByte_5BFBA0(1);
     if (!SEDCTL(field_dd0[0])->Get_4AF9F0())
-        tr->M_5BFB10(0);
+        tr->SetByte_5BFB10(0);
     else
-        tr->M_5BFB10(1);
+        tr->SetByte_5BFB10(1);
     return 1;
 }
 #endif
@@ -8578,7 +8578,7 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
                 n = -1;
             name[0] = 0;
             if (SEDCTL(field_e64)->M_4B29F0() >= 1)
-                strcpy(name, SEDCTL(field_e64)->M_4B2A50());
+                strcpy(name, SEDCTL(field_e64)->GetSelectedText_4B2A50());
             e->SetName_5BE9F0(name, n);
             break;
         case 12:
@@ -8943,7 +8943,7 @@ extern "C" char* __cdecl sub_5FEE50(const char* s, int c);                     /
 class T519B40Eff {
 public:
     int Get_48F970();
-    char M_5BEC70(void* w, int a, int b, int c, int d, int e);
+    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
     char Used_5BEB10(int i, int* f);
     char Text_5BEBB0(char** text, int* num);
     char Sound_5BEBE0(char** name, int* id);
@@ -9032,7 +9032,7 @@ int C_scr_sed::DumpTriggers_519B40()
                 ((Sprintf0_519B40)sub_5FCE14)(buf2, "is chat type");
             else
                 ((Sprintf0_519B40)sub_5FCE14)(buf2, "is instructional type");
-            if (e->M_5BEC70(W519B40(), 0, 0, 0, 0, 0) == 1)
+            if (e->Valid_5BEC70(W519B40(), 0, 0, 0, 0, 0) == 1)
                 ((SprintfIS_519B40)sub_5FCE14)(text, "\n  effect #%d %s and is valid \n", j, buf2);
             else
                 ((SprintfIS_519B40)sub_5FCE14)(text, "\n  effect #%d %s is not valid \n", j, buf2);

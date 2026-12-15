@@ -127,7 +127,7 @@ char C_vt61C62C::Update_402AF0()
             M_402A40(3);
             return 0;
         }
-        list_34->M_405F00(m);
+        list_34->Prepend_405F00(m);
         M_402A40(4);
         break;
     }

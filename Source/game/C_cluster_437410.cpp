@@ -36,7 +36,7 @@ int C_cluster_437410::M_437420(unsigned int a1, unsigned int a2)
         {
             n++;
             if (((T437420Entry*)((char*)field_114 + i * 0x24))->field_14 > 0)
-                M_437740(i);
+                MarkRecord_437740(i);
         }
     }
     return n;

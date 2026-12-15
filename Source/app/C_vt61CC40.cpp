@@ -500,9 +500,9 @@ public:
     float range_170;              // +0x170
     unsigned char b174;           // +0x174
     bool M_52AD50();
-    int M_487DE0();
-    CC40HitList* M_487E90(float x, float y, float z);
-    int M_488030(CC40Obj* src);
+    int Move_487DE0();
+    CC40HitList* LineHits_487E90(float x, float y, float z);
+    int MakePrivateMaster_488030(CC40Obj* src);
     void M_48D440(float x, float y, float z);
 };
 struct CC40Node {
@@ -530,7 +530,7 @@ char C_vt61CC40::Update_406B70()
     if (target_10 && target_10->M_52AD50())
         SetTarget_54(0);
     if (attacker_14 && attacker_14->M_52AD50()) {
-        unit_08->M_488030(attacker_14);
+        unit_08->MakePrivateMaster_488030(attacker_14);
         SetTarget2_58(0);
     }
     switch (state_0c) {
@@ -569,7 +569,7 @@ char C_vt61CC40::Update_406B70()
             unit_08->b174 = 1;
         else
             unit_08->b174 = 0;
-        char hit = unit_08->M_487DE0();
+        char hit = unit_08->Move_487DE0();
         unsigned char arc2 = unit_08->master_08->b16c;
         if (arc2 > 2) {
             if (arc2 == 3) {
@@ -580,7 +580,7 @@ char C_vt61CC40::Update_406B70()
             SetState_5C(1);
             }
         } else {
-            CC40HitList* list = unit_08->M_487E90(ox, oy, oz);
+            CC40HitList* list = unit_08->LineHits_487E90(ox, oy, oz);
             if (list) {
                 for (CC40Node* n = list->head; n && state_0c != 1; n = n->next) {
                     if (hits_5c && hits_5c->head) {

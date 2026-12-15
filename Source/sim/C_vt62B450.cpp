@@ -104,12 +104,12 @@ void C_vt62B450::Read_59BA00(int a1, unsigned char type, int a3, int a4, short i
 extern char g_vt_62B4E8;
 class Tc49A160 {
 public:
-    void Other_49A160(int a1, int a2);
+    void Ctor_49A160(int a1, int a2);
 };
 MATCH_FUNC(0x59BB70)
 C_vt62B450* C_vt62B450::Init_59BB70(int a1, int a2)
 {
-    ((Tc49A160*)this)->Other_49A160(a1, a2);
+    ((Tc49A160*)this)->Ctor_49A160(a1, a2);
     *(void**)this = &g_vt_62B4E8;
     return this;
 }
@@ -132,7 +132,7 @@ void C_vt62B4E8::Make_59BB90(unsigned char type, int a2, int a3)
         new TMk52CD90(a2, a3, 1);
         break;
     default:
-        Base_49A3A0(type, a2, a3);
+        LoadItem_49A3A0(type, a2, a3);
         break;
     }
 }

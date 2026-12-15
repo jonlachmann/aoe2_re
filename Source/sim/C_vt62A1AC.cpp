@@ -458,7 +458,7 @@ int C_vt62A1AC::Update_5869D0()
 {
     if (task_28 == 0x2db || unit_04->info_c->Active_48F970())
         return 9;
-    return Base_418930();
+    return Order_418930();
 }
 #endif
 

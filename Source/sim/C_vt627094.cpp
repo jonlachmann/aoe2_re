@@ -1,5 +1,5 @@
 #include "C_vt627094.hpp"
-#include "ui/C_vt622368.hpp"    // authoritative owner-player header (M_4AD860)
+#include "ui/C_vt622368.hpp"    // authoritative owner-player header (SelectRemove_4AD860)
 #include "sim/C_cluster_525610.hpp"   // +0x10 sprite record (0x526920.., 0x52AD70..)
 #include <math.h>
 
@@ -15,10 +15,10 @@ struct T627094World { char pad_00[0x34]; T627094Grid* field_34; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class T49B660 {
 public:
-    void M_49B660(C_vt627094* o);
-    void M_49BBB0(C_vt627094* o);
-    void M_49C1D0(C_vt627094* o);
-    void M_49EAE0(struct T627094Shape* s, int y, int color, int a4);
+    void Add_49B660(C_vt627094* o);
+    void Remove_49BBB0(C_vt627094* o);
+    void UnlinkAll_49C1D0(C_vt627094* o);
+    void DrawShape_49EAE0(struct T627094Shape* s, int y, int color, int a4);
 };
 extern T49B660* g_66db74;
 
@@ -126,7 +126,7 @@ C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, T627094Owner* o, int l
 
 // 0x526CA0 — vtable +0x08: remove from the world. Objects that cannot be
 // recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
-class T627094Cells { public: void M_5D0760(C_vt627094* o); };
+class T627094Cells { public: void Notify_5D0760(C_vt627094* o); };
 #include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
 class T627094Del { public: virtual ~T627094Del(); };
 extern float g_61c584;
@@ -138,7 +138,7 @@ extern float g_61c588;              // 0.5f
 // from owner/map/grid/obstruction lists, the attached objects and the group
 // (+0x78, world 0x5EB0F0 -> 0x46BE70), free +0x6c and the +0x5c buffer.
 // The destructor symbol carries the address in its class name.
-class T627094Group { public: char pad_00[0xf4]; int field_f4; void M_46BE70(int id); };
+class T627094Group { public: char pad_00[0xf4]; int field_f4; void Remove_46BE70(int id); };
 class T627094GroupWorld { public: T627094Group* M_5EB0F0(int id); };
 class C_vt627094_526980 {
 public:
@@ -154,7 +154,7 @@ C_vt627094_526980::~C_vt627094_526980()
         if (t->object_state_48 < 3)
             t->TakeMode2Attrs_527680();
         if (t->object_state_48 < 7)
-            t->owner_0c->field_84->M_5D0760(t);
+            t->owner_0c->field_84->Notify_5D0760(t);
     }
     if (t->sprite_list_18) {
         delete (T627094Del*)t->sprite_list_18;
@@ -171,9 +171,9 @@ C_vt627094_526980::~C_vt627094_526980()
         t->tile_1c = 0;
     }
     if (t->master_08 && t->master_08->collision_z_3c > g_61c584 && !t->field_7c)
-        g_66db74->M_49BBB0(t);
+        g_66db74->Remove_49BBB0(t);
     if (t->field_54)
-        g_66db74->M_49C1D0(t);
+        g_66db74->UnlinkAll_49C1D0(t);
     if (t->inside_obj_20) {
         t->inside_obj_20->objects_24->Remove_49AE60((int)t);
         t->inside_obj_20 = 0;
@@ -188,7 +188,7 @@ C_vt627094_526980::~C_vt627094_526980()
         T627094GroupWorld* w = (T627094GroupWorld*)g_6645c4->world_41C;
         T627094Group* g = w->M_5EB0F0(t->group_id_78);
         if (g)
-            g->M_46BE70(t->id_04);
+            g->Remove_46BE70(t->id_04);
     }
     if (t->ai_6c) {
         delete t->ai_6c;
@@ -264,9 +264,9 @@ void C_vt627094::Destroy_526CA0()
         if (object_state_48 < 3)
             TakeMode2Attrs_527680();
         if (object_state_48 < 7)
-            owner_0c->field_84->M_5D0760(this);
+            owner_0c->field_84->Notify_5D0760(this);
         if (sprite_list_18)
-            sprite_list_18->M_41A690();
+            sprite_list_18->Clear_41A690();
         if (owner_0c) {
             if (selected_36 & 1)
                 ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
@@ -293,9 +293,9 @@ void C_vt627094::Destroy_526CA0()
         }
         Set_52C120();
         if (master_08 && master_08->collision_z_3c > g_61c584)
-            g_66db74->M_49BBB0(this);
+            g_66db74->Remove_49BBB0(this);
         if (field_54)
-            g_66db74->M_49C1D0(this);
+            g_66db74->UnlinkAll_49C1D0(this);
         master_08 = 0;
     } else {
         if (this)
@@ -688,7 +688,7 @@ void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
 // WIP: full size, structurally complete. Remaining diff (ours vs original):
 // (1) scratch round-robin one pick behind from the x/y adds at +0x110 (ours
 // x eax / y ecx / -h edx, original ecx / edx / eax) through the first
-// M_482270 calls; writing the toggles with an `unsigned char off` local fixes
+// ToScreen_482270 calls; writing the toggles with an `unsigned char off` local fixes
 // that rotation but then widens `off` through a stack slot (ralog -l: the
 // toggles' temp picks are where the count differs); (2) hp bar block: ours
 // keeps sx0+23 in a register and computes sy1/sy0 with `dec edx`, the
@@ -762,10 +762,10 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     }
     x += screen_x_offset_28;
     y += screen_y_offset_2a;
-    map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
-    map->M_482270(&sx1, &sy1, w, h, 0.0f, x, y);
-    map->M_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
-    map->M_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
+    map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+    map->ToScreen_482270(&sx1, &sy1, w, h, 0.0f, x, y);
+    map->ToScreen_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
+    map->ToScreen_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
     if (outline_shape_50 && outline_shape_50->field_04 >= 5)
     {
         if (color == g_65e3c4 && !selected_36)
@@ -773,15 +773,15 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
         float r = outline_shape_50->field_28;
         if (master_08->outline_x_b8 > 0.0f)
             outline_shape_50->field_28 = master_08->outline_x_b8;
-        g_66db74->M_49EAE0(outline_shape_50, y, color, g_7407a8);
+        g_66db74->DrawShape_49EAE0(outline_shape_50, y, color, g_7407a8);
         outline_shape_50->field_28 = r;
     }
     else
     {
-        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, w, h, 0.0f, x, y);
-        map->M_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
-        map->M_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
         g_7407b0->Add_5DC8F0(1, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0xb, color, g_7407a8);
     }
     if ((selected_36 & 1) && !(selected_36 & 8) && sel_group_37 > 0 && sel_group_37 < 10
@@ -789,7 +789,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     {
         T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->Shape_41F6C0(0);
         if (sh)
-            g_7407b0->M_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
+            g_7407b0->Add_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
                                0, 0, 0, 0x1e, g_7407a8, 0, 0);
     }
     short tx = sx1;
@@ -799,7 +799,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
         int hp = (int)hp_30;
         if (hp > 0)
         {
-            map->M_482270(&bx, &by, w, -h, z, x, y);
+            map->ToScreen_482270(&bx, &by, w, -h, z, x, y);
             if (hp < 1)
                 hp = 0;
             int max = master_08->hp_2a;
@@ -870,7 +870,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
         {
             sx1 += 7;
             if (digits[i])
-                g_7407b0->M_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + digits[i] * 32, y, sx1, sy1,
+                g_7407b0->Add_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + digits[i] * 32, y, sx1, sy1,
                                    0, 0, 0, 0x1e, g_7407a8, 0, 0);
             else
                 g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
@@ -902,7 +902,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
         {
             sx1 += 7;
             if (digits[i])
-                g_7407b0->M_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + digits[i] * 32, y, sx1, sy1,
+                g_7407b0->Add_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + digits[i] * 32, y, sx1, sy1,
                                    0, 0, 0, 0x1e, g_7407a8, 0, 0);
             else
                 g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
@@ -936,12 +936,12 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
         SelectObject(area->dc_38, GetStockObject(6));
         x += screen_x_offset_28;
         y += screen_y_offset_2a;
-        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, -w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, -h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
         SelectClipRgn(area->dc_38, 0);
@@ -981,12 +981,12 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
         SelectClipRgn(area->dc_38, (void*)view->clip_rgn_8c);
         SelectObject(area->dc_38, GetStockObject(6));
         float nw = -w;
-        map->M_482270(&sx0, &sy0, nw, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, nw, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
         SelectClipRgn(area->dc_38, 0);
@@ -995,7 +995,7 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
     area->Lock_45FD90("stat_obj::draw_frame_3d_square_front", 1);
     int hp = (int)hp_30;
     if (hp > 0) {
-        map->M_482270(&sx0, &sy0, w, -h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, z, x, y);
         if (hp < 1)
             hp = 0;
         int max = master_08->hp_2a;
@@ -1033,28 +1033,28 @@ void C_vt627094::DrawFrame3DBack_5287F0(TField20Obj* area, short x, short y)
         SelectObject(area->dc_38, GetStockObject(6));
         x += screen_x_offset_28;
         y += screen_y_offset_2a;
-        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, w, -h, zk, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, -h, zk, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, -h, zk2, x, y);
-        map->M_482270(&sx1, &sy1, w, -h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, zk2, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, -h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, wk, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, wk, -h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, -wk, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -wk, -h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, w, -hk, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, -hk, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, w, hk, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, hk, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
         SelectClipRgn(area->dc_38, 0);
@@ -1088,76 +1088,76 @@ void C_vt627094::DrawFrame3D_528BB0(TField20Obj* area, short x, short y)
         SelectObject(area->dc_38, GetStockObject(6));
         x += screen_x_offset_28;
         y += screen_y_offset_2a - 16;
-        map->M_482270(&sx0, &sy0, w, -h, z, x, y);
-        map->M_482270(&sx1, &sy1, wk, -h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, wk, -h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, -h, z, x, y);
-        map->M_482270(&sx1, &sy1, -wk, -h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, -h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -wk, -h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, h, z, x, y);
-        map->M_482270(&sx1, &sy1, wk, h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, wk, h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, h, z, x, y);
-        map->M_482270(&sx1, &sy1, -wk, h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -wk, h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, h, z, x, y);
-        map->M_482270(&sx1, &sy1, w, hk, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, hk, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, -h, z, x, y);
-        map->M_482270(&sx1, &sy1, w, -hk, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, -h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, -hk, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, h, z, x, y);
-        map->M_482270(&sx1, &sy1, -w, hk, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, hk, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, -h, z, x, y);
-        map->M_482270(&sx1, &sy1, -w, -hk, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, -h, z, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, -hk, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, -w, -hk, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, -hk, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, -w, hk, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, hk, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, wk, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, wk, h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, -wk, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -wk, h, 0.0f, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, -w, h, zk, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, h, zk, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, h, zk2, x, y);
-        map->M_482270(&sx1, &sy1, -w, h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, h, zk2, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, -w, -h, zk, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, -h, zk, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, -w, -h, zk2, x, y);
-        map->M_482270(&sx1, &sy1, -w, -h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, -w, -h, zk2, x, y);
+        map->ToScreen_482270(&sx1, &sy1, -w, -h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
-        map->M_482270(&sx1, &sy1, w, h, zk, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, h, zk, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
-        map->M_482270(&sx0, &sy0, w, h, zk2, x, y);
-        map->M_482270(&sx1, &sy1, w, h, z, x, y);
+        map->ToScreen_482270(&sx0, &sy0, w, h, zk2, x, y);
+        map->ToScreen_482270(&sx1, &sy1, w, h, z, x, y);
         MoveToEx(area->dc_38, sx0, sy0, 0);
         LineTo(area->dc_38, sx1, sy1);
         SelectClipRgn(area->dc_38, 0);
@@ -1319,13 +1319,13 @@ void C_vt627094::UpdateDamage_529870()
                                         + (world_x_38 - (short)world_x_38);
                                     float ay = rand_5FCA45() * master_08->collision_y_38 * (2.0f / 32767.0f) - master_08->collision_y_38
                                         + (world_y_3c - (short)world_y_3c);
-                                    owner_0c->field_8c->field_34->M_482270(&sx, &sy, ax, ay, world_z_40, 0, 0);
-                                    sprite_list_18->M_41A760(master_08->damage_gfx_9c[newIdx].field_00, 0x5a, sx, sy, 0);
+                                    owner_0c->field_8c->field_34->ToScreen_482270(&sx, &sy, ax, ay, world_z_40, 0, 0);
+                                    sprite_list_18->Add_41A760(master_08->damage_gfx_9c[newIdx].field_00, 0x5a, sx, sy, 0);
                                 }
                                 break;
                             case 0:
                                 if (sprite_list_18)
-                                    sprite_list_18->M_41A760(g, 0x5a, 0, 0, 0);
+                                    sprite_list_18->Add_41A760(g, 0x5a, 0, 0, 0);
                                 break;
                             }
                         }
@@ -1342,7 +1342,7 @@ void C_vt627094::UpdateDamage_529870()
                             case 0:
                             case 1:
                                 if (sprite_list_18)
-                                    sprite_list_18->Other_41A820(g);
+                                    sprite_list_18->Remove_41A820(g);
                                 break;
                             }
                         }
@@ -1379,7 +1379,7 @@ int C_vt627094::Corpse_529AB0()
 // 0x529AF0 — vtable +0x2C: after load, re-run SetLocation and resolve the
 // saved +0x20 owner id (stored as id + 1) back to an object, re-attaching
 // through vtable +0xE0.
-class S529AF0Ids { public: C_vt627094* Get_529B40(int id); };
+class S529AF0Ids { public: C_vt627094* GetObject_529B40(int id); };
 MATCH_FUNC(0x529AF0)
 void C_vt627094::Relink_529AF0()
 {
@@ -1388,7 +1388,7 @@ void C_vt627094::Relink_529AF0()
     if (id)
     {
         inside_obj_20 = 0;
-        C_vt627094* o = ((S529AF0Ids*)this)->Get_529B40(id - 1);
+        C_vt627094* o = ((S529AF0Ids*)this)->GetObject_529B40(id - 1);
         if (o)
             Attach_E0(o, 1);
     }
@@ -1398,13 +1398,13 @@ void C_vt627094::Relink_529AF0()
 // called with the arg.
 class T5EA420 {
 public:
-    int Other_5EA420(int v);
+    int GetObject_5EA420(int v);
 };
 
 MATCH_FUNC(0x529B40)
 int C_vt627094::GetObject_529B40(int v)
 {
-    return ((T5EA420*)*(char**)((*(char **)&owner_0c) + 0x8c))->Other_5EA420(v);
+    return ((T5EA420*)*(char**)((*(char **)&owner_0c) + 0x8c))->GetObject_5EA420(v);
 }
 
 // 0x529B60 — word-indexed dword table through a member object.
@@ -1488,9 +1488,9 @@ void C_vt627094::Unplace_529DB0()
     if (!tile_1c)
         return;
     if (master_08->collision_z_3c > g_61c584)
-        g_66db74->M_49BBB0(this);
+        g_66db74->Remove_49BBB0(this);
     if (field_54)
-        g_66db74->M_49C1D0(this);
+        g_66db74->UnlinkAll_49C1D0(this);
     ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(tile_1c, this);
     Unexplore_F4(owner_0c, 0, -1, 0);
     tile_1c = 0;
@@ -1547,7 +1547,7 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
         world_z_40 = z;
     }
     if (master_08->collision_z_3c > 0.0f)
-        g_66db74->M_49B660(this);
+        g_66db74->Add_49B660(this);
     float v = 0;
     switch (tile->field_04) {
     case 0:
@@ -1661,13 +1661,13 @@ void C_vt627094::SetGraphic_52A380(int g)
     if ((int)sprite_10 != g) {
         old_sprite_14 = sprite_10;
         if (sprite_list_18)
-            sprite_list_18->Other_41A820((int)sprite_10);
-        else if (sprite_10 && sprite_10->M_5267D0())
+            sprite_list_18->Remove_41A820((int)sprite_10);
+        else if (sprite_10 && sprite_10->Small_5267D0())
             Set_52C130();
         sprite_10 = (T627094Target*)g;
         if (sprite_list_18)
-            sprite_list_18->M_41A760(g, 0x3c, 0, 0, facet_35);
-        else if (g && ((T627094Target*)g)->M_5267D0())
+            sprite_list_18->Add_41A760(g, 0x3c, 0, 0, facet_35);
+        else if (g && ((T627094Target*)g)->Small_5267D0())
             Set_52C130();
         facet_35 = 0;
     }
@@ -1679,7 +1679,7 @@ MATCH_FUNC(0x52A410)
 void C_vt627094::SpriteGraphic_52A410(int g, int a)
 {
     if (sprite_list_18)
-        sprite_list_18->M_41A760(g, a, 0, 0, facet_35);
+        sprite_list_18->Add_41A760(g, a, 0, 0, facet_35);
 }
 
 // 0x52A680 / 0x52A710 — vtable +0x54 / +0x58: add v to / scale by v either
@@ -1822,13 +1822,13 @@ void C_vt627094::SetType_52A7A0(T627094Unit* t)
         Unexplore_F4(owner_0c, 0, -1, 0);
     ((C_vt622368*)owner_0c)->Count_4AEA70(master_08->id_10, -1);
     ((C_vt622368*)owner_0c)->Count_4AEB80(master_08->id_10, -1);
-    g_66db74->M_49BBB0(this);
+    g_66db74->Remove_49BBB0(this);
     master_08 = t;
     ((C_vt622368*)owner_0c)->Count_4AEA70(t->id_10, 1);
     ((C_vt622368*)owner_0c)->Count_4AEB80(master_08->id_10, 1);
     if (tile_1c)
         Explore_F0(owner_0c, 0, -1, 0);
-    g_66db74->M_49B660(this);
+    g_66db74->Add_49B660(this);
     SetGraphic_52A380(t->field_18);
     hp_30 = t->hp_2a * frac;
     if (object_state_48 == 2)
@@ -1878,7 +1878,7 @@ void C_vt627094::Kill_52A990()
         if (selected_36 & 1)
             ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
         hp_30 = 0;
-        Other_52C190(0);
+        SetSleep_52C190(0);
         SetState_52AC50(7);
     }
 }
@@ -1889,7 +1889,7 @@ void C_vt627094::ZeroHp_52A9E0()
 {
     if (selected_36 & 1)
         ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
-    Other_52C190(0);
+    SetSleep_52C190(0);
     hp_30 = 0;
 }
 
@@ -1925,7 +1925,7 @@ public:
     char pad_78[0x164 - 0x78];
     C_objlists* field_164;        // +0x164
 };
-class T627094Notify { public: void M_45DAB0(C_vt627094* o); int M_45DA00(C_vt627094* o, unsigned int* cell); };
+class T627094Notify { public: void Remove_45DAB0(C_vt627094* o); int Add_45DA00(C_vt627094* o, unsigned int* cell); };
 extern unsigned int* g_77227c[];
 // v is reused as the low half (`v &= 0xffff`) and the bit test is
 // `(hi & 1) == 1`: a separate `lo` local / a char cast moved hi into ebx.
@@ -1954,7 +1954,7 @@ void C_vt627094::NotifyVis_52AA10()
         }
     }
     if (master_08->field_b2 == 2)
-        owner_0c->field_90->M_45DAB0(this);
+        owner_0c->field_90->Remove_45DAB0(this);
 }
 
 // 0x52AB60 — for a tracked unit type (+0xB2 == 2): give every non-gaia
@@ -1983,7 +1983,7 @@ void C_vt627094::TrackVis_52AB60()
             p->field_74->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
         }
     }
-    owner_0c->field_90->M_45DA00(this, &g_77227c[(int)world_y_3c][(int)world_x_38]);
+    owner_0c->field_90->Add_45DA00(this, &g_77227c[(int)world_y_3c][(int)world_x_38]);
 }
 
 // 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility
@@ -2013,7 +2013,7 @@ void C_vt627094::SetState_52AC50(unsigned char s)
     }
     object_state_48 = s;
     if (sleep_flag_49 && s != 2 && s != 6)
-        Other_52C190(0);
+        SetSleep_52C190(0);
 }
 
 // 0x52AD50 — true unless the state byte (+0x48) is below 3 or equal to 6.
@@ -2068,13 +2068,13 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
         ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(tile_1c, this);
         tile_1c = 0;
     }
-    g_66db74->M_49BBB0(this);
+    g_66db74->Remove_49BBB0(this);
     if (field_54)
-        g_66db74->M_49C1D0(this);
+        g_66db74->UnlinkAll_49C1D0(this);
     if (group_id_78 != -1) {
         T627094Group* g = ((T627094GroupWorld*)owner_0c->field_8c)->M_5EB0F0(group_id_78);
         if (g)
-            g->M_46BE70(id_04);
+            g->Remove_46BE70(id_04);
         ((T52AE50Self*)this)->LeaveGroup_258();
     }
     o->Attach_E8(this);
@@ -2197,7 +2197,7 @@ void C_vt627094::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a
     hp_30 = hp_30 - Sum_7C(n, p, scale, a4, a5);
     if (hp_30 < g_61c598) {
         hp_30 = 0;
-        Other_52C190(0);
+        SetSleep_52C190(0);
     }
     if (master_08->damage_sound_4c) {
         int seed = rand_5FCA45();
@@ -2274,7 +2274,7 @@ void C_vt627094::AddWorker_52B400(int a, int b, int c)
     (void)a; (void)b; (void)c;
     if (worker_num_4f < 0xfa)
         worker_num_4f++;
-    Other_52C190(0);
+    SetSleep_52C190(0);
 }
 
 // 0x52B420 — vtable +0xD0: count the +0x4F timer down; at zero, restart
@@ -2288,7 +2288,7 @@ void C_vt627094::Tick_52B420(int a)
     if (worker_num_4f == 0)
     {
         if ((object_state_48 == 2 && hp_30 >= g_61c584) || object_state_48 == 6)
-            Other_52C190(1);
+            SetSleep_52C190(1);
     }
 }
 
@@ -2616,7 +2616,7 @@ T52BDA0Pos* C_vt627094::GetAI_52BDA0()
 // 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
 // created on first use and cached in field_70.
 class T627094SoundEntry { public: char M_5EC090(int a, int b); char M_5EB8B0(char z, int zone);
-    int M_5EC0F0(int a, int x, int y, int b, int c); int M_5EC270(int a, int b, int c, int d, int e, int f); };
+    int Find_5EC0F0(int a, int x, int y, int b, int c); int Nearest_5EC270(int a, int b, int c, int d, int e, int f); };
 class T627094Sounds {
 public:
     T627094SoundEntry* M_5EC5D0(int entry, int n, int* out);
@@ -2689,7 +2689,7 @@ int C_vt627094::Sound_52BF20(int a, int b)
     } else
         e = owner_0c->field_8c->field_34->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
-        return e->M_5EC0F0(a, x, y, b, 0);
+        return e->Find_5EC0F0(a, x, y, b, 0);
     return 0;
 }
 
@@ -2704,7 +2704,7 @@ int C_vt627094::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
     } else
         e = owner_0c->field_8c->field_34->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
-        return e->M_5EC270(a, b, c, d, f, g);
+        return e->Nearest_5EC270(a, b, c, d, f, g);
     return 0;
 }
 
@@ -2755,7 +2755,7 @@ MATCH_FUNC(0x52C130)
 void C_vt627094::Set_52C130()
 {
     T627094Unit* u = master_08;
-    owner_0c->field_8c->field_34->M_47C740((int)(world_x_38 - u->collision_x_34) - 1,
+    owner_0c->field_8c->field_34->Fill_47C740((int)(world_x_38 - u->collision_x_34) - 1,
         (int)(world_y_3c - u->collision_y_38) - (int)u->collision_z_3c - 1,
         (int)(u->collision_x_34 + world_x_38), (int)(u->collision_y_38 + world_y_3c), 0);
 }

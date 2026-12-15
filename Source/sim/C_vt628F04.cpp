@@ -27,7 +27,7 @@ extern char g_vt_628F04f;
 class T5485A0Obj;
 class T5485A0Master { public: char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
 class T5485A0Act { public: float X_409DE0(); float Y_409DF0(); };
-class T5485A0Link { public: T5485A0Act* Get_406170(); };
+class T5485A0Link { public: T5485A0Act* CurrentAction_406170(); };
 class T5485A0List { public: int pad_00; T5485A0Obj** items_04; int count_08; };
 class T5485A0Player { public: char pad_00[0x78]; T5485A0List* objects_78; };
 class T5485A0Obj {
@@ -182,7 +182,7 @@ int C_vt628F04::Load_548790(int file, int unit)
 MATCH_FUNC(0x548810)
 void C_vt628F04::Save_548810(int a1)
 {
-    ((Ta4098D0*)this)->Other_4098D0(a1);
+    ((Ta4098D0*)this)->Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 1);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }
@@ -215,7 +215,7 @@ public:
     char pad_1c[0x134 - 0x1c];
     float range_134;              // +0x134
 };
-class T548870Ping { public: void M_51FF10(int a1, int a2, int a3, int a4, int a5); };
+class T548870Ping { public: void Play_51FF10(int a1, int a2, int a3, int a4, int a5); };
 class T548870Type {
 public:
     char pad_00[0x34];
@@ -320,7 +320,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
     case 7:
         ((T548870Obj*)unit_08)->SetTask_40(((T548870Type*)type_30)->task_38);
         if (((T548870Type*)type_30)->ping_44)
-            ((T548870Type*)type_30)->ping_44->M_51FF10(1, 0, 0, -1, -1);
+            ((T548870Type*)type_30)->ping_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!f44) {
             T628F04Res* r = Res_53E790();
             if (r) {
@@ -602,8 +602,8 @@ void C_vt628F04::Aim_5490C0()
         if (o != (T5485A0Obj*)unit_08 && o->master_08->id_10 == 0x9c && o->Target_D8() == (T5485A0Obj*)target_10
             && o->State_150() != 2) {
             if (((T5485A0Obj*)target_10)->State_150() == 0xb) {
-                x_20 = ((T5485A0Obj*)target_10)->link_130->Get_406170()->X_409DE0();
-                y_24 = ((T5485A0Obj*)target_10)->link_130->Get_406170()->Y_409DF0();
+                x_20 = ((T5485A0Obj*)target_10)->link_130->CurrentAction_406170()->X_409DE0();
+                y_24 = ((T5485A0Obj*)target_10)->link_130->CurrentAction_406170()->Y_409DF0();
                 return;
             }
             x_20 = ((T5485A0Obj*)target_10)->x_38;

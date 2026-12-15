@@ -39,7 +39,7 @@ S4A6930* S4A6930::Init_4A6930()
 }
 
 // 0x4A6980 — tail-call forwarder to 0x4A6990 (moved from free_ui.cpp; the
-// target is C_cluster_4A6990::M_4A6990 in this TU).
+// target is C_cluster_4A6990::Reset_4A6990 in this TU).
 MATCH_FUNC(0x4A6980)
 void __cdecl sub_4A6980()
 {
@@ -49,7 +49,7 @@ void __cdecl sub_4A6980()
 // Object at game+0x41C: a ref-counted list that owns entries with +0x28 count.
 class T4A6World {
 public:
-    void M_5EAD90(void* entry);
+    void RemovePath_5EAD90(void* entry);
 };
 
 // List entry owned by the +0x10 field: +0x08 id, +0x28 reference count.
@@ -66,7 +66,7 @@ public:
 // mark +0x14/+0x24 as -1 and +0x2C as 10.
 class T4A6990 {
 public:
-    int Other_4A6990();
+    int Reset_4A6990();
 };
 MATCH_FUNC(0x4A6990)
 void C_cluster_4A6990::Reset_4A6990()
@@ -74,7 +74,7 @@ void C_cluster_4A6990::Reset_4A6990()
     ReleaseEntry_4A6DD0();
     C_cluster_4A6990* node = field_04;
     if (node) {
-        ((T4A6990*)node)->Other_4A6990();
+        ((T4A6990*)node)->Reset_4A6990();
         sub_5F90B0(node);
         field_04 = 0;
     }
@@ -215,7 +215,7 @@ void C_cluster_4A6990::M_4A6B50(int a, int b)
 MATCH_FUNC(0x4A6B70)
 int C_cluster_4A6990::M_4A6B70()
 {
-    int result = ((T4A6990*)this)->Other_4A6990();
+    int result = ((T4A6990*)this)->Reset_4A6990();
     state_1c = 6;
     return result;
 }
@@ -320,7 +320,7 @@ void C_cluster_4A6990::ReleaseEntry_4A6DD0()
     entry_10->field_28--;
     if (entry_10->field_28 > 0)
         return;
-    (*(T4A6World**)((char*)g_6645c4 + 0x41c))->M_5EAD90(entry_10);
+    (*(T4A6World**)((char*)g_6645c4 + 0x41c))->RemovePath_5EAD90(entry_10);
     entry_10 = 0;
     entryId_14 = -1;
 }

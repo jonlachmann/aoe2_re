@@ -111,7 +111,7 @@ public:
     TlTask62B214** list;   // +0x04
     short count;           // +0x08
 
-    TlTask62B214* Base_58A3C0(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
+    TlTask62B214* Find_58A3C0(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
                               int a4, int a5, int a6, short action, int a8);
     TlTask62B214* GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
                                  int a4, int a5, int a6, short action, int a8);

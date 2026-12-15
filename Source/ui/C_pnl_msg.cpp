@@ -13,8 +13,8 @@ public:
     C_pnl_msg_Base();             // 0x4A0270
     ~C_pnl_msg_Base();
     virtual void vslot_00();
-    void M_4A07A0(int v);
-    void M_4A0630(int a1, int a2, int a3, int a4);
+    void SetActive_4A07A0(int v);
+    void SetPosSize_4A0630(int a1, int a2, int a3, int a4);
     char pad_04[0x0c - 4];
     int field_0c;                 // +0x0C
     int field_10;                 // +0x10
@@ -103,7 +103,7 @@ C_pnl_msg_4B6890::C_pnl_msg_4B6890(int a1, int a2, int a3)
     *(int*)this = 0x622c74;
     field_fc = 0;
     field_80 = 0;
-    M_4A07A0(0);
+    SetActive_4A07A0(0);
 }
 
 #endif
@@ -128,7 +128,7 @@ C_pnl_msg* C_pnl_msg::D_4B69A0(int flags)
 // +0x38C chain (next link at +0x240), then the panel-base destructor.
 class S4B69C0Sound {
 public:
-    int M_521470(int a1);
+    int Release_521470(int a1);
 };
 class S4B69C0Game {
 public:
@@ -170,7 +170,7 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
     if (field_384 != -1)
     {
         if (g_6645c4->field_90)
-            g_6645c4->field_90->M_521470(field_384);
+            g_6645c4->field_90->Release_521470(field_384);
         field_384 = -1;
     }
     while (field_38c != 0)

@@ -276,10 +276,10 @@ public:
     void Save_407FD0(int fd);
     void Attack_435840(short* a, short* b); // 0x435840
     void Armor_435900(short* a, short* b);  // 0x435900
-    void M_4088A0();
+    void StopActions_4088A0();
     void M_434BC0();
-    void M_408010(int a);
-    void M_408990(C_vt61E328* a1);
+    void SetType_408010(int a);
+    void Retype_408990(C_vt61E328* a1);
     void M_52AE50(int a1, int a2);
     void M_434BF0(int a);
     bool Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6); // 0x434CB0 area damage

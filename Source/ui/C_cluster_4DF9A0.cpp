@@ -8,15 +8,15 @@
 // 0x4E6C10 — call the two setup helpers on this and return the second's value.
 class T4DF9A0 {
 public:
-    void Other_4DF9A0();
+    void ResetButtons_4DF9A0();
 };
 class T4DFA20 {
 public:
-    int Other_4DFA20();
+    int ShowButtons_4DFA20();
 };
 MATCH_FUNC(0x4E6C10)
 int C_cluster_4DF9A0::ResetButtons_4E6C10()
 {
-    ((T4DF9A0*)this)->Other_4DF9A0();
-    return ((T4DFA20*)this)->Other_4DFA20();
+    ((T4DF9A0*)this)->ResetButtons_4DF9A0();
+    return ((T4DFA20*)this)->ShowButtons_4DFA20();
 }

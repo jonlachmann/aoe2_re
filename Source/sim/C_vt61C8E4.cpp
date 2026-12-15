@@ -304,7 +304,7 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual unsigned char Status_10();   // +0x10
     void Clear_4058C0();
-    void M_405F00(void* a);
+    void Prepend_405F00(void* a);
 };
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
@@ -401,7 +401,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             return;
         }
         a->SetByte_409E10(1);
-        move_34->M_405F00(a);
+        move_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -440,7 +440,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             V_5C(0xd);
             return;
         }
-        move_34->M_405F00(a);
+        move_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
@@ -489,7 +489,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                     V_5C(0xd);
                     return;
                 }
-                move_34->M_405F00(a);
+                move_34->Prepend_405F00(a);
                 a->SetByte_409E10(1);
                 return;
             }

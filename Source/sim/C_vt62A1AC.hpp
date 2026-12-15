@@ -58,7 +58,7 @@ public:
     int Handles_586300(Obj62A1AC* o);
     int Repair_586330(int a, float* r);   // slot 57 (+0xE4)
     int Update_5869D0();
-    int Base_418930();
+    int Order_418930();
     int M_586070(int v);
     int Accepts_586090(int id, int force);   // slot 48 (+0xC0)
     int Keeps_588C00(int cls);      // slot 20

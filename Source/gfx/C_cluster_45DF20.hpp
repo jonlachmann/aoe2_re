@@ -115,7 +115,7 @@ public:
     S_45FB60(char* name, int a2);
     char Restore_45FC30();
     int M_45FB60(int a1, int a2, int a3, int a4, int a5);
-    void M_45FED0(int w, int h, int extra);   // 0x45FED0 (TDrawArea::SetSize)
+    void SetSize_45FED0(int w, int h, int extra);   // 0x45FED0 (TDrawArea::SetSize)
     ~S_45FB60();                              // 0x45FA20
 };
 

@@ -79,7 +79,7 @@ struct DiamMapCell {               // 8 bytes, explored-tile list entry
 };
 class DiamMapVisible {            // player +0xC0
 public:
-    void M_4AF020();
+    void Reset_4AF020();
     void Get_4AF0B0(DiamMapCell** list, int* count);
 };
 class DiamMapObj;
@@ -121,8 +121,8 @@ public:
     virtual void v_00(); virtual void v_01(); virtual void v_02(); virtual void v_03();
     virtual void v_04(); virtual void v_05(); virtual void v_06(); virtual void v_07();
     virtual int slot_08(int v);   // +0x20 set redraw (panel slot 8)
-    int M_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);
-    void M_5D6120(short* w, short* h);
+    int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);
+    void GetSize_5D6120(short* w, short* h);
 };
 
 // 0x24-byte bitmap (ctor 0x4A9AE0, dtor 0x4A9CA0) the diamond mask loads from.
@@ -473,7 +473,7 @@ void C_diam_map_rge::Draw_444370()
             render_area_20->Unlock_45FE10("diam_map::draw");
         }
         slot_11();
-        player_fc->vis_c0.M_4AF020();
+        player_fc->vis_c0.Reset_4AF020();
         return;
     }
     slot_10(0);
@@ -844,7 +844,7 @@ void C_diam_map_rge::DrawSelectedArea_444C90()
     int x0, y0, x1, y1;
     if (sel_154 == 0)
         return;
-    if (!sel_154->M_5D4190(&x0, &y0, &x1, &y1, 1))
+    if (!sel_154->GetRect_5D4190(&x0, &y0, &x1, &y1, 1))
         return;
     if (!render_area_20->Lock_45FD90("diam_map::draw_selected_area", 1))
         return;
@@ -1062,7 +1062,7 @@ void C_diam_map_rge::DrawView_445270()
         short sx = spans_12c[span].x0 + (short)x_0c + v;
         short sy = y0_138 + (short)y_10 + span;
         short w, h;
-        sel_154->M_5D6120(&w, &h);
+        sel_154->GetSize_5D6120(&w, &h);
         float fx = sx;
         int hw = w / 2;
         view_x0_118 = (int)(fx - hw * tile_w_144);
