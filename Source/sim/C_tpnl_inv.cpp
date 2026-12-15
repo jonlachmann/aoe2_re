@@ -395,6 +395,38 @@ void C_tpnl_inv::Refresh_5A7100()
     field_118 = field_fc->field_a8->field_10;
 }
 
+// 0x5A7180 — vtable slot +0xDC help/tooltip formatter: bail when inactive
+// (field_6c) or the point misses the panel (v_0cc(x,y)); x picks one of four
+// 55-px columns around field_0c, and each formats that resource amount (the
+// player's +0xA8 float record) into *text via the localized 0x1d4ee.. ids,
+// then sets *flag = -1 and returns 1.
+MATCH_FUNC(0x5A7180)
+char C_tpnl_inv::M_5A7180(char** text, int* flag, int x, int y)
+{
+    if (field_6c == 0)
+        return 0;
+    if (!v_0cc(x, y))
+        return 0;
+    if (x < field_0c + 0x37) {
+        sub_5FCE14(*text, GetString_4A2180(0x1d4ee), (int)field_fc->field_a8->field_04);
+        *flag = -1;
+        return 1;
+    }
+    if (x < field_0c + 0x6e) {
+        sub_5FCE14(*text, GetString_4A2180(0x1d4ed), (int)field_fc->field_a8->field_00);
+        *flag = -1;
+        return 1;
+    }
+    if (x < field_0c + 0xa5) {
+        sub_5FCE14(*text, GetString_4A2180(0x1d4ef), (int)field_fc->field_a8->field_0c);
+        *flag = -1;
+        return 1;
+    }
+    sub_5FCE14(*text, GetString_4A2180(0x1d4f0), (int)field_fc->field_a8->field_08);
+    *flag = -1;
+    return 1;
+}
+
 // 0x5A72E0 — toggle one of the seven +0x130 row flags: no-op when the byte
 // already matches; otherwise set the flag, recompute blink_13c (1 when the new
 // value is on or any other row is on, else 0) and ask redraw through v_020.

@@ -105,6 +105,8 @@ public:
     int M_5A73C0(int x, int y, int a3);
     int GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int* id, char* flag, int a8);
     void Refresh_5A7100();
+    char M_5A7180(char** text, int* flag, int x, int y);   // 0x5A7180 vtable +0xDC tooltip
+    char* GetString_4A2180(int id);                        // 0x4A2180 inner string lookup
     void M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
     void Draw_5A6B60();
     int HandleIdle_5A6F90();
