@@ -466,7 +466,7 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
 #include "ui/C_cluster_49F630.hpp"
 extern int g_6542c0;
 extern char g_662BE0[];
-WIP_FUNC(0x44A440) // 3232 vs 3235 B, structurally complete: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled); and the four Tribute_14C calls pass the fee via fld/fstp [esp] in the orig (ours mov). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
+WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
 int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
 {
     char buf[256];
@@ -501,16 +501,16 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
                                           (unsigned char)st);
                         if (arr_9cc[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 3, arr_9cc[i - 1],
-                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
+                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
                         if (arr_a2c[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 1, arr_a2c[i - 1],
-                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
+                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
                         if (arr_9ec[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 0, arr_9ec[i - 1],
-                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
+                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
                         if (arr_a0c[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 2, arr_a0c[i - 1],
-                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
+                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
                     }
                 }
                 k += 3;

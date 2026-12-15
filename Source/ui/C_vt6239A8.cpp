@@ -697,14 +697,10 @@ void C_vt6239A8::LoadScript_4C6DE0(int a, char* s)
 // bail on hit), else format/tokenize the line, resolve labels into commands,
 // parse each command through 0x4C7900, then copy the line into the current slot
 // and drop the depth. Returns the decremented depth.
-// WIP (640 vs 619): loop/strcmp/strcpy/sprintf/token/command shapes match; left
-// are optimizer layout: original tail-merges the identical found-line and
-// no-token log call suffixes into one block at 0x242 (each branch pushes only
-// value+format then jumps), and the loop token call/branch block sits at the end
-// instead of inline. Tried structured else with explicit `goto out`; VC6 here
-// emits both log calls separately (registers differ: eax/ecx vs ecx/edx).
+// Structured if/else (no goto): VC6 cross-jumps the found-line and no-token
+// log calls into one suffix, which an early `goto out` prevented.
 #pragma intrinsic(strcmp)
-WIP_FUNC(0x4C6E50)
+MATCH_FUNC(0x4C6E50)
 int C_vt6239A8::ParseText_4C6E50(char* s, char a)
 {
     bool found = false;
@@ -724,43 +720,42 @@ int C_vt6239A8::ParseText_4C6E50(char* s, char a)
             found = true;
     }
     if (found)
-    {
         sub_4378C0_3(g_73fe44, (char*)0x653c8c, s);
-        goto out;
-    }
-    if (a != 0)
-        sub_5FCE14_3(line, (char*)0x64d2b8, s);
     else
-        sub_5FCE14_4(line, (char*)0x64d6a4,
-            (char*)(*(int*)((char*)g_6645c4 + 0x24) + 0x187b), s);
-    sub_5FCE14_3(temp, (char*)0x64d2b8, s);
-    tok = (char*)sub_5FCE01(line, (char*)0x64d2b4);
-    slot = slot_str_289fc[slot_depth_2ef8c];
-    strcpy(slot, s);
-    if (tok == 0)
     {
-        sub_4378C0_3(g_73fe44, (char*)0x653c04, s);
-        goto out;
+        if (a != 0)
+            sub_5FCE14_3(line, (char*)0x64d2b8, s);
+        else
+            sub_5FCE14_4(line, (char*)0x64d6a4,
+                (char*)(*(int*)((char*)g_6645c4 + 0x24) + 0x187b), s);
+        sub_5FCE14_3(temp, (char*)0x64d2b8, s);
+        tok = (char*)sub_5FCE01(line, (char*)0x64d2b4);
+        slot = slot_str_289fc[slot_depth_2ef8c];
+        strcpy(slot, s);
+        if (tok != 0)
+        {
+            sub_4378C0_2(g_73fe44, (char*)0x662be0);
+            sub_4378C0_3(g_73fe44, (char*)0x653c70, s);
+            sub_4378C0_2(g_73fe44, (char*)0x662be0);
+            cmd = 0;
+            while (ReadLabel_4C70E0(tok, &cmd))
+            {
+                if (cmd != 0)
+                    ParseCommand_4C7900((int)tok, cmd);
+            }
+            sub_5FCD00((int)tok);
+            if (remark_depth_28860 > 0)
+            {
+                sub_4378C0_2(g_73fe44, (char*)0x653c44);
+                remark_depth_28860 = 0;
+            }
+            sub_4378C0_2(g_73fe44, (char*)0x662be0);
+            sub_4378C0_3(g_73fe44, (char*)0x653c28, temp);
+            sub_4378C0_2(g_73fe44, (char*)0x662be0);
+        }
+        else
+            sub_4378C0_3(g_73fe44, (char*)0x653c04, s);
     }
-    sub_4378C0_2(g_73fe44, (char*)0x662be0);
-    sub_4378C0_3(g_73fe44, (char*)0x653c70, s);
-    sub_4378C0_2(g_73fe44, (char*)0x662be0);
-    cmd = 0;
-    while (ReadLabel_4C70E0(tok, &cmd))
-    {
-        if (cmd != 0)
-            ParseCommand_4C7900((int)tok, cmd);
-    }
-    sub_5FCD00((int)tok);
-    if (remark_depth_28860 > 0)
-    {
-        sub_4378C0_2(g_73fe44, (char*)0x653c44);
-        remark_depth_28860 = 0;
-    }
-    sub_4378C0_2(g_73fe44, (char*)0x662be0);
-    sub_4378C0_3(g_73fe44, (char*)0x653c28, temp);
-    sub_4378C0_2(g_73fe44, (char*)0x662be0);
-out:
     return --slot_depth_2ef8c;
 }
 #pragma function(strcmp)
@@ -1066,6 +1061,11 @@ void C_vt6239A8::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // switch on, VC6 keeps cmd in ebp; the original keeps the constant 2 in ebp
 // over that switch and reloads cmd (eax) per use. With <=6 of the 7 frame
 // vtable calls taking cmd, ours flips to ebp=2 and that region matches.
+// Wave 9: logic and all three jump tables re-checked against the asm (case
+// bodies in original order; 2256 vs 1969 bytes is the tables). ralog: cmd
+// prio -135 w=24 beats the constant-2 web (-163, w=14). Orig default block
+// reloads cmd into eax (`ja` enters one instruction later). Tried: frame
+// switch in a static inline helper, address-taken `&cmd` pointer: no change.
 WIP_FUNC(0x4C7900)
 char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
@@ -1877,101 +1877,91 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 // 0 fills +0x170 from the +0x2F97C command, 26/55/62 fill the
 // +0x164/+0x15C/+0x168 columns from +0x2F7DC, 56/57 set the flags to 1/2,
 // all other values log 0x653D04.
-// WIP: logic/tables/arms exact; 688 vs 592 bytes is register rotation — zero
-// path matches except the +0x2F4B4 re-read is ebx ours vs ebp original; the
-// nonzero guard keeps start/end in eax/esi ours vs esi/edx original, so each
-// arm's counter/base pair rotates (counter edx/base eax ours vs eax/edx orig).
-// Tried shared vs per-arm counters and member-bound loops; no change.
+// WIP (84 lines, ~9 real): switch arms now in original body order (62 first),
+// guard as `if (start >= 0 && end >= 0) { switch } log;` and start/end read
+// from the members (named locals put start in eax). Only miss left: the three
+// zero-path +0x2F4B4 reloads take ebx ours vs ebp original ("any" pick: ebx is
+// blocked in the original by some coalesced candidate). Tried: shared `i`,
+// separate `first` local, inline d/e, typed row struct, permute (6x60): no change.
 WIP_FUNC(0x4C96D0)
 char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
 {
+    int i;
     if (in_brace_28864 == 0)
     {
         if (a1->id_68 != 0x50)
             return 1;
-        int i = *(int*)((char*)this + 0xaa4);
+        i = *(int*)((char*)this + 0xaa4);
         int end = *(int*)((char*)this + 0x2f7dc) + i;
         *(int*)((char*)this + 0x2f4b4) = i;
         *(int*)((char*)this + 0xaa4) = end;
         *(int*)((char*)this + 0x2f4b8) = end;
-        if (i >= end)
-            return 1;
-        for (; i < *(int*)((char*)this + 0x2f4b8); i++)
+        for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
         {
             *(int*)((char*)this + i * 0x18 + 0x15c) = *(int*)((char*)this + 0x14);
-            int d = i - *(int*)((char*)this + 0x2f4b4) + 1;
-            *(int*)((char*)this + i * 0x18 + 0x160) = d;
-            if (d > 7)
+            *(int*)((char*)this + i * 0x18 + 0x160) = i - *(int*)((char*)this + 0x2f4b4) + 1;
+            if (*(int*)((char*)this + i * 0x18 + 0x160) > 7)
                 *(int*)((char*)this + i * 0x18 + 0x160) = 7;
             *(int*)((char*)this + i * 0x18 + 0x164) = 1;
-            int e = i == *(int*)((char*)this + 0x2f4b4);
-            *(int*)((char*)this + i * 0x18 + 0x168) = e + 1;
+            *(int*)((char*)this + i * 0x18 + 0x168) = (i == *(int*)((char*)this + 0x2f4b4)) + 1;
             *(int*)((char*)this + i * 0x18 + 0x16c) = i - *(int*)((char*)this + 0x2f4b4);
             *(int*)((char*)this + i * 4 + 0x2f4bc) = 0;
         }
         return 1;
     }
 
-    int start = *(int*)((char*)this + 0x2f4b4);
-    int end = *(int*)((char*)this + 0x2f4b8);
-    if (start < 0 || end < 0)
+    if (*(int*)((char*)this + 0x2f4b4) >= 0 && *(int*)((char*)this + 0x2f4b8) >= 0)
     {
-        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
-        return 1;
-    }
-    switch (a1->id_68 - 0x13)
-    {
-    case 0:
-    {
-        int j;
-        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
-            *(int*)((char*)this + j * 0x18 + 0x170) =
-                ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
-        return 1;
-    }
-    case 26:
-    {
-        int j;
-        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
-            *(int*)((char*)this + j * 0x18 + 0x164) =
-                *(int*)((char*)this + 0x2f7dc);
-        return 1;
-    }
-    case 55:
-    {
-        int j;
-        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
-            *(int*)((char*)this + j * 0x18 + 0x15c) =
-                *(int*)((char*)this + 0x2f7dc);
-        return 1;
-    }
-    case 56:
-    {
-        int j;
-        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
-            *(int*)((char*)this + j * 4 + 0x2f4bc) = 1;
-        return 1;
-    }
-    case 57:
-    {
-        int j;
-        for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
-            *(int*)((char*)this + j * 4 + 0x2f4bc) = 2;
-        return 1;
-    }
-    case 62:
-    {
-        if (*(int*)((char*)this + 0x2f7dc) > 0)
+        switch (a1->id_68 - 0x13)
         {
-            int j;
-            for (j = start + 1; j < *(int*)((char*)this + 0x2f4b8); j++)
-                *(int*)((char*)this + j * 0x18 + 0x168) =
-                    *(int*)((char*)this + 0x2f7dc);
+        case 62:
+        {
+            if (*(int*)((char*)this + 0x2f7dc) > 0)
+            {
+                    for (i = *(int*)((char*)this + 0x2f4b4) + 1; i < *(int*)((char*)this + 0x2f4b8); i++)
+                    *(int*)((char*)this + i * 0x18 + 0x168) =
+                        *(int*)((char*)this + 0x2f7dc);
+            }
+            return 1;
         }
-        return 1;
+        case 0:
+        {
+            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+                *(int*)((char*)this + i * 0x18 + 0x170) =
+                    ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
+            return 1;
+        }
+        case 26:
+        {
+            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+                *(int*)((char*)this + i * 0x18 + 0x164) =
+                    *(int*)((char*)this + 0x2f7dc);
+            return 1;
+        }
+        case 55:
+        {
+            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+                *(int*)((char*)this + i * 0x18 + 0x15c) =
+                    *(int*)((char*)this + 0x2f7dc);
+            return 1;
+        }
+        case 56:
+        {
+            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+                *(int*)((char*)this + i * 4 + 0x2f4bc) = 1;
+            return 1;
+        }
+        case 57:
+        {
+            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+                *(int*)((char*)this + i * 4 + 0x2f4bc) = 2;
+            return 1;
+        }
+        default:
+            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            return 1;
+        }
     }
-    default:
-        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
-        return 1;
-    }
+    sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+    return 1;
 }

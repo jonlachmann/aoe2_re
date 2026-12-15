@@ -1134,3 +1134,11 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
 - Frame-slot ties: simulating the slot list + K&R quicksort with slotlog reference counts predicts
   the frame order exactly; use it to see whether any ref-count/IL-order change can reach the original
   (0x4915B0, 0x4C2B50).
+- An early `goto out` after a log call stops VC6 cross-jumping identical log-call suffixes; a
+  structured if/else nest with the error arm last lets them merge (0x4C6E50).
+- Cross-jump target choice (`jumps.sh`): the head of the return-join list is the last `return` in
+  source, and identical tails merge into the first matching target in that order. Ending a copy with
+  `break` instead of `return 0` takes it out of the return join (0x53ECA0, 136 -> 92). Inner-switch
+  case order still shifts the scratch round-robin even when the bodies are cross-jumped away.
+- The parenthesised float-member argument lever (fld/fstp instead of mov/push) applies to virtual-call
+  arguments too (0x44A440, 414 -> 287).

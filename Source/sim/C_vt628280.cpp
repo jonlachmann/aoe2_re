@@ -210,12 +210,14 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
 // -> resource 0x39, else 8), 8 waits out the +0x2C delay and follows the move
 // to the drop site (done -> unload, state 1; blocked -> retry in 3 s), 0xB
 // fails on any move status. Failures report 0x1F9/0x277 and go to 0xD.
-// WIP: block layout of the shared failure tail only. The original keeps case
-// 0xB's own `AI_52BDA0` test inline (cases 4/7/8 jump to it) and the
-// Notify+SetState(0xD) tail inside case 7's second copy; with the `fail:`
-// label VC6 moves the block to the end, and with full copies everywhere
-// cross-jumping keeps case 8's (last) copy instead (c2/jumps.sh). Tried:
-// label in case 0xB as if-then or as fall-through, copies in every case.
+// WIP (92 lines; was 136): no goto any more. Full fail copies in 11/4/6/7,
+// case 8's group failure as a copy ending in `break` (so its return is not the
+// cross-jump head; case 7's Notify copy is kept like the original), case 4's
+// inner switch with 3/4/5 before 1/2 (fixes edx). Left: (1) case 6's own
+// AI_52BDA0 test is merged into case 11's ours (orig keeps it; jumps.sh: join
+// of the AI-test blocks, n=3); (2) the switch-exit `xor al,al; ret` sits after
+// case 7's SetState(8) ours vs after case 4's SetState(6) orig. Tried: case 6
+// inverted / if-else / break, case 7 SetState(8)+return, labels/goto fail.
 #ifndef MATCHED_NATIVE
 class T53ECA0Obj;
 class T53ECA0World { public: char pad_00[0xa8]; float dt_a8; T53ECA0Obj* Get_5EA420(int id); };
@@ -327,23 +329,29 @@ char C_vt628280_53ECA0::Update_53ECA0()
         st = actions_34->Status_10();
         if (st <= 0 || st > 5)
             break;
-    fail:
         if (unit_08->AI_52BDA0())
             unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
         SetState_5C(0xd);
         return 0;
     case 4:
-        if (!target_10)
-            goto fail;
+        if (!target_10) {
+            if (unit_08->AI_52BDA0())
+                unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+            SetState_5C(0xd);
+            return 0;
+        }
         switch (actions_34->Status_10()) {
+        case 3:
+        case 4:
+        case 5:
+            if (unit_08->AI_52BDA0())
+                unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+            SetState_5C(0xd);
+            return 0;
         case 1:
         case 2:
             SetState_5C(6);
             break;
-        case 3:
-        case 4:
-        case 5:
-            goto fail;
         }
         break;
     case 6:
@@ -357,8 +365,12 @@ char C_vt628280_53ECA0::Update_53ECA0()
             SetState_5C(7);
         break;
     case 7:
-        if (!target_10)
-            goto fail;
+        if (!target_10) {
+            if (unit_08->AI_52BDA0())
+                unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+            SetState_5C(0xd);
+            return 0;
+        }
         if (!target_10->holder_20) {
             target_10->Attach_E0(unit_08, 0);
             if (target_10->holder_20 != unit_08) {
@@ -407,7 +419,10 @@ char C_vt628280_53ECA0::Update_53ECA0()
                 SetState_5C(1);
                 return 0;
             }
-            goto fail;
+            if (unit_08->AI_52BDA0())
+                unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+            SetState_5C(0xd);
+            break;
         }
         }
         break;
