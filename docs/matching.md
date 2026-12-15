@@ -1214,3 +1214,12 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
 - Field pointers serialise read-modify-write pairs: `int* p = &t->f; *p += x` twice keeps
   load/add/store, load/add/store where plain field stores load both first; a named sum local then
   picks the register (0x5D28D0).
+- An early `return hr;` on a failure path splits hr's live range and lowers its priority so `this`
+  wins esi; an inline helper taking `this` as a parameter dilutes `this`'s use count (0x42E3E0).
+- An inline getter on a compare operand can move the round-robin pick for a whole function
+  (0x460740). A byte-constant store written before the store that still needs eax keeps the
+  immediate (0x42BA80). A mirrored box is `t = -x0; x0 = -x1; x1 = t;` (0x526350).
+- SIB fix when one operand is a call result: an early-numbered named local (`int me = 0;` at the top)
+  assigned via the comma operator inside the && chain (0x4284B0).
+- Logic bug: 0x42E1E0's second parameter is a 0/1 flag (callers pass 0/1); the WIP printed it as a
+  string pointer.

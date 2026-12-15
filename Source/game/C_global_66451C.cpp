@@ -203,10 +203,8 @@ void R42AE50Row18::Free_4260E0()
 // dialogs, the recorder, log every still-pending message slot, free the
 // name tables and the two row vectors, CoUninitialize, delete the owned
 // objects and close the +0x1650 dialog (0x4254F0).
-// WIP: only the row-loop SIB order differs (orig [edi+edx+4]/lea [edi+edx],
-// ours [edx+edi]); tried row local, (i + rows), char* offset, permute.py.
-// W6: row pointer local (in/outside the if), int i / i < 502, continue form,
-// a per-iteration `rows = rows_1DD8` copy (swaps this to edi): no fix.
+// Row-loop SIB order ([iv+rows]): a named field pointer `rp` whose C2 id is
+// pushed to 8 by the dead `pad0` (SIB rule, docs/matching.md).
 struct V426110 { virtual ~V426110(); };
 struct R426110 { int f[14]; ~R426110(); };
 struct R426110b { int f[6]; ~R426110b(); };
@@ -220,7 +218,7 @@ extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 typedef void (__cdecl *Log13Fn_426110)(int h, const char* s, int i, int ser, int len,
     int a, int b, int c, int d, int e, int f, int g, int h2);
-WIP_FUNC(0x426110)
+MATCH_FUNC(0x426110)
 void C_global_66451C::M_426110()
 {
     AbortTransfers_431680();
@@ -238,12 +236,14 @@ void C_global_66451C::M_426110()
     }
     sub_5F90B0(names_12c8);
     sub_5F90B0(field_12cc);
+    int pad0 = 0;
+    GPTR(S42AF60Row)* rp = &rows_1DD8;
     for (unsigned int i = 0; i <= 501; i++) {
         
-        if (rows_1DD8[i].field_4)
+        if ((*rp)[i].field_4)
             ((Log13Fn_426110)sub_4378C0)(g_669558, "NO MSG Slot#%d  Ser#%d  Len=%d  DEST=%d,%d,%d,%d,%d,%d,%d,%d ",
-                i, rows_1DD8[i].field_4, rows_1DD8[i].field_c, rows_1DD8[i].slot_10[1], rows_1DD8[i].slot_10[2], rows_1DD8[i].slot_10[3],
-                rows_1DD8[i].slot_10[4], rows_1DD8[i].slot_10[5], rows_1DD8[i].slot_10[6], rows_1DD8[i].slot_10[7], rows_1DD8[i].slot_10[8]);
+                i, (*rp)[i].field_4, (*rp)[i].field_c, (*rp)[i].slot_10[1], (*rp)[i].slot_10[2], (*rp)[i].slot_10[3],
+                (*rp)[i].slot_10[4], (*rp)[i].slot_10[5], (*rp)[i].slot_10[6], (*rp)[i].slot_10[7], (*rp)[i].slot_10[8]);
     }
     delete[] (R426110*)rows_1DD8;
     delete[] (R426110b*)rows_1DDC;
@@ -856,6 +856,7 @@ void C_global_66451C::M_4271C0()
 // peek hr, temps in edi; ours swaps edi/ebx) and the 0x427600 call re-derives
 // lea [ebp+0x24] instead of reusing the buffer register. Tried: p local placement,
 // separate t locals, shared hr, HandleMessage_427600 arg spellings, permute.py (stuck at 31).
+// W10: `(char*)&buf_24` arg and `p = (char*)this + 0x24`: VC6 still CSEs the lea.
 struct IDP427200 {
     virtual void __stdcall V00(); virtual void __stdcall V04(); virtual void __stdcall V08();
     virtual void __stdcall V0C(); virtual void __stdcall V10(); virtual void __stdcall V14();
@@ -1379,10 +1380,13 @@ public:
 // turn, 'M' sync record, '>' command, 'S' speed schedule, 'C' chat/taunt,
 // 'P'/'U'/'+'/'W' pause and resume, 'K' kill player). 0 outside a session or
 // on a turn regression, else 1.
-// WIP: case '8' only (plus one movzx in 'D'): the original keeps 7 in ecx and
-// compares +0x206C in memory in both vote arms (re-testing the vote byte);
-// ours CSEs the +0x206C load into eax and uses `cmp ...,7`. Tried two plain
-// ifs, an inline condition helper. Note: the inlined FindPlayer_430F40 in 'K'
+// WIP (W10): case '8' fixed by testing data[0xc] in both arms without a
+// cached `vote` local (no jump threading; 7 lands in ecx) and the
+// array_1095[me] SIB order by an early-numbered `me` (`int me = 0;` first,
+// assigned in the && chain). Left: 'D' loads the +0x1E70 byte into eax and
+// copies to ecx (original: [data+4] into eax first, byte straight into ecx);
+// round-robin is one pick short at that line. Tried `t -= off`, unary plus.
+// Note: the inlined FindPlayer_430F40 in 'K'
 // stops VC6 holding 0 in ebp for the whole function; the open-coded search
 // with `goto found` keeps the zero register.
 extern int g_75ff38;
@@ -1397,6 +1401,7 @@ WIP_FUNC(0x4284B0)
 int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type,
                                                   unsigned char sub, char* data, int len, int from, int to)
 {
+    int me = 0;
     if (!multiplayer_10e4)
         return 0;
     switch (type) {
@@ -1406,10 +1411,9 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
     case '8': {
         if (*(int*)(data + 4) < voteCount_46b8)
             break;
-        char vote = data[0xc];
-        if (vote && !closeDlg_206c && turn_10c8 > 7) {
+        if (data[0xc] && !closeDlg_206c && turn_10c8 > 7) {
             void* scr;
-            if (!g_75ff38 && !g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C
+            if (!g_75ff38 && (me = GetMe_42D470(), !g_6645c4->array_1095[me]) && g_6645c4->world_41C
                 && !((T4284B0Opt*)g_6645c4->world_41C)->byte_29 && (scr = (void*)g_6645c4->field_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
@@ -1418,7 +1422,7 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
                 closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
                 field_4764 = 0;
             }
-        } else if (!vote && !closeDlg_206c && turn_10c8 > 7)
+        } else if (!data[0xc] && !closeDlg_206c && turn_10c8 > 7)
             array_4738[player] = *(int*)(data + 8);
         if (closeDlg_206c)
             ((T45B600Dlg*)closeDlg_206c)->SetVote_45C2F0(player, *(int*)(data + 8));
@@ -2813,20 +2817,19 @@ int C_global_66451C::M_42B9C0(int id, int p)
 
 // 0x42BA80 — count commands sent in one comm turn (sequence `seq`): a new
 // sequence restarts at 1; 255 fails with a log line; state 4 caps it at 100.
-// WIP: only diff is the restart branch: original stores the byte 1 as an
-// immediate then `mov al,1`; ours loads al first and stores al (tried return
-// N, return N = 1, bool/char returns, goto shape, int-typed counter).
+// Restart branch: the byte store is written before the seq store, so eax
+// (seq) is still live and the 1 is stored as an immediate.
 extern int g_665364;
 extern int g_665360;
 #define N42BA80 (*(unsigned char*)&g_665360)
 typedef void (__cdecl *Log3Fn_42BA80)(int h, const char* s, int v);
-WIP_FUNC(0x42BA80)
+MATCH_FUNC(0x42BA80)
 unsigned char C_global_66451C::CommandsPerTurn_42BA80(int seq)
 {
     if (seq != g_665364)
     {
-        g_665364 = seq;
         N42BA80 = 1;
+        g_665364 = seq;
         return 1;
     }
     N42BA80++;
@@ -3122,7 +3125,8 @@ int C_global_66451C::UpdateSessionStatus_42C290()
 // the 0x42DE50 call) before the +0x20BC store, ours after it. sched.sh: both
 // nodes have priority 48 and IL order decides; our +0x20BC store has a memory
 // edge to the +0x10E4 store that the original apparently lacks. Store orders,
-// field types and permute.py (4x40) did not move it.
+// field types and permute.py (4x40) did not move it. W10: SymPad scan 0..63
+// flat (not counter-sensitive).
 #ifndef MATCHED_NATIVE
 #include "gfx/C_vt61E948.hpp"
 extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
@@ -4108,26 +4112,28 @@ void C_global_66451C::M_42E120(char* s, char* name, int* num, char* rest)
 
 // 0x42E1E0 — session name: the given one, else "<name> [<own player>]"
 // after keeping `name` at +0x27D0 and the time stamp at +0x29C4.
-// WIP: original re-zeroes eax (xor) before the first strcpy although the
-// `given` test left it 0, and computes lea ebp,[+0x29C4] after localtime.
+// The second parameter is a flag (callers in C_vt6251E4 pass 0/1; the header
+// still types it char*): when set, the session name is just `name`.
+// Wave 10: fixed a logic bug (the else arm printed the flag, not `name`).
 extern "C" long __cdecl sub_5FD3A5(long* t);                 // time
 extern "C" void* __cdecl sub_5FD245(long* t);                // localtime
 extern "C" char* __cdecl sub_5FD16F(void* tm);               // asctime
 typedef int (__cdecl *Sprintf2_42E1E0)(char* buf, const char* fmt, char* a, char* b);
-WIP_FUNC(0x42E1E0)
-int C_global_66451C::SetSessionName_42E1E0(char* name, char* given)
+MATCH_FUNC(0x42E1E0)
+int C_global_66451C::SetSessionName_42E1E0(char* name, char* keep)
 {
 #ifndef MATCHED_NATIVE
-    if (!given) {
+    if (!keep) {
         strcpy((char*)this + 0x27d0, name);
         long t;
         sub_5FD3A5(&t);
-        strcpy((char*)this + 0x29c4, sub_5FD16F(sub_5FD245(&t)));
+        void* lt = sub_5FD245(&t);
+        strcpy((char*)this + 0x29c4, sub_5FD16F(lt));
         ((char*)this + 0x29c4)[strlen((char*)this + 0x29c4) - 1] = 0;
         ((Sprintf2_42E1E0)sub_5FCE14)((char*)this + 0x11fa, "%s [%s]", name, text_10f8);
         return 1;
     }
-    ((Sprintf1_42E120)sub_5FCE14)((char*)this + 0x11fa, "%s", given);
+    ((Sprintf1_42E120)sub_5FCE14)((char*)this + 0x11fa, "%s", name);
     return 1;
 #else
     return 0;
@@ -4209,24 +4215,15 @@ extern char g_62E378[];
 typedef void (__cdecl *Log3Fn_42E3E0)(int h, const char* s, int v);
 typedef void (__cdecl *Log4Fn_42E3E0)(int h, int lvl, const char* s, int v);
 
-static inline void Release_42E3E0(C_global_66451C* self, IUnk42E3E0* p)
-{
-    if (p) {
-        int n = p->Release();
-        ((Log3Fn_42E3E0)sub_4378C0)(g_669558, "Release count = %d", n);
-        ((Log4Fn_42E3E0)sub_4378C0)(self->log_160c, 8, "Release count = %d", n);
-    }
-}
 
 // 0x42E3E0 — connect through the lobby: build a DirectPlay address for the
 // service provider 0x62E3B8 from addr (an empty string when null), make it
 // the service GUID, recreate DirectPlay (CoCreateInstance) and initialise
 // the connection with that address. Returns the HRESULT (-1 out of memory).
-// WIP: register roles + frame: orig esi=this ebp=buf edi=hr (shared with the
-// Release counts) ebx=r, 0x10 frame; ours ebp=this ebx=buf (spilled, 0x14
-// frame). Tried inline release helper, (char*)&addr empty string; permute 6
-// rounds: 331 -> 326 lines.
-WIP_FUNC(0x42E3E0)
+// The Release counts reuse hr (open-coded, no helper taking `this` as a
+// separate symbol), and the Lobby Create failure is its own early return:
+// that splits hr's web so `this` outranks it for esi.
+MATCH_FUNC(0x42E3E0)
 long C_global_66451C::LobbyConnect_42E3E0(int addr)
 {
     IUnk42E3E0* lobby;
@@ -4240,37 +4237,51 @@ long C_global_66451C::LobbyConnect_42E3E0(int addr)
     size = 0x400;
     hr = sub_5ECE44(0, &lobby, 0, 0, 0);
     errors_1604->ReportError_424C20(hr, "Lobby Create");
+    if (hr < 0) {
+        free_5F90B0(buf);
+        return hr;
+    }
+    long r = lobby->QueryInterface(g_62E428, &lobby2);
+    if (lobby) {
+        hr = lobby->Release();
+        ((Log3Fn_42E3E0)sub_4378C0)(g_669558, "Release count = %d", hr);
+        ((Log4Fn_42E3E0)sub_4378C0)(log_160c, 8, "Release count = %d", hr);
+    }
+    if (!lobby2) {
+        free_5F90B0(buf);
+        return r;
+    }
+    if (r < 0) {
+        free_5F90B0(buf);
+        return r;
+    }
+    if (!addr) {
+        char none = 0;
+        r = lobby2->CreateAddress(&g_62E3B8, g_62E518, &none, strlen(&none), buf, &size);
+    } else
+        r = lobby2->CreateAddress(&g_62E3B8, g_62E518, (char*)addr, strlen((char*)addr), buf, &size);
+    if (lobby2) {
+        hr = lobby2->Release();
+        ((Log3Fn_42E3E0)sub_4378C0)(g_669558, "Release count = %d", hr);
+        ((Log4Fn_42E3E0)sub_4378C0)(log_160c, 8, "Release count = %d", hr);
+    }
+    if (r < 0) {
+        free_5F90B0(buf);
+        return r;
+    }
+    SetGuid_42F0B0(g_62E3B8);
+    if (((IUnk42E3E0*)g_665340)) {
+        hr = ((IUnk42E3E0*)g_665340)->Release();
+        ((Log3Fn_42E3E0)sub_4378C0)(g_669558, "Release count = %d", hr);
+        ((Log4Fn_42E3E0)sub_4378C0)(log_160c, 8, "Release count = %d", hr);
+    }
+    dp = 0;
+    field_2068 = CoInitialize(0);
+    hr = CoCreateInstance(g_62E398, 0, 1, g_62E378, &dp);
+    *(IDP42E3E0**)&g_665340 = dp;
     if (hr >= 0) {
-        long r = lobby->QueryInterface(g_62E428, &lobby2);
-        Release_42E3E0(this, lobby);
-        if (!lobby2) {
-            free_5F90B0(buf);
-            return r;
-        }
-        if (r < 0) {
-            free_5F90B0(buf);
-            return r;
-        }
-        if (!addr) {
-            char none = 0;
-            r = lobby2->CreateAddress(&g_62E3B8, g_62E518, &none, strlen(&none), buf, &size);
-        } else
-            r = lobby2->CreateAddress(&g_62E3B8, g_62E518, (char*)addr, strlen((char*)addr), buf, &size);
-        Release_42E3E0(this, lobby2);
-        if (r < 0) {
-            free_5F90B0(buf);
-            return r;
-        }
-        SetGuid_42F0B0(g_62E3B8);
-        Release_42E3E0(this, (IUnk42E3E0*)g_665340);
-        dp = 0;
-        field_2068 = CoInitialize(0);
-        hr = CoCreateInstance(g_62E398, 0, 1, g_62E378, &dp);
-        *(IDP42E3E0**)&g_665340 = dp;
-        if (hr >= 0) {
-            hr = dp->InitializeConnection(buf, 0);
-            errors_1604->ReportError_424C20(hr, "InitializeConnection (Join IP Game)");
-        }
+        hr = dp->InitializeConnection(buf, 0);
+        errors_1604->ReportError_424C20(hr, "InitializeConnection (Join IP Game)");
     }
     free_5F90B0(buf);
     return hr;
@@ -5299,6 +5310,9 @@ typedef void (__cdecl *Log6Fn_430170)(int h, int lvl, const char* fmt, int a, in
 // the key in edx (original edx/edi like the first scan), and the "^0" arm
 // caches 0 in edi (original pushes immediates). Tried shared/separate row
 // pointers, indexed loops, a base local, compare forms; permuter plateau 27.
+// W10: ralog: the second scan's row-pointer temp has prio 36 < key temp 40
+// (first scan 42 > 40). `field_1bb4 = found` (0 there) gives immediates but
+// reshuffles everything (67).
 WIP_FUNC(0x430170)
 void C_global_66451C::SendRecvAck_430170(int force)
 {
@@ -5854,6 +5868,9 @@ struct Pkt4312B0 {
 // the pushes before the +0x1E44 load) and the open-failure `return 0` is
 // merged with the early-out epilogue (original returns a fresh esi = 0).
 // Tried positive guard, success-first open check, store orders; permuter 36.
+// W10: root of the tail miss is arm 1's window: sched.sh gives the dpId load
+// prio 62 (above the pushes), the original issues it after `lea edx`. An
+// inline accessor or id/pkt locals did not move it.
 WIP_FUNC(0x4312B0)
 int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {
@@ -6460,7 +6477,9 @@ static inline T432470Player* Player_432470(int i)
 // WIP: 10 lines off. The +0x155 byte widens through edx (original eax after
 // loading the player into edx) and the loop-end count reload uses eax
 // (original ecx, after the +0x59C pointer bump). Tried an int getter for the
-// byte and a walking +0x59C pointer; permuter plateau 17.
+// byte and a walking +0x59C pointer; permuter plateau 17. W10: ralog shows
+// the original needs one more round-robin pick at the +0x155 line; a named
+// player local does not add it.
 WIP_FUNC(0x432470)
 int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
 {

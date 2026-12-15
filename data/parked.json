@@ -1447,5 +1447,50 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x460D40": {
+  "file": "Source/gfx/draw_area.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "frame homes: locals in different dead-param slots",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x42C2A0": {
+  "file": "Source/game/C_global_66451C.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "mov ecx,ebp vs store tie at sched priority 48; SymPad flat",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x495AD0": {
+  "file": "Source/ui/Path_496480.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "equal-priority spill-reload order; SymPad flat; 3+ sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x495880": {
+  "file": "Source/ui/Path_496480.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "merge-loop exit tail-duplication layout",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x526550": {
+  "file": "Source/sim/C_cluster_525610.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "un-cross-jumped jg tails + frame slot; 4 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

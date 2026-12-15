@@ -60,44 +60,20 @@ struct DDObj {
 // otherwise the driver object is told the new 8-bit palette index.
 // Looks like DirectDraw: fn_74 is IDirectDrawSurface::SetColorKey(DDCKEY_SRCBLT,
 // &DDCOLORKEY{flag, flag}).
-// WIP: differs only in the 3 failure jumps (je/je/jne at +0x20/+0x26/+0x30).
-// The original lays out [main path, call, exit, 0xff block + dup'd exit] and
-// they hit the exit right after the call. Ours always puts the exit block last,
-// after the 0xff block, so they jump to +0x59. Tried, all give the same 3
-// bytes: if/else either way round, early returns, goto either way, switch,
-// do/while(0)+break, while/for, nested or || guards, an inline helper, a real
-// COM virtual. Not the compiler: SP3 (c2.dll 12.00.8447, the rich header's
-// version) gives the same 3 bytes for every variant.
-// More tries, same 3 bytes: split `if (mode) FC = flag; else {FC = 0xff; return;}`
-// then the checks (and early-return form), explicit `return` at the end of the
-// then-block, `int r = call; if (r) return;`, `(field_EC = mode) != 0`,
-// bool temp, nested ifs via local DDObj* copies, function-scope entries,
-// unsigned long[2] from field_FC, `FC = (uchar)mode - 1`, #pragma optimize
-// a/w/p. Worse: ctor-initialised CK struct (+1 byte; with a dtor +51 for the EH
-// frame), per-branch field_EC stores, goto-to-tail / zero-first (put the 0xff
-// block first), optimize g/y/s off/on. Note: the fail jumps target the
-// epilogue copy right after the call; ours targets the copy after the 0xff block.
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x460EC0)
+// The original re-tests `mode` after the store: VC6 jump-threads the 0xff
+// arm past the (known false) second test, giving it its own exit copy.
+MATCH_FUNC(0x460EC0)
 void TDrawArea::SetMode_460EC0(int mode, unsigned char flag)
 {
     ColorKeyOn_EC = mode;
-    if (mode) {
-        ColorKey_FC = flag;
-        if (Surface_3C != 0) {
-            if (DrawSystem_0 != 0) {
-                if (DrawSystem_0->type_3C == 2) {
-                    int entries[2];
-                    entries[0] = flag;
-                    entries[1] = flag;
-                    Surface_3C->lpVtbl->fn_74(Surface_3C, 8, entries);
-                }
-            }
-        }
-        return;
+    if (mode) ColorKey_FC = flag;
+    else ColorKey_FC = 0xff;
+    if (mode && Surface_3C != 0 && DrawSystem_0 != 0 && DrawSystem_0->type_3C == 2) {
+        int entries[2];
+        entries[0] = flag;
+        entries[1] = flag;
+        Surface_3C->lpVtbl->fn_74(Surface_3C, 8, entries);
     }
-    ColorKey_FC = 0xff;
-    return;
 }
 
 // DirectDraw surface description / blit-effects blocks used by the surface
@@ -808,35 +784,17 @@ void TDrawArea::SetClipRect_460660(const int* rect)
 // TClipSpan`: the memory must be freed if the ctor throws, and only /GX makes
 // VC6 emit that frame.
 //
-// WIP: 310/310 bytes, same instructions; only the registers VC6 picks for the
-// call-argument preloads differ (a free-register "rotation phase"). Original
-// vs ours: first temp field_50->eax vs ecx; ctor args Height/W -> ecx,edx vs
-// edx,ecx; SetRect args bottom/right/top/left -> eax,ecx,edx,eax vs
-// edx,eax,ecx,edx; loop ClipSpan right/left -> ecx,edx vs eax,ecx; tail1
-// field_CC -> eax vs edx; tail2 -> ecx vs eax (and the original schedules
-// `pop edi` before the field_D0 store, so its fs restore reads [esp+4]).
-// Tried, all leave the phase: operand order (Height != field->field_50 both
-// ways; swap fixes load order only), for/++y/while/do-while loop forms
-// (identical output), nested ifs, `if (!field_CC)`, local TClipSpan* copies
-// (worse), moving definitions into address order (no effect), the full SP3
-// VC98 tree (c2.dll 12.00.8447 - identical output to SP5). Struct/layout and
-// callees verified against the asm; only allocation differs.
-// More tries, all keep the phase (25 diff lines): callee return types int /
-// uchar / TClipSpan* for Begin/SetRect/ClipSpan, a dead `int dummy = Width`,
-// `TClipSpan* s = new ...; field_CC = s;`, function-scope y + while,
-// `register int y`, a 4-int CRect member set field-by-field from a by-value
-// CRect param (whole-struct `Clip = r` is +5 bytes, worse), #pragma optimize
-// w (same), a/g/y/t/s (all worse). Reversed param-store order and an `old`
-// local are worse. The arg-preload registers are offset by one in the
-// eax/ecx/edx rotation from the first ctor-arg load onward.
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x460740)
+// The span-row read goes through an inline getter (on the right of the
+// compare): it moves the round-robin pick to the field_50 load, which lines up
+// every later argument preload.
+static inline int SpanRows_460740(TClipSpan* s) { return s->field_50; }
+MATCH_FUNC(0x460740)
 void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 {    ClipLeft = left;
     ClipTop = top;
     ClipRight = right;
     ClipBottom = bottom;
-    if (ClipSpans_CC != 0 && Height != ClipSpans_CC->field_50) {
+    if (ClipSpans_CC != 0 && Height != SpanRows_460740(ClipSpans_CC)) {
         delete ClipSpans_CC;
         ClipSpans_CC = 0;
     }
@@ -866,9 +824,8 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
                            int sl, int st, int sw, int sh, int a14, int a15, int a16);
 extern int g_66c9b0;
 extern int g_66c9b4;
-// WIP: 864 vs 865 bytes. Left: (1) `lea ebx,[ecx+edi]` for l+w (ours
-// [edi+ecx]; `w + l`, `Width < l + w`, `l + w - 1 >= Width`, swapping the two
-// clamps don't fix it); (2) in the Blt tail VC6 hoists 0 into edi (`xor edi,edi`,
+// WIP: 864 vs 865 bytes. (1) `lea ebx,[ecx+edi]` for l+w: fixed in W10 by a
+// dead `l = 0;` first reference (commutative add order); (2) in the Blt tail VC6 hoists 0 into edi (`xor edi,edi`,
 // `push edi`, `cmp eax,edi`) where the original uses immediates/`test`. Dropping
 // one zero use (the first g_66c9b4 = 0) removes the hoist, so it's a use-count
 // threshold. Tried: volatile/long/unsigned/void* globals, an int fx param, a
@@ -876,7 +833,8 @@ extern int g_66c9b4;
 // one fixed the branch targets). Merging the two GDI calls into if/else with
 // one shared `g_66c9b4 = 0` removed the same hoist there.
 // Bucket CONST (docs/wip_analysis.md): 3 dword uses of 0 in a region put it in a
-// register. Scripts/permute.py: no exact form.
+// register. Scripts/permute.py: no exact form. W10: an inline DDCheck helper
+// for the hr tail keeps the hoist.
 WIP_FUNC(0x460880)
 void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
 {
@@ -884,6 +842,7 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
         if (Bits == 0 || dst == 0 || dst->Bits == 0)
             return;
         int l, t, w, h;
+        l = 0;
         if (rect == 0) {
             w = Width;
             h = Height;

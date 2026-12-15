@@ -428,6 +428,9 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
 // d->sprite_04, short sf), not exact and not kept.
 // Bucket CONST (docs/wip_analysis.md).
 // Wave 5: `n >= 1` (35 -> 34); the zero const still takes esi before n.
+// W10: the loop path really returns i (eax = i at exit, like 0x525E50);
+// writing it (`int i` + `i = 1` + `return i`) costs 38-41, so the body
+// still falls off the end there.
 WIP_FUNC(0x525D20)
 int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9)
 {
@@ -584,12 +587,9 @@ int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* m
 
 // 0x526350 — grow the (minx, miny, maxx, maxy) box by this record's frame
 // box at (ox, oy), mirrored when the facing maps to a flipped frame.
-// WIP (20 lines): mirrored branch only; original negs x0 in ecx then copies
-// to esi, ours negs in esi. Add order l,y0,r,y1 fixed the rest; tried swap
-// temp, ternaries, inverted test, in-place x0/x1.
-// Wave 5: swap-temp/in-place/l,r-preinit forms of the mirror all 20+ (no gain).
-// W7-6: SymPad scan 0..63: no change.
-WIP_FUNC(0x526350)
+// The mirror swaps x0/x1 in place through a negated temp (`t = -x0`); the
+// l/r locals of earlier attempts gave neg-in-esi instead of neg ecx + copy.
+MATCH_FUNC(0x526350)
 int C_cluster_525610::Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy)
 {
     int frame;
@@ -599,24 +599,21 @@ int C_cluster_525610::Bounds_526350(short* minx, short* miny, short* maxx, short
     int x0, y0, x1, y1;
     if (!Box_526060(&x0, &y0, &x1, &y1, frame))
         return 0;
-    int l, r;
     if (mir) {
-        r = -x0;
-        l = -x1;
-    } else {
-        r = x1;
-        l = x0;
+        int t = -x0;
+        x0 = -x1;
+        x1 = t;
     }
-    l += ox;
+    x0 += ox;
     y0 += oy;
-    r += ox;
+    x1 += ox;
     y1 += oy;
-    if (l < *minx)
-        *minx = l;
+    if (x0 < *minx)
+        *minx = x0;
     if (y0 < *miny)
         *miny = y0;
-    if (r > *maxx)
-        *maxx = r;
+    if (x1 > *maxx)
+        *maxx = x1;
     if (y1 > *maxy)
         *maxy = y1;
     return 1;
@@ -728,6 +725,8 @@ char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
 // end (33 -> 22 lines). Left: the two x-range `jg` are not cross-jumped (the
 // original's mirrored arm jumps to the other arm's jg) and f sits between
 // x1 and y0 (orig after y1). Splitting the other tests changes nothing.
+// W10: the 0x526350 in-place mirror swap (t = -x0) gives 41; all four tests
+// split into single ifs: 36 (same).
 WIP_FUNC(0x526550)
 char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
 {

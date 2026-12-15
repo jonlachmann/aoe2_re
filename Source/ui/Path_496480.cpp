@@ -576,7 +576,8 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
 // do-while's exit is `jne top; jmp done` in ours, so dupB copies the 14-byte
 // return there; the original has `je done; jmp top` (no copy). Tried
 // for(;;)+if-goto, goto-again (both polarities), two returns, the hit block
-// after NEW in source (moved up): all identical or worse.
+// after NEW in source (moved up): all identical or worse. W10: an explicit
+// `return found;` after the merge loop: worse (33).
 WIP_FUNC(0x495880)
 int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
 {
@@ -703,7 +704,8 @@ static inline float Abs_495AD0(float v)
 // preheader (sched window: data, obsI, vert at equal prio, IL order). ralog
 // colours obsI web 1/2 (prio -2) before vert (-8); orig needs vert first
 // (equal prio would do: vert's tie 49 > 48). Nested ifs/continue/re-indexed
-// m: no change.
+// m: no change. W10: SymPad scan 0..63 flat. (match.py counts the 4 masked
+// `fcomp [g_61d998]` lines as diffs: capstone prints the zero disp as "[0]".)
 WIP_FUNC(0x495AD0)
 Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
 {
