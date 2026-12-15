@@ -1117,3 +1117,11 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   its slot (0x4E3D00).
 - Check callee argument semantics in "logic complete" WIPs: 0x4E68A0/0x4E6680 passed the object where
   the original passes the record (`&(*plist)[i]`); fixing it removed 60-80 diff lines each.
+- for(;;)/while loops that set a flag get rotated and VC6 threads the exit on the known constant;
+  `do { s = Next(); if (s) {...; any = 1;} } while (s);` keeps the original's unrotated
+  `mov bl,1; jmp head` shape (0x58EF30).
+- When x87 operand order won't follow source order, an inline accessor on one operand sets it
+  (`amt * Rate(c)`, `Val(have) * c->rate`; 0x58BF30). A small memset whose original is folded
+  dword stores is a plain byte loop (0x58E700).
+- BFS neighbour visits: inline helpers with an (nx, ny) signature, reading the mark byte once in the
+  helper, reproduce the spilled address (0x486210, 292 -> 41).

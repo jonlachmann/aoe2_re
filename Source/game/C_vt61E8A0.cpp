@@ -1624,6 +1624,8 @@ void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
 // struct (with and without ctor), pt at function scope / 4 bytes, store via a
 // pointer local, inline fill/send helpers, named id/obj locals: no change.
 // `int n = cmd[2];` before the count clear fixed the zero register (esi).
+// w8 sched: the pt[2]=0 store has p12 (no succs but the call); the original
+// issues it before the owner load (p32), so it had a mem/height term we lack.
 WIP_FUNC(0x43C1A0)
 void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 {
@@ -2025,6 +2027,8 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
 // `mov edi,cmd; ...; add edi,8`, object in esi with a late `push esi`; ours
 // ids in esi, object in edi). Rest matches modulo that. Tried: ids before n,
 // pointer walk vs index, function-scope object; permute.py: 34 lines left.
+// w8 ralog: o (prio 64) avoids esi because of an esi-only `this` piece
+// (prio 61); ids (prio 31) is coloured last.
 WIP_FUNC(0x43CEC0)
 void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
 {
@@ -2602,6 +2606,8 @@ void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
 #ifndef MATCHED_NATIVE
 // Sweep 2: permuter --loose --types no gain; flipped / cached-settings forms
 // of the second +0x534 check: no change.
+// w8: original evaluates comm->cmdLog first (rr edx) in the 2nd check but
+// world first in the 1st; int/short locals, inline LocalId, unary +: no change.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x43E480)
 void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)

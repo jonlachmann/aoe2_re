@@ -592,5 +592,68 @@
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x41AC60": {
+  "file": "Source/app/C_vt61DE70.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "gfx split eax->edi only in the original; all g/g2/frames forms tried",
+  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x43E480": {
+  "file": "Source/game/C_vt61E8A0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "comm-first evaluation in the 2nd +0x534 check; no source form",
+  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x43C1A0": {
+  "file": "Source/game/C_vt61E8A0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "pt[2]=0 store scheduled too low; struct/pointer/order forms fail",
+  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x43C410": {
+  "file": "Source/game/C_vt61E8A0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "pt[2]=0 store scheduled too low (as 0x43C1A0)",
+  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x58D4E0": {
+  "file": "Source/sim/C_vt62AAE0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "x87 operand order fixed by C2's operand-ordering key",
+  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4FF020": {
+  "file": "Source/ui/C_vt6258F8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "one SIB byte decided by compiler-temp ids (key 0x1fc80 vs 0x16dc0)",
+  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4B8FA0": {
+  "file": "Source/ui/C_pnl_scbr.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "body relies on a volatile stand-in; can't be promoted as written",
+  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

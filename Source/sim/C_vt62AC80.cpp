@@ -91,6 +91,9 @@ public:
 // loads ecx/edx/eax (original eax/ecx/edx, stored in call order). Alone in a
 // scratch TU &p_804/&p_810 also swap edi/ebp. Tried: all 6 orders of the
 // p_810/p_814/p_804 zero stores, named GetStr result, world local, void 4AF870.
+// w8: the original makes one more rr pick between GetStr and Show (both
+// Show and colour picks are one ahead); == 0 test, W() getter, direct p_80c
+// stores: no gain.
 WIP_FUNC(0x58EA60)
 C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     : B58EA60_4B0F30("Objective Dialog")
@@ -225,9 +228,6 @@ C_vt62AC80_58EE60::~C_vt62AC80_58EE60()
 // instructions (title 0x2AA0, string 0x2A9F, history text 1); mode 0 lists
 // the trigger objectives (title 0x2A9E; is2 rows highlighted), or the
 // history text 0 when there are none.
-// WIP: VC6 threads our 'any' flag into a rotated, duplicated loop head (no
-// bl flag, no ebp zero, mode-1 pushes 0 via ebx); original keeps an unrotated
-// loop with `mov bl,1; jmp head`. Tried int/char flag, scopes of is2.
 // local view kept: pnl_txt (slot +0xF8 set title, 0x4BD5E0 clear,
 // 0x4BA810/0x4BA7C0 word-wrap append) and the world fields have no header.
 class T58EF30Txt {
@@ -247,7 +247,10 @@ public:
 };
 class T58EF30Hist { public: char* GetStr_4CFA00(int which); };
 struct T58EF30World { char pad_00[0x6c]; T58EF30Hist* hist_6c; char pad_70[0x298 - 0x70]; S5BFCC0* trig_298; };
-WIP_FUNC(0x58EF30)
+// The trigger loop is a do/while (no rotation, `any` kept in bl); the two
+// GetStr chains go through an inline world getter (cross-jump point).
+static inline T58EF30World* W_58EF30() { return (T58EF30World*)g_6645c4->world_41C; }
+MATCH_FUNC(0x58EF30)
 void C_vt62AC80::M_58EF30(int mode)
 {
 #ifndef MATCHED_NATIVE
@@ -256,7 +259,7 @@ void C_vt62AC80::M_58EF30(int mode)
         ((T58EF30Txt*)p_804)->Clear_4BD5E0();
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
         ((T58EF30Txt*)p_804)->WordWrapAppendId_4BA7C0(0x2a9f, 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->GetStr_4CFA00(1), 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(W_58EF30()->hist_6c->GetStr_4CFA00(1), 0, 0);
     } else {
         ((T58EF30Txt*)p_800)->SetTitle_F8(0x2a9e);
         ((T58EF30Txt*)p_804)->Clear_4BD5E0();
@@ -269,21 +272,22 @@ void C_vt62AC80::M_58EF30(int mode)
             int st[3];
             st[0] = 0;
             st[2] = 0;
-            for (;;) {
-                char* s = tr->Next_5C0850(&is2);
+            char* s;
+            do {
+                s = tr->Next_5C0850(&is2);
                 st[1] = is2 != 0;
-                if (!s)
-                    break;
-                ((T58EF30Txt*)p_804)->Hook_4BA810(s, st, 1);
-                st[1] = 0;
-                ((T58EF30Txt*)p_804)->Hook_4BA810(" ", st, 1);
-                any = 1;
-            }
+                if (s) {
+                    ((T58EF30Txt*)p_804)->Hook_4BA810(s, st, 1);
+                    st[1] = 0;
+                    ((T58EF30Txt*)p_804)->Hook_4BA810(" ", st, 1);
+                    any = 1;
+                }
+            } while (s);
             if (any)
                 return;
         }
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->GetStr_4CFA00(0), 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(W_58EF30()->hist_6c->GetStr_4CFA00(0), 0, 0);
     }
 #endif
 }

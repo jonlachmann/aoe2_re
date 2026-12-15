@@ -409,6 +409,8 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
 // Remaining diff: scheduling of the b->b21c store vs the 0x43E710 pushes and
 // the final loop's count copy register (ecx vs edx). Tried bid/flag locals,
 // &ids[0], pointer-walk loop; an `id` local in the last loop fixed its body.
+// w8: the original makes one round-robin pick fewer here (the c->ids lea gets
+// eax with cl still live); bid/comma/ids-local/char* store forms: no change.
 class T58B050Obj {
 public:
     VD10(a) VD10(b) VD10(c) VD10(d)
@@ -1103,9 +1105,8 @@ void C_vt62AAE0::Do107_58BEA0(unsigned char* c)
 // amount is positive) is charged on top and both are capped by the sender's
 // stock. Updates the tribute statistics (0x35/0xAF/0xAB, per-player 0x66../
 // 0x9C..), notifies the game (msg 7) and the receiver (slot +0x11C).
-// WIP: only the two fee products differ: the original loads rate before amt
-// (fld [c+8]; fmul amt) and *have before rate; ours the other way round for
-// either source order (also tried a ternary amt, have as base+offset).
+// The two fee products take their operand order from inline accessors:
+// amt * Rate() loads rate first, Val(have) * rate loads *have first.
 extern float g_61c584;
 extern double g_61c690;
 struct T58BF30Cmd {               // command 108 (0x6C): tribute
@@ -1133,7 +1134,9 @@ public:
     void Do108_58BF30(T58BF30Cmd* c);
 };
 
-WIP_FUNC(0x58BF30)
+static inline float Rate_58BF30(T58BF30Cmd* c) { return c->rate; }
+static inline float Val_58BF30(float* p) { return *p; }
+MATCH_FUNC(0x58BF30)
 void Cv_58BF30::Do108_58BF30(T58BF30Cmd* c)
 {
     float tax = 0.0f;
@@ -1143,10 +1146,10 @@ void Cv_58BF30::Do108_58BF30(T58BF30Cmd* c)
     else
         amt = 0.0f;
     if (amt > g_61c690)
-        tax = amt * c->rate;
+        tax = amt * Rate_58BF30(c);
     float* have = &world_4->players_4c[c->from]->attr_a8[c->res];
     if (amt + tax > *have) {
-        tax = c->rate * *have;
+        tax = Val_58BF30(have) * c->rate;
         amt = *have - tax;
     }
     world_4->players_4c[c->to]->Notify_78(c->res, amt, 0);
@@ -1759,6 +1762,8 @@ public:
 // pushes early; pos-3 `type->f34 + T->f34` loads T first). Tried sum /
 // split / temp / double-cast / inline-assign-in-args forms and
 // Scripts/permute.py (climb + pragmas): no exact form.
+// w8: pos-3 order is the tree-reshape key (operand order invariant to source
+// order, accessor, parens, += chain); pos-2 parens/one-expression: no change.
 WIP_FUNC(0x58D4E0)
 void C_vt62AAE0::Do126_58D4E0(unsigned char* c)
 {
@@ -2492,11 +2497,9 @@ void C_vt62AAE0::Send114_58E6A0(int id)
 
 // 0x58E700 — command 0x73: flare at object id / (x, y) for every player
 // slot (1..8) whose 0x422210 index is set and 0x664524 flags.
-// WIP: the original keeps id in ebx and spills `this` (ours the reverse) and
-// zeroes the flags through `lea eax, [esi+9]`. Tried a flags pointer local,
-// p->on + 1, Get(p->id), an id copy.
-#pragma intrinsic(memset)
-WIP_FUNC(0x58E700)
+// The flag clear is a plain byte loop sharing i with the scan (memset gave
+// `lea eax,[esi+9]` and swapped the id/this and i/k registers).
+MATCH_FUNC(0x58E700)
 void C_vt62AAE0::Send115_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
 {
     T62AAE0XCmd73* p = (T62AAE0XCmd73*)sub_5F8FF0(1, 0x20);
@@ -2508,8 +2511,10 @@ void C_vt62AAE0::Send115_58E700(unsigned char player, unsigned char snd, int id,
     p->id = id;
     p->player = player;
     p->snd = snd;
-    memset(&p->on[1], 0, 8);
-    for (int i = 1; i < 9; i++) {
+    int i;
+    for (i = 1; i < 9; i++)
+        p->on[i] = 0;
+    for (i = 1; i < 9; i++) {
         int k = g_6645c4X->M_422210(i);
         if (k > 0 && g_664524->GetChatTo_422D70(i))
             p->on[k] = 1;
@@ -2517,7 +2522,6 @@ void C_vt62AAE0::Send115_58E700(unsigned char player, unsigned char snd, int id,
     T62AAE0XObj* o = world_4x->Get_5EA420(id);
     Submit_43D4A0(p, 0x20, o ? o->owner_c->f9c : 0);
 }
-#pragma function(memset)
 
 struct T62AAE0XC78 {              // 0x78, 0x14 + 4*n bytes
     char kind; unsigned char count; char pad2[2];

@@ -13,6 +13,10 @@ typedef C_cluster_483790_Cell Cell483790;
 // keeps the level width in ebp and spills the column counter j to the dead
 // n slot; ours keeps j in ebp and spills the width. Tried for/while j loops,
 // reusing n as j, function-scope i/j, >>3<<3 rounding, levelH[i] bound.
+// (Note: left = original keeps j in ebp and spills w8.) w8: lowering w8's
+// weight (levelMaxX = levelW[i] - 1 and new(levelW[i] * 4)) gives j ebp and
+// the w8 spill exactly (25 lines) but re-reads levelW; for-increment form,
+// w8 = levelW[i] >> 1: worse.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4834F0)
 C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_cluster_483790_World* w, float* costs, int n)
@@ -693,6 +697,8 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // edx, i in edi, y1 in ebx and spills a dead size+y0 temp into the level slot;
 // ours swaps eax/edx and ebx/edi. Tried y0-first order, x/y <<= level on the
 // params, `<` bounds, a yEnd temp, inline 1<<level.
+// w8: `int j = size + y0` / `level = size + y0` for the dead store: removed by
+// VC6, no change.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
@@ -1174,6 +1180,8 @@ C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag
 // the p counter, and keeps b in al ([esp+12]) for the &1 test; ours folds
 // res into a pointer IV and copies b to dl. The run walk and the direction
 // pick match. Tried p = 1..8 with res[p], permute.py (114 -> 98 lines).
+// w8: ours folds bit = (b&1)<<p to `mov bl,1` (equality propagation), the
+// original shifts al; lo local / bit before the test: worse.
 struct C_cluster_483790_Run {    // 0x1C bytes
     int count;                   // +0x00
     unsigned char occ;           // +0x04
@@ -1469,10 +1477,30 @@ char C_cluster_483790::Passable_4861C0(int x, int y)
 // through passable tiles (flag) or through the top-level cell's side bits
 // (!flag), queuing tiles without that blocker bit; finally keep in +0x120
 // only the blocker bits of reached tiles.
-// WIP (1200 vs 1171): the original computes y + 1 once at the top of the
-// queue loop (spilled to [esp+1c]) and forms x - 1 / x + 1 / y - 1 with lea
-// before the mark test (reused as the Passable/NewNode argument); ours
-// folds them into the addressing modes. First draft, not iterated further.
+// Neighbour visits go through inline helpers taking (nx, ny): TryP (flag:
+// mark test, Passable, visit) and TryA (!flag: mark byte read once, &mark
+// CSE spilled to the 4th frame slot); y + 1 is a named local.
+// WIP (w8, 41 lines, 1 byte long): only the flag-branch y - 1 visit differs:
+// the original loads mark[x] before `lea eax,[edi-1]` in the test and after it
+// in the update (ours the reverse, and [ecx+eax] vs add+[ecx]). Tried an
+// inline visit (88), a ym local, a (ny, nx) helper, 1..7 dead pads.
+static inline void TryP486210(C_cluster_483790* self, int nx, int ny, unsigned char bit)
+{
+    if (!(self->mark[nx][ny] & bit) && self->Passable_4861C0(nx, ny)) {
+        self->mark[nx][ny] += bit;
+        if (!(self->block[nx][ny] & bit))
+            self->Insert_484D80(&self->open, self->NewNode_484DE0(nx, ny, 0, 0, 0, 0, 0, 0, 0), 1);
+    }
+}
+static inline void TryA486210(C_cluster_483790* self, int nx, int ny, unsigned char bit,
+                              unsigned char a, unsigned char m)
+{
+    if (!(self->mark[nx][ny] & bit) && (a & m)) {
+        self->mark[nx][ny] += bit;
+        if (!(self->block[nx][ny] & bit))
+            self->Insert_484D80(&self->open, self->NewNode_484DE0(nx, ny, 0, 0, 0, 0, 0, 0, 0), 1);
+    }
+}
 #pragma intrinsic(memset)
 WIP_FUNC(0x486210)
 void C_cluster_483790::Pass_486210(char flag)
@@ -1488,53 +1516,30 @@ void C_cluster_483790::Pass_486210(char flag)
         mark[cx][cy] += bit;
         while (open.next) {
             Node483790* n = open.next;
-            int x = n->x;
             int y = n->y;
+            int x = n->x;
+            int y1 = y + 1;
             unsigned char a = n->cell->a;
             open.next = n->next;
             Insert_484D80(Spare(), n, 1);
             if (flag) {
-                if (x > 0 && !(mark[x - 1][y] & bit) && Passable_4861C0(x - 1, y)) {
-                    mark[x - 1][y] += bit;
-                    if (!(block[x - 1][y] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x - 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
-                if (x < maxX && !(mark[x + 1][y] & bit) && Passable_4861C0(x + 1, y)) {
-                    mark[x + 1][y] += bit;
-                    if (!(block[x + 1][y] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x + 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
-                if (y > 0 && !(mark[x][y - 1] & bit) && Passable_4861C0(x, y - 1)) {
-                    mark[x][y - 1] += bit;
-                    if (!(block[x][y - 1] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x, y - 1, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
-                if (y < maxY && !(mark[x][y + 1] & bit) && Passable_4861C0(x, y + 1)) {
-                    mark[x][y + 1] += bit;
-                    if (!(block[x][y + 1] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x, y + 1, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
+                if (x > 0)
+                    TryP486210(this, x - 1, y, bit);
+                if (x < maxX)
+                    TryP486210(this, x + 1, y, bit);
+                if (y > 0)
+                    TryP486210(this, x, y - 1, bit);
+                if (y < maxY)
+                    TryP486210(this, x, y1, bit);
             } else {
-                if (x > 0 && !(mark[x - 1][y] & bit) && (a & 2)) {
-                    mark[x - 1][y] += bit;
-                    if (!(block[x - 1][y] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x - 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
-                if (x < maxX && !(mark[x + 1][y] & bit) && (a & 4)) {
-                    mark[x + 1][y] += bit;
-                    if (!(block[x + 1][y] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x + 1, y, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
-                if (y > 0 && !(mark[x][y - 1] & bit) && (a & 1)) {
-                    mark[x][y - 1] += bit;
-                    if (!(block[x][y - 1] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x, y - 1, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
-                if (y < maxY && !(mark[x][y + 1] & bit) && (a & 8)) {
-                    mark[x][y + 1] += bit;
-                    if (!(block[x][y + 1] & bit))
-                        Insert_484D80(&open, NewNode_484DE0(x, y + 1, 0, 0, 0, 0, 0, 0, 0), 1);
-                }
+                if (x > 0)
+                    TryA486210(this, x - 1, y, bit, a, 2);
+                if (x < maxX)
+                    TryA486210(this, x + 1, y, bit, a, 4);
+                if (y > 0)
+                    TryA486210(this, x, y - 1, bit, a, 1);
+                if (y < maxY)
+                    TryA486210(this, x, y1, bit, a, 8);
             }
         }
     }

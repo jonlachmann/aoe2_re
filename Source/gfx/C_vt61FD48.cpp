@@ -407,6 +407,7 @@ public:
 // global temp in the dead `who` register). Tried &buf[0], (char*)&buf, a
 // pointer local, an inline command helper, block-scoped buffers, buf[64]
 // and permute.py (8x60): no change.
+// w8: `char* s = strcpy(buf, ...)` as the argument: 94 lines (worse).
 WIP_FUNC(0x44E450)
 int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
 {

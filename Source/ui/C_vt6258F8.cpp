@@ -3651,6 +3651,9 @@ void C_vt6258F8::StoreSettings_4FED00()
 // local or id loop (those drop the hoist: frame 0x15C), continue-guard.
 // w2: i + 0x27f6 arg, i < 14, 1 == flag, 15 >= i, ++i, (flags-0x27f6)[id]:
 // no change (i < 14 / i < 16 slightly worse).
+// w8 opdump5: add(temp i+0x27f6 id 0x3f2 key 0x1fc80, hoisted base id 0x5b7
+// key 0x16dc0): the larger key goes first. Temp ids +14..+584 would flip it;
+// an early `int i = 0` first reference: no change.
 // Bucket SIB (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4FF020)
 void C_vt6258F8::ReadSettings_4FF020()
