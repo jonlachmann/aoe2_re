@@ -1168,5 +1168,77 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x560E10": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "switch compare tree roots at 0xE8 vs original 0x15; several sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x562F20": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "cross-jump: original merges 0x6D/0x2D exits into 0x9F's copy; no comparison logged at the 4-pred join",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x565E30": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "frame layout: ours reuses dead param homes; padding scan flat",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x55E710": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "frame layout: cx/cy in x/y param homes; padding scan flat",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x55D920": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "load folded into the add; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x563200": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "byte/dx coalescing; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x55CD10": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "scheduler register choice; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x566500": {
+  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "i*24 temp outranks counter i for ebx; 2 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

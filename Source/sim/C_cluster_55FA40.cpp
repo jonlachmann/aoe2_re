@@ -999,6 +999,7 @@ public:
 // W8: first divergence +0x2FA: the `v = list_2e0.count` store is scheduled after the pushes
 // (orig before the lea, which then reuses eax); the extra pick rotates eax/ecx/edx for the rest.
 // Tried an int* store, `&(v = ...)`, n for the counts: no change.
+// W9: a block-scoped `int c` for the count: 65 (frame +4); pad scan: flat.
 WIP_FUNC(0x55CD10)
 T_55CD10::~T_55CD10()
 {
@@ -1184,11 +1185,13 @@ class V55D580 : public C_cluster_55FA40 {
 public:
     int Update_55D580(int a1);
 };
-// WIP: logic complete; register roles in the tile scan differ: the original
-// keeps x in esi, y in ebx, x*0x1C in edi and spills the y*4 row offset
-// ([esp+0x14]); ours gives y*4 ebx and spills y (ralog: the y*4 temp prio 204
-// beats y at 120). Tried y-first reads, an unsigned char terrain, tiles->x
-// args to 0x5DDB50.
+// WIP (50 diff lines, was 121): W9 `int cx = x*4/width` local makes the cell
+// index evaluate x-first like the original (fixed y/y*4 roles and the idiv
+// order). Left: x and the x*0x1C row temp swap esi/edi (ralog: temp prio 266
+// beats x 260 in the loop-head block, one more x use there would flip it),
+// and the j loop's `mov eax,esi; add eax,edx; cmp byte [eax+0xd],1` (ours
+// `mov cl,[esi+edx+0xd]; lea eax; cmp cl,1`, same shape as 0x55D920's miss).
+// Earlier: y-first reads, an unsigned char terrain, tiles->x args.
 WIP_FUNC(0x55D580)
 int V55D580::Update_55D580(int a1)
 {
@@ -1206,8 +1209,10 @@ int V55D580::Update_55D580(int a1)
             int y = tiles->y;
             char zone = zones->Zone_5DDB50(x, y);
             int terrain = map->rows_8e8c[y][x].terrain_5;
-            if (width_2ac != -1)
-                cells_1084[x * 4 / width_2ac][y * 4 / height_2b0].f0++;
+            if (width_2ac != -1) {
+                int cx = x * 4 / width_2ac;
+                cells_1084[cx][y * 4 / height_2b0].f0++;
+            }
             grid_300.Set_4736C0(x, y, 0);
             Tile55D580* t = &map->rows_8e8c[y][x];
             int c = 0;
@@ -1288,6 +1293,8 @@ void S55SetBulk::SetInt_55D910(int v)
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // W8: opdump5 at the reshaping boundary already has IV first (key 0x1AD00 > load 0x18007), as
 // the original needs; the miss is the load being folded into the add in lowering, not SIB order.
+// W9: an `int* p` for the first field: no change; pad scan 0..63: flat. The same
+// `mov eax,load; mov ecx,IV; add ecx,eax` shape is 0x55D580's open j-loop miss.
 WIP_FUNC(0x55D920)
 int C_cluster_55FA40::Save_55D920(int fd)
 {
@@ -1523,7 +1530,9 @@ public:
 // frame layout differs: the original's frame is 4 bytes larger and reuses
 // dead param homes (left flag / best in y's, dir%4 / i in x's, j in id's);
 // the sector search keeps best in memory with ebp walking +0x1088 (ours: best
-// in ebp, a cell pointer in ebx).
+// in ebp, a cell pointer in ebx). W9 listing: ours puts cx/cy in the x/y
+// homes (orig: own slots at entry-8/-4, left in y's, dir%4 in x's); cx/cy or
+// flags declared first, block-scoped flags, pad scan: no change.
 WIP_FUNC(0x55E710)
 int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
 {
@@ -1970,6 +1979,12 @@ public:
 // shares the int->float temp, fy and the 1000*cnt temp in one slot and fx/d
 // in another); loop bounds are `add eax,-2` in the original (ours `sub 2`,
 // also with `w - 1 - 1`); the own_f0 loads schedule before the memset there.
+// W9 (117): an `int ft` index local puts the types_74/world_8c loads after the
+// memset like the original; the tbl_60[ft] load still follows the pushes (a
+// whole `tbl_60[..]` local: 119). `add eax,-2` not reproduced by `+ -2`,
+// unsigned, `i + 2 < w` (cmp 3), `i + 1 < w - 1`, an inline MaxX() - 1;
+// matched originals with `add r,-K` (0x5294D0, 0x4B7170) subtract from a sum.
+// Also: cnt spills to [esp+0x50] (orig keeps it in bl), the frame's extra slot.
 WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
@@ -1985,8 +2000,9 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     float bestD = -1.0f;
     float fbD = 3.402823466e+38f;
     int tmp;
+    int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->f6e;
     Water55F200* water = map->bodies_8eec->Build_5EC5D0(
-        ((Player55F200*)player_100)->own_f0->world_8c->tbl_60[((Player55F200*)player_100)->own_f0->types_74[0x13]->f6e],
+        ((Player55F200*)player_100)->own_f0->world_8c->tbl_60[ft],
         ((Player55F200*)player_100)->own_f0->world_8c->n_5e, &tmp);
     int r = sub_5FCA45() % 50;
     for (int i = 1; i < zmap->w_14 - 1 - 1; i++) {
@@ -3385,7 +3401,8 @@ public:
 #endif
 // W8: ralog: dx (prio 180) coalesces with the x byte held across _ftol and takes edi, so this
 // drops to ebx; the original keeps the bytes in ebx and dx in ecx. A shared byte local `c`
-// and an inline Sq() helper: no change.
+// and an inline Sq() helper: no change. W9: shared `int t` for both bytes,
+// `t -= ftol` as dx: no change; pad scan 0..63: flat (not symbol-sensitive).
 WIP_FUNC(0x563200)
 Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 {
@@ -3524,6 +3541,9 @@ void C_cluster_55FA40::Set_562F00(int index, int value)
 // keeps the 0x2D/0x6D search loops separate and merges only the append tail.
 // Tried: if/else vs early-return 0x2A test, inner default, decl order.
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W9 (jumps.sh): the original cross-jumps the 0x6D/0x2D loop-exit grow checks
+// into 0x9F's copy (their loops `jmp`/`jge` to it); ours keeps all three; the
+// 4-pred join gets no @J comparison at all. Pad scan: flat.
 WIP_FUNC(0x562F20)
 int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
 {
@@ -4594,7 +4614,7 @@ struct Map565E30 { char pad_00[0x8e8c]; Tile565E30** rows_8e8c; };
 // scheduled before `mov eax,[ecx]`); the original frame is 0x14 bigger: it puts
 // no local in a dead param home, ours puts zu/zt/tt/i/a in the x/y/id/unit/
 // target homes. Tried C89 top declarations, block-scoped arrays, a by-value
-// point param; pad scan not tried.
+// point param; W9 pad scan 0..63: flat (not symbol-sensitive).
 WIP_FUNC(0x565E30)
 int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int unit, int target)
 {
@@ -4781,6 +4801,8 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // WIP: only the found-record path: orig keeps (int)d in edi and turns i into
 // i*24 in ebp; ours puts i*24 in edi and spills (int)d. Tried shared d/id/di
 // locals, di + di, inline Upd/Best helpers.
+// W9: ralog: the i*24 temp (prio 78) takes edi before i (53, ebp) and di
+// spills; a `goto found` tail after the switch (54, frame -4); pad scan: flat.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {

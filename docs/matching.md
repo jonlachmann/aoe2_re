@@ -1186,3 +1186,11 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   chain or byte table; 0x4447D0, 312 -> 40).
 - Another logic bug behind a register diff: "callee-saved register saved late" was a wrong call
   argument (`span` instead of `pnew`; 0x438C50).
+- Two computed subscripts: VC6 evaluates the second first; hoist the first into a named local
+  (`int cx = x*4/w; cells[cx][y*4/h]++;`) to evaluate it first (0x55D580, 121 -> 50).
+- `add reg,-K` appears where K is subtracted from a value that is itself a sum; from a plain field
+  load VC6 emits `sub` whatever the spelling (open in 0x55F200).
+- A pass/register-argument split usually means a call argument was precomputed into a named local
+  (`int ft = ...->f6e;` before the call; 0x55F200).
+- The symbol-counter padding scan is cheap (~0.8 s/compile); run it before register tuning. It was
+  flat for nine C_cluster_55FA40 WIPs.
