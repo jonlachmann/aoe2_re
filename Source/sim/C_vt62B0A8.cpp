@@ -278,10 +278,9 @@ void C_vt62B0A8::M_596C50(int a1)
 }
 
 // 0x596C80 — save the type-80 record after the type-70 save 0x5988C0; the
-// pointers at +0x1BC/+0x1B8/+0x1FC are written as their ids or -1.
-// WIP: only the frame slots of id1b8/id1fc are swapped (orig 0x18/0x14);
-// declaration order, if/else, short[2], shared loop counter, permute.py: no change.
-WIP_FUNC(0x596C80)
+// pointers at +0x1BC/+0x1B8/+0x1FC are written as their ids or -1 (the
+// +0x1FC id before the +0x1B8 one, the order the loaders read them in).
+MATCH_FUNC(0x596C80)
 void C_vt62B0A8::Save_596C80(int fd)
 {
     Save_5988C0(fd);
@@ -307,8 +306,8 @@ void C_vt62B0A8::Save_596C80(int fd)
     }
     sub_4BEBD0(fd, &f1f8, 2);
     sub_4BEBD0(fd, &f1fa, 2);
-    sub_4BEBD0(fd, &id1b8, 2);
     sub_4BEBD0(fd, &id1fc, 2);
+    sub_4BEBD0(fd, &id1b8, 2);
     sub_4BEBD0(fd, &f200, 1);
     sub_4BEBD0(fd, &f204, 4);
     sub_4BEBD0(fd, &f208, 4);

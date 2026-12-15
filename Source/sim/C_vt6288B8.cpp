@@ -43,17 +43,25 @@ public:
 };
 // 0x5431C0 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x6288B8, code 0x6E; the +0x44..+0x54 block depends on the data
-// version (g_6611fc). WIP: VC6 tail-duplicates the EH epilogue into the
-// 10.53 read branch (orig jumps to one shared epilogue) and stores the else
-// defaults f50,f54,w4c (orig w4c first); tried all 24 store orders, swapped
-// arms, inline Reset() helper, permute.py --pragmas: no change.
+// version (g_6611fc). Matches only when another function is compiled before
+// it in the TU (as the first function VC6 gives the 10.53 read branch its own
+// EH epilogue): that is the class's empty destructor below, which the linker
+// folded (ICF) into the shared action-dtor jmp (cf. 0x540780 / ??_G 0x403DC0,
+// vtable slot 0), so it has no address of its own.
 extern float g_6611fc;
 int __cdecl sub_4BE980(int file, void* buf, int len);
+class C_vt6288B8_Dtor : public T409600Action {
+public:
+    ~C_vt6288B8_Dtor();
+};
+C_vt6288B8_Dtor::~C_vt6288B8_Dtor()
+{
+}
 class C_vt6288B8_5431C0 : public T409600Action {
 public:
     C_vt6288B8_5431C0(int file, int unit);
 };
-WIP_FUNC(0x5431C0)
+MATCH_FUNC(0x5431C0)
 C_vt6288B8_5431C0::C_vt6288B8_5431C0(int file, int unit)
     : T409600Action(file, unit, 1)
 {
@@ -449,6 +457,484 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         break;
     }
 }
+#endif
+
+// 0x543ED0 — vtable update (builder/repair-style action): drop vanished or
+// dead targets; 3 replays the 0x202 note on a timer; 11/15, 4, 12, 8 react to
+// the +0x34 sub-action state; 6 turns to the target (-> 7 while it has work
+// left); 10 follows a moving target; 7 transfers work (+0x44) from the target
+// to the unit, capped by master +0x84 times the player attribute (type +0x16);
+// 8 deposits (player slots +0x78/+0x58), then re-targets via the 0x52BDA0
+// group or goes idle (1/2/0xB); 1 returns 1, 13 plays 0x1F9 and returns 3.
+// WIP (logic transcribed from the asm, full shape; 1814 of 2551 bytes differ):
+// the orig cross-jumps many identical tails (case 11's M_48F970 -> 1/2 tail
+// into case 8's, case 12's Vat(3) into case 10, case 4's Vat(0xB) and
+// timer=-3/Idle_2EC into case 8's copies) and puts the shared return-0 block
+// after case 4's Vat(4); SP5 keeps the copies and puts it after case 7's
+// Vat(8). Tried return-0 arms instead of break (worse, 1939).
+#ifndef MATCHED_NATIVE
+class C_vt62C1E0;
+extern C_vt62C1E0* g_6645c4;
+#define T543ED0_P4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
+#define T543ED0_P16(p) T543ED0_P4(p##a) T543ED0_P4(p##b) T543ED0_P4(p##c) T543ED0_P4(p##d)
+class T543ED0Unit;
+class T543ED0Arr { public: T543ED0Unit* Find_49A6F0(int type1, int type2, float x, float y, int a5, int a6, T543ED0Unit* ref); };
+class T543ED0World {
+public:
+    char pad_00[0xa8];
+    float dt_a8;                  // +0xA8
+    T543ED0Unit* Find_5EA420(int id);
+};
+class T543ED0Player {
+public:
+    T543ED0_P16(a)
+    T543ED0_P4(b0) virtual void b10(); virtual void b11();
+    virtual void Score_58(int id, int kind, int n);           // +0x58
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6();
+    virtual void Give_78(short kind, float amount, int a3);   // +0x78
+    char pad_04[0x78 - 4];
+    T543ED0Arr* arr_78;           // +0x78
+    char pad_7c[0x8c - 0x7c];
+    T543ED0World* world_8c;       // +0x8C
+    char pad_90[0xa8 - 0x90];
+    float* attr_a8;               // +0xA8
+    int M_48F970();
+};
+class T543ED0Master {
+public:
+    char pad_00[0x84];
+    short w84;                    // +0x84
+    char pad_86[0x104 - 0x86];
+    float f104;                   // +0x104
+    short work_id_108;            // +0x108
+    short work_id_10a;            // +0x10A
+};
+class T543ED0Group {
+public:
+    T543ED0_P16(a)
+    virtual int Pick_40(int a1, int a2, int a3, int a4);      // +0x40
+    T543ED0_P16(b) T543ED0_P4(d0) T543ED0_P4(d1) T543ED0_P4(d2) virtual void dx0(); virtual void dx1();
+    virtual int Slot_BC(int v);                               // +0xBC
+    int M_412C10();
+    int M_412C20();
+};
+class T543ED0Unit {
+public:
+    virtual void u000(); virtual void u004(); virtual void u008(); virtual void u00c();
+    virtual void u010(); virtual void u014(); virtual void u018(); virtual void u01c();
+    virtual void u020(); virtual void u024(); virtual void u028(); virtual void u02c();
+    virtual void u030(); virtual void u034(); virtual void u038(); virtual void u03c();
+    virtual void Gfx_40(int g);  // +0x40
+    virtual void u044(); virtual void u048(); virtual void u04c(); virtual void u050();
+    virtual void u054(); virtual void u058(); virtual void u05c(); virtual void u060();
+    virtual void u064(); virtual void u068(); virtual void u06c(); virtual void u070();
+    virtual void u074(); virtual void u078(); virtual void u07c(); virtual void u080();
+    virtual void u084();
+    virtual void SetTask_88(short id, int a2);  // +0x88
+    virtual void Work_8C(float v, int a2, int a3);  // +0x8C
+    virtual void u090(); virtual void u094(); virtual void u098(); virtual void u09c();
+    virtual void u0a0(); virtual void u0a4(); virtual void u0a8(); virtual void u0ac();
+    virtual void u0b0(); virtual void u0b4(); virtual void u0b8(); virtual void u0bc();
+    virtual void u0c0(); virtual void u0c4(); virtual void u0c8(); virtual void u0cc();
+    virtual void u0d0(); virtual void u0d4();
+    virtual int Busy_D8();  // +0xD8
+    virtual void u0dc(); virtual void u0e0(); virtual void u0e4(); virtual void u0e8();
+    virtual void u0ec(); virtual void u0f0(); virtual void u0f4(); virtual void u0f8();
+    virtual void u0fc(); virtual void u100(); virtual void u104(); virtual void u108();
+    virtual void u10c(); virtual void u110(); virtual void u114(); virtual void u118();
+    virtual void u11c(); virtual void u120(); virtual void u124(); virtual void u128();
+    virtual void u12c(); virtual void u130(); virtual void u134(); virtual void u138();
+    virtual float Value_13C();  // +0x13C
+    virtual void u140(); virtual void u144(); virtual void u148(); virtual void u14c();
+    virtual void u150(); virtual void u154(); virtual void u158(); virtual void u15c();
+    virtual void u160(); virtual void u164(); virtual void u168(); virtual void u16c();
+    virtual void Note_170(int a, int b, int c, int d, int e, int f);  // +0x170
+    virtual void u174(); virtual void u178(); virtual void u17c(); virtual void u180();
+    virtual void u184(); virtual void u188(); virtual void u18c(); virtual void u190();
+    virtual void u194(); virtual void u198(); virtual void u19c(); virtual void u1a0();
+    virtual void u1a4(); virtual void u1a8(); virtual void u1ac(); virtual void u1b0();
+    virtual void u1b4(); virtual void u1b8(); virtual void u1bc(); virtual void u1c0();
+    virtual void u1c4(); virtual void u1c8(); virtual void u1cc(); virtual void u1d0();
+    virtual void u1d4(); virtual void u1d8(); virtual void u1dc(); virtual void u1e0();
+    virtual void u1e4(); virtual void u1e8(); virtual void u1ec(); virtual void u1f0();
+    virtual void u1f4(); virtual void u1f8(); virtual void u1fc(); virtual void u200();
+    virtual void u204(); virtual void u208(); virtual void u20c(); virtual void u210();
+    virtual void u214(); virtual void u218(); virtual void u21c(); virtual void u220();
+    virtual void u224(); virtual void u228(); virtual void u22c(); virtual void u230();
+    virtual void u234(); virtual void u238(); virtual void u23c(); virtual void u240();
+    virtual void u244(); virtual void u248(); virtual void u24c(); virtual void u250();
+    virtual void u254(); virtual void u258(); virtual void u25c(); virtual void u260();
+    virtual void u264(); virtual void u268(); virtual void u26c(); virtual void u270();
+    virtual void u274(); virtual void u278(); virtual void u27c(); virtual void u280();
+    virtual void u284(); virtual void u288(); virtual void u28c(); virtual void u290();
+    virtual void u294(); virtual void u298(); virtual void u29c(); virtual void u2a0();
+    virtual void u2a4(); virtual void u2a8(); virtual void u2ac(); virtual void u2b0();
+    virtual void u2b4(); virtual void u2b8(); virtual void u2bc(); virtual void u2c0();
+    virtual void u2c4(); virtual void u2c8(); virtual void u2cc(); virtual void u2d0();
+    virtual void u2d4(); virtual void u2d8(); virtual void u2dc(); virtual void u2e0();
+    virtual void u2e4(); virtual void u2e8();
+    virtual void Idle_2EC();  // +0x2EC
+    virtual char Turn_2F0(T543ED0Unit* t, float x, float y);  // +0x2F0
+    int id_04;                    // +0x04
+    T543ED0Master* master_08;     // +0x08
+    T543ED0Player* owner_0c;      // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c, z_40;       // +0x38
+    float work_44;                // +0x44
+    unsigned char state_48;       // +0x48
+    char pad_49[3];
+    short task_4c;                // +0x4C
+    float Dist_52B460(T543ED0Unit* o);
+    T543ED0Group* Group_52BDA0();
+};
+class T543ED0Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+class T543ED0Type {
+public:
+    char pad_00[0x16];
+    short attr_16;                // +0x16
+    short kind_18;                // +0x18
+    char pad_1a[2];
+    float rate_1c;                // +0x1C
+    char pad_20[0x48 - 0x20];
+    T543ED0Snd* snd_48;           // +0x48
+};
+class T543ED0List {
+public:
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual unsigned char State_10();
+};
+class C_vt6288B8_543ED0 {
+public:
+    T543ED0_P4(v0) T543ED0_P4(v1) T543ED0_P4(v2) virtual void v30();
+    virtual void Move_34(T543ED0Unit* o, float x, float y, float z); // +0x34
+    virtual void v38(); virtual void v3c(); T543ED0_P4(v4) virtual void v50();
+    virtual void M_54(int v);                    // +0x54
+    virtual void M_58(T543ED0Unit* target);      // +0x58
+    virtual void Vat_5C(int v);                  // +0x5C set state
+    int pad_04;
+    T543ED0Unit* unit_08;         // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T543ED0Unit* target_10;       // +0x10
+    T543ED0Unit* target2_14;      // +0x14
+    int target_id_18;             // +0x18
+    int target2_id_1c;            // +0x1C
+    float x_20, y_24, z_28;       // +0x20
+    float timer_2c;               // +0x2C
+    T543ED0Type* type_30;         // +0x30
+    T543ED0List* actions_34;      // +0x34
+    char pad_38[0x40 - 0x38];
+    int f40;                      // +0x40
+    int f44;                      // +0x44
+    int f48;                      // +0x48
+    short w4c;                    // +0x4C
+    char pad_4e[2];
+    float f50;                    // +0x50
+    float f54;                    // +0x54
+    unsigned char Update_543ED0();
+};
+WIP_FUNC(0x543ED0)
+unsigned char C_vt6288B8_543ED0::Update_543ED0()
+{
+    if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->Find_5EA420(target_id_18))
+        M_54(0);
+    if (target2_id_1c != -1 && !unit_08->owner_0c->world_8c->Find_5EA420(target2_id_1c))
+        M_58(0);
+    if (target_10 && target_10->state_48 >= 7)
+        M_54(0);
+    if (target2_14 && target2_14->state_48 >= 7)
+        M_58(0);
+    switch (state_0c) {
+    case 3:
+        if (timer_2c < 0.0) {
+            T543ED0Unit* u = unit_08;
+            timer_2c += u->owner_0c->world_8c->dt_a8;
+            if (timer_2c > 0.0) {
+                timer_2c = -10.0f;
+                if (target2_14)
+                    u->Note_170(u->id_04, u->id_04, 0x202, 0x265, f40, target2_14->id_04);
+                else if (u->master_08->work_id_108 == -1)
+                    u->Note_170(u->id_04, u->id_04, 0x202, 0x265, f40, -1);
+                else {
+                    T543ED0Unit* o = u->owner_0c->arr_78->Find_49A6F0(
+                        u->master_08->work_id_108, u->master_08->work_id_10a,
+                        u->x_38, u->y_3c, 1, 2, u);
+                    if (o)
+                        unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, o->id_04);
+                    else
+                        unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, 0);
+                }
+            }
+        }
+        break;
+    case 11:
+    case 15:
+        switch (actions_34->State_10()) {
+        case 4:
+            M_54(0);
+            if (state_0c == 11)
+                Vat_5C(0xb);
+            else
+                Vat_5C(0xf);
+            break;
+        case 1:
+        case 2:
+        case 5:
+            if (state_0c == 11)
+                Vat_5C(3);
+            else if (unit_08->owner_0c->M_48F970())
+                Vat_5C(1);
+            else
+                Vat_5C(2);
+            break;
+        case 3:
+            if (unit_08->owner_0c->M_48F970() == 1)
+                Vat_5C(0xd);
+            else if (state_0c == 11)
+                Vat_5C(3);
+            else
+                Vat_5C(2);
+            break;
+        }
+        break;
+    case 4:
+        if (timer_2c < 0.0) {
+            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            if (timer_2c > 0.0f) {
+                timer_2c = 0;
+                if (f40 == 10)
+                    Vat_5C(4);
+                else
+                    Vat_5C(0xb);
+            }
+            break;
+        }
+        switch (actions_34->State_10()) {
+        case 4:
+        case 5:
+            M_54(0);
+            Vat_5C(0xb);
+            break;
+        case 3:
+            if (unit_08->owner_0c->M_48F970() == 1)
+                Vat_5C(0xd);
+            else {
+                timer_2c = -3.0f;
+                unit_08->Idle_2EC();
+            }
+            break;
+        case 1:
+        case 2:
+            Vat_5C(6);
+            break;
+        }
+        break;
+    case 12:
+        switch (actions_34->State_10()) {
+        case 3:
+            Vat_5C(3);
+            break;
+        case 4:
+            M_54(0);
+            Vat_5C(0xb);
+            break;
+        case 1:
+        case 2:
+        case 5:
+            if (target_10)
+                Vat_5C(4);
+            else
+                Vat_5C(3);
+            break;
+        }
+        break;
+    case 6: {
+        T543ED0Unit* t = target_10;
+        if (!t) {
+            Vat_5C(3);
+            break;
+        }
+        if (unit_08->Turn_2F0(t, 0, 0)) {
+            if (target_10->work_44 > 0.0f) {
+                Vat_5C(7);
+                break;
+            }
+            M_54(0);
+        }
+        Vat_5C(3);
+        break;
+    }
+    case 10: {
+        T543ED0Unit* t = target_10;
+        if (!t) {
+            Vat_5C(3);
+            break;
+        }
+        if (!t->Busy_D8() && target_10->Value_13C() == -1.0f) {
+            Vat_5C(0xc);
+            break;
+        }
+        timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+        if (timer_2c < 0.0f)
+            break;
+        t = target_10;
+        if (t->x_38 == f50 && t->y_3c == f54) {
+            Vat_5C(0xc);
+            break;
+        }
+        if (unit_08->Dist_52B460(t) > 1.5f) {
+            Vat_5C(4);
+            break;
+        }
+        t = target_10;
+        f50 = t->x_38;
+        f54 = t->y_3c;
+        unit_08->Turn_2F0(t, 0, 0);
+        timer_2c = -1.0f;
+        break;
+    }
+    case 7: {
+        T543ED0Unit* t = target_10;
+        if (!t) {
+            if (unit_08->work_44 > 0.0f)
+                Vat_5C(8);
+            else
+                Vat_5C(3);
+            break;
+        }
+        float rate;
+        if (*(int*)((char*)g_6645c4 + 0x9dc))
+            rate = t->work_44;
+        else
+            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->f104 * type_30->rate_1c;
+        if (rate > t->work_44)
+            rate = t->work_44;
+        float mult;
+        if (type_30->attr_16 != -1)
+            mult = unit_08->owner_0c->attr_a8[type_30->attr_16];
+        else
+            mult = 1.0f;
+        float cap = (float)unit_08->master_08->w84 * mult;
+        float amt = mult * rate;
+        float room = cap - unit_08->work_44;
+        if (amt > room) {
+            float over = amt - room;
+            amt = amt - over;
+            rate = rate - over / mult;
+        }
+        t->Work_8C(-rate, 1, 0);
+        if (target_10->work_44 < 0.1f) {
+            amt = amt + target_10->work_44 + 0.01f;
+            target_10->Work_8C(0, 0, 0);
+        }
+        unit_08->Work_8C(amt, 1, 0);
+        T543ED0Unit* u = unit_08;
+        float d = (float)fabs(u->work_44 - cap);
+        if (u->work_44 < cap && d < 0.1f && target_10->work_44 >= d) {
+            target_10->Work_8C(-d, 1, 0);
+            unit_08->Work_8C(d, 1, 0);
+        }
+        if (d < 0.1f || target_10->work_44 <= 0.0f)
+            Vat_5C(8);
+        break;
+    }
+    case 8:
+        if (timer_2c < 0.0) {
+            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            if (timer_2c > 0.0) {
+                timer_2c = 0;
+                M_58(0);
+                Vat_5C(8);
+            }
+            break;
+        }
+        switch (actions_34->State_10()) {
+        case 3:
+        case 4:
+        case 5:
+            timer_2c = -3.0f;
+            unit_08->Idle_2EC();
+            break;
+        case 1:
+        case 2: {
+            if (!target2_14) {
+                Vat_5C(8);
+                break;
+            }
+            if (unit_08->Dist_52B460(target2_14) > 1.0) {
+                timer_2c = -3.0f;
+                unit_08->Idle_2EC();
+                break;
+            }
+            if (type_30->snd_48)
+                type_30->snd_48->Play_51FF10(1, 0, 0, -1, -1);
+            short kind = type_30->kind_18;
+            if (kind == -1)
+                kind = unit_08->task_4c;
+            unit_08->owner_0c->Give_78(kind, unit_08->work_44, 1);
+            T543ED0Unit* u = unit_08;
+            T543ED0Player* p = u->owner_0c;
+            p->Score_58(u->id_04, kind, (int)u->work_44);
+            unit_08->SetTask_88(-1, 0);
+            if (target_10) {
+                M_58(0);
+                Vat_5C(4);
+                break;
+            }
+            int r = -1;
+            if (unit_08->Group_52BDA0()) {
+                if (unit_08->Group_52BDA0()->M_412C10() != -1)
+                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->M_412C10());
+                else if (unit_08->Group_52BDA0()->M_412C20() != -1)
+                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->M_412C20());
+                else
+                    r = unit_08->Group_52BDA0()->Slot_BC(f40);
+                if (r != -1) {
+                    int id;
+                    if (r == 0) {
+                        if (target2_14)
+                            id = unit_08->Group_52BDA0()->Pick_40(0, target2_14->id_04, 2, 0);
+                        else
+                            id = unit_08->Group_52BDA0()->Pick_40(0, -1, 2, 0);
+                    } else {
+                        if (target2_14)
+                            id = unit_08->Group_52BDA0()->Pick_40(r, target2_14->id_04, -1, 0);
+                        else
+                            id = unit_08->Group_52BDA0()->Pick_40(r, -1, -1, 0);
+                    }
+                    if (id != -1) {
+                        T543ED0Unit* o = unit_08->owner_0c->world_8c->Find_5EA420(id);
+                        if (o)
+                            Move_34(o, o->x_38, o->y_3c, o->z_40);
+                        break;
+                    }
+                }
+            }
+            if (unit_08->owner_0c->M_48F970() == 1 && r)
+                Vat_5C(1);
+            else if (*(int*)&x_20 != 0xbf800000 && *(int*)&y_24 != 0xbf800000)
+                Vat_5C(0xb);
+            else if (unit_08->owner_0c->M_48F970())
+                Vat_5C(1);
+            else
+                Vat_5C(2);
+            break;
+        }
+        }
+        break;
+    case 1:
+        if (!unit_08->owner_0c->M_48F970())
+            Vat_5C(2);
+        return 1;
+    case 13:
+        unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x265, 0, 0);
+        return 3;
+    }
+    return 0;
+}
+#undef T543ED0_P16
+#undef T543ED0_P4
 #endif
 
 // 0x544960 — the type's +0x40 value while the unit works on this task with a

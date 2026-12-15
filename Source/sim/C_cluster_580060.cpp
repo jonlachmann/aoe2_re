@@ -179,6 +179,10 @@ void C_vt629C5C::M_580680(int id)
 // `c == u->M_52BDB0(..)` (left operand first) fixed the cmp operand order.
 // Also tried: bx/by declared before u, by before bx, case 5 moved after
 // case 1 (-2 lines, not kept). permute.py --types: only short bx/by (wrong).
+// W5: jump table 0x580900 = 0,1->mid of 2 (`sub eax,ebp; mov [esi+4],eax`),
+// 2,3,4,5,6,7: case 1 is cross-jumped into case 2's tail in the original too;
+// only case 5 keeps `lea ecx,[eax+ebp]`. Tried xy[1] = xy[1] + r, a temp,
+// dummy x stores: no change.
 // Bucket LAYOUT (docs/wip_analysis.md).
 WIP_FUNC(0x5806B0)
 int C_vt629C5C::Locate_5806B0(int id, int* xy)
@@ -843,15 +847,14 @@ void C_vt629C5C::M_5815E0(int id, int target)
 
 // 0x581F10 — once a minute, send idle candidates (list +0x118) to the
 // rally point (+0x1078/+0x1080) when they are far (>= 7) and reachable.
-// Bucket RA-SCR -> SIB (docs/wip_analysis.md). Growing the list first and
-// reading g_6645c4->field_41c into a local before the data[i] deref fixed the
-// whole scratch rotation (37 -> 4 diff lines). Remaining: the deref is
-// [edx+eax] (data base) where the original has [eax+edx]. Same 4 lines with
-// `(w = g_6645c4->field_41c)->GetObject_5EA420(list_118.AtG(i))`, data+i,
-// i[data], char-offset forms; permute.py (from this form): no change.
-WIP_FUNC(0x581F10)
+// Growing the list first and reading g_6645c4->field_41c into a local before
+// the data[i] deref fixed the scratch rotation; a function-scope list pointer
+// (`l = &list_118`, declared first) gives the original [offset+data] SIB order
+// (declared just before the loop it does not).
+MATCH_FUNC(0x581F10)
 void C_vt629C5C::M_581F10()
 {
+    T629C5CList* l = &list_118;
     unsigned int now = g_6645c4->field_41c->world_time_10;
     if (now - time_1090 < 60000)
         return;
@@ -860,10 +863,10 @@ void C_vt629C5C::M_581F10()
         return;
     if (x_1078 < 1e-7f && y_1080 < 1e-7f)
         return;
-    for (int i = 0; i < list_118.count; i++) {
-        list_118.AtG(i);
+    for (int i = 0; i < l->count; i++) {
+        l->AtG(i);
         C_vt62D238* w = g_6645c4->field_41c;
-        T629C5CUnit* u = (T629C5CUnit*)w->GetObject_5EA420(list_118.data[i]);
+        T629C5CUnit* u = (T629C5CUnit*)w->GetObject_5EA420(l->data[i]);
         if (!u || !u->Get_52BDA0())
             continue;
         if (FindGroup_5800B0(u->field_04))
@@ -960,11 +963,12 @@ static inline void SetTarget_582250(T629C5CGroup* g, float x, float y, float z)
     g->f108 = y;
     g->f10c = z;
 }
-// Remaining diff: scratch-register rotation only (eax/ecx/edx) starting at
-// the first GetObject_5EA420(g->f_fc) (original loads the argument before the
-// player->info->clock chain). Tried a clock accessor, statement orders;
-// Scripts/permute.py --climb 8: no exact form.
-WIP_FUNC(0x582250)
+// Matched by an `id` local for the GetObject_5EA420(g->f_fc) argument (fixes
+// the eax/ecx/edx rotation) and reading the phase-1/3 loop bounds through an
+// inline count helper: through a pointer VC6 no longer hoists the count load
+// above the idx_1088 store.
+static inline int Cnt_582250(T629C5CList* l) { return l->count; }
+MATCH_FUNC(0x582250)
 char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
 {
 #ifndef MATCHED_NATIVE
@@ -991,7 +995,8 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                         float d = town->Dist_52B510(p.x, p.y, 0); if (d < (float)f2d0 * 1.2f) {
                             int cur = -1;
                             if (g->sub_f8 == 2) {
-                                C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(g->f_fc);
+                                int id = g->f_fc;
+                                C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
                                 if (t) {
                                     if (!player_f4->sites_1658.M_5605B0(t))
                                         goto next;
@@ -1031,7 +1036,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
             break;
         }
         case 1:
-            for (; idx_1088 < list_118.count; idx_1088++) {
+            for (; idx_1088 < Cnt_582250(&list_118); idx_1088++) {
                 if (timeGetTime() - start > budget)
                     return 0;
                 C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.At(idx_1088));
@@ -1045,7 +1050,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
         case 3:
             if (retargeted_108c > 0)
                 return 1;
-            for (; idx_1088 < list_f8.count; idx_1088++) {
+            for (; idx_1088 < Cnt_582250(&list_f8); idx_1088++) {
                 if (timeGetTime() - start > budget)
                     return 0;
                 C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(idx_1088));
@@ -1233,6 +1238,8 @@ void C_vt629C5C::Reassign_582C10(int slot)
 // [data+off] in the original vs our [off+data] (the inner loop over the same
 // list matches). Tried data[i]/*(i+data) with explicit Grow, an index-first
 // AtG variant, id/ref locals, separate loop vars, permute.py (score 7).
+// W5: here the original is [data+off] (the 0x5836B0/0x581F10 fix, a list
+// pointer local, did not flip it in any placement; nor did id/grow-first).
 WIP_FUNC(0x582D30)
 void C_vt629C5C::Retarget_582D30()
 {
@@ -1417,11 +1424,10 @@ public:
 // above 20% hit points and threat is within its range - 0.5: up to min(20,
 // free capacity) live candidates (list +0xF8) within 8 tiles that are not
 // busy on task 0x258 (unless 0x2BC with 0x5BFA50 <= 50), via commander 0x58E4A0.
-// Remaining diff (1 line): the list read is [edx+ecx] (offset+data) in the
-// original, [ecx+edx] here. Tried *(i+data)/i[data]/char-offset AtG variants,
-// an id local (worse), function-scope i, pointer-walk vs units[n++] store
-// (units[n++] fixed the frame/store order), permute.py --climb 6: no change.
-WIP_FUNC(0x5836B0)
+// Matched by walking the list through a pointer local (`l = &list_f8`):
+// the strength-reduced read then comes out as [offset+data] like the
+// original (units[n++] fixed the frame/store order).
+MATCH_FUNC(0x5836B0)
 void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
 {
     if (!b || !threat)
@@ -1444,8 +1450,9 @@ void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
         room = m->type_08->cap_30 - have;
     int n = 0;
     C_vt61CE24* units[20];
-    for (int i = 0; i < list_f8.count; i++) {
-        T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
+    T629C5CList* l = &list_f8;
+    for (int i = 0; i < l->count; i++) {
+        T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(l->AtG(i));
         if (!u || u->state_48 > 2)
             continue;
         if (u->Get_52BDA0()->Id_5BF820() == 0x258
@@ -1575,13 +1582,13 @@ void C_vt629C5C::Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range,
 
 // 0x583DD0 — at most every 3 s: scatter list +0x148 (8 tiles) away from a
 // class-0x2D object id, list +0x118 (4 tiles) from anything else.
-// Remaining diff: the original keeps two branches (lea list; cmp; je; lea /
-// cmp; mov edx,[8.0]; je; mov edx,[4.0]) and loads 3/4/8 from rdata globals;
-// VC6 tail-merges the float select into the list branch here (tried ternary /
-// if-assign / if-else / shared bool forms; extern const float globals get the
-// loads but still merge, 9 lines). Also merged: static inline selectors for
-// the list and/or the range (if/return), one-expression call, != arms.
-WIP_FUNC(0x583DD0)
+// Matched by re-reading the class field in each select (a shared `c` local
+// let VC6 thread the second `c == 0x2d` test into the first) and reading the
+// 3/4/8 ranges from their rdata globals.
+extern float g_629d80;    // 3.0f
+extern float g_629d84;    // 4.0f
+extern float g_629d88;    // 8.0f
+MATCH_FUNC(0x583DD0)
 void C_vt629C5C::M_583DD0(int id)
 {
     unsigned int now = player_f4->info_f0->clock_8c->time_10;
@@ -1591,12 +1598,9 @@ void C_vt629C5C::M_583DD0(int id)
     C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return;
-    short c = ((T582160Type*)o->field_08)->class_10;
-    T629C5CList* list = &list_148;
-    if (c != 0x2d)
-        list = &list_118;
-    float d = c == 0x2d ? 8.0f : 4.0f;
-    Scatter_583C40(o, list, 3.0f, d);
+    T629C5CList* list = ((T582160Type*)o->field_08)->class_10 == 0x2d ? &list_148 : &list_118;
+    float d = ((T582160Type*)o->field_08)->class_10 == 0x2d ? g_629d88 : g_629d84;
+    Scatter_583C40(o, list, g_629d80, d);
 }
 
 // 0x583E60 — at most every 3 s: when the map (+0x34, 0x481740) reports 2 at

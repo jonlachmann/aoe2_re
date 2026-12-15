@@ -75,6 +75,123 @@ C_vt6213C0* C_vt6213C0::D_47B820(int flags)
 }
 
 #ifndef MATCHED_NATIVE
+// 0x47B840 — constructor: tile geometry from (w, h, elev), the 19 per-direction
+// offset triples, cleared terrain/border records, then the terrain and border
+// tables loaded by name (ids remapped through remap); runtime pointers reset.
+class C_vt6213C0Init : public C_vt6213C0 {
+public:
+    C_vt6213C0* Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h, short elev, int* remap);
+};
+#define S8(o) (*(short*)((char*)this + (o)))
+#define I8(o) (*(int*)((char*)this + (o)))
+MATCH_FUNC(0x47B840)
+C_vt6213C0* C_vt6213C0Init::Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h, short elev, int* remap)
+{
+    int i, j;
+    *(int*)this = 0x6213c0;
+    sub_8eec = 0;
+    zone_8ee4 = 0;
+    field_9150 = 0;
+    world_8ee8 = g_6645c4->field_41c;
+    S8(0x8eae) = w;
+    S8(0x8eb0) = h;
+    tileW_8eb4 = w / 2;
+    tileH_8eb2 = h / 2;
+    S8(0x8eb6) = elev;
+    int e = elev / 2;
+    width = 0;
+    height = 0;
+    I8(0x10) = 0;
+    I8(0x14) = 0;
+    poolsInit_8efc = 0;
+    cls_8f00 = 0;
+    I8(0x8e90) = 0;
+    I8(0x8e94) = 0;
+    I8(0x8e98) = 0;
+    I8(0x8e9c) = 0;
+    I8(0x8ea0) = 0;
+    I8(0x8ea4) = 0;
+    SetOff_4813D0(0, S8(0x8eae), S8(0x8eb0), 0);
+    SetOff_4813D0(1, S8(0x8eae), S8(0x8eb6), -e);
+    SetOff_4813D0(2, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), e);
+    SetOff_4813D0(3, S8(0x8eae), S8(0x8eb0), -e);
+    SetOff_4813D0(4, S8(0x8eae), S8(0x8eb0), -e);
+    SetOff_4813D0(5, S8(0x8eae), S8(0x8eb6), -e);
+    SetOff_4813D0(6, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), e);
+    SetOff_4813D0(7, S8(0x8eae), S8(0x8eb6), -e);
+    SetOff_4813D0(8, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), e);
+    SetOff_4813D0(9, S8(0x8eae), S8(0x8eb6), -e);
+    SetOff_4813D0(10, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), e);
+    SetOff_4813D0(11, S8(0x8eae), S8(0x8eb0), -e);
+    SetOff_4813D0(12, S8(0x8eae), S8(0x8eb0), -e);
+    SetOff_4813D0(13, S8(0x8eae), S8(0x8eb6), -e);
+    SetOff_4813D0(14, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), e);
+    SetOff_4813D0(15, S8(0x8eae), S8(0x8eb0), e);
+    SetOff_4813D0(16, S8(0x8eae), S8(0x8eb0), e);
+    SetOff_4813D0(17, tileW_8eb4, S8(0x8eb0), 0);
+    SetOff_4813D0(18, tileW_8eb4, S8(0x8eb0), 0);
+    S8(0x8eb8) = 0;
+    S8(0x8eba) = 0;
+    nTerr_8ea8 = 0;
+    S8(0x8eac) = 0;
+    S8(0x8ebc) = 0;
+    S8(0x8ebe) = 0;
+    S8(0x8ec0) = 0;
+    S8(0x8ec2) = 0;
+    *((char*)this + 0x8ecc) = 0;
+    f8ecd = 0;
+    f8ece = 1;
+    for (i = 0; i < 32; i++) {
+        trec[i].nObj_19c = 0;
+        trec[i].fc2 = 0;
+        trec[i].fc4 = 0;
+        for (j = 0; j < 30; j++) {
+            trec[i].objId_106[j] = 0;
+            trec[i].objDens_142[j] = 0;
+        }
+        for (j = 0; j < 32; j++)
+            trec[i].fc6[j] = 0;
+        trec[i].h.shape_20 = 0;
+        trec[i].h.idx_24 = 0;
+    }
+    for (i = 15; i >= 0; i--) {
+        brec[i].h.shape_20 = 0;
+        brec[i].h.idx_24 = 0;
+    }
+    LoadTerrains_480430(terrName, remap);
+    LoadBorders_480820(bordName, remap);
+    nExt_8ed0 = 0;
+    capExt_8ed4 = 0;
+    ext_8ed8 = 0;
+    pairs_8edc = 0;
+    tiles_04 = 0;
+    I8(0x8ec4) = 0;
+    rows = 0;
+    I8(0x8ec8) = 0;
+    sub_8ef0 = 0;
+    I8(0x8ef4) = 0;
+    I8(0x8ee0) = 0;
+    g_66db74 = 0;
+    cache_903c = 0;
+    cap_9040 = 0;
+    n_9044 = 0;
+    preload_9038 = 0;
+    int* t = tab_9048;
+    for (i = 0; i < 0x11; i++) {
+        t[0x33] = 0;
+        t[0] = 0;
+        t[0x11] = 0;
+        t[0x22] = 0;
+        t++;
+    }
+    res_9034 = 0;
+    return this;
+}
+#undef S8
+#undef I8
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x47BC70 — destructor body (called by the scalar deleting dtor 0x47B820):
 // release the +0x8EEC object, the zone map, the shape cache (0x483010), the
 // tile objects and blocks, the terrain/border shapes, the +0x8EF0/+0x8EF4
@@ -86,11 +203,9 @@ struct T8ef4_47BC70 { void Dtor_5DCD10(); };
 struct T8ee0_47BC70 { void Dtor_49B030(); };
 class TZone_47BC70 { public: virtual void Delete(int flags); };
 extern int g_66db74;
-// WIP: 6 instructions in the tile loop: the original keeps y in ecx (ours eax,
-// ralog: y is coloured eax by tie order) and does not fold &rows[y][x] into the
-// +0x10 load (`add eax,ebx; mov edi,[eax+0x10]`). Tried delete-expression,
-// cached tile/row pointers, inline helpers, flipped loop compares, shared counters.
-WIP_FUNC(0x47BC70)
+// The tile test reads t->f10 and only then loads it into o (`if (t->f10) { o =
+// t->f10; ...}`): that keeps &rows[y][x] unfolded and y in ecx.
+MATCH_FUNC(0x47BC70)
 void C_vt6213C0::Dtor_47BC70()
 {
     T8eec_47BC70* s = (T8eec_47BC70*)sub_8eec;
@@ -106,8 +221,8 @@ void C_vt6213C0::Dtor_47BC70()
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 M6213Tile* t = &rows[y][x];
-                T51E7F0Entry* o = (T51E7F0Entry*)t->f10;
-                if (o) {
+                if (t->f10) {
+                    T51E7F0Entry* o = (T51E7F0Entry*)t->f10;
                     o->~T51E7F0Entry();
                     sub_5F90B0(o);
                 }
@@ -525,6 +640,8 @@ bool C_vt6213C0::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* 
 // to [esp+0x24]) as the copy temp, ours borrows ebx (x, reloaded from its
 // arg slot). Tried: struct vs int copies, if/else arm order, split np
 // declaration, a copy of x, store order after the loop, permute (no gain).
+// W5-04: ralog: the copy-loop temp coalesces into a split piece of x (L683); x/y offset
+// spellings in the pair loops, named copy locals, np = 0 after use: no change.
 WIP_FUNC(0x47CDF0)
 int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {
@@ -698,6 +815,60 @@ void C_vt6213C0::Load_47D2C0(int fd)
             sub_4BE980(fd, (char*)&p[1], n * 8);
         }
     }
+}
+
+// 0x47D410 — tile-space point (x, y) to screen: clamp into the map, take
+// the tile and the in-tile fraction, interpolate the height offset from the
+// tile's slope shape (+0x04, 17 kinds; `flag` marks the shapes that raise
+// the far corner), then project like 0x482270 onto the tile's screen origin
+// (+0x00/+0x02); rel subtracts the view scroll. Reading t->elev twice (not
+// one float local) keeps the original's spilled elevation and early z.
+extern int g_77221c;
+extern int g_772220;
+MATCH_FUNC(0x47D410)
+char C_vt6213C0::Project_47D410(float x, float y, int* sx, int* sy, char rel)
+{
+    float r = 0.0f;
+    if (x < 0.0f) x = 0.0f;
+    if (y < 0.0f) y = 0.0f;
+    if (x >= mapW_8e98) x = mapW_8e98 - 0.005f;
+    if (y >= mapH_8e9c) y = mapH_8e9c - 0.005f;
+    *sx = 0;
+    *sy = 0;
+    int ix = (int)x;
+    int iy = (int)y;
+    float fx = x - ix;
+    float fy = y - iy;
+    M6213Tile* t = &rows[iy][ix];
+    float flag = 0.0f;
+    switch (t->f04) {
+    case 0: r = 0.0f; break;
+    case 1: if (fy + fx < 1.0f) r = fy; else r = 1.0f - fx; break;
+    case 2: if (fy + fx < 1.0f) r = fx; else r = 1.0f - fy; flag = 1.0f; break;
+    case 3: if (fx > fy) r = 1.0f - fx; else r = 1.0f - fy; break;
+    case 4: if (fx > fy) r = fy; else r = fx; break;
+    case 5: r = 1.0f - fx; break;
+    case 6: r = 1.0f - fy; flag = 1.0f; break;
+    case 7: r = fy; break;
+    case 8: r = fx; flag = 1.0f; break;
+    case 9: r = fx - fy; if (r < 0.0f) r = -r; else r = 0.0f; break;
+    case 10: r = fx - fy; if (r <= 0.0f) r = 0.0f; flag = 1.0f; break;
+    case 11: r = fy + fx; if (r < 1.0f) r = 1.0f - r; else r = 0.0f; break;
+    case 12: r = fy + fx; if (r > 1.0f) r = r - 1.0f; else r = 0.0f; break;
+    case 13: if (fy + fx < 1.0f) r = 1.0f - fx; else r = fy; break;
+    case 14: if (fy + fx < 1.0f) r = 1.0f - fy; else r = fx; flag = 1.0f; break;
+    case 15: if (fx > fy) r = fx; else r = fy; flag = 1.0f; break;
+    case 16: if (fx > fy) r = 1.0f - fy; else r = 1.0f - fx; flag = 1.0f; break;
+    }
+    float z = r + t->elev;
+    float yy = flag + fy + 1.0f - fx + t->elev;
+    *sx = (int)((fy + fx) * tileW_8eb4) + t->f00;
+    *sy = (int)((yy - z) * tileH_8eb2) + t->f02;
+    if (rel) {
+        *sx -= g_77221c;
+        *sy -= g_772220;
+    }
+    return 1;
 }
 
 // 0x47D7E0 — save the tiles as width, height, then terrain / elevation / 0
@@ -902,6 +1073,7 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // the original builds them with lea eax,[edx+-1]. Tried four placements of
 // `changed = 0`, (short)(1 + w), permute.
 #ifndef MATCHED_NATIVE
+// W5-04: short dl/dr locals, (short)(w + -1), -ul/-ur: no change (lea vs inc stays).
 WIP_FUNC(0x47E0D0)
 void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
@@ -1309,96 +1481,7 @@ void C_vt6213C0::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-// 0x47FE40 — load what 0x480180 saved: resize (0x47C270), rebuild the +0x8EEC
-// object from fd, the two flag bytes, then the tiles: per tile (data version
-// >= 7.0) the projected coordinates/shade (< 10.8), terrain and elevation,
-// two dropped bytes (< 10.65) and the border flag (10.69..10.8), else the raw
-// tile block; then the extents (>= 9.09, 0x47D2C0), the +0x8EF0 object, and
-// from 10.8 on re-derive the elevation shading and repaint the whole map.
-class T8eec_47FE40 {
-public:
-    T8eec_47FE40(int fd, C_vt6213C0* map);   // 0x5EC380
-    ~T8eec_47FE40();                         // 0x5EC460
-    char pad_00[0xc];
-};
-struct T8ef0_47FE40 { void Load_5DE690(int fd); };
-extern float g_6611fc;
-// WIP: one imul operand order: `height * width` loads width first here
-// (original: height). Byte-exact when this is the first function compiled in
-// the TU; any earlier function (even an empty one) flips it, and no spelling
-// of the product (casts, locals, operand order, sizeof) changes it.
-WIP_FUNC(0x47FE40)
-void C_vt6213C0::Load_47FE40(int fd)
-{
-    int y, x;
-    int h;
-    int w;
-    char b;
-    sub_4BE980(fd, (char*)&w, 4);
-    sub_4BE980(fd, (char*)&h, 4);
-    ((C_cluster_480C20*)this)->Resize_47C270(w, h);
-    delete (T8eec_47FE40*)sub_8eec;
-    sub_8eec = (M6213Sub8eec*)new T8eec_47FE40(fd, this);
-    sub_4BE980(fd, &f8ecd, 1);
-    sub_4BE980(fd, &f8ece, 1);
-    if (g_6611fc >= 7.0f) {
-        for (y = 0; y < height; y++) {
-            M6213Tile* t = rows[y];
-            for (x = 0; x < width; x++) {
-                if (g_6611fc < 10.8f) {
-                    sub_4BE980(fd, (char*)&t->f00, 2);
-                    sub_4BE980(fd, (char*)&t->f02, 2);
-                    sub_4BE980(fd, (char*)&t->f04, 1);
-                }
-                sub_4BE980(fd, &b, 1);
-                t->terrain = b;
-                sub_4BE980(fd, &b, 1);
-                t->elev = b;
-                t->f00 = (short)((y + x) * tileW_8eb4);
-                t->f02 = (short)((y - x) * tileH_8eb2 - t->elev * *(short*)((char*)this + 0x8eb6));
-                if (g_6611fc < 10.65f) {
-                    sub_4BE980(fd, &b, 1);
-                    sub_4BE980(fd, &b, 1);
-                }
-                if (g_6611fc >= 10.69f && g_6611fc < 10.8f) {
-                    sub_4BE980(fd, &b, 1);
-                    t->flags = b & 1;
-                } else {
-                    t->flags = 0;
-                }
-                t->f07 = 0;
-                t->f08 = 0xff;
-                t->f09 = 0;
-                t->f0a = 0;
-                t->link_0c = 0;
-                t->f0e = 0xff;
-                t->f0f = 0;
-                t->f10 = 0;
-                t->pad_0d = 0;
-                *(int*)t->pad_14 = 0;
-                t++;
-            }
-        }
-    } else {
-        sub_4BE980(fd, (char*)tiles_04, height * width * 0x1c);
-        for (y = 0; y < height; y++) {
-            for (x = 0; x < width; x++) {
-                rows[y][x].pad_0d = 0;
-                *(int*)rows[y][x].pad_14 = 0;
-            }
-        }
-    }
-    if (g_6611fc >= 9.09f)
-        Load_47D2C0(fd);
-    ((T8ef0_47FE40*)sub_8ef0)->Load_5DE690(fd);
-    if (g_6611fc >= 10.8f) {
-        ((C_cluster_480C20*)this)->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
-        ((C_cluster_480C20*)this)->Paint_481BA0(0, (int)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
-    }
-}
-
-#endif
+// 0x47FE40 (load the map) lives in ui/S47FE40.cpp: it starts its own TU.
 
 // 0x47EAC0 (slot +0x0C) — paint terrain v over the square of half width w
 // around (x, y), clipped to the map.
@@ -1530,6 +1613,8 @@ bool C_vt6213C0::Elev_47ECA0(int x, int y, int w, int v)
 // settle (0x47E0D0) the bounding rect grown by the half width.
 // WIP: x swap arm stores x1 before x0 (original x0 first) and keeps the other in a
 // register; the y arm of the same shape matches. Tried 6 store/temp orders.
+// W5-04: 9 more temp/arm forms, if-swap then -=/+=, lx/hx locals, permute: best stays 7 lines.
+// ralog: ours splits x1 (reloaded); the original splits x0, as it splits y0.
 WIP_FUNC(0x47ED40)
 bool C_vt6213C0::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
 {
@@ -2290,6 +2375,7 @@ void C_vt6213C0::RemoveAt_482670(M6213List* list, int i)
 // unsigned char n, int temporaries, m = n-1 with t[m]/t[n], if/else join.
 #pragma intrinsic(memcpy)
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W5-04: (cls+1)[n], *(cls+n+1), inline Same/Diff(&cls[n]) helpers, casts, permute: no change.
 WIP_FUNC(0x482760)
 void C_vt6213C0::Remove_482760(M6213List* list, M6213Unit* u)
 {
@@ -2462,9 +2548,9 @@ M6213Unit* C_vt6213C0::Find_482B60(M6213List* list, int id)
 // 0x482D90 — size the shape cache by physical memory: up to 34 MB preload
 // the 17 shapes (+0x9114, ids at res+0x39C), otherwise allocate a zeroed
 // cache of 400 / 1200 / 2500 entries (over 34 / 40 / 64 MB).
-// WIP: register naming only: the original loads the preload id via edx/ecx
-// (ours ecx/edx) and the cache size in edx (ours eax). Tried arg/index
-// order, 8 * cap, a cache local.
+// W5-04: no `cap` local -- the else-arm stores 400 again (VC6 merges the two
+// stores); a ternary copied into a local took a copy-hint pick and shifted the
+// scratch-register round robin of both later arms.
 extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(void* ms);
 struct M6213MemStatus {
     unsigned long dwLength;
@@ -2483,7 +2569,7 @@ public:
 };
 #pragma intrinsic(memset)
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x482D90)
+MATCH_FUNC(0x482D90)
 void C_vt6213C0::InitShapes_482D90(int* res)
 {
     M6213MemStatus ms;
@@ -2494,17 +2580,17 @@ void C_vt6213C0::InitShapes_482D90(int* res)
         tab_908c[i] = 0;
         tab_90d0[i] = 0;
     }
-    int cap = 400;
     preload_9038 = 0;
-    cap_9040 = cap;
+    cap_9040 = 400;
     int mb = (ms.dwTotalPhys + 0xdbba0) >> 20;
     if (mb <= 0x22) {
         cap_9040 = 0;
         preload_9038 = 1;
     } else {
         if (mb > 0x28)
-            cap = mb <= 0x40 ? 1200 : 2500;
-        cap_9040 = cap;
+            cap_9040 = mb <= 0x40 ? 1200 : 2500;
+        else
+            cap_9040 = 400;
     }
     n_9044 = 0;
     if (preload_9038) {

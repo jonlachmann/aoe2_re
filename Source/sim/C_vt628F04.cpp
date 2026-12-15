@@ -389,11 +389,10 @@ void C_vt628F04_548870::SetState_548870(unsigned char s)
 // dt * master rate * type rate, shared by the +0x194 users (kind 0x46 / 0x50
 // via slot +0x370, else +0x94), full -> report 0x6B, state 2; 10 waits 1 s
 // then re-checks the distance. 13 plays 0x1F9, state 2, ret 3.
-// WIP: 13 byte misses, only two if-arm orders: in case 4 (1/2/3) and case 10
-// the original falls into SetState(6) and jumps to SetState(10) / timer = 1
-// (ours the reverse). `<=` in case 4 alone fixes it, but in case 10 it makes
-// SP5 cross-jump the two SetState(6) tails. Matches the 0x46/0x50 arms only
-// after 0x548870 in this TU (the FPO/SIB size estimate).
+// `<=` puts SetState(6) on the fall-through in cases 4 and 10; case 10's copy
+// ends in `return 0` (not break), which keeps SP5 from cross-jumping the two
+// SetState(6) tails. Matches the 0x46/0x50 arms only after 0x548870 in this
+// TU (the FPO/SIB size estimate).
 #define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 extern float g_7409d8;
 class T548BC0Obj;
@@ -472,7 +471,7 @@ public:
     T548BC0Res* Res_53E790();
     char Update_548BC0();
 };
-WIP_FUNC(0x548BC0)
+MATCH_FUNC(0x548BC0)
 char C_vt628F04_548BC0::Update_548BC0()
 {
     if (target_id_18 != -1 && !unit_08->player_0c->world_8c->Get_5EA420(target_id_18)) {
@@ -519,11 +518,11 @@ char C_vt628F04_548BC0::Update_548BC0()
         case 2:
         case 3:
             g_7409d8 = unit_08->Dist_52B460(target_10) - 2.0f;
-            if (g_7409d8 > 0.1f) {
-                SetState_5C(10);
+            if (g_7409d8 <= 0.1f) {
+                SetState_5C(6);
                 break;
             }
-            SetState_5C(6);
+            SetState_5C(10);
             break;
         }
         break;
@@ -583,11 +582,11 @@ char C_vt628F04_548BC0::Update_548BC0()
         if (timer_2c > 0.0f)
             break;
         g_7409d8 = unit_08->Dist_52B460(t) - 2.0f;
-        if (g_7409d8 > 0.1f) {
-            timer_2c = 1.0f;
-            break;
+        if (g_7409d8 <= 0.1f) {
+            SetState_5C(6);
+            return 0;
         }
-        SetState_5C(6);
+        timer_2c = 1.0f;
         break;
     }
     case 1:

@@ -223,7 +223,10 @@ public:
         };
     };
     M6213Tile** rows;           // +0x8E8C
-    char pad_8e90[0x8ea8 - 0x8e90];
+    char pad_8e90[0x8e98 - 0x8e90];
+    float mapW_8e98;            // +0x8E98 width as float (0x47D410)
+    float mapH_8e9c;            // +0x8E9C height as float
+    char pad_8ea0[0x8ea8 - 0x8ea0];
     short nTerr_8ea8;           // +0x8EA8 terrain table rows (0x480430)
     short nBord_8eaa;           // +0x8EAA border table rows (0x480820)
     char pad_8eac[0x8eb2 - 0x8eac];
@@ -272,7 +275,7 @@ public:
     char Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy);  // slot +0x24
     char Copy_47F3F0(int x0, int y0, int x1, int y1);
     bool BrushLine_47F260(int x0, int y0, int x1, int y1);  // slot +0x28
-    void Project_47D410(float x, float y, int* sx, int* sy, int a5);
+    char Project_47D410(float x, float y, int* sx, int* sy, char rel);
     void Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v);
     bool Place_47CB80(int x0, int y0, int x1, int y1);
     bool Place_47C990(int x, int y, int x0, int y0, int x1, int y1);

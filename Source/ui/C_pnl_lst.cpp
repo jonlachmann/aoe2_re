@@ -650,6 +650,11 @@ struct T4B1E60Area {
 // w2: all operand orders / splits of cw, reusing h for h2, a fresh local for
 // the CE50 result, dead `h = h2`, a separate c40 local: all byte-identical.
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W5-05: (2) fixed: `CE40() > +CE50()` (unary plus makes VC6 evaluate the right
+// call first into a temp: ebp, cmp eax,ebp/jle). Left: only (1). Arm-order tests
+// show the cw operand order follows which of +0x110/+0x118 the IL meets first
+// (our first slot_06 arm reads +0x118 first, as does the original's); all cw
+// spellings, inline Sum helper, w1/w2 locals, dead `(void)field_110`: no change.
 WIP_FUNC(0x4B1E60)
 void C_vt622744::M_4B1E60(int v)
 {
@@ -842,8 +847,7 @@ void C_vt622744::M_4B1E60(int v)
                 if (((T4B1E60Pnl*)field_104)->field_6c == 0)
                 {
                     ((T4B1E60Pnl*)field_100)->slot_07(0, 0, field_120, field_124);
-                    over = ((T4B1E60Pnl*)field_100)->M_4BCE50();
-                    if (((T4B1E60Pnl*)field_100)->M_4BCE40() > over)
+                    if (((T4B1E60Pnl*)field_100)->M_4BCE40() > +((T4B1E60Pnl*)field_100)->M_4BCE50())
                         ((T4B1E60Pnl*)field_104)->slot_05(1);
                     ((T4B1E60Pnl*)field_100)->slot_06(8, 0, 1, 1, 0, 0, 0, 0, 0, 0, field_f8,
                                                       field_104, 0);

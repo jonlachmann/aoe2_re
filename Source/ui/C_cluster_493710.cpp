@@ -26,6 +26,8 @@ extern char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out);
 // `[esp+0x10] = 0` (fild hi dword) and den `and 0x7fffffff` sink below it
 // (orig: at entry / before `fstp ox`). (void)&x, reference helpers, all-inline
 // expressions and a bits local don't keep the vars in memory; permute: no gain.
+// W5-04: adx/ady/oy/ox written out at each use (CSE temps go to stack slots, as in
+// gta2_re) keeps adx in memory but sinks na and stores bdx (95 lines); na = inv * na: 88.
 WIP_FUNC(0x492890)
 char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {

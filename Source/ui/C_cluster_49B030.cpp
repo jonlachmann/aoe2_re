@@ -511,6 +511,8 @@ char C_cluster_49B030::Init_49B1D0(TObWorld* w)
 // [off + cells] in both the load and the store). Tried &c[i]->, i[cells],
 // int* i*3, explicit char* offset (both operand orders), a cached TObCell*,
 // separate/short/unsigned counters, a named temp for the free arg.
+// W5-05: while loop, (cells+i)->/(i+cells)->, int and char* casts, a cached
+// base for the store only: same 2 lines; an inline free helper: 59.
 WIP_FUNC(0x49B4D0)
 char C_cluster_49B030::Free_49B4D0()
 {
@@ -1753,6 +1755,10 @@ char S49D460::Hit_49D7E0(float x1, float y1, float x2, float y2, S49D460Item* it
 // through the FPU; plain ternaries give fcomp mem + integer moves. A
 // (double) cast on the right operand gives the fcompp (slots then shift);
 // inline min/max helpers were worse. Rest of the body matches.
+// W5-05: `a < (double)b` gives the original's fld/fld/fcompp for min, but the
+// picked value still moves as integers (orig: fld arm + fstp); double-valued
+// arms, (float)/(double) casts on the ternary, `b > (double)a`, unary plus:
+// none moves it through the FPU (75-132 lines vs 106).
 WIP_FUNC(0x49DB10)
 char S49D460::M_49DB10(S49D460Item* it)
 {
@@ -2023,6 +2029,150 @@ char C_cluster_49B030::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** o
 #endif
 }
 
+// 0x49EAE0 — debug-draw a node's shape: kind 2/3 = box (4 projected corners,
+// one kind-1 quad), kind 5 = circle (an 8-point kind-6 octagon below 0.125
+// radius, else two 7-point kind-7 half outlines). 0 for other kinds or when
+// the draw list is full. Single-exit source (ret = 0; break) keeps ret in bl;
+// one shared d (0.7071r, then 0.5r) gives the original's frame slots.
+class TObProjMap {
+public:
+    void Project_47D410(float x, float y, int* sx, int* sy, int a5);
+};
+struct TObDrawNode {
+    char pad_00[0x2D];
+    unsigned char n_2D;                   // +0x2D last point index
+    char pad_2E[2];
+    short px_30[8];                       // +0x30
+    short py_40[8];                       // +0x40
+};
+class TObDrawList {
+public:
+    TObDrawNode* Add_5DC8F0(int kind, int key, int a3, int a4, int a5, int a6, int a7, int a8,
+                            int a9, int a10, int layer, int color, int id);
+};
+extern TObDrawList* g_7407b0;
+class C_cluster_49B030_49EAE0 : public C_cluster_49B030 {
+public:
+    char DrawShape_49EAE0(TObNode* s, int key, int color, int id);
+};
+MATCH_FUNC(0x49EAE0)
+char C_cluster_49B030_49EAE0::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
+{
+#ifndef MATCHED_NATIVE
+    TObProjMap* map = (TObProjMap*)world_4->map_34;
+    char ret = 1;
+    int x0, y0, x1, y1, x2, y2, x3, y3;
+    switch (s->cls_4) {
+    case 0:
+    case 1:
+    case 4:
+        ret = 0;
+        break;
+    case 2:
+    case 3:
+        map->Project_47D410(s->x0_20, s->y0_24, &x0, &y0, 1);
+        map->Project_47D410(s->x0_20, s->y1_2C, &x1, &y1, 1);
+        map->Project_47D410(s->x1_28, s->y1_2C, &x2, &y2, 1);
+        map->Project_47D410(s->x1_28, s->y0_24, &x3, &y3, 1);
+        g_7407b0->Add_5DC8F0(1, key, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, id);
+        break;
+    case 5: {
+        float x = s->x0_20;
+        float y = s->y0_24;
+        float r = s->x1_28;
+        float d = r * 0.7071f;
+        TObDrawNode* n;
+        if (r < 0.125f) {
+            map->Project_47D410(x, y - r, &x0, &y0, 1);
+            map->Project_47D410(x + d, y - d, &x1, &y1, 1);
+            map->Project_47D410(x + r, y, &x2, &y2, 1);
+            map->Project_47D410(x + d, y + d, &x3, &y3, 1);
+            n = g_7407b0->Add_5DC8F0(6, key, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, id);
+            if (!n) {
+                ret = 0;
+                break;
+            }
+            map->Project_47D410(x, y + r, &x0, &y0, 1);
+            map->Project_47D410(x - d, y + d, &x1, &y1, 1);
+            map->Project_47D410(x - r, y, &x2, &y2, 1);
+            map->Project_47D410(x - d, y - d, &x3, &y3, 1);
+            n->py_40[0] = x0;
+            n->py_40[1] = y0;
+            n->py_40[2] = x1;
+            n->py_40[3] = y1;
+            n->py_40[4] = x2;
+            n->py_40[5] = y2;
+            n->py_40[6] = x3;
+            n->py_40[7] = y3;
+            break;
+        }
+        d = r * 0.5f;
+        float b = r * 0.866f;
+        n = g_7407b0->Add_5DC8F0(7, key, 0, 0, 0, 0, 0, 0, 0, 0, 0xb, color, id);
+        if (!n) {
+            ret = 0;
+            break;
+        }
+        map->Project_47D410(x, y - r, &x0, &y0, 1);
+        map->Project_47D410(x + d, y - b, &x1, &y1, 1);
+        map->Project_47D410(x + b, y - d, &x2, &y2, 1);
+        map->Project_47D410(x + r, y, &x3, &y3, 1);
+        n->px_30[0] = x0;
+        n->py_40[0] = y0;
+        n->px_30[1] = x1;
+        n->py_40[1] = y1;
+        n->px_30[2] = x2;
+        n->py_40[2] = y2;
+        n->px_30[3] = x3;
+        n->py_40[3] = y3;
+        map->Project_47D410(x + b, y + d, &x1, &y1, 1);
+        map->Project_47D410(x + d, y + b, &x2, &y2, 1);
+        map->Project_47D410(x, y + r, &x3, &y3, 1);
+        n->px_30[4] = x1;
+        n->py_40[4] = y1;
+        n->px_30[5] = x2;
+        n->py_40[5] = y2;
+        n->px_30[6] = x3;
+        n->py_40[6] = y3;
+        n->n_2D = 6;
+        n = g_7407b0->Add_5DC8F0(7, key, 0, 0, 0, 0, 0, 0, 0, 0, 0xb, color, id);
+        if (!n) {
+            ret = 0;
+            break;
+        }
+        n->px_30[0] = x0;
+        n->py_40[0] = y0;
+        n->px_30[6] = x3;
+        n->py_40[6] = y3;
+        map->Project_47D410(x - d, y - b, &x1, &y1, 1);
+        map->Project_47D410(x - b, y - d, &x2, &y2, 1);
+        map->Project_47D410(x - r, y, &x3, &y3, 1);
+        n->px_30[1] = x1;
+        n->py_40[1] = y1;
+        n->px_30[2] = x2;
+        n->py_40[2] = y2;
+        n->px_30[3] = x3;
+        n->py_40[3] = y3;
+        map->Project_47D410(x - b, y + d, &x0, &y0, 1);
+        map->Project_47D410(x - d, y + b, &x1, &y1, 1);
+        n->px_30[4] = x0;
+        n->py_40[4] = y0;
+        n->px_30[5] = x1;
+        n->py_40[5] = y1;
+        n->n_2D = 6;
+        break;
+    }
+    default:
+        ret = 0;
+        break;
+    }
+    return ret;
+#else
+    (void)s; (void)key; (void)color; (void)id;
+    return 0;
+#endif
+}
+
 // 0x49F150 — append a screen line (16-byte record) and its colour to debug
 // line list `list` (+0x28 / +0x48 / +0x68, 1023 max).
 struct TObLine { int x0, y0, x1, y1; };
@@ -2047,6 +2197,9 @@ extern C_cluster_49B030* g_66db74;
 // WIP: only the second call's y1 load is scheduled before `push 0` (original: after);
 // tried param-home outputs, an inline map getter, a map local, permute.py.
 // W4-03: split/joined sx/sy declarations, int s[4], `false` a5: no change.
+// W5-05: sched.sh: our `mov edx,y1` waits 2 cycles on the first call (memory dep);
+// the original issues it at call+1. Inline Proj helper, int p[2] arrays, TObLine
+// local, param-home outputs, a manager local, reversed decls: no change.
 WIP_FUNC(0x49F1C0)
 void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
 {

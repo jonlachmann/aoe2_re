@@ -1,14 +1,13 @@
 # 3_click_single_player
 
-285 functions called (60 first seen in this phase): 175 matched, 10 left to match (9 of them WIP), 100 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+285 functions called (60 first seen in this phase): 176 matched, 9 left to match (8 of them WIP), 100 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (10)
+## Left to match (9)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
 | 24 | `sub_5207B0` | 2 | WIP | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
 | 38 | `sub_4BAFB0` | 1 | WIP | 3_click_single_player | C_pnl_inp::M_4BAFB0 |
-| 46 | `sub_4BD5F0` | 3 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BD5F0 |
 | 48 | `sub_4BA810` | 1 | WIP | 1_boot_to_menu | C_pnl_inp::Hook_4BA810 |
 | 56 | `sub_4BA6E0` | 2 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BA6E0 |
 | 109 | `sub_460740` | 160 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
@@ -17,7 +16,7 @@
 | 198 | `sub_4BC750` | 24 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BC750 |
 | 232 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
 
-## Matched (175)
+## Matched (176)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -56,6 +55,7 @@
 | 40 | `sub_5F8F60` | 1 | MATCH | 1_boot_to_menu | sub_5F8F60 |
 | 44 | `sub_5FF5E6` | 479 | MATCH | 1_boot_to_menu | Skip_5FF5E6 |
 | 45 | `sub_4BA5C0` | 3 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BA5C0 |
+| 46 | `sub_4BD5F0` | 3 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BD5F0 |
 | 47 | `sub_4BBD30` | 8 | MATCH | 1_boot_to_menu | C_pnl_lst::Other_4BBD30 |
 | 49 | `sub_45FE50` | 32 | MATCH | 1_boot_to_menu | TDrawArea::GetDC_45FE50 |
 | 57 | `sub_4BCF90` | 4 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::M_4BCF90 |

@@ -315,27 +315,8 @@ void C_vt61C524::Save_4013F0(int fd)
     int field_30;                 /* +0x30 */ \
     char pad_34[0x40 - 0x34]; \
     int field_40;                 /* +0x40 */
-// 0x402D50 — load ctor: base 0x4095A0(fd, a2, 1); the +0x40 flag is saved
-// from data version 9.92 on, else 1.
-class T_402D50 : public BAct {
-public:
-    T3_FIELDS
-    T_402D50(int fd, int a2);
-};
-// Only diff: the original gives the read branch its own EH epilogue (no jmp to
-// a shared exit); if/else, early return, negated test and pragmas all merge it.
-// Also tried: goto/label exits, two independent ifs, VC6 SP3 (same 144 bytes).
-WIP_FUNC(0x402D50)
-T_402D50::T_402D50(int fd, int a2) : BAct(fd, a2, 1)
-{
-    this->type_04 = 3;
-    if (g_6611fc >= 9.92f)
-    {
-        sub_4BE980(fd, (char*)&this->field_40, 4);
-        return;
-    }
-    this->field_40 = 1;
-}
+// 0x402D50 (type-3 load ctor) lives in app/C_vt61C71C.cpp: it matches only as
+// the first function of its TU (own EH epilogue on the read branch).
 // 0x402E10 — ctor: base 0x409600(unit, 1), target (a type-0x50 object's
 // +0x1C4 container when it has one), then the 0x403740 point into +0x20/+0x24.
 class T_402E10 : public BAct {
@@ -533,10 +514,9 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
 // 0x403250 — type-3 action update: drop a vanished/finished/hostile target
 // (state 0xB), then per state: 11 waits for the approach, 4 checks range and
 // completes through 0x403490, 2 counts the +0x2C delay down, 13 notifies.
-// WIP: only block placement differs: VC6 merges the inner case-3 and the
-// out-of-range "SetState(2); return 0" tails into the later copy (after case
-// 1/2); the original keeps case 3's copy and jumps back to it. goto, if/else
-// polarity and permute.py (68) don't move it.
+// The break/return choice per exit sets the block layout: the out-of-range
+// arms `break` to the shared exit (placed after case 4's else), case 3 and
+// the in-range arms `return 0` (brute-forced over 32 break/return combos).
 class Wd403250 { public: char pad_00[0xa8]; float rate_a8; void* Get_5EA420(int id); };
 class Ow403250 {
 public:
@@ -609,7 +589,7 @@ public:
     int M_403490();
     char Update_403250();
 };
-WIP_FUNC(0x403250)
+MATCH_FUNC(0x403250)
 char A403250::Update_403250()
 {
     if ((target_id_18 != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(target_id_18)) ||
@@ -631,7 +611,7 @@ char A403250::Update_403250()
         unsigned char r = list_34->Poll_10();
         if (r > 0 && r <= 3) {
             SetState_5C(1);
-            return 0;
+            break;
         }
         break;
     }
@@ -662,7 +642,7 @@ char A403250::Update_403250()
                     return 0;
                 }
                 SetState_5C(2);
-                return 0;
+                break;
             }
         } else {
             V_54(0);
@@ -674,7 +654,7 @@ char A403250::Update_403250()
         if (delay_2c > 0.0f)
             break;
         SetState_5C(4);
-        return 0;
+        break;
     case 1:
         return 1;
     case 13:

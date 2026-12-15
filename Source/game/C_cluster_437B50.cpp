@@ -8,6 +8,15 @@ extern void __cdecl sub_4378C0_3(int, char*, int);
 extern void __cdecl sub_4378C0_4(int, char*, int, int);
 extern void __cdecl sub_4378C0_G(int, char*, G437B50);
 extern int Get_42F0A0();
+// 0x42F0A0 is called with ecx = comm (thiscall view; the shared definition is
+// a free function, so the native build forwards to it).
+class V437B50Comm {
+public:
+    int Get_42F0A0();
+};
+#ifdef MATCHED_NATIVE
+int V437B50Comm::Get_42F0A0() { return ::Get_42F0A0(); }
+#endif
 
 struct DPSESSIONDESC2_437B50 {
     unsigned long dwSize;         // +0x00
@@ -64,17 +73,14 @@ extern G437B50 g_665390;
 
 // 0x437B50 — constructor: log, cache the comm object, its IDirectPlay4 and
 // its two GUIDs, then clear the list.
-// WIP: only the two 16-byte GUID copies differ, in register choice: the
-// original holds the +0x12DC source pointer in ecx with edx as the temp
-// (second copy temps edx/ecx/edx/eax); VC6 here picks edx/ecx. Tried struct
-// copy, intrinsic memcpy, per-dword copies, pointer locals, GUID-typed
-// struct, Scripts/permute.py (no improvement).
-WIP_FUNC(0x437B50)
+// The getter is a thiscall on comm: ecx = comm is a copy hint, not a
+// round-robin pick, which puts the GUID copy pointers in ecx/eax.
+MATCH_FUNC(0x437B50)
 C_cluster_437B50* C_cluster_437B50::Init_437B50(C_global_66451C* comm)
 {
     sub_4378C0_2(g_669558, (char*)ADDR(0x650ecc));
     g_665378 = comm;
-    g_66537c = (IDirectPlay4_437B50*)Get_42F0A0();
+    g_66537c = (IDirectPlay4_437B50*)((V437B50Comm*)comm)->Get_42F0A0();
     g_665390 = ((S437B50Comm*)g_665378)->guid_12dc;
     g_665380 = ((S437B50Comm*)g_665378)->guid_12ec;
     count_0 = 0;

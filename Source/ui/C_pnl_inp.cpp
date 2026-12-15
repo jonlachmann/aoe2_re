@@ -695,6 +695,8 @@ int C_pnl_inp::InsertChar_4B5210(char ch)
 // `src = field_1c8;` default before the `== dst` test flips them (src ebx) but
 // then the selection is no longer the original's if/else (27 lines); a single
 // `char c = *s;` read (as the orig `mov al,[ebp]`) leaves both prios as is.
+// W5-06: `src = Mbsdec(src, s)` (src reused as prev) keeps 36 lines; prev is
+// coalesced into the dead register either way.
 WIP_FUNC(0x4B5320)
 int C_pnl_inp::DeleteChar_4B5320()
 {
@@ -1535,20 +1537,9 @@ void C_pnl_inp::M_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
 // and +0x04 pointers, unlink and free the +0x0C chain through +0x08, then
 // release the node itself and continue through +0x24; finally clear +0xF8 and
 // the +0xFC word, reset the +0x00 list through 0x4BBD30 and notify slot +0x20.
-// WIP: the `if (field_f8)` + local copy form puts the +0xF8 store after
-// `pop edi` like the original; the only remaining diff is `this` in ebx
-// (ours) vs ebp (original). Tried: self alias, do/while, for, goto, hoisted
-// locals, typed chain locals, next/old temp orders -- none move the phase.
-// Bucket RA-CS (docs/wip_analysis.md): the original leaves ebx unused and puts
-// `this` in ebp, so it had one more register candidate that was coalesced away
-// (look for a missing copy/temp). Scripts/permute.py: no exact form.
-// W3-H ralog: n esi (164), next edi (72), then `this` (prio -1) is coloured
-// last and takes ebx; the orig had a prio > -1 range live across the calls
-// that took ebx and was later deleted. `T** head = &field_f8` and a static
-// inline FreeNodes(this) helper give the same allocation.
-// W4-04: a separate `head` local, a `self` copy for the two calls and a
-// do/while with `while ((c = n->field_c) != 0)` all keep `this` in ebx.
-WIP_FUNC(0x4BD5F0)
+// The +0xF8 store is `field_f8 = 0` (VC6 stores the loop's zero esi): the
+// constant 0 is the extra register candidate that pushes `this` into ebp.
+MATCH_FUNC(0x4BD5F0)
 void C_pnl_inp::M_4BD5F0()
 {
     if (field_f8 != 0)
@@ -1571,7 +1562,7 @@ void C_pnl_inp::M_4BD5F0()
             n = n->next_24;
             Free_5F90B0(old);
         }
-        field_f8 = n;
+        field_f8 = 0;
     }
     field_fc = 0;
     Hook_4BBD30(1);
@@ -1814,6 +1805,8 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
 // swapped, a `copy:` label and per-arm free+return (38) all compile the same
 // or worse; `tail = tail->next` / `if (nn == 0)` keep the eax stores (or
 // switch to a &tail->next IV, 29).
+// W5-06: the orig is plain if/else layout (`jle else; test; je fail; jmp copy;
+// else: test; je fail; copy:`); ours moves the else arm next to fail. Not fixed.
 WIP_FUNC(0x4BA6E0)
 int C_pnl_inp::M_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {

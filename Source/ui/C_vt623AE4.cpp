@@ -163,10 +163,13 @@ void C_vt623AE4::M_4CA070(int a1)
 // 0x4CA390 — slot 0xC: base terrain setup 0x4C2050, scale every non-water
 // terrain amount by the map type's coverage, then 1/8 of the time reshape the
 // forest/desert/water patches.
-// Remaining diff (19 lines): in the type-13/10/6 arms VC6 hoists the
-// `f_1c = 2/0` store above the f_00/f_0c updates (original keeps source
-// order), and the last loop swaps eax/ecx (pointer vs type). The record
-// pointer local fixed the strength-reduction anchor (+0x1488). permute x5: 19.
+// Remaining diff (15 lines, 2 of them reloc noise): the last loop swaps
+// eax/ecx (pointer vs type): t (prio 40) is coloured before the pointer IV
+// (37). The record pointer local fixed the strength-reduction anchor
+// (+0x1488). W5-06: storing f_1c (and the type-13 f_0c) through a field
+// pointer (`int* q = &r->f_1c; *q = 2;`) blocks VC6 hoisting the store above
+// the f_00/f_0c loads, as in the original. permute x6: 19 -> 15. Tried in the
+// last loop: indexed/pointer forms, t before r, q pointer, r++ IV: all 15.
 WIP_FUNC(0x4CA390)
 void C_vt623AE4::M_4CA390()
 {
@@ -184,8 +187,10 @@ void C_vt623AE4::M_4CA390()
             int t = r->type_08;
             if (t == 13) {
                 r->f_00 *= 3;
-                r->f_0c *= 3;
-                r->f_1c = 2;
+                int* amount = &r->f_0c;
+                *amount *= 3;
+                int* q = &r->f_1c;
+                *q = 2;
             } else if (t == 20) {
                 r->f_00 /= 2;
                 r->f_0c /= 2;
@@ -195,10 +200,12 @@ void C_vt623AE4::M_4CA390()
             } else if (t == 10) {
                 r->f_00 /= 2;
                 r->f_0c /= 2;
-                r->f_1c = 2;
+                int* q = &r->f_1c;
+                *q = 2;
             } else if (t == 6) {
                 r->f_00 *= 2;
-                r->f_1c = 0;
+                int* q = &r->f_1c;
+                *q = 0;
             }
         }
     } else {
@@ -226,6 +233,9 @@ struct T4CA540Map { int f_00; int f_04; int w_08; int h_0c; };
 // jumped into 0x66's tail); SP5 merges the identical case bodies into one
 // block. Tried: case orders (6), casts/(int*)(map_0c+8)/[0] spellings, a
 // block-local temp; an `unsigned` divide splits them (wrong code).
+// W5-06: the merge survives unsigned/long store or operand casts, `(&x)->`,
+// `*(int*)((char*)&s+0x2c)`, map/width temps, `continue` instead of `break`,
+// an explicit default and a dead-store temp (all 85 lines).
 WIP_FUNC(0x4CA540)
 void C_vt623AE4::M_4CA540()
 {

@@ -7,5 +7,5 @@
 class C_cluster_411980 {
 public:
     void method_000();  // sub_411980 [matched] — Source/app/C_vt61CE24.cpp
-    void method_001();  // sub_56E030 [wip] — Source/sim/C_vt629B74.cpp
+    void method_001();  // sub_56E030 [matched] — Source/sim/C_vt629B74.cpp
 };

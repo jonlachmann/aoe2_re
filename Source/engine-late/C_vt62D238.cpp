@@ -4288,12 +4288,11 @@ extern float g_61cda0;
 // whose group is close enough (same-height test for +0x3C players, XZ distance
 // < 0x61CDA0) is absorbed (0x46BCE0 per member, then 0x46B080); dead links drop
 // via 0x46B230.
-// WIP: one diff left: the original squares d.z with `fld [d.z]; fld st(0); fmulp`,
-// ours `fld [d.z]; fmul [d.z]` (tried pow, sq() inline, temps, double casts,
-// d at function scope, copy-init, operand orders).
-// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form; the
-// 3.0f literal and z*z-first orders don't help either.
-WIP_FUNC(0x5EAF70)
+// The original squares d.z with `fld [d.z]; fld st(0); fmulp`: the z term reads
+// d.z through an inline accessor twice (two rvalue reads, CSE'd onto the x87
+// stack); plain `d.z * d.z` gives `fmul [d.z]`.
+static inline float Z_5EAF70(const Vector3& v) { return v.z; }
+MATCH_FUNC(0x5EAF70)
 void C_vt62D238::UpdateViews_5EAF70()
 {
     for (T5E5CF0Effect* e = effects_1d8->next_bc; e != effects_1d8; e = e->next_bc) {
@@ -4307,7 +4306,7 @@ void C_vt62D238::UpdateViews_5EAF70()
                             || (float)fabs(e->field_b0 - o->field_b0) <= g_651144) {
                             Vector3 d;
                             d = e->Pos_004() - o->Pos_004();
-                            if ((float)sqrt(d.x * d.x + d.z * d.z) < g_61cda0) {
+                            if ((float)sqrt(d.x * d.x + Z_5EAF70(d) * Z_5EAF70(d)) < g_61cda0) {
                                 while (o->count_d0 > 0)
                                     e->M_46BCE0(o->list_d8[0], -1);
                                 e->M_46B080();

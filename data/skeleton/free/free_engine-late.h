@@ -44,7 +44,7 @@ void sub_5D45E0();  // size 217, calls 0, wip, module engine-late
 void sub_5D4DC0();  // size 651, calls 1, wip, module engine-late
 void view::draw_view();  // size 434, calls 4, matched, module engine-late
 void sub_5D5AB0();  // size 278, calls 4, matched, module engine-late
-void sub_5D5C70();  // size 702, calls 5, wip, module engine-late
+void sub_5D5C70();  // size 702, calls 5, matched, module engine-late
 void sub_5D6000();  // size 277, calls 0, matched, module engine-late
 void sub_5D6120();  // size 31, calls 0, matched, module engine-late
 void sub_5D8280();  // size 188, calls 2, matched, module engine-late
@@ -107,7 +107,7 @@ void sub_5DDB90();  // size 205, calls 0, matched, module engine-late
 void sub_5DDC60();  // size 139, calls 1, matched, module engine-late
 void sub_5DDCF0();  // size 7, calls 0, matched, module engine-late
 void sub_5DDD00();  // size 50, calls 0, matched, module engine-late
-void sub_5DDD40();  // size 691, calls 5, wip, module engine-late
+void sub_5DDD40();  // size 691, calls 5, matched, module engine-late
 void sub_5DE000();  // size 277, calls 0, matched, module engine-late
 void sub_5DE120();  // size 497, calls 1, wip, module engine-late
 void sub_5DE320();  // size 289, calls 0, matched, module engine-late

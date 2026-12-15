@@ -2638,9 +2638,12 @@ void C_scr_sed::M_509F70(int player)
 // (game +0x424) with a random frame (+0x426) of its master's frame count;
 // -1 clears it. Selects the line in +0xAD0.
 // WIP: record load SIB order [esi+eax] (ours [eax+esi]); the master pointer
-// stays in ecx with a `mov edx,ecx` copy and +0x60 is compared in memory
-// (ours loads it into di once); rand()*n operand order. Tried (sel + tbl),
-// n * rand(), re-reading u->master_18.
+// stays in ecx with a `mov edx,ecx` copy (ralog: our master CSE temp takes eax
+// because u dies there, prio 38, no preference); rand()*n movsx temp eax vs
+// ours edx follows from it. Wave 5: `m = u->master_18` after the test plus
+// `u->master_18->frames_60 == 1` gives the in-memory +0x60 compare (55 -> 45
+// diff lines). Tried (sel + tbl), tbl[sel], n * rand(), m assigned in the
+// condition, no m at all, permute.py (6x60, no gain).
 struct T50A060Master {
     char pad_00[0x5e];
     short frames_5e;              // +0x5E
@@ -2670,7 +2673,7 @@ void C_scr_sed::M_50A060(short sel)
     else
     {
         short v = 0;
-        short id = (sel + field_ad8)->id_64;
+        short id = field_ad8[sel].id_64;
         if (id >= 0)
         {
             T50A060World* w = (T50A060World*)field_eb4;
@@ -2680,19 +2683,19 @@ void C_scr_sed::M_50A060(short sel)
                 T50A060Unit* u = p->units_74[id];
                 if (u && u->master_18 && (u->master_18->flags_70 & 4))
                 {
-                    T50A060Master* m = u->master_18;
                     short n;
-                    if (m->frames_60 == 1)
+                    T50A060Master* m = u->master_18;
+                    if (u->master_18->frames_60 == 1)
                     {
                         n = m->frames_5e;
-                        v = n * sub_5FCA45() / 0x7fff;
+                        v = sub_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
                     }
                     else
                     {
                         n = m->frames_60;
-                        v = n * sub_5FCA45() / 0x7fff;
+                        v = sub_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
                     }
@@ -2701,7 +2704,7 @@ void C_scr_sed::M_50A060(short sel)
         }
         C_vt62C1E0* g = g_6645c4;
         g->field_428 = 0;
-        g->field_424 = (sel + field_ad8)->id_64;
+        g->field_424 = field_ad8[sel].id_64;
         g->field_426 = v;
     }
     field_ad0->Hook_4B60B0(1, sel, 1);
@@ -5625,6 +5628,10 @@ void C_scr_sed::Setup_50E2C0()
 // (2) first x/y loop: orig x=edi, y=ebx, ptr=ebp; ours ptr=edi, x=ebx, y=ebp
 // (an index form gets the roles right but adds a per-row base pointer, +16 bytes).
 // Local declaration order matters here (permute.py found it).
+// Wave 5 (ralog): p prio 462 > x 412 > y 328; p's declaration position, an
+// early `p = field_a54`, x assigned before p, and two pointers (a38/a54) don't
+// reorder them; `field_a38[i]/field_a54[i]` with a running i gets the roles
+// but adds the per-row base pointer.
 WIP_FUNC(0x511830)
 void C_scr_sed::Layout_511830()
 {
@@ -7213,10 +7220,12 @@ int C_scr_sed::M_516220(int player)
 // 0x5162E0 — refill the +0xD4C list with the world's +0x298 entries
 // (coloured by 0x5BFC40), keep the old scroll window when `sel` is still
 // inside it, and hand the selected row's value to 0x516600.
-// WIP: VC6 reloads +0x298 after the null-check return (ours CSEs it: +6 bytes),
-// then scratch registers differ (eax/ecx/edx) through the loop; tried world
-// locals per statement, a differently-typed view, g-> re-reads.
-WIP_FUNC(0x5162E0)
+// The +0x298 reload after the null check comes from an inline world getter
+// (like W518110); `vis - 1` is a named local defined after the first Set call,
+// and slot_08(2) is written in both arms (VC6 merges them; one copy after the
+// if/else leaves the round-robin one pick short).
+static inline T514World* W5162E0() { return (T514World*)g_6645c4->field_41c; }
+MATCH_FUNC(0x5162E0)
 int C_scr_sed::M_5162E0(int sel)
 {
 #ifndef MATCHED_NATIVE
@@ -7226,26 +7235,22 @@ int C_scr_sed::M_5162E0(int sel)
     int vis;
     int cnt;
     int idx;
-    C_vt62D238* w;
     ((S4BD5E0*)field_d4c)->M_4BD5E0();
-    w = g_6645c4->field_41c;
-    if (w->obj_298 == 0)
+    if (!W5162E0()->trig_298)
         return 0;
-    n = ((S5C05A0*)w->obj_298)->Get_5C05A0();
+    n = ((S5C05A0*)W5162E0()->trig_298)->Get_5C05A0();
     if (n < 1)
         ((C_cluster_4BAE20*)field_d4c)->M_4BCFE0(0x2775, -1);
     else
     {
-        C_vt62D238* w1 = g_6645c4->field_41c;
-        int* ids = (int*)((S5C07A0*)w1->obj_298)->Get_5C07A0();
+        int* ids = (int*)((S5C07A0*)W5162E0()->trig_298)->Get_5C07A0();
         int i;
         if (ids == 0)
             return 0;
         for (i = 0; i < n; i++)
         {
-            C_vt62D238* w2 = g_6645c4->field_41c;
             int id = ids[i];
-            S5BFBB0* e = (S5BFBB0*)((S5C06B0*)w2->obj_298)->Get_5C06B0(id);
+            S5BFBB0* e = (S5BFBB0*)((S5C06B0*)W5162E0()->trig_298)->Get_5C06B0(id);
             if (e)
             {
                 int name;
@@ -7270,19 +7275,21 @@ int C_scr_sed::M_5162E0(int sel)
                 field_d4c->M_4BCEB0(idx);
                 ((S4BCEA0*)field_d4c)->Set_4BCEA0(first);
                 ((S4BCE90*)field_d4c)->Set_4BCE90(last);
+                field_d4c->slot_08(2);
             }
             else
             {
                 ((S4BCEA0*)field_d4c)->Set_4BCEA0(0);
-                ((S4BCE90*)field_d4c)->Set_4BCE90(vis - 1);
+                int vm1 = vis - 1;
+                ((S4BCE90*)field_d4c)->Set_4BCE90(vm1);
                 field_d4c->M_4BCEB0(idx);
-                if (idx > vis - 1)
+                if (idx > vm1)
                 {
                     ((S4BCEA0*)field_d4c)->Set_4BCEA0(idx - vis + 1);
                     ((S4BCE90*)field_d4c)->Set_4BCE90(idx);
                 }
+                field_d4c->slot_08(2);
             }
-            field_d4c->slot_08(2);
         }
         else
             field_d4c->M_4BCEB0(idx);
@@ -8148,12 +8155,9 @@ public:
 };
 class T5181C0Trigs { public: T5181C0Trig* Get_5C06B0(int i); };
 #define L5181C0 ((T5181C0List*)field_d6c)
-// WIP: block layout only. The original places the kind==1 search (and its
-// `cmp kind,1`) after the in-view arm of the scroll code and keeps `first`
-// in a stack slot (ours: ebx, so the in-view arm reloads bot). Tried
-// if/else-if, nested ifs, `goto have`, do-while, an all-goto version and
-// permute.py (8x60, no gain).
-WIP_FUNC(0x5181C0)
+// Same scroll code as 0x5162E0: `first - 1` is a named local defined after
+// the first call and slot_08(2) is written in both arms (VC6 merges them).
+MATCH_FUNC(0x5181C0)
 int C_scr_sed::M_5181C0(int t, int kind, int v)
 {
     char num[16];
@@ -8259,21 +8263,23 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
             if (bot > sel || sel > top)
             {
                 L5181C0->M_4BCEA0(0);
-                L5181C0->M_4BCE90(first - 1);
+                int fm1 = first - 1;
+                L5181C0->M_4BCE90(fm1);
                 L5181C0->M_4BCEB0(sel);
-                if (sel > first - 1)
+                if (sel > fm1)
                 {
                     L5181C0->M_4BCEA0(sel - first + 1);
                     L5181C0->M_4BCE90(sel);
                 }
+                L5181C0->slot_08(2);
             }
             else
             {
                 L5181C0->M_4BCEB0(sel);
                 L5181C0->M_4BCEA0(bot);
                 L5181C0->M_4BCE90(top);
+                L5181C0->slot_08(2);
             }
-            L5181C0->slot_08(2);
         }
         else
             L5181C0->M_4BCEB0(sel);
@@ -8335,7 +8341,8 @@ int C_scr_sed::M_518850(int t)
 // WIP: the original pushes the `sel > 0 ? sel - 1 : 0` / `sel > nc ? sel - 1
 // : nc` index in each arm (dec ebx; push ebx | push 0) before loading +0xD6C;
 // ours computes it into eax (lea/xor). if/else with two calls is not merged;
-// that variant also swaps this/tr (esi/edi).
+// that variant also swaps this/tr (esi/edi). Wave 5: `sel - 1` arms, an
+// if/else assignment before one call, permute.py (4x60): no gain.
 class T518730Trig {
 public:
     int Count_460650();           // condition count
@@ -8711,9 +8718,9 @@ int C_scr_sed::M_5194A0()
     return 1;
 }
 
-// WIP (0x5195E0): only esi/edi swapped - original sel=esi, this=edi; ours
-// the reverse (tried inlining e, permute.py).
-WIP_FUNC(0x5195E0)
+// 0x5195E0: the new index as its own local (`int n = sel + 1`) lowers sel's
+// weight below this's (this=esi, sel=edi).
+MATCH_FUNC(0x5195E0)
 int C_scr_sed::M_5195E0()
 {
     int t;
@@ -8746,9 +8753,9 @@ int C_scr_sed::M_5195E0()
             if (!tr->MoveEff_5BFA60(sel - nc, sel - nc + 1))
                 return 0;
         }
-        sel++;
-        M_5181C0(t, sel, -1);
-        field_d6c->M_4BCEB0(sel);
+        int n = sel + 1;
+        M_5181C0(t, n, -1);
+        field_d6c->M_4BCEB0(n);
         field_8a8 = field_d6c->M_4BD3E0();
         field_d6c->slot_08(2);
     }

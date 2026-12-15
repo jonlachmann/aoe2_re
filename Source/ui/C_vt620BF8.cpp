@@ -30,6 +30,11 @@ void __cdecl sub_4BEBD0(int fd, char* buf, int n);
 // is right and the miss is a statement-numbering effect of the early stores;
 // all 6 positions of the vptr store, `field_c = field_10 = 0`, size moves
 // don't reproduce it.
+// W5-02: a real C++ ctor on a TU-local virtual view (field_4/8/c/10 in the
+// mem-init list, vptr automatic) reproduces the same bytes and the same loop
+// miss; mem-init field_c(0) only + `field_10 = 0;` after the memset gives the
+// exact loop but a late field_10 store (5 lines). Loop forms/origin sub-object
+// ctor: no exact form.
 WIP_FUNC(0x473410)
 C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
 {

@@ -160,20 +160,9 @@ void C_vt61DDB0::M_41A740(int a1)
 }
 
 // Add a sprite for `g` (or bump the existing one's reference count), keeping
-// the list ordered by draw group.
-// WIP: original keeps the head in ecx, searches with eax, loads `group` after
-// the search and emits the insert-position loop unrotated (jmp back) with the
-// bump-count block after it; ours rotates it (tried for/while/goto/inline
-// find helper shapes).
-// Sweep 2: permuter --loose --types no gain; `for (n = *link; ...)` second
-// loop, break-in-body loops, `goto found` with the bump after the insert: no.
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W4-01: fixed the calloc argument order (original pushes 1 then 0xC =
-// calloc(0xC, 1), as in 0x41A480). Root cause of the layout: ours threads
-// the second loop's n==0 test into the first loop's entry test (p = n), the
-// original re-tests n after loading `group`. goto/found-label, if(p==0)
-// nesting, separate list_4 reads: no change.
-WIP_FUNC(0x41A760)
+// the list ordered by draw group. One cursor p for both walks (head read
+// twice); the insert walk is `while (1) { if (...) break; ... }`, unrotated.
+MATCH_FUNC(0x41A760)
 void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5)
 {
     if (g == 0)
@@ -181,17 +170,19 @@ void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int
     if (g->M_5267D0() && field_8)
         ((T52C130*)field_8)->M_52C130();
     N41AAC0** link = &list_4;
-    N41AAC0* n = *link;
     N41AAC0* p;
-    for (p = n; p; p = p->next_8) {
+    for (p = list_4; p; p = p->next_8) {
         if (p->obj_0->id_04 == (int)g) {
             p->count_6++;
             return;
         }
     }
-    while (n && n->group_4 < group) {
-        link = &n->next_8;
-        n = n->next_8;
+    p = list_4;
+    while (1) {
+        if (p == 0 || p->group_4 >= group)
+            break;
+        link = &p->next_8;
+        p = p->next_8;
     }
     N41AAC0* node = (N41AAC0*)sub_5F8FF0(0xc, 1);
     node->obj_0 = g->Make_526710(field_8, a5);

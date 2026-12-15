@@ -744,3 +744,64 @@ Ctors and EH
 Pragmas
 - `#pragma function(strcmp)` affects every later function in the TU; pair intrinsic/function locally.
   Per-function `#pragma optimize("s",on)` stops loop rotation but changes tails; don't use it.
+
+## Lessons from wave 5 (WIP sweep, 2026-12-15)
+
+- VC6 substitutes a single-use local into its only use, which can sink a computation into one branch arm; if the original computes it before the branch, give the local a second use (CSE keeps the code identical). Replaced the volatile stand-ins in 0x5C7E60/0x5C81F0.
+- Keeping a local in a dead parameter's slot: reuse the param (`bf = 0; ... int& n = bf;`) (0x5D3320, partial).
+- A list pointer local (`T629C5CList* l = &list_x;`, declared first at function scope) flips SIB base/index order and register roles (0x5836B0, 0x581F10, 0x57B420); declared just before the loop it does not.
+- A loop bound read through an inline helper taking a pointer stops VC6 hoisting the bound load above a store to another member (0x582250).
+- Two selects on the same condition get jump-threaded when they share a local; re-read the field in each condition (0x583DD0).
+- Grow: `nc = cap + 32; if (nc <= n) nc = n;` gives `lea; cmp; jg; mov`; the ternary gives `add; mov`.
+- Check `ret N` of virtual-slot callees: 0x586000 called slot +0x90 with 2 args where it takes 3 (logic bug).
+- Frames >0x80 with many equal-density locals: slot order is a quicksort over creation order (= order of each local's first non-address use). Take the permutation P from our build (list -> frame) and apply its inverse to the original's frame order to get the source order; matched 0x4788C0 on the first rebuild. Size char buffers to the original slot (`name[120]`).
+- A getter called with ecx already loaded may be a thiscall on that object, which shifts the round-robin cursor (0x437B50).
+- A separate ebp "shift" register driving the loop test is VC6 strength-reducing `(p-1)*2`: write the loop on p (0x43A1F0).
+- Check every cmp operand against the variable it should test: the original 0x4C09F0 compares x1 where y1 was meant (an original bug we must reproduce).
+- A store from a register known to hold a constant (e.g. the zero left after `while (p)`) was a literal in the source; that constant is the hidden extra register candidate behind an ebx/ebp shift (0x4BD5F0).
+- Store through a field pointer local (`int* q = &r->f; *q = v;`) as an alias barrier when VC6 hoists a store above loads of the same record (0x4CA390).
+- One local for a cell address used by both a call and an assignment; chained `a = b = 0` as separate stores in field order (0x4C3DB0).
+- Default case aimed at the wrong exit copy: choose break vs return per exit; brute-force the combinations (32 for 5 exits fixed 0x403250).
+- Repeated read loops with different slot layouts: declare each loop's locals block-scoped inside the loop (0x40B7D0).
+- Explicit vptr store scheduled late in a view: give the view a dummy virtual method so the vptr store is emitted at entry (0x411F80).
+- "Own EH epilogue only as first function in the TU" held again (0x402D50, new one-function TU). Conversely 0x5431C0 needs a predecessor: an empty class dtor (ICF-folded by the linker, no own address) placed before it fixes it.
+- Cross-jumped-away arms still make round-robin picks: reorder the arm in source to shift eax/edx (0x54CAB0).
+- `return 0` on one arm instead of `break` stops SP5 cross-jumping identical tails (0x548BC0).
+- Nested `if (a) { if (o) {...} fail; } fail;` puts the early-guard fail arms at the end (0x541440).
+- Dead-param-home sharing follows source live ranges: move the last read of a param (`q = arg->...`) after a local's definition so that local can't take the param's home (0x47A930).
+- An address-taken temp the original keeps in an enregistered param's home should be block-scoped where used (0x479B10).
+- In tile-free loops, `if (t->f10) { o = t->f10; ... }` instead of `o = t->f10; if (o)` keeps `&rows[y][x]` unfolded (0x47BC70).
+- `x - (short)x == 0` as one expression makes VC6 reload the member after ftol instead of keeping it on x87 (0x47A930).
+- Bit tests on a shifted mask: `(hi & 1) == 1` gives `and eax,1; cmp al,1`; a `(char)` cast makes the variable byte-only (ebx only). Reuse the source variable for the low half (`v &= 0xffff`) instead of a new local (0x52AA10).
+- A hoisted fld across switch arms: the default arm reads the field into a local and `goto`s the shared `return r` (0x52A340).
+- `int n = sel + 1;` instead of `sel++` lowers the local's weight enough to swap this/local registers (0x5195E0).
+- A byte local the original keeps in a live pointer param's home: copy the param (`int* o = out;` after its last direct use) so the home is free (0x4ACC80).
+- `char ret = 1` kept in bl with `mov al,bl` at the end comes from single-exit source (`ret = 0; break;` instead of early returns) (0x49EAE0).
+- `f() > +g()`: unary plus on the right-hand call evaluates it first into a temp while keeping `cmp eax,temp` (0x4B1E60).
+- `p->M(...)->N(a,b)` pushes N's args before calling M; a named local `o = p->M(...); o->N(a,b);` gives call-then-push (0x495880).
+- An explicit latch in the arm (`if (++i >= n) break; continue;`) reproduces a mid-body `inc; cmp; jge exit; jmp top` (0x495880).
+- static inline world/field getters (`g_6645c4->field_41c`) reproduce a reload after a null-check return that a cached local CSEs away; they also fixed later register order (0x5162E0, 0x4D3C60).
+- Write a shared trailing call in both if/else arms: VC6 merges the copies but the round-robin cursor lands where the original has it (0x5162E0, 0x5181C0).
+- x87 squares: `fld [m]; fld st(0); fmulp` comes from two calls to an inline accessor (`Z(v)*Z(v)`), not `v.z*v.z` (which gives `fmul [mem]`) (0x5EAF70; may also fix 0x46B270, 0x4701F0).
+- Pointer bumps in the for header: permute their order (only 1 of 24 matched 0x5DDD40) to fix scratch-register choice in the loop tail.
+- A named difference local (`h = y1 - y0`) coalesces with its minuend, which then takes a callee-saved register for the whole function; write the expression inline (0x5D5C70).
+- Some join-block layouts don't follow source order at all (0x5D6140, 0x5E1470, 0x5DA7F0): source rearrangement won't fix them.
+- `ralog.sh -l` shows each pick with its round-robin cursor: a ternary assigned to a local takes a copy-hint pick, shifting later scratch registers; store the constant in both arms instead (0x482D90).
+- A bool computed with setl + test (no branch) was an `ok` flag variable, not `||` (0x481100).
+- An operand order exact only as the first function in a TU points to a TU boundary in the original: give it its own S<addr>.cpp (0x47FE40, also 0x402D50).
+- Read a field twice (`r + t->elev` and again) instead of a float local to reproduce a spilled value and early evaluation (0x47D410).
+- Decode the original's unwind map first (FuncInfo at handler+1: maxstate, then one funclet per state): it says which subobjects got EH states. A member ctor with no state store before it is `__declspec(nothrow)`; states that exist but are never stored come from a dead call (`if (0) f();`) in a member's inline ctor. One missing/extra state store reshuffles register roles across the whole function (0x56E030) and moves scheduler windows (0x571760).
+- Storing through a pointer raises a store's scheduler priority (`int* p = &x->f; *p = v;`) (0x5767F0, 0x575F30).
+- A struct member with its own inline ctor moves its stores relative to body statements (0x56F9C0).
+- VC6 can reassociate a float sum written as one expression; a `t = a; t += b; ...` chain keeps source order (0x5685F0).
+- Stores made by an inline sub-object ctor get a dependency edge to every later store (scheduler priority about +2, plus +0.1), so which members sit in a sub-object is a scheduling lever (moving one byte member out fixed 0x52CD90's `ecx=1`). Ties go to the lower node number (earlier in source).
+- `test/jbe` on an unsigned char local means `if (x > 0)`, not `if (x)` (0x534770).
+- Re-testing a condition after a switch (`case X: if (i == 0) {...} else ...; break;` then `if (i == 0) ...`) makes VC6 thread both tests and cross-jump the else arms: this reproduced a switch layout per-case gotos could not (0x5A9C40). Same for a flag (`busy = 0; if (s == 4 || s == 0x20) busy = 1; if (!busy && ...)`).
+- Min clamp: put `cnt - 1` in a named `last` local first (0x5A9C40).
+- A frame-slot swap between two address-taken locals follows the order of the calls that take their addresses; it exposed a write-order bug (0x596C80).
+- Two movsx reads of different slots in "parallel" lookups: check which local is really the index (0x595C20's original uses p1 twice, an original bug).
+- A local that should stay in its frame slot but lands in a callee-saved register: route several `f(x); return;` exits through one `goto done` tail; it lowers the local's priority and VC6 still duplicates the tail (0x4135D0).
+- `fstp` into a dead argument slot then `mov`/`push` = a float passed where the callee's param is an int: `*(int*)&f` through a view whose slot takes an int (0x4354E0, 0x434CB0).
+- Two walks over one list: reuse one cursor and re-read the head ("head in ecx, cursor in eax") (0x41A760).
+- A rotation miss at function start can come from load order: move a pointer-chain load ahead of a field read (0x434CB0).
+- `[base+index]` SIB operand order depends on surrounding code, not on spelling (see the 0x414D30 note).

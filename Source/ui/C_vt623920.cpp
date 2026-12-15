@@ -278,6 +278,8 @@ char C_vt623920::M_4C3F70(S4C3Row* a1, int x, int y)
 // the found arm re-indexes field_4c[i]; ours keeps i on the stack and the
 // cursor in edi (also farr/x1 swap arg-slot homes). Tried field_4c[i] in
 // the found arm, index-only loops, a separate i<n test after the loop.
+// W5-06: the found arm re-indexing `m->field_4c[i]` without the `if (n > 0)`
+// wrapper (79) and an all-indexed loop (134) are worse than this body (43).
 WIP_FUNC(0x4C3FD0)
 void C_vt623920::M_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
 {

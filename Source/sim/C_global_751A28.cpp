@@ -12,10 +12,11 @@ extern void __cdecl sub_5F90B0(void* p);     // operator delete
 // x term, as in the original); class 0x1B caps a perfect score at 99.
 // local view kept: the object/AI fields used here are not modelled in their headers.
 // WIP: (1) scratch regs in the owner-table block (orig edx/al/ecx=ai+pid, ours
-// eax/cl/eax); (2) the total: original sums z,x,flag,y and spills it to the
-// dead `ai` arg slot (fst [esp+0x28]) before the class-0x1B check; ours sums
-// flag,y,z,x and keeps it in st0 whatever the source order (tried 3 orders,
-// inline sum helper, global 100.0f constant, function-scope tot).
+// eax/cl/eax; tried a char local, ai[pid + 0x130c] forms); (2) the total
+// spill: the original stores tot to the dead `ai` arg slot (fst [esp+0x28])
+// and reloads it for the class-0x1B check; ours keeps it in st0 (tried split
+// if/goto forms, literal 100.0f, !(tot <)). W5-11: the `tot +=` chain fixed
+// the z,x,flag,y summation order (one expression was reassociated).
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -82,7 +83,10 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
             c->sflag_2c = 25.0f;
         else
             c->sflag_2c = 0;
-        tot = c->sz_28 + c->sx_20 + c->sflag_2c + c->sy_24;
+        tot = c->sz_28;
+        tot += c->sx_20;
+        tot += c->sflag_2c;
+        tot += c->sy_24;
         c->total_30 = tot;
         if (o->type_08->class_16 == 0x1b && tot >= g_61d990)
             c->total_30 = 99.0f;

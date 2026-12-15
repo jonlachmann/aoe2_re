@@ -486,6 +486,11 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
 // (FindValid edx/FreeSlot eax vs ours ecx/edx) + return shape.
 // W4-01: `int r = Save(); if (!r) return r; return 1;` and `if (r) return 1;
 // return r;` still fold to setne; store-before-strcpy merges the copies.
+// W5-02: one block-scoped `char buf[260]` per arm + `name = buf` keeps the two
+// strcpy copies separate with the store between strlen and copy (like the
+// original); falling off the end (`if (Save(..)) return 1;`) drops the
+// neg/sbb but shares one epilogue (orig has two). Left: lea eax/ecx rotation
+// for the Save arg, FindValid push order, the duplicated epilogue.
 WIP_FUNC(0x439BD0)
 int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
 {

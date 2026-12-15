@@ -1542,6 +1542,213 @@ void C_tpnl_obj::M_5A9780(int act, int x, int y)
 #endif
 }
 
+// 0x5A9C40 — production-queue page: the queued items (+0x1E4 count, 0x530F40
+// type per slot, newest drawn first, at most 40, or 19 for an own building
+// whose slot +0x218 says so) as 40x40 buttons (0x5ABB40, id = slot): slot 0 on
+// the top row with its verb (0x507D/0x507E/0x507C by type class), the rest on
+// the second row `step` px apart (squeezed past `per`), numbered "%d" in white
+// when squeezed; then the sundial progress frame (or 0x507F/0x5080 for states
+// 4/0x20) and "<verb> - y%" plus the item name through GDI.
+#ifndef MATCHED_NATIVE
+class T5A9C40Scr { public: int Get_4E8540(); };
+class T5A9C40Plr { public: char pad_0[0x74]; O5AADType** f74; };
+class T5A9C40Obj {
+public:
+    char pad_0[0xc]; T5A9C40Plr* fc; char pad_10[0x1e4 - 0x10]; short w1e4; char pad_1e6[8]; short w1ee;
+    short Slot_530F40(int i);
+};
+typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
+typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
+typedef int (__cdecl *Sprintf5A9C40c)(char* dst, const char* fmt, char* a, int b);
+typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
+#endif
+// WIP (same size; only lea operand order differs): the original emits
+// `lea [yoff+field_10+0x30/0x3e]`, `[yoff+field_10+0x36]` and in the second
+// numbering loop `[sel+field_0c+0x7a]` and top = dy+sel+yoff then +field_10,
+// ours the reverse operands (source operand order does not change it). Keys:
+// the cases set only str (VC6 threads `if (i == 0)` / `i < 2` after them),
+// `busy` is tested again (threaded), `last` local for the min, re-read
+// count_18 for the sundial clamp, x/ty locals before the rect stores.
+WIP_FUNC(0x5A9C40)
+void C_tpnl_obj::M_5A9C40(int y)
+{
+#ifndef MATCHED_NATIVE
+    char wrap;
+    T5A9C40Obj* obj;
+    int rect[4];
+    float step;
+    int max;
+    char name[100];
+    char text[256];
+    char buf[256];
+    int yoff;
+    int i;
+    int busy;
+    float off;
+    int per = field_14 < 0x136 ? 4 : 6;
+    step = 41.0f;
+    max = 0x28;
+    if (f854->fc == f850 && f854->v_218() > 0)
+        max = 0x13;
+    obj = (T5A9C40Obj*)f854;
+    if (obj->w1e4 >= per + 1) {
+        wrap = 1;
+        float d = (float)(obj->w1e4 - 2);
+        step = (float)(per - 1) * 41.0f / d;
+        if (step < 16.4f)
+            goto have;
+    }
+    wrap = 0;
+have:
+    Hook_4A2140(0x507c, buf, 0x100);
+    name[0] = 0;
+    yoff = 0;
+    if (field_18 > 0x8c)
+        yoff = 0xc;
+    if (field_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
+        int shape = ((T5A9C40Scr*)field_40)->Get_4E8540();
+        int last = obj->w1e4 - 1;
+        i = max - 1;
+        if (i >= last)
+            i = last;
+        for (; i >= 0; i--) {
+            short t = obj->Slot_530F40(i);
+            if (t == -1)
+                continue;
+            O5AADType* type = obj->fc->f74[t];
+            int str;
+            if (!type)
+                continue;
+            Hook_4A2140(type->w0c, name, 100);
+            if (!name[0])
+                strcpy(name, type->name_8);
+            switch (type->w16) {
+            case 4: case 13: case 51: case 54: case 55:
+                if (i == 0) {
+                    Hook_4A2140(0x507d, text, 0x100);
+                    str = 0xa479;
+                } else
+                    str = 0xa478;
+                break;
+            case 2: case 20: case 21: case 22: case 53:
+                if (i == 0) {
+                    Hook_4A2140(0x507e, text, 0x100);
+                    str = 0xa47a;
+                } else
+                    str = 0xa478;
+                break;
+            default:
+                if (i == 0) {
+                    Hook_4A2140(0x507c, text, 0x100);
+                    str = 0xa47b;
+                } else
+                    str = 0xa478;
+                break;
+            }
+            if (i == 0)
+                ((Sprintf5A9C40a)sub_5FCE14)(buf, text);
+            off = i < 2 ? 0.0f : (float)(i - 1) * step;
+            AddCell_5ABB40(i, (int)(off + 122.0f), (i ? 0x2a : 0) + yoff + 0x30, 0x28, 0x28,
+                           (T51E7F0Entry*)shape, type->w54, (O5AADPlr*)obj->fc, 0x97, i, str, -1);
+            if (!wrap)
+                continue;
+            field_20->Unlock_45FE10("tpnl_obj::draw_research2");
+            if (field_20->GetDC_45FE50("tpnl_obj::draw_research")) {
+                void** f = (void**)g_6645c4->Entry_41F6A0(6);
+                SetBkMode(field_20->field_38, 1);
+                void* old = SelectObject(field_20->field_38, *f);
+                SetTextColor(field_20->field_38, 0xffffff);
+                ((Sprintf5A9C40d)sub_5FCE14)(text, "%d", i + 1);
+                int sel = (i == f82c && f830) ? 1 : 0;
+                off = i < 2 ? 0.0f : (float)(i - 1) * step;
+                int x = (int)((float)(field_0c + sel + 0x7a) + off);
+                int ty = field_10 + (i ? 0x2a : 0) + sel + yoff + 0x49;
+                rect[0] = x;
+                rect[2] = x + 0x25;
+                rect[1] = ty;
+                rect[3] = ty + 0x14;
+                DrawTextA(field_20->field_38, text, -1, rect, 0x22);
+                SelectObject(field_20->field_38, old);
+                field_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
+            }
+            if (!field_20->Lock_45FD90("tpnl_obj::draw_research3", 1))
+                break;
+        }
+        field_20->Hook_460660((int)field_24);
+        field_20->Unlock_45FE10("tpnl_obj::draw_research");
+    }
+    busy = 0;
+    if (obj->w1ee == 4 || obj->w1ee == 0x20)
+        busy = 1;
+    {
+        if (!busy && field_118 && field_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
+            int n = field_118->count_18;
+            short fr = n * y / 100;
+            int w, h;
+            if (fr >= field_118->count_18)
+                fr = field_118->count_18 - 1;
+            field_118->Size_51EB40(field_118->count_18 - 1, &w, &h);
+            DrawCell_5AC070(field_118, fr, field_0c + 0xa6, field_10 + yoff + 0x4c, w, h, 1);
+            field_20->Unlock_45FE10("tpnl_obj::draw_research");
+        }
+    }
+    if (field_20->GetDC_45FE50("tpnl_obj::draw_research")) {
+        SetBkMode(field_20->field_38, 1);
+        SetTextColor(field_20->field_38, 0);
+        void* old = SelectObject(field_20->field_38, (void*)field_f8);
+        if (busy) {
+            text[0] = 0;
+            if (obj->w1ee == 4)
+                Hook_4A2140(0x507f, text, 0x100);
+            else if (obj->w1ee == 0x20)
+                Hook_4A2140(0x5080, text, 0x100);
+            rect[0] = field_0c + 0xa5;
+            rect[1] = field_10 + yoff + 0x36;
+            rect[2] = rect[0] + 0x80;
+            rect[3] = rect[1] + 0x1e;
+            DrawTextA(field_20->field_38, text, -1, rect, 0x10);
+            SetTextColor(field_20->field_38, 0xff);
+            rect[0]++;
+            rect[1]--;
+            rect[2]++;
+            rect[3]--;
+            DrawTextA(field_20->field_38, text, -1, rect, 0x10);
+            SetTextColor(field_20->field_38, 0);
+        } else {
+            if (obj->w1ee != -1)
+                ((Sprintf5A9C40b)sub_5FCE14)(text, "%s - 0%%", buf);
+            else
+                ((Sprintf5A9C40c)sub_5FCE14)(text, "%s - %d%%", buf, y);
+            TextOutA(field_20->field_38, field_0c + 0xa6, field_10 + yoff + 0x30, text, strlen(text));
+            if (name[0])
+                TextOutA(field_20->field_38, field_0c + 0xa6, field_10 + yoff + 0x3e, name, strlen(name));
+        }
+        if (!wrap) {
+            SelectObject(field_20->field_38, *(void**)g_6645c4->Entry_41F6A0(6));
+            SetTextColor(field_20->field_38, 0xffffff);
+            int last = obj->w1e4 - 1;
+            i = max - 1;
+            if (i >= last)
+                i = last;
+            for (; i >= 0; i--) {
+                ((Sprintf5A9C40d)sub_5FCE14)(text, "%d", i + 1);
+                int sel = (i == f82c && f830) ? 1 : 0;
+                off = i < 2 ? 0.0f : (float)(i - 1) * step;
+                int x = (int)((float)(field_0c + sel + 0x7a) + off);
+                int ty = (i ? 0x2a : 0) + sel + field_10 + yoff + 0x49;
+                rect[0] = x;
+                rect[2] = x + 0x25;
+                rect[1] = ty;
+                rect[3] = ty + 0x14;
+                DrawTextA(field_20->field_38, text, -1, rect, 0x22);
+            }
+        }
+        SelectObject(field_20->field_38, old);
+        field_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
+    }
+#endif
+}
+
 // 0x5AA4C0 — group page (several units selected): the selection (+0x1A8,
 // newest first, at most 40) as a grid of 40x40 buttons (0x5ABB40, id -2),
 // up to three rows of `per` cells 41 px apart (squeezed when more), each

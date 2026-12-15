@@ -76,6 +76,159 @@ C_vt61D328* C_vt61D328::D_40A5C0(int flags)
     return this;
 }
 
+// 0x40A5E0 — "Build AI" module load ctor (a1, fd): AI module base 0x411450,
+// empty build list, then read the next id, the four names, +0x5AC, the
+// entry count (from 11.02; else the next id) and each entry: name and 22
+// fields, a byte, and +0xB0 (from 10.87). Only entries whose Get_40A330 value
+// is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
+#ifndef MATCHED_NATIVE
+extern float g_6611fc;
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+class N40A5E0 {
+public:
+    N40A5E0(int kind, int type, int id, int a4, int a5, int a6, char* name, float w, float h,
+            float z, int a11, int a12, int a13, int a14);   // 0x40A220
+    void SetInt_40A3B0(int v);
+    void SetInt_40A3A0(int v);
+    void SetInt_40A3C0(int v);
+    void SetInt_40A180(int v);
+    void SetInt_5BFB20(int v);
+    void SetX_40A150(float v);
+    void SetY_40A160(float v);
+    void SetZ_40A170(float v);
+    void SetInt_40A420(int v);
+    void SetInt_40A440(int v);
+    void SetInt_40A450(int v);
+    void SetByte_40A470(unsigned char v);
+    char pad_00[0x6c];
+    N40A5E0* next_6c;             // +0x6C
+    N40A5E0* prev_70;             // +0x70
+    char pad_74[0xb0 - 0x74];
+    int field_b0;                 // +0xB0
+};
+struct A40A5E0 {
+    void* p_00;
+    int a_04;
+    int b_08;
+    int c_0c;
+    A40A5E0() : p_00(0), a_04(0), b_08(0), c_0c(0) {}
+    ~A40A5E0()
+    {
+        if (p_00) {
+            sub_5F90B0(p_00);
+            p_00 = 0;
+        }
+        a_04 = 0;
+        b_08 = 0;
+        c_0c = 0;
+    }
+};
+class T_40A5E0 : public B40A480 {
+public:
+    N40A480 list_f0;              // +0xF0
+    int pad_1a0;                  // +0x1A0
+    int field_1a4;                // +0x1A4
+    char name_1a8[0x101];         // +0x1A8
+    char name_2a9[0x101];         // +0x2A9
+    char name_3aa[0x101];         // +0x3AA
+    char name_4ab[0x101];         // +0x4AB
+    int field_5ac;                // +0x5AC
+    A40A5E0 block_5b0;            // +0x5B0
+
+    T_40A5E0(int a1, int fd);
+};
+MATCH_FUNC(0x40A5E0)
+T_40A5E0::T_40A5E0(int a1, int fd)
+    : B40A480((char*)0x64d108, 0x3e9, a1, 0), field_1a4(0), field_5ac(0)
+{
+    int len;
+    int count;
+    int i;
+    char name[0x104];
+    int kind, type, id, f9f0;
+    float x, y, z, w, h, d;
+    int f140, f320, f330, f340, f350, f360, f370a, f370b, f390, f400, f430, fada0;
+    unsigned char cb;
+    int fb0;
+
+    vtbl_00 = (void*)0x61d328;
+    list_f0.next_6c = &list_f0;
+    list_f0.prev_70 = &list_f0;
+    sub_4BE980(fd, &field_1a4, 4);
+    sub_4BE980(fd, &len, 4);
+    sub_4BE980(fd, name_1a8, len);
+    name_1a8[len] = 0;
+    sub_4BE980(fd, &len, 4);
+    sub_4BE980(fd, name_2a9, len);
+    name_2a9[len] = 0;
+    sub_4BE980(fd, &len, 4);
+    sub_4BE980(fd, name_3aa, len);
+    name_3aa[len] = 0;
+    sub_4BE980(fd, &len, 4);
+    sub_4BE980(fd, name_4ab, len);
+    name_4ab[len] = 0;
+    sub_4BE980(fd, &field_5ac, 4);
+    if (g_6611fc > 11.02)
+        sub_4BE980(fd, &count, 4);
+    else
+        count = field_1a4;
+    for (i = 0; i < count; i++) {
+        sub_4BE980(fd, &len, 4);
+        sub_4BE980(fd, name, len);
+        name[len] = 0;
+        sub_4BE980(fd, &type, 4);
+        sub_4BE980(fd, &f9f0, 4);
+        sub_4BE980(fd, &id, 4);
+        sub_4BE980(fd, &x, 4);
+        sub_4BE980(fd, &y, 4);
+        sub_4BE980(fd, &z, 4);
+        sub_4BE980(fd, &w, 4);
+        sub_4BE980(fd, &h, 4);
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &f140, 4);
+        sub_4BE980(fd, &kind, 4);
+        sub_4BE980(fd, &f320, 4);
+        sub_4BE980(fd, &f330, 4);
+        sub_4BE980(fd, &f340, 4);
+        sub_4BE980(fd, &f350, 4);
+        sub_4BE980(fd, &f360, 4);
+        sub_4BE980(fd, &f370a, 4);
+        sub_4BE980(fd, &f370b, 4);
+        sub_4BE980(fd, &f390, 4);
+        sub_4BE980(fd, &f400, 4);
+        f430 = -1;
+        sub_4BE980(fd, &f430, 4);
+        sub_4BE980(fd, &fada0, 4);
+        sub_4BE980(fd, &cb, 1);
+        if (g_6611fc > 10.87)
+            sub_4BE980(fd, &fb0, 4);
+        else
+            fb0 = 0;
+        if (f330 == 0) {
+            N40A5E0* n = new N40A5E0(kind, type, id, 1, 0, f350, name, w, h, d,
+                                     f360, f370a, f370b, f390);
+            n->SetInt_40A3B0(f330);
+            n->SetInt_40A3A0(f320);
+            n->SetInt_40A3C0(f340);
+            n->SetInt_40A180(f140);
+            n->SetInt_5BFB20(f9f0);
+            n->SetX_40A150(x);
+            n->SetY_40A160(y);
+            n->SetZ_40A170(z);
+            n->SetInt_40A420(f400);
+            n->SetInt_40A440(f430);
+            n->SetInt_40A450(fada0);
+            n->SetByte_40A470(cb);
+            n->field_b0 = fb0;
+            n->next_6c = (N40A5E0*)&list_f0;
+            n->prev_70 = (N40A5E0*)list_f0.prev_70;
+            n->prev_70->next_6c = n;
+            list_f0.prev_70 = (N40A480*)n;
+        }
+    }
+}
+#endif
+
 // 0x40AAA0 — "Build AI" module destructor: vtable 0x61D328, delete the build
 // list nodes (0x40B440), then the members: the +0x5B0 block (inline free),
 // the +0xF0 sentinel (0x40A2F0) and the AI module base (0x4114F0).

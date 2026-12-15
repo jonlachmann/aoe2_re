@@ -210,6 +210,8 @@ static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
     int r = rand_5FCA45() * n / 32767;
     return (float)(r * (6.2831853 / n));
 }
+// W5-04: sprite local inside the if, this-taking RandFacing/CanFace helpers, inline int
+// n/r/a: no change (the original reloads facets through a copied pointer).
 WIP_FUNC(0x48C240)
 void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 {

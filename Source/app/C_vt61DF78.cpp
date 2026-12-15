@@ -225,6 +225,10 @@ extern void* g_6645c4_41C330;
 // [eax+esi] (table base + strength-reduced offset), ours [esi+eax]. Tried
 // rec[i].obj, int-typed table + 12*i (both orders), ((int*)t)[3*i], explicit
 // byte offset, while/for, cached h, inline accessors; all identical.
+// W5-01: h locals (void*/int), 12*i + base: identical. A tiny TU with this
+// guard + loop gives ours' order; the same loop without the `if (rec)` guard,
+// or with an `if (G) Free(0);` block before the guard, gives the original's
+// (see the 0x414D30 note in C_vt61D890.cpp): context-dependent, not spelling.
 WIP_FUNC(0x41C330)
 void V41C330::Dtor_41C330()
 {

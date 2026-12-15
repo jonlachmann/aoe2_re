@@ -100,7 +100,7 @@ C_vt6295D8_54FDB0::C_vt6295D8_54FDB0(int a1, int file)
 // loaded at the `Type() != -1` compare in the original (`or ebx,-1; cmp
 // eax,ebx`, plus `or ebx,-1` on the skip path); ours compares an immediate
 // and loads ebx before AddCost. Tried a named/top-level -1 local, == / !=
-// spellings, folded conditions.
+// spellings, folded conditions (W5-11: one combined && condition, `-1 !=`).
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy

@@ -2297,6 +2297,223 @@ int S4781E0::Load_4781E0(int fd, void** tbl2, void** tbl3)
 #endif
 }
 
+// 0x4788C0 — text-read the type-10 base record from the DAT text dump f
+// (fscanf). Short temporaries narrow into the byte fields; the index shorts
+// resolve through tbl2/tbl3 (negative -> NULL); zero fb8/fbc/fc0 default to
+// f34/f38/f3c; a non-empty name is copied into buf8 via 0x499C40.
+typedef int (__cdecl* TMasterScan53)(void* f, char* fmt, char*,
+    short*, short*, short*, short*, short*, short*, short*, short*, short*, float*, short*,
+    float*, float*, float*, short*, short*, short*, short*, short*, short*, short*, short*,
+    short*, short*, short*, float*, float*, short*, short*, short*, short*, short*, short*,
+    float*, float*, short*, short*, short*, short*, short*, short*, int*, int*, int*,
+    short*, short*, short*, short*, short*, float*, float*, float*);
+typedef int (__cdecl* TMasterScan3m)(void* f, char* fmt, short*, float*, short*);
+typedef int (__cdecl* TMasterScan1)(void* f, char* fmt, short*);
+typedef int (__cdecl* TMasterScan3)(void* f, char* fmt, short*, short*, short*);
+typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*, short*, short*, short*, short*, short*);
+MATCH_FUNC(0x4788C0)
+int S4781E0::Read_4788C0(void* f, int a2, int a3, int a4)
+{
+#ifndef MATCHED_NATIVE
+    char name[120];
+    short s2_0, s2_1, s2_2, s2_3;
+    short s3_0, s3_1, s3_2, s3_3;
+    short b28, b30, b52, b53, b56, b5a, b6c, b6d, b6e, b70;
+    short b93, b94, b95, b96, b97, b98, b99, b9a;
+    short ba0, ba1, ba2, bb1, bb2, bb3, bb4, bb5;
+    short t90, cnt, e, e4, e5;
+    short i;
+    void** tbl2 = (void**)a2;
+    void** tbl3 = (void**)a3;
+
+    type = 10;
+    f10 = (short)a4;
+    ((TMasterScan53)sub_5FE1FC)(f, (char*)ADDR(0x652e68), name, &fc, &fe, &f16,
+        &s2_0, &s2_1, &s2_2, &s2_3, &b28, &f2a, &f2c, &b30, &f34, &f38, (float*)&f3c,
+        &f50, &b52, &b53, &f54, &b56, &f58, &b5a, &f5c, &f5e, &f60, &f62,
+        (float*)&f64, (float*)&f68, &b6c, &b6d, &b6e, &s3_2, &b70, &f84,
+        (float*)&f8c, (float*)&f88, &b93, &b94, &b95, &b96, &b97, &b98,
+        &fa4, &fa8, &fac, &bb1, &bb2, &bb3, &bb4, &bb5, &fb8, &fbc, (float*)&fc0);
+    for (i = 0; i < 3; i++) {
+        ((TMasterScan3m)sub_5FE1FC)(f, (char*)ADDR(0x652e5c), &f72[i], &f78[i], &t90);
+        f90[i] = (char)t90;
+    }
+    ((TMasterScan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &cnt);
+    f9b = (unsigned char)cnt;
+    if (f9b > 0) {
+        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
+        for (i = 0; i < f9b; i++) {
+            ((TMasterScan3)sub_5FE1FC)(f, (char*)ADDR(0x652e4c), &e, &e4, &e5);
+            f9c[i].ptr = e >= 0 ? tbl2[e] : 0;
+            f9c[i].b4 = (char)e4;
+            f9c[i].b5 = (char)e5;
+        }
+    } else {
+        f9c = 0;
+    }
+    ((TMasterScan8s)sub_5FE1FC)(f, (char*)ADDR(0x652e2c), &s3_0, &s3_1, &b99, &b9a, &s3_3,
+        &ba0, &ba1, &ba2);
+    f40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
+    f48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
+    f44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
+    f4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
+    fa0 = (char)ba0;
+    fa1 = (char)ba1;
+    fa2 = (char)ba2;
+    f18 = s2_0 >= 0 ? tbl2[s2_0] : 0;
+    f1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
+    f20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
+    f24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
+    f6c = (char)b6c;
+    f6d = (char)b6d;
+    f30 = (char)b30;
+    f52 = (char)b52;
+    f53 = (char)b53;
+    f5a = (char)b5a;
+    f70 = (char)b70;
+    f93 = (char)b93;
+    f94 = (char)b94;
+    f95 = (char)b95;
+    f96 = (char)b96;
+    f97 = (char)b97;
+    f6e = (unsigned char)b6e;
+    f28 = (char)b28;
+    f56 = (char)b56;
+    f99 = (char)b99;
+    f9a = (char)b9a;
+    f98 = (char)b98;
+    fb1 = (char)bb1;
+    fb2 = (char)bb2;
+    fb3 = (char)bb3;
+    fb4 = (char)bb4;
+    fb5 = (char)bb5;
+    if (fb8 == 0.0f)
+        fb8 = f34;
+    if (fbc == 0.0f)
+        fbc = f38;
+    if (*(float*)&fc0 == 0.0f)
+        fc0 = f3c;
+    f12 = f10;
+    f14 = f10;
+    fb0 = 0;
+    f5b = 0;
+    if ((short)strlen(name) > 0) {
+        buf8 = 0;
+        sub_499C40(&buf8, name);
+    }
+#endif
+    return 1;
+}
+
+// 0x478DD0 — table-load: read the ids, copy the base record tbl[f12] (if any),
+// then read the per-type overrides (hp, speeds, ...) on top.
+MATCH_FUNC(0x478DD0)
+int S4781E0::Load_478DD0(int fd, void** tbl, int a3, int a4)
+{
+#ifndef MATCHED_NATIVE
+    short i;
+    S4781E0* src;
+    sub_4BE980(fd, (char*)&f10, 2);
+    sub_4BE980(fd, (char*)&f12, 2);
+    sub_4BE980(fd, (char*)&f14, 2);
+    sub_4BE980(fd, (char*)&f16, 2);
+    src = (S4781E0*)tbl[f12];
+    type = 10;
+    if (src) {
+        fb0 = src->fb0;
+        fc = src->fc;
+        fe = src->fe;
+        f18 = src->f18;
+        f1c = src->f1c;
+        f20 = src->f20;
+        f24 = src->f24;
+        f28 = src->f28;
+        f3c = src->f3c;
+        f44 = src->f44;
+        f4c = src->f4c;
+        f50 = src->f50;
+        f52 = src->f52;
+        f53 = src->f53;
+        f54 = src->f54;
+        f58 = src->f58;
+        f5a = src->f5a;
+        f5b = src->f5b;
+        f5c = src->f5c;
+        f5e = src->f5e;
+        f60 = src->f60;
+        f62 = src->f62;
+        f64 = src->f64;
+        f68 = src->f68;
+        f6c = src->f6c;
+        f6d = src->f6d;
+        f6e = src->f6e;
+        f70 = src->f70;
+        f84 = src->f84;
+        f88 = src->f88;
+        f93 = src->f93;
+        f94 = src->f94;
+        f95 = src->f95;
+        f96 = src->f96;
+        f97 = src->f97;
+        f8c = src->f8c;
+        f40 = src->f40;
+        f48 = src->f48;
+        f99 = src->f99;
+        f9a = src->f9a;
+        f98 = src->f98;
+        fa4 = src->fa4;
+        fa8 = src->fa8;
+        fb1 = src->fb1;
+        fb2 = src->fb2;
+        fb3 = src->fb3;
+        fb4 = src->fb4;
+        fb5 = src->fb5;
+        fb8 = src->fb8;
+        fbc = src->fbc;
+        fc0 = src->fc0;
+        fa0 = src->fa0;
+        fa1 = src->fa1;
+        fa2 = src->fa2;
+        for (i = 0; i < 3; i++)
+        {
+            f72[i] = src->f72[i];
+            f78[i] = src->f78[i];
+            f90[i] = src->f90[i];
+        }
+        f9b = src->f9b;
+        if (f9b > 0)
+        {
+            f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
+            for (i = 0; i < f9b; i++)
+            {
+                f9c[i].ptr = src->f9c[i].ptr;
+                f9c[i].b4 = src->f9c[i].b4;
+                f9c[i].b5 = src->f9c[i].b5;
+            }
+        }
+        else
+            f9c = 0;
+        buf8 = 0;
+        sub_499C40(&buf8, (char*)src->buf8);
+    }
+    sub_4BE980(fd, (char*)&fac, 4);
+    sub_4BE980(fd, (char*)&f5a, 1);
+    sub_4BE980(fd, (char*)&f56, 1);
+    sub_4BE980(fd, (char*)&f2a, 2);
+    sub_4BE980(fd, (char*)&f2c, 4);
+    sub_4BE980(fd, (char*)&f30, 1);
+    sub_4BE980(fd, (char*)&f34, 4);
+    sub_4BE980(fd, (char*)&f38, 4);
+    sub_4BE980(fd, (char*)&f84, 2);
+    sub_4BE980(fd, (char*)&f78[0], 4);
+    if (g_6611fc >= 11.48f)
+        sub_4BE980(fd, (char*)&f5b, 1);
+    else
+        f5b = 0;
+#endif
+    return 1;
+}
+
 // 0x4791D0 — destructor body: free the +0x08 buffer and the +0x9C entry array.
 MATCH_FUNC(0x4791D0)
 void S4781E0::Dtor_4791D0()
@@ -2357,6 +2574,125 @@ MATCH_FUNC(0x4792E0)
 void* S4781E0::Clone_4792E0()
 {
     return new T477DA0(this, 1);
+}
+
+// 0x479350 — re-base this type on src: memberwise copy of every field (vptr
+// kept), keeping this type's ids, hp and flags; src gets f56 = 1.
+MATCH_FUNC(0x479350)
+void S4781E0::Update_479350(S4781E0* src)
+{
+#ifndef MATCHED_NATIVE
+    short id10 = f10;
+    short id14 = f14;
+    short id16 = f16;
+    int ac = fac;
+    char c5a = f5a;
+    char c5b = f5b;
+    short s56 = (unsigned char)f56;
+    int i, j;
+    unsigned int k;
+    if (buf8)
+        sub_5F90B0(buf8);
+    if (f9c) {
+        sub_5F90B0(f9c);
+        f9c = 0;
+    }
+    type = src->type;
+    buf8 = src->buf8;
+    fc = src->fc;
+    fe = src->fe;
+    f10 = src->f10;
+    f12 = src->f12;
+    f14 = src->f14;
+    f16 = src->f16;
+    f18 = src->f18;
+    f1c = src->f1c;
+    f20 = src->f20;
+    f24 = src->f24;
+    f28 = src->f28;
+    f2a = src->f2a;
+    f2c = src->f2c;
+    f30 = src->f30;
+    f34 = src->f34;
+    f38 = src->f38;
+    f3c = src->f3c;
+    f40 = src->f40;
+    f44 = src->f44;
+    f48 = src->f48;
+    f4c = src->f4c;
+    f50 = src->f50;
+    f52 = src->f52;
+    f53 = src->f53;
+    f54 = src->f54;
+    f56 = src->f56;
+    f58 = src->f58;
+    f5a = src->f5a;
+    f5b = src->f5b;
+    f5c = src->f5c;
+    f5e = src->f5e;
+    f60 = src->f60;
+    f62 = src->f62;
+    f64 = src->f64;
+    f68 = src->f68;
+    f6c = src->f6c;
+    f6d = src->f6d;
+    f6e = src->f6e;
+    f70 = src->f70;
+    for (j = 0; j < 3; j++)
+        f72[j] = src->f72[j];
+    for (j = 0; j < 3; j++)
+        f78[j] = src->f78[j];
+    f84 = src->f84;
+    f88 = src->f88;
+    f8c = src->f8c;
+    for (k = 0; k < 3; k++)
+        f90[k] = src->f90[k];
+    f93 = src->f93;
+    f94 = src->f94;
+    f95 = src->f95;
+    f96 = src->f96;
+    f97 = src->f97;
+    f98 = src->f98;
+    f99 = src->f99;
+    f9a = src->f9a;
+    f9b = src->f9b;
+    f9c = src->f9c;
+    fa0 = src->fa0;
+    fa1 = src->fa1;
+    fa2 = src->fa2;
+    fa4 = src->fa4;
+    fa8 = src->fa8;
+    fac = src->fac;
+    fb0 = src->fb0;
+    fb1 = src->fb1;
+    fb2 = src->fb2;
+    fb3 = src->fb3;
+    fb4 = src->fb4;
+    fb5 = src->fb5;
+    fb8 = src->fb8;
+    fbc = src->fbc;
+    fc0 = src->fc0;
+    f56 = (char)s56;
+    src->f56 = 1;
+    if (f9b > 0) {
+        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
+        for (i = 0; i < f9b; i++) {
+            f9c[i].ptr = src->f9c[i].ptr;
+            f9c[i].b4 = src->f9c[i].b4;
+            f9c[i].b5 = src->f9c[i].b5;
+        }
+    } else
+        f9c = 0;
+    buf8 = 0;
+    sub_499C40(&buf8, (char*)src->buf8);
+    f10 = id10;
+    f14 = id14;
+    f16 = id16;
+    f5a = c5a;
+    f5b = c5b;
+    fac = ac;
+    src->f14 = f10;
+#endif
 }
 
 // 0x479760 — tech effect on a type attribute: set (same attrs as 0x479830).
@@ -2426,3 +2762,122 @@ void S4781E0::Save_479A30(int fd)
     sub_4BEBD0(fd, (char*)&f78[0], 4);
     sub_4BEBD0(fd, &f5b, 1);
 }
+
+// 0x479B10 — save the full base (type-10) record: the field order of the
+// loader 0x4781E0; graphic/sound pointers written as their ids (+0x72 / +0xC,
+// -1 when null), the name with its terminator.
+struct S479B10Gfx { char pad[0x72]; short id; };
+struct S479B10Snd { char pad[0xc]; short id; };
+class S4781E0Save : public S4781E0 {
+public:
+    void SaveAll_479B10(int fd);
+};
+#include <string.h>
+#pragma intrinsic(strlen)
+MATCH_FUNC(0x479B10)
+void S4781E0Save::SaveAll_479B10(int fd)
+{
+    short len8 = 0;
+    short s2_0 = -1, s2_1 = -1, s2_2 = -1, s2_3 = -1;
+    short s3_2 = -1, s3_1 = -1, s3_0 = -1, s3_3 = -1;
+    short i;
+    if (f44) s3_2 = ((S479B10Snd*)f44)->id;
+    if (f40) s3_0 = ((S479B10Snd*)f40)->id;
+    if (f48) s3_1 = ((S479B10Snd*)f48)->id;
+    if (f4c) s3_3 = ((S479B10Snd*)f4c)->id;
+    if (f18) s2_0 = ((S479B10Gfx*)f18)->id;
+    if (f1c) s2_1 = ((S479B10Gfx*)f1c)->id;
+    if (f20) s2_2 = ((S479B10Gfx*)f20)->id;
+    if (f24) s2_3 = ((S479B10Gfx*)f24)->id;
+    len8 = (short)strlen((char*)buf8);
+    if (len8 > 0)
+        len8++;
+    sub_4BEBD0(fd, &type, 1);
+    sub_4BEBD0(fd, (char*)&len8, 2);
+    sub_4BEBD0(fd, (char*)&f10, 2);
+    sub_4BEBD0(fd, (char*)&fc, 2);
+    sub_4BEBD0(fd, (char*)&fe, 2);
+    sub_4BEBD0(fd, (char*)&f16, 2);
+    sub_4BEBD0(fd, (char*)&s2_0, 2);
+    sub_4BEBD0(fd, (char*)&s2_1, 2);
+    sub_4BEBD0(fd, (char*)&s2_2, 2);
+    sub_4BEBD0(fd, (char*)&s2_3, 2);
+    sub_4BEBD0(fd, &f28, 1);
+    sub_4BEBD0(fd, (char*)&f2a, 2);
+    sub_4BEBD0(fd, (char*)&f2c, 4);
+    sub_4BEBD0(fd, &f30, 1);
+    sub_4BEBD0(fd, (char*)&f34, 4);
+    sub_4BEBD0(fd, (char*)&f38, 4);
+    sub_4BEBD0(fd, (char*)&f3c, 4);
+    sub_4BEBD0(fd, (char*)&s3_2, 2);
+    sub_4BEBD0(fd, (char*)&s3_3, 2);
+    sub_4BEBD0(fd, (char*)&f50, 2);
+    sub_4BEBD0(fd, &f52, 1);
+    sub_4BEBD0(fd, &f53, 1);
+    sub_4BEBD0(fd, (char*)&f54, 2);
+    sub_4BEBD0(fd, &f56, 1);
+    sub_4BEBD0(fd, (char*)&f58, 2);
+    sub_4BEBD0(fd, &f5a, 1);
+    sub_4BEBD0(fd, &f5b, 1);
+    sub_4BEBD0(fd, (char*)&f5c, 2);
+    sub_4BEBD0(fd, (char*)&f5e, 2);
+    sub_4BEBD0(fd, (char*)&f60, 2);
+    sub_4BEBD0(fd, (char*)&f62, 2);
+    sub_4BEBD0(fd, (char*)&f64, 4);
+    sub_4BEBD0(fd, (char*)&f68, 4);
+    sub_4BEBD0(fd, &f6c, 1);
+    sub_4BEBD0(fd, &f6d, 1);
+    sub_4BEBD0(fd, (char*)&f6e, 2);
+    sub_4BEBD0(fd, &f70, 1);
+    sub_4BEBD0(fd, (char*)&f84, 2);
+    sub_4BEBD0(fd, (char*)&f88, 4);
+    sub_4BEBD0(fd, &f93, 1);
+    sub_4BEBD0(fd, &f94, 1);
+    sub_4BEBD0(fd, &f95, 1);
+    sub_4BEBD0(fd, &f96, 1);
+    sub_4BEBD0(fd, &f97, 1);
+    sub_4BEBD0(fd, (char*)&f8c, 4);
+    sub_4BEBD0(fd, &f98, 1);
+    sub_4BEBD0(fd, (char*)&fa4, 4);
+    sub_4BEBD0(fd, (char*)&fa8, 4);
+    sub_4BEBD0(fd, (char*)&fac, 4);
+    sub_4BEBD0(fd, &fb0, 1);
+    sub_4BEBD0(fd, &fb1, 1);
+    sub_4BEBD0(fd, &fb2, 1);
+    sub_4BEBD0(fd, &fb3, 1);
+    sub_4BEBD0(fd, &fa0, 1);
+    sub_4BEBD0(fd, &fa1, 1);
+    sub_4BEBD0(fd, &fa2, 1);
+    sub_4BEBD0(fd, &fb4, 1);
+    sub_4BEBD0(fd, &fb5, 1);
+    sub_4BEBD0(fd, (char*)&fb8, 4);
+    sub_4BEBD0(fd, (char*)&fbc, 4);
+    sub_4BEBD0(fd, (char*)&fc0, 4);
+    for (i = 0; i < 3; i++) {
+        sub_4BEBD0(fd, (char*)&f72[i], 2);
+        sub_4BEBD0(fd, (char*)&f78[i], 4);
+        sub_4BEBD0(fd, &f90[i], 1);
+    }
+    sub_4BEBD0(fd, (char*)&f9b, 1);
+    if (f9b > 0) {
+        for (i = 0; i < f9b; i++) {
+            if (f9c[i].ptr)
+                sub_4BEBD0(fd, (char*)&((S479B10Gfx*)f9c[i].ptr)->id, 2);
+            else {
+                short e = -1;
+                sub_4BEBD0(fd, (char*)&e, 2);
+            }
+            sub_4BEBD0(fd, &f9c[i].b4, 2);
+            sub_4BEBD0(fd, &f9c[i].b5, 1);
+        }
+    }
+    sub_4BEBD0(fd, (char*)&s3_0, 2);
+    sub_4BEBD0(fd, (char*)&s3_1, 2);
+    sub_4BEBD0(fd, &f99, 1);
+    sub_4BEBD0(fd, &f9a, 1);
+    if (len8)
+        sub_4BEBD0(fd, (char*)buf8, len8);
+    sub_4BEBD0(fd, (char*)&f12, 2);
+    sub_4BEBD0(fd, (char*)&f14, 2);
+}
+#pragma function(strlen)

@@ -1463,15 +1463,18 @@ public:
     char pad110[0x8b0 - 0x110];
     C_vt62C7CC_7E60* child_8b0; // +0x8b0
     char pad8b4[0x8c4 - 0x8b4];
-    volatile unsigned long last_8c4; // +0x8c4 (volatile: see WIP note)
+    unsigned long last_8c4; // +0x8c4
     int scrolling_8c8;      // +0x8c8
     bool Key_5C84A0(int group, int idx, unsigned char* keys);
     int KeyScroll_5C7E60();
     int Scroll_5C81F0(int dir);
 };
 
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x5C7E60)
+// 0x5C7E60 — keyboard/edge scroll of the main view. `elapsed` is read twice
+// (in f and in t's quotient): with one use VC6 sinks `now - last` into the
+// else arm; two uses keep it before the branch as in the original.
+// Edge-scroll direction 3 really sets dy = -1 (jump table: cases 2 and 3 share).
+MATCH_FUNC(0x5C7E60)
 int C_vt62C7CC_7E60::KeyScroll_5C7E60()
 {
 #ifdef MATCHED_NATIVE
@@ -1533,7 +1536,7 @@ int C_vt62C7CC_7E60::KeyScroll_5C7E60()
                     scrolling_8c8 = 1;
                 } else {
                     float f = (float)elapsed / (float)world->scroll_div_8d4;
-                    float t = (float)(int)f;
+                    float t = (float)(int)((float)elapsed / (float)world->scroll_div_8d4);
                     step = t + ((f - t) < 0.5f ? 0.0f : 0.5f);
                 }
                 if (step > world->scroll_max_8d8)
@@ -1572,10 +1575,8 @@ fail:
 
 // 0x5C81F0 — scroll the view one step in direction `dir` (0..3: -x, +x,
 // -y, +y), same timing/step rules as the key scroll 0x5C7E60.
-// Only diff (same as 0x5C7E60): the original loads +0x8C4/+0x8C8 before
-// `mov ebx,eax` (now) and keeps +0x8D4 in eax (ours edx; +0x8D8 copy eax vs
-// ecx). Non-volatile +0x8C4 sinks the subtraction; permute.py: no gain.
-WIP_FUNC(0x5C81F0)
+// Same two-use `elapsed` shape as 0x5C7E60.
+MATCH_FUNC(0x5C81F0)
 int C_vt62C7CC_7E60::Scroll_5C81F0(int dir)
 {
 #ifdef MATCHED_NATIVE
@@ -1619,7 +1620,7 @@ int C_vt62C7CC_7E60::Scroll_5C81F0(int dir)
                     scrolling_8c8 = 1;
                 } else {
                     float f = (float)elapsed / (float)world->scroll_div_8d4;
-                    float t = (float)(int)f;
+                    float t = (float)(int)((float)elapsed / (float)world->scroll_div_8d4);
                     step = t + ((f - t) < 0.5f ? 0.0f : 0.5f);
                 }
                 if (step > world->scroll_max_8d8)

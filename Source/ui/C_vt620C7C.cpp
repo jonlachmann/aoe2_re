@@ -476,20 +476,17 @@ extern float g_61c598;
 // 0x47A930 — clamp the passed x/y floats into the tile bounds derived from the
 // arg's grid ints, then quantise them to tile centres when the radius is
 // integral (the +0x34/+0x38 radii). Returns 1.
-// WIP: logic and every instruction shape now match at 432 vs 425 bytes. Only two
-// diffs remain: the dy local sits at [esp+0x1c] while the original has dy at
-// [esp+0x18] and bound_y at [esp+0x1c] (frameslot swap); and in the flag block
-// ours keeps the radius on x87 after the ftol cast (`fld st(0)` then `fsubr st(1)`)
-// while the original reloads it from `[esi+0x34]` after `fild r`. Tried short/int
-// cast locals, negated-delta locals, and reordered declarations; both 432.
-WIP_FUNC(0x47A930)
+// q is loaded after the deltas: loaded before dy, arg's home is free for dy and the
+// dy/bound_y slots swap. The integral-radius test is one expression; a separate
+// `short r` local lets VC6 keep the radius on x87 across the ftol.
+MATCH_FUNC(0x47A930)
 char C_vt621110::M_47A930(float* px, float* py, S47A930Arg* arg, char flag)
 {
     float dx = *px - radius_x_34;
-    S47A930Grid* q = *(S47A930Grid**)((char*)arg + 0x34);
     float dy = *py - radius_y_38;
     float top_x = *px + radius_x_34;
     float top_y = radius_y_38 + *py;
+    S47A930Grid* q = *(S47A930Grid**)((char*)arg + 0x34);
     float bound_x = (float)q->f8 - g_62128c;
     float bound_y = (float)q->fc - g_62128c;
     if (dx < g_61c584) {
@@ -507,8 +504,7 @@ char C_vt621110::M_47A930(float* px, float* py, S47A930Arg* arg, char flag)
     if (top_y >= bound_y)
         *py += bound_y - top_y;
     if (flag) {
-        short r = (short)radius_x_34;
-        if (radius_x_34 - (float)r == g_61c584) {
+        if (radius_x_34 - (short)radius_x_34 == g_61c584) {
             short r2 = (short)*px;
             float v = (float)r2;
             if (*px - v > g_61c588)
@@ -517,8 +513,7 @@ char C_vt621110::M_47A930(float* px, float* py, S47A930Arg* arg, char flag)
         } else {
             *px = (float)((short)*px) + g_61c588;
         }
-        short ry = (short)radius_y_38;
-        if (radius_y_38 - (float)ry == g_61c584) {
+        if (radius_y_38 - (short)radius_y_38 == g_61c584) {
             short r2 = (short)*py;
             float v = (float)r2;
             if (*py - v > g_61c588)

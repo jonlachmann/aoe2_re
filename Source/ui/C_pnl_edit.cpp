@@ -372,6 +372,8 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 // is really void. As void with `int b = field_160;` before the `== 7` test the
 // load order matches, but VC6 then keeps b in edi for the whole body (30 lines;
 // re-read in the arm, a GetSystemMetrics local and swapped arms: no better).
+// W5-05: int return with `return b` (eax preference) in the non-7 arm: 30; per-arm
+// `b = field_160` in if/else (void view): 21, but VC6 no longer hoists the load.
 WIP_FUNC(0x4B3580)
 int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
 {

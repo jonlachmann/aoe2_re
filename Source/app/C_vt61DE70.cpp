@@ -17,6 +17,10 @@ class G41AC60 { public: void M_525880(int a1, int a2, int a3, int a4, int a5, in
 // condition), cached flags byte, inline Gfx helpers (Multi/Rand), member
 // inline taking g, else-first form: VC6 still coalesces gfx and g in edi.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W5-01: `int r = rand(); C_vt61DEB8_Gfx* g2 = (C_vt61DEB8_Gfx*)field_04;` in
+// the branch (g2 read after the call) gets the entry right (gfx in eax, the
+// flag byte in cl; 11 lines left: g2 = mov edi,[esi+4] after the call instead
+// of mov edi,eax before it). g2 = g / g2 from field_04 before the call: edi.
 WIP_FUNC(0x41AC60)
 C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow)
 {

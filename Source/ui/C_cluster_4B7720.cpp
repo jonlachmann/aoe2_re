@@ -419,6 +419,9 @@ void S4BSetBulk::SetInt_4B7840(int v)
 #include "ui/T51E7F0Entry.hpp"
 #define A4B7850 ((TDrawArea*)field_334)
 #define DC4B7850 ((void*)((TDrawArea*)field_334)->field_38)
+// W5-06: the orig `lea edi,[esi+0xfc]` is the strlen text pointer hoisted to
+// the top; a `char* text = text_fc` local is split into low-prio pieces
+// (ralog) and changes nothing (231).
 WIP_FUNC(0x4B7850)
 int C_cluster_4B7720::Draw_4B7850()
 {

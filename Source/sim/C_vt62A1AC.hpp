@@ -35,7 +35,7 @@ public:
     virtual void v70(); virtual void v74(); virtual void v78();
     virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88();
     virtual void v8c();
-    virtual int V_90(int id, float r);        // +0x90
+    virtual int V_90(int id, float r, int a);   // +0x90 (ret 0xC)
     virtual void v94();
     virtual int V_98(float x, float y, float z, int a);   // +0x98
     virtual void v9c(); virtual void va0();

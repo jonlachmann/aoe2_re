@@ -83,6 +83,12 @@ void C_vt61C800::M_403A20(int unused)
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W4: case-1 group moved last (much worse), `default: return;` first, case-1
 // `return` + trailing return: all keep default -> final epilogue.
+// W5: jump tables re-checked (logic OK). Also tried: case 11 `break` + `return`
+// after the switch, `default: break/return` right after the case-1 group, and
+// case 11 as `break` with its body after the switch: VC6 always aims default at
+// the canonical (last, interleaved) exit; the original's default is the copy.
+// Brute force of break/return at all 4 exits x {none, default: break/return}
+// (72 forms, the fix that matched 0x403250): every form gives the same diff.
 WIP_FUNC(0x403A40)
 void C_vt61C800::SetState_403A40(unsigned char s)
 {

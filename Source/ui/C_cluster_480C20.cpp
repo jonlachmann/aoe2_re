@@ -140,6 +140,198 @@ void C_cluster_480C20::New_47C210(S480C20Player* pl, C_vt62D238* world, unsigned
         world->PlayersInit_5E4630();
 }
 
+// 0x47C270 — resize the map to w x h: clear the players' visibility maps and
+// free the tile objects / blocks / pools, allocate the tile block, shade map
+// and row tables, set every elevation to 1, project the tiles, then rebuild
+// the +0x8EEC/+0x8EF0/+0x8EF4 helpers, the obstruction map and the pools.
+class T49AC40Map { public: void Clear_49AC40(); };
+struct T47C270Player {
+    char pad_00[0x78];
+    T49AC40Map* f78;            // +0x78
+    T49AC40Map* f7c;            // +0x7C
+    T49AC40Map* f80;            // +0x80
+};
+struct T47C270World {
+    char pad_00[0x48];
+    short nPlayers;             // +0x48
+    char pad_4a[2];
+    T47C270Player** players;    // +0x4C
+};
+class T47C270Tobj { public: void Dtor_51EAE0(); };
+class T5EC440 {
+public:
+    T5EC440(void* map);         // 0x5EC440
+    void Dtor_5EC460();
+    char pad[0xc];
+};
+class T5DE630 {
+public:
+    T5DE630(int w, int h);      // 0x5DE630
+    void Dtor_5DE730();
+    char pad[0xc];
+};
+class T5DCC40 {
+public:
+    T5DCC40(int n, int m);      // 0x5DCC40
+    void Dtor_5DCD10();
+    char pad[0x24];
+};
+class T49AFB0 {
+public:
+    T49AFB0();                  // 0x49AFB0
+    void Dtor_49B030();
+    void Init_49B1D0(void* world);
+    char pad[0x210];
+};
+void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
+void __cdecl sub_5F90B0(void* p);
+extern int g_66db74;
+struct S47C270Map {
+    int vt_00;
+    S480C20Tile* tiles;         // +0x04
+    int width;                  // +0x08
+    int height;                 // +0x0C
+    int pixW;                   // +0x10
+    int pixH;                   // +0x14
+    char pad_18[0x8e8c - 0x18];
+    S480C20Tile** rows;         // +0x8E8C
+    int f8e90;                  // +0x8E90
+    int f8e94;                  // +0x8E94
+    float fw;                   // +0x8E98
+    float fh;                   // +0x8E9C
+    float fw1;                  // +0x8EA0
+    float fh1;                  // +0x8EA4
+    char pad_8ea8[0x8eae - 0x8ea8];
+    short tileW;                // +0x8EAE
+    short tileH;                // +0x8EB0
+    char pad_8eb2[0x8ec4 - 0x8eb2];
+    unsigned char* shade;       // +0x8EC4
+    unsigned char** shadeRows;  // +0x8EC8
+    char pad_8ecc[0x8ee0 - 0x8ecc];
+    T49AFB0* obst;              // +0x8EE0
+    char pad_8ee4[4];
+    T47C270World* world;        // +0x8EE8
+    T5EC440* s8eec;             // +0x8EEC
+    T5DE630* s8ef0;             // +0x8EF0
+    T5DCC40* s8ef4;             // +0x8EF4
+};
+class S47C270MapFn {
+public:
+    void FreeShapes_483010();
+    void FreePools_482410();
+    void InitPools_4822E0();
+};
+#ifndef MATCHED_NATIVE
+// WIP: 60 diff lines, all in the last two delete blocks + EH tail: the original
+// caches +0x8EF4/+0x8EE0 in edi (like the first two); caching them here (or all
+// four, or via a shared local/inline helper) flips the allocator: const -1 takes
+// ebx instead of ebp, const 1 is not registered (ebx in the original, push/pop
+// scoped to the first half) and h stays in ebp, moving the float/new temp slot
+// from [esp+0x14] to h's home (71-136 lines). Tried all 81 cached/uncached/
+// helper/shared-local combinations and permute.py --climb 8.
+WIP_FUNC(0x47C270)
+void C_cluster_480C20::Resize_47C270(int w, int h)
+{
+    S47C270Map* m = (S47C270Map*)this;
+    int i, y, x;
+    if (w > 0 && h > 0) {
+        if (m->tiles) {
+            if (m->world) {
+                int n = m->world->nPlayers;
+                for (i = 0; i < n; i++) {
+                    if (m->world->players && m->world->players[i]) {
+                        m->world->players[i]->f78->Clear_49AC40();
+                        m->world->players[i]->f7c->Clear_49AC40();
+                        m->world->players[i]->f80->Clear_49AC40();
+                    }
+                }
+            }
+            ((S47C270MapFn*)this)->FreeShapes_483010();
+            for (y = 0; y < m->height; y++) {
+                for (x = 0; x < m->width; x++) {
+                    S480C20Tile* t = &m->rows[y][x];
+                    T47C270Tobj* o = (T47C270Tobj*)t->f10;
+                    if (o) {
+                        o->Dtor_51EAE0();
+                        sub_5F90B0(o);
+                        t->f10 = 0;
+                    }
+                }
+            }
+            sub_5F90B0(m->tiles);
+            ((S47C270MapFn*)this)->FreePools_482410();
+        }
+        if (m->shade)
+            sub_5F90B0(m->shade);
+        if (m->rows)
+            sub_5F90B0(m->rows);
+        if (m->shadeRows)
+            sub_5F90B0(m->shadeRows);
+        m->fw = (float)w;
+        m->fh = (float)h;
+        m->fw1 = m->fw + 1.0f;
+        m->fh1 = m->fh + 1.0f;
+        m->width = w;
+        m->height = h;
+        m->f8e90 = 0;
+        m->f8e94 = 0;
+        m->pixW = m->tileW * w;
+        m->pixH = m->tileH * h;
+        m->tiles = (S480C20Tile*)sub_5F8FF0(w * h, 0x1c);
+        m->shade = (unsigned char*)sub_5F8FF0(m->width * m->height, 1);
+        m->rows = (S480C20Tile**)sub_5F8FF0(m->height + 1, 4);
+        m->shadeRows = (unsigned char**)sub_5F8FF0(m->height + 1, 4);
+        for (y = 0; y < m->height; y++) {
+            m->rows[y] = &m->tiles[y * m->width];
+            m->shadeRows[y] = m->shade + y * m->width;
+        }
+        m->rows[m->height] = m->tiles;
+        m->shadeRows[m->height] = m->shade;
+        for (y = 0; y < m->height; y++)
+            for (x = 0; x < m->width; x++)
+            {
+                S480C20Tile* t = &m->rows[y][x];
+                t->elev = 1;
+            }
+        Refresh_47C870(0, 0, m->width - 1, m->height - 1);
+        {
+            T5EC440* p = m->s8eec;
+            if (p) {
+                p->Dtor_5EC460();
+                sub_5F90B0(p);
+            }
+        }
+        m->s8eec = new T5EC440(this);
+        {
+            T5DE630* p = m->s8ef0;
+            if (p) {
+                p->Dtor_5DE730();
+                sub_5F90B0(p);
+            }
+        }
+        m->s8ef0 = new T5DE630(w, h);
+        {
+            if (m->s8ef4) {
+                m->s8ef4->Dtor_5DCD10();
+                sub_5F90B0(m->s8ef4);
+            }
+        }
+        m->s8ef4 = new T5DCC40(m->world->nPlayers, 0x40);
+        {
+            if (m->obst) {
+                m->obst->Dtor_49B030();
+                sub_5F90B0(m->obst);
+            }
+        }
+        m->obst = new T49AFB0();
+        g_66db74 = (int)m->obst;
+        m->obst->Init_49B1D0(m->world);
+        ((S47C270MapFn*)this)->InitPools_4822E0();
+    }
+}
+#endif
+
+
 // 0x47C850 — refresh the whole map rectangle by forwarding width-1/height-1.
 MATCH_FUNC(0x47C850)
 void C_cluster_480C20::M_47C850()
@@ -204,6 +396,7 @@ void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
 // Sweep 2: dropping the `id` local (re-read obj->master->id, as in 480F50)
 // plus permute.py's fx/fy init order: 158 -> 140 diff lines; still the
 // RemoveObj cross-jump and the objs pointer kept in [esp+10].
+// W5-04: fx/fy both before TerrainAt (either order), int/uchar t: 115-122 lines.
 WIP_FUNC(0x480C20)
 void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
@@ -346,12 +539,9 @@ int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, in
 // 0x481100 — spawn the units of tile (x, y)'s terrain for player v (the
 // source's first list word): mode 0 = every placement (density /1000, as in
 // 0x480C20), mode 1 = only the first one that passes its placement check.
-// WIP (720 vs 713): register allocation only. The original reloads v into
-// ebx inside the loop (after the -1 test) and the mode-0 calls read v from
-// its arg slot, so ebx is free for the int copy of d there; ours hoists v
-// into ebx for the whole loop and spills (int)d to the stack. Tried a
-// loop-local pl for the lookup/mode 1, short/int type, permute.py (no gain).
-WIP_FUNC(0x481100)
+// The placement test is an `ok` flag (setl + test in the original), not a
+// `||` condition; with `||` the whole loop's register allocation shifted.
+MATCH_FUNC(0x481100)
 void C_cluster_480C20::F_481100(int v, S481AA0Src* src, short y, short x, int r, int mode)
 {
     (void)src;
@@ -378,7 +568,10 @@ void C_cluster_480C20::F_481100(int v, S481AA0Src* src, short y, short x, int r,
                     fx = rand_5FCA45() * 3.0518509e-05f + x;
                     fy = rand_5FCA45() * 3.0518509e-05f + y;
                 }
-                if (d >= 1000 || rand_5FCA45() * 1000 / 32767 < d) {
+                int ok = 1;
+                if (d < 1000)
+                    ok = rand_5FCA45() * 1000 / 32767 < d;
+                if (ok) {
                     if (!m->CheckPlacement_24((S480C20Player*)v, fx, fy, 0, 0, 1, 0, 1, 0, 1, 0, 0))
                         m->Create_1c((S480C20Player*)v, fx, fy, 0);
                 }

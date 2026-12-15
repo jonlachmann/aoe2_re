@@ -15,10 +15,13 @@ extern void __cdecl sub_5F90B0(void* p);
 // base AI module 0x4119E0): empty id lists, the group ring and +0xF30 node
 // sentinels, zeroed state, -1 strategic numbers and records. One-function
 // ctor view with the 0x571B70 layout.
-// WIP (full size): same prologue schedule as 0x571B70 -- the original hoists
-// `or ecx,-1; lea edx,[ebx+0xF30]` right after the +0xD08 store and the
-// strcpy setup after the node's +0x118 store; at the end it pops edi between
-// the +0x1058 and +0x1068 stores (ours after both).
+// WIP (full size): the original's unwind map has 18 states (base, 11 lists,
+// group, +C98..+CC8, +1054): a dead call in the list ctor reproduces them and
+// their scheduler-window markers (W5-11: 31 -> 19 diff lines; ea0..ea8 now in
+// place). Left: `or ecx,-1; lea edx,[ebx+0xF30]` one store before +0xD08
+// (orig after), the strcpy setup before the node's +0x00 store (orig after
+// +0x118), and at the end ours pops edi early and puts +0x1058/+0x1068 before
+// the +0x104C/+0x1050 edx stores (sched: edx stores lack the ebp->pop edge).
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern char g_659c64[];
@@ -30,7 +33,7 @@ public:
     char pad_04[0xf0 - 4];
 };
 struct L_571760 : T629C5CList {      // id list, dtor 0x40B4C0
-    L_571760() { data = 0; count = 0; limit = 0; cap = 0; }
+    L_571760() { if (0) sub_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
     ~L_571760();
 };
 class G_571760 {                     // unit group (C_vt629C38): ctor 0x56F9C0, dtor 0x56FAF0
@@ -1360,10 +1363,12 @@ void C_vt629C5C::Drop_575C20(int id)
 
 // 0x575F30 — split the +0xF8 units into the kept share (+0x110) and the
 // released share (+0xA18) from the strategic numbers, then step.
-// WIP: 2 scheduling diffs left: the spill of n for fimul lands before the
-// n>=3 jl (orig: after the fild), and `mov ecx,esi` before the fa18=0 store
-// in the n==1 arm. Tried local/inline n, double/float forms, store orders,
-// `limit = n`, one shared Log/Step tail (if/else-if/else): no change.
+// WIP: 1 scheduling diff left: the spill of n for fimul lands before the
+// n>=3 jl (orig: after the fild); ralog: n is a local in eax whose home
+// store sits at its def. (W5-11: the n==1 arm's `mov ecx,esi` placement is
+// fixed by storing fa18 through a pointer.) Tried local/inline n, double/float
+// forms, store orders, `limit = n`, one shared Log/Step tail (if/else-if/else),
+// `f *= n`, n re-read as list_f8.count, inline mul/ceil helpers: no change.
 // Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x575F30)
 void C_vt629C5C::Plan_575F30()
@@ -1400,7 +1405,8 @@ void C_vt629C5C::Plan_575F30()
         return;
     }
     if (list_f8.count == 1) {
-        fa18 = 0;
+        int* k0 = &fa18;
+        *k0 = 0;
         list_108.limit = 1;
         Log_4378C0();
         Step_57BAC0();
@@ -1650,14 +1656,9 @@ timeout:
 
 // 0x5767F0 — keep the gatherer groups (type 0x6B) at sn[226] units, then
 // send idle ones (in the leader's region) to a free site.
-// WIP: one scheduling diff: orig puts `xor edx,edx` (zero-extend for z_a)
-// after the f_fc store, ours before it. Tried store orders, a 5-arg dest
-// helper, explicit casts, an id local; also a helper storing f100 + tile,
-// int/double-param tile helpers, direct stores. sched.sh: in that window the
-// xor (prio 52) beats the f_fc store (prio 50, earlier in IL); the original
-// needs the store >= the xor's priority (a tie keeps IL order).
-// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x5767F0)
+// The f_fc store goes through a pointer: that lifts its scheduler priority
+// above the z_a zero-extend `xor edx,edx`, as in the original.
+MATCH_FUNC(0x5767F0)
 void C_vt629C5C::Gatherers_5767F0()
 {
 #ifndef MATCHED_NATIVE
@@ -1709,7 +1710,8 @@ void C_vt629C5C::Gatherers_5767F0()
                 continue;
             g->Task_570BF0(this, player_f4, 12, 0);
             g->sub_f8 = 11;
-            g->f_fc = r->id_0;
+            int* pf = &g->f_fc;
+            *pf = r->id_0;
             g->f100 = -1;
             SetGroupTile(g, r->x_8, r->y_9, r->z_a);
             g->f44 = 1;
@@ -1738,6 +1740,8 @@ void C_vt629C5C::Gatherers_5767F0()
 // check). Tried orders inside the then-arm, nested ifs, duplicated Task7 arms,
 // `orders:` label + else `if (ok) goto orders; goto task7;`, the check block
 // inside the then-arm, inverted check: the else block stays after check.
+// W5-11: a structured form with an inline Orders helper called from both arms
+// (hoping cross-jumping merges them) duplicates the whole block (816 bytes).
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x576B40)
 void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
@@ -3517,17 +3521,17 @@ int C_vt629C5C::Pick_57B190(int mode)
 // neither busy (0x580AF0) nor in +0x108; otherwise, filtered by mode (0 any,
 // 1 skip busy, 3 skip +0x108, else both), the one nearest to pt (flag 1:
 // strictly nearer wins, 0: ties go to the later unit). -1 if none.
-// WIP: only the first loop's +0xCC8 Contains swaps edx/ebp (orig: cc8.data
-// in edx, f8.data in ebp; the second loop and the +0x108 checks match).
-// Tried: cached v, v == data[k], const int& helper, AtG; permute.py: none.
-WIP_FUNC(0x57B420)
+// Matched by testing +0xCC8 through a list pointer local (`c`): the first
+// loop's Contains then takes cc8.data in edx and f8.data in ebp.
+MATCH_FUNC(0x57B420)
 int C_vt629C5C::PickNear_57B420(int mode, int* pt, int flag)
 {
+    T629C5CList* c = &list_cc8;
     int best = -1;
     float bestD = 0.0f;
     int i;
     for (i = 0; i < list_f8.count; i++) {
-        if (list_cc8.Contains(list_f8.At(i)))
+        if (c->Contains(list_f8.At(i)))
             continue;
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
         if (!o || !o->Get_52BDA0())
@@ -3540,7 +3544,7 @@ int C_vt629C5C::PickNear_57B420(int mode, int* pt, int flag)
             return o->field_04;
     }
     for (i = 0; i < list_f8.count; i++) {
-        if (list_cc8.Contains(list_f8.At(i)))
+        if (c->Contains(list_f8.At(i)))
             continue;
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
         if (!o || !o->Get_52BDA0())
@@ -4267,10 +4271,35 @@ int C_vt629C5C::Assign_57D730(int id, int b, float x, float y)
 
 // 0x57D850 — order the unit to (x, y) (0x57BED0) or to attack target
 // (order 0x2BC), marking the a/b waypoints (16-byte x/y records) first.
-// WIP: only the inlined +0xCC8 Grow differs: ours "add ecx,0x20; mov ebx,ecx" where the
-// original has "lea ebx,[ecx+0x20]" (writing `0 < b` fixes it but then b is not copied into a
-// separate down-counter for the waypoint loop). Tried loop forms, nested-if returns.
+// WIP: only the inlined +0xCC8 Grow differs. The local Grow_57D850 below
+// (`nc = cap + 32; if (nc <= n) nc = n;`) gives the original's "lea; cmp; jg;
+// mov" shape (the header's ternary gives "add ecx; mov ebx,ecx"); left: ebx/edi
+// swapped between nc and the new buffer (orig nc=ebx). Tried p-first decl,
+// split/merged helper, store order, cond flips, waypoint loop forms, manual
+// inlining (worse).
 struct T57D850Pt { float x; float y; int f8; int fc; };
+#ifndef MATCHED_NATIVE
+static inline void Grow_57D850(T629C5CList& l, int n)
+{
+    int nc;
+    if (n < l.cap)
+        nc = n;
+    else { nc = l.cap + 32; if (nc <= n) nc = n; }
+    int* p = (int*)S576120_new_5F8F60(nc * 4);
+    if (!p) return;
+    for (int j = 0; j < l.cap && j < nc; j++) p[j] = l.data[j];
+    S576120_delete_5F90B0(l.data);
+    l.data = p;
+    l.cap = nc;
+}
+static inline void AddU_57D850(T629C5CList& l, int v)
+{
+    if (l.Contains(v)) return;
+    if (l.count > l.cap - 1) Grow_57D850(l, l.count + 1);
+    l.data[l.count] = v;
+    l.count++;
+}
+#endif
 WIP_FUNC(0x57D850)
 int C_vt629C5C::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
                              int c, int d, int e)
@@ -4300,7 +4329,7 @@ int C_vt629C5C::Order_57D850(int id, float x, float y, int target, int owner, in
                 float dd = o->Dist_52B510(x, y, 1.0f);
                 Order_57BED0(id, x, y, 1.0f, Percent_57DE20(dd));
             }
-            list_cc8.AddUnique(id);
+            AddU_57D850(list_cc8, id);
             return 1;
         }
     }

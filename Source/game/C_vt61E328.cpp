@@ -1,4 +1,5 @@
 #include "C_vt61E328.hpp"
+#include <math.h>
 
 extern float g_61c598;
 extern float g_61C584;
@@ -419,6 +420,199 @@ void C_vt61E328::M_434BF0(int a)
 #endif
 }
 
+// 0x434CB0 — vtable +0x330: area damage around (x, y) with the type's blast
+// radius (+0x138): every other object on the map tiles under the circle
+// (except `skip`, and below this type's +0x13C level) whose footprint edge is
+// inside the radius gets this object's damage (slot +0x10C), scaled down
+// linearly outside half the radius, through its slot +0x78. 0 when no radius.
+#ifndef MATCHED_NATIVE
+struct T434CB0Tile { char pad_00[0xd]; unsigned char n_0d; char pad_0e[6]; C_vt61E328** objs_14; char pad_18[4]; };
+struct T434CB0Map {
+    char pad_00[8]; short w_08; short pad_0a; short h_0c;
+    char pad_0e[0x8e8c - 0xe]; T434CB0Tile** rows_8e8c;
+};
+struct T434CB0Type { char pad_00[0x34]; float f34; float f38; char pad_3c[0x93 - 0x3c]; unsigned char b_93;
+                     char pad_94[0x13c - 0x94]; unsigned char b_13c; };
+class T434CB0Obj : public C_vt61E328 {
+public:
+    bool Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6);
+};
+class T434CB0Tgt {
+public:
+#define V4E(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
+#undef V4E
+    virtual void v28(); virtual void v29();
+    virtual void V_78(int a1, int a2, int a3, void* a4, int a5, int a6); // +0x78
+};
+MATCH_FUNC(0x434CB0)
+bool T434CB0Obj::Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6)
+{
+    T434CB0Map* map = (T434CB0Map*)owner_0c->world_8c->map_34;
+    float r = ((T435AD0Type*)field_08)->f138;
+    float half = r * 0.5f;
+    short wm = map->w_08 - 1;
+    short hm = map->h_0c - 1;
+    float r2 = r * r;
+    if (r <= 0.0)
+        return false;
+    short x0 = (short)((int)(x - r) - 2);
+    short x1 = (short)((int)(r + x) + 2);
+    short y0 = (short)((int)(y - r) - 2);
+    short y1 = (short)((int)(r + y) + 2);
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 > wm + 1)
+        x1 = wm + 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 > hm + 1)
+        y1 = hm + 1;
+    for (short j = y0; j < y1; j++) {
+        for (short i = x0; i < x1; i++) {
+            T434CB0Tile* tile = &map->rows_8e8c[j][i];
+            if (tile->n_0d == 0)
+                continue;
+            for (int k = 0; k < tile->n_0d; k++) {
+                C_vt61E328* o = tile->objs_14[k];
+                if (o == this)
+                    continue;
+                if (((T434CB0Type*)o->field_08)->b_93 < ((T434CB0Type*)field_08)->b_13c)
+                    continue;
+                if (o == skip)
+                    continue;
+                float dx = o->x_38 - x;
+                float dy = o->y_3c - y;
+                if (dx < 0.0f)
+                    dx = -dx;
+                if (dy < 0.0f)
+                    dy = -dy;
+                T434CB0Type* ot = (T434CB0Type*)o->field_08;
+                float fx = ot->f34;
+                float fy = ot->f38;
+                float ex, ey;
+                if (dx > fx)
+                    ex = dx - fx;
+                else
+                    ex = 0.0f;
+                if (dy > fy)
+                    ey = dy - fy;
+                else
+                    ey = 0.0f;
+                float d2 = ey * ey + ex * ex;
+                if (r2 > d2) {
+                    short q = (short)(Rand_5FCA45() * 100 / 32767);
+                    if (q > ((T435AD0Type*)field_08)->w_146)
+                        continue;
+                    float f = V_10C(o);
+                    float s = (float)sqrt(d2);
+                    if (s > half)
+                        f = (half - (s - half)) / half * f;
+                    T435AD0Type* g = (T435AD0Type*)field_08;
+                    ((T434CB0Tgt*)o)->V_78(g->count_128, (int)g->ents_12c, *(int*)&f, owner_0c, a4, 1);
+                }
+            }
+        }
+    }
+    return true;
+}
+#endif
+
+// 0x435170 — vtable +0x334: fire the type's projectile (+0x144 index into the
+// owner's +0x74 prototypes; negative: none, returns 0) from the launch offset
+// (+0x14C/+0x150 rotated by the facing +0xB8, +0x154 up), aimed at (x, y, z)
+// (z = the tile's height when inside the map); with blast damage (+0x134 > 1
+// and a radius +0x138) notify every human-player object under the circle (0x20F).
+// WIP (1 slot): the first argument push (`push esi` of pz) for Make_1C is
+// scheduled before the radius faddp, the original after it (sched.sh: push
+// ready e185, faddp e186). Tried w/h order and types, sum/sqrt locals, inline
+// -s, double c/s, proto local, window limits 60-79, permute --climb 6.
+#ifndef MATCHED_NATIVE
+struct T435170Type {
+    char pad_00[0x2a]; short hp_2a; char pad_2c[0x34 - 0x2c]; float f34; float f38;
+    char pad_3c[0x93 - 0x3c]; unsigned char b_93; char pad_94[0x134 - 0x94];
+    float f134; float f138; unsigned char b_13c; char pad_13d[0x144 - 0x13d];
+    short w_144; char pad_146[0x14c - 0x146]; float f14c; float f150; float f154;
+};
+struct T435170Tile { char pad_00[6]; unsigned char h_06; char pad_07[0xd - 7]; unsigned char n_0d;
+                     char pad_0e[6]; C_vt61E328** objs_14; char pad_18[4]; };
+struct T435170Map {
+    char pad_00[8]; int w_08; int h_0c;
+    char pad_10[0x8e8c - 0x10]; T435170Tile** rows_8e8c;
+};
+class T435170Proj { public: void M_487D10(int a4, float x, float y, float z, float r, int a6, int a7); };
+class T435170Proto {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6();
+    virtual T435170Proj* Make_1C(void* owner, float x, float y, float z); // +0x1C
+};
+struct T435170Owner { char pad_00[0x74]; T435170Proto** protos_74; char pad_78[0x8c - 0x78]; T435AD0World* world_8c; };
+class T435170Obj : public C_vt61E328 {
+public:
+    bool Fire_435170(float x, float y, float z, int a4);
+};
+WIP_FUNC(0x435170)
+bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
+{
+    T435170Type* t = (T435170Type*)field_08;
+    short k = t->w_144;
+    if (k >= 0) {
+    float c = (float)cos(*(float*)((char*)this + 0xb8));
+    float s = (float)sin(*(float*)((char*)this + 0xb8));
+    float ns = -s;
+    float px = ns * t->f14c + c * t->f150 + x_38;
+    float py = c * t->f14c + s * t->f150 + y_3c;
+    float pz = t->f154 + *(float*)&field_40;
+    float h = t->f38;
+    float w = t->f34;
+    float r = (float)sqrt(w * w + h * h) + t->f134 + 0.5f;
+    T435170Proj* p = ((T435170Owner*)owner_0c)->protos_74[k]->Make_1C(owner_0c, px, py, pz);
+    T435170Map* map = (T435170Map*)owner_0c->world_8c->map_34;
+    if (y >= 0.0f && x >= 0.0f && map->w_08 > x && map->h_0c > y)
+        z = map->rows_8e8c[(int)y][(int)x].h_06;
+    p->M_487D10(a4, x, y, z, r, field_164, 0);
+    t = (T435170Type*)field_08;
+    if (t->f134 > 1.0f && t->f138 > 0.0f) {
+        short x0 = (short)((int)(x - t->f138) - 2);
+        short x1 = (short)((int)(x + t->f138) + 2);
+        short y0 = (short)((int)(y - t->f138) - 2);
+        short y1 = (short)((int)(y + t->f138) + 2);
+        if (x0 < 0)
+            x0 = 0;
+        T435170Map* m = (T435170Map*)owner_0c->world_8c->map_34;
+        if (x1 > m->w_08 + 1)
+            x1 = m->w_08 + 1;
+        if (y0 < 0)
+            y0 = 0;
+        if (y1 > m->h_0c + 1)
+            y1 = m->h_0c + 1;
+        for (int j = y0; j < y1; j++) {
+            for (int i = x0; i < x1; i++) {
+                T435170Tile* tile = &((T435170Map*)owner_0c->world_8c->map_34)->rows_8e8c[j][i];
+                if (tile->n_0d == 0)
+                    continue;
+                for (int n = 0; n < tile->n_0d; n++) {
+                    C_vt61E328* o = tile->objs_14[n];
+                    if (o == this)
+                        continue;
+                    if (((T435170Type*)o->field_08)->b_93 < ((T435170Type*)field_08)->b_13c)
+                        continue;
+                    if (((T435AD0Player*)o->owner_0c)->Get_48F970() != 1)
+                        continue;
+                    o->V_170(field_04, o->field_04, 0x20f, field_04, (int)o->hp_30,
+                             ((T435170Type*)o->field_08)->hp_2a);
+                }
+            }
+        }
+    }
+    V_170(field_04, field_04, 0x200, 0x258, -1, 0);
+    return true;
+    }
+    return false;
+}
+#endif
+
 // 0x435DF0 — re-target gate: when this's +0x10 matches the subobject's +0x11C,
 // forward a non-null target +0x11C through slot +0x40, then run the base update 408990.
 MATCH_FUNC(0x435DF0)
@@ -434,15 +628,20 @@ void C_vt61E328::M_435DF0(C_vt61E328* a1)
 #endif
 }
 
-// 0x4354E0 — base placement/target guard (6 args). WIP diff: the draw block's
-// float argument materialisation. Original keeps the V_10C*a6 result in ST0 while
-// preloading a2/g, pushes 1/a2/owner, then spills it to the dead arg1 home
-// (fstp [esp+0x18]; mov ecx,[esp+0x18]; push ecx). Ours gets the same preload
-// order but VC6 reserves a placeholder push and fstp [esp] instead (5 bytes shorter),
-// shifting the tail labels. Tried: named float r (spills too early, fmul hoisted),
-// split V_10C + r*=a6, inline f*a6 argument, owner local (duplicated epilogue),
-// a2/g locals before the float (ebx frame). Only this materialisation/idiom differs.
-WIP_FUNC(0x4354E0)
+// 0x4354E0 — base placement/target guard (6 args). The damage amount goes to
+// slot +0x78 as int bits (fstp to the dead arg1 home, mov/push): the call site
+// saw that parameter as int, hence the T4354E0Tgt view.
+#ifndef MATCHED_NATIVE
+class T4354E0Tgt {
+public:
+#define V4E(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
+#undef V4E
+    virtual void v28(); virtual void v29();
+    virtual void V_78(int a1, int a2, int a3, void* a4, int a5, int a6); // +0x78
+};
+#endif
+MATCH_FUNC(0x4354E0)
 #ifndef MATCHED_NATIVE
 bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6)
 {
@@ -461,9 +660,9 @@ bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, fl
         ((T435AD0Type*)field_08)->w_144 < 0)
         return true;
     float f = V_10C(target);
-    int arg2 = a2;
+    f *= a6;
     T435AD0Type* g = (T435AD0Type*)field_08;
-    target->V_78(g->count_128, (int)g->ents_12c, f * a6, owner_0c, arg2, 1);
+    ((T4354E0Tgt*)target)->V_78(g->count_128, (int)g->ents_12c, *(int*)&f, owner_0c, a2, 1);
     return true;
 }
 #endif
@@ -520,12 +719,12 @@ void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a
 
 // 0x4356F0 — damage of n attack entries {class, amount} against this
 // object's armor (+0x124 list, default +0x120), scaled by the terrain factor
-// and mult; at least 1 when anything was passed.
-// WIP (1 line): the original loads n (ebp) after the `atk` test and the
-// dmg = 0 fld; VC6 here hoists it above both. Tried nested ifs, 0 < n /
-// n >= 1 / atk != 0, dmg defined first, cnt local, permute.py --climb 6.
-// W4-01: `if (atk) for (i = 0; i < n; i++)` with atk[i] indexing compiles
-// identically; the hoist is VC6 commoning the n load of both successors.
+// and mult; at least 1 when anything was passed (no atk list: 0, no clamp).
+// W5-01 logic fix: the `n > 0 && dmg < 1` clamp is inside `if (atk)` (orig
+// jumps from the atk test straight to the epilogue). WIP (1 reg): after the
+// loop the original reloads n into ebp (`mov ebp,[esp+0x24]; test ebp,ebp`),
+// ours into eax. Tried cnt locals, `def` hoisted/re-read, early return,
+// return-in-arm, nested ifs, i/n compare flips, permute --climb 8: stuck at 1.
 #ifndef MATCHED_NATIVE
 struct T4356F0Tile { char pad_00[5]; unsigned char terrain_5; };
 WIP_FUNC(0x4356F0)
@@ -545,23 +744,23 @@ float C_vt61E328::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a
         }
     }
     float dmg = 0.0f;
-    if (atk && n > 0) {
-        int def = t->armor_kind_120;
-        for (int i = n; i; i--, atk++) {
+    if (atk) {
+        for (int i = 0; i < n; i++) {
+            int def = t->armor_kind_120;
             int armor = def;
             if (arm && narm > 0) {
                 for (int j = 0; j < narm; j++)
-                    if (arm[j].a == atk->a)
+                    if (arm[j].a == atk[i].a)
                         armor = arm[j].v;
             }
             float fa = armor;
-            float d = (atk->v - fa) * terr * mult;
+            float d = (atk[i].v - fa) * terr * mult;
             if (d > 0.0)
                 dmg += d;
         }
+        if (n > 0 && dmg < 1.0f)
+            dmg = 1.0f;
     }
-    if (n > 0 && dmg < 1.0f)
-        dmg = 1.0f;
     return dmg;
 }
 #endif

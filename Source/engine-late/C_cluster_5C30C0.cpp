@@ -1251,6 +1251,9 @@ void C_cluster_5C30C0::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
 // ralog -l: the delta is the last round-robin local pick (cursor 1 -> ecx); the
 // original needs one more (or two fewer) rr pick upstream. 7 spellings of the
 // update, an else-arm s = 0, a players[i] local, no n local: all 18 lines.
+// W5-14: id/divisor/owner/players-row locals, s before/after best, f/s order:
+// all 18; `d = s - value; value = s; field_1C += d` gives 15 but folds to
+// `add [ecx+0x1c],eax` (different shape).
 WIP_FUNC(0x5D1B90)
 void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {
@@ -1323,6 +1326,9 @@ void C_cluster_5C30C0::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // Sweep 2: permute --loose --types stays at 9; inline accessor helpers,
 // reversed compare, char*/int offset forms and owner_C->world reloads don't move it.
+// W5-14: ralog: `a` (prio 20) is the spilled offset, its loop reload gets eax
+// after the attributes load; `a + attrs`, `off + (char*)attrs`, `&a[attrs]`,
+// a float divisor local: all 9.
 WIP_FUNC(0x5D1D70)
 void C_cluster_5C30C0::UpdateMost_5D1D70(ScoreItem5C30C0* it)
 {

@@ -87,7 +87,7 @@ public:
     virtual void u100(); virtual void u104(); virtual void u108(); virtual void u10c();
     virtual void u110(); virtual void u114(); virtual void u118(); virtual void u11c();
     virtual void u120(); virtual void u124();
-    virtual float Range_128(int a);   // +0x128
+    virtual float Range_128();   // +0x128
     virtual void u12c(); virtual void u130(); virtual void u134(); virtual void u138();
     virtual void u13c(); virtual void u140(); virtual void u144(); virtual void u148();
     virtual void u14c(); virtual void u150(); virtual void u154(); virtual void u158();
@@ -110,15 +110,14 @@ struct Obj62A1AC { char pad_00[4]; int id_4; };
 
 // 0x586000 — slot 22: order object id. Already tracked (slot +0xC0): slot
 // +0x68; else, idle and the player active: slot +0x90 with the unit's range.
-// WIP: one register pair — the original loads a2 into edx and the unit's
-// vptr into eax for the +0x128 call (ours the reverse). Tried a2/unit/range
-// locals, branch shapes, permute.py.
-WIP_FUNC(0x586000)
+// Matched once slot +0x90 got its third argument (ret 0xC: a2 is pushed
+// first, then the range) and +0x128 lost its bogus argument.
+MATCH_FUNC(0x586000)
 int C_vt62A1AC::Order_586000(int id, int a2)
 {
     if (!V_C0(id, 0)) {
         if (task_28 == -1 && unit_04->info_c->Active_48F970())
-            return V_90(id, unit_04->Range_128(a2));
+            return V_90(id, unit_04->Range_128(), a2);
         return 0;
     }
     return V_68(id, a2);
@@ -383,8 +382,7 @@ int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
 // rows exist), else close in on slot +0x3C's object to the unit's +0x128
 // range (slot +0x98). 6 when an order was given, 5 otherwise.
 extern "C" int __cdecl rand_5FCA45();
-// local view kept: Unit62A1AC declares +0x128 with an int argument (0x586000); here it
-// is called without one.
+// local view (Unit62A1AC's +0x128 now also takes no argument; kept as is).
 class T586820Unit {
 public:
 #define S586820(n) virtual void s##n();
@@ -396,7 +394,11 @@ public:
 #undef S586820
     virtual float Range_128();   // +0x128
 };
-WIP_FUNC(0x586820)   // b35_k8 cut off mid-write (quota); unverified
+// W5: logic checked against the asm (complete, correct). Remaining: after
+// `Base_418880(1) == 6` the original returns eax through its own epilogue (no
+// mov eax,6); VC6 here jumps to the final `return 6` block. Tried `k = Base;
+// return k`, reusing param a, a switch; all thread into the final block.
+WIP_FUNC(0x586820)
 int C_vt62A1AC::Update_586820(int a)
 {
 #ifndef MATCHED_NATIVE

@@ -189,6 +189,10 @@ public:
 // SetRect pushes (+0x188 after the EH state store), ours keeps all four before
 // them (sched.sh: they chain into the EH-state node). A loop in the derived
 // body (or split 2+2) puts the stores late but loses the early xor edx.
+// W5-14: Mid loop z<2 + derived `f_17c[2] = 0; f_17c[3] = 0;` before SetRect
+// gives the exact placement (8 lines) but stores +0x184/+0x188 from ebx, not
+// edx; a derived z=2..3 loop gets its own xor ecx. Loop position in Mid,
+// descending/pointer/1-based loops, store-forwarded copies: no better.
 WIP_FUNC(0x5D1F50)
 C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
 {
@@ -803,6 +807,9 @@ void C_view::Free_5D2FB0()
 // row), ours gives dst a callee-saved register (ebx) and this ebp, shifting
 // every loop register. Tried a TShapeRow* local, compare/ternary forms;
 // Scripts/permute.py --climb 8: no improvement (86 lines).
+// W5-14: an `int* rw = row_w_7e0` local frees `this` into edx as in the
+// original (lea ebp,[edx+0x7e0]) but rebases arow/brow on rw (117 lines);
+// `bits[k] & mask` order: no change.
 WIP_FUNC(0x5D3170)
 char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
@@ -852,6 +859,9 @@ extern int g_66c1b0[];
 // ours: n [+0xc], c [+0x1c], out [+0x14], pa/pb [+0x1c/+0x20], k [+0x24]).
 // Declaration order is ignored; slotlog lists n (6 refs) first. Inline e[]
 // (no list-pointer local) fixed the first loop's 0x20 temp; uchar i worse.
+// W5-14: n kept in the dead bf param (`int& n = bf`) puts it at [ebp+0x1c] as in
+// the original (86 -> 67 diff lines); i stays at +0xc vs c. Refs for i/x (af)
+// and pa/pb/out (shift/mode/edge via casts) don't bind: VC6 repacks (77).
 WIP_FUNC(0x5D3320)
 char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
@@ -864,17 +874,18 @@ char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
     int* brow = (int*)((char*)b->field_0c + b->rows_10[bf].field_00);
     int ids[4];
     unsigned char* alpha[4];
-    int n = 0;
+    bf = 0;   // n lives in the dead bf home, as in the original
     for (int i = 0; i < 4; i++) {
         unsigned char c = edge_list_8a8[edge * 4 + i];
         if (c != 0xff) {
             if (c < 0x10)
                 c += (unsigned char)shift;
-            ids[n] = c;
-            alpha[n] = (unsigned char*)blends_550[mode].tiles[c];
-            n++;
+            ids[bf] = c;
+            alpha[bf] = (unsigned char*)blends_550[mode].tiles[c];
+            bf++;
         }
     }
+    int& n = bf;
     int k = 0;
     for (int y = 0; y < dst->rows_10[df].height_14; y++) {
         unsigned char* out = (unsigned char*)dst->field_0c + drow[y];
@@ -1690,7 +1701,9 @@ void C_view::Sub_5D42B0(ViewRect* area, ViewRect* old, int dx, int dy)
 // order; Scripts/permute.py: no change. W4-14 also tried (all 42 lines, the
 // store vanishes): `force = BltFast(..)`, hr via a pointer local, a POD
 // struct, a long[1], a class with ctor + operator=, hr assigned from
-// GetBltStatus too, rc at function scope.
+// GetBltStatus too, rc at function scope. W5-14: `if (hr == DDERR_..) hr = 0;`
+// (25), `hr = hr`, `if (hr) {}`, &hr (42). The dead store looks like a spill
+// of an hr range that later code (removed after regalloc) kept alive.
 struct ViewSurface;
 struct ViewSurfaceVt {            // IDirectDrawSurface
     void* s00[7];
@@ -2406,10 +2419,8 @@ char C_view::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, 
 // clearing a selection of another owner/level. If nothing was added, fall
 // back to the best-scoring (slot +0xF8, +5 for own units) visible object near
 // the box centre (slot +0x114). Returns 1 when something got selected.
-// WIP: 57 diff lines, register/slot assignment only: the original keeps y0 in
-// edi through the first loop (ours y1) and x0/y0 in ebx/edi for the centre,
-// and puts best_score/count in the y0/x1 arg homes (ours y1/x1). Swapping
-// w/h, Scripts/permute.py: no change.
+// The box size is written inline (no w/h locals): a named `h = y1 - y0`
+// coalesced with y1 and moved y1 into edi for the whole function.
 struct ViewHitOut {               // 0x771F08 hit list entry (0x5D9B00)
     int id;
     short level;
@@ -2419,7 +2430,7 @@ struct ViewHitOut {               // 0x771F08 hit list entry (0x5D9B00)
 };
 extern ViewHitOut g_771f08[64];
 #define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
-WIP_FUNC(0x5D5C70)
+MATCH_FUNC(0x5D5C70)
 char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
 {
     int any = 0;
@@ -2447,10 +2458,8 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
     }
     if (any)
         return 1;
-    int w = x1 - x0;
-    int h = y1 - y0;
-    int r = VIEW_MIN(VIEW_MIN(w, h), 50);
-    count = ((ViewVt*)this)->Collect_114(w / 2 + x0, h / 2 + y0, 10, 0x14, r, 4, 1);
+    int r = VIEW_MIN(VIEW_MIN(x1 - x0, y1 - y0), 50);
+    count = ((ViewVt*)this)->Collect_114((x1 - x0) / 2 + x0, (y1 - y0) / 2 + y0, 10, 0x14, r, 4, 1);
     if (count != 0) {
         ViewObject* best = 0;
         int best_score = 0;
@@ -3954,14 +3963,210 @@ int C_view::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5)
     return result;
 }
 
+// 0x5DA7F0 — mouse move with action +0x16C pending, to (x, y): 2 = rubber
+// band (clip 0x4A1D80), 6 = centre on the picked tile, 7 = scroll the world's
+// +0x170/+0x172 pixel offsets, 8 = drag-scroll the view (0.5 tile/px), else
+// (3/4/9 only near the edges) edge-scroll 1/16 tile/px, then 3 = map rect
+// (0x5D40F0), 4 = move the selection (slot +0x38; redraw 2 when not done),
+// 9 = slot +0x108 drag. 7/8/edge warp the cursor back (ClientToScreen +
+// SetCursorPos) once it is 8 px from +0xC8/+0xCC. Returns 1 (and redraws)
+// when the view centre moved.
+// WIP (1664 B, size matches; 319 diff lines): (1) block layout: the original
+// places the view-centre compare right after case 6 (case 8 jumps back into
+// it) and gives the default arm its own copy at the end; ours has one copy at
+// the end. Per-case copies are not cross-jumped (VC6 interleaves case 6's
+// stores with the world load), goto labels move the block after case 8.
+// (2) drag_x (+0x170) read at entry stays in edx until the default edge test
+// in the original; ours spills it (frame 0x28 vs 0x24).
+#ifndef MATCHED_NATIVE
+struct ViewPOINT { int x; int y; };
+extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, ViewPOINT* pt);
+extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
+extern "C" int __cdecl abs(int);
+struct ViewSelSub18 { unsigned char Done_41ABD0(); };
+struct ViewSelSub10 { unsigned char Done_526430(); };
+struct ViewSelMove {
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual void s20(); virtual void s24(); virtual void s28(); virtual void s2c();
+    virtual void s30(); virtual void s34();
+    virtual double Move_38(float x, float y, int a3);
+    char pad_04[0x10 - 4];
+    ViewSelSub10* f10;            // +0x10
+    char pad_14[4];
+    ViewSelSub18* f18;            // +0x18
+};
+struct ViewWorldScroll {
+    char pad_00[0x168];
+    float view_x;                 // +0x168
+    float view_y;                 // +0x16C
+    short s170;                   // +0x170
+    short s172;                   // +0x172
+    char pad_174[0x1a4 - 0x174];
+    ViewSelMove* sel_1a4;         // +0x1A4
+};
+class C_viewMove : public C_view {
+public:
+    void Clip_4A1D80(int* x, int* y);
+    int MouseMove_5DA7F0(int x, int y);
+};
+WIP_FUNC(0x5DA7F0)
+int C_viewMove::MouseMove_5DA7F0(int x, int y)
+{
+    if (x == drag_x_170 && y == drag_y_174)
+        return 0;
+    float vx = world->view_x;
+    float vy = world->view_y;
+    int d;
+    ViewPick pick;
+    switch (drag_16c) {
+    case 2:
+        drag_x_170 = x;
+        drag_y_174 = y;
+        Clip_4A1D80(&drag_x_170, &drag_y_174);
+        ((ViewVt*)this)->SetRedraw_20(1);
+        return 0;
+    case 6:
+        if (((ViewVt*)this)->Contains_cc(x, y) &&
+            Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33)
+            world->SetPos_4ACA30(pick.x + 0.5f, pick.y + 0.5f, 0);
+        drag_x_170 = x;
+        drag_y_174 = y;
+        break;
+    case 7:
+        d = y - drag_y_174;
+        if (d != 0 && d < 100 && d > -100) {
+            short s = (short)(d * 0.5f);
+            ((ViewWorldScroll*)world)->s172 += s;
+            ((ViewWorldScroll*)world)->s170 -= s;
+        }
+        d = x - drag_x_170;
+        if (d != 0 && d < 100 && d > -100) {
+            short s = (short)(d * 0.5f);
+            ((ViewWorldScroll*)world)->s172 += s;
+            ((ViewWorldScroll*)world)->s170 += s;
+        }
+        if (abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8) {
+            drag_x_170 = x;
+            drag_y_174 = y;
+            ((ViewVt*)this)->SetRedraw_20(1);
+            return 1;
+        } else {
+            ViewPOINT pt;
+            pt.y = mouse_y_cc;
+            pt.x = mouse_x_c8;
+            ClientToScreen(render_area->hwnd_04, &pt);
+            SetCursorPos(pt.x, pt.y);
+            drag_x_170 = mouse_x_c8;
+            drag_y_174 = mouse_y_cc;
+            ((ViewVt*)this)->SetRedraw_20(1);
+            return 1;
+        }
+    case 8:
+        d = y - drag_y_174;
+        if (d != 0 && d < 100 && d > -100) {
+            float s = (float)(int)(d * 0.5f);
+            world->SetPos_4ACA30(world->view_x - s, world->view_y + s, 0);
+        }
+        d = x - drag_x_170;
+        if (d != 0 && d < 100 && d > -100) {
+            float s = (float)(int)(d * 0.5f);
+            world->SetPos_4ACA30(world->view_x + s, world->view_y + s, 0);
+        }
+        if (abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8) {
+            drag_x_170 = x;
+            drag_y_174 = y;
+        } else {
+            ViewPOINT pt;
+            pt.y = mouse_y_cc;
+            pt.x = mouse_x_c8;
+            ClientToScreen(render_area->hwnd_04, &pt);
+            SetCursorPos(pt.x, pt.y);
+            drag_x_170 = mouse_x_c8;
+            drag_y_174 = mouse_y_cc;
+        }
+        break;
+    default: {
+        int edge;
+        unsigned char m = drag_16c;
+        if (m == 3 || m == 4 || m == 9) {
+            if ((x < render_rect.left + tile_w && x < drag_x_170) ||
+                (x > render_rect.right - tile_w && x > drag_x_170) ||
+                (y < render_rect.top + tile_h && y < drag_y_174) ||
+                (y > render_rect.bottom - tile_h && y > drag_y_174))
+                edge = 1;
+            else
+                edge = 0;
+        } else
+            edge = 1;
+        d = y - drag_y_174;
+        if (d != 0 && d < 200 && d > -200 && edge) {
+            float s = d * 0.0625f;
+            world->SetPos_4ACA30(world->view_x - s, world->view_y + s, 0);
+        }
+        d = x - drag_x_170;
+        if (d != 0 && d < 200 && d > -200 && edge) {
+            float s = d * 0.0625f;
+            world->SetPos_4ACA30(world->view_x + s, world->view_y + s, 0);
+        }
+        int ox = drag_x_170;
+        int oy = drag_y_174;
+        drag_x_170 = x;
+        drag_y_174 = y;
+        if (edge) {
+            if (abs(y - mouse_y_cc) > 8 || abs(x - mouse_x_c8) > 8) {
+                ViewPOINT pt;
+                pt.y = mouse_y_cc;
+                pt.x = mouse_x_c8;
+                ClientToScreen(render_area->hwnd_04, &pt);
+                SetCursorPos(pt.x, pt.y);
+                drag_x_170 = mouse_x_c8;
+                drag_y_174 = mouse_y_cc;
+            }
+        } else {
+            mouse_x_c8 = x;
+            mouse_y_cc = y;
+        }
+        m = drag_16c;
+        if (m == 3) {
+            if (Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33 && world)
+                SetRect_5D40F0(f148, f14c, (int)pick.x, (int)pick.y);
+        } else if (m == 4) {
+            if (((ViewWorldScroll*)world)->sel_1a4 &&
+                Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
+                ((ViewWorldScroll*)world)->sel_1a4->Move_38(pick.x, pick.y, 0);
+                ViewSelMove* s = ((ViewWorldScroll*)world)->sel_1a4;
+                unsigned char ok;
+                if (s->f18)
+                    ok = s->f18->Done_41ABD0();
+                else if (s->f10)
+                    ok = s->f10->Done_526430();
+                else
+                    ok = 1;
+                if (!ok)
+                    ((ViewVt*)this)->SetRedraw_20(2);
+                else
+                    ((ViewVt*)this)->SetRedraw_20(1);
+            }
+        } else if (m == 9) {
+            ((ViewVt*)this)->Click_108(ox, oy, x, y, 2);
+            ((ViewVt*)this)->SetRedraw_20(1);
+        }
+        break;
+    }
+    }
+    if (vx == world->view_x && vy == world->view_y)
+        return 0;
+    ((ViewVt*)this)->SetRedraw_20(1);
+    return 1;
+}
+#endif
+
 // 0x5DAE90 — finish the pending mouse action (+0x16C): 2 = rubber-band
 // select of the drag rect (0x5D5C70 level 4), 1/6/7/8 = warp the cursor back
 // to the last mouse position, 9 = slot +0x108 click; then the game's
 // 0x41F8B0 for 1/2/6/7/8, release capture, clear the action.
 #ifndef MATCHED_NATIVE
-struct ViewPOINT { int x; int y; };
-extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, ViewPOINT* pt);
-extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 MATCH_FUNC(0x5DAE90)
 void C_view::MouseUp_5DAE90()
 {

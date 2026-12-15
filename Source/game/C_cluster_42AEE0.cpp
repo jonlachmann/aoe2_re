@@ -108,6 +108,8 @@ typedef void (__cdecl *Log2Fn_42AFB0)(int h, const char* s);
 // [ebx+edx+8] in the original, ours [edx+ebx+8]. Tried (rows + i)->,
 // (i + rows)->, i[rows], char-offset casts, a cached rows local (worse),
 // permute.py (+--types) stuck at 14.
+// W5-01: same SIB-order family as 0x414D30/0x416610/0x41C330 (see the
+// 0x414D30 note in app/C_vt61D890.cpp): context-dependent, not spelling.
 WIP_FUNC(0x42AFB0)
 int C_global_66451C::M_42AFB0(int id, void* data, unsigned int size, int key, int a5)
 {

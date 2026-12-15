@@ -9,10 +9,8 @@
 #include "ui/C_cluster_494560.hpp"
 
 // 0x56F9C0 — unit group ctor (view class with a real vptr; guest-only).
-// Diff: the original stores +0x244/+0x248/+0x24C before the six -1.0f
-// floats (ours after). Tried: floats as mem-inits, Vector3 members (default
-// and 3-arg inline ctors), body stores incl. +0x244..+0x250, chained
-// assignment, explicit vptr store + hc_order (best 19).
+// +0x244..+0x24C is an int triple with its own zeroing inline ctor: that
+// sub-object places its stores before the six -1.0f floats.
 #ifndef MATCHED_NATIVE
 extern unsigned int g_629bb8[32];
 class TPt_56F9C0 { public: TPt_56F9C0(int a); char pad[0x34]; };   // 0x4A6E60
@@ -35,14 +33,15 @@ public:
     int f18c, time_190, f194, f198, f19c;
     TFl_56F9C0 flags_1a0;
     int f1a4[40];
-    int f244, f248, f24c, f250, f254;
+    struct I3 { int a, b, c; I3() : a(0), b(0), c(0) {} } f244;   // +0x244
+    int f250, f254;
     C_vt629C38_56F9C0();
 };
-WIP_FUNC(0x56F9C0)
+MATCH_FUNC(0x56F9C0)
 C_vt629C38_56F9C0::C_vt629C38_56F9C0()
     : pts_04(-1), id_40(-1), f44(0), type_48(-1), f4c(-1), count_f0(0), f_f4(0), sub_f8(0),
       f_fc(-1), f100(-1), f124(0), f128(-1), f12c(-1), time_130(0), b134(0), f138(0),
-      f18c(-1), time_190(0), f194(0), f198(0), f19c(0), f244(0), f248(0), f24c(0), f250(0)
+      f18c(-1), time_190(0), f194(0), f198(0), f19c(0), f250(0)
 {
     f104 = -1.0f; f108 = -1.0f; f10c = -1.0f; x_114 = -1.0f; y_118 = -1.0f; z_11c = -1.0f;
     int i;

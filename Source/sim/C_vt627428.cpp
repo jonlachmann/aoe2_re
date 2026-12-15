@@ -16,6 +16,11 @@
 // Rewritten as a mem-init list (b35: those stores precede the vptr): same plateau.
 // (w4_08) C52CD90x/B52CD90x sub-objects fix the +0x240 position (13 -> 9 diff
 // lines); left: ecx=1/eax=-1 load two stores early, loop `xor edx` after +0x244.
+// (w5_09) +0x1DC/+0x1E6 plain, S52C930v{+0x1E0..+0x1E4}: 4 lines. Left: `or eax,-1`
+// two stores late (sched.sh: prio 40.0 vs the sub-object's 40.1, it must win
+// the cycle after ecx=1) and the loop `xor edx` (prio tie with +0x23C, lower node
+// number wins). Brute-forced every grouping of +0x1DC..+0x1EE into sub-objects
+// and B52CD90x orders/splits; f1c8 loop forms: no better.
 #ifndef MATCHED_NATIVE
 extern int* g_77227c[];
 extern char g_vt_627428;
@@ -38,14 +43,22 @@ public:
 // Inline-ctor sub-objects shared by the three ctors (0x52C930/0x52CB90/0x52CD90):
 // they keep the +0x240 = 1 store after +0x238 as in the original.
 struct B52CD90x { int f23c, f240, f244; B52CD90x() { f240 = 1; f23c = 0; f244 = 0; } };
-struct C52CD90x { int f1dc; short f1e0, f1e2, f1e4; unsigned char f1e6; char p1e7; C52CD90x() { f1dc = 0; f1e0 = 0; f1e2 = 0; f1e4 = 0; f1e6 = 1; } };
+// (w5_09) +0x1E6 = 1 as a plain member init (not in the sub-object) fixes the
+// ecx=1 position; 0x52C930/0x52CB90 also want +0x1DC plain and only the three
+// shorts +0x1E0..+0x1E4 in a sub-object (S52C930v).
+#pragma pack(push, 2)
+struct C52CD90x { int f1dc; short f1e0, f1e2, f1e4; C52CD90x() { f1dc = 0; f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
+#pragma pack(pop)
+struct S52C930v { short f1e0, f1e2, f1e4; S52C930v() { f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
 class U_52C930 : public B52C930 {
 public:
     unsigned char f1b4, f1b5; char p1b6[2];
     int f1b8, f1bc, f1c0, f1c4;
     int f1c8[4];
     int f1d8;
-    C52CD90x c1dc;
+    int f1dc;
+    S52C930v c1e0;
+    unsigned char f1e6; char p1e7;
     int f1e8;
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
@@ -64,7 +77,7 @@ WIP_FUNC(0x52C930)
 U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
-      f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
+      f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
       f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
       f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0),
       f248(0xff), f249(0), f24c(a6), f254(0)
@@ -321,6 +334,7 @@ C_vt627428* C_vt627428::D_52CB70(int flags)
 // Mem-init list form (b35): same plateau, 14 diff lines.
 // (w4_08) C52CD90x/B52CD90x sub-objects fix the +0x240 position (11 -> 9 diff
 // lines); left: ecx=1/eax=-1 load two stores early, loop `xor ecx` after +0x244.
+// (w5_09) same layout as 0x52C930 (4 lines): `or eax,-1` late, loop `xor ecx` late.
 #ifndef MATCHED_NATIVE
 class U_52CB90 : public B52C930 {
 public:
@@ -328,7 +342,9 @@ public:
     int f1b8, f1bc, f1c0, f1c4;
     int f1c8[4];
     int f1d8;
-    C52CD90x c1dc;
+    int f1dc;
+    S52C930v c1e0;
+    unsigned char f1e6; char p1e7;
     int f1e8;
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
@@ -346,7 +362,7 @@ WIP_FUNC(0x52CB90)
 U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
-      f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
+      f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
       f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
       f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0),
       f248(0xff), f249(0), f24c(-1), f254(0)
@@ -391,6 +407,7 @@ public:
     int f1c8[4];
     int f1d8;
     C52CD90x c1dc;
+    unsigned char f1e6; char p1e7;
     int f1e8;
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
@@ -410,11 +427,14 @@ public:
 // Left: ecx=1 loads one store early (before +0x1C4, original after) and the
 // loop's `xor ecx,ecx` comes after +0x244 (original right after +0x240). A
 // +0x1B4 or +0x1E8 sub-object, other ctor store orders: no better.
+// (w5_09) +0x1E6 as a plain member init fixes ecx=1 (2 lines left): only the
+// loop `xor ecx,ecx` comes after +0x23C/+0x244 (sched: prio 30 ties with the
+// B52CD90x stores, which win on node number); B splits/orders, loop forms: no.
 WIP_FUNC(0x52CD90)
 U_52CD90::U_52CD90(int a1, int a2, int a3)
     : B52CD90(a1, a2, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
-      f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
+      f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
       f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
       f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0),
       f248(0xff), f249(0), f254(0)
@@ -2178,6 +2198,11 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
 // WIP: logic/branches match; register roles differ: original keeps the batch
 // max then n in ebx, count in eax and a late-pushed ebp loop counter; ours
 // caches a4 in ebx and n/count in ebp (tried separate count/i, float a4).
+// (w5_09) `max > 0` (test/jbe), n split into v/n and an index loop: 121 -> 107
+// lines, n now lands in a register after the subtract as in the original.
+// Left: max is spilled ([esp+0x10]) instead of kept in bl, and a4 (prio 2)
+// takes the free ebx (ralog); the frame is 8 vs 0xC. A non-scalar `first`
+// (char[1]) changed nothing.
 WIP_FUNC(0x534770)
 char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
 {
@@ -2186,13 +2211,13 @@ char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
     if (m->f144 < 0 && (m->f1a8 < 0 || m->f1a8 >= owner_0C->f70))
         return 0;
     unsigned char max = m->f198;
-    if (max) {
-        int n = (int)*(float*)&field_198;
+    if (max > 0) {
+        int v = (int)*(float*)&field_198;
         if (!field_19C)
             first = 1;
-        if (n > max)
-            n = max;
-        n -= (unsigned char)field_19C;
+        if (v > max)
+            v = max;
+        int n = v - (unsigned char)field_19C;
         int count;
         int k;
         if (m->class_16 != 0xd) {
@@ -2212,7 +2237,7 @@ char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
     SPAWN:
         if (first)
             count--;
-        for (; count > 0; count--) {
+        for (int i = 0; i < count; i++) {
             m = (Master627428*)field_08;
             float dx = rand() * m->f19c * 3.0518509e-05f - m->f19c * 0.5f;
             m = (Master627428*)field_08;

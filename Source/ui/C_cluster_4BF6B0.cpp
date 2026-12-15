@@ -854,6 +854,10 @@ extern float g_61c588;   // 0.5f
 // a stack byte offset (k+1)*0x18 (frame 0x968, bound 0x978), this in ebx,
 // a1 in edi; ours folds both into one pointer IV + counter (frame 0x964,
 // this ebp, a1 ebx). Tried k/k+1, k-1/k, separate j counter; permute x4.
+// W5-06: an outer `a` pointer (+= 2 at the end) and an inner `b = &nodes[k+1]`
+// fix this/a1 (ebx/edi) and ebp = a (44 -> 22 lines); b is still a pointer IV
+// esi + a 50-count instead of the orig's (k+1)*0x18 stack offset IV. In-loop
+// `nodes[k+1]`, k from 1, b = a + 1, a/b both inside: 36-54.
 WIP_FUNC(0x4BF890)
 void C_cluster_4BF6B0::M_4BF890(GridNode4BF6B0* a1)
 {
@@ -870,15 +874,18 @@ void C_cluster_4BF6B0::M_4BF890(GridNode4BF6B0* a1)
                 idx = 99;
             Insert_4BF7D0(&nodes[idx], a1->next);
         }
+        GridNode4BF6B0* a = nodes;
         for (k = 0; k < 100; k += 2)
         {
-            while (nodes[k].next != 0 || nodes[k + 1].next != 0)
+            GridNode4BF6B0* b = &nodes[k + 1];
+            while (a->next != 0 || b->next != 0)
             {
-                if (nodes[k].next != 0)
-                    Insert_4BF7D0(a1, nodes[k].next);
-                if (nodes[k + 1].next != 0)
-                    Insert_4BF7D0(a1, nodes[k + 1].next);
+                if (a->next != 0)
+                    Insert_4BF7D0(a1, a->next);
+                if (b->next != 0)
+                    Insert_4BF7D0(a1, b->next);
             }
+            a += 2;
         }
     }
 }
@@ -915,16 +922,13 @@ void C_cluster_4BF6B0::M_4C4100(int a1, int a2, int a3)
 // back to the whole grid), then chain every occupied cell in row/column order
 // through Insert_4BF7D0 onto the head node. Afterwards a random pass picks
 // (span_x*span_y)/4 cells and appends the occupied ones to the head.
-// WIP (464 vs 445): logic exact, allocation/layout differs. Natural nested
-// for loops + permute's definition order: 161 -> 121 diff lines. Original:
-// zero in ebx then reused as x0, head spilled to the a5 slot as p, a2 in ebp
-// (x1), y0/y1 in the a2/a3 arg homes, the column offset x0*0x18 on the
-// stack. Earlier tries (countdown outer loop, byte offsets, p=head before the
-// setup, chained zero stores) kept the same rotation.
-WIP_FUNC(0x4C3DB0)
+// Matched by: two separate link stores (+0x10 first), x0/y0/x1/y1 in that
+// order, and one `c = &rows[y][x]` local passed to Insert and kept as p.
+MATCH_FUNC(0x4C3DB0)
 void C_cluster_4BF6B0::M_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5)
 {
-    head->next = head->prev = 0;
+    head->next = 0;
+    head->prev = 0;
     int x0, y0, x1, y1;
     if (a2 < 0 || a3 < 0 || a5 < 0)
     {
@@ -935,9 +939,9 @@ void C_cluster_4BF6B0::M_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, in
     else
     {
         x0 = a2 - a5;
-        y1 = a3 + a5;
         y0 = a3 - a5;
-        x1 = a5 + a2;
+        x1 = a2 + a5;
+        y1 = a3 + a5;
         if (x0 < 0)
             x0 = 0;
         if (y0 < 0)
@@ -954,8 +958,9 @@ void C_cluster_4BF6B0::M_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, in
         {
             if (((unsigned char*)pool_2c[y])[x] != 0)
             {
-                Insert_4BF7D0(p, &rows[y][x]);
-                p = &rows[y][x];
+                GridNode4BF6B0* c = &rows[y][x];
+                Insert_4BF7D0(p, c);
+                p = c;
             }
         }
     }

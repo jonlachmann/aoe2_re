@@ -81,6 +81,9 @@ char C_vt6236D0::M_4C0330()
 // edi, tile ptr esi; ours this ebp, h3/ok ebx, tile ptr edx. Tried bool ok,
 // def orders of elev/ok/special, a row pointer local, permute x5.
 #pragma intrinsic(memset)
+// W5-06: ralog: ok (char, prio -72) is forced into bl because the rx tile IV
+// (prio 112) takes edx first; a tile pointer local, bool/int ok and SIB-order
+// index spellings change nothing (or worse).
 WIP_FUNC(0x4C0380)
 void C_vt6236D0::M_4C0380()
 {
@@ -257,17 +260,13 @@ void C_vt6236D0::M_4C0630()
 
 // to 0, upper bounds to width/3-1 and height/3-1, then walk the bands row by
 // row (countdown) and clear/unlink each occupied cell inside.
-// WIP (224 vs 235): plain nested for loops give the original's countdown /
-// row-offset loop exactly. Left: orig keeps both width/3-1 and height/3-1 in
-// an 8-byte frame ([esp+0x10]/[esp+0x14]) and loads the args after the two
-// divides (x1 in ebp + its arg slot); ours keeps h3 in ebp, pushes ecx for a
-// 4-byte frame and spills x1 differently. Tried def orders of w3/h3/x/y, a
-// late `--`, permute x6 (43 lines).
-WIP_FUNC(0x4C09F0)
+// Original bug kept: the y1 clamp tests x1 against height/3-1
+// (`cmp ebp,[esp+0x14]` with x1 in ebp), so y1 is only clamped when x1 is.
+MATCH_FUNC(0x4C09F0)
 void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
 {
-    int h3 = height / 3 - 1;
     int w3 = width / 3 - 1;
+    int h3 = height / 3 - 1;
     int x0 = a1 - a3;
     int y0 = a2 - a3;
     int x1 = a1 + a3;
@@ -278,7 +277,7 @@ void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
         y0 = 0;
     if (x1 > w3)
         x1 = w3;
-    if (y1 > h3)
+    if (x1 > h3)
         y1 = h3;
     for (int y = y0; y <= y1; y++)
     {
@@ -439,6 +438,8 @@ void C_vt623804::M_4C2900()
 // entry puts `lea ebx,nodes` before its jle, and the cell setup keeps y*4 in
 // edi / cell in ebp (ours swapped, x loaded earlier). Tried declaration
 // orders, index vs pointer list loop, row+x cell form; permute 6x60 flat.
+// W5-06: declaration order of c/wm1/hm1 is ignored; a block-scoped `int c` in
+// both loops gives hm1 the orig slot (40 lines) but moves c/wm1 elsewhere.
 WIP_FUNC(0x4C2B50)
 char C_vt623804::Place_4C2B50(S4C2610Rec r)
 {

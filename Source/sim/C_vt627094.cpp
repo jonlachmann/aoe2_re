@@ -961,6 +961,8 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
 // (ours `sub ecx,0xc` for bx = sx0 - 12), the second loads sy0/sx0 before the
 // idiv (ours after). Tried direct expressions, an inline Bar() helper, `+ -12`,
 // short/int locals, reassigned locals.
+// Wave 5: `int sx = sx0` locals for both calls, bx = sx + -12, a w temp:
+// no gain (31).
 WIP_FUNC(0x528570)
 void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
 {
@@ -1627,15 +1629,12 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
 // footprint rectangle.
 // 0x52A340 — vtable +0x3C: set the height by the type's elevation mode
 // (0 always, 1 only upward).
-// Remaining diff: the original hoists `fld [this+0x40]` above the case-1
-// `dec eax` (default and case 1 share it); ours loads after. Tried: case
-// order swapped, explicit default return, per-case returns, a cached
-// local, if/else chain, inverted compare, ternary; sweep 2: all 36 orders of
-// {case 0, case 1, default: return} with break/return bodies.
-// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x52A340)
+// The default arm reads field_40 into a local and jumps to the shared return:
+// that gives the original's hoisted `fld` above the case-1 `dec eax`.
+MATCH_FUNC(0x52A340)
 float C_vt627094::SetZ_52A340(float z)
 {
+    float r;
     switch (field_08->field_70) {
     case 0:
         field_40 = z;
@@ -1644,8 +1643,13 @@ float C_vt627094::SetZ_52A340(float z)
         if (field_40 < z)
             field_40 = z;
         break;
+    default:
+        r = field_40;
+        goto out;
     }
-    return field_40;
+    r = field_40;
+out:
+    return r;
 }
 
 // 0x52A380 — vtable +0x40: switch the graphic (0 = the type's standing one),
@@ -1709,6 +1713,8 @@ static inline int PickGfx_52A460(int cur, T627094Unit* from, T627094Unit* to)
 // to eax (`mov eax, edx`) for the graphic compares, with field_10 in ecx;
 // ours uses one register. Tried: direct field_08 reads, a u local, u read
 // before the field_58 store, this inline helper (no change).
+// Wave 5: helpers reading s->field_08 themselves / other param orders, and
+// passing field_08 re-read: 13-17 lines, the `mov eax,edx` copy never appears.
 WIP_FUNC(0x52A460)
 void C_vt627094::ChangeOwner_52A460(T627094Owner* o)
 {
@@ -1922,8 +1928,9 @@ public:
 };
 class T627094Notify { public: void M_45DAB0(C_vt627094* o); int M_45DA00(C_vt627094* o, unsigned int* cell); };
 extern unsigned int* g_77227c[];
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x52AA10)
+// v is reused as the low half (`v &= 0xffff`) and the bit test is
+// `(hi & 1) == 1`: a separate `lo` local / a char cast moved hi into ebx.
+MATCH_FUNC(0x52AA10)
 void C_vt627094::M_52AA10()
 {
     int res[9];
@@ -1936,12 +1943,12 @@ void C_vt627094::M_52AA10()
         return;
     unsigned int v = g_77227c[(int)field_3c][(int)field_38];
     unsigned int hi = v >> 16;
-    unsigned int lo = v & 0xffff;
-    for (int i = 0; hi > 0; i++, lo >>= 1, hi >>= 1) {
-        if ((char)(hi & 1) == 1) {
+    v &= 0xffff;
+    for (int i = 0; hi > 0; i++, v >>= 1, hi >>= 1) {
+        if ((hi & 1) == 1) {
             if (field_08->field_b1)
                 res[i] = field_0c->field_8c->field_4c[i]->field_164->M_5DD6E0(field_04, field_08->field_b3);
-            if (field_08->field_b2 == 1 && !(lo & 1) && i > 0) {
+            if (field_08->field_b2 == 1 && !(v & 1) && i > 0) {
                 T627094Player* p = field_0c->field_8c->field_4c[i];
                 p->field_74->field_3cc->V64(p, field_38, field_3c, field_40, this);
             }
@@ -1954,9 +1961,11 @@ void C_vt627094::M_52AA10()
 // 0x52AB60 — for a tracked unit type (+0xB2 == 2): give every non-gaia
 // player that sees but has not explored the tile its +0x74 handler slot
 // +0x64 call, then register the unit in its map cell (0x45DA00).
-// WIP: the 0x52AA10 register-role plateau: the original keeps hi in edi, i*4
-// in ebp and tests `(hi&1) & lo` as `test dl,al`; ours keeps hi in ebx and
-// recomputes the and. Tried: char bit local, (hi & 1 & lo).
+// WIP (26 lines): `int b` + `char l` fixed the roles (hi edi, i*4 ebp); left:
+// the original keeps lo cached in eax at the loop head (bottom reloads it in
+// eax) with b in edx, ours b in eax and reloads lo into dl (bottom uses ecx).
+// Tried: v reused as lo (0x52AA10's fix: 31), char/uchar b, operand orders,
+// loop shapes (while, shifts in body).
 WIP_FUNC(0x52AB60)
 void C_vt627094::M_52AB60()
 {
@@ -1968,7 +1977,9 @@ void C_vt627094::M_52AB60()
     unsigned int hi = v >> 16;
     unsigned int lo = v & 0xffff;
     for (int i = 0; hi > 0; i++, lo >>= 1, hi >>= 1) {
-        if ((char)(hi & 1) == 1 && !((char)(hi & 1) & (char)lo) && i > 0) {
+        int b = hi & 1;
+        char l = (char)lo;
+        if ((char)b == 1 && !((char)b & l) && i > 0) {
             T627094Player* p = field_0c->field_8c->field_4c[i];
             p->field_74->field_3cc->V64(p, field_38, field_3c, field_40, this);
         }
@@ -2151,6 +2162,8 @@ int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 // before vis, early returns, a proto local for me, o->field_88 re-read in
 // one or both calls (both: area moves into bl, worse).
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Wave 5 (ralog): char `area` wants only ebx (+200), so whichever of o/vis is
+// coloured first takes ebp; ours o prio 26 > vis 24. vis must outrank o.
 WIP_FUNC(0x52B110)
 void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
 {
@@ -2785,6 +2798,9 @@ struct Player52C240 { char pad_00[0x88]; Vis52C240* vis_88; char pad_8c[0x168 - 
 struct Map52C240 { char pad_00[8]; int w_08; int h_0c; char pad_10[0x8ecd - 0x10]; char explored_8ecd; char all_8ece; };
 struct World52C240 { char pad_00[0x34]; Map52C240* map_34; char pad_38[0xa0 - 0x38]; float scale_a0; };
 struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
+// Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
+// merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
+// inline fail helper on either copy and an outer tx>=0 if still merge.
 WIP_FUNC(0x52C240)
 char C_vt627094::M_52C240(int* x, int* y)
 {

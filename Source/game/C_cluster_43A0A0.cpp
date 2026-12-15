@@ -22,6 +22,7 @@ class S5EA3F0 { public: bool M_5EA3F0(); };
 // final pushes; ours keeps t in ebp throughout and spills n. The shared zero
 // register (ebx, later u) and frame now match. Tried: c/b/a order, u=0 at
 // the top, field_8 + field_34 order; permute.py --climb 6: no exact form.
+// W5-02: parked again (same diagnosis, no newer lesson applied).
 WIP_FUNC(0x439F40)
 int Sc439CB0::Tick_439F40(unsigned now)
 {
@@ -90,6 +91,8 @@ void Sc439CB0::SetInt_43A0B0(int v)
 // VC6 folds it to 0, as int[3] or a struct the array lands above the spills
 // (or is folded), volatile breaks the loads. The inner loop also keeps its
 // count in memory and field_20 in eax (ours spills field_20). Park.
+// W5-02: three scalars with their address taken by an empty inline helper:
+// no better (74 lines; differ stays in a register, frame 0x18).
 WIP_FUNC(0x43A0C0)
 int Sc439CB0::Compare_43A0C0(int id, int turn)
 {
@@ -138,18 +141,13 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
 // skipped for empty slots and players whose 0x48F970 flag is set; the local
 // player (comm +0x10E0) reports the world map flags, a set +0x1095 byte
 // reports 2, others the game object's slot +0x6C/+0x70 flags.
-// WIP: mask on the stack and the shared tail match; register roles differ
-// (original p=edi, shift=ebp, map-flag temp in bl via `mov bl,al`; ours
-// p=ebp, shift=ebx, temp edi) and the g_6645c4 reload sits in the merged
-// tail. unsigned char temps (separate or one shared) spill it instead.
-// permute.py --climb 6: no improvement (27 lines).
-WIP_FUNC(0x43A1F0)
+// The bit-pair shift is VC6's strength-reduced (p-1)*2 (ebp, also the loop
+// test); the +0x1095 case is v = 2 through the shared or-tail.
+MATCH_FUNC(0x43A1F0)
 int Sc439CB0::StateBits_43A1F0()
 {
     int mask = 0;
-    int shift = 0;
-    int p = 1;
-    do
+    for (int p = 1; p < 9; p++)
     {
         int idx = G439->Get_422210(p);
         if (idx != 0)
@@ -159,31 +157,26 @@ int Sc439CB0::StateBits_43A1F0()
                 C_vt62D238* w = G439->field_41c;
                 if (idx < w->player_count_48 && w->players_4c[idx]
                     && ((S48F970Get*)w->players_4c[idx])->Get_48F970())
-                    goto next;
+                    continue;
             }
             int v;
             if (p == ((C_global_66451C*)field_0)->field_10e0)
             {
                 C_vt62D238* w = G439->field_41c;
-                int hi = (unsigned char)((S5EA3D0*)w)->M_5EA3D0() << 1;
-                v = (unsigned char)((S5EA3F0*)w)->M_5EA3F0() | hi;
+                v = (unsigned char)((S5EA3F0*)w)->M_5EA3F0() | ((unsigned char)((S5EA3D0*)w)->M_5EA3D0() << 1);
             }
             else if (G439->array_1095[p])
             {
-                mask |= 2 << shift;
-                goto next;
+                v = 2;
             }
             else
             {
                 unsigned char hi = G439->slot_027();
                 v = (unsigned char)G439->slot_028() | (hi << 1);
             }
-            mask |= v << shift;
+            mask |= v << ((p - 1) * 2);
         }
-    next:
-        shift += 2;
-        p++;
-    } while (shift < 0x10);
+    }
     return mask;
 }
 

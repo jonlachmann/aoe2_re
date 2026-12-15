@@ -279,12 +279,9 @@ VisSpan* VisGrid::Spans_5DDD00(int r, int square)
 
 // 0x5DDD40 — explore/see the tiles of span table r (circle or square) around
 // (x, y): first sight counts as explored (player +0xAC, shared ally +0xC0).
-// Remaining diff: loop tail only. The original reuses ebx (dead after the
-// `*p = c` store) for the v and t pointer bumps; ours loads t into edx before
-// the store. Tried: all p/v/t init orders, bump orders, `*p++`, while loop,
-// t as unsigned char* (+9), local declaration orders.
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x5DDD40)
+// The pointer bumps live in the for header as `p++, v++, tx++, t++` (that
+// order): body bumps loaded t into edx before the `*p = c` store.
+MATCH_FUNC(0x5DDD40)
 int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7)
 {
     int col, row;
@@ -321,7 +318,7 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
         unsigned char* p = rows_00[ty] + tx;
         int* v = &g_77227c[ty][tx];
         VisTile* t = &map_0c->rows_8e8c[ty][tx];
-        for (; tx <= x1; tx++) {
+        for (; tx <= x1; p++, v++, tx++, t++) {
             unsigned char c = *p + 1;
             if (c == 0) {
                 count++;
@@ -351,9 +348,6 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
             } else if (c == 0xfa)
                 c = 0xf9;
             *p = c;
-            p++;
-            v++;
-            t++;
         }
     }
     return count;

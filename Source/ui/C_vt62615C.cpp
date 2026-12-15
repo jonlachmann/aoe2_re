@@ -11,7 +11,8 @@ extern void __cdecl sub_5F90B0(void* p);
 // delete / cancel buttons, fill the list, tab ring; mode 2 starts the save.
 // WIP: one scheduling diff: the original loads `kind` (ecx) right after the
 // EH state store, before the seven zero stores; ours loads it after them.
-// Tried body vs mem-init stores, +0xA14 in the mem-init list.
+// Tried body vs mem-init stores, +0xA14 in the mem-init list; wave 5:
+// permute.py (3x40, no gain).
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include <string.h>

@@ -159,7 +159,8 @@ mark:
 // WIP (448 vs 447): the 0x4C2790 row-pointer `for` gives the exact code
 // shape (135 -> 36 lines). Left: orig has an 0x18 frame with x1/y1/row
 // pointer in fresh locals; ours (0xC frame) puts them in the dead lo/hi/
-// radius arg homes. Tried block-scoped bounds, reordered decls, permute x4.
+// radius arg homes. Tried block-scoped bounds, reordered decls, permute x4;
+// wave 5: separate locals for the radius box, `radius + y` (no change).
 WIP_FUNC(0x4CB0E0)
 unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
     int terr2, int a8, int a9, int lo, int hi, int noObj)

@@ -99,6 +99,8 @@ void C_vt623A5C::MarkShore_4C9AA0()
 // with an immediate. Tried a named -1 local (folded), `-1 < v`, `v != -1 &&`,
 // function-scope v, terrain-byte temps. gb = this + g*0x59C is the original's
 // CSE base (&recs[g] folds +0x38 into the pointer and moves everything).
+// W5-06: `int v = tbl[*p]; if (v > -1) *p = v;` (49) and an `int* tb` table
+// local (176) are worse; the -1 register still needs a source for its 2nd use.
 WIP_FUNC(0x4C9C30)
 void C_vt623A5C::Link_4C9C30(int g, int a, int b)
 {

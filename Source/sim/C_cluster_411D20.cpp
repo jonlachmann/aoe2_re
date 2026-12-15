@@ -28,6 +28,8 @@ struct T411Rec8 { int f_0, f_4; };
 // after the ring_60 ctor stores in the original (0xA6), ours after its two
 // S4199Vec ctors (0x86). Window 1 is full (81 nodes, limit 80). Tried
 // S4199Rec ctor via an inline Init(), ring_60 in the base part (worse).
+// W5: re-checked: window 1 still 81 nodes FULL; no change tried that keeps
+// every store (each of the 81 nodes appears in the original too).
 WIP_FUNC(0x411D20)
 C_cluster_411D20::C_cluster_411D20(int a, int b)
     : C_cluster_411D20Base(a, b),

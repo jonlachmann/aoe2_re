@@ -11,6 +11,8 @@ static inline void CopyV(Vector3* d, Vector3 s) { *d = s; }
 // expression forms, double temp (pushes via fstp [esp]), dt reuse.
 // W4-03: `dt *= MultiplyAdd(...)` then `dt * *dir` gives the orig arg passing
 // (fstp into dt's home, push) but the fmul still lands right after the call.
+// W5-04: sched.sh: the fmul (p94) outranks `mov ecx,dir` (p90)/`lea` (p70) after the call;
+// double m local, inline Step/Mul helpers, Vector3 temp for s * *dir: no change (6 lines).
 WIP_FUNC(0x489C60)
 Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
 {
@@ -52,6 +54,7 @@ float C_cluster_489C60::Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clam
 // WIP: only B's z*z differs (original fld B.z; fld st(0); fmulp, ours
 // fld/fmul mem as for A). Tried term orders, (float)/double sqrt, dB local,
 // cached bz, inline FlatR/FlatV helpers, early-return shape, permute --climb 5.
+// W5-04: Sq() inline (float/double), (float) casts, double/float bx local, z*z first: no change.
 WIP_FUNC(0x489DD0)
 int C_cluster_489C60::Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused)
 {

@@ -6,5 +6,5 @@
 
 class C_cluster_4BF790_member_34 {
 public:
-    void method_000();  // sub_4C09F0 [wip] — Source/ui/C_vt6236D0.cpp
+    void method_000();  // sub_4C09F0 [matched] — Source/ui/C_vt6236D0.cpp
 };

@@ -66,6 +66,10 @@ char C_vt62388C::M_4C3090()
 // b12: `j - 1 > ya` / `ya < j - 1` / `j >= ya + 2` fix the knock-on
 // `[ecx+eax]` row index and alignment (4 lines left) but emit `lea ecx,[ebp-1]`
 // or `add ecx,2`; operand order, temps, const, block forms all keep `inc ecx`.
+// W5-06: body now uses `j - 1 > ya` (40 -> 11 lines: only the ya load in eax
+// and `lea ecx,[ebp-1]` vs orig `mov ecx,ya; lea eax,[ecx+1]`). ralog -l: the
+// `j > ya + 1` temp takes the load's ecx through a copy hint (`inc ecx`); the
+// orig had no hint. Tried 1 + ya, ya + 1 < j, (int)(ya + 1u), else-continue.
 struct RmZone_4C3110 {
     int radius;                 // +0x00 (+0x4C in the owner)
     unsigned char id;           // +0x04
@@ -110,7 +114,7 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
     int i1 = x + d;
     for (int j = j0; j <= j1; j++) {
         if (j < 0) {
-            if (j > ya + 1)
+            if (j - 1 > ya)
                 count += 3;
         } else if (j >= h) {
             if (j < yb - 1)
@@ -228,6 +232,9 @@ public:
     RmZone_4C33C0 zones[99];    // +0x38
     int count;                  // +0x1454
 };
+// W5-06: the diff is frame slots only (x,y,c at 0x10.. in the orig, done byte
+// at 0x2f); declaration order is ignored, reusing x/y as the seed loop
+// counters is far worse (331).
 WIP_FUNC(0x4C33C0)
 char C_vt62388C::M_4C33C0()
 {

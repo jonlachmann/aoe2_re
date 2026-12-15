@@ -119,6 +119,8 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 // final lea; ours edx/eax). ralog: yb (prio 46) is coloured before y (prio 28)
 // and takes eax; the original needs y first (edx) so yb lands in ebx. Tried
 // 9 local/expression forms and permute.py --climb 10: no change.
+// W5-02: h-(b+10)*2 / 2*(..) / -yb-yb CSE forms, th local, h -= yb*2, a lim
+// local, compare on yb: same 22-line miss (orig `lea esi,[ebx+ebx]` keeps yb).
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x45AB50)
 void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)

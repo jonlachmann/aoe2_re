@@ -135,8 +135,10 @@ public:
 // 0x595C20 — load constructor: the header fields, then field_c records
 // (calloc'd, chained through +0x2C) with their unit references resolved
 // through the owning players' object lists (0x49AA90).
-// WIP: ebx/ebp swap (orig this=ebx, &r->s20=ebp) and the p2 test loads p2 into cx where
-// the original compares the stack word directly; slots match. permute.py: nothing.
+// The second lookup indexes the player list with p1 (the original's own bug:
+// it tests p2 >= 0 but reads players_4c[p1]); wave 5 fixed that here.
+// WIP: only the ebx/ebp swap is left (orig this=ebx, &r->s20=ebp, ours the
+// reverse) plus the owner_4 store order that follows it; permute.py: nothing.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 class T595C20Objs { public: S595FC0Unit* Find_49AA90(int id); };
@@ -173,7 +175,7 @@ S595DF0* S595DF0::Load_595C20(int fd, S595DF0* owner)
         else
             r->u1c = 0;
         if (p2 >= 0 && owner_4)
-            r->u24 = ((T595C20Player*)((S595FC0World*)owner_4)->players_4c[p2])->objs_78->Find_49AA90(r->s28);
+            r->u24 = ((T595C20Player*)((S595FC0World*)owner_4)->players_4c[p1])->objs_78->Find_49AA90(r->s28);
         else
             r->u24 = 0;
         int* prev = tail;
@@ -226,11 +228,15 @@ void S595DF0::Save_595E70(int fd)
 }
 
 #ifndef MATCHED_NATIVE
+// Jump table (5 entries): 0 attach V_B4, 1 spawn V_1C + relink, 2 V_A8,
+// 3 none, 4 V_70 (wave 5 fixed the old 1/2/3 case mapping).
 // WIP: single-tail goto form is 384 vs 341. Remaining diff: VC6 re-emits the
 // +0x596075 start-time check inline at the loop back (13 bytes, ours 0x142)
-// instead of jne to scan, plus all register roles rotate (ours this=edi,
-// zero=ebx; original this=ebx, zero=edi). Tried while/for/do-while, break vs
-// goto, and declaration orders.
+// instead of jne to scan, plus this/zero swap (ours this=edi, zero=ebx;
+// original this=ebx, zero=edi). `if (pick) while (1) { if (start > t) break;
+// ...; pick = next; if (!pick) break; }` gets the loop shape exactly but VC6
+// then duplicates the field_10 = t epilogue per exit (400 bytes); permute.py
+// on that form: nothing.
 WIP_FUNC(0x595FC0)
 void S595DF0::Update_595FC0()
 {
@@ -263,7 +269,7 @@ scan:
         if (pick->u1c != 0 && pick->u24 != 0)
             pick->u1c->V_B4(pick->u24);
         break;
-    case 2:
+    case 1:
     {
         S595FC0Player* pl = ((S595FC0World*)owner_4)->players_4c[pick->player_8];
         S595FC0Unit* unit = (S595FC0Unit*)pl->units_74[pick->id_6];
@@ -285,17 +291,13 @@ scan:
         }
         break;
     }
-    case 1:
+    case 2:
         if (pick->u1c != 0)
             pick->u1c->V_A8(0, pick->a_c, pick->b_10, pick->c_14);
         break;
-    case 3:
+    case 4:
         if (pick->u1c != 0)
             pick->u1c->V_70();
-        break;
-    case 4:
-        break;
-    default:
         break;
     }
     pick = pick->next_2c;

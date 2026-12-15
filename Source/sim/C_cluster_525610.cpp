@@ -427,6 +427,7 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
 // Sweep 2: permute.py --types --loose best 35 -> 29 (count_36 >= 1, re-read
 // d->sprite_04, short sf), not exact and not kept.
 // Bucket CONST (docs/wip_analysis.md).
+// Wave 5: `n >= 1` (35 -> 34); the zero const still takes esi before n.
 WIP_FUNC(0x525D20)
 int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9)
 {
@@ -481,6 +482,8 @@ char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal
 // 0x525F50 — draw the parts below type 0x14 except type `skip`.
 // WIP (5 lines): only the address operand order differs, [edx+ecx] vs ours
 // [ecx+edx] for data_38[i]; tried c/d order, i[p], p+i, a t temp.
+// Wave 5: a TU-local view with a typed T525Delta* at +0x38, (char*)+off and
+// an explicit off+=16 induction variable: no change (or worse).
 WIP_FUNC(0x525F50)
 char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char skip)
 {
@@ -582,6 +585,7 @@ int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* m
 // WIP (20 lines): mirrored branch only; original negs x0 in ecx then copies
 // to esi, ours negs in esi. Add order l,y0,r,y1 fixed the rest; tried swap
 // temp, ternaries, inverted test, in-place x0/x1.
+// Wave 5: swap-temp/in-place/l,r-preinit forms of the mirror all 20+ (no gain).
 WIP_FUNC(0x526350)
 int C_cluster_525610::Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy)
 {
@@ -716,6 +720,7 @@ char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
 // block at the very end and merges the two x-range `jg` tails; ours places
 // it after the first box test (and f/box ints in other slots). Tried: case
 // order 2,1,0, one combined condition, breaks to the final return.
+// Wave 5: declaration order of x0..y1/f does not move the frame slots.
 WIP_FUNC(0x526550)
 char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
 {

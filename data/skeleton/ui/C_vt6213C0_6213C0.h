@@ -24,6 +24,6 @@ public:
     virtual void slot_012();  // slot +0x030: sub_47FD50 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_013();  // slot +0x034: sub_4802A0 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_014();  // slot +0x038: sub_47BED0 [matched] — Source/ui/C_vt6213C0.cpp
-    void method_000();  // sub_47BC70 [wip]: same object, connected by this-edge call sites — Source/ui/C_vt6213C0.cpp
+    void method_000();  // sub_47BC70 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt6213C0.cpp
     void method_001();  // sub_4813D0 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt6213C0.cpp
 };

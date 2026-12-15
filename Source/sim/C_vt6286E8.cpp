@@ -280,15 +280,12 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
 // when the target's site is the unit's player and carries the matching resource
 // (kind-0x50 transports looked through), code 3 when no target/flag, code 4
 // when the site/resource mismatches, code 0xD for resource 0x39.
-// WIP (352 vs 266): full logic decoded and every instruction present, but block
-// layout inverts the two early guards. Original keeps the fail-3 blocks at the
-// end (`je 0xfb`/`je 0xec` far forward, main fall-through, fail-4 at 0xdd after
-// the success); ours inverts each guard (`jne main`) and lays the fail-3 blocks
-// inline, then duplicates the tails (+86 bytes). The id lands in edi (orig eax)
-// and push edi is at entry (orig after the +0x1C4 test). Tried: inline
-// SetCode(3)/return arms, goto labels stacked at the end, separate switch-index
-// local, uninitialized locals before the gotos. The two earlier WIPs 5426A0/
-// 542800 in this TU show the same block/register plateau.
+// WIP: block layout now matches (nested ifs, fail arms last); registers only:
+// the orig gives the drop id eax and the switch index / owner temps edi
+// (pushed around the switch only); ours colours the switch temp first (eax,
+// prio 14) and the id later (edi, prio 11), so edi is saved at entry. Tried
+// an int index local, a static inline DropId helper, permute.py (no gain).
+// Older: goto-label/inline-arm variants kept the fail-3 blocks inline (+86 B).
 extern float g_61c584;
 WIP_FUNC(0x541440)
 void C_vt6286E8_5429A0::M_541440(char a)
@@ -296,60 +293,48 @@ void C_vt6286E8_5429A0::M_541440(char a)
     Release_5429A0(0);
     T5429A0Unit* unit = unit_08;
     short res = unit->res_4c;
-    T5429A0Unit* o;
-    T5429A0Unit* p;
-    int idx;
-    int id;
-    int tid;
     if (res == 0x39) {
         SetCode_5C(0xd);
         return;
     }
-    if (!a)
-        goto fail_a;
-    o = target_10;
-    if (!o)
-        goto fail_o;
-    p = o;
-    if (o->master_08->kind_04 == 0x50 && o->f1c4)
-        p = o->f1c4;
-    idx = res;
-    id = -1;
-    switch (idx) {
-    case 2:
-    case 3:
-    case 56:
-        id = 0x248;
-        break;
-    case 1:
-        id = 0x232;
-        break;
-    case 0:
-        id = 0x44;
-        break;
-    }
-    if (o->owner_0c != unit->owner_0c)
-        goto fail4;
-    tid = p->master_08->id_10;
-    if (tid != 0x6d && tid != id)
-        goto fail4;
-    if (unit->f44 > g_61c584) {
-        SetTarget2_58(o);
-        SetTarget_54(0);
-        x_20 = -1.0f;
-        y_24 = -1.0f;
-        z_28 = -1.0f;
-        SetCode_5C(8);
+    if (a) {
+        T5429A0Unit* o = target_10;
+        if (o) {
+            T5429A0Unit* p = o;
+            if (o->master_08->kind_04 == 0x50 && o->f1c4)
+                p = o->f1c4;
+            int id = -1;
+            switch (res) {
+            case 2:
+            case 3:
+            case 56:
+                id = 0x248;
+                break;
+            case 1:
+                id = 0x232;
+                break;
+            case 0:
+                id = 0x44;
+                break;
+            }
+            if (o->owner_0c == unit->owner_0c) {
+                int tid = p->master_08->id_10;
+                if ((tid == 0x6d || tid == id) && unit->f44 > g_61c584) {
+                    SetTarget2_58(o);
+                    SetTarget_54(0);
+                    x_20 = -1.0f;
+                    y_24 = -1.0f;
+                    z_28 = -1.0f;
+                    SetCode_5C(8);
+                    return;
+                }
+            }
+            SetCode_5C(4);
+            return;
+        }
+        SetCode_5C(3);
         return;
     }
-    goto fail4;
-fail4:
-    SetCode_5C(4);
-    return;
-fail_o:
-    SetCode_5C(3);
-    return;
-fail_a:
     SetCode_5C(3);
 }
 

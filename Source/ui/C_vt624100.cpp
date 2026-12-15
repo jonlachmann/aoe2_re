@@ -7,12 +7,6 @@
 // 0x624100). Written as the ctor of an address-suffixed view over a local
 // screen base (ctor 0x4B9B30 / dtor 0x4B9B50 = EH state 0), like 0x4EB4B0.
 // Shows the scenario's victory (text 2) or defeat (text 3) aftermath text.
-// WIP (~37 diff lines, same length +12): VC6 caches &field_7ec in ebx where the
-// original caches &field_7e4 (orig ebx/ebp/edi = &7e4/&7f0/&7e8, &7ec inline),
-// which shifts the scratch rotation so the two Text_4CFA00 branches are not
-// tail-merged (orig loads the world into eax in both arms). Not moved by:
-// store order (all orders), checking the 0x4A4570 result, a local for the
-// +0x6C argument, permute.py --climb 8.
 extern char g_vt_624100;
 class P4D3C60 {                   // created child panels
 public:
@@ -68,7 +62,12 @@ public:
     P4D3C60* field_7f0;           // +0x7F0
 };
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x4D3C60)
+// World view through an inline getter: both scenario-text arms load the world
+// into eax and share the +0x6C load and call (it also fixed the &field_7e4
+// vs &field_7ec register choice).
+struct W4D3C60W { char pad[0x6c]; T4D3C60Scn* obj_6c; };
+static inline W4D3C60W* W4D3C60() { return (W4D3C60W*)g_6645c4->field_41c; }
+MATCH_FUNC(0x4D3C60)
 C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
 {
     int dd;
@@ -90,9 +89,9 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     SetupShadowArea_4A2D50(0);
     M_4A4570(this, &field_7e4, 0xc351, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
     if (g_6645c4->M_41F840()->field_a2 == 1)
-        text = ((T4D3C60Scn*)g_6645c4->field_41c->obj_6c)->Text_4CFA00(2);
+        text = W4D3C60()->obj_6c->Text_4CFA00(2);
     else
-        text = ((T4D3C60Scn*)g_6645c4->field_41c->obj_6c)->Text_4CFA00(3);
+        text = W4D3C60()->obj_6c->Text_4CFA00(3);
     M_4A4830(this, &field_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
     M_4A55F0(&field_7ec, field_7e8, 0x14);
     M_4A66F0(field_7e8);

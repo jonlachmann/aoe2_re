@@ -1,13 +1,12 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 460 matched, 15 left to match (14 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 461 matched, 14 left to match (13 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (15)
+## Left to match (14)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
 | 22 | `sub_4BAFB0` | 1 | WIP | 3_click_single_player | C_pnl_inp::M_4BAFB0 |
-| 36 | `sub_4BD5F0` | 548 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BD5F0 |
 | 38 | `sub_4BA810` | 2 | WIP | 1_boot_to_menu | C_pnl_inp::Hook_4BA810 |
 | 46 | `sub_4BA6E0` | 3 | WIP | 1_boot_to_menu | C_pnl_inp::M_4BA6E0 |
 | 98 | `sub_460740` | 569 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
@@ -22,7 +21,7 @@
 | 534 | `sub_4FF020` | 1 | WIP | 4_click_random_map | C_vt6258F8::slot88_4FF020 |
 | 556 | `sub_460880` | 272 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
 
-## Matched (460)
+## Matched (461)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -53,6 +52,7 @@
 | 31 | `sub_5F90B0` | 908 | MATCH | 1_boot_to_menu | sub_5F90B0 |
 | 34 | `sub_4BA5C0` | 398 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BA5C0 |
 | 35 | `sub_4A08C0` | 6340 | MATCH | 1_boot_to_menu | C_vt621F6C::Hook_4A08C0 |
+| 36 | `sub_4BD5F0` | 548 | MATCH | 1_boot_to_menu | C_pnl_inp::M_4BD5F0 |
 | 37 | `sub_4BBD30` | 1988 | MATCH | 1_boot_to_menu | C_pnl_lst::Other_4BBD30 |
 | 39 | `sub_45FE50` | 129 | MATCH | 1_boot_to_menu | TDrawArea::GetDC_45FE50 |
 | 47 | `sub_4BCF90` | 349 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::M_4BCF90 |

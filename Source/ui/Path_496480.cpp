@@ -569,17 +569,14 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
 // cover it and then swallows every other obstacle it now overlaps (they are
 // parked past nObs for reuse); a box inside one changes nothing; else a new
 // obstacle is made from the box. Returns the obstacle index.
-// WIP: body matches; block layout differs: the original emits the r == 0
-// latch as `inc; cmp; jge NEW; jmp top` with the new-obstacle tail placed
-// last (shared `return found`), ours puts NEW right after the loop. Also
-// found/m init stores swapped. Tried while/for(;;)+inner NEW, goto, switch.
-// w2: a goto form (loop only dispatches r to one:/two:/hit: labels placed
-// after it, NEW last behind `goto newobs`) still gets NEW right after the
-// loop. Declaring m before found fixed the init-store swap (applied).
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W3-H: the orig `mov eax,ebp; ...; mov [found],eax; je 0x19e` (skips the
-// found reload) suggests `found = i; if (!m) return found;` with eax known;
-// that form (90) and a case-0-first switch (dec chain), while+i++ (68) don't help.
+// WIP (W5-05, 62 -> 32 diff lines): the r == 0 arm written as the explicit
+// latch (`if (++i >= nObs) break; continue;` in a while) fixes the loop
+// layout, `goto done` to the shared return fixes the found = i / eax shape,
+// and a named `o = NewObs(...)` fixes the NEW call order. Left: the merge
+// do-while's exit is `jne top; jmp done` in ours, so dupB copies the 14-byte
+// return there; the original has `je done; jmp top` (no copy). Tried
+// for(;;)+if-goto, goto-again (both polarities), two returns, the hit block
+// after NEW in source (moved up): all identical or worse.
 WIP_FUNC(0x495880)
 int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
 {
@@ -587,7 +584,8 @@ int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
     Pt2_496480* hi = (Pt2_496480*)phi;
     Obs_496480* m = 0;
     int found = -1;
-    for (int i = 0; i < nObs; i++) {
+    int i = 0;
+    while (i < nObs) {
         unsigned char in[4];
         int r = obs[i]->Classify_492B30(lo, hi, in);
         Pt2_496480 q[4];
@@ -629,8 +627,11 @@ int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
                 }
             }
             m->AddPts_492F80(q, k);
-        } else if (r == 0)
+        } else if (r == 0) {
+            if (++i >= nObs)
+                break;
             continue;
+        }
         found = i;
         if (m) {
             int j;
@@ -651,9 +652,13 @@ int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
                 }
             } while (j != nObs);
         }
-        return found;
+        goto done;
     }
-    NewObs_495A40(&found)->SetBox_492AA0(lo, hi);
+    {
+        Obs_496480* o = NewObs_495A40(&found);
+        o->SetBox_492AA0(lo, hi);
+    }
+done:
     return found;
 }
 

@@ -20,27 +20,29 @@ extern void __cdecl sub_5F90B0(void* p);
 // triples, vtable store, two empty name/script strings ("" = 0x662be0), then
 // zeroed shorts/ints at +0x734..+0x73C. Returns this.
 //
-// WIP (384 vs 367): body stores/order post-call are exact through the strcpy
-// tails; only the EH prologue/argument frame differs. Original emits fs load
-// before `push -1`/handler, reads a2 into eax before storing fs:[0], never
-// pushes the compiler's spare `ecx` slot and never spills this (`mov
-// [esp+..],ebx`); ours does both, shifting every offset +4/+17. Original unwind
-// funclets also target base dtor 4119D0 and the three member lists' dtors
-// (0x40B4C0) at +338/+348/+358. Tried: base ctor as a normal member call on
-// this (no base default-call) and a trivial base ctor; both keep the spare
-// ecx slot and this spill. Candidate: model the list members as real subobjects
-// with nothrow ctors/dtors (as in 46A700/56E4F0 shadows) so the compiler's
-// unwind/frame layout matches.
+// The EH frame has no state stores: the unwind map holds only the base dtor
+// and the first two lists (states 0..2), i.e. the front end opened states for
+// a dead call in each list's inline ctor that the optimizer then dropped, and
+// the 0x56C630 member ctor is nothrow. Guest-only (base/member ctors carry no
+// address in their names).
 extern char g_662be0[];   // the shared empty string
-class BaseInit56DEA0 {   // 0x411980 base-module ctor, called on the same object
+#ifndef MATCHED_NATIVE
+class B56DEA0 {                  // 0x61D6C8 base module: ctor 0x411980, dtor 0x4119D0
 public:
-    BaseInit56DEA0* Init_411980(int a4, int player);
+    B56DEA0(int a, int id);
+    ~B56DEA0();
+    void* vtbl_00;
+    char pad_04[0xf0 - 4];
 };
-class B56DEA0 {
-public:
-    void* vtbl_00;                 // +0x00 (base 0x61D6C8 vptr)
-    char pad_04[0xec];             // base fields up to +0xF0
-    ~B56DEA0();                    // gives the ctor its EH unwind frame
+struct I4_56DEA0 { int v[4]; I4_56DEA0() { v[0] = -1; v[1] = -1; v[2] = -1; v[3] = -1; } };
+struct L56DEA0 : List55FA40 {
+    L56DEA0() { if (0) sub_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
+    ~L56DEA0();                    // 0x40B4C0
+};
+struct S56DEA0 {
+    __declspec(nothrow) S56DEA0(); // 0x56C630
+    ~S56DEA0();                    // 0x56CB50
+    char pad[0x3c0];
 };
 class C_vt629B74_56DEA0 : public B56DEA0 {
 public:
@@ -49,7 +51,7 @@ public:
     char name_f8[0x101];           // +0xF8
     char file_1f9[0x101];          // +0x1F9
     char pad_2fa[2];
-    int f2fc[4];                   // +0x2FC
+    I4_56DEA0 f2fc;                // +0x2FC
     float f30c[3];                 // +0x30C
     int f318;                      // +0x318
     float f31c[3];                 // +0x31C
@@ -57,10 +59,10 @@ public:
     int f32c;                      // +0x32C
     int f330;                      // +0x330
     int f334;                      // +0x334
-    List55FA40 sns_338;            // +0x338
-    List55FA40 set_348;            // +0x348
-    List55FA40 rest_358;           // +0x358
-    C_vt629B70 sn_368;             // +0x368
+    L56DEA0 sns_338;               // +0x338
+    L56DEA0 set_348;               // +0x348
+    L56DEA0 rest_358;              // +0x358
+    S56DEA0 sn_368;                // +0x368
     int f728;                      // +0x728
     Rules629B74* rules_72c;        // +0x72C
     int ctx_730;                   // +0x730
@@ -70,33 +72,10 @@ public:
     int failed_73c;                // +0x73C
     C_vt629B74_56DEA0(int a1, int a2);
 };
-WIP_FUNC(0x56DEA0)
+MATCH_FUNC(0x56DEA0)
 C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
-    : B56DEA0()
+    : B56DEA0(a1, a2), ai_f0(0), f0f4(-1), f32c(-1), f330(-1), f334(0)
 {
-    ((BaseInit56DEA0*)this)->Init_411980(a1, a2);
-    ai_f0 = 0;
-    f0f4 = -1;
-    f2fc[0] = -1;
-    f2fc[1] = -1;
-    f2fc[2] = -1;
-    f2fc[3] = -1;
-    f32c = -1;
-    f330 = -1;
-    f334 = 0;
-    sns_338.data = 0;
-    sns_338.count = 0;
-    sns_338.limit = 0;
-    sns_338.cap = 0;
-    set_348.data = 0;
-    set_348.count = 0;
-    set_348.limit = 0;
-    set_348.cap = 0;
-    rest_358.data = 0;
-    rest_358.count = 0;
-    rest_358.limit = 0;
-    rest_358.cap = 0;
-    sn_368.Init_56C630();
     f30c[0] = -1.0f;
     f30c[1] = -1.0f;
     f30c[2] = -1.0f;
@@ -104,7 +83,7 @@ C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
     f31c[1] = -1.0f;
     f31c[2] = -1.0f;
     f728 = 0;
-    *(int*)this = 0x629b74;
+    vtbl_00 = (void*)0x629b74;
     strcpy(name_f8, g_662be0);
     strcpy(file_1f9, g_662be0);
     f734 = 0;
@@ -112,6 +91,7 @@ C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
     f738 = 0;
     failed_73c = 0;
 }
+#endif
 
 class Td56e4f0 {
 public:
@@ -146,7 +126,7 @@ struct L56E030 : List55FA40 {
     ~L56E030();                    // 0x40B4C0
 };
 struct S56E030 {
-    S56E030();                     // 0x56C630
+    __declspec(nothrow) S56E030(); // 0x56C630
     ~S56E030();                    // 0x56CB50
     char pad[0x3c0];
 };
@@ -179,12 +159,10 @@ public:
     int SetNames_56F350(char* name, int setFile, char* file);
     C_vt629B74_56E030(int id, int fd);
 };
-// WIP: full size except 20 bytes; register roles only. The original keeps the
-// zero in edi and &f728 / name_f8 in esi (ours swaps them: the zero web is
-// coloured first and takes esi), and the inlined Grow computes cap+32 with
-// `lea edi,[edx+0x20]` (ours `add edx,0x20; mov edi,edx`). Tried: f728 as a
-// mem-init, pointer locals for &f728 / name_f8, a real vptr, 5 Grow spellings.
-WIP_FUNC(0x56E030)
+// The 0x56C630 member ctor is nothrow: the original stores no EH state before
+// it, and that dropped state store also fixes the zero/&f728 register roles
+// and the inlined Grow's `lea edi,[edx+0x20]`.
+MATCH_FUNC(0x56E030)
 C_vt629B74_56E030::C_vt629B74_56E030(int id, int fd)
     : B56E030(0, id), ai_f0(0)
 {
@@ -272,6 +250,10 @@ C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
 // takes ebx; the orig's `add ecx,0x20` means it got cap's dying ecx instead. 12
 // spellings of the ternary in a local AddInline copy (temp locals, if/else,
 // `t += 32`, inline Max helpers, swapped compares) all keep the lea.
+// W5-11: 9 more Grow forms in a local AddInline (nc=cap+32 then `if (nc <= n)`,
+// cap copied to a local and `c += 32`, goto, reversed ternaries): lea or
+// `add eax`, never the original's in-place `add ecx`. (0x56E030's opposite
+// case was its EH state store, not Grow; this body has no EH frame.)
 #include "engine-late/C_cluster_5C30C0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_vt622060.hpp"

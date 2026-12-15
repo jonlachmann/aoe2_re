@@ -283,6 +283,139 @@ T_40B6B0::T_40B6B0(int a1, int a2)
     strcpy(name_1f8, (char*)ADDR(0x662be0));
 }
 
+// 0x40B7D0 — load ctor (a1, fd): AI module base 0x411450 and the two empty
+// build lists, then read the first-list count, the name, origin/size, and
+// each list's nodes (name + 13 fields; new 0x40B540 node + setters, linked
+// at the tail); the second list's count comes after the first list.
+// The per-loop locals are block-scoped: each loop gets its own slot layout.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+class N40B7D0 {
+public:
+    N40B7D0(float x, float y, float z, float a4, float a5, float a6, int a7, char* name);   // 0x40B540
+    void SetInt_40B650(int v);
+    void SetInt_40B660(int v);
+    void SetInt_40B6A0(int v);
+    void SetInt_5BFB20(int v);
+    void SetInt_43A090(int v);
+    void SetInt_40A180(int v);
+    char pad_00[0x6c];
+    N40B7D0* next_6c;             // +0x6C
+    N40B7D0* prev_70;             // +0x70
+    char pad_74[0x80 - 0x74];
+};
+class T_40B7D0 : public B40B6B0 {
+public:
+    int field_f0;                 // +0xF0
+    N40B6B0 list_f4;              // +0xF4
+    int field_174;                // +0x174
+    N40B6B0 list_178;             // +0x178
+    char name_1f8[0x104];         // +0x1F8
+    float field_2fc;              // +0x2FC
+    float field_300;              // +0x300
+    float field_304;              // +0x304
+    int field_308;                // +0x308
+    int field_30c;                // +0x30C
+    int field_310;                // +0x310
+
+    T_40B7D0(int a1, int fd);
+};
+MATCH_FUNC(0x40B7D0)
+T_40B7D0::T_40B7D0(int a1, int fd)
+    : B40B6B0((char*)0x64d250, 0x3ea, a1, 0), field_f0(0), field_174(0)
+{
+    int len;
+    int i;
+    char name[0x104];
+
+    list_f4.next_6c = &list_f4;
+    list_f4.prev_70 = &list_f4;
+    field_2fc = -1.0f;
+    field_300 = -1.0f;
+    field_304 = -1.0f;
+    field_308 = -1;
+    field_30c = -1;
+    field_310 = 0;
+    vtbl_00 = (void*)0x61d384;
+    list_178.next_6c = &list_178;
+    list_178.prev_70 = &list_178;
+    sub_4BE980(fd, &field_f0, 4);
+    sub_4BE980(fd, &len, 4);
+    sub_4BE980(fd, name_1f8, len);
+    name_1f8[len] = 0;
+    sub_4BE980(fd, &field_2fc, 4);
+    sub_4BE980(fd, &field_300, 4);
+    sub_4BE980(fd, &field_304, 4);
+    sub_4BE980(fd, &field_308, 4);
+    sub_4BE980(fd, &field_30c, 4);
+    for (i = 0; i < field_f0; i++) {
+        int type, f9f0, id;
+        float x, y, z, w, h, d;
+        int f140, f650, f660, f6a0;
+        N40B7D0* n;
+        sub_4BE980(fd, &len, 4);
+        sub_4BE980(fd, name, len);
+        name[len] = 0;
+        sub_4BE980(fd, &type, 4);
+        sub_4BE980(fd, &f9f0, 4);
+        sub_4BE980(fd, &id, 4);
+        sub_4BE980(fd, &x, 4);
+        sub_4BE980(fd, &y, 4);
+        sub_4BE980(fd, &z, 4);
+        sub_4BE980(fd, &w, 4);
+        sub_4BE980(fd, &h, 4);
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &f140, 4);
+        sub_4BE980(fd, &f650, 4);
+        sub_4BE980(fd, &f660, 4);
+        sub_4BE980(fd, &f6a0, 4);
+        n = new N40B7D0(x, y, z, w, h, d, type, name);
+        n->SetInt_40B650(f650);
+        n->SetInt_40B660(f660);
+        n->SetInt_40B6A0(f6a0);
+        n->SetInt_5BFB20(f9f0);
+        n->SetInt_43A090(id);
+        n->SetInt_40A180(f140);
+        n->next_6c = (N40B7D0*)&list_f4;
+        n->prev_70 = (N40B7D0*)list_f4.prev_70;
+        n->prev_70->next_6c = n;
+        list_f4.prev_70 = (N40B6B0*)n;
+    }
+    sub_4BE980(fd, &field_174, 4);
+    for (i = 0; i < field_174; i++) {
+        int type, f9f0, id;
+        float x, y, z, w, h, d;
+        int f140, f650, f660, f6a0;
+        N40B7D0* n;
+        sub_4BE980(fd, &len, 4);
+        sub_4BE980(fd, name, len);
+        name[len] = 0;
+        sub_4BE980(fd, &type, 4);
+        sub_4BE980(fd, &f9f0, 4);
+        sub_4BE980(fd, &id, 4);
+        sub_4BE980(fd, &x, 4);
+        sub_4BE980(fd, &y, 4);
+        sub_4BE980(fd, &z, 4);
+        sub_4BE980(fd, &w, 4);
+        sub_4BE980(fd, &h, 4);
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &f140, 4);
+        sub_4BE980(fd, &f650, 4);
+        sub_4BE980(fd, &f660, 4);
+        sub_4BE980(fd, &f6a0, 4);
+        n = new N40B7D0(x, y, z, w, h, d, type, name);
+        n->SetInt_40B650(f650);
+        n->SetInt_40B660(f660);
+        n->SetInt_40B6A0(f6a0);
+        n->SetInt_5BFB20(f9f0);
+        n->SetInt_43A090(id);
+        n->SetInt_40A180(f140);
+        n->next_6c = (N40B7D0*)&list_178;
+        n->prev_70 = (N40B7D0*)list_178.prev_70;
+        n->prev_70->next_6c = n;
+        list_178.prev_70 = (N40B6B0*)n;
+    }
+}
+
 // 0x40BCE0 — dtor: drop both build lists, then the sentinels and the base.
 class B40BCE0 {
 public:

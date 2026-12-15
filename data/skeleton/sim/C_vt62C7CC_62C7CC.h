@@ -86,6 +86,6 @@ public:
     virtual void slot_074();  // slot +0x128: sub_5E2450 [matched] — Source/engine-late/C_vt62D080.cpp
     virtual void slot_075();  // slot +0x12C: sub_5C7570 [matched] — Source/sim/C_vt62C7CC.cpp
     virtual void slot_076();  // slot +0x130: sub_5C7A80 [matched] — Source/sim/C_vt62C7CC.cpp
-    virtual void slot_077();  // slot +0x134: sub_5C7E60 [wip] — Source/sim/C_vt62C7CC.cpp
+    virtual void slot_077();  // slot +0x134: sub_5C7E60 [matched] — Source/sim/C_vt62C7CC.cpp
     void method_000();  // sub_5C53A0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C7CC.cpp
 };

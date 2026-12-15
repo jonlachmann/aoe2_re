@@ -274,13 +274,12 @@ public:
     int field_40;                         // +0x40
 };
 #undef V8
-// WIP: 2 instructions: case 4's r 1/2 SetState(6) loads the vptr into eax in
-// the original, edx in ours (scratch-register rotation). Inner switches use
-// `break` so the end block sits after the first SetState(3) like the
-// original (W4-11 fixed the case 11/4 inner case mapping: 11 = 4 -> 0xB,
-// 1/2/3/5 -> 3; 4 = 4/5 -> 0xB, 1/2 -> 6, 3 -> 3). Inner case reorders and
-// permute.py (6 rounds) did not move the rotation.
-WIP_FUNC(0x54CAB0)
+// Inner switches use `break` so the end block sits after the first
+// SetState(3) like the original (case 11: 4 -> 0xB, 1/2/3/5 -> 3; case 4:
+// 4/5 -> 0xB, 3 -> 3, 1/2 -> 6). Case 4's arm 3 must come before 1/2 in the
+// source: it is cross-jumped away but still makes its round-robin register
+// pick, which gives SetState(6) its eax vptr load.
+MATCH_FUNC(0x54CAB0)
 char C_vt629374::Update_54CAB0()
 {
     A54CAB0* self = (A54CAB0*)this;
@@ -323,12 +322,12 @@ char C_vt629374::Update_54CAB0()
             self->V_54(0);
             self->SetState_5C(0xb);
             break;
+        case 3:
+            self->SetState_5C(3);
+            break;
         case 1:
         case 2:
             self->SetState_5C(6);
-            break;
-        case 3:
-            self->SetState_5C(3);
             break;
         }
         break;

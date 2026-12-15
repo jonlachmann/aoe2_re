@@ -7,5 +7,5 @@
 class C_cluster_47C210 {
 public:
     void method_000();  // sub_47C210 [matched] — Source/ui/C_cluster_480C20.cpp
-    void method_001();  // sub_47C270 [lifted]
+    void method_001();  // sub_47C270 [wip] — Source/ui/C_cluster_480C20.cpp
 };

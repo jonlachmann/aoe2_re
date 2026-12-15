@@ -205,6 +205,8 @@ public:
 // path's inlined At(i): original emits `lea eax,[ebp+1]` (n=i+1) after the
 // `cmp ebp,cap-1; jle`, ours before it. Sinking n into the if makes VC6 reload i
 // from [esp+0x10] instead (tried ~20 shapes).
+// W5-01: a separate At2 for the Remove call (n inside the if, no n, a Grow
+// helper, `n > cap` test): all reload i (`mov eax,[esp+0x10]; inc eax`).
 WIP_FUNC(0x412C30)
 int S412C30AI::Update_412C30(unsigned long time)
 {
@@ -475,7 +477,7 @@ struct S9CArray {
 };
 class T_411F80 {
 public:
-    int vtbl_00;                      // +0x00
+    virtual void V0();                // +0x00 vptr (compiler-stored in the dtor)
     S413Obj* unit_04;                // +0x04
     char pad_08[0x18 - 0x08];
     void* f_18;                       // +0x18
@@ -509,16 +511,11 @@ C_vt61D890* C_vt61D890::F_411F60_411F60(int flags)
 // buffers (clearing the +0x180 point list through its +0x4A6ED0 thunk), clear the
 // +0x194/+0x198 event counts and the +0x8c ring via 419F20, then free +0x9C and
 // zero its +0xA0/+0xA4/+0xA8 counts.
-// WIP: only the vptr store is scheduled late (ours 0x0029 after the EH state=0
-// store, original 0x001e before the +0x18 load; ours 256 vs 254) and the EH
-// handler push compares `push 0` vs `push <reloc>` (mask-text false diff). The
-// +0x180 block now matches via the named `list` local (late push/pop ebx). Tried
-// shadow base with dtor (272: extra base call), inlined base dtor (extra base
-// vptr store), virtual dtor (no EH frame), and this member-S9CArray dtor form.
-WIP_FUNC(0x411F80)
+// The view's virtual V0 makes the compiler store the vptr first (an explicit
+// vtbl_00 store was scheduled after the EH state store).
+MATCH_FUNC(0x411F80)
 T_411F80::~T_411F80()
 {
-    vtbl_00 = 0x61d890;
     if (f_18 != 0) {
         sub_5F90B0(f_18);
         f_18 = 0;
@@ -628,6 +625,157 @@ void C_vt61D890::Save_412080(int fd)
     sub_4BEBD0(fd, &flag_190, 1);
 }
 
+// 0x412530 — load the unit AI from fd (0x4BE980 reads), the
+// mirror of 0x412080 with data-version gates: the scalar state, the order and
+// notify lists (re-added through 0x419310 / 0x4195B0), the +0x9C ids (added
+// once each), an obsolete 0x1C8-byte record before g_61d98c, the path list
+// (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
+// through 0x419EB0), and the later fields with their defaults.
+#ifndef MATCHED_NATIVE
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern float g_6611fc;
+extern float g_61d98c, g_61d988, g_61d984, g_61d980, g_61d97c, g_61d978, g_61d974;
+class S4116E0_4116E0 {
+public:
+    S4116E0_4116E0();             // 0x4116E0
+    void Load_411760(int fd);     // 0x411760
+    char pad_000[0x1c8];
+};
+class T412530 : public C_vt61D890 {
+public:
+    void Load_412530(int fd);
+};
+// WIP (logic checked against the asm): the new'd S4199Rec* in the ring loop
+// outranks fd (ralog prio 802 vs 669), so fd gets edi and the loop vars esi
+// (original: fd esi, ring/loop vars edi); frame 0x20C vs 0x210 (3 slots short:
+// original slots 0xC..0x2C, buf 0x30, record 0x54); field_98 = 0 reuses a zero
+// register. Tried: `continue` on a null record, a second pointer local.
+WIP_FUNC(0x412530)
+void T412530::Load_412530(int fd)
+{
+    int norders, nnotes, nids;
+    char buf[0x24];
+    sub_4BE980(fd, &field_08, 4);
+    sub_4BE980(fd, &order_28, 4);
+    sub_4BE980(fd, &field_2c, 4);
+    sub_4BE980(fd, &field_30, 4);
+    sub_4BE980(fd, &target_34, 4);
+    sub_4BE980(fd, &field_38, 4);
+    sub_4BE980(fd, &tx_3c, 4);
+    sub_4BE980(fd, &ty_40, 4);
+    sub_4BE980(fd, &tz_44, 4);
+    sub_4BE980(fd, &range_48, 4);
+    sub_4BE980(fd, &field_54, 4);
+    sub_4BE980(fd, &field_50, 4);
+    sub_4BE980(fd, &field_58, 4);
+    sub_4BE980(fd, &field_5c, 4);
+    sub_4BE980(fd, &t_130, 4);
+    sub_4BE980(fd, &field_134, 4);
+    sub_4BE980(fd, &period_13c, 4);
+    sub_4BE980(fd, &field_138, 4);
+    sub_4BE980(fd, &field_140, 4);
+    sub_4BE980(fd, &field_144, 4);
+    sub_4BE980(fd, &field_148, 4);
+    sub_4BE980(fd, &field_4c, 4);
+    sub_4BE980(fd, &field_15c, 4);
+    sub_4BE980(fd, blk_14c, 0x10);
+    sub_4BE980(fd, &norders, 4);
+    {
+        for (int i = 0; i < norders; i++) {
+            sub_4BE980(fd, buf, 0x24);
+            F_419310((S413Ord*)buf, 0);
+        }
+    }
+    sub_4BE980(fd, &nnotes, 4);
+    {
+        for (int i = 0; i < nnotes; i++) {
+            sub_4BE980(fd, buf, 0x18);
+            F_4195B0((S413Note*)buf);
+        }
+    }
+    sub_4BE980(fd, &nids, 4);
+    {
+        for (int i = 0; i < nids; i++) {
+            int v;
+            sub_4BE980(fd, &v, 4);
+            AddUnique(v);
+        }
+    }
+    if (g_6611fc < g_61d98c) {
+        int old;
+        sub_4BE980(fd, &old, 4);
+        if (old == 1) {
+            S4116E0_4116E0 rec;
+            rec.Load_411760(fd);
+        }
+    }
+    sub_4BE980(fd, &mode_168, 1);
+    sub_4BE980(fd, &mode_169, 1);
+    sub_4BE980(fd, &hx_16c, 4);
+    sub_4BE980(fd, &hy_170, 4);
+    sub_4BE980(fd, &timer_174, 4);
+    sub_4BE980(fd, &flag_178, 1);
+    sub_4BE980(fd, &field_17c, 4);
+    {
+        int has = 0;
+        sub_4BE980(fd, &has, 4);
+        if (has == 1) {
+            path_180 = new TPtList_4A6E60(-1);
+            if (path_180 != 0)
+                path_180->Load_4A7440(fd);
+        }
+    }
+    sub_4BE980(fd, &field_184, 4);
+    F_419F20_419F20();
+    if (g_6611fc >= g_61d988) {
+        int n;
+        sub_4BE980(fd, &n, 4);
+        for (int i = 0; i < n; i++) {
+            S4199Rec* r = new S4199Rec;
+            if (r != 0) {
+                sub_4BE980(fd, &r->f_0, 4);
+                sub_4BE980(fd, &r->f_4, 4);
+                sub_4BE980(fd, &r->time_8, 4);
+                sub_4BE980(fd, &r->pos_c, 0xc);
+                sub_4BE980(fd, &r->target_18, 4);
+                if (g_6611fc >= g_61d984)
+                    sub_4BE980(fd, &r->class_1c, 4);
+                else
+                    r->class_1c = -1;
+                sub_4BE980(fd, &r->pos_20, 0xc);
+                F_419EB0(r);
+            }
+        }
+    }
+    if (g_6611fc >= g_61d984)
+        sub_4BE980(fd, &field_98, 4);
+    else
+        field_98 = 0;
+    if (g_6611fc >= g_61d980)
+        sub_4BE980(fd, &field_188, 4);
+    else
+        F_416E90_416E90(1000);
+    if (g_6611fc >= g_61d97c) {
+        int n;
+        sub_4BE980(fd, &n, 4);
+        for (int i = 0; i < n; i++) {
+            int a, t;
+            sub_4BE980(fd, &a, 4);
+            sub_4BE980(fd, &t, 4);
+            F_419200(a, t);
+        }
+    }
+    if (g_6611fc >= g_61d978)
+        sub_4BE980(fd, &field_18c, 4);
+    else
+        field_18c = -1;
+    if (g_6611fc >= g_61d974)
+        sub_4BE980(fd, &flag_190, 1);
+    else
+        flag_190 = 0;
+}
+#endif
+
 MATCH_FUNC(0x413350)
 int C_vt61D890::F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11)
 {
@@ -700,14 +848,9 @@ void C_vt61D890::F_413580(S413Note* n)
     }
 }
 
-// WIP: body/blocks match; remaining diff is allocation of the rand() seed: the
-// original keeps it only in the frame slot (push ecx) and uses ebp just for the
-// unit_04 cache in the range path (push/pop ebp around it); ours puts seed in ebp
-// for the whole body. Tried volatile seed (3 small scheduling diffs left), seed[1],
-// an inline int& restore helper, a named unit local. W4: the range path in a
-// static inline helper (unit local inside) gives the late push/pop ebp only
-// partly; seed still takes ebp (43 vs 47 diff lines).
-WIP_FUNC(0x4135D0)
+// One srand exit (goto done / fall-through) keeps seed's priority low enough
+// that it stays in its frame slot; VC6 tail-duplicates the exit per path.
+MATCH_FUNC(0x4135D0)
 void C_vt61D890::F_4135D0_4135D0(float x, float y, char f)
 {
     int seed = rand_5FCA45();
@@ -719,8 +862,7 @@ void C_vt61D890::F_4135D0_4135D0(float x, float y, char f)
                 if (obj != 0 && obj->Act_52BDA0() != 0) {
                     g_6642E8 = g_772278->Gather_5DD0B0((int)obj->x_38, (int)obj->y_3c, (int)obj->master_08->f_2c,
                                                        obj->owner_0c->id_9c, cols_160, ncols_164, &unit_04->owner_0c->field_d8);
-                    srand_5FCA3B(seed);
-                    return;
+                    goto done;
                 }
             }
             int range = (int)unit_04->V_160();
@@ -735,14 +877,13 @@ void C_vt61D890::F_4135D0_4135D0(float x, float y, char f)
                     if (timer_174 > 10.0f)
                         unit_04->owner_0c->Notify_11C(unit_04->id_04, unit_04->id_04, 0x210, 0, 0, 0);
                     timer_174 = 0;
-                    srand_5FCA3B(seed);
-                    return;
                 }
             } else {
                 flag_178 = 0;
             }
         }
     }
+done:
     srand_5FCA3B(seed);
 }
 
@@ -1279,6 +1420,11 @@ float C_vt61D890::F_414AD0_414AD0()
 // `[ecx+edx]` (off=edx as base, arr=ecx as index). Tried At return spellings
 // arr_9c[i], *(arr_9c+i), i[arr_9c], *(i+arr_9c), byte-offset casts, int& return;
 // permute --climb 6 --pop 60 scored 17 no improvement.
+// W5-01: a TU-local At copy with 7 read spellings (char*/int sums both orders,
+// arr[i], <<2) and 16 grow-arithmetic spellings: identical; permute --climb 8
+// seed 7: no gain. The [base+index] order is not set by the expression: a
+// tiny TU flips it with unrelated context (an `int id = At(i)` local, or a
+// guard on the same field before the loop). See 0x416610/0x41C330/0x42AFB0.
 WIP_FUNC(0x414D30)
 int C_vt61D890::F_414D30(float* out)
 {
@@ -2062,6 +2208,8 @@ class T416610Act { public: int Get_5BF820(); };
 // WIP: one SIB operand order in the first loop's inlined At(): orig
 // [ecx+edx] (array+offset), ours [edx+ecx]; rest matches (tried split
 // id local, arr[i] / i*4+arr helper forms, direct world chain).
+// W5-01: local declaration orders, i at function scope, id local + direct
+// chain: SIB order unchanged (see the 0x414D30 note).
 WIP_FUNC(0x416610)
 int C_vt61D890::F_416610(int a, int id)
 {
