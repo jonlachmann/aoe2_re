@@ -69,7 +69,8 @@ char C_vt62388C::Generate_4C3090()
 // W5-06: body now uses `j - 1 > ya` (40 -> 11 lines: only the ya load in eax
 // and `lea ecx,[ebp-1]` vs orig `mov ecx,ya; lea eax,[ecx+1]`). ralog -l: the
 // `j > ya + 1` temp takes the load's ecx through a copy hint (`inc ecx`); the
-// orig had no hint. Tried 1 + ya, ya + 1 < j, (int)(ya + 1u), else-continue.
+// orig had no hint. Tried 1 + ya, ya + 1 < j, (int)(ya + 1u), else-continue;
+// w10: a named `ya1 = ya + 1` local gives `inc ecx` (31 lines); SymPad scan 0..65 flat.
 struct RmZone_4C3110 {
     int radius;                 // +0x00 (+0x4C in the owner)
     unsigned char id;           // +0x04

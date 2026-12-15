@@ -1201,3 +1201,10 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   `return`) makes that copy the cross-jump survivor.
 - A flag set in one else-if arm, then `if (!flag) A; else B;`, reproduces an arm laid out of line
   after the shared code; VC6 threads the flag away (0x5ACDD0, 266 -> 183).
+- Field-pointer recipe for SIB / commutative-add order inside one loop: read operand keys from
+  `c2.py raw opdump5` (opcode 16d), add `T** pp = &field;` before the loop plus `int padN = 0;` dead
+  locals so pp's id lands in the right residue mod 8 (0..2 puts the load after an index temp,
+  0x530AD0; 4..7 before an IV temp, 0x4691A0). Fails when C2 copy-propagates the pointer back into an
+  existing CSE address temp (0x4B1E60).
+- Ctor store plateaus can be Pentium U/V pairing ties (`sched.sh`): sub-object stores tie the xor and
+  win on node number (0x52CD90/0x52CB90/0x52C930, parked).

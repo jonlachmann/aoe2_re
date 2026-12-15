@@ -655,6 +655,11 @@ struct T4B1E60Area {
 // show the cw operand order follows which of +0x110/+0x118 the IL meets first
 // (our first slot_06 arm reads +0x118 first, as does the original's); all cw
 // spellings, inline Sum helper, w1/w2 locals, dead `(void)field_110`: no change.
+// W10: it is the commutative-add key rule: opdump5 shows the add's operands as
+// CSE address temps, +0x118 id 0x52E (hash 0x8007) before +0x110 id 0x53C
+// (0x0007). A named `int* pw = &text_w_110` (0..7 pads) is copy-propagated
+// back into the temp (12 lines). Needs the +0x110 temp id = 3 mod 4. SymPad
+// scan 0..65: flat.
 WIP_FUNC(0x4B1E60)
 void C_vt622744::SetDropState_4B1E60(int v)
 {

@@ -1294,5 +1294,95 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x52CD90": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "ctor Pentium pairing plateau: sub-object stores tie the xor; 4 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x52CB90": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "same ctor scheduling plateau as 0x52CD90",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x52C930": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "same ctor scheduling plateau as 0x52CD90",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4A15B0": {
+  "file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "parameter register tie-break; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4A1500": {
+  "file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "parameter register tie-break; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x536450": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "frame-slot sharing of the fild temp; SymPad flat",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x52E380": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "loop temp (44) vs this (40); 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x531470": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "VC6 inverts the 0x80 test; 4 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x537330": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "switch temp coloured before the mask; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5350A0": {
+  "file": "Source/sim/C_vt627428.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "spill-reload rotation; SymPad flat",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

@@ -679,10 +679,15 @@ void C_cluster_465B10::Assign_467110(TFormGroup* g, int* mode)
 // d.z^2 as `fld [d.z]; fld st(0); fmulp` (ours `fld; fmul [d.z]`). Tried z/x
 // operand orders, float/double Sq helpers, a dz local, inline Len2(x,z)/(v),
 // permute.py: no change.
+// W10: `d.x * d.x + (Z(d) * Z(d))` (wave-7 square lever) fixes both squares;
+// left: in the first loop faddp issues 2 slots early (sched window 8: e22 from
+// the fmul [x] latency; orig after `mov eax,first`). Extra parens, operand
+// order, sum before the g_66d254 store, a q local (x*x then sinks): no.
 extern int g_66d254[50];
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 #pragma intrinsic(memset)
+static inline float Z467310(const Vector3& v) { return v.z; }
 WIP_FUNC(0x467310)
 void C_cluster_465B10::Assign_467310(TFormGroup* g)
 {
@@ -708,7 +713,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
         d = slots_0c[i].pos_1c - u->Position_407CB0();
         g_66d254[n] = u->id_04;
         n++;
-        sumA += (float)sqrt(d.x * d.x + d.z * d.z);
+        sumA += (float)sqrt(d.x * d.x + (Z467310(d) * Z467310(d)));
         if (first == -1)
             first = u->id_04;
         cntA++;
@@ -725,7 +730,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
             continue;
         Vector3 d;
         d = slots_0c[i].pos_1c - u->Position_407CB0();
-        sumB += (float)sqrt(d.x * d.x + d.z * d.z);
+        sumB += (float)sqrt(d.x * d.x + (Z467310(d) * Z467310(d)));
         if (once == 1) {
             once = 0;
             g_66d254[0] = u->id_04;
@@ -1491,17 +1496,12 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
 // 0x4691A0 — group the slots by offset x (within 1e-7) into rows and build
 // one slot table per row (0x465AE0/0x465940/0x4659A0), growing the table
 // array first (0x4694B0).
-// WIP: one diff left: the found-row re-test after `break` is `cmp k,n; jl`
-// in the original, ours `cmp n,k; jg` (from `n > k`). Writing `k < n` /
-// `k >= n` fixes it but flips `&tables_28[t]` in the second loop to
-// `mov ecx,ebx; add ecx,tbl` (9 lines). Tried store orders, function-scope
-// t/j/k in every order, permute.py (x2): no combination fixes both.
-// Wave 6: `(unsigned)k < (unsigned)n` keeps the second loop and gives the
-// original `cmp k,n` (but jb); `k != n`, `k - n < 0`, `!(n <= k)`, `k <= n - 1`
-// and a no-continue form were no better.
+// `k < n` gives the original's `cmp k,n; jl`; the commutative add
+// `tables_28 + t*0x14` then needs the field load's key above the IV temp's
+// (SIB/add-order rule): a named field pointer `tp` with id 0xC (3 dead pads).
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-WIP_FUNC(0x4691A0)
+MATCH_FUNC(0x4691A0)
 int C_cluster_465B10::M_4691A0(TFormGroup* g)
 {
     float keys[50];
@@ -1518,7 +1518,7 @@ int C_cluster_465B10::M_4691A0(TFormGroup* g)
                 break;
             }
         }
-        if (n > k)
+        if (k < n)
             continue;
         keys[n] = slots_0c[i].dir_04.x;
         lists[n][0] = i;
@@ -1528,11 +1528,13 @@ int C_cluster_465B10::M_4691A0(TFormGroup* g)
     if (n > field_20 && !Resize_4694B0(n))
         return 0;
     field_24 = n;
+    int pad0 = 0, pad1 = 0, pad2 = 0;
+    TFormTable** tp = &tables_28;
     for (int t = 0; t < field_24; t++) {
-        tables_28[t].Reset_465AE0();
-        tables_28[t].Init_465940(cnt[t], t);
+        (*tp)[t].Reset_465AE0();
+        (*tp)[t].Init_465940(cnt[t], t);
         for (int j = 0; j < cnt[t]; j++)
-            tables_28[t].Set_4659A0(j, lists[t][j]);
+            (*tp)[t].Set_4659A0(j, lists[t][j]);
     }
     return 1;
 }

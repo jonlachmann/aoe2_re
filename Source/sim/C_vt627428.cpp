@@ -434,6 +434,11 @@ public:
 // helper structs): no change, so not the C1 symbol counter. f1c8 as an
 // inline-ctor sub-object (stores move into the mem-init block), the loop before
 // the vptr store, (int)0 / pointer / count-down loop forms: the xor stays late.
+// W10 sched.sh: Pentium pairing. Orig pairs 240+xor at cycle 23; ours pairs
+// 240+23c because 23c/244 (B52CD90x stores, p30) tie xor (p30) and win on node
+// number. Plain f23c/f244 + one-int sub-object for f240: xor right, but 23c
+// goes before 240 (7 lines); Two{f23c,f240} + plain f244: 23c still p30 (7).
+// Needs 23c after 240 in IL without a sub-object store's +2 priority.
 WIP_FUNC(0x52CD90)
 U_52CD90::U_52CD90(int a1, int a2, int a3)
     : B52CD90(a1, a2, 0),
@@ -1883,6 +1888,8 @@ public:
 // W7-6: `frac = 0` as the else arm (18 -> 8 lines): the block now sits after
 // the compute block; the original puts it after the +0x21D block (a goto to an
 // `if (0) { zero: ...; goto back; }` after it lays out the same as the else).
+// W10: nested ifs with two `frac = 0` else arms (13), an inline helper with an
+// early `return 0` (43): no.
 WIP_FUNC(0x52F320)
 void C_vt627428::Cancel_52F320()
 {
@@ -2642,6 +2649,7 @@ public:
 // WIP: 37 diff lines, loop rotation only: the original reloads y0 in loop 1's
 // latch and x0 at loop 2's head (entry jumps over it); ours does the reverse.
 // Tried reversed/lt conditions, short casts, decl orders, permute 6x40.
+// W10: SymPad scan 0..65: flat (not the symbol counter).
 WIP_FUNC(0x5350A0)
 void C_vt627428::M_5350A0()
 {
@@ -5812,12 +5820,9 @@ public:
 
 // 0x530AD0 — add `amt` of resource `type` to the carried list at +0x1DC
 // (capacity +0x1E0, count +0x1E2, total +0x1E4, capped at 15).
-// WIP: only the copy loop's SIB operand order differs (original [eax+edx] =
-// index+base for the old-list loads, ours [edx+eax]). Tried: typed Pair* field,
-// (i + p)->x, byte-offset casts, short* i*2 indexing; all give [edx+eax].
-// (w4_08) also i[p], short(*)[2], (int)-pointer arithmetic in both operand
-// orders: unchanged, so the order is not decided by the source spelling.
-WIP_FUNC(0x530AD0)
+// Copy loop SIB order ([index+base]): a named field pointer `pp` with
+// id 8 (3 dead pads) keys the load below the index temp (SIB rule).
+MATCH_FUNC(0x530AD0)
 void C_vt627428::AddCarried_530AD0(short type, short amt)
 {
     if (carriedTotal_1E4 >= 15) {
@@ -5843,9 +5848,11 @@ void C_vt627428::AddCarried_530AD0(short type, short amt)
             if (!p)
                 return;
             if (id_1DC) {
+                int pad0 = 0, pad1 = 0, pad2 = 0;
+                Pair627428** pp = (Pair627428**)&id_1DC;
                 for (short i = 0; i < carriedCap_1E0; i++) {
-                    p[i].type = ((Pair627428*)id_1DC)[i].type;
-                    p[i].amount = ((Pair627428*)id_1DC)[i].amount;
+                    p[i].type = (*pp)[i].type;
+                    p[i].amount = (*pp)[i].amount;
                 }
                 sub_5F90B0(id_1DC);
             }
@@ -5910,6 +5917,9 @@ public:
     World531470* world_8c;     // +0x8C
 };
 // W7-6: goto store/change labels with the store last, split e/v tests: 15.
+// W10: `if (e) goto defer; call; return;` / `if (e || v != 0x80) goto defer;
+// change: call; return; defer: store;` (call before store in source): VC6
+// still inverts the 0x80 test so the store falls through (18).
 WIP_FUNC(0x531470)
 void C_vt627428::M_531470(char terrain)
 {
@@ -6566,6 +6576,11 @@ extern T530770Pile* g_74098c;
 class T538140Call { public: void M_538140(); };
 static inline T530770Type* Type530770(T530770World* w, short id) { return w->list_4c[0]->types_74[id]; }
 // W7-6: function-scope r/i: no change; SymPad scan 0..63: no change.
+// W10: typed cost[i] with .type read twice (no r local) gives the original
+// loop shape (IV 0, bx for the type, no master+i CSE); left: the original
+// re-reads w->list_4c[0] for Make_1c's first arg where ours CSEs it with the
+// type lookup (helper or direct spelling alike), and the eax/ecx/edx rotation
+// in the loop that follows from it.
 WIP_FUNC(0x530770)
 void C_vt627428::M_530770()
 {
@@ -6577,12 +6592,11 @@ void C_vt627428::M_530770()
             g_74098c = t->Make_1c(w->list_4c[0], world_x_38, world_y_3c, world_z_40);
             if (g_74098c) {
                 short total = 0;
-                for (int i = 0; i < 0x12; i += 6) {
-                    short r = *(short*)((char*)master_08 + i + 0x16c);
-                    if (r != -1 && *(short*)((char*)master_08 + i + 0x16e) > 0) {
-                        int k = GroupId_536FF0(r);
+                for (int i = 0; i < 3; i++) {
+                    if (((Master627428*)master_08)->cost[i].type != -1 && ((Master627428*)master_08)->cost[i].amount > 0) {
+                        int k = GroupId_536FF0(((Master627428*)master_08)->cost[i].type);
                         if (k != -1) {
-                            short v = (short)(*(short*)((char*)master_08 + i + 0x16e) * 0.3f + 0.5f);
+                            short v = (short)(((Master627428*)master_08)->cost[i].amount * 0.3f + 0.5f);
                             total += v;
                             g_74098c->res_170[k] = v;
                         }
