@@ -120,6 +120,11 @@ struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
 // Tried: build==1 compare, mark=build, decl order, member-object/cast forms.
 // W8: ralog shows build/mark are not register candidates at all here (key's split
 // piece gets edi); a7 reused as mark, `== build` compare: no change.
+// W9 (154): ralog: build is an "only edi" candidate (prio 12, w 6) that loses
+// edi to key's split piece (prio 12, tie 35), so it spills. `== build` is
+// constant-propagated (still cmp eax,1); build init before the a7 call drops
+// its prio to 1. Reusing the dead a3 param as build gives the orig's 4-byte
+// frame (push ecx) and 132, but build is still spilled (to a3's slot).
 WIP_FUNC(0x550600)
 int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, int a7)
 {

@@ -434,6 +434,7 @@ public:
 // view local or inline helper for the +0x8B0 redraw, SP3, permute --climb 6.
 // W7-9: SymPad scan (0..63 enumerators right above it): constant 61 lines, so
 // not the C1 symbol counter; the TU dependence comes from earlier bodies.
+// W9 (56): plain `if (!scrolling_8c8)` and a cached `scr` flag local: no change.
 WIP_FUNC(0x5DF370)
 int E5DF_KView::KeyScroll_5DF370()
 {
@@ -831,6 +832,10 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // case 15's); (3) the rider base is `mov ebp,[f178]; add ebp,0x1C8`, orig
 // `mov eax,[f178]; lea ebp,[eax+0x1C8]`. Tried: &sub[0], index loop, an f178
 // local, ?: / macro min (the explicit per-arm `if (lv >= L) lv = L` matches).
+// W9 (56): ralog -l: (1) is the round-robin cursor, case 15 needs one more pick
+// before L920 (ours player=ecx, orig edx). Case 24 Redraw copied into both arms
+// (not cross-jumped, +2 picks) and an explicit `slot_004; return 1` copy in
+// case 24 (not merged): both worse.
 WIP_FUNC(0x5DF7F0)
 int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
 {
@@ -988,6 +993,10 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
 // mode local; batch 44: goto into the else arm, swapped arms, second names
 // for 0x4AD800/0x4AD5A0 in either arm (no change at all). The `goto notify5/state5` pair reproduces the original's jump
 // into case 0's multiplayer tail.
+// W9 (103, all but ~6 are reloc/branch-offset noise): (1) nested `if (nsel > 1)`
+// with a duplicated Unsel+Sel else arm: not cross-jumped (172); (2) an inline
+// Vis(this, &pick) helper: no change; b95/visibility folded into one positive
+// `if`: 136.
 #ifndef MATCHED_NATIVE
 extern int g_6542c0;
 WIP_FUNC(0x5DFF50)
@@ -1590,6 +1599,9 @@ unsigned char C_vt62D080::Click_5E1070(int x, int y, int notify)
 // the 0xBFC block, which owns the shared slot +0x44 call; ours the reverse
 // (tried goto labels in both orders, if/else, break; the kept copy follows
 // the layout). Then a few branch offsets.
+// W9 (153): ralog: x/y are param ranges with prio -96 (live across the whole
+// selection loop), so they never get registers; the orig's ebx/edi pieces only
+// cover Find_130..retry and the !o tail (reload at 0x5E189F). Not attempted further.
 class E5E1Unit {
 public:
 #define E5E1V(n) virtual void z##n##a(); virtual void z##n##b(); virtual void z##n##c(); \

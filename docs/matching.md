@@ -1158,3 +1158,11 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   doesn't stop the merge (0x52C240).
 - Tooling: run match.py with stdout to a file and stdin from /dev/null when scripting it;
   `subprocess(capture_output=True)` can hang on a lingering wineserver holding the pipe.
+- A spilled down-counter in the original comes from an up-counting `for (i = 0; i < n; i++)` that VC6
+  reverses into a compiler temp; a named `do {} while (--n)` counter competes for callee-saved
+  registers instead (0x442260).
+- `cmp byte [dir], cl` with cl reloaded from the old value at the loop bottom is a "previous value"
+  variable, not a constant: 0x4A9710's WIP pushed every tile instead of only direction changes
+  (logic bug; 145 -> 43 from the fix alone). 4 unused frame bytes above a point local can be a
+  16-byte point type. In a bool function `return f() ? true : false;` gives test/setne; `!= 0` and
+  `(bool)` give neg/sbb/neg.

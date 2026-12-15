@@ -117,6 +117,12 @@ bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 // walk through a cached pointer, (float)sqrt(..) < r for fcomp [r].
 // local view kept: the unit/object slot and field views (the search is the
 // only body that uses slots +0x118/+0x14C/+0x28C on the unit).
+// W9: checked every branch, field, argument order and jump table against the
+// asm: no logic bug. Orig's [esp+0x2C] holds hc, then the recomputed
+// cost(cx,cy,gx,gy), then nidx (VC6 slot sharing). Our loop-exit block (best
+// push) lands before reached/found (orig: after, `jle exit; jmp top` at the
+// loop bottom); moving the exit code after `found:` behind a goto, or `hc =`
+// for the recomputed cost, gives byte-identical output.
 #define V83(n) virtual void v##n();
 class TPathMaster_4A83B0 {
 public:
@@ -660,14 +666,15 @@ bool C_vt6222D4::Blocked_4A9680(int x, int y, int* ids, int n)
 // 0x4A9710 — trace the tile search result back into a point list: start at
 // the goal tile +0x4F624 (x,y bytes), follow the 3-bit direction codes of
 // region_14 (valid while the high 5 bits equal the +0xCE634 generation) until
-// (x0, y0), pushing each tile centre to the front of `path`; with a6 != -1
-// also collect up to 0x80 ids of type a6/player a5 from the 3x3 window around
-// every step into +0xCE63C. Points are (x+.5, obj+0x40, y+.5).
-// WIP (153 lines): frame and register roles differ: the original keeps path in
-// ebx/y in ebp (ours swapped), stores dir 0xff straight to its slot with cl
-// = 0xff hoisted, and has no zero register; the 3x3 window and switch match
-// in shape. Tried signed/unsigned dir, separate floats vs a point local,
-// permute --climb 6.
+// (x0, y0), pushing a tile centre to the front of `path` only where the
+// direction changes (corners; the start tile when its code is valid), and the
+// final tile; with a6 != -1 also collect up to 0x80 ids of type a6/player a5
+// from the 3x3 window around every step into +0xCE63C. Points are
+// (x+.5, obj+0x40, y+.5).
+// W9: the old body pushed every tile (tested dir != -1, not dir != prev: the
+// cl register holds the previous dir). The orig frame has 4 more bytes above
+// the point local: a 16-byte point type reproduces it; `? true : false` gives
+// the test/setne return.
 struct P3_9710 { float x, y, z; };
 struct World_9710 {
     char pad[0x10]; int field_10;
@@ -675,6 +682,7 @@ struct World_9710 {
 };
 struct Obj_9710 { char pad[0x40]; float f40; };
 struct Pos_9710 { unsigned char x, y; };
+struct P4_9710 { float x, y, z, w; };
 
 class C_vt6222D4_4A9710 {
 public:
@@ -695,7 +703,7 @@ public:
     bool Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
 };
 
-WIP_FUNC(0x4A9710)
+MATCH_FUNC(0x4A9710)
 bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E60* path, int a5, int a6)
 {
     if (!path)
@@ -708,20 +716,21 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
     int x = pos.x;
     int y = pos.y;
     char dir;
+    char prev = -1;
     unsigned char v = region_14[x * 255 + y];
     if ((v & 0xf8) == field_ce634)
         dir = v & 7;
     else
         dir = -1;
-    P3_9710 p;
+    P4_9710 p;
     p.x = x + 0.5f;
     p.y = y + 0.5f;
     p.z = obj->f40;
     P3_9710 t;
     field_ce638 = 0;
-    while (x != x0 || y != y0)
+    while (x0 != x || y0 != y)
     {
-        if (dir != -1)
+        if (dir != prev)
         {
             t.x = p.x; t.y = p.z; t.z = p.y;
             if (!path->PushFront_4A6F50((TPt12&)t))
@@ -758,6 +767,7 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
         case 6: pos.x++; pos.y--; break;
         case 7: pos.x++; break;
         }
+        prev = dir;
         x = pos.x;
         y = pos.y;
         v = region_14[x * 255 + y];
@@ -769,7 +779,7 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
         p.y = y + 0.5f;
     }
     t.x = p.x; t.y = p.z; t.z = p.y;
-    return path->PushFront_4A6F50((TPt12&)t) != 0;
+    return path->PushFront_4A6F50((TPt12&)t) ? true : false;
 }
 #endif
 

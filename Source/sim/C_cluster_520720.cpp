@@ -74,6 +74,7 @@ void C_cluster_520720::Destroy_520770()
 // fields or dwBufferBytes from wav-> instead of hdr does put this in esi and
 // wav in ebx (prologue then matches) but drops/changes the hdr copy, so the
 // original's extra wav use is still unidentified.
+// W9: not attempted (diagnosis unchanged, no new lever).
 struct TWavFmt520 { unsigned short wFormatTag, nChannels; unsigned long nSamplesPerSec, nAvgBytesPerSec; unsigned short nBlockAlign, wBitsPerSample, cbSize; };
 struct TWavHdr520 {
     unsigned long riff, riffSize, wave, fmt, fmtSize;

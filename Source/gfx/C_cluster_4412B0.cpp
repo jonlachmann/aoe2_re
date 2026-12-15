@@ -158,6 +158,11 @@ int C_cluster_4412B0::Init_441300()
 // W8: the orig's eax is the or'ed g_66A484 kept on no-flush paths and reloaded
 // after a flush (PRE-like); an int macro temp / direct (unsigned short) store:
 // no change; a `buf` local goes to ebx.
+// W9 (123): the orig's eax stays live only if the constant 2 is not put in eax:
+// an if/else PUTBYTE (`if (--n < 0) { do {..} while (--n < 0); store } else
+// store`) gets edx/ecx for the 2 like the orig, but the do-loop entry becomes
+// `mov edx,ecx; inc edx` instead of `inc [mem]` (141); an inline Put(char)
+// helper keeps eax (word store uses ax) but puts the byte in ebx (106).
 #define PUTBYTE_441330(c) \
     while (--g_66A480 < 0) { \
         g_66A480++; \
@@ -645,16 +650,15 @@ void sub_442190(int maxbits)
 // counts, RLE-code both length lists into +0x37C04 (runs of 3..6 repeats via
 // 0x4424F0, zero runs up to 138 via 0x442560), then size and code the 19
 // bit-length symbols (max 7 bits).
-// WIP: allocation only: ours treats esi (run, 0) as a zero register in the
-// trim loops (cmp x,esi) and enregisters total over zrun; orig uses test and
-// keeps zrun in ebp, total/src spilled. Init placement doesn't matter.
+// The RLE pass is an up-counting `for (i < total)` loop (VC6 reverses it into
+// a spilled compiler counter); a named `do .. while (--total)` took ebp.
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x442260)
+MATCH_FUNC(0x442260)
 void sub_442260()
 {
     int prev = 0xff;
-    int run = 0;
     int zrun = 0;
+    int run = 0;
     C_cluster_441B40::Fill_441C20(g_66A478->bfreq, 0, 0x13);
     g_66A478->f_38108 = 0x11d;
     while (g_66A478->f_38108 >= 0 && g_66A478->llen[g_66A478->f_38108] == 0)
@@ -677,7 +681,7 @@ void sub_442260()
     int total = g_66A478->f_3810C + g_66A478->f_38108;
     if (total > 0) {
         int c;
-        do {
+        for (int i = 0; i < total; i++) {
             c = *src++;
             if (c == 0) {
                 if (run) {
@@ -710,7 +714,7 @@ void sub_442260()
                 }
             }
             prev = c;
-        } while (--total);
+        }
         if (run)
             p = sub_4424F0(p, c, run);
         else if (zrun)
