@@ -458,14 +458,14 @@ public:
     virtual void Stop_48F830();                                  // +0x290 0x48F830
     virtual float Range_48F860(float a1, float a2, float a3, int a4); // +0x294 0x48F860
     virtual int Get_407CF0();                                    // +0x298 0x407CF0
-    virtual void M_48F950(int v);                                // +0x29C 0x48F950
+    virtual void SetWait_48F950(float t);                        // +0x29C 0x48F950 path wait time (+0x28)
     virtual int Get_48F970();                                    // +0x2A0 0x48F970
     virtual double Get_4919A0(int unused);                       // +0x2A8 0x4919A0
     virtual int Dir_4919E0(Vector3* a, Vector3* b, Vector3* out); // +0x2AC 0x4919E0
     virtual float TurnAngle_491AA0(Vector3* a, Vector3* b, float scale, int* clamped); // +0x2B0 0x491AA0
     virtual int Classify_491B50(Vector3* a, Vector3* b, Vector3* c); // +0x2B4 0x491B50
     virtual float Speed_491CA0();                                // +0x2B8 0x491CA0
-    virtual int UpdateSpeed_491CF0(Vector3* target, float t, int mode); // +0x2BC 0x491CF0
+    virtual int UpdateSpeed_491CF0(Vector3* target, int atEnd, int mode); // +0x2BC 0x491CF0 (0x48F990 pushes 0/1)
     virtual Vector3 Project_492040(Vector3* dir, float t);       // +0x2C0 0x492040
     virtual int PathFlag_492180();                                     // +0x2C4 0x492180
     virtual Vector3 CopyF0_407D00();                         // +0x2C8 0x407D00
@@ -572,6 +572,7 @@ public:
     void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (C_vt61DA40)
     int M_4079B0();
     int IsMode_52C620(int mode);  // 0x52C620, not yet reconstructed
+    int FollowPath_48F990();      // 0x48F990 (slot +0x2A4 through the 0x48F980 jmp)
 
     int Value()
     {

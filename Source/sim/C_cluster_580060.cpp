@@ -1212,19 +1212,17 @@ void C_vt629C5C::Reassign_582C10(int slot)
 // +0x118 holds at most one id, for each enemy (player list +0x36C8) in range
 // that is hostile (slot +0xFC) and attacking (0x25A) and not yet answered,
 // order up to two candidates within 10 to attack it (0x57D850).
-// Remaining diff: one instruction, first loop's list_f8.AtG(i) load is
-// [data+off] in the original vs our [off+data] (the inner loop over the same
-// list matches). Tried data[i]/*(i+data) with explicit Grow, an index-first
-// AtG variant, id/ref locals, separate loop vars, permute.py (score 7).
-// W5: here the original is [data+off] (the 0x5836B0/0x581F10 fix, a list
-// pointer local, did not flip it in any placement; nor did id/grow-first).
-WIP_FUNC(0x582D30)
+// The four dead locals shift the symbol ids of the inlined AtG `this` by 4,
+// which gives the first loop the original [data+off] SIB order
+// (docs/matching.md, "SIB base/index order").
+MATCH_FUNC(0x582D30)
 void C_vt629C5C::Retarget_582D30()
 {
     C_vt629C5C_Obj* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     if (!m)
         return;
     int i;
+    int pad0 = 0, pad1 = 0, pad2 = 0, pad3 = 0;  // symbol-id padding (SIB order)
     for (i = 0; i < list_f8.count; i++) {
         T582730Unit* u = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
         if (!u || !u->Get_52BDA0() || u->state_48 > 2)

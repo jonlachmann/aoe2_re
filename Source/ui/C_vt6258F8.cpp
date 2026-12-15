@@ -567,6 +567,220 @@ C_vt6258F8* C_vt6258F8::D_4F5A90(int flags)
     return this;
 }
 
+// 0x4F6080 — destructor (vtable 0x6258F8): delete the +0xD18 player table,
+// abort the comm transfers (0x431680) and the receiving file (0x430A70),
+// destroy the named screens/dialogs this one may have opened (the scenario
+// screen only when 0x4217C0), delete every child control through 0x4A2120
+// (some slots twice, as in the original), free the +0xB90 button shapes
+// and run the panel_ez screen dtor 0x4B9B50. The view base gives the
+// compiler-emitted vptr store and the EH frame.
+#include "ui/C_cluster_49F630.hpp"     // g_66EA48 panel system
+class SdBase4F6080 {
+public:
+    virtual void Vt_00();
+    ~SdBase4F6080();               // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x7f8 - 4];
+};
+class C_vt6258F8_4F6080 : public SdBase4F6080 {
+public:
+    C_vt621F6C* title_7f8;        // +0x7F8
+    C_vt621F6C* field_7fc;
+    C_vt621F6C* field_800;
+    C_vt621F6C* field_804;
+    C_vt621F6C* field_808;
+    C_vt621F6C* field_80c;
+    C_vt621F6C* field_810;
+    C_vt621F6C* field_814;
+    C_vt621F6C* field_818;
+    char pad_81c[0x840 - 0x81c];
+    C_vt621F6C* name_label_840[8];
+    C_vt621F6C* ai_list_860[8];
+    C_vt621F6C* civ_label_880[8];
+    C_vt621F6C* field_8a0[8];
+    C_vt621F6C* cd_label_8c0[8];
+    C_vt621F6C* field_8e0[8];
+    C_vt621F6C* color_label_900[8];
+    C_vt621F6C* team_label_920[8];
+    C_vt621F6C* percent_940[8];
+    C_vt621F6C* color_btn_960[8];
+    C_vt621F6C* team_btn_980[8];
+    C_vt621F6C* player_drop_9a0[8];
+    C_vt621F6C* civ_drop_9c0[8];
+    C_vt621F6C* field_9e0[8];
+    C_vt621F6C* chat_input_a00;   // +0xA00
+    C_vt621F6C* field_a04;
+    C_vt621F6C* chat_a08;
+    C_vt621F6C* field_a0c;
+    C_vt621F6C* settings_btn_a10;
+    C_vt621F6C* info_text_a14;
+    C_vt621F6C* field_a18;
+    C_vt621F6C* summary_a1c[20];  // +0xA1C
+    C_vt621F6C* field_a6c[20];    // +0xA6C
+    C_vt621F6C* other_players_lbl_abc;   // +0xABC
+    C_vt621F6C* other_players_ac0;
+    C_vt621F6C* field_ac4;
+    C_vt621F6C* start_btn_ac8;
+    C_vt621F6C* field_acc;
+    C_vt621F6C* field_ad0;
+    C_vt621F6C* cancel_btn_ad4;
+    C_vt621F6C* field_ad8;
+    C_vt621F6C* ready_btn_adc;
+    C_vt621F6C* close_btn_ae0;
+    C_vt621F6C* field_ae4;
+    C_vt621F6C* game_type_lbl_ae8;   // +0xAE8 label/drop-down pairs
+    C_vt621F6C* game_type_aec;
+    C_vt621F6C* map_type_lbl_af0;
+    C_vt621F6C* map_type_af4;
+    C_vt621F6C* map_size_lbl_af8;
+    C_vt621F6C* map_size_afc;
+    C_vt621F6C* difficulty_lbl_b00;
+    C_vt621F6C* difficulty_b04;
+    C_vt621F6C* resources_lbl_b08;
+    C_vt621F6C* resources_b0c;
+    C_vt621F6C* start_age_lbl_b10;
+    C_vt621F6C* start_age_b14;
+    C_vt621F6C* population_lbl_b18;
+    C_vt621F6C* population_b1c;
+    C_vt621F6C* victory_lbl_b20;
+    C_vt621F6C* victory_b24;
+    C_vt621F6C* score_lbl_b28;
+    C_vt621F6C* score_b2c;
+    C_vt621F6C* time_lbl_b30;
+    C_vt621F6C* time_b34;
+    C_vt621F6C* check_b38[5];     // +0xB38 check buttons
+    C_vt621F6C* check_lbl_b4c[5]; // +0xB4C their labels
+    C_vt621F6C* game_speed_lbl_b60;
+    C_vt621F6C* game_speed_b64;
+    C_vt621F6C* reveal_map_lbl_b68;
+    C_vt621F6C* reveal_map_b6c;
+    C_vt621F6C* lock_speed_lbl_b70;
+    C_vt621F6C* lock_speed_b74;
+    C_vt621F6C* lock_teams_lbl_b78;
+    C_vt621F6C* lock_teams_b7c;
+    C_vt621F6C* record_lbl_b80;
+    C_vt621F6C* record_b84;
+    char pad_b88[0xb90 - 0xb88];
+    T51E7F0Entry* shapes_b90;     // +0xB90 button shapes
+    char pad_b94[0xd18 - 0xb94];
+    T6258Deletable* player_table_d18;   // +0xD18
+    char pad_d1c[0xd28 - 0xd1c];
+    C_vt621F6C* ip_btn_d28;       // +0xD28
+    C_vt621F6C* tech_tree_btn_d2c;
+    C_vt621F6C* reset_btn_d30;
+    virtual void Vt_00();
+    ~C_vt6258F8_4F6080();
+};
+MATCH_FUNC(0x4F6080)
+C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
+{
+    int i;
+    if (player_table_d18) {
+        player_table_d18->Destroy_4(1);
+        player_table_d18 = 0;
+    }
+    g_664520->AbortTransfers_431680();
+    g_664520->ClearReceivingFile_430A70();
+    g_66EA48.DestroyPanel_49F960("Game Settings Screen");
+    g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
+    if (g_6645c4->Get9AA_4217C0())
+        g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
+    g_66EA48.DestroyPanel_49F960("Select Tribe Screen");
+    g_66EA48.DestroyPanel_49F960("Kick Dialog");
+    g_66EA48.DestroyPanel_49F960("SessionCancelledOKDialog");
+    g_66EA48.DestroyPanel_49F960("OKDialog");
+    g_66EA48.DestroyPanel_49F960("YesNoDialog");
+    Destroy_4A2120(&title_7f8);
+    Destroy_4A2120(&field_7fc);
+    Destroy_4A2120(&field_800);
+    Destroy_4A2120(&field_808);
+    Destroy_4A2120(&field_80c);
+    Destroy_4A2120(&field_810);
+    Destroy_4A2120(&field_814);
+    Destroy_4A2120(&field_818);
+    Destroy_4A2120(&info_text_a14);
+    for (i = 0; i < 8; i++) {
+        Destroy_4A2120(&player_drop_9a0[i]);
+        Destroy_4A2120(&civ_drop_9c0[i]);
+        Destroy_4A2120(&field_9e0[i]);
+        Destroy_4A2120(&color_btn_960[i]);
+        Destroy_4A2120(&team_btn_980[i]);
+        Destroy_4A2120(&name_label_840[i]);
+        Destroy_4A2120(&ai_list_860[i]);
+        Destroy_4A2120(&civ_label_880[i]);
+        Destroy_4A2120(&field_8a0[i]);
+        Destroy_4A2120(&cd_label_8c0[i]);
+        Destroy_4A2120(&field_8e0[i]);
+        Destroy_4A2120(&color_label_900[i]);
+        Destroy_4A2120(&team_label_920[i]);
+        Destroy_4A2120(&percent_940[i]);
+    }
+    Destroy_4A2120(&chat_input_a00);
+    Destroy_4A2120(&field_a04);
+    Destroy_4A2120(&chat_a08);
+    Destroy_4A2120(&field_a0c);
+    Destroy_4A2120(&settings_btn_a10);
+    Destroy_4A2120(&info_text_a14);
+    Destroy_4A2120(&field_a18);
+    for (i = 0; i < 20; i++) {
+        Destroy_4A2120(&summary_a1c[i]);
+        Destroy_4A2120(&field_a6c[i]);
+    }
+    Destroy_4A2120(&map_size_lbl_af8);
+    Destroy_4A2120(&map_size_afc);
+    Destroy_4A2120(&map_type_lbl_af0);
+    Destroy_4A2120(&map_type_af4);
+    Destroy_4A2120(&other_players_lbl_abc);
+    Destroy_4A2120(&other_players_ac0);
+    Destroy_4A2120(&field_ac4);
+    Destroy_4A2120(&victory_lbl_b20);
+    Destroy_4A2120(&victory_b24);
+    Destroy_4A2120(&start_btn_ac8);
+    Destroy_4A2120(&cancel_btn_ad4);
+    Destroy_4A2120(&close_btn_ae0);
+    Destroy_4A2120(&game_type_lbl_ae8);
+    Destroy_4A2120(&game_type_aec);
+    Destroy_4A2120(&map_type_lbl_af0);
+    Destroy_4A2120(&map_type_af4);
+    Destroy_4A2120(&map_size_lbl_af8);
+    Destroy_4A2120(&map_size_afc);
+    Destroy_4A2120(&victory_lbl_b20);
+    Destroy_4A2120(&victory_b24);
+    Destroy_4A2120(&score_lbl_b28);
+    Destroy_4A2120(&score_b2c);
+    Destroy_4A2120(&time_lbl_b30);
+    Destroy_4A2120(&time_b34);
+    Destroy_4A2120(&difficulty_lbl_b00);
+    Destroy_4A2120(&difficulty_b04);
+    Destroy_4A2120(&start_age_lbl_b10);
+    Destroy_4A2120(&start_age_b14);
+    Destroy_4A2120(&resources_lbl_b08);
+    Destroy_4A2120(&resources_b0c);
+    Destroy_4A2120(&population_lbl_b18);
+    Destroy_4A2120(&population_b1c);
+    for (i = 0; i < 5; i++) {
+        Destroy_4A2120(&check_b38[i]);
+        Destroy_4A2120(&check_lbl_b4c[i]);
+    }
+    Destroy_4A2120(&game_speed_lbl_b60);
+    Destroy_4A2120(&game_speed_b64);
+    Destroy_4A2120(&lock_speed_lbl_b70);
+    Destroy_4A2120(&lock_speed_b74);
+    Destroy_4A2120(&lock_teams_lbl_b78);
+    Destroy_4A2120(&lock_teams_b7c);
+    Destroy_4A2120(&record_lbl_b80);
+    Destroy_4A2120(&record_b84);
+    Destroy_4A2120(&reveal_map_lbl_b68);
+    Destroy_4A2120(&reveal_map_b6c);
+    Destroy_4A2120(&ready_btn_adc);
+    Destroy_4A2120(&field_ae4);
+    Destroy_4A2120(&ip_btn_d28);
+    Destroy_4A2120(&tech_tree_btn_d2c);
+    Destroy_4A2120(&field_ad8);
+    Destroy_4A2120(&reset_btn_d30);
+    delete shapes_b90;
+}
+
 // 0x4F6B70 — stop a running launch countdown: re-enable the start button,
 // reset via slot 92 and broadcast the abort (a 1: 0x29A, a 2: 0x29B).
 MATCH_FUNC(0x4F6B70)

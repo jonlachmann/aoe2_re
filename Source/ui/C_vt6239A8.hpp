@@ -196,6 +196,7 @@ public:
 
     char Init_4C5540(char* s, int v);  // member-shaped, helper ctor below
     char Generate_4C56B0();
+    char PlaceLands_4C6240();            // slot +0x08 (0x623BA8 override: 0x4CBFC0)
     void Init_4C5A50();
     void PrepareLands_4C5AF0();
     // RMS script parser (0x4C65B0..0x4C81C0).

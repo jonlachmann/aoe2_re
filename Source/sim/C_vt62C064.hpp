@@ -110,7 +110,9 @@ public:
     int color_138;
     int color_13c;
     unsigned char line_140;        // +0x140 marker line colour (0x5B0220)
-    char pad_141[0x144 - 0x141];
+    unsigned char line_141;        // +0x141 (setup: white, then 0xFF)
+    unsigned char line_142;        // +0x142 (setup: grey 0x646464)
+    char pad_143[0x144 - 0x143];
     int text_color_144;            // +0x144 legend text colour (0x5B0220)
     int field_148;                 // +0x148 (ctor 0)
     int field_14c;                 // +0x14C (ctor 0xffffff)
@@ -160,7 +162,8 @@ public:
     S5B0910** items_1e0;           // +0x1E0
     int count_1e4;                 // +0x1E4
     S5B0870** items_1e8;           // +0x1E8 legend markers
-    char pad_1ec[0x23c - 0x1ec];
+    C_pnl_txt* label_1ec[10];      // +0x1EC legend captions (setup 0x5AD5E0)
+    C_pnl_txt* value_214[10];      // +0x214 legend values
     C_pnl_txt* civ_23c[8];         // +0x23C per-player civ text
     C_pnl_txt* name_25c[8];        // +0x25C per-player name text
     // sizeof == 0x27C (operator new in 0x4A6730)
@@ -176,6 +179,8 @@ public:
     int SetMarkerShape_5AE130(char* name);          // 0x5AE130 marker shape
     int SetMarkerShapeX_5AE260(char* name, int a2);  // 0x5AE260 marker shape with name transform
     int MarkerLabels_5AF760(S5B0870* m);          // 0x5AF760 marker labels (returns 0 for a null marker, else 1)
+    void SetTextColor_48A840(int v);   // 0x48A840 +0x144 (linker-folded with C_mouseptr's setter)
+    void SetField148_48A850(int v);    // 0x48A850 +0x148 (folded likewise)
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);
     void SetFont1_5AE440(void* font, int h, int c);   // 0x5AE440 set +0x100 triple, redraw

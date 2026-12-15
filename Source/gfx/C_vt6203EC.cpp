@@ -37,6 +37,227 @@ public:
     Pal6203EC* field_158;         // +0x158 palette record
 };
 
+// 0x45B600 — constructor (parent, player, name, status): screen base
+// 0x4B0F30 "Vote System Dialog", vtable 0x6203EC, clear the child slots,
+// load "dlg_plbn.shp" (+0x898), the 0x208 x 0x212 dialog frame (0x4B0FA0),
+// the title (0x23C5 when player_940 is set, else 0x23C7) and the three column
+// headers; one name/latency/vote row per human player 1..8; the abstain/yes/no
+// radio buttons, the drop button (only with player_940), the chat history list
+// (+0x890, filled from the g_664524 chat ring) and the chat edit (+0x884);
+// stamp the creation time; a spectator (state 3) gets abstain/yes disabled
+// and no relabelled "Exit"; then reset the eight vote rows (0x45C2F0).
+// Original quirk kept: the -1 loop writes voter_8bc[1..8], so index 8 lands
+// on created_8dc (overwritten with the creation time further down).
+// Written over an address-suffixed view so the real screen-base ctor/dtor
+// (0x4B0F30/0x4B11A0) give the EH frame.
+#ifndef MATCHED_NATIVE
+#include "ui/S4AGetBulk.hpp"
+#include <string.h>
+class B45B600_4B0F30 {            // local view: screen base ctor/dtor and panel_ez creators
+public:
+    B45B600_4B0F30(char* name);   // 0x4B0F30
+    ~B45B600_4B0F30();            // 0x4B11A0
+    int Setup_4B0FA0(void* area, C_vt621F6C* owner, int w, int h, char* pic, int picId, int a7);
+    char* GetString_4A2180(int id);
+    int Label_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
+                     int font, int a9, int a10, int a11);
+    int Text_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
+                    int font, int a9, int a10, int a11);
+    int Button_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w,
+                      int h, int a9, int a10, int a11);
+    int Scroll_4A55F0(void* out, void* list, int w);
+    int Edit_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int x, int y, int w,
+                    int h, int font, int a11, int a12, int a13);
+    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    char pad_00[0x14];
+    int width_14;                 // +0x14
+    char pad_18[0x328 - 0x18];
+    unsigned char bevel_328[6];   // +0x328 bevel colours
+    char pad_32e[0x800 - 0x32e];
+};
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
+typedef int (__cdecl *Sprintf2_45B600)(char* dst, char* fmt);
+class C_vt6203EC_45B600 : public B45B600_4B0F30 {
+public:
+    C_vt6203EC_45B600(C_vt621F6C* parent, int player, char* name, int status);
+    int CountVoters_45BE60();
+    void SetVote_45C2F0(int player, int state);
+    void* child_800;              // +0x800
+    void* child_804;              // +0x804
+    void* child_808;              // +0x808
+    void* child_80c;              // +0x80C
+    void* arr_810[8];             // +0x810
+    void* arr_830[8];             // +0x830
+    void* buttons_850[8];         // +0x850
+    C_pnl_btn* btnAbstain_870;    // +0x870
+    C_pnl_btn* btnYes_874;        // +0x874
+    C_pnl_btn* btnNo_878;         // +0x878
+    C_pnl_btn* btnDrop_87c;       // +0x87C
+    void* field_880;              // +0x880
+    C_pnl_edit* chatEdit_884;     // +0x884
+    void* field_888;              // +0x888
+    void* field_88c;              // +0x88C
+    C_pnl_lst* list_890;          // +0x890
+    void* field_894;              // +0x894
+    T51E7F0Entry* entry_898;      // +0x898
+    int players_89c[8];           // +0x89C
+    int voter_8bc[8];             // +0x8BC
+    unsigned long created_8dc;    // +0x8DC
+    char pad_8e0[0x8e4 - 0x8e0];
+    int state_8e4[9];             // +0x8E4
+    char pad_908[0x90c - 0x908];
+    int saved_90c[9];             // +0x90C
+    char pad_930[0x938 - 0x930];
+    int humans_938;               // +0x938
+    void* log_93c;                // +0x93C
+    int player_940;               // +0x940
+    char name_944[0xa48 - 0x944]; // +0x944
+    int status_a48;               // +0xA48
+    unsigned int time_a4c;        // +0xA4C
+};
+MATCH_FUNC(0x45B600)
+C_vt6203EC_45B600::C_vt6203EC_45B600(C_vt621F6C* parent, int player, char* name, int status)
+    : B45B600_4B0F30("Vote System Dialog")
+{
+    char buf[100];
+    C_pnl_btn* group[3];
+    *(int*)this = 0x6203ec;
+    humans_938 = CountVoters_45BE60();
+    child_800 = 0;
+    child_804 = 0;
+    child_80c = 0;
+    child_808 = 0;
+    btnAbstain_870 = 0;
+    btnDrop_87c = 0;
+    btnYes_874 = 0;
+    btnNo_878 = 0;
+    player_940 = player;
+    status_a48 = status;
+    time_a4c = 0;
+    log_93c = (void*)g_664520->log_160c;
+    if (name)
+        strcpy(name_944, name);
+    else
+        name_944[0] = 0;
+    int i;
+    for (i = 0; i < 8; i++) {
+        arr_810[i] = 0;
+        arr_830[i] = 0;
+        buttons_850[i] = 0;
+        players_89c[i] = 0;
+    }
+    chatEdit_884 = 0;
+    field_888 = 0;
+    field_88c = 0;
+    field_894 = 0;
+    entry_898 = 0;
+    entry_898 = new T51E7F0Entry("dlg_plbn.shp", 0xc63a);
+    if (entry_898 == 0)
+        return;
+    if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x208, 0x212,
+                      ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
+        return;
+    if (player_940)
+        ((Sprintf2_45B600)sub_5FCE14)(buf, GetString_4A2180(0x23c5));
+    else
+        ((Sprintf2_45B600)sub_5FCE14)(buf, GetString_4A2180(0x23c7));
+    if (!Label_4A4830(this, &child_800, buf, 10, 3, width_14 - 0x14, 0x28, 1, 1, 1, 0))
+        return;
+    if (!Text_4A4570(this, &child_804, 0x333d, 0x32, 0x25, 0xbe, 0x1e, 4, 0, 1, 0))
+        return;
+    if (!Text_4A4570(this, &child_808, 0x333e, 0xf0, 0x25, 0xbe, 0x1e, 4, 0, 1, 0))
+        return;
+    if (!Text_4A4570(this, &child_80c, 0x333f, 0x140, 0x25, 0xbe, 0x1e, 4, 0, 1, 0))
+        return;
+    for (i = 1; i < 9; i++) {
+        voter_8bc[i] = -1;
+        state_8e4[i] = 1;
+        saved_90c[i] = 1;
+    }
+    int row = 0;
+    int y = 0x41;
+    for (i = 1; i < 9; i++) {
+        int id = g_6645c4->Get_422210(i);
+        if (id > 0) {
+            int st = 0;
+            for (int j = 1; j <= g_6645c4->Get9B3_4219F0(); j++) {
+                if (g_6645c4->Get_422210(j) == id)
+                    st = g_664520->PlayerState_42D580(j);
+            }
+            if (st == 2) {
+                if (!Label_4A4830(this, &arr_810[row], (char*)g_664520->PlayerName_42DB70(i), 0x32, y,
+                                  0xbe, 0x1e, 0xb, 0, 1, 0))
+                    return;
+                if (!Label_4A4830(this, &arr_830[row], "--", 0xf0, y, 0xbe, 0x1e, 0xb, 0, 1, 0))
+                    return;
+                if (!Text_4A4570(this, &buttons_850[row], 0x3330, 0x140, y, 0xbe, 0x1e, 0xb, 0, 1, 0))
+                    return;
+                state_8e4[i] = 0;
+                players_89c[row] = i;
+                voter_8bc[row] = id;
+                row++;
+                y += 0x1e;
+            }
+        }
+    }
+    if (!Text_4A4570(this, &field_88c, 0x333b, 0, 0x140, 0x5a, 0x1e, 4, 1, 1, 0))
+        return;
+    if (!Button_4A3D40(this, &btnAbstain_870, 0x23bf, 0, 0x64, 0x140, 0x82, 0x1e, 0xa, 0, 0))
+        return;
+    if (!Button_4A3D40(this, &btnYes_874, 0x3331, 0, 0xf0, 0x140, 0x82, 0x1e, 0xa, 0, 0))
+        return;
+    if (!Button_4A3D40(this, &btnNo_878, 0x23c1, 0, 0x17c, 0x140, 0x82, 0x1e, 0xa, 0, 0))
+        return;
+    group[0] = btnAbstain_870;
+    group[1] = btnYes_874;
+    group[2] = btnNo_878;
+    btnAbstain_870->SetRadioGroup_4AF400(group, 3);
+    btnYes_874->SetRadioGroup_4AF400(group, 3);
+    btnNo_878->SetRadioGroup_4AF400(group, 3);
+    btnAbstain_870->SelectRadio_4AF870();
+    if (player_940) {
+        if (!Button_4A3D40(this, &btnDrop_87c, 0x333c, 0, 0xb4, 0x1ef, 0xb4, 0x1e, 0xa, 0, 0))
+            return;
+    }
+    if (!Label_4A4830(this, &list_890, g_662be0, 0xa, 0x165, 0x1f4, 0x60, 0xa, 0, 0, 0))
+        return;
+    if (!Scroll_4A55F0(&field_880, list_890, 0x14))
+        return;
+    list_890->SetBevel_10C(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3], bevel_328[4],
+                           bevel_328[5]);
+    list_890->Clear_4BD5E0();
+    if (!Text_4A4570(this, &field_888, 0x2668, 0, 0x1c9, 0x4b, 0x1e, 4, 1, 1, 0))
+        return;
+    if (!Edit_4A4CE0(this, &chatEdit_884, g_662be0, 0x41, 0, 0x42, 0x1ce, 0x1bb, 0x17, 0xb, 1, 0, 1))
+        return;
+    chatEdit_884->SetHelp_4A21B0(0x7850, -1);
+    int n;
+    int k;
+    if (g_664524->Get_422E10()) {
+        n = g_664524->Get_438680();
+        for (k = n + 1; k < 0x32; k++)
+            list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
+        for (k = 0; k <= n; k++)
+            list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
+    } else {
+        n = g_664524->Get_438680();
+        for (k = 0; k <= n; k++)
+            list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
+    }
+    list_890->Scroll_4BBF20(7, 0, 1);
+    SetCurrChild_4A1DD0(chatEdit_884);
+    created_8dc = timeGetTime();
+    sub_4378C0(log_93c, 1, "Vote Dialog - mCreationTime %ld", created_8dc);
+    if (g_664520->PlayerState_42D580(g_664520->GetMe_42D470()) == 3) {
+        btnAbstain_870->SetDisabled_4AF980(1);
+        btnYes_874->SetDisabled_4AF980(1);
+        btnNo_878->SetText_4AF510(0, "Exit");
+    }
+    for (i = 1; i < 9; i++)
+        SetVote_45C2F0(i, 0);
+}
+#endif
+
 // 0x45BDC0 — slot +0x64: a resign command (0x17BC/0x17BD) for player 1..8
 // marks that player's vote state 4 (0x45C2F0); then the screen base handler.
 MATCH_FUNC(0x45BDC0)

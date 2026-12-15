@@ -3586,6 +3586,194 @@ int __cdecl Compare_4E0330(const void* a, const void* b)
     return 0;
 }
 
+// 0x4E03B0 — the in-game score list (rows +0x11B0): one record per player
+// slot 1..0x4219F0 whose 0x422210 player is valid: slot, player, team number
+// (allied players share the first one's), own score (+0x84 0x4A2060) and the
+// team's average score; sorted by 0x4E0330. In multiplayer the human with
+// the slowest turn timing (1000/frame time) is remembered. Each row gets
+// "[ally][enemy] name: score/team" (strings 0xC22/0xC23 by 0x4E8230/0x4E8270),
+// the player colour, font 8 (or 0xB) and the ovl2 lag icons (0x11 slowest,
+// 0x13/0x14 for a 0x42D690 lag over 500/1100); the rows above are hidden.
+struct SGScoreRec_4E03B0 { int slot_0; int player_4; int team_8; int score_c; int team_score_10; };
+extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
+                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
+extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
+// WIP (full logic; frame and size close: 1680 vs 1669 B): register/slot
+// allocation differs throughout. The original splits `this` (ebx in the
+// first loop, reloaded from [esp+0x14] mid row loop, ebx then = lag frame),
+// keeps count in ebp between the loops (`xor ebp,ebp` init, `mov ebp,[count]`
+// after each loop), the best-timing value in ebx with an ebp 8-countdown, and
+// the zero constant in edi; ours keeps `this` in ebx throughout. Writing the
+// lag frame as `f = 0x14; if (lag <= 1100) f = 0x13;` gives the original's
+// branchy select and moves `this` to memory, but shifts the rest (worse score).
+// Also open: k = 1 is stored after the loop guard in the original.
+WIP_FUNC(0x4E03B0)
+void C_scr_game::ShowScores_4E03B0()
+{
+#ifndef MATCHED_NATIVE
+    SGScoreRec_4E03B0 recs[9];
+    char text[0x200];
+    char name[0x20];
+    char ally[0x20];
+    char enemy[0x20];
+    int color;
+    int shade;
+    int i;
+    int j;
+    int k;
+    int n;
+    int id;
+    int other;
+    int team;
+    int count;
+    int slowest;
+    int first;
+    int* font;
+    int lagIcon;
+    int lagFrame;
+    int slowIcon;
+    int slowFrame;
+    SGPnl** out;
+    team = 0;
+    for (i = 0; i < 9; i++) {
+        recs[i].slot_0 = 0;
+        recs[i].player_4 = 0;
+        recs[i].team_8 = 0;
+        recs[i].score_c = 0;
+        recs[i].team_score_10 = 0;
+    }
+    count = 0;
+    k = 1;
+    for (i = 1; i <= g_6645c4->Get9B3_4219F0(); i++) {
+        id = g_6645c4->Get_422210(k);
+        if (id > 0 && id < game_1200->count_48) {
+            count++;
+            if (recs[k - 1].team_8 == 0) {
+                team++;
+                recs[k - 1].team_8 = team;
+            }
+            recs[k - 1].slot_0 = i;
+            recs[k - 1].player_4 = id;
+            recs[k - 1].team_score_10 = recs[k - 1].score_c =
+                game_1200->objs_4c[id]->score_84->Get_4A2060();
+            n = 1;
+            if (game_1200->objs_4c[id]->b154) {
+                for (j = 1; j < game_1200->count_48; j++) {
+                    if (j != id && !game_1200->objs_4c[id]->M_4AD440(j)
+                        && !game_1200->objs_4c[j]->M_4AD440(id) && game_1200->objs_4c[j]->b154) {
+                        recs[k - 1].team_score_10 += game_1200->objs_4c[j]->score_84->Get_4A2060();
+                        n++;
+                    }
+                }
+                for (j = 1; j <= g_6645c4->Get9B3_4219F0(); j++) {
+                    if (j != i) {
+                        other = g_6645c4->Get_422210(j);
+                        if (other > 0 && other < game_1200->count_48
+                            && !game_1200->objs_4c[id]->M_4AD440(other)
+                            && !game_1200->objs_4c[other]->M_4AD440(id)
+                            && game_1200->objs_4c[other]->b154 && recs[j - 1].team_8 == 0)
+                            recs[j - 1].team_8 = recs[k - 1].team_8;
+                    }
+                }
+            }
+            recs[k - 1].team_score_10 /= n;
+            k++;
+        }
+    }
+    sub_5FF9BF(recs, count, sizeof(SGScoreRec_4E03B0), Compare_4E0330);
+    slowest = 0;
+    if (g_6645c4->Get9AA_4217C0()) {
+        unsigned best = 11;
+        for (i = 0; i < 8; i++) {
+            if (recs[i].player_4 && recs[i].slot_0
+                && g_664520->PlayerState_42D580(recs[i].slot_0) == 2) {
+                int s = recs[i].slot_0;
+                unsigned t = g_664520->turnTiming_15f8->playerFrame_1bc[s];
+                unsigned v;
+                if (t > 999)
+                    v = 1;
+                else if (t < 10)
+                    v = 100;
+                else
+                    v = 1000 / t;
+                if (v < best) {
+                    slowest = s;
+                    best = v;
+                }
+            }
+        }
+    }
+    first = 15 - count;
+    out = &rows_11b0[first];
+    for (i = 0; i < count; i++) {
+        if (!rows_11b0[i])
+            break;
+        if (!recs[i].player_4) {
+            rows_11b0[i]->V_14(0);
+            continue;
+        }
+        name[0] = 0;
+        if (g_664520->PlayerName_42DB70(recs[i].slot_0))
+            strcpy(name, (char*)g_664520->PlayerName_42DB70(recs[i].slot_0));
+        if (!name[0])
+            strcpy(name, (char*)game_1200->objs_4c[recs[i].player_4]->f98);
+        GetString_4A2140(0xc22, ally, 0x1e);
+        GetString_4A2140(0xc23, enemy, 0x1e);
+        if (Check_4E8230(recs[i].player_4)) {
+            if (Get_4E8270(recs[i].player_4))
+                sub_5FCE14(text, "%s%s %s: %d/%d", ally, enemy, name, recs[i].score_c,
+                           recs[i].team_score_10);
+            else
+                sub_5FCE14(text, "%s %s: %d/%d", enemy, name, recs[i].score_c,
+                           recs[i].team_score_10);
+        } else if (Get_4E8270(recs[i].player_4))
+            sub_5FCE14(text, "%s %s: %d/%d", ally, name, recs[i].score_c, recs[i].team_score_10);
+        else
+            sub_5FCE14(text, "%s: %d/%d", name, recs[i].score_c, recs[i].team_score_10);
+        sub_4D6FC0(game_1200->objs_4c[recs[i].player_4]->color_158->id_4, &color, &shade);
+        if (game_1200->objs_4c[recs[i].player_4]->state_a2 != 2) {
+            if (!g_6645c4->Get9AA_4217C0())
+                goto normal;
+            int st = g_664520->PlayerState_42D580(recs[i].slot_0);
+            if ((st == 2 || st == 4) && !g_6645c4->array_1095[recs[i].slot_0])
+                goto normal;
+        }
+        font = (int*)g_6645c4->Font_41F6A0(8);
+        goto draw;
+    normal:
+        font = (int*)g_6645c4->Font_41F6A0(0xb);
+    draw:
+        lagIcon = 0;
+        slowIcon = 0;
+        lagFrame = 0;
+        slowFrame = 0;
+        if (g_6645c4->Get9AA_4217C0() && g_664520->PlayerState_42D580(recs[i].slot_0) == 2) {
+            unsigned lag = g_664520->M_42D690(recs[i].slot_0);
+            if (recs[i].slot_0 == slowest) {
+                slowIcon = (int)shape_1054;
+                slowFrame = 0x11;
+            }
+            if (lag > 500) {
+                lagIcon = (int)shape_1054;
+                if (lag > 1100)
+                    lagFrame = 0x14;
+                else
+                    lagFrame = 0x13;
+            }
+        }
+        (*out)->M_4B6F80(5, text, color, shade, font[0], font[1], font[2], lagIcon, lagFrame,
+                         slowIcon, slowFrame);
+        out++;
+    }
+    for (i = 0; i < first; i++)
+        if (rows_11b0[i])
+            rows_11b0[i]->V_14(0);
+    for (i = first; i < 15; i++)
+        if (rows_11b0[i])
+            rows_11b0[i]->V_14(1);
+#endif
+}
+
 // 0x4E0A40 — minimap mode 2 info: count the current player's objects by
 // class/id into 13 buckets, show the three resource rows (+0x11E8/+0x11E4/
 // +0x11E0, strings 0x5014..0x5016) when the player has +0xA1C, then one row

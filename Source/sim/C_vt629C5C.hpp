@@ -305,9 +305,10 @@ public:
 
 // A unit's +0x6C action (C_vt61D5A8 accessors).
 class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); int M_417220(int id); void Candidates_417040(int player, int* ids, int* n, int max); };
-// World +0x1E4 object (0x5E2CF0): 0x440760 estimates a fight between two id lists
-// (body in gfx/free_gfx.cpp as a stdcall; called as a member from 0x5815E0).
-class T5E2CF0Obj1E4 { public: void Estimate_440760(int* a, int na, int* b, int nb, float* oa, float* ob); };
+// World +0x1E4 object (0x5E2CF0), the formation planner: 0x440760 estimates a
+// fight between two id lists (body in gfx/free_gfx.cpp as a stdcall; called as
+// a member from 0x5815E0).
+#include "game/T5E2CF0Obj1E4.hpp"
 // Get_410F20's result seen as a unit (vtable calls; 0x581510/0x580950).
 class T629C5CUnit : public C_vt61CE24 {
 public:

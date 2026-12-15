@@ -150,8 +150,8 @@
   ],
   "module": "app",
   "region": "app",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/app/C_vt61C524.cpp"
  },
  {
   "address": "0x402110",
@@ -180,8 +180,8 @@
   "slot_classes": [],
   "module": "app",
   "region": "app",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/app/C_vt61C524.cpp"
  },
  {
   "address": "0x402850",
@@ -8380,7 +8380,7 @@
   ],
   "module": "app",
   "region": "app",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/app/C_vt61D890.cpp"
  },
  {
@@ -9097,7 +9097,7 @@
   ],
   "module": "app",
   "region": "app",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/app/C_vt61D890.cpp"
  },
  {
@@ -11440,7 +11440,7 @@
   "slot_classes": [],
   "module": "app",
   "region": "app",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/app/C_vt61DF78.cpp"
  },
  {
@@ -21167,8 +21167,8 @@
   "slot_classes": [],
   "module": "game",
   "region": "game",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/game/C_vt61E8A0.cpp"
  },
  {
   "address": "0x43B150",
@@ -22382,8 +22382,8 @@
   "slot_classes": [],
   "module": "game",
   "region": "game",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/game/free_game.cpp"
  },
  {
   "address": "0x4400F0",
@@ -22396,8 +22396,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/game/free_game.cpp"
  },
  {
   "address": "0x440720",
@@ -23874,8 +23874,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
  },
  {
   "address": "0x4474F0",
@@ -24844,8 +24844,8 @@
   ],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_vt61FD48.cpp"
  },
  {
   "address": "0x44EA30",
@@ -25300,8 +25300,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
  },
  {
   "address": "0x456310",
@@ -25594,8 +25594,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
  },
  {
   "address": "0x457460",
@@ -25689,8 +25689,8 @@
   "slot_classes": [],
   "module": "ui",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
  },
  {
   "address": "0x459090",
@@ -26112,8 +26112,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_vt6203EC.cpp"
  },
  {
   "address": "0x45BDA0",
@@ -28889,8 +28889,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_cluster_465B10.cpp"
  },
  {
   "address": "0x4670E0",
@@ -28987,8 +28987,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_cluster_465B10.cpp"
  },
  {
   "address": "0x467D60",
@@ -29085,8 +29085,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_cluster_465B10.cpp"
  },
  {
   "address": "0x468CF0",
@@ -30533,8 +30533,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_vt620A64.cpp"
  },
  {
   "address": "0x46D390",
@@ -30589,8 +30589,8 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/gfx/C_vt620A64.cpp"
  },
  {
   "address": "0x46DCE0",
@@ -30957,8 +30957,8 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_vt620A64.cpp"
  },
  {
   "address": "0x471A90",
@@ -36602,8 +36602,8 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/gfx/C_vt620A64.cpp"
  },
  {
   "address": "0x489C60",
@@ -38566,8 +38566,8 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/app/C_vt61CE24.cpp"
  },
  {
   "address": "0x4915B0",
@@ -40734,7 +40734,7 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/ui/C_cluster_49B030.cpp"
  },
  {
@@ -56169,7 +56169,7 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/ui/C_vt6237E0.cpp"
  },
  {
@@ -56322,7 +56322,7 @@
   ],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/ui/C_vt6237E0.cpp"
  },
  {
@@ -56338,7 +56338,7 @@
   ],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/ui/C_vt6237E0.cpp"
  },
  {
@@ -56924,7 +56924,7 @@
   ],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/ui/C_vt6239A8.cpp"
  },
  {
@@ -57757,8 +57757,8 @@
   ],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/ui/C_vt623BA8.cpp"
  },
  {
   "address": "0x4CC4F0",
@@ -57787,8 +57787,8 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/ui/C_vt623C5C.cpp"
  },
  {
   "address": "0x4CCAD0",
@@ -60268,8 +60268,8 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/ui/C_scr_game.cpp"
  },
  {
   "address": "0x4E0A40",
@@ -63088,8 +63088,8 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/ui/C_vt6258F8.cpp"
  },
  {
   "address": "0x4F6610",
@@ -80073,7 +80073,7 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/C_cluster_55FA40.cpp"
  },
  {
@@ -81631,8 +81631,8 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/sim/C_cluster_55FA40.cpp"
  },
  {
   "address": "0x569BC0",
@@ -84643,7 +84643,7 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/C_cluster_580060.cpp"
  },
  {
@@ -93198,8 +93198,8 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/sim/C_vt62C064.cpp"
  },
  {
   "address": "0x5ADE20",

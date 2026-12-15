@@ -402,7 +402,7 @@ public:
     void MarkDoneRows_455590();
     void SplitLabels_4556E0();
     void M_455930();
-    void M_455D00();
+    void AlignColumns_455D00();
     int FindItem_459C90(int id, int kind);
     int SumBoxes_456310(TTechReqList* list);
     int BoxCount_456360(int id);
@@ -427,7 +427,7 @@ public:
                  int* colRec, S595470Rec* rec);   // 0x457460
     int CanPlaceTech_4575E0(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
                  int* colRec, S595420* rec);      // 0x4575E0
-    int M_456FD0(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
+    int PlaceUnit_456FD0(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595470Rec* a10);   // 0x456FD0 place a unit
     int PlaceTech_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595420* a10);

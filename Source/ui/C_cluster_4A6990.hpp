@@ -24,18 +24,26 @@ public:
         char* list_4;                     // +0x04 next node (raw walk in 0x4A6A90)
         C_cluster_4A6990* field_04;       // +0x04 next node
     };
-    int field_08;                         // +0x08
-    int field_0c;                         // +0x0C
+    int field_08;                         // +0x08 link kind to the +0x04 node (1..3, 0x48F990)
+    int field_0c;                         // +0x0C mode (2 = waypoint path)
     S4A6Child* entry_10;                  // +0x10 current path entry
     int entryId_14;                         // +0x14 entry id (-1 none)
     int step_18;                         // +0x18 step index
-    int state_1c;                         // +0x1C state
-    int field_20;                         // +0x20
-    int field_24;                         // +0x24
-    int field_28;                         // +0x28
+    int state_1c;                         // +0x1C state (2 moving, 4/5 done, 6 failed)
+    union {
+        int field_20;                     // +0x20
+        float range_20;                   //       arrival range (0x48F990)
+    };
+    int field_24;                         // +0x24 target object id (-1 none)
+    union {
+        int field_28;                     // +0x28
+        float wait_28;                    //       wait time left (0x48F950/0x48F990)
+    };
     int field_2c;                         // +0x2C
     int categoryMask_30;                         // +0x30 category mask (0x6221BC bits)
 
+    C_cluster_4A6990();                       // 0x4A6930 (ctor used by `new`, 0x48F990)
+    ~C_cluster_4A6990();                      // 0x4A6980 (jmp to the 0x4A6990 reset)
     void Reset_4A6990();                      // reset
     C_cluster_4A6990* LastNode_4A6A30();         // last node of the +0x04 chain
     int HasMoreSteps_4A6A50();

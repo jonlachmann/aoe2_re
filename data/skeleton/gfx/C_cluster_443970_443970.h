@@ -21,7 +21,7 @@ public:
     void method_012();  // sub_4B9D20 [matched] — Source/ui/C_vt6230B0.cpp
     void method_013();  // sub_4B9E20 [matched] — Source/gfx/C_cluster_443970.cpp
     void method_014();  // sub_4B9F70 [matched] — Source/ui/C_vt621F6C.cpp
-    void method_015();  // sub_4CC540 [lifted]
+    void method_015();  // sub_4CC540 [matched] — Source/ui/C_vt623C5C.cpp
     void method_016();  // sub_4D6930 [matched] — Source/ui/C_scr_cred.cpp
     void method_017();  // sub_5A5C50 [matched] — Source/sim/C_tpnl_btn.cpp
     void method_018();  // sub_5A68A0 [matched] — Source/sim/C_tpnl_inv.cpp

@@ -571,7 +571,7 @@ int C_vt620A64::Update_46B270()
         flags_FC &= ~g_620958[8];
     }
     int oldCount = count_D0;
-    M_46CE10(1);
+    Refresh_46CE10(1);
     ((C_cluster_46BF90*)this)->SaveValues_472930();
     if (form_F0)
         form_F0->MinRange_467EB0();
@@ -600,7 +600,7 @@ int C_vt620A64::Update_46B270()
                 return 0;
         } else if (order_33C == 9) {
             if (pending_F4 == 1)
-                M_4712D0(&relayout);
+                AttackStep_4712D0(&relayout);
             else if (Step_470EA0(&relayout) == 1)
                 return 0;
         } else if (Attack_471A90(&relayout) == 1) {
@@ -1262,6 +1262,132 @@ int C_vt620A64::FormType_46CDF0()
 }
 #pragma function(memcpy)
 
+// 0x46CE10 — recompute the group statistics. Members that are gone, have no
+// AI, are dead (hp < 1) or belong to another player leave the group (0x46BE70;
+// a found unit is stopped). Each live member adds its target candidates
+// (0x417040 into +0x3B8/+0x480); unless `force` or the owner's +0x04 is 0 it
+// leaves the group when it is more than 20 (x/z) from its formation slot.
+// The rest sum into the centre (+0x100) and the radius / speed / range
+// extremes (+0x110..+0x12C, 0x465860, unit slots +0x118 / +0x128; the
+// positive-range minimum is kept twice, +0x120 and +0x128), the selected flag
+// (+0x398) and the per-member idle timers (+0x3A0, reset in action 600).
+// Then the speed (slot +0x2C, /1.2 with flag 9), the idle timer +0x39C, the
+// ranged flag +0x368 (re-attack the order-9 target when it drops), the rank
+// groups (0x46A570) and the vote (0x46B080).
+#include "app/C_vt61D890.hpp"
+static inline void Div46CE10(Vector3& v, float d) { v.x /= d; v.y /= d; v.z /= d; }
+extern float g_6209e4;   // 1.2f
+static inline void Add46CE10(Vector3& s, const Vector3& v) { float a = v.x; s.x += a; float b = v.y; s.y += b; float c = v.z; s.z += c; }
+MATCH_FUNC(0x46CE10)
+void C_vt620A64::Refresh_46CE10(char force)
+{
+    ((TUGVec*)&goal_100)->Zero();
+    int n = 0;
+    centre_y_10C = 0.0f;
+    radius_max_110 = 0.0f;
+    radius_min_114 = 0.0f;
+    attack_range_11C = 0.0f;
+    range_min_pos_120 = 0.0f;
+    range_max_124 = 0.0f;
+    range_min_pos_128 = 0.0f;
+    spacing_118 = 0.0f;
+    width_12C = 0.0f;
+    float speed = 0.0f;
+    selected_398 = 0;
+    int busy = 0;
+    target_count_480 = 0;
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u && u->AI_52BDA0() && !(u->hp_30 < 1.0f)
+            && u->owner_0c->field_9c == player_C8) {
+            ((C_vt61D890*)u->AI_52BDA0())->CollectTargets_417040(-1, targets_3B8, &target_count_480, 0x32);
+            if ((force == 1 || !((S48F970Get*)u->owner_0c)->Get_48F970()) && form_F0) {
+                int s = form_F0->Find_465BB0(ids_D8[i]);
+                if (s != -1) {
+                    Vector3 d;
+                    TFormSlot* sl = form_F0->slots_0c;
+                    d = u->CopyE4_407CB0() - sl[s].pos_1c;
+                    d.y = 0.0f;
+                    if (d.Magnitude() > 20.0f) {
+                        if (Remove_46BE70(ids_D8[i]) == 1) {
+                            u->Stop_48F830();
+                            i--;
+                        }
+                        continue;
+                    }
+                }
+            }
+            n++;
+            Add46CE10(*(Vector3*)&goal_100, u->CopyE4_407CB0());
+            float r = sub_465860(u);
+            width_12C += r;
+            if (i == 0 || r > radius_max_110)
+                radius_max_110 = r;
+            if (i == 0 || r < radius_min_114)
+                radius_min_114 = r;
+            if (i == 0 || u->Get_48E2D0() < speed)
+                speed = u->Get_48E2D0();
+            if (i == 0 || u->F_474800() < attack_range_11C)
+                attack_range_11C = u->F_474800();
+            if (i == 0 || u->F_474800() > range_max_124)
+                range_max_124 = u->F_474800();
+            if (u->F_474800() > 0.0f && (i == 0 || u->F_474800() < range_min_pos_120))
+                range_min_pos_120 = u->F_474800();
+            if (u->F_474800() > 0.0f && (i == 0 || u->F_474800() < range_min_pos_128))
+                range_min_pos_128 = u->F_474800();
+            if (u->selected_36 == 1)
+                selected_398 = 1;
+            if (u->Get_52BC80() == 1)
+                busy = 1;
+            if (((C_vt61D890*)u->AI_52BDA0())->Action_5BF820() == 600)
+                vals_3A0[i] = 0;
+            else
+                vals_3A0[i] += World()->delta_sec_a8;
+            if (u->inside_obj_20)
+                u->Stop_48F830();
+        } else {
+            if (Remove_46BE70(ids_D8[i]) == 1) {
+                if (u)
+                    u->Stop_48F830();
+                i--;
+            }
+        }
+    }
+    if (n > 0) {
+        Div46CE10(*(Vector3*)&goal_100, (float)n);
+        centre_y_10C /= (float)n;
+    }
+    double size = radius_max_110 * 2.0f;
+    spacing_118 = size;
+    width_12C = (width_12C + radius_max_110) * 2.0f;
+    path_130.max_40 = (float)count_D0 * size;
+    unsigned* f = &flags_FC;
+    if ((g_620958[9] & *f) > 0)
+        SetPathZ_2C(speed / g_6209e4);
+    else
+        SetPathZ_2C(speed);
+    if (busy == 1)
+        field_39C = 0;
+    else
+        field_39C += World()->delta_sec_a8;
+    int was = field_368;
+    field_368 = 0;
+    if (pending_F4 == 1) {
+        if (range_max_124 > 1e-7f)
+            field_368 = 1;
+        else
+            field_368 = 0;
+    }
+    ranks_174.Update_46A570();
+    if (was == 1 && field_368 == 0 && order_33C == 9 && target_34C != -1) {
+        C_vt61CE24* t = World()->GetObject_5EA420(target_34C);
+        if (t)
+            M_46E2D0(t, t->world_x_38, t->world_y_3c);
+    }
+    if (Check_94(1) == 1)
+        Vote_46B080();
+}
+
 // 0x46D390 — head for the member nearest (x/z) to the goal +0x100 (or the
 // goal itself when there is none): clear the path, set it through slot
 // +0x08, re-aim (0x46D500) and flag 0x620980.
@@ -1354,6 +1480,102 @@ void C_vt620A64::GoAhead_46D640(float k)
         v = t->CopyE4_407CB0();
         path_130.Clear_469AB0();
         SetGoal_08(v);
+    }
+}
+
+// 0x46D7B0 — head for a member ahead of the group: the point k along the
+// heading +0x10 from +0x04; members within half the largest member size
+// (+0x118) of the centre (mean position, or +0x04 when slot +0x94 says no)
+// across the heading's main axis are collected in g_66ccd8, the one nearest
+// to the point wins (else the overall nearest); a lone stance-8 leader
+// that can stand at the centre (unit slot +0x130) just goes there.
+extern int g_66ccd8[];
+MATCH_FUNC(0x46D7B0)
+void C_vt620A64::M_46D7B0(float k)
+{
+    int n = 0;
+    TUGVec sum;
+    Vector3 p = *(Vector3*)&dir_10;
+    p.x *= k;
+    p.y *= k;
+    p.z *= k;
+    p += *(Vector3*)pos_04;
+    int i;
+    for (i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u)
+            Add46D500(sum, u->CopyE4_407CB0());
+    }
+    float fn = (float)count_D0;
+    sum.x /= fn;
+    sum.y /= fn;
+    sum.z /= fn;
+    if (!Check_94(1))
+        *(Vector3*)&sum = *(Vector3*)pos_04;
+    if (active_stance_F8 == 8 && nearest_B8
+        && nearest_B8->CanStand_48D680(sum.x, sum.z, ids_D8, count_D0) == 1) {
+        SetGoal_08(*(Vector3*)&sum);
+        return;
+    }
+    char horiz = 1;
+    if (fabs(((Vector3*)&dir_10)->x) < fabs(((Vector3*)&dir_10)->z))
+        horiz = 0;
+    int bestId = -1;
+    float best = 3.4028235e38f;
+    for (i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        float off;
+        if (horiz == 1)
+            off = fabs(u->CopyE4_407CB0().z - sum.z);
+        else
+            off = fabs(u->CopyE4_407CB0().x - sum.x);
+        if (off < *(float*)&field_118 * 0.5f)
+            g_66ccd8[n++] = u->id_04;
+        Vector3 d;
+        d = u->CopyE4_407CB0() - p;
+        d.y = 0.0f;
+        if (d.Magnitude() < best) {
+            bestId = u->id_04;
+            best = d.Magnitude();
+        }
+    }
+    int sel = -1;
+    if (n == 1)
+        sel = g_66ccd8[0];
+    float side = 3.4028235e38f;
+    if (n > 0) {
+        float near_ = 3.4028235e38f;
+        for (i = 0; i < n; i++) {
+            C_vt61CE24* u = World()->GetObject_5EA420(g_66ccd8[i]);
+            if (!u)
+                continue;
+            Vector3 d;
+            d = u->CopyE4_407CB0() - p;
+            d.y = 0.0f;
+            if (d.Magnitude() < near_) {
+                near_ = d.Magnitude();
+                sel = g_66ccd8[i];
+                side = (float)sqrt((u->CopyE4_407CB0().z - sum.z) * (u->CopyE4_407CB0().z - sum.z)
+                    + (u->CopyE4_407CB0().x - sum.x) * (u->CopyE4_407CB0().x - sum.x));
+            }
+        }
+    }
+    C_vt61CE24* t = World()->GetObject_5EA420(sel);
+    float m;
+    if (t) {
+        Vector3 d;
+        d = t->CopyE4_407CB0() - p;
+        m = (float)sqrt(d.x * d.x + d.z * d.z);
+    }
+    if (!t || (n == 0 && t->master_08->collision_x_34 * 2.0f < side && m > best)) {
+        sel = bestId;
+        t = World()->GetObject_5EA420(sel);
+    }
+    if (sel != -1 && t) {
+        path_130.Clear_469AB0();
+        SetGoal_08(t->CopyE4_407CB0());
     }
 }
 
@@ -3000,6 +3222,7 @@ struct TUGA8 { char pad_00[0x10]; int field_10; };
 class TUGPlanner {
 public:
     void M_43FAC0(C_vt620A64* g, int* ids, int n, C_vt61CE24* t, TFormSaved* out, int a6, float r);
+    void M_4400F0(C_vt620A64* g, C_vt620A64* target, TFormSaved* out, int a4, float r);
 };
 struct TUGEffect { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
 class TUGMaster2 { public: char pad_00[0x6d]; char byte_6d; };
@@ -3168,6 +3391,173 @@ int C_vt620A64::Step_470EA0(int* done)
     return 1;
 }
 #pragma function(memcpy)
+
+// 0x4712D0 — per-tick attack step (slot +0xA8 caller 0x46B270, `done` set when
+// finished). Target: object +0x34C (+0x350 == 1) or group +0x34C (== 2). With
+// the target gone, clear the slot kinds (candidates left) or walk to +0x354,
+// re-adopt the stance and stop. The distance is to the object (minus half
+// +0x118) or the group's picked member / centre, -2 unless ranged (+0x368).
+// The first rank group decides (0x46A520, 0x469E10) whether the group is in
+// place (slot +0x80, flag 0x620964); a far target is chased (0x46E2D0), a
+// moved one (> 0.1 from +0x354) is re-walked (0x46DEF0) unless the lead can
+// attack it (unit slot +0xFC). Flag 0x620968 re-plans the formation
+// (world +0x1E4 planner 0x43FAC0 / 0x4400F0). In place, members whose AI
+// accepts the target (AI slot +0x4C) and stand at their slot (<= 1 or within
+// range) attack it (unit slots +0x258, +0xA0).
+// WIP (1984 vs 1976 B, ~126 diff lines, logic and calls complete): (1) the
+// lost-target tails cross-jump the other way (orig: walk arm after the
+// return, `jmp` back into the clear arm's tail; ours: clear arm jumps into
+// the walk arm's tail) - no if/else, goto or duplicated-tail spelling flips
+// it; (2) the 0x469E10 radius argument is reloaded with fld/fstp only via the
+// `(float)(r * 1.0)` stand-in (plain / Radius() / inline getter CSE it into a
+// spill); (3) `test` operand order on the 0x620964 checks (flags vs global;
+// both spellings canonicalise the same) and eax/ecx picks in the
+// `flags |= 0x620964` arms. The three-arm in-place block, indexed slot loop
+// and `int id = e->ids_D8[0]` fixed the t/e register roles. permute: no gain.
+WIP_FUNC(0x4712D0)
+int C_vt620A64::AttackStep_4712D0(int* done)
+{
+    if (pending_F4 == 0)
+        return 1;
+    C_vt61CE24* lead = World()->GetObject_5EA420(ids_D8[0]);
+    if (!lead)
+        return 0;
+    C_vt61CE24* t = 0;
+    if (field_350 == 1)
+        t = World()->GetObject_5EA420(target_34C);
+    C_vt620A64* e = 0;
+    if (field_350 == 2)
+        e = (C_vt620A64*)World()->FindEffect_5EB0F0(target_34C);
+    if ((!t && field_350 == 1) || (!e && field_350 == 2)) {
+        if (target_count_480 > 0) {
+            if (form_F0) {
+                TFormSlot* sl = form_F0->slots_0c;
+                for (int i = 0; i < form_F0->count_04; i++)
+                    sl[i].kind_2c = 0;
+            }
+            Reset_471BE0();
+            M_46C980(active_stance_F8);
+            *done = 0;
+            return 0;
+        }
+        float r = range_360;
+        Vector3 p = *(Vector3*)pos_354;
+        Reset_471BE0();
+        M_46DEF0(0, p.x, p.z, r, 0);
+        M_46C980(active_stance_F8);
+        *done = 0;
+        return 0;
+    }
+    float dist = 3.4028235e38f;
+    if (t && field_350 == 1) {
+        dist = t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - spacing_118 * 0.5f;
+    } else if (e && field_350 == 2) {
+        C_vt61CE24* m = World()->GetObject_5EA420(e->Pick_46C1B0((Vector3*)pos_04, -1, -1, 0, 0));
+        Vector3 d;
+        if (m)
+            d = m->CopyE4_407CB0() - *Pos_04();
+        else
+            d = *e->Pos_04() - *Pos_04();
+        dist = (float)sqrt(d.z * d.z + d.x * d.x);
+    }
+    if (field_368 == 0)
+        dist -= 2.0f;
+    C_cluster_469D80* rk = ranks_174.Best_46A520(0);
+    if (!(rk->radius_1c < dist) && (flags_FC & g_620964) <= 0) {
+        int in = rk->InRange_469E10(t, (float)(rk->radius_1c * 1.0), 0.0f);
+        if (Done_488680() == 1 && in == 1) {
+            slot_32();
+            flags_FC |= g_620964;
+        } else if (Done_488680() == 0 && M_4886C0() == 0 && in == 1) {
+            slot_32();
+            flags_FC |= g_620964;
+        } else if (field_368 == 0) {
+            slot_32();
+            flags_FC |= g_620964;
+        }
+    } else if (Done_488680() == 0 && rk->radius_1c < dist) {
+        if (field_368 != 1 && !(dist > 1.0f)) {
+            if ((flags_FC & g_620964) <= 0)
+                flags_FC |= g_620964;
+            slot_32();
+        } else {
+            if (t) {
+                M_46E2D0(t, t->CopyE4_407CB0().x, t->CopyE4_407CB0().z);
+                return 0;
+            }
+            if (!e)
+                return 0;
+            int id = e->ids_D8[0];
+            C_vt61CE24* m = World()->GetObject_5EA420(id);
+            if (!m)
+                return 0;
+            M_46E2D0(m, m->CopyE4_407CB0().x, m->CopyE4_407CB0().z);
+            return 0;
+        }
+    }
+    if ((flags_FC & g_620964) <= 0 && field_350 == 1 && t) {
+        Vector3 d;
+        d = t->CopyE4_407CB0() - *(Vector3*)pos_354;
+        if ((float)sqrt(d.x * d.x + d.z * d.z) > 0.1f) {
+            char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
+            if (c == 0xf || (c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d)) {
+                M_46E2D0(t, t->CopyE4_407CB0().x, t->CopyE4_407CB0().z);
+                return 0;
+            }
+            M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
+            return 0;
+        }
+    }
+    if (Done_488680() == 1)
+        *done = 1;
+    else if (M_4886C0() == 0 && (flags_FC & g_620964) <= 0) {
+        unsigned* f = &flags_FC;
+        *f |= g_620964;
+    }
+    if ((flags_FC & g_620964) > 0 && (flags_FC & g_620968) > 0) {
+        {
+            unsigned* f = &flags_FC;
+            *f &= ~g_620968;
+        }
+        TFormSaved* sv = (TFormSaved*)saved_340;
+        TUGPlanner* planner = (TUGPlanner*)World()->obj_1e4;
+        if (field_350 == 1)
+            planner->M_43FAC0(this, ids_D8, count_D0, t, sv, orders_A8->field_10, 0.0f);
+        else
+            planner->M_4400F0(this, e, sv, orders_A8->field_10, 0.0f);
+        if (!saved_340[2] || sv->count_00 <= 0) {
+            Vector3 p = *(Vector3*)pos_354;
+            Reset_471BE0();
+            M_46DEF0(0, p.x, p.z, 0, 0);
+            return 0;
+        }
+        SetFormation_46FDE0(sv);
+        StopDropped_471C30();
+        Path_471CB0();
+        *done = 0;
+    }
+    if ((flags_FC & g_620964) > 0 && form_F0) {
+        TFormSlot* s = form_F0->slots_0c;
+        if (s) {
+            for (int k = 0; k < form_F0->count_04; k++) {
+                C_vt61CE24* u = World()->GetObject_5EA420(s[k].id_00);
+                if (u && u->AI_52BDA0() && CanJoin_46C4B0(s[k].id_00)
+                    && ((C_vt61D890*)u->AI_52BDA0())->AcceptsTarget_4C((S413Obj*)t)) {
+                    Vector3 d;
+                    d = s[k].pos_1c - u->CopyE4_407CB0();
+                    float m = (float)sqrt(d.x * d.x + d.z * d.z);
+                    if (!(m > 1.0f) || u->F_474800() > m) {
+                        if (u->M_408C00() != 9 && field_350 == 1 && t) {
+                            u->Halt_48F170();
+                            u->M_408060(t, t->world_x_38, t->world_y_3c, t->world_z_40);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 // 0x471A90 — attack the +0x34C target: done when slot +0x78 says so and the
 // target is gone or out of +0x360 range; otherwise order every unit at it
@@ -3738,3 +4128,478 @@ void C_vt620A64::M_488900()
     if (Check_94(1) == 1)
         Set_98(1, 0);
 }
+
+#ifndef MATCHED_NATIVE
+// 0x488930 — per-tick path following of the +0xA8 order list (Tick_488850):
+// count down the order's wait timer; then (at most 20 passes) take the order's
+// path (+0x10, else by id), advance its step and update the state: 4/5 at the
+// end of the path pops to the next order (link kind 1/2/3); 2 replans the
+// leg to the current waypoint (quadtree 0x483F00, short-range 0x4A7720, a
+// straight line when the way is clear, else the 0x66FA50 tile search) into a
+// new order node pushed in front. Then steer one step towards the waypoint:
+// scan the line for blocking units (0x48BAF0) and turn the heading.
+extern unsigned int g_62187c;     // order category bit 0 (1)
+extern unsigned int g_621880;     // order category bit 1 (2)
+extern unsigned int g_621884;     // order category bit 2 (4)
+extern int g_64d4dc;              // use the short-range planner 0x4A7720
+extern int g_64d4e0;              // use the quadtree planner 0x483F00
+extern int g_64d4e4;              // use the tile search 0x4A83B0
+extern int g_66e3fc;              // exclusion list count (0x48BD20)
+extern int g_66dfe4[128];         // exclusion list
+extern double g_61c590;           // |d| epsilon (1e-7f)
+struct THit_488930 { char pad_00[8]; C_vt61CE24* obj_08; };
+extern THit_488930* g_66e380[];   // scan hits (count g_66e3f4)
+void Clear_48BD10();
+unsigned char __cdecl AddExclude_48BD20(C_vt61CE24* u);
+void Smooth_48BD90(C_vt61CE24* obj, TPtList_4A6E60* path);
+extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
+                              int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
+                              int a12, int a13);
+class TUGPath_488930 : public TPtList_4A6E60 {
+public:
+    Vector3 At_4A6EE0(int i);
+    int PushFrontV_4A6F50(const Vector3& p);
+    int AppendV_4A6FF0(const Vector3& p);
+};
+class TUGPlayer_488930 {
+public:
+    int M_4AB200(int v);
+    void Inc_4AB240();
+};
+struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+static inline float Z488930(const Vector3& v) { return v.z; }
+static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z; return (float)sqrt(v.x * v.x + (z * z + y * y)); }
+#define ORD ((TUGOrder*)orders_A8)
+#define POS (*(Vector3*)pos_04)
+// WIP: 4880 vs 4910 B, logic and call sequence complete. Normalized diff 485 lines, 351 ignoring
+// [esp+X] offsets, ~80 ignoring registers too. Open: (1) frame 0x1a4 vs 0x1bc and a different slot
+// order (orig: r/ok 10, pf/res/blocked 14, dist/dist2 18, last/xx 1c, no 20, target 24, player 2c,
+// quad 30, d2 34, h 40, tr 4c, zz 50, iter 54, tdist 58, d 5c, d5 68, d3 74, n 80, next 84, self 90,
+// self2 98, dir a0, temps from ac); (2) the timer's own `slot_31(); return 0;` copy fixes the loop
+// top's rr picks but stays inline (the orig cross-jumps it into the shared tail at the end); zero
+// const in ebp (orig, shared with `no` after new) vs edi (ours: the World temp of
+// FindPath(PathId()) takes ebp, and `if (!no)` compares with the zero reg, orig `test`); (3) exits:
+// orig keeps the Retry(1) fail copy (vptr in eax) apart from the shared Fail/Reset/slot_31/return 0
+// tail (edx), ours merges them (3 calls fewer), and the AddPath/Retry(0) vs ok==1 exits swap eax/edx;
+// (4) the zz temp of the d3 compare is copied with mov (orig) vs fld/fstp (ours, Z488930 accessor).
+// Tried: goto-shared exits (put the early returns at the end like the orig), turn tail after the
+// loop (epilogue placement), World() local for the 4A7720 call pair (head merge), ids local in the
+// exclusion loop, double locals for d6, sqrt(x*x + z*z) operand order for h; permute.py (no gain).
+WIP_FUNC(0x488930)
+int C_vt620A64::M_488930(int a, int b)
+{
+    TUGOrder* o = ORD;
+    if (!o)
+        goto ret0;
+    if (o->timer_28 > 0.0f) {
+        ORD->timer_28 = o->timer_28 - World()->DeltaSec_5EB2F0();
+        if (ORD->timer_28 > 0.0f) {
+            slot_31();              // own copy: its rr pick lines up the loop's registers
+            return 0;
+        }
+        ORD->timer_28 = 0;
+    }
+    int iter;
+    iter = 0;
+    TUGPath_488930* path;
+    Vector3 dir;
+    while (1) {
+        if (++iter > 20)
+            goto ret0;
+        path = (TUGPath_488930*)ORD->path_10;
+        if (!path) {
+            path = (TUGPath_488930*)World()->FindPath_5EACB0(ORD->path_id_14);
+            if (!path)
+                goto ret0;
+            ORD->path_10 = path;
+        }
+        float tdist = 3.402823466e+38F;
+        C_vt61CE24* target = 0;
+        if (ORD->target_24 > -1) {
+            target = World()->GetObject_5EA420(ORD->target_24);
+            if (target)
+                tdist = target->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]);
+        }
+        int last = (ORD->flags_30 & g_621884) > 0;
+        if ((g_62187c & ORD->flags_30) > 0) {
+            if ((g_621880 & ORD->flags_30) > 0) {
+                if (path->count_0c > ORD->field_18)
+                    SetGoal_08(path->At_4A6EE0(ORD->field_18));
+                ORD->SetCategory_4A6B90(1, 0);
+            }
+            ORD->SetCategory_4A6B90(0, 0);
+            ORD->field_18++;
+            if (!((g_62187c & path->flags_20.v) > 0)) {
+                Vector3 d;
+                d = POS - path->At_4A6EE0(ORD->field_18 - 1);
+                float dist = d.Magnitude();
+                float r;
+                if (target) {
+                    TUGOrder* o2 = ORD;
+                    r = target->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o2->range_20 - 0.1f;
+                    if ((g_621884 & o2->flags_30) > 0) {
+                        r = 0;
+                        o2->SetCategory_4A6B90(2, 0);
+                    }
+                } else {
+                    r = dist - ORD->range_20 - 0.1f;
+                }
+                if (ORD->field_18 >= path->count_0c) {
+                    if (r < 1e-7f)
+                        ORD->field_1c = 4;
+                    else if (!target && r < 1.0f && ORD->kind_0c != 0)
+                        ORD->field_1c = 4;
+                    else if (dist < 1e-7f)
+                        ORD->field_1c = 4;
+                    else {
+                        ORD->field_18--;
+                        ORD->field_1c = 2;
+                    }
+                } else if (ORD->kind_0c > 0)
+                    ORD->field_1c = 2;
+            } else {
+                ORD->field_18 = path->M_4A7140(ORD->field_18 - 1, 1);
+                ORD->field_1c = 2;
+            }
+        }
+        if (ORD->field_1c == 4 || ORD->field_1c == 5) {
+            Reached_8C(&path->At_4A6EE0(path->count_0c - 1));
+            TUGOrder* nx = ORD->next_04;
+            if (!nx)
+                goto reset_ret1;
+            if (ORD->link_08 == 1 || last == 1) {
+                ORD->next_04 = 0;
+                delete ORD;
+                orders_A8 = (TUGA8*)nx;
+                nx->SetCategory_4A6B90(0, 1);
+                continue;
+            }
+            if (ORD->link_08 == 2) {
+                ORD->next_04 = 0;
+                delete ORD;
+                orders_A8 = (TUGA8*)nx;
+                nx->field_1c = 2;
+                TPtList_4A6E60* p = ORD->path_10;
+                if (p && (g_62187c & p->flags_20.v) > 0)
+                    ORD->field_18 = p->M_4A7140(ORD->field_18, 1);
+                continue;
+            }
+            if (ORD->link_08 == 3) {
+                ORD->next_04 = 0;
+                delete ORD;
+                orders_A8 = (TUGA8*)nx;
+                nx->field_1c = 2;
+                continue;
+            }
+        }
+        if (ORD->field_1c == 2) {
+            TUGPlayer_488930* player = (TUGPlayer_488930*)nearest_B8->owner_0c;
+            if (a == 1 && !player->M_4AB200(field_B4)) {
+                slot_31();
+                field_B4++;
+                return 0;
+            }
+            player->Inc_4AB240();
+            field_B4 = 0;
+            TPtList_4A6E60* lp = ORD->LastPath_4A6A10();
+            if (!lp)
+                lp = (TPtList_4A6E60*)World()->FindPath_5EACB0(ORD->PathId_4A69F0());
+            if (!lp || !((g_62187c & lp->flags_20.v) > 0)) {
+                if (ORD->Retry_4A6A90(1) <= 0) {
+                    ORD->Fail_4A6B70();
+                    ORD->Reset_4A6990();
+                    slot_31();
+                    return 0;
+                }
+            }
+            TUGOrder* no = new TUGOrder;
+            if (!no)
+                goto fail_ret0;
+            TUGPath_488930* np = (TUGPath_488930*)World()->AddPath_5EACE0();
+            if (!np) {
+                delete no;
+                ORD->Fail_4A6B70();
+                ORD->Reset_4A6990();
+                slot_31();
+                return 0;
+            }
+            int ok = 0;
+            int quad = 0;
+            Vector3 d2;
+            d2 = path->At_4A6EE0(ORD->field_18) - POS;
+            float dist2 = (float)sqrt(d2.x * d2.x + d2.z * d2.z);
+            if (ORD->kind_0c == 2 && g_64d4e0 == 1 && dist2 > 5.0f) {
+                C_cluster_483790* pf = ((TUGObj74_46FE80*)World()->obj_74)->Find_487370(nearest_B8->master_08);
+                if (pf) {
+                    float tr = 0;
+                    if (ORD->target_24 != -1) {
+                        C_vt61CE24* t = World()->GetObject_5EA420(ORD->target_24);
+                        if (t)
+                            tr = t->master_08->collision_x_34;
+                    }
+                    int res = (unsigned char)pf->FindPath_483F00((C_cluster_483790_Path*)np, pos_04[0], pos_04[2],
+                                                                 path->At_4A6EE0(ORD->field_18).x,
+                                                                 path->At_4A6EE0(ORD->field_18).z,
+                                                                 tr + nearest_B8->master_08->collision_x_34,
+                                                                 ORD->range_20, (int)nearest_B8->owner_0c, 0, 0);
+                    if (res != 3 && res != 4 && res != 0) {
+                        quad = 1;
+                        ok = 1;
+                        Smooth_48BD90(nearest_B8, np);
+                    }
+                } else {
+                    np->PushFrontV_4A6F50(POS);
+                    np->AppendV_4A6FF0(path->At_4A6EE0(ORD->field_18));
+                    quad = 1;
+                    ok = 1;
+                }
+                np->ComputeLength_4A70C0();
+                np->field_1c = World()->world_time_10;
+                if (ok && np->count_0c > 2)
+                    goto have;
+            }
+            if (g_64d4dc == 1 && dist2 <= 10.0f) {
+                quad = 0;
+                np->count_0c = 0;
+                int self = nearest_B8->id_04;
+                TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(nearest_B8->group_id_78);
+                int res;
+                C_vt62D238* w = World();
+                if (grp) {
+                    int n = grp->count_d0;
+                    int* ids = grp->ids_d8;
+                    res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->collision_x_34,
+                                     ORD->range_20, ORD->target_24, ids, n, 0, 0, np,
+                                     w->tbl_60[nearest_B8->master_08->field_6e], 0,
+                                     ((T627094Owner*)player)->field_9c);
+                } else {
+                    res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->collision_x_34,
+                                     ORD->range_20, ORD->target_24, &self, 1, 0, 0, np,
+                                     w->tbl_60[nearest_B8->master_08->field_6e], 0,
+                                     ((T627094Owner*)player)->field_9c);
+                }
+
+                np->ComputeLength_4A70C0();
+                np->field_1c = ((T627094Owner*)player)->field_8c->field_10;
+                if (res != 3 && res != 4 && np->length_18 > 1e-7f) {
+                    ok = 1;
+                    goto check;
+                }
+            }
+        have:
+            if (!ok) {
+                if (dist2 < 1.0f || tdist < 1.0f) {
+                    int self2 = nearest_B8->id_04;
+                    TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(nearest_B8->group_id_78);
+                    if (grp) {
+                        int n = grp->count_d0;
+                        int* ids = grp->ids_d8;
+                        Scan_48BAF0(nearest_B8, POS, path->At_4A6EE0(ORD->field_18), ids, n, 1, 1.0f);
+                    } else
+                        Scan_48BAF0(nearest_B8, POS, path->At_4A6EE0(ORD->field_18), &self2, 1, 1, 1.0f);
+                    if (g_66e3f4 == 0) {
+                        np->count_0c = 0;
+                        np->PushFrontV_4A6F50(POS);
+                        np->AppendV_4A6FF0(path->At_4A6EE0(ORD->field_18));
+                        np->field_1c = World()->world_time_10;
+                        np->ComputeLength_4A70C0();
+                        ok = 1;
+                        goto check;
+                    }
+                }
+                goto tile;
+            }
+        check:
+            if (np->count_0c >= 2 && np->length_18 >= 0.01f)
+                goto done;
+        tile:
+            if (g_64d4e4 == 1) {
+                np->count_0c = 0;
+                ok = g_66fa50.Find_4A83B0((int)pos_04[0], (int)pos_04[2],
+                                          (int)path->At_4A6EE0(ORD->field_18).x,
+                                          (int)path->At_4A6EE0(ORD->field_18).z, nearest_B8,
+                                          ORD->range_20, ORD->target_24, 0, -1, -1, np, 0);
+                np->field_1c = ((T627094Owner*)player)->field_8c->field_10;
+                np->ComputeLength_4A70C0();
+                if (np->length_18 < 1e-7f)
+                    ok = 0;
+                else {
+                    Vector3 d3;
+                    d3 = path->At_4A6EE0(ORD->field_18) - np->At_4A6EE0(np->count_0c - 1);
+                    if ((float)sqrt(d3.x * d3.x + (Z488930(d3) * Z488930(d3))) > (float)sqrt(Z488930(d2) * Z488930(d2) + d2.x * d2.x)) {
+                        np->count_0c = 0;
+                        np->length_18 = 0;
+                    }
+                }
+            }
+        done:
+            if (np->count_0c <= 1) {
+                delete no;
+                World()->RemovePath_5EAD90((TWorldPath*)np);
+                if (ok == 1) {
+                    if (!((g_62187c & path->flags_20.v) > 0)) {
+                        slot_31();
+                        ORD->Reset_4A6990();
+                        return 1;
+                    }
+                    ORD->SetCategory_4A6B90(0, 1);
+                    continue;
+                }
+                if (ORD->field_18 < path->count_0c - 1) {
+                    ORD->SetCategory_4A6B90(0, 1);
+                    continue;
+                }
+                if (ORD->Retry_4A6A90(0) > 0) {
+                    slot_31();
+                    return 0;
+                }
+                if ((g_62187c & path->flags_20.v) > 0) {
+                    ORD->timer_28 = 0.5f;
+                    return 0;
+                }
+                if (ORD->kind_0c >= 2 || ORD->HasMoreSteps_4A6A50() != 1)
+                    goto fail_ret0;
+                ORD->field_1c = 5;
+                continue;
+            }
+            ORD->field_1c = 0;
+            ORD->field_2c = 10;
+            if (ORD->kind_0c == 2 && quad == 1) {
+                no->SetPath_4A6AC0(np, ORD->range_20, ORD->target_24);
+                if (ok == 1)
+                    no->Link_4A6B50(ORD, 1);
+                else
+                    no->Link_4A6B50(ORD, 2);
+                no->kind_0c = 1;
+                no->range_20 = ORD->range_20;
+                no->target_24 = ORD->target_24;
+                orders_A8 = (TUGA8*)no;
+                path = np;
+                if (g_64d4dc == 1 || g_64d4e4 == 1)
+                    continue;
+            } else {
+                no->SetPathOnly_4A6B10(np);
+                if (ok == 1)
+                    no->Link_4A6B50(ORD, 1);
+                else
+                    no->Link_4A6B50(ORD, 2);
+                no->kind_0c = 0;
+                no->range_20 = ORD->range_20;
+                no->target_24 = ORD->target_24;
+                orders_A8 = (TUGA8*)no;
+                path = np;
+            }
+        }
+        Vector3 d5;
+        d5 = POS - path->At_4A6EE0(ORD->field_18);
+        if ((float)sqrt(d5.x * d5.x + (Z488930(d5) * Z488930(d5))) < 1e-7f) {
+            ORD->SetCategory_4A6B90(1, 1);
+            ORD->SetCategory_4A6B90(0, 1);
+            continue;
+        }
+        Dir_489CD0(&POS, &path->At_4A6EE0(ORD->field_18), &dir);
+        Vector3 next;
+        next = Advance_489C60(&POS, &dir, World()->DeltaSec_5EB2F0());
+        int side = Side_489DD0(&path->At_4A6EE0(ORD->field_18), &POS, &next, b);
+        if (side == 2) {
+            ORD->SetCategory_4A6B90(1, 1);
+            ORD->SetCategory_4A6B90(0, 1);
+            continue;
+        }
+        if (side == 1) {
+            ORD->SetCategory_4A6B90(1, 1);
+            ORD->SetCategory_4A6B90(0, 1);
+        }
+        Clear_48BD10();
+        AddExclude_48BD20(nearest_B8);
+        TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(nearest_B8->group_id_78);
+        if (grp) {
+            int* ids = grp->ids_d8;
+            for (int i = 0; i < grp->count_d0; i++)
+                AddExclude_48BD20(World()->GetObject_5EA420(ids[i]));
+        }
+        Scan_48BAF0(nearest_B8, POS, next, g_66dfe4, g_66e3fc, 0, 1.0f);
+        if (g_66e3f4 > 0) {
+            int hitTarget = 0;
+            int blocked = 0;
+            for (int k = 0; k < g_66e3f4; k++) {
+                if (g_66e380[k]->obj_08) {
+                    C_vt61CE24* u = World()->GetObject_5EA420(g_66e380[k]->obj_08->id_04);
+                    if (u && path->FindIndex_4A7240(u->id_04) != 1) {
+                        TPtList_4A6E60* lp = ORD->LastPath_4A6A10();
+                        if (!lp || lp->FindIndex_4A7240(u->id_04) != 1) {
+                            if (ORD->target_24 >= 0 && u->id_04 == ORD->target_24)
+                                hitTarget = 1;
+                            unsigned t = path->field_1c;
+                            if (t < (unsigned)u->Get_407CF0())
+                                blocked++;
+                        }
+                    }
+                }
+            }
+            if (g_66e3f4 == 1 && hitTarget == 1) {
+                ORD->SetCategory_4A6B90(0, 1);
+                ORD->SetCategory_4A6B90(2, 1);
+                continue;
+            }
+            if (blocked > 0) {
+                TUGOrder* nx = ORD->next_04;
+                if (!nx)
+                    goto reset_ret1;
+                nx->field_1c = 2;
+                ORD->next_04 = 0;
+                delete ORD;
+                orders_A8 = (TUGA8*)nx;
+                continue;
+            }
+        }
+        if (target) {
+            C_vt61CE24* t = World()->GetObject_5EA420(ORD->target_24);
+            TUGOrder* o3 = ORD;
+            if (fabs(t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o3->range_20) < g_61c590) {
+                o3->SetCategory_4A6B90(0, 1);
+
+                continue;
+            }
+        } else if (!((g_62187c & path->flags_20.v) > 0) && ORD->range_20 > 0.1f) {
+            TUGPath_488930* lp = (TUGPath_488930*)ORD->LastPath_4A6A10();
+            if (lp) {
+                Vector3 d6;
+                d6 = POS - lp->At_4A6EE0(lp->count_0c - 1);
+                if (Mag488930(d6) - ORD->range_20 < 1e-7f) {
+                    ORD->Reset_4A6990();
+                    slot_31();
+                    return 1;
+                }
+            }
+        }
+        break;
+    }
+    {
+        Vector3 h;
+        h = *(Vector3*)&dir_10;
+        h.y = 0.0f;
+        float m = (float)sqrt(h.x * h.x + h.z * h.z);
+        h.x /= m;
+        h.y /= m;
+        h.z /= m;
+
+        float turn = Turn_489D40(&h, &dir, World()->DeltaSec_5EB2F0(), 1);
+        M_48A010(*(int*)&turn);
+        Vat_28(*(int*)&path_z_B0);
+        return 1;
+    }
+fail_ret0:
+    ORD->Fail_4A6B70();
+    ORD->Reset_4A6990();
+    slot_31();
+ret0:
+    return 0;
+reset_ret1:
+    ORD->Reset_4A6990();
+    slot_31();
+    return 1;
+}
+#undef ORD
+#undef POS
+#endif

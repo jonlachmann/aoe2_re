@@ -72,7 +72,7 @@ public:
 struct S595470Rec {            // 0x84-byte row (search 0x595470)
     int field_0;                    // +0x00
     int f4;                         // +0x04 (0x593BD0 case 4)
-    char pad_08[4];
+    int f8;                         // +0x08 (0x456FD0: node-B t20c)
     int fc;                         // +0x0C
     char pad_10[4];
     int* list_14;                   // +0x14 (freed by 0x592960)

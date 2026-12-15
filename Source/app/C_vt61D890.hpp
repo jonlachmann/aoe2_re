@@ -126,6 +126,7 @@ public:
     int HasOrderType_417220(int a1);
     void NotifyGroup_413580(S413Note* n);
     void CollectTargets_417040(int player, int* ids, int* count, int max);
+    int Action_5BF820();           // 0x5BF820 folded getter: action_30
     int AddEvent_419200(int a, int t);
     int CurrentPath_419820();
     int ReplayPath_419850();

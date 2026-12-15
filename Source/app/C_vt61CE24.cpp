@@ -2351,9 +2351,13 @@ struct T48EAE0Flags {
 };
 class T48EAE0Pts {                // point list (TPtList_4A6E60)
 public:
+    T48EAE0Pts(int id);           // 0x4A6E60
+    ~T48EAE0Pts();                // 0x4A6ED0
     char pad_00[0xc];
     int count_0c;                 // +0x0C
-    char pad_10[0x1c - 0x10];
+    int cap_10;                   // +0x10
+    Vector3* data_14;             // +0x14
+    float length_18;              // +0x18
     unsigned int time_1c;         // +0x1C
     T48EAE0Flags flags_20;        // +0x20
     char pad_24[0x2c - 0x24];
@@ -2363,6 +2367,9 @@ public:
     int PushFront_4A6F50(const Vector3& p);
     int Append_4A6FF0(const Vector3& p);
     void M_4A7270(int a, int b);
+    void ComputeLength_4A70C0();
+    int M_4A7140(int a1, int a2);
+    int FindIndex_4A7240(int id);
 };
 class T48EAE0Path {               // 0x34 bytes
 public:
@@ -2759,12 +2766,14 @@ float C_vt61CE24::Range_48F860(float a1, float a2, float a3, int a4)
     return a2;
 }
 
+// 0x48F950 — vtable +0x29C: set the path's wait time (+0x28; 0x48F990 passes
+// 0.25 / 0.5).
 MATCH_FUNC(0x48F950)
-void C_vt61CE24::M_48F950(int v)
+void C_vt61CE24::SetWait_48F950(float t)
 {
     char* p = (char*)path_108;
     if (p != 0)
-        *(int*)(p + 0x28) = v;
+        *(float*)(p + 0x28) = t;
 }
 
 MATCH_FUNC(0x48F970)
@@ -2772,6 +2781,677 @@ int C_vt61CE24::Get_48F970()
 {
     return id_04;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x48F990 — follow the movement path (+0x108, a chain of C_cluster_4A6990
+// segments over world point lists); reached through the slot +0x2A4 jmp at
+// 0x48F980. Count down the wait time (+0x28), measure the target (+0x24, a
+// class-0x27 target also through its two 0x2E4 sub-objects) or the path end,
+// advance the step index past reached or off-map points, pop finished
+// segments (+0x08 link kind 1..3), re-plan a blocked leg (state 2: quadtree
+// 0x483F00, fine obstruction path 0x4A7720, tile search 0x4A83B0) into a new
+// segment chained in front, then steer toward the current point: scan for
+// blockers (lower-id units get a 0.5 wait, blockers go to the 0x66DBC0 list),
+// turn and pick the speed. 0 = moving, 1 = stopped/failed, 2 = arrived.
+// Original quirks kept: the re-plan step after the 2nd quadtree search clears
+// the new list and smooths it (the 0x483F00 result list is unused), the
+// second bounds test reads collision z (+0x3C), and the failure path computes
+// two distances it never uses.
+// WIP (7184 vs 7189 bytes, ~1150 diff lines): logic, callees and block layout
+// match; the rest is register allocation and the frame layout that follows
+// from it. The original keeps `planned` in ebx through the whole state-2
+// block (target, np, both quadtree pointers and the second FindPath result
+// live in their stack homes); ours spills planned (its main web, prio 76 in
+// ralog, loses ebx to the np split piece, quad, res and target pieces), and in
+// the first target loop the original gives i ebx and splits target, ours the
+// reverse. Frame 0x334 vs 0x344: our legDist vector d shares fwd's slot and
+// one dword slot fewer. Small open items: the original rematerialises n-1
+// (`lea ecx,[ebx-1]` ... `dec ebx`) at the two last-point distances where we
+// CSE it; the l2 > l0 compare loads `fld st0; fld [cse]; fxch` (ours
+// `fld [cse]; fld st1`); the original reloads +0x108 before the link-kind test
+// and the state for the state-2 test. Tried: function/loop-scope locals,
+// declaration orders, switch vs if-chain, a shared loop counter, permute.py
+// (12 rounds, no gain), per-function pragmas.
+#include "engine-late/T5E5CF0Map.hpp"
+struct T48F990Master {            // unit master view: +0x16 class
+    char pad_00[0x16];
+    short class_16;               // +0x16
+};
+struct T48F990Obj {               // object found by the obstruction scan
+    char pad_00[4];
+    int id_04;                    // +0x04
+    T48F990Master* master_08;     // +0x08
+};
+struct T48F990Hit { char pad_00[8]; T48F990Obj* obj_08; };
+class T48F990Quad {
+public:
+    unsigned char FindPath_483F00(T48EAE0Pts* path, float sx, float sy, float gx, float gy,
+                                  float r1, float r2, int unused, int nblk, int* blk);
+};
+class T48F990Quads {
+public:
+    T48F990Quad* GetQuadtree_487370(T627094Unit* m);
+};
+class T48F990Player {
+public:
+    int M_4AB200(int v);
+    void Inc_4AB240();
+};
+class T48F990Group {
+public:
+    int M_46C690(int player);
+};
+class T48F990Finder {
+public:
+    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt61CE24* u, float r, int target,
+                              float* len, int a9, int a10, T48EAE0Pts* path, char a12);
+};
+extern T48F990Finder g_66fa50;
+extern unsigned int g_6219b0;
+extern int g_64d4dc;
+extern int g_64d4e0;
+extern int g_64d4e4;
+extern float g_653268;
+extern int g_66e3fc;
+extern int g_66dfe4[128];
+extern int g_66dbc0[256];
+extern Vector3 g_66f630;
+void Clear_48BD10();
+unsigned char __cdecl AddExclude_48BD20(C_vt61CE24* u);
+void Smooth_48BD90(C_vt61CE24* obj, T48EAE0Pts* path);
+void Scan_48BAF0(C_vt61CE24* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
+                 char draw, float scale);
+int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, float range,
+                       int targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
+                       int* weights, char keepBounds, int a12);
+int __cdecl sub_48BF10(int a1);
+#define P48 ((C_cluster_4A6990*)path_108)
+#define OW48 ((C_vt62D238*)owner_0c->field_8c)
+#define CLS48(o) (((T48F990Master*)(o)->master_08)->class_16)
+static inline C_vt62D238* W48() { return g_6645c4->world_41C; }
+static inline Vector3* Last48(T48EAE0Pts* p)
+{
+    if (p->count_0c >= 2)
+        return &p->data_14[p->count_0c - 1];
+    return &g_66f630;
+}
+struct V48F990 : Vector3 {
+    V48F990() { x = 0.0f; y = 0.0f; z = 0.0f; }
+};
+WIP_FUNC(0x48F990)
+int C_vt61CE24::FollowPath_48F990()
+{
+    if (IsMode_52C620(2))
+        return 1;
+    float dt = OW48->DeltaSec_5EB2F0();
+    int tries = 0;
+    if (path_108 && P48->wait_28 > 0.0f) {
+        P48->wait_28 -= dt;
+        if (P48->wait_28 > 0.0f) {
+            Stop_48F830();
+            return 0;
+        }
+        P48->wait_28 = 0.0f;
+    }
+    V48F990 dir;
+    V48F990 goal;
+    int nblk = 0;
+    while (1) {
+        if (!path_108)
+            return 1;
+        T48EAE0Pts* pts = (T48EAE0Pts*)P48->entry_10;
+        if (!pts) {
+            pts = (T48EAE0Pts*)OW48->FindPath_5EACB0(P48->entryId_14);
+            if (!pts)
+                return 1;
+            P48->entry_10 = (S4A6Child*)pts;
+        }
+        for (C_cluster_4A6990* n = P48; n; n = n->field_04)
+            ;
+        float best = 3.4028235e38f;
+        C_vt61CE24* target = 0;
+        if (P48->field_24 > -1) {
+            target = OW48->GetObject_5EA420(P48->field_24);
+            if (target) {
+                best = Dist_52B460(target);
+                if (CLS48(target) == 0x27) {
+                    for (int i = 0; i < 2; i++) {
+                        C_vt61CE24* t = W48()->GetObject_5EA420(target->M_407C60(i));
+                        if (t) {
+                            float d = Dist_52B460(t) - 0.1f;
+                            if (d < best)
+                                best = d;
+                        }
+                    }
+                }
+            }
+        }
+        float dist = 3.4028235e38f;
+        if (target) {
+            dist = best;
+        } else {
+            C_cluster_4A6990* last = P48->LastNode_4A6A30();
+            if (last) {
+                T48EAE0Pts* lp = (T48EAE0Pts*)last->entry_10;
+                if (lp || (lp = (T48EAE0Pts*)W48()->FindPath_5EACB0(last->entryId_14)) != 0) {
+                    int cnt = lp->count_0c;
+                    dist = Dist_52B510(lp->GetAt_4A6EE0(cnt - 1).x, lp->GetAt_4A6EE0(cnt - 1).z, 0);
+                }
+            }
+        }
+        if ((P48->categoryMask_30 & g_6219a8) > 0) {
+            if ((P48->categoryMask_30 & g_6219ac) > 0) {
+                if (P48->step_18 < pts->count_0c)
+                    SetLocation_48CF00(pts->GetAt_4A6EE0(P48->step_18).x,
+                                       pts->GetAt_4A6EE0(P48->step_18).z,
+                                       pts->GetAt_4A6EE0(P48->step_18).y);
+                P48->SetCategory_4A6B90(1, 0);
+            }
+            P48->SetCategory_4A6B90(0, 0);
+            P48->step_18++;
+            if (P48->step_18 < pts->count_0c) {
+                if (pts->GetAt_4A6EE0(P48->step_18).x < master_08->collision_x_34
+                    || pts->GetAt_4A6EE0(P48->step_18).z < master_08->collision_y_38
+                    || pts->GetAt_4A6EE0(P48->step_18).x > OW48->map_34->width_8 - master_08->collision_x_34
+                    || pts->GetAt_4A6EE0(P48->step_18).z > OW48->map_34->height_c - master_08->collision_y_38)
+                    P48->step_18++;
+            }
+            if (!((pts->flags_20.v & g_6219a8) > 0)) {
+                float d10 = Dist_52B510(pts->GetAt_4A6EE0(P48->step_18 - 1).x,
+                                        pts->GetAt_4A6EE0(P48->step_18 - 1).z, 0);
+                float d14;
+                if (target) {
+                    d14 = Dist_52B460(target) - P48->range_20 - 0.1f;
+                    if (CLS48(target) == 0x27) {
+                        for (int i = 0; i < 2; i++) {
+                            C_vt61CE24* t = W48()->GetObject_5EA420(target->M_407C60(i));
+                            if (t) {
+                                float d = Dist_52B460(t) - P48->range_20 - 0.1f;
+                                if (d < d14)
+                                    d14 = d;
+                            }
+                        }
+                    }
+                    if ((P48->categoryMask_30 & g_6219b0) > 0) {
+                        d14 = 0.0f;
+                        P48->SetCategory_4A6B90(2, 0);
+                    }
+                } else {
+                    d14 = d10 - P48->range_20 - 0.1f;
+                }
+                if (P48->step_18 >= pts->count_0c) {
+                    if (d14 < 1.0000000e-7f)
+                        P48->state_1c = 4;
+                    else if (!target && d14 < 1.0f && P48->field_0c)
+                        P48->state_1c = 4;
+                    else if (d10 < 1.0000000e-7f) {
+                        if (P48->field_0c == 2) {
+                            P48->state_1c = 6;
+                            Stop_48F830();
+                            return 1;
+                        }
+                        P48->state_1c = 4;
+                    } else {
+                        P48->step_18--;
+                        P48->state_1c = 2;
+                    }
+                } else if (P48->field_0c > 0) {
+                    P48->state_1c = 2;
+                }
+            } else {
+                P48->step_18 = ((T48EAE0Pts*)P48->entry_10)->M_4A7140(P48->step_18 - 1, 1);
+                P48->state_1c = 2;
+            }
+        }
+        if (P48->state_1c == 4 || P48->state_1c == 5) {
+            C_cluster_4A6990* next = P48->field_04;
+            if (!next || best <= P48->range_20) {
+                P48->Reset_4A6990();
+                Stop_48F830();
+                return 2;
+            }
+            int kind = P48->field_08;
+            if (kind == 1) {
+                P48->field_04 = 0;
+                delete P48;
+                path_108 = next;
+                next->SetCategory_4A6B90(0, 1);
+                continue;
+            } else if (kind == 2) {
+                P48->field_04 = 0;
+                delete P48;
+                path_108 = next;
+                next->state_1c = 2;
+                if (P48->entry_10 && (((T48EAE0Pts*)P48->entry_10)->flags_20.v & g_6219a8) > 0)
+                    P48->step_18 = ((T48EAE0Pts*)P48->entry_10)->M_4A7140(P48->step_18, 1);
+                continue;
+            } else if (kind == 3) {
+                P48->field_04 = 0;
+                delete P48;
+                path_108 = next;
+                next->state_1c = 2;
+                continue;
+            }
+        }
+        if (P48->state_1c == 2) {
+            Vector3 toPt = position_E4 - pts->GetAt_4A6EE0(P48->step_18);
+            if (IsMode_52C620(1)) {
+                if (!((T48F990Player*)owner_0c)->M_4AB200((unsigned char)byte_D5) || tries >= 3) {
+                    Stop_48F830();
+                    byte_D5++;
+                    return 0;
+                }
+                ((T48F990Player*)owner_0c)->Inc_4AB240();
+                byte_D5 = 0;
+                tries++;
+            }
+            T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
+            if (!lp)
+                lp = (T48EAE0Pts*)W48()->FindPath_5EACB0(((S4A69F0*)P48)->M_4A69F0());
+            if (!lp || !((lp->flags_20.v & g_6219a8) > 0)) {
+                if (P48->M_4A6A90(1) <= 0) {
+                    P48->M_4A6B70();
+                    Stop_48F830();
+                    return 1;
+                }
+            }
+            SetByte_48E330(0);
+            C_cluster_4A6990* np = new C_cluster_4A6990;
+            if (!np) {
+                P48->M_4A6B70();
+                Stop_48F830();
+                return 1;
+            }
+            T48EAE0Pts* nl = (T48EAE0Pts*)W48()->AddPath_5EACE0();
+            if (!nl) {
+                delete np;
+                P48->M_4A6B70();
+                Stop_48F830();
+                return 1;
+            }
+            int planned = 0;
+            int smoothed = 0;
+            int linked = 0;
+            float legDist;
+            float best2;
+            if (!IsMode_52C620(1)) {
+                nl->PushFront_4A6F50(position_E4);
+                nl->Append_4A6FF0(pts->GetAt_4A6EE0(P48->step_18));
+                nl->ComputeLength_4A70C0();
+                planned = 1;
+                goto check;
+            }
+            Vector3 d;
+            d = pts->GetAt_4A6EE0(P48->step_18) - position_E4;
+            legDist = (float)sqrt(d.z * d.z + d.x * d.x);
+            if (P48->field_0c == 2 && g_64d4e0 == 1 && legDist > g_653268) {
+                T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(master_08);
+                if (quad) {
+                    float tr = 0.0f;
+                    if (P48->field_24 != -1) {
+                        C_vt61CE24* t = W48()->GetObject_5EA420(P48->field_24);
+                        if (t)
+                            tr = t->master_08->collision_x_34;
+                    }
+                    int res = quad->FindPath_483F00(nl, position_E4.x, position_E4.z,
+                                                    pts->GetAt_4A6EE0(P48->step_18).x,
+                                                    pts->GetAt_4A6EE0(P48->step_18).z,
+                                                    tr + master_08->collision_x_34, P48->range_20, 0, 0, 0);
+                    if (res != 3 && res != 4 && res != 0) {
+                        planned = 1;
+                        linked = 1;
+                        smoothed = 1;
+                        Smooth_48BD90(this, nl);
+                        Vector3 e;
+                        e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
+                        if ((float)sqrt(e.z * e.z + e.x * e.x) > legDist) {
+                            planned = 0;
+                            nl->count_0c = 0;
+                            smoothed = 0;
+                        }
+                    }
+                } else {
+                    nl->PushFront_4A6F50(position_E4);
+                    nl->Append_4A6FF0(pts->GetAt_4A6EE0(P48->step_18));
+                    planned = 1;
+                    linked = 1;
+                    smoothed = 1;
+                }
+                nl->ComputeLength_4A70C0();
+                nl->time_1c = OW48->world_time_10;
+            }
+            best2 = 3.4028235e38f;
+            if ((!planned || nl->count_0c <= 2) && g_64d4dc == 1 && legDist <= 10.0f) {
+                planned = 0;
+                linked = 0;
+                nl->count_0c = 0;
+                Clear_48BD10();
+                AddExclude_48BD20(this);
+                if (target)
+                    AddExclude_48BD20(target);
+                planned = sub_4A7720(position_E4, pts->GetAt_4A6EE0(P48->step_18),
+                                     master_08->collision_x_34, P48->range_20, P48->field_24,
+                                     g_66dfe4, g_66e3fc, g_66dbc0, nblk, nl,
+                                     OW48->tbl_60[master_08->field_6e], 0, owner_0c->field_9c);
+                nl->ComputeLength_4A70C0();
+                nl->time_1c = OW48->world_time_10;
+                if (planned != 3 && planned != 4 && nl->length_18 > 1.0000000e-7f) {
+                    planned = 1;
+                    Vector3 e;
+                    e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
+                    best2 = (float)sqrt(e.z * e.z + e.x * e.x);
+                } else {
+                    planned = smoothed;
+                }
+            }
+            if (!planned && (legDist < 1.0f || best < 1.0f)) {
+                linked = 0;
+                Vector3 pt;
+                pt = pts->GetAt_4A6EE0(P48->step_18);
+                if (pt.x >= master_08->collision_x_34 && pt.z >= master_08->collision_z_3c
+                    && pt.x <= OW48->map_34->width_8 - master_08->collision_x_34
+                    && pt.z <= OW48->map_34->height_c - master_08->collision_y_38) {
+                    Clear_48BD10();
+                    AddExclude_48BD20(this);
+                    if (target)
+                        AddExclude_48BD20(target);
+                    Scan_48BAF0(this, position_E4, pts->GetAt_4A6EE0(P48->step_18), g_66dfe4, g_66e3fc, 1, 1.0f);
+                    if (g_66e3f4 == 0) {
+                        nl->count_0c = 0;
+                        nl->PushFront_4A6F50(position_E4);
+                        nl->Append_4A6FF0(pts->GetAt_4A6EE0(P48->step_18));
+                        nl->time_1c = OW48->world_time_10;
+                        nl->ComputeLength_4A70C0();
+                        planned = 1;
+                    }
+                }
+            }
+            if (!planned || nl->count_0c < 2 || nl->length_18 < 0.01f) {
+                if (!target ? legDist >= 1.0f
+                            : (Dist_52B460(target) >= 1.0f || target->master_08->id_10 == 0x2d)) {
+                    if (g_64d4e4 == 1) {
+                        nl->count_0c = 0;
+                        linked = 0;
+                        planned = g_66fa50.Find_4A83B0((int)position_E4.x, (int)position_E4.z,
+                                                       (int)pts->GetAt_4A6EE0(P48->step_18).x,
+                                                       (int)pts->GetAt_4A6EE0(P48->step_18).z,
+                                                       this, P48->range_20, P48->field_24, 0, -1, -1, nl, 0);
+                        nl->time_1c = OW48->world_time_10;
+                        nl->ComputeLength_4A70C0();
+                        if (nl->length_18 < 1.0000000e-7f) {
+                            planned = 0;
+                        } else {
+                            Vector3 e;
+                            e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
+                            float l2 = (float)sqrt(e.z * e.z + e.x * e.x);
+                            float l0 = (float)sqrt(d.z * d.z + d.x * d.x);
+                            if (l2 > l0) {
+                                best2 = l2;
+                                nl->count_0c = 0;
+                                nl->length_18 = 0.0f;
+                            }
+                        }
+                    }
+                }
+            }
+            if (!planned || nl->count_0c < 2 || nl->length_18 < 0.01f) {
+                if (P48->field_0c == 2 && g_64d4e0 == 1 && legDist < g_653268) {
+                    T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(master_08);
+                    T48EAE0Pts tmp(-1);
+                    if (quad) {
+                        float tr = 0.0f;
+                        if (P48->field_24 != -1) {
+                            C_vt61CE24* t = W48()->GetObject_5EA420(P48->field_24);
+                            if (t)
+                                tr = t->master_08->collision_x_34;
+                        }
+                        int res = quad->FindPath_483F00(&tmp, position_E4.x, position_E4.z,
+                                                        pts->GetAt_4A6EE0(P48->step_18).x,
+                                                        pts->GetAt_4A6EE0(P48->step_18).z,
+                                                        tr + master_08->collision_x_34, P48->range_20, 0, 0, 0);
+                        Vector3 e;
+                        e = pts->GetAt_4A6EE0(P48->step_18) - tmp.GetAt_4A6EE0(tmp.count_0c - 1);
+                        if (res != 3 && res != 4 && res != 0) {
+                            float len = (float)sqrt(e.z * e.z + e.x * e.x);
+                            if (best2 > len) {
+                                planned = 1;
+                                nl->count_0c = 0;
+                                linked = 1;
+                                Smooth_48BD90(this, nl);
+                                nl->ComputeLength_4A70C0();
+                                nl->time_1c = OW48->world_time_10;
+                                if (nl->length_18 < g_653268) {
+                                    planned = 0;
+                                    nl->count_0c = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+    check:
+            if (nl->count_0c > 1 && !(nl->length_18 < 1.0000000e-7f)) {
+                P48->state_1c = 0;
+                P48->field_2c = 10;
+                if (P48->field_0c == 2 && linked == 1) {
+                    np->M_4A6AC0((S4A6Child*)nl, P48->field_20, P48->field_24);
+                    if (planned == 1)
+                        np->M_4A6B50((int)P48, 1);
+                    else
+                        np->M_4A6B50((int)P48, 2);
+                    np->field_0c = 1;
+                    np->field_20 = P48->field_20;
+                    np->field_24 = P48->field_24;
+                    path_108 = np;
+                    pts = nl;
+                    if (g_64d4dc == 1 || g_64d4e4 == 1)
+                        continue;
+                } else {
+                    np->M_4A6B10((S4A6Child*)nl);
+                    if (planned == 1)
+                        np->M_4A6B50((int)P48, 1);
+                    else
+                        np->M_4A6B50((int)P48, 2);
+                    pts = nl;
+                    np->field_0c = 0;
+                    np->field_20 = P48->field_20;
+                    np->field_24 = P48->field_24;
+                    path_108 = np;
+                }
+            } else {
+                delete np;
+                W48()->RemovePath_5EAD90((TWorldPath*)nl);
+                Dist_52B510(pts->GetAt_4A6EE0(P48->step_18 - 1).x, pts->GetAt_4A6EE0(P48->step_18 - 1).z, 0);
+                if (target) {
+                    Dist_52B460(target);
+                    if ((P48->categoryMask_30 & g_6219b0) > 0)
+                        P48->SetCategory_4A6B90(2, 0);
+                }
+                if (planned == 1 && dist <= P48->range_20) {
+                    if (!((pts->flags_20.v & g_6219a8) > 0)) {
+                        Stop_48F830();
+                        return 2;
+                    }
+                    P48->SetCategory_4A6B90(0, 1);
+                    continue;
+                }
+                if (P48->step_18 < pts->count_0c - 1) {
+                    P48->SetCategory_4A6B90(0, 1);
+                    continue;
+                }
+                if (P48->M_4A6A90(0) > 0) {
+                    SetWait_48F950(0.25f);
+                    Stop_48F830();
+                    return 0;
+                }
+                if ((pts->flags_20.v & g_6219a8) > 0) {
+                    SetWait_48F950(0.5f);
+                    return 0;
+                }
+                if (P48->field_0c >= 2 || P48->HasMoreSteps_4A6A50() != 1) {
+                    P48->M_4A6B70();
+                    Stop_48F830();
+                    return 1;
+                }
+                P48->state_1c = 5;
+                continue;
+            }
+        }
+        {
+            Vector3 d;
+            d = position_E4 - pts->GetAt_4A6EE0(P48->step_18);
+            if ((float)sqrt(d.x * d.x + (Z_48EAE0(d) * Z_48EAE0(d))) < 1.0000000e-7f) {
+                P48->SetCategory_4A6B90(1, 1);
+                P48->SetCategory_4A6B90(0, 1);
+                continue;
+            }
+        }
+        Dir_4919E0(&position_E4, &pts->GetAt_4A6EE0(P48->step_18), &dir);
+        Vector3 to;
+        int cls;
+        to = Project_492040(&dir, dt);
+        cls = Classify_491B50(&pts->GetAt_4A6EE0(P48->step_18), &position_E4, &to);
+        if (cls == 2) {
+            P48->SetCategory_4A6B90(1, 1);
+            P48->SetCategory_4A6B90(0, 1);
+            continue;
+        }
+        if (cls == 1 || field_128 > 2) {
+            P48->SetCategory_4A6B90(1, 1);
+            P48->SetCategory_4A6B90(0, 1);
+        }
+        (Vector3&)goal = pts->GetAt_4A6EE0(P48->step_18);
+        {
+            Vector3 nxt;
+            if (P48->step_18 >= pts->count_0c - 1)
+                nxt = pts->GetAt_4A6EE0(P48->step_18);
+            else
+                nxt = pts->GetAt_4A6EE0(P48->step_18 + 1);
+        }
+        {
+            T48F990Group* grp = (T48F990Group*)OW48->FindEffect_5EB0F0(group_id_78);
+            if (IsMode_52C620(1)) {
+                Clear_48BD10();
+                AddExclude_48BD20(this);
+                Scan_48BAF0(this, position_E4, to, g_66dfe4, g_66e3fc, 0, 1.0f);
+                if (g_66e3f4 > 0) {
+                    int hitTarget = 0;
+                    int added = 0;
+                    for (int i = 0; i < g_66e3f4; i++) {
+                        T48F990Obj* ho = ((T48F990Hit*)g_66e380[i])->obj_08;
+                        if (!ho)
+                            continue;
+                        C_vt61CE24* o = (C_vt61CE24*)sub_48BF10((int)OW48->GetObject_5EA420(ho->id_04));
+                        if (!o)
+                            continue;
+                        if (pts->FindIndex_4A7240(o->id_04) == 1)
+                            continue;
+                        T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
+                        if (lp && lp->FindIndex_4A7240(o->id_04) == 1)
+                            continue;
+                        if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
+                            hitTarget = 1;
+                        if (grp && !grp->M_46C690(id_04)) {
+                            short c = ((T48F990Hit*)g_66e380[i])->obj_08->master_08->class_16;
+                            if (c != 3 && c != 0x1b && c != 0x27 && c != 0x34)
+                                continue;
+                        }
+                        if (pts->time_1c < (unsigned int)o->Get_407CF0()) {
+                            added++;
+                            if (nblk < 256) {
+                                g_66dbc0[nblk] = o->id_04;
+                                nblk++;
+                            }
+                        }
+                    }
+                    Avoid_4915B0(&to);
+                    if (g_66e3f4 == 1 && hitTarget == 1) {
+                        P48->SetCategory_4A6B90(0, 1);
+                        P48->SetCategory_4A6B90(2, 1);
+                        continue;
+                    }
+                    if (added > 0) {
+                        for (int j = 0; j < g_66e3f4; j++) {
+                            T48F990Obj* ho = ((T48F990Hit*)g_66e380[j])->obj_08;
+                            if (!ho)
+                                continue;
+                            if (P48->field_24 >= 0 && ho->id_04 == P48->field_24)
+                                continue;
+                            C_vt61CE24* o = (C_vt61CE24*)sub_48BF10((int)OW48->GetObject_5EA420(ho->id_04));
+                            if (!o)
+                                continue;
+                            if (o->Get_48F970() > Get_48F970())
+                                o->SetWait_48F950(0.5f);
+                        }
+                        C_cluster_4A6990* nx = P48->field_04;
+                        if (!nx) {
+                            Stop_48F830();
+                            return 1;
+                        }
+                        nx->state_1c = 2;
+                        P48->field_04 = 0;
+                        delete P48;
+                        path_108 = nx;
+                        continue;
+                    }
+                }
+            }
+        }
+        if (target) {
+            float dd = Dist_52B460(target) - P48->range_20;
+            if (CLS48(target) == 0x27) {
+                for (int k = 0; k < 2; k++) {
+                    C_vt61CE24* t = W48()->GetObject_5EA420(target->M_407C60(k));
+                    if (t) {
+                        float d = Dist_52B460(t) - P48->range_20;
+                        if (d < dd)
+                            dd = d;
+                    }
+                }
+            }
+            if (dd < 1.0000000e-7f) {
+                P48->SetCategory_4A6B90(0, 1);
+                continue;
+            }
+        } else if (!((pts->flags_20.v & g_6219a8) > 0) && P48->range_20 > 0.1f) {
+            T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
+            if (lp) {
+                int cnt = lp->count_0c;
+                C_cluster_4A6990* path = P48;
+                if (Dist_52B510(lp->GetAt_4A6EE0(cnt - 1).x, lp->GetAt_4A6EE0(cnt - 1).z, 0)
+                    - path->range_20 < 1.0000000e-7f) {
+                    path->Reset_4A6990();
+                    Stop_48F830();
+                    return 2;
+                }
+            }
+        }
+        break;
+    }
+    {
+        Vector3 fwd = forward_F0;
+        if (IsMode_52C620(3) || IsMode_52C620(4)) {
+            double m = sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
+            fwd.x /= m;
+            fwd.y = g_61c584 / m;
+            fwd.z /= m;
+        }
+        int clamped = 0;
+        float ang = TurnAngle_491AA0(&fwd, &dir, dt, &clamped);
+        if (!((P48->categoryMask_30 & g_6219a8) > 0))
+            Rotate_48F6A0(ang);
+        T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
+        if (lp && fabs(Last48(lp)->x - goal.x) < 0.5 && fabs(Last48(lp)->z - goal.z) < 0.5)
+            UpdateSpeed_491CF0(&goal, 1, clamped);
+        else
+            UpdateSpeed_491CF0(&goal, 0, clamped);
+    }
+    return 0;
+}
+#undef P48
+#undef OW48
+#undef CLS48
+#endif
 
 #ifndef MATCHED_NATIVE
 // 0x4915B0 — push the candidate position *pos out of every unit found by the
@@ -2988,9 +3668,10 @@ public:
 // record; the maximum in mode 1 (and reset +0x274); otherwise the maximum
 // when one turning step along vec_FC (side chosen by the cross product with
 // the facing) already lands within speed of the target, else the minimum
-// when the record's height is below the terrain height. t is unused.
+// when the record's height is below the terrain height. atEnd (0x48F990: the
+// goal is the path's last point) is unused.
 MATCH_FUNC(0x491CF0)
-int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
+int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, int atEnd, int mode)
 {
     float lo = ((T491CF0Unit*)master_08)->MinSpeed(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
     float hi = ((T491CF0Unit*)master_08)->MaxSpeed(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);

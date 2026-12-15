@@ -416,11 +416,10 @@ public:
     Trk_55B520 tracks_2094;     // +2094
 };
 #endif
-// WIP: one diff left, the SIB operand order of the second store in the
-// +0x1148/+0x1144 clear loop (orig [eax+edx-4], ours [edx+eax-4]; the same
-// family as 0x55B520's loop and 0x414D30). Tried index/pointer spellings,
-// block-scoped counter, do/while, pointer locals, pad scan 0..63: no change.
-WIP_FUNC(0x55AE40)
+// The two dead locals plus the lp/rp field pointers set the C2 symbol ids that
+// order the SIB base/index of the +0x1144 and +0x2BC clear loops
+// (docs/matching.md, "SIB base/index order").
+MATCH_FUNC(0x55AE40)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 T_55AE40::T_55AE40(int a, int player)
@@ -430,6 +429,7 @@ T_55AE40::T_55AE40(int a, int player)
 {
     int i;
     int j;
+    int pad0 = 0, pad1 = 0;  // symbol-id padding: SIB order (docs/matching.md)
     strcpy(name_120c, g_659370);
     for (i = 0; i < 40; i++)
         a108[i] = -1;
@@ -440,9 +440,10 @@ T_55AE40::T_55AE40(int a, int player)
         }
     lists_1144 = (int**)operator new(0x10);
     counts_1148 = (int*)operator new(0x10);
+    int*** lp = &lists_1144;
     for (i = 0; i < 4; i++) {
         i[counts_1148] = 0;
-        i[lists_1144] = 0;
+        i[*lp] = 0;
     }
     for (i = 0; i < 11; i++)
         a11e0[i] = 0;
@@ -456,23 +457,24 @@ T_55AE40::T_55AE40(int a, int player)
         best_11bc[i] = -1;
         ids_11cc[i] = -1;
     }
+    Rec55FA40** rp = &recs_2bc;
     recs_2bc = new Rec55FA40[count_2b8];
     if (recs_2bc) {
         for (i = 0; i < count_2b8; i++) {
-            recs_2bc[i].id_0 = -1;
-            recs_2bc[i].cls_4 = -1;
-            recs_2bc[i].f6 = -1;
-            recs_2bc[i].x_8 = 0;
-            recs_2bc[i].y_9 = 0;
-            recs_2bc[i].z_a = 0;
-            recs_2bc[i].b_b = 0;
-            recs_2bc[i].f_c = 0;
-            recs_2bc[i].f10 = 0;
-            recs_2bc[i].f14 = 0;
-            recs_2bc[i].f18 = 0;
-            recs_2bc[i].f1c = 0;
-            recs_2bc[i].f20 = 0;
-            recs_2bc[i].time_24 = -1;
+            (*rp)[i].id_0 = -1;
+            (*rp)[i].cls_4 = -1;
+            (*rp)[i].f6 = -1;
+            (*rp)[i].x_8 = 0;
+            (*rp)[i].y_9 = 0;
+            (*rp)[i].z_a = 0;
+            (*rp)[i].b_b = 0;
+            (*rp)[i].f_c = 0;
+            (*rp)[i].f10 = 0;
+            (*rp)[i].f14 = 0;
+            (*rp)[i].f18 = 0;
+            (*rp)[i].f1c = 0;
+            (*rp)[i].f20 = 0;
+            (*rp)[i].time_24 = -1;
         }
     }
     recs_f18 = new Rec8_55FA40[count_f14];
@@ -547,6 +549,10 @@ T_55AE40::T_55AE40(int a, int player)
 }
 #pragma function(memset)
 #endif
+// 0x55B520 SIB note: both stores of the +0x1148/+0x1144 clear loop want the
+// table base first; the 0x55AE40 recipe (named field pointers whose symbol ids
+// are 3..7 mod 8, docs/matching.md "SIB base/index order") applies. Not done:
+// this body also has a 4-byte frame and register-role diff in the recs loop.
 WIP_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -5571,8 +5577,15 @@ int List55FA40::AddUnique_568000(int v)
     return 1;
 }
 
-// 0x569BC0 — reset a 0x34-byte AI record: ids -1, bounds FLT_MAX, counters 0.
-// local view kept: a separate 0x34-byte record, not the cluster object (owner class unknown)
+// 0x568DA0 — pick the next attack site for group g against `player` (-1: any).
+// A remembered site (g +0x138 list) the leader can still reach in its zone wins
+// at once. Otherwise (unless a search is pending: g flag 6) every live, visible,
+// reachable enemy record is scored into the function-local static candidate
+// table at 0x751A28 (0x5680B0/0x5685F0/0x568840), with the recent-attack ring
+// (+0x2094) as blockers. The candidates are then tried in order (resumable:
+// g +0x254, time budget from `start`): a land path (0x4A7CC0), a boat landing
+// (slot +0x1CC, terrains 0x16/0x17) or a transport id list (slot +0x1C8).
+// *found gets the candidate's +0x1C flag, *ok whether a land path exists.
 struct S569BC0 {
     int id_0;                     // +0
     int id_4;                     // +4
@@ -5583,6 +5596,376 @@ struct S569BC0 {
     int f20, f24, f28, f2c, f30;  // +20
     void Reset_569BC0();
 };
+struct S569C00 {
+    float min_0, max_4;           // +0
+    float min_8, max_c;           // +8
+    float min_10, max_14;         // +10
+    int cells_18[0x3400];         // +18
+    int fd018;                    // +D018
+    char pad_d01c[0xe020 - 0xd01c];
+    int fe020;                    // +E020
+    void Reset_569C00();
+};
+#ifndef MATCHED_NATIVE
+#include "sim/C_global_751A28.hpp"
+#include "sim/C_vt629C38.hpp"
+#include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
+#include "engine-late/T5E5CF0Map.hpp"
+struct Vec568DA0 { float x, y, z; };
+struct Int568DA0 { int x, y, z; };
+struct Type568DA0 {
+    char pad_00[4];
+    unsigned char kind_4;         // +0x04 object type (0x50 = building)
+    char pad_05[0x10 - 5];
+    short id_10;                  // +0x10
+    char pad_12[4];
+    short class_16;               // +0x16
+    char pad_18[0x6d - 0x18];
+    char f6d;                     // +0x6D
+};
+struct Owner568DA0 { char pad_00[0x9c]; int id_9c; char pad_a0[2]; unsigned char state_a2; };
+// The 0x52BDA0 unit AI object: slot +0xC0 asks whether it may target id.
+class AI568DA0 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05();
+    virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d();
+    virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
+    virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
+    virtual int Knows_C0(int id, int a2);   // +0xC0
+};
+class Unit568DA0 {
+public:
+    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
+    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
+    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
+    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
+    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
+    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
+    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
+    virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
+    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4();
+    virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
+    virtual void v0f0(); virtual void v0f4(); virtual void v0f8();
+    virtual char Seen_FC(void* player);  // +0xFC 0 unseen, 0x80 explored only
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114();
+    virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124();
+    virtual float Radius_128();  // +0x128
+    virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140();
+    virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158();
+    virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170();
+    virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188();
+    virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0();
+    virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8();
+    virtual void v1bc(); virtual void v1c0(); virtual void v1c4();
+    virtual int Path_1C8(int id, float range, int a3, int player, int a5, List55FA40* out);  // +0x1C8 0x48DA30
+    virtual int Path_1CC(Int568DA0 tile, float range, int id, int a6, int a7, int a8, int a9, int a10,
+                         int a11, TArrPath* path);  // +0x1CC 0x48DC00
+    virtual int Line_1D0(int kind, float* x, float* y, TArrPath* path);  // +0x1D0 0x48DCD0
+    virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8();
+    virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200();
+    virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218();
+    virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230();
+    virtual void v234(); virtual void v238();
+    virtual Vec568DA0 Pos_23C();  // +0x23C 0x407CB0
+    virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254();
+    virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c();
+    virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284();
+    virtual void v288();
+    virtual int Moving_28C();  // +0x28C 0x48F7F0
+    int id_4;                     // +0x04
+    Type568DA0* type_8;           // +0x08
+    Owner568DA0* info_c;          // +0x0C
+    char pad_10[0x30 - 0x10];
+    float hp_30;                  // +0x30
+    char pad_34[4];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad_44[4];
+    unsigned char f48;            // +0x48
+    unsigned char Zone_52BEA0();
+    unsigned char ZoneAt_52BDB0(int x, int y);
+    AI568DA0* AI_52BDA0();
+};
+// The +0x5278 game player: slot +0x1C (allied with player p).
+class Owner5278_568DA0 {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c(); virtual void s10(); virtual void s14();
+    virtual void s18();
+    virtual int Ally_1C(int p);   // +0x1C
+};
+// 0x567070 takes the position by value.
+class Ai568DA0 { public: void Collect_567070(Vec568DA0 pos, List55FA40* out); };
+// Id list of the transport branch (dtor = the 0x569C40 free).
+struct Ids568DA0 : List55FA40 {
+    Ids568DA0() { data = 0; count = 0; limit = 0; cap = 0; }
+    ~Ids568DA0()
+    {
+        if (data) {
+            sub_5F90B0(data);
+            data = 0;
+        }
+        count = 0;
+        limit = 0;
+        cap = 0;
+    }
+};
+int __cdecl sub_4A7CC0(Unit568DA0* u, Unit568DA0* t, Vec568DA0 from, Vec568DA0 to, float range,
+                       float* len, int a11, int a12, int nblk, Rec751A28* blk, void* path);
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+extern void __cdecl sub_5FD62D(void (__cdecl* fn)());   // atexit
+extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
+extern List55FA40 g_751a18;         // function-local static of 0x568DA0
+extern unsigned char g_75fa50;      // their guard bits
+extern unsigned int g_6298cc[32];   // bit masks
+void Free_569C40();
+void M_569C70();
+static inline C_vt62D238* W568DA0() { return g_6645c4->world_41C; }
+static inline void Clr568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_6298cc[b]; }
+static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_6298cc[b]; }
+static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6298cc[b]) > 0; }
+#pragma intrinsic(memset)
+#endif
+WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
+Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int start, int* found,
+                                         int otherZone, int boat, int* ok)
+{
+#ifndef MATCHED_NATIVE
+    if (!g)
+        return 0;
+    if (!g->units_50 || g->count_f0 <= 0) {
+        Clr568DA0(&g->flags_1a0, 6);
+        return 0;
+    }
+    Unit568DA0* leader = (Unit568DA0*)player_100->Get_410F20(g->NthUnit_570AA0(0));
+    if (!leader)
+        goto fail;
+    if (!(g_75fa50 & 1)) {
+        g_75fa50 |= 1;
+        S569BC0* c = (S569BC0*)g_751a28.cands_18;
+        for (int cn = 0x400; cn; cn--, c++)
+            c->Reset_569BC0();
+        ((S569C00*)&g_751a28)->Reset_569C00();
+        sub_5FD62D(M_569C70);
+    }
+    if (!((g->flags_1a0.bits & g_6298cc[6]) > 0)) {
+        int zone = -1;
+        int first = -1;
+        int water = 1;
+        int all12 = 0;
+        Vec568DA0 sum;
+        sum.x = 0;
+        sum.y = 0;
+        sum.z = 0;
+        if (!Center_569C80(g->units_50, g->count_f0, &water, &zone, (Vec569C80*)&sum, &all12, &first))
+            goto fail;
+        Unit568DA0* u12 = (Unit568DA0*)W568DA0()->GetObject_5EA420(first);
+        int j = g->f138;
+        if (j > 0) {
+            for (j--; j >= 0; j--) {
+                Unit568DA0* o = (Unit568DA0*)player_100->Get_410F20(g->Get_5716A0(j));
+                if (o && leader->ZoneAt_52BDB0((int)o->x_38, (int)o->y_3c) == zone
+                    && sub_4A7CC0(leader, o, leader->Pos_23C(), o->Pos_23C(), 0, 0, -1, -1, 0, 0, 0) == 1) {
+                    *found = 1;
+                    *ok = 0;
+                    if (j == g->f138 - 1)
+                        g->f138 = 0;
+                    Clr568DA0(&g->flags_1a0, 6);
+                    return Find_55F970(o->id_4);
+                }
+            }
+        }
+        g_751a28.miny_08 = 3.402823466e+38f;
+        g_751a28.minx_00 = 3.402823466e+38f;
+        g_751a28.minz_10 = 3.402823466e+38f;
+        g_751a28.maxy_0c = -1.0f;
+        g_751a28.maxx_04 = -1.0f;
+        g_751a28.maxz_14 = -1.0f;
+        memset(g_751a28.cands_18, 0, sizeof(g_751a28.cands_18));
+        g_751a28.count_d018 = 0;
+        g_751a28.count_e020 = 0;
+        for (int i = 0; i < count_2b8; i++) {
+            Rec55FA40* r = &recs_2bc[i];
+            if (r->id_0 == -1)
+                continue;
+            if (r->b_b != player && player != -1)
+                continue;
+            Unit568DA0* o = (Unit568DA0*)player_100->Get_410F20(r->id_0);
+            if (!o)
+                continue;
+            if (o->info_c->state_a2 == 2)
+                continue;
+            if (((Owner5278_568DA0*)(Ctx55FA40*)player_100->ctx_5278)->Ally_1C(o->info_c->id_9c) == 1)
+                continue;
+            if (o->f48 > 2)
+                continue;
+            if (o->hp_30 == 0.0f)
+                continue;
+            if (o->type_8->kind_4 != 0x50) {
+                char seen = o->Seen_FC(player_100->f0f0);
+                if (!seen)
+                    continue;
+                if (seen == (char)0x80 && !o->type_8->f6d)
+                    continue;
+                if (o->Moving_28C() == 1)
+                    continue;
+            }
+            if (water == 1) {
+                if (IsType_560620((Obj55FA40*)o) == 1)
+                    continue;
+                if (o->type_8->kind_4 == 0x2d)
+                    continue;
+            }
+            if (!water && !IsType_560620((Obj55FA40*)o) && o->type_8->id_10 != 0x2d) {
+                if (o->type_8->class_16 != 0x1b)
+                    continue;
+                char hit = 0;
+                T5E5CF0Map* map = W568DA0()->map_34;
+                for (int x = (int)o->x_38 - 3; x <= (int)o->x_38 + 3 && !hit; x++) {
+                    if (x >= 0 && x < map->width_8) {
+                        for (int y = (int)o->y_3c - 3; y <= (int)o->y_3c + 3; y++) {
+                            if (y >= 0 && y < map->height_c) {
+                                if (leader->ZoneAt_52BDB0(x, y) == leader->Zone_52BEA0()) {
+                                    hit = 1;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!hit)
+                    continue;
+            }
+            if (otherZone == 1 && water == 1 && o->Zone_52BEA0() == zone)
+                continue;
+            if (all12 == 1 && u12 && u12->AI_52BDA0() && !u12->AI_52BDA0()->Knows_C0(o->id_4, 1))
+                continue;
+            if (!(g_75fa50 & 2)) {
+                g_75fa50 |= 2;
+                g_751a18.data = 0;
+                g_751a18.count = 0;
+                g_751a18.limit = 0;
+                g_751a18.cap = 0;
+                sub_5FD62D(Free_569C40);
+            }
+            ((Ai568DA0*)this)->Collect_567070(o->Pos_23C(), &g_751a18);
+            g_751a28.Add_5680B0(g->units_50, g->count_f0, &g_751a18, &sum.x, zone, (C_vt61CE24*)o, i);
+        }
+        g_751a28.Score_5685F0(this);
+        g_751a28.Order_568840(this);
+        if (g_751a28.count_d018 <= 0)
+            goto fail;
+        for (Track55FA40* t = tracks_2094.next_2c; t != &tracks_2094; t = t->next_2c) {
+            if (t->f14 == player) {
+                unsigned int now = W568DA0()->world_time_10;
+                if (now <= 900000 || (unsigned int)t->time_28 >= now - 900000) {
+                    C_vt61CE24* tg = W568DA0()->GetObject_5EA420(t->f10);
+                    if (tg && M_5605B0((Obj55FA40*)tg)) {
+                        int x = (int)t->pos_1c[0];
+                        int r = t->f18;
+                        int x0 = x - r;
+                        int y = (int)t->pos_1c[2];
+                        int y0 = y - r;
+                        int x1 = x + r;
+                        int y1 = r + y;
+                        g_751a28.Add_568C30(x0, y0, x1, y1);
+                    }
+                }
+            }
+        }
+    }
+    {
+        float best = 16.0f;
+        for (int k = 0; k < g->count_f0; k++) {
+            Unit568DA0* u = (Unit568DA0*)W568DA0()->GetObject_5EA420(g->units_50[k]);
+            if (u && u->Radius_128() < best)
+                best = u->Radius_128();
+        }
+        int from = (g->flags_1a0.bits & g_6298cc[6]) > 0 ? g->f254 : 0;
+        for (int n = from; n < g_751a28.count_d018; n++) {
+            if (n > from && timeGetTime() - start >= player_100->f0f0->world_8c->budget_118) {
+                Set568DA0(&g->flags_1a0, 6);
+                g->f254 = n;
+                return 0;
+            }
+            Unit568DA0* o = (Unit568DA0*)W568DA0()->GetObject_5EA420(
+                g_751a28.cands_18[g_751a28.order_d01c[n]].id_0);
+            if (!o)
+                continue;
+            g->f10 = 0;
+            if (sub_4A7CC0(leader, o, leader->Pos_23C(), o->Pos_23C(), best, 0, -1, -1,
+                           g_751a28.count_e020, g_751a28.recs_e01c, g->pad_04) == 1) {
+                *found = g_751a28.cands_18[g_751a28.order_d01c[n]].f1c;
+                *ok = 0;
+                Clr568DA0(&g->flags_1a0, 6);
+                g->f254 = 0;
+                recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4].f10++;
+                return &recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4];
+            }
+            g->f10 = 0;
+            if (boat == 1) {
+                Int568DA0 tile;
+                tile.x = (int)o->x_38;
+                tile.y = (int)o->y_3c;
+                tile.z = (int)o->z_40;
+                TArrPath path(-1);
+                if (leader->Path_1CC(tile, best, o->id_4, 0, 1, 0x16, 0x17, -1, -1, &path) == 1) {
+                    *found = g_751a28.cands_18[g_751a28.order_d01c[n]].f1c;
+                    *ok = 1;
+                    if (*found) {
+                        float lx, ly;
+                        if (!leader->Line_1D0(1, &lx, &ly, &path) && !leader->Line_1D0(0x16, &lx, &ly, &path)
+                            && !leader->Line_1D0(0x17, &lx, &ly, &path)
+                            && sub_4A7CC0(leader, o, leader->Pos_23C(), o->Pos_23C(), best, 0, -1, -1, 0, 0,
+                                          g->pad_04))
+                            *ok = 0;
+                    }
+                    Clr568DA0(&g->flags_1a0, 6);
+                    g->f254 = 0;
+                    recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4].f10++;
+                    return &recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4];
+                }
+            }
+            Ids568DA0 ids;
+            if (g_751a28.cands_18[g_751a28.order_d01c[n]].f1c == 1
+                && leader->Path_1C8(o->id_4, best, 0, o->info_c->id_9c, 0x1b, &ids) == 1) {
+                g->f138 = 0;
+                for (int m = 0; m < ids.count; m++) {
+                    Unit568DA0* u = (Unit568DA0*)player_100->Get_410F20(ids.Ref(m));
+                    if (u) {
+                        M_5603C0(u->id_4);
+                        g->Add_5716C0(u->id_4);
+                    }
+                }
+                g->Add_5716C0(o->id_4);
+                *found = g_751a28.cands_18[g_751a28.order_d01c[n]].f1c;
+                *ok = 0;
+                Clr568DA0(&g->flags_1a0, 6);
+                g->f254 = 0;
+                return Find_55F970(g->Get_5716A0(0));
+            }
+        }
+        Clr568DA0(&g->flags_1a0, 6);
+        g->f254 = 0;
+        return 0;
+    }
+fail:
+    Clr568DA0(&g->flags_1a0, 6);
+    return 0;
+#else
+    return 0;
+#endif
+}
+#ifndef MATCHED_NATIVE
+#pragma function(memset)
+#endif
+
+// 0x569BC0 — reset a 0x34-byte AI record: ids -1, bounds FLT_MAX, counters 0.
+// local view kept: a separate 0x34-byte record, not the cluster object (owner class unknown)
 MATCH_FUNC(0x569BC0)
 void S569BC0::Reset_569BC0()
 {
@@ -5602,16 +5985,6 @@ void S569BC0::Reset_569BC0()
 
 // 0x569C00 — reset a map-sized influence record: three (FLT_MAX, -1) pairs,
 // the 0x3400-entry table and two counters.
-struct S569C00 {
-    float min_0, max_4;           // +0
-    float min_8, max_c;           // +8
-    float min_10, max_14;         // +10
-    int cells_18[0x3400];         // +18
-    int fd018;                    // +D018
-    char pad_d01c[0xe020 - 0xd01c];
-    int fe020;                    // +E020
-    void Reset_569C00();
-};
 #pragma intrinsic(memset)
 MATCH_FUNC(0x569C00)
 void S569C00::Reset_569C00()

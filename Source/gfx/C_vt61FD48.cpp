@@ -380,6 +380,160 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
 }
 #endif
 
+#ifndef MATCHED_NATIVE
+// 0x44E450 — slot +0xC4 (child notify): the toggle button flips the player
+// rows; a taunt picked in the list (code 3, or 2) goes into the edit line, and
+// code 3 then sends it like Enter; Enter (code 0) on the edit line sends the
+// text (chat command first, slot +0x5C); Send/Cancel/edit code 1 close the
+// dialog back to the game screen (Send applies the rows and sends); the
+// allies/enemies/all radio buttons tick the matching rows; a row box selects
+// the custom radio button. Then the rows go into the 0x664524 table.
+#include "ui/C_cluster_49F630.hpp"
+extern int g_66bda8;
+extern char g_662be0[];
+class T44E450Player {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05();
+    virtual int IsEnemy_18(int player);  // +0x18
+    virtual int IsAlly_1C(int player);   // +0x1C
+    char pad_04[0x9c - 4];
+    int player_id_9c;             // +0x9C
+};
+// WIP: 1504/1504 B, layout, calls and frame exact; two instructions differ
+// twice: the &buf argument of the chat-command call (game slot +0x5C, both
+// the Enter and the Send path) is `lea esi,[esp+0x10]; push esi` in the
+// original, ours `lea eax` (a local round-robin pick; the original makes it a
+// global temp in the dead `who` register). Tried &buf[0], (char*)&buf, a
+// pointer local, an inline command helper, block-scoped buffers, buf[64]
+// and permute.py (8x60): no change.
+WIP_FUNC(0x44E450)
+int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
+{
+    char buf[68];
+    int i;
+    if (who) {
+        if (who == toggle_898) {
+            no_icons_89c = !no_icons_89c;
+            Toggle_44EA30();
+            return 1;
+        }
+        if (who == taunts_8c0 && code == 3) {
+            edit_8a4->SetText_4B3160((char*)taunts_8c0->GetCurLineValue_4BD490());
+            who = edit_8a4;
+            code = 0;
+        }
+        if (who == taunts_8c0 && code == 2)
+            edit_8a4->SetText_4B3160((char*)taunts_8c0->GetCurLineValue_4BD490());
+        if (who == edit_8a4) {
+            if (code == 0) {
+                if (edit_8a4->GetText_4B32E0() && *edit_8a4->GetText_4B32E0()) {
+                    strcpy(buf, edit_8a4->GetText_4B32E0());
+                    if (buf[0]) {
+                        if (!g_6645c4->slot_023(g_6645c4->world_41C->curr_player_94, buf)) {
+                            if (g_6645c4->Get9AA_4217C0())
+                                Send_44ED50(buf);
+                            else {
+                                g_6645c4->PlaySound_4222C0(2, 0, 0);
+                                Send_44ED50(buf);
+                                chat_8ac->AddLine_4BCF90((int)buf, 0, 0);
+                                chat_8ac->Scroll_4BBF20(7, 0, 1);
+                            }
+                        }
+                        edit_8a4->SetText_4B3160(g_662be0);
+                        return 1;
+                    }
+                }
+            } else if (code == 1) {
+                g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
+                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                    g_6645c4->Hook_41F730(0, 0);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_66EA48.DestroyPanel_49F960("Send Message Dialog");
+            }
+            return 1;
+        }
+        if (who == cancel_8b4) {
+            g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Send Message Dialog");
+            return 1;
+        }
+        if (who == send_8b0) {
+            if (code == 1) {
+                Apply_44EB40();
+                if (edit_8a4->GetText_4B32E0() && *edit_8a4->GetText_4B32E0())
+                    strcpy(buf, edit_8a4->GetText_4B32E0());
+                else
+                    buf[0] = 0;
+                g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
+                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                    g_6645c4->Hook_41F730(0, 0);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_66EA48.DestroyPanel_49F960("Send Message Dialog");
+                if (buf[0] && !g_6645c4->slot_023(g_6645c4->world_41C->curr_player_94, buf)) {
+                    if (g_6645c4->Get9AA_4217C0()) {
+                        Send_44ED50(buf);
+                        return 1;
+                    }
+                    Send_44ED50(buf);
+                    g_664520->ChatToSelected_42A630((int)buf);
+                }
+                return 1;
+            }
+        } else if (who == busy_8b8) {
+            BusyOn_4A61E0();
+            return 1;
+        } else if (who == checkA_844[0] || who == checkA_844[1] || who == checkA_844[2] ||
+                   who == checkA_844[3] || who == checkA_844[4] || who == checkA_844[5] ||
+                   who == checkA_844[6] || who == checkA_844[7]) {
+            to_884[0]->SetState_F4(0);
+            to_884[1]->SetState_F4(0);
+            to_884[2]->SetState_F4(0);
+            to_884[3]->SetState_F4(1);
+        } else if (who == to_884[0]) {
+            T44E450Player* me = (T44E450Player*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            for (i = 0; i < 8; i++) {
+                if (checkA_844[i]) {
+                    int id = g_6645c4->Get_422210(players_8d0[i]);
+                    if (id == me->player_id_9c || me->IsAlly_1C(id))
+                        checkA_844[i]->SetState_F4(1);
+                    else
+                        checkA_844[i]->SetState_F4(0);
+                }
+            }
+            Apply_44EB40();
+            return 1;
+        } else if (who == to_884[1]) {
+            T44E450Player* me = (T44E450Player*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            for (i = 0; i < 8; i++) {
+                if (checkA_844[i]) {
+                    int id = g_6645c4->Get_422210(players_8d0[i]);
+                    if (id != me->player_id_9c && me->IsEnemy_18(id))
+                        checkA_844[i]->SetState_F4(1);
+                    else
+                        checkA_844[i]->SetState_F4(0);
+                }
+            }
+            Apply_44EB40();
+            return 1;
+        } else if (who == to_884[2] && code == 1) {
+            for (i = 0; i < 8; i++) {
+                if (checkA_844[i])
+                    checkA_844[i]->SetState_F4(1);
+            }
+            Apply_44EB40();
+            return 1;
+        }
+        Apply_44EB40();
+        return 1;
+    }
+    return Forward_4A1BE0(who, code, a3, a4);
+}
+#endif
+
 // 0x44EA30 — toggle: with +0x89C clear show the four row columns and put
 // the chat below them (caption 0x266F), else hide them and let the chat use
 // the whole area (caption 0x2670); then a full redraw.
@@ -501,7 +655,7 @@ MATCH_FUNC(0x44ECF0)
 int C_vt61FD48::Mouse_44ECF0(int a1, int x, int y, int a4, int a5)
 {
     if (!Contains_CC(x, y)) {
-        Notify_C4(ok_8a4, 1, 0, 0);
+        Notify_C4(edit_8a4, 1, 0, 0);
         return 1;
     }
     return M_4A3370(a1, x, y, a4, a5);

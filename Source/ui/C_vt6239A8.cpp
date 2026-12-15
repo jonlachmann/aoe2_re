@@ -474,17 +474,11 @@ void C_vt6239A8::PrepareLands_4C5AF0()
 // margin; the lands of the 8 teams (in a random team order) get equally
 // spaced positions on a ring of 6/10 of that rectangle, starting at a random
 // offset, and each position is mapped to the top, right, bottom or left side.
-class T4C6240 : public C_vt6239A8 {
-public:
-    char PlaceLands_4C6240();
-};
-// WIP: 39 diff lines. (1) The random start: original `mov eax,[half]; add
-// eax,eax; ...; imul ecx,eax`; `2 * half`/`half * 2`/`half + half`/inline
-// Rand(range) all fold to `imul [half]; shl 1`; `half << 1` keeps the add but
-// schedules it late (`lea edx,[eax+eax]`). (2) eax/ecx rotation from there
-// on (&order[k] pointer, the last loop's pointer setup and latch).
-WIP_FUNC(0x4C6240)
-char T4C6240::PlaceLands_4C6240()
+// The perimeter is a named local (`full = 2 * half`): written inline in
+// `rand * (2 * half)` VC6 folds it into `imul [half]; shl 1`, while the
+// copy-propagated local keeps the original's `add eax,eax; imul ecx,eax`.
+MATCH_FUNC(0x4C6240)
+char C_vt6239A8::PlaceLands_4C6240()
 {
     int order[8];
     char used[100];
@@ -517,7 +511,8 @@ char T4C6240::PlaceLands_4C6240()
     int h = minY * 6 / 10;
     int margin = minX * 2 / 10;
     int half = w + h;
-    int step = 2 * half / players;
+    int full = 2 * half;
+    int step = full / players;
     int third = half + w;
     for (i = 0; i < 8; i++) {
         char ok;
@@ -533,7 +528,7 @@ char T4C6240::PlaceLands_4C6240()
     }
     for (i = 0; i < land_count_28830; i++)
         used[i] = 0;
-    int pos = rand_5FCA45() * (half << 1) / 0x7fff;
+    int pos = rand_5FCA45() * full / 0x7fff;
     int n = land_count_28830;
     for (k = 0; k < 8; k++) {
         int team = order[k];
@@ -542,8 +537,8 @@ char T4C6240::PlaceLands_4C6240()
                 ring[i] = pos;
                 pos += step;
                 used[i] = 1;
-                if (pos >= 2 * half)
-                    pos -= 2 * half;
+                if (pos >= full)
+                    pos -= full;
             }
         }
     }

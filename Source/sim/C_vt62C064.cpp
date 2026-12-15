@@ -223,6 +223,157 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
 }
 #endif
 
+// 0x5AD5E0 — set up the timeline (achievements chart) panel: panel base setup
+// (0x4A0460), fill colour/border (a14..a17; a16 also selects frame mode 1),
+// palette indices for black/white/grey (+0x140..+0x142; the first two then
+// reset to 0/0xFF), the four font records a7..a10 (3 dwords each), text
+// colours, the background (a11) and marker (a12) shapes; then the two 10-entry
+// legend text rows (+0x1EC/+0x214, " ") and the two 8-entry player text rows
+// (+0x23C/+0x25C, empty), the seven legend captions (string ids 0x2C58..
+// 0x2C63; the last two columns get " ") and their positions: seven columns of
+// (width - 27) / 7 from x 31, rows at height - 32 and height - 20.
+#ifndef MATCHED_NATIVE
+#include "ui/C_pnl_txt.hpp"
+extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
+extern char g_662be0[];   // empty string
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
+// Slot +0xF4 (0x5B0A90) is the screen's own first virtual.
+class Scr5AD5E0 : public C_vt621F6C {
+public:
+    virtual int MakeText_F4(C_vt62C064* parent, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+                            int font, int a9, int a10, int a11);
+};
+#endif
+MATCH_FUNC(0x5AD5E0)
+int C_vt62C064::Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
+                             void* c7, void* c8, void* c9, void* c10, int z11, int z12,
+                             int z13, int z14, int z15, int z16, int z17)   // z15 later holds the row y (its dead home)
+{
+#ifndef MATCHED_NATIVE
+    Setup_4A0460((int)area, (int)parent, a3, a4, a5, a6, 0);
+    fillColor_16c = z14;
+    field_170 = (unsigned char)z15;
+    field_174 = z16;
+    frameColor_178 = (unsigned char)z17;
+    if (z16)
+        frameMode_180 = 1;
+    line_140 = GetNearestPaletteIndex(*(void**)(render_area_20->field_00 + 8), 0);
+    line_141 = GetNearestPaletteIndex(*(void**)(render_area_20->field_00 + 8), 0xffffff);
+    line_142 = GetNearestPaletteIndex(*(void**)(render_area_20->field_00 + 8), 0x646464);
+    line_140 = 0;
+    line_141 = 0xff;
+    SetFont1_5AE440((void*)((int*)c7)[0], ((int*)c7)[1], ((int*)c7)[2]);
+    SetFont2_5AE470((void*)((int*)c8)[0], ((int*)c8)[1], ((int*)c8)[2]);
+    SetFont3_5AE4A0((void*)((int*)c9)[0], ((int*)c9)[1], ((int*)c9)[2]);
+    SetFont4_5AE4D0((void*)((int*)c10)[0], ((int*)c10)[1], ((int*)c10)[2]);
+    SetTextColor_48A840(0xffffff);
+    SetField148_48A850(0);
+    SetInt_5AED50(0);
+    SetInt_5AED60(0xffffff);
+    SetShape_5ADE70((char*)z11);
+    SetMarkerShape_5AE130((char*)z12);
+    Set_5AE500(1, line_142);
+    int i;
+    for (i = 0; i < 10; i++) {
+        ((Scr5AD5E0*)this)->MakeText_F4(this, &label_1ec[i], 0, 0, 0, 0, 0, 0xd, 0, 0, 0);
+        label_1ec[i]->SetTextLines_FC(" ", 0);
+        label_1ec[i]->SetTextColors_4BBA80(color_134, color_138);
+        label_1ec[i]->SetActive_14(1);
+        ((Scr5AD5E0*)this)->MakeText_F4(this, &value_214[i], 0, 0, 0, 0, 0, 0xd, 0, 0, 0);
+        value_214[i]->SetTextLines_FC(" ", 0);
+        value_214[i]->SetTextColors_4BBA80(color_134, color_138);
+        value_214[i]->SetActive_14(1);
+    }
+    for (i = 0; i < 8; i++) {
+        ((Scr5AD5E0*)this)->MakeText_F4(this, &civ_23c[i], 0, 0, 0, 0, 0, 0xd, 0, 0, 0);
+        civ_23c[i]->SetTextLines_FC(g_662be0, 0);
+        civ_23c[i]->SetTextColors_4BBA80(color_138, color_134);
+        civ_23c[i]->SetActive_14(0);
+        ((Scr5AD5E0*)this)->MakeText_F4(this, &name_25c[i], 0, 0, 0, 0, 0, 0xd, 0, 0, 0);
+        name_25c[i]->SetTextLines_FC(g_662be0, 0);
+        name_25c[i]->SetTextColors_4BBA80(color_138, color_134);
+        name_25c[i]->SetActive_14(0);
+    }
+    int w = (GetWidth_5C07A0() - 27) / 7;
+    z15 = GetHeight_5C05A0() - 28;
+    char text[0x34];
+    char buf[0x34];
+    if (Hook_4A2140(0x2c60, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        label_1ec[0]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c63, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        value_214[0]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c61, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        label_1ec[1]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c63, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        value_214[1]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c62, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        label_1ec[2]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c63, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        value_214[2]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c58, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        label_1ec[3]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c5b, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        value_214[3]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c58, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        label_1ec[4]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c5c, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        value_214[4]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c59, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        label_1ec[5]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c5d, text, 0x32) == 1) {
+        sub_5FCE14(buf, "%s", text);
+        value_214[5]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c5a, text, 0x32) == 1) {
+        sub_5FCE14(buf, " ");
+        label_1ec[6]->SetTextLines_FC(buf, 0);
+    }
+    if (Hook_4A2140(0x2c5e, text, 0x32) == 1) {
+        sub_5FCE14(buf, " ");
+        value_214[6]->SetTextLines_FC(buf, 0);
+    }
+    label_1ec[0]->slot_07(31, z15 - 4, w - 16, 16);
+    value_214[0]->slot_07(31, z15 + 8, w - 16, 16);
+    label_1ec[1]->slot_07(w + 31, z15 - 4, w - 16, 16);
+    value_214[1]->slot_07(w + 31, z15 + 8, w - 16, 16);
+    label_1ec[2]->slot_07(w * 2 + 31, z15 - 4, w - 16, 16);
+    value_214[2]->slot_07(w * 2 + 31, z15 + 8, w - 16, 16);
+    label_1ec[3]->slot_07(w * 3 + 31, z15 - 4, w - 16, 16);
+    value_214[3]->slot_07(w * 3 + 31, z15 + 8, w - 16, 16);
+    label_1ec[4]->slot_07(w * 4 + 31, z15 - 4, w - 16, 16);
+    value_214[4]->slot_07(w * 4 + 31, z15 + 8, w - 16, 16);
+    label_1ec[5]->slot_07(w * 5 + 31, z15 - 4, w - 16, 16);
+    value_214[5]->slot_07(w * 5 + 31, z15 + 8, w - 16, 16);
+    label_1ec[6]->slot_07(w * 6 + 31, z15 - 4, w - 16, 16);
+    value_214[6]->slot_07(w * 6 + 31, z15 + 8, w - 16, 16);
+    return 1;
+#else
+    return 0;
+#endif
+}
+
 MATCH_FUNC(0x5ADE20)
 void C_vt62C064::Set_5ADE20(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,

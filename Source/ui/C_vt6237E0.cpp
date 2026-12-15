@@ -14,11 +14,9 @@ extern void __cdecl sub_5F90B0(void* p);
 // (0x48-byte records, first int each), a1 = per-record header + land list
 // (0x2C-byte lands), a2 = terrain blocks (+0x30, 0x18-byte elements),
 // a3 = object blocks (+0x38, 0x2C-byte elements). No EH frame: only CRT calls.
-// WIP (4 lines): only the terrain-block loop's SIB order differs (original
-// [p + off] in the lea and the 0x14 store, ours [off + p]). Tried p + k /
-// k + p / &p[k] / a named element local, function-scope and shared counters
-// (inner and outer), S6237E0Map-typed access, struct placement, a 1..56
-// symbol pad, permute --climb 6. Same SIB issue as 0x49B4D0's cell loop.
+// The terrain-block loop goes through `pp`, a named field pointer first
+// referenced (= 0) before the a2 file: its symbol id (0x17) puts b->p first,
+// the original [p + off] SIB order (docs/matching.md, "SIB base/index order").
 extern void* __cdecl sub_5FCE01(char* name, char* mode);    // fopen
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);     // fscanf
 extern int __cdecl sub_5FCD00(void* f);                     // fclose
@@ -33,7 +31,7 @@ struct TerrBlk_4C0AE0 { int n; S6237E0MapTerr* p; };
 struct SpotBlk_4C0AE0 { int n; S6237E0MapSpot* p; };
 class T4BF1C0_4C0AE0 { public: void Init_4BF1C0(int a1, int a2, char a3); };
 
-WIP_FUNC(0x4C0AE0)
+MATCH_FUNC(0x4C0AE0)
 C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
 {
     void* f;
@@ -101,6 +99,7 @@ C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
             }
             sub_5FCD00(f);
         }
+        S6237E0MapTerr** pp = 0;  // first reference here: SIB order (docs/matching.md)
         f = sub_5FCE01((char*)ADDR(a2), (char*)ADDR(0x64d2b4));
         if (f)
         {
@@ -110,14 +109,15 @@ C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
                 ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &idx);
                 TerrBlk_4C0AE0* b = (TerrBlk_4C0AE0*)&maps_571c[idx].n_30;
                 ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), b);
+                pp = &b->p;
                 if (b->n > 0)
                 {
                     b->p = (S6237E0MapTerr*)sub_5F8FF0(b->n, 0x18);
                     for (int k = 0; k < b->n; k++)
                     {
-                        ((Scan5_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a68), &b->p[k].f_00, &b->p[k].f_04,
-                            &b->p[k].f_08, &b->p[k].f_0c, &b->p[k].f_10);
-                        b->p[k].f_14 = 0x14;
+                        ((Scan5_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a68), &(*pp)[k].f_00, &(*pp)[k].f_04,
+                            &(*pp)[k].f_08, &(*pp)[k].f_0c, &(*pp)[k].f_10);
+                        (*pp)[k].f_14 = 0x14;
                     }
                 }
                 else
@@ -722,26 +722,25 @@ void C_vt6237E0::InitLands_4C1910(int a1)
 // 0x4C2050 — slot +0x0C: copy the selected map type's terrain records into
 // +0x147C (amount = percentage x terrain area / 100) and one placement point
 // per land (+0x2584; f_40 points for a per-player entry), count at +0x2BB4.
-// WIP: only the source-record loads differ: SIB operand order [offset+base]
-// in the original vs ours [base+offset] (the destination side matches). Tried
-// p[i], i[p], (i + p)->, byte-offset casts both ways, a re-read pointer local.
-// W7: same SIB family as 0x4C0AE0/0x49B4D0 (here the original wants [off + p]);
-// (i + p)->, (p + i)->, a separate first-loop counter: no fix.
-WIP_FUNC(0x4C2050)
+// The source records are read through `pp` (named field pointer, symbol id 3):
+// it gives the original [offset+base] SIB order (docs/matching.md, "SIB
+// base/index order").
+MATCH_FUNC(0x4C2050)
 void C_vt6237E0::InitTerrain_4C2050()
 {
     S6237E0Map* m = &maps_571c[map_type_3c];
+    S6237E0MapTerr** pp = &m->p_34;
     int area = m->terrain_pct_20 * h_18 * w_14 / 100;
     terr_count_2580 = m->n_30;
     int i;
     for (i = 0; i < m->n_30; i++) {
-        terr_147c[i].f_00 = (int)((float)(m->p_34[i].f_00 * area) * 0.01f);
-        terr_147c[i].type_08 = m->p_34[i].f_04;
-        terr_147c[i].f_0c = m->p_34[i].f_08;
-        terr_147c[i].f_14 = m->p_34[i].f_10;
+        terr_147c[i].f_00 = (int)((float)((*pp)[i].f_00 * area) * 0.01f);
+        terr_147c[i].type_08 = (*pp)[i].f_04;
+        terr_147c[i].f_0c = (*pp)[i].f_08;
+        terr_147c[i].f_14 = (*pp)[i].f_10;
         terr_147c[i].f_04 = 0;
-        terr_147c[i].f_10 = m->p_34[i].f_0c;
-        terr_147c[i].f_18 = m->p_34[i].f_14;
+        terr_147c[i].f_10 = (*pp)[i].f_0c;
+        terr_147c[i].f_18 = (*pp)[i].f_14;
         terr_147c[i].f_1c = 1;
     }
     int n = 0;
@@ -771,28 +770,29 @@ void C_vt6237E0::InitTerrain_4C2050()
 // +0x4160), then one point per land into +0x4164 (count +0x4794) carrying the
 // map's land record value and a per-player run counter (b_1d records start a
 // run of f_40 lands).
-// WIP: only the spot-record loads differ: SIB operand order [offset+base]
-// in the original vs ours [base+offset] (the destination side matches). Tried
-// p[i], i[p], (i + p)->, byte-offset casts both ways, a re-read pointer local.
-WIP_FUNC(0x4C2210)
+// The spot records are read through `pp` (named field pointer, symbol id 3):
+// it gives the original [offset+base] SIB order (docs/matching.md, "SIB
+// base/index order").
+MATCH_FUNC(0x4C2210)
 void C_vt6237E0::InitObjects_4C2210()
 {
     S6237E0Map* m = &maps_571c[map_type_3c];
+    S6237E0MapSpot** pp = &m->p_3c;
     object_count_4160 = m->n_38;
     int i;
     for (i = 0; i < m->n_38; i++) {
-        objects_2bb8[i].f_00 = m->p_3c[i].f_00;
-        objects_2bb8[i].f_04 = m->p_3c[i].f_04;
-        objects_2bb8[i].b_08 = m->p_3c[i].b_08;
-        objects_2bb8[i].b_09 = m->p_3c[i].b_09;
-        objects_2bb8[i].f_0c = m->p_3c[i].f_0c;
-        objects_2bb8[i].f_10 = m->p_3c[i].f_10;
-        objects_2bb8[i].f_14 = m->p_3c[i].f_14;
-        objects_2bb8[i].f_1c = m->p_3c[i].f_1c;
-        objects_2bb8[i].f_20 = m->p_3c[i].f_20;
-        objects_2bb8[i].f_24 = m->p_3c[i].f_24;
-        objects_2bb8[i].f_28 = m->p_3c[i].f_28;
-        objects_2bb8[i].f_18 = m->p_3c[i].f_18;
+        objects_2bb8[i].f_00 = (*pp)[i].f_00;
+        objects_2bb8[i].f_04 = (*pp)[i].f_04;
+        objects_2bb8[i].b_08 = (*pp)[i].b_08;
+        objects_2bb8[i].b_09 = (*pp)[i].b_09;
+        objects_2bb8[i].f_0c = (*pp)[i].f_0c;
+        objects_2bb8[i].f_10 = (*pp)[i].f_10;
+        objects_2bb8[i].f_14 = (*pp)[i].f_14;
+        objects_2bb8[i].f_1c = (*pp)[i].f_1c;
+        objects_2bb8[i].f_20 = (*pp)[i].f_20;
+        objects_2bb8[i].f_24 = (*pp)[i].f_24;
+        objects_2bb8[i].f_28 = (*pp)[i].f_28;
+        objects_2bb8[i].f_18 = (*pp)[i].f_18;
         objects_2bb8[i].f_2c = 1;
     }
     pts_count_4794 = land_count_1460;

@@ -378,6 +378,11 @@ int TZoneMapData::Find_5EC0F0(unsigned char zone, int x, int y, float r, int* ou
 // (original `[eax + esi]` row-as-base, ours `[esi + eax]` i-as-base). Tried
 // *(i + row), *(row + i), row locals, inline helpers, casts, permute --types.
 // W7-9: SymPad scan (0..63): no change (SIB order family of 0x414D30).
+// SIB study (docs/matching.md "SIB base/index order"): the add is (i, [rowIV])
+// with i a named symbol (hash 0xE0) and the row IV a compiler temp id 0xBC
+// (mem hash 0x0007); i always wins. The original needs the temp id to be
+// 1..3 mod 4; dead-local pads, inline accessors and removing the previous
+// function did not move 0xBC, and a named row pointer changes the loop.
 WIP_FUNC(0x5EC1F0)
 int TZoneMapData::Count_5EC1F0(unsigned char zone)
 {

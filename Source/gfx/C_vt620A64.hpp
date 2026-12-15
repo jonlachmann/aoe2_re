@@ -30,9 +30,9 @@ struct TUGNode {
 class C_vt620A64 {
 public:
     virtual void slot_00();
-    virtual void slot_01();
+    virtual Vector3* Pos_04();            // +0x04 0x46A900: &pos_04
     virtual void SetGoal_08(Vector3 p);   // +0x08
-    virtual void slot_03();
+    virtual Vector3* Dir_0C();            // +0x0C 0x46A940: &dir_10
     virtual void slot_04();
     virtual void slot_05();
     virtual void Face_18(Vector3 dir, Vector3 up, int a3);   // +0x18
@@ -40,7 +40,7 @@ public:
     virtual void slot_08();
     virtual void slot_09();
     virtual void Vat_28(int v);
-    virtual void slot_11();
+    virtual void SetPathZ_2C(float v);    // +0x2C 0x46A9C0 (path_z_B0)
     virtual void slot_12();
     virtual void slot_13();
     virtual void slot_14();
@@ -65,7 +65,7 @@ public:
     virtual void slot_32();
     virtual void slot_33();
     virtual void slot_34();
-    virtual void slot_35();
+    virtual void Reached_8C(Vector3* p);   // +0x8C (end point of the order's path)
     virtual void slot_36();
     virtual int Check_94(int a);  // +0x94 0x46AAD0
     virtual void Set_98(int a, int b);  // +0x98
@@ -111,15 +111,15 @@ public:
     int active_stance_F8;                 // +0xF8 stance in use (0x46C910)
     unsigned int flags_FC;        // +0xFC state bits (0x620960.. masks)
     Three46 goal_100;             // +0x100 goal point (0x46D390)
-    int field_10C;                // +0x10C (waypoint y, 0x46E1B0)
-    int field_110;                // +0x110
-    int field_114;                // +0x114
-    int field_118;                // +0x118
+    union { int field_10C; float centre_y_10C; };   // +0x10C waypoint y (0x46E1B0; /n by 0x46CE10)
+    union { int field_110; float radius_max_110; }; // +0x110 largest member radius (0x46CE10)
+    union { int field_114; float radius_min_114; }; // +0x114 smallest member radius
+    union { int field_118; float spacing_118; };    // +0x118 2 * largest radius
     float attack_range_11C;              // +0x11C default attack range (0x46E2D0)
-    int field_120;                // +0x120
-    int field_124;                // +0x124
-    int field_128;                // +0x128
-    int field_12C;                // +0x12C
+    union { int field_120; float range_min_pos_120; }; // +0x120 smallest positive range
+    union { int field_124; float range_max_124; };  // +0x124 largest member range (slot +0x128)
+    union { int field_128; float range_min_pos_128; }; // +0x128 smallest positive range (again)
+    union { int field_12C; float width_12C; };      // +0x12C 2 * (radius sum + largest radius)
     C_cluster_469570 path_130;    // +0x130 formation path (0x44 bytes)
     S46A260 ranks_174;            // +0x174 per-rank groups (0x1BC bytes, ends at +0x330)
     Three46* arr_330;             // +0x330 12-byte entries
@@ -136,11 +136,13 @@ public:
     unsigned int timer_36C;       // +0x36C (sound/idle timer, rand()%750)
     TUGNode events_370;             // +0x370 list sentinel (next at +0x1C)
     int event_count_394;                // +0x394
-    char pad_398[0x39C - 0x398];
+    int selected_398;             // +0x398 a member is selected (0x46CE10)
     float field_39C;              // +0x39C (re-layout when > 6)
     float* vals_3A0;              // +0x3A0 per-unit floats (+inf = unset)
     int responder_count_3A4;                // +0x3A4
-    int responders_3A8[(0x480 - 0x3A8) / 4]; // +0x3A8 id list (0x46F770)
+    int responders_3A8[4];        // +0x3A8 id list (0x46F770, at most 4)
+    int targets_3B8[50];          // +0x3B8 members' target candidates (0x417040, 0x46CE10)
+    int target_count_480;         // +0x480
 
     C_vt620A64* Ref_46A900();
     void SetPos_46A910(Three46 v);
@@ -176,10 +178,11 @@ public:
     int SetIds_46B1B0(int* ids, int n);
     int Drop_46B230(int id);
     void DebugDraw_46BC20();
-    void M_46CE10(int a);
+    void Refresh_46CE10(char force);   // 0x46CE10 recompute the group statistics
     void M_46D7B0(float k);
     void M_4701F0(int id, int i, struct TFormSlot* s);
-    void M_4712D0(int* done);
+    int AttackStep_4712D0(int* done);   // 0x4712D0 per-tick attack step
+    void Sort_46FCC0(int* ids, int n);   // 0x46FCC0 ids by distance to +0x04 -> 0x66D9C8 count, 0x66D9CC ids
     int M_46BB90();
     void PushPath_46BBB0();
     void M_488900();
@@ -251,7 +254,11 @@ public:
     void SetPeriod_488640(float v);
     void ResetOrder_488710();
     int Tick_488850(int a, int b);
-    int M_488930(int a, int b);
+    int M_488930(int a, int b);         // 0x488930 per-tick path following of the +0xA8 orders
+    Vector3 Advance_489C60(Vector3* p, Vector3* dir, float dt);
+    int Dir_489CD0(Vector3* from, Vector3* to, Vector3* out);
+    float Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clamp);
+    int Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused);
     float Integrate_489EE0(float x, float rate, float dt, float* pos);
     void RotA_489EF0(float a);
     void RotC_489F50(float a);

@@ -507,14 +507,10 @@ char C_cluster_49B030::Init_49B1D0(TObWorld* w)
 
 // 0x49B4D0 — release spare nodes, grids, pool, helper and cells; reset; free
 // the scratch buffers.
-// WIP: only the cell loop's SIB order differs (original [cells + off], ours
-// [off + cells] in both the load and the store). Tried &c[i]->, i[cells],
-// int* i*3, explicit char* offset (both operand orders), a cached TObCell*,
-// separate/short/unsigned counters, a named temp for the free arg.
-// W5-05: while loop, (cells+i)->/(i+cells)->, int and char* casts, a cached
-// base for the store only: same 2 lines; an inline free helper: 59.
-// W7: block-scoped counters for the cell / spare / buffer loops: same 2 lines.
-WIP_FUNC(0x49B4D0)
+// The cell loop goes through `cp`, a named field pointer (symbol id 5): it puts
+// the cells base first, the original [cells + off] SIB order (docs/matching.md,
+// "SIB base/index order").
+MATCH_FUNC(0x49B4D0)
 char C_cluster_49B030::Free_49B4D0()
 {
     int i;
@@ -536,9 +532,10 @@ char C_cluster_49B030::Free_49B4D0()
         h->Dtor_494390();
         sub_5F90B0(h);
     }
+    TObCell** cp = &cells_90;
     for (i = 0; i < cellCount_94; i++) {
-        sub_5F90B0(cells_90[i].items_0);
-        cells_90[i].items_0 = 0;
+        sub_5F90B0((*cp)[i].items_0);
+        (*cp)[i].items_0 = 0;
     }
     if (cells_90)
         sub_5F90B0(cells_90);

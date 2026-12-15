@@ -12,8 +12,8 @@ public:
     virtual void slot_000();  // slot +0x000: sub_4C0F70 [matched] — Source/ui/C_vt6237E0.cpp
     virtual void slot_001();  // slot +0x004: sub_4C13A0 [matched] — Source/ui/C_vt6237E0.cpp
     virtual void slot_002();  // slot +0x008: sub_4C1910 [wip] — Source/ui/C_vt6237E0.cpp
-    virtual void slot_003();  // slot +0x00C: sub_4C2050 [wip] — Source/ui/C_vt6237E0.cpp
-    virtual void slot_004();  // slot +0x010: sub_4C2210 [wip] — Source/ui/C_vt6237E0.cpp
+    virtual void slot_003();  // slot +0x00C: sub_4C2050 [matched] — Source/ui/C_vt6237E0.cpp
+    virtual void slot_004();  // slot +0x010: sub_4C2210 [matched] — Source/ui/C_vt6237E0.cpp
     virtual void slot_005();  // slot +0x014: sub_4C2360 [wip] — Source/ui/C_vt6237E0.cpp
     virtual void slot_006();  // slot +0x018: sub_4C14B0 [matched] — Source/ui/C_vt6237E0.cpp
     virtual void slot_007();  // slot +0x01C: sub_4C1510 [matched] — Source/ui/C_vt6237E0.cpp

@@ -1558,6 +1558,11 @@ typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
 // the cases set only str (VC6 threads `if (i == 0)` / `i < 2` after them),
 // `busy` is tested again (threaded), `last` local for the min, re-read
 // count_18 for the sundial clamp, x/ty locals before the rect stores.
+// SIB study (docs/matching.md "SIB base/index order"): the lea operands are
+// [this'+0x10] (temp, hash 0x8007) vs yoff (named id 0xC, hash 0x180). A field
+// pointer `int* py = &y_10` with symbol id 8 (first referenced inside the
+// `w1e4 >= per + 1` block) gives the 0x30/0x36/0x3e orders but shifts register
+// roles earlier in the body (yoff's id moves to 0xD); still open.
 WIP_FUNC(0x5A9C40)
 void C_tpnl_obj::DrawResearch_5A9C40(int y)
 {

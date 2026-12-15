@@ -1200,6 +1200,408 @@ void C_vt61C524::M_401500(char a1)
 }
 
 #ifndef MATCHED_NATIVE
+// Views for the attack action's update (0x401930) and range step (0x402230).
+// Unit +0x10: the unit's own master copy (+0x5E work range, +0x70 flags).
+struct D401930 {
+    char pad_00[0x5e];
+    short range_5e;               // +0x5E
+    char pad_60[0x70 - 0x60];
+    unsigned char flags_70;       // +0x70
+};
+// Unit +0x18: the unit's sprite/animation object.
+class S401930 {
+public:
+    virtual void s_0(); virtual void s_4(); virtual void s_8(); virtual void s_c(); virtual void s_10(); virtual void s_14();
+    virtual void s_18(); virtual void s_1c(); virtual void s_20();
+    virtual char V_24(D401930* d, short frame);   // +0x24
+    virtual char V_28(D401930* d);   // +0x28
+};
+// Object found by the unit's +0x78 id (0x5EB0F0).
+class O401930 {
+public:
+    char pad_00[0xf4];
+    int field_f4;                 // +0xF4
+    int M_46C770(int a, int b);   // 0x46C770
+};
+class U401930;
+class W401930 {
+public:
+    char pad_00[0xa8];
+    float rate_a8;                // +0xA8 frame time
+    U401930* Get_5EA420(int id);
+    O401930* Find_5EB0F0(int id);
+};
+class P401930 {
+public:
+    virtual void p_0(); virtual void p_4(); virtual void p_8(); virtual void p_c(); virtual void p_10(); virtual void p_14();
+    virtual void p_18();
+    virtual int V_1C(int player);   // +0x1C
+    char pad_04[0x8c - 4];
+    W401930* world_8c;            // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+    int Get_48F970();
+};
+struct M401930 {
+    char pad_00[0x16];
+    short type_16;                // +0x16
+    char pad_18[0x6d - 0x18];
+    unsigned char field_6d;       // +0x6D
+    char pad_6e[0x144 - 0x6e];
+    short field_144;              // +0x144
+};
+// Unit AI (0x52BDA0).
+class A401930 {
+public:
+    virtual void a_0(); virtual void a_4(); virtual void a_8(); virtual void a_c(); virtual void a_10(); virtual void a_14();
+    virtual void a_18(); virtual void a_1c(); virtual void a_20(); virtual void a_24(); virtual void a_28(); virtual void a_2c();
+    virtual void a_30(); virtual void a_34(); virtual void a_38(); virtual void a_3c(); virtual void a_40(); virtual void a_44();
+    virtual void a_48(); virtual void a_4c(); virtual void a_50(); virtual void a_54(); virtual void a_58(); virtual void a_5c();
+    virtual void a_60(); virtual void a_64(); virtual void a_68(); virtual void a_6c(); virtual void a_70(); virtual void a_74();
+    virtual void a_78(); virtual void a_7c(); virtual void a_80(); virtual void a_84(); virtual void a_88(); virtual void a_8c();
+    virtual void a_90(); virtual void a_94(); virtual void a_98(); virtual void a_9c(); virtual void a_a0(); virtual void a_a4();
+    virtual void a_a8(); virtual void a_ac(); virtual void a_b0(); virtual void a_b4(); virtual void a_b8(); virtual void a_bc();
+    virtual void a_c0(); virtual void a_c4();
+    virtual int V_C8(int id);   // +0xC8
+    char pad_04[0x169 - 4];
+    unsigned char stance_169;     // +0x169
+    char pad_16a[2];
+    float hx_16c;                 // +0x16C
+    float hy_170;                 // +0x170
+    int Order_412BD0();
+    void F_416D20();
+    float HomeX() { return hx_16c; }
+    float HomeY() { return hy_170; }
+};
+class U401930 {
+public:
+    virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_c(); virtual void u_10(); virtual void u_14();
+    virtual void u_18(); virtual void u_1c(); virtual void u_20(); virtual void u_24(); virtual void u_28(); virtual void u_2c();
+    virtual void u_30(); virtual void u_34(); virtual void u_38(); virtual void u_3c(); virtual void u_40(); virtual void u_44();
+    virtual void u_48(); virtual void u_4c(); virtual void u_50(); virtual void u_54(); virtual void u_58(); virtual void u_5c();
+    virtual void u_60(); virtual void u_64(); virtual void u_68(); virtual void u_6c(); virtual void u_70(); virtual void u_74();
+    virtual void u_78(); virtual void u_7c(); virtual void u_80();
+    virtual char V_84();   // +0x84
+    virtual void u_88(); virtual void u_8c(); virtual void u_90(); virtual void u_94(); virtual void u_98(); virtual void u_9c();
+    virtual void u_a0(); virtual void u_a4(); virtual void u_a8(); virtual void u_ac(); virtual void u_b0(); virtual void u_b4();
+    virtual void u_b8(); virtual void u_bc(); virtual void u_c0(); virtual void u_c4(); virtual void u_c8(); virtual void u_cc();
+    virtual void u_d0(); virtual void u_d4(); virtual void u_d8(); virtual void u_dc(); virtual void u_e0(); virtual void u_e4();
+    virtual void u_e8(); virtual void u_ec(); virtual void u_f0(); virtual void u_f4(); virtual void u_f8();
+    virtual unsigned char V_FC(P401930* owner);   // +0xFC
+    virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10c(); virtual void u_110(); virtual void u_114();
+    virtual float V_118();   // +0x118
+    virtual void u_11c(); virtual void u_120(); virtual void u_124();
+    virtual float V_128();   // +0x128
+    virtual void u_12c(); virtual void u_130(); virtual void u_134(); virtual void u_138(); virtual void u_13c(); virtual void u_140();
+    virtual void u_144(); virtual void u_148(); virtual void u_14c(); virtual void u_150(); virtual void u_154(); virtual void u_158();
+    virtual void u_15c(); virtual void u_160(); virtual void u_164(); virtual void u_168(); virtual void u_16c();
+    virtual void V_170(int a1, int a2, int a3, int a4, int a5, int a6);   // +0x170
+    virtual void u_174(); virtual void u_178(); virtual void u_17c(); virtual void u_180(); virtual void u_184(); virtual void u_188();
+    virtual void u_18c(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19c(); virtual void u_1a0();
+    virtual void u_1a4(); virtual void u_1a8(); virtual void u_1ac(); virtual void u_1b0(); virtual void u_1b4(); virtual void u_1b8();
+    virtual void u_1bc(); virtual void u_1c0(); virtual void u_1c4(); virtual void u_1c8(); virtual void u_1cc(); virtual void u_1d0();
+    virtual void u_1d4(); virtual void u_1d8(); virtual void u_1dc(); virtual void u_1e0(); virtual void u_1e4(); virtual void u_1e8();
+    virtual void u_1ec(); virtual void u_1f0(); virtual void u_1f4(); virtual void u_1f8(); virtual void u_1fc(); virtual void u_200();
+    virtual void u_204(); virtual void u_208(); virtual void u_20c(); virtual void u_210(); virtual void u_214(); virtual void u_218();
+    virtual void u_21c(); virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22c(); virtual void u_230();
+    virtual void u_234(); virtual void u_238(); virtual void u_23c(); virtual void u_240(); virtual void u_244(); virtual void u_248();
+    virtual void u_24c(); virtual void u_250(); virtual void u_254(); virtual void u_258(); virtual void u_25c(); virtual void u_260();
+    virtual void u_264(); virtual void u_268(); virtual void u_26c(); virtual void u_270(); virtual void u_274(); virtual void u_278();
+    virtual void u_27c(); virtual void u_280(); virtual void u_284(); virtual void u_288(); virtual void u_28c(); virtual void u_290();
+    virtual void u_294(); virtual void u_298(); virtual void u_29c(); virtual void u_2a0(); virtual void u_2a4(); virtual void u_2a8();
+    virtual void u_2ac(); virtual void u_2b0(); virtual void u_2b4(); virtual void u_2b8(); virtual void u_2bc(); virtual void u_2c0();
+    virtual void u_2c4(); virtual void u_2c8(); virtual void u_2cc(); virtual void u_2d0(); virtual void u_2d4(); virtual void u_2d8();
+    virtual void u_2dc(); virtual void u_2e0();
+    virtual int V_2E4(int i);   // +0x2E4
+    virtual void u_2e8(); virtual void u_2ec();
+    virtual char V_2F0(U401930* t, float x, float y);   // +0x2F0
+    int id_04;                    // +0x04
+    M401930* master_08;           // +0x08
+    P401930* owner_0c;            // +0x0C
+    D401930* data_10;             // +0x10
+    char pad_14[4];
+    S401930* sprite_18;           // +0x18
+    char pad_1c[4];
+    int field_20;                 // +0x20
+    char pad_24[0x38 - 0x24];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad_44[0x48 - 0x44];
+    unsigned char state_48;       // +0x48
+    char pad_49[0x78 - 0x49];
+    int field_78;                 // +0x78
+    A401930* Get_52BDA0();
+    float Dist_52B460(U401930* t);
+    float Dist_52B510(float x, float y, float z);
+    void M_435830();
+};
+class L401930 {
+public:
+    virtual void l_0(); virtual void l_4(); virtual void l_8(); virtual void l_c();
+    virtual unsigned char Poll_10();   // +0x10
+};
+#include <math.h>
+#define ACT ((U401930*)actor_08)
+#define TGT ((U401930*)target_10)
+
+// 0x401930 — attack action update (slot +0x28). Advances the +0x2C timer,
+// drops stale targets, follows a moving target (re-queueing the approach),
+// handles a lost target (re-search through the AI or give up: state 1/5),
+// ends on an allied target (0x1FB), then runs the state machine: 4/5/11 poll
+// the approach move, 6 runs the 0x402230 range step, 7 waits for the attack
+// frame and fires through 0x402850, 2 waits for the reload, 13 reports.
+// WIP: one round-robin pick off. Case 4 of the poll switch loads the vtable
+// for SetState(0xE) into edx (original eax), so the dead-target path's
+// SetState(1) (edx) cross-jumps into it instead of keeping its own call:
+// 5 bytes short, all later code identical. Tried: switch on a local, every
+// inner/outer case source order, a goto for the shared 0x1FB tail, permute.py.
+WIP_FUNC(0x401930)
+char C_vt61C524::Update_401930()
+{
+    *(float*)&timer_2C += ACT->owner_0c->world_8c->rate_a8;
+    if (target_10 && targetId_18 == -1)
+        target_10 = 0;
+    if (target2_14 && target2Id_1C == -1)
+        target2_14 = 0;
+    int id = ACT->field_78;
+    O401930* obj = ACT->owner_0c->world_8c->Find_5EB0F0(id);
+    if (targetId_18 != -1)
+    {
+        if (target_10 && ACT->owner_0c->world_8c->Get_5EA420(targetId_18) &&
+            (!target_10 || TGT->state_48 < 3))
+        {
+            if (TGT->x_38 != field_5c || TGT->y_3c != field_60)
+            {
+                field_5c = TGT->x_38;
+                field_60 = TGT->y_3c;
+                field_64 = TGT->z_40;
+                unsigned char r = TGT->V_FC(ACT->owner_0c);
+                if (r != 0xf && (r != 0x80 || !TGT->master_08->field_6d))
+                {
+                    if (state_0c == 4 || state_0c == 5)
+                    {
+                        if (ACT->owner_0c->id_9c == 0)
+                            goto fail;
+                        if (ACT->Get_52BDA0() && ACT->Get_52BDA0()->Order_412BD0() == -1)
+                            goto fail;
+                        if (state_0c != 5)
+                        {
+                            SetState_4015F0(5);
+                            return 0;
+                        }
+                    }
+                }
+                else if (state_0c == 5 || state_0c == 11)
+                {
+                    SetState_4015F0(4);
+                    return 0;
+                }
+            }
+        }
+        else
+        {
+            if (target_10 && !ACT->owner_0c->world_8c->Get_5EA420(targetId_18))
+                SetTarget_402960(0);
+            if (ACT->Get_52BDA0())
+            {
+                if (!target_10 || TGT->owner_0c->id_9c != 0 || ACT->master_08->type_16 != 4)
+                    ACT->Get_52BDA0()->F_416D20();
+            }
+            SetTarget_402960(0);
+            targetX_20 = -1.0f;
+            targetY_24 = -1.0f;
+            targetZ_28 = -1.0f;
+            if (!ACT->owner_0c->id_9c || ACT->owner_0c->Get_48F970() ||
+                (ACT->Get_52BDA0() && ACT->Get_52BDA0()->Order_412BD0() == -1))
+            {
+                if (!field_3c)
+                    ACT->V_170(ACT->id_04, ACT->id_04, 0x1fa, 0x258, 0, 0);
+                SetState_4015F0(1);
+                return 5;
+            }
+            if (!ACT->Get_52BDA0()->stance_169 && ACT->V_118() > 0.0f &&
+                ACT->master_08->type_16 != 4 && (!obj || !obj->field_f4))
+            {
+                SetState_4015F0(5);
+                return 5;
+            }
+            if (!field_3c)
+                ACT->V_170(ACT->id_04, ACT->id_04, 0x1fa, 0x258, 0, 0);
+            SetState_4015F0(1);
+            return 5;
+        }
+    }
+    if (target2Id_1C != -1 && !ACT->owner_0c->world_8c->Get_5EA420(target2Id_1C))
+        SetTarget2_409B50(0);
+    if (target_10 && ACT->owner_0c->id_9c)
+    {
+        if ((!field_59 && TGT->master_08->type_16 == 0x3a) || TGT->master_08->type_16 != 0x3a)
+        {
+            if (ACT->owner_0c->V_1C(TGT->owner_0c->id_9c))
+            {
+                SetState_4015F0(1);
+                if (!field_3c)
+                    ACT->V_170(ACT->id_04, ACT->id_04, 0x1fb, 0x258, targetId_18, 0);
+                return 1;
+            }
+        }
+    }
+    if (target_10 && TGT->field_20)
+    {
+        if (ACT->owner_0c->id_9c && !ACT->owner_0c->Get_48F970() &&
+            (!ACT->Get_52BDA0() || ACT->Get_52BDA0()->Order_412BD0() != -1))
+        {
+            SetTarget_402960(0);
+            targetX_20 = -1.0f;
+            targetY_24 = -1.0f;
+            targetZ_28 = -1.0f;
+            if (ACT->Get_52BDA0())
+                ACT->Get_52BDA0()->F_416D20();
+            SetState_4015F0(5);
+            return 0;
+        }
+        SetState_4015F0(1);
+        if (!field_3c)
+            ACT->V_170(ACT->id_04, ACT->id_04, 0x1fb, 0x258, targetId_18, 0);
+        return 4;
+    }
+    switch (state_0c)
+    {
+    case 4:
+    case 5:
+    case 11:
+        switch (((L401930*)subActions_34)->Poll_10())
+        {
+        case 4:
+            SetState_4015F0(0xe);
+            if (!field_3c)
+                ACT->V_170(ACT->id_04, ACT->id_04, 0x1fb, 0x258, targetId_18, 0);
+            return 4;
+        case 1:
+        case 2:
+            if (state_0c == 5 || state_0c == 11)
+            {
+                if (!target_10)
+                {
+                    if (!field_3c)
+                        ACT->V_170(ACT->id_04, ACT->id_04, 0x1fa, 0x258, 0, 0);
+                    SetState_4015F0(1);
+                    return 1;
+                }
+                unsigned char r = TGT->V_FC(ACT->owner_0c);
+                if (r == 0 || (r == 0x80 && !TGT->master_08->field_6d))
+                {
+                    if (state_0c == 5 && ACT->owner_0c->id_9c && *(float*)&field_4c >= 1.0f &&
+                        !ACT->owner_0c->Get_48F970())
+                    {
+                        SetState_4015F0(0xb);
+                        return 0;
+                    }
+                    goto fail;
+                }
+            }
+            SetState_4015F0(6);
+            return 0;
+        fail:
+            SetTarget_402960(0);
+        case 3:
+            SetState_4015F0(0xd);
+            if (!field_3c)
+                ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
+            return 3;
+        case 0:
+            if (target_10 && fabs(*(float*)&field_4c) > 1e-7f &&
+                ACT->Dist_52B460(TGT) <= *(float*)&field_4c)
+            {
+                SetState_4015F0(6);
+                return 0;
+            }
+            break;
+        }
+        break;
+    case 6:
+    {
+        int out = -1;
+        int r = M_402230(&out);
+        if (r == 2)
+        {
+            SetState_4015F0(0xd);
+            return 0;
+        }
+        if (r == 1)
+        {
+            ACT->M_435830();
+            SetState_4015F0(7);
+            return 0;
+        }
+        break;
+    }
+    case 7:
+        if (!field_58 && ACT->V_84() == 1)
+        {
+            if (!target_10 && !field_5a)
+            {
+                SetState_4015F0(2);
+                return 0;
+            }
+            ACT->M_435830();
+            SetState_4015F0(6);
+            if (state_0c == 0xd || state_0c == 4 || state_0c == 5)
+                return 0;
+            SetState_4015F0(7);
+        }
+        if (!field_58)
+        {
+            if (ACT->sprite_18->V_28(ACT->data_10) != 1 && (ACT->data_10->flags_70 & 1))
+                return 0;
+            if (!target_10 && !field_5a)
+            {
+                SetState_4015F0(2);
+                return 0;
+            }
+            SetState_4015F0(6);
+            return 0;
+        }
+        if (ACT->master_08->type_16 == 0x33 && ACT->owner_0c->Get_48F970())
+        {
+            M_402850();
+            return 1;
+        }
+        {
+            U401930* u = ACT;
+            short frame;
+            if (u->master_08->field_144 == -1)
+                frame = (short)(u->data_10->range_5e * 0.5f);
+            else
+                frame = field_56;
+            if (frame && !u->sprite_18->V_24(u->data_10, frame))
+                return 0;
+            M_402850();
+            return 0;
+        }
+    case 1:
+        return 1;
+    case 2:
+        if (ACT->sprite_18->V_28(ACT->data_10) != 1)
+            return 0;
+        SetTarget_402960(0);
+        if (!field_3c)
+            ACT->V_170(ACT->id_04, ACT->id_04, 0x1fa, 0x258, 0, 0);
+        SetState_4015F0(1);
+        if (field_3c == 1)
+            return 5;
+        return 2;
+    case 13:
+        if (!field_3c)
+            ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
+        return 3;
+    }
+    return 0;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x402110 — retarget to unit t (a type-80 unit's +0x1C4 holder replaces it
 // when the actor has +0x138 range): accept if already moving to it, else when
 // in work range (0x52BDA0 slot +0xC8) or within the +0x4C range (+0.5 when
@@ -1276,6 +1678,169 @@ set:
     *(float*)&field_64 = t->z_40;
     SetState_4015F0(4);
     return 1;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x402230 — attack range step (state 6). Returns 2 when an obstruction
+// blocks the target and it is out of range, 0 after a state change (too
+// close: 0x1FE; out of range: 0x1FD and re-approach with state 4, or give up
+// with 0xD), else 1 with *out = 1 when the actor can start the attack
+// (slot +0x2F0 accepts the target point) and slot +0x84 reports ready.
+// A moving target is re-measured once it has moved more than 0.5 on an axis;
+// a type-0x27 target also counts its two linked objects (slot +0x2E4).
+// WIP: registers and frame match; two SetState(0xD) tails differ. The
+// no-target "too close" failure keeps its own copy (original: cross-jumped
+// into `fail`), and `fail2` is merged into the target branch's final copy
+// (original keeps both). 96 inline/goto combinations of the six 0xD exits
+// were scanned (scratch combo3); see docs/c2_tools.md cross-jumping rules.
+class G402230 { public: char pad_00[0x41c]; W401930* world_41c; };
+WIP_FUNC(0x402230)
+int C_vt61C524::M_402230(int* out)
+{
+    float dist = 3.4028235e38f;
+    float x, x2, range, dx, dy, dz, hx, hy, d;
+    if (target_10)
+        dist = ACT->Dist_52B460(TGT);
+    if (ACT->V_128() <= 0.1f)
+        dist -= 0.5f;
+    int id = ACT->field_78;
+    O401930* obj = ACT->owner_0c->world_8c->Find_5EB0F0(id);
+    if (obj && obj->field_f4 == 1 && target_10 && !obj->M_46C770(ACT->id_04, TGT->id_04))
+    {
+        if (dist > *(float*)&field_4c || (dist < *(float*)&field_50 && *(float*)&field_50 > 0.1f))
+            return 2;
+    }
+    if (!target_10)
+    {
+        x = targetX_20;
+        if (x != -1.0f)
+            dist = ACT->Dist_52B510(x, targetY_24, targetZ_28);
+        else
+        {
+            x2 = field_5c;
+            if (x2 == -1.0f)
+                goto fail;
+            dist = ACT->Dist_52B510(x2, field_60, field_64);
+        }
+        if (dist < *(float*)&field_50)
+        {
+            *out = 0;
+            if (!field_3c)
+                ACT->V_170(ACT->id_04, ACT->id_04, 0x1fe, -1, -1, -1);
+            if (ACT->V_118() == 0.0f || !ACT->Get_52BDA0()->V_C8(targetId_18))
+            {
+                SetState_4015F0(0xd);
+                return 0;
+            }
+            return 0;
+        }
+        range = *(float*)&field_4c;
+        if (ACT->V_128() <= 0.1f)
+            range += 0.5f;
+        if (dist > range)
+        {
+            *out = 2;
+            if (!field_3c)
+                ACT->V_170(ACT->id_04, ACT->id_04, 0x1fd, 0, 0, 0);
+            if (ACT->V_118() != 0.0f && ACT->Get_52BDA0()->V_C8(targetId_18))
+            {
+                SetState_4015F0(4);
+                return 0;
+            }
+        fail2:
+            SetState_4015F0(0xd);
+            return 0;
+        }
+    }
+    else
+    {
+        if (TGT->owner_0c->id_9c > 0)
+        {
+            unsigned char r = TGT->V_FC(ACT->owner_0c);
+            if (r == 0 || (r == 0x80 && !TGT->master_08->field_6d))
+            {
+                if (!ACT->Get_52BDA0()->stance_169 && ACT->V_118() > 0.0f &&
+                    ACT->Get_52BDA0()->V_C8(targetId_18) == 1)
+                {
+                    SetState_4015F0(5);
+                    return 0;
+                }
+                goto fail2;
+            }
+        }
+        if (TGT->x_38 != targetX_20 || TGT->y_3c != targetY_24 || TGT->z_40 != targetZ_28)
+        {
+            dx = TGT->x_38 - targetX_20;
+            dy = TGT->y_3c - targetY_24;
+            dz = TGT->z_40 - targetZ_28;
+            if (dx > 0.5f || dx < -0.5f || dy > 0.5f || dy < -0.5f || dz > 0.5f || dz < -0.5f)
+            {
+                dist = ACT->Dist_52B460(TGT);
+                if (dist < *(float*)&field_50)
+                {
+                    *out = 0;
+                    if (!field_3c)
+                        ACT->V_170(ACT->id_04, ACT->id_04, 0x1fe, -1, -1, -1);
+                    if (ACT->V_118() == 0.0f || !ACT->Get_52BDA0()->V_C8(targetId_18))
+                    {
+                        SetState_4015F0(0xd);
+                        return 0;
+                    }
+                    return 0;
+                }
+                range = *(float*)&field_4c;
+                if (ACT->V_128() <= 0.1f)
+                    range += 0.5f;
+                if (TGT->master_08->type_16 == 0x27)
+                {
+                    for (int i = 0; i < 2; i++)
+                    {
+                        W401930* w = ((G402230*)g_6645c4)->world_41c;
+                        U401930* u = w->Get_5EA420(TGT->V_2E4(i));
+                        if (u)
+                        {
+                            float du = ACT->Dist_52B460(u);
+                            if (du < dist)
+                                dist = du;
+                        }
+                    }
+                }
+                if (dist > range)
+                {
+                    *out = 2;
+                    if (!field_3c)
+                        ACT->V_170(ACT->id_04, ACT->id_04, 0x1fd, 0, 0, 0);
+                    if (ACT->Get_52BDA0()->stance_169 == 1)
+                    {
+                        hx = TGT->x_38 - ACT->Get_52BDA0()->HomeX();
+                        hy = TGT->y_3c - ACT->Get_52BDA0()->HomeY();
+                        d = (float)sqrt(hx * hx + hy * hy);
+                        if (d >= ACT->V_128() + 5.0f)
+                        {
+                        fail:
+                            SetState_4015F0(0xd);
+                            return 0;
+                        }
+                    }
+                    if (ACT->V_118() != 0.0f && ACT->Get_52BDA0()->V_C8(targetId_18))
+                    {
+                        SetState_4015F0(4);
+                        return 0;
+                    }
+                    SetState_4015F0(0xd);
+                    return 0;
+                }
+                targetX_20 = TGT->x_38;
+                targetY_24 = TGT->y_3c;
+                targetZ_28 = TGT->z_40;
+            }
+        }
+    }
+    *out = 1;
+    if (!ACT->V_2F0(TGT, targetX_20, targetY_24))
+        return 0;
+    return ACT->V_84() != 0;
 }
 #endif
 

@@ -6,6 +6,7 @@
 #include "Function.hpp"
 #include "app/C_vt61CE24.hpp"   // Vector3, unit objects
 #include "C_cluster_46A700.hpp"  // S46A260 per-rank group list
+#include "C_cluster_469570.hpp"  // formation path (+0x130)
 
 typedef Vector3 TFormVec;
 
@@ -30,7 +31,7 @@ public:
     int field_04;
     int* table;
     float min_0c;                 // +0x0C (0x467EB0 smallest unit 0x128 value)
-    int field_10;
+    float dist_10;                // +0x10 row distance behind the group (0x4678E0)
     TFormTable();                 // 0x465900 (body: Init_465900)
     ~TFormTable();                // 0x465910 (body: Dtor_465910)
     TFormTable* Init_465900();
@@ -43,24 +44,36 @@ public:
     void Reset_465AE0();
 };
 
+class C_cluster_465B10;
 
-// Unit group the formation is laid out for (+0xD0 count, +0xD8 unit ids).
+// Unit group the formation is laid out for (+0xD0 count, +0xD8 unit ids);
+// a view of the unit group C_vt620A64 (slots +0x04..+0x14 return its
+// position and the three axis vectors).
 class TFormGroup {
 public:
     virtual void slot00();
-    virtual const Vector3& Center_04();   // +0x04 group centre
+    virtual const Vector3& Center_04();   // +0x04 group centre (0x46A900: &+0x04)
+    virtual void slot08();
+    virtual Vector3* Dir_0c();            // +0x0C heading (0x46A940: &+0x10)
+    virtual Vector3* Up_10();             // +0x10 (0x46A950: &+0x1C)
+    virtual Vector3* Side_14();           // +0x14 (0x46A960: &+0x28)
     char pad_004[0xd0 - 0x04];
     int count_d0;                 // +0xD0 unit count
     char pad_0d4[0xd8 - 0xd4];
     int* ids_d8;                  // +0xD8 unit ids
-    char pad_0dc[0xf4 - 0xdc];
+    char pad_0dc[0xec - 0xdc];
+    C_cluster_465B10* prev_ec;    // +0xEC previous formation layout (form_EC)
+    char pad_0f0[0xf4 - 0xf0];
     int field_f4;                 // +0xF4
     char pad_0f8[0xfc - 0xf8];
     unsigned flags_fc;            // +0xFC
     char pad_100[0x118 - 0x100];
     float spacing_118;            // +0x118
-    char pad_11c[0x174 - 0x11c];
+    char pad_11c[0x130 - 0x11c];
+    C_cluster_469570 path_130;    // +0x130 formation path
     S46A260 ranks_174;            // +0x174 per-rank groups (C_cluster_469D80 nodes)
+    char pad_330[0x354 - 0x330];
+    Vector3 target_354;           // +0x354 order target point
 
     int Pick_46C1B0(TFormVec* pos, int a2, int a3, int* taken, int ntaken);
     int Pick_46C330(TFormVec* pos, int rank, int* taken, int ntaken, class C_cluster_465B10* f,
@@ -124,5 +137,6 @@ public:
     void Assign_467110(TFormGroup* g, int* mode);
     void Assign_467310(TFormGroup* g);
     void Normalize_4676F0(float len);
-    void M_468560(TFormGroup* g);      // 0x468560 (body decoded, not yet matched)
+    void M_468560(TFormGroup* g);      // 0x468560 debug draw
+    void Draw3_4688C0(TFormGroup* g);  // 0x4688C0 debug draw mode 3 (row outline)
 };

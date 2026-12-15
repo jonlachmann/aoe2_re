@@ -426,4 +426,4 @@ void sub_43F9B0();  // size 7, calls 0, matched, module game
 void sub_43F9C0();  // size 48, calls 0, matched, module game
 void sub_43F9F0();  // size 184, calls 2, matched, module game
 void sub_43FAB0();  // size 3, calls 0, matched, module game
-void sub_43FAC0();  // size 1581, calls 9, lifted, module game
+void sub_43FAC0();  // size 1581, calls 9, wip, module game

@@ -3,6 +3,154 @@
 #include "sim/C_vt62C1E0.hpp"     // g_6645c4 and its inherited M_41F840
 #include "engine-late/C_vt62D238.hpp"
 
+// 0x4CC540 — constructor (13 args, ret 0x34): panel base ctor, keep the owner
+// panel (+0xF8), the map view (+0xFC) and the mini-map panel (+0x100), install
+// the vtable, zero the controls, then base setup (0x4A0460); without a view
+// it fails (+0xDC = 1). Builds six radio tool buttons Game/Obj/Move/Del/Turn/
+// Elev (0x2D4-byte pnl_btn, ctor 0x4AF0E0) at x = 0, 0x34, .. 0x104, joins
+// them in one radio group, disables Elev, adds the two-state Cmd toggle at
+// 0x13A and selects the game object's current editor tool (+0x1DC).
+class SdBase4CC540 {             // panel base: ctor 0x4A0270, dtor 0x4A03B0
+public:
+    virtual void Vt_00();
+    SdBase4CC540();                // 0x4A0270
+    ~SdBase4CC540();               // 0x4A03B0
+    int Setup_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    char pad_04[0x20 - 4];
+    TField20Obj* render_area_20;  // +0x20
+    char pad_24[0xdc - 0x24];
+    int error_dc;                 // +0xDC
+    char pad_e0[0xf8 - 0xe0];
+};
+class Btn4CC540 {                // pnl_btn (0x2D4 bytes)
+public:
+    virtual void Vt_00();
+    virtual void Vt_04();
+    virtual void Vt_08();
+    virtual void Vt_0c();
+    virtual void Vt_10();
+    virtual void SetActive_14(int active);
+    Btn4CC540();                   // 0x4AF0E0
+    int Setup_4AF2E0(TField20Obj* area, void* parent, int x, int y, int w, int h,
+                     int a7, int font, int a9, int a10);
+    void Setup_4AF3A0(const char* text, int c0, int c1, int c2, int a5, int a6);
+    int SetText_4AF510(short index, const char* text);
+    void SetRadioGroup_4AF400(Btn4CC540** group, short n);
+    void SetMultiState_4AF490(short n);
+    char pad_04[0x2d4 - 4];
+};
+class C_vt623C5C_4CC540 : public SdBase4CC540 {
+public:
+    int field_f8;                 // +0xF8
+    S5D40F0View* view_fc;         // +0xFC
+    C_vt621F6C* panel_100;        // +0x100
+    Btn4CC540* obj_104;           // +0x104 Game
+    Btn4CC540* obj_108;           // +0x108 Obj
+    Btn4CC540* obj_10c;           // +0x10C Del
+    Btn4CC540* obj_110;           // +0x110 Move
+    Btn4CC540* obj_114;           // +0x114 Turn
+    Btn4CC540* obj_118;           // +0x118 Elev
+    Btn4CC540* obj_11c;           // +0x11C Cmd
+    C_vt6234C8* dialog_120;       // +0x120
+    virtual void Vt_00();
+    C_vt623C5C_4CC540(TField20Obj* area, C_vt621F6C* parent, int x, int y, int w, int h,
+                      int c0, int c1, int c2, int font, int owner, S5D40F0View* view,
+                      C_vt621F6C* panel);
+};
+MATCH_FUNC(0x4CC540)
+C_vt623C5C_4CC540::C_vt623C5C_4CC540(TField20Obj* area, C_vt621F6C* parent, int x, int y,
+                                     int w, int h, int c0, int c1, int c2, int font,
+                                     int owner, S5D40F0View* view, C_vt621F6C* panel)
+    : field_f8(owner), view_fc(view), panel_100(panel)
+{
+    Btn4CC540* group[6];
+    obj_104 = 0;
+    obj_108 = 0;
+    obj_10c = 0;
+    obj_110 = 0;
+    obj_114 = 0;
+    obj_118 = 0;
+    obj_11c = 0;
+    dialog_120 = 0;
+    if (!Setup_4A0460((int)area, (int)parent, x, y, w, h, 0))
+        error_dc = 1;
+    if (!view_fc) {
+        error_dc = 1;
+        return;
+    }
+    obj_104 = new Btn4CC540;
+    if (!obj_104) {
+        error_dc = 1;
+        return;
+    }
+    obj_104->Setup_4AF2E0(render_area_20, this, 0, 0, 0x32, 0x1e, 3, font, 1, 0);
+    obj_104->Setup_4AF3A0("Game", c0, c1, c2, -1, -1);
+    obj_104->SetText_4AF510(1, "<Game>");
+    obj_108 = new Btn4CC540;
+    if (!obj_108) {
+        error_dc = 1;
+        return;
+    }
+    obj_108->Setup_4AF2E0(render_area_20, this, 0x34, 0, 0x32, 0x1e, 3, font, 1, 0);
+    obj_108->Setup_4AF3A0("Obj", c0, c1, c2, -1, -1);
+    obj_108->SetText_4AF510(1, "<Obj>");
+    obj_110 = new Btn4CC540;
+    if (!obj_110) {
+        error_dc = 1;
+        return;
+    }
+    obj_110->Setup_4AF2E0(render_area_20, this, 0x68, 0, 0x32, 0x1e, 3, font, 1, 0);
+    obj_110->Setup_4AF3A0("Move", c0, c1, c2, -1, -1);
+    obj_110->SetText_4AF510(1, "<Move>");
+    obj_10c = new Btn4CC540;
+    if (!obj_10c) {
+        error_dc = 1;
+        return;
+    }
+    obj_10c->Setup_4AF2E0(render_area_20, this, 0x9c, 0, 0x32, 0x1e, 3, font, 1, 0);
+    obj_10c->Setup_4AF3A0("Del", c0, c1, c2, -1, -1);
+    obj_10c->SetText_4AF510(1, "<Del>");
+    obj_114 = new Btn4CC540;
+    if (!obj_114) {
+        error_dc = 1;
+        return;
+    }
+    obj_114->Setup_4AF2E0(render_area_20, this, 0xd0, 0, 0x32, 0x1e, 3, font, 1, 0);
+    obj_114->Setup_4AF3A0("Turn", c0, c1, c2, -1, -1);
+    obj_114->SetText_4AF510(1, "<Turn>");
+    obj_118 = new Btn4CC540;
+    if (!obj_118) {
+        error_dc = 1;
+        return;
+    }
+    obj_118->Setup_4AF2E0(render_area_20, this, 0x104, 0, 0x32, 0x1e, 3, font, 1, 0);
+    obj_118->Setup_4AF3A0("Elev", c0, c1, c2, -1, -1);
+    obj_118->SetText_4AF510(1, "<Elev>");
+    obj_118->SetActive_14(0);
+    group[0] = obj_104;
+    group[1] = obj_108;
+    group[2] = obj_110;
+    group[3] = obj_10c;
+    group[4] = obj_114;
+    group[5] = obj_118;
+    obj_104->SetRadioGroup_4AF400(group, 6);
+    obj_108->SetRadioGroup_4AF400(group, 6);
+    obj_110->SetRadioGroup_4AF400(group, 6);
+    obj_10c->SetRadioGroup_4AF400(group, 6);
+    obj_114->SetRadioGroup_4AF400(group, 6);
+    obj_118->SetRadioGroup_4AF400(group, 6);
+    obj_11c = new Btn4CC540;
+    if (!obj_11c) {
+        error_dc = 1;
+        return;
+    }
+    obj_11c->Setup_4AF2E0(render_area_20, this, 0x13a, 0, 0x32, 0x1e, 3, font, 1, 0);
+    obj_11c->Setup_4AF3A0("Cmd", c0, c1, c2, -1, -1);
+    obj_11c->SetText_4AF510(1, "<Cmd>");
+    obj_11c->SetMultiState_4AF490(2);
+    ((C_vt623C5C*)this)->SelectTool_4CD0F0(g_6645c4->field_1DC, g_6645c4->field_1DC);
+}
+
 // The player object returned by g_6645c4->M_41F840 is C_vt61E8A0; only this
 // member is needed here (the full class lives in game/C_vt61E8A0.cpp).
 class T4AD800Player {

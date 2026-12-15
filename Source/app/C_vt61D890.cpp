@@ -1411,23 +1411,17 @@ float C_vt61D890::F_414AD0_414AD0()
 // the At(n) grow accessor; for each id ask the unit's owner world for the object,
 // compute Dist_52B460, and keep the first/nearest id by that distance. The out
 // pointer receives the best distance; the winner id is returned.
-// WIP: byte stream matches through prologue/epilogue; only two SIB operand-order
-// lines differ: 0x00b4 and 0x017b original `mov eax,[edx+ecx]` vs ours
-// `[ecx+edx]` (off=edx as base, arr=ecx as index). Tried At return spellings
-// arr_9c[i], *(arr_9c+i), i[arr_9c], *(i+arr_9c), byte-offset casts, int& return;
-// permute --climb 6 --pop 60 scored 17 no improvement.
-// W5-01: a TU-local At copy with 7 read spellings (char*/int sums both orders,
-// arr[i], <<2) and 16 grow-arithmetic spellings: identical; permute --climb 8
-// seed 7: no gain. The [base+index] order is not set by the expression: a
-// tiny TU flips it with unrelated context (an `int id = At(i)` local, or a
-// guard on the same field before the loop). See 0x416610/0x41C330/0x42AFB0.
-WIP_FUNC(0x414D30)
+// The first At() goes through a `self` pointer local: that changes the symbol
+// ids C2 hashes when it orders the commutative add, giving the original
+// [off+arr] SIB order (docs/matching.md, "SIB base/index order").
+MATCH_FUNC(0x414D30)
 int C_vt61D890::NearestTracked_414D30(float* out)
 {
+    C_vt61D890* self = this;
     int bestId = -1;
     float best = 0;
     for (int i = 0; i < num_a0; i++) {
-        int id = At(i);
+        int id = self->At(i);
         S413Player* owner = unit_04->owner_0c;
         S413World* world = owner->world_8c;
         S413Obj* o = world->Get_5EA420(id);
@@ -2201,12 +2195,10 @@ extern int g_772250[5];
 #include "sim/T586330Row.hpp"
 extern T586330Row* g_772264[5];
 class T416610Act { public: int Get_5BF820(); };
-// WIP: one SIB operand order in the first loop's inlined At(): orig
-// [ecx+edx] (array+offset), ours [edx+ecx]; rest matches (tried split
-// id local, arr[i] / i*4+arr helper forms, direct world chain).
-// W5-01: local declaration orders, i at function scope, id local + direct
-// chain: SIB order unchanged (see the 0x414D30 note).
-WIP_FUNC(0x416610)
+// The first loop reads the id through a named field pointer `pa` (symbol id 7,
+// so its [pa] hash beats the strength-reduced offset): the original
+// [arr+off] SIB order (docs/matching.md, "SIB base/index order").
+MATCH_FUNC(0x416610)
 int C_vt61D890::Flee_416610(int a, int id)
 {
     if ((stance_169 == 2 || stance_169 == 3) && unit_04->owner_0c->id_9c != 0)
@@ -2216,9 +2208,12 @@ int C_vt61D890::Flee_416610(int a, int id)
     char flag = 0;
     int lead = -1;
     float sx = 0.0f;
+    int** pa = &arr_9c;
     float sy = 0.0f;
     for (int i = 0; i < num_a0; i++) {
-        S413Obj* o = W419B20(unit_04)->Get_5EA420(At(i));
+        At(i);
+        int v = *(int*)((char*)*pa + i * 4);
+        S413Obj* o = W419B20(unit_04)->Get_5EA420(v);
         if (o != 0) {
             sx += o->x_38 - unit_04->x_38;
             sy += o->y_3c - unit_04->y_3c;

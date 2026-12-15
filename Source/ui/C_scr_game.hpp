@@ -124,8 +124,12 @@ struct SGPoint { int x; int y; };
 #include "game/C_cluster_423AC0.hpp"   // its +0x1610 object (SGPly2 view merged)
 #include "game/S438120.hpp"            // its +0x15F8 object (SGTbl view merged)
 
-class SGObj { public: char M_4AD440(int index); char pad[0x98]; int f98; char pad_9c[0xa2 - 0x9c]; char state_a2;
-    char pad_a3[0x154 - 0xa3]; char b154; char pad_155[0xa1c - 0x155]; short sa1c; char pad_a1e[0x166c - 0xa1e]; float f166c; float f1670; };
+class SGScore { public: int Get_4A2060(); };   // the player's +0x84 score object (0x4A2060: +0x1C)
+class SGObj { public: char M_4AD440(int index); char pad[0x84]; SGScore* score_84; char pad_88[0x98 - 0x88];
+    int f98; char pad_9c[0xa2 - 0x9c]; char state_a2;
+    char pad_a3[0x154 - 0xa3]; char b154; char pad_155[0x158 - 0x155];
+    struct { int f0; int id_4; }* color_158;   // +0x158 player colour (+4 = colour index)
+    char pad_15c[0xa1c - 0x15c]; short sa1c; char pad_a1e[0x166c - 0xa1e]; float f166c; float f1670; };
 struct SGGameData { char pad[0x8ea8]; short count_8ea8; char pad_8eaa[0x8ecd - 0x8eaa]; unsigned char b8ecd; unsigned char b8ece; };
 class SGCiv { public: char* Name_520030(); };
 // Player records at SGGameData+0 (stride 0x1A0), used by 0x4E1E10.
@@ -430,6 +434,7 @@ public:
     short Button_4DFF50(int a1, short idx, int frame, int type, int id, int a6, int a7,
                         int a8, int color, char* text, char* text2, int a12);
     void M_4E45B0();
+    void ShowScores_4E03B0();
     void Flash_4E6480();
     void ToggleButton_4E6430();
     int Update_4DB730();
@@ -548,7 +553,7 @@ public:
     char pad_1048[0x104c - 0x1048];
     int f104c;                    // +0x104C (0x4E4CE0 button shape)
     T51E7F0Entry* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
-    char pad_1054[0x1058 - 0x1054];
+    T51E7F0Entry* shape_1054;     // +0x1054 ovl2.shp score-row icons (0x4E03B0)
     T51E7F0Entry* shape_1058;     // +0x1058 button shapes for 800 wide
     T51E7F0Entry* shape_105c;     // +0x105C 1024
     T51E7F0Entry* shape_1060;     // +0x1060 1280

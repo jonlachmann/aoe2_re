@@ -1,15 +1,16 @@
-// C_vt623BA8 — vtable class 0x623BA8. Owner header created by the S6 structure pass:
-// methods are declared here as their bodies are folded out of TU-local views;
-// the field layout and base class are not modelled yet.
+// C_vt623BA8 — the derived RMS script parser (vtable 0x623BA8, ctor 0x4CBD40
+// over the 0x4C5540 C_vt6239A8 base). Overrides slot +0x00 (dtor 0x4CBD60),
+// +0x08 (player-land placement 0x4CBFC0), +0x0C (command setup 0x4CBD90, which
+// adds the game-setting #defines) and +0x18 (terrain generation 0x4CC4F0).
 #pragma once
 
 #include "Function.hpp"
+#include "C_vt6239A8.hpp"
 
-class C_vt623BA8 {
+class C_vt623BA8 : public C_vt6239A8 {
 public:
     C_vt623BA8* D_4CBD60(int flags);   // 0x4CBD60 scalar deleting dtor (slot 0)
-    void DefineCommands_4C65B0();
-    void DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f);
-    void DefineCommands_4CBD90();
+    void DefineCommands_4CBD90();      // slot +0x0C
     C_vt623BA8* Init_4CBD40(int a1, int a2);
+    char PlaceLands_4CBFC0();          // slot +0x08
 };

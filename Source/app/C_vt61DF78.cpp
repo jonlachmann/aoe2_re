@@ -217,15 +217,10 @@ extern T41C330G50c* g_66450c;
 extern T41C330G524* g_664524;
 extern void* g_664514_41C330;
 extern void* g_6645c4_41C330;
-// WIP: one SIB operand order left: the +0x20C record loop reads
-// [eax+esi] (table base + strength-reduced offset), ours [esi+eax]. Tried
-// rec[i].obj, int-typed table + 12*i (both orders), ((int*)t)[3*i], explicit
-// byte offset, while/for, cached h, inline accessors; all identical.
-// W5-01: h locals (void*/int), 12*i + base: identical. A tiny TU with this
-// guard + loop gives ours' order; the same loop without the `if (rec)` guard,
-// or with an `if (G) Free(0);` block before the guard, gives the original's
-// (see the 0x414D30 note in C_vt61D890.cpp): context-dependent, not spelling.
-WIP_FUNC(0x41C330)
+// The +0x20C record loop reads the table through `rp`, a named field pointer
+// declared after mode_1d8: its symbol id (7) makes C2 put the table base first,
+// the original [base+off] SIB order (docs/matching.md, "SIB base/index order").
+MATCH_FUNC(0x41C330)
 void V41C330::Dtor_41C330()
 {
     V41C330* v = this;
@@ -271,6 +266,7 @@ void V41C330::Dtor_41C330()
         v->profile_1c = 0;
     }
     v->mode_1d8 = 0;
+    char** rp = (char**)&v->rec_20c;
     if (v->world_41c) {
         v->world_41c->Del_B4(1);
         v->world_41c = 0;
@@ -321,8 +317,8 @@ void V41C330::Dtor_41C330()
     }
     if (v->rec_20c) {
         for (int i = 0; i < v->nrec_208; i++) {
-            if (*(int*)(v->rec_20c + 12 * i))
-                DeleteObject(*(void**)(v->rec_20c + 12 * i));
+            if (*(int*)(*rp + 12 * i))
+                DeleteObject(*(void**)(*rp + 12 * i));
         }
         sub_5F90B0((void*)v->rec_20c);
         v->rec_20c = 0;

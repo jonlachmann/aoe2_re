@@ -78,7 +78,7 @@ void TFormTable::Save_4659D0(int fd)
     sub_4BEBD0(fd, &this->field_04, 4);
     sub_4BEBD0(fd, this->table, this->count << 2);
     sub_4BEBD0(fd, &this->min_0c, 4);
-    sub_4BEBD0(fd, &this->field_10, 4);
+    sub_4BEBD0(fd, &this->dist_10, 4);
 }
 
 // 0x465A20 — read count/+4, rebuild the table (0x465940, default 0x100
@@ -103,9 +103,9 @@ void TFormTable::Load_465A20(int fd)
     else
         this->min_0c = 0;
     if (g_6611fc >= 10.75f)
-        sub_4BE980(fd, &this->field_10, 4);
+        sub_4BE980(fd, &this->dist_10, 4);
     else
-        this->field_10 = 0;
+        this->dist_10 = 0;
 }
 
 // 0x465AE0 — free the table and clear count, +4 and +0x0C.

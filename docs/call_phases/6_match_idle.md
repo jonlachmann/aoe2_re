@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 743 matched, 72 left to match (67 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 744 matched, 71 left to match (68 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (72)
+## Left to match (71)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@
 | 151 | `sub_595FC0` | 120 | WIP | 5_start_game_to_match | C_vt62B024::Update_595FC0 |
 | 188 | `sub_48CF00` | 2304 | WIP | 5_start_game_to_match | C_vt61CE24::SetLocation_48CF00 |
 | 195 | `sub_407650` | 2326 | WIP | 5_start_game_to_match | C_vt61CD2C::Update_407650 |
-| 197 | `sub_48F990` | 2294 |  | 5_start_game_to_match |  |
+| 197 | `sub_48F990` | 2294 | WIP | 5_start_game_to_match | C_vt61CE24::FollowPath_48F990 |
 | 215 | `sub_49CF60` | 908 | WIP | 5_start_game_to_match | C_cluster_49B030::Scan_49CF60 |
 | 266 | `sub_41AC60` | 42 | WIP | 5_start_game_to_match | C_vt61DE70::Ctor_41AC60 |
 | 271 | `sub_49D7E0` | 855 | WIP | 5_start_game_to_match | C_cluster_49B030::Hit_49D7E0 |
@@ -30,7 +30,7 @@
 | 323 | `sub_5D1D70` | 720 | WIP | 5_start_game_to_match | C_cluster_5C30C0::UpdateMost_5D1D70 |
 | 327 | `sub_412C30` | 2310 | WIP | 5_start_game_to_match | S412C30AI::Update_412C30 |
 | 340 | `sub_543ED0` | 480 | WIP | 5_start_game_to_match | C_vt6288B8_543ED0::Update_543ED0 |
-| 341 | `sub_401930` | 4 |  | 5_start_game_to_match |  |
+| 341 | `sub_401930` | 4 | WIP | 5_start_game_to_match | C_vt61C524::Update_401930 |
 | 345 | `sub_534940` | 1 | WIP | 5_start_game_to_match | C_vt627428::M_534940 |
 | 353 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 356 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
@@ -46,7 +46,6 @@
 | 460 | `sub_575F30` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Plan_575F30 |
 | 470 | `sub_576120` | 240 | WIP | 5_start_game_to_match | S576120::Update_576120 |
 | 476 | `sub_576B40` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Update_576B40 |
-| 480 | `sub_582D30` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Retarget_582D30 |
 | 488 | `sub_54FED0` | 240 | WIP | 5_start_game_to_match | C_cluster_5502B0_54FED0::Next_54FED0 |
 | 502 | `sub_47A080` | 669 | WIP | 5_start_game_to_match | C_vt621110::CheckPlacement_47A080 |
 | 506 | `sub_482760` | 239 | WIP | 5_start_game_to_match | C_vt6213C0::Remove_482760 |
@@ -79,7 +78,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (743)
+## Matched (744)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -501,6 +500,7 @@
 | 477 | `sub_576DB0` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Update_576DB0 |
 | 478 | `sub_577000` | 240 | MATCH | 5_start_game_to_match | C_vt629C38_Flags::Clear_577000 |
 | 479 | `sub_577C00` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Retask_577C00 |
+| 480 | `sub_582D30` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Retarget_582D30 |
 | 481 | `sub_582250` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Retarget_582250 |
 | 482 | `sub_5767F0` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Gatherers_5767F0 |
 | 483 | `sub_57FE10` | 480 | MATCH | 5_start_game_to_match | S57BAC0::Near_57FE10 |
@@ -592,7 +592,7 @@
 | 575 | `sub_4135D0` | 158 | MATCH | 5_start_game_to_match | C_vt61D890::F_4135D0_4135D0 |
 | 576 | `sub_408BC0` | 128 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_408BC0 |
 | 577 | `sub_5DD0B0` | 128 | MATCH | 5_start_game_to_match | OccGrid::Gather_5DD0B0 |
-| 578 | `sub_48F950` | 2 | MATCH | 5_start_game_to_match | C_vt61CE24::M_48F950 |
+| 578 | `sub_48F950` | 2 | MATCH | 5_start_game_to_match | C_vt61CE24::SetWait_48F950 |
 | 579 | `sub_49E8D0` | 25 | MATCH | 5_start_game_to_match | C_cluster_49B030::CollectPoint_49E8D0 |
 | 580 | `sub_494750` | 23 | MATCH | 5_start_game_to_match | Path_496480_Sys::Prep_494750 |
 | 581 | `sub_494970` | 11 | MATCH | 5_start_game_to_match | Path_496480_Sys::Step_494970 |

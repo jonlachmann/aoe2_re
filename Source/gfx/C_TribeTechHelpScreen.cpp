@@ -1446,7 +1446,7 @@ int C_TribeTechHelpScreen::Rebuild_4520E0()
     M_455930();
     fdd4 = feec[tech_80c->count_0];
     fdd0 = (fe4c + 3) * colCount_7f8 + ff0c + ff08 + ff04 + 3;
-    M_455D00();
+    AlignColumns_455D00();
     TTechNodeA* a = headA_81c;
     while (a != 0) {
         TTechNodeA* p = a;
@@ -1621,7 +1621,7 @@ int C_TribeTechHelpScreen::M_4522D0()
     r470 = tech_80c->Find_595470(id); \
     cr = tech_80c->Find_595380(tech_80c->M_595500((S5953D0Rec*)r470)); \
     if (CanPlaceUnit_457460(0, 0, -1, 0, q, (int*)bld, (int*)cr, r470) == 1) \
-        M_456FD0(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r470);
+        PlaceUnit_456FD0(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r470);
 #define TT452_T(q, id) \
     r420 = tech_80c->Find_595420(id); \
     cr = tech_80c->Find_595380(tech_80c->M_5954C0(r420)); \
@@ -1767,7 +1767,7 @@ int C_TribeTechHelpScreen::M_452CE0()
                                     }
                                 }
                                 if (CanPlaceUnit_457460(0, 0, -1, 0, n, (int*)bld, (int*)cr, r470) == 1)
-                                    M_456FD0(0, 0, -1, 0, n, last, 0, (int*)bld, (int*)cr, r470);
+                                    PlaceUnit_456FD0(0, 0, -1, 0, n, last, 0, (int*)bld, (int*)cr, r470);
                             }
                         next_u1:;
                         }
@@ -1812,7 +1812,7 @@ int C_TribeTechHelpScreen::M_452CE0()
                             }
                         }
                         if (CanPlaceUnit_457460(0, 0, -1, 0, n, (int*)bld, (int*)cr, r470) == 1)
-                            M_456FD0(0, 0, -1, 0, n, 0, 0, (int*)bld, (int*)cr, r470);
+                            PlaceUnit_456FD0(0, 0, -1, 0, n, 0, 0, (int*)bld, (int*)cr, r470);
                     }
                 next_u2:;
                 }
@@ -2368,6 +2368,168 @@ void C_TribeTechHelpScreen::M_455930()
     }
 }
 
+// 0x455D00 — final column/row layout pass: centre every marked column whose
+// 0x456360 box count is even by half a box; number the column groups (+0x2E4
+// changes) into +0x2D8 / row +0x4050; per column store the top of its group's
+// marked column (+0x2DC / row +0x4058; the bottom for unmarked columns) and the
+// lowest box bottom (+0x2E0 / row +0x4054); then close the gap between the
+// 0x256..0xEC and the 0x48..0x9B column pairs (shift the later columns and
+// their row cells left, shrink the tree width +0xDD0).
+// WIP: 1536 vs 1540 B, ~78 diff lines (mostly shifted jumps); logic and block
+// layout right. Left: (1) frame slots of h and i swapped ([0x1C]/[0x18]: ours h
+// reaches its 4th memory ref first, a slot-list tie); (2) the original copies k
+// into ebp for the search's entry test (`mov ebp,ecx; cmp ebp,eax`); (3) found
+// block: the original computes h + t (lea) before the t < 0 test and keeps two
+// -1 copies (loop exit and t < 0), ours sinks h + t into the else arm and
+// cross-jumps the -1 arms; (4) the original reloads ch into ebp inside the
+// inner max loop, ours hoists it. Fixed so far: re-reading +0x2A0 in both
+// tests (a cached `marked` let VC6 thread the f210 == 6 path past the second
+// test), a separate `first` for loop 3 (puts the id spill store after the
+// loop), declaration order h/group first (permute.py). Tried: direct top/bot
+// forms, ternaries, b = h; b += t, a block-scoped search counter, k = i guard
+// shapes, a named max-loop temp.
+WIP_FUNC(0x455D00)
+void C_TribeTechHelpScreen::AlignColumns_455D00()
+{
+    int h = fe48;
+    int group = 1;
+    int i;
+    int k;
+    int ch = fe50;
+    for (i = 0; i < colCount_7f8; i++) {
+        if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f18 >= 0 && BoxCount_456360(cols_7fc[i].f18) % 2 == 0)
+            cols_7fc[i].f290 += (fe4c + 3) / 2;
+    }
+    int last = cols_7fc[0].f2e4;
+    for (i = 0; i < colCount_7f8; i++) {
+        if (last != cols_7fc[i].f2e4) {
+            group++;
+            last = cols_7fc[i].f2e4;
+        }
+        cols_7fc[i].f2d8 = group;
+        rows_804[i].f4050 = group;
+    }
+    int top = -1;
+    int bot = -1;
+    int t;
+    int b;
+    int first = cols_7fc[0].id_4;
+    for (k = 0; k < colCount_7f8; k++) {
+        if (first != cols_7fc[k].id_4)
+            break;
+        if (cols_7fc[k].f2a0 == 1) {
+            top = cols_7fc[k].f294;
+            bot = h + top;
+        }
+    }
+    int id = first;
+    for (i = 0; i < colCount_7f8; i++) {
+        int cur = cols_7fc[i].id_4;
+        if (id != cur) {
+            int ok = 0;
+            for (k = i; k < colCount_7f8; k++) {
+                if (cur != cols_7fc[k].id_4)
+                    break;
+                if (cols_7fc[k].f2a0 == 1) {
+                    ok = 1;
+                    break;
+                }
+            }
+            if (!ok) {
+                top = -1;
+                bot = -1;
+            } else {
+                t = cols_7fc[k].f294;
+                b = h + t;
+                if (t < 0) {
+                    bot = -1;
+                    top = -1;
+                } else {
+                    bot = b;
+                    top = t;
+                }
+            }
+            id = cur;
+        }
+        int max;
+        if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f210 == 6) {
+            max = cols_7fc[i].f294 + h;
+        } else {
+            max = -1;
+            for (int r = 0; r < 5; r++)
+                for (int c = 0; c < 5; c++)
+                    if (max < rows_804[i].cell[r][c].f284 + ch)
+                        max = rows_804[i].cell[r][c].f284 + ch;
+        }
+        if (cols_7fc[i].f2a0 == 1) {
+            cols_7fc[i].f2dc = top;
+            cols_7fc[i].f2e0 = max;
+            rows_804[i].f4058 = top;
+        } else {
+            cols_7fc[i].f2dc = bot;
+            cols_7fc[i].f2e0 = max;
+            rows_804[i].f4058 = bot;
+        }
+        rows_804[i].f4054 = max;
+    }
+    int p = -1;
+    int q = -1;
+    for (i = 0; i < colCount_7f8; i++) {
+        if (cols_7fc[i].f1c == 0x256)
+            p = i;
+        if (cols_7fc[i].f1c == 0xec)
+            q = i;
+        if (p >= 0 && q >= 0)
+            break;
+    }
+    if (p >= 0 && q >= 0) {
+        int x0 = cols_7fc[p].f290;
+        int d = cols_7fc[q].f290 - x0;
+        if (d > 0) {
+            for (k = p; k <= q; k++)
+                cols_7fc[k].f290 = x0;
+            for (k = q + 1; k < colCount_7f8; k++) {
+                cols_7fc[k].f290 -= d;
+                for (int r = 0; r < 5; r++)
+                    for (int c = 0; c < 5; c++) {
+                        int kind = rows_804[k].cell[r][c].kind_204;
+                        if (kind == 4 || kind == 3 || kind == 5)
+                            rows_804[k].cell[r][c].f280 -= d;
+                    }
+            }
+            fdd0 += 0x14 - d;
+        }
+    }
+    p = -1;
+    q = -1;
+    for (i = 0; i < colCount_7f8; i++) {
+        if (cols_7fc[i].f1c == 0x48)
+            p = i;
+        if (cols_7fc[i].f1c == 0x9b)
+            q = i;
+        if (p >= 0 && q >= 0)
+            break;
+    }
+    if (p >= 0 && q >= 0) {
+        int x0 = cols_7fc[p].f290;
+        int d = cols_7fc[q].f290 - x0;
+        if (d > 0) {
+            for (k = p; k <= q; k++)
+                cols_7fc[k].f290 = x0;
+            for (k = q + 1; k < colCount_7f8; k++) {
+                cols_7fc[k].f290 -= d;
+                for (int r = 0; r < 5; r++)
+                    for (int c = 0; c < 5; c++) {
+                        int kind = rows_804[k].cell[r][c].kind_204;
+                        if (kind == 4 || kind == 3 || kind == 5)
+                            rows_804[k].cell[r][c].f280 -= d;
+                    }
+            }
+            fdd0 += 0x14 - d;
+        }
+    }
+}
+
 // 0x456310 — sum 0x456360 over a prerequisite list.
 MATCH_FUNC(0x456310)
 int C_TribeTechHelpScreen::SumBoxes_456310(TTechReqList* list)
@@ -2859,6 +3021,120 @@ tail:
     return result;
 }
 
+// 0x456FD0 — the unit twin of 0x456B60: place unit a10 in cell (col of a9,
+// row a4) of node a7 (or of the first free node from a5 up to a6), then
+// recurse over its child units (a child with id 0x65..0x68 only under a
+// parent in that set). No 0x53 special case, unlike the tech version.
+MATCH_FUNC(0x456FD0)
+int C_TribeTechHelpScreen::PlaceUnit_456FD0(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
+                                    TTechNodeB* a7, int* a8, int* a9, S595470Rec* a10)
+{
+    int result = 0;
+    if (a5 == 0 || a8 == 0 || a9 == 0 || a10 == 0)
+        return 0;
+    if (a4 < 0 || a4 >= 5)
+        return 0;
+    int col = ColumnOf_456B10(a9);
+    if (col < 0)
+        return 0;
+    if (a5->fc != *a8)
+        return 0;
+    if (InTableB60_456760(a10->field_0) == 1)
+        return 0;
+    TTechNodeB* nb;
+    if (a7 != 0) {
+        nb = a7;
+        if (nb->t18[col][a4] <= 0) {
+            if (nb->f52c == 0)
+                nb->f52c = 4;
+            else if (nb->f52c != 4)
+                nb->f52c = 5;
+            nb->t18[col][a4] = a10->field_0;
+            nb->t7c[col][a4] = a10->f4;
+            nb->t20c[col][a4] = a10->f8;
+            nb->te0[col][a4] = 4;
+            nb->t1a8[col][a4] = -1;
+            nb->t270[col][a4] = 1;
+            nb->t2d4[col][a4] = a3;
+            nb->t338[col][a4] = a1;
+            nb->t39c[col][a4] = a2;
+            AddTableB60_456790(a10->field_0);
+            result = 1;
+            for (int k = a1 + 1; k < col; k++)
+                for (int m = 0; m < 5; m++)
+                    nb->te0[k][m] = 6;
+        }
+    } else {
+        for (nb = a5; nb != 0; nb = nb->next) {
+            if (nb->t18[col][a4] <= 0 && nb->te0[col][a4] == 0)
+                goto found;
+            if (nb == a6)
+                break;
+        }
+        goto tail;
+found:
+        if (nb->f52c == 0)
+            nb->f52c = 4;
+        else if (nb->f52c != 4)
+            nb->f52c = 5;
+        nb->t18[col][a4] = a10->field_0;
+        nb->t7c[col][a4] = a10->f4;
+        nb->t20c[col][a4] = a10->f8;
+        nb->te0[col][a4] = 4;
+        nb->t1a8[col][a4] = -1;
+        nb->t270[col][a4] = 0;
+        nb->t2d4[col][a4] = -1;
+        nb->t338[col][a4] = -1;
+        nb->t39c[col][a4] = -1;
+        AddTableB60_456790(a10->field_0);
+        result = 1;
+    }
+tail:
+    if (a10->count_20 < 1)
+        return result;
+    if (nb == 0)
+        return result;
+    int first = 0;
+    for (int i = 0; i < a10->count_20; i++) {
+        int id = a10->list_24[i];
+        S595470Rec* ch = tech_80c->Find_595470(id);
+        if (ch == 0)
+            continue;
+        S5953D0Rec* r = tech_80c->Find_5953D0(tech_80c->M_595560(ch));
+        if (r == 0)
+            continue;
+        if ((a10->field_0 == 0x68 || a10->field_0 == 0x65 || a10->field_0 == 0x66 || a10->field_0 == 0x67) &&
+            id != 0x68 && id != 0x65 && id != 0x66 && id != 0x67)
+            continue;
+        if (r->field_0 != *a8)
+            continue;
+        if (first == 0) {
+            nb->t270[col][a4] = 1;
+            int v = tech_80c->M_595500((S5953D0Rec*)ch);
+            if (*a9 == v) {
+                result = PlaceUnit_456FD0(ColumnOf_456B10(a9), a4, a10->field_0, a4 + 1, a5, a6, nb, a8, a9, ch);
+            } else {
+                S595380Rec* r2 = tech_80c->Find_595380(v);
+                if (r2 != 0)
+                    result = PlaceUnit_456FD0(ColumnOf_456B10(a9), 0, a10->field_0, 0, a5, a6, nb, a8, (int*)r2, ch);
+            }
+            first = 1;
+        } else {
+            if (a5 == a6 || a6 == 0)
+                continue;
+            int v = tech_80c->M_595500((S5953D0Rec*)ch);
+            if (*a9 == v) {
+                result = PlaceUnit_456FD0(ColumnOf_456B10(a9), a4, a10->field_0, a4 + 1, a5->next, a6, 0, a8, a9, ch);
+            } else {
+                S595380Rec* r2 = tech_80c->Find_595380(v);
+                if (r2 != 0)
+                    result = PlaceUnit_456FD0(ColumnOf_456B10(a9), 0, a10->field_0, 0, a5->next, a6, 0, a8, (int*)r2, ch);
+            }
+        }
+    }
+    return result;
+}
+
 // 0x457460 — can the unit chain of rec be placed from cell (col of colRec,
 // row) of node (prevRow/id: the caller's cell, unused): 1 when that cell is free, else recurse into the first child
 // whose parent is *parent (same column: next row; other column: row 0).
@@ -3288,6 +3564,148 @@ void C_TribeTechHelpScreen::DrawLines_458120()
         }
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_lines");
+}
+
+// 0x458960 — TribeTechHelpScreen::draw_highlight: with the hover highlight
+// on (+0xE40) and a placed hovered item (+0xE44, a TTechCell or a column's
+// cell view), frame it in color_1d64[12] and walk up its chain (0x459C90 by
+// +0x258/+0x204, or the column +0x260 when +0x25C is set), framing each item
+// and drawing the connector to it (not to the 0x256/0xEB/0x48/0x1E7 columns);
+// for a tech/unit cell with +0x25C clear, also frame its building column
+// (+0x0C, kind 1) and that column's chain with a 1-px wider frame.
+// Catalog size 1388 is short: 0x458D80 (catalog entry, size override 784) is
+// this function's second half (real size 0x730 = 1840 B); data/not_functions
+// and data/size_overrides need that fix.
+// WIP: 1840 B (exact size), ~630 diff lines, register roles only: section 1
+// keeps the cell (old/next) in edi, x in ebx and w in ebp at the loop head in
+// the original (ours: cell ebx, x edi); section 2 keeps w in ebp and the item
+// in ebx with y/ny spilled (ours: y ebx, item ebp, w spilled); so the two
+// Find(+0x260, 1) arms (one block in the original) and the connector tails
+// don't cross-jump like the original. Tried: next vs old/item per section
+// (old/item in section 1 fixed the size), inline w / 2 vs a half local,
+// renamed section-2 locals, declaration orders, for vs while.
+WIP_FUNC(0x458960)
+void C_TribeTechHelpScreen::DrawHighlight_458960()
+{
+    if (!fe40 || !fe44 || ((TTechCell*)fe44)->f284 < 0 || ((TTechCell*)fe44)->f280 < 0)
+        return;
+    if (!render_area_20->Lock_45FD90("TribeTechHelpScreen::draw_highlight", 1))
+        return;
+    TTechCell* item = (TTechCell*)fe44;
+    int w;
+    int h;
+    if (item->kind_204 == 1) {
+        w = fe4c;
+        h = fe48;
+    } else {
+        w = fe54;
+        h = fe50;
+    }
+    int x;
+    int y;
+    int bottom;
+    int nx;
+    int ny;
+    TTechCell* old;
+    TTechCell* next;
+    while (item) {
+        x = item->f280 + fdc0 + fee4;
+        y = item->f284 + fdc4 + fee8;
+        bottom = y + h;
+        render_area_20->FillRect_461490(x - 2, y - 2, x + w + 1, y - 1, (unsigned char)color_1d64[12]);
+        render_area_20->FillRect_461490(x - 2, bottom, x + w + 1, bottom + 1, (unsigned char)color_1d64[12]);
+        render_area_20->FillRect_461490(x - 2, y - 2, x - 1, bottom + 1, (unsigned char)color_1d64[12]);
+        render_area_20->FillRect_461490(x + w, y - 2, x + w + 1, bottom + 1, (unsigned char)color_1d64[12]);
+        old = item;
+        if (item->f24c == 1) {
+            if (item->f25c == 1 && (item->kind_204 == 4 || item->kind_204 == 3)) {
+                item = (TTechCell*)FindItem_459C90(item->f260, 1);
+            } else {
+                item = (TTechCell*)FindItem_459C90(item->f258, item->kind_204);
+                if (item && item->kind_204 == 1 &&
+                    (item->fc == 0x256 || item->fc == 0xeb || item->fc == 0x48 || item->fc == 0x1e7))
+                    item = 0;
+            }
+        } else if (item->f25c == 1 && (item->kind_204 == 4 || item->kind_204 == 3)) {
+            item = (TTechCell*)FindItem_459C90(item->f260, 1);
+        } else {
+            item = 0;
+        }
+        if (old && item) {
+            if (!(item->kind_204 == 1 && item->fc == 0x256) && !(item->kind_204 == 1 && item->fc == 0xeb) &&
+                !(item->kind_204 == 1 && item->fc == 0x48) && !(item->kind_204 == 1 && item->fc == 0x1e7)) {
+                nx = item->f280 + fdc0 + fee4;
+                ny = item->f284 + fdc4 + fee8;
+                if (x == nx) {
+                    if (y < ny)
+                        render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, ny - 2,
+                                                        (unsigned char)color_1d64[12]);
+                    else
+                        render_area_20->FillRect_461490(x + w / 2, ny + h + 2, x + w / 2 + 1, y - 2,
+                                                        (unsigned char)color_1d64[12]);
+                } else if (y < ny) {
+                    render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, bottom + 4,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(x + w / 2, bottom + 4, nx + w / 2 + 1, bottom + 5,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(nx + w / 2, bottom + 4, nx + w / 2 + 1, ny - 2,
+                                                    (unsigned char)color_1d64[12]);
+                } else {
+                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 2, nx + w / 2 + 1, ny + h + 4,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 4, x + w / 2 + 1, ny + h + 5,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(x + w / 2, ny + h + 4, x + w / 2 + 1, y - 2,
+                                                    (unsigned char)color_1d64[12]);
+                }
+            }
+        }
+    }
+    item = (TTechCell*)fe44;
+    if ((item->kind_204 == 3 || item->kind_204 == 4) && item->f25c == 0) {
+        item = (TTechCell*)FindItem_459C90(item->fc, 1);
+        while (item) {
+            x = item->f280 + fdc0 + fee4;
+            y = item->f284 + fdc4 + fee8;
+            bottom = y + h;
+            render_area_20->FillRect_461490(x - 2, y - 2, x + w + 2, y - 1, (unsigned char)color_1d64[12]);
+            render_area_20->FillRect_461490(x - 2, bottom + 1, x + w + 2, bottom + 2, (unsigned char)color_1d64[12]);
+            render_area_20->FillRect_461490(x - 2, y - 2, x - 1, bottom + 2, (unsigned char)color_1d64[12]);
+            render_area_20->FillRect_461490(x + w + 1, y - 2, x + w + 2, bottom + 2, (unsigned char)color_1d64[12]);
+            if (item->f24c == 1)
+                next = (TTechCell*)FindItem_459C90(item->f258, item->kind_204);
+            else
+                next = 0;
+            if (item && next) {
+                nx = next->f280 + fdc0 + fee4;
+                ny = next->f284 + fdc4 + fee8;
+                if (x == nx) {
+                    if (y < ny)
+                        render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, ny - 2,
+                                                        (unsigned char)color_1d64[12]);
+                    else
+                        render_area_20->FillRect_461490(x + w / 2, ny + h + 2, x + w / 2 + 1, y - 2,
+                                                        (unsigned char)color_1d64[12]);
+                } else if (y < ny) {
+                    render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, bottom + 4,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(x + w / 2, bottom + 4, nx + w / 2 + 1, bottom + 5,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(nx + w / 2, bottom + 4, nx + w / 2 + 1, ny - 2,
+                                                    (unsigned char)color_1d64[12]);
+                } else {
+                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 2, nx + w / 2 + 1, ny + h + 4,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 4, x + w / 2 + 1, ny + h + 5,
+                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(x + w / 2, ny + h + 4, x + w / 2 + 1, y - 2,
+                                                    (unsigned char)color_1d64[12]);
+                }
+            }
+            item = next;
+        }
+    }
+    render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_highlight");
 }
 
 // 0x459090 — TribeTechHelpScreen::draw_node_pic: the cell's node frame

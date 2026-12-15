@@ -830,7 +830,7 @@ Pragmas
 - `fstp` into a dead argument slot then `mov`/`push` = a float passed where the callee's param is an int: `*(int*)&f` through a view whose slot takes an int (0x4354E0, 0x434CB0).
 - Two walks over one list: reuse one cursor and re-read the head ("head in ecx, cursor in eax") (0x41A760).
 - A rotation miss at function start can come from load order: move a pointer-chain load ahead of a field read (0x434CB0).
-- `[base+index]` SIB operand order depends on surrounding code, not on spelling (see the 0x414D30 note).
+- `[base+index]` SIB operand order depends on C2 symbol ids, not on spelling (see "SIB base/index order").
 
 ## Lessons from wave 6 (former local-agent files, gfx/, 2026-12-15)
 
@@ -886,9 +886,9 @@ across all 10 ranges. Only 0x501120 responded (pure spill-reload order; SymPad_5
 scan once (cheap) and move on. SymPad-protected functions so far: 0x556D50 (sim/C_cluster_456360.cpp),
 0x501120 (ui/C_vt625DA4.cpp); re-check their TUs after header changes they include.
 
-Open family worth a dedicated C2 study: the SIB base/index order miss (0x4C0AE0, 0x49B4D0, 0x4C2050,
-0x4C2210, 0x416610, 0x414D30, 0x41C330, 0x55AE40, 0x55B520, 0x582D30, 0x5EC1F0, 0x5A9C40): source
-spelling, scope, pads and permute do not move it.
+The SIB base/index order family (0x4C0AE0, 0x49B4D0, 0x4C2050, 0x4C2210, 0x416610, 0x414D30, 0x41C330,
+0x55AE40, 0x55B520, 0x582D30, 0x5EC1F0, 0x5A9C40) is explained in "SIB base/index order" at the end of
+this file; 10 of them (plus 0x4678E0) are closed.
 
 - A return arm that duplicates the shared final call: rewrite as `if (a1 == 1) {...} else {...}` with one shared tail; VC6 jumps the arm past the later test (known x = -1) and copies the short tail back, reproducing save/restore placement (0x459E20).
 - `f(a, b, c ? p : 0)` gives sbb/and; `push p; jmp / push 0` before shared pushes comes from `if (c) f(..., p); else f(..., 0);` (0x4598F0).
@@ -898,7 +898,7 @@ spelling, scope, pads and permute do not move it.
 - `rep stosd` with `mov ecx,N` before `lea edi` = memset intrinsic (a plain loop puts lea edi first); it also flips register allocation (0x4AA600). A 0xff fill gives `or eax,-1`.
 - `push ebx / jmp / push eax` before one shared call = two calls (one per arm), not a ?: argument (0x4A9FD0).
 - Element pointers typed through a struct plus direct `b->p[k].f` (no element local) fix lea vs mov+add (0x4C0AE0).
-- OPEN: the SIB base/IV order family (0x4C0AE0, 0x49B4D0, 0x4C2050, 0x4C2210, 0x416610, 0x414D30, 0x41C330, 0x582D30, ...) resists spelling, scope, pads and permute; needs a dedicated C2 investigation (gta2 opdump "older temp first").
+- The SIB base/IV order family is solved: see "SIB base/index order" at the end of this file.
 - x87 squares, the general fix: `x*x + (Z(v)*Z(v))`: the parentheses add a no-op node to the scheduler window, giving `fld z; fld st0; fmulp` ahead of x*x (closed 0x46DEF0/0x4701F0, which wave 6 left open; 0x489DD0 too).
 - A late fmul after a call: a separate `s *= dt;` statement keeps the fmul right after the call (0x489C60).
 - Frames >0x80 with swapped slots: `c2.py raw slotlog` plus a K&R quicksort simulation with key refs*1000/size reproduces our layout exactly and tells which refs or creation-order change the original needs (0x4915B0).
@@ -931,3 +931,119 @@ spelling, scope, pads and permute do not move it.
 - Notify handlers with a YesNo dialog: write the `code == 0` (yes) arm first, then the else tail; this stops VC6 cross-jumping identical save tails (0x500410; 0x5054C0 257 -> 173).
 - A spilled pointer IV next to a counter is `&arr[i]` that VC6 strength-reduced, not an explicit `p++` (0x503350, 0x5038A0).
 - An original frame 4 bytes larger can be an unused array slot (`ring[7]` with 6 entries passed).
+
+## SIB base/index order (C2 study, 2026-12-15)
+
+**Rule.** `[A+B]` comes from an IL `add A, B` that C2 folds into the address; the first operand becomes
+the SIB base. The operand order of every commutative add is set by C2's tree reshaping pass
+(pass `0x1070A82D` -> `0x10706785`, between the global optimiser and the lowering), not by the source:
+the front end gives `a[i]`, `*(a+i)`, `i[a]`, `*(i+a)` and byte-offset casts the same IL. The pass gives
+each operand a key `need<<24 | leaves<<16 | hash16` (`0x107086A7`) and puts the **larger key first**.
+Two simple operands (a register symbol and a memory load, or two symbols) tie on need and leaves, so
+the 16-bit value-numbering hash (`0x10708766`) decides:
+
+| operand | hash16 |
+|---|---|
+| compiler temp (CSE address, strength-reduced IV, loop pointer), id t | `(t * 64) & 0xFFFF` |
+| named local / param / inlined-callee symbol, id k (k < 0x800) | `k * 32` |
+| memory `[base+disp]` | `((hash(base) << 8) + small) & 0xFFFF`: `((t & 3) << 14) + c` for a temp base, `((k & 7) << 13) + c` for a named base (c is 7 for a dword load) |
+
+`id` is the symbol's slot in C2's per-function symbol pool (`[sym+0x1C]`; records come from 32-slot chunks
+and freed records are reused LIFO with their old id). Named symbols are numbered in order of **first
+reference** in the function (an initialiser or a dead store counts; the declaration alone does not),
+params and `this` first, inlined callees' symbols after the function's own. Compiler-temp ids come from
+the optimiser and are effectively fixed for a given body (dead locals, inline accessors and the previous
+function in the TU did not move them in 0x5EC1F0). The tie between a strength-reduced offset and a field
+load is therefore decided by id bits nobody would guess from the source: that is why spelling, permute and
+SymPad (C1 enumerators, a different counter) never moved it, and why unrelated statements sometimes did.
+
+Verified on 1889/1889 adds with both keys non-zero in app/C_vt61D890.cpp, and by predicting then closing
+11 WIPs.
+
+**Minimal example** (tiny TU, `At()` is the grow accessor of C_vt61D890):
+
+```cpp
+for (int i = 0; i < num_a0; i++)
+    Get(At(i));            // add([this'+0x9c], off): this' = CSE temp id 0xF2 -> 0x8007,
+                           //   off = SR temp id 0x15F -> 0x57C0  => [arr+off]
+A* self = this;            // At's `this` is now a named symbol, the &arr_9c temp gets
+... Get(self->At(i));      //   id 0x149 -> 0x4007 < off 0x6380  => [off+arr], same code otherwise
+```
+
+**Recipe.**
+1. Build the operand dump: `cd build/c2/_root && ../../../venv/bin/python Scripts/regalloc/opdump.py 10765a67`
+   prints operands at the reshaping boundary; to see the keys, print `[op+0xC]` as well (change the
+   `push dword ptr [edi+0x10]`-style operand print to `[edi+0xC]`; trees `build/c2/opdump4` (all boundaries)
+   and `build/c2/opdump5` (boundary 0x10765A67) were built that way, plus symbol fields, `[sym+0x1C]` = id).
+   `c2.py raw opdump5 <file.cpp>` then shows lines like
+   `16d ... D 6/0/..{18007} 2/..{157c0}/3/10000/4<id=15f> 2/..<id=f2>`: opcode 0x16D = add, `{key}`,
+   kind 3 = compiler temp (`10000` = strength-reduced IV), kind 4/5 = named local/param; a memory operand's
+   address operands are listed after the add's operands.
+2. Compute which operand must win and steer an id:
+   - Replace a compiler-temp base by a **named field pointer** (`T** pp = &m->p_34; ... (*pp)[i]`,
+     `int*** lp = &lists_1144;`); C2 folds it back to `[reg+disp]`, so the code is unchanged, and its hash
+     is `(k & 7) << 13`. Choose its first-reference position (or a `pp = 0;` first reference) to get the
+     k you need.
+   - Shift all later named ids (and inlined-callee ids) with dead locals `int pad0 = 0, ...;` (no code).
+   - Calling an inline member through a `self` pointer local changes which temps exist.
+   - Each change can re-order other adds in the function: re-check all of them in the dump.
+3. Confirm with match.py; named temps that split expressions (`int id = f();`) usually change codegen,
+   field pointers and dead pads did not.
+
+Closed this way: 0x414D30 (self->At), 0x416610 (`int** pa = &arr_9c`, id 7), 0x41C330 (`char** rp`, id 7),
+0x4C0AE0 (`pp = 0` first reference, id 0x17), 0x4C2050 / 0x4C2210 (`pp = &m->p_xx`, id 3), 0x49B4D0
+(`TObCell** cp`), 0x55AE40 (two pads + lp + rp), 0x582D30 (four pads move the inlined AtG `this` ids
+0x13 -> 0x17), 0x4678E0 (`TFormSlot** sp`, id 0x10). Still open: 0x5EC1F0 (the competitor is the named
+`i`, hash 0xE0, against a temp row IV with id 0xBC; needs a temp id 1..3 mod 4), 0x5A9C40 (a `py`
+field pointer fixes the leas but moves register roles), 0x55B520 (SIB part follows the 0x55AE40 recipe;
+the body also has frame and register misses).
+
+The gta2_re "older temp first" lea rule is the same mechanism seen through int-widening temps.
+
+## Lessons from the large-function pass (2026-12-15)
+
+- A parenthesised member as a float call argument (`v * (g->f)`) gives fld/fstp instead of mov/push; parenthesised ternary operands keep the result on the x87 stack and change lea/fcomp scheduling (0x466D00, 0x4678E0).
+- An if/else hoisting a shared member load above the branch: write the following common store in both arms (0x466D00).
+- Two same-size locals whose frame slots swap regardless of declaration or first-use order can be one struct in the original (0x4678E0 TFormAxes).
+- A plain element copy loop becomes `rep movsd` with no movsb tail; memcpy adds the tail (0x4688C0).
+- Frame-slot order fixed by an extra use: giving non-mobile units their own `Order(...); continue;` arm (cross-jumped back by VC6) added a read of `target`, moving it first in the slot sort (0x43AB50; check with `c2.py raw slotlog`).
+- `push eax` instead of `push 0` after `if (!Get(id)) SetTarget(0);` is a register-pick effect: VC6 uses the known-zero eax only when the vtable load lands in edx.
+- `fld [a]; fsubr [b]` comes from an inline accessor on the RIGHT operand (`t->x - ACT->Get()->HomeX()`); cached pointer locals or negated forms give fsub.
+- A point read from two sources (`x = targetX` else `x2 = field_5c`) needs two separate locals; one local makes VC6 merge the call setup at IL level.
+- Cross-jump "bang line" counts can mislead: a variant that cross-jumps whole tails scores fewer diff lines while being 70 bytes short. Always check the size.
+- `rand() * (2*half)` always folds to `imul [half]; shl 1`; a named local `int full = 2*half;` used everywhere keeps `add eax,eax; imul ecx,eax` (copy-propagated after the fold). Promoted 0x4C6240 outright.
+- Batch scoring: a ~15-line wrapper around `permute.Scorer.score_many` on full-TU variant files scores ~40 files per wine start (324 variants in ~10 s); give it its own build dir.
+- Panel ctor/dtor bodies match on the first compile with a TU-local base view (virtual + base ctor/dtor declared) plus an `_ADDR` derived view; fields stored before the vptr go in the mem-init list (0x4CC540, 0x4F6080).
+- A per-site early exit (`slot_31(); return 0;` as its own copy instead of goto shared tail) takes one round-robin pick that can line up all later registers (0x488930).
+- The epilogue follows the last `return` in source order: put the final `return 1` after the loop (break out) to move the epilogue to the end.
+- Partial CSE of a 2-D length (x*x CSE temp spilled, z*z recomputed): write the second length as `sqrt(Z(v)*Z(v) + v.x*v.x)` with an inline accessor; plain spellings CSE the whole sqrt.
+- `fld y; fld z; fld st0; fmul st1 ...`: double locals for y and z with `x*x + (z*z + y*y)`.
+- Head merge of an inlined World() across a call pair: take `w = World();` before `if (grp) call(..); else call(..);`.
+- A cached array-base local (`int* ids = grp->ids_d8;`) gives the strength-reduced pointer cursor in a call loop; direct indexing doesn't.
+- permute.py's score can disagree with diff shape; tool `scratchpad/l2tools/l2dis.py OBJ VA SIZE [-s] [-r]` (ignore esp offsets / register names) separates frame/register noise from shape.
+- A local whose spill home should be a specific dead parameter: assign that parameter itself (`z15 = GetHeight() - 28;`); a new local takes a different dead home (0x5AD5E0).
+- An inline flag helper with a range check (`Clr(&f, b)`) moves the clear-store after the following field store (0x568DA0).
+- A real C++ function-local static and a hand-written guard byte + atexit compile to the same guard code.
+- VC6 SP5 always emits `add reg,-K` for `unsigned - K` after a `<= K` test; the original's `sub` didn't come back with any spelling (0x568DA0, open).
+- On 3.6 KB bodies, deleting top-level blocks one at a time locates the allocator driver (here the zone-search x/y loops) even when no source shape fixes it.
+- An early fld then fstp of a float arg-temp after `push` = an inline getter copying through a local (`{ float s = f; return s; }`); a plain getter gives mov/mov (0x43FAC0).
+- Locals loaded before a call with the add after it = a sum written in the argument (`n1 + n2`); a `total` local folds the add before the call (0x4400F0).
+- A zero vector stored as immediates after the arg pushes = a block-scoped float struct with `= 0` stores; an int struct ctor gives `xor eax` stores before the pushes.
+- `if (!a->fn)` without call parens compiles to `mov eax, offset fn; test eax,eax` (an original-game always-true bug in 0x4400F0); write it as `&View::fn`.
+- A Vector3 passed by value with `sub esp,0xc` + copy: check WIP signatures that take three floats instead (0x43E7F0).
+- In a big EH ctor, one missing `field = 0` store can flip the function-wide zero register and the whole allocation: check every store against the original before tuning registers (0x45B600).
+- A single-use test plus a later identical test with no cached local gives the original's unthreaded join; a cached local lets VC6 jump-thread the true arm past the second test (0x455D00).
+- A spill store at a loop's exit rather than at the definition = a separate variable for that loop (`first`, then `id = first;`).
+- Function-wide reload oddities can come from a catalog size that's too short: check that `match.py --target` ends at a real `ret` (0x458960 was 1388 in the catalog, really 1840; 0x458D80 is its second half).
+- `fld [eax]; fadd [member]` (temporary first): an inline `Add(Vector3& s, const Vector3& v) { float a = v.x; s.x += a; ... }`; `s.x += v.x` gets commuted (0x46CE10).
+- `fild n; fld st(0); 3x fdiv; fstp st(0)`: pass `(float)n` to an inline `Div(Vector3&, float)` (the by-value param copy survives) (0x46CE10).
+- VC6 turns `/ 1.2f` into a multiply by the reciprocal: use the rdata global to keep fdiv (0x46CE10).
+- x87 square-sum order is reversed: `x*x + z*z` emits z first (0x46D7B0, 0x4712D0).
+- An else-if chain whose identical arms were not merged in the original came from separate source arms; the ones VC6 cross-jumps still shift the round-robin (0x4712D0).
+- `int id = e->ids_D8[0]; World()->Get(id)` loads the id before the world global; indexed `s[k].field` beats a `s++` cursor (0x4712D0).
+- OPEN: a float argument pushed with fld/fstp after the same field was compared: VC6 CSEs plain/getter reads into a spill; only an FP expression like `(float)(x * 1.0)` reproduces it (0x4712D0, 0x470EA0).
+- In a while(1)/continue body, put the post-loop tail outside the loop and reach it with `break`: return blocks land in the original's order and an early `return 0` shares the final xor eax,eax (0x48F990, ~300 lines).
+- With a CSE'd 2-D length VC6 emits products in reverse source order: write `d.z*d.z + d.x*d.x` to get x first.
+- `fst [a]; fstp [b]` can be a CSE temp spilled next to a variable, not `a = b = expr` (that coalesces both).
+- `fld [mem]; fcomp st(1); ...; fstp st(0)` = a float local kept on the x87 stack until its last use (`float len = sqrt(..); if (best2 > len)` inside the guarding if); folding the sqrt into an && chain gives fcompp.
+- A virtual slot pushed with float immediates takes a float; retyping or renaming a virtual must happen in the base header too, else the derived class gets a new slot and the vtable shifts (0x48F950).

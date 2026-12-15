@@ -339,7 +339,7 @@ public:
     virtual void M_401500(char a1);  // slot +0x1C
     virtual void Vt_8();
     virtual void Vt_9();
-    virtual void Vt_10();
+    virtual char Update_401930();   // slot +0x28 (0x401930)
     virtual void Vt_11();
     virtual void Vt_12();
     virtual void Vt_13();
