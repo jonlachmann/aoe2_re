@@ -30,7 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 DOCS = os.path.join(ROOT, "docs")
 
-MODULES = ["app", "win", "gfx", "data", "game", "net", "sound", "crt", "thiscod", "unclassified"]
+MODULES = ["app", "win", "gfx", "data", "game", "net", "sound", "ui", "sim", "engine-late", "xaudio", "crt", "thiscod", "unclassified"]
 
 # address bands (docs/matching_plan.md inventory)
 CRT_LO, CRT_HI = 0x5F8EE0, 0x610000
@@ -58,11 +58,22 @@ CLASS_PREFIX = [
 
 
 def load_catalog():
+    """Real functions only: the disasm32 catalog restricted to the real starts in
+    data/function_map.json (class_map.py drops 'alias' interior blocks and the
+    not_functions.json tails) plus any address that carries a MATCH/WIP marker,
+    minus the hand-written asm bands (match.py ASM_BANDS) unless marked."""
+    sys.path.insert(0, os.path.join(ROOT, "Scripts"))
+    from match import ASM_BANDS
     cat = json.load(open(os.path.join(DATA, "disasm32_catalog.json")))
     out = {}
     skip = {int(a, 16) for a in json.load(open(os.path.join(DATA, "not_functions.json")))["fragments"]}
+    real = {int(f["address"], 16) for f in json.load(open(os.path.join(DATA, "function_map.json")))}
+    marked = set(recon_files())
     for f in cat["functions"]:
-        if f["address"] in skip:
+        va = f["address"]
+        if va in skip or (va not in real and va not in marked):
+            continue
+        if va not in marked and any(lo <= va < hi for lo, hi in ASM_BANDS):
             continue
         out[f["address"]] = {"name": f["name"], "size": f["size"],
                              "calls_to": f.get("calls_to", []),
@@ -162,9 +173,12 @@ def classify(va, name, ida, scoped, strings, recon):
     """Module for one function; first evidence wins (docs/matching_plan.md)."""
     if recon:
         sub = recon[0][0]
-        m = re.match(r"Source/(\w+)/", sub)
-        if m and m.group(1) in ("app", "win", "gfx", "data", "game", "net", "sound", "crt"):
+        m = re.match(r"Source/([\w-]+)/", sub)
+        if m and m.group(1) in ("app", "win", "gfx", "data", "game", "net", "sound", "crt",
+                                "sim", "ui", "engine-late"):
             return m.group(1)                   # the module dir is the claim
+        if m and m.group(1) == "lib":
+            return "xaudio"
         if "/verified/" in sub:
             return "game"                       # refined by hand below
     if va < THISCOD_HI:

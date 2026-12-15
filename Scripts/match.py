@@ -68,6 +68,16 @@ def toolchain(reldir):
             os.path.join(VC6, "VC98", "Include"))
 # CRT/runtime band (docs/matching_plan.md): library code, not picked by --next (docs/matching.md).
 CRT_LO, CRT_HI = 0x5F8EE0, 0x61C000  # libc + THIS_COD (hand-written Inflate32 asm); XAudio below is matchable (VC5)
+# Hand-written asm in .text that VC6 C source cannot produce (catalog "starts" that are not
+# source functions; marked addresses inside them still count):
+#  - copy-tail entries: jump-table targets `mov al,[esi-N]; mov [edi-N],al; ...; ret` (table 0x5EC760)
+#  - Inflate32 coroutine: register-argument asm on the 0xAD90 state block (entry 0x5ED91B,
+#    resume 0x5ED30C; HLE'd with miniz, docs/cross_references.md section 4)
+ASM_BANDS = [(0x5EC8E8, 0x5ECE60), (0x5ED0C0, 0x5ED9D6)]
+
+
+def in_asm_band(va):
+    return any(lo <= va < hi for lo, hi in ASM_BANDS)
 MARKER = re.compile(r"\b(MATCH|WIP)_FUNC\(\s*0x([0-9A-Fa-f]+)\s*\)")
 
 md = Cs(CS_ARCH_X86, CS_MODE_32)
@@ -255,13 +265,29 @@ def all_marked():
                   if "/lifted/" not in c and markers(c))
 
 
+def real_starts():
+    """Real function starts: data/function_map.json (class_map.py; disasm32 'alias' entries,
+    i.e. interior blocks, and not_functions.json tails already dropped)."""
+    fm = os.path.join(ROOT, "data", "function_map.json")
+    return {int(f["address"], 16) for f in json.load(open(fm))}
+
+
 def next_targets(n, catalog):
-    done = {va for c in all_marked() for _, va in markers(c)}
-    cand = [f for f in catalog.values()
-            if not f["is_thunk"] and f["address"] not in done
-            and not CRT_LO <= f["address"] < CRT_HI and 16 <= f["size"] <= 400]
-    for f in sorted(cand, key=lambda f: (len(f["calls_to"]), f["size"]))[:n]:
-        print(f"0x{f['address']:06X}  {f['size']:4d} bytes  {len(f['calls_to'])} calls")
+    marks = [(k, va) for c in all_marked() for k, va in markers(c)]
+    done = {va for _, va in marks}
+    real = real_starts()
+    cand = [f for va, f in catalog.items()
+            if va in real and not f["is_thunk"] and va not in done
+            and not CRT_LO <= va < CRT_HI and not in_asm_band(va)]
+    for f in sorted(cand, key=lambda f: (f["size"], len(f["calls_to"])))[:n]:
+        print(f"0x{f['address']:06X}  {f['size']:5d} bytes  {len(f['calls_to'])} calls  unmarked")
+    if len(cand) < n:
+        wip = sorted({va for k, va in marks if k == "WIP"} - {va for k, va in marks if k == "MATCH"},
+                     key=lambda va: catalog.get(va, {}).get("size", 0))
+        if not cand:
+            print(f"no unmarked functions left outside the library bands; {len(wip)} WIPs remain (smallest first):")
+        for va in wip[:n - len(cand)]:
+            print(f"0x{va:06X}  {catalog.get(va, {}).get('size', 0):5d} bytes  WIP")
 
 
 def main():
