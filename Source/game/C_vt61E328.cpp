@@ -509,10 +509,6 @@ bool C_vt61E328::Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip
 // (+0x14C/+0x150 rotated by the facing +0xB8, +0x154 up), aimed at (x, y, z)
 // (z = the tile's height when inside the map); with blast damage (+0x134 > 1
 // and a radius +0x138) notify every human-player object under the circle (0x20F).
-// WIP (1 slot): the first argument push (`push esi` of pz) for Make_1C is
-// scheduled before the radius faddp, the original after it (sched.sh: push
-// ready e185, faddp e186). Tried w/h order and types, sum/sqrt locals, inline
-// -s, double c/s, proto local, window limits 60-79, permute --climb 6.
 #ifndef MATCHED_NATIVE
 struct T435170Type {
     char pad_00[0x2a]; short hp_2a; char pad_2c[0x34 - 0x2c]; float f34; float f38;
@@ -538,7 +534,9 @@ class T435170Obj : public C_vt61E328 {
 public:
     bool Fire_435170(float x, float y, float z, int a4);
 };
-WIP_FUNC(0x435170)
+// W10: matched with parentheses on the first square, `(w * w) + h * h` (the no-op
+// node delays the faddp past the pz push, as in 0x46DEF0).
+MATCH_FUNC(0x435170)
 bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
 {
     T435170Type* t = (T435170Type*)master_08;
@@ -552,7 +550,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
     float pz = t->f154 + *(float*)&field_40;
     float h = t->f38;
     float w = t->f34;
-    float r = (float)sqrt(w * w + h * h) + t->f134 + 0.5f;
+    float r = (float)sqrt((w * w) + h * h) + t->f134 + 0.5f;
     T435170Proj* p = ((T435170Owner*)owner_0c)->protos_74[k]->Make_1C(owner_0c, px, py, pz);
     T435170Map* map = (T435170Map*)owner_0c->world_8c->map_34;
     if (y >= 0.0f && x >= 0.0f && map->w_08 > x && map->h_0c > y)

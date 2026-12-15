@@ -511,14 +511,10 @@ void C_view::Sub_5D25C0()
 // (length-prefixed, 0 = none); then the diamond row widths, the edge tables
 // (0x5D2DA0) and the scratch tile image over template 0. Any read failure
 // stops loading.
-// WIP: one diff left: the STEMPLET +0x14/+0x18 fixup. The original does
-// load/add/store, load/add/store all in ecx; ours loads both first (edx, ecx).
-// Mixed int/char* views serialize it but put the first in edx. Tried struct
-// fields int/char*, int[2], char* offsets, inline Fix(), permute --types.
+// The STEMPLET +0x14/+0x18 fixup goes through field pointers (alias barrier:
+// load/add/store twice) and a named sum `v` for the first (puts it in ecx).
 // (Separate per-loop counters + the v/tmp row loop fixed the f=edi/i=ebp roles
 // and the 25-step down-counter.)
-// W4-14: `int* p = &t->off_14; p[0..1]`, `*(int*)((char*)t + 0x18)`: same 25
-// lines; a `for (k < 2)` loop stays a loop (90).
 #include "ui/C_cluster_4BEC90.hpp"
 struct ViewTemplate {
     char pad_00[0x14];
@@ -535,7 +531,7 @@ public:
 };
 extern int g_772238;
 extern unsigned char** g_771600;
-WIP_FUNC(0x5D28D0)
+MATCH_FUNC(0x5D28D0)
 void C_view::Sub_5D28D0()
 {
 #ifndef MATCHED_NATIVE
@@ -564,8 +560,11 @@ void C_view::Sub_5D28D0()
             if (!f->Read_4BEEB0(templ_39c[i1], len))
                 goto done;
             ViewTemplate* t = templ_39c[i1];
-            t->off_14 += (int)t;
-            t->off_18 += (int)t;
+            int* a = &t->off_14;
+            int v = *a + (int)t;
+            *a = v;
+            int* b = &t->off_18;
+            *b += (int)t;
         }
     }
     f->Close_4BEE10();
@@ -2022,6 +2021,12 @@ extern int g_772220;
 // edi/ebx vs ebx/ebp roles remain). Hoisting `start_tx = centre_tx` below the
 // cols read drops its first store as in the original, but costs 9 lines.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W10 (35 -> 27, 5 of them [0]-displacement display noise): hw/hh locals give
+// the original's edi/ebx roles; a `short* tx` for start_tx gives the separate
+// RMWs. Left: the original keeps start_tx/ty in this-> RMWs yet sinks the
+// start_x/start_y stores to the end (ours: start_x stored before the b RMWs,
+// pointer alias); `hw*a` destroys edi in the original. 64-variant brute force
+// of pointer/this, init order, sx/sy locals: 27 is the floor.
 WIP_FUNC(0x5D4DC0)
 void C_view::Sub_5D4DC0()
 {
@@ -2051,18 +2056,20 @@ void C_view::Sub_5D4DC0()
     this->scroll_y = this->elev_h * t->elevation + t->sy - this->org_y;
     g_77221c = this->scroll_x;
     g_772220 = this->scroll_y;
-    this->centre_sx = (this->centre_ty + this->centre_tx) * this->half_w + ox;
-    this->centre_sy = (this->centre_ty - this->centre_tx) * this->half_h + oy;
-    this->start_tx = this->centre_tx;
+    short hw = this->half_w;
+    short hh = this->half_h;
+    this->centre_sx = (this->centre_ty + this->centre_tx) * hw + ox;
+    short* tx = &this->start_tx;
+    this->centre_sy = (this->centre_ty - this->centre_tx) * hh + oy;
     this->start_ty = this->centre_ty;
     short a = this->cols / 2 + 2;
-    this->start_tx -= a;
+    *tx = this->centre_tx - a;
     this->start_ty -= a;
-    this->start_x = this->org_x - this->half_w * a * 2;
+    this->start_x = this->org_x - hw * a * 2;
     short b = this->rows / 2 + 1;
-    this->start_tx += b;
+    *tx += b;
     this->start_ty -= b;
-    this->start_y = this->org_y - this->half_h * b * 2;
+    this->start_y = this->org_y - hh * b * 2;
 }
 
 // 0x5D5050 — run one view function (10: terrain via 0x5D6B70, else 0x5D6140)

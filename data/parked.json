@@ -1384,5 +1384,68 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5D45E0": {
+  "file": "Source/engine-late/C_view.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "dead HRESULT store into the force arg slot only with volatile",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x49F1C0": {
+  "file": "Source/ui/C_cluster_49B030.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "one load scheduled 2 cycles late; several sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4356F0": {
+  "file": "Source/game/C_vt61E328.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "n reload ebp (orig) vs eax; 4+ sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x482760": {
+  "file": "Source/ui/C_vt6213C0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "dead lea eax,[t+n] no source form reproduces",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x47ED40": {
+  "file": "Source/ui/C_vt6213C0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "x-swap arm store order; 30+ forms",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5D1F50": {
+  "file": "Source/engine-late/C_view.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "second zero register + ctor store scheduling; 4 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x520170": {
+  "file": "Source/sim/C_cluster_5200F0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "spill reload register only (edx vs eax)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

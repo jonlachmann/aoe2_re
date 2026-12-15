@@ -1208,3 +1208,9 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   existing CSE address temp (0x4B1E60).
 - Ctor store plateaus can be Pentium U/V pairing ties (`sched.sh`): sub-object stores tie the xor and
   win on node number (0x52CD90/0x52CB90/0x52C930, parked).
+- Parentheses as a no-op node work beyond x87 squares: `(v) + m` flips a commutative float add
+  (0x49DB10), `? (a) : (b)` moves a picked float through the FPU instead of integer moves,
+  `(w*w) + h*h` fixes the sqrt operand scheduling (0x435170).
+- Field pointers serialise read-modify-write pairs: `int* p = &t->f; *p += x` twice keeps
+  load/add/store, load/add/store where plain field stores load both first; a named sum local then
+  picks the register (0x5D28D0).

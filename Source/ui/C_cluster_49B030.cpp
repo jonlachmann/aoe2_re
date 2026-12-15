@@ -1585,6 +1585,10 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
 // w2: assigning ix/iy/dx/dy/gdx/gdy to the dead params x1/y1/x2/y2 instead of
 // locals compiles byte-identically to the locals version (no change).
 // Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W10: `double t` (as in 0x49CEE0, which this block is: Intersect(pick line,
+// item line)) fixes the t tail (55 -> 52). An inline copy of 0x49CEE0 called
+// here gives the same 52; the open part is ix/iy/dx/gdx/gdy living in dead
+// arg homes (int-copied ix/iy) in the original. Parenthesised operands: no change.
 WIP_FUNC(0x49D7E0)
 char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
@@ -1602,9 +1606,9 @@ char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNod
             float dy = it->v_20[3] - iy;
             float gdx = g_66E838 - g_66E830;
             float gdy = g_66E83C - g_66E834;
-            float t = ((g_66E834 - iy) * dx - (g_66E830 - ix) * dy) / (gdx * dy - gdy * dx);
-            p.x = gdx * t + g_66E830;
-            p.y = gdy * t + g_66E834;
+            double t = ((g_66E834 - iy) * dx - (g_66E830 - ix) * dy) / (gdx * dy - gdy * dx);
+            p.x = (float)(gdx * t + g_66E830);
+            p.y = (float)(gdy * t + g_66E834);
             this->AddHit_49D770(it, (TObPoint*)&p);
         }
     }
@@ -1618,35 +1622,29 @@ char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNod
 // points, grown by margin_1EC when useMargin_1EA): the four box edges
 // through Hit_49D7E0 (all tested), else either pick end point inside the
 // normalised box.
-// WIP: only the min/max prologue differs: the original compares the end
-// points with both on the x87 stack (fcompp) and moves the picked value
-// through the FPU; plain ternaries give fcomp mem + integer moves. A
-// (double) cast on the right operand gives the fcompp (slots then shift);
-// inline min/max helpers were worse. Rest of the body matches.
-// W5-05: `a < (double)b` gives the original's fld/fld/fcompp for min, but the
-// picked value still moves as integers (orig: fld arm + fstp); double-valued
-// arms, (float)/(double) casts on the ternary, `b > (double)a`, unary plus:
-// none moves it through the FPU (75-132 lines vs 106).
-WIP_FUNC(0x49DB10)
+// Parenthesised ternary arms move the picked value through the FPU;
+// min = `a < (double)b`, maxy = `b < (double)a`, and `(v[3]) + margin` keeps
+// the original's fld v / fadd margin order (a no-op node flips the commutative add).
+MATCH_FUNC(0x49DB10)
 char C_cluster_49B030::HitSegment_49DB10(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     char hit = 0;
-    float minx = it->v_20[0] < it->v_20[2] ? it->v_20[0] : it->v_20[2];
-    float maxx = it->v_20[0] > it->v_20[2] ? it->v_20[0] : it->v_20[2];
-    float miny = it->v_20[1] < it->v_20[3] ? it->v_20[1] : it->v_20[3];
-    float maxy = it->v_20[1] > it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    float minx = it->v_20[0] < (double)it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
+    float maxx = it->v_20[0] > it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
+    float miny = it->v_20[1] < (double)it->v_20[3] ? (it->v_20[1]) : (it->v_20[3]);
+    float maxy = it->v_20[3] < (double)it->v_20[1] ? (it->v_20[1]) : (it->v_20[3]);
     if (useMargin_1EA) {
         if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC,
                        margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC, it))
             hit = 1;
         if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC,
-                       margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC, it))
+                       margin_1EC + it->v_20[2], (it->v_20[3]) + margin_1EC, it))
             hit = 1;
-        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC,
-                       it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC, it))
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], (it->v_20[3]) + margin_1EC,
+                       it->v_20[0] - margin_1EC, (it->v_20[3]) + margin_1EC, it))
             hit = 1;
-        if (!Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC,
+        if (!Hit_49D7E0(it->v_20[0] - margin_1EC, (it->v_20[3]) + margin_1EC,
                         it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC, it)) {
             if (!hit) {
                 float x0 = minx - margin_1EC;
@@ -1683,27 +1681,26 @@ char C_cluster_49B030::HitSegment_49DB10(TObNode* it)
 }
 
 // 0x49DEC0 — 0x49DB10 that stops at the first crossing edge.
-// WIP: same min/max prologue difference as 0x49DB10; it also makes VC6
-// load v_20[2] before margin_1EC in the three `margin + x1` sums.
-WIP_FUNC(0x49DEC0)
+// Same min/max and `(v[3]) + margin` spellings as 0x49DB10.
+MATCH_FUNC(0x49DEC0)
 char C_cluster_49B030::HitSegmentAny_49DEC0(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
-    float minx = it->v_20[0] < it->v_20[2] ? it->v_20[0] : it->v_20[2];
-    float maxx = it->v_20[0] > it->v_20[2] ? it->v_20[0] : it->v_20[2];
-    float miny = it->v_20[1] < it->v_20[3] ? it->v_20[1] : it->v_20[3];
-    float maxy = it->v_20[1] > it->v_20[3] ? it->v_20[1] : it->v_20[3];
+    float minx = it->v_20[0] < (double)it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
+    float maxx = it->v_20[0] > it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
+    float miny = it->v_20[1] < (double)it->v_20[3] ? (it->v_20[1]) : (it->v_20[3]);
+    float maxy = it->v_20[3] < (double)it->v_20[1] ? (it->v_20[1]) : (it->v_20[3]);
     if (useMargin_1EA) {
         if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC,
                        margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC, it))
             return 1;
         if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[1] - margin_1EC,
-                       margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC, it))
+                       margin_1EC + it->v_20[2], (it->v_20[3]) + margin_1EC, it))
             return 1;
-        if (Hit_49D7E0(margin_1EC + it->v_20[2], it->v_20[3] + margin_1EC,
-                       it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC, it))
+        if (Hit_49D7E0(margin_1EC + it->v_20[2], (it->v_20[3]) + margin_1EC,
+                       it->v_20[0] - margin_1EC, (it->v_20[3]) + margin_1EC, it))
             return 1;
-        if (Hit_49D7E0(it->v_20[0] - margin_1EC, it->v_20[3] + margin_1EC,
+        if (Hit_49D7E0(it->v_20[0] - margin_1EC, (it->v_20[3]) + margin_1EC,
                        it->v_20[0] - margin_1EC, it->v_20[1] - margin_1EC, it))
             return 1;
         float x0 = minx - margin_1EC;
