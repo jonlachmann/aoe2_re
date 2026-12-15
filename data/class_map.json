@@ -80475,32 +80475,32 @@
    {
     "address": "0x5ED22E",
     "name": "sub_5ED22E",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/inflate_asm.cpp"
    },
    {
     "address": "0x5ED25D",
     "name": "sub_5ED25D",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/inflate_asm.cpp"
    },
    {
     "address": "0x5ED30C",
     "name": "sub_5ED30C",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/inflate_asm.cpp"
    },
    {
     "address": "0x5ED384",
     "name": "sub_5ED384",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/inflate_asm.cpp"
    },
    {
     "address": "0x5ED7D0",
     "name": "sub_5ED7D0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/inflate_asm.cpp"
    }
   ],
   "extra_methods": []

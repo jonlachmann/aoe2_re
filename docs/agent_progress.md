@@ -6,8 +6,8 @@ a round; don't grow it. Append log lines without reading the file first:
 docs/agent_progress_archive.md (frozen; grep it, don't read it).
 
 ## Current state (2026-12-15)
-- Gate: `[6471/6471] MATCH_FUNCs OK, 443 WIP`. 7,420 real functions (data/function_map.json).
-- Every game function outside the library bands carries a marker. Unmarked left: 10
+- Gate: `[6575/6575] MATCH_FUNCs OK, 443 WIP` (incl. 104 generated asm-band functions). 7,420 real functions (data/function_map.json).
+- Every game function outside the CRT carries a marker. Unmarked left: 10
   XAudio bodies (VC5 toolchain, `Source/lib/xaudio/`) and the CRT band (>= 0x5F8EE0, last).
 - The work queue is the open WIPs: `./venv/bin/python Scripts/match.py --next 30` lists them
   closest first (instructions differing, from the last full run). Many differ by 1–5

@@ -87943,6 +87943,19 @@
   "ncalls_out": 0,
   "imports": []
  },
+ "0x5EC8E8": {
+  "name": "sub_005EC8E8",
+  "names": [],
+  "size": 6,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
  "0x5EC8EE": {
   "name": "sub_005EC8EE",
   "names": [],
@@ -87952,6 +87965,1241 @@
   "state": "matched",
   "files": [
    "Source/engine-late/free_engine-late.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC8EF": {
+  "name": "sub_005EC8EF",
+  "names": [],
+  "size": 13,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC8FC": {
+  "name": "sub_005EC8FC",
+  "names": [],
+  "size": 19,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC90F": {
+  "name": "sub_005EC90F",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC91E": {
+  "name": "sub_005EC91E",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC92A": {
+  "name": "sub_005EC92A",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC939": {
+  "name": "sub_005EC939",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC945": {
+  "name": "sub_005EC945",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC954": {
+  "name": "sub_005EC954",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC960": {
+  "name": "sub_005EC960",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC96F": {
+  "name": "sub_005EC96F",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC97B": {
+  "name": "sub_005EC97B",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC98A": {
+  "name": "sub_005EC98A",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC996": {
+  "name": "sub_005EC996",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC9A2": {
+  "name": "sub_005EC9A2",
+  "names": [],
+  "size": 13,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC9AF": {
+  "name": "sub_005EC9AF",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC9BE": {
+  "name": "sub_005EC9BE",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC9CA": {
+  "name": "sub_005EC9CA",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC9D9": {
+  "name": "sub_005EC9D9",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC9E5": {
+  "name": "sub_005EC9E5",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5EC9F4": {
+  "name": "sub_005EC9F4",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA00": {
+  "name": "sub_005ECA00",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA0F": {
+  "name": "sub_005ECA0F",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA1B": {
+  "name": "sub_005ECA1B",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA2A": {
+  "name": "sub_005ECA2A",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA36": {
+  "name": "sub_005ECA36",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA42": {
+  "name": "sub_005ECA42",
+  "names": [],
+  "size": 13,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA4F": {
+  "name": "sub_005ECA4F",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA5E": {
+  "name": "sub_005ECA5E",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA6A": {
+  "name": "sub_005ECA6A",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA79": {
+  "name": "sub_005ECA79",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA85": {
+  "name": "sub_005ECA85",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECA94": {
+  "name": "sub_005ECA94",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECAA0": {
+  "name": "sub_005ECAA0",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECAAF": {
+  "name": "sub_005ECAAF",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECABB": {
+  "name": "sub_005ECABB",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECACA": {
+  "name": "sub_005ECACA",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECAD6": {
+  "name": "sub_005ECAD6",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECAE2": {
+  "name": "sub_005ECAE2",
+  "names": [],
+  "size": 16,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECAF2": {
+  "name": "sub_005ECAF2",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB01": {
+  "name": "sub_005ECB01",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB0D": {
+  "name": "sub_005ECB0D",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB1C": {
+  "name": "sub_005ECB1C",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB28": {
+  "name": "sub_005ECB28",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB37": {
+  "name": "sub_005ECB37",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB43": {
+  "name": "sub_005ECB43",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB52": {
+  "name": "sub_005ECB52",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB5E": {
+  "name": "sub_005ECB5E",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB6D": {
+  "name": "sub_005ECB6D",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB79": {
+  "name": "sub_005ECB79",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB85": {
+  "name": "sub_005ECB85",
+  "names": [],
+  "size": 13,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECB92": {
+  "name": "sub_005ECB92",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBA1": {
+  "name": "sub_005ECBA1",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBAD": {
+  "name": "sub_005ECBAD",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBBC": {
+  "name": "sub_005ECBBC",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBC8": {
+  "name": "sub_005ECBC8",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBD7": {
+  "name": "sub_005ECBD7",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBE3": {
+  "name": "sub_005ECBE3",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBF2": {
+  "name": "sub_005ECBF2",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECBFE": {
+  "name": "sub_005ECBFE",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC0D": {
+  "name": "sub_005ECC0D",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC19": {
+  "name": "sub_005ECC19",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC25": {
+  "name": "sub_005ECC25",
+  "names": [],
+  "size": 7,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC2C": {
+  "name": "sub_005ECC2C",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC3B": {
+  "name": "sub_005ECC3B",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC47": {
+  "name": "sub_005ECC47",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC56": {
+  "name": "sub_005ECC56",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC62": {
+  "name": "sub_005ECC62",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC71": {
+  "name": "sub_005ECC71",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC7D": {
+  "name": "sub_005ECC7D",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC8C": {
+  "name": "sub_005ECC8C",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECC98": {
+  "name": "sub_005ECC98",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECCA7": {
+  "name": "sub_005ECCA7",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECCB3": {
+  "name": "sub_005ECCB3",
+  "names": [],
+  "size": 19,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECCC6": {
+  "name": "sub_005ECCC6",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECCD5": {
+  "name": "sub_005ECCD5",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECCE1": {
+  "name": "sub_005ECCE1",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECCF0": {
+  "name": "sub_005ECCF0",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECCFC": {
+  "name": "sub_005ECCFC",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD0B": {
+  "name": "sub_005ECD0B",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD17": {
+  "name": "sub_005ECD17",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD26": {
+  "name": "sub_005ECD26",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD32": {
+  "name": "sub_005ECD32",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD41": {
+  "name": "sub_005ECD41",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD4D": {
+  "name": "sub_005ECD4D",
+  "names": [],
+  "size": 22,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD63": {
+  "name": "sub_005ECD63",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD72": {
+  "name": "sub_005ECD72",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD7E": {
+  "name": "sub_005ECD7E",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD8D": {
+  "name": "sub_005ECD8D",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECD99": {
+  "name": "sub_005ECD99",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECDA8": {
+  "name": "sub_005ECDA8",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECDB4": {
+  "name": "sub_005ECDB4",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECDC3": {
+  "name": "sub_005ECDC3",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECDCF": {
+  "name": "sub_005ECDCF",
+  "names": [],
+  "size": 15,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECDDE": {
+  "name": "sub_005ECDDE",
+  "names": [],
+  "size": 12,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ECDEA": {
+  "name": "sub_005ECDEA",
+  "names": [],
+  "size": 19,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -88106,6 +89354,97 @@
    "__imp_DirectDrawCreate"
   ]
  },
+ "0x5ED0C0": {
+  "name": "sub_005ED0C0",
+  "names": [],
+  "size": 366,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 4,
+  "imports": []
+ },
+ "0x5ED22E": {
+  "name": "sub_005ED22E",
+  "names": [],
+  "size": 47,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ED25D": {
+  "name": "sub_005ED25D",
+  "names": [],
+  "size": 80,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ED30C": {
+  "name": "sub_005ED30C",
+  "names": [],
+  "size": 80,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 1,
+  "imports": []
+ },
+ "0x5ED384": {
+  "name": "sub_005ED384",
+  "names": [],
+  "size": 98,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ED47D": {
+  "name": "sub_005ED47D",
+  "names": [],
+  "size": 121,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 1,
+  "imports": []
+ },
+ "0x5ED7D0": {
+  "name": "sub_005ED7D0",
+  "names": [],
+  "size": 30,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "matched",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 1,
+  "imports": []
+ },
  "0x5ED915": {
   "name": "sub_005ED915",
   "names": [],
@@ -88117,6 +89456,19 @@
    "Source/engine-late/free_engine-late.cpp"
   ],
   "ncalls_out": 0,
+  "imports": []
+ },
+ "0x5ED91B": {
+  "name": "sub_005ED91B",
+  "names": [],
+  "size": 164,
+  "is_thunk": false,
+  "module": "engine-late",
+  "state": "active",
+  "files": [
+   "Source/engine-late/inflate_asm.cpp"
+  ],
+  "ncalls_out": 1,
   "imports": []
  },
  "0x5ED9D6": {

@@ -104874,8 +104874,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC8EE",
@@ -104902,8 +104902,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC8FC",
@@ -104916,8 +104916,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC90F",
@@ -104930,8 +104930,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC91E",
@@ -104944,8 +104944,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC92A",
@@ -104958,8 +104958,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC939",
@@ -104972,8 +104972,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC945",
@@ -104986,8 +104986,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC954",
@@ -105000,8 +105000,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC960",
@@ -105014,8 +105014,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC96F",
@@ -105028,8 +105028,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC97B",
@@ -105042,8 +105042,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC98A",
@@ -105056,8 +105056,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC996",
@@ -105070,8 +105070,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC9A2",
@@ -105084,8 +105084,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC9AF",
@@ -105098,8 +105098,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC9BE",
@@ -105112,8 +105112,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC9CA",
@@ -105126,8 +105126,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC9D9",
@@ -105140,8 +105140,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC9E5",
@@ -105154,8 +105154,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5EC9F4",
@@ -105168,8 +105168,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA00",
@@ -105182,8 +105182,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA0F",
@@ -105196,8 +105196,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA1B",
@@ -105210,8 +105210,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA2A",
@@ -105224,8 +105224,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA36",
@@ -105238,8 +105238,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA42",
@@ -105252,8 +105252,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA4F",
@@ -105266,8 +105266,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA5E",
@@ -105280,8 +105280,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA6A",
@@ -105294,8 +105294,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA79",
@@ -105308,8 +105308,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA85",
@@ -105322,8 +105322,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECA94",
@@ -105336,8 +105336,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECAA0",
@@ -105350,8 +105350,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECAAF",
@@ -105364,8 +105364,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECABB",
@@ -105378,8 +105378,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECACA",
@@ -105392,8 +105392,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECAD6",
@@ -105406,8 +105406,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECAE2",
@@ -105420,8 +105420,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECAF2",
@@ -105434,8 +105434,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB01",
@@ -105448,8 +105448,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB0D",
@@ -105462,8 +105462,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB1C",
@@ -105476,8 +105476,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB28",
@@ -105490,8 +105490,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB37",
@@ -105504,8 +105504,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB43",
@@ -105518,8 +105518,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB52",
@@ -105532,8 +105532,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB5E",
@@ -105546,8 +105546,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB6D",
@@ -105560,8 +105560,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB79",
@@ -105574,8 +105574,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB85",
@@ -105588,8 +105588,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECB92",
@@ -105602,8 +105602,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBA1",
@@ -105616,8 +105616,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBAD",
@@ -105630,8 +105630,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBBC",
@@ -105644,8 +105644,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBC8",
@@ -105658,8 +105658,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBD7",
@@ -105672,8 +105672,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBE3",
@@ -105686,8 +105686,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBF2",
@@ -105700,8 +105700,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECBFE",
@@ -105714,8 +105714,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC0D",
@@ -105728,8 +105728,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC19",
@@ -105742,8 +105742,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC25",
@@ -105756,8 +105756,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC2C",
@@ -105770,8 +105770,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC3B",
@@ -105784,8 +105784,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC47",
@@ -105798,8 +105798,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC56",
@@ -105812,8 +105812,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC62",
@@ -105826,8 +105826,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC71",
@@ -105840,8 +105840,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC7D",
@@ -105854,8 +105854,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC8C",
@@ -105868,8 +105868,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECC98",
@@ -105882,8 +105882,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECCA7",
@@ -105896,8 +105896,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECCB3",
@@ -105910,8 +105910,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECCC6",
@@ -105924,8 +105924,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECCD5",
@@ -105938,8 +105938,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECCE1",
@@ -105952,8 +105952,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECCF0",
@@ -105966,8 +105966,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECCFC",
@@ -105980,8 +105980,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD0B",
@@ -105994,8 +105994,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD17",
@@ -106008,8 +106008,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD26",
@@ -106022,8 +106022,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD32",
@@ -106036,8 +106036,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD41",
@@ -106050,8 +106050,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD4D",
@@ -106064,8 +106064,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD63",
@@ -106078,8 +106078,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD72",
@@ -106092,8 +106092,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD7E",
@@ -106106,8 +106106,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD8D",
@@ -106120,8 +106120,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECD99",
@@ -106134,8 +106134,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECDA8",
@@ -106148,8 +106148,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECDB4",
@@ -106162,8 +106162,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECDC3",
@@ -106176,8 +106176,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECDCF",
@@ -106190,8 +106190,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECDDE",
@@ -106204,8 +106204,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECDEA",
@@ -106218,8 +106218,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ECE26",
@@ -106372,8 +106372,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED22E",
@@ -106386,8 +106386,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED25D",
@@ -106400,8 +106400,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED30C",
@@ -106414,8 +106414,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED384",
@@ -106428,8 +106428,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED47D",
@@ -106442,8 +106442,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED7D0",
@@ -106456,8 +106456,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED915",
@@ -106484,8 +106484,8 @@
   "slot_classes": [],
   "module": "engine-late",
   "region": "engine-late",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/engine-late/inflate_asm.cpp"
  },
  {
   "address": "0x5ED9D6",

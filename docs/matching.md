@@ -1047,3 +1047,12 @@ The gta2_re "older temp first" lea rule is the same mechanism seen through int-w
 - `fst [a]; fstp [b]` can be a CSE temp spilled next to a variable, not `a = b = expr` (that coalesces both).
 - `fld [mem]; fcomp st(1); ...; fstp st(0)` = a float local kept on the x87 stack until its last use (`float len = sqrt(..); if (best2 > len)` inside the guarding if); folding the sqrt into an && chain gives fcompp.
 - A virtual slot pushed with float immediates takes a float; retyping or renaming a virtual must happen in the base header too, else the derived class gets a new slot and the vtable shifts (0x48F950).
+
+## Hand-written asm bands (Scripts/asm_band.py)
+The 0x5EC8E8-0x5ECE60 copy tails and the Inflate32 coroutine 0x5ED0C0-0x5ED9D6 are MASM,
+not compiler output. They are matched as generated `__declspec(naked)` `__asm` transcriptions
+in Source/engine-late/inflate_asm.cpp (empty under MATCHED_NATIVE; miniz HLEs Inflate32).
+Inline-assembler quirks the generator handles: string ops drop their implicit operands
+(`rep movsd`); reg,reg `xchg` is encoded with the operands swapped relative to capstone's
+spelling; absolute memory needs `ds:`, which adds a 3E prefix, so those instructions and
+branches into another function's interior are `_emit`ted verbatim. Regenerate, don't edit.
