@@ -1256,6 +1256,7 @@ void C_cluster_5C30C0::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
 // `add [ecx+0x1c],eax` (different shape).
 // W7-9: SymPad scans (0..63) of 0x5D1B90/0x5D1C80/0x5D1D70: no change; early
 // return / if-else swap / goto / duplicated update tail in the zero arms: no gain.
+// W10: ralog -l confirms delta pick at cursor 1 (needs 2); `off + attrs` in q: no change.
 WIP_FUNC(0x5D1B90)
 void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {

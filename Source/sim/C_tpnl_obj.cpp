@@ -234,7 +234,7 @@ __forceinline void T523B10::DrawStats_inl(int full)
         int row = 0;
         unsigned char cls = type_968->class_97;
         if (cls == 3 || cls == 9 || cls == 4 || cls == 5 || cls == 6 || cls == 7) {
-            if (cls == 3 || cls == 4) {
+            if (type_968->class_97 == 3 || type_968->class_97 == 4) {
                 Line_FC(0, 7, 1, type_968->attack_15e, type_968->attack_15e);
                 row = 1;
             }
@@ -280,27 +280,24 @@ __forceinline void T523B10::DrawStats_inl(int full)
                 goto done;
             }
             Line_FC(0, ic, 0, (int)type_968->amount_78[i], 0);
-            End_2c();
-            return;
+            goto done;
         } else if (cls == 2 || cls == 0xa) {
             Line_FC(0, 7, 1, type_968->attack_15e, type_968->attack_15e);
             Line_FC(1, 8, 1, type_968->armor_15c, type_968->armor_15c);
             int r = (int)type_968->range_134;
             Line_FC(2, 6, 1, r, r);
-            End_2c();
-            return;
+            goto done;
         }
     }
 done:
     End_2c();
 }
-// WIP (139 lines, same size +2): VC6 pushes ebx/esi at entry; the original
-// pushes them late (after the early returns, at the Begin_28 block), which
-// also flips the pop order of the class-1 return; and ours threads cls==4
-// straight to the attack line (original re-tests 3/4 at 0x524030). Tried:
-// the body in one/two __forceinline helpers (all inlined; no late push),
-// goto vs || class tests.
-WIP_FUNC(0x523B10)
+// Matched in W10: the class-1 and class-2/10 arms `goto done` instead of their
+// own `End_2c(); return;`, so every path leaves the Begin_28 region through the
+// one `done` block and VC6 pushes ebx/esi late (gta2 shrink-wrap rule); the
+// inner 3/4 test re-reads type_968->class_97, so jump threading keeps the
+// original's re-test of 3 (only cls == 3 jumps straight to the attack line).
+MATCH_FUNC(0x523B10)
 void T523B10::Draw_523B10()
 {
     int full = 0;
@@ -670,6 +667,7 @@ void C_tpnl_obj::M_5A7870(O5AADPlr* p)
 // W7-8: ralog -l: the final vptr pick needs one more (or two fewer) rr picks
 // after the Contains_CC args; duplicated tails (f1d8 == 7 early exit,
 // if/else arms, o arms) don't add one.
+// W10: ternary f858 (worse, 13), parent local + named Contains_CC arg (no change).
 WIP_FUNC(0x5A78A0)
 void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 {
@@ -1551,19 +1549,14 @@ typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A9C40c)(char* dst, const char* fmt, char* a, int b);
 typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
 #endif
-// WIP (same size; only lea operand order differs): the original emits
-// `lea [yoff+field_10+0x30/0x3e]`, `[yoff+field_10+0x36]` and in the second
-// numbering loop `[sel+field_0c+0x7a]` and top = dy+sel+yoff then +field_10,
-// ours the reverse operands (source operand order does not change it). Keys:
-// the cases set only str (VC6 threads `if (i == 0)` / `i < 2` after them),
-// `busy` is tested again (threaded), `last` local for the min, re-read
+// Matched in W10 with the SIB recipe: `int* py = &y_10; int* px = &x_0c;`
+// first referenced just before the final GetDC block, after four dead pads,
+// give the field loads named-base keys below yoff/sel, so the leas come out
+// [yoff+field_10+...] and [sel+field_0c+0x7a]; `ty` reads *py too. Earlier
+// keys: the cases set only str (VC6 threads `if (i == 0)` / `i < 2` after
+// them), `busy` is tested again (threaded), `last` local for the min, re-read
 // count_18 for the sundial clamp, x/ty locals before the rect stores.
-// SIB study (docs/matching.md "SIB base/index order"): the lea operands are
-// [this'+0x10] (temp, hash 0x8007) vs yoff (named id 0xC, hash 0x180). A field
-// pointer `int* py = &y_10` with symbol id 8 (first referenced inside the
-// `w1e4 >= per + 1` block) gives the 0x30/0x36/0x3e orders but shifts register
-// roles earlier in the body (yoff's id moves to 0xD); still open.
-WIP_FUNC(0x5A9C40)
+MATCH_FUNC(0x5A9C40)
 void C_tpnl_obj::DrawResearch_5A9C40(int y)
 {
 #ifndef MATCHED_NATIVE
@@ -1686,6 +1679,11 @@ have:
             render_area_20->Unlock_45FE10("tpnl_obj::draw_research");
         }
     }
+    // SIB keys (docs/matching.md "SIB base/index order"): named field pointers
+    // with ids 0x168/0x169 (four dead pads first) make yoff and sel the base.
+    int pad0 = 0, pad1 = 0, pad2 = 0, pad3 = 0;
+    int* py = &y_10;
+    int* px = &x_0c;
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_research")) {
         SetBkMode(render_area_20->dc_38, 1);
         SetTextColor(render_area_20->dc_38, 0);
@@ -1696,8 +1694,8 @@ have:
                 Hook_4A2140(0x507f, text, 0x100);
             else if (obj->w1ee == 0x20)
                 Hook_4A2140(0x5080, text, 0x100);
-            rect[0] = x_0c + 0xa5;
-            rect[1] = y_10 + yoff + 0x36;
+            rect[0] = *px + 0xa5;
+            rect[1] = *py + yoff + 0x36;
             rect[2] = rect[0] + 0x80;
             rect[3] = rect[1] + 0x1e;
             DrawTextA(render_area_20->dc_38, text, -1, rect, 0x10);
@@ -1713,9 +1711,9 @@ have:
                 ((Sprintf5A9C40b)sub_5FCE14)(text, "%s - 0%%", buf);
             else
                 ((Sprintf5A9C40c)sub_5FCE14)(text, "%s - %d%%", buf, y);
-            TextOutA(render_area_20->dc_38, x_0c + 0xa6, y_10 + yoff + 0x30, text, strlen(text));
+            TextOutA(render_area_20->dc_38, *px + 0xa6, *py + yoff + 0x30, text, strlen(text));
             if (name[0])
-                TextOutA(render_area_20->dc_38, x_0c + 0xa6, y_10 + yoff + 0x3e, name, strlen(name));
+                TextOutA(render_area_20->dc_38, *px + 0xa6, *py + yoff + 0x3e, name, strlen(name));
         }
         if (!wrap) {
             SelectObject(render_area_20->dc_38, *(void**)g_6645c4->Font_41F6A0(6));
@@ -1728,8 +1726,8 @@ have:
                 ((Sprintf5A9C40d)sub_5FCE14)(text, "%d", i + 1);
                 int sel = (i == pressed_82c && hover_found_830) ? 1 : 0;
                 off = i < 2 ? 0.0f : (float)(i - 1) * step;
-                int x = (int)((float)(x_0c + sel + 0x7a) + off);
-                int ty = (i ? 0x2a : 0) + sel + y_10 + yoff + 0x49;
+                int x = (int)((float)(*px + sel + 0x7a) + off);
+                int ty = (i ? 0x2a : 0) + sel + *py + yoff + 0x49;
                 rect[0] = x;
                 rect[2] = x + 0x25;
                 rect[1] = ty;
@@ -2419,6 +2417,13 @@ extern T5AB8B0Game* g_5AB8B0_6645C4;
 // clobbered by the `mov bl,3` constant and reloaded from a spill slot) and
 // puts the second loop's counter in ebp. Tried o at function scope, an a3
 // copy, if/else nesting, condition spellings.
+// W10 (layout fixed, diff 144 -> 158 only because the frame still differs by
+// the o spill slot): the original lays out (a4&&a3), (a3), (a4), else — a flat
+// `if (a4 && a3) .. else if (a3) .. else if (a4) .. else ..` chain (jump
+// threading drops the re-tests). The nested if/else turned the -3 kind into a
+// neg/sbb select and put both loops before the !a4 arm. Left: o (split piece,
+// prio -6 in ralog) loses ebp to the second loop's counter temp; the original
+// keeps o in ebp, both counters in a3's dead slot and #3 in bl in both loops.
 WIP_FUNC(0x5AB8B0)
 int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
@@ -2437,17 +2442,14 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
     switch (rec[pressed_82c].f20) {
     case -3: {
         char kind;
-        if (a4) {
-            if (a3)
-                kind = 6;
-            else
-                kind = 4;
-        } else {
-            if (a3)
-                kind = 5;
-            else
-                kind = 3;
-        }
+        if (a4 && a3)
+            kind = 6;
+        else if (a3)
+            kind = 5;
+        else if (a4)
+            kind = 4;
+        else
+            kind = 3;
         g->world_41c->cmd_68->Order_58E5E0(&obj_854, 1, -1.0f, -1.0f, kind, rec[pressed_82c].f24);
         break;
     }
@@ -2455,9 +2457,9 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
         O5AADObj* o = g->world_41c->Get_5EA420(rec[pressed_82c].f24);
         if (!o)
             break;
-        if (a4) {
-            int i;
-            if (a3) {
+        int i;
+        if (a4 && a3) {
+            {
                 for (i = 0; i < 0x28; i++) {
                     if (rec[i].b28 && rec[i].f20 == -2) {
                         O5AADObj* p = g_5AB8B0_6645C4->world_41c->Get_5EA420(rec[i].f24);
@@ -2465,18 +2467,18 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
                             player_850->Select_4AD860(p);
                     }
                 }
-            } else {
-                for (i = 0; i < 0x28; i++) {
-                    if (rec[i].b28 && rec[i].f20 == -2) {
-                        O5AADObj* p = g_5AB8B0_6645C4->world_41c->Get_5EA420(rec[i].f24);
-                        if (p && o->master_08->w10 != p->master_08->w10 && (o->master_08->b97 != 3 || p->master_08->b97 != 3))
-                            player_850->Select_4AD860(p);
-                    }
-                }
             }
         } else if (a3)
             player_850->Select_4AD860(o);
-        else {
+        else if (a4) {
+            for (i = 0; i < 0x28; i++) {
+                if (rec[i].b28 && rec[i].f20 == -2) {
+                    O5AADObj* p = g_5AB8B0_6645C4->world_41c->Get_5EA420(rec[i].f24);
+                    if (p && o->master_08->w10 != p->master_08->w10 && (o->master_08->b97 != 3 || p->master_08->b97 != 3))
+                        player_850->Select_4AD860(p);
+                }
+            }
+        } else {
             player_850->Clear_4AD800();
             player_850->Set_4AD680(o, 0);
         }
@@ -2544,6 +2546,10 @@ void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entr
 // rect pointer is pushed early (stores into post-push slots) vs original
 // storing rect0/1/2 first and lea/push after rect1; record found block
 // rotates dest/value/base registers (orig ecx/eax/esi, ours edx/ecx/eax).
+// W10: the original holds `off` (=0) in ebp and C2 reuses it for every 0
+// compare/store while off is still 0 (f84c, a3==0, i=0, loop entry); ours
+// has no 0-constant candidate (ralog). `i = 0`, rr-first record block, and
+// compares spelled against `off` (constant-folded back): no change.
 WIP_FUNC(0x5ABEA0)
 int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 {
@@ -2604,16 +2610,10 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 // 0x5ABE20 — C_tpnl_obj slot: when the +/- selection slot +0xCC accepts
 // (a1,a2), publish the game's +0xB48 help value at *a5, run the record
 // selector, and write its raw/masked results to *a6/*a3, then copy *a7 to
-// *a5 and clear *a8.
-// WIP remaining: 128 vs 119. Callee-saved rotation: original keeps a1 in ebx,
-// a2 in ebp, this in esi (and ecx still this for the v_0cc call), a5 reloaded
-// in edx; ours puts this in ebx, a1 in ecx, a5 cached in esi. Param-copy locals
-// (aa1/aa2) and direct *a5 stores did not move it; register plateau.
-// W7-8: ralog: a1 (prio 24) loses the 4th callee-saved register to a5 (36);
-// plain params, `int* p5 = a5` at entry, a5[0] spellings, pad scan 0..63:
-// no change.
-WIP_FUNC(0x5ABE20)
-int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9)
+// *a4 and clear *a8. (W10: the last copy goes to *a4, an int*, not *a5: that
+// logic bug was the whole "register plateau".)
+MATCH_FUNC(0x5ABE20)
+int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9)
 {
     int aa1 = a1;
     int aa2 = a2;
@@ -2624,7 +2624,7 @@ int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int*
     int r = M_5ABEA0(aa1, aa2, help, a7);
     *a6 = r;
     *a3 = (r == -1) ? 0 : r;
-    *a5 = *a7;
+    *a4 = *a7;
     if (a8)
         *a8 = 0;
     return 1;

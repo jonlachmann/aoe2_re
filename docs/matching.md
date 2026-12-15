@@ -1230,3 +1230,17 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   (0x470EA0 27 -> 23, 0x4712D0).
 - Open: the original keeps null tests every predecessor already proved non-null (0x5C2370 actor
   at +0x595, target at +0xBC3); our VC6 removes them and no source form brings them back.
+- Two-flag nested if laid out TT, FT, TF, FF: a flat `if (a&&b) ... else if (b) ... else if (a) ...
+  else` (the nested form can turn constant arms into a neg/sbb select; 0x5AB8B0).
+- An else arm that should land after a test block: point its goto at the test block whose condition
+  is already known; jump threading redirects it but keeps the layout (0x576B40).
+- Late callee-saved push in a void function: route every return in the region through one
+  `goto done` block; re-read a field instead of the cached local to keep a re-test (0x523B10).
+- SIB with several leas: put the named field pointers late in the function so earlier ids don't
+  shift, brute-force 0-7 dead pads for id&7 == 0, and give the pointer several uses or it folds back
+  into the CSE temp (0x5A9C40).
+- A member argument evaluated before a call means a local read before the call
+  (`int fc = g->f_fc;`; 0x577200, 84 -> 8). To stop two identical store tails merging, write the
+  stores in a different order in one copy; the scheduler restores the order (0x5782D0).
+- Logic: re-derive param offsets after each push; 0x5ABE20's "register plateau" was a write through
+  a5 instead of a4.

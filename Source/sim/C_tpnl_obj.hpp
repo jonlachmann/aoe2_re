@@ -507,7 +507,7 @@ public:
     float f960; // 0x960
     short w964; // 0x964
     char pad_966[0x2];
-    virtual int slot_61(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
+    virtual int slot_61(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
     virtual void AddRow_f8(int row, int icon, int mode, int a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
     void Draw_5A7950();           // slot +0x30
     void DrawScore_5A9040();
@@ -530,7 +530,7 @@ public:
     int MouseUp_5AB8B0(int a1, int a2, int a3, int a4);    // slot +0x98 mouse up
     void AddCell_5ABB40(int idx, int x, int y, int w, int h, class T51E7F0Entry* shape, int frame,
                         O5AADPlr* player, int v20, int v24, int v18, int v1c);
-    int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
+    int M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9);
     void DrawCell_5AC070(class T51E7F0Entry* shape, short frame, int x, int y, int w, int h, char fill);
     int M_5ABEA0(int a1, int a2, int a3, int* a4);
     C_tpnl_obj* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor

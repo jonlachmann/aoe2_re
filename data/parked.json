@@ -1591,5 +1591,59 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5A78A0": {
+  "file": "Source/sim/C_tpnl_obj.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "one round-robin pick on the final vptr load; 3+ sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5D1B90": {
+  "file": "Source/engine-late/C_cluster_5C30C0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "delta pick at round-robin cursor 1, needs 2",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5D1C80": {
+  "file": "Source/engine-late/C_cluster_5C30C0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "delta pick at round-robin cursor 1, needs 2",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5D1D70": {
+  "file": "Source/engine-late/C_cluster_5C30C0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "spilled offset reloads into eax instead of edx",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x575F30": {
+  "file": "Source/sim/C_vt629C5C.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "n spill store at definition instead of use block",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x594C40": {
+  "file": "Source/sim/C_cluster_5942E0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 10 (see the WIP note)",
+  "remaining": "entry ebp push with one shared return-1 block; every form pushes late or splits",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

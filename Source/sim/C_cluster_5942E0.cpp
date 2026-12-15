@@ -308,6 +308,8 @@ public:
 // mov dx,ax in loop 3. Tried: inline civ getter, per-loop counters, no row
 // pointer, permute.py --climb 6 (no gain). The header's void Apply_5940C0 decl is
 // left alone (it returns 1, or 0 for a null player).
+// W10: ralog: p is a split param piece (prio -22) that still takes edi; loop-1 i
+// web 3/3 is split/spilled. `*(short*)&r->f14` is CSE'd back to cx (no change).
 WIP_FUNC(0x5940C0)
 int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
 {
@@ -644,6 +646,9 @@ int C_cluster_5942E0::Root_594C00(S595420* r)
 // function-scope `int d;` assigned late (still late push).
 // W7-8: also tried a one-return form, a byte-offset walk, early `count <= 0`
 // return with do/for loops, pad scan 0..19: no change.
+// W10: one-return + CSE `depth + 1` merges the exit but pushes ebp late (19);
+// `++depth` param form: 50; d defined before the guards: 38. Needs entry ebp push
+// with one shared return-1 block.
 WIP_FUNC(0x594C40)
 int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
 {
@@ -851,6 +856,8 @@ static inline int Back_595060(C_cluster_5942E0* c, S595470Rec* r, S595380Rec* ro
 // WIP: layout/frame match; scratch-register choice differs (orig reuses eax for
 // t->list_1c[i], ours loads into ecx; later eax/ecx/edx rotations follow). Back_595060 helpers
 // with a shared k fixed the loop exit threading and slots; permute.py: nothing.
+// W10: ralog -l: the element load is an rr pick (ecx after the eax base); orig reuses eax.
+// `int id = t->list_xx[i];` locals in all four loops: 123 (roles flip).
 WIP_FUNC(0x595060)
 int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
 {

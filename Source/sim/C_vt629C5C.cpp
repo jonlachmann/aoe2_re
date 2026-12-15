@@ -1370,6 +1370,7 @@ void C_vt629C5C::Drop_575C20(int id)
 // forms, store orders, `limit = n`, one shared Log/Step tail (if/else-if/else),
 // `f *= n`, n re-read as list_f8.count, inline mul/ceil helpers: no change.
 // Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W10: block-scoped re-read of count, copy local m, `n == 1` test: no change.
 WIP_FUNC(0x575F30)
 void C_vt629C5C::Plan_575F30()
 {
@@ -1736,15 +1737,9 @@ void C_vt629C5C::Gatherers_5767F0()
 // 0x576B40 — gather the idle (task 0/1) groups: once enough members arrived
 // (or the leader is in a 0x6D target's region) order them and pick the
 // group's next task; resumes at +0xEA4 within the time budget.
-// WIP: block layout only: VC6 emits the region-equal `check` block before the
-// f4<=count else-block (orig: else-block `ok ? orders : task7` first, then
-// check). Tried orders inside the then-arm, nested ifs, duplicated Task7 arms,
-// `orders:` label + else `if (ok) goto orders; goto task7;`, the check block
-// inside the then-arm, inverted check: the else block stays after check.
-// W5-11: a structured form with an inline Orders helper called from both arms
-// (hoping cross-jumping merges them) duplicates the whole block (816 bytes).
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x576B40)
+// The else arm jumps to `check` (not task7): jump threading then turns its
+// fall-through into `jmp task7` and keeps the else block before check.
+MATCH_FUNC(0x576B40)
 void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
 {
 #ifndef MATCHED_NATIVE
@@ -1779,7 +1774,7 @@ void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
                 goto check;
             g->f_f4 = g->count_f0;
         } else if (!ok) {
-            goto task7;
+            goto check;
         }
         {
             for (int k = 0; k < g->count_f0; k++) {
@@ -1808,7 +1803,6 @@ void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
     check:
         if (ok)
             goto next;
-    task7:
         g->Task_570BF0(this, player_f4, 7, 0);
     next:
         g = g->next_38;
@@ -1962,9 +1956,12 @@ void C_vt629C5C::Task_577020(T629C5CGroup* g)
 // unit (0x57DAC0, splitting the group when it is full); once all are aboard
 // send the transport to a landing site near the target (0x565E30) and start
 // task 0x0F (group task 0x0E, transport task 0x0A).
-// WIP: pure esi/edi swap (orig: g in esi, the -1 constant / unit o in edi; ours the
-// reverse). Fixed: fail-block placement (goto into the if), x/y locals (frame + ebp=0).
-// permute.py: nothing.
+// WIP (W10: 84 -> 8): the esi/edi swap came from g->f_fc being read after the
+// NthUnit call; the original reads it into a local (`int fc = g->f_fc;`, spilled to
+// the dead `ready` slot) before the Land_565E30 args. Left: the original filds pt[1]
+// and pt[0] before the h->f104 store; ours filds pt[1] after it (sched: the store
+// may alias the address-taken pt). Tried: float locals, direct stores: no change.
+// Fixed earlier: fail-block placement (goto into the if), x/y locals (frame + ebp=0).
 static inline void Abort_577200(T629C5CGroup* g)
 {
     g->f_fc = -1;
@@ -2022,7 +2019,8 @@ fail:
         int pt[2];
         int x = (int)g->f104;
         int y = (int)g->f108;
-        if (!player_f4->sites_1658.Land_565E30(x, y, pt, g->f_fc, 0x1e,
+        int fc = g->f_fc;
+        if (!player_f4->sites_1658.Land_565E30(x, y, pt, fc, 0x1e,
                                                g->NthUnit_570AA0(0), t->id_04)) {
             pt[0] = (int)g->f104;
             pt[1] = (int)g->f108;
@@ -2075,6 +2073,10 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 // WIP: scratch-register rotation from the owner compare (0x58A: orig eax/edx/ecx, ours
 // ecx/eax/edx) on; the id reload for +0x1BC lands in ecx (orig edx); the 3-float target copy
 // is interleaved (orig fld z,y,x then fstp). Targets_5774F0 inline fixed the f_fc reload.
+// W10: the 3-float copy wants all loads before the stores (C2 sees g->f104.. and
+// g->x_114.. as non-aliasing and interleaves); a float* tp = &g->x_114 store with
+// tx/ty/tz locals loads x,y first but turns z into an int copy (72). Same open
+// pattern as 0x577200's pt -> h tile store.
 WIP_FUNC(0x5774F0)
 void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
 {
@@ -2495,6 +2497,7 @@ public:
 };
 #endif
 static inline void Wait5782D0(T629C5CGroup* g, unsigned int t) { g->sub_f8 = 1; g->time_130 = t; }
+static inline void WaitB5782D0(T629C5CGroup* g, unsigned int t) { g->time_130 = t; g->sub_f8 = 1; }
 // 0x5782D0 — idle 0x6C (ship) groups: target the site from 0x5671F0; in reach
 // (0x4A7CC0) -> task 0x13, else path to it and wait for transport (0x0B) or idle.
 // WIP (816 bytes, full size): (1) the original keeps -1 as an immediate (f_fc == -1 compare,
@@ -2503,6 +2506,11 @@ static inline void Wait5782D0(T629C5CGroup* g, unsigned int t) { g->sub_f8 = 1; 
 // (mov [+0x130],eax; jmp) into the second; the original keeps both blocks whole. Block layout
 // fixed by goto idle (cross-jumped idle block) and the !sub_4A7CC0 arm first; Wait5782D0 fixed
 // the time-load-before-store order. Tried: -1 == f_fc, Idle helper, separate if/return arms.
+// W10: (2) fixed (40 -> 32): the second wait stores time_130 before sub_f8 (WaitB5782D0),
+// so its tail differs from the first at cross-jump time; the scheduler restores the order.
+// (1) left: ralog shows #-1 split into an early web (the f_fc compare, prio -12, w=1)
+// that takes the free ebp; the later web (prio -30) loses to l. Idle block moved to the
+// end via goto (same layout): no change.
 WIP_FUNC(0x5782D0)
 void C_vt629C5C::Task_5782D0(T629C5CGroup* g, int start)
 {
@@ -2554,7 +2562,7 @@ idle:
                 SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                 g->f44 = 1;
             } else {
-                Wait5782D0(g, player_f4->info_f0->clock_8c->time_10);
+                WaitB5782D0(g, player_f4->info_f0->clock_8c->time_10);
             }
         }
     } else {
@@ -4278,6 +4286,11 @@ int C_vt629C5C::Assign_57D730(int id, int b, float x, float y)
 // swapped between nc and the new buffer (orig nc=ebx). Tried p-first decl,
 // split/merged helper, store order, cond flips, waypoint loop forms, manual
 // inlining (worse).
+// W10: the header list_cc8.AddUnique (ternary Grow, as in MATCH 0x57DAC0) gets the
+// nc=ebx/p=edi roles right (15 diff); left: the cap+32 temp takes ecx (`add ecx,0x20;
+// mov ebx,ecx`) because ralog gives it `own ecx-2 ebx-1` (in 0x57DAC0 only ebx-1).
+// The if-form gives nc prio 31 > p 23 (orig needs nc < p). Tried: NewCap helper,
+// Max helper (roles right, shape wrong), goto/|| single `nc = n` (45), inverted test.
 struct T57D850Pt { float x; float y; int f8; int fc; };
 #ifndef MATCHED_NATIVE
 static inline void Grow_57D850(T629C5CList& l, int n)
