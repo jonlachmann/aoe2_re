@@ -199,6 +199,9 @@ void C_vt6288B8::Done_543480(unsigned char ok)
 // the first test's failure straight to the default. (c) goto queue: case 4
 // shares case 8's new/check tail as in the orig, but the arg loads for the
 // 0x407460 ctor come out target-first.
+// W11: (b) fixed by re-reading `t = target_10;` before case 6's second test
+// (VC6 does not thread on the reloaded value): 269 -> 260. Left: (a) and (c);
+// jumps.sh shows case 4's fail copy (L272) merging into case 6's first copy.
 WIP_FUNC(0x543560)
 void C_vt6288B8::SetState_543560(unsigned char s)
 {
@@ -331,6 +334,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             SetState_5C(0xa);
             return;
         }
+        t = target_10;
         if (t && t->master_08->id_10 == 0x252) {
             T6288B8Unit* u = unit_08;
             float dx = u->x_38 - t->x_38;
@@ -602,6 +606,11 @@ public:
     float f54;                    // +0x54
     unsigned char Update_543ED0();
 };
+// W11 (369, 2768 vs 2551 bytes): cross-jumping only. Ours has 30 SetState
+// (+0x5C) call sites vs 24 and 38 vs 34 rets; the shared exit block follows
+// case 7's SetState(8) in ours but case 4's timer SetState(4) in the orig;
+// the orig keeps the late case 8 `SetState(1)/SetState(2)` chain copies and
+// sends case 11/15's into them (ours: L894 -> L659). Not yet attempted.
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {

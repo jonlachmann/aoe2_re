@@ -1223,3 +1223,5 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   assigned via the comma operator inside the && chain (0x4284B0).
 - Logic bug: 0x42E1E0's second parameter is a 0/1 flag (callers pass 0/1); the WIP printed it as a
   string pointer.
+- Re-reading a member into the local (`t = target_10;`) before a repeated `t && t->f == K` test stops
+  VC6 reusing the first test's result and gives the original's reload (0x543560; cf. 0x59A9B0).

@@ -16,6 +16,8 @@ extern void __cdecl sub_5F90B0(void* p);
 // text-box call) and keeps &f_800/&f_7f0 then the shape in ebx/ebp; ours
 // swaps them (zero in ebx, the address temps in ebp). Tried: dd local (fixed
 // the first miss), loop forms, caching f_804, permute.py --climb 6.
+// W11: the orig pushes literal 0,0 for the +0x7F0 M_4A4830 call while the
+// hotkey stores use the ebp zero; char a9/a10 params: no change.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_pnl_txt.hpp"

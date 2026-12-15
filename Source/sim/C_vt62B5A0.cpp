@@ -958,6 +958,11 @@ public:
     int f_1c2c;                   // +0x1C2C
     int f_1c30;                   // +0x1C30
 };
+// W11 (247): first real miss is the 9.17/9.18 buffer clears: the orig zeroes
+// them with a local `xor ecx/eax` + [ebp+disp] stores, ours with the ebx
+// zero register, which forces an `xor ebx,ebx` at the end of the 9.13 arm and
+// shifts the rest. memset fixes the ebx part but adds `lea edx` (318);
+// unsigned/float stores and a POD struct assign: no change or worse.
 #pragma intrinsic(memset)
 WIP_FUNC(0x59BC60)
 C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
@@ -3108,6 +3113,8 @@ void Cv_5A02F0::MakeAi_5A02F0()
 // (orig after), and the id/units/type/task slots (orig ebp = task, [0x14] type,
 // [0x18] id, [0x1c] units); 48 orders of those statements and of `fg = 0`: best
 // 47 vs 48 lines, no fix.
+// W11: nested `if (g==0) { if (cp != -1) {...} }` without volatile: 229.
+// The volatile can't stay in a MATCH body anyway; park candidate.
 #include "sim/C_vt629C38.hpp"
 #include "sim/C_vt629AB0.hpp"
 WIP_FUNC(0x5A0640)
@@ -5176,6 +5183,8 @@ void C_vt62B5A0::Upgrade_5A5340(TB5Obj* o)
 // WIP: one scheduling diff: the original compares against [eax+ebp*4] and
 // only then forms lea edx for the cap subtraction (ours hoists the lea);
 // permute.py found nothing.
+// W11: `attr < fee+amount`, `-fee + attr`: no change (fcomp operand form is
+// codegen, not the scheduler). Park candidate.
 WIP_FUNC(0x5A4E90)
 char C_vt62B5A0::Tribute_5A4E90(int to, int res, float amount, int a4, float rate)
 {

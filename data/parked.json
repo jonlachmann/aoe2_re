@@ -1492,5 +1492,68 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5A0640": {
+  "file": "Source/sim/C_vt62B5A0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "best form needs a volatile read (group_41d4 reload)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5A4E90": {
+  "file": "Source/sim/C_vt62B5A0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "fcomp address operand folded vs CSE'd lea; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C96D0": {
+  "file": "Source/ui/C_vt6239A8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "ebx vs ebp pick in one loop; permute",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C0380": {
+  "file": "Source/ui/C_vt6236D0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "this ebx/ebp register roles; permute x5",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x56B130": {
+  "file": "Source/sim/C_vt6299CC.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "tribute loop keeps i in ebp from i = 1 (RA-SPILL)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4F6610": {
+  "file": "Source/ui/C_vt6256F8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "restart-tail block layout follows registers",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C7900": {
+  "file": "Source/ui/C_vt6239A8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "constant-2 register competes with cmd (prio -135 vs -163)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

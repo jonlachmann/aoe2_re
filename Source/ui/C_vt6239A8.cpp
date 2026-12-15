@@ -1883,6 +1883,8 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 // zero-path +0x2F4B4 reloads take ebx ours vs ebp original ("any" pick: ebx is
 // blocked in the original by some coalesced candidate). Tried: shared `i`,
 // separate `first` local, inline d/e, typed row struct, permute (6x60): no change.
+// W11: real diff is 8 lines (ebp/ebx in the first loop; the rest is jump
+// table padding). A `char r = 1` return local: no change.
 WIP_FUNC(0x4C96D0)
 char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
 {

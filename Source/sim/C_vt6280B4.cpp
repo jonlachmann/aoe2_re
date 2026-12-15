@@ -215,6 +215,8 @@ extern float g_628114;
 // `int cnt[9]` (applied) fixes the array slots: permute score 160->62. Still
 // RA-CS: orig computes y1 before x1, keeps cx in di (`mov di,ax`), x0 in ebp,
 // map in ebx; permute.py --climb 8 finds nothing further.
+// W11: orig `mov di,ax` keeps cx (short) in edi across the second ftol and
+// x0 in ebp; x1 before cy, `x1 = cx; x1 += 3`: no change.
 WIP_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {
