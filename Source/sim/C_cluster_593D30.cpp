@@ -9,12 +9,15 @@
 // inline at 0x8 and jumps `jne` forward to the call block (separate ret after
 // the call); ours canonicalizes to `je` the shared end `ret`. Tried: `if (!a1)`,
 // `if (a1==0)`, else forms, `if (a1)` only, `if (a1!=0)`+else, explicit return
-// in both arms, empty then-block, goto forms, bool local, two separate ifs,
-// named byte temp before/inside, do-while(0) — all keep the single shared ret.
+// in both arms, empty then-block, goto forms (`if (a1!=0) goto body; return;
+// body: call`), bool local, two separate ifs, named byte temp before/inside,
+// do-while(0), and a static-inline relay helper — all keep the single shared ret.
+// jumps.sh shows no merge; the difference is the front end's branch polarity.
 WIP_FUNC(0x593D30)
 void C_cluster_593D30::M_593D30(S593D30Arg* a1)
 {
     if (!a1)
         return;
     M_593D50(a1->b_155);
+    return;
 }

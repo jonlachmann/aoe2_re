@@ -252,14 +252,14 @@ int S40CFB0Indexed::Set_40CFB0(int index, unsigned char value)
 }
 
 // 0x40CFE0 — 0x40D030 with the player's +0x48 values 0x7C, 0x80, 0xBC, 0xC3.
-// WIP: the original also spills the player pointer into a dead stack slot
-// (push ecx / mov [esp+0xc], eax); ours keeps it in esi only. Tried a copy
-// local, named arg locals, inline accessor/helper.
-WIP_FUNC(0x40CFE0)
+// Natural repeated `this->player_f0` reads: VC6 CSEs the pointer into esi, spills
+// the dead copy into the pushed ecx slot and alternates the vptr loads edx/eax
+// exactly like the original. A cached `p` local dropped the spill (80 vs 77).
+MATCH_FUNC(0x40CFE0)
 int C_vt61D460::M_40CFE0()
 {
-    T61D460Player* p = this->player_f0;
-    return M_40D030(p->V_48(0x7c), p->V_48(0x80), p->V_48(0xbc), p->V_48(0xc3));
+    return M_40D030(this->player_f0->V_48(0x7c), this->player_f0->V_48(0x80),
+                    this->player_f0->V_48(0xbc), this->player_f0->V_48(0xc3));
 }
 
 MATCH_FUNC(0x40D030)

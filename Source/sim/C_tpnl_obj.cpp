@@ -145,7 +145,8 @@ int C_tpnl_obj::M_524300(int a1, int a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     Hook_4A1CD0();
-    return (void)*(volatile int*)((char*)*(int*)ADDR(0x6645c4) + 0x1d8), 1;
+    *(volatile int*)((char*)*(int*)ADDR(0x6645c4) + 0x1d8);
+    return 1;
 }
 
 // 0x524320 — first matching word pair in a small tag list.
@@ -415,8 +416,10 @@ void C_tpnl_obj::M_5A7870(O5AADPlr* p)
 }
 
 // WIP: only the final vptr reload register differs — original `mov eax,[esi]`
-// then `call [eax+0x20]`, ours picks edx. Tried inline field_40 re-read (fixed
-// the earlier edi phase), `this->slot_08(1)`, and permute.py (start 11 plateau).
+// then `call [eax+0x20]`, ours picks edx. Earlier phases byte-exact. Tried:
+// base/named `self`/`this->` locals, direct base cast, comma expression,
+// explicit trailing `return;`, a member-function-pointer call (picks eax but
+// lowers to a direct reloc call), permute.py plateau.
 WIP_FUNC(0x5A78A0)
 void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 {
@@ -434,6 +437,7 @@ void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
         ((O5AADScr*)field_40)->Redraw_4E00D0();
     Refresh_5AB490();
     slot_08(1);
+    return;
 #endif
 }
 

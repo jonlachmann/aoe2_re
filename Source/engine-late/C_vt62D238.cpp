@@ -807,9 +807,11 @@ char C_vt62D238::Init_5E3C00(void* f)
 
 // 0x5E3D90 — slot +0xC0: init from the text file `name` (slot +0x00), then
 // slot +0xF4 with the same name. `dir` is unused.
-// Remaining diff: the original reloads `name` from its stack slot for both
-// uses; ours caches it in ebx (push/pop ebx, +7 bytes). Tried: early return,
-// permute.py --pragmas / --climb (no gain).
+// Remaining diff: the original reloads `name` from its stack slot before the
+// vptr load; a volatile read (`*(char* volatile*)&name`) reproduces the stack
+// reload and drops the ebx cache, but VC6 schedules it after the fclose `add
+// esp,4` and the vptr load (ours eax/add esp/ecx vs original ecx/eax/add esp).
+// A named `saved` local or base-cast moves it later still.
 class V5E3D90 {
 public:
     virtual char Init_000(void* f);                  // +0x00
@@ -828,7 +830,7 @@ char V5E3D90::Load_5E3D90(char* dir, char* name)
     if (f) {
         Init_000(f);
         fclose_5FCD00(f);
-        Save_0f4(name);
+        ((V5E3D90*)this)->Save_0f4(*(char* volatile*)&name);
         return 1;
     }
     return 0;

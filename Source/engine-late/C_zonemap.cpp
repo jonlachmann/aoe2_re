@@ -371,9 +371,10 @@ int TZoneMapData::Find_5EC0F0(unsigned char zone, int x, int y, float r, int* ou
 }
 
 // 0x5EC1F0 — tiles in this zone (cached in +0x000 once counted).
-// WIP: one diff: the original compares `[eax + esi]` (row + i), ours `[esi + eax]`
-// (tried *(i + row), row[i] via local/inline helpers, operand flips, casts,
-// Scripts/permute.py --types).
+// WIP: operand flip (`rows_408[j][i] == zone`) reproduces the original's
+// `cmp [mem], bl` right operand; only the address base/index roles remain
+// (original `[eax + esi]` row-as-base, ours `[esi + eax]` i-as-base). Tried
+// *(i + row), *(row + i), row locals, inline helpers, casts, permute --types.
 WIP_FUNC(0x5EC1F0)
 int TZoneMapData::Count_5EC1F0(unsigned char zone)
 {
@@ -385,7 +386,7 @@ int TZoneMapData::Count_5EC1F0(unsigned char zone)
         n = 0;
         for (int i = 0; i < w; i++)
             for (int j = 0; j < h; j++)
-                if (zone == rows_408[j][i])
+                if (*(rows_408[j] + i) == zone)
                     n++;
         *c = n;
     }

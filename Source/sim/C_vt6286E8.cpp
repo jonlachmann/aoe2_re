@@ -187,6 +187,8 @@ public:
     short res_4c;                 // +0x4C
     char pad_4e[0x170 - 0x4e];
     short carry_170[6];           // +0x170 (indexed by 0x536FF0)
+    char pad_17c[0x1c4 - 0x17c];
+    T5429A0Unit* f1c4;            // +0x1C4 transport
     short Group_536FF0(int res);  // 0x536FF0 (C_vt627428)
     int M_537090(int i);          // 0x537090 (C_vt627428)
     void M_435830();              // 0x435830
@@ -195,7 +197,9 @@ public:
 // local view kept: the unit type / player / world slots 0x541A80 reads have no shared typed header.
 class T541A80Master {
 public:
-    char pad_00[0x10];
+    char pad_00[4];
+    unsigned char kind_04;        // +0x04
+    char pad_05[0x10 - 5];
     short id_10;                  // +0x10
     char pad_12[0x84 - 0x12];
     short f84;                    // +0x84 carry capacity
@@ -254,6 +258,7 @@ public:
     int target_id_40;             // +0x40
     void Release_5429A0(int all);
     char Update_541A80();
+    void M_541440(char a);
 };
 // 0x5413B0 — dtor: release the work target (0x5429A0), stop the unit's work
 // sound for kind-1 types, then the base action dtor 0x409630.
@@ -269,6 +274,83 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
         C_vt61CE24* u = (C_vt61CE24*)unit_08;
         u->M_407BF0(u->field_04, u->field_04, 0x1fa, 0x277, 0, 0);
     }
+}
+
+// 0x541440 — clear the work target and pick a drop site: a unit drop (code 8)
+// when the target's site is the unit's player and carries the matching resource
+// (kind-0x50 transports looked through), code 3 when no target/flag, code 4
+// when the site/resource mismatches, code 0xD for resource 0x39.
+// WIP (352 vs 266): full logic decoded and every instruction present, but block
+// layout inverts the two early guards. Original keeps the fail-3 blocks at the
+// end (`je 0xfb`/`je 0xec` far forward, main fall-through, fail-4 at 0xdd after
+// the success); ours inverts each guard (`jne main`) and lays the fail-3 blocks
+// inline, then duplicates the tails (+86 bytes). The id lands in edi (orig eax)
+// and push edi is at entry (orig after the +0x1C4 test). Tried: inline
+// SetCode(3)/return arms, goto labels stacked at the end, separate switch-index
+// local, uninitialized locals before the gotos. The two earlier WIPs 5426A0/
+// 542800 in this TU show the same block/register plateau.
+extern float g_61c584;
+WIP_FUNC(0x541440)
+void C_vt6286E8_5429A0::M_541440(char a)
+{
+    Release_5429A0(0);
+    T5429A0Unit* unit = unit_08;
+    short res = unit->res_4c;
+    T5429A0Unit* o;
+    T5429A0Unit* p;
+    int idx;
+    int id;
+    int tid;
+    if (res == 0x39) {
+        SetCode_5C(0xd);
+        return;
+    }
+    if (!a)
+        goto fail_a;
+    o = target_10;
+    if (!o)
+        goto fail_o;
+    p = o;
+    if (o->master_08->kind_04 == 0x50 && o->f1c4)
+        p = o->f1c4;
+    idx = res;
+    id = -1;
+    switch (idx) {
+    case 2:
+    case 3:
+    case 56:
+        id = 0x248;
+        break;
+    case 1:
+        id = 0x232;
+        break;
+    case 0:
+        id = 0x44;
+        break;
+    }
+    if (o->owner_0c != unit->owner_0c)
+        goto fail4;
+    tid = p->master_08->id_10;
+    if (tid != 0x6d && tid != id)
+        goto fail4;
+    if (unit->f44 > g_61c584) {
+        SetTarget2_58(o);
+        SetTarget_54(0);
+        x_20 = -1.0f;
+        y_24 = -1.0f;
+        z_28 = -1.0f;
+        SetCode_5C(8);
+        return;
+    }
+    goto fail4;
+fail4:
+    SetCode_5C(4);
+    return;
+fail_o:
+    SetCode_5C(3);
+    return;
+fail_a:
+    SetCode_5C(3);
 }
 
 // 0x541A80 — vtable +0x28 update of the work/gather action: drop vanished or

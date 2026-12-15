@@ -113,12 +113,15 @@ int TPtList_4A6E60::M_4A7060(int a1)
 
 // 0x4A70C0 — recompute the +0x18 length as the sum of the distances between
 // consecutive points (count-1 segments).
-// WIP: 128 vs 123. Semantics and loads match, only the x87 square style differs:
-// original `fld y; fld z; fld st(0); fmul st(1); fld st(2); fmul st(3)` (keeps both
-// operands on the stack) plus a dead `fstp st(2); fstp st(0)` before the final
-// fadd; ours squares each with `fmul [mem]` and has no dead pops. Expression
-// grouping/order, locals dx/dy/dz, double casts and Magnitude() all still emit
-// the memory-square form (same as the 5EAF70 WIP).
+// WIP: 125 vs 123 after the double form below. Semantics and call/loop shape
+// match; original `fld y; fld z; fld st(0); fmul st(1); fld st(2); fmul st(3);
+// faddp; fld x; fmul x; faddp; fsqrt; fstp st(2); fstp st(0); fadd` is the
+// double-local square idiom. Writing the y/z squares in `double` reproduces the
+// duplicate-fld group and the dead pops; remaining: the scheduler loads y/z one
+// slot out of order (z stored/fld before y), fsqrt lands after the pops rather
+// than before, and the `(float)sqrt` cast adds one `fadd st(0),st(0)` (frame +2).
+// Single-expression `double sq` forms, `sqrt` inline, and all-float spellings
+// fold back to the memory-square form (same open shape as the 5EAF70 WIP).
 WIP_FUNC(0x4A70C0)
 void TPtList_4A6E60::M_4A70C0()
 {
@@ -126,7 +129,11 @@ void TPtList_4A6E60::M_4A70C0()
     for (int i = 0; i < count_0c - 1; i++) {
         Vector3 d;
         d = ((Vector3*)data_14)[i + 1] - ((Vector3*)data_14)[i];
-        field_18 += (float)sqrt(d.x * d.x + d.z * d.z + d.y * d.y);
+        double sq = (double)d.y * d.y + (double)d.z * d.z;
+        sq += d.x * d.x;
+        float r = (float)sqrt(sq);
+        field_18 += r;
+        field_18 += (float)sqrt(sq);
     }
 }
 
