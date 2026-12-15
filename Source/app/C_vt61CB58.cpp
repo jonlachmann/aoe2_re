@@ -34,12 +34,12 @@ T_406230::T_406230(int fd, int a2) : BActApp(fd, a2, 1)
 #endif
 
 // 0x4062D0 — two-argument constructor wrapper, fields +0x30 and +0x40.
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 extern char g_vt_61CB58f;
 MATCH_FUNC(0x4062D0)
 C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_61CB58f;
     this->type_04 = 0x15;
     this->field_30 = (T406330Node*)a2;

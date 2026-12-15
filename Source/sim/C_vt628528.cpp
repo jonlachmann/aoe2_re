@@ -52,14 +52,14 @@ C_vt628528_540CA0::C_vt628528_540CA0(int unit, int type, int target)
 }
 #endif
 
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628528f;
 extern int __cdecl sub_5F8FF0(int a1, int a2);
 MATCH_FUNC(0x540D30)
 C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->field_30 = a2;
     this->x_20 = a3;
     *(void**)this = &g_vt_628528f;

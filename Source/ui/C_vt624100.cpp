@@ -42,8 +42,6 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A4830(void* parent, P4D3C60** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A55F0(P4D3C60** out, P4D3C60* list, int w);
-    void M_4A66F0(P4D3C60* p);
     int M_4A3D40(void* parent, P4D3C60** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
     void M_4A1DD0(P4D3C60* p);
@@ -93,8 +91,8 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     else
         text = W4D3C60()->obj_6c->Text_4CFA00(3);
     M_4A4830(this, &field_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
-    M_4A55F0(&field_7ec, field_7e8, 0x14);
-    M_4A66F0(field_7e8);
+    ((C_vt622060*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
+    ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_7e8);
     field_7e8->slot_67(3, field_328[0], field_328[1], field_328[2], field_328[3],
                        field_328[4], field_328[5]);
     M_4A3D40(this, &field_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);

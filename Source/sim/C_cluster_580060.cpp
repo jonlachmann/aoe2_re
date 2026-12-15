@@ -421,19 +421,13 @@ int C_vt629C5C::M_580DD0(int unused, int p, int b, int c)
     return 1;
 }
 
-// 0x580E50 — four-entry bounded table at self[826].
-class S580E50 {
-public:
-    char pad_00[826*4];
-    int values[4];                // self[826...]
-    int Get_580E50(int a2);
-};
+// 0x580E50 — per-kind count fce8[a2] for a2 in 0..3, else -1.
 MATCH_FUNC(0x580E50)
-int S580E50::Get_580E50(int a2)
+int C_vt629C5C::Get_580E50(int a2)
 {
     if (a2 < 0 || a2 > 3)
         return -1;
-    return this->values[a2];
+    return this->fce8[a2];
 }
 
 // The player's retasker (+0x5278) seen through its vtable: slot +0x188.
@@ -545,18 +539,10 @@ char C_vt629C5C::Usable_5812A0(C_vt61CE24* o)
 }
 
 // 0x5812E0 — sum a record field over a linked list matching tag 100.
-class S5812E0 {
-public:
-    char pad_00[647*4];
-    int sentinel_next;            // address self+647 is the loop sentinel
-    char pad_a1c[661*4 - 647*4 - 4];
-    int* head;                    // self[661]
-    int Sum_5812E0();
-};
 MATCH_FUNC(0x5812E0)
-int S5812E0::Sum_5812E0()
+int C_vt629C5C::Sum_5812E0()
 {
-    int* v1 = this->head;
+    int* v1 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
     int* v2 = (int*)this + 647;
     int result;
     for (result = 0; v1 != v2; v1 = *(int**)((char*)v1 + 56)) {
@@ -569,18 +555,10 @@ int S5812E0::Sum_5812E0()
 }
 
 // 0x581310 — same sum for tag 102.
-class S581310 {
-public:
-    char pad_00[647*4];
-    int sentinel_next;            // address self+647
-    char pad_a1c[661*4 - 647*4 - 4];
-    int* head;                    // self[661]
-    int Sum_581310();
-};
 MATCH_FUNC(0x581310)
-int S581310::Sum_581310()
+int C_vt629C5C::Sum_581310()
 {
-    int* v1 = this->head;
+    int* v1 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
     int* v2 = (int*)this + 647;
     int result;
     for (result = 0; v1 != v2; v1 = *(int**)((char*)v1 + 56)) {
@@ -1373,18 +1351,10 @@ int C_vt629C5C::CountTraders_583510(int* out)
 }
 
 // 0x583670 — search the same list for tag 108 and a matching value field.
-class S583670 {
-public:
-    char pad_00[647*4];
-    int sentinel_next;            // address self+647
-    char pad_a1c[661*4 - 647*4 - 4];
-    int* head;                    // self[661]
-    char Contains_583670(int a2);
-};
 MATCH_FUNC(0x583670)
-char S583670::Contains_583670(int a2)
+char C_vt629C5C::Contains_583670(int a2)
 {
-    int* v2 = this->head;
+    int* v2 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
     int* v3 = (int*)this + 647;
     while (v2 != v3 && v2) {
         if (*(int*)((char*)v2 + 72) == 108 &&

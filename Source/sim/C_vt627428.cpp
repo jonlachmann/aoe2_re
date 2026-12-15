@@ -6151,7 +6151,7 @@ public:
     void Play_41A760(int id, int a2, int a3, int a4, int a5);
 };
 struct List533A80 { void* arr; int count; };
-class AI533A80 { public: void M_4174A0(int a1); };
+#include "app/C_vt61D890.hpp"   // unit AI (stance 0x4174A0)
 class B435DF0 { public: void SetType_435DF0(M533A80* t); };
 class Item537510Master { public: char pad_00[4]; unsigned char kind_04; };
 class Item537510 {
@@ -6174,7 +6174,7 @@ void C_vt627428::SetType_533A80(M533A80* t)
         field_08 = (T627094Unit*)old;
     }
     if (((M533A80*)field_08)->class_16 == 0x2f && t->class_16 != 0x2f && field_6Ci)
-        ((AI533A80*)field_6Ci)->M_4174A0(0);
+        ((C_vt61D890*)field_6Ci)->M_4174A0(0);
     ((B435DF0*)this)->SetType_435DF0(t);
 }
 

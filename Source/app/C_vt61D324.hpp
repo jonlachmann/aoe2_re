@@ -40,6 +40,7 @@ public:
     void SetInt_40A3B0(int v);      // +0x84
     void SetInt_40A3C0(int v);      // +0x88
     void Inc_40A3D0();              // ++(+0x88)
+    int Countdown_40A3E0();         // --(+0x88), clamped at 0
     int Get_40A400();               // +0xA0
     void Inc_40A410();              // ++(+0xA0)
     void SetInt_40A420(int v);      // +0xA0

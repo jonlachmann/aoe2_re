@@ -72,10 +72,10 @@ public:
     void M_412C30(int v);
     void F_416D20();
 };
-class T435AD0Vis { public: void M_5DCEF0(int a, int b, int x, int y, int c, int d, unsigned int o, unsigned int n, void* p); };
+#include "engine-late/C_occgrid.hpp"   // g_772278 unit occupancy grid
 class T435AD0Snd { public: void M_5D3AA0(int a, int b, int c, int d); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-extern T435AD0Vis* g_772278;
+extern OccGrid* g_772278;
 extern unsigned int* g_77227c[];
 
 // Views for the task queue at +0x130 and its current task (0x4363xx-0x436Cxx).
@@ -277,8 +277,8 @@ MATCH_FUNC(0x434860)
 C_vt61E328_434860::~C_vt61E328_434860()
 {
     if (field_04 >= 0)
-        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
-                           field_08->w_16, vis_15c, 0, field_138);
+        g_772278->Update_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           field_08->w_16, vis_15c, 0, (OccEntry**)field_138);
 }
 #endif
 
@@ -401,12 +401,12 @@ void C_vt61E328::M_434BF0(int a)
 {
 #ifndef MATCHED_NATIVE
     if (field_04 >= 0)
-        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
-                           ((T435AD0Type*)field_08)->w_16, vis_15c, 0, field_138);
+        g_772278->Update_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           ((T435AD0Type*)field_08)->w_16, vis_15c, 0, (OccEntry**)field_138);
     M_408010(a);
     if (field_04 >= 0)
-        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
-                           ((T435AD0Type*)field_08)->w_16, 0, vis_15c, field_138);
+        g_772278->Update_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           ((T435AD0Type*)field_08)->w_16, 0, vis_15c, (OccEntry**)field_138);
 #endif
 }
 
@@ -854,8 +854,8 @@ void C_vt61E328::M_435A50(int a1, int a2)
 #ifndef MATCHED_NATIVE
     M_52AE50(a1, a2);
     if (field_20 && field_04 >= 0) {
-        g_772278->M_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
-                           ((T435AD0Type*)field_08)->w_16, vis_15c, 0, field_138);
+        g_772278->Update_5DCEF0(field_04, owner_0c->id_9c, (int)x_38, (int)y_3c, field_161,
+                           ((T435AD0Type*)field_08)->w_16, vis_15c, 0, (OccEntry**)field_138);
         vis_15c = 0;
     }
 #endif
@@ -910,8 +910,8 @@ unsigned char C_vt61E328::M_435AD0()
         }
         unsigned int nv = vis_15c;
         if (nv != old) {
-            g_772278->M_5DCEF0(field_04, owner_0c->id_9c, x, y, field_161,
-                               ((T435AD0Type*)field_08)->w_16, old, nv, field_138);
+            g_772278->Update_5DCEF0(field_04, owner_0c->id_9c, x, y, field_161,
+                               ((T435AD0Type*)field_08)->w_16, old, nv, (OccEntry**)field_138);
             if (field_16c) {
                 T435AD0World* w = owner_0c->world_8c;
                 int found = -1;

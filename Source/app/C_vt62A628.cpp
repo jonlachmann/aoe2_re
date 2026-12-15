@@ -1,31 +1,33 @@
 #include "C_vt62A628.hpp"
+#include "C_vt61D890.hpp"
 
+// 0x416D20 / 0x416D50 — unit-AI (C_vt61D890) target snapshot/reset and set.
 MATCH_FUNC(0x416D20)
-void C_vt62A628::M_416D20()
+void C_vt61D890::F_416D20()
 {
-    if (field_34 == -1)
+    if (target_34 == -1)
         return;
-    field_58 = field_34;
-    field_5C = field_38;
-    field_34 = -1;
+    field_58 = target_34;
+    field_5c = field_38;
+    target_34 = -1;
     field_38 = -1;
-    field_3C = -1.0f;
-    field_40 = -1.0f;
-    field_44 = -1.0f;
+    tx_3c = -1.0f;
+    ty_40 = -1.0f;
+    tz_44 = -1.0f;
 }
 
 // Snapshot the current target, then aim at object `id` at (x, y, z); the
 // +0x38 slot takes the object's master type word when it exists.
 MATCH_FUNC(0x416D50)
-void C_vt62A628::Set_416D50(int id, float x, float y, float z)
+void C_vt61D890::F_416D50(int id, float x, float y, float z)
 {
-    field_58 = field_34;
-    field_5C = field_38;
-    field_34 = id;
-    field_3C = x;
-    field_40 = y;
-    field_44 = z;
-    O416D50* o = field_04->owner_0c->world_8c->Get_5EA420(id);
+    field_58 = target_34;
+    field_5c = field_38;
+    target_34 = id;
+    tx_3c = x;
+    ty_40 = y;
+    tz_44 = z;
+    O416D50* o = ((U416D50*)unit_04)->owner_0c->world_8c->Get_5EA420(id);
     if (o != 0)
         field_38 = o->master_08->field_16;
 }
@@ -140,7 +142,7 @@ void C_vt61D890::M_4174A0(char a1)
     hy_170 = u->y_3c;
     if (a1 == 3 && (order_28 == 0x2bc || field_30 == 0x258)) {
         V_54(1);
-        ((C_vt62A628*)this)->M_416D20();
+        F_416D20();
     }
 }
 
@@ -221,7 +223,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
     case 0x1fb:
         if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
 reset:
-            ((C_vt62A628*)this)->M_416D20();
+            ((C_vt61D890*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);
             return 2;
@@ -238,7 +240,7 @@ reset:
     case 0x2bb:
         break;
     default:
-        ((C_vt62A628*)this)->M_416D20();
+        ((C_vt61D890*)this)->F_416D20();
         vslot_54(1);
         V_1C(n);
         break;
@@ -272,7 +274,7 @@ MATCH_FUNC(0x588890)
 int C_vt62A628::M_588890()
 {
     if (M_588830(1) == 6) {
-        M_416D20();
+        ((C_vt61D890*)this)->F_416D20();
         V_54(1);
         field_134 = 0;
         return 10;

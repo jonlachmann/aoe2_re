@@ -50,21 +50,14 @@ int S4ACB60::Get_4ACB60()
     return field_158 != 0 ? field_158->field_4 : -1;
 }
 
-// 0x4AED50 — clear one of four dword slots by index (the player +0x50 float[4]).
-class S4AED50 {
-public:
-    char pad_00[20*4];
-    int slots[4];                 // self[20...]
-
-    unsigned Clear_4AED50(unsigned a2);
-};
-
+// 0x4AED50 — clear one of the four +0x50 float slots by index (0..3); the
+// index is returned.
 MATCH_FUNC(0x4AED50)
-unsigned S4AED50::Clear_4AED50(unsigned a2)
+unsigned C_vt622368::Clear_4AED50(unsigned a2)
 {
     unsigned result = a2;
     if (a2 == 0 || a2 == 1 || a2 == 2 || a2 == 3)
-        this->slots[a2] = 0;
+        this->field_50[a2] = 0;
     return result;
 }
 

@@ -429,7 +429,7 @@ public:
         struct T48CF00Tile* field_1C;
     };
     C_vt627094* field_20;         // +0x20 container object
-    class T627094List* field_24;  // +0x24 attached objects
+    class T49AD80List* field_24;  // +0x24 attached objects (0x49AD80 list)
     union {
         struct {
             short field_28;       // +0x28

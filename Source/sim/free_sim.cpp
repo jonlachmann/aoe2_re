@@ -103,9 +103,7 @@ int __stdcall sub_5955E0(char* a1)
 // 0x59A3B0 (opposite direction) is C_vt62B308::M_59A3B0 in sim/C_vt62B308.cpp.
 
 
-#include "app/Tc4095A0.hpp"
 
 #pragma optimize("s", off)
-extern void __stdcall sub_409600(int a1, int a2);
 
 #include "sim/C_539A60.hpp"

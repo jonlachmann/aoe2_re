@@ -147,6 +147,16 @@ void C_vt61D324::Inc_40A3D0()
     ++field_88;
 }
 
+// 0x40A3E0 — decrement +0x88 and return the new value; the stored field
+// clamps to 0 while the returned value can be negative.
+MATCH_FUNC(0x40A3E0)
+int C_vt61D324::Countdown_40A3E0()
+{
+    int v = --field_88;
+    if (field_88 < 0) field_88 = 0;
+    return v;
+}
+
 MATCH_FUNC(0x40A400)
 int C_vt61D324::Get_40A400()
 {

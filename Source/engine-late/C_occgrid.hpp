@@ -21,8 +21,8 @@ public:
     OccGrid* Init_5DCC40(int nrows, int ncols);
     void Free_5DCD10();
     void Reset_5DCDD0();
-    void Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned char b7,
-                       unsigned char b4, int col, unsigned old_bits, unsigned new_bits,
+    void Update_5DCEF0(int id, int b5, int b6, int b7,
+                       int b4, int col, unsigned old_bits, unsigned new_bits,
                        OccEntry** slots);
     int Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds);
 };

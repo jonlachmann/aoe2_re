@@ -27,7 +27,6 @@ public:
     int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A55F0(void* out, void* list, int w);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     void M_4A1FF0(C_vt621F6C** list, short n);
@@ -84,7 +83,7 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
         return;
     if (!M_4A5230(this, &list_7f0, 0x46, 0x46, 0x1f4, 0xc8, 0xb))
         return;
-    if (!M_4A55F0(&f_7f8, list_7f0, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&f_7f8, list_7f0, 0x14))
         return;
     f_7f8->SetHelp_4A21B0(0x7670, -1);
     if (!M_4A5230(this, &list_7f4, 0x46, 0x127, 0x1f4, 0x87, 0xb))

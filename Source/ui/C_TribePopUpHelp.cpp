@@ -252,6 +252,17 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
 }
 #endif
 
+// 0x45AB10 — outer size for a w x h text area: *a5 = a4 * (a2 + 30) plus
+// both borders + 30, *a6 = a3 plus both borders + 8.
+MATCH_FUNC(0x45AB10)
+int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
+{
+    *a5 = a4 * (a2 + 30) + 2 * this->border_198 + 30;
+    int* result = a6;
+    *a6 = a3 + 2 * this->border_198 + 8;
+    return result;
+}
+
 // 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
 // inside the border (x = border + 25, y = border + 10, or 0 when too small).
 // WIP: register roles only (orig border in eax, y base in ebx kept for the
@@ -376,6 +387,29 @@ void C_TribePopUpHelp::SetStyle_45ADD0(int style, unsigned char c0, unsigned cha
         border_198 = 0;
         return;
     }
+}
+
+MATCH_FUNC(0x45AE80)
+void C_TribePopUpHelp::Set_45AE80(int a, int b, int c, int d, int unused1, int unused2)
+{
+    field_150 = a;
+    field_154 = c;
+    field_158 = b;
+    field_160[0] = 0x40;
+    field_160[1] = 0x40;
+    field_15c = d;
+    field_160[2] = 0x24;
+    field_160[3] = 0x24;
+    field_160[4] = 0xe;
+    field_160[5] = 3;
+}
+
+// 0x45AEF0 — forward to the text panel's slot +0x108 when there is one.
+MATCH_FUNC(0x45AEF0)
+void C_TribePopUpHelp::M_45AEF0(int a, int b, int c)
+{
+    if (txt_188 != 0)
+        txt_188->slot_66((char*)a, b, c);
 }
 
 #ifndef MATCHED_NATIVE
@@ -622,6 +656,15 @@ void C_TribePopUpHelp::DrawBorder_45B330()
         }
     }
     field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+}
+
+// 0x45B520 — forward a1 to the +0x188 panel's 0x4BD7A0 (list-panel view).
+#include "ui/Tc4BD7A0.hpp"
+MATCH_FUNC(0x45B520)
+void C_TribePopUpHelp::M_45B520(int a1)
+{
+    if (this->txt_188)
+        ((Tc4BD7A0*)this->txt_188)->Other_4BD7A0(a1);
 }
 
 MATCH_FUNC(0x4A0C10)

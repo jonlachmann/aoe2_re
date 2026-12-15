@@ -357,8 +357,8 @@ extern S413Rec* g_772260[5];
 extern int* g_77227c[5];
 extern int g_77225C;
 extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
-class S413Grid { public: int Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds); };
-extern S413Grid* g_772278;
+#include "engine-late/C_occgrid.hpp"   // g_772278 unit occupancy grid
+extern OccGrid* g_772278;
 struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class S413Obj;
@@ -1561,7 +1561,7 @@ int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, i
 // orig spills o to a slot, and keeps the inner k<30 test on loop entry (VC6
 // drops it here: tried while/do/goto forms).
 struct S415Rec { int id_0; unsigned char dist_4; };
-class S415Map { public: S415Rec* Find_5DD750(int x, int y, int zone, int kind, int* ids, int n); };
+#include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x415160)
 int C_vt61D890::F_415160(int kind, int id, int maxv, int* out)
@@ -1591,7 +1591,7 @@ int C_vt61D890::F_415160(int kind, int id, int maxv, int* out)
         {
             if (k >= 30)
                 goto done;
-            S415Rec* r = ((S415Map*)unit_04->owner_0c->map_164)->Find_5DD750(
+            S415Rec* r = (S415Rec*)((C_objlists*)unit_04->owner_0c->map_164)->Nearest_5DD750(
                 (int)cur->x_38, (int)cur->y_3c, cur->Zone_52BEA0(), kind, ids, n);
             if (r == 0)
                 goto done;

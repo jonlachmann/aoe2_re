@@ -55,7 +55,6 @@ struct SGPlayer {
     int M_4ADB70(int kind);       // 0x4ADB70
     void M_59E300(short id, int a, short* p0, short* p1, short* p2, short* p3, short* p4,
                   short* p5, float f);  // 0x59E300
-    void Select_4AD970(int id);   // 0x4AD970
     void SetPos_4ACA30(float x, float y, int force);   // 0x4ACA30
     void Set_4ACA10(unsigned short a, unsigned short b); // 0x4ACA10
     int Count_5A4E00(int a, int b); // 0x5A4E00

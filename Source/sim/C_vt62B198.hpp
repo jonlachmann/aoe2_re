@@ -1,14 +1,10 @@
-// C_vt62B198 — vtable class 0x62B198 (skeleton: Source/skeleton/sim/
-// C_vt62B198_62B198.h). This TU carries the 11-byte vtable store plus thiscall
-// tail-jump into 0x475980 (method 0x598350). The target is a placeholder until
-// its class TU carries the body.
+// C_vt62B198 — vtable class 0x62B198: the type-70 (creatable) master object
+// record of the DAT unit-type chain (see the class comment below).
 #pragma once
 
 #include "Function.hpp"
-#include "ui/T475980.hpp"
 #include "guest_ptr.hpp"
-
-struct SPair98 { short type; short val; };
+#include "ui/C_vt620E50.hpp"
 
 // Shared shapes for the creatable-object-type placement checks
 // (0x598B10 here, 0x597230 in C_vt62B0A8).
@@ -85,47 +81,31 @@ public:
                       char a8, char a9, char a10, SObj98* skip, char mode);
 };
 
-class C_vt62B198 {
+// Type 70 (creatable, type byte 0x46) master object record (vtable 0x62B198),
+// size 0x1B8 (0x598AA0 clones 0x1B8 bytes). Base = type 50 (C_vt620E50: the
+// ctors 0x5979C0/0x597A40/0x597AB0/0x597B30 run the type-50 ctors first);
+// derived = type 80 (C_vt62B0A8). Formerly also the view S7CE0
+// (copy 0x597BB0 / load 0x597CE0, bodies in sim/S7CE0.cpp).
+class C_vt62B198 : public C_vt620E50 {
 public:
-    void* vtbl;             // +0x00
-    char type_4;            // +0x04
-    char pad5[0x10 - 5];
-    short id_10;            // +0x10
-    char pad12[0x16 - 0x12];
-    short class_16;         // +0x16
-    char pad18[0x34 - 0x18];
-    float rx_34;            // +0x34
-    float ry_38;            // +0x38
-    float rz_3c;            // +0x3c
-    char pad40[0x64 - 0x40];
-    float cx_64;            // +0x64
-    float cy_68;            // +0x68
-    char pad6c[0x120 - 0x6c];
-    unsigned char f120;     // +0x120
-    char pad121;
-    short f122;             // +0x122 count of the (type, value) list
-    GPTR(SPair98) f124;     // +0x124 (type, value) list
-    char pad128[0x15c - 0x128];
-    short f15c;             // +0x15c
-    char pad15e[0x16c - 0x15e];
     struct Ent6 { short type; short val; char on; char pad; };
-    Ent6 ent_16c[3];        // +0x16c three 6-byte combat entries
+    Ent6 ent_16c[3];        // +0x16c three 6-byte cost entries (type, amount, on)
     short f17e;             // +0x17e
     short f180;             // +0x180
     char f182;              // +0x182
     char pad183;
     short f184;             // +0x184
     char pad186[2];
-    int f188;               // +0x188
+    float f188;             // +0x188 ('%f' in the 0x597FC0 text read)
     int f18c;               // +0x18c
     char f190;              // +0x190
     char pad191[3];
     float f194;             // +0x194
     char f198;              // +0x198
     char pad199[3];
-    int f19c;               // +0x19c
-    int f1a0;               // +0x1a0
-    int f1a4;               // +0x1a4
+    float f19c;             // +0x19c (0x597CE0 default 2.0)
+    float f1a0;             // +0x1a0 (default 0.5)
+    float f1a4;             // +0x1a4 (default 1.0)
     int f1a8;               // +0x1a8
     int f1ac;               // +0x1ac
     char f1b0;              // +0x1b0
@@ -133,6 +113,8 @@ public:
     char pad1b2[2];
     GPTR(char) f1b4;        // +0x1b4 (record with its id short at +0x72)
 
+    int Copy_597BB0(C_vt62B198* src);
+    int Load_597CE0(int fd, void** tbl2, void** tbl3);
     int Read_597FC0(void* f, int a2, int a3, int a4);
     int Load_5981A0(int fd, void** tbl, int a3, int a4);
     void Init_598350();

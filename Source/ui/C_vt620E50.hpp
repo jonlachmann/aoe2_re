@@ -17,14 +17,14 @@ struct TMasterAttack {
 
 class C_vt620E50 : public C_vt620C7C {
 public:
-    void* f11c;             // +0x11c projectile/unit type (saved as its +0x72 id)
+    GPTR(void) f11c;        // +0x11c projectile/unit type (saved as its +0x72 id)
     unsigned char f120;     // +0x120 default armour
     char pad121;
     short f122;             // +0x122 armour entry count
-    TMasterAttack* f124;    // +0x124 armour entries
+    GPTR(TMasterAttack) f124; // +0x124 armour entries
     short f128;             // +0x128 attack entry count
     short pad12a;
-    TMasterAttack* f12c;    // +0x12c attack entries
+    GPTR(TMasterAttack) f12c; // +0x12c attack entries
     short f130;             // +0x130
     short pad132;
     float f134;             // +0x134

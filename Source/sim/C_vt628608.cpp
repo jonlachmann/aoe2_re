@@ -1,24 +1,23 @@
 #include "C_vt628608.hpp"
 
-#include "app/Tc4095A0.hpp"
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x541020 — three-argument constructor wrapper with type word 0x79.
 extern char g_vt_628608;
 MATCH_FUNC(0x541020)
 C_vt628608* C_vt628608::Init_541020(int a1, int a2)
 {
-    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628608;
     this->code_04 = 0x79;
     return this;
 }
 
-extern void __stdcall sub_409600(int a1, int a2);
 // 0x541050 — two-argument constructor wrapper, field +0x30.
 extern char g_vt_628608f;
 MATCH_FUNC(0x541050)
 C_vt628608* C_vt628608::Init_541050(int a1, int a2)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;
     this->code_04 = 0x79;
     this->type_30 = a2;

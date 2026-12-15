@@ -136,14 +136,11 @@ int S58A780::M_58A9D0(int a1)
 
 // 0x58AA50 — two-argument constructor wrapper installing vtable 0x62AAE0.
 extern char g_vt_62AAE0;
-class Tc43A380 {
-public:
-    void Other_43A380(int a1, int a2);
-};
+#include "game/C_vt61E8A0.hpp"   // base command object (ctor 0x43A380, dtor 0x43A3F0)
 MATCH_FUNC(0x58AA50)
 C_vt62AAE0* C_vt62AAE0::Init_58AA50(int a1, int a2)
 {
-    ((Tc43A380*)this)->Other_43A380(a1, a2);
+    ((C_vt61E8A0*)this)->Init_43A380((TCmdWorld*)a1, (TCmdComm*)a2);
     *(void**)this = &g_vt_62AAE0;
     return this;
 }
@@ -163,7 +160,7 @@ C_vt62AAE0* C_vt62AAE0::D_58AA70(int flags)
 MATCH_FUNC(0x58AA90)
 void C_vt62AAE0::M_58AA90()
 {
-    ((T43A3F0*)this)->Init_43A3F0();
+    ((C_vt61E8A0*)this)->Dtor_43A3F0();
 }
 
 #ifndef MATCHED_NATIVE

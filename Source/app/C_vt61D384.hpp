@@ -40,7 +40,7 @@ public:
 #ifndef MATCHED_NATIVE
 // Load-ctor view of this module (0x40B7D0, defined in app/C_vt61D384.cpp):
 // match.py needs the address in the ctor's class name. sim 0x550950 builds
-// on it (as T40B7D0::Init_40B7D0 there).
+// on it (C_vt6296A0_550950 there).
 // AI module base (ctor 0x411450, dtor 0x4114F0).
 class B40B6B0 {
 public:
@@ -73,5 +73,23 @@ public:
     int field_310;                // +0x310
 
     T_40B7D0(int a1, int fd);
+};
+// Same module, plain ctor 0x40B6B0 (address-named view of the T_40B7D0 layout;
+// sim 0x550900 builds on it).
+class T_40B6B0 : public B40B6B0 {
+public:
+    int field_f0;                 // +0xF0
+    N40B6B0 list_f4;              // +0xF4
+    int field_174;                // +0x174
+    N40B6B0 list_178;             // +0x178
+    char name_1f8[0x104];         // +0x1F8
+    float field_2fc;              // +0x2FC
+    float field_300;              // +0x300
+    float field_304;              // +0x304
+    int field_308;                // +0x308
+    int field_30c;                // +0x30C
+    int field_310;                // +0x310
+
+    T_40B6B0(int a1, int a2);
 };
 #endif

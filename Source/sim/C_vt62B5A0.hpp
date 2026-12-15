@@ -162,7 +162,7 @@ struct TB5Scen {                  // world +0x6C scenario
     int y_61f4;                   // +0x61F4
 };
 class TB5Visible { public: char M_5DDB50(int x, int y); };
-class TB5Explored { public: void M_5DD5F0(int id, int r); };
+class C_objlists;                 // per-player visible-object lists (engine-late/C_objlists.hpp)
 struct TB5Player {
     char pad_00[0x78];
     struct TB5ObjList* list_78;   // +0x78 (0x5A3F60)
@@ -175,7 +175,7 @@ struct TB5Player {
     char pad_a3[0xa8 - 0xa3];
     float* attr_a8;               // +0xA8
     char pad_ac[0x164 - 0xac];
-    TB5Explored* exp_164;         // +0x164
+    C_objlists* exp_164;          // +0x164
     char pad_168[0x1068 - 0x168];
     TB5View* view_1068;           // +0x1068 AI player (0x5A0640)
 };
@@ -572,7 +572,11 @@ public:
     void Base_4ACA10(int x, int y);
     void Base_4ACA30(float x, float y, int force);
     void Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6);
-    void M_5A4A60(short idx, char b, char code, short a4, void* a5);
+    void SetA_5A4800(short index, unsigned char v);   // b_16cf[index] = v
+    void SetB_5A4820(short index, unsigned char v);   // b_16d8[index] = v
+    int M_5A4A60(short idx, char b, char code, short a4, void* a5);   // stub: returns 1
+    void Set_5A5490(int unused, int index);           // +0x1BAE[index] = 1
+    double Sum_5A5AD0(int a2);    // negated type-4 costs of master a2
     int M_5A4840(short player, unsigned char seq, char a, unsigned char b, unsigned char c,
                  unsigned char d, char e, short f, char* text);
     void Base_4AC440();

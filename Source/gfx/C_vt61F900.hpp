@@ -27,5 +27,6 @@ public:
     int field_824;                // +0x824 main-menu mode to return to
 
     C_vt61F900* D_44CEE0(int flags);
+    void SetInt_44CFC0(int v);    // 0x44CFC0 field_804 = v
     int Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4);   // slot +0xC4
 };

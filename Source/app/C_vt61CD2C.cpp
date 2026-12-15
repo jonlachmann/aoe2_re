@@ -19,7 +19,7 @@ public:
     T407650Unit* unit_08;         // +0x08
     ~C_vt61CD2C_407510();
 };
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x4073F0 — six-argument constructor wrapper with a field-default branch.
 extern char g_vt_61CD2Cf;
@@ -58,7 +58,7 @@ C_vt61CD2C* C_vt61CD2C::D_4073D0(int flags)
 MATCH_FUNC(0x4073F0)
 C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     (*(int*)&this->x_20) = a2;
     *(void**)this = &g_vt_61CD2Cf;
     this->type_04 = 1;

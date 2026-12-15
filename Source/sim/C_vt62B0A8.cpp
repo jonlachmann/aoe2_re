@@ -148,7 +148,7 @@ int C_vt62B0A8::Read_596720(void* f, int a2, int a3, int a4)
     short s1b8;
     short s200;
     Read_597FC0(f, a2, a3, a4);
-    type_4 = 0x50;
+    type_04 = 0x50;
     fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %hd %hd %hd %hd",
                   &s1bc, &s1c0, &f1c2, &s1c4, &f1c6, &f1c8, &f1ca, &f1cc, &s1ce);
     int i;
@@ -181,7 +181,7 @@ int C_vt62B0A8::Load_5968C0(int fd, void** tbl, int a3, int a4)
 {
     Load_5981A0(fd, tbl, a3, a4);
     C_vt62B0A8* src = (C_vt62B0A8*)tbl[*(short*)((char*)this + 0x12)];
-    type_4 = 0x50;
+    type_04 = 0x50;
     if (src) {
         f1bc = src->f1bc;
         f1c0 = src->f1c0;
@@ -287,9 +287,9 @@ void C_vt62B0A8::Save_596C80(int fd)
     short id1bc;
     short id1b8;
     short id1fc;
-    id1bc = f1bc ? *(short*)((char*)f1bc + 0x72) : -1;
-    id1b8 = f1b8 ? *(short*)((char*)f1b8 + 0xc) : -1;
-    id1fc = f1fc ? *(short*)((char*)f1fc + 0xc) : -1;
+    id1bc = f1bc ? *(short*)((char*)(void*)f1bc + 0x72) : -1;
+    id1b8 = f1b8 ? *(short*)((char*)(void*)f1b8 + 0xc) : -1;
+    id1fc = f1fc ? *(short*)((char*)(void*)f1fc + 0xc) : -1;
     sub_4BEBD0(fd, &id1bc, 2);
     sub_4BEBD0(fd, &f1c0, 1);
     sub_4BEBD0(fd, &f1c2, 2);
@@ -327,7 +327,7 @@ int C_vt62B0A8::Copy_596320(C_vt62B0A8* src)
 {
     int i;
     ((T597BB0Calls*)this)->Copy_597BB0(src);
-    type_4 = 80;
+    type_04 = 80;
     f1bc = src->f1bc;
     f1c0 = src->f1c0;
     f1c2 = src->f1c2;
@@ -367,8 +367,8 @@ int C_vt62B0A8::Load_596480(int fd, void** tbl2, void** tbl3)
 #ifdef MATCHED_NATIVE
     return 1;
 #else
-    ((S7CE0*)this)->Load_597CE0(fd, tbl2, tbl3);
-    type_4 = 0x50;
+    Load_597CE0(fd, tbl2, tbl3);
+    type_04 = 0x50;
     sub_4BE980(fd, (char*)&b, 2);
     sub_4BE980(fd, (char*)&f1c0, 1);
     sub_4BE980(fd, (char*)&f1c2, 2);
@@ -448,18 +448,18 @@ char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int
                             char a8, char a9, char a10, SObj98* skip, char mode)
 {
     SMap98* map = player->world_8c->map_34;
-    if (class_16 == 0x36 || class_16 == 0x33)
+    if (cls_16 == 0x36 || cls_16 == 0x33)
         return Check_598B10(player, x, y, out, a5, a6, a7, a8, a9, a10, skip, mode);
     char res = Check_598B10(player, x, y, out, a5, a6, a7, a8, 0, mode, skip, 0);
     if (res || !a10)
         return res;
     float w, h;
     if (a8) {
-        w = cx_64;
-        h = cy_68;
+        w = alt_radius_x_64;
+        h = alt_radius_y_68;
     } else {
-        w = rx_34;
-        h = ry_38;
+        w = radius_x_34;
+        h = radius_y_38;
     }
     short x0 = (short)(x - 8.0f);
     short y0 = (short)(y - 8.0f);
@@ -484,7 +484,7 @@ char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int
                     continue;
                 if (id_10 == 0x32 && obj->type_8->kind_4 >= 0x1e && obj->type_8->fc4 > 0.0f)
                     continue;
-                if (class_16 == 0x27 && obj->type_8->class_16 == 0x1b && obj->owner_c == player)
+                if (cls_16 == 0x27 && obj->type_8->class_16 == 0x1b && obj->owner_c == player)
                     continue;
                 if (obj->type_8->kind_4 == 0x50 && obj->type_8->class_16 != 0x33
                     && obj->type_8->class_16 != 0x36 && obj->f21d) {
@@ -648,8 +648,8 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
         return;
     short x0, y0, x1, y1, x2, y2, x3, y3;
     T596FC0Map* map = g_6645c4_596FC0->world_41c->map_34;
-    float w = rx_34;
-    float h = ry_38;
+    float w = radius_x_34;
+    float h = radius_y_38;
     float nh = -h;
     float nw = -w;
     map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
@@ -683,8 +683,8 @@ char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, SObj98* self,
 {
     SMap98* map = player->world_8c->map_34;
     char hit = 0;
-    float w = rx_34;
-    float h = ry_38;
+    float w = radius_x_34;
+    float h = radius_y_38;
     short x0 = (short)(x - 8.0f);
     short y0 = (short)(y - 8.0f);
     short x1 = (short)(x + 8.0f);

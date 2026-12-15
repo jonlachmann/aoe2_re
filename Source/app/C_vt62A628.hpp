@@ -1,6 +1,6 @@
 // C_vt62A628 — vtable class 0x62A628 (skeleton: Source/skeleton/sim/
 // C_vt62A628_62A628.h holds all slots and lifted methods).
-// This TU carries the single byte-verified snapshot/reset (0x416D20).
+// The TU also carries unit-AI (C_vt61D890) bodies 0x416D20/0x416D50/0x4174A0.
 #pragma once
 
 #include "Function.hpp"
@@ -49,6 +49,4 @@ public:
     char pad_60[0x134 - 0x60];
     int field_134;                // +0x134
 
-    void M_416D20();
-    void Set_416D50(int id, float x, float y, float z);
 };

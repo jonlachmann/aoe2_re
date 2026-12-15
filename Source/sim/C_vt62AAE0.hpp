@@ -9,11 +9,6 @@
 #include "Function.hpp"
 #include "guest_ptr.hpp"
 
-class T43A3F0 {
-public:
-    void Init_43A3F0();
-};
-
 // The tribe player as seen from the commands (C_vt62B5A0).
 class T62AAE0Player { public: void AddCosts_5A3780(int id, int tech); };
 class T62AAE0Obj { public: char pad_00[0x220]; int f220; };   // +0x220 order pending

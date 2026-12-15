@@ -65,6 +65,18 @@ def main():
     print(f"view classes carrying MATCH bodies: {len(views)}")
     print(f"class names defined in >1 file: {len(dups)}")
     print(f"native weak stubs: {stubs}")
+    # naming/typing placeholders in headers (distinct identifiers / occurrences)
+    hdrs = []
+    for d, _, fs in os.walk(os.path.join(R, "Source")):
+        if "/lifted" in d or "/verified" in d:
+            continue
+        hdrs += [open(os.path.join(d, f), errors="replace").read() for f in fs if f.endswith((".hpp", ".h"))]
+    H = "\n".join(hdrs)
+    n = lambda rx: len(set(re.findall(rx, H)))
+    print(f"placeholder names in headers: field_XX {n(r'\bfield_[0-9a-fA-F]+\b')}, "
+          f"M_xxxxxx {n(r'\bM_[0-9A-F]{6}\b')}, unnamed slots {n(r'\b(?:slot_[0-9a-fA-F]+|v_[0-9a-fA-F]{2,3}|vslot_[0-9a-fA-F]+|Vt_[0-9a-fA-F]+)\b')}, "
+          f"pad_ {n(r'\bpad_?[0-9a-fA-F]+\b')}")
+    print(f"void* params in header decls: {len(re.findall(r'[(,]\s*void\s*\*', H))}")
     if "--views" in sys.argv:
         per = collections.Counter()
         for (q, rel), n in views.items():

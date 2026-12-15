@@ -3,12 +3,12 @@
 
 
 // 0x53CC60 — three-argument constructor wrapper with type word 0x6B.
-#include "app/Tc4095A0.hpp"
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 extern char g_vt_6280B4;
 MATCH_FUNC(0x53CC60)
 C_vt6280B4* C_vt6280B4::Init_53CC60(int a1, int a2)
 {
-    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6280B4;
     this->type_04 = 0x6b;
     return this;
@@ -43,11 +43,10 @@ C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, int type, int target)
 
 // 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6280B4f;
-extern void __stdcall sub_409600(int a1, int a2);
 MATCH_FUNC(0x53CD00)
 C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, T6280B4Owner* a2, float a3, float a4, float a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->owner_30 = a2;
     *(void**)this = &g_vt_6280B4f;
     this->type_04 = 0x6b;

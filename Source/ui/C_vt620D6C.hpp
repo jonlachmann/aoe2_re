@@ -1,14 +1,20 @@
 // C_vt620D6C — vtable class 0x620D6C. type-20 master object record (DAT unit-type chain;
-// formerly the TU-local view TMasterAnimObj in ui/C_cluster_473C10.cpp). The type-10
-// base (S4781E0, vtable 0x621200) is not modelled as a base class; derived: 0x620F40
-// (type 25), 0x621110 (type 30).
+// formerly the TU-local view TMasterAnimObj in ui/C_cluster_473C10.cpp). Base =
+// type 10 (S4781E0, vtable 0x621200: the type-20 ctors 0x474790/0x474840 run the
+// type-10 ctors 0x477DA0/0x477DF0 first); derived: 0x620F40 (type 25), 0x621110
+// (type 30).
 #pragma once
 
 #include "Function.hpp"
 
+#include "ui/S4781E0.hpp"
+
 class TMasterActList;   // ui/C_cluster_473C10.cpp
 
-class C_vt620D6C {
+// Slot view of the type-20.. vtables (the layout has no real vptr: it would
+// shift every field natively). +0x50 recomputes the type-30 ranges, +0x64
+// makes the type-40 action list.
+class C_vt620D6C_VT {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -17,17 +23,15 @@ public:
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
     virtual void v60(); virtual TMasterActList* v64();
+};
 
-    char type;              // +0x04
-    char pad5[3];
-    char pad8[8];
-    short f10;              // +0x10
-    char pad12[0x6d - 0x12];
-    char f6d;               // +0x6d
-    char pad6e[0xb0 - 0x6e];
-    char fb0;               // +0xb0
-    char padb1[0xc4 - 0xb1];
-    float fc4;              // +0xc4
+// Type 20 (vtable 0x620D6C), size 0xC8: the type-10 record plus one float.
+class C_vt620D6C : public S4781E0 {
+public:
+    union {
+        float fc4;          // +0xc4
+        float field_C4;
+    };
 
     int Copy_4749B0(C_vt620D6C* src);
     int Load_4749E0(int fd, void** tbl2, void** tbl3);

@@ -137,13 +137,13 @@ C_vt62819C_53D900::C_vt62819C_53D900(T53D900Unit* unit, void* type, T53D900Unit*
 
 #endif
 
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x53D9A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_62819Cf;
 MATCH_FUNC(0x53D9A0)
 C_vt62819C* C_vt62819C::Init_53D9A0(int a1, int a2, float a3, float a4, float a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->type_30 = a2;
     *(void**)this = &g_vt_62819Cf;
     this->code_04 = 0x65;

@@ -233,22 +233,6 @@ void C_vt61D384::Clear_40CA20()
 }
 
 #ifndef MATCHED_NATIVE
-class T_40B6B0 : public B40B6B0 {
-public:
-    int field_f0;                 // +0xF0
-    N40B6B0 list_f4;              // +0xF4
-    int field_174;                // +0x174
-    N40B6B0 list_178;             // +0x178
-    char name_1f8[0x104];         // +0x1F8
-    float field_2fc;              // +0x2FC
-    float field_300;              // +0x300
-    float field_304;              // +0x304
-    int field_308;                // +0x308
-    int field_30c;                // +0x30C
-    int field_310;                // +0x310
-
-    T_40B6B0(int a1, int a2);
-};
 MATCH_FUNC(0x40B6B0)
 T_40B6B0::T_40B6B0(int a1, int a2)
     : B40B6B0((char*)0x64d250, 0x3ea, a2, a1), field_f0(0), field_174(0)

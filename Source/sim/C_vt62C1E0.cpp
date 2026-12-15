@@ -6005,12 +6005,8 @@ class T5B9740World { public: int Cheat_5CD1A0(int code); };
 extern "C" char* __cdecl sub_60020F(char* s);       // _strlwr
 int __cdecl sub_41B700(char* a1, char* a2, int a3);
 #pragma intrinsic(strcpy)
-class Cv_5B9740 : public C_vt62C1E0 {   // TU-local view: keeps the shared header unchanged
-public:
-    int Cheat_5B9740(int player, char* text);
-};
 MATCH_FUNC(0x5B9740)
-int Cv_5B9740::Cheat_5B9740(int player, char* text)
+int C_vt62C1E0::Cheat_5B9740(int player, char* text)
 {
     char buf[0x200];
     char line[0x100];

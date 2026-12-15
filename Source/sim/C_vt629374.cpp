@@ -182,7 +182,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
     }
 }
 
-// 0x54CAB0 (vtable 0x629374 slot +0x28) — action update twin of A403250::Update_403250:
+// 0x54CAB0 (vtable 0x629374 slot +0x28) — action update twin of C_vt61C71C::Update_403250:
 // drop vanished field_18/field_1c targets, then per state 1/4/6/11/13. State 4/11 poll the
 // +0x34 list's slot +0x10 and sub-switch; state 6 clears a null target, asks field_10's
 // slot +0xDC, flags the unit (+0x180 = 5), hands the target to the unit's slot +0xE0,

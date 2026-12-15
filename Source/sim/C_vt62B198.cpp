@@ -9,7 +9,6 @@
 class T474D10Calls {
 public:
     void CopyCtor50(void* src, int copy);
-    int Copy_597BB0(void* src);
 };
 class TMasterCopyBase50s {
 public:
@@ -27,7 +26,7 @@ TMasterCopy70_5979C0::TMasterCopy70_5979C0(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x62b198;
     if (copy)
-        ((T474D10Calls*)this)->Copy_597BB0(src);
+        ((C_vt62B198*)this)->Copy_597BB0((C_vt62B198*)src);
 }
 #endif
 
@@ -75,7 +74,6 @@ C_vt62B198* C_vt62B198::D_597A20(int flags)
 class T474D90Calls {
 public:
     void Ctor50_474D90(int a1, int a2, int a3, int a4);
-    int Load_597CE0(int a1, int a2, int a3);
 };
 class TMasterLoadBase50s {
 public:
@@ -93,7 +91,7 @@ TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, int a2, int a3, int load)
 {
     *(int*)this = 0x62b198;
     if (load)
-        ((T474D90Calls*)this)->Load_597CE0(a1, a2, a3);
+        ((C_vt62B198*)this)->Load_597CE0(a1, (void**)a2, (void**)a3);
 }
 #endif
 
@@ -105,8 +103,6 @@ class T70CtorCalls {
 public:
     void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
     void TblCtor50(int fd, void** tbl, int a3, int a4, int ld);
-    int Read_597FC0(void* f, int a2, int a3, int a4);
-    int Load_5981A0(int fd, void** tbl, int a3, int a4);
 };
 class TMasterReadBase50s {
 public:
@@ -124,7 +120,7 @@ TMasterRead70_597AB0::TMasterRead70_597AB0(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x62b198;
     if (rd)
-        ((T70CtorCalls*)this)->Read_597FC0(f, a2, a3, a4);
+        ((C_vt62B198*)this)->Read_597FC0(f, a2, a3, a4);
 }
 class TMasterTblBase50s {
 public:
@@ -142,7 +138,7 @@ TMasterTbl70_597B30::TMasterTbl70_597B30(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x62b198;
     if (ld)
-        ((T70CtorCalls*)this)->Load_5981A0(fd, tbl, a3, a4);
+        ((C_vt62B198*)this)->Load_5981A0(fd, tbl, a3, a4);
 }
 #endif
 
@@ -150,11 +146,6 @@ TMasterTbl70_597B30::TMasterTbl70_597B30(int fd, void** tbl, int a3, int a4, int
 // then derive +0x184 / +0x15C as the largest type-3 / type-4 entry of the
 // base's (type, value) list at +0x124 (count +0x122).
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
-class T475450Calls {
-public:
-    int Read_475450(void* f, int a2, int a3, int a4);
-    int Load_475720(int fd, void** tbl, int a3, int a4);
-};
 MATCH_FUNC(0x597FC0)
 int C_vt62B198::Read_597FC0(void* f, int a2, int a3, int a4)
 {
@@ -164,8 +155,8 @@ int C_vt62B198::Read_597FC0(void* f, int a2, int a3, int a4)
     int b1b0;
     short flag;
     short idx;
-    ((T475450Calls*)this)->Read_475450(f, a2, a3, a4);
-    type_4 = 0x46;
+    Read_475450(f, a2, a3, a4);
+    type_04 = 0x46;
     int i;
     for (i = 0; i < 3; i++) {
         fscanf_5FE1FC(f, "%hd %hd %hd", &ent_16c[i].type, &ent_16c[i].val, &a4);
@@ -189,8 +180,8 @@ int C_vt62B198::Read_597FC0(void* f, int a2, int a3, int a4)
     f184 = -1;
     if (f124) {
         for (i = 0; i < f122; i++) {
-            if (f124[i].type == 3 && f124[i].val > f184)
-                f184 = f124[i].val;
+            if (f124[i].a == 3 && f124[i].b > f184)
+                f184 = f124[i].b;
         }
     }
     if (f184 == -1)
@@ -198,8 +189,8 @@ int C_vt62B198::Read_597FC0(void* f, int a2, int a3, int a4)
     f15c = 0;
     if (f124) {
         for (i = 0; i < f122; i++) {
-            if (f124[i].type == 4 && f124[i].val > f15c)
-                f15c = f124[i].val;
+            if (f124[i].a == 4 && f124[i].b > f15c)
+                f15c = f124[i].b;
         }
     }
     return 1;
@@ -216,9 +207,9 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 MATCH_FUNC(0x5981A0)
 int C_vt62B198::Load_5981A0(int fd, void** tbl, int a3, int a4)
 {
-    ((T475450Calls*)this)->Load_475720(fd, tbl, a3, a4);
+    Load_475720(fd, tbl, a3, a4);
     C_vt62B198* src = (C_vt62B198*)tbl[*(short*)((char*)this + 0x12)];
-    type_4 = 0x46;
+    type_04 = 0x46;
     if (src) {
         for (int i = 0; i < 3; i++)
             ent_16c[i] = src->ent_16c[i];
@@ -253,18 +244,14 @@ MATCH_FUNC(0x598350)
 void C_vt62B198::Init_598350()
 {
     *(int*)((char*)this) = 0x62b198;
-    ((T475980*)this)->Init_475980();
+    Dtor_475980();
 }
 
 // 0x5983B0 — copy the type-70 combat block from src after the base copy 0x475B10.
-class T475B10Calls {
-public:
-    void Update_475B10(void* src);
-};
 MATCH_FUNC(0x5983B0)
 void C_vt62B198::Copy_5983B0(C_vt62B198* src)
 {
-    ((T475B10Calls*)this)->Update_475B10(src);
+    Update_475B10(src);
     for (int i = 0; i < 3; i++)
         ent_16c[i] = src->ent_16c[i];
     f17e = src->f17e;
@@ -288,10 +275,6 @@ void C_vt62B198::Copy_5983B0(C_vt62B198* src)
 
 // 0x5984D0 — slot +0x08: set the combat entry/fields selected by the low byte
 // of the id (100..107), other ids forward to the base slot 0x475D00.
-class T475D00Calls {
-public:
-    void Set_475D00(float v, int id);
-};
 MATCH_FUNC(0x5984D0)
 void C_vt62B198::Vt_5984D0(float v, int id)
 {
@@ -341,7 +324,7 @@ void C_vt62B198::Vt_5984D0(float v, int id)
         f198 = (char)v;
         return;
     default:
-        ((T475D00Calls*)this)->Set_475D00(v, id);
+        Set_475D00(v, id);
         return;
     }
 }
@@ -351,10 +334,6 @@ void C_vt62B198::Vt_5984D0(float v, int id)
 // to the base slot 0x475E70. Write the switch on the raw id bytes with the
 // 100..107 case labels: VC6 then emits the `add eax,-0x64` base subtraction of
 // its own.
-class T475E70Calls {
-public:
-    void M_475E70(float v, int id);
-};
 MATCH_FUNC(0x5985E0)
 void C_vt62B198::Vt_5985E0(float v, int id)
 {
@@ -404,7 +383,7 @@ void C_vt62B198::Vt_5985E0(float v, int id)
         *(char*)((char*)this + 0x198) += (char)(int)v;
         return;
     default:
-        ((T475E70Calls*)this)->M_475E70(v, id);
+        Add_475E70(v, id);
         return;
     }
 }
@@ -413,10 +392,6 @@ void C_vt62B198::Vt_5985E0(float v, int id)
 // selected combat entry by v, add the 0.5 rounding constant g_61c588 and
 // truncate through __ftol; other ids forward to base slot 0x476090.
 extern float g_61c588;   // 0.5f
-class T476090Calls {
-public:
-    void M_476090(float v, int id);
-};
 MATCH_FUNC(0x598700)
 void C_vt62B198::Vt_598700(float v, int id)
 {
@@ -467,7 +442,7 @@ void C_vt62B198::Vt_598700(float v, int id)
             (unsigned char)(*(unsigned char*)((char*)this + 0x198) * v + g_61c588);
         return;
     default:
-        ((T476090Calls*)this)->M_476090(v, id);
+        Mul_476090(v, id);
         return;
     }
 }
@@ -478,12 +453,11 @@ void C_vt62B198::Vt_598700(float v, int id)
 // the base load 0x476350 on the parent part, then stream the three 6-byte
 // entries at +0x16C, the word at +0x17E, the float at +0x194 and the byte at
 // +0x198 through cdecl 0x4BEBD0(a1, dst, size).
-#include "ui/Ta476350.hpp"
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x598850)
 void C_vt62B198::Vt_598850(int a1)
 {
-    ((Ta476350*)this)->Other_476350(a1);
+    Write_476350(a1);
     char* p = (char*)this + 0x16c;
     for (int i = 3; i != 0; i--) {
         sub_4BEBD0(a1, p, 6);
@@ -496,17 +470,13 @@ void C_vt62B198::Vt_598850(int a1)
 
 // 0x5988C0 — save the type-70 record after the base save 0x476450; the
 // pointer at +0x1B4 is written as its id (+0x72) or -1.
-class T476450Calls {
-public:
-    void Save_476450(int fd);
-};
 MATCH_FUNC(0x5988C0)
 void C_vt62B198::Save_5988C0(int fd)
 {
     int id = -1;
     if (f1b4)
         id = *(short*)(f1b4 + 0x72);
-    ((T476450Calls*)this)->Save_476450(fd);
+    Save_476450(fd);
     for (int i = 0; i < 3; i++)
         sub_4BEBD0(fd, &ent_16c[i], 6);
     sub_4BEBD0(fd, &f17e, 2);
@@ -542,11 +512,11 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
     if (a10) {
         float w, h;
         if (a8) {
-            w = cx_64;
-            h = cy_68;
+            w = alt_radius_x_64;
+            h = alt_radius_y_68;
         } else {
-            w = rx_34;
-            h = ry_38;
+            w = radius_x_34;
+            h = radius_y_38;
         }
         if (w <= 0.0f && h <= 0.0f)
             return 0;
@@ -563,8 +533,8 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
         if (y1 >= map->h_c)
             y1 = map->h_c - 1;
         if (id_10 == 0x3b)
-            rz_3c = 1.0f;
-        if (a9 || rz_3c > 0.0f) {
+            height_3C = 1.0f;
+        if (a9 || height_3C > 0.0f) {
             for (short ty = y0; ty <= y1; ty++) {
                 STile98* tile = &map->rows_8e8c[ty][x0];
                 for (short tx = x0; tx <= x1; tile++, tx++) {
@@ -592,7 +562,7 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
                         float orz = t->rz_3c;
                         if (t->id_10 == 0x3b || (orz == 0.0f && kind == 0x50 && t->id_10 != 0x32))
                             orz = 1.0f;
-                        if (orx > 0.0f && ory > 0.0f && orz > 0.0f && rz_3c > 0.0f) {
+                        if (orx > 0.0f && ory > 0.0f && orz > 0.0f && height_3C > 0.0f) {
                             float dx = obj->x_38 - x;
                             float dy = obj->y_3c - y;
                             if (dy < 0.0f)

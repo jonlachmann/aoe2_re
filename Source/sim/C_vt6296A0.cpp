@@ -1,36 +1,45 @@
 #include "C_vt6296A0.hpp"
 
 
-// 0x550900 — constructor: base 0x40B6B0(a1, a2), clear +0x314, vtable.
-class T40B6B0 {
+// 0x550900 — constructor: base 0x40B6B0(a1, a2) (T_40B6B0,
+// app/C_vt61D384.hpp), clear +0x314, vtable (stored explicitly: the base is
+// not polymorphic).
+#ifndef MATCHED_NATIVE
+#include "app/C_vt61D384.hpp"
+class C_vt6296A0_550900 : public T_40B6B0 {
 public:
-    T40B6B0* Init_40B6B0(int a1, int a2);
+    int f314;                     // +0x314
+    C_vt6296A0_550900(int a1, int a2);
 };
 MATCH_FUNC(0x550900)
-C_vt6296A0* C_vt6296A0::Init_550900(int a1, int a2)
+C_vt6296A0_550900::C_vt6296A0_550900(int a1, int a2)
+    : T_40B6B0(a1, a2)
 {
-    ((T40B6B0*)this)->Init_40B6B0(a1, a2);
-    *(int*)((char*)this + 0x314) = 0;
-    *(int*)((char*)this) = 0x6296a0;
-    return this;
+    f314 = 0;
+    vtbl_00 = (void*)0x6296a0;
 }
+#endif
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-// 0x550950 — constructor (second form): base 0x40B7D0(a1, a2), clear +0x314, vtable.
-class T40B7D0 {
+// 0x550950 — load constructor: base 0x40B7D0(a1, fd) (T_40B7D0,
+// app/C_vt61D384.hpp), clear +0x314, vtable (the base is not polymorphic, so
+// the vptr is stored explicitly).
+#ifndef MATCHED_NATIVE
+class C_vt6296A0_550950 : public T_40B7D0 {
 public:
-    T40B7D0* Init_40B7D0(int a1, int a2);
+    int f314;                     // +0x314
+    C_vt6296A0_550950(int a1, int fd);
 };
 MATCH_FUNC(0x550950)
-C_vt6296A0* C_vt6296A0::Init_550950(int a1, int a2)
+C_vt6296A0_550950::C_vt6296A0_550950(int a1, int fd)
+    : T_40B7D0(a1, fd)
 {
-    ((T40B7D0*)this)->Init_40B7D0(a1, a2);
-    *(int*)((char*)this + 0x314) = 0;
-    *(int*)((char*)this) = 0x6296a0;
-    return this;
+    f314 = 0;
+    vtbl_00 = (void*)0x6296a0;
 }
+#endif
 
 MATCH_FUNC(0x550930)
 C_vt6296A0* C_vt6296A0::D_550930(int flags)

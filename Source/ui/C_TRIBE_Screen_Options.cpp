@@ -26,11 +26,6 @@ extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 extern void __cdecl sub_5F90B0(void* p);
 
-class S44SetBulk {
-public:
-    void SetInt_44CFC0(int v);
-};
-
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -1003,11 +998,6 @@ int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
 }
 #endif
 
-MATCH_FUNC(0x44CFC0)
-void S44SetBulk::SetInt_44CFC0(int v)
-{
-    *(int*)((char*)this + 0x804) = v;
-}
 MATCH_FUNC(0x45BDA0)
 C_vt6203EC* C_vt6203EC::D_45BDA0(int flags)
 {

@@ -207,6 +207,7 @@ public:
     void Focus_4A1E20(int on);    // slot +0xD0 base body (focus)
     int Contains_4A1D10(int x, int y);
     int M_4A1D50(int x, int y, void* rect); // unresolved callee at 0x4A1D50
+    int Clamp_4A1D80(int* x, int* y);       // 0x4A1D80 clamp inside the +0x24 rect
     void SetCurrChild_4A1DD0(C_vt621F6C* child);
     void SetChildOrder_4A1EA0(C_vt621F6C* child, unsigned char mode, short pos);
     void M_4A2040(int a, int b);

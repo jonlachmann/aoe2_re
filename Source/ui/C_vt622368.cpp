@@ -2417,85 +2417,12 @@ void C_vt622368::M_5A47A0(short p, char v)
     }
 }
 
-// ---- 0x5A4800-0x5A5B50: small player methods (formerly sim/free_sim.cpp).
+// ---- 0x5A5B10-0x5A5B50: small player methods (formerly sim/free_sim.cpp;
+// 0x5A4800..0x5A5AD0 moved to sim/C_vt62B5A0.cpp).
 #include "sim/C_cluster_520CE0.hpp"
 
 
 
-
-// The 0x5A4800..0x5A5AD0 bodies are TRIBE player methods (sim/C_vt62B5A0.hpp:
-// b_16cf/b_16d8, M_5A4A60); local views kept until that header's owner folds
-// them (the header belongs to the sim group).
-class S5A4800 {
-public:
-    char pad_00[0x16cf];
-    unsigned char array_16cf[0x40];
-    unsigned char array_16d8[0x40];
-    void SetA_5A4800(short index, unsigned char v);
-    void SetB_5A4820(short index, unsigned char v);
-};
-
-MATCH_FUNC(0x5A4800)
-void S5A4800::SetA_5A4800(short index, unsigned char v)
-{
-    ((unsigned char*)this)[0x16cf + index] = v;
-}
-
-MATCH_FUNC(0x5A4820)
-void S5A4800::SetB_5A4820(short index, unsigned char v)
-{
-    ((unsigned char*)this)[0x16d8 + index] = v;
-}
-
-class S5A4A60 {
-public:
-    int M_5A4A60(int a, int b, int c, int d, int e);
-};
-MATCH_FUNC(0x5A4A60)
-int S5A4A60::M_5A4A60(int a, int b, int c, int d, int e)
-{
-    return 1;
-}
-
-class S5A5490 {
-public:
-    char pad_00[0x1bae];
-    void Set_5A5490(int unused, int index);
-};
-MATCH_FUNC(0x5A5490)
-void S5A5490::Set_5A5490(int unused, int index)
-{
-    *(unsigned char*)((char*)this + 0x1bae + index) = 1;
-}
-
-// 0x5A5AD0 — sum signed floats from three word-tagged slots.
-class S5A5AD0 {
-public:
-    char pad_00[29*4];
-    int* records;                 // self[29]
-
-    double Sum_5A5AD0(int a2);
-};
-
-MATCH_FUNC(0x5A5AD0)
-double S5A5AD0::Sum_5A5AD0(int a2)
-{
-    float result = 0.0;
-    int* v3 = *(int**)((char*)this->records + 4 * a2);
-    if (v3) {
-        float* v4 = (float*)((char*)v3 + 120);
-        __int16* v5 = (__int16*)((char*)v3 + 114);
-        int v6 = 3;
-        do {
-            if (*v5 == 4)
-                result = result - *v4;
-            ++v5;
-            ++v4;
-            --v6;
-        } while (v6);
-    }
-    return result;
-}
 
 // 0x5A5B10/0x5A5B50 — player (ui/C_vt622368) start-view x/y: the position of
 // the first town centre (type 0x6D) in the +0x78 object list, else the stored

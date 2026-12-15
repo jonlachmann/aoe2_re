@@ -93,28 +93,15 @@ void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(in
     t_17 = d;
 }
 
-// 0x4106F0 — kind 3: refresh the +0x08 value through the +0x10 member
-// function pointer (caller 0x40E2B0 walks the +0x10 operator array). Kept on
-// its S4106F0 view: the original calls fn_10 as a thiscall member pointer.
-// (Not folded onto C_cluster_40F0C0_Op: any member added to C_cluster_40F0C0.hpp
-// breaks the fragile MATCH 0x556D50 in sim/C_cluster_456360.cpp.)
-class S4106F0 {
-public:
-    int state_0;              // +0x00
-    char pad_04[0x08 - 0x04];
-    int field_8;              // +0x08
-    char pad_0C[0x10 - 0x0C];
-    int (S4106F0::*fn_10)();  // +0x10
-
-    void M_4106F0();
-};
+// 0x4106F0 — kind 3: refresh the +0x08 value through the +0x10 function
+// (caller 0x40E2B0 walks the +0x10 operator array). Kind-3 operators are
+// nullary functions ("true" 0x5532F0, "false" 0x409A10, "cheats-enabled"
+// 0x5542B0), so fn_10 is called with no arguments.
 MATCH_FUNC(0x4106F0)
-void S4106F0::M_4106F0()
+void C_cluster_40F0C0_Op::M_4106F0()
 {
-#ifndef MATCHED_NATIVE
-    if (state_0 == 3)
-        field_8 = (this->*fn_10)();
-#endif
+    if (kind_00 == 3)
+        value_08 = ((int (*)())fn_10)();
 }
 
 // 0x410700 — kind 2: drop the memoized result.
@@ -1295,45 +1282,23 @@ void C_cluster_40F0C0::Error_410570(int code, const char* msg)
 }
 
 // 0x411900 — construct the rule at +0x44 (header + 16 parse nodes; the
-// rule-engine ctor 0x40E8D0 runs it on this+0x44). Raw view of
-// C_cluster_40F0C0_RuleNodes, kept: adding Init_411900 to C_cluster_40F0C0.hpp
-// breaks the fragile MATCH 0x556D50 in sim/C_cluster_456360.cpp.
-struct S411900Entry {
-    int field_0;
-    unsigned short field_4;
-    int field_8;
-    int field_c;
-    int field_10;
-    int field_14;
-};
-
-class S411900 {
-public:
-    int field_0;
-    int field_4;
-    unsigned short field_8;
-    unsigned short field_a;
-    unsigned char field_c;
-    unsigned char field_d;
-    S411900Entry entries_10[16];
-    S411900* Init_411900();
-};
+// rule-engine ctor 0x40E8D0 runs it on this+0x44).
 MATCH_FUNC(0x411900)
-S411900* S411900::Init_411900()
+C_cluster_40F0C0_RuleNodes* C_cluster_40F0C0_RuleNodes::Init_411900()
 {
     field_0 = 0;
-    field_4 = 0;
-    field_8 = 0xffff;
-    field_a = 0xffff;
-    field_c = 0;
-    field_d = 0;
+    active_4 = 0;
+    field_8 = -1;
+    field_a = -1;
+    lhs_end = 0;
+    rhs_end = 0;
     for (int i = 0; i < 16; i++) {
-        entries_10[i].field_0 = 0;
-        entries_10[i].field_4 = 0xffff;
-        entries_10[i].field_8 = 0;
-        entries_10[i].field_c = 0;
-        entries_10[i].field_10 = 0;
-        entries_10[i].field_14 = 0;
+        nodes[i].kind = 0;
+        nodes[i].id = -1;
+        nodes[i].arg[0] = 0;
+        nodes[i].arg[1] = 0;
+        nodes[i].arg[2] = 0;
+        nodes[i].arg[3] = 0;
     }
     return this;
 }

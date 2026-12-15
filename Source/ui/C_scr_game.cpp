@@ -2538,8 +2538,8 @@ int C_scr_game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift)
 // a volatile read both left it in eax. The constant 5 (2 uses, prio -8) is
 // coloured before the who piece (prio -148) and takes ebx; the original
 // colours who first.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"
+#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_520CE0.hpp"
 class SGLoadScr {                    // 0x4EAB30 "Load Saved Game Screen"
 public:
@@ -3959,12 +3959,7 @@ void C_scr_game::M_4E6C10()
 #include "sim/C_vt62B5A0.hpp"   // the player's +0x102C tech tree
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
-// local view kept: 0x49AEB0's list class is a TU-local view in free_ui.cpp.
-class SGUnitList6C30 {
-public:
-    int Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls,
-                       void* out);
-};
+#include "ui/T49AD80List.hpp"   // 0x49AEB0 unit list
 #endif
 WIP_FUNC(0x4E6C30)
 void C_scr_game::M_4E6C30()
@@ -4101,7 +4096,7 @@ void C_scr_game::M_4E6C30()
                 (sel->master_8->id_10 == 0x6d || sel->master_8->id_10 == 0x52 ||
                  sel->master_8->id_16 == 0x34) &&
                 sel->list_24 &&
-                ((SGUnitList6C30*)sel->list_24)->Collect_49AEB0(-1, 4, -1, -1, -1, -1, -1, -1, 0) > 0)
+                ((T49AD80List*)sel->list_24)->Collect_49AEB0(-1, 4, -1, -1, -1, -1, -1, -1, 0) > 0)
                 M_4DFF50(f101c, 8, 0x40, 0xab, 0, 0xa037, -1, 0, 0, 0, 0, 0);
             if (sel->master_8->id_10 == 0x54) {
                 M_4DFF50(0, 5, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0);
@@ -5528,7 +5523,7 @@ MATCH_FUNC(0x4E32D0)
 void C_scr_game::M_4E32D0()
 {
     if (g_6645c4->Hook_41F660(0) == 0) {
-        ((SGPlayer*)g_6645c4->M_41F840())->Select_4AD970(-1);
+        ((C_vt622368*)g_6645c4->M_41F840())->Select_4AD970(-1);
         M_4E4CE0();
     }
 }
@@ -5542,7 +5537,7 @@ void C_scr_game::M_4E3310(int id)
             M_4E3F10();
             return;
         }
-        ((SGPlayer*)g_6645c4->M_41F840())->Select_4AD970(id);
+        ((C_vt622368*)g_6645c4->M_41F840())->Select_4AD970(id);
         M_4E4CE0();
     }
 }
@@ -6735,7 +6730,6 @@ public:
     VS4(t0) VS4(t1) VS4(t2) VS4(t3)
     virtual void u0(); virtual void u1(); virtual void u2();
     virtual void V_F8(int id);
-    void Select_4AD970(int id);
     char pad_04[0x1a4 - 4];
     SGSel_4E5E40* sel_1a4;        // +0x1A4
     SGGrp_4E5F60* grp_1a8[41];    // +0x1A8
@@ -6801,7 +6795,7 @@ void C_scr_game::M_4E5F60(int a)
                     break;
                 }
             }
-            ((SGPly_4E5E40*)g_6645c4->M_41F840())->Select_4AD970(id);
+            ((C_vt622368*)g_6645c4->M_41F840())->Select_4AD970(id);
             M_4E2C00();
         }
     }

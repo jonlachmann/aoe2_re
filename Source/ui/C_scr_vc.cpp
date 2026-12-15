@@ -31,7 +31,6 @@ public:
     char* Str_4A2180(int id);
     int M_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A55F0(void* out, void* list, int a3);
     int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
@@ -87,7 +86,7 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     }
     M_4A4830(this, &field_7e4, title, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
     M_4A4830(this, &field_7e8, text, 0x8e, 0x195, 0x229, 0x7a, 0xb, 0, 0, 1);
-    M_4A55F0(&field_7ec, field_7e8, 0x14);
+    ((C_vt622060*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
     field_7e8->slot_67(0, field_328[0], field_328[1], field_328[2], field_328[3],
                        field_328[4], field_328[5]);
     field_7e8->M_4BBA80(0, 0xc8c8c8);

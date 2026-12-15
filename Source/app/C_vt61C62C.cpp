@@ -2,11 +2,11 @@
 
 // 0x402990 — three-argument constructor wrapper with type word 0xa.
 extern char g_vt_61C62C;
-#include "app/Tc4095A0.hpp"
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 MATCH_FUNC(0x402990)
 C_vt61C62C* C_vt61C62C::Init_402990(int a1, int a2)
 {
-    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C62C;
     this->code_04 = 0xa;
     return this;
@@ -14,11 +14,10 @@ C_vt61C62C* C_vt61C62C::Init_402990(int a1, int a2)
 
 // 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C62Cf;
-extern void __stdcall sub_409600(int a1, int a2);
 MATCH_FUNC(0x4029C0)
 C_vt61C62C* C_vt61C62C::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->target_30 = (T402AF0Target*)a2;
     *(void**)this = &g_vt_61C62Cf;
     this->code_04 = 0xa;

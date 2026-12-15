@@ -45,13 +45,13 @@ C_vt6290C4* C_vt6290C4::D_54ABC0(int flags)
     return this;
 }
 
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x54ABE0 — three-argument constructor wrapper, word +0x40, dword +0x44.
 extern char g_vt_6290C4f;
 MATCH_FUNC(0x54ABE0)
 C_vt6290C4* C_vt6290C4::Init_54ABE0(int a1, int a2, int a3)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->f44 = a3;
     *(void**)this = &g_vt_6290C4f;
     this->type_04 = 0x67;

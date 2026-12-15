@@ -188,6 +188,13 @@ C_vt61F900_44CF00::~C_vt61F900_44CF00()
 #include "ui/C_cluster_49F630.hpp"
 #include "gfx/T464FD0.hpp"
 #include <string.h>
+// 0x44CFC0 — set the profile index to delete (+0x804).
+MATCH_FUNC(0x44CFC0)
+void C_vt61F900::SetInt_44CFC0(int v)
+{
+    field_804 = v;
+}
+
 MATCH_FUNC(0x44CFD0)
 int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
 {

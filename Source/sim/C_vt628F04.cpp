@@ -14,7 +14,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 
 // 0x548810 — helper then appends at +0x40 (size 1) and +0x44 (size 4).
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x5486D0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628F04f;
@@ -129,7 +129,7 @@ C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
 MATCH_FUNC(0x5486D0)
 C_vt628F04* C_vt628F04::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->type_30 = a2;
     *(void**)this = &g_vt_628F04f;
     this->code_04 = 0x6a;

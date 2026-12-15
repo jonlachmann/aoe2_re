@@ -11,80 +11,10 @@
 // Each body starts from Source/autopilot/auto_*.c and is checked byte-for-byte
 // against the reference executable with Scripts/match.py.
 
-// 0x41AC00 — find a node by key in a singly linked list and set its byte flag.
-struct S41AC00Node {
-    char pad_00[4];
-    int key;                     // +4
-    S41AC00Node* next;           // +8
-    unsigned char flag;          // +5? overlaps pad in the original layout
-};
-
-class S41AC00List {
-public:
-    char pad_00[4];
-    S41AC00Node* head;           // +4, actually [this+4]
-
-    S41AC00Node* Set_41AC00(int key, unsigned char value);
-};
-
-MATCH_FUNC(0x41AC00)
-S41AC00Node* S41AC00List::Set_41AC00(int key, unsigned char value)
-{
-    S41AC00Node* result = this->head;
-    while (result) {
-        if (*(int*)(*(int*)result + 4) == key) {
-            *(unsigned char*)((char*)result + 5) = value;
-            break;
-        }
-        result = *(S41AC00Node**)((char*)result + 8);
-    }
-    return result;
-}
-
 // Batch 19: verified leaf helpers written manually as class methods.
 // Each body is a direct translation of Source/autopilot/auto_*.c, keeping the
 // decompiler's arithmetic, operand order and control flow, with `self[N]`
 // replaced by declared fields at the same byte offsets.
-
-// 0x41B000 — char accessor on the pointer at +4, 20 when absent.
-class T526430 {
-public:
-    char Other_526430();
-};
-class S41B000 {
-public:
-    char pad_00[4];
-    T526430* field_4;
-
-    char M_41B000();
-};
-MATCH_FUNC(0x41B000)
-char S41B000::M_41B000()
-{
-    if (field_4)
-        return field_4->Other_526430();
-    return 20;
-}
-
-// 0x41B010 — int accessor on the pointer at +4, 0 when absent.
-class T5267D0 {
-public:
-    int Other_5267D0();
-};
-class S41B010 {
-public:
-    char pad_00[4];
-    T5267D0* field_4;
-
-    int M_41B010();
-};
-MATCH_FUNC(0x41B010)
-int S41B010::M_41B010()
-{
-    if (field_4)
-        return field_4->Other_5267D0();
-    return 0;
-}
 
 // 0x41A3E0 — thiscall forwarder to 0x52A7A0 with one stacked argument.
 class T52A7A0 {

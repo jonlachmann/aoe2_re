@@ -1408,12 +1408,12 @@ public:
 };
 
 MATCH_FUNC(0x4A55F0)
-int C_vt622060::M_4A55F0(int a1, void* a2, void* a3)
+int C_vt622060::M_4A55F0(void* out, void* list, int w)
 {
-    int sub = *(int*)((char*)a2 + 0x40);
-    if (((S4A55F0*)this)->Dispatch_13c(sub, a1, (int)a2, 0, 0, 0, (int)a3, 0) == 0)
+    int sub = *(int*)((char*)list + 0x40);
+    if (((S4A55F0*)this)->Dispatch_13c(sub, (int)out, (int)list, 0, 0, 0, w, 0) == 0)
         return 0;
-    ((T4BA530_4A55F0*)a2)->Other_4BA530(*(int*)a1, 1);
+    ((T4BA530_4A55F0*)list)->Other_4BA530(*(int*)out, 1);
     return 1;
 }
 

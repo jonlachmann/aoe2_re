@@ -662,7 +662,7 @@ with notes in the source.
 Process
 - Adding ANY member declaration to a shared class header can flip a MATCH in another TU that includes it
   (VC6 per-TU state): two non-virtual decls in `C_vt62C1E0.hpp` broke 0x556D50 in `C_cluster_456360.cpp`.
-  Put new methods on TU-local derived view classes, or run match.py on every includer.
+  Run match.py on every includer. (The 0x556D50 case is now understood and padded; see the next section.)
 - TU position matters beyond EH states: 0x54FED0 gets its shared EH epilogue only after 0x54FD40..0x54FDB0;
   0x548BC0's arms match only after 0x548870; 0x47FE40's `height * width` operand order is exact only as the
   first function in its TU. Keep functions in their owning TU in address order.
@@ -744,6 +744,32 @@ Ctors and EH
 Pragmas
 - `#pragma function(strcmp)` affects every later function in the TU; pair intrinsic/function locally.
   Per-function `#pragma optimize("s",on)` stops loop rotation but changes tails; don't use it.
+
+## 0x556D50 and the C1 symbol counter (S7 phase C3)
+
+- The knob is the C1 symbol number. C1 numbers every name (declaration, member, enumerator, label,
+  string literal) in a TU with one counter; `_p$4254` and `$L4273` in a listing show it. One more
+  declaration anywhere above the function, in the .cpp or in any included header, adds 1 to every number
+  in the body. Adding one at the end of the file changes nothing.
+- 0x556D50's only diff when broken: the two spill reloads at the end of its first loop body
+  (`mov ebx,[table]` / `mov esi,[i]`, +0x2FD) swap. They have equal scheduler priority, so their IL order
+  decides, and that order follows the live-range order, which C2 takes from the symbol numbers. ralog
+  shows the same colour decisions with the neighbour lists reordered.
+- The result is exactly 64-periodic in the number of names declared above the function: 192 shifts of a
+  one-function TU repeat `XOOOOXXXOOOOXXXOOOOOOOOOOOOXXXXXXXXXXXXXXXXXOOXOOOOXXOOOOXXXXXXX` (O = match).
+  Hoisting locals, swapping `int i; int val;`, `int* table`, a second loop counter, and moving the globals
+  next to the function all gave the same pattern, only rotated. No source shape is robust, and neither is
+  a separate TU, because the function needs the class headers.
+- Fix: `enum SymPad_556D50` right before the function. It costs enumerators + 1 numbers and puts local `a`
+  at number mod 64 == 34. 33..44 is the longest O run (12), so the function now survives up to 10 more
+  names above it (5+5 dummy members in `C_vt62C1E0.hpp` / `C_cluster_40F0C0.hpp`, 3+3+3 with
+  `C_vt622368.hpp`: OK; +11: FAIL) but not a removal. If it flips, read `a`'s number and resize the enum:
+  `Scripts/c2/ralog.sh Source/sim/C_cluster_456360.cpp 0x556D50 >/dev/null;
+  awk '/@D .*_a\$/{a=$NF} /^@F .*sub_556D50/{print a; exit}' build/c2/out/ralog/last.log`
+  gives `_a$N`. Add `(34 - N) mod 64` enumerators, or remove `(N - 34) mod 64` if that is smaller.
+- Any "only matches in this TU" body may share the knob. To test, prepend k dummy declarations to a
+  one-function copy of the TU and scan k = 0..63 (about 0.4 s per compile). A pattern that repeats with
+  period 64 means symbol numbers, and a pad is the fix.
 
 ## Lessons from wave 5 (WIP sweep, 2026-12-15)
 

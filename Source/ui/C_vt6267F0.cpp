@@ -87,7 +87,6 @@ public:
     int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A55F0(void* out, T51C320List* list, int a3);
     int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
                  int a9, int a10, int a11);
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int x, int y, int w, int h, int font);
@@ -161,7 +160,7 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
         return;
     field_800->M_4BD680((field_7f8 - 0x3c) * field_14 / field_f8);
     field_800->SetText_F8(0x25fd);
-    if (!M_4A55F0(&field_804, field_800, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&field_804, field_800, 0x14))
         return;
     ((T51C320Panel*)field_804)->SetHelp_4A21B0(-1, -1);
     if (!M_4A4570(this, &field_7e8, 0x25fe, field_7f0, field_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))

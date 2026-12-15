@@ -31,7 +31,6 @@ public:
     int M_4A4CE0(void* parent, C_vt621F6C** out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
     int M_4A5230(void* parent, C_pnl_lst** out, int x, int y, int w, int h, int font);
-    int M_4A55F0(C_vt621F6C** out, C_pnl_lst* list, int w);
     int M_4A3D40(void* parent, C_pnl_btn** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
     void M_4A1DD0(C_vt621F6C* p);
@@ -96,7 +95,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     field_7e8->SetHelp_4A21B0(0x7670, -1);
     if (!M_4A5230(this, &field_7ec, 0x14, 0x6e, 0x258, 0x12c, 0xb))
         return;
-    if (!M_4A55F0(&field_7f0, field_7ec, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, field_7ec, 0x14))
         return;
     field_7f0->SetHelp_4A21B0(0x7671, -1);
     if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x1e, 0x1b8, 0xb4, 0x1e, 0, 0, 0))

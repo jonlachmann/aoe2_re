@@ -27,7 +27,6 @@ public:
     int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A55F0(void* out, void* list, int w);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     void M_4A1FF0(C_vt621F6C** list, short n);
@@ -77,7 +76,7 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
         return;
     if (!M_4A5230(this, &f_7ec, 0x46, 0x46, 0x1f4, 0x15c, 0xb))
         return;
-    if (!M_4A55F0(&f_7f0, f_7ec, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&f_7f0, f_7ec, 0x14))
         return;
     f_7f0->SetHelp_4A21B0(0x7670, -1);
     if (!M_4A3D40(this, &f_7f4, 0xfa1, 0, 0x5a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))

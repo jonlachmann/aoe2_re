@@ -358,6 +358,22 @@ unsigned char C_vt61DDB0::Min_41ABD0()
     return m;
 }
 
+// 0x41AC00 — set the +0x05 flags byte of the node whose sprite has key id;
+// returns the node (0 when none).
+MATCH_FUNC(0x41AC00)
+N41AAC0* C_vt61DDB0::Set_41AC00(int id, unsigned char value)
+{
+    N41AAC0* result = list_4;
+    while (result) {
+        if (result->obj_0->id_04 == id) {
+            result->flags_5 = value;
+            break;
+        }
+        result = result->next_8;
+    }
+    return result;
+}
+
 MATCH_FUNC(0x41AC30)
 char C_vt61DDB0::M_41AC30(int id)
 {
@@ -369,3 +385,26 @@ char C_vt61DDB0::M_41AC30(int id)
         }
     return 0;
 }
+
+// 0x41B000 / 0x41B010 — sprite accessors through the +0x04 graphic object
+// (0x526430 byte, 20 when absent; 0x5267D0 int, 0 when absent). +0x04 holds a
+// guest pointer in an int field, so the bodies are guest-only.
+#ifndef MATCHED_NATIVE
+class T526430 { public: char Other_526430(); };
+class T5267D0 { public: int Other_5267D0(); };
+MATCH_FUNC(0x41B000)
+unsigned char T41AAC0::M_41B000()
+{
+    if (id_04)
+        return ((T526430*)id_04)->Other_526430();
+    return 20;
+}
+
+MATCH_FUNC(0x41B010)
+int T41AAC0::M_41B010()
+{
+    if (id_04)
+        return ((T5267D0*)id_04)->Other_5267D0();
+    return 0;
+}
+#endif

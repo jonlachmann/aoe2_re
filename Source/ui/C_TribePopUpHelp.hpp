@@ -226,8 +226,10 @@ public:
     void SetStyle_45AF70(int style);
     int Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font, int a8,
                       int a9, int a10, int a11, int a12, int a13);   // 0x45A820 new popup into *out
-    void Set_45AE80(int a, int b, int c, int d, int e, int f);    // 0x45AE80 (body: S45AE80 in gfx/free_gfx.cpp)
-    void M_45B520(int a1);        // 0x45B520 (body: Sc45B520 in gfx/free_gfx.cpp)
+    int* Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6);   // 0x45AB10 outer size
+    void Set_45AE80(int a, int b, int c, int d, int e, int f);    // 0x45AE80 +0x150..+0x174
+    void M_45AEF0(int a, int b, int c);   // 0x45AEF0 text panel slot +0x108
+    void M_45B520(int a1);        // 0x45B520 text panel 0x4BD7A0
     int M_4A1440();
     int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,
                      int a10, int a11, int a12, int a13, int a14);   // 0x45A670

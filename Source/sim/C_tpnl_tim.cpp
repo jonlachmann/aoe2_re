@@ -168,7 +168,7 @@ void C_tpnl_tim::M_5AC4A0(int a1, int a2, int a3, int a4)
     int old;
     S5AC4Area208* p;
     if (field_14 <= field_170 && field_18 <= field_174 &&
-        field_170 + a1 < field_20->field_18)
+        field_170 + a1 < ((S5AC4Area20*)field_20)->field_18)
         goto tail;
     if (field_134 != 0) {
         g_61C098((void*)field_134);
@@ -182,7 +182,7 @@ void C_tpnl_tim::M_5AC4A0(int a1, int a2, int a3, int a4)
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);
     field_138 = (int)p;
-    ((S5AC4Effect*)p)->M_45FB60(field_20->field_00, field_14, field_18, 0, 0);
+    ((S5AC4Effect*)p)->M_45FB60(((S5AC4Area20*)field_20)->field_00, field_14, field_18, 0, 0);
     field_170 = field_14;
     field_174 = field_18;
     field_13c = 0;
@@ -198,7 +198,7 @@ tail:
         field_174 = -1;
     }
     field_f7 = 1;
-    v_020(1);
+    slot_08(1);
 }
 
 // 0x5AC630 — refresh the player array pointer and the start timestamp.
@@ -234,12 +234,12 @@ void C_tpnl_tim::SetPlayer_5AC660(int mode, int index)
     else
         field_10c = 2;
     if (field_104 == 0)
-        v_014(0);
+        slot_05(0);
     else
-        v_014(1);
-    v_020(1);
-    field_40->v_020(1);
-    v_04c();
+        slot_05(1);
+    slot_08(1);
+    field_40->slot_08(1);
+    slot_19();
 #endif
 }
 
@@ -257,7 +257,7 @@ void C_tpnl_tim::GetRect_5ACC00(C_tpnl_tim_Rect* out)
     if (field_138 && field_20 && field_70 && field_6c)
         *out = rect_15c;
     else
-        *out = rect_90;
+        *out = *(C_tpnl_tim_Rect*)&field_90;
 }
 
 // 0x5ACC70 — tpnl_tim idle tick: base idle, compute the value for the mode
@@ -268,7 +268,7 @@ int C_tpnl_tim::HandleIdle_5ACC70()
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    Base_4A1160();
+    M_4A1160();
     switch (field_104)
     {
     case 0:
@@ -307,8 +307,8 @@ int C_tpnl_tim::HandleIdle_5ACC70()
     }
     if (field_124 != field_128)
     {
-        v_020(1);
-        field_40->v_020(1);
+        slot_08(1);
+        field_40->slot_08(1);
         field_128 = field_124;
     }
     return 0;

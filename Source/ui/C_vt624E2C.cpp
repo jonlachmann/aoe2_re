@@ -36,7 +36,6 @@ public:
     int M_4A4830(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,
                  int a9, int a10, int a11);
     int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A55F0(void* out, void* list, int w);
     void M_4A66A0(void* pnl);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
@@ -90,7 +89,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
         return;
     if (!M_4A5230(this, &f_7e4, 0xe, 0x18, 0xd8, 0x169, 0x1b))
         return;
-    if (!M_4A55F0(&f_7e8, f_7e4, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&f_7e8, f_7e4, 0x14))
         return;
     M_4A66A0(f_7e4);
     ((C_pnl_txt*)f_7e4)->slot_67(0, field_328[0], field_328[1], field_328[2], field_328[3],
@@ -123,7 +122,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     b->field_2b4 = 0;
     if (!M_4A4830(this, &f_7f0, g_662be0, 0x13f, 0x11c, 0x1a4, 0xec, 0x1a, 0, 0, 1))
         return;
-    if (!M_4A55F0(&f_7f4, f_7f0, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
         return;
     fonts[0] = *(int*)g_6645c4->Entry_41F6A0(0x1a);
     fonts[1] = *(int*)g_6645c4->Entry_41F6A0(0x21);

@@ -111,7 +111,7 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
 }
 #endif
 
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x5433C0 — five-argument constructor wrapper with constant defaults +0x40..+0x54.
 extern char g_vt_6288B8f;
 MATCH_FUNC(0x5433C0)
@@ -119,7 +119,7 @@ C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, T6288B8Type* a2, float a3, float a4,
 {
     // Store order found by hill-climbing over all 12 stores (VC6's scheduler
     // reorders `this` stores freely; source order only steers it).
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->f44 = 0;
     this->type_30 = a2;
     *(void**)this = &g_vt_6288B8f;

@@ -25,14 +25,8 @@ extern void sub_474AB0();
 
 // 0x476F60 — install the vtable at 0x621028 then forward.
 extern char g_vt_621028;
-#include "ui/T475980.hpp"
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
-
-class Td475980 {
-public:
-    void Other_475980();
-};
 
 class Td476f60 {
 public:
@@ -41,8 +35,7 @@ public:
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
-// 0x4771A0 — helper call then three-argument call on the subobject at +0x16d.
-#include "ui/Ta476350.hpp"
+// 0x4771A0 — type-50 write 0x476350, then the byte at +0x16d.
 
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
@@ -72,8 +65,8 @@ void S474250::M_474250()
 MATCH_FUNC(0x474400)
 int C_vt620C7C::M_474400(short id)
 {
-    if (id != -1 && id < *(short*)((char*)field_F8 + 8))
-        return (*(int**)((char*)field_F8 + 4))[id];
+    if (id != -1 && id < *(short*)((char*)(void*)field_F8 + 8))
+        return (*(int**)((char*)(void*)field_F8 + 4))[id];
     return 0;
 }
 extern float g_62117c;
@@ -311,7 +304,7 @@ void Sb474CE0::M_474CE0(int a1)
 MATCH_FUNC(0x474D70)
 C_vt620E50* C_vt620E50::D_474D70(int flags)
 {
-    ((Td475980*)this)->Other_475980();
+    Dtor_475980();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -397,7 +390,7 @@ MATCH_FUNC(0x476F60)
 void C_vt621028::M_476F60()
 {
     *(void**)this = &g_vt_621028;
-    ((T475980*)this)->Other_475980();
+    Dtor_475980();
 }
 
 // 0x476F70 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
@@ -424,7 +417,7 @@ void* C_vt621028::Vt_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
 MATCH_FUNC(0x4771A0)
 void C_vt621028::M_4771A0(int a1)
 {
-    ((Ta476350*)this)->Other_476350(a1);
+    Write_476350(a1);
     sub_4BEBD0(a1, (char*)this + 0x16d, 1);
 }
 MATCH_FUNC(0x4778B0)
@@ -901,7 +894,7 @@ void C_vt621110::Outline_47AC40(void* area, short sx, short sy, void* pal, int f
 {
     if (!field_18)
         return;
-    ((T47AC40Shape*)field_18)->Draw_525D20(frame, a6, sx, sy, sx, sy, pal, area, 10);
+    ((T47AC40Shape*)(void*)field_18)->Draw_525D20(frame, a6, sx, sy, sx, sy, pal, area, 10);
     if (!outline)
         return;
     short x0, y0, x1, y1, x2, y2, x3, y3;

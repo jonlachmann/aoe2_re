@@ -43,32 +43,32 @@ void* C_vt621110::Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)
 MATCH_FUNC(0x473C70)
 float C_vt621110::Get_473C70()
 {
-    return *(float*)((char*)this + 0xe4);
+    return field_E4;
 }
 
 MATCH_FUNC(0x473C80)
 float C_vt621110::Get_473C80()
 {
-    return *(float*)((char*)this + 0xe8);
+    return field_E8;
 }
 
 MATCH_FUNC(0x473C90)
 float C_vt621110::Get_473C90()
 {
-    return *(float*)((char*)this + 0xec);
+    return field_EC;
 }
 
 MATCH_FUNC(0x473CA0)
 float C_vt621110::Get_473CA0()
 {
-    return *(float*)((char*)this + 0xf4);
+    return field_F4;
 }
 
 MATCH_FUNC(0x477990)
 float C_vt621110::Get_477990(int unused)
 {
     (void)unused;
-    return *(float*)((char*)this + 0xc4);
+    return field_C4;
 }
 
 MATCH_FUNC(0x4779A0)
@@ -93,15 +93,6 @@ public:
     V_V620(08) V_V620(09) V_V620(0a) V_V620(0b) V_V620(0c) V_V620(0d) V_V620(0e) V_V620(0f)
     V_V620(10) V_V620(11) V_V620(12) V_V620(13) V_V620(14) V_V620(15) V_V620(16) V_V620(17)
     virtual void Vt_60(float a);                               // +0x60
-};
-
-// The 1-arg base slot set these overrides fall back to (474C00/20/50/80).
-class T474CBasic {
-public:
-    void M_474C00(C_vt621110* src);
-    void M_474C20(float v, char id);
-    void M_474C50(float v, char id);
-    void M_474C80(float v, char id);
 };
 
 // 0x4779C0 — vtable +0x50: reset the four radius floats when +0xD0 is zero;
@@ -161,7 +152,7 @@ void* C_vt621110::Vt_477AE0()
 MATCH_FUNC(0x477B50)
 void C_vt621110::Vt_477B50(C_vt621110* src)
 {
-    ((T474CBasic*)this)->M_474C00(src);
+    Update_474C00(src);
     field_C8 = src->field_C8;
     field_CC = src->field_CC;
     field_D0 = src->field_D0;
@@ -178,7 +169,7 @@ MATCH_FUNC(0x477BD0)
 void C_vt621110::Vt_477BD0(float v, char id)
 {
     if (id != 6) {
-        ((T474CBasic*)this)->M_474C20(v, id);
+        Set_474C20(v, id);
         return;
     }
     field_D0 = v;
@@ -190,7 +181,7 @@ MATCH_FUNC(0x477C00)
 void C_vt621110::Vt_477C00(float v, char id)
 {
     if (id != 6) {
-        ((T474CBasic*)this)->M_474C50(v, id);
+        Add_474C50(v, id);
         return;
     }
     field_D0 += v;
@@ -202,7 +193,7 @@ MATCH_FUNC(0x477C30)
 void C_vt621110::Vt_477C30(float v, char id)
 {
     if (id != 6) {
-        ((T474CBasic*)this)->M_474C80(v, id);
+        Mul_474C80(v, id);
         return;
     }
     field_D0 *= v;

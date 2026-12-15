@@ -40,6 +40,7 @@ public:
 class Matrix3 {
 public:
     float m[12];
+    int Reset_487580();                                // 0x487580 identity
     void Rotation_4875B0(float angle, Vector3* axis);  // 0x4875B0
     Vector3 Mul_487670(const Vector3& v) const;       // 0x487670
     Vector3 operator*(const Vector3& v) const;        // 0x487670 (same body; callers use the operator)

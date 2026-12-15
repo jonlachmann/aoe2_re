@@ -1,7 +1,8 @@
-// S7CE0 owner TU — the type-0x46 (creatable) object-type record body pair,
-// moved out of sim/free_sim.cpp by the structure pass. Address order.
+// Type-70 (0x46, creatable) master record copy/load pair (C_vt62B198, formerly
+// the view S7CE0), moved out of sim/free_sim.cpp by the structure pass.
+// Address order.
 #include "Function.hpp"
-#include "sim/S7CE0.hpp"
+#include "sim/C_vt62B198.hpp"
 
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
@@ -9,13 +10,13 @@ extern float g_6611fc;
 // 0x597BB0 — copy the type-70 (creatable) record from src after the base copy
 // 0x474F00.
 MATCH_FUNC(0x597BB0)
-int S7CE0::Copy_597BB0(S7CE0* src)
+int C_vt62B198::Copy_597BB0(C_vt62B198* src)
 {
 #ifndef MATCHED_NATIVE
-    CopyBase_474F00(src);
-    type_4 = 0x46;
+    Copy_474F00(src);
+    type_04 = 0x46;
     for (int i = 0; i < 3; i++)
-        costs_16c[i] = src->costs_16c[i];
+        ent_16c[i] = src->ent_16c[i];
     f17e = src->f17e;
     f180 = src->f180;
     f182 = src->f182;
@@ -50,18 +51,17 @@ int S7CE0::Copy_597BB0(S7CE0* src)
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 
-#include "sim/S7CE0.hpp"
 MATCH_FUNC(0x597CE0)
-int S7CE0::Load_597CE0(int fd, void** tbl2, void** tbl3)
+int C_vt62B198::Load_597CE0(int fd, void** tbl2, void** tbl3)
 {
 #ifdef MATCHED_NATIVE
     return 1;
 #else
     int idx;
-    LoadBase_4750D0(fd, tbl2, tbl3);
-    type_4 = 0x46;
+    Load_4750D0(fd, tbl2, tbl3);
+    type_04 = 0x46;
     for (int i = 0; i < 3; i++)
-        sub_4BE980(fd, (char*)&costs_16c[i], 6);
+        sub_4BE980(fd, (char*)&ent_16c[i], 6);
     sub_4BE980(fd, (char*)&f17e, 2);
     sub_4BE980(fd, (char*)&f180, 2);
     sub_4BE980(fd, (char*)&f182, 1);
@@ -76,7 +76,7 @@ int S7CE0::Load_597CE0(int fd, void** tbl2, void** tbl3)
         sub_4BE980(fd, (char*)&idx, 4);
     else
         idx = -1;
-    f1b4 = idx >= 0 ? tbl2[idx] : 0;
+    f1b4 = idx >= 0 ? (char*)tbl2[idx] : 0;
     if (g_6611fc >= 9.07f) {
         sub_4BE980(fd, (char*)&f194, 4);
         sub_4BE980(fd, (char*)&f198, 1);
@@ -106,19 +106,19 @@ int S7CE0::Load_597CE0(int fd, void** tbl2, void** tbl3)
         return 1;
     }
     f184 = -1;
-    if (attrs_124) {
-        for (int j = 0; j < attr_count_122; j++) {
-            if (attrs_124[j].type == 3 && attrs_124[j].value > f184)
-                f184 = attrs_124[j].value;
+    if (f124) {
+        for (int j = 0; j < f122; j++) {
+            if (f124[j].a == 3 && f124[j].b > f184)
+                f184 = f124[j].b;
         }
     }
     if (f184 == -1)
         f184 = f120;
     f15c = 0;
-    if (attrs_124) {
-        for (int j = 0; j < attr_count_122; j++) {
-            if (attrs_124[j].type == 4 && attrs_124[j].value > f15c)
-                f15c = attrs_124[j].value;
+    if (f124) {
+        for (int j = 0; j < f122; j++) {
+            if (f124[j].a == 4 && f124[j].b > f15c)
+                f15c = f124[j].b;
         }
     }
     return 1;

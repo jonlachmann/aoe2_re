@@ -1,45 +1,28 @@
 // Matrix3 — the engine 3x4 float matrix (declared in C_vt61CE24.hpp, used by
 // C_vt61CE24::Rotate_48F6A0). Its 0x4875xx-0x4876xx helpers live here;
-// 0x487580 (identity reset) is on the S487580 view below.
+// 0x487580 is the identity reset.
 #include "app/C_vt61CE24.hpp"
 
 extern float g_61c598;  // 1.0f
 
-// 0x487580 — reset a 3x3 identity matrix (float fields).
-class S487580 {
-public:
-    int field_00;
-    int field_04;
-    int field_08;
-    int field_0c;
-    int field_10;
-    int field_14;
-    int field_18;
-    int field_1c;
-    int field_20;
-    int field_24;
-    int field_28;
-    int field_2c;
-
-    int Reset_487580();
-};
-
+// 0x487580 — reset to the identity (3x3 part 1.0 on the diagonal, the
+// translation column zeroed); returns 0.
 MATCH_FUNC(0x487580)
-int S487580::Reset_487580()
+int Matrix3::Reset_487580()
 {
     int result = 0;
-    this->field_00 = 1065353216;
-    this->field_04 = 0;
-    this->field_08 = 0;
-    this->field_0c = 0;
-    this->field_10 = 0;
-    this->field_14 = 1065353216;
-    this->field_18 = 0;
-    this->field_1c = 0;
-    this->field_20 = 0;
-    this->field_24 = 0;
-    this->field_28 = 1065353216;
-    this->field_2c = 0;
+    m[0] = 1.0f;
+    m[1] = 0.0f;
+    m[2] = 0.0f;
+    m[3] = 0.0f;
+    m[4] = 0.0f;
+    m[5] = 1.0f;
+    m[6] = 0.0f;
+    m[7] = 0.0f;
+    m[8] = 0.0f;
+    m[9] = 0.0f;
+    m[10] = 1.0f;
+    m[11] = 0.0f;
     return result;
 }
 

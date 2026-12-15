@@ -1,13 +1,13 @@
 // C_vt6287CC — see C_vt6287CC.hpp.
 #include "C_vt6287CC.hpp"
 
-#include "app/Tc4095A0.hpp"
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x542A50 — three-argument constructor wrapper with type word 0x69.
 extern char g_vt_6287CC;
 MATCH_FUNC(0x542A50)
 C_vt6287CC* C_vt6287CC::Init_542A50(int a1, int a2)
 {
-    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6287CC;
     this->code_04 = 0x69;
     return this;
@@ -51,13 +51,12 @@ C_vt6287CC_542A80::C_vt6287CC_542A80(int unit, int type, T542A80Target* target)
 }
 #endif
 
-extern void __stdcall sub_409600(int a1, int a2);
 // 0x542B00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6287CCf;
 MATCH_FUNC(0x542B00)
 C_vt6287CC* C_vt6287CC::Init_542B00(int a1, int a2, float a3, float a4, float a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->type_30 = a2;
     *(void**)this = &g_vt_6287CCf;
     this->code_04 = 0x69;

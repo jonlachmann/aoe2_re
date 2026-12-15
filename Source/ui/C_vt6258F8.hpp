@@ -48,6 +48,7 @@ public:
     int M_4B2970(int a, int b, int c);
     int M_4B29A0(int a, int b, int c);
     int M_4B2A10(int v);
+    int M_4B2A30(int a1);         // 0x4B2A30 list 0x4BD430
     int M_4B2A70(int a1);
     char* M_4B2A50();             // selected text
     int M_4B2A90();

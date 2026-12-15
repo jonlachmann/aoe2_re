@@ -1,4 +1,5 @@
 #include "C_vt62B5A0.hpp"
+#include "engine-late/C_objlists.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
@@ -1761,7 +1762,7 @@ TB5Obj* C_vt62B5A0::Make_59E600(int a1, int a2, int a3, int a4, int a5)
         int y = (int)obj->y_3c;
         for (int i = 0; i < world_8c->count_48; i++) {
             if (world_8c->players_4c[i]->vis_88->M_5DDB50(x, y))
-                world_8c->players_4c[i]->exp_164->M_5DD5F0(obj->id_04, obj->proto_08->b_b3);
+                world_8c->players_4c[i]->exp_164->Add_5DD5F0(obj->id_04, obj->proto_08->b_b3);
         }
     }
     return obj;
@@ -4521,6 +4522,18 @@ void C_vt62B5A0::Dec_5A51E0(int a1)
             g_66db74->M_49B660(n->obj_00);
 }
 
+MATCH_FUNC(0x5A4800)
+void C_vt62B5A0::SetA_5A4800(short index, unsigned char v)
+{
+    ((unsigned char*)this)[0x16cf + index] = v;
+}
+
+MATCH_FUNC(0x5A4820)
+void C_vt62B5A0::SetB_5A4820(short index, unsigned char v)
+{
+    ((unsigned char*)this)[0x16d8 + index] = v;
+}
+
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,
 // fill the slot (sender, ticks, game time, stance changes, text), bump the
 // sequence and copy it into the sender's slot of player; a = 0 answers it at
@@ -4587,6 +4600,12 @@ int C_vt62B5A0::M_5A4840(short player, unsigned char seq, char a, unsigned char 
     } else {
         M_5A4A60(player, seq, 3, 0, g_662be0);
     }
+    return 1;
+}
+
+MATCH_FUNC(0x5A4A60)
+int C_vt62B5A0::M_5A4A60(short idx, char b, char code, short a4, void* a5)
+{
     return 1;
 }
 
@@ -4918,6 +4937,12 @@ int C_vt62B5A0::Claim_5A5400(TB5Obj* o)
     return -1;
 }
 
+MATCH_FUNC(0x5A5490)
+void C_vt62B5A0::Set_5A5490(int unused, int index)
+{
+    *(unsigned char*)((char*)this + 0x1bae + index) = 1;
+}
+
 // 0x5A54A0 — random value for slot k (0..19, the two halves share one
 // range table); -1 otherwise.
 MATCH_FUNC(0x5A54A0)
@@ -5105,6 +5130,28 @@ int C_vt62B5A0::M_5A5890()
     }
     res_1674->M_5397F0(0x14, (float)who, (float)best, 0);
     return 1;
+}
+
+// 0x5A5AD0 — negated sum of the type-4 cost slots (+0x72 words, +0x78
+// floats) of master a2 in the +0x74 table.
+MATCH_FUNC(0x5A5AD0)
+double C_vt62B5A0::Sum_5A5AD0(int a2)
+{
+    float result = 0.0;
+    int* v3 = *(int**)((char*)this->masters_74 + 4 * a2);
+    if (v3) {
+        float* v4 = (float*)((char*)v3 + 120);
+        __int16* v5 = (__int16*)((char*)v3 + 114);
+        int v6 = 3;
+        do {
+            if (*v5 == 4)
+                result = result - *v4;
+            ++v5;
+            ++v4;
+            --v6;
+        } while (v6);
+    }
+    return result;
 }
 
 // 0x5A5B90 — summed attribute 0x25 (+0x94) of every other live player that

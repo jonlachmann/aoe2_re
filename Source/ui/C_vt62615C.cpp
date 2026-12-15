@@ -32,7 +32,6 @@ public:
     int M_4A4CE0(void* parent, void* out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
     int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A55F0(void* out, C_pnl_lst* list, int a3);
     int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
@@ -94,7 +93,7 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     }
     if (!M_4A5230(this, &list_7ec, 0x68, 0x6b, 0x258, 0x1a4, 0xb))
         return;
-    if (!M_4A55F0(&field_7f0, list_7ec, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
         return;
     field_7f0->SetE8_4A21B0(0x7671, -1);
     if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x6c, 0x21a, 0x8c, 0x2c, 0, 0, 0))

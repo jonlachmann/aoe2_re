@@ -1,4 +1,5 @@
 #include "C_cluster_456360.hpp"
+#include "ui/C_vt622368.hpp"
 
 // 0x551B90 / 0x552300 / 0x552AE0: cdecl free functions (AI rule engine) that expand a
 // player wildcard (-101..-111 "any-*" -> remember the first player whose
@@ -48,8 +49,6 @@ public:
     char Stance_4AD440(int player);
     int Has_4AB180(int id);
     char Can_59F7F0(int id, int a, float f, int b, int c, int d);
-    char Can_59FA60(int id, int a, int b, int c);
-    char Can_59F980(int id, float f, int b);
     int Count_5A4E00(int id, int a);
     float Get_4AECC0(int id);
     int Can_5A4D40(int id, int a, int b);
@@ -836,7 +835,7 @@ int Fact_553730(int index, int id)
 MATCH_FUNC(0x5537D0)
 int Fact_5537D0(int id)
 {
-    return (unsigned char)g_ej_741f68->Can_59FA60(id, 0, 1, 1);
+    return (unsigned char)((C_vt622368*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1);
 }
 
 MATCH_FUNC(0x5537F0)
@@ -980,7 +979,7 @@ int Fact_553C00(int id)
 {
     if (id >= 0 && id < g_ej_741f68->list_102c->count
         && g_ej_741f68->list_102c->items[id].kind_4 == 1
-        && g_ej_741f68->Can_59FA60(id, 0, 1, 1))
+        && ((C_vt622368*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1))
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
 }
@@ -990,7 +989,7 @@ int Fact_553C60(int id)
 {
     if (id >= 0 && id < g_ej_741f68->list_102c->count
         && g_ej_741f68->list_102c->items[id].kind_4 == 1
-        && g_ej_741f68->Can_59FA60(id, 0, 1, 0))
+        && ((C_vt622368*)g_ej_741f68)->Can_59FA60(id, 0, 1, 0))
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
 }
@@ -1965,6 +1964,17 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 #else
 #define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
 #endif
+// Symbol-number pad (docs/matching.md, "0x556D50 and the C1 symbol counter"):
+// C2 orders this body's spill reloads by C1 symbol number mod 64 and only some
+// offsets give the original's. Every name declared above (here or in an
+// included header) shifts it. The enum costs enumerators + 1 numbers; size it
+// so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
+enum SymPad_556D50 {
+    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3,
+    kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7,
+    kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11,
+    kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15
+};
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
 {
@@ -3194,10 +3204,11 @@ done:
 }
 #pragma function(memset)
 
-// 0x55A440 — free the 0x411A40 object.
+// 0x55A440 — free the 0x411A40 object. Its dtor (`count = 0`) is COMDAT-folded
+// with S43F8C0::Empty_43F9B0 (game/S43F8C0.hpp), the same 0x43F9B0 body.
+#include "game/S43F8C0.hpp"
 class EJ_Obj55A440 {
 public:
-    void Dtor_43F9B0();
     void Save_411AB0(int fd);
 };
 MATCH_FUNC(0x55A440)
@@ -3206,7 +3217,7 @@ void C_cluster_456360::Free_55A440()
 #ifndef MATCHED_NATIVE
     EJ_Obj55A440* o = (EJ_Obj55A440*)g_ej_741f58;
     if (o) {
-        o->Dtor_43F9B0();
+        ((S43F8C0*)o)->Empty_43F9B0();
         sub_5F90B0(o);
     }
 #endif
@@ -3263,12 +3274,12 @@ struct EJ_Type559 {
 };
 
 MATCH_FUNC(0x59F980)
-char EJ_Player552::Can_59F980(int id, float f, int b)
+char C_vt622368::Can_59F980(int id, float f, int b)
 {
 #ifndef MATCHED_NATIVE
     if (Can_59F7F0(id, 0, f, b, 0, 0))
     {
-        EJ_Type559* t = (EJ_Type559*)types_74[(short)id];
+        EJ_Type559* t = (EJ_Type559*)objs[(short)id];
         char* c = (char*)t + 0x170;
         int n = 3;
         do
@@ -3287,7 +3298,7 @@ char EJ_Player552::Can_59F980(int id, float f, int b)
 }
 
 MATCH_FUNC(0x59FA60)
-char EJ_Player552::Can_59FA60(int id, int a, int b, int c)
+char C_vt622368::Can_59FA60(int id, int a, int b, int c)
 {
 #ifndef MATCHED_NATIVE
     return list_102c->M_590AFF(id, a, b, c);

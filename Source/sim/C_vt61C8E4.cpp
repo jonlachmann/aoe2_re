@@ -116,13 +116,13 @@ T_403DE0::T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target)
 }
 #endif
 
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C8E4f;
 MATCH_FUNC(0x403EF0)
 C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, D403FC0* a2, float a3, float a4, float a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->field_30 = a2;
     *(void**)this = &g_vt_61C8E4f;
     this->type_04 = 5;

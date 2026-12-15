@@ -1345,8 +1345,8 @@ public:
     virtual void slot_000();
     char pad_04[0x828 - 0x04];
     T44CBD0_4EE340(void* parent, char* text, int a3, int mode);
-    void M_44CFC0(int a1);
 };
+#include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 class T503350_4EE340 {
 public:
     virtual void slot_000();
@@ -1682,7 +1682,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
                 {
                     int sel = CTL340(field_988)->M_4BD3E0();
                     if (sel != -1)
-                        dlg->M_44CFC0(CTL340(field_988)->M_4BD5B0(sel));
+                        ((C_vt61F900*)dlg)->SetInt_44CFC0(CTL340(field_988)->M_4BD5B0(sel));
                 }
             }
             return 1;

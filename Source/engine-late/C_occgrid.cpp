@@ -132,8 +132,8 @@ void OccGrid::Reset_5DCDD0()
 // Register roles follow statement order: `cur` before `last`, and the
 // `changed` shift before the `new_bits` shift (Scripts/permute.py).
 MATCH_FUNC(0x5DCEF0)
-void OccGrid::Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned char b7,
-                            unsigned char b4, int col, unsigned old_bits, unsigned new_bits,
+void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
+                            int b4, int col, unsigned old_bits, unsigned new_bits,
                             OccEntry** slots)
 {
     unsigned changed = (old_bits ^ new_bits) & 0xffff;

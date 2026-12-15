@@ -15,6 +15,8 @@ struct GuestPtr32 {
     T* get() const { return (T*)ADDR(va); }
     T* operator->() const { return get(); }
     operator T*() const { return get(); }
+    // Null store (`p = 0;`) in bodies that build natively.
+    GuestPtr32& operator=(int null_va) { va = (unsigned int)null_va; return *this; }
 };
 #define GPTR(T) GuestPtr32<T>
 #else

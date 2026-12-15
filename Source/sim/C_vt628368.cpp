@@ -111,13 +111,13 @@ C_vt628368_53F470::C_vt628368_53F470(int unit, int type, T53F310Target* target)
 }
 #endif
 
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x53F520 — five-argument constructor wrapper with default fields at +0x40..+0x5c.
 extern char g_vt_628368f;
 MATCH_FUNC(0x53F520)
 C_vt628368* C_vt628368::Init_53F520(int a1, int a2, int a3, int a4, int a5)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     // Store order found by hill-climbing (see 0x5433C0).
     (*(char*)&this->engaged_4c) = 0;
     this->field_30 = a2;

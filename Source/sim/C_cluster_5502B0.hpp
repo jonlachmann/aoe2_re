@@ -123,7 +123,6 @@ public:
     T5502B0Ai* ai_5c0;            // +0x5C0
     int counts_5c4[(0xf24 - 0x5c4) / 4]; // +0x5C4 per-type counts
     int count_f24;                // +0xF24
-    void Remove_40B3B0(T5502B0Node* n);
     int M_5502B0(T5502B0Unit* u, int flag);
     int M_550380(T5502B0Unit* u, int key);
     int M_550560(int key);

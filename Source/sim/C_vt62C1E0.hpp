@@ -168,6 +168,7 @@ public:
     char* M_5BB060(int index);
     int M_5BC3A0(int civ);
     int M_5B9240();
+    int Cheat_5B9740(int player, char* text); // 0x5B9740 chat cheat codes
     void M_5BAB10(int a1);
     void M_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
     C_vt62D238* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)

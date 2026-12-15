@@ -12,7 +12,7 @@ class Td544db0 {
 public:
     void Other_544db0();
 };
-extern void __stdcall sub_409600(int a1, int a2);
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x544D80 — two-argument constructor wrapper, field +0x40.
 extern char g_vt_628998f;
@@ -54,7 +54,7 @@ C_vt628998* C_vt628998::D_544D60(int flags)
 MATCH_FUNC(0x544D80)
 C_vt628998* C_vt628998::Init_544D80(int a1, int a2)
 {
-    sub_409600(a1, 1);
+    ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_628998f;
     this->field_40 = a2;
     this->code_04 = 0x7b;

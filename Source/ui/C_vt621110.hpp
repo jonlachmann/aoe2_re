@@ -1,9 +1,11 @@
-// C_vt621110 — base vtable class 0x621110. Derived 0x620C7C (C_vt620C7C)
-// overrides the early slots and appends +0x64. Fields and the shared slots live
-// here; raw pad_00 keeps the guest vptr slot (no real vptr natively).
+// C_vt621110 — vtable class 0x621110 (type 30). Derived 0x620C7C (C_vt620C7C)
+// overrides the early slots and appends +0x64. No real vptr (the type-10 base
+// keeps the guest vptr as a raw field, so native offsets match).
 #pragma once
 
 #include "Function.hpp"
+#include "guest_ptr.hpp"
+#include "ui/C_vt620D6C.hpp"
 
 struct S47A080Obj;
 struct S47A080Player;
@@ -37,47 +39,21 @@ public:
     short field_72;               // +0x72
 };
 
-class C_vt621110 {
+// Type 30 (moving) master object record (vtable 0x621110), size 0xF8 (0x477AE0
+// clones 0xF8 bytes); formerly also the TU-local view TMasterMovingObj in
+// ui/C_cluster_473C10.cpp. Base = type 20 (the ctors 0x477240/0x4772F0 run the
+// type-20 ctors first); derived = type 40 (C_vt620C7C).
+class C_vt621110 : public C_vt620D6C {
 public:
-    char pad_00[4];
-    unsigned char type_04;        // +0x04 (0x50 = building class)
-    char pad_05[0x10 - 0x05];
-    short id_10;                  // +0x10 master id
-    char pad_12[0x16 - 0x12];
-    short cls_16;                 // +0x16
-    class S4779C8* field_18;      // +0x18 standing graphic (0x5D5210)
-    char pad_1c[0x34 - 0x1c];
-    float radius_x_34;            // +0x34
-    float radius_y_38;            // +0x38
-    float height_3C;              // +0x3C
-    char pad_40[0x53 - 0x40];
-    unsigned char flag_53;        // +0x53
-    char pad_54[0x5C - 0x54];
-    short border_terrain_a_5C;    // +0x5C
-    short border_terrain_b_5E;    // +0x5E
-    short foundation_a_60;        // +0x60
-    short foundation_b_62;        // +0x62
-    float alt_radius_x_64;        // +0x64
-    float alt_radius_y_68;        // +0x68
-    unsigned char terrain_mode_6C; // +0x6C
-    char pad_6D;
-    short terrain_table_6E;       // +0x6E
-    char pad_70[0xB0 - 0x70];
-    char field_B0;                // +0xB0
-    char pad_B1[0xB4 - 0xB1];
-    unsigned char field_B4;       // +0xB4 (bit 0: 0x5D5210 outline arg)
-    char pad_B5[0xB8 - 0xB5];
-    float field_B8;               // +0xB8 outline half-width (0x47AC40)
-    float field_BC;               // +0xBC outline half-height
-    char pad_C0[0xC4 - 0xC0];
-    float field_C4;               // +0xC4
-    class S4779C8* field_C8;      // +0xC8
-    class S4779C8* field_CC;      // +0xCC
-    float field_D0;               // +0xD0
+    GPTR(S4779C8) field_C8;       // +0xC8
+    GPTR(S4779C8) field_CC;       // +0xCC
+    float field_D0;               // +0xD0 ('%f' in the text dump)
     char field_D4;                // +0xD4
+    char pad_D5;
     short field_D6;               // +0xD6
     char field_D8;                // +0xD8
-    int field_DC;                 // +0xDC
+    char pad_D9[3];
+    float field_DC;               // +0xDC ('%f' in the text dump)
     char field_E0;                // +0xE0
     char pad_E1[0xE4 - 0xE1];
     float field_E4;               // +0xE4
@@ -85,18 +61,12 @@ public:
     float field_EC;               // +0xEC
     float field_F0;               // +0xF0
     float field_F4;               // +0xF4
-    int field_F8;                 // +0xF8
-    short field_FC;               // +0xFC
-    char pad_FE[0x100 - 0xFE];
-    float field_100;              // +0x100
-    float field_104;              // +0x104
-    short field_108;              // +0x108
-    short field_10A;              // +0x10A
-    char field_10C;               // +0x10C
-    char pad_10D[0x110 - 0x10D];
-    class C_cluster_51FB60* field_110; // +0x110
-    class C_cluster_51FB60* field_114; // +0x114
 
+    int Copy_4774C0(C_vt621110* src);
+    int Load_477570(int fd, void** tbl2, void** tbl3);
+    int Read_4776E0(void* f, int a2, int a3, int a4);
+    int Load_4777D0(int fd, void** tbl, int a3, int a4);
+    void Save_477C60(int fd);     // 0x477C60 (body: Sb477C60::M_477C60, ui/C_vt620C7C.cpp)
     float Get_473C70();
     float Get_473C80();
     float Get_473C90();

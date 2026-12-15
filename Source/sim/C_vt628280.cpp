@@ -1,13 +1,13 @@
 #include "C_vt628280.hpp"
 
 
-#include "app/Tc4095A0.hpp"
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x53E820 — three-argument constructor wrapper with type word 0x87.
 extern char g_vt_628280;
 MATCH_FUNC(0x53E820)
 C_vt628280* C_vt628280::Init_53E820(int a1, int a2)
 {
-    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628280;
     this->code_04 = 0x87;
     return this;

@@ -25,8 +25,8 @@ public:
     virtual bool Done_30();                    // +0x30
     virtual short Get_34(int v);               // +0x34
     virtual char M_38(int a1, int a2, int a3, int a4, int a5);  // +0x38
-    int M_41B010();                            // 0x41B010 (app/free_app.cpp)
-    unsigned char M_41B000();                  // 0x41B000 (app/free_app.cpp)
+    int M_41B010();                            // 0x41B010 (graphic +0x04 int value)
+    unsigned char M_41B000();                  // 0x41B000 (graphic +0x04 byte value)
 
     int id_04;                    // +0x04 graphic pointer, used as the lookup key
     char pad_08[4];
@@ -95,6 +95,7 @@ public:
     short Get_41AB50(int id, int v);
     char M_41AB80(int a1, int a2, int a3, int a4, int id, int a6);
     unsigned char Min_41ABD0();
+    N41AAC0* Set_41AC00(int id, unsigned char value);   // 0x41AC00 node flags_5
     char M_41AC30(int id);
     C_vt61DDB0* D_41A440(int flags);   // 0x41A440 scalar deleting dtor
     void M_41A740(int a1);

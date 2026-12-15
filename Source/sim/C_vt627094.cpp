@@ -127,14 +127,7 @@ C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, T627094Owner* o, int l
 // 0x526CA0 — vtable +0x08: remove from the world. Objects that cannot be
 // recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
 class T627094Cells { public: void M_5D0760(C_vt627094* o); };
-class T627094List {
-public:
-    C_vt627094** items;           // +0x00
-    int count;                    // +0x04
-    ~T627094List();               // 0x49ADC0
-    void Remove_49AE60(C_vt627094* o);
-    void Add_49ADD0(C_vt627094* o);
-};
+#include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
 class T627094Del { public: virtual ~T627094Del(); };
 extern float g_61c584;
 extern float g_61c598;              // 1.0f
@@ -182,13 +175,13 @@ C_vt627094_526980::~C_vt627094_526980()
     if (t->field_54)
         g_66db74->M_49C1D0(t);
     if (t->field_20) {
-        t->field_20->field_24->Remove_49AE60(t);
+        t->field_20->field_24->Remove_49AE60((int)t);
         t->field_20 = 0;
     }
     if (t->field_24) {
-        for (int i = t->field_24->count - 1; i >= 0; i--)
-            t->field_24->items[i]->M_52AF30();
-        delete t->field_24;
+        for (int i = t->field_24->count_4 - 1; i >= 0; i--)
+            ((C_vt627094*)t->field_24->data_0[i])->M_52AF30();
+        { T49AD80List* l = t->field_24; if (l) { l->Free_49ADC0(); operator delete(l); } }
         t->field_24 = 0;
     }
     if (t->field_78 != -1) {
@@ -285,13 +278,13 @@ void C_vt627094::Destroy_526CA0()
             field_1c = 0;
         }
         if (field_20) {
-            field_20->field_24->Remove_49AE60(this);
+            field_20->field_24->Remove_49AE60((int)this);
             field_20 = 0;
         }
         if (field_24) {
-            for (int i = field_24->count - 1; i >= 0; i--)
-                field_24->items[i]->M_52AF30();
-            delete field_24;
+            for (int i = field_24->count_4 - 1; i >= 0; i--)
+                ((C_vt627094*)field_24->data_0[i])->M_52AF30();
+            { T49AD80List* l = field_24; if (l) { l->Free_49ADC0(); operator delete(l); } }
             field_24 = 0;
         }
         if (field_6c) {
@@ -1910,7 +1903,7 @@ void C_vt627094::M_52A9E0()
 // and lo only in memory, pushing through ebp. Declaring hi before lo is
 // needed for the test/jbe guard. Tried: lo first, lo = v; lo &= 0xffff,
 // char/uchar bit tests, (lo & 1) == 0.
-class T627094PlayerVis { public: int M_5DD6E0(int id, int kind); };
+#include "engine-late/C_objlists.hpp"   // player +0x164
 class T627094Handler {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -1928,7 +1921,7 @@ public:
     char pad_00[0x74];
     T627094PlayerSub* field_74;   // +0x74
     char pad_78[0x164 - 0x78];
-    T627094PlayerVis* field_164;  // +0x164
+    C_objlists* field_164;        // +0x164
 };
 class T627094Notify { public: void M_45DAB0(C_vt627094* o); int M_45DA00(C_vt627094* o, unsigned int* cell); };
 extern unsigned int* g_77227c[];
@@ -1951,7 +1944,7 @@ void C_vt627094::M_52AA10()
     for (int i = 0; hi > 0; i++, v >>= 1, hi >>= 1) {
         if ((hi & 1) == 1) {
             if (field_08->field_b1)
-                res[i] = field_0c->field_8c->field_4c[i]->field_164->M_5DD6E0(field_04, field_08->field_b3);
+                res[i] = field_0c->field_8c->field_4c[i]->field_164->Remove_5DD6E0(field_04, field_08->field_b3);
             if (field_08->field_b2 == 1 && !(v & 1) && i > 0) {
                 T627094Player* p = field_0c->field_8c->field_4c[i];
                 p->field_74->field_3cc->V64(p, field_38, field_3c, field_40, this);
@@ -2097,14 +2090,14 @@ public:
     T52AF50_PAD10(f) T52AF50_PAD10(g) T52AF50_PAD10(h) T52AF50_PAD10(i) T52AF50_PAD10(j)
     T52AF50_PAD10(k) T52AF50_PAD10(l) T52AF50_PAD10(m) T52AF50_PAD10(n)
     virtual void o0();
-    virtual T627094List* Make_234();                          // +0x234
+    virtual T49AD80List* Make_234();                          // +0x234
 };
 MATCH_FUNC(0x52AF50)
 void C_vt627094::Attach_52AF50(C_vt627094* o)
 {
     if (!field_24)
         field_24 = ((T52AF50Self*)this)->Make_234();
-    field_24->Add_49ADD0(o);
+    field_24->Add_49ADD0((int)o);
     o->field_20 = this;
     o->field_38 = field_38;
     o->field_3c = field_3c;
@@ -2115,7 +2108,7 @@ void C_vt627094::Attach_52AF50(C_vt627094* o)
 MATCH_FUNC(0x52AF90)
 void C_vt627094::Detach_52AF90(C_vt627094* o)
 {
-    field_24->Remove_49AE60(o);
+    field_24->Remove_49AE60((int)o);
     o->field_20 = 0;
 }
 
@@ -2457,8 +2450,8 @@ char C_vt627094::Scatter_52B840(int zone)
     h[1] = field_08->field_38;
     if (!field_24)
         return 0;
-    for (int i = field_24->count - 1; i >= 0; i--) {
-        C_vt627094* t = field_24->items[i];
+    for (int i = field_24->count_4 - 1; i >= 0; i--) {
+        C_vt627094* t = (C_vt627094*)field_24->data_0[i];
         while (k > 0) {
             if (Place_52B9C0(zone, &px, &py, (T52B9C0Type*)t->field_08, (T52B9C0Obj*)t, x[k], y[k], w[k], h[k])) {
                 t->M_52B820(field_38, field_3c, field_40);

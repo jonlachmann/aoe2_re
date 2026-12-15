@@ -62,7 +62,6 @@ public:
     int M_4A4570(void* parent, P4D53F0** out, int id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int M_4A5230(void* parent, P4D53F0** out, int x, int y, int w, int h, int font);
-    int M_4A55F0(P4D53F0** out, P4D53F0* list, int w);
     int M_4A4ED0(void* parent, P4D53F0** out, int a3, int a4, int x, int y, int w,
                  int h, int font);
     int M_4A3D40(void* parent, P4D53F0** out, int id, int a4, int x, int y, int w,
@@ -125,7 +124,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     field_7f4 = 0x82;
     if (!M_4A5230(this, &field_7fc, field_7e8, field_7ec, field_7f0, field_7f4, 0xb))
         return;
-    if (!M_4A55F0(&field_800, field_7fc, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&field_800, field_7fc, 0x14))
         return;
     if (!M_4A4570(this, &field_7f8, 0x2bce, field_7e8 + 2, field_7ec - 0x14, 0xc8, 0x14,
                   4, 0, 0, 0))
@@ -137,7 +136,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     field_810 = 0x82;
     if (!M_4A5230(this, &field_818, field_804, field_808, field_80c, field_810, 0xb))
         return;
-    if (!M_4A55F0(&field_81c, field_818, 0x14))
+    if (!((C_vt622060*)this)->M_4A55F0(&field_81c, field_818, 0x14))
         return;
     if (!M_4A4570(this, &field_814, 0x25fe, field_804 + 2, field_808 - 0x14, 0xc8, 0x14,
                   4, 0, 0, 0))

@@ -522,7 +522,11 @@ public:
     int RemoveRec_580A20(int id);
     int M_580BA0();
     bool M_581510(int id);
-    int M_580AF0(int id);
+    int M_580AF0(int id);         // 0x580AF0 id among recs_564
+    int Get_580E50(int kind);     // 0x580E50 fce8[kind] (0..3) or -1
+    int Sum_5812E0();             // 0x5812E0 group +0xF0 total, type 100
+    int Sum_581310();             // 0x581310 group +0xF0 total, type 102
+    char Contains_583670(int v);  // 0x583670 type-108 group with +0xFC == v
     void Rebalance_581070();
     void M_581F10();
     int Order_57BED0(int id, float x, float y, float range, int flag);

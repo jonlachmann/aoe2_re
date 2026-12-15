@@ -1,20 +1,18 @@
-// C_vt62B0A8 — vtable class 0x62B0A8 (skeleton: Source/skeleton/sim/
-// C_vt62B0A8_62B0A8.h). This TU carries the 11-byte vtable store plus thiscall
-// tail-jump into the already-matched C_vt62B198 initializer at 0x598350.
+// C_vt62B0A8 — vtable class 0x62B0A8: the type-80 (building) master object
+// record, derived from the type-70 record C_vt62B198.
 #pragma once
 
 #include "Function.hpp"
 #include "C_vt62B198.hpp"
 
-// Type-0x50 object-type record (built as T5961B0 by 0x59B8A0, 0x214 bytes).
-// The type-0x46 base part (+0x000..+0x1B7) is loaded by S7CE0::Load_597CE0
-// (body in Source/sim/free_sim.cpp).
-#include "sim/S7CE0.hpp"
+// Type-80 (0x50, building) master object record (built as T5961B0 by
+// 0x59B8A0, 0x214 bytes). The type-70 base part (+0x000..+0x1B7) is
+// C_vt62B198 (its loader 0x597CE0 in sim/S7CE0.cpp).
 
 class C_vt62B0A8 : public C_vt62B198 {
 public:
-    void* f1b8;             // +0x1b8
-    void* f1bc;             // +0x1bc
+    GPTR(void) f1b8;        // +0x1b8
+    GPTR(void) f1bc;        // +0x1bc
     char f1c0;              // +0x1c0
     char pad1c1;
     short f1c2;             // +0x1c2
@@ -31,7 +29,7 @@ public:
     int f1e8[4];            // +0x1e8
     short f1f8;             // +0x1f8
     short f1fa;             // +0x1fa
-    void* f1fc;             // +0x1fc
+    GPTR(void) f1fc;        // +0x1fc
     char f200;              // +0x200
     char pad201[3];
     int f204;               // +0x204

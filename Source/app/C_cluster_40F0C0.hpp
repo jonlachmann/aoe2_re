@@ -58,6 +58,7 @@ public:
     void Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
                      unsigned char a, unsigned char b, unsigned char c, unsigned char d);
     int Argc_4107E0();
+    void M_4106F0();              // 0x4106F0 kind 3: refresh value_08 through fn_10
     void Reset_410700();          // 0x410700 kind 2: drop the memoized result
     int Call_410710(int a, int b, int c, int d);
 };
@@ -74,11 +75,14 @@ struct C_cluster_40F0C0_Node {
 struct C_cluster_40F0C0_RuleNodes {
     int field_0;                  // +0x0
     int active_4;                 // +0x4 rule enabled (0x40E530 skips 0)
-    int field_8;                  // +0x8
+    short field_8;                // +0x8
+    short field_a;                // +0xa
     unsigned char lhs_end;        // +0xc condition nodes [0, lhs_end)
     unsigned char rhs_end;        // +0xd action nodes [lhs_end, rhs_end)
     short pad_e;
     C_cluster_40F0C0_Node nodes[16]; // +0x10
+
+    C_cluster_40F0C0_RuleNodes* Init_411900(); // 0x411900 ctor (header + 16 nodes)
 };
 
 // 12-byte descriptor (array at this+0x18).

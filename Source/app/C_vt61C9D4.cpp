@@ -4,16 +4,16 @@
 // over the BActApp view), both moved out of app/free_app.cpp.
 #include "sim/C_vt61C9D4.hpp"
 #include "Function.hpp"
-#include "app/Tc4095A0.hpp"
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x405680 — three-argument constructor wrapper with type word 0xd.
 extern char g_vt_61C9D4;
 MATCH_FUNC(0x405680)
 C_vt61C9D4* C_vt61C9D4::Init_405680(int a1, int a2)
 {
-    ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
+    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C9D4;
-    this->type_04 = 0xd;
+    this->field_04 = 0xd;
     return this;
 }
 
@@ -60,28 +60,14 @@ public:
     char pad_00[0xc];
     P405710* owner_0c;            // +0x0C
 };
-class T_405710 {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22();
-    virtual void SetState_5C(unsigned char st);  // +0x5C
-    char pad_04[4];
-    A405710* unit_08;             // +0x08
-    char pad_0c[4];
-    U405710* target_10;           // +0x10
-    void M_405710(char a1);
-};
 MATCH_FUNC(0x405710)
-void T_405710::M_405710(char a1)
+void C_vt61C9D4::M_405710(char a1)
 {
-    if (a1 && unit_08->Get_52BDA0() && target_10)
-        unit_08->Get_52BDA0()->V_10(unit_08->owner_0c->id_9c, 0x2bd, target_10->id_04,
-            target_10->owner_0c->id_9c, target_10->x_38, target_10->y_3c,
-            target_10->z_40, 2.0f, 0, 0, 100);
-    SetState_5C(1);
+    if (a1 && ((A405710*)field_08)->Get_52BDA0() && field_10)
+        ((A405710*)field_08)->Get_52BDA0()->V_10(((A405710*)field_08)->owner_0c->id_9c, 0x2bd,
+            ((U405710*)field_10)->id_04, ((U405710*)field_10)->owner_0c->id_9c,
+            ((U405710*)field_10)->x_38, ((U405710*)field_10)->y_3c,
+            ((U405710*)field_10)->z_40, 2.0f, 0, 0, 100);
+    SetState_4015F0(1);
 }
 #endif

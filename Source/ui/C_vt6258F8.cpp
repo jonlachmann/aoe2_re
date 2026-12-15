@@ -175,9 +175,7 @@ public:
     char* GetString_4A2180(int id);
     void Make_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                      int font, int a9, int a10, int a11);   // 0x4A4830, result unused
-    void M_4A66F0(void* p);
     void SetInt_4A6500(void* p);
-    void M_4A6520(void* p, int id, int a3);
     void SetCurrChild_4A1DD0(void* p);
 
     char pad_04[0x14 - 4];
@@ -303,7 +301,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     M_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
     Make_4A4830(this, &field_7f8, g_662be0, 0x186, 0x1fa, 0x189, 0x5e, 0xb, 0, 0, 1);
-    M_4A66F0(field_7f8);
+    ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_7f8);
     SetInt_4A6500(field_7f8);
     if (g_6645c4->Get9AA_4217C0()) {
         if (!M_4A4570(this, &field_7fc, 0x25ce, 0x64, 0xd, 0x258, 0x25, 1, 1, 0, 0))
@@ -341,7 +339,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         return;
     field_d2c->M_5AED50(9);
     field_d2c->M_4AF360(field_b90, 0x10, 0, 0, 1, 0);
-    M_4A6520(field_d2c, 0x7606, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_d2c, 0x7606, -1);
 
     for (i = 0; i < 8; i++) {
         int y;
@@ -358,7 +356,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         }
         field_9a0[i]->M_4B1B10(1);
         field_9a0[i]->M_4B1B40(0);
-        M_4A6520(field_9a0[i], 0x75f9, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9a0[i], 0x75f9, -1);
         field_9a0[i]->M_4B2AD0();
         if (g_6645c4->Get9AA_4217C0()) {
             field_9a0[i]->M_4B2940(0x25d3, 4);
@@ -396,7 +394,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_9c0[i]->M_4B1AB0(field_348, field_34C);
         field_9c0[i]->M_4B1AE0(field_350);
         field_9c0[i]->M_4B1B40(0);
-        M_4A6520(field_9c0[i], 0x75fa, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9c0[i], 0x75fa, -1);
         field_9c0[i]->M_4B2AD0();
         field_9c0[i]->M_4B27F0(1);
         for (k = 1; k <= 13; k++)
@@ -409,19 +407,19 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_9e0[i]->M_4B1AB0(field_348, field_34C);
         field_9e0[i]->M_4B1AE0(field_350);
         field_9e0[i]->M_4B1B40(0);
-        M_4A6520(field_9e0[i], 0x75fb, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9e0[i], 0x75fb, -1);
         if (!M_4A3DE0(this, &field_960[i], g_662be0, 0, 0x16f, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
-        M_4A6520(field_960[i], 0x7604, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_960[i], 0x7604, -1);
         field_960[i]->field_2d0 = 1;
         if (!M_4A4830(this, &field_900[i], g_662be0, 0x16a, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
         field_900[i]->M_4BB9E0(0, 0);
         field_900[i]->slot_05(0);
-        M_4A66F0(field_900[i]);
+        ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_900[i]);
         if (!M_4A3D40(this, &field_980[i], 0x25b0, 0, 0x1c9, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
-        M_4A6520(field_980[i], 0x7603, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_980[i], 0x7603, -1);
         field_980[i]->M_4AF490(5);
         field_980[i]->field_2d0 = 1;
         field_980[i]->M_4AF800(1, field_330, field_334);
@@ -438,10 +436,10 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         field_840[i]->M_4BB9E0(0, 1);
         if (g_6645c4->Get9AA_4217C0())
-            M_4A66F0(field_840[i]);
+            ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_840[i]);
         if (!M_4A4830(this, &field_860[i], g_662be0, 0xc1, y + 3, 0x1c, 0x16, 6, 0, 0, 0))
             return;
-        M_4A66F0(field_860[i]);
+        ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_860[i]);
         if (!M_4A4830(this, &field_880[i], g_662be0, 0x106, y, 0x64, 0x18, 0xb, 0, 0, 0))
             return;
         field_880[i]->M_4BB9E0(0, 1);
@@ -470,7 +468,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     if (g_6645c4->Get9A9_4217B0() || g_664520->M_42D490()) {
         if (!M_4A3D40(this, &field_a10, 0x25d2, 0, 0x20d, 0x2d, 0xc8, 0x25, 0, 0, 0))
             return;
-        M_4A6520(field_a10, 0x75fc, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a10, 0x75fc, -1);
     }
     if (!M_4A4830(this, &field_a14, g_662be0, 0x20d, 0x54, 0xdc, 0x44, 0xb, 0, 0, 1))
         return;
@@ -483,52 +481,52 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         if (!M_4A4830(this, &field_a08, g_662be0, 0x23, 0x12f, 0x1c4, 0x88, 0xa, 0, 0, 0))
             return;
-        if (!M_4A55F0(&field_a0c, field_a08, 0x14))
+        if (!((C_vt622060*)this)->M_4A55F0(&field_a0c, field_a08, 0x14))
             return;
         if (!M_4A4CE0(this, &field_a00, g_662be0, 0xf7, 0, 0x23, 0x1bd, 0x1c4, 0x17, 0xa, 1, 0, 1))
             return;
-        M_4A6520(field_a00, 0x75fe, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a00, 0x75fe, -1);
         field_a08->slot_67(3, field_328[0], field_328[1], field_328[2], field_328[3],
                            field_328[4], field_328[5]);
-        M_4A66F0(field_a08);
-        M_4A6520(field_a08, 0x75fd, -1);
+        ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_a08);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a08, 0x75fd, -1);
         field_a08->M_4BD5E0();
     }
     field_d34 = 0;
     if (g_6645c4->Get9A9_4217B0()) {
         if (!M_4A3D40(this, &field_ac8, 0x25ee, 0, 0x25, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        M_4A6520(field_ac8, 0x75ff, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ac8, 0x75ff, -1);
         SetCurrChild_4A1DD0(field_ac8);
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0xd8, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        M_4A6520(field_ad4, 0x7532, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ad4, 0x7532, -1);
     } else if (g_664520->M_42D490()) {
         if (!M_4A4010(this, &field_adc, 0x25, 0x1e0, 0x25, 0x25, 0, 0))
             return;
         if (!M_4A4570(this, &field_ae4, 0x25bf, 0x4f, 0x1e0, 0x96, 0x25, 0, 0, 1, 0))
             return;
-        M_4A6520(field_adc, 0x7602, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_adc, 0x7602, -1);
         if (!M_4A3D40(this, &field_ac8, 0x25ee, 0, 0x25, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        M_4A6520(field_ac8, 0x7605, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ac8, 0x7605, -1);
         field_ac8->M_4AF980(1);
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0xd8, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        M_4A6520(field_ad4, 0x7532, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ad4, 0x7532, -1);
         if (!M_4A3D40(this, &field_d28, 0x25ef, 0, 0x157, 0x1ea, 0x25, 0x25, 0xb, 0, 0))
             return;
-        M_4A6520(field_d28, 0x7601, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_d28, 0x7601, -1);
         g_664520->M_42F3E0(0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     } else {
         if (!M_4A4010(this, &field_adc, 0x25, 0x1e0, 0x25, 0x25, 0, 0))
             return;
         if (!M_4A4570(this, &field_ae4, 0x25bf, 0x4f, 0x1e0, 0x96, 0x25, 0, 0, 1, 0))
             return;
-        M_4A6520(field_adc, 0x7602, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_adc, 0x7602, -1);
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0x7e, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        M_4A6520(field_ad4, 0x7532, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ad4, 0x7532, -1);
     }
     if (!M_4A3D40(this, &field_ae0, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
@@ -2440,7 +2438,7 @@ void C_vt6258F8::M_4FC7D0()
         return;
     if (!slot_65(this, &field_d30, 0x2660, 0, 0x2a4, 0x34, 0x64, 0x1a, 0, 0, 0))
         return;
-    M_4A6520(field_d30, 0x7647, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_d30, 0x7647, -1);
     if (!slot_74((int)this, (int)&field_a14, (int)ADDR(0x662be0), 0, 0, 0x78, 0x18, 0xb, 0, 0, 1))
         return;
     field_a14->M_4BBBD0(0, field_328[5]);
@@ -2452,14 +2450,14 @@ void C_vt6258F8::M_4FC7D0()
         field_ae8->M_4BB9E0(0, 2);
         if (!slot_77(this, &field_aec, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520(field_aec, 0x7641, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_aec, 0x7641, -1);
         y += 0x1d;
         field_a14->slot_07(0x1fe, y, 0x10f, 0x30);
-        M_4A6520(field_a14, 0x7642, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a14, 0x7642, -1);
     } else {
         if (g_6645c4->Get928_421760()) {
             field_a14->slot_07(0x1fe, y, 0x10f, 0x30);
-            M_4A6520(field_a14, 0x7642, -1);
+            ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a14, 0x7642, -1);
             y += 0x3a;
         }
         if (!slot_72(this, &field_b00, 0x34c9, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2467,7 +2465,7 @@ void C_vt6258F8::M_4FC7D0()
         field_b00->M_4BB9E0(0, 2);
         if (!slot_77(this, &field_b04, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520(field_b04, 0x763d, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b04, 0x763d, -1);
         y += 0x1d;
         if (g_6645c4->IsZero928_421770()) {
             if (!slot_72(this, &field_abc, 0x34e5, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
@@ -2475,7 +2473,7 @@ void C_vt6258F8::M_4FC7D0()
             field_abc->M_4BB9E0(0, 2);
             if (!slot_77(this, &field_ac0, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
                 return;
-            M_4A6520(field_ac0, 0x7600, -1);
+            ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ac0, 0x7600, -1);
             y += 0x1d;
         }
     }
@@ -2485,14 +2483,14 @@ void C_vt6258F8::M_4FC7D0()
         field_af0->M_4BB9E0(0, 2);
         if (!slot_77(this, &field_af4, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520(field_af4, 0x762b, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_af4, 0x762b, -1);
         y += 0x1d;
         if (!slot_72(this, &field_af8, 0x34c8, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
             return;
         field_af8->M_4BB9E0(0, 2);
         if (!slot_77(this, &field_afc, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520(field_afc, 0x762a, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_afc, 0x762a, -1);
         y += 0x1d;
     }
     if (g_6645c4->Get9AA_4217C0()) {
@@ -2501,7 +2499,7 @@ void C_vt6258F8::M_4FC7D0()
         field_b00->M_4BB9E0(0, 2);
         if (!slot_77(this, &field_b04, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520(field_b04, 0x763d, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b04, 0x763d, -1);
         y += 0x1d;
     }
     if (!slot_72(this, &field_b08, 0x34ca, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2509,14 +2507,14 @@ void C_vt6258F8::M_4FC7D0()
     field_b08->M_4BB9E0(0, 2);
     if (!slot_77(this, &field_b0c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520(field_b0c, 0x7632, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b0c, 0x7632, -1);
     y += 0x1d;
     if (!slot_72(this, &field_b18, 0x34cc, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     field_b18->M_4BB9E0(0, 2);
     if (!slot_77(this, &field_b1c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520(field_b1c, 0x763f, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b1c, 0x763f, -1);
     y += 0x1d;
     if (g_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &field_b60, 0x34cd, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2524,7 +2522,7 @@ void C_vt6258F8::M_4FC7D0()
         field_b60->M_4BB9E0(0, 2);
         if (!slot_77(this, &field_b64, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520(field_b64, 0x7643, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b64, 0x7643, -1);
         y += 0x1d;
     }
     if (!slot_72(this, &field_b68, 0x34d2, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2532,28 +2530,28 @@ void C_vt6258F8::M_4FC7D0()
     field_b68->M_4BB9E0(0, 2);
     if (!slot_77(this, &field_b6c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520(field_b6c, 0x7634, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b6c, 0x7634, -1);
     y += 0x1d;
     if (!slot_72(this, &field_b10, 0x34cb, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     field_b10->M_4BB9E0(0, 2);
     if (!slot_77(this, &field_b14, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520(field_b14, 0x7631, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b14, 0x7631, -1);
     y += 0x1d;
     if (!slot_72(this, &field_b20, 0x34ce, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     field_b20->M_4BB9E0(0, 2);
     if (!slot_77(this, &field_b24, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520(field_b24, 0x762c, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b24, 0x762c, -1);
     y += 0x1d;
     if (!slot_72(this, &field_b30, 0x34cf, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     field_b30->M_4BB9E0(0, 2);
     if (!slot_77(this, &field_b34, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520(field_b34, 0x763b, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b34, 0x763b, -1);
     field_b30->slot_05(0);
     field_b34->slot_05(0);
     if (!slot_72(this, &field_b28, 0x34d0, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2561,7 +2559,7 @@ void C_vt6258F8::M_4FC7D0()
     field_b28->M_4BB9E0(0, 2);
     if (!slot_77(this, &field_b2c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520(field_b2c, 0x763c, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b2c, 0x763c, -1);
     field_b28->slot_05(0);
     field_b2c->slot_05(0);
     y += 0x1d;
@@ -2572,14 +2570,14 @@ void C_vt6258F8::M_4FC7D0()
     if (!slot_67(this, &field_b3c, 0x265, y - 2, 0x18, 0x1c, 0, 0))
         return;
     field_b3c->M_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520(field_b3c, 0x7633, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b3c, 0x7633, -1);
     if (!slot_72(this, &field_b78, 0x34d3, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
         return;
     field_b78->M_4BB9E0(0, 2);
     if (!slot_67(this, &field_b7c, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
         return;
     field_b7c->M_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520(field_b7c, 0x7644, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b7c, 0x7644, -1);
     y += 0x1d;
     if (!slot_72(this, &field_b58, 0x34d4, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
         return;
@@ -2587,7 +2585,7 @@ void C_vt6258F8::M_4FC7D0()
     if (!slot_67(this, &field_b44, 0x265, y - 2, 0x18, 0x1c, 0, 0))
         return;
     field_b44->M_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520(field_b44, 0x7637, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b44, 0x7637, -1);
     if (g_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &field_b70, 0x34d5, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
             return;
@@ -2595,7 +2593,7 @@ void C_vt6258F8::M_4FC7D0()
         if (!slot_67(this, &field_b74, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
             return;
         field_b74->M_4AF7D0(color[0], color[1], color[2]);
-        M_4A6520(field_b74, 0x7645, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b74, 0x7645, -1);
         y += 0x1d;
         if (!slot_72(this, &field_b5c, 0x34d6, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
             return;
@@ -2603,7 +2601,7 @@ void C_vt6258F8::M_4FC7D0()
         if (!slot_67(this, &field_b48, 0x265, y - 2, 0x18, 0x1c, 0, 0))
             return;
         field_b48->M_4AF7D0(color[0], color[1], color[2]);
-        M_4A6520(field_b48, 0x7638, -1);
+        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b48, 0x7638, -1);
     }
     if (!slot_72(this, &field_b80, 0x34e6, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
         return;
@@ -2611,7 +2609,7 @@ void C_vt6258F8::M_4FC7D0()
     if (!slot_67(this, &field_b84, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
         return;
     field_b84->M_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520(field_b84, 0x7646, -1);
+    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_b84, 0x7646, -1);
     for (int i = 0; i < 20; i++) {
         if (field_a1c[i])
             field_a1c[i]->slot_05(0);

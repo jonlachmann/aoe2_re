@@ -1,6 +1,7 @@
 #include "sim/C_cluster_5502B0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"
+#include "app/C_vt61D328.hpp"   // the build-list module this list views (0x40B3B0)
 
 extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 
@@ -59,7 +60,7 @@ int T5502B0List::M_550380(T5502B0Unit* u, int key)
                 }
             }
             ((T5502B0Stats*)ai_5c0->stats_40e4)->M_582B90(r);
-            Remove_40B3B0(n);
+            ((C_vt61D328*)this)->Remove_40B3B0((N40B3B0*)n);
             done = 1;
         } else
             n = n->next_6c;
@@ -86,7 +87,7 @@ int T5502B0List::M_550560(int key)
             }
             if (n->Type_48F970() == 0x114)
                 ai_5c0->f4e18 = 0;
-            Remove_40B3B0(n);
+            ((C_vt61D328*)this)->Remove_40B3B0((N40B3B0*)n);
             done = 1;
         } else
             n = n->next_6c;

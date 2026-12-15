@@ -143,7 +143,7 @@ public:
     int M_4A6570(int a1, int a2, int a3, int a4);
     void M_4A66A0(class S4BBA00* a1);   // apply text colours/style to a text panel
     void M_4A66F0(class S4BBA00* a1);   // apply the +0x330 colour pair, style 2
-    int M_4A55F0(int a1, void* a2, void* a3);   // slot +0x13C create + 0x4BA530 attach
+    int M_4A55F0(void* out, void* list, int w);   // slot +0x13C create *out (scroll bar of list, width w) + 0x4BA530 attach
     int M_4A6730(C_vt621F6C* parent, class C_vt62C064** out, int a3, int a4,
                  int a5, int a6, int c7, int c8, int c9, int c10, int a11,
                  int a12);                              // slot +0x154

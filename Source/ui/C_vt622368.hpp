@@ -333,7 +333,9 @@ public:
     int f1020;                    // +0x1020
     int f1024;                    // +0x1024
     char f1028;                   // +0x1028
-    char pad_1029[0x16c4 - 0x1029];
+    char pad_1029[0x102c - 0x1029];
+    struct EJ_List552* list_102c; // +0x102C build list (0x59FA60 -> 0x590AFF; sim/C_cluster_456360.cpp)
+    char pad_1030[0x16c4 - 0x1030];
     char stance_16c4;             // +0x16C4
     char stance_16c5;             // +0x16C5
     char stance_16c6[9];          // +0x16C6 per-player stance byte (5A47A0)
@@ -421,11 +423,15 @@ public:
     bool M_4AE7F0(int a);
     bool M_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6);
     bool M_4AE2F0(int a1, int a2, float a3);
+    unsigned Clear_4AED50(unsigned a2);   // 0x4AED50 field_50[a2] = 0 (C_cluster_4ACA10.cpp)
     void Step_4AEE80();           // body in C_cluster_4ACA10.cpp (same object)
     void Set_4ACA10(unsigned short a, unsigned short b);
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
     void M_5A47A0(short p, char v);
+    char Can_59F7F0(int id, int a, float f, int b, int c, int d); // 0x59F7F0 can afford `f` of type id
+    char Can_59F980(int id, float f, int b);      // 0x59F980 afford, then pay (sim/C_cluster_456360.cpp)
+    char Can_59FA60(int id, int a, int b, int c); // 0x59FA60 build-list check (sim/C_cluster_456360.cpp)
     void M_4AC140(int a1);
     void M_4AD800();
     int Queue_4AD5A0(S622368Item* o, int restart);

@@ -625,7 +625,6 @@ public:
                  int a12, int a13);
     int M_4A5230(C_vt621F6C* parent, void* out, int x, int y, int w, int h,
                  int font);
-    int M_4A55F0(void* scroll, C_vt621F6C* list, int a3);
     int CreateButton_4A3DE0(C_vt621F6C* parent, void* out, const char* text,
                             int text2, int x, int y, int w, int h, int style,
                             int font, int id);
@@ -956,7 +955,7 @@ int C_scr_sed::M_507100(C_vt621F6C* parent, void* out, void* scroll)
         return 0;
     (*o)->slot_05(0);
     (*o)->M_4BD5E0();
-    return ((T506290Ez*)this)->M_4A55F0(scroll, *o, 0x14) != 0;
+    return ((C_vt622060*)this)->M_4A55F0(scroll, *o, 0x14) != 0;
 }
 
 // Control view used by slot_49: the panel_ez control methods the editor
