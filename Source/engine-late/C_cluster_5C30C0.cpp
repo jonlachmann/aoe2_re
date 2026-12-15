@@ -1260,7 +1260,8 @@ WIP_FUNC(0x5D1B90)
 void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int off = it->attr * 4;
+        int attr = it->attr;
+        int off = attr * 4;
         int v = (int)*(float*)((char*)owner_C->attributes + off);
         float f = (float)v;
         int s = it->points;
