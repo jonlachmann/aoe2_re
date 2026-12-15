@@ -5233,6 +5233,11 @@ extern "C" char* __cdecl sub_5FF4EC(char* s, int c);   // strchr
 // screen" copies differs: VC6 makes the first copy jump into the last one
 // (the original merges the last into the first). Tried goto fail (moves the
 // block to the end), nested ifs, permute.py (no gain).
+// W9-9: in the original the Load-fail copy is fully merged into the first
+// copy and the QuickSave copy (prev reloaded into esi) partially (jmp into
+// its `call 0x4A2060`); ours merges copies 1/2 into the last one. `fail:`
+// label in copy 1 + goto from copy 2: block moves to the end (274). Likely
+// the SP3/SP5 cross-jump direction: recommend park.
 WIP_FUNC(0x5B84F0)
 int C_vt62C1E0::M_5B84F0(char* name, int a2)
 {

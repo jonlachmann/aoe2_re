@@ -1087,5 +1087,41 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x45AB50": {
+  "file": "Source/ui/C_TribePopUpHelp.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "y/yb register roles; 4 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4B7850": {
+  "file": "Source/ui/C_cluster_4B7720.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "hoisted lea edi,[esi+0xfc] between text load and test; cascades",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5B84F0": {
+  "file": "Source/sim/C_vt62C1E0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "cross-jump keeps the last copy where the original keeps the first (SP3/SP5?)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5BCAD0": {
+  "file": "Source/sim/C_vt62C1E0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "same cross-jump merge direction as 0x5B84F0",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

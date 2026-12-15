@@ -1173,3 +1173,9 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   (0x5054C0). `int* ids = e->ids_d8; f(ids[0])` fixed a round-robin pick where an `int id` local took
   a copy-hint register; `(float)(field * 1.0)` reloads a float field per use and raised a pointer's
   weight enough to fix the whole allocation (0x470EA0).
+- ftol store alias order: address-taken local arrays at function scope keep each `mov [arr],eax`
+  before the next pointer load; block-scoped arrays let C2 sink the store (0x580290). Two tied arrays
+  get slots in creation order; a local struct `{lo[2]; hi[2]}` pins a reversed layout.
+- Writing out case bodies VC6 merges anyway raises a local's ref count and moves its frame slot (and
+  fixed 0/1 constant registers; 0x45AFE0). A `T& sp = arr[i]` reference renumbers the address temp
+  and flips commutative-add order against a named local (0x45AFE0).

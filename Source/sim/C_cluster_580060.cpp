@@ -99,54 +99,59 @@ public:
 // alias edges between the corner stores and pointer loads that ours lacks.
 // Tried: inline Clamp(this, p) helper (48), `(g->y_118)` parens on the first a[1]
 // (45, kept; no change at the first pair), `int* p0 = &a[0]` store (48), one int pt[4] (72).
+// W9-9: 45 -> 37. Function-scope corner arrays give the original's alias
+// order (each ftol result stored before the next g-> load) in both loops;
+// a struct {lo[2]; hi[2]} q fixes their slots (hi = +0x24, first-filled in
+// loop 1; lo = +0x1C, first-filled in loop 2). Two separate arrays sort by
+// creation and come out swapped. Left: loop 1's Clamp argument setup is
+// A/B-swapped (orig: f4 load before the a[1] store on the 1st/3rd Clamp,
+// lea first on the 2nd/4th; ours the reverse; loop 2 matches). Tried: no
+// parens (40), function-scope h (37), permute --climb 5 (no gain).
 WIP_FUNC(0x580290)
 void C_vt629C5C::Paint_580290(C_vt620BF8* map)
 {
     T629C5CGroup* g;
+    struct { int lo[2]; int hi[2]; } q;
     for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
         if (g->x_114 == -1.0f)
             continue;
-        int b[2];
-        int a[2];
         int r = player_f4->sites_1658.Radius_564E80(g->f_f4);
         float h = (float)(r / 2);
-        a[0] = (int)(g->x_114 - h);
-        a[1] = (int)((g->y_118) - h);
-        player_f4->sites_1658.Clamp_564E20(a);
-        b[0] = (int)(h + g->x_114);
-        b[1] = (int)(h + g->y_118);
-        player_f4->sites_1658.Clamp_564E20(b);
-        ((T580290Map*)map)->FillRect_473710(a[0], a[1], b[0], b[1], 0xff);
+        q.hi[0] = (int)(g->x_114 - h);
+        q.hi[1] = (int)((g->y_118) - h);
+        player_f4->sites_1658.Clamp_564E20(q.hi);
+        q.lo[0] = (int)(h + g->x_114);
+        q.lo[1] = (int)(h + g->y_118);
+        player_f4->sites_1658.Clamp_564E20(q.lo);
+        ((T580290Map*)map)->FillRect_473710(q.hi[0], q.hi[1], q.lo[0], q.lo[1], 0xff);
         h = (float)r;
-        a[0] = (int)(g->x_114 - h);
-        a[1] = (int)(g->y_118 - h);
-        player_f4->sites_1658.Clamp_564E20(a);
-        b[0] = (int)(h + g->x_114);
-        b[1] = (int)(h + g->y_118);
-        player_f4->sites_1658.Clamp_564E20(b);
-        ((T580290Map*)map)->Decay_4739A0(a[0], a[1], b[0], b[1], 10);
+        q.hi[0] = (int)(g->x_114 - h);
+        q.hi[1] = (int)(g->y_118 - h);
+        player_f4->sites_1658.Clamp_564E20(q.hi);
+        q.lo[0] = (int)(h + g->x_114);
+        q.lo[1] = (int)(h + g->y_118);
+        player_f4->sites_1658.Clamp_564E20(q.lo);
+        ((T580290Map*)map)->Decay_4739A0(q.hi[0], q.hi[1], q.lo[0], q.lo[1], 10);
     }
     for (int i = 0; i < list_128.count; i++) {
         C_vt629C5C_Obj* o = player_f4->Get_410F20(list_128.AtG(i));
         if (!o)
             continue;
-        int a[2];
-        int b[2];
-        b[0] = (int)o->x_38;
-        b[1] = (int)o->y_3c;
-        player_f4->sites_1658.Clamp_564E20(b);
-        a[0] = (int)o->x_38;
-        a[1] = (int)o->y_3c;
-        player_f4->sites_1658.Clamp_564E20(a);
-        ((T580290Map*)map)->FillRect_473710(b[0], b[1], a[0], a[1], 0xff);
+        q.lo[0] = (int)o->x_38;
+        q.lo[1] = (int)o->y_3c;
+        player_f4->sites_1658.Clamp_564E20(q.lo);
+        q.hi[0] = (int)o->x_38;
+        q.hi[1] = (int)o->y_3c;
+        player_f4->sites_1658.Clamp_564E20(q.hi);
+        ((T580290Map*)map)->FillRect_473710(q.lo[0], q.lo[1], q.hi[0], q.hi[1], 0xff);
         float h = (float)player_f4->sites_1658.Radius_564E80(1);
-        b[0] = (int)(o->x_38 - h);
-        b[1] = (int)(o->y_3c - h);
-        player_f4->sites_1658.Clamp_564E20(b);
-        a[0] = (int)(h + o->x_38);
-        a[1] = (int)(h + o->y_3c);
-        player_f4->sites_1658.Clamp_564E20(a);
-        ((T580290Map*)map)->Decay_4739A0(b[0], b[1], a[0], a[1], 10);
+        q.lo[0] = (int)(o->x_38 - h);
+        q.lo[1] = (int)(o->y_3c - h);
+        player_f4->sites_1658.Clamp_564E20(q.lo);
+        q.hi[0] = (int)(h + o->x_38);
+        q.hi[1] = (int)(h + o->y_3c);
+        player_f4->sites_1658.Clamp_564E20(q.hi);
+        ((T580290Map*)map)->Decay_4739A0(q.lo[0], q.lo[1], q.hi[0], q.hi[1], 10);
     }
 }
 

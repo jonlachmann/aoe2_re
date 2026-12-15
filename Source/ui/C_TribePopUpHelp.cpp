@@ -273,6 +273,8 @@ int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 // W5-02: h-(b+10)*2 / 2*(..) / -yb-yb CSE forms, th local, h -= yb*2, a lim
 // local, compare on yb: same 22-line miss (orig `lea esi,[ebx+ebx]` keeps yb).
 // W8-7: y-first copy, `h-b-10 < y`, compare on yb: 19..20.
+// W9-9: inline helpers (y as copied param, clamp in helper, whole body in
+// helper), ternary arg: 19..59, never better. Recommend park.
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x45AB50)
 void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
@@ -304,6 +306,11 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 // ebp and cx ecx. Spot anchors (&spot.c / icons->c) and the frame match.
 // Tried n local, if(count>0) around the loop, store orders; permute.py
 // --climb 8: 178 -> 169 (cnt++/col moves only).
+// W9-9: 174 -> 77. `y +=` as the row top (lands in y's slot like the
+// original), per computed from border before cx (icons walk now ecx). Left:
+// per edi / cx ebp swapped (cx prio 88 < per 96; cx-first gives cx ecx),
+// cnt=i=0 via a zero register (orig immediates), y add not sunk past the
+// count>0 guard.
 WIP_FUNC(0x45ABD0)
 void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
 {
@@ -311,17 +318,17 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
     if (icons && icons->count > 0)
     {
         ((C_vt621F6C*)this)->SetPositioning_18(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
+        int per = (w - (border_198 + 0x1e) * 2) / 64;
         int cx = border_198 + 0x1e;
-        int per = (w - cx * 2) / 64;
         int rows = icons->count / per;
         if (rows <= 0)
             rows = 1;
         else if (icons->count % per > 0)
             rows++;
-        int cnt = 0;
-        int i = 0;
-        int top = h - rows * 0x44 - border_198 + y;
+        y += h - rows * 0x44 - border_198;
         int col = 1;
+        int i = 0;
+        int cnt = 0;
         for (; i < icons->count; i++)
         {
             if (i >= 4)
@@ -330,12 +337,12 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
             spot_100[i].c = icons->c[i];
             spot_100[i].b = icons->b[i];
             spot_100[i].d = x + cx;
-            spot_100[i].e = top;
+            spot_100[i].e = y;
             cnt++;
             if (++col > per)
             {
                 cx = border_198 + 0x1e;
-                top += 0x44;
+                y += 0x44;
             }
             else
                 cx += 0x5e;
@@ -465,10 +472,10 @@ void C_TribePopUpHelp::SetStyle_45AF70(int style)
 // colour steps like 0x459090) and its icon (picture +0x150/+0x154/+0x158 by
 // kind 1/3/4, offset +0x170/+0x174) when it fits inside the border, then
 // (DC pass) its two label lines in white, and finally the border (0x45B330).
-// WIP: ~87 diff lines, structure right: the zero/one constant registers are
-// swapped (orig 0 in ebp, 1 in ebx, both reused for pic/temps) and the
-// sel/step/i/ty frame slots differ. Separate case bodies keep both jump
-// tables. permute.py no gain.
+// Matched (W9-9): every colour case written out (raises step's ref count so
+// its frame slot sorts first, which also fixed the 0/1 constant registers),
+// and a `DrawSpot& sp` reference in the DC loop (moves the y-address temp id
+// so ty sorts before sp.y in both text-y sums).
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
@@ -517,7 +524,7 @@ public:
     int border_198;               // +0x198
     void Draw_45AFE0();
 };
-WIP_FUNC(0x45AFE0)
+MATCH_FUNC(0x45AFE0)
 void TPopDraw_45AFE0::Draw_45AFE0()
 {
     int ty = 0;
@@ -553,6 +560,8 @@ void TPopDraw_45AFE0::Draw_45AFE0()
                 int step;
                 switch (spot_100[i].cell->colour_200) {
                 case 2:
+                    step = 1;
+                    break;
                 case 3:
                     step = 1;
                     break;
@@ -560,6 +569,8 @@ void TPopDraw_45AFE0::Draw_45AFE0()
                     step = 2;
                     break;
                 case 5:
+                    step = 0;
+                    break;
                 case 6:
                     step = 0;
                     break;
@@ -597,16 +608,17 @@ void TPopDraw_45AFE0::Draw_45AFE0()
     if (field_20->GetDC_45FE50("TribePopUpHelp::draw_node")) {
         if (field_f8 == 1) {
             for (i = 0; i < field_fc; i++) {
-                if (!spot_100[i].cell)
+                DrawSpot& sp = spot_100[i];
+                if (!sp.cell)
                     continue;
                 int* font = (int*)g_6645c4->Font_41F6A0(font_180);
                 SetBkMode(field_20->dc_38, 1);
                 void* old = SelectObject(field_20->dc_38, (void*)*font);
                 SetTextColor(field_20->dc_38, 0xffffff);
-                TextOutA(field_20->dc_38, spot_100[i].x + 2, ty + spot_100[i].y + 0x21,
-                         spot_100[i].cell->line1_104, strlen(spot_100[i].cell->line1_104));
-                TextOutA(field_20->dc_38, spot_100[i].x + 2, lineh_17c + ty + spot_100[i].y + 0x1d,
-                         spot_100[i].cell->line2_17c, strlen(spot_100[i].cell->line2_17c));
+                TextOutA(field_20->dc_38, sp.x + 2, ty + sp.y + 0x21,
+                         sp.cell->line1_104, strlen(sp.cell->line1_104));
+                TextOutA(field_20->dc_38, sp.x + 2, lineh_17c + ty + sp.y + 0x1d,
+                         sp.cell->line2_17c, strlen(sp.cell->line2_17c));
                 SelectObject(field_20->dc_38, old);
             }
         }

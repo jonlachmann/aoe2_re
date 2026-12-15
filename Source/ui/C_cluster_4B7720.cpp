@@ -422,6 +422,10 @@ void S4BSetBulk::SetInt_4B7840(int v)
 // W5-06: the orig `lea edi,[esi+0xfc]` is the strlen text pointer hoisted to
 // the top; a `char* text = text_fc` local is split into low-prio pieces
 // (ralog) and changes nothing (231).
+// W9-9: `if (!strlen(text_fc))` hoists the lea but emits a real scasb (243);
+// a `char* t` used only for strlen is copy-propagated away (231). The orig
+// lea sits between the text load and its test: a hoisted address, source
+// shape unknown. Recommend park.
 WIP_FUNC(0x4B7850)
 int C_cluster_4B7720::RenderToImageBuffer_4B7850()
 {
@@ -429,7 +433,6 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
         return 0;
     int* clip = imageRect_338;
     A4B7850->Fill_460360(clip, 1);
-
     if (!text_fc[0])
     {
         SetRect(savedRect_348, 0, 0, 1, 1);
