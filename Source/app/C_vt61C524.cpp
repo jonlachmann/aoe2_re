@@ -36,13 +36,7 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 class U401000 : public U61C524 { public: int Get_529B60(short id); };
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
-class BAct {
-public:
-    BAct(int fd, int a2, int a3);     // 0x4095A0
-    BAct(U61C524* unit, int a2);      // 0x409600
-    ~BAct();
-    virtual void V0();
-};
+#include "app/BActApp.hpp"
 // 0x61C524 move-to action (type 9) fields after the action base.
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
@@ -67,12 +61,12 @@ public:
     float field_5c;               /* +0x5C */ \
     float field_60;               /* +0x60 */ \
     float field_64;               /* +0x64 */
-class T_401000 : public BAct {
+class T_401000 : public BActApp {
 public:
     MOVE_FIELDS
     T_401000(int fd, int a2);
 };
-class T_4012F0 : public BAct {
+class T_4012F0 : public BActApp {
 public:
     MOVE_FIELDS
     T_4012F0(U61C524* unit, float x, float y, float z, int a5, int a6, int a7,
@@ -82,7 +76,7 @@ public:
 // fields, the three master-object references rebuilt from saved ids, and the
 // +0x5C point when the data version is >= 9.02.
 MATCH_FUNC(0x401000)
-T_401000::T_401000(int fd, int a2) : BAct(fd, a2, 1)
+T_401000::T_401000(int fd, int a2) : BActApp(fd, a2, 1)
 {
     short id;
     this->type_04 = 9;
@@ -111,7 +105,7 @@ T_401000::T_401000(int fd, int a2) : BAct(fd, a2, 1)
 MATCH_FUNC(0x4012F0)
 T_4012F0::T_4012F0(U61C524* unit, float x, float y, float z, int a5, int a6, int a7,
                    float a8, int a9, short a10, short a11)
-    : BAct(unit, 1)
+    : BActApp(unit, 1)
 {
     this->type_04 = 9;
     this->field_5c = -1.0f;
@@ -319,7 +313,7 @@ void C_vt61C524::Save_4013F0(int fd)
 // the first function of its TU (own EH epilogue on the read branch).
 // 0x402E10 — ctor: base 0x409600(unit, 1), target (a type-0x50 object's
 // +0x1C4 container when it has one), then the 0x403740 point into +0x20/+0x24.
-class T_402E10 : public BAct {
+class T_402E10 : public BActApp {
 public:
     T3_FIELDS
     T_402E10(U61C524* unit, int a2, U61C524* target);
@@ -327,7 +321,7 @@ public:
     int M_403740(float* x, float* y);
 };
 MATCH_FUNC(0x402E10)
-T_402E10::T_402E10(U61C524* unit, int a2, U61C524* target) : BAct(unit, 1), field_40(1)
+T_402E10::T_402E10(U61C524* unit, int a2, U61C524* target) : BActApp(unit, 1), field_40(1)
 {
     this->type_04 = 3;
     this->field_30 = a2;

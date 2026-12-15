@@ -1452,10 +1452,7 @@ void C_vt6258F8::M_4F9520(int secs)
 // the game object and re-send it when that player is us. Ignored once the
 // session status (0x42D0D0) is 13 or more. The view's name is the caller's
 // (game/C_global_66451C.cpp).
-class T4F9890 : public C_vt6258F8 {
-public:
-    void M_4F9890(int id, int player, int arg);
-};
+#include "ui/T4F9890.hpp"
 MATCH_FUNC(0x4F9890)
 void T4F9890::M_4F9890(int id, int player, int arg)
 {

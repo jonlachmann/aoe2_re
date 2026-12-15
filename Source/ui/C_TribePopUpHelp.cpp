@@ -117,10 +117,7 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 // text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
 // the full size when too small) with fonts 10/0x11/0x12/0x13.
 #ifndef MATCHED_NATIVE
-class S45SetBulk {
-public:
-    void SetByte_45AF60(unsigned char v);
-};
+#include "gfx/S45SetBulk.hpp"
 class C_TribePopUpHelp_45A670 : public C_TribePopUpHelp {   // local view: no new members in the shared header
 public:
     int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,
@@ -486,7 +483,7 @@ public:
     char pad_74[0xf8 - 0x74];
     int field_f8;                 // +0xF8 hot spots valid
     int field_fc;                 // +0xFC hot spot count
-    struct Spot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];
+    struct DrawSpot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];   // +0x100 = Spot, typed
     T51E7F0Entry* pic_150;        // +0x150 kind 1 picture
     T51E7F0Entry* pic_154;        // +0x154 kind 3
     T51E7F0Entry* pic_158;        // +0x158 kind 4

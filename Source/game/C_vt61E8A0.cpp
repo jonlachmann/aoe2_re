@@ -160,19 +160,7 @@ struct TCmdObjType {              // master object type (+0x08)
     char pad_3c[0xc4 - 0x3c];
     float speed_c4;               // +0xC4
 };
-class C_vt62A628_588330 {         // unit action object (0x52BDA0); app/C_vt62A628.cpp
-public:
-    virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
-    virtual void Order_10(int owner, int order, int target, int towner, float x,
-                          float y, float z, float range, int a9, int a10, int a11);
-    void M_4174A0(char a1);
-    int Get_412BD0();             // folded getter: current order
-    void M_412BE0(int v);         // 0x412BE0
-    void M_412BF0(int v);         // 0x412BF0
-    void F_416DA0(int id, int type, float x, float y, float z);  // 0x416DA0
-    char pad_04[0x190 - 0x4];
-    unsigned char b190;           // +0x190
-};
+#include "app/C_vt61D890.hpp"   // unit AI (0x52BDA0): V_10 order, 0x412BD0.., flag_190
 struct TCmdObj {
     virtual void V_000();
     virtual void V_004();
@@ -272,7 +260,7 @@ struct TCmdObj {
     virtual void Release_258();       // +0x258
     void M_52C120();
     void Link_52C080(int id);
-    C_vt62A628_588330* Act_52BDA0();
+    C_vt61D890* Act_52BDA0();
     int id_04;                    // +0x04
     TCmdObjType* type_08;         // +0x08
     TCmdObjOwner* owner_0c;       // +0x0C
@@ -1704,9 +1692,9 @@ void C_vt61E8A0::Cmd_43C7E0(unsigned char* cmd)
         {
             world_04->DeleteEffect_5EB210(o->group_78);
             if (o->Act_52BDA0())
-                o->Act_52BDA0()->b190 = 2;
+                o->Act_52BDA0()->flag_190 = 2;
             if (o->Act_52BDA0())
-                o->Act_52BDA0()->Order_10(o->owner_0c->id_9c, 0x2bd, *(int*)(cmd + 4),
+                o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2bd, *(int*)(cmd + 4),
                     t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40, 2.5f, 1, 0, 100);
         }
     }
@@ -1727,9 +1715,9 @@ void C_vt61E8A0::Cmd_43C8C0(unsigned char* cmd)
         {
             world_04->DeleteEffect_5EB210(o->group_78);
             if (o->Act_52BDA0())
-                o->Act_52BDA0()->b190 = 2;
+                o->Act_52BDA0()->flag_190 = 2;
             if (o->Act_52BDA0())
-                o->Act_52BDA0()->Order_10(o->owner_0c->id_9c, 0x2c8, *(int*)(cmd + 4),
+                o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2c8, *(int*)(cmd + 4),
                     t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40,
                     o->type_08->f2c * 0.5f, 1, 0, 100);
         }
@@ -1756,7 +1744,7 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
     {
         TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
         if (o && o->Act_52BDA0())
-            o->Act_52BDA0()->Order_10(o->owner_0c->id_9c, 0x2da, -1, -1,
+            o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2da, -1, -1,
                 cmd->x_04, cmd->y_08, o->z_40, 7.0f, 1, 0, 100);
     }
 }

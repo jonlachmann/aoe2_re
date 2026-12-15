@@ -221,26 +221,11 @@ void S46A650::Load_46A6A0(int fd)
 // (no EH state 1 store before it).
 extern unsigned g_620978;
 extern unsigned g_621880;
-// 0x488310 — 3-int subobject initialiser (the same class/body matched in
-// ui/free_ui.cpp; a duplicate definition here only gives the call its real
-// symbol).
-class S488310 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    S488310* Init_488310(int a, int b, int c);
-};
+// 0x488310 — 3-int subobject initialiser (body in ui/free_ui.cpp).
+#include "ui/S488310.hpp"
 // 0x4A6930 — 0x34-byte order-list holder initialiser (body in
 // ui/C_cluster_4A6990.cpp).
-class S4A6930 {
-public:
-    int id_0;
-    int field_4[11];
-    volatile int field_30;
-    S4A6930();
-    S4A6930* Init_4A6930();
-};
+#include "ui/S4A6930.hpp"
 class B46A700_488160 {
 public:
     B46A700_488160();

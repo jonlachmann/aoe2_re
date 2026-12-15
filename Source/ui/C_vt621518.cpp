@@ -55,19 +55,7 @@ C_vt621518* C_vt621518::D_487950(int flags)
 }
 
 #ifndef MATCHED_NATIVE
-class T487970Base {             // 0x4347F0 / 0x434860 (C_vt61E328 stream ctor / dtor)
-public:
-    T487970Base(int a1, int a2, int a3);
-    ~T487970Base();
-    virtual void slot_000();
-};
-class C_vt621518_487970 : public T487970Base {
-public:
-    C_vt621518_487970(int a1, int a2, int a3);
-    int Load_487AA0(int a1, int a2);
-    char pad_04[0x4e - 4];
-    unsigned char f4e;          // +0x4E
-};
+#include "ui/C_vt621518_487970.hpp"
 
 // 0x487AA0 — load: +0x174 = 1, base load 0x4349F0, +0x4E = 60, then the
 // version-gated +0x170 / target id / private-master flag; a private master

@@ -9,13 +9,7 @@ class T4BEFD0 {
 public:
     int Other_4BEFD0(int a1);
 };
-class S438C00 {
-public:
-    char pad_00[0x104];
-    T4BEFD0* field_104;
-
-    int M_438C00();
-};
+#include "game/S438C00.hpp"
 MATCH_FUNC(0x438C00)
 int S438C00::M_438C00()
 {

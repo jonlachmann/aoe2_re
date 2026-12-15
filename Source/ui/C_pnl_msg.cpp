@@ -7,12 +7,7 @@
 #ifndef MATCHED_NATIVE
 // Constructor shape written as a real C++ ctor so VC6 emits the EH frame; the
 // base subobject is the panel base (ctor 0x4A0270).
-class TField20Obj {
-public:
-    int field_00;                 // +0x00
-    char pad_04[0x18 - 4];
-    int field_18;                 // +0x18 width
-};
+#include "ui/TField20Obj.hpp"
 class C_pnl_msg_Base {
 public:
     C_pnl_msg_Base();             // 0x4A0270

@@ -112,6 +112,7 @@ public:
     int F_416C40(int a1, int a2, int a3, int a4);
     int F_416CB0(int a1, int a2, int a3);
     void F_416DA0(int a1, int a2, float a3, float a4, float a5);
+    void M_4174A0(char a1);       // 0x4174A0 stance (matched as C_vt62A628_588330::M_4174A0)
     int F_416DE0(int v);
     int F_4175B0();
     void ResetTimer_416E60();

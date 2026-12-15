@@ -247,17 +247,7 @@ C_vt61E328* C_vt61E328::D_4347D0(int flags)
 
 // 0x4347F0 — stream ctor: base (0x407D50) then the 0x61E328 vptr; a3 != 0
 // loads the rest (0x4349F0).
-class T4347F0Base {
-public:
-    T4347F0Base(int a1, int a2, int a3);
-    ~T4347F0Base();
-    virtual void slot_000();
-};
-class C_vt61E328_4347F0 : public T4347F0Base {
-public:
-    C_vt61E328_4347F0(int a1, int a2, int a3);
-    int Load_4349F0(int a1, int a2);
-};
+#include "game/C_vt61E328_4347F0.hpp"
 MATCH_FUNC(0x4347F0)
 C_vt61E328_4347F0::C_vt61E328_4347F0(int a1, int a2, int a3)
     : T4347F0Base(a1, a2, 0)

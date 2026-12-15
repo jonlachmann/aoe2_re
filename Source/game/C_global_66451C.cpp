@@ -2285,11 +2285,7 @@ struct Msg42A9F0 {
     char b;
     char pad_a[2];
 };
-// local view kept: S438C00 is the class that defines 0x438C00 (game/C_cluster_438A00.cpp)
-class S438C00 {
-public:
-    int M_438C00();
-};
+#include "game/S438C00.hpp"   // 0x438C00 (game/C_cluster_438A00.cpp)
 
 // 0x42A9F0 — networked: mark this player 2 (0x433500), send message 0x51
 // with the command turn, then message 0x44 for the next three turns.
@@ -6024,10 +6020,7 @@ struct Msg432D70 {
 };
 
 // Screen reached through the panel system by name (0x6504E8).
-class T4F9890 {
-public:
-    void M_4F9890(int id, int player, int arg);
-};
+#include "ui/T4F9890.hpp"
 
 typedef void (__cdecl *Log3Fn_432D70)(int h, int lvl, const char* s);
 

@@ -119,32 +119,7 @@ void C_vt61DA40::M_41A3B0(int a1)
 // (50 8-byte slots, two ids, a point, five ids, flags). Constructor: ids
 // and the point (ctor 0x4BD7C0) as member initialisers, then the defaults.
 void __cdecl sub_4BE980(int fd, char* buf, int n);   // read
-struct P4116E0 {
-    int x, y, z;
-    P4116E0(int a, int b, int c);   // 0x4BD7C0
-};
-struct R4116E0 {
-    int id_0;                     // +0
-    unsigned char b_4;            // +4
-    unsigned char b_5;            // +5
-    char pad_6[2];
-};
-class S4116E0_4116E0 {
-public:
-    R4116E0 recs_0[0x32];         // +0x000
-    int field_190;                // +0x190
-    int field_194;                // +0x194
-    P4116E0 pt_198;               // +0x198
-    int field_1a4[5];             // +0x1A4
-    unsigned char field_1b8;      // +0x1B8
-    char pad_1b9[3];
-    int field_1bc;                // +0x1BC
-    int field_1c0;                // +0x1C0
-    unsigned char field_1c4;      // +0x1C4
-
-    S4116E0_4116E0();
-    void Load_411760(int fd);
-};
+#include "app/S4116E0_4116E0.hpp"
 MATCH_FUNC(0x4116E0)
 S4116E0_4116E0::S4116E0_4116E0() : field_190(-1), field_194(-1), pt_198(0, 0, 0)
 {

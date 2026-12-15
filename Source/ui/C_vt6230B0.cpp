@@ -131,18 +131,7 @@ void C_vt6230B0::slot03_4B9E00(int a1, int a2, int a3, int a4)
 // last two arguments, run the shared 0x4B88B0 initialiser with mode 1 and
 // zeros in the unused slots; on success store the +0x100/+0x104 pair from
 // a11/a12 and return 1. Named after the caller's view so its call binds here.
-class T4A57B0Scroll {
-public:
-    char pad_00[0x100];
-    int field_100;                // +0x100
-    int field_104;                // +0x104
-    char pad_108[0x1c8 - 0x108];
-    int field_1c8;                // +0x1C8
-    int field_1cc;                // +0x1CC
-    int Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     int a14);
-};
+#include "ui/T4A57B0Scroll.hpp"
 MATCH_FUNC(0x4B9E70)
 int T4A57B0Scroll::Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h,
                                 int a7, int a8, int a9, int a10, int a11,

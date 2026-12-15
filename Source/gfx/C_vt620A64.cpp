@@ -692,11 +692,11 @@ int C_vt620A64::Update_46B270()
 }
 #endif
 
-class T48F970 { public: int M_48F970(); };
+#include "app/S48F970Get.hpp"   // T48F970: the folded 0x48F970 getter
 MATCH_FUNC(0x46BB90)
 int C_vt620A64::M_46BB90()
 {
-    return ((T48F970*)g_6645c4->field_41c->players_4c[field_C8])->M_48F970();
+    return ((T48F970*)g_6645c4->field_41c->players_4c[field_C8])->Other_48F970();
 }
 
 #ifndef MATCHED_NATIVE

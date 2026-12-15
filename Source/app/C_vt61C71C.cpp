@@ -10,15 +10,10 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 extern float g_61c718;            // 9.92
 // Action base: 0x4095A0 load ctor.
-class BAct {
-public:
-    BAct(int fd, int a2, int a3);     // 0x4095A0
-    ~BAct();
-    virtual void V0();
-};
+#include "app/BActApp.hpp"
 // 0x402D50 — load ctor: base 0x4095A0(fd, a2, 1); the +0x40 flag is saved
 // from data version 9.92 on, else 1.
-class T_402D50 : public BAct {
+class T_402D50 : public BActApp {
 public:
     short type_04;                // +0x04
     char pad_06[0x40 - 6];
@@ -26,7 +21,7 @@ public:
     T_402D50(int fd, int a2);
 };
 MATCH_FUNC(0x402D50)
-T_402D50::T_402D50(int fd, int a2) : BAct(fd, a2, 1)
+T_402D50::T_402D50(int fd, int a2) : BActApp(fd, a2, 1)
 {
     this->type_04 = 3;
     if (g_6611fc >= g_61c718)

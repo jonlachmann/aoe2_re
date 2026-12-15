@@ -114,17 +114,7 @@ S41A0D0Triple C_vt61DA40::M_41A110()
 #ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
 // vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
-class B41A160 {
-public:
-    B41A160(int fd, int a2, int a3);   // 0x526920
-    ~B41A160();
-    virtual void V0();
-};
-class T_41A160 : public B41A160 {
-public:
-    T_41A160(int fd, int a2, int a3);
-    int Load_41A280(int fd, int a2);
-};
+#include "app/T_41A160.hpp"
 MATCH_FUNC(0x41A160)
 T_41A160::T_41A160(int fd, int a2, int a3)
     : B41A160(fd, a2, 0)

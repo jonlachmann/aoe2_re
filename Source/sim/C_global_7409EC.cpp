@@ -281,7 +281,9 @@ class T40E270 {
 public:
     int M_40E270(int a1, int a2, int a3);
 };
-class T422A80 {
+// The chat-log add 0x422A80 (Sr422A80::Add_422A80, 4 args) as this caller
+// declares it: the original pushes only (from, text) here.
+class T422A80Call2 {
 public:
     void M_422A80(int from, int text);
 };
@@ -290,7 +292,7 @@ void __cdecl sub_54E370(int a)
 {
 #ifndef MATCHED_NATIVE
     if ((char*)g_6645c4->M_41F840() == g_7409EC)
-        ((T422A80*)g_664524)->M_422A80(*(int*)(g_7409EC + 0x98), ((T40E270*)g_7409F0)->M_40E270(a, -1, 0));
+        ((T422A80Call2*)g_664524)->M_422A80(*(int*)(g_7409EC + 0x98), ((T40E270*)g_7409F0)->M_40E270(a, -1, 0));
 #endif
 }
 

@@ -96,11 +96,7 @@ public:
 // 0x526920 — load constructor (3 args): field defaults, vtable 0x627094, then
 // Load_526FD0(fd, owner) when `load`. Same vptr-view shape as 0x526890.
 extern char g_vt_627094;
-class C_vt627094_526920 {
-public:
-    void* vptr;
-    C_vt627094_526920* Init_526920(int fd, T627094Owner* o, int load);
-};
+#include "sim/C_vt627094_526920.hpp"
 MATCH_FUNC(0x526920)
 C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, T627094Owner* o, int load)
 {

@@ -67,8 +67,9 @@ struct T516RecList { int count_0; char pad_04[0xc - 4]; T516Rec* recs_c; };
 #include "engine-late/T5E5CF0Map.hpp"
 struct TSedAttrs { char pad_00[0x18]; float age_18; };
 class T514Tech { public: void Reset_59049C(); };
-// Player object (ui/C_vt622368.hpp; also what 0x41F840 returns).
-class T5E5CF0Player {
+// Player object (ui/C_vt622368.hpp; also what 0x41F840 returns) as the editor
+// reads it: float view position at +0x168 (engine-late's T5E5CF0Player reads it as int).
+class TSedPlayer {
 public:
     void Research_59FB00(int tech);
     void Set_4ACA10(unsigned short x, unsigned short y);
@@ -535,7 +536,7 @@ public:
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28();
     virtual void Gen_2c(int w, int h, char* name, int seed);       // +0x2C
-    void Gen_47C210(T5E5CF0Player* p, T514World* w, int type, int cw, int ch);
+    void Gen_47C210(TSedPlayer* p, T514World* w, int type, int cw, int ch);
     void SetArea_47F3F0(int x0, int y0, int x1, int y1);
     char GetSize_47F770(int* w, int* h);
     void M_47F7A0(int dir);
@@ -576,7 +577,7 @@ public:
     int Effs_5BF820();             // 0x5BF820 effect count
 };
 class TSedTrigList { public: TSedTrig* Get_5C06B0(int i); void Del_5C06D0(int i); int Count_5C05A0(); };
-struct T514World { char pad_00[0x34]; TSedMap* map_34; char pad_38[0x48 - 0x38]; short player_count_48; char pad_4a[2]; class T5E5CF0Player** players_4c; short entry_count_50; char pad_52[0x6c - 0x52]; T514Scn* scn_6c;
+struct T514World { char pad_00[0x34]; TSedMap* map_34; char pad_38[0x48 - 0x38]; short player_count_48; char pad_4a[2]; class TSedPlayer** players_4c; short entry_count_50; char pad_52[0x6c - 0x52]; T514Scn* scn_6c;
                    char pad_70[0x298 - 0x70]; TSedTrigList* trig_298; };
 // 0x506270 — fetch display string `id` into `dst` (`len` bytes); forwards to
 // the panel string lookup 0x4A2140 (thiscall, this passes through).
@@ -606,7 +607,7 @@ class T523A40Panel : public C_vt621F6C {
 public:
     T523A40Panel(TField20Obj* area, C_vt621F6C* parent, int c0, int c1, int c2,
                  T51E7F0Entry* shape, T51E7F0Entry** icons, int a8);
-    void Set_523AD0(T516Unit* unit, T5E5CF0Player* p);
+    void Set_523AD0(T516Unit* unit, TSedPlayer* p);
     char pad_f8[0x970 - 0xf8];
 };
 
@@ -1005,7 +1006,7 @@ public:
 // Game object fields read here (app/C_vt61DF78.hpp pads).
 struct TSedGame { char pad_00[0x48]; int field_48; int pad_4c; int field_50; char pad_54[0x42e - 0x54]; short field_42e; };
 #define SEDGAME ((TSedGame*)g_6645c4)
-#define SEDPL ((T5E5CF0Player*)g_6645c4->M_41F840())
+#define SEDPL ((TSedPlayer*)g_6645c4->M_41F840())
 class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
 extern unsigned char g_664544;
 extern "C" int __cdecl sub_5FD067(const char* s);                // atoi
@@ -6200,7 +6201,7 @@ int C_scr_sed::Setup_513A90(int load, int unused, int mode, int w, int h, int pr
         }
         else
         {
-            SetCiv_5145C0(i, g_6645c4->field_41c->players_4c[i]->civ_155);
+            SetCiv_5145C0(i, ((TSedPlayer*)g_6645c4->field_41c->players_4c[i])->civ_155);
             SetAge_514730(i, 3);
         }
     }
@@ -6489,7 +6490,7 @@ int C_scr_sed::SetCiv_5145C0(int player, int civ)
         TSedCiv* c = (TSedCiv*)g_6645c4->field_41c->entries_54[civ];
         if (c)
         {
-            T5E5CF0Player* p = g_6645c4->field_41c->players_4c[player];
+            TSedPlayer* p = (TSedPlayer*)g_6645c4->field_41c->players_4c[player];
             if (p && p->civ_155 != civ)
             {
                 int i;
@@ -6544,7 +6545,7 @@ int C_scr_sed::SetAge_514730(int player, int age)
 #ifndef MATCHED_NATIVE
     if (player >= 0 && player <= g_6645c4->field_41c->player_count_48)
     {
-        T5E5CF0Player* p = g_6645c4->field_41c->players_4c[player];
+        TSedPlayer* p = (TSedPlayer*)g_6645c4->field_41c->players_4c[player];
         if (p)
         {
             int civ = ((S4CEDA0*)field_eb4->scn_6c)->Get_4CEDA0(player == 0 ? 8 : player - 1);
@@ -6895,7 +6896,7 @@ int C_scr_sed::M_5152D0()
         sub_5F90B0(field_ad8);
         field_ad8 = 0;
     }
-    field_b44 = (short)(M_5154F0((T5E5CF0Player*)p, field_8f0) + 1);
+    field_b44 = (short)(M_5154F0((TSedPlayer*)p, field_8f0) + 1);
     field_ad8 = 0;
     field_ad8 = (TSedRec*)sub_5F8FF0(field_b44, 0x66);
     if (field_ad8 == 0)
@@ -6937,7 +6938,7 @@ done:
 // filter `mode` (1..4: unit/building groups by type, id and +0x1B1; any
 // other mode counts every live type).
 MATCH_FUNC(0x5154F0)
-int C_scr_sed::M_5154F0(T5E5CF0Player* p, int mode)
+int C_scr_sed::M_5154F0(TSedPlayer* p, int mode)
 {
     int count;
     int i;
@@ -7006,7 +7007,7 @@ int C_scr_sed::M_5154F0(T5E5CF0Player* p, int mode)
 struct T515780Master { char pad_00[8]; char* name_8; short str_c; };
 extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
                                    int (__cdecl* cmp)(const void*, const void*));   // qsort
-#define PL515780 ((T5E5CF0Player*)p)
+#define PL515780 ((TSedPlayer*)p)
 #define UNIT515780 ((T515780Master*)PL515780->units_74[i])
 #define FILL515780()                                                        \
     r = &recs[n];                                                           \
@@ -7204,7 +7205,7 @@ int C_scr_sed::M_516220(int player)
                 int i;
                 for (i = 0; i < l->count_0; i++)
                 {
-                    T516Unit* u = w->players_4c[player]->units_74[l->recs_c[i].id_0];
+                    T516Unit* u = ((TSedPlayer*)w->players_4c[player])->units_74[l->recs_c[i].id_0];
                     if (u && (u->type_4 == 0x50 || u->type_4 == 0x46))
                         l->recs_c[i].owner_4 = player;
                     w = g_6645c4->field_41c;
@@ -8836,7 +8837,7 @@ int C_scr_sed::M_519890()
         sub_5F90B0(field_89c);
         field_89c = 0;
     }
-    field_8a0 = M_5154F0((T5E5CF0Player*)p, field_8f4) + 1;
+    field_8a0 = M_5154F0((TSedPlayer*)p, field_8f4) + 1;
     field_89c = 0;
     field_89c = (TSedRec*)sub_5F8FF0(field_8a0, 0x66);
     if (!field_89c)
@@ -8858,7 +8859,7 @@ int C_scr_sed::M_519890()
 // switch spelling with `break` merges the two 3s under SP5) but VC6 then
 // constant-propagates it to `mov eax,3`. Tried goto to a second `return mode`,
 // a void inline + outer return, `mode + 0`, dead stores.
-static inline int Mode5199A0(T5E5CF0Player* p, int id, int& mode)
+static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
 {
     for (int i = 0; i < p->count_70; i++)
     {
@@ -8908,7 +8909,7 @@ WIP_FUNC(0x5199A0)
 int C_scr_sed::Mode_5199A0(int id)
 {
     int mode = 1;
-    T5E5CF0Player* p = SEDPL;
+    TSedPlayer* p = SEDPL;
     if (!p)
         return 0;
     if (p->count_70 < 1)

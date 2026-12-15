@@ -326,7 +326,7 @@ public:
     void Hide_515210();
     void Show_515270();
     int M_5152D0();
-    int M_5154F0(class T5E5CF0Player* p, int mode);
+    int M_5154F0(class TSedPlayer* p, int mode);
     void M_515F00();
     void FillList_515F40(int mode);
     void M_506270(char* dst, int id, int len);              // 0x506270

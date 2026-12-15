@@ -2719,20 +2719,9 @@ int C_vt622060::M_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4, int x,
 }
 #pragma function(strcpy)
 
-// 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte sibling
-// (ctor 0x4B9D20) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters.
-class T4A5480Scroll {
-public:
-    T4A5480Scroll();
-    int Setup_4B88B0(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, void* a13,
-                     int a14, int a15);
-    void M_4B8C30(int shape, int a2, int a3, int a4, int a5);
-    void M_4B8C70(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x1c8 - 0xe0];
-};
+// 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
+// (ctors 0x4B9D20 / 0x4B9E20) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters.
+#include "ui/T4A57B0Scroll.hpp"   // T4A5480Scroll, T4A57B0Scroll
 class T4A5640Scroll : public T4A5480Scroll {
 public:
     T4A5640Scroll();
@@ -2800,15 +2789,8 @@ int C_vt622060::M_4A5640(int a1, T4A5640Scroll** out, int a3,
     return 1;
 }
 
-// 0x1D0-byte scroll panel created by 0x4A57B0 (ctor 0x4B9E20, setup 0x4B9E70).
-class T4A57B0Scroll : public T4A5480Scroll {
-public:
-    T4A57B0Scroll();
-    int Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     int a14);
-    char pad_1c8[0x1d0 - 0x1c8];
-};
+// 0x1D0-byte scroll panel created by 0x4A57B0 (ctor 0x4B9E20, setup 0x4B9E70):
+// T4A57B0Scroll, ui/T4A57B0Scroll.hpp.
 
 // 0x4A57B0 — slot +0x148: 0x4A5640 for the 0x4B9E20 scroll panel.
 MATCH_FUNC(0x4A57B0)
@@ -2834,20 +2816,7 @@ int C_vt622060::M_4A57B0(int a1, T4A57B0Scroll** out, int a3, int a4,
 }
 
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
-class T4A5920Ctl {
-public:
-    T4A5920Ctl();
-    int Setup_4B8040(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10);
-    void M_4B8160(int a1, int a2);
-    void M_4B81A0(int a1, int a2);
-    void M_4B8440(int a1);
-    void M_4B84A0(int a1, int a2, int a3);
-    void M_4B84F0(T51E7F0Entry* pic);
-    char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x244 - 0xe0];
-};
+#include "ui/T4A5920Ctl.hpp"
 
 // 0x4A5920 — slot +0x150: create the 0x244-byte control (setup a3/a4),
 // range a9..a10 step a11 (0x4B84A0) or a single value a9 (0x4B8440), the

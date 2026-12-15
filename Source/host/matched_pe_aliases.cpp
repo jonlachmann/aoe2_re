@@ -145,10 +145,7 @@ public:
 
 // Td410840: see app/S410840.hpp
 
-class T4060A0 {
-public:
-    bool Other_4060A0();
-};
+#include "app/T4060A0.hpp"
 
 #include "sim/C_vt627428.hpp"
 
@@ -287,7 +284,7 @@ void T4A08C0::Other_4A08C0(int a1)
 void Td410840::Other_410840()
 { ((S410840*)this)->M_410840(); }
 
-bool T4060A0::Other_4060A0()
+unsigned char T4060A0::Other_4060A0()
 { return ((S4060A0*)this)->Check_4060A0(); }
 
 float C_vt627428::Sub_48E2D0()

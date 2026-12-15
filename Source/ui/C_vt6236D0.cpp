@@ -26,11 +26,7 @@ public:
     char Place_4C2B50(S4C2610Rec r);
     float M_4C2A00(int t, int x, int y);   // 0x4C2A00 (thiscall at this site)
 };
-class RmMap_4C2790 {
-public:
-    unsigned char Check_4C2790(unsigned char terr, int x, int y, int radius,
-        unsigned char need, unsigned char minElev);
-};
+#include "ui/RmMap_4C2790.hpp"
 
 extern int __cdecl sub_5FCA45();   // rand
 

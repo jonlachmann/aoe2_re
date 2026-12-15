@@ -862,10 +862,7 @@ int S44GetBulk::Get_440730()
     return *(int*)((char*)this + 0xf0);
 }
 
-class S45SetBulk {
-public:
-    void SetByte_45AF60(unsigned char v);
-};
+#include "gfx/S45SetBulk.hpp"
 
 MATCH_FUNC(0x45AF60)
 void S45SetBulk::SetByte_45AF60(unsigned char v)

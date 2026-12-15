@@ -63,10 +63,7 @@ public:
 // 0x411A30 — install the vtable at 0x61D704 and forward to 0x4114F0.
 
 // 0x4089C0 — boolean test on the helper result through the pointer at +0x130.
-class T4060A0 {
-public:
-    unsigned char Other_4060A0();
-};
+#include "app/T4060A0.hpp"
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -120,17 +117,7 @@ C_vt61CE24* C_vt61CE24::D_407D30(int flags)
 #ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
-class B407D50 {
-public:
-    B407D50(int fd, int a2, int a3);  // 0x48C0B0
-    ~B407D50();
-    virtual void V0();
-};
-class T_407D50 : public B407D50 {
-public:
-    T_407D50(int fd, int a2, int a3);
-    int Load_407ED0(int fd, int a2);
-};
+#include "app/T_407D50.hpp"
 MATCH_FUNC(0x407D50)
 T_407D50::T_407D50(int fd, int a2, int a3) : B407D50(fd, a2, 0)
 {

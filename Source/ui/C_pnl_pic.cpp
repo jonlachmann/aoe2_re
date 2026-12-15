@@ -117,43 +117,7 @@ class T4A5920Shape {
 public:
     char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
 };
-class T4A5920Ctl {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void SetPos_0C(int x, int y, int w, int h);   // +0x0C
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual int Redraw_20(int v);                          // +0x20
-    char pad_04[0x0c - 0x04];
-    int field_0c;                 // +0x0C x
-    int field_10;                 // +0x10 y
-    char pad_14[0x1fc - 0x14];
-    int field_1fc;                // +0x1FC resource id
-    int field_200;                // +0x200
-    int field_204;                // +0x204
-    int field_208;                // +0x208
-    int field_20c;                // +0x20C shape valid
-    void* field_210;              // +0x210
-    T4A5920Shape* field_214;      // +0x214 shape
-    int field_218;                // +0x218 current frame
-    int field_21c;                // +0x21C animate gate
-    int field_220;                // +0x220 first frame
-    int field_224;                // +0x224 last frame
-    int field_228;                // +0x228 frame interval
-    int field_22c;                // +0x22C last tick
-    char pad_230[0x23c - 0x230];
-    unsigned char field_23c;      // +0x23C
-    unsigned char field_23d;      // +0x23D
-    void M_4B83D0();              // release (C_pnl_pic)
-    void M_4B8160(int a1, int a2);
-    void M_4B81A0(int a1, int a2);
-    void M_4B8440(int a1);
-    void M_4B84A0(int a1, int a2, int a3);
-};
+#include "ui/T4A5920Ctl.hpp"
 extern int (__cdecl *g_61C3C8)();
 
 // 0x4B8160 — release the old picture and adopt the external shape a1 with
@@ -250,12 +214,7 @@ extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void* __cdecl sub_5F8F80(unsigned int size);
 extern int __cdecl sub_4BE980(int a1, void* dst, int n);
 extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
-class S4A9F20 {
-public:
-    char pad_00[20];
-    int field_14;
-    int Round_4A9F20();
-};
+#include "ui/S4A9F20.hpp"
 extern int __cdecl sub_5FCB40(void* dst, void* src, int n);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern void __cdecl FreeGlobal_446E70(void* p);

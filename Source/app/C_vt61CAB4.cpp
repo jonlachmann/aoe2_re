@@ -83,17 +83,12 @@ public:
     virtual void Vt_3();
     virtual void Vat_10();
 };
-class T4058C0Target {
-public:
-    char pad_00[8];
-    N405860* field_8;
-    void Clear_405860();
-};
+#include "app/T4058C0Target.hpp"
 
 MATCH_FUNC(0x405860)
 void T4058C0Target::Clear_405860()
 {
-    N405860* n = field_8;
+    N405860* n = (N405860*)field_08;
     while (n != 0) {
         ((T405860*)n->obj_0)->Vat_10();
         n = n->next_4;

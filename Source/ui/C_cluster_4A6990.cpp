@@ -16,13 +16,7 @@ extern int g_66f63c;
 // Both +0x30 stores survive in the original and the counter bump is
 // load/inc/store rather than `inc [mem]`: a volatile field_30 reproduces both
 // (dead-store elimination and the read-modify-write fold both stop at it).
-class S4A6930 {
-public:
-    int id_0;
-    int field_4[11];
-    volatile int field_30;
-    S4A6930* Init_4A6930();
-};
+#include "ui/S4A6930.hpp"
 MATCH_FUNC(0x4A6930)
 S4A6930* S4A6930::Init_4A6930()
 {

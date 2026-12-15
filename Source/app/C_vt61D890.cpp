@@ -635,12 +635,7 @@ void C_vt61D890::Save_412080(int fd)
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_6611fc;
 extern float g_61d98c, g_61d988, g_61d984, g_61d980, g_61d97c, g_61d978, g_61d974;
-class S4116E0_4116E0 {
-public:
-    S4116E0_4116E0();             // 0x4116E0
-    void Load_411760(int fd);     // 0x411760
-    char pad_000[0x1c8];
-};
+#include "app/S4116E0_4116E0.hpp"
 class T412530 : public C_vt61D890 {
 public:
     void Load_412530(int fd);
@@ -2202,7 +2197,7 @@ static inline S413World* W419B20(S413Obj* u) { return u->owner_0c->world_8c; }
 // other way, random when the sum is ~0, or toward the +0x16C home when it's
 // more than 5 away in mode 1 (slot +0x98).
 extern int g_772250[5];
-struct T586330Row { int id; unsigned char n; char pad_5[3]; };
+#include "sim/T586330Row.hpp"
 extern T586330Row* g_772264[5];
 class T416610Act { public: int Get_5BF820(); };
 // WIP: one SIB operand order in the first loop's inlined At(): orig

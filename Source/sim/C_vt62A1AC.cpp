@@ -222,7 +222,7 @@ int C_vt62A1AC::Handles_586300(Obj62A1AC* o)
 // (above 5 unless a; above 2 when inactive) and unreachable ones; the lowest
 // max hp - hp / workers wins per band. -1 when none (or r is 0).
 extern int g_772250[5];
-struct T586330Row { int id; unsigned char n; char pad_5[3]; };
+#include "sim/T586330Row.hpp"
 extern T586330Row* g_772264[5];
 struct T586330Type { char pad_00[0x16]; short class_16; char pad_18[0x2a - 0x18]; short s2a; };
 struct T586330Obj {

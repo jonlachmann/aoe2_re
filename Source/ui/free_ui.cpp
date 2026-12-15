@@ -151,27 +151,15 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 }
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
-class S4A9F20 {
-public:
-    char pad_00[20];
-    int field_14;                 // +20
-
-    char Round_4A9F20();
-};
+#include "ui/S4A9F20.hpp"
 
 MATCH_FUNC(0x4A9F20)
-char S4A9F20::Round_4A9F20()
+int S4A9F20::Round_4A9F20()
 {
     return (this->field_14 + 3) & ~3;
 }
 
-class S488310 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    S488310* Init_488310(int a, int b, int c);
-};
+#include "ui/S488310.hpp"
 
 MATCH_FUNC(0x488310)
 S488310* S488310::Init_488310(int a, int b, int c)

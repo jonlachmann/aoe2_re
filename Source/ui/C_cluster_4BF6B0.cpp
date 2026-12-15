@@ -728,21 +728,7 @@ char C_cluster_4BF6B0::M_4C26C0(int x, int y, unsigned char terrain, unsigned ch
 // The row pointer lives in the outer for: `p = &rows[y0][x0], j = y0` init and
 // `j++, p = &rows[j][x0]` step (VC6 then loads the next row before the test,
 // as orig); the box bounds are shared function-scope locals.
-struct RmTile_4C2790 {
-    char pad0[4];
-    unsigned char b4;   // +4
-    unsigned char b5;   // +5 terrain
-    unsigned char b6;   // +6 elevation
-    char pad7[0x1c - 7];
-};
-class RmMap_4C2790 {
-public:
-    char pad0[0x10];
-    RmTile_4C2790** rows; // +0x10
-    int w;                // +0x14
-    int h;                // +0x18
-    unsigned char Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev);
-};
+#include "ui/RmMap_4C2790.hpp"
 MATCH_FUNC(0x4C2790)
 unsigned char RmMap_4C2790::Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev)
 {

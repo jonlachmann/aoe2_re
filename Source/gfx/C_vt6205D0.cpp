@@ -182,16 +182,7 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
 // 0x45D110 — load constructor: base load ctor 0x41A160(fd, a2, 0), clear the
 // fields, with a3 the 0x45D520 load; then read the saved target id, the
 // colour bytes, type, owner, and (data 7.06 / 9.09 on) the mask and radius.
-class C_vt6205D0_LBase {
-public:
-    C_vt6205D0_LBase(int fd, int a2, int a3);   // 0x41A160
-    ~C_vt6205D0_LBase();                         // 0x41A150
-    virtual void vslot_00();
-};
-class C_vt6205D0_Ctor_45D110 : public C_vt6205D0_LBase {
-public:
-    C_vt6205D0_Ctor_45D110(int fd, int a2, int a3);
-};
+#include "gfx/C_vt6205D0_Ctor_45D110.hpp"
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 MATCH_FUNC(0x45D110)

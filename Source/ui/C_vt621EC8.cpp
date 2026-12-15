@@ -162,13 +162,13 @@ S499E40Value* S499E40::Find_499E40(int key)
 // (fd, a3, 1). Written void: the original leaves the new object in eax only
 // as the ctor's return (no zeroing on the default/null paths).
 #ifndef MATCHED_NATIVE
-class C_vt627094_526920 { public: C_vt627094_526920(int fd, int a2, int a3); char pad[0xa4]; };
-class T_41A160 { public: T_41A160(int fd, int a2, int a3); char pad[0xa8]; };
-class C_vt6205D0_Ctor_45D110 { public: C_vt6205D0_Ctor_45D110(int fd, int a2, int a3); char pad[0xcc]; };
-class C_vt621A28_Ctor_48C0B0 { public: C_vt621A28_Ctor_48C0B0(int fd, int a2, int a3); char pad[0x12c]; };
-class C_vt621518_487970 { public: C_vt621518_487970(int fd, int a2, int a3); char pad[0x180]; };
-class T_407D50 { public: T_407D50(int fd, int a2, int a3); char pad[0x138]; };
-class C_vt61E328_4347F0 { public: C_vt61E328_4347F0(int fd, int a2, int a3); char pad[0x170]; };
+#include "sim/C_vt627094_526920.hpp"        // type 10
+#include "app/T_41A160.hpp"                 // type 20
+#include "gfx/C_vt6205D0_Ctor_45D110.hpp"   // type 25
+#include "ui/C_vt621A28_Ctor_48C0B0.hpp"    // type 30
+#include "ui/C_vt621518_487970.hpp"         // type 60
+#include "app/T_407D50.hpp"                 // type 40
+#include "game/C_vt61E328_4347F0.hpp"       // type 50
 #endif
 MATCH_FUNC(0x499E70)
 void C_vt621EC8::Create_499E70(unsigned char kind, int fd, int a3)

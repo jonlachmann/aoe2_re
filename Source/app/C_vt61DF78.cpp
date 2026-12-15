@@ -56,11 +56,7 @@ extern "C" int cv_e070_preset_entries = 0;
 extern "C" int cv_cfg_sound = 0;
 
 // Constructors/methods the menu-screen bodies call (mangled owner symbols).
-class S47C4Screen {
-public:
-    int M_425750(int hwnd, int cfg, int obj664524,
-                 int b0, int b1, int b2, int b3);
-};
+#include "game/S47C4Screen.hpp"   // native path of 0x41DE50 calls M_425750
 #include "game/C_cluster_423AC0.hpp"
 #include "game/C_cluster_424BC0.hpp"   // S424BC0
 #include "game/C_global_66451C.hpp"   // comm object (+0x1B0)
