@@ -518,7 +518,8 @@ extern int g_66e3f4;
 extern float g_620b10;
 void Scan_48BAF0(C_vt61CE24* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
-WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain)
+static inline float Z46B270(const Vector3& v) { return v.z; }
+WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
 int C_vt620A64::Update_46B270()
 {
     if (!ids_D8 || count_D0 < 1)
@@ -671,7 +672,7 @@ int C_vt620A64::Update_46B270()
             u->UseC8_4921D0();
             Vector3 d;
             d = u->Position_407CB0() - *(Vector3*)&recs_DC[i].c_24;
-            recs_DC[i].b_18.z -= (float)sqrt(d.x * d.x + d.z * d.z);
+            recs_DC[i].b_18.z -= (float)sqrt(d.x * d.x + Z46B270(d) * Z46B270(d));
             *(Vector3*)&recs_DC[i].c_24 = u->Position_407CB0();
         }
     }
@@ -1048,7 +1049,9 @@ int* C_vt620A64::Count_46C750(int i)
 // W8 (71 -> 67): an `st` stance local in the no-target arm inlines its return-0 blocks as in
 // the original, but VC6 then keeps d on the x87 stack (orig: fstp to the id home, fld per
 // test) and the t-arm's 15.0 test is no longer cross-jumped. Arms swapped, nested ifs,
-// else-if chain, d at function scope, a copy local: no fix.
+// else-if chain, d at function scope, a copy local: no fix. W9: a switch on the
+// stance in the no-target arm gives a sub/dec chain (orig: cmp edi,2 / cmp edi,1 /
+// test edi), 69.
 WIP_FUNC(0x46C770)
 int C_vt620A64::InRange_46C770(int id, int targetId)
 {
@@ -1134,6 +1137,7 @@ extern unsigned int g_620960;
 // world pointer in ebx (original edi). Tried: Z() accessor (gives the fld
 // st(0) square), inline Len helpers (const&, by value, member), separate ifs
 // with goto, (float) casts. Block-scoped z fixes the frame (stance home).
+// W9: swapping the summands in one test (x*x + Z*Z) is canonicalised, still CSE'd.
 WIP_FUNC(0x46C980)
 void C_vt620A64::M_46C980(int stance)
 {
@@ -3308,90 +3312,102 @@ extern int g_66d4c0[];
 // at the target (0x471E30 when range >= 7, else plan through the world +0x1E4
 // planner 0x43FAC0 and 0x471E30/0x471F60). Then follow-up checks on +0xFC.
 // Real size 1064 (catalog 916; tails 0x471234/0x47128F are fragments).
-// WIP: logic reconstructed; far off (~400 lines): orig keeps 1 in ebp and t
-// in esi, reloads rank->f1c per use (ours caches it with fst), different
-// branch layout. Needs a top-down pass.
+// WIP (W9: 384 -> 27 instructions; logic re-checked against the asm, no bugs):
+// what fixed it: the whole body nested under `if (pending_F4 != 1)` / `if (lead)`
+// with one final `return 0` (gives the shared return-0 epilogue after the none
+// block), `t = 0` in the else arm instead of `goto none`, the `(float)(r * 1.0)`
+// radius args (rank in ebp, t split around the rep movsd), `int* ids` local,
+// `Vector3 d; d = ...` with x*x + z*z, unsigned `> 0` flag tests, the
+// `unsigned* f` clear, p declared before r. Left: three x87 scheduling slips
+// around the radius fld/fstp (InRange `mov ecx,ebp` before the fstp, Plan
+// `lea esi` before the fstp, `n` home store after `fnstsw` instead of after
+// `fcomp`). `(float)(double)r` instead of `* 1.0`: 193.
 #pragma intrinsic(memcpy)
 WIP_FUNC(0x470EA0)
 int C_vt620A64::Step_470EA0(int* done)
 {
-    if (pending_F4 == 1)
-        return 0;
-    C_vt61CE24* lead = World()->GetObject_5EA420(ids_D8[0]);
-    if (lead == 0)
-        return 0;
-    C_vt61CE24* t;
-    if (field_350 == 1)
-        t = World()->GetObject_5EA420(target_34C);
-    else {
-        TUGEffect* e = (TUGEffect*)World()->FindEffect_5EB0F0(target_34C);
-        if (e == 0 || e->count_d0 <= 0)
-            goto none;
-        t = World()->GetObject_5EA420(e->ids_d8[0]);
-    }
-    if (t == 0) {
-    none:
-        float r = range_360;
-        Vector3 p = *(Vector3*)pos_354;
-        Reset_471BE0();
-        M_46DEF0(0, p.x, p.z, r, 0);
-        *done = 1;
-        return 0;
-    }
-    T5E2CF0Obj1E4* planner = *(T5E2CF0Obj1E4**)((char*)World() + 0x1e4);
-    for (int k = 0; k < 4; k++) {
-        C_cluster_469D80* rk = ranks_174.Find_46A500(k);
-        if (rk == 0 || rk->count_C <= 0 || !(rk->radius_1c > 0.0f))
-            continue;
-        if (rk->InRange_469E10(t, rk->radius_1c, g_6209d8) == 0)
-            continue;
-        int n = rk->count_C;
-        memcpy(g_66d4c0, rk->ids_14, n * 4);
-        if (rk->radius_1c >= 7.0f)
-            Order_471E30(g_66d4c0, n, t->id_04, 1);
-        else {
-            TFormSaved* sv = (TFormSaved*)saved_340;
-            planner->Plan_43FAC0(this, g_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, rk->radius_1c);
-            if (sv->count_00 <= 0)
-                Order_471E30(g_66d4c0, n, t->id_04, 1);
-            else
-                Order_471F60(sv, g_66d4c0, n);
-        }
-    }
-    if (field_350 == 1) {
-        Vector3 d = t->Position_407CB0() - *(Vector3*)pos_354;
-        if ((float)sqrt(d.z * d.z + d.x * d.x) > 1.0f) {
-            char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
-            if (c != 0xf && !(c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d != 0)) {
-                M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
-                return 0;
+    if (pending_F4 != 1) {
+        C_vt61CE24* lead = World()->GetObject_5EA420(ids_D8[0]);
+        if (lead != 0) {
+            C_vt61CE24* t;
+            if (field_350 == 1)
+                t = World()->GetObject_5EA420(target_34C);
+            else {
+                TUGEffect* e = (TUGEffect*)World()->FindEffect_5EB0F0(target_34C);
+                if (e == 0 || e->count_d0 <= 0)
+                    t = 0;
+                else {
+                    int* ids = e->ids_d8;
+                    t = World()->GetObject_5EA420(ids[0]);
+                }
             }
-            M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
-            return 0;
+            if (t == 0) {
+                Vector3 p = *(Vector3*)pos_354;
+                float r = range_360;
+                Reset_471BE0();
+                M_46DEF0(0, p.x, p.z, r, 0);
+                *done = 1;
+            } else {
+                T5E2CF0Obj1E4* planner = *(T5E2CF0Obj1E4**)((char*)World() + 0x1e4);
+                for (int k = 0; k < 4; k++) {
+                    C_cluster_469D80* rk = ranks_174.Find_46A500(k);
+                    if (rk == 0 || rk->count_C <= 0 || !(rk->radius_1c > 0.0f))
+                        continue;
+                    if (rk->InRange_469E10(t, (float)(rk->radius_1c * 1.0), g_6209d8) == 0)
+                        continue;
+                    int n = rk->count_C;
+                    memcpy(g_66d4c0, rk->ids_14, n * 4);
+                    if (rk->radius_1c >= 7.0f)
+                        Order_471E30(g_66d4c0, n, t->id_04, 1);
+                    else {
+                        TFormSaved* sv = (TFormSaved*)saved_340;
+                        planner->Plan_43FAC0(this, g_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, (float)(rk->radius_1c * 1.0));
+                        if (sv->count_00 <= 0)
+                            Order_471E30(g_66d4c0, n, t->id_04, 1);
+                        else
+                            Order_471F60(sv, g_66d4c0, n);
+                    }
+                }
+                if (field_350 == 1) {
+                    Vector3 d;
+                    d = t->Position_407CB0() - *(Vector3*)pos_354;
+                    if ((float)sqrt(d.x * d.x + d.z * d.z) > 1.0f) {
+                        char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
+                        if (c != 0xf && !(c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d != 0)) {
+                            M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
+                            return 0;
+                        }
+                        M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
+                        return 0;
+                    }
+                }
+                if (Done_488680() == 1)
+                    *done = 1;
+                else if (M_4886C0() == 0)
+                    flags_FC |= g_620964;
+                if (((T52B460Target*)t)->Method_52B510(*(int*)&pos_04[0], *(int*)&pos_04[2], *(int*)&pos_04[1]) <= range_360) {
+                    slot_32();
+                    flags_FC |= g_620964;
+                }
+                if ((flags_FC & g_620964) > 0 && (g_620968 & flags_FC) > 0) {
+                    {
+                        unsigned* f = &flags_FC;
+                        *f &= ~g_620968;
+                    }
+                    int n = count_D0;
+                    memcpy(g_66d4c0, ids_D8, n * 4);
+                    TFormSaved* sv = (TFormSaved*)saved_340;
+                    planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, range_360);
+                    if (sv->count_00 <= 0)
+                        Order_471E30(g_66d4c0, n, t->id_04, 1);
+                    else
+                        Order_471F60(sv, g_66d4c0, n);
+                    return 1;
+                }
+            }
         }
     }
-    if (Done_488680() == 1)
-        *done = 1;
-    else if (M_4886C0() == 0)
-        flags_FC |= g_620964;
-    if (((T52B460Target*)t)->Method_52B510(*(int*)&pos_04[0], *(int*)&pos_04[2], *(int*)&pos_04[1]) <= range_360) {
-        slot_32();
-        flags_FC |= g_620964;
-    }
-    if ((flags_FC & g_620964) == 0)
-        return 0;
-    if ((g_620968 & flags_FC) == 0)
-        return 0;
-    flags_FC &= ~g_620968;
-    int n = count_D0;
-    memcpy(g_66d4c0, ids_D8, n * 4);
-    TFormSaved* sv = (TFormSaved*)saved_340;
-    planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, range_360);
-    if (sv->count_00 <= 0)
-        Order_471E30(g_66d4c0, n, t->id_04, 1);
-    else
-        Order_471F60(sv, g_66d4c0, n);
-    return 1;
+    return 0;
 }
 #pragma function(memcpy)
 
@@ -3417,6 +3433,11 @@ int C_vt620A64::Step_470EA0(int* done)
 // both spellings canonicalise the same) and eax/ecx picks in the
 // `flags |= 0x620964` arms. The three-arm in-place block, indexed slot loop
 // and `int id = e->ids_D8[0]` fixed the t/e register roles. permute: no gain.
+// W9 (119 -> 108): a `lost:` label on the clear arm's tail with `goto lost` from
+// the walk arm (layout now clear / walk / tail; orig clear / tail / walk-jmp-back);
+// `if (count <= 0) goto walk` with walk after the tail gets inverted by VC6 (123).
+// A dead early `unsigned gm = g_620964;` does not flip the `test` operand order.
+// Walk arm first with its own full tail (`if (count <= 0) {...return 0;}`): no merge, 203.
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {
@@ -3439,6 +3460,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
                     sl[i].kind_2c = 0;
             }
             Reset_471BE0();
+        lost:
             M_46C980(active_stance_F8);
             *done = 0;
             return 0;
@@ -3447,9 +3469,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
         Vector3 p = *(Vector3*)pos_354;
         Reset_471BE0();
         M_46DEF0(0, p.x, p.z, r, 0);
-        M_46C980(active_stance_F8);
-        *done = 0;
-        return 0;
+        goto lost;
     }
     float dist = 3.4028235e38f;
     if (t && field_350 == 1) {
@@ -3818,7 +3838,9 @@ int C_vt620A64::Index_472440(int id)
 // -1, Reset(int) — no fix. Also the `vals == 0` fail block and the new[] fail
 // free(ids) sit inline before the success path in the original (ours: at the end).
 // W8: expanded Reset stores, a record pointer, ids store after Reset, a goto-ok
-// layout: all worse.
+// layout: all worse. W9: explicit else arms (vals-fail / success, recs / free(ids)):
+// no change. Note the -1/base diffs are only in the two Reset loops; the new[]
+// ctor loop (TUGVec ctors + Reset) already gets base +0x14 and `or edx,-1`.
 WIP_FUNC(0x472470)
 int C_vt620A64::Grow_472470(int n)
 {

@@ -1042,5 +1042,50 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x46FA60": {
+  "file": "Source/gfx/C_vt620A64.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "t/i ebx/ebp swap; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x585060": {
+  "file": "Source/sim/C_vt62A0C0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "scratch round-robin offset only (eax/edx vptr picks)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x472470": {
+  "file": "Source/gfx/C_vt620A64.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "base offset +0x14 vs +8, -1 register in Reset loops, fail-block layout; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x46C980": {
+  "file": "Source/gfx/C_vt620A64.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "VC6 CSEs the sqrt across the three tests; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x488930": {
+  "file": "Source/gfx/C_vt620A64.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "large body: frame layout, register picks, cross-jumps (see note)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

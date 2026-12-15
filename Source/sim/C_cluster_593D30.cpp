@@ -57,6 +57,10 @@ extern T593D50Game* g_6645c4_593D50;
 // return-0 epilogues and pushes ebp at entry instead of after the effect
 // check), effect pointer in ebp (original spills it to +0x20), and the inner
 // command-2 arms (original evaluates w4 == 1 then makes one call).
+// W9: the first M_462B20 arg is int-typed in the original (`movsx eax,[eax+0x2a]`;
+// ours `mov cx`): an `int eid` local gives the movsx but 153 overall. Tried ci set
+// inside the loop (coalesced, no change), an inline FindCiv returning -1 (170),
+// using i after the loop (no change).
 WIP_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {

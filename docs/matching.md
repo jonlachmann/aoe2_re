@@ -1166,3 +1166,10 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   (logic bug; 145 -> 43 from the fix alone). 4 unused frame bytes above a point local can be a
   16-byte point type. In a bool function `return f() ? true : false;` gives test/setne; `!= 0` and
   `(bool)` give neg/sbb/neg.
+- Single-exit nesting: a shared return-0 epilogue in mid-function that falls straight into the
+  "else" code comes from nesting the body under `if (ok)` blocks with one final `return 0`; write
+  `if (!t) {A} else {B}`, not `if (!t) {A; return 0;} B` (0x470EA0, 384 -> 27). Return statements
+  steer cross-jumping: of two identical dispatch copies, the one without inner returns merges
+  (0x5054C0). `int* ids = e->ids_d8; f(ids[0])` fixed a round-robin pick where an `int id` local took
+  a copy-hint register; `(float)(field * 1.0)` reloads a float field per use and raised a pointer's
+  weight enough to fix the whole allocation (0x470EA0).
