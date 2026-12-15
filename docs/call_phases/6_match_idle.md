@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 744 matched, 71 left to match (68 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 745 matched, 70 left to match (67 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (71)
+## Left to match (70)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -34,7 +34,6 @@
 | 345 | `sub_534940` | 1 | WIP | 5_start_game_to_match | C_vt627428::M_534940 |
 | 353 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 356 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
-| 358 | `sub_5A1D30` | 13 | WIP | 5_start_game_to_match |  |
 | 367 | `sub_562F20` | 36 | WIP | 5_start_game_to_match | C_cluster_55FA40::Note_562F20 |
 | 378 | `sub_534547` | 1 |  | 5_start_game_to_match |  |
 | 405 | `sub_52B110` | 241 | WIP | 5_start_game_to_match | C_vt627094::Unexplore_52B110 |
@@ -78,7 +77,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (744)
+## Matched (745)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -391,6 +390,7 @@
 | 354 | `sub_533FF0` | 1 | MATCH | 5_start_game_to_match | C_vt627428::Damage_533FF0 |
 | 355 | `sub_4355E0` | 1 | MATCH | 5_start_game_to_match | C_vt61E328::Damage_4355E0 |
 | 357 | `sub_5A19C0` | 15 | MATCH | 5_start_game_to_match | C_vt62B5A0::Notify_5A19C0 |
+| 358 | `sub_5A1D30` | 13 | MATCH | 5_start_game_to_match | C_vt62B5A0::M_5A1D30 |
 | 359 | `sub_52BDA0` | 37072 | MATCH | 5_start_game_to_match | C_vt627094::GetAI_52BDA0 |
 | 360 | `sub_5A1CF0` | 1 | MATCH | 5_start_game_to_match | C_vt62B5A0::M_5A1CF0 |
 | 361 | `sub_5603C0` | 9 | MATCH | 5_start_game_to_match | C_cluster_55FA40::M_5603C0 |

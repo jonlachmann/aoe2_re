@@ -1,8 +1,8 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 461 matched, 14 left to match (13 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 462 matched, 13 left to match (12 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (14)
+## Left to match (13)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -14,14 +14,13 @@
 | 172 | `sub_5A6030` | 9 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 | 187 | `sub_4BC750` | 102 | WIP | 1_boot_to_menu | C_pnl_inp::DrawRow_4BC750 |
 | 229 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
-| 237 | `sub_521470` | 4 | WIP | 4_click_random_map | C_cluster_520CE0::Release_521470 |
 | 250 | `sub_4F4920` | 1 | WIP | 4_click_random_map | C_vt6258F8_4F4920::C_vt6258F8_4F4920 |
 | 364 | `sub_4A2D50` | 1 | WIP | 4_click_random_map | C_vt622060::SetupShadowArea_4A2D50 |
 | 442 | `sub_4B1E60` | 59 | WIP | 4_click_random_map | C_vt622744::SetDropState_4B1E60 |
 | 534 | `sub_4FF020` | 1 | WIP | 4_click_random_map | C_vt6258F8::ReadSettings_4FF020 |
 | 556 | `sub_460880` | 272 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
 
-## Matched (461)
+## Matched (462)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -163,6 +162,7 @@
 | 234 | `sub_4F0480` | 1 | MATCH | 4_click_random_map | C_vt6251E4_4EE340::M_4F0480 |
 | 235 | `sub_4378C0` | 50 | MATCH | 1_boot_to_menu | C_pnl_edit::M_4378C0 |
 | 236 | `sub_4EE2D0` | 2 | MATCH | 4_click_random_map | sub_4EE2D0 |
+| 237 | `sub_521470` | 4 | MATCH | 4_click_random_map | C_cluster_520CE0::Release_521470 |
 | 238 | `sub_421AF0` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::M_421AF0 |
 | 239 | `sub_421AB0` | 2 | MATCH | 1_boot_to_menu | C_vt61DF78::Set9D4_421AB0 |
 | 240 | `sub_421AC0` | 2 | MATCH | 1_boot_to_menu | C_vt61DF78::Set9D8_421AC0 |
