@@ -188,6 +188,9 @@ void C_vt628368::Save_53F5E0(int file)
 // start (original: target eax, unit edx, unit->player ebx; ours: unit ebx), so
 // the scratch round robin and the cross-jumped Notify_40(0x77) tails (shared
 // push/vtable prefix at 0x53F8D4 / 0x53FA4B) come out different.
+// W9-3 ralog: u is the split piece 2/2 of the unit_08 CSE temp (prio 2 -> ebx),
+// the target temp piece -> edx. Same 412 with u replaced by unit_08 everywhere
+// and with a named `up = u->player_0c` (orig loads it into ebx for the +0x40 test).
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class T53F670Res {

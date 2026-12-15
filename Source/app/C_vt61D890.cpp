@@ -646,6 +646,8 @@ public:
 // (original: fd esi, ring/loop vars edi); frame 0x20C vs 0x210 (3 slots short:
 // original slots 0xC..0x2C, buf 0x30, record 0x54); field_98 = 0 reuses a zero
 // register. Tried: `continue` on a null record, a second pointer local.
+// W9-3: also shrink-wrapped push/pop ebx matches; the only lever left is r's
+// priority (802, short dense range) vs fd (669); not attempted further (park).
 WIP_FUNC(0x412530)
 void T412530::Load_412530(int fd)
 {
@@ -1280,6 +1282,7 @@ void C_global_662C70::Score_4145D0(float* w)
 // else matches (n-before-memset order from permute.py).
 // W8-6 ralog: loop 2's i gets prio 92 vs the record-pointer temp 88 (loops 3/4:
 // temp 96, i 88). No o local, bv/best store order: same 65.
+// W9-3: function-scope i / best / bv: same 65; explicit r++ record pointer: 74.
 extern unsigned char g_662BF0[0x80];
 #pragma intrinsic(memset)
 WIP_FUNC(0x414720)
@@ -1556,6 +1559,9 @@ int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, i
 // WIP: register roles swapped (orig edi=this/ebx=cur, ours ebx=this/edi=cur),
 // orig spills o to a slot, and keeps the inner k<30 test on loop entry (VC6
 // drops it here: tried while/do/goto forms).
+// W9-3: ours duplicates the k<30 test onto the back edge (do-form below, same 87).
+// ralog: cur (prio 58) avoids ebx because the ids SR-pointer temp (prio -8) can
+// only use ebx (+600); orig cur=ebx, SR=edi. `cur == t` flip: same 87.
 struct S415Rec { int id_0; unsigned char dist_4; };
 #include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 #ifndef MATCHED_NATIVE
@@ -1583,10 +1589,10 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
     char again = 0;
     while (phase <= 3 && n < 100 && k < 30)
     {
-    next:
+        do
         {
             if (k >= 30)
-                goto done;
+                break;
             S415Rec* r = (S415Rec*)((C_objlists*)unit_04->owner_0c->map_164)->Nearest_5DD750(
                 (int)cur->x_38, (int)cur->y_3c, cur->Zone_52BEA0(), kind, ids, n);
             if (r == 0)
@@ -1619,8 +1625,7 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
                 k++;
             }
         }
-        if (n < 100)
-            goto next;
+        while (n < 100);
     done:
         if (phase == 0)
             phase = 1;
@@ -1646,6 +1651,10 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 // and the target-distance block keeps a = x - tx in ebx (orig spills it to x's slot).
 // W8-6 ralog: a (prio 240, w=40) is coloured before the split y piece (176) and
 // takes ebx; the orig spills a. `a = x; a -= tx` changes nothing (50).
+// W9-3: named tx/ty + `(x-tx)*(x-tx)+d+(y-ty)*(y-ty)` -> 7: only diff left is the
+// spill: orig computes a = x - tx before the ty ftol and spills a, ours spills tx
+// (the CSE x-tx lands after the call). Named a (any form, inline helper, fn-scope)
+// takes ebx (50/81); comma form 24; permute 6x60 nothing.
 struct S4153Vec { int x, y, z; };
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x4153F0)
@@ -1701,9 +1710,8 @@ int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
             if (*(int*)&tx_3c != (int)0xbf800000)
             {
                 int tx = (int)tx_3c;
-                int a = x - tx;
-                int b = y - (int)ty_40;
-                d = a * a + d + b * b;
+                int ty = (int)ty_40;
+                d = (x - tx) * (x - tx) + d + (y - ty) * (y - ty);
             }
             if (best == -1 || slack + best > d)
             {
@@ -2130,6 +2138,8 @@ int C_vt61D890::MoveTo_416100(float x, float y, float z, int a4)
 // WIP: RA only (same length -1 byte): orig this=ebp, pos.x=esi, pos.y=edi,
 // u/i=ebx; ours this=esi (prio 87 vs pos 85), pos.x=ebx, u/i=ebp. Tried: i/d
 // order, case-0 fallthrough (worse layout), for-loop, no u local, permute.
+// W9-3 ralog: this prio 87 is coloured before pos.x/pos.y (85) and u (80), so it
+// takes esi; the orig needs this last (ebp). Pure register rename (89 lines).
 WIP_FUNC(0x416360)
 int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
 {
@@ -2921,6 +2931,11 @@ int C_vt61D890::F_4175B0()
 // (original has one extra unused slot at +0x24), notify ptr in ebx vs edi / -1 cached
 // in edi vs ebx, and VC6 tail-merge placement in cases 0x1F9/0x1FA/0x1FB (original
 // keeps the shared F_416D20+V_54(1)+V_1C block inside 0x1F9; ours lands at the end).
+// W9-3: the default label IS that 0x1F9 block in the original (`ja 0x8c7`); ours keeps
+// the last copy. `break` instead of `return 2` on the default (573), on the 0x1F9 arm
+// (510), on every return 2 in the switch (573): no. Busy/grp definition order: same;
+// orig puts `caller` (&caller) in n's dead param home and busy in its own slot,
+// ours the reverse.
 WIP_FUNC(0x417A40)
 int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
 {

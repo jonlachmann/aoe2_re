@@ -447,12 +447,13 @@ int C_tpnl_tim::HandleIdle_5ACC70()
 // the game speed name, or "%3.1f" above 2.0) into the owned image buffer
 // (+0x138) with a 4-way shadow, then record the blit rects and the state
 // that was rendered.
-// WIP (1216 vs 1181): the game-speed id chain (== 1.0/1.5/2.0 -> id, > 2.0 ->
-// "%3.1f", else lookup id) lays out in the original as test,id,test,id,...,
-// test4, lookup, sprintf; every if/else-if/goto spelling tried puts the
-// lookup right after the first `id =` arm and moves the remaining tests to
-// the end of the arm. Also r = (width-2)+1 is `sub 2; inc` in the original
-// (ours folds to dec), and the frame slots of oldFont/speed differ.
+// WIP (183): the game-speed chain now lays out like the original (W9-3: a
+// `num` flag set by the > 2.0 arm, then `if (!num) lookup; else sprintf;`;
+// VC6 jump-threads the flag away). Left: r = (width-2)+1 is `sub 2; inc` in the
+// original (ours folds to dec; `l + (w-2)`, `l + w - 2` same), ours CSEs r-2 /
+// b-2 into stack temps across the SetRect calls (orig recomputes the leas),
+// fmt/r swap edi/ebp, and the frame slots (orig id 0x10, rc 0x14, oldFont
+// 0x24, speed 0x28; ours speed 0x14, rc 0x1c, oldFont 0x2c) differ.
 WIP_FUNC(0x5ACDD0)
 int C_tpnl_tim::Render_5ACDD0()
 {
@@ -478,6 +479,7 @@ int C_tpnl_tim::Render_5ACDD0()
         int s = cur_value_124;
         int m = 0;
         int h = 0;
+        int num = 0;
         if (s > 59)
         {
             m = s / 60;
@@ -495,12 +497,11 @@ int C_tpnl_tim::Render_5ACDD0()
         else if (g_6645c4->world_41C->game_speed_24 == 2.0)
             id = 0x332f;
         else if ((speed = g_6645c4->world_41C->game_speed_24) > 2.0)
-        {
+            num = 1;
+        if (!num)
+            Hook_4A2140(id, speedText, 0x32);
+        else
             sub_5FCE14(speedText, "%3.1f", speed);
-            goto have;
-        }
-        Hook_4A2140(id, speedText, 0x32);
-have:
         if (g_6645c4->Get9A9_4217B0())
             sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s) (%s)", h, m, s, speedText,
                        GetString_4A2180(g_6645c4->Get9BE_4219E0() + 0x2bd0));

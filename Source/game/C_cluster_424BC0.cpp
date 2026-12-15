@@ -28,14 +28,14 @@ void S424BC0::Post_424BE0(int msg, int param)
 }
 
 // 0x424C20 — report a failed DirectPlay call: log it, keep hr at +0x04 and
-// log/post (0x424BE0) a message per DPERR_* code. WIP: same compare tree and
-// jump tables, but the original cross-jumps every third log block (the ones
-// whose round-robin reg is edx, scheduled push-str-first) into a shared tail;
-// ours never merges (tried return vs break, inline helper, direct callee).
+// log/post (0x424BE0) a message per DPERR_* code. The unreachable `case 0`
+// (DP_OK) is what gives the original's case tree (VC6 picks the pivots by case
+// count); every case returns except 0x80070005, whose `break` puts its jump at
+// the head of the cross-jump list so 0x8877000A / 0x88770140 merge into it.
 typedef void (__cdecl *Log2Fn_424C20)(int h, const char* s);
 typedef void (__cdecl *Log4Fn_424C20)(int h, const char* s, long a, const char* b);
 typedef void (__cdecl *Log5Fn_424C20)(int h, const char* s, const char* a, long b, long c);
-WIP_FUNC(0x424C20)
+MATCH_FUNC(0x424C20)
 void S424BC0::ReportError_424C20(long hr, const char* where)
 {
     if (hr == 0)
@@ -43,188 +43,190 @@ void S424BC0::ReportError_424C20(long hr, const char* where)
     ((Log4Fn_424C20)sub_4378C0)(g_669558, "+++COMM______DP CALL FAILED_(Code %u)_____ %s____", hr, where);
     lastError_4 = hr;
     switch (hr) {
+    case 0:     // DP_OK: unreachable after the early return, but counts in the case tree
+        return;
     case (long)0x80004002:
         Post_424BE0(0x17b5, 0);
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No Interface");
-        break;
+        return;
     case (long)0x80004001:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unsupported.");
-        break;
+        return;
     case (long)0x8000000A:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Error pending");
-        break;
+        return;
     case (long)0x80004003:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Invalid Pointer");
-        break;
+        return;
     case (long)0x80040110:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! COMM: CLASS NO AGGREGATION.");
-        break;
+        return;
     case (long)0x80004005:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! GENERIC (Undefined) ERROR ");
         Post_424BE0(0x17b5, 0);
-        break;
+        return;
     case (long)0x80004004:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Aborted");
-        break;
+        return;
     case (long)0x80070005:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM error Access Denied");
         Post_424BE0(0x17b7, 0);
         break;
     case (long)0x80070057:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Params");
-        break;
+        return;
     case (long)0x8007000E:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Out Of Memory");
-        break;
+        return;
     case (long)0x80070006:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Invalid Handle");
-        break;
+        return;
     case (long)0x88770005:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Already Initialized");
-        break;
+        return;
     case (long)0x88770014:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Active Players - command invalid with active players.");
-        break;
+        return;
     case (long)0x8877000A:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Access Denied - busy service or invalid use of host commands.");
         Post_424BE0(0x17b7, 0);
-        break;
+        return;
     case (long)0x8877001E:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Buffer size failure (SMALL)");
-        break;
+        return;
     case (long)0x88770028:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't Add Player");
         Post_424BE0(0x17b4, 0);
-        break;
+        return;
     case (long)0x88770032:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't Create Group");
-        break;
+        return;
     case (long)0x8877003C:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't create player.");
-        break;
+        return;
     case (long)0x88770046:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't create session.");
-        break;
+        return;
     case (long)0x88770050:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Device caps are not available.");
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! ERROR!");
-        break;
+        return;
     case (long)0x8877005A:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Exception Raised");
-        break;
+        return;
     case (long)0x88770078:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Flags");
-        break;
+        return;
     case (long)0x8877009B:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Group");
-        break;
+        return;
     case (long)0x88770082:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Object");
-        break;
+        return;
     case (long)0x88770096:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Player");
-        break;
+        return;
     case (long)0x887700A0:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Not able to do multipayer!");
-        break;
+        return;
     case (long)0x887700AA:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No Connection");
-        break;
+        return;
     case (long)0x887700BE:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No messages");
-        break;
+        return;
     case (long)0x887700C8:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No name server running!");
-        break;
+        return;
     case (long)0x8877010E:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Busy Rcvd");
-        break;
+        return;
     case (long)0x88770122:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unable to create server");
-        break;
+        return;
     case (long)0x8877015E:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The session is in the process of connecting");
-        break;
+        return;
     case (long)0x88770154:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The secure password is invalid.");
-        break;
+        return;
     case (long)0x8877014A:
         Post_424BE0(0x17b4, 0);
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The session is in the process of connecting");
-        break;
+        return;
     case (long)0x887700D2:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No players are connected!");
-        break;
+        return;
     case (long)0x887700DC:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No sessions are available");
-        break;
+        return;
     case (long)0x8877012C:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Player Lost connection.");
-        break;
+        return;
     case (long)0x887700E6:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Send overflow!");
-        break;
+        return;
     case (long)0x88770136:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Lost connection to session.");
         Post_424BE0(0x17b1, 0);
-        break;
+        return;
     case (long)0x887700F0:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! COMM TIMEOUT Rcvd from HOST connection.");
         Post_424BE0(0x17c2, 0);
-        break;
+        return;
     case (long)0x887700FA:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Communications / Session is Unavailable");
         Post_424BE0(0x17b4, 0);
-        break;
+        return;
     case (long)0x88770140:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unknown application specified");
         Post_424BE0(0x17b7, 0);
-        break;
+        return;
     case (long)0x88770118:
         Post_424BE0(0x17b7, 0);
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! User Cancel");
-        break;
+        return;
     case (long)0x887703E8:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Buffer size failure (LARGE)");
-        break;
+        return;
     case (long)0x88770410:
-        break;
+        return;
     case (long)0x887703FC:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Application has not been started yet.");
-        break;
+        return;
     case (long)0x887703F2:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't start the application.");
-        break;
+        return;
     case (long)0x8877041A:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unknown application specified");
-        break;
+        return;
     case (long)0x887707D0:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Security authentify failed.");
-        break;
+        return;
     case (long)0x8877042E:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Not A Lobby Session");
-        break;
+        return;
     case (long)0x887707DA:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't load security SSPI package.");
-        break;
+        return;
     case (long)0x887707F8:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't load security package.");
-        break;
+        return;
     case (long)0x887707EE:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The security sign failed.");
-        break;
+        return;
     case (long)0x887707E4:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The encryption failed.");
-        break;
+        return;
     case (long)0x8877080C:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't load CAPI");
-        break;
+        return;
     default:
         ((Log5Fn_424C20)sub_4378C0)(g_669558, "!!! %s: Unhandled DP ERROR/exception in call.  Result=%ld  (%d)", where, hr, hr);
-        break;
+        return;
     case (long)0x88770820:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The secure logon failed.");
-        break;
+        return;
     }
 }
 #endif

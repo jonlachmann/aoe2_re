@@ -1194,3 +1194,10 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   (`int ft = ...->f6e;` before the call; 0x55F200).
 - The symbol-counter padding scan is cheap (~0.8 s/compile); run it before register tuning. It was
   flat for nine C_cluster_55FA40 WIPs.
+- **Unreachable case values count in switch lowering** (0x424C20, 1016 -> match): VC6 picks
+  compare-tree pivots by case count, so a case the original had but can never reach (`case 0:` after
+  `if (hr == 0) return;`) changes the tree and table ranges, then its code is dropped. Labels that
+  only fall into `default:` don't count. With the switch last, a `break` in one case (others
+  `return`) makes that copy the cross-jump survivor.
+- A flag set in one else-if arm, then `if (!flag) A; else B;`, reproduces an arm laid out of line
+  after the shared code; VC6 threads the flag away (0x5ACDD0, 266 -> 183).
