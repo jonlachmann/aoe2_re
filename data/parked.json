@@ -1690,5 +1690,77 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x447E00": {
+  "file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+  "parked": "2026-12-15",
+  "attempts": "16",
+  "remaining": "2 instructions differ (mov edi,0x73 order vs lea ebx)",
+  "tried": "y locals, constant locals, parens, reordered expressions (~15 variants)",
+  "diff": 2,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C3110": {
+  "file": "Source/ui/C_vt62388C.cpp",
+  "parked": "2026-12-15",
+  "attempts": "21",
+  "remaining": "3 instructions differ (inc ecx vs lea eax,[ecx+1] for j > ya+1)",
+  "tried": "operand orders, casts, parens, helpers, named ya1 (>20 variants)",
+  "diff": 3,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4B1E60": {
+  "file": "Source/ui/C_pnl_lst.cpp",
+  "parked": "2026-12-15",
+  "attempts": "15",
+  "remaining": "2 instructions differ (field load order +0x110 vs +0x118)",
+  "tried": "SymPad scan flat; operand permutations",
+  "diff": 2,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x577200": {
+  "file": "Source/sim/C_vt629C5C.cpp",
+  "parked": "2026-12-15",
+  "attempts": "15",
+  "remaining": "6 instructions differ (pt[1]/pt[0] fild vs h stores)",
+  "tried": "parens/casts/float locals/store reorder U1-U5",
+  "diff": 6,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x52B110": {
+  "file": "Source/sim/C_vt627094.cpp",
+  "parked": "2026-12-15",
+  "attempts": "15",
+  "remaining": "pure colour order: vis needs > 26 or o < 24",
+  "tried": "whatif forcing confirms colour order; early-return structures, area types, inline helpers, dead expressions, vis != 0 (extra test)",
+  "diff": 8,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x440A20": {
+  "file": "Source/gfx/free_gfx.cpp",
+  "parked": "2026-12-15",
+  "attempts": "15",
+  "remaining": "pure colour order: p >= 32 (c has 31)",
+  "tried": "whatif forcing confirms colour order; loop forms (while/break/lim/q copies), if/else forms",
+  "diff": 10,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48D580": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "15",
+  "remaining": "scheduler load chain order (colour index vs owner chain)",
+  "tried": "W8 sched prio 72 > 70; index-first locals, inline getters, cached player/type",
+  "diff": 4,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48D680": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "15",
+  "remaining": "scheduler load chain order (colour index vs owner chain)",
+  "tried": "same as 0x48D580; not retried",
+  "diff": 4,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

@@ -88,6 +88,8 @@ public:
     unsigned char Check_4C3110(unsigned char a0, unsigned char idx, int x, int y);
 };
 
+// Remaining: 3 instructions differ (inc ecx vs lea eax,[ecx+1] for j > ya+1);
+// tried operand orders, casts, parens, helpers, named ya1; park.
 WIP_FUNC(0x4C3110)
 unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, int x, int y)
 {

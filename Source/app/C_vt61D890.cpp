@@ -1652,12 +1652,11 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 // W8-6 ralog: a (prio 240, w=40) is coloured before the split y piece (176) and
 // takes ebx; the orig spills a. `a = x; a -= tx` changes nothing (50).
 // W9-3: named tx/ty + `(x-tx)*(x-tx)+d+(y-ty)*(y-ty)` -> 7: only diff left is the
-// spill: orig computes a = x - tx before the ty ftol and spills a, ours spills tx
-// (the CSE x-tx lands after the call). Named a (any form, inline helper, fn-scope)
-// takes ebx (50/81); comma form 24; permute 6x60 nothing.
+// The distance term keeps the tx_3c/ty_40 int casts inline, so C2 spills tx
+// across the ty ftol instead of hoisting the dx difference before the call.
 struct S4153Vec { int x, y, z; };
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x4153F0)
+MATCH_FUNC(0x4153F0)
 int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
 {
     if (order_28 != 0x2c1 || *(int*)&tx_3c == (int)0xbf800000 || *(int*)&ty_40 == (int)0xbf800000)
@@ -1709,9 +1708,7 @@ int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
             int d = (x - ux) * (x - ux) + (y - uy) * (y - uy);
             if (*(int*)&tx_3c != (int)0xbf800000)
             {
-                int tx = (int)tx_3c;
-                int ty = (int)ty_40;
-                d = (x - tx) * (x - tx) + d + (y - ty) * (y - ty);
+                d = (x - (int)tx_3c) * (x - (int)tx_3c) + d + (y - (int)ty_40) * (y - (int)ty_40);
             }
             if (best == -1 || slack + best > d)
             {

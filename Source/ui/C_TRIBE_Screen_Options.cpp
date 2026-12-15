@@ -416,6 +416,8 @@ public:
     void Link_4A1FF0(C_pnl_btn** list, short n);
     void SetInt_4A38F0(int v);
 };
+// Remaining: 2 instructions differ (mov edi,0x73 order vs lea ebx); tried y
+// locals, constant locals, parens, reordered expressions; park.
 WIP_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)

@@ -688,7 +688,7 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 #pragma intrinsic(memset)
 static inline float Z467310(const Vector3& v) { return v.z; }
-WIP_FUNC(0x467310)
+MATCH_FUNC(0x467310)
 void C_cluster_465B10::Assign_467310(TFormGroup* g)
 {
     if (!g)
@@ -713,7 +713,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
         d = slots_0c[i].pos_1c - u->Position_407CB0();
         g_66d254[n] = u->id_04;
         n++;
-        sumA += (float)sqrt(d.x * d.x + (Z467310(d) * Z467310(d)));
+        sumA += (float)sqrt(d.x * d.x + Z467310(d) * Z467310(d));
         if (first == -1)
             first = u->id_04;
         cntA++;

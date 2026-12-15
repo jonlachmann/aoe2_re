@@ -3337,7 +3337,7 @@ extern int g_66d4c0[];
 // store: n after memcpy (218), `(n = count)` in the memcpy arg (same), copy
 // loop (252), `< 7.0f` arms swapped (76).
 #pragma intrinsic(memcpy)
-WIP_FUNC(0x470EA0)
+MATCH_FUNC(0x470EA0)
 int C_vt620A64::Step_470EA0(int* done)
 {
     if (pending_F4 != 1) {
@@ -3371,7 +3371,7 @@ int C_vt620A64::Step_470EA0(int* done)
                         continue;
                     int n = rk->count_C;
                     memcpy(g_66d4c0, rk->ids_14, n * 4);
-                    if (rk->radius_1c >= 7.0f)
+                    if ((rk->radius_1c) >= 7.0f)
                         Order_471E30(g_66d4c0, n, t->id_04, 1);
                     else {
                         TFormSaved* sv = (TFormSaved*)saved_340;

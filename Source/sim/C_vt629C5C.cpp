@@ -1970,6 +1970,8 @@ static inline void Abort_577200(T629C5CGroup* g)
     g->sub_f8 = 1;
     g->f44 = 0;
 }
+// Remaining: 6 instructions differ (pt[1]/pt[0] fild vs h stores); tried
+// parens, casts, float locals, store reorder; park.
 WIP_FUNC(0x577200)
 void C_vt629C5C::Task_577200(T629C5CGroup* g)
 {
