@@ -1142,3 +1142,11 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   case order still shifts the scratch round-robin even when the bodies are cross-jumped away.
 - The parenthesised float-member argument lever (fld/fstp instead of mov/push) applies to virtual-call
   arguments too (0x44A440, 414 -> 287).
+- An explicit early copy of the shared fail tail (`if (!p || p->err) { err = 1; return 0; }`) can
+  give `this` an entry piece in a callee-saved register, freeing the zero register (0x5B0A90).
+- Sequential loops guarding on the same bound: a separate counter per loop (`int j = i;`) stops VC6
+  jump-threading the bound exits past later guards. Indexing a global array directly (not through a
+  local pointer) lets VC6 prove no alias, hoist the global bound and emit `dec [global]` (0x43E7F0).
+- Explicit empty switch cases mapping to default turn the two-level byte table into a single-level
+  table; drop them when the original has the byte table (0x5AF950).
+- Shared-tail merge direction follows descending source line: the later copy is kept (0x549B20).

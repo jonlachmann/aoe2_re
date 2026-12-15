@@ -104,6 +104,8 @@ void C_vt623A5C::MarkShore_4C9AA0()
 // W8-7: v local with `-1 < v`, a `none = -1` local, `v = -1` at function scope,
 // `v != -1 && v > -1`, recs[g].replace_144: 40..168 (the 16 trailing `add
 // [eax],al` lines are the jump table: the real miss is ~7 lines).
+// W9-5: ralog: with an `int v` local, v gets ecx (prio 56) and no #-1 constant
+// candidate exists at all; the original's edi=-1 needs >=3 weighted -1 uses. Park.
 WIP_FUNC(0x4C9C30)
 void C_vt623A5C::Connect_4C9C30(int g, int a, int b)
 {

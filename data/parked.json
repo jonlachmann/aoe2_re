@@ -871,5 +871,68 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C9C30": {
+  "file": "Source/ui/C_vt623A5C.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "needs a -1 constant register with no source for it; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x43FAC0": {
+  "file": "Source/game/free_game.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "cmp held after both fstp by the float->int compare pseudo-mov; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x439030": {
+  "file": "Source/game/C_cluster_438F10.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "64-bit CSE / spill; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5AEE00": {
+  "file": "Source/sim/C_vt62C064.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "constant 1 (prio 12) loses eax to wait0 (prio 24); 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x586330": {
+  "file": "Source/sim/C_vt62A1AC.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "byte n vs &row temp priority (124 vs 68); 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x549B20": {
+  "file": "Source/sim/C_vt628FE4.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "shared-tail jump direction follows descending source line; flipping breaks layout",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5AFE40": {
+  "file": "Source/sim/C_vt62C064.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "pure register allocation (y prio 368 takes ebp); logic verified",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

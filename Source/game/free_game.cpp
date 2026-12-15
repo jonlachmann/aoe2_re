@@ -73,6 +73,13 @@ extern P43E7F0 g_667958_43E7F0[0x200];
 // prologue (orig lo=ebp, hi=esi); (3) the remove loop anchors on &pts[0].x,
 // the original on &pts[0].z, and duplicates the g_667150 reload into both
 // arms where the original reloads once at the join (`dec [g_667150]`).
+// W9-5 (156 -> 65): own counters for edges 3/4 (`int j = i;`, `int k = j;`: the
+// copies stop VC6 threading the i>=0x200 exits past later guards; one for edge 2
+// too re-coalesces everything, 94), `i <= 0x1ff` in edge 1 (else threaded; gives
+// jle for the original's jl), shift loop on g_667958_43E7F0 directly with the
+// global bound (fixes count-down loop + `dec [g_667150]`). Left: hi = edi / &pts[i]
+// = esi swapped (ralog: hi prio 74 < pointer temp 91), edge 1 jle, remove loop
+// anchored on .x (original .z: [esi], [esi-8]), k++/esi+=0xc order.
 WIP_FUNC(0x43E7F0)
 void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E7F0* obj,
                         int a6, int a7, R43E7F0* rot, P43E7F0 d, int mode)
@@ -89,7 +96,7 @@ void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E
         pts[i].x = step + pts[i - 1].x;
         pts[i].z = lo->z - half - margin;
         i++;
-    } while (half + pts[i - 1].x <= margin + hi->x && i < 0x200);
+    } while (half + pts[i - 1].x <= margin + hi->x && i <= 0x1ff);
     for (; i < 0x200; ) {
         pts[i].x = half + hi->x + margin;
         pts[i].z = step + pts[i - 1].z;
@@ -97,20 +104,22 @@ void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E
         if (half + pts[i - 1].z + margin > margin + hi->z)
             break;
     }
-    for (; i < 0x200; ) {
-        pts[i].x = pts[i - 1].x - step;
-        pts[i].z = half + hi->z + margin;
-        i++;
-        if (pts[i - 1].x - half < lo->x - margin)
+    int j = i;
+    for (; j < 0x200; ) {
+        pts[j].x = pts[j - 1].x - step;
+        pts[j].z = half + hi->z + margin;
+        j++;
+        if (pts[j - 1].x - half < lo->x - margin)
             break;
     }
-    for (; i < 0x200; i++) {
-        if (pts[i - 1].z - half - margin < lo->z - margin)
+    int k = j;
+    for (; k < 0x200; k++) {
+        if (pts[k - 1].z - half - margin < lo->z - margin)
             break;
-        pts[i].x = lo->x - half - margin;
-        pts[i].z = pts[i - 1].z - step;
+        pts[k].x = lo->x - half - margin;
+        pts[k].z = pts[k - 1].z - step;
     }
-    g_667150 = i;
+    g_667150 = k;
     if (mode == 1) {
         for (int j = 0; j < g_667150; j++) {
             pts[j] = rot->Mul_487670(pts[j]);
@@ -122,9 +131,8 @@ void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E
     if (obj) {
         for (int k = 1; k - 1 < g_667150; ) {
             if (!obj->Test_130(pts[k - 1].x, pts[k - 1].z, a6, a7)) {
-                int n = g_667150;
-                for (int m = k; m < n; m++)
-                    pts[m - 1] = pts[m];
+                for (int m = k; m < g_667150; m++)
+                    g_667958_43E7F0[m - 1] = g_667958_43E7F0[m];
                 g_667150--;
             } else {
                 k++;
@@ -272,6 +280,9 @@ static inline float Z43FAC0(const Vector3& v) { return v.z; }
 // ecx` after the two fstp, the original between the fsub and fstp lo.x. Tried
 // operand order, parentheses, accessors, Vector3 locals, int compare, if/goto
 // forms and permute.py (6x50): no change.
+// W9-5: sched.sh window 8: the cmp depends on an operand-less IL `mov` (the
+// float!=0.5f -> int compare pseudo copy) that has memory edges from both fstp;
+// re-reading t->master_08 or a threaded `sizeX==.5||sizeY!=.5` arm: no help (33/123).
 WIP_FUNC(0x43FAC0)
 void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t, S43F8C0* out,
                                  T43FAC0Path* path, float range)

@@ -887,6 +887,7 @@ struct T5AEE00Player { char pad_00[0x1674]; S5398D0* res_1674; };
 static inline C_vt62D238* T5AEE00W() { return g_6645c4->world_41C; }
 struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
 WIP_FUNC(0x5AEE00)   // 625/625 (wave 8: `first = 1; sub = 0;` order fixes the immediate-0 store and size): left: const 1 web 1 colours ecx after wait0 web 2 (prio 24) takes eax; original wait0 ecx / const eax, so field_1c8/const/skip-test registers rotate; arithmetic, frame slots and x87 order match (tried: arg locals, decl orders, `lastPlayer_1c8 > p`, permute 6x60)
+// W9-5: ralog: #1 web 1 prio 12 < wait0 web 2 prio 24, so wait0 takes eax first; an inline AtLeast1() clamp (70) and `if (wait0 < 1)` (33, same) don't change it.
 void C_vt62C064::FillColumns_5AEE00()
 {
     int out;
@@ -1056,6 +1057,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 // last row takes the remaining height when any row below it is non-empty. The
 // record's +0x20 rect gets x, top + y, height and the +0x18 split (>= 1).
 WIP_FUNC(0x5AF320)   // 536 vs 512: original spills `this` (ebp) and reuses ebp for the k-loop field_14 load (test ebp,ebp; ours cmp [mem],0), so its frame has one more slot; also an extra fxch before faddp st(2) in the acc update (tried: n reuse, flag/k>=1 loop exits, acc spellings, permute 8x60)
+// W9-5: the ebp value is a cross-block v (`int v = 0; ... if (v > 0) hi = ...` puts it in a register, 82) but VC6 then keeps the after-loop test on the normal exit, which the original threads; `while (v <= 0 && k >= 1)` 166; n reuse 87.
 int C_vt62C064::ColumnBars_5AF320(int col, int x)
 {
     if (col < 0 || col >= cols_1d8)
@@ -1333,6 +1335,7 @@ struct T5AF950Marker {
 };
 struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
 WIP_FUNC(0x5AF950)   // 1120 vs 1003: frame switch, inits and icon checks match; the label switch is a byte-indexed two-level table in the original (ours one level, also with explicit empty cases 3..8) and arms 0/2 are cross-jumped there, plus a zero register (ecx vs edi) in the size checks
+// W9-5: dropping the explicit empty `case 3..8` arms gives the original's two-level byte table (5 targets); still 175. Left: case 0/1/2 tx: VC6 CSEs `left + right` from the compare and reassociates tx to (l+r)-tw-3, the original keeps (l-tw)+r-3 and recomputes; x_08 load order; zero reg (fresh ecx) in the size checks. Swapping the compare sum to `right + left`, or `tx = l - tw; tx += r - 3;` (172, case 0 unchanged): no help.
 int T5AF950View::M_5AF950(S5B0870* mk)
 {
     C_vt62C064* t = (C_vt62C064*)this;
@@ -1476,13 +1479,6 @@ int T5AF950View::M_5AF950(S5B0870* mk)
         tx = ix;
         ty = iy + h + 1;
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-        break;
     }
     m->icon_x_24 = ix;
     m->text_x_2c = tx;
@@ -1524,6 +1520,7 @@ float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
 // wider than one step the band heights are interpolated (0x5AFDB0) and the
 // rounding error is carried down the stack.
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
+// W9-5: logic re-checked against the asm (OK). ralog: y prio 368 takes ebp, rb never gets a register. `fc + f4` spelling: no change.
 void C_vt62C064::DrawTimeline_5AFE40()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
@@ -1962,7 +1959,7 @@ int S5B0910::Add_5B09E0(S5B0800* src)
 #ifndef MATCHED_NATIVE
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_vt622368.hpp"
-WIP_FUNC(0x5B0A90)   // regalloc: original keeps `this` in esi outside the font loop and shares the zero register with m8 (ebp); ours spills this and zero = esi (tried: decl orders, permute; W8: m4/m8 declared inside the if like 0x4A4600: worse)
+MATCH_FUNC(0x5B0A90)   // W9-5: the early `if (!*out || error_dc) { error_dc = 1; return 0; }` exit gives `this` an entry piece in esi (zero register then shares ebp with m8)
 int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
                          int font, int a9, int a10, int a11)
 {
@@ -1971,7 +1968,11 @@ int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, i
     int fonts[4];
     int ids[4];
     *out = (C_pnl_txt*)new C_pnl_txt_4B9F70;
-    if (*out != 0 && (*out)->error_dc == 0) {
+    if (*out == 0 || (*out)->error_dc != 0) {
+        error_dc = 1;
+        return 0;
+    }
+    {
         ids[0] = font;
         ids[1] = font;
         ids[2] = font;

@@ -240,6 +240,8 @@ struct T586330Obj {
 // row pointer for the call, int/short switch local.
 // W8: ralog: n's byte range interferes with the eax/ecx/edx temps, so it can only take ebx
 // ("only ebx" term), which pushes i to ebp. A row pointer for n/id (before or after n): worse.
+// W9-5: in the original n sits in dl, so n must be coloured before the &row temp (ours
+// prio 124 -> edx, original ebp); ours n prio 68. Needs n's weight above that temp. Park.
 WIP_FUNC(0x586330)
 int C_vt62A1AC::Repair_586330(int a, float* r)
 {

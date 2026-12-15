@@ -108,6 +108,7 @@ void C_cluster_438F10::M_438FD0(char* dst, R438FD0Data* src)
 // for vs do-while (do-while needed), cached count, i[field_E54],
 // t < x / !(x <= t) / signed __int64 compare forms.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W9-5: `best = j; t = tmp[best].time_8;` still CSEs (84). Park candidate.
 WIP_FUNC(0x439030)
 void C_cluster_438F10::Scan_439030()
 {

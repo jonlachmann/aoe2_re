@@ -279,6 +279,9 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
 // n=4, as list head). Tried: swapping case 7/0xCA source order (fixes the
 // direction, breaks layout), goto into a shared 0xCA tail, break vs return
 // in either copy, case order in the case-8 sub-switch.
+// W9-5: jumps.sh: the jump list to the shared return is in descending source line
+// order and earlier entries become targets, so case 7's copies (L409/L412) beat
+// 0xCA's (L393/L396); only putting 0xCA's code later in source flips it. Park.
 #ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_vt62C1E0.hpp"
