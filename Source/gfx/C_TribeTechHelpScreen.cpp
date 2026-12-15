@@ -1262,6 +1262,11 @@ int C_TribeTechHelpScreen::Idle_451A60()
 // re-lays the view (0x45A1D0).
 // WIP: ~56 diff lines: the original pushes ebp only around the timed block and keeps
 // fde4 in edi / now in ebp (ours swaps them); an inline helper for the block did not help.
+// W9: the orig's no-key arm jumps into the `if (!dir) fde4 = 0` store (cross-jump) and
+// re-tests moved (in memory in the block, edi after); ours threads it into its own
+// return. `dir = 0; ... if (dir) {block}` gets that layout but gives moved ebx and
+// splits the 0 constant (104). ralog: now (prio 17) beats the fde4 temp (16) for edi;
+// a named `on = fde4` local: no change.
 WIP_FUNC(0x451BA0)
 int C_TribeTechHelpScreen::Scroll_451BA0()
 {
@@ -2388,6 +2393,11 @@ void C_TribeTechHelpScreen::M_455930()
 // loop), declaration order h/group first (permute.py). Tried: direct top/bot
 // forms, ternaries, b = h; b += t, a block-scoped search counter, k = i guard
 // shapes, a named max-loop temp.
+// W9: block map of the search: the zero-trip test and the id-mismatch exit
+// jump into the t < 0 arm (-1 block after the found block), only the loop's
+// fall-through exit has its own -1 block. A goto shape (none:/found:/set:)
+// merges all -1 blocks (95; reordered stores 101). The entry test on an ebp
+// copy of k hints at a separate guard variable.
 WIP_FUNC(0x455D00)
 void C_TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -2611,6 +2621,10 @@ void C_TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* nod
 // 0x456470 — build the 0x456360(rec) node-A boxes for one record after prev;
 // the middle one gets kind 1, the rest kind 2. Returns the last node.
 WIP_FUNC(0x456470) // ~69 diff lines: orig pushes ebp/edi before the 0x456360 call and keeps the count in edi first; if/else duplicated so the calls cross-jump like the original (a plain if/else merges into one call)
+// W9 (59 -> 58): a `last = prev` local loads ebp before the loop guard and gives i prev's
+// dead home [esp+0x24] as in the orig. Left: orig colours i's entry piece first (ecx, kept
+// into the loop head from the bottom `cmp ecx(i),eax(n)`), so n goes to edi; ours: n piece
+// prio 35 > i piece 23, n -> ecx, i reloaded at the head. n > i, ++i == half, i at top: no gain.
 TTechNodeA* C_TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA* prev, S5953D0Rec* rec, int a5)
 {
     TTechNodeA* node = 0;
@@ -2620,18 +2634,19 @@ TTechNodeA* C_TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA
     int half = n - n / 2;
     if (half <= 0)
         half = 1;
+    TTechNodeA* last = prev;
     for (int i = 0; i < n;) {
         i++;
         if (i == half) {
             node = NewNodeA_456540(a1, *a2, rec, 1, a5);
             (*a2)++;
-            InsertNodeA_4563C0(prev, node);
-            prev = node;
+            InsertNodeA_4563C0(last, node);
+            last = node;
         } else {
             node = NewNodeA_456540(a1, *a2, rec, 2, a5);
             (*a2)++;
-            InsertNodeA_4563C0(prev, node);
-            prev = node;
+            InsertNodeA_4563C0(last, node);
+            last = node;
         }
     }
     return node;
@@ -3183,6 +3198,7 @@ found:
 // whose parent is *parent (same column: next row; other column: row 0).
 // WIP: ~30 diff lines: the zero-trip loop exit picks a later return block and the
 // recursive call loads row late (ours early); goto/break/return shapes all compile alike.
+// W9: found block inlined in the loop, `*parent == q->field_0`: no gain (57/58).
 WIP_FUNC(0x4575E0)
 int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595420* rec)
@@ -3823,6 +3839,9 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 // 0x459090). Tried x/right/y locals and orders, h before the test; permute.py
 // no gain. W8: ralog: the f284 param range (prio 10) gets ecx; the original
 // leaves it unallocated. h early, h-=2 early, wrapping ifs, y inlined: no gain.
+// W9: ralog shows h's only def as `h -= 2` (the fe64 load is folded past the
+// clip test); the orig loads it into ebp before the test, which leaves no free
+// register for f284. Array/pointer spellings of f280/f284 compile identically.
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 WIP_FUNC(0x459310)
@@ -4095,6 +4114,12 @@ int C_TribeTechHelpScreen::M_4598F0(int x, int y)
 // the exits and registers now line up; left: ret has no live range at all in
 // ralog (memory only), the original keeps its 0 in ebp and tail-duplicates the
 // case-1 found return.
+// W9 (33 -> 25): case 1 returns &cols[i].f10 directly, cases 4/3 `break` to
+// the one final `return ret` (layout + all registers now match). Left: the
+// original keeps ret's 0 in ebp outside the loops (`mov [esp+0x10],ebp`,
+// `mov eax,ebp` at the default exit) and has three epilogues; ours stores an
+// immediate 0 and shares one exit. Own `return ret` per case makes the final
+// return a constant 0 (edi const reg, cmp edx,edi in the guards: 60).
 WIP_FUNC(0x459C90)
 int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
 {
@@ -4113,7 +4138,7 @@ int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
                         ret = &rows_804[i].cell[r][k];
                         break;
                     }
-        return (int)ret;
+        break;
     case 3:
         if (rowCount_800 <= 0)
             break;
@@ -4124,13 +4149,11 @@ int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
                         ret = &rows_804[i].cell[r][k];
                         break;
                     }
-        return (int)ret;
+        break;
     case 1:
         for (i = 0; i < colCount_7f8; i++)
-            if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f1c == id) {
-                ret = (TTechCell*)&cols_7fc[i].f10;
-                break;
-            }
+            if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f1c == id)
+                return (int)&cols_7fc[i].f10;
         break;
     }
     return (int)ret;
